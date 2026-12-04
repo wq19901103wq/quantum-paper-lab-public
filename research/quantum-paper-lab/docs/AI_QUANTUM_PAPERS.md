@@ -237,6 +237,10 @@ jq -r '.topics[] | select(.id=="ai-quantum-papers") | .relations[] | select(.tas
 
 ### 量子机器学习
 
+![单量子比特分类示意。输入和可调角度控制测得 1 的概率，按阈值给出预测。](assets/quantum-classification.svg)
+
+图中是一个教学算例。训练时可以用带标签的样本调整 θ，预测时固定 θ。下列论文还涉及生成、校准、时序与分割，各篇的任务和材料范围见条目。
+
 - [Beauty and charm jet identification with end-to-end training on a superconducting quantum processor](https://arxiv.org/abs/2611.16607)。在超导处理器上端到端训练量子模型识别重味喷注，用于查量子机器学习的分类应用。
   材料范围：依据观察站保存的原论文摘要归类；全文、数据与实现情况需另查 · `arxiv:2611.16607`
 

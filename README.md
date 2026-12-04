@@ -1,6 +1,12 @@
 # Quantum Paper Lab · AI × 量子计算知识库
 
-按研究问题查论文，沿同一条目找到原文、阅读笔记、仿真源码和指标。
+从一个具体问题开始读。相机拍到亮点，怎样知道哪些原子要搬？量子电路怎样从样本学习分类？一颗光子又怎样把信息送到远处的原子？
+
+![三条阅读路线。用 AI 分析或控制量子系统，用量子电路处理数据，以及 Kimble 的光与原子研究。](research/quantum-paper-lab/docs/assets/research-reading-map.svg)
+
+[看五个实验方向怎样衔接](research/quantum-paper-lab/docs/RESEARCH_MAP.md) · [看量子机器学习论文](research/quantum-paper-lab/docs/AI_QUANTUM_PAPERS.md#量子机器学习) · [沿 Kimble 时间线读光与原子](research/quantum-paper-lab/docs/KIMBLE_VISUAL_GUIDE.md)
+
+**找论文**可从 101 篇的交叉书目开始，其中 73 篇直接研究 AI 与量子问题，28 篇提供背景。**找代码**可从下表直接打开 Python 文件。书目中有 36 篇进入实现登记，登记表逐项说明已运行部分和仍缺的条件。[逐篇书目](research/quantum-paper-lab/docs/AI_QUANTUM_PAPERS.md) · [实现登记](research/quantum-paper-lab/PAPERS.md) · [完整文档导航](research/quantum-paper-lab/docs/README.md)
 
 ## 论文算法源码
 
@@ -18,7 +24,7 @@
 
 | 我想找什么 | 从哪里开始 |
 | --- | --- |
-| 某一方向有哪些论文，用了哪些方法？ | [AI × 量子计算逐篇书目](research/quantum-paper-lab/docs/AI_QUANTUM_PAPERS.md)收录 101 篇，其中 73 篇直接研究交叉问题，28 篇提供基线、平台或相邻研究背景。 |
+| 某一方向有哪些论文，用了哪些方法？ | [AI × 量子计算逐篇书目](research/quantum-paper-lab/docs/AI_QUANTUM_PAPERS.md)按研究任务列出论文、方法、来源和阅读范围。 |
 | 某个实验用哪个脚本启动？ | [实验清单](research/quantum-paper-lab/catalog/experiments.json)列出实验 ID、方向和入口脚本，可按下方命令查询。 |
 | 某个结果用的是什么指标和预算？ | [运行索引](research/quantum-paper-lab/catalog/runs.json)中的路径相对于研究目录。每条记录可追到指标文件和对应研究报告。 |
 | AI 怎么按主题检索？ | [Agent 指南](research/quantum-paper-lab/docs/AGENT_GUIDE.md)解释主题别名、稳定 ID、文档与实验之间的关联。[机器可读索引](research/quantum-paper-lab/catalog/knowledge.json)支持按任务查询。 |

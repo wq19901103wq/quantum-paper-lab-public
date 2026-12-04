@@ -1,8 +1,18 @@
 # 原子重排
 
+## 每个原子该送到哪个目标位点？
+
+![同一组位点有两种匹配。最小总长得到 6 和 2 两段，MMH 得到 5 和 5 两段。](figures/minimax-matching.svg)
+
+两幅图的格距相同。若同步搬运受最长路程限制，右边的分配把最长距离从 6 格降到 5 格。MMH 先求能覆盖所有目标的最小距离上限，再在该上限内最小化距离平方和。图中数字来自教学算例，论文对照使用下方运行文件。
+
+[算法源码](scripts/assignment.py) · [和原论文的对照](MINIMAX_COMPARISON.md) · [分配距离与耗时](results/minimax-20261027/metrics.json)
+
+## 本方向的实现与运行
+
 直接复用 [HiPARS](https://github.com/caps-tum/HiPARS) 的 Python/C++ 规划器、[第三方 Tetris 核心](https://github.com/tim4431/aod_vs_ripa)、SciPy 匹配与 SB3 训练器。这里补论文任务适配、固定版本运行与结果记录，逐篇区分参考实现和完整复现。
 
-[9 篇逐篇接入计划](PAPERS.md) · [早期运行记录（节选）](RESULTS.md) · [PPO 四组方法对照](PPO_METHOD_COMPARISON.md) · [MMH 分配与损耗对照](MINIMAX_COMPARISON.md) · [Tetris 并行位移对照](TETRIS_COMPARISON.md) · [代码目录](CODE_INDEX.md) · [第三方来源与许可](THIRD_PARTY.md)。17 项运行记录
+[逐篇实现登记](PAPERS.md) · [早期运行记录（节选）](RESULTS.md) · [PPO 四组方法对照](PPO_METHOD_COMPARISON.md) · [MMH 分配与损耗对照](MINIMAX_COMPARISON.md) · [Tetris 并行位移对照](TETRIS_COMPARISON.md) · [代码目录](CODE_INDEX.md) · [第三方来源与许可](THIRD_PARTY.md)。
 
 公共计算放在 `scripts/assignment.py`（二维输入、SciPy 匹配与距离统计）、`scripts/transport_metrics.py`（三种分配共用的同步直线间距和损耗预测）、`scripts/paper_1d.py`（初态、动作评估与统计）和 `scripts/ppo_training.py`（训练记录与诊断）；论文环境、方法差异、运行入口分别保留。总仓库 checkout 内可从[体系文档](../../docs/README.md)查看五方向关系。
 

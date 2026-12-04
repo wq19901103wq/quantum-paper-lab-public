@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" xml:lang="zh-CN" width="640" height="344" viewBox="0 0 640 344" role="img" aria-labelledby="title desc">
+<title id="title">测量反馈控制器与仿真态</title>
+<desc id="desc">策略把以往测量设置和读数压进循环记忆，选择反馈驱动与下一次测量设置。仿真态用于终点评估，策略只接收测量观测。</desc>
+<defs>
+  <marker id="tip" markerUnits="userSpaceOnUse" markerWidth="9" markerHeight="9" refX="7" refY="4.5" orient="auto"><path d="M0 0 L8 4.5 L0 9 Z" fill="#425b68"/></marker>
+
+</defs>
+<g font-family="PingFang SC, Noto Sans CJK SC, Microsoft YaHei, sans-serif">
+<rect x="1" y="1" width="638" height="342" rx="16" fill="#f8faf8" stroke="#bacbd1" stroke-width="1"/>
+<text x="24" y="39" fill="#152f40" font-size="24" font-weight="650" text-anchor="start">制备四比特 GHZ 态时，策略能看见什么？</text>
+<rect x="24" y="83" width="248" height="72" rx="10" fill="#e4f4ee" stroke="none" stroke-width="1"/>
+<text x="40" y="113" fill="#00695e" font-size="22" font-weight="650" text-anchor="start">循环 PPO 策略</text>
+<text x="40" y="139" fill="#152f40" font-size="17" font-weight="450" text-anchor="start">用测量记录更新记忆</text>
+<rect x="368" y="83" width="248" height="72" rx="10" fill="#fff0df" stroke="none" stroke-width="1"/>
+<text x="384" y="113" fill="#9c421f" font-size="22" font-weight="650" text-anchor="start">量子系统仿真</text>
+<text x="384" y="139" fill="#152f40" font-size="17" font-weight="450" text-anchor="start">施加驱动，进行测量</text>
+<path d="M272 104H360" stroke="#425b68" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none" marker-end="url(#tip)"/>
+<text x="320" y="86" fill="#425b68" font-size="17" font-weight="550" text-anchor="middle">β、α</text>
+<path d="M492 156V202H148V163" stroke="#425b68" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none" marker-end="url(#tip)"/>
+<rect x="211" y="186" width="218" height="29" rx="1" fill="#f8faf8" stroke="none" stroke-width="1"/>
+<text x="320" y="207" fill="#152f40" font-size="18" font-weight="500" text-anchor="middle">测量设置 α 与新读数</text>
+<path d="M524 156V261H501" stroke="#425b68" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none" marker-end="url(#tip)" stroke-dasharray="5 5"/>
+<rect x="97" y="239" width="397" height="48" rx="8" fill="#edf1fc" stroke="none" stroke-width="1"/>
+<text x="295" y="270" fill="#34579a" font-size="20" font-weight="600" text-anchor="middle">终点用仿真态计算 GHZ 保真度</text>
+<text x="25" y="322" fill="#152f40" font-size="19" font-weight="450" text-anchor="start">β 决定反馈驱动，α 决定下一次测什么。</text>
+</g>
+</svg>

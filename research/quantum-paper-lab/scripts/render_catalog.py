@@ -70,7 +70,12 @@ def bibliography(papers):
             by_task[task_names[0]].extend([f"- [{row['title']}]({url})。{rel['reason']}", "  " + " · ".join(info), ""])
         for task, rows in by_task.items():
             section = task if group == BIBLIOGRAPHY_TOPICS[0] else f"{task}的参照文献"
-            lines += [f"### {section}", "", *rows]
+            lines += [f"### {section}", ""]
+            if group == BIBLIOGRAPHY_TOPICS[0] and task == topics["quantum-machine-learning"]["aliases"][0]:
+                lines += ["![单量子比特分类示意。输入和可调角度控制测得 1 的概率，按阈值给出预测。](assets/quantum-classification.svg)", "",
+                          "图中是一个教学算例。训练时可以用带标签的样本调整 θ，预测时固定 θ。"
+                          "下列论文还涉及生成、校准、时序与分割，各篇的任务和材料范围见条目。", ""]
+            lines.extend(rows)
     return "\n".join(lines)
 
 

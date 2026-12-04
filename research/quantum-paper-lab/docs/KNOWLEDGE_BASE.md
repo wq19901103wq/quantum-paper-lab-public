@@ -6,12 +6,14 @@
 
 从学习问题出发，连接概念、原文、可复用代码和已有结果。当前沿用仓库文档、`catalog/` 与五个方向的报告，不另建一套论文状态。
 
+第一次读可以先看[知识库的三条研究路线](README.md)、[五个算法方向的关系图](RESEARCH_MAP.md)或 [Kimble 物理机制图](KIMBLE_VISUAL_GUIDE.md)。
+
 ## 从这里开始
 
 | 想了解什么 | 入口 | 内容 |
 | --- | --- | --- |
 | AI 与量子计算有哪些论文，某种方法用在哪里 | [逐篇书目](AI_QUANTUM_PAPERS.md)、[实现登记](../PAPERS.md) | 按任务、方法、英文题名、DOI 或 arXiv 编号定位原文，再查已有笔记、代码与运行 |
-| Kimble 实验室做出了哪些结果，相关代码和资料在哪里 | [专题导读](KIMBLE_LAB.md)、[逐篇阅读](KIMBLE_READING_INDEX.md)、[机制图解](KIMBLE_VISUAL_GUIDE.md)、[完整书目](KIMBLE_BIBLIOGRAPHY.md)、[作者资源](KIMBLE_RESOURCES.md) | 四十篇中文笔记连接单光子与腔 QED、量子网络、连续变量、纳米光子和原子输运；保留出版记录、补充、代码、公开电影与教学资料 |
+| Kimble 实验室做出了哪些结果，相关代码和资料在哪里 | [专题导读](KIMBLE_LAB.md)、[逐篇阅读](KIMBLE_READING_INDEX.md)、[机制图解](KIMBLE_VISUAL_GUIDE.md)、[完整书目](KIMBLE_BIBLIOGRAPHY.md)、[作者资源](KIMBLE_RESOURCES.md) | 逐篇笔记连接单光子与腔 QED、量子网络、连续变量、纳米光子和原子输运；保留出版记录、补充、代码、公开电影与教学资料 |
 | 当前问题适合用匹配、搜索、学习还是解码 | [跨专题方法选择](METHOD_SELECTION.md) | 按输出、可用信息、时序与成本选择；七类任务对照、六个案例及可复用代码 |
 | 新论文能给已有研究补充什么 | [本批新论文导读](NEW_PAPERS_2026.md) | Transformer 反馈的历史与训练路线、SAQ 的逻辑类别与约束、atommovr 的损耗下重排选择；正文和源码分别说明 |
 | AI 怎样决定做哪个实验、调哪些参数、测哪里 | [自动实验总览](AUTONOMOUS_EXPERIMENTS.md) | k-agents 流程编排、自旋多阶段调参、DRL 主动测量；任务指标、专家知识与公开代码范围 |

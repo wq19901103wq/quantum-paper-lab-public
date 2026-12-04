@@ -2,15 +2,19 @@
 
 复用已有项目，逐篇接入量子计算与 AI 论文。五个方向的实现均可在本仓库直接浏览。各方向只补任务环境、构建适配和评测接口，算法优先复用现成工程。
 
-用户要求的范围是**仿真复现**。按论文仿真模型、方法、基线、主指标和预算比较结果，硬件搭建、板上测试与真实装置闭环不作为完成条件。作者实验数据的离线重算单列；历史文档中硬件缺项仅说明适用范围，具体进展见[实现问题记录](docs/IMPLEMENTATION_ISSUES.md)。
+![三条阅读路线。用 AI 分析或控制量子系统，用量子电路处理数据，以及 Kimble 的光与原子研究。](docs/assets/research-reading-map.svg)
 
-[文档分类与阅读导航](docs/README.md) · [研究方向与算法分类](docs/RESEARCH_MAP.md) · [公共代码结构](docs/ARCHITECTURE.md) · [代码目录](docs/CODE_INDEX.md)
+[五个实验方向的关系图](docs/RESEARCH_MAP.md) · [AI × 量子计算书目](docs/AI_QUANTUM_PAPERS.md) · [量子机器学习论文](docs/AI_QUANTUM_PAPERS.md#量子机器学习) · [Kimble 时间线与物理机制](docs/KIMBLE_VISUAL_GUIDE.md)
 
-Kimble 专题新增[1995 条件相移笔记](docs/kimble/conditional-phase-shifts-1995.md)，[全文清单](references/kimble/FULLTEXT_STATUS.md)分开出版记录、已保存主文件、补充、勘误与阅读范围。
+[文档导航](docs/README.md) · [公共代码结构](docs/ARCHITECTURE.md) · [源码目录](docs/CODE_INDEX.md)
+
+论文复现以**仿真**为范围。每篇按原文的物理模型、方法、基线、主指标、训练预算和结果选取规则报告进展。用作者实验数据做的离线重算单独列出。[实现问题记录](docs/IMPLEMENTATION_ISSUES.md)
+
+Kimble 专题可从一个具体问题读起：单个原子怎样改变量子光场的相位？[1995 年条件相移实验笔记](docs/kimble/conditional-phase-shifts-1995.md) · [论文全文与阅读范围](references/kimble/FULLTEXT_STATUS.md)
 
 Agent 先读[阅读与数据指南](docs/AGENT_GUIDE.md)，用[机器可读知识索引](catalog/knowledge.json)按主题找文档、论文、实现与运行。[中性原子解码研究](docs/NEUTRAL_ATOM_DECODING.md)整理丢失信息、神经集成、传统基线与作者数据的关系；[作者解码重算报告](directions/qec/NEUTRAL_ATOM_DECODING_COMPARISON.md)给出归档权重推理结果，并区分正式版配置与尚未重建的训练、MLE 求解过程。
 
-[中性原子学习路线](docs/NEUTRAL_ATOM_LEARNING.md)串起光镊、冷却、里德堡门以及[噪声与纠错](docs/NEUTRAL_ATOM_NOISE_QEC.md)，附原文与官方教程；[门指标与比较方法](docs/QUANTUM_GATE_METRICS.md)解释保真度、泄漏及论文基线。[研究知识库](docs/KNOWLEDGE_BASE.md)总结已有工作并连接资料与实现，[实现问题记录](docs/IMPLEMENTATION_ISSUES.md)汇总 35 篇论文的失败、方法差异与缺少条件。
+[中性原子学习路线](docs/NEUTRAL_ATOM_LEARNING.md)串起光镊、冷却、里德堡门以及[噪声与纠错](docs/NEUTRAL_ATOM_NOISE_QEC.md)，附原文与官方教程；[门指标与比较方法](docs/QUANTUM_GATE_METRICS.md)解释保真度、泄漏及论文基线。[研究知识库](docs/KNOWLEDGE_BASE.md)总结已有工作并连接资料与实现，[实现问题记录](docs/IMPLEMENTATION_ISSUES.md)按论文记录失败结果、方法差异与缺少条件。
 
 ## 当前内容
 
@@ -24,7 +28,12 @@ Agent 先读[阅读与数据指南](docs/AGENT_GUIDE.md)，用[机器可读知�
 | [纠错](directions/qec/README.md) | 7 | Stim/PyMatching、作者 BB72 与 BP+OSD、中性原子作者归档权重推理及缓存 MLE 同数据对照 |
 | [编译](directions/compilation/README.md) | 2 | PPO/GINE 自适应编译、固定 pass/搜索同集对照、RLIonS 作者测试 |
 
-[逐篇状态与原因](PAPERS.md) · [源码项目](catalog/projects.json) · [运行索引](catalog/runs.json)。候选与背景状态未改变，离子阱/超导结果不算中性原子实验。PPO 四组方法各续训至 90,112 步，确定性评估均为 0/1,000；[方法与原文对照](directions/rearrangement/PPO_METHOD_COMPARISON.md)整理了实现差异、实际结果和未完成原因。MMH 已完成三尺度、每尺度 20 个本地输入的[分配、同步间距与损耗对照](directions/rearrangement/MINIMAX_COMPARISON.md)：模型存活比例为 87.98%/52.08%/26.04%，原文为 87.51%/91.12%/83.20%；中、大尺度本地损失主要来自移动距离和步数项，作者初态及完整控制条件仍未对齐，全息网络未实现。GraphQEC 神经权重公开但依赖 CUDA；MOT 已完成 PyTorch 兼容移植的原预算训练，TensorFlow 1 轨迹逐位对照未做。
+[逐篇状态与原因](PAPERS.md) · [源码项目](catalog/projects.json) · [运行索引](catalog/runs.json)
+
+<details>
+<summary>展开查看早期仿真与后续对照记录</summary>
+
+PPO 四组方法各续训至 90,112 步，确定性评估均为 0/1,000；[方法与原文对照](directions/rearrangement/PPO_METHOD_COMPARISON.md)整理了实现差异、实际结果和未完成原因。MMH 已完成三尺度、每尺度 20 个本地输入的[分配、同步间距与损耗对照](directions/rearrangement/MINIMAX_COMPARISON.md)：模型存活比例为 87.98%/52.08%/26.04%，原文为 87.51%/91.12%/83.20%；中、大尺度本地损失主要来自移动距离和步数项，作者初态及完整控制条件仍未对齐，全息网络的后续训练见[全息模型对照](directions/rearrangement/HOLOGRAM_AI_COMPARISON.md)。GraphQEC 后续已完成[作者权重的 CPU 推理](directions/qec/GRAPHQEC_COMPARISON.md)；MOT 已完成 PyTorch 兼容移植的原预算训练，TensorFlow 1 轨迹逐位对照未做。
 
 [Tetris 第三方实现与原文对照](directions/rearrangement/TETRIS_COMPARISON.md)已完成两种图案各五规模、共 1,000 个初态：985 个生成计划并通过选中原子回放，15 个原子不足。直接复用 MIT 上游核心和公共 SciPy 基线；记录并行位移、批次数及同输入距离对照，并在归档计划上补算分批连续间距、多余原子阻挡、运动段时间与顺序/Tetris 总时间对照（紧凑 L=32 加速比 5.72、交错 1.89）。未模拟多余原子物理清除、连续碰撞响应或硬件，未把有限样本拟合当成论文复现。
 
@@ -45,6 +54,8 @@ Agent 先读[阅读与数据指南](docs/AGENT_GUIDE.md)，用[机器可读知�
 参考 RL4qcWpc 的分项加权思路，比较 Haar 门目标下占据权重 0、0.1、0.3、1，各两个种子、每组 128 回合；权重 1 的两组复用旧训练，其余六组新增 76,800 步。最终 7/8 组为零驱动、F_Haar=0.4；权重 0 的 seed 1 为 0.399033、泄漏 0.004837，完整门效果没有改善。 较合理的奖励排序仍未转化为训练所得的有效门；所有组的中间输出、最终模型及失败结果已保存，限制见[完整报告](directions/control/RYDBERG_CONTROL_COMPARISON.md)。
 
 参考 Residual Policy Learning 的固定基准加残差结构，完成好脉冲／零脉冲 × 初始探索标准差 0.03／1 × 两种子的 8 组对照，各训练 128 回合。好脉冲配合小幅探索，最终完整门 F_Haar 从 0.804310 提高到 0.974731/0.962333；其余六组最终约为 0.4。总时长仍为 0.4 μs，真实衰减与有限相互作用保持开启。 两组改善结果的泄漏由约 0.20% 升至 2.27%/2.43%，旧脉冲搜索成本单列。配对组统一使用含时间观测及零初始化均值末层，旧训练仅作历史背景；一个旧脉冲和两个种子不能证明鲁棒性，仍非原论文复现。[本轮完整结果与中间曲线](directions/control/RYDBERG_CONTROL_COMPARISON.md)。
+
+</details>
 
 ## 取得完整仓库
 

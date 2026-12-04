@@ -1,6 +1,16 @@
 # 编译与调度
 
-[代码目录](CODE_INDEX.md) · [2 篇逐篇状态](PAPERS.md) · [早期运行记录（节选）](RESULTS.md) · [第三方来源与许可](THIRD_PARTY.md)。4 项运行记录；总仓库 checkout 内可查看[体系文档](../../docs/README.md)。
+## 同一个量子电路，先做哪一步优化？
+
+![GINE 图网络编码门与连线，PPO 策略选择改写或停止。每次改写后再作决定。](figures/adaptive-passes.svg)
+
+编译要保持电路的理想作用。这个例子用原生双比特门数衡量改写收益，训练时还计每一步的代价。实现沿用作者的编译操作、奖励和搜索，在本地小电路上比较固定流程、搜索与学习策略。
+
+[算法源码](scripts/adaptive_compilation.py) · [和原论文的对照](ADAPTIVE_COMPILATION_COMPARISON.md) · [逐方法编译结果](results/adaptive-20261028-r2/metrics.json)
+
+## 本方向的实现与运行
+
+[代码目录](CODE_INDEX.md) · [逐篇实现登记](PAPERS.md) · [早期运行记录（节选）](RESULTS.md) · [第三方来源与许可](THIRD_PARTY.md)。总仓库 checkout 内可查看[体系文档](../../docs/README.md)。
 
 - **PPO/GINE 自适应 pass 选择**：直接复用作者 pass、奖励与搜索，以 SB3/PyG 补齐本地小规模训练；同集比较固定流程、搜索和三个策略 seed 的训练前后结果。[方法与原文对照](ADAPTIVE_COMPILATION_COMPARISON.md)列出完整设置与限制。
 - **tket 优化 pass**：3 种 pass × 8 电路；保留早期工具基线，与上述训练任务分开记录。

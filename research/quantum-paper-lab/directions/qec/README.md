@@ -1,10 +1,20 @@
 # 纠错与神经解码
 
+## 怎样从多轮有噪测量判断逻辑信息是否翻转？
+
+![AlphaQubit 在一轮内整合各稳定子的读数，用循环隐状态连接各轮，在终止测量后预测逻辑翻转。](figures/alphaqubit-rounds.svg)
+
+稳定子测量提供错误的线索。同一轮里，Transformer 让不同位置交换信息。到了下一轮，它将新读数和上一轮留下的状态合并。这里的独立实现使用作者公开 Pauli+ 数据做短训练，论文的预训练和原条件基线仍见对照报告。
+
+[算法源码](scripts/alphaqubit_model.py) · [和原论文的对照](ALPHAQUBIT_COMPARISON.md) · [测试集逻辑错误率](results/alphaqubit-diagnostic-20261102/metrics.json)
+
+## 本方向的实现与运行
+
 [代码目录](CODE_INDEX.md)；总仓库 checkout 内可查看[体系文档](../../docs/README.md)。
 
 `scripts/decoder_metrics.py` 共用按 shot 计数的逻辑块错误与 Wilson 区间；码构造、噪声和各解码算法分别保留。Snowflake 的连续流另按每 d 轮逻辑翻转频率统计，不套用独立 shot 的区间。
 
-复用已有库和作者工程，分别保留基线、作者部分复现与本地参考实现。16 项记录；[7 篇逐篇状态](PAPERS.md) · [早期运行记录（节选）](RESULTS.md) · [第三方来源与许可](THIRD_PARTY.md)。
+复用已有库和作者工程，分别保留基线、作者部分复现与本地参考实现。[逐篇实现登记](PAPERS.md) · [早期运行记录（节选）](RESULTS.md) · [第三方来源与许可](THIRD_PARTY.md)。
 
 - **中性原子作者归档解码**：复用 Zenodo 的全部 100 个模型，重算四轮、d=3/5 的六种方法，12 项 LEPR 和 6 项抑制比与归档一致，并重画 Fig. 2d/2e；2e 保留作者原图及只修正阴影引用的图。MLE 使用缓存，未重新训练或运行求解器；正式版与归档配置不同。见[结果与限制](NEUTRAL_ATOM_DECODING_COMPARISON.md)和[运行约定](NEUTRAL_ATOM_DECODING_PROTOCOL.md)。
 - **ED8a 轮数仿真**：按论文 Pauli 噪声模型描述，复用 Stim/PyMatching 完成 d=3/5/7/9、1–20 轮、2,560 万 shots。d3/d5 的绝对水平和四→二十轮变化与原图不符，另两组较接近；未分解匹配图的端点诊断能让三组 20 轮比值进入读图范围，但作者配置未确认，“最多约 17%”仍未完整重现。它不包含神经/MLE 比较；见[主报告](NEUTRAL_ATOM_DECODING_COMPARISON.md)与[原始指标](results/neutral-atom-rounds-20261101/metrics.json)。

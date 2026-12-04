@@ -1,10 +1,20 @@
 # 实验控制与自动优化
 
+## 只有测量读数时，怎样决定下一步驱动？
+
+![循环策略用测量设置和读数更新记忆，给仿真器下一步驱动和测量设置。终点用仿真态评估 GHZ 保真度。](figures/measurement-feedback.svg)
+
+目标是让四个量子比特处于 `|0000⟩` 与 `|1111⟩` 的等权同相叠加态。策略根据连续测量记录选择动作，完整量子态只在仿真器内演化。报告解释了为什么已有训练会停在接近初态的保真度。
+
+[算法源码](scripts/measurement_ppo.py) · [和原论文的对照](MEASUREMENT_FEEDBACK_COMPARISON.md) · [反馈探索对照的终点保真度](results/measurement-ghz4-early-exploration-20261104/final-comparison/comparison.json)
+
+## 本方向的实现与运行
+
 [代码目录](CODE_INDEX.md)；总仓库 checkout 内可查看[体系文档](../../docs/README.md)。
 
 `scripts/optimization.py` 共用目标函数、真实调用预算与最优值轨迹，六种搜索方法继续复用现成库；腔冷却和脉冲控制保留各自任务。
 
-复用已有库和作者工程，实际运行从[运行目录](../../catalog/runs.json)读取。[10 篇逐篇状态](PAPERS.md) · [早期运行记录（节选）](RESULTS.md) · [第三方来源与许可](THIRD_PARTY.md)。
+复用已有库和作者工程，实际运行从[运行目录](../../catalog/runs.json)读取。[逐篇实现登记](PAPERS.md) · [早期运行记录（节选）](RESULTS.md) · [第三方来源与许可](THIRD_PARTY.md)。
 
 - **自旋全自动调参**：已沿作者程序完成共振定位、指定重复/替代振荡拟合与全部归档计时的离线重算；保留拟合失败及正式表/计时差异，未完成整篇论文仿真。[结果、原输出对照与范围](SPIN_TUNING_COMPARISON.md)。
 

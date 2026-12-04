@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" xml:lang="zh-CN" width="640" height="313" viewBox="0 0 640 313" role="img" aria-labelledby="title desc">
+<title id="title">自适应编译的改写与停止</title>
+<desc id="desc">图网络编码电路，策略在编译操作和停止之间选择。改写后可再次决策，评估两比特门缩减并检查电路等价。</desc>
+<defs>
+  <marker id="tip" markerUnits="userSpaceOnUse" markerWidth="9" markerHeight="9" refX="7" refY="4.5" orient="auto"><path d="M0 0 L8 4.5 L0 9 Z" fill="#425b68"/></marker>
+
+</defs>
+<g font-family="PingFang SC, Noto Sans CJK SC, Microsoft YaHei, sans-serif">
+<rect x="1" y="1" width="638" height="311" rx="16" fill="#f8faf8" stroke="#bacbd1" stroke-width="1"/>
+<text x="24" y="39" fill="#152f40" font-size="25" font-weight="650" text-anchor="start">编译策略怎样决定下一步？</text>
+<path d="M35 94H190" stroke="#34579a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<path d="M35 119H190" stroke="#34579a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<path d="M35 144H190" stroke="#34579a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<rect x="56" y="83" width="22" height="22" rx="2" fill="#edf1fc" stroke="#34579a" stroke-width="1.8"/>
+<path d="M107 94V144" stroke="#34579a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<circle cx="107" cy="94" r="5" fill="#34579a" stroke="none" stroke-width="1"/>
+<circle cx="107" cy="144" r="8" fill="#f8faf8" stroke="#34579a" stroke-width="2"/>
+<path d="M101 144H113 M107 138V150" stroke="#34579a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<rect x="142" y="108" width="22" height="22" rx="2" fill="#edf1fc" stroke="#34579a" stroke-width="1.8"/>
+<text x="111" y="184" fill="#34579a" font-size="19" font-weight="650" text-anchor="middle">当前电路</text>
+<path d="M199 117H240" stroke="#425b68" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none" marker-end="url(#tip)"/>
+<rect x="248" y="82" width="177" height="72" rx="10" fill="#edf1fc" stroke="none" stroke-width="1"/>
+<text x="264" y="112" fill="#34579a" font-size="22" font-weight="650" text-anchor="start">GINE 图网络</text>
+<text x="264" y="138" fill="#152f40" font-size="17" font-weight="450" text-anchor="start">编码门与连线</text>
+<path d="M427 117H460" stroke="#425b68" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none" marker-end="url(#tip)"/>
+<rect x="467" y="82" width="150" height="72" rx="10" fill="#e4f4ee" stroke="none" stroke-width="1"/>
+<text x="483" y="112" fill="#00695e" font-size="22" font-weight="650" text-anchor="start">PPO 策略</text>
+<text x="483" y="138" fill="#152f40" font-size="17" font-weight="450" text-anchor="start">选操作或停止</text>
+<path d="M520 155V224H111V195" stroke="#425b68" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none" marker-end="url(#tip)"/>
+<rect x="188" y="206" width="254" height="31" rx="1" fill="#f8faf8" stroke="none" stroke-width="1"/>
+<text x="315" y="228" fill="#152f40" font-size="18" font-weight="500" text-anchor="middle">执行选中的改写，更新电路</text>
+<path d="M585 155V268H507" stroke="#425b68" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none" marker-end="url(#tip)"/>
+<text x="563" y="255" fill="#425b68" font-size="16" font-weight="550" text-anchor="middle">停止</text>
+<rect x="124" y="246" width="376" height="45" rx="8" fill="#fff0df" stroke="none" stroke-width="1"/>
+<text x="312" y="275" fill="#9c421f" font-size="20" font-weight="650" text-anchor="middle">比较优化前后的原生双比特门数</text>
+</g>
+</svg>

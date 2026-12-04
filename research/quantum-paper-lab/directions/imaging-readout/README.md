@@ -1,10 +1,20 @@
 # 成像、光镊生成与读出
 
+## 一张荧光图像里，哪些位点有原子？
+
+![在已知位点计算荧光图像分数，用校准阈值把测试位点判为有原子或空位。](figures/occupancy-readout.svg)
+
+亮点的位置与强度提供占据信息。图中用九个位点演示判定过程。链接中的高斯成像基线与作者光学模拟器使用不同的成像条件，对照报告分别给出两者的误检与漏检。
+
+[算法源码](scripts/atom_detection.py) · [和原论文的对照](ATOM_DETECTION_COMPARISON.md) · [高斯基线的检测误差](results/local-atom-detection/metrics.json)
+
+## 本方向的实现与运行
+
 [代码目录](CODE_INDEX.md)；总仓库 checkout 内可查看[体系文档](../../docs/README.md)。
 
 `scripts/detection_protocol.py` 共用校准/测试输入、阈值选择与 FP/FN 统计；各重建算法只负责生成分数。光场优化仍使用独立的 slmsuite 接口。
 
-复用已有库和作者工程，已运行 22 项记录。[7 篇逐篇状态](PAPERS.md) · [早期运行记录（节选）](RESULTS.md) · [第三方来源与许可](THIRD_PARTY.md)。
+复用已有库和作者工程，已运行的任务见下方各条。[逐篇实现登记](PAPERS.md) · [早期运行记录（节选）](RESULTS.md) · [第三方来源与许可](THIRD_PARTY.md)。
 
 - **五种传统图像检测方法**：16 张校准图、32 张测试图；阈值仅在校准集选择。 固定 PSF 非负线性拟合不是论文迭代 Gauss–Newton；输入不是论文 EMCCD 模拟器。
 - **slmsuite GS / WGS**：3 种算法 × 2 种目标阵列，共 6 组相位优化。 128×128 数值演示；未实现 U-Net、相机闭环或 SLM 实验。
