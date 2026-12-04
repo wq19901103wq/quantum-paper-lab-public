@@ -2,15 +2,15 @@
 
 更新：2026-12-04。[阅读索引](../../docs/KIMBLE_READING_INDEX.md) · [书目](../../docs/KIMBLE_BIBLIOGRAPHY.md) · [逐文件 JSON](fulltext-status.json)
 
-257 条出版记录均已查过主文件入口。其中 213 条已保存匹配主文件，43 条仍缺主文，另有 1 条独立勘误记录。
+257 条出版记录均已查过主文件入口。其中 214 条已保存匹配主文件，42 条仍缺主文，另有 1 条独立勘误记录。
 
 | 出版时段 | 出版记录 | 有匹配主文件 | 仅存补充 | 尚无匹配文件 | 独立勘误 |
 | --- | ---: | ---: | ---: | ---: | ---: |
 | 1973–1988 | 39 | 28 | 0 | 11 | 0 |
-| 1989–2020 | 218 | 185 | 1 | 31 | 1 |
-| 合计 | 257 | 213 | 1 | 42 | 1 |
+| 1989–2020 | 218 | 186 | 1 | 30 | 1 |
+| 合计 | 257 | 214 | 1 | 41 | 1 |
 
-213 条有主文件的记录包括 177 条期刊等文章（书目类型 `article`）、32 条书籍章节、3 条专著和 1 条教学资料。逐文件清单有 338 项，按 SHA-256 去重为 335 份。其中 309 项为匹配主文件（含同一条目的不同版本），23 项为补充、4 项为勘误、2 项为分别发表的关联作品。PDF 页数含出版封面等附页。
+214 条有主文件的记录包括 178 条期刊等文章（书目类型 `article`）、32 条书籍章节、3 条专著和 1 条教学资料。逐文件清单有 339 项，按 SHA-256 去重为 336 份。其中 310 项为匹配主文件（含同一条目的不同版本），23 项为补充、4 项为勘误、2 项为分别发表的关联作品。PDF 页数含出版封面等附页。
 
 原书目及其关联理论论文已有 41 篇中文笔记，其中 34 篇通读、7 篇选读。相关团队另有 22 篇笔记。此次核对早期文献只登记文件身份与出处，原有阅读范围见[逐篇阅读索引](../../docs/KIMBLE_READING_INDEX.md)。
 
@@ -53,9 +53,11 @@
 
 驻波腔双稳态记录还收录一份 1983 年勘误。1988 年几何相位记录所附的作者答复与 1989 年独立条目的 PDF 具有相同 SHA-256，按原出版记录归类。[驻波腔勘误](https://authors.library.caltech.edu/api/records/9zsaw-5h828/files/GRAol82corr.pdf/content) · [作者答复的独立记录](https://authors.library.caltech.edu/records/42xtt-ty743)
 
-11 条早期章节在 Caltech 文件接口返回 403，出版社的 PDF 入口返回 HTML，OpenAlex 未列出 PDF。另按 DOI 重查 1989–2020 年仍缺主文的 32 条记录，唯一列出的候选是独立的光子阻塞理论预印本。各次查询的入口和结果见[逐条记录](fulltext-status.json)。
+11 条早期章节在 Caltech 文件接口返回 403，出版社的 PDF 入口返回 HTML，OpenAlex 未列出 PDF。此前按 DOI 查找了 1989–2020 年当时仍缺主文的 32 条记录，唯一列出的候选是独立的光子阻塞理论预印本。各次查询的入口和结果见[逐条记录](fulltext-status.json)。
 
 ## 12 月 4 日续补
+
+- **囚禁离子的确定性量子隐形传态**。Kimble 与 van Enk 在 2004 年 Nature 述评《Push-button teleportation》中比较 Riebe 团队的钙离子实验与 Barrett 团队的铍离子实验。已取得第 712–713 页，第二页图 1 依次画出纠缠制备、待传态的准备、联合测量和接收端按测量结果所做的操作。[两页原文](https://www-users.york.ac.uk/~sb54/news04/pr0127.pdf) · [DOI](https://doi.org/10.1038/429712a)
 
 - 新增 2009 年 [Neoclassical Light – An Assessment of the Voyage into Hilbert Space](https://doi.org/10.1088/1742-6596/196/1/012015) 的 IOP 正式全文：9 页 PDF，含 1 页出版封面与 8 页正文；题名、作者及 DOI 相符。已通读正文 §§1–7 并查看两幅原图。[中文笔记](../../docs/kimble/neoclassical-light-2009.md)
 - 重试 29 个尚缺正文的出版社 PDF 入口，均返回 HTML 或访问限制。实验室旧站的 [出版列表 XML](https://www.its.caltech.edu/~qoptics/publications_newest.xml) 仍可访问；2017 展望与 2005 光子阻塞实验的分享链接本次均返回空响应。
@@ -75,10 +77,9 @@
 | 年份 | 原书目题名 | 当前情况 |
 | --- | --- | --- |
 | 2017-01 | [Quantum optics, what next?](https://authors.library.caltech.edu/records/rzyx2-f9q44) | 尚缺主文件，article |
-| 2005-08-19 | [Comment on "Quantum State Transfer Between Matter and Light"](https://authors.library.caltech.edu/records/tywfb-83968) | 尚缺主文件，article |
+| 2005-08-19 | [Comment on "Quantum State Transfer Between Matter and Light"](https://authors.library.caltech.edu/records/tywfb-83968) | 仍缺评论全文。[同期刊页](https://www.ocf.berkeley.edu/~jfkihlstrom/PDFs/2000s/2005/FreydLetter_Science.pdf)仅刊评论与回应的摘要，[2004 年预印本](https://arxiv.org/pdf/quant-ph/0410092)是被评论的实验论文。 |
 | 2005-07-07 | [Photon blockade in an optical cavity with one trapped atom](https://authors.library.caltech.edu/records/ev7p1-k4c06) | 仅存实验补充，主文在线选读，article |
 | 2004-10 | [Quantum Information Processing in Cavity-QED](https://authors.library.caltech.edu/records/dn0ef-kxm68) | 尚缺主文件，article |
-| 2004-06-17 | [Quantum physics:  Push-button teleportation](https://authors.library.caltech.edu/records/vpd8r-7tm37) | 尚缺主文件，article |
 | 2003 | [Teleportation of Continuous Quantum Variables](https://authors.library.caltech.edu/records/9yb58-0v867) | 尚缺主文件，book_section |
 | 2003 | [Leonard Mandel Symposium](https://authors.library.caltech.edu/records/9mt9p-85x62) | 尚缺主文件，book_section |
 | 2003 | [Experimental Realization of Continuous Variable Teleportation](https://authors.library.caltech.edu/records/s4q6m-rak30) | 尚缺主文件，book_section |
@@ -87,7 +88,7 @@
 | 2003 | [A Thumb-Nail Sketch of the Career of Professor Leonard Mandel](https://authors.library.caltech.edu/records/2v25r-ty056) | 尚缺主文件，book_section |
 | 2000 | [Teleporting an Atomic Wavepacket](https://authors.library.caltech.edu/records/9qv73-2zx70) | 尚缺主文件，book_section |
 | 2000 | [Quantum Networks for Distributed Quantum Information Processing](https://authors.library.caltech.edu/records/q2b1f-3vk31) | 尚缺主文件，book_section |
-| 2000 | [Dense Coding for Continuous Variables](https://authors.library.caltech.edu/records/wg0at-dgk67) | 尚缺主文件，book_section |
+| 2000 | [Dense Coding for Continuous Variables](https://authors.library.caltech.edu/records/wg0at-dgk67) | 仍缺第 95–103 页的书章。作者网站提供的[同题期刊版](https://www-users.york.ac.uk/~sb54/papers/BJ99.pdf)已在[独立书目](https://authors.library.caltech.edu/records/ar1s5-xbt97)收录。 |
 | 1999 | [Quantum Teleportation](https://authors.library.caltech.edu/records/hpxsa-btx06) | 尚缺主文件，book_section |
 | 1999 | [Physical Implementations for Quantum Communication in Quantum Networks](https://authors.library.caltech.edu/records/qw0qz-05a96) | 尚缺主文件，book_section |
 | 1999 | [Cavity QED — where's the Q?](https://authors.library.caltech.edu/records/gt8tz-31r10) | 尚缺主文件，book_section |

@@ -29,21 +29,21 @@
     "bibliography_records": 257,
     "requested_records": 257,
     "record_status": {
-      "main_file_saved": 213,
-      "no_main_file": 42,
+      "main_file_saved": 214,
+      "no_main_file": 41,
       "correction_saved": 1,
       "supplement_only": 1
     },
-    "saved_files": 338,
-    "unique_sha256": 335,
+    "saved_files": 339,
+    "unique_sha256": 336,
     "file_roles": {
-      "main": 309,
+      "main": 310,
       "supplement": 23,
       "correction": 4,
       "different_paper": 2
     },
     "main_records_by_bibliography_type": {
-      "article": 177,
+      "article": 178,
       "book_section": 32,
       "monograph": 3,
       "teaching_resource": 1
@@ -7027,6 +7027,24 @@
           "status": 200,
           "checked_at": "2026-12-04",
           "outcome": "no_pdf_location"
+        },
+        {
+          "url": "https://www.ocf.berkeley.edu/~jfkihlstrom/PDFs/2000s/2005/FreydLetter_Science.pdf",
+          "status": 200,
+          "bytes": 279689,
+          "is_pdf": true,
+          "checked_at": "2026-12-04",
+          "outcome": "rejected_incomplete_article",
+          "note": "Science 第 1187 页仅刊评论和回应的摘要，另列全文入口 1187b 与 1187c。"
+        },
+        {
+          "url": "https://arxiv.org/pdf/quant-ph/0410092",
+          "status": 200,
+          "bytes": 216174,
+          "is_pdf": true,
+          "checked_at": "2026-12-04",
+          "outcome": "rejected_different_paper",
+          "note": "此预印本是 Matsukevich 与 Kuzmich 的 2004 年实验论文，van Enk 与 Kimble 的评论另于 2005 年刊出。"
         }
       ],
       "previous_acquisition_status": "no_downloaded_fulltext",
@@ -7948,7 +7966,23 @@
       "period": "1989-2020",
       "record_url": "https://authors.library.caltech.edu/records/vpd8r-7tm37",
       "doi": "10.1038/429712a",
-      "files": [],
+      "files": [
+        {
+          "name": "push-button-teleportation-2004.pdf",
+          "url": "https://www-users.york.ac.uk/~sb54/news04/pr0127.pdf",
+          "acquired": "downloaded",
+          "bytes": 419042,
+          "sha256": "7165c71bfa9c76dccd4eb1eee2e15bfc454cdda9a960ca84fd8d9e98287a81fc",
+          "md5": "0f738fa48859c391a56021b3682c248b",
+          "pages": 2,
+          "role": "main",
+          "identity": "title_authors_and_printed_page_range",
+          "status": "saved",
+          "checked_at": "2026-12-04",
+          "acquired_by": "2026-12-04",
+          "version_note": "约克大学网站保存的 Nature 刊页。第 712 页有题名和两位作者，第 713 页有图 1、结尾及参考文献 1–9。两页保留期刊相邻栏目的片段。"
+        }
+      ],
       "attempts": [
         {
           "url": "https://authors.library.caltech.edu/api/records/vpd8r-7tm37",
@@ -7959,6 +7993,15 @@
           "status": 200,
           "checked_at": "2026-12-04",
           "outcome": "no_pdf_location"
+        },
+        {
+          "url": "https://www-users.york.ac.uk/~sb54/news04/pr0127.pdf",
+          "status": 200,
+          "bytes": 419042,
+          "is_pdf": true,
+          "checked_at": "2026-12-04",
+          "outcome": "matching_main_saved",
+          "note": "题名、作者及卷页与书目相符，已保存两页期刊版。"
         }
       ],
       "previous_acquisition_status": "no_downloaded_fulltext",
@@ -7979,7 +8022,7 @@
         ],
         "related_identifiers": []
       },
-      "status": "no_main_file",
+      "status": "main_file_saved",
       "source_id": "kimble-publication-vpd8r-7tm37",
       "reading_level": "bibliography-only",
       "reading_document_ids": []
@@ -11365,6 +11408,15 @@
           "status": 200,
           "checked_at": "2026-12-04",
           "outcome": "no_pdf_location"
+        },
+        {
+          "url": "https://www-users.york.ac.uk/~sb54/papers/BJ99.pdf",
+          "status": 200,
+          "bytes": 166031,
+          "is_pdf": true,
+          "checked_at": "2026-12-04",
+          "outcome": "rejected_different_paper",
+          "note": "作者提供的是同题期刊版（Phys. Rev. A 61, 042302），对应独立书目 authors:ar1s5-xbt97。目标书章页码为 95–103。"
         }
       ],
       "previous_acquisition_status": "no_downloaded_fulltext",
