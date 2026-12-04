@@ -1,0 +1,99 @@
+{
+  "status": "passed",
+  "paper_reproduced": false,
+  "command": [
+    "scripts/diagnose_ghz_exploration.py",
+    "results/measurement-ghz4-born-exact-full-20261104",
+    "--output",
+    "results/measurement-ghz4-exploration-20261104"
+  ],
+  "created_at": "2026-11-04T11:46:34.879502+00:00",
+  "source_sha256": {
+    "results/measurement-ghz4-born-exact-full-20261104/settings.json": "fbb39f212a939da64ba8c4d028b5d30b2bb90f922677615553a06a4cdecfa3ae",
+    "results/measurement-ghz4-born-exact-full-20261104/checkpoint.msgpack": "b298fcfe7cd17e56bdfe664e1f711da341f03ea7a1e2ef06b703425775ebe908",
+    "results/measurement-ghz4-born-exact-full-20261104/evaluation.npz": "71fdd078ec79825ce6be51a37512799c0f59dedc1f0ebfcab4a0eed20c2db534",
+    "results/measurement-ghz4-born-exact-full-20261104/progress.jsonl": "03a92208494d849f3509b7fb8b205b2b1197235be3e211d3186a698f59b1398f"
+  },
+  "code_sha256": {
+    "diagnose_ghz_exploration.py": "3b24400e8e5f5b0de7b97e00c3b0e0f27e33db716f1ed0d774b0a6efd6c1189e",
+    "measurement_feedback.py": "d32379baa7b6ca27f2500efdbaf21fd430c099bed2867ded45731651e3091ebc",
+    "measurement_ppo.py": "a7dbdd4c7957ea970836eedf6d1757db553b716614a4d9179cc1f76c4ce9976a",
+    "diagnose_ghz_stagnation.py": "1ebcfba0e082b118f73e59249a8ec639444e2b3d09b1413aec7dd0b6117388cc"
+  },
+  "versions": {
+    "jax": "0.4.28",
+    "jaxlib": "0.4.28",
+    "flax": "0.8.4",
+    "optax": "0.2.2",
+    "numpy": "1.26.4"
+  },
+  "physical": {
+    "task": "ghz4",
+    "interaction": 3.0,
+    "periodic": false,
+    "dt": 0.2,
+    "strength": 0.3,
+    "gamma_time": 0.6,
+    "admixture": 0.1,
+    "measurement_rule": "born_exact"
+  },
+  "base_ppo": {
+    "envs": 512,
+    "updates": 20000,
+    "epochs": 4,
+    "minibatches": 4,
+    "learning_rate": 5e-05,
+    "discount": 0.995,
+    "gae_lambda": 0.95,
+    "actor_clip": 0.05,
+    "value_clip": 0.5,
+    "value_coefficient": 1.0,
+    "max_grad_norm": 0.3,
+    "action_rule": "mean_clip",
+    "feedback_std_floor": 0.0
+  },
+  "feedback_std_floors": {
+    "normal": 0.0,
+    "floor03": 0.3
+  },
+  "continuation_updates": 1000,
+  "continuation_seeds": [
+    20261106,
+    20261107
+  ],
+  "new_training_episodes": 2048000,
+  "new_training_steps": 20480000,
+  "evaluation_seeds": [
+    200042,
+    300042
+  ],
+  "evaluation_episodes_per_seed": 1000,
+  "optimizer": "Both arms: same archived final weights, fresh Adam/step0, LR5e-5 annealed over 20000 updates",
+  "reward": "Original S10 terminal single-shot reward; no entropy bonus or reward changes",
+  "intervention": "Hard std floor .3 on beta only, in BOTH sampling and likelihood; alpha untouched. Variance gradient zero below floor; means still learn.",
+  "rationale": ".3 is a preset local scale, about 5-7 times archived beta std and below initial std~1; not a paper parameter; no sweep.",
+  "selection": "All preset train seeds, final update1000 only, all test trajectories; no early stopping/model selection",
+  "primary": "Fidelity and energy under each training arm sampling rule; compare floor03 vs normal for each continuation seed",
+  "secondary": "Cross-evaluate every weight set under both rules; P0000/P1111/coherence and F>.500001 diagnose GHZ formation; fixed policies compared with paired test streams",
+  "uncertainty": "Trajectory SE conditional on each trained policy; two continuation seeds share one trained starting policy, not independent full runs",
+  "scope": "Local recovery from a collapsed final model. Cannot establish whether preventing early contraction would work, or exhaust exploration scales/budgets.",
+  "references": [
+    {
+      "url": "https://spinningup.openai.com/en/latest/algorithms/ppo.html",
+      "section": "Exploration vs. Exploitation",
+      "use": "PPO stochastic exploration can shrink and become trapped; motivation only"
+    },
+    {
+      "url": "https://iclr-blog-track.github.io/2022/03/25/ppo-implementation-details/",
+      "use": "Gaussian policy and unclipped-action likelihood; no new upstream code copied"
+    },
+    {
+      "url": "https://github.com/luchris429/purejaxrl/tree/31756b197773a52db763fdbe6d635e4b46522a73",
+      "use": "Existing local recurrent PPO implementation reused"
+    }
+  ],
+  "archived_evaluation_exactly_reproduced": true,
+  "elapsed_seconds": 2061.2378171670134,
+  "source_files_unchanged": true,
+  "completed_updates": 4000
+}

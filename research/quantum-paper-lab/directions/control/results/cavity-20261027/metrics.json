@@ -1,0 +1,353 @@
+{
+  "scope": "author frozen-controller simulation smoke; not full statistical reproduction",
+  "physics_version": "domokos-corrected-v5",
+  "packaged_data_summary": [
+    {
+      "scenario": "nominal",
+      "family": "mlp",
+      "retention_percent": 92.60000000000001,
+      "energy_uK": 119.22412486425512
+    },
+    {
+      "scenario": "nominal",
+      "family": "mlp_large",
+      "retention_percent": 92.56,
+      "energy_uK": 104.42540187990573
+    },
+    {
+      "scenario": "nominal",
+      "family": "affine",
+      "retention_percent": 93.22,
+      "energy_uK": 144.25906987478277
+    },
+    {
+      "scenario": "nominal",
+      "family": "differentiator",
+      "retention_percent": 91.3,
+      "energy_uK": 135.67796662482598
+    },
+    {
+      "scenario": "nominal",
+      "family": "kalman",
+      "retention_percent": 88.9,
+      "energy_uK": 131.9602520113028
+    },
+    {
+      "scenario": "nominal",
+      "family": "particle",
+      "retention_percent": 92.54,
+      "energy_uK": 92.83444629750456
+    },
+    {
+      "scenario": "hot_delta12p5",
+      "family": "mlp",
+      "retention_percent": 82.74000000000001,
+      "energy_uK": 199.2168686292462
+    },
+    {
+      "scenario": "hot_delta12p5",
+      "family": "mlp_large",
+      "retention_percent": 82.6,
+      "energy_uK": 167.24087945008563
+    },
+    {
+      "scenario": "hot_delta12p5",
+      "family": "affine",
+      "retention_percent": 81.8,
+      "energy_uK": 229.62967535116582
+    },
+    {
+      "scenario": "hot_delta12p5",
+      "family": "differentiator",
+      "retention_percent": 83.4,
+      "energy_uK": 219.66960213198342
+    },
+    {
+      "scenario": "hot_delta12p5",
+      "family": "kalman",
+      "retention_percent": 82.7,
+      "energy_uK": 228.7095797723044
+    },
+    {
+      "scenario": "hot_delta12p5",
+      "family": "particle",
+      "retention_percent": 86.04,
+      "energy_uK": 210.28126302508736
+    },
+    {
+      "scenario": "hot_delta12p5",
+      "family": "none",
+      "retention_percent": 90.9,
+      "energy_uK": 454.7817405086023
+    }
+  ],
+  "packaged_data_note": "Recomputed from author data, not fresh experimental measurements",
+  "checksums": {
+    "actors.npz": "9238fd23baa5487e9532ef046e44b747c7f18cb17e22d2364f2b6887cf824c0f",
+    "evaluations.npz": "4e9a6fcae900dc6a1ed6ab9f7481da3a70b59ba065db7d64b9edb358fd7565a8",
+    "operations.json": "4cf2053b682bdae27aa92971a8903e58168a0bb7f4e45d5ca2dc5969348882c1",
+    "tuning.json": "cee6b7ed63e894eb02128e926029a00699ba7c32dac85607b072cb3c728417c2"
+  },
+  "episodes": [
+    {
+      "policy_id": "mlp_11_nominal",
+      "family": "mlp",
+      "scenario": "nominal",
+      "seed": 3000000,
+      "reward": 334.90848494627,
+      "retained": true,
+      "steps": 106,
+      "last_axial_energy_uK": 16.088179961947162
+    },
+    {
+      "policy_id": "mlp_11_nominal",
+      "family": "mlp",
+      "scenario": "nominal",
+      "seed": 3000001,
+      "reward": 270.9782058086013,
+      "retained": false,
+      "steps": 106,
+      "last_axial_energy_uK": 1244.2280739967434
+    },
+    {
+      "policy_id": "mlp_large_11_nominal",
+      "family": "mlp_large",
+      "scenario": "nominal",
+      "seed": 3000000,
+      "reward": 347.79400198522507,
+      "retained": true,
+      "steps": 106,
+      "last_axial_energy_uK": 12.879615866991324
+    },
+    {
+      "policy_id": "mlp_large_11_nominal",
+      "family": "mlp_large",
+      "scenario": "nominal",
+      "seed": 3000001,
+      "reward": 392.8825705499585,
+      "retained": true,
+      "steps": 106,
+      "last_axial_energy_uK": 20.926880596607404
+    },
+    {
+      "policy_id": "affine_11_nominal",
+      "family": "affine",
+      "scenario": "nominal",
+      "seed": 3000000,
+      "reward": 365.414461738159,
+      "retained": true,
+      "steps": 106,
+      "last_axial_energy_uK": 36.74830877989624
+    },
+    {
+      "policy_id": "affine_11_nominal",
+      "family": "affine",
+      "scenario": "nominal",
+      "seed": 3000001,
+      "reward": 185.15757465799112,
+      "retained": true,
+      "steps": 106,
+      "last_axial_energy_uK": 48.70578923567855
+    },
+    {
+      "policy_id": "differentiator_nominal",
+      "family": "differentiator",
+      "scenario": "nominal",
+      "seed": 3000000,
+      "reward": 320.1205417930305,
+      "retained": true,
+      "steps": 106,
+      "last_axial_energy_uK": 31.209157394090415
+    },
+    {
+      "policy_id": "differentiator_nominal",
+      "family": "differentiator",
+      "scenario": "nominal",
+      "seed": 3000001,
+      "reward": 422.9205791727305,
+      "retained": true,
+      "steps": 106,
+      "last_axial_energy_uK": 2.4329722923354065
+    },
+    {
+      "policy_id": "kalman_nominal",
+      "family": "kalman",
+      "scenario": "nominal",
+      "seed": 3000000,
+      "reward": 337.9808861439847,
+      "retained": true,
+      "steps": 106,
+      "last_axial_energy_uK": 43.29451155401747
+    },
+    {
+      "policy_id": "kalman_nominal",
+      "family": "kalman",
+      "scenario": "nominal",
+      "seed": 3000001,
+      "reward": 400.29233132090445,
+      "retained": true,
+      "steps": 106,
+      "last_axial_energy_uK": 28.46532592264728
+    },
+    {
+      "policy_id": "particle_nominal_rng41026",
+      "family": "particle",
+      "scenario": "nominal",
+      "seed": 3000000,
+      "reward": 361.0199177139124,
+      "retained": true,
+      "steps": 106,
+      "last_axial_energy_uK": 2.9877824740740846
+    },
+    {
+      "policy_id": "particle_nominal_rng41026",
+      "family": "particle",
+      "scenario": "nominal",
+      "seed": 3000001,
+      "reward": 165.6392206831679,
+      "retained": false,
+      "steps": 101,
+      "last_axial_energy_uK": 1538.090731436279
+    },
+    {
+      "policy_id": "mlp_11_hot_delta12p5",
+      "family": "mlp",
+      "scenario": "hot_delta12p5",
+      "seed": 3000000,
+      "reward": 364.82138608513236,
+      "retained": true,
+      "steps": 106,
+      "last_axial_energy_uK": 96.64606971972378
+    },
+    {
+      "policy_id": "mlp_11_hot_delta12p5",
+      "family": "mlp",
+      "scenario": "hot_delta12p5",
+      "seed": 3000001,
+      "reward": 207.3057821917541,
+      "retained": true,
+      "steps": 106,
+      "last_axial_energy_uK": 83.11373685690981
+    },
+    {
+      "policy_id": "mlp_large_11_hot_delta12p5",
+      "family": "mlp_large",
+      "scenario": "hot_delta12p5",
+      "seed": 3000000,
+      "reward": 411.81213951537865,
+      "retained": true,
+      "steps": 106,
+      "last_axial_energy_uK": 85.23723173778318
+    },
+    {
+      "policy_id": "mlp_large_11_hot_delta12p5",
+      "family": "mlp_large",
+      "scenario": "hot_delta12p5",
+      "seed": 3000001,
+      "reward": 350.6595503925126,
+      "retained": true,
+      "steps": 106,
+      "last_axial_energy_uK": 334.62750815975517
+    },
+    {
+      "policy_id": "affine_11_hot_delta12p5",
+      "family": "affine",
+      "scenario": "hot_delta12p5",
+      "seed": 3000000,
+      "reward": 349.9324770209566,
+      "retained": true,
+      "steps": 106,
+      "last_axial_energy_uK": 94.18124019265437
+    },
+    {
+      "policy_id": "affine_11_hot_delta12p5",
+      "family": "affine",
+      "scenario": "hot_delta12p5",
+      "seed": 3000001,
+      "reward": 91.46284519076988,
+      "retained": true,
+      "steps": 106,
+      "last_axial_energy_uK": 1426.5186185320456
+    },
+    {
+      "policy_id": "differentiator_hot_delta12p5",
+      "family": "differentiator",
+      "scenario": "hot_delta12p5",
+      "seed": 3000000,
+      "reward": 399.11141460641505,
+      "retained": true,
+      "steps": 106,
+      "last_axial_energy_uK": 79.46476398077792
+    },
+    {
+      "policy_id": "differentiator_hot_delta12p5",
+      "family": "differentiator",
+      "scenario": "hot_delta12p5",
+      "seed": 3000001,
+      "reward": 260.76117785461656,
+      "retained": true,
+      "steps": 106,
+      "last_axial_energy_uK": 77.73572558340807
+    },
+    {
+      "policy_id": "kalman_hot_delta12p5",
+      "family": "kalman",
+      "scenario": "hot_delta12p5",
+      "seed": 3000000,
+      "reward": 456.31922294315,
+      "retained": true,
+      "steps": 106,
+      "last_axial_energy_uK": 27.394717420223063
+    },
+    {
+      "policy_id": "kalman_hot_delta12p5",
+      "family": "kalman",
+      "scenario": "hot_delta12p5",
+      "seed": 3000001,
+      "reward": 243.7727607388536,
+      "retained": true,
+      "steps": 106,
+      "last_axial_energy_uK": 75.11716648315434
+    },
+    {
+      "policy_id": "particle_hot_delta12p5_rng41026",
+      "family": "particle",
+      "scenario": "hot_delta12p5",
+      "seed": 3000000,
+      "reward": 459.74539988754526,
+      "retained": true,
+      "steps": 106,
+      "last_axial_energy_uK": 18.166502480731573
+    },
+    {
+      "policy_id": "particle_hot_delta12p5_rng41026",
+      "family": "particle",
+      "scenario": "hot_delta12p5",
+      "seed": 3000001,
+      "reward": 62.92666238961569,
+      "retained": true,
+      "steps": 106,
+      "last_axial_energy_uK": 1580.173708327648
+    },
+    {
+      "policy_id": "none_hot_delta12p5",
+      "family": "none",
+      "scenario": "hot_delta12p5",
+      "seed": 3000000,
+      "reward": 312.08888797253326,
+      "retained": true,
+      "steps": 106,
+      "last_axial_energy_uK": 68.39960544440319
+    },
+    {
+      "policy_id": "none_hot_delta12p5",
+      "family": "none",
+      "scenario": "hot_delta12p5",
+      "seed": 3000001,
+      "reward": 62.92666238961569,
+      "retained": true,
+      "steps": 106,
+      "last_axial_energy_uK": 1580.173708327648
+    }
+  ]
+}

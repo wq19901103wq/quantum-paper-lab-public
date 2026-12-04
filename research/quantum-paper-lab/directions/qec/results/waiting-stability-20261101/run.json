@@ -1,0 +1,71 @@
+{
+  "status": "passed",
+  "paper_reproduced": false,
+  "scope": "fixed_model_paired_sampling_stability",
+  "command": [
+    "scripts/waiting_stability.py",
+    "--output",
+    "results/waiting-stability-20261101"
+  ],
+  "started_utc": "2026-11-01T07:59:42.629722+00:00",
+  "old_seeds": [
+    101,
+    102,
+    103
+  ],
+  "new_seeds": [
+    104,
+    105,
+    106,
+    107,
+    108,
+    109,
+    110,
+    111,
+    112,
+    113
+  ],
+  "old_shots": 60000,
+  "new_shots": 200000,
+  "old_and_new_pooled": false,
+  "input_sha256": {
+    "research/quantum-paper-lab/directions/qec/WAITING_STABILITY_PROTOCOL.md": "e3381c4d01572e93e4737c94d1cbdfe6dcbb4cf22126f8b22b3d66afd10a62bb",
+    "research/quantum-paper-lab/directions/qec/scripts/waiting_stability.py": "52e38c3bc42dba597b7536061abe0c67ce8de75f21d3d595904e848cd2f93a27",
+    "research/quantum-paper-lab/directions/qec/scripts/delayed_loss.py": "bc4453288dc47673649c6e15066a87b45aa64ed404328dfc75db155fc1492df9",
+    "research/quantum-paper-lab/directions/qec/scripts/waiting_cost.py": "08bbef12e7e6e99031a73478eb2247f2648949c1fe927c6b1fd6d42e9072d38e",
+    "results/delayed-loss-20261101/model.npz": "3152153c93b2522d1f1c87804bb07c01fdf3ad68be653a922c4e9fc5d6ad2457",
+    "results/delayed-loss-20261101/metrics.json": "0b5225598d09822fd0579b7b526d83b47dbef2e28fe588fd82d497dccba631b5",
+    "results/delayed-loss-20261101/run.json": "5ff3ca1fb4b2d99e95d9362ce717465653043683f5235af02c6e466eae7dd6c2",
+    "results/delayed-loss-20261101/shots-101.npz": "a33a8352561aa7945fc048cbc356a9944ddc6dc32b4dfc31bce6264bc6004e4b",
+    "results/delayed-loss-20261101/shots-102.npz": "74d85fc5a601bd799a7bdd74e1dbc522dad5d82a50d083c786b0beef7f1548e3",
+    "results/delayed-loss-20261101/shots-103.npz": "db33f88541cf0c4c3a312e268e456a19ce04ffc7131ca218e9ad58f590538471",
+    "results/delayed-loss-stability-20261101/model.npz": "3152153c93b2522d1f1c87804bb07c01fdf3ad68be653a922c4e9fc5d6ad2457",
+    "results/delayed-loss-stability-20261101/metrics.json": "cc4492f3120633ededbb1ffc7ea63f2d4065fdd5bacb34713d1261eb96203940",
+    "results/delayed-loss-stability-20261101/run.json": "6133b08b1327238a61b39bc87ae17a36c0cb12bcba1a022a4d566e6c56d62867",
+    "results/delayed-loss-stability-20261101/shots-104.npz": "b767fb0b8dece945847b22556d0245eac45afa9bb1a793615ac191e2ce33b08f",
+    "results/delayed-loss-stability-20261101/shots-105.npz": "493cfc1f689599599219d312f634d635fe08f9eeb5af5890e38e1bac23cd4112",
+    "results/delayed-loss-stability-20261101/shots-106.npz": "e557c39720b113a778ea4d6d2bc6867f141667179607846be929c271d23f6bf5",
+    "results/delayed-loss-stability-20261101/shots-107.npz": "e399ba1c484f1f3b1bd6e960b3b364f73cd100123df5756a483747465ea3273c",
+    "results/delayed-loss-stability-20261101/shots-108.npz": "e1b201bb0e48c3af02b5eaed1b8d62397e1237a19ec8966413f5ced107ddd57d",
+    "results/delayed-loss-stability-20261101/shots-109.npz": "77c5643287af908bd2e81e3ee5a021a2b3b7c81904083e927a1b71e0ee27de73",
+    "results/delayed-loss-stability-20261101/shots-110.npz": "22c58a257d010b2a32005a93f048b057beef7e0bd0a45ded0cd741f0c16152f6",
+    "results/delayed-loss-stability-20261101/shots-111.npz": "e911f8a5d5c00841b2954f7311bcfb08d4dfa9d494a02285d8d648c205d96f30",
+    "results/delayed-loss-stability-20261101/shots-112.npz": "92cd10c4cdc893cb11deee63cedd51229cc2accf00ff2206f7d0337e8eb7fd4c",
+    "results/delayed-loss-stability-20261101/shots-113.npz": "fb734f32647ed76aa677ed6048ca9cba08e234fdfae3119c81aa463b1e26cf17",
+    "results/delayed-loss-stability-20261101/execution-notes.json": "35826a7c5a251fc9339e5cc3e9152a6cea714ddd0766338f0ee508f5ca22d781"
+  },
+  "platform": "macOS-26.4.1-arm64-i386-64bit",
+  "python": "3.12.13 (main, Mar  3 2026, 15:35:03) [Clang 21.1.4 ]",
+  "versions": {
+    "numpy": "1.26.4",
+    "scipy": "1.16.3",
+    "stim": "1.16.0",
+    "clifft": "0.7.0"
+  },
+  "costs": {
+    "analysis_main_wall_seconds": 0.7743862499773968,
+    "analysis_main_cpu_seconds": 0.7304189999999999,
+    "analysis_process_peak_rss_bytes": 128516096
+  },
+  "condition_count": 216
+}

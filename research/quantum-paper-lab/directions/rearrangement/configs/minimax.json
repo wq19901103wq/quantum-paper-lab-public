@@ -1,0 +1,32 @@
+{
+  "paper": "https://ojs.aaai.org/index.php/AAAI/article/view/39967",
+  "paper_version": "AAAI 2026, pp.27487–27491, Definitions 1–2 and Table 1",
+  "samples_per_scenario": 20,
+  "lattice_spacing_um": 4.0,
+  "max_displacement_um_per_step": 0.5,
+  "local_loading_probability": 0.75,
+  "local_first_seed": 20261027,
+  "scenarios": [
+    {
+      "source_width": 20,
+      "target_width": 15
+    },
+    {
+      "source_width": 40,
+      "target_width": 32
+    },
+    {
+      "source_width": 60,
+      "target_width": 45
+    }
+  ],
+  "assumptions": [
+    "三组阵列规模、20 个样本、4 微米间距与每步 0.5 微米来自正文。",
+    "原始初态、随机种子和装载概率未取得；本地用独立 Bernoulli(0.75)，不筛除不足原子的样本。",
+    "目标为源晶格内的中心子方阵；奇偶尺寸不同时起点向下取整，这是本地约定。",
+    "多余原子允许不被选用；只算分配，不模拟这些原子的清除或避碰。",
+    "几何步数为 ceil(最长距离 / 每步位移上限)，零位移为 0；不含端点帧、停留、加减速或全息计算。",
+    "TDH 按 Definition 1 使用欧氏距离和；另列平方和对照，避免混同两种目标。",
+    "没有作者 UDG 坐标，暂不生成替代 UDG；未计算存活率或声称复现 Table 1。"
+  ]
+}

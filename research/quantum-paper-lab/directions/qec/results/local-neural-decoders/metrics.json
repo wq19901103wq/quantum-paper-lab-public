@@ -1,0 +1,196 @@
+{
+  "paper": "https://arxiv.org/abs/2605.12046",
+  "paper_version": "arXiv:2605.12046v1 (2026-05-12), §3.1 architectures, §4.1 data scaling, §4.2 PTQ",
+  "paper_reproduced": false,
+  "scope": "Software benchmark of four neural decoder architectures on Stim rotated-surface-code Z-memory with MWPM reference and PTQ probe",
+  "config": {
+    "distances": [
+      3,
+      5
+    ],
+    "error_rate": 0.005,
+    "rounds": "distance",
+    "sizes": [
+      3000,
+      30000,
+      100000
+    ],
+    "test_shots": 8000,
+    "epochs": 20,
+    "epochs_large": 12,
+    "architectures": [
+      "mlp",
+      "cnn",
+      "tcn",
+      "transformer"
+    ],
+    "gnn": "not implemented this round (detector-level supervision)"
+  },
+  "records": [
+    {
+      "distance": 3,
+      "train_size": 3000,
+      "architecture": "mlp",
+      "test_ler": 0.0555,
+      "ler_wilson95": [
+        0.05069293311734564,
+        0.060733744111228574
+      ],
+      "mwpm_ler": 0.007625
+    },
+    {
+      "distance": 3,
+      "train_size": 3000,
+      "architecture": "cnn",
+      "test_ler": 0.053375,
+      "ler_wilson95": [
+        0.04866025604125448,
+        0.058518460982844404
+      ],
+      "mwpm_ler": 0.007625
+    },
+    {
+      "distance": 3,
+      "train_size": 3000,
+      "architecture": "tcn",
+      "test_ler": 0.053375,
+      "ler_wilson95": [
+        0.04866025604125448,
+        0.058518460982844404
+      ],
+      "mwpm_ler": 0.007625
+    },
+    {
+      "distance": 3,
+      "train_size": 3000,
+      "architecture": "transformer",
+      "test_ler": 0.053375,
+      "ler_wilson95": [
+        0.04866025604125448,
+        0.058518460982844404
+      ],
+      "mwpm_ler": 0.007625
+    },
+    {
+      "distance": 3,
+      "train_size": 30000,
+      "architecture": "mlp",
+      "test_ler": 0.00825,
+      "ler_wilson95": [
+        0.006490361043825264,
+        0.010481671638180076
+      ],
+      "mwpm_ler": 0.007625
+    },
+    {
+      "distance": 3,
+      "train_size": 30000,
+      "architecture": "cnn",
+      "test_ler": 0.043375,
+      "ler_wilson95": [
+        0.0391261644758075,
+        0.048062151586054584
+      ],
+      "mwpm_ler": 0.007625
+    },
+    {
+      "distance": 3,
+      "train_size": 30000,
+      "architecture": "tcn",
+      "test_ler": 0.053375,
+      "ler_wilson95": [
+        0.04866025604125448,
+        0.058518460982844404
+      ],
+      "mwpm_ler": 0.007625
+    },
+    {
+      "distance": 3,
+      "train_size": 30000,
+      "architecture": "transformer",
+      "test_ler": 0.043625,
+      "ler_wilson95": [
+        0.03936380782020931,
+        0.04832426826570869
+      ],
+      "mwpm_ler": 0.007625
+    },
+    {
+      "distance": 3,
+      "train_size": 100000,
+      "architecture": "mlp",
+      "test_ler": 0.006125,
+      "ler_wilson95": [
+        0.004636381059300268,
+        0.008087691418229752
+      ],
+      "mwpm_ler": 0.007625
+    },
+    {
+      "distance": 3,
+      "train_size": 100000,
+      "architecture": "cnn",
+      "test_ler": 0.025875,
+      "ler_wilson95": [
+        0.022616986634240836,
+        0.029588127743706862
+      ],
+      "mwpm_ler": 0.007625,
+      "ptq_w8_ler": 0.02625,
+      "ptq_w4_ler": 0.02625
+    },
+    {
+      "distance": 3,
+      "train_size": 100000,
+      "architecture": "tcn",
+      "test_ler": 0.048625,
+      "ler_wilson95": [
+        0.044124669027433505,
+        0.05355860753960291
+      ],
+      "mwpm_ler": 0.007625,
+      "ptq_w8_ler": 0.048625,
+      "ptq_w4_ler": 0.049875
+    },
+    {
+      "distance": 3,
+      "train_size": 100000,
+      "architecture": "transformer",
+      "test_ler": 0.04325,
+      "ler_wilson95": [
+        0.03900735790815282,
+        0.04793107814168131
+      ],
+      "mwpm_ler": 0.007625
+    },
+    {
+      "distance": 5,
+      "train_size": 30000,
+      "architecture": "tcn",
+      "test_ler": 0.153,
+      "ler_wilson95": [
+        0.1452782493317747,
+        0.1610548372786083
+      ],
+      "mwpm_ler": 0.00425
+    },
+    {
+      "distance": 5,
+      "train_size": 30000,
+      "architecture": "cnn",
+      "test_ler": 0.152875,
+      "ler_wilson95": [
+        0.14515594806500132,
+        0.16092725853335377
+      ],
+      "mwpm_ler": 0.00425
+    }
+  ],
+  "limitations": [
+    "Local model widths/epochs are CPU-scale defaults; the paper trains to 1e6-1e7 samples on GPU.",
+    "GNN (detector-level neural BP) and the full Brevitas QAT/FPGA pipeline are not implemented.",
+    "PTQ here is weight-side symmetric per-channel fake-quant; activation quantization and QAT are not reproduced.",
+    "Sycamore fine-tuning (Table 1) requires the experimental dataset, not converted locally."
+  ],
+  "elapsed_seconds": 1971.688978667
+}

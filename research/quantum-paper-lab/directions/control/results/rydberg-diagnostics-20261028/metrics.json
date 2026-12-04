@@ -1,0 +1,890 @@
+{
+  "scope": "IU failure diagnostics and two short single-factor ablations; not a paper reproduction.",
+  "paper": "https://arxiv.org/html/2605.04628v1",
+  "paper_reproduced": false,
+  "baseline": "rydberg-iu-20261028",
+  "baseline_sha256": {
+    "metrics.json": "a020404e55cb49a22d79625d2ddfd8054dad8350c048f0909faeab92252f22c9",
+    "artifacts/iu-seed0/replay.json": "e924ca91c8c23ab38ad3fc82a4d3a8b26021ae9ea6b6028b9fad26cec9d35847",
+    "artifacts/iu-seed1/replay.json": "e924ca91c8c23ab38ad3fc82a4d3a8b26021ae9ea6b6028b9fad26cec9d35847",
+    "artifacts/tu-seed0/replay.json": "a69b01e3ca337c072abcd3c6703f47da2051fa173027a4eb9de8ed29d6e69c5e",
+    "artifacts/tu-seed1/replay.json": "a531c716a48a5c04361a267bbf3792d692b7ab58a7c830e625df06755b81c19e",
+    "artifacts/iu-seed0/policy.zip": "644c20f7f7cdbab942f0e999b4f4dbe383c94e6839f7455475de7af2d1fd7f40",
+    "artifacts/iu-seed1/policy.zip": "fde0b8a4a4f89e13f9cf82ba7fefbf45a7fcf30df8a64000ce306367375965d1"
+  },
+  "parameters": {
+    "duration": 0.4,
+    "intervals": 100,
+    "omega_c_max": 1570.7963267948965,
+    "omega_t_max": 1445.132620651305,
+    "omega_global": 1570.7963267948965,
+    "detuning": 45867.25274241098,
+    "interaction": 2827.4333882308138,
+    "gamma_e": 6.283185307179586,
+    "gamma_r": 0.0031415926535897933,
+    "eta_e": 5000,
+    "eta_r": 2000,
+    "xi": 0.1,
+    "substeps": 16
+  },
+  "trpo": {
+    "n_steps": 800,
+    "batch_size": 200,
+    "learning_rate": 0.001,
+    "gamma": 1.0,
+    "gae_lambda": 1.0,
+    "cg_max_steps": 15,
+    "cg_damping": 0.1,
+    "line_search_shrinking_factor": 0.8,
+    "line_search_max_iter": 10,
+    "n_critic_updates": 10,
+    "normalize_advantage": true,
+    "target_kl": 0.01,
+    "sub_sampling_factor": 1
+  },
+  "seeds": [
+    0,
+    1
+  ],
+  "training_steps_per_run": 12800,
+  "stochastic_episodes_per_policy": 32,
+  "notes": [
+    "Only initial amplitude or training penalty changes in each ablation.",
+    "Exact final results always use original physical penalty, including penalty_scale=0 training.",
+    "Prefix maximum is posthoc, not a learned cutoff; original Table 1 uses optimal truncated duration.",
+    "Stochastic samples use training propagator and include all episodes; no best-policy selection.",
+    "Initial model is reconstructed with archived architecture, config and seed, not retrained.",
+    "Two seeds and 128 episodes cannot establish long-budget convergence or universal causality."
+  ],
+  "baseline_prefixes": [
+    {
+      "name": "iu-seed0",
+      "final": {
+        "basis_fidelity": 0.5,
+        "basis_fidelities": [
+          1.0,
+          1.0,
+          0.0,
+          0.0
+        ],
+        "leakage": 0.0,
+        "superposition_fidelity": 0.49999999999999983,
+        "superposition_fidelities": [
+          0.9999999999999996,
+          0.2499999999999999,
+          0.2499999999999999,
+          0.2499999999999999,
+          0.2499999999999999,
+          0.9999999999999996
+        ],
+        "exposure_us": [
+          0.0,
+          0.0
+        ],
+        "penalty": 0.0,
+        "return_value": 0.3010299956639812,
+        "last_active_time_us": 0.0
+      },
+      "best": {
+        "time_us": 0.004,
+        "basis_fidelity": 0.5,
+        "basis_fidelities": [
+          1.0,
+          1.0,
+          0.0,
+          0.0
+        ],
+        "leakage": 0.0,
+        "superposition_fidelity": 0.49999999999999983,
+        "superposition_fidelities": [
+          0.9999999999999996,
+          0.2499999999999999,
+          0.2499999999999999,
+          0.2499999999999999,
+          0.2499999999999999,
+          0.9999999999999996
+        ]
+      }
+    },
+    {
+      "name": "iu-seed1",
+      "final": {
+        "basis_fidelity": 0.5,
+        "basis_fidelities": [
+          1.0,
+          1.0,
+          0.0,
+          0.0
+        ],
+        "leakage": 0.0,
+        "superposition_fidelity": 0.49999999999999983,
+        "superposition_fidelities": [
+          0.9999999999999996,
+          0.2499999999999999,
+          0.2499999999999999,
+          0.2499999999999999,
+          0.2499999999999999,
+          0.9999999999999996
+        ],
+        "exposure_us": [
+          0.0,
+          0.0
+        ],
+        "penalty": 0.0,
+        "return_value": 0.3010299956639812,
+        "last_active_time_us": 0.0
+      },
+      "best": {
+        "time_us": 0.004,
+        "basis_fidelity": 0.5,
+        "basis_fidelities": [
+          1.0,
+          1.0,
+          0.0,
+          0.0
+        ],
+        "leakage": 0.0,
+        "superposition_fidelity": 0.49999999999999983,
+        "superposition_fidelities": [
+          0.9999999999999996,
+          0.2499999999999999,
+          0.2499999999999999,
+          0.2499999999999999,
+          0.2499999999999999,
+          0.9999999999999996
+        ]
+      }
+    },
+    {
+      "name": "tu-seed0",
+      "final": {
+        "basis_fidelity": 0.4822550832600929,
+        "basis_fidelities": [
+          0.8832114755979419,
+          0.8832114755979412,
+          0.08129869092224397,
+          0.0812986909222447
+        ],
+        "leakage": 0.2818084319011497,
+        "superposition_fidelity": 0.2598355775698979,
+        "superposition_fidelities": [
+          0.7956420079582414,
+          0.12664980830958927,
+          0.12666748413103932,
+          0.12666748413103918,
+          0.12664980830958672,
+          0.25673687257989175
+        ],
+        "exposure_us": [
+          4.2860536683798984e-05,
+          0.10386496162602389
+        ],
+        "penalty": 1.999106272566792,
+        "return_value": -1.7132221162160182,
+        "last_active_time_us": 0.4
+      },
+      "best": {
+        "time_us": 0.34400000000000003,
+        "basis_fidelity": 0.5623262869424008,
+        "basis_fidelities": [
+          0.999114368110047,
+          0.9991143681100417,
+          0.1255382057747575,
+          0.1255382057747572
+        ],
+        "leakage": 0.1818520211074367,
+        "superposition_fidelity": 0.34043312319033575,
+        "superposition_fidelities": [
+          0.9991365649046731,
+          0.14843591928516398,
+          0.1484560053536158,
+          0.1484560053536152,
+          0.14843591928516153,
+          0.4496783249597855
+        ]
+      }
+    },
+    {
+      "name": "tu-seed1",
+      "final": {
+        "basis_fidelity": 0.5037974476843415,
+        "basis_fidelities": [
+          0.8714261219730438,
+          0.8714261219730381,
+          0.1361687733956416,
+          0.13616877339564265
+        ],
+        "leakage": 0.32392154465237666,
+        "superposition_fidelity": 0.196022897019726,
+        "superposition_fidelities": [
+          0.7877977516335609,
+          0.08054081006646947,
+          0.0805437388349621,
+          0.08054373883495966,
+          0.08054081006646932,
+          0.06617053268193461
+        ],
+        "exposure_us": [
+          6.676687411977055e-05,
+          0.12583453511651171
+        ],
+        "penalty": 2.8881849145580962,
+        "return_value": -2.5838439083793245,
+        "last_active_time_us": 0.4
+      },
+      "best": {
+        "time_us": 0.36,
+        "basis_fidelity": 0.5443513434613247,
+        "basis_fidelities": [
+          0.9470825408415746,
+          0.9470825408415714,
+          0.14162014608107645,
+          0.14162014608107604
+        ],
+        "leakage": 0.20090634370863897,
+        "superposition_fidelity": 0.29630760801362416,
+        "superposition_fidelities": [
+          0.8959125951209876,
+          0.12808038768362756,
+          0.12808253302644815,
+          0.1280825330264468,
+          0.12808038768362703,
+          0.36960721154060766
+        ]
+      }
+    }
+  ],
+  "policy_diagnostics": [
+    {
+      "seed": 0,
+      "stage": "initial",
+      "deterministic": {
+        "raw_mean_min": [
+          0.0027610373217612505,
+          0.0002568162453826517,
+          0.0009373620268888772,
+          -0.003168463706970215
+        ],
+        "raw_mean_max": [
+          0.0028343654703348875,
+          0.00027700868668034673,
+          0.0010480121709406376,
+          -0.0031446097418665886
+        ],
+        "amplitude_lower_clips": [
+          0,
+          0
+        ],
+        "nonzero_amplitude_steps": 100,
+        "final": {
+          "basis_fidelity": 0.4999962373775937,
+          "basis_fidelities": [
+            0.9999924728162997,
+            0.9999924728161869,
+            1.9389441025913993e-09,
+            1.9389441025996777e-09
+          ],
+          "leakage": 0.0005330437469673321,
+          "exposure_us": [
+            3.770174662010252e-09,
+            7.512678701846145e-05
+          ],
+          "return_value": 0.30043624844940175
+        }
+      },
+      "stochastic": {
+        "basis_fidelity": {
+          "mean": 0.32277725369254195,
+          "std": 0.10436558524257704,
+          "min": 0.1611215061454767,
+          "max": 0.511350686764008
+        },
+        "leakage": {
+          "mean": 0.37970180583436997,
+          "std": 0.1533490358736757,
+          "min": 0.044948120936735086,
+          "max": 0.6284769624633404
+        },
+        "return_value": {
+          "mean": -2.4267041915050633,
+          "std": 1.1166673310893769,
+          "min": -5.759804932123321,
+          "max": -0.4950117167805078
+        }
+      }
+    },
+    {
+      "seed": 0,
+      "stage": "final",
+      "deterministic": {
+        "raw_mean_min": [
+          -1.334075689315796,
+          -0.6517449021339417,
+          -1.029173493385315,
+          -0.7784991264343262
+        ],
+        "raw_mean_max": [
+          -0.13478103280067444,
+          -0.4565398693084717,
+          0.9492034316062927,
+          0.2770002484321594
+        ],
+        "amplitude_lower_clips": [
+          100,
+          100
+        ],
+        "nonzero_amplitude_steps": 0,
+        "final": {
+          "basis_fidelity": 0.5,
+          "basis_fidelities": [
+            1.0,
+            1.0,
+            0.0,
+            0.0
+          ],
+          "leakage": 0.0,
+          "exposure_us": [
+            0.0,
+            0.0
+          ],
+          "return_value": 0.3010299956639812
+        }
+      },
+      "stochastic": {
+        "basis_fidelity": {
+          "mean": 0.4997295498087061,
+          "std": 0.0004666790817908027,
+          "min": 0.49799111342152647,
+          "max": 0.4999947383961135
+        },
+        "leakage": {
+          "mean": 0.0007226712895888315,
+          "std": 0.0009043673311368331,
+          "min": 4.113275325764998e-05,
+          "max": 0.0040208707675486455
+        },
+        "return_value": {
+          "mean": 0.21713825803356016,
+          "std": 0.0616593159800251,
+          "min": 0.03698335479455184,
+          "max": 0.2889788826202368
+        }
+      }
+    },
+    {
+      "seed": 1,
+      "stage": "initial",
+      "deterministic": {
+        "raw_mean_min": [
+          -0.0004948901478201151,
+          -0.0007974707987159491,
+          0.005040131043642759,
+          0.005560494959354401
+        ],
+        "raw_mean_max": [
+          -0.00012882507871836424,
+          -0.0006954006385058165,
+          0.005044515244662762,
+          0.005603007972240448
+        ],
+        "amplitude_lower_clips": [
+          100,
+          100
+        ],
+        "nonzero_amplitude_steps": 0,
+        "final": {
+          "basis_fidelity": 0.5,
+          "basis_fidelities": [
+            1.0,
+            1.0,
+            0.0,
+            0.0
+          ],
+          "leakage": 0.0,
+          "exposure_us": [
+            0.0,
+            0.0
+          ],
+          "return_value": 0.3010299956639812
+        }
+      },
+      "stochastic": {
+        "basis_fidelity": {
+          "mean": 0.32153609725814103,
+          "std": 0.10534278149584714,
+          "min": 0.1495611320800647,
+          "max": 0.5140585169954871
+        },
+        "leakage": {
+          "mean": 0.38089585045717433,
+          "std": 0.1537813727540542,
+          "min": 0.038258953132678075,
+          "max": 0.6316307865053313
+        },
+        "return_value": {
+          "mean": -2.430052460561943,
+          "std": 1.1182985975614232,
+          "min": -5.753207417956892,
+          "max": -0.49196779331068846
+        }
+      }
+    },
+    {
+      "seed": 1,
+      "stage": "final",
+      "deterministic": {
+        "raw_mean_min": [
+          -0.9013397097587585,
+          -0.9802924990653992,
+          -0.45636868476867676,
+          -0.4815702438354492
+        ],
+        "raw_mean_max": [
+          -0.5153236389160156,
+          -0.6489156484603882,
+          0.12224321812391281,
+          0.5106733441352844
+        ],
+        "amplitude_lower_clips": [
+          100,
+          100
+        ],
+        "nonzero_amplitude_steps": 0,
+        "final": {
+          "basis_fidelity": 0.5,
+          "basis_fidelities": [
+            1.0,
+            1.0,
+            0.0,
+            0.0
+          ],
+          "leakage": 0.0,
+          "exposure_us": [
+            0.0,
+            0.0
+          ],
+          "return_value": 0.3010299956639812
+        }
+      },
+      "stochastic": {
+        "basis_fidelity": {
+          "mean": 0.4998871535292635,
+          "std": 0.00019618131636660587,
+          "min": 0.49887391170306933,
+          "max": 0.4999999280387304
+        },
+        "leakage": {
+          "mean": 0.0005703023220833504,
+          "std": 0.0005108710579176311,
+          "min": 3.7464357238836676e-05,
+          "max": 0.002290475719973789
+        },
+        "return_value": {
+          "mean": 0.235797324826303,
+          "std": 0.035908585733258495,
+          "min": 0.1460426277240911,
+          "max": 0.28821792423544473
+        }
+      }
+    }
+  ],
+  "ablations": [
+    {
+      "name": "initial-amplitude-0.1-seed0",
+      "seed": 0,
+      "env_kwargs": {
+        "initial_amplitude": 0.1
+      },
+      "training_steps": 12800,
+      "updates": 16,
+      "training_episodes": 128,
+      "training_objective": {
+        "basis_fidelity": 0.4999979123439151,
+        "basis_fidelities": [
+          0.9999955220392431,
+          0.9999955220392289,
+          3.026485941487723e-07,
+          3.0264859414892153e-07
+        ],
+        "leakage": 4.594287603215674e-06,
+        "exposure_us": [
+          1.0283676706015682e-07,
+          1.8044275343636842e-06
+        ],
+        "return_value": 0.29778613248100827
+      },
+      "split": {
+        "basis_fidelity": 0.4999979123439151,
+        "basis_fidelities": [
+          0.9999955220392431,
+          0.9999955220392289,
+          3.026485941487722e-07,
+          3.026485941489223e-07
+        ],
+        "leakage": 4.594287603215674e-06,
+        "superposition_fidelity": 0.49999543234177435,
+        "superposition_fidelities": [
+          0.9999910557708811,
+          0.2499977782433738,
+          0.2499979117581456,
+          0.249997911758142,
+          0.24999777824337024,
+          0.9999901582767334
+        ],
+        "exposure_us": [
+          1.0283676706015689e-07,
+          1.8044275343636892e-06
+        ],
+        "penalty": 0.003242049871722921,
+        "return_value": 0.29778613248100827,
+        "last_active_time_us": 0.004
+      },
+      "exact": {
+        "basis_fidelity": 0.49999791233722124,
+        "basis_fidelities": [
+          0.9999955226351744,
+          0.9999955226351744,
+          3.020392680147666e-07,
+          3.0203926801478116e-07
+        ],
+        "leakage": 4.594302345561907e-06,
+        "superposition_fidelity": 0.49999543284587267,
+        "superposition_fidelities": [
+          0.9999910569627022,
+          0.24999777851075267,
+          0.24999791175147185,
+          0.24999791175147185,
+          0.24999777851075267,
+          0.9999901595880842
+        ],
+        "exposure_us": [
+          1.0283668910194069e-07,
+          1.8044272876631264e-06
+        ],
+        "penalty": 0.003242047421043263,
+        "return_value": 0.29778613492587375,
+        "last_active_time_us": 0.004
+      },
+      "best_prefix": {
+        "time_us": 0.4,
+        "basis_fidelity": 0.49999791233722124,
+        "basis_fidelities": [
+          0.9999955226351744,
+          0.9999955226351744,
+          3.020392680147666e-07,
+          3.0203926801478116e-07
+        ],
+        "leakage": 4.594302345561907e-06,
+        "superposition_fidelity": 0.49999543284587267,
+        "superposition_fidelities": [
+          0.9999910569627022,
+          0.24999777851075267,
+          0.24999791175147185,
+          0.24999791175147185,
+          0.24999777851075267,
+          0.9999901595880842
+        ]
+      },
+      "basis_fidelity_error": 6.693867682372456e-12,
+      "penalty_error": 2.450679658337618e-09
+    },
+    {
+      "name": "initial-amplitude-0.1-seed1",
+      "seed": 1,
+      "env_kwargs": {
+        "initial_amplitude": 0.1
+      },
+      "training_steps": 12800,
+      "updates": 16,
+      "training_episodes": 128,
+      "training_objective": {
+        "basis_fidelity": 0.4999988538352236,
+        "basis_fidelities": [
+          0.9999975429848983,
+          0.9999975429849159,
+          1.6468554003400956e-07,
+          1.6468554003386675e-07
+        ],
+        "leakage": 2.293008439901989e-06,
+        "exposure_us": [
+          5.131871169495878e-08,
+          9.00591154108879e-07
+        ],
+        "return_value": 0.29941111666141373
+      },
+      "split": {
+        "basis_fidelity": 0.4999988538352236,
+        "basis_fidelities": [
+          0.9999975429848983,
+          0.9999975429849159,
+          1.6468554003400956e-07,
+          1.6468554003386675e-07
+        ],
+        "leakage": 2.293008439901989e-06,
+        "superposition_fidelity": 0.49999757166628767,
+        "superposition_fidelities": [
+          0.9999950894941702,
+          0.2499987723971088,
+          0.24999885383469939,
+          0.2499988538347038,
+          0.2499987723971132,
+          0.9999950880399309
+        ],
+        "exposure_us": [
+          5.131871169495878e-08,
+          9.00591154108879e-07
+        ],
+        "penalty": 0.0016178834576330238,
+        "return_value": 0.29941111666141373,
+        "last_active_time_us": 0.004
+      },
+      "exact": {
+        "basis_fidelity": 0.49999885383151826,
+        "basis_fidelities": [
+          0.9999975433119977,
+          0.9999975433119977,
+          1.6435103875959616e-07,
+          1.6435103875960072e-07
+        ],
+        "leakage": 2.2930157831946296e-06,
+        "superposition_fidelity": 0.4999975719376987,
+        "superposition_fidelities": [
+          0.9999950901483594,
+          0.2499987725606541,
+          0.24999885383101758,
+          0.24999885383101758,
+          0.2499987725606541,
+          0.9999950886944894
+        ],
+        "exposure_us": [
+          5.131867285249051e-08,
+          9.005910309704904e-07
+        ],
+        "penalty": 0.001617882236587193,
+        "return_value": 0.2994111178792412,
+        "last_active_time_us": 0.004
+      },
+      "best_prefix": {
+        "time_us": 0.4,
+        "basis_fidelity": 0.49999885383151826,
+        "basis_fidelities": [
+          0.9999975433119977,
+          0.9999975433119977,
+          1.6435103875959616e-07,
+          1.6435103875960072e-07
+        ],
+        "leakage": 2.2930157831946296e-06,
+        "superposition_fidelity": 0.4999975719376987,
+        "superposition_fidelities": [
+          0.9999950901483594,
+          0.2499987725606541,
+          0.24999885383101758,
+          0.24999885383101758,
+          0.2499987725606541,
+          0.9999950886944894
+        ]
+      },
+      "basis_fidelity_error": 3.705313833535229e-12,
+      "penalty_error": 1.2210458308521688e-09
+    },
+    {
+      "name": "no-training-penalty-seed0",
+      "seed": 0,
+      "env_kwargs": {
+        "penalty_scale": 0.0
+      },
+      "training_steps": 12800,
+      "updates": 16,
+      "training_episodes": 128,
+      "training_objective": {
+        "basis_fidelity": 0.5,
+        "basis_fidelities": [
+          1.0,
+          1.0,
+          3.464985435853344e-29,
+          1.7069941669978297e-27
+        ],
+        "leakage": 0.10945578626372066,
+        "exposure_us": [
+          2.6280108523317085e-05,
+          0.07213931154122916
+        ],
+        "return_value": 0.3010299956639812
+      },
+      "split": {
+        "basis_fidelity": 0.5,
+        "basis_fidelities": [
+          1.0,
+          1.0,
+          3.464985435853344e-29,
+          1.7069941669978297e-27
+        ],
+        "leakage": 0.10945578626372066,
+        "superposition_fidelity": 0.4634820986927053,
+        "superposition_fidelities": [
+          0.9999999999999996,
+          0.25009791765816775,
+          0.250000000000002,
+          0.25000000000000133,
+          0.2500979176581683,
+          0.7806967568398928
+        ],
+        "exposure_us": [
+          2.6280108523317085e-05,
+          0.07213931154122916
+        ],
+        "penalty": 1.2788786210698564,
+        "return_value": -0.9778486254058751,
+        "last_active_time_us": 0.4
+      },
+      "exact": {
+        "basis_fidelity": 0.5,
+        "basis_fidelities": [
+          1.0,
+          1.0,
+          0.0,
+          0.0
+        ],
+        "leakage": 0.10945555255522937,
+        "superposition_fidelity": 0.46348216958732813,
+        "superposition_fidelities": [
+          0.9999999999999996,
+          0.2500979386827473,
+          0.2499999999999999,
+          0.2499999999999999,
+          0.2500979386827473,
+          0.7806971401584745
+        ],
+        "exposure_us": [
+          2.6280047126304923e-05,
+          0.07213930960407396
+        ],
+        "penalty": 1.2788766800543276,
+        "return_value": -0.9778466843903464,
+        "last_active_time_us": 0.4
+      },
+      "best_prefix": {
+        "time_us": 0.004,
+        "basis_fidelity": 0.5,
+        "basis_fidelities": [
+          1.0,
+          1.0,
+          0.0,
+          0.0
+        ],
+        "leakage": 4.084108569835099e-06,
+        "superposition_fidelity": 0.49999863713767495,
+        "superposition_fidelities": [
+          0.9999999999999996,
+          0.250000004478405,
+          0.2499999999999999,
+          0.2499999999999999,
+          0.250000004478405,
+          0.99999181386924
+        ]
+      },
+      "basis_fidelity_error": 0.0,
+      "penalty_error": 1.941015528750256e-06
+    },
+    {
+      "name": "no-training-penalty-seed1",
+      "seed": 1,
+      "env_kwargs": {
+        "penalty_scale": 0.0
+      },
+      "training_steps": 12800,
+      "updates": 16,
+      "training_episodes": 128,
+      "training_objective": {
+        "basis_fidelity": 0.5,
+        "basis_fidelities": [
+          1.0,
+          1.0,
+          0.0,
+          0.0
+        ],
+        "leakage": 0.0,
+        "exposure_us": [
+          0.0,
+          0.0
+        ],
+        "return_value": 0.3010299956639812
+      },
+      "split": {
+        "basis_fidelity": 0.5,
+        "basis_fidelities": [
+          1.0,
+          1.0,
+          0.0,
+          0.0
+        ],
+        "leakage": 0.0,
+        "superposition_fidelity": 0.49999999999999983,
+        "superposition_fidelities": [
+          0.9999999999999996,
+          0.2499999999999999,
+          0.2499999999999999,
+          0.2499999999999999,
+          0.2499999999999999,
+          0.9999999999999996
+        ],
+        "exposure_us": [
+          0.0,
+          0.0
+        ],
+        "penalty": 0.0,
+        "return_value": 0.3010299956639812,
+        "last_active_time_us": 0.0
+      },
+      "exact": {
+        "basis_fidelity": 0.5,
+        "basis_fidelities": [
+          1.0,
+          1.0,
+          0.0,
+          0.0
+        ],
+        "leakage": 0.0,
+        "superposition_fidelity": 0.49999999999999983,
+        "superposition_fidelities": [
+          0.9999999999999996,
+          0.2499999999999999,
+          0.2499999999999999,
+          0.2499999999999999,
+          0.2499999999999999,
+          0.9999999999999996
+        ],
+        "exposure_us": [
+          0.0,
+          0.0
+        ],
+        "penalty": 0.0,
+        "return_value": 0.3010299956639812,
+        "last_active_time_us": 0.0
+      },
+      "best_prefix": {
+        "time_us": 0.004,
+        "basis_fidelity": 0.5,
+        "basis_fidelities": [
+          1.0,
+          1.0,
+          0.0,
+          0.0
+        ],
+        "leakage": 0.0,
+        "superposition_fidelity": 0.49999999999999983,
+        "superposition_fidelities": [
+          0.9999999999999996,
+          0.2499999999999999,
+          0.2499999999999999,
+          0.2499999999999999,
+          0.2499999999999999,
+          0.9999999999999996
+        ]
+      },
+      "basis_fidelity_error": 0.0,
+      "penalty_error": 0.0
+    }
+  ],
+  "elapsed_seconds": 126.34266770799877
+}

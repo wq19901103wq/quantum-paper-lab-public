@@ -1,0 +1,73 @@
+{
+  "scope": "author-data-offline-rabi-chevron",
+  "guid": "43c93b19-0000-0000-0000-018bb04dc88b",
+  "primary_metric": "Notebook resonance field (T) and nonzero FFT peak (Hz), not a fitted Rabi frequency or gate fidelity",
+  "author_notebook_reference": {
+    "magnetic_field_T": 0.0864222309990149,
+    "fft_frequency_Hz": 66666666.66666666
+  },
+  "observed": {
+    "magnetic_field_T": 0.0864222309990149,
+    "fft_frequency_Hz": 66666666.66666666,
+    "magnetic_field_index": 9,
+    "fft_bin_including_dc": 3
+  },
+  "comparison": {
+    "field_difference_T": 0.0,
+    "frequency_difference_Hz": 0.0,
+    "matches_reference": true,
+    "absolute_tolerance": {
+      "field_T": 1e-12,
+      "frequency_Hz": 1e-06
+    }
+  },
+  "data": {
+    "run_id": 42,
+    "dimensions": {
+      "IPS_field_setpoint_wait": 40,
+      "t_burst": 45
+    },
+    "units": {
+      "IPS_field_setpoint_wait": "T",
+      "t_burst": "s",
+      "LIX": "A",
+      "LIY": "A"
+    },
+    "coordinate_order": [
+      "IPS_field_setpoint_wait",
+      "t_burst"
+    ],
+    "shape": [
+      40,
+      45
+    ],
+    "input_points_per_channel": 1800,
+    "nonfinite_counts": {
+      "LIX": 0,
+      "LIY": 0
+    },
+    "field_range_T": [
+      0.084014912514654,
+      0.0944466259468845
+    ],
+    "field_step_range_T": [
+      0.00026747983159559896,
+      0.00026747983159571
+    ],
+    "time_range_s": [
+      0.0,
+      4.5e-08
+    ]
+  },
+  "supplemental_sampling": {
+    "uniform": true,
+    "measured_dt_s": 1.0227272727272727e-09,
+    "author_effective_dt_s": 1e-09,
+    "author_frequency_bin_Hz": 22222222.22222222,
+    "actual_dt_frequency_bin_Hz": 21728395.061728396,
+    "actual_dt_peak_Hz": 65185185.18518519,
+    "actual_dt_relative_change": -0.022222222222222032,
+    "field_and_peak_indices_unchanged": true,
+    "interpretation": "Same power matrix and selected bin; only the frequency labels change. No fit or uncertainty estimate."
+  }
+}

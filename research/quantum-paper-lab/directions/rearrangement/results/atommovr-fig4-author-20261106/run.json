@@ -1,0 +1,33 @@
+{
+  "status": "passed",
+  "exit_code": 0,
+  "run_format": "standalone",
+  "identity": "author_data_recalculation",
+  "source_path": "tmp/simulation-screening-20261106/atommovr/data/fig4_final_260505.nc",
+  "source_sha256": "5bc6959de8778bd063c6343e9c6eb761ce0499d62bb85cefd1cedcfcda0910d9",
+  "upstream_commit": "cca2553985bb9d81b19cae9b83074df4816502f9",
+  "completed_at": "2026-11-06T04:28:55.493436+00:00",
+  "wall_seconds": 4.62874370800273,
+  "new_simulation_shots": 0,
+  "environment": {
+    "atommovr": "0.2.0",
+    "numpy": "2.4.6",
+    "scipy": "1.17.1",
+    "matplotlib": "3.11.2",
+    "xarray": "2026.9.0",
+    "pandas": "3.1.1"
+  },
+  "command": [
+    "research/quantum-paper-lab/directions/rearrangement/scripts/run_atommovr_fig4.py",
+    "author-data",
+    "--source",
+    "tmp/simulation-screening-20261106/atommovr/data/fig4_final_260505.nc",
+    "--output",
+    "research/quantum-paper-lab/directions/rearrangement/results/atommovr-fig4-author-20261106"
+  ],
+  "plot_regenerated_at": "2026-11-06T04:35:02.129951+00:00",
+  "plot_script_sha256": "cf6d7814ba973bd1b4000af8a89f32f102aee7225fa6d3d94dc382413341bb0e",
+  "scope": "Offline recalculation and redraw of archived atommovr Fig. 4 only; no new simulation shots.",
+  "paper_reproduced": false,
+  "metadata_note": "scope and paper_reproduced added after the completed run for catalog navigation; numeric results unchanged."
+}

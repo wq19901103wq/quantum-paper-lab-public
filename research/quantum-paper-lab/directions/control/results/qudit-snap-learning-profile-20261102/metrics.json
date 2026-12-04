@@ -1,0 +1,140 @@
+{
+  "paper_reproduced": false,
+  "models": [
+    {
+      "model": "mlp",
+      "widths": [
+        16,
+        16
+      ],
+      "experts": 1,
+      "parameters": 848,
+      "test_samples": 3,
+      "best_dev_normalized_mse": 0.8347658272029594,
+      "mse_scale_squared": 109.70315996765596,
+      "before_finetuning": {
+        "max_basis_ancilla_leakage": {
+          "mean": 0.7681112860340833,
+          "maximum": 0.860853742539073
+        },
+        "mean_ancilla_leakage": {
+          "mean": 0.17848843256581415,
+          "maximum": 0.2109272069840531
+        },
+        "squared_trace_infidelity": {
+          "mean": 0.4587335240050552,
+          "maximum": 0.5304975163392871
+        },
+        "unsquared_trace_infidelity": {
+          "mean": 0.2665721353462467,
+          "maximum": 0.31479748711733924
+        }
+      },
+      "final": {
+        "512": {
+          "max_basis_ancilla_leakage": {
+            "mean": 0.7732775631319203,
+            "maximum": 0.8603491826229296
+          },
+          "mean_ancilla_leakage": {
+            "mean": 0.1783671429347785,
+            "maximum": 0.20962905299936901
+          },
+          "squared_trace_infidelity": {
+            "mean": 0.4556071587659029,
+            "maximum": 0.5280843475581354
+          },
+          "unsquared_trace_infidelity": {
+            "mean": 0.26447846474430464,
+            "maximum": 0.3130388275587443
+          }
+        },
+        "1024": {
+          "max_basis_ancilla_leakage": {
+            "mean": 0.7732603784555597,
+            "maximum": 0.8603381325083207
+          },
+          "mean_ancilla_leakage": {
+            "mean": 0.1783682432525023,
+            "maximum": 0.20963418899348168
+          },
+          "squared_trace_infidelity": {
+            "mean": 0.45561229219881216,
+            "maximum": 0.5280901796981606
+          },
+          "unsquared_trace_infidelity": {
+            "mean": 0.26448206054756607,
+            "maximum": 0.31304307245516527
+          }
+        },
+        "2048": {
+          "max_basis_ancilla_leakage": {
+            "mean": 0.7732560324113882,
+            "maximum": 0.8603353415292918
+          },
+          "mean_ancilla_leakage": {
+            "mean": 0.17836851436741383,
+            "maximum": 0.20963548268765728
+          },
+          "squared_trace_infidelity": {
+            "mean": 0.4556135790366203,
+            "maximum": 0.5280916389736303
+          },
+          "unsquared_trace_infidelity": {
+            "mean": 0.26448296250808606,
+            "maximum": 0.31304413458623875
+          }
+        }
+      },
+      "seconds": 23.774916624999605,
+      "selection": "Best development MSE, then fixed final fine-tuning round; no test selection.",
+      "paper_reproduced": false
+    }
+  ],
+  "accepted_labels": 24,
+  "rejected_labels": 0,
+  "optimizer_failures": 1,
+  "splits": {
+    "train": 19,
+    "dev": 2,
+    "test": 3
+  },
+  "label_baselines": {
+    "raw": {
+      "max_basis_ancilla_leakage": {
+        "mean": 1.5707718694838352e-07,
+        "maximum": 3.9524143294147806e-07
+      },
+      "mean_ancilla_leakage": {
+        "mean": 9.508772815432683e-08,
+        "maximum": 2.478972853992012e-07
+      },
+      "squared_trace_infidelity": {
+        "mean": 9.532493445374435e-08,
+        "maximum": 2.4860872466558883e-07
+      },
+      "unsquared_trace_infidelity": {
+        "mean": 4.766246988567128e-08,
+        "maximum": 1.243043701193436e-07
+      }
+    },
+    "smoothed": {
+      "max_basis_ancilla_leakage": {
+        "mean": 1.5707718694838352e-07,
+        "maximum": 3.9524143294147806e-07
+      },
+      "mean_ancilla_leakage": {
+        "mean": 9.508772815432683e-08,
+        "maximum": 2.478972853992012e-07
+      },
+      "squared_trace_infidelity": {
+        "mean": 9.532493445374435e-08,
+        "maximum": 2.4860872466558883e-07
+      },
+      "unsquared_trace_infidelity": {
+        "mean": 4.766246988567128e-08,
+        "maximum": 1.243043701193436e-07
+      }
+    }
+  }
+}

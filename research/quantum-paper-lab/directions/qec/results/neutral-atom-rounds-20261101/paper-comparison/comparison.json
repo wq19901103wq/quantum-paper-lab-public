@@ -1,0 +1,252 @@
+{
+  "analysis": "ED8a_endpoint_comparison",
+  "new_shots": 0,
+  "parent_total_shots": 25600000,
+  "inputs_sha256": {
+    "results/neutral-atom-rounds-20261101/metrics.json": "248b5df0922d13ee0a43380e4bd38a5b570ca2144e5ecd5c5b95626e2634bfd8",
+    "results/neutral-atom-rounds-20261101/records.jsonl": "faa63388b3fb07be28e169493e7d6688c605ccd89750609b42216e485332e165",
+    "results/neutral-atom-rounds-20261101/run.json": "d97970aa0c1c7ce9f523f8f99567798a332aef0dc460cb6d8655ea9d266babf0",
+    "references/neutral-atom-ed8a-figure-readings.json": "3e3fc0fbb97f1f85955b3c5c66b385cd546ecc439972da6eff7cb585625ac0b8",
+    "research/quantum-paper-lab/directions/qec/scripts/compare_neutral_atom_rounds.py": "eb5160040ab5cae19dea451b0be77d5231eaaad1975948586aa6c58b802ba618"
+  },
+  "paper_source": {
+    "paper_id": "doi:10.1038/s41586-025-09848-5",
+    "paper_title": "A fault-tolerant neutral-atom architecture for universal quantum computation",
+    "authors": "Bluvstein et al.",
+    "version": "Nature 649, 39–46 (2026); published online 2025-11-10",
+    "figure": "Extended Data Fig. 8a",
+    "paper_url": "https://www.nature.com/articles/s41586-025-09848-5",
+    "figure_url": "https://www.nature.com/articles/s41586-025-09848-5/figures/14",
+    "image_url": "https://media.springernature.com/full/springer-static/esm/art%3A10.1038%2Fs41586-025-09848-5/MediaObjects/41586_2025_9848_Fig14_ESM.jpg",
+    "image_workspace_cache_relative_to_qec": "../../../../tmp/deep-reading/neutral-atom-decoding/ed8.jpg",
+    "image_sha256": "9f92c2cac816ae4331733241627b4c920daec06c6caa2d6348d598ce5b7bc1d3",
+    "text_workspace_cache_relative_to_qec": "../../../../tmp/deep-reading/neutral-atom-decoding/architecture.txt",
+    "text_sha256": "ad5fddd469c8a3f0abf22ef6309904c5eebd39ac625c7017ee9d99fc6590f748",
+    "original_image_license": "https://creativecommons.org/licenses/by-nc-nd/4.0/",
+    "reading_date": "2026-11-01",
+    "reading_method": "Manual reading of the original JPG, panel a only; conservative bounds around marker centres. No resampling or fitted paper points.",
+    "image_dimensions_pixels": [
+      2101,
+      420
+    ],
+    "axis_calibration": {
+      "coordinate_origin": "top left, zero-based native pixels",
+      "y_for_ratio_4": 48.5,
+      "y_for_ratio_1_5": 340.5,
+      "approximate_x_for_round_4": 168,
+      "approximate_x_for_round_20": 479
+    },
+    "precision": "The three four-round markers overlap: retain a common [1.95,2.05] reading range (about ±6 native pixels). Twenty-round centres are read approximately as 2.06,1.71,1.63, each with ±0.04 tolerance (about ±5 pixels). These chosen bounds describe reading precision, not the paper Monte Carlo uncertainty; no formal coverage probability.",
+    "metric": "r=LEPR(d)/LEPR(d+2), dimensionless, higher is better",
+    "methods_section": "Analysis of below-threshold performance for deep circuits",
+    "methods_quote": "a roughly 17% decrease in r from 4 rounds to 20",
+    "caption_quote": "observing a change of at most 17% as the number of rounds is increased from four",
+    "interpretation": "Methods supplies the endpoint comparison 1-r(20)/r(4). Caption also refers to the post-four-round curve; do not impose a 17% decrease on every series or call it a decoder improvement.",
+    "series": [
+      {
+        "distance": 3,
+        "next_distance": 5,
+        "ratio_reading_ranges": {
+          "4": [
+            1.95,
+            2.05
+          ],
+          "20": [
+            2.02,
+            2.1
+          ]
+        }
+      },
+      {
+        "distance": 5,
+        "next_distance": 7,
+        "ratio_reading_ranges": {
+          "4": [
+            1.95,
+            2.05
+          ],
+          "20": [
+            1.67,
+            1.75
+          ]
+        }
+      },
+      {
+        "distance": 7,
+        "next_distance": 9,
+        "ratio_reading_ranges": {
+          "4": [
+            1.95,
+            2.05
+          ],
+          "20": [
+            1.59,
+            1.67
+          ]
+        }
+      }
+    ],
+    "not_available": [
+      "Original ED8a circuit and matching-graph settings",
+      "Author point values and sampling uncertainty definition",
+      "Author shots, seeds and software versions"
+    ]
+  },
+  "decrease_definition": "1 - ratio(20)/ratio(4); positive means worse suppression",
+  "series": [
+    {
+      "distance": 3,
+      "next_distance": 5,
+      "endpoints": [
+        {
+          "rounds": 4,
+          "paper_reading_range": [
+            1.95,
+            2.05
+          ],
+          "local_ratio": 1.8214113700027215,
+          "local_standard_error": 0.019480299325067934,
+          "local_approx95": [
+            1.7832299833255882,
+            1.8595927566798547
+          ],
+          "local_relative_to_paper_reading_range": [
+            -0.11150664877916017,
+            -0.06594288717809149
+          ]
+        },
+        {
+          "rounds": 20,
+          "paper_reading_range": [
+            2.02,
+            2.1
+          ],
+          "local_ratio": 1.5418829696985106,
+          "local_standard_error": 0.007365269138427784,
+          "local_approx95": [
+            1.5274470421871922,
+            1.556318897209829
+          ],
+          "local_relative_to_paper_reading_range": [
+            -0.2657700144292807,
+            -0.23669159915915317
+          ]
+        }
+      ],
+      "paper_decrease_reading_range": [
+        -0.0769230769230771,
+        0.014634146341463317
+      ],
+      "local_decrease": 0.1534680220557716,
+      "local_decrease_approx95": [
+        0.13403306797314463,
+        0.17290297613839856
+      ]
+    },
+    {
+      "distance": 5,
+      "next_distance": 7,
+      "endpoints": [
+        {
+          "rounds": 4,
+          "paper_reading_range": [
+            1.95,
+            2.05
+          ],
+          "local_ratio": 2.028025294433218,
+          "local_standard_error": 0.03015660863509651,
+          "local_approx95": [
+            1.968918341508429,
+            2.0871322473580074
+          ],
+          "local_relative_to_paper_reading_range": [
+            -0.01071936856916178,
+            0.04001297150421457
+          ]
+        },
+        {
+          "rounds": 20,
+          "paper_reading_range": [
+            1.67,
+            1.75
+          ],
+          "local_ratio": 1.6631247188197475,
+          "local_standard_error": 0.009688833430139147,
+          "local_approx95": [
+            1.6441346052966748,
+            1.6821148323428203
+          ],
+          "local_relative_to_paper_reading_range": [
+            -0.04964301781728708,
+            -0.004116934838474529
+          ]
+        }
+      ],
+      "paper_decrease_reading_range": [
+        0.10256410256410253,
+        0.18536585365853653
+      ],
+      "local_decrease": 0.17992900611994145,
+      "local_decrease_approx95": [
+        0.15425916157928576,
+        0.20559885066059713
+      ]
+    },
+    {
+      "distance": 7,
+      "next_distance": 9,
+      "endpoints": [
+        {
+          "rounds": 4,
+          "paper_reading_range": [
+            1.95,
+            2.05
+          ],
+          "local_ratio": 2.0200449357076242,
+          "local_standard_error": 0.04259527862105662,
+          "local_approx95": [
+            1.9365581896103532,
+            2.103531681804895
+          ],
+          "local_relative_to_paper_reading_range": [
+            -0.014612226484085666,
+            0.035920479850063636
+          ]
+        },
+        {
+          "rounds": 20,
+          "paper_reading_range": [
+            1.59,
+            1.67
+          ],
+          "local_ratio": 1.6286824687119803,
+          "local_standard_error": 0.011849933796707153,
+          "local_approx95": [
+            1.6054565984704343,
+            1.6519083389535263
+          ],
+          "local_relative_to_paper_reading_range": [
+            -0.024741036699412966,
+            0.024328596674201286
+          ]
+        }
+      ],
+      "paper_decrease_reading_range": [
+        0.14358974358974363,
+        0.2243902439024389
+      ],
+      "local_decrease": 0.19373948573007815,
+      "local_decrease_approx95": [
+        0.15848956293880265,
+        0.22898940852135366
+      ]
+    }
+  ],
+  "paper_reproduced": false,
+  "conclusion": "d3/d5 disagrees in level and endpoint change; d5/d7 and d7/d9 are closer at the available figure precision. No attribution to a specific circuit difference.",
+  "limitations": [
+    "Paper ranges are conservative image readings, not author data or confidence intervals.",
+    "Local intervals are pointwise; sharing the four-round reference correlates changes.",
+    "Original circuit, point values, sampling budget and versions remain unavailable."
+  ]
+}

@@ -1,0 +1,144 @@
+{
+  "scope": "SNAP MoE-to-MLP knowledge distillation; local architecture set and split, 50 epochs, no physical fine-tuning",
+  "command": [
+    "scripts/qudit_snap_distill.py",
+    "--teacher-run",
+    "results/qudit-snap-learning-10000-20261102",
+    "--output",
+    "results/qudit-snap-distill-20261102",
+    "--widths",
+    "16",
+    "16",
+    "--widths",
+    "64",
+    "64"
+  ],
+  "versions": {
+    "python": "3.11.15",
+    "jax": "0.4.28",
+    "flax": "0.8.4",
+    "numpy": "1.26.4",
+    "optax": "0.2.2"
+  },
+  "teacher_run": "results/qudit-snap-learning-10000-20261102",
+  "teacher_model_sha256": "bdf16e2b481b2a7b2d93fcafd303738f406c1d3df05043a6a5b90f40bfeb0cc1",
+  "kd_angles": {
+    "count": 10000,
+    "spacing": "uniform half-open [-pi, pi)",
+    "train": 8000,
+    "dev": 1000
+  },
+  "baseline_split": {
+    "train": 8000,
+    "dev": 1000,
+    "test": 1000
+  },
+  "epochs": 50,
+  "batch": 32,
+  "seed": 20261102,
+  "results": [
+    {
+      "widths": [
+        16,
+        16
+      ],
+      "parameters": 848,
+      "kd": {
+        "dev_mse": 0.06494172535210428,
+        "test": {
+          "max_basis_ancilla_leakage": {
+            "mean": 0.026924989461054975,
+            "maximum": 0.10893379136943203
+          },
+          "mean_ancilla_leakage": {
+            "mean": 0.01064559972384769,
+            "maximum": 0.026150569310121108
+          },
+          "squared_trace_infidelity": {
+            "mean": 0.017743602438365473,
+            "maximum": 0.09193908180788693
+          },
+          "unsquared_trace_infidelity": {
+            "mean": 0.008955539583539599,
+            "maximum": 0.047077695616209725
+          }
+        }
+      },
+      "baseline": {
+        "dev_mse": 0.1315962146755297,
+        "test": {
+          "max_basis_ancilla_leakage": {
+            "mean": 0.04263084921033198,
+            "maximum": 0.4004829833545695
+          },
+          "mean_ancilla_leakage": {
+            "mean": 0.014275965971984302,
+            "maximum": 0.08652112085574165
+          },
+          "squared_trace_infidelity": {
+            "mean": 0.023425862078868466,
+            "maximum": 0.15793358909489907
+          },
+          "unsquared_trace_infidelity": {
+            "mean": 0.011891658937856153,
+            "maximum": 0.0823582338923861
+          }
+        }
+      },
+      "seconds": 57.3575645419769
+    },
+    {
+      "widths": [
+        64,
+        64
+      ],
+      "parameters": 6368,
+      "kd": {
+        "dev_mse": 0.003418234527708431,
+        "test": {
+          "max_basis_ancilla_leakage": {
+            "mean": 0.004755024458065154,
+            "maximum": 0.09158091673993889
+          },
+          "mean_ancilla_leakage": {
+            "mean": 0.0017530562927201639,
+            "maximum": 0.022549116558009653
+          },
+          "squared_trace_infidelity": {
+            "mean": 0.003971200928407088,
+            "maximum": 0.09870707619223378
+          },
+          "unsquared_trace_infidelity": {
+            "mean": 0.0020035043867542984,
+            "maximum": 0.05063551582768481
+          }
+        }
+      },
+      "baseline": {
+        "dev_mse": 0.05132013583511741,
+        "test": {
+          "max_basis_ancilla_leakage": {
+            "mean": 0.011695825014416636,
+            "maximum": 0.45311639610417137
+          },
+          "mean_ancilla_leakage": {
+            "mean": 0.004017769365870293,
+            "maximum": 0.09999453004341219
+          },
+          "squared_trace_infidelity": {
+            "mean": 0.006971637705995419,
+            "maximum": 0.19895835504467654
+          },
+          "unsquared_trace_infidelity": {
+            "mean": 0.0035520654588371454,
+            "maximum": 0.10499070119058351
+          }
+        }
+      },
+      "seconds": 60.52754641699721
+    }
+  ],
+  "seconds": 121.0001143339905,
+  "peak_rss_bytes": 343883776,
+  "note": "Both arms use the same supervised budget; the existing 10-round fine-tuned MLP is a separate reference."
+}

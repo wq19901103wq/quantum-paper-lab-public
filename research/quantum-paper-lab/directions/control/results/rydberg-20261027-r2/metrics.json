@@ -1,0 +1,98 @@
+{
+  "scope": "ideal Pulser simulator plus bounded scalar optimization baseline; no DRL policy or hardware calibration",
+  "device": "MockDevice",
+  "units": "amplitude rad/us; duration 1000 ns; positions um",
+  "noise": "none",
+  "analytic_checks": [
+    {
+      "area": 0.2,
+      "time_us": 0.99,
+      "excited_probability": 0.009769021944729417,
+      "analytic": 0.009769021947281471
+    },
+    {
+      "area": 1.5707963267948966,
+      "time_us": 0.99,
+      "excited_probability": 0.49214634131437673,
+      "analytic": 0.49214634134408963
+    },
+    {
+      "area": 3.141592653589793,
+      "time_us": 0.99,
+      "excited_probability": 0.9997532801809993,
+      "analytic": 0.9997532801828658
+    },
+    {
+      "area": 6.283185307179586,
+      "time_us": 0.99,
+      "excited_probability": 0.0009866357887278014,
+      "analytic": 0.0009866357858642153
+    }
+  ],
+  "optimum_area": 3.1426588399138713,
+  "infidelity": 7.456031791974738e-09,
+  "solver": {
+    "atol": 1e-10,
+    "rtol": 1e-09,
+    "max_step_us": 0.001
+  },
+  "endpoint_note": "Pulser terminal zero sample is interpolated; analytic check is at 990 ns, optimization uses the complete simulated pulse.",
+  "optimization": [
+    {
+      "area": 2.4154028652506097,
+      "infidelity": 0.12641766213232442
+    },
+    {
+      "area": 3.78459713474939,
+      "infidelity": 0.09946586943491276
+    },
+    {
+      "area": 4.630805730501219,
+      "infidelity": 0.45846954837123977
+    },
+    {
+      "area": 3.1491164367309543,
+      "infidelity": 1.0418009923629512e-05
+    },
+    {
+      "area": 3.140986523751845,
+      "infidelity": 7.057582003255902e-07
+    },
+    {
+      "area": 3.1425761748580485,
+      "infidelity": 9.290615166079874e-09
+    },
+    {
+      "area": 3.1426588399138713,
+      "infidelity": 7.456031791974738e-09
+    },
+    {
+      "area": 3.142692219860368,
+      "infidelity": 7.704678450792812e-09
+    },
+    {
+      "area": 3.1426254599673746,
+      "infidelity": 7.760128539757716e-09
+    }
+  ],
+  "blockade_checks": [
+    {
+      "separation_um": 5.0,
+      "probabilities_rr_rg_gr_gg": [
+        2.5525353854884464e-05,
+        0.3169279769383152,
+        0.3169279769383152,
+        0.36611852049375
+      ]
+    },
+    {
+      "separation_um": 30.0,
+      "probabilities_rr_rg_gr_gg": [
+        0.9999957659385971,
+        1.684821586517998e-06,
+        1.684821586517998e-06,
+        8.614048807192439e-07
+      ]
+    }
+  ]
+}

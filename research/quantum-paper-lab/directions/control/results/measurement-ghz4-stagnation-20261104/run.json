@@ -1,0 +1,55 @@
+{
+  "status": "failed_before_training",
+  "command": [
+    "scripts/diagnose_ghz_stagnation.py",
+    "results/measurement-ghz4-cpl06-20261103",
+    "--output",
+    "results/measurement-ghz4-stagnation-20261104",
+    "--continuation-updates",
+    "200"
+  ],
+  "created_at": "2026-11-04T00:33:13.695311+00:00",
+  "source": "results/measurement-ghz4-cpl06-20261103",
+  "source_sha256": {
+    "settings.json": "be2fea30a592033a878f0395fc579e559b5375bef9da878b41614273dd2341e8",
+    "checkpoint.msgpack": "874e11ea05d7b1903aecbbbb8123ea77568b75052d46a812702e463d80e8411c",
+    "evaluation.npz": "9f328ec634abda5ea2c18707ff7e344365340bb87c3d44925d3cfcb5502ec2f1",
+    "progress.jsonl": "6b398d0556449c2e9098c56d010a9fda8995c74ca4e9018ad86792ec9265efc7"
+  },
+  "physical": {
+    "task": "ghz4",
+    "interaction": 3.0,
+    "periodic": false,
+    "dt": 0.2,
+    "strength": 0.3,
+    "gamma_time": 0.6,
+    "admixture": 0.1
+  },
+  "ppo": {
+    "envs": 512,
+    "updates": 20000,
+    "epochs": 4,
+    "minibatches": 4,
+    "learning_rate": 5e-05,
+    "discount": 0.995,
+    "gae_lambda": 0.95,
+    "actor_clip": 0.05,
+    "value_clip": 0.5,
+    "value_coefficient": 1.0,
+    "max_grad_norm": 0.3,
+    "action_rule": "mean_clip"
+  },
+  "source_completed_updates": 20000,
+  "continuation_updates": 200,
+  "continuation_seeds": [
+    20261104,
+    20261105
+  ],
+  "evaluation_seed": 200042,
+  "evaluation_episodes": 1000,
+  "optimizer": "Fresh Adam and step 0 in both arms; original final weights; linear LR 5e-5 over 20000 updates",
+  "selection": "All preset arms; final checkpoint only; all 1000 trajectories",
+  "scope": "Local mechanism diagnosis, not a paper reproduction or a replacement primary score",
+  "exit_code": 1,
+  "failure": "Archived replay float32 max energy difference 3.5763e-6 exceeded original 2e-6 tolerance after adding premeasurement output; diagnostic rerun uses 5e-6 and still requires exact rewards. No continuation started."
+}

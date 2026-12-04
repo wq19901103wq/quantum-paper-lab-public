@@ -1,0 +1,671 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="11000" viewBox="0 0 1200 11000" role="img" aria-labelledby="title desc">
+<title id="title">Kimble：核心论文与近期研究延续</title><desc id="desc">按行从左到右排列原书目三十九篇论文，底部另列相关团队二十二篇正文阅读笔记。本次新增独立源网络随机性认证，区分攻击者能力、接受事件的公平采样与理想倾斜测量。此前新增固态公共磁库与Λ原子弛豫，区分合作辐射、无条件与后选择纠缠。此前两篇连接神经网络辐射动力学和有限原子阵列 Laughlin 态，区分数值收敛、静态重叠、条件态与实际人口。此前三篇连接 Markov 光源干涉、参量频率分束器和莫尔激子，分别标明正文、附录和图示范围。新增八篇按集体衰减、原子运动、自组织和阵列器件分组，补入已读附录和补充材料的适用条件；并列团队、年份与资料缺口。区分光子统计、腔 QED、网络、连续变量、纳米光子和输运。1998 传态理论与实验分别说明高斯噪声通道和相干态测试；1977 荧光、2003 单原子激光与2005阻塞比较不同反聚束机制；2004 激光理论连接四态机制和多能级实验比较；2008 EIT 存储与2010四存储器分别展示光子纠缠存取和四方W态；2009 W态理论经四光学模式实验连接2010存储器应用；2011介质边界实验连接近表面运动与条件平均光谱；2012纳米光纤阱连接实际俘获与近自然线宽谱学，勘误修正魔术波长与阱势；2016波导暗态编码从集体耗散走向逻辑门，区分DFS、逻辑空间与根保真度；2019多能级纠缠波导区分四类态，强调基态纠缠与偏振色散匹配；2020光镊集成分开实测机械往返、反射阱转移模拟与导模交接方案；2005 光子阻塞实验与理论分别标记。2002 QND 干涉仪从压缩资源分出精密测量路线，分开频变输入与读出、损耗和功率条件。2019二维晶体分开器件光谱实测与原子作用预测；2020装置短文连接同平台长文，光力学分开热噪声实测、单声子耦合预测与SQL展望。年份不表示引用关系。底部单列2021年荣休迁居后的原实验室情况，以及哥本哈根NBI在2022至2024年的海报、项目与报告，区分明确引用和概念联系。</desc>
+<defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="context-stroke"/></marker></defs>
+<style>text {font-family: 'PingFang SC','Noto Sans CJK SC','Microsoft YaHei',sans-serif;fill:#172c40;} .small {font-size:19px;fill:#516577;} .body {font-size:23px;} .label {font-size:24px;font-weight:600;}</style>
+<rect width="1200" height="11000" fill="#f4f7fa"/>
+<text x="42" y="57" font-size="33" style="fill:#172c40" font-weight="600">Kimble：核心论文与近期研究延续</text>
+<text x="42" y="96" font-size="21" style="fill:#516577" font-weight="400">原书目 39 篇 + 相关团队 22 篇 = 61 篇笔记 · 正文、附录与资料范围分别标明</text>
+<rect x="42" y="126" width="546" height="176" rx="16" fill="white" stroke="#dbe3eb"/>
+<text x="64" y="160" font-size="25" style="fill:#a75d18" font-weight="600">1977</text>
+<text x="146" y="160" font-size="26" style="fill:#172c40" font-weight="600">共振荧光反聚束</text>
+<text x="64" y="194" font-size="19" style="fill:#a75d18" font-weight="400">光子统计 · 实验 · 通读</text>
+<text x="64" y="236" font-size="22" style="fill:#172c40" font-weight="400">发射后重新激发，零延迟出现低谷</text>
+<text x="64" y="271" font-size="21" style="fill:#516577" font-weight="400">低通量原子束；并非确定俘获单原子</text>
+<rect x="612" y="126" width="546" height="176" rx="16" fill="white" stroke="#dbe3eb"/>
+<text x="634" y="160" font-size="25" style="fill:#7652a8" font-weight="600">1986</text>
+<text x="716" y="160" font-size="26" style="fill:#172c40" font-weight="600">压缩光与损耗推断</text>
+<text x="634" y="194" font-size="19" style="fill:#7652a8" font-weight="400">连续变量 · 实验 · 通读</text>
+<text x="634" y="236" font-size="22" style="fill:#172c40" font-weight="400">亚阈值 OPO 产生单模压缩</text>
+<text x="634" y="271" font-size="21" style="fill:#516577" font-weight="400">直接噪声功率比与损耗前推断分开</text>
+<rect x="42" y="322" width="546" height="176" rx="16" fill="white" stroke="#dbe3eb"/>
+<text x="64" y="356" font-size="25" style="fill:#7652a8" font-weight="600">1992</text>
+<text x="146" y="356" font-size="26" style="fill:#172c40" font-weight="600">连续变量 EPR 推断</text>
+<text x="64" y="390" font-size="19" style="fill:#7652a8" font-weight="400">连续变量 · 实验 · 通读</text>
+<text x="64" y="432" font-size="22" style="fill:#172c40" font-weight="400">两束光之间的条件推断方差</text>
+<text x="64" y="467" font-size="21" style="fill:#516577" font-weight="400">方差乘积不是单束噪声或传态 F</text>
+<rect x="612" y="322" width="546" height="176" rx="16" fill="white" stroke="#dbe3eb"/>
+<text x="634" y="356" font-size="25" style="fill:#225bb0" font-weight="600">1997</text>
+<text x="716" y="356" font-size="26" style="fill:#172c40" font-weight="600">远端量子态传输</text>
+<text x="634" y="390" font-size="19" style="fill:#225bb0" font-weight="400">网络 · 理论 · 通读</text>
+<text x="634" y="432" font-size="22" style="fill:#172c40" font-weight="400">控制脉冲塑造可接收的光波包</text>
+<text x="634" y="467" font-size="21" style="fill:#516577" font-weight="400">先分清振幅衰减与传播损耗</text>
+<rect x="42" y="518" width="546" height="176" rx="16" fill="white" stroke="#dbe3eb"/>
+<text x="64" y="552" font-size="25" style="fill:#7652a8" font-weight="600">1998</text>
+<text x="146" y="552" font-size="26" style="fill:#172c40" font-weight="600">连续变量传态理论</text>
+<text x="64" y="586" font-size="19" style="fill:#7652a8" font-weight="400">连续变量 · 理论 · 通读</text>
+<text x="64" y="628" font-size="22" style="fill:#172c40" font-weight="400">有限压缩与探测损耗 → 高斯通道</text>
+<text x="64" y="663" font-size="21" style="fill:#516577" font-weight="400">猫态理论 F_e 与相干态实验 F 分开</text>
+<rect x="612" y="518" width="546" height="176" rx="16" fill="white" stroke="#dbe3eb"/>
+<text x="634" y="552" font-size="25" style="fill:#7652a8" font-weight="600">1998</text>
+<text x="716" y="552" font-size="26" style="fill:#172c40" font-weight="600">连续变量无条件传态</text>
+<text x="634" y="586" font-size="19" style="fill:#7652a8" font-weight="400">连续变量 · 实验 · 通读</text>
+<text x="634" y="628" font-size="22" style="fill:#172c40" font-weight="400">共享 EPR + 联合测量 + 经典位移</text>
+<text x="634" y="663" font-size="21" style="fill:#516577" font-weight="400">相干态传态保真度有特定输入集合</text>
+<rect x="42" y="714" width="546" height="176" rx="16" fill="white" stroke="#dbe3eb"/>
+<text x="64" y="748" font-size="25" style="fill:#7652a8" font-weight="600">2002</text>
+<text x="146" y="748" font-size="26" style="fill:#172c40" font-weight="600">QND 干涉仪</text>
+<text x="64" y="782" font-size="19" style="fill:#7652a8" font-weight="400">精密测量 · 理论 · 通读</text>
+<text x="64" y="824" font-size="22" style="fill:#172c40" font-weight="400">频变输入或读出利用光力关联</text>
+<text x="64" y="859" font-size="21" style="fill:#516577" font-weight="400">分清损耗、功率与最低噪声条件</text>
+<rect x="612" y="714" width="546" height="176" rx="16" fill="white" stroke="#dbe3eb"/>
+<text x="634" y="748" font-size="25" style="fill:#225bb0" font-weight="600">2003</text>
+<text x="716" y="748" font-size="26" style="fill:#172c40" font-weight="600">系综非经典光子对</text>
+<text x="634" y="782" font-size="19" style="fill:#225bb0" font-weight="400">网络 · 系综实验 · 通读</text>
+<text x="634" y="824" font-size="22" style="fill:#172c40" font-weight="400">弱写入留下激发，延时读成光</text>
+<text x="634" y="859" font-size="21" style="fill:#516577" font-weight="400">关联违反经典界限；远端纠缠另证</text>
+<rect x="42" y="910" width="546" height="176" rx="16" fill="white" stroke="#dbe3eb"/>
+<text x="64" y="944" font-size="25" style="fill:#a75d18" font-weight="600">2003</text>
+<text x="146" y="944" font-size="26" style="fill:#172c40" font-weight="600">强耦合单原子激光</text>
+<text x="64" y="978" font-size="19" style="fill:#a75d18" font-weight="400">腔 QED · 实验与模型 · 通读</text>
+<text x="64" y="1020" font-size="22" style="fill:#172c40" font-weight="400">持续俘获、泵浦、腔发射与回收</text>
+<text x="64" y="1055" font-size="21" style="fill:#516577" font-weight="400">平均输出、光子统计与效率分开</text>
+<rect x="612" y="910" width="546" height="176" rx="16" fill="white" stroke="#dbe3eb"/>
+<text x="634" y="944" font-size="25" style="fill:#a75d18" font-weight="600">2004</text>
+<text x="716" y="944" font-size="26" style="fill:#172c40" font-weight="600">单原子激光理论</text>
+<text x="634" y="978" font-size="19" style="fill:#a75d18" font-weight="400">腔 QED · 理论与数值 · 通读</text>
+<text x="634" y="1020" font-size="22" style="fill:#172c40" font-weight="400">四态机制 → 多能级近似比较</text>
+<text x="634" y="1055" font-size="21" style="fill:#516577" font-weight="400">重用 2003 测量；更短腔可离开强耦合</text>
+<rect x="42" y="1106" width="546" height="176" rx="16" fill="white" stroke="#dbe3eb"/>
+<text x="64" y="1140" font-size="25" style="fill:#a75d18" font-weight="600">2004</text>
+<text x="146" y="1140" font-size="26" style="fill:#172c40" font-weight="600">腔辅助光子门</text>
+<text x="64" y="1174" font-size="19" style="fill:#a75d18" font-weight="400">腔 QED · 理论 · 通读</text>
+<text x="64" y="1216" font-size="22" style="fill:#172c40" font-weight="400">原子态控制反射相位</text>
+<text x="64" y="1251" font-size="21" style="fill:#516577" font-weight="400">形状重叠、丢光与完整门性能分列</text>
+<rect x="612" y="1106" width="546" height="176" rx="16" fill="white" stroke="#dbe3eb"/>
+<text x="634" y="1140" font-size="25" style="fill:#a75d18" font-weight="600">2005</text>
+<text x="716" y="1140" font-size="26" style="fill:#172c40" font-weight="600">单原子光子阻塞实验</text>
+<text x="634" y="1174" font-size="19" style="fill:#a75d18" font-weight="400">腔 QED · 实验 · 正文转载选读</text>
+<text x="634" y="1216" font-size="22" style="fill:#172c40" font-weight="400">原子存留筛选后分析光子关联</text>
+<text x="634" y="1251" font-size="21" style="fill:#516577" font-weight="400">原版 PDF、完整公式、原图与补充待补</text>
+<rect x="42" y="1302" width="546" height="176" rx="16" fill="white" stroke="#dbe3eb"/>
+<text x="64" y="1336" font-size="25" style="fill:#a75d18" font-weight="600">2005</text>
+<text x="146" y="1336" font-size="26" style="fill:#172c40" font-weight="600">光子阻塞多能级理论</text>
+<text x="64" y="1370" font-size="19" style="fill:#a75d18" font-weight="400">腔 QED · 理论预印本 · 选读</text>
+<text x="64" y="1412" font-size="22" style="fill:#172c40" font-weight="400">Cs 子能级、偏振与二阶关联</text>
+<text x="64" y="1447" font-size="21" style="fill:#516577" font-weight="400">与 Nature 实验记录分别索引</text>
+<rect x="612" y="1302" width="546" height="176" rx="16" fill="white" stroke="#dbe3eb"/>
+<text x="634" y="1336" font-size="25" style="fill:#225bb0" font-weight="600">2005</text>
+<text x="716" y="1336" font-size="26" style="fill:#172c40" font-weight="600">远端系综存储纠缠</text>
+<text x="634" y="1370" font-size="19" style="fill:#225bb0" font-weight="400">网络 · 系综实验 · 通读</text>
+<text x="634" y="1412" font-size="22" style="fill:#172c40" font-weight="400">写入光干涉宣告，局域读出验证</text>
+<text x="634" y="1447" font-size="21" style="fill:#516577" font-weight="400">真空与双光子保留，建立纠缠下界</text>
+<rect x="42" y="1498" width="546" height="176" rx="16" fill="white" stroke="#dbe3eb"/>
+<text x="64" y="1532" font-size="25" style="fill:#225bb0" font-weight="600">2007</text>
+<text x="146" y="1532" font-size="26" style="fill:#172c40" font-weight="600">单原子可逆相干映射</text>
+<text x="64" y="1566" font-size="19" style="fill:#225bb0" font-weight="400">腔 QED / 网络 · 实验 · 通读</text>
+<text x="64" y="1608" font-size="22" style="fill:#172c40" font-weight="400">弱相干光 → 原子 → 光，再测干涉</text>
+<text x="64" y="1643" font-size="21" style="fill:#516577" font-weight="400">转移概率、可见度与保真度分开</text>
+<rect x="612" y="1498" width="546" height="176" rx="16" fill="white" stroke="#dbe3eb"/>
+<text x="634" y="1532" font-size="25" style="fill:#225bb0" font-weight="600">2007</text>
+<text x="716" y="1532" font-size="26" style="fill:#172c40" font-weight="600">带存储的功能节点</text>
+<text x="634" y="1566" font-size="19" style="fill:#225bb0" font-weight="400">网络 · 系综实验 · 通读</text>
+<text x="634" y="1608" font-size="22" style="fill:#172c40" font-weight="400">纠缠宣告 → 存储等待 → 联合读出</text>
+<text x="634" y="1643" font-size="21" style="fill:#516577" font-weight="400">Bell 检验限于两节点读出符合</text>
+<rect x="42" y="1694" width="546" height="176" rx="16" fill="white" stroke="#dbe3eb"/>
+<text x="64" y="1728" font-size="25" style="fill:#225bb0" font-weight="600">2008</text>
+<text x="146" y="1728" font-size="26" style="fill:#172c40" font-weight="600">光子纠缠的 EIT 存取</text>
+<text x="64" y="1762" font-size="19" style="fill:#225bb0" font-weight="400">网络 · 系综实验 · 通读</text>
+<text x="64" y="1804" font-size="22" style="fill:#172c40" font-weight="400">已有光子纠缠 → 自旋波 → 光</text>
+<text x="64" y="1839" font-size="21" style="fill:#516577" font-weight="400">存取效率、纠缠转移比与可见度分开</text>
+<rect x="612" y="1694" width="546" height="176" rx="16" fill="white" stroke="#dbe3eb"/>
+<text x="634" y="1728" font-size="25" style="fill:#225bb0" font-weight="600">2008</text>
+<text x="716" y="1728" font-size="26" style="fill:#172c40" font-weight="600">量子互联网</text>
+<text x="634" y="1762" font-size="19" style="fill:#225bb0" font-weight="400">网络 · 综述 · 选读</text>
+<text x="634" y="1804" font-size="22" style="fill:#172c40" font-weight="400">节点、接口、存储与纠缠分发</text>
+<text x="634" y="1839" font-size="21" style="fill:#516577" font-weight="400">理解架构与各路线的资源条件</text>
+<rect x="42" y="1890" width="546" height="176" rx="16" fill="white" stroke="#dbe3eb"/>
+<text x="64" y="1924" font-size="25" style="fill:#225bb0" font-weight="600">2009</text>
+<text x="146" y="1924" font-size="26" style="fill:#172c40" font-weight="600">W 态多方纠缠判据</text>
+<text x="64" y="1958" font-size="19" style="fill:#225bb0" font-weight="400">网络 · 理论与数值 · 通读</text>
+<text x="64" y="2000" font-size="22" style="fill:#172c40" font-weight="400">光子数权重 + W 投影不确定度</text>
+<text x="64" y="2035" font-size="21" style="fill:#516577" font-weight="400">保留真空、多激发与低阶态混合</text>
+<rect x="612" y="1890" width="546" height="176" rx="16" fill="white" stroke="#dbe3eb"/>
+<text x="634" y="1924" font-size="25" style="fill:#225bb0" font-weight="600">2009</text>
+<text x="716" y="1924" font-size="26" style="fill:#172c40" font-weight="600">四光学模式纠缠</text>
+<text x="634" y="1958" font-size="19" style="fill:#225bb0" font-weight="400">网络 · 光学实验 · 通读</text>
+<text x="634" y="2000" font-size="22" style="fill:#172c40" font-weight="400">一个光子分到四路，联合两类测量</text>
+<text x="634" y="2035" font-size="21" style="fill:#516577" font-weight="400">组间相位噪声保留组内相干</text>
+<rect x="42" y="2086" width="546" height="176" rx="16" fill="white" stroke="#dbe3eb"/>
+<text x="64" y="2120" font-size="25" style="fill:#225bb0" font-weight="600">2010</text>
+<text x="146" y="2120" font-size="26" style="fill:#172c40" font-weight="600">四存储器自旋波纠缠</text>
+<text x="64" y="2154" font-size="19" style="fill:#225bb0" font-weight="400">网络 · 系综实验 · 通读</text>
+<text x="64" y="2196" font-size="22" style="fill:#172c40" font-weight="400">四区域共享 W 激发，局域读成光</text>
+<text x="64" y="2231" font-size="21" style="fill:#516577" font-weight="400">相干性 + 光子数污染共同见证四方</text>
+<rect x="612" y="2086" width="546" height="176" rx="16" fill="white" stroke="#dbe3eb"/>
+<text x="634" y="2120" font-size="25" style="fill:#007b78" font-weight="600">2011</text>
+<text x="716" y="2120" font-size="26" style="fill:#172c40" font-weight="600">介质边界强耦合与运动</text>
+<text x="634" y="2154" font-size="19" style="fill:#007b78" font-weight="400">腔 QED / 纳米光子 · 实验与模型 · 通读</text>
+<text x="634" y="2196" font-size="22" style="fill:#172c40" font-weight="400">计数触发选择轨迹，平均光谱与关联</text>
+<text x="634" y="2231" font-size="21" style="fill:#516577" font-weight="400">0.55 关联比与仿真捕获分开解释</text>
+<rect x="42" y="2282" width="546" height="176" rx="16" fill="white" stroke="#dbe3eb"/>
+<text x="64" y="2316" font-size="25" style="fill:#007b78" font-weight="600">2012</text>
+<text x="146" y="2316" font-size="26" style="fill:#172c40" font-weight="600">补偿纳米光纤阱与勘误</text>
+<text x="64" y="2350" font-size="19" style="fill:#007b78" font-weight="400">纳米光子 · 实验与模型 · 通读</text>
+<text x="64" y="2392" font-size="22" style="fill:#172c40" font-weight="400">实际俘获、窄线宽谱学与吸收拟合</text>
+<text x="64" y="2427" font-size="21" style="fill:#516577" font-weight="400">勘误修正魔术波长；反射谱归一化</text>
+<rect x="612" y="2282" width="546" height="176" rx="16" fill="white" stroke="#dbe3eb"/>
+<text x="634" y="2316" font-size="25" style="fill:#007b78" font-weight="600">2014</text>
+<text x="716" y="2316" font-size="26" style="fill:#172c40" font-weight="600">光子晶体原子接口</text>
+<text x="634" y="2350" font-size="19" style="fill:#007b78" font-weight="400">纳米光子 · 实验与模型 · 选读</text>
+<text x="634" y="2392" font-size="22" style="fill:#172c40" font-weight="400">少原子与受限导模耦合</text>
+<text x="634" y="2427" font-size="21" style="fill:#516577" font-weight="400">通道比不等于导模发射概率</text>
+<rect x="42" y="2478" width="546" height="176" rx="16" fill="white" stroke="#dbe3eb"/>
+<text x="64" y="2512" font-size="25" style="fill:#007b78" font-weight="600">2015</text>
+<text x="146" y="2512" font-size="26" style="fill:#172c40" font-weight="600">带隙介质与多体模型</text>
+<text x="64" y="2546" font-size="19" style="fill:#007b78" font-weight="400">纳米光子 · 理论与数值 · 通读</text>
+<text x="64" y="2588" font-size="22" style="fill:#172c40" font-weight="400">局域光子云介导可调原子交换</text>
+<text x="64" y="2623" font-size="21" style="fill:#516577" font-weight="400">作用范围、强度与损耗相互牵制</text>
+<rect x="612" y="2478" width="546" height="176" rx="16" fill="white" stroke="#dbe3eb"/>
+<text x="634" y="2512" font-size="25" style="fill:#007b78" font-weight="600">2015</text>
+<text x="716" y="2512" font-size="26" style="fill:#172c40" font-weight="600">波导少原子超辐射</text>
+<text x="634" y="2546" font-size="19" style="fill:#007b78" font-weight="400">纳米光子 · 实验与模型 · 通读</text>
+<text x="634" y="2588" font-size="22" style="fill:#172c40" font-weight="400">导模介导的集体衰减随原子数变化</text>
+<text x="634" y="2623" font-size="21" style="fill:#516577" font-weight="400">保留峰值耦合与拟合时间窗口</text>
+<rect x="42" y="2674" width="546" height="176" rx="16" fill="white" stroke="#dbe3eb"/>
+<text x="64" y="2708" font-size="25" style="fill:#007b78" font-weight="600">2016</text>
+<text x="146" y="2708" font-size="26" style="fill:#172c40" font-weight="600">带边与带隙内相互作用</text>
+<text x="64" y="2742" font-size="19" style="fill:#007b78" font-weight="400">纳米光子 · 实验与模型 · 通读</text>
+<text x="64" y="2784" font-size="22" style="fill:#172c40" font-weight="400">带边展宽 → 带隙内相干频移</text>
+<text x="64" y="2819" font-size="21" style="fill:#516577" font-weight="400">Γ₁D 受抑制，Γ′ 等损耗仍存在</text>
+<rect x="612" y="2674" width="546" height="176" rx="16" fill="white" stroke="#dbe3eb"/>
+<text x="634" y="2708" font-size="25" style="fill:#007b78" font-weight="600">2016</text>
+<text x="716" y="2708" font-size="26" style="fill:#172c40" font-weight="600">长程自旋相互作用设计</text>
+<text x="634" y="2742" font-size="19" style="fill:#007b78" font-weight="400">纳米光子 · 理论与数值 · 通读</text>
+<text x="634" y="2784" font-size="22" style="fill:#172c40" font-weight="400">能级梯度 + 多频 Raman 光选择键</text>
+<text x="634" y="2819" font-size="21" style="fill:#516577" font-weight="400">按位移选键；有限 XY 模型误差另列</text>
+<rect x="42" y="2870" width="546" height="176" rx="16" fill="white" stroke="#dbe3eb"/>
+<text x="64" y="2904" font-size="25" style="fill:#007b78" font-weight="600">2016</text>
+<text x="146" y="2904" font-size="26" style="fill:#172c40" font-weight="600">波导暗态编码与逻辑门</text>
+<text x="64" y="2938" font-size="19" style="fill:#007b78" font-weight="400">纳米光子 · 理论与数值 · 通读</text>
+<text x="64" y="2980" font-size="22" style="fill:#172c40" font-weight="400">集体耗散 + 弱控制 → 暗态逻辑门</text>
+<text x="64" y="3015" font-size="21" style="fill:#516577" font-weight="400">DFS ≠ 逻辑空间；保留根保真度</text>
+<rect x="612" y="2870" width="546" height="176" rx="16" fill="white" stroke="#dbe3eb"/>
+<text x="634" y="2904" font-size="25" style="fill:#007b78" font-weight="600">2017</text>
+<text x="716" y="2904" font-size="26" style="fill:#172c40" font-weight="600">Green 函数与集体光谱</text>
+<text x="634" y="2938" font-size="19" style="fill:#007b78" font-weight="400">纳米光子 · 理论 · 选读</text>
+<text x="634" y="2980" font-size="22" style="fill:#172c40" font-weight="400">电磁环境 → 交换、耗散与光谱</text>
+<text x="634" y="3015" font-size="21" style="fill:#516577" font-weight="400">弱激发、Markov 及损耗近似</text>
+<rect x="42" y="3066" width="546" height="176" rx="16" fill="white" stroke="#dbe3eb"/>
+<text x="64" y="3100" font-size="25" style="fill:#007b78" font-weight="600">2017</text>
+<text x="146" y="3100" font-size="26" style="fill:#172c40" font-weight="600">选择性辐射与存储</text>
+<text x="64" y="3134" font-size="19" style="fill:#007b78" font-weight="400">纳米光子 · 理论与数值 · 选读</text>
+<text x="64" y="3176" font-size="22" style="fill:#172c40" font-weight="400">压低非目标辐射，保留目标耦合</text>
+<text x="64" y="3211" font-size="21" style="fill:#516577" font-weight="400">长寿命还须配合可控读出</text>
+<rect x="612" y="3066" width="546" height="176" rx="16" fill="white" stroke="#dbe3eb"/>
+<text x="634" y="3100" font-size="25" style="fill:#007b78" font-weight="600">2018</text>
+<text x="716" y="3100" font-size="26" style="fill:#172c40" font-weight="600">纳米尺度原子与光子</text>
+<text x="634" y="3134" font-size="19" style="fill:#007b78" font-weight="400">纳米光子 · 综述 · 通读</text>
+<text x="634" y="3176" font-size="22" style="fill:#172c40" font-weight="400">Green → 耗散 / 手性 / 带隙</text>
+<text x="634" y="3211" font-size="21" style="fill:#516577" font-weight="400">实测、理论与器件预测分开</text>
+<rect x="42" y="3262" width="546" height="176" rx="16" fill="white" stroke="#dbe3eb"/>
+<text x="64" y="3296" font-size="25" style="fill:#007b78" font-weight="600">2019</text>
+<text x="146" y="3296" font-size="26" style="fill:#172c40" font-weight="600">多能级纠缠波导</text>
+<text x="64" y="3330" font-size="19" style="fill:#007b78" font-weight="400">纳米光子 · 理论与数值 · 通读</text>
+<text x="64" y="3372" font-size="22" style="fill:#172c40" font-weight="400">基态纠缠消除发射者记录</text>
+<text x="64" y="3407" font-size="21" style="fill:#516577" font-weight="400">色散匹配保持暗态；寿命 ≠ 效率</text>
+<rect x="612" y="3262" width="546" height="176" rx="16" fill="white" stroke="#dbe3eb"/>
+<text x="634" y="3296" font-size="25" style="fill:#a75d18" font-weight="600">2019</text>
+<text x="716" y="3296" font-size="26" style="fill:#172c40" font-weight="600">时钟化原子输运</text>
+<text x="634" y="3330" font-size="19" style="fill:#a75d18" font-weight="400">输运 · 实验与轨迹模型 · 选读</text>
+<text x="634" y="3372" font-size="22" style="fill:#172c40" font-weight="400">运动 → 时间分辨光谱</text>
+<text x="634" y="3407" font-size="21" style="fill:#516577" font-weight="400">表面力、内部功率和坐标需对齐</text>
+<rect x="42" y="3458" width="546" height="176" rx="16" fill="white" stroke="#dbe3eb"/>
+<text x="64" y="3492" font-size="25" style="fill:#007b78" font-weight="600">2019</text>
+<text x="146" y="3492" font-size="26" style="fill:#172c40" font-weight="600">二维光子晶体</text>
+<text x="64" y="3526" font-size="19" style="fill:#007b78" font-weight="400">纳米光子 · 器件实验与设计 · 通读</text>
+<text x="64" y="3568" font-size="22" style="fill:#172c40" font-weight="400">几何、位置、偏振 → 辐射与交换</text>
+<text x="64" y="3603" font-size="21" style="fill:#516577" font-weight="400">器件光谱实测；原子功能仍为预测</text>
+<rect x="612" y="3458" width="546" height="176" rx="16" fill="white" stroke="#dbe3eb"/>
+<text x="634" y="3492" font-size="25" style="fill:#a75d18" font-weight="600">2020</text>
+<text x="716" y="3492" font-size="26" style="fill:#172c40" font-weight="600">Optica 集成装置</text>
+<text x="634" y="3526" font-size="19" style="fill:#a75d18" font-weight="400">装置 · 实验短文 · 通读</text>
+<text x="634" y="3568" font-size="22" style="fill:#172c40" font-weight="400">紧凑真空、光学接入与远端装载</text>
+<text x="634" y="3603" font-size="21" style="fill:#516577" font-weight="400">与光镊长文同平台；三种效率分开</text>
+<rect x="42" y="3654" width="546" height="176" rx="16" fill="white" stroke="#dbe3eb"/>
+<text x="64" y="3688" font-size="25" style="fill:#a75d18" font-weight="600">2020</text>
+<text x="146" y="3688" font-size="26" style="fill:#172c40" font-weight="600">光镊与波导集成</text>
+<text x="64" y="3722" font-size="19" style="fill:#a75d18" font-weight="400">输运 · 实验与模型 · 通读</text>
+<text x="64" y="3764" font-size="22" style="fill:#172c40" font-weight="400">已装载单阱的条件往返存活</text>
+<text x="64" y="3799" font-size="21" style="fill:#516577" font-weight="400">反射阱模拟与导模交接分开</text>
+<rect x="612" y="3654" width="546" height="176" rx="16" fill="white" stroke="#dbe3eb"/>
+<text x="634" y="3688" font-size="25" style="fill:#a75d18" font-weight="600">2020</text>
+<text x="716" y="3688" font-size="26" style="fill:#172c40" font-weight="600">相干 LG 光镊</text>
+<text x="634" y="3722" font-size="19" style="fill:#a75d18" font-weight="400">输运 · 光学表征与数值 · 通读</text>
+<text x="634" y="3764" font-size="22" style="fill:#172c40" font-weight="400">相干叠加受孔径与自旋光移限制</text>
+<text x="634" y="3799" font-size="21" style="fill:#516577" font-weight="400">光场实测与指定阱捕获模拟分开</text>
+<rect x="42" y="3850" width="546" height="176" rx="16" fill="white" stroke="#dbe3eb"/>
+<text x="64" y="3884" font-size="25" style="fill:#7652a8" font-weight="600">2020</text>
+<text x="146" y="3884" font-size="26" style="fill:#172c40" font-weight="600">波导光力学</text>
+<text x="64" y="3918" font-size="19" style="fill:#7652a8" font-weight="400">纳米光子 · 实验与模型 · 通读</text>
+<text x="64" y="3960" font-size="22" style="fill:#172c40" font-weight="400">两梁热振动 → 间隙 → 光学相位</text>
+<text x="64" y="3995" font-size="21" style="fill:#516577" font-weight="400">热噪声实测；单声子耦合为预测</text>
+<text x="42" y="4063" font-size="21" style="fill:#516577" font-weight="400">年序不是引用网络。2005 理论稿按预印本年；正文与补充的阅读范围另列。</text>
+<rect x="42" y="4090" width="546" height="218" rx="16" fill="white" stroke="#dbe3eb"/>
+<rect x="42" y="4105" width="5" height="188" rx="2" fill="#225bb0"/>
+<text x="62" y="4124" font-size="24" style="fill:#225bb0" font-weight="600">39 篇阅读与完整书目的区别</text>
+<text x="62" y="4157" font-size="21" style="fill:#172c40" font-weight="400">书目收录 257 条出版记录，覆盖作者生涯</text>
+<text x="62" y="4186" font-size="21" style="fill:#172c40" font-weight="400">最新确认：2020 年 4 篇期刊 + 1 篇会议</text>
+<text x="62" y="4215" font-size="21" style="fill:#172c40" font-weight="400">四篇期刊已读；CLEO 会议稿待读</text>
+<text x="62" y="4244" font-size="21" style="fill:#172c40" font-weight="400">会议与期刊可能描述同一项研究</text>
+<rect x="612" y="4090" width="546" height="218" rx="16" fill="white" stroke="#dbe3eb"/>
+<rect x="612" y="4105" width="5" height="188" rx="2" fill="#007b78"/>
+<text x="632" y="4124" font-size="24" style="fill:#007b78" font-weight="600">原实验室：荣休后的已知情况</text>
+<text x="632" y="4157" font-size="21" style="fill:#172c40" font-weight="400">2021 年荣休并迁居 Austin；2024 年去世</text>
+<text x="632" y="4186" font-size="21" style="fill:#172c40" font-weight="400">停止运作时间与荣休后装置运行尚不明确</text>
+<text x="632" y="4215" font-size="21" style="fill:#172c40" font-weight="400">2021–2026：所查来源未确认新署名论文</text>
+<text x="632" y="4244" font-size="21" style="fill:#172c40" font-weight="400">来源：Caltech、ACU、arXiv 与出版社</text>
+<rect x="42" y="4330" width="1116" height="244" rx="16" fill="white" stroke="#dbe3eb"/>
+<rect x="42" y="4345" width="5" height="214" rx="2" fill="#007b78"/>
+<text x="62" y="4364" font-size="24" style="fill:#007b78" font-weight="600">研究路线延续：哥本哈根 NBI 团队（非 Caltech 原实验室新论文）</text>
+<text x="62" y="4397" font-size="21" style="fill:#172c40" font-weight="400">2020 光镊集成 + 2018 综述 → 2022 ICAP 海报（摘要明确引用）</text>
+<text x="62" y="4426" font-size="21" style="fill:#172c40" font-weight="400">2017 选择性辐射 → 2023 Q-MANTA 存储器计划（概念联系）</text>
+<text x="62" y="4455" font-size="21" style="fill:#172c40" font-weight="400">2024 Béguin 报告：NBI 新团队探索原子模拟器与纳米光子波导</text>
+<text x="62" y="4484" font-size="21" style="fill:#172c40" font-weight="400">已读材料：会议摘要、项目介绍；海报全文与报告幻灯片未取得</text>
+<text x="62" y="4513" font-size="21" style="fill:#172c40" font-weight="400">活动资料不增加论文或笔记数；Q-MANTA 尚不能视为已实现的存储器</text>
+<text x="42" y="4614" font-size="20" style="fill:#516577" font-weight="400">原实验室检索截至 2026-11-19；机构、作者与活动来源见阅读索引。</text>
+<text x="42" y="4670" font-size="27" style="fill:#007b78" font-weight="600">相关团队近期成果｜独立编排，不计入原实验室 257 条书目</text>
+<rect x="42" y="4704" width="546" height="224" rx="16" fill="white" stroke="#dbe3eb"/>
+<rect x="42" y="4719" width="5" height="194" rx="2" fill="#007b78"/>
+<text x="62" y="4738" font-size="24" style="fill:#007b78" font-weight="600">2025 NBI：原子阵列与波导</text>
+<text x="62" y="4771" font-size="21" style="fill:#172c40" font-weight="400">Hansen / Béguin / Polzik 等 · 实验与模型</text>
+<text x="62" y="4800" font-size="21" style="fill:#172c40" font-weight="400">原子送入近场 → 导模加热 → 损失探测</text>
+<text x="62" y="4829" font-size="21" style="fill:#172c40" font-weight="400">已装载原子往返存活 &gt;90%，非存储效率</text>
+<text x="62" y="4858" font-size="21" style="fill:#172c40" font-weight="400">arXiv v1 · 正文、完整 Methods 已读</text>
+<text x="62" y="4887" font-size="21" style="fill:#172c40" font-weight="400">量子存储和非经典态仍是后续目标</text>
+<rect x="612" y="4704" width="546" height="224" rx="16" fill="white" stroke="#dbe3eb"/>
+<rect x="612" y="4719" width="5" height="194" rx="2" fill="#225bb0"/>
+<text x="632" y="4738" font-size="24" style="fill:#225bb0" font-weight="600">2025：用 DFS 生成光子纠缠</text>
+<text x="632" y="4771" font-size="21" style="fill:#172c40" font-weight="400">MIT / Harvard / Columbia · 理论</text>
+<text x="632" y="4800" font-size="21" style="fill:#172c40" font-weight="400">暗态编码 + 条件发射 → GHZ / cluster</text>
+<text x="632" y="4829" font-size="21" style="fill:#172c40" font-weight="400">二维 cluster 另需返回光路与 CZ</text>
+<text x="632" y="4858" font-size="21" style="fill:#172c40" font-weight="400">PRL 134, 213603 · 阅读 arXiv v2</text>
+<text x="632" y="4887" font-size="21" style="fill:#172c40" font-weight="400">v2 补充 I–VI 已读；正式补充未取得</text>
+<rect x="42" y="4952" width="546" height="224" rx="16" fill="white" stroke="#dbe3eb"/>
+<rect x="42" y="4967" width="5" height="194" rx="2" fill="#007b78"/>
+<text x="62" y="4986" font-size="24" style="fill:#007b78" font-weight="600">2026：半波导中的暗态稳定</text>
+<text x="62" y="5019" font-size="21" style="fill:#172c40" font-weight="400">MIT / Harvard / Columbia / USF · 理论</text>
+<text x="62" y="5048" font-size="21" style="fill:#172c40" font-weight="400">局域失谐抵消亮暗混合，保护单激发</text>
+<text x="62" y="5077" font-size="21" style="fill:#172c40" font-weight="400">多激发一般只能近似保护</text>
+<text x="62" y="5106" font-size="21" style="fill:#172c40" font-weight="400">arXiv v1 · 正文与附录 A–G 已读</text>
+<text x="62" y="5135" font-size="21" style="fill:#172c40" font-weight="400">单激发保护 → 制备 → 波包释放</text>
+<rect x="612" y="4952" width="546" height="224" rx="16" fill="white" stroke="#dbe3eb"/>
+<rect x="612" y="4967" width="5" height="194" rx="2" fill="#7652a8"/>
+<text x="632" y="4986" font-size="24" style="fill:#7652a8" font-weight="600">2025：自由空间原子云相分离</text>
+<text x="632" y="5019" font-size="21" style="fill:#172c40" font-weight="400">Chang / Browaeys / Shahmoon 等 · 理论</text>
+<text x="632" y="5048" font-size="21" style="fill:#172c40" font-weight="400">光传播 → 入口饱和、出口未激发</text>
+<text x="632" y="5077" font-size="21" style="fill:#172c40" font-weight="400">全局曲线折点不等于均匀 Dicke 相变</text>
+<text x="632" y="5106" font-size="21" style="fill:#172c40" font-weight="400">PRX Quantum 6, 020303 · 正文 v1 通读</text>
+<text x="632" y="5135" font-size="21" style="fill:#172c40" font-weight="400">正式附录 A–C 已读；正文重点比较</text>
+<rect x="42" y="5200" width="546" height="224" rx="16" fill="white" stroke="#dbe3eb"/>
+<rect x="42" y="5215" width="5" height="194" rx="2" fill="#7652a8"/>
+<text x="62" y="5234" font-size="24" style="fill:#7652a8" font-weight="600">2026：光学厚度与发射率界</text>
+<text x="62" y="5267" font-size="21" style="fill:#172c40" font-weight="400">Rusconi / Asenjo-Garcia 等 · 理论</text>
+<text x="62" y="5296" font-size="21" style="fill:#172c40" font-weight="400">衰减谱 + 模式离域 → 所有态的速率界</text>
+<text x="62" y="5325" font-size="21" style="fill:#172c40" font-weight="400">全角总发射不等于窄角探测信号</text>
+<text x="62" y="5354" font-size="21" style="fill:#172c40" font-weight="400">PRL 137, 143603 · v2 与 SI 已读</text>
+<text x="62" y="5383" font-size="21" style="fill:#172c40" font-weight="400">部分作者代码与数据已取得，未运行</text>
+<rect x="612" y="5200" width="546" height="224" rx="16" fill="white" stroke="#dbe3eb"/>
+<rect x="612" y="5215" width="5" height="194" rx="2" fill="#225bb0"/>
+<text x="632" y="5234" font-size="24" style="fill:#225bb0" font-weight="600">2026：集体自旋动力学</text>
+<text x="632" y="5267" font-size="21" style="fill:#172c40" font-weight="400">Lee / Asenjo-Garcia 等 · 理论</text>
+<text x="632" y="5296" font-size="21" style="fill:#172c40" font-weight="400">有理传播相位 → p 组自旋 → 动力学</text>
+<text x="632" y="5325" font-size="21" style="fill:#172c40" font-weight="400">精确性依赖初态与保对称的作用项</text>
+<text x="632" y="5354" font-size="21" style="fill:#172c40" font-weight="400">PRA 113, L061701 · v2 与 SI 已读</text>
+<text x="632" y="5383" font-size="21" style="fill:#172c40" font-weight="400">正式全文、作者代码仍待补</text>
+<text x="42" y="5480" font-size="26" style="fill:#172c40" font-weight="600">四条连读路线｜箭头连接问题，不表示实验连续或性能排名</text>
+<rect x="42" y="5520" width="316" height="128" rx="16" fill="white" stroke="#dbe3eb"/>
+<rect x="42" y="5535" width="5" height="98" rx="2" fill="#007b78"/>
+<text x="62" y="5554" font-size="24" style="fill:#007b78" font-weight="600">2020 光镊与波导集成</text>
+<text x="62" y="5587" font-size="21" style="fill:#172c40" font-weight="400">机械送达与反射阱模型</text>
+<text x="62" y="5616" font-size="21" style="fill:#172c40" font-weight="400">原子送近表面的基础</text>
+<rect x="442" y="5520" width="316" height="128" rx="16" fill="white" stroke="#dbe3eb"/>
+<rect x="442" y="5535" width="5" height="98" rx="2" fill="#007b78"/>
+<text x="462" y="5554" font-size="24" style="fill:#007b78" font-weight="600">2022–2024 NBI 活动</text>
+<text x="462" y="5587" font-size="21" style="fill:#172c40" font-weight="400">海报 / Q-MANTA / 报告</text>
+<text x="462" y="5616" font-size="21" style="fill:#172c40" font-weight="400">独立团队的计划与进展</text>
+<rect x="842" y="5520" width="316" height="128" rx="16" fill="white" stroke="#dbe3eb"/>
+<rect x="842" y="5535" width="5" height="98" rx="2" fill="#007b78"/>
+<text x="862" y="5554" font-size="24" style="fill:#007b78" font-weight="600">2025 NBI 近场探测</text>
+<text x="862" y="5587" font-size="21" style="fill:#172c40" font-weight="400">导模加热与损失对照</text>
+<text x="862" y="5616" font-size="21" style="fill:#172c40" font-weight="400">仍未演示量子存储</text>
+<polyline points="358,5584 442,5584" fill="none" stroke="#007b78" stroke-width="3" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<polyline points="758,5584 842,5584" fill="none" stroke="#007b78" stroke-width="3" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<rect x="42" y="5674" width="316" height="128" rx="16" fill="white" stroke="#dbe3eb"/>
+<rect x="42" y="5689" width="5" height="98" rx="2" fill="#225bb0"/>
+<text x="62" y="5708" font-size="24" style="fill:#225bb0" font-weight="600">2016 暗态逻辑门</text>
+<text x="62" y="5741" font-size="21" style="fill:#172c40" font-weight="400">集体耗散 + 弱控制</text>
+<text x="62" y="5770" font-size="21" style="fill:#172c40" font-weight="400">逻辑空间中的门操作</text>
+<rect x="442" y="5674" width="316" height="128" rx="16" fill="white" stroke="#dbe3eb"/>
+<rect x="442" y="5689" width="5" height="98" rx="2" fill="#225bb0"/>
+<text x="462" y="5708" font-size="24" style="fill:#225bb0" font-weight="600">2025 光子纠缠方案</text>
+<text x="462" y="5741" font-size="21" style="fill:#172c40" font-weight="400">条件光子发射</text>
+<text x="462" y="5770" font-size="21" style="fill:#172c40" font-weight="400">暗态控制接到光子链</text>
+<rect x="842" y="5674" width="316" height="128" rx="16" fill="white" stroke="#dbe3eb"/>
+<rect x="842" y="5689" width="5" height="98" rx="2" fill="#225bb0"/>
+<text x="862" y="5708" font-size="24" style="fill:#225bb0" font-weight="600">2026 暗态稳定</text>
+<text x="862" y="5741" font-size="21" style="fill:#172c40" font-weight="400">抑制相干亮暗混合</text>
+<text x="862" y="5770" font-size="21" style="fill:#172c40" font-weight="400">几何与多激发条件另列</text>
+<polyline points="358,5738 442,5738" fill="none" stroke="#225bb0" stroke-width="3" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<polyline points="758,5738 842,5738" fill="none" stroke="#225bb0" stroke-width="3" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<rect x="42" y="5828" width="316" height="128" rx="16" fill="white" stroke="#dbe3eb"/>
+<rect x="42" y="5843" width="5" height="98" rx="2" fill="#7652a8"/>
+<text x="62" y="5862" font-size="24" style="fill:#7652a8" font-weight="600">2017 Green 响应</text>
+<text x="62" y="5895" font-size="21" style="fill:#172c40" font-weight="400">环境 → 交换与耗散</text>
+<text x="62" y="5924" font-size="21" style="fill:#172c40" font-weight="400">接上选择性辐射</text>
+<rect x="442" y="5828" width="316" height="128" rx="16" fill="white" stroke="#dbe3eb"/>
+<rect x="442" y="5843" width="5" height="98" rx="2" fill="#7652a8"/>
+<text x="462" y="5862" font-size="24" style="fill:#7652a8" font-weight="600">2025 自由空间相分离</text>
+<text x="462" y="5895" font-size="21" style="fill:#172c40" font-weight="400">传播决定实际空间态</text>
+<text x="462" y="5924" font-size="21" style="fill:#172c40" font-weight="400">探测角度改变观测量</text>
+<rect x="842" y="5828" width="316" height="128" rx="16" fill="white" stroke="#dbe3eb"/>
+<rect x="842" y="5843" width="5" height="98" rx="2" fill="#7652a8"/>
+<text x="862" y="5862" font-size="24" style="fill:#7652a8" font-weight="600">2026 最大发射率界</text>
+<text x="862" y="5895" font-size="21" style="fill:#172c40" font-weight="400">谱与离域约束所有态</text>
+<text x="862" y="5924" font-size="21" style="fill:#172c40" font-weight="400">上限不等于动态峰值</text>
+<polyline points="358,5892 442,5892" fill="none" stroke="#7652a8" stroke-width="3" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<polyline points="758,5892 842,5892" fill="none" stroke="#7652a8" stroke-width="3" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<rect x="42" y="5982" width="316" height="128" rx="16" fill="white" stroke="#dbe3eb"/>
+<rect x="42" y="5997" width="5" height="98" rx="2" fill="#a75d18"/>
+<text x="62" y="6016" font-size="24" style="fill:#a75d18" font-weight="600">2015 波导超辐射</text>
+<text x="62" y="6049" font-size="21" style="fill:#172c40" font-weight="400">少原子集体发射</text>
+<text x="62" y="6078" font-size="21" style="fill:#172c40" font-weight="400">模型中保留实际几何</text>
+<rect x="442" y="5982" width="316" height="128" rx="16" fill="white" stroke="#dbe3eb"/>
+<rect x="442" y="5997" width="5" height="98" rx="2" fill="#a75d18"/>
+<text x="462" y="6016" font-size="24" style="fill:#a75d18" font-weight="600">2026 集体自旋约化</text>
+<text x="462" y="6049" font-size="21" style="fill:#172c40" font-weight="400">p 组自旋求时间演化</text>
+<text x="462" y="6078" font-size="21" style="fill:#172c40" font-weight="400">仅在指定对称条件精确</text>
+<rect x="842" y="5982" width="316" height="128" rx="16" fill="white" stroke="#dbe3eb"/>
+<rect x="842" y="5997" width="5" height="98" rx="2" fill="#a75d18"/>
+<text x="862" y="6016" font-size="24" style="fill:#a75d18" font-weight="600">暗态与计量纠缠</text>
+<text x="862" y="6049" font-size="21" style="fill:#172c40" font-weight="400">光子计数识别剩余激发</text>
+<text x="862" y="6078" font-size="21" style="fill:#172c40" font-weight="400">分支概率不等于确定制备</text>
+<polyline points="358,6046 442,6046" fill="none" stroke="#a75d18" stroke-width="3" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<polyline points="758,6046 842,6046" fill="none" stroke="#a75d18" stroke-width="3" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<text x="42" y="6190" font-size="21" style="fill:#516577" font-weight="400">六篇可得正文与补充已整理；光学厚度作者归档只覆盖部分图，未运行程序。</text>
+<text x="42" y="6230" font-size="21" style="fill:#516577" font-weight="400">原 39 篇仍为 32 篇通读、7 篇选读；原版图文、正式版本和代码缺口逐篇列明。</text>
+<text x="42" y="6320" font-size="28" style="fill:#007b78" font-weight="600">补录八篇｜正文与补充已读，结论与条件</text>
+<text x="42" y="6360" font-size="21" style="fill:#516577" font-weight="400">六篇已有 2025–2026 年期刊版，两篇按预印本收录；部分首版始于 2024 年。</text>
+<rect x="42" y="6390" width="546" height="282" rx="16" fill="white" stroke="#dbe3eb"/>
+<rect x="42" y="6405" width="5" height="252" rx="2" fill="#7652a8"/>
+<text x="62" y="6424" font-size="24" style="fill:#7652a8" font-weight="600">集体衰减与状态选择</text>
+<text x="62" y="6457" font-size="21" style="fill:#172c40" font-weight="400">2026 普适标度：衰减谱 + 最亮模离域</text>
+<text x="62" y="6486" font-size="21" style="fill:#172c40" font-weight="400">所有态 R★ ∼ NΓmax；非动态峰值</text>
+<text x="62" y="6515" font-size="21" style="fill:#172c40" font-weight="400">2025 基态选择：唯一最强通道获益</text>
+<text x="62" y="6544" font-size="21" style="fill:#172c40" font-weight="400">DTR 为平均占比，非全体成功概率</text>
+<text x="62" y="6573" font-size="21" style="fill:#172c40" font-weight="400">近简并速率下，人口选择收敛极慢</text>
+<text x="62" y="6602" font-size="21" style="fill:#172c40" font-weight="400">连读 2017 Green → 2026 光学厚度界</text>
+<text x="62" y="6631" font-size="21" style="fill:#172c40" font-weight="400">2015 超辐射 → 2026 集体自旋</text>
+<rect x="612" y="6390" width="546" height="282" rx="16" fill="white" stroke="#dbe3eb"/>
+<rect x="612" y="6405" width="5" height="252" rx="2" fill="#007b78"/>
+<text x="632" y="6424" font-size="24" style="fill:#007b78" font-weight="600">原子运动与集体光学</text>
+<text x="632" y="6457" font-size="21" style="fill:#172c40" font-weight="400">2025 冷却：亚辐射边带 + 阱频差</text>
+<text x="632" y="6486" font-size="21" style="fill:#172c40" font-weight="400">特定几何可加热；并非三向同时冷却</text>
+<text x="632" y="6515" font-size="21" style="fill:#172c40" font-weight="400">2026 极化激元：声子改变暗模输运</text>
+<text x="632" y="6544" font-size="21" style="fill:#172c40" font-weight="400">单声子动力学仅在 t ≤ tc 窗口可信</text>
+<text x="632" y="6573" font-size="21" style="fill:#172c40" font-weight="400">η²γ₀ 不是普适损耗下限</text>
+<text x="632" y="6602" font-size="21" style="fill:#172c40" font-weight="400">连读 2017 选择性辐射与 Green 响应</text>
+<text x="632" y="6631" font-size="21" style="fill:#172c40" font-weight="400">静止阵列 → 冷却 ↔ 声子散射</text>
+<rect x="42" y="6700" width="546" height="282" rx="16" fill="white" stroke="#dbe3eb"/>
+<rect x="42" y="6715" width="5" height="252" rx="2" fill="#a75d18"/>
+<text x="62" y="6734" font-size="24" style="fill:#a75d18" font-weight="600">几何、泵浦与自组织</text>
+<text x="62" y="6767" font-size="21" style="fill:#172c40" font-weight="400">2025 自组织：10–22 原子的实验</text>
+<text x="62" y="6796" font-size="21" style="fill:#172c40" font-weight="400">约 79% 后选择；热解析限阈值附近及以下</text>
+<text x="62" y="6825" font-size="21" style="fill:#172c40" font-weight="400">2026 自旋序：非相干泵浦下内部序</text>
+<text x="62" y="6854" font-size="21" style="fill:#172c40" font-weight="400">单轨迹手性 ≠ 稳态双稳态</text>
+<text x="62" y="6883" font-size="21" style="fill:#172c40" font-weight="400">强度增强，亚单原子线宽优势尚未确立</text>
+<text x="62" y="6912" font-size="21" style="fill:#172c40" font-weight="400">连读 2020 光力学、2025 相分离</text>
+<text x="62" y="6941" font-size="21" style="fill:#172c40" font-weight="400">原子位移、波导运动和内部序分开</text>
+<rect x="612" y="6700" width="546" height="282" rx="16" fill="white" stroke="#dbe3eb"/>
+<rect x="612" y="6715" width="5" height="252" rx="2" fill="#225bb0"/>
+<text x="632" y="6734" font-size="24" style="fill:#225bb0" font-weight="600">腔多体作用与阵列器件</text>
+<text x="632" y="6767" font-size="21" style="fill:#172c40" font-weight="400">2026 腔 QED：里德堡约束 + 长程作用</text>
+<text x="632" y="6796" font-size="21" style="fill:#172c40" font-weight="400">有限 V：相邻双激发配置可变、数量固定</text>
+<text x="632" y="6825" font-size="21" style="fill:#172c40" font-weight="400">限本阶模型；相图与记忆不能直接外推</text>
+<text x="632" y="6854" font-size="21" style="fill:#172c40" font-weight="400">2025 超透镜：三层发射体调透射相位</text>
+<text x="632" y="6883" font-size="21" style="fill:#172c40" font-weight="400">总效率 η 与条件效率 η̃ 分开</text>
+<text x="632" y="6912" font-size="21" style="fill:#172c40" font-weight="400">近轴、窄带与定位条件；展宽分项待核</text>
+<text x="632" y="6941" font-size="21" style="fill:#172c40" font-weight="400">连读 2015 多体模型、2019 二维晶体</text>
+<rect x="42" y="7020" width="1116" height="244" rx="16" fill="white" stroke="#dbe3eb"/>
+<rect x="42" y="7035" width="5" height="214" rx="2" fill="#007b78"/>
+<text x="62" y="7054" font-size="24" style="fill:#007b78" font-weight="600">团队、年份与仍缺的资料</text>
+<text x="62" y="7087" font-size="21" style="fill:#172c40" font-weight="400">NBI / Béguin / Polzik：2025 预印本，另有 2022–2024 活动资料</text>
+<text x="62" y="7116" font-size="21" style="fill:#172c40" font-weight="400">Columbia / Asenjo-Garcia、MIT / Harvard / Yelin：2025–2026，合作范围有重叠</text>
+<text x="62" y="7145" font-size="21" style="fill:#172c40" font-weight="400">ICFO / Chang 及合作者：2025–2026；此处为前两批 14 篇，下方另列新增三篇</text>
+<text x="62" y="7174" font-size="21" style="fill:#172c40" font-weight="400">八篇可得附录 / SI 已读；正式版本比较与原图范围逐篇说明，自组织源数据表未读</text>
+<text x="62" y="7203" font-size="21" style="fill:#172c40" font-weight="400">超透镜代码入口已确认、未运行；完整代码、配置、数据与许可缺项逐篇保留</text>
+<text x="42" y="7330" font-size="28" style="fill:#007b78" font-weight="600">此前扩展三篇｜从光源到操作，再到材料探测</text>
+<text x="42" y="7390" font-size="24" style="fill:#7652a8" font-weight="600">2026 Markov 光源干涉 · 理论｜Asenjo-Garcia / Malz / Trivedi</text>
+<rect x="42" y="7420" width="316" height="185" rx="16" fill="white" stroke="#dbe3eb"/>
+<rect x="42" y="7435" width="5" height="155" rx="2" fill="#7652a8"/>
+<text x="62" y="7454" font-size="24" style="fill:#7652a8" font-weight="600">源：连续量子光</text>
+<text x="62" y="7487" font-size="21" style="fill:#172c40" font-weight="400">Markov 源的输出有时间关联</text>
+<text x="62" y="7516" font-size="21" style="fill:#172c40" font-weight="400">有限关联时间：长期线性</text>
+<text x="62" y="7545" font-size="21" style="fill:#172c40" font-weight="400">特定 π 源：允许二次项</text>
+<rect x="442" y="7420" width="316" height="185" rx="16" fill="white" stroke="#dbe3eb"/>
+<rect x="442" y="7435" width="5" height="155" rx="2" fill="#7652a8"/>
+<text x="462" y="7454" font-size="24" style="fill:#7652a8" font-weight="600">任务：外部相位</text>
+<text x="462" y="7487" font-size="21" style="fill:#172c40" font-weight="400">两独立源进入干涉仪</text>
+<text x="462" y="7516" font-size="21" style="fill:#172c40" font-weight="400">纯态 QFI：可用信息</text>
+<text x="462" y="7545" font-size="21" style="fill:#172c40" font-weight="400">有弃置损耗：纯化上界</text>
+<rect x="842" y="7420" width="316" height="185" rx="16" fill="white" stroke="#dbe3eb"/>
+<rect x="842" y="7435" width="5" height="155" rx="2" fill="#7652a8"/>
+<text x="862" y="7454" font-size="24" style="fill:#7652a8" font-weight="600">读出：能取出多少</text>
+<text x="862" y="7487" font-size="21" style="fill:#172c40" font-weight="400">普通计数未必达到上界</text>
+<text x="862" y="7516" font-size="21" style="fill:#172c40" font-weight="400">特定模 4 奇偶可提取增益</text>
+<text x="862" y="7545" font-size="21" style="fill:#172c40" font-weight="400">局部 CFI 饱和 ≠ 可估计</text>
+<text x="862" y="7574" font-size="21" style="fill:#172c40" font-weight="400">传播损失限制渐近优势</text>
+<polyline points="358,7512 442,7512" fill="none" stroke="#7652a8" stroke-width="3" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<polyline points="758,7512 842,7512" fill="none" stroke="#7652a8" stroke-width="3" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<text x="42" y="7645" font-size="21" style="fill:#516577" font-weight="400">连读 1986 压缩光 → 2002 QND；正式正文 I–VII 与附录 A–G 已读。</text>
+<text x="42" y="7680" font-size="21" style="fill:#516577" font-weight="400">长时间 / 低后选成功率要求更细分箱；理想逆吸收的耦合在 bin 末端发散。</text>
+<text x="42" y="7740" font-size="24" style="fill:#225bb0" font-weight="600">2025 参量频率分束器 · 实验与理论｜Asenjo-Garcia / Lipson / Gaeta</text>
+<rect x="42" y="7770" width="316" height="185" rx="16" fill="white" stroke="#dbe3eb"/>
+<rect x="42" y="7785" width="5" height="155" rx="2" fill="#225bb0"/>
+<text x="62" y="7804" font-size="24" style="fill:#225bb0" font-weight="600">输入：微环光子对</text>
+<text x="62" y="7837" font-size="21" style="fill:#172c40" font-weight="400">双模压缩输入含多对成分</text>
+<text x="62" y="7866" font-size="21" style="fill:#172c40" font-weight="400">入纤前损耗可不对称</text>
+<text x="62" y="7895" font-size="21" style="fill:#172c40" font-weight="400">影响归一化符合曲线</text>
+<rect x="442" y="7770" width="316" height="185" rx="16" fill="white" stroke="#dbe3eb"/>
+<rect x="442" y="7785" width="5" height="155" rx="2" fill="#225bb0"/>
+<text x="462" y="7804" font-size="24" style="fill:#225bb0" font-weight="600">操作：频率混合</text>
+<text x="462" y="7837" font-size="21" style="fill:#172c40" font-weight="400">强经典泵驱动四波混频</text>
+<text x="462" y="7866" font-size="21" style="fill:#172c40" font-weight="400">实验：两光子 / 三模式</text>
+<text x="462" y="7895" font-size="21" style="fill:#172c40" font-weight="400">单次配置非任意 SU(N)</text>
+<rect x="842" y="7770" width="316" height="185" rx="16" fill="white" stroke="#dbe3eb"/>
+<rect x="842" y="7785" width="5" height="155" rx="2" fill="#225bb0"/>
+<text x="862" y="7804" font-size="24" style="fill:#225bb0" font-weight="600">输出：符合干涉</text>
+<text x="862" y="7837" font-size="21" style="fill:#172c40" font-weight="400">单计数不足以区分输入</text>
+<text x="862" y="7866" font-size="21" style="fill:#172c40" font-weight="400">符合显示两光子干涉</text>
+<text x="862" y="7895" font-size="21" style="fill:#172c40" font-weight="400">拟合 R² 不是保真度</text>
+<polyline points="358,7862 442,7862" fill="none" stroke="#225bb0" stroke-width="3" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<polyline points="758,7862 842,7862" fill="none" stroke="#225bb0" stroke-width="3" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<text x="42" y="7995" font-size="21" style="fill:#516577" font-weight="400">连读光子统计 → 网络操作；正式正文、预印本 SI 1–4 已读，正式补充尚未取得。</text>
+<text x="42" y="8030" font-size="21" style="fill:#516577" font-weight="400">N 次配置针对酉循环矩阵，任意 SU(N) 还需组合；正式 SI 5.1 / 5.2 证明仍缺。</text>
+<text x="42" y="8090" font-size="24" style="fill:#007b78" font-weight="600">2025 莫尔激子集体光学 · 理论｜Chang / Hafezi / Grankin</text>
+<rect x="42" y="8120" width="316" height="185" rx="16" fill="white" stroke="#dbe3eb"/>
+<rect x="42" y="8135" width="5" height="155" rx="2" fill="#007b78"/>
+<text x="62" y="8154" font-size="24" style="fill:#007b78" font-weight="600">结构：电荷序</text>
+<text x="62" y="8187" font-size="21" style="fill:#172c40" font-weight="400">电荷占位排除激子格点</text>
+<text x="62" y="8216" font-size="21" style="fill:#172c40" font-weight="400">改变有效晶格与子晶格</text>
+<text x="62" y="8245" font-size="21" style="fill:#172c40" font-weight="400">限弱激发与占位排除条件</text>
+<rect x="442" y="8120" width="316" height="185" rx="16" fill="white" stroke="#dbe3eb"/>
+<rect x="442" y="8135" width="5" height="155" rx="2" fill="#007b78"/>
+<text x="462" y="8154" font-size="24" style="fill:#007b78" font-weight="600">模型：Green 耦合</text>
+<text x="462" y="8187" font-size="21" style="fill:#172c40" font-weight="400">集体亮模与暗模</text>
+<text x="462" y="8216" font-size="21" style="fill:#172c40" font-weight="400">光锥内外需分开</text>
+<text x="462" y="8245" font-size="21" style="fill:#172c40" font-weight="400">C_LC 不是全能带 Chern 数</text>
+<rect x="842" y="8120" width="316" height="185" rx="16" fill="white" stroke="#dbe3eb"/>
+<rect x="842" y="8135" width="5" height="155" rx="2" fill="#007b78"/>
+<text x="862" y="8154" font-size="24" style="fill:#007b78" font-weight="600">信号：远场散射</text>
+<text x="862" y="8187" font-size="21" style="fill:#172c40" font-weight="400">线数 + 线宽 + 扭角辨序</text>
+<text x="862" y="8216" font-size="21" style="fill:#172c40" font-weight="400">蜂窝亮双态：可恢复</text>
+<text x="862" y="8245" font-size="21" style="fill:#172c40" font-weight="400">Kagome 四亮带：通常不唯一</text>
+<text x="862" y="8274" font-size="21" style="fill:#172c40" font-weight="400">尚非材料诊断实验</text>
+<polyline points="358,8212 442,8212" fill="none" stroke="#007b78" stroke-width="3" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<polyline points="758,8212 842,8212" fill="none" stroke="#007b78" stroke-width="3" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<text x="42" y="8345" font-size="21" style="fill:#516577" font-weight="400">连读 2017 Green → 2019 二维晶体；正式正文与 SI 已读，所比较的关键结果同 v2 一致。</text>
+<text x="42" y="8380" font-size="21" style="fill:#516577" font-weight="400">蜂窝特例须忽略暗态，可恢复亮双态的频移、线宽与曲率；不等于完整四带层析。</text>
+<text x="42" y="8450" font-size="28" style="fill:#007b78" font-weight="600">本次扩展两篇｜多体计算与少激发关联态</text>
+<text x="42" y="8500" font-size="24" style="fill:#225bb0" font-weight="600">2026 神经网络辐射动力学 · 理论与数值｜Chang / Schmitt / Lenarčič</text>
+<rect x="42" y="8530" width="316" height="200" rx="16" fill="white" stroke="#dbe3eb"/>
+<rect x="42" y="8545" width="5" height="170" rx="2" fill="#225bb0"/>
+<text x="62" y="8564" font-size="24" style="fill:#225bb0" font-weight="600">物理：Green 主方程</text>
+<text x="62" y="8597" font-size="21" style="fill:#172c40" font-weight="400">固定自由空间二能级原子</text>
+<text x="62" y="8626" font-size="21" style="fill:#172c40" font-weight="400">全激发初态 / 开放边界</text>
+<text x="62" y="8655" font-size="21" style="fill:#172c40" font-weight="400">相干交换 J + 集体衰减 Γ</text>
+<text x="62" y="8684" font-size="21" style="fill:#172c40" font-weight="400">早期超辐射 → 亚辐射尾部</text>
+<rect x="442" y="8530" width="316" height="200" rx="16" fill="white" stroke="#dbe3eb"/>
+<rect x="442" y="8545" width="5" height="170" rx="2" fill="#225bb0"/>
+<text x="462" y="8564" font-size="24" style="fill:#225bb0" font-weight="600">求解：概率网络</text>
+<text x="462" y="8597" font-size="21" style="fill:#172c40" font-weight="400">IC-POVM 表示混合态</text>
+<text x="462" y="8626" font-size="21" style="fill:#172c40" font-weight="400">MCMC + TDVP 演化</text>
+<text x="462" y="8655" font-size="21" style="fill:#172c40" font-weight="400">ResNet / 膨胀卷积网络</text>
+<text x="462" y="8684" font-size="21" style="fill:#172c40" font-weight="400">正概率不保证密度阵半正定</text>
+<rect x="842" y="8530" width="316" height="200" rx="16" fill="white" stroke="#dbe3eb"/>
+<rect x="842" y="8545" width="5" height="170" rx="2" fill="#225bb0"/>
+<text x="862" y="8564" font-size="24" style="fill:#225bb0" font-weight="600">比较：规模与误差</text>
+<text x="862" y="8597" font-size="21" style="fill:#172c40" font-weight="400">16 原子 / 4×4：QT 对照</text>
+<text x="862" y="8626" font-size="21" style="fill:#172c40" font-weight="400">40 原子 / 6×6：容量收敛</text>
+<text x="862" y="8655" font-size="21" style="fill:#172c40" font-weight="400">累计残差非严格误差界</text>
+<text x="862" y="8684" font-size="21" style="fill:#172c40" font-weight="400">近 1/3 指数非普适证明</text>
+<polyline points="358,8630 442,8630" fill="none" stroke="#225bb0" stroke-width="3" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<polyline points="758,8630 842,8630" fill="none" stroke="#225bb0" stroke-width="3" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<text x="42" y="8770" font-size="21" style="fill:#516577" font-weight="400">连读 2017 Green / 选择性辐射 → 动力学 → 发射率界；时间轨迹与所有态的瞬时上限分开。</text>
+<text x="42" y="8805" font-size="21" style="fill:#516577" font-weight="400">v1 正文、End Matter 与 S1–S3 已读；jVMC 为通用库，本文固定提交与逐图配置未确认。</text>
+<text x="42" y="8870" font-size="24" style="fill:#007b78" font-weight="600">2025 小原子阵列 Laughlin 态 · 理论与数值｜Jaworowski / Chang</text>
+<rect x="42" y="8900" width="316" height="200" rx="16" fill="white" stroke="#dbe3eb"/>
+<rect x="42" y="8915" width="5" height="170" rx="2" fill="#007b78"/>
+<text x="62" y="8934" font-size="24" style="fill:#007b78" font-weight="600">模型：几何与硬核</text>
+<text x="62" y="8967" font-size="21" style="fill:#172c40" font-weight="400">有限蜂窝片 / V 能级</text>
+<text x="62" y="8996" font-size="21" style="fill:#172c40" font-weight="400">磁场 + 谐阱 + Green 耦合</text>
+<text x="62" y="9025" font-size="21" style="fill:#172c40" font-weight="400">每站最多一个激发</text>
+<text x="62" y="9054" font-size="21" style="fill:#172c40" font-weight="400">硬核约束非 Rydberg 阻塞</text>
+<rect x="442" y="8900" width="316" height="200" rx="16" fill="white" stroke="#dbe3eb"/>
+<rect x="442" y="8915" width="5" height="170" rx="2" fill="#007b78"/>
+<text x="462" y="8934" font-size="24" style="fill:#007b78" font-weight="600">静态：关联态</text>
+<text x="462" y="8967" font-size="21" style="fill:#172c40" font-weight="400">Hermitian 部分求能谱</text>
+<text x="462" y="8996" font-size="21" style="fill:#172c40" font-weight="400">与 Laughlin 模型态比较</text>
+<text x="462" y="9025" font-size="21" style="fill:#172c40" font-weight="400">重叠不等于制备概率</text>
+<text x="462" y="9054" font-size="21" style="fill:#172c40" font-weight="400">目标也可能是亮态</text>
+<rect x="842" y="8900" width="316" height="200" rx="16" fill="white" stroke="#dbe3eb"/>
+<rect x="842" y="8915" width="5" height="170" rx="2" fill="#007b78"/>
+<text x="862" y="8934" font-size="24" style="fill:#007b78" font-weight="600">制备与 LG 读出</text>
+<text x="862" y="8967" font-size="21" style="fill:#172c40" font-weight="400">弱驱动 / 非厄米递推</text>
+<text x="862" y="8996" font-size="21" style="fill:#172c40" font-weight="400">条件重叠近 1：人口约 10⁻⁴</text>
+<text x="862" y="9025" font-size="21" style="fill:#172c40" font-weight="400">Fig. 18 条件重叠约 0.09</text>
+<text x="862" y="9054" font-size="21" style="fill:#172c40" font-weight="400">相位与能量信息仍需要</text>
+<polyline points="358,9000 442,9000" fill="none" stroke="#007b78" stroke-width="3" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<polyline points="758,9000 842,9000" fill="none" stroke="#007b78" stroke-width="3" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<text x="42" y="9140" font-size="21" style="fill:#516577" font-weight="400">连读 2019 二维结构 / 2025 莫尔激子 → 少激发关联；静态相似不保证可驱动制备。</text>
+<text x="42" y="9175" font-size="21" style="fill:#516577" font-weight="400">v2 正文与附录 A–D 已读；作者包 v1.1.0 只读未运行，Fig. 17 图注 V=3 / 包内 V=10 待澄清。</text>
+<text x="42" y="9240" font-size="24" style="fill:#007b78" font-weight="600">2025 固态公共磁库 · 理论与数值｜Li / Marino / Chang / Flebus</text>
+<rect x="42" y="9270" width="316" height="200" rx="16" fill="white" stroke="#dbe3eb"/>
+<rect x="42" y="9285" width="5" height="170" rx="2" fill="#007b78"/>
+<text x="62" y="9304" font-size="24" style="fill:#007b78" font-weight="600">平台：NV 阵列 + YIG</text>
+<text x="62" y="9337" font-size="21" style="fill:#172c40" font-weight="400">磁振子传播连接自旋</text>
+<text x="62" y="9366" font-size="21" style="fill:#172c40" font-weight="400">弱耦合 / Born–Markov</text>
+<text x="62" y="9395" font-size="21" style="fill:#172c40" font-weight="400">λ = 1/k：作用特征长度</text>
+<text x="62" y="9424" font-size="21" style="fill:#172c40" font-weight="400">温度同时改变发射与吸收</text>
+<rect x="442" y="9270" width="316" height="200" rx="16" fill="white" stroke="#dbe3eb"/>
+<rect x="442" y="9285" width="5" height="170" rx="2" fill="#007b78"/>
+<text x="462" y="9304" font-size="24" style="fill:#007b78" font-weight="600">模型：空间关联核</text>
+<text x="462" y="9337" font-size="21" style="fill:#172c40" font-weight="400">J₀ 核：集体耗散</text>
+<text x="462" y="9366" font-size="21" style="fill:#172c40" font-weight="400">Y₀ 主项：相干交换</text>
+<text x="462" y="9395" font-size="21" style="fill:#172c40" font-weight="400">无限链暗区：a/λ &lt; π</text>
+<text x="462" y="9424" font-size="21" style="fill:#172c40" font-weight="400">有限链另看衰减寿命</text>
+<rect x="842" y="9270" width="316" height="200" rx="16" fill="white" stroke="#dbe3eb"/>
+<rect x="842" y="9285" width="5" height="170" rx="2" fill="#007b78"/>
+<text x="862" y="9304" font-size="24" style="fill:#007b78" font-weight="600">结果：合作弛豫</text>
+<text x="862" y="9337" font-size="21" style="fill:#172c40" font-weight="400">超辐射峰 / 亚辐射尾</text>
+<text x="862" y="9366" font-size="21" style="fill:#172c40" font-weight="400">温度与位置无序有对照</text>
+<text x="862" y="9395" font-size="21" style="fill:#172c40" font-weight="400">非均匀展宽未显式模拟</text>
+<text x="862" y="9424" font-size="21" style="fill:#172c40" font-weight="400">没有纠缠认证指标</text>
+<polyline points="358,9370 442,9370" fill="none" stroke="#007b78" stroke-width="3" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<polyline points="758,9370 842,9370" fill="none" stroke="#007b78" stroke-width="3" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<text x="42" y="9510" font-size="21" style="fill:#516577" font-weight="400">连读 2017 Green → 公共磁环境 → 固态合作弛豫；位置实现数与量子轨迹数分开。</text>
+<text x="42" y="9545" font-size="21" style="fill:#516577" font-weight="400">v5 正文与图 2–4 已读；接受稿关键结果已比较，最终排版全文、代码和数组待补。</text>
+<text x="42" y="9610" font-size="24" style="fill:#225bb0" font-weight="600">2025 Λ 原子关联弛豫 · 理论与数值｜Ilin / Poshakinskiy / Solntsev</text>
+<rect x="42" y="9640" width="316" height="200" rx="16" fill="white" stroke="#dbe3eb"/>
+<rect x="42" y="9655" width="5" height="170" rx="2" fill="#225bb0"/>
+<text x="62" y="9674" font-size="24" style="fill:#225bb0" font-weight="600">输入：初态与方向</text>
+<text x="62" y="9707" font-size="21" style="fill:#172c40" font-weight="400">N ≤ 4 / 双偏振波导</text>
+<text x="62" y="9736" font-size="21" style="fill:#172c40" font-weight="400">两个简并基态 + 激发态</text>
+<text x="62" y="9765" font-size="21" style="fill:#172c40" font-weight="400">s=0 手性 / s=1 非手性</text>
+<text x="62" y="9794" font-size="21" style="fill:#172c40" font-weight="400">无泵浦的 Markov 弛豫</text>
+<rect x="442" y="9640" width="316" height="200" rx="16" fill="white" stroke="#dbe3eb"/>
+<rect x="442" y="9655" width="5" height="170" rx="2" fill="#225bb0"/>
+<text x="462" y="9674" font-size="24" style="fill:#225bb0" font-weight="600">无条件：原子终态</text>
+<text x="462" y="9707" font-size="21" style="fill:#172c40" font-weight="400">迹掉发射光再判断纠缠</text>
+<text x="462" y="9736" font-size="21" style="fill:#172c40" font-weight="400">N=2 全激发：可分</text>
+<text x="462" y="9765" font-size="21" style="fill:#172c40" font-weight="400">上游单激发 / s=0：C=½</text>
+<text x="462" y="9794" font-size="21" style="fill:#172c40" font-weight="400">初态与激发方向不能省</text>
+<rect x="842" y="9640" width="316" height="200" rx="16" fill="white" stroke="#dbe3eb"/>
+<rect x="842" y="9655" width="5" height="170" rx="2" fill="#225bb0"/>
+<text x="862" y="9674" font-size="24" style="fill:#225bb0" font-weight="600">读出：条件与自由度</text>
+<text x="862" y="9707" font-size="21" style="fill:#172c40" font-weight="400">+ 偏振后选择再归一化</text>
+<text x="862" y="9736" font-size="21" style="fill:#172c40" font-weight="400">C 与对数负性 E 分列</text>
+<text x="862" y="9765" font-size="21" style="fill:#172c40" font-weight="400">双光子须区分偏振/方向</text>
+<text x="862" y="9794" font-size="21" style="fill:#172c40" font-weight="400">条件纠缠非总成功率</text>
+<polyline points="358,9740 442,9740" fill="none" stroke="#225bb0" stroke-width="3" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<polyline points="758,9740 842,9740" fill="none" stroke="#225bb0" stroke-width="3" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<text x="42" y="9880" font-size="21" style="fill:#516577" font-weight="400">连读 2019 纠缠波导 / 2025 基态选择 → 弛豫终态 → 光子读出；合作辐射不等于纠缠。</text>
+<text x="42" y="9915" font-size="21" style="fill:#516577" font-weight="400">v1 正文已读；正式全文与符号疑点待补。ICFO 目录关联，无 Chang 或 Kimble 署名。</text>
+<polyline points="42,9950 1158,9950" fill="none" stroke="#dbe3eb" stroke-width="3" stroke-linejoin="round"/>
+<text x="42" y="10000" font-size="24" style="fill:#225bb0" font-weight="600">2026 独立源网络随机性认证 · 理论与旧实验数据再分析｜Minati 等</text>
+<rect x="42" y="10030" width="316" height="200" rx="16" fill="white" stroke="#dbe3eb"/>
+<rect x="42" y="10045" width="5" height="170" rx="2" fill="#225bb0"/>
+<text x="62" y="10064" font-size="24" style="fill:#225bb0" font-weight="600">输入：两个独立源</text>
+<text x="62" y="10097" font-size="21" style="fill:#172c40" font-weight="400">A—B 与 B—C 分别纠缠</text>
+<text x="62" y="10126" font-size="21" style="fill:#172c40" font-weight="400">源状态具有乘积结构</text>
+<text x="62" y="10155" font-size="21" style="fill:#172c40" font-weight="400">边缘独立只是必要条件</text>
+<text x="62" y="10184" font-size="21" style="fill:#172c40" font-weight="400">不是任意相关源网络</text>
+<rect x="442" y="10030" width="316" height="200" rx="16" fill="white" stroke="#dbe3eb"/>
+<rect x="442" y="10045" width="5" height="170" rx="2" fill="#225bb0"/>
+<text x="462" y="10064" font-size="24" style="fill:#225bb0" font-weight="600">测量：中心联合读出</text>
+<text x="462" y="10097" font-size="21" style="fill:#172c40" font-weight="400">B 做 Bell 态联合测量</text>
+<text x="462" y="10126" font-size="21" style="fill:#172c40" font-weight="400">A、C 在外侧局域测量</text>
+<text x="462" y="10155" font-size="21" style="fill:#172c40" font-weight="400">AC 与 ABC 是不同任务</text>
+<text x="462" y="10184" font-size="21" style="fill:#172c40" font-weight="400">测量策略和输出须分列</text>
+<rect x="842" y="10030" width="316" height="200" rx="16" fill="white" stroke="#dbe3eb"/>
+<rect x="842" y="10045" width="5" height="170" rx="2" fill="#225bb0"/>
+<text x="862" y="10064" font-size="24" style="fill:#225bb0" font-weight="600">认证：猜测概率界</text>
+<text x="862" y="10097" font-size="21" style="fill:#172c40" font-weight="400">scalar-extension SDP</text>
+<text x="862" y="10126" font-size="21" style="fill:#172c40" font-weight="400">有限阶松弛上界 G</text>
+<text x="862" y="10155" font-size="21" style="fill:#172c40" font-weight="400">Hmin = −log₂ G</text>
+<text x="862" y="10184" font-size="21" style="fill:#172c40" font-weight="400">认证熵下界，非吞吐率</text>
+<polyline points="358,10130 442,10130" fill="none" stroke="#225bb0" stroke-width="3" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<polyline points="758,10130 842,10130" fill="none" stroke="#225bb0" stroke-width="3" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<text x="42" y="10275" font-size="21" style="fill:#516577" font-weight="400">同一观测分布的随机性，取决于允许谁知道什么、是否共享信息以及如何接受样本。</text>
+<rect x="42" y="10310" width="316" height="230" rx="16" fill="white" stroke="#dbe3eb"/>
+<rect x="42" y="10325" width="5" height="200" rx="2" fill="#7652a8"/>
+<text x="62" y="10344" font-size="24" style="fill:#7652a8" font-weight="600">条件：攻击者能力</text>
+<text x="62" y="10377" font-size="21" style="fill:#172c40" font-weight="400">DE：两人不合并记录</text>
+<text x="62" y="10406" font-size="21" style="fill:#172c40" font-weight="400">WE：一个 Eve 联合测量</text>
+<text x="62" y="10435" font-size="21" style="fill:#172c40" font-weight="400">SE：增加 B–E 潜在节点</text>
+<text x="62" y="10464" font-size="21" style="fill:#172c40" font-weight="400">三者均保留源独立性</text>
+<text x="62" y="10493" font-size="21" style="fill:#172c40" font-weight="400">DE 优势含经典不确定性</text>
+<rect x="442" y="10310" width="316" height="230" rx="16" fill="white" stroke="#dbe3eb"/>
+<rect x="442" y="10325" width="5" height="200" rx="2" fill="#a75d18"/>
+<text x="462" y="10344" font-size="24" style="fill:#a75d18" font-weight="600">实验：每次接受事件</text>
+<text x="462" y="10377" font-size="21" style="fill:#172c40" font-weight="400">复用 2017 年实验数据</text>
+<text x="462" y="10406" font-size="21" style="fill:#172c40" font-weight="400">DE / ABC：0.907±0.039 bit</text>
+<text x="462" y="10435" font-size="21" style="fill:#172c40" font-weight="400">BSM 成功后接受的样本</text>
+<text x="462" y="10464" font-size="21" style="fill:#172c40" font-weight="400">依赖公平采样假设</text>
+<text x="462" y="10493" font-size="21" style="fill:#172c40" font-weight="400">误差条规则仍待 SI</text>
+<rect x="842" y="10310" width="316" height="230" rx="16" fill="white" stroke="#dbe3eb"/>
+<rect x="842" y="10325" width="5" height="200" rx="2" fill="#007b78"/>
+<text x="862" y="10344" font-size="24" style="fill:#007b78" font-weight="600">理论：理想倾斜测量</text>
+<text x="862" y="10377" font-size="21" style="fill:#172c40" font-weight="400">理想源可见度 v = 1</text>
+<text x="862" y="10406" font-size="21" style="fill:#172c40" font-weight="400">DE / WE 可认证 4 bit</text>
+<text x="862" y="10435" font-size="21" style="fill:#172c40" font-weight="400">SE 另取测量可到 3 bit</text>
+<text x="862" y="10464" font-size="21" style="fill:#172c40" font-weight="400">不是实验生成 4 bit</text>
+<text x="862" y="10493" font-size="21" style="fill:#172c40" font-weight="400">自测试证明在未取得 SI</text>
+<text x="42" y="10590" font-size="21" style="fill:#516577" font-weight="400">连读：1997 态传输 / 2008 网络架构 → 2005 纠缠分发 / 2009 见证 → 随机性认证。</text>
+<text x="42" y="10625" font-size="21" style="fill:#516577" font-weight="400">纠缠见证、非局域违反与可认证最小熵不同；接受事件的熵不能直接换算成 bit/s。</text>
+<text x="42" y="10680" font-size="21" style="fill:#516577" font-weight="400">归属：ICFO 目录关联合作成果，无 Kimble 或 Chang 署名；原组书目仍为 257 条记录。</text>
+<text x="42" y="10715" font-size="21" style="fill:#516577" font-weight="400">正式正文、关键版本差异及图 2/5/6 已读；正式 SI 与 Zenodo 作者归档包仍未取得。</text>
+<text x="42" y="10750" font-size="21" style="fill:#516577" font-weight="400">公开代码存在：目录、许可和 QuantumNPA README 已读，完整源码和数据未读、未运行。</text>
+<text x="42" y="10865" font-size="21" style="fill:#516577" font-weight="400">共 61 篇笔记；原书目 39 篇，相关团队 22 篇。257 条书目不等于全文全部取得。</text>
+<text x="42" y="10905" font-size="21" style="fill:#516577" font-weight="400">箭头表示研究问题的联系；正文阅读、版本比较与代码数据可得情况分别列明。</text>
+<text x="42" y="10972" font-size="18" style="fill:#516577" font-weight="400">来源：KIMBLE_READING_INDEX.md · 61 篇笔记 · 原创概念图，无新增仿真 · 2026-11-30</text>
+</svg>

@@ -1,0 +1,137 @@
+{
+  "weights": [
+    0.0,
+    0.1,
+    0.3,
+    1.0
+  ],
+  "seeds": [
+    0,
+    1
+  ],
+  "training_steps_per_run": 12800,
+  "parameters": {
+    "duration": 0.4,
+    "intervals": 100,
+    "omega_c_max": 1570.7963267948965,
+    "omega_t_max": 1445.132620651305,
+    "omega_global": 1570.7963267948965,
+    "detuning": 45867.25274241098,
+    "interaction": 2827.4333882308138,
+    "gamma_e": 6.283185307179586,
+    "gamma_r": 0.0031415926535897933,
+    "eta_e": 5000,
+    "eta_r": 2000,
+    "xi": 0.1,
+    "substeps": 16
+  },
+  "trpo": {
+    "n_steps": 800,
+    "batch_size": 200,
+    "learning_rate": 0.001,
+    "gamma": 1.0,
+    "gae_lambda": 1.0,
+    "cg_max_steps": 15,
+    "cg_damping": 0.1,
+    "line_search_shrinking_factor": 0.8,
+    "line_search_max_iter": 10,
+    "n_critic_updates": 10,
+    "normalize_advantage": true,
+    "target_kl": 0.01,
+    "sub_sampling_factor": 1
+  },
+  "architecture": [
+    156,
+    48,
+    16
+  ],
+  "activation": "tanh",
+  "objective": "haar",
+  "initial_amplitude": 0.0,
+  "initial_std": 1.0,
+  "selection": "final deterministic policy only",
+  "sources": [
+    {
+      "path": "results/rydberg-objective-training-20261029-continued/metrics.json",
+      "sha256": "617715411f2dc431741337d2a67699d3c5f0b87f345852b8494e2eaea421a512"
+    },
+    {
+      "path": "results/rydberg-objective-training-20261029-continued/run.json",
+      "sha256": "53538387e9033d332b2ff748864f815e66626c489f97bd6325028d38899b1701"
+    },
+    {
+      "path": "results/rydberg-phase-correction-20261029/metrics.json",
+      "sha256": "c7c00db04a31d40c91da0f5866de7262d51474e8adf182af60d6fb8984795770"
+    },
+    {
+      "path": "results/rydberg-objective-training-20261029-continued/artifacts/haar-seed0/policy.zip",
+      "sha256": "7d8ba9ffca74e472a8fa4c363cb81f563042c309bab4371c261629c470aca3c1"
+    },
+    {
+      "path": "results/rydberg-objective-training-20261029-continued/artifacts/haar-seed0/history.json",
+      "sha256": "dc38642fe42b9a446bd1e14ef07a11dd0790c842198508ea7a2ab9dafedafebe"
+    },
+    {
+      "path": "results/rydberg-objective-training-20261029-continued/artifacts/haar-seed0/pulse.json",
+      "sha256": "dd440625a286457fa823ac3dbb9959c39f748641ea4a6c63e9bb4c35e2bd0301"
+    },
+    {
+      "path": "results/rydberg-objective-training-20261029-continued/artifacts/haar-seed1/policy.zip",
+      "sha256": "eeb88f3521c1a340ce10b77fce5da852ec3b2d5ab9b62c5bc225cb447cc6f61d"
+    },
+    {
+      "path": "results/rydberg-objective-training-20261029-continued/artifacts/haar-seed1/history.json",
+      "sha256": "de00b4ed34f412ccfc1ab1268af1c065fc57c9eb50bd00329db9ca0c4ea1db80"
+    },
+    {
+      "path": "results/rydberg-objective-training-20261029-continued/artifacts/haar-seed1/pulse.json",
+      "sha256": "ea5233f364ec410e3cd5e16ec3044ae527d606b918a5e590c9795c8d249cbd77"
+    }
+  ],
+  "scripts": [
+    {
+      "path": "scripts/run_rydberg.py",
+      "sha256": "7362b99f732e1e595503feb0ceacca474f6fd1a9452f89e7f488fbdd13ec5d40"
+    },
+    {
+      "path": "scripts/run_rydberg_control.py",
+      "sha256": "851fbd3a73d51742ca65a802a01dd87bb52b34fa71b225cf3ab7168546be55e2"
+    },
+    {
+      "path": "scripts/run_rydberg_correction_cost.py",
+      "sha256": "b0c8698695af4721c4fb52f5f553f6540e9a83fc79953b36770adcf77e55104c"
+    },
+    {
+      "path": "scripts/run_rydberg_diagnostics.py",
+      "sha256": "7180731755d83eb5a6fd011351e7d482f3864083e39023ba89b1f4248b7ce515"
+    },
+    {
+      "path": "scripts/run_rydberg_exploration.py",
+      "sha256": "2d7dc4b59d7caea549cf14463684816b9366d711ed0cff34dc139c5546ce3bd0"
+    },
+    {
+      "path": "scripts/run_rydberg_gate_objective.py",
+      "sha256": "326bcc53e8f48afab2bc73b7616dc6e42070516ac7541f147f9a63e696368f0c"
+    },
+    {
+      "path": "scripts/run_rydberg_objective_training.py",
+      "sha256": "f8d6ccc00417a4999003fd24229b75f15c1b04035eb13359f3587bdd2895c1f7"
+    },
+    {
+      "path": "scripts/run_rydberg_phase_correction.py",
+      "sha256": "e9e299af57d1a3acac93c9be910d99ddcdda948e2ebff66cedac9309d9d3577e"
+    },
+    {
+      "path": "scripts/run_rydberg_pulse_search.py",
+      "sha256": "ee52577aaed1d148a9b43552c363c7afd3154f508287ad97cf4f469a2e198c9b"
+    },
+    {
+      "path": "scripts/run_rydberg_training_tradeoff.py",
+      "sha256": "34ed423a2befe76bf79726793e1f3775e0f1e4318d7dbfbe3da377502c3292df"
+    },
+    {
+      "path": "scripts/rydberg_control.py",
+      "sha256": "61e6f1af805fe0c20c9c57ae10b13712534780876f2e0aa80f16021d934e7e82"
+    }
+  ]
+}

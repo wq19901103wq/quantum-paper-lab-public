@@ -1,0 +1,36 @@
+{
+  "status": "passed",
+  "paper_reproduced": false,
+  "exit_code": 0,
+  "command": [
+    "research/quantum-paper-lab/directions/control/.venv/bin/python",
+    "research/quantum-paper-lab/directions/control/scripts/run_mot.py",
+    "--source",
+    "tmp/research-all/mot",
+    "--output",
+    "research/quantum-paper-lab/directions/control/results/mot-smoke-20261102",
+    "--heatup-episodes",
+    "20",
+    "--training-episodes",
+    "20",
+    "--resume"
+  ],
+  "scope": "Author release MOT simulation, PyTorch compatibility port; final policy, not best checkpoint.",
+  "config": {
+    "seed": 42,
+    "heatup_episodes": 20,
+    "training_episodes": 20,
+    "threads": 1,
+    "source": "tmp/research-all/mot",
+    "author_commit": "f2ba16c5e97fbd3dad724815a82908116dfba8bf",
+    "generator_sha256": "cb43e86214a6af5d147a2640283e8b69466d28fbe14f24a667f878b44faaaac1",
+    "batch_size": 64,
+    "replay_transition_capacity": 1000000,
+    "eval_every_training_episodes": 200,
+    "eval_shots": 10,
+    "gradient_updates_per_training_episode": 1,
+    "gradient_update_after_step": 1,
+    "python": "3.11.15",
+    "torch": "2.5.1"
+  }
+}

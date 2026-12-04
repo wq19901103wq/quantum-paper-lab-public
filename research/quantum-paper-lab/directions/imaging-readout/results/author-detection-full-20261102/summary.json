@@ -1,0 +1,38 @@
+{
+  "source_metrics": "metrics.json",
+  "paper_reproduced": false,
+  "test_frames": 1200,
+  "calibration_frames": 240,
+  "wall_seconds": 17356.14484190941,
+  "peak_rss_bytes": 787038208,
+  "mean_test_seconds_per_frame": {
+    "roi": 0.09786695316470286,
+    "wiener10": 0.12227865372687423,
+    "rl2": 0.4787649850397186,
+    "rl3": 0.695187717514588,
+    "rl4": 0.9238010163498257,
+    "sr_npr": 0.04123236612230054,
+    "gn_paper": 1.4772738343270853,
+    "gn_camera": 2.662485589905288
+  },
+  "gn_photoelectron_slope": {
+    "gn_paper": {
+      "electrons_per_second": 2716.1331127165727,
+      "intercept_electrons": 0.056625715829196004,
+      "fit": "Unweighted affine fit of test conditional means, not paper histogram fits.",
+      "paper_reported_approximately": 2881
+    },
+    "gn_camera": {
+      "electrons_per_second": 2675.183582818302,
+      "intercept_electrons": 0.531715386767056,
+      "fit": "Unweighted affine fit of test conditional means, not paper histogram fits.",
+      "paper_reported_approximately": 2881
+    }
+  },
+  "limitations": [
+    "Public configuration not confirmed as original paper configuration.",
+    "Known-phase SR and local GN; no full-paper reproduction.",
+    "Timing excludes setup/calibration/generation and shares the host with other jobs.",
+    "Zero observed errors do not imply zero underlying error probability."
+  ]
+}

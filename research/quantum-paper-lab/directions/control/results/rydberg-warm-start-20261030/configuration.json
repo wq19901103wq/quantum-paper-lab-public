@@ -1,0 +1,114 @@
+{
+  "seeds": [
+    0,
+    1
+  ],
+  "initial_stds": [
+    0.03,
+    1.0
+  ],
+  "weight": 0.1,
+  "training_steps_per_run": 12800,
+  "parameters": {
+    "duration": 0.4,
+    "intervals": 100,
+    "omega_c_max": 1570.7963267948965,
+    "omega_t_max": 1445.132620651305,
+    "omega_global": 1570.7963267948965,
+    "detuning": 45867.25274241098,
+    "interaction": 2827.4333882308138,
+    "gamma_e": 6.283185307179586,
+    "gamma_r": 0.0031415926535897933,
+    "eta_e": 5000,
+    "eta_r": 2000,
+    "xi": 0.1,
+    "substeps": 16
+  },
+  "trpo": {
+    "n_steps": 800,
+    "batch_size": 200,
+    "learning_rate": 0.001,
+    "gamma": 1.0,
+    "gae_lambda": 1.0,
+    "cg_max_steps": 15,
+    "cg_damping": 0.1,
+    "line_search_shrinking_factor": 0.8,
+    "line_search_max_iter": 10,
+    "n_critic_updates": 10,
+    "normalize_advantage": true,
+    "target_kl": 0.01,
+    "sub_sampling_factor": 1
+  },
+  "architecture": [
+    156,
+    48,
+    16
+  ],
+  "observation": "original 24 components + index/intervals",
+  "initial_actor": "zero output layer",
+  "action": "IU(clip(reference_increment + clip(residual,-1,1),-1,1))",
+  "selection": "final deterministic policy only",
+  "sources": [
+    {
+      "path": "results/rydberg-pulse-search-20261029-restart1/artifacts/basis_fidelity-seed2/pulse.json",
+      "sha256": "eaba8cebbaef73a8dc0088e5a2aa2cce51cbbfabf55725719137e68d98b90d10"
+    }
+  ],
+  "references": [
+    "https://arxiv.org/html/2605.04628v1",
+    "https://arxiv.org/abs/1812.06298",
+    "https://github.com/k-r-allen/residual-policy-learning/tree/ab330ee425463459f1dd7daa4b571104ae449118",
+    "https://github.com/cyrus-baker/RlfdQcontrol/tree/e08c5cd2347de0d02d9dfdeda3612631c205ed16",
+    "https://imitation.readthedocs.io/en/stable/algorithms/bc.html"
+  ],
+  "scripts": [
+    {
+      "path": "scripts/run_rydberg.py",
+      "sha256": "7362b99f732e1e595503feb0ceacca474f6fd1a9452f89e7f488fbdd13ec5d40"
+    },
+    {
+      "path": "scripts/run_rydberg_control.py",
+      "sha256": "851fbd3a73d51742ca65a802a01dd87bb52b34fa71b225cf3ab7168546be55e2"
+    },
+    {
+      "path": "scripts/run_rydberg_correction_cost.py",
+      "sha256": "b0c8698695af4721c4fb52f5f553f6540e9a83fc79953b36770adcf77e55104c"
+    },
+    {
+      "path": "scripts/run_rydberg_diagnostics.py",
+      "sha256": "7180731755d83eb5a6fd011351e7d482f3864083e39023ba89b1f4248b7ce515"
+    },
+    {
+      "path": "scripts/run_rydberg_exploration.py",
+      "sha256": "2d7dc4b59d7caea549cf14463684816b9366d711ed0cff34dc139c5546ce3bd0"
+    },
+    {
+      "path": "scripts/run_rydberg_gate_objective.py",
+      "sha256": "326bcc53e8f48afab2bc73b7616dc6e42070516ac7541f147f9a63e696368f0c"
+    },
+    {
+      "path": "scripts/run_rydberg_objective_training.py",
+      "sha256": "f8d6ccc00417a4999003fd24229b75f15c1b04035eb13359f3587bdd2895c1f7"
+    },
+    {
+      "path": "scripts/run_rydberg_phase_correction.py",
+      "sha256": "e9e299af57d1a3acac93c9be910d99ddcdda948e2ebff66cedac9309d9d3577e"
+    },
+    {
+      "path": "scripts/run_rydberg_pulse_search.py",
+      "sha256": "ee52577aaed1d148a9b43552c363c7afd3154f508287ad97cf4f469a2e198c9b"
+    },
+    {
+      "path": "scripts/run_rydberg_training_tradeoff.py",
+      "sha256": "34ed423a2befe76bf79726793e1f3775e0f1e4318d7dbfbe3da377502c3292df"
+    },
+    {
+      "path": "scripts/run_rydberg_warm_start.py",
+      "sha256": "d4941f85964dba463bf5040a7362995dc1886be319fd90c92fdd9a43a6cb0360"
+    },
+    {
+      "path": "scripts/rydberg_control.py",
+      "sha256": "61e6f1af805fe0c20c9c57ae10b13712534780876f2e0aa80f16021d934e7e82"
+    }
+  ]
+}

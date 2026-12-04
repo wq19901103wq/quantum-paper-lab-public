@@ -1,0 +1,172 @@
+{
+  "paper_reproduced": false,
+  "ground_energy": -6.4721359549995805,
+  "primary_metric": "final energy mean and trajectory sample SD",
+  "supplementary_metric": "ground-state fidelity mean and trajectory sample SD",
+  "reused": {
+    "ppo_final": {
+      "episodes": 1000,
+      "final_energy_mean": -6.238104298353195,
+      "final_energy_sd": 0.6211739492389097,
+      "final_fidelity_mean": 0.9049339428644162,
+      "final_fidelity_sd": 0.17800188890862548
+    },
+    "initial_policy": {
+      "episodes": 1000,
+      "final_energy_mean": 0.006168657735805027,
+      "final_energy_sd": 1.3176955393932368,
+      "final_fidelity_mean": 0.03210512458768574,
+      "final_fidelity_sd": 0.047444288699756254
+    },
+    "zero_feedback_local": {
+      "episodes": 1000,
+      "final_energy_mean": -1.503812466518184e-05,
+      "final_energy_sd": 2.546220068745518e-06,
+      "final_fidelity_mean": 0.05809465930052102,
+      "final_fidelity_sd": 0.010547827508861334
+    }
+  },
+  "fixed": [
+    {
+      "mode": "bounded",
+      "scale": 0.25,
+      "theta_alpha_then_beta": [
+        0.16756099979369765,
+        0.039555786329140544,
+        -0.03955578632913962,
+        -0.16756099979369973,
+        9.091158032747023e-18,
+        -0.056721267898725954
+      ],
+      "file": "bounded-scale0.25.npz",
+      "episodes": 1000,
+      "final_energy_mean": -0.14308593716751783,
+      "final_energy_sd": 0.1251289440070616,
+      "final_fidelity_mean": 0.05849940694868565,
+      "final_fidelity_sd": 0.01394603554578539,
+      "raw_beta_exceed_fraction": 0.0,
+      "raw_alpha_exceed_fraction": 0.0,
+      "steps_with_any_exceed_fraction": 0.0
+    },
+    {
+      "mode": "bounded",
+      "scale": 1.0,
+      "theta_alpha_then_beta": [
+        0.6702439991747906,
+        0.15822314531656217,
+        -0.15822314531655848,
+        -0.6702439991747989,
+        3.636463213098809e-17,
+        -0.22688507159490381
+      ],
+      "file": "bounded-scale1.npz",
+      "episodes": 1000,
+      "final_energy_mean": -1.8009740006336943,
+      "final_energy_sd": 1.1190605231455686,
+      "final_fidelity_mean": 0.09806031998223626,
+      "final_fidelity_sd": 0.08421790051228652,
+      "raw_beta_exceed_fraction": 0.0,
+      "raw_alpha_exceed_fraction": 0.0,
+      "steps_with_any_exceed_fraction": 0.0
+    },
+    {
+      "mode": "bounded",
+      "scale": 4.0,
+      "theta_alpha_then_beta": [
+        2.6809759966991624,
+        0.6328925812662487,
+        -0.6328925812662339,
+        -2.6809759966991957,
+        1.4545852852395237e-16,
+        -0.9075402863796153
+      ],
+      "file": "bounded-scale4.npz",
+      "episodes": 1000,
+      "final_energy_mean": -1.0622385821873321,
+      "final_energy_sd": 0.9733608293445907,
+      "final_fidelity_mean": 0.003176307590338354,
+      "final_fidelity_sd": 0.005229337008216158,
+      "raw_beta_exceed_fraction": 0.002,
+      "raw_alpha_exceed_fraction": 0.0,
+      "steps_with_any_exceed_fraction": 0.004
+    },
+    {
+      "mode": "unbounded",
+      "scale": 0.25,
+      "theta_alpha_then_beta": [
+        0.16756099979369765,
+        0.039555786329140544,
+        -0.03955578632913962,
+        -0.16756099979369973,
+        9.091158032747023e-18,
+        -0.056721267898725954
+      ],
+      "file": "unbounded-scale0.25.npz",
+      "episodes": 1000,
+      "final_energy_mean": -0.14308593716751783,
+      "final_energy_sd": 0.1251289440070616,
+      "final_fidelity_mean": 0.05849940694868565,
+      "final_fidelity_sd": 0.01394603554578539,
+      "raw_beta_exceed_fraction": 0.0,
+      "raw_alpha_exceed_fraction": 0.0,
+      "steps_with_any_exceed_fraction": 0.0
+    },
+    {
+      "mode": "unbounded",
+      "scale": 1.0,
+      "theta_alpha_then_beta": [
+        0.6702439991747906,
+        0.15822314531656217,
+        -0.15822314531655848,
+        -0.6702439991747989,
+        3.636463213098809e-17,
+        -0.22688507159490381
+      ],
+      "file": "unbounded-scale1.npz",
+      "episodes": 1000,
+      "final_energy_mean": -1.8009740006336943,
+      "final_energy_sd": 1.1190605231455686,
+      "final_fidelity_mean": 0.09806031998223626,
+      "final_fidelity_sd": 0.08421790051228652,
+      "raw_beta_exceed_fraction": 0.0,
+      "raw_alpha_exceed_fraction": 0.0,
+      "steps_with_any_exceed_fraction": 0.0
+    },
+    {
+      "mode": "unbounded",
+      "scale": 4.0,
+      "theta_alpha_then_beta": [
+        2.6809759966991624,
+        0.6328925812662487,
+        -0.6328925812662339,
+        -2.6809759966991957,
+        1.4545852852395237e-16,
+        -0.9075402863796153
+      ],
+      "file": "unbounded-scale4.npz",
+      "episodes": 1000,
+      "final_energy_mean": -1.0599451411003247,
+      "final_energy_sd": 0.96892854684183,
+      "final_fidelity_mean": 0.0031786007219865835,
+      "final_fidelity_sd": 0.005361386889930095,
+      "raw_beta_exceed_fraction": 0.00195,
+      "raw_alpha_exceed_fraction": 0.0,
+      "steps_with_any_exceed_fraction": 0.0039
+    }
+  ],
+  "zero_replay_max_abs_error": {
+    "energy": 2.6282032195013016e-06,
+    "fidelity": 1.6391277313232422e-07,
+    "reward": 0.0,
+    "control": 0.0
+  },
+  "new_fixed_trajectory_evaluations": 6000,
+  "zero_replay_trajectory_evaluations": 1000,
+  "limitations": [
+    "one PPO training seed; fixed scales not author-selected parameters",
+    "alpha=0 first measurement changes Wu original startup",
+    "bounded fixed feedback changes Wu original unbounded record multiplier",
+    "no Wu BO training or reproduction of the claimed gammaT>3 convergence time",
+    "ensemble=32, initial-state mixture and action convention remain unresolved"
+  ]
+}

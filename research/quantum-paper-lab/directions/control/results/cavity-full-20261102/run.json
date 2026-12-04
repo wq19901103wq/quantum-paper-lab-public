@@ -1,0 +1,42 @@
+{
+  "status": "passed",
+  "exit_code": 0,
+  "paper_reproduced": false,
+  "scope": "Fresh simulation execution using the released frozen controllers and author test seeds; no retraining or independent noise resampling.",
+  "working_directory": ".",
+  "command": [
+    "research/quantum-paper-lab/directions/control/.venv/bin/python",
+    "tmp/research-all/cavity/scripts/evaluate_fig4.py",
+    "--episodes",
+    "1000",
+    "--workers",
+    "4",
+    "--output-dir",
+    "research/quantum-paper-lab/directions/control/results/cavity-full-20261102/evaluations"
+  ],
+  "source": {
+    "url": "https://github.com/math2peters/deep_RL_cavity_feedback_cooling",
+    "commit": "ad938ca8c7643891f7e21e0e93caba17471b89c9",
+    "license": "MIT"
+  },
+  "script_sha256": "2a2e2186215cb3576d5f43b40ac775d5a017464e2b16cf1bd367c2506ff09f91",
+  "aggregation_commands": [
+    [
+      "research/quantum-paper-lab/directions/control/.venv/bin/python",
+      "tmp/research-all/cavity/scripts/reproduce_fig4.py",
+      "--evaluations",
+      "research/quantum-paper-lab/directions/control/results/cavity-full-20261102/evaluations",
+      "--output",
+      "research/quantum-paper-lab/directions/control/results/cavity-full-20261102/Fig4"
+    ],
+    [
+      "research/quantum-paper-lab/directions/control/.venv/bin/python",
+      "tmp/research-all/cavity/scripts/reproduce_fig4.py",
+      "--output",
+      "research/quantum-paper-lab/directions/control/results/cavity-full-20261102/AuthorFig4"
+    ]
+  ],
+  "elapsed_seconds": null,
+  "peak_rss_bytes": null,
+  "timestamp_note": "Registered after successful completion; start/end timestamps were not captured."
+}

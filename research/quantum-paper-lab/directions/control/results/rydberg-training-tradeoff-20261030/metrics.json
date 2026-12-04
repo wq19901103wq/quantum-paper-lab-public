@@ -1,0 +1,1099 @@
+{
+  "weights": [
+    0.0,
+    0.1,
+    0.3,
+    1.0
+  ],
+  "seeds": [
+    0,
+    1
+  ],
+  "training_steps_per_run": 12800,
+  "parameters": {
+    "duration": 0.4,
+    "intervals": 100,
+    "omega_c_max": 1570.7963267948965,
+    "omega_t_max": 1445.132620651305,
+    "omega_global": 1570.7963267948965,
+    "detuning": 45867.25274241098,
+    "interaction": 2827.4333882308138,
+    "gamma_e": 6.283185307179586,
+    "gamma_r": 0.0031415926535897933,
+    "eta_e": 5000,
+    "eta_r": 2000,
+    "xi": 0.1,
+    "substeps": 16
+  },
+  "trpo": {
+    "n_steps": 800,
+    "batch_size": 200,
+    "learning_rate": 0.001,
+    "gamma": 1.0,
+    "gae_lambda": 1.0,
+    "cg_max_steps": 15,
+    "cg_damping": 0.1,
+    "line_search_shrinking_factor": 0.8,
+    "line_search_max_iter": 10,
+    "n_critic_updates": 10,
+    "normalize_advantage": true,
+    "target_kl": 0.01,
+    "sub_sampling_factor": 1
+  },
+  "architecture": [
+    156,
+    48,
+    16
+  ],
+  "activation": "tanh",
+  "objective": "haar",
+  "initial_amplitude": 0.0,
+  "initial_std": 1.0,
+  "selection": "final deterministic policy only",
+  "sources": [
+    {
+      "path": "results/rydberg-objective-training-20261029-continued/metrics.json",
+      "sha256": "617715411f2dc431741337d2a67699d3c5f0b87f345852b8494e2eaea421a512"
+    },
+    {
+      "path": "results/rydberg-objective-training-20261029-continued/run.json",
+      "sha256": "53538387e9033d332b2ff748864f815e66626c489f97bd6325028d38899b1701"
+    },
+    {
+      "path": "results/rydberg-phase-correction-20261029/metrics.json",
+      "sha256": "c7c00db04a31d40c91da0f5866de7262d51474e8adf182af60d6fb8984795770"
+    },
+    {
+      "path": "results/rydberg-objective-training-20261029-continued/artifacts/haar-seed0/policy.zip",
+      "sha256": "7d8ba9ffca74e472a8fa4c363cb81f563042c309bab4371c261629c470aca3c1"
+    },
+    {
+      "path": "results/rydberg-objective-training-20261029-continued/artifacts/haar-seed0/history.json",
+      "sha256": "dc38642fe42b9a446bd1e14ef07a11dd0790c842198508ea7a2ab9dafedafebe"
+    },
+    {
+      "path": "results/rydberg-objective-training-20261029-continued/artifacts/haar-seed0/pulse.json",
+      "sha256": "dd440625a286457fa823ac3dbb9959c39f748641ea4a6c63e9bb4c35e2bd0301"
+    },
+    {
+      "path": "results/rydberg-objective-training-20261029-continued/artifacts/haar-seed1/policy.zip",
+      "sha256": "eeb88f3521c1a340ce10b77fce5da852ec3b2d5ab9b62c5bc225cb447cc6f61d"
+    },
+    {
+      "path": "results/rydberg-objective-training-20261029-continued/artifacts/haar-seed1/history.json",
+      "sha256": "de00b4ed34f412ccfc1ab1268af1c065fc57c9eb50bd00329db9ca0c4ea1db80"
+    },
+    {
+      "path": "results/rydberg-objective-training-20261029-continued/artifacts/haar-seed1/pulse.json",
+      "sha256": "ea5233f364ec410e3cd5e16ec3044ae527d606b918a5e590c9795c8d249cbd77"
+    }
+  ],
+  "scripts": [
+    {
+      "path": "scripts/run_rydberg.py",
+      "sha256": "7362b99f732e1e595503feb0ceacca474f6fd1a9452f89e7f488fbdd13ec5d40"
+    },
+    {
+      "path": "scripts/run_rydberg_control.py",
+      "sha256": "851fbd3a73d51742ca65a802a01dd87bb52b34fa71b225cf3ab7168546be55e2"
+    },
+    {
+      "path": "scripts/run_rydberg_correction_cost.py",
+      "sha256": "b0c8698695af4721c4fb52f5f553f6540e9a83fc79953b36770adcf77e55104c"
+    },
+    {
+      "path": "scripts/run_rydberg_diagnostics.py",
+      "sha256": "7180731755d83eb5a6fd011351e7d482f3864083e39023ba89b1f4248b7ce515"
+    },
+    {
+      "path": "scripts/run_rydberg_exploration.py",
+      "sha256": "2d7dc4b59d7caea549cf14463684816b9366d711ed0cff34dc139c5546ce3bd0"
+    },
+    {
+      "path": "scripts/run_rydberg_gate_objective.py",
+      "sha256": "326bcc53e8f48afab2bc73b7616dc6e42070516ac7541f147f9a63e696368f0c"
+    },
+    {
+      "path": "scripts/run_rydberg_objective_training.py",
+      "sha256": "f8d6ccc00417a4999003fd24229b75f15c1b04035eb13359f3587bdd2895c1f7"
+    },
+    {
+      "path": "scripts/run_rydberg_phase_correction.py",
+      "sha256": "e9e299af57d1a3acac93c9be910d99ddcdda948e2ebff66cedac9309d9d3577e"
+    },
+    {
+      "path": "scripts/run_rydberg_pulse_search.py",
+      "sha256": "ee52577aaed1d148a9b43552c363c7afd3154f508287ad97cf4f469a2e198c9b"
+    },
+    {
+      "path": "scripts/run_rydberg_training_tradeoff.py",
+      "sha256": "34ed423a2befe76bf79726793e1f3775e0f1e4318d7dbfbe3da377502c3292df"
+    },
+    {
+      "path": "scripts/rydberg_control.py",
+      "sha256": "61e6f1af805fe0c20c9c57ae10b13712534780876f2e0aa80f16021d934e7e82"
+    }
+  ],
+  "paper_reproduced": false,
+  "scope": "Paired IU/TRPO Haar reward occupation-weight comparison; six new runs, two archived runs.",
+  "definitions": {
+    "reward": "-log10(max(1-F_Haar,1e-12))-weight*P",
+    "penalty": "P=eta_e*gamma_e*T_e+eta_r*gamma_r*T_r; unscaled occupation cost",
+    "return_value": "original basis reward with weight 1",
+    "haar_return_value": "Haar reward with weight 1",
+    "weighted_return_value": "Haar reward at this training weight",
+    "zero_return": 0.2218487496163564
+  },
+  "references": [
+    "https://arxiv.org/html/2605.04628v1",
+    "https://arxiv.org/html/2501.14372v2",
+    "https://proceedings.mlr.press/v267/ernst25a.html",
+    "https://github.com/jan-o-e/RL4qcWpc/tree/0ead12b89d551eaa5c1455652c76c82685054f4e"
+  ],
+  "reference_use": "Read RL4qcWpc reward weighting; no upstream code copied or executed; license unconfirmed.",
+  "limitations": [
+    "Two seeds, 128 episodes each; not paper training budget or reproduction.",
+    "No physical decay, duration, observations, actions, initial exploration or learner changes.",
+    "Weights fixed locally from archived scores, not upstream recommendations.",
+    "Longer corrected pulses explain reward preference only; not equal-duration training baselines.",
+    "Haar fidelity is unconditioned, with leakage; hypothetical phase correction is diagnostic only."
+  ],
+  "archived_rescoring": [
+    {
+      "name": "basis_fidelity-seed2",
+      "stage": "original",
+      "duration_us": 0.4,
+      "haar_fidelity": 0.8043104869179706,
+      "penalty": 2.486242247888391,
+      "critical_weight": 0.1957104936867356,
+      "returns": [
+        {
+          "weight": 0.0,
+          "value": 0.7084324473754127
+        },
+        {
+          "weight": 0.1,
+          "value": 0.45980822258657356
+        },
+        {
+          "weight": 0.3,
+          "value": -0.03744022699110461
+        },
+        {
+          "weight": 1.0,
+          "value": -1.7778098005129783
+        }
+      ]
+    },
+    {
+      "name": "basis_fidelity-seed2",
+      "stage": "corrected",
+      "duration_us": 0.8,
+      "haar_fidelity": 0.9960684325401263,
+      "penalty": 4.135981126710038,
+      "critical_weight": 0.5279486176486459,
+      "returns": [
+        {
+          "weight": 0.0,
+          "value": 2.40543426808381
+        },
+        {
+          "weight": 0.1,
+          "value": 1.9918361554128061
+        },
+        {
+          "weight": 0.3,
+          "value": 1.1646399300707986
+        },
+        {
+          "weight": 1.0,
+          "value": -1.7305468586262283
+        }
+      ]
+    },
+    {
+      "name": "basis_fidelity-seed1",
+      "stage": "original",
+      "duration_us": 0.4,
+      "haar_fidelity": 0.24962504455174753,
+      "penalty": 3.2047114085550588,
+      "critical_weight": -0.030307590235985414,
+      "returns": [
+        {
+          "weight": 0.0,
+          "value": 0.12472166942128203
+        },
+        {
+          "weight": 0.1,
+          "value": -0.19574947143422383
+        },
+        {
+          "weight": 0.3,
+          "value": -0.8366917531452356
+        },
+        {
+          "weight": 1.0,
+          "value": -3.0799897391337767
+        }
+      ]
+    },
+    {
+      "name": "basis_fidelity-seed1",
+      "stage": "corrected",
+      "duration_us": 0.8,
+      "haar_fidelity": 0.9241691104371406,
+      "penalty": 5.046427506882016,
+      "critical_weight": 0.17800812525036244,
+      "returns": [
+        {
+          "weight": 0.0,
+          "value": 1.1201538493282845
+        },
+        {
+          "weight": 0.1,
+          "value": 0.6155110986400829
+        },
+        {
+          "weight": 0.3,
+          "value": -0.39377440273632014
+        },
+        {
+          "weight": 1.0,
+          "value": -3.9262736575537316
+        }
+      ]
+    }
+  ],
+  "records": [
+    {
+      "weight": 0.0,
+      "seed": 0,
+      "reused": false,
+      "objective": "haar",
+      "training_steps": 12800,
+      "training_episodes": 128,
+      "updates": 16,
+      "training_seconds": 54.46862937498372,
+      "pulse_path": "results/rydberg-training-tradeoff-20261030/artifacts/weight0-seed0/pulse.json",
+      "split": {
+        "basis_fidelity": 0.5,
+        "basis_fidelities": [
+          1.0,
+          1.0,
+          0.0,
+          0.0
+        ],
+        "leakage": 0.0,
+        "superposition_fidelity": 0.49999999999999983,
+        "superposition_fidelities": [
+          0.9999999999999996,
+          0.2499999999999999,
+          0.2499999999999999,
+          0.2499999999999999,
+          0.2499999999999999,
+          0.9999999999999996
+        ],
+        "exposure_us": [
+          0.0,
+          0.0
+        ],
+        "penalty": 0.0,
+        "return_value": 0.3010299956639812,
+        "last_active_time_us": 0.0,
+        "process_fidelity": 0.25,
+        "survival": 1.0,
+        "haar_fidelity": 0.4,
+        "hypothetical_control_phase": {
+          "theta_rad": null,
+          "cross_coherence_magnitude": 0.0,
+          "process_fidelity": 0.25,
+          "haar_fidelity": 0.4,
+          "implemented": false
+        },
+        "choi_min_eigenvalue": -4.4257000367151417e-16,
+        "haar_return_value": 0.2218487496163564,
+        "weighted_return_value": 0.2218487496163564
+      },
+      "exact": {
+        "basis_fidelity": 0.5,
+        "basis_fidelities": [
+          1.0,
+          1.0,
+          0.0,
+          0.0
+        ],
+        "leakage": 0.0,
+        "superposition_fidelity": 0.49999999999999983,
+        "superposition_fidelities": [
+          0.9999999999999996,
+          0.2499999999999999,
+          0.2499999999999999,
+          0.2499999999999999,
+          0.2499999999999999,
+          0.9999999999999996
+        ],
+        "exposure_us": [
+          0.0,
+          0.0
+        ],
+        "penalty": 0.0,
+        "return_value": 0.3010299956639812,
+        "last_active_time_us": 0.0,
+        "process_fidelity": 0.25,
+        "survival": 1.0,
+        "haar_fidelity": 0.4,
+        "hypothetical_control_phase": {
+          "theta_rad": null,
+          "cross_coherence_magnitude": 0.0,
+          "process_fidelity": 0.25,
+          "haar_fidelity": 0.4,
+          "implemented": false
+        },
+        "choi_min_eigenvalue": -4.4257000367151417e-16,
+        "haar_return_value": 0.2218487496163564,
+        "weighted_return_value": 0.2218487496163564
+      },
+      "split_exact_errors": {
+        "haar_fidelity": 0.0,
+        "basis_fidelity": 0.0,
+        "penalty": 0.0,
+        "weighted_return_value": 0.0
+      },
+      "training_episode_summary": {
+        "mean_haar_fidelity": 0.35591164210929643,
+        "max_haar_fidelity": 0.40562635036164185,
+        "mean_penalty": 0.9216247839642554,
+        "mean_return": 0.19307506741176667,
+        "max_return": 0.22594045239405375,
+        "episodes_above_zero_return": 1
+      }
+    },
+    {
+      "weight": 0.0,
+      "seed": 1,
+      "reused": false,
+      "objective": "haar",
+      "training_steps": 12800,
+      "training_episodes": 128,
+      "updates": 16,
+      "training_seconds": 55.980912208004156,
+      "pulse_path": "results/rydberg-training-tradeoff-20261030/artifacts/weight0-seed1/pulse.json",
+      "split": {
+        "basis_fidelity": 0.5,
+        "basis_fidelities": [
+          1.0,
+          1.0,
+          1.7038294011065474e-31,
+          1.1100678603441716e-27
+        ],
+        "leakage": 0.004836780146185632,
+        "superposition_fidelity": 0.4983872032105154,
+        "superposition_fidelities": [
+          0.9999999999999996,
+          0.2500016102222664,
+          0.24999999999999994,
+          0.24999999999999983,
+          0.25000161022226663,
+          0.9903199988185596
+        ],
+        "exposure_us": [
+          8.643589757279323e-07,
+          0.0003440750240237828
+        ],
+        "penalty": 0.0293165252176264,
+        "return_value": 0.2717134704463548,
+        "last_active_time_us": 0.4,
+        "process_fidelity": 0.25,
+        "survival": 0.9951632198538144,
+        "haar_fidelity": 0.3990326439707629,
+        "hypothetical_control_phase": {
+          "theta_rad": null,
+          "cross_coherence_magnitude": 1.5646475741803113e-15,
+          "process_fidelity": 0.2500000000000002,
+          "haar_fidelity": 0.3990326439707631,
+          "implemented": false
+        },
+        "choi_min_eigenvalue": -2.0749329202509022e-16,
+        "haar_return_value": 0.19183259259894506,
+        "weighted_return_value": 0.22114911781657146
+      },
+      "exact": {
+        "basis_fidelity": 0.5,
+        "basis_fidelities": [
+          1.0,
+          1.0,
+          0.0,
+          0.0
+        ],
+        "leakage": 0.004836764325487852,
+        "superposition_fidelity": 0.49838720257214675,
+        "superposition_fidelities": [
+          0.9999999999999996,
+          0.2500016279580712,
+          0.2499999999999999,
+          0.2499999999999999,
+          0.2500016279580712,
+          0.9903199595167388
+        ],
+        "exposure_us": [
+          8.64352827785648e-07,
+          0.00034407493793973444
+        ],
+        "penalty": 0.029316331533441223,
+        "return_value": 0.27171366413054,
+        "last_active_time_us": 0.4,
+        "process_fidelity": 0.25,
+        "survival": 0.9951632356745121,
+        "haar_fidelity": 0.39903264713490244,
+        "hypothetical_control_phase": {
+          "theta_rad": null,
+          "cross_coherence_magnitude": 0.0,
+          "process_fidelity": 0.25,
+          "haar_fidelity": 0.39903264713490244,
+          "implemented": false
+        },
+        "choi_min_eigenvalue": -2.9760657355732673e-16,
+        "haar_return_value": 0.1918327885697242,
+        "weighted_return_value": 0.22114912010316543
+      },
+      "split_exact_errors": {
+        "haar_fidelity": 3.1641395614734336e-09,
+        "basis_fidelity": 0.0,
+        "penalty": 1.936841851762905e-07,
+        "weighted_return_value": 2.2865939697247484e-09
+      },
+      "training_episode_summary": {
+        "mean_haar_fidelity": 0.3243885170928223,
+        "max_haar_fidelity": 0.4023097811166497,
+        "mean_penalty": 2.4507451284508432,
+        "mean_return": 0.17229702971019317,
+        "max_return": 0.22352385127648344,
+        "episodes_above_zero_return": 2
+      }
+    },
+    {
+      "weight": 0.1,
+      "seed": 0,
+      "reused": false,
+      "objective": "haar",
+      "training_steps": 12800,
+      "training_episodes": 128,
+      "updates": 16,
+      "training_seconds": 56.80776979197981,
+      "pulse_path": "results/rydberg-training-tradeoff-20261030/artifacts/weight0.1-seed0/pulse.json",
+      "split": {
+        "basis_fidelity": 0.5,
+        "basis_fidelities": [
+          1.0,
+          1.0,
+          0.0,
+          0.0
+        ],
+        "leakage": 0.0,
+        "superposition_fidelity": 0.49999999999999983,
+        "superposition_fidelities": [
+          0.9999999999999996,
+          0.2499999999999999,
+          0.2499999999999999,
+          0.2499999999999999,
+          0.2499999999999999,
+          0.9999999999999996
+        ],
+        "exposure_us": [
+          0.0,
+          0.0
+        ],
+        "penalty": 0.0,
+        "return_value": 0.3010299956639812,
+        "last_active_time_us": 0.0,
+        "process_fidelity": 0.25,
+        "survival": 1.0,
+        "haar_fidelity": 0.4,
+        "hypothetical_control_phase": {
+          "theta_rad": null,
+          "cross_coherence_magnitude": 0.0,
+          "process_fidelity": 0.25,
+          "haar_fidelity": 0.4,
+          "implemented": false
+        },
+        "choi_min_eigenvalue": -4.4257000367151417e-16,
+        "haar_return_value": 0.2218487496163564,
+        "weighted_return_value": 0.2218487496163564
+      },
+      "exact": {
+        "basis_fidelity": 0.5,
+        "basis_fidelities": [
+          1.0,
+          1.0,
+          0.0,
+          0.0
+        ],
+        "leakage": 0.0,
+        "superposition_fidelity": 0.49999999999999983,
+        "superposition_fidelities": [
+          0.9999999999999996,
+          0.2499999999999999,
+          0.2499999999999999,
+          0.2499999999999999,
+          0.2499999999999999,
+          0.9999999999999996
+        ],
+        "exposure_us": [
+          0.0,
+          0.0
+        ],
+        "penalty": 0.0,
+        "return_value": 0.3010299956639812,
+        "last_active_time_us": 0.0,
+        "process_fidelity": 0.25,
+        "survival": 1.0,
+        "haar_fidelity": 0.4,
+        "hypothetical_control_phase": {
+          "theta_rad": null,
+          "cross_coherence_magnitude": 0.0,
+          "process_fidelity": 0.25,
+          "haar_fidelity": 0.4,
+          "implemented": false
+        },
+        "choi_min_eigenvalue": -4.4257000367151417e-16,
+        "haar_return_value": 0.2218487496163564,
+        "weighted_return_value": 0.2218487496163564
+      },
+      "split_exact_errors": {
+        "haar_fidelity": 0.0,
+        "basis_fidelity": 0.0,
+        "penalty": 0.0,
+        "weighted_return_value": 0.0
+      },
+      "training_episode_summary": {
+        "mean_haar_fidelity": 0.3724984286226269,
+        "max_haar_fidelity": 0.40562635036164146,
+        "mean_penalty": 0.6246170200890319,
+        "mean_return": 0.14161105926976658,
+        "max_return": 0.21975288989865474,
+        "episodes_above_zero_return": 0
+      }
+    },
+    {
+      "weight": 0.1,
+      "seed": 1,
+      "reused": false,
+      "objective": "haar",
+      "training_steps": 12800,
+      "training_episodes": 128,
+      "updates": 16,
+      "training_seconds": 54.38980312499916,
+      "pulse_path": "results/rydberg-training-tradeoff-20261030/artifacts/weight0.1-seed1/pulse.json",
+      "split": {
+        "basis_fidelity": 0.5,
+        "basis_fidelities": [
+          1.0,
+          1.0,
+          0.0,
+          0.0
+        ],
+        "leakage": 0.0,
+        "superposition_fidelity": 0.49999999999999983,
+        "superposition_fidelities": [
+          0.9999999999999996,
+          0.2499999999999999,
+          0.2499999999999999,
+          0.2499999999999999,
+          0.2499999999999999,
+          0.9999999999999996
+        ],
+        "exposure_us": [
+          0.0,
+          0.0
+        ],
+        "penalty": 0.0,
+        "return_value": 0.3010299956639812,
+        "last_active_time_us": 0.0,
+        "process_fidelity": 0.25,
+        "survival": 1.0,
+        "haar_fidelity": 0.4,
+        "hypothetical_control_phase": {
+          "theta_rad": null,
+          "cross_coherence_magnitude": 0.0,
+          "process_fidelity": 0.25,
+          "haar_fidelity": 0.4,
+          "implemented": false
+        },
+        "choi_min_eigenvalue": -4.4257000367151417e-16,
+        "haar_return_value": 0.2218487496163564,
+        "weighted_return_value": 0.2218487496163564
+      },
+      "exact": {
+        "basis_fidelity": 0.5,
+        "basis_fidelities": [
+          1.0,
+          1.0,
+          0.0,
+          0.0
+        ],
+        "leakage": 0.0,
+        "superposition_fidelity": 0.49999999999999983,
+        "superposition_fidelities": [
+          0.9999999999999996,
+          0.2499999999999999,
+          0.2499999999999999,
+          0.2499999999999999,
+          0.2499999999999999,
+          0.9999999999999996
+        ],
+        "exposure_us": [
+          0.0,
+          0.0
+        ],
+        "penalty": 0.0,
+        "return_value": 0.3010299956639812,
+        "last_active_time_us": 0.0,
+        "process_fidelity": 0.25,
+        "survival": 1.0,
+        "haar_fidelity": 0.4,
+        "hypothetical_control_phase": {
+          "theta_rad": null,
+          "cross_coherence_magnitude": 0.0,
+          "process_fidelity": 0.25,
+          "haar_fidelity": 0.4,
+          "implemented": false
+        },
+        "choi_min_eigenvalue": -4.4257000367151417e-16,
+        "haar_return_value": 0.2218487496163564,
+        "weighted_return_value": 0.2218487496163564
+      },
+      "split_exact_errors": {
+        "haar_fidelity": 0.0,
+        "basis_fidelity": 0.0,
+        "penalty": 0.0,
+        "weighted_return_value": 0.0
+      },
+      "training_episode_summary": {
+        "mean_haar_fidelity": 0.3568252552745891,
+        "max_haar_fidelity": 0.40852852017706276,
+        "mean_penalty": 0.8531946579486034,
+        "mean_return": 0.10863821994742148,
+        "max_return": 0.2160485840812217,
+        "episodes_above_zero_return": 0
+      }
+    },
+    {
+      "weight": 0.3,
+      "seed": 0,
+      "reused": false,
+      "objective": "haar",
+      "training_steps": 12800,
+      "training_episodes": 128,
+      "updates": 16,
+      "training_seconds": 57.09328945900779,
+      "pulse_path": "results/rydberg-training-tradeoff-20261030/artifacts/weight0.3-seed0/pulse.json",
+      "split": {
+        "basis_fidelity": 0.5,
+        "basis_fidelities": [
+          1.0,
+          1.0,
+          0.0,
+          0.0
+        ],
+        "leakage": 0.0,
+        "superposition_fidelity": 0.49999999999999983,
+        "superposition_fidelities": [
+          0.9999999999999996,
+          0.2499999999999999,
+          0.2499999999999999,
+          0.2499999999999999,
+          0.2499999999999999,
+          0.9999999999999996
+        ],
+        "exposure_us": [
+          0.0,
+          0.0
+        ],
+        "penalty": 0.0,
+        "return_value": 0.3010299956639812,
+        "last_active_time_us": 0.0,
+        "process_fidelity": 0.25,
+        "survival": 1.0,
+        "haar_fidelity": 0.4,
+        "hypothetical_control_phase": {
+          "theta_rad": null,
+          "cross_coherence_magnitude": 0.0,
+          "process_fidelity": 0.25,
+          "haar_fidelity": 0.4,
+          "implemented": false
+        },
+        "choi_min_eigenvalue": -4.4257000367151417e-16,
+        "haar_return_value": 0.2218487496163564,
+        "weighted_return_value": 0.2218487496163564
+      },
+      "exact": {
+        "basis_fidelity": 0.5,
+        "basis_fidelities": [
+          1.0,
+          1.0,
+          0.0,
+          0.0
+        ],
+        "leakage": 0.0,
+        "superposition_fidelity": 0.49999999999999983,
+        "superposition_fidelities": [
+          0.9999999999999996,
+          0.2499999999999999,
+          0.2499999999999999,
+          0.2499999999999999,
+          0.2499999999999999,
+          0.9999999999999996
+        ],
+        "exposure_us": [
+          0.0,
+          0.0
+        ],
+        "penalty": 0.0,
+        "return_value": 0.3010299956639812,
+        "last_active_time_us": 0.0,
+        "process_fidelity": 0.25,
+        "survival": 1.0,
+        "haar_fidelity": 0.4,
+        "hypothetical_control_phase": {
+          "theta_rad": null,
+          "cross_coherence_magnitude": 0.0,
+          "process_fidelity": 0.25,
+          "haar_fidelity": 0.4,
+          "implemented": false
+        },
+        "choi_min_eigenvalue": -4.4257000367151417e-16,
+        "haar_return_value": 0.2218487496163564,
+        "weighted_return_value": 0.2218487496163564
+      },
+      "split_exact_errors": {
+        "haar_fidelity": 0.0,
+        "basis_fidelity": 0.0,
+        "penalty": 0.0,
+        "weighted_return_value": 0.0
+      },
+      "training_episode_summary": {
+        "mean_haar_fidelity": 0.3706440539143986,
+        "max_haar_fidelity": 0.4056263503616416,
+        "mean_penalty": 0.6783800723692089,
+        "mean_return": -0.000676798110708688,
+        "max_return": 0.20643633359100705,
+        "episodes_above_zero_return": 0
+      }
+    },
+    {
+      "weight": 0.3,
+      "seed": 1,
+      "reused": false,
+      "objective": "haar",
+      "training_steps": 12800,
+      "training_episodes": 128,
+      "updates": 16,
+      "training_seconds": 56.16723212500801,
+      "pulse_path": "results/rydberg-training-tradeoff-20261030/artifacts/weight0.3-seed1/pulse.json",
+      "split": {
+        "basis_fidelity": 0.5,
+        "basis_fidelities": [
+          1.0,
+          1.0,
+          0.0,
+          0.0
+        ],
+        "leakage": 0.0,
+        "superposition_fidelity": 0.49999999999999983,
+        "superposition_fidelities": [
+          0.9999999999999996,
+          0.2499999999999999,
+          0.2499999999999999,
+          0.2499999999999999,
+          0.2499999999999999,
+          0.9999999999999996
+        ],
+        "exposure_us": [
+          0.0,
+          0.0
+        ],
+        "penalty": 0.0,
+        "return_value": 0.3010299956639812,
+        "last_active_time_us": 0.0,
+        "process_fidelity": 0.25,
+        "survival": 1.0,
+        "haar_fidelity": 0.4,
+        "hypothetical_control_phase": {
+          "theta_rad": null,
+          "cross_coherence_magnitude": 0.0,
+          "process_fidelity": 0.25,
+          "haar_fidelity": 0.4,
+          "implemented": false
+        },
+        "choi_min_eigenvalue": -4.4257000367151417e-16,
+        "haar_return_value": 0.2218487496163564,
+        "weighted_return_value": 0.2218487496163564
+      },
+      "exact": {
+        "basis_fidelity": 0.5,
+        "basis_fidelities": [
+          1.0,
+          1.0,
+          0.0,
+          0.0
+        ],
+        "leakage": 0.0,
+        "superposition_fidelity": 0.49999999999999983,
+        "superposition_fidelities": [
+          0.9999999999999996,
+          0.2499999999999999,
+          0.2499999999999999,
+          0.2499999999999999,
+          0.2499999999999999,
+          0.9999999999999996
+        ],
+        "exposure_us": [
+          0.0,
+          0.0
+        ],
+        "penalty": 0.0,
+        "return_value": 0.3010299956639812,
+        "last_active_time_us": 0.0,
+        "process_fidelity": 0.25,
+        "survival": 1.0,
+        "haar_fidelity": 0.4,
+        "hypothetical_control_phase": {
+          "theta_rad": null,
+          "cross_coherence_magnitude": 0.0,
+          "process_fidelity": 0.25,
+          "haar_fidelity": 0.4,
+          "implemented": false
+        },
+        "choi_min_eigenvalue": -4.4257000367151417e-16,
+        "haar_return_value": 0.2218487496163564,
+        "weighted_return_value": 0.2218487496163564
+      },
+      "split_exact_errors": {
+        "haar_fidelity": 0.0,
+        "basis_fidelity": 0.0,
+        "penalty": 0.0,
+        "weighted_return_value": 0.0
+      },
+      "training_episode_summary": {
+        "mean_haar_fidelity": 0.3611439713304967,
+        "max_haar_fidelity": 0.3998948002876518,
+        "mean_penalty": 0.7755219403420199,
+        "mean_return": -0.035804187381128186,
+        "max_return": 0.20463662624688303,
+        "episodes_above_zero_return": 0
+      }
+    },
+    {
+      "objective": "haar",
+      "seed": 0,
+      "reused": true,
+      "training_steps": 12800,
+      "training_episodes": 128,
+      "updates": 16,
+      "recovered_from": "results/rydberg-objective-training-20261029/artifacts/haar-seed0",
+      "training_seconds": null,
+      "split": {
+        "basis_fidelity": 0.5,
+        "basis_fidelities": [
+          1.0,
+          1.0,
+          0.0,
+          0.0
+        ],
+        "leakage": 0.0,
+        "superposition_fidelity": 0.49999999999999983,
+        "superposition_fidelities": [
+          0.9999999999999996,
+          0.2499999999999999,
+          0.2499999999999999,
+          0.2499999999999999,
+          0.2499999999999999,
+          0.9999999999999996
+        ],
+        "exposure_us": [
+          0.0,
+          0.0
+        ],
+        "penalty": 0.0,
+        "return_value": 0.3010299956639812,
+        "last_active_time_us": 0.0,
+        "process_fidelity": 0.25,
+        "survival": 1.0,
+        "haar_fidelity": 0.4,
+        "hypothetical_control_phase": {
+          "theta_rad": null,
+          "cross_coherence_magnitude": 0.0,
+          "process_fidelity": 0.25,
+          "haar_fidelity": 0.4,
+          "implemented": false
+        },
+        "choi_min_eigenvalue": -4.4257000367151417e-16,
+        "haar_return_value": 0.2218487496163564,
+        "weighted_return_value": 0.2218487496163564
+      },
+      "exact": {
+        "basis_fidelity": 0.5,
+        "basis_fidelities": [
+          1.0,
+          1.0,
+          0.0,
+          0.0
+        ],
+        "leakage": 0.0,
+        "superposition_fidelity": 0.49999999999999983,
+        "superposition_fidelities": [
+          0.9999999999999996,
+          0.2499999999999999,
+          0.2499999999999999,
+          0.2499999999999999,
+          0.2499999999999999,
+          0.9999999999999996
+        ],
+        "exposure_us": [
+          0.0,
+          0.0
+        ],
+        "penalty": 0.0,
+        "return_value": 0.3010299956639812,
+        "last_active_time_us": 0.0,
+        "process_fidelity": 0.25,
+        "survival": 1.0,
+        "haar_fidelity": 0.4,
+        "hypothetical_control_phase": {
+          "theta_rad": null,
+          "cross_coherence_magnitude": 0.0,
+          "process_fidelity": 0.25,
+          "haar_fidelity": 0.4,
+          "implemented": false
+        },
+        "choi_min_eigenvalue": -4.4257000367151417e-16,
+        "haar_return_value": 0.2218487496163564,
+        "weighted_return_value": 0.2218487496163564
+      },
+      "split_exact_errors": {
+        "basis_fidelity": 0.0,
+        "haar_fidelity": 0.0,
+        "penalty": 0.0,
+        "return_value": 0.0,
+        "haar_return_value": 0.0
+      },
+      "pulse_path": "results/rydberg-objective-training-20261029-continued/artifacts/haar-seed0/pulse.json",
+      "training_episode_summary": {
+        "mean_haar_fidelity": 0.36802359802547335,
+        "max_haar_fidelity": 0.40562635036164185,
+        "mean_penalty": 0.6751053469335662,
+        "mean_return": -0.47393383516179527,
+        "max_return": 0.17284100467610905,
+        "episodes_above_zero_return": 0
+      },
+      "weight": 1.0
+    },
+    {
+      "objective": "haar",
+      "seed": 1,
+      "reused": true,
+      "training_steps": 12800,
+      "training_episodes": 128,
+      "updates": 16,
+      "recovered_from": null,
+      "training_seconds": 58.77987495799607,
+      "split": {
+        "basis_fidelity": 0.5,
+        "basis_fidelities": [
+          1.0,
+          1.0,
+          0.0,
+          0.0
+        ],
+        "leakage": 0.0,
+        "superposition_fidelity": 0.49999999999999983,
+        "superposition_fidelities": [
+          0.9999999999999996,
+          0.2499999999999999,
+          0.2499999999999999,
+          0.2499999999999999,
+          0.2499999999999999,
+          0.9999999999999996
+        ],
+        "exposure_us": [
+          0.0,
+          0.0
+        ],
+        "penalty": 0.0,
+        "return_value": 0.3010299956639812,
+        "last_active_time_us": 0.0,
+        "process_fidelity": 0.25,
+        "survival": 1.0,
+        "haar_fidelity": 0.4,
+        "hypothetical_control_phase": {
+          "theta_rad": null,
+          "cross_coherence_magnitude": 0.0,
+          "process_fidelity": 0.25,
+          "haar_fidelity": 0.4,
+          "implemented": false
+        },
+        "choi_min_eigenvalue": -4.4257000367151417e-16,
+        "haar_return_value": 0.2218487496163564,
+        "weighted_return_value": 0.2218487496163564
+      },
+      "exact": {
+        "basis_fidelity": 0.5,
+        "basis_fidelities": [
+          1.0,
+          1.0,
+          0.0,
+          0.0
+        ],
+        "leakage": 0.0,
+        "superposition_fidelity": 0.49999999999999983,
+        "superposition_fidelities": [
+          0.9999999999999996,
+          0.2499999999999999,
+          0.2499999999999999,
+          0.2499999999999999,
+          0.2499999999999999,
+          0.9999999999999996
+        ],
+        "exposure_us": [
+          0.0,
+          0.0
+        ],
+        "penalty": 0.0,
+        "return_value": 0.3010299956639812,
+        "last_active_time_us": 0.0,
+        "process_fidelity": 0.25,
+        "survival": 1.0,
+        "haar_fidelity": 0.4,
+        "hypothetical_control_phase": {
+          "theta_rad": null,
+          "cross_coherence_magnitude": 0.0,
+          "process_fidelity": 0.25,
+          "haar_fidelity": 0.4,
+          "implemented": false
+        },
+        "choi_min_eigenvalue": -4.4257000367151417e-16,
+        "haar_return_value": 0.2218487496163564,
+        "weighted_return_value": 0.2218487496163564
+      },
+      "split_exact_errors": {
+        "basis_fidelity": 0.0,
+        "haar_fidelity": 0.0,
+        "penalty": 0.0,
+        "return_value": 0.0,
+        "haar_return_value": 0.0
+      },
+      "pulse_path": "results/rydberg-objective-training-20261029-continued/artifacts/haar-seed1/pulse.json",
+      "training_episode_summary": {
+        "mean_haar_fidelity": 0.3629090338945108,
+        "max_haar_fidelity": 0.399824135312436,
+        "mean_penalty": 0.7290873690215781,
+        "mean_return": -0.5311304700557548,
+        "max_return": 0.16932336534181214,
+        "episodes_above_zero_return": 0
+      },
+      "weight": 1.0
+    }
+  ],
+  "new_training_steps": 76800,
+  "elapsed_seconds": 386.21292895800434
+}

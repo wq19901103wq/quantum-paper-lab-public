@@ -1,0 +1,128 @@
+{
+  "seeds": [
+    0,
+    1
+  ],
+  "leakage_weights": [
+    0.0,
+    10.0
+  ],
+  "initial_std": 0.03,
+  "steps_per_run": 12800,
+  "parameters": {
+    "duration": 0.4,
+    "intervals": 100,
+    "omega_c_max": 1570.7963267948965,
+    "omega_t_max": 1445.132620651305,
+    "omega_global": 1570.7963267948965,
+    "detuning": 45867.25274241098,
+    "interaction": 2827.4333882308138,
+    "gamma_e": 6.283185307179586,
+    "gamma_r": 0.0031415926535897933,
+    "eta_e": 5000,
+    "eta_r": 2000,
+    "xi": 0.1,
+    "substeps": 16
+  },
+  "trpo": {
+    "n_steps": 800,
+    "batch_size": 200,
+    "learning_rate": 0.001,
+    "gamma": 1.0,
+    "gae_lambda": 1.0,
+    "cg_max_steps": 15,
+    "cg_damping": 0.1,
+    "line_search_shrinking_factor": 0.8,
+    "line_search_max_iter": 10,
+    "n_critic_updates": 10,
+    "normalize_advantage": true,
+    "target_kl": 0.01,
+    "sub_sampling_factor": 1
+  },
+  "occupation_weight": 0.1,
+  "architecture": [
+    156,
+    48,
+    16
+  ],
+  "observation": "24 original + time",
+  "initial_actor": "fresh hidden layers, zero mean output; no optimizer resume",
+  "selection": "final deterministic policy only",
+  "success": "F >= initial F - 0.002 and L <= 0.5 initial L; exact Lindblad",
+  "protocol": {
+    "path": "RYDBERG_LEAKAGE_PROTOCOL.md",
+    "sha256": "4e43acfde7240678ad0c0c8a3b9559c8a405eb30d6acd34248cfc00969b28b78"
+  },
+  "sources": [
+    {
+      "path": "results/rydberg-warm-start-20261030/artifacts/warm-std0.03-seed0/pulse.json",
+      "sha256": "944e1a764f8a59e339514f3ed3867eee7fe8b72247b5096a296bb2be8166afb2"
+    },
+    {
+      "path": "results/rydberg-warm-start-20261030/artifacts/warm-std0.03-seed0/record.json",
+      "sha256": "16ab7c614b3cad70e596e072e710d698273935c29f9bef65272ac5fd99a3b125"
+    },
+    {
+      "path": "results/rydberg-warm-start-20261030/artifacts/warm-std0.03-seed1/pulse.json",
+      "sha256": "d26b3c831f1ddf85652ebe29a77ac8a422ddc6282609cf3329ab8610d3df9d3e"
+    },
+    {
+      "path": "results/rydberg-warm-start-20261030/artifacts/warm-std0.03-seed1/record.json",
+      "sha256": "f0387e6cd1e61f463aa93775da7d911f47270562dce07ff5e27147753d154836"
+    }
+  ],
+  "scripts": [
+    {
+      "path": "scripts/run_rydberg.py",
+      "sha256": "7362b99f732e1e595503feb0ceacca474f6fd1a9452f89e7f488fbdd13ec5d40"
+    },
+    {
+      "path": "scripts/run_rydberg_control.py",
+      "sha256": "851fbd3a73d51742ca65a802a01dd87bb52b34fa71b225cf3ab7168546be55e2"
+    },
+    {
+      "path": "scripts/run_rydberg_correction_cost.py",
+      "sha256": "b0c8698695af4721c4fb52f5f553f6540e9a83fc79953b36770adcf77e55104c"
+    },
+    {
+      "path": "scripts/run_rydberg_diagnostics.py",
+      "sha256": "7180731755d83eb5a6fd011351e7d482f3864083e39023ba89b1f4248b7ce515"
+    },
+    {
+      "path": "scripts/run_rydberg_exploration.py",
+      "sha256": "2d7dc4b59d7caea549cf14463684816b9366d711ed0cff34dc139c5546ce3bd0"
+    },
+    {
+      "path": "scripts/run_rydberg_gate_objective.py",
+      "sha256": "326bcc53e8f48afab2bc73b7616dc6e42070516ac7541f147f9a63e696368f0c"
+    },
+    {
+      "path": "scripts/run_rydberg_leakage.py",
+      "sha256": "aa2446f3f302c6f9ed4f472832e6f882fdcbea959697660b0aa95b82d6f00d56"
+    },
+    {
+      "path": "scripts/run_rydberg_objective_training.py",
+      "sha256": "f8d6ccc00417a4999003fd24229b75f15c1b04035eb13359f3587bdd2895c1f7"
+    },
+    {
+      "path": "scripts/run_rydberg_phase_correction.py",
+      "sha256": "e9e299af57d1a3acac93c9be910d99ddcdda948e2ebff66cedac9309d9d3577e"
+    },
+    {
+      "path": "scripts/run_rydberg_pulse_search.py",
+      "sha256": "ee52577aaed1d148a9b43552c363c7afd3154f508287ad97cf4f469a2e198c9b"
+    },
+    {
+      "path": "scripts/run_rydberg_training_tradeoff.py",
+      "sha256": "34ed423a2befe76bf79726793e1f3775e0f1e4318d7dbfbe3da377502c3292df"
+    },
+    {
+      "path": "scripts/run_rydberg_warm_start.py",
+      "sha256": "d4941f85964dba463bf5040a7362995dc1886be319fd90c92fdd9a43a6cb0360"
+    },
+    {
+      "path": "scripts/rydberg_control.py",
+      "sha256": "61e6f1af805fe0c20c9c57ae10b13712534780876f2e0aa80f16021d934e7e82"
+    }
+  ]
+}

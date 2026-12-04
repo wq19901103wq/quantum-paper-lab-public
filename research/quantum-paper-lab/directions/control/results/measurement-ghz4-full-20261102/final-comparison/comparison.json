@@ -1,0 +1,82 @@
+{
+  "status": "completed_comparison",
+  "paper_reproduced": false,
+  "created_at": "2026-11-03T09:21:36.147690+00:00",
+  "run": {
+    "path": "research/quantum-paper-lab/directions/control/results/measurement-ghz4-full-20261102/run.json",
+    "sha256": "8cc6f5daa70fc7ab9a667efd73be77060e8813ef617f79d09bf883fa692f8f48"
+  },
+  "evaluation": {
+    "path": "research/quantum-paper-lab/directions/control/results/measurement-ghz4-full-20261102/evaluation.npz",
+    "sha256": "f1bf10c8642dbe26ef6967a8d978be2bc398bf4cb451131af23ed225e19ec42d"
+  },
+  "paper_source": {
+    "path": "research/quantum-paper-lab/directions/control/results/measurement-ghz4-full-20261102/paper-comparison/paper-curve.json",
+    "sha256": "cf446e50cac96af824e471889289cc1fe343bb0e03245b22b22798c3c6474889"
+  },
+  "selection": "final checkpoint; no best-trajectory selection",
+  "completed_updates": 20000,
+  "settings": {
+    "physical": {
+      "task": "ghz4",
+      "interaction": 3.0,
+      "periodic": false,
+      "dt": 0.2,
+      "strength": 0.3,
+      "gamma_time": 1.2,
+      "admixture": 0.1
+    },
+    "ppo": {
+      "envs": 512,
+      "updates": 20000,
+      "epochs": 4,
+      "minibatches": 4,
+      "learning_rate": 5e-05,
+      "discount": 0.995,
+      "gae_lambda": 0.95,
+      "actor_clip": 0.05,
+      "value_clip": 0.5,
+      "value_coefficient": 1.0,
+      "max_grad_norm": 0.3,
+      "action_rule": "mean_clip"
+    },
+    "seed": 42,
+    "eval_episodes": 1000
+  },
+  "independent_new_test_samples": 0,
+  "paper": {
+    "gamma_T": 0.6,
+    "fidelity_mean_text": 0.9979,
+    "energy_mean_figure_approx": -3.9941668082914474
+  },
+  "local": {
+    "final": {
+      "episodes": 1000,
+      "final_energy_mean": -2.9901631932258605,
+      "final_energy_sd": 0.006886407505411194,
+      "final_fidelity_mean": 0.49816017973423005,
+      "final_fidelity_sd": 0.0013404968945954054
+    },
+    "initial_policy": {
+      "episodes": 1000,
+      "final_energy_mean": -0.3008260795585811,
+      "final_energy_sd": 1.2132837498317863,
+      "final_fidelity_mean": 0.0973280652964402,
+      "final_fidelity_sd": 0.135073924475522
+    },
+    "zero_feedback_local": {
+      "episodes": 1000,
+      "final_energy_mean": -3.0,
+      "final_energy_sd": 0.0,
+      "final_fidelity_mean": 0.4999999701976776,
+      "final_fidelity_sd": 0.0
+    }
+  },
+  "same_terminal_time": false,
+  "limitations": [
+    "作者 ensemble=32、动作映射、首步测量、初态混入、GHZ 独立配置与模型选择仍有缺项。",
+    "单训练种子；SD 为轨迹样本标准差，不含训练种子波动。",
+    "论文曲线为矢量图近似读数，最终保真度引用正文；不是作者原始逐点数据。"
+  ],
+  "fidelity_pp_below_paper": 49.973982026577
+}

@@ -1,0 +1,83 @@
+{
+  "scope": "CAPS separated-site projection; synthetic fixture, not paper reproduction",
+  "calibration_frames": 16,
+  "test_frames": 32,
+  "test_sites": 512,
+  "seeds": [
+    110,
+    220
+  ],
+  "psf_shape": [
+    11,
+    11
+  ],
+  "projector_shape": [
+    7,
+    7
+  ],
+  "known_background": 1.5,
+  "calibration_threshold": 39.194660525693,
+  "false_positive": 0,
+  "false_negative": 0,
+  "error_rate": 0.0,
+  "seconds_per_frame": 5.134124876349233e-06,
+  "input_sha256": "92c0844c8bda849a21ad6d9dc5eb3ff05b9f2c946d2e645dbceecccdc0e42b0e",
+  "build": {
+    "commit": "149c7965b3ce81610ecca57af681e80b834c0df6",
+    "submodules": {
+      "extern/eigen": "c29c800126982c561e8d0b9255dc65474cd98de3",
+      "extern/pybind11": "50acb81b0a0f769dedd265727ade44e03778a977"
+    },
+    "command": [
+      "c++",
+      "-O3",
+      "-std=c++17",
+      "-shared",
+      "-fPIC",
+      "-I",
+      "tmp/research-all/image-analysis/neutral_atom_image_analysis_cpp/include",
+      "-I",
+      "tmp/research-all/image-analysis/extern/eigen",
+      "-I",
+      "tmp/research-all/image-analysis/extern/pybind11/include",
+      "-I",
+      "tmp/python/cpython-3.11.15-macos-aarch64-none/include/python3.11",
+      "-arch",
+      "arm64",
+      "-isysroot",
+      "/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk",
+      "-isystem",
+      "/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/include/c++/v1",
+      "-Xpreprocessor",
+      "-fopenmp",
+      "-I",
+      "/opt/homebrew/Cellar/libomp/23.1.1/include",
+      "-undefined",
+      "dynamic_lookup",
+      "-L",
+      "/opt/homebrew/Cellar/libomp/23.1.1/lib",
+      "-Wl,-rpath,/opt/homebrew/Cellar/libomp/23.1.1/lib",
+      "-lomp",
+      "tmp/research-all/image-analysis/neutral_atom_image_analysis_cpp/src/bind.cpp",
+      "tmp/research-all/image-analysis/neutral_atom_image_analysis_cpp/src/imageAnalysisProjection.cpp",
+      "tmp/research-all/image-analysis/neutral_atom_image_analysis_cpp/src/voronoiGenerator.cpp",
+      "-o",
+      "research/quantum-paper-lab/directions/imaging-readout/.build/projection/neutral_atom_image_analysis_cpp.cpython-311-darwin.so"
+    ],
+    "python": "3.11.15 (main, Mar  3 2026, 15:47:15) [Clang 21.1.4 ]",
+    "platform": "macOS-26.4.1-arm64-i386-64bit",
+    "patches": [],
+    "compiler": "Apple clang version 21.0.0 (clang-2100.0.123.102)\nTarget: x86_64-apple-darwin25.4.0\nThread model: posix\nInstalledDir: /Library/Developer/CommandLineTools/usr/bin\n",
+    "extension_sha256": "6576814e650e2164adb294b6543c6839ab1682a74611a36535846c003ed480c4"
+  },
+  "checks": [
+    "isolated site ordering",
+    "zero-background residual",
+    "finite scores"
+  ],
+  "limitations": [
+    "known PSF and geometry; automatic calibration not run",
+    "low-spacing Wei projectors not evaluated",
+    "not the paper EMCCD simulator"
+  ]
+}

@@ -1,0 +1,233 @@
+# 成像、光镊生成与读出：逐篇实现状态
+
+22 项运行记录；完整复现 0 篇。共享基线运行不代表论文方法已实现。
+
+由总仓库 scripts/render_catalog.py 生成；修改 catalog/papers.json 后重新生成。
+清单 SHA256：`0c04ab41242a3a665f7cf82e8368cfd2652442ace7d52a0830a988a951c016ca`
+
+## Creation of a tweezer array for cold atoms utilizing a generative neural network
+
+[论文](https://arxiv.org/abs/2401.06014) · `arxiv:2401.06014`
+
+平台：中性原子锶阵列；全息光镊。材料：正文摘录。收录：参考库。角色：method。
+
+当前状态：**配套基线已运行**。已复用 slmsuite 跑通 GS/WGS 传统对照。
+
+运行记录：
+
+- [slmsuite GS / WGS](results/hologram-20261027/metrics.json)：3 种算法 × 2 种目标阵列，共 6 组相位优化。 限制：128×128 数值演示；未实现 U-Net、相机闭环或 SLM 实验。
+
+可复用源码：
+
+- [slmsuite](https://github.com/holodyne/slmsuite)（可借用工具；许可：MIT）：可学习从目标光斑阵列计算 SLM 全息图，以及相机标定和波前校正，衔接论文的光镊成形环节；不包含该生成神经网络或锶原子实验配置。
+
+可实现部分：复用 slmsuite 全息图生成和标定流程，作为论文生成模型的对照。
+
+缺少的条件：未取得 2000 组 CCD/GS 相位训练对、校准数据、完整残差连接及空间尺寸；已知 Fig.2 通道为 64/128/256/512，SLM/相机型号和部分光学参数已公布。slmsuite 不含作者网络。
+
+比较方式与限制：原文报告吸收成像 SNR 约 14 dB、网络计算 0.16 s 对 GS 约 6 s；光学均匀性是补充量，不能替代 SNR。详见 UNET_TWEEZERS_COMPARISON.md。
+
+来源与版本：
+
+- [arXiv:2401.06014 归档 HTML；缓存未保留具体版本号，以下数字按此次正文记录](https://arxiv.org/html/2401.06014)：Introduction；General idea；Hologram dataset of the atomic array
+- [arXiv:2401.06014 归档 HTML；缓存未保留具体版本号，以下数字按此次正文记录](https://arxiv.org/html/2401.06014)：Generative neural network based on the U-net model
+- [arXiv:2401.06014 归档 HTML；缓存未保留具体版本号，以下数字按此次正文记录](https://arxiv.org/html/2401.06014)：Generative neural network based on the U-net model；Loading strontium atoms into the tweezer array
+- [arXiv:2401.06014 归档 HTML；缓存未保留具体版本号，以下数字按此次正文记录](https://arxiv.org/html/2401.06014)：Experimental analysis
+- [arXiv:2401.06014 归档 HTML；缓存未保留具体版本号，以下数字按此次正文记录](https://arxiv.org/html/2401.06014)：Generative neural network based on the U-net model；Experimental analysis；Data Availability
+- [归档摘要；未必与正文摘录版本一致](https://arxiv.org/abs/2401.06014)：Abstract（归档文本）
+
+## Neural-Network-Assisted Bayesian Qubit Readout at the Single-Photon Level for Scalable Atomic Quantum Processors
+
+[论文](https://journals.aps.org/prl/abstract/10.1103/y222-kfxl) · `https://journals.aps.org/prl/abstract/10.1103/y222-kfxl`
+
+平台：原子量子比特荧光读出。材料：全文。收录：参考库。角色：method。
+
+当前状态：**尚缺实现条件**。已读全文：学习置换不变的贝叶斯EM E步，估计原子占据比例；补充材料尚未取得。
+
+运行记录：
+
+- 本条目尚无可报告的算法运行。
+
+可复用源码：
+
+- 现有材料中尚未确认对应源码；下列工具建议仍需选定版本和验证，不表示作者提供了实现。
+
+可实现部分：先核对公开全文、数据与作者实现，再决定是否接入单光子贝叶斯读出。
+
+缺少的条件：缺原校准/测试光子图像、态分辨似然、网络结构与训练预算、占据网格及EM细节；不能以通用单shot二分类替代。
+
+比较方式与限制：读出保真度随时间/光子数变化；不按摘要自行补训练过程。
+
+来源与版本：
+
+- [归档摘要；未必与正文摘录版本一致](https://journals.aps.org/prl/abstract/10.1103/y222-kfxl)：Abstract（归档文本）
+
+## Deep learning for optical tweezers
+
+[论文](https://onlinelibrary.wiley.com/doi/10.1515/nanoph-2024-0013) · `https://onlinelibrary.wiley.com/doi/10.1515/nanoph-2024-0013`
+
+平台：光镊综述；包含非原子对象。材料：正文摘录。收录：参考库。角色：review。
+
+当前状态：**背景与综述**。保留为综述与方法索引。
+
+运行记录：
+
+- 背景条目，不作为单一算法复现任务。
+
+可复用源码：
+
+- [slmsuite](https://github.com/holodyne/slmsuite)（可借用工具；许可：MIT）：可动手学习综述涉及的全息光镊设计与标定环节；它不是综述中各项深度学习方法的统一实现，也不覆盖所有微粒跟踪和生物实验任务。
+
+可实现部分：以 slmsuite 复用全息光镊、相机标定和波前校正；按综述追溯具体原论文。
+
+缺少的条件：综述没有单一可复现算法；细胞/微粒任务不能直接归入中性原子量子计算。
+
+比较方式与限制：每个被选原论文另设任务和指标；不设整篇综述复现率。
+
+来源与版本：
+
+- [arXiv:2401.02321v1，2024-01-04；API 明确关联 DOI 10.1515/nanoph-2024-0013，未核对出版版差异](https://arxiv.org/html/2401.02321v1)：综述 定位与跟踪
+- [arXiv:2401.02321v1，2024-01-04；API 明确关联 DOI 10.1515/nanoph-2024-0013，未核对出版版差异](https://arxiv.org/html/2401.02321v1)：综述 标定与光力
+- [arXiv:2401.02321v1，2024-01-04；API 明确关联 DOI 10.1515/nanoph-2024-0013，未核对出版版差异](https://arxiv.org/html/2401.02321v1)：综述 控制与设计
+- [arXiv:2401.02321v1，2024-01-04；API 明确关联 DOI 10.1515/nanoph-2024-0013，未核对出版版差异](https://arxiv.org/html/2401.02321v1)：综述 问题与数据
+- [arXiv:2401.02321v1，2024-01-04；API 明确关联 DOI 10.1515/nanoph-2024-0013，未核对出版版差异](https://arxiv.org/html/2401.02321v1)：综述 架构与验收
+
+## Comparison of Atom Detection Algorithms for Neutral Atom Quantum Computing
+
+[论文](https://arxiv.org/abs/2409.16856) · `arxiv:2409.16856`
+
+平台：中性原子占据检测；模拟图像。材料：正文摘录。收录：参考库。角色：benchmark。
+
+当前状态：**作者工程部分已运行**。作者光学/qCMOS模拟器、Wei NPR及本地全局GN完成12档曝光、1200测试帧比较；另用同一批帧补跑Wei相位估计分支，50ms起与已知相位一致，低曝光时少数帧偏半格。Fisher矩阵另行重建。曝光增加时误差下降，但完整算法排序尚未重现。
+
+运行记录：
+
+- [五种传统图像检测方法](results/detection-20261027/metrics.json)：16 张校准图、32 张测试图；阈值仅在校准集选择。 限制：固定 PSF 非负线性拟合不是论文迭代 Gauss–Newton；输入不是论文 EMCCD 模拟器。
+- [CAPS 投影与 C++ 重建](results/projection-20261027/metrics.json)：与传统检测同一测试输入：512 位点、0 次误检/漏检。 限制：小型合成数据、已知 PSF/位置；未做自动标定、低间距算法或论文级精度比较。
+- [原子检测算法对比（本地模拟）](results/local-atom-detection/metrics.json)：历史高斯模拟已运行：80ms总错误率GN/Wiener/RL/ROI为0.66%/0.86%/1.11%/1.56%；这是简化模型结果，不构成论文Fig.11复现。 限制：17px PSF与20px间距不重叠；本地相机常数、8校准/12测试图；缺SR和类别分母，旧CR参照公式未对齐原文；计时为均值。
+- [作者成像模型全尺寸短跑](results/author-detection-grid40-smoke-20261102/metrics.json)：1024²像素、40²位点，5/20/80ms，每点2校准加3测试；包含条件FP/FN、振幅与成本。 限制：小样本；公开配置未确认与论文相同，GN本地重建，SR使用已知相位。
+- [作者PSF与图像生成响应比较](results/author-psf-diagnostic-20261102/metrics.json)：无噪声比较41/81窗口、完整光学响应与GN振幅偏差。 限制：诊断本地运行条件，不构成论文算法排名或作者代码错误判定。
+- [成像模拟器遍历优化比较](results/author-simulator-equivalence-20261102/bounded.json)：两种图像尺寸同种子图像及占据标签逐位一致；保留原始与优化耗时。 限制：仅本次两个配置；浮点下溢范围外省略循环，不更换物理模型。
+- [原子检测完整Fisher矩阵重建](results/author-fisher-refined-20261102/metrics.json)：240剂量、NN/SN/AN与中心空/占据；公开光学配置下重建25参数Fisher矩阵。 限制：公开配置未确认原论文一致；高斯分类近似不等于普遍错误率下界。
+- [作者成像模型完整曝光比较](results/author-detection-full-20261102/metrics.json)：12档曝光、240校准帧和1200测试帧，完成八方法条件FP/FN、振幅、方差与耗时比较。 限制：公开配置未确认为原文配置；GN本地重建，NPR使用已知相位；论文完整算法排序尚未重现。
+- [作者帧上的 Wei 相位估计对照](results/author-phase-detection-full-20261102/metrics.json)：12档曝光、同一批帧，比较图像定相SR与已知相位NPR；50ms起两者一致，低曝光少数帧偏半格。 限制：参考点、搜索范围与阈值为本地设置；公开相机配置未确认；CPU耗时不能与原文SR时间直接比较。
+
+可复用源码：
+
+- [CAPS Neutral Atom Image Analysis](https://github.com/caps-tum/neutral-atom-image-analysis)（可借用工具；许可：LGPL-3.0（根 LICENSE））：后续C++投影/重建模块已运行；与本文原Wei库结果分别记录。
+- [scikit-image](https://github.com/scikit-image/scikit-image)（可借用工具；许可：BSD-3-Clause）：复用现成反卷积函数并统一校准和评估。
+- [SciPy](https://github.com/scipy/scipy)（可借用工具；许可：BSD-3-Clause）：复用稀疏矩阵与CG实现本地全局PSF拟合；不是作者完整GN程序。
+- [Neutral atom imaging simulation](https://github.com/caps-tum/neutral-atom-imaging-simulation)（作者源码；许可：根目录LGPL-2.1；pip元数据MIT，存在不一致）：复用范围与版本见ATOM_DETECTION_COMPARISON.md。
+- [Imaging sorting integration](https://github.com/jonaswinklmann/imaging-sorting-integration)（可借用工具；许可：尚未确认）：复用范围与版本见ATOM_DETECTION_COMPARISON.md。
+- [Wei State Reconstruction](https://github.com/david-wei/state_reconstruction)（可借用工具；许可：根目录LGPL-3.0；setup GPLv3，存在不一致）：复用范围与版本见ATOM_DETECTION_COMPARISON.md。
+- [libics](https://github.com/david-wei/libics)（可借用工具；许可：根目录LGPL-3.0；setup GPLv3，存在不一致）：复用范围与版本见ATOM_DETECTION_COMPARISON.md。
+
+可实现部分：复用CAPS模拟器、公开integration配置与Wei State Reconstruction NPR；GN仍为本地全局加权拟合。历史阈值与统计工具继续复用。
+
+缺少的条件：公开相机配置未确认与论文一致；原完整GN参数与原图完整定量对照尚缺；SR相位估计已补跑作者库分支，参考点、搜索范围与阈值仍为本地设置；Fisher矩阵已按公开配置重建但未逐点重现原曲线。
+
+比较方式与限制：旧总错误率不是条件FP/FN，旧计时为均值而非中位数，未保存Wilson区间；旧CR参照公式与原文不一致。新入口保留类别分母及逐帧中间量。见ATOM_DETECTION_COMPARISON.md。
+
+来源与版本：
+
+- [arXiv:2409.16856v1；本次静态归档正文](https://arxiv.org/html/2409.16856v1)：归档段 1、归档段 2、归档段 3、归档段 4、归档段 9、归档段 10、归档段 12、归档段 30、归档段 31、归档段 32、归档段 33、归档段 36、归档段 59
+- [arXiv:2409.16856v1；本次静态归档正文](https://arxiv.org/html/2409.16856v1)：归档段 62、归档段 65、归档段 67、归档段 68、归档段 69、归档段 72、归档段 73、归档段 74、归档段 75、归档段 77、归档段 78、归档段 79、归档段 81、归档段 82、归档段 83、归档段 84、归档段 85
+- [arXiv:2409.16856v1；本次静态归档正文](https://arxiv.org/html/2409.16856v1)：归档段 87、归档段 89、归档段 96、归档段 97、归档段 103、归档段 109、归档段 110
+- [归档摘要；未必与正文摘录版本一致](https://arxiv.org/abs/2409.16856)：Abstract（归档文本）
+
+## Efficient Image Reconstruction Architecture for Neutral Atom Quantum Computing
+
+[论文](https://arxiv.org/abs/2603.03149) · `arxiv:2603.03149`
+
+平台：中性原子图像重建硬件。材料：正文摘录。收录：参考库。角色：method。
+
+当前状态：**作者工程部分已运行**。相关作者 HLS 功能仿真已完成：8 归档目录含 7 组独立输入，5372 个独立位点，与原 CPU-opt 相对 L2 为 4.98e-8–2.87e-6；未复现原文时序与资源。
+
+运行记录：
+
+- [CAPS 投影与 C++ 重建](results/projection-20261027/metrics.json)：与传统检测同一测试输入：512 位点、0 次误检/漏检。 限制：小型合成数据、已知 PSF/位置；未做自动标定、低间距算法或论文级精度比较。
+- [相关作者 HLS 图像重建功能仿真](results/hls-projection-author-20261102/metrics.json)：7 组独立归档输入、5372 位点与原 CPU-opt 一致到约百万分之几；归档投影和舍入另作诊断。 限制：源码指向后续 DAC 版本；没有占据真值，未复现 FPGA 时序/资源。40x40 两目录重复；本地误差容限不是论文标准。
+
+可复用源码：
+
+- [CAPS Neutral Atom Image Analysis](https://github.com/caps-tum/neutral-atom-image-analysis)（可借用工具；许可：LGPL-3.0（根 LICENSE））：已运行独立软件投影/重建配套模块，未验证本文完整流程或 FPGA 实现。
+- [AtomFlow](https://github.com/caps-tum/ATOMFLOW/tree/main/Image_analysis)（可借用工具；许可：整仓许可未注明）：复用同团队后续 DAC 论文 HLS 图像重建源码；尚未确认与本篇 DATE 版本完全对应。
+
+可实现部分：已调用同组后续 DAC 论文的原 HLS reconstruct 与原 CPU-opt，复用全部归档输入；Image_analysis 子目录许可明确。
+
+缺少的条件：现有源码 README 指向 arXiv:2604.00816，尚未确认与 DATE 2603.03149 的版本对应；缺原图完整输入、占据阈值和周期时序仿真。当前源码是 float32 而非定点；不要求板卡实测。
+
+比较方式与限制：帧大小、阵列大小、图像处理时间、资源；不把 115 微秒等同完整组装时间。
+
+来源与版本：
+
+- [arXiv:2603.03149v1；本次静态归档正文](https://arxiv.org/html/2603.03149v1)：归档段 6、归档段 9、归档段 10、归档段 11、归档段 12
+- [arXiv:2603.03149v1；本次静态归档正文](https://arxiv.org/html/2603.03149v1)：归档段 14、归档段 18、归档段 20、归档段 22、归档段 23
+- [arXiv:2603.03149v1；本次静态归档正文](https://arxiv.org/html/2603.03149v1)：归档段 25、归档段 27
+- [归档摘要；未必与正文摘录版本一致](https://arxiv.org/abs/2603.03149)：Abstract（归档文本）
+
+## Quantum parameter estimation with uncertainty quantification from continuous measurement data using neural network ensembles
+
+[论文](https://doi.org/10.1088/1361-6455/aeb055) · `doi:10.1088/1361-6455/aeb055`
+
+平台：两能级系统连续测量；数值轨迹。材料：正文摘录。收录：候选，未升级。角色：method。
+
+当前状态：**作者工程部分已运行**。作者权重在原40万测试上的无噪声、标签噪声、时间抖动、对抗训练结果已计算；前三项吻合原日志。Bayes、有偏下界、后验示例及五档不确定性/PIT分析已补齐。 INT8精度/存储及光机械20000条ABC已完成；作者量化统计漏计打包权重，ABC原误差定义接近MAE。
+
+运行记录：
+
+- [连续测量集成网络作者验证集推理](results/ensemble-author-validation-20261102/metrics.json)：作者 8000 条验证轨迹与原权重；验证集参与作者模型选择，独立测试另行运行。 限制：不能代替独立测试或全部论文任务；单网络与集成的参数误差、区间与选择条件见报告。
+- [连续测量集成估计原独立测试](results/ensemble-author-test-20261102/metrics.json)：作者40万测试轨迹、single/ensemble权重与Bayes基线。 限制：原权重推理；统计下界另有运行，未重训或完成其他噪声任务。
+- [连续测量估计的有偏统计下界](results/ensemble-author-crb-20261102/metrics.json)：复用作者40万测试轨迹及旧Notebook的Fisher和偏差梯度过程。 限制：标准差下界与RMSE下界分列；零失谐不可辨识，未重训。
+- [标签噪声训练权重原测试](results/ensemble-label-noise-20261102/metrics.json)：作者标签噪声权重在40万干净测试轨迹上的误差，与作者日志及干净Bayes比较。 限制：冻结权重；未重训，Bayes未使用噪声标签；其余任务另列。
+- [双参数Bayes原缓存与RMSE口径](results/ensemble-bayes-2d-cache-20261102/metrics.json)：重算作者1600万条双参数Bayes预测，原向量误差与每分量误差并列。 限制：未重跑UltraNest；公开代码网络/Bayes分母不同，缺少匹配网络权重，不能判断方法排名。
+- [时间抖动训练权重原测试](results/ensemble-feature-noise-20261102/metrics.json)：原40万含噪轨迹、作者含噪训练权重；网络误差与日志吻合。 限制：冻结权重；Bayes沿用无噪声似然，100/500积分分别保留，未重训。
+- [集成与Bayes后验分布对照](results/ensemble-posterior-20261102/metrics.json)：原示例后验重叠系数及每失谐前100条的完整曲线。 限制：前100条对应Notebook；论文随机选择未给种子，整条曲线无作者数值缓存，未重训。
+- [对抗训练集成原含噪测试](results/ensemble-adversarial-20261102/metrics.json)：原40万条含噪轨迹上比较干净训练single、FGSM集成及同输入Bayes。 限制：作者权重推理，未重训；缺原Fig.6数值，Bayes使用无噪声似然。
+- [集成不确定性分解与PIT校准](results/ensemble-uncertainty-20261102/metrics.json)：五档抖动各40万轨迹，分开预测方差与估计误差，并重算干净PIT分布。 限制：作者交互随机状态未知，无原分布外/校准数组；PIT不是中心区间覆盖率，未重训。
+- [集成网络INT8精度与存储对照](results/ensemble-quantization-20261102/metrics.json)：作者40万条测试上运行动态INT8，分开张量载荷、序列化体积与推理时间。 限制：作者统计遗漏打包权重；本机qnnpack更慢，不能外推论文机器性能；未重训。
+- [光机械原轨迹ABC估计](results/ensemble-optomech-abc-20261102/metrics.json)：作者算法在原20000条测试上运行；MAE与RMSE分别统计，保留原直方图边界行为。 限制：本地显式随机种子；光机械CNN权重缺失、训练标签符号不一致，不能完成方法排名。
+
+可复用源码：
+
+- [ensemble-param-est](https://github.com/amanuelanteneh/ensemble-param-est)（作者源码；许可：代码未声明；Zenodo 数据 CC-BY-4.0）：复用作者前向网络与似然，采用 Zenodo 作者权重及测试数据。
+
+可实现部分：作者 HistDense 单网络、10 模型集成及等待时间似然；Zenodo 权重和独立轨迹。
+
+缺少的条件：未重训；漂移、双参数网络及光机械CNN尚缺。部分曲线缺原图数值与随机执行顺序；双参数网络/Bayes RMSE分母不同。光机械Notebook训练/测试标签符号不一致，CNN权重未取得；完整训练CPU测速约需一周以上。INT8后端与论文机器不同。
+
+比较方式与限制：参数误差与不确定性校准、分布外表现分别报告；没有真实校准部署。
+
+来源与版本：
+
+- [arXiv:2509.10756v1](https://arxiv.org/html/2509.10756v1)：物理问题与数据
+- [arXiv:2509.10756v1](https://arxiv.org/html/2509.10756v1)：网络与训练
+- [arXiv:2509.10756v1](https://arxiv.org/html/2509.10756v1)：精度与噪声
+- [arXiv:2509.10756v1](https://arxiv.org/html/2509.10756v1)：漂移与速度
+- [归档摘要；未必与正文摘录版本一致](https://doi.org/10.1088/1361-6455/aeb055)：Abstract（归档文本）
+
+## Qubit Readout Discrimination through Fuzzy Clustering
+
+[论文](https://doi.org/10.1145/3847660) · `doi:10.1145/3847660`
+
+平台：IBM 超导量子比特读出；四台设备。材料：仅摘要。收录：候选，未升级。角色：method。
+
+当前状态：**尚缺实现条件**。仅摘要，缺原始读出数据与聚类配置；候选状态未变。
+
+运行记录：
+
+- 本条目尚无可报告的算法运行。
+
+可复用源码：
+
+- 现有材料中尚未确认对应源码；下列工具建议仍需选定版本和验证，不表示作者提供了实现。
+
+可实现部分：先取得正文和数据；若确认可用，复用现成 fuzzy c-means 实现。
+
+缺少的条件：只有摘要与题录；特征、标签划分、模糊聚类配置和原始读出数据待补。
+
+比较方式与限制：FCM 加置信度过滤包含后选择；assignment fidelity、接受比例和 GHZ/W 态保真度需分别报告，不能把后选择提升当成无条件准确率。详见 FUZZY_READOUT_COMPARISON.md。
+
+来源与版本：
+
+- [归档摘要；未必与正文摘录版本一致](https://doi.org/10.1145/3847660)：Abstract（归档文本）

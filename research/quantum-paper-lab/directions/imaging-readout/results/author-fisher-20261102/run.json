@@ -1,0 +1,50 @@
+{
+  "status": "failed",
+  "command": [
+    "research/quantum-paper-lab/directions/control/.venv/bin/python",
+    "research/quantum-paper-lab/directions/imaging-readout/scripts/atom_fisher.py",
+    "--psf",
+    "research/quantum-paper-lab/directions/imaging-readout/results/author-psf-diagnostic-20261102/arrays.npz",
+    "--output",
+    "research/quantum-paper-lab/directions/imaging-readout/results/author-fisher-20261102"
+  ],
+  "paper_reproduced": false,
+  "scope": "Reconstruct Eqs. 1\u20139 and Fig. 3 NN/SN/AN geometry with public camera/PSF configuration; not confirmed original numerical data",
+  "paper": "https://arxiv.org/html/2409.16856v1",
+  "config": {
+    "gain_e_per_adu": 0.11,
+    "readout_sigma_adu": 4.0,
+    "known_background_rate_e_per_pixel_second": 0.216,
+    "image_size": 101,
+    "psf_size": 81,
+    "positions": [
+      10,
+      30,
+      50,
+      70,
+      90
+    ],
+    "nuisance_amplitudes": 24,
+    "dose_max_e_per_occupied_site": 240,
+    "dq_adu": 0.1,
+    "epsilon": 1e-08,
+    "table_points": 768
+  },
+  "psf_file": "research/quantum-paper-lab/directions/imaging-readout/results/author-psf-diagnostic-20261102/arrays.npz",
+  "psf_sha256": "56488f3f8d36eb2128aadb4a8fd14433974d2cd56a93604023091e1b9e50d0d1",
+  "limitations": [
+    "Public camera configuration unconfirmed as original paper configuration",
+    "Known deterministic dark background differs from resampled pixel Gamma dark-current in image simulator",
+    "Gaussian class approximation is not an unconditional bound on detection errors",
+    "25 amplitudes unknown; background, gain, offset and read noise treated as known"
+  ],
+  "exit_code": 1,
+  "failure": "Quadrature/table too coarse at low photon counts",
+  "numerical_checks": {
+    "interpolation_max_relative_difference": 0.0003446128766397827,
+    "finer_quadrature_max_relative_difference": 0.004278136228120788,
+    "truncated_mass_min": 0.9999999886798893,
+    "truncated_mass_max": 0.9999999986606135
+  },
+  "followup": "Tighten tail truncation to 1e-12; refined run in separate directory; no change to 1e-4 acceptance tolerance"
+}

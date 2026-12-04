@@ -1,0 +1,35 @@
+{
+  "records": [
+    {
+      "method": "single",
+      "samples": 8000,
+      "rmse": 0.23255648784188918,
+      "bias": 0.021160841709385793,
+      "inference_seconds": 1.1964490840036888,
+      "parameters": 33712,
+      "checkpoint_sha256": "c31e8ae74e82506e4a1703aa0047ab16f1e92d4d3e5f2dab98b34ab00daf5864"
+    },
+    {
+      "method": "ensemble",
+      "samples": 8000,
+      "rmse": 0.2343297902475824,
+      "bias": -0.03534073080270441,
+      "inference_seconds": 5.4794977080018725,
+      "parameters": 337430,
+      "checkpoint_sha256": "7ae1c7e35cbc0d5605ae9d388f9fe9946b7167cec6659527ec27e3e42b4d8a14",
+      "components": 10,
+      "gaussian_nll": -0.08954950820116407,
+      "coverage_1sigma": 0.743,
+      "coverage_95": 0.967875
+    }
+  ],
+  "paired_rmse_difference_bootstrap95": [
+    -0.0008052061225321039,
+    0.004312184200412103
+  ],
+  "bootstrap_seed": 20261102,
+  "bootstrap_samples": 2000,
+  "primary_metric": "RMSE of detuning in units of gamma; global validation distribution",
+  "paper_test_comparison": false,
+  "interval_scope": "validation sampling only; does not include training or model-selection variation"
+}

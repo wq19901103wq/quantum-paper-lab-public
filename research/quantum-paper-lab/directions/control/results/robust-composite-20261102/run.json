@@ -1,0 +1,50 @@
+{
+  "status": "passed",
+  "paper_reproduced": false,
+  "config": {
+    "reference": "research/quantum-paper-lab/directions/control/results/robust-qubit-20261102",
+    "lengths": [
+      3,
+      4,
+      5
+    ],
+    "seeds": [
+      17,
+      29,
+      43
+    ],
+    "generations": 1000,
+    "population_factor": 15,
+    "train_points": 65,
+    "max_amplitude": 3.0
+  },
+  "command": [
+    "research/quantum-paper-lab/directions/control/.venv/bin/python",
+    "directions/control/scripts/robust_composite.py",
+    "--output",
+    "directions/control/results/robust-composite-20261102",
+    "--reference",
+    "directions/control/results/robust-qubit-20261102"
+  ],
+  "source_sha256": "b901a2fbc704aeb930a7e4e926bf0b270976668481f3c2fd6d8235846f03af4b",
+  "reference_sha256": "e8b6f76ce97099fc9430a77ca7369ac01e8b51aa39b54f19bb1d9d0fbfdf3eb7",
+  "paper": "doi:10.1103/4zzl-qbsf Appendix E3",
+  "scope": "local bounded two-level composite comparison, not original Fig.16 settings",
+  "local_choices": [
+    "equal durations summing to 60 ns; no inter-pulse gaps",
+    "amplitudes in [0,3] Omega_2pi units; phases in [-pi,pi]",
+    "fixed uniform quadrature on [-0.8,1.1], not stochastic NN batches",
+    "SciPy differential_evolution best1bin, deferred vectorized updates, Latin hypercube initialization",
+    "DE mutation (0.5,1), recombination 0.7, tol 1e-9, atol 1e-12",
+    "L-BFGS-B maxiter 2000, ftol 1e-14, gtol 1e-10, complex-step gradient",
+    "all seeds retained; per-length selection uses training loss only"
+  ],
+  "versions": {
+    "numpy": "1.26.4",
+    "scipy": "1.12.0",
+    "python": "3.11.15"
+  },
+  "search_seconds": 361.0752860829816,
+  "current_invocation_seconds": 361.2717352079926,
+  "peak_rss_bytes": 64405504
+}

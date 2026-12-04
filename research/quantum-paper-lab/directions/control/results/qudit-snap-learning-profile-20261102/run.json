@@ -1,0 +1,74 @@
+{
+  "status": "passed",
+  "paper_reproduced": false,
+  "command": [
+    "research/quantum-paper-lab/directions/compilation/.venv/bin/python",
+    "research/quantum-paper-lab/directions/control/scripts/qudit_snap_learning.py",
+    "--output",
+    "research/quantum-paper-lab/directions/control/results/qudit-snap-learning-profile-20261102",
+    "--samples",
+    "24",
+    "--segments",
+    "512",
+    "--models",
+    "mlp",
+    "--epochs",
+    "50",
+    "--rounds",
+    "1",
+    "--batches-per-round",
+    "1",
+    "--pool-size",
+    "24"
+  ],
+  "scope": "Reconstructed SNAP neural learning and physical fine-tuning; reduced data, local architectures.",
+  "settings": {
+    "samples": 24,
+    "segments": 512,
+    "iterations": 1500,
+    "seed": 20261102,
+    "models": [
+      "mlp"
+    ],
+    "widths": [
+      16,
+      16
+    ],
+    "experts": 5,
+    "epochs": 50,
+    "batch_size": 32,
+    "rounds": 1,
+    "batches_per_round": 1,
+    "pool_size": 24
+  },
+  "physical_config": {
+    "duration_us": 0.29,
+    "chi_mhz": 5.0,
+    "xi_mhz": 200.0,
+    "frequency_factor": 6.283185307179586,
+    "target_photon": 1,
+    "segments": 512,
+    "fidelity": "squared_trace"
+  },
+  "sources": [
+    "https://arxiv.org/abs/2506.03323v1"
+  ],
+  "versions": {
+    "python": "3.11.15",
+    "jax": "0.4.28",
+    "flax": "0.8.4",
+    "optax": "0.2.2"
+  },
+  "script_sha256": "d4bb59ae516b79bbe8d6fdb8533196c2e6037a046b59f8b371cb214da2ebbc58",
+  "local_choices": [
+    "Uniform midpoint angle grid; deterministic random 80/10/10 split.",
+    "Truncated 1.8 degree angular smoothing, after filtering and before splitting.",
+    "ReLU MLP widths and selector widths; not named MLP514 or MLP4308.",
+    "Angle / pi input, train-only coefficient centering and one global RMS scale.",
+    "Fresh fixed angle pool, linear error-proportional to uniform sampling over rounds.",
+    "JAX/Flax/Optax rather than TensorFlow; physical units/knots/guess as qudit_snap.py.",
+    "No 100-architecture search, knowledge distillation or quantization in this run."
+  ],
+  "seconds": 723.3731488749909,
+  "peak_rss_bytes": 288555008
+}

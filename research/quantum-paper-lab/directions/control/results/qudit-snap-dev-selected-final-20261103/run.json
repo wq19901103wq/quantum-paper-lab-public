@@ -1,0 +1,43 @@
+{
+  "status": "passed",
+  "paper_reproduced": false,
+  "command": [
+    "scripts/qudit_snap_search_finetune.py",
+    "--data",
+    "results/qudit-snap-learning-10000-20261102",
+    "--search",
+    "results/qudit-snap-search-20261102",
+    "--output",
+    "results/qudit-snap-dev-selected-final-20261103",
+    "--count",
+    "3",
+    "--final-count",
+    "1000",
+    "--final-seed",
+    "20261103"
+  ],
+  "physical_config": {
+    "duration_us": 0.29,
+    "chi_mhz": 5.0,
+    "xi_mhz": 200.0,
+    "frequency_factor": 6.283185307179586,
+    "target_photon": 1,
+    "segments": 512,
+    "fidelity": "squared_trace",
+    "exponential": "spectral"
+  },
+  "dataset_sha256": "2e5b66d0c2f883890b9617a906b3cab6f5e5d9507b89f076c225d9092febbadb",
+  "selection": "lowest development MSE; fixed final fine-tuning round",
+  "selected_indices": [
+    1,
+    11,
+    5
+  ],
+  "historical_test_count": 1000,
+  "final_count": 1000,
+  "final_seed": 20261103,
+  "final_distribution": "uniform(-pi, pi)",
+  "final_angles_sha256": "4b7a4f4859d0e843bb6e7dab670bcd2e506e19917b0c42472cf2d41286033b5a",
+  "exit_code": 0,
+  "scope": "Development-selected reduced SNAP search with fresh final angles"
+}

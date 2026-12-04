@@ -1,0 +1,68 @@
+{
+  "experiment": {
+    "id": "imaging-projection",
+    "direction": "imaging-readout",
+    "script": "scripts/run_projection.py",
+    "scope": "CAPS 现成投影构建与 C++ 图像重建，同一独立测试集",
+    "upstream": {
+      "url": "https://github.com/caps-tum/neutral-atom-image-analysis.git",
+      "commit": "149c7965b3ce81610ecca57af681e80b834c0df6",
+      "license": "LGPL-3.0 (LICENSE); setup.py incorrectly says MIT"
+    }
+  },
+  "status": "passed",
+  "exit_code": 0,
+  "failure_reason": null,
+  "elapsed_seconds": 40.09004033298697,
+  "command": [
+    "research/quantum-paper-lab/directions/imaging-readout/.venv/bin/python",
+    "research/quantum-paper-lab/directions/imaging-readout/scripts/run_projection.py",
+    "--upstream",
+    "tmp/research-all/image-analysis",
+    "--output",
+    "research/quantum-paper-lab/directions/imaging-readout/results/projection-20261027/metrics.json"
+  ],
+  "timestamp_utc": "2026-10-27T10:09:10.104287+00:00",
+  "environment": {
+    "python": "3.11.15",
+    "machine": "arm64",
+    "packages": {
+      "kiwisolver": "1.5.1",
+      "packaging": "26.3",
+      "slmsuite": "0.4.1",
+      "Pygments": "2.21.0",
+      "pytz": "2026.5",
+      "networkx": "3.6.1",
+      "contourpy": "1.3.3",
+      "pytest": "8.4.1",
+      "iniconfig": "2.3.1",
+      "numpy": "1.26.4",
+      "tifffile": "2026.3.3",
+      "tzdata": "2026.5",
+      "pillow": "13.0.0",
+      "pluggy": "1.7.0",
+      "lazy-loader": "0.6",
+      "tqdm": "4.70.1",
+      "matplotlib": "3.11.2",
+      "ImageIO": "2.38.1",
+      "cycler": "0.12.1",
+      "opencv-python": "4.11.0.86",
+      "scikit-image": "0.23.2",
+      "pandas": "2.1.0",
+      "scipy": "1.12.0",
+      "fonttools": "4.67.0",
+      "python-dateutil": "3.0.0",
+      "pyparsing": "3.3.3",
+      "six": "1.17.0",
+      "h5py": "3.16.0"
+    }
+  },
+  "paper_reproduced": false,
+  "script_sha256": "4d30ef1d7d1eed496dca6f85dc72f26790765f8dd1cc7d35d93f98e9d163219a",
+  "adapter_sha256": {
+    "scripts/build_projection.py": "4a43a3a90615c0100b3384eb6b6f285eef1e4a71f40c590ce7725fdfb836a5e9",
+    "scripts/run_detection.py": "7aadfc1043738aad1217312c976ef2c58a789e80dace4d701394b4db75913e53",
+    "scripts/run_hologram.py": "b406c8b30d1e57802ec985819fe7d6503b817059ab2ebfc71feaa1e56e49b249",
+    "scripts/run_projection.py": "4d30ef1d7d1eed496dca6f85dc72f26790765f8dd1cc7d35d93f98e9d163219a"
+  }
+}

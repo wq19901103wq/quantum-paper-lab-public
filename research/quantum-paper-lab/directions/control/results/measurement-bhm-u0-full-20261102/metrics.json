@@ -1,0 +1,38 @@
+{
+  "paper_reproduced": false,
+  "completed_updates": 20000,
+  "budget_updates": 20000,
+  "episodes": 10240000,
+  "ground_energy": -6.4721360206604,
+  "elapsed_seconds": 61090.17034766596,
+  "peak_rss_bytes": 455524352,
+  "comparisons": {
+    "final": {
+      "episodes": 1000,
+      "final_energy_mean": -6.238104343414307,
+      "final_energy_sd": 0.6211739778518677,
+      "final_fidelity_mean": 0.9049339890480042,
+      "final_fidelity_sd": 0.17800189554691315
+    },
+    "initial_policy": {
+      "episodes": 1000,
+      "final_energy_mean": 0.006168663036078215,
+      "final_energy_sd": 1.3176954984664917,
+      "final_fidelity_mean": 0.03210512548685074,
+      "final_fidelity_sd": 0.047444287687540054
+    },
+    "zero_feedback_local": {
+      "episodes": 1000,
+      "final_energy_mean": -1.5038125638966449e-05,
+      "final_energy_sd": 2.5462200028414372e-06,
+      "final_fidelity_mean": 0.05809465050697327,
+      "final_fidelity_sd": 0.010547826997935772
+    }
+  },
+  "limitations": [
+    "single policy, ensemble size32 meaning unresolved",
+    "initial measurement weights and GHZ dt unspecified",
+    "author fixed-feedback baseline absent",
+    "action clipping versus mean squashing unresolved"
+  ]
+}

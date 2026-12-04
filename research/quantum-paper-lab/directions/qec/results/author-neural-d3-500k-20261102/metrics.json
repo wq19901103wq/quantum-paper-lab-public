@@ -1,0 +1,148 @@
+{
+  "paper_reproduced": false,
+  "primary_metric": "per-shot LER",
+  "records": [
+    {
+      "model": "mlp",
+      "seed": 17,
+      "epochs": 100,
+      "best_epoch": 46,
+      "parameters": 3178497,
+      "sets": {
+        "selection": {
+          "shots": 50000,
+          "errors": 762,
+          "ler": 0.01524,
+          "wilson95": [
+            0.014202842977317548,
+            0.01635163872343151
+          ],
+          "mwpm_errors": 835,
+          "mwpm_ler": 0.0167,
+          "mwpm_wilson95": [
+            0.015613339573481214,
+            0.017860917803307345
+          ],
+          "paired_neural_only_wrong": 188,
+          "paired_mwpm_only_wrong": 261,
+          "paired_both_wrong": 574
+        },
+        "final": {
+          "shots": 50000,
+          "errors": 761,
+          "ler": 0.01522,
+          "wilson95": [
+            0.014183537939924568,
+            0.016330946833755456
+          ],
+          "mwpm_errors": 795,
+          "mwpm_ler": 0.0159,
+          "mwpm_wilson95": [
+            0.01484017078802133,
+            0.017034209506005864
+          ],
+          "paired_neural_only_wrong": 192,
+          "paired_mwpm_only_wrong": 226,
+          "paired_both_wrong": 569
+        }
+      },
+      "seconds": 10523.367476874992,
+      "process_peak_rss_bytes": 522895360
+    },
+    {
+      "model": "mlp",
+      "seed": 29,
+      "epochs": 100,
+      "best_epoch": 28,
+      "parameters": 3178497,
+      "sets": {
+        "selection": {
+          "shots": 50000,
+          "errors": 764,
+          "ler": 0.01528,
+          "wilson95": [
+            0.014241454478691252,
+            0.016393021076195877
+          ],
+          "mwpm_errors": 835,
+          "mwpm_ler": 0.0167,
+          "mwpm_wilson95": [
+            0.015613339573481214,
+            0.017860917803307345
+          ],
+          "paired_neural_only_wrong": 174,
+          "paired_mwpm_only_wrong": 245,
+          "paired_both_wrong": 590
+        },
+        "final": {
+          "shots": 50000,
+          "errors": 752,
+          "ler": 0.01504,
+          "wilson95": [
+            0.014009814169215967,
+            0.016144698260842753
+          ],
+          "mwpm_errors": 795,
+          "mwpm_ler": 0.0159,
+          "mwpm_wilson95": [
+            0.01484017078802133,
+            0.017034209506005864
+          ],
+          "paired_neural_only_wrong": 183,
+          "paired_mwpm_only_wrong": 226,
+          "paired_both_wrong": 569
+        }
+      },
+      "seconds": 8303.282244165952,
+      "process_peak_rss_bytes": 507920384
+    },
+    {
+      "model": "mlp",
+      "seed": 43,
+      "epochs": 100,
+      "best_epoch": 43,
+      "parameters": 3178497,
+      "sets": {
+        "selection": {
+          "shots": 50000,
+          "errors": 764,
+          "ler": 0.01528,
+          "wilson95": [
+            0.014241454478691252,
+            0.016393021076195877
+          ],
+          "mwpm_errors": 835,
+          "mwpm_ler": 0.0167,
+          "mwpm_wilson95": [
+            0.015613339573481214,
+            0.017860917803307345
+          ],
+          "paired_neural_only_wrong": 193,
+          "paired_mwpm_only_wrong": 264,
+          "paired_both_wrong": 571
+        },
+        "final": {
+          "shots": 50000,
+          "errors": 761,
+          "ler": 0.01522,
+          "wilson95": [
+            0.014183537939924568,
+            0.016330946833755456
+          ],
+          "mwpm_errors": 795,
+          "mwpm_ler": 0.0159,
+          "mwpm_wilson95": [
+            0.01484017078802133,
+            0.017034209506005864
+          ],
+          "paired_neural_only_wrong": 195,
+          "paired_mwpm_only_wrong": 229,
+          "paired_both_wrong": 566
+        }
+      },
+      "seconds": 7993.317931750033,
+      "process_peak_rss_bytes": 507920384
+    }
+  ],
+  "selection_caveat": "selection data choose epoch; final is independent of this choice."
+}

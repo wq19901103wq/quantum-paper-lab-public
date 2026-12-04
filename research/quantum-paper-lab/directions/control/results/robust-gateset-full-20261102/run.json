@@ -1,0 +1,40 @@
+{
+  "status": "passed",
+  "paper": "doi:10.1103/4zzl-qbsf, Appendix A",
+  "paper_reproduced": false,
+  "config": {
+    "iterations": 10000,
+    "batch": 1000,
+    "segments": 128,
+    "initial_candidates": 100,
+    "lr": 0.001,
+    "seed": 20261102,
+    "threads": 1,
+    "skip_evaluation": false
+  },
+  "script_sha256": "b80e2dfb5c1a8a42757095e85dbf927e91aea5d2704e267932088aab8e170321",
+  "command": [
+    "research/quantum-paper-lab/directions/control/.venv/bin/python",
+    "research/quantum-paper-lab/directions/control/scripts/robust_gateset.py",
+    "--output",
+    "research/quantum-paper-lab/directions/control/results/robust-gateset-full-20261102"
+  ],
+  "versions": {
+    "python": "3.11.15",
+    "torch": "2.5.1",
+    "torchdiffeq": "0.2.5"
+  },
+  "selection": "lowest initial loss on a common sampled batch; final training iteration",
+  "scope": "closed two-level continuous Rx gateset",
+  "local_choices": [
+    "three hidden layers",
+    "zero biases",
+    "uniform independent theta/delta sampling",
+    "fixed-step training (Appendix E option)",
+    "learning rate and seed",
+    "fixed evaluation grid and dopri5 tolerances"
+  ],
+  "training_seconds_including_search": 7167.123382791993,
+  "wall_seconds": 7321.774444958981,
+  "peak_rss_bytes": 528482304
+}

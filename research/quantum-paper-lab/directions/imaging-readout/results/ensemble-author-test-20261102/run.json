@@ -1,0 +1,65 @@
+{
+  "status": "passed",
+  "command": [
+    "research/quantum-paper-lab/directions/imaging-readout/scripts/ensemble_author_test.py",
+    "--source",
+    "tmp/research-all/ensemble-source",
+    "--data",
+    "tmp/research-all/ensemble-test/validation-trajectories-1D-delta-nsets-10000.npy",
+    "--labels",
+    "tmp/research-all/ensemble-test/validation-deltas-1D-delta-nsets-10000.npy",
+    "--single",
+    "tmp/research-all/ensemble/mlruns/129589046160618173/models/m-6988f0da9d5f4e8899043ecaa10410c2/artifacts/data/model.pth",
+    "--ensemble",
+    "tmp/research-all/ensemble/mlruns/317560054260808253/models/m-f0c9f1655f5d4c909e65c84d3f32e10b/artifacts/data/model.pth",
+    "--output",
+    "research/quantum-paper-lab/directions/imaging-readout/results/ensemble-author-test-20261102",
+    "--threads",
+    "2"
+  ],
+  "source_commit": "b1affcb7c6033c2c6a18d5e772130c730afae471",
+  "source_url": "https://github.com/amanuelanteneh/ensemble-param-est",
+  "paper_version": "https://arxiv.org/html/2509.10756v3",
+  "test_archive": "https://doi.org/10.5281/zenodo.8305509",
+  "model_archive": "https://doi.org/10.5281/zenodo.17014659",
+  "data_shape": [
+    40,
+    10000,
+    48
+  ],
+  "source_hashes": {
+    "models.py": "d5e856561f82a43ff36cb05b9fe34cdc46cd11128cb4b8366dc584f73de77ac8",
+    "layers.py": "62b9c9d3f40a36387a18af7d6bada0525995df397a2acfd0f1ad110d6a7ac1b8",
+    "bayes.py": "a8deeaaa1abd34adc93f2ef5aae6553d00e2e7d0d08816b6d0a197226683a24e"
+  },
+  "input_hashes": {
+    "data": "5b1d1a45876706c53c7a6c0bfceaab147b6f3690de925b6781ffc0b44358eeb4",
+    "labels": "69cdb1a970aae6ba92d6ead38564a3e8aa2402405c90bf838d8d8574b90a8c28",
+    "ensemble": "7ae1c7e35cbc0d5605ae9d388f9fe9946b7167cec6659527ec27e3e42b4d8a14",
+    "single": "c31e8ae74e82506e4a1703aa0047ab16f1e92d4d3e5f2dab98b34ab00daf5864"
+  },
+  "compatibility_omissions": [
+    "import arviz as az",
+    "import pymc as pm",
+    "class BayesianInferenceModel:"
+  ],
+  "bayes_compatibility": "cumtrapz alias to cumulative_trapezoid; log-scaled vectorized trapezoidal integral",
+  "prior": [
+    0,
+    5
+  ],
+  "grid_points": 500,
+  "omega": 1,
+  "gamma": 1,
+  "training_performed": false,
+  "batch_size": 128,
+  "threads": 2,
+  "torch": "2.5.1",
+  "numpy": "1.26.4",
+  "platform": "macOS-26.4.1-arm64-i386-64bit",
+  "wall_seconds": 1156.2469417919929,
+  "peak_rss_bytes": 475430912,
+  "paper_reproduced": false,
+  "scope": "Fig.3 noiseless 1D author-weight inference on all 400000 test trajectories, single network and Bayesian baselines; no retraining or CRB reconstruction",
+  "exit_code": 0
+}

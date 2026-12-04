@@ -1,0 +1,122 @@
+{
+  "status": "passed",
+  "paper_reproduced": false,
+  "command": [
+    "directions/control/scripts/compare_measurement_fixed.py",
+    "--trained-run",
+    "directions/control/results/measurement-bhm-u0-full-20261102",
+    "--output",
+    "directions/control/results/measurement-bhm-u0-fixed-comparison-20261103"
+  ],
+  "started_at": "2026-11-03T06:43:09.383829+00:00",
+  "source_run": "research/quantum-paper-lab/directions/control/results/measurement-bhm-u0-full-20261102",
+  "source_hashes": {
+    "settings.json": "f7a243594d9ce52501ffe974f857ac3c34e80286fb6795cac3d4bd03962f1795",
+    "run.json": "a9085794a77e72cf552062080fefdac6b563535c52c6b82a497402407339c3dd",
+    "checkpoint.msgpack": "aa468bb95de771674ed3dd6d98b08e3bfcf45517b85e8366a17b53e1b018fdb7",
+    "initial.npz": "39a29f102b781e8ba667925e010be46af3f28002d062dd726dd07399c3faa50b",
+    "evaluation.npz": "17cd9d66e3066c0021fb07eddac8d9ded7cabb52fc066552f5076e484718a246",
+    "zero_feedback.npz": "048c2d05258b410caf41e916bc298a1a201fcf9d8c33f83e9dfd97132a46ca0f"
+  },
+  "code_hashes": {
+    "compare_measurement_fixed.py": "c3020b367874287e0677ef74f431ee82de84e3e39b9d02bf71ad7881a7427541",
+    "measurement_feedback.py": "e3243fe1da3e1195fc9e672ef0f3890d4f5a830788c82b99cf00b85ae6f1dba8",
+    "measurement_fixed_feedback.py": "613d2739a45fc0d33afb3eb7c32335b283affed198b0a0094d0aeed8a44dfac3",
+    "measurement_ppo.py": "b32c40b27aa8b84f4150dc595534cf8090561959054556fbebeb44c20934adce"
+  },
+  "versions": {
+    "numpy": "1.26.4",
+    "scipy": "1.13.1",
+    "jax": "0.4.28",
+    "jaxlib": "0.4.28"
+  },
+  "training_performed": false,
+  "new_policy_updates": 0,
+  "source_settings": {
+    "physical": {
+      "task": "bhm",
+      "interaction": 0.0,
+      "periodic": false,
+      "dt": 0.2,
+      "strength": 0.3,
+      "gamma_time": 1.2,
+      "admixture": 0.1
+    },
+    "ppo": {
+      "envs": 512,
+      "updates": 20000,
+      "epochs": 4,
+      "minibatches": 4,
+      "learning_rate": 5e-05,
+      "discount": 0.995,
+      "gae_lambda": 0.95,
+      "actor_clip": 0.05,
+      "value_clip": 0.5,
+      "value_coefficient": 1.0,
+      "max_grad_norm": 0.3,
+      "action_rule": "mean_clip"
+    },
+    "seed": 42,
+    "eval_episodes": 1000
+  },
+  "eval_seed": 100042,
+  "episodes_per_case": 1000,
+  "analytic": {
+    "theta": [
+      0.6702439991747906,
+      0.15822314531656217,
+      -0.15822314531655848,
+      -0.6702439991747989,
+      3.636463213098809e-17,
+      -0.22688507159490381
+    ],
+    "eigenvalues": [
+      -4.886519775803169e-16,
+      -3.8171164868376255e-16,
+      0.23866325923278528,
+      0.397435308147682,
+      3.519283118852574,
+      43.329880560765574
+    ],
+    "unnormalized_ground_loss": 2.4586786590630728e-29,
+    "trace_normalized_loss": 7.398659755960268e-31,
+    "real_coefficient_eigenvalues": [
+      9.04200077176661e-17,
+      0.19378022314386015,
+      0.3974353081476826,
+      1.486219776856144,
+      3.5192831188525813,
+      41.88854381999842
+    ],
+    "beta1_zero": true,
+    "correlation_matrix": "complex Hermitian K; beta1=0 then real phase",
+    "scale_convention": "unit Euclidean norm; paper scale not specified"
+  },
+  "scales": [
+    0.25,
+    1.0,
+    4.0
+  ],
+  "modes": [
+    "bounded",
+    "unbounded"
+  ],
+  "selection": "all preset scales reported; no tuning, checkpoint selection or trajectory postselection",
+  "scope": "Wu U=0 beta1=0 analytic direction evaluated in the completed local PPO environment",
+  "local_choices": [
+    "unit Euclidean theta norm before scaling; author absolute scale unavailable",
+    "first measurement alpha=0, as in saved PPO evaluation, then fixed alpha",
+    "bounded main comparison clips actual record*beta and alpha to [-5,5]",
+    "unbounded sensitivity removes that clip; it does not share PPO action bounds",
+    "identical reset and dynamics PRNG keys; records differ as quantum states differ"
+  ],
+  "sources": [
+    "https://arxiv.org/html/2212.02336v2",
+    "https://doi.org/10.1088/0256-307X/43/11/110602",
+    "https://cpl.iphy.ac.cn/fileCPL/journal/article/cpl/newcreate/da4955dc-5a84-4dea-a3c5-6b668b334136.pdf"
+  ],
+  "exit_code": 0,
+  "completed_at": "2026-11-03T06:43:35.541355+00:00",
+  "elapsed_seconds": 26.157856083009392,
+  "peak_rss_bytes": 261931008
+}

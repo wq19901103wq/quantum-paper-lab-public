@@ -1,0 +1,99 @@
+# Quantum Paper Lab
+
+复用已有项目，逐篇接入量子计算与 AI 论文。五个方向的实现均可在本仓库直接浏览。各方向只补任务环境、构建适配和评测接口，算法优先复用现成工程。
+
+用户要求的范围是**仿真复现**。按论文仿真模型、方法、基线、主指标和预算比较结果，硬件搭建、板上测试与真实装置闭环不作为完成条件。作者实验数据的离线重算单列；历史文档中硬件缺项仅说明适用范围，具体进展见[实现问题记录](docs/IMPLEMENTATION_ISSUES.md)。
+
+[文档分类与阅读导航](docs/README.md) · [研究方向与算法分类](docs/RESEARCH_MAP.md) · [公共代码结构](docs/ARCHITECTURE.md) · [代码目录](docs/CODE_INDEX.md)
+
+Kimble 专题新增[1995 条件相移笔记](docs/kimble/conditional-phase-shifts-1995.md)，[全文清单](references/kimble/FULLTEXT_STATUS.md)分开出版记录、已保存主文件、补充、勘误与阅读范围。
+
+Agent 先读[阅读与数据指南](docs/AGENT_GUIDE.md)，用[机器可读知识索引](catalog/knowledge.json)按主题找文档、论文、实现与运行。[中性原子解码研究](docs/NEUTRAL_ATOM_DECODING.md)整理丢失信息、神经集成、传统基线与作者数据的关系；[作者解码重算报告](directions/qec/NEUTRAL_ATOM_DECODING_COMPARISON.md)给出归档权重推理结果，并区分正式版配置与尚未重建的训练、MLE 求解过程。
+
+[中性原子学习路线](docs/NEUTRAL_ATOM_LEARNING.md)串起光镊、冷却、里德堡门以及[噪声与纠错](docs/NEUTRAL_ATOM_NOISE_QEC.md)，附原文与官方教程；[门指标与比较方法](docs/QUANTUM_GATE_METRICS.md)解释保真度、泄漏及论文基线。[研究知识库](docs/KNOWLEDGE_BASE.md)总结已有工作并连接资料与实现，[实现问题记录](docs/IMPLEMENTATION_ISSUES.md)汇总 35 篇论文的失败、方法差异与缺少条件。
+
+## 当前内容
+
+[AI × 量子计算逐篇书目](docs/AI_QUANTUM_PAPERS.md)可按任务查原文与方法。[逐篇实现清单](PAPERS.md)统计进入实现登记的论文，五个方向的运行及后处理保存在[运行目录](catalog/runs.json)，可运行配置见[实验入口](catalog/experiments.json)。历史归档继续保留，部分导入记录没有独立的 `run.json`。既有目录尚未将任何条目标记为完整复现；仿真完成情况应结合各篇对照报告中的具体任务判断，不能因未做硬件而否定已完成的仿真，也不能把共享基线视为各篇方法已完成。
+
+| 研究方向 | 论文数 | 已运行内容 |
+| --- | ---: | --- |
+| [原子重排](directions/rearrangement/README.md) | 10 | HiPARS、SciPy 分配/相邻调度、MMH 两阶段匹配及搬运损耗预测、Tetris 第三方并行规划、PPM 参考实现、SB3 PPO 续训与原文对照 |
+| [成像与读出](directions/imaging-readout/README.md) | 7 | 传统检测、slmsuite GS/WGS、CAPS C++ 重建 |
+| [实验控制](directions/control/README.md) | 10 | 六类优化器及带噪推荐点对照、作者腔冷却控制器、Pulser 脉冲、四能级里德堡 IU/TU、同模型脉冲搜索、探索尺度对照、完整门分析、新旧目标训练、实际追加控制、缩时代价、Haar 训练取舍及好起点残差训练 |
+| [纠错](directions/qec/README.md) | 7 | Stim/PyMatching、作者 BB72 与 BP+OSD、中性原子作者归档权重推理及缓存 MLE 同数据对照 |
+| [编译](directions/compilation/README.md) | 2 | PPO/GINE 自适应编译、固定 pass/搜索同集对照、RLIonS 作者测试 |
+
+[逐篇状态与原因](PAPERS.md) · [源码项目](catalog/projects.json) · [运行索引](catalog/runs.json)。候选与背景状态未改变，离子阱/超导结果不算中性原子实验。PPO 四组方法各续训至 90,112 步，确定性评估均为 0/1,000；[方法与原文对照](directions/rearrangement/PPO_METHOD_COMPARISON.md)整理了实现差异、实际结果和未完成原因。MMH 已完成三尺度、每尺度 20 个本地输入的[分配、同步间距与损耗对照](directions/rearrangement/MINIMAX_COMPARISON.md)：模型存活比例为 87.98%/52.08%/26.04%，原文为 87.51%/91.12%/83.20%；中、大尺度本地损失主要来自移动距离和步数项，作者初态及完整控制条件仍未对齐，全息网络未实现。GraphQEC 神经权重公开但依赖 CUDA；MOT 已完成 PyTorch 兼容移植的原预算训练，TensorFlow 1 轨迹逐位对照未做。
+
+[Tetris 第三方实现与原文对照](directions/rearrangement/TETRIS_COMPARISON.md)已完成两种图案各五规模、共 1,000 个初态：985 个生成计划并通过选中原子回放，15 个原子不足。直接复用 MIT 上游核心和公共 SciPy 基线；记录并行位移、批次数及同输入距离对照，并在归档计划上补算分批连续间距、多余原子阻挡、运动段时间与顺序/Tetris 总时间对照（紧凑 L=32 加速比 5.72、交错 1.89）。未模拟多余原子物理清除、连续碰撞响应或硬件，未把有限样本拟合当成论文复现。
+
+[冷原子优化器对照](directions/control/OPTIMIZER_BENCHMARK_COMPARISON.md)已完成六类方法的 240 组、96,000 次调用，并归档逐调用轨迹与真值曲线。10D 低噪声下 PSO 平均推荐点得分最高；高噪声及 18D 多数结果接近合成背景值。观测虚高、GP 警告与原文配置差异均保留，仍是独立合成对照。
+
+[自适应编译参考实现](directions/compilation/ADAPTIVE_COMPILATION_COMPARISON.md)复用作者 pass、奖励和搜索，以 SB3/PyG 完成三个 seed 的小规模训练及 715 条评估。训练后同分布/外推平均去门为 45.47%/37.81%，两步搜索为 50.52%/39.96%；策略偏向重复单一 pass，尚未显示稳定自适应优势。输入、模型和逐电路结果均已保存，仍非论文完整复现。
+
+[里德堡控制参考实现](directions/control/RYDBERG_CONTROL_COMPARISON.md)复用 QuTiP 和 SB3-Contrib TRPO，完成 IU/TU 各两个种子的短训练与完整 Lindblad 重算。最终四基态平均得分为 0.500000/0.493026；IU 为零驱动，TU 仍有较大泄漏，未学出有效 CNOT。追加诊断确认 IU 幅度动作逐步触及零下界；随机执行、非零初值和去惩罚对照仍未得到有效门。TU 事后中途最高分为 0.562326/0.544351，不能将差距仅归因于报告时刻。模型、脉冲、训练曲线及叠加态表现均已保存，未复现论文的高保真结果。 新增 CMA-ES 两目标各两种子的 4,096 次脉冲评价：原始回报目标偏向近零驱动，基态目标达到 0.952200/0.997676，六实叠加态均分仅 0.362893/0.836064。当前模型允许高基态分数，但奖励取舍与相干门质量仍需区分；独立搜索不能替代论文 IU/TRPO 复现。
+
+首批更新进一步显示，原 IU 两种子的惩罚项普通梯度范数是末端收益项的 16.36/10.63 倍。仅将初始 Gaussian 标准差降至 0.3 后，首批越界动作分量从 32.02% 降到 0.078%，平均训练回报提高，但各 128 回合后仍没有有效门。原、新设置各 256 个训练回合均未超过零驱动回报；首批分析不能解释全程因果，论文保持未复现。
+
+复用 14 条旧脉冲与零驱动的完整通道分析进一步确认四基态目标的相位盲区：两条 CMA 基态得分 95.22%/99.77% 的脉冲，保留泄漏的 Haar 平均门保真度仅 24.96%/80.43%。假想输出控制位相位可解释大部分差距，该次仅做理想诊断，后续实际追加控制见下一段。随后已完成新旧目标等预算训练：原 IU seeds 0/1 复用归档，新 Haar 目标各训练 128 回合。两种子最终仍为零驱动、F_Haar=0.4、Fe=0.25，与原设置相同；单独改目标在此次短预算下没有改善完整门操作。原指标并列保留，失败经过、模型和接续结果已记录，不能推断长训练也无法收敛。
+
+复用两条旧 CMA 基态目标脉冲，分别追加 0.4 μs 受限控制。完整 Lindblad 重算后，seed 2/1 的 F_Haar 从 0.804310/0.249625 提高到 0.996068/0.924169，同总时长的降幅等待对照为 0.726761/0.244179。两条各搜索 512 次，共 1,024 次；没有新增 RL 训练。总时长从 0.4 增至 0.8 μs，泄漏从 0.002002/0.044797 增至 0.003307/0.061536；原始回报从 0.147504/−1.884141 降至 −1.727881/−3.943457。完整门效果改善，但额外激发成本没有解决原奖励偏向零驱动的问题。仅两条固定输入、一个优化器种子，不代表鲁棒性、硬件实现或论文 IU/TRPO 复现。
+
+参考 RydOpt 的时长筛选和 SchusterLab 的占据正则思路，复用两条旧输入，完成三档尾段、两种目标共 12 组、3,084 次评价。seed 1 的最短达标尾段为 0.32 μs，总时长由 0.80 降至 0.72 μs；其中仅优化 Haar 的结果为 F_Haar=0.924404、泄漏=0.061171、额外占据惩罚=1.574294，旧值为 0.924169、0.061536、1.841716。seed 2 没有同时满足保真度、泄漏和占据条件的缩时结果。seed 1 只是相对旧修正的小幅改善，泄漏仍约 6.12%；seed 2 的 0.32 μs 代价目标保持 F_Haar=0.995899，但泄漏 0.003419 仍高于旧值 0.003307。0.24/0.16 μs 的全部结果均未达标，代价目标也未稳定胜过 Haar 目标。只比较两条固定输入和一个优化器种子，预设权重与容差是本地选择，不代表最优时长、鲁棒性、硬件结果或论文复现。
+
+参考 RL4qcWpc 的分项加权思路，比较 Haar 门目标下占据权重 0、0.1、0.3、1，各两个种子、每组 128 回合；权重 1 的两组复用旧训练，其余六组新增 76,800 步。最终 7/8 组为零驱动、F_Haar=0.4；权重 0 的 seed 1 为 0.399033、泄漏 0.004837，完整门效果没有改善。 较合理的奖励排序仍未转化为训练所得的有效门；所有组的中间输出、最终模型及失败结果已保存，限制见[完整报告](directions/control/RYDBERG_CONTROL_COMPARISON.md)。
+
+参考 Residual Policy Learning 的固定基准加残差结构，完成好脉冲／零脉冲 × 初始探索标准差 0.03／1 × 两种子的 8 组对照，各训练 128 回合。好脉冲配合小幅探索，最终完整门 F_Haar 从 0.804310 提高到 0.974731/0.962333；其余六组最终约为 0.4。总时长仍为 0.4 μs，真实衰减与有限相互作用保持开启。 两组改善结果的泄漏由约 0.20% 升至 2.27%/2.43%，旧脉冲搜索成本单列。配对组统一使用含时间观测及零初始化均值末层，旧训练仅作历史背景；一个旧脉冲和两个种子不能证明鲁棒性，仍非原论文复现。[本轮完整结果与中间曲线](directions/control/RYDBERG_CONTROL_COMPARISON.md)。
+
+## 取得完整仓库
+
+本 GitHub 同步副本将五个方向展开为普通目录，无需初始化方向子模块。原工作区使用独立本地 Git 仓库；历史运行所需的上游项目、权重和数据并未全部打包，详见[同步范围](../../SYNC_SCOPE.md)。
+
+## 开始运行
+
+按各方向 README 创建独立环境与安装锁定依赖；原子重排的 HiPARS 与 PPO 使用不同环境，避免架构和依赖冲突。
+
+```sh
+python3 scripts/run_experiment.py --list
+python3 scripts/run_experiment.py qec-mwpm --output directions/qec/results/local-mwpm
+```
+
+需要上游源码的实验先按 `catalog/experiments.json` 克隆并 checkout 指定提交；作者工程与第三方实现分别标注。例如：
+
+```sh
+git clone https://github.com/Fadelis98/graphqec-paper.git .upstream/qec-graphqec
+git -C .upstream/qec-graphqec checkout 51c40743d9cb83a468c4512e34752ea807f1ce21
+python3 scripts/run_experiment.py qec-graphqec --upstream .upstream/qec-graphqec --output directions/qec/results/local-graphqec
+```
+
+CAPS 投影需额外构建 C++，HiPARS 继续使用其方向 README 的固定版构建与运行入口。统一入口默认超时 600 秒，保留命令、环境、日志和指标，拒绝覆盖旧结果；超时/中断会终止子进程组并记录原因。
+
+编辑 `catalog/papers.json` 的逐篇状态和 `catalog/runs.json` 的运行索引后执行：
+
+```sh
+python3 scripts/render_catalog.py
+python3 scripts/render_code_index.py
+```
+
+
+本同步副本直接维护各方向文件；获取上游源码时仍固定相应报告所用的提交。
+
+## 接入原则
+
+1. 优先采用论文作者工程；没有对应实现时，选现有工具作明确标注的对照。只在已有实现之外补论文任务接口、输入检查和结果记录，保持算法出处与边界清楚。
+2. 每次接入固定源码提交、依赖、输入和参数。软件样例、硬件仿真与真实装置实验分别记录。
+3. 先统一任务、动作定义和计时范围，再比较论文结果。HiPARS 的并行批次数不能直接与 PPO 的相邻一步动作数比较。
+4. 子仓库独立维护依赖与许可说明。缺源码、权重、数据或装置时，在对应论文条目写清原因，保持未复现状态。
+
+## 目录
+
+```text
+catalog/                     论文、源码、实验入口与成功运行索引
+scripts/run_experiment.py    统一运行和记录
+docs/                        研究体系、公共接口、代码目录、运行与开发说明
+scripts/catalog_io.py        文档与看板共用的清单读取
+scripts/render_catalog.py    生成逐篇状态
+scripts/render_code_index.py 从实际签名与注释生成代码目录
+directions/*/               五个研究方向目录：公共计算、论文适配、依赖与结果
+```

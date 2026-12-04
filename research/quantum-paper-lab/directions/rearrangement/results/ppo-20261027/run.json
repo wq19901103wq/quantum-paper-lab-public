@@ -1,0 +1,54 @@
+{
+  "experiment": {
+    "id": "rearrangement-ppo",
+    "direction": "rearrangement",
+    "environment": ".venv-rl",
+    "script": "scripts/run_ppo.py",
+    "scope": "SB3 PPO 论文参考环境、短程训练与留出初态评估"
+  },
+  "status": "passed",
+  "exit_code": 0,
+  "failure_reason": null,
+  "elapsed_seconds": 164.1703448750195,
+  "command": [
+    "research/quantum-paper-lab/directions/rearrangement/.venv-rl/bin/python",
+    "research/quantum-paper-lab/directions/rearrangement/scripts/run_ppo.py",
+    "--output",
+    "research/quantum-paper-lab/directions/rearrangement/results/ppo-20261027/metrics.json"
+  ],
+  "timestamp_utc": "2026-10-27T09:52:26.031281+00:00",
+  "environment": {
+    "python": "3.11.15",
+    "machine": "arm64",
+    "packages": {
+      "filelock": "4.2.4",
+      "cloudpickle": "3.1.2",
+      "kiwisolver": "1.5.1",
+      "packaging": "26.3",
+      "networkx": "3.6.1",
+      "contourpy": "1.3.3",
+      "numpy": "1.26.4",
+      "tzdata": "2026.5",
+      "pillow": "13.0.0",
+      "mpmath": "1.3.0",
+      "torch": "2.5.1",
+      "fsspec": "2026.9.0",
+      "stable_baselines3": "2.7.1",
+      "matplotlib": "3.11.2",
+      "cycler": "0.12.1",
+      "Jinja2": "3.1.6",
+      "Farama-Notifications": "0.0.6",
+      "pandas": "3.0.6",
+      "sympy": "1.13.1",
+      "typing_extensions": "4.16.0",
+      "MarkupSafe": "3.0.4",
+      "fonttools": "4.67.0",
+      "python-dateutil": "3.0.0",
+      "gymnasium": "1.2.3",
+      "pyparsing": "3.3.3",
+      "six": "1.17.0"
+    }
+  },
+  "paper_reproduced": false,
+  "script_sha256": "59bd634023f63224ede5e3197c0e265a0514dc744abf4573aee37a3ec3826952"
+}

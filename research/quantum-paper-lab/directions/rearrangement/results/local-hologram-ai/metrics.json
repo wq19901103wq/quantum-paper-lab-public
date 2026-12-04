@@ -1,0 +1,77 @@
+{
+  "paper": "https://doi.org/10.1103/2ym8-vs82",
+  "paper_version": "PRL 135, 060602 (2025), arXiv:2412.14647v1 (2024-12-19), Fig.3 AI model: WGS supervision, position-domain encoding, fully-convolutional CNN, L1 amplitude + L2 phase loss",
+  "paper_reproduced": false,
+  "scope": "Reference AI hologram generation at reduced scale (CPU): WGS supervision and fully-convolutional CNN evaluated with paper-style physics metrics",
+  "config": {
+    "image": 128,
+    "spots": 48,
+    "dataset": 240,
+    "wgs_iterations": 100,
+    "epochs": 30,
+    "train_split": 192,
+    "test_split": 48,
+    "cnn_width": [
+      16,
+      32
+    ],
+    "loss": "L1 amplitude + L2 phase"
+  },
+  "test_metrics": {
+    "amplitude_relative_error": 0.3670612201547554,
+    "amplitude_relative_error_raw": 21.6639834115954,
+    "amplitude_global_scale": 21.32423833439434,
+    "phase_error_std_rad": 1.6909153179574155,
+    "intensity_uniformity": 0.6548634442465043,
+    "hologram_amplitude_ripple": 6.825651574487156,
+    "global_position_bias_px": 0.813159615518769
+  },
+  "wgs_seconds_per_sample": 0.24894145850021232,
+  "cnn_forward_seconds": 0.055462267374991825,
+  "wgs_over_cnn_speedup": 4.488483256861242,
+  "forward_seconds_by_spots": {
+    "16": 0.05262057812501553,
+    "32": 0.053356651000058264,
+    "64": 0.04573847387496244,
+    "128": 0.055889979124913225
+  },
+  "losses": [
+    114.55347442626953,
+    106.91896057128906,
+    93.9544448852539,
+    90.09000396728516,
+    94.90726470947266,
+    84.74793243408203,
+    71.81744384765625,
+    52.85945129394531,
+    54.252845764160156,
+    54.83385467529297,
+    132.79058837890625,
+    61.74858474731445,
+    57.28824234008789,
+    60.7005729675293,
+    60.836769104003906,
+    64.68254852294922,
+    53.61055374145508,
+    53.174560546875,
+    51.726688385009766,
+    51.86304473876953,
+    53.133155822753906,
+    56.017520904541016,
+    58.55455780029297,
+    52.92890167236328,
+    51.90415954589844,
+    51.42734146118164,
+    52.76642608642578,
+    53.40526580810547,
+    56.32855224609375,
+    51.19865417480469
+  ],
+  "limitations": [
+    "Local scale is far smaller than the paper (1024 image, 8x expansion, thousands of tweezers, 8192-resolution WGS); metrics are simulation-pixel based, not nm/rad-calibrated experimental values.",
+    "CNN widths, epochs and dataset size are local defaults; the paper does not publish hyperparameters.",
+    "Scalar FFT simulation only: no objective, pupil, aberration or SLM response model; no real atoms.",
+    "Rearrangement matching/path (Hungarian, ~20-step moves) is standard and covered by assignment.py; not re-simulated here."
+  ],
+  "elapsed_seconds": 2479.9288820420006
+}

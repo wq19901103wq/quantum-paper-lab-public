@@ -1,0 +1,80 @@
+{
+  "status": "passed",
+  "paper_reproduced": false,
+  "command": [
+    "scripts/diagnose_ghz_exact_measurement.py",
+    "results/measurement-ghz4-cpl06-20261103",
+    "results/measurement-ghz4-stagnation-20261104-r2",
+    "--output",
+    "results/measurement-ghz4-born-exact-20261104"
+  ],
+  "created_at": "2026-11-04T00:51:23.758918+00:00",
+  "source_sha256": {
+    "results/measurement-ghz4-cpl06-20261103/settings.json": "be2fea30a592033a878f0395fc579e559b5375bef9da878b41614273dd2341e8",
+    "results/measurement-ghz4-cpl06-20261103/checkpoint.msgpack": "874e11ea05d7b1903aecbbbb8123ea77568b75052d46a812702e463d80e8411c",
+    "results/measurement-ghz4-cpl06-20261103/evaluation.npz": "9f328ec634abda5ea2c18707ff7e344365340bb87c3d44925d3cfcb5502ec2f1",
+    "results/measurement-ghz4-cpl06-20261103/progress.jsonl": "6b398d0556449c2e9098c56d010a9fda8995c74ca4e9018ad86792ec9265efc7",
+    "results/measurement-ghz4-stagnation-20261104-r2/run.json": "bce7b20814f861d2e24fdb1930ab67ce3f652b01c6a59e343a6b15da96f26977",
+    "results/measurement-ghz4-stagnation-20261104-r2/continuation.json": "79d6a2396430d5022bd7315707b8a43e9e479dc6fe29ba05e3f49ca0651e3ecb",
+    "results/measurement-ghz4-stagnation-20261104-r2/single_shot-20261104/checkpoint.msgpack": "b5f88181d3e0631f4230dc5be313118f062d050d7f557b678a3278bba13c5894",
+    "results/measurement-ghz4-stagnation-20261104-r2/single_shot-20261105/checkpoint.msgpack": "3ad8d091afe4afde475dc4f2fd23e4100cc8db563ef18a7631a21b336c25fce4"
+  },
+  "code_sha256": {
+    "diagnose_ghz_exact_measurement.py": "0d97e7e454aca7d6391d02ef58f80042d99e180745ed7f91610d9838addf5b25",
+    "measurement_feedback.py": "d32379baa7b6ca27f2500efdbaf21fd430c099bed2867ded45731651e3091ebc",
+    "measurement_ppo.py": "bea81dced4d581d48c615586b732caa0e948185eb2d95005559924508ca75cec",
+    "diagnose_ghz_stagnation.py": "1ebcfba0e082b118f73e59249a8ec639444e2b3d09b1413aec7dd0b6117388cc"
+  },
+  "versions": {
+    "jax": "0.4.28",
+    "jaxlib": "0.4.28",
+    "flax": "0.8.4",
+    "optax": "0.2.2",
+    "numpy": "1.26.4"
+  },
+  "physical": {
+    "task": "ghz4",
+    "interaction": 3.0,
+    "periodic": false,
+    "dt": 0.2,
+    "strength": 0.3,
+    "gamma_time": 0.6,
+    "admixture": 0.1,
+    "measurement_rule": "born_exact"
+  },
+  "ppo": {
+    "envs": 512,
+    "updates": 20000,
+    "epochs": 4,
+    "minibatches": 4,
+    "learning_rate": 5e-05,
+    "discount": 0.995,
+    "gae_lambda": 0.95,
+    "actor_clip": 0.05,
+    "value_clip": 0.5,
+    "value_coefficient": 1.0,
+    "max_grad_norm": 0.3,
+    "action_rule": "mean_clip"
+  },
+  "continuation_seeds": [
+    20261104,
+    20261105
+  ],
+  "continuation_updates": 200,
+  "new_training_episodes": 204800,
+  "new_training_steps": 2048000,
+  "evaluation_seeds": [
+    200042,
+    300042
+  ],
+  "evaluation_episodes_per_seed": 1000,
+  "optimizer": "Fresh Adam and step 0; original final weights; LR 5e-5 annealed over 20000 updates",
+  "selection": "Final checkpoint of each preset seed; all test trajectories; equal pooling of both test seeds",
+  "reward": "Original terminal single-shot S10 reward; no expected-energy reward",
+  "scope": "Local adaptation from one failed trained policy; no full retraining or paper-success claim",
+  "source": "CPL supplement S3 exact finite-strength instrument; legacy default remains S4/S5",
+  "legacy_evaluation_exactly_reproduced": true,
+  "exit_code": 0,
+  "source_files_unchanged": true,
+  "elapsed_seconds": 214.56608204200165
+}

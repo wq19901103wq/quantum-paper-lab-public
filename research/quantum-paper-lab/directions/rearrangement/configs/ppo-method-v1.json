@@ -1,0 +1,49 @@
+{
+  "paper": "https://arxiv.org/html/2401.04893v1",
+  "version": "arXiv:2401.04893v1, 2024-01-10",
+  "source_html_sha256": "a7a205bb5fab482a910350e5266095966a41d7d0128e8a5ad5e874000d19727d",
+  "method_sources": {
+    "collection": "Section 3: choose argmax action",
+    "actor": "Equation 5: GAE, lambda=.95",
+    "critic": "Equations 3 and 7: one-step TD target / squared error",
+    "optimizer": "Algorithm 2 line 8: Adam"
+  },
+  "paper_50_site_results": {
+    "table_3_ppo_moves_mean": 72,
+    "table_3_ppo_moves_std": 26,
+    "table_3_astar_moves_mean": 75,
+    "table_3_astar_moves_std": 28,
+    "section_4_accuracy_approx": 0.9,
+    "accuracy_definition": "valid moves / attempted actions, not success rate"
+  },
+  "unchanged": {
+    "sites": 50,
+    "learning_rate": 0.0002,
+    "gamma": 0.98,
+    "gae_lambda": 0.95,
+    "n_steps": 32,
+    "batch_size": 32,
+    "n_epochs": 8,
+    "clip_range": 0.2,
+    "normalize_advantage": true,
+    "ent_coef": 0.0,
+    "vf_coef": 0.5,
+    "max_grad_norm": 0.5,
+    "optimizer": "SB3 Adam defaults (eps=1e-5, betas=(.9,.999))",
+    "reward": "existing additive interpretation; see reward_check"
+  },
+  "conventions": [
+    "Actor GAE is unchanged; only critic returns are replaced.",
+    "TD targets are detached values from rollout, fixed across 8 optimization epochs. Paper does not specify target detachment/recomputation.",
+    "True termination has zero bootstrap; timeout uses terminal observation value exactly once, following SB3.",
+    "Argmax collection is a literal interpretation of Section 3, not standard on-policy sampling from the categorical PPO distribution.",
+    "All four branches retain SB3 BatchNorm eval during collection and train during updates. Mode probes restore all weights and buffers."
+  ],
+  "unresolved": [
+    "Reward precedence and repeated occupancy payment lack author source confirmation.",
+    "Algorithm 2 line 10 mixes critic phi with actor theta-prime; different output dimensions preclude literal parameter interpolation. Table 2 calls tau a learning rate, Algorithm 2 uses it as a mixing coefficient. No target-network soft update is guessed.",
+    "Adam is confirmed; clipping epsilon, Adam betas/epsilon, normalization and target gradient semantics are unreported.",
+    "No author weights, original seeds or A* implementation; Table 3 failure denominator is unclear.",
+    "Only 50-site PPO and a small continuation budget; not 10000 training episodes, 2D hierarchy or hardware validation."
+  ]
+}

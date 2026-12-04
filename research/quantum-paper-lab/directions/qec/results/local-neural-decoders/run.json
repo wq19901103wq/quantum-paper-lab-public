@@ -1,0 +1,67 @@
+{
+  "experiment": {
+    "id": "qec-neural-decoders",
+    "direction": "qec",
+    "environment": ".venv",
+    "script": "scripts/run_neural_decoders.py",
+    "scope": "神经解码器软件基准：Stim 表面码数据上四类网络的数据规模扫描、MWPM 同集对照与 PTQ 探针"
+  },
+  "status": "passed",
+  "exit_code": 0,
+  "failure_reason": null,
+  "elapsed_seconds": 1974.596100875,
+  "command": [
+    "research/quantum-paper-lab/directions/qec/.venv/bin/python",
+    "research/quantum-paper-lab/directions/qec/scripts/run_neural_decoders.py",
+    "--output",
+    "research/quantum-paper-lab/directions/qec/results/local-neural-decoders/metrics.json"
+  ],
+  "timestamp_utc": "2026-10-27T21:53:45.427715+00:00",
+  "environment": {
+    "python": "3.11.15",
+    "machine": "arm64",
+    "packages": {
+      "filelock": "4.2.4",
+      "sinter": "1.16.0",
+      "kiwisolver": "1.5.1",
+      "packaging": "26.3",
+      "matplotlib": "3.9.4",
+      "Pygments": "2.21.0",
+      "PyMatching": "2.4.0",
+      "networkx": "3.6.1",
+      "contourpy": "1.3.3",
+      "pytest": "8.4.1",
+      "iniconfig": "2.3.1",
+      "numpy": "1.26.4",
+      "ldpc": "2.4.1",
+      "tzdata": "2026.5",
+      "pillow": "13.0.0",
+      "stim": "1.16.0",
+      "pluggy": "1.7.0",
+      "tqdm": "4.70.1",
+      "mpmath": "1.3.0",
+      "torch": "2.5.1",
+      "fsspec": "2026.9.0",
+      "cycler": "0.12.1",
+      "Jinja2": "3.1.6",
+      "sympy": "1.13.1",
+      "einops": "0.8.1",
+      "typing_extensions": "4.16.0",
+      "MarkupSafe": "3.0.4",
+      "scipy": "1.12.0",
+      "fonttools": "4.67.0",
+      "python-dateutil": "3.0.0",
+      "pyparsing": "3.3.3",
+      "six": "1.17.0"
+    }
+  },
+  "paper_reproduced": false,
+  "script_sha256": "9d97de5a88f75263865e49a37f5f4311bef2ee8a872587deb817b2e7c47ded2f",
+  "adapter_sha256": {
+    "scripts/decoder_metrics.py": "b688ac11226f4d8e7b63b5743a3d9d56060d8ed2366e526236a50a94a4f78cda",
+    "scripts/neural_decoders.py": "27bd9801e3d0fb10d1413a268cf6560792f96487ccf2cece70f9440f2bd08df6",
+    "scripts/run_graphqec.py": "2632a1144bb8b15b823b72b362fa04814848a589bacb373dcb63a4402febaddc",
+    "scripts/run_mwpm.py": "f63a15b3b67d432b87b6796d188738a2b9db869a3aee064b354c5f4f54401f78",
+    "scripts/run_neural_decoders.py": "9d97de5a88f75263865e49a37f5f4311bef2ee8a872587deb817b2e7c47ded2f"
+  }
+}

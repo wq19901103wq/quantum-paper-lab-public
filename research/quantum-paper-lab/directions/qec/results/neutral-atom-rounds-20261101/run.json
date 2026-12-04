@@ -1,0 +1,33 @@
+{
+  "status": "passed",
+  "run_format": "standalone",
+  "command": [
+    "scripts/neutral_atom_rounds.py",
+    "--mode",
+    "full",
+    "--output",
+    "results/neutral-atom-rounds-20261101"
+  ],
+  "mode": "full",
+  "physical_error_probability": 0.006,
+  "batch_shots": 10000,
+  "versions": {
+    "python": "3.11.15",
+    "numpy": "1.26.4",
+    "stim": "1.16.0",
+    "pymatching": "2.4.0"
+  },
+  "platform": "macOS-26.4.1-arm64-i386-64bit",
+  "script_sha256": "b3a6fbbd2f1ee2f381296723130023e6dff5c6165cd796c36f6df4e24dd9fdd0",
+  "paper_reproduced": false,
+  "author_original_circuit_available": false,
+  "boundary": "simultaneous initial resets; n-1 data idle channels; final measurements without reset",
+  "decoder": "PyMatching ordinary MWPM; decomposed DEM; correlations disabled",
+  "total_seconds": 609.5222341670014,
+  "total_shots": 25600000,
+  "peak_rss_bytes": 116719616,
+  "scope": "ED8a_paper_model_reconstruction",
+  "training_steps": 0,
+  "exit_code": 0,
+  "metadata_note": "2026-11-01 完成后补录 scope、training_steps 与外层执行返回的 exit_code=0（session 29902）；未重新采样，script_sha256 保留实际运行版本。"
+}

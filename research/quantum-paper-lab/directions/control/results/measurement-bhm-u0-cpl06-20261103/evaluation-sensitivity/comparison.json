@@ -1,0 +1,97 @@
+{
+  "created_at": "2026-11-03T17:45:17.732237+00:00",
+  "command": [
+    "scripts/diagnose_measurement_policy.py",
+    "results/measurement-bhm-u0-cpl06-20261103"
+  ],
+  "task": "bhm",
+  "completed_updates": 20000,
+  "evaluation_seed": 100042,
+  "episodes": 1000,
+  "source_sha256": {
+    "settings.json": "eccd8bdb40ac6a96d28506691dca698a274d33977bad5a6ea35fc41aba01d410",
+    "checkpoint.msgpack": "3f3315419a080a8927a9fa4059bc5ae0e599f0f1b77e69d484735475f2e362e6",
+    "evaluation.npz": "1c413513745f512a81ec43daec5a04b7c9a7ea5992259e4d30634d242b87c924"
+  },
+  "sampled_replay_max_abs_difference": {
+    "control": 0.0,
+    "energy": 0.0,
+    "fidelity": 0.0,
+    "reward": 0.0
+  },
+  "groups": {
+    "all": {
+      "sampled": {
+        "episodes": 1000,
+        "energy_mean": -6.1406198935508725,
+        "fidelity_mean": 0.863243758179131,
+        "fidelity_sd": 0.2354410726160259,
+        "fidelity_median": 0.9561353921890259,
+        "below_50_count": 93,
+        "above_99_count": 12
+      },
+      "mean_action": {
+        "episodes": 1000,
+        "energy_mean": -6.23675569498539,
+        "fidelity_mean": 0.9015911655064174,
+        "fidelity_sd": 0.1966018117747589,
+        "fidelity_median": 0.9741317629814148,
+        "below_50_count": 59,
+        "above_99_count": 87
+      },
+      "paired_fidelity_change_mean": 0.03834740732728642,
+      "paired_fidelity_change_se": 0.004551176532645834
+    },
+    "no_defect": {
+      "sampled": {
+        "episodes": 900,
+        "energy_mean": -6.238387513955434,
+        "fidelity_mean": 0.8940204173688673,
+        "fidelity_sd": 0.189289776736998,
+        "fidelity_median": 0.9589827656745911,
+        "below_50_count": 52,
+        "above_99_count": 12
+      },
+      "mean_action": {
+        "episodes": 900,
+        "energy_mean": -6.324672873020172,
+        "fidelity_mean": 0.9294717768385696,
+        "fidelity_sd": 0.14321867440913424,
+        "fidelity_median": 0.9763558804988861,
+        "below_50_count": 26,
+        "above_99_count": 86
+      },
+      "paired_fidelity_change_mean": 0.03545135946970226,
+      "paired_fidelity_change_se": 0.004644483312097692
+    },
+    "particle_hole": {
+      "sampled": {
+        "episodes": 100,
+        "energy_mean": -5.26071130990982,
+        "fidelity_mean": 0.5862538254715036,
+        "fidelity_sd": 0.38455686708404885,
+        "fidelity_median": 0.7859572470188141,
+        "below_50_count": 41,
+        "above_99_count": 0
+      },
+      "mean_action": {
+        "episodes": 100,
+        "energy_mean": -5.445501092672348,
+        "fidelity_mean": 0.6506656635170475,
+        "fidelity_sd": 0.36484043122758475,
+        "fidelity_median": 0.8529104292392731,
+        "below_50_count": 33,
+        "above_99_count": 1
+      },
+      "paired_fidelity_change_mean": 0.06441183804554385,
+      "paired_fidelity_change_se": 0.01787649109695205
+    }
+  },
+  "interpretation": "Frozen final checkpoint; paired local evaluation sensitivity, not an author setting.",
+  "limitations": [
+    "The author evaluation action rule is not specified.",
+    "Both modes share initial states and Gaussian draws, but observations change with actions.",
+    "The paired standard error excludes training-seed variability.",
+    "Primary evaluation and checkpoint are unchanged; no selection or new training."
+  ]
+}

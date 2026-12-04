@@ -1,0 +1,63 @@
+{
+  "experiment": {
+    "id": "rearrangement-assignment",
+    "direction": "rearrangement",
+    "environment": ".venv-rl",
+    "script": "scripts/run_assignment.py",
+    "scope": "SciPy 矩形最小费用匹配，保留原子不足输入"
+  },
+  "status": "passed",
+  "exit_code": 0,
+  "failure_reason": null,
+  "elapsed_seconds": 2.7143173340009525,
+  "command": [
+    "research/quantum-paper-lab/directions/rearrangement/.venv-rl/bin/python",
+    "research/quantum-paper-lab/directions/rearrangement/scripts/run_assignment.py",
+    "--output",
+    "research/quantum-paper-lab/directions/rearrangement/results/assignment-20261027/metrics.json"
+  ],
+  "timestamp_utc": "2026-10-27T09:56:25.408518+00:00",
+  "environment": {
+    "python": "3.11.15",
+    "machine": "arm64",
+    "packages": {
+      "filelock": "4.2.4",
+      "cloudpickle": "3.1.2",
+      "kiwisolver": "1.5.1",
+      "packaging": "26.3",
+      "scipy": "1.13.1",
+      "networkx": "3.6.1",
+      "contourpy": "1.3.3",
+      "numpy": "1.26.4",
+      "tzdata": "2026.5",
+      "pillow": "13.0.0",
+      "mpmath": "1.3.0",
+      "torch": "2.5.1",
+      "fsspec": "2026.9.0",
+      "stable_baselines3": "2.7.1",
+      "matplotlib": "3.11.2",
+      "cycler": "0.12.1",
+      "Jinja2": "3.1.6",
+      "Farama-Notifications": "0.0.6",
+      "pandas": "3.0.6",
+      "sympy": "1.13.1",
+      "typing_extensions": "4.16.0",
+      "MarkupSafe": "3.0.4",
+      "fonttools": "4.67.0",
+      "python-dateutil": "3.0.0",
+      "gymnasium": "1.2.3",
+      "pyparsing": "3.3.3",
+      "six": "1.17.0"
+    }
+  },
+  "paper_reproduced": false,
+  "script_sha256": "a31c40635e48b91b36b06f3c76608af69c68f255253651f40c2e5d546212515f",
+  "adapter_sha256": {
+    "scripts/build_hipars.py": "9e7d7a0f0b3b61177e3a60eb513563b596869474eb3d35951e264e68420e8990",
+    "scripts/fetch_openmp.py": "7987161ebe8b69a8797dcad2fe01a41b76478336c55c408d60b7bc9e0b676b5e",
+    "scripts/ppo_environment.py": "166a99afaccb4ee66f13932df15cb02ead2f5fb7d4b9633b083096a815a7fae4",
+    "scripts/run_assignment.py": "a31c40635e48b91b36b06f3c76608af69c68f255253651f40c2e5d546212515f",
+    "scripts/run_baseline.py": "7b748e3ac71e5f9a260ef4cd4a21df09deeddf25cb978ab1ab0e31ab28c433b2",
+    "scripts/run_ppo.py": "59bd634023f63224ede5e3197c0e265a0514dc744abf4573aee37a3ec3826952"
+  }
+}

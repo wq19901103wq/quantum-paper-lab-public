@@ -1,0 +1,366 @@
+# AI × 量子计算逐篇书目
+
+本专题共 101 篇。其中 73 篇直接研究 AI 与量子计算的交叉问题，包括 68 篇用 AI 研究量子问题、5 篇研究量子机器学习。其余 28 篇提供传统算法、实验平台或相邻研究的参照。本专题中有 36 篇进入[实现登记表](../PAPERS.md)，可查代码和运行进展。
+
+按研究任务浏览，每篇列出方法、原文和阅读范围。有本地解读或实现对照时，可从条目直接打开。
+
+AI 可按一个或多个任务查找同一篇论文。例如在研究目录运行以下命令，可列出直接研究神经解码的论文。主题 ID、出处与收录范围见 [Agent 指南](AGENT_GUIDE.md#找-ai-与量子计算论文)。
+
+```sh
+jq -r '.topics[] | select(.id=="ai-quantum-papers") | .relations[] | select(.task_ids | index("neural-decoding")) | [.catalog,.id,.reason] | @tsv' catalog/knowledge.json
+```
+
+## AI × 量子计算论文（73 篇）
+
+### 神经解码
+
+- [Learning high-accuracy error decoding for quantum processors](https://www.nature.com/articles/s41586-024-08148-8)。AlphaQubit 用循环 Transformer 从表面码测量记录预测逻辑错误。Sycamore 处理器的数据与更大码距的模拟要分开比较。
+  材料范围：正文摘录 · `alphaqubit` · [实现登记](../directions/qec/PAPERS.md#learning-high-accuracy-error-decoding-for-quantum-processors) · [AlphaQubit 神经解码精读](NEURAL_DECODING_ALPHAQUBIT.md) · [AlphaQubit 仿真实现对照](../directions/qec/ALPHAQUBIT_COMPARISON.md)
+
+- [Rethink the Role of Neural Decoders in Quantum Error Correction](https://arxiv.org/abs/2605.12046)。用相同噪声和码距比较神经解码器与匹配算法，可用于选择训练和评估基线。
+  材料范围：正文摘录 · `arxiv:2605.12046` · [实现登记](../directions/qec/PAPERS.md#rethink-the-role-of-neural-decoders-in-quantum-error-correction) · [神经解码器软件基准：作者实现与历史结果](../directions/qec/NEURAL_DECODERS_COMPARISON.md)
+
+- [Efficient and Universal Neural-Network Decoder for Stabilizer-Based Quantum Error Correction](https://arxiv.org/abs/2502.19971)。GraphQEC 把稳定子综合征表示成图，研究跨码的图神经网络解码。
+  材料范围：正文摘录 · `arxiv:2502.19971` · [实现登记](../directions/qec/PAPERS.md#efficient-and-universal-neural-network-decoder-for-stabilizer-based-quantum-error-correction) · [GraphQEC 作者网络与 BP+OSD](../directions/qec/GRAPHQEC_COMPARISON.md)
+
+- [ADAPTIVE REINFORCEMENT LEARNING FOR QUANTUM ERROR CORRECTION UNDER NON-STATIONARY NOISE: A CONTINUAL/META-RL FRAMEWORK FOR DRIFT-ROBUST DECODING](https://doi.org/10.34218/ijcet_17_05_007)。用持续学习和元强化学习在非平稳噪声下调节解码策略，结论限于所评估的模拟。
+  材料范围：正文摘录 · `doi:10.34218/ijcet_17_05_007` · [实现登记](../directions/qec/PAPERS.md#adaptive-reinforcement-learning-for-quantum-error-correction-under-non-stationary-noise-a-continualmeta-rl-framework-for-drift-robust-decoding) · 相关任务：噪声与纠错
+
+- [A unified framework for calibration, decoding and resource-aware processing in hybrid quantum–classical machine learning](https://doi.org/10.1098/rsos.260812)。QCOP 联合校准、分层综合征解码与观测量压缩。公开演示中的 CNN/GRU 未训练，不能用其错误率验证论文结果。
+  材料范围：正文摘录 · `doi:10.1098/rsos.260812` · [实现登记](../directions/qec/PAPERS.md#a-unified-framework-for-calibration-decoding-and-resource-aware-processing-in-hybrid-quantumclassical-machine-learning) · 相关任务：噪声与纠错
+
+- [Scalable neural decoders for practical real-time quantum error correction](https://www.nature.com/articles/s41534-026-01403-y)。Mamba 状态空间模型用于实时解码，与 Transformer 比较。Sycamore 存储实验的数据和计入解码延迟的模拟分别评估。
+  材料范围：本次核对出版社正式摘要，尚未逐节阅读全文 · `doi:10.1038/s41534-026-01403-y`
+
+- [Fast and accurate neural triage decoding of ultra-high-rate quantum LDPC codes](https://arxiv.org/abs/2610.40490)。用综合征一致性分配计算量，神经消息传递先处理局部错误，再按需迭代修复高码率 qLDPC 码。
+  材料范围：依据观察站保存的原论文摘要归类；全文、数据与实现情况需另查 · `arxiv:2610.40490`
+
+- [Discovering correlated error mechanisms: data-driven augmentation of detector error models improving decoding](https://arxiv.org/abs/2611.06605)。从探测事件的相关统计学习遗漏的错误机制，补充探测器错误模型 DEM，改善下游解码先验。
+  材料范围：依据观察站保存的原论文摘要归类；全文、数据与实现情况需另查 · `arxiv:2611.06605` · 相关任务：噪声与纠错
+
+- [Machine-learning decoders for fusion-based quantum computing in real time](https://arxiv.org/abs/2611.13630)。在基于光子融合的量子计算中研究机器学习解码与实时处理。
+  材料范围：依据观察站保存的原论文摘要归类；全文、数据与实现情况需另查 · `arxiv:2611.13630`
+
+- [Decomposing neural decoders: an exactly-anchored benchmark for quantum error correction](https://doi.org/10.1088/2058-9565/aebd16)。用精确最大似然解码标定可达参照，比较 MLP、匹配等解码器。论文里的 ML 指最大似然。
+  材料范围：依据观察站保存的原论文摘要归类；全文、数据与实现情况需另查 · `doi:10.1088/2058-9565/aebd16`
+
+- [Scaling classical hardware for accurate real-time quantum error correction](https://arxiv.org/abs/2611.26447)。Rapids 在 FPGA 上做流式实时神经解码，比较延迟、准确率与实现规模。
+  材料范围：依据观察站保存的原论文摘要归类；全文、数据与实现情况需另查 · `arxiv:2611.26447`
+
+- [Scaling Laws for Neural Quantum Error Decoding](https://arxiv.org/abs/2612.02250)。研究物理噪声和码结构对循环神经网络 RNN 解码器容量的影响，据此选择候选网络宽度。
+  材料范围：依据观察站保存的原论文摘要归类；全文、数据与实现情况需另查 · `arxiv:2612.02250`
+
+- [SAQ: Stabilizer-Aware Quantum Error Correction Decoder](https://arxiv.org/html/2512.08914v2)。SAQ 用双流 Transformer 预测错误并用稳定子约束的 CPND 后处理。
+  材料范围：正文§3–6、附录A部分、B关键算法及D–F。双流Transformer、逻辑类与CPND，Fig.5 code-capacity阈值、Fig.6电路噪声及Table1时间；训练样本总量描述不自洽，计时batch与后处理范围未明确 · `saq-decoder-v2` · [SAQ 神经解码：用逻辑类别和约束修正组织学习](NEURAL_DECODING_SAQ.md)
+
+- [Quantum error correction below the surface code threshold](https://pmc.ncbi.nlm.nih.gov/articles/PMC11864966/)。Willow 表面码存储将离线神经解码与匹配算法对照。实时路径使用另一套解码器，不能把离线准确率与实时延迟合并。
+  材料范围：Real-time decoding 与 Fig. 4；用于区分流式处理、软件响应与未实施的反馈，不作为中性原子同任务基线。 正文及 Fig. 1、4 区分离线神经解码与实时解码 · `surface-code-realtime-google` · [中性原子实时解码的适用条件](NEUTRAL_ATOM_REALTIME_DECODING.md) · 相关任务：噪声与纠错
+
+### 冷原子优化器
+
+- [Reinforcement learning in cold atom experiments](https://www.nature.com/articles/s41467-024-52775-8)。用强化学习调节磁光阱（MOT）实验控制量，比较策略在冷原子实验中的表现。
+  材料范围：正文摘录 · `https://www.nature.com/articles/s41467-024-52775-8` · [实现登记](../directions/control/PAPERS.md#reinforcement-learning-in-cold-atom-experiments) · [MOT 作者仿真与 DDPG 移植](../directions/control/COLD_ATOM_COMPARISON.md) · 相关任务：量子控制
+
+- [Magnetic field regression using artificial neural networks for cold atom experiments](https://arxiv.org/abs/2305.18822)。用人工神经网络回归估计冷原子实验中的磁场，检索词包括磁场补偿和 ANN。
+  材料范围：全文 · `arxiv:2305.18822` · [实现登记](../directions/control/PAPERS.md#magnetic-field-regression-using-artificial-neural-networks-for-cold-atom-experiments) · [静态磁场回归实现条件](../directions/control/MAGNETIC_REGRESSION_COMPARISON.md) · 相关任务：量子表征与态层析
+
+- [Review and experimental benchmarking of machine learning algorithms for efficient optimization of cold atom experiments](https://arxiv.org/abs/2312.13397)。在冷原子实验中比较多种机器学习优化器，可查实验预算、目标及传统优化参照。
+  材料范围：正文摘录 · `arxiv:2312.13397` · [实现登记](../directions/control/PAPERS.md#review-and-experimental-benchmarking-of-machine-learning-algorithms-for-efficient-optimization-of-cold-atom-experiments) · [冷原子优化器：论文与本地带噪对照](../directions/control/OPTIMIZER_BENCHMARK_COMPARISON.md) · 相关任务：AI 自动实验
+
+### 成像与读出
+
+- [Creation of a tweezer array for cold atoms utilizing a generative neural network](https://arxiv.org/abs/2401.06014)。用生成神经网络求空间光调制器的相位全息图，产生冷原子光镊阵列。
+  材料范围：正文摘录 · `arxiv:2401.06014` · [实现登记](../directions/imaging-readout/PAPERS.md#creation-of-a-tweezer-array-for-cold-atoms-utilizing-a-generative-neural-network) · [AI 全息图生成：参考实现、口径与原文对照](../directions/rearrangement/HOLOGRAM_AI_COMPARISON.md) · 相关任务：原子重排
+
+- [Neural-Network-Assisted Bayesian Qubit Readout at the Single-Photon Level for Scalable Atomic Quantum Processors](https://journals.aps.org/prl/abstract/10.1103/y222-kfxl)。把神经网络与贝叶斯判别结合，从少量探测光子推断原子量子比特状态。
+  材料范围：全文 · `https://journals.aps.org/prl/abstract/10.1103/y222-kfxl` · [实现登记](../directions/imaging-readout/PAPERS.md#neural-network-assisted-bayesian-qubit-readout-at-the-single-photon-level-for-scalable-atomic-quantum-processors) · [神经网络辅助贝叶斯读出](../directions/imaging-readout/BAYESIAN_READOUT_COMPARISON.md)
+
+- [Qubit Readout Discrimination through Fuzzy Clustering](https://doi.org/10.1145/3847660)。用模糊聚类判别量子比特读出信号，比较聚类中心和数据标注条件。
+  材料范围：仅摘要 · `doi:10.1145/3847660` · [实现登记](../directions/imaging-readout/PAPERS.md#qubit-readout-discrimination-through-fuzzy-clustering) · [模糊聚类读出实现条件](../directions/imaging-readout/FUZZY_READOUT_COMPARISON.md)
+
+- [Quantum Data Processing Unit for Neutral-Atom Quantum Computers](https://arxiv.org/abs/2611.17652)。QDPU 在 FPGA 上做中性原子占据与重排。匹配滤波读出、学习式 qLDPC 内核和 GraphMP 排序各有自己的时延口径。
+  材料范围：依据观察站保存的原论文摘要归类；全文、数据与实现情况需另查 · `arxiv:2611.17652` · 相关任务：神经解码、原子重排
+
+- [Compute Before You Digitize: ADC-less Mixed-Signal Processing for Scalable Cryogenic Qubit Readout](https://arxiv.org/abs/2611.23448)。DIRAC 为低温量子比特读出联合训练匹配滤波器和神经网络，结合混合信号处理比较读出保真度与能耗。
+  材料范围：依据观察站保存的原论文摘要归类；全文、数据与实现情况需另查 · `arxiv:2611.23448`
+
+- [Confidence-Aware Discriminative Readout of Neutral-Atom Arrays](https://arxiv.org/abs/2611.30421)。用逻辑回归判别中性原子占据，利用置信度控制误报并研究擦除与阵列组装。
+  材料范围：依据观察站保存的原论文摘要归类；全文、数据与实现情况需另查 · `arxiv:2611.30421` · 相关任务：原子重排
+
+- [Data-driven signal-idler discrimination for faster qubit readout with a traveling-wave parametric amplifier](https://arxiv.org/abs/2611.39023)。把 signal 与 idler 两路读出联合做四维线性判别分析 LDA，比较达到给定保真度所需积分时间。
+  材料范围：依据观察站保存的原论文摘要归类；全文、数据与实现情况需另查 · `arxiv:2611.39023`
+
+### 里德堡控制
+
+- [Intelligent Optimal Control of Rydberg Gates with Incremental-Update Deep Reinforcement Learning](https://arxiv.org/abs/2605.04628)。增量更新的深度强化学习优化里德堡门脉冲，原文门保真度与本地约束见对照。
+  材料范围：正文摘录 · `arxiv:2605.04628` · [实现登记](../directions/control/PAPERS.md#intelligent-optimal-control-of-rydberg-gates-with-incremental-update-deep-reinforcement-learning) · [里德堡 CNOT：IU/TU 参考实现与论文对照](../directions/control/RYDBERG_CONTROL_COMPARISON.md) · 相关任务：量子控制
+
+### 量子控制
+
+- [Deep Reinforcement Learning for Individual Atomic Control and Cooling](https://arxiv.org/abs/2606.30765)。深度强化学习从连续监测的腔透射信号选择反馈动作，使腔中的单原子运动冷却。
+  材料范围：正文摘录 · `arxiv:2606.30765` · [实现登记](../directions/control/PAPERS.md#deep-reinforcement-learning-for-individual-atomic-control-and-cooling) · [单原子腔冷却作者仿真对照](../directions/control/CAVITY_COMPARISON.md)
+
+- [Neural-network-based design and implementation of fast and robust quantum gates](https://doi.org/10.1103/4zzl-qbsf)。用连续时间神经网络设计快速、抗扰的量子门控制脉冲。
+  材料范围：正文摘录 · `doi:10.1103/4zzl-qbsf` · [实现登记](../directions/control/PAPERS.md#neural-network-based-design-and-implementation-of-fast-and-robust-quantum-gates) · [鲁棒量子门两能级训练](../directions/control/ROBUST_GATE_COMPARISON.md)
+
+- [Resource‐Aware Quantum Control Under Noise: Deterministic Protocols and Deep Reinforcement Learning](https://doi.org/10.1002/qute.70483)。在噪声与控制资源限制下比较深度强化学习和确定性控制协议。
+  材料范围：仅摘要 · `doi:10.1002/qute.70483` · [实现登记](../directions/control/PAPERS.md#resourceaware-quantum-control-under-noise-deterministic-protocols-and-deep-reinforcement-learning) · [资源约束量子控制实现条件](../directions/control/RESOURCE_AWARE_COMPARISON.md)
+
+- [Fast machine learning for quantum control of microwave qudits on edge hardware](https://doi.org/10.1007/s42484-026-00455-9)。神经网络快速预测微波多能级 qudit 控制参数，区分推理时延与实现量子门的效果。
+  材料范围：预印本全文 · `doi:10.1007/s42484-026-00455-9` · [实现登记](../directions/control/PAPERS.md#fast-machine-learning-for-quantum-control-of-microwave-qudits-on-edge-hardware) · [微波 qudit SNAP 控制对照](../directions/control/QUDIT_SNAP_COMPARISON.md)
+
+- [High-fidelity quantum gate learning via physics-informed neural networks](https://arxiv.org/abs/2611.03851)。用物理信息神经网络 PINN 学习高保真量子门的控制脉冲。
+  材料范围：依据观察站保存的原论文摘要归类；全文、数据与实现情况需另查 · `arxiv:2611.03851`
+
+- [High-precision measurement of level leakage via intelligent coherent control](https://arxiv.org/abs/2611.15031)。用深度 Q 网络 DQN 选择相干控制脉冲，测量量子系统向计算子空间外的泄漏。
+  材料范围：依据观察站保存的原论文摘要归类；全文、数据与实现情况需另查 · `arxiv:2611.15031` · 相关任务：量子表征与态层析
+
+- [Hybrid Remez-Chebyshev FFNN-VMC framework for adiabatic gauge potentials](https://arxiv.org/abs/2612.01471)。反绝热态制备将 Remez–Chebyshev 滤波与神经量子态结合，研究泄漏界、近似误差和有限尺寸测试。
+  材料范围：依据观察站保存的原论文摘要归类；全文、数据与实现情况需另查 · `arxiv:2612.01471`
+
+### 原子重排
+
+- [AI-Enabled Rapid Assembly of Thousands of Defect-Free Neutral Atom Arrays with Constant-time-overhead](https://arxiv.org/abs/2412.14647)。AI 全息计算配合并行搬运组装中性原子阵列，分别看计算开销与实验搬运时间。
+  材料范围：正文摘录 · `arxiv:2412.14647` · [实现登记](../directions/rearrangement/PAPERS.md#ai-enabled-rapid-assembly-of-thousands-of-defect-free-neutral-atom-arrays-with-constant-time-overhead) · 相关任务：成像与读出
+
+- [Towards Real-Time Neutral Atom Array Assembly via Unsupervised Hologram Generation and Path Optimization](https://ojs.aaai.org/index.php/AAAI/article/view/39967)。Fourier U-Net 无监督生成全息图，并与路径优化结合组装目标原子阵列。
+  材料范围：正文摘录 · `https://ojs.aaai.org/index.php/AAAI/article/view/39967` · [实现登记](../directions/rearrangement/PAPERS.md#towards-real-time-neutral-atom-array-assembly-via-unsupervised-hologram-generation-and-path-optimization) · [生成网络光镊阵列实现条件](../directions/imaging-readout/UNET_TWEEZERS_COMPARISON.md) · 相关任务：成像与读出
+
+- [An Algorithm for Fast Assembling Large-Scale Defect-Free Atom Arrays](https://arxiv.org/abs/2604.08669)。用图神经网络 GNN 与拍卖指派算法为大规模原子阵列规划搬运。
+  材料范围：正文摘录 · `arxiv:2604.08669` · [实现登记](../directions/rearrangement/PAPERS.md#an-algorithm-for-fast-assembling-large-scale-defect-free-atom-arrays) · [大规模快速组装实现条件](../directions/rearrangement/FAST_ASSEMBLY_COMPARISON.md)
+
+- [Machine learning-enhanced optical tweezers for defect-free rearrangement](https://arxiv.org/abs/2401.04893)。训练 PPO 强化学习策略决定光镊原子重排动作，按初始占据和目标阵列评估。
+  材料范围：正文摘录 · `arxiv:2401.04893` · [实现登记](../directions/rearrangement/PAPERS.md#machine-learning-enhanced-optical-tweezers-for-defect-free-rearrangement) · [PPO 方法与原文结果对照](../directions/rearrangement/PPO_METHOD_COMPARISON.md)
+
+- [Rearrangement of Single Atoms by Solving Assignment Problems via Convolutional Neural Network](https://inspirehep.net/files/27f467c317b229764f23aa7a84dcbae1)。卷积神经网络 CNN 学习原子到目标格点的指派，关联移动距离及指派可行性。
+  材料范围：正文摘录 · `https://inspirehep.net/files/27f467c317b229764f23aa7a84dcbae1` · [实现登记](../directions/rearrangement/PAPERS.md#rearrangement-of-single-atoms-by-solving-assignment-problems-via-convolutional-neural-network) · [CNN 分配：参考实现、口径与原文对照](../directions/rearrangement/CNN_COMPARISON.md)
+
+### 噪声与纠错
+
+- [Reinforcement learning control of quantum error correction](https://www.nature.com/articles/s41586-026-10759-2)。在 Willow 纠错任务中用强化学习调校物理控制及解码参数，解码器调参与神经解码是两类任务。
+  材料范围：正文摘录 · `arxiv:2511.08493` · [实现登记](../directions/control/PAPERS.md#reinforcement-learning-control-of-quantum-error-correction) · [RL 控制量子纠错：正式对照实验（漂移频率临界值）](../directions/qec/QEC_RL_STEERING_COMPARISON.md) · 相关任务：神经解码
+
+- [Real-time noise adaptive quantum error correction by multi-agent learning](https://doi.org/10.1088/2058-9565/aebdc4)。用多智能体强化学习发现编码、综合征和恢复策略，结合 bandit 选择应对噪声漂移。
+  材料范围：依据观察站保存的原论文摘要归类；全文、数据与实现情况需另查 · `doi:10.1088/2058-9565/aebdc4`
+
+- [Reinforcement Learning Control of Information Erasure in Quantum Error Correction](https://arxiv.org/abs/2611.38575)。PPO 学习何时测综合征、擦除信息和执行纠错，在逻辑错误与热力学代价间取舍。
+  材料范围：依据观察站保存的原论文摘要归类；全文、数据与实现情况需另查 · `arxiv:2611.38575`
+
+### 量子表征与态层析
+
+- [Quantum parameter estimation with uncertainty quantification from continuous measurement data using neural network ensembles](https://doi.org/10.1088/1361-6455/aeb055)。用神经网络深度集成从连续测量记录估计量子系统参数，同时估计预测不确定性。
+  材料范围：正文摘录 · `doi:10.1088/1361-6455/aeb055` · [实现登记](../directions/imaging-readout/PAPERS.md#quantum-parameter-estimation-with-uncertainty-quantification-from-continuous-measurement-data-using-neural-network-ensembles) · [连续测量集成估计对照](../directions/imaging-readout/ENSEMBLE_COMPARISON.md) · 相关任务：测量反馈与 GHZ
+
+- [Born-rule physics-informed spiking neural networks for shot-noise-aware quantum state tomography](https://link.springer.com/article/10.1007/s10489-026-07546-x)。BR-PISNN 按 Born 规则把每次测量建模为 Bernoulli 脉冲，用物理约束脉冲神经网络做量子态层析。在 2–5 比特上评估，能耗为运算模型估算。
+  材料范围：本次核对出版社正式摘要，尚未逐节阅读全文 · `doi:10.1007/s10489-026-07546-x`
+
+- [Experimental Observation of Error-Resilience Phase Transition on Superconducting Quantum Processor](https://arxiv.org/abs/2610.38148)。在 IBM 处理器的随机编码实验中，用高斯过程回归联合拟合三个序参量的有限尺寸标度，估计抗噪相变点。
+  材料范围：依据观察站保存的原论文摘要归类；全文、数据与实现情况需另查 · `arxiv:2610.38148` · 相关任务：噪声与纠错
+
+- [Adaptive Hamiltonian Identification via Quantum Reinforcement Learning under Non-Stationary Dynamics](https://arxiv.org/abs/2611.26241)。用带 GRU 记忆的量子强化学习跟踪漂移的哈密顿量参数，与量子图循环网络比较。
+  材料范围：依据观察站保存的原论文摘要归类；全文、数据与实现情况需另查 · `arxiv:2611.26241`
+
+- [Theory-Informed Quantum Error Mitigation for Shor Order Finding with Fourier Neural Operators](https://arxiv.org/abs/2611.32923)。用傅里叶神经算子 FNO 校正量子电路含噪输出分布，以分布误差和阶查找结果评估。
+  材料范围：依据观察站保存的原论文摘要归类；全文、数据与实现情况需另查 · `arxiv:2611.32923`
+
+- [Stationary points of sliced $\mathcal W_1$ tomography with neural quantum states: finite and infinite width for networks of Gaussian units with trainable centers](https://arxiv.org/abs/2611.40603)。用可训练中心的高斯神经量子态研究连续变量层析，分析切片 Wasserstein 损失的驻点与有限宽度误差。
+  材料范围：依据观察站保存的原论文摘要归类；全文、数据与实现情况需另查 · `arxiv:2611.40603`
+
+- [Measurement-Aligned Neural Quantum Tomography: Phase Identifiability and Structured-State Reconstruction](https://arxiv.org/abs/2611.41061)。用局部 Pauli 测量拟合神经量子态并识别 GHZ 相位，同时比较利用结构先验的直接估计。
+  材料范围：依据观察站保存的原论文摘要归类；全文、数据与实现情况需另查 · `arxiv:2611.41061`
+
+- [Scalable parameter estimation of open quantum systems using encoder-decoder architectures](https://arxiv.org/abs/2612.03352)。用编码器–解码器从稀疏动力学时间序列估计开放量子系统的哈密顿量与耗散参数。
+  材料范围：依据观察站保存的原论文摘要归类；全文、数据与实现情况需另查 · `arxiv:2612.03352`
+
+### 编译
+
+- [Reinforcement learning for ion shuttling on trapped-ion quantum computers](https://doi.org/10.1103/b7ck-8wh4)。RLIonS 用强化学习为离子阱量子计算机安排离子输运。
+  材料范围：正文摘录 · `doi:10.1103/b7ck-8wh4` · [实现登记](../directions/compilation/PAPERS.md#reinforcement-learning-for-ion-shuttling-on-trapped-ion-quantum-computers) · [RLIonS 作者结果表重算](../directions/compilation/RLIONS_COMPARISON.md) · 相关任务：量子控制
+
+- [Reinforcement learning for adaptive composition of quantum circuit optimisation passes](https://doi.org/10.1088/2632-2153/aeb2a2)。用强化学习按输入电路选择编译优化 pass 的执行顺序。
+  材料范围：正文摘录 · `doi:10.1088/2632-2153/aeb2a2` · [实现登记](../directions/compilation/PAPERS.md#reinforcement-learning-for-adaptive-composition-of-quantum-circuit-optimisation-passes) · [自适应量子电路编译：论文与参考实现](../directions/compilation/ADAPTIVE_COMPILATION_COMPARISON.md)
+
+- [Qubrio: High-Performance Quantum Compilation via Multi-Agent LLM Collaboration](https://arxiv.org/abs/2611.02269)。Qubrio 让多个大语言模型智能体协作搜索量子电路编译方案。
+  材料范围：依据观察站保存的原论文摘要归类；全文、数据与实现情况需另查 · `arxiv:2611.02269`
+
+- [Agentic AI for Discovering Fault-Tolerant Quantum Circuits](https://arxiv.org/abs/2611.18504)。AI 智能体生成并筛选容错逻辑量子电路。
+  材料范围：依据观察站保存的原论文摘要归类；全文、数据与实现情况需另查 · `arxiv:2611.18504` · 相关任务：噪声与纠错
+
+- [CREST: A Hardware-Aware GNN-Based Framework for High-Fidelity and Robust Superconducting Quantum Compilation](https://arxiv.org/abs/2611.24886)。CREST 用图神经网络 GNN 结合校准数据，为电路选择超导处理器上的执行区域。
+  材料范围：依据观察站保存的原论文摘要归类；全文、数据与实现情况需另查 · `arxiv:2611.24886`
+
+- [Reducing RSA-2048 Factoring Resources Below One Billion Toffolis via LLM-Driven Verifiable Quantum Compilation](https://arxiv.org/abs/2611.31158)。让大语言模型辅助生成量子算术电路，配合独立验证与资源计数评估编译结果。
+  材料范围：依据观察站保存的原论文摘要归类；全文、数据与实现情况需另查 · `arxiv:2611.31158`
+
+- [Multimodal Generative Quantum Circuit Optimization with Verifier-Guided Reinforcement Learning](https://arxiv.org/abs/2611.35822)。用验证器引导强化学习优化量子电路，分别看等价性、门数及课程学习的泛化范围。
+  材料范围：依据观察站保存的原论文摘要归类；全文、数据与实现情况需另查 · `arxiv:2611.35822`
+
+- [Curriculum Learning-Based Agent for Approximate Quantum State Preparation](https://arxiv.org/abs/2612.05973)。用课程学习和 PPO 逐门构造近似态制备电路，在目标保真度和门数之间取舍。
+  材料范围：依据观察站保存的原论文摘要归类；全文、数据与实现情况需另查 · `arxiv:2612.05973` · 相关任务：量子控制
+
+### 测量反馈与 GHZ
+
+- [Experiment-compatible measurement-feedback quantum state preparation with reinforcement learning](https://doi.org/10.1088/0256-307x/43/11/110602)。用 PPO 根据连续测量结果选择反馈动作，研究 GHZ 和 Bose–Hubbard 态制备。
+  材料范围：全文与补充材料 · `doi:10.1088/0256-307x/43/11/110602` · [实现登记](../directions/control/PAPERS.md#experiment-compatible-measurement-feedback-quantum-state-preparation-with-reinforcement-learning) · [测量反馈与 GHZ：初态停滞的机制与限制](MEASUREMENT_FEEDBACK_GHZ.md) · [测量反馈态制备对照](../directions/control/MEASUREMENT_FEEDBACK_COMPARISON.md) · 相关任务：量子控制
+
+- [Quantum feedback control with a transformer neural network architecture](https://arxiv.org/html/2411.19253v2)。Transformer 根据测量历史选择量子反馈动作，含非马尔可夫环境和多体任务。
+  材料范围：正文及附录A–E相关内容：TLS监督反馈、非马尔可夫历史、多体IR-DT，Fig.2/3及Tables 1/2。v1不含同样的多体任务；训练数据需索取，任务预算与公开脚本尚未完整对应 · `transformer-feedback-v2` · [Transformer 测量反馈：学习控制历史，也要分清训练目标](TRANSFORMER_FEEDBACK.md) · 相关任务：量子控制
+
+- [Preparing Quantum States by Measurement-feedback Control with Bayesian Optimization](https://arxiv.org/abs/2212.02336v2)。Wu、Yao、Zhang 用贝叶斯优化选测量与反馈算符参数，制备 Bose–Hubbard 低能态。本地报告记录了固定反馈参照及参数扫描。
+  材料范围：核对 v2 摘要和已有测量反馈对照报告。报告中的固定反馈和扫描未复现原文的贝叶斯优化预算 · `arxiv:2212.02336` · [测量反馈态制备对照](../directions/control/MEASUREMENT_FEEDBACK_COMPARISON.md) · 相关任务：量子控制
+
+### AI 自动实验
+
+- [Collaborative AI agents for autonomous experimental research with solid-state quantum spins](https://arxiv.org/abs/2610.40589)。多个 AI 智能体在固态量子自旋实验中协作，选择实验、解释测量并修改后续协议。
+  材料范围：依据观察站保存的原论文摘要归类；全文、数据与实现情况需另查 · `arxiv:2610.40589`
+
+- [AI Scientist Discovered Robust Quantum Control](https://arxiv.org/abs/2611.21765)。QORA 多智能体在金刚石 NV 自旋系综上搜索与校准鲁棒脉冲序列，通过实验测量相干时间。
+  材料范围：依据观察站保存的原论文摘要归类；全文、数据与实现情况需另查 · `arxiv:2611.21765` · 相关任务：量子控制
+
+- [Cqlib: A High-Performance Software Stack for Quantum Computing](https://arxiv.org/abs/2611.29983)。Cqlib 的 Skills 和 MCP 接口支持智能体生成量子程序、调用后端并按结果迭代。软件栈基准与智能体效果要分别解读。
+  材料范围：依据观察站保存的原论文摘要归类；全文、数据与实现情况需另查 · `arxiv:2611.29983` · 相关任务：编译
+
+- [Agent-Based Autonomous Calibration and Control of a Neutral-Atom Quantum Processor](https://arxiv.org/abs/2611.36787)。智能体参与中性原子处理器的校准与控制，覆盖单比特门、里德堡光束对准和双比特门优化。
+  材料范围：依据观察站保存的原论文摘要归类；全文、数据与实现情况需另查 · `arxiv:2611.36787` · 相关任务：里德堡控制
+
+- [qibocal-mcp: connecting LLM agents to an open-source calibration framework for superconducting qubits](https://arxiv.org/abs/2612.01515)。qibocal-mcp 让 LLM 智能体调用超导量子比特校准流程，记录操作员监督下的重校和故障诊断案例。
+  材料范围：依据观察站保存的原论文摘要归类；全文、数据与实现情况需另查 · `arxiv:2612.01515`
+
+- [Fully autonomous tuning of a spin qubit](https://www.nature.com/articles/s41928-025-01562-4)。全自动自旋量子比特调参，用候选搜索树、贝叶斯优化和 CNN 从器件测量推进到 Rabi 振荡。
+  材料范围：正式版方法、性能、讨论、Table 1 与 Extended Data Fig. 5；正式版与 arXiv:2402.03931 首版分开。另读 PMC13035472 全文及附件列表，仅列补充 PDF，未列独立 Source Data。对照归档的指定拟合及全部计时，保留正式表行与 GUID、补测选择和计时边界未对齐的部分。ED5 上排仿真、下排实测；仍未找到对应生成模型、完整参数和原始数组。Rabi 振荡不是门保真度 · `autonomous-spin-tuning-paper` · [自旋量子比特全自动调参：从零栅压到 Rabi 振荡](AUTONOMOUS_SPIN_TUNING.md) · 相关任务：冷原子优化器
+
+- [Automating quantum computing laboratory experiments with an agent-based AI framework](https://doi.org/10.1016/j.patter.2025.101372)。k-agents 用语言模型智能体把自然语言实验计划转换为可执行的量子实验步骤并判断结果。
+  材料范围：通过正式 PDF 与 Europe PMC XML 阅读正文。翻译 AST 基准、合成图判断与真实设备演示分别解释；GHZ 演示不是本地连续测量反馈任务。未调用模型 API · `k-agents-paper` · [k-agents：用已有实验能力组织自动实验](K_AGENTS_LAB_AUTOMATION.md)
+
+- [Deep reinforcement learning for efficient measurement of quantum devices](https://www.nature.com/articles/s41534-021-00434-x)。深度强化学习决定量子点栅压图的下一个采样位置，以较少测量寻找偏压三角形。
+  材料范围：正文 pp. 1–8、Fig. 1–5；区分在线设备实验和原测量图离线回放，分位数与块数不能改写为置信区间和时间。未取得补充全文或重算图表 · `active-quantum-measurement-paper` · [DRL 主动测量：用较少采集找到量子点目标区域](ACTIVE_QUANTUM_MEASUREMENT.md) · 相关任务：成像与读出
+
+### 量子机器学习
+
+- [Beauty and charm jet identification with end-to-end training on a superconducting quantum processor](https://arxiv.org/abs/2611.16607)。在超导处理器上端到端训练量子模型识别重味喷注，用于查量子机器学习的分类应用。
+  材料范围：依据观察站保存的原论文摘要归类；全文、数据与实现情况需另查 · `arxiv:2611.16607`
+
+- [Generative Models using Multi-layer Quantum Extreme Learning Machines](https://arxiv.org/abs/2611.20139)。用多层量子极限学习机（quantum extreme learning machine）构造生成模型。
+  材料范围：依据观察站保存的原论文摘要归类；全文、数据与实现情况需另查 · `arxiv:2611.20139`
+
+- [Restoring quantum neural network trainability through reusable calibration](https://arxiv.org/abs/2611.21748)。用可复用的参考电路校准恢复含噪量子神经网络 QNN 的可训练性，比较特征、导数和分类效果。
+  材料范围：依据观察站保存的原论文摘要归类；全文、数据与实现情况需另查 · `arxiv:2611.21748`
+
+- [Topological Quantum Reservoir Computing](https://arxiv.org/abs/2611.24013)。拓扑量子储备池计算（quantum reservoir computing）利用可访问的边界存储处理时间序列。
+  材料范围：依据观察站保存的原论文摘要归类；全文、数据与实现情况需另查 · `arxiv:2611.24013`
+
+- [Quantum-Enhanced RainNet: A Hybrid Quantum-Classical Framework for Pixel-Level Segmentation of Hourly Heavy-Rainfall Events](https://arxiv.org/abs/2612.00839)。RainNet 结合量子和经典模块做强降雨像素分割，区分模拟评估与量子处理器推理。
+  材料范围：依据观察站保存的原论文摘要归类；全文、数据与实现情况需另查 · `arxiv:2612.00839`
+
+### 中性原子解码
+
+- [A fault-tolerant neutral-atom architecture for universal quantum computation](https://pmc.ncbi.nlm.nih.gov/articles/PMC12727508/)。在中性原子逻辑存储实验中，神经解码器用综合征和原子丢失信息判断逻辑错误；有公开归档的离线推理与比较。
+  材料范围：正文摘录 · `doi:10.1038/s41586-025-09848-5` · [实现登记](../directions/qec/PAPERS.md#a-fault-tolerant-neutral-atom-architecture-for-universal-quantum-computation) · [中性原子神经解码的适用条件](NEUTRAL_ATOM_DECODING.md) · [中性原子解码：作者结果重算与轮数仿真](../directions/qec/NEUTRAL_ATOM_DECODING_COMPARISON.md) · 相关任务：神经解码
+
+## 量子论文的基线与相邻研究（28 篇）
+
+### 成像与读出的参照文献
+
+- [Deep learning for optical tweezers](https://onlinelibrary.wiley.com/doi/10.1515/nanoph-2024-0013)。光镊中的深度学习综述，覆盖粒子检测、追踪和操控，适合查相邻领域的方法。
+  材料范围：正文摘录 · `https://onlinelibrary.wiley.com/doi/10.1515/nanoph-2024-0013` · [实现登记](../directions/imaging-readout/PAPERS.md#deep-learning-for-optical-tweezers) · 相关任务：原子重排
+
+- [Comparison of Atom Detection Algorithms for Neutral Atom Quantum Computing](https://arxiv.org/abs/2409.16856)。对照点扩散函数 PSF 拟合等原子占据检测方法，适合给学习式读出选择传统基线。
+  材料范围：正文摘录 · `arxiv:2409.16856` · [实现登记](../directions/imaging-readout/PAPERS.md#comparison-of-atom-detection-algorithms-for-neutral-atom-quantum-computing) · [原子检测算法对比：本地模拟实现与原文对照](../directions/imaging-readout/ATOM_DETECTION_COMPARISON.md)
+
+- [Efficient Image Reconstruction Architecture for Neutral Atom Quantum Computing](https://arxiv.org/abs/2603.03149)。FPGA 图像重建架构提供中性原子读出的硬件时序与投影计算参照。
+  材料范围：正文摘录 · `arxiv:2603.03149` · [实现登记](../directions/imaging-readout/PAPERS.md#efficient-image-reconstruction-architecture-for-neutral-atom-quantum-computing) · [作者 HLS 图像重建功能对照](../directions/imaging-readout/FPGA_PROJECTION_COMPARISON.md)
+
+### 中性原子的参照文献
+
+- [Logical quantum processor based on reconfigurable atom arrays](https://www.nature.com/articles/s41586-023-06927-3)。可重构中性原子阵列上的逻辑处理器，为容错操作、原子移动及读出提供平台背景。
+  材料范围：正文摘录 · `https://www.nature.com/articles/s41586-023-06927-3` · [实现登记](../directions/qec/PAPERS.md#logical-quantum-processor-based-on-reconfigurable-atom-arrays) · [中性原子逻辑处理器实验精读](NEUTRAL_ATOM_LOGICAL_EXPERIMENT.md) · 相关任务：噪声与纠错
+
+- [Advances in Quantum Technology: A Comprehensive Survey of Hardware Platforms, Quantum Algorithms, Error Correction, Cryptography, and Emerging Applications Across the Quantum Computing Ecosystem](https://doi.org/10.1922/comdem.v3i6s.18925)。量子计算平台、算法及纠错的综合综述，可按硬件和应用追溯背景资料。
+  材料范围：依据观察站保存的原论文摘要归类；全文、数据与实现情况需另查 · `doi:10.1922/comdem.v3i6s.18925` · 相关任务：噪声与纠错
+
+### 原子重排的参照文献
+
+- [AtomFlow: An End-to-End FPGA-Based Control Architecture for Neutral Atom Quantum Computers](https://arxiv.org/abs/2607.11490)。AtomFlow 用 FPGA 串接中性原子控制流程，可对照占据检测与重排的系统开销。
+  材料范围：正文摘录 · `arxiv:2607.11490` · [实现登记](../directions/rearrangement/PAPERS.md#atomflow-an-end-to-end-fpga-based-control-architecture-for-neutral-atom-quantum-computers) · [AtomFlow作者控制器功能仿真](../directions/rearrangement/ATOMFLOW_COMPARISON.md)
+
+- [Accelerating the Assembly of Defect-Free Atomic Arrays with Maximum Parallelisms](https://doi.org/10.1103/PhysRevApplied.19.054032)。通过最大化并行搬运加速无缺陷阵列组装，为学习式重排提供传统规划对照。
+  材料范围：正文摘录 · `https://doi.org/10.1103/PhysRevApplied.19.054032` · [实现登记](../directions/rearrangement/PAPERS.md#accelerating-the-assembly-of-defect-free-atomic-arrays-with-maximum-parallelisms)
+
+- [Design of an FPGA-Based Neutral Atom Rearrangement Accelerator for Quantum Computing](https://arxiv.org/abs/2411.12401)。FPGA 中性原子重排加速器，用于对照路径规划和调度的硬件开销。
+  材料范围：正文摘录 · `arxiv:2411.12401` · [实现登记](../directions/rearrangement/PAPERS.md#design-of-an-fpga-based-neutral-atom-rearrangement-accelerator-for-quantum-computing)
+
+- [Rapid parallel atomic array assembly method via reduced path-planning algorithm](https://opg.optica.org/oe/fulltext.cfm?uri=oe-33-24-50034)。用精简路径规划进行并行原子阵列组装，可对照原文搬运步骤与规划策略。
+  材料范围：正文摘录 · `https://opg.optica.org/oe/fulltext.cfm` · [实现登记](../directions/rearrangement/PAPERS.md#rapid-parallel-atomic-array-assembly-method-via-reduced-path-planning-algorithm)
+
+- [atommovr: An open-source simulation framework for rearrangement in atomic arrays](https://doi.org/10.22331/q-2026-07-29-2177)。atommovr 在相同仿真框架下比较传统原子重排算法、损耗与搬运时序。
+  材料范围：正文摘录 · `arxiv:2508.02670` · [实现登记](../directions/rearrangement/PAPERS.md#atommovr-an-open-source-simulation-framework-for-rearrangement-in-atomic-arrays) · [atommovr：把重排策略放进相同的时间与损耗模型](ATOMMOVR_REARRANGEMENT.md) · [atommovr 图 4：损耗条件下的原子重排对照](../directions/rearrangement/ATOMMOVR_COMPARISON.md)
+
+- [Low-latency FPGA-based electronic control system for fast preparation of defect-free atom arrays](https://arxiv.org/html/2607.08687v1)。FPGA 触发原子阵列搬运，给出占据检测结束到波形启动的电子响应时间。
+  材料范围：选择性阅读 II–V、Fig. 2/4/5、Table 1：占据检测完成信号到 AWG 重排启动信号的实测电子响应；采用 real-value counts 模式，不含曝光、搬运与冷却，不是 QEC 解码时间。未来估计与其他模式未作实测替代；未确认作者固件或逐次原始时延样本公开入口 · `neutral-atom-fpga-rearrangement-latency` · [中性原子丢失信息的实际到达时间与等待损耗](NEUTRAL_ATOM_WAITING_CONDITIONS.md) · 相关任务：成像与读出
+
+### AI 自动实验的参照文献
+
+- [Neuro-Symbolic Quantum Intelligence for Autonomous Scientific Discovery](https://doi.org/10.62311/nesx/rp3oct-30102026)。神经符号科学发现架构把假设生成、量子或量子启发搜索与贝叶斯实验选择连接起来；文中示例采用假设输入。
+  材料范围：依据观察站保存的原论文摘要归类；全文、数据与实现情况需另查 · `doi:10.62311/nesx/rp3oct-30102026`
+
+- [An AI scientist for autonomous quantum microscopy of magnetic minerals](https://arxiv.org/abs/2611.36672)。AI 科学家使用量子显微镜测量磁性矿物，提供自动量子传感实验的相邻案例。
+  材料范围：依据观察站保存的原论文摘要归类；全文、数据与实现情况需另查 · `arxiv:2611.36672` · 相关任务：量子表征与态层析
+
+### 噪声与纠错的参照文献
+
+- [Adaptive error management for fault-tolerant quantum computing across hardware-level suppression, system-level diagnosis, and real-time decoding](https://doi.org/10.1007/s44464-026-00050-8)。自适应误差管理综述串联硬件抑制、诊断和实时解码，涉及神经解码的时延要求。
+  材料范围：依据观察站保存的原论文摘要归类；全文、数据与实现情况需另查 · `doi:10.1007/s44464-026-00050-8` · 相关任务：神经解码
+
+- [Adaptive Quantum Error Detection and Correction Architecture for Scalable Fault-Tolerant Quantum Computing Systems](https://doi.org/10.62311/nesx/rp2nov-23112026)。按截止时间在解码器间路由，以既有神经解码结果举例，端到端性能仍待实验。
+  材料范围：依据观察站保存的原论文摘要归类；全文、数据与实现情况需另查 · `doi:10.62311/nesx/rp2nov-23112026` · 相关任务：神经解码
+
+- [Parallel window decoding enables scalable fault tolerant quantum computation](https://pmc.ncbi.nlm.nih.gov/articles/PMC10624853/)。并行滑窗解码给出实时系统的分窗和拼接方法，适合比较吞吐和边界处理。
+  材料范围：Europe PMC全文XML中的Sliding window decoding、Parallel window decoding、Fig.3–4和Data availability。已取得正文，未读取全部补充材料；作者列出的Stim电路和数据归档10.5281/zenodo.8422904未取得，未取得完整解码实现或重跑 · `parallel-window-decoding` · [逐轮解码方案及中性原子适用条件](NEUTRAL_ATOM_STREAMING_DECODING.md)
+
+- [Demonstrating real-time and low-latency quantum error correction with superconducting qubits](https://www.nature.com/articles/s41467-026-73331-6)。超导纠错使用 FPGA 解码与条件物理门，可查实时反馈时延的测量起止点。
+  材料范围：公开正文检索片段中的 Fig. 4、Discussion 和 Data availability；有限块 FPGA 解码与条件物理 X 门。网页直接抓取受限；未读取 Zenodo 13961129，未取得完整控制栈 · `low-latency-feedback-caune` · [中性原子实时解码的适用条件](NEUTRAL_ATOM_REALTIME_DECODING.md) · 相关任务：测量反馈与 GHZ
+
+- [Suppressing quantum errors by scaling a surface code logical qubit](https://arxiv.org/html/2207.06431v1)。表面码逻辑比特扩展实验；项目选读补充图 S11，用于对照综合征提取邻接次序。
+  材料范围：仅Fig. S11四层邻接次序和末端测量；它是中性原子ED8a的ref. 131。坐标旋转后对照Stim，不导入Google ZXXZ/CZ+H的完整模型 · `surface-code-scaling-google-2023` · [中性原子神经解码的适用条件](NEUTRAL_ATOM_DECODING.md)
+
+### 量子控制的参照文献
+
+- [Feedback Control and Neural-Network-Based Prediction of Quantum Entanglement in Fano-mirror cavity optomechanics](https://arxiv.org/abs/2611.15516)。用神经网络预测腔光力学系统的纠缠，结合反馈控制研究 Fano 镜系统。
+  材料范围：依据观察站保存的原论文摘要归类；全文、数据与实现情况需另查 · `arxiv:2611.15516` · 相关任务：腔 QED 与单光子
+
+- [Quantum Control](https://arxiv.org/abs/2611.16117)。量子控制综述，可按动力学模型、目标及控制协议寻找方法背景。
+  材料范围：依据观察站保存的原论文摘要归类；全文、数据与实现情况需另查 · `arxiv:2611.16117`
+
+### 编译的参照文献
+
+- [Fermionic and bosonic synthesis with optimal resource cost](https://arxiv.org/abs/2611.36465)。给出费米和玻色系统态制备与酉综合的非高斯门资源界，可用作特定资源模型下的理论参照。
+  材料范围：依据观察站保存的原论文摘要归类；全文、数据与实现情况需另查 · `arxiv:2611.36465`
+
+### 腔 QED 与单光子的参照文献
+
+- [Neural network modeling of many-body super- and sub-radiant dynamics](https://arxiv.org/abs/2605.04640)。用神经网络模拟多体超辐射与亚辐射动力学，可查量子光学的神经变分方法及 jVMC 实现。
+  材料范围：通读 v1 正文、End Matter .1–.2、Supplement S1–S3 及图注；实际查看 Figs. 1–3，其他原图未逐幅查看。jVMC 通用库许可为 MIT，论文专用完整工程、固定提交、逐图配置与数组未确认。S4 疑似排版缺项保留待核；未训练或仿真 · `related-neural-radiance-2026` · [2026 用神经网络计算多体超辐射与亚辐射动力学](kimble/related-neural-radiance-2026.md)
+
+### 中性原子解码的参照文献
+
+- [Leveraging Qubit Loss Detection in Fault-Tolerant Quantum Algorithms](https://doi.org/10.1103/ycwc-3myc)。在丢失发生时刻未知时构造候选错误模型和解码先验，可对照丢失感知神经解码。
+  材料范围：既有摘要及 Appendix A 摘录；适配研究补读 arXiv v3 §2、Appendix B.1/B.2 的生命周期、候选丢失时刻、门取消、superchecks 与条件超图近似，未逐段对照正式版。HTML 页头日期与版本页不一致，以 v3 标识来源；完整作者实现尚未取得并确认 · `loss-detection-algorithms` · [晚到丢失标记对逐轮解码的影响](../directions/qec/DELAYED_LOSS_COMPARISON.md)
+
+- [Repeated Ancilla Reuse for Logical Computation on a Neutral Atom Quantum Computer](https://doi.org/10.1103/v7ny-fg31)。辅助原子复用实验报告中途测量、成像与再冷却的时序和损耗。
+  材料范围：选择性阅读 arXiv:2506.09936v1 正文 Fig. 1 及 Appendix B/D/E：成像、冷却、光泵、识别/移动编程和完整 MCM 循环损耗及保留时序的对照。另补 Section VI、Fig. 5：补充储备原子与等时空闲的相干性对照，区分逐位置拟合再平均和全阵列先平均后拟合。全循环物理损耗、contrast 与本地逻辑等待通道分别解释；不是丢失 herald 到达分布 · `neutral-atom-ancilla-reuse` · [中性原子丢失信息的实际到达时间与等待损耗](NEUTRAL_ATOM_WAITING_CONDITIONS.md) · 相关任务：成像与读出
+
+- [Logical qubits with erasure conversion using metastable neutral atoms](https://arxiv.org/html/2506.13724v2)。用亚稳态中性原子研究擦除转换与条件控制，理解解码器何时能得到丢失标记。
+  材料范围：选择性阅读 Results、Methods 的 Experimental implementation、Real-time AOD waveform generation、相关噪声模型与 Data Availability。区分擦除曝光、曝光后反馈时序预留和存储实验；预留不等于实测尾部延迟。作者声明的图数据入口 https://doi.org/10.5281/zenodo.19491381 本次未成功取得文件列表，未确认包含逐次延迟样本或定制固件 · `neutral-atom-erasure-feedback` · [中性原子丢失信息的实际到达时间与等待损耗](NEUTRAL_ATOM_WAITING_CONDITIONS.md)
+
+- [High-fidelity gates with mid-circuit erasure conversion in a metastable neutral atom qubit](https://arxiv.org/html/2305.05493v1)。量子门中的中途擦除转换，提供检测、衰变与有效等待时间的物理背景。
+  材料范围：选择性阅读 v1 的 Fig. 2/4 附近正文与 Methods：等待 里德堡态布居衰变、擦除检测及健康 qubit 衰变概率估计，另有曝光后清除步骤。数值取自 v1，未逐项核对正式版；不是完整电子反馈时延或逻辑错误率。本次未取得作者代码或数据归档 · `metastable-erasure-conversion` · [中性原子丢失信息的实际到达时间与等待损耗](NEUTRAL_ATOM_WAITING_CONDITIONS.md) · 相关任务：里德堡控制
+
+### 神经解码的参照文献
+
+- [Snowflake: A Distributed Streaming Decoder](https://arxiv.org/html/2406.01701v3)。Snowflake 是分布式流式纠错解码算法，可用于选择神经解码器的传统低延迟参照。
+  材料范围：介绍、§2.5 forward、§3 frugal、§4、§5.1–5.2、Appendix A/D/E 的相关算法、噪声与边界段落；非逐页完整精读。已沿原模型与 FM(UF) 运行两码距小网格，未重现全图；timestep 不是墙钟或硬件时间 · `snowflake-paper` · [Snowflake 逐轮解码与 FM(UF) 对照](../directions/qec/SNOWFLAKE_COMPARISON.md) · 相关任务：噪声与纠错
+
+### 测量反馈与 GHZ的参照文献
+
+- [Rapid Cavity-Based Mid-Circuit Measurement and Feedforward in a Neutral Atom Array](https://arxiv.org/html/2606.24869v2)。腔辅助中途读出与前馈实验，可查探测、计算等待和条件动作的时序。
+  材料范围：选择性阅读正文测量反馈时序与 Fig. 2：探测、处理/编程等待及 shielding/feedforward 对照。为态读出反馈实验，不提供本地模型所需的准确丢失 herald 到达分布或有效逻辑存储率 · `neutral-atom-cavity-feedforward` · [中性原子丢失信息的实际到达时间与等待损耗](NEUTRAL_ATOM_WAITING_CONDITIONS.md) · 相关任务：成像与读出

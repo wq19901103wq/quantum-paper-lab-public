@@ -1,0 +1,231 @@
+{
+  "paper_version": "CPL publisher-hosted manuscript dated 2026-10-16",
+  "source_url": "https://cpl.iphy.ac.cn/en/article/pdf/preview/10.1088/0256-307X/43/11/110602.pdf",
+  "pdf_sha256": "9376622b3898716ecb322f624c559da07b5c900ca21850520666de44954be517",
+  "source_location": "pp.3-5, fidelity definition and Fig.2(a1,a2), Fig.3; BHM fidelities in p.4 text, GHZ in p.5 text",
+  "metric_definitions": {
+    "energy": "mean Hamiltonian expectation; BHM in units J",
+    "fidelity": "squared overlap with target, averaged over 1000 episodes",
+    "local_sd": "sample SD across trajectories, ddof=1; not uncertainty across training seeds"
+  },
+  "paper_bhm_u0": {
+    "gamma_T": 0.6,
+    "fidelity_mean_text": 0.9926,
+    "energy_mean_figure_approx": -6.4578270565432145,
+    "energy_sd_figure_approx": 0.15769318605689664,
+    "reporting_readout_tolerance_energy": 0.01,
+    "tolerance_note": "conservative plot-readout tolerance; not author statistical uncertainty",
+    "curve_gamma_t": [
+      0.0,
+      0.05999806283338516,
+      0.11999613050726657,
+      0.17999419818114804,
+      0.2399922658550295,
+      0.3000096664710892,
+      0.3600077341449705,
+      0.4200057969783557,
+      0.48000386465223716,
+      0.5400019323261185,
+      0.6
+    ],
+    "curve_energy_mean_approx": [
+      0.009115226115205023,
+      0.0054691660947926,
+      -0.42051529825446565,
+      -1.8825960154239907,
+      -0.3026251114910589,
+      2.9022849220882274,
+      2.6239670295282647,
+      -0.0006076006058976548,
+      -2.4714390443784264,
+      -5.987481814958079,
+      -6.4578270565432145
+    ],
+    "curve_fidelity_mean_approx": [
+      0.05771395142869103,
+      0.004447779958191832,
+      0.010717541744672593,
+      0.02588285003226444,
+      0.00857402266352003,
+      0.0006430476751822497,
+      0.00048229246402296534,
+      0.0015004579906977816,
+      0.012646698185491828,
+      0.6272975683329379,
+      0.9926048980743142
+    ],
+    "extraction": {
+      "method": "pdftocairo SVG vector line coordinates, linear axis mapping; not author raw data",
+      "svg_sha256": "b6d23710cc874b5cba7bf0823d8cfbc9fa3ba5d8b400dc32e0d6738394d55b9b",
+      "energy_path_xy": [
+        [
+          40.320873,
+          223.774063
+        ],
+        [
+          52.715896,
+          223.750096
+        ],
+        [
+          65.11092,
+          220.949931
+        ],
+        [
+          77.505944,
+          211.339094
+        ],
+        [
+          89.900968,
+          221.72487
+        ],
+        [
+          102.299986,
+          242.792016
+        ],
+        [
+          114.69501,
+          240.962522
+        ],
+        [
+          127.090033,
+          223.710151
+        ],
+        [
+          139.485057,
+          207.468395
+        ],
+        [
+          151.880081,
+          184.35605
+        ],
+        [
+          164.275105,
+          181.264284
+        ]
+      ],
+      "fidelity_path_xy": [
+        [
+          40.320873,
+          34.920717
+        ],
+        [
+          52.715896,
+          30.950155
+        ],
+        [
+          65.11092,
+          31.417515
+        ],
+        [
+          77.505944,
+          32.547966
+        ],
+        [
+          89.900968,
+          31.257733
+        ],
+        [
+          102.299986,
+          30.666543
+        ],
+        [
+          114.69501,
+          30.65456
+        ],
+        [
+          127.090033,
+          30.730456
+        ],
+        [
+          139.485057,
+          31.561318
+        ],
+        [
+          151.880081,
+          77.378566
+        ],
+        [
+          164.275105,
+          104.609271
+        ]
+      ],
+      "x_axis_gamma_0": 40.320873,
+      "x_axis_gamma_0_6": 164.275105,
+      "energy_y_at_0": 223.714145,
+      "energy_y_at_minus5": 190.84716,
+      "fidelity_y_at_0": 30.618609,
+      "fidelity_y_at_1": 105.160516,
+      "svg_scale": 0.9779,
+      "endpoint_energy_band_page_y": [
+        158.960938,
+        160.988281
+      ]
+    }
+  },
+  "other_paper_final_fidelities": {
+    "bhm_u5": 0.9858,
+    "bhm_u3": 0.9973,
+    "ghz4": 0.9979,
+    "ghz2_times_ghz2": 0.9998
+  },
+  "local": {
+    "measurement-bhm-u0-full-20261102": {
+      "evaluation_path": "directions/control/results/measurement-bhm-u0-full-20261102/evaluation.npz",
+      "sha256": "17cd9d66e3066c0021fb07eddac8d9ded7cabb52fc066552f5076e484718a246",
+      "trajectories": 1000,
+      "training_terminal_gamma_T": 1.2,
+      "checkpoint": "final update 20000; no checkpoint or trajectory post-selection",
+      "statistics": {
+        "0.6": {
+          "step": 10,
+          "energy_mean": -0.780868283174932,
+          "energy_sample_sd": 1.1315798798609258,
+          "fidelity_mean": 0.007413117983970551,
+          "fidelity_sample_sd": 0.019237161122805293
+        },
+        "1.2": {
+          "step": 20,
+          "energy_mean": -6.238104298353195,
+          "energy_sample_sd": 0.6211739492389097,
+          "fidelity_mean": 0.9049339428644162,
+          "fidelity_sample_sd": 0.17800188890862548
+        }
+      }
+    },
+    "measurement-ghz4-full-20261102": {
+      "evaluation_path": "directions/control/results/measurement-ghz4-full-20261102/evaluation.npz",
+      "sha256": "f1bf10c8642dbe26ef6967a8d978be2bc398bf4cb451131af23ed225e19ec42d",
+      "trajectories": 1000,
+      "training_terminal_gamma_T": 1.2,
+      "checkpoint": "final update 20000; no checkpoint or trajectory post-selection",
+      "statistics": {
+        "0.6": {
+          "step": 10,
+          "energy_mean": -2.971509983897209,
+          "energy_sample_sd": 0.03809965144150816,
+          "fidelity_mean": 0.4940566269755364,
+          "fidelity_sample_sd": 0.009279970711921454
+        },
+        "1.2": {
+          "step": 20,
+          "energy_mean": -2.9901631932258605,
+          "energy_sample_sd": 0.006886407505411194,
+          "fidelity_mean": 0.49816017973423005,
+          "fidelity_sample_sd": 0.0013404968945954054
+        }
+      }
+    }
+  },
+  "comparison_limitations": [
+    "Local policies were trained for gamma_T=1.2, so gamma_t=0.6 is an intermediate state, not a separately trained short-horizon policy.",
+    "BHM updates/environments match Table S2 but local episode length is 20 steps versus 10 inferred for CPL U0; ensemble size 32 is unresolved.",
+    "Initial-state mixture, first measurement, action squashing and boundary convention remain local choices.",
+    "U3/U5, GHZ2 pair task and noise/delay robustness not completed."
+  ],
+  "paper_reproduced": false,
+  "bhm_u0_final_difference": {
+    "fidelity_percentage_points_below_paper": 8.766605713558384,
+    "energy_above_paper_figure_approx": 0.21972275819001919,
+    "duration_ratio_local_to_paper": 2
+  }
+}

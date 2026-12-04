@@ -1,0 +1,3193 @@
+{
+  "schema_version": 2,
+  "checked_at": "2026-11-06",
+  "library_sha256": "52b7568df60d54e69ca2d22fccde9153d0e595b6f37bc1015215203728186dcc",
+  "source": "Existing dashboard library; candidates and background retained without promotion.",
+  "papers": [
+    {
+      "id": "alphaqubit",
+      "title": "Learning high-accuracy error decoding for quantum processors",
+      "paper_url": "https://www.nature.com/articles/s41586-024-08148-8",
+      "direction": "qec",
+      "platform": "超导量子比特；可迁移解码思路",
+      "role": "method",
+      "collection_status": "reference",
+      "reading_scope": "fulltext-excerpts",
+      "implementation_status": "reference_run",
+      "paper_reproduced": false,
+      "code": [
+        {
+          "project_id": "stim",
+          "relationship": "tool",
+          "reason": "可参考表面码电路、探测事件与模拟样本生成，帮助理解神经解码器的数据输入；不包含 AlphaQubit 的循环 Transformer 或真实处理器训练数据。",
+          "source_url": "https://github.com/quantumlib/Stim/blob/main/doc/getting_started.ipynb",
+          "code_url": "https://github.com/quantumlib/Stim"
+        },
+        {
+          "project_id": "pymatching",
+          "relationship": "tool",
+          "reason": "已运行的传统表面码解码对照，不包含本文神经网络或控制策略。",
+          "source_url": "https://github.com/oscarhiggott/PyMatching",
+          "code_url": "https://github.com/oscarhiggott/PyMatching"
+        }
+      ],
+      "author_code_status": "not_confirmed",
+      "reusable_part": "公开Pauli+ TFRecord数据；按Methods与ED8重建循环Transformer；复用Google Lion优化器。",
+      "missing_conditions": "原网络源码及预训练权重未取得；SI1000预训练、原Pauli+预算、d5–11、相关MWPM与模拟读出基线尚缺；部分网络算子和辅助目标掩蔽为本地补全。 公开GCS清单仅含数据；已审阅第三方同名复现，其Pauli+实际为简化Stim噪声，不能补作原基线。",
+      "comparison_notes": "主指标为LEPR，保留shot错误率；短预算从零训练不代替原预训练/微调。公开数据可取得，不能继续记为数据未公开。",
+      "sources": [
+        {
+          "id": "S2",
+          "type": "fulltext-excerpt",
+          "url": "https://www.nature.com/articles/s41586-024-08148-8",
+          "version": "Nature 正式 HTML，2024-11-20，DOI 10.1038/s41586-024-08148-8",
+          "location": "Input representation；Syndrome transformer；Readout network",
+          "text_sha256": "1f9fb946a4a1fdc88e730bf288cd0c9fa4b45cce3437e2e65912d3115552bcfa"
+        },
+        {
+          "id": "S3",
+          "type": "fulltext-excerpt",
+          "url": "https://www.nature.com/articles/s41586-024-08148-8",
+          "version": "Nature 正式 HTML，2024-11-20，DOI 10.1038/s41586-024-08148-8",
+          "location": "Quantum error correction on current quantum devices；Finetuning",
+          "text_sha256": "3770d8e2e22832fe34a163e4e7063962ddcde89352da86bc8dd41d6d091f3383"
+        },
+        {
+          "id": "S4",
+          "type": "fulltext-excerpt",
+          "url": "https://www.nature.com/articles/s41586-024-08148-8",
+          "version": "Nature 正式 HTML，2024-11-20，DOI 10.1038/s41586-024-08148-8",
+          "location": "Quantum error correction on current quantum devices",
+          "text_sha256": "559e1a93577f3a10d348df92091a8a5a56c88d445d99674414190492784e1c26"
+        },
+        {
+          "id": "S5",
+          "type": "fulltext-excerpt",
+          "url": "https://www.nature.com/articles/s41586-024-08148-8",
+          "version": "Nature 正式 HTML，2024-11-20，DOI 10.1038/s41586-024-08148-8",
+          "location": "Decoding at higher distances；Termination",
+          "text_sha256": "1040a1e416233099b82d8a9350e10dd25d20c046c9edc42e2909065c104fb2db"
+        },
+        {
+          "id": "S6",
+          "type": "fulltext-excerpt",
+          "url": "https://www.nature.com/articles/s41586-024-08148-8",
+          "version": "Nature 正式 HTML，2024-11-20，DOI 10.1038/s41586-024-08148-8",
+          "location": "Generalization to a streaming decoder；Utility beyond error correction",
+          "text_sha256": "7ff2ba0b1d29dbfe4339963fc99fb3b0f5c8cd066e31d9b3ac2b5b9086159a4b"
+        },
+        {
+          "id": "S7",
+          "type": "fulltext-excerpt",
+          "url": "https://www.nature.com/articles/s41586-024-08148-8",
+          "version": "Nature 正式 HTML，2024-11-20，DOI 10.1038/s41586-024-08148-8",
+          "location": "Combining different datasets；Ensembling",
+          "text_sha256": "9bb72b0768a32dc62394ec987280cbd5f33d39a3ce414c48eeb3e6c0500c8e8d"
+        },
+        {
+          "id": "S8",
+          "type": "fulltext-excerpt",
+          "url": "https://www.nature.com/articles/s41586-024-08148-8",
+          "version": "Nature 正式 HTML，2024-11-20，DOI 10.1038/s41586-024-08148-8",
+          "location": "Discussion and conclusion；Decoding speed",
+          "text_sha256": "bb8c76d5fec0c1a3e9c31ff7d5abbf22468a10114cf0964235b4bcd4624c21ad"
+        },
+        {
+          "id": "S9",
+          "type": "fulltext-excerpt",
+          "url": "https://www.nature.com/articles/s41586-024-08148-8",
+          "version": "Nature 正式 HTML，2024-11-20，DOI 10.1038/s41586-024-08148-8",
+          "location": "Data availability；Code availability",
+          "text_sha256": "d87435e292547daab2cd6ba30a72bcb763bca01630131090fff0a8628835a8fc"
+        }
+      ],
+      "experiments": [
+        "qec-mwpm",
+        "qec-alphaqubit-diagnostic"
+      ],
+      "implementation_summary": "作者d3、25轮Pauli+数据前缀及完整scaling尺寸网络；1024步短训练测试507/2048错，LEPR为1.34834%/轮。仅完成短预算重建训练，未复现原主结果。"
+    },
+    {
+      "id": "arxiv:2605.12046",
+      "title": "Rethink the Role of Neural Decoders in Quantum Error Correction",
+      "paper_url": "https://arxiv.org/abs/2605.12046",
+      "direction": "qec",
+      "platform": "跨平台稳定子码；含 Sycamore 数据",
+      "role": "method",
+      "collection_status": "reference",
+      "reading_scope": "fulltext-excerpts",
+      "implementation_status": "reference_run",
+      "paper_reproduced": false,
+      "code": [
+        {
+          "project_id": "neural-decoder-benchmark-author",
+          "relationship": "author",
+          "reason": "ICML 2026 官方页面 Software 链接；包含五类网络、训练、量化与剪枝。",
+          "source_url": "https://proceedings.mlr.press/v306/yan26g.html",
+          "code_url": "https://github.com/GrahamYan/QEC-neural-decoder-benchmark"
+        },
+        {
+          "project_id": "stim",
+          "relationship": "tool",
+          "reason": "可用于生成稳定子纠错电路的测试样本，为比较解码准确率准备输入；不包含本文的五类神经网络、量化或 FPGA 部署实现。",
+          "source_url": "https://github.com/quantumlib/Stim/blob/main/doc/getting_started.ipynb",
+          "code_url": "https://github.com/quantumlib/Stim"
+        },
+        {
+          "project_id": "pymatching",
+          "relationship": "tool",
+          "reason": "已运行的传统表面码解码对照，不包含本文神经网络或控制策略。",
+          "source_url": "https://github.com/oscarhiggott/PyMatching",
+          "code_url": "https://github.com/oscarhiggott/PyMatching"
+        }
+      ],
+      "author_code_status": "confirmed",
+      "reusable_part": "已取得 ICML 2026 官方论文页所链接的作者工程，固定 aeca633b4c30022193dfe1b18a41e860d3496b87；五类原网络和训练循环的小样本运行完成，新增断点续训入口。旧简化模型结果独立保留。",
+      "missing_conditions": "已完成d3、MLP、ratio=.5、10万和50万样本两个网格点的三种子训练，每种子100轮；其余数据规模、d5/7/9及CNN/TCN/Transformer/GNN完整训练仍缺。QAT/PTQ/剪枝、Sycamore微调及资源估计的软件对照未完成；作者依赖版本与本机不同。",
+      "comparison_notes": "原主指标为每 shot LER，原测试集 50,000 shots。新增入口沿用作者模型、四处噪声、优化器和选择规则，额外保留独立 final 集及配对预测。MLP 为控制内存拆分前向批次，保留累积目标与更新次数，dropout 序列不同。历史运行仅 after-Clifford 噪声且网络结构不同，PTQ 沿错误轴量化，不能用于原文 W4A4 结论。 10万/50万两点共用相同selection/final数据，三种子也共用数据，不能合并为独立样本。每种子总更新为400/1600次，训练集不嵌套；完整配对统计和预算见NEURAL_DECODERS_COMPARISON.md及50万运行目录的comparison.json。",
+      "sources": [
+        {
+          "id": "S2",
+          "type": "fulltext-excerpt",
+          "url": "https://arxiv.org/html/2605.12046v1",
+          "version": "arXiv:2605.12046v1，2026-05-12；正文与附录数字均按此版本记录",
+          "location": "2 Preliminary",
+          "text_sha256": "8215e716f81627abdac8839d80da66f4946a7c7dcc23363ced6ecfc8a5a6b6bf"
+        },
+        {
+          "id": "S3",
+          "type": "fulltext-excerpt",
+          "url": "https://arxiv.org/html/2605.12046v1",
+          "version": "arXiv:2605.12046v1，2026-05-12；正文与附录数字均按此版本记录",
+          "location": "3.1 Implementation of Neural Decoder Architectures",
+          "text_sha256": "0fa4938bb374c8f0801e55b96a0c423f4a7e60fe1ab2f5eb42c27a23dd5973a0"
+        },
+        {
+          "id": "S4",
+          "type": "fulltext-excerpt",
+          "url": "https://arxiv.org/html/2605.12046v1",
+          "version": "arXiv:2605.12046v1，2026-05-12；正文与附录数字均按此版本记录",
+          "location": "3.2 Model Compression Pipeline；Quantization scheme.；Layer mapping.",
+          "text_sha256": "5cf44cbaacb0d08b86f8703b261d7adcd14bcee16ded6bec1e211e15655f4148"
+        },
+        {
+          "id": "S5",
+          "type": "fulltext-excerpt",
+          "url": "https://arxiv.org/html/2605.12046v1",
+          "version": "arXiv:2605.12046v1，2026-05-12；正文与附录数字均按此版本记录",
+          "location": "3.3 FPGA Resource Estimation；4 Experiment Results；4.1 Neural Decoder Benchmarking；Synthetic datasets.；Evaluation metric.",
+          "text_sha256": "0cdad4879b7b7ee57cdc8b8ad811200abdd320f81f0543b5d7e4920129c8b919"
+        },
+        {
+          "id": "S6",
+          "type": "fulltext-excerpt",
+          "url": "https://arxiv.org/html/2605.12046v1",
+          "version": "arXiv:2605.12046v1，2026-05-12；正文与附录数字均按此版本记录",
+          "location": "4.1 Neural Decoder Benchmarking；Sycamore datasets.",
+          "text_sha256": "a29957b473ea209e67511745c902d5bcb8e72d83bd41a4f221da20ee0d451e18"
+        },
+        {
+          "id": "S7",
+          "type": "fulltext-excerpt",
+          "url": "https://arxiv.org/html/2605.12046v1",
+          "version": "arXiv:2605.12046v1，2026-05-12；正文与附录数字均按此版本记录",
+          "location": "4.1 Neural Decoder Benchmarking；4.2 Model Compression and Optimization",
+          "text_sha256": "0934684267d19144b9512a5a255471ff73e24806c9056d7dc6ca3295cb576f98"
+        },
+        {
+          "id": "S8",
+          "type": "fulltext-excerpt",
+          "url": "https://arxiv.org/html/2605.12046v1",
+          "version": "arXiv:2605.12046v1，2026-05-12；正文与附录数字均按此版本记录",
+          "location": "3.3 FPGA Resource Estimation；Hardware specifications.；Resource derating methodology.",
+          "text_sha256": "6dc44165049fcce17bb37df736fa05897e296030dfdece29be61538c7696a960"
+        },
+        {
+          "id": "S9",
+          "type": "fulltext-excerpt",
+          "url": "https://arxiv.org/html/2605.12046v1",
+          "version": "arXiv:2605.12046v1，2026-05-12；正文与附录数字均按此版本记录",
+          "location": "4.3 Resource Estimation",
+          "text_sha256": "c595bb30edcc13684ab17f48917f1561c2d80b9a17402e05bea900f1b7a309bc"
+        },
+        {
+          "id": "S10",
+          "type": "fulltext-excerpt",
+          "url": "https://arxiv.org/html/2605.12046v1",
+          "version": "arXiv:2605.12046v1，2026-05-12；正文与附录数字均按此版本记录",
+          "location": "D.4 HLS Synthesis Validation",
+          "text_sha256": "e602a537e44e642e5183f7966a39ea83df7708e32cb8113f04d7a8942bd39990"
+        },
+        {
+          "id": "S11",
+          "type": "fulltext-excerpt",
+          "url": "https://arxiv.org/html/2605.12046v1",
+          "version": "arXiv:2605.12046v1，2026-05-12；正文与附录数字均按此版本记录",
+          "location": "Saturation of the data-first regime.",
+          "text_sha256": "6acb20acdb16608f28d5663a5b3cc765674bd7a3306323e236261ccf96faa4cd"
+        },
+        {
+          "id": "S12",
+          "type": "fulltext-excerpt",
+          "url": "https://arxiv.org/html/2605.12046v1",
+          "version": "arXiv:2605.12046v1，2026-05-12；正文与附录数字均按此版本记录",
+          "location": "E.2 The Necessity of Inductive Bias: Architectural Scalability Analysis；Systematic comparison across architectures.；Deep dive into MLP failure mode.；GNN: A case of misaligned inductive bias.；Implications for architectural design.",
+          "text_sha256": "5dcf9ea3cec3d5acbdc0483fa95f868ea11554c432893cdb8d90fa5fb3e6f26a"
+        },
+        {
+          "id": "S13",
+          "type": "fulltext-excerpt",
+          "url": "https://arxiv.org/html/2605.12046v1",
+          "version": "arXiv:2605.12046v1，2026-05-12；正文与附录数字均按此版本记录",
+          "location": "E.4 Cross Error-Rate Generalization and Noise Model Robustness；Experimental setup.",
+          "text_sha256": "a47fdc35f542534539a8ff86c4cbbac0f84dbabfdfca7d46b5df919bf9da8307"
+        },
+        {
+          "id": "S14",
+          "type": "fulltext-excerpt",
+          "url": "https://arxiv.org/html/2605.12046v1",
+          "version": "arXiv:2605.12046v1，2026-05-12；正文与附录数字均按此版本记录",
+          "location": "Quantization-aware training (QAT).；Pruning.；D.2 Quantization and Pruning；PTQ implementation.；QAT implementation.",
+          "text_sha256": "140b77ce29ef32ea24ad37091ed3772e0c0b1a7c6ed7edba1299997fec502e26"
+        }
+      ],
+      "experiments": [
+        "qec-mwpm",
+        "qec-neural-decoders",
+        "qec-author-neural-d3-100k",
+        "qec-author-neural-d3-500k"
+      ],
+      "implementation_summary": "历史简化模型不能确认论文data-first或量化结论。已转用作者五类网络并完成接口和训练适配测试；d3/10万MLP三种子最终LER为1.778%–1.794%，同批MWPM为1.590%。d3/50万三种子各100轮均完成，最终1.522/1.504/1.522%，平均1.516%；三个配对比较经Holm调整后均未达0.05显著性水平，尚不能确认稳定优势。与10万点相比数据和计算量同时增加，不能单独归因于数据规模；完整网格与量化未完成。"
+    },
+    {
+      "id": "arxiv:2502.19971",
+      "title": "Efficient and Universal Neural-Network Decoder for Stabilizer-Based Quantum Error Correction",
+      "paper_url": "https://arxiv.org/abs/2502.19971",
+      "direction": "qec",
+      "platform": "跨平台稳定子码",
+      "role": "method",
+      "collection_status": "reference",
+      "reading_scope": "fulltext-excerpts",
+      "implementation_status": "author_partial",
+      "paper_reproduced": false,
+      "code": [
+        {
+          "project_id": "stim",
+          "relationship": "tool",
+          "reason": "可参考稳定子电路采样与探测器错误模型，为理解 GraphQEC 的解码任务准备模拟输入；不包含 GraphQEC 网络，码族、噪声和输入格式需另行配置。",
+          "source_url": "https://github.com/quantumlib/Stim/blob/main/doc/getting_started.ipynb",
+          "code_url": "https://github.com/quantumlib/Stim"
+        },
+        {
+          "project_id": "bloqade-decoders",
+          "relationship": "tool",
+          "reason": "可通过统一接口试用 BP+OSD、BP+LSD 等传统解码器，作为学习 GraphQEC 时的对照方法；不含论文的神经网络，也不保证与论文比较设置一致。",
+          "source_url": "https://github.com/QuEraComputing/bloqade-decoders/blob/main/demo/decoders_api_demo.py",
+          "code_url": "https://github.com/QuEraComputing/bloqade-decoders"
+        },
+        {
+          "project_id": "graphqec-author",
+          "relationship": "author",
+          "reason": "已运行作者 BB72 神经权重及 BP+OSD；CPU 线性注意力递推移植，完整范围见对照报告。",
+          "source_url": "https://arxiv.org/html/2502.19971v2",
+          "code_url": "https://github.com/Fadelis98/graphqec-paper"
+        }
+      ],
+      "author_code_status": "author_inference_run",
+      "reusable_part": "作者模型、权重、电路及 BP+OSD；CPU 推理移植和原公式对照见 directions/qec/GRAPHQEC_COMPARISON.md。",
+      "missing_conditions": "仅覆盖 BB72、5 轮及 p=0.003/0.005/0.0075，未达到作者错误数停止预算、全噪声网格和多码族。使用 FLA CPU 递推移植，未做 CUDA 数值对照；未重训。",
+      "comparison_notes": "surface/color/QLDPC 分开记录逻辑错误率和批次延迟，不能跨噪声模型直接排名。",
+      "sources": [
+        {
+          "id": "S2",
+          "type": "fulltext-excerpt",
+          "url": "https://arxiv.org/html/2502.19971v2",
+          "version": "arXiv:2502.19971v2；本次静态归档正文",
+          "location": "归档段 15、归档段 16、归档段 17、归档段 18、归档段 28、归档段 29、归档段 30、归档段 31、归档段 32、归档段 33、归档段 73",
+          "text_sha256": "286c35f2e8995dcf9e36a633be409f7e5b101bdd90b1c238c39c74825fc373c4"
+        },
+        {
+          "id": "S3",
+          "type": "fulltext-excerpt",
+          "url": "https://arxiv.org/html/2502.19971v2",
+          "version": "arXiv:2502.19971v2；本次静态归档正文",
+          "location": "归档段 20、归档段 21、归档段 22、归档段 24、归档段 46",
+          "text_sha256": "c159a51840046343727a3800e01b81c4f798aed36ee9e0e1d1628a478978728f"
+        },
+        {
+          "id": "S4",
+          "type": "fulltext-excerpt",
+          "url": "https://arxiv.org/html/2502.19971v2",
+          "version": "arXiv:2502.19971v2；本次静态归档正文",
+          "location": "归档段 38、归档段 40、归档段 52、归档段 91、归档段 92、归档段 102、归档段 103、归档段 114、归档段 115",
+          "text_sha256": "6f40a1504aca064582942da98f68e04a5dedd03ed01f594698f847dde77c68d1"
+        },
+        {
+          "id": "S5",
+          "type": "fulltext-excerpt",
+          "url": "https://arxiv.org/html/2502.19971v2",
+          "version": "arXiv:2502.19971v2；本次静态归档正文",
+          "location": "归档段 77、归档段 78、归档段 79、归档段 80、归档段 81、归档段 82、归档段 83、归档段 84、归档段 85、归档段 86、归档段 108、归档段 109、归档段 110",
+          "text_sha256": "3f0f3ef82e0da8524adcc98a517c910af7789312ada1ccc0f4289dfda6e5bf8b"
+        }
+      ],
+      "experiments": [
+        "qec-graphqec",
+        "qec-graphqec-comparison"
+      ],
+      "implementation_summary": "已运行作者 BB72、5 轮神经解码与 BP+OSD，三点各 1024 shots；以原文每逻辑位每轮错误率比较，神经方法三点均低于传统方法。"
+    },
+    {
+      "id": "https://www.nature.com/articles/s41467-024-52775-8",
+      "title": "Reinforcement learning in cold atom experiments",
+      "paper_url": "https://www.nature.com/articles/s41467-024-52775-8",
+      "direction": "control",
+      "platform": "中性原子 MOT",
+      "role": "method",
+      "collection_status": "reference",
+      "reading_scope": "fulltext-excerpts",
+      "implementation_status": "author_partial",
+      "paper_reproduced": false,
+      "code": [
+        {
+          "project_id": "mot-rl",
+          "relationship": "author",
+          "reason": "论文 Code availability 指向这个 1.0 发布版本，包含模拟 MOT 的强化学习训练与评估代码；不提供真实实验装置的在线访问。",
+          "source_url": "https://www.nature.com/articles/s41467-024-52775-8#code-availability",
+          "code_url": "https://github.com/MPI-IS/RL-coach-for-MOT/releases/tag/1.0"
+        }
+      ],
+      "author_code_status": "compatibility_port_run",
+      "reusable_part": "从作者 1.0 发布版本的模拟 MOT 环境与已有训练/评估入口开始。",
+      "missing_conditions": "发布代码与正文预热、噪声、插值和评估安排存在差异；不是原TF1权重的数值对照，仅一个seed和10次评估；本地参照不随隐藏偏移调整；Fig.5漂移与三输入生成器未完成。",
+      "comparison_notes": "原子数、温度、扰动恢复和训练成本；仿真与真机分别报告。",
+      "sources": [
+        {
+          "id": "S2",
+          "type": "fulltext-excerpt",
+          "url": "https://www.nature.com/articles/s41467-024-52775-8",
+          "version": "Nature Communications 正式 HTML，2024-10-02，DOI 10.1038/s41467-024-52775-8",
+          "location": "Experimental system；Implementation of the control；Fluorescence imaging；RL algorithm",
+          "text_sha256": "9592d66b4b707e8c025c9cfc815acbef02f285840e0b3f6ba94c42ac88f96489"
+        },
+        {
+          "id": "S3",
+          "type": "fulltext-excerpt",
+          "url": "https://www.nature.com/articles/s41467-024-52775-8",
+          "version": "Nature Communications 正式 HTML，2024-10-02，DOI 10.1038/s41467-024-52775-8",
+          "location": "Training of the agent；RL algorithm；Scheduling",
+          "text_sha256": "82e6799daf20a143d5bbf4703cdf2aeccbe1fd00984746767a6f5707664675be"
+        },
+        {
+          "id": "S4",
+          "type": "fulltext-excerpt",
+          "url": "https://www.nature.com/articles/s41467-024-52775-8",
+          "version": "Nature Communications 正式 HTML，2024-10-02，DOI 10.1038/s41467-024-52775-8",
+          "location": "Evaluating the agent’s performance；Standard MOT operation mode；Generalization to unfamiliar situations",
+          "text_sha256": "c0ed035b8acc551859d261ea865d2f69a4a8bcbcbe3c5edb2be8c6bf01a3a2c1"
+        },
+        {
+          "id": "S5",
+          "type": "fulltext-excerpt",
+          "url": "https://www.nature.com/articles/s41467-024-52775-8",
+          "version": "Nature Communications 正式 HTML，2024-10-02，DOI 10.1038/s41467-024-52775-8",
+          "location": "Increasing action space dimension",
+          "text_sha256": "44123cacf28bfb3a8c55348d0fd3adbcd0c282e2c1d75781787c1f283583d417"
+        },
+        {
+          "id": "S6",
+          "type": "fulltext-excerpt",
+          "url": "https://www.nature.com/articles/s41467-024-52775-8",
+          "version": "Nature Communications 正式 HTML，2024-10-02，DOI 10.1038/s41467-024-52775-8",
+          "location": "Reward function engineering",
+          "text_sha256": "59e82281740792ec3b35c78b76f00beb331336a69e8cd9f48920784da0d5954f"
+        },
+        {
+          "id": "S7",
+          "type": "fulltext-excerpt",
+          "url": "https://www.nature.com/articles/s41467-024-52775-8",
+          "version": "Nature Communications 正式 HTML，2024-10-02，DOI 10.1038/s41467-024-52775-8",
+          "location": "Sim-to-real transfer",
+          "text_sha256": "d5bef60019f3c7e11c7f1a6ef9c4ab6cd35588fc557a851c4ad426591a116edb"
+        },
+        {
+          "id": "S8",
+          "type": "fulltext-excerpt",
+          "url": "https://www.nature.com/articles/s41467-024-52775-8",
+          "version": "Nature Communications 正式 HTML，2024-10-02，DOI 10.1038/s41467-024-52775-8",
+          "location": "Continued learning for long-term stability",
+          "text_sha256": "0e6d1c44fc506298ce7b83bf70299821fc05f9f60785ae636a563946b53c4ca7"
+        },
+        {
+          "id": "S9",
+          "type": "fulltext-excerpt",
+          "url": "https://www.nature.com/articles/s41467-024-52775-8",
+          "version": "Nature Communications 正式 HTML，2024-10-02，DOI 10.1038/s41467-024-52775-8",
+          "location": "MOT simulation",
+          "text_sha256": "719c195a4a994271812016696c0de2153ed19e50bbfc6d474bd8830e17c246c4"
+        },
+        {
+          "id": "S10",
+          "type": "fulltext-excerpt",
+          "url": "https://www.nature.com/articles/s41467-024-52775-8",
+          "version": "Nature Communications 正式 HTML，2024-10-02，DOI 10.1038/s41467-024-52775-8",
+          "location": "Discussion；Data availability；Code availability",
+          "text_sha256": "4d6f27c90196b29ea51b4bafa8faa46d127818de854f41c6e4ecff5fe57c0e4c"
+        },
+        {
+          "id": "S11",
+          "type": "abstract",
+          "url": "https://www.nature.com/articles/s41467-024-52775-8",
+          "version": "归档摘要；未必与正文摘录版本一致",
+          "location": "Abstract（归档文本）",
+          "text_sha256": "305c00be0640bafa02e5b788e68980fc745b54b611a5ae7982336b5c0048dccb"
+        }
+      ],
+      "experiments": [
+        "control-mot-smoke",
+        "control-mot-full"
+      ],
+      "implementation_summary": "作者MOT查表环境、H5生成器及DDPG已移植运行；原预算训练完成（25,000步预热+1,500,000步、60,000次更新），最终10次评估平均奖励6.206，本地固定参照3.079。"
+    },
+    {
+      "id": "arxiv:2401.06014",
+      "title": "Creation of a tweezer array for cold atoms utilizing a generative neural network",
+      "paper_url": "https://arxiv.org/abs/2401.06014",
+      "direction": "imaging-readout",
+      "platform": "中性原子锶阵列；全息光镊",
+      "role": "method",
+      "collection_status": "reference",
+      "reading_scope": "fulltext-excerpts",
+      "implementation_status": "baseline_run",
+      "paper_reproduced": false,
+      "code": [
+        {
+          "project_id": "slmsuite",
+          "relationship": "tool",
+          "reason": "可学习从目标光斑阵列计算 SLM 全息图，以及相机标定和波前校正，衔接论文的光镊成形环节；不包含该生成神经网络或锶原子实验配置。",
+          "source_url": "https://slmsuite.holodyne.com/en/latest/_examples/computational_holography.html",
+          "code_url": "https://github.com/holodyne/slmsuite"
+        }
+      ],
+      "author_code_status": "not_confirmed",
+      "reusable_part": "复用 slmsuite 全息图生成和标定流程，作为论文生成模型的对照。",
+      "missing_conditions": "未取得 2000 组 CCD/GS 相位训练对、校准数据、完整残差连接及空间尺寸；已知 Fig.2 通道为 64/128/256/512，SLM/相机型号和部分光学参数已公布。slmsuite 不含作者网络。",
+      "comparison_notes": "原文报告吸收成像 SNR 约 14 dB、网络计算 0.16 s 对 GS 约 6 s；光学均匀性是补充量，不能替代 SNR。详见 UNET_TWEEZERS_COMPARISON.md。",
+      "sources": [
+        {
+          "id": "S2",
+          "type": "fulltext-excerpt",
+          "url": "https://arxiv.org/html/2401.06014",
+          "version": "arXiv:2401.06014 归档 HTML；缓存未保留具体版本号，以下数字按此次正文记录",
+          "location": "Introduction；General idea；Hologram dataset of the atomic array",
+          "text_sha256": "572514b3077e860aac9532b2f487819faeb64459df3b0b56c17b45e67efbd25a"
+        },
+        {
+          "id": "S3",
+          "type": "fulltext-excerpt",
+          "url": "https://arxiv.org/html/2401.06014",
+          "version": "arXiv:2401.06014 归档 HTML；缓存未保留具体版本号，以下数字按此次正文记录",
+          "location": "Generative neural network based on the U-net model",
+          "text_sha256": "05d39956b4c499fc39c2dc0b023bd0dd8a5fd065d60157f69f61a1505a8da954"
+        },
+        {
+          "id": "S4",
+          "type": "fulltext-excerpt",
+          "url": "https://arxiv.org/html/2401.06014",
+          "version": "arXiv:2401.06014 归档 HTML；缓存未保留具体版本号，以下数字按此次正文记录",
+          "location": "Generative neural network based on the U-net model；Loading strontium atoms into the tweezer array",
+          "text_sha256": "1d3b6551e2c64bf328729b7a13efb9dd8f2051f55481dccbc4de4fff91af0240"
+        },
+        {
+          "id": "S5",
+          "type": "fulltext-excerpt",
+          "url": "https://arxiv.org/html/2401.06014",
+          "version": "arXiv:2401.06014 归档 HTML；缓存未保留具体版本号，以下数字按此次正文记录",
+          "location": "Experimental analysis",
+          "text_sha256": "cceb19be71c6b33f6d4565c04bbc69cb899706b844d54e02eb76e73b26be7a32"
+        },
+        {
+          "id": "S6",
+          "type": "fulltext-excerpt",
+          "url": "https://arxiv.org/html/2401.06014",
+          "version": "arXiv:2401.06014 归档 HTML；缓存未保留具体版本号，以下数字按此次正文记录",
+          "location": "Generative neural network based on the U-net model；Experimental analysis；Data Availability",
+          "text_sha256": "e75fdf747f13a40e58b1dcbd419c6ae2d6f0af7645d471d0c6569bee468dbc55"
+        },
+        {
+          "id": "S7",
+          "type": "abstract",
+          "url": "https://arxiv.org/abs/2401.06014",
+          "version": "归档摘要；未必与正文摘录版本一致",
+          "location": "Abstract（归档文本）",
+          "text_sha256": "b3354b39e0355b64bcf7dafc2fcd1cca47fad68797d126ca1a04e00f3f47b96f"
+        }
+      ],
+      "experiments": [
+        "imaging-hologram"
+      ],
+      "implementation_summary": "已复用 slmsuite 跑通 GS/WGS 传统对照。"
+    },
+    {
+      "id": "https://journals.aps.org/prl/abstract/10.1103/y222-kfxl",
+      "title": "Neural-Network-Assisted Bayesian Qubit Readout at the Single-Photon Level for Scalable Atomic Quantum Processors",
+      "paper_url": "https://journals.aps.org/prl/abstract/10.1103/y222-kfxl",
+      "direction": "imaging-readout",
+      "platform": "原子量子比特荧光读出",
+      "role": "method",
+      "collection_status": "reference",
+      "reading_scope": "fulltext",
+      "implementation_status": "blocked",
+      "paper_reproduced": false,
+      "code": [],
+      "author_code_status": "not_confirmed",
+      "reusable_part": "先核对公开全文、数据与作者实现，再决定是否接入单光子贝叶斯读出。",
+      "missing_conditions": "缺原校准/测试光子图像、态分辨似然、网络结构与训练预算、占据网格及EM细节；不能以通用单shot二分类替代。",
+      "comparison_notes": "读出保真度随时间/光子数变化；不按摘要自行补训练过程。",
+      "sources": [
+        {
+          "id": "S2",
+          "type": "abstract",
+          "url": "https://journals.aps.org/prl/abstract/10.1103/y222-kfxl",
+          "version": "归档摘要；未必与正文摘录版本一致",
+          "location": "Abstract（归档文本）",
+          "text_sha256": "f6c4ccfe5f295b1e5e1ccd0f62519e12afd7407a262e1859d956e50e23854ce8"
+        }
+      ],
+      "experiments": [],
+      "implementation_summary": "已读全文：学习置换不变的贝叶斯EM E步，估计原子占据比例；补充材料尚未取得。"
+    },
+    {
+      "id": "arxiv:2605.04628",
+      "title": "Intelligent Optimal Control of Rydberg Gates with Incremental-Update Deep Reinforcement Learning",
+      "paper_url": "https://arxiv.org/abs/2605.04628",
+      "direction": "control",
+      "platform": "中性原子里德堡门；数值控制",
+      "role": "method",
+      "collection_status": "reference",
+      "reading_scope": "fulltext-excerpts",
+      "implementation_status": "reference_run",
+      "paper_reproduced": false,
+      "code": [
+        {
+          "project_id": "pulser",
+          "relationship": "tool",
+          "reason": "可参考里德堡原子排列、脉冲序列与局部动力学模拟，帮助搭建门控制的学习实验；不含本文增量更新的强化学习算法，能级与控制模型须另行核对。",
+          "source_url": "https://docs.pasqal.com/pulser/",
+          "code_url": "https://github.com/pasqal-io/Pulser"
+        },
+        {
+          "project_id": "arc",
+          "relationship": "tool",
+          "reason": "可计算里德堡能级、寿命与原子间相互作用，为理解门模型提供物理参数参考；不包含本文的门优化或强化学习训练实现。",
+          "source_url": "https://github.com/nikolasibalic/ARC-Alkali-Rydberg-Calculator/blob/master/doc/Rydberg_atoms_a_primer_notebook.ipynb",
+          "code_url": "https://github.com/nikolasibalic/ARC-Alkali-Rydberg-Calculator"
+        },
+        {
+          "project_id": "qutip",
+          "relationship": "tool",
+          "reason": "已直接构造双原子四能级哈密顿量、衰减算符与 Lindblad 生成元；物理任务定义按正文编写。 新增完整逻辑通道、to_choi与unitary-target process_fidelity，泄漏通道Haar公式另按存活率计算。",
+          "source_url": "https://github.com/qutip/qutip",
+          "code_url": "https://github.com/qutip/qutip"
+        },
+        {
+          "project_id": "scipy",
+          "relationship": "tool",
+          "reason": "已复用 eigh 与 expm_multiply：训练分步传播，最终固定脉冲用完整增广生成元重算。",
+          "source_url": "https://github.com/scipy/scipy",
+          "code_url": "https://github.com/scipy/scipy"
+        },
+        {
+          "project_id": "sb3",
+          "relationship": "tool",
+          "reason": "复用 Gaussian 策略、回调、日志与存取；读取 rollout buffer 拆首批回报/梯度，通过 log_std_init 调初始探索尺度，标准差仍可学习。",
+          "source_url": "https://github.com/DLR-RM/stable-baselines3",
+          "code_url": "https://github.com/DLR-RM/stable-baselines3"
+        },
+        {
+          "project_id": "sb3-contrib",
+          "relationship": "tool",
+          "reason": "直接复用 TRPO 完成 IU/TU 及初值、去惩罚、探索尺度和新旧终点目标对照；普通梯度分解另记，不改共轭梯度或线搜索。尚无作者策略或完整预算结果。 本轮通过子类调用原 TRPO.train()，新增确定性 F 不降的接受条件；失败仅恢复 actor，未重写原优化器。",
+          "source_url": "https://github.com/Stable-Baselines-Team/stable-baselines3-contrib",
+          "code_url": "https://github.com/Stable-Baselines-Team/stable-baselines3-contrib"
+        },
+        {
+          "project_id": "cma",
+          "relationship": "tool",
+          "reason": "复用 pycma 4.4.0 与共用优化器接口完成同模型两目标脉冲搜索及固定旧脉冲后的受限控制尾段；追加段优化保留泄漏的完整门 F_Haar，非本文 IU/TRPO 方法。",
+          "source_url": "https://cma-es.github.io/apidocs-pycma/cma.options_parameters.html",
+          "code_url": "https://github.com/CMA-ES/pycma"
+        }
+      ],
+      "author_code_status": "not_confirmed",
+      "reusable_part": "直接复用 QuTiP 5.3.1 算符及通道函数、SciPy 传播、SB3-Contrib 2.7.1 TRPO、SB3 策略日志和 pycma 4.4.0；共同模块承担动力学、评分和真实调用预算。参考 Pedersen 的投影通道 Haar 公式、Krotov 1.3.0 的 d² 矩阵单位传播、Sola v1 的双光子光移机制及 Pulser 1.6.1 相位参考文档。缩时对照阅读 RydOpt 固定源码中的占据积分、误差筛选及最短时长选择，SchusterLab QOC 中的占据正则；只参考思路，未安装、运行或复制这两个项目，模型和权重差异已注明。 训练取舍时阅读 RL4qcWpc v2 §4.2、式(2)及固定奖励/配置源码，仅参考保真度收益与占据代价分项加权；未复制、安装或运行，上游许可未确认。上游为不同目标态、CZ/PPO/JAX、自然对数与部分归一化，本地保留 Haar/TRPO、log10 和原占据定义。 本轮阅读 RPL 固定源码，采用固定基准动作加零初始化残差的结构，未复制或运行上游 DDPG/HER。也阅读 RlfdQcontrol 示范负对数似然预训练代码和 imitation BC 文档，本轮未采用行为克隆；两个上游仓库级许可未确认。 降低泄漏时阅读 qopt 固定源码的末端子空间泄漏定义与 Q-CTRL CZ 教程的占据积分代码，区分末端损失与中途占据；只参考定义与思路，沿用本地完整开放系统、TRPO 和残差环境，未复制、安装或调用上游服务。 稳定性研究参考 SB3 v2.7.1 多种子建议和 rliable 固定源码的分布展示方式；未调用 rliable。直接复用 SciPy 1.12.0 exact 二项区间，分起点报告；旧种子只读复用，新增种子 2–5，未重写训练器。 保真度保护直接复用 SB3-Contrib 2.7.1 TRPO.train()，本地子类只补确定性完整脉冲的 F 接受条件；拒绝时恢复 actor（含 log_std），独立 critic 更新保留。参考 CPO 摘要与固定优化器源码的约束检查、失败恢复，未复制、安装或运行 CPO，也未实现其约束梯度或理论保证。",
+      "missing_conditions": "作者训练代码未确认；本地各组 128 回合未对齐原文 25,000 epochs，初始化、动作边界、占据计数、分段方案、25 维含时间观测与残差结构存在差异。从零短训练的失败原因与完整预算表现尚未完全区分。独立 CMA-ES 只覆盖有限脉冲族，并非 IU/TRPO；缩时研究只覆盖两条固定输入与一个优化器种子，旧 seed 1 仍约 6.12% 泄漏、seed 2 无同时达标的更短尾段。好起点训练仅来自一个旧 CMA 脉冲，历史搜索和训练成本另计；两档探索和单个泄漏权重不说明最优设置。只研究固定仿真条件下的训练随机性；两条起点同源，每起点仅四个新种子，未覆盖独立起点、长预算、物理参数扰动或硬件。新增组的泄漏减半且保 F 达标数为 λ0 0/8、λ10 2/8；软惩罚不保证门效果或泄漏硬阈值，占据代价也未一致下降。旧种子只作描述性补充，仍非原论文 IU/TRPO 复现。 新种子已检验训练随机性并出现门效果退步；热运动、硬件带宽、全局场关闭和漂移噪声仍未研究，不能据本地结果判断作者未公开脉冲的质量。 本轮八组最终 F 均高于各自起点，但保护规则只约束固定仿真中的确定性快速传播 F，不保证优于另一条训练轨迹；相对 λ0 仍有两组超过 0.2 个百分点的下降容差。已见种子上的诊断后改进不能作为未见种子稳定性测试。两条起点同源、每组仅 128 回合；未覆盖独立起点、物理扰动或硬件。此规则不是 CPO，实现与原文仍有差异，论文复现状态不变。 逐步 F 不下降的保护让联合改善从7/8降至4/8，泄漏减半且保F从2/8降至0/8，尚未解决最终门效果与泄漏共同改善。",
+      "comparison_notes": "详见 directions/control/RYDBERG_CONTROL_COMPARISON.md。原文 Table 1 取最佳截断时刻，本地保留固定终点及中途分数；Haar 指标为 (4Fe+survival)/5，不按存活率归一化。理想相位只作诊断，实际尾段连续传播完整物理态并计时长、衰减及原占据惩罚。新目标等预算训练最终仍为零驱动；原始回报搜索也偏向近零激发。缩时对照每组独立从旧参数开始，257 次评价，目标与权重事先固定；完整重算后要求 Haar 较旧修正最多下降 0.002、泄漏不增加、额外惩罚下降，再取最短时长。seed 1 只是相对旧修正的小幅改善，泄漏仍约 6.12%；seed 2 的 0.32 μs 代价目标保持 F_Haar=0.995899，但泄漏 0.003419 仍高于旧值 0.003307。0.24/0.16 μs 的全部结果均未达标，代价目标也未稳定胜过 Haar 目标。只比较两条固定输入和一个优化器种子，预设权重与容差是本地选择，不代表最优时长、鲁棒性、硬件结果或论文复现。 此前固定 Haar 目标、四档占据权重和两种子，每组 12,800 步；w=1 复用归档，保持真实衰减与原指标，只取最终确定性策略。旧较好脉冲在权重 0.1 下已比零驱动奖励高，但训练未找到它。即使权重为 0，只有 3/256 个随机回合略胜零驱动，最终仍无有效门。奖励排序改善不等于探索成功；额外占据惩罚不足以单独解释此次失败。两种子短训练不能确定唯一原因或推断完整预算表现，仍非论文复现。 本轮从好方案起步比较同轮配对的冷/热启动，均 25 维观测、均值输出末层置零，各 128 回合；w=0.1，初始标准差 0.03/1。只取最终确定性策略并完整重放；小探索好起点为 0.974731/0.962333，其余六组约 0.4。旧脉冲所在成功搜索 4,096 次评价（选中组 1,024 次）与本轮在线 102,400 步分开报告，不宣称从零学习或原论文复现。 末端泄漏对照固定 λ=0/10、两条归档起点与两个学习种子，每组 12,800 步；只比较最终确定性策略完整重放，不选中途峰值。成功条件为 F 不低于起点减 0.002 且 L 不高于起点一半；发现阶段八组均保住 F，但 L 均未减半。配对 λ10 比 λ0 降低泄漏 9.8%–20.8%，P 并非一致下降；新旧目标的回报不能直接混作同一评分。旧搜索、上一轮和本轮训练成本分列。 新增种子稳定性对照只变学习种子 2–5，其余设置及预算固定；16 组最终完整重放，联合改善需 ΔL<−1e−6、ΔF≥−.002 且 F10≥F起点−.002。固定原设置新增学习种子 2–5，两条起点 × λ=0/10，共完成 16 次训练、204,800 步。八个新配对的泄漏均下降，相对降幅 14.44%–38.74%；其中 7/8 同时保住门效果，6/8 的 F_Haar 严格不下降。origin0／seed5 的 F_Haar 从 97.6455% 降至 97.1196%，下降 0.526 个百分点，超过预设 0.2 个百分点容差。因此不能认定泄漏与门效果的联合改善在新种子中一致重复。 每起点四种子的 exact 95% 区间以 IID 运行为前提，不跨相关起点合并。 保真度保护对照复用已查看种子2–5的16组旧基线，新增八组各12,800步。无额外步长搜索、重试或容差，最终取第16次尝试后保留策略并完整传播。原联合条件不变；额外136条确定性脉冲、13,600传播段需另计，训练456.76秒已含保护评估47.89秒，入口767.18秒。拒绝80/128次，其中57次候选降低泄漏、12次提高R10；这仅描述局部候选，不能外推接受后的训练轨迹。在已查看的两条起点、学习种子 2–5 上，新增八组“λ10 + 保真度保护”训练，并只读复用原 λ0/λ10 基线。此前退步最明显的 origin0／seed5，完整门 F_Haar 从 97.1196% 提高到 98.0397%，但泄漏从 1.2871% 增至 1.5753%。按原标准，相对 λ0 同时降低泄漏并保住门效果的组数从无保护的 7/8 降到 4/8；八组泄漏全部高于无保护 λ10。每步 F 不下降没有带来更好的最终联合表现，不建议直接替换原训练。",
+      "sources": [
+        {
+          "id": "S2",
+          "type": "fulltext-excerpt",
+          "url": "https://arxiv.org/html/2605.04628v1",
+          "version": "arXiv:2605.04628v1；本次静态归档正文",
+          "location": "归档段 6、归档段 7、归档段 18、归档段 19、归档段 20、归档段 21、归档段 22、归档段 88、归档段 89、归档段 90、归档段 91、归档段 92",
+          "text_sha256": "f30168b4d33cbcceca3dd0332630ece7718e70096ed9d58e52a61a524c382d94"
+        },
+        {
+          "id": "S3",
+          "type": "fulltext-excerpt",
+          "url": "https://arxiv.org/html/2605.04628v1",
+          "version": "arXiv:2605.04628v1；本次静态归档正文",
+          "location": "归档段 25、归档段 26、归档段 27、归档段 28、归档段 29、归档段 30、归档段 31、归档段 32、归档段 33、归档段 36",
+          "text_sha256": "1d6b9844292844f60a8fe03d1e278b7bf7c480aa86f8ae49d8689a0bf48317d6"
+        },
+        {
+          "id": "S4",
+          "type": "fulltext-excerpt",
+          "url": "https://arxiv.org/html/2605.04628v1",
+          "version": "arXiv:2605.04628v1；本次静态归档正文",
+          "location": "归档段 38、归档段 39、归档段 40、归档段 41、归档段 42、归档段 43、归档段 45、归档段 46、归档段 47、归档段 48、归档段 49",
+          "text_sha256": "f9660f2d05e42419342eecf2b9a74348d0db27fd67962160f5beb937a018db44"
+        },
+        {
+          "id": "S5",
+          "type": "fulltext-excerpt",
+          "url": "https://arxiv.org/html/2605.04628v1",
+          "version": "arXiv:2605.04628v1；本次静态归档正文",
+          "location": "归档段 51、归档段 52、归档段 54、归档段 55、归档段 56、归档段 57、归档段 61、归档段 63",
+          "text_sha256": "5a263cbd9de8cc3ceda212a6e8318a44e07379a0a697a9e9565f659673cde0dc"
+        },
+        {
+          "id": "S6",
+          "type": "fulltext-excerpt",
+          "url": "https://arxiv.org/html/2605.04628v1",
+          "version": "arXiv:2605.04628v1；本次静态归档正文",
+          "location": "归档段 70、归档段 71、归档段 76、归档段 77、归档段 81、归档段 82",
+          "text_sha256": "9d4b5045e2aa881434c446e7b73d56dde490cb7f770704304aba94b517b5f6b9"
+        },
+        {
+          "id": "S7",
+          "type": "abstract",
+          "url": "https://arxiv.org/abs/2605.04628",
+          "version": "归档摘要；未必与正文摘录版本一致",
+          "location": "Abstract（归档文本）",
+          "text_sha256": "51e3606558c6e47c6020b44f825b1fbb195bfbbfcdb2fc04d7d87e13980772fc"
+        },
+        {
+          "id": "S8",
+          "type": "fulltext-excerpt",
+          "url": "https://arxiv.org/html/2605.04628v1",
+          "version": "arXiv:2605.04628v1；2026-10-29网页阅读",
+          "location": "附录B.1式(15)及四基态均值定义；B.2式(17)分段协议衰减修正；非相位修正"
+        },
+        {
+          "id": "S9",
+          "type": "method-reference",
+          "url": "https://arxiv.org/html/quant-ph/0701138v1",
+          "version": "quant-ph/0701138v1；DOI:10.1016/j.physleta.2007.02.069",
+          "location": "Fidelity of quantum operations，式(1)、(3)、(5)：纯态平均、子空间投影、Kraus推广"
+        },
+        {
+          "id": "S10",
+          "type": "software-documentation",
+          "url": "https://qutip.readthedocs.io/en/stable/_modules/qutip/core/metrics.html",
+          "version": "2026-10-29网页阅读及本地QuTiP 5.3.1源码",
+          "location": "process_fidelity的unitary-target Choi重叠与average_gate_fidelity保迹形式；本地使用前者，另保留survival计算Haar"
+        },
+        {
+          "id": "S11",
+          "type": "software-documentation",
+          "url": "https://qucontrol.github.io/krotov/v1.3.0/API/krotov.functionals.html",
+          "version": "Krotov 1.3.0；2026-10-29阅读",
+          "location": "F_avg：耗散门平均保真度、d²个矩阵单位；仅参考定义，未接入Krotov优化器"
+        },
+        {
+          "id": "S12",
+          "type": "software-source",
+          "url": "https://raw.githubusercontent.com/qucontrol/krotov/v1.3.0/src/krotov/functionals.py",
+          "version": "tag v1.3.0；2026-10-29阅读",
+          "location": "F_avg与_F_avg_rho公式，相干和存活两项；上游i*d+j排序与本地QuTiP列堆叠i+4*j不同；未复制代码"
+        },
+        {
+          "id": "S13",
+          "type": "method-reference",
+          "url": "https://arxiv.org/html/2601.01521v1",
+          "version": "arXiv:2601.01521v1，2026-01-04；2026-10-29阅读，v2 HTML未取得",
+          "location": "Overcoming Stark-Shift Constraints in Phase-Controlled Rydberg Two-Qubit Gates：双光子Stark光移与门相位；仅参考机制，未采用绝热消除、强阻塞近似或三脉冲SOP"
+        },
+        {
+          "id": "S14",
+          "type": "software-documentation",
+          "url": "https://pulser.readthedocs.io/en/v1.6.1/tutorials/phase_shifts_vz_gates.html",
+          "version": "Pulser 1.6.1；2026-10-29阅读",
+          "location": "相位参考与virtual Z：phase_shift更新参考和后续脉冲carry，不等于独立末端物理补偿；未调用Pulser实施本轮尾段"
+        },
+        {
+          "id": "S15",
+          "type": "software-source",
+          "url": "https://github.com/dflocher/rydopt/tree/ca98defe313fd2e67e09009ce07a591539da0912",
+          "version": "commit ca98defe313fd2e67e09009ce07a591539da0912；2026-10-29阅读；MIT",
+          "location": "rydberg_time.py、optimize.py 与 two_photon.ipynb：占据积分、误差筛选后选择最短时长；双光子示例有有限相互作用。只读，未运行或移植模型、JAX优化器。"
+        },
+        {
+          "id": "S16",
+          "type": "software-source",
+          "url": "https://github.com/SchusterLab/quantum-optimal-control/blob/7d6ce923673e0e625bdc943cd052f4e7d3934e6b/quantum_optimal_control/core/regularization_functions.py",
+          "version": "commit 7d6ce923673e0e625bdc943cd052f4e7d3934e6b；2026-10-29阅读；许可未确认",
+          "location": "forbidden-state、幅度及导数正则项；中途占据概率平方和的一半不同于本地线性积分，只参考思路，未运行或复制TensorFlow实现。"
+        },
+        {
+          "id": "S17",
+          "type": "method-reference",
+          "url": "https://arxiv.org/html/2501.14372v2",
+          "version": "arXiv:2501.14372v2，2025-05-27；ICML 2025，PMLR 267:15463–15489",
+          "location": "Reinforcement Learning for Quantum Control under Physical Constraints，§4.2 Reward Shaping、式(2)：分项奖励权重；仅参考思路"
+        },
+        {
+          "id": "S18",
+          "type": "software-source",
+          "url": "https://github.com/jan-o-e/RL4qcWpc/tree/0ead12b89d551eaa5c1455652c76c82685054f4e",
+          "version": "commit 0ead12b89d551eaa5c1455652c76c82685054f4e；许可未确认",
+          "location": "README、rl_working/envs/single_rydberg_env.py:490–608、rl_working/env_configs/configs.py:86–110；只读，未运行或复制。自然对数、CZ 目标态及 PPO/JAX 不同，权重未照搬。"
+        },
+        {
+          "id": "S19",
+          "type": "method-reference",
+          "url": "https://arxiv.org/abs/1812.06298",
+          "version": "arXiv:1812.06298；2026-10-30检索",
+          "location": "Residual Policy Learning：固定控制器加学习残差；具体采用结构以固定作者源码阅读为准，不声称复现机器人实验。"
+        },
+        {
+          "id": "S20",
+          "type": "software-source",
+          "url": "https://github.com/k-r-allen/residual-policy-learning/tree/ab330ee425463459f1dd7daa4b571104ae449118",
+          "version": "commit ab330ee425463459f1dd7daa4b571104ae449118；仓库级许可未确认",
+          "location": "tensorflow/experiment/models/actor_critic_last_zeros.py、models/utils.py 的 nn_last_zero、rpl_environments/rpl_environments/envs/residual_mpc_push_env.py:56–85；只参考相加裁剪与末层零初始化，未复制、安装或运行。上游残差系数2、DDPG/HER与critic warmup未采用。"
+        },
+        {
+          "id": "S21",
+          "type": "software-source",
+          "url": "https://github.com/cyrus-baker/RlfdQcontrol/tree/e08c5cd2347de0d02d9dfdeda3612631c205ed16",
+          "version": "commit e08c5cd2347de0d02d9dfdeda3612631c205ed16；仓库级许可未确认",
+          "location": "README、RLfD/PPOfd.py:156–275、双量子比特与玻色编码示范脚本：示范负对数似然预训练后PPO；未安装、运行、复制或采用BC。对应DOI:10.1038/s41534-025-01065-2全文未取得，仓库阅读不算论文全文阅读。"
+        },
+        {
+          "id": "S22",
+          "type": "software-documentation",
+          "url": "https://imitation.readthedocs.io/en/stable/algorithms/bc.html",
+          "version": "stable文档；2026-10-30阅读",
+          "location": "Behavioral Cloning接口：只作示范学习方法参考，未安装或调用。"
+        },
+        {
+          "id": "S23",
+          "type": "software-source",
+          "url": "https://github.com/qutech/qopt/blob/448c78863d394c775f5d4eb60d9139f163dc1411/qopt/cost_functions.py#L1629",
+          "version": "commit 448c78863d394c775f5d4eb60d9139f163dc1411；2026-10-30阅读；GPL-3.0-or-later",
+          "location": "LeakageError 1629–1668行：末端投影传播子的1-Tr(V†V)/d。本地开放系统用1-Tr E_logical(I)/4；只参考定义，未复制、安装或运行，λ=10为本地选择。"
+        },
+        {
+          "id": "S24",
+          "type": "software-documentation",
+          "url": "https://docs.q-ctrl.com/boulder-opal/toolkit/apply/rydberg-atom-quantum-computing/design-robust-rydberg-blockade-two-qubit-gates-in-cold-atoms",
+          "version": "Q-CTRL Boulder Opal教程；2026-10-30阅读；网页未固定软件版本",
+          "location": "optimize_cz_gate（尤其占据惩罚240–250行）与decay解释685–686行：r占据采样积分、rr计两原子，与末端泄漏不同。三能级CZ、占据近似衰减及自由相位参数未移入本地；未调用商业服务。"
+        },
+        {
+          "id": "S25",
+          "type": "software-source",
+          "url": "https://github.com/DLR-RM/stable-baselines3/blob/v2.7.1/docs/guide/rl_tips.rst",
+          "version": "SB3 v2.7.1；2026-10-30阅读；MIT",
+          "location": "RL tips：仅随机种子变化也会改变训练结果，建议多次运行。本轮固定新种子2–5，复用原TRPO、目标与预算。"
+        },
+        {
+          "id": "S26",
+          "type": "software-source",
+          "url": "https://github.com/google-research/rliable/blob/3ccd9f4dea577a04d3d2b557f259aac08badbd81/rliable/library.py",
+          "version": "commit 3ccd9f4dea577a04d3d2b557f259aac08badbd81，2024-08-12；2026-10-30阅读；Apache-2.0",
+          "location": "README、StratifiedBootstrap、StratifiedIndependentBootstrap：参考报告分布与不确定性，不把两个相关起点当独立任务；未安装、复制或运行，也未采用其跨运行改善概率。"
+        },
+        {
+          "id": "S27",
+          "type": "software-documentation",
+          "url": "https://docs.scipy.org/doc/scipy-1.12.0/reference/generated/scipy.stats._result_classes.BinomTestResult.proportion_ci.html",
+          "version": "SciPy 1.12.0；2026-10-30阅读接口和_binomtest.py源码；BSD-3-Clause",
+          "location": "直接调用binomtest(...).proportion_ci(method=exact)，分别报告每起点新四种子的联合改善频率与双侧95% Clopper–Pearson区间。前提为固定起点下种子运行独立同分布；小样本不能外推其他脉冲或硬件。"
+        },
+        {
+          "id": "S28",
+          "type": "abstract",
+          "url": "https://proceedings.mlr.press/v70/achiam17a.html",
+          "version": "ICML 2017，PMLR 70:22–31；2026-10-31阅读摘要",
+          "location": "Constrained Policy Optimization：约束强化学习动机；未取得或据摘要推断全文，不把CPO理论当本地规则保证。"
+        },
+        {
+          "id": "S29",
+          "type": "software-source",
+          "url": "https://github.com/jachiam/cpo/blob/5c83925a84bc21dfc9f8bceb82f85daf2937e595/optimizers/conjugate_constraint_optimizer.py",
+          "version": "commit 5c83925a84bc21dfc9f8bceb82f85daf2937e595；2026-10-31阅读；仓库根许可未确认",
+          "location": "约612–748行：约束接受、回溯和失败恢复。只参考额外检查与恢复思路，未复制、安装、运行或实现CPO。"
+        },
+        {
+          "id": "S30",
+          "type": "software-source",
+          "url": "https://github.com/Stable-Baselines-Team/stable-baselines3-contrib/blob/v2.7.1/sb3_contrib/trpo/trpo.py",
+          "version": "SB3-Contrib v2.7.1；2026-10-31阅读并直接调用；MIT",
+          "location": "TRPO.train()的KL/代理目标回溯与独立critic更新；本地子类只增加确定性F接受规则，恢复包含均值网络和log_std。"
+        }
+      ],
+      "experiments": [
+        "control-rydberg",
+        "control-rydberg-iu",
+        "control-rydberg-diagnostics",
+        "control-rydberg-pulse-search",
+        "control-rydberg-exploration",
+        "control-rydberg-gate-objective",
+        "control-rydberg-objective-training",
+        "control-rydberg-phase-correction",
+        "control-rydberg-correction-cost",
+        "control-rydberg-training-tradeoff",
+        "control-rydberg-warm-start",
+        "control-rydberg-leakage",
+        "control-rydberg-leakage-stability",
+        "control-rydberg-fidelity-guard"
+      ],
+      "implementation_summary": "在已查看的两条起点、学习种子 2–5 上，新增八组“λ10 + 保真度保护”训练，并只读复用原 λ0/λ10 基线。此前退步最明显的 origin0／seed5，完整门 F_Haar 从 97.1196% 提高到 98.0397%，但泄漏从 1.2871% 增至 1.5753%。按原标准，相对 λ0 同时降低泄漏并保住门效果的组数从无保护的 7/8 降到 4/8；八组泄漏全部高于无保护 λ10。每步 F 不下降没有带来更好的最终联合表现，不建议直接替换原训练。 本轮八组最终 F 均高于各自起点，但保护规则只约束固定仿真中的确定性快速传播 F，不保证优于另一条训练轨迹；相对 λ0 仍有两组超过 0.2 个百分点的下降容差。已见种子上的诊断后改进不能作为未见种子稳定性测试。两条起点同源、每组仅 128 回合；未覆盖独立起点、物理扰动或硬件。此规则不是 CPO，实现与原文仍有差异，论文复现状态不变。 历史结果：固定原设置新增学习种子 2–5，两条起点 × λ=0/10，共完成 16 次训练、204,800 步。八个新配对的泄漏均下降，相对降幅 14.44%–38.74%；其中 7/8 同时保住门效果，6/8 的 F_Haar 严格不下降。origin0／seed5 的 F_Haar 从 97.6455% 降至 97.1196%，下降 0.526 个百分点，超过预设 0.2 个百分点容差。因此不能认定泄漏与门效果的联合改善在新种子中一致重复。 只研究固定仿真条件下的训练随机性；两条起点同源，每起点仅四个新种子，未覆盖独立起点、长预算、物理参数扰动或硬件。新增组的泄漏减半且保 F 达标数为 λ0 0/8、λ10 2/8；软惩罚不保证门效果或泄漏硬阈值，占据代价也未一致下降。旧种子只作描述性补充，仍非原论文 IU/TRPO 复现。 发现阶段 seed 0/1 的四配对均改善，但均未减半；此前好起点小探索训练改善完整门，其余冷启动或大探索组失败。从零 IU/TU、Haar 目标及四档占据权重短训练均未得到有效完整门，历史失败持续保留。"
+    },
+    {
+      "id": "arxiv:2606.30765",
+      "title": "Deep Reinforcement Learning for Individual Atomic Control and Cooling",
+      "paper_url": "https://arxiv.org/abs/2606.30765",
+      "direction": "control",
+      "platform": "腔内单个中性原子",
+      "role": "method",
+      "collection_status": "reference",
+      "reading_scope": "fulltext-excerpts",
+      "implementation_status": "author_partial",
+      "paper_reproduced": false,
+      "code": [
+        {
+          "project_id": "cavity-rl-author",
+          "relationship": "author",
+          "reason": "Code availability 归档段 103 指向作者仓库。",
+          "source_url": "https://arxiv.org/html/2606.30765",
+          "code_url": "https://github.com/math2peters/deep_RL_cavity_feedback_cooling"
+        }
+      ],
+      "author_code_status": "author_code_run",
+      "reusable_part": "优先使用作者 deep_RL_cavity_feedback_cooling 的模拟反馈、源码与 source data。",
+      "missing_conditions": "原训练和控制器调参未重新运行；修订仓库Fig.4冻结策略仿真已经同种子重现，与arXiv初版图表分别说明。",
+      "comparison_notes": "冷却、存活时间、光子反馈和仿真到实验偏差；不外推到大阵列。",
+      "sources": [
+        {
+          "id": "S2",
+          "type": "fulltext-excerpt",
+          "url": "https://arxiv.org/html/2606.30765",
+          "version": "arXiv:2606.30765 归档 HTML（主文及 Methods）；缓存未保留具体版本号",
+          "location": "Experimental Apparatus；Direct Observation of Atomic Motion；Reinforcement Learning for Real-Time Feedback",
+          "text_sha256": "4412e94175e50ef1375e477456b729d334fdc05e5c60edbca14bd470e3a2ab94"
+        },
+        {
+          "id": "S3",
+          "type": "fulltext-excerpt",
+          "url": "https://arxiv.org/html/2606.30765",
+          "version": "arXiv:2606.30765 归档 HTML（主文及 Methods）；缓存未保留具体版本号",
+          "location": "Reinforcement Learning Environment Definitions；Observations, state stack, and action mapping",
+          "text_sha256": "3bcdc8f035198e0842a187a7d1b23b919072cf70774924769d621b0fb113484e"
+        },
+        {
+          "id": "S4",
+          "type": "fulltext-excerpt",
+          "url": "https://arxiv.org/html/2606.30765",
+          "version": "arXiv:2606.30765 归档 HTML（主文及 Methods）；缓存未保留具体版本号",
+          "location": "Experimental Training and Architecture；Neural Network Structure；Simulated Training and Evaluation Protocol；Experimental Training Procedure",
+          "text_sha256": "76df771b88d092208d884657b6b648906fdf2acaa432ea30745f85964b885e96"
+        },
+        {
+          "id": "S5",
+          "type": "fulltext-excerpt",
+          "url": "https://arxiv.org/html/2606.30765",
+          "version": "arXiv:2606.30765 归档 HTML（主文及 Methods）；缓存未保留具体版本号",
+          "location": "Reinforcement Learning for Real-Time Feedback；Temperature and Energy Measurements",
+          "text_sha256": "164cf3ea78768473f967786b7441c1586fc2e119b0cbfba387a23668d5a25474"
+        },
+        {
+          "id": "S6",
+          "type": "fulltext-excerpt",
+          "url": "https://arxiv.org/html/2606.30765",
+          "version": "arXiv:2606.30765 归档 HTML（主文及 Methods）；缓存未保留具体版本号",
+          "location": "Experimental Validation and Performance",
+          "text_sha256": "5c8fccdd2145e7c8ed7e247e0072c59b47c3771fd9962bbd3e423675e91388da"
+        },
+        {
+          "id": "S7",
+          "type": "fulltext-excerpt",
+          "url": "https://arxiv.org/html/2606.30765",
+          "version": "arXiv:2606.30765 归档 HTML（主文及 Methods）；缓存未保留具体版本号",
+          "location": "Agent Benchmarking Comparison",
+          "text_sha256": "f553b55ac811711bfb053ff0ec76ad7f7ca41613f90680dfad2afacb968c4c51"
+        },
+        {
+          "id": "S8",
+          "type": "fulltext-excerpt",
+          "url": "https://arxiv.org/html/2606.30765",
+          "version": "arXiv:2606.30765 归档 HTML（主文及 Methods）；缓存未保留具体版本号",
+          "location": "Outlook；System dynamics；Data availability；Code availability",
+          "text_sha256": "963e808f6c54621dd7032b41a2d9218b69636d7fc53af756058dd771bdce9a32"
+        },
+        {
+          "id": "S9",
+          "type": "abstract",
+          "url": "https://arxiv.org/abs/2606.30765",
+          "version": "归档摘要；未必与正文摘录版本一致",
+          "location": "Abstract（归档文本）",
+          "text_sha256": "4b12bc865ee14044d9762cc282870c0209ff7a74d2004db9a60b16762759399f"
+        }
+      ],
+      "experiments": [
+        "control-cavity",
+        "control-cavity-full"
+      ],
+      "implementation_summary": "修订仓库Fig.4的45组各1000回合已完成，六类中间数组及聚合统计与作者归档完全相同；冻结策略评估结果已重现，整篇仍部分完成。"
+    },
+    {
+      "id": "arxiv:2305.18822",
+      "title": "Magnetic field regression using artificial neural networks for cold atom experiments",
+      "paper_url": "https://arxiv.org/abs/2305.18822",
+      "direction": "control",
+      "platform": "中性原子 Er 磁场标定",
+      "role": "method",
+      "collection_status": "reference",
+      "reading_scope": "fulltext",
+      "implementation_status": "blocked",
+      "paper_reproduced": false,
+      "code": [],
+      "author_code_status": "not_confirmed",
+      "reusable_part": "用现有回归库接入外部磁场到中心磁场的数据拟合，优先查作者训练脚本。",
+      "missing_conditions": "缺 UHV 腔体的完整尺寸、314L/304 钢材料响应、网格/边界、传感器位置及三组线圈场响应数据；采样分布和网络宽度也未给全，不能用任意腔体代替。",
+      "comparison_notes": "静态 COMSOL 线性场叠加；主指标为中心场相对向量误差的 90% 分位数，按传感器数量及训练/测试场强比较，不是时间序列或漂移预测。详见 MAGNETIC_REGRESSION_COMPARISON.md。",
+      "sources": [
+        {
+          "id": "S2",
+          "type": "fulltext-excerpt",
+          "url": "https://arxiv.org/html/2305.18822v1",
+          "version": "arXiv:2305.18822v1；本次静态归档正文",
+          "location": "归档段 7、归档段 8、归档段 9、归档段 10、归档段 11、归档段 12、归档段 13、归档段 16",
+          "text_sha256": "4b5bf4f280fde5fded691eace98d85a6e8c700f6bcb91e10465becee40d52bcc"
+        },
+        {
+          "id": "S3",
+          "type": "fulltext-excerpt",
+          "url": "https://arxiv.org/html/2305.18822v1",
+          "version": "arXiv:2305.18822v1；本次静态归档正文",
+          "location": "归档段 18、归档段 20、归档段 21、归档段 22、归档段 23、归档段 24",
+          "text_sha256": "a9a65e82af165bfa335578aa94e315283e401caff5e92e9e1a89ec603c3e37fb"
+        },
+        {
+          "id": "S4",
+          "type": "fulltext-excerpt",
+          "url": "https://arxiv.org/html/2305.18822v1",
+          "version": "arXiv:2305.18822v1；本次静态归档正文",
+          "location": "归档段 27、归档段 28、归档段 31",
+          "text_sha256": "ba7b39fcd5f64bdb3cc15ec20e7860a2582e5f90f036dac3b4a54e29fee0b4df"
+        },
+        {
+          "id": "S5",
+          "type": "abstract",
+          "url": "https://arxiv.org/abs/2305.18822",
+          "version": "归档摘要；未必与正文摘录版本一致",
+          "location": "Abstract（归档文本）",
+          "text_sha256": "a81e842f04ac96515693a5d15ca5233622a1bdb83310bd736520b53241726bae"
+        }
+      ],
+      "experiments": [],
+      "implementation_summary": "已读全文：任务为普通 UHV 腔体的静态磁场回归；模型输入尚不完整，未运行论文方法。"
+    },
+    {
+      "id": "arxiv:2312.13397",
+      "title": "Review and experimental benchmarking of machine learning algorithms for efficient optimization of cold atom experiments",
+      "paper_url": "https://arxiv.org/abs/2312.13397",
+      "direction": "control",
+      "platform": "中性原子 Rb 冷却优化",
+      "role": "benchmark",
+      "collection_status": "reference",
+      "reading_scope": "fulltext-excerpts",
+      "implementation_status": "baseline_run",
+      "paper_reproduced": false,
+      "code": [
+        {
+          "project_id": "scipy",
+          "relationship": "tool",
+          "reason": "已用统一目标调用预算运行合成函数对照；不是论文真实冷原子实验。",
+          "source_url": "https://github.com/scipy/scipy",
+          "code_url": "https://github.com/scipy/scipy"
+        },
+        {
+          "project_id": "cma",
+          "relationship": "tool",
+          "reason": "已用统一目标调用预算运行合成函数对照；不是论文真实冷原子实验。",
+          "source_url": "https://github.com/CMA-ES/pycma",
+          "code_url": "https://github.com/CMA-ES/pycma"
+        },
+        {
+          "project_id": "pyswarms",
+          "relationship": "tool",
+          "reason": "已用统一目标调用预算运行合成函数对照；不是论文真实冷原子实验。",
+          "source_url": "https://github.com/ljvmiranda921/pyswarms",
+          "code_url": "https://github.com/ljvmiranda921/pyswarms"
+        },
+        {
+          "project_id": "bayes-opt",
+          "relationship": "tool",
+          "reason": "已用统一目标调用预算运行合成函数对照；不是论文真实冷原子实验。",
+          "source_url": "https://github.com/bayesian-optimization/BayesianOptimization",
+          "code_url": "https://github.com/bayesian-optimization/BayesianOptimization"
+        }
+      ],
+      "author_code_status": "not_confirmed",
+      "reusable_part": "直接复用论文所用优化器的现有实现和 labscript 类实验接口，保留九种方法的设置差异。",
+      "missing_conditions": "附录 A 已公开 10/18 维参数与边界；仍缺可运行冷原子装置目标、原始逐次实验数据及对应软件版本/完整配置。LILDE、AX、商业 JCM 未接入。合成景观和噪声不能替代装置。",
+      "comparison_notes": "v1 协议与本地结果详见 directions/control/OPTIMIZER_BENCHMARK_COMPARISON.md；10D 低噪声 PSO 均值最高，高噪声/18D 多数停于背景。相同调用预算不等于论文配置或真实冷却实验；论文 ± 统计定义存在正文/图注差异，未混用。",
+      "sources": [
+        {
+          "id": "S2",
+          "type": "fulltext-excerpt",
+          "url": "https://arxiv.org/html/2312.13397",
+          "version": "arXiv:2312.13397 归档 HTML（主文及所选附录）；缓存未保留具体版本号",
+          "location": "1 Introduction；2 Optimization algorithms for tuning experimental parameters；2.1 Heuristic minimization methods",
+          "text_sha256": "ae90b1d32a447890b2101d0a7334611e6ecb6cce561149f2b4702bd4e1cedb55"
+        },
+        {
+          "id": "S3",
+          "type": "fulltext-excerpt",
+          "url": "https://arxiv.org/html/2312.13397",
+          "version": "arXiv:2312.13397 归档 HTML（主文及所选附录）；缓存未保留具体版本号",
+          "location": "2.2 Bayesian optimization；2.3 Bayesian optimization of noisy functions",
+          "text_sha256": "d9a1480a8bf9ec073923086ee397b47f5d68668642af96ceb5ba9b34ddc4ee51"
+        },
+        {
+          "id": "S4",
+          "type": "fulltext-excerpt",
+          "url": "https://arxiv.org/html/2312.13397",
+          "version": "arXiv:2312.13397 归档 HTML（主文及所选附录）；缓存未保留具体版本号",
+          "location": "2.4 Different implementations of Bayesian optimization；3 Experimental set-up",
+          "text_sha256": "8feeb94053b90d5367ada9b5130a87245fc2ff56bebabfd4a77b6975aee4fc5a"
+        },
+        {
+          "id": "S5",
+          "type": "fulltext-excerpt",
+          "url": "https://arxiv.org/html/2312.13397",
+          "version": "arXiv:2312.13397 归档 HTML（主文及所选附录）；缓存未保留具体版本号",
+          "location": "4 Results",
+          "text_sha256": "5945401c29a7ecced76f06c506ba21127799221a15ad4559d533ba2fd4561b0e"
+        },
+        {
+          "id": "S6",
+          "type": "fulltext-excerpt",
+          "url": "https://arxiv.org/html/2312.13397",
+          "version": "arXiv:2312.13397 归档 HTML（主文及所选附录）；缓存未保留具体版本号",
+          "location": "4.1 10-dimensional optimization",
+          "text_sha256": "83a241bd72f01c7d2df8f01435c6b053b758099c4ef43140a37d58953126642e"
+        },
+        {
+          "id": "S7",
+          "type": "fulltext-excerpt",
+          "url": "https://arxiv.org/html/2312.13397",
+          "version": "arXiv:2312.13397 归档 HTML（主文及所选附录）；缓存未保留具体版本号",
+          "location": "4.2 18-dimensional optimization",
+          "text_sha256": "b3355d735382967b71043b5019be47d23c187762c5e5ec40dc04f2be0555309f"
+        },
+        {
+          "id": "S8",
+          "type": "fulltext-excerpt",
+          "url": "https://arxiv.org/html/2312.13397",
+          "version": "arXiv:2312.13397 归档 HTML（主文及所选附录）；缓存未保留具体版本号",
+          "location": "4.3 Influence of noise on the experiment optimization",
+          "text_sha256": "8cc8f36863c87828dfe4e5837ff6bd2fb157ad8c620653486b712b155ae9389e"
+        },
+        {
+          "id": "S9",
+          "type": "fulltext-excerpt",
+          "url": "https://arxiv.org/html/2312.13397",
+          "version": "arXiv:2312.13397 归档 HTML（主文及所选附录）；缓存未保留具体版本号",
+          "location": "5 Outlook；Appendix D Experimental control software",
+          "text_sha256": "d568a16668f7ac860eb02a17819e7cdcc1c68b05ce452bfa50e3e98619010753"
+        },
+        {
+          "id": "S10",
+          "type": "abstract",
+          "url": "https://arxiv.org/abs/2312.13397",
+          "version": "归档摘要；未必与正文摘录版本一致",
+          "location": "Abstract（归档文本）",
+          "text_sha256": "71539c9bb0269c70371012ee4d3d629ab2a3d16493ef06d001235701ded10d4e"
+        },
+        {
+          "id": "S11",
+          "type": "fulltext-excerpt",
+          "url": "https://arxiv.org/pdf/2312.13397v1",
+          "version": "arXiv:2312.13397v1, 2023-12-20",
+          "location": "PDF §2.4、§4.1–4.3、Appendix A；本地摘录 directions/control/evidence/2312.13397v1-benchmark-excerpts.txt",
+          "text_sha256": "1867bc1b8b399be5507bd0d821bb7a38b84ac441e7516afa6350c20116edc718"
+        }
+      ],
+      "experiments": [
+        "control-optimizers",
+        "control-optimizer-benchmark"
+      ],
+      "implementation_summary": "已复用六类现成方法完成无噪声函数基线及 240 组带噪合成对照（96,000 调用），保存完整轨迹并区分观测最好值与推荐点真值。"
+    },
+    {
+      "id": "https://onlinelibrary.wiley.com/doi/10.1515/nanoph-2024-0013",
+      "title": "Deep learning for optical tweezers",
+      "paper_url": "https://onlinelibrary.wiley.com/doi/10.1515/nanoph-2024-0013",
+      "direction": "imaging-readout",
+      "platform": "光镊综述；包含非原子对象",
+      "role": "review",
+      "collection_status": "reference",
+      "reading_scope": "fulltext-excerpts",
+      "implementation_status": "background",
+      "paper_reproduced": false,
+      "code": [
+        {
+          "project_id": "slmsuite",
+          "relationship": "tool",
+          "reason": "可动手学习综述涉及的全息光镊设计与标定环节；它不是综述中各项深度学习方法的统一实现，也不覆盖所有微粒跟踪和生物实验任务。",
+          "source_url": "https://slmsuite.holodyne.com/en/latest/",
+          "code_url": "https://github.com/holodyne/slmsuite"
+        }
+      ],
+      "author_code_status": "not_confirmed",
+      "reusable_part": "以 slmsuite 复用全息光镊、相机标定和波前校正；按综述追溯具体原论文。",
+      "missing_conditions": "综述没有单一可复现算法；细胞/微粒任务不能直接归入中性原子量子计算。",
+      "comparison_notes": "每个被选原论文另设任务和指标；不设整篇综述复现率。",
+      "sources": [
+        {
+          "id": "S2",
+          "type": "fulltext-excerpt",
+          "url": "https://arxiv.org/html/2401.02321v1",
+          "version": "arXiv:2401.02321v1，2024-01-04；API 明确关联 DOI 10.1515/nanoph-2024-0013，未核对出版版差异",
+          "location": "综述 定位与跟踪",
+          "text_sha256": "1f34c0c0d16ec0d859b112c34ff63f002ef3a6055090d660d177f2a795025b4e"
+        },
+        {
+          "id": "S3",
+          "type": "fulltext-excerpt",
+          "url": "https://arxiv.org/html/2401.02321v1",
+          "version": "arXiv:2401.02321v1，2024-01-04；API 明确关联 DOI 10.1515/nanoph-2024-0013，未核对出版版差异",
+          "location": "综述 标定与光力",
+          "text_sha256": "3aa491e0051d36ee89f4d51ae821b354021529bacb8a0ba5abcf6dc4a9a5cabe"
+        },
+        {
+          "id": "S4",
+          "type": "fulltext-excerpt",
+          "url": "https://arxiv.org/html/2401.02321v1",
+          "version": "arXiv:2401.02321v1，2024-01-04；API 明确关联 DOI 10.1515/nanoph-2024-0013，未核对出版版差异",
+          "location": "综述 控制与设计",
+          "text_sha256": "11d69793b6026502b23408f885759f733253da96d9a119030500c44baacc5b55"
+        },
+        {
+          "id": "S5",
+          "type": "fulltext-excerpt",
+          "url": "https://arxiv.org/html/2401.02321v1",
+          "version": "arXiv:2401.02321v1，2024-01-04；API 明确关联 DOI 10.1515/nanoph-2024-0013，未核对出版版差异",
+          "location": "综述 问题与数据",
+          "text_sha256": "fa027e46fc5a7cfc5c647ab2133a3010f78605c28870a4d1f8fb650994f657f9"
+        },
+        {
+          "id": "S6",
+          "type": "fulltext-excerpt",
+          "url": "https://arxiv.org/html/2401.02321v1",
+          "version": "arXiv:2401.02321v1，2024-01-04；API 明确关联 DOI 10.1515/nanoph-2024-0013，未核对出版版差异",
+          "location": "综述 架构与验收",
+          "text_sha256": "39084dcc21d4750cae0a7fb026e67b421e5565440fc526db94a8ce79d66e1bb8"
+        }
+      ],
+      "experiments": [],
+      "implementation_summary": "保留为综述与方法索引。"
+    },
+    {
+      "id": "arxiv:2412.14647",
+      "title": "AI-Enabled Rapid Assembly of Thousands of Defect-Free Neutral Atom Arrays with Constant-time-overhead",
+      "paper_url": "https://arxiv.org/abs/2412.14647",
+      "direction": "rearrangement",
+      "platform": "中性原子二维/三维阵列",
+      "role": "method",
+      "collection_status": "reference",
+      "reading_scope": "fulltext-excerpts",
+      "implementation_status": "reference_run",
+      "paper_reproduced": false,
+      "code": [
+        {
+          "project_id": "hipars",
+          "relationship": "tool",
+          "reason": "可参考随机占据到目标阵列的并行重排算法，用于学习论文的组装规划问题；不包含本文 AI 方法、三维实验配置或恒定时间开销的复现。",
+          "source_url": "https://github.com/caps-tum/HiPARS",
+          "code_url": "https://github.com/caps-tum/HiPARS"
+        },
+        {
+          "project_id": "scipy",
+          "relationship": "tool",
+          "reason": "复用 linear_sum_assignment 作为分配对照；不包含本文网络、调度或硬件。",
+          "source_url": "https://github.com/scipy/scipy",
+          "code_url": "https://github.com/scipy/scipy"
+        }
+      ],
+      "author_code_status": "not_confirmed",
+      "reusable_part": "Fig.3 参考流程已修正：slmsuite 0.4.1 WGS-Leonardo、8×扩展空间/中心裁剪、教师相位编码、CNN、相位型传播评估；修正后运行待完成。",
+      "missing_conditions": "作者 CNN/数据和网络宽度、训练预算、优化器未取得；当前缩小网格/静态样本与原文重排训练不同；局部位置误差的光学尺度与统计协议仍缺。",
+      "comparison_notes": "旧全零输入计时、非 WGS 教师及未投影场的结果不可用于论文结论。修正后分列物理/未投影/教师指标，batch1计时与均摊时间分列；全局像素质心不代替原文局部 nm 误差。",
+      "sources": [
+        {
+          "id": "S2",
+          "type": "fulltext-excerpt",
+          "url": "https://arxiv.org/pdf/2412.14647",
+          "version": "arXiv:2412.14647v1，2024-12-19；19 页归档 PDF，页码按文件页计；同次归档摘要页仅列 v1",
+          "location": "PDF 第3页 · 匹配与并行原理；PDF 第4页 · 装置与路径匹配",
+          "text_sha256": "508530d1f8788e640ab2751138d565b12b97662e6d5a34dbcc09a2f102ff59ac"
+        },
+        {
+          "id": "S3",
+          "type": "fulltext-excerpt",
+          "url": "https://arxiv.org/pdf/2412.14647",
+          "version": "arXiv:2412.14647v1，2024-12-19；19 页归档 PDF，页码按文件页计；同次归档摘要页仅列 v1",
+          "location": "PDF 第5页 · 位置相位连续与传统计算；PDF 第6页 · CNN 架构与监督数据；PDF 第7页 · 推理与并行移动",
+          "text_sha256": "87704e8beec6558bdd4712c72aedaa2068bcfce5dc23b9cc114a0d5658d09075"
+        },
+        {
+          "id": "S4",
+          "type": "fulltext-excerpt",
+          "url": "https://arxiv.org/pdf/2412.14647",
+          "version": "arXiv:2412.14647v1，2024-12-19；19 页归档 PDF，页码按文件页计；同次归档摘要页仅列 v1",
+          "location": "PDF 第6页 · CNN 架构与监督数据；PDF 第12页 · 图 3 方法图注；PDF 第13页 · 图 3–5 结果图注",
+          "text_sha256": "213a8d388413b79db5af29ec6edb94e1e2495347d390f41e551dcfd2e558f730"
+        },
+        {
+          "id": "S5",
+          "type": "fulltext-excerpt",
+          "url": "https://arxiv.org/pdf/2412.14647",
+          "version": "arXiv:2412.14647v1，2024-12-19；19 页归档 PDF，页码按文件页计；同次归档摘要页仅列 v1",
+          "location": "PDF 第7页 · 推理与并行移动；PDF 第8页 · 实验填充统计与时序；PDF 第13页 · 图 3–5 结果图注",
+          "text_sha256": "771623a64ee9e0b795c7243f4063935bcd3f1544b69e178f4b99c852dba01e71"
+        },
+        {
+          "id": "S6",
+          "type": "fulltext-excerpt",
+          "url": "https://arxiv.org/pdf/2412.14647",
+          "version": "arXiv:2412.14647v1，2024-12-19；19 页归档 PDF，页码按文件页计；同次归档摘要页仅列 v1",
+          "location": "PDF 第8页 · 实验填充统计与时序；PDF 第13页 · 图 3–5 结果图注；PDF 第14页 · 图 5 时序仿真图注与利益声明",
+          "text_sha256": "06fc229b72be085c717638e32ec616f352d317cb2389a237db2df4b12dd258c2"
+        },
+        {
+          "id": "S7",
+          "type": "fulltext-excerpt",
+          "url": "https://arxiv.org/pdf/2412.14647",
+          "version": "arXiv:2412.14647v1，2024-12-19；19 页归档 PDF，页码按文件页计；同次归档摘要页仅列 v1",
+          "location": "PDF 第9页 · 讨论与扩展；PDF 第14页 · 图 5 时序仿真图注与利益声明",
+          "text_sha256": "f14d9a570f8054b53f4cc45cc08d3cec9bac69acc359f26368befa827ee5b9c4"
+        },
+        {
+          "id": "S8",
+          "type": "abstract",
+          "url": "https://arxiv.org/abs/2412.14647",
+          "version": "归档摘要；未必与正文摘录版本一致",
+          "location": "Abstract（归档文本）",
+          "text_sha256": "818c05b9c54b8ec0129b3b88da3d0cef10e14f8ccd2fd7de747c7857e82c904e"
+        }
+      ],
+      "experiments": [
+        "rearrangement-hipars",
+        "rearrangement-assignment",
+        "rearrangement-hologram-ai",
+        "rearrangement-hologram-ai-corrected"
+      ],
+      "implementation_summary": "修正WGS、8倍网格裁剪、相位型传播及计时输入后，30epochs训练完成；测试相位误差std为0.3058 rad，原文约0.2 rad；同输入教师0.0367 rad，仍未达到原文效果。旧恒定开销结论已撤回。"
+    },
+    {
+      "id": "https://ojs.aaai.org/index.php/AAAI/article/view/39967",
+      "title": "Towards Real-Time Neutral Atom Array Assembly via Unsupervised Hologram Generation and Path Optimization",
+      "paper_url": "https://ojs.aaai.org/index.php/AAAI/article/view/39967",
+      "direction": "rearrangement",
+      "platform": "中性原子阵列；数值路径与全息图",
+      "role": "method",
+      "collection_status": "reference",
+      "reading_scope": "fulltext-excerpts",
+      "implementation_status": "reference_run",
+      "paper_reproduced": false,
+      "code": [
+        {
+          "project_id": "hipars",
+          "relationship": "tool",
+          "reason": "可作为原子搬运规划的参考，比较移动顺序与并行约束；不含本文的最长路径优化方法，比较前需统一目标函数和硬件限制。",
+          "source_url": "https://github.com/caps-tum/HiPARS",
+          "code_url": "https://github.com/caps-tum/HiPARS"
+        },
+        {
+          "project_id": "slmsuite",
+          "relationship": "tool",
+          "reason": "可参考计算全息图的传统算法与示例，帮助理解目标光斑到相位图的任务；不包含本文自监督 Fourier U-Net。",
+          "source_url": "https://slmsuite.holodyne.com/en/latest/_examples/computational_holography.html",
+          "code_url": "https://github.com/holodyne/slmsuite"
+        },
+        {
+          "project_id": "scipy",
+          "relationship": "tool",
+          "reason": "复用 maximum_bipartite_matching 做 MMH 阈值可行性判断、linear_sum_assignment 做第二级费用最小化，pdist/squareform 计算同步直线间距。三种分配共用输入、距离矩阵和论文损耗评分；不含全息网络或硬件。",
+          "source_url": "https://github.com/scipy/scipy",
+          "code_url": "https://github.com/scipy/scipy"
+        }
+      ],
+      "author_code_status": "not_confirmed",
+      "reusable_part": "已按正文实现 MMH 两阶段分配：先最小化最长欧氏距离，再最小化阈值内的平方距离和。复用 SciPy 求解器和既有输入/统计；新增公共同步直线间距与论文移动/交叉损耗预测，直接读取已存分配。HiPARS 与 slmsuite 保留规划、全息对照。",
+      "missing_conditions": "作者工程未确认；未取得原始装载初态、种子、装载概率、UDG 坐标及多余原子选择规则。正文传统目标存在距离和/平方和表述差异，Table 1 TDH 目标尚未消除歧义；作者步数代码、间距采样与未选原子处理未对齐。Fourier U-Net缩小训练已完成但效果不符；原3000静态/2000动态样本、400/900光镊及同输入监督CNN对照尚缺；作者分辨率、网络宽度/层数/频域模式数、光斑定义未披露。",
+      "comparison_notes": "三组规模、4 μm 晶格、0.5 μm 每步，补算 180 条已存分配的连续同步间距与论文损耗预测。MMH 本地模型存活比例 87.98%/52.08%/26.04%，原文 87.51%/91.12%/83.20%；本地中、大尺度损失主要来自移动距离和步数项，预计存活数也低于欧氏距离和对照。Bernoulli(0.75) 与矩形匹配是本地约定，未选原子不建模；这些结果不能确定作者差异的唯一原因。Ptotal 是预计存活原子数，不是整阵列全成功概率。详见 directions/rearrangement/MINIMAX_COMPARISON.md。",
+      "sources": [
+        {
+          "id": "S2",
+          "type": "fulltext-excerpt",
+          "url": "https://ojs.aaai.org/index.php/AAAI/article/download/39967/43928",
+          "version": "AAAI 2026 正式出版版",
+          "location": "PDF 第 3 页 · Methodology",
+          "text_sha256": "773f7a959938f9f7331bbbd51d98f3b6ad9319056b4314d9da21726f6dd26fa5"
+        },
+        {
+          "id": "S3",
+          "type": "fulltext-excerpt",
+          "url": "https://ojs.aaai.org/index.php/AAAI/article/download/39967/43928",
+          "version": "AAAI 2026 正式出版版",
+          "location": "PDF 第 3 页 · Methodology",
+          "text_sha256": "4e6883a4cdf4be4b5ce9639cb35629dd2ecdc778be6e2b572c21a9487cd68d68"
+        },
+        {
+          "id": "S4",
+          "type": "fulltext-excerpt",
+          "url": "https://ojs.aaai.org/index.php/AAAI/article/download/39967/43928",
+          "version": "AAAI 2026 正式出版版",
+          "location": "PDF 第 4 页 · Numerical Experiments",
+          "text_sha256": "e61bf20fc68219bc2da515a46a26b2c04a29c3ec352a100f6136d35e0b275fed"
+        },
+        {
+          "id": "S5",
+          "type": "fulltext-excerpt",
+          "url": "https://ojs.aaai.org/index.php/AAAI/article/download/39967/43928",
+          "version": "AAAI 2026 正式出版版",
+          "location": "PDF 第 5 页 · Numerical Experiments",
+          "text_sha256": "f49d9469da8bc1b6103340cfdca6b27bd9a13c952bdc22795683bac96690eaf6"
+        },
+        {
+          "id": "S6",
+          "type": "fulltext-excerpt",
+          "url": "https://ojs.aaai.org/index.php/AAAI/article/download/39967/43928",
+          "version": "AAAI 2026 正式出版版",
+          "location": "PDF 第 2 页 · Methodology",
+          "text_sha256": "f93cbb761e829711f8bb1bf7f278cbf1b52e5cd16741dd8404ff6043ef601974"
+        },
+        {
+          "id": "S7",
+          "type": "fulltext-excerpt",
+          "url": "https://ojs.aaai.org/index.php/AAAI/article/download/39967/43928",
+          "version": "AAAI 2026 正式出版版",
+          "location": "PDF 第 4 页 · Methodology",
+          "text_sha256": "824b354caf90bda015bb0ca72074b3b75ca258b7972d0430b25f97600994ca5c"
+        },
+        {
+          "id": "S8",
+          "type": "abstract",
+          "url": "https://ojs.aaai.org/index.php/AAAI/article/view/39967",
+          "version": "归档摘要；未必与正文摘录版本一致",
+          "location": "Abstract（归档文本）",
+          "text_sha256": "4486cb36391766cc2945d6724eef031c7ba079503be5b00a92d58da829352024"
+        },
+        {
+          "id": "MMH-method-table1",
+          "type": "fulltext-excerpt",
+          "url": "https://ojs.aaai.org/index.php/AAAI/article/download/39967/43928",
+          "version": "AAAI 2026 正式出版版；2026-10-27 方法与条件复核",
+          "location": "pp.27487–27488：Definitions 1–2、MMH 两阶段方法与两点反例；pp.27489–27491：实验设置与 Table 1"
+        },
+        {
+          "id": "MMH-transport-table1",
+          "type": "fulltext-excerpt",
+          "url": "https://ojs.aaai.org/index.php/AAAI/article/download/39967/43928",
+          "version": "AAAI 2026 正式出版版；2026-10-27 核对正文及公式页面",
+          "location": "p.27488 同步直线插值；p.27490 移动/交叉损耗公式与参数；p.27491 Table 1；公式和表格已对照 PDF 第 5–6 页"
+        }
+      ],
+      "experiments": [
+        "rearrangement-hipars",
+        "rearrangement-assignment",
+        "rearrangement-minimax",
+        "rearrangement-minimax-transport",
+        "rearrangement-fourier-hologram"
+      ],
+      "implementation_summary": "MMH分配、同步运动与损耗预测已完成，中大尺度与原文不符。Fourier U-Net及U-Net缩小静态数据200epochs完成，均匀度16.15%/5.05%，同输入WGS30为97.98%；未重现原Table2约97%的网络效果。"
+    },
+    {
+      "id": "arxiv:2604.08669",
+      "title": "An Algorithm for Fast Assembling Large-Scale Defect-Free Atom Arrays",
+      "paper_url": "https://arxiv.org/abs/2604.08669",
+      "direction": "rearrangement",
+      "platform": "中性原子阵列；计算方案",
+      "role": "method",
+      "collection_status": "reference",
+      "reading_scope": "fulltext-excerpts",
+      "implementation_status": "baseline_run",
+      "paper_reproduced": false,
+      "code": [
+        {
+          "project_id": "hipars",
+          "relationship": "tool",
+          "reason": "可参考原子分配与并行搬运算法，作为学习 GNN 加 auction decoder 时的算法对照；不含本文网络和势场生成代码，耗时需在相同输入与设备上重新测量。",
+          "source_url": "https://github.com/caps-tum/HiPARS",
+          "code_url": "https://github.com/caps-tum/HiPARS"
+        },
+        {
+          "project_id": "scipy",
+          "relationship": "tool",
+          "reason": "复用 linear_sum_assignment 作为分配对照；不包含本文网络、调度或硬件。",
+          "source_url": "https://github.com/scipy/scipy",
+          "code_url": "https://github.com/scipy/scipy"
+        }
+      ],
+      "author_code_status": "not_confirmed",
+      "reusable_part": "HiPARS 作为非学习基线；优先查 GNN + auction decoder 作者实现和样本生成器。",
+      "missing_conditions": "已知 6 层 GNN、Hungarian 标签及 P²WGS 流程，但缺完整网络宽度/训练采样、改进 auction 规则、P²WGS 更新及原输入；百万样本与 288 GPU 小时训练未执行。详见 FAST_ASSEMBLY_COMPARISON.md。",
+      "comparison_notes": "Fig.3 比较最大及平均搬运距离；全息图使用相对强度平均绝对偏差和环绕相位偏差，计算/传输/SLM 时间分别统计。通用匹配不能代替 GNN。",
+      "sources": [
+        {
+          "id": "S2",
+          "type": "fulltext-excerpt",
+          "url": "https://arxiv.org/html/2604.08669v1",
+          "version": "arXiv:2604.08669v1，2026-04-09",
+          "location": "GNN 问题与匹配",
+          "text_sha256": "4760c345f31b4bde9f75cec9a320a42d46edc994bd0b08ccfcb7e1c70b557db4"
+        },
+        {
+          "id": "S3",
+          "type": "fulltext-excerpt",
+          "url": "https://arxiv.org/html/2604.08669v1",
+          "version": "arXiv:2604.08669v1，2026-04-09",
+          "location": "GNN 全息连续性",
+          "text_sha256": "085c65810657923003d28a5447ea5b247d45d59d36ee4ed9500e147d3476292a"
+        },
+        {
+          "id": "S4",
+          "type": "fulltext-excerpt",
+          "url": "https://arxiv.org/html/2604.08669v1",
+          "version": "arXiv:2604.08669v1，2026-04-09",
+          "location": "GNN 时间与资源",
+          "text_sha256": "0faef54e6c9ee69881e4ddf31a93da3ce88927c2dce0dd484f02bb47bb2e9f76"
+        },
+        {
+          "id": "S5",
+          "type": "abstract",
+          "url": "https://arxiv.org/abs/2604.08669",
+          "version": "归档摘要；未必与正文摘录版本一致",
+          "location": "Abstract（归档文本）",
+          "text_sha256": "8ee703bc688da9a378188bc150eca80082f82210d3c8c0d2954bade2e44ab1f6"
+        }
+      ],
+      "experiments": [
+        "rearrangement-assignment",
+        "rearrangement-hipars"
+      ],
+      "implementation_summary": "已运行最小费用匹配与重排对照。"
+    },
+    {
+      "id": "arxiv:2401.04893",
+      "title": "Machine learning-enhanced optical tweezers for defect-free rearrangement",
+      "paper_url": "https://arxiv.org/abs/2401.04893",
+      "direction": "rearrangement",
+      "platform": "中性原子光镊；PPO 路径",
+      "role": "method",
+      "collection_status": "reference",
+      "reading_scope": "fulltext-excerpts",
+      "implementation_status": "reference_run",
+      "paper_reproduced": false,
+      "code": [
+        {
+          "project_id": "hipars",
+          "relationship": "tool",
+          "reason": "可参考非学习式原子重排方案，与论文 PPO 路径规划思路对照；不包含该 PPO 策略或其训练环境，移动规则须分别检查。",
+          "source_url": "https://github.com/caps-tum/HiPARS",
+          "code_url": "https://github.com/caps-tum/HiPARS"
+        },
+        {
+          "project_id": "sb3",
+          "relationship": "tool",
+          "reason": "复用 PPO、Adam 状态与权重存取；四组从同一权重各续训到 90,112 步，确定性均 0/1,000。仅补原文方法差异，尚未达到原文结果。",
+          "source_url": "https://github.com/DLR-RM/stable-baselines3",
+          "code_url": "https://github.com/DLR-RM/stable-baselines3"
+        },
+        {
+          "project_id": "scipy",
+          "relationship": "tool",
+          "reason": "直接调用 linear_sum_assignment，补论文 1D 定向可达费用及相邻移动调度；已完成 8 规模 × 1,000 初态，是独立传统对照。",
+          "source_url": "https://github.com/scipy/scipy",
+          "code_url": "https://github.com/scipy/scipy"
+        }
+      ],
+      "author_code_status": "not_confirmed",
+      "reusable_part": "SB3 复用 PPO、Adam 状态和权重存取；SciPy 复用最小费用匹配。本地共用初态、1D 动作评估、训练记录及指标，仅另补论文任务、定向调度和方法差异。",
+      "missing_conditions": "四组确定性均为 0/1,000，未消除无效动作循环；随机诊断仅 32 回合，不能视为性能结论。相加奖励鼓励等待，作者奖励、软更新及部分训练细节尚未确认；每组新增仅 1–4 个完整训练回合，仍缺论文预算、其他规模 PPO及2D。",
+      "comparison_notes": "按 arXiv:2401.04893v1 §2–4、Eqs. 3/5/7、Algorithm 2、Tables 1–3 核对：argmax 采集与一步 TD critic 均保留为明确标注约定的分支，Adam 已确认。accuracy 为有效动作比例；Table 3 的 50 位点 PPO 为 72±26 次移动。本地四组确定性全超时，随机成功子集均值 113.21/118.60/114.54/114.54，分母和预算不同，不能认定复现。此前独立匹配 7,962/8,000 成功，不是作者 A*。",
+      "sources": [
+        {
+          "id": "S2",
+          "type": "fulltext-excerpt",
+          "url": "https://arxiv.org/html/2401.04893v1",
+          "version": "arXiv:2401.04893v1，2024-01-10",
+          "location": "PPO 任务与输入",
+          "text_sha256": "e7f543bc225b4ed33de9ea9f4de24f389d69a059eaf74383566b422f3f84610d"
+        },
+        {
+          "id": "S3",
+          "type": "fulltext-excerpt",
+          "url": "https://arxiv.org/html/2401.04893v1",
+          "version": "arXiv:2401.04893v1，2024-01-10",
+          "location": "PPO 网络训练",
+          "text_sha256": "bb18fb985b26835cf6ec464ff4f8fabe4dc4107eed30bc6a35e11bd827909a24"
+        },
+        {
+          "id": "S4",
+          "type": "fulltext-excerpt",
+          "url": "https://arxiv.org/html/2401.04893v1",
+          "version": "arXiv:2401.04893v1，2024-01-10",
+          "location": "PPO 基线与失效",
+          "text_sha256": "075af8cd6b840649be5784a79e866887dba65f12b9411d194737348821826eb9"
+        },
+        {
+          "id": "S5",
+          "type": "fulltext-excerpt",
+          "url": "https://arxiv.org/html/2401.04893v1",
+          "version": "arXiv:2401.04893v1，2024-01-10",
+          "location": "PPO 二维与装置",
+          "text_sha256": "77b89d03ee8679e64bb8af74fb5559aea84b585347da79eaf995a429b5a55720"
+        },
+        {
+          "id": "S6",
+          "type": "abstract",
+          "url": "https://arxiv.org/abs/2401.04893",
+          "version": "归档摘要；未必与正文摘录版本一致",
+          "location": "Abstract（归档文本）",
+          "text_sha256": "10a3c254645bc5a45c4ef77d73b542490383c87a1b98c16de007880b4a0133a8"
+        }
+      ],
+      "experiments": [
+        "rearrangement-ppo",
+        "rearrangement-ppo-comparison",
+        "rearrangement-ppo-method-comparison"
+      ],
+      "implementation_summary": "复用 SB3 与 SciPy；已完成八规模传统对照，并从同一 73,728 步权重分出默认、一步 TD critic、argmax 采集及组合四组，各追加到 90,112 步。共用初态、环境评估与训练记录。"
+    },
+    {
+      "id": "https://inspirehep.net/files/27f467c317b229764f23aa7a84dcbae1",
+      "title": "Rearrangement of Single Atoms by Solving Assignment Problems via Convolutional Neural Network",
+      "paper_url": "https://inspirehep.net/files/27f467c317b229764f23aa7a84dcbae1",
+      "direction": "rearrangement",
+      "platform": "中性原子分配问题；计算数据集",
+      "role": "method",
+      "collection_status": "reference",
+      "reading_scope": "fulltext-excerpts",
+      "implementation_status": "reference_run",
+      "paper_reproduced": false,
+      "code": [
+        {
+          "project_id": "hipars",
+          "relationship": "tool",
+          "reason": "可学习从原子占据图到分配和移动方案的传统实现，与本文 CNN 预测 assignment 的思路比较；不含该 CNN 或训练数据集。",
+          "source_url": "https://github.com/caps-tum/HiPARS",
+          "code_url": "https://github.com/caps-tum/HiPARS"
+        },
+        {
+          "project_id": "scipy",
+          "relationship": "tool",
+          "reason": "复用 linear_sum_assignment 作为分配对照；不包含本文网络、调度或硬件。",
+          "source_url": "https://github.com/scipy/scipy",
+          "code_url": "https://github.com/scipy/scipy"
+        }
+      ],
+      "author_code_status": "not_confirmed",
+      "reusable_part": "已按论文 §2–§4 完成纯软件参考实现（SciPy 匹配 + PyTorch 小 CNN，.venv-rl 已有依赖）；口径与差距见 CNN_COMPARISON.md。",
+      "missing_conditions": "作者 CNN/数据集未公开（依请求提供）；网络通道数、训练轮数未公布；补齐需等规模数据与 GPU 训练预算；碰撞调度未覆盖。",
+      "comparison_notes": "单位置准确率与 ≥98%/≥99%/无缺陷样本比例按论文 Table 1 口径统计；计时为 SciPy 求解中位 vs CNN 前向中位（MATLAB 基线已不可得，加速比口径不同）；本地准确率显著低于原文，原因尚未确认；数据集小 50–500 倍、训练预算和网络宽度均为候选差异。详见 CNN_COMPARISON.md。",
+      "sources": [
+        {
+          "id": "S2",
+          "type": "fulltext-excerpt",
+          "url": "https://inspirehep.net/files/27f467c317b229764f23aa7a84dcbae1",
+          "version": "Applied Sciences 14 (2024) 7877，DOI 10.3390/app14177877，2024-09-04；PDF 含归档封面",
+          "location": "CNN 分配目标与数据",
+          "text_sha256": "475938381a74ce4d1d9d4eb0007d07891b18998de202c10af1842491e0cfab54"
+        },
+        {
+          "id": "S3",
+          "type": "fulltext-excerpt",
+          "url": "https://inspirehep.net/files/27f467c317b229764f23aa7a84dcbae1",
+          "version": "Applied Sciences 14 (2024) 7877，DOI 10.3390/app14177877，2024-09-04；PDF 含归档封面",
+          "location": "CNN 编码与划分",
+          "text_sha256": "f5c5b040c6e8b4b8be30d41993de293c4f4d207e11a4ff57b4d9b9f763c6ec77"
+        },
+        {
+          "id": "S4",
+          "type": "fulltext-excerpt",
+          "url": "https://inspirehep.net/files/27f467c317b229764f23aa7a84dcbae1",
+          "version": "Applied Sciences 14 (2024) 7877，DOI 10.3390/app14177877，2024-09-04；PDF 含归档封面",
+          "location": "CNN 网络与选模",
+          "text_sha256": "5ecd36efa57683127c9bf2593cec3edc88d817394e8034eb6047b5b212e5bcc4"
+        },
+        {
+          "id": "S5",
+          "type": "fulltext-excerpt",
+          "url": "https://inspirehep.net/files/27f467c317b229764f23aa7a84dcbae1",
+          "version": "Applied Sciences 14 (2024) 7877，DOI 10.3390/app14177877，2024-09-04；PDF 含归档封面",
+          "location": "CNN 指标和计时",
+          "text_sha256": "0b153f7d2dd03c4fa6103c5762836fa46f30a75cdfbbf58ce5a57a2bb5a96352"
+        },
+        {
+          "id": "S6",
+          "type": "fulltext-excerpt",
+          "url": "https://inspirehep.net/files/27f467c317b229764f23aa7a84dcbae1",
+          "version": "Applied Sciences 14 (2024) 7877，DOI 10.3390/app14177877，2024-09-04；PDF 含归档封面",
+          "location": "CNN 结论与资源",
+          "text_sha256": "8ad3420f8c50bc0879c134f6a34df9898997d20a50f4f23533e10c8a813bbce2"
+        }
+      ],
+      "experiments": [
+        "rearrangement-assignment",
+        "rearrangement-cnn-assignment"
+      ],
+      "implementation_summary": "CNN 分配参考实现已运行：SciPy Hungarian 生成最优标签（论文 α=2 代价的等价子矩阵形式），按论文数位拆分编码训练小型 CNN（MSE+Adam）。10×10 单位置准确率 57.62%、13×13 14.36%、21×21 7.95%，CNN 前向较 SciPy 求解快 3.2–3.7 倍。这是可运行的参考实现，尚未复现论文效果；准确率差距原因未确认（数据集规模、训练预算与网络宽度均为候选差异）。"
+    },
+    {
+      "id": "https://www.nature.com/articles/s41586-023-06927-3",
+      "title": "Logical quantum processor based on reconfigurable atom arrays",
+      "paper_url": "https://www.nature.com/articles/s41586-023-06927-3",
+      "direction": "qec",
+      "platform": "中性原子逻辑处理器",
+      "role": "background",
+      "collection_status": "reference",
+      "reading_scope": "fulltext-excerpts",
+      "implementation_status": "background",
+      "paper_reproduced": false,
+      "code": [
+        {
+          "project_id": "zac",
+          "relationship": "tool",
+          "reason": "可参考分区中性原子架构的布局、原子移动与门调度，帮助理解逻辑处理器中的空间调度问题；不包含本文 48 逻辑比特实验的控制程序。",
+          "source_url": "https://github.com/UCLA-VAST/ZAC",
+          "code_url": "https://github.com/UCLA-VAST/ZAC"
+        },
+        {
+          "project_id": "naviz",
+          "relationship": "tool",
+          "reason": "可将自己编写的原子移动与门序列做成动画，辅助理解可重构阵列的操作过程；不自带本文实验轨迹，也不模拟量子态演化。",
+          "source_url": "https://mqt.readthedocs.io/projects/naviz",
+          "code_url": "https://github.com/munich-quantum-toolkit/naviz"
+        }
+      ],
+      "author_code_status": "not_confirmed",
+      "reusable_part": "复用 Stim/Bloqade 相关工具探索小型逻辑电路和错误检测后的筛选统计。",
+      "missing_conditions": "本篇以装置实验为主，尚无已确定的单一算法仿真目标；可对齐公开数据分析和明确的理论模型，不能用通用SDK示例代替实验结论。",
+      "comparison_notes": "逻辑电路表现与保留样本比例一起记录；不声称复现 48 逻辑比特处理器。",
+      "sources": [
+        {
+          "id": "S2",
+          "type": "fulltext-excerpt",
+          "url": "https://www.nature.com/articles/s41586-023-06927-3",
+          "version": "Nature 626, 58–65 (2024)；在线发表于 2023-12-06；本次期刊 HTML 归档",
+          "location": "归档段 7、归档段 18、归档段 20、归档段 21、归档段 22、归档段 60、归档段 66、归档段 67",
+          "text_sha256": "e04d55db032e6985be350f36626e409a7d005c2fe76cf00d0ad73ecc499c44d6"
+        },
+        {
+          "id": "S3",
+          "type": "fulltext-excerpt",
+          "url": "https://www.nature.com/articles/s41586-023-06927-3",
+          "version": "Nature 626, 58–65 (2024)；在线发表于 2023-12-06；本次期刊 HTML 归档",
+          "location": "归档段 24、归档段 26、归档段 27、归档段 28、归档段 29、归档段 85、归档段 86、归档段 95、归档段 96、归档段 97",
+          "text_sha256": "3f7add7f42a695037d05e67e9ad66f066c0a46cc9daa81d68e42097181f7c545"
+        },
+        {
+          "id": "S4",
+          "type": "fulltext-excerpt",
+          "url": "https://www.nature.com/articles/s41586-023-06927-3",
+          "version": "Nature 626, 58–65 (2024)；在线发表于 2023-12-06；本次期刊 HTML 归档",
+          "location": "归档段 31、归档段 33、归档段 34、归档段 35、归档段 36、归档段 38、归档段 39",
+          "text_sha256": "7eec796023f1b525103dea838a7363e0003cca73b26c9b5f87ec07706631cded"
+        },
+        {
+          "id": "S5",
+          "type": "fulltext-excerpt",
+          "url": "https://www.nature.com/articles/s41586-023-06927-3",
+          "version": "Nature 626, 58–65 (2024)；在线发表于 2023-12-06；本次期刊 HTML 归档",
+          "location": "归档段 41、归档段 42、归档段 44、归档段 45、归档段 46、归档段 47、归档段 54、归档段 56、归档段 57",
+          "text_sha256": "a4da77d73efd44e9b4fe8349f551e700670ae064e08f1b66402785027a2fbfe4"
+        },
+        {
+          "id": "S6",
+          "type": "fulltext-excerpt",
+          "url": "https://www.nature.com/articles/s41586-023-06927-3",
+          "version": "Nature 626, 58–65 (2024)；在线发表于 2023-12-06；本次期刊 HTML 归档",
+          "location": "归档段 140、归档段 141",
+          "text_sha256": "174d2db90c60761f0cbedce29ab24aeb4403fbd4c920f8225d6415f88e278e06"
+        }
+      ],
+      "experiments": [],
+      "implementation_summary": "保留为中性原子实验架构背景。"
+    },
+    {
+      "id": "arxiv:2607.11490",
+      "title": "AtomFlow: An End-to-End FPGA-Based Control Architecture for Neutral Atom Quantum Computers",
+      "paper_url": "https://arxiv.org/abs/2607.11490",
+      "direction": "rearrangement",
+      "platform": "中性原子 FPGA 控制架构",
+      "role": "method",
+      "collection_status": "reference",
+      "reading_scope": "fulltext-excerpts",
+      "implementation_status": "author_partial",
+      "paper_reproduced": false,
+      "code": [
+        {
+          "project_id": "atomflow",
+          "relationship": "author",
+          "reason": "论文脚注明确给出该仓库，包含 FPGA 图像分析、重排与控制模块。仓库演示使用模拟相机数据，不能视为完整真实原子闭环；整仓许可尚未注明。",
+          "source_url": "https://arxiv.org/html/2607.11490",
+          "code_url": "https://github.com/caps-tum/ATOMFLOW"
+        },
+        {
+          "project_id": "caps-image-analysis",
+          "relationship": "tool",
+          "reason": "已运行独立软件投影/重建配套模块，未验证本文完整流程或 FPGA 实现。",
+          "source_url": "https://github.com/caps-tum/neutral-atom-image-analysis",
+          "code_url": "https://github.com/caps-tum/neutral-atom-image-analysis"
+        }
+      ],
+      "author_code_status": "functional_simulation_run",
+      "reusable_part": "原控制器、图像分析、重排源码和五组图像测试向量；Xilinx原数值类型，本地FIFO/burst功能接口。",
+      "missing_conditions": "尚无与原文版本一致的周期时序仿真和资源估计；本地FIFO不限深度、无背压或DDR延迟。固定图像不能替代随机装载统计。整仓许可未声明，源码仅本地克隆使用。",
+      "comparison_notes": "图像处理、首指令延迟、完整输出延迟、FPGA 资源各自计时；模拟相机不等于真实原子。",
+      "sources": [
+        {
+          "id": "S2",
+          "type": "fulltext-excerpt",
+          "url": "https://arxiv.org/html/2607.11490",
+          "version": "arXiv 2607.11490，2026-07-13；本次归档 HTML 未保留具体版本号",
+          "location": "IV Architecture；IV-A System Overview",
+          "text_sha256": "03e60d856d1c4db667a2303fb20acc93abfe4a907e5d5616ad3bc5fb4c33a09b"
+        },
+        {
+          "id": "S3",
+          "type": "fulltext-excerpt",
+          "url": "https://arxiv.org/html/2607.11490",
+          "version": "arXiv 2607.11490，2026-07-13；本次归档 HTML 未保留具体版本号",
+          "location": "IV-B FPGA-based Rearrangement Engine；Input validation and data loading；Rearrangement core overview；Atom Classification (S0)；Corridor Clearing (S1)",
+          "text_sha256": "f08953d289879e74da91c9308e033a877a31408df1e0cb5e30903d29e98a2d27"
+        },
+        {
+          "id": "S4",
+          "type": "fulltext-excerpt",
+          "url": "https://arxiv.org/html/2607.11490",
+          "version": "arXiv 2607.11490，2026-07-13；本次归档 HTML 未保留具体版本号",
+          "location": "Channel Sorting (S2)；Deficiency Resolution (S3)",
+          "text_sha256": "93e6273accc191308280dbe64304820e6bc8e32ff48a4fdb9155dfa20b6b5e66"
+        },
+        {
+          "id": "S5",
+          "type": "fulltext-excerpt",
+          "url": "https://arxiv.org/html/2607.11490",
+          "version": "arXiv 2607.11490，2026-07-13；本次归档 HTML 未保留具体版本号",
+          "location": "Streaming output to the AWG",
+          "text_sha256": "0a803f634a5a23a54903a188d6d2da07fba780663ae8d4f217ea49d8fb6cff98"
+        },
+        {
+          "id": "S6",
+          "type": "fulltext-excerpt",
+          "url": "https://arxiv.org/html/2607.11490",
+          "version": "arXiv 2607.11490，2026-07-13；本次归档 HTML 未保留具体版本号",
+          "location": "V-A Verification",
+          "text_sha256": "e2c8fe1798125dc9b0b618defa2565b224245777b77db7939a9bbc424d55ff3a"
+        },
+        {
+          "id": "S7",
+          "type": "fulltext-excerpt",
+          "url": "https://arxiv.org/html/2607.11490",
+          "version": "arXiv 2607.11490，2026-07-13；本次归档 HTML 未保留具体版本号",
+          "location": "V-B Latency",
+          "text_sha256": "4c1b6a8f60ab34a5254ca014814428fe0823bd53f3a179bac98dd2f5211f0a8c"
+        },
+        {
+          "id": "S8",
+          "type": "fulltext-excerpt",
+          "url": "https://arxiv.org/html/2607.11490",
+          "version": "arXiv 2607.11490，2026-07-13；本次归档 HTML 未保留具体版本号",
+          "location": "V-B Latency",
+          "text_sha256": "52e865f4ae8f44e54f18aad51164b37ec4a01d9248c2d53e862b8c73d273b257"
+        },
+        {
+          "id": "S9",
+          "type": "fulltext-excerpt",
+          "url": "https://arxiv.org/html/2607.11490",
+          "version": "arXiv 2607.11490，2026-07-13；本次归档 HTML 未保留具体版本号",
+          "location": "V-C Resources",
+          "text_sha256": "4638e485f929930520e4a3c292f15c784fe204ef6f2033b1df34a4b08a68bd81"
+        },
+        {
+          "id": "S10",
+          "type": "fulltext-excerpt",
+          "url": "https://arxiv.org/html/2607.11490",
+          "version": "arXiv 2607.11490，2026-07-13；本次归档 HTML 未保留具体版本号",
+          "location": "V-D Scalability；VI Conclusion",
+          "text_sha256": "b452f3a5aeff058be9f8b63df3c76ab5d685b314ddfca6e4d1bac08227177adf"
+        },
+        {
+          "id": "S11",
+          "type": "abstract",
+          "url": "https://arxiv.org/abs/2607.11490",
+          "version": "归档摘要；未必与正文摘录版本一致",
+          "location": "Abstract（归档文本）",
+          "text_sha256": "45e4a54f3873f625db48d97ce6fc7db7134931e4edf1bde5939381374e364aea"
+        }
+      ],
+      "experiments": [
+        "rearrangement-hipars",
+        "imaging-projection",
+        "rearrangement-atomflow-cpu"
+      ],
+      "implementation_summary": "作者11项C++功能测试通过；五组带暂存区图像填满目标，无暂存区16×16为89/96；CPU耗时与论文时序分别记录。"
+    },
+    {
+      "id": "arxiv:2409.16856",
+      "title": "Comparison of Atom Detection Algorithms for Neutral Atom Quantum Computing",
+      "paper_url": "https://arxiv.org/abs/2409.16856",
+      "direction": "imaging-readout",
+      "platform": "中性原子占据检测；模拟图像",
+      "role": "benchmark",
+      "collection_status": "reference",
+      "reading_scope": "fulltext-excerpts",
+      "implementation_status": "author_partial",
+      "paper_reproduced": false,
+      "code": [
+        {
+          "project_id": "caps-image-analysis",
+          "relationship": "tool",
+          "reason": "后续C++投影/重建模块已运行；与本文原Wei库结果分别记录。",
+          "source_url": "https://github.com/caps-tum/neutral-atom-image-analysis",
+          "code_url": "https://github.com/caps-tum/neutral-atom-image-analysis"
+        },
+        {
+          "project_id": "scikit-image",
+          "relationship": "tool",
+          "reason": "复用现成反卷积函数并统一校准和评估。",
+          "source_url": "https://github.com/scikit-image/scikit-image",
+          "code_url": "https://github.com/scikit-image/scikit-image"
+        },
+        {
+          "project_id": "scipy",
+          "relationship": "tool",
+          "reason": "复用稀疏矩阵与CG实现本地全局PSF拟合；不是作者完整GN程序。",
+          "source_url": "https://github.com/scipy/scipy",
+          "code_url": "https://github.com/scipy/scipy"
+        },
+        {
+          "project_id": "caps-imaging-simulator",
+          "relationship": "author",
+          "reason": "复用范围与版本见ATOM_DETECTION_COMPARISON.md。",
+          "code_url": "https://github.com/caps-tum/neutral-atom-imaging-simulation"
+        },
+        {
+          "project_id": "imaging-sorting-integration",
+          "relationship": "tool",
+          "reason": "复用范围与版本见ATOM_DETECTION_COMPARISON.md。",
+          "code_url": "https://github.com/jonaswinklmann/imaging-sorting-integration"
+        },
+        {
+          "project_id": "wei-state-reconstruction",
+          "relationship": "tool",
+          "reason": "复用范围与版本见ATOM_DETECTION_COMPARISON.md。",
+          "code_url": "https://github.com/david-wei/state_reconstruction"
+        },
+        {
+          "project_id": "wei-libics",
+          "relationship": "tool",
+          "reason": "复用范围与版本见ATOM_DETECTION_COMPARISON.md。",
+          "code_url": "https://github.com/david-wei/libics"
+        }
+      ],
+      "author_code_status": "partial_public",
+      "reusable_part": "复用CAPS模拟器、公开integration配置与Wei State Reconstruction NPR；GN仍为本地全局加权拟合。历史阈值与统计工具继续复用。",
+      "missing_conditions": "公开相机配置未确认与论文一致；原完整GN参数与原图完整定量对照尚缺；SR相位估计已补跑作者库分支，参考点、搜索范围与阈值仍为本地设置；Fisher矩阵已按公开配置重建但未逐点重现原曲线。",
+      "comparison_notes": "旧总错误率不是条件FP/FN，旧计时为均值而非中位数，未保存Wilson区间；旧CR参照公式与原文不一致。新入口保留类别分母及逐帧中间量。见ATOM_DETECTION_COMPARISON.md。",
+      "sources": [
+        {
+          "id": "S2",
+          "type": "fulltext-excerpt",
+          "url": "https://arxiv.org/html/2409.16856v1",
+          "version": "arXiv:2409.16856v1；本次静态归档正文",
+          "location": "归档段 1、归档段 2、归档段 3、归档段 4、归档段 9、归档段 10、归档段 12、归档段 30、归档段 31、归档段 32、归档段 33、归档段 36、归档段 59",
+          "text_sha256": "35cc54bb4e491fbdefb98f8c4bbb93a24bba0a00ddc6d45c8e47635aaa2d9a10"
+        },
+        {
+          "id": "S3",
+          "type": "fulltext-excerpt",
+          "url": "https://arxiv.org/html/2409.16856v1",
+          "version": "arXiv:2409.16856v1；本次静态归档正文",
+          "location": "归档段 62、归档段 65、归档段 67、归档段 68、归档段 69、归档段 72、归档段 73、归档段 74、归档段 75、归档段 77、归档段 78、归档段 79、归档段 81、归档段 82、归档段 83、归档段 84、归档段 85",
+          "text_sha256": "fc159b183933f45cfed1e5cc10176ebbc593e812b71ab5bfd937e92cd698c3b0"
+        },
+        {
+          "id": "S4",
+          "type": "fulltext-excerpt",
+          "url": "https://arxiv.org/html/2409.16856v1",
+          "version": "arXiv:2409.16856v1；本次静态归档正文",
+          "location": "归档段 87、归档段 89、归档段 96、归档段 97、归档段 103、归档段 109、归档段 110",
+          "text_sha256": "9900ecf93cb991d2291a589d664d216abf07b17355d95483a11aa3490bc47c1d"
+        },
+        {
+          "id": "S5",
+          "type": "abstract",
+          "url": "https://arxiv.org/abs/2409.16856",
+          "version": "归档摘要；未必与正文摘录版本一致",
+          "location": "Abstract（归档文本）",
+          "text_sha256": "206e75c3d5d42074e62351968e27cf157e3b97a67688ff3cc51e2f401e736c25"
+        }
+      ],
+      "experiments": [
+        "imaging-detection",
+        "imaging-projection",
+        "imaging-atom-detection",
+        "imaging-author-detection-smoke",
+        "imaging-author-psf-diagnostic",
+        "imaging-simulator-equivalence",
+        "imaging-author-fisher",
+        "imaging-author-detection-full",
+        "imaging-author-phase-detection-full"
+      ],
+      "implementation_summary": "作者光学/qCMOS模拟器、Wei NPR及本地全局GN完成12档曝光、1200测试帧比较；另用同一批帧补跑Wei相位估计分支，50ms起与已知相位一致，低曝光时少数帧偏半格。Fisher矩阵另行重建。曝光增加时误差下降，但完整算法排序尚未重现。"
+    },
+    {
+      "id": "arxiv:2603.03149",
+      "title": "Efficient Image Reconstruction Architecture for Neutral Atom Quantum Computing",
+      "paper_url": "https://arxiv.org/abs/2603.03149",
+      "direction": "imaging-readout",
+      "platform": "中性原子图像重建硬件",
+      "role": "method",
+      "collection_status": "reference",
+      "reading_scope": "fulltext-excerpts",
+      "implementation_status": "author_partial",
+      "paper_reproduced": false,
+      "code": [
+        {
+          "project_id": "caps-image-analysis",
+          "relationship": "tool",
+          "reason": "已运行独立软件投影/重建配套模块，未验证本文完整流程或 FPGA 实现。",
+          "source_url": "https://github.com/caps-tum/neutral-atom-image-analysis",
+          "code_url": "https://github.com/caps-tum/neutral-atom-image-analysis"
+        },
+        {
+          "project_id": "atomflow",
+          "relationship": "tool",
+          "reason": "复用同团队后续 DAC 论文 HLS 图像重建源码；尚未确认与本篇 DATE 版本完全对应。",
+          "source_url": "https://arxiv.org/html/2604.00816v1",
+          "code_url": "https://github.com/caps-tum/ATOMFLOW/tree/main/Image_analysis"
+        }
+      ],
+      "author_code_status": "related_author_source_run",
+      "reusable_part": "已调用同组后续 DAC 论文的原 HLS reconstruct 与原 CPU-opt，复用全部归档输入；Image_analysis 子目录许可明确。",
+      "missing_conditions": "现有源码 README 指向 arXiv:2604.00816，尚未确认与 DATE 2603.03149 的版本对应；缺原图完整输入、占据阈值和周期时序仿真。当前源码是 float32 而非定点；不要求板卡实测。",
+      "comparison_notes": "帧大小、阵列大小、图像处理时间、资源；不把 115 微秒等同完整组装时间。",
+      "sources": [
+        {
+          "id": "S2",
+          "type": "fulltext-excerpt",
+          "url": "https://arxiv.org/html/2603.03149v1",
+          "version": "arXiv:2603.03149v1；本次静态归档正文",
+          "location": "归档段 6、归档段 9、归档段 10、归档段 11、归档段 12",
+          "text_sha256": "828a15854547c2d1102e9c5f521cbcfb972e107f212189053629938c9f1410a5"
+        },
+        {
+          "id": "S3",
+          "type": "fulltext-excerpt",
+          "url": "https://arxiv.org/html/2603.03149v1",
+          "version": "arXiv:2603.03149v1；本次静态归档正文",
+          "location": "归档段 14、归档段 18、归档段 20、归档段 22、归档段 23",
+          "text_sha256": "d9fc8583d3dc29997d881266b4f3cf456a7ff9a2b902eed0871f5b3cd8d5ce40"
+        },
+        {
+          "id": "S4",
+          "type": "fulltext-excerpt",
+          "url": "https://arxiv.org/html/2603.03149v1",
+          "version": "arXiv:2603.03149v1；本次静态归档正文",
+          "location": "归档段 25、归档段 27",
+          "text_sha256": "02ffb8abfc77c312c435738a57af5adb1c993519983c9f9b5477b99e746905d6"
+        },
+        {
+          "id": "S5",
+          "type": "abstract",
+          "url": "https://arxiv.org/abs/2603.03149",
+          "version": "归档摘要；未必与正文摘录版本一致",
+          "location": "Abstract（归档文本）",
+          "text_sha256": "8c60f4d9d4ebe1dfdcb2453ad2b432ebcfd9df7ff631b70cc1ee48ddb2228151"
+        }
+      ],
+      "experiments": [
+        "imaging-projection",
+        "imaging-hls-projection"
+      ],
+      "implementation_summary": "相关作者 HLS 功能仿真已完成：8 归档目录含 7 组独立输入，5372 个独立位点，与原 CPU-opt 相对 L2 为 4.98e-8–2.87e-6；未复现原文时序与资源。"
+    },
+    {
+      "id": "https://doi.org/10.1103/PhysRevApplied.19.054032",
+      "title": "Accelerating the Assembly of Defect-Free Atomic Arrays with Maximum Parallelisms",
+      "paper_url": "https://doi.org/10.1103/PhysRevApplied.19.054032",
+      "direction": "rearrangement",
+      "platform": "中性原子 Tetris 规划与 FPGA",
+      "role": "method",
+      "collection_status": "reference",
+      "reading_scope": "fulltext-excerpts",
+      "implementation_status": "reference_run",
+      "paper_reproduced": false,
+      "code": [
+        {
+          "project_id": "hipars",
+          "relationship": "tool",
+          "reason": "可参考并行原子重排及 AOD 搬运约束，帮助理解本文追求最大并行度的规划任务；不是该论文 FPGA 流水线或多光镊控制系统的实现。",
+          "source_url": "https://github.com/caps-tum/HiPARS",
+          "code_url": "https://github.com/caps-tum/HiPARS"
+        },
+        {
+          "project_id": "aod-vs-ripa-tetris",
+          "relationship": "independent_demo",
+          "reason": "直接调用固定版本 Tetris 核心并记录行/列批次；这是第三方 MIT 实现，不是作者 FPGA 工程。",
+          "source_url": "https://github.com/tim4431/aod_vs_ripa/blob/659a4de322a66cb072fe46df3c7ac2c5fb3f8e9a/src/scheduler/tetris/readme.md",
+          "code_url": "https://github.com/tim4431/aod_vs_ripa/blob/659a4de322a66cb072fe46df3c7ac2c5fb3f8e9a/src/scheduler/tetris/core.py"
+        },
+        {
+          "project_id": "scipy",
+          "relationship": "tool",
+          "reason": "复用已有 assignment.py 的输入转换与欧氏距离和最优分配，作为相同成功输入上的独立顺序距离对照；无碰撞调度。",
+          "source_url": "https://github.com/scipy/scipy",
+          "code_url": "https://github.com/scipy/scipy"
+        }
+      ],
+      "author_code_status": "not_confirmed",
+      "reusable_part": "已直接接入 aod_vs_ripa 的第三方 Tetris 核心，复用公共 assignment.py 与 SciPy 对照；只补离散选中原子回放、失败原因和 Fig.3 位移统计。两种目标各五规模、每点 100 个无条件初态已归档。",
+      "missing_conditions": "作者 Tetris 实现、随机种子、Fig.3 原始点和 Hungarian 对照实现未确认；目标锚点、交错奇偶与多余原子选择未对齐。仍缺未选原子清除及连续搬运模型。",
+      "comparison_notes": "按各批最大位移之和统计，单位为相邻格点；同一成功子集对照 SciPy 顺序距离。985/1,000 计划回放成功，15 原子不足；紧凑/交错指数 0.967/0.792，原文 1.03(7)/0.736(6)。本地每点 100 次，原文 10000；软件回放、FPGA 时间与真实原子实验分别记录，详见 TETRIS_COMPARISON.md。",
+      "sources": [
+        {
+          "id": "S2",
+          "type": "fulltext-excerpt",
+          "url": "https://arxiv.org/html/2210.10364v2",
+          "version": "arXiv:2210.10364v2，2023-05-12；对应正式 DOI，未将预印本视为逐字一致的出版版",
+          "location": "Tetris 管线与硬件",
+          "text_sha256": "723fea055749600d5f74e36d39392a7774c0a85051823c0aeef8980c8a623be9"
+        },
+        {
+          "id": "S3",
+          "type": "fulltext-excerpt",
+          "url": "https://arxiv.org/html/2210.10364v2",
+          "version": "arXiv:2210.10364v2，2023-05-12；对应正式 DOI，未将预印本视为逐字一致的出版版",
+          "location": "Tetris 算法",
+          "text_sha256": "019f12c1266f32ddc3aac7a9304e026ce7f784870000b46bfe56b7d807a846a8"
+        },
+        {
+          "id": "S4",
+          "type": "fulltext-excerpt",
+          "url": "https://arxiv.org/html/2210.10364v2",
+          "version": "arXiv:2210.10364v2，2023-05-12；对应正式 DOI，未将预印本视为逐字一致的出版版",
+          "location": "Tetris 蒙特卡洛",
+          "text_sha256": "a763a3e2a8428456e946f5956887b07aa00c1b99d4f5ad77c1d0092c2ca0d9ec"
+        },
+        {
+          "id": "S5",
+          "type": "fulltext-excerpt",
+          "url": "https://arxiv.org/html/2210.10364v2",
+          "version": "arXiv:2210.10364v2，2023-05-12；对应正式 DOI，未将预印本视为逐字一致的出版版",
+          "location": "Tetris 板上验证",
+          "text_sha256": "c9ecb84d493df0e5bef55bcca9d087deabd5bd110052b0534515422d2af330cc"
+        },
+        {
+          "id": "S6",
+          "type": "fulltext-excerpt",
+          "url": "https://arxiv.org/html/2210.10364v2",
+          "version": "arXiv:2210.10364v2，2023-05-12；对应正式 DOI，未将预印本视为逐字一致的出版版",
+          "location": "Tetris 时间与外推",
+          "text_sha256": "2bf27fa048b5fc57e1f0b68ab08de2e43a107cdf92b444e6cd54965a5e6e10c7"
+        },
+        {
+          "id": "S7",
+          "type": "code",
+          "url": "https://github.com/tim4431/aod_vs_ripa/blob/659a4de322a66cb072fe46df3c7ac2c5fb3f8e9a/src/scheduler/tetris/core.py",
+          "version": "aod_vs_ripa 659a4de322a66cb072fe46df3c7ac2c5fb3f8e9a，第三方 MIT 实现，2026-10-27 核对",
+          "location": "plan_tetris、allow_extra_atoms 选择规则、parallel_displacements 指标；非作者源码",
+          "text_sha256": "135c1706aa7e892c4f92819a7c4b66edfa145910d07e790206e2c58a0a432897"
+        }
+      ],
+      "experiments": [
+        "rearrangement-hipars",
+        "rearrangement-tetris",
+        "rearrangement-tetris-transport",
+        "rearrangement-tetris-timing"
+      ],
+      "implementation_summary": "第三方 Tetris 规划已接入：985/1,000 选中原子计划回放成功，15 原子不足；同输入 SciPy 距离对照和原文 Fig.3 条件差异已整理；并在归档计划上补算分批连续间距、多余原子阻挡与运动段时间（保留/预先清除两种条件）；按 §III 常数换算的顺序/Tetris 总时间对照已完成。完整硬件与论文结果未复现。"
+    },
+    {
+      "id": "arxiv:2411.12401",
+      "title": "Design of an FPGA-Based Neutral Atom Rearrangement Accelerator for Quantum Computing",
+      "paper_url": "https://arxiv.org/abs/2411.12401",
+      "direction": "rearrangement",
+      "platform": "中性原子重排 FPGA 加速",
+      "role": "method",
+      "collection_status": "reference",
+      "reading_scope": "fulltext-excerpts",
+      "implementation_status": "reference_run",
+      "paper_reproduced": false,
+      "code": [
+        {
+          "project_id": "hipars",
+          "relationship": "tool",
+          "reason": "可参考运行在 CPU 上的原子重排算法，与本文 FPGA 加速器的输入、输出和约束作比较；不含该加速器 RTL 或 HLS 实现，计算耗时不能直接横比。",
+          "source_url": "https://github.com/caps-tum/HiPARS",
+          "code_url": "https://github.com/caps-tum/HiPARS"
+        }
+      ],
+      "author_code_status": "not_confirmed",
+      "reusable_part": "已重建四象限移位与独立回放；HiPARS、AtomFlow 另列，不替代本篇。",
+      "missing_conditions": "未确认作者 HLS 源码、手动 s_en 调度与测试向量；图文方向不一致，本地启用规则有明确补定，周期/资源仿真仍缺。",
+      "comparison_notes": "FPGA 规划时间/资源/阵列大小分别记录；不能把微秒规划时间写成原子搬运总时间。",
+      "sources": [
+        {
+          "id": "S2",
+          "type": "fulltext-excerpt",
+          "url": "https://arxiv.org/html/2411.12401v1",
+          "version": "arXiv:2411.12401v1；本次静态归档正文",
+          "location": "归档段 5、归档段 6、归档段 8、归档段 19",
+          "text_sha256": "e2b7d71d81385c5ab5ea2a2ab1aeba6fb817fa877e77b9d268ab1ec2fcb51aa7"
+        },
+        {
+          "id": "S3",
+          "type": "fulltext-excerpt",
+          "url": "https://arxiv.org/html/2411.12401v1",
+          "version": "arXiv:2411.12401v1；本次静态归档正文",
+          "location": "归档段 25、归档段 26、归档段 28、归档段 29、归档段 33、归档段 34",
+          "text_sha256": "76303de6981dfc6e034733dd1e0b9d78709a98b84c7e056cf5a1dfe741af4161"
+        },
+        {
+          "id": "S4",
+          "type": "fulltext-excerpt",
+          "url": "https://arxiv.org/html/2411.12401v1",
+          "version": "arXiv:2411.12401v1；本次静态归档正文",
+          "location": "归档段 37、归档段 38、归档段 43、归档段 44、归档段 46",
+          "text_sha256": "ebec97e5c7a167c4599f47cd4c9e89160a4a334e7fd2af85440b31e42b5e5f64"
+        },
+        {
+          "id": "S5",
+          "type": "fulltext-excerpt",
+          "url": "https://arxiv.org/html/2411.12401v1",
+          "version": "arXiv:2411.12401v1；本次静态归档正文",
+          "location": "归档段 49、归档段 53、归档段 54、归档段 55",
+          "text_sha256": "038ca1c769997cd27f33200db062e370626fdae6abc70ac2a02ca98df3a56d57"
+        },
+        {
+          "id": "S6",
+          "type": "fulltext-excerpt",
+          "url": "https://arxiv.org/html/2411.12401v1",
+          "version": "arXiv:2411.12401v1；本次静态归档正文",
+          "location": "归档段 58、归档段 61",
+          "text_sha256": "ad62b46c55d83d6d1d76354b57b3492ec23681dddad6ec881dc19179a5076f7d"
+        },
+        {
+          "id": "S7",
+          "type": "abstract",
+          "url": "https://arxiv.org/abs/2411.12401",
+          "version": "归档摘要；未必与正文摘录版本一致",
+          "location": "Abstract（归档文本）",
+          "text_sha256": "6bdc14fc015eed22619f8ca9e2748ca7dcd1964508812e7f55e33e51d1915a4d"
+        }
+      ],
+      "experiments": [
+        "rearrangement-hipars",
+        "rearrangement-qrm"
+      ],
+      "implementation_summary": "已完成本地 QRM 移位功能及七规模 700 输入，存在足量但不能填满的固定点；原调度与延迟/资源结果未重现。"
+    },
+    {
+      "id": "https://opg.optica.org/oe/fulltext.cfm",
+      "title": "Rapid parallel atomic array assembly method via reduced path-planning algorithm",
+      "paper_url": "https://opg.optica.org/oe/fulltext.cfm?uri=oe-33-24-50034",
+      "direction": "rearrangement",
+      "platform": "中性原子 PPM 路径规划",
+      "role": "method",
+      "collection_status": "reference",
+      "reading_scope": "fulltext-excerpts",
+      "implementation_status": "reference_run",
+      "paper_reproduced": false,
+      "code": [
+        {
+          "project_id": "hipars",
+          "relationship": "tool",
+          "reason": "本轮固定版 CPU 规划基线；不包含本篇学习策略/FPGA/PPM 实现。",
+          "source_url": "https://laserspec.sxu.edu.cn/docs/2025-11/62a7770cc09f411e885f7f02d7d3b3d2.pdf",
+          "code_url": "https://github.com/caps-tum/HiPARS"
+        },
+        {
+          "project_id": "scipy",
+          "relationship": "tool",
+          "reason": "复用 linear_sum_assignment 作为分配对照；不包含本文网络、调度或硬件。",
+          "source_url": "https://github.com/scipy/scipy",
+          "code_url": "https://github.com/scipy/scipy"
+        }
+      ],
+      "author_code_status": "not_confirmed",
+      "reusable_part": "已按论文 §2 完成纯软件参考实现（SciPy 匹配复用公共依赖）；同输入 Tetris/SciPy 对照与失败口径见 PPM_COMPARISON.md。",
+      "missing_conditions": "作者 PPM 源码、原始输入与 Fig.2/4/5 原始点未公开；论文轨迹修正与并行调度细则未给出，本地约定在高密度下成功率不足，连续波形、损耗与多余原子物理清除未覆盖。",
+      "comparison_notes": "步数/总位移/并行位移/最长路径/装配成功率按组记录；成功子集与原文 a·N^b 拟合并列；失败（deadlock/unreachable_target/insufficient_atoms）保留在分母；调度口径与作者未公开实现不同，不能直接当复现。详见 PPM_COMPARISON.md。",
+      "sources": [
+        {
+          "id": "S2",
+          "type": "fulltext-excerpt",
+          "url": "https://laserspec.sxu.edu.cn/docs/2025-11/62a7770cc09f411e885f7f02d7d3b3d2.pdf",
+          "version": "Optics Express 正式出版版 · 作者所在机构公开存档",
+          "location": "PDF 第 2 页 · 2.   PPM algorithm",
+          "text_sha256": "21120891c2a026abc3b44c0713213bba0dab9d1c9f05e30cc4267ea83ffbce30"
+        },
+        {
+          "id": "S3",
+          "type": "fulltext-excerpt",
+          "url": "https://laserspec.sxu.edu.cn/docs/2025-11/62a7770cc09f411e885f7f02d7d3b3d2.pdf",
+          "version": "Optics Express 正式出版版 · 作者所在机构公开存档",
+          "location": "PDF 第 7 页 · 3.2.    Performance of the PPM algorithm",
+          "text_sha256": "0c42ac1757a01c4f52e5650db585fe3f6b0ce454b8f682f083a12d3beb3648c1"
+        },
+        {
+          "id": "S4",
+          "type": "fulltext-excerpt",
+          "url": "https://laserspec.sxu.edu.cn/docs/2025-11/62a7770cc09f411e885f7f02d7d3b3d2.pdf",
+          "version": "Optics Express 正式出版版 · 作者所在机构公开存档",
+          "location": "PDF 第 6 页 · 3.2.    Performance of the PPM algorithm",
+          "text_sha256": "86274cd28d04fa107651229eb931ac00482f9865d0585eb3823044e88dd89493"
+        },
+        {
+          "id": "S5",
+          "type": "fulltext-excerpt",
+          "url": "https://laserspec.sxu.edu.cn/docs/2025-11/62a7770cc09f411e885f7f02d7d3b3d2.pdf",
+          "version": "Optics Express 正式出版版 · 作者所在机构公开存档",
+          "location": "PDF 第 2 页 · 2.   PPM algorithm",
+          "text_sha256": "6d1549b3dbc95f282bb480e09a4b885bb47190def57fd5c09e3525b689be959d"
+        },
+        {
+          "id": "S6",
+          "type": "fulltext-excerpt",
+          "url": "https://laserspec.sxu.edu.cn/docs/2025-11/62a7770cc09f411e885f7f02d7d3b3d2.pdf",
+          "version": "Optics Express 正式出版版 · 作者所在机构公开存档",
+          "location": "PDF 第 3 页 · 2.   PPM algorithm",
+          "text_sha256": "72ccc29e52c32cc8c756b37570fde10401c62430c0ff3722d80137895e23735b"
+        }
+      ],
+      "experiments": [
+        "rearrangement-hipars",
+        "rearrangement-assignment",
+        "rearrangement-ppm"
+      ],
+      "implementation_summary": "PPM 参考实现已运行：reduced 位置匹配（Manhattan 代价+对角罚 L，rect 模式 0.01 沿行系数）、单转角路径规划、轨迹修正级联激活与最远优先同批并行调度；论文条件与归档 Tetris 同输入共 2,985 条。交错小阵列装配率 96/100（L=4）随密度下降，L≥24 为 0；成功子集步数/位移与原文拟合同量级。"
+    },
+    {
+      "id": "arxiv:2511.08493",
+      "title": "Reinforcement learning control of quantum error correction",
+      "paper_url": "https://www.nature.com/articles/s41586-026-10759-2",
+      "direction": "control",
+      "platform": "超导 Willow；纠错反馈控制",
+      "role": "method",
+      "collection_status": "reference",
+      "reading_scope": "fulltext-excerpts",
+      "implementation_status": "reference_run",
+      "paper_reproduced": false,
+      "code": [
+        {
+          "project_id": "pymatching",
+          "relationship": "tool",
+          "reason": "已运行的传统表面码解码对照，不包含本文神经网络或控制策略。",
+          "source_url": "https://github.com/oscarhiggott/PyMatching",
+          "code_url": "https://github.com/oscarhiggott/PyMatching"
+        }
+      ],
+      "author_code_status": "not_confirmed",
+      "reusable_part": "qec-rl-lab 子模块（钉 1be3efa）提供论文对齐组件（代理目标 C、因子图梯度掩码、高斯 PGPE+PPO、精确位打包采样器）与全文预算运行入口；对照与差距见 QEC_RL_STEERING_COMPARISON.md 与 RL_QEC_LAB_REVIEW.md。",
+      "missing_conditions": "Google 代码专有不公开；Willow Zenodo 数据（7.8 GB）未接入；d=5/7 表面码、色码、解码器引导（AlphaQubit2/Tesseract）与自然漂移分析未覆盖；作者优化器内部超参未公开，独立实现为字面算法实现而非作者配置；论文主文性能宣称不可定量对照。",
+      "comparison_notes": "已完成：独立仿真对照与趋势核对（Review + Steering 两篇文档）。差距保留：论文实机结果（20% LER 抑制、2.4×/3.5× 稳定性、~1/150 临界频率绝对位置）不可定量对照。",
+      "sources": [
+        {
+          "id": "S2",
+          "type": "fulltext-excerpt",
+          "url": "https://arxiv.org/html/2511.08493",
+          "version": "arXiv 2511.08493 的归档 HTML（含补充材料；缓存未保留版本号）；核心主文结果已与 2026-07-08 Nature 正式版交叉核对",
+          "location": "Learning from errors",
+          "text_sha256": "1d1f1513d353b0c16975f12cc1c38d4ebfc3955400a5b1bb86fb31ffd148f958"
+        },
+        {
+          "id": "S3",
+          "type": "fulltext-excerpt",
+          "url": "https://arxiv.org/html/2511.08493",
+          "version": "arXiv 2511.08493 的归档 HTML（含补充材料；缓存未保留版本号）；核心主文结果已与 2026-07-08 Nature 正式版交叉核对",
+          "location": "VIII Learning algorithm；A Problem setup",
+          "text_sha256": "243f0db641b28dc239359254bb7855d746005a1736d5574fea28dee89cc41eb9"
+        },
+        {
+          "id": "S4",
+          "type": "fulltext-excerpt",
+          "url": "https://arxiv.org/html/2511.08493",
+          "version": "arXiv 2511.08493 的归档 HTML（含补充材料；缓存未保留版本号）；核心主文结果已与 2026-07-08 Nature 正式版交叉核对",
+          "location": "RL fine-tuning of control policy；A Device parameters",
+          "text_sha256": "8779f23b1519bfcce3f1333043aaa04135d2e05aee40eaf37db0d2f8e25bd214"
+        },
+        {
+          "id": "S5",
+          "type": "fulltext-excerpt",
+          "url": "https://arxiv.org/html/2511.08493",
+          "version": "arXiv 2511.08493 的归档 HTML（含补充材料；缓存未保留版本号）；核心主文结果已与 2026-07-08 Nature 正式版交叉核对",
+          "location": "B RL control settings",
+          "text_sha256": "6841739c211c41c55c4729ee1a9d82c7e3a122c079823569be536bdfb66b858e"
+        },
+        {
+          "id": "S6",
+          "type": "fulltext-excerpt",
+          "url": "https://arxiv.org/html/2511.08493",
+          "version": "arXiv 2511.08493 的归档 HTML（含补充材料；缓存未保留版本号）；核心主文结果已与 2026-07-08 Nature 正式版交叉核对",
+          "location": "RL steering of control policy",
+          "text_sha256": "91886e4f83c828c4d98b3039270dc69b7eab720acbbc4b5da76b1f6edd58b3f5"
+        },
+        {
+          "id": "S7",
+          "type": "fulltext-excerpt",
+          "url": "https://arxiv.org/html/2511.08493",
+          "version": "arXiv 2511.08493 的归档 HTML（含补充材料；缓存未保留版本号）；核心主文结果已与 2026-07-08 Nature 正式版交叉核对",
+          "location": "RL steering of control policy；A Real-time steering",
+          "text_sha256": "0249fb9c6b4a26400fd4b52b8f50afb60d459692d5da1b3ebfa65d6187a06789"
+        },
+        {
+          "id": "S8",
+          "type": "fulltext-excerpt",
+          "url": "https://arxiv.org/html/2511.08493",
+          "version": "arXiv 2511.08493 的归档 HTML（含补充材料；缓存未保留版本号）；核心主文结果已与 2026-07-08 Nature 正式版交叉核对",
+          "location": "B Scaling to large code distance",
+          "text_sha256": "150e286356330eb8843857677bc05bf490ea00b0d886a8ae772bf60b2dfa3f0c"
+        },
+        {
+          "id": "S9",
+          "type": "fulltext-excerpt",
+          "url": "https://arxiv.org/html/2511.08493",
+          "version": "arXiv 2511.08493 的归档 HTML（含补充材料；缓存未保留版本号）；核心主文结果已与 2026-07-08 Nature 正式版交叉核对",
+          "location": "IV Performance with randomized initial policy；V Distance-7 surface code experiment",
+          "text_sha256": "e5c811e74f8e210c3297df6bbcca7e0783f0ba881b738c0197a8a368d956027a"
+        },
+        {
+          "id": "S10",
+          "type": "fulltext-excerpt",
+          "url": "https://arxiv.org/html/2511.08493",
+          "version": "arXiv 2511.08493 的归档 HTML（含补充材料；缓存未保留版本号）；核心主文结果已与 2026-07-08 Nature 正式版交叉核对",
+          "location": "Data availability；Code availability",
+          "text_sha256": "66d6bdb4dd24154bc0f57efe6a1d39f5eb70bd7658ae14897d709fea53c8f9f2"
+        }
+      ],
+      "experiments": [
+        "qec-mwpm",
+        "qec-rl-steering"
+      ],
+      "implementation_summary": "完成范围：独立仿真对照已完成，趋势与论文相似；论文实验仍有复现差距。qec-rl-lab 归入本方向（third_party 子模块钉版），Methods 组件逐一核对一致；全文预算漂移频率对照：周期 1000 改进 +0.13、75 为 −0.89，临界频率存在性定性复现，本地临界值低于论文 ~1/150（模型常数不可对齐）。差距：非 Willow 器件、Google 代码专有、Zenodo 数据未接入、解码器引导未覆盖。"
+    },
+    {
+      "id": "doi:10.34218/ijcet_17_05_007",
+      "title": "ADAPTIVE REINFORCEMENT LEARNING FOR QUANTUM ERROR CORRECTION UNDER NON-STATIONARY NOISE: A CONTINUAL/META-RL FRAMEWORK FOR DRIFT-ROBUST DECODING",
+      "paper_url": "https://doi.org/10.34218/ijcet_17_05_007",
+      "direction": "qec",
+      "platform": "表面码数值模拟；探索候选",
+      "role": "method",
+      "collection_status": "discovered",
+      "reading_scope": "fulltext-excerpts",
+      "implementation_status": "baseline_run",
+      "paper_reproduced": false,
+      "code": [
+        {
+          "project_id": "pymatching",
+          "relationship": "tool",
+          "reason": "已运行的传统表面码解码对照，不包含本文神经网络或控制策略。",
+          "source_url": "https://github.com/oscarhiggott/PyMatching",
+          "code_url": "https://github.com/oscarhiggott/PyMatching"
+        }
+      ],
+      "author_code_status": "not_confirmed",
+      "reusable_part": "复用 Stim 与传统匹配对照，先核对已执行 d=3 试验的数据和噪声漂移协议。",
+      "missing_conditions": "种子 0–9 与已执行 d3 预算已确认；仍缺精确噪声电路、CMDA 代码、NRSM 分组、热点与 PPO/Reptile 细节。d5/7 属原文计划。",
+      "comparison_notes": "突变与平稳噪声分开；保留弱于匹配解码的条件，不仅摘取最好结果。",
+      "sources": [
+        {
+          "id": "S2",
+          "type": "fulltext-excerpt",
+          "url": "https://iaeme.com/MasterAdmin/Journal_uploads/IJCET/VOLUME_17_ISSUE_5/IJCET_17_05_007.pdf",
+          "version": "出版社PDF，IJCET 17(5),83–98",
+          "location": "框架与计划，PDF页6–8",
+          "text_sha256": "e5bd62e9196ed52101026a9bbffe7d78a0569c594eec928814d2a9fb627d9f12"
+        },
+        {
+          "id": "S3",
+          "type": "fulltext-excerpt",
+          "url": "https://iaeme.com/MasterAdmin/Journal_uploads/IJCET/VOLUME_17_ISSUE_5/IJCET_17_05_007.pdf",
+          "version": "出版社PDF，IJCET 17(5),83–98",
+          "location": "已执行试验，PDF页9–10",
+          "text_sha256": "2244e64b043be6f059894616d5925f9435c98015ec864dae8a9b95f3661ddd63"
+        },
+        {
+          "id": "S4",
+          "type": "fulltext-excerpt",
+          "url": "https://iaeme.com/MasterAdmin/Journal_uploads/IJCET/VOLUME_17_ISSUE_5/IJCET_17_05_007.pdf",
+          "version": "出版社PDF，IJCET 17(5),83–98",
+          "location": "结果与消融，PDF页11–12",
+          "text_sha256": "1fe6d1877246a55b9901e7a6d269f012c6a15d7c15d2994aebf50006818cbec5"
+        },
+        {
+          "id": "S5",
+          "type": "fulltext-excerpt",
+          "url": "https://iaeme.com/MasterAdmin/Journal_uploads/IJCET/VOLUME_17_ISSUE_5/IJCET_17_05_007.pdf",
+          "version": "出版社PDF，IJCET 17(5),83–98",
+          "location": "延迟与假设检验，PDF页13–14",
+          "text_sha256": "907018511c17c4fb96f34657c110617384d60eb6284dd3613f1469f4d4d5a602"
+        }
+      ],
+      "experiments": [
+        "qec-mwpm",
+        "qec-adaptive-rl-stationary"
+      ],
+      "implementation_summary": "已完成 d3 三轮平稳 MWPM 十种子 30 万评分窗：LER 1.16%，原表 1.14%；CMDA 与漂移条件尚未实现。"
+    },
+    {
+      "id": "doi:10.1103/4zzl-qbsf",
+      "title": "Neural-network-based design and implementation of fast and robust quantum gates",
+      "paper_url": "https://doi.org/10.1103/4zzl-qbsf",
+      "direction": "control",
+      "platform": "超导 transmon",
+      "role": "method",
+      "collection_status": "discovered",
+      "reading_scope": "fulltext-excerpts",
+      "implementation_status": "reference_run",
+      "paper_reproduced": false,
+      "code": [],
+      "author_code_status": "not_confirmed",
+      "reusable_part": "本地SU(2)传播、原损失网络、解析矩形基线及复合脉冲搜索。",
+      "missing_conditions": "未确认作者代码；三能级续训、DRAG、原配置复合脉冲和完整重复预算仍缺。两能级GRAPE/NN各一条轨迹已完成，原文按档多次重复仍缺；原平均误差分布未知，本地学习率、初始化及积分设置另列。",
+      "comparison_notes": "量子过程层析/门误差和预测时间；与中性原子里德堡模型分开。",
+      "sources": [
+        {
+          "id": "S2",
+          "type": "fulltext-excerpt",
+          "url": "https://arxiv.org/html/2505.02054v1",
+          "version": "arXiv:2505.02054v1，2025-05-04 预印本；标题与 DOI 条目相同，以下数字仅归属于此 v1，未当作正式期刊版逐项核对",
+          "location": "II.1 Dynamics of a qubit driven by a neural network",
+          "text_sha256": "24898422fa2d8ab80ae9af1561bbc5de123d1043e37afc45a07b65379b062e51"
+        },
+        {
+          "id": "S3",
+          "type": "fulltext-excerpt",
+          "url": "https://arxiv.org/html/2505.02054v1",
+          "version": "arXiv:2505.02054v1，2025-05-04 预印本；标题与 DOI 条目相同，以下数字仅归属于此 v1，未当作正式期刊版逐项核对",
+          "location": "II.2 Neural network",
+          "text_sha256": "9cf578eb4fcba4ec73817af41a6744f5273d91287620048c0aa831761b48c58c"
+        },
+        {
+          "id": "S4",
+          "type": "fulltext-excerpt",
+          "url": "https://arxiv.org/html/2505.02054v1",
+          "version": "arXiv:2505.02054v1，2025-05-04 预印本；标题与 DOI 条目相同，以下数字仅归属于此 v1，未当作正式期刊版逐项核对",
+          "location": "II.3 Experimental methods；III.1 Qubit；Appendix A Experimental setup",
+          "text_sha256": "907d9f95c23013ce4596466155656ea9433284827d399baea5068fc6ccbbb67a"
+        },
+        {
+          "id": "S5",
+          "type": "fulltext-excerpt",
+          "url": "https://arxiv.org/html/2505.02054v1",
+          "version": "arXiv:2505.02054v1，2025-05-04 预印本；标题与 DOI 条目相同，以下数字仅归属于此 v1，未当作正式期刊版逐项核对",
+          "location": "III.1 Qubit；III.2 Qutrit",
+          "text_sha256": "703c96dce6087ec83266c9ff34e31e431c4cd7b9da626630386c41e50344d796"
+        },
+        {
+          "id": "S6",
+          "type": "fulltext-excerpt",
+          "url": "https://arxiv.org/html/2505.02054v1",
+          "version": "arXiv:2505.02054v1，2025-05-04 预印本；标题与 DOI 条目相同，以下数字仅归属于此 v1，未当作正式期刊版逐项核对",
+          "location": "III.2 Qutrit",
+          "text_sha256": "1cfa50b804d0940ac2c96c1b83bbb4ce6fcb41f6808d391621f2bbfebab8800c"
+        },
+        {
+          "id": "S7",
+          "type": "fulltext-excerpt",
+          "url": "https://arxiv.org/html/2505.02054v1",
+          "version": "arXiv:2505.02054v1，2025-05-04 预印本；标题与 DOI 条目相同，以下数字仅归属于此 v1，未当作正式期刊版逐项核对",
+          "location": "Appendix C Quantum process tomography；D.1 DRAG and rectangular drive；D.2 \\max(p_{1}) experiment",
+          "text_sha256": "ffb1994a86792f2ef03d9abb302e1b431a8f7d6b5f1ea659ffdb7ed027cb3292"
+        },
+        {
+          "id": "S8",
+          "type": "fulltext-excerpt",
+          "url": "https://arxiv.org/html/2505.02054v1",
+          "version": "arXiv:2505.02054v1，2025-05-04 预印本；标题与 DOI 条目相同，以下数字仅归属于此 v1，未当作正式期刊版逐项核对",
+          "location": "D.3 Composite pulses",
+          "text_sha256": "5eb42023adbe18f2e494f9570c5689de3ef5ad8fc92dbc1ab650d95aebba4731"
+        },
+        {
+          "id": "S9",
+          "type": "abstract",
+          "url": "https://doi.org/10.1103/4zzl-qbsf",
+          "version": "归档摘要；未必与正文摘录版本一致",
+          "location": "Abstract（归档文本）",
+          "text_sha256": "80277564eef829f1b512cc8d09e26185f2fe42248323b351a4bf975f9851a19c"
+        },
+        {
+          "id": "S10",
+          "type": "fulltext",
+          "url": "https://doi.org/10.1103/4zzl-qbsf",
+          "version": "正式发表全文；本地下载文本",
+          "location": "主文、附录A–E；固定Rx门族、Appendix E.2 GRAPE和E.3复合脉冲",
+          "text_sha256": "921514cdcd3af1f42222238fe8eec2da776d0f88c14382142a89d83896ed5003"
+        }
+      ],
+      "experiments": [
+        "control-robust-qubit",
+        "control-robust-gateset",
+        "control-robust-composite",
+        "control-robust-grape"
+      ],
+      "implementation_summary": "轴自由和固定Rx连续门族各10000次两能级训练完成；新增3/4/5段复合脉冲九次搜索及矩形对照，并完成GRAPE五档与一条神经脉冲的50000次联合训练。复合脉冲与GRAPE均采用本地边界和预算；训练区间内神经损失更低，但单轨迹不能作方法排名。"
+    },
+    {
+      "id": "doi:10.1088/1361-6455/aeb055",
+      "title": "Quantum parameter estimation with uncertainty quantification from continuous measurement data using neural network ensembles",
+      "paper_url": "https://doi.org/10.1088/1361-6455/aeb055",
+      "direction": "imaging-readout",
+      "platform": "两能级系统连续测量；数值轨迹",
+      "role": "method",
+      "collection_status": "discovered",
+      "reading_scope": "fulltext-excerpts",
+      "implementation_status": "author_partial",
+      "paper_reproduced": false,
+      "code": [
+        {
+          "project_id": "ensemble-param-est-author",
+          "relationship": "author",
+          "reason": "复用作者前向网络与似然，采用 Zenodo 作者权重及测试数据。",
+          "source_url": "https://arxiv.org/html/2509.10756v3",
+          "code_url": "https://github.com/amanuelanteneh/ensemble-param-est"
+        }
+      ],
+      "author_code_status": "author_inference_run",
+      "reusable_part": "作者 HistDense 单网络、10 模型集成及等待时间似然；Zenodo 权重和独立轨迹。",
+      "missing_conditions": "未重训；漂移、双参数网络及光机械CNN尚缺。部分曲线缺原图数值与随机执行顺序；双参数网络/Bayes RMSE分母不同。光机械Notebook训练/测试标签符号不一致，CNN权重未取得；完整训练CPU测速约需一周以上。INT8后端与论文机器不同。",
+      "comparison_notes": "参数误差与不确定性校准、分布外表现分别报告；没有真实校准部署。",
+      "sources": [
+        {
+          "id": "S2",
+          "type": "fulltext-excerpt",
+          "url": "https://arxiv.org/html/2509.10756v1",
+          "version": "arXiv:2509.10756v1",
+          "location": "物理问题与数据",
+          "text_sha256": "81323af1691b964e31dfe84751c416897aae6248f0f8124faa5e85dea5674576"
+        },
+        {
+          "id": "S3",
+          "type": "fulltext-excerpt",
+          "url": "https://arxiv.org/html/2509.10756v1",
+          "version": "arXiv:2509.10756v1",
+          "location": "网络与训练",
+          "text_sha256": "59aa1fcb720357d5866bec55d74c70ae232edc99da84dc4614abbd23458a9d95"
+        },
+        {
+          "id": "S4",
+          "type": "fulltext-excerpt",
+          "url": "https://arxiv.org/html/2509.10756v1",
+          "version": "arXiv:2509.10756v1",
+          "location": "精度与噪声",
+          "text_sha256": "a4a1418bc2891117095d6c7c8a36d211eb46944f62d61bf6bb9dd4e327b9d9f1"
+        },
+        {
+          "id": "S5",
+          "type": "fulltext-excerpt",
+          "url": "https://arxiv.org/html/2509.10756v1",
+          "version": "arXiv:2509.10756v1",
+          "location": "漂移与速度",
+          "text_sha256": "83c764b60d839edbb1ee268f8f47dc4a38b75aa11c195efd01aa07c20409b9cb"
+        },
+        {
+          "id": "S6",
+          "type": "abstract",
+          "url": "https://doi.org/10.1088/1361-6455/aeb055",
+          "version": "归档摘要；未必与正文摘录版本一致",
+          "location": "Abstract（归档文本）",
+          "text_sha256": "3ea11ef9da88140b3393081b6f6b1e132bf61c3bbe5be9507869e8860981b960"
+        }
+      ],
+      "experiments": [
+        "imaging-ensemble-validation",
+        "imaging-ensemble-test",
+        "imaging-ensemble-crb",
+        "imaging-ensemble-label-noise",
+        "imaging-ensemble-bayes-2d",
+        "imaging-ensemble-feature-noise",
+        "imaging-ensemble-posterior",
+        "imaging-ensemble-adversarial",
+        "imaging-ensemble-uncertainty",
+        "imaging-ensemble-quantization",
+        "imaging-ensemble-optomech-abc"
+      ],
+      "implementation_summary": "作者权重在原40万测试上的无噪声、标签噪声、时间抖动、对抗训练结果已计算；前三项吻合原日志。Bayes、有偏下界、后验示例及五档不确定性/PIT分析已补齐。 INT8精度/存储及光机械20000条ABC已完成；作者量化统计漏计打包权重，ABC原误差定义接近MAE。"
+    },
+    {
+      "id": "doi:10.1002/qute.70483",
+      "title": "Resource‐Aware Quantum Control Under Noise: Deterministic Protocols and Deep Reinforcement Learning",
+      "paper_url": "https://doi.org/10.1002/qute.70483",
+      "direction": "control",
+      "platform": "抽象量子控制；具体器件待核",
+      "role": "method",
+      "collection_status": "discovered",
+      "reading_scope": "abstract-only",
+      "implementation_status": "blocked",
+      "paper_reproduced": false,
+      "code": [],
+      "author_code_status": "not_confirmed",
+      "reusable_part": "先取得同一论文公开全文及作者实现，再定义资源受限控制实验。",
+      "missing_conditions": "仅有出版摘要，Hamiltonian、资源预算、噪声与 DRL 配置缺失，暂不实现。",
+      "comparison_notes": "摘要比较资源限制下的确定性协议与 DRL；完整 Hamiltonian、噪声、资源预算和指标定义未取得，尚不能同条件运行。详见 RESOURCE_AWARE_COMPARISON.md。",
+      "sources": [
+        {
+          "id": "S2",
+          "type": "abstract",
+          "url": "https://doi.org/10.1002/qute.70483",
+          "version": "归档摘要；未必与正文摘录版本一致",
+          "location": "Abstract（归档文本）",
+          "text_sha256": "e7277d2818fbca99c6dbd03ff433e7339fd8c84fb29162c5acf7b4d3fe9427d0"
+        }
+      ],
+      "experiments": [],
+      "implementation_summary": "仅摘要，不能确定论文任务配置；候选状态未变。"
+    },
+    {
+      "id": "doi:10.1103/b7ck-8wh4",
+      "title": "Reinforcement learning for ion shuttling on trapped-ion quantum computers",
+      "paper_url": "https://doi.org/10.1103/b7ck-8wh4",
+      "direction": "compilation",
+      "platform": "囚禁离子 QCCD；跨路线参考",
+      "role": "method",
+      "collection_status": "discovered",
+      "reading_scope": "fulltext-excerpts",
+      "implementation_status": "author_partial",
+      "paper_reproduced": false,
+      "code": [
+        {
+          "project_id": "rlions-author",
+          "relationship": "author",
+          "reason": "已运行作者测试并重算作者归档结果表；无发布策略权重，未重训。",
+          "source_url": "https://github.com/m-schier/rlions",
+          "code_url": "https://github.com/m-schier/rlions"
+        }
+      ],
+      "author_code_status": "author_archive_recomputed",
+      "reusable_part": "作者环境、测试及 Table 归档聚合；本地 50 次 shuffle 使用明确种子，作者未固定该种子。",
+      "missing_conditions": "未取得 agent.pckl，未重训原 100 万 PPO 更新、100 亿环境步；归档时间不代表本机推理时间。",
+      "comparison_notes": "离子搬运步数与编译耗时；不得标为中性原子重排或真实离子脉冲实验。",
+      "sources": [
+        {
+          "id": "S2",
+          "type": "fulltext-excerpt",
+          "url": "https://arxiv.org/html/2605.22463v1",
+          "version": "arXiv:2605.22463v1",
+          "location": "问题与芯片",
+          "text_sha256": "485fc614855273d9dfbac10ddb7a253b83961810af4387b427639e1443bb6d1e"
+        },
+        {
+          "id": "S3",
+          "type": "fulltext-excerpt",
+          "url": "https://arxiv.org/html/2605.22463v1",
+          "version": "arXiv:2605.22463v1",
+          "location": "表示与强化学习",
+          "text_sha256": "a3d3e2a8ddaa5db530edb929f450150376d6340a49cd0cdaae5b29b0516b1b1d"
+        },
+        {
+          "id": "S4",
+          "type": "fulltext-excerpt",
+          "url": "https://arxiv.org/html/2605.22463v1",
+          "version": "arXiv:2605.22463v1",
+          "location": "MQT与QV结果",
+          "text_sha256": "6c5768f2993af7674193b03e0095c53a92abdc0ca7d3688c6c7b0fa11a63c068"
+        },
+        {
+          "id": "S5",
+          "type": "fulltext-excerpt",
+          "url": "https://arxiv.org/html/2605.22463v1",
+          "version": "arXiv:2605.22463v1",
+          "location": "架构与消融边界",
+          "text_sha256": "94d83b422a07d6f0e81840ac006b6bfec429d0dbfabccd7451d478d58111bf8e"
+        },
+        {
+          "id": "S6",
+          "type": "abstract",
+          "url": "https://doi.org/10.1103/b7ck-8wh4",
+          "version": "归档摘要；未必与正文摘录版本一致",
+          "location": "Abstract（归档文本）",
+          "text_sha256": "199003c0dd187236e01d067505368f16224965e3cc08650b889c608c38ea4b28"
+        }
+      ],
+      "experiments": [
+        "compilation-rlions",
+        "compilation-rlions-author-table"
+      ],
+      "implementation_summary": "作者 14 项测试通过；重算 778389 行归档编译数据的 RL/启发式/SAT 对照。未执行新策略编译或训练。"
+    },
+    {
+      "id": "doi:10.1088/0256-307x/43/11/110602",
+      "title": "Experiment-compatible measurement-feedback quantum state preparation with reinforcement learning",
+      "paper_url": "https://doi.org/10.1088/0256-307x/43/11/110602",
+      "direction": "control",
+      "platform": "Bose–Hubbard / GHZ 数值反馈",
+      "role": "method",
+      "collection_status": "discovered",
+      "reading_scope": "fulltext-and-supplement",
+      "implementation_status": "reference_run",
+      "paper_reproduced": false,
+      "code": [],
+      "author_code_status": "not_confirmed",
+      "reusable_part": "复用 PureJaxRL 31756b197773a52db763fdbe6d635e4b46522a73 的 recurrent PPO 序列更新、GAE 和裁剪损失，按补充材料实现连续动作、GRU128 及 BHM/GHZ 测量环境；未取得作者控制策略。",
+      "missing_conditions": "已按CPL γT=.6修正并重训，原始失败批保留；GHZ进一步修正为精确Born有限步模拟并完成重训和探索研究。剩余：作者GHZ独立步长/超参数、ensemble=32、首步输入、动作边界和选模规则仍未齐备，固定反馈尺度/BO未取得；20,000预算沿用BHM表S2。单训练种子和单探索尺度，不能概括为所有探索无效；其他相互作用、GHZ2及噪声/延迟任务未全部完成。",
+      "comparison_notes": "以CPL 2026-10-16的平方重叠保真度、能量和γT=.6为对照；旧γT=1.2批分开保留。修正BHM U0最终F=86.3244%（论文99.26%）。GHZ探索研究最终update20000，主测试seed100042全1000条、补充两seed各1000条，两种权重×两种采样规则交叉比较；±仅为固定策略的轨迹标准误。撤去下限得到49.7959%是补充评估，不能替代自身规则46.8228%的主结果。统一正常采样的补充改进0.0418±0.0991个百分点，尚无稳定GHZ优势。详细条件、失败分析与原始JSON见MEASUREMENT_FEEDBACK_COMPARISON.md。",
+      "sources": [
+        {
+          "id": "S2",
+          "type": "fulltext-excerpt",
+          "url": "https://arxiv.org/html/2606.13005v1",
+          "version": "arXiv:2606.13005v1",
+          "location": "测量反馈与策略",
+          "text_sha256": "e67f227a1edac195d6acc6cfd73934353c6199c7db7ead03842480180c213bb8"
+        },
+        {
+          "id": "S3",
+          "type": "fulltext-excerpt",
+          "url": "https://arxiv.org/html/2606.13005v1",
+          "version": "arXiv:2606.13005v1",
+          "location": "能量奖励与训练",
+          "text_sha256": "b4239270251855a3fac109d3f959e573d08c61d919747399ca2e52f1f3360bbe"
+        },
+        {
+          "id": "S4",
+          "type": "fulltext-excerpt",
+          "url": "https://arxiv.org/html/2606.13005v1",
+          "version": "arXiv:2606.13005v1",
+          "location": "玻色哈伯德模型",
+          "text_sha256": "238f69cf43e97e6b57778ccf7ab1f89983fce9159ee61b7e134a7feb7ac7d574"
+        },
+        {
+          "id": "S5",
+          "type": "fulltext-excerpt",
+          "url": "https://arxiv.org/html/2606.13005v1",
+          "version": "arXiv:2606.13005v1",
+          "location": "GHZ与总结",
+          "text_sha256": "618a5057437053e9ca9f5dafb357d434b57760f1b2cc5192aecbb1a2a8093284"
+        },
+        {
+          "id": "S6",
+          "type": "abstract",
+          "url": "https://doi.org/10.1088/0256-307x/43/11/110602",
+          "version": "归档摘要；未必与正文摘录版本一致",
+          "location": "Abstract（归档文本）",
+          "text_sha256": "604f29a85d4a684ba4b44ecf3338cad77d7a95106d930903654f9e1ca49ce69c"
+        },
+        {
+          "id": "S7",
+          "type": "fulltext-pdf",
+          "url": "https://cpl.iphy.ac.cn/en/article/pdf/preview/10.1088/0256-307X/43/11/110602.pdf",
+          "version": "CPL网站正文，稿件日期2026-10-16；区别于arXiv:2606.13005v1",
+          "location": "pp.3–5：fidelity定义、Fig.2/3、最终保真度与演化时长；U0能量由Fig.2(a1)读图",
+          "pdf_sha256": "9376622b3898716ecb322f624c559da07b5c900ca21850520666de44954be517"
+        }
+      ],
+      "experiments": [
+        "control-measurement-smoke",
+        "control-measurement-fixed",
+        "control-measurement-ghz4-full",
+        "control-measurement-bhm-u0-full",
+        "control-measurement-bhm-u0-fixed-comparison",
+        "control-measurement-ghz4-early-exploration"
+      ],
+      "implementation_summary": "BHM U0/GHZ4旧批、时长修正批、GHZ精确Born重训和探索研究均已归档，仍未达到论文指标。GHZ从早期保持β标准差下限0.3完成512环境×20,000更新，自身规则主测试F=46.8228±0.2841%，正常组49.6288±0.1248%；本地零反馈50%，论文99.79%但条件尚未完全对齐。12组最终交叉测试均未超过50%；说明仅维持该尺度探索不足以解除停滞。"
+    },
+    {
+      "id": "doi:10.1088/2632-2153/aeb2a2",
+      "title": "Reinforcement learning for adaptive composition of quantum circuit optimisation passes",
+      "paper_url": "https://doi.org/10.1088/2632-2153/aeb2a2",
+      "direction": "compilation",
+      "platform": "通用量子电路编译",
+      "role": "method",
+      "collection_status": "discovered",
+      "reading_scope": "fulltext-excerpts",
+      "implementation_status": "reference_run",
+      "paper_reproduced": false,
+      "code": [
+        {
+          "project_id": "pytket",
+          "relationship": "tool",
+          "reason": "复用电路表示、原生门转换与优化 pass；本地 PPO/GINE 使用 SB3/PyG。",
+          "source_url": "https://github.com/CQCL/tket",
+          "code_url": "https://github.com/CQCL/tket"
+        },
+        {
+          "project_id": "adaptive-compilation-author",
+          "relationship": "author",
+          "reason": "作者公开 pass、奖励和搜索；已固定版本并调用。训练器、GNN、数据生成器与权重未公开，本地另补参考实现。",
+          "source_url": "https://github.com/Quantinuum/rl-for-adaptive-circuit-optimisation/tree/6d6ad91fda4a95eebeae0b2ce748747042cdfcbc",
+          "code_url": "https://github.com/Quantinuum/rl-for-adaptive-circuit-optimisation/tree/6d6ad91fda4a95eebeae0b2ce748747042cdfcbc"
+        }
+      ],
+      "author_code_status": "confirmed",
+      "reusable_part": "已直接复用作者 pass、奖励与搜索，使用 SB3/PyG 补齐 PPO/GINE；新旧任务共用矩阵误差，自适应编译的环境与评估共用原生门计数。",
+      "missing_conditions": "作者仓库未提供训练器、GNN、数据生成器或权重，也未声明许可。本地使用 64 个小电路和三个 seed 各 2,048 步；图细节、停止条件、软件版本与原文不同，未完成论文规模训练。",
+      "comparison_notes": "11 种方法在同一批验证、测试、外推输入上比较，保留三个 seed 的训练前后、增门结果和动作。训练后策略偏向单一 pass，尚无稳定自适应优势；顺序单次计时不支持稳定加速结论，无 QPU 测量。",
+      "sources": [
+        {
+          "id": "S2",
+          "type": "fulltext-excerpt",
+          "url": "https://arxiv.org/html/2601.21629v1",
+          "version": "2601.21629v1",
+          "location": "电路表示与动作",
+          "text_sha256": "4764210445591507b92338433340edd0f6f00d110687ecc6b43b900588222c27"
+        },
+        {
+          "id": "S3",
+          "type": "fulltext-excerpt",
+          "url": "https://arxiv.org/html/2601.21629v1",
+          "version": "2601.21629v1",
+          "location": "网络训练与数据",
+          "text_sha256": "e4370dbc7f943aa2db1d8c117b3ec0473bdca368f0dea5bc9e397e16c1cb241c"
+        },
+        {
+          "id": "S4",
+          "type": "fulltext-excerpt",
+          "url": "https://arxiv.org/html/2601.21629v1",
+          "version": "2601.21629v1",
+          "location": "同分布与外推",
+          "text_sha256": "7d21aad933593018160de47adf039122a5575898e2581191b12c5d104677b2d1"
+        },
+        {
+          "id": "S5",
+          "type": "fulltext-excerpt",
+          "url": "https://arxiv.org/html/2601.21629v1",
+          "version": "2601.21629v1",
+          "location": "成本与局限",
+          "text_sha256": "362d3ecce17934cc3e4a8b10e303e29a67b3042041af8bdfc9bf396dace26e37"
+        },
+        {
+          "id": "S6",
+          "type": "abstract",
+          "url": "https://doi.org/10.1088/2632-2153/aeb2a2",
+          "version": "归档摘要；未必与正文摘录版本一致",
+          "location": "Abstract（归档文本）",
+          "text_sha256": "63ab2a1d84068e2eb07a5cb9d5303b9a3b44b505da0efad7acdd790ade32c277"
+        },
+        {
+          "id": "S7",
+          "type": "code",
+          "url": "https://github.com/Quantinuum/rl-for-adaptive-circuit-optimisation/tree/6d6ad91fda4a95eebeae0b2ce748747042cdfcbc",
+          "version": "6d6ad91fda4a95eebeae0b2ce748747042cdfcbc",
+          "location": "README、compilers/、rewards/；支持代码与未公开训练部分"
+        }
+      ],
+      "experiments": [
+        "compilation-adaptive",
+        "compilation-tket"
+      ],
+      "implementation_summary": "作者 pass/奖励/搜索 + 本地 PPO/GINE 参考实现已运行，11 种方法共 715 条结果；训练后同分布/外推平均去门 45.47%/37.81%，两步搜索 50.52%/39.96%。"
+    },
+    {
+      "id": "doi:10.1098/rsos.260812",
+      "title": "A unified framework for calibration, decoding and resource-aware processing in hybrid quantum–classical machine learning",
+      "paper_url": "https://doi.org/10.1098/rsos.260812",
+      "direction": "qec",
+      "platform": "混合框架；含超导硬件 pilot 声称",
+      "role": "method",
+      "collection_status": "discovered",
+      "reading_scope": "fulltext-excerpts",
+      "implementation_status": "baseline_run",
+      "paper_reproduced": false,
+      "code": [
+        {
+          "project_id": "qcop-author",
+          "relationship": "author",
+          "reason": "已有题名与作者对应核对；尚未审计实现和运行结果。",
+          "source_url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC13682866.1/PMC13682866.1.pdf",
+          "code_url": "https://github.com/hekimoghlu/QCOP"
+        },
+        {
+          "project_id": "pymatching",
+          "relationship": "tool",
+          "reason": "已运行的传统表面码解码对照，不包含本文神经网络或控制策略。",
+          "source_url": "https://github.com/oscarhiggott/PyMatching",
+          "code_url": "https://github.com/oscarhiggott/PyMatching"
+        }
+      ],
+      "author_code_status": "linked_not_run",
+      "reusable_part": "已恢复正式版全文；从题名/作者匹配的 QCOP 仓库检查校准、解码和资源模块入口。",
+      "missing_conditions": "QCOP 演示的 MWPM 是阈值判断，hsd_err 以人工系数调整，CNN/GRU 未训练；不能据此复现论文逻辑错误率。5 qubit 与 d=5 映射、训练数据和设备记录仍需核实。",
+      "comparison_notes": "多数数据来自设备校准模拟；pilot、模拟和规划中的实验分别列出，不先采信性能数字。",
+      "sources": [
+        {
+          "id": "S2",
+          "type": "fulltext-excerpt",
+          "url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC13682866.1/PMC13682866.1.pdf",
+          "version": "Royal Society Open Science 正式版 · PMC13682866.1",
+          "location": "PDF 第 9 页 · 3.4. Hybrid quantum machine learning training speed-up",
+          "text_sha256": "1f34d024496fce93f6262c3efa494045650264cb2811aaf2ffd33f6fc92258b5"
+        },
+        {
+          "id": "S3",
+          "type": "fulltext-excerpt",
+          "url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC13682866.1/PMC13682866.1.pdf",
+          "version": "Royal Society Open Science 正式版 · PMC13682866.1",
+          "location": "PDF 第 3 页 · 2.3. Hierarchical syndrome decoder",
+          "text_sha256": "83725e4e990c4acd5ee22ae3fbc7d5a91aa5436c7a66fa7b851c9fdd4d363cec"
+        },
+        {
+          "id": "S4",
+          "type": "fulltext-excerpt",
+          "url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC13682866.1/PMC13682866.1.pdf",
+          "version": "Royal Society Open Science 正式版 · PMC13682866.1",
+          "location": "PDF 第 6 页 · 3.1. Experimental set-up",
+          "text_sha256": "940118ef4fe9e39941cb667ca14809c88724fed85caf8848ab15433ff958a9ae"
+        },
+        {
+          "id": "S5",
+          "type": "fulltext-excerpt",
+          "url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC13682866.1/PMC13682866.1.pdf",
+          "version": "Royal Society Open Science 正式版 · PMC13682866.1",
+          "location": "PDF 第 14 页 · 4.3. Planned and ongoing hardware experiments",
+          "text_sha256": "0861a9a3a18365d2c3aa72351f617e5945e68a5799bdf6c983dbbd8169f276b9"
+        },
+        {
+          "id": "S6",
+          "type": "fulltext-excerpt",
+          "url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC13682866.1/PMC13682866.1.pdf",
+          "version": "Royal Society Open Science 正式版 · PMC13682866.1",
+          "location": "PDF 第 3 页 · 2. Framework",
+          "text_sha256": "28c362588dce049a01b18e07c0ac73a402bfd77e7c16513056a93cb2383776bc"
+        },
+        {
+          "id": "S7",
+          "type": "fulltext-excerpt",
+          "url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC13682866.1/PMC13682866.1.pdf",
+          "version": "Royal Society Open Science 正式版 · PMC13682866.1",
+          "location": "PDF 第 12 页 · 3.12. Hardware pilot: syndrome decoding on an IBM superconducting processor",
+          "text_sha256": "4dfcde38bfd664be1a3c4f75da4efaf09279766289f9ef4a78581922b074a364"
+        },
+        {
+          "id": "S8",
+          "type": "abstract",
+          "url": "https://doi.org/10.1098/rsos.260812",
+          "version": "归档摘要；未必与正文摘录版本一致",
+          "location": "Abstract（归档文本）",
+          "text_sha256": "86cf6fc47a47033dfc0ebd2a913f103e6b09c0b2192fb592615e024763ea9075"
+        }
+      ],
+      "experiments": [
+        "qec-mwpm"
+      ],
+      "implementation_summary": "已审查 QCOP 作者演示，另运行真实 Stim/PyMatching 对照。"
+    },
+    {
+      "id": "doi:10.1007/s42484-026-00455-9",
+      "title": "Fast machine learning for quantum control of microwave qudits on edge hardware",
+      "paper_url": "https://doi.org/10.1007/s42484-026-00455-9",
+      "direction": "control",
+      "platform": "微波 qudit；数值与 HLS 综合",
+      "role": "method",
+      "collection_status": "discovered",
+      "reading_scope": "fulltext-preprint",
+      "implementation_status": "reference_run",
+      "paper_reproduced": false,
+      "code": [],
+      "author_code_status": "not_confirmed",
+      "reusable_part": "复用现成小型网络、量化和 HLS 工具，先确认作者训练/综合工程。",
+      "missing_conditions": "原文100配置/11 Pareto架构搜索及QKeras 1–8 bit软件量化未完成；本地12配置搜索中已按开发MSE选三配置完成10轮微调和新角度评估。两种宽度蒸馏仍缺同宽已微调对照及Table 1选中层宽。原标签、spline结点、精确单位与投影保真度公式未取得。MR固定取最后微调轮，未按区域手工拼选。",
+      "comparison_notes": "控制误差、模型大小、量化误差与综合资源；综合结果不能当板上闭环。",
+      "sources": [
+        {
+          "id": "S2",
+          "type": "fulltext-excerpt",
+          "url": "https://arxiv.org/html/2506.03323v1",
+          "version": "2506.03323v1",
+          "location": "任务与离线数据",
+          "text_sha256": "62ca50f6c80de57349f9da89b2521927e8984b0e503e943ebb560eacc18ce10d"
+        },
+        {
+          "id": "S3",
+          "type": "fulltext-excerpt",
+          "url": "https://arxiv.org/html/2506.03323v1",
+          "version": "2506.03323v1",
+          "location": "模型与训练",
+          "text_sha256": "79d1d529724476b33c3f075b03227531ff727233ca16206144cb7d4c1e848efe"
+        },
+        {
+          "id": "S4",
+          "type": "fulltext-excerpt",
+          "url": "https://arxiv.org/html/2506.03323v1",
+          "version": "2506.03323v1",
+          "location": "精度与蒸馏",
+          "text_sha256": "fec8b734e626bd0b7c7989d5bde03c89ebc0d4c1243aeb7e2a70ce888632da97"
+        },
+        {
+          "id": "S5",
+          "type": "fulltext-excerpt",
+          "url": "https://arxiv.org/html/2506.03323v1",
+          "version": "2506.03323v1",
+          "location": "量化综合及展望",
+          "text_sha256": "26c975dadd16d6d555e8d949dfde75c749efbfc48ed24efc17581c43a28c194d"
+        }
+      ],
+      "experiments": [
+        "control-qudit-snap",
+        "control-qudit-snap-learning-profile",
+        "control-qudit-snap-learning-10000",
+        "control-qudit-snap-distill",
+        "control-qudit-snap-search",
+        "control-qudit-snap-search-finetune",
+        "control-qudit-snap-dev-selected-final"
+      ],
+      "implementation_summary": "原15维模型的10,000标签、MLP/MoE/MR监督训练和物理微调、两种宽度蒸馏与12配置搜索已完成。追加开发集选出的三个配置各10轮微调，在预先固定的1000个新角度上平均平方trace误差为0.003459/0.003179/0.002512，较微调前降低41.1%–65.9%；全部报告，旧测试选模结果另列。原文100配置搜索、区域选步与软件量化等仍缺，整篇未完成。"
+    },
+    {
+      "id": "doi:10.1145/3847660",
+      "title": "Qubit Readout Discrimination through Fuzzy Clustering",
+      "paper_url": "https://doi.org/10.1145/3847660",
+      "direction": "imaging-readout",
+      "platform": "IBM 超导量子比特读出；四台设备",
+      "role": "method",
+      "collection_status": "discovered",
+      "reading_scope": "abstract-only",
+      "implementation_status": "blocked",
+      "paper_reproduced": false,
+      "code": [],
+      "author_code_status": "not_confirmed",
+      "reusable_part": "先取得正文和数据；若确认可用，复用现成 fuzzy c-means 实现。",
+      "missing_conditions": "只有摘要与题录；特征、标签划分、模糊聚类配置和原始读出数据待补。",
+      "comparison_notes": "FCM 加置信度过滤包含后选择；assignment fidelity、接受比例和 GHZ/W 态保真度需分别报告，不能把后选择提升当成无条件准确率。详见 FUZZY_READOUT_COMPARISON.md。",
+      "sources": [
+        {
+          "id": "S2",
+          "type": "abstract",
+          "url": "https://doi.org/10.1145/3847660",
+          "version": "归档摘要；未必与正文摘录版本一致",
+          "location": "Abstract（归档文本）",
+          "text_sha256": "faf513008dd8b381bfafb3fc86d411120b678b136e1117206d6c0c53f261cb09"
+        }
+      ],
+      "experiments": [],
+      "implementation_summary": "仅摘要，缺原始读出数据与聚类配置；候选状态未变。"
+    },
+    {
+      "id": "doi:10.1038/s41586-025-09848-5",
+      "title": "A fault-tolerant neutral-atom architecture for universal quantum computation",
+      "paper_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12727508/",
+      "direction": "qec",
+      "platform": "中性原子；四轮表面码 X/Z 存储 d=3/5 的作者数据；另有 ED8a CSS Pauli 模型 d=3/5/7/9、1–20 轮仿真",
+      "role": "method",
+      "collection_status": "reference",
+      "reading_scope": "fulltext-excerpts",
+      "implementation_status": "author_partial",
+      "paper_reproduced": false,
+      "code": [
+        {
+          "project_id": "surface-code-15685795",
+          "relationship": "author",
+          "reason": "作者实验数据、网络与100个权重；运行原预处理和推理并重算缓存MLE混合结果。",
+          "source_url": "https://zenodo.org/records/15685795",
+          "code_url": "https://zenodo.org/records/15685795"
+        }
+      ],
+      "author_code_status": "available_archive",
+      "reusable_part": "作者 DenseDecoder、MemorySimulator、Preprocess、全部公开测试数据和权重；原 Notebook LEPR/抑制比汇总及 Fig. 2d/2e 绘图。ED8a 复用 Stim 无噪声表面码结构与 PyMatching，按论文描述插入 Pauli 噪声。",
+      "missing_conditions": "未重跑原预算预训练/微调及其收益对照；正式版 GELU/Adam 与归档 ReLU+Dropout/AdamW 及调度指标有差异；完整训练划分独立性未确认；MLE 逐 shot 丢失模型、参数标定和求解器未重建。Fig. 2e 作者 NumPy 版本与正式版逐点原值未取得，原绘图区间问题另列。ED8a 已完成原图端点读图对照但未完整重现，d3/d5 明显不符；缺作者电路、精确逐点值、DEM/匹配设置及 shots/seed/版本，具体偏差原因未定位；ED8b 原 Fig. 3 电路、无丢失/加倍 Pauli 噪声与 MLE 未完成。仅要求软件与仿真，不以硬件复建或真实反馈为条件。",
+      "comparison_notes": "沿用四轮 LEPR、六方法同数据比较及原象限/基底聚合；12项LEPR和6项抑制比与归档一致。Fig. 2d 归档数值和四条系列已重现，正式版抑制比1.24(5)、1.69(8)、2.14(13)与本地舍入值一致；图例Bare ML/ML w loss对应Hybridbare/Hybrid。d3图值先逐象限换算再平均，打印表先平均概率再换算。d5 Hybrid优于MLE/ML，d3 Hybrid略逊于ML；归档纯ML 0.7041与正式版0.71分列。 Fig. 2e 已执行原 cells 3/25/26/27；记录加权、>0.5判错、末点N−1，与2d打印表不同；原阴影引用问题另存修正版，点值不变。ED8a 复用已有80点采样与原图端点比较，未完整重现：d3/d5绝对水平与4→20轮变化明显不符，另两组较接近。原文约17%指抑制比下降，不是改善；撤回仅凭区间包含17%而作的趋势相近概括。具体数字读主报告和paper-comparison/comparison.json，读图容差不是作者统计区间，本地逐点区间不是同时区间。",
+      "sources": [
+        {
+          "id": "S1",
+          "type": "fulltext",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12727508/",
+          "version": "Nature 649, 39–46 (2026); online 2025-11-10; early arXiv:2506.20661 has a different title",
+          "location": "Fig. 2、相关正文、Methods / Decoding、Loss detection、Benchmarking surface code 及 Extended Data Fig. 8a/b 仿真说明；非全篇精读"
+        },
+        {
+          "id": "S2",
+          "type": "author-code-and-data",
+          "url": "https://zenodo.org/records/15685795",
+          "version": "published 2025-06-24; updated 2025-06-25; ZIP MD5 4c45c542b63a9bbcda7f2fbd85577eb8",
+          "location": "SurfaceCodeAnalysis.ipynb cells 3、13–23、25–27、ML_decoder、Data；原权重推理、汇总及 Fig. 2d/2e 绘图已执行"
+        },
+        {
+          "id": "S3",
+          "type": "source-code",
+          "url": "https://github.com/quantumlib/Stim/blob/v1.16.0/src/stim/gen/gen_surface_code.cc",
+          "version": "Stim 1.16.0; accessed 2026-11-01",
+          "location": "表面码生成器；复用无噪声 rotated_memory_z 的门序、detector、observable，论文噪声由本地包装插入"
+        },
+        {
+          "id": "S4",
+          "type": "fulltext",
+          "url": "https://arxiv.org/html/2207.06431v1",
+          "version": "arXiv:2207.06431v1; Nature 614, 676–681 (2023), DOI 10.1038/s41586-022-05434-1",
+          "location": "ED8a ref. 131 的 Fig. S11；仅参考邻接次序和末端测量，不采用完整 Google ZXXZ/CZ+H 模型"
+        }
+      ],
+      "experiments": [
+        "qec-neutral-atom-decoding",
+        "qec-neutral-atom-decoding-cost",
+        "qec-neutral-atom-rounds"
+      ],
+      "implementation_summary": "已完成作者归档100模型推理、六方法重算及Fig. 2d/2e归档图重绘；12项LEPR、6项抑制比及原cells标准误与归档一致。MLE用作者缓存，未重训。另完成ED8a论文模型重建和原图端点定量对照，复用已有样本、未新采样；d3/d5明显不符，另两组较接近，未完整重现。具体仿真偏差原因未定位，不把本地边界约定直接当成原因。整篇仍为部分复现，ED8b、MLE端到端和原预算训练未完成。详见 directions/qec/NEUTRAL_ATOM_DECODING_COMPARISON.md。固定前缀K=1/2/5/10的本地成本扩展另见 directions/qec/NEUTRAL_ATOM_DECODING_COST_COMPARISON.md。"
+    },
+    {
+      "id": "arxiv:2508.02670",
+      "title": "atommovr: An open-source simulation framework for rearrangement in atomic arrays",
+      "paper_url": "https://doi.org/10.22331/q-2026-07-29-2177",
+      "direction": "rearrangement",
+      "platform": "单物种光镊阵列；本次 16×16 储备阵列到 12×12 目标的 Fig. 4 有损仿真",
+      "role": "method",
+      "collection_status": "reference",
+      "reading_scope": "fulltext-excerpts",
+      "implementation_status": "author_partial",
+      "paper_reproduced": false,
+      "code": [
+        {
+          "project_id": "atommovr",
+          "relationship": "author",
+          "reason": "固定作者算法、运动计时和损耗模型；相关测试、Fig. 4 归档重算与原预算新仿真均已完成。",
+          "source_url": "https://arxiv.org/html/2508.02670v2",
+          "code_url": "https://github.com/bernienlab/atommovr/tree/cca2553985bb9d81b19cae9b83074df4816502f9"
+        }
+      ],
+      "author_code_status": "available_archive",
+      "reusable_part": "Hungarian、BCv2、UniformVacuumTweezerError、Benchmarking 与原图 NetCDF；本地仅外层采样管理和绘图。",
+      "missing_conditions": "原始 seed、生成图表时的代码与依赖版本未知；NetCDF 参数轴需依赖 Notebook 恢复。Fig. 3/5 不在本次范围。",
+      "comparison_notes": "以完整 144 目标成功率和 rH/rBC 对照；原子不足时重采，物理时间只平均成功样本，原误差条不是 95% 区间。sufficient_rate 受数组别名和动作后检查影响，不用于删样；差异描述不能证明统计等价。最终结果见 ATOMMOVR_COMPARISON.md。",
+      "sources": [
+        {
+          "id": "S1",
+          "type": "fulltext",
+          "url": "https://arxiv.org/html/2508.02670v2",
+          "version": "arXiv v2，2026-07-21；Quantum 10,2177，2026-07-29",
+          "location": "§2–7、附录 A、B1 部分；本次主要对齐 Fig. 4"
+        },
+        {
+          "id": "S2",
+          "type": "author-code-and-data",
+          "url": "https://github.com/bernienlab/atommovr/tree/cca2553985bb9d81b19cae9b83074df4816502f9",
+          "version": "cca2553985bb9d81b19cae9b83074df4816502f9",
+          "location": "paper_figures.ipynb、data/fig4_final_260505.nc、相关 Python 实现及测试"
+        }
+      ],
+      "experiments": [
+        "rearrangement-atommovr-fig4-author",
+        "rearrangement-atommovr-fig4"
+      ],
+      "implementation_summary": "选定的 Fig. 4 已完成作者归档重算、原预算新仿真和最终对照；主要趋势复现，逐点仍有差异。Fig. 3/5 未在本次运行，整篇保持部分完成。"
+    }
+  ]
+}

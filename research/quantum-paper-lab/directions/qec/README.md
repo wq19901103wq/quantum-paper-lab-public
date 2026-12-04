@@ -1,0 +1,89 @@
+# 纠错与神经解码
+
+[代码目录](CODE_INDEX.md)；总仓库 checkout 内可查看[体系文档](../../docs/README.md)。
+
+`scripts/decoder_metrics.py` 共用按 shot 计数的逻辑块错误与 Wilson 区间；码构造、噪声和各解码算法分别保留。Snowflake 的连续流另按每 d 轮逻辑翻转频率统计，不套用独立 shot 的区间。
+
+复用已有库和作者工程，分别保留基线、作者部分复现与本地参考实现。16 项记录；[7 篇逐篇状态](PAPERS.md) · [早期运行记录（节选）](RESULTS.md) · [第三方来源与许可](THIRD_PARTY.md)。
+
+- **中性原子作者归档解码**：复用 Zenodo 的全部 100 个模型，重算四轮、d=3/5 的六种方法，12 项 LEPR 和 6 项抑制比与归档一致，并重画 Fig. 2d/2e；2e 保留作者原图及只修正阴影引用的图。MLE 使用缓存，未重新训练或运行求解器；正式版与归档配置不同。见[结果与限制](NEUTRAL_ATOM_DECODING_COMPARISON.md)和[运行约定](NEUTRAL_ATOM_DECODING_PROTOCOL.md)。
+- **ED8a 轮数仿真**：按论文 Pauli 噪声模型描述，复用 Stim/PyMatching 完成 d=3/5/7/9、1–20 轮、2,560 万 shots。d3/d5 的绝对水平和四→二十轮变化与原图不符，另两组较接近；未分解匹配图的端点诊断能让三组 20 轮比值进入读图范围，但作者配置未确认，“最多约 17%”仍未完整重现。它不包含神经/MLE 比较；见[主报告](NEUTRAL_ATOM_DECODING_COMPARISON.md)与[原始指标](results/neutral-atom-rounds-20261101/metrics.json)。
+- **解码收益与成本扩展**：固定 K=1/2/5/10 前缀，比较原 LEPR、两遍 CPU 调用与存储。五模型减少存储和本次单条调用耗时，但 d=5 错误率退步；完整 MLE/Hybrid 在线成本仍未知。见[结果与限制](NEUTRAL_ATOM_DECODING_COST_COMPARISON.md)和[运行约定](NEUTRAL_ATOM_DECODING_COST_PROTOCOL.md)。
+- **实时解码条件研究**：结合作者末端读出依赖和公开实时实验，区分持续处理与反馈截止时间；现有计时尚不能证明在线能力。见[适用条件与预算算例](../../docs/NEUTRAL_ATOM_REALTIME_DECODING.md)，本次没有新增运行。
+- **逐轮解码实际运行**：直接调用 Snowflake 作者 localuf，在 p=0.005、d=3/5 上与原 FM(UF) 基线各跑三条连续流，并保存逐层输入和底层图边修正。两个点的翻转频率较低，本机 Python 仿真更慢；中性原子延迟丢失尚未适配，CUDA-Q 仍仅完成源码阅读。见[结果与限制](SNOWFLAKE_COMPARISON.md)、[运行约定](SNOWFLAKE_PROTOCOL.md)和[方法比较与教学例子](../../docs/NEUTRAL_ATOM_STREAMING_DECODING.md)。
+- **晚到丢失标记模拟**：复用 Clifft/Stim，在四轮重复码中比较无标记、有标记及不同提交时刻。等待至标记到达可恢复离线答案，旧 60,000 shots 的收益区间跨零；完整有限历史与理想 herald 不代表 Snowflake 或装置适配。见[结果与中间轨迹](DELAYED_LOSS_COMPARISON.md)和[固定设置](DELAYED_LOSS_PROTOCOL.md)。
+- **等待代价模拟**：复用已有样本，区分只有等待方案额外存储与双方共同截止；小幅解码收益可能被独有的存储损耗抵消。公开测量反馈实验的时序与本地有效通道分开说明，见[报告](WAITING_COST_COMPARISON.md)及[设置](WAITING_COST_PROTOCOL.md)。
+- **实际等待条件研究**：整理擦除反馈、电子响应及等待损耗的公开实验，区分时序预留、实测分布和等时空闲对照；仍缺同任务的逻辑存储标定。见[资料与适用范围](../../docs/NEUTRAL_ATOM_WAITING_CONDITIONS.md)，本次只补文档。
+- **等待收益稳定性**：预先固定的新 200,000 shots 支持同模型中的平均小幅收益，十个种子仍有一个退步；额外存储损耗可能抵消改善。旧样本单列，模型内重复概率与新采样分开说明。见[结果与限制](WAITING_STABILITY_COMPARISON.md)和[固定设置](WAITING_STABILITY_PROTOCOL.md)。
+- **Stim + PyMatching**：d=3/5、4 种噪声，共 16,384 shots，记录逻辑错误和 95% 区间。 通用表面码基线，不是 AlphaQubit、元 RL 或神经解码器复现。
+- **作者 BB72 神经解码 + BP/OSD**：已在 CPU 运行作者权重，三种噪声各 1,024 shots；本地三点网络均优于 BP+OSD，但原文统计预算、多码族和重训练尚未完成。逐逻辑位每轮和块错误率分开，见 [GraphQEC 对照](GRAPHQEC_COMPARISON.md)。
+- **AlphaQubit 公开数据诊断**：按正文重建循环 Transformer，在公开 Pauli+ 数据上训练 1,024 更新；测试每 shot LER 1.348%/轮，全零预测参照 2.409%/轮。未取得作者预训练权重、DEM 与同条件 MWPM 基线，不能与原文 Fig. 4 对齐。见[AlphaQubit 对照](ALPHAQUBIT_COMPARISON.md)。
+- **神经解码器软件基准**：历史 MLP/3D-CNN/TCN/Transformer 使用简化架构和单项噪声，不能据 MLP 0.61% 与 MWPM 0.76% 的点估计宣称原论文已验证。作者五模型沿原四项噪声与训练循环；d3/10万 MLP 三种子已完成，最终 LER 1.778%–1.794%，同批 MWPM 1.59%，其余网格未跑。版本与差异见 [神经解码对照](NEURAL_DECODERS_COMPARISON.md)。
+- **持续/元 RL 解码**：完成原规模和十种子预算的平稳 MWPM 对照；精确电路与 CMDA 仍缺。见 [平稳基线与原文条件](ADAPTIVE_RL_COMPARISON.md)。
+- **RL 控制量子纠错**：独立 qec-rl-lab 已归入（third_party 子模块钉版）并完成正式对照——全文预算（1.8e9 周期/运行）漂移频率网格 {1000,150,75}×2 seed：改进 +0.13/−0.28~−0.30/−0.89，定性复现论文 Fig 5a 临界频率存在性，本地临界值低于论文 ~1/150。见 [RL 漂移对照](QEC_RL_STEERING_COMPARISON.md) 与 [RL-QEC 方法阅读](RL_QEC_LAB_REVIEW.md)。
+
+## 环境与运行
+
+命令在本方向目录执行。已验证 Python 3.11、macOS ARM CPU；锁文件为该平台解析结果，CUDA 或其他平台应单独解析，不能假定完全兼容。
+
+```sh
+python3.11 -m venv .venv
+.venv/bin/python -m pip install -r requirements.lock
+```
+
+Snowflake 使用独立 `.venv-snowflake`，不使用上面的 `requirements.lock`。在本方向目录，将 [localuf](https://github.com/timchan0/localuf) 放在 `.upstream/localuf`，checkout 固定提交 `daf81a10ed5d201c0bcaf6a1d5cdc6563a06b96c`（3.4.4）后准备环境：
+
+```sh
+uv venv .venv-snowflake --python .venv/bin/python
+uv pip install --python .venv-snowflake/bin/python .upstream/localuf pytest pytest-mock
+```
+
+以上是本次安装方式，不保证以后解析出同一组依赖；实际版本见[正式运行环境](results/snowflake-stream-20261101/run.json)。准备目录的 `cached-requirements.txt` 仅作记录，本次未据此重装。已有环境和结果可直接使用，无需重复安装或采样。
+
+晚到丢失模拟单独使用 Python 3.12 的 `.deps/loss-env`（Clifft 要求 ≥3.12），版本见环境记录（公开版未附）。它直接运行，不使用统一 runner；在本方向目录执行，输出目录须尚不存在：
+
+```sh
+.deps/loss-env/bin/python scripts/delayed_loss.py --output results/delayed-loss-repeat
+```
+
+已有正式样本、轨迹和指标可直接读取，无需重复采样。
+
+等待代价使用同一环境，直接复用上述样本；输出目录也须不存在，不走统一 runner：
+
+```sh
+.deps/loss-env/bin/python scripts/waiting_cost.py --input results/delayed-loss-20261101 --output results/waiting-cost-repeat
+```
+
+稳定性分析也复用已有数据；`.deps/loss-env` 已安装 SciPy 1.16.3。以下只重新分析旧 60,000 与新 200,000 shots，不采样，输出目录须不存在：
+
+```sh
+.deps/loss-env/bin/python scripts/waiting_stability.py --output results/waiting-stability-repeat
+```
+
+新采样的历史命令与外层运行记录要求见[稳定性报告](WAITING_STABILITY_COMPARISON.md#实际运行与复用范围)。
+
+ED8a 也直接运行脚本；已有结果可直接读取。若需独立重采样，在本方向目录执行，输出目录必须尚不存在：
+
+```sh
+MPLCONFIGDIR=/private/tmp/qec-matplotlib .venv/bin/python scripts/neutral_atom_rounds.py --mode full --output results/local-neutral-atom-rounds
+```
+
+随后在总仓库运行下列入口，输出目录必须尚不存在：
+
+```sh
+python3 scripts/run_experiment.py qec-mwpm --output directions/qec/results/local-qec-mwpm
+python3 scripts/run_experiment.py qec-graphqec --upstream .upstream/qec-graphqec --output directions/qec/results/local-qec-graphqec
+python3 scripts/run_experiment.py qec-neutral-atom-decoding --output directions/qec/results/local-author-decoding --timeout 1800
+python3 scripts/run_experiment.py qec-neutral-atom-decoding-cost --output directions/qec/results/local-decoding-cost --timeout 900
+python3 scripts/run_experiment.py qec-snowflake-stream --upstream directions/qec/.upstream/localuf --output directions/qec/results/local-snowflake-stream --timeout 900
+```
+
+中性原子解码需先按[归档准备说明](NEUTRAL_ATOM_DECODING_PROTOCOL.md#取得归档与复跑)取得固定 ZIP 并展开；已有运行数据可直接读取，不必重复下载或推理。
+
+成本扩展还依赖已归档的 `results/neutral-atom-decoding-20261101-r2/` 逐模型输出，并调用原模型测量 CPU 成本；不是重新训练。已有结果齐备，读取报告不必复跑。
+
+作者 checkout 的克隆地址和精确提交见总仓库 `catalog/experiments.json`。通常在总仓库的 `.upstream/<实验 ID>` 克隆、checkout 指定提交；本次 Snowflake 位于 `directions/qec/.upstream/localuf`。上游已跟踪文件必须保持干净。依赖与作者源码均不打包进子仓库。
+
+旧 GraphQEC 基线固定先验噪声 0.001，在 0/0.001/0.005 下评估；后续作者网络对照另用 0.003/0.005/0.0075，不能混合为同一运行。FLA 递推已有 CPU 推理适配，保留作者权重；未支持训练或完成原 CUDA 数值对照。QCOP 演示未训练且错误率定义不符合逻辑解码评估，未纳入成功实验。
+
+`PAPERS.md` 从总仓库目录生成。每个结果保留运行范围与未完成原因；合成数据、作者随仓数据和新运行结果分别记录。

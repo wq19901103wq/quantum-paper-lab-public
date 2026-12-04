@@ -1,0 +1,134 @@
+{
+  "records": [
+    {
+      "method": "GraphQEC",
+      "p": 0.003,
+      "shots": 1024,
+      "failed_qubits": 11,
+      "failed_shots": 2,
+      "logical_bit_error_rate": 0.0008951822916666666,
+      "logical_failure_rate_per_round": 0.00014930846933564057,
+      "superseded_local_per_round": 0.00014925272847199356,
+      "logical_block_error_rate": 0.001953125,
+      "block_wilson95": [
+        0.0005357808273540998,
+        0.007093273978132259
+      ],
+      "author_shots": 720000,
+      "author_logical_failure_rate_per_round": 9.985694253611399e-05,
+      "local_over_author": 1.4952237224932265,
+      "decode_seconds": 666.0516685030889
+    },
+    {
+      "method": "GraphQEC",
+      "p": 0.005,
+      "shots": 1024,
+      "failed_qubits": 126,
+      "failed_shots": 24,
+      "logical_bit_error_rate": 0.01025390625,
+      "logical_failure_rate_per_round": 0.0017237732285960705,
+      "superseded_local_per_round": 0.0017163320325831455,
+      "logical_block_error_rate": 0.0234375,
+      "block_wilson95": [
+        0.015799756863611528,
+        0.03463745636203033
+      ],
+      "author_shots": 80000,
+      "author_logical_failure_rate_per_round": 0.00152988426184536,
+      "local_over_author": 1.1267344018016368,
+      "decode_seconds": 645.9031222899794
+    },
+    {
+      "method": "GraphQEC",
+      "p": 0.0075,
+      "shots": 1024,
+      "failed_qubits": 1094,
+      "failed_shots": 203,
+      "logical_bit_error_rate": 0.08902994791666667,
+      "logical_failure_rate_per_round": 0.016076514538880704,
+      "superseded_local_per_round": 0.01542073972218394,
+      "logical_block_error_rate": 0.1982421875,
+      "block_wilson95": [
+        0.17497114197935448,
+        0.22376881475573435
+      ],
+      "author_shots": 80000,
+      "author_logical_failure_rate_per_round": 0.014607886678108972,
+      "local_over_author": 1.1005366411400619,
+      "decode_seconds": 561.2282225439558
+    },
+    {
+      "method": "BPOSD",
+      "p": 0.003,
+      "shots": 1024,
+      "failed_qubits": 74,
+      "failed_shots": 11,
+      "logical_bit_error_rate": 0.006022135416666667,
+      "logical_failure_rate_per_round": 0.0010087635897468306,
+      "superseded_local_per_round": 0.0010062170245330737,
+      "logical_block_error_rate": 0.0107421875,
+      "block_wilson95": [
+        0.006008712294577323,
+        0.019132770955518102
+      ],
+      "author_shots": 160000,
+      "author_logical_failure_rate_per_round": 0.000779770003024427,
+      "local_over_author": 1.2936681147443807,
+      "decode_seconds": 140.39538416801952
+    },
+    {
+      "method": "BPOSD",
+      "p": 0.005,
+      "shots": 1024,
+      "failed_qubits": 488,
+      "failed_shots": 85,
+      "logical_bit_error_rate": 0.039713541666666664,
+      "logical_failure_rate_per_round": 0.006849243927974424,
+      "superseded_local_per_round": 0.006731184225026499,
+      "logical_block_error_rate": 0.0830078125,
+      "block_wilson95": [
+        0.0676278412599804,
+        0.10150472031245623
+      ],
+      "author_shots": 80000,
+      "author_logical_failure_rate_per_round": 0.006646518870959517,
+      "local_over_author": 1.0305009375510343,
+      "decode_seconds": 191.6558551689668
+    },
+    {
+      "method": "BPOSD",
+      "p": 0.0075,
+      "shots": 1024,
+      "failed_qubits": 2369,
+      "failed_shots": 386,
+      "logical_bit_error_rate": 0.19278971354166666,
+      "logical_failure_rate_per_round": 0.03898580717361155,
+      "superseded_local_per_round": 0.03506561789482254,
+      "logical_block_error_rate": 0.376953125,
+      "block_wilson95": [
+        0.34778233763220506,
+        0.40704366414326815
+      ],
+      "author_shots": 80000,
+      "author_logical_failure_rate_per_round": 0.03594316074349674,
+      "local_over_author": 1.0846516101304564,
+      "decode_seconds": 389.9312703780888
+    }
+  ],
+  "inputs": {
+    "GraphQEC": {
+      "path": "research/quantum-paper-lab/directions/qec/results/graphqec-nn-20261102/metrics.json",
+      "sha256": "25e8d3304afc39b2f3388488b99cbb4a4466731203ed3c4c8b8680434215036e"
+    },
+    "BPOSD": {
+      "path": "research/quantum-paper-lab/directions/qec/results/graphqec-bposd-20261102b/metrics.json",
+      "sha256": "d508ed87e51a3de6f64a253b19ef72a07cc634aa80a471160676c2e34a8f1fad"
+    }
+  },
+  "author_csv_sha256": "b1cab7acaafb7eb2b128b566cd14d606c5185910c4380b2f17e97974e40028b5",
+  "formula": "(1-(1-2*failed_qubits/(shots*12))**(1/(cycles+1)))/2; cycles=5",
+  "scope": "reanalysis of existing counts; no new shots",
+  "bit_interval": null,
+  "bit_interval_reason": "Per-shot bit-error counts were not saved; logical bits correlate.",
+  "paper_reproduced": false
+}

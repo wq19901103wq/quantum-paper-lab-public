@@ -1,0 +1,346 @@
+# 原子重排：逐篇实现状态
+
+19 项运行记录；完整复现 0 篇。共享基线运行不代表论文方法已实现。
+
+由总仓库 scripts/render_catalog.py 生成；修改 catalog/papers.json 后重新生成。
+清单 SHA256：`0c04ab41242a3a665f7cf82e8368cfd2652442ace7d52a0830a988a951c016ca`
+
+## AI-Enabled Rapid Assembly of Thousands of Defect-Free Neutral Atom Arrays with Constant-time-overhead
+
+[论文](https://arxiv.org/abs/2412.14647) · `arxiv:2412.14647`
+
+平台：中性原子二维/三维阵列。材料：正文摘录。收录：参考库。角色：method。
+
+当前状态：**参考实现已运行**。修正WGS、8倍网格裁剪、相位型传播及计时输入后，30epochs训练完成；测试相位误差std为0.3058 rad，原文约0.2 rad；同输入教师0.0367 rad，仍未达到原文效果。旧恒定开销结论已撤回。
+
+运行记录：
+
+- [HiPARS 顺序/并行规划](results/smoke-20261027-guarded.json)：14 条：10 次规划成功、2 次已满、2 次原子不足。 限制：只检查最终占据和原子守恒，未验证轨迹碰撞、损耗或硬件。
+- [SciPy 最小费用匹配](results/assignment-20261027/metrics.json)：7 个输入 × 2 种距离，保留原子不足输入；穷举小例核对最优费用。 限制：没有碰撞调度、连续波形或 CNN。
+- [AI 全息图生成参考实现](results/local-hologram-ai/metrics.json)：历史运行：旧教师没有自适应WGS权重、缺8×裁剪、未按相位型SLM评估；相位1.69 rad仅对应旧实现。不同光镊计时用了同一全零输入，撤回恒定开销结论。 限制：历史结果保留供排查；不能用于判断论文效果或constant-time-overhead。修正流程和新运行见 HOLOGRAM_AI_COMPARISON.md。
+- [修正AI全息物理流程训练](results/hologram-ai-corrected-20261102/metrics.json)：8倍扩展/裁剪、WGS教师、相位型评估；相位std为0.3058 rad，仍未重现原效果。 限制：缩小网格和静态数据；作者网络配置与局部位置误差协议未知，计时不代表等质量端到端加速。
+
+可复用源码：
+
+- [HiPARS](https://github.com/caps-tum/HiPARS)（可借用工具；许可：LGPL-2.1）：可参考随机占据到目标阵列的并行重排算法，用于学习论文的组装规划问题；不包含本文 AI 方法、三维实验配置或恒定时间开销的复现。
+- [SciPy](https://github.com/scipy/scipy)（可借用工具；许可：BSD-3-Clause）：复用 linear_sum_assignment 作为分配对照；不包含本文网络、调度或硬件。
+
+可实现部分：Fig.3 参考流程已修正：slmsuite 0.4.1 WGS-Leonardo、8×扩展空间/中心裁剪、教师相位编码、CNN、相位型传播评估；修正后运行待完成。
+
+缺少的条件：作者 CNN/数据和网络宽度、训练预算、优化器未取得；当前缩小网格/静态样本与原文重排训练不同；局部位置误差的光学尺度与统计协议仍缺。
+
+比较方式与限制：旧全零输入计时、非 WGS 教师及未投影场的结果不可用于论文结论。修正后分列物理/未投影/教师指标，batch1计时与均摊时间分列；全局像素质心不代替原文局部 nm 误差。
+
+来源与版本：
+
+- [arXiv:2412.14647v1，2024-12-19；19 页归档 PDF，页码按文件页计；同次归档摘要页仅列 v1](https://arxiv.org/pdf/2412.14647)：PDF 第3页 · 匹配与并行原理；PDF 第4页 · 装置与路径匹配
+- [arXiv:2412.14647v1，2024-12-19；19 页归档 PDF，页码按文件页计；同次归档摘要页仅列 v1](https://arxiv.org/pdf/2412.14647)：PDF 第5页 · 位置相位连续与传统计算；PDF 第6页 · CNN 架构与监督数据；PDF 第7页 · 推理与并行移动
+- [arXiv:2412.14647v1，2024-12-19；19 页归档 PDF，页码按文件页计；同次归档摘要页仅列 v1](https://arxiv.org/pdf/2412.14647)：PDF 第6页 · CNN 架构与监督数据；PDF 第12页 · 图 3 方法图注；PDF 第13页 · 图 3–5 结果图注
+- [arXiv:2412.14647v1，2024-12-19；19 页归档 PDF，页码按文件页计；同次归档摘要页仅列 v1](https://arxiv.org/pdf/2412.14647)：PDF 第7页 · 推理与并行移动；PDF 第8页 · 实验填充统计与时序；PDF 第13页 · 图 3–5 结果图注
+- [arXiv:2412.14647v1，2024-12-19；19 页归档 PDF，页码按文件页计；同次归档摘要页仅列 v1](https://arxiv.org/pdf/2412.14647)：PDF 第8页 · 实验填充统计与时序；PDF 第13页 · 图 3–5 结果图注；PDF 第14页 · 图 5 时序仿真图注与利益声明
+- [arXiv:2412.14647v1，2024-12-19；19 页归档 PDF，页码按文件页计；同次归档摘要页仅列 v1](https://arxiv.org/pdf/2412.14647)：PDF 第9页 · 讨论与扩展；PDF 第14页 · 图 5 时序仿真图注与利益声明
+- [归档摘要；未必与正文摘录版本一致](https://arxiv.org/abs/2412.14647)：Abstract（归档文本）
+
+## Towards Real-Time Neutral Atom Array Assembly via Unsupervised Hologram Generation and Path Optimization
+
+[论文](https://ojs.aaai.org/index.php/AAAI/article/view/39967) · `https://ojs.aaai.org/index.php/AAAI/article/view/39967`
+
+平台：中性原子阵列；数值路径与全息图。材料：正文摘录。收录：参考库。角色：method。
+
+当前状态：**参考实现已运行**。MMH分配、同步运动与损耗预测已完成，中大尺度与原文不符。Fourier U-Net及U-Net缩小静态数据200epochs完成，均匀度16.15%/5.05%，同输入WGS30为97.98%；未重现原Table2约97%的网络效果。
+
+运行记录：
+
+- [HiPARS 顺序/并行规划](results/smoke-20261027-guarded.json)：14 条：10 次规划成功、2 次已满、2 次原子不足。 限制：只检查最终占据和原子守恒，未验证轨迹碰撞、损耗或硬件。
+- [SciPy 最小费用匹配](results/assignment-20261027/metrics.json)：7 个输入 × 2 种距离，保留原子不足输入；穷举小例核对最优费用。 限制：没有碰撞调度、连续波形或 CNN。
+- [AAAI 2026 MMH 两阶段匹配](results/minimax-20261027/metrics.json)：68 个输入 × 3 种方法：201 条已分配、3 条原子不足；三尺度各 20 个输入，MMH 平均最长距离 7.65/12.13/16.29 μm。 限制：本地 Bernoulli(0.75) 与矩形分配；不是作者初态。最大尺度 MMH 平均 15.32 秒、最慢 110.19 秒，未达到实时性能结论；本次仅分配，无全息网络、碰撞/损耗或硬件。后续间距与损耗预测单列于 rearrangement-minimax-transport。
+- [MMH 与距离基线的同步搬运损耗预测](results/minimax-transport-20261027/metrics.json)：复用三尺度 × 20 输入 × 3 方法的 180 条已存分配，5.364 秒完成后处理。MMH 模型存活比例为 87.98%/52.08%/26.04%，原文为 87.51%/91.12%/83.20%；保存逐原子距离、间距和存活预测。 限制：本地 Bernoulli(0.75)、矩形匹配和连续同步直线模型；不包含未选原子。中、大尺度本地 MMH 损失主要来自移动距离和步数项，预计存活数低于欧氏距离和对照。作者初态、TDH 目标与间距采样未对齐；未实现全息网络或硬件，预计存活数不是整阵列全成功概率。
+- [Fourier U-Net全息训练与WGS对照](results/fourier-hologram-diagnostic-20261102/metrics.json)：共同静态数据上两网络200epochs完成；均匀度与原文差距大，保留训练失败。 限制：原数据规模、光斑/网络配置未对齐；动态400/900光镊和监督CNN比较尚缺。
+
+可复用源码：
+
+- [HiPARS](https://github.com/caps-tum/HiPARS)（可借用工具；许可：LGPL-2.1）：可作为原子搬运规划的参考，比较移动顺序与并行约束；不含本文的最长路径优化方法，比较前需统一目标函数和硬件限制。
+- [slmsuite](https://github.com/holodyne/slmsuite)（可借用工具；许可：MIT）：可参考计算全息图的传统算法与示例，帮助理解目标光斑到相位图的任务；不包含本文自监督 Fourier U-Net。
+- [SciPy](https://github.com/scipy/scipy)（可借用工具；许可：BSD-3-Clause）：复用 maximum_bipartite_matching 做 MMH 阈值可行性判断、linear_sum_assignment 做第二级费用最小化，pdist/squareform 计算同步直线间距。三种分配共用输入、距离矩阵和论文损耗评分；不含全息网络或硬件。
+
+可实现部分：已按正文实现 MMH 两阶段分配：先最小化最长欧氏距离，再最小化阈值内的平方距离和。复用 SciPy 求解器和既有输入/统计；新增公共同步直线间距与论文移动/交叉损耗预测，直接读取已存分配。HiPARS 与 slmsuite 保留规划、全息对照。
+
+缺少的条件：作者工程未确认；未取得原始装载初态、种子、装载概率、UDG 坐标及多余原子选择规则。正文传统目标存在距离和/平方和表述差异，Table 1 TDH 目标尚未消除歧义；作者步数代码、间距采样与未选原子处理未对齐。Fourier U-Net缩小训练已完成但效果不符；原3000静态/2000动态样本、400/900光镊及同输入监督CNN对照尚缺；作者分辨率、网络宽度/层数/频域模式数、光斑定义未披露。
+
+比较方式与限制：三组规模、4 μm 晶格、0.5 μm 每步，补算 180 条已存分配的连续同步间距与论文损耗预测。MMH 本地模型存活比例 87.98%/52.08%/26.04%，原文 87.51%/91.12%/83.20%；本地中、大尺度损失主要来自移动距离和步数项，预计存活数也低于欧氏距离和对照。Bernoulli(0.75) 与矩形匹配是本地约定，未选原子不建模；这些结果不能确定作者差异的唯一原因。Ptotal 是预计存活原子数，不是整阵列全成功概率。详见 directions/rearrangement/MINIMAX_COMPARISON.md。
+
+来源与版本：
+
+- [AAAI 2026 正式出版版](https://ojs.aaai.org/index.php/AAAI/article/download/39967/43928)：PDF 第 3 页 · Methodology
+- [AAAI 2026 正式出版版](https://ojs.aaai.org/index.php/AAAI/article/download/39967/43928)：PDF 第 3 页 · Methodology
+- [AAAI 2026 正式出版版](https://ojs.aaai.org/index.php/AAAI/article/download/39967/43928)：PDF 第 4 页 · Numerical Experiments
+- [AAAI 2026 正式出版版](https://ojs.aaai.org/index.php/AAAI/article/download/39967/43928)：PDF 第 5 页 · Numerical Experiments
+- [AAAI 2026 正式出版版](https://ojs.aaai.org/index.php/AAAI/article/download/39967/43928)：PDF 第 2 页 · Methodology
+- [AAAI 2026 正式出版版](https://ojs.aaai.org/index.php/AAAI/article/download/39967/43928)：PDF 第 4 页 · Methodology
+- [归档摘要；未必与正文摘录版本一致](https://ojs.aaai.org/index.php/AAAI/article/view/39967)：Abstract（归档文本）
+- [AAAI 2026 正式出版版；2026-10-27 方法与条件复核](https://ojs.aaai.org/index.php/AAAI/article/download/39967/43928)：pp.27487–27488：Definitions 1–2、MMH 两阶段方法与两点反例；pp.27489–27491：实验设置与 Table 1
+- [AAAI 2026 正式出版版；2026-10-27 核对正文及公式页面](https://ojs.aaai.org/index.php/AAAI/article/download/39967/43928)：p.27488 同步直线插值；p.27490 移动/交叉损耗公式与参数；p.27491 Table 1；公式和表格已对照 PDF 第 5–6 页
+
+## An Algorithm for Fast Assembling Large-Scale Defect-Free Atom Arrays
+
+[论文](https://arxiv.org/abs/2604.08669) · `arxiv:2604.08669`
+
+平台：中性原子阵列；计算方案。材料：正文摘录。收录：参考库。角色：method。
+
+当前状态：**配套基线已运行**。已运行最小费用匹配与重排对照。
+
+运行记录：
+
+- [SciPy 最小费用匹配](results/assignment-20261027/metrics.json)：7 个输入 × 2 种距离，保留原子不足输入；穷举小例核对最优费用。 限制：没有碰撞调度、连续波形或 CNN。
+- [HiPARS 顺序/并行规划](results/smoke-20261027-guarded.json)：14 条：10 次规划成功、2 次已满、2 次原子不足。 限制：只检查最终占据和原子守恒，未验证轨迹碰撞、损耗或硬件。
+
+可复用源码：
+
+- [HiPARS](https://github.com/caps-tum/HiPARS)（可借用工具；许可：LGPL-2.1）：可参考原子分配与并行搬运算法，作为学习 GNN 加 auction decoder 时的算法对照；不含本文网络和势场生成代码，耗时需在相同输入与设备上重新测量。
+- [SciPy](https://github.com/scipy/scipy)（可借用工具；许可：BSD-3-Clause）：复用 linear_sum_assignment 作为分配对照；不包含本文网络、调度或硬件。
+
+可实现部分：HiPARS 作为非学习基线；优先查 GNN + auction decoder 作者实现和样本生成器。
+
+缺少的条件：已知 6 层 GNN、Hungarian 标签及 P²WGS 流程，但缺完整网络宽度/训练采样、改进 auction 规则、P²WGS 更新及原输入；百万样本与 288 GPU 小时训练未执行。详见 FAST_ASSEMBLY_COMPARISON.md。
+
+比较方式与限制：Fig.3 比较最大及平均搬运距离；全息图使用相对强度平均绝对偏差和环绕相位偏差，计算/传输/SLM 时间分别统计。通用匹配不能代替 GNN。
+
+来源与版本：
+
+- [arXiv:2604.08669v1，2026-04-09](https://arxiv.org/html/2604.08669v1)：GNN 问题与匹配
+- [arXiv:2604.08669v1，2026-04-09](https://arxiv.org/html/2604.08669v1)：GNN 全息连续性
+- [arXiv:2604.08669v1，2026-04-09](https://arxiv.org/html/2604.08669v1)：GNN 时间与资源
+- [归档摘要；未必与正文摘录版本一致](https://arxiv.org/abs/2604.08669)：Abstract（归档文本）
+
+## Machine learning-enhanced optical tweezers for defect-free rearrangement
+
+[论文](https://arxiv.org/abs/2401.04893) · `arxiv:2401.04893`
+
+平台：中性原子光镊；PPO 路径。材料：正文摘录。收录：参考库。角色：method。
+
+当前状态：**参考实现已运行**。复用 SB3 与 SciPy；已完成八规模传统对照，并从同一 73,728 步权重分出默认、一步 TD critic、argmax 采集及组合四组，各追加到 90,112 步。共用初态、环境评估与训练记录。
+
+运行记录：
+
+- [SB3 PPO 重排参考实现](results/ppo-20261027/metrics.json)：训练 8,192 步；留出 8 例随机策略 8/8 成功，确定性 PPO 0/8，未收敛。 限制：1D 参考环境，奖励未明确处有假设；未完成论文训练预算、2D 或硬件。
+- [1D PPO 续训与原文对照](results/ppo-comparison-20261027/metrics.json)：累计 73,728 步；旧/新确定性 PPO 均为 0/1,000；SciPy 定向匹配覆盖 8 规模 × 1,000 初态，成功 7,962/8,000。 限制：独立匹配不是作者 A*；随机选动作的 PPO 与随机策略均 31/32，仅作诊断；奖励语义、论文预算、2D 和硬件仍未补齐。
+- [PPO 四组方法与原文对照](results/ppo-method-20261027/metrics.json)：同一 73,728 步权重各追加 16,384 步；默认、一步 TD、argmax、两者结合四组确定性均 0/1,000，随机诊断分别 24/32、25/32、24/32、28/32。 限制：随机小样本只作诊断；原文奖励、软更新和训练细节未确认；各组新增仅 1–4 个完整回合，未完成原文预算、2D 或硬件。
+
+可复用源码：
+
+- [HiPARS](https://github.com/caps-tum/HiPARS)（可借用工具；许可：LGPL-2.1）：可参考非学习式原子重排方案，与论文 PPO 路径规划思路对照；不包含该 PPO 策略或其训练环境，移动规则须分别检查。
+- [Stable-Baselines3](https://github.com/DLR-RM/stable-baselines3)（可借用工具；许可：MIT）：复用 PPO、Adam 状态与权重存取；四组从同一权重各续训到 90,112 步，确定性均 0/1,000。仅补原文方法差异，尚未达到原文结果。
+- [SciPy](https://github.com/scipy/scipy)（可借用工具；许可：BSD-3-Clause）：直接调用 linear_sum_assignment，补论文 1D 定向可达费用及相邻移动调度；已完成 8 规模 × 1,000 初态，是独立传统对照。
+
+可实现部分：SB3 复用 PPO、Adam 状态和权重存取；SciPy 复用最小费用匹配。本地共用初态、1D 动作评估、训练记录及指标，仅另补论文任务、定向调度和方法差异。
+
+缺少的条件：四组确定性均为 0/1,000，未消除无效动作循环；随机诊断仅 32 回合，不能视为性能结论。相加奖励鼓励等待，作者奖励、软更新及部分训练细节尚未确认；每组新增仅 1–4 个完整训练回合，仍缺论文预算、其他规模 PPO及2D。
+
+比较方式与限制：按 arXiv:2401.04893v1 §2–4、Eqs. 3/5/7、Algorithm 2、Tables 1–3 核对：argmax 采集与一步 TD critic 均保留为明确标注约定的分支，Adam 已确认。accuracy 为有效动作比例；Table 3 的 50 位点 PPO 为 72±26 次移动。本地四组确定性全超时，随机成功子集均值 113.21/118.60/114.54/114.54，分母和预算不同，不能认定复现。此前独立匹配 7,962/8,000 成功，不是作者 A*。
+
+来源与版本：
+
+- [arXiv:2401.04893v1，2024-01-10](https://arxiv.org/html/2401.04893v1)：PPO 任务与输入
+- [arXiv:2401.04893v1，2024-01-10](https://arxiv.org/html/2401.04893v1)：PPO 网络训练
+- [arXiv:2401.04893v1，2024-01-10](https://arxiv.org/html/2401.04893v1)：PPO 基线与失效
+- [arXiv:2401.04893v1，2024-01-10](https://arxiv.org/html/2401.04893v1)：PPO 二维与装置
+- [归档摘要；未必与正文摘录版本一致](https://arxiv.org/abs/2401.04893)：Abstract（归档文本）
+
+## Rearrangement of Single Atoms by Solving Assignment Problems via Convolutional Neural Network
+
+[论文](https://inspirehep.net/files/27f467c317b229764f23aa7a84dcbae1) · `https://inspirehep.net/files/27f467c317b229764f23aa7a84dcbae1`
+
+平台：中性原子分配问题；计算数据集。材料：正文摘录。收录：参考库。角色：method。
+
+当前状态：**参考实现已运行**。CNN 分配参考实现已运行：SciPy Hungarian 生成最优标签（论文 α=2 代价的等价子矩阵形式），按论文数位拆分编码训练小型 CNN（MSE+Adam）。10×10 单位置准确率 57.62%、13×13 14.36%、21×21 7.95%，CNN 前向较 SciPy 求解快 3.2–3.7 倍。这是可运行的参考实现，尚未复现论文效果；准确率差距原因未确认（数据集规模、训练预算与网络宽度均为候选差异）。
+
+运行记录：
+
+- [SciPy 最小费用匹配](results/assignment-20261027/metrics.json)：7 个输入 × 2 种距离，保留原子不足输入；穷举小例核对最优费用。 限制：没有碰撞调度、连续波形或 CNN。
+- [CNN 分配参考实现](results/local-cnn-assignment/metrics.json)：SciPy Hungarian 标签 + 数位拆分编码 + 小型 CNN（MSE/Adam）：10×10 单位置准确率 57.62%、13×13 14.36%、21×21 7.95%；CNN 前向较 SciPy 求解快 3.2–3.7 倍，趋势与原文一致；本地数据集 2k–4k 远小于论文。 限制：数据集规模小 50–500 倍、CPU 训练轮数有限，准确率不可逐点比较；通道数与轮数论文未公布；不覆盖碰撞调度与硬件。
+
+可复用源码：
+
+- [HiPARS](https://github.com/caps-tum/HiPARS)（可借用工具；许可：LGPL-2.1）：可学习从原子占据图到分配和移动方案的传统实现，与本文 CNN 预测 assignment 的思路比较；不含该 CNN 或训练数据集。
+- [SciPy](https://github.com/scipy/scipy)（可借用工具；许可：BSD-3-Clause）：复用 linear_sum_assignment 作为分配对照；不包含本文网络、调度或硬件。
+
+可实现部分：已按论文 §2–§4 完成纯软件参考实现（SciPy 匹配 + PyTorch 小 CNN，.venv-rl 已有依赖）；口径与差距见 CNN_COMPARISON.md。
+
+缺少的条件：作者 CNN/数据集未公开（依请求提供）；网络通道数、训练轮数未公布；补齐需等规模数据与 GPU 训练预算；碰撞调度未覆盖。
+
+比较方式与限制：单位置准确率与 ≥98%/≥99%/无缺陷样本比例按论文 Table 1 口径统计；计时为 SciPy 求解中位 vs CNN 前向中位（MATLAB 基线已不可得，加速比口径不同）；本地准确率显著低于原文，原因尚未确认；数据集小 50–500 倍、训练预算和网络宽度均为候选差异。详见 CNN_COMPARISON.md。
+
+来源与版本：
+
+- [Applied Sciences 14 (2024) 7877，DOI 10.3390/app14177877，2024-09-04；PDF 含归档封面](https://inspirehep.net/files/27f467c317b229764f23aa7a84dcbae1)：CNN 分配目标与数据
+- [Applied Sciences 14 (2024) 7877，DOI 10.3390/app14177877，2024-09-04；PDF 含归档封面](https://inspirehep.net/files/27f467c317b229764f23aa7a84dcbae1)：CNN 编码与划分
+- [Applied Sciences 14 (2024) 7877，DOI 10.3390/app14177877，2024-09-04；PDF 含归档封面](https://inspirehep.net/files/27f467c317b229764f23aa7a84dcbae1)：CNN 网络与选模
+- [Applied Sciences 14 (2024) 7877，DOI 10.3390/app14177877，2024-09-04；PDF 含归档封面](https://inspirehep.net/files/27f467c317b229764f23aa7a84dcbae1)：CNN 指标和计时
+- [Applied Sciences 14 (2024) 7877，DOI 10.3390/app14177877，2024-09-04；PDF 含归档封面](https://inspirehep.net/files/27f467c317b229764f23aa7a84dcbae1)：CNN 结论与资源
+
+## AtomFlow: An End-to-End FPGA-Based Control Architecture for Neutral Atom Quantum Computers
+
+[论文](https://arxiv.org/abs/2607.11490) · `arxiv:2607.11490`
+
+平台：中性原子 FPGA 控制架构。材料：正文摘录。收录：参考库。角色：method。
+
+当前状态：**作者工程部分已运行**。作者11项C++功能测试通过；五组带暂存区图像填满目标，无暂存区16×16为89/96；CPU耗时与论文时序分别记录。
+
+运行记录：
+
+- [HiPARS 顺序/并行规划](results/smoke-20261027-guarded.json)：14 条：10 次规划成功、2 次已满、2 次原子不足。 限制：只检查最终占据和原子守恒，未验证轨迹碰撞、损耗或硬件。
+- [CAPS 投影与 C++ 重建](../imaging-readout/results/projection-20261027/metrics.json)：与传统检测同一测试输入：512 位点、0 次误检/漏检。 限制：小型合成数据、已知 PSF/位置；未做自动标定、低间距算法或论文级精度比较。
+- [AtomFlow作者控制器功能仿真](results/atomflow-cpu-compatible-20261102/metrics.json)：11项原C++测试通过；五组图像填满目标，保留无暂存区89/96的部分完成案例。 限制：本地FIFO/burst功能适配，无周期时序/背压/资源估计；CPU总时间不与FPGA延迟排名。
+
+可复用源码：
+
+- [AtomFlow](https://github.com/caps-tum/ATOMFLOW)（作者源码；许可：整仓许可未注明）：论文脚注明确给出该仓库，包含 FPGA 图像分析、重排与控制模块。仓库演示使用模拟相机数据，不能视为完整真实原子闭环；整仓许可尚未注明。
+- [CAPS Neutral Atom Image Analysis](https://github.com/caps-tum/neutral-atom-image-analysis)（可借用工具；许可：LGPL-3.0（根 LICENSE））：已运行独立软件投影/重建配套模块，未验证本文完整流程或 FPGA 实现。
+
+可实现部分：原控制器、图像分析、重排源码和五组图像测试向量；Xilinx原数值类型，本地FIFO/burst功能接口。
+
+缺少的条件：尚无与原文版本一致的周期时序仿真和资源估计；本地FIFO不限深度、无背压或DDR延迟。固定图像不能替代随机装载统计。整仓许可未声明，源码仅本地克隆使用。
+
+比较方式与限制：图像处理、首指令延迟、完整输出延迟、FPGA 资源各自计时；模拟相机不等于真实原子。
+
+来源与版本：
+
+- [arXiv 2607.11490，2026-07-13；本次归档 HTML 未保留具体版本号](https://arxiv.org/html/2607.11490)：IV Architecture；IV-A System Overview
+- [arXiv 2607.11490，2026-07-13；本次归档 HTML 未保留具体版本号](https://arxiv.org/html/2607.11490)：IV-B FPGA-based Rearrangement Engine；Input validation and data loading；Rearrangement core overview；Atom Classification (S0)；Corridor Clearing (S1)
+- [arXiv 2607.11490，2026-07-13；本次归档 HTML 未保留具体版本号](https://arxiv.org/html/2607.11490)：Channel Sorting (S2)；Deficiency Resolution (S3)
+- [arXiv 2607.11490，2026-07-13；本次归档 HTML 未保留具体版本号](https://arxiv.org/html/2607.11490)：Streaming output to the AWG
+- [arXiv 2607.11490，2026-07-13；本次归档 HTML 未保留具体版本号](https://arxiv.org/html/2607.11490)：V-A Verification
+- [arXiv 2607.11490，2026-07-13；本次归档 HTML 未保留具体版本号](https://arxiv.org/html/2607.11490)：V-B Latency
+- [arXiv 2607.11490，2026-07-13；本次归档 HTML 未保留具体版本号](https://arxiv.org/html/2607.11490)：V-B Latency
+- [arXiv 2607.11490，2026-07-13；本次归档 HTML 未保留具体版本号](https://arxiv.org/html/2607.11490)：V-C Resources
+- [arXiv 2607.11490，2026-07-13；本次归档 HTML 未保留具体版本号](https://arxiv.org/html/2607.11490)：V-D Scalability；VI Conclusion
+- [归档摘要；未必与正文摘录版本一致](https://arxiv.org/abs/2607.11490)：Abstract（归档文本）
+
+## Accelerating the Assembly of Defect-Free Atomic Arrays with Maximum Parallelisms
+
+[论文](https://doi.org/10.1103/PhysRevApplied.19.054032) · `https://doi.org/10.1103/PhysRevApplied.19.054032`
+
+平台：中性原子 Tetris 规划与 FPGA。材料：正文摘录。收录：参考库。角色：method。
+
+当前状态：**参考实现已运行**。第三方 Tetris 规划已接入：985/1,000 选中原子计划回放成功，15 原子不足；同输入 SciPy 距离对照和原文 Fig.3 条件差异已整理；并在归档计划上补算分批连续间距、多余原子阻挡与运动段时间（保留/预先清除两种条件）；按 §III 常数换算的顺序/Tetris 总时间对照已完成。完整硬件与论文结果未复现。
+
+运行记录：
+
+- [HiPARS 顺序/并行规划](results/smoke-20261027-guarded.json)：14 条：10 次规划成功、2 次已满、2 次原子不足。 限制：只检查最终占据和原子守恒，未验证轨迹碰撞、损耗或硬件。
+- [Tetris 第三方行列并行规划](results/tetris-20261027/metrics.json)：两种图案各五规模、每点 100 输入：985/1,000 计划与选中原子回放成功，15 原子不足；复用同输入 SciPy 顺序距离对照。 限制：第三方参考实现；只回放选中原子，不含多余原子清除、连续碰撞或硬件。采样量与目标选择细节未完全对齐论文。
+- [Tetris 连续搬运后处理](results/tetris-transport-20261027/metrics.json)：复用已归档的 985 份计划逐批插值：选中原子彼此最小间距均为 1 格；多余原子保留时 770 份发生零间距、215 份满足本地间距；运动段时间按原文 30 μs/格只换算移动段。 限制：后处理不重新规划；清除全部多余原子仅为软件假设；零间距是几何相交，未模拟碰撞响应或损耗；时间不含斜坡、清除与流水线。
+- [Tetris 时间对照](results/tetris-timing-20261027/metrics.json)：复用已归档 985 份计划按原文 §III 常数换算：顺序串行与 Tetris 同价总时间，紧凑 L=32 加速比 5.72、交错 L=32 为 1.89；五点总时间标度 0.622/0.473，原文 Fig.6 为 0.88(6)/0.65(1)。 限制：软件换算非 FPGA 实测；起始开销为求和上限未建模流水线重叠；每移动批次一次 35 μs 转移是本地约定；不含原子损耗与硬件成功率。
+
+可复用源码：
+
+- [HiPARS](https://github.com/caps-tum/HiPARS)（可借用工具；许可：LGPL-2.1）：可参考并行原子重排及 AOD 搬运约束，帮助理解本文追求最大并行度的规划任务；不是该论文 FPGA 流水线或多光镊控制系统的实现。
+- [aod_vs_ripa Tetris](https://github.com/tim4431/aod_vs_ripa/blob/659a4de322a66cb072fe46df3c7ac2c5fb3f8e9a/src/scheduler/tetris/core.py)（独立示例；许可：MIT）：直接调用固定版本 Tetris 核心并记录行/列批次；这是第三方 MIT 实现，不是作者 FPGA 工程。
+- [SciPy](https://github.com/scipy/scipy)（可借用工具；许可：BSD-3-Clause）：复用已有 assignment.py 的输入转换与欧氏距离和最优分配，作为相同成功输入上的独立顺序距离对照；无碰撞调度。
+
+可实现部分：已直接接入 aod_vs_ripa 的第三方 Tetris 核心，复用公共 assignment.py 与 SciPy 对照；只补离散选中原子回放、失败原因和 Fig.3 位移统计。两种目标各五规模、每点 100 个无条件初态已归档。
+
+缺少的条件：作者 Tetris 实现、随机种子、Fig.3 原始点和 Hungarian 对照实现未确认；目标锚点、交错奇偶与多余原子选择未对齐。仍缺未选原子清除及连续搬运模型。
+
+比较方式与限制：按各批最大位移之和统计，单位为相邻格点；同一成功子集对照 SciPy 顺序距离。985/1,000 计划回放成功，15 原子不足；紧凑/交错指数 0.967/0.792，原文 1.03(7)/0.736(6)。本地每点 100 次，原文 10000；软件回放、FPGA 时间与真实原子实验分别记录，详见 TETRIS_COMPARISON.md。
+
+来源与版本：
+
+- [arXiv:2210.10364v2，2023-05-12；对应正式 DOI，未将预印本视为逐字一致的出版版](https://arxiv.org/html/2210.10364v2)：Tetris 管线与硬件
+- [arXiv:2210.10364v2，2023-05-12；对应正式 DOI，未将预印本视为逐字一致的出版版](https://arxiv.org/html/2210.10364v2)：Tetris 算法
+- [arXiv:2210.10364v2，2023-05-12；对应正式 DOI，未将预印本视为逐字一致的出版版](https://arxiv.org/html/2210.10364v2)：Tetris 蒙特卡洛
+- [arXiv:2210.10364v2，2023-05-12；对应正式 DOI，未将预印本视为逐字一致的出版版](https://arxiv.org/html/2210.10364v2)：Tetris 板上验证
+- [arXiv:2210.10364v2，2023-05-12；对应正式 DOI，未将预印本视为逐字一致的出版版](https://arxiv.org/html/2210.10364v2)：Tetris 时间与外推
+- [aod_vs_ripa 659a4de322a66cb072fe46df3c7ac2c5fb3f8e9a，第三方 MIT 实现，2026-10-27 核对](https://github.com/tim4431/aod_vs_ripa/blob/659a4de322a66cb072fe46df3c7ac2c5fb3f8e9a/src/scheduler/tetris/core.py)：plan_tetris、allow_extra_atoms 选择规则、parallel_displacements 指标；非作者源码
+
+## Design of an FPGA-Based Neutral Atom Rearrangement Accelerator for Quantum Computing
+
+[论文](https://arxiv.org/abs/2411.12401) · `arxiv:2411.12401`
+
+平台：中性原子重排 FPGA 加速。材料：正文摘录。收录：参考库。角色：method。
+
+当前状态：**参考实现已运行**。已完成本地 QRM 移位功能及七规模 700 输入，存在足量但不能填满的固定点；原调度与延迟/资源结果未重现。
+
+运行记录：
+
+- [HiPARS 顺序/并行规划](results/smoke-20261027-guarded.json)：14 条：10 次规划成功、2 次已满、2 次原子不足。 限制：只检查最终占据和原子守恒，未验证轨迹碰撞、损耗或硬件。
+- [QRM 四象限移位功能与失败诊断](results/qrm-functional-20261102/metrics.json)：七规模共 700 个输入；大规模填充接近 99% 但无一次完全填满，保留全部移动与失败。 限制：手动启用规则为本地补定；足量失败样本增加到 64 次仍有空位。原 HLS 延迟和资源结果未重现。
+
+可复用源码：
+
+- [HiPARS](https://github.com/caps-tum/HiPARS)（可借用工具；许可：LGPL-2.1）：可参考运行在 CPU 上的原子重排算法，与本文 FPGA 加速器的输入、输出和约束作比较；不含该加速器 RTL 或 HLS 实现，计算耗时不能直接横比。
+
+可实现部分：已重建四象限移位与独立回放；HiPARS、AtomFlow 另列，不替代本篇。
+
+缺少的条件：未确认作者 HLS 源码、手动 s_en 调度与测试向量；图文方向不一致，本地启用规则有明确补定，周期/资源仿真仍缺。
+
+比较方式与限制：FPGA 规划时间/资源/阵列大小分别记录；不能把微秒规划时间写成原子搬运总时间。
+
+来源与版本：
+
+- [arXiv:2411.12401v1；本次静态归档正文](https://arxiv.org/html/2411.12401v1)：归档段 5、归档段 6、归档段 8、归档段 19
+- [arXiv:2411.12401v1；本次静态归档正文](https://arxiv.org/html/2411.12401v1)：归档段 25、归档段 26、归档段 28、归档段 29、归档段 33、归档段 34
+- [arXiv:2411.12401v1；本次静态归档正文](https://arxiv.org/html/2411.12401v1)：归档段 37、归档段 38、归档段 43、归档段 44、归档段 46
+- [arXiv:2411.12401v1；本次静态归档正文](https://arxiv.org/html/2411.12401v1)：归档段 49、归档段 53、归档段 54、归档段 55
+- [arXiv:2411.12401v1；本次静态归档正文](https://arxiv.org/html/2411.12401v1)：归档段 58、归档段 61
+- [归档摘要；未必与正文摘录版本一致](https://arxiv.org/abs/2411.12401)：Abstract（归档文本）
+
+## Rapid parallel atomic array assembly method via reduced path-planning algorithm
+
+[论文](https://opg.optica.org/oe/fulltext.cfm?uri=oe-33-24-50034) · `https://opg.optica.org/oe/fulltext.cfm`
+
+平台：中性原子 PPM 路径规划。材料：正文摘录。收录：参考库。角色：method。
+
+当前状态：**参考实现已运行**。PPM 参考实现已运行：reduced 位置匹配（Manhattan 代价+对角罚 L，rect 模式 0.01 沿行系数）、单转角路径规划、轨迹修正级联激活与最远优先同批并行调度；论文条件与归档 Tetris 同输入共 2,985 条。交错小阵列装配率 96/100（L=4）随密度下降，L≥24 为 0；成功子集步数/位移与原文拟合同量级。
+
+运行记录：
+
+- [HiPARS 顺序/并行规划](results/smoke-20261027-guarded.json)：14 条：10 次规划成功、2 次已满、2 次原子不足。 限制：只检查最终占据和原子守恒，未验证轨迹碰撞、损耗或硬件。
+- [SciPy 最小费用匹配](results/assignment-20261027/metrics.json)：7 个输入 × 2 种距离，保留原子不足输入；穷举小例核对最优费用。 限制：没有碰撞调度、连续波形或 CNN。
+- [PPM 参考实现蒙特卡洛](results/ppm-20261028/metrics.json)：按论文 §2 实现 PPM（reduced 匹配+对角罚、单转角规划、轨迹修正激活、最远优先同批调度）：交错 L=4 装配 96/100、L=8 65/97、L=16 12/99；紧凑与论文条件组仅 L=4 部分成功；成功子集步数/位移与原文拟合同量级。 限制：作者 PPM 源码未公开；轨迹修正与并行调度为本地明确约定，密度升高时成功率降至 0；不模拟连续波形、损耗与多余原子物理清除。
+
+可复用源码：
+
+- [HiPARS](https://github.com/caps-tum/HiPARS)（可借用工具；许可：LGPL-2.1）：本轮固定版 CPU 规划基线；不包含本篇学习策略/FPGA/PPM 实现。
+- [SciPy](https://github.com/scipy/scipy)（可借用工具；许可：BSD-3-Clause）：复用 linear_sum_assignment 作为分配对照；不包含本文网络、调度或硬件。
+
+可实现部分：已按论文 §2 完成纯软件参考实现（SciPy 匹配复用公共依赖）；同输入 Tetris/SciPy 对照与失败口径见 PPM_COMPARISON.md。
+
+缺少的条件：作者 PPM 源码、原始输入与 Fig.2/4/5 原始点未公开；论文轨迹修正与并行调度细则未给出，本地约定在高密度下成功率不足，连续波形、损耗与多余原子物理清除未覆盖。
+
+比较方式与限制：步数/总位移/并行位移/最长路径/装配成功率按组记录；成功子集与原文 a·N^b 拟合并列；失败（deadlock/unreachable_target/insufficient_atoms）保留在分母；调度口径与作者未公开实现不同，不能直接当复现。详见 PPM_COMPARISON.md。
+
+来源与版本：
+
+- [Optics Express 正式出版版 · 作者所在机构公开存档](https://laserspec.sxu.edu.cn/docs/2025-11/62a7770cc09f411e885f7f02d7d3b3d2.pdf)：PDF 第 2 页 · 2.   PPM algorithm
+- [Optics Express 正式出版版 · 作者所在机构公开存档](https://laserspec.sxu.edu.cn/docs/2025-11/62a7770cc09f411e885f7f02d7d3b3d2.pdf)：PDF 第 7 页 · 3.2.    Performance of the PPM algorithm
+- [Optics Express 正式出版版 · 作者所在机构公开存档](https://laserspec.sxu.edu.cn/docs/2025-11/62a7770cc09f411e885f7f02d7d3b3d2.pdf)：PDF 第 6 页 · 3.2.    Performance of the PPM algorithm
+- [Optics Express 正式出版版 · 作者所在机构公开存档](https://laserspec.sxu.edu.cn/docs/2025-11/62a7770cc09f411e885f7f02d7d3b3d2.pdf)：PDF 第 2 页 · 2.   PPM algorithm
+- [Optics Express 正式出版版 · 作者所在机构公开存档](https://laserspec.sxu.edu.cn/docs/2025-11/62a7770cc09f411e885f7f02d7d3b3d2.pdf)：PDF 第 3 页 · 2.   PPM algorithm
+
+## atommovr: An open-source simulation framework for rearrangement in atomic arrays
+
+[论文](https://doi.org/10.22331/q-2026-07-29-2177) · `arxiv:2508.02670`
+
+平台：单物种光镊阵列；本次 16×16 储备阵列到 12×12 目标的 Fig. 4 有损仿真。材料：正文摘录。收录：参考库。角色：method。
+
+当前状态：**作者工程部分已运行**。选定的 Fig. 4 已完成作者归档重算、原预算新仿真和最终对照；主要趋势复现，逐点仍有差异。Fig. 3/5 未在本次运行，整篇保持部分完成。
+
+运行记录：
+
+- [atommovr 图 4：作者归档成功率重算](results/atommovr-fig4-author-20261106/metrics.json)：从逐次填充率重算成功率并按原图定义重绘，数值和运行信息从原文件读取。 限制：作者数据离线重算，没有新采样；原始 seed、生成提交与完整参数序列化仍缺失。
+- [atommovr 图 4：原预算新仿真与作者归档对照](results/atommovr-fig4-20261106/metrics.json)：固定作者代码，完成图 4 全网格采样和最终对照；主要趋势复现，逐点差异从原结果与报告读取。 限制：只完成选定的图 4；原始 seed、生成版本与依赖未知，不能称逐点一致或统计等价。共享初态且重采导致不完全配对；sufficient_rate 不能作为纯初态数量统计。
+
+可复用源码：
+
+- [atommovr](https://github.com/bernienlab/atommovr/tree/cca2553985bb9d81b19cae9b83074df4816502f9)（作者源码；许可：MIT；未使用的 C 子项目许可另计）：固定作者算法、运动计时和损耗模型；相关测试、Fig. 4 归档重算与原预算新仿真均已完成。
+
+可实现部分：Hungarian、BCv2、UniformVacuumTweezerError、Benchmarking 与原图 NetCDF；本地仅外层采样管理和绘图。
+
+缺少的条件：原始 seed、生成图表时的代码与依赖版本未知；NetCDF 参数轴需依赖 Notebook 恢复。Fig. 3/5 不在本次范围。
+
+比较方式与限制：以完整 144 目标成功率和 rH/rBC 对照；原子不足时重采，物理时间只平均成功样本，原误差条不是 95% 区间。sufficient_rate 受数组别名和动作后检查影响，不用于删样；差异描述不能证明统计等价。最终结果见 ATOMMOVR_COMPARISON.md。
+
+来源与版本：
+
+- [arXiv v2，2026-07-21；Quantum 10,2177，2026-07-29](https://arxiv.org/html/2508.02670v2)：§2–7、附录 A、B1 部分；本次主要对齐 Fig. 4
+- [cca2553985bb9d81b19cae9b83074df4816502f9](https://github.com/bernienlab/atommovr/tree/cca2553985bb9d81b19cae9b83074df4816502f9)：paper_figures.ipynb、data/fig4_final_260505.nc、相关 Python 实现及测试

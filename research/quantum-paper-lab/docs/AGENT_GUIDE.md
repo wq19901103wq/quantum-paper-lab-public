@@ -1,0 +1,190 @@
+# Agent 阅读与数据使用指南
+
+公开版从[逐篇书目](AI_QUANTUM_PAPERS.md)和[主题索引](../catalog/knowledge.json)进入，再沿文档中的相对路径找到源码与结果。
+
+[文档分类](README.md) · [知识库](KNOWLEDGE_BASE.md) · [机器可读索引](../catalog/knowledge.json)
+
+从问题找到相关概念，再沿稳定 ID 找原论文、源码项目、实验入口和运行文件。现有文件位置与历史结果保持不变；`catalog/knowledge.json` 只提供分类、别名、关系与数据说明，论文完成状态仍由原目录维护。
+
+Kimble 文件取得情况从[全文清单](../references/kimble/FULLTEXT_STATUS.md)（`kimble-fulltext-status`）进入；逐条 JSON 使用原书目的稳定 ID，文件保存与正文阅读分别记录。新增[1995 条件相移](kimble/conditional-phase-shifts-1995.md)（`kimble-conditional-phase-shifts-1995`）已读正式版全部四页。
+
+## 找 AI 与量子计算论文
+
+打开[逐篇书目](AI_QUANTUM_PAPERS.md)，按任务查方法、原文和本地对照。程序从 [knowledge.json](../catalog/knowledge.json) 的 `ai-quantum-papers`、`ai-quantum-context` 两个主题读取 `relations`。每条关系用 `catalog` 和 `id` 定位一篇论文。若 `catalog` 为 `papers`，查 `catalog/papers.json` 的 `papers[]`；若为 `sources`，查 `catalog/knowledge.json` 的 `sources[]`。`task_ids` 包含适用任务，`reason` 说明文章用什么方法解决什么问题，`document_ids` 指向本地解读或实验报告。实现进度从 [papers.json](../catalog/papers.json) 查询，运行和指标沿该条的 `experiments` 继续找。
+
+补充资料时先按 DOI、arXiv 编号和题名查重。同一论文沿用已有 ID，期刊版、预印本和补充材料保留各自的版本说明。能从摘要或正文说明具体问题与方法的论文可先进入书目；在来源条目写明实际读到的范围，已有解读、代码与运行继续使用原目录的 ID。
+
+本轮逐项核对了观察站清单、实现目录、已有专题来源和测量反馈报告。三条观察站命中保留在书目计数之外：[解码器功耗侧信道](https://doi.org/10.1145/3857307.3857309)目前只核到题录；[竞争情报流程](https://doi.org/10.37380/jisib.v16i2.3510)分析企业情报工作；[相干哈密顿量材料搜索](https://arxiv.org/abs/2611.16016)以机器学习方法作对照。
+
+## 第一次进入项目
+
+1. 读仓库 [AGENTS.md](../AGENTS.md)，再按任务进入本页或[文档分类](README.md)。研究仓库在完整项目中的位置是 `research/quantum-paper-lab/`。
+2. 在 [knowledge.json](../catalog/knowledge.json) 的 `topics` 中用中英文别名找主题。按 `document_ids` 读取少数相关笔记；每条 `relations` 解释它为何关联某篇论文、项目或运行。
+3. 需要论文完成情况时查 `catalog/papers.json`；需要数字时从 `catalog/runs.json` 打开对应 `metrics_path`、`run_path` 和对照报告。不要从导航摘要猜测结果。
+4. 继续已有研究前，先看[实现问题记录](IMPLEMENTATION_ISSUES.md)和已有结果目录，确认哪些工作已经做过。公开范围见[仓库首页](../../../README.md)。
+
+## 每类信息只维护一个来源
+
+| 信息 | 主要位置 | 使用方式 |
+| --- | --- | --- |
+| 文档、主题与数据字段 | `catalog/knowledge.json` | `documents` 定位文档，`topics` 连接关系，`data_cards` 解释数据；不存论文实现状态或重复结果数字 |
+| 论文与实现范围 | `catalog/papers.json` | `id` 是已有论文 ID；`code[].project_id` 连项目，`experiments[]` 连运行目录条目 |
+| 公开工程、许可、用途 | `catalog/projects.json` | `id` 连到工具或作者工程；`repository`、`sourceUrl`、`license` 保留来源身份 |
+| 可运行配置 | `catalog/experiments.json` | 实验 `id` 连脚本、环境与方向；`script` 和 `environment` 相对 `directions/<direction>/` 解析 |
+| 目录收录的运行 | `catalog/runs.json` | `id` 是稳定目录键；`metrics_path`、`run_path` 相对研究仓库根目录解析 |
+| 某次实际运行 | 对应 `run.json`、`metrics.json`、模型与轨迹 | 命令、版本、随机性、预算、实际样本和指标；优先于导航中的简写 |
+| 原文与本地差异 | `directions/*/*COMPARISON.md` | 解释结果身份、模型、基线、预算和限制；失败原因仍需对应分析支持 |
+| 运行历史 | 各方向 `results/` | 按登记路径读取指标和运行记录；报告会说明未随公开版分发的附件 |
+
+`PAPERS.md` 是 `scripts/render_catalog.py` 生成的视图；源码目录由 `scripts/render_code_index.py` 维护。修改相应来源后再生成，不手工覆盖生成内容。新学习材料可以先进入 `knowledge.json.sources`，不自动加入算法清单或增加“已实现论文”计数。
+
+查 Kimble 实验室时按 `kimble-lab` 进入[专题](KIMBLE_LAB.md)，再沿 `cavity-qed`、`quantum-networks`、`quantum-nanophotonics` 或 `quantum-squeezing` 选主线。已收录出版记录都有独立来源 ID，学位论文已移出收录；[书目](KIMBLE_BIBLIOGRAPHY.md)集中列出处，[代码与资料](KIMBLE_RESOURCES.md)说明阅读范围、输入和仍缺的材料。三项公开视频的数据卡只描述电影文件，不能当作轨迹数组或已完成仿真。
+
+[阅读索引](KIMBLE_READING_INDEX.md)（`kimble-reading-index`）分别连接原书目四十篇笔记（三十三篇通读、七篇选读，含一篇正文转载）与相关团队二十二篇近期来源（均已通读所列版本正文并有独立笔记），共 62 篇笔记；[图解](KIMBLE_VISUAL_GUIDE.md)（`kimble-visual-guide`）解释时间线、网络接口和计算流程，并以独立分支连接 NBI 实验、暗态控制、光子纠缠、集体辐射、原子运动、Markov 光源干涉、频率模式操作、莫尔激子、神经网络辐射动力学、Laughlin 态、固态公共磁库、Λ 原子弛豫与网络随机性认证。相关成果使用 `related-` 开头的来源 ID，二十二篇均有同名独立文档 ID，不计入原实验室 257 条书目；此前八篇所列版本的可得附录和 SI 已整理完；此前三篇可得配套材料已整理，Markov 正式附录 A–G 已读并补充局部读出限定，莫尔正式正文与 SI 已读且所比较的关键结果与 v2 一致，频率分束器正式 SI 未取得，范围见[新增阅读表](KIMBLE_READING_INDEX.md#本次扩展光源频率操作与莫尔激子)；此前两篇正文和可得附录已读，jVMC 为通用库，Laughlin 作者包只读未运行、Fig. 17 参数差异待澄清，见[此前阅读表](KIMBLE_READING_INDEX.md#本次扩展神经网络辐射动力学与-laughlin-态)；此前固态公共磁库与 Λ 原子弛豫的预印本正文已读，固态接受稿只比较关键模型与图，Λ 正式全文未取得且符号疑点待核，见[此前阅读表](KIMBLE_READING_INDEX.md#本次扩展固态公共库与-λ-原子弛豫)；本次[网络随机性认证](kimble/related-network-randomness-2026.md)正式正文与关键版本差异已读，正式 SI 与作者归档包未取得，代码只读目录、许可与 README；正式版本比较、原图、代码与数据的缺口逐篇说明，自组织四份源数据表仅确认入口、未读取或重算。逐篇文档与来源关联，实际阅读版本写在来源的 `reading_version`、`reading_url` 和 `read_scope` 中；团队、年份及资料缺口见[覆盖范围](KIMBLE_READING_INDEX.md#补录八篇正文阅读与覆盖范围)。2005 光子阻塞理论稿有独立 ID，不能当成 Nature 实验全文；阅读与图解不增加算法实现或运行计数。
+
+现有特殊情况需要保留：`rearrangement-hipars` 有运行记录，但无统一实验入口条目；部分导入运行的 `run_path` 为 null，例如 `qec-rl-steering`。null 表示该字段没有单独文件，应继续读指标与报告，不能解释为实验没做或指标为零。`qec-delayed-loss`、`qec-waiting-cost`、`qec-delayed-loss-stability`、`qec-waiting-stability` 与 `qec-neutral-atom-rounds` 也只有运行目录条目，按[晚到标记报告](../directions/qec/DELAYED_LOSS_COMPARISON.md)、[等待代价报告](../directions/qec/WAITING_COST_COMPARISON.md)、[稳定性报告](../directions/qec/WAITING_STABILITY_COMPARISON.md)和[ED8a 约定](../directions/qec/NEUTRAL_ATOM_DECODING_PROTOCOL.md)直接运行脚本；其 `--output` 接收尚不存在的目录，与统一 runner 预建目录并传入指标文件的接口不同，不登记不兼容的实验入口。这些条目用 `run_format=standalone` 标明直接脚本格式；`status=passed` 只说明脚本内部完成，外层退出码仍读本目录执行说明，未知值保持未知。未标记格式的统一运行器记录仍要求退出码 0 与匹配的实验 ID。
+
+`control-k-agents-synthetic` 同样采用 `standalone`，但 `status=evaluation_pending` 专指输入生成完成、模型评估尚未执行，要求明确 `exit_code=0`。不能将它计为判断正确或论文完成；`metrics.json` 中的 `accuracy=null` 表示未取得，生成数与模型调用数分别读取。原始快照和后补运行字段的说明留在该次 `run.json`。
+
+## 机器索引的约定
+
+索引的 `schema_version` 为 1，`path_base` 为 `.`，即**研究仓库根目录**，不是 `catalog/`。`documents[].path`、来源中的可选 `workspace_cache_path` 都遵循这一约定；包含 `../../` 的缓存或外层资料只在完整项目工作区存在。公开 URL 是外部资料的持久入口，临时缓存不作为唯一来源。
+
+| 字段 | 含义 |
+| --- | --- |
+| `catalogs` | 原四份目录的位置和数组键；动态状态从这里读取 |
+| `categories` | 学习、方法、实现、问题、维护、来源六类；与人工导航一致 |
+| `documents` | 稳定 ID、路径、分类、简短摘要、主题 ID；覆盖主文档和五个方向顶层文档 |
+| `topics` | 主题 ID、别名、阅读顺序和带理由的关系；关系的 `catalog` 指明目标命名空间 |
+| `sources` | 专题论文和其他阅读来源的 DOI/URL、版本、读到哪里；原论文已在 `papers` 中则引用原 ID |
+| `data_collections` | 五个方向结果目录与目录解析规则，不另列一次所有运行 |
+| `data_cards` | 外部作者数据或本地数据的格式、语义、指标分母和缺项；本地卡通过 `run_id` 找真实路径 |
+
+索引范围不包括每个原始结果文件、依赖库文档或第三方源码副本，它们分别从结果目录、代码目录和第三方说明进入。文档摘要用于定位；精确数字回到原始文件。
+
+## 数据和结果应怎样解释
+
+用户明确只要求**仿真复现**，不要求硬件复现。完成情况按原论文可对齐的仿真任务判断：模型、方法、基线、主指标、训练预算及结果选取规则。硬件搭建、板上测试与装置闭环不作为完成条件；历史报告中的相关缺项只说明结果不能外推到真实设备，不阻止仿真完成。
+
+回答复现进展时，分别说清“论文仿真结果已复现”“作者数据离线结果已重算”“仿真仅部分完成”或“尚未完成”，并指出具体图表或任务。不能因取消硬件要求就把基线跑通、小规模试跑或本地扩展改成仿真复现成功，也不能只因未做硬件就否定已完成的仿真。纯实验论文若没有可对齐的仿真目标，应说明可做的离线部分，不另造简化仿真冒充原结果。旧目录中的完成标记需结合具体报告解释，本次范围澄清本身不新增实验或改变数值结果。
+
+先分清四种身份：**原论文方法、原文基线、本地固定参照、本地扩展**。同一个工具可能在多篇论文中扮演不同角色；用 Stim 生成数据不等于复现了 AlphaQubit 或中性原子硬件实验。`run.json` 中 `status=passed` 表示程序完成，不代表 `paper_reproduced=true`。
+
+每次引用数字至少带上任务与版本、码距/规模、噪声、轮数、分母、测试数据与比较对象。保真度还要说明是否保留泄漏；解码时间要说明单次延迟还是批量吞吐。原主指标保留，额外分析单独标为补充。
+
+| 数据例子 | 应如何读取 | 不能据此推断什么 |
+| --- | --- | --- |
+| atommovr Fig. 4 的 `success_rate`、`ratio_h_over_bc` 与 `mean_success_time_s` | 按算法、交接参数、寿命定位；完整 144 目标成功率以每点全部 shots 为分母，初态原子不足时重采；时间只平均成功样本。归档重算和新仿真分目录，见[图 4 对照](../directions/rearrangement/ATOMMOVR_COMPARISON.md) | 不是单次随机装载直接形成目标的概率；物理时间不是 CPU 耗时，零成功时 null 不是 0；原 ratio/√shots 误差条不是 95% 区间，共享初态的网格点不是独立重复；`sufficient_rate` 受数组别名和动作后检查影响，不能当作纯初态数量统计或删样依据 |
+| `control-spin-summary` 的 `fits`、`timing` 与 `time_summary` | cell 从零编号；频率/误差为 MHz、时间为 h，`std_h` 为总体标准差。成功标签继承作者清单；补测和 chevron 平均拟合单列。非有限值编码为 null，须结合协方差标志与警告；详见 `local-spin-summary` | 有限协方差不保证拟合良好；运行成功不表示每项拟合成功。归档计时不是本地重算耗时，缓存一致不表示正式 Table 1 已对齐或获得新的调参成功率 |
+| `control-spin-rabi-chevron` 的 `observed` 与 `supplemental_sampling` | 固定作者实测示例；磁场为 T、频率为 Hz，索引从零起算。原输出沿作者采样轴，实际时间间隔重标单列，详见 `local-spin-rabi-chevron` 数据卡 | FFT 峰不是带误差的 Rabi 拟合或门保真度；匹配 Notebook 缓存不等于正式图、全部运行或全论文仿真已复现 |
+| `control-measurement-ghz4-early-exploration` 的 `policies` 与 `training` | 第一层为训练权重、第二层为测试采样规则；三测试种子单列，`supplemental_pooled` 只合并两个补充种子。F 为 [0,1]，相干分解用实部；日志计数阈值单列 | 轨迹 SE 不是训练稳定性；`normal_full_training_discovery_count=null` 不是零；训练单次最高 F 不代替最终策略。详见 `local-ghz-early-exploration` 数据卡 |
+| `qec-mwpm` 的 `records[].logical_error_rate` | `[0,1]` 概率，分母为该条 `shots`，是整个存储实验的每 shot LER；`wilson95` 同单位 | 不是每轮 LEPR，也不是中性原子丢失实验 |
+| `qec-neural-decoders` 的 `test_ler`、`mwpm_ler` | 同一 held-out 集的每 shot LER；`ler_wilson95` 属于网络 | 未保存配对错例时不能从两个总错误数恢复配对显著性；不能仅因点估计低就称稳定优势 |
+| `qec-neutral-atom-decoding` 的 `table` 与 `suppression_ratio` | 作者四轮存储数据；`lepr` 为概率/轮，`lepr_percent` 为 %/轮，`lepr_standard_error` 为标准误；抑制比按原 Notebook 另行聚合 | 不是训练复现；MLE 来自作者缓存；抑制比不是方法间提升倍数，CPU 整流程耗时也不是实时解码延迟 |
+| Fig. 2e 的 `paper-figure-2e/curves.npz` 与 `figure-2e.json` | 复用同批预测，横轴为累计子集的平均丢失测量时隙比例；按记录加权，`>0.5` 计错，末点 N−1 条 | 不同于 Fig. 2d 配置等权和 `>=0.5`；原区间名义覆盖率 65.865%，修正版只改 d3 MLE 阴影引用，不能叫 95% 区间 |
+| `qec-neutral-atom-rounds` 的 `records` 与 `ratios` | 每个码距/轮数独立采样；errors/shots 为整段逻辑错误概率，`lepr` 为概率/轮；`ratio` 是相邻码距比，`change_from_four` 是相对四轮的比例变化 | Pauli 模型无丢失、训练或 MLE；近似 95% 变化区间为逐点区间，各点共享四轮参考，不是同时区间；CPU 墙钟不是实时延迟 |
+| 同一运行的 `paper-comparison/comparison.json` | 原图四轮/二十轮人工读图范围与本地绝对比值并列；`local_decrease=1−r(20)/r(4)`，正值表示抑制比变差，与 `change_from_four` 符号相反 | 读图容差不是作者原始数据或置信区间；再分析不增加 shots，不能仅凭本地区间包含论文百分比判定复现；全网格最大值也没有同时区间 |
+| `qec-neutral-atom-decoding-cost` 的 `accuracy` 与 `costs` | 固定 K=1/2/5/10 前缀；效果沿用原 LEPR，CPU 时间分别报告 batch 中位数、IQR 与两遍结果 | 只研究这一组模型前缀；批量摊销不是单条延迟，缓存融合不含 MLE 求解；仍为本地扩展 |
+| `qec-snowflake-stream` 的 `records`、`summaries` 与 `trace` | 每条记录是一条连续流，主指标为每 d 轮逻辑翻转频率；分母含起止边界，本设置是稳态 n+2；SD 描述三流波动 | 不是独立 shot 概率或中性原子 LEPR；`floor_bits` 是图边修正，timestep 不是秒；小网格不能代表论文全图 |
+| `qec-delayed-loss` 的 `conditions` 与 `commits` | 四轮有限重复码，每 shot 错误概率；同批数据的 delay/hold 组合，提交值固定，晚到后修订另存。`hidden_history` 的 0/1/2 对应无丢失/r2/r3 | 不是真实中性原子或 Snowflake 适配；interval 不是毫秒，早期概率是最终标签的预测，不是当前物理门，九条件不是九份独立数据 |
+| `qec-waiting-cost` 的 `conditions`、`thresholds` 与 `hypothetical_time_budgets` | 复用旧样本并解析平均有效通道；sample/exact 分别是样本/模型期望。conditional_error 为幸存条件错误，failure 包含不可恢复丢失；提前释放与共同截止分别作对照 | 不是新电路 LER 或新采样整数错误数；样本区间只反映旧采样波动，负阈值保留。假设 hazard 未实测，不能换成设备允许等待时间 |
+| `qec-delayed-loss-stability` 的 shots 与时序回放 | 新 seed 104–113 各 20,000 shots，沿原电路和精确 Bayes；`replay_streams` 是同批输入的重复回放。新旧样本单列，执行情况读本目录说明 | 不能混入旧 60,000 shots 或把回放数计成独立样本；新进程成功不覆盖旧退出码未知 |
+| `qec-waiting-stability` 的 `old/new`、`repeated_model_probabilities` 与 `waiting_conditions` | 新旧配对统计分别读取；重复实验的正/零/负概率由固定模型解析求和。等待通道只解析平均，区间只含 shots 波动 | 解析概率不是新增采样、置信度或硬件成功率；网格区间是逐条件区间，不是同时区间，也不含通道参数误差 |
+| `qec-graphqec` 的 `logical_block_error_rate` | 多逻辑位块中任一个逻辑观测错误即计为块错误 | 不能当成单逻辑比特 LER |
+| `qec-rl-steering` | 先读 `primary_metric`、`grid` 和 `per_run_records`；是独立 Qiskit 模型的漂移研究 | 不是 Willow 真机数据，也不是中性原子丢失解码 |
+| 作者归档 Notebook 的已存输出 | 标作“作者归档输出”，保留版本、cell 和聚合顺序 | 下载或阅读文件不等于本机运行成功 |
+| `control-k-agents-synthetic` 的输入与待评估输出 | 按任务、成功/失败标签、索引及 zero/few-shot 分支定位；每分支分别生成。Fitting 合并两分支时另列分母，Visual/Combined 按各分支统计，详见 `local-k-agents-synthetic` 数据卡 | 索引、分支、请求出现、唯一模板和图片不是同一计数单位；离线模板不是模型调用；待响应标记不是预测，认证失败不是模型判断错误 |
+
+随机性、划分和缺少字段也属于数据语义。写“未记录”或“未取得”，不要把未知种子补为 0，不要把相同超参数当成相同采样数据。历史 `qec-neural-decoders` 未向 Stim 采样器传种子，为 OS 熵采样；新增作者模型入口已固定 Stim seed 并保存原始 shots。不要推广成“Stim 不支持 seed”，也不要把新代码的修正追溯到旧结果。汇总中的电路/样本哈希可标识当时输入，但哈希不能还原未保存的原始 shots。
+
+[解码成本报告](../directions/qec/NEUTRAL_ATOM_DECODING_COST_COMPARISON.md)对应 `local-author-surface-code-cost` 数据卡。计时字段 `median_batch_seconds`、`iqr_batch_seconds` 已归一到一次 batch 调用；`raw_times_seconds` 则为每块总耗时，须除以 `number_per_run`。单块 IQR=0 不表示稳定，`median_seconds_per_record` 只是批量摊销。四个区域分别测量，中位数不能相加当作完整流程；模型张量、checkpoint 文件大小与进程峰值 RSS 也应分别读取。
+
+回答实时能力时先读[实时解码条件](NEUTRAL_ATOM_REALTIME_DECODING.md)：作者输入依赖最后的数据比特读出，完整四轮 shot 耗时不能除以四当作流式轮时，也不能直接与量子处理轮时比较。持续容量、反馈截止时间和最终错误率分别说明；现有计时没有完整 MLE、通信/控制器开销或逐任务响应轨迹，不能从块耗时补出在线 p99。
+
+查真实装置的等待条件时读[实际等待条件与损耗](NEUTRAL_ATOM_WAITING_CONDITIONS.md)，按 `neutral-atom-waiting-conditions` 找文档，再沿主题关联找四项实验来源。先分清信息类型与计时起止，再区分实测响应、运行预留和作者概率估计；等时空闲与操作对照使用同一统计口径。物理 contrast、衰变或占据检测时延不能直接换算成本地逻辑等待上限。
+
+查可复用的逐轮实现时读[逐轮解码方案](NEUTRAL_ATOM_STREAMING_DECODING.md)：逐层输入不保证逐层输出修正，需分别追踪跨窗状态、提交范围与末端处理。localuf 的 timestep 是模拟步数，CUDA-Q 公开滑窗在预定整段完成后才对外返回累计结果；它们都尚未接入本项目的延迟丢失数据。固定版本与范围在 `sources` 中维护；localuf 三个作者集成测试文件的 22 项测试已运行通过，CUDA-Q 仍仅完成源码阅读。
+
+[Snowflake 实际运行](../directions/qec/SNOWFLAKE_COMPARISON.md)从运行 `qec-snowflake-stream` 和数据卡 `local-snowflake-stream` 进入。每流稳态 n 不是完整指标分母；三流 SD 不能替代独立 shot 区间，两方法也不是配对噪声轨迹。`round-trace.jsonl` 的 `floor_bits` 在 drop 时、当前输入加载前产生，按 `trace-metadata.json` 的 `floor_edge_order` 对应图边，包含时间方向，不能直接解释为装置门指令。Python 仿真墙钟含采样与真值统计，RSS 为进程累计峰值，均须按数据卡所列范围使用。
+
+## 中性原子作者数据的读取示例
+
+研究逐轮解码迁移时先读[中性原子适配条件](NEUTRAL_ATOM_STREAMING_ADAPTATION.md)：测量列或逻辑轮次不代表输入实际到达时间，丢失标记也不确定真实丢失时刻。沿数据卡区分原始读数、herald、检测事件和 frame；固定图上的输出不能直接处理条件检查关系。说明输出是暂定、最终还是已被控制器采用，不能把可修改的经典记录等同于可撤销的硬件反馈。该研究未新增运行或改变部分复现状态。后续[晚到标记模拟](../directions/qec/DELAYED_LOSS_COMPARISON.md)另有 `qec-delayed-loss` 运行及 `local-delayed-loss` 数据卡：采用理想 herald 和完整有限历史，旧 60,000 shots 收益区间跨零；[稳定性研究](../directions/qec/WAITING_STABILITY_COMPARISON.md)单列新增样本，区分平均小收益、批次波动和等待净收益。不能将本地有标记答案与原论文 LEPR 或 Snowflake 连续流指标排名。
+
+[Zenodo 15685795](https://zenodo.org/records/15685795) 的 `SurfaceCodeAnalysis.ipynb` 使用 NPZ 字段 `measurement_events`、`gaps`、`predictions`、`observable_flips`，以及 `gaps_lossto0`、`predictions_lossto0`、`observable_flips_lossto0`。前者包含测量和预先算好的 MLE 结果，`lossto0` 对应不利用丢失标记的分析。[研究笔记](NEUTRAL_ATOM_DECODING.md)记录读取范围与版本差异。
+
+`measurement_events` 的一行是一整个 shot，列是**测量时隙**，不只是不同原子的个数。本文四轮排列先放每轮 `d²−1` 个辅助测量，再放最后 `d²` 个数据比特测量：d=5 是 `4×24+25=121` 列，d=3 是 `4×8+9=41` 列。值 0、1、2 分别表示两个读出态及丢失。真实列顺序还须与原归档布局/基底说明一起读取，不能只凭形状猜电路。
+
+预处理保留三值读数，计算逻辑行列值，并加入 detector；只有计算二值奇偶值时按约定将丢失映射为 0。`delete_loss=True` 是移除丢失信息的消融条件，不是默认清洗坏数据。训练/验证/测试以及预训练/微调的数据不能混用；Notebook 缓存的 MLE 结果也不能作为网络输入偷偷引入额外信息。
+
+本地 `qec-neutral-atom-decoding` 保存每个配置的 `*-predictions.npz`，可直接做后续统计，无需重新加载模型。下例在研究仓库根目录使用 QEC 的 `.venv/bin/python`（完整相对路径为 `directions/qec/.venv/bin/python`）运行，只读取已有文件：
+
+```python
+import json
+from pathlib import Path
+import numpy as np
+
+root = Path.cwd()
+runs = json.loads((root / "catalog/runs.json").read_text())["runs"]
+run = next(r for r in runs if r["id"] == "qec-neutral-atom-decoding")
+result_dir = (root / run["metrics_path"]).parent
+with np.load(result_dir / "d5-X-predictions.npz", allow_pickle=False) as result:
+    print("逐模型输出形状：", result["model_predictions"].shape)
+    for method in ("MLE", "ML", "Hybrid", "MLEbare", "MLbare", "Hybridbare"):
+        scores = result[method]
+        print(method, "错误数：", int(np.count_nonzero(scores >= 0.5)),
+              "配置记录数：", scores.size)
+```
+
+`model_predictions` 的形状为 `[2,10,n]`：首轴依次为保留丢失信息、bare，第二轴为 checkpoint 0–9，末轴沿该配置原始 NPZ 的记录顺序。六个方法字段均为 `[n]`；`num_losses [n]` 计丢失测量时隙，不是不同丢失原子数。d=3 的不同象限可能来自同一硬件实验，不能把所有配置记录之和解释为独立 shots 数。
+
+本次 `apply_flips=False, delete_loss=False`，逻辑目标全为 0，bare 输入在预处理前将 2 映射为 0。六方法分数用于作者的判错流程，MLE 已经用 `observable_flips` 对齐；不能直接当成无标签对齐的在线概率。按原表 `score < 0.5` 成功，等于 0.5 算错。上述示例只打印单配置四轮错误数；最终 LEPR 先对各配置错误概率等权平均，再作非线性换算，抑制比则先按象限聚合。完整公式和边界见[重算报告](../directions/qec/NEUTRAL_ATOM_DECODING_COMPARISON.md)，字段语义见 `local-author-surface-code` 数据卡。
+
+## 按问题检索的示例
+
+以下命令只读取目录，不运行训练；工作目录为研究仓库根目录。
+
+```sh
+# 查主题、别名和相关文档
+rg -n '中性原子解码|delayed erasure|neutral-atom-decoding' catalog/knowledge.json
+```
+
+```python
+import json
+from pathlib import Path
+
+root = Path.cwd()
+knowledge = json.loads((root / "catalog/knowledge.json").read_text())
+topic = next(t for t in knowledge["topics"] if t["id"] == "neutral-atom-decoding")
+documents = {d["id"]: d for d in knowledge["documents"]}
+for doc_id in topic["document_ids"]:
+    print(documents[doc_id]["path"])
+
+runs = json.loads((root / knowledge["catalogs"]["runs"]["path"]).read_text())["runs"]
+run = next(r for r in runs if r["id"] == "qec-neutral-atom-decoding")
+print(run["metrics_path"], run["run_path"], run["paper_reproduced"])
+```
+
+要回答“里德堡控制与论文哪里不同”，查主题 `rydberg-control`，打开控制对照与问题记录，再通过论文 `arxiv:2605.04628` 的 `experiments` 追踪运行。要回答“AI 解码是否已有中性原子结果”，查 `neutral-atom-decoding`，阅读正式版、作者数据卡与重算报告，沿 `qec-neutral-atom-decoding` 打开本地作者权重推理结果。旧通用 Stim 参照仍通过 `neural-decoding` 主题中的 `qec-neural-decoders` 定位；两种任务分别报告，不能按数字大小直接排名。
+
+要回答“GHZ 为什么只有约 50%”，查主题 `measurement-feedback`，先读[GHZ 知识页](MEASUREMENT_FEEDBACK_GHZ.md)理解初态与相干，再沿 `control-measurement-ghz4-early-exploration` 打开最终比较和 `local-ghz-early-exploration` 数据卡。正文、补充和通用 PPO 框架分别是来源，不能将 PureJaxRL 称作这篇论文的完整作者代码。要总结“复现中做得不够好的地方”，查 `reproduction-methods` 和[诊断方法](REPRODUCTION_DIAGNOSIS.md)，区分已经纠正的问题、有限对照支持的解释与仍未知设置；不要从历史猜测直接启动新训练。
+
+需要选择研究方法时，先查主题 `method-selection`，读[跨专题方法对照](METHOD_SELECTION.md)。按输出、可用信息、状态变化与成本定位候选，再沿原报告和代码判断可复用范围；主题关联不是同条件性能排名，也不授权启动新训练。
+
+## 后续新增内容的简短范式
+
+文档开头说明问题、结论和适用范围，接着给方法与示例、原指标与比较对象、结果条件、限制、来源和已有工作的联系。在索引中添加路径、分类和主题；已有 ID 不重命名。
+
+数据说明可沿用下面的字段，不要求给每份历史结果额外生成文件。共同信息写在主题数据卡，实际数值保留在原结果。
+
+```text
+id / kind / run_id 或 source_id
+任务、平台、物理模型、版本与取得方式
+记录单位、输入字段、取值编码、标签与数组维度
+train / validation / test 划分、随机性、预算与结果选取规则
+主指标的定义、单位、分母、统计方式、基线及计时范围
+数据/权重/配置/运行是否具备，以及仍缺的条件
+关联文档与原始来源
+```
+
+仅在任务需要时补字段；空缺应解释，不另造维护负担。当前用 JSON 和 Markdown 已能把主题、论文、实现和数据接起来。

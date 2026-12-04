@@ -1,0 +1,856 @@
+{
+  "task": "author_archive_inference",
+  "paper_reproduced": false,
+  "archive_record": "https://zenodo.org/records/15685795",
+  "archive_md5": "4c45c542b63a9bbcda7f2fbd85577eb8",
+  "input_manifest_sha256": "b197966fb96ba812179f182e16cbb21e463f5a52642a5a8873e03f4acced3a1d",
+  "manifest_path": "references/zenodo-15685795-sha256.json",
+  "rounds": 4,
+  "models_per_config": 10,
+  "device": "cpu",
+  "torch_threads": 4,
+  "model_forward": "full_batch_inference_mode",
+  "mle_mode": "cached_author_predictions",
+  "threshold": "success iff probability < 0.5",
+  "training_steps": 0,
+  "groups": [
+    {
+      "id": "d5-X",
+      "distance": 5,
+      "basis": "X",
+      "quadrant": "",
+      "shots": 9021,
+      "input_features": 474,
+      "data_path": "Data/Distance5/d5_X_memory.npz",
+      "prediction_file": "d5-X-predictions.npz",
+      "methods": {
+        "MLE": {
+          "errors": 358,
+          "shots": 9021,
+          "error_probability": 0.03968517902671542,
+          "standard_error": 0.0020553871937340528,
+          "ties_at_half": 0
+        },
+        "ML": {
+          "errors": 247,
+          "shots": 9021,
+          "error_probability": 0.027380556479326024,
+          "standard_error": 0.001718166580394178,
+          "ties_at_half": 0
+        },
+        "Hybrid": {
+          "errors": 220,
+          "shots": 9021,
+          "error_probability": 0.024387540184015122,
+          "standard_error": 0.001624034783400642,
+          "ties_at_half": 0
+        },
+        "MLEbare": {
+          "errors": 694,
+          "shots": 9021,
+          "error_probability": 0.07693160403502941,
+          "standard_error": 0.0028057049174428673,
+          "ties_at_half": 0
+        },
+        "MLbare": {
+          "errors": 569,
+          "shots": 9021,
+          "error_probability": 0.0630750471122935,
+          "standard_error": 0.002559492452078435,
+          "ties_at_half": 0
+        },
+        "Hybridbare": {
+          "errors": 541,
+          "shots": 9021,
+          "error_probability": 0.05997117836160071,
+          "standard_error": 0.002499853362898754,
+          "ties_at_half": 0
+        }
+      },
+      "paired_supplement": {
+        "ML_vs_MLE": {
+          "method_only_correct": 184,
+          "mle_only_correct": 73,
+          "both_wrong": 174
+        },
+        "Hybrid_vs_MLE": {
+          "method_only_correct": 168,
+          "mle_only_correct": 30,
+          "both_wrong": 190
+        }
+      },
+      "inference_mode_comparison": [
+        {
+          "bare": false,
+          "max_abs_difference": 0.0,
+          "classification_differences": 0
+        },
+        {
+          "bare": true,
+          "max_abs_difference": 0.0,
+          "classification_differences": 0
+        }
+      ],
+      "elapsed_seconds": 1.200259500008542
+    },
+    {
+      "id": "d5-Z",
+      "distance": 5,
+      "basis": "Z",
+      "quadrant": "",
+      "shots": 5834,
+      "input_features": 474,
+      "data_path": "Data/Distance5/d5_Z_memory.npz",
+      "prediction_file": "d5-Z-predictions.npz",
+      "methods": {
+        "MLE": {
+          "errors": 256,
+          "shots": 5834,
+          "error_probability": 0.04388069934864591,
+          "standard_error": 0.002681696347243782,
+          "ties_at_half": 0
+        },
+        "ML": {
+          "errors": 162,
+          "shots": 5834,
+          "error_probability": 0.027768255056564994,
+          "standard_error": 0.0021511761843908688,
+          "ties_at_half": 0
+        },
+        "Hybrid": {
+          "errors": 143,
+          "shots": 5834,
+          "error_probability": 0.024511484401782635,
+          "standard_error": 0.0020244761946155193,
+          "ties_at_half": 0
+        },
+        "MLEbare": {
+          "errors": 473,
+          "shots": 5834,
+          "error_probability": 0.08107644840589645,
+          "standard_error": 0.003573582698259507,
+          "ties_at_half": 0
+        },
+        "MLbare": {
+          "errors": 389,
+          "shots": 5834,
+          "error_probability": 0.0666780939321221,
+          "standard_error": 0.003266059599442985,
+          "ties_at_half": 0
+        },
+        "Hybridbare": {
+          "errors": 368,
+          "shots": 5834,
+          "error_probability": 0.06307850531367842,
+          "standard_error": 0.003182798068511615,
+          "ties_at_half": 0
+        }
+      },
+      "paired_supplement": {
+        "ML_vs_MLE": {
+          "method_only_correct": 145,
+          "mle_only_correct": 51,
+          "both_wrong": 111
+        },
+        "Hybrid_vs_MLE": {
+          "method_only_correct": 131,
+          "mle_only_correct": 18,
+          "both_wrong": 125
+        }
+      },
+      "inference_mode_comparison": [],
+      "elapsed_seconds": 0.6894642080005724
+    },
+    {
+      "id": "d3-X-ll",
+      "distance": 3,
+      "basis": "X",
+      "quadrant": "ll",
+      "shots": 2622,
+      "input_features": 164,
+      "data_path": "Data/Distance3/d3_X_memory_ll.npz",
+      "prediction_file": "d3-X-ll-predictions.npz",
+      "methods": {
+        "MLE": {
+          "errors": 191,
+          "shots": 2622,
+          "error_probability": 0.07284515636918387,
+          "standard_error": 0.005075281460961904,
+          "ties_at_half": 1
+        },
+        "ML": {
+          "errors": 153,
+          "shots": 2622,
+          "error_probability": 0.0583524027459954,
+          "standard_error": 0.004577804369462131,
+          "ties_at_half": 0
+        },
+        "Hybrid": {
+          "errors": 149,
+          "shots": 2622,
+          "error_probability": 0.056826849733028206,
+          "standard_error": 0.0045212254268285935,
+          "ties_at_half": 0
+        },
+        "MLEbare": {
+          "errors": 260,
+          "shots": 2622,
+          "error_probability": 0.09916094584286805,
+          "standard_error": 0.005836837326019143,
+          "ties_at_half": 0
+        },
+        "MLbare": {
+          "errors": 259,
+          "shots": 2622,
+          "error_probability": 0.0987795575896262,
+          "standard_error": 0.005826834887179319,
+          "ties_at_half": 0
+        },
+        "Hybridbare": {
+          "errors": 250,
+          "shots": 2622,
+          "error_probability": 0.09534706331045006,
+          "standard_error": 0.005735592862783557,
+          "ties_at_half": 0
+        }
+      },
+      "paired_supplement": {
+        "ML_vs_MLE": {
+          "method_only_correct": 66,
+          "mle_only_correct": 28,
+          "both_wrong": 125
+        },
+        "Hybrid_vs_MLE": {
+          "method_only_correct": 52,
+          "mle_only_correct": 10,
+          "both_wrong": 139
+        }
+      },
+      "inference_mode_comparison": [],
+      "elapsed_seconds": 0.312041582990787
+    },
+    {
+      "id": "d3-X-lr",
+      "distance": 3,
+      "basis": "X",
+      "quadrant": "lr",
+      "shots": 2661,
+      "input_features": 164,
+      "data_path": "Data/Distance3/d3_X_memory_lr.npz",
+      "prediction_file": "d3-X-lr-predictions.npz",
+      "methods": {
+        "MLE": {
+          "errors": 169,
+          "shots": 2661,
+          "error_probability": 0.06350995866215703,
+          "standard_error": 0.004727701624517491,
+          "ties_at_half": 3
+        },
+        "ML": {
+          "errors": 149,
+          "shots": 2661,
+          "error_probability": 0.05599398722284854,
+          "standard_error": 0.0044569282220101245,
+          "ties_at_half": 0
+        },
+        "Hybrid": {
+          "errors": 146,
+          "shots": 2661,
+          "error_probability": 0.05486659150695228,
+          "standard_error": 0.004414465334291271,
+          "ties_at_half": 0
+        },
+        "MLEbare": {
+          "errors": 251,
+          "shots": 2661,
+          "error_probability": 0.09432544156332201,
+          "standard_error": 0.0056660195699191375,
+          "ties_at_half": 0
+        },
+        "MLbare": {
+          "errors": 241,
+          "shots": 2661,
+          "error_probability": 0.09056745584366777,
+          "standard_error": 0.0055635102492041875,
+          "ties_at_half": 0
+        },
+        "Hybridbare": {
+          "errors": 226,
+          "shots": 2661,
+          "error_probability": 0.08493047726418634,
+          "standard_error": 0.005404261937212771,
+          "ties_at_half": 0
+        }
+      },
+      "paired_supplement": {
+        "ML_vs_MLE": {
+          "method_only_correct": 59,
+          "mle_only_correct": 39,
+          "both_wrong": 110
+        },
+        "Hybrid_vs_MLE": {
+          "method_only_correct": 45,
+          "mle_only_correct": 22,
+          "both_wrong": 124
+        }
+      },
+      "inference_mode_comparison": [],
+      "elapsed_seconds": 0.3597055409918539
+    },
+    {
+      "id": "d3-X-ul",
+      "distance": 3,
+      "basis": "X",
+      "quadrant": "ul",
+      "shots": 2424,
+      "input_features": 164,
+      "data_path": "Data/Distance3/d3_X_memory_ul.npz",
+      "prediction_file": "d3-X-ul-predictions.npz",
+      "methods": {
+        "MLE": {
+          "errors": 165,
+          "shots": 2424,
+          "error_probability": 0.06806930693069302,
+          "standard_error": 0.00511565401491106,
+          "ties_at_half": 0
+        },
+        "ML": {
+          "errors": 129,
+          "shots": 2424,
+          "error_probability": 0.053217821782178265,
+          "standard_error": 0.0045591856480614494,
+          "ties_at_half": 0
+        },
+        "Hybrid": {
+          "errors": 134,
+          "shots": 2424,
+          "error_probability": 0.055280528052805256,
+          "standard_error": 0.004641637467438493,
+          "ties_at_half": 0
+        },
+        "MLEbare": {
+          "errors": 227,
+          "shots": 2424,
+          "error_probability": 0.09364686468646866,
+          "standard_error": 0.00591737419957938,
+          "ties_at_half": 0
+        },
+        "MLbare": {
+          "errors": 217,
+          "shots": 2424,
+          "error_probability": 0.08952145214521456,
+          "standard_error": 0.005798719620504356,
+          "ties_at_half": 0
+        },
+        "Hybridbare": {
+          "errors": 214,
+          "shots": 2424,
+          "error_probability": 0.08828382838283833,
+          "standard_error": 0.005762409268091064,
+          "ties_at_half": 0
+        }
+      },
+      "paired_supplement": {
+        "ML_vs_MLE": {
+          "method_only_correct": 57,
+          "mle_only_correct": 21,
+          "both_wrong": 108
+        },
+        "Hybrid_vs_MLE": {
+          "method_only_correct": 49,
+          "mle_only_correct": 18,
+          "both_wrong": 116
+        }
+      },
+      "inference_mode_comparison": [],
+      "elapsed_seconds": 0.3760225000005448
+    },
+    {
+      "id": "d3-X-ur",
+      "distance": 3,
+      "basis": "X",
+      "quadrant": "ur",
+      "shots": 2430,
+      "input_features": 164,
+      "data_path": "Data/Distance3/d3_X_memory_ur.npz",
+      "prediction_file": "d3-X-ur-predictions.npz",
+      "methods": {
+        "MLE": {
+          "errors": 175,
+          "shots": 2430,
+          "error_probability": 0.07201646090534974,
+          "standard_error": 0.005244243964467629,
+          "ties_at_half": 1
+        },
+        "ML": {
+          "errors": 129,
+          "shots": 2430,
+          "error_probability": 0.05308641975308637,
+          "standard_error": 0.004548243987599477,
+          "ties_at_half": 0
+        },
+        "Hybrid": {
+          "errors": 136,
+          "shots": 2430,
+          "error_probability": 0.05596707818930036,
+          "standard_error": 0.004662906966462226,
+          "ties_at_half": 0
+        },
+        "MLEbare": {
+          "errors": 240,
+          "shots": 2430,
+          "error_probability": 0.09876543209876543,
+          "standard_error": 0.006052269632473449,
+          "ties_at_half": 0
+        },
+        "MLbare": {
+          "errors": 235,
+          "shots": 2430,
+          "error_probability": 0.0967078189300411,
+          "standard_error": 0.005995726073400736,
+          "ties_at_half": 0
+        },
+        "Hybridbare": {
+          "errors": 224,
+          "shots": 2430,
+          "error_probability": 0.09218106995884778,
+          "standard_error": 0.005868368170067451,
+          "ties_at_half": 0
+        }
+      },
+      "paired_supplement": {
+        "ML_vs_MLE": {
+          "method_only_correct": 67,
+          "mle_only_correct": 21,
+          "both_wrong": 108
+        },
+        "Hybrid_vs_MLE": {
+          "method_only_correct": 52,
+          "mle_only_correct": 13,
+          "both_wrong": 123
+        }
+      },
+      "inference_mode_comparison": [],
+      "elapsed_seconds": 0.42889266600832343
+    },
+    {
+      "id": "d3-Z-ll",
+      "distance": 3,
+      "basis": "Z",
+      "quadrant": "ll",
+      "shots": 2580,
+      "input_features": 164,
+      "data_path": "Data/Distance3/d3_Z_memory_ll.npz",
+      "prediction_file": "d3-Z-ll-predictions.npz",
+      "methods": {
+        "MLE": {
+          "errors": 219,
+          "shots": 2580,
+          "error_probability": 0.08488372093023255,
+          "standard_error": 0.005487069891013299,
+          "ties_at_half": 2
+        },
+        "ML": {
+          "errors": 141,
+          "shots": 2580,
+          "error_probability": 0.054651162790697705,
+          "standard_error": 0.00447492640779306,
+          "ties_at_half": 0
+        },
+        "Hybrid": {
+          "errors": 142,
+          "shots": 2580,
+          "error_probability": 0.055038759689922445,
+          "standard_error": 0.004489846193983365,
+          "ties_at_half": 0
+        },
+        "MLEbare": {
+          "errors": 267,
+          "shots": 2580,
+          "error_probability": 0.1034883720930233,
+          "standard_error": 0.0059967216151555775,
+          "ties_at_half": 0
+        },
+        "MLbare": {
+          "errors": 265,
+          "shots": 2580,
+          "error_probability": 0.1027131782945736,
+          "standard_error": 0.005976802095959332,
+          "ties_at_half": 0
+        },
+        "Hybridbare": {
+          "errors": 259,
+          "shots": 2580,
+          "error_probability": 0.10038759689922483,
+          "standard_error": 0.005916404971437946,
+          "ties_at_half": 0
+        }
+      },
+      "paired_supplement": {
+        "ML_vs_MLE": {
+          "method_only_correct": 96,
+          "mle_only_correct": 18,
+          "both_wrong": 123
+        },
+        "Hybrid_vs_MLE": {
+          "method_only_correct": 83,
+          "mle_only_correct": 6,
+          "both_wrong": 136
+        }
+      },
+      "inference_mode_comparison": [],
+      "elapsed_seconds": 0.4256625830021221
+    },
+    {
+      "id": "d3-Z-lr",
+      "distance": 3,
+      "basis": "Z",
+      "quadrant": "lr",
+      "shots": 2726,
+      "input_features": 164,
+      "data_path": "Data/Distance3/d3_Z_memory_lr.npz",
+      "prediction_file": "d3-Z-lr-predictions.npz",
+      "methods": {
+        "MLE": {
+          "errors": 175,
+          "shots": 2726,
+          "error_probability": 0.06419662509170942,
+          "standard_error": 0.004694458199952575,
+          "ties_at_half": 0
+        },
+        "ML": {
+          "errors": 123,
+          "shots": 2726,
+          "error_probability": 0.04512105649303011,
+          "standard_error": 0.00397558334493135,
+          "ties_at_half": 0
+        },
+        "Hybrid": {
+          "errors": 125,
+          "shots": 2726,
+          "error_probability": 0.04585473220836389,
+          "standard_error": 0.004006234857549618,
+          "ties_at_half": 0
+        },
+        "MLEbare": {
+          "errors": 263,
+          "shots": 2726,
+          "error_probability": 0.0964783565663977,
+          "standard_error": 0.0056548527806556965,
+          "ties_at_half": 0
+        },
+        "MLbare": {
+          "errors": 267,
+          "shots": 2726,
+          "error_probability": 0.09794570799706526,
+          "standard_error": 0.005693064678180013,
+          "ties_at_half": 0
+        },
+        "Hybridbare": {
+          "errors": 250,
+          "shots": 2726,
+          "error_probability": 0.09170946441672778,
+          "standard_error": 0.005527853786142519,
+          "ties_at_half": 0
+        }
+      },
+      "paired_supplement": {
+        "ML_vs_MLE": {
+          "method_only_correct": 73,
+          "mle_only_correct": 21,
+          "both_wrong": 102
+        },
+        "Hybrid_vs_MLE": {
+          "method_only_correct": 59,
+          "mle_only_correct": 9,
+          "both_wrong": 116
+        }
+      },
+      "inference_mode_comparison": [],
+      "elapsed_seconds": 0.38672387500992045
+    },
+    {
+      "id": "d3-Z-ul",
+      "distance": 3,
+      "basis": "Z",
+      "quadrant": "ul",
+      "shots": 2436,
+      "input_features": 164,
+      "data_path": "Data/Distance3/d3_Z_memory_ul.npz",
+      "prediction_file": "d3-Z-ul-predictions.npz",
+      "methods": {
+        "MLE": {
+          "errors": 146,
+          "shots": 2436,
+          "error_probability": 0.05993431855500819,
+          "standard_error": 0.004809259849650397,
+          "ties_at_half": 1
+        },
+        "ML": {
+          "errors": 110,
+          "shots": 2436,
+          "error_probability": 0.0451559934318555,
+          "standard_error": 0.004207123605851004,
+          "ties_at_half": 0
+        },
+        "Hybrid": {
+          "errors": 111,
+          "shots": 2436,
+          "error_probability": 0.04556650246305416,
+          "standard_error": 0.004225295061467407,
+          "ties_at_half": 0
+        },
+        "MLEbare": {
+          "errors": 223,
+          "shots": 2436,
+          "error_probability": 0.09154351395730709,
+          "standard_error": 0.005842883304306214,
+          "ties_at_half": 0
+        },
+        "MLbare": {
+          "errors": 194,
+          "shots": 2436,
+          "error_probability": 0.07963875205254511,
+          "standard_error": 0.005485329786532351,
+          "ties_at_half": 0
+        },
+        "Hybridbare": {
+          "errors": 197,
+          "shots": 2436,
+          "error_probability": 0.0808702791461412,
+          "standard_error": 0.005523879980575752,
+          "ties_at_half": 0
+        }
+      },
+      "paired_supplement": {
+        "ML_vs_MLE": {
+          "method_only_correct": 49,
+          "mle_only_correct": 13,
+          "both_wrong": 97
+        },
+        "Hybrid_vs_MLE": {
+          "method_only_correct": 43,
+          "mle_only_correct": 8,
+          "both_wrong": 103
+        }
+      },
+      "inference_mode_comparison": [],
+      "elapsed_seconds": 0.31376312499924097
+    },
+    {
+      "id": "d3-Z-ur",
+      "distance": 3,
+      "basis": "Z",
+      "quadrant": "ur",
+      "shots": 2349,
+      "input_features": 164,
+      "data_path": "Data/Distance3/d3_Z_memory_ur.npz",
+      "prediction_file": "d3-Z-ur-predictions.npz",
+      "methods": {
+        "MLE": {
+          "errors": 157,
+          "shots": 2349,
+          "error_probability": 0.06683695189442318,
+          "standard_error": 0.00515282716795884,
+          "ties_at_half": 1
+        },
+        "ML": {
+          "errors": 103,
+          "shots": 2349,
+          "error_probability": 0.04384844614729677,
+          "standard_error": 0.0042247300435828165,
+          "ties_at_half": 0
+        },
+        "Hybrid": {
+          "errors": 96,
+          "shots": 2349,
+          "error_probability": 0.040868454661558085,
+          "standard_error": 0.004084996485397586,
+          "ties_at_half": 0
+        },
+        "MLEbare": {
+          "errors": 221,
+          "shots": 2349,
+          "error_probability": 0.0940825883354619,
+          "standard_error": 0.006023618015126015,
+          "ties_at_half": 0
+        },
+        "MLbare": {
+          "errors": 215,
+          "shots": 2349,
+          "error_probability": 0.09152830991911454,
+          "standard_error": 0.005949656768864096,
+          "ties_at_half": 0
+        },
+        "Hybridbare": {
+          "errors": 210,
+          "shots": 2349,
+          "error_probability": 0.08939974457215838,
+          "standard_error": 0.005886952267500219,
+          "ties_at_half": 0
+        }
+      },
+      "paired_supplement": {
+        "ML_vs_MLE": {
+          "method_only_correct": 73,
+          "mle_only_correct": 19,
+          "both_wrong": 84
+        },
+        "Hybrid_vs_MLE": {
+          "method_only_correct": 66,
+          "mle_only_correct": 5,
+          "both_wrong": 91
+        }
+      },
+      "inference_mode_comparison": [],
+      "elapsed_seconds": 0.28454412501014303
+    }
+  ],
+  "table": {
+    "5": {
+      "MLE": {
+        "error_probability": 0.04178293918768067,
+        "lepr": 0.010790009973774717,
+        "lepr_standard_error": 0.0004509134416359668,
+        "lepr_percent": 1.0790009973774717,
+        "lepr_standard_error_percent": 0.045091344163596676,
+        "archive_percent": 1.079,
+        "matches_archive_4dp": true
+      },
+      "ML": {
+        "error_probability": 0.02757440576794551,
+        "lepr": 0.007040934419325684,
+        "lepr_standard_error": 0.0003590973355320068,
+        "lepr_percent": 0.7040934419325684,
+        "lepr_standard_error_percent": 0.03590973355320068,
+        "archive_percent": 0.7041,
+        "matches_archive_4dp": true
+      },
+      "Hybrid": {
+        "error_probability": 0.02444951229289888,
+        "lepr": 0.006227770270074429,
+        "lepr_standard_error": 0.00033685333478418136,
+        "lepr_percent": 0.6227770270074429,
+        "lepr_standard_error_percent": 0.033685333478418136,
+        "archive_percent": 0.6228,
+        "matches_archive_4dp": true
+      },
+      "MLEbare": {
+        "error_probability": 0.07900402622046293,
+        "lepr": 0.021042488314570562,
+        "lepr_standard_error": 0.000646115152463064,
+        "lepr_percent": 2.104248831457056,
+        "lepr_standard_error_percent": 0.0646115152463064,
+        "archive_percent": 2.1042,
+        "matches_archive_4dp": true
+      },
+      "MLbare": {
+        "error_probability": 0.0648765705222078,
+        "lepr": 0.01707396368246067,
+        "lepr_standard_error": 0.000575667046383442,
+        "lepr_percent": 1.7073963682460669,
+        "lepr_standard_error_percent": 0.0575667046383442,
+        "archive_percent": 1.7074,
+        "matches_archive_4dp": true
+      },
+      "Hybridbare": {
+        "error_probability": 0.061524841837639566,
+        "lepr": 0.016146650740846313,
+        "lepr_standard_error": 0.0005582499575425416,
+        "lepr_percent": 1.6146650740846313,
+        "lepr_standard_error_percent": 0.05582499575425416,
+        "archive_percent": 1.6147,
+        "matches_archive_4dp": true
+      }
+    },
+    "3": {
+      "MLE": {
+        "error_probability": 0.06903656241734463,
+        "lepr": 0.018232377142330558,
+        "lepr_standard_error": 0.0004984765933361579,
+        "lepr_percent": 1.8232377142330558,
+        "lepr_standard_error_percent": 0.04984765933361578,
+        "archive_percent": 1.8232,
+        "matches_archive_4dp": true
+      },
+      "ML": {
+        "error_probability": 0.05117841129587358,
+        "lepr": 0.013317267306717895,
+        "lepr_standard_error": 0.00042006753109313197,
+        "lepr_percent": 1.3317267306717895,
+        "lepr_standard_error_percent": 0.0420067531093132,
+        "archive_percent": 1.3317,
+        "matches_archive_4dp": true
+      },
+      "Hybrid": {
+        "error_probability": 0.051283687063123085,
+        "lepr": 0.013345808940361858,
+        "lepr_standard_error": 0.00042054284372867865,
+        "lepr_percent": 1.3345808940361858,
+        "lepr_standard_error_percent": 0.042054284372867866,
+        "archive_percent": 1.3346,
+        "matches_archive_4dp": true
+      },
+      "MLEbare": {
+        "error_probability": 0.09643643939295177,
+        "lepr": 0.026079506004126563,
+        "lepr_standard_error": 0.0006098723021649832,
+        "lepr_percent": 2.6079506004126563,
+        "lepr_standard_error_percent": 0.060987230216498316,
+        "archive_percent": 2.608,
+        "matches_archive_4dp": true
+      },
+      "MLbare": {
+        "error_probability": 0.09342527909648102,
+        "lepr": 0.02519793797695885,
+        "lepr_standard_error": 0.0005975438665145151,
+        "lepr_percent": 2.5197937976958853,
+        "lepr_standard_error_percent": 0.0597543866514515,
+        "archive_percent": 2.5198,
+        "matches_archive_4dp": true
+      },
+      "Hybridbare": {
+        "error_probability": 0.09038869049382184,
+        "lepr": 0.0243138705013628,
+        "lepr_standard_error": 0.000585710446246627,
+        "lepr_percent": 2.43138705013628,
+        "lepr_standard_error_percent": 0.0585710446246627,
+        "archive_percent": 2.4314,
+        "matches_archive_4dp": true
+      }
+    }
+  },
+  "suppression_ratio": {
+    "MLE": {
+      "value": 1.690590689983482,
+      "standard_error": 0.08443822850650647,
+      "d3_mean_corner_lepr": 0.01824149040649245
+    },
+    "ML": {
+      "value": 1.8917295463690864,
+      "standard_error": 0.11344362774161328,
+      "d3_mean_corner_lepr": 0.013319543675085463
+    },
+    "Hybrid": {
+      "value": 2.1432380867890446,
+      "standard_error": 0.13416457106318191,
+      "d3_mean_corner_lepr": 0.013347594438596011
+    },
+    "MLEbare": {
+      "value": 1.239502693048595,
+      "standard_error": 0.04784056608352179,
+      "d3_mean_corner_lepr": 0.026082220934353806
+    },
+    "MLbare": {
+      "value": 1.4763335000299729,
+      "standard_error": 0.060858496958825295,
+      "d3_mean_corner_lepr": 0.025206864562711803
+    },
+    "Hybridbare": {
+      "value": 1.506203835256306,
+      "standard_error": 0.06347260721159217,
+      "d3_mean_corner_lepr": 0.024320147272406792
+    }
+  },
+  "elapsed_seconds": 6.238224707994959
+}

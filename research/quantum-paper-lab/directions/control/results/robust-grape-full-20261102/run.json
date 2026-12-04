@@ -1,0 +1,50 @@
+{
+  "status": "passed",
+  "paper_reproduced": false,
+  "command": [
+    "research/quantum-paper-lab/directions/control/.venv/bin/python",
+    "directions/control/scripts/robust_grape.py",
+    "--output",
+    "directions/control/results/robust-grape-full-20261102",
+    "--iterations",
+    "50000",
+    "--batch",
+    "500",
+    "--initial-candidates",
+    "50",
+    "--nn-segments",
+    "256"
+  ],
+  "config": {
+    "iterations": 50000,
+    "batch": 500,
+    "initial_candidates": 50,
+    "nn_segments": 256,
+    "lr": 0.001,
+    "iq_std": 0.1,
+    "seed": 20261102
+  },
+  "source_sha256": {
+    "robust_grape.py": "7caf12219140d9c8129b7c902f7de063a3e0da058d67314c876db5d25b4f0f79",
+    "robust_gate.py": "de642f8fc8151c5efa9d884de9e04d298000e1a99e72125924580297cdaeb4cc",
+    "robust_gateset.py": "b80e2dfb5c1a8a42757095e85dbf927e91aea5d2704e267932088aab8e170321"
+  },
+  "paper": "doi:10.1103/4zzl-qbsf Appendix E2",
+  "scope": "qubit-stage GRAPE and neural pulses; one seed per setting; no qutrit refinement",
+  "local_choices": [
+    "dimensionless IQ and smoothing units",
+    "IQ N(0,0.1^2) default",
+    "Adam lr=0.001 default",
+    "NN zero biases / three hidden layers",
+    "one seed per setting",
+    "common uniform training detunings, final iteration selection",
+    "NN training discretization and evaluation tolerances"
+  ],
+  "versions": {
+    "python": "3.11.15",
+    "torch": "2.5.1"
+  },
+  "training_seconds_including_search": 15315.159550376004,
+  "wall_seconds": 15337.619582458981,
+  "peak_rss_bytes": 355352576
+}

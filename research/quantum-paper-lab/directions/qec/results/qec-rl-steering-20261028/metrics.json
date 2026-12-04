@@ -1,0 +1,176 @@
+{
+  "paper": "https://arxiv.org/abs/2511.08493",
+  "paper_version": "Nature 655, 879-884 (2026), Fig 5a real-time steering critical drift frequency ~1/150 epochs",
+  "paper_reproduced": false,
+  "scope": "Formal drift-frequency comparison using the integrated qec-rl-lab (pinned third_party) at the disclosed full budget",
+  "lab_revision": "submodule third_party/qec-rl-lab pinned at 1be3efa",
+  "grid": {
+    "periods": [
+      1000,
+      150,
+      75
+    ],
+    "seeds": [
+      17,
+      29
+    ],
+    "entropy": 0.01,
+    "epochs": 1000,
+    "candidates": 50,
+    "cycles_per_candidate": 36000,
+    "budget_cycles_per_run": 1800000000
+  },
+  "primary_metric": "normalized_improvement of sampled observed events: (sampled - fixed) / (oracle - fixed); >0 means RL steering beats the fixed policy (paper Fig 5a level 0)",
+  "cells": {
+    "period1000-seed17": {
+      "normalized_improvement": {
+        "fixed_expected": -0.0,
+        "oracle_expected": 1.0,
+        "mean_expected": 0.989227822272377,
+        "sampled_expected": 0.13174873916165492,
+        "sampled_observed": 0.13168213168563783
+      },
+      "edr": {
+        "fixed_expected": 0.04373043781709974,
+        "oracle_expected": 0.013999596246097763,
+        "mean_expected": 0.014319862155492394,
+        "sampled_expected": 0.03981343692590531,
+        "sampled_observed": 0.039815417222222226
+      },
+      "relative_reduction": {
+        "fixed_expected": 0.0,
+        "oracle_expected": 0.6798660853877032,
+        "mean_expected": 0.6725424470849236,
+        "sampled_expected": 0.08957149954859989,
+        "sampled_observed": 0.08952621538462258
+      },
+      "train_qec_cycles": 1800000000
+    },
+    "period1000-seed29": {
+      "normalized_improvement": {
+        "fixed_expected": -0.0,
+        "oracle_expected": 1.0,
+        "mean_expected": 0.9886963951592336,
+        "sampled_expected": 0.13080371087018072,
+        "sampled_observed": 0.1306222404525532
+      },
+      "edr": {
+        "fixed_expected": 0.04373043781709974,
+        "oracle_expected": 0.013999596246097763,
+        "mean_expected": 0.0143356619307998,
+        "sampled_expected": 0.03984153341231925,
+        "sampled_observed": 0.03984692868055555
+      },
+      "relative_reduction": {
+        "fixed_expected": 0.0,
+        "oracle_expected": 0.6798660853877032,
+        "mean_expected": 0.6721811478138419,
+        "sampled_expected": 0.0889290068634947,
+        "sampled_observed": 0.08880563128104868
+      },
+      "train_qec_cycles": 1800000000
+    },
+    "period150-seed17": {
+      "normalized_improvement": {
+        "fixed_expected": -0.0,
+        "oracle_expected": 1.0,
+        "mean_expected": 0.5810562702805085,
+        "sampled_expected": -0.28088637190071297,
+        "sampled_observed": -0.2809680688389641
+      },
+      "edr": {
+        "fixed_expected": 0.04340880886582688,
+        "oracle_expected": 0.013999596246097763,
+        "mean_expected": 0.026320401469120614,
+        "sampled_expected": 0.051669455899039256,
+        "sampled_observed": 0.051671858541666664
+      },
+      "relative_reduction": {
+        "fixed_expected": 0.0,
+        "oracle_expected": 0.6774941167040684,
+        "mean_expected": 0.39366220458905365,
+        "sampled_expected": -0.19029886442508404,
+        "sampled_observed": -0.19035421362010196
+      },
+      "train_qec_cycles": 1800000000
+    },
+    "period150-seed29": {
+      "normalized_improvement": {
+        "fixed_expected": -0.0,
+        "oracle_expected": 1.0,
+        "mean_expected": 0.559079685498621,
+        "sampled_expected": -0.3039028773776165,
+        "sampled_observed": -0.3039357348202386
+      },
+      "edr": {
+        "fixed_expected": 0.04340880886582688,
+        "oracle_expected": 0.013999596246097763,
+        "mean_expected": 0.02696671552362665,
+        "sampled_expected": 0.05234635320237267,
+        "sampled_observed": 0.052347319513888886
+      },
+      "relative_reduction": {
+        "fixed_expected": 0.0,
+        "oracle_expected": 0.6774941167040684,
+        "mean_expected": 0.3787731976940766,
+        "sampled_expected": -0.20589241147277315,
+        "sampled_observed": -0.20591467219683945
+      },
+      "train_qec_cycles": 1800000000
+    },
+    "period75-seed17": {
+      "normalized_improvement": {
+        "fixed_expected": -0.0,
+        "oracle_expected": 1.0,
+        "mean_expected": -0.04782653400812837,
+        "sampled_expected": -0.892776884955158,
+        "sampled_observed": -0.8927556990021285
+      },
+      "edr": {
+        "fixed_expected": 0.043857555811981856,
+        "oracle_expected": 0.013999596246097763,
+        "mean_expected": 0.045285558530572936,
+        "sampled_expected": 0.07051405194432891,
+        "sampled_observed": 0.070513419375
+      },
+      "relative_reduction": {
+        "fixed_expected": 0.0,
+        "oracle_expected": 0.6807939706874162,
+        "mean_expected": -0.0325600159916104,
+        "sampled_expected": -0.6077971204465644,
+        "sampled_observed": -0.6077826971774787
+      },
+      "train_qec_cycles": 1800000000
+    },
+    "period75-seed29": {
+      "normalized_improvement": {
+        "fixed_expected": -0.0,
+        "oracle_expected": 1.0,
+        "mean_expected": -0.05345962122374147,
+        "sampled_expected": -0.8941228455003479,
+        "sampled_observed": -0.8941184707361965
+      },
+      "edr": {
+        "fixed_expected": 0.043857555811981856,
+        "oracle_expected": 0.013999596246097763,
+        "mean_expected": 0.045453751020887806,
+        "sampled_expected": 0.07055423957986448,
+        "sampled_observed": 0.07055410895833333
+      },
+      "relative_reduction": {
+        "fixed_expected": 0.0,
+        "oracle_expected": 0.6807939706874162,
+        "mean_expected": -0.03639498780435613,
+        "sampled_expected": -0.6087134422705129,
+        "sampled_observed": -0.6087104639574554
+      },
+      "train_qec_cycles": 1800000000
+    }
+  },
+  "per_run_records": "results/qec-rl-steering-20261028/runs",
+  "interpretation": "Periods 1000 and 150 sit below, 75 above the reported ~1/150 critical frequency: improvement should be positive for the former and collapse for the latter.",
+  "elapsed_seconds": 17.793397749999713,
+  "limitations": [
+    "Independent lab model (Qiskit d=3 reconstruction, quadratic control landscape), not the Willow device; EDR/LER absolute values are not comparable to the experiment, only the critical-frequency behavior."
+  ]
+}

@@ -1,0 +1,53 @@
+{
+  "created_at": "2026-11-03T17:45:14.410139+00:00",
+  "command": [
+    "scripts/diagnose_measurement_policy.py",
+    "results/measurement-ghz4-cpl06-20261103"
+  ],
+  "task": "ghz4",
+  "completed_updates": 20000,
+  "evaluation_seed": 100042,
+  "episodes": 1000,
+  "source_sha256": {
+    "settings.json": "be2fea30a592033a878f0395fc579e559b5375bef9da878b41614273dd2341e8",
+    "checkpoint.msgpack": "874e11ea05d7b1903aecbbbb8123ea77568b75052d46a812702e463d80e8411c",
+    "evaluation.npz": "9f328ec634abda5ea2c18707ff7e344365340bb87c3d44925d3cfcb5502ec2f1"
+  },
+  "sampled_replay_max_abs_difference": {
+    "control": 0.0,
+    "energy": 0.0,
+    "fidelity": 0.0,
+    "reward": 0.0
+  },
+  "groups": {
+    "all": {
+      "sampled": {
+        "episodes": 1000,
+        "energy_mean": -2.9898505833148956,
+        "fidelity_mean": 0.4982448537945747,
+        "fidelity_sd": 0.0015036048138658534,
+        "fidelity_median": 0.4986149072647095,
+        "below_50_count": 1000,
+        "above_99_count": 0
+      },
+      "mean_action": {
+        "episodes": 1000,
+        "energy_mean": -2.995809031486511,
+        "fidelity_mean": 0.49931882879137995,
+        "fidelity_sd": 0.0003265249250429289,
+        "fidelity_median": 0.4993070811033249,
+        "below_50_count": 1000,
+        "above_99_count": 0
+      },
+      "paired_fidelity_change_mean": 0.001073974996805191,
+      "paired_fidelity_change_se": 4.753000505118746e-05
+    }
+  },
+  "interpretation": "Frozen final checkpoint; paired local evaluation sensitivity, not an author setting.",
+  "limitations": [
+    "The author evaluation action rule is not specified.",
+    "Both modes share initial states and Gaussian draws, but observations change with actions.",
+    "The paired standard error excludes training-seed variability.",
+    "Primary evaluation and checkpoint are unchanged; no selection or new training."
+  ]
+}

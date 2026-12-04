@@ -1,0 +1,329 @@
+{
+  "experiments": [
+    {
+      "id": "rearrangement-minimax",
+      "direction": "rearrangement",
+      "environment": ".venv-rl",
+      "script": "scripts/run_minimax.py",
+      "scope": "AAAI 2026 MMH 两阶段匹配，与欧氏距离和/平方和在相同自建初态上比较"
+    },
+    {
+      "id": "rearrangement-minimax-transport",
+      "direction": "rearrangement",
+      "environment": ".venv-rl",
+      "script": "scripts/run_minimax_transport.py",
+      "scope": "复用已存 MMH/距离和/平方和分配，补算同步直线间距和论文损耗预测，不重新匹配"
+    },
+    {
+      "id": "rearrangement-tetris",
+      "direction": "rearrangement",
+      "environment": ".venv-rl",
+      "script": "scripts/run_tetris.py",
+      "scope": "第三方 Tetris 行列并行规划，按论文位移定义与同输入 SciPy 顺序距离对照",
+      "upstream": {
+        "url": "https://github.com/tim4431/aod_vs_ripa.git",
+        "commit": "659a4de322a66cb072fe46df3c7ac2c5fb3f8e9a",
+        "license": "MIT"
+      }
+    },
+    {
+      "id": "rearrangement-tetris-transport",
+      "direction": "rearrangement",
+      "environment": ".venv-rl",
+      "script": "scripts/run_tetris_transport.py",
+      "scope": "复用已归档 Tetris 计划，分析连续间距、多余原子阻挡与运动段时间"
+    },
+    {
+      "id": "qec-mwpm",
+      "direction": "qec",
+      "script": "scripts/run_mwpm.py",
+      "scope": "Stim 表面码与 PyMatching 真实逻辑错误率对照"
+    },
+    {
+      "id": "imaging-detection",
+      "direction": "imaging-readout",
+      "script": "scripts/run_detection.py",
+      "scope": "五种传统原子检测方法，独立合成校准集和测试集"
+    },
+    {
+      "id": "control-cavity",
+      "direction": "control",
+      "script": "scripts/run_cavity.py",
+      "scope": "作者冻结腔冷却控制器与原始数据摘要，小样本仿真",
+      "upstream": {
+        "url": "https://github.com/math2peters/deep_RL_cavity_feedback_cooling.git",
+        "commit": "ad938ca8c7643891f7e21e0e93caba17471b89c9",
+        "license": "MIT"
+      }
+    },
+    {
+      "id": "compilation-tket",
+      "direction": "compilation",
+      "script": "scripts/run_tket.py",
+      "scope": "三种 tket 优化 pass 的电路等价性和门数对照"
+    },
+    {
+      "id": "imaging-hologram",
+      "direction": "imaging-readout",
+      "script": "scripts/run_hologram.py",
+      "scope": "slmsuite 的 GS/WGS 光镊相位优化"
+    },
+    {
+      "id": "control-rydberg",
+      "direction": "control",
+      "script": "scripts/run_rydberg.py",
+      "scope": "Pulser 单/双原子仿真和 SciPy 脉冲优化"
+    },
+    {
+      "id": "qec-graphqec",
+      "direction": "qec",
+      "script": "scripts/run_graphqec.py",
+      "scope": "GraphQEC 作者 BB72 电路和 BP+OSD 对照",
+      "upstream": {
+        "url": "https://github.com/Fadelis98/graphqec-paper.git",
+        "commit": "51c40743d9cb83a468c4512e34752ea807f1ce21",
+        "license": "MIT"
+      }
+    },
+    {
+      "id": "compilation-rlions",
+      "direction": "compilation",
+      "script": "scripts/run_rlions.py",
+      "scope": "RLIonS 作者离子阱环境、动作、编码器和门深度测试",
+      "upstream": {
+        "url": "https://github.com/m-schier/rlions.git",
+        "commit": "0ff54cb1252b3fda1a7024ac42c8ca355c486d01",
+        "license": "AGPL-3.0-or-later"
+      }
+    },
+    {
+      "id": "rearrangement-ppo",
+      "direction": "rearrangement",
+      "environment": ".venv-rl",
+      "script": "scripts/run_ppo.py",
+      "scope": "SB3 PPO 论文参考环境、短程训练与留出初态评估"
+    },
+    {
+      "id": "rearrangement-ppo-comparison",
+      "direction": "rearrangement",
+      "environment": ".venv-rl",
+      "script": "scripts/run_ppo_comparison.py",
+      "scope": "复用已有 PPO 权重续训、按论文口径评估，并与 SciPy 定向匹配和相邻移动调度对照"
+    },
+    {
+      "id": "rearrangement-ppo-method-comparison",
+      "direction": "rearrangement",
+      "environment": ".venv-rl",
+      "script": "scripts/run_ppo_method_comparison.py",
+      "scope": "同一权重和Adam状态、相同预算，对照argmax采集与一步TD价值目标，并检查BatchNorm模式差异"
+    },
+    {
+      "id": "control-optimizers",
+      "direction": "control",
+      "script": "scripts/run_optimizers.py",
+      "scope": "六种现成优化器，统一调用预算的合成函数对照"
+    },
+    {
+      "id": "rearrangement-assignment",
+      "direction": "rearrangement",
+      "environment": ".venv-rl",
+      "script": "scripts/run_assignment.py",
+      "scope": "SciPy 矩形最小费用匹配，保留原子不足输入"
+    },
+    {
+      "id": "imaging-projection",
+      "direction": "imaging-readout",
+      "script": "scripts/run_projection.py",
+      "scope": "CAPS 现成投影构建与 C++ 图像重建，同一独立测试集",
+      "upstream": {
+        "url": "https://github.com/caps-tum/neutral-atom-image-analysis.git",
+        "commit": "149c7965b3ce81610ecca57af681e80b834c0df6",
+        "license": "LGPL-3.0 (LICENSE); setup.py incorrectly says MIT"
+      }
+    },
+    {
+      "id": "rearrangement-tetris-timing",
+      "direction": "rearrangement",
+      "environment": ".venv-rl",
+      "script": "scripts/run_tetris_timing.py",
+      "scope": "复用已归档 Tetris 计划与独立分配，按原文 §III 常数换算顺序串行与 Tetris 时间对照及规模标度"
+    },
+    {
+      "id": "rearrangement-ppm",
+      "direction": "rearrangement",
+      "environment": ".venv-rl",
+      "script": "scripts/run_ppm.py",
+      "scope": "PPM 参考实现：论文条件方形/矩形源蒙特卡洛与归档 Tetris 同输入对照"
+    },
+    {
+      "id": "rearrangement-cnn-assignment",
+      "direction": "rearrangement",
+      "environment": ".venv-rl",
+      "script": "scripts/run_cnn_assignment.py",
+      "scope": "CNN 分配参考实现：SciPy Hungarian 标签、数位拆分编码、小型 CNN 训练与论文口径评估"
+    },
+    {
+      "id": "rearrangement-hologram-ai",
+      "direction": "rearrangement",
+      "environment": ".venv-rl",
+      "script": "scripts/run_hologram_ai.py",
+      "scope": "修正的Fig.3参考流程：公开WGS-Leonardo、8×网格/中心裁剪、教师相位编码、CNN与相位型传播；配置差异另列"
+    },
+    {
+      "id": "qec-neural-decoders",
+      "direction": "qec",
+      "environment": ".venv",
+      "script": "scripts/run_neural_decoders.py",
+      "scope": "神经解码器软件基准：Stim 表面码数据上四类网络的数据规模扫描、MWPM 同集对照与 PTQ 探针"
+    },
+    {
+      "id": "imaging-atom-detection",
+      "direction": "imaging-readout",
+      "environment": ".venv",
+      "script": "scripts/run_atom_detection.py",
+      "scope": "原子检测算法对比的本地模拟：ROI/Wiener/RL/加权 Gauss-Newton 的 FP/FN、方差与运行时间对照"
+    },
+    {
+      "id": "qec-rl-steering",
+      "direction": "qec",
+      "environment": "third_party/qec-rl-lab/.venv（须 OMP_NUM_THREADS=1）",
+      "script": "scripts/run_qec_rl_steering.py",
+      "scope": "用归入的 qec-rl-lab 跑论文 Fig 5a 漂移频率对照（全文预算 1.8e9 周期/运行）"
+    },
+    {
+      "id": "control-optimizer-benchmark",
+      "direction": "control",
+      "script": "scripts/run_optimizer_benchmark.py",
+      "scope": "六类现成优化器：10/18 维 × 两档本地噪声 × 10 重复 × 400 次调用，区分最佳观测与推荐点真值"
+    },
+    {
+      "id": "compilation-adaptive",
+      "direction": "compilation",
+      "environment": ".venv-rl",
+      "script": "scripts/run_adaptive_compilation.py",
+      "scope": "作者 pass/奖励/搜索 + 本地 SB3 PPO/GINE 小规模训练和同集编译对照",
+      "upstream": {
+        "url": "https://github.com/Quantinuum/rl-for-adaptive-circuit-optimisation.git",
+        "commit": "6d6ad91fda4a95eebeae0b2ce748747042cdfcbc",
+        "license": "not declared"
+      }
+    },
+    {
+      "id": "control-rydberg-iu",
+      "direction": "control",
+      "environment": ".venv",
+      "script": "scripts/run_rydberg_control.py",
+      "scope": "四能级里德堡 CNOT：SB3-Contrib TRPO 的 IU/TU 两种子短训练与完整主方程重算"
+    },
+    {
+      "id": "control-rydberg-diagnostics",
+      "direction": "control",
+      "environment": ".venv",
+      "script": "scripts/run_rydberg_diagnostics.py",
+      "scope": "里德堡 IU 零驱动原因分析：动作边界、随机执行、中途峰值及初始幅度/惩罚单因素对照"
+    },
+    {
+      "id": "control-rydberg-pulse-search",
+      "direction": "control",
+      "environment": ".venv",
+      "script": "scripts/run_rydberg_pulse_search.py",
+      "scope": "同模型里德堡平滑脉冲搜索：复用 CMA-ES，对照原始回报与四基态目标，各两种子和 1024 次调用"
+    },
+    {
+      "id": "control-rydberg-exploration",
+      "direction": "control",
+      "environment": ".venv",
+      "script": "scripts/run_rydberg_exploration.py",
+      "scope": "里德堡 IU 首批回报/梯度拆解，复用原训练并对照初始探索标准差 0.3 的两种子短训练"
+    },
+    {
+      "id": "control-rydberg-gate-objective",
+      "direction": "control",
+      "environment": ".venv",
+      "script": "scripts/run_rydberg_gate_objective.py",
+      "scope": "复用14条里德堡旧脉冲与零驱动，计算保留泄漏的完整过程、Haar平均指标和假想相位修正"
+    },
+    {
+      "id": "control-rydberg-objective-training",
+      "direction": "control",
+      "environment": ".venv",
+      "script": "scripts/run_rydberg_objective_training.py",
+      "scope": "复用原 IU 训练，对照只替换末端 Haar 完整门目标的两种子等预算训练"
+    },
+    {
+      "id": "control-rydberg-correction-cost",
+      "direction": "control",
+      "environment": ".venv",
+      "script": "scripts/run_rydberg_correction_cost.py",
+      "scope": "复用旧修正脉冲，三档缩时时长与两种目标各257次调用，比较完整门保真度、泄漏及占据代价"
+    },
+    {
+      "id": "control-rydberg-phase-correction",
+      "direction": "control",
+      "environment": ".venv",
+      "script": "scripts/run_rydberg_phase_correction.py",
+      "scope": "复用两条旧里德堡脉冲，追加受限控制段；对照同等等待，计入完整主方程、额外时长和衰减"
+    },
+    {
+      "id": "control-rydberg-training-tradeoff",
+      "direction": "control",
+      "environment": ".venv",
+      "script": "scripts/run_rydberg_training_tradeoff.py",
+      "scope": "固定 Haar 目标与真实衰减，四档占据惩罚权重各两种子等预算训练；复用权重1归档"
+    },
+    {
+      "id": "control-rydberg-warm-start",
+      "direction": "control",
+      "environment": ".venv",
+      "script": "scripts/run_rydberg_warm_start.py",
+      "scope": "旧好脉冲与零脉冲各配两档探索、两个种子，零初始化残差 TRPO 等预算训练，比较起点与最终完整门效果"
+    },
+    {
+      "id": "control-rydberg-leakage",
+      "direction": "control",
+      "environment": ".venv",
+      "script": "scripts/run_rydberg_leakage.py",
+      "scope": "两个归档好脉冲、原目标与末端泄漏惩罚、两个学习种子的八组固定预算训练；比较完整门效果、泄漏及占据代价"
+    },
+    {
+      "id": "control-rydberg-leakage-stability",
+      "direction": "control",
+      "environment": ".venv",
+      "script": "scripts/run_rydberg_leakage_stability.py",
+      "scope": "固定两起点与λ0/10，新增学习种子2–5共16次训练；旧种子只读复用，按起点配对报告泄漏改善与门效果波动"
+    },
+    {
+      "id": "control-rydberg-fidelity-guard",
+      "direction": "control",
+      "environment": ".venv",
+      "script": "scripts/run_rydberg_fidelity_guard.py",
+      "scope": "复用已查看种子的原目标与泄漏惩罚基线，八次等训练步数的保真度保护对照；记录被拒绝的更新、最终门效果、泄漏及额外重放成本"
+    },
+    {
+      "id": "qec-neutral-atom-decoding",
+      "direction": "qec",
+      "environment": ".venv",
+      "script": "scripts/neutral_atom_decode.py",
+      "scope": "作者公开权重重算四轮中性原子存储解码；缓存 MLE 同数据对照"
+    },
+    {
+      "id": "qec-neutral-atom-decoding-cost",
+      "direction": "qec",
+      "environment": ".venv",
+      "script": "scripts/neutral_atom_decode_cost.py",
+      "scope": "固定作者模型前缀比较LEPR、CPU热推理与存储；MLE仅缓存，属于本地扩展"
+    },
+    {
+      "id": "qec-snowflake-stream",
+      "direction": "qec",
+      "environment": ".venv-snowflake",
+      "script": "scripts/snowflake_stream.py",
+      "scope": "Snowflake 作者逐轮解码与原 FM(UF) 基线；小码距连续流、底层输出和 Python 仿真成本",
+      "upstream": {
+        "url": "https://github.com/timchan0/localuf.git",
+        "commit": "daf81a10ed5d201c0bcaf6a1d5cdc6563a06b96c",
+        "license": "MIT"
+      }
+    }
+  ]
+}

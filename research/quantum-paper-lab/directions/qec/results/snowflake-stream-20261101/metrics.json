@@ -1,0 +1,693 @@
+{
+  "scope": "author_code_small_grid_streaming",
+  "paper_reproduced": false,
+  "upstream_commit": "daf81a10ed5d201c0bcaf6a1d5cdc6563a06b96c",
+  "script_sha256": "59aa2aa2be2fd5cf00f172dcc57ac5ad817c0c053b9090a2ff655362d4202d3f",
+  "protocol_sha256": "53e888b083b8e699f46ad5a6b37cd23a8ec0c3e6b9bd64067d6766dcb24d5d48",
+  "python": "3.11.15",
+  "platform": "macOS-26.4.1-arm64-i386-64bit",
+  "pythonhashseed": "0",
+  "model": "unrotated surface Z memory; circuit-level balanced; demolition=False; monolingual=False",
+  "snowflake": {
+    "schedule": "2:1",
+    "merger": "slow",
+    "unrooter": "full",
+    "time_only": "all"
+  },
+  "main_metric": "logical flips / (noisy measurement rounds / d)",
+  "steady_groups_per_stream": 10000,
+  "seed_labels": [
+    101,
+    102,
+    103
+  ],
+  "statistical_scope": "independent seeded streams; descriptive SD, no independent-shot confidence interval",
+  "timing_scope": "Python simulation including sampling, decoding, counting, warmup and flush; excluding construction/import/install",
+  "records": [
+    {
+      "method": "Snowflake",
+      "distance": 3,
+      "p": 0.005,
+      "seed": 30101,
+      "steady_groups": 10000,
+      "logical_flips": 261,
+      "denominator_d_round_groups": 10002.0,
+      "noisy_rounds": 30006.0,
+      "flip_frequency_per_d_rounds": 0.026094781043791242,
+      "setup_wall_seconds": 0.0006950830284040421,
+      "setup_cpu_seconds": 0.0006949999999998902,
+      "simulation_wall_seconds": 5.257482708024327,
+      "simulation_cpu_seconds": 5.249347,
+      "process_peak_rss_bytes": 232685568,
+      "wall_seconds_per_noisy_round": 0.00017521438072466597,
+      "author_returned_all_timesteps_per_d_rounds": {
+        "mean": 15.3886,
+        "min": 12,
+        "max": 42,
+        "count": 10000
+      },
+      "decode_calls_including_cleanse": 30012,
+      "seed_label": 101
+    },
+    {
+      "method": "FM(UF)",
+      "distance": 3,
+      "p": 0.005,
+      "seed": 1030101,
+      "steady_groups": 10000,
+      "logical_flips": 327,
+      "denominator_d_round_groups": 10002.0,
+      "noisy_rounds": 30006.0,
+      "flip_frequency_per_d_rounds": 0.03269346130773845,
+      "setup_wall_seconds": 0.0007327079947572201,
+      "setup_cpu_seconds": 0.0007330000000003167,
+      "simulation_wall_seconds": 1.821360291010933,
+      "simulation_cpu_seconds": 1.8206829999999998,
+      "process_peak_rss_bytes": 232947712,
+      "wall_seconds_per_noisy_round": 6.069986972641915e-05,
+      "seed_label": 101
+    },
+    {
+      "method": "Snowflake",
+      "distance": 3,
+      "p": 0.005,
+      "seed": 30102,
+      "steady_groups": 10000,
+      "logical_flips": 266,
+      "denominator_d_round_groups": 10002.0,
+      "noisy_rounds": 30006.0,
+      "flip_frequency_per_d_rounds": 0.02659468106378724,
+      "setup_wall_seconds": 0.0007124590047169477,
+      "setup_cpu_seconds": 0.0007120000000000459,
+      "simulation_wall_seconds": 5.13010187499458,
+      "simulation_cpu_seconds": 5.12768,
+      "process_peak_rss_bytes": 233062400,
+      "wall_seconds_per_noisy_round": 0.0001709692019927541,
+      "author_returned_all_timesteps_per_d_rounds": {
+        "mean": 15.382,
+        "min": 12,
+        "max": 34,
+        "count": 10000
+      },
+      "decode_calls_including_cleanse": 30012,
+      "seed_label": 102
+    },
+    {
+      "method": "FM(UF)",
+      "distance": 3,
+      "p": 0.005,
+      "seed": 1030102,
+      "steady_groups": 10000,
+      "logical_flips": 294,
+      "denominator_d_round_groups": 10002.0,
+      "noisy_rounds": 30006.0,
+      "flip_frequency_per_d_rounds": 0.029394121175764846,
+      "setup_wall_seconds": 0.0010559169750194997,
+      "setup_cpu_seconds": 0.001056000000000168,
+      "simulation_wall_seconds": 2.0734335420129355,
+      "simulation_cpu_seconds": 1.9936320000000016,
+      "process_peak_rss_bytes": 233160704,
+      "wall_seconds_per_noisy_round": 6.910063127417635e-05,
+      "seed_label": 102
+    },
+    {
+      "method": "Snowflake",
+      "distance": 3,
+      "p": 0.005,
+      "seed": 30103,
+      "steady_groups": 10000,
+      "logical_flips": 285,
+      "denominator_d_round_groups": 10002.0,
+      "noisy_rounds": 30006.0,
+      "flip_frequency_per_d_rounds": 0.028494301139772044,
+      "setup_wall_seconds": 0.0007612500048708171,
+      "setup_cpu_seconds": 0.0007619999999999294,
+      "simulation_wall_seconds": 5.194613458006643,
+      "simulation_cpu_seconds": 5.191575,
+      "process_peak_rss_bytes": 233275392,
+      "wall_seconds_per_noisy_round": 0.00017311915810193438,
+      "author_returned_all_timesteps_per_d_rounds": {
+        "mean": 15.3552,
+        "min": 12,
+        "max": 34,
+        "count": 10000
+      },
+      "decode_calls_including_cleanse": 30012,
+      "seed_label": 103
+    },
+    {
+      "method": "FM(UF)",
+      "distance": 3,
+      "p": 0.005,
+      "seed": 1030103,
+      "steady_groups": 10000,
+      "logical_flips": 329,
+      "denominator_d_round_groups": 10002.0,
+      "noisy_rounds": 30006.0,
+      "flip_frequency_per_d_rounds": 0.03289342131573685,
+      "setup_wall_seconds": 0.0007019579934421927,
+      "setup_cpu_seconds": 0.0007009999999993966,
+      "simulation_wall_seconds": 1.8001063329866156,
+      "simulation_cpu_seconds": 1.7996429999999997,
+      "process_peak_rss_bytes": 233488384,
+      "wall_seconds_per_noisy_round": 5.9991546123662456e-05,
+      "seed_label": 103
+    },
+    {
+      "method": "Snowflake",
+      "distance": 5,
+      "p": 0.005,
+      "seed": 50101,
+      "steady_groups": 10000,
+      "logical_flips": 233,
+      "denominator_d_round_groups": 10002.0,
+      "noisy_rounds": 50010.0,
+      "flip_frequency_per_d_rounds": 0.023295340931813638,
+      "setup_wall_seconds": 0.003215916018234566,
+      "setup_cpu_seconds": 0.003216000000001884,
+      "simulation_wall_seconds": 49.897301332995994,
+      "simulation_cpu_seconds": 49.86878899999999,
+      "process_peak_rss_bytes": 234291200,
+      "wall_seconds_per_noisy_round": 0.000997746477364447,
+      "author_returned_all_timesteps_per_d_rounds": {
+        "mean": 37.3984,
+        "min": 20,
+        "max": 89,
+        "count": 10000
+      },
+      "decode_calls_including_cleanse": 50020,
+      "seed_label": 101
+    },
+    {
+      "method": "FM(UF)",
+      "distance": 5,
+      "p": 0.005,
+      "seed": 1050101,
+      "steady_groups": 10000,
+      "logical_flips": 325,
+      "denominator_d_round_groups": 10002.0,
+      "noisy_rounds": 50010.0,
+      "flip_frequency_per_d_rounds": 0.03249350129974005,
+      "setup_wall_seconds": 0.0032637499971315265,
+      "setup_cpu_seconds": 0.003264999999998963,
+      "simulation_wall_seconds": 9.658118999999715,
+      "simulation_cpu_seconds": 9.651342999999997,
+      "process_peak_rss_bytes": 235454464,
+      "wall_seconds_per_noisy_round": 0.0001931237552489445,
+      "seed_label": 101
+    },
+    {
+      "method": "Snowflake",
+      "distance": 5,
+      "p": 0.005,
+      "seed": 50102,
+      "steady_groups": 10000,
+      "logical_flips": 235,
+      "denominator_d_round_groups": 10002.0,
+      "noisy_rounds": 50010.0,
+      "flip_frequency_per_d_rounds": 0.023495300939812037,
+      "setup_wall_seconds": 0.002916958008427173,
+      "setup_cpu_seconds": 0.002917999999993981,
+      "simulation_wall_seconds": 50.830202417011606,
+      "simulation_cpu_seconds": 50.592900000000014,
+      "process_peak_rss_bytes": 235651072,
+      "wall_seconds_per_noisy_round": 0.0010164007681865948,
+      "author_returned_all_timesteps_per_d_rounds": {
+        "mean": 37.3648,
+        "min": 20,
+        "max": 89,
+        "count": 10000
+      },
+      "decode_calls_including_cleanse": 50020,
+      "seed_label": 102
+    },
+    {
+      "method": "FM(UF)",
+      "distance": 5,
+      "p": 0.005,
+      "seed": 1050102,
+      "steady_groups": 10000,
+      "logical_flips": 292,
+      "denominator_d_round_groups": 10002.0,
+      "noisy_rounds": 50010.0,
+      "flip_frequency_per_d_rounds": 0.029194161167766446,
+      "setup_wall_seconds": 0.003178416984155774,
+      "setup_cpu_seconds": 0.0031779999999912434,
+      "simulation_wall_seconds": 9.57457120800973,
+      "simulation_cpu_seconds": 9.569457,
+      "process_peak_rss_bytes": 236765184,
+      "wall_seconds_per_noisy_round": 0.00019145313353348788,
+      "seed_label": 102
+    },
+    {
+      "method": "Snowflake",
+      "distance": 5,
+      "p": 0.005,
+      "seed": 50103,
+      "steady_groups": 10000,
+      "logical_flips": 216,
+      "denominator_d_round_groups": 10002.0,
+      "noisy_rounds": 50010.0,
+      "flip_frequency_per_d_rounds": 0.021595680863827234,
+      "setup_wall_seconds": 0.003137583000352606,
+      "setup_cpu_seconds": 0.0031380000000069685,
+      "simulation_wall_seconds": 51.1841642090003,
+      "simulation_cpu_seconds": 51.129875999999996,
+      "process_peak_rss_bytes": 236912640,
+      "wall_seconds_per_noisy_round": 0.0010234785884623136,
+      "author_returned_all_timesteps_per_d_rounds": {
+        "mean": 37.19,
+        "min": 20,
+        "max": 122,
+        "count": 10000
+      },
+      "decode_calls_including_cleanse": 50020,
+      "seed_label": 103
+    },
+    {
+      "method": "FM(UF)",
+      "distance": 5,
+      "p": 0.005,
+      "seed": 1050103,
+      "steady_groups": 10000,
+      "logical_flips": 325,
+      "denominator_d_round_groups": 10002.0,
+      "noisy_rounds": 50010.0,
+      "flip_frequency_per_d_rounds": 0.03249350129974005,
+      "setup_wall_seconds": 0.0033978749997913837,
+      "setup_cpu_seconds": 0.003398000000004231,
+      "simulation_wall_seconds": 9.773285125003895,
+      "simulation_cpu_seconds": 9.765882000000005,
+      "process_peak_rss_bytes": 236912640,
+      "wall_seconds_per_noisy_round": 0.00019542661717664256,
+      "seed_label": 103
+    }
+  ],
+  "summaries": [
+    {
+      "distance": 3,
+      "p": 0.005,
+      "method": "Snowflake",
+      "logical_flips": 812,
+      "denominator_d_round_groups": 30006.0,
+      "flip_frequency_per_d_rounds": 0.02706125441578351,
+      "between_stream_sd": 0.0012659747992549869,
+      "streams": 3,
+      "simulation_wall_seconds": 15.58219804102555,
+      "simulation_cpu_seconds": 15.568602
+    },
+    {
+      "distance": 3,
+      "p": 0.005,
+      "method": "FM(UF)",
+      "logical_flips": 950,
+      "denominator_d_round_groups": 30006.0,
+      "flip_frequency_per_d_rounds": 0.031660334599746716,
+      "between_stream_sd": 0.0019651433697001363,
+      "streams": 3,
+      "simulation_wall_seconds": 5.694900166010484,
+      "simulation_cpu_seconds": 5.613958000000001
+    },
+    {
+      "distance": 5,
+      "p": 0.005,
+      "method": "Snowflake",
+      "logical_flips": 684,
+      "denominator_d_round_groups": 30006.0,
+      "flip_frequency_per_d_rounds": 0.022795440911817635,
+      "between_stream_sd": 0.0010438218865137525,
+      "streams": 3,
+      "simulation_wall_seconds": 151.9116679590079,
+      "simulation_cpu_seconds": 151.591565
+    },
+    {
+      "distance": 5,
+      "p": 0.005,
+      "method": "FM(UF)",
+      "logical_flips": 942,
+      "denominator_d_round_groups": 30006.0,
+      "flip_frequency_per_d_rounds": 0.03139372125574885,
+      "between_stream_sd": 0.0019048749133430973,
+      "streams": 3,
+      "simulation_wall_seconds": 29.00597533301334,
+      "simulation_cpu_seconds": 28.986682000000002
+    }
+  ],
+  "trace": {
+    "distance": 3,
+    "p": 0.005,
+    "seed": 4242,
+    "steady_groups": 10,
+    "window_height": 3,
+    "decode_calls": 42,
+    "logical_flips": 0,
+    "denominator_d_round_groups": 12.0,
+    "final_defects": 0,
+    "nonzero_floor_outputs": 7,
+    "syndrome_only_replay_matches": true,
+    "floor_edge_order": [
+      [
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          1
+        ]
+      ],
+      [
+        [
+          0,
+          1,
+          0
+        ],
+        [
+          0,
+          1,
+          1
+        ]
+      ],
+      [
+        [
+          1,
+          0,
+          0
+        ],
+        [
+          1,
+          0,
+          1
+        ]
+      ],
+      [
+        [
+          1,
+          1,
+          0
+        ],
+        [
+          1,
+          1,
+          1
+        ]
+      ],
+      [
+        [
+          2,
+          0,
+          0
+        ],
+        [
+          2,
+          0,
+          1
+        ]
+      ],
+      [
+        [
+          2,
+          1,
+          0
+        ],
+        [
+          2,
+          1,
+          1
+        ]
+      ],
+      [
+        [
+          0,
+          0,
+          1
+        ],
+        [
+          1,
+          0,
+          0
+        ]
+      ],
+      [
+        [
+          0,
+          1,
+          1
+        ],
+        [
+          1,
+          1,
+          0
+        ]
+      ],
+      [
+        [
+          1,
+          0,
+          1
+        ],
+        [
+          2,
+          0,
+          0
+        ]
+      ],
+      [
+        [
+          1,
+          1,
+          1
+        ],
+        [
+          2,
+          1,
+          0
+        ]
+      ],
+      [
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          1,
+          1
+        ]
+      ],
+      [
+        [
+          1,
+          0,
+          0
+        ],
+        [
+          1,
+          1,
+          1
+        ]
+      ],
+      [
+        [
+          2,
+          0,
+          0
+        ],
+        [
+          2,
+          1,
+          1
+        ]
+      ],
+      [
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          1,
+          1,
+          1
+        ]
+      ],
+      [
+        [
+          1,
+          0,
+          0
+        ],
+        [
+          2,
+          1,
+          1
+        ]
+      ],
+      [
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          1,
+          0,
+          0
+        ]
+      ],
+      [
+        [
+          0,
+          1,
+          0
+        ],
+        [
+          1,
+          1,
+          0
+        ]
+      ],
+      [
+        [
+          1,
+          0,
+          0
+        ],
+        [
+          2,
+          0,
+          0
+        ]
+      ],
+      [
+        [
+          1,
+          1,
+          0
+        ],
+        [
+          2,
+          1,
+          0
+        ]
+      ],
+      [
+        [
+          0,
+          -1,
+          0
+        ],
+        [
+          0,
+          0,
+          0
+        ]
+      ],
+      [
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          1,
+          0
+        ]
+      ],
+      [
+        [
+          0,
+          1,
+          0
+        ],
+        [
+          0,
+          2,
+          0
+        ]
+      ],
+      [
+        [
+          1,
+          -1,
+          0
+        ],
+        [
+          1,
+          0,
+          0
+        ]
+      ],
+      [
+        [
+          1,
+          0,
+          0
+        ],
+        [
+          1,
+          1,
+          0
+        ]
+      ],
+      [
+        [
+          1,
+          1,
+          0
+        ],
+        [
+          1,
+          2,
+          0
+        ]
+      ],
+      [
+        [
+          2,
+          -1,
+          0
+        ],
+        [
+          2,
+          0,
+          0
+        ]
+      ],
+      [
+        [
+          2,
+          0,
+          0
+        ],
+        [
+          2,
+          1,
+          0
+        ]
+      ],
+      [
+        [
+          2,
+          1,
+          0
+        ],
+        [
+          2,
+          2,
+          0
+        ]
+      ]
+    ],
+    "floor_semantics": "correction bits about to drop, before loading this input; graph edges, not physical gate commands",
+    "all_minus_merging_per_call": [
+      4
+    ],
+    "trace_path": "round-trace.jsonl"
+  },
+  "process_peak_rss_bytes": 236912640
+}

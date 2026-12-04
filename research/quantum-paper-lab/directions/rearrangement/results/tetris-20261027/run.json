@@ -1,0 +1,81 @@
+{
+  "experiment": {
+    "id": "rearrangement-tetris",
+    "direction": "rearrangement",
+    "environment": ".venv-rl",
+    "script": "scripts/run_tetris.py",
+    "scope": "第三方 Tetris 行列并行规划，按论文位移定义与同输入 SciPy 顺序距离对照",
+    "upstream": {
+      "url": "https://github.com/tim4431/aod_vs_ripa.git",
+      "commit": "659a4de322a66cb072fe46df3c7ac2c5fb3f8e9a",
+      "license": "MIT"
+    }
+  },
+  "status": "passed",
+  "exit_code": 0,
+  "failure_reason": null,
+  "elapsed_seconds": 57.384670332999995,
+  "command": [
+    "research/quantum-paper-lab/directions/rearrangement/.venv-rl/bin/python",
+    "research/quantum-paper-lab/directions/rearrangement/scripts/run_tetris.py",
+    "--upstream",
+    "tmp/research-all/tetris",
+    "--output",
+    "research/quantum-paper-lab/directions/rearrangement/results/tetris-20261027/metrics.json"
+  ],
+  "timestamp_utc": "2026-10-27T13:06:30.070282+00:00",
+  "environment": {
+    "python": "3.11.15",
+    "machine": "arm64",
+    "packages": {
+      "filelock": "4.2.4",
+      "cloudpickle": "3.1.2",
+      "kiwisolver": "1.5.1",
+      "packaging": "26.3",
+      "scipy": "1.13.1",
+      "networkx": "3.6.1",
+      "contourpy": "1.3.3",
+      "numpy": "1.26.4",
+      "tzdata": "2026.5",
+      "pillow": "13.0.0",
+      "mpmath": "1.3.0",
+      "torch": "2.5.1",
+      "fsspec": "2026.9.0",
+      "stable_baselines3": "2.7.1",
+      "matplotlib": "3.11.2",
+      "cycler": "0.12.1",
+      "Jinja2": "3.1.6",
+      "Farama-Notifications": "0.0.6",
+      "pandas": "3.0.6",
+      "sympy": "1.13.1",
+      "typing_extensions": "4.16.0",
+      "MarkupSafe": "3.0.4",
+      "fonttools": "4.67.0",
+      "python-dateutil": "3.0.0",
+      "gymnasium": "1.2.3",
+      "pyparsing": "3.3.3",
+      "six": "1.17.0"
+    }
+  },
+  "paper_reproduced": false,
+  "script_sha256": "193463bef64a08085f583f49170ee69a57793796083e6b5a794e4e178b408b79",
+  "adapter_sha256": {
+    "scripts/assignment.py": "fcdb1938ef7a651a9441ff871d95b72261bb1031511276dc7a82edd018170cd1",
+    "scripts/build_hipars.py": "68a2018349ec61facf8aa7ed44fab2cf7972800fb280541ca3d6091dadfe2bca",
+    "scripts/fetch_openmp.py": "ddd06a2576249ea9fb7f33972a0a3671fb2c2a9fd51695927688a6212f6bb0b0",
+    "scripts/paper_1d.py": "f5ab93fe7bd75aeb00823b388a05d6cdc7472286ac22db9e0ca61cf409f41ba0",
+    "scripts/ppo_environment.py": "ceb6216dc159e34491ec7b7bbc73019db729fbee4335f498ddae9b1f837aec3b",
+    "scripts/ppo_method.py": "587c0b10b9d6b71ab8e038bfb2f04f896f79575cfd037893cfab05e6ad3bc31c",
+    "scripts/ppo_training.py": "cf894f4a635c13c864d90bd4e738513a550f1f47213353e534c7f8fc7511a4db",
+    "scripts/run_assignment.py": "64986f05d765a743ce0c4544d9310578d49d420b910e1458fb623bac4415d911",
+    "scripts/run_baseline.py": "89f04af2a2c55ba251d000afaecef82646a35060dc91269a320809cd01e8ff8b",
+    "scripts/run_minimax.py": "593525d4037663ab22dc363d075d8d123311fbdb0c20d0a6a33ea2e0e38ac92d",
+    "scripts/run_minimax_transport.py": "b1cdd38cafcd4e1bc016b7da028a8ccc50063758a9796828ec09aa911eaaba0c",
+    "scripts/run_ppo.py": "801ab799f38684fe533873b26370e2f9f1b87c0cc045598b2ac52d5e515d88f7",
+    "scripts/run_ppo_comparison.py": "8d58257a56fd46d5caf4bb8b652f7322e7e56547040eef385776da89b5184191",
+    "scripts/run_ppo_method_comparison.py": "765b3f2c145aae8535e6f5edac377c76cbf20340d28ab851a4ce8d7cccacd432",
+    "scripts/run_tetris.py": "193463bef64a08085f583f49170ee69a57793796083e6b5a794e4e178b408b79",
+    "scripts/tetris.py": "da1ac80246a1cdf0a934a1ff8e81c07ddd2ed531f5a170fb9154d9122c8793b0",
+    "scripts/transport_metrics.py": "3593d1f195c8bc466c7dc3269692731d29a464125a179c225885eda78b024859"
+  }
+}

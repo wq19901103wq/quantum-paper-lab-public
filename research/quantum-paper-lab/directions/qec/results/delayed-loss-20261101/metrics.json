@@ -1,0 +1,445 @@
+{
+  "primary_metric": "logical_error_probability_per_4_round_shot",
+  "exact_expected_ler": {
+    "no_herald": 0.015356452972044313,
+    "herald": 0.014894925209767294,
+    "oracle": 0.014894592599636904
+  },
+  "no_herald": {
+    "errors": 878,
+    "shots": 60000,
+    "ler": 0.014633333333333333,
+    "wilson95": [
+      0.013703112817212133,
+      0.015625700405995157
+    ]
+  },
+  "herald": {
+    "errors": 859,
+    "shots": 60000,
+    "ler": 0.014316666666666667,
+    "wilson95": [
+      0.013396760293326468,
+      0.015298760142683547
+    ]
+  },
+  "oracle": {
+    "errors": 863,
+    "shots": 60000,
+    "ler": 0.014383333333333333,
+    "wilson95": [
+      0.013461245763365066,
+      0.015367599469949637
+    ]
+  },
+  "paired": {
+    "changed": 255,
+    "repaired": 137,
+    "harmed": 118,
+    "ler_reduction": 0.00031666666666666665,
+    "normal95": [
+      -0.00020497636076903357,
+      0.0008383096941023669
+    ]
+  },
+  "per_seed": [
+    {
+      "seed": 101,
+      "no_herald": {
+        "errors": 290,
+        "shots": 20000,
+        "ler": 0.0145,
+        "wilson95": [
+          0.012934065123422114,
+          0.016252401887055477
+        ]
+      },
+      "herald": {
+        "errors": 282,
+        "shots": 20000,
+        "ler": 0.0141,
+        "wilson95": [
+          0.012556778462801633,
+          0.01582984217652084
+        ]
+      },
+      "oracle": {
+        "errors": 282,
+        "shots": 20000,
+        "ler": 0.0141,
+        "wilson95": [
+          0.012556778462801633,
+          0.01582984217652084
+        ]
+      },
+      "paired": {
+        "changed": 76,
+        "repaired": 42,
+        "harmed": 34,
+        "ler_reduction": 0.0004,
+        "normal95": [
+          -0.00045434756550723226,
+          0.0012543475655072322
+        ]
+      }
+    },
+    {
+      "seed": 102,
+      "no_herald": {
+        "errors": 301,
+        "shots": 20000,
+        "ler": 0.01505,
+        "wilson95": [
+          0.013453359025292055,
+          0.01683289674552382
+        ]
+      },
+      "herald": {
+        "errors": 303,
+        "shots": 20000,
+        "ler": 0.01515,
+        "wilson95": [
+          0.013547839121842977,
+          0.016938378241761677
+        ]
+      },
+      "oracle": {
+        "errors": 306,
+        "shots": 20000,
+        "ler": 0.0153,
+        "wilson95": [
+          0.013689594683791186,
+          0.017096565068996636
+        ]
+      },
+      "paired": {
+        "changed": 90,
+        "repaired": 44,
+        "harmed": 46,
+        "ler_reduction": -0.0001,
+        "normal95": [
+          -0.0010297318426648423,
+          0.0008297318426648423
+        ]
+      }
+    },
+    {
+      "seed": 103,
+      "no_herald": {
+        "errors": 287,
+        "shots": 20000,
+        "ler": 0.01435,
+        "wilson95": [
+          0.012792544067298144,
+          0.016093980553996277
+        ]
+      },
+      "herald": {
+        "errors": 274,
+        "shots": 20000,
+        "ler": 0.0137,
+        "wilson95": [
+          0.012179828372192605,
+          0.015406945895974753
+        ]
+      },
+      "oracle": {
+        "errors": 275,
+        "shots": 20000,
+        "ler": 0.01375,
+        "wilson95": [
+          0.012226928238886187,
+          0.015459826825675562
+        ]
+      },
+      "paired": {
+        "changed": 89,
+        "repaired": 51,
+        "harmed": 38,
+        "ler_reduction": 0.00065,
+        "normal95": [
+          -0.00027450937371078295,
+          0.0015745093737107828
+        ]
+      }
+    }
+  ],
+  "conditions": [
+    {
+      "delay": 0,
+      "hold": 0,
+      "wait_intervals": 0,
+      "late_herald_fraction": 0.0,
+      "errors": 859,
+      "shots": 60000,
+      "ler": 0.014316666666666667,
+      "wilson95": [
+        0.013396760293326468,
+        0.015298760142683547
+      ],
+      "after_commit_revision": {
+        "changed": 0,
+        "repaired": 0,
+        "harmed": 0,
+        "ler_reduction": 0.0,
+        "normal95": [
+          0.0,
+          0.0
+        ]
+      }
+    },
+    {
+      "delay": 0,
+      "hold": 1,
+      "wait_intervals": 1,
+      "late_herald_fraction": 0.0,
+      "errors": 859,
+      "shots": 60000,
+      "ler": 0.014316666666666667,
+      "wilson95": [
+        0.013396760293326468,
+        0.015298760142683547
+      ],
+      "after_commit_revision": {
+        "changed": 0,
+        "repaired": 0,
+        "harmed": 0,
+        "ler_reduction": 0.0,
+        "normal95": [
+          0.0,
+          0.0
+        ]
+      }
+    },
+    {
+      "delay": 0,
+      "hold": 2,
+      "wait_intervals": 2,
+      "late_herald_fraction": 0.0,
+      "errors": 859,
+      "shots": 60000,
+      "ler": 0.014316666666666667,
+      "wilson95": [
+        0.013396760293326468,
+        0.015298760142683547
+      ],
+      "after_commit_revision": {
+        "changed": 0,
+        "repaired": 0,
+        "harmed": 0,
+        "ler_reduction": 0.0,
+        "normal95": [
+          0.0,
+          0.0
+        ]
+      }
+    },
+    {
+      "delay": 1,
+      "hold": 0,
+      "wait_intervals": 0,
+      "late_herald_fraction": 1.0,
+      "errors": 878,
+      "shots": 60000,
+      "ler": 0.014633333333333333,
+      "wilson95": [
+        0.013703112817212133,
+        0.015625700405995157
+      ],
+      "after_commit_revision": {
+        "changed": 255,
+        "repaired": 137,
+        "harmed": 118,
+        "ler_reduction": 0.00031666666666666665,
+        "normal95": [
+          -0.00020497636076903357,
+          0.0008383096941023669
+        ]
+      }
+    },
+    {
+      "delay": 1,
+      "hold": 1,
+      "wait_intervals": 1,
+      "late_herald_fraction": 0.0,
+      "errors": 859,
+      "shots": 60000,
+      "ler": 0.014316666666666667,
+      "wilson95": [
+        0.013396760293326468,
+        0.015298760142683547
+      ],
+      "after_commit_revision": {
+        "changed": 0,
+        "repaired": 0,
+        "harmed": 0,
+        "ler_reduction": 0.0,
+        "normal95": [
+          0.0,
+          0.0
+        ]
+      }
+    },
+    {
+      "delay": 1,
+      "hold": 2,
+      "wait_intervals": 2,
+      "late_herald_fraction": 0.0,
+      "errors": 859,
+      "shots": 60000,
+      "ler": 0.014316666666666667,
+      "wilson95": [
+        0.013396760293326468,
+        0.015298760142683547
+      ],
+      "after_commit_revision": {
+        "changed": 0,
+        "repaired": 0,
+        "harmed": 0,
+        "ler_reduction": 0.0,
+        "normal95": [
+          0.0,
+          0.0
+        ]
+      }
+    },
+    {
+      "delay": 2,
+      "hold": 0,
+      "wait_intervals": 0,
+      "late_herald_fraction": 1.0,
+      "errors": 878,
+      "shots": 60000,
+      "ler": 0.014633333333333333,
+      "wilson95": [
+        0.013703112817212133,
+        0.015625700405995157
+      ],
+      "after_commit_revision": {
+        "changed": 255,
+        "repaired": 137,
+        "harmed": 118,
+        "ler_reduction": 0.00031666666666666665,
+        "normal95": [
+          -0.00020497636076903357,
+          0.0008383096941023669
+        ]
+      }
+    },
+    {
+      "delay": 2,
+      "hold": 1,
+      "wait_intervals": 1,
+      "late_herald_fraction": 1.0,
+      "errors": 878,
+      "shots": 60000,
+      "ler": 0.014633333333333333,
+      "wilson95": [
+        0.013703112817212133,
+        0.015625700405995157
+      ],
+      "after_commit_revision": {
+        "changed": 255,
+        "repaired": 137,
+        "harmed": 118,
+        "ler_reduction": 0.00031666666666666665,
+        "normal95": [
+          -0.00020497636076903357,
+          0.0008383096941023669
+        ]
+      }
+    },
+    {
+      "delay": 2,
+      "hold": 2,
+      "wait_intervals": 2,
+      "late_herald_fraction": 0.0,
+      "errors": 859,
+      "shots": 60000,
+      "ler": 0.014316666666666667,
+      "wilson95": [
+        0.013396760293326468,
+        0.015298760142683547
+      ],
+      "after_commit_revision": {
+        "changed": 0,
+        "repaired": 0,
+        "harmed": 0,
+        "ler_reduction": 0.0,
+        "normal95": [
+          0.0,
+          0.0
+        ]
+      }
+    }
+  ],
+  "subgroups": {
+    "0": {
+      "no_herald": {
+        "errors": 734,
+        "shots": 53985,
+        "ler": 0.013596369361859775,
+        "wilson95": [
+          0.012653499697155762,
+          0.014608457015572042
+        ]
+      },
+      "herald": {
+        "errors": 732,
+        "shots": 53985,
+        "ler": 0.013559322033898305,
+        "wilson95": [
+          0.012617767555364683,
+          0.014570099773484585
+        ]
+      },
+      "oracle": {
+        "errors": 732,
+        "shots": 53985,
+        "ler": 0.013559322033898305,
+        "wilson95": [
+          0.012617767555364683,
+          0.014570099773484585
+        ]
+      }
+    },
+    "1": {
+      "no_herald": {
+        "errors": 144,
+        "shots": 6015,
+        "ler": 0.023940149625935162,
+        "wilson95": [
+          0.020370224016931112,
+          0.02811775507628732
+        ]
+      },
+      "herald": {
+        "errors": 127,
+        "shots": 6015,
+        "ler": 0.02111388196176226,
+        "wilson95": [
+          0.017774721910626495,
+          0.02506432952224087
+        ]
+      },
+      "oracle": {
+        "errors": 131,
+        "shots": 6015,
+        "ler": 0.021778886118038236,
+        "wilson95": [
+          0.018384029496157785,
+          0.025784181386203947
+        ]
+      }
+    }
+  },
+  "costs": {
+    "model_build_seconds": 0.09488720801891759,
+    "sample_seconds": 1.4079312079702504,
+    "replay_seconds": 9.86670829099603,
+    "replay_streams": 180000,
+    "joint_bytes": 49152,
+    "table_bytes": 32760,
+    "process_peak_rss_bytes": 50331648
+  }
+}

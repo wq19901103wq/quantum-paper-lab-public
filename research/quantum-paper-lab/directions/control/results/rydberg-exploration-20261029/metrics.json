@@ -1,0 +1,675 @@
+{
+  "paper_reproduced": false,
+  "parameters": {
+    "duration": 0.4,
+    "intervals": 100,
+    "omega_c_max": 1570.7963267948965,
+    "omega_t_max": 1445.132620651305,
+    "omega_global": 1570.7963267948965,
+    "detuning": 45867.25274241098,
+    "interaction": 2827.4333882308138,
+    "gamma_e": 6.283185307179586,
+    "gamma_r": 0.0031415926535897933,
+    "eta_e": 5000,
+    "eta_r": 2000,
+    "xi": 0.1,
+    "substeps": 16
+  },
+  "trpo": {
+    "n_steps": 800,
+    "batch_size": 200,
+    "learning_rate": 0.001,
+    "gamma": 1.0,
+    "gae_lambda": 1.0,
+    "cg_max_steps": 15,
+    "cg_damping": 0.1,
+    "line_search_shrinking_factor": 0.8,
+    "line_search_max_iter": 10,
+    "n_critic_updates": 10,
+    "normalize_advantage": true,
+    "target_kl": 0.01,
+    "sub_sampling_factor": 1
+  },
+  "scope": "IU first-batch gradient decomposition and initial Gaussian std 0.3 ablation.",
+  "seeds": [
+    0,
+    1
+  ],
+  "training_steps_per_ablation": 12800,
+  "baseline_diagnostic_steps_per_seed": 800,
+  "baseline_sha256": {
+    "results/rydberg-iu-20261028/metrics.json": "a020404e55cb49a22d79625d2ddfd8054dad8350c048f0909faeab92252f22c9",
+    "results/rydberg-iu-20261028/artifacts/iu-seed0/history.json": "ada596fe66f080a820e78c5a54f5e34e3fbafc9ce3a0154f96fa8219563df5d5",
+    "results/rydberg-diagnostics-20261028/artifacts/iu-seed0-initial-stochastic.json": "9cfa5171c263cc4920a6ddb5daa8c81044208e4250a861855934fa376554842a",
+    "results/rydberg-iu-20261028/artifacts/iu-seed1/history.json": "337249b106c464a192a4560fdec3d60acf5e3000eeb5933ea19abc9afdbc3141",
+    "results/rydberg-diagnostics-20261028/artifacts/iu-seed1-initial-stochastic.json": "e1286e12e630867aebbfa39be881777d83f6f5ec167a8c9fca5f6a73dfd6bf90"
+  },
+  "archived": [
+    {
+      "seed": 0,
+      "training": {
+        "episodes": 128,
+        "terminal_mean": 0.2840140904233853,
+        "penalty_mean": 0.6490159614321219,
+        "return_mean": -0.3650018710087366,
+        "max_return": 0.27825612561032226,
+        "beats_zero": 0,
+        "max_basis_fidelity": 0.49999948913892933
+      },
+      "initial_samples": {
+        "episodes": 32,
+        "terminal_mean": 0.17454642707217163,
+        "penalty_mean": 2.601250618577235,
+        "return_mean": -2.4267041915050633,
+        "max_return": -0.4950117167805078,
+        "beats_zero": 0,
+        "max_basis_fidelity": 0.511350686764008
+      },
+      "final": {
+        "basis_fidelity": 0.5,
+        "basis_fidelities": [
+          1.0,
+          1.0,
+          0.0,
+          0.0
+        ],
+        "leakage": 0.0,
+        "superposition_fidelity": 0.49999999999999983,
+        "superposition_fidelities": [
+          0.9999999999999996,
+          0.2499999999999999,
+          0.2499999999999999,
+          0.2499999999999999,
+          0.2499999999999999,
+          0.9999999999999996
+        ],
+        "exposure_us": [
+          0.0,
+          0.0
+        ],
+        "penalty": 0.0,
+        "return_value": 0.3010299956639812,
+        "last_active_time_us": 0.0
+      }
+    },
+    {
+      "seed": 1,
+      "training": {
+        "episodes": 128,
+        "terminal_mean": 0.28064375709305933,
+        "penalty_mean": 0.7368252973064319,
+        "return_mean": -0.45618154021337254,
+        "max_return": 0.2739633034839118,
+        "beats_zero": 0,
+        "max_basis_fidelity": 0.5131786888172538
+      },
+      "initial_samples": {
+        "episodes": 32,
+        "terminal_mean": 0.17383966930288838,
+        "penalty_mean": 2.6038921298648314,
+        "return_mean": -2.430052460561943,
+        "max_return": -0.49196779331068846,
+        "beats_zero": 0,
+        "max_basis_fidelity": 0.5140585169954871
+      },
+      "final": {
+        "basis_fidelity": 0.5,
+        "basis_fidelities": [
+          1.0,
+          1.0,
+          0.0,
+          0.0
+        ],
+        "leakage": 0.0,
+        "superposition_fidelity": 0.49999999999999983,
+        "superposition_fidelities": [
+          0.9999999999999996,
+          0.2499999999999999,
+          0.2499999999999999,
+          0.2499999999999999,
+          0.2499999999999999,
+          0.9999999999999996
+        ],
+        "exposure_us": [
+          0.0,
+          0.0
+        ],
+        "penalty": 0.0,
+        "return_value": 0.3010299956639812,
+        "last_active_time_us": 0.0
+      }
+    }
+  ],
+  "records": [
+    {
+      "name": "std1-seed0",
+      "seed": 0,
+      "initial_std": 1.0,
+      "training_steps": 800,
+      "updates": 1,
+      "first_batch": {
+        "steps": 800,
+        "episodes": 8,
+        "initial_std": [
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ],
+        "action_clips_per_dimension": [
+          243,
+          268,
+          220,
+          266
+        ],
+        "amplitude_lower_clips": [
+          67,
+          86
+        ],
+        "advantage_decomposition_max_error": 1.1647352948784828e-06,
+        "gradient_sum_max_error": 2.421438694000244e-08,
+        "gradients": {
+          "terminal": {
+            "norm": 0.009654110297560692,
+            "action_bias_gradient": [
+              0.0008204600308090448,
+              -0.0014392693992704153,
+              0.002859510714188218,
+              0.0006443191668950021
+            ],
+            "cosine_with_total": 0.6050791144371033
+          },
+          "negative_penalty": {
+            "norm": 0.15792103111743927,
+            "action_bias_gradient": [
+              0.018358606845140457,
+              -0.05149434879422188,
+              -0.026075860485434532,
+              0.04846716672182083
+            ],
+            "cosine_with_total": 0.9972546100616455
+          },
+          "negative_value": {
+            "norm": 0.013668106868863106,
+            "action_bias_gradient": [
+              -0.0013190271565690637,
+              -0.005073691718280315,
+              -0.0005392115563154221,
+              0.0014956891536712646
+            ],
+            "cosine_with_total": 0.011572527699172497
+          },
+          "total": {
+            "norm": 0.16348718106746674,
+            "action_bias_gradient": [
+              0.017860038205981255,
+              -0.05800729990005493,
+              -0.02375556156039238,
+              0.050607163459062576
+            ],
+            "cosine_with_total": 1.0
+          }
+        },
+        "mean_action_before": [
+          0.0018308217404410243,
+          -0.001196420518681407,
+          -0.0005054035573266447,
+          -0.0015946784988045692
+        ],
+        "mean_action_after": [
+          0.033260196447372437,
+          -0.11278408020734787,
+          -0.04623652994632721,
+          0.09092249721288681
+        ],
+        "mean_action_change": [
+          0.03142937272787094,
+          -0.11158767342567444,
+          -0.0457310788333416,
+          0.09251709282398224
+        ]
+      },
+      "training": {
+        "episodes": 8,
+        "terminal_mean": 0.21450191695193563,
+        "penalty_mean": 2.4569930264837776,
+        "return_mean": -2.2424911095318416,
+        "max_return": -0.6374088132561195,
+        "beats_zero": 0,
+        "max_basis_fidelity": 0.4992257366667872
+      },
+      "archive_first_eight_max_error": 0.0
+    },
+    {
+      "name": "std0.3-seed0",
+      "seed": 0,
+      "initial_std": 0.3,
+      "training_steps": 12800,
+      "updates": 16,
+      "first_batch": {
+        "steps": 800,
+        "episodes": 8,
+        "initial_std": [
+          0.30000001192092896,
+          0.30000001192092896,
+          0.30000001192092896,
+          0.30000001192092896
+        ],
+        "action_clips_per_dimension": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "amplitude_lower_clips": [
+          63,
+          92
+        ],
+        "advantage_decomposition_max_error": 1.2606324162334204e-07,
+        "gradient_sum_max_error": 1.601874828338623e-07,
+        "gradients": {
+          "terminal": {
+            "norm": 0.06400782614946365,
+            "action_bias_gradient": [
+              0.030884526669979095,
+              -0.03243425115942955,
+              -0.00127335952129215,
+              -0.004723899532109499
+            ],
+            "cosine_with_total": 0.7314554452896118
+          },
+          "negative_penalty": {
+            "norm": 0.31199151277542114,
+            "action_bias_gradient": [
+              0.06968404352664948,
+              -0.14427073299884796,
+              -0.09375181794166565,
+              0.11057859659194946
+            ],
+            "cosine_with_total": 0.9724981784820557
+          },
+          "negative_value": {
+            "norm": 0.06769926100969315,
+            "action_bias_gradient": [
+              -0.009933623485267162,
+              -0.03180742636322975,
+              -0.005671648774296045,
+              0.009663794189691544
+            ],
+            "cosine_with_total": 0.5732554197311401
+          },
+          "total": {
+            "norm": 0.389039009809494,
+            "action_bias_gradient": [
+              0.09063497185707092,
+              -0.20851241052150726,
+              -0.10069684684276581,
+              0.11551851034164429
+            ],
+            "cosine_with_total": 1.0
+          }
+        },
+        "mean_action_before": [
+          0.0026680580340325832,
+          -0.000348555768141523,
+          0.00018586213991511613,
+          -0.0025987925473600626
+        ],
+        "mean_action_after": [
+          0.020992832258343697,
+          -0.04343158379197121,
+          -0.021216321736574173,
+          0.02077198587357998
+        ],
+        "mean_action_change": [
+          0.01832476817071438,
+          -0.04308299720287323,
+          -0.021402165293693542,
+          0.023370757699012756
+        ]
+      },
+      "training": {
+        "episodes": 128,
+        "terminal_mean": 0.2858040537142623,
+        "penalty_mean": 0.22368371269590342,
+        "return_mean": 0.06212034101835889,
+        "max_return": 0.28204210397208995,
+        "beats_zero": 0,
+        "max_basis_fidelity": 0.4999978053300086
+      },
+      "split": {
+        "basis_fidelity": 0.5,
+        "basis_fidelities": [
+          1.0,
+          1.0,
+          3.818446811417445e-35,
+          3.731355869223204e-29
+        ],
+        "leakage": 4.860433292869226e-06,
+        "superposition_fidelity": 0.4999983765796376,
+        "superposition_fidelities": [
+          0.9999999999999996,
+          0.250000009827793,
+          0.2499999999999999,
+          0.2499999999999999,
+          0.250000009827793,
+          0.9999902398222396
+        ],
+        "exposure_us": [
+          6.045244890287178e-09,
+          4.230157267843196e-07
+        ],
+        "penalty": 0.00019257485556401147,
+        "return_value": 0.3008374208084172,
+        "last_active_time_us": 0.4
+      },
+      "exact": {
+        "basis_fidelity": 0.5,
+        "basis_fidelities": [
+          1.0,
+          1.0,
+          0.0,
+          0.0
+        ],
+        "leakage": 4.860450086630053e-06,
+        "superposition_fidelity": 0.4999983765739466,
+        "superposition_fidelities": [
+          0.9999999999999996,
+          0.25000000982806064,
+          0.2499999999999999,
+          0.2499999999999999,
+          0.25000000982806064,
+          0.9999902397875585
+        ],
+        "exposure_us": [
+          6.045233863907728e-09,
+          4.2301562331642e-07
+        ],
+        "penalty": 0.00019257450850997674,
+        "return_value": 0.30083742115547124,
+        "last_active_time_us": 0.4
+      },
+      "final_std": [
+        0.28478413820266724,
+        0.28218841552734375,
+        0.3054914176464081,
+        0.3370113670825958
+      ],
+      "amplitude_lower_clips": [
+        71,
+        100
+      ],
+      "basis_fidelity_error": 0.0,
+      "penalty_error": 3.4705403473473707e-10
+    },
+    {
+      "name": "std1-seed1",
+      "seed": 1,
+      "initial_std": 1.0,
+      "training_steps": 800,
+      "updates": 1,
+      "first_batch": {
+        "steps": 800,
+        "episodes": 8,
+        "initial_std": [
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ],
+        "action_clips_per_dimension": [
+          252,
+          296,
+          258,
+          246
+        ],
+        "amplitude_lower_clips": [
+          91,
+          103
+        ],
+        "advantage_decomposition_max_error": 1.1523952707648277e-06,
+        "gradient_sum_max_error": 4.190951585769653e-08,
+        "gradients": {
+          "terminal": {
+            "norm": 0.015696292743086815,
+            "action_bias_gradient": [
+              -0.002005424117669463,
+              -0.0021728104911744595,
+              -0.0014131201896816492,
+              -0.0067766462452709675
+            ],
+            "cosine_with_total": -0.17317716777324677
+          },
+          "negative_penalty": {
+            "norm": 0.16677922010421753,
+            "action_bias_gradient": [
+              -0.07752849161624908,
+              0.03576812893152237,
+              0.011211810633540154,
+              0.01966758817434311
+            ],
+            "cosine_with_total": 0.9860118627548218
+          },
+          "negative_value": {
+            "norm": 0.019378390163183212,
+            "action_bias_gradient": [
+              -0.0032956681679934263,
+              -0.0006099586607888341,
+              0.008307328447699547,
+              -0.005713189486414194
+            ],
+            "cosine_with_total": 0.3680681586265564
+          },
+          "total": {
+            "norm": 0.16886062920093536,
+            "action_bias_gradient": [
+              -0.08282960206270218,
+              0.0329853817820549,
+              0.018106039613485336,
+              0.007177739404141903
+            ],
+            "cosine_with_total": 1.0
+          }
+        },
+        "mean_action_before": [
+          -0.0009441665024496615,
+          -0.0020624722819775343,
+          0.0038275455590337515,
+          0.005309575702995062
+        ],
+        "mean_action_after": [
+          -0.17558874189853668,
+          0.06006094440817833,
+          0.04082535207271576,
+          0.018362730741500854
+        ],
+        "mean_action_change": [
+          -0.17464441061019897,
+          0.06212342157959938,
+          0.03699776530265808,
+          0.013053148984909058
+        ]
+      },
+      "training": {
+        "episodes": 8,
+        "terminal_mean": 0.17852469881766092,
+        "penalty_mean": 2.2838299330351153,
+        "return_mean": -2.1053052342174543,
+        "max_return": -0.667168058709772,
+        "beats_zero": 0,
+        "max_basis_fidelity": 0.4996071066612331
+      },
+      "archive_first_eight_max_error": 0.0
+    },
+    {
+      "name": "std0.3-seed1",
+      "seed": 1,
+      "initial_std": 0.3,
+      "training_steps": 12800,
+      "updates": 16,
+      "first_batch": {
+        "steps": 800,
+        "episodes": 8,
+        "initial_std": [
+          0.30000001192092896,
+          0.30000001192092896,
+          0.30000001192092896,
+          0.30000001192092896
+        ],
+        "action_clips_per_dimension": [
+          1,
+          0,
+          1,
+          3
+        ],
+        "amplitude_lower_clips": [
+          96,
+          90
+        ],
+        "advantage_decomposition_max_error": 4.0873419493436813e-07,
+        "gradient_sum_max_error": 1.564621925354004e-07,
+        "gradients": {
+          "terminal": {
+            "norm": 0.04944661259651184,
+            "action_bias_gradient": [
+              0.006061451509594917,
+              -0.013242466375231743,
+              -0.0010769329965114594,
+              -0.023751279339194298
+            ],
+            "cosine_with_total": -0.12597370147705078
+          },
+          "negative_penalty": {
+            "norm": 0.4382131099700928,
+            "action_bias_gradient": [
+              -0.2683336138725281,
+              0.050195127725601196,
+              0.01916823908686638,
+              0.04075406491756439
+            ],
+            "cosine_with_total": 0.9544658660888672
+          },
+          "negative_value": {
+            "norm": 0.10177695751190186,
+            "action_bias_gradient": [
+              -0.01705475151538849,
+              -0.020388837903738022,
+              0.03871365636587143,
+              -0.0427456870675087
+            ],
+            "cosine_with_total": 0.4118817448616028
+          },
+          "total": {
+            "norm": 0.4539504945278168,
+            "action_bias_gradient": [
+              -0.2793268859386444,
+              0.016563698649406433,
+              0.05680493637919426,
+              -0.0257430300116539
+            ],
+            "cosine_with_total": 1.0
+          }
+        },
+        "mean_action_before": [
+          -0.000295285222819075,
+          -0.0012844562297686934,
+          0.004549933597445488,
+          0.005686707329005003
+        ],
+        "mean_action_after": [
+          -0.05828256532549858,
+          0.002111892681568861,
+          0.016511106863617897,
+          0.00012762390542775393
+        ],
+        "mean_action_change": [
+          -0.05798734724521637,
+          0.003396346466615796,
+          0.011961178854107857,
+          -0.005559086333960295
+        ]
+      },
+      "training": {
+        "episodes": 128,
+        "terminal_mean": 0.29423189145888584,
+        "penalty_mean": 0.10629589275530868,
+        "return_mean": 0.1879359987035772,
+        "max_return": 0.2988931660793989,
+        "beats_zero": 0,
+        "max_basis_fidelity": 0.4999994018883908
+      },
+      "split": {
+        "basis_fidelity": 0.5,
+        "basis_fidelities": [
+          1.0,
+          1.0,
+          0.0,
+          0.0
+        ],
+        "leakage": 0.0,
+        "superposition_fidelity": 0.49999999999999983,
+        "superposition_fidelities": [
+          0.9999999999999996,
+          0.2499999999999999,
+          0.2499999999999999,
+          0.2499999999999999,
+          0.2499999999999999,
+          0.9999999999999996
+        ],
+        "exposure_us": [
+          0.0,
+          0.0
+        ],
+        "penalty": 0.0,
+        "return_value": 0.3010299956639812,
+        "last_active_time_us": 0.0
+      },
+      "exact": {
+        "basis_fidelity": 0.5,
+        "basis_fidelities": [
+          1.0,
+          1.0,
+          0.0,
+          0.0
+        ],
+        "leakage": 0.0,
+        "superposition_fidelity": 0.49999999999999983,
+        "superposition_fidelities": [
+          0.9999999999999996,
+          0.2499999999999999,
+          0.2499999999999999,
+          0.2499999999999999,
+          0.2499999999999999,
+          0.9999999999999996
+        ],
+        "exposure_us": [
+          0.0,
+          0.0
+        ],
+        "penalty": 0.0,
+        "return_value": 0.3010299956639812,
+        "last_active_time_us": 0.0
+      },
+      "final_std": [
+        0.24625420570373535,
+        0.25314196944236755,
+        0.3351644277572632,
+        0.1999627649784088
+      ],
+      "amplitude_lower_clips": [
+        100,
+        100
+      ],
+      "basis_fidelity_error": 0.0,
+      "penalty_error": 0.0
+    }
+  ],
+  "notes": [
+    "Only initial log_std changes; it remains trainable. Original physical model and rewards remain.",
+    "128-episode baseline reused; 8 episodes plus one update reconstructed only for diagnostics.",
+    "Gradient components share total advantage normalization; these are surrogate gradients, not natural-gradient steps.",
+    "Only first-batch gradients are analyzed. Two seeds cannot establish universal causality.",
+    "Final deterministic policy, fixed duration and original full-Lindblad scoring; no best-checkpoint selection."
+  ],
+  "elapsed_seconds": 54.6132239580038
+}

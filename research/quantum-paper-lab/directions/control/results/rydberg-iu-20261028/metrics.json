@@ -1,0 +1,705 @@
+{
+  "scope": "Independent four-level CNOT reference; small TRPO IU/TU comparison, not a paper reproduction.",
+  "paper": "https://arxiv.org/html/2605.04628v1",
+  "paper_reproduced": false,
+  "parameters": {
+    "duration": 0.4,
+    "intervals": 100,
+    "omega_c_max": 1570.7963267948965,
+    "omega_t_max": 1445.132620651305,
+    "omega_global": 1570.7963267948965,
+    "detuning": 45867.25274241098,
+    "interaction": 2827.4333882308138,
+    "gamma_e": 6.283185307179586,
+    "gamma_r": 0.0031415926535897933,
+    "eta_e": 5000,
+    "eta_r": 2000,
+    "xi": 0.1,
+    "substeps": 16
+  },
+  "trpo": {
+    "n_steps": 800,
+    "batch_size": 200,
+    "learning_rate": 0.001,
+    "gamma": 1.0,
+    "gae_lambda": 1.0,
+    "cg_max_steps": 15,
+    "cg_damping": 0.1,
+    "line_search_shrinking_factor": 0.8,
+    "line_search_max_iter": 10,
+    "n_critic_updates": 10,
+    "normalize_advantage": true,
+    "target_kl": 0.01,
+    "sub_sampling_factor": 1
+  },
+  "seeds": [
+    0,
+    1
+  ],
+  "training_steps_per_run": 12800,
+  "architecture": [
+    156,
+    48,
+    16
+  ],
+  "activation": "tanh",
+  "local_choices": [
+    "zero initial controls",
+    "normalized controls in observation",
+    "Gaussian action clipped to [-1,1]",
+    "IU amplitude clipping and phase wrapping",
+    "fixed T; no Stop action or best-time selection",
+    "last deterministic policy only",
+    "four basis states propagated; six superposition probes replay the same fixed pulse",
+    "population counts sum both atoms; no thermal motion or hardware model"
+  ],
+  "solver": {
+    "training": "Strang splitting: exact dissipative half steps and unitary steps",
+    "final": "expm_multiply of augmented full Lindblad generator",
+    "substeps": 16,
+    "leakage_renormalized": false
+  },
+  "records": [
+    {
+      "mode": "iu",
+      "seed": 0,
+      "training_steps": 12800,
+      "training_episodes": 128,
+      "updates": 16,
+      "training_seconds": 20.182357958001376,
+      "split": {
+        "basis_fidelity": 0.5,
+        "basis_fidelities": [
+          1.0,
+          1.0,
+          0.0,
+          0.0
+        ],
+        "leakage": 0.0,
+        "superposition_fidelity": 0.49999999999999983,
+        "superposition_fidelities": [
+          0.9999999999999996,
+          0.2499999999999999,
+          0.2499999999999999,
+          0.2499999999999999,
+          0.2499999999999999,
+          0.9999999999999996
+        ],
+        "exposure_us": [
+          0.0,
+          0.0
+        ],
+        "penalty": 0.0,
+        "return_value": 0.3010299956639812,
+        "last_active_time_us": 0.0
+      },
+      "exact": {
+        "basis_fidelity": 0.5,
+        "basis_fidelities": [
+          1.0,
+          1.0,
+          0.0,
+          0.0
+        ],
+        "leakage": 0.0,
+        "superposition_fidelity": 0.49999999999999983,
+        "superposition_fidelities": [
+          0.9999999999999996,
+          0.2499999999999999,
+          0.2499999999999999,
+          0.2499999999999999,
+          0.2499999999999999,
+          0.9999999999999996
+        ],
+        "exposure_us": [
+          0.0,
+          0.0
+        ],
+        "penalty": 0.0,
+        "return_value": 0.3010299956639812,
+        "last_active_time_us": 0.0
+      },
+      "basis_fidelity_error": 0.0,
+      "penalty_error": 0.0,
+      "pulse_path": "artifacts/iu-seed0/pulse.json"
+    },
+    {
+      "mode": "iu",
+      "seed": 1,
+      "training_steps": 12800,
+      "training_episodes": 128,
+      "updates": 16,
+      "training_seconds": 19.644050000002608,
+      "split": {
+        "basis_fidelity": 0.5,
+        "basis_fidelities": [
+          1.0,
+          1.0,
+          0.0,
+          0.0
+        ],
+        "leakage": 0.0,
+        "superposition_fidelity": 0.49999999999999983,
+        "superposition_fidelities": [
+          0.9999999999999996,
+          0.2499999999999999,
+          0.2499999999999999,
+          0.2499999999999999,
+          0.2499999999999999,
+          0.9999999999999996
+        ],
+        "exposure_us": [
+          0.0,
+          0.0
+        ],
+        "penalty": 0.0,
+        "return_value": 0.3010299956639812,
+        "last_active_time_us": 0.0
+      },
+      "exact": {
+        "basis_fidelity": 0.5,
+        "basis_fidelities": [
+          1.0,
+          1.0,
+          0.0,
+          0.0
+        ],
+        "leakage": 0.0,
+        "superposition_fidelity": 0.49999999999999983,
+        "superposition_fidelities": [
+          0.9999999999999996,
+          0.2499999999999999,
+          0.2499999999999999,
+          0.2499999999999999,
+          0.2499999999999999,
+          0.9999999999999996
+        ],
+        "exposure_us": [
+          0.0,
+          0.0
+        ],
+        "penalty": 0.0,
+        "return_value": 0.3010299956639812,
+        "last_active_time_us": 0.0
+      },
+      "basis_fidelity_error": 0.0,
+      "penalty_error": 0.0,
+      "pulse_path": "artifacts/iu-seed1/pulse.json"
+    },
+    {
+      "mode": "tu",
+      "seed": 0,
+      "training_steps": 12800,
+      "training_episodes": 128,
+      "updates": 16,
+      "training_seconds": 19.693087583000306,
+      "split": {
+        "basis_fidelity": 0.4822549505838373,
+        "basis_fidelities": [
+          0.8832112875281444,
+          0.8832112875281573,
+          0.08129861363939703,
+          0.08129861363965073
+        ],
+        "leakage": 0.28180853152764923,
+        "superposition_fidelity": 0.2598354980376051,
+        "superposition_fidelities": [
+          0.7956416921819887,
+          0.1266498101913009,
+          0.12666746012541447,
+          0.12666746012517038,
+          0.12664981019152172,
+          0.25673675541023444
+        ],
+        "exposure_us": [
+          4.28605847005267e-05,
+          0.10386496585054932
+        ],
+        "penalty": 1.9991078076002586,
+        "return_value": -1.713223762540888,
+        "last_active_time_us": 0.4
+      },
+      "exact": {
+        "basis_fidelity": 0.4822550832600929,
+        "basis_fidelities": [
+          0.8832114755979419,
+          0.8832114755979412,
+          0.08129869092224397,
+          0.0812986909222447
+        ],
+        "leakage": 0.2818084319011497,
+        "superposition_fidelity": 0.2598355775698979,
+        "superposition_fidelities": [
+          0.7956420079582414,
+          0.12664980830958927,
+          0.12666748413103932,
+          0.12666748413103918,
+          0.12664980830958672,
+          0.25673687257989175
+        ],
+        "exposure_us": [
+          4.2860536683798984e-05,
+          0.10386496162602389
+        ],
+        "penalty": 1.999106272566792,
+        "return_value": -1.7132221162160182,
+        "last_active_time_us": 0.4
+      },
+      "basis_fidelity_error": 1.3267625559310048e-07,
+      "penalty_error": 1.5350334665598098e-06,
+      "pulse_path": "artifacts/tu-seed0/pulse.json"
+    },
+    {
+      "mode": "tu",
+      "seed": 1,
+      "training_steps": 12800,
+      "training_episodes": 128,
+      "updates": 16,
+      "training_seconds": 19.886258083999564,
+      "split": {
+        "basis_fidelity": 0.5037973046250652,
+        "basis_fidelities": [
+          0.8714259236369543,
+          0.8714259236368364,
+          0.13616868561385115,
+          0.13616868561261936
+        ],
+        "leakage": 0.32392170616946,
+        "superposition_fidelity": 0.19602281125746013,
+        "superposition_fidelities": [
+          0.7877974110985526,
+          0.08054081796611368,
+          0.08054375496505303,
+          0.08054375496452565,
+          0.08054081796660184,
+          0.06617031058391393
+        ],
+        "exposure_us": [
+          6.676696252360614e-05,
+          0.1258345349414516
+        ],
+        "penalty": 2.888187690746566,
+        "return_value": -2.5838468097784464,
+        "last_active_time_us": 0.4
+      },
+      "exact": {
+        "basis_fidelity": 0.5037974476843415,
+        "basis_fidelities": [
+          0.8714261219730438,
+          0.8714261219730381,
+          0.1361687733956416,
+          0.13616877339564265
+        ],
+        "leakage": 0.32392154465237666,
+        "superposition_fidelity": 0.196022897019726,
+        "superposition_fidelities": [
+          0.7877977516335609,
+          0.08054081006646947,
+          0.0805437388349621,
+          0.08054373883495966,
+          0.08054081006646932,
+          0.06617053268193461
+        ],
+        "exposure_us": [
+          6.676687411977055e-05,
+          0.12583453511651171
+        ],
+        "penalty": 2.8881849145580962,
+        "return_value": -2.5838439083793245,
+        "last_active_time_us": 0.4
+      },
+      "basis_fidelity_error": 1.4305927631408366e-07,
+      "penalty_error": 2.776188469777452e-06,
+      "pulse_path": "artifacts/tu-seed1/pulse.json"
+    }
+  ],
+  "summary": [
+    {
+      "mode": "iu",
+      "seeds": 2,
+      "basis_fidelity_mean": 0.5,
+      "basis_fidelity_min": 0.5,
+      "basis_fidelity_max": 0.5
+    },
+    {
+      "mode": "tu",
+      "seeds": 2,
+      "basis_fidelity_mean": 0.49302626547221723,
+      "basis_fidelity_min": 0.4822550832600929,
+      "basis_fidelity_max": 0.5037974476843415
+    }
+  ],
+  "random_baselines": {
+    "iu": [
+      {
+        "seed": 0,
+        "basis_fidelity": 0.29947104818340736,
+        "basis_fidelities": [
+          0.5374882340780408,
+          0.5374882340780387,
+          0.061453862288721246,
+          0.061453862288828626
+        ],
+        "leakage": 0.39840175834216063,
+        "exposure_us": [
+          5.5683496287944004e-05,
+          0.10734321011356057
+        ],
+        "return_value": -2.2692319979908055
+      },
+      {
+        "seed": 1,
+        "basis_fidelity": 0.4784835143014942,
+        "basis_fidelities": [
+          0.8956220458291381,
+          0.8956220458291932,
+          0.061344982773836126,
+          0.06134498277380921
+        ],
+        "leakage": 0.052673603143753356,
+        "exposure_us": [
+          2.3524700648545455e-05,
+          0.007669299228341679
+        ],
+        "return_value": -0.5045059370780225
+      },
+      {
+        "seed": 2,
+        "basis_fidelity": 0.31075979306610835,
+        "basis_fidelities": [
+          0.5073286552722822,
+          0.5073286552722316,
+          0.11419093086034504,
+          0.11419093085957445
+        ],
+        "leakage": 0.3770155177178598,
+        "exposure_us": [
+          8.117077150157654e-05,
+          0.05362528988304464
+        ],
+        "return_value": -2.7253632319927066
+      },
+      {
+        "seed": 3,
+        "basis_fidelity": 0.4505551979039768,
+        "basis_fidelities": [
+          0.8700744988231817,
+          0.8700744988231245,
+          0.031035896985014584,
+          0.03103589698458661
+        ],
+        "leakage": 0.22920488396804303,
+        "exposure_us": [
+          7.976707991700925e-05,
+          0.101103019229984
+        ],
+        "return_value": -2.8811297967836302
+      },
+      {
+        "seed": 4,
+        "basis_fidelity": 0.5495582809530122,
+        "basis_fidelities": [
+          0.9033565411327714,
+          0.903356541132672,
+          0.19576002077233284,
+          0.19576002077427254
+        ],
+        "leakage": 0.39460671637228445,
+        "exposure_us": [
+          8.49474990787866e-05,
+          0.10682577910524217
+        ],
+        "return_value": -2.993549163396496
+      },
+      {
+        "seed": 5,
+        "basis_fidelity": 0.3777392547423283,
+        "basis_fidelities": [
+          0.623565607007536,
+          0.6235656070072,
+          0.13191290247733,
+          0.13191290247724693
+        ],
+        "leakage": 0.2561043380306124,
+        "exposure_us": [
+          3.886321529481454e-05,
+          0.05601734786199411
+        ],
+        "return_value": -1.3668636984680862
+      },
+      {
+        "seed": 6,
+        "basis_fidelity": 0.28085897867253745,
+        "basis_fidelities": [
+          0.5491848675719987,
+          0.5491848675720752,
+          0.012533089772909341,
+          0.012533089773166653
+        ],
+        "leakage": 0.4370330985411961,
+        "exposure_us": [
+          8.604122944701453e-05,
+          0.14284601828192187
+        ],
+        "return_value": -3.457407009161086
+      },
+      {
+        "seed": 7,
+        "basis_fidelity": 0.46457533643041543,
+        "basis_fidelities": [
+          0.9203893220165212,
+          0.9203893220165504,
+          0.008761350844271038,
+          0.008761350844319133
+        ],
+        "leakage": 0.09864455601380323,
+        "exposure_us": [
+          3.271252216232888e-05,
+          0.007943763260680189
+        ],
+        "return_value": -0.8063047021232963
+      }
+    ],
+    "tu": [
+      {
+        "seed": 0,
+        "basis_fidelity": 0.2680365586221457,
+        "basis_fidelities": [
+          0.14692211873501085,
+          0.1469221187350522,
+          0.389150998510291,
+          0.38915099850822865
+        ],
+        "leakage": 0.4699525272645836,
+        "exposure_us": [
+          0.001578751728960577,
+          0.1020085138509271
+        ],
+        "return_value": -50.10337612122478
+      },
+      {
+        "seed": 1,
+        "basis_fidelity": 0.3409246887607113,
+        "basis_fidelities": [
+          0.01766155654230954,
+          0.017661556542331414,
+          0.6641878209760308,
+          0.6641878209821734
+        ],
+        "leakage": 0.26821471231075356,
+        "exposure_us": [
+          0.0011056761191295965,
+          0.056584531904292495
+        ],
+        "return_value": -34.91030587395248
+      },
+      {
+        "seed": 2,
+        "basis_fidelity": 0.33541917473305605,
+        "basis_fidelities": [
+          0.017041269728925956,
+          0.01704126972892756,
+          0.6537970797409605,
+          0.6537970797334101
+        ],
+        "leakage": 0.2317962428860344,
+        "exposure_us": [
+          0.002414869656476337,
+          0.04574546149428249
+        ],
+        "return_value": -75.97534273985829
+      },
+      {
+        "seed": 3,
+        "basis_fidelity": 0.2911851818481632,
+        "basis_fidelities": [
+          0.0901766709134474,
+          0.0901766709134486,
+          0.4921936927785585,
+          0.4921936927871984
+        ],
+        "leakage": 0.3408639634562718,
+        "exposure_us": [
+          0.0014316235949005736,
+          0.05781508795771124
+        ],
+        "return_value": -45.18957738377539
+      },
+      {
+        "seed": 4,
+        "basis_fidelity": 0.3093675407147294,
+        "basis_fidelities": [
+          0.07052154875199387,
+          0.07052154875196631,
+          0.5482135326840558,
+          0.5482135326709016
+        ],
+        "leakage": 0.2194579135951859,
+        "exposure_us": [
+          0.0010641821741530723,
+          0.0280973474988761
+        ],
+        "return_value": -33.448056831037604
+      },
+      {
+        "seed": 5,
+        "basis_fidelity": 0.31466691722746054,
+        "basis_fidelities": [
+          0.04893957197067675,
+          0.048939571970682626,
+          0.5803942624845626,
+          0.5803942624839201
+        ],
+        "leakage": 0.34342028990214496,
+        "exposure_us": [
+          0.002152979939494695,
+          0.053559242124385675
+        ],
+        "return_value": -67.8102839524306
+      },
+      {
+        "seed": 6,
+        "basis_fidelity": 0.25948863643784265,
+        "basis_fidelities": [
+          0.06469563652571071,
+          0.0646956365257183,
+          0.45428163634905205,
+          0.4542816363508895
+        ],
+        "leakage": 0.427469433001784,
+        "exposure_us": [
+          0.003460271517800799,
+          0.0763953306630001
+        ],
+        "return_value": -109.05717354404958
+      },
+      {
+        "seed": 7,
+        "basis_fidelity": 0.3404471552667705,
+        "basis_fidelities": [
+          0.06848209899871942,
+          0.06848209899873088,
+          0.6124122115344343,
+          0.6124122115351973
+        ],
+        "leakage": 0.3142897194850844,
+        "exposure_us": [
+          0.0034556661690003042,
+          0.053334286890629745
+        ],
+        "return_value": -108.71731330350694
+      }
+    ]
+  },
+  "fixed_baselines": {
+    "zero_drive": {
+      "split": {
+        "basis_fidelity": 0.5,
+        "basis_fidelities": [
+          1.0,
+          1.0,
+          0.0,
+          0.0
+        ],
+        "leakage": 0.0,
+        "superposition_fidelity": 0.49999999999999983,
+        "superposition_fidelities": [
+          0.9999999999999996,
+          0.2499999999999999,
+          0.2499999999999999,
+          0.2499999999999999,
+          0.2499999999999999,
+          0.9999999999999996
+        ],
+        "exposure_us": [
+          0.0,
+          0.0
+        ],
+        "penalty": 0.0,
+        "return_value": 0.3010299956639812,
+        "last_active_time_us": 0.0
+      },
+      "exact": {
+        "basis_fidelity": 0.5,
+        "basis_fidelities": [
+          1.0,
+          1.0,
+          0.0,
+          0.0
+        ],
+        "leakage": 0.0,
+        "superposition_fidelity": 0.49999999999999983,
+        "superposition_fidelities": [
+          0.9999999999999996,
+          0.2499999999999999,
+          0.2499999999999999,
+          0.2499999999999999,
+          0.2499999999999999,
+          0.9999999999999996
+        ],
+        "exposure_us": [
+          0.0,
+          0.0
+        ],
+        "penalty": 0.0,
+        "return_value": 0.3010299956639812,
+        "last_active_time_us": 0.0
+      }
+    },
+    "constant_half_amplitude": {
+      "split": {
+        "basis_fidelity": 0.45296388133540794,
+        "basis_fidelities": [
+          0.7973976467556562,
+          0.7973976467567961,
+          0.10853011591459909,
+          0.10853011591458046
+        ],
+        "leakage": 0.3045465667595616,
+        "superposition_fidelity": 0.19339438256186622,
+        "superposition_fidelities": [
+          0.6653860778641233,
+          0.08722376105526088,
+          0.0872556132835154,
+          0.08725561328369277,
+          0.08722376105544867,
+          0.1460214688291564
+        ],
+        "exposure_us": [
+          5.377794472016548e-05,
+          0.11091351870754804
+        ],
+        "penalty": 2.386374151691153,
+        "return_value": -2.124390153744634,
+        "last_active_time_us": 0.4
+      },
+      "exact": {
+        "basis_fidelity": 0.4529640764634121,
+        "basis_fidelities": [
+          0.7973979225362595,
+          0.7973979225362605,
+          0.10853023039056538,
+          0.10853023039056307
+        ],
+        "leakage": 0.30454641212439487,
+        "superposition_fidelity": 0.19339448368639714,
+        "superposition_fidelities": [
+          0.6653865361708469,
+          0.0872237895422113,
+          0.08725563949739168,
+          0.0872556394973921,
+          0.08722378954221043,
+          0.14602150786833046
+        ],
+        "exposure_us": [
+          5.377788267689763e-05,
+          0.11091351338728467
+        ],
+        "penalty": 2.386372169116207,
+        "return_value": -2.1243880162566433,
+        "last_active_time_us": 0.4
+      }
+    }
+  },
+  "elapsed_seconds": 129.74058641699958
+}

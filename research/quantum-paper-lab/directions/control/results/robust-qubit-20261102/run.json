@@ -1,0 +1,29 @@
+{
+  "status": "passed",
+  "paper_reproduced": false,
+  "command": [
+    "research/quantum-paper-lab/directions/control/.venv/bin/python",
+    "research/quantum-paper-lab/directions/control/scripts/robust_gate.py",
+    "--output",
+    "research/quantum-paper-lab/directions/control/results/robust-qubit-20261102",
+    "--iterations",
+    "10000"
+  ],
+  "scope": "qubit simulation; no qutrit refinement or DRAG",
+  "config": {
+    "output": "research/quantum-paper-lab/directions/control/results/robust-qubit-20261102",
+    "iterations": 10000,
+    "batch": 128,
+    "segments": 128,
+    "lr": 0.001,
+    "seed": 42,
+    "threads": 1,
+    "torch": "2.5.1",
+    "python": "3.11.15",
+    "paper": "arxiv:2505.02054v1",
+    "selection": "last iteration, no test-based selection",
+    "script_sha256": "de642f8fc8151c5efa9d884de9e04d298000e1a99e72125924580297cdaeb4cc"
+  },
+  "metrics": "metrics.json",
+  "exit_code": 0
+}

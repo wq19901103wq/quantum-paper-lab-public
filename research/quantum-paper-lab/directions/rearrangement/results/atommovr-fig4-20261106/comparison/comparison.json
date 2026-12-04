@@ -1,0 +1,183 @@
+{
+  "identity": "supplemental_comparison_no_new_sampling",
+  "source_metrics": {
+    "directions/rearrangement/results/atommovr-fig4-author-20261106": "acfb638338e326d81b3e0795dbebca66752d2fb135062b8ed266404c4b8215fc",
+    "directions/rearrangement/results/atommovr-fig4-20261106": "b3a7d4d7235f6339c557d5a5ff20d25aeefbe1edacffb7e329a254708103817b"
+  },
+  "algorithms": [
+    "Hungarian",
+    "Balance & Compact"
+  ],
+  "shots_per_algorithm_point": 400,
+  "difference_definition": "fresh minus author; probabilities in [0, 1]",
+  "descriptors": {
+    "Hungarian": {
+      "mean_signed_difference": -0.0004062499999999999,
+      "mean_absolute_difference": 0.02229375,
+      "root_mean_square_difference": 0.029520384906027226,
+      "max_absolute_difference": 0.09500000000000003,
+      "surface_correlation": 0.9941525852137887
+    },
+    "Balance & Compact": {
+      "mean_signed_difference": 0.002381250000000001,
+      "mean_absolute_difference": 0.023543750000000002,
+      "root_mean_square_difference": 0.029640818561571473,
+      "max_absolute_difference": 0.09999999999999998,
+      "surface_correlation": 0.9901921515596996
+    }
+  },
+  "corners": [
+    {
+      "tweezer_error": 0.005000345349769783,
+      "lifetime_s": 1.9998618696327441,
+      "author_success_rates": [
+        0.005,
+        0.0475
+      ],
+      "fresh_success_rates": [
+        0.0075,
+        0.06
+      ]
+    },
+    {
+      "tweezer_error": 0.005000345349769783,
+      "lifetime_s": 199.9861869632745,
+      "author_success_rates": [
+        0.5275,
+        0.225
+      ],
+      "fresh_success_rates": [
+        0.4475,
+        0.21
+      ]
+    },
+    {
+      "tweezer_error": 0.0005000345349769783,
+      "lifetime_s": 1.9998618696327441,
+      "author_success_rates": [
+        0.005,
+        0.2075
+      ],
+      "fresh_success_rates": [
+        0.0075,
+        0.2225
+      ]
+    },
+    {
+      "tweezer_error": 0.0005000345349769783,
+      "lifetime_s": 199.9861869632745,
+      "author_success_rates": [
+        0.885,
+        0.8575
+      ],
+      "fresh_success_rates": [
+        0.8975,
+        0.83
+      ]
+    }
+  ],
+  "ranking": {
+    "same_sign_including_ties": 371,
+    "both_nontie_points": 396,
+    "same_sign_among_nonties": 371,
+    "opposite_sign_points": 25
+  },
+  "linecut_lifetime_s": 13.902895651188713,
+  "linecut": {
+    "author_ratio": [
+      1.1805555555555556,
+      1.657142857142857,
+      1.263157894736842,
+      1.2169811320754718,
+      1.0387596899224807,
+      0.9844961240310077,
+      0.9333333333333335,
+      1.0129032258064516,
+      0.9545454545454545,
+      0.7281553398058253,
+      0.8256880733944953,
+      0.7136563876651982,
+      0.7909090909090909,
+      0.8227272727272726,
+      0.6762295081967213,
+      0.6666666666666666,
+      0.6920152091254753,
+      0.6678571428571429,
+      0.6571428571428573,
+      0.6608996539792387
+    ],
+    "fresh_ratio": [
+      1.6231884057971018,
+      1.2065217391304348,
+      1.2525252525252526,
+      1.108108108108108,
+      1.0655737704918034,
+      0.920863309352518,
+      1.0451612903225806,
+      0.9875,
+      0.873015873015873,
+      0.8369565217391304,
+      0.8805970149253732,
+      0.8027522935779816,
+      0.782608695652174,
+      0.702928870292887,
+      0.7860082304526748,
+      0.6973180076628354,
+      0.7803921568627451,
+      0.6862745098039216,
+      0.6813186813186813,
+      0.6992753623188406
+    ],
+    "author_error": [
+      0.059027777777777776,
+      0.08285714285714285,
+      0.06315789473684211,
+      0.060849056603773585,
+      0.05193798449612404,
+      0.04922480620155038,
+      0.046666666666666676,
+      0.05064516129032258,
+      0.04772727272727272,
+      0.03640776699029126,
+      0.041284403669724766,
+      0.035682819383259914,
+      0.03954545454545454,
+      0.04113636363636363,
+      0.03381147540983607,
+      0.03333333333333333,
+      0.03460076045627376,
+      0.03339285714285715,
+      0.03285714285714286,
+      0.03304498269896193
+    ],
+    "fresh_error": [
+      0.0811594202898551,
+      0.06032608695652174,
+      0.06262626262626263,
+      0.055405405405405395,
+      0.05327868852459017,
+      0.0460431654676259,
+      0.052258064516129035,
+      0.049375,
+      0.04365079365079365,
+      0.041847826086956516,
+      0.04402985074626866,
+      0.04013761467889908,
+      0.0391304347826087,
+      0.03514644351464435,
+      0.039300411522633735,
+      0.03486590038314177,
+      0.03901960784313725,
+      0.03431372549019608,
+      0.03406593406593407,
+      0.034963768115942026
+    ]
+  },
+  "notes": [
+    "Descriptive surface differences; no global significance test or post-hoc pass threshold.",
+    "Parameter cells share an initial pool and are not independent repetitions.",
+    "Resampling insufficient arrays prevents fully paired algorithm comparisons.",
+    "Linecut bars retain the paper ratio/sqrt(400), not 95% confidence intervals.",
+    "Original seed and data-generating code/dependency versions are unknown."
+  ]
+}

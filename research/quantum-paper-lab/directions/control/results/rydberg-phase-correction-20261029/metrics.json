@@ -1,0 +1,397 @@
+{
+  "paper_reproduced": false,
+  "parameters": {
+    "duration": 0.4,
+    "intervals": 100,
+    "omega_c_max": 1570.7963267948965,
+    "omega_t_max": 1445.132620651305,
+    "omega_global": 1570.7963267948965,
+    "detuning": 45867.25274241098,
+    "interaction": 2827.4333882308138,
+    "gamma_e": 6.283185307179586,
+    "gamma_r": 0.0031415926535897933,
+    "eta_e": 5000,
+    "eta_r": 2000,
+    "xi": 0.1,
+    "substeps": 16
+  },
+  "scope": "Fixed archived prefixes plus a physical control-atom correction tail; no RL training.",
+  "optimizer": {
+    "library": "pycma",
+    "version": "4.4.0",
+    "seed": 1,
+    "calls_per_pulse": 512,
+    "dimension": 9,
+    "population_size": 8,
+    "bounds": [
+      -3,
+      3
+    ],
+    "sigma0": 1,
+    "initial_mean": "default_rng(1).uniform(-2,2,9)",
+    "objective": "full-channel Haar fidelity"
+  },
+  "parameterization": {
+    "extra_segments": 100,
+    "knot_steps": [
+      0,
+      20,
+      40,
+      60,
+      80,
+      100
+    ],
+    "target_ramp_segments": 10,
+    "final_amplitudes": [
+      0,
+      0
+    ]
+  },
+  "sources": [
+    "https://arxiv.org/html/2605.04628v1",
+    "https://arxiv.org/html/2601.01521v1",
+    "https://pulser.readthedocs.io/en/v1.6.1/tutorials/phase_shifts_vz_gates.html",
+    "https://cma-es.github.io/apidocs-pycma/cma.options_parameters.html"
+  ],
+  "notes": [
+    "Both atoms retain the four-level physical space throughout the concatenated sequence.",
+    "Global e-r field, detuning, interaction and all decay rates remain unchanged.",
+    "Only the suffix is optimized; the target drive ramps off and then stays zero.",
+    "Extra duration is 0.4 us; comparison is not at equal duration to the original gate.",
+    "The original occupation penalty is reported but is not the optimization objective.",
+    "Ideal D(theta) fields remain diagnostic only, never included in corrected scores.",
+    "Piecewise controls satisfy the model and IU increments; no hardware bandwidth/noise claim.",
+    "One optimizer seed on each of two archived pulses is not a robustness study."
+  ],
+  "records": [
+    {
+      "name": "basis_fidelity-seed2",
+      "source": {
+        "metrics_path": "results/rydberg-pulse-search-20261029-restart1/metrics.json",
+        "metrics_sha256": "60a82336127a5061e2a45539287e6c85a7ae84bfffdcad1a9fc8aafd69e0bf07",
+        "pulse_path": "results/rydberg-pulse-search-20261029-restart1/artifacts/basis_fidelity-seed2/pulse.json",
+        "pulse_sha256": "eaba8cebbaef73a8dc0088e5a2aa2cce51cbbfabf55725719137e68d98b90d10"
+      },
+      "original": {
+        "basis_fidelity": 0.9976759063442711,
+        "basis_fidelities": [
+          0.9997124737169463,
+          0.9997124737169445,
+          0.9956393389715968,
+          0.9956393389715968
+        ],
+        "leakage": 0.0020015198380416155,
+        "superposition_fidelity": 0.8360638696192222,
+        "superposition_fidelities": [
+          0.9994373237777514,
+          0.7559722790540674,
+          0.7559631349437097,
+          0.7559631349437077,
+          0.7559722790540648,
+          0.9930750659420322
+        ],
+        "process_fidelity": 0.7558884886069737,
+        "survival": 0.9979984801619584,
+        "haar_fidelity": 0.8043104869179706,
+        "hypothetical_control_phase": {
+          "theta_rad": 1.0292824890068824,
+          "cross_coherence_magnitude": 3.990086965842887,
+          "process_fidelity": 0.9975711315642796,
+          "haar_fidelity": 0.9976566012838154,
+          "implemented": false
+        },
+        "choi_min_eigenvalue": -1.4317601796086027e-14,
+        "exposure_us": [
+          5.2340467220118047e-05,
+          0.1339954073747526
+        ],
+        "penalty": 2.486242247888391,
+        "expected_emissions": 0.0007498238420316548,
+        "return_value": 0.1475041269532431,
+        "haar_return": -1.7778098005129783
+      },
+      "ramp_and_wait": {
+        "basis_fidelity": 0.9661326191738135,
+        "basis_fidelities": [
+          0.9963758378353633,
+          0.9963758378353641,
+          0.9358894005122624,
+          0.935889400512264
+        ],
+        "leakage": 0.03348502442358581,
+        "superposition_fidelity": 0.7647393028884669,
+        "superposition_fidelities": [
+          0.9927159316741987,
+          0.666907913419848,
+          0.6669162867701057,
+          0.6669162867701042,
+          0.6669079134198463,
+          0.9280714852766989
+        ],
+        "process_fidelity": 0.6668230699072921,
+        "survival": 0.9665149755764142,
+        "haar_fidelity": 0.7267614510411166,
+        "hypothetical_control_phase": {
+          "theta_rad": 1.1802215034331276,
+          "cross_coherence_magnitude": 3.8618537149468732,
+          "process_fidelity": 0.9657691603730909,
+          "haar_fidelity": 0.9659183234137556,
+          "implemented": false
+        },
+        "choi_min_eigenvalue": -6.209589356419799e-14,
+        "exposure_us": [
+          5.854423374703818e-05,
+          0.14683958232157512
+        ],
+        "penalty": 2.761841652652696,
+        "expected_emissions": 0.0008291544223771317,
+        "return_value": -1.2916232639203582,
+        "haar_return": -2.19838362298834
+      },
+      "corrected": {
+        "basis_fidelity": 0.9960924891230358,
+        "basis_fidelities": [
+          0.9963758378353633,
+          0.9963758378353654,
+          0.9958091404107124,
+          0.9958091404107023
+        ],
+        "leakage": 0.003307358589436843,
+        "superposition_fidelity": 0.995116968455568,
+        "superposition_fidelities": [
+          0.992715931674199,
+          0.9959907405875692,
+          0.9961139989692325,
+          0.9961139989692378,
+          0.9959907405875643,
+          0.9937763999456047
+        ],
+        "process_fidelity": 0.9959123803225173,
+        "survival": 0.9966926414105631,
+        "haar_fidelity": 0.9960684325401263,
+        "hypothetical_control_phase": {
+          "theta_rad": -0.011642941847871034,
+          "cross_coherence_magnitude": 3.9834262685394806,
+          "process_fidelity": 0.9959461290460236,
+          "haar_fidelity": 0.9960954315189315,
+          "implemented": false
+        },
+        "choi_min_eigenvalue": -4.821338394325277e-14,
+        "exposure_us": [
+          8.776068595314136e-05,
+          0.21945841108498243
+        ],
+        "penalty": 4.135981126710038,
+        "expected_emissions": 0.0012408655845618493,
+        "return_value": -1.7278813223069425,
+        "haar_return": -1.7305468586262283
+      },
+      "extra_duration_us": 0.4,
+      "total_duration_us": 0.8,
+      "extra_exposure_us": [
+        3.542021873302331e-05,
+        0.08546300371022984
+      ],
+      "extra_penalty": 1.6497388788216472,
+      "extra_expected_emissions": 0.0004910417425301945,
+      "controls": {
+        "max_amplitude_fraction": [
+          0.9999696563005023,
+          0.9999939691268335
+        ],
+        "max_step_fraction": [
+          0.04944365372665904,
+          0.03386368640653126,
+          0.0415742815714738,
+          0.019849659347369875
+        ],
+        "final_amplitudes": [
+          0.0,
+          0.0
+        ]
+      },
+      "optimizer_seed": 1,
+      "calls": 512,
+      "selected_call": 505,
+      "selected_x": [
+        -1.0460438261788243,
+        2.9998179378030136,
+        0.5632267324352477,
+        2.2282839607982385,
+        -1.5060366872526065,
+        0.6087028636264008,
+        0.6671591926445648,
+        1.5297940507669667,
+        1.6660801863931163
+      ],
+      "selected_split_haar": 0.9960684893900724,
+      "split_exact_haar_error": 5.684994608401439e-08,
+      "search_and_final_seconds": 190.5387661249988
+    },
+    {
+      "name": "basis_fidelity-seed1",
+      "source": {
+        "metrics_path": "results/rydberg-pulse-search-20261029-restart1/metrics.json",
+        "metrics_sha256": "60a82336127a5061e2a45539287e6c85a7ae84bfffdcad1a9fc8aafd69e0bf07",
+        "pulse_path": "results/rydberg-pulse-search-20261029-restart1/artifacts/basis_fidelity-seed1/pulse.json",
+        "pulse_sha256": "04fc76bb4b4d7c4b21e734979de575cd18d0af243f1e8ffd3c4d4c0dfa2e6217"
+      },
+      "original": {
+        "basis_fidelity": 0.9521997913318767,
+        "basis_fidelities": [
+          0.9834669657072327,
+          0.9834669657072348,
+          0.9209326169565198,
+          0.92093261695652
+        ],
+        "leakage": 0.04479692232931326,
+        "superposition_fidelity": 0.36289251229957964,
+        "superposition_fidelities": [
+          0.9757109150015626,
+          0.07333338743797804,
+          0.07332071537063659,
+          0.07332071537063586,
+          0.07333338743798032,
+          0.9083359531786845
+        ],
+        "process_fidelity": 0.07323053627201268,
+        "survival": 0.9552030776706868,
+        "haar_fidelity": 0.24962504455174753,
+        "hypothetical_control_phase": {
+          "theta_rad": 2.580484007004666,
+          "cross_coherence_magnitude": 3.806036305850494,
+          "process_fidelity": 0.9517901201654673,
+          "haar_fidelity": 0.9524727116665112,
+          "implemented": false
+        },
+        "choi_min_eigenvalue": -2.5035629939461468e-15,
+        "exposure_us": [
+          7.06971600876403e-05,
+          0.1565598614163266
+        ],
+        "penalty": 3.2047114085550588,
+        "expected_emissions": 0.0009360506679945524,
+        "return_value": -1.884141201050372,
+        "haar_return": -3.0799897391337767
+      },
+      "ramp_and_wait": {
+        "basis_fidelity": 0.9122831608149637,
+        "basis_fidelities": [
+          0.9445531751731068,
+          0.9445531751731112,
+          0.8800131464568174,
+          0.8800131464568194
+        ],
+        "leakage": 0.06727343529749963,
+        "superposition_fidelity": 0.3521298376886867,
+        "superposition_fidelities": [
+          0.9452906252255331,
+          0.07218010743876821,
+          0.07213400217918475,
+          0.07213400217918517,
+          0.07218010743877123,
+          0.8788601816706777
+        ],
+        "process_fidelity": 0.07204244680592001,
+        "survival": 0.9327265647025003,
+        "haar_fidelity": 0.24417927038523607,
+        "hypothetical_control_phase": {
+          "theta_rad": 2.5729336629597803,
+          "cross_coherence_magnitude": 3.646002078860828,
+          "process_fidelity": 0.9118187541874405,
+          "haar_fidelity": 0.9160003162904525,
+          "implemented": false
+        },
+        "choi_min_eigenvalue": -1.8126356640916966e-13,
+        "exposure_us": [
+          8.193157180387682e-05,
+          0.18302673523173582
+        ],
+        "penalty": 3.7239471343903316,
+        "expected_emissions": 0.0010897866949667935,
+        "return_value": -2.6670301081797962,
+        "haar_return": -3.6023659333683176
+      },
+      "corrected": {
+        "basis_fidelity": 0.9211086631229781,
+        "basis_fidelities": [
+          0.9445531751731068,
+          0.944553175173111,
+          0.897664151072847,
+          0.897664151072848
+        ],
+        "leakage": 0.061535588741819414,
+        "superposition_fidelity": 0.9158291589371812,
+        "superposition_fidelities": [
+          0.9452906252255331,
+          0.9207048790844116,
+          0.9207967110177018,
+          0.9207967110177044,
+          0.9207048790844099,
+          0.8666811481933256
+        ],
+        "process_fidelity": 0.9205952852318806,
+        "survival": 0.9384644112581806,
+        "haar_fidelity": 0.9241691104371406,
+        "hypothetical_control_phase": {
+          "theta_rad": 0.025477246205783434,
+          "cross_coherence_magnitude": 3.682102035090621,
+          "process_fidelity": 0.9207446531448878,
+          "haar_fidelity": 0.9242886047675464,
+          "implemented": false
+        },
+        "choi_min_eigenvalue": -1.2548081982677217e-19,
+        "exposure_us": [
+          0.000116378668987872,
+          0.22127053773582253
+        ],
+        "penalty": 5.046427506882016,
+        "expected_emissions": 0.0014263706388604371,
+        "return_value": -3.9434568224732987,
+        "haar_return": -3.9262736575537316
+      },
+      "extra_duration_us": 0.4,
+      "total_duration_us": 0.8,
+      "extra_exposure_us": [
+        4.568150890023169e-05,
+        0.06471067631949592
+      ],
+      "extra_penalty": 1.8417160983269572,
+      "extra_expected_emissions": 0.0004903199708658848,
+      "controls": {
+        "max_amplitude_fraction": [
+          0.9999930641344766,
+          0.9982473658212219
+        ],
+        "max_step_fraction": [
+          0.0389167644858206,
+          0.08172425355223226,
+          0.04171318015480474,
+          0.06594372791671221
+        ],
+        "final_amplitudes": [
+          0.0,
+          0.0
+        ]
+      },
+      "optimizer_seed": 1,
+      "calls": 512,
+      "selected_call": 435,
+      "selected_x": [
+        0.12840173771247343,
+        2.9895498545211927,
+        2.323546083205588,
+        -1.8877165966912175,
+        -2.155087340317273,
+        0.1390974606489896,
+        0.5389667241161181,
+        2.976293832099492,
+        0.5278221593851447
+      ],
+      "selected_split_haar": 0.9241687624525372,
+      "split_exact_haar_error": 3.4798460335494497e-07,
+      "search_and_final_seconds": 173.68909720800002
+    }
+  ],
+  "elapsed_seconds": 422.00934812499327
+}

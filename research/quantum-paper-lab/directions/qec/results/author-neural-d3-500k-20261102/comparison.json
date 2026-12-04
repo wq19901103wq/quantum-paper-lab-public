@@ -1,0 +1,242 @@
+{
+  "primary_metric": "per-shot LER",
+  "analysis_created_at": "2026-11-02T20:37:37.110567+00:00",
+  "statistics": {
+    "paired_test": "Two-sided exact McNemar: scipy.stats.binomtest(neural_only_wrong, discordant_total, 0.5)",
+    "adjustment": "Holm within each train-size family of three final neural-vs-MWPM comparisons",
+    "seed_summary": "Arithmetic mean/range/sample SD across initializations on the same 50000 final shots; not 150000 independent shots",
+    "selection": "Best epoch chosen by selection accuracy only, min_delta=1e-5; no seed selected by final performance"
+  },
+  "runs": {
+    "100000": {
+      "directory": "author-neural-d3-100k-20261102",
+      "final": [
+        {
+          "seed": 17,
+          "epochs": 100,
+          "best_epoch": 61,
+          "shots": 50000,
+          "errors": 892,
+          "ler": 0.01784,
+          "wilson95": [
+            0.01671624437953948,
+            0.01903783784018403
+          ],
+          "mwpm_errors": 795,
+          "mwpm_ler": 0.0159,
+          "mwpm_wilson95": [
+            0.01484017078802133,
+            0.017034209506005864
+          ],
+          "paired_neural_only_wrong": 277,
+          "paired_mwpm_only_wrong": 180,
+          "paired_both_wrong": 615,
+          "delta_pp_vs_mwpm": 0.19400000000000006,
+          "relative_change_percent_vs_mwpm": 12.201257861635217,
+          "mcnemar_exact_two_sided_p": 6.586184854774207e-06,
+          "mcnemar_holm_p": 1.3172369709548414e-05
+        },
+        {
+          "seed": 29,
+          "epochs": 100,
+          "best_epoch": 41,
+          "shots": 50000,
+          "errors": 897,
+          "ler": 0.01794,
+          "wilson95": [
+            0.016813050638227887,
+            0.019141016216840796
+          ],
+          "mwpm_errors": 795,
+          "mwpm_ler": 0.0159,
+          "mwpm_wilson95": [
+            0.01484017078802133,
+            0.017034209506005864
+          ],
+          "paired_neural_only_wrong": 292,
+          "paired_mwpm_only_wrong": 190,
+          "paired_both_wrong": 605,
+          "delta_pp_vs_mwpm": 0.20400000000000001,
+          "relative_change_percent_vs_mwpm": 12.83018867924528,
+          "mcnemar_exact_two_sided_p": 3.898490897469384e-06,
+          "mcnemar_holm_p": 1.169547269240815e-05
+        },
+        {
+          "seed": 43,
+          "epochs": 100,
+          "best_epoch": 60,
+          "shots": 50000,
+          "errors": 889,
+          "ler": 0.01778,
+          "wilson95": [
+            0.0166581651469492,
+            0.018975926291567205
+          ],
+          "mwpm_errors": 795,
+          "mwpm_ler": 0.0159,
+          "mwpm_wilson95": [
+            0.01484017078802133,
+            0.017034209506005864
+          ],
+          "paired_neural_only_wrong": 292,
+          "paired_mwpm_only_wrong": 198,
+          "paired_both_wrong": 597,
+          "delta_pp_vs_mwpm": 0.18799999999999997,
+          "relative_change_percent_vs_mwpm": 11.82389937106918,
+          "mcnemar_exact_two_sided_p": 2.5159214258838096e-05,
+          "mcnemar_holm_p": 2.5159214258838096e-05
+        }
+      ],
+      "summary": {
+        "mean_ler": 0.017853333333333336,
+        "range_ler": [
+          0.01778,
+          0.01794
+        ],
+        "sample_sd_ler": 8.082903768654775e-05,
+        "mwpm_ler": 0.0159,
+        "mean_delta_pp_vs_mwpm": 0.19533333333333347,
+        "mean_relative_change_percent_vs_mwpm": 12.28511530398324
+      },
+      "training_budget": {
+        "epochs_per_seed": [
+          100,
+          100,
+          100
+        ],
+        "batches_per_epoch": 7,
+        "optimizer_updates_per_epoch": 4,
+        "optimizer_updates_per_seed": [
+          400,
+          400,
+          400
+        ],
+        "sample_presentations_per_seed": [
+          10000000,
+          10000000,
+          10000000
+        ]
+      }
+    },
+    "500000": {
+      "directory": "author-neural-d3-500k-20261102",
+      "final": [
+        {
+          "seed": 17,
+          "epochs": 100,
+          "best_epoch": 46,
+          "shots": 50000,
+          "errors": 761,
+          "ler": 0.01522,
+          "wilson95": [
+            0.014183537939924568,
+            0.016330946833755456
+          ],
+          "mwpm_errors": 795,
+          "mwpm_ler": 0.0159,
+          "mwpm_wilson95": [
+            0.01484017078802133,
+            0.017034209506005864
+          ],
+          "paired_neural_only_wrong": 192,
+          "paired_mwpm_only_wrong": 226,
+          "paired_both_wrong": 569,
+          "delta_pp_vs_mwpm": -0.06800000000000017,
+          "relative_change_percent_vs_mwpm": -4.276729559748437,
+          "mcnemar_exact_two_sided_p": 0.10639742809558114,
+          "mcnemar_holm_p": 0.21279485619116228
+        },
+        {
+          "seed": 29,
+          "epochs": 100,
+          "best_epoch": 28,
+          "shots": 50000,
+          "errors": 752,
+          "ler": 0.01504,
+          "wilson95": [
+            0.014009814169215967,
+            0.016144698260842753
+          ],
+          "mwpm_errors": 795,
+          "mwpm_ler": 0.0159,
+          "mwpm_wilson95": [
+            0.01484017078802133,
+            0.017034209506005864
+          ],
+          "paired_neural_only_wrong": 183,
+          "paired_mwpm_only_wrong": 226,
+          "paired_both_wrong": 569,
+          "delta_pp_vs_mwpm": -0.08600000000000013,
+          "relative_change_percent_vs_mwpm": -5.408805031446551,
+          "mcnemar_exact_two_sided_p": 0.037693466618453284,
+          "mcnemar_holm_p": 0.11308039985535985
+        },
+        {
+          "seed": 43,
+          "epochs": 100,
+          "best_epoch": 43,
+          "shots": 50000,
+          "errors": 761,
+          "ler": 0.01522,
+          "wilson95": [
+            0.014183537939924568,
+            0.016330946833755456
+          ],
+          "mwpm_errors": 795,
+          "mwpm_ler": 0.0159,
+          "mwpm_wilson95": [
+            0.01484017078802133,
+            0.017034209506005864
+          ],
+          "paired_neural_only_wrong": 195,
+          "paired_mwpm_only_wrong": 229,
+          "paired_both_wrong": 566,
+          "delta_pp_vs_mwpm": -0.06800000000000017,
+          "relative_change_percent_vs_mwpm": -4.276729559748437,
+          "mcnemar_exact_two_sided_p": 0.10890905992124848,
+          "mcnemar_holm_p": 0.21279485619116228
+        }
+      ],
+      "summary": {
+        "mean_ler": 0.01516,
+        "range_ler": [
+          0.01504,
+          0.01522
+        ],
+        "sample_sd_ler": 0.0001039230484541324,
+        "mwpm_ler": 0.0159,
+        "mean_delta_pp_vs_mwpm": -0.07400000000000011,
+        "mean_relative_change_percent_vs_mwpm": -4.654088050314476
+      },
+      "training_budget": {
+        "epochs_per_seed": [
+          100,
+          100,
+          100
+        ],
+        "batches_per_epoch": 31,
+        "optimizer_updates_per_epoch": 16,
+        "optimizer_updates_per_seed": [
+          1600,
+          1600,
+          1600
+        ],
+        "sample_presentations_per_seed": [
+          50000000,
+          50000000,
+          50000000
+        ]
+      }
+    }
+  },
+  "data_scale_comparison": {
+    "mean_delta_pp_500k_minus_100k": -0.2693333333333336,
+    "relative_change_percent_500k_vs_100k": -15.085884988797627,
+    "limitations": [
+      "Training data and compute both increased; no fixed-compute comparison.",
+      "Training data use the same Stim seed but the 100k set is not a prefix of the 500k set (checked separately).",
+      "Selection/final data and MWPM predictions are identical across runs and seeds; no independent data resampling.",
+      "Two d3 MLP ratio=.5 grid points only; full paper not reproduced."
+    ]
+  }
+}

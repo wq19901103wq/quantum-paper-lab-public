@@ -1,0 +1,28 @@
+{
+  "status": "passed",
+  "command": [
+    "scripts/measurement_fixed_feedback.py",
+    "--output",
+    "results/measurement-fixed-feedback-20261102"
+  ],
+  "seed": 61301,
+  "source": "https://arxiv.org/abs/2212.02336v2",
+  "training_performed": false,
+  "initial_state": "uniformly sampled number-basis states (local choice)",
+  "scales": [
+    0.25,
+    1.0,
+    4.0
+  ],
+  "scale_convention": "multiply unit Euclidean norm ordinary-K eigenvector",
+  "dt": 0.1,
+  "strength": 0.1,
+  "steps": 500,
+  "gamma_time": 5.0,
+  "selection": "all trajectories and lowest-energy half reported separately",
+  "scope": "analytic reference reconstruction and scale sensitivity; no Bayesian optimization",
+  "paper_reproduced": false,
+  "platform": "macOS-26.4.1-arm64-i386-64bit",
+  "wall_seconds": 617.8842677909997,
+  "peak_rss_bytes": 118341632
+}

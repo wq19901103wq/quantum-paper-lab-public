@@ -1,0 +1,51 @@
+{
+  "status": "passed",
+  "command": [
+    "research/quantum-paper-lab/directions/imaging-readout/scripts/ensemble_author_inference.py",
+    "--source",
+    "tmp/research-all/ensemble-source",
+    "--data",
+    "tmp/research-all/ensemble/val_data_1D.npy",
+    "--labels",
+    "tmp/research-all/ensemble/val_labels_1D.npy",
+    "--ensemble",
+    "tmp/research-all/ensemble/mlruns/317560054260808253/models/m-f0c9f1655f5d4c909e65c84d3f32e10b/artifacts/data/model.pth",
+    "--single",
+    "tmp/research-all/ensemble/mlruns/129589046160618173/models/m-6988f0da9d5f4e8899043ecaa10410c2/artifacts/data/model.pth",
+    "--output",
+    "research/quantum-paper-lab/directions/imaging-readout/results/ensemble-author-validation-20261102"
+  ],
+  "paper_reproduced": false,
+  "source_commit": "b1affcb7c6033c2c6a18d5e772130c730afae471",
+  "source_url": "https://github.com/amanuelanteneh/ensemble-param-est",
+  "archive": "https://doi.org/10.5281/zenodo.17014659",
+  "source_hashes": {
+    "models.py": "d5e856561f82a43ff36cb05b9fe34cdc46cd11128cb4b8366dc584f73de77ac8",
+    "layers.py": "62b9c9d3f40a36387a18af7d6bada0525995df397a2acfd0f1ad110d6a7ac1b8"
+  },
+  "compatibility_omissions": [
+    "import arviz as az",
+    "import pymc as pm",
+    "class BayesianInferenceModel:"
+  ],
+  "numpy": "1.26.4",
+  "torch": "2.5.1",
+  "platform": "macOS-26.4.1-arm64-i386-64bit",
+  "batch_size": 128,
+  "threads": 2,
+  "data_sha256": "ec18d4a593531376749315c5811b3c90ecf2b1117e6eab5b8bff6d626c026bc5",
+  "labels_sha256": "5213f8fb59bce4f810f63d0e3a022b0b06a7d0fc4221bfc8d6dfa9b6b97fde3d",
+  "data_shape": [
+    8000,
+    48
+  ],
+  "label_range": [
+    0.00043581099862244344,
+    4.999274723812868
+  ],
+  "validation_used_for_model_selection": true,
+  "training_performed": false,
+  "scope": "author validation set inference; not held-out 40-detuning by 10000 paper test",
+  "wall_seconds": 7.249983957997756,
+  "peak_rss_bytes": 215351296
+}

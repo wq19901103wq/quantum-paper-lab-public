@@ -1,0 +1,285 @@
+{
+  "source": "按条目所列论文链接整理。",
+  "checked_on": "2026-10-23",
+  "scope": "初始参考清单共 24 条，含 4 篇单独标注的学位论文。各条列明实际核对范围。",
+  "papers": [
+    {
+      "key": "rl-cold-atoms",
+      "reference_group": "calibration",
+      "title": "Reinforcement learning in cold atom experiments",
+      "url": "https://www.nature.com/articles/s41467-024-52775-8",
+      "track": "自动实验与校准",
+      "verification": "已核对一手来源标题与摘要",
+      "note": "真实 MOT 反馈控制；仿真训练迁移到实验，并考察扰动适应。",
+      "expected_topics": [
+        "自动实验与校准"
+      ]
+    },
+    {
+      "key": "generative-tweezers",
+      "reference_group": "calibration",
+      "title": "Creation of a tweezer array for cold atoms utilizing a generative neural network",
+      "url": "https://arxiv.org/abs/2401.06014",
+      "track": "AI 原子重排与光镊生成",
+      "verification": "已核对一手来源标题与摘要",
+      "note": "真实锶原子装载；arXiv 分类为 physics.optics、physics.atom-ph，单抓 quant-ph 会漏检。",
+      "expected_topics": [
+        "AI 原子重排与光镊生成"
+      ]
+    },
+    {
+      "key": "neural-bayesian-readout",
+      "reference_group": "calibration",
+      "title": "Neural-Network-Assisted Bayesian Qubit Readout at the Single-Photon Level for Scalable Atomic Quantum Processors",
+      "url": "https://journals.aps.org/prl/abstract/10.1103/y222-kfxl",
+      "track": "AI 量子读出与成像",
+      "verification": "已核对一手来源标题与摘要",
+      "note": "单参考态校准；神经网络加速贝叶斯荧光读出。属于态读出，不是纠错 syndrome 解码。PRL 137, 013601 (2026)。",
+      "expected_topics": [
+        "AI 量子读出与成像",
+        "自动实验与校准"
+      ]
+    },
+    {
+      "key": "rydberg-rl-gates",
+      "reference_group": "calibration",
+      "title": "Intelligent Optimal Control of Rydberg Gates with Incremental-Update Deep Reinforcement Learning",
+      "url": "https://arxiv.org/abs/2605.04628",
+      "track": "量子控制与编译",
+      "verification": "已核对一手来源标题与摘要",
+      "note": "摘要明确为理论门控制研究；数值保真度不能当作真实硬件闭环结果。",
+      "expected_topics": [
+        "量子控制与编译"
+      ]
+    },
+    {
+      "key": "single-atom-rl-cooling",
+      "reference_group": "calibration",
+      "title": "Deep Reinforcement Learning for Individual Atomic Control and Cooling",
+      "url": "https://arxiv.org/abs/2606.30765",
+      "track": "自动实验与校准",
+      "verification": "已核对一手来源标题与摘要",
+      "note": "腔内单原子实时反馈；仿真训练后迁移实验并在线微调，不是大规模阵列演示。",
+      "expected_topics": [
+        "自动实验与校准",
+        "量子控制与编译"
+      ]
+    },
+    {
+      "key": "magnetic-regression",
+      "reference_group": "calibration",
+      "title": "Magnetic field regression using artificial neural networks for cold atom experiments",
+      "url": "https://arxiv.org/abs/2305.18822",
+      "track": "自动实验与校准",
+      "verification": "已核对一手来源标题与摘要",
+      "note": "参考页误链到 2401.06014，此处更正。期刊 DOI: 10.1088/1674-1056/ad0cc8；通过外围磁场预测中心场，用于 Er 冷原子装置。"
+    },
+    {
+      "key": "cold-atom-benchmark",
+      "reference_group": "surveys",
+      "title": "Review and experimental benchmarking of machine learning algorithms for efficient optimization of cold atom experiments",
+      "url": "https://arxiv.org/abs/2312.13397",
+      "track": "自动实验与校准",
+      "verification": "已核对一手来源标题与摘要",
+      "note": "九种优化方法在真实 Rb molasses 上比较，10/18 个可调参数；MLST 2024，arXiv 首投 2023。",
+      "expected_topics": [
+        "自动实验与校准"
+      ]
+    },
+    {
+      "key": "optical-tweezer-review",
+      "reference_group": "surveys",
+      "title": "Deep learning for optical tweezers",
+      "url": "https://onlinelibrary.wiley.com/doi/10.1515/nanoph-2024-0013",
+      "track": "背景综述",
+      "verification": "已核对一手来源标题与摘要；相关章节尚未逐项核对",
+      "note": "涵盖光镊设计、校准、跟踪与控制的深度学习综述，对象从原子到生物细胞。作为背景阅读保留；其中各项结果需回到对应研究原文，不能全部归为中性原子量子计算验证。",
+      "source": "Nanophotonics",
+      "published": "2024-05-23"
+    },
+    {
+      "key": "neutral-atom-control-thesis",
+      "reference_group": "theses",
+      "title": "Quantum control methods for neutral atoms",
+      "url": "https://kups.ub.uni-koeln.de/80227/",
+      "track": "背景学位论文",
+      "verification": "学位论文，已排除主看板；未继续核对正文",
+      "note": "Juhi Singh，Cologne，2026；用于拓展参考文献。",
+      "publication_type": "thesis",
+      "dashboard_included": false,
+      "exclusion_reason": "用户明确不收录学位论文；仅在原始参考清单保留溯源。"
+    },
+    {
+      "key": "cold-atom-automation-thesis",
+      "reference_group": "theses",
+      "title": "Automated optimization, learning and control for cold atom platforms",
+      "url": "https://kups.ub.uni-koeln.de/79363/",
+      "track": "背景学位论文",
+      "verification": "学位论文，已排除主看板；未继续核对正文",
+      "note": "Martino Calzavara，Cologne，2025；用于拓展参考文献。",
+      "publication_type": "thesis",
+      "dashboard_included": false,
+      "exclusion_reason": "用户明确不收录学位论文；仅在原始参考清单保留溯源。"
+    },
+    {
+      "key": "optical-traps-thesis",
+      "reference_group": "theses",
+      "title": "Systems and Methods for Generating Large Arrays of Optical Traps in Neutral Atom Array Quantum Processors",
+      "url": "https://uwspace.uwaterloo.ca/items/8144a1d6-91df-4f6c-88c1-dde8f558f0a2",
+      "track": "中性原子平台工程（非 AI）",
+      "verification": "学位论文，已排除主看板；未继续核对正文",
+      "note": "Soroush Khoubyarian，Waterloo，2025；参考页描述 PID 闭环，不等于机器学习。",
+      "publication_type": "thesis",
+      "dashboard_included": false,
+      "exclusion_reason": "用户明确不收录学位论文；仅在原始参考清单保留溯源。"
+    },
+    {
+      "key": "rearranging-guide",
+      "reference_group": "rearrangement",
+      "title": "A Guide to Rearranging Neutral Atoms",
+      "url": "https://epub.ub.uni-muenchen.de/135506/2/A_guide_to_rearranging_neutral_atoms.pdf",
+      "track": "背景学位论文",
+      "verification": "学位论文，已排除主看板；未继续核对正文",
+      "note": "Sascha Benz，LMU，2026；参考页描述完整重排系统与误差仿真，不宜称作 AI 系统综述。",
+      "publication_type": "thesis",
+      "dashboard_included": false,
+      "exclusion_reason": "用户明确不收录学位论文；仅在原始参考清单保留溯源。"
+    },
+    {
+      "key": "ai-parallel-assembly",
+      "reference_group": "rearrangement",
+      "title": "AI-Enabled Rapid Assembly of Thousands of Defect-Free Neutral Atom Arrays with Constant-time-overhead",
+      "url": "https://arxiv.org/abs/2412.14647",
+      "track": "AI 原子重排与光镊生成",
+      "verification": "已核对一手来源标题与摘要",
+      "note": "PRL 135, 060602 (2025)，DOI 10.1103/2ym8-vs82；真实二维/三维无缺陷阵列，2024 原子、约 60 ms 组装。",
+      "reference_title_alias": "AI-Enabled Parallel Assembly of Thousands of Defect-Free Neutral Atom Arrays"
+    },
+    {
+      "key": "unsupervised-holograms",
+      "reference_group": "rearrangement",
+      "title": "Towards Real-Time Neutral Atom Array Assembly via Unsupervised Hologram Generation and Path Optimization",
+      "url": "https://ojs.aaai.org/index.php/AAAI/article/view/39967",
+      "track": "AI 原子重排与光镊生成",
+      "verification": "已核对一手来源标题与摘要",
+      "note": "AAAI 2026；最长路径目标与自监督 Fourier U-Net 全息图生成；摘要算法实验不自动等于真实原子演示。",
+      "expected_topics": [
+        "AI 原子重排与光镊生成"
+      ]
+    },
+    {
+      "key": "gnn-auction-assembly",
+      "reference_group": "rearrangement",
+      "title": "An Algorithm for Fast Assembling Large-Scale Defect-Free Atom Arrays",
+      "url": "https://arxiv.org/abs/2604.08669",
+      "track": "AI 原子重排与光镊生成",
+      "verification": "已核对一手来源标题与摘要",
+      "note": "GNN + auction decoder；约 5 ms 是规划推理，约 0.5 ms 是势场生成；不能表述成已完成一万原子的真实实验。",
+      "expected_topics": [
+        "AI 原子重排与光镊生成"
+      ]
+    },
+    {
+      "key": "ppo-rearrangement",
+      "reference_group": "rearrangement",
+      "title": "Machine learning-enhanced optical tweezers for defect-free rearrangement",
+      "url": "https://arxiv.org/abs/2401.04893",
+      "track": "AI 原子重排与光镊生成",
+      "verification": "已核对一手来源标题与摘要",
+      "note": "PPO 求重排路径；需要从全文确认实验环境和对比条件。",
+      "expected_topics": [
+        "AI 原子重排与光镊生成"
+      ]
+    },
+    {
+      "key": "cnn-assignment",
+      "reference_group": "rearrangement",
+      "title": "Rearrangement of Single Atoms by Solving Assignment Problems via Convolutional Neural Network",
+      "url": "https://inspirehep.net/files/27f467c317b229764f23aa7a84dcbae1",
+      "track": "AI 原子重排与光镊生成",
+      "verification": "已核对原文相关方法与结果（§3–5，表1–2）",
+      "note": "监督 CNN 拟合 assignment 最优解，仅计算数据集评估。21×21 网格的单位置准确率为 97.24%，整阵列无缺陷预测率仅 4.45%；速度对比使用不同硬件。缺少真实原子验证，作为探索性方法保留，未列重点。",
+      "source": "Applied Sciences",
+      "published": "2024-09-04",
+      "authors": [
+        "Kanya Rattanamongkhonkun",
+        "Radom Pongvuthithum",
+        "Chulin Likasiri"
+      ],
+      "pdf": "https://inspirehep.net/files/27f467c317b229764f23aa7a84dcbae1"
+    },
+    {
+      "key": "logical-processor",
+      "reference_group": "platform",
+      "title": "Logical quantum processor based on reconfigurable atom arrays",
+      "url": "https://www.nature.com/articles/s41586-023-06927-3",
+      "track": "量子纠错背景",
+      "verification": "已核对原文相关实验与局限（纠错解码、图3–5及后选择）",
+      "note": "真实可重构原子阵列，演示最多 48 个逻辑量子比特电路。相关匹配解码和错误检测后选择提升结果，但保真度提升有样本丢弃代价；属于逻辑处理器背景，不是神经解码，也不代表持续纠错长计算已全部实现。",
+      "source": "Nature",
+      "published": "2023-12-06"
+    },
+    {
+      "key": "atomflow",
+      "reference_group": "platform",
+      "title": "AtomFlow: An End-to-End FPGA-Based Control Architecture for Neutral Atom Quantum Computers",
+      "url": "https://arxiv.org/abs/2607.11490",
+      "track": "中性原子平台工程（非 AI）",
+      "verification": "已核对一手来源标题与摘要",
+      "note": "参考页标为 VERY IMPORTANT；成像与重排同一 FPGA，16×16 评估端到端 25.3 ms、首条移动指令 4 ms；硬件测试不自动代表真实原子演示。",
+      "expected_topics": [
+        "中性原子平台工程（非 AI）"
+      ]
+    },
+    {
+      "key": "atom-detection-comparison",
+      "reference_group": "platform",
+      "title": "Comparison of Atom Detection Algorithms for Neutral Atom Quantum Computing",
+      "url": "https://arxiv.org/abs/2409.16856",
+      "track": "中性原子平台工程（非 AI）",
+      "verification": "已核对原文相关方法与结果（§IV–VI，表I）",
+      "note": "在经过验证的成像模型生成的模拟图像上比较算法：Gauss–Newton 精度最佳，ROI 最快但精度较弱。这里的 RL 指 Richardson–Lucy 反卷积，不是强化学习；GPU/FPGA 部署为未来工作。属于非 AI 算法基线。",
+      "source": "IEEE QCE"
+    },
+    {
+      "key": "fpga-imaging",
+      "reference_group": "platform",
+      "title": "Efficient Image Reconstruction Architecture for Neutral Atom Quantum Computing",
+      "url": "https://arxiv.org/abs/2603.03149",
+      "track": "中性原子平台工程（非 AI）",
+      "verification": "已核对一手来源标题与摘要",
+      "note": "DATE 2026；115 μs 是 256×256 图像、10×10 阵列的图像处理时间；基线不同，加速倍数不同。"
+    },
+    {
+      "key": "maximum-parallelisms",
+      "reference_group": "platform",
+      "title": "Accelerating the Assembly of Defect-Free Atomic Arrays with Maximum Parallelisms",
+      "url": "https://doi.org/10.1103/PhysRevApplied.19.054032",
+      "track": "中性原子平台工程（非 AI）",
+      "verification": "已核对原文相关方法与结果（§II–IV，表1）",
+      "note": "Tetris 算法结合 FPGA 流水线与多光镊并行控制。系统用随机占据输入做 FPGA 在环测试，并实际生成移动光镊；相机延迟另行实测后注入，未进行真实原子捕获与成像。不能把耗时扩展结果当作已完成千原子组装。",
+      "source": "Physical Review Applied",
+      "published": "2023",
+      "pdf": "https://arxiv.org/pdf/2210.10364"
+    },
+    {
+      "key": "fpga-rearrangement",
+      "reference_group": "platform",
+      "title": "Design of an FPGA-Based Neutral Atom Rearrangement Accelerator for Quantum Computing",
+      "url": "https://arxiv.org/abs/2411.12401",
+      "track": "中性原子平台工程（非 AI）",
+      "verification": "已核对一手来源标题与摘要",
+      "note": "arXiv 2024 / DATE 2025；约 1 μs 是 FPGA 规划计算，50×50 初始到 30×30 目标，不是物理移动总时间。"
+    },
+    {
+      "key": "reduced-path-planning",
+      "reference_group": "platform",
+      "title": "Rapid parallel atomic array assembly method via reduced path-planning algorithm",
+      "url": "https://opg.optica.org/oe/fulltext.cfm?uri=oe-33-24-50034",
+      "track": "中性原子平台工程（非 AI）",
+      "verification": "仅参考页资料；正文入口受限，仍待核对原文",
+      "note": "Optics Express 2025 的 reduced path-planning 方法。正文入口受限，参考页中的组装规模、步数及实验条件尚未独立确认；仅保留为待核对线索，未列重点。",
+      "source": "Optics Express"
+    }
+  ]
+}

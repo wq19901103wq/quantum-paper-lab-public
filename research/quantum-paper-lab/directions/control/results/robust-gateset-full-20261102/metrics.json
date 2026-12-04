@@ -1,0 +1,38 @@
+{
+  "grid": {
+    "theta_count": 61,
+    "delta_count": 81,
+    "uniform_in": [
+      "theta",
+      "delta"
+    ]
+  },
+  "records": {
+    "neural": {
+      "mean_trace_infidelity": 0.0002591433310093811,
+      "max_trace_infidelity": 0.005158922896680296,
+      "min_trace_infidelity": 1.863597996809574e-06,
+      "mean_published_loss": 0.0005182865354078882,
+      "mean_training_discretization_infidelity": 0.0002740846164104098,
+      "max_infidelity_error_training_vs_dopri5": 0.0009381061174541516,
+      "max_norm_error": 7.323701645134406e-10,
+      "max_coefficient_error_512_vs_dopri5": 0.0005669537890816007,
+      "max_coefficient_error_1024_vs_dopri5": 0.00014023438289127027
+    },
+    "rectangular": {
+      "mean_trace_infidelity": 0.026448547254623152,
+      "max_trace_infidelity": 0.2937754468140493,
+      "min_trace_infidelity": -1.3322676295501878e-15,
+      "mean_published_loss": 0.0528970944629146,
+      "mean_training_discretization_infidelity": 0.02644594245341378,
+      "max_infidelity_error_training_vs_dopri5": 2.482709665196925e-05,
+      "max_norm_error": 3.111854107729073e-10,
+      "max_coefficient_error_512_vs_dopri5": 1.5517879847770644e-06,
+      "max_coefficient_error_1024_vs_dopri5": 3.8803042368140694e-07
+    }
+  },
+  "reference_mean_infidelity_approx": 1e-05,
+  "reference_sampling_not_published": true,
+  "evaluation_solver": "torchdiffeq dopri5, rtol=1e-9, atol=1e-11",
+  "paper_reproduced": false
+}

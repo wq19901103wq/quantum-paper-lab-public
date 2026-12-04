@@ -1,0 +1,90 @@
+{
+  "paper": "https://arxiv.org/html/2401.04893v1",
+  "version": "arXiv:2401.04893v1, 2024-01-10",
+  "table_3": [
+    {
+      "sites": 50,
+      "ppo_mean": 72,
+      "ppo_std": 26,
+      "astar_mean": 75,
+      "astar_std": 28
+    },
+    {
+      "sites": 60,
+      "ppo_mean": 104,
+      "ppo_std": 37,
+      "astar_mean": 106,
+      "astar_std": 37
+    },
+    {
+      "sites": 70,
+      "ppo_mean": 139,
+      "ppo_std": 47,
+      "astar_mean": 143,
+      "astar_std": 47
+    },
+    {
+      "sites": 80,
+      "ppo_mean": 181,
+      "ppo_std": 58,
+      "astar_mean": 184,
+      "astar_std": 57
+    },
+    {
+      "sites": 90,
+      "ppo_mean": 230,
+      "ppo_std": 68,
+      "astar_mean": 231,
+      "astar_std": 67
+    },
+    {
+      "sites": 100,
+      "ppo_mean": 287,
+      "ppo_std": 84,
+      "astar_mean": 284,
+      "astar_std": 79
+    },
+    {
+      "sites": 200,
+      "ppo_mean": 1087,
+      "ppo_std": 250,
+      "astar_mean": 1100,
+      "astar_std": 223
+    },
+    {
+      "sites": 300,
+      "ppo_mean": 2445,
+      "ppo_std": 445,
+      "astar_mean": 2452,
+      "astar_std": 405
+    }
+  ],
+  "reported_protocol": {
+    "section": "Sections 2–4, Algorithm 1, Tables 1–3, Figures 5–6",
+    "loading_probability": 0.6,
+    "roi_fraction_1d": 0.4,
+    "test_episodes_per_size": 1000,
+    "training_episodes_max": 10000,
+    "max_steps_50_to_100": 10000,
+    "max_steps_200_and_300_section_3": 200000,
+    "batch_size_50_to_100": 32,
+    "batch_size_200": 128,
+    "batch_size_300": 512,
+    "epochs": 8,
+    "gamma": 0.98,
+    "gae_lambda_50_to_100": 0.95,
+    "gae_lambda_200_and_300": 0.9,
+    "learning_rate": 0.0002,
+    "accuracy_definition": "valid single-site moves / attempted actions per episode",
+    "table_3_statistic": "mean and standard deviation of actual atom moves; not SEM, attempts, or success rate",
+    "optimizer": "Adam (Algorithm 2 line 8); betas/epsilon not specified"
+  },
+  "unresolved": [
+    "Reward precedence and whether occupancy reward is paid repeatedly or only upon new filling are not specified as executable code.",
+    "Section 3 describes argmax action selection during collection; SB3 PPO samples categorical actions during training.",
+    "Equation 7 uses a one-step TD critic target; SB3 PPO uses GAE lambda-return targets.",
+    "Algorithm 2 describes soft updates but Table 2 calls tau a learning rate; exact author update semantics and source code are unconfirmed.",
+    "Clip epsilon, Adam betas/epsilon, normalization, random seeds, author weights, A* heuristic and failure treatment in Table 3 are not fully specified.",
+    "Section 4 explicitly discusses near-zero movement counts from policies stuck until timeout; low move counts alone do not imply successful rearrangement."
+  ]
+}

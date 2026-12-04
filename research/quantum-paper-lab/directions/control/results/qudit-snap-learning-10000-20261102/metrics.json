@@ -1,0 +1,318 @@
+{
+  "paper_reproduced": false,
+  "models": [
+    {
+      "model": "mlp",
+      "widths": [
+        16,
+        16
+      ],
+      "experts": 1,
+      "parameters": 848,
+      "test_samples": 1000,
+      "best_dev_normalized_mse": 0.13159621467552973,
+      "mse_scale_squared": 109.53953851490046,
+      "before_finetuning": {
+        "max_basis_ancilla_leakage": {
+          "mean": 0.042630849210331674,
+          "maximum": 0.400482983354579
+        },
+        "mean_ancilla_leakage": {
+          "mean": 0.014275965971984281,
+          "maximum": 0.08652112085574627
+        },
+        "squared_trace_infidelity": {
+          "mean": 0.02342586207886845,
+          "maximum": 0.15793358909490277
+        },
+        "unsquared_trace_infidelity": {
+          "mean": 0.011891658937856146,
+          "maximum": 0.08235823389238806
+        }
+      },
+      "final": {
+        "512": {
+          "max_basis_ancilla_leakage": {
+            "mean": 0.013171435778336115,
+            "maximum": 0.12741359929005783
+          },
+          "mean_ancilla_leakage": {
+            "mean": 0.004857504929959173,
+            "maximum": 0.04021199018458765
+          },
+          "squared_trace_infidelity": {
+            "mean": 0.009055528035676006,
+            "maximum": 0.07040433477502187
+          },
+          "unsquared_trace_infidelity": {
+            "mean": 0.004559787290147733,
+            "maximum": 0.03584458450674143
+          }
+        },
+        "1024": {
+          "max_basis_ancilla_leakage": {
+            "mean": 0.013171558422925285,
+            "maximum": 0.12741852936791956
+          },
+          "mean_ancilla_leakage": {
+            "mean": 0.004857540958198497,
+            "maximum": 0.040210790413896136
+          },
+          "squared_trace_infidelity": {
+            "mean": 0.00905548147718515,
+            "maximum": 0.07040421470743165
+          },
+          "unsquared_trace_infidelity": {
+            "mean": 0.004559762797656003,
+            "maximum": 0.03584452224106082
+          }
+        },
+        "2048": {
+          "max_basis_ancilla_leakage": {
+            "mean": 0.013171584750010084,
+            "maximum": 0.12741974851675206
+          },
+          "mean_ancilla_leakage": {
+            "mean": 0.0048575498362752306,
+            "maximum": 0.04021048116553908
+          },
+          "squared_trace_infidelity": {
+            "mean": 0.009055471746790453,
+            "maximum": 0.07040418349083193
+          },
+          "unsquared_trace_infidelity": {
+            "mean": 0.004559757634244801,
+            "maximum": 0.03584450605248945
+          }
+        }
+      },
+      "seconds": 284.3714510840073,
+      "selection": "Best development MSE, then fixed final fine-tuning round; no test selection.",
+      "paper_reproduced": false
+    },
+    {
+      "model": "moe",
+      "widths": [
+        16,
+        16
+      ],
+      "experts": 5,
+      "parameters": 4629,
+      "test_samples": 1000,
+      "best_dev_normalized_mse": 0.044246638952083125,
+      "mse_scale_squared": 109.53953851490046,
+      "before_finetuning": {
+        "max_basis_ancilla_leakage": {
+          "mean": 0.01047318541860404,
+          "maximum": 0.5712009225106968
+        },
+        "mean_ancilla_leakage": {
+          "mean": 0.003426426597982861,
+          "maximum": 0.14078051251008852
+        },
+        "squared_trace_infidelity": {
+          "mean": 0.00631090096366886,
+          "maximum": 0.24919633674504538
+        },
+        "unsquared_trace_infidelity": {
+          "mean": 0.00321306638916713,
+          "maximum": 0.1335107252510539
+        }
+      },
+      "final": {
+        "512": {
+          "max_basis_ancilla_leakage": {
+            "mean": 0.0032348799059689743,
+            "maximum": 0.10776663906645477
+          },
+          "mean_ancilla_leakage": {
+            "mean": 0.0012253694097654818,
+            "maximum": 0.025097122265904073
+          },
+          "squared_trace_infidelity": {
+            "mean": 0.0031063123987728003,
+            "maximum": 0.10947520641031058
+          },
+          "unsquared_trace_infidelity": {
+            "mean": 0.0015658333461134797,
+            "maximum": 0.05632378773771704
+          }
+        },
+        "1024": {
+          "max_basis_ancilla_leakage": {
+            "mean": 0.0032342159791287927,
+            "maximum": 0.10777162167668124
+          },
+          "mean_ancilla_leakage": {
+            "mean": 0.0012252831728262526,
+            "maximum": 0.025097847011514796
+          },
+          "squared_trace_infidelity": {
+            "mean": 0.0031061566453195414,
+            "maximum": 0.10947775983853372
+          },
+          "unsquared_trace_infidelity": {
+            "mean": 0.0015657550575389164,
+            "maximum": 0.05632514065412012
+          }
+        },
+        "2048": {
+          "max_basis_ancilla_leakage": {
+            "mean": 0.003234047483185228,
+            "maximum": 0.10777289748386036
+          },
+          "mean_ancilla_leakage": {
+            "mean": 0.0012252607075217382,
+            "maximum": 0.02509803166154553
+          },
+          "squared_trace_infidelity": {
+            "mean": 0.003106118136582669,
+            "maximum": 0.10947841300926694
+          },
+          "unsquared_trace_infidelity": {
+            "mean": 0.0015657357053454359,
+            "maximum": 0.056325486732457665
+          }
+        }
+      },
+      "seconds": 271.67795650000335,
+      "selection": "Best development MSE, then fixed final fine-tuning round; no test selection.",
+      "paper_reproduced": false
+    },
+    {
+      "model": "mr",
+      "widths": [
+        16,
+        16
+      ],
+      "experts": 5,
+      "parameters": 4240,
+      "test_samples": 1000,
+      "best_dev_normalized_mse": 0.09898450276083444,
+      "mse_scale_squared": 109.53953851490046,
+      "before_finetuning": {
+        "max_basis_ancilla_leakage": {
+          "mean": 0.030712816066080256,
+          "maximum": 0.45625929833048773
+        },
+        "mean_ancilla_leakage": {
+          "mean": 0.009132765203037754,
+          "maximum": 0.10877813540773622
+        },
+        "squared_trace_infidelity": {
+          "mean": 0.016419205521227602,
+          "maximum": 0.18599632143730488
+        },
+        "unsquared_trace_infidelity": {
+          "mean": 0.00839385899762115,
+          "maximum": 0.09777847589259152
+        }
+      },
+      "final": {
+        "512": {
+          "max_basis_ancilla_leakage": {
+            "mean": 0.00803672592557006,
+            "maximum": 0.09547073533132037
+          },
+          "mean_ancilla_leakage": {
+            "mean": 0.0030029126937536317,
+            "maximum": 0.029823098959965877
+          },
+          "squared_trace_infidelity": {
+            "mean": 0.006426395217457223,
+            "maximum": 0.07445479868230702
+          },
+          "unsquared_trace_infidelity": {
+            "mean": 0.003240804377870763,
+            "maximum": 0.037947402000445274
+          }
+        },
+        "1024": {
+          "max_basis_ancilla_leakage": {
+            "mean": 0.008036840393365292,
+            "maximum": 0.09547233421623884
+          },
+          "mean_ancilla_leakage": {
+            "mean": 0.003002851320637813,
+            "maximum": 0.029821479010670282
+          },
+          "squared_trace_infidelity": {
+            "mean": 0.006426213646902033,
+            "maximum": 0.07445454895160107
+          },
+          "unsquared_trace_infidelity": {
+            "mean": 0.0032407117663090456,
+            "maximum": 0.037947272209886175
+          }
+        },
+        "2048": {
+          "max_basis_ancilla_leakage": {
+            "mean": 0.008036865368084973,
+            "maximum": 0.0954727342881205
+          },
+          "mean_ancilla_leakage": {
+            "mean": 0.0030028347422562207,
+            "maximum": 0.02982106669711561
+          },
+          "squared_trace_infidelity": {
+            "mean": 0.006426167978641406,
+            "maximum": 0.07445448787045773
+          },
+          "unsquared_trace_infidelity": {
+            "mean": 0.0032406884749902687,
+            "maximum": 0.037947240464670656
+          }
+        }
+      },
+      "seconds": 251.31655612500617,
+      "selection": "Best development MSE, then fixed final fine-tuning round; no test selection.",
+      "paper_reproduced": false
+    }
+  ],
+  "accepted_labels": 10000,
+  "rejected_labels": 0,
+  "optimizer_failures": 36,
+  "splits": {
+    "train": 8000,
+    "dev": 1000,
+    "test": 1000
+  },
+  "label_baselines": {
+    "raw": {
+      "max_basis_ancilla_leakage": {
+        "mean": 5.9086042537466695e-08,
+        "maximum": 9.288237900296426e-07
+      },
+      "mean_ancilla_leakage": {
+        "mean": 3.4070053141999065e-08,
+        "maximum": 4.939335869535988e-07
+      },
+      "squared_trace_infidelity": {
+        "mean": 3.407202826932299e-08,
+        "maximum": 4.939364863265628e-07
+      },
+      "unsquared_trace_infidelity": {
+        "mean": 1.703601482470063e-08,
+        "maximum": 2.469682736871981e-07
+      }
+    },
+    "smoothed": {
+      "max_basis_ancilla_leakage": {
+        "mean": 0.007256553613604402,
+        "maximum": 0.6140271072449643
+      },
+      "mean_ancilla_leakage": {
+        "mean": 0.0028861672479359272,
+        "maximum": 0.2520054546005172
+      },
+      "squared_trace_infidelity": {
+        "mean": 0.0038416487206767323,
+        "maximum": 0.3204551977595716
+      },
+      "unsquared_trace_infidelity": {
+        "mean": 0.0020243134362860483,
+        "maximum": 0.17565492526465093
+      }
+    }
+  }
+}

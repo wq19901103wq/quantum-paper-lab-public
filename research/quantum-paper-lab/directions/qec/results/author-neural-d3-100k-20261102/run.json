@@ -1,0 +1,60 @@
+{
+  "status": "passed",
+  "paper_reproduced": false,
+  "command": [
+    "research/quantum-paper-lab/directions/qec/scripts/run_author_neural.py",
+    "--source",
+    "tmp/research-all/neural-benchmark",
+    "--output",
+    "research/quantum-paper-lab/directions/qec/results/author-neural-d3-100k-20261102",
+    "--stop-after-epochs",
+    "1"
+  ],
+  "signature": {
+    "source": "tmp/research-all/neural-benchmark",
+    "models": [
+      "mlp"
+    ],
+    "seeds": [
+      17,
+      29,
+      43
+    ],
+    "distance": 3,
+    "ratio": 0.5,
+    "train_shots": 100000,
+    "test_shots": 50000,
+    "data_seed": 20261102,
+    "batch_size": 16384,
+    "microbatch": 512,
+    "eval_batch": 1024,
+    "epochs": 100,
+    "max_epochs": 150,
+    "threads": 1,
+    "source_commit": "aeca633b4c30022193dfe1b18a41e860d3496b87",
+    "source_hashes": {
+      "__init__.py": "f24bf9648ccc3342c76cc347929c8adacdb041a8bebab3eac404ca152ad32b6f",
+      "compression.py": "811bdf50d69226c6a7ad4d4096152c763b49493ab7b0ea042c503328abcd7dab",
+      "data.py": "01aa1dc2c827221a45be028789afa88beb139ab3ddf515d503fb9493608248ac",
+      "models.py": "c7f4977309cabc2b8b35acd382f67a624664b8686ff8cccf047e0479b781adb8",
+      "train.py": "bdb3ec8214a8de5fd23985f69544802719ba7f4edf913c3427a7e64b70107624"
+    },
+    "runner_sha256": "27255c83eae796f97017e31f6c9ca8b46c643543198f8aca6e47bf25628fa617"
+  },
+  "scope": "Author source models; d3 small 100k is one original grid point. Full paper is not reproduced.",
+  "selection": "Author best selection-set accuracy; additional independent final test.",
+  "execution_changes": [
+    "CPU, workers=0, explicit Stim seeds and saved raw shots",
+    "Epoch checkpoints and independent final test",
+    "MLP microbatch objective accumulation; dropout RNG sequence differs"
+  ],
+  "versions": {
+    "torch": "2.5.1",
+    "numpy": "1.26.4",
+    "scipy": "1.12.0",
+    "stim": "1.16.0",
+    "pymatching": "2.4.0",
+    "brevitas": "0.12.1"
+  },
+  "exit_code": 0
+}

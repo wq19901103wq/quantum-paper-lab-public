@@ -1,0 +1,40 @@
+{
+  "status": "passed",
+  "command": [
+    "research/quantum-paper-lab/directions/control/../compilation/.venv/bin/python",
+    "scripts/qudit_snap.py",
+    "--output",
+    "results/qudit-snap-20261102",
+    "--segments",
+    "512",
+    "--iterations",
+    "1500"
+  ],
+  "config": {
+    "duration_us": 0.29,
+    "chi_mhz": 5.0,
+    "xi_mhz": 200.0,
+    "frequency_factor": 6.283185307179586,
+    "target_photon": 1,
+    "segments": 512,
+    "fidelity": "squared_trace"
+  },
+  "paper": "https://arxiv.org/abs/2506.03323v1",
+  "paper_reproduced": false,
+  "scope": "original Hamiltonian and label optimization; no neural-network training",
+  "local_choices": [
+    "open uniform clamped spline knots",
+    "compressed two-rotation guess",
+    "unbounded L-BFGS-B",
+    "explicit photon numbering and 2pi convention",
+    "midpoint integrator, tolerances and representative angles"
+  ],
+  "selection": "final optimizer iterate; no best-of-restarts or test selection",
+  "versions": {
+    "python": "3.11.15",
+    "jax": "0.4.28"
+  },
+  "script_sha256": "178ed946a086062955f7afcabe63042f894832be714d46169ebb7a397a311c8f",
+  "wall_seconds": 59.95485787501093,
+  "peak_rss_bytes": 289013760
+}

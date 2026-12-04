@@ -1,0 +1,52 @@
+{
+  "status": "passed",
+  "exit_code": 0,
+  "exit_code_note": "Outer exec session 52246 completed with process exit code 0 on 2026-11-06; no analysis failure. Agg plt.show warnings only.",
+  "command": "research/quantum-paper-lab/directions/control/.venv-spin/bin/python directions/control/scripts/recompute_spin_rabi.py --author-root directions/control/third_party/fully-autonomous-tuning-ea95449327b9e1843d349753211549865055b3e9 --database directions/control/data/spin-tuning-zenodo-17745220/GeSiNW_fully_autonomous_tuning.db --output directions/control/results/spin-rabi-chevron-20261106",
+  "started_at": "2026-11-06T00:59:30.669996+00:00",
+  "completed_at": "2026-11-06T00:59:35.074785+00:00",
+  "elapsed_seconds": 4.404808624996804,
+  "timing_scope": "Imports, source/database hashing, temporary DB copy/open, original analysis and artifact writing; excludes download and installation",
+  "scope": "One fixed author-data Rabi chevron example; not full paper simulation or Table 1 reconstruction",
+  "paper_reproduced": false,
+  "model_calls": 0,
+  "training_steps": 0,
+  "author_commit": "ea95449327b9e1843d349753211549865055b3e9",
+  "guid": "43c93b19-0000-0000-0000-018bb04dc88b",
+  "database_sha256": "3704880aa5a2804566470dd1cc72cc07c24236de742c20736252cba4133c20c2",
+  "database_bytes": 62541824,
+  "database_unchanged": true,
+  "source_sha256": {
+    "notebook": "32eaf8be3ca3412327e77c5046adb18ba97333d21e5fc2ce3f2aad5caae404cc",
+    "utils.py": "36d951cbe5cff004d22b3e841e0b819eb7d69e583765e42b6f21af63b95548a3",
+    "wrapper": "ce5d844a2802ef576a66a750a37c6955cbb51abe1bec5c23a86a1b96a5081173"
+  },
+  "executed_cells": [
+    1,
+    2
+  ],
+  "python": "3.11.15 (main, Mar  3 2026, 15:47:15) [Clang 21.1.4 ]",
+  "platform": "macOS-26.4.1-arm64-i386-64bit",
+  "versions": {
+    "numpy": "1.23.5",
+    "scipy": "1.9.3",
+    "matplotlib": "3.6.3",
+    "qcodes": "0.39.0",
+    "xarray": "2023.1.0",
+    "pandas": "1.5.3",
+    "treelib": "1.7.0"
+  },
+  "adaptations": [
+    "Notebook cell 0 replaced by temporary database copy/path setup and Agg backend",
+    "Notebook cells 1 and 2 executed unchanged; author PCA imported from fixed source",
+    "Supplementary plot uses true coordinate centres, normalized power and display unit conversions",
+    "NumPy 1.23.5 / matplotlib 3.6.3 replace author 1.23.3 / 3.5.2 for local Python 3.11 environment"
+  ],
+  "limitations": [
+    "Single fixed example; not 13-run statistics or Table 1 fitted frequency",
+    "No confirmed mapping from this GUID to a numbered final-paper panel",
+    "Supplementary actual-dt frequency relabeling is not an alternate optimizer or a physical fit"
+  ],
+  "data_source": "https://zenodo.org/records/17745220",
+  "data_source_record": "directions/control/data/spin-tuning-zenodo-17745220/SOURCE.json"
+}

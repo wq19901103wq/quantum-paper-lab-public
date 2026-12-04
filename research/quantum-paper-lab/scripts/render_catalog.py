@@ -1,0 +1,150 @@
+"""Validate recorded integrations and render the paper and direction indexes."""
+import argparse
+import hashlib
+import json
+import os
+import re
+from collections import defaultdict
+from pathlib import Path
+
+from catalog_io import ROOT, NAMES, KINDS, STATUSES, BIBLIOGRAPHY_TOPICS, load_catalog
+
+READING_SCOPES = {
+    "abstract-only": "仅摘要",
+    "fulltext-excerpts": "正文摘录",
+    "fulltext": "全文",
+    "fulltext-preprint": "预印本全文",
+    "fulltext-and-supplement": "全文与补充材料",
+}
+
+
+def bibliography(papers):
+    knowledge = json.loads((ROOT / "catalog/knowledge.json").read_text())
+    topics = {t["id"]: t for t in knowledge["topics"]}
+    docs = {d["id"]: d for d in knowledge["documents"]}
+    entities = {"papers": {p["id"]: p for p in papers},
+                "sources": {s["id"]: s for s in knowledge["sources"]}}
+    direct, context = [topics[key]["relations"] for key in BIBLIOGRAPHY_TOPICS]
+    qml_count = sum(row["task_ids"][0] == "quantum-machine-learning" for row in direct)
+    tracked_count = sum(row["catalog"] == "papers" for row in direct + context)
+    lines = ["# AI × 量子计算逐篇书目", "",
+             f"本专题共 {len(direct) + len(context)} 篇。其中 {len(direct)} 篇直接研究 AI 与量子计算的交叉问题，"
+             f"包括 {len(direct) - qml_count} 篇用 AI 研究量子问题、{qml_count} 篇研究量子机器学习。其余 {len(context)} 篇提供传统算法、实验平台或相邻研究的参照。"
+             f"本专题中有 {tracked_count} 篇进入[实现登记表](../PAPERS.md)，可查代码和运行进展。", "",
+             "按研究任务浏览，每篇列出方法、原文和阅读范围。有本地解读或实现对照时，可从条目直接打开。", "",
+             "AI 可按一个或多个任务查找同一篇论文。例如在研究目录运行以下命令，可列出直接研究神经解码的论文。"
+             "主题 ID、出处与收录范围见 [Agent 指南](AGENT_GUIDE.md#找-ai-与量子计算论文)。", "",
+             "```sh",
+             """jq -r '.topics[] | select(.id=="ai-quantum-papers") | .relations[] | select(.task_ids | index("neural-decoding")) | [.catalog,.id,.reason] | @tsv' catalog/knowledge.json""",
+             "```", ""]
+    seen = set()
+    for group in BIBLIOGRAPHY_TOPICS:
+        topic = topics[group]
+        lines += [f"## {topic['aliases'][0]}（{len(topic['relations'])} 篇）", ""]
+        by_task = defaultdict(list)
+        for rel in topic["relations"]:
+            key = (rel["catalog"], rel["id"])
+            if key in seen or not rel["reason"].strip() or not rel["task_ids"]:
+                raise ValueError(f"Duplicate or incomplete bibliography entry: {key}")
+            seen.add(key)
+            row = entities[rel["catalog"]][rel["id"]]
+            task_names = [topics[t]["aliases"][0] for t in rel["task_ids"]]
+            links = []
+            if rel["catalog"] == "papers":
+                url, scope = row["paper_url"], READING_SCOPES[row["reading_scope"]]
+                anchor = re.sub(r"[^\w\s-]", "", row["title"].lower()).replace(" ", "-")
+                links.append(f"[实现登记](../directions/{row['direction']}/PAPERS.md#{anchor})")
+            else:
+                url, scope = row["url"], row["read_scope"].rstrip("。")
+            if not url.startswith(("https://", "http://")):
+                raise ValueError(f"Missing publication URL: {key}")
+            for doc_id in dict.fromkeys(row.get("document_ids", [])[:1] + rel.get("document_ids", [])):
+                doc = docs[doc_id]
+                dest = ROOT / doc["path"]
+                if not dest.is_file():
+                    raise ValueError(f"Missing bibliography document: {dest}")
+                links.append(f"[{doc['title']}]({os.path.relpath(dest, ROOT / 'docs')})")
+            info = [f"材料范围：{scope}", f"`{rel['id']}`", *links]
+            if len(task_names) > 1:
+                info.append("相关任务：" + "、".join(task_names[1:]))
+            by_task[task_names[0]].extend([f"- [{row['title']}]({url})。{rel['reason']}", "  " + " · ".join(info), ""])
+        for task, rows in by_task.items():
+            section = task if group == BIBLIOGRAPHY_TOPICS[0] else f"{task}的参照文献"
+            lines += [f"### {section}", "", *rows]
+    return "\n".join(lines)
+
+
+def documents():
+    """读取并校验清单，返回 {Markdown路径: 内容}；总表与五方向文档共用一份状态。"""
+    source = ROOT / "catalog/papers.json"
+    papers, project_list, run_list = load_catalog()
+    projects = {p['id']: p for p in project_list}
+    runs = {r['id']: r for r in run_list}
+    digest = hashlib.sha256(source.read_bytes()).hexdigest()
+    index = ["# 逐篇实现清单", "", f"共 {len(papers)} 篇，{len(runs)} 项运行记录（含本地模拟与分析）；完整复现 {sum(p['paper_reproduced'] for p in papers)} 篇。", "",
+             "查跨方向的论文、方法和原文，可打开 [AI × 量子计算逐篇书目](docs/AI_QUANTUM_PAPERS.md)。本表按实现登记统计。", "",
+             "来源：catalog/papers.json。正文摘录优先于旧筛选备注；候选论文仍为候选。", "",
+             "| 方向 | 篇数 | 当前状态 |", "| --- | ---: | --- |"]
+    output = {ROOT / "docs/AI_QUANTUM_PAPERS.md": bibliography(papers)}
+    for direction, label in NAMES.items():
+        selected = [p for p in papers if p["direction"] == direction]
+        selected_runs = [r for r in run_list if r['direction'] == direction]
+        status = f"{len(selected_runs)} 项运行记录；完整复现 {sum(p['paper_reproduced'] for p in selected)} 篇"
+        index.append(f"| [{label}](directions/{direction}/PAPERS.md) | {len(selected)} | {status} |")
+        lines = [f"# {label}：逐篇实现状态", "", status + "。共享基线运行不代表论文方法已实现。", "",
+                 "由总仓库 scripts/render_catalog.py 生成；修改 catalog/papers.json 后重新生成。",
+                 f"清单 SHA256：`{digest}`", ""]
+        for p in selected:
+            lines += [f"## {p['title']}", "", f"[论文]({p['paper_url']}) · `{p['id']}`", "",
+                      f"平台：{p['platform']}。材料：{READING_SCOPES[p['reading_scope']]}。"
+                      f"收录：{'候选，未升级' if p['collection_status'] != 'reference' else '参考库'}。角色：{p['role']}。", "",
+                      f"当前状态：**{STATUSES[p['implementation_status']]}**。{p['implementation_summary']}", "",
+                      "运行记录：", ""]
+            for eid in p['experiments']:
+                run = runs[eid]
+                path = Path(run['metrics_path'])
+                relative = str(path.relative_to(f'directions/{direction}')) if run['direction'] == direction else '../'+str(path.relative_to('directions'))
+                lines.append(f"- [{run['title']}]({relative})：{run['summary']} 限制：{run['limitations']}")
+            if not p['experiments']:
+                lines.append("- 本条目尚无可报告的算法运行。" if p['implementation_status'] != 'background' else "- 背景条目，不作为单一算法复现任务。")
+            lines += ["", "可复用源码：", ""]
+            for c in p["code"]:
+                project = projects[c["project_id"]]
+                lines.append(f"- [{project['name']}]({c['code_url']})（{KINDS[c['relationship']]}；许可：{project['license']}）：{c['reason']}")
+            if not p["code"]:
+                lines.append("- 现有材料中尚未确认对应源码；下列工具建议仍需选定版本和验证，不表示作者提供了实现。")
+            lines += ["", f"可实现部分：{p['reusable_part']}", "", f"缺少的条件：{p['missing_conditions']}", "",
+                      f"比较方式与限制：{p['comparison_notes']}", "", "来源与版本：", ""]
+            for s in p["sources"]:
+                lines.append(f"- [{s['version'] or s['type']}]({s['url']})：{s['location']}")
+            lines.append("")
+        output[ROOT / f"directions/{direction}/PAPERS.md"] = "\n".join(lines)
+    if sum(sum(p["direction"] == d for p in papers) for d in NAMES) != len(papers):
+        raise ValueError("Unassigned direction")
+    index += ["", "状态分布：", ""]
+    for status, label in STATUSES.items():
+        index.append(f"- {label}：{sum(p['implementation_status'] == status for p in papers)} 篇。")
+    index += ["", "## 运行与分析记录", ""]
+    for run in run_list:
+        index.append(f"- [{run['title']}]({run['metrics_path']})：{run['summary']} 限制：{run['limitations']}")
+    output[ROOT / "PAPERS.md"] = "\n".join(index) + "\n"
+    return output
+
+
+def main():
+    """生成逐篇文档；--check 仅比较内容并在过期时退出，不运行任何算法。"""
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--check", action="store_true")
+    args = parser.parse_args()
+    for path, content in documents().items():
+        if args.check:
+            if not path.exists() or path.read_text() != content:
+                raise SystemExit(f"Outdated generated file: {path.relative_to(ROOT)}")
+        else:
+            path.parent.mkdir(parents=True, exist_ok=True)
+            path.write_text(content)
+    print("Paper catalog and all five direction documents agree.")
+
+
+if __name__ == "__main__":
+    main()

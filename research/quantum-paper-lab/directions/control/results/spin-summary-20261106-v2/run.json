@@ -1,0 +1,45 @@
+{
+  "status": "passed",
+  "exit_code": 0,
+  "paper_reproduced": false,
+  "command": "research/quantum-paper-lab/directions/control/.venv-spin/bin/python directions/control/scripts/recompute_spin_summary.py --author-root directions/control/third_party/fully-autonomous-tuning-ea95449327b9e1843d349753211549865055b3e9 --database directions/control/data/spin-tuning-zenodo-17745220/GeSiNW_fully_autonomous_tuning.db --archive /tmp/FullyAutonomousTuningData.zip --output directions/control/results/spin-summary-20261106-v2",
+  "started_at": "2026-11-06T01:40:23.729983+00:00",
+  "completed_at": "2026-11-06T01:40:29.027373+00:00",
+  "elapsed_seconds": 5.297581209000782,
+  "timing_scope": "Offline imports, hashing, copying, fitting, archived time aggregation and plotting; excludes download/install",
+  "author_commit": "ea95449327b9e1843d349753211549865055b3e9",
+  "source_sha256": {
+    "All qubits found.ipynb": "3f5cb5dd3c45a8ec82b8ff4a014f948500f6b8dbe11716dc18407b1166c37c6b",
+    "Tuning times and locations.ipynb": "3670460a83adaee6bcc0c995119c0581ca44e6031187a3088d1407ba8b4ee5ff",
+    "utils.py": "36d951cbe5cff004d22b3e841e0b819eb7d69e583765e42b6f21af63b95548a3"
+  },
+  "script_sha256": "a2512adb3520c284520427f11a2c7aa3be6fef8ed09dff67f4ef993207ee27a1",
+  "database_sha256": "3704880aa5a2804566470dd1cc72cc07c24236de742c20736252cba4133c20c2",
+  "database_unchanged": true,
+  "archive_md5": "b6f4305ef279f841d9a7489d0ca702bd",
+  "training_steps": 0,
+  "model_calls": 0,
+  "python": "3.11.15 (main, Mar  3 2026, 15:47:15) [Clang 21.1.4 ]",
+  "versions": {
+    "numpy": "1.23.5",
+    "scipy": "1.9.3",
+    "matplotlib": "3.6.3",
+    "qcodes": "0.39.0",
+    "xarray": "2023.1.0",
+    "pandas": "1.5.3",
+    "treelib": "1.7.0"
+  },
+  "adaptations": [
+    "Restricted unpickler with inert Candidate, temporary database copy, Agg backend; timing-only tensor/storage fields discarded without executing torch deserialization",
+    "Author PCA/fit/timing functions reused; fitting orchestration follows fixed Notebook cells without full Notebook execution",
+    "Plots use normalized signal and unshifted model for inspection; not the author's publication panel formatting"
+  ],
+  "limitations": [
+    "Success labels inherited from Notebook, not an independently rerun tuning experiment",
+    "No new simulation, optimizer, training, measurement or external model call",
+    "Notebook cache and final Table 1 must be compared separately; no nearest-frequency row matching"
+  ],
+  "exit_code_source": "Observed process completion of exec session 75500",
+  "scope": "author-data-offline-fixed-notebook-fits-and-times",
+  "metadata_note": "2026-11-06: scope copied from this batch metrics.json for catalog ingestion; wrapper now emits the same field. No analysis rerun or numerical changes; script_sha256 remains the version actually executed."
+}

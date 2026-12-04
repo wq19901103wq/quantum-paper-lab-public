@@ -1,0 +1,36 @@
+{
+  "status": "passed",
+  "command": [
+    "research/quantum-paper-lab/directions/imaging-readout/scripts/ensemble_crb.py",
+    "--source",
+    "tmp/research-all/ensemble-source",
+    "--predecessor",
+    "tmp/research-all/paramest-source",
+    "--data",
+    "tmp/research-all/ensemble-test/validation-trajectories-1D-delta-nsets-10000.npy",
+    "--predictions",
+    "research/quantum-paper-lab/directions/imaging-readout/results/ensemble-author-test-20261102/predictions.npz",
+    "--output",
+    "research/quantum-paper-lab/directions/imaging-readout/results/ensemble-author-crb-20261102"
+  ],
+  "training_performed": false,
+  "source_commit": "b1affcb7c6033c2c6a18d5e772130c730afae471",
+  "predecessor_commit": "60f6bf5ccb618581c457b64a13b428be915bc654",
+  "predecessor_url": "https://github.com/CarlosSMWolff/ParamEst-NN",
+  "notebook_cells": [
+    94,
+    95,
+    97,
+    99
+  ],
+  "hashes": {
+    "data": "5b1d1a45876706c53c7a6c0bfceaab147b6f3690de925b6781ffc0b44358eeb4",
+    "predictions": "3fa057c3f57d9b401d84174a4c3acf05adb260651504b4edc7d8bcc0e399619f",
+    "notebook": "eabc5cbaed1e2e7cff4e05e7846ad04e0795260220d8219847012cf4b119dd98"
+  },
+  "platform": "macOS-26.4.1-arm64-i386-64bit",
+  "wall_seconds": 12.56660983301117,
+  "peak_rss_bytes": 327614464,
+  "scope": "Reconstruction of predecessor Fisher/bias-bound procedure on existing Fig.3 predictions; author cache comparison separate",
+  "paper_reproduced": false
+}

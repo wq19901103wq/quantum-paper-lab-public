@@ -1,0 +1,70 @@
+{
+  "scope": "synthetic integration, not the paper's EMCCD data",
+  "frames_calibration": 16,
+  "frames_test": 32,
+  "seeds": [
+    110,
+    220
+  ],
+  "roi_radius_pixels": 5,
+  "wiener_balance": 10,
+  "richardson_lucy_iterations": 20,
+  "psf_sigma_pixels": 1.4,
+  "photons_per_atom": 100,
+  "background": 1.5,
+  "read_noise_sigma": 0.7,
+  "fit": "fixed PSF nonnegative linear fit, not full nonlinear Gauss-Newton",
+  "input_sha256": "92c0844c8bda849a21ad6d9dc5eb3ff05b9f2c946d2e645dbceecccdc0e42b0e",
+  "records": [
+    {
+      "method": "roi",
+      "calibration_threshold": 171.68159609649163,
+      "false_positive": 0,
+      "false_negative": 0,
+      "empty_sites": 257,
+      "occupied_sites": 255,
+      "error_rate": 0.0,
+      "seconds_per_frame": 4.129428089072462e-05
+    },
+    {
+      "method": "wiener",
+      "calibration_threshold": 2.4651050229987783,
+      "false_positive": 0,
+      "false_negative": 0,
+      "empty_sites": 257,
+      "occupied_sites": 255,
+      "error_rate": 0.0,
+      "seconds_per_frame": 0.0001313997499892139
+    },
+    {
+      "method": "unsupervised_wiener",
+      "calibration_threshold": 4.4876616242032545,
+      "false_positive": 0,
+      "false_negative": 0,
+      "empty_sites": 257,
+      "occupied_sites": 255,
+      "error_rate": 0.0,
+      "seconds_per_frame": 0.003411815125218709
+    },
+    {
+      "method": "richardson_lucy",
+      "calibration_threshold": 7.227206631171514,
+      "false_positive": 2,
+      "false_negative": 0,
+      "empty_sites": 257,
+      "occupied_sites": 255,
+      "error_rate": 0.00390625,
+      "seconds_per_frame": 0.0036198580937707447
+    },
+    {
+      "method": "psf_nonnegative_fit",
+      "calibration_threshold": 37.431554402638945,
+      "false_positive": 0,
+      "false_negative": 0,
+      "empty_sites": 257,
+      "occupied_sites": 255,
+      "error_rate": 0.0,
+      "seconds_per_frame": 0.013011434905820352
+    }
+  ]
+}

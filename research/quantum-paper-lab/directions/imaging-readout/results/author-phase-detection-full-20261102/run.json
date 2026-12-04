@@ -1,0 +1,64 @@
+{
+  "status": "completed",
+  "paper_reproduced": false,
+  "config": {
+    "baseline": "research/quantum-paper-lab/directions/imaging-readout/results/author-detection-full-20261102",
+    "baseline_run_sha256": "95a0602ac3c92f45f27206a58dc6e9e30197e00644c9c0b85e558f5d75944de8",
+    "exposures_ms": [
+      5,
+      10,
+      15,
+      20,
+      25,
+      30,
+      35,
+      40,
+      50,
+      60,
+      70,
+      80
+    ],
+    "phase_search_range": 1,
+    "phase_subimage_shape": "author default: PSF shape",
+    "phase_subsite_shape": "author default: max(round(PSF shape / spacing), 3)",
+    "psf_supersample": 1,
+    "phase_ref_site": [
+      0,
+      0
+    ],
+    "thresholds": "20 original independent calibration frames per method",
+    "source_sha256": {
+      "trafo_est.py": "b653c510b184337767a9284d9d9b87dad1577f3848143b415e5dda3305fd4b74",
+      "trafo_gen.py": "3cdc09acc410a64338b998ffbe3f0bd523b53c591c5074c3a4767b43a06af72d",
+      "optimize.py": "366adb24d2fda015faad006d52cd34750f6b1975c41f6d23c4afdd6f98cc7f6c",
+      "run_author_phase_detection.py": "a910316e107d6d717568b7cf864c543080d52ca125b8d3e3cf10b89ac40d2fdc",
+      "author_phase_detection.py": "38668c0551b1805d774cf8c4c81ea294c5458755b6600d8729c8673e8909611b",
+      "author_detection.py": "02576fca75771a0b7e97892c8fe886994ec3e2626bfd3552096bc790e7c2cb61",
+      "run_atom_detection.py": "a2918bae04a7393758d9ac68a34afc5904c49c682e9326493be2b96727560a86",
+      "detection_protocol.py": "9d6ec8e349017406eb9a39219e3b000b13cd0ff5f04b689d29494fd31ee8d0f0"
+    }
+  },
+  "started_at": 1793591424.349239,
+  "command": [
+    "research/quantum-paper-lab/directions/imaging-readout/scripts/run_author_phase_detection.py",
+    "--baseline",
+    "research/quantum-paper-lab/directions/imaging-readout/results/author-detection-full-20261102",
+    "--config",
+    "tmp/research-all/imaging-integration/scripts/simulationSettings.cfg",
+    "--source",
+    "tmp/research-all/imaging-simulation",
+    "--output",
+    "research/quantum-paper-lab/directions/imaging-readout/results/author-phase-detection-full-20261102"
+  ],
+  "platform": "macOS-26.4.1-arm64-i386-64bit",
+  "scope": "Wei phase estimation added to identical saved optical/CMOS frames",
+  "limitations": [
+    "Public camera config is not confirmed as the paper data config.",
+    "Integer-pixel phase and 61px projector are explicit local settings.",
+    "Threshold calibration differs from paper histogram intersections.",
+    "Runtime measured with other workloads, not a hardware speed comparison."
+  ],
+  "pid": 71086,
+  "elapsed_seconds": 11272.590636014938,
+  "peak_rss_bytes": 546701312
+}

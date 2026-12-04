@@ -1,0 +1,3956 @@
+{
+  "schema_version": 1,
+  "kind": "upstream_baseline_with_input_guards",
+  "paper_reproduction": false,
+  "created_at": "2026-10-27T08:17:52.617556+00:00",
+  "upstream": {
+    "name": "HiPARS",
+    "url": "https://github.com/caps-tum/HiPARS.git",
+    "commit": "79173b22e10d2afac901c44d6f2e327414bea15c",
+    "license": "LGPL-2.1",
+    "submodules": {
+      "extern/eigen": "fa201f1bb3e2c05271cfc00ceda7b6a0228c4af5",
+      "extern/pybind11": "8b48ff878c168b51fe5ef7b8c728815b9e1a9857",
+      "extern/spdlog": "51a0deca2c825f1d4461655a18bb37d6df76646d"
+    }
+  },
+  "build": {
+    "upstream": {
+      "name": "HiPARS",
+      "url": "https://github.com/caps-tum/HiPARS.git",
+      "commit": "79173b22e10d2afac901c44d6f2e327414bea15c",
+      "license": "LGPL-2.1",
+      "submodules": {
+        "extern/eigen": "fa201f1bb3e2c05271cfc00ceda7b6a0228c4af5",
+        "extern/pybind11": "8b48ff878c168b51fe5ef7b8c728815b9e1a9857",
+        "extern/spdlog": "51a0deca2c825f1d4461655a18bb37d6df76646d"
+      }
+    },
+    "patches": [
+      {
+        "file": "resorting_cpp/include/sort.hpp",
+        "reason": "Replace implementation-private std::__popcount with C++20 std::popcount; include <bit>.",
+        "before_sha256": "9a706d180abc1650d9d95e061088eb43dd49b9d99b1cd7bc9047ddc05abc999f",
+        "after_sha256": "f17907723029cd230d12c29dce35359059e71bce6cf297a257b0d7ffa32957a1"
+      }
+    ],
+    "python": "3.10.9 (main, Mar  1 2023, 12:33:47) [Clang 14.0.6 ]",
+    "numpy": "1.26.4",
+    "platform": "macOS-26.4.1-x86_64-i386-64bit",
+    "machine": "x86_64",
+    "compiler": "Apple clang version 21.0.0 (clang-2100.0.123.102)\nTarget: x86_64-apple-darwin25.4.0\nThread model: posix\nInstalledDir: /Library/Developer/CommandLineTools/usr/bin\n",
+    "compile_flags": [
+      "-O3",
+      "-std=c++20",
+      "-fPIC",
+      "-I",
+      "research/quantum-paper-lab/directions/rearrangement/.build/HiPARS/resorting_cpp/include",
+      "-I",
+      "tmp/research-integration/HiPARS/extern/pybind11/include",
+      "-I",
+      "tmp/research-integration/HiPARS/extern/eigen",
+      "-I",
+      "tmp/research-integration/HiPARS/extern/spdlog/include",
+      "-I",
+      "~/anaconda3/include/python3.10",
+      "-isysroot",
+      "/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk",
+      "-DSPDLOG_USE_STD_FORMAT",
+      "-isystem",
+      "/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/include/c++/v1",
+      "-arch",
+      "x86_64",
+      "-Xpreprocessor",
+      "-fopenmp",
+      "-I",
+      "research/quantum-paper-lab/directions/rearrangement/.deps/openmp/include"
+    ],
+    "link_flags": [
+      "-shared",
+      "-isysroot",
+      "/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk",
+      "-arch",
+      "x86_64",
+      "-undefined",
+      "dynamic_lookup",
+      "-L",
+      "research/quantum-paper-lab/directions/rearrangement/.deps/openmp/lib",
+      "-Wl,-rpath,research/quantum-paper-lab/directions/rearrangement/.deps/openmp/lib",
+      "-lomp"
+    ],
+    "openmp": {
+      "prefix": "research/quantum-paper-lab/directions/rearrangement/.deps/openmp",
+      "library_sha256": "dbab26c5ea89aa83ea8ce7d7501036c67ed0bb1cf99f8a63e3c1fbccf6f50f67",
+      "package": {
+        "url": "https://api.anaconda.org/download/conda-forge/llvm-openmp/21.1.8/osx-64/llvm-openmp-21.1.8-h472b3d1_0.conda",
+        "sha256": "2a41885f44cbc1546ff26369924b981efa37a29d20dc5445b64539ba240739e6",
+        "files": {
+          "lib/libomp.dylib": "dbab26c5ea89aa83ea8ce7d7501036c67ed0bb1cf99f8a63e3c1fbccf6f50f67",
+          "include/omp.h": "3f9f6217b1edfdfd7487e84b2f62ee7742793e56cf447b54ee20bb5930b35ed3"
+        }
+      }
+    },
+    "extension_sha256": "8f50bb49d702787496618c1a16e655bd07db02a7998e8de02f9242118df7ab9d",
+    "threads": "Upstream NUM_THREADS=8 (sortParallel sets this internally)"
+  },
+  "runtime_python": "3.10.9 (main, Mar  1 2023, 12:33:47) [Clang 14.0.6 ]",
+  "runtime_platform": "macOS-26.4.1-x86_64-i386-64bit",
+  "numpy": "1.26.4",
+  "suite": {
+    "description": "Small fixed software smoke cases; not paper datasets. Bernoulli inputs use Python Random(20261027), p=0.6.",
+    "cases": [
+      {
+        "id": "filled-4x4",
+        "occupancy": [
+          [
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            1,
+            1,
+            0
+          ],
+          [
+            0,
+            1,
+            1,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0
+          ]
+        ],
+        "target": [
+          1,
+          3,
+          1,
+          3
+        ]
+      },
+      {
+        "id": "corners-4x4",
+        "occupancy": [
+          [
+            1,
+            0,
+            0,
+            1
+          ],
+          [
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            1,
+            0,
+            0,
+            1
+          ]
+        ],
+        "target": [
+          1,
+          3,
+          1,
+          3
+        ]
+      },
+      {
+        "id": "checkerboard-6x6",
+        "occupancy": [
+          [
+            0,
+            1,
+            0,
+            1,
+            0,
+            1
+          ],
+          [
+            1,
+            0,
+            1,
+            0,
+            1,
+            0
+          ],
+          [
+            0,
+            1,
+            0,
+            1,
+            0,
+            1
+          ],
+          [
+            1,
+            0,
+            1,
+            0,
+            1,
+            0
+          ],
+          [
+            0,
+            1,
+            0,
+            1,
+            0,
+            1
+          ],
+          [
+            1,
+            0,
+            1,
+            0,
+            1,
+            0
+          ]
+        ],
+        "target": [
+          1,
+          5,
+          1,
+          5
+        ]
+      },
+      {
+        "id": "shortage-4x4",
+        "occupancy": [
+          [
+            1,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            1
+          ]
+        ],
+        "target": [
+          1,
+          3,
+          1,
+          3
+        ]
+      },
+      {
+        "id": "fixed-seed-10x10-0",
+        "occupancy": [
+          [
+            1,
+            0,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            0,
+            0
+          ],
+          [
+            0,
+            1,
+            1,
+            0,
+            0,
+            1,
+            0,
+            1,
+            0,
+            1
+          ],
+          [
+            1,
+            0,
+            1,
+            1,
+            0,
+            0,
+            0,
+            1,
+            1,
+            0
+          ],
+          [
+            0,
+            1,
+            1,
+            1,
+            1,
+            1,
+            0,
+            0,
+            1,
+            1
+          ],
+          [
+            0,
+            1,
+            0,
+            1,
+            0,
+            1,
+            1,
+            0,
+            1,
+            1
+          ],
+          [
+            0,
+            0,
+            1,
+            1,
+            0,
+            1,
+            1,
+            1,
+            1,
+            0
+          ],
+          [
+            0,
+            0,
+            1,
+            1,
+            0,
+            1,
+            0,
+            1,
+            0,
+            0
+          ],
+          [
+            0,
+            1,
+            0,
+            1,
+            0,
+            0,
+            1,
+            1,
+            1,
+            1
+          ],
+          [
+            1,
+            1,
+            0,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          [
+            1,
+            0,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            0,
+            0
+          ]
+        ],
+        "target": [
+          3,
+          7,
+          3,
+          7
+        ]
+      },
+      {
+        "id": "fixed-seed-10x10-1",
+        "occupancy": [
+          [
+            1,
+            0,
+            0,
+            1,
+            0,
+            0,
+            1,
+            0,
+            1,
+            1
+          ],
+          [
+            0,
+            1,
+            1,
+            1,
+            0,
+            1,
+            1,
+            1,
+            1,
+            0
+          ],
+          [
+            1,
+            1,
+            1,
+            1,
+            0,
+            0,
+            1,
+            1,
+            1,
+            0
+          ],
+          [
+            1,
+            1,
+            0,
+            1,
+            0,
+            1,
+            1,
+            0,
+            1,
+            1
+          ],
+          [
+            0,
+            1,
+            1,
+            1,
+            1,
+            0,
+            0,
+            0,
+            1,
+            1
+          ],
+          [
+            0,
+            1,
+            1,
+            1,
+            0,
+            1,
+            1,
+            0,
+            1,
+            0
+          ],
+          [
+            1,
+            0,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            0,
+            1
+          ],
+          [
+            1,
+            1,
+            0,
+            1,
+            1,
+            1,
+            1,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            1,
+            0,
+            1,
+            0,
+            0,
+            1,
+            0,
+            1,
+            1
+          ],
+          [
+            0,
+            0,
+            1,
+            0,
+            0,
+            0,
+            0,
+            0,
+            1,
+            1
+          ]
+        ],
+        "target": [
+          3,
+          7,
+          3,
+          7
+        ]
+      },
+      {
+        "id": "fixed-seed-10x10-2",
+        "occupancy": [
+          [
+            1,
+            1,
+            0,
+            0,
+            1,
+            0,
+            1,
+            1,
+            1,
+            1
+          ],
+          [
+            1,
+            1,
+            1,
+            0,
+            1,
+            0,
+            1,
+            1,
+            1,
+            1
+          ],
+          [
+            1,
+            0,
+            0,
+            0,
+            0,
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          [
+            0,
+            0,
+            0,
+            1,
+            0,
+            1,
+            0,
+            1,
+            1,
+            1
+          ],
+          [
+            0,
+            0,
+            0,
+            1,
+            1,
+            0,
+            1,
+            1,
+            0,
+            0
+          ],
+          [
+            0,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            0,
+            1
+          ],
+          [
+            0,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            0,
+            1,
+            0
+          ],
+          [
+            1,
+            0,
+            1,
+            0,
+            0,
+            1,
+            1,
+            0,
+            1,
+            0
+          ],
+          [
+            1,
+            0,
+            0,
+            1,
+            1,
+            0,
+            1,
+            1,
+            1,
+            1
+          ],
+          [
+            1,
+            0,
+            1,
+            0,
+            0,
+            0,
+            0,
+            0,
+            1,
+            1
+          ]
+        ],
+        "target": [
+          3,
+          7,
+          3,
+          7
+        ]
+      }
+    ]
+  },
+  "config": "-- General\nlogFileName = sorting.log\nsequentialLoggerName = sequentialSortingLogger\nparallelLoggerName = parallelSortingLogger\ngreedyLatticeLoggerName = greedyLatticeSortingLogger\nlatticeByRowLoggerName = latticeByRowSortingLogger\nlogLevel = off\n\n-- Parallelism (sortParallel, sortLatticeGreedyParallel, and sortLatticeByRowParallel)\naodTotalLimit = 256\naodRowLimit = 16\naodColLimit = 16\nalwaysGenerateAllAODTones = false\n\n-- Greedy Algorithms (sortParallel and sortLatticeGreedyParallel)\nmoveCostOffset = 150\nmoveCostOffsetSubmove = 0\nmoveCostScalingSqrt = 0\nmoveCostScalingLinear = 5\nallowMultipleMovesPerAtom = true\n\n-- Lattices (sortLatticeGreedyParallel and sortLatticeByRowParallel)\nrowSpacing = 1\ncolumnSpacing = 1\nminDistFromOccSites = 0.9\nmaxSubmoveDistInPenalizedArea = 1.5\n\n-- sortLatticeByRowParallel\nminAodSpacing = 0.001\nverticalSortingChannel = false\n\n-- sortLatticeGreedyParallel\nrecommendedDistFromOccSites = 1\nrecommendedDistFromEmptySites = 0.1\n\n-- sortParallel\nallowMovingEmptyTrapOntoOccupied = true\nallowDiagonalMovement = true\nallowMovesBetweenRows = true\nallowMovesBetweenCols = true\nrunTimeFocus = ",
+  "suite_sha256": "0fcd61069ce58b572ed724c8847835fe1f7da573e8fa4a5372b7935e9f894699",
+  "config_sha256": "708887ede1ced6b698ace10b0be63247417fa6eae529dc7873d95f8c5508c337",
+  "measurement": {
+    "planning_seconds": "一次调用的墙钟时间，包括 Python/C++ 边界；没有统计置信区间，不用于论文速度结论。",
+    "move_count": "上游返回的移动对象数；顺序移动与并行搬运批次含义不同，不与 PPO 相邻一步动作数直接比较。",
+    "checks": "仅核对最终目标占据和原子总数；未独立验证轨迹碰撞、搬运损耗或真实器件时序。"
+  },
+  "summary": {
+    "total": 14,
+    "success": 10,
+    "already_filled": 2,
+    "insufficient_atoms": 2,
+    "planner_failed": 0,
+    "invalid_result": 0
+  },
+  "results": [
+    {
+      "case_id": "filled-4x4",
+      "method": "sequential",
+      "shape": [
+        4,
+        4
+      ],
+      "target": [
+        1,
+        3,
+        1,
+        3
+      ],
+      "initial_occupancy": [
+        [
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          1,
+          1,
+          0
+        ],
+        [
+          0,
+          1,
+          1,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ]
+      ],
+      "initial_atoms": 4,
+      "target_sites": 4,
+      "input_sha256": "7e22b160ba56a298dd984cfdf8beae7a6f84fa11bfd25d2bbf2ab49ec374a009",
+      "status": "already_filled",
+      "reason": "目标原本已填满，无需调用规划器或搬运。",
+      "planning_seconds": null,
+      "move_count": 0,
+      "moves": [],
+      "final_occupancy": [
+        [
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          1,
+          1,
+          0
+        ],
+        [
+          0,
+          1,
+          1,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ]
+      ],
+      "final_atoms": 4,
+      "target_filled": true,
+      "atom_count_conserved": true,
+      "planner_called": false
+    },
+    {
+      "case_id": "filled-4x4",
+      "method": "parallel",
+      "shape": [
+        4,
+        4
+      ],
+      "target": [
+        1,
+        3,
+        1,
+        3
+      ],
+      "initial_occupancy": [
+        [
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          1,
+          1,
+          0
+        ],
+        [
+          0,
+          1,
+          1,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ]
+      ],
+      "initial_atoms": 4,
+      "target_sites": 4,
+      "input_sha256": "7e22b160ba56a298dd984cfdf8beae7a6f84fa11bfd25d2bbf2ab49ec374a009",
+      "status": "already_filled",
+      "reason": "目标原本已填满，无需调用规划器或搬运。",
+      "planning_seconds": null,
+      "move_count": 0,
+      "moves": [],
+      "final_occupancy": [
+        [
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          1,
+          1,
+          0
+        ],
+        [
+          0,
+          1,
+          1,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ]
+      ],
+      "final_atoms": 4,
+      "target_filled": true,
+      "atom_count_conserved": true,
+      "planner_called": false
+    },
+    {
+      "case_id": "corners-4x4",
+      "method": "sequential",
+      "shape": [
+        4,
+        4
+      ],
+      "target": [
+        1,
+        3,
+        1,
+        3
+      ],
+      "initial_occupancy": [
+        [
+          1,
+          0,
+          0,
+          1
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          1,
+          0,
+          0,
+          1
+        ]
+      ],
+      "initial_atoms": 4,
+      "target_sites": 4,
+      "input_sha256": "c6992638990fcda5770c6923a19d0e6f2c8cbafba34436d8413c1ec33424ac26",
+      "status": "success",
+      "reason": "目标区域已填满，原子总数保持不变。",
+      "planning_seconds": 0.0013072080037090927,
+      "move_count": 4,
+      "moves": [
+        {
+          "sites": [
+            [
+              3.0,
+              0.0
+            ],
+            [
+              2.0,
+              0.0
+            ],
+            [
+              2.0,
+              1.0
+            ]
+          ],
+          "distance_grid_units": 2.0
+        },
+        {
+          "sites": [
+            [
+              3.0,
+              3.0
+            ],
+            [
+              2.0,
+              3.0
+            ],
+            [
+              2.0,
+              2.0
+            ]
+          ],
+          "distance_grid_units": 2.0
+        },
+        {
+          "sites": [
+            [
+              0.0,
+              0.0
+            ],
+            [
+              1.0,
+              0.0
+            ],
+            [
+              1.0,
+              1.0
+            ]
+          ],
+          "distance_grid_units": 2.0
+        },
+        {
+          "sites": [
+            [
+              0.0,
+              3.0
+            ],
+            [
+              1.0,
+              3.0
+            ],
+            [
+              1.0,
+              2.0
+            ]
+          ],
+          "distance_grid_units": 2.0
+        }
+      ],
+      "final_occupancy": [
+        [
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          1,
+          1,
+          0
+        ],
+        [
+          0,
+          1,
+          1,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ]
+      ],
+      "final_atoms": 4,
+      "target_filled": true,
+      "atom_count_conserved": true,
+      "planner_called": true
+    },
+    {
+      "case_id": "corners-4x4",
+      "method": "parallel",
+      "shape": [
+        4,
+        4
+      ],
+      "target": [
+        1,
+        3,
+        1,
+        3
+      ],
+      "initial_occupancy": [
+        [
+          1,
+          0,
+          0,
+          1
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          1,
+          0,
+          0,
+          1
+        ]
+      ],
+      "initial_atoms": 4,
+      "target_sites": 4,
+      "input_sha256": "c6992638990fcda5770c6923a19d0e6f2c8cbafba34436d8413c1ec33424ac26",
+      "status": "success",
+      "reason": "目标区域已填满，原子总数保持不变。",
+      "planning_seconds": 0.01720012500300072,
+      "move_count": 1,
+      "moves": [
+        {
+          "steps": [
+            {
+              "row_tones": [
+                0.0,
+                3.0
+              ],
+              "col_tones": [
+                0.0,
+                3.0
+              ]
+            },
+            {
+              "row_tones": [
+                1.0,
+                2.0
+              ],
+              "col_tones": [
+                1.0,
+                2.0
+              ]
+            }
+          ]
+        }
+      ],
+      "final_occupancy": [
+        [
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          1,
+          1,
+          0
+        ],
+        [
+          0,
+          1,
+          1,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ]
+      ],
+      "final_atoms": 4,
+      "target_filled": true,
+      "atom_count_conserved": true,
+      "planner_called": true
+    },
+    {
+      "case_id": "checkerboard-6x6",
+      "method": "sequential",
+      "shape": [
+        6,
+        6
+      ],
+      "target": [
+        1,
+        5,
+        1,
+        5
+      ],
+      "initial_occupancy": [
+        [
+          0,
+          1,
+          0,
+          1,
+          0,
+          1
+        ],
+        [
+          1,
+          0,
+          1,
+          0,
+          1,
+          0
+        ],
+        [
+          0,
+          1,
+          0,
+          1,
+          0,
+          1
+        ],
+        [
+          1,
+          0,
+          1,
+          0,
+          1,
+          0
+        ],
+        [
+          0,
+          1,
+          0,
+          1,
+          0,
+          1
+        ],
+        [
+          1,
+          0,
+          1,
+          0,
+          1,
+          0
+        ]
+      ],
+      "initial_atoms": 18,
+      "target_sites": 16,
+      "input_sha256": "672ccc74d70909e35b375d74845eedb41d743065e72b5d1735b794fbc02858a7",
+      "status": "success",
+      "reason": "目标区域已填满，原子总数保持不变。",
+      "planning_seconds": 6.320900865830481e-05,
+      "move_count": 12,
+      "moves": [
+        {
+          "sites": [
+            [
+              2.0,
+              3.0
+            ],
+            [
+              2.0,
+              2.0
+            ]
+          ],
+          "distance_grid_units": 1.0
+        },
+        {
+          "sites": [
+            [
+              2.0,
+              5.0
+            ],
+            [
+              2.0,
+              3.0
+            ]
+          ],
+          "distance_grid_units": 2.0
+        },
+        {
+          "sites": [
+            [
+              1.0,
+              4.0
+            ],
+            [
+              2.0,
+              4.0
+            ]
+          ],
+          "distance_grid_units": 1.0
+        },
+        {
+          "sites": [
+            [
+              1.0,
+              2.0
+            ],
+            [
+              1.0,
+              4.0
+            ]
+          ],
+          "distance_grid_units": 2.0
+        },
+        {
+          "sites": [
+            [
+              0.0,
+              3.0
+            ],
+            [
+              1.0,
+              3.0
+            ]
+          ],
+          "distance_grid_units": 1.0
+        },
+        {
+          "sites": [
+            [
+              1.0,
+              0.0
+            ],
+            [
+              1.0,
+              2.0
+            ]
+          ],
+          "distance_grid_units": 2.0
+        },
+        {
+          "sites": [
+            [
+              0.0,
+              1.0
+            ],
+            [
+              1.0,
+              1.0
+            ]
+          ],
+          "distance_grid_units": 1.0
+        },
+        {
+          "sites": [
+            [
+              4.0,
+              3.0
+            ],
+            [
+              3.0,
+              3.0
+            ]
+          ],
+          "distance_grid_units": 1.0
+        },
+        {
+          "sites": [
+            [
+              3.0,
+              0.0
+            ],
+            [
+              3.0,
+              1.0
+            ]
+          ],
+          "distance_grid_units": 1.0
+        },
+        {
+          "sites": [
+            [
+              5.0,
+              2.0
+            ],
+            [
+              4.0,
+              2.0
+            ]
+          ],
+          "distance_grid_units": 1.0
+        },
+        {
+          "sites": [
+            [
+              4.0,
+              5.0
+            ],
+            [
+              4.0,
+              3.0
+            ]
+          ],
+          "distance_grid_units": 2.0
+        },
+        {
+          "sites": [
+            [
+              5.0,
+              4.0
+            ],
+            [
+              4.0,
+              4.0
+            ]
+          ],
+          "distance_grid_units": 1.0
+        }
+      ],
+      "final_occupancy": [
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          1
+        ],
+        [
+          0,
+          1,
+          1,
+          1,
+          1,
+          0
+        ],
+        [
+          0,
+          1,
+          1,
+          1,
+          1,
+          0
+        ],
+        [
+          0,
+          1,
+          1,
+          1,
+          1,
+          0
+        ],
+        [
+          0,
+          1,
+          1,
+          1,
+          1,
+          0
+        ],
+        [
+          1,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      ],
+      "final_atoms": 18,
+      "target_filled": true,
+      "atom_count_conserved": true,
+      "planner_called": true
+    },
+    {
+      "case_id": "checkerboard-6x6",
+      "method": "parallel",
+      "shape": [
+        6,
+        6
+      ],
+      "target": [
+        1,
+        5,
+        1,
+        5
+      ],
+      "initial_occupancy": [
+        [
+          0,
+          1,
+          0,
+          1,
+          0,
+          1
+        ],
+        [
+          1,
+          0,
+          1,
+          0,
+          1,
+          0
+        ],
+        [
+          0,
+          1,
+          0,
+          1,
+          0,
+          1
+        ],
+        [
+          1,
+          0,
+          1,
+          0,
+          1,
+          0
+        ],
+        [
+          0,
+          1,
+          0,
+          1,
+          0,
+          1
+        ],
+        [
+          1,
+          0,
+          1,
+          0,
+          1,
+          0
+        ]
+      ],
+      "initial_atoms": 18,
+      "target_sites": 16,
+      "input_sha256": "672ccc74d70909e35b375d74845eedb41d743065e72b5d1735b794fbc02858a7",
+      "status": "success",
+      "reason": "目标区域已填满，原子总数保持不变。",
+      "planning_seconds": 0.00810316699789837,
+      "move_count": 4,
+      "moves": [
+        {
+          "steps": [
+            {
+              "row_tones": [
+                0.0,
+                5.0
+              ],
+              "col_tones": [
+                1.0,
+                2.0,
+                3.0
+              ]
+            },
+            {
+              "row_tones": [
+                1.0,
+                4.0
+              ],
+              "col_tones": [
+                1.0,
+                2.0,
+                3.0
+              ]
+            }
+          ]
+        },
+        {
+          "steps": [
+            {
+              "row_tones": [
+                0.0,
+                5.0
+              ],
+              "col_tones": [
+                1.0,
+                2.0,
+                4.0
+              ]
+            },
+            {
+              "row_tones": [
+                1.0,
+                4.0
+              ],
+              "col_tones": [
+                1.0,
+                2.0,
+                4.0
+              ]
+            }
+          ]
+        },
+        {
+          "steps": [
+            {
+              "row_tones": [
+                2.0,
+                3.0
+              ],
+              "col_tones": [
+                0.0,
+                5.0
+              ]
+            },
+            {
+              "row_tones": [
+                2.0,
+                3.0
+              ],
+              "col_tones": [
+                1.0,
+                4.0
+              ]
+            }
+          ]
+        },
+        {
+          "steps": [
+            {
+              "row_tones": [
+                1.0,
+                4.0
+              ],
+              "col_tones": [
+                0.0,
+                5.0
+              ]
+            },
+            {
+              "row_tones": [
+                1.5,
+                3.5
+              ],
+              "col_tones": [
+                0.5,
+                4.5
+              ]
+            },
+            {
+              "row_tones": [
+                1.5,
+                3.5
+              ],
+              "col_tones": [
+                1.5,
+                3.5
+              ]
+            },
+            {
+              "row_tones": [
+                2.0,
+                3.0
+              ],
+              "col_tones": [
+                2.0,
+                3.0
+              ]
+            }
+          ]
+        }
+      ],
+      "final_occupancy": [
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          1
+        ],
+        [
+          0,
+          1,
+          1,
+          1,
+          1,
+          0
+        ],
+        [
+          0,
+          1,
+          1,
+          1,
+          1,
+          0
+        ],
+        [
+          0,
+          1,
+          1,
+          1,
+          1,
+          0
+        ],
+        [
+          0,
+          1,
+          1,
+          1,
+          1,
+          0
+        ],
+        [
+          1,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      ],
+      "final_atoms": 18,
+      "target_filled": true,
+      "atom_count_conserved": true,
+      "planner_called": true
+    },
+    {
+      "case_id": "shortage-4x4",
+      "method": "sequential",
+      "shape": [
+        4,
+        4
+      ],
+      "target": [
+        1,
+        3,
+        1,
+        3
+      ],
+      "initial_occupancy": [
+        [
+          1,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          1
+        ]
+      ],
+      "initial_atoms": 2,
+      "target_sites": 4,
+      "input_sha256": "8a02c4edca4a6bbbc1d3f17b83742e977b00d2b08d8e01663315cec52cff7893",
+      "status": "insufficient_atoms",
+      "reason": "初始原子数少于目标位置数，未调用规划器。",
+      "planning_seconds": null,
+      "move_count": null,
+      "moves": null,
+      "final_occupancy": [
+        [
+          1,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          1
+        ]
+      ],
+      "final_atoms": 2,
+      "target_filled": false,
+      "atom_count_conserved": true,
+      "planner_called": false
+    },
+    {
+      "case_id": "shortage-4x4",
+      "method": "parallel",
+      "shape": [
+        4,
+        4
+      ],
+      "target": [
+        1,
+        3,
+        1,
+        3
+      ],
+      "initial_occupancy": [
+        [
+          1,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          1
+        ]
+      ],
+      "initial_atoms": 2,
+      "target_sites": 4,
+      "input_sha256": "8a02c4edca4a6bbbc1d3f17b83742e977b00d2b08d8e01663315cec52cff7893",
+      "status": "insufficient_atoms",
+      "reason": "初始原子数少于目标位置数，未调用规划器。",
+      "planning_seconds": null,
+      "move_count": null,
+      "moves": null,
+      "final_occupancy": [
+        [
+          1,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          1
+        ]
+      ],
+      "final_atoms": 2,
+      "target_filled": false,
+      "atom_count_conserved": true,
+      "planner_called": false
+    },
+    {
+      "case_id": "fixed-seed-10x10-0",
+      "method": "sequential",
+      "shape": [
+        10,
+        10
+      ],
+      "target": [
+        3,
+        7,
+        3,
+        7
+      ],
+      "initial_occupancy": [
+        [
+          1,
+          0,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          0,
+          0
+        ],
+        [
+          0,
+          1,
+          1,
+          0,
+          0,
+          1,
+          0,
+          1,
+          0,
+          1
+        ],
+        [
+          1,
+          0,
+          1,
+          1,
+          0,
+          0,
+          0,
+          1,
+          1,
+          0
+        ],
+        [
+          0,
+          1,
+          1,
+          1,
+          1,
+          1,
+          0,
+          0,
+          1,
+          1
+        ],
+        [
+          0,
+          1,
+          0,
+          1,
+          0,
+          1,
+          1,
+          0,
+          1,
+          1
+        ],
+        [
+          0,
+          0,
+          1,
+          1,
+          0,
+          1,
+          1,
+          1,
+          1,
+          0
+        ],
+        [
+          0,
+          0,
+          1,
+          1,
+          0,
+          1,
+          0,
+          1,
+          0,
+          0
+        ],
+        [
+          0,
+          1,
+          0,
+          1,
+          0,
+          0,
+          1,
+          1,
+          1,
+          1
+        ],
+        [
+          1,
+          1,
+          0,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        [
+          1,
+          0,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          0,
+          0
+        ]
+      ],
+      "initial_atoms": 62,
+      "target_sites": 16,
+      "input_sha256": "0334e90dfb4b32c04dd5c070fe2741293bc55cc6c800928b7ff24151975dc230",
+      "status": "success",
+      "reason": "目标区域已填满，原子总数保持不变。",
+      "planning_seconds": 0.0002361249935347587,
+      "move_count": 11,
+      "moves": [
+        {
+          "sites": [
+            [
+              4.0,
+              3.0
+            ],
+            [
+              4.0,
+              4.0
+            ]
+          ],
+          "distance_grid_units": 1.0
+        },
+        {
+          "sites": [
+            [
+              3.0,
+              3.0
+            ],
+            [
+              4.0,
+              3.0
+            ]
+          ],
+          "distance_grid_units": 1.0
+        },
+        {
+          "sites": [
+            [
+              3.0,
+              5.0
+            ],
+            [
+              3.0,
+              6.0
+            ]
+          ],
+          "distance_grid_units": 1.0
+        },
+        {
+          "sites": [
+            [
+              3.0,
+              4.0
+            ],
+            [
+              3.0,
+              5.0
+            ]
+          ],
+          "distance_grid_units": 1.0
+        },
+        {
+          "sites": [
+            [
+              3.0,
+              2.0
+            ],
+            [
+              3.0,
+              4.0
+            ]
+          ],
+          "distance_grid_units": 2.0
+        },
+        {
+          "sites": [
+            [
+              2.0,
+              3.0
+            ],
+            [
+              3.0,
+              3.0
+            ]
+          ],
+          "distance_grid_units": 1.0
+        },
+        {
+          "sites": [
+            [
+              5.0,
+              3.0
+            ],
+            [
+              5.0,
+              4.0
+            ]
+          ],
+          "distance_grid_units": 1.0
+        },
+        {
+          "sites": [
+            [
+              5.0,
+              2.0
+            ],
+            [
+              5.0,
+              3.0
+            ]
+          ],
+          "distance_grid_units": 1.0
+        },
+        {
+          "sites": [
+            [
+              6.0,
+              3.0
+            ],
+            [
+              6.0,
+              4.0
+            ]
+          ],
+          "distance_grid_units": 1.0
+        },
+        {
+          "sites": [
+            [
+              6.0,
+              2.0
+            ],
+            [
+              6.0,
+              3.0
+            ]
+          ],
+          "distance_grid_units": 1.0
+        },
+        {
+          "sites": [
+            [
+              6.0,
+              7.0
+            ],
+            [
+              6.0,
+              6.0
+            ]
+          ],
+          "distance_grid_units": 1.0
+        }
+      ],
+      "final_occupancy": [
+        [
+          1,
+          0,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          0,
+          0
+        ],
+        [
+          0,
+          1,
+          1,
+          0,
+          0,
+          1,
+          0,
+          1,
+          0,
+          1
+        ],
+        [
+          1,
+          0,
+          1,
+          0,
+          0,
+          0,
+          0,
+          1,
+          1,
+          0
+        ],
+        [
+          0,
+          1,
+          0,
+          1,
+          1,
+          1,
+          1,
+          0,
+          1,
+          1
+        ],
+        [
+          0,
+          1,
+          0,
+          1,
+          1,
+          1,
+          1,
+          0,
+          1,
+          1
+        ],
+        [
+          0,
+          0,
+          0,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          1,
+          1,
+          1,
+          1,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          1,
+          0,
+          1,
+          0,
+          0,
+          1,
+          1,
+          1,
+          1
+        ],
+        [
+          1,
+          1,
+          0,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        [
+          1,
+          0,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          0,
+          0
+        ]
+      ],
+      "final_atoms": 62,
+      "target_filled": true,
+      "atom_count_conserved": true,
+      "planner_called": true
+    },
+    {
+      "case_id": "fixed-seed-10x10-0",
+      "method": "parallel",
+      "shape": [
+        10,
+        10
+      ],
+      "target": [
+        3,
+        7,
+        3,
+        7
+      ],
+      "initial_occupancy": [
+        [
+          1,
+          0,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          0,
+          0
+        ],
+        [
+          0,
+          1,
+          1,
+          0,
+          0,
+          1,
+          0,
+          1,
+          0,
+          1
+        ],
+        [
+          1,
+          0,
+          1,
+          1,
+          0,
+          0,
+          0,
+          1,
+          1,
+          0
+        ],
+        [
+          0,
+          1,
+          1,
+          1,
+          1,
+          1,
+          0,
+          0,
+          1,
+          1
+        ],
+        [
+          0,
+          1,
+          0,
+          1,
+          0,
+          1,
+          1,
+          0,
+          1,
+          1
+        ],
+        [
+          0,
+          0,
+          1,
+          1,
+          0,
+          1,
+          1,
+          1,
+          1,
+          0
+        ],
+        [
+          0,
+          0,
+          1,
+          1,
+          0,
+          1,
+          0,
+          1,
+          0,
+          0
+        ],
+        [
+          0,
+          1,
+          0,
+          1,
+          0,
+          0,
+          1,
+          1,
+          1,
+          1
+        ],
+        [
+          1,
+          1,
+          0,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        [
+          1,
+          0,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          0,
+          0
+        ]
+      ],
+      "initial_atoms": 62,
+      "target_sites": 16,
+      "input_sha256": "0334e90dfb4b32c04dd5c070fe2741293bc55cc6c800928b7ff24151975dc230",
+      "status": "success",
+      "reason": "目标区域已填满，原子总数保持不变。",
+      "planning_seconds": 0.005436957988422364,
+      "move_count": 2,
+      "moves": [
+        {
+          "steps": [
+            {
+              "row_tones": [
+                2.0,
+                7.0,
+                8.0
+              ],
+              "col_tones": [
+                3.0,
+                5.0
+              ]
+            },
+            {
+              "row_tones": [
+                2.5,
+                6.5,
+                7.5
+              ],
+              "col_tones": [
+                3.5,
+                5.5
+              ]
+            },
+            {
+              "row_tones": [
+                3.5,
+                5.5,
+                6.5
+              ],
+              "col_tones": [
+                3.5,
+                5.5
+              ]
+            },
+            {
+              "row_tones": [
+                4.0,
+                5.0,
+                6.0
+              ],
+              "col_tones": [
+                4.0,
+                6.0
+              ]
+            }
+          ]
+        },
+        {
+          "steps": [
+            {
+              "row_tones": [
+                2.0
+              ],
+              "col_tones": [
+                7.0
+              ]
+            },
+            {
+              "row_tones": [
+                3.0
+              ],
+              "col_tones": [
+                6.0
+              ]
+            }
+          ]
+        }
+      ],
+      "final_occupancy": [
+        [
+          1,
+          0,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          0,
+          0
+        ],
+        [
+          0,
+          1,
+          1,
+          0,
+          0,
+          1,
+          0,
+          1,
+          0,
+          1
+        ],
+        [
+          1,
+          0,
+          1,
+          0,
+          0,
+          0,
+          0,
+          0,
+          1,
+          0
+        ],
+        [
+          0,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          0,
+          1,
+          1
+        ],
+        [
+          0,
+          1,
+          0,
+          1,
+          1,
+          1,
+          1,
+          0,
+          1,
+          1
+        ],
+        [
+          0,
+          0,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          0
+        ],
+        [
+          0,
+          0,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          0,
+          0
+        ],
+        [
+          0,
+          1,
+          0,
+          0,
+          0,
+          0,
+          1,
+          1,
+          1,
+          1
+        ],
+        [
+          1,
+          1,
+          0,
+          0,
+          1,
+          0,
+          1,
+          1,
+          1,
+          1
+        ],
+        [
+          1,
+          0,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          0,
+          0
+        ]
+      ],
+      "final_atoms": 62,
+      "target_filled": true,
+      "atom_count_conserved": true,
+      "planner_called": true
+    },
+    {
+      "case_id": "fixed-seed-10x10-1",
+      "method": "sequential",
+      "shape": [
+        10,
+        10
+      ],
+      "target": [
+        3,
+        7,
+        3,
+        7
+      ],
+      "initial_occupancy": [
+        [
+          1,
+          0,
+          0,
+          1,
+          0,
+          0,
+          1,
+          0,
+          1,
+          1
+        ],
+        [
+          0,
+          1,
+          1,
+          1,
+          0,
+          1,
+          1,
+          1,
+          1,
+          0
+        ],
+        [
+          1,
+          1,
+          1,
+          1,
+          0,
+          0,
+          1,
+          1,
+          1,
+          0
+        ],
+        [
+          1,
+          1,
+          0,
+          1,
+          0,
+          1,
+          1,
+          0,
+          1,
+          1
+        ],
+        [
+          0,
+          1,
+          1,
+          1,
+          1,
+          0,
+          0,
+          0,
+          1,
+          1
+        ],
+        [
+          0,
+          1,
+          1,
+          1,
+          0,
+          1,
+          1,
+          0,
+          1,
+          0
+        ],
+        [
+          1,
+          0,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          0,
+          1
+        ],
+        [
+          1,
+          1,
+          0,
+          1,
+          1,
+          1,
+          1,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          1,
+          0,
+          1,
+          0,
+          0,
+          1,
+          0,
+          1,
+          1
+        ],
+        [
+          0,
+          0,
+          1,
+          0,
+          0,
+          0,
+          0,
+          0,
+          1,
+          1
+        ]
+      ],
+      "initial_atoms": 60,
+      "target_sites": 16,
+      "input_sha256": "9ee8906a09fb4f8b32612afdec198732e6903eda25af60617c28941246cd5e23",
+      "status": "success",
+      "reason": "目标区域已填满，原子总数保持不变。",
+      "planning_seconds": 6.712498725391924e-05,
+      "move_count": 9,
+      "moves": [
+        {
+          "sites": [
+            [
+              3.0,
+              6.0
+            ],
+            [
+              4.0,
+              6.0
+            ]
+          ],
+          "distance_grid_units": 1.0
+        },
+        {
+          "sites": [
+            [
+              4.0,
+              4.0
+            ],
+            [
+              4.0,
+              5.0
+            ]
+          ],
+          "distance_grid_units": 1.0
+        },
+        {
+          "sites": [
+            [
+              4.0,
+              3.0
+            ],
+            [
+              4.0,
+              4.0
+            ]
+          ],
+          "distance_grid_units": 1.0
+        },
+        {
+          "sites": [
+            [
+              4.0,
+              2.0
+            ],
+            [
+              4.0,
+              3.0
+            ]
+          ],
+          "distance_grid_units": 1.0
+        },
+        {
+          "sites": [
+            [
+              2.0,
+              6.0
+            ],
+            [
+              3.0,
+              6.0
+            ]
+          ],
+          "distance_grid_units": 1.0
+        },
+        {
+          "sites": [
+            [
+              3.0,
+              3.0
+            ],
+            [
+              3.0,
+              4.0
+            ]
+          ],
+          "distance_grid_units": 1.0
+        },
+        {
+          "sites": [
+            [
+              2.0,
+              3.0
+            ],
+            [
+              3.0,
+              3.0
+            ]
+          ],
+          "distance_grid_units": 1.0
+        },
+        {
+          "sites": [
+            [
+              5.0,
+              3.0
+            ],
+            [
+              5.0,
+              4.0
+            ]
+          ],
+          "distance_grid_units": 1.0
+        },
+        {
+          "sites": [
+            [
+              5.0,
+              2.0
+            ],
+            [
+              5.0,
+              3.0
+            ]
+          ],
+          "distance_grid_units": 1.0
+        }
+      ],
+      "final_occupancy": [
+        [
+          1,
+          0,
+          0,
+          1,
+          0,
+          0,
+          1,
+          0,
+          1,
+          1
+        ],
+        [
+          0,
+          1,
+          1,
+          1,
+          0,
+          1,
+          1,
+          1,
+          1,
+          0
+        ],
+        [
+          1,
+          1,
+          1,
+          0,
+          0,
+          0,
+          0,
+          1,
+          1,
+          0
+        ],
+        [
+          1,
+          1,
+          0,
+          1,
+          1,
+          1,
+          1,
+          0,
+          1,
+          1
+        ],
+        [
+          0,
+          1,
+          0,
+          1,
+          1,
+          1,
+          1,
+          0,
+          1,
+          1
+        ],
+        [
+          0,
+          1,
+          0,
+          1,
+          1,
+          1,
+          1,
+          0,
+          1,
+          0
+        ],
+        [
+          1,
+          0,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          0,
+          1
+        ],
+        [
+          1,
+          1,
+          0,
+          1,
+          1,
+          1,
+          1,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          1,
+          0,
+          1,
+          0,
+          0,
+          1,
+          0,
+          1,
+          1
+        ],
+        [
+          0,
+          0,
+          1,
+          0,
+          0,
+          0,
+          0,
+          0,
+          1,
+          1
+        ]
+      ],
+      "final_atoms": 60,
+      "target_filled": true,
+      "atom_count_conserved": true,
+      "planner_called": true
+    },
+    {
+      "case_id": "fixed-seed-10x10-1",
+      "method": "parallel",
+      "shape": [
+        10,
+        10
+      ],
+      "target": [
+        3,
+        7,
+        3,
+        7
+      ],
+      "initial_occupancy": [
+        [
+          1,
+          0,
+          0,
+          1,
+          0,
+          0,
+          1,
+          0,
+          1,
+          1
+        ],
+        [
+          0,
+          1,
+          1,
+          1,
+          0,
+          1,
+          1,
+          1,
+          1,
+          0
+        ],
+        [
+          1,
+          1,
+          1,
+          1,
+          0,
+          0,
+          1,
+          1,
+          1,
+          0
+        ],
+        [
+          1,
+          1,
+          0,
+          1,
+          0,
+          1,
+          1,
+          0,
+          1,
+          1
+        ],
+        [
+          0,
+          1,
+          1,
+          1,
+          1,
+          0,
+          0,
+          0,
+          1,
+          1
+        ],
+        [
+          0,
+          1,
+          1,
+          1,
+          0,
+          1,
+          1,
+          0,
+          1,
+          0
+        ],
+        [
+          1,
+          0,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          0,
+          1
+        ],
+        [
+          1,
+          1,
+          0,
+          1,
+          1,
+          1,
+          1,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          1,
+          0,
+          1,
+          0,
+          0,
+          1,
+          0,
+          1,
+          1
+        ],
+        [
+          0,
+          0,
+          1,
+          0,
+          0,
+          0,
+          0,
+          0,
+          1,
+          1
+        ]
+      ],
+      "initial_atoms": 60,
+      "target_sites": 16,
+      "input_sha256": "9ee8906a09fb4f8b32612afdec198732e6903eda25af60617c28941246cd5e23",
+      "status": "success",
+      "reason": "目标区域已填满，原子总数保持不变。",
+      "planning_seconds": 0.0018295409972779453,
+      "move_count": 2,
+      "moves": [
+        {
+          "steps": [
+            {
+              "row_tones": [
+                1.0,
+                4.0,
+                7.0
+              ],
+              "col_tones": [
+                5.0,
+                9.0
+              ]
+            },
+            {
+              "row_tones": [
+                1.5,
+                4.5,
+                6.5
+              ],
+              "col_tones": [
+                4.5,
+                8.5
+              ]
+            },
+            {
+              "row_tones": [
+                1.5,
+                4.5,
+                6.5
+              ],
+              "col_tones": [
+                4.5,
+                6.5
+              ]
+            },
+            {
+              "row_tones": [
+                2.5,
+                4.5,
+                5.5
+              ],
+              "col_tones": [
+                4.5,
+                6.5
+              ]
+            },
+            {
+              "row_tones": [
+                3.0,
+                4.0,
+                5.0
+              ],
+              "col_tones": [
+                4.0,
+                6.0
+              ]
+            }
+          ]
+        },
+        {
+          "steps": [
+            {
+              "row_tones": [
+                4.0,
+                7.0
+              ],
+              "col_tones": [
+                5.0,
+                8.0,
+                9.0
+              ]
+            },
+            {
+              "row_tones": [
+                4.5,
+                6.5
+              ],
+              "col_tones": [
+                4.5,
+                7.5,
+                8.5
+              ]
+            },
+            {
+              "row_tones": [
+                4.5,
+                6.5
+              ],
+              "col_tones": [
+                4.5,
+                5.5,
+                6.5
+              ]
+            },
+            {
+              "row_tones": [
+                4.5,
+                5.5
+              ],
+              "col_tones": [
+                4.5,
+                5.5,
+                6.5
+              ]
+            },
+            {
+              "row_tones": [
+                4.0,
+                5.0
+              ],
+              "col_tones": [
+                4.0,
+                5.0,
+                6.0
+              ]
+            }
+          ]
+        }
+      ],
+      "final_occupancy": [
+        [
+          1,
+          0,
+          0,
+          1,
+          0,
+          0,
+          1,
+          0,
+          1,
+          1
+        ],
+        [
+          0,
+          1,
+          1,
+          1,
+          0,
+          0,
+          1,
+          1,
+          1,
+          0
+        ],
+        [
+          1,
+          1,
+          1,
+          1,
+          0,
+          0,
+          1,
+          1,
+          1,
+          0
+        ],
+        [
+          1,
+          1,
+          0,
+          1,
+          1,
+          1,
+          1,
+          0,
+          1,
+          1
+        ],
+        [
+          0,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          0,
+          1,
+          0
+        ],
+        [
+          1,
+          0,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          0,
+          1
+        ],
+        [
+          1,
+          1,
+          0,
+          1,
+          1,
+          0,
+          1,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          1,
+          0,
+          1,
+          0,
+          0,
+          1,
+          0,
+          1,
+          1
+        ],
+        [
+          0,
+          0,
+          1,
+          0,
+          0,
+          0,
+          0,
+          0,
+          1,
+          1
+        ]
+      ],
+      "final_atoms": 60,
+      "target_filled": true,
+      "atom_count_conserved": true,
+      "planner_called": true
+    },
+    {
+      "case_id": "fixed-seed-10x10-2",
+      "method": "sequential",
+      "shape": [
+        10,
+        10
+      ],
+      "target": [
+        3,
+        7,
+        3,
+        7
+      ],
+      "initial_occupancy": [
+        [
+          1,
+          1,
+          0,
+          0,
+          1,
+          0,
+          1,
+          1,
+          1,
+          1
+        ],
+        [
+          1,
+          1,
+          1,
+          0,
+          1,
+          0,
+          1,
+          1,
+          1,
+          1
+        ],
+        [
+          1,
+          0,
+          0,
+          0,
+          0,
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        [
+          0,
+          0,
+          0,
+          1,
+          0,
+          1,
+          0,
+          1,
+          1,
+          1
+        ],
+        [
+          0,
+          0,
+          0,
+          1,
+          1,
+          0,
+          1,
+          1,
+          0,
+          0
+        ],
+        [
+          0,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          0,
+          1
+        ],
+        [
+          0,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          0,
+          1,
+          0
+        ],
+        [
+          1,
+          0,
+          1,
+          0,
+          0,
+          1,
+          1,
+          0,
+          1,
+          0
+        ],
+        [
+          1,
+          0,
+          0,
+          1,
+          1,
+          0,
+          1,
+          1,
+          1,
+          1
+        ],
+        [
+          1,
+          0,
+          1,
+          0,
+          0,
+          0,
+          0,
+          0,
+          1,
+          1
+        ]
+      ],
+      "initial_atoms": 61,
+      "target_sites": 16,
+      "input_sha256": "b2c5e75d3a437b600e33a03dcbe5d4fdabc5796d5c555fe81eb711a9c404ca15",
+      "status": "success",
+      "reason": "目标区域已填满，原子总数保持不变。",
+      "planning_seconds": 6.86249986756593e-05,
+      "move_count": 5,
+      "moves": [
+        {
+          "sites": [
+            [
+              4.0,
+              6.0
+            ],
+            [
+              4.0,
+              5.0
+            ]
+          ],
+          "distance_grid_units": 1.0
+        },
+        {
+          "sites": [
+            [
+              4.0,
+              7.0
+            ],
+            [
+              4.0,
+              6.0
+            ]
+          ],
+          "distance_grid_units": 1.0
+        },
+        {
+          "sites": [
+            [
+              3.0,
+              5.0
+            ],
+            [
+              3.0,
+              4.0
+            ]
+          ],
+          "distance_grid_units": 1.0
+        },
+        {
+          "sites": [
+            [
+              3.0,
+              7.0
+            ],
+            [
+              3.0,
+              5.0
+            ]
+          ],
+          "distance_grid_units": 2.0
+        },
+        {
+          "sites": [
+            [
+              2.0,
+              6.0
+            ],
+            [
+              3.0,
+              6.0
+            ]
+          ],
+          "distance_grid_units": 1.0
+        }
+      ],
+      "final_occupancy": [
+        [
+          1,
+          1,
+          0,
+          0,
+          1,
+          0,
+          1,
+          1,
+          1,
+          1
+        ],
+        [
+          1,
+          1,
+          1,
+          0,
+          1,
+          0,
+          1,
+          1,
+          1,
+          1
+        ],
+        [
+          1,
+          0,
+          0,
+          0,
+          0,
+          1,
+          0,
+          1,
+          1,
+          1
+        ],
+        [
+          0,
+          0,
+          0,
+          1,
+          1,
+          1,
+          1,
+          0,
+          1,
+          1
+        ],
+        [
+          0,
+          0,
+          0,
+          1,
+          1,
+          1,
+          1,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          0,
+          1
+        ],
+        [
+          0,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          0,
+          1,
+          0
+        ],
+        [
+          1,
+          0,
+          1,
+          0,
+          0,
+          1,
+          1,
+          0,
+          1,
+          0
+        ],
+        [
+          1,
+          0,
+          0,
+          1,
+          1,
+          0,
+          1,
+          1,
+          1,
+          1
+        ],
+        [
+          1,
+          0,
+          1,
+          0,
+          0,
+          0,
+          0,
+          0,
+          1,
+          1
+        ]
+      ],
+      "final_atoms": 61,
+      "target_filled": true,
+      "atom_count_conserved": true,
+      "planner_called": true
+    },
+    {
+      "case_id": "fixed-seed-10x10-2",
+      "method": "parallel",
+      "shape": [
+        10,
+        10
+      ],
+      "target": [
+        3,
+        7,
+        3,
+        7
+      ],
+      "initial_occupancy": [
+        [
+          1,
+          1,
+          0,
+          0,
+          1,
+          0,
+          1,
+          1,
+          1,
+          1
+        ],
+        [
+          1,
+          1,
+          1,
+          0,
+          1,
+          0,
+          1,
+          1,
+          1,
+          1
+        ],
+        [
+          1,
+          0,
+          0,
+          0,
+          0,
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        [
+          0,
+          0,
+          0,
+          1,
+          0,
+          1,
+          0,
+          1,
+          1,
+          1
+        ],
+        [
+          0,
+          0,
+          0,
+          1,
+          1,
+          0,
+          1,
+          1,
+          0,
+          0
+        ],
+        [
+          0,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          0,
+          1
+        ],
+        [
+          0,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          0,
+          1,
+          0
+        ],
+        [
+          1,
+          0,
+          1,
+          0,
+          0,
+          1,
+          1,
+          0,
+          1,
+          0
+        ],
+        [
+          1,
+          0,
+          0,
+          1,
+          1,
+          0,
+          1,
+          1,
+          1,
+          1
+        ],
+        [
+          1,
+          0,
+          1,
+          0,
+          0,
+          0,
+          0,
+          0,
+          1,
+          1
+        ]
+      ],
+      "initial_atoms": 61,
+      "target_sites": 16,
+      "input_sha256": "b2c5e75d3a437b600e33a03dcbe5d4fdabc5796d5c555fe81eb711a9c404ca15",
+      "status": "success",
+      "reason": "目标区域已填满，原子总数保持不变。",
+      "planning_seconds": 0.001879207993624732,
+      "move_count": 1,
+      "moves": [
+        {
+          "steps": [
+            {
+              "row_tones": [
+                3.0,
+                4.0
+              ],
+              "col_tones": [
+                5.0,
+                7.0,
+                8.0
+              ]
+            },
+            {
+              "row_tones": [
+                3.5,
+                4.5
+              ],
+              "col_tones": [
+                4.5,
+                6.5,
+                7.5
+              ]
+            },
+            {
+              "row_tones": [
+                3.5,
+                4.5
+              ],
+              "col_tones": [
+                4.5,
+                5.5,
+                6.5
+              ]
+            },
+            {
+              "row_tones": [
+                3.0,
+                4.0
+              ],
+              "col_tones": [
+                4.0,
+                5.0,
+                6.0
+              ]
+            }
+          ]
+        }
+      ],
+      "final_occupancy": [
+        [
+          1,
+          1,
+          0,
+          0,
+          1,
+          0,
+          1,
+          1,
+          1,
+          1
+        ],
+        [
+          1,
+          1,
+          1,
+          0,
+          1,
+          0,
+          1,
+          1,
+          1,
+          1
+        ],
+        [
+          1,
+          0,
+          0,
+          0,
+          0,
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        [
+          0,
+          0,
+          0,
+          1,
+          1,
+          1,
+          1,
+          0,
+          0,
+          1
+        ],
+        [
+          0,
+          0,
+          0,
+          1,
+          1,
+          1,
+          1,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          0,
+          1
+        ],
+        [
+          0,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          0,
+          1,
+          0
+        ],
+        [
+          1,
+          0,
+          1,
+          0,
+          0,
+          1,
+          1,
+          0,
+          1,
+          0
+        ],
+        [
+          1,
+          0,
+          0,
+          1,
+          1,
+          0,
+          1,
+          1,
+          1,
+          1
+        ],
+        [
+          1,
+          0,
+          1,
+          0,
+          0,
+          0,
+          0,
+          0,
+          1,
+          1
+        ]
+      ],
+      "final_atoms": 61,
+      "target_filled": true,
+      "atom_count_conserved": true,
+      "planner_called": true
+    }
+  ]
+}

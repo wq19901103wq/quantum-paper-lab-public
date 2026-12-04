@@ -1,0 +1,80 @@
+# 实验控制与自动优化
+
+[代码目录](CODE_INDEX.md)；总仓库 checkout 内可查看[体系文档](../../docs/README.md)。
+
+`scripts/optimization.py` 共用目标函数、真实调用预算与最优值轨迹，六种搜索方法继续复用现成库；腔冷却和脉冲控制保留各自任务。
+
+复用已有库和作者工程，实际运行从[运行目录](../../catalog/runs.json)读取。[10 篇逐篇状态](PAPERS.md) · [早期运行记录（节选）](RESULTS.md) · [第三方来源与许可](THIRD_PARTY.md)。
+
+- **自旋全自动调参**：已沿作者程序完成共振定位、指定重复/替代振荡拟合与全部归档计时的离线重算；保留拟合失败及正式表/计时差异，未完成整篇论文仿真。[结果、原输出对照与范围](SPIN_TUNING_COMPARISON.md)。
+
+- **k-agents 合成结果判断**：作者四类输入已生成；用户暂时无法配置模型授权，评估暂缓，accuracy 尚未取得。[范围、输入、论文参考值与拟合异常](K_AGENTS_SYNTHETIC_COMPARISON.md)。
+
+- **六种现成优化器**：2 个函数 × 2 个种子 × 6 个方法，每组 64 次目标调用，共 1,536 次。 合成函数对照；LILDE、AX、商业 JCM 和冷原子装置目标尚未接入。
+- **带噪优化器对照**：10/18D × 两档噪声 × 10 重复 × 6 类方法，共 240 组、96,000 次调用。区分观测最好值与推荐点真值；[原文协议、结果与限制](OPTIMIZER_BENCHMARK_COMPARISON.md)。
+- **作者腔冷却控制器**：13 组冻结控制器各运行 2 回合，并重算作者数据摘要。 小样本仿真，未重训；作者数据摘要不是新真实实验。
+- **Pulser 脉冲与阻塞基线**：理想单原子 π 脉冲优化及双原子阻塞检查通过。 无噪声 MockDevice；没有论文 DRL 策略或真实门标定。
+- **里德堡 IU/TU 参考实现**：QuTiP 四能级模型与 SB3-Contrib TRPO，各两个种子、每组 128 回合；最终 IU/TU 四基态平均得分 0.500000/0.493026，未学出有效 CNOT。[模型、结果与论文对照](RYDBERG_CONTROL_COMPARISON.md)。`rydberg_control.py` 共用动力学、动作映射与门输出评分。
+
+- **里德堡失败原因分析**：复用归档模型、随机执行和中途轨迹，另做非零初值/去训练惩罚各两种子对照。确认最终 IU 幅度逐步触及零下界，但两个改动均未恢复有效门，失败原因仍待区分。[完整诊断](RYDBERG_CONTROL_COMPARISON.md)。
+
+- **同模型平滑脉冲搜索**：复用 pycma 4.4.0，原始回报与四基态目标各两种子、每组 1,024 次评价。前者趋向近零驱动；后者基态得分达 0.952200/0.997676，但六实叠加态均分仅 0.362893/0.836064。后续完整通道评估见下项，仍非 IU/TRPO 复现。[配置、曲线与结果](RYDBERG_CONTROL_COMPARISON.md)。
+
+- **首批更新与探索尺度**：原 IU 首批惩罚梯度范数为末端收益项的 16.36/10.63 倍。仅将初始 Gaussian 标准差从 1 降为 0.3 后，首批越界分量降至 0.078%，两种子各 128 回合后仍无有效门。原基线直接复用；失败结果、首批数组和最终模型均已保存。[分析与限制](RYDBERG_CONTROL_COMPARISON.md)。
+
+- **训练目标与完整门质量**：复用 14 条旧脉冲与零驱动，计算保留泄漏的完整通道。两条 CMA 基态高分脉冲的 Haar 平均门保真度为 0.249625/0.804310；原四基态目标不能约束相对相位。理想相位修正仅作诊断；该次只重放旧脉冲，后续实际追加控制见下项。[完整指标与目标分析](RYDBERG_CONTROL_COMPARISON.md)。
+
+- **新旧目标训练对照**：复用原 IU seeds 0/1，Haar 完整门目标各训练 128 回合，其余配置不变。最终两种子仍为零驱动，F_Haar=0.4、Fe=0.25，与原设置相同。目标补上相位约束，但此次短训练没有改善门操作；模型、失败经过与接续结果均已保存。[等预算结果](RYDBERG_CONTROL_COMPARISON.md)。
+
+- **实际追加控制与相位修正**：复用两条旧 CMA 基态目标脉冲，分别追加 0.4 μs 受限控制。完整 Lindblad 重算后，seed 2/1 的 F_Haar 从 0.804310/0.249625 提高到 0.996068/0.924169，同总时长的降幅等待对照为 0.726761/0.244179。两条各搜索 512 次，共 1,024 次；没有新增 RL 训练。总时长从 0.4 增至 0.8 μs，泄漏从 0.002002/0.044797 增至 0.003307/0.061536；原始回报从 0.147504/−1.884141 降至 −1.727881/−3.943457。完整门效果改善，但额外激发成本没有解决原奖励偏向零驱动的问题。仅两条固定输入、一个优化器种子，不代表鲁棒性、硬件实现或论文 IU/TRPO 复现。[结果与成本](RYDBERG_CONTROL_COMPARISON.md)。
+
+- **修正尾段的缩时与代价**：参考 RydOpt 的时长筛选和 SchusterLab 的占据正则思路，复用两条旧输入，完成三档尾段、两种目标共 12 组、3,084 次评价。seed 1 的最短达标尾段为 0.32 μs，总时长由 0.80 降至 0.72 μs；其中仅优化 Haar 的结果为 F_Haar=0.924404、泄漏=0.061171、额外占据惩罚=1.574294，旧值为 0.924169、0.061536、1.841716。seed 2 没有同时满足保真度、泄漏和占据条件的缩时结果。seed 1 只是相对旧修正的小幅改善，泄漏仍约 6.12%；seed 2 的 0.32 μs 代价目标保持 F_Haar=0.995899，但泄漏 0.003419 仍高于旧值 0.003307。0.24/0.16 μs 的全部结果均未达标，代价目标也未稳定胜过 Haar 目标。只比较两条固定输入和一个优化器种子，预设权重与容差是本地选择，不代表最优时长、鲁棒性、硬件结果或论文复现。[完整对照](RYDBERG_CONTROL_COMPARISON.md)。
+
+- **Haar 训练收益与占据代价**：参考 RL4qcWpc 的分项加权思路，比较 Haar 门目标下占据权重 0、0.1、0.3、1，各两个种子、每组 128 回合；权重 1 的两组复用旧训练，其余六组新增 76,800 步。最终 7/8 组为零驱动、F_Haar=0.4；权重 0 的 seed 1 为 0.399033、泄漏 0.004837，完整门效果没有改善。旧好脉冲奖励排序改善，但短训练仍未学会有效门。[训练结果与公开代码参考](RYDBERG_CONTROL_COMPARISON.md)。
+
+- **从好脉冲起步的残差训练**：参考 Residual Policy Learning 的固定基准加残差结构，完成好脉冲／零脉冲 × 初始探索标准差 0.03／1 × 两种子的 8 组对照，各训练 128 回合。好脉冲配合小幅探索，最终完整门 F_Haar 从 0.804310 提高到 0.974731/0.962333；其余六组最终约为 0.4。总时长仍为 0.4 μs，真实衰减与有限相互作用保持开启。 泄漏升至 2.27%/2.43%，旧搜索成本单列；一个旧脉冲和两种子不能证明鲁棒性，仍非论文复现。[中间曲线、失败组与完整结果](RYDBERG_CONTROL_COMPARISON.md)。
+
+- **降低末端泄漏**：复用上一轮两条好脉冲，完成原目标与新增末端泄漏惩罚（λ=0/10）、各两个学习种子的八组对照。λ=10 在四个配对中均比原目标减少泄漏 9.8%–20.8%，完整门 F_Haar 略有提高；最低泄漏为 1.2829%，对应 F_Haar=98.1963%。所有组均保住起点门效果，但没有一组达到预设的“泄漏减半”。 占据代价未一致下降；参考 qopt 与 Q-CTRL，仍属本地数值对照。[全部配对与布居分析](RYDBERG_CONTROL_COMPARISON.md)。
+
+- **泄漏改善的种子稳定性**：固定原设置新增学习种子 2–5，两条起点 × λ=0/10，共完成 16 次训练、204,800 步。八个新配对的泄漏均下降，相对降幅 14.44%–38.74%；其中 7/8 同时保住门效果，6/8 的 F_Haar 严格不下降。origin0／seed5 的 F_Haar 从 97.6455% 降至 97.1196%，下降 0.526 个百分点，超过预设 0.2 个百分点容差。因此不能认定泄漏与门效果的联合改善在新种子中一致重复。 只研究固定仿真条件下的训练随机性；两条起点同源，每起点仅四个新种子，未覆盖独立起点、长预算、物理参数扰动或硬件。新增组的泄漏减半且保 F 达标数为 λ0 0/8、λ10 2/8；软惩罚不保证门效果或泄漏硬阈值，占据代价也未一致下降。旧种子只作描述性补充，仍非原论文 IU/TRPO 复现。 [全部配对与训练曲线](RYDBERG_CONTROL_COMPARISON.md)。
+
+- **每步保护门效果**：在已查看的两条起点、学习种子 2–5 上，新增八组“λ10 + 保真度保护”训练，并只读复用原 λ0/λ10 基线。此前退步最明显的 origin0／seed5，完整门 F_Haar 从 97.1196% 提高到 98.0397%，但泄漏从 1.2871% 增至 1.5753%。按原标准，相对 λ0 同时降低泄漏并保住门效果的组数从无保护的 7/8 降到 4/8；八组泄漏全部高于无保护 λ10。每步 F 不下降没有带来更好的最终联合表现，不建议直接替换原训练。 已见种子上的本地对照，未完成论文复现。[全部结果与被拒更新](RYDBERG_CONTROL_COMPARISON.md)。
+
+**其他报告入口**：[优化器带噪对照](OPTIMIZER_BENCHMARK_COMPARISON.md)、[腔冷却](CAVITY_COMPARISON.md)、[冷原子 MOT](COLD_ATOM_COMPARISON.md)、[磁梯度回归](MAGNETIC_REGRESSION_COMPARISON.md)、[测量反馈](MEASUREMENT_FEEDBACK_COMPARISON.md)、[SNAP qudit](QUDIT_SNAP_COMPARISON.md)、[资源感知优化](RESOURCE_AWARE_COMPARISON.md)、[鲁棒门](ROBUST_GATE_COMPARISON.md)、[里德堡控制](RYDBERG_CONTROL_COMPARISON.md)；训练前设定见[降低泄漏](RYDBERG_LEAKAGE_PROTOCOL.md)、[稳定性](RYDBERG_LEAKAGE_STABILITY_PROTOCOL.md)和[门效果保护](RYDBERG_FIDELITY_GUARD_PROTOCOL.md)。
+
+## 环境与运行
+
+命令在本方向目录执行。已验证 Python 3.11、macOS ARM CPU；锁文件为该平台解析结果，CUDA 或其他平台应单独解析，不能假定完全兼容。
+
+```sh
+python3.11 -m venv .venv
+.venv/bin/python -m pip install -r requirements.lock
+```
+
+随后在总仓库运行下列入口，输出目录必须尚不存在：
+
+```sh
+python3 scripts/run_experiment.py control-cavity --upstream .upstream/control-cavity --output directions/control/results/local-control-cavity
+python3 scripts/run_experiment.py control-rydberg --output directions/control/results/local-control-rydberg
+python3 scripts/run_experiment.py control-optimizers --output directions/control/results/local-control-optimizers
+python3 scripts/run_experiment.py control-optimizer-benchmark --timeout 1800 --output directions/control/results/local-optimizer-benchmark
+python3 scripts/run_experiment.py control-rydberg-iu --timeout 3600 --output directions/control/results/local-rydberg-iu
+python3 scripts/run_experiment.py control-rydberg-diagnostics --timeout 1800 --output directions/control/results/local-rydberg-diagnostics
+python3 scripts/run_experiment.py control-rydberg-pulse-search --timeout 1800 --output directions/control/results/local-rydberg-pulse-search
+python3 scripts/run_experiment.py control-rydberg-exploration --timeout 600 --output directions/control/results/local-rydberg-exploration
+python3 scripts/run_experiment.py control-rydberg-gate-objective --timeout 600 --output directions/control/results/local-rydberg-gate-objective
+python3 scripts/run_experiment.py control-rydberg-objective-training --timeout 600 --output directions/control/results/local-rydberg-objective-training
+python3 scripts/run_experiment.py control-rydberg-phase-correction --timeout 1800 --output directions/control/results/local-rydberg-phase-correction
+python3 scripts/run_experiment.py control-rydberg-correction-cost --timeout 1800 --output directions/control/results/local-rydberg-correction-cost
+python3 scripts/run_experiment.py control-rydberg-training-tradeoff --timeout 1200 --output directions/control/results/local-rydberg-training-tradeoff
+python3 scripts/run_experiment.py control-rydberg-warm-start --timeout 1200 --output directions/control/results/local-rydberg-warm-start
+python3 scripts/run_experiment.py control-rydberg-leakage --timeout 1200 --output directions/control/results/local-rydberg-leakage
+python3 scripts/run_experiment.py control-rydberg-leakage-stability --timeout 3600 --output directions/control/results/local-rydberg-leakage-stability
+python3 scripts/run_experiment.py control-rydberg-fidelity-guard --timeout 1800 --output directions/control/results/local-rydberg-fidelity-guard
+```
+
+作者 checkout 的克隆地址和精确提交见总仓库 `catalog/experiments.json`。在总仓库的 `.upstream/<实验 ID>` 克隆、checkout 指定提交；上游已跟踪文件必须保持干净。依赖与作者源码均不打包进子仓库。
+
+MOT 作者旧环境依赖 Python 3.7 / TensorFlow 1.x；未与这里的 ARM Python 3.11 环境混装，改用 PyTorch 兼容移植。已按 release 预算完成训练（25,000 预热步 + 1,500,000 训练步），结果见 [MOT 对照](COLD_ATOM_COMPARISON.md)。
+
+`PAPERS.md` 从总仓库目录生成。每个结果保留运行范围与未完成原因；合成数据、作者随仓数据和新运行结果分别记录。

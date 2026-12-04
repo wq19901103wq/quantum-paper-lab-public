@@ -1,0 +1,66 @@
+{
+  "experiment": {
+    "id": "qec-graphqec",
+    "direction": "qec",
+    "script": "scripts/run_graphqec.py",
+    "scope": "GraphQEC 作者 BB72 电路和 BP+OSD 对照",
+    "upstream": {
+      "url": "https://github.com/Fadelis98/graphqec-paper.git",
+      "commit": "51c40743d9cb83a468c4512e34752ea807f1ce21",
+      "license": "MIT"
+    }
+  },
+  "status": "passed",
+  "exit_code": 0,
+  "failure_reason": null,
+  "elapsed_seconds": 175.73776716698194,
+  "command": [
+    "research/quantum-paper-lab/directions/qec/.venv/bin/python",
+    "research/quantum-paper-lab/directions/qec/scripts/run_graphqec.py",
+    "--upstream",
+    "tmp/research-all/graphqec-paper",
+    "--output",
+    "research/quantum-paper-lab/directions/qec/results/graphqec-20261027-r2/metrics.json"
+  ],
+  "timestamp_utc": "2026-10-27T09:47:59.950964+00:00",
+  "environment": {
+    "python": "3.11.15",
+    "machine": "arm64",
+    "packages": {
+      "filelock": "4.2.4",
+      "sinter": "1.16.0",
+      "kiwisolver": "1.5.1",
+      "packaging": "26.3",
+      "matplotlib": "3.9.4",
+      "Pygments": "2.21.0",
+      "PyMatching": "2.4.0",
+      "networkx": "3.6.1",
+      "contourpy": "1.3.3",
+      "pytest": "8.4.1",
+      "iniconfig": "2.3.1",
+      "numpy": "1.26.4",
+      "ldpc": "2.4.1",
+      "tzdata": "2026.5",
+      "pillow": "13.0.0",
+      "stim": "1.16.0",
+      "pluggy": "1.7.0",
+      "tqdm": "4.70.1",
+      "mpmath": "1.3.0",
+      "torch": "2.5.1",
+      "fsspec": "2026.9.0",
+      "cycler": "0.12.1",
+      "Jinja2": "3.1.6",
+      "sympy": "1.13.1",
+      "einops": "0.8.1",
+      "typing_extensions": "4.16.0",
+      "MarkupSafe": "3.0.4",
+      "scipy": "1.12.0",
+      "fonttools": "4.67.0",
+      "python-dateutil": "3.0.0",
+      "pyparsing": "3.3.3",
+      "six": "1.17.0"
+    }
+  },
+  "paper_reproduced": false,
+  "script_sha256": "c85f8cbd62f5b0bbea6e88e39061e48e2c9f63b1a68db5feb4d95b16b490ee22"
+}

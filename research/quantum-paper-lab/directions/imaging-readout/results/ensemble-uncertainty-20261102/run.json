@@ -1,0 +1,66 @@
+{
+  "status": "passed",
+  "command": [
+    "research/quantum-paper-lab/directions/imaging-readout/scripts/ensemble_author_uncertainty.py",
+    "--source",
+    "tmp/research-all/ensemble-source",
+    "--data",
+    "tmp/research-all/ensemble-test/validation-trajectories-1D-delta-nsets-10000.npy",
+    "--labels",
+    "tmp/research-all/ensemble-test/validation-deltas-1D-delta-nsets-10000.npy",
+    "--ensemble",
+    "tmp/research-all/ensemble/mlruns/317560054260808253/models/m-f0c9f1655f5d4c909e65c84d3f32e10b/artifacts/data/model.pth",
+    "--clean-result",
+    "research/quantum-paper-lab/directions/imaging-readout/results/ensemble-author-test-20261102",
+    "--output",
+    "research/quantum-paper-lab/directions/imaging-readout/results/ensemble-uncertainty-20261102"
+  ],
+  "scope": "Author clean-weight jitter uncertainty and clean PIT calibration; no retraining",
+  "paper_reproduced": false,
+  "source_commit": "b1affcb7c6033c2c6a18d5e772130c730afae471",
+  "source_url": "https://github.com/amanuelanteneh/ensemble-param-est",
+  "paper_version": "https://arxiv.org/html/2509.10756v3",
+  "identity": {
+    "input_hashes": {
+      "data": "5b1d1a45876706c53c7a6c0bfceaab147b6f3690de925b6781ffc0b44358eeb4",
+      "labels": "69cdb1a970aae6ba92d6ead38564a3e8aa2402405c90bf838d8d8574b90a8c28",
+      "ensemble": "7ae1c7e35cbc0d5605ae9d388f9fe9946b7167cec6659527ec27e3e42b4d8a14"
+    },
+    "points": 40,
+    "samples_per_point": 10000,
+    "seed": 42,
+    "noise_stds": [
+      0.0,
+      0.2,
+      0.4,
+      0.6,
+      0.8
+    ],
+    "discarded_initial_sigma": 0.9,
+    "batch_size": 128,
+    "torch": "2.5.1",
+    "source_hashes": {
+      "models.py": "d5e856561f82a43ff36cb05b9fe34cdc46cd11128cb4b8366dc584f73de77ac8",
+      "layers.py": "62b9c9d3f40a36387a18af7d6bada0525995df397a2acfd0f1ad110d6a7ac1b8",
+      "data.py": "7f118ec25c6b70f57e1707a555ee4f65b15d6fe031d633f9670da026a7a1c0ad"
+    }
+  },
+  "compatibility_omissions": [
+    "import arviz as az",
+    "import pymc as pm",
+    "class BayesianInferenceModel:"
+  ],
+  "training_performed": false,
+  "platform": "macOS-26.4.1-arm64-i386-64bit",
+  "numpy": "1.26.4",
+  "threads": 1,
+  "current_invocation_wall_seconds": 3777.503701083013,
+  "inference_seconds": 3751.8710899528232,
+  "peak_rss_bytes": 736165888,
+  "limitations": [
+    "Notebook random state depends on cell execution order; top-to-bottom sequence used",
+    "No author numerical OOD arrays or coverage arrays available for pointwise comparison",
+    "Clean calibration reuses saved full-test predictions",
+    "Predictive variance is not empirical squared estimation error"
+  ]
+}
