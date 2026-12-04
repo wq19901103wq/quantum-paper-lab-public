@@ -6,6 +6,8 @@
 
 ## 原文、复用部分与本地约定
 
+![四组 PPO 对照分别改变哪项选择？ 相同一维任务，其余训练与评测条件按报告固定 → 分为「采集动作，取最大概率动作或按分布抽样」和「critic 训练目标，按正文解释与标准实现分组」两路 → 交叉得到四组，用确定性策略在相同初态上比较成功率。](figures/ppo-method-comparison.svg)
+
 训练器、Adam、rollout、PPO 更新和权重存取继续复用 Stable-Baselines3 2.7.1。本地只补论文环境、网络、两个方法分支和诊断，接口见 [ppo_method.py](scripts/ppo_method.py)。
 
 | 内容 | 原文位置与描述 | 本地处理 |

@@ -2,6 +2,8 @@
 
 ## 问题与来源
 
+![噪声随时间漂移时，两个试验各回答什么？ 论文小码距试验，CMDA 估计噪声并调整解码 → 漂移适应效果，须沿原漂移过程和训练配置比较。另一路从本地对照，在固定噪声下运行 MWPM → 平稳解码表现，提供传统参照，不能推出适应收益。](figures/adaptive-rl-comparison.svg)
+
 [出版社全文](https://iaeme.com/MasterAdmin/Journal_uploads/IJCET/VOLUME_17_ISSUE_5/IJCET_17_05_007.pdf)，DOI:10.34218/IJCET_17_05_007，§VIII、Table 1–3。研究噪声漂移下学习解码是否有益；计划与已执行试验需要分开。
 
 ## 方法

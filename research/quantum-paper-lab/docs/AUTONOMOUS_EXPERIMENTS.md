@@ -8,6 +8,8 @@
 
 选题范围见[自动实验仿真课题筛选](AUTONOMOUS_EXPERIMENTS_FEASIBILITY.md)：k-agents 输入与待评估条件见[实验报告](../directions/control/K_AGENTS_SYNTHETIC_COMPARISON.md)，自旋的拟合、计时、正式表差异与采样轴说明见[离线重算报告](../directions/control/SPIN_TUNING_COMPARISON.md)；DRL 原图回放尚未启动。作者实测数据离线重算不代替整篇论文仿真。
 
+![自动实验中究竟把哪个决定交给了算法？ 确定实验目的，是找工作点、少做测量，还是组织整套实验 → 分为「调参与主动采集，按已有观测选择下一组参数或采样区域」和「实验编排，从任务选择实验、生成调用并解释结果」两路 → 回到原任务评分，用找到目标的次数、调参时间或判断准确率。](assets/guide-autonomous-experiments.svg)
+
 ## 三篇论文怎样一起读
 
 | 问题与层次 | 阅读入口 | 方法带来的认识 | 原文成绩应怎样读 |

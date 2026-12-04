@@ -19,6 +19,8 @@
 
 ## 原任务、信息到达与比较对象
 
+![延迟大于零时，tick 4 终测读数已齐，可立即提交旧信息。等待方案多存储 Δ 个间隔，在标记到达后提交。如果下游只能在共同截止释放，两种方案都承担当段存储。](figures/waiting-cost-comparison.svg)
+
 复用[晚到标记模拟](DELAYED_LOSS_COMPARISON.md)的全部 60,000 shots：d=3、四轮重复码 Z memory，仅 X 错；物理 X 错与读出错误各 0.02，理想门。中心位无丢失/r2 丢失/r3 丢失的概率为 0.9/0.05/0.05。Clifft 0.7.0 负责丢失与门取消，Stim 1.16.0 条件模型提供完整历史的精确 Bayes；这不是有界窗口或 Snowflake。
 
 tick 4 **已经包含最终数据测量**，全部 10 个 detector 已齐。准确的正、负 herald 均在 `4+delay` 到达，不揭示真实丢失轮；在 `4+hold` 提交，同刻先接收后提交。delay、hold 都取 0/1/2；只有 hold≥delay 才能使用标记。interval 是抽象调度单位，没有秒制标定。

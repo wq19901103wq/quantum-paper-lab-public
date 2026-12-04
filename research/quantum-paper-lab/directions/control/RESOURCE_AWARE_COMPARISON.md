@@ -1,5 +1,7 @@
 # 资源受限量子控制：尚缺可执行定义
 
+![要比较资源受限控制，还缺哪两组条件？ 摘要中的纠缠任务，保持、生成或定向输运 → 分为「系统条件，哈密顿量、噪声通道与强度」和「控制条件，可用动作、资源成本与训练预算」两路 → 同任务比较，两组条件均需从正文或配套资料确认。](figures/resource-aware-comparison.svg)
+
 论文为 Rahman、Abd-Rabbou、Liu、Qiao 的 [Advanced Quantum Technologies 9, e70483](https://doi.org/10.1002/qute.70483)，出版页标注 2026-10-02。已取得出版摘要和 [INSPIRE 题录](https://inspirehep.net/literature/3214761)，尚未取得正文、补充材料或作者代码。2026-11-02 的标题检索未找到公开预印本；此结论仅限本次检索。
 
 摘要涵盖少比特系统中的纠缠保持、生成和定向输运，在 Lindblad、色失谐、控制误差等条件下比较脉冲、DD、QEC-DD、Floquet、Lyapunov 与 DRL。作者强调优势依赖资源和任务；某些 Floquet 设置下最优策略趋近零驱动。这不能直接解释其他论文中“什么也不做”的训练结果。

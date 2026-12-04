@@ -7,6 +7,8 @@
 
 RLIonS 的 AGPL-3.0-or-later 代码与 CC-BY-4.0 数据分别适用其许可；本仓库通过外部 checkout 调用，未复制或重新授权作者代码。
 
+![两套编译工具各自解决什么问题？ 电路优化 pass，复用作者封装的 pytket 操作 → 改写门序列，对等价电路比较双比特门数。另一路从离子搬运环境，固定 RLIonS 版本和作者测试 → 检查搬运与归档，环境测试和作者已有结果分别记录。](figures/third-party.svg)
+
 ## 自适应编译参考实现
 
 - [作者 pass、奖励与搜索](https://github.com/Quantinuum/rl-for-adaptive-circuit-optimisation/tree/6d6ad91fda4a95eebeae0b2ce748747042cdfcbc)：固定提交 `6d6ad91fda4a95eebeae0b2ce748747042cdfcbc`（2026-10-20）。README 关联论文；仓库无 LICENSE/COPYING，项目元数据也未声明许可。通过忽略的外部 checkout 调用，不复制作者源码。公开内容没有 PPO/GNN、数据生成器或权重。

@@ -9,6 +9,8 @@
 
 # 第三方来源与许可
 
+![顺序规划和最小费用分配各由谁承担？ HiPARS，接收初始占据和目标阵列 → 顺序或并行计划，回放执行后检查最终占据。另一路从SciPy 匹配，接收原子与目标间的代价矩阵 → 源点到目标的分配，交由路径与间距计算继续评估。](figures/third-party.svg)
+
 ## HiPARS
 
 - 来源：<https://github.com/caps-tum/HiPARS>

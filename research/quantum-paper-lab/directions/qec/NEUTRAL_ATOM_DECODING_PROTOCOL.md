@@ -8,6 +8,8 @@
 
 ## 来源与比较条件
 
+![如何按作者设置重算解码曲线？ 固定归档版本，保留码距、基、象限和四轮输入 → 逐权重推理，按约定使用全部 checkpoint → 按原规则合并，对照 MLE、神经集成与混合方法 → 重绘作者图表，区分逐象限换算与汇总统计。](figures/neutral-atom-decoding-protocol.svg)
+
 - 正式论文：Bluvstein 等，Nature 649, 39–46 (2026)，[DOI 10.1038/s41586-025-09848-5](https://doi.org/10.1038/s41586-025-09848-5)，Methods / Decoding 与 Fig. 2。
 - 作者数据、代码与权重：Bluvstein、Geim，[Zenodo 15685795](https://doi.org/10.5281/zenodo.15685795)，2025-06-24 发布，2025-06-25 更新，CC-BY 4.0。`Zenodo.zip` 996799635 bytes，MD5 `4c45c542b63a9bbcda7f2fbd85577eb8`。
 - 物理任务：真实中性原子表面码 X/Z 存储，d=5 两组、d=3 四象限各 X/Z，共十种配置；每个 shot 四轮。保留全部归档样本，不后选择、不重新划分。

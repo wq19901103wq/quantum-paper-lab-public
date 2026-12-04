@@ -8,6 +8,8 @@
 
 Kimble 文件取得情况从[全文清单](../references/kimble/FULLTEXT_STATUS.md)（`kimble-fulltext-status`）进入；逐条 JSON 使用原书目的稳定 ID，文件保存与正文阅读分别记录。新增[1995 条件相移](kimble/conditional-phase-shifts-1995.md)（`kimble-conditional-phase-shifts-1995`）已读正式版全部四页。
 
+![怎样从一句研究问题找到可以引用的结果？ 问题中的现象或方法，在知识索引中匹配主题名、别名与关键词 → 稳定 ID，沿主题关联找到论文、数据或实验条目 → 阅读正文，用文档路径找到方法、比较条件和已读范围 → 追到原始记录，用运行 ID 找脚本、指标文件及其版本。](assets/guide-agent-guide.svg)
+
 ## 用中文查 Kimble 原文
 
 在研究目录运行下例，可从主题词找到书目 ID、题名和原始 PDF。也可以把“量子跳跃”换成“散粒噪声”“光学双稳态”或“共振荧光”。需要引用时看同条记录的 `doi`，判断阅读范围时看 `reading_level` 和 `reading_document_ids`。

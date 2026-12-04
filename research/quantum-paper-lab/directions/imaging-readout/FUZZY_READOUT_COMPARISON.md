@@ -1,5 +1,7 @@
 # 模糊聚类读出：资料范围与比较条件
 
+![置信度筛选怎样改变读出结果的分母？ 超导设备读出，摘要涉及 GHZ 和 W 电路 → 模糊聚类，为一次观测分配隶属度 → 按置信度筛选，阈值和原始输入仍待确认 → 联合报告，保留样本比例与筛选后保真度。](figures/fuzzy-readout-comparison.svg)
+
 论文是 Acampora、Schiattarella、Vitiello 的 [Qubit Readout Discrimination through Fuzzy Clustering](https://doi.org/10.1145/3847660)。作者、所属机构、PDF 入口和摘要来自 [出版者提交的 Crossref 记录](https://api.crossref.org/works/10.1145/3847660)。2026-11-02 按题名、作者、DOI 搜索公开仓库与机构库，仍未取得本文完整正文、代码或原始读出数据。2024 年同团队的另一篇 fuzzy clustering 论文不是本文，不能直接沿用其参数并称原条件。
 
 原摘要确认任务是 IBM 超导设备读出，采用 fuzzy c-means 和基于置信度的 shot 筛选，覆盖四台设备及 GHZ/W 电路。摘要报告判别保真度增加约 2–3%；由于包含筛选，必须同时报告保留比例与筛选后的指标，不能把丢弃难例的收益等同于全部 shots 的收益。本文目前也不能视作中性原子读出结果。

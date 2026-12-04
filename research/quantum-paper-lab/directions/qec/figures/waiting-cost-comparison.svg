@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" xml:lang="zh-CN" width="680" height="365" viewBox="0 0 680 365" role="img" aria-labelledby="title desc">
+<title id="title">标记晚到时，哪段存储应该计入代价？</title>
+<desc id="desc">延迟大于零时，tick 4 终测读数已齐，可立即提交旧信息。等待方案多存储 Δ 个间隔，在标记到达后提交。如果下游只能在共同截止释放，两种方案都承担当段存储。</desc>
+<defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#405f69"/></marker></defs>
+<rect width="680" height="365" rx="14" fill="#fcfcf8"/>
+<g font-family="PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif">
+<text x="20" y="36" fill="#18394a" font-weight="650" font-size="24" text-anchor="start">标记晚到时，哪段存储应该计入代价？</text>
+<text x="23" y="69" fill="#18394a" font-weight="400" font-size="17" text-anchor="start">四轮本地模拟，图中取标记延迟 Δ &gt; 0</text>
+<text x="230" y="111" fill="#18394a" font-weight="650" font-size="16" text-anchor="middle">终测读数到齐</text>
+<text x="230" y="134" fill="#18394a" font-weight="400" font-size="15" text-anchor="middle">tick 4</text>
+<path d="M230 144V282" fill="none" stroke="#acbcb9" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="5 5"/>
+<text x="456" y="111" fill="#18394a" font-weight="650" font-size="16" text-anchor="middle">正或负标记到达</text>
+<text x="456" y="134" fill="#18394a" font-weight="400" font-size="15" text-anchor="middle">tick 4 + Δ</text>
+<path d="M456 144V282" fill="none" stroke="#acbcb9" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="5 5"/>
+<text x="609" y="111" fill="#18394a" font-weight="650" font-size="16" text-anchor="middle">共同截止</text>
+<text x="609" y="134" fill="#18394a" font-weight="400" font-size="15" text-anchor="middle">示意</text>
+<path d="M609 144V282" fill="none" stroke="#acbcb9" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="5 5"/>
+<text x="20" y="179" fill="#18394a" font-weight="650" font-size="17" text-anchor="start">可提前释放</text>
+<text x="20" y="223" fill="#18394a" font-weight="650" font-size="17" text-anchor="start">等待标记</text>
+<text x="20" y="270" fill="#18394a" font-weight="650" font-size="17" text-anchor="start">共同截止</text>
+<path d="M141 174H224" fill="none" stroke="#435f68" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<circle cx="230" cy="174" r="6" fill="#157668" stroke="#157668" stroke-width="2"/>
+<path d="M141 218H225" fill="none" stroke="#435f68" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<path d="M232 218H449" fill="none" stroke="#315f98" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<circle cx="456" cy="218" r="6" fill="#315f98" stroke="#315f98" stroke-width="2"/>
+<path d="M232 265H602" fill="none" stroke="#936027" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<circle cx="609" cy="265" r="6" fill="#936027" stroke="#936027" stroke-width="2"/>
+<text x="343" y="206" fill="#18394a" font-weight="400" font-size="16" text-anchor="middle">多存储 Δ 个间隔</text>
+<text x="22" y="315" fill="#18394a" font-weight="400" font-size="17" text-anchor="start">上两行比较各自最早释放。末行假定两方都要等到同一截止。</text>
+<text x="22" y="343" fill="#18394a" font-weight="400" font-size="17" text-anchor="start">标记说明有无丢失，真实发生轮仍然未知。</text>
+</g>
+</svg>

@@ -1,5 +1,7 @@
 # 纠错与神经解码：代码目录
 
+![纠错与神经解码的计算模块如何从输入得到指标](figures/code-index.svg)
+
 由总仓库 `scripts/render_code_index.py` 生成；不包含第三方源码和测试。
 
 [方向说明](README.md) · [论文清单](PAPERS.md) · [运行记录](RESULTS.md)

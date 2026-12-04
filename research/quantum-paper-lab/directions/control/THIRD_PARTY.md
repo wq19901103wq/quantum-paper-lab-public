@@ -2,6 +2,8 @@
 
 优先直接调用固定版库或作者 checkout；不复制上游实现到自有模块。下列版本分别对应各实验环境，不能混用；本地依赖记录不代表作者锁文件。
 
+![怎样追到控制实验实际采用的代码？ 冷原子磁光阱，作者发布的模拟器、查找表和成像网络 → 本地兼容移植，按发布配置训练与评估 DDPG。另一路从自旋自动调参，作者公开的分析 Notebook 和测量数据库 → 归档分析，复用拟合与计时代码，记录数据所对应的运行。](figures/third-party.svg)
+
 ## 自旋全自动调参：Rabi 分析、拟合与归档计时
 
 2026-11-06 复用 [fully-autonomous-tuning](https://github.com/oxquantum-repo/fully-autonomous-tuning/tree/ea95449327b9e1843d349753211549865055b3e9) 的固定提交 `ea95449327b9e1843d349753211549865055b3e9`，主许可 MIT。原样执行 `demonstrations/Rabi chevron analysis.ipynb` 的 cell 1–2，PCA 直接导入作者 `data_visualisation/utils.py`；入口 cell 改为本地临时数据库和 Agg 绘图，不运行设备流水线。追加批次按 `All qubits found.ipynb` 的固定 cell 直接复用 `PCA`、`fit_rabi_oscillations`、`rabi_oscillations`，按 `Tuning times and locations.ipynb` 复用 `get_grouped_times` 与 `get_total_time`，未执行完整 Notebook。

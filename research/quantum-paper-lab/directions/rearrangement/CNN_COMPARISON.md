@@ -6,6 +6,8 @@
 
 ## 方法来源与复用范围
 
+![怎样教 CNN 给原子安排目标位置？ 占据图和目标阵列，构造分配问题 → Hungarian 标签，求最优分配并拆分数位编码 → CNN 回归，用均方误差拟合标签 → 两种粒度评分，单位置正确与整阵列全对分别统计。](figures/cnn-comparison.svg)
+
 论文：Rattanamongkhonkun, Pongvuthithum & Likasiri, *Rearrangement of Single Atoms by Solving Assignment Problems via Convolutional Neural Network*, Appl. Sci. **14**, 7877 (2024)，[DOI](https://doi.org/10.3390/app14177877)，[inspirehep 存档 PDF](https://inspirehep.net/files/27f467c317b229764f23aa7a84dcbae1)。
 
 | 层次 | 代码 | 职责 |

@@ -2,7 +2,7 @@
 
 复用已有项目，逐篇接入量子计算与 AI 论文。五个方向的实现均可在本仓库直接浏览。各方向只补任务环境、构建适配和评测接口，算法优先复用现成工程。
 
-![三条阅读路线。用 AI 分析或控制量子系统，用量子电路处理数据，以及 Kimble 的光与原子研究。](docs/assets/research-reading-map.svg)
+![三条阅读路线分别追踪测量记录怎样变成控制动作、经典样本怎样经过量子电路得到预测，以及原子态怎样借光子传到远端。](docs/assets/research-reading-map.svg)
 
 [五个实验方向的关系图](docs/RESEARCH_MAP.md) · [AI × 量子计算书目](docs/AI_QUANTUM_PAPERS.md) · [量子机器学习论文](docs/AI_QUANTUM_PAPERS.md#量子机器学习) · [Kimble 时间线与物理机制](docs/KIMBLE_VISUAL_GUIDE.md)
 

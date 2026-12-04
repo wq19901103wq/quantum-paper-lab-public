@@ -37,6 +37,7 @@
 | [Rapid parallel atomic array assembly method via reduced path-planning algorithm](https://opg.optica.org/oe/fulltext.cfm?uri=oe-33-24-50034) | 证据待补 | 参考页指向 Optics Express 的 reduced path-planning 方法，主题相关；暂留为待核对线索，不列重点。 | 正文入口受限，尚无充分一手证据确认组装规模、步数、实验条件与基线；已撤去未独立确认的数字。当前不能据此判断性能优劣。 | 仅参考页资料；正文入口受限，仍待核对原文 |
 | [Reinforcement learning control of quantum error correction](https://www.nature.com/articles/s41586-026-10759-2) | 优先阅读 | 直接覆盖强化学习与纠错闭环：Willow 的 surface/color code 量子存储实验，用检测事件优化物理控制，常规校准后逻辑错误率再降约 20%。已有相关正文支持方法、对照及漂移实验的判断。 | 实验按 shot 重置短逻辑任务；不中断长计算的控制为 d3 仿真，大码距参数扩展也为仿真。漂移稳定性改善 2.4 倍，联合依赖逻辑错误率估计的 decoder steering 才达 3.5 倍；不能全归因于单独 RL。 | 已核对相关正文：RL 微调、漂移控制及实时性与扩展仿真；Nature DOI 10.1038/s41586-026-10759-2；arXiv 首投 2025-11-11 |
 
+![新候选怎样得到合适的阅读优先级？ 发现候选，保存题名、作者摘要及主题来源 → 分为「自动初筛，从摘要提取相关原句，保留否定与条件」和「人工核对，回到一手材料辨别方法、基线和论断范围」两路 → 记录阅读取舍，区分优先阅读、方法参考、背景或待补材料。](figures/quality-screening.svg)
 
 ## 2026-11-05：补充三篇专题阅读
 

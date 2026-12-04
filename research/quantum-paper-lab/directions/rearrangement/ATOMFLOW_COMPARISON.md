@@ -4,6 +4,8 @@
 
 ## 原文目标与采用范围
 
+![相机像素怎样变成搬运指令？ 相机图像，作者测试向量提供已知输入 → 位点占据重建，得到哪些位置有原子 → 重排与控制器，考虑目标和暂存区，生成移动指令 → CPU 回放，核对目标填充，硬件周期和资源单列。](figures/atomflow-comparison.svg)
+
 论文 [arXiv:2607.11490](https://arxiv.org/abs/2607.11490) 研究相机图像到搬运指令的完整链路。指标包括占据识别、目标填充、首指令延迟、相邻指令间隔、全流程延迟与 FPGA 资源。本次直接运行[作者工程](https://github.com/caps-tum/ATOMFLOW) `88131bebec39e611aa83d9d8ffd1dfc5eb86986a` 的控制器测试，不涉及学习或训练预算。
 
 保留作者 C++ 算法、浮点/整数运算和测试向量，使用 [Xilinx HLS arbitrary precision types](https://github.com/Xilinx/HLS_arbitrary_Precision_Types) `200a9aecaadf471592558540dc5a88256cbf880f`（Apache-2.0）。本地仅补顺序 FIFO 与按 word 寻址的 burst 内存接口；FIFO 不限深度，不模拟时钟、阻塞、DDR 延迟或并行调度。Apple libc++ 与 Xilinx 可选 `std::complex` 特化冲突，编译时排除未使用的 complex 包装，原整数类型保留。作者源码未修改，未将第三方整仓源码加入研究仓库；作者根目录许可未声明，`Image_analysis` 子目录有独立许可。

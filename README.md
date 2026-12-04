@@ -2,7 +2,7 @@
 
 从一个具体问题开始读。相机拍到亮点，怎样知道哪些原子要搬？量子电路怎样从样本学习分类？一颗光子又怎样把信息送到远处的原子？
 
-![三条阅读路线。用 AI 分析或控制量子系统，用量子电路处理数据，以及 Kimble 的光与原子研究。](research/quantum-paper-lab/docs/assets/research-reading-map.svg)
+![三条阅读路线分别追踪测量记录怎样变成控制动作、经典样本怎样经过量子电路得到预测，以及原子态怎样借光子传到远端。](research/quantum-paper-lab/docs/assets/research-reading-map.svg)
 
 [看五个实验方向怎样衔接](research/quantum-paper-lab/docs/RESEARCH_MAP.md) · [看量子机器学习论文](research/quantum-paper-lab/docs/AI_QUANTUM_PAPERS.md#量子机器学习) · [沿 Kimble 时间线读光与原子](research/quantum-paper-lab/docs/KIMBLE_VISUAL_GUIDE.md)
 

@@ -6,6 +6,8 @@
 
 ## 模型、预算和指标
 
+![BB72 小网格上的比较经过哪些步骤？ 同一电路与噪声点，五轮 syndrome，保留各法输入约定 → 分为「神经解码，CPU 注意力实现加载作者 BB72 权重」和「BP+OSD，沿作者 Z 配置做传统解码」两路 → 原指标换算，按逻辑位错误换算每轮失败率，样本未配对。](figures/graphqec-comparison.svg)
+
 使用作者 ETHBB72 电路，12 个逻辑比特、5 个 syndrome cycles，电路级 Pauli 噪声。神经网络按作者 ZX 输入运行，BP+OSD 按作者 Z 配置运行，两方法的样本并非配对。种子为 424242，每点各 1,024 shots，全部结果纳入。
 
 主指标沿作者分析脚本：令 `q=failed_qubits/(shots*12)`，每轮逻辑失败率为 `(1-(1-2*q)**(1/(cycles+1)))/2`。这里 cycles=5，所以指数分母是 6。逻辑块错误率另列，不能当成单逻辑比特错误率。最初两个运行文件中使用另一非线性换算的字段仍保留，正式比较以 [派生 metrics.json](results/graphqec-comparison-20261102/metrics.json) 为准；重算未增加 shots，公式已与作者 CSV 中全部 BB72 行逐项一致。

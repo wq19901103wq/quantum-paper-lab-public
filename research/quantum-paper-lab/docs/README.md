@@ -2,7 +2,7 @@
 
 先选一个问题。想知道相机怎样读出原子，或控制器怎样选择下一步，看五个实验方向。想知道量子计算怎样用于分类，从量子机器学习书目选论文。想知道光子怎样在原子节点之间传送信息，沿 Kimble 时间线读。
 
-![三条阅读路线。用 AI 分析或控制量子系统，用量子电路处理数据，以及 Kimble 的光与原子研究。](assets/research-reading-map.svg)
+![三条阅读路线分别追踪测量记录怎样变成控制动作、经典样本怎样经过量子电路得到预测，以及原子态怎样借光子传到远端。](assets/research-reading-map.svg)
 
 [AI × 量子计算书目](AI_QUANTUM_PAPERS.md) · [量子机器学习论文](AI_QUANTUM_PAPERS.md#量子机器学习) · [Kimble 时间线与物理机制](KIMBLE_VISUAL_GUIDE.md)
 
@@ -12,6 +12,13 @@
 | 学习光镊装载、里德堡门和测量 | [中性原子学习路线](NEUTRAL_ATOM_LEARNING.md) → [门保真度与泄漏](QUANTUM_GATE_METRICS.md) → [噪声与纠错](NEUTRAL_ATOM_NOISE_QEC.md) |
 | 判断论文做了什么、本地跑到了哪一步 | [逐篇实现登记](../PAPERS.md)列出各篇的实现范围。对照报告解释模型、基线和预算，运行文件给出指标。 |
 | 按概念或代码名检索 | [研究知识库](KNOWLEDGE_BASE.md) · [源码目录](CODE_INDEX.md) · [Agent 指南](AGENT_GUIDE.md) · [机器可读索引](../catalog/knowledge.json) |
+
+| 想从一个具体问题读起？ | 看正文里的图 |
+| --- | --- |
+| 一个光子只触发一路探测器，怎样测出两个光子到达的时间差？ | [分光、两路点击与延迟直方图](kimble/antibunching-1977.md#2-方法与直觉) |
+| 里德堡门的三个脉冲中，哪一步会被控制原子阻塞？ | [沿控制原子和目标原子两条时间线读图](NEUTRAL_ATOM_FOUNDATIONS.md#逐个输入追踪三个脉冲) |
+| 解码器怎样把前一轮的测量信息带到下一轮？ | [AlphaQubit 的跨轮状态与最终读出](../directions/qec/ALPHAQUBIT_COMPARISON.md#重建细节与未明确的设置) |
+| 起点和终点都可用，为什么搬运途中还可能碰到原子？ | [对照 Tetris 搬运路径上的两种占据情况](../directions/rearrangement/TETRIS_COMPARISON.md#连续搬运补充结果本地后处理) |
 
 ## 1. 基础学习：先理解物理过程
 

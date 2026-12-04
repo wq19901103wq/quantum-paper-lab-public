@@ -10,6 +10,8 @@
 
 ## 比较对象与原文条件
 
+![少用一半模型，省下什么、损失什么？ 相同的归档观测，比较固定的前五个与十个模型 → 分为「预测效果，按码距比较每轮逻辑错误率」和「计算开销，测 CPU 热调用及模型存储」两路 → 分别读两类结果，推理节省与错误率变化取决于配置。](figures/neutral-atom-decoding-cost-comparison.svg)
+
 正式论文为 Bluvstein 等的 *A fault-tolerant neutral-atom architecture for universal quantum computation*，Nature 649, 39–46 (2026)，在线发表于 2025-11-10。[S1] 采用的公开工程为 2025 年 6 月 Zenodo 15685795 归档；正式版的 GELU/Adam 与归档的 ReLU+Dropout/AdamW 等配置不同。[S2] 本轮沿用归档，不将两个版本合并。
 
 | 身份 | 本轮作用与范围 |

@@ -12,6 +12,8 @@ K. M. Birnbaum, A. Boca, R. Miller, A. D. Boozer, T. E. Northup, H. J. Kimble，
 
 ## 2. 从两能级示意图到实际的铯原子
 
+![为什么探测到一个光子后，紧接着再来一个的机会变小？ 弱探测光入射，单个 Cs 原子与光腔强耦合 → 调到第一激发层，第二层的能级间隔随耦合而改变 → 记录透射光子对，按探测延迟分箱 → 看零延迟附近的凹陷，扣背景与未扣背景分别报告。](figures/blockade-experiment-2005.svg)
+
 主文 Fig. 1a 中，第一个光子调到真空 Rabi 双峰之一，激发原子与腔的耦合态。第二激发层的劈裂按 √2 增长，两步能级差各异。补充 Eq. 1 以 Clebsch–Gordan 系数给出 Cs 各偏振的跃迁强度，Eq. 2 将 F=4 的 9 个基态磁子能级、F′=5 的 11 个激发态磁子能级和两个正交线偏振腔模一起处理。
 
 为什么真实原子的许多跃迁没有填平阻塞？按补充 Table I，单激发层有 29 个态、13 个不同能量，双激发层有 49 个态、23 个不同能量。从真空激发到最外侧单激发态时，第二个同频光子与最近的双激发跃迁仍有大小为 (2−√2)g₀ 的角频率失谐。换到约 ω₀±g₀/4，另一条双光子共振反而能增强聚束。主文 Fig. 1b 和补充 Fig. 1 分别展示能级和这些跃迁的统计结果。[主文 Fig. 1](https://www.nature.com/articles/nature03804/figures/1) · [补充 pp. 1–2](https://authors.library.caltech.edu/api/records/ev7p1-k4c06/files/nature03804-s1.pdf/content)

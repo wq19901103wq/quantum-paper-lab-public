@@ -2,6 +2,8 @@
 
 原始目录获取日期：2026-11-11；文件状态更新：2026-12-04。[专题导读](../../docs/KIMBLE_LAB.md)、[完整书目](../../docs/KIMBLE_BIBLIOGRAPHY.md)和[代码与资料](../../docs/KIMBLE_RESOURCES.md)提供可读入口。本目录提供合并书目、资料出处和[逐条全文清单](FULLTEXT_STATUS.md)。`fulltext/` 是本地阅读缓存，已排除 Git 跟踪；GitHub 不分发整批 PDF、视频或第三方软件副本。
 
+![怎样从 Kimble 的资料目录找到对应来源？ 先确定出版记录，按同一作品的题名与版本匹配 → 分为「书目和文件，作者目录、旧实验室目录与全文清单」和「配套材料，数据记录、视频或代码的独立来源」两路 → 回到目标材料，确认它对应的论文、版本和可读范围。](figures/readme.svg)
+
 ## 覆盖范围
 
 - Caltech 作者 feed：255 条，1973-12 至 2020-11-24，185 article、65 book_section、4 monograph、1 teaching_resource。

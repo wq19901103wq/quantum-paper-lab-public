@@ -6,6 +6,8 @@
 
 本页整理截至 2026-11-05 的概念与已有分析，不新增训练。最新数值从[最终比较](../directions/control/results/measurement-ghz4-early-exploration-20261104/final-comparison/comparison.json)读取，完整预算与结果身份见原对照报告。主题 ID 为 `measurement-feedback`，数据卡 ID 为 `local-ghz-early-exploration`。
 
+![为什么只保住全零态也能得到一半 GHZ 保真度？ 四比特 GHZ 目标，全零与全一两端等权叠加 → 分为「看两端布居，全零态时两端布居之和已经为一」和「看两端相干，纯全零态在两端之间没有相干」两路 → 合成保真度，布居之和的一半，加上相干项的实部。](assets/guide-measurement-feedback-ghz.svg)
+
 ## 先分清控制器能看到什么
 
 这里研究的是测量反馈态制备：测量既提供信息，也改变状态。控制器依靠带噪读数和历史选择操作，不能直接读取模拟器内的波函数。

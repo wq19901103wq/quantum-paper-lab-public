@@ -6,6 +6,8 @@
 
 ## 1. 问题、版本与材料
 
+![带噪最优观测对应多好的参数？ 同一合成目标，给每个优化器相同调用预算和配对种子 → 分为「观测最优值，从带噪调用中选出推荐参数」和「推荐点真值，在同一参数处读取无噪目标」两路 → 并列两种得分，区分真正优化和偶然的有利噪声。](figures/optimizer-benchmark-comparison.svg)
+
 论文为 Oliver Anton、Victoria A. Henderson、Elisa Da Ros、Ivan Sekulic、Sven Burger、Philipp-Immanuel Schneider、Markus Krutzik 的 *Review and experimental benchmarking of machine learning algorithms for efficient optimization of cold atom experiments*。本次以 [arXiv:2312.13397v1，2023-12-20](https://arxiv.org/abs/2312.13397v1) 为准，不混用其他版本或期刊数值；正式发表版本与 DOI 未在本轮核对。
 
 已核对 v1 PDF 的方法、实验协议、结果和参数附录。关键段落保存于 正文摘录（公开版未附），在总清单中标为 S11；此前未注明具体版本的 HTML 摘录 S2–S9 保持原标记。下载 PDF 的 SHA-256 为 `d89e1c48b29efbddbacc91c6c6d696bfe9a50699e69de4cf9f83ba1a3a231360`。

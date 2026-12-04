@@ -1,5 +1,7 @@
 # 纠错与神经解码：第三方来源与许可
 
+![采样器、匹配器和作者权重各在哪里用？ 仿真电路，Stim 给出检测事件和逻辑真值 → 匹配解码，用 PyMatching 推断并对照逻辑翻转。另一路从作者实验归档，读取四轮存储数据和对应模型权重 → 神经集成，按归档规则合并预测，重算论文图表。](figures/third-party.svg)
+
 [等待代价脚本](scripts/waiting_cost.py)复用 Clifft 0.7.0 / Stim 1.16.0 的旧模型与 shots，用 NumPy 1.26.4 组合独立有效通道，没有重新实现采样器或复制作者解码算法。两项实验仅作为时序与指标背景：Muniz 等 [arXiv:2506.09936v1](https://arxiv.org/html/2506.09936v1)、Lee 等 [arXiv:2606.24869v2](https://arxiv.org/html/2606.24869v2)；未采用其未取得的控制代码、逐次 herald 数据或物理参数标定。实际阅读范围和版本见[报告](WAITING_COST_COMPARISON.md)及知识索引。
 
 优先直接调用固定版库或作者 checkout；仅对下面明确列出的短模块保留许可后 vendoring。`requirements.lock` 对应原 `.venv`；Snowflake 独立环境的实际依赖版本记录在其 `run.json`，Clifft 的 Python 3.12 环境记录在 environment.txt（公开版未附），以下列出主要算法来源。

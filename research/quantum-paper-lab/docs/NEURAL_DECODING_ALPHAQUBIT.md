@@ -6,6 +6,8 @@ AlphaQubit 表明：大量模拟预训练加上与目标装置相符的数据微
 
 论文：Johannes Bausch 等，**Learning high-accuracy error decoding for quantum processors**，Nature **635**, 834–840 (2024)，在线发表 2024-11-20。[DOI](https://doi.org/10.1038/s41586-024-08148-8) · [开放正式正文](https://pmc.ncbi.nlm.nih.gov/articles/PMC11602728/)。本文按正式发表版解读，不混用预印本数字。整理日期：2026-10-31；阅读覆盖正文、Fig. 1–6 图注、相关 Methods 和 Extended Data 图注，未逐项阅读独立补充材料中的架构伪代码。原文采用 [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)；下文为中文解释及自行计算的教学例子。
 
+![AlphaQubit 怎样学习解释多轮稳定子记录？ 仿真预训练，Pauli+ 任务先用 SI1000 等设定生成训练样本 → 在 Pauli+ 上微调，使用该任务可得到的输入与标签 → 逐轮融合信息，稳定子状态通过注意力、卷积和门控更新 → 输出逻辑翻转，结合终测信息，用独立测试计算错误率。](assets/guide-neural-decoding-alphaqubit.svg)
+
 ## 1. 问题与背景
 
 纠错解码器根据稳定子测量记录推断逻辑信息是否翻转。测量记录通常不能唯一确定错误路径；多种物理错误可能产生相同 syndrome（错误征兆）。因此，任务不是逐个找回全部物理错误，而是选对逻辑修正，使最终逻辑测量恢复正确。

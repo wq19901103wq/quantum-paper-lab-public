@@ -6,6 +6,8 @@ Shuxiang Cao、Zijian Zhang 等，**Automating quantum computing laboratory expe
 
 更新日期：2026-11-05。已读正式正文、补充 Document S1 的 Notes 1–3，以及 k_agents/LeeQ 的论文归档提交中部分执行与基准代码。Notes 4–6 的完整日志及硬件细节未系统阅读。已沿作者代码完成四类合成输入生成，并选定固定版 GPT-4o 替代主模型；账户访问尚未确认，模型判断未执行，accuracy 未取得。批次结果、Fig. 3 数字、拟合异常与模型选型见[合成任务实验](../directions/control/K_AGENTS_SYNTHETIC_COMPARISON.md)。
 
+![一句实验要求怎样变成后续实验决定？ 给出实验任务，从自然语言目标定位可用实验类 → 专家流程选择步骤，根据上下文安排测量、拟合或下一阶段 → 执行实验代码，产生数据、图像与拟合结果 → 解释结果，结合判断和停止条件，决定后续操作。](assets/guide-k-agents-lab-automation.svg)
+
 ## 1. 问题与背景
 
 实验室往往已有频谱、Rabi、Ramsey、读出标定等程序，难点是根据当前目标选对实验、填入参数、理解拟合和图像，再决定下一步。k-agents 将这些既有实验能力接到语言模型，使研究者可以用自然语言描述任务。[S1，Introduction、Fig. 1]

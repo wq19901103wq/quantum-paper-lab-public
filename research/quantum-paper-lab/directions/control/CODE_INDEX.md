@@ -1,5 +1,7 @@
 # 实验控制与自动优化：代码目录
 
+![实验控制与自动优化的计算模块如何从输入得到指标](figures/code-index.svg)
+
 由总仓库 `scripts/render_code_index.py` 生成；不包含第三方源码和测试。
 
 [方向说明](README.md) · [论文清单](PAPERS.md) · [运行记录](RESULTS.md)

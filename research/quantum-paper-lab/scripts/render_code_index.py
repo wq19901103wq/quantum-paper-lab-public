@@ -48,6 +48,7 @@ def documents(root=ROOT):
     index = ['# 代码目录', '',
              '由 `scripts/render_code_index.py` 从实际签名和注释生成；修改源码后重新生成。', '',
              '[文档导航](README.md) · [公共接口与架构](ARCHITECTURE.md)', '',
+             '![从研究方向、模块签名和实验脚本查到运行结果](assets/guide-code-index.svg)', '',
              '| 范围 | 脚本数 | 入口 |', '| --- | ---: | --- |']
     groups = [(None, '总仓库'), *NAMES.items()]
     total = 0
@@ -59,6 +60,7 @@ def documents(root=ROOT):
         if direction:
             index.append(f'| {label} | {len(paths)} | [代码目录](../directions/{direction}/CODE_INDEX.md) |')
             lines = [f'# {label}：代码目录', '',
+                     f'![{label}的计算模块如何从输入得到指标](figures/code-index.svg)', '',
                      '由总仓库 `scripts/render_code_index.py` 生成；不包含第三方源码和测试。', '',
                      '[方向说明](README.md) · [论文清单](PAPERS.md) · [运行记录](RESULTS.md)', '']
         else:

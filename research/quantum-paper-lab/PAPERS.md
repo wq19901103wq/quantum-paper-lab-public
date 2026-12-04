@@ -4,6 +4,8 @@
 
 查跨方向的论文、方法和原文，可打开 [AI × 量子计算逐篇书目](docs/AI_QUANTUM_PAPERS.md)。本表按实现登记统计。
 
+![从论文任务、作者方法和基线追到方向脚本与实际运行](docs/assets/guide-papers.svg)
+
 来源：catalog/papers.json。正文摘录优先于旧筛选备注；候选论文仍为候选。
 
 | 方向 | 篇数 | 当前状态 |

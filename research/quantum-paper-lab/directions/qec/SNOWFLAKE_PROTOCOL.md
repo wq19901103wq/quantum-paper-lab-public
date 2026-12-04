@@ -4,6 +4,8 @@
 
 ## 原文与代码
 
+![两种持续解码怎样共用比较条件？ 同一表面码噪声设置，预先固定码距、流长度及指标分母 → 分为「Snowflake，在持续窗口中逐层推进」和「FM(UF)，沿作者基线处理同模型的数据流」两路 → 同口径计数，保留逻辑翻转、运行范围与成本。](figures/snowflake-protocol.svg)
+
 - Tim Chan，*Snowflake: A Distributed Streaming Decoder*，arXiv:2406.01701v3（2026-03-15），Quantum 10, 2033。[正文](https://arxiv.org/html/2406.01701v3)，重点 §4、§5、Appendix A、D、E。
 - [localuf](https://github.com/timchan0/localuf/tree/daf81a10ed5d201c0bcaf6a1d5cdc6563a06b96c)，commit `daf81a10ed5d201c0bcaf6a1d5cdc6563a06b96c`，3.4.4，MIT。只调用作者 `Surface`、`Snowflake`、`UF`、`Frugal.run` 和 `Forward.run`，不重写算法。
 - 采用非旋转表面码 Z memory、电路级 balanced noise，物理故障参数 `(p_M,p_1,p_2)=(8/15,4/5,1)p`。调用 `parametrization='balanced', demolition=False, monolingual=False`。库内部四类边概率系数不是这三个物理参数本身。

@@ -14,6 +14,8 @@
 
 ## 已阅读资料及采用范围
 
+![泄漏改善能否跨学习种子重复？ 保留发现批次，固定原始两条起点和两个目标 → 另选四个种子，每个起点按同种子配对训练 → 重放最终策略，完整 Lindblad 演化，不按中途峰值选取 → 逐对报告，记录泄漏变化及门效果是否同时达标。](figures/rydberg-leakage-stability-protocol.svg)
+
 - [原文 v1](https://arxiv.org/html/2605.04628v1)：复用已有全文笔记并再次查看正文的代码链接，仍未确认作者训练仓库。此处是本地扩展的稳定性研究，不是原论文复现。
 - [SB3 v2.7.1 RL tips 源文件](https://github.com/DLR-RM/stable-baselines3/blob/v2.7.1/docs/guide/rl_tips.rst)：按其建议在多个随机种子上重复运行；学习器继续直接调用现有 SB3-Contrib 2.7.1 TRPO。
 - [rliable 固定源码](https://github.com/google-research/rliable/blob/3ccd9f4dea577a04d3d2b557f259aac08badbd81/rliable/library.py)，Apache-2.0：读 `StratifiedBootstrap`、`StratifiedIndependentBootstrap` 和 README。采用展示分布和不确定性的原则。其按任务重采样的聚合评估不适合把本地两条相关起点当成独立任务；没有安装、复制或调用 rliable，也没有把本轮配对计数称为其跨运行 probability of improvement。

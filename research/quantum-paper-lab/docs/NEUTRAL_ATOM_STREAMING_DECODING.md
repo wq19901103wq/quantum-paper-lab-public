@@ -8,6 +8,8 @@
 
 在论文相关章节和公开源码阅读之后，已复用 localuf 完成 Snowflake 与原文 FM(UF) 的小网格运行，记录逐轮底层输出及 Python 仿真成本，见[实际结果](../directions/qec/SNOWFLAKE_COMPARISON.md)。范围为通用表面码模型，未接入原子丢失或硬件反馈。原中性原子作者权重推理仍是部分复现（`author_partial`、`paper_reproduced=false`）；[收益与成本结果](../directions/qec/NEUTRAL_ATOM_DECODING_COST_COMPARISON.md)仍是本地扩展。
 
+![持续解码如何一边接新数据，一边提交旧修正？ 接入新一轮，把新检测事件并入当前窗口 → 更新窗口状态，使跨轮的簇、边界和待决修正延续 → 提交最早的一层，记录已确定的输出并移出旧层 → 保留未决信息，带着窗口边界状态接入下一轮，回到第一步。](assets/guide-neutral-atom-streaming-decoding.svg)
+
 ## 1. 先分清接收、计算、提交与反馈
 
 接入具体中性原子实验的条件另见[适配研究](NEUTRAL_ATOM_STREAMING_ADAPTATION.md)：结合上述运行，补充延迟丢失的条件电路、原子生命周期、晚到信息与结果提交，并区分离线回放和真实逐轮数据。本页保留方法与实现比较。

@@ -6,6 +6,8 @@
 
 ## 方法来源与复用范围
 
+![一份分配怎样变成可执行的并行搬运？ 初始占据与目标，记录原子不足等输入条件 → 计算搬运路径，按论文描述及注明的本地规则规划 → 组成并行批次，将可同时执行的运动放到一起 → 逐批回放，统计完成情况、批次数并保留失败输入。](figures/ppm-comparison.svg)
+
 论文：Z. Li, S. Hui, et al., *Rapid parallel atomic array assembly method via reduced path-planning algorithm*, Optics Express **33**, 50034 (2025)，[DOI](https://doi.org/10.1364/OE.578094)，[作者机构公开存档 PDF](https://laserspec.sxu.edu.cn/docs/2025-11/62a7770cc09f411e885f7f02d7d3b3d2.pdf)。方法与 Fig.2/4/5 条件按存档 PDF §2–§3 核对。
 
 | 层次 | 代码 | 职责 |

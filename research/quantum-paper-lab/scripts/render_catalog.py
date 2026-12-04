@@ -88,6 +88,7 @@ def documents():
     digest = hashlib.sha256(source.read_bytes()).hexdigest()
     index = ["# 逐篇实现清单", "", f"共 {len(papers)} 篇，{len(runs)} 项运行记录（含本地模拟与分析）；完整复现 {sum(p['paper_reproduced'] for p in papers)} 篇。", "",
              "查跨方向的论文、方法和原文，可打开 [AI × 量子计算逐篇书目](docs/AI_QUANTUM_PAPERS.md)。本表按实现登记统计。", "",
+             "![从论文任务、作者方法和基线追到方向脚本与实际运行](docs/assets/guide-papers.svg)", "",
              "来源：catalog/papers.json。正文摘录优先于旧筛选备注；候选论文仍为候选。", "",
              "| 方向 | 篇数 | 当前状态 |", "| --- | ---: | --- |"]
     output = {ROOT / "docs/AI_QUANTUM_PAPERS.md": bibliography(papers)}
@@ -97,6 +98,7 @@ def documents():
         status = f"{len(selected_runs)} 项运行记录；完整复现 {sum(p['paper_reproduced'] for p in selected)} 篇"
         index.append(f"| [{label}](directions/{direction}/PAPERS.md) | {len(selected)} | {status} |")
         lines = [f"# {label}：逐篇实现状态", "", status + "。共享基线运行不代表论文方法已实现。", "",
+                 f"![{label}的论文任务与评测路径](figures/papers.svg)", "",
                  "由总仓库 scripts/render_catalog.py 生成；修改 catalog/papers.json 后重新生成。",
                  f"清单 SHA256：`{digest}`", ""]
         for p in selected:

@@ -10,6 +10,8 @@
 
 ## 运行前固定的条件
 
+![合成实验输入怎样进入两种判断条件？ 作者生成器，生成 Rabi、共振谱、GMM 和 DRAG 输入 → 分为「零示例，直接呈现实验结果」和「少量示例，先给判断例子，再呈现同一输入」两路 → 与作者标签对照，输入已生成，模型判断及准确率待取得。](figures/k-agents-synthetic-comparison.svg)
+
 | 项目 | 原文及本次采用范围 |
 | --- | --- |
 | 生成模型 | LeeQ `84947834a02bb2edecf9217b366041d1c0382497` 的 `benchmark/inspection` 和原实验 `run_simulated`；k_agents `50f7bf603906b785a3053dda090d18dd709ae8da` |

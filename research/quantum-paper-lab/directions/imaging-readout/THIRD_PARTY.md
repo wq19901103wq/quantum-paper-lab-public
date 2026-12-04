@@ -1,5 +1,7 @@
 # 成像、光镊生成与读出：第三方来源与许可
 
+![光镊生成和成像重建分别复用了什么？ 目标光斑图，交给 slmsuite 的迭代投影算法 → 调制器相位，传播后评估焦面光强。另一路从相机图像与点扩散函数，交给重建器或反卷积算法 → 位点亮度，按校准阈值推断各位点占据。](figures/third-party.svg)
+
 优先直接调用固定版库或作者 checkout；不复制上游实现到本仓库。环境锁文件固定传递依赖，以下列出主要算法来源。
 
 - [slmsuite](https://github.com/holodyne/slmsuite)：MIT；版本 `0.4.1`。GS、WGS-Leonardo、WGS-Kim 数值基线已运行。

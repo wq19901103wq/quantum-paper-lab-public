@@ -4,6 +4,8 @@
 
 [文档导航](README.md) · [公共接口与架构](ARCHITECTURE.md)
 
+![从研究方向、模块签名和实验脚本查到运行结果](assets/guide-code-index.svg)
+
 | 范围 | 脚本数 | 入口 |
 | --- | ---: | --- |
 | 总仓库 | 4 | 本页下方 |
