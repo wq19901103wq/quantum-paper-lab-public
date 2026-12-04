@@ -39,7 +39,7 @@
 
 ## 正文和补充材料
 
-文件是否取得以[全文清单](../references/kimble/FULLTEXT_STATUS.md)为准；下表与逐篇笔记另记实际阅读范围。[1995 条件相移](kimble/conditional-phase-shifts-1995.md)已读正式版四页，预印本尚未逐式比较。12 月 4 日取得 [2009 Neoclassical Light 的 IOP 正式全文](https://iopscience.iop.org/article/10.1088/1742-6596/196/1/012015/pdf)，9 页 PDF 含 1 页封面与 8 页正文；仅确认文件身份，尚未通读。
+文件是否取得以[全文清单](../references/kimble/FULLTEXT_STATUS.md)为准；下表与逐篇笔记另记实际阅读范围。[1995 条件相移](kimble/conditional-phase-shifts-1995.md)已读正式版四页，预印本尚未逐式比较。12 月 4 日取得 [2009 Neoclassical Light 的 IOP 正式全文](https://iopscience.iop.org/article/10.1088/1742-6596/196/1/012015/pdf)，9 页 PDF 含 1 页封面与 8 页正文；已通读全文，含两幅图。见[2009 非经典光讲稿](kimble/neoclassical-light-2009.md)。
 
 | 论文 | 已定位资源 | 阅读范围 |
 | --- | --- | --- |
@@ -51,7 +51,7 @@
 | 2003 Generation of nonclassical photon pairs | [quant-ph/0305162v1](https://arxiv.org/abs/quant-ph/0305162v1)、[Caltech 记录](https://authors.library.caltech.edu/records/yght9-6zs63) | 通读正文、公式与 Figs. 1–3 图注；[笔记](kimble/photon-pairs-2003.md)保留门控归一化、经典不等式和出口成对概率。正文所引补充未取得，作者代码及原始点击流未确认 |
 | 2003 Experimental realization of a one-atom laser | [quant-ph/0309199v1](https://arxiv.org/abs/quant-ph/0309199v1)、[补充 PDF](https://authors.library.caltech.edu/records/zgdqv-64d40/files/nature01974-s1.pdf)、[Caltech 记录](https://authors.library.caltech.edu/records/zgdqv-64d40) | 通读 5 页主文含 Methods 与 Figs. 1–4，6 页补充 §§I–III、Eqs. 1–2 与 Figs. A–C；[笔记](kimble/one-atom-laser-2003.md)区分四能级机制模型与实验参数。未逐页比较 Nature 主文及另一份 PS；作者完整程序、原始点击流未确认 |
 | 2004 Comparison of theory and experiment for a one-atom laser | [quant-ph/0309133v2](https://arxiv.org/abs/quant-ph/0309133v2)、[Caltech 记录](https://authors.library.caltech.edu/records/bdsa7-fyz36) | 通读 v2 全部 19 页、§§I–VI、Eqs. 1–17 与 Figs. 1–14；[笔记](kimble/one-atom-laser-theory-2004.md)区分四态机制、多能级近似比较与短腔极限。保留 arXiv 修订日期、PDF 首页日期及记号冲突；未与 Caltech 接受稿、PRA 排版稿逐页比较。Tan 工具箱是引用线索，完整作者程序与原数组未取得 |
-| 2005 Photon blockade | [Gale 正文转载](https://go.gale.com/ps/i.do?id=GALE%7CA185469560&p=AONE)、[Caltech 记录](https://authors.library.caltech.edu/records/ev7p1-k4c06) | 已读主文文字、Methods、Figs. 1–3 图注；转载缺公式和原图，原版 PDF 仍缺；补充已取得、未读。[实验笔记](kimble/blockade-experiment-2005.md)与独立理论稿分开 |
+| 2005 Photon blockade | [洪堡大学收录的 Nature 正式版](https://www.physik.hu-berlin.de/de/nano/lehre/quantenoptik08/KimbleNature2005/%40%40download/file/KimbleNature2008.pdf)、[Nature 原图](https://www.nature.com/articles/nature03804/figures/3)、[Caltech 补充材料](https://authors.library.caltech.edu/api/records/ev7p1-k4c06/files/nature03804-s1.pdf/content) | 正文与 Methods 选读，三幅原图及图注、四页独立补充已读。主文 PDF 未存入本地，存留筛选阈值的比较符号待核。见[实验笔记](kimble/blockade-experiment-2005.md) |
 | 2005 Measurement-induced entanglement | [quant-ph/0510055v1](https://arxiv.org/abs/quant-ph/0510055v1)、[Caltech 记录](https://authors.library.caltech.edu/records/xh74r-sv010) | 通读正文、附录 A/B、公式和图注；[笔记](kimble/remote-entanglement-2005.md)区分未修正和损耗修正的纠缠下界。独立出版补充 `nature04353-s1.pdf` 已取得、未读，未与预印本附录比较；作者代码及逐事件数据未确认 |
 | 2008 Mapping photonic entanglement | [arXiv:0712.3571v2](https://arxiv.org/abs/0712.3571v2)、[Caltech 记录](https://authors.library.caltech.edu/records/x4mzq-qk860) | 通读全部 7 页、附录 I–III、Eqs. 1–2、Figs. 1–3 与 Table I；[笔记](kimble/entanglement-memory-2008.md)分开存取效率、纠缠转移比与可见度。正式版未逐页比较；按题名与 arXiv 编号检索，尚未确认作者完整程序、原始波形或事件数据 |
 | 2009 Verifying multipartite mode entanglement | [arXiv:0903.0851v1](https://arxiv.org/abs/0903.0851v1)、[Caltech 记录](https://authors.library.caltech.edu/records/nn44k-rjp22) | 通读全部 11 页、§§I–V、Eqs. 1–45、Figs. 1–12；[笔记](kimble/w-state-verification-2009.md)连接光子数权重、低阶混合界和非理想测量修正。未与 NJP 正式版逐页比较，作者程序及原图数组未确认 |
@@ -72,7 +72,7 @@
 | 2020 Coupling of Light and Mechanics | [正式版 PDF](https://authors.library.caltech.edu/records/rs55z-as568/files/29422.full.pdf?download=1)、[出版 SI](https://authors.library.caltech.edu/records/rs55z-as568/files/pnas.2014851117.sapp.pdf?download=1)、[arXiv:2007.12900v1](https://arxiv.org/abs/2007.12900v1) | 正式版 9 页、Figs. 1–8 与 SI 12 页、Figs. S1–S8 已通读；[笔记](kimble/optomechanics-2020.md)分开热振动实测、单声子耦合预测和 SQL 条件。完整作者模型、时间序列和原数组未确认；预印本未逐页比较 |
 | 其余作者记录 | [书目](KIMBLE_BIBLIOGRAPHY.md)中的 Caltech 记录和文件链接、文件元数据清单（公开版未附） | 文件名含预印本、正式版及补充等，不仅是 107 篇正文；版本按记录说明判断，不能仅看扩展名 |
 
-四十篇论文实际使用的 arXiv 版本、正式版镜像或正文转载统一见[阅读索引](KIMBLE_READING_INDEX.md)及各篇笔记。Caltech 文件列表是已取得的元数据；从其他公开入口读到全文，不表示列表中的每个 Caltech 文件都已下载或逐项比较。
+41 篇原书目相关笔记实际使用的预印本、正式版与补充材料统一见[阅读索引](KIMBLE_READING_INDEX.md)及各篇笔记。Caltech 文件列表是已取得的元数据；从其他公开入口读到全文，不表示列表中的每个 Caltech 文件都已下载或逐项比较。
 
 2020 LG 光镊正文讨论相干叠加径向 LG 的 p=0、2、4 模式，从近轴模型到有限 NA 的矢量 Debye 场，再利用 Gouy 相位差改变反射干涉。Fig. 1 的约 22 倍体积比和 Fig. 3 的约 14 倍体积比使用不同模型与条件；Figs. 4–7 继续说明入瞳截断、旁瓣和自旋光移的限制。SI S7 为 NA=0.2 的轴向光场测量，S8 为 NA=0.67 的单个 p=1 模式横向测量，不是高 NA 的 0+2+4 原子输运实验。FWHM 体积、光场拟合与指定表面阱捕获率分别解释。
 

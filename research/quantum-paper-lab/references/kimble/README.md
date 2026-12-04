@@ -1,6 +1,6 @@
 # Kimble 资料目录与来源快照
 
-原始目录获取日期：2026-11-11；文件状态更新：2026-12-03。[专题导读](../../docs/KIMBLE_LAB.md)、[完整书目](../../docs/KIMBLE_BIBLIOGRAPHY.md)和[代码与资料](../../docs/KIMBLE_RESOURCES.md)提供可读入口。本目录提供合并书目、资料出处和[逐条全文清单](FULLTEXT_STATUS.md)。`fulltext/` 是本地阅读缓存，已排除 Git 跟踪；GitHub 不分发整批 PDF、视频或第三方软件副本。
+原始目录获取日期：2026-11-11；文件状态更新：2026-12-04。[专题导读](../../docs/KIMBLE_LAB.md)、[完整书目](../../docs/KIMBLE_BIBLIOGRAPHY.md)和[代码与资料](../../docs/KIMBLE_RESOURCES.md)提供可读入口。本目录提供合并书目、资料出处和[逐条全文清单](FULLTEXT_STATUS.md)。`fulltext/` 是本地阅读缓存，已排除 Git 跟踪；GitHub 不分发整批 PDF、视频或第三方软件副本。
 
 ## 覆盖范围
 
@@ -19,7 +19,7 @@
 
 | 本地文件 | 原始来源及说明 |
 | --- | --- |
-| [FULLTEXT_STATUS.md](FULLTEXT_STATUS.md) / [fulltext-status.json](fulltext-status.json) | 2026-12-03 逐条文件清单：来源、版本、主文件/补充/勘误分类、大小与哈希、阅读范围和未取得记录；保留旧快照原样 |
+| [FULLTEXT_STATUS.md](FULLTEXT_STATUS.md) / [fulltext-status.json](fulltext-status.json) | 2026-12-04 逐条文件清单：来源、版本、主文件/补充/勘误分类、大小与哈希、阅读范围和未取得记录；保留旧快照原样 |
 | combined.json（公开版未附） / combined.bib（公开版未附） | [官方作者 feed](https://feeds.library.caltech.edu/people/Kimble-H-J/)；原始书目与摘要，未改写字段 |
 | publications_newest.xml（公开版未附） | [旧实验室出版清单](https://www.its.caltech.edu/~qoptics/publications_newest.xml)，原样保存 |
 | extra-single-photon.json（公开版未附） | [Crossref 10.1080/09500349708231869](https://api.crossref.org/works/10.1080/09500349708231869)，用于确认旧站新增记录的题名、作者与发表信息 |

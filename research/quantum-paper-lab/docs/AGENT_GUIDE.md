@@ -8,6 +8,20 @@
 
 Kimble 文件取得情况从[全文清单](../references/kimble/FULLTEXT_STATUS.md)（`kimble-fulltext-status`）进入；逐条 JSON 使用原书目的稳定 ID，文件保存与正文阅读分别记录。新增[1995 条件相移](kimble/conditional-phase-shifts-1995.md)（`kimble-conditional-phase-shifts-1995`）已读正式版全部四页。
 
+## 用中文查 Kimble 原文
+
+在研究目录运行下例，可从主题词找到书目 ID、题名和原始 PDF。也可以把“量子跳跃”换成“散粒噪声”“光学双稳态”或“共振荧光”。需要引用时看同条记录的 `doi`，判断阅读范围时看 `reading_level` 和 `reading_document_ids`。
+
+```sh
+jq -r --arg term '量子跳跃' --slurpfile ft references/kimble/fulltext-status.json '
+  ($ft[0].records | INDEX(.source_id)) as $by_id
+  | .topics[] | select(.id == "kimble-lab") | .relations[]
+  | select(.reason | contains($term)) | $by_id[.id]
+  | . as $paper | .files[] | select(.role == "main")
+  | [$paper.bibliography_id, $paper.title, .url] | @tsv
+' catalog/knowledge.json
+```
+
 ## 找 AI 与量子计算论文
 
 打开[逐篇书目](AI_QUANTUM_PAPERS.md)，按任务查方法、原文和本地对照。程序从 [knowledge.json](../catalog/knowledge.json) 的 `ai-quantum-papers`、`ai-quantum-context` 两个主题读取 `relations`。每条关系用 `catalog` 和 `id` 定位一篇论文。若 `catalog` 为 `papers`，查 `catalog/papers.json` 的 `papers[]`；若为 `sources`，查 `catalog/knowledge.json` 的 `sources[]`。`task_ids` 包含适用任务，`reason` 说明文章用什么方法解决什么问题，`document_ids` 指向本地解读或实验报告。实现进度从 [papers.json](../catalog/papers.json) 查询，运行和指标沿该条的 `experiments` 继续找。

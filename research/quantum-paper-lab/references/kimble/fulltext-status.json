@@ -1,14 +1,15 @@
 {
   "schema_version": 1,
   "checked_at": "2026-12-04",
-  "scope": "257 条书目；1989–2020 年 218 条为本批获取范围，39 条早期背景不在本批。main 表示该出版条目的匹配主文件（含期刊、会议、章节），不保证全部版本已齐，不代表已读或可再分发。",
+  "scope": "获取范围覆盖全部 257 条出版记录，其中 39 条出版于 1989 年以前，218 条出版于 1989–2020 年。按书目记录统计匹配主文件，同一条目的多个版本合并计数。阅读范围沿用逐篇笔记。",
   "path_base": "研究归档的获取记录；公开副本通过每项的 url 查阅原始资料。",
   "counting_rules": [
     "按出版记录统计主文件可得情况；同一记录多个版本只算一条。",
     "文件角色分为 main / supplement / correction / different_paper；单列 SHA-256 去重文件数。",
     "会议摘要只匹配其会议记录，不代替相关期刊正文。",
     "官方扫描件以记录校验和确认归属；未做逐页阅读的材料不标作已读。",
-    "reading_level 来自知识索引，选读及转载阅读不能据此推定已取得完整原版。"
+    "reading_level 来自知识索引，选读及转载阅读不能据此推定已取得完整原版。",
+    "different_paper 标记与本条主文分别发表的材料，包括独立理论论文和作者答复，具体关系见文件 note。"
   ],
   "provenance": [
     {
@@ -26,24 +27,23 @@
   ],
   "summary": {
     "bibliography_records": 257,
-    "requested_records": 218,
+    "requested_records": 257,
     "record_status": {
-      "main_file_saved": 185,
-      "no_main_file": 31,
+      "main_file_saved": 213,
+      "no_main_file": 42,
       "correction_saved": 1,
-      "supplement_only": 1,
-      "background_not_requested": 39
+      "supplement_only": 1
     },
-    "saved_files": 308,
-    "unique_sha256": 306,
+    "saved_files": 338,
+    "unique_sha256": 335,
     "file_roles": {
-      "main": 281,
+      "main": 309,
       "supplement": 23,
-      "correction": 3,
-      "different_paper": 1
+      "correction": 4,
+      "different_paper": 2
     },
     "main_records_by_bibliography_type": {
-      "article": 149,
+      "article": 177,
       "book_section": 32,
       "monograph": 3,
       "teaching_resource": 1
@@ -1500,6 +1500,12 @@
           "checked_at": "2026-12-04",
           "outcome": "rejected_incomplete_article",
           "note": "3 页 PDF 是 Extreme terahertz science（印刷 pp. 16–18）；末页夹带目标论文标题、作者与开头（p. 18），缺后续页，不计作目标全文。"
+        },
+        {
+          "url": "https://api.openalex.org/works/https://doi.org/10.1038/nphoton.2016.259",
+          "status": 200,
+          "checked_at": "2026-12-04",
+          "outcome": "no_pdf_location"
         }
       ],
       "previous_acquisition_status": "no_downloaded_fulltext",
@@ -4516,7 +4522,7 @@
           "status": "saved",
           "acquired_by": "2026-12-04",
           "checked_at": "2026-12-04",
-          "version_note": "IOP 正式版；PDF 共 9 页，含出版封面 1 页与正文印刷 pp. 1–8。沿用原书目 book_section 分类；仅核对文件身份，未通读正文。"
+          "version_note": "IOP 正式版 PDF 共 9 页，封面后为印刷 pp. 1–8，已通读 §§1–7 及两幅图。沿用原书目 book_section 分类。"
         }
       ],
       "attempts": [
@@ -4530,7 +4536,7 @@
           "is_pdf": true,
           "checked_at": "2026-12-04",
           "outcome": "matching_main_saved",
-          "note": "题名、H. Jeff Kimble 署名及 DOI 与书目相符，已保存正式 PDF；尚未通读。"
+          "note": "题名、H. Jeff Kimble 署名及 DOI 与书目相符，已保存正式 PDF；下载时仅确认文件身份。"
         }
       ],
       "previous_acquisition_status": "no_downloaded_fulltext",
@@ -4553,8 +4559,10 @@
       },
       "status": "main_file_saved",
       "source_id": "kimble-publication-7w4yz-vpp20",
-      "reading_level": "bibliography-only",
-      "reading_document_ids": []
+      "reading_level": "full-main-text",
+      "reading_document_ids": [
+        "kimble-neoclassical-light-2009"
+      ]
     },
     {
       "bibliography_id": "authors:jncqb-m3r18",
@@ -7013,6 +7021,12 @@
           "checked_at": "2026-12-04",
           "outcome": "no_pdf_returned",
           "note": "出版社返回 HTTP 403，未取得正文文件。"
+        },
+        {
+          "url": "https://api.openalex.org/works/https://doi.org/10.1126/science.1110603",
+          "status": 200,
+          "checked_at": "2026-12-04",
+          "outcome": "no_pdf_location"
         }
       ],
       "previous_acquisition_status": "no_downloaded_fulltext",
@@ -7091,7 +7105,8 @@
           "identity": "title_in_text",
           "status": "saved",
           "acquired_by": "2026-11-30",
-          "checked_at": "2026-12-03"
+          "checked_at": "2026-12-03",
+          "version_note": "Nature 独立补充，2026-12-04 通读全部四页，包括 Eqs. 1–3、Table I 和 Figs. 1–2。"
         }
       ],
       "attempts": [
@@ -7125,6 +7140,20 @@
           "checked_at": "2026-12-04",
           "outcome": "empty_response",
           "note": "实验室 publications_newest.xml 所列作者分享链接；本次请求返回 HTTP 202、空响应，未取得正文。"
+        },
+        {
+          "url": "https://www.physik.hu-berlin.de/de/nano/lehre/quantenoptik08/KimbleNature2005/%40%40download/file/KimbleNature2008.pdf",
+          "checked_at": "2026-12-04",
+          "outcome": "public_full_text_read_online",
+          "note": "在线选读正式版正文及 Methods，并与 Nature 三幅原图及图注对照。直接下载未取得主文 PDF。"
+        },
+        {
+          "url": "https://api.openalex.org/works/https://doi.org/10.1038/nature03804",
+          "status": 200,
+          "checked_at": "2026-12-04",
+          "outcome": "different_paper",
+          "candidate_url": "https://arxiv.org/pdf/quant-ph/0507065",
+          "note": "此预印本为 Theory of Photon Blockade，独立理论论文。"
         }
       ],
       "previous_acquisition_status": "supplement_only",
@@ -7787,6 +7816,12 @@
           "checked_at": "2026-12-04",
           "outcome": "login_required",
           "note": "书籍下载地址转到 NADLE 登录页面，未取得书籍或目标章节。"
+        },
+        {
+          "url": "https://api.openalex.org/works/https://doi.org/10.1007/s11128-004-3104-2",
+          "status": 200,
+          "checked_at": "2026-12-04",
+          "outcome": "no_pdf_location"
         }
       ],
       "previous_acquisition_status": "no_downloaded_fulltext",
@@ -7918,10 +7953,16 @@
         {
           "url": "https://authors.library.caltech.edu/api/records/vpd8r-7tm37",
           "status": 200
+        },
+        {
+          "url": "https://api.openalex.org/works/https://doi.org/10.1038/429712a",
+          "status": 200,
+          "checked_at": "2026-12-04",
+          "outcome": "no_pdf_location"
         }
       ],
       "previous_acquisition_status": "no_downloaded_fulltext",
-      "checked_at": "2026-12-03",
+      "checked_at": "2026-12-04",
       "record_kind": "article",
       "official_metadata": {
         "source_url": "https://authors.library.caltech.edu/api/records/vpd8r-7tm37",
@@ -9385,6 +9426,12 @@
           "checked_at": "2026-12-04",
           "outcome": "no_pdf_returned",
           "note": "出版社 PDF 路由转到文章或章节页面，返回 HTML；不能按 HTTP 200 计作全文已取得。"
+        },
+        {
+          "url": "https://api.openalex.org/works/https://doi.org/10.1007/978-94-015-1258-9_8",
+          "status": 200,
+          "checked_at": "2026-12-04",
+          "outcome": "no_pdf_location"
         }
       ],
       "previous_acquisition_status": "no_downloaded_fulltext",
@@ -9433,6 +9480,12 @@
           "checked_at": "2026-12-04",
           "outcome": "no_pdf_returned",
           "note": "出版社 PDF 路由转到文章或章节页面，返回 HTML；不能按 HTTP 200 计作全文已取得。"
+        },
+        {
+          "url": "https://api.openalex.org/works/https://doi.org/10.1007/978-1-4419-8907-9_208",
+          "status": 200,
+          "checked_at": "2026-12-04",
+          "outcome": "no_pdf_location"
         }
       ],
       "previous_acquisition_status": "no_downloaded_fulltext",
@@ -9493,6 +9546,12 @@
           "checked_at": "2026-12-04",
           "outcome": "no_pdf_returned",
           "note": "出版社 PDF 路由转到文章或章节页面，返回 HTML；不能按 HTTP 200 计作全文已取得。"
+        },
+        {
+          "url": "https://api.openalex.org/works/https://doi.org/10.1007/978-94-015-1258-9_9",
+          "status": 200,
+          "checked_at": "2026-12-04",
+          "outcome": "no_pdf_location"
         }
       ],
       "previous_acquisition_status": "no_downloaded_fulltext",
@@ -9553,6 +9612,12 @@
           "checked_at": "2026-12-04",
           "outcome": "no_pdf_returned",
           "note": "出版社 PDF 路由转到文章或章节页面，返回 HTML；不能按 HTTP 200 计作全文已取得。"
+        },
+        {
+          "url": "https://api.openalex.org/works/https://doi.org/10.1007/978-1-4419-8907-9_204",
+          "status": 200,
+          "checked_at": "2026-12-04",
+          "outcome": "no_pdf_location"
         }
       ],
       "previous_acquisition_status": "no_downloaded_fulltext",
@@ -9613,6 +9678,12 @@
           "checked_at": "2026-12-04",
           "outcome": "no_pdf_returned",
           "note": "出版社 PDF 路由转到文章或章节页面，返回 HTML；不能按 HTTP 200 计作全文已取得。"
+        },
+        {
+          "url": "https://api.openalex.org/works/https://doi.org/10.1007/978-1-4419-8907-9_3",
+          "status": 200,
+          "checked_at": "2026-12-04",
+          "outcome": "no_pdf_location"
         }
       ],
       "previous_acquisition_status": "no_downloaded_fulltext",
@@ -9661,6 +9732,12 @@
           "checked_at": "2026-12-04",
           "outcome": "no_pdf_returned",
           "note": "出版社 PDF 路由转到文章或章节页面，返回 HTML；不能按 HTTP 200 计作全文已取得。"
+        },
+        {
+          "url": "https://api.openalex.org/works/https://doi.org/10.1007/978-1-4419-8907-9_209",
+          "status": 200,
+          "checked_at": "2026-12-04",
+          "outcome": "no_pdf_location"
         }
       ],
       "previous_acquisition_status": "no_downloaded_fulltext",
@@ -11174,6 +11251,12 @@
           "checked_at": "2026-12-04",
           "outcome": "no_pdf_returned",
           "note": "出版社 PDF 路由转到文章或章节页面，返回 HTML；不能按 HTTP 200 计作全文已取得。"
+        },
+        {
+          "url": "https://api.openalex.org/works/https://doi.org/10.1007/978-3-662-07313-1_23",
+          "status": 200,
+          "checked_at": "2026-12-04",
+          "outcome": "no_pdf_location"
         }
       ],
       "previous_acquisition_status": "no_downloaded_fulltext",
@@ -11222,6 +11305,12 @@
           "checked_at": "2026-12-04",
           "outcome": "no_pdf_returned",
           "note": "出版社 PDF 路由转到文章或章节页面，返回 HTML；不能按 HTTP 200 计作全文已取得。"
+        },
+        {
+          "url": "https://api.openalex.org/works/https://doi.org/10.1007/0-306-47097-7_35",
+          "status": 200,
+          "checked_at": "2026-12-04",
+          "outcome": "no_pdf_location"
         }
       ],
       "previous_acquisition_status": "no_downloaded_fulltext",
@@ -11270,6 +11359,12 @@
           "checked_at": "2026-12-04",
           "outcome": "no_pdf_returned",
           "note": "出版社 PDF 路由转到文章或章节页面，返回 HTML；不能按 HTTP 200 计作全文已取得。"
+        },
+        {
+          "url": "https://api.openalex.org/works/https://doi.org/10.1007/978-94-015-1258-9_10",
+          "status": 200,
+          "checked_at": "2026-12-04",
+          "outcome": "no_pdf_location"
         }
       ],
       "previous_acquisition_status": "no_downloaded_fulltext",
@@ -11874,6 +11969,12 @@
           "checked_at": "2026-12-04",
           "outcome": "no_pdf_returned",
           "note": "出版社 PDF 路由转到文章或章节页面，返回 HTML；不能按 HTTP 200 计作全文已取得。"
+        },
+        {
+          "url": "https://api.openalex.org/works/https://doi.org/10.1007/978-94-017-1454-9_10",
+          "status": 200,
+          "checked_at": "2026-12-04",
+          "outcome": "no_pdf_location"
         }
       ],
       "previous_acquisition_status": "no_downloaded_fulltext",
@@ -11922,6 +12023,12 @@
           "checked_at": "2026-12-04",
           "outcome": "no_pdf_returned",
           "note": "出版社 PDF 路由转到文章或章节页面，返回 HTML；不能按 HTTP 200 计作全文已取得。"
+        },
+        {
+          "url": "https://api.openalex.org/works/https://doi.org/10.1007/3-540-49208-9_34",
+          "status": 200,
+          "checked_at": "2026-12-04",
+          "outcome": "no_pdf_location"
         }
       ],
       "previous_acquisition_status": "no_downloaded_fulltext",
@@ -11982,6 +12089,12 @@
           "checked_at": "2026-12-04",
           "outcome": "no_pdf_returned",
           "note": "出版社 PDF 路由转到文章或章节页面，返回 HTML；不能按 HTTP 200 计作全文已取得。"
+        },
+        {
+          "url": "https://api.openalex.org/works/https://doi.org/10.1007/bfb0104385",
+          "status": 200,
+          "checked_at": "2026-12-04",
+          "outcome": "no_pdf_location"
         }
       ],
       "previous_acquisition_status": "no_downloaded_fulltext",
@@ -12906,6 +13019,12 @@
           "checked_at": "2026-12-04",
           "outcome": "access_denied",
           "note": "ResearchGate 返回 HTTP 403 / Temporarily Unavailable，未取得全文文件。"
+        },
+        {
+          "url": "https://api.openalex.org/works/https://doi.org/10.1098/rsta.1997.0130",
+          "status": 200,
+          "checked_at": "2026-12-04",
+          "outcome": "no_pdf_location"
         }
       ],
       "previous_acquisition_status": "no_downloaded_fulltext",
@@ -13009,6 +13128,12 @@
           "checked_at": "2026-12-04",
           "outcome": "no_pdf_returned",
           "note": "出版社返回 HTTP 403，未取得正文文件。"
+        },
+        {
+          "url": "https://api.openalex.org/works/https://doi.org/10.1080/09500349708231869",
+          "status": 200,
+          "checked_at": "2026-12-04",
+          "outcome": "no_pdf_location"
         }
       ],
       "previous_acquisition_status": "metadata_unavailable",
@@ -13097,6 +13222,12 @@
           "checked_at": "2026-12-04",
           "outcome": "no_pdf_returned",
           "note": "出版社返回 HTTP 403，未取得正文文件。"
+        },
+        {
+          "url": "https://api.openalex.org/works/https://doi.org/10.1080/09500349708231842",
+          "status": 200,
+          "checked_at": "2026-12-04",
+          "outcome": "no_pdf_location"
         }
       ],
       "previous_acquisition_status": "metadata_unavailable",
@@ -13542,6 +13673,12 @@
           "checked_at": "2026-12-04",
           "outcome": "no_pdf_returned",
           "note": "出版社 PDF 路由转到文章或章节页面，返回 HTML；不能按 HTTP 200 计作全文已取得。"
+        },
+        {
+          "url": "https://api.openalex.org/works/https://doi.org/10.1007/978-94-009-0313-5_41",
+          "status": 200,
+          "checked_at": "2026-12-04",
+          "outcome": "no_pdf_location"
         }
       ],
       "previous_acquisition_status": "no_downloaded_fulltext",
@@ -13602,6 +13739,12 @@
           "checked_at": "2026-12-04",
           "outcome": "no_pdf_returned",
           "note": "出版社 PDF 路由转到文章或章节页面，返回 HTML；不能按 HTTP 200 计作全文已取得。"
+        },
+        {
+          "url": "https://api.openalex.org/works/https://doi.org/10.1007/978-1-4757-9742-8_108",
+          "status": 200,
+          "checked_at": "2026-12-04",
+          "outcome": "no_pdf_location"
         }
       ],
       "metadata_error": "SSLError",
@@ -13650,6 +13793,12 @@
           "checked_at": "2026-12-04",
           "outcome": "no_pdf_returned",
           "note": "出版社 PDF 路由转到文章或章节页面，返回 HTML；不能按 HTTP 200 计作全文已取得。"
+        },
+        {
+          "url": "https://api.openalex.org/works/https://doi.org/10.1007/978-1-4757-9742-8_46",
+          "status": 200,
+          "checked_at": "2026-12-04",
+          "outcome": "no_pdf_location"
         }
       ],
       "previous_acquisition_status": "no_downloaded_fulltext",
@@ -13698,6 +13847,12 @@
           "checked_at": "2026-12-04",
           "outcome": "no_pdf_returned",
           "note": "出版社 PDF 路由转到文章或章节页面，返回 HTML；不能按 HTTP 200 计作全文已取得。"
+        },
+        {
+          "url": "https://api.openalex.org/works/https://doi.org/10.1007/978-1-4757-9742-8_25",
+          "status": 200,
+          "checked_at": "2026-12-04",
+          "outcome": "no_pdf_location"
         }
       ],
       "metadata_error": "SSLError",
@@ -15038,6 +15193,12 @@
           "checked_at": "2026-12-04",
           "outcome": "no_pdf_returned",
           "note": "出版社 PDF 路由转到文章或章节页面，返回 HTML；不能按 HTTP 200 计作全文已取得。"
+        },
+        {
+          "url": "https://api.openalex.org/works/https://doi.org/10.1007/bfb0113566",
+          "status": 200,
+          "checked_at": "2026-12-04",
+          "outcome": "no_pdf_location"
         }
       ],
       "previous_acquisition_status": "no_downloaded_fulltext",
@@ -15086,6 +15247,12 @@
           "checked_at": "2026-12-04",
           "outcome": "no_pdf_returned",
           "note": "出版社 PDF 路由转到文章或章节页面，返回 HTML；不能按 HTTP 200 计作全文已取得。"
+        },
+        {
+          "url": "https://api.openalex.org/works/https://doi.org/10.1007/bfb0113567",
+          "status": 200,
+          "checked_at": "2026-12-04",
+          "outcome": "no_pdf_location"
         }
       ],
       "previous_acquisition_status": "no_downloaded_fulltext",
@@ -15134,6 +15301,12 @@
           "checked_at": "2026-12-04",
           "outcome": "no_pdf_returned",
           "note": "出版社 PDF 路由转到文章或章节页面，返回 HTML；不能按 HTTP 200 计作全文已取得。"
+        },
+        {
+          "url": "https://api.openalex.org/works/https://doi.org/10.1007/bf00325015",
+          "status": 200,
+          "checked_at": "2026-12-04",
+          "outcome": "no_pdf_location"
         }
       ],
       "previous_acquisition_status": "no_downloaded_fulltext",
@@ -15182,6 +15355,12 @@
           "checked_at": "2026-12-04",
           "outcome": "no_pdf_returned",
           "note": "出版社 PDF 路由转到文章或章节页面，返回 HTML；不能按 HTTP 200 计作全文已取得。"
+        },
+        {
+          "url": "https://api.openalex.org/works/https://doi.org/10.1007/bf00325016",
+          "status": 200,
+          "checked_at": "2026-12-04",
+          "outcome": "no_pdf_location"
         }
       ],
       "previous_acquisition_status": "no_downloaded_fulltext",
@@ -16040,6 +16219,12 @@
           "checked_at": "2026-12-04",
           "outcome": "no_pdf_returned",
           "note": "出版社 PDF 路由转到文章或章节页面，返回 HTML；不能按 HTTP 200 计作全文已取得。"
+        },
+        {
+          "url": "https://api.openalex.org/works/https://doi.org/10.1007/978-1-4613-0847-8_161",
+          "status": 200,
+          "checked_at": "2026-12-04",
+          "outcome": "no_pdf_location"
         }
       ],
       "previous_acquisition_status": "no_downloaded_fulltext",
@@ -16100,6 +16285,12 @@
           "checked_at": "2026-12-04",
           "outcome": "no_pdf_returned",
           "note": "出版社 PDF 路由转到文章或章节页面，返回 HTML；不能按 HTTP 200 计作全文已取得。"
+        },
+        {
+          "url": "https://api.openalex.org/works/https://doi.org/10.1007/978-1-4613-0847-8_185",
+          "status": 200,
+          "checked_at": "2026-12-04",
+          "outcome": "no_pdf_location"
         }
       ],
       "previous_acquisition_status": "no_downloaded_fulltext",
@@ -16407,6 +16598,12 @@
           "checked_at": "2026-12-04",
           "outcome": "no_pdf_returned",
           "note": "出版社 PDF 路由转到文章或章节页面，返回 HTML；不能按 HTTP 200 计作全文已取得。"
+        },
+        {
+          "url": "https://api.openalex.org/works/https://doi.org/10.1007/978-1-4757-6574-8_4",
+          "status": 200,
+          "checked_at": "2026-12-04",
+          "outcome": "no_pdf_location"
         }
       ],
       "previous_acquisition_status": "no_downloaded_fulltext",
@@ -16455,6 +16652,12 @@
           "checked_at": "2026-12-04",
           "outcome": "no_pdf_returned",
           "note": "出版社 PDF 路由转到文章或章节页面，返回 HTML；不能按 HTTP 200 计作全文已取得。"
+        },
+        {
+          "url": "https://api.openalex.org/works/https://doi.org/10.1007/978-1-4613-0847-8_110",
+          "status": 200,
+          "checked_at": "2026-12-04",
+          "outcome": "no_pdf_location"
         }
       ],
       "previous_acquisition_status": "no_downloaded_fulltext",
@@ -16488,12 +16691,35 @@
       "period": "pre-1989",
       "record_url": "https://authors.library.caltech.edu/records/v0qcx-q5k57",
       "doi": "10.1103/PhysRevA.38.4931",
-      "files": [],
-      "attempts": [],
+      "files": [
+        {
+          "name": "PERpra88.pdf",
+          "url": "https://authors.library.caltech.edu/api/records/v0qcx-q5k57/files/PERpra88.pdf/content",
+          "expected_checksum": "md5:e4d23f1d97d2ae152021509e34645cfc",
+          "acquired": "downloaded",
+          "bytes": 728876,
+          "sha256": "235a5d83d8dbab97c53d2b7e73f21f09a7ccbd2ea984b169e5c8fcb50c8bb253",
+          "md5": "e4d23f1d97d2ae152021509e34645cfc",
+          "pages": 4,
+          "role": "main",
+          "identity": "first_page_and_repository_checksum",
+          "status": "saved",
+          "acquired_by": "2026-12-04",
+          "checked_at": "2026-12-04"
+        }
+      ],
+      "attempts": [
+        {
+          "url": "https://authors.library.caltech.edu/api/records/v0qcx-q5k57/files",
+          "status": 200,
+          "checked_at": "2026-12-04",
+          "outcome": "files_listed"
+        }
+      ],
       "previous_acquisition_status": "background_not_requested",
-      "checked_at": "2026-12-03",
+      "checked_at": "2026-12-04",
       "record_kind": "article",
-      "status": "background_not_requested",
+      "status": "main_file_saved",
       "source_id": "kimble-publication-v0qcx-q5k57",
       "reading_level": "bibliography-only",
       "reading_document_ids": []
@@ -16506,12 +16732,53 @@
       "period": "pre-1989",
       "record_url": "https://authors.library.caltech.edu/records/g0nkk-hkp90",
       "doi": "10.1103/PhysRevLett.61.19",
-      "files": [],
-      "attempts": [],
+      "files": [
+        {
+          "name": "SIMprl88disc.pdf",
+          "url": "https://authors.library.caltech.edu/api/records/g0nkk-hkp90/files/SIMprl88disc.pdf/content",
+          "expected_checksum": "md5:b8d51c74b45452c3cedc6a7a3f1f4f6b",
+          "acquired": "downloaded",
+          "bytes": 167479,
+          "sha256": "3bf6029b474e769d3ff6c78baf2a3bbee128032f27573c1a3751e585f3224f1c",
+          "md5": "b8d51c74b45452c3cedc6a7a3f1f4f6b",
+          "pages": 1,
+          "role": "different_paper",
+          "identity": "first_page_and_repository_checksum",
+          "status": "saved",
+          "acquired_by": "2026-12-04",
+          "checked_at": "2026-12-04",
+          "note": "Simon 等人于 1989 年对评论的答复，与本条 1988 年几何相位实验分别刊出。",
+          "related_bibliography_id": "authors:42xtt-ty743",
+          "related_source_id": "kimble-publication-42xtt-ty743"
+        },
+        {
+          "name": "SIMprl88.pdf",
+          "url": "https://authors.library.caltech.edu/api/records/g0nkk-hkp90/files/SIMprl88.pdf/content",
+          "expected_checksum": "md5:c6c207217b68f302a238402b7c463903",
+          "acquired": "downloaded",
+          "bytes": 707185,
+          "sha256": "077812a3da54c90e4f154f3627e937f45d99a83c4ac68134c0ef4d170156c374",
+          "md5": "c6c207217b68f302a238402b7c463903",
+          "pages": 4,
+          "role": "main",
+          "identity": "first_page_and_repository_checksum",
+          "status": "saved",
+          "acquired_by": "2026-12-04",
+          "checked_at": "2026-12-04"
+        }
+      ],
+      "attempts": [
+        {
+          "url": "https://authors.library.caltech.edu/api/records/g0nkk-hkp90/files",
+          "status": 200,
+          "checked_at": "2026-12-04",
+          "outcome": "files_listed"
+        }
+      ],
       "previous_acquisition_status": "background_not_requested",
-      "checked_at": "2026-12-03",
+      "checked_at": "2026-12-04",
       "record_kind": "article",
-      "status": "background_not_requested",
+      "status": "main_file_saved",
       "source_id": "kimble-publication-g0nkk-hkp90",
       "reading_level": "bibliography-only",
       "reading_document_ids": []
@@ -16524,12 +16791,35 @@
       "period": "pre-1989",
       "record_url": "https://authors.library.caltech.edu/records/s4cb3-sc308",
       "doi": null,
-      "files": [],
-      "attempts": [],
+      "files": [
+        {
+          "name": "XIAol88.pdf",
+          "url": "https://authors.library.caltech.edu/api/records/s4cb3-sc308/files/XIAol88.pdf/content",
+          "expected_checksum": "md5:dd51521538017e7f670bde4f48fdcf7d",
+          "acquired": "downloaded",
+          "bytes": 452532,
+          "sha256": "602cb28db0d08f0f77aca9307303158b0caa5cbb30f042c4361686095449f2ff",
+          "md5": "dd51521538017e7f670bde4f48fdcf7d",
+          "pages": 3,
+          "role": "main",
+          "identity": "first_page_and_repository_checksum",
+          "status": "saved",
+          "acquired_by": "2026-12-04",
+          "checked_at": "2026-12-04"
+        }
+      ],
+      "attempts": [
+        {
+          "url": "https://authors.library.caltech.edu/api/records/s4cb3-sc308/files",
+          "status": 200,
+          "checked_at": "2026-12-04",
+          "outcome": "files_listed"
+        }
+      ],
       "previous_acquisition_status": "background_not_requested",
-      "checked_at": "2026-12-03",
+      "checked_at": "2026-12-04",
       "record_kind": "article",
-      "status": "background_not_requested",
+      "status": "main_file_saved",
       "source_id": "kimble-publication-s4cb3-sc308",
       "reading_level": "bibliography-only",
       "reading_document_ids": []
@@ -16543,11 +16833,30 @@
       "record_url": "https://authors.library.caltech.edu/records/axr1p-yq436",
       "doi": "10.1007/978-1-4899-2548-0_16",
       "files": [],
-      "attempts": [],
+      "attempts": [
+        {
+          "url": "https://authors.library.caltech.edu/api/records/axr1p-yq436/files",
+          "status": 403,
+          "checked_at": "2026-12-04",
+          "outcome": "access_denied"
+        },
+        {
+          "url": "https://api.openalex.org/works/https://doi.org/10.1007/978-1-4899-2548-0_16",
+          "status": 200,
+          "checked_at": "2026-12-04",
+          "outcome": "no_pdf_location"
+        },
+        {
+          "url": "https://link.springer.com/content/pdf/10.1007/978-1-4899-2548-0_16.pdf",
+          "status": 200,
+          "checked_at": "2026-12-04",
+          "outcome": "html_not_pdf"
+        }
+      ],
       "previous_acquisition_status": "background_not_requested",
-      "checked_at": "2026-12-03",
+      "checked_at": "2026-12-04",
       "record_kind": "book_section",
-      "status": "background_not_requested",
+      "status": "no_main_file",
       "source_id": "kimble-publication-axr1p-yq436",
       "reading_level": "bibliography-only",
       "reading_document_ids": []
@@ -16560,12 +16869,35 @@
       "period": "pre-1989",
       "record_url": "https://authors.library.caltech.edu/records/2xhbf-kzw17",
       "doi": "10.1103/PhysRevA.36.3248",
-      "files": [],
-      "attempts": [],
+      "files": [
+        {
+          "name": "OROpra87.pdf",
+          "url": "https://authors.library.caltech.edu/api/records/2xhbf-kzw17/files/OROpra87.pdf/content",
+          "expected_checksum": "md5:299fb8a6ef77b7d386fc7847caa312c0",
+          "acquired": "downloaded",
+          "bytes": 747186,
+          "sha256": "02c72ae2583e8a771b4c93396ff64d8e7a7fe1963fee0f4cf66f55fe04614600",
+          "md5": "299fb8a6ef77b7d386fc7847caa312c0",
+          "pages": 5,
+          "role": "main",
+          "identity": "first_page_and_repository_checksum",
+          "status": "saved",
+          "acquired_by": "2026-12-04",
+          "checked_at": "2026-12-04"
+        }
+      ],
+      "attempts": [
+        {
+          "url": "https://authors.library.caltech.edu/api/records/2xhbf-kzw17/files",
+          "status": 200,
+          "checked_at": "2026-12-04",
+          "outcome": "files_listed"
+        }
+      ],
       "previous_acquisition_status": "background_not_requested",
-      "checked_at": "2026-12-03",
+      "checked_at": "2026-12-04",
       "record_kind": "article",
-      "status": "background_not_requested",
+      "status": "main_file_saved",
       "source_id": "kimble-publication-2xhbf-kzw17",
       "reading_level": "bibliography-only",
       "reading_document_ids": []
@@ -16578,12 +16910,35 @@
       "period": "pre-1989",
       "record_url": "https://authors.library.caltech.edu/records/tstht-1mv94",
       "doi": null,
-      "files": [],
-      "attempts": [],
+      "files": [
+        {
+          "name": "OROjosab87.pdf",
+          "url": "https://authors.library.caltech.edu/api/records/tstht-1mv94/files/OROjosab87.pdf/content",
+          "expected_checksum": "md5:a5658fe1c00511c7753a919e95936824",
+          "acquired": "downloaded",
+          "bytes": 1556640,
+          "sha256": "37f2ab04ed48d022d4538ea3281ba000c68208de3de01d3ee1492da594e75842",
+          "md5": "a5658fe1c00511c7753a919e95936824",
+          "pages": 11,
+          "role": "main",
+          "identity": "first_page_and_repository_checksum",
+          "status": "saved",
+          "acquired_by": "2026-12-04",
+          "checked_at": "2026-12-04"
+        }
+      ],
+      "attempts": [
+        {
+          "url": "https://authors.library.caltech.edu/api/records/tstht-1mv94/files",
+          "status": 200,
+          "checked_at": "2026-12-04",
+          "outcome": "files_listed"
+        }
+      ],
       "previous_acquisition_status": "background_not_requested",
-      "checked_at": "2026-12-03",
+      "checked_at": "2026-12-04",
       "record_kind": "article",
-      "status": "background_not_requested",
+      "status": "main_file_saved",
       "source_id": "kimble-publication-tstht-1mv94",
       "reading_level": "bibliography-only",
       "reading_document_ids": []
@@ -16596,12 +16951,35 @@
       "period": "pre-1989",
       "record_url": "https://authors.library.caltech.edu/records/dxqx3-6ja39",
       "doi": null,
-      "files": [],
-      "attempts": [],
+      "files": [
+        {
+          "name": "XIAjosab87.pdf",
+          "url": "https://authors.library.caltech.edu/api/records/dxqx3-6ja39/files/XIAjosab87.pdf/content",
+          "expected_checksum": "md5:cefe1fc0907b5853d855313ba8e2f918",
+          "acquired": "downloaded",
+          "bytes": 542855,
+          "sha256": "1c56de6c4956b7f2d63f7431cb6e27fbe6e7621d67c596fff2d7640815dac31f",
+          "md5": "cefe1fc0907b5853d855313ba8e2f918",
+          "pages": 5,
+          "role": "main",
+          "identity": "first_page_and_repository_checksum",
+          "status": "saved",
+          "acquired_by": "2026-12-04",
+          "checked_at": "2026-12-04"
+        }
+      ],
+      "attempts": [
+        {
+          "url": "https://authors.library.caltech.edu/api/records/dxqx3-6ja39/files",
+          "status": 200,
+          "checked_at": "2026-12-04",
+          "outcome": "files_listed"
+        }
+      ],
       "previous_acquisition_status": "background_not_requested",
-      "checked_at": "2026-12-03",
+      "checked_at": "2026-12-04",
       "record_kind": "article",
-      "status": "background_not_requested",
+      "status": "main_file_saved",
       "source_id": "kimble-publication-dxqx3-6ja39",
       "reading_level": "bibliography-only",
       "reading_document_ids": []
@@ -16614,12 +16992,35 @@
       "period": "pre-1989",
       "record_url": "https://authors.library.caltech.edu/records/yafgq-8t745",
       "doi": null,
-      "files": [],
-      "attempts": [],
+      "files": [
+        {
+          "name": "WULjosab87.pdf",
+          "url": "https://authors.library.caltech.edu/api/records/yafgq-8t745/files/WULjosab87.pdf/content",
+          "expected_checksum": "md5:d7bac31943dd496889acfc5e5fedc0d5",
+          "acquired": "downloaded",
+          "bytes": 1584909,
+          "sha256": "0e1ea002930e22831bfec6c86f27e248ba5f1d1de42105bb6c7ddeae0fa62681",
+          "md5": "d7bac31943dd496889acfc5e5fedc0d5",
+          "pages": 11,
+          "role": "main",
+          "identity": "first_page_and_repository_checksum",
+          "status": "saved",
+          "acquired_by": "2026-12-04",
+          "checked_at": "2026-12-04"
+        }
+      ],
+      "attempts": [
+        {
+          "url": "https://authors.library.caltech.edu/api/records/yafgq-8t745/files",
+          "status": 200,
+          "checked_at": "2026-12-04",
+          "outcome": "files_listed"
+        }
+      ],
       "previous_acquisition_status": "background_not_requested",
-      "checked_at": "2026-12-03",
+      "checked_at": "2026-12-04",
       "record_kind": "article",
-      "status": "background_not_requested",
+      "status": "main_file_saved",
       "source_id": "kimble-publication-yafgq-8t745",
       "reading_level": "bibliography-only",
       "reading_document_ids": []
@@ -16632,12 +17033,35 @@
       "period": "pre-1989",
       "record_url": "https://authors.library.caltech.edu/records/9w170-92606",
       "doi": "10.1103/PhysRevLett.59.278",
-      "files": [],
-      "attempts": [],
+      "files": [
+        {
+          "name": "XIAprl87.pdf",
+          "url": "https://authors.library.caltech.edu/api/records/9w170-92606/files/XIAprl87.pdf/content",
+          "expected_checksum": "md5:5eca5d93298bfcee76d410b768a3ace0",
+          "acquired": "downloaded",
+          "bytes": 627038,
+          "sha256": "e058d882bd5551b9a6ba621adf9c1ad5a3f5a276f8cfabd97e7bd5c17cd9e928",
+          "md5": "5eca5d93298bfcee76d410b768a3ace0",
+          "pages": 4,
+          "role": "main",
+          "identity": "first_page_and_repository_checksum",
+          "status": "saved",
+          "acquired_by": "2026-12-04",
+          "checked_at": "2026-12-04"
+        }
+      ],
+      "attempts": [
+        {
+          "url": "https://authors.library.caltech.edu/api/records/9w170-92606/files",
+          "status": 200,
+          "checked_at": "2026-12-04",
+          "outcome": "files_listed"
+        }
+      ],
       "previous_acquisition_status": "background_not_requested",
-      "checked_at": "2026-12-03",
+      "checked_at": "2026-12-04",
       "record_kind": "article",
-      "status": "background_not_requested",
+      "status": "main_file_saved",
       "source_id": "kimble-publication-9w170-92606",
       "reading_level": "bibliography-only",
       "reading_document_ids": []
@@ -16650,12 +17074,35 @@
       "period": "pre-1989",
       "record_url": "https://authors.library.caltech.edu/records/g12w3-bj761",
       "doi": "10.1103/PhysRevLett.59.198",
-      "files": [],
-      "attempts": [],
+      "files": [
+        {
+          "name": "RAIprl87.pdf",
+          "url": "https://authors.library.caltech.edu/api/records/g12w3-bj761/files/RAIprl87.pdf/content",
+          "expected_checksum": "md5:106e37632f62af1c7eab5f0a37e61fe2",
+          "acquired": "downloaded",
+          "bytes": 643874,
+          "sha256": "380f05cdad00751f2429befb327b8278bf7c18d54016f0b49aa770d401056695",
+          "md5": "106e37632f62af1c7eab5f0a37e61fe2",
+          "pages": 4,
+          "role": "main",
+          "identity": "first_page_and_repository_checksum",
+          "status": "saved",
+          "acquired_by": "2026-12-04",
+          "checked_at": "2026-12-04"
+        }
+      ],
+      "attempts": [
+        {
+          "url": "https://authors.library.caltech.edu/api/records/g12w3-bj761/files",
+          "status": 200,
+          "checked_at": "2026-12-04",
+          "outcome": "files_listed"
+        }
+      ],
       "previous_acquisition_status": "background_not_requested",
-      "checked_at": "2026-12-03",
+      "checked_at": "2026-12-04",
       "record_kind": "article",
-      "status": "background_not_requested",
+      "status": "main_file_saved",
       "source_id": "kimble-publication-g12w3-bj761",
       "reading_level": "bibliography-only",
       "reading_document_ids": []
@@ -16668,12 +17115,35 @@
       "period": "pre-1989",
       "record_url": "https://authors.library.caltech.edu/records/k9sqf-t6p85",
       "doi": "10.1103/PhysRevA.35.3832",
-      "files": [],
-      "attempts": [],
+      "files": [
+        {
+          "name": "XIApra87.pdf",
+          "url": "https://authors.library.caltech.edu/api/records/k9sqf-t6p85/files/XIApra87.pdf/content",
+          "expected_checksum": "md5:c9cf6d3776562cb24e599e6ed8346814",
+          "acquired": "downloaded",
+          "bytes": 1365764,
+          "sha256": "b4354f48e97aaba3031bc998363c8ccb52bef60e118f25dec48bae09e314ef38",
+          "md5": "c9cf6d3776562cb24e599e6ed8346814",
+          "pages": 12,
+          "role": "main",
+          "identity": "first_page_and_repository_checksum",
+          "status": "saved",
+          "acquired_by": "2026-12-04",
+          "checked_at": "2026-12-04"
+        }
+      ],
+      "attempts": [
+        {
+          "url": "https://authors.library.caltech.edu/api/records/k9sqf-t6p85/files",
+          "status": 200,
+          "checked_at": "2026-12-04",
+          "outcome": "files_listed"
+        }
+      ],
       "previous_acquisition_status": "background_not_requested",
-      "checked_at": "2026-12-03",
+      "checked_at": "2026-12-04",
       "record_kind": "article",
-      "status": "background_not_requested",
+      "status": "main_file_saved",
       "source_id": "kimble-publication-k9sqf-t6p85",
       "reading_level": "bibliography-only",
       "reading_document_ids": []
@@ -16687,11 +17157,30 @@
       "record_url": "https://authors.library.caltech.edu/records/7kmtj-gz876",
       "doi": "10.1007/3-540-18035-4_59",
       "files": [],
-      "attempts": [],
+      "attempts": [
+        {
+          "url": "https://authors.library.caltech.edu/api/records/7kmtj-gz876/files",
+          "status": 403,
+          "checked_at": "2026-12-04",
+          "outcome": "access_denied"
+        },
+        {
+          "url": "https://api.openalex.org/works/https://doi.org/10.1007/3-540-18035-4_59",
+          "status": 200,
+          "checked_at": "2026-12-04",
+          "outcome": "no_pdf_location"
+        },
+        {
+          "url": "https://link.springer.com/content/pdf/10.1007/3-540-18035-4_59.pdf",
+          "status": 200,
+          "checked_at": "2026-12-04",
+          "outcome": "html_not_pdf"
+        }
+      ],
       "previous_acquisition_status": "background_not_requested",
-      "checked_at": "2026-12-03",
+      "checked_at": "2026-12-04",
       "record_kind": "book_section",
-      "status": "background_not_requested",
+      "status": "no_main_file",
       "source_id": "kimble-publication-7kmtj-gz876",
       "reading_level": "bibliography-only",
       "reading_document_ids": []
@@ -16705,11 +17194,30 @@
       "record_url": "https://authors.library.caltech.edu/records/5b4xc-4w644",
       "doi": "10.1007/978-3-540-47973-4_36",
       "files": [],
-      "attempts": [],
+      "attempts": [
+        {
+          "url": "https://authors.library.caltech.edu/api/records/5b4xc-4w644/files",
+          "status": 403,
+          "checked_at": "2026-12-04",
+          "outcome": "access_denied"
+        },
+        {
+          "url": "https://api.openalex.org/works/https://doi.org/10.1007/978-3-540-47973-4_36",
+          "status": 200,
+          "checked_at": "2026-12-04",
+          "outcome": "no_pdf_location"
+        },
+        {
+          "url": "https://link.springer.com/content/pdf/10.1007/978-3-540-47973-4_36.pdf",
+          "status": 200,
+          "checked_at": "2026-12-04",
+          "outcome": "html_not_pdf"
+        }
+      ],
       "previous_acquisition_status": "background_not_requested",
-      "checked_at": "2026-12-03",
+      "checked_at": "2026-12-04",
       "record_kind": "book_section",
-      "status": "background_not_requested",
+      "status": "no_main_file",
       "source_id": "kimble-publication-5b4xc-4w644",
       "reading_level": "bibliography-only",
       "reading_document_ids": []
@@ -16722,12 +17230,35 @@
       "period": "pre-1989",
       "record_url": "https://authors.library.caltech.edu/records/hqdv9-6nc92",
       "doi": "10.1103/PhysRevLett.57.2520",
-      "files": [],
-      "attempts": [],
+      "files": [
+        {
+          "name": "WULprl86.pdf",
+          "url": "https://authors.library.caltech.edu/api/records/hqdv9-6nc92/files/WULprl86.pdf/content",
+          "expected_checksum": "md5:c86ba49d0cef0a6a0e8d6a643cd2421f",
+          "acquired": "downloaded",
+          "bytes": 964872,
+          "sha256": "857d7e42a0b70bedcfd6c8d873f9afea11fd61879862251923ff6f99eba8eb92",
+          "md5": "c86ba49d0cef0a6a0e8d6a643cd2421f",
+          "pages": 4,
+          "role": "main",
+          "identity": "first_page_and_repository_checksum",
+          "status": "saved",
+          "acquired_by": "2026-12-04",
+          "checked_at": "2026-12-04"
+        }
+      ],
+      "attempts": [
+        {
+          "url": "https://authors.library.caltech.edu/api/records/hqdv9-6nc92/files",
+          "status": 200,
+          "checked_at": "2026-12-04",
+          "outcome": "files_listed"
+        }
+      ],
       "previous_acquisition_status": "background_not_requested",
-      "checked_at": "2026-12-03",
+      "checked_at": "2026-12-04",
       "record_kind": "article",
-      "status": "background_not_requested",
+      "status": "main_file_saved",
       "source_id": "kimble-publication-hqdv9-6nc92",
       "reading_level": "full-main-text",
       "reading_document_ids": [
@@ -16742,12 +17273,35 @@
       "period": "pre-1989",
       "record_url": "https://authors.library.caltech.edu/records/2fedp-zkr74",
       "doi": "10.1103/PhysRevA.34.3190",
-      "files": [],
-      "attempts": [],
+      "files": [
+        {
+          "name": "KIMpra86.pdf",
+          "url": "https://authors.library.caltech.edu/api/records/2fedp-zkr74/files/KIMpra86.pdf/content",
+          "expected_checksum": "md5:7d8015de32a445d27f9bce6f8ed9f96d",
+          "acquired": "downloaded",
+          "bytes": 1374335,
+          "sha256": "ae5a06f47a74cf60f1e8b81111c7cabecb464ff956d301d6ebef82008470079f",
+          "md5": "7d8015de32a445d27f9bce6f8ed9f96d",
+          "pages": 6,
+          "role": "main",
+          "identity": "first_page_and_repository_checksum",
+          "status": "saved",
+          "acquired_by": "2026-12-04",
+          "checked_at": "2026-12-04"
+        }
+      ],
+      "attempts": [
+        {
+          "url": "https://authors.library.caltech.edu/api/records/2fedp-zkr74/files",
+          "status": 200,
+          "checked_at": "2026-12-04",
+          "outcome": "files_listed"
+        }
+      ],
       "previous_acquisition_status": "background_not_requested",
-      "checked_at": "2026-12-03",
+      "checked_at": "2026-12-04",
       "record_kind": "article",
-      "status": "background_not_requested",
+      "status": "main_file_saved",
       "source_id": "kimble-publication-2fedp-zkr74",
       "reading_level": "bibliography-only",
       "reading_document_ids": []
@@ -16761,11 +17315,30 @@
       "record_url": "https://authors.library.caltech.edu/records/s8bpe-dbt33",
       "doi": "10.1007/978-3-642-46580-2_82",
       "files": [],
-      "attempts": [],
+      "attempts": [
+        {
+          "url": "https://authors.library.caltech.edu/api/records/s8bpe-dbt33/files",
+          "status": 403,
+          "checked_at": "2026-12-04",
+          "outcome": "access_denied"
+        },
+        {
+          "url": "https://api.openalex.org/works/https://doi.org/10.1007/978-3-642-46580-2_82",
+          "status": 200,
+          "checked_at": "2026-12-04",
+          "outcome": "no_pdf_location"
+        },
+        {
+          "url": "https://link.springer.com/content/pdf/10.1007/978-3-642-46580-2_82.pdf",
+          "status": 200,
+          "checked_at": "2026-12-04",
+          "outcome": "html_not_pdf"
+        }
+      ],
       "previous_acquisition_status": "background_not_requested",
-      "checked_at": "2026-12-03",
+      "checked_at": "2026-12-04",
       "record_kind": "book_section",
-      "status": "background_not_requested",
+      "status": "no_main_file",
       "source_id": "kimble-publication-s8bpe-dbt33",
       "reading_level": "bibliography-only",
       "reading_document_ids": []
@@ -16779,11 +17352,30 @@
       "record_url": "https://authors.library.caltech.edu/records/zy0mz-ys353",
       "doi": "10.1007/978-3-642-71407-8_6",
       "files": [],
-      "attempts": [],
+      "attempts": [
+        {
+          "url": "https://authors.library.caltech.edu/api/records/zy0mz-ys353/files",
+          "status": 403,
+          "checked_at": "2026-12-04",
+          "outcome": "access_denied"
+        },
+        {
+          "url": "https://api.openalex.org/works/https://doi.org/10.1007/978-3-642-71407-8_6",
+          "status": 200,
+          "checked_at": "2026-12-04",
+          "outcome": "no_pdf_location"
+        },
+        {
+          "url": "https://link.springer.com/content/pdf/10.1007/978-3-642-71407-8_6.pdf",
+          "status": 200,
+          "checked_at": "2026-12-04",
+          "outcome": "html_not_pdf"
+        }
+      ],
       "previous_acquisition_status": "background_not_requested",
-      "checked_at": "2026-12-03",
+      "checked_at": "2026-12-04",
       "record_kind": "book_section",
-      "status": "background_not_requested",
+      "status": "no_main_file",
       "source_id": "kimble-publication-zy0mz-ys353",
       "reading_level": "bibliography-only",
       "reading_document_ids": []
@@ -16797,11 +17389,30 @@
       "record_url": "https://authors.library.caltech.edu/records/7ybj8-6vp14",
       "doi": "10.1007/978-3-642-46580-2_81",
       "files": [],
-      "attempts": [],
+      "attempts": [
+        {
+          "url": "https://authors.library.caltech.edu/api/records/7ybj8-6vp14/files",
+          "status": 403,
+          "checked_at": "2026-12-04",
+          "outcome": "access_denied"
+        },
+        {
+          "url": "https://api.openalex.org/works/https://doi.org/10.1007/978-3-642-46580-2_81",
+          "status": 200,
+          "checked_at": "2026-12-04",
+          "outcome": "no_pdf_location"
+        },
+        {
+          "url": "https://link.springer.com/content/pdf/10.1007/978-3-642-46580-2_81.pdf",
+          "status": 200,
+          "checked_at": "2026-12-04",
+          "outcome": "html_not_pdf"
+        }
+      ],
       "previous_acquisition_status": "background_not_requested",
-      "checked_at": "2026-12-03",
+      "checked_at": "2026-12-04",
       "record_kind": "book_section",
-      "status": "background_not_requested",
+      "status": "no_main_file",
       "source_id": "kimble-publication-7ybj8-6vp14",
       "reading_level": "bibliography-only",
       "reading_document_ids": []
@@ -16814,12 +17425,35 @@
       "period": "pre-1989",
       "record_url": "https://authors.library.caltech.edu/records/04f44-pfx83",
       "doi": "10.1103/PhysRevA.31.3686",
-      "files": [],
-      "attempts": [],
+      "files": [
+        {
+          "name": "KIMpra85.pdf",
+          "url": "https://authors.library.caltech.edu/api/records/04f44-pfx83/files/KIMpra85.pdf/content",
+          "expected_checksum": "md5:c54f3bdeb9e0b9507e3d91212106e5db",
+          "acquired": "downloaded",
+          "bytes": 1926545,
+          "sha256": "6c8db94362b5b4cf8e2d4752e267282651e9ad3bf17a16c13e8fb74ac6269bf0",
+          "md5": "c54f3bdeb9e0b9507e3d91212106e5db",
+          "pages": 12,
+          "role": "main",
+          "identity": "first_page_and_repository_checksum",
+          "status": "saved",
+          "acquired_by": "2026-12-04",
+          "checked_at": "2026-12-04"
+        }
+      ],
+      "attempts": [
+        {
+          "url": "https://authors.library.caltech.edu/api/records/04f44-pfx83/files",
+          "status": 200,
+          "checked_at": "2026-12-04",
+          "outcome": "files_listed"
+        }
+      ],
       "previous_acquisition_status": "background_not_requested",
-      "checked_at": "2026-12-03",
+      "checked_at": "2026-12-04",
       "record_kind": "article",
-      "status": "background_not_requested",
+      "status": "main_file_saved",
       "source_id": "kimble-publication-04f44-pfx83",
       "reading_level": "bibliography-only",
       "reading_document_ids": []
@@ -16832,12 +17466,35 @@
       "period": "pre-1989",
       "record_url": "https://authors.library.caltech.edu/records/1re6a-tz880",
       "doi": null,
-      "files": [],
-      "attempts": [],
+      "files": [
+        {
+          "name": "WULjosab85.pdf",
+          "url": "https://authors.library.caltech.edu/api/records/1re6a-tz880/files/WULjosab85.pdf/content",
+          "expected_checksum": "md5:ba1a91790141db4e3b43f34d6bf5a0e3",
+          "acquired": "downloaded",
+          "bytes": 887199,
+          "sha256": "340969d81cbb5e937d40a484b09243c2b1666f41c8eb6fa40035a22e78e81ed5",
+          "md5": "ba1a91790141db4e3b43f34d6bf5a0e3",
+          "pages": 7,
+          "role": "main",
+          "identity": "first_page_and_repository_checksum",
+          "status": "saved",
+          "acquired_by": "2026-12-04",
+          "checked_at": "2026-12-04"
+        }
+      ],
+      "attempts": [
+        {
+          "url": "https://authors.library.caltech.edu/api/records/1re6a-tz880/files",
+          "status": 200,
+          "checked_at": "2026-12-04",
+          "outcome": "files_listed"
+        }
+      ],
       "previous_acquisition_status": "background_not_requested",
-      "checked_at": "2026-12-03",
+      "checked_at": "2026-12-04",
       "record_kind": "article",
-      "status": "background_not_requested",
+      "status": "main_file_saved",
       "source_id": "kimble-publication-1re6a-tz880",
       "reading_level": "bibliography-only",
       "reading_document_ids": []
@@ -16850,12 +17507,35 @@
       "period": "pre-1989",
       "record_url": "https://authors.library.caltech.edu/records/cm07g-ay572",
       "doi": "10.1103/PhysRevLett.54.1023",
-      "files": [],
-      "attempts": [],
+      "files": [
+        {
+          "name": "COOprl85.pdf",
+          "url": "https://authors.library.caltech.edu/api/records/cm07g-ay572/files/COOprl85.pdf/content",
+          "expected_checksum": "md5:e387012970e9ead42867a9bd307ad166",
+          "acquired": "downloaded",
+          "bytes": 596497,
+          "sha256": "58188bc448c990b30404dfca8bbca56717353410f7e017e6d1ee1f7bf0fe14c4",
+          "md5": "e387012970e9ead42867a9bd307ad166",
+          "pages": 4,
+          "role": "main",
+          "identity": "first_page_and_repository_checksum",
+          "status": "saved",
+          "acquired_by": "2026-12-04",
+          "checked_at": "2026-12-04"
+        }
+      ],
+      "attempts": [
+        {
+          "url": "https://authors.library.caltech.edu/api/records/cm07g-ay572/files",
+          "status": 200,
+          "checked_at": "2026-12-04",
+          "outcome": "files_listed"
+        }
+      ],
       "previous_acquisition_status": "background_not_requested",
-      "checked_at": "2026-12-03",
+      "checked_at": "2026-12-04",
       "record_kind": "article",
-      "status": "background_not_requested",
+      "status": "main_file_saved",
       "source_id": "kimble-publication-cm07g-ay572",
       "reading_level": "bibliography-only",
       "reading_document_ids": []
@@ -16868,12 +17548,35 @@
       "period": "pre-1989",
       "record_url": "https://authors.library.caltech.edu/records/w08ar-rrt87",
       "doi": "10.1103/PhysRevLett.53.2547",
-      "files": [],
-      "attempts": [],
+      "files": [
+        {
+          "name": "OROprl84.pdf",
+          "url": "https://authors.library.caltech.edu/api/records/w08ar-rrt87/files/OROprl84.pdf/content",
+          "expected_checksum": "md5:d632fb8e55ff6f5fa3de15ad41c01512",
+          "acquired": "downloaded",
+          "bytes": 768696,
+          "sha256": "09ba1e7756cb173b673779e1a3e2cf12583b1609c34bc353ea5f5672f096e16a",
+          "md5": "d632fb8e55ff6f5fa3de15ad41c01512",
+          "pages": 5,
+          "role": "main",
+          "identity": "first_page_and_repository_checksum",
+          "status": "saved",
+          "acquired_by": "2026-12-04",
+          "checked_at": "2026-12-04"
+        }
+      ],
+      "attempts": [
+        {
+          "url": "https://authors.library.caltech.edu/api/records/w08ar-rrt87/files",
+          "status": 200,
+          "checked_at": "2026-12-04",
+          "outcome": "files_listed"
+        }
+      ],
       "previous_acquisition_status": "background_not_requested",
-      "checked_at": "2026-12-03",
+      "checked_at": "2026-12-04",
       "record_kind": "article",
-      "status": "background_not_requested",
+      "status": "main_file_saved",
       "source_id": "kimble-publication-w08ar-rrt87",
       "reading_level": "bibliography-only",
       "reading_document_ids": []
@@ -16886,12 +17589,35 @@
       "period": "pre-1989",
       "record_url": "https://authors.library.caltech.edu/records/g4s8y-ps451",
       "doi": "10.1103/PhysRevA.30.844",
-      "files": [],
-      "attempts": [],
+      "files": [
+        {
+          "name": "KIMpra84.pdf",
+          "url": "https://authors.library.caltech.edu/api/records/g4s8y-ps451/files/KIMpra84.pdf/content",
+          "expected_checksum": "md5:f4000e2067f186b0b6ed7d199a12f150",
+          "acquired": "downloaded",
+          "bytes": 1073498,
+          "sha256": "99efe5e4b645f246cceef44ed9d07c30a832a839e6a9e4256b5b324a51718ad6",
+          "md5": "f4000e2067f186b0b6ed7d199a12f150",
+          "pages": 7,
+          "role": "main",
+          "identity": "first_page_and_repository_checksum",
+          "status": "saved",
+          "acquired_by": "2026-12-04",
+          "checked_at": "2026-12-04"
+        }
+      ],
+      "attempts": [
+        {
+          "url": "https://authors.library.caltech.edu/api/records/g4s8y-ps451/files",
+          "status": 200,
+          "checked_at": "2026-12-04",
+          "outcome": "files_listed"
+        }
+      ],
       "previous_acquisition_status": "background_not_requested",
-      "checked_at": "2026-12-03",
+      "checked_at": "2026-12-04",
       "record_kind": "article",
-      "status": "background_not_requested",
+      "status": "main_file_saved",
       "source_id": "kimble-publication-g4s8y-ps451",
       "reading_level": "bibliography-only",
       "reading_document_ids": []
@@ -16905,11 +17631,30 @@
       "record_url": "https://authors.library.caltech.edu/records/zsrgy-5fq34",
       "doi": "10.1007/978-1-4757-0605-5_130",
       "files": [],
-      "attempts": [],
+      "attempts": [
+        {
+          "url": "https://authors.library.caltech.edu/api/records/zsrgy-5fq34/files",
+          "status": 403,
+          "checked_at": "2026-12-04",
+          "outcome": "access_denied"
+        },
+        {
+          "url": "https://api.openalex.org/works/https://doi.org/10.1007/978-1-4757-0605-5_130",
+          "status": 200,
+          "checked_at": "2026-12-04",
+          "outcome": "no_pdf_location"
+        },
+        {
+          "url": "https://link.springer.com/content/pdf/10.1007/978-1-4757-0605-5_130.pdf",
+          "status": 200,
+          "checked_at": "2026-12-04",
+          "outcome": "html_not_pdf"
+        }
+      ],
       "previous_acquisition_status": "background_not_requested",
-      "checked_at": "2026-12-03",
+      "checked_at": "2026-12-04",
       "record_kind": "book_section",
-      "status": "background_not_requested",
+      "status": "no_main_file",
       "source_id": "kimble-publication-zsrgy-5fq34",
       "reading_level": "bibliography-only",
       "reading_document_ids": []
@@ -16923,11 +17668,30 @@
       "record_url": "https://authors.library.caltech.edu/records/w78bq-t9c92",
       "doi": "10.1007/978-3-642-46508-6_7",
       "files": [],
-      "attempts": [],
+      "attempts": [
+        {
+          "url": "https://authors.library.caltech.edu/api/records/w78bq-t9c92/files",
+          "status": 403,
+          "checked_at": "2026-12-04",
+          "outcome": "access_denied"
+        },
+        {
+          "url": "https://api.openalex.org/works/https://doi.org/10.1007/978-3-642-46508-6_7",
+          "status": 200,
+          "checked_at": "2026-12-04",
+          "outcome": "no_pdf_location"
+        },
+        {
+          "url": "https://link.springer.com/content/pdf/10.1007/978-3-642-46508-6_7.pdf",
+          "status": 200,
+          "checked_at": "2026-12-04",
+          "outcome": "html_not_pdf"
+        }
+      ],
       "previous_acquisition_status": "background_not_requested",
-      "checked_at": "2026-12-03",
+      "checked_at": "2026-12-04",
       "record_kind": "book_section",
-      "status": "background_not_requested",
+      "status": "no_main_file",
       "source_id": "kimble-publication-w78bq-t9c92",
       "reading_level": "bibliography-only",
       "reading_document_ids": []
@@ -16941,11 +17705,30 @@
       "record_url": "https://authors.library.caltech.edu/records/a5m57-23b84",
       "doi": "10.1007/978-1-4684-4718-7_1",
       "files": [],
-      "attempts": [],
+      "attempts": [
+        {
+          "url": "https://authors.library.caltech.edu/api/records/a5m57-23b84/files",
+          "status": 403,
+          "checked_at": "2026-12-04",
+          "outcome": "access_denied"
+        },
+        {
+          "url": "https://api.openalex.org/works/https://doi.org/10.1007/978-1-4684-4718-7_1",
+          "status": 200,
+          "checked_at": "2026-12-04",
+          "outcome": "no_pdf_location"
+        },
+        {
+          "url": "https://link.springer.com/content/pdf/10.1007/978-1-4684-4718-7_1.pdf",
+          "status": 200,
+          "checked_at": "2026-12-04",
+          "outcome": "html_not_pdf"
+        }
+      ],
       "previous_acquisition_status": "background_not_requested",
-      "checked_at": "2026-12-03",
+      "checked_at": "2026-12-04",
       "record_kind": "book_section",
-      "status": "background_not_requested",
+      "status": "no_main_file",
       "source_id": "kimble-publication-a5m57-23b84",
       "reading_level": "bibliography-only",
       "reading_document_ids": []
@@ -16958,12 +17741,35 @@
       "period": "pre-1989",
       "record_url": "https://authors.library.caltech.edu/records/s0ht9-3sw13",
       "doi": "10.1103/PhysRevA.28.2569",
-      "files": [],
-      "attempts": [],
+      "files": [
+        {
+          "name": "ROSpra83.pdf",
+          "url": "https://authors.library.caltech.edu/api/records/s0ht9-3sw13/files/ROSpra83.pdf/content",
+          "expected_checksum": "md5:6ad4d74b7ef47b6fbec9582288b71b41",
+          "acquired": "downloaded",
+          "bytes": 629742,
+          "sha256": "2fbb2e18a5935dbdf75f3f5b1ae7dfd5b354f3fdecf3373afb42bf5ba45ee786",
+          "md5": "6ad4d74b7ef47b6fbec9582288b71b41",
+          "pages": 4,
+          "role": "main",
+          "identity": "first_page_and_repository_checksum",
+          "status": "saved",
+          "acquired_by": "2026-12-04",
+          "checked_at": "2026-12-04"
+        }
+      ],
+      "attempts": [
+        {
+          "url": "https://authors.library.caltech.edu/api/records/s0ht9-3sw13/files",
+          "status": 200,
+          "checked_at": "2026-12-04",
+          "outcome": "files_listed"
+        }
+      ],
       "previous_acquisition_status": "background_not_requested",
-      "checked_at": "2026-12-03",
+      "checked_at": "2026-12-04",
       "record_kind": "article",
-      "status": "background_not_requested",
+      "status": "main_file_saved",
       "source_id": "kimble-publication-s0ht9-3sw13",
       "reading_level": "bibliography-only",
       "reading_document_ids": []
@@ -16977,11 +17783,30 @@
       "record_url": "https://authors.library.caltech.edu/records/sx58r-f9693",
       "doi": "10.1007/3-540-12305-9_2",
       "files": [],
-      "attempts": [],
+      "attempts": [
+        {
+          "url": "https://authors.library.caltech.edu/api/records/sx58r-f9693/files",
+          "status": 403,
+          "checked_at": "2026-12-04",
+          "outcome": "access_denied"
+        },
+        {
+          "url": "https://api.openalex.org/works/https://doi.org/10.1007/3-540-12305-9_2",
+          "status": 200,
+          "checked_at": "2026-12-04",
+          "outcome": "no_pdf_location"
+        },
+        {
+          "url": "https://link.springer.com/content/pdf/10.1007/3-540-12305-9_2.pdf",
+          "status": 200,
+          "checked_at": "2026-12-04",
+          "outcome": "html_not_pdf"
+        }
+      ],
       "previous_acquisition_status": "background_not_requested",
-      "checked_at": "2026-12-03",
+      "checked_at": "2026-12-04",
       "record_kind": "book_section",
-      "status": "background_not_requested",
+      "status": "no_main_file",
       "source_id": "kimble-publication-sx58r-f9693",
       "reading_level": "bibliography-only",
       "reading_document_ids": []
@@ -16994,12 +17819,51 @@
       "period": "pre-1989",
       "record_url": "https://authors.library.caltech.edu/records/9zsaw-5h828",
       "doi": null,
-      "files": [],
-      "attempts": [],
+      "files": [
+        {
+          "name": "GRAol82.pdf",
+          "url": "https://authors.library.caltech.edu/api/records/9zsaw-5h828/files/GRAol82.pdf/content",
+          "expected_checksum": "md5:80200fa476fafe4194f9667eb6419e5b",
+          "acquired": "downloaded",
+          "bytes": 466888,
+          "sha256": "8c86b28669e9bc88004feddeafd5438bb295eb1736b5da48a2439d27a225e072",
+          "md5": "80200fa476fafe4194f9667eb6419e5b",
+          "pages": 3,
+          "role": "main",
+          "identity": "first_page_and_repository_checksum",
+          "status": "saved",
+          "acquired_by": "2026-12-04",
+          "checked_at": "2026-12-04"
+        },
+        {
+          "name": "GRAol82corr.pdf",
+          "url": "https://authors.library.caltech.edu/api/records/9zsaw-5h828/files/GRAol82corr.pdf/content",
+          "expected_checksum": "md5:869a0cd9516a39113d03f3feaf35323f",
+          "acquired": "downloaded",
+          "bytes": 32511,
+          "sha256": "9b650988e463ef3cb36029e3bafc9d20e4c15024f9660b7cafffdd4a05b78748",
+          "md5": "869a0cd9516a39113d03f3feaf35323f",
+          "pages": 1,
+          "role": "correction",
+          "identity": "first_page_and_repository_checksum",
+          "status": "saved",
+          "acquired_by": "2026-12-04",
+          "checked_at": "2026-12-04",
+          "note": "Grant 与 Kimble 对 1982 年驻波腔双稳态论文的勘误，1983 年刊出。"
+        }
+      ],
+      "attempts": [
+        {
+          "url": "https://authors.library.caltech.edu/api/records/9zsaw-5h828/files",
+          "status": 200,
+          "checked_at": "2026-12-04",
+          "outcome": "files_listed"
+        }
+      ],
       "previous_acquisition_status": "background_not_requested",
-      "checked_at": "2026-12-03",
+      "checked_at": "2026-12-04",
       "record_kind": "article",
-      "status": "background_not_requested",
+      "status": "main_file_saved",
       "source_id": "kimble-publication-9zsaw-5h828",
       "reading_level": "bibliography-only",
       "reading_document_ids": []
@@ -17012,12 +17876,35 @@
       "period": "pre-1989",
       "record_url": "https://authors.library.caltech.edu/records/gzbn7-p0y80",
       "doi": "10.1109/JQE.1980.1070564",
-      "files": [],
-      "attempts": [],
+      "files": [
+        {
+          "name": "KIMieeejqe80b.pdf",
+          "url": "https://authors.library.caltech.edu/api/records/gzbn7-p0y80/files/KIMieeejqe80b.pdf/content",
+          "expected_checksum": "md5:82fb2634a67177c134a2f2a526380210",
+          "acquired": "downloaded",
+          "bytes": 1322386,
+          "sha256": "f6b27b4b583919983f6a9eb57064eabae3811cebd5e917a55ac6c87e6f84e494",
+          "md5": "82fb2634a67177c134a2f2a526380210",
+          "pages": 4,
+          "role": "main",
+          "identity": "first_page_and_repository_checksum",
+          "status": "saved",
+          "acquired_by": "2026-12-04",
+          "checked_at": "2026-12-04"
+        }
+      ],
+      "attempts": [
+        {
+          "url": "https://authors.library.caltech.edu/api/records/gzbn7-p0y80/files",
+          "status": 200,
+          "checked_at": "2026-12-04",
+          "outcome": "files_listed"
+        }
+      ],
       "previous_acquisition_status": "background_not_requested",
-      "checked_at": "2026-12-03",
+      "checked_at": "2026-12-04",
       "record_kind": "article",
-      "status": "background_not_requested",
+      "status": "main_file_saved",
       "source_id": "kimble-publication-gzbn7-p0y80",
       "reading_level": "bibliography-only",
       "reading_document_ids": []
@@ -17030,12 +17917,35 @@
       "period": "pre-1989",
       "record_url": "https://authors.library.caltech.edu/records/e7ahw-1v125",
       "doi": "10.1109/JQE.1980.1070507",
-      "files": [],
-      "attempts": [],
+      "files": [
+        {
+          "name": "KIMieeejqe80a.pdf",
+          "url": "https://authors.library.caltech.edu/api/records/e7ahw-1v125/files/KIMieeejqe80a.pdf/content",
+          "expected_checksum": "md5:0194ea49fe449aced0b99aa2fccdfa47",
+          "acquired": "downloaded",
+          "bytes": 2229803,
+          "sha256": "b3628449b5e72124899309e1db7658c9b9217ea511ccd9046c70ecb2ad641c3e",
+          "md5": "0194ea49fe449aced0b99aa2fccdfa47",
+          "pages": 7,
+          "role": "main",
+          "identity": "first_page_and_repository_checksum",
+          "status": "saved",
+          "acquired_by": "2026-12-04",
+          "checked_at": "2026-12-04"
+        }
+      ],
+      "attempts": [
+        {
+          "url": "https://authors.library.caltech.edu/api/records/e7ahw-1v125/files",
+          "status": 200,
+          "checked_at": "2026-12-04",
+          "outcome": "files_listed"
+        }
+      ],
       "previous_acquisition_status": "background_not_requested",
-      "checked_at": "2026-12-03",
+      "checked_at": "2026-12-04",
       "record_kind": "article",
-      "status": "background_not_requested",
+      "status": "main_file_saved",
       "source_id": "kimble-publication-e7ahw-1v125",
       "reading_level": "bibliography-only",
       "reading_document_ids": []
@@ -17048,12 +17958,35 @@
       "period": "pre-1989",
       "record_url": "https://authors.library.caltech.edu/records/c74h5-tk640",
       "doi": "10.1103/PhysRevA.18.201",
-      "files": [],
-      "attempts": [],
+      "files": [
+        {
+          "name": "KIMpra78.pdf",
+          "url": "https://authors.library.caltech.edu/api/records/c74h5-tk640/files/KIMpra78.pdf/content",
+          "expected_checksum": "md5:72a749ab868082b0bc8c1e9f1904d7af",
+          "acquired": "downloaded",
+          "bytes": 993235,
+          "sha256": "470e53059b7424d3e4ca78329b0f0c9702f2e42d5808d772e0278198e083caa4",
+          "md5": "72a749ab868082b0bc8c1e9f1904d7af",
+          "pages": 7,
+          "role": "main",
+          "identity": "first_page_and_repository_checksum",
+          "status": "saved",
+          "acquired_by": "2026-12-04",
+          "checked_at": "2026-12-04"
+        }
+      ],
+      "attempts": [
+        {
+          "url": "https://authors.library.caltech.edu/api/records/c74h5-tk640/files",
+          "status": 200,
+          "checked_at": "2026-12-04",
+          "outcome": "files_listed"
+        }
+      ],
       "previous_acquisition_status": "background_not_requested",
-      "checked_at": "2026-12-03",
+      "checked_at": "2026-12-04",
       "record_kind": "article",
-      "status": "background_not_requested",
+      "status": "main_file_saved",
       "source_id": "kimble-publication-c74h5-tk640",
       "reading_level": "bibliography-only",
       "reading_document_ids": []
@@ -17067,11 +18000,30 @@
       "record_url": "https://authors.library.caltech.edu/records/y50kk-0sn75",
       "doi": "10.1007/978-1-4757-0665-9_11",
       "files": [],
-      "attempts": [],
+      "attempts": [
+        {
+          "url": "https://authors.library.caltech.edu/api/records/y50kk-0sn75/files",
+          "status": 403,
+          "checked_at": "2026-12-04",
+          "outcome": "access_denied"
+        },
+        {
+          "url": "https://api.openalex.org/works/https://doi.org/10.1007/978-1-4757-0665-9_11",
+          "status": 200,
+          "checked_at": "2026-12-04",
+          "outcome": "no_pdf_location"
+        },
+        {
+          "url": "https://link.springer.com/content/pdf/10.1007/978-1-4757-0665-9_11.pdf",
+          "status": 200,
+          "checked_at": "2026-12-04",
+          "outcome": "html_not_pdf"
+        }
+      ],
       "previous_acquisition_status": "background_not_requested",
-      "checked_at": "2026-12-03",
+      "checked_at": "2026-12-04",
       "record_kind": "book_section",
-      "status": "background_not_requested",
+      "status": "no_main_file",
       "source_id": "kimble-publication-y50kk-0sn75",
       "reading_level": "bibliography-only",
       "reading_document_ids": []
@@ -17084,12 +18036,35 @@
       "period": "pre-1989",
       "record_url": "https://authors.library.caltech.edu/records/ym6p1-qry54",
       "doi": "10.1103/PhysRevLett.39.691",
-      "files": [],
-      "attempts": [],
+      "files": [
+        {
+          "name": "KIMprl77.pdf",
+          "url": "https://authors.library.caltech.edu/api/records/ym6p1-qry54/files/KIMprl77.pdf/content",
+          "expected_checksum": "md5:66f859f84d11bb0e838e2f59b11b0721",
+          "acquired": "downloaded",
+          "bytes": 880386,
+          "sha256": "e64d97fba78b8da8f9348d04720cda868df36050fa32ba0f42afc9ded2379ef8",
+          "md5": "66f859f84d11bb0e838e2f59b11b0721",
+          "pages": 5,
+          "role": "main",
+          "identity": "first_page_and_repository_checksum",
+          "status": "saved",
+          "acquired_by": "2026-12-04",
+          "checked_at": "2026-12-04"
+        }
+      ],
+      "attempts": [
+        {
+          "url": "https://authors.library.caltech.edu/api/records/ym6p1-qry54/files",
+          "status": 200,
+          "checked_at": "2026-12-04",
+          "outcome": "files_listed"
+        }
+      ],
       "previous_acquisition_status": "background_not_requested",
-      "checked_at": "2026-12-03",
+      "checked_at": "2026-12-04",
       "record_kind": "article",
-      "status": "background_not_requested",
+      "status": "main_file_saved",
       "source_id": "kimble-publication-ym6p1-qry54",
       "reading_level": "full-main-text",
       "reading_document_ids": [
@@ -17104,12 +18079,35 @@
       "period": "pre-1989",
       "record_url": "https://authors.library.caltech.edu/records/6twrh-9cv50",
       "doi": "10.1103/PhysRevA.15.689",
-      "files": [],
-      "attempts": [],
+      "files": [
+        {
+          "name": "KIMpra77.pdf",
+          "url": "https://authors.library.caltech.edu/api/records/6twrh-9cv50/files/KIMpra77.pdf/content",
+          "expected_checksum": "md5:80e6b28bce6672b7d8d801f888eb42be",
+          "acquired": "downloaded",
+          "bytes": 1317688,
+          "sha256": "4cbab2e44bb49d1e35edffff40e1a5f7ff46097461d5783e39f2ec741ae9c992",
+          "md5": "80e6b28bce6672b7d8d801f888eb42be",
+          "pages": 11,
+          "role": "main",
+          "identity": "first_page_and_repository_checksum",
+          "status": "saved",
+          "acquired_by": "2026-12-04",
+          "checked_at": "2026-12-04"
+        }
+      ],
+      "attempts": [
+        {
+          "url": "https://authors.library.caltech.edu/api/records/6twrh-9cv50/files",
+          "status": 200,
+          "checked_at": "2026-12-04",
+          "outcome": "files_listed"
+        }
+      ],
       "previous_acquisition_status": "background_not_requested",
-      "checked_at": "2026-12-03",
+      "checked_at": "2026-12-04",
       "record_kind": "article",
-      "status": "background_not_requested",
+      "status": "main_file_saved",
       "source_id": "kimble-publication-6twrh-9cv50",
       "reading_level": "bibliography-only",
       "reading_document_ids": []
@@ -17122,12 +18120,35 @@
       "period": "pre-1989",
       "record_url": "https://authors.library.caltech.edu/records/syfdp-g3q25",
       "doi": "10.1103/PhysRevA.14.788",
-      "files": [],
-      "attempts": [],
+      "files": [
+        {
+          "name": "ABApra76.pdf",
+          "url": "https://authors.library.caltech.edu/api/records/syfdp-g3q25/files/ABApra76.pdf/content",
+          "expected_checksum": "md5:ee6474ab038a2253b02d488d2aef109b",
+          "acquired": "downloaded",
+          "bytes": 1434604,
+          "sha256": "1c3d185f03c9d5cd138eda2fb19fcade7fb8b1543d9d7cb5d3c40274b6aaa112",
+          "md5": "ee6474ab038a2253b02d488d2aef109b",
+          "pages": 9,
+          "role": "main",
+          "identity": "first_page_and_repository_checksum",
+          "status": "saved",
+          "acquired_by": "2026-12-04",
+          "checked_at": "2026-12-04"
+        }
+      ],
+      "attempts": [
+        {
+          "url": "https://authors.library.caltech.edu/api/records/syfdp-g3q25/files",
+          "status": 200,
+          "checked_at": "2026-12-04",
+          "outcome": "files_listed"
+        }
+      ],
       "previous_acquisition_status": "background_not_requested",
-      "checked_at": "2026-12-03",
+      "checked_at": "2026-12-04",
       "record_kind": "article",
-      "status": "background_not_requested",
+      "status": "main_file_saved",
       "source_id": "kimble-publication-syfdp-g3q25",
       "reading_level": "bibliography-only",
       "reading_document_ids": []
@@ -17140,12 +18161,35 @@
       "period": "pre-1989",
       "record_url": "https://authors.library.caltech.edu/records/9gsny-8ze60",
       "doi": "10.1103/PhysRevA.13.2123",
-      "files": [],
-      "attempts": [],
+      "files": [
+        {
+          "name": "KIMpra76.pdf",
+          "url": "https://authors.library.caltech.edu/api/records/9gsny-8ze60/files/KIMpra76.pdf/content",
+          "expected_checksum": "md5:849de891a21c80679186bd2ccfaab9df",
+          "acquired": "downloaded",
+          "bytes": 4426157,
+          "sha256": "ce662d971f5f29ceb9cc64eb21df969794e1484a869dc2e424c07ae328ad55d3",
+          "md5": "849de891a21c80679186bd2ccfaab9df",
+          "pages": 22,
+          "role": "main",
+          "identity": "first_page_and_repository_checksum",
+          "status": "saved",
+          "acquired_by": "2026-12-04",
+          "checked_at": "2026-12-04"
+        }
+      ],
+      "attempts": [
+        {
+          "url": "https://authors.library.caltech.edu/api/records/9gsny-8ze60/files",
+          "status": 200,
+          "checked_at": "2026-12-04",
+          "outcome": "files_listed"
+        }
+      ],
       "previous_acquisition_status": "background_not_requested",
-      "checked_at": "2026-12-03",
+      "checked_at": "2026-12-04",
       "record_kind": "article",
-      "status": "background_not_requested",
+      "status": "main_file_saved",
       "source_id": "kimble-publication-9gsny-8ze60",
       "reading_level": "bibliography-only",
       "reading_document_ids": []
@@ -17158,12 +18202,35 @@
       "period": "pre-1989",
       "record_url": "https://authors.library.caltech.edu/records/z8yfz-xn049",
       "doi": "10.1103/PhysRevLett.34.1485",
-      "files": [],
-      "attempts": [],
+      "files": [
+        {
+          "name": "PhysRevLett.34.1485.pdf",
+          "url": "https://authors.library.caltech.edu/api/records/z8yfz-xn049/files/PhysRevLett.34.1485.pdf/content",
+          "expected_checksum": "md5:139a4918d0d13e545546c4ace6d0c05a",
+          "acquired": "downloaded",
+          "bytes": 237896,
+          "sha256": "ca5a02d6389e74dff31bdf9e4c9066d40e45ad464760c16fd68b3d9f1f47d350",
+          "md5": "139a4918d0d13e545546c4ace6d0c05a",
+          "pages": 4,
+          "role": "main",
+          "identity": "first_page_and_repository_checksum",
+          "status": "saved",
+          "acquired_by": "2026-12-04",
+          "checked_at": "2026-12-04"
+        }
+      ],
+      "attempts": [
+        {
+          "url": "https://authors.library.caltech.edu/api/records/z8yfz-xn049/files",
+          "status": 200,
+          "checked_at": "2026-12-04",
+          "outcome": "files_listed"
+        }
+      ],
       "previous_acquisition_status": "background_not_requested",
-      "checked_at": "2026-12-03",
+      "checked_at": "2026-12-04",
       "record_kind": "article",
-      "status": "background_not_requested",
+      "status": "main_file_saved",
       "source_id": "kimble-publication-z8yfz-xn049",
       "reading_level": "bibliography-only",
       "reading_document_ids": []
@@ -17176,12 +18243,35 @@
       "period": "pre-1989",
       "record_url": "https://authors.library.caltech.edu/records/kppyz-68498",
       "doi": null,
-      "files": [],
-      "attempts": [],
+      "files": [
+        {
+          "name": "KIMjosa73.pdf",
+          "url": "https://authors.library.caltech.edu/api/records/kppyz-68498/files/KIMjosa73.pdf/content",
+          "expected_checksum": "md5:deeab6549047a795e85b88a140a8c664",
+          "acquired": "downloaded",
+          "bytes": 251582,
+          "sha256": "50feb561441fe545de9fa4201bf41acdaf7737c48eb94c0c90d2d626f2d91cb7",
+          "md5": "deeab6549047a795e85b88a140a8c664",
+          "pages": 3,
+          "role": "main",
+          "identity": "first_page_and_repository_checksum",
+          "status": "saved",
+          "acquired_by": "2026-12-04",
+          "checked_at": "2026-12-04"
+        }
+      ],
+      "attempts": [
+        {
+          "url": "https://authors.library.caltech.edu/api/records/kppyz-68498/files",
+          "status": 200,
+          "checked_at": "2026-12-04",
+          "outcome": "files_listed"
+        }
+      ],
       "previous_acquisition_status": "background_not_requested",
-      "checked_at": "2026-12-03",
+      "checked_at": "2026-12-04",
       "record_kind": "article",
-      "status": "background_not_requested",
+      "status": "main_file_saved",
       "source_id": "kimble-publication-kppyz-68498",
       "reading_level": "bibliography-only",
       "reading_document_ids": []

@@ -4,15 +4,15 @@
 
 整理日期：2026-11-14。以下列出官方作者目录的 255 条记录，加上旧实验室网站补出的两条，共 257 条出版记录。学位论文不在本专题收录范围内。覆盖作者职业生涯，不把 1989 年以前的工作统称为 Caltech 实验室成果。
 
-本批四十篇阅读的版本、章节和中文解读见[阅读索引](KIMBLE_READING_INDEX.md)；[2005 实验笔记](kimble/blockade-experiment-2005.md)依据 Gale 文字转载，原版 PDF 仍缺，补充已取得、尚未阅读。其中 [2005 光子阻塞理论稿](kimble/blockade-theory-2005.md)以 `kimble-blockade-theory-0507065` 单独加入知识索引；它不是下列 Nature 实验记录，也不改写本页原目录快照的 257 条计数。
+41 篇原书目相关笔记的版本与阅读范围见[阅读索引](KIMBLE_READING_INDEX.md)。新增[2009 非经典光讲稿](kimble/neoclassical-light-2009.md)。[2005 光子阻塞实验](kimble/blockade-experiment-2005.md)已对照正式版文字、三幅原图和四页补充，本地仍缺主文 PDF。[独立理论稿](kimble/blockade-theory-2005.md)使用来源 ID `kimble-blockade-theory-0507065`。下方沿用 257 条出版记录的目录快照。
 
 2026-11-19 重查官方作者目录，仍列 255 条，最新为 2020 年；交叉查阅 arXiv 作者检索及候选出版社页面后，未确认新增漏收，没有改写本页原始快照。检索范围、候选归属及较新条目的阅读进度见[近期覆盖说明](KIMBLE_READING_INDEX.md#为什么近期论文看起来少)，笔记数不代表实验室全部产出。
 
 目录中的 article、book_section、monograph、teaching_resource 保留来源分类；其中 book_section 包括会议论文，不能理解为 65 本书。会议稿、预印本和期刊版本可能描述同一项研究，标题相近也不直接合并。257 是出版记录数，不是独立发现数或已复现论文数。
 
-2026-12-03 的文件取得情况见[全文清单](../references/kimble/FULLTEXT_STATUS.md)；不改写上述书目快照。
+最新文件取得情况见[全文清单](../references/kimble/FULLTEXT_STATUS.md)；不改写上述书目快照。
 
-书目信息不等于全文精读。专题导读注明摘要、局部正文和源码的实际阅读范围。2026-11-11 的元数据快照取得 50 条作者记录、107 个文件条目，其余 205 条当时返回 HTTP 429；下列原始文件列表保留该快照范围。后续下载已另建[全文清单](../references/kimble/FULLTEXT_STATUS.md)：截至 2026-12-03，184 条出版记录有匹配主文件。书目入口、下载情况和阅读范围分别记录。
+书目信息不等于全文精读。专题导读注明摘要、局部正文和源码的实际阅读范围。2026-11-11 的元数据快照取得 50 条作者记录、107 个文件条目，其余 205 条当时返回 HTTP 429；下列原始文件列表保留该快照范围。后续下载的文件及当前数量见[全文清单](../references/kimble/FULLTEXT_STATUS.md)。书目入口、下载情况和阅读范围分别记录。
 
 可下载 官方论文 BibTeX（公开版未附）、两篇增补的 BibTeX（公开版未附）和[合并机器目录](../references/kimble/publications.json)。官方 BibTeX 不含两篇增补；原始摘要保留在作者 JSON（公开版未附）。
 
@@ -308,7 +308,7 @@
 
 - **Neoclassical Light - An Assessment of the Voyage into Hilbert Space**
   作者：H. Jeff Kimble。
-  2009；`book_section`；。[官方记录](https://authors.library.caltech.edu/records/7w4yz-vpp20) · [DOI 10.1088/1742-6596/196/1/012015](https://doi.org/10.1088/1742-6596/196/1/012015)。
+  2009；`book_section`（原目录分类）。Journal of Physics: Conference Series 196, 012015。[2009 非经典光讲稿](kimble/neoclassical-light-2009.md) · [官方记录](https://authors.library.caltech.edu/records/7w4yz-vpp20) · [DOI 10.1088/1742-6596/196/1/012015](https://doi.org/10.1088/1742-6596/196/1/012015)。
 
 ### 2008
 
@@ -444,7 +444,7 @@
 
 - **Photon blockade in an optical cavity with one trapped atom**
   作者：K. M. Birnbaum; A. Boca; R. Miller; A. D. Boozer; T. E. Northup; H. J. Kimble。
-  2005-07-07；`article`；Nature, 436, 7047, 87-90。[官方记录](https://authors.library.caltech.edu/records/ev7p1-k4c06) · [DOI 10.1038/nature03804](https://doi.org/10.1038/nature03804)。
+  2005-07-07；`article`；Nature, 436, 7047, 87-90。[官方记录](https://authors.library.caltech.edu/records/ev7p1-k4c06) · [DOI 10.1038/nature03804](https://doi.org/10.1038/nature03804) · [2005 光子阻塞实验](kimble/blockade-experiment-2005.md)。
 
 - **Progress in cavity QED with single trapped atoms**
   作者：Russel L. Miller; H. J. Kimble; Boca Andreea; Kevin M. Birnbaum; Allen D. Boozer; Tracy E. Northup。
