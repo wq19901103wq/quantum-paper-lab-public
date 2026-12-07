@@ -2,6 +2,18 @@
 
 [专题导读](KIMBLE_LAB.md) · [图解](KIMBLE_VISUAL_GUIDE.md) · [完整书目](KIMBLE_BIBLIOGRAPHY.md) · [代码与资料](KIMBLE_RESOURCES.md)
 
+## 按问题找原文
+
+| 想问什么 | 先看哪里 | 对应的来源 ID |
+| --- | --- | --- |
+| 2005 年单原子光子阻塞，图 3 的零延迟关联是实测还是计算？扣背景前后怎么比较？ | 图 3a 展示扣背景后的实测值。两种处理并排见[实验笔记第 4 节](kimble/blockade-experiment-2005.md#4-主要结果与参照)和[Nature 图 3](https://www.nature.com/articles/nature03804/figures/3)。要找模型假设，读[实验补充](https://authors.library.caltech.edu/api/records/ev7p1-k4c06/files/nature03804-s1.pdf/content)或[独立理论稿的方法](kimble/blockade-theory-2005.md#2-方法与直觉)。 | 实验 `kimble-publication-ev7p1-k4c06`，理论 `kimble-blockade-theory-0507065` |
+| 2004 年的“按钮式传态”比较了哪两组囚禁离子实验？ | Kimble 和 van Enk 的述评在第 712 页比较 Riebe 组的钙离子与 Barrett 组的铍离子，第 713 页图 1 画出两组共用的传态步骤。[述评原文，第 712 页](https://www-users.york.ac.uk/~sb54/news04/pr0127.pdf#page=1) · [图 1，第 713 页](https://www-users.york.ac.uk/~sb54/news04/pr0127.pdf#page=2) | `kimble-publication-vpd8r-7tm37` |
+| 1985 年 Cook 和 Kimble 写的量子跳跃是实验观察，还是观测方案？ | 第 1023 页给出单原子双共振的观测方案。图 1 是能级，图 2 示意荧光怎样在亮、暗之间切换。本文在书目中登记，已有四页原文可读。[论文首页与两幅图](https://authors.library.caltech.edu/api/records/cm07g-ay572/files/COOprl85.pdf/content#page=1) | `kimble-publication-cm07g-ay572` |
+
+通过来源 ID 查文件角色和阅读范围，见[Agent 指南](AGENT_GUIDE.md#用中文查-kimble-原文)。
+
+## 阅读范围
+
 截至 2026-12-04，Kimble 原书目相关论文已有 **41 篇中文笔记，其中 34 篇通读所列版本正文，7 篇选读**。相关团队另有 **22 篇** 2025–2026 年的正文阅读笔记，全专题共 **63 篇**。原书目相关笔记包括单独收录的 2005 年光子阻塞理论稿。
 
 **原组资料尚未全部拿齐。** 现有 **257 条出版记录**来自官方作者目录 255 条与旧实验室清单补出的 2 条，覆盖 1973–2020 年；包含会议、章节和 Kimble 加入 Caltech 前的工作。逐条下载状态现已整理到[全文清单](../references/kimble/FULLTEXT_STATUS.md)；清单分开主文件、补充、勘误和误挂的其他论文，并列出仍缺主文件的记录。全文、补充、代码和数据仍有缺口，相关团队的 22 篇不计入原组记录。

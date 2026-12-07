@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-04",
+  "updated_at": "2026-12-07",
   "path_base": ".",
   "scope": "文档、主题、来源和数据语义的导航；论文状态与结果仍从原目录读取。",
   "catalogs": {
@@ -115,6 +115,16 @@
       "title": "量子计算研究知识库",
       "category": "methods",
       "summary": "概念与实现的联系、工作经验和内容建设优先级。",
+      "topic_ids": [
+        "agent-navigation"
+      ]
+    },
+    {
+      "id": "knowledge-base-design",
+      "path": "docs/KNOWLEDGE_BASE_DESIGN.md",
+      "title": "五个公开知识库怎样构建，我们可以借用什么",
+      "category": "methods",
+      "summary": "OpenAlex、Error Correction Zoo、Context7、PennyLane Demos 和 OpenML 的收录、关系、检索与运行组织方式，附光子阻塞实验和理论稿的辨认实例。",
       "topic_ids": [
         "agent-navigation"
       ]
@@ -1345,7 +1355,7 @@
       "path": "docs/KIMBLE_READING_INDEX.md",
       "title": "Kimble 论文阅读索引",
       "category": "learning",
-      "summary": "原书目相关笔记 41 篇（34 篇通读正文、7 篇选读），相关团队 22 篇，共 63 篇。逐篇列出版本、阅读范围与文件缺口。",
+      "summary": "原书目相关笔记 41 篇（34 篇通读正文、7 篇选读），相关团队 22 篇，共 63 篇。逐篇列出版本、阅读范围与文件缺口。可从光子阻塞扣背景、按钮式传态与量子跳跃观测方案直接定位到原图和页码。",
       "topic_ids": [
         "kimble-lab",
         "cavity-qed",
@@ -2111,6 +2121,7 @@
         "ai-quantum-bibliography",
         "navigation",
         "knowledge-base",
+        "knowledge-base-design",
         "implementation-issues",
         "kimble-fulltext-status"
       ],
@@ -5176,7 +5187,10 @@
         {
           "catalog": "sources",
           "id": "kimble-publication-ev7p1-k4c06",
-          "reason": "Kimble 专题收录来源；资料类型、版本和阅读范围见条目。"
+          "reason": "单原子光子阻塞实验。Nature 图 3a 是零延迟光子关联实测值，扣背景前后见实验笔记第 4 节。补充给出模型计算，同组另有独立理论稿。",
+          "document_ids": [
+            "kimble-blockade-experiment-2005"
+          ]
         },
         {
           "catalog": "sources",
@@ -5231,7 +5245,7 @@
         {
           "catalog": "sources",
           "id": "kimble-publication-vpd8r-7tm37",
-          "reason": "囚禁离子的确定性量子隐形传态。Kimble 与 van Enk 比较 Riebe 和 Barrett 两组实验，图 1 说明联合测量与接收离子的条件操作。"
+          "reason": "按钮式传态（Push-button teleportation）是囚禁离子确定性量子隐形传态的述评。Kimble 与 van Enk 比较 Riebe 的钙离子和 Barrett 的铍离子实验，图 1 说明联合测量与接收离子的条件操作。"
         },
         {
           "catalog": "sources",
@@ -5956,7 +5970,7 @@
         {
           "catalog": "sources",
           "id": "kimble-publication-cm07g-ay572",
-          "reason": "通过荧光明暗变化直接观测量子跳跃的理论方案。"
+          "reason": "1985 年 Cook 和 Kimble 提出的量子跳跃观测方案。首页图 1 示意单原子双共振能级，图 2 示意荧光明暗切换。"
         },
         {
           "catalog": "sources",
@@ -6151,7 +6165,10 @@
         {
           "catalog": "sources",
           "id": "kimble-blockade-theory-0507065",
-          "reason": "本批逐篇阅读来源；实际版本、章节与解读见来源关联文档。"
+          "reason": "单原子光子阻塞的独立理论稿。第 III、V 节用铯原子多能级和双偏振腔计算光子关联，与 Nature 实测论文配套阅读。",
+          "document_ids": [
+            "kimble-blockade-theory-2005"
+          ]
         },
         {
           "catalog": "documents",
@@ -19230,5 +19247,5 @@
       ]
     }
   ],
-  "checked_at": "2026-12-04"
+  "checked_at": "2026-12-07"
 }

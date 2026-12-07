@@ -67,6 +67,7 @@
 | [等待收益稳定性设置](../directions/qec/WAITING_STABILITY_PROTOCOL.md) | 新旧样本分开、预先固定种子与预算；区分平均收益、小批波动和等待后的任务收益 |
 | [Snowflake 逐轮运行约定](../directions/qec/SNOWFLAKE_PROTOCOL.md) | 作者模型与 FM(UF) 基线、连续流分母、固定预算、底层输出及计时范围 |
 | [研究体系](RESEARCH_MAP.md) | 五个方向在实验链条中的位置，公共算法与平台差异 |
+| [五个公开知识库怎样构建](KNOWLEDGE_BASE_DESIGN.md) | 从收录、查重到按问题找原图或运行，附光子阻塞的版本辨认实例 |
 | [研究知识库](KNOWLEDGE_BASE.md) | 已有工作总结、概念—论文—源码—结果的关系、资料收录内容和建设优先级 |
 
 纠错指标另见[噪声与纠错笔记](NEUTRAL_ATOM_NOISE_QEC.md)：区分每次实验与每轮错误率、单逻辑位与整个逻辑块、后选择误差与保留比例。[逻辑实验精读](NEUTRAL_ATOM_LOGICAL_EXPERIMENT.md)进一步解释 Bell 保真度估计、下界与归一化 XEB，并区分实测结果和物理电路估算。[AlphaQubit 精读](NEURAL_DECODING_ALPHAQUBIT.md)补充每轮 LER 的拟合、相对降幅与百分点的区别。

@@ -12,17 +12,27 @@ Kimble 文件取得情况从[全文清单](../references/kimble/FULLTEXT_STATUS.
 
 ## 用中文查 Kimble 原文
 
-在研究目录运行下例，可从主题词找到书目 ID、题名和原始 PDF。也可以把“量子跳跃”换成“散粒噪声”“光学双稳态”或“共振荧光”。需要引用时看同条记录的 `doi`，判断阅读范围时看 `reading_level` 和 `reading_document_ids`。
+先从[按问题找原文](KIMBLE_READING_INDEX.md#按问题找原文)选到具体图、页或笔记章节。要按中文关键词、英文题名或已知来源 ID 查更多记录，可在研究目录运行下例。把 `光子阻塞` 换成 `扣背景`、`按钮式传态` 或 `量子跳跃` 即可换题。
 
 ```sh
-jq -r --arg term '量子跳跃' --slurpfile ft references/kimble/fulltext-status.json '
-  ($ft[0].records | INDEX(.source_id)) as $by_id
+jq -c --arg term '光子阻塞' --slurpfile ft references/kimble/fulltext-status.json '
+  (.documents | INDEX(.id)) as $docs
+  | (.sources | INDEX(.id)) as $sources
+  | ($ft[0].records | INDEX(.source_id)) as $files
   | .topics[] | select(.id == "kimble-lab") | .relations[]
-  | select(.reason | contains($term)) | $by_id[.id]
-  | . as $paper | .files[] | select(.role == "main")
-  | [$paper.bibliography_id, $paper.title, .url] | @tsv
+  | select(.catalog == "sources")
+  | . as $relation | $sources[.id] as $source
+  | select(([$relation.reason, $source.title, $source.id] | join(" ") | ascii_downcase)
+           | contains($term | ascii_downcase))
+  | $files[$source.id] as $record
+  | {id: $source.id, title: $source.title, reason: $relation.reason,
+     source_url: $source.url, doi: $source.doi, notes: [$relation.document_ids[]? | $docs[.].path],
+     reading_level: ($record.reading_level // $source.reading_level),
+     file_status: $record.status, files: [$record.files[]? | {role, url}]}
 ' catalog/knowledge.json
 ```
+
+输出每项都保留来源 ID，`notes` 给出相应解读的路径。查实验读数时先看期刊原图，查推导时看理论稿。`files` 列出已取得文件的角色，`different_paper` 表示馆藏里的另一篇论文。独立收录且不在原组出版清单里的来源也会返回，此时 `file_status` 为 `null`，可沿 `source_url` 进入原文。
 
 ## 找 AI 与量子计算论文
 
