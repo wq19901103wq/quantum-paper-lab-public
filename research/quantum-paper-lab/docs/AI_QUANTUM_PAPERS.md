@@ -1,6 +1,6 @@
 # AI × 量子计算逐篇书目
 
-本专题共 123 篇。其中 95 篇直接研究 AI 与量子计算的交叉问题，包括 86 篇用 AI 研究量子问题、9 篇研究量子机器学习。其余 28 篇提供传统算法、实验平台或相邻研究的参照。本专题中有 36 篇进入[实现登记表](../PAPERS.md)，可查代码和运行进展。
+本专题共 124 篇。其中 96 篇直接研究 AI 与量子计算的交叉问题，包括 87 篇用 AI 研究量子问题、9 篇研究量子机器学习。其余 28 篇提供传统算法、实验平台或相邻研究的参照。本专题中有 36 篇进入[实现登记表](../PAPERS.md)，可查代码和运行进展。
 
 按研究任务浏览，每篇列出方法、原文和阅读范围。有本地解读或实现对照时，可从条目直接打开。
 
@@ -29,6 +29,7 @@ python3 scripts/find_papers.py '中性原子图 2d 的错误率用哪个脚本�
 | 用脉冲神经网络做量子态层析，文中给的能耗是实测还是估算？ | [原文](https://link.springer.com/article/10.1007/s10489-026-07546-x) · 本次核对出版社正式摘要，尚未逐节阅读全文 |  |
 | 哪篇实验在超导量子处理器上端到端训练模型，识别重味喷注？ | [原文](https://arxiv.org/abs/2611.16607) · 依据观察站保存的原论文摘要归类；全文、数据与实现情况需另查 |  |
 | 中性原子丢失后，怎样用作者数据重算图 2d 的每轮逻辑错误率？ | [Fig. 2d 与正式论文逐项对照](../directions/qec/NEUTRAL_ATOM_DECODING_COMPARISON.md#fig-2d-与正式论文逐项对照) · [原文](https://pmc.ncbi.nlm.nih.gov/articles/PMC12727508/) | [中性原子作者权重解码重算](../directions/qec/results/neutral-atom-decoding-20261101-r2/metrics.json) · [脚本](../directions/qec/scripts/neutral_atom_decode.py) · [运行记录](../directions/qec/results/neutral-atom-decoding-20261101-r2/run.json) |
+| 换一台器件，自动调参还有效吗？ | [两台器件的粗调结果](../docs/CROSS_DEVICE_DOT_TUNING.md#两台器件的粗调结果) · [原文图表](https://www.nature.com/articles/s41467-020-17835-9.pdf#page=6) |  |
 | 用大模型把自然语言实验计划翻译成量子实验步骤，作者代码和评估入口在哪？ | [6. 作者代码与复现路径](../docs/K_AGENTS_LAB_AUTOMATION.md#6-作者代码与复现路径) · [原文](https://doi.org/10.1016/j.patter.2025.101372) |  |
 | 用强化学习少扫几个栅压点就能找到量子点偏压三角形，论文跟哪些扫描方法比过？ | [3. 训练、实验与基线](../docs/ACTIVE_QUANTUM_MEASUREMENT.md#3-训练实验与基线) · [原文](https://www.nature.com/articles/s41534-021-00434-x) |  |
 | Willow 的离线神经解码准确率和实时延迟来自同一个解码器吗？ | [4. 公开实验怎样报告这些条件](../docs/NEUTRAL_ATOM_REALTIME_DECODING.md#4-公开实验怎样报告这些条件) · [原文](https://pmc.ncbi.nlm.nih.gov/articles/PMC11864966/) |  |
@@ -67,6 +68,7 @@ python3 scripts/find_papers.py '中性原子图 2d 的错误率用哪个脚本�
 | [Topological Quantum Reservoir Computing](https://arxiv.org/abs/2611.24013) | [〔10〕](https://arxiv.org/pdf/2611.24013v1#page=6) [Keisuke Fujii](https://arxiv.org/pdf/1602.08159v2) · [〔11〕](https://arxiv.org/pdf/2611.24013v1#page=6) [Kohei Nakajima](https://arxiv.org/pdf/1803.04574v1) · [〔21〕](https://arxiv.org/pdf/2611.24013v1#page=6) [Rodrigo Araiza Bravo](https://harvest.aps.org/v2/journals/articles/10.1103/PRXQuantum.3.030325/fulltext) |
 | [A fault-tolerant neutral-atom architecture for universal quantum computation](https://pmc.ncbi.nlm.nih.gov/articles/PMC12727508/) | [〔50〕](https://pmc.ncbi.nlm.nih.gov/articles/PMC12727508/#CR50) [J. Pablo Bonilla Ataides](https://arxiv.org/pdf/2509.11370v1) |
 | [Quantum feedback control with a transformer neural network architecture](https://arxiv.org/html/2411.19253v2) | [〔2〕](https://arxiv.org/pdf/2411.19253v2#page=5) [Matteo Puviani](https://arxiv.org/pdf/2312.07391v2) · [〔5〕](https://arxiv.org/pdf/2411.19253v2#page=6) [Thomas Fösel](https://harvest.aps.org/v2/journals/articles/10.1103/PhysRevX.8.031084/fulltext) · [〔6〕](https://arxiv.org/pdf/2411.19253v2#page=6) [Zhikang T. Wang](https://arxiv.org/pdf/1910.09200v4) · [〔8〕](https://arxiv.org/pdf/2411.19253v2#page=6) [Kevin Reuer](https://arxiv.org/pdf/2210.16715v1) |
+| [Fully autonomous tuning of a spin qubit](https://www.nature.com/articles/s41928-025-01562-4) | [〔21〕](https://www.nature.com/articles/s41928-025-01562-4#ref-CR21) [H. Moon](https://www.nature.com/articles/s41467-020-17835-9.pdf) |
 | [Non-Markovian feedback for optimized quantum error correction](https://doi.org/10.1103/PhysRevLett.134.020601) | [〔3〕](https://arxiv.org/pdf/2312.07391v2#page=5) [V. V. Sivak](https://arxiv.org/pdf/2211.09116v1) · [〔54〕](https://arxiv.org/pdf/2312.07391v2#page=6) [V. V. Sivak](https://arxiv.org/pdf/2104.14539v1) |
 | [Realizing a deep reinforcement learning agent for real-time quantum feedback](https://doi.org/10.1038/s41467-023-42901-3) | [〔30〕](https://arxiv.org/pdf/2210.16715v1#page=13) [V. V. Sivak](https://arxiv.org/pdf/2104.14539v1) |
 | [Neural Decoders for Universal Quantum Algorithms](https://doi.org/10.1103/vjn1-mbxl) | [〔29〕](https://arxiv.org/pdf/2509.11370v1#page=8) [A fault-tolerant neutral-atom architecture for universal quantum computation](https://pmc.ncbi.nlm.nih.gov/articles/PMC12727508/) · [〔53〕](https://arxiv.org/pdf/2509.11370v1#page=9) [Leveraging Qubit Loss Detection in Fault-Tolerant Quantum Algorithms](https://doi.org/10.1103/ycwc-3myc) |
@@ -76,7 +78,7 @@ python3 scripts/find_papers.py '中性原子图 2d 的错误率用哪个脚本�
 | [An Architecture for Real-Time Quantum Error Correction with Neutral Atoms](https://arxiv.org/abs/2611.15104) | [〔44〕](https://arxiv.org/pdf/2611.15104v1#page=9) [A fault-tolerant neutral-atom architecture for universal quantum computation](https://pmc.ncbi.nlm.nih.gov/articles/PMC12727508/) |
 | [Neural Decoding of Logical Clifford Circuits with Transversal Gates](https://arxiv.org/abs/2611.31607) | [〔10〕](https://arxiv.org/pdf/2611.31607v1#page=28) [J. Pablo Bonilla Ataides](https://arxiv.org/pdf/2509.11370v1) |
 
-## AI × 量子计算论文（95 篇）
+## AI × 量子计算论文（96 篇）
 
 ### 神经解码
 
@@ -339,6 +341,9 @@ python3 scripts/find_papers.py '中性原子图 2d 的错误率用哪个脚本�
 
 - [Fully autonomous tuning of a spin qubit](https://www.nature.com/articles/s41928-025-01562-4)。全自动自旋量子比特调参，用候选搜索树、贝叶斯优化和 CNN 从器件测量推进到 Rabi 振荡。
   材料范围：正式版方法、性能、讨论、Table 1 与 Extended Data Fig. 5；正式版与 arXiv:2402.03931 首版分开。另读 PMC13035472 全文及附件列表，仅列补充 PDF，未列独立 Source Data。对照归档的指定拟合及全部计时，保留正式表行与 GUID、补测选择和计时边界未对齐的部分。ED5 上排仿真、下排实测；仍未找到对应生成模型、完整参数和原始数组。Rabi 振荡不是门保真度 · `autonomous-spin-tuning-paper` · [自旋量子比特全自动调参：从零栅压到 Rabi 振荡](AUTONOMOUS_SPIN_TUNING.md) · [作者代码 · fully-autonomous-tuning：作者多阶段调参流水线](https://github.com/oxquantum-repo/fully-autonomous-tuning/tree/ea95449327b9e1843d349753211549865055b3e9) · 相关任务：冷原子优化器
+
+- [Machine learning enables completely automatic tuning of a quantum device faster than human experts](https://www.nature.com/articles/s41467-020-17835-9)。跨器件自动调参如何复用同一套算法？换一块芯片，重新测量栅压与电流，用高斯过程找导通边界，经库仑峰和蜂窝图筛选完成双量子点粗调。第二台器件有一个栅极漏电，固定 V6 后用七个栅压搜索。
+  材料范围：期刊正式版图 2–5、7、Device tuning 及数据与代码说明。图 5 对两台同栅极设计器件估计取得双量子点电流图的期望耗时，后验中位数分别为 2.8 和 1.1 小时。补表 1 给出每台五次运行的计时与三人判图计数 · `arxiv:2001.02589` · [换一台器件，自动调参还有效吗？](CROSS_DEVICE_DOT_TUNING.md) · [作者代码 · Tuning_old · 原实验主脚本](https://github.com/oxquantum-repo/Tuning_old/blob/v1.0.1/test_sampling_gpc.py) · [作者代码 · AutoDot · 重构版与模拟器件示例](https://github.com/oxquantum-repo/AutoDot/tree/v1.0.1) · 引用出处：[《Fully autonomous tuning of a spin qubit》正式版参考文献 〔21〕](https://www.nature.com/articles/s41928-025-01562-4#ref-CR21)
 
 - [Automating quantum computing laboratory experiments with an agent-based AI framework](https://doi.org/10.1016/j.patter.2025.101372)。k-agents 用语言模型智能体把自然语言实验计划转换为可执行的量子实验步骤并判断结果。
   材料范围：通过正式 PDF 与 Europe PMC XML 阅读正文。翻译 AST 基准、合成图判断与真实设备演示分别解释；GHZ 演示不是本地连续测量反馈任务。未调用模型 API · `k-agents-paper` · [k-agents：用已有实验能力组织自动实验](K_AGENTS_LAB_AUTOMATION.md) · [作者代码 · k_agents：Patterns 论文归档执行器](https://github.com/EvoEvolver/k_agents/tree/50f7bf603906b785a3053dda090d18dd709ae8da) · [作者代码 · LeeQ：Patterns 论文归档与自动实验基准](https://github.com/ShuxiangCao/LeeQ/tree/84947834a02bb2edecf9217b366041d1c0382497)

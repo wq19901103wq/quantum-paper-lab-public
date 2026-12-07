@@ -6,7 +6,7 @@
 
 [看五个实验方向怎样衔接](research/quantum-paper-lab/docs/RESEARCH_MAP.md) · [看量子机器学习论文](research/quantum-paper-lab/docs/AI_QUANTUM_PAPERS.md#量子机器学习) · [沿 Kimble 时间线读光与原子](research/quantum-paper-lab/docs/KIMBLE_VISUAL_GUIDE.md)
 
-**找论文**可[按自己的问题找原文、章节和代码](research/quantum-paper-lab/docs/AI_QUANTUM_PAPERS.md#按问题找材料)。123 篇交叉书目中，95 篇直接研究 AI 与量子问题，28 篇提供背景。**找代码**可从下表直接打开 Python 文件。书目中有 36 篇进入实现登记，登记表逐项说明已运行部分和仍缺的条件。[逐篇书目](research/quantum-paper-lab/docs/AI_QUANTUM_PAPERS.md) · [实现登记](research/quantum-paper-lab/PAPERS.md) · [完整文档导航](research/quantum-paper-lab/docs/README.md)
+**找论文**可[按自己的问题找原文、章节和代码](research/quantum-paper-lab/docs/AI_QUANTUM_PAPERS.md#按问题找材料)。124 篇交叉书目中，96 篇直接研究 AI 与量子问题，28 篇提供背景。**找代码**可从下表直接打开 Python 文件。书目中有 36 篇进入实现登记，登记表逐项说明已运行部分和仍缺的条件。[逐篇书目](research/quantum-paper-lab/docs/AI_QUANTUM_PAPERS.md) · [实现登记](research/quantum-paper-lab/PAPERS.md) · [完整文档导航](research/quantum-paper-lab/docs/README.md)
 
 ## 论文算法源码
 
@@ -27,7 +27,8 @@
 | 某一方向有哪些论文，用了哪些方法？ | [AI × 量子计算逐篇书目](research/quantum-paper-lab/docs/AI_QUANTUM_PAPERS.md)按研究任务列出论文、方法、来源和阅读范围。 |
 | 某个实验用哪个脚本启动？ | [实验清单](research/quantum-paper-lab/catalog/experiments.json)列出实验 ID、方向和入口脚本，可按下方命令查询。 |
 | 某个结果用的是什么指标和预算？ | [运行索引](research/quantum-paper-lab/catalog/runs.json)中的路径相对于研究目录。每条记录可追到指标文件和对应研究报告。 |
-| 自动实验、量子纠错和神经解码还缺哪些答案？ | [核心主题内容盘点](research/quantum-paper-lab/docs/CORE_TOPIC_COVERAGE.md)把已有答案、仅有摘要的条目和优先补的三篇原文放在一起。 |
+| 换一台器件，自动调参还有效吗？ | [跨器件双量子点粗调](research/quantum-paper-lab/docs/CROSS_DEVICE_DOT_TUNING.md)列出两台器件的结果、判定方法及作者源码入口。 |
+| 自动实验、量子纠错和神经解码还缺哪些答案？ | [核心主题内容盘点](research/quantum-paper-lab/docs/CORE_TOPIC_COVERAGE.md)把已有答案、仅有摘要的条目和纠错与解码待补的两篇原文放在一起。 |
 | 这套知识库参考了哪些做法？ | [五个公开知识库的组织与内容对比](research/quantum-paper-lab/docs/KNOWLEDGE_BASE_DESIGN.md)用实际条目说明怎样找概念、论文原图、代码与可比较的运行。 |
 | AI 怎么按主题检索？ | [Agent 指南](research/quantum-paper-lab/docs/AGENT_GUIDE.md)解释主题别名、稳定 ID、文档与实验之间的关联。[机器可读索引](research/quantum-paper-lab/catalog/knowledge.json)支持按任务查询。 |
 | 腔量子电动力学与量子网络从哪里读起？ | [Kimble 书目](research/quantum-paper-lab/docs/KIMBLE_BIBLIOGRAPHY.md)与[阅读索引](research/quantum-paper-lab/docs/KIMBLE_READING_INDEX.md)分别列出版记录和已有笔记。[Kimble 全文清单](research/quantum-paper-lab/references/kimble/FULLTEXT_STATUS.md)可按中文主题词找到馆藏主文。 |

@@ -1253,6 +1253,16 @@
       ]
     },
     {
+      "id": "cross-device-dot-tuning",
+      "path": "docs/CROSS_DEVICE_DOT_TUNING.md",
+      "title": "换一台器件，自动调参还有效吗？",
+      "category": "learning",
+      "summary": "Moon 等人在两台同设计的 GaAs 量子点器件上重做栅压粗调。图 5 给出达到双量子点输运特征的期望耗时，补表 1 列出逐次运行与三人判图计数。",
+      "topic_ids": [
+        "autonomous-experiments"
+      ]
+    },
+    {
       "id": "k-agents-reading",
       "path": "docs/K_AGENTS_LAB_AUTOMATION.md",
       "title": "k-agents：用已有实验能力组织自动实验",
@@ -2962,7 +2972,28 @@
           "task_ids": [
             "autonomous-experiments",
             "optimization"
+          ],
+          "citations": [
+            {
+              "source_id": "arxiv:2001.02589",
+              "locator": "正式版参考文献 [21]",
+              "url": "https://www.nature.com/articles/s41928-025-01562-4#ref-CR21"
+            }
           ]
+        },
+        {
+          "catalog": "sources",
+          "id": "arxiv:2001.02589",
+          "reason": "跨器件自动调参如何复用同一套算法？换一块芯片，重新测量栅压与电流，用高斯过程找导通边界，经库仑峰和蜂窝图筛选完成双量子点粗调。第二台器件有一个栅极漏电，固定 V6 后用七个栅压搜索。",
+          "task_ids": [
+            "autonomous-experiments"
+          ],
+          "answer": {
+            "question": "换一台器件，自动调参还有效吗？",
+            "document_id": "cross-device-dot-tuning",
+            "section": "两台器件的粗调结果",
+            "page": 6
+          }
         },
         {
           "catalog": "sources",
@@ -5131,6 +5162,7 @@
         "autonomous-experiments",
         "autonomous-experiments-feasibility",
         "autonomous-spin-tuning-reading",
+        "cross-device-dot-tuning",
         "k-agents-reading",
         "active-quantum-measurement-reading",
         "method-selection",
@@ -5145,6 +5177,11 @@
           "catalog": "sources",
           "id": "autonomous-spin-tuning-paper",
           "reason": "Fully autonomous tuning of a spin qubit；阅读范围与固定版本见来源说明。"
+        },
+        {
+          "catalog": "sources",
+          "id": "arxiv:2001.02589",
+          "reason": "比较同一套自动调参流程在两台量子点器件上取得双量子点输运图的耗时。"
         },
         {
           "catalog": "sources",
@@ -8247,6 +8284,95 @@
         "spin-tuning-comparison"
       ],
       "doi": "10.5281/zenodo.17745220"
+    },
+    {
+      "id": "arxiv:2001.02589",
+      "kind": "research-paper",
+      "title": "Machine learning enables completely automatic tuning of a quantum device faster than human experts",
+      "authors": [
+        "H. Moon",
+        "D. T. Lennon",
+        "J. Kirkpatrick",
+        "N. M. van Esbroeck",
+        "L. C. Camenzind",
+        "Liuqi Yu",
+        "F. Vigneau",
+        "D. M. Zumbühl",
+        "G. A. D. Briggs",
+        "M. A. Osborne",
+        "D. Sejdinovic",
+        "E. A. Laird",
+        "N. Ares"
+      ],
+      "doi": "10.1038/s41467-020-17835-9",
+      "url": "https://www.nature.com/articles/s41467-020-17835-9",
+      "version": "Nature Communications 11, 4161（2020-08-19）。预印本 arXiv:2001.02589v1（2020-01-08）。",
+      "reading_url": "https://www.nature.com/articles/s41467-020-17835-9.pdf",
+      "reading_level": "selected-sections",
+      "read_scope": "期刊正式版图 2–5、7、Device tuning 及数据与代码说明。图 5 对两台同栅极设计器件估计取得双量子点电流图的期望耗时，后验中位数分别为 2.8 和 1.1 小时。补表 1 给出每台五次运行的计时与三人判图计数。",
+      "reading_date": "2026-12-07",
+      "reading_file": {
+        "role": "main",
+        "pages": 10,
+        "sha256": "a972bd18c046cbd03a094d46912acb5b933fdf4ef35ca1a513b9612750d648dc"
+      },
+      "related_source_ids": [
+        "moon-dot-tuning-supplement",
+        "moon-tuning-original-code",
+        "moon-autodot-code"
+      ],
+      "document_ids": [
+        "cross-device-dot-tuning"
+      ]
+    },
+    {
+      "id": "moon-dot-tuning-supplement",
+      "kind": "supplement",
+      "title": "Moon 等双量子点自动调参正式版补充材料",
+      "url": "https://static-content.springer.com/esm/art%3A10.1038%2Fs41467-020-17835-9/MediaObjects/41467_2020_17835_MOESM1_ESM.pdf",
+      "version": "Nature Communications 11, 4161（2020），Supplementary Information",
+      "read_scope": "PDF 第 4 页补表 1、第 6 页贝叶斯统计和第 8 页附加结果说明。分组栅极的器件号在补表末行与附加结果说明中不一致。",
+      "reading_file": {
+        "role": "supplement",
+        "pages": 8,
+        "sha256": "83bf7b76d8b57b2dfc1338ff228c28c6c587372004b0fa5b2590dfd6ba3c7584"
+      },
+      "related_source_ids": [
+        "arxiv:2001.02589"
+      ],
+      "document_ids": [
+        "cross-device-dot-tuning"
+      ]
+    },
+    {
+      "id": "moon-tuning-original-code",
+      "kind": "author-code",
+      "title": "Tuning_old · 原实验主脚本",
+      "url": "https://github.com/oxquantum-repo/Tuning_old/blob/v1.0.1/test_sampling_gpc.py",
+      "version": "v1.0.1",
+      "doi": "10.5281/zenodo.3966350",
+      "read_scope": "作者仓库说明与 test_sampling_gpc.py 入口。脚本使用高斯过程和随机游走采样。本库尚无论文复现运行。",
+      "related_source_ids": [
+        "arxiv:2001.02589"
+      ],
+      "document_ids": [
+        "cross-device-dot-tuning"
+      ]
+    },
+    {
+      "id": "moon-autodot-code",
+      "kind": "author-code",
+      "title": "AutoDot · 重构版与模拟器件示例",
+      "url": "https://github.com/oxquantum-repo/AutoDot/tree/v1.0.1",
+      "version": "v1.0.1",
+      "doi": "10.5281/zenodo.3966318",
+      "read_scope": "作者 README 与 Playground/README.md。示例入口读取模拟器件配置，实物接入需提供控制和测量接口。",
+      "related_source_ids": [
+        "arxiv:2001.02589"
+      ],
+      "document_ids": [
+        "cross-device-dot-tuning"
+      ]
     },
     {
       "id": "k-agents-paper",

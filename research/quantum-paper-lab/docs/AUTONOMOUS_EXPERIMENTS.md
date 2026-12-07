@@ -40,6 +40,7 @@
 
 | 现有专题 | 本批增加的联系 | 可复用到什么判断 |
 | --- | --- | --- |
+| [换一台器件，自动调参还有效吗？](CROSS_DEVICE_DOT_TUNING.md) | Moon 在两台同设计器件上寻找双量子点，并用三人事后判图估计耗时 | 跨器件粗调要看两台各自的工作区和终点。从零栅压到 Rabi 的结果见 Schuff 的单器件实验。 |
 | [带噪优化器对照](../directions/control/OPTIMIZER_BENCHMARK_COMPARISON.md) | 自旋调参把 BO 放进有候选、回溯和失败预算的流程中 | 单个优化器的推荐值不等于完整调参成功；阶段内得分与下游可用性分别评估 |
 | [冷原子 MOT 控制](../directions/control/COLD_ATOM_COMPARISON.md) | 控制原子云与选择下一块电压区域都是序列决策，但状态、动作和成本不同 | 可比较信息与交互成本的设计，不能搬用奖励或把实验时间直接排名 |
 | [测量反馈与 GHZ](MEASUREMENT_FEEDBACK_GHZ.md) | 代理目标、最终成功和失败诊断需要分开 | k-agents 的三比特 GHZ 是校准后实验演示，不解释本地连续测量反馈训练为何停滞 |

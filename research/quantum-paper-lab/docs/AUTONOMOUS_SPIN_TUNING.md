@@ -85,6 +85,8 @@ GP 是用少量观测估计边界或目标的代理模型；BO 决定下一次�
 
 ## 7. 与现有研究的联系
 
+本文的参考文献 21 给出了互补的器件比较。Moon 等人在两台同设计的 GaAs 器件上重复搜索双量子点区域，终点是电流图出现可辨认的输运特征。这里的 10/13 则回答同一台 Ge–Si 器件多次运行能否达到 Rabi 振荡。[双器件粗调的结果](CROSS_DEVICE_DOT_TUNING.md#两台器件的粗调结果) · [参考文献 21](https://www.nature.com/articles/s41928-025-01562-4#ref-CR21)
+
 它给[优化器对照](../directions/control/OPTIMIZER_BENCHMARK_COMPARISON.md)补上“搜索之外”的一层：一个阶段推荐了好参数，下游仍可能失败；候选保留、回溯与阶段预算会决定完整任务效率。与 [k-agents](K_AGENTS_LAB_AUTOMATION.md) 相比，这篇把更多决策写成领域专用流程；是否需要 LLM，要看未知的是实验步骤还是参数。
 
 对[本地 GHZ 研究](MEASUREMENT_FEEDBACK_GHZ.md)，可借鉴的是区分代理奖励与最终目标、保留失败分支。本文没有研究相同的连续测量反馈任务，不能用 Rabi 调参结果解释或覆盖已有训练停滞。

@@ -45,7 +45,8 @@ def bibliography(papers):
         if not answer:
             continue
         if "path" in answer:
-            reading = f"[{answer['section']}](../{answer['path']}) · [原文]({record['url']})"
+            source = f"[原文图表]({answer['reading_url']})" if "reading_url" in answer else f"[原文]({record['url']})"
+            reading = f"[{answer['section']}](../{answer['path']}) · {source}"
         else:
             scope = READING_SCOPES.get(record["reading_scope"], record["reading_scope"]).rstrip("。")
             if "reading_url" in answer:

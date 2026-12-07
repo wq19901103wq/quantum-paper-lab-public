@@ -11,7 +11,7 @@
 | 看懂一次实验中各算法的分工 | [五个方向的关系图与算法例子](RESEARCH_MAP.md) |
 | 学习光镊装载、里德堡门和测量 | [中性原子学习路线](NEUTRAL_ATOM_LEARNING.md) → [门保真度与泄漏](QUANTUM_GATE_METRICS.md) → [噪声与纠错](NEUTRAL_ATOM_NOISE_QEC.md) |
 | 判断论文做了什么、本地跑到了哪一步 | [逐篇实现登记](../PAPERS.md)列出各篇的实现范围。对照报告解释模型、基线和预算，运行文件给出指标。 |
-| 自动实验、纠错和解码还缺哪些答案？ | [对照已有材料、待深读条目和三篇候选原文](CORE_TOPIC_COVERAGE.md) |
+| 自动实验、纠错和解码还缺哪些答案？ | [对照已收双器件实验、待深读条目和纠错方向的两篇候选原文](CORE_TOPIC_COVERAGE.md) |
 | 按概念或代码名检索 | [研究知识库](KNOWLEDGE_BASE.md) · [源码目录](CODE_INDEX.md) · [Agent 指南](AGENT_GUIDE.md) · [机器可读索引](../catalog/knowledge.json) |
 
 | 想从一个具体问题读起？ | 看正文里的图 |
@@ -44,6 +44,7 @@
 | [atommovr 原子重排](ATOMMOVR_REARRANGEMENT.md) | 统一时间与损耗模型中的匹配、并行搬运和双物种避堵；整阵列成功与成功条件下的时间 |
 | [AI 自动实验总览](AUTONOMOUS_EXPERIMENTS.md) | 分开流程编排、多阶段调参与主动采集，连接已有控制、优化和成像研究 |
 | [自动实验仿真课题筛选](AUTONOMOUS_EXPERIMENTS_FEASIBILITY.md) | k-agents 评估暂缓、自旋拟合与归档计时已重算、DRL 原图回放暂缓；列清主指标、预算、资源与完成范围 |
+| [换一台器件，自动调参还有效吗？](CROSS_DEVICE_DOT_TUNING.md) | 两台同设计器件怎样重新搜索双量子点，对照图 5、三人判图与作者代码 |
 | [自旋量子比特全自动调参](AUTONOMOUS_SPIN_TUNING.md) | 从零栅压到 Rabi 的候选搜索与回溯；成功和失败耗时、代理指标及作者代码范围 |
 | [自旋 Rabi 拟合与论文对照](../directions/control/SPIN_TUNING_COMPARISON.md) | 作者数据的共振定位、指定振荡拟合及归档计时；保留失败、正式表映射与计时差异，未代替全论文仿真 |
 | [k-agents 实验编排](K_AGENTS_LAB_AUTOMATION.md) | 专家知识、实验调用翻译、结果判断与状态机；AST 基准、设备演示和模型费用分别解释 |
