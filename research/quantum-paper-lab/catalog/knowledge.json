@@ -134,7 +134,7 @@
       "path": "docs/CORE_TOPIC_COVERAGE.md",
       "title": "自动实验、量子纠错与神经解码还缺哪些答案？",
       "category": "methods",
-      "summary": "按任务标签和阅读深度盘点覆盖。沿已有引用查跨器件自动调参、噪声下的表面码设计和可学习的置信传播，区分候选论文与已收条目。",
+      "summary": "按任务盘点跨器件自动调参、噪声下的表面码设计和神经解码。已收双器件实验与三种噪声案例，另列待深读条目和置信传播解码候选论文。",
       "topic_ids": [
         "agent-navigation",
         "autonomous-experiments",
@@ -2126,6 +2126,16 @@
         "quantum-squeezing",
         "quantum-networks"
       ]
+    },
+    {
+      "id": "noise-adapted-surface-codes",
+      "path": "docs/NOISE_ADAPTED_SURFACE_CODES.md",
+      "title": "噪声变了，表面码的比特应该加在哪里？",
+      "category": "learning",
+      "summary": "从 18 个数据比特出发，对比纯 Z、X/Z 对称和局部缺陷三种噪声下的改码策略。图 6 给出平均资源开销，图 7 与图 9 对照具体晶格，图 11 比较擦除与普通翻转。",
+      "topic_ids": [
+        "noise-qec"
+      ]
     }
   ],
   "topics": [
@@ -3321,7 +3331,14 @@
           "answer": {
             "question": "量子比特连通性受限时，怎样比较强化学习找到的容错逻辑态制备电路的接受率和逻辑错误率？",
             "page": 12
-          }
+          },
+          "citations": [
+            {
+              "source_id": "arxiv:1812.08451",
+              "locator": "arXiv:2402.17761v1 参考文献 [47]",
+              "url": "https://arxiv.org/pdf/2402.17761v1#page=17"
+            }
+          ]
         },
         {
           "catalog": "sources",
@@ -3412,6 +3429,20 @@
               "url": "https://arxiv.org/pdf/2611.31607v1#page=28"
             }
           ]
+        },
+        {
+          "catalog": "sources",
+          "id": "arxiv:1812.08451",
+          "reason": "表面码遇到偏置噪声，强化学习怎样改晶格才能用更少的数据比特达到目标逻辑错误率？比较相位翻转占主导、X/Z 等强和局部噪声热点。拆顶点增加 X 稳定子以检测 Z 错误，两个相邻格面易错时就近补 Z 检查。随机加比特与学习选位置的开销见图 6。",
+          "task_ids": [
+            "noise-qec"
+          ],
+          "answer": {
+            "question": "相位翻转占主导时，表面码要多加几个数据比特？噪声集中在两个格面又该加在哪里？",
+            "document_id": "noise-adapted-surface-codes",
+            "section": "三种噪声下怎样加比特",
+            "page": 8
+          }
         }
       ]
     },
@@ -4180,7 +4211,8 @@
         "qec-rl-comparison",
         "adaptive-rl-comparison",
         "saq-decoder-reading",
-        "core-topic-coverage"
+        "core-topic-coverage",
+        "noise-adapted-surface-codes"
       ],
       "relations": [
         {
@@ -4202,6 +4234,11 @@
           "catalog": "sources",
           "id": "saq-decoder-v2",
           "reason": "区分code-capacity阈值与电路噪声测试，保留每实例LER分母"
+        },
+        {
+          "catalog": "sources",
+          "id": "arxiv:1812.08451",
+          "reason": "同一初始环面表面码在三种噪声下怎样布局新增比特，沿图 6–9 区分多智能体统计与单个晶格方案。"
         }
       ]
     },
@@ -20013,6 +20050,50 @@
       "read_scope": "已读作者仓库说明与 duet/net/model_cl.py 的 NetCL。作者另提供训练入口、权重索引与论文图表脚本，本库尚无该论文的运行。",
       "related_source_ids": [
         "arxiv:2611.31607"
+      ]
+    },
+    {
+      "id": "arxiv:1812.08451",
+      "kind": "research-paper",
+      "title": "Optimizing Quantum Error Correction Codes with Reinforcement Learning",
+      "authors": [
+        "Hendrik Poulsen Nautrup",
+        "Nicolas Delfosse",
+        "Vedran Dunjko",
+        "Hans J. Briegel",
+        "Nicolai Friis"
+      ],
+      "doi": "10.22331/q-2019-12-16-215",
+      "url": "https://quantum-journal.org/papers/q-2019-12-16-215/",
+      "version": "Quantum 3, 215（2019-12-16），期刊正式版。对应预印本 arXiv:1812.08451v5。",
+      "reading_url": "https://quantum-journal.org/papers/q-2019-12-16-215/pdf/",
+      "reading_level": "selected-sections",
+      "read_scope": "正式版图 2–3、6–9、11，第 5.1、5.2、6.1 节与附录 D 表 1。图 6a 比较同一 18 比特起点下随机与训练后达到目标所需的额外数据比特，均值约 20 与 5，图 7 的个例加了 4 个。图 9 画出两个缺陷格面附近的 Z 检查。图 11 对照已知擦除位置和普通 Z 翻转。",
+      "reading_date": "2026-12-07",
+      "reading_file": {
+        "role": "main",
+        "pages": 21,
+        "sha256": "64b00af6a2f9ceb50853e470337fdea8ae9f9ebd1f2ccdf133f7ad5c6eccecdd"
+      },
+      "related_source_ids": [
+        "squab-bmark"
+      ],
+      "document_ids": [
+        "noise-adapted-surface-codes"
+      ]
+    },
+    {
+      "id": "squab-bmark",
+      "kind": "source-code",
+      "title": "bmark · SQUAB 表面码擦除评估的衍生实现",
+      "url": "https://github.com/paviudes/bmark/blob/9f649b3adba569b93dcb2791901f516bda4884a6/source/performance.h",
+      "version": "paviudes/bmark，9f649b3adba569b93dcb2791901f516bda4884a6",
+      "read_scope": "开发者 README 将其列为 Quantum Squab 的衍生实现。source/performance.h 说明输入晶格、噪声参数和蒙特卡罗预算。此条目用于对照论文打分环节，论文的完整训练程序仍待确认。",
+      "related_source_ids": [
+        "arxiv:1812.08451"
+      ],
+      "document_ids": [
+        "noise-adapted-surface-codes"
       ]
     }
   ],

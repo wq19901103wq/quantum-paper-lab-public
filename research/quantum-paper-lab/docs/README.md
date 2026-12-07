@@ -11,7 +11,7 @@
 | 看懂一次实验中各算法的分工 | [五个方向的关系图与算法例子](RESEARCH_MAP.md) |
 | 学习光镊装载、里德堡门和测量 | [中性原子学习路线](NEUTRAL_ATOM_LEARNING.md) → [门保真度与泄漏](QUANTUM_GATE_METRICS.md) → [噪声与纠错](NEUTRAL_ATOM_NOISE_QEC.md) |
 | 判断论文做了什么、本地跑到了哪一步 | [逐篇实现登记](../PAPERS.md)列出各篇的实现范围。对照报告解释模型、基线和预算，运行文件给出指标。 |
-| 自动实验、纠错和解码还缺哪些答案？ | [对照已收双器件实验、待深读条目和纠错方向的两篇候选原文](CORE_TOPIC_COVERAGE.md) |
+| 自动实验、纠错和解码还缺哪些答案？ | [对照双器件实验、三种纠错噪声和待补的神经解码论文](CORE_TOPIC_COVERAGE.md) |
 | 按概念或代码名检索 | [研究知识库](KNOWLEDGE_BASE.md) · [源码目录](CODE_INDEX.md) · [Agent 指南](AGENT_GUIDE.md) · [机器可读索引](../catalog/knowledge.json) |
 
 | 想从一个具体问题读起？ | 看正文里的图 |
@@ -34,6 +34,7 @@
 | [光镊、冷却与原子重排](NEUTRAL_ATOM_TWEEZERS.md) | 束缚势、运动基态、边带测温、随机装载与整阵列成功率 |
 | [驱动与里德堡门](NEUTRAL_ATOM_FOUNDATIONS.md) | π 脉冲、包络面积、集体阻塞与 CZ 相位；公式与已有数值相互解释 |
 | [噪声与纠错](NEUTRAL_ATOM_NOISE_QEC.md) | 相位噪声、泄漏、原子丢失与擦除；重复码算例、论文比较和本地解码模型 |
+| [表面码怎样适应噪声](NOISE_ADAPTED_SURFACE_CODES.md) | 从同一晶格看纯相位翻转、X/Z 对称和局部缺陷三种噪声下，比特该加多少、加在哪里 |
 | [逻辑处理器实验精读](NEUTRAL_ATOM_LOGICAL_EXPERIMENT.md) | Bluvstein 实验的编码、相关解码、后选择与反馈；原文比较对象、Bell/XEB 算例及本地实现差异 |
 | [AlphaQubit 神经解码精读](NEURAL_DECODING_ALPHAQUBIT.md) | AI 解码何时有帮助；超导真实数据与模拟扩展、强基线、训练预算、每轮错误率算例及公开代码限制 |
 | [中性原子神经解码](NEUTRAL_ATOM_DECODING.md) | 原子丢失输入、逐 shot 丢失模型、神经集成与 MLE 混合；正式论文与作者归档的基线、版本差异和数据格式 |

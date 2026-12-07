@@ -1,6 +1,6 @@
 # AI × 量子计算逐篇书目
 
-本专题共 124 篇。其中 96 篇直接研究 AI 与量子计算的交叉问题，包括 87 篇用 AI 研究量子问题、9 篇研究量子机器学习。其余 28 篇提供传统算法、实验平台或相邻研究的参照。本专题中有 36 篇进入[实现登记表](../PAPERS.md)，可查代码和运行进展。
+本专题共 125 篇。其中 97 篇直接研究 AI 与量子计算的交叉问题，包括 88 篇用 AI 研究量子问题、9 篇研究量子机器学习。其余 28 篇提供传统算法、实验平台或相邻研究的参照。本专题中有 36 篇进入[实现登记表](../PAPERS.md)，可查代码和运行进展。
 
 按研究任务浏览，每篇列出方法、原文和阅读范围。有本地解读或实现对照时，可从条目直接打开。
 
@@ -55,6 +55,7 @@ python3 scripts/find_papers.py '中性原子图 2d 的错误率用哪个脚本�
 | 表面码的丢失标记怎样输入三维卷积网络，和丢失感知 MLE 相比，码块逻辑错误率怎样？ | [打开原文图表](https://arxiv.org/pdf/2611.34891v1#page=4) · 预印本图 2a–b 与方法段。双轨编码区分测量结果和丢失，固定丢失错误占比 λ=0.98 时将网络与 envelope MLE、envelope matching 比较 |  |
 | 纠错轮数增加时，GPU 解码一整段综合征记录要多久？相机曝光后的各段延迟在哪里看？ | [打开原文图表](https://arxiv.org/pdf/2611.15104v1#page=5) · 预印本图 2、图 4 和表 I。相机读出与控制链路经过实测，图 4 的输入为模拟综合征。图 4b 在物理错误率 0.5% 下报告完整记录的一次 GPU 前向耗时，表 I 列出曝光后的分段延迟 |  |
 | Duet 怎样在横向 CNOT 门两侧交换特征，再把各层的逻辑翻转预测合并？ | [打开原文图表](https://arxiv.org/pdf/2611.31607v1#page=5) · 预印本图 2 的跨码块特征交换、逐层输出与 soft XOR，图 3 的模拟基准及第 14 页的作者代码说明 |  |
+| 相位翻转占主导时，表面码要多加几个数据比特？噪声集中在两个格面又该加在哪里？ | [三种噪声下怎样加比特](../docs/NOISE_ADAPTED_SURFACE_CODES.md#三种噪声下怎样加比特) · [原文图表](https://quantum-journal.org/papers/q-2019-12-16-215/pdf/#page=8) |  |
 | Snowflake 逐轮解码的 timestep 能换算成硬件延迟吗？ | [5. 运行成本与前置开销](../directions/qec/SNOWFLAKE_COMPARISON.md#5-运行成本与前置开销) · [原文](https://arxiv.org/html/2406.01701v3) | [Snowflake 逐轮解码与 FM(UF) 小网格对照](../directions/qec/results/snowflake-stream-20261101/metrics.json) · [脚本](../directions/qec/scripts/snowflake_stream.py) · [运行记录](../directions/qec/results/snowflake-stream-20261101/run.json) |
 
 ## 沿参考文献找论文
@@ -74,11 +75,12 @@ python3 scripts/find_papers.py '中性原子图 2d 的错误率用哪个脚本�
 | [Neural Decoders for Universal Quantum Algorithms](https://doi.org/10.1103/vjn1-mbxl) | [〔29〕](https://arxiv.org/pdf/2509.11370v1#page=8) [A fault-tolerant neutral-atom architecture for universal quantum computation](https://pmc.ncbi.nlm.nih.gov/articles/PMC12727508/) · [〔53〕](https://arxiv.org/pdf/2509.11370v1#page=9) [Leveraging Qubit Loss Detection in Fault-Tolerant Quantum Algorithms](https://doi.org/10.1103/ycwc-3myc) |
 | [Digital-analog quantum genetic algorithm using Rydberg-atom arrays](https://doi.org/10.1103/physreva.110.042603) | [〔15〕](https://arxiv.org/pdf/2407.09308v1#page=12) [Jonathan Z Lu](https://arxiv.org/pdf/2401.02940v1) |
 | [Real-time quantum error correction beyond break-even](https://doi.org/10.1038/s41586-023-05782-6) | [〔41〕](https://arxiv.org/pdf/2211.09116v1#page=9) [V. V. Sivak](https://arxiv.org/pdf/2104.14539v1) |
+| [Quantum Circuit Discovery for Fault-Tolerant Logical State Preparation with Reinforcement Learning](https://doi.org/10.1103/gqpr-dgz7) | [〔47〕](https://arxiv.org/pdf/2402.17761v1#page=17) [Hendrik Poulsen Nautrup](https://quantum-journal.org/papers/q-2019-12-16-215/pdf/) |
 | [Neural-Network Decoders for Qubit Loss](https://arxiv.org/abs/2611.34891) | [〔15〕](https://arxiv.org/pdf/2611.34891v1#page=7) [Leveraging Qubit Loss Detection in Fault-Tolerant Quantum Algorithms](https://doi.org/10.1103/ycwc-3myc) · [〔44〕](https://arxiv.org/pdf/2611.34891v1#page=8) [J. Pablo Bonilla Ataides](https://arxiv.org/pdf/2509.11370v1) · [〔50〕](https://arxiv.org/pdf/2611.34891v1#page=8) [A fault-tolerant neutral-atom architecture for universal quantum computation](https://pmc.ncbi.nlm.nih.gov/articles/PMC12727508/) |
 | [An Architecture for Real-Time Quantum Error Correction with Neutral Atoms](https://arxiv.org/abs/2611.15104) | [〔44〕](https://arxiv.org/pdf/2611.15104v1#page=9) [A fault-tolerant neutral-atom architecture for universal quantum computation](https://pmc.ncbi.nlm.nih.gov/articles/PMC12727508/) |
 | [Neural Decoding of Logical Clifford Circuits with Transversal Gates](https://arxiv.org/abs/2611.31607) | [〔10〕](https://arxiv.org/pdf/2611.31607v1#page=28) [J. Pablo Bonilla Ataides](https://arxiv.org/pdf/2509.11370v1) |
 
-## AI × 量子计算论文（96 篇）
+## AI × 量子计算论文（97 篇）
 
 ### 神经解码
 
@@ -237,6 +239,9 @@ python3 scripts/find_papers.py '中性原子图 2d 的错误率用哪个脚本�
 
 - [Discovering autonomous quantum error correction via deep reinforcement learning](https://doi.org/10.1103/rgy3-z928)。Yin 等在玻色振子模型中用两阶段课程学习训练 PPO，搜索码字和纠错算符。在含双光子损失的模型中找到由四光子和七光子福克态构成的编码。
   材料范围：图 4 说明两阶段训练。图 5c 比较 GRL、此前的 RL 编码、二项式编码、T4C 编码和盈亏平衡参照的保真度，分别画出单光子损失与含双光子损失的结果。参考文献 [53] 给出作者代码 · `arxiv:2511.12482` · [作者代码 · GRLcode](https://github.com/astarrf/GRLcode/tree/61a489281f8cfc1367625a07e121a50fb6cab169) · 引用出处：[《Intelligent Optimal Control of Rydberg Gates with Incremental-Update Deep Reinforcement Learning》arXiv:2605.04628v1 参考文献 〔55〕](https://arxiv.org/pdf/2605.04628v1#page=15)
+
+- [Optimizing Quantum Error Correction Codes with Reinforcement Learning](https://quantum-journal.org/papers/q-2019-12-16-215/)。表面码遇到偏置噪声，强化学习怎样改晶格才能用更少的数据比特达到目标逻辑错误率？比较相位翻转占主导、X/Z 等强和局部噪声热点。拆顶点增加 X 稳定子以检测 Z 错误，两个相邻格面易错时就近补 Z 检查。随机加比特与学习选位置的开销见图 6。
+  材料范围：正式版图 2–3、6–9、11，第 5.1、5.2、6.1 节与附录 D 表 1。图 6a 比较同一 18 比特起点下随机与训练后达到目标所需的额外数据比特，均值约 20 与 5，图 7 的个例加了 4 个。图 9 画出两个缺陷格面附近的 Z 检查。图 11 对照已知擦除位置和普通 Z 翻转 · `arxiv:1812.08451` · [噪声变了，表面码的比特应该加在哪里？](NOISE_ADAPTED_SURFACE_CODES.md) · 引用出处：[《Quantum Circuit Discovery for Fault-Tolerant Logical State Preparation with Reinforcement Learning》arXiv:2402.17761v1 参考文献 〔47〕](https://arxiv.org/pdf/2402.17761v1#page=17)
 
 ### 量子表征与态层析
 
