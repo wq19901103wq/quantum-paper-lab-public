@@ -46,9 +46,13 @@ standalone 的 passed 只确认脚本内部完成；evaluation_pending 还要求
 
 
 
-### `tokens(value)`
+### `variant_pattern(form)`
 
-提取中文双字和英文关键词，用于比较问句与目录说明。
+生成可紧贴中文、能区分完整英文词的术语匹配式。
+
+### `tokens(value, *, query=False)`
+
+书目保留原词以便部分匹配。问句里同一术语只计一次。
 
 ### `catalog(name)`
 
@@ -74,6 +78,14 @@ standalone 的 passed 只确认脚本内部完成；evaluation_pending 还要求
 
 索引题名、稳定 ID、来源网址及对应的 DOI 和 arXiv 编号。
 
+### `alternatives(terms)`
+
+把同一概念的不同写法合成一个匹配式。
+
+### `question_index(knowledge)`
+
+命中每一列概念才归入一组。论文按阅读顺序排列，点名的作者或平台优先。
+
 ### `class PaperSearch()`
 
 为两份交叉书目建立本地查询索引。
@@ -82,9 +94,17 @@ standalone 的 passed 只确认脚本内部完成；evaluation_pending 还要求
 
 
 
-### `PaperSearch.find(self, query, limit=3)`
+### `PaperSearch.find(self, query, limit=None)`
 
-先匹配题名、任务或编号，自由问句按书目关键词和英文短语排序。
+先查题名、任务、编号和已知专题。普通提问按需拆分研究目标，再返回相关论文。
+
+### `PaperSearch.find_goals(self, query, limit)`
+
+同一对象有多个研究目标时分别检索，各选出首篇，再按书目 ID 合并候选。
+
+### `PaperSearch.rank(self, query, scope=None)`
+
+按问句与书目描述的匹配程度排序，可用论文 ID 集合限定检索范围。
 
 ### `main()`
 

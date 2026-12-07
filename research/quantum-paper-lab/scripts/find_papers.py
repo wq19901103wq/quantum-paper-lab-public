@@ -48,6 +48,7 @@ TERM_VARIANTS = (
 
 
 def variant_pattern(form):
+    """生成可紧贴中文、能区分完整英文词的术语匹配式。"""
     # 缩写可以紧贴中文，但 GP 不能匹配 GPX。
     left = r"(?<![a-z0-9])" if form[0].isascii() else ""
     right = r"(?![a-z0-9])" if form[-1].isascii() else ""
@@ -212,6 +213,7 @@ def identifiers(record):
 
 
 def alternatives(terms):
+    """把同一概念的不同写法合成一个匹配式。"""
     return "|".join(variant_pattern(normalize(term)) for term in terms)
 
 
@@ -309,7 +311,7 @@ class PaperSearch:
         self.idf = {t: math.log1p(len(self.records) / count) for t, count in frequency.items()}
 
     def find(self, query, limit=None):
-        """先查明确题名、任务或编号，再查互补论文组，其余按书目关键词排序。"""
+        """先查题名、任务、编号和已知专题。普通提问按需拆分研究目标，再返回相关论文。"""
         query = normalize(query)
         search_limit = 3 if limit is None else limit
         if query in self.exact:
@@ -332,6 +334,7 @@ class PaperSearch:
         return self.rank(query)[:search_limit]
 
     def find_goals(self, query, limit):
+        """同一对象有多个研究目标时分别检索，各选出首篇，再按书目 ID 合并候选。"""
         scenes = [group for group in self.goal_groups if group[1].search(query)]
         if len(scenes) != 1 or RESTRICT_GOAL.search(query):
             return []
@@ -374,6 +377,7 @@ class PaperSearch:
         return [hits[key] for key in dict.fromkeys(order)][:limit]
 
     def rank(self, query, scope=None):
+        """按问句与书目描述的匹配程度排序，可用论文 ID 集合限定检索范围。"""
         terms = tokens(query, query=True)
         phrases = re.findall(r"[a-z0-9]+(?: [a-z0-9]+)+", query)
         ranked = []
