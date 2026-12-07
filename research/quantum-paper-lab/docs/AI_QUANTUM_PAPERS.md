@@ -1,6 +1,6 @@
 # AI × 量子计算逐篇书目
 
-本专题共 125 篇。其中 97 篇直接研究 AI 与量子计算的交叉问题，包括 88 篇用 AI 研究量子问题、9 篇研究量子机器学习。其余 28 篇提供传统算法、实验平台或相邻研究的参照。本专题中有 36 篇进入[实现登记表](../PAPERS.md)，可查代码和运行进展。
+本专题共 126 篇。其中 98 篇直接研究 AI 与量子计算的交叉问题，包括 89 篇用 AI 研究量子问题、9 篇研究量子机器学习。其余 28 篇提供传统算法、实验平台或相邻研究的参照。本专题中有 36 篇进入[实现登记表](../PAPERS.md)，可查代码和运行进展。
 
 按研究任务浏览，每篇列出方法、原文和阅读范围。有本地解读或实现对照时，可从条目直接打开。
 
@@ -56,6 +56,7 @@ python3 scripts/find_papers.py '中性原子图 2d 的错误率用哪个脚本�
 | 纠错轮数增加时，GPU 解码一整段综合征记录要多久？相机曝光后的各段延迟在哪里看？ | [打开原文图表](https://arxiv.org/pdf/2611.15104v1#page=5) · 预印本图 2、图 4 和表 I。相机读出与控制链路经过实测，图 4 的输入为模拟综合征。图 4b 在物理错误率 0.5% 下报告完整记录的一次 GPU 前向耗时，表 I 列出曝光后的分段延迟 |  |
 | Duet 怎样在横向 CNOT 门两侧交换特征，再把各层的逻辑翻转预测合并？ | [打开原文图表](https://arxiv.org/pdf/2611.31607v1#page=5) · 预印本图 2 的跨码块特征交换、逐层输出与 soft XOR，图 3 的模拟基准及第 14 页的作者代码说明 |  |
 | 相位翻转占主导时，表面码要多加几个数据比特？噪声集中在两个格面又该加在哪里？ | [三种噪声下怎样加比特](../docs/NOISE_ADAPTED_SURFACE_CODES.md#三种噪声下怎样加比特) · [原文图表](https://quantum-journal.org/papers/q-2019-12-16-215/pdf/#page=8) |  |
+| 训练置信传播的权重能少解错多少？为什么综合征清零后仍有逻辑错误？ | [同一码和噪声下少错多少](../docs/NEURAL_BELIEF_PROPAGATION.md#同一码和噪声下少错多少) · [原文图表](https://arxiv.org/pdf/1811.07835v2#page=3) |  |
 | Snowflake 逐轮解码的 timestep 能换算成硬件延迟吗？ | [5. 运行成本与前置开销](../directions/qec/SNOWFLAKE_COMPARISON.md#5-运行成本与前置开销) · [原文](https://arxiv.org/html/2406.01701v3) | [Snowflake 逐轮解码与 FM(UF) 小网格对照](../directions/qec/results/snowflake-stream-20261101/metrics.json) · [脚本](../directions/qec/scripts/snowflake_stream.py) · [运行记录](../directions/qec/results/snowflake-stream-20261101/run.json) |
 
 ## 沿参考文献找论文
@@ -69,6 +70,7 @@ python3 scripts/find_papers.py '中性原子图 2d 的错误率用哪个脚本�
 | [Topological Quantum Reservoir Computing](https://arxiv.org/abs/2611.24013) | [〔10〕](https://arxiv.org/pdf/2611.24013v1#page=6) [Keisuke Fujii](https://arxiv.org/pdf/1602.08159v2) · [〔11〕](https://arxiv.org/pdf/2611.24013v1#page=6) [Kohei Nakajima](https://arxiv.org/pdf/1803.04574v1) · [〔21〕](https://arxiv.org/pdf/2611.24013v1#page=6) [Rodrigo Araiza Bravo](https://harvest.aps.org/v2/journals/articles/10.1103/PRXQuantum.3.030325/fulltext) |
 | [A fault-tolerant neutral-atom architecture for universal quantum computation](https://pmc.ncbi.nlm.nih.gov/articles/PMC12727508/) | [〔50〕](https://pmc.ncbi.nlm.nih.gov/articles/PMC12727508/#CR50) [J. Pablo Bonilla Ataides](https://arxiv.org/pdf/2509.11370v1) |
 | [Quantum feedback control with a transformer neural network architecture](https://arxiv.org/html/2411.19253v2) | [〔2〕](https://arxiv.org/pdf/2411.19253v2#page=5) [Matteo Puviani](https://arxiv.org/pdf/2312.07391v2) · [〔5〕](https://arxiv.org/pdf/2411.19253v2#page=6) [Thomas Fösel](https://harvest.aps.org/v2/journals/articles/10.1103/PhysRevX.8.031084/fulltext) · [〔6〕](https://arxiv.org/pdf/2411.19253v2#page=6) [Zhikang T. Wang](https://arxiv.org/pdf/1910.09200v4) · [〔8〕](https://arxiv.org/pdf/2411.19253v2#page=6) [Kevin Reuer](https://arxiv.org/pdf/2210.16715v1) |
+| [SAQ: Stabilizer-Aware Quantum Error Correction Decoder](https://arxiv.org/html/2512.08914v2) | [〔arXiv:2512.08914v2 第 13 页，Liu 与 Poulin（2019）〕](https://arxiv.org/pdf/2512.08914v2#page=13) [Ye-Hua Liu](https://arxiv.org/pdf/1811.07835v2) |
 | [Fully autonomous tuning of a spin qubit](https://www.nature.com/articles/s41928-025-01562-4) | [〔21〕](https://www.nature.com/articles/s41928-025-01562-4#ref-CR21) [H. Moon](https://www.nature.com/articles/s41467-020-17835-9.pdf) |
 | [Non-Markovian feedback for optimized quantum error correction](https://doi.org/10.1103/PhysRevLett.134.020601) | [〔3〕](https://arxiv.org/pdf/2312.07391v2#page=5) [V. V. Sivak](https://arxiv.org/pdf/2211.09116v1) · [〔54〕](https://arxiv.org/pdf/2312.07391v2#page=6) [V. V. Sivak](https://arxiv.org/pdf/2104.14539v1) |
 | [Realizing a deep reinforcement learning agent for real-time quantum feedback](https://doi.org/10.1038/s41467-023-42901-3) | [〔30〕](https://arxiv.org/pdf/2210.16715v1#page=13) [V. V. Sivak](https://arxiv.org/pdf/2104.14539v1) |
@@ -80,7 +82,7 @@ python3 scripts/find_papers.py '中性原子图 2d 的错误率用哪个脚本�
 | [An Architecture for Real-Time Quantum Error Correction with Neutral Atoms](https://arxiv.org/abs/2611.15104) | [〔44〕](https://arxiv.org/pdf/2611.15104v1#page=9) [A fault-tolerant neutral-atom architecture for universal quantum computation](https://pmc.ncbi.nlm.nih.gov/articles/PMC12727508/) |
 | [Neural Decoding of Logical Clifford Circuits with Transversal Gates](https://arxiv.org/abs/2611.31607) | [〔10〕](https://arxiv.org/pdf/2611.31607v1#page=28) [J. Pablo Bonilla Ataides](https://arxiv.org/pdf/2509.11370v1) |
 
-## AI × 量子计算论文（97 篇）
+## AI × 量子计算论文（98 篇）
 
 ### 神经解码
 
@@ -128,6 +130,9 @@ python3 scripts/find_papers.py '中性原子图 2d 的错误率用哪个脚本�
 
 - [Neural Decoding of Logical Clifford Circuits with Transversal Gates](https://arxiv.org/abs/2611.31607)。Guang 等用 Duet 解码通用逻辑 Clifford 电路，在横向门连接的码块之间传递特征，按层预测并合并逻辑翻转。两组基准使用模拟数据。
   材料范围：预印本图 2 的跨码块特征交换、逐层输出与 soft XOR，图 3 的模拟基准及第 14 页的作者代码说明 · `arxiv:2611.31607` · [中性原子神经解码的适用条件](NEUTRAL_ATOM_DECODING.md) · [作者代码 · Duet](https://github.com/a85tract/Duet/tree/d651a0408bc4b025ce646eadb1d7025cd6460c11)
+
+- [Neural Belief-Propagation Decoders for Quantum Error-Correcting Codes](https://doi.org/10.1103/PhysRevLett.122.200501)。在环面码上比较普通置信传播 BP 与可学习权重的 NBP。训练消息权重后，解码失败率降低多少？残余综合征非零的有标记失败大幅减少，但校验全过却恢复到错误逻辑态的无标记失败在 L=8 时上升。量子简并性允许相差稳定子的不同恢复。图 5 给出自行车码 bicycle 和超图乘积码的对照。
+  材料范围：预印本 v2 第 2–4 页图 1、2、5 及式 4–6、8。图 2a–d 在相同边长和噪声下比较 BP 与 NBP 的总失败、仍有校验未通过的失败、等价恢复和未检出的逻辑错误。图 5 比较两种高码率量子 LDPC 码 · `arxiv:1811.07835` · [训练置信传播的权重，能少解错多少？](NEURAL_BELIEF_PROPAGATION.md) · 引用出处：[《SAQ: Stabilizer-Aware Quantum Error Correction Decoder》arXiv:2512.08914v2 第 13 页，Liu 与 Poulin（2019）](https://arxiv.org/pdf/2512.08914v2#page=13)
 
 ### 冷原子优化器
 

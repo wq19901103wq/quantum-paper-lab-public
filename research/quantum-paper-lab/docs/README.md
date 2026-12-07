@@ -11,7 +11,7 @@
 | 看懂一次实验中各算法的分工 | [五个方向的关系图与算法例子](RESEARCH_MAP.md) |
 | 学习光镊装载、里德堡门和测量 | [中性原子学习路线](NEUTRAL_ATOM_LEARNING.md) → [门保真度与泄漏](QUANTUM_GATE_METRICS.md) → [噪声与纠错](NEUTRAL_ATOM_NOISE_QEC.md) |
 | 判断论文做了什么、本地跑到了哪一步 | [逐篇实现登记](../PAPERS.md)列出各篇的实现范围。对照报告解释模型、基线和预算，运行文件给出指标。 |
-| 自动实验、纠错和解码还缺哪些答案？ | [对照双器件实验、三种纠错噪声和待补的神经解码论文](CORE_TOPIC_COVERAGE.md) |
+| 自动实验、纠错和解码还缺哪些答案？ | [对照双器件实验、三种纠错噪声和训练解码权重的收益](CORE_TOPIC_COVERAGE.md) |
 | 按概念或代码名检索 | [研究知识库](KNOWLEDGE_BASE.md) · [源码目录](CODE_INDEX.md) · [Agent 指南](AGENT_GUIDE.md) · [机器可读索引](../catalog/knowledge.json) |
 
 | 想从一个具体问题读起？ | 看正文里的图 |
@@ -41,6 +41,7 @@
 | [测量反馈与 GHZ](MEASUREMENT_FEEDBACK_GHZ.md) | 测量反作用、策略时序、目标态相干、局部能量结构；有限步修正和探索研究能说明什么 |
 | [新论文导读与仿真课题筛选](NEW_PAPERS_2026.md) | 三篇的阅读版本、作者资源与仿真条件；推荐 atommovr Fig. 4，分别说明预算、统计口径和剩余缺项，未启动实验 |
 | [Transformer 测量反馈](TRANSFORMER_FEEDBACK.md) | PaQS 监督模仿与 IR-DT 多体能量优化；历史长度、数据成本及论文与公开脚本的差异 |
+| [训练置信传播能少解错多少](NEURAL_BELIEF_PROPAGATION.md) | 图 2 的残余综合征、隐蔽逻辑错误与等价恢复，图 5 中两种高码率码的实际改善 |
 | [SAQ 神经解码](NEURAL_DECODING_SAQ.md) | 逻辑类别、结构化注意力与 CPND 约束修正；code-capacity 阈值、训练预算及计分输出 |
 | [atommovr 原子重排](ATOMMOVR_REARRANGEMENT.md) | 统一时间与损耗模型中的匹配、并行搬运和双物种避堵；整阵列成功与成功条件下的时间 |
 | [AI 自动实验总览](AUTONOMOUS_EXPERIMENTS.md) | 分开流程编排、多阶段调参与主动采集，连接已有控制、优化和成像研究 |

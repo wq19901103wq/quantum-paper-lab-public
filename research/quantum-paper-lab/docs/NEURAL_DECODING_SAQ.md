@@ -72,6 +72,8 @@ Table 1 中，d6 的 SAQ/QECCT 推理时间为 `0.06 / 0.34 ms`，d10 为 `0.45 
 
 ## 7. 与现有研究怎样连接
 
+SAQ 引用的 Liu 与 Poulin（2019）把等价恢复写进置信传播的损失函数。即使校验全部通过，恢复仍可能留下逻辑错误。图 2 将这种情况单独计数，可与 SAQ 显式预测的逻辑类别对照。[Liu 与 Poulin 图 2 的失败分类](NEURAL_BELIEF_PROPAGATION.md#为什么所有校验都通过了逻辑态还会错) · [SAQ v2 参考表第 13 页](https://arxiv.org/pdf/2512.08914v2#page=13)
+
 - [AlphaQubit 精读](NEURAL_DECODING_ALPHAQUBIT.md)强调重复测量历史和复杂噪声；SAQ 强调稳定子约束与逻辑类别。两者任务与指标不同，不能用 Fig. 5 阈值和 AlphaQubit 的每轮错误率直接排名。
 - [本地神经解码对照](../directions/qec/NEURAL_DECODERS_COMPARISON.md)提供同 shots 与强基线的比较经验。SAQ 可补充“预测什么”这一维度，但本轮没有接入该对照或增加完成数量。
 - [中性原子解码](NEUTRAL_ATOM_DECODING.md)涉及丢失标记和作者数据；SAQ 的二进制 syndrome 设定不会自动处理这些信息。[实时条件](NEUTRAL_ATOM_REALTIME_DECODING.md)所需的到达时间、后处理及单条延迟，当前资料也未补齐。

@@ -134,7 +134,7 @@
       "path": "docs/CORE_TOPIC_COVERAGE.md",
       "title": "自动实验、量子纠错与神经解码还缺哪些答案？",
       "category": "methods",
-      "summary": "按任务盘点跨器件自动调参、噪声下的表面码设计和神经解码。已收双器件实验与三种噪声案例，另列待深读条目和置信传播解码候选论文。",
+      "summary": "按任务比较跨器件自动调参、噪声下的表面码设计和神经解码。已收两台器件粗调、三种噪声下的改码和训练置信传播的对照，另列仍缺的实验条件。",
       "topic_ids": [
         "agent-navigation",
         "autonomous-experiments",
@@ -2136,6 +2136,16 @@
       "topic_ids": [
         "noise-qec"
       ]
+    },
+    {
+      "id": "neural-belief-propagation",
+      "path": "docs/NEURAL_BELIEF_PROPAGATION.md",
+      "title": "训练置信传播的权重，能少解错多少？",
+      "category": "learning",
+      "summary": "从环面码图 2 拆开总失败、有标记失败和无标记逻辑错误，再读图 5 的自行车码与超图乘积码。附训练条件及独立 PyTorch 示例。",
+      "topic_ids": [
+        "neural-decoding"
+      ]
     }
   ],
   "topics": [
@@ -2973,6 +2983,13 @@
           "reason": "SAQ 用双流 Transformer 预测错误并用稳定子约束的 CPND 后处理。",
           "task_ids": [
             "neural-decoding"
+          ],
+          "citations": [
+            {
+              "source_id": "arxiv:1811.07835",
+              "locator": "arXiv:2512.08914v2 第 13 页，Liu 与 Poulin（2019）",
+              "url": "https://arxiv.org/pdf/2512.08914v2#page=13"
+            }
           ]
         },
         {
@@ -3442,6 +3459,20 @@
             "document_id": "noise-adapted-surface-codes",
             "section": "三种噪声下怎样加比特",
             "page": 8
+          }
+        },
+        {
+          "catalog": "sources",
+          "id": "arxiv:1811.07835",
+          "reason": "在环面码上比较普通置信传播 BP 与可学习权重的 NBP。训练消息权重后，解码失败率降低多少？残余综合征非零的有标记失败大幅减少，但校验全过却恢复到错误逻辑态的无标记失败在 L=8 时上升。量子简并性允许相差稳定子的不同恢复。图 5 给出自行车码 bicycle 和超图乘积码的对照。",
+          "task_ids": [
+            "neural-decoding"
+          ],
+          "answer": {
+            "question": "训练置信传播的权重能少解错多少？为什么综合征清零后仍有逻辑错误？",
+            "document_id": "neural-belief-propagation",
+            "section": "同一码和噪声下少错多少",
+            "page": 3
           }
         }
       ]
@@ -4093,7 +4124,8 @@
         "adaptive-rl-comparison",
         "method-selection",
         "saq-decoder-reading",
-        "core-topic-coverage"
+        "core-topic-coverage",
+        "neural-belief-propagation"
       ],
       "relations": [
         {
@@ -4185,6 +4217,11 @@
           "catalog": "sources",
           "id": "doi:10.1145/3857307.3857309",
           "reason": "机器学习量子纠错解码器的功耗侧信道。仅确认题录，方法与实验范围待核。"
+        },
+        {
+          "catalog": "sources",
+          "id": "arxiv:1811.07835",
+          "reason": "给定码、理想综合征和独立物理错误，沿图 2 分开比较普通 BP 与训练后的有标记和无标记失败，图 5 可查其他码族。"
         }
       ]
     },
@@ -20094,6 +20131,47 @@
       ],
       "document_ids": [
         "noise-adapted-surface-codes"
+      ]
+    },
+    {
+      "id": "arxiv:1811.07835",
+      "kind": "research-paper",
+      "title": "Neural Belief-Propagation Decoders for Quantum Error-Correcting Codes",
+      "authors": [
+        "Ye-Hua Liu",
+        "David Poulin"
+      ],
+      "doi": "10.1103/PhysRevLett.122.200501",
+      "url": "https://doi.org/10.1103/PhysRevLett.122.200501",
+      "version": "Phys. Rev. Lett. 122, 200501（2019-05-22）。图表选读 arXiv:1811.07835v2（2019-05-07）。",
+      "reading_url": "https://arxiv.org/pdf/1811.07835v2",
+      "reading_level": "selected-sections",
+      "read_scope": "预印本 v2 第 2–4 页图 1、2、5 及式 4–6、8。图 2a–d 在相同边长和噪声下比较 BP 与 NBP 的总失败、仍有校验未通过的失败、等价恢复和未检出的逻辑错误。图 5 比较两种高码率量子 LDPC 码。",
+      "reading_date": "2026-12-07",
+      "reading_file": {
+        "role": "main",
+        "pages": 6,
+        "sha256": "09f7c1f7776628a72530554d8cbaf08bf6b87205328014e7edfa82228b27d7da"
+      },
+      "related_source_ids": [
+        "ogawa-quantum-neural-bp"
+      ],
+      "document_ids": [
+        "neural-belief-propagation"
+      ]
+    },
+    {
+      "id": "ogawa-quantum-neural-bp",
+      "kind": "source-code",
+      "title": "nbp-qecc-decoders · 第三方神经置信传播 PyTorch 示例",
+      "url": "https://github.com/tatsumasaogawa/nbp-qecc-decoders/blob/eb5261917ddcef7c39e76d5f0b90e945b68e4c95/quantum_ldpc/quantum_ldpc_nbp.py",
+      "version": "tatsumasaogawa/nbp-qecc-decoders，eb5261917ddcef7c39e76d5f0b90e945b68e4c95",
+      "read_scope": "README 说明这是按 Liu 与 Poulin 论文编写的独立实现。quantum_ldpc_nbp.py 展示消息更新和量子损失，在同一输入上训练 101 次，记录损失曲线，未核到图 2 的测试统计。",
+      "related_source_ids": [
+        "arxiv:1811.07835"
+      ],
+      "document_ids": [
+        "neural-belief-propagation"
       ]
     }
   ],
