@@ -51,6 +51,30 @@ flowchart LR
 | PennyLane Demos | 表面码教程的 `metadata.json` 登记分类、参考文献和相关教程。`demo.py` 把码格、稳定子、综合征提取电路按阅读顺序配图。打包代码提取 Sphinx 生成的正文，连同图、Notebook、源代码和依赖一起分发。[教程元数据](https://github.com/PennyLaneAI/demos/blob/c38f8d3ecf8a2108f108e612c04e6e4f1fbff82d/demonstrations_v2/intro_to_surface_code/metadata.json) · [三张图的出处](https://github.com/PennyLaneAI/demos/blob/c38f8d3ecf8a2108f108e612c04e6e4f1fbff82d/demonstrations_v2/intro_to_surface_code/demo.py#L31-L70) · [打包代码](https://github.com/PennyLaneAI/demos/blob/c38f8d3ecf8a2108f108e612c04e6e4f1fbff82d/lib/demo/lib/demo.py#L404-L447) | 在方法图上交代输入、操作与输出；有实现的步骤直接连脚本。教程演示和论文复现分别标明完成范围。 |
 | OpenML | Task 59 把数据集 61、目标列、十折分层划分和准确率固定为同一个任务。Python 客户端 `get_task(59, download_splits=True)` 先取任务，再按其中的 ID 取数据和划分。两个算法的预测可对回同一折、同一行。[任务原始字段](https://www.openml.org/api/v1/json/task/59) · [客户端实现](https://github.com/openml/openml-python/blob/ccb524473f91b22a66b8680df569736161ff7b0d/openml/tasks/functions.py#L159-L209) | 对照两篇解码论文时，把数据来自哪台器件、用多少轮、指标如何计数留在运行记录。检索入口用 ID 引到该记录。 |
 
+### 为什么从两种码的页面都能找到对方？
+
+在 Error Correction Zoo 的旋转表面码条目里，贡献者填了别名 `Checkerboard code`，还用图注解释方格内部的稳定子作用于四个比特，边界上的作用于两个。另一个字段 `parents` 指向 `surface`，说明怎样从表面码晶格构造旋转表面码，并指到一篇参考文献的图 8。同一条目里，别名供检索，图注解释这个码，关系说明解释为什么能从另一个码找到它。[条目与图注](https://github.com/errorcorrectionzoo/eczoo_data/blob/1cbdc38c28fd32079c0177b7b591fecd5d2d8127/codes/quantum/qubits/stabilizer/topological/surface/2d_surface/rotated_surface/rotated_surface.yml#L6-L30) · [关系与引用](https://github.com/errorcorrectionzoo/eczoo_data/blob/1cbdc38c28fd32079c0177b7b591fecd5d2d8127/codes/quantum/qubits/stabilizer/topological/surface/2d_surface/rotated_surface/rotated_surface.yml#L69-L72)
+
+```mermaid
+flowchart LR
+    A["贡献者在旋转表面码条目写入上位码、理由和出处"] --> B["旋转表面码页 · Parents"]
+    A --> C["构建时按 code_id 生成反向关系 parent_of"]
+    C --> D["表面码页 · Children"]
+    B --> E["打开表面码"]
+    D --> F["打开旋转表面码"]
+```
+
+构建时，数据模型把 `parents` 映射为另一端的 `parent_of`，页面生成器读取子码的名称和同一份关系说明。打开表面码页的 **Children**，可以看到旋转表面码和那条指向图 8 的说明；点进去，在 **Parents** 下就能返回。维护者只需在旋转表面码一侧更新这段说明。[数据模型](https://github.com/errorcorrectionzoo/eczoo_sitegen/blob/0dda221c28a76d963fbb39c6f9e7266256c0fc8c/eczoodb/schemas/code.yml#L25-L30) · [生成子码列表](https://github.com/errorcorrectionzoo/eczoo_sitegen/blob/0dda221c28a76d963fbb39c6f9e7266256c0fc8c/eczoodb/render_code_hierarchy.js#L51-L64) · [表面码页](https://errorcorrectionzoo.org/c/surface) · [旋转表面码页](https://errorcorrectionzoo.org/c/rotated_surface)
+
+**在我们的论文库里试同一种查法。** 从研究目录运行下面两条命令。第一条查丢失解码论文引用了谁，第二条从中性原子架构论文反查谁引用了它。
+
+```sh
+python3 scripts/find_papers.py 'arxiv:2611.34891' --limit 1
+python3 scripts/find_papers.py 'doi:10.1038/s41586-025-09848-5' --limit 1
+```
+
+第一条结果的 `citations` 包含中性原子架构论文。第二条的 `cited_by` 列出库内已核对的三篇，其中一篇正是出发的丢失解码论文。两端共用预印本第 8 页参考文献 [50] 的定位。要回答“网络如何表示丢失”，应从第一条结果的 `question_route.reading_url` 打开第 4 页图 2a。这样，AI 可以顺着引用发现另一篇论文，也能找到支持具体答案的那张图。[引用关系的实现](../scripts/find_papers.py#L124-L138) · [第 8 页参考文献](https://arxiv.org/pdf/2611.34891v1#page=8) · [第 4 页图 2a](https://arxiv.org/pdf/2611.34891v1#page=4)
+
 ### 同一句话里有两个研究目标时
 
 多查一次怎样写进程序，可以对照 LlamaIndex 的查询合并组件。它保留原问，可让模型生成补充问法，每条都执行检索，再合并结果。可选的一种合并方法按节点哈希认出同一段材料，再累计它在各张结果表里的倒数排名。五家知识库解决的是资料如何组织，这个组件解决的是怎样查同一批资料。[生成补充问法](https://github.com/run-llama/llama_index/blob/abf5e30743f8c2c46fce69c9a935091e10423fb9/llama-index-core/llama_index/core/retrievers/fusion_retriever.py#L83-L111) · [执行各查询](https://github.com/run-llama/llama_index/blob/abf5e30743f8c2c46fce69c9a935091e10423fb9/llama-index-core/llama_index/core/retrievers/fusion_retriever.py#L265-L299) · [按排名合并](https://github.com/run-llama/llama_index/blob/abf5e30743f8c2c46fce69c9a935091e10423fb9/llama-index-core/llama_index/core/retrievers/fusion_retriever.py#L113-L149)
