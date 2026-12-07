@@ -1,6 +1,6 @@
 # Kimble 原文文件获取清单
 
-更新：2026-12-04。[阅读索引](../../docs/KIMBLE_READING_INDEX.md) · [书目](../../docs/KIMBLE_BIBLIOGRAPHY.md) · [逐文件 JSON](fulltext-status.json)
+更新：2026-12-07。[阅读索引](../../docs/KIMBLE_READING_INDEX.md) · [书目](../../docs/KIMBLE_BIBLIOGRAPHY.md) · [逐文件 JSON](fulltext-status.json)
 
 257 条出版记录均已查过主文件入口。其中 214 条已保存匹配主文件，42 条仍缺主文，另有 1 条独立勘误记录。
 
@@ -15,6 +15,12 @@
 原书目及其关联理论论文已有 41 篇中文笔记，其中 34 篇通读、7 篇选读。相关团队另有 22 篇笔记。此次核对早期文献只登记文件身份与出处，原有阅读范围见[逐篇阅读索引](../../docs/KIMBLE_READING_INDEX.md)。
 
 ![一个文件怎样才计入“已取得主文”？ 定位一条出版记录，对照题名、作者、版本和文件身份 → 分为「主文匹配，正式版或确认对应的预印本可作为主文件」和「仅补充或关联作品，分别登记资料类型，主文继续待取」两路 → 按出版记录汇总，同一记录有多个文件时只计一次主文状态。](figures/fulltext-status.svg)
+
+## 12 月 7 日可读到哪里
+
+复查了原书目中仍缺主文件的 42 条。出版社为其中 28 条提供两页预览，页码已列在下方[待补主文件](#待补主文件)表。其余 14 条本轮没有新增预览。28 条中包括一份研讨会题页，两页分别印作 643 和 645。
+
+两章可继续读到对应的期刊全文。连续变量传态见第 67 页脚注，密集编码见第 95 页脚注。另沿原文引用取得 5 篇书目外论文全文，见[按问题找原文](../../docs/KIMBLE_READING_INDEX.md#按问题找原文)。原书目主文件仍为 214 条。
 
 ## 1973–1988 年的可取主文
 
@@ -79,45 +85,45 @@
 | 2017-01 | [Quantum optics, what next?](https://authors.library.caltech.edu/records/rzyx2-f9q44) | 尚缺主文件，article |
 | 2005-08-19 | [Comment on "Quantum State Transfer Between Matter and Light"](https://authors.library.caltech.edu/records/tywfb-83968) | 仍缺评论全文。[同期刊页](https://www.ocf.berkeley.edu/~jfkihlstrom/PDFs/2000s/2005/FreydLetter_Science.pdf)仅刊评论与回应的摘要，[2004 年预印本](https://arxiv.org/pdf/quant-ph/0410092)是被评论的实验论文。 |
 | 2005-07-07 | [Photon blockade in an optical cavity with one trapped atom](https://authors.library.caltech.edu/records/ev7p1-k4c06) | 仅存实验补充，主文在线选读，article |
-| 2004-10 | [Quantum Information Processing in Cavity-QED](https://authors.library.caltech.edu/records/dn0ef-kxm68) | 尚缺主文件，article |
-| 2003 | [Teleportation of Continuous Quantum Variables](https://authors.library.caltech.edu/records/9yb58-0v867) | 尚缺主文件，book_section |
-| 2003 | [Leonard Mandel Symposium](https://authors.library.caltech.edu/records/9mt9p-85x62) | 尚缺主文件，book_section |
-| 2003 | [Experimental Realization of Continuous Variable Teleportation](https://authors.library.caltech.edu/records/s4q6m-rak30) | 尚缺主文件，book_section |
+| 2004-10 | [Quantum Information Processing in Cavity-QED](https://authors.library.caltech.edu/records/dn0ef-kxm68) | 尚缺主文件，article。[两页预览，第 75–76 页](https://page-one.springer.com/pdf/preview/10.1007/s11128-004-3104-2) |
+| 2003 | [Teleportation of Continuous Quantum Variables](https://authors.library.caltech.edu/records/9yb58-0v867) | 尚缺主文件，book_section。[两页预览，第 67–68 页](https://page-one.springer.com/pdf/preview/10.1007/978-94-015-1258-9_8) · [对应期刊全文，连续变量传态理论](https://authors.library.caltech.edu/api/records/tc4c5-dgn21/files/BRAprl98.pdf/content) |
+| 2003 | [Leonard Mandel Symposium](https://authors.library.caltech.edu/records/9mt9p-85x62) | 尚缺主文件，book_section。[两页预览，第 643、645 页](https://page-one.springer.com/pdf/preview/10.1007/978-1-4419-8907-9_208) |
+| 2003 | [Experimental Realization of Continuous Variable Teleportation](https://authors.library.caltech.edu/records/s4q6m-rak30) | 尚缺主文件，book_section。[两页预览，第 77–78 页](https://page-one.springer.com/pdf/preview/10.1007/978-94-015-1258-9_9) |
 | 2003 | [Dynamics of single-atom, single-photon trapping in cavity QED](https://authors.library.caltech.edu/records/anvka-het62) | 尚缺主文件，book_section |
-| 2003 | [Cavity QED with Strong Coupling — Toward the Deterministic Control of Quantum Dynamics](https://authors.library.caltech.edu/records/gj63n-xy918) | 尚缺主文件，book_section |
-| 2003 | [A Thumb-Nail Sketch of the Career of Professor Leonard Mandel](https://authors.library.caltech.edu/records/2v25r-ty056) | 尚缺主文件，book_section |
-| 2000 | [Teleporting an Atomic Wavepacket](https://authors.library.caltech.edu/records/9qv73-2zx70) | 尚缺主文件，book_section |
-| 2000 | [Quantum Networks for Distributed Quantum Information Processing](https://authors.library.caltech.edu/records/q2b1f-3vk31) | 尚缺主文件，book_section |
-| 2000 | [Dense Coding for Continuous Variables](https://authors.library.caltech.edu/records/wg0at-dgk67) | 仍缺第 95–103 页的书章。作者网站提供的[同题期刊版](https://www-users.york.ac.uk/~sb54/papers/BJ99.pdf)已在[独立书目](https://authors.library.caltech.edu/records/ar1s5-xbt97)收录。 |
-| 1999 | [Quantum Teleportation](https://authors.library.caltech.edu/records/hpxsa-btx06) | 尚缺主文件，book_section |
-| 1999 | [Physical Implementations for Quantum Communication in Quantum Networks](https://authors.library.caltech.edu/records/qw0qz-05a96) | 尚缺主文件，book_section |
-| 1999 | [Cavity QED — where's the Q?](https://authors.library.caltech.edu/records/gt8tz-31r10) | 尚缺主文件，book_section |
+| 2003 | [Cavity QED with Strong Coupling — Toward the Deterministic Control of Quantum Dynamics](https://authors.library.caltech.edu/records/gj63n-xy918) | 尚缺主文件，book_section。[两页预览，第 45–46 页](https://page-one.springer.com/pdf/preview/10.1007/978-1-4419-8907-9_3) |
+| 2003 | [A Thumb-Nail Sketch of the Career of Professor Leonard Mandel](https://authors.library.caltech.edu/records/2v25r-ty056) | 尚缺主文件，book_section。[两页预览，第 649–650 页](https://page-one.springer.com/pdf/preview/10.1007/978-1-4419-8907-9_209) |
+| 2000 | [Teleporting an Atomic Wavepacket](https://authors.library.caltech.edu/records/9qv73-2zx70) | 尚缺主文件，book_section。[两页预览，第 321–322 页](https://page-one.springer.com/pdf/preview/10.1007/978-3-662-07313-1_23) |
+| 2000 | [Quantum Networks for Distributed Quantum Information Processing](https://authors.library.caltech.edu/records/q2b1f-3vk31) | 尚缺主文件，book_section。[两页预览，第 263–264 页](https://page-one.springer.com/pdf/preview/10.1007/0-306-47097-7_35) |
+| 2000 | [Dense Coding for Continuous Variables](https://authors.library.caltech.edu/records/wg0at-dgk67) | 仍缺第 95–103 页的书章。作者网站提供的[同题期刊版](https://www-users.york.ac.uk/~sb54/papers/BJ99.pdf)已在[独立书目](https://authors.library.caltech.edu/records/ar1s5-xbt97)收录。。[两页预览，第 95–96 页](https://page-one.springer.com/pdf/preview/10.1007/978-94-015-1258-9_10) · [对应期刊全文，连续变量密集编码的理论容量](https://authors.library.caltech.edu/api/records/ar1s5-xbt97/files/BRApra00.pdf/content) |
+| 1999 | [Quantum Teleportation](https://authors.library.caltech.edu/records/hpxsa-btx06) | 尚缺主文件，book_section。[两页预览，第 141–142 页](https://page-one.springer.com/pdf/preview/10.1007/978-94-017-1454-9_10) |
+| 1999 | [Physical Implementations for Quantum Communication in Quantum Networks](https://authors.library.caltech.edu/records/qw0qz-05a96) | 尚缺主文件，book_section。[两页预览，第 373–374 页](https://page-one.springer.com/pdf/preview/10.1007/3-540-49208-9_34) |
+| 1999 | [Cavity QED — where's the Q?](https://authors.library.caltech.edu/records/gt8tz-31r10) | 尚缺主文件，book_section。[两页预览，第 298–299 页](https://page-one.springer.com/pdf/preview/10.1007/bfb0104385) |
 | 1997-12-15 | [Non-classical light 20 years later: an assessment of the voyage into Hilbert space](https://authors.library.caltech.edu/records/7mg6n-8yr73) | 尚缺主文件，article |
 | 1997-11 | [Deterministic generation of a bit-stream of single-photon pulses](https://doi.org/10.1080/09500349708231869) | 尚缺主文件，article |
 | 1997-10 | [Quantum state transfer in a quantum network: A quantum-optical implementation](https://doi.org/10.1080/09500349708231842) | 尚缺主文件，article |
-| 1996 | [Optical Cavity QED](https://authors.library.caltech.edu/records/tvsy1-17t42) | 尚缺主文件，book_section |
+| 1996 | [Optical Cavity QED](https://authors.library.caltech.edu/records/tvsy1-17t42) | 尚缺主文件，book_section。[两页预览，第 443–444 页](https://page-one.springer.com/pdf/preview/10.1007/978-94-009-0313-5_41) |
 | 1996 | [Nonclassical excitation for atoms in a squeezed vacuum](https://authors.library.caltech.edu/records/dk8kv-5pk32) | 尚缺主文件，book_section |
 | 1996 | [Flying Qubits in Cavity QED](https://authors.library.caltech.edu/records/zb2bj-xx417) | 尚缺主文件，book_section |
-| 1996 | [Cavity Quantum Electrodynamics with a Capital Q](https://authors.library.caltech.edu/records/cd46p-ery14) | 尚缺主文件，book_section |
-| 1993 | [Quantum electrodynamics in an optical cavity](https://authors.library.caltech.edu/records/gkbpw-xhz03) | 尚缺主文件，book_section |
-| 1993 | [Fock state superpositions in cavity QED with dark atoms](https://authors.library.caltech.edu/records/ypf73-kdv61) | 尚缺主文件，book_section |
-| 1992-09 | [Realization of the Einstein-Podolsky-Rosen paradox for continuous variables in nondegenerate parametric amplification](https://authors.library.caltech.edu/records/0ejft-zsy08) | 尚缺主文件，article |
-| 1992-09 | [Atomic spectroscopy with squeezed light for sensitivity beyond the vacuum-state limit](https://authors.library.caltech.edu/records/q9v2b-s9z44) | 尚缺主文件，article |
+| 1996 | [Cavity Quantum Electrodynamics with a Capital Q](https://authors.library.caltech.edu/records/cd46p-ery14) | 尚缺主文件，book_section。[两页预览，第 203–204 页](https://page-one.springer.com/pdf/preview/10.1007/978-1-4757-9742-8_25) |
+| 1993 | [Quantum electrodynamics in an optical cavity](https://authors.library.caltech.edu/records/gkbpw-xhz03) | 尚缺主文件，book_section。[两页预览，第 197–198 页](https://page-one.springer.com/pdf/preview/10.1007/bfb0113566) |
+| 1993 | [Fock state superpositions in cavity QED with dark atoms](https://authors.library.caltech.edu/records/ypf73-kdv61) | 尚缺主文件，book_section。[两页预览，第 210–211 页](https://page-one.springer.com/pdf/preview/10.1007/bfb0113567) |
+| 1992-09 | [Realization of the Einstein-Podolsky-Rosen paradox for continuous variables in nondegenerate parametric amplification](https://authors.library.caltech.edu/records/0ejft-zsy08) | 尚缺主文件，article。[两页预览，第 265–266 页](https://page-one.springer.com/pdf/preview/10.1007/bf00325015) |
+| 1992-09 | [Atomic spectroscopy with squeezed light for sensitivity beyond the vacuum-state limit](https://authors.library.caltech.edu/records/q9v2b-s9z44) | 尚缺主文件，article。[两页预览，第 279–280 页](https://page-one.springer.com/pdf/preview/10.1007/bf00325016) |
 | 1990 | [Squeezed state generation and nonclassical correlations in nondegenerate parametric down conversion](https://authors.library.caltech.edu/records/hm9s3-dg720) | 尚缺主文件，book_section |
-| 1990 | [Absorptive optical bistability in two-state atoms](https://authors.library.caltech.edu/records/wv63d-m6d28) | 尚缺主文件，book_section |
+| 1990 | [Absorptive optical bistability in two-state atoms](https://authors.library.caltech.edu/records/wv63d-m6d28) | 尚缺主文件，book_section。[两页预览，第 1023–1024 页](https://page-one.springer.com/pdf/preview/10.1007/978-1-4613-0847-8_185) |
 | 1989 | [Quantum Fluctuations in Optical Measurements](https://authors.library.caltech.edu/records/fdngm-tnt29) | 尚缺主文件，book_section |
 | 1989 | [Dissipative Quantum Dynamics in Cavity Quantum Electrodynamics](https://authors.library.caltech.edu/records/t35r0-tsk87) | 尚缺主文件，book_section |
-| 1988 | [Experimental Investigation of the Single-Mode Instability in Optical Bistability](https://authors.library.caltech.edu/records/axr1p-yq436) | 尚缺主文件，book_section |
-| 1987 | [Squeezed state generation by the normal mode splitting of two-level atoms in an optical cavity](https://authors.library.caltech.edu/records/7kmtj-gz876) | 尚缺主文件，book_section |
-| 1987 | [Generation and Application of Squeezed States of Light](https://authors.library.caltech.edu/records/5b4xc-4w644) | 尚缺主文件，book_section |
-| 1986 | [Optical bistability with two-state atoms: steady states and dynamical instabilities](https://authors.library.caltech.edu/records/s8bpe-dbt33) | 尚缺主文件，book_section |
-| 1986 | [Intracavity Frequency Doubling for the Generation of Squeezed States of Light](https://authors.library.caltech.edu/records/zy0mz-ys353) | 尚缺主文件，book_section |
+| 1988 | [Experimental Investigation of the Single-Mode Instability in Optical Bistability](https://authors.library.caltech.edu/records/axr1p-yq436) | 尚缺主文件，book_section。[两页预览，第 257–258 页](https://page-one.springer.com/pdf/preview/10.1007/978-1-4899-2548-0_16) |
+| 1987 | [Squeezed state generation by the normal mode splitting of two-level atoms in an optical cavity](https://authors.library.caltech.edu/records/7kmtj-gz876) | 尚缺主文件，book_section。[两页预览，第 49–50 页](https://page-one.springer.com/pdf/preview/10.1007/3-540-18035-4_59) |
+| 1987 | [Generation and Application of Squeezed States of Light](https://authors.library.caltech.edu/records/5b4xc-4w644) | 尚缺主文件，book_section。[两页预览，第 143–144 页](https://page-one.springer.com/pdf/preview/10.1007/978-3-540-47973-4_36) |
+| 1986 | [Optical bistability with two-state atoms: steady states and dynamical instabilities](https://authors.library.caltech.edu/records/s8bpe-dbt33) | 尚缺主文件，book_section。[两页预览，第 307–308 页](https://page-one.springer.com/pdf/preview/10.1007/978-3-642-46580-2_82) |
+| 1986 | [Intracavity Frequency Doubling for the Generation of Squeezed States of Light](https://authors.library.caltech.edu/records/zy0mz-ys353) | 尚缺主文件，book_section。[两页预览，第 58–59 页](https://page-one.springer.com/pdf/preview/10.1007/978-3-642-71407-8_6) |
 | 1986 | [Influence of cavity properties on the interpretation of experimental results in bistability](https://authors.library.caltech.edu/records/7ybj8-6vp14) | 尚缺主文件，book_section |
 | 1984 | [Optical Bistabiltiy with Two-Level Atoms](https://authors.library.caltech.edu/records/zsrgy-5fq34) | 尚缺主文件，book_section |
-| 1984 | [Optical Bistability: Steady-State and Transient Behavior](https://authors.library.caltech.edu/records/w78bq-t9c92) | 尚缺主文件，book_section |
-| 1984 | [Optical Bistability with Two-Level Atoms](https://authors.library.caltech.edu/records/a5m57-23b84) | 尚缺主文件，book_section |
-| 1983 | [Optical bistability with two-level atoms](https://authors.library.caltech.edu/records/sx58r-f9693) | 尚缺主文件，book_section |
-| 1978 | [Resonance Fluorescence under Finite Bandwidth Excitation](https://authors.library.caltech.edu/records/y50kk-0sn75) | 尚缺主文件，book_section |
+| 1984 | [Optical Bistability: Steady-State and Transient Behavior](https://authors.library.caltech.edu/records/w78bq-t9c92) | 尚缺主文件，book_section。[两页预览，第 62–63 页](https://page-one.springer.com/pdf/preview/10.1007/978-3-642-46508-6_7) |
+| 1984 | [Optical Bistability with Two-Level Atoms](https://authors.library.caltech.edu/records/a5m57-23b84) | 尚缺主文件，book_section。[两页预览，第 1–2 页](https://page-one.springer.com/pdf/preview/10.1007/978-1-4684-4718-7_1) |
+| 1983 | [Optical bistability with two-level atoms](https://authors.library.caltech.edu/records/sx58r-f9693) | 尚缺主文件，book_section。[两页预览，第 14–15 页](https://page-one.springer.com/pdf/preview/10.1007/3-540-12305-9_2) |
+| 1978 | [Resonance Fluorescence under Finite Bandwidth Excitation](https://authors.library.caltech.edu/records/y50kk-0sn75) | 尚缺主文件，book_section。[两页预览，第 95–96 页](https://page-one.springer.com/pdf/preview/10.1007/978-1-4757-0665-9_11) |
 
 ## 获取与引用
 

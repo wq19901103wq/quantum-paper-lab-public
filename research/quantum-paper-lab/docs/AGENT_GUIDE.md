@@ -12,7 +12,7 @@ Kimble 文件取得情况从[全文清单](../references/kimble/FULLTEXT_STATUS.
 
 ## 用中文查 Kimble 原文
 
-先从[按问题找原文](KIMBLE_READING_INDEX.md#按问题找原文)选到具体图、页或笔记章节。要按中文关键词、英文题名或已知来源 ID 查更多记录，可在研究目录运行下例。把 `光子阻塞` 换成 `扣背景`、`按钮式传态` 或 `量子跳跃` 即可换题。
+先从[按问题找原文](KIMBLE_READING_INDEX.md#按问题找原文)选到具体图、页或笔记章节。要按中文关键词、英文题名、DOI 或已知来源 ID 查更多记录，可在研究目录运行下例。把 `光子阻塞` 换成 `扣背景`、`按钮式传态`、`传态保真度`、`密集编码` 或 `不可分性` 即可换题。
 
 ```sh
 jq -c --arg term '光子阻塞' --slurpfile ft references/kimble/fulltext-status.json '
@@ -22,17 +22,23 @@ jq -c --arg term '光子阻塞' --slurpfile ft references/kimble/fulltext-status
   | .topics[] | select(.id == "kimble-lab") | .relations[]
   | select(.catalog == "sources")
   | . as $relation | $sources[.id] as $source
-  | select(([$relation.reason, $source.title, $source.id] | join(" ") | ascii_downcase)
+  | select(([$relation.reason, $source.title, $source.id, $source.doi, $source.read_scope] | join(" ") | ascii_downcase)
            | contains($term | ascii_downcase))
   | $files[$source.id] as $record
   | {id: $source.id, title: $source.title, reason: $relation.reason,
-     source_url: $source.url, doi: $source.doi, notes: [$relation.document_ids[]? | $docs[.].path],
+     source_url: $source.url, doi: $source.doi,
+     notes: [((($relation.document_ids // $source.document_ids // []) +
+               ($record.reading_document_ids // [])) | unique[]) as $id | $docs[$id].path],
      reading_level: ($record.reading_level // $source.reading_level),
+     reading_url: $source.reading_url, read_scope: $source.read_scope,
+     reading_file: $source.reading_file, citations: ($source.citations // []),
+     cited_by: [$sources[] as $other | $other.citations[]? | select(.source_id == $source.id)
+                | {source_id: $other.id, locator}],
      file_status: $record.status, files: [$record.files[]? | {role, url}]}
 ' catalog/knowledge.json
 ```
 
-输出每项都保留来源 ID，`notes` 给出相应解读的路径。查实验读数时先看期刊原图，查推导时看理论稿。`files` 列出已取得文件的角色，`different_paper` 表示馆藏里的另一篇论文。独立收录且不在原组出版清单里的来源也会返回，此时 `file_status` 为 `null`，可沿 `source_url` 进入原文。
+输出每项都保留来源 ID，`notes` 给出相应解读的路径。查实验读数时先看期刊原图，查推导时看理论稿。`files` 列出已取得文件的角色，`different_paper` 表示馆藏里的另一篇论文。独立收录且不在原组出版清单里的来源也会返回，此时 `file_status` 为 `null`，可从 `reading_url` 打开选读版本，从 `read_scope` 找到图、页或定理。`reading_file` 记录新增五篇原文的页数和文件指纹。`publisher-preview` 仅覆盖列明的两页。`citations` 给出这篇文献引用的来源 ID 和文内位置，`cited_by` 列出本库已核对的反向引用。
 
 ## 找 AI 与量子计算论文
 
