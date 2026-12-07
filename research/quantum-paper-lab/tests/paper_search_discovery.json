@@ -1,0 +1,54 @@
+[
+  {
+    "split": "development",
+    "query": "阵列里有一堆空位，每个原子该去哪个目标格子，才能少走路？",
+    "papers": ["https://inspirehep.net/files/27f467c317b229764f23aa7a84dcbae1", "arxiv:2604.08669"]
+  },
+  {
+    "split": "development",
+    "query": "想把光点排成指定的样子，该给调制器放什么相位图案？",
+    "papers": ["arxiv:2401.06014", "https://ojs.aaai.org/index.php/AAAI/article/view/39967", "arxiv:2412.14647"]
+  },
+  {
+    "split": "development",
+    "query": "量子门调偏了，能让电脑自己挑下一项校准，再在机器上试吗？",
+    "papers": ["arxiv:2611.36787", "arxiv:2612.01515"]
+  },
+  {
+    "split": "first_check",
+    "query": "Can the computer learn from each batch of cold atoms how to make a bigger condensate on the next run?",
+    "papers": ["arxiv:1507.04964", "arxiv:1908.08495", "arxiv:2003.00346"]
+  },
+  {
+    "split": "first_check",
+    "query": "好几个原子要挪到空位，能一起走吗，还是得排队等前一个搬完？",
+    "papers": ["https://doi.org/10.1103/PhysRevApplied.19.054032", "https://opg.optica.org/oe/fulltext.cfm", "arxiv:2412.14647"]
+  },
+  {
+    "split": "held_out",
+    "query": "读一张阵列照片时，把空格看成有原子和漏掉真有原子的格子，这两种错该怎么数？",
+    "retry_queries": ["原子占据读出，空位误报率与占据位漏报率"],
+    "first_pass_papers": [],
+    "papers": ["arxiv:2409.16856", "arxiv:2611.30421"]
+  },
+  {
+    "split": "held_out",
+    "query": "最后一轮量完，到机器告诉我该不该翻转为止，要等多久？有谁真的接着做了那个门？",
+    "retry_queries": ["纠错末轮测量到判决的延迟，是否执行条件门"],
+    "first_pass_papers": ["low-latency-feedback-caune"],
+    "papers": ["low-latency-feedback-caune", "surface-code-realtime-google"]
+  },
+  {
+    "split": "final_check",
+    "query": "换了一片做量子点的样品，测出来的电荷图和以前不一样，还能让程序自己把它调到能用吗？",
+    "matched_question": "cross-device-dot-tuning",
+    "papers": ["arxiv:2001.02589", "autonomous-spin-tuning-paper"]
+  },
+  {
+    "split": "final_check",
+    "query": "一个振子反复被测量，能从每次读数决定接下来打什么脉冲，把量子态做出来或留得更久吗？",
+    "first_pass_papers": ["arxiv:2104.14539"],
+    "retry_queries": ["振子中利用测量结果控制脉冲制备量子态", "振子中利用测量反馈延长编码量子态的存储寿命"],
+    "papers": ["arxiv:2104.14539", "arxiv:2211.09116"]
+  }
+]

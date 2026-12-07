@@ -36,6 +36,14 @@ TERM_VARIANTS = (
     ("shared input", "same input", "共享输入", "共用输入", "同一输入", "相同输入"),
     ("gaussian process", "gaussian processes", "高斯过程", "gp"),
     ("slm", "spatial light modulator", "空间光调制器"),
+    ("assignment", "assignments", "指派", "分配目标", "分配问题"),
+    ("travel distance", "moving distance", "移动距离", "搬运距离"),
+    ("hologram", "holograms", "holography", "全息"),
+    ("calibration", "calibrate", "recalibration", "校准", "重校"),
+    ("autonomous", "autonomously", "agent-based", "智能体", "自主"),
+    ("condensate", "condensates", "condensation", "凝聚体", "玻色凝聚", "玻色–爱因斯坦凝聚"),
+    ("parallel moves", "parallel assembly", "parallelisms", "并行搬运", "并行移动", "并行原子"),
+    ("low light", "low photon", "low-light imaging", "低光子", "弱光", "光子少", "光子很少"),
 )
 
 
@@ -51,11 +59,27 @@ VARIANT_PATTERNS = {
     for forms in TERM_VARIANTS
 }
 
+# 口语动作需要实验对象限定。例如“少走路”在原子重排里指搬运距离。
+ATOM_ARRAY = re.compile(r"原子|光镊|格点|晶格|tweezer|atom\b|atoms\b")
+CONTEXTUAL_TERMS = (
+    (ATOM_ARRAY, "@assignment", re.compile(r"目标格子|目标格点")),
+    (ATOM_ARRAY, "@travel distance", re.compile(r"少走路|走多远|路程")),
+    (ATOM_ARRAY, "@parallel moves", re.compile(r"同时搬|一起搬|一起走|同时移动")),
+    (re.compile(r"光点|光斑|光阱|调制器|光镊|slm\b"), "@hologram", re.compile(r"相位图案|相位图|phase patterns?\b")),
+    (re.compile(r"量子|比特|冷原子|光阱|qubits?\b"), "@autonomous", re.compile(r"电脑自己|机器自己")),
+)
+
 
 def tokens(value, *, query=False):
     """书目保留原词以便部分匹配。问句里同一术语只计一次。"""
     value = normalize(value)
+    context_text = value
     result = set()
+    for context, term, pattern in CONTEXTUAL_TERMS:
+        if context.search(context_text) and pattern.search(value):
+            result.add(term)
+            if query:
+                value = pattern.sub(" ", value)
     for term, pattern in VARIANT_PATTERNS.items():
         if pattern.search(value):
             result.add(term)
@@ -209,17 +233,20 @@ class PaperSearch:
     """为两份交叉书目建立本地查询索引。"""
     def __init__(self):
         knowledge = catalog("knowledge")
-        self.records = list(bibliography_records(knowledge, catalog("papers")["papers"]))
+        papers = by_id(catalog("papers")["papers"])
+        self.records = list(bibliography_records(knowledge, papers.values()))
         topics = by_id(knowledge["topics"])
         self.exact = {}
         self.by_task = {}
         self.single_questions = set()
         records = {(r["catalog"], r["id"]): r for r in self.records}
         self.question_sets = []
+        contributions = defaultdict(list)
         for question in question_index(knowledge):
             hits = []
             for member in question["members"]:
                 record = records[member["catalog"], member["id"]]
+                contributions[member["catalog"], member["id"]].append(member["contribution"])
                 match = {k: member[k] for k in ("contribution", "locator", "url")}
                 match.update(id=question["id"], question=question["question"])
                 if "path" in question:
@@ -252,6 +279,13 @@ class PaperSearch:
                       (1, " ".join(other_titles)),
                       (2, record["title"] + " " + record["reason"]),
                       (2, route.get("question", "") + " " + route.get("section", ""))]
+            for contribution in contributions[record["catalog"], record["id"]]:
+                fields.append((1, contribution))
+            if record["catalog"] == "papers":
+                paper = papers[record["id"]]
+                fields.append((1, paper["platform"]))
+                fields.extend((1, source["location"]) for source in paper["sources"] if source.get("location"))
+                fields.append((1, paper["comparison_notes"]))
             if record["catalog"] == "sources" and (record.get("reading_url") or record["notes"]):
                 fields.append((1, record["reading_scope"]))
             if authors := record.get("authors"):
@@ -297,7 +331,8 @@ class PaperSearch:
                 only = next(iter(common))
                 if not only.isascii() or only == "@gpu":
                     continue
-            score = sum(self.idf[t] * weights[t] * (2 if t.isascii() else 1) for t in sorted(common))
+            # 中英文对齐的实验概念优先；普通英文词与中文双字使用同一权重。
+            score = sum(self.idf[t] * weights[t] * (2 if t.startswith("@") else 1) for t in sorted(common))
             for phrase in phrases:
                 if phrase in body:
                     score += sum(self.idf.get(t, 0) for t in tokens(phrase, query=True))

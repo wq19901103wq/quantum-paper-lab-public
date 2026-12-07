@@ -43,6 +43,7 @@ class PaperSearchTests(unittest.TestCase):
         self.assertEqual(self.search.find("想读2406.01701v3的解码方法")[0]["id"], "snowflake-paper")
         for query in ("", "怎么查代码", "语文老师怎样批改读后感", "请帮忙看看显卡风扇怎么清灰？",
                       "GPX", "GPX 路线如何导入地图", "家庭蓄水池怎么清洗", "手机重置后怎么恢复照片",
+                      "导航怎么少走路", "放学一起走", "让电脑自己换桌面",
                       "请找 arXiv:9999.99999 的解码方法",
                       "对于 DOI 10.99999/unknown，如何用 PPO 搬原子？"):
             self.assertEqual(self.search.find(query), [], query)
@@ -53,6 +54,19 @@ class PaperSearchTests(unittest.TestCase):
             for query in [*case["development"], case["held_out"]]:
                 with self.subTest(query=query):
                     self.assertEqual([r["id"] for r in self.search.find(query, 1)], [case["paper_id"]])
+
+    def test_low_clue_paper_discovery(self):
+        cases = json.loads(Path(__file__).with_name("paper_search_discovery.json").read_text())
+        for case in cases:
+            with self.subTest(query=case["query"]):
+                rows = self.search.find(case["query"])
+                self.assertTrue(all(r.get("matched_question", {}).get("id") == case.get("matched_question")
+                                    for r in rows))
+                found = {r["id"] for r in rows[:3]}
+                self.assertLessEqual(set(case.get("first_pass_papers", case["papers"])), found)
+                for query in case.get("retry_queries", []):
+                    found.update(r["id"] for r in self.search.find(query)[:3])
+                self.assertLessEqual(set(case["papers"]), found)
 
     def test_plain_queries_with_one_method_or_an_author(self):
         for query, expected in (
