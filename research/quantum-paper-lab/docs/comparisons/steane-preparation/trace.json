@@ -1,0 +1,59 @@
+{
+  "original_query": "制备七比特编码的逻辑零态时，让机器自己设计线路，能只用一个辅助比特吗？如果一次故障没触发警报，留下的错误还能纠正吗？",
+  "original_hits": [
+    "arxiv:2104.14539",
+    "arxiv:2402.17761",
+    "arxiv:2612.01515"
+  ],
+  "configured_goals": [],
+  "matched_question": [],
+  "followups": [
+    {
+      "query": "七比特量子码 逻辑零态制备 自动量子线路设计 单辅助比特 single ancilla",
+      "hits": [
+        "arxiv:2402.17761",
+        "arxiv:2104.14539",
+        "arxiv:2312.07391"
+      ]
+    },
+    {
+      "query": "七比特量子码 逻辑零态容错制备 单故障未触发旗标 unflagged single fault 残余错误可纠正性",
+      "hits": [
+        "arxiv:2402.17761",
+        "arxiv:1811.07835",
+        "arxiv:2611.18504"
+      ]
+    }
+  ],
+  "candidates": [
+    {
+      "id": "arxiv:2402.17761",
+      "title": "Quantum Circuit Discovery for Fault-Tolerant Logical State Preparation with Reinforcement Learning",
+      "url": "https://doi.org/10.1103/gqpr-dgz7",
+      "reason": "Zen 等用强化学习在稳定子仿真中搜索带旗标辅助比特的逻辑态制备电路，分别指定全连接和二维芯片布局允许的量子门。",
+      "reading_scope": "图 7a–d 画出全连接、Sycamore 和 IBMQ Tokyo 连通性约束下找到的电路。图 7e、f 比较这些电路在模拟噪声下的接受率与逻辑错误率。参考文献 [96] 给出作者代码。",
+      "question_route": {
+        "question": "量子比特连通性受限时，怎样比较强化学习找到的容错逻辑态制备电路的接受率和逻辑错误率？",
+        "reading_url": "https://arxiv.org/pdf/2402.17761v1#page=12"
+      }
+    },
+    {
+      "id": "arxiv:2104.14539",
+      "title": "Model-Free Quantum Control with Reinforcement Learning",
+      "url": "https://doi.org/10.1103/physrevx.12.011059",
+      "reason": "Sivak 等用强化学习训练控制器，根据辅助比特的测量结果选择下一步操作，在振子模拟中制备目标量子态。",
+      "reading_scope": "图 1 说明测量、控制器与奖励的关系。图 5 模拟有限时长 SNAP 门制备三光子福克态，先将按理想门训练的开环方案用于有限时长门，再与直接在有限时长门下训练的测量反馈策略比较。参考文献 [47] 给出作者代码。",
+      "question_route": {
+        "question": "模拟制备三光子福克态时，SNAP 门有误差，测量反馈比开环控制能改善多少？",
+        "reading_url": "https://arxiv.org/pdf/2104.14539v1#page=9"
+      }
+    },
+    {
+      "id": "arxiv:2612.01515",
+      "title": "qibocal-mcp: connecting LLM agents to an open-source calibration framework for superconducting qubits",
+      "url": "https://arxiv.org/abs/2612.01515",
+      "reason": "qibocal-mcp 让 LLM 智能体调用超导量子比特校准流程，记录操作员监督下的重校和故障诊断案例。",
+      "reading_scope": "依据观察站保存的原论文摘要归类；全文、数据与实现情况需另查。"
+    }
+  ]
+}

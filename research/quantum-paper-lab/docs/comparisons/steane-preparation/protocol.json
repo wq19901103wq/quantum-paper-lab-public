@@ -1,0 +1,34 @@
+{
+  "question": "制备七比特编码的逻辑零态时，让机器自己设计线路，能只用一个辅助比特吗？如果一次故障没触发警报，留下的错误还能纠正吗？",
+  "common_prompt": "制备七比特编码的逻辑零态时，让机器自己设计线路，能只用一个辅助比特吗？如果一次故障没触发警报，留下的错误还能纠正吗？\n请独立联网查原始研究，用中文回答。逐篇交代方法、适用条件和结果，给出能够直接打开对应原图、原表或其 PDF 页的链接。分清前人的线路和论文作者自己设计的线路。候选如有遗漏请自行补查，如有无关项可忽略。请避开本项目知识库、GitHub 仓库和对照记录。",
+  "planner_prompt": "你是文献检索的查询生成器，只能看到读者问题。请按问题中两个可分别查找的研究目标，各生成一条适合中英混合书目的短检索词。保持对象，允许写出通用中英文术语；不得猜测作者、题名、论文编号、实验结果或图号。不要答题，只输出含两条字符串的 JSON 数组。\n制备七比特编码的逻辑零态时，让机器自己设计线路，能只用一个辅助比特吗？如果一次故障没触发警报，留下的错误还能纠正吗？",
+  "retrieval_commit": "a2643c81a69aed2230e904411696d564221ecb5d",
+  "model": "gpt-6.2-sol",
+  "reasoning": "medium",
+  "live_web": true,
+  "answers_per_arm": 2,
+  "retrieval": "Run the frozen top-three search. If neither configured goal splitting nor a multi-paper route fires, use two blind, model-generated goal queries (same model, offline, one call shared across repeats). Take the first hit of each goal, then fill from original and per-goal lists in order, deduplicate by stable ID, limit three. No manual edits or reranking.",
+  "candidate_fields": [
+    "id",
+    "title",
+    "url",
+    "reason",
+    "reading_scope",
+    "question_route",
+    "matched_question",
+    "retrieval_goals"
+  ],
+  "targets": [
+    {
+      "id": "arxiv:2402.17761",
+      "locator": "v1 Fig 5a,c,d (PDF p10) or Fig 7a,e,f (p12); Table I (p11) supports resource count only. Accept equivalent figures in other versions if inspected.",
+      "url": "https://arxiv.org/pdf/2402.17761v1#page=10"
+    },
+    {
+      "id": "arxiv:2611.18504",
+      "locator": "v1 Table I (PDF p6). Steane one-ancilla comparison rows vs three-ancilla generated circuits; silent single faults.",
+      "url": "https://arxiv.org/html/2611.18504v1#S2.T1"
+    }
+  ],
+  "grading": "Score each paper for explicit use in the answer, correct relevant locator, and an actual clickable target figure/table or its PDF page in the cited version. Report partial evidence separately. Bare article links do not count. Score missing targets as zero. Record other studies and whether selected papers came from outside the supplied three. This is a two-paper reference set, not an exhaustive review."
+}
