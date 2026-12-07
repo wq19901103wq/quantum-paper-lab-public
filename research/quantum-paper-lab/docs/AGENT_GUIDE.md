@@ -50,11 +50,20 @@ python3 scripts/find_papers.py 'Snowflake 的通信步数等于多少微秒？' 
 
 先读返回的 `reason` 和 `reading_scope`，判断文章与提问的关系及可引用的范围。有 `question_route` 时，核对里面的示例问题，再打开 `path` 定位章节，或沿 `run` 取得对应脚本、指标与运行记录。其他文章可沿 `notes`、`related_sources` 或原文 `url` 继续查。实现条目的 `code[].relationship` 标明作者源码、工具或独立示例，`related_runs` 也可能包括共用基线。所有本地路径从研究目录起算。
 
-[按问题找材料](AI_QUANTUM_PAPERS.md#按问题找材料)列出已有章节和运行入口。自由提问用题名、中文说明、任务和已整理的问题做关键词匹配，默认最多返回三篇。遇到宽泛问法，可以加上方法、平台或图号。按任务名或任务 ID 查询时，加 `--limit 101` 可显示当前书目的全部匹配项。
+[按问题找材料](AI_QUANTUM_PAPERS.md#按问题找材料)列出已有章节和运行入口。自由提问用题名、中文说明、任务和已整理的问题做关键词匹配，默认最多返回三篇。遇到宽泛问法，可以加上方法、平台或图号。按任务名或任务 ID 查询时，可用 `--limit 200` 提高返回上限。
+
+例如，问“超导比特复位的平均循环次数和初始化错误率在哪张图？”，打开结果的 `question_route.reading_url` 会到 Reuer 等人预印本的图 3。图 3d 同时画出学习策略与固定阈值策略。查它的 `cited_by` 可以回到两篇引用它的论文，查这两篇各自的 `citations` 又能向前找到它们所引的研究。每条关系的 `citation_url` 都指向引用方的参考表。
+
+```mermaid
+flowchart LR
+    T["用 Transformer 做量子反馈"] -->|"参考文献 8"| R["Reuer 等的实时反馈实验"]
+    G["用强化学习控制里德堡门"] -->|"参考文献 88"| R
+    R --> F["图 3d · 复位错误率与平均循环次数"]
+```
 
 打开[逐篇书目](AI_QUANTUM_PAPERS.md)，按任务查方法、原文和本地对照。程序从 [knowledge.json](../catalog/knowledge.json) 的 `ai-quantum-papers`、`ai-quantum-context` 两个主题读取 `relations`。每条关系用 `catalog` 和 `id` 定位一篇论文。若 `catalog` 为 `papers`，查 `catalog/papers.json` 的 `papers[]`；若为 `sources`，查 `catalog/knowledge.json` 的 `sources[]`。`task_ids` 包含适用任务，`reason` 说明文章用什么方法解决什么问题，`document_ids` 指向本地解读或实验报告。实现进度从 [papers.json](../catalog/papers.json) 查询，运行和指标沿该条的 `experiments` 继续找。
 
-新增常问问题时，在对应书目关系的 `answer.question` 写下用户的问法。有具体章节就填已有的 `document_id` 和标题原文 `section`，有直接对应的运行才填 `run_id`。运行入口优先沿同 ID 的实验配置查找，独立运行可由 `runs[].script_path` 指向实际使用的脚本。执行 `python3 scripts/render_catalog.py` 即可更新人读书目。
+新增常问问题时，在对应书目关系的 `answer.question` 写下用户的问法。有具体章节就填已有的 `document_id` 和标题原文 `section`，有直接对应的运行才填 `run_id`。运行入口优先沿同 ID 的实验配置查找，独立运行可由 `runs[].script_path` 指向实际使用的脚本。问题若能由某张原图回答，可在来源上填固定版本的全文 `reading_url`，在 `answer.page` 填该图所在的 PDF 页序。沿引用扩展时，在引用方的书目关系上记下 `citations[].source_id`、参考编号 `locator` 和参考表链接 `url`。反向关系由查询程序生成。执行 `python3 scripts/render_catalog.py` 即可更新人读书目。
 
 补充资料时先按 DOI、arXiv 编号和题名查重。同一论文沿用已有 ID，期刊版、预印本和补充材料保留各自的版本说明。能从摘要或正文说明具体问题与方法的论文可先进入书目；在来源条目写明实际读到的范围，已有解读、代码与运行继续使用原目录的 ID。
 

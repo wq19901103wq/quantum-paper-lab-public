@@ -1,6 +1,6 @@
 # AI × 量子计算逐篇书目
 
-本专题共 101 篇。其中 73 篇直接研究 AI 与量子计算的交叉问题，包括 68 篇用 AI 研究量子问题、5 篇研究量子机器学习。其余 28 篇提供传统算法、实验平台或相邻研究的参照。本专题中有 36 篇进入[实现登记表](../PAPERS.md)，可查代码和运行进展。
+本专题共 113 篇。其中 85 篇直接研究 AI 与量子计算的交叉问题，包括 77 篇用 AI 研究量子问题、8 篇研究量子机器学习。其余 28 篇提供传统算法、实验平台或相邻研究的参照。本专题中有 36 篇进入[实现登记表](../PAPERS.md)，可查代码和运行进展。
 
 按研究任务浏览，每篇列出方法、原文和阅读范围。有本地解读或实现对照时，可从条目直接打开。
 
@@ -32,9 +32,33 @@ python3 scripts/find_papers.py '中性原子图 2d 的错误率用哪个脚本�
 | 用大模型把自然语言实验计划翻译成量子实验步骤，作者代码和评估入口在哪？ | [6. 作者代码与复现路径](../docs/K_AGENTS_LAB_AUTOMATION.md#6-作者代码与复现路径) · [原文](https://doi.org/10.1016/j.patter.2025.101372) |  |
 | 用强化学习少扫几个栅压点就能找到量子点偏压三角形，论文跟哪些扫描方法比过？ | [3. 训练、实验与基线](../docs/ACTIVE_QUANTUM_MEASUREMENT.md#3-训练实验与基线) · [原文](https://www.nature.com/articles/s41534-021-00434-x) |  |
 | Willow 的离线神经解码准确率和实时延迟来自同一个解码器吗？ | [4. 公开实验怎样报告这些条件](../docs/NEUTRAL_ATOM_REALTIME_DECODING.md#4-公开实验怎样报告这些条件) · [原文](https://pmc.ncbi.nlm.nih.gov/articles/PMC11864966/) |  |
+| 怎样自动调磁光阱的磁场和激光，让冷原子团的光学深度更大？ | [打开原文图表](https://arxiv.org/pdf/1805.00654v1#page=4) · 图 1 画出探测与优化回路。图 2 对照人工压缩时序、网络找到的时序与两种方案的光学深度 |  |
+| 每做一次超冷原子实验，高斯过程怎样决定下一条蒸发冷却曲线？ | [打开原文图表](https://arxiv.org/pdf/1507.04964v2#page=3) · 图 1 说明实验如何向学习器返回代价。图 2 展示 16 参数蒸发曲线优化，标明 Nelder–Mead 初始采样和随后学习器的作用 |  |
+| 制备量子气体时，差分进化、高斯过程和神经网络调蒸发冷却的结果怎样比较？ | [打开原文图表](https://arxiv.org/pdf/1908.08495v2#page=9) · 图 1 给出实验反馈回路。图 3 在四极阱与 TOP 阱蒸发阶段比较三种方法，插图列出所得凝聚体的原子数和温度 |  |
+| 怎样用高斯过程调铥原子的蒸发冷却，再从密度分布看出已经形成凝聚体？ | [打开原文图表](https://arxiv.org/pdf/2003.00346v1#page=6) · 图 1 说明高斯过程如何选择蒸发参数。图 2a 给出原子云图像、双峰拟合和热成分，可用来判读玻色–爱因斯坦凝聚 |  |
+| 辅助比特以前几轮的测量结果，怎样用来调整 GKP 振子的下一轮纠错？ | [打开原文图表](https://arxiv.org/pdf/2312.07391v2#page=2) · 图 1、2 说明辅助比特测量、网络记忆与后续纠错门的顺序。图 3 比较逻辑态寿命。引用这篇论文的 Transformer 工作使用了早期题名，两版共用 arXiv:2312.07391 |  |
+| 控制器只看测量记录，怎样学会选量子门和测量来保护未知的逻辑态？ | [打开原文图表](https://harvest.aps.org/v2/journals/articles/10.1103/PhysRevX.8.031084/fulltext#page=4) · 正式版图 1 给出存储任务、可选控制和测量。图 2 对照训练时可见量子演化的网络与实际策略所用的循环网络 |  |
+| 连续弱测量下，强化学习能让量子倒立摆稳定多久，又怎样评价振子冷却？ | [打开原文图表](https://arxiv.org/pdf/1910.09200v4#page=3) · 图 1 定义稳定与冷却任务，图 2 给出四次势下的波函数、控制效果和比较结果。正文讨论线性二次高斯控制（LQG）的适用条件 |  |
+| 在超导量子比特上用 FPGA 做实时复位，初始化错误率和平均反馈轮数怎样权衡？ | [打开原文图表](https://arxiv.org/pdf/2210.16715v1#page=4) · 选读作者 v1 的图 2、3。图 2 给出决策回路，图 3d 画出初始化错误率随平均循环次数的变化 |  |
+| 无序自旋系统加一个线性读出，怎样学会计时和预测 NARMA 输出？ | [打开原文图表](https://arxiv.org/pdf/1602.08159v2#page=6) · 图 1 说明输入、储备池与线性读出的连接。图 4a、b 对照六量子比特模型在计时任务和 NARMA 任务上的预测与目标 |  |
+| 多个小型量子储备池接收同一输入，合并读出能提高记忆容量吗？ | [打开原文图表](https://arxiv.org/pdf/1803.04574v1#page=7) · 图 1 说明如何共享输入并合并观测。图 3 比较不同复用数下的记忆函数与容量，图 5 比较 NARMA 预测误差 |  |
+| 里德堡原子阵列怎样模拟兴奋和抑制节点，并学会区分两路有噪声的刺激？ | [打开原文图表](https://harvest.aps.org/v2/journals/articles/10.1103/PRXQuantum.3.030325/fulltext#page=9) · 正式版图 5 说明抑制节点的编码，图 6 对照两路刺激强度差与选择概率。图中的里德堡储备池结果来自数值模拟 |  |
+| 中性原子发生丢失时，神经解码器怎样利用逻辑传态时读出的丢失标记？ | [打开原文图表](https://arxiv.org/pdf/2509.11370v1#page=5) · v1 图 1 给出跨逻辑门的解码结构。图 2 在含丢失的 [[15,1,3]] 码传态电路上做数值比较。中性原子设备的实验结果见引用该文的架构论文 |  |
 | Snowflake 逐轮解码的 timestep 能换算成硬件延迟吗？ | [5. 运行成本与前置开销](../directions/qec/SNOWFLAKE_COMPARISON.md#5-运行成本与前置开销) · [原文](https://arxiv.org/html/2406.01701v3) | [Snowflake 逐轮解码与 FM(UF) 小网格对照](../directions/qec/results/snowflake-stream-20261101/metrics.json) · [脚本](../directions/qec/scripts/snowflake_stream.py) · [运行记录](../directions/qec/results/snowflake-stream-20261101/run.json) |
 
-## AI × 量子计算论文（73 篇）
+## 沿参考文献找论文
+
+左栏是查找的起点。右栏按该版本的参考文献编号列出被引论文，点击作者可打开其原文。
+
+| 从哪篇论文出发 | 它引用了哪些已收录论文 |
+| --- | --- |
+| [Intelligent Optimal Control of Rydberg Gates with Incremental-Update Deep Reinforcement Learning](https://arxiv.org/pdf/2605.04628v1#page=16) | [88 · Kevin Reuer](https://arxiv.org/pdf/2210.16715v1) |
+| [Review and experimental benchmarking of machine learning algorithms for efficient optimization of cold atom experiments](https://arxiv.org/pdf/2312.13397v1#page=20) | [25 · Aaron D. Tranter](https://arxiv.org/pdf/1805.00654v1) · [28 · P. B. Wigley](https://arxiv.org/pdf/1507.04964v2) · [30 · Adam J. Barker](https://arxiv.org/pdf/1908.08495v2) · [31 · E. T. Davletov](https://arxiv.org/pdf/2003.00346v1) |
+| [Topological Quantum Reservoir Computing](https://arxiv.org/pdf/2611.24013v1#page=6) | [10 · Keisuke Fujii](https://arxiv.org/pdf/1602.08159v2) · [11 · Kohei Nakajima](https://arxiv.org/pdf/1803.04574v1) · [21 · Rodrigo Araiza Bravo](https://harvest.aps.org/v2/journals/articles/10.1103/PRXQuantum.3.030325/fulltext) |
+| [A fault-tolerant neutral-atom architecture for universal quantum computation](https://pmc.ncbi.nlm.nih.gov/articles/PMC12727508/#CR50) | [50 · J. Pablo Bonilla Ataides](https://arxiv.org/pdf/2509.11370v1) |
+| [Quantum feedback control with a transformer neural network architecture](https://arxiv.org/pdf/2411.19253v2#page=5) | [2 · Matteo Puviani](https://arxiv.org/pdf/2312.07391v2) · [5 · Thomas Fösel](https://harvest.aps.org/v2/journals/articles/10.1103/PhysRevX.8.031084/fulltext) · [6 · Zhikang T. Wang](https://arxiv.org/pdf/1910.09200v4) · [8 · Kevin Reuer](https://arxiv.org/pdf/2210.16715v1) |
+
+## AI × 量子计算论文（85 篇）
 
 ### 神经解码
 
@@ -90,6 +114,18 @@ python3 scripts/find_papers.py '中性原子图 2d 的错误率用哪个脚本�
 
 - [Review and experimental benchmarking of machine learning algorithms for efficient optimization of cold atom experiments](https://arxiv.org/abs/2312.13397)。在冷原子实验中比较多种机器学习优化器，可查实验预算、目标及传统优化参照。
   材料范围：正文摘录 · `arxiv:2312.13397` · [实现登记](../directions/control/PAPERS.md#review-and-experimental-benchmarking-of-machine-learning-algorithms-for-efficient-optimization-of-cold-atom-experiments) · [冷原子优化器：论文与本地带噪对照](../directions/control/OPTIMIZER_BENCHMARK_COMPARISON.md) · 相关任务：AI 自动实验
+
+- [Multiparameter optimisation of a magneto-optical trap using deep learning](https://doi.org/10.1038/s41467-018-06847-1)。Tranter 等用多个神经网络预测磁光阱压缩参数，以探测光透射为反馈，寻找高光学深度的原子团。实验将所得时序与人工调参作了比较。
+  材料范围：图 1 画出探测与优化回路。图 2 对照人工压缩时序、网络找到的时序与两种方案的光学深度 · `arxiv:1805.00654` · 引用出处：[《Review and experimental benchmarking of machine learning algorithms for efficient optimization of cold atom experiments》arXiv:2312.13397v1 参考文献 〔25〕](https://arxiv.org/pdf/2312.13397v1#page=20)
+
+- [Fast machine-learning online optimization of ultra-cold-atom experiments](https://doi.org/10.1038/srep25890)。Wigley 等把蒸发冷却装置当作黑箱。高斯过程根据各轮实验测得的代价和不确定度，选择下一组制备凝聚体的参数。
+  材料范围：图 1 说明实验如何向学习器返回代价。图 2 展示 16 参数蒸发曲线优化，标明 Nelder–Mead 初始采样和随后学习器的作用 · `arxiv:1507.04964` · 引用出处：[《Review and experimental benchmarking of machine learning algorithms for efficient optimization of cold atom experiments》arXiv:2312.13397v1 参考文献 〔28〕](https://arxiv.org/pdf/2312.13397v1#page=20)
+
+- [Applying machine learning optimization methods to the production of a quantum gas](https://doi.org/10.1088/2632-2153/ab6432)。Barker 等在同一套量子气体装置上比较三种优化器。读者可以对照各轮实验的代价，以及用各方法找到的参数制备出的凝聚体。
+  材料范围：图 1 给出实验反馈回路。图 3 在四极阱与 TOP 阱蒸发阶段比较三种方法，插图列出所得凝聚体的原子数和温度 · `arxiv:1908.08495` · 引用出处：[《Review and experimental benchmarking of machine learning algorithms for efficient optimization of cold atom experiments》arXiv:2312.13397v1 参考文献 〔30〕](https://arxiv.org/pdf/2312.13397v1#page=21)
+
+- [Machine Learning for Achieving Bose-Einstein Condensation of Thulium Atoms](https://doi.org/10.1103/PhysRevA.102.011302)。Davletov 等用高斯过程选择铥原子蒸发冷却的光束参数。冷却后的密度剖面同时出现热云和凝聚体成分。
+  材料范围：图 1 说明高斯过程如何选择蒸发参数。图 2a 给出原子云图像、双峰拟合和热成分，可用来判读玻色–爱因斯坦凝聚 · `arxiv:2003.00346` · 引用出处：[《Review and experimental benchmarking of machine learning algorithms for efficient optimization of cold atom experiments》arXiv:2312.13397v1 参考文献 〔31〕](https://arxiv.org/pdf/2312.13397v1#page=21)
 
 ### 成像与读出
 
@@ -233,6 +269,18 @@ python3 scripts/find_papers.py '中性原子图 2d 的错误率用哪个脚本�
 - [Preparing Quantum States by Measurement-feedback Control with Bayesian Optimization](https://arxiv.org/abs/2212.02336v2)。Wu、Yao、Zhang 用贝叶斯优化选测量与反馈算符参数，制备 Bose–Hubbard 低能态。本地报告记录了固定反馈参照及参数扫描。
   材料范围：核对 v2 摘要和已有测量反馈对照报告。报告中的固定反馈和扫描未复现原文的贝叶斯优化预算 · `arxiv:2212.02336` · [测量反馈态制备对照](../directions/control/MEASUREMENT_FEEDBACK_COMPARISON.md) · 相关任务：量子控制
 
+- [Non-Markovian feedback for optimized quantum error correction](https://doi.org/10.1103/PhysRevLett.134.020601)。Puviani 等让循环神经网络记住历次辅助比特读数，给出后续 GKP 纠错门的参数，在有耗散的腔振子模型中评估逻辑态寿命。
+  材料范围：图 1、2 说明辅助比特测量、网络记忆与后续纠错门的顺序。图 3 比较逻辑态寿命。引用这篇论文的 Transformer 工作使用了早期题名，两版共用 arXiv:2312.07391 · `arxiv:2312.07391` · 引用出处：[《Quantum feedback control with a transformer neural network architecture》arXiv:2411.19253v2 参考文献 〔2〕](https://arxiv.org/pdf/2411.19253v2#page=5) · 相关任务：噪声与纠错
+
+- [Reinforcement Learning with Neural Networks for Quantum Feedback](https://doi.org/10.1103/PhysRevX.8.031084)。Fösel 等在小规模量子存储模型上用可恢复的量子信息构造奖励。先让能看模拟状态的网络学习策略，再让循环网络根据测量记录选择操作。
+  材料范围：正式版图 1 给出存储任务、可选控制和测量。图 2 对照训练时可见量子演化的网络与实际策略所用的循环网络 · `arxiv:1802.05267` · 引用出处：[《Quantum feedback control with a transformer neural network architecture》arXiv:2411.19253v2 参考文献 〔5〕](https://arxiv.org/pdf/2411.19253v2#page=6) · 相关任务：噪声与纠错
+
+- [Deep Reinforcement Learning Control of Quantum Cartpoles](https://doi.org/10.1103/PhysRevLett.125.100401)。Wang 等模拟连续位置测量下的量子倒立摆与振子，比较深度强化学习和反馈控制基线。稳定任务看失稳前的时间，冷却任务看平均激发数。
+  材料范围：图 1 定义稳定与冷却任务，图 2 给出四次势下的波函数、控制效果和比较结果。正文讨论线性二次高斯控制（LQG）的适用条件 · `arxiv:1910.09200` · 引用出处：[《Quantum feedback control with a transformer neural network architecture》arXiv:2411.19253v2 参考文献 〔6〕](https://arxiv.org/pdf/2411.19253v2#page=6) · 相关任务：量子控制
+
+- [Realizing a deep reinforcement learning agent for real-time quantum feedback](https://doi.org/10.1038/s41467-023-42901-3)。Reuer 等让 FPGA 上的强化学习策略根据超导量子比特的读出选择操作或停止。实验将初始化错误率和平均循环次数与固定阈值策略作对照。
+  材料范围：选读作者 v1 的图 2、3。图 2 给出决策回路，图 3d 画出初始化错误率随平均循环次数的变化 · `arxiv:2210.16715` · 引用出处：[《Intelligent Optimal Control of Rydberg Gates with Incremental-Update Deep Reinforcement Learning》arXiv:2605.04628v1 参考文献 〔88〕](https://arxiv.org/pdf/2605.04628v1#page=16) · 引用出处：[《Quantum feedback control with a transformer neural network architecture》arXiv:2411.19253v2 参考文献 〔8〕](https://arxiv.org/pdf/2411.19253v2#page=6) · 相关任务：量子控制
+
 ### AI 自动实验
 
 - [Collaborative AI agents for autonomous experimental research with solid-state quantum spins](https://arxiv.org/abs/2610.40589)。多个 AI 智能体在固态量子自旋实验中协作，选择实验、解释测量并修改后续协议。
@@ -275,15 +323,27 @@ python3 scripts/find_papers.py '中性原子图 2d 的错误率用哪个脚本�
   材料范围：依据观察站保存的原论文摘要归类；全文、数据与实现情况需另查 · `arxiv:2611.21748`
 
 - [Topological Quantum Reservoir Computing](https://arxiv.org/abs/2611.24013)。拓扑量子储备池计算（quantum reservoir computing）利用可访问的边界存储处理时间序列。
-  材料范围：依据观察站保存的原论文摘要归类；全文、数据与实现情况需另查 · `arxiv:2611.24013`
+  材料范围：已读摘要与 v1 第 6 页参考文献 [10]、[11]、[21]。方法与结果的归类依据摘要 · `arxiv:2611.24013`
 
 - [Quantum-Enhanced RainNet: A Hybrid Quantum-Classical Framework for Pixel-Level Segmentation of Hourly Heavy-Rainfall Events](https://arxiv.org/abs/2612.00839)。RainNet 结合量子和经典模块做强降雨像素分割，区分模拟评估与量子处理器推理。
   材料范围：依据观察站保存的原论文摘要归类；全文、数据与实现情况需另查 · `arxiv:2612.00839`
+
+- [Harnessing Disordered-Ensemble Quantum Dynamics for Machine Learning](https://doi.org/10.1103/PhysRevApplied.8.024030)。Fujii 与 Nakajima 将输入逐步写入一个自旋，从多体动力学中取得可观测量，仅训练线性读出，在数值模拟中完成计时与非线性时序任务。
+  材料范围：图 1 说明输入、储备池与线性读出的连接。图 4a、b 对照六量子比特模型在计时任务和 NARMA 任务上的预测与目标 · `arxiv:1602.08159` · 引用出处：[《Topological Quantum Reservoir Computing》arXiv:2611.24013v1 参考文献 〔10〕](https://arxiv.org/pdf/2611.24013v1#page=6)
+
+- [Boosting computational power through spatial multiplexing in quantum reservoir computing](https://doi.org/10.1103/PhysRevApplied.11.034021)。Nakajima 等模拟多个独立自旋储备池，把各池的观测量交给同一个线性读出。空间复用让作者可以比较储备池数量、记忆容量和预测误差。
+  材料范围：图 1 说明如何共享输入并合并观测。图 3 比较不同复用数下的记忆函数与容量，图 5 比较 NARMA 预测误差 · `arxiv:1803.04574` · 引用出处：[《Topological Quantum Reservoir Computing》arXiv:2611.24013v1 参考文献 〔11〕](https://arxiv.org/pdf/2611.24013v1#page=6)
+
+- [Quantum Reservoir Computing Using Arrays of Rydberg Atoms](https://doi.org/10.1103/PRXQuantum.3.030325)。Araiza Bravo 等用里德堡原子阵列表示循环网络的节点与耦合，数值研究如何整合有噪声的输入，在两种刺激之间作选择。
+  材料范围：正式版图 5 说明抑制节点的编码，图 6 对照两路刺激强度差与选择概率。图中的里德堡储备池结果来自数值模拟 · `arxiv:2111.10956` · 引用出处：[《Topological Quantum Reservoir Computing》arXiv:2611.24013v1 参考文献 〔21〕](https://arxiv.org/pdf/2611.24013v1#page=6)
 
 ### 中性原子解码
 
 - [A fault-tolerant neutral-atom architecture for universal quantum computation](https://pmc.ncbi.nlm.nih.gov/articles/PMC12727508/)。在中性原子逻辑存储实验中，神经解码器用综合征和原子丢失信息判断逻辑错误；有公开归档的离线推理与比较。
   材料范围：正文摘录 · `doi:10.1038/s41586-025-09848-5` · [实现登记](../directions/qec/PAPERS.md#a-fault-tolerant-neutral-atom-architecture-for-universal-quantum-computation) · [中性原子神经解码的适用条件](NEUTRAL_ATOM_DECODING.md) · [中性原子解码：作者结果重算与轮数仿真](../directions/qec/NEUTRAL_ATOM_DECODING_COMPARISON.md) · 相关任务：神经解码
+
+- [Neural Decoders for Universal Quantum Algorithms](https://doi.org/10.1103/vjn1-mbxl)。Bonilla Ataides 等用模块化注意力网络处理逻辑门传播的综合征关联。论文比较有、无丢失信息时的解码表现，并关联中性原子容错架构实验。
+  材料范围：v1 图 1 给出跨逻辑门的解码结构。图 2 在含丢失的 [[15,1,3]] 码传态电路上做数值比较。中性原子设备的实验结果见引用该文的架构论文 · `arxiv:2509.11370` · 引用出处：[《A fault-tolerant neutral-atom architecture for universal quantum computation》Nature 正式版参考文献 〔50〕](https://pmc.ncbi.nlm.nih.gov/articles/PMC12727508/#CR50) · 相关任务：神经解码
 
 ## 量子论文的基线与相邻研究（28 篇）
 

@@ -6,7 +6,7 @@
 
 [看五个实验方向怎样衔接](research/quantum-paper-lab/docs/RESEARCH_MAP.md) · [看量子机器学习论文](research/quantum-paper-lab/docs/AI_QUANTUM_PAPERS.md#量子机器学习) · [沿 Kimble 时间线读光与原子](research/quantum-paper-lab/docs/KIMBLE_VISUAL_GUIDE.md)
 
-**找论文**可[按自己的问题找原文、章节和代码](research/quantum-paper-lab/docs/AI_QUANTUM_PAPERS.md#按问题找材料)。101 篇交叉书目中，73 篇直接研究 AI 与量子问题，28 篇提供背景。**找代码**可从下表直接打开 Python 文件。书目中有 36 篇进入实现登记，登记表逐项说明已运行部分和仍缺的条件。[逐篇书目](research/quantum-paper-lab/docs/AI_QUANTUM_PAPERS.md) · [实现登记](research/quantum-paper-lab/PAPERS.md) · [完整文档导航](research/quantum-paper-lab/docs/README.md)
+**找论文**可[按自己的问题找原文、章节和代码](research/quantum-paper-lab/docs/AI_QUANTUM_PAPERS.md#按问题找材料)。113 篇交叉书目中，85 篇直接研究 AI 与量子问题，28 篇提供背景。**找代码**可从下表直接打开 Python 文件。书目中有 36 篇进入实现登记，登记表逐项说明已运行部分和仍缺的条件。[逐篇书目](research/quantum-paper-lab/docs/AI_QUANTUM_PAPERS.md) · [实现登记](research/quantum-paper-lab/PAPERS.md) · [完整文档导航](research/quantum-paper-lab/docs/README.md)
 
 ## 论文算法源码
 

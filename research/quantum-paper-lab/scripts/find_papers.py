@@ -1,6 +1,6 @@
 """从 AI × 量子书目按问题、题名或稳定 ID 查找原文、笔记与关联运行。"""
 import argparse
-from collections import Counter
+from collections import Counter, defaultdict
 import json
 import math
 import re
@@ -61,6 +61,18 @@ def bibliography_records(knowledge, papers):
     entities = {"papers": by_id(papers), "sources": sources}
     runs = by_id(catalog("runs")["runs"])
     experiments = by_id(catalog("experiments")["experiments"])
+    references = defaultdict(list)
+    cited_by = defaultdict(list)
+    for group in BIBLIOGRAPHY_TOPICS:
+        for relation in topics[group]["relations"]:
+            seed = relation["catalog"], relation["id"]
+            for citation in relation.get("citations", []):
+                target = sources[citation["source_id"]]
+                location = dict(locator=citation["locator"], citation_url=citation["url"])
+                references[seed].append(dict(source_id=target["id"], title=target["title"],
+                                             url=target["url"], **location))
+                cited_by[target["id"]].append(dict(catalog=seed[0], id=seed[1],
+                                                   title=entities[seed[0]][seed[1]]["title"], **location))
     for group in BIBLIOGRAPHY_TOPICS:
         for relation in topics[group]["relations"]:
             namespace, key = relation["catalog"], relation["id"]
@@ -73,6 +85,16 @@ def bibliography_records(knowledge, papers):
                           notes=[docs[d]["path"] for d in doc_ids])
             if row.get("doi"):
                 record["doi"] = row["doi"]
+            if row.get("reading_url"):
+                record["reading_url"] = row["reading_url"]
+                if version := row.get("reading_version") or row.get("version"):
+                    record["reading_version"] = version
+            if row.get("alternate_titles"):
+                record["alternate_titles"] = row["alternate_titles"]
+            if (namespace, key) in references:
+                record["citations"] = references[namespace, key]
+            if namespace == "sources" and key in cited_by:
+                record["cited_by"] = cited_by[key]
             if namespace == "papers":
                 record["implementation"] = f"directions/{row['direction']}/PAPERS.md#{anchor(row['title'])}"
                 record["code"] = [{k: code[k] for k in ("relationship", "code_url", "reason")}
@@ -83,6 +105,8 @@ def bibliography_records(knowledge, papers):
             route = relation.get("answer")
             if route:
                 answer = {"question": route["question"]}
+                if "page" in route:
+                    answer["reading_url"] = f"{record['reading_url']}#page={route['page']}"
                 if "document_id" in route:
                     doc_id = route["document_id"]
                     if doc_id not in doc_ids:
@@ -110,6 +134,7 @@ def publication_ids(text):
 def identifiers(record):
     """索引题名、稳定 ID、来源网址及对应的 DOI 和 arXiv 编号。"""
     values = {normalize(record[k]) for k in ("id", "title", "url", "doi") if k in record}
+    values.update(normalize(title) for title in record.get("alternate_titles", []))
     for value in tuple(values):
         values.update(publication_ids(value))
         nature_article = re.fullmatch(r"https?://(?:www\.)?nature\.com/articles/(s\d{5}-[a-z0-9-]+)", value)

@@ -2235,7 +2235,14 @@
             "document_id": "rydberg-comparison",
             "section": "基态目标与完整门指标",
             "run_id": "control-rydberg-gate-objective"
-          }
+          },
+          "citations": [
+            {
+              "source_id": "arxiv:2210.16715",
+              "locator": "arXiv:2605.04628v1 参考文献 [88]",
+              "url": "https://arxiv.org/pdf/2605.04628v1#page=16"
+            }
+          ]
         },
         {
           "catalog": "papers",
@@ -2270,6 +2277,28 @@
           ],
           "document_ids": [
             "optimizer-comparison"
+          ],
+          "citations": [
+            {
+              "source_id": "arxiv:1805.00654",
+              "locator": "arXiv:2312.13397v1 参考文献 [25]",
+              "url": "https://arxiv.org/pdf/2312.13397v1#page=20"
+            },
+            {
+              "source_id": "arxiv:1507.04964",
+              "locator": "arXiv:2312.13397v1 参考文献 [28]",
+              "url": "https://arxiv.org/pdf/2312.13397v1#page=20"
+            },
+            {
+              "source_id": "arxiv:1908.08495",
+              "locator": "arXiv:2312.13397v1 参考文献 [30]",
+              "url": "https://arxiv.org/pdf/2312.13397v1#page=21"
+            },
+            {
+              "source_id": "arxiv:2003.00346",
+              "locator": "arXiv:2312.13397v1 参考文献 [31]",
+              "url": "https://arxiv.org/pdf/2312.13397v1#page=21"
+            }
           ]
         },
         {
@@ -2643,6 +2672,23 @@
           "reason": "拓扑量子储备池计算（quantum reservoir computing）利用可访问的边界存储处理时间序列。",
           "task_ids": [
             "quantum-machine-learning"
+          ],
+          "citations": [
+            {
+              "source_id": "arxiv:1602.08159",
+              "locator": "arXiv:2611.24013v1 参考文献 [10]",
+              "url": "https://arxiv.org/pdf/2611.24013v1#page=6"
+            },
+            {
+              "source_id": "arxiv:1803.04574",
+              "locator": "arXiv:2611.24013v1 参考文献 [11]",
+              "url": "https://arxiv.org/pdf/2611.24013v1#page=6"
+            },
+            {
+              "source_id": "arxiv:2111.10956",
+              "locator": "arXiv:2611.24013v1 参考文献 [21]",
+              "url": "https://arxiv.org/pdf/2611.24013v1#page=6"
+            }
           ]
         },
         {
@@ -2818,7 +2864,14 @@
             "document_id": "neutral-atom-decoding-comparison",
             "section": "Fig. 2d 与正式论文逐项对照",
             "run_id": "qec-neutral-atom-decoding"
-          }
+          },
+          "citations": [
+            {
+              "source_id": "arxiv:2509.11370",
+              "locator": "Nature 正式版参考文献 [50]",
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12727508/#CR50"
+            }
+          ]
         },
         {
           "catalog": "sources",
@@ -2827,6 +2880,28 @@
           "task_ids": [
             "measurement-feedback",
             "quantum-control"
+          ],
+          "citations": [
+            {
+              "source_id": "arxiv:2312.07391",
+              "locator": "arXiv:2411.19253v2 参考文献 [2]",
+              "url": "https://arxiv.org/pdf/2411.19253v2#page=5"
+            },
+            {
+              "source_id": "arxiv:1802.05267",
+              "locator": "arXiv:2411.19253v2 参考文献 [5]",
+              "url": "https://arxiv.org/pdf/2411.19253v2#page=6"
+            },
+            {
+              "source_id": "arxiv:1910.09200",
+              "locator": "arXiv:2411.19253v2 参考文献 [6]",
+              "url": "https://arxiv.org/pdf/2411.19253v2#page=6"
+            },
+            {
+              "source_id": "arxiv:2210.16715",
+              "locator": "arXiv:2411.19253v2 参考文献 [8]",
+              "url": "https://arxiv.org/pdf/2411.19253v2#page=6"
+            }
           ]
         },
         {
@@ -2901,6 +2976,155 @@
           "document_ids": [
             "measurement-feedback-comparison"
           ]
+        },
+        {
+          "catalog": "sources",
+          "id": "arxiv:1805.00654",
+          "reason": "Tranter 等用多个神经网络预测磁光阱压缩参数，以探测光透射为反馈，寻找高光学深度的原子团。实验将所得时序与人工调参作了比较。",
+          "task_ids": [
+            "optimization"
+          ],
+          "answer": {
+            "question": "怎样自动调磁光阱的磁场和激光，让冷原子团的光学深度更大？",
+            "page": 4
+          }
+        },
+        {
+          "catalog": "sources",
+          "id": "arxiv:1507.04964",
+          "reason": "Wigley 等把蒸发冷却装置当作黑箱。高斯过程根据各轮实验测得的代价和不确定度，选择下一组制备凝聚体的参数。",
+          "task_ids": [
+            "optimization"
+          ],
+          "answer": {
+            "question": "每做一次超冷原子实验，高斯过程怎样决定下一条蒸发冷却曲线？",
+            "page": 3
+          }
+        },
+        {
+          "catalog": "sources",
+          "id": "arxiv:1908.08495",
+          "reason": "Barker 等在同一套量子气体装置上比较三种优化器。读者可以对照各轮实验的代价，以及用各方法找到的参数制备出的凝聚体。",
+          "task_ids": [
+            "optimization"
+          ],
+          "answer": {
+            "question": "制备量子气体时，差分进化、高斯过程和神经网络调蒸发冷却的结果怎样比较？",
+            "page": 9
+          }
+        },
+        {
+          "catalog": "sources",
+          "id": "arxiv:2003.00346",
+          "reason": "Davletov 等用高斯过程选择铥原子蒸发冷却的光束参数。冷却后的密度剖面同时出现热云和凝聚体成分。",
+          "task_ids": [
+            "optimization"
+          ],
+          "answer": {
+            "question": "怎样用高斯过程调铥原子的蒸发冷却，再从密度分布看出已经形成凝聚体？",
+            "page": 6
+          }
+        },
+        {
+          "catalog": "sources",
+          "id": "arxiv:2312.07391",
+          "reason": "Puviani 等让循环神经网络记住历次辅助比特读数，给出后续 GKP 纠错门的参数，在有耗散的腔振子模型中评估逻辑态寿命。",
+          "task_ids": [
+            "measurement-feedback",
+            "noise-qec"
+          ],
+          "answer": {
+            "question": "辅助比特以前几轮的测量结果，怎样用来调整 GKP 振子的下一轮纠错？",
+            "page": 2
+          }
+        },
+        {
+          "catalog": "sources",
+          "id": "arxiv:1802.05267",
+          "reason": "Fösel 等在小规模量子存储模型上用可恢复的量子信息构造奖励。先让能看模拟状态的网络学习策略，再让循环网络根据测量记录选择操作。",
+          "task_ids": [
+            "measurement-feedback",
+            "noise-qec"
+          ],
+          "answer": {
+            "question": "控制器只看测量记录，怎样学会选量子门和测量来保护未知的逻辑态？",
+            "page": 4
+          }
+        },
+        {
+          "catalog": "sources",
+          "id": "arxiv:1910.09200",
+          "reason": "Wang 等模拟连续位置测量下的量子倒立摆与振子，比较深度强化学习和反馈控制基线。稳定任务看失稳前的时间，冷却任务看平均激发数。",
+          "task_ids": [
+            "measurement-feedback",
+            "quantum-control"
+          ],
+          "answer": {
+            "question": "连续弱测量下，强化学习能让量子倒立摆稳定多久，又怎样评价振子冷却？",
+            "page": 3
+          }
+        },
+        {
+          "catalog": "sources",
+          "id": "arxiv:2210.16715",
+          "reason": "Reuer 等让 FPGA 上的强化学习策略根据超导量子比特的读出选择操作或停止。实验将初始化错误率和平均循环次数与固定阈值策略作对照。",
+          "task_ids": [
+            "measurement-feedback",
+            "quantum-control"
+          ],
+          "answer": {
+            "question": "在超导量子比特上用 FPGA 做实时复位，初始化错误率和平均反馈轮数怎样权衡？",
+            "page": 4
+          }
+        },
+        {
+          "catalog": "sources",
+          "id": "arxiv:1602.08159",
+          "reason": "Fujii 与 Nakajima 将输入逐步写入一个自旋，从多体动力学中取得可观测量，仅训练线性读出，在数值模拟中完成计时与非线性时序任务。",
+          "task_ids": [
+            "quantum-machine-learning"
+          ],
+          "answer": {
+            "question": "无序自旋系统加一个线性读出，怎样学会计时和预测 NARMA 输出？",
+            "page": 6
+          }
+        },
+        {
+          "catalog": "sources",
+          "id": "arxiv:1803.04574",
+          "reason": "Nakajima 等模拟多个独立自旋储备池，把各池的观测量交给同一个线性读出。空间复用让作者可以比较储备池数量、记忆容量和预测误差。",
+          "task_ids": [
+            "quantum-machine-learning"
+          ],
+          "answer": {
+            "question": "多个小型量子储备池接收同一输入，合并读出能提高记忆容量吗？",
+            "page": 7
+          }
+        },
+        {
+          "catalog": "sources",
+          "id": "arxiv:2111.10956",
+          "reason": "Araiza Bravo 等用里德堡原子阵列表示循环网络的节点与耦合，数值研究如何整合有噪声的输入，在两种刺激之间作选择。",
+          "task_ids": [
+            "quantum-machine-learning"
+          ],
+          "answer": {
+            "question": "里德堡原子阵列怎样模拟兴奋和抑制节点，并学会区分两路有噪声的刺激？",
+            "page": 9
+          }
+        },
+        {
+          "catalog": "sources",
+          "id": "arxiv:2509.11370",
+          "reason": "Bonilla Ataides 等用模块化注意力网络处理逻辑门传播的综合征关联。论文比较有、无丢失信息时的解码表现，并关联中性原子容错架构实验。",
+          "task_ids": [
+            "neutral-atom-decoding",
+            "neural-decoding"
+          ],
+          "answer": {
+            "question": "中性原子发生丢失时，神经解码器怎样利用逻辑传态时读出的丢失标记？",
+            "page": 5
+          }
         }
       ]
     },
@@ -18193,8 +18417,9 @@
         "Kazuyuki Aihara"
       ],
       "url": "https://arxiv.org/abs/2611.24013",
-      "read_scope": "依据观察站保存的原论文摘要归类；全文、数据与实现情况需另查。",
-      "version": "arXiv 摘要页"
+      "read_scope": "已读摘要与 v1 第 6 页参考文献 [10]、[11]、[21]。方法与结果的归类依据摘要。",
+      "version": "arXiv:2611.24013v1",
+      "reading_url": "https://arxiv.org/pdf/2611.24013v1"
     },
     {
       "id": "arxiv:2611.24886",
@@ -18764,6 +18989,322 @@
         "kimble-reading-index"
       ],
       "pages": "2722-2725"
+    },
+    {
+      "id": "arxiv:1805.00654",
+      "kind": "research-paper",
+      "title": "Multiparameter optimisation of a magneto-optical trap using deep learning",
+      "authors": [
+        "Aaron D. Tranter",
+        "Harry J. Slatyer",
+        "Michael R. Hush",
+        "Anthony C. Leung",
+        "Jesse L. Everett",
+        "Karun V. Paul",
+        "Pierre Vernaz-Gris",
+        "Ping Koy Lam",
+        "Ben C. Buchler",
+        "Geoff T. Campbell"
+      ],
+      "doi": "10.1038/s41467-018-06847-1",
+      "url": "https://doi.org/10.1038/s41467-018-06847-1",
+      "version": "arXiv:1805.00654v1",
+      "reading_url": "https://arxiv.org/pdf/1805.00654v1",
+      "reading_level": "selected-sections",
+      "read_scope": "图 1 画出探测与优化回路。图 2 对照人工压缩时序、网络找到的时序与两种方案的光学深度。",
+      "reading_date": "2026-12-07",
+      "reading_file": {
+        "role": "main",
+        "pages": 8,
+        "sha256": "8787c77374a03def396e1ec61dbc360764591d668b4ba86c8bbe037e7f589e46"
+      }
+    },
+    {
+      "id": "arxiv:1507.04964",
+      "kind": "research-paper",
+      "title": "Fast machine-learning online optimization of ultra-cold-atom experiments",
+      "authors": [
+        "P. B. Wigley",
+        "P. J. Everitt",
+        "A. van den Hengel",
+        "J. W. Bastian",
+        "M. A. Sooriyabandara",
+        "G. D. McDonald",
+        "K. S. Hardman",
+        "C. D. Quinlivan",
+        "P. Manju",
+        "C. C. N. Kuhn",
+        "I. R. Petersen",
+        "A. Luiten",
+        "J. J. Hope",
+        "N. P. Robins",
+        "M. R. Hush"
+      ],
+      "doi": "10.1038/srep25890",
+      "url": "https://doi.org/10.1038/srep25890",
+      "version": "arXiv:1507.04964v2",
+      "reading_url": "https://arxiv.org/pdf/1507.04964v2",
+      "reading_level": "selected-sections",
+      "read_scope": "图 1 说明实验如何向学习器返回代价。图 2 展示 16 参数蒸发曲线优化，标明 Nelder–Mead 初始采样和随后学习器的作用。",
+      "reading_date": "2026-12-07",
+      "reading_file": {
+        "role": "main",
+        "pages": 6,
+        "sha256": "1ca20a7a76be0a4efbf113df33347bd750379d197a530d0c9ea84c8132e251a3"
+      }
+    },
+    {
+      "id": "arxiv:1908.08495",
+      "kind": "research-paper",
+      "title": "Applying machine learning optimization methods to the production of a quantum gas",
+      "authors": [
+        "Adam J. Barker",
+        "Harry Style",
+        "Kathrin Luksch",
+        "Shinichi Sunami",
+        "David Garrick",
+        "Felix Hill",
+        "Christopher J. Foot",
+        "Elliot Bentine"
+      ],
+      "doi": "10.1088/2632-2153/ab6432",
+      "url": "https://doi.org/10.1088/2632-2153/ab6432",
+      "version": "arXiv:1908.08495v2",
+      "reading_url": "https://arxiv.org/pdf/1908.08495v2",
+      "reading_level": "selected-sections",
+      "read_scope": "图 1 给出实验反馈回路。图 3 在四极阱与 TOP 阱蒸发阶段比较三种方法，插图列出所得凝聚体的原子数和温度。",
+      "reading_date": "2026-12-07",
+      "reading_file": {
+        "role": "main",
+        "pages": 19,
+        "sha256": "017a24aad62c23d191ea8e12a4c42f2b0d4d54489d0188138e713e680393b6e0"
+      }
+    },
+    {
+      "id": "arxiv:2003.00346",
+      "kind": "research-paper",
+      "title": "Machine Learning for Achieving Bose-Einstein Condensation of Thulium Atoms",
+      "authors": [
+        "E. T. Davletov",
+        "V. V. Tsyganok",
+        "V. A. Khlebnikov",
+        "D. A. Pershin",
+        "D. V. Shaykin",
+        "A. V. Akimov"
+      ],
+      "doi": "10.1103/PhysRevA.102.011302",
+      "url": "https://doi.org/10.1103/PhysRevA.102.011302",
+      "version": "arXiv:2003.00346v1",
+      "reading_url": "https://arxiv.org/pdf/2003.00346v1",
+      "reading_level": "selected-sections",
+      "read_scope": "图 1 说明高斯过程如何选择蒸发参数。图 2a 给出原子云图像、双峰拟合和热成分，可用来判读玻色–爱因斯坦凝聚。",
+      "reading_date": "2026-12-07",
+      "reading_file": {
+        "role": "main",
+        "pages": 12,
+        "sha256": "734cbff8109f0dded7b55b1e720b43cb3b40f32d79f90eff665e3c355089d90f"
+      }
+    },
+    {
+      "id": "arxiv:2312.07391",
+      "kind": "research-paper",
+      "title": "Non-Markovian feedback for optimized quantum error correction",
+      "authors": [
+        "Matteo Puviani",
+        "Sangkha Borah",
+        "Remmy Zen",
+        "Jan Olle",
+        "Florian Marquardt"
+      ],
+      "doi": "10.1103/PhysRevLett.134.020601",
+      "url": "https://doi.org/10.1103/PhysRevLett.134.020601",
+      "version": "arXiv:2312.07391v2",
+      "reading_url": "https://arxiv.org/pdf/2312.07391v2",
+      "reading_level": "selected-sections",
+      "read_scope": "图 1、2 说明辅助比特测量、网络记忆与后续纠错门的顺序。图 3 比较逻辑态寿命。引用这篇论文的 Transformer 工作使用了早期题名，两版共用 arXiv:2312.07391。",
+      "reading_date": "2026-12-07",
+      "reading_file": {
+        "role": "main",
+        "pages": 27,
+        "sha256": "f4062ad2a87b71559b77d3486b481a149a352e2b7bbff9cdba21945e77b323e0"
+      },
+      "alternate_titles": [
+        "Boosting the Gottesman-Kitaev-Preskill quantum error correction with non-Markovian feedback"
+      ]
+    },
+    {
+      "id": "arxiv:1802.05267",
+      "kind": "research-paper",
+      "title": "Reinforcement Learning with Neural Networks for Quantum Feedback",
+      "authors": [
+        "Thomas Fösel",
+        "Petru Tighineanu",
+        "Talitha Weiss",
+        "Florian Marquardt"
+      ],
+      "doi": "10.1103/PhysRevX.8.031084",
+      "url": "https://doi.org/10.1103/PhysRevX.8.031084",
+      "version": "APS 期刊正式版",
+      "reading_url": "https://harvest.aps.org/v2/journals/articles/10.1103/PhysRevX.8.031084/fulltext",
+      "reading_level": "selected-sections",
+      "read_scope": "正式版图 1 给出存储任务、可选控制和测量。图 2 对照训练时可见量子演化的网络与实际策略所用的循环网络。",
+      "reading_date": "2026-12-07",
+      "reading_file": {
+        "role": "main",
+        "pages": 15,
+        "sha256": "6b48969b89e86418f7488395de3a69a63e9c5dedb740470a18dab23ac45da542"
+      }
+    },
+    {
+      "id": "arxiv:1910.09200",
+      "kind": "research-paper",
+      "title": "Deep Reinforcement Learning Control of Quantum Cartpoles",
+      "authors": [
+        "Zhikang T. Wang",
+        "Yuto Ashida",
+        "Masahito Ueda"
+      ],
+      "doi": "10.1103/PhysRevLett.125.100401",
+      "url": "https://doi.org/10.1103/PhysRevLett.125.100401",
+      "version": "arXiv:1910.09200v4",
+      "reading_url": "https://arxiv.org/pdf/1910.09200v4",
+      "reading_level": "selected-sections",
+      "read_scope": "图 1 定义稳定与冷却任务，图 2 给出四次势下的波函数、控制效果和比较结果。正文讨论线性二次高斯控制（LQG）的适用条件。",
+      "reading_date": "2026-12-07",
+      "reading_file": {
+        "role": "main",
+        "pages": 10,
+        "sha256": "0b9945c51cfd08afd2ce57c11d65bc0c911ea060e772400755818bf304e1199d"
+      }
+    },
+    {
+      "id": "arxiv:2210.16715",
+      "kind": "research-paper",
+      "title": "Realizing a deep reinforcement learning agent for real-time quantum feedback",
+      "authors": [
+        "Kevin Reuer",
+        "Jonas Landgraf",
+        "Thomas Fösel",
+        "James O'Sullivan",
+        "Liberto Beltrán",
+        "Abdulkadir Akin",
+        "Graham J. Norris",
+        "Ants Remm",
+        "Michael Kerschbaum",
+        "Jean-Claude Besse",
+        "Florian Marquardt",
+        "Andreas Wallraff",
+        "Christopher Eichler"
+      ],
+      "doi": "10.1038/s41467-023-42901-3",
+      "url": "https://doi.org/10.1038/s41467-023-42901-3",
+      "version": "arXiv:2210.16715v1",
+      "reading_url": "https://arxiv.org/pdf/2210.16715v1",
+      "reading_level": "selected-sections",
+      "read_scope": "选读作者 v1 的图 2、3。图 2 给出决策回路，图 3d 画出初始化错误率随平均循环次数的变化。",
+      "reading_date": "2026-12-07",
+      "reading_file": {
+        "role": "main",
+        "pages": 14,
+        "sha256": "283f95dc6a77b4f639ddbd4690a65ad79afff20d37fbc6fa5205297833657635"
+      },
+      "alternate_titles": [
+        "Realizing a deep reinforcement learning agent discovering real-time feedback control strategies for a quantum system"
+      ]
+    },
+    {
+      "id": "arxiv:1602.08159",
+      "kind": "research-paper",
+      "title": "Harnessing Disordered-Ensemble Quantum Dynamics for Machine Learning",
+      "authors": [
+        "Keisuke Fujii",
+        "Kohei Nakajima"
+      ],
+      "doi": "10.1103/PhysRevApplied.8.024030",
+      "url": "https://doi.org/10.1103/PhysRevApplied.8.024030",
+      "version": "arXiv:1602.08159v2",
+      "reading_url": "https://arxiv.org/pdf/1602.08159v2",
+      "reading_level": "selected-sections",
+      "read_scope": "图 1 说明输入、储备池与线性读出的连接。图 4a、b 对照六量子比特模型在计时任务和 NARMA 任务上的预测与目标。",
+      "reading_date": "2026-12-07",
+      "reading_file": {
+        "role": "main",
+        "pages": 19,
+        "sha256": "55965c4e2fcfaad29aa2183e31e0e9f0c975105be699d4c39b00c30ac9e40671"
+      },
+      "alternate_titles": [
+        "Harnessing disordered quantum dynamics for machine learning"
+      ]
+    },
+    {
+      "id": "arxiv:1803.04574",
+      "kind": "research-paper",
+      "title": "Boosting computational power through spatial multiplexing in quantum reservoir computing",
+      "authors": [
+        "Kohei Nakajima",
+        "Keisuke Fujii",
+        "Makoto Negoro",
+        "Kosuke Mitarai",
+        "Masahiro Kitagawa"
+      ],
+      "doi": "10.1103/PhysRevApplied.11.034021",
+      "url": "https://doi.org/10.1103/PhysRevApplied.11.034021",
+      "version": "arXiv:1803.04574v1",
+      "reading_url": "https://arxiv.org/pdf/1803.04574v1",
+      "reading_level": "selected-sections",
+      "read_scope": "图 1 说明如何共享输入并合并观测。图 3 比较不同复用数下的记忆函数与容量，图 5 比较 NARMA 预测误差。",
+      "reading_date": "2026-12-07",
+      "reading_file": {
+        "role": "main",
+        "pages": 15,
+        "sha256": "32e4d62d1f4e907d09e1b021a714d2083b5575c90f8943f869036b84e831b35f"
+      }
+    },
+    {
+      "id": "arxiv:2111.10956",
+      "kind": "research-paper",
+      "title": "Quantum Reservoir Computing Using Arrays of Rydberg Atoms",
+      "authors": [
+        "Rodrigo Araiza Bravo",
+        "Khadijeh Najafi",
+        "Xun Gao",
+        "Susanne F. Yelin"
+      ],
+      "doi": "10.1103/PRXQuantum.3.030325",
+      "url": "https://doi.org/10.1103/PRXQuantum.3.030325",
+      "version": "APS 期刊正式版",
+      "reading_url": "https://harvest.aps.org/v2/journals/articles/10.1103/PRXQuantum.3.030325/fulltext",
+      "reading_level": "selected-sections",
+      "read_scope": "正式版图 5 说明抑制节点的编码，图 6 对照两路刺激强度差与选择概率。图中的里德堡储备池结果来自数值模拟。",
+      "reading_date": "2026-12-07",
+      "reading_file": {
+        "role": "main",
+        "pages": 19,
+        "sha256": "2c206ecf103a4b007b17895cefd8599c30ef80b815ed21b14eddf6bfa4e758f2"
+      }
+    },
+    {
+      "id": "arxiv:2509.11370",
+      "kind": "research-paper",
+      "title": "Neural Decoders for Universal Quantum Algorithms",
+      "authors": [
+        "J. Pablo Bonilla Ataides",
+        "Andi Gu",
+        "Susanne F. Yelin",
+        "Mikhail D. Lukin"
+      ],
+      "doi": "10.1103/vjn1-mbxl",
+      "url": "https://doi.org/10.1103/vjn1-mbxl",
+      "version": "arXiv:2509.11370v1",
+      "reading_url": "https://arxiv.org/pdf/2509.11370v1",
+      "reading_level": "selected-sections",
+      "read_scope": "v1 图 1 给出跨逻辑门的解码结构。图 2 在含丢失的 [[15,1,3]] 码传态电路上做数值比较。中性原子设备的实验结果见引用该文的架构论文。",
+      "reading_date": "2026-12-07",
+      "reading_file": {
+        "role": "main",
+        "pages": 12,
+        "sha256": "acca7ffedcb4870a3ef9957d33ce4febeb08bbecdf9e22df74253ab69dacb776"
+      }
     }
   ],
   "data_collections": [

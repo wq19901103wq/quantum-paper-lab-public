@@ -27,6 +27,7 @@ def bibliography(papers):
     direct, context = [topics[key]["relations"] for key in BIBLIOGRAPHY_TOPICS]
     qml_count = sum(row["task_ids"][0] == "quantum-machine-learning" for row in direct)
     tracked_count = sum(row["catalog"] == "papers" for row in direct + context)
+    records = {(r["catalog"], r["id"]): r for r in bibliography_records(knowledge, papers)}
     lines = ["# AI × 量子计算逐篇书目", "",
              f"本专题共 {len(direct) + len(context)} 篇。其中 {len(direct)} 篇直接研究 AI 与量子计算的交叉问题，"
              f"包括 {len(direct) - qml_count} 篇用 AI 研究量子问题、{qml_count} 篇研究量子机器学习。其余 {len(context)} 篇提供传统算法、实验平台或相邻研究的参照。"
@@ -39,7 +40,7 @@ def bibliography(papers):
              "点章节看比较条件，点脚本或指标看对应运行。末列留空的问题可直接从阅读材料回答。",
              "更多任务与题名见下方分组。[Agent 查询说明](AGENT_GUIDE.md#找-ai-与量子计算论文)", "",
              "| 想回答的问题 | 先读哪里 | 对应的本地运行 |", "| --- | --- | --- |"]
-    for record in bibliography_records(knowledge, papers):
+    for record in records.values():
         answer = record.get("question_route")
         if not answer:
             continue
@@ -47,7 +48,10 @@ def bibliography(papers):
             reading = f"[{answer['section']}](../{answer['path']}) · [原文]({record['url']})"
         else:
             scope = READING_SCOPES.get(record["reading_scope"], record["reading_scope"]).rstrip("。")
-            reading = f"[原文]({record['url']}) · {scope}"
+            if "reading_url" in answer:
+                reading = f"[打开原文图表]({answer['reading_url']}) · {scope}"
+            else:
+                reading = f"[原文]({record['url']}) · {scope}"
         run_links = []
         if run := answer.get("run"):
             run_links.append(f"[{run['title']}](../{run['metrics_path']})")
@@ -57,6 +61,20 @@ def bibliography(papers):
                 run_links.append(f"[运行记录](../{run['run_path']})")
         lines.append(f"| {answer['question']} | {reading} | {' · '.join(run_links)} |")
     lines.append("")
+    seeds = [r for r in records.values() if r.get("citations")]
+    if seeds:
+        lines += ["## 沿参考文献找论文", "",
+                  "左栏是查找的起点。右栏按该版本的参考文献编号列出被引论文，点击作者可打开其原文。", "",
+                  "| 从哪篇论文出发 | 它引用了哪些已收录论文 |", "| --- | --- |"]
+        for seed in seeds:
+            links = []
+            for citation in seed["citations"]:
+                source = entities["sources"][citation["source_id"]]
+                number = citation["locator"].split("参考文献 ")[-1].strip("[]")
+                author = next(iter(source.get("authors", [])), source["title"])
+                links.append(f"[{number} · {author}]({source.get('reading_url') or source['url']})")
+            lines.append(f"| [{seed['title']}]({seed['citations'][0]['citation_url']}) | {' · '.join(links)} |")
+        lines.append("")
     seen = set()
     for group in BIBLIOGRAPHY_TOPICS:
         topic = topics[group]
@@ -83,6 +101,9 @@ def bibliography(papers):
                 if not dest.is_file():
                     raise ValueError(f"Missing bibliography document: {dest}")
                 links.append(f"[{doc['title']}]({os.path.relpath(dest, ROOT / 'docs')})")
+            for seed in records[key].get("cited_by", []):
+                locator = seed["locator"].replace("[", "〔").replace("]", "〕")
+                links.append(f"引用出处：[《{seed['title']}》{locator}]({seed['citation_url']})")
             info = [f"材料范围：{scope}", f"`{rel['id']}`", *links]
             if len(task_names) > 1:
                 info.append("相关任务：" + "、".join(task_names[1:]))

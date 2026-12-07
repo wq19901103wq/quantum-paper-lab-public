@@ -29,6 +29,8 @@ class PaperSearchTests(unittest.TestCase):
             "光镊阵列的相位全息图怎么计算": "arxiv:2401.06014",
             "quantum circuit optimisation pass ordering": "doi:10.1088/2632-2153/aeb2a2",
             "可不可以用量子储备池处理时间序列": "arxiv:2611.24013",
+            "把几个量子储备池的观测合起来能增加记忆容量吗？": "arxiv:1803.04574",
+            "超导比特复位的平均循环次数和初始化错误率在哪张图？": "arxiv:2210.16715",
         }
         for question, expected in cases.items():
             with self.subTest(question=question):
@@ -60,6 +62,10 @@ class PaperSearchTests(unittest.TestCase):
                 continue
             with self.subTest(paper=row["id"]):
                 self.assertEqual(self.search.find(route["question"], 1), [row])
+                if "reading_url" in route:
+                    base, page = route["reading_url"].rsplit("#page=", 1)
+                    self.assertEqual(base, row["reading_url"])
+                    self.assertGreater(int(page), 0)
                 if "section" in route:
                     path, fragment = route["path"].split("#")
                     headings = re.findall(r"^#{1,6} +(.+)$", (ROOT / path).read_text(), re.M)
@@ -70,6 +76,16 @@ class PaperSearchTests(unittest.TestCase):
                     for key in ("metrics_path", "script", "run_path"):
                         if run.get(key):
                             self.assertTrue((ROOT / run[key]).is_file(), run[key])
+
+    def test_two_references_to_one_paper(self):
+        reuer, = self.search.find("10.1038/s41467-023-42901-3")
+        self.assertEqual(self.search.find(reuer["alternate_titles"][0]), [reuer])
+        self.assertEqual({s["id"] for s in reuer["cited_by"]}, {"transformer-feedback-v2", "arxiv:2605.04628"})
+        for source in reuer["cited_by"]:
+            seed, = self.search.find(source["id"])
+            citation, = [c for c in seed["citations"] if c["source_id"] == reuer["id"]]
+            self.assertEqual(citation["locator"], source["locator"])
+            self.assertEqual(citation["citation_url"], source["citation_url"])
 
 
 if __name__ == "__main__":
