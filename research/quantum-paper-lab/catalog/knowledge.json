@@ -2372,6 +2372,118 @@
           ]
         }
       ]
+    },
+    {
+      "id": "neural-decoding-error-reduction",
+      "question": "神经解码在什么条件下能降低错误率？",
+      "concepts": [
+        [
+          "神经",
+          "学习型",
+          "机器学习",
+          "可训练",
+          "神经置信传播",
+          "neural",
+          "learned",
+          "learning-based",
+          "machine learning",
+          "AlphaQubit",
+          "NBP",
+          "SAQ"
+        ],
+        [
+          "解码",
+          "译码",
+          "纠错",
+          "置信传播",
+          "decoder",
+          "decoders",
+          "decoding",
+          "decode",
+          "belief propagation",
+          "quantum error correction",
+          "QEC"
+        ],
+        [
+          "错误率",
+          "出错率",
+          "失败率",
+          "误码率",
+          "逻辑错误",
+          "逻辑失败",
+          "更准",
+          "更准确",
+          "少错",
+          "少出错",
+          "少解错",
+          "更少错误",
+          "准确率",
+          "error rate",
+          "error rates",
+          "logical error",
+          "logical errors",
+          "logical failure",
+          "logical failures",
+          "failure rate",
+          "failure rates",
+          "fewer errors",
+          "reduce errors",
+          "more accurate",
+          "accuracy",
+          "LER"
+        ]
+      ],
+      "members": [
+        {
+          "catalog": "papers",
+          "id": "alphaqubit",
+          "label": "AlphaQubit · 目标芯片上的微调",
+          "contribution": "Sycamore 码距 5 的表面码存储实验中，只用相同噪声先验预训练，AlphaQubit 与张量网络在误差范围内相当。用芯片数据微调后，20 个模型集成的每轮逻辑错误率为 2.748%，张量网络为 2.915%，相对低约 5.7%。",
+          "locator": "图 3b–c",
+          "url": "https://www.nature.com/articles/s41586-024-08148-8#Fig3",
+          "names": [
+            "AlphaQubit",
+            "Sycamore",
+            "Bausch"
+          ]
+        },
+        {
+          "catalog": "sources",
+          "id": "arxiv:1811.07835",
+          "label": "Liu 与 Poulin · 训练置信传播权重",
+          "contribution": "边长 8 的环面码仿真中，综合征测量无误，每个比特独立发生 X、Z 错误的概率各为 1%。训练同一张图上的置信传播权重后，总失败率从约 7% 降到 0.008%，但校验全过仍留下逻辑错误的样本占比从约 0.00013% 升到 0.0024%。",
+          "locator": "预印本图 2a、b、d，第 3 页",
+          "url": "https://arxiv.org/pdf/1811.07835v2#page=3",
+          "names": [
+            "Liu",
+            "Poulin",
+            "NBP",
+            "置信传播",
+            "belief propagation"
+          ]
+        },
+        {
+          "catalog": "sources",
+          "id": "saq-decoder-v2",
+          "label": "SAQ · 同一电路噪声下更换基线",
+          "contribution": "码距 5 的颜色码仿真中，电路物理错误率为 2% 时，图上每次解码的逻辑失败率约为 SAQ 17.6%、QECCT 20.6%、最小权完美匹配（MWPM）28.9%。以各基线为分母，SAQ 分别低约 14.6% 和 39.1%。",
+          "locator": "预印本图 6b",
+          "url": "https://arxiv.org/html/2512.08914v2#S5.F6.sf2",
+          "names": [
+            "SAQ",
+            "Zenati",
+            "Nachmani",
+            "QECCT",
+            "颜色码",
+            "color code",
+            "colour code"
+          ]
+        }
+      ],
+      "diagram": {
+        "path": "assets/neural-decoding-error-conditions.svg",
+        "alt": "从要比较的条件选原图。训练数据是否来自目标芯片看 AlphaQubit 图 3，训练前后哪类失败改变看 Liu 与 Poulin 图 2，同一噪声下换比较对象看 SAQ 图 6b。"
+      }
     }
   ],
   "topics": [

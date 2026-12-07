@@ -18,7 +18,7 @@ python3 scripts/find_papers.py '中性原子图 2d 的错误率用哪个脚本�
 
 同一个问题可能需要几种实验来回答。每组按阅读顺序列出论文，末栏直达支撑该结论的原图或表。
 
-**解码能否在下一次纠错反馈前完成？**
+#### 解码能否在下一次纠错反馈前完成？
 
 ![连续纠错轮是否积压，和单次解码能否赶上反馈，各自怎样计时？](assets/guide-neutral-atom-realtime-decoding.svg)
 
@@ -28,19 +28,29 @@ python3 scripts/find_papers.py '中性原子图 2d 的错误率用哪个脚本�
 | [Google Quantum AI · 连续纠错轮](https://pmc.ncbi.nlm.nih.gov/articles/PMC11864966/) | Willow 在码距 5、每轮 1.1 μs 下持续解码至一百万轮。软件收到末轮数据后，平均 63 ± 17 μs 返回结果。实验未执行条件门。 | [图 4 与 Real-time decoding](https://www.nature.com/articles/s41586-024-08449-y#Fig4) |
 | [Wang 等 · GPU 推理](https://arxiv.org/abs/2611.15104) | 将模拟综合征注入中性原子控制系统，一次 GPU 前向处理完整的多轮记录。图中计时只覆盖解码计算，实际读出到条件门的总耗时仍待测量。 | [预印本图 4b，第 5 页](https://arxiv.org/pdf/2611.15104v1#page=5) |
 
-**强化学习怎样用测量反馈控制量子振子？**
+#### 强化学习怎样用测量反馈控制量子振子？
 
 | 先读哪篇 | 这篇能回答什么 | 原文位置 |
 | --- | --- | --- |
 | [Sivak 等 · 态制备仿真](https://doi.org/10.1103/physrevx.12.011059) | 在有时长和误差的 SNAP 门模型中制备三光子福克态，比较开环策略与根据测量结果选择动作的反馈策略。 | [预印本图 5，第 9 页](https://arxiv.org/pdf/2104.14539v1#page=9) |
 | [Sivak 等 · 超导腔纠错实验](https://doi.org/10.1038/s41586-023-05782-6) | 用实验测得的奖励调节 45 个纠错参数，再比较 GKP 逻辑比特与同腔物理比特的寿命。这里的任务是保护量子信息。 | [预印本图 3d，第 4 页](https://arxiv.org/pdf/2211.09116v1#page=4) |
 
-**换一台量子点器件，自动调参能做到哪一步？**
+#### 换一台量子点器件，自动调参能做到哪一步？
 
 | 先读哪篇 | 这篇能回答什么 | 原文位置 |
 | --- | --- | --- |
 | [Moon 等 · 两台器件的粗调](https://www.nature.com/articles/s41467-020-17835-9) | 在两台同栅极设计的器件上分别读取电流并重新搜索，两台都找到了双量子点工作区。 | [图 5 与 Device tuning](https://www.nature.com/articles/s41467-020-17835-9#Fig5) |
 | [Schuff 等 · 单台器件的全流程](https://www.nature.com/articles/s41928-025-01562-4) | 在同一器件上重复运行 13 次，10 次获得 Rabi 振荡。粗调之后能否在另一台器件上自动走完全程，仍缺跨器件实验。 | [Performance 与表 1](https://www.nature.com/articles/s41928-025-01562-4#Tab1) |
+
+#### 神经解码在什么条件下能降低错误率？
+
+![从要比较的条件选原图。训练数据是否来自目标芯片看 AlphaQubit 图 3，训练前后哪类失败改变看 Liu 与 Poulin 图 2，同一噪声下换比较对象看 SAQ 图 6b。](assets/neural-decoding-error-conditions.svg)
+
+| 先读哪篇 | 这篇能回答什么 | 原文位置 |
+| --- | --- | --- |
+| [AlphaQubit · 目标芯片上的微调](https://www.nature.com/articles/s41586-024-08148-8) | Sycamore 码距 5 的表面码存储实验中，只用相同噪声先验预训练，AlphaQubit 与张量网络在误差范围内相当。用芯片数据微调后，20 个模型集成的每轮逻辑错误率为 2.748%，张量网络为 2.915%，相对低约 5.7%。 | [图 3b–c](https://www.nature.com/articles/s41586-024-08148-8#Fig3) |
+| [Liu 与 Poulin · 训练置信传播权重](https://doi.org/10.1103/PhysRevLett.122.200501) | 边长 8 的环面码仿真中，综合征测量无误，每个比特独立发生 X、Z 错误的概率各为 1%。训练同一张图上的置信传播权重后，总失败率从约 7% 降到 0.008%，但校验全过仍留下逻辑错误的样本占比从约 0.00013% 升到 0.0024%。 | [预印本图 2a、b、d，第 3 页](https://arxiv.org/pdf/1811.07835v2#page=3) |
+| [SAQ · 同一电路噪声下更换基线](https://arxiv.org/html/2512.08914v2) | 码距 5 的颜色码仿真中，电路物理错误率为 2% 时，图上每次解码的逻辑失败率约为 SAQ 17.6%、QECCT 20.6%、最小权完美匹配（MWPM）28.9%。以各基线为分母，SAQ 分别低约 14.6% 和 39.1%。 | [预印本图 6b](https://arxiv.org/html/2512.08914v2#S5.F6.sf2) |
 
 ### 按单篇论文找图表和运行
 

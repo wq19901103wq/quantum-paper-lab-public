@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="840" height="312" viewBox="0 0 840 312" role="img" aria-labelledby="title desc" xml:lang="zh-CN">
+  <title id="title">三篇神经解码论文怎样比较错误率</title>
+  <desc id="desc">从左到右读每项对照。AlphaQubit 固定同一芯片记录，比较加入实测微调前后的每轮逻辑错误率。Liu 与 Poulin 固定校验图与噪声，比较普通和训练后的置信传播，分别计数两类失败。SAQ 固定电路噪声与码距，更换解码器，比较每次解码的逻辑失败率。</desc>
+  <rect width="840" height="312" rx="12" fill="#f8faf9"/>
+  <g font-family="PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" fill="#173044">
+    <g font-size="19" font-weight="650">
+      <text x="24" y="34">固定哪些条件</text>
+      <text x="320" y="34">改变什么</text>
+      <text x="590" y="34">怎样计错</text>
+    </g>
+    <g stroke="#aac4be" fill="#eaf3f0">
+      <rect x="14" y="52" width="812" height="72" rx="8"/>
+      <rect x="14" y="139" width="812" height="72" rx="8" fill="#eef3f8" stroke="#b5c6d5"/>
+      <rect x="14" y="226" width="812" height="72" rx="8" fill="#f6f1e9" stroke="#d3c4ac"/>
+    </g>
+    <g fill="none" stroke="#587278" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M267 88h28m-7-6 7 6-7 6 M535 88h30m-7-6 7 6-7 6"/>
+      <path d="M267 175h28m-7-6 7 6-7 6 M535 175h30m-7-6 7 6-7 6"/>
+      <path d="M267 262h28m-7-6 7 6-7 6 M535 262h30m-7-6 7 6-7 6"/>
+    </g>
+    <g font-size="17">
+      <text x="24" y="82" font-weight="650">AlphaQubit · 图 3</text>
+      <text x="24" y="107">同一芯片、同一码距</text>
+      <text x="320" y="82">模拟数据预训练后</text>
+      <text x="320" y="107">加入实测数据微调</text>
+      <text x="590" y="82">从多种存储时长拟合</text>
+      <text x="590" y="107">每轮逻辑错误率</text>
+      <text x="24" y="169" font-weight="650">Liu 与 Poulin · 图 2</text>
+      <text x="24" y="194">同一校验图、同一噪声</text>
+      <text x="320" y="169">普通置信传播</text>
+      <text x="320" y="194">与训练后的权重比较</text>
+      <text x="590" y="169">总失败再分两类</text>
+      <text x="590" y="194">校验报警、未报警却出错</text>
+      <text x="24" y="256" font-weight="650">SAQ · 图 6b</text>
+      <text x="24" y="281">同一颜色码、同一电路噪声</text>
+      <text x="320" y="256">将 SAQ 分别与 QECCT、</text>
+      <text x="320" y="281">匹配解码器比较</text>
+      <text x="590" y="256">每次解码的逻辑失败率</text>
+      <text x="590" y="281">相对降幅各用自己的基线</text>
+    </g>
+  </g>
+</svg>

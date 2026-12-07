@@ -40,7 +40,7 @@ def bibliography(papers):
              "### 一次提问读多篇论文", "",
              "同一个问题可能需要几种实验来回答。每组按阅读顺序列出论文，末栏直达支撑该结论的原图或表。", ""]
     for question in knowledge["paper_questions"]:
-        lines += [f"**{question['question']}**", ""]
+        lines += [f"#### {question['question']}", ""]
         if diagram := question.get("diagram"):
             lines += [f"![{diagram['alt']}]({diagram['path']})", ""]
         lines += ["| 先读哪篇 | 这篇能回答什么 | 原文位置 |", "| --- | --- | --- |"]

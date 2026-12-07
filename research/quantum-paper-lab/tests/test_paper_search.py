@@ -117,6 +117,9 @@ class PaperSearchTests(unittest.TestCase):
              ["arxiv:2104.14539", "arxiv:2211.09116"]),
             (["换一台量子点器件，自动调参能做到哪一步？", "Does quantum dot tuning work across devices?"],
              ["arxiv:2001.02589", "autonomous-spin-tuning-paper"]),
+            (["神经解码在什么条件下能降低错误率？", "量子纠错用学习型译码器，什么时候比传统方法更准？",
+              "When do neural decoders reduce logical errors?", "Do learned decoders have a lower failure rate?"],
+             ["alphaqubit", "arxiv:1811.07835", "saq-decoder-v2"]),
         ]
         for queries, ids in groups:
             for query in queries:
@@ -131,10 +134,15 @@ class PaperSearchTests(unittest.TestCase):
                         self.assertRegex(route["url"], r"^https://.+#.+")
         rows = self.search.find("Willow 的解码赶得上下一轮纠错吗？")
         self.assertEqual(rows[0]["id"], "surface-code-realtime-google")
+        for query, first in [("Liu 的神经解码能减少逻辑错误吗？", "arxiv:1811.07835"),
+                             ("SAQ 和其他神经解码器比，错误率如何？", "saq-decoder-v2")]:
+            self.assertEqual(self.search.find(query)[0]["id"], first)
 
     def test_specific_and_unrelated_queries_skip_paper_sets(self):
         for query in ("解码积压与 10.1038/s41586-024-08449-y 有什么关系？",
                       "视频解码能赶上游戏反馈吗？", "另一台电脑的显卡来得及处理反馈吗？",
+                      "神经网络能降低图像分类的错误率吗？", "量子解码的失败率怎么计算？",
+                      "AlphaQubit 在哪些码距上用了芯片实测数据？更大码距的数据从哪里来？",
                       "用强化学习给推荐系统加反馈", "how do you tune an oscillator?"):
             self.assertFalse(any("matched_question" in row for row in self.search.find(query)), query)
         self.assertNotIn("matched_question", self.search.find("low-latency-feedback-caune")[0])
