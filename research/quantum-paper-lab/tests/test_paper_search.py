@@ -154,6 +154,10 @@ class PaperSearchTests(unittest.TestCase):
 
     def test_questions_find_complementary_papers(self):
         groups = [
+            (["制备七比特编码的逻辑零态时，让机器自己设计线路，能只用一个辅助比特吗？如果一次故障没触发警报，留下的错误还能纠正吗？",
+              "Steane 码的逻辑零态只加一个旗标就够了吗？",
+              "Can one ancilla prepare a seven-qubit logical zero despite a single fault?"],
+             ["arxiv:2402.17761", "arxiv:2611.18504", "doi:10.1038/srep19578"]),
             (["解码能否在下一次纠错反馈前完成？", "综合征译码来得及触发条件门吗",
               "Can decoding finish before the next feedback gate?"],
              ["low-latency-feedback-caune", "surface-code-realtime-google", "arxiv:2611.15104"]),
@@ -218,6 +222,25 @@ class PaperSearchTests(unittest.TestCase):
             citation, = [c for c in seed["citations"] if c["source_id"] == reuer["id"]]
             self.assertEqual(citation["locator"], source["locator"])
             self.assertEqual(citation["citation_url"], source["citation_url"])
+
+    def test_steane_circuits_can_be_traced_in_both_directions(self):
+        zen, lahiri, goto = self.search.find("steane-zero-preparation")
+        for row, suffix in [(zen, "#page=12"), (lahiri, "#S2.T1"), (goto, "/figures/1#Fig1")]:
+            self.assertTrue(row["matched_question"]["url"].endswith(suffix))
+        for citing, cited, ref, figure, detail in [
+            (zen, goto, "#page=16", "#page=10", "编码段"),
+            (lahiri, zen, "#bib.bib13", "#S2.T1", "7_3"),
+            (lahiri, goto, "#bib.bib45", "#S2.T1", "1(c)"),
+        ]:
+            start, = self.search.find(citing["id"])
+            end, = self.search.find(cited["id"])
+            forward, = [c for c in start["citations"] if c["source_id"] == end["id"]]
+            reverse, = [c for c in end["cited_by"] if c["id"] == start["id"]]
+            for key in ("locator", "citation_url", "reason", "evidence_locator", "evidence_url"):
+                self.assertEqual(forward[key], reverse[key])
+            self.assertIn(detail, forward["reason"])
+            self.assertTrue(forward["citation_url"].endswith(ref))
+            self.assertTrue(forward["evidence_url"].endswith(figure))
 
 
 if __name__ == "__main__":

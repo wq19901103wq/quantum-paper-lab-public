@@ -46,6 +46,18 @@ def bibliography(papers):
             lines += [f"[阅读完整对照](../{doc['path']})", ""]
         if diagram := question.get("diagram"):
             lines += [f"![{diagram['alt']}]({diagram['path']})", ""]
+        if question.get("show_citations"):
+            nodes = {(m["catalog"], m["id"]): f"p{i}" for i, m in enumerate(question["members"])}
+            lines += ["箭头从引用方指向被引用的论文。", "", "```mermaid", "flowchart TD"]
+            for m in question["members"]:
+                n = nodes[m["catalog"], m["id"]]
+                lines.append(f'    {n}["{m["label"]}"]')
+            for key, n in nodes.items():
+                for ref in records[key].get("citations", []):
+                    dest = nodes.get(("sources", ref["source_id"])) or nodes.get(("papers", ref.get("paper_id")))
+                    if dest and ref.get("reason"):
+                        lines.append(f'    {n} -->|"{ref["reason"]}"| {dest}')
+            lines += ["```", ""]
         lines += ["| 先读哪篇 | 这篇能回答什么 | 原文位置 |", "| --- | --- | --- |"]
         for member in question["members"]:
             record = records[member["catalog"], member["id"]]
@@ -89,7 +101,10 @@ def bibliography(papers):
                 source = entities["sources"][citation["source_id"]]
                 number = citation["locator"].split("参考文献 ")[-1].strip("[]")
                 author = next(iter(source.get("authors", [])), source["title"])
-                links.append(f"[〔{number}〕]({citation['citation_url']}) [{author}]({source.get('reading_url') or source['url']})")
+                link = f"[〔{number}〕]({citation['citation_url']}) [{author}]({source.get('reading_url') or source['url']})"
+                if "reason" in citation:
+                    link += f"（{citation['reason']}，见[{citation['evidence_locator']}]({citation['evidence_url']})）"
+                links.append(link)
             lines.append(f"| [{seed['title']}]({seed['url']}) | {' · '.join(links)} |")
         lines.append("")
     seen = set()
@@ -127,6 +142,8 @@ def bibliography(papers):
             for seed in records[key].get("cited_by", []):
                 locator = seed["locator"].replace("[", "〔").replace("]", "〕")
                 links.append(f"引用出处：[《{seed['title']}》{locator}]({seed['citation_url']})")
+                if "reason" in seed:
+                    links[-1] += f"（{seed['reason']}，见[{seed['evidence_locator']}]({seed['evidence_url']})）"
             info = [f"材料范围：{scope}", f"`{rel['id']}`", *links]
             if len(task_names) > 1:
                 info.append("相关任务：" + "、".join(task_names[1:]))

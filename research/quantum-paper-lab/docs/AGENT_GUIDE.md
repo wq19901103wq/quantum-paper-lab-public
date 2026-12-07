@@ -71,6 +71,8 @@ python3 scripts/find_papers.py '超导腔里能制备指定的光子数态，也
 
 若两个研究目标的首篇恰好相同，回看各自第二、第三篇，检查另一目标有没有独立结果可引用。七比特逻辑零态制备这一题，两次补查都把同一篇线路论文排在第一，单故障枚举论文排在第二次补查的第三位，合并后丢失。写答复时，按两个目标看哪些论文进了候选、哪些进了回答，再逐篇标出所引版本的图表。[七比特制备的四份原答、补查记录与原图](comparisons/steane-preparation/README.md)
 
+现在查询这道已整理的问题，先读 Zen 的线路，再读 Lahiri 与 Marquardt 表 I 的四行。要找手工线路的出处，查 Goto 的 DOI `10.1038/srep19578`，沿 `cited_by` 可以反查两篇后续研究。每条关系的 `reason` 说明后来的研究怎样使用早先的线路，`evidence_url` 直达出现这项比较的原图或原表。[三篇论文的关系图与阅读表](AI_QUANTUM_PAPERS.md#七比特逻辑零态只用一个辅助比特够吗未触发警报的单故障还能纠正吗)
+
 ```sh
 python3 scripts/find_papers.py '原子占据读出，空位误报率与占据位漏报率'
 python3 scripts/find_papers.py '纠错末轮测量到判决的延迟，是否执行条件门'

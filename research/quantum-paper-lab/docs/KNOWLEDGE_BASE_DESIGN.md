@@ -75,6 +75,8 @@ python3 scripts/find_papers.py 'doi:10.1038/s41586-025-09848-5' --limit 1
 
 第一条结果的 `citations` 包含中性原子架构论文。第二条的 `cited_by` 列出库内已核对的三篇，其中一篇正是出发的丢失解码论文。两端共用预印本第 8 页参考文献 [50] 的定位。要回答“网络如何表示丢失”，应从第一条结果的 `question_route.reading_url` 打开第 4 页图 2a。这样，AI 可以顺着引用发现另一篇论文，也能找到支持具体答案的那张图。[引用关系的实现](../scripts/find_papers.py#L124-L138) · [第 8 页参考文献](https://arxiv.org/pdf/2611.34891v1#page=8) · [第 4 页图 2a](https://arxiv.org/pdf/2611.34891v1#page=4)
 
+七比特逻辑零态的例子沿用了 Zoo 的写法。Zen 图 5 和 Lahiri 表 I 都引用 Goto，前者沿用他的编码段来搜索验证线路，后者逐个检查他图 1(c) 里的单故障。在引用方保存被引论文的稳定 ID、这句话和图表位置，就能从 Goto 反查两种用法。书目里的箭头和双向查询共用这三条引用记录。[线路之间的关系图](AI_QUANTUM_PAPERS.md#七比特逻辑零态只用一个辅助比特够吗未触发警报的单故障还能纠正吗) · [Zen 图 5](https://arxiv.org/pdf/2402.17761v1#page=10) · [Lahiri 表 I](https://arxiv.org/html/2611.18504v1#S2.T1)
+
 ### 同一句话里有两个研究目标时
 
 多查一次怎样写进程序，可以对照 LlamaIndex 的查询合并组件。它保留原问，可让模型生成补充问法，每条都执行检索，再合并结果。可选的一种合并方法按节点哈希认出同一段材料，再累计它在各张结果表里的倒数排名。五家知识库解决的是资料如何组织，这个组件解决的是怎样查同一批资料。[生成补充问法](https://github.com/run-llama/llama_index/blob/abf5e30743f8c2c46fce69c9a935091e10423fb9/llama-index-core/llama_index/core/retrievers/fusion_retriever.py#L83-L111) · [执行各查询](https://github.com/run-llama/llama_index/blob/abf5e30743f8c2c46fce69c9a935091e10423fb9/llama-index-core/llama_index/core/retrievers/fusion_retriever.py#L265-L299) · [按排名合并](https://github.com/run-llama/llama_index/blob/abf5e30743f8c2c46fce69c9a935091e10423fb9/llama-index-core/llama_index/core/retrievers/fusion_retriever.py#L113-L149)

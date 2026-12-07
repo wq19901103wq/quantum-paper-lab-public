@@ -3098,6 +3098,82 @@
           ]
         }
       ]
+    },
+    {
+      "id": "steane-zero-preparation",
+      "question": "七比特逻辑零态只用一个辅助比特够吗？未触发警报的单故障还能纠正吗？",
+      "concepts": [
+        [
+          "Steane",
+          "七比特",
+          "七量子比特",
+          "七个量子比特",
+          "7 比特",
+          "7比特",
+          "7-qubit",
+          "seven-qubit",
+          "seven qubit",
+          "[[7,1,3]]"
+        ],
+        [
+          "逻辑零态",
+          "逻辑零",
+          "编码零态",
+          "logical zero",
+          "logical |0",
+          "encoded zero"
+        ],
+        [
+          "辅助",
+          "旗标",
+          "故障",
+          "报警",
+          "警报",
+          "ancilla",
+          "ancillas",
+          "ancillae",
+          "flag",
+          "fault",
+          "faults"
+        ]
+      ],
+      "show_citations": true,
+      "members": [
+        {
+          "catalog": "sources",
+          "id": "arxiv:2402.17761",
+          "label": "Zen 等 · 强化学习设计线路",
+          "contribution": "全连接时，联合搜索得到 1 个旗标辅助比特、11 个双比特门的制备线路。图 7a 画出线路，7e、f 给出接受率和逻辑错误率的噪声仿真。",
+          "locator": "v1 图 7a、e、f，第 12 页",
+          "url": "https://arxiv.org/pdf/2402.17761v1#page=12",
+          "names": [
+            "Zen"
+          ]
+        },
+        {
+          "catalog": "sources",
+          "id": "arxiv:2611.18504",
+          "label": "Lahiri 与 Marquardt · 枚举单故障",
+          "contribution": "表 I 的七比特全连接对照中，Goto 和 Zen 的线路各用 1 辅助、11 个双比特门，作者新生成的两条各用 3 辅助，分别为 17、15 门。对该逻辑零态，四行均有 silent₁ = 0，即在枚举的电路级 Pauli 单故障中，未报警且留下不可纠正残差的故障数为零。",
+          "locator": "v1 表 I，[[7,1,3]] 的四行",
+          "url": "https://arxiv.org/html/2611.18504v1#S2.T1",
+          "names": [
+            "Lahiri",
+            "Marquardt"
+          ]
+        },
+        {
+          "catalog": "sources",
+          "id": "doi:10.1038/srep19578",
+          "label": "Goto · 手工参照线路",
+          "contribution": "图 1(c) 在已有的 8 个 CNOT 编码门后，用 1 个辅助比特和 3 个 CNOT 做验证。可对照图中的测量位置，分清后来的搜索沿用了哪段线路。",
+          "locator": "正式版图 1(c)",
+          "url": "https://www.nature.com/articles/srep19578/figures/1#Fig1",
+          "names": [
+            "Goto"
+          ]
+        }
+      ]
     }
   ],
   "topics": [
@@ -3662,11 +3738,33 @@
         {
           "catalog": "sources",
           "id": "arxiv:2611.18504",
-          "reason": "AI 智能体生成并筛选容错逻辑量子电路。",
+          "reason": "用智能体生成制备容错逻辑态的程序，并枚举故障。七比特逻辑零态的对照同时包括手工线路、强化学习线路和本文生成的线路。",
           "task_ids": [
             "compilation",
             "noise-qec"
-          ]
+          ],
+          "citations": [
+            {
+              "source_id": "arxiv:2402.17761",
+              "locator": "arXiv:2611.18504v1 参考文献 [13]",
+              "url": "https://arxiv.org/html/2611.18504v1#bib.bib13",
+              "reason": "枚举 Zen 作者代码中 7_3 线路的单故障",
+              "evidence_locator": "v1 表 I，7_3 行",
+              "evidence_url": "https://arxiv.org/html/2611.18504v1#S2.T1"
+            },
+            {
+              "source_id": "doi:10.1038/srep19578",
+              "locator": "arXiv:2611.18504v1 参考文献 [45]",
+              "url": "https://arxiv.org/html/2611.18504v1#bib.bib45",
+              "reason": "枚举 Goto 图 1(c) 手工线路的单故障",
+              "evidence_locator": "v1 表 I，Fig. 1c 行",
+              "evidence_url": "https://arxiv.org/html/2611.18504v1#S2.T1"
+            }
+          ],
+          "answer": {
+            "question": "Lahiri 与 Marquardt 表 I 的 silent₁ 如何统计七比特制备中未报警的单故障？",
+            "page": 6
+          }
         },
         {
           "catalog": "sources",
@@ -4345,6 +4443,14 @@
           },
           "citations": [
             {
+              "source_id": "doi:10.1038/srep19578",
+              "locator": "arXiv:2402.17761v1 参考文献 [32]",
+              "url": "https://arxiv.org/pdf/2402.17761v1#page=16",
+              "reason": "沿用 Goto 的编码段，用强化学习搜索验证段",
+              "evidence_locator": "v1 图 5a、c、d",
+              "evidence_url": "https://arxiv.org/pdf/2402.17761v1#page=10"
+            },
+            {
               "source_id": "arxiv:1812.08451",
               "locator": "arXiv:2402.17761v1 参考文献 [47]",
               "url": "https://arxiv.org/pdf/2402.17761v1#page=17"
@@ -4822,6 +4928,15 @@
             "neural-decoding"
           ],
           "reason": "从综合征时间史预测错误，提供跨芯片 AUC 参照。摘要未给端到端解码失败率。"
+        },
+        {
+          "catalog": "sources",
+          "id": "doi:10.1038/srep19578",
+          "reason": "给出 Steane 码逻辑零态的手工制备线路。后来的学习型方法用它比较辅助比特、双比特门数与单故障容错。",
+          "task_ids": [
+            "noise-qec",
+            "compilation"
+          ]
         }
       ]
     },
@@ -19880,8 +19995,16 @@
         "Florian Marquardt"
       ],
       "url": "https://arxiv.org/abs/2611.18504",
-      "read_scope": "依据观察站保存的原论文摘要归类；全文、数据与实现情况需另查。",
-      "version": "arXiv 摘要页"
+      "read_scope": "选读 v1 的式 (1)、表 I 中七比特 Steane 码的四行及附录 B。单故障枚举采用电路级 Pauli 故障模型，CSS 逻辑零态的残差判定假定后续分别解码 X 和 Z。表中 silent₁ 统计故障种类。",
+      "version": "arXiv:2611.18504v1",
+      "reading_level": "selected-sections",
+      "reading_url": "https://arxiv.org/pdf/2611.18504v1",
+      "reading_date": "2026-12-07",
+      "reading_file": {
+        "role": "main",
+        "pages": 20,
+        "sha256": "1aee3dc2e152b1305eb1ebaf13bf8594ad8f764fd41e9767aa338aa86fd1f722"
+      }
     },
     {
       "id": "doi:10.1088/2058-9565/aebd16",
@@ -21036,7 +21159,7 @@
       "version": "arXiv:2402.17761v1",
       "reading_url": "https://arxiv.org/pdf/2402.17761v1",
       "reading_level": "selected-sections",
-      "read_scope": "图 7a–d 画出全连接、Sycamore 和 IBMQ Tokyo 连通性约束下找到的电路。图 7e、f 比较这些电路在模拟噪声下的接受率与逻辑错误率。参考文献 [96] 给出作者代码。",
+      "read_scope": "选读 v1 图 5a、c、d（分步搜索与 Goto 线路对照）、表 I（门数与辅助比特）和图 7。图 7a–d 画出全连接、Sycamore 和 IBMQ Tokyo 连通性约束下找到的电路。图 7e、f 比较这些电路在模拟噪声下的接受率与逻辑错误率。参考文献 [96] 给出作者代码。",
       "reading_date": "2026-12-07",
       "reading_file": {
         "role": "main",
@@ -21364,6 +21487,21 @@
       "document_ids": [
         "qec-chip-transfer"
       ]
+    },
+    {
+      "id": "doi:10.1038/srep19578",
+      "kind": "background-paper",
+      "title": "Minimizing resource overheads for fault-tolerant preparation of encoded states of the Steane code",
+      "authors": [
+        "Hayato Goto"
+      ],
+      "doi": "10.1038/srep19578",
+      "url": "https://www.nature.com/articles/srep19578",
+      "version": "Scientific Reports 6, 19578 (2016)",
+      "reading_level": "selected-sections",
+      "reading_url": "https://www.nature.com/articles/srep19578",
+      "read_scope": "选读正式版图 1(c) 及其推导。编码采用 Paetznick 与 Reichardt 的 8 个 CNOT，Goto 增加 1 个辅助比特和 3 个 CNOT 来验证七比特逻辑零态。",
+      "reading_date": "2026-12-07"
     }
   ],
   "data_collections": [

@@ -129,6 +129,8 @@ def bibliography_records(knowledge, papers):
             for citation in relation.get("citations", []):
                 target = sources[citation["source_id"]]
                 location = dict(locator=citation["locator"], citation_url=citation["url"])
+                if "reason" in citation:
+                    location.update({k: citation[k] for k in ("reason", "evidence_locator", "evidence_url")})
                 reference = dict(source_id=target["id"], title=target["title"], url=target["url"], **location)
                 references[seed].append(reference)
                 origin = dict(catalog=seed[0], id=seed[1], title=entities[seed[0]][seed[1]]["title"], **location)
