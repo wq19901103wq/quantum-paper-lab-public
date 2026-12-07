@@ -4,11 +4,35 @@
 
 按研究任务浏览，每篇列出方法、原文和阅读范围。有本地解读或实现对照时，可从条目直接打开。
 
-AI 可按一个或多个任务查找同一篇论文。例如在研究目录运行以下命令，可列出直接研究神经解码的论文。主题 ID、出处与收录范围见 [Agent 指南](AGENT_GUIDE.md#找-ai-与量子计算论文)。
+## 按问题找材料
+
+用自己的问法查整份书目。从研究目录运行下面的命令，会返回包含出处和阅读范围的 JSON。
 
 ```sh
-jq -r '.topics[] | select(.id=="ai-quantum-papers") | .relations[] | select(.task_ids | index("neural-decoding")) | [.catalog,.id,.reason] | @tsv' catalog/knowledge.json
+python3 scripts/find_papers.py '中性原子图 2d 的错误率用哪个脚本重算？'
 ```
+
+![从中文问题定位论文，再沿图表、实现或运行记录查找回答材料。](assets/knowledge-retrieval-path.svg)
+
+点章节看比较条件，点脚本或指标看对应运行。末列留空的问题可直接从阅读材料回答。
+更多任务与题名见下方分组。[Agent 查询说明](AGENT_GUIDE.md#找-ai-与量子计算论文)
+
+| 想回答的问题 | 先读哪里 | 对应的本地运行 |
+| --- | --- | --- |
+| AlphaQubit 在哪些码距上用了芯片实测数据？更大码距的数据从哪里来？ | [真实实验和模拟扩展分别比较](../docs/NEURAL_DECODING_ALPHAQUBIT.md#真实实验和模拟扩展分别比较) · [原文](https://www.nature.com/articles/s41586-024-08148-8) |  |
+| 冷原子磁光阱（MOT）的强化学习仿真中，作者发布的代码和论文正文有哪些差异？ | [正文与发布代码不一致之处](../directions/control/COLD_ATOM_COMPARISON.md#正文与发布代码不一致之处) · [原文](https://www.nature.com/articles/s41467-024-52775-8) | [MOT 原预算 DDPG 完整训练](../directions/control/results/mot-full-20261102/metrics.json) · [脚本](../directions/control/scripts/run_mot.py) · [运行记录](../directions/control/results/mot-full-20261102/run.json) |
+| 里德堡门把一个基态转移得很好，怎样检查整个量子门的保真度？ | [基态目标与完整门指标](../directions/control/RYDBERG_CONTROL_COMPARISON.md#基态目标与完整门指标) · [原文](https://arxiv.org/abs/2605.04628) | [里德堡训练目标与完整逻辑通道分析](../directions/control/results/rydberg-gate-objective-20261029/metrics.json) · [脚本](../directions/control/scripts/run_rydberg_gate_objective.py) · [运行记录](../directions/control/results/rydberg-gate-objective-20261029/run.json) |
+| PPO 搬原子时，按最大概率选动作和按概率抽样，重排成功率差多少？ | [实际结果](../directions/rearrangement/PPO_METHOD_COMPARISON.md#实际结果) · [原文](https://arxiv.org/abs/2401.04893) | [PPO 四组方法与原文对照](../directions/rearrangement/results/ppo-method-20261027/metrics.json) · [脚本](../directions/rearrangement/scripts/run_ppo_method_comparison.py) · [运行记录](../directions/rearrangement/results/ppo-method-20261027/run.json) |
+| 连续测量估参时，神经网络怎样分开两种不确定性，又怎样检查校准？ | [不确定性分解与校准已完成](../directions/imaging-readout/ENSEMBLE_COMPARISON.md#不确定性分解与校准已完成) · [原文](https://doi.org/10.1088/1361-6455/aeb055) | [集成不确定性分解与PIT校准](../directions/imaging-readout/results/ensemble-uncertainty-20261102/metrics.json) · [脚本](../directions/imaging-readout/scripts/ensemble_author_uncertainty.py) · [运行记录](../directions/imaging-readout/results/ensemble-uncertainty-20261102/run.json) |
+| RLIonS 离子搬运步数和 SAT 最优解的差距，是怎么从作者的归档表算出来的？ | [归档重算结果](../directions/compilation/RLIONS_COMPARISON.md#归档重算结果) · [原文](https://doi.org/10.1103/b7ck-8wh4) | [RLIonS 作者归档结果表重算](../directions/compilation/results/rlions-author-table-20261102/metrics.json) · [脚本](../directions/compilation/scripts/rlions_author_table.py) · [运行记录](../directions/compilation/results/rlions-author-table-20261102/run.json) |
+| 测量反馈训练的 GHZ 保真度卡在 50%，怎么判断策略是不是只保住了初态？ | [50% 保真度不表示完成了一半 GHZ 制备](../docs/MEASUREMENT_FEEDBACK_GHZ.md#50-保真度不表示完成了一半-ghz-制备) · [原文](https://doi.org/10.1088/0256-307x/43/11/110602) | [GHZ4 从训练早期保持反馈探索](../directions/control/results/measurement-ghz4-early-exploration-20261104/final-comparison/comparison.json) · [脚本](../directions/control/scripts/run_measurement_feedback.py) · [运行记录](../directions/control/results/measurement-ghz4-early-exploration-20261104/floor03/run.json) |
+| 用脉冲神经网络做量子态层析，文中给的能耗是实测还是估算？ | [原文](https://link.springer.com/article/10.1007/s10489-026-07546-x) · 本次核对出版社正式摘要，尚未逐节阅读全文 |  |
+| 哪篇实验在超导量子处理器上端到端训练模型，识别重味喷注？ | [原文](https://arxiv.org/abs/2611.16607) · 依据观察站保存的原论文摘要归类；全文、数据与实现情况需另查 |  |
+| 中性原子丢失后，怎样用作者数据重算图 2d 的每轮逻辑错误率？ | [Fig. 2d 与正式论文逐项对照](../directions/qec/NEUTRAL_ATOM_DECODING_COMPARISON.md#fig-2d-与正式论文逐项对照) · [原文](https://pmc.ncbi.nlm.nih.gov/articles/PMC12727508/) | [中性原子作者权重解码重算](../directions/qec/results/neutral-atom-decoding-20261101-r2/metrics.json) · [脚本](../directions/qec/scripts/neutral_atom_decode.py) · [运行记录](../directions/qec/results/neutral-atom-decoding-20261101-r2/run.json) |
+| 用大模型把自然语言实验计划翻译成量子实验步骤，作者代码和评估入口在哪？ | [6. 作者代码与复现路径](../docs/K_AGENTS_LAB_AUTOMATION.md#6-作者代码与复现路径) · [原文](https://doi.org/10.1016/j.patter.2025.101372) |  |
+| 用强化学习少扫几个栅压点就能找到量子点偏压三角形，论文跟哪些扫描方法比过？ | [3. 训练、实验与基线](../docs/ACTIVE_QUANTUM_MEASUREMENT.md#3-训练实验与基线) · [原文](https://www.nature.com/articles/s41534-021-00434-x) |  |
+| Willow 的离线神经解码准确率和实时延迟来自同一个解码器吗？ | [4. 公开实验怎样报告这些条件](../docs/NEUTRAL_ATOM_REALTIME_DECODING.md#4-公开实验怎样报告这些条件) · [原文](https://pmc.ncbi.nlm.nih.gov/articles/PMC11864966/) |  |
+| Snowflake 逐轮解码的 timestep 能换算成硬件延迟吗？ | [5. 运行成本与前置开销](../directions/qec/SNOWFLAKE_COMPARISON.md#5-运行成本与前置开销) · [原文](https://arxiv.org/html/2406.01701v3) | [Snowflake 逐轮解码与 FM(UF) 小网格对照](../directions/qec/results/snowflake-stream-20261101/metrics.json) · [脚本](../directions/qec/scripts/snowflake_stream.py) · [运行记录](../directions/qec/results/snowflake-stream-20261101/run.json) |
 
 ## AI × 量子计算论文（73 篇）
 

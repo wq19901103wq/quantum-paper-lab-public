@@ -1,0 +1,195 @@
+"""从 AI × 量子书目按问题、题名或稳定 ID 查找原文、笔记与关联运行。"""
+import argparse
+from collections import Counter
+import json
+import math
+import re
+import unicodedata
+
+from catalog_io import BIBLIOGRAPHY_TOPICS, ROOT
+
+
+def anchor(heading):
+    return re.sub(r"[^\w\s-]", "", heading.lower()).replace(" ", "-")
+
+
+def normalize(value):
+    return " ".join(unicodedata.normalize("NFKC", value).casefold().split())
+
+
+# 保留 PPO 等英文方法名，中文按相邻两个字匹配。
+FILLER = re.compile(r"为什么|有没有|是不是|怎么|哪个|哪些|怎样|如何|可以|是否|哪里|哪篇|在哪|什么|多少|一个|一种|论文|代码|脚本|的是|的|吗")
+SKIP = set("a an and are as at by can do does for from how in is it of on or paper the to using what which with".split())
+PAPER_ID = re.compile(r"10\.\d{4,9}/[a-z0-9._()/:-]+|(?<![a-z0-9])\d{4}\.\d{4,5}(?:v\d+)?(?![a-z0-9])")
+
+
+def tokens(value):
+    """提取中文双字和英文关键词，用于比较问句与目录说明。"""
+    result = set()
+    for word in re.findall(r"[a-z0-9]+|[\u3400-\u9fff]+", FILLER.sub(" ", normalize(value))):
+        if word.isascii():
+            result.add(word)
+        elif len(word) > 1:
+            result.update(word[i:i + 2] for i in range(len(word) - 1))
+    return result - SKIP
+
+
+def catalog(name):
+    return json.loads((ROOT / f"catalog/{name}.json").read_text())
+
+
+def by_id(rows):
+    return {row["id"]: row for row in rows}
+
+
+def run_material(run, experiments):
+    """从指定运行取出指标文件、运行记录及已登记的脚本入口。"""
+    result = {k: run[k] for k in ("id", "title", "metrics_path", "run_path")}
+    experiment = experiments.get(run["id"])
+    if experiment:
+        result["script"] = f"directions/{experiment['direction']}/{experiment['script']}"
+    elif run.get("script_path"):
+        result["script"] = run["script_path"]
+    return result
+
+
+def bibliography_records(knowledge, papers):
+    """按书目 ID 连接来源、解读和运行，给有明确出处的问题附上具体章节。"""
+    topics = by_id(knowledge["topics"])
+    docs = by_id(knowledge["documents"])
+    sources = by_id(knowledge["sources"])
+    entities = {"papers": by_id(papers), "sources": sources}
+    runs = by_id(catalog("runs")["runs"])
+    experiments = by_id(catalog("experiments")["experiments"])
+    for group in BIBLIOGRAPHY_TOPICS:
+        for relation in topics[group]["relations"]:
+            namespace, key = relation["catalog"], relation["id"]
+            row = entities[namespace][key]
+            doc_ids = dict.fromkeys(relation.get("document_ids", []) + row.get("document_ids", []))
+            url = row.get("paper_url") or row["url"]
+            record = dict(id=key, catalog=namespace, group=group, title=row["title"], url=url,
+                          reading_scope=row.get("reading_scope") or row["read_scope"],
+                          reason=relation["reason"], tasks=relation["task_ids"],
+                          notes=[docs[d]["path"] for d in doc_ids])
+            if row.get("doi"):
+                record["doi"] = row["doi"]
+            if namespace == "papers":
+                record["implementation"] = f"directions/{row['direction']}/PAPERS.md#{anchor(row['title'])}"
+                record["code"] = [{k: code[k] for k in ("relationship", "code_url", "reason")}
+                                  for code in row["code"]]
+            if row.get("related_source_ids"):
+                record["related_sources"] = [{k: sources[i][k] for k in ("id", "title", "url")}
+                                             for i in row["related_source_ids"]]
+            route = relation.get("answer")
+            if route:
+                answer = {"question": route["question"]}
+                if "document_id" in route:
+                    doc_id = route["document_id"]
+                    if doc_id not in doc_ids:
+                        raise ValueError(f"{key}: unlinked question document {doc_id}")
+                    answer.update(section=route["section"], path=docs[doc_id]["path"] + "#" + anchor(route["section"]))
+                if "run_id" in route:
+                    if namespace == "papers" and route["run_id"] not in row["experiments"]:
+                        raise ValueError(f"{key}: unlinked question run {route['run_id']}")
+                    answer["run"] = run_material(runs[route["run_id"]], experiments)
+                record["question_route"] = answer
+            if namespace == "papers":
+                record["related_runs"] = [run_material(runs[i], experiments) for i in row["experiments"]]
+            yield record
+
+
+def publication_ids(text):
+    """取文中的 DOI 和 arXiv 编号，同一预印本的不同版本共享书目 ID。"""
+    for match in PAPER_ID.findall(text):
+        key = match.rstrip(".,")
+        if key.endswith(")") and key.count(")") > key.count("("):
+            key = key[:-1]
+        yield re.sub(r"^(\d{4}\.\d{4,5})v\d+$", r"\1", key)
+
+
+def identifiers(record):
+    """索引题名、稳定 ID、来源网址及对应的 DOI 和 arXiv 编号。"""
+    values = {normalize(record[k]) for k in ("id", "title", "url", "doi") if k in record}
+    for value in tuple(values):
+        values.update(publication_ids(value))
+        nature_article = re.fullmatch(r"https?://(?:www\.)?nature\.com/articles/(s\d{5}-[a-z0-9-]+)", value)
+        if nature_article:
+            values.add("10.1038/" + nature_article[1])
+    return values
+
+
+class PaperSearch:
+    """为两份交叉书目建立本地查询索引。"""
+    def __init__(self):
+        knowledge = catalog("knowledge")
+        self.records = list(bibliography_records(knowledge, catalog("papers")["papers"]))
+        topics = by_id(knowledge["topics"])
+        self.exact = {}
+        self.by_task = {}
+        self.terms = []
+        self.texts = []
+        frequency = Counter()
+        for record in self.records:
+            for key in identifiers(record):
+                self.exact.setdefault(key, []).append(record)
+            route = record.get("question_route", {})
+            names = [topics[task]["aliases"][0] for task in record["tasks"]]
+            for task in record["tasks"]:
+                acronym = "".join(word[0] for word in task.split("-"))
+                task_names = {task, task.replace("-", " "), topics[task]["aliases"][0]}
+                if any(normalize(alias) == acronym for alias in topics[task]["aliases"]):
+                    task_names.add(acronym)
+                for name in task_names:
+                    self.by_task.setdefault(normalize(name), []).append(record)
+            fields = [(1, " ".join(record["tasks"] + names)),
+                      (2, record["title"] + " " + record["reason"]),
+                      (2, route.get("question", "") + " " + route.get("section", ""))]
+            self.texts.append(normalize(" ".join(field for _, field in fields)))
+            weights = {}
+            for weight, field in fields:
+                for term in tokens(field):
+                    weights[term] = max(weight, weights.get(term, 0))
+            frequency.update(weights.keys())
+            self.terms.append(weights)
+        self.idf = {t: math.log1p(len(self.records) / count) for t, count in frequency.items()}
+
+    def find(self, query, limit=3):
+        """先匹配题名、任务或编号，自由问句按书目关键词和英文短语排序。"""
+        query = normalize(query)
+        if query in self.exact:
+            return self.exact[query][:limit]
+        if query in self.by_task:
+            return self.by_task[query][:limit]
+        ids = list(publication_ids(query))
+        if ids:
+            matches = {r["id"]: r for key in ids for r in self.exact.get(key, [])}
+            return list(matches.values())[:limit]
+        terms = tokens(query)
+        phrases = re.findall(r"[a-z0-9]+(?: [a-z0-9]+)+", query)
+        ranked = []
+        for record, weights, body in zip(self.records, self.terms, self.texts):
+            common = terms.intersection(weights)
+            if common:
+                score = sum(self.idf[t] * weights[t] * (2 if t.isascii() else 1) for t in sorted(common))
+                for phrase in phrases:
+                    if phrase in body:
+                        score += sum(self.idf.get(t, 0) for t in tokens(phrase))
+                ranked.append((score, record))
+        if not ranked:
+            return []
+        ranked.sort(key=lambda pair: -pair[0])
+        return [record for score, record in ranked[:limit] if score >= ranked[0][0] * 0.35]
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("query", help="中文问题、英文关键词、完整题名、DOI 或书目 ID")
+    parser.add_argument("--limit", type=int, default=3, help="最多返回多少条，默认 3")
+    args = parser.parse_args()
+    if args.limit < 1:
+        parser.error("--limit 必须大于零")
+    print(json.dumps(PaperSearch().find(args.query, args.limit), ensure_ascii=False, indent=2))
+
+
+if __name__ == "__main__":
+    main()

@@ -1,0 +1,76 @@
+import re
+import sys
+import unittest
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "scripts"))
+from find_papers import ROOT, PaperSearch, anchor
+
+
+class PaperSearchTests(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        cls.search = PaperSearch()
+
+    def test_all_entries_can_be_found_by_id(self):
+        for row in self.search.records:
+            with self.subTest(paper=row["id"]):
+                self.assertEqual(self.search.find(row["id"]), [row])
+                self.assertIn(row, self.search.find(row["title"]))
+                self.assertTrue(row["url"] and row["reading_scope"])
+
+    def test_questions_in_readers_words(self):
+        cases = {
+            "AlphaQubit 最大码距来自 Sycamore 还是仿真？": "alphaqubit",
+            "中性原子图 2d 的错误率用哪个脚本重算？": "doi:10.1038/s41586-025-09848-5",
+            "为什么 GHZ 训练只到一半？": "doi:10.1088/0256-307x/43/11/110602",
+            "Snowflake 的通信步数等于多少微秒？": "snowflake-paper",
+            "超导芯片能做重味粒子分类吗": "arxiv:2611.16607",
+            "光镊阵列的相位全息图怎么计算": "arxiv:2401.06014",
+            "quantum circuit optimisation pass ordering": "doi:10.1088/2632-2153/aeb2a2",
+            "可不可以用量子储备池处理时间序列": "arxiv:2611.24013",
+        }
+        for question, expected in cases.items():
+            with self.subTest(question=question):
+                self.assertEqual([row["id"] for row in self.search.find(question, 1)], [expected])
+
+    def test_precise_identifiers_and_irrelevant_input(self):
+        for query in ("这篇10.1038/s41586-024-08148-8测了什么？", "doi:10.1038/s41586-024-08148-8"):
+            self.assertEqual(self.search.find(query)[0]["id"], "alphaqubit")
+        self.assertEqual(self.search.find("想读2406.01701v3的解码方法")[0]["id"], "snowflake-paper")
+        for query in ("", "怎么查代码", "语文老师怎样批改读后感", "请找 arXiv:9999.99999 的解码方法",
+                      "对于 DOI 10.99999/unknown，如何用 PPO 搬原子？"):
+            self.assertEqual(self.search.find(query), [], query)
+
+    def test_task_and_reading_scope(self):
+        qml = [r for r in self.search.records if "quantum-machine-learning" in r["tasks"]]
+        self.assertEqual(self.search.find("QML", len(self.search.records)), qml)
+        jet = self.search.find("arxiv:2611.16607")[0]
+        self.assertIn("摘要", jet["reading_scope"])
+        self.assertFalse(jet["notes"])
+        self.assertNotIn("run", jet["question_route"])
+        snowflake = self.search.find("snowflake-paper")[0]
+        self.assertEqual(snowflake["group"], "ai-quantum-context")
+        self.assertEqual(snowflake["question_route"]["run"]["id"], "qec-snowflake-stream")
+
+    def test_question_materials_exist(self):
+        for row in self.search.records:
+            route = row.get("question_route")
+            if not route:
+                continue
+            with self.subTest(paper=row["id"]):
+                self.assertEqual(self.search.find(route["question"], 1), [row])
+                if "section" in route:
+                    path, fragment = route["path"].split("#")
+                    headings = re.findall(r"^#{1,6} +(.+)$", (ROOT / path).read_text(), re.M)
+                    self.assertIn(route["section"], headings)
+                    self.assertEqual(fragment, anchor(route["section"]))
+                if "run" in route:
+                    run = route["run"]
+                    for key in ("metrics_path", "script", "run_path"):
+                        if run.get(key):
+                            self.assertTrue((ROOT / run[key]).is_file(), run[key])
+
+
+if __name__ == "__main__":
+    unittest.main()

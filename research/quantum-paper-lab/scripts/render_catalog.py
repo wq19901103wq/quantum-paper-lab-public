@@ -3,11 +3,11 @@ import argparse
 import hashlib
 import json
 import os
-import re
 from collections import defaultdict
 from pathlib import Path
 
 from catalog_io import ROOT, NAMES, KINDS, STATUSES, BIBLIOGRAPHY_TOPICS, load_catalog
+from find_papers import anchor, bibliography_records
 
 READING_SCOPES = {
     "abstract-only": "仅摘要",
@@ -32,11 +32,31 @@ def bibliography(papers):
              f"包括 {len(direct) - qml_count} 篇用 AI 研究量子问题、{qml_count} 篇研究量子机器学习。其余 {len(context)} 篇提供传统算法、实验平台或相邻研究的参照。"
              f"本专题中有 {tracked_count} 篇进入[实现登记表](../PAPERS.md)，可查代码和运行进展。", "",
              "按研究任务浏览，每篇列出方法、原文和阅读范围。有本地解读或实现对照时，可从条目直接打开。", "",
-             "AI 可按一个或多个任务查找同一篇论文。例如在研究目录运行以下命令，可列出直接研究神经解码的论文。"
-             "主题 ID、出处与收录范围见 [Agent 指南](AGENT_GUIDE.md#找-ai-与量子计算论文)。", "",
-             "```sh",
-             """jq -r '.topics[] | select(.id=="ai-quantum-papers") | .relations[] | select(.task_ids | index("neural-decoding")) | [.catalog,.id,.reason] | @tsv' catalog/knowledge.json""",
-             "```", ""]
+             "## 按问题找材料", "",
+             "用自己的问法查整份书目。从研究目录运行下面的命令，会返回包含出处和阅读范围的 JSON。", "",
+             "```sh", "python3 scripts/find_papers.py '中性原子图 2d 的错误率用哪个脚本重算？'", "```", "",
+             "![从中文问题定位论文，再沿图表、实现或运行记录查找回答材料。](assets/knowledge-retrieval-path.svg)", "",
+             "点章节看比较条件，点脚本或指标看对应运行。末列留空的问题可直接从阅读材料回答。",
+             "更多任务与题名见下方分组。[Agent 查询说明](AGENT_GUIDE.md#找-ai-与量子计算论文)", "",
+             "| 想回答的问题 | 先读哪里 | 对应的本地运行 |", "| --- | --- | --- |"]
+    for record in bibliography_records(knowledge, papers):
+        answer = record.get("question_route")
+        if not answer:
+            continue
+        if "path" in answer:
+            reading = f"[{answer['section']}](../{answer['path']}) · [原文]({record['url']})"
+        else:
+            scope = READING_SCOPES.get(record["reading_scope"], record["reading_scope"]).rstrip("。")
+            reading = f"[原文]({record['url']}) · {scope}"
+        run_links = []
+        if run := answer.get("run"):
+            run_links.append(f"[{run['title']}](../{run['metrics_path']})")
+            if run.get("script"):
+                run_links.append(f"[脚本](../{run['script']})")
+            if run.get("run_path"):
+                run_links.append(f"[运行记录](../{run['run_path']})")
+        lines.append(f"| {answer['question']} | {reading} | {' · '.join(run_links)} |")
+    lines.append("")
     seen = set()
     for group in BIBLIOGRAPHY_TOPICS:
         topic = topics[group]
@@ -52,8 +72,7 @@ def bibliography(papers):
             links = []
             if rel["catalog"] == "papers":
                 url, scope = row["paper_url"], READING_SCOPES[row["reading_scope"]]
-                anchor = re.sub(r"[^\w\s-]", "", row["title"].lower()).replace(" ", "-")
-                links.append(f"[实现登记](../directions/{row['direction']}/PAPERS.md#{anchor})")
+                links.append(f"[实现登记](../directions/{row['direction']}/PAPERS.md#{anchor(row['title'])})")
             else:
                 url, scope = row["url"], row["read_scope"].rstrip("。")
             if not url.startswith(("https://", "http://")):

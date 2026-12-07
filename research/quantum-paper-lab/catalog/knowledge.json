@@ -2149,7 +2149,12 @@
           "document_ids": [
             "alphaqubit-reading",
             "alphaqubit-comparison"
-          ]
+          ],
+          "answer": {
+            "question": "AlphaQubit 在哪些码距上用了芯片实测数据？更大码距的数据从哪里来？",
+            "document_id": "alphaqubit-reading",
+            "section": "真实实验和模拟扩展分别比较"
+          }
         },
         {
           "catalog": "papers",
@@ -2183,7 +2188,13 @@
           ],
           "document_ids": [
             "cold-atom-comparison"
-          ]
+          ],
+          "answer": {
+            "question": "冷原子磁光阱（MOT）的强化学习仿真中，作者发布的代码和论文正文有哪些差异？",
+            "document_id": "cold-atom-comparison",
+            "section": "正文与发布代码不一致之处",
+            "run_id": "control-mot-full"
+          }
         },
         {
           "catalog": "papers",
@@ -2218,7 +2229,13 @@
           ],
           "document_ids": [
             "rydberg-comparison"
-          ]
+          ],
+          "answer": {
+            "question": "里德堡门把一个基态转移得很好，怎样检查整个量子门的保真度？",
+            "document_id": "rydberg-comparison",
+            "section": "基态目标与完整门指标",
+            "run_id": "control-rydberg-gate-objective"
+          }
         },
         {
           "catalog": "papers",
@@ -2296,7 +2313,13 @@
           ],
           "document_ids": [
             "ppo-method-comparison"
-          ]
+          ],
+          "answer": {
+            "question": "PPO 搬原子时，按最大概率选动作和按概率抽样，重排成功率差多少？",
+            "document_id": "ppo-method-comparison",
+            "section": "实际结果",
+            "run_id": "rearrangement-ppo-method-comparison"
+          }
         },
         {
           "catalog": "papers",
@@ -2351,7 +2374,13 @@
           ],
           "document_ids": [
             "ensemble-comparison"
-          ]
+          ],
+          "answer": {
+            "question": "连续测量估参时，神经网络怎样分开两种不确定性，又怎样检查校准？",
+            "document_id": "ensemble-comparison",
+            "section": "不确定性分解与校准已完成",
+            "run_id": "imaging-ensemble-uncertainty"
+          }
         },
         {
           "catalog": "papers",
@@ -2374,7 +2403,13 @@
           ],
           "document_ids": [
             "rlions-comparison"
-          ]
+          ],
+          "answer": {
+            "question": "RLIonS 离子搬运步数和 SAT 最优解的差距，是怎么从作者的归档表算出来的？",
+            "document_id": "rlions-comparison",
+            "section": "归档重算结果",
+            "run_id": "compilation-rlions-author-table"
+          }
         },
         {
           "catalog": "papers",
@@ -2387,7 +2422,13 @@
           "document_ids": [
             "measurement-feedback-ghz",
             "measurement-feedback-comparison"
-          ]
+          ],
+          "answer": {
+            "question": "测量反馈训练的 GHZ 保真度卡在 50%，怎么判断策略是不是只保住了初态？",
+            "document_id": "measurement-feedback-ghz",
+            "section": "50% 保真度不表示完成了一半 GHZ 制备",
+            "run_id": "control-measurement-ghz4-early-exploration"
+          }
         },
         {
           "catalog": "papers",
@@ -2445,7 +2486,10 @@
           "reason": "BR-PISNN 按 Born 规则把每次测量建模为 Bernoulli 脉冲，用物理约束脉冲神经网络做量子态层析。在 2–5 比特上评估，能耗为运算模型估算。",
           "task_ids": [
             "quantum-characterization"
-          ]
+          ],
+          "answer": {
+            "question": "用脉冲神经网络做量子态层析，文中给的能耗是实测还是估算？"
+          }
         },
         {
           "catalog": "sources",
@@ -2528,7 +2572,10 @@
           "reason": "在超导处理器上端到端训练量子模型识别重味喷注，用于查量子机器学习的分类应用。",
           "task_ids": [
             "quantum-machine-learning"
-          ]
+          ],
+          "answer": {
+            "question": "哪篇实验在超导量子处理器上端到端训练模型，识别重味喷注？"
+          }
         },
         {
           "catalog": "sources",
@@ -2765,7 +2812,13 @@
           "document_ids": [
             "neutral-atom-decoding",
             "neutral-atom-decoding-comparison"
-          ]
+          ],
+          "answer": {
+            "question": "中性原子丢失后，怎样用作者数据重算图 2d 的每轮逻辑错误率？",
+            "document_id": "neutral-atom-decoding-comparison",
+            "section": "Fig. 2d 与正式论文逐项对照",
+            "run_id": "qec-neutral-atom-decoding"
+          }
         },
         {
           "catalog": "sources",
@@ -2799,7 +2852,12 @@
           "reason": "k-agents 用语言模型智能体把自然语言实验计划转换为可执行的量子实验步骤并判断结果。",
           "task_ids": [
             "autonomous-experiments"
-          ]
+          ],
+          "answer": {
+            "question": "用大模型把自然语言实验计划翻译成量子实验步骤，作者代码和评估入口在哪？",
+            "document_id": "k-agents-reading",
+            "section": "6. 作者代码与复现路径"
+          }
         },
         {
           "catalog": "sources",
@@ -2808,7 +2866,12 @@
           "task_ids": [
             "autonomous-experiments",
             "imaging-readout"
-          ]
+          ],
+          "answer": {
+            "question": "用强化学习少扫几个栅压点就能找到量子点偏压三角形，论文跟哪些扫描方法比过？",
+            "document_id": "active-quantum-measurement-reading",
+            "section": "3. 训练、实验与基线"
+          }
         },
         {
           "catalog": "sources",
@@ -2820,7 +2883,12 @@
           ],
           "document_ids": [
             "neutral-atom-realtime-decoding"
-          ]
+          ],
+          "answer": {
+            "question": "Willow 的离线神经解码准确率和实时延迟来自同一个解码器吗？",
+            "document_id": "neutral-atom-realtime-decoding",
+            "section": "4. 公开实验怎样报告这些条件"
+          }
         },
         {
           "catalog": "sources",
@@ -3036,7 +3104,13 @@
           ],
           "document_ids": [
             "snowflake-comparison"
-          ]
+          ],
+          "answer": {
+            "question": "Snowflake 逐轮解码的 timestep 能换算成硬件延迟吗？",
+            "document_id": "snowflake-comparison",
+            "section": "5. 运行成本与前置开销",
+            "run_id": "qec-snowflake-stream"
+          }
         },
         {
           "catalog": "sources",

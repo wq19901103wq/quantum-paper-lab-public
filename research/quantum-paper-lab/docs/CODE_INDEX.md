@@ -8,14 +8,14 @@
 
 | 范围 | 脚本数 | 入口 |
 | --- | ---: | --- |
-| 总仓库 | 4 | 本页下方 |
+| 总仓库 | 5 | 本页下方 |
 | 原子重排 | 36 | [代码目录](../directions/rearrangement/CODE_INDEX.md) |
 | 成像、光镊生成与读出 | 24 | [代码目录](../directions/imaging-readout/CODE_INDEX.md) |
 | 实验控制与自动优化 | 59 | [代码目录](../directions/control/CODE_INDEX.md) |
 | 纠错与神经解码 | 30 | [代码目录](../directions/qec/CODE_INDEX.md) |
 | 编译与调度 | 6 | [代码目录](../directions/compilation/CODE_INDEX.md) |
 
-共 159 个自有脚本。以下说明来自源码注释；生成目录不运行算法。
+共 160 个自有脚本。以下说明来自源码注释；生成目录不运行算法。
 
 ## [catalog_io.py](../scripts/catalog_io.py)
 
@@ -33,6 +33,62 @@ standalone 的 passed 只确认脚本内部完成；evaluation_pending 还要求
 明确退出码 0，表示输入生成完成、模型评估尚未完成。
 论文复现必须提供版本、拆分、协议、报告值、观测值与剩余差异；
 本函数不会判断结论真伪。
+
+## [find_papers.py](../scripts/find_papers.py)
+
+从 AI × 量子书目按问题、题名或稳定 ID 查找原文、笔记与关联运行。
+
+### `anchor(heading)`
+
+
+
+### `normalize(value)`
+
+
+
+### `tokens(value)`
+
+提取中文双字和英文关键词，用于比较问句与目录说明。
+
+### `catalog(name)`
+
+
+
+### `by_id(rows)`
+
+
+
+### `run_material(run, experiments)`
+
+从指定运行取出指标文件、运行记录及已登记的脚本入口。
+
+### `bibliography_records(knowledge, papers)`
+
+按书目 ID 连接来源、解读和运行，给有明确出处的问题附上具体章节。
+
+### `publication_ids(text)`
+
+取文中的 DOI 和 arXiv 编号，同一预印本的不同版本共享书目 ID。
+
+### `identifiers(record)`
+
+索引题名、稳定 ID、来源网址及对应的 DOI 和 arXiv 编号。
+
+### `class PaperSearch()`
+
+为两份交叉书目建立本地查询索引。
+
+### `PaperSearch.__init__(self)`
+
+
+
+### `PaperSearch.find(self, query, limit=3)`
+
+先匹配题名、任务或编号，自由问句按书目关键词和英文短语排序。
+
+### `main()`
+
+
 
 ## [render_catalog.py](../scripts/render_catalog.py)
 

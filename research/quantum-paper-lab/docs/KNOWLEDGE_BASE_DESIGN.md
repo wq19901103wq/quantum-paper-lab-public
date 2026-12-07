@@ -14,6 +14,8 @@
 | PennyLane Demos | 一个演示目录放讲解与可执行示例 `demo.py`、描述和分类 `metadata.json`，按需声明依赖。贡献者可本地构建，同一示例可发布为网页、Notebook 和可下载的代码。[目录与构建说明](https://github.com/PennyLaneAI/demos/blob/master/CONTRIBUTING.md) | 有实现的论文从条目直达脚本，并解释脚本完成哪一步。例如中性原子解码条目对应[离线重算脚本](../directions/qec/scripts/neutral_atom_decode.py)，输入来自作者公开的权重与归档数据。教学算例也注明用途。 |
 | OpenML | Task 固定要解决的问题、输入数据和评估方式，监督学习任务可指定训练和测试划分。一次 Run 把具体算法实现（Flow）及配置连到 Task，并可提交预测和指标，供他人在同一任务下比较。[任务定义](https://docs.openml.org/concepts/tasks/) · [运行记录](https://docs.openml.org/concepts/runs/) | 读结果时沿实验 ID 到具体运行。以 `qec-neutral-atom-decoding` 为例，报告列出四轮存储、码距、每轮逻辑错误率、作者权重与缓存的 MLE 对照。更换模型、重新采样或更改训练预算时另列条件。[本地比较报告](../directions/qec/NEUTRAL_ATOM_DECODING_COMPARISON.md) |
 
+这套查找方式也已接入 [AI × 量子书目](AI_QUANTUM_PAPERS.md#按问题找材料)。例如问中性原子图 2d 的逻辑错误率，先由书目 ID 找到那篇架构论文，再分别打开正式版图表对照和作者数据的离线推理脚本。问超导芯片识别重味喷注，同一入口会给出预印本摘要与已读范围。查询逻辑和阅读表共用同一组条目。[查询脚本](../scripts/find_papers.py)
+
 ## 用光子阻塞检验这套做法
 
 假设有人问“单个原子造成光子阻塞时，扣背景前后的零延迟关联怎么比较？”只从开放获取链接取文件，会遇到一个真实的歧义。OpenAlex 将 Nature 实验条目连到 `quant-ph/0507065`。Caltech 也在同一条记录下列出这份 PDF。打开论文，引言把实验列为作者此前发表的工作，本文给出理论模型。[OpenAlex 实验条目](https://openalex.org/W2140322314) · [Caltech 馆藏](https://authors.library.caltech.edu/records/ev7p1-k4c06) · [理论稿](https://arxiv.org/abs/quant-ph/0507065)
