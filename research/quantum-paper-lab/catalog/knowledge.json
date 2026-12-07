@@ -2238,6 +2238,31 @@
           },
           "citations": [
             {
+              "source_id": "arxiv:2407.09308",
+              "locator": "arXiv:2605.04628v1 参考文献 [28]",
+              "url": "https://arxiv.org/pdf/2605.04628v1#page=14"
+            },
+            {
+              "source_id": "arxiv:2104.14539",
+              "locator": "arXiv:2605.04628v1 参考文献 [38]",
+              "url": "https://arxiv.org/pdf/2605.04628v1#page=14"
+            },
+            {
+              "source_id": "arxiv:2402.17761",
+              "locator": "arXiv:2605.04628v1 参考文献 [39]",
+              "url": "https://arxiv.org/pdf/2605.04628v1#page=14"
+            },
+            {
+              "source_id": "arxiv:2005.01144",
+              "locator": "arXiv:2605.04628v1 参考文献 [42]",
+              "url": "https://arxiv.org/pdf/2605.04628v1#page=14"
+            },
+            {
+              "source_id": "arxiv:2511.12482",
+              "locator": "arXiv:2605.04628v1 参考文献 [55]",
+              "url": "https://arxiv.org/pdf/2605.04628v1#page=15"
+            },
+            {
               "source_id": "arxiv:2210.16715",
               "locator": "arXiv:2605.04628v1 参考文献 [88]",
               "url": "https://arxiv.org/pdf/2605.04628v1#page=16"
@@ -3036,7 +3061,19 @@
           "answer": {
             "question": "辅助比特以前几轮的测量结果，怎样用来调整 GKP 振子的下一轮纠错？",
             "page": 2
-          }
+          },
+          "citations": [
+            {
+              "source_id": "arxiv:2211.09116",
+              "locator": "arXiv:2312.07391v2 参考文献 [3]",
+              "url": "https://arxiv.org/pdf/2312.07391v2#page=5"
+            },
+            {
+              "source_id": "arxiv:2104.14539",
+              "locator": "arXiv:2312.07391v2 参考文献 [54]",
+              "url": "https://arxiv.org/pdf/2312.07391v2#page=6"
+            }
+          ]
         },
         {
           "catalog": "sources",
@@ -3075,7 +3112,14 @@
           "answer": {
             "question": "在超导量子比特上用 FPGA 做实时复位，初始化错误率和平均反馈轮数怎样权衡？",
             "page": 4
-          }
+          },
+          "citations": [
+            {
+              "source_id": "arxiv:2104.14539",
+              "locator": "arXiv:2210.16715v1 参考文献 [30]",
+              "url": "https://arxiv.org/pdf/2210.16715v1#page=13"
+            }
+          ]
         },
         {
           "catalog": "sources",
@@ -3124,6 +3168,110 @@
           "answer": {
             "question": "中性原子发生丢失时，神经解码器怎样利用逻辑传态时读出的丢失标记？",
             "page": 5
+          }
+        },
+        {
+          "catalog": "sources",
+          "id": "arxiv:2407.09308",
+          "reason": "Llenas 与 Lamata 在里德堡阵列模拟器上用遗传算法选择局域量子门和全局驱动，寻找能估算分子基态能量的电路。",
+          "task_ids": [
+            "rydberg-control",
+            "compilation"
+          ],
+          "answer": {
+            "question": "遗传算法为氢化锂基态找到的六比特里德堡电路，对应什么激光脉冲？",
+            "page": 8
+          },
+          "citations": [
+            {
+              "source_id": "arxiv:2401.02940",
+              "locator": "arXiv:2407.09308v1 参考文献 [15]",
+              "url": "https://arxiv.org/pdf/2407.09308v1#page=12"
+            }
+          ]
+        },
+        {
+          "catalog": "sources",
+          "id": "arxiv:2401.02940",
+          "reason": "Lu 等模拟里德堡阵列，把局域数字门与全局模拟演化结合，用于手写数字分类和量子相边界识别。",
+          "task_ids": [
+            "quantum-machine-learning",
+            "rydberg-control"
+          ],
+          "answer": {
+            "question": "用八个里德堡原子区分手写数字 3 和 8，加入噪声后测试准确率怎样变化？",
+            "page": 8
+          }
+        },
+        {
+          "catalog": "sources",
+          "id": "arxiv:2005.01144",
+          "reason": "Wise 等训练长短期记忆网络（LSTM），由动态解耦下的相干衰减曲线估计噪声功率谱，并在留出的模拟样本上与 δ 函数近似比较。",
+          "task_ids": [
+            "quantum-characterization",
+            "noise-qec"
+          ],
+          "answer": {
+            "question": "从量子比特相干衰减曲线反推噪声谱，LSTM 和 δ 函数近似的误差怎样比较？",
+            "page": 5
+          }
+        },
+        {
+          "catalog": "sources",
+          "id": "arxiv:2104.14539",
+          "reason": "Sivak 等用强化学习训练控制器，根据辅助比特的测量结果选择下一步操作，在振子模拟中制备目标量子态。",
+          "task_ids": [
+            "measurement-feedback",
+            "quantum-control"
+          ],
+          "answer": {
+            "question": "模拟制备三光子福克态时，SNAP 门有误差，测量反馈比开环控制能改善多少？",
+            "page": 9
+          }
+        },
+        {
+          "catalog": "sources",
+          "id": "arxiv:2211.09116",
+          "reason": "Sivak 等在超导腔实验中用近端策略优化（PPO）根据测得的奖励调节 45 个纠错参数。以同一腔内用零光子和单光子福克态编码的未纠错比特为参照，测得相干增益 2.27 ± 0.07。",
+          "task_ids": [
+            "noise-qec",
+            "measurement-feedback"
+          ],
+          "answer": {
+            "question": "超导腔 GKP 纠错后的逻辑比特寿命超过哪种物理编码，增益是多少？",
+            "page": 4
+          },
+          "citations": [
+            {
+              "source_id": "arxiv:2104.14539",
+              "locator": "arXiv:2211.09116v1 参考文献 [41]",
+              "url": "https://arxiv.org/pdf/2211.09116v1#page=9"
+            }
+          ]
+        },
+        {
+          "catalog": "sources",
+          "id": "arxiv:2402.17761",
+          "reason": "Zen 等用强化学习在稳定子仿真中搜索带旗标辅助比特的逻辑态制备电路，分别指定全连接和二维芯片布局允许的量子门。",
+          "task_ids": [
+            "compilation",
+            "noise-qec"
+          ],
+          "answer": {
+            "question": "量子比特连通性受限时，怎样比较强化学习找到的容错逻辑态制备电路的接受率和逻辑错误率？",
+            "page": 12
+          }
+        },
+        {
+          "catalog": "sources",
+          "id": "arxiv:2511.12482",
+          "reason": "Yin 等在玻色振子模型中用两阶段课程学习训练 PPO，搜索码字和纠错算符。在含双光子损失的模型中找到由四光子和七光子福克态构成的编码。",
+          "task_ids": [
+            "noise-qec"
+          ],
+          "answer": {
+            "question": "存在单光子和双光子损失时，强化学习找到的自治纠错编码与二项式编码的保真度怎样比较？",
+            "page": 7
           }
         }
       ]
@@ -19121,7 +19269,7 @@
       "version": "arXiv:2312.07391v2",
       "reading_url": "https://arxiv.org/pdf/2312.07391v2",
       "reading_level": "selected-sections",
-      "read_scope": "图 1、2 说明辅助比特测量、网络记忆与后续纠错门的顺序。图 3 比较逻辑态寿命。引用这篇论文的 Transformer 工作使用了早期题名，两版共用 arXiv:2312.07391。",
+      "read_scope": "图 1、2 说明辅助比特测量、网络记忆与后续纠错门的顺序。图 3 比较逻辑态寿命。引用这篇论文的 Transformer 工作使用了早期题名，两版共用 arXiv:2312.07391。第 5、6 页参考文献 [3]、[54] 分别指向超导腔纠错实验和控制仿真。",
       "reading_date": "2026-12-07",
       "reading_file": {
         "role": "main",
@@ -19201,7 +19349,7 @@
       "version": "arXiv:2210.16715v1",
       "reading_url": "https://arxiv.org/pdf/2210.16715v1",
       "reading_level": "selected-sections",
-      "read_scope": "选读作者 v1 的图 2、3。图 2 给出决策回路，图 3d 画出初始化错误率随平均循环次数的变化。",
+      "read_scope": "选读作者 v1 的图 2、3。图 2 给出决策回路，图 3d 画出初始化错误率随平均循环次数的变化。第 13 页参考文献 [30] 引用振子态制备仿真。",
       "reading_date": "2026-12-07",
       "reading_file": {
         "role": "main",
@@ -19305,6 +19453,236 @@
         "pages": 12,
         "sha256": "acca7ffedcb4870a3ef9957d33ce4febeb08bbecdf9e22df74253ab69dacb776"
       }
+    },
+    {
+      "id": "arxiv:2407.09308",
+      "kind": "research-paper",
+      "title": "Digital-analog quantum genetic algorithm using Rydberg-atom arrays",
+      "authors": [
+        "Aleix Llenas",
+        "Lucas Lamata"
+      ],
+      "doi": "10.1103/physreva.110.042603",
+      "url": "https://doi.org/10.1103/physreva.110.042603",
+      "version": "arXiv:2407.09308v1",
+      "reading_url": "https://arxiv.org/pdf/2407.09308v1",
+      "reading_level": "selected-sections",
+      "read_scope": "图 1 是搜索流程。图 8、9 将核间距 1.5 Å 时 LiH 的六比特电路与实现它的激光脉冲一一对照。第 12 页参考文献 [15] 引用 Lu 等的量子学习研究。",
+      "reading_date": "2026-12-07",
+      "reading_file": {
+        "role": "main",
+        "pages": 12,
+        "sha256": "1e3d0cf23426644eebebd02c2debd9ae2f3ceb5f9084c4576e398f2aafd9b86b"
+      },
+      "alternate_titles": [
+        "A digital-analog quantum genetic algorithm using Rydberg atom arrays"
+      ]
+    },
+    {
+      "id": "arxiv:2401.02940",
+      "kind": "research-paper",
+      "title": "Digital–analog quantum learning on Rydberg atom arrays",
+      "authors": [
+        "Jonathan Z Lu",
+        "Lucy Jiao",
+        "Kristina Wolinski",
+        "Milan Kornjača",
+        "Hong-Ye Hu",
+        "Sergio Cantu",
+        "Fangli Liu",
+        "Susanne F Yelin",
+        "Sheng-Tao Wang"
+      ],
+      "doi": "10.1088/2058-9565/ad9177",
+      "url": "https://doi.org/10.1088/2058-9565/ad9177",
+      "version": "arXiv:2401.02940v1",
+      "reading_url": "https://arxiv.org/pdf/2401.02940v1",
+      "reading_level": "selected-sections",
+      "read_scope": "图 2 画出数模混合电路。图 4、5 给出八比特手写数字分类流程，以及各电路深度和演化时间下的无噪训练、无噪测试与有噪测试准确率。作者报告在演化时间约 0.25 微秒的最优区域，加入所建模的噪声后，测试准确率与无噪结果相差约一个百分点以内。",
+      "reading_date": "2026-12-07",
+      "reading_file": {
+        "role": "main",
+        "pages": 22,
+        "sha256": "c33775afe5d6462f61e0fba8e6561400f7ef2637c072773e7337e39d9c9196ba"
+      }
+    },
+    {
+      "id": "arxiv:2005.01144",
+      "kind": "research-paper",
+      "title": "Using Deep Learning to Understand and Mitigate the Qubit Noise Environment",
+      "authors": [
+        "David F. Wise",
+        "John J.L. Morton",
+        "Siddharth Dhomkar"
+      ],
+      "doi": "10.1103/prxquantum.2.010316",
+      "url": "https://doi.org/10.1103/prxquantum.2.010316",
+      "version": "arXiv:2005.01144v1",
+      "reading_url": "https://arxiv.org/pdf/2005.01144v1",
+      "reading_level": "selected-sections",
+      "read_scope": "图 2 给出 LSTM 的输入与输出。图 3 比较三类噪声谱在留出样本上的预测误差分布，并给出两种方法的预测谱实例。同页表 I 中，洛伦兹谱的平均误差分别为神经网络 0.39%、δ 函数近似 28.4%。",
+      "reading_date": "2026-12-07",
+      "reading_file": {
+        "role": "main",
+        "pages": 10,
+        "sha256": "a5952ca5ce100a8b1f98fc2e72a3ffc4a993756a1a9ff82935cdd1134a85f5e2"
+      }
+    },
+    {
+      "id": "arxiv:2104.14539",
+      "kind": "research-paper",
+      "title": "Model-Free Quantum Control with Reinforcement Learning",
+      "authors": [
+        "V. V. Sivak",
+        "A. Eickbusch",
+        "H. Liu",
+        "B. Royer",
+        "I. Tsioutsios",
+        "M. H. Devoret"
+      ],
+      "doi": "10.1103/physrevx.12.011059",
+      "url": "https://doi.org/10.1103/physrevx.12.011059",
+      "version": "arXiv:2104.14539v1",
+      "reading_url": "https://arxiv.org/pdf/2104.14539v1",
+      "reading_level": "selected-sections",
+      "read_scope": "图 1 说明测量、控制器与奖励的关系。图 5 模拟有限时长 SNAP 门制备三光子福克态，先将按理想门训练的开环方案用于有限时长门，再与直接在有限时长门下训练的测量反馈策略比较。参考文献 [47] 给出作者代码。",
+      "reading_date": "2026-12-07",
+      "reading_file": {
+        "role": "main",
+        "pages": 21,
+        "sha256": "8b36c7a45661d0fb14d9de80119f86f61b1347a100f7e37dc625e3877d993e99"
+      },
+      "related_source_ids": [
+        "sivak-quantum-control-rl"
+      ]
+    },
+    {
+      "id": "arxiv:2211.09116",
+      "kind": "research-paper",
+      "title": "Real-time quantum error correction beyond break-even",
+      "authors": [
+        "V. V. Sivak",
+        "A. Eickbusch",
+        "B. Royer",
+        "S. Singh",
+        "I. Tsioutsios",
+        "S. Ganjam",
+        "A. Miano",
+        "B. L. Brock",
+        "A. Z. Ding",
+        "L. Frunzio",
+        "S. M. Girvin",
+        "R. J. Schoelkopf",
+        "M. H. Devoret"
+      ],
+      "doi": "10.1038/s41586-023-05782-6",
+      "url": "https://doi.org/10.1038/s41586-023-05782-6",
+      "version": "arXiv:2211.09116v1",
+      "reading_url": "https://arxiv.org/pdf/2211.09116v1",
+      "reading_level": "selected-sections",
+      "read_scope": "图 2 说明实验怎样给纠错参数打分。图 3d 从平均信道保真度的衰减比较 GKP 逻辑比特、腔内物理比特与辅助比特。第 9 页参考文献 [41] 引用团队此前的控制仿真。",
+      "reading_date": "2026-12-07",
+      "reading_file": {
+        "role": "main",
+        "pages": 42,
+        "sha256": "e343cc8ab09e3a03f45fac6e7f55dda75a0442b0baa1cfd99e8b5d4f53359e57"
+      },
+      "related_source_ids": [
+        "sivak-quantum-control-rl"
+      ]
+    },
+    {
+      "id": "arxiv:2402.17761",
+      "kind": "research-paper",
+      "title": "Quantum Circuit Discovery for Fault-Tolerant Logical State Preparation with Reinforcement Learning",
+      "authors": [
+        "Remmy Zen",
+        "Jan Olle",
+        "Luis Colmenarez",
+        "Matteo Puviani",
+        "Markus Müller",
+        "Florian Marquardt"
+      ],
+      "doi": "10.1103/gqpr-dgz7",
+      "url": "https://doi.org/10.1103/gqpr-dgz7",
+      "version": "arXiv:2402.17761v1",
+      "reading_url": "https://arxiv.org/pdf/2402.17761v1",
+      "reading_level": "selected-sections",
+      "read_scope": "图 7a–d 画出全连接、Sycamore 和 IBMQ Tokyo 连通性约束下找到的电路。图 7e、f 比较这些电路在模拟噪声下的接受率与逻辑错误率。参考文献 [96] 给出作者代码。",
+      "reading_date": "2026-12-07",
+      "reading_file": {
+        "role": "main",
+        "pages": 32,
+        "sha256": "fdbc5dc5c77e55525b4e6579f160cd872df6200602fc6d6253c1f5728c094077"
+      },
+      "related_source_ids": [
+        "zen-rlftqc"
+      ]
+    },
+    {
+      "id": "arxiv:2511.12482",
+      "kind": "research-paper",
+      "title": "Discovering autonomous quantum error correction via deep reinforcement learning",
+      "authors": [
+        "Yue Yin",
+        "Tailong Xiao",
+        "Xiaoyang Deng",
+        "Ming He",
+        "Jianping Fan",
+        "Guihua Zeng"
+      ],
+      "doi": "10.1103/rgy3-z928",
+      "url": "https://doi.org/10.1103/rgy3-z928",
+      "version": "arXiv:2511.12482v1",
+      "reading_url": "https://arxiv.org/pdf/2511.12482v1",
+      "reading_level": "selected-sections",
+      "read_scope": "图 4 说明两阶段训练。图 5c 比较 GRL、此前的 RL 编码、二项式编码、T4C 编码和盈亏平衡参照的保真度，分别画出单光子损失与含双光子损失的结果。参考文献 [53] 给出作者代码。",
+      "reading_date": "2026-12-07",
+      "reading_file": {
+        "role": "main",
+        "pages": 15,
+        "sha256": "05425cc69b22962f57c6da59e0158618b799bab61a2d4fca8a3f4ad45bfe0c49"
+      },
+      "related_source_ids": [
+        "yin-grlcode"
+      ]
+    },
+    {
+      "id": "sivak-quantum-control-rl",
+      "kind": "author-code",
+      "title": "quantum-control-rl",
+      "url": "https://github.com/v-sivak/quantum-control-rl/tree/5e66a08f7cd52ce78bfcb938915aabdaddbdbb2a",
+      "version": "commit 5e66a08f7cd5",
+      "commit": "5e66a08f7cd52ce78bfcb938915aabdaddbdbb2a",
+      "read_scope": "作者在 README 将该工程同时列为振子态制备仿真和超导腔 GKP 纠错实验所用代码。已核对该说明，本库尚无对应运行。",
+      "related_source_ids": [
+        "arxiv:2104.14539",
+        "arxiv:2211.09116"
+      ]
+    },
+    {
+      "id": "zen-rlftqc",
+      "kind": "author-code",
+      "title": "rlftqc",
+      "url": "https://github.com/remmyzen/rlftqc/tree/849341f5d7cf9051a721f5beb3bb4a6618e43e2a",
+      "version": "commit 849341f5d7cf",
+      "commit": "849341f5d7cf9051a721f5beb3bb4a6618e43e2a",
+      "read_scope": "已读 README 中逻辑态制备、验证电路合成与联合制备三种任务的示例，可指定 Clifford 门集和比特连通性。本库尚无对应运行。",
+      "related_source_ids": [
+        "arxiv:2402.17761"
+      ]
+    },
+    {
+      "id": "yin-grlcode",
+      "kind": "author-code",
+      "title": "GRLcode",
+      "url": "https://github.com/astarrf/GRLcode/tree/61a489281f8cfc1367625a07e121a50fb6cab169",
+      "version": "commit 61a489281f8c",
+      "commit": "61a489281f8cfc1367625a07e121a50fb6cab169",
+      "read_scope": "ppo.py 定义 QECEnv 环境及策略网络，QSolver.py 提供主方程求解器。已核对源码入口，本库尚无对应运行。",
+      "related_source_ids": [
+        "arxiv:2511.12482"
+      ]
     }
   ],
   "data_collections": [

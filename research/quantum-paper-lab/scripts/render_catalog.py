@@ -101,6 +101,10 @@ def bibliography(papers):
                 if not dest.is_file():
                     raise ValueError(f"Missing bibliography document: {dest}")
                 links.append(f"[{doc['title']}]({os.path.relpath(dest, ROOT / 'docs')})")
+            for source_id in row.get("related_source_ids", []):
+                source = entities["sources"][source_id]
+                if source["kind"] == "author-code":
+                    links.append(f"[作者代码 · {source['title']}]({source['url']})")
             for seed in records[key].get("cited_by", []):
                 locator = seed["locator"].replace("[", "〔").replace("]", "〕")
                 links.append(f"引用出处：[《{seed['title']}》{locator}]({seed['citation_url']})")

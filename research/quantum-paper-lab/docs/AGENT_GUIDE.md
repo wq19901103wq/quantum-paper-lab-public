@@ -61,6 +61,17 @@ flowchart LR
     R --> F["图 3d · 复位错误率与平均循环次数"]
 ```
 
+同一个“强化学习控制振子”的问题可能需要两种材料。想看控制器如何从测量反馈中学会制备三光子态，读仿真论文。想知道纠错后逻辑比特能多存多久，读后来那篇超导腔实验。沿实验论文的参考文献 [41] 可以回到仿真论文，两篇条目都能打开作者的代码。
+
+```mermaid
+flowchart TD
+    E["超导腔实验 · 用测得的奖励调节纠错参数"] --> A["图 3d · 比较 GKP 逻辑比特与同一腔内物理比特的寿命"]
+    E -->|"参考文献 41"| S["振子仿真 · 用测量反馈选择下一步控制"]
+    S --> B["图 5 · SNAP 门有误差时比较开环和反馈制备"]
+```
+
+[超导腔纠错实验图 3d](https://arxiv.org/pdf/2211.09116v1#page=4) · [振子模拟图 5](https://arxiv.org/pdf/2104.14539v1#page=9) · [两项研究共用的作者代码](https://github.com/v-sivak/quantum-control-rl/tree/5e66a08f7cd52ce78bfcb938915aabdaddbdbb2a)
+
 打开[逐篇书目](AI_QUANTUM_PAPERS.md)，按任务查方法、原文和本地对照。程序从 [knowledge.json](../catalog/knowledge.json) 的 `ai-quantum-papers`、`ai-quantum-context` 两个主题读取 `relations`。每条关系用 `catalog` 和 `id` 定位一篇论文。若 `catalog` 为 `papers`，查 `catalog/papers.json` 的 `papers[]`；若为 `sources`，查 `catalog/knowledge.json` 的 `sources[]`。`task_ids` 包含适用任务，`reason` 说明文章用什么方法解决什么问题，`document_ids` 指向本地解读或实验报告。实现进度从 [papers.json](../catalog/papers.json) 查询，运行和指标沿该条的 `experiments` 继续找。
 
 新增常问问题时，在对应书目关系的 `answer.question` 写下用户的问法。有具体章节就填已有的 `document_id` 和标题原文 `section`，有直接对应的运行才填 `run_id`。运行入口优先沿同 ID 的实验配置查找，独立运行可由 `runs[].script_path` 指向实际使用的脚本。问题若能由某张原图回答，可在来源上填固定版本的全文 `reading_url`，在 `answer.page` 填该图所在的 PDF 页序。沿引用扩展时，在引用方的书目关系上记下 `citations[].source_id`、参考编号 `locator` 和参考表链接 `url`。反向关系由查询程序生成。执行 `python3 scripts/render_catalog.py` 即可更新人读书目。

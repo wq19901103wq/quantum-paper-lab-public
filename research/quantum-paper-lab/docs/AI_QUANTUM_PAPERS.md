@@ -1,6 +1,6 @@
 # AI × 量子计算逐篇书目
 
-本专题共 113 篇。其中 85 篇直接研究 AI 与量子计算的交叉问题，包括 77 篇用 AI 研究量子问题、8 篇研究量子机器学习。其余 28 篇提供传统算法、实验平台或相邻研究的参照。本专题中有 36 篇进入[实现登记表](../PAPERS.md)，可查代码和运行进展。
+本专题共 120 篇。其中 92 篇直接研究 AI 与量子计算的交叉问题，包括 83 篇用 AI 研究量子问题、9 篇研究量子机器学习。其余 28 篇提供传统算法、实验平台或相邻研究的参照。本专题中有 36 篇进入[实现登记表](../PAPERS.md)，可查代码和运行进展。
 
 按研究任务浏览，每篇列出方法、原文和阅读范围。有本地解读或实现对照时，可从条目直接打开。
 
@@ -36,14 +36,21 @@ python3 scripts/find_papers.py '中性原子图 2d 的错误率用哪个脚本�
 | 每做一次超冷原子实验，高斯过程怎样决定下一条蒸发冷却曲线？ | [打开原文图表](https://arxiv.org/pdf/1507.04964v2#page=3) · 图 1 说明实验如何向学习器返回代价。图 2 展示 16 参数蒸发曲线优化，标明 Nelder–Mead 初始采样和随后学习器的作用 |  |
 | 制备量子气体时，差分进化、高斯过程和神经网络调蒸发冷却的结果怎样比较？ | [打开原文图表](https://arxiv.org/pdf/1908.08495v2#page=9) · 图 1 给出实验反馈回路。图 3 在四极阱与 TOP 阱蒸发阶段比较三种方法，插图列出所得凝聚体的原子数和温度 |  |
 | 怎样用高斯过程调铥原子的蒸发冷却，再从密度分布看出已经形成凝聚体？ | [打开原文图表](https://arxiv.org/pdf/2003.00346v1#page=6) · 图 1 说明高斯过程如何选择蒸发参数。图 2a 给出原子云图像、双峰拟合和热成分，可用来判读玻色–爱因斯坦凝聚 |  |
-| 辅助比特以前几轮的测量结果，怎样用来调整 GKP 振子的下一轮纠错？ | [打开原文图表](https://arxiv.org/pdf/2312.07391v2#page=2) · 图 1、2 说明辅助比特测量、网络记忆与后续纠错门的顺序。图 3 比较逻辑态寿命。引用这篇论文的 Transformer 工作使用了早期题名，两版共用 arXiv:2312.07391 |  |
+| 辅助比特以前几轮的测量结果，怎样用来调整 GKP 振子的下一轮纠错？ | [打开原文图表](https://arxiv.org/pdf/2312.07391v2#page=2) · 图 1、2 说明辅助比特测量、网络记忆与后续纠错门的顺序。图 3 比较逻辑态寿命。引用这篇论文的 Transformer 工作使用了早期题名，两版共用 arXiv:2312.07391。第 5、6 页参考文献 [3]、[54] 分别指向超导腔纠错实验和控制仿真 |  |
 | 控制器只看测量记录，怎样学会选量子门和测量来保护未知的逻辑态？ | [打开原文图表](https://harvest.aps.org/v2/journals/articles/10.1103/PhysRevX.8.031084/fulltext#page=4) · 正式版图 1 给出存储任务、可选控制和测量。图 2 对照训练时可见量子演化的网络与实际策略所用的循环网络 |  |
 | 连续弱测量下，强化学习能让量子倒立摆稳定多久，又怎样评价振子冷却？ | [打开原文图表](https://arxiv.org/pdf/1910.09200v4#page=3) · 图 1 定义稳定与冷却任务，图 2 给出四次势下的波函数、控制效果和比较结果。正文讨论线性二次高斯控制（LQG）的适用条件 |  |
-| 在超导量子比特上用 FPGA 做实时复位，初始化错误率和平均反馈轮数怎样权衡？ | [打开原文图表](https://arxiv.org/pdf/2210.16715v1#page=4) · 选读作者 v1 的图 2、3。图 2 给出决策回路，图 3d 画出初始化错误率随平均循环次数的变化 |  |
+| 在超导量子比特上用 FPGA 做实时复位，初始化错误率和平均反馈轮数怎样权衡？ | [打开原文图表](https://arxiv.org/pdf/2210.16715v1#page=4) · 选读作者 v1 的图 2、3。图 2 给出决策回路，图 3d 画出初始化错误率随平均循环次数的变化。第 13 页参考文献 [30] 引用振子态制备仿真 |  |
 | 无序自旋系统加一个线性读出，怎样学会计时和预测 NARMA 输出？ | [打开原文图表](https://arxiv.org/pdf/1602.08159v2#page=6) · 图 1 说明输入、储备池与线性读出的连接。图 4a、b 对照六量子比特模型在计时任务和 NARMA 任务上的预测与目标 |  |
 | 多个小型量子储备池接收同一输入，合并读出能提高记忆容量吗？ | [打开原文图表](https://arxiv.org/pdf/1803.04574v1#page=7) · 图 1 说明如何共享输入并合并观测。图 3 比较不同复用数下的记忆函数与容量，图 5 比较 NARMA 预测误差 |  |
 | 里德堡原子阵列怎样模拟兴奋和抑制节点，并学会区分两路有噪声的刺激？ | [打开原文图表](https://harvest.aps.org/v2/journals/articles/10.1103/PRXQuantum.3.030325/fulltext#page=9) · 正式版图 5 说明抑制节点的编码，图 6 对照两路刺激强度差与选择概率。图中的里德堡储备池结果来自数值模拟 |  |
 | 中性原子发生丢失时，神经解码器怎样利用逻辑传态时读出的丢失标记？ | [打开原文图表](https://arxiv.org/pdf/2509.11370v1#page=5) · v1 图 1 给出跨逻辑门的解码结构。图 2 在含丢失的 [[15,1,3]] 码传态电路上做数值比较。中性原子设备的实验结果见引用该文的架构论文 |  |
+| 遗传算法为氢化锂基态找到的六比特里德堡电路，对应什么激光脉冲？ | [打开原文图表](https://arxiv.org/pdf/2407.09308v1#page=8) · 图 1 是搜索流程。图 8、9 将核间距 1.5 Å 时 LiH 的六比特电路与实现它的激光脉冲一一对照。第 12 页参考文献 [15] 引用 Lu 等的量子学习研究 |  |
+| 用八个里德堡原子区分手写数字 3 和 8，加入噪声后测试准确率怎样变化？ | [打开原文图表](https://arxiv.org/pdf/2401.02940v1#page=8) · 图 2 画出数模混合电路。图 4、5 给出八比特手写数字分类流程，以及各电路深度和演化时间下的无噪训练、无噪测试与有噪测试准确率。作者报告在演化时间约 0.25 微秒的最优区域，加入所建模的噪声后，测试准确率与无噪结果相差约一个百分点以内 |  |
+| 从量子比特相干衰减曲线反推噪声谱，LSTM 和 δ 函数近似的误差怎样比较？ | [打开原文图表](https://arxiv.org/pdf/2005.01144v1#page=5) · 图 2 给出 LSTM 的输入与输出。图 3 比较三类噪声谱在留出样本上的预测误差分布，并给出两种方法的预测谱实例。同页表 I 中，洛伦兹谱的平均误差分别为神经网络 0.39%、δ 函数近似 28.4% |  |
+| 模拟制备三光子福克态时，SNAP 门有误差，测量反馈比开环控制能改善多少？ | [打开原文图表](https://arxiv.org/pdf/2104.14539v1#page=9) · 图 1 说明测量、控制器与奖励的关系。图 5 模拟有限时长 SNAP 门制备三光子福克态，先将按理想门训练的开环方案用于有限时长门，再与直接在有限时长门下训练的测量反馈策略比较。参考文献 [47] 给出作者代码 |  |
+| 超导腔 GKP 纠错后的逻辑比特寿命超过哪种物理编码，增益是多少？ | [打开原文图表](https://arxiv.org/pdf/2211.09116v1#page=4) · 图 2 说明实验怎样给纠错参数打分。图 3d 从平均信道保真度的衰减比较 GKP 逻辑比特、腔内物理比特与辅助比特。第 9 页参考文献 [41] 引用团队此前的控制仿真 |  |
+| 量子比特连通性受限时，怎样比较强化学习找到的容错逻辑态制备电路的接受率和逻辑错误率？ | [打开原文图表](https://arxiv.org/pdf/2402.17761v1#page=12) · 图 7a–d 画出全连接、Sycamore 和 IBMQ Tokyo 连通性约束下找到的电路。图 7e、f 比较这些电路在模拟噪声下的接受率与逻辑错误率。参考文献 [96] 给出作者代码 |  |
+| 存在单光子和双光子损失时，强化学习找到的自治纠错编码与二项式编码的保真度怎样比较？ | [打开原文图表](https://arxiv.org/pdf/2511.12482v1#page=7) · 图 4 说明两阶段训练。图 5c 比较 GRL、此前的 RL 编码、二项式编码、T4C 编码和盈亏平衡参照的保真度，分别画出单光子损失与含双光子损失的结果。参考文献 [53] 给出作者代码 |  |
 | Snowflake 逐轮解码的 timestep 能换算成硬件延迟吗？ | [5. 运行成本与前置开销](../directions/qec/SNOWFLAKE_COMPARISON.md#5-运行成本与前置开销) · [原文](https://arxiv.org/html/2406.01701v3) | [Snowflake 逐轮解码与 FM(UF) 小网格对照](../directions/qec/results/snowflake-stream-20261101/metrics.json) · [脚本](../directions/qec/scripts/snowflake_stream.py) · [运行记录](../directions/qec/results/snowflake-stream-20261101/run.json) |
 
 ## 沿参考文献找论文
@@ -52,13 +59,17 @@ python3 scripts/find_papers.py '中性原子图 2d 的错误率用哪个脚本�
 
 | 从哪篇论文出发 | 它引用了哪些已收录论文 |
 | --- | --- |
-| [Intelligent Optimal Control of Rydberg Gates with Incremental-Update Deep Reinforcement Learning](https://arxiv.org/pdf/2605.04628v1#page=16) | [88 · Kevin Reuer](https://arxiv.org/pdf/2210.16715v1) |
+| [Intelligent Optimal Control of Rydberg Gates with Incremental-Update Deep Reinforcement Learning](https://arxiv.org/pdf/2605.04628v1#page=14) | [28 · Aleix Llenas](https://arxiv.org/pdf/2407.09308v1) · [38 · V. V. Sivak](https://arxiv.org/pdf/2104.14539v1) · [39 · Remmy Zen](https://arxiv.org/pdf/2402.17761v1) · [42 · David F. Wise](https://arxiv.org/pdf/2005.01144v1) · [55 · Yue Yin](https://arxiv.org/pdf/2511.12482v1) · [88 · Kevin Reuer](https://arxiv.org/pdf/2210.16715v1) |
 | [Review and experimental benchmarking of machine learning algorithms for efficient optimization of cold atom experiments](https://arxiv.org/pdf/2312.13397v1#page=20) | [25 · Aaron D. Tranter](https://arxiv.org/pdf/1805.00654v1) · [28 · P. B. Wigley](https://arxiv.org/pdf/1507.04964v2) · [30 · Adam J. Barker](https://arxiv.org/pdf/1908.08495v2) · [31 · E. T. Davletov](https://arxiv.org/pdf/2003.00346v1) |
 | [Topological Quantum Reservoir Computing](https://arxiv.org/pdf/2611.24013v1#page=6) | [10 · Keisuke Fujii](https://arxiv.org/pdf/1602.08159v2) · [11 · Kohei Nakajima](https://arxiv.org/pdf/1803.04574v1) · [21 · Rodrigo Araiza Bravo](https://harvest.aps.org/v2/journals/articles/10.1103/PRXQuantum.3.030325/fulltext) |
 | [A fault-tolerant neutral-atom architecture for universal quantum computation](https://pmc.ncbi.nlm.nih.gov/articles/PMC12727508/#CR50) | [50 · J. Pablo Bonilla Ataides](https://arxiv.org/pdf/2509.11370v1) |
 | [Quantum feedback control with a transformer neural network architecture](https://arxiv.org/pdf/2411.19253v2#page=5) | [2 · Matteo Puviani](https://arxiv.org/pdf/2312.07391v2) · [5 · Thomas Fösel](https://harvest.aps.org/v2/journals/articles/10.1103/PhysRevX.8.031084/fulltext) · [6 · Zhikang T. Wang](https://arxiv.org/pdf/1910.09200v4) · [8 · Kevin Reuer](https://arxiv.org/pdf/2210.16715v1) |
+| [Non-Markovian feedback for optimized quantum error correction](https://arxiv.org/pdf/2312.07391v2#page=5) | [3 · V. V. Sivak](https://arxiv.org/pdf/2211.09116v1) · [54 · V. V. Sivak](https://arxiv.org/pdf/2104.14539v1) |
+| [Realizing a deep reinforcement learning agent for real-time quantum feedback](https://arxiv.org/pdf/2210.16715v1#page=13) | [30 · V. V. Sivak](https://arxiv.org/pdf/2104.14539v1) |
+| [Digital-analog quantum genetic algorithm using Rydberg-atom arrays](https://arxiv.org/pdf/2407.09308v1#page=12) | [15 · Jonathan Z Lu](https://arxiv.org/pdf/2401.02940v1) |
+| [Real-time quantum error correction beyond break-even](https://arxiv.org/pdf/2211.09116v1#page=9) | [41 · V. V. Sivak](https://arxiv.org/pdf/2104.14539v1) |
 
-## AI × 量子计算论文（85 篇）
+## AI × 量子计算论文（92 篇）
 
 ### 神经解码
 
@@ -155,6 +166,9 @@ python3 scripts/find_papers.py '中性原子图 2d 的错误率用哪个脚本�
 - [Intelligent Optimal Control of Rydberg Gates with Incremental-Update Deep Reinforcement Learning](https://arxiv.org/abs/2605.04628)。增量更新的深度强化学习优化里德堡门脉冲，原文门保真度与本地约束见对照。
   材料范围：正文摘录 · `arxiv:2605.04628` · [实现登记](../directions/control/PAPERS.md#intelligent-optimal-control-of-rydberg-gates-with-incremental-update-deep-reinforcement-learning) · [里德堡 CNOT：IU/TU 参考实现与论文对照](../directions/control/RYDBERG_CONTROL_COMPARISON.md) · 相关任务：量子控制
 
+- [Digital-analog quantum genetic algorithm using Rydberg-atom arrays](https://doi.org/10.1103/physreva.110.042603)。Llenas 与 Lamata 在里德堡阵列模拟器上用遗传算法选择局域量子门和全局驱动，寻找能估算分子基态能量的电路。
+  材料范围：图 1 是搜索流程。图 8、9 将核间距 1.5 Å 时 LiH 的六比特电路与实现它的激光脉冲一一对照。第 12 页参考文献 [15] 引用 Lu 等的量子学习研究 · `arxiv:2407.09308` · 引用出处：[《Intelligent Optimal Control of Rydberg Gates with Incremental-Update Deep Reinforcement Learning》arXiv:2605.04628v1 参考文献 〔28〕](https://arxiv.org/pdf/2605.04628v1#page=14) · 相关任务：编译
+
 ### 量子控制
 
 - [Deep Reinforcement Learning for Individual Atomic Control and Cooling](https://arxiv.org/abs/2606.30765)。深度强化学习从连续监测的腔透射信号选择反馈动作，使腔中的单原子运动冷却。
@@ -206,6 +220,12 @@ python3 scripts/find_papers.py '中性原子图 2d 的错误率用哪个脚本�
 - [Reinforcement Learning Control of Information Erasure in Quantum Error Correction](https://arxiv.org/abs/2611.38575)。PPO 学习何时测综合征、擦除信息和执行纠错，在逻辑错误与热力学代价间取舍。
   材料范围：依据观察站保存的原论文摘要归类；全文、数据与实现情况需另查 · `arxiv:2611.38575`
 
+- [Real-time quantum error correction beyond break-even](https://doi.org/10.1038/s41586-023-05782-6)。Sivak 等在超导腔实验中用近端策略优化（PPO）根据测得的奖励调节 45 个纠错参数。以同一腔内用零光子和单光子福克态编码的未纠错比特为参照，测得相干增益 2.27 ± 0.07。
+  材料范围：图 2 说明实验怎样给纠错参数打分。图 3d 从平均信道保真度的衰减比较 GKP 逻辑比特、腔内物理比特与辅助比特。第 9 页参考文献 [41] 引用团队此前的控制仿真 · `arxiv:2211.09116` · [作者代码 · quantum-control-rl](https://github.com/v-sivak/quantum-control-rl/tree/5e66a08f7cd52ce78bfcb938915aabdaddbdbb2a) · 引用出处：[《Non-Markovian feedback for optimized quantum error correction》arXiv:2312.07391v2 参考文献 〔3〕](https://arxiv.org/pdf/2312.07391v2#page=5) · 相关任务：测量反馈与 GHZ
+
+- [Discovering autonomous quantum error correction via deep reinforcement learning](https://doi.org/10.1103/rgy3-z928)。Yin 等在玻色振子模型中用两阶段课程学习训练 PPO，搜索码字和纠错算符。在含双光子损失的模型中找到由四光子和七光子福克态构成的编码。
+  材料范围：图 4 说明两阶段训练。图 5c 比较 GRL、此前的 RL 编码、二项式编码、T4C 编码和盈亏平衡参照的保真度，分别画出单光子损失与含双光子损失的结果。参考文献 [53] 给出作者代码 · `arxiv:2511.12482` · [作者代码 · GRLcode](https://github.com/astarrf/GRLcode/tree/61a489281f8cfc1367625a07e121a50fb6cab169) · 引用出处：[《Intelligent Optimal Control of Rydberg Gates with Incremental-Update Deep Reinforcement Learning》arXiv:2605.04628v1 参考文献 〔55〕](https://arxiv.org/pdf/2605.04628v1#page=15)
+
 ### 量子表征与态层析
 
 - [Quantum parameter estimation with uncertainty quantification from continuous measurement data using neural network ensembles](https://doi.org/10.1088/1361-6455/aeb055)。用神经网络深度集成从连续测量记录估计量子系统参数，同时估计预测不确定性。
@@ -231,6 +251,9 @@ python3 scripts/find_papers.py '中性原子图 2d 的错误率用哪个脚本�
 
 - [Scalable parameter estimation of open quantum systems using encoder-decoder architectures](https://arxiv.org/abs/2612.03352)。用编码器–解码器从稀疏动力学时间序列估计开放量子系统的哈密顿量与耗散参数。
   材料范围：依据观察站保存的原论文摘要归类；全文、数据与实现情况需另查 · `arxiv:2612.03352`
+
+- [Using Deep Learning to Understand and Mitigate the Qubit Noise Environment](https://doi.org/10.1103/prxquantum.2.010316)。Wise 等训练长短期记忆网络（LSTM），由动态解耦下的相干衰减曲线估计噪声功率谱，并在留出的模拟样本上与 δ 函数近似比较。
+  材料范围：图 2 给出 LSTM 的输入与输出。图 3 比较三类噪声谱在留出样本上的预测误差分布，并给出两种方法的预测谱实例。同页表 I 中，洛伦兹谱的平均误差分别为神经网络 0.39%、δ 函数近似 28.4% · `arxiv:2005.01144` · 引用出处：[《Intelligent Optimal Control of Rydberg Gates with Incremental-Update Deep Reinforcement Learning》arXiv:2605.04628v1 参考文献 〔42〕](https://arxiv.org/pdf/2605.04628v1#page=14) · 相关任务：噪声与纠错
 
 ### 编译
 
@@ -258,6 +281,9 @@ python3 scripts/find_papers.py '中性原子图 2d 的错误率用哪个脚本�
 - [Curriculum Learning-Based Agent for Approximate Quantum State Preparation](https://arxiv.org/abs/2612.05973)。用课程学习和 PPO 逐门构造近似态制备电路，在目标保真度和门数之间取舍。
   材料范围：依据观察站保存的原论文摘要归类；全文、数据与实现情况需另查 · `arxiv:2612.05973` · 相关任务：量子控制
 
+- [Quantum Circuit Discovery for Fault-Tolerant Logical State Preparation with Reinforcement Learning](https://doi.org/10.1103/gqpr-dgz7)。Zen 等用强化学习在稳定子仿真中搜索带旗标辅助比特的逻辑态制备电路，分别指定全连接和二维芯片布局允许的量子门。
+  材料范围：图 7a–d 画出全连接、Sycamore 和 IBMQ Tokyo 连通性约束下找到的电路。图 7e、f 比较这些电路在模拟噪声下的接受率与逻辑错误率。参考文献 [96] 给出作者代码 · `arxiv:2402.17761` · [作者代码 · rlftqc](https://github.com/remmyzen/rlftqc/tree/849341f5d7cf9051a721f5beb3bb4a6618e43e2a) · 引用出处：[《Intelligent Optimal Control of Rydberg Gates with Incremental-Update Deep Reinforcement Learning》arXiv:2605.04628v1 参考文献 〔39〕](https://arxiv.org/pdf/2605.04628v1#page=14) · 相关任务：噪声与纠错
+
 ### 测量反馈与 GHZ
 
 - [Experiment-compatible measurement-feedback quantum state preparation with reinforcement learning](https://doi.org/10.1088/0256-307x/43/11/110602)。用 PPO 根据连续测量结果选择反馈动作，研究 GHZ 和 Bose–Hubbard 态制备。
@@ -270,7 +296,7 @@ python3 scripts/find_papers.py '中性原子图 2d 的错误率用哪个脚本�
   材料范围：核对 v2 摘要和已有测量反馈对照报告。报告中的固定反馈和扫描未复现原文的贝叶斯优化预算 · `arxiv:2212.02336` · [测量反馈态制备对照](../directions/control/MEASUREMENT_FEEDBACK_COMPARISON.md) · 相关任务：量子控制
 
 - [Non-Markovian feedback for optimized quantum error correction](https://doi.org/10.1103/PhysRevLett.134.020601)。Puviani 等让循环神经网络记住历次辅助比特读数，给出后续 GKP 纠错门的参数，在有耗散的腔振子模型中评估逻辑态寿命。
-  材料范围：图 1、2 说明辅助比特测量、网络记忆与后续纠错门的顺序。图 3 比较逻辑态寿命。引用这篇论文的 Transformer 工作使用了早期题名，两版共用 arXiv:2312.07391 · `arxiv:2312.07391` · 引用出处：[《Quantum feedback control with a transformer neural network architecture》arXiv:2411.19253v2 参考文献 〔2〕](https://arxiv.org/pdf/2411.19253v2#page=5) · 相关任务：噪声与纠错
+  材料范围：图 1、2 说明辅助比特测量、网络记忆与后续纠错门的顺序。图 3 比较逻辑态寿命。引用这篇论文的 Transformer 工作使用了早期题名，两版共用 arXiv:2312.07391。第 5、6 页参考文献 [3]、[54] 分别指向超导腔纠错实验和控制仿真 · `arxiv:2312.07391` · 引用出处：[《Quantum feedback control with a transformer neural network architecture》arXiv:2411.19253v2 参考文献 〔2〕](https://arxiv.org/pdf/2411.19253v2#page=5) · 相关任务：噪声与纠错
 
 - [Reinforcement Learning with Neural Networks for Quantum Feedback](https://doi.org/10.1103/PhysRevX.8.031084)。Fösel 等在小规模量子存储模型上用可恢复的量子信息构造奖励。先让能看模拟状态的网络学习策略，再让循环网络根据测量记录选择操作。
   材料范围：正式版图 1 给出存储任务、可选控制和测量。图 2 对照训练时可见量子演化的网络与实际策略所用的循环网络 · `arxiv:1802.05267` · 引用出处：[《Quantum feedback control with a transformer neural network architecture》arXiv:2411.19253v2 参考文献 〔5〕](https://arxiv.org/pdf/2411.19253v2#page=6) · 相关任务：噪声与纠错
@@ -279,7 +305,10 @@ python3 scripts/find_papers.py '中性原子图 2d 的错误率用哪个脚本�
   材料范围：图 1 定义稳定与冷却任务，图 2 给出四次势下的波函数、控制效果和比较结果。正文讨论线性二次高斯控制（LQG）的适用条件 · `arxiv:1910.09200` · 引用出处：[《Quantum feedback control with a transformer neural network architecture》arXiv:2411.19253v2 参考文献 〔6〕](https://arxiv.org/pdf/2411.19253v2#page=6) · 相关任务：量子控制
 
 - [Realizing a deep reinforcement learning agent for real-time quantum feedback](https://doi.org/10.1038/s41467-023-42901-3)。Reuer 等让 FPGA 上的强化学习策略根据超导量子比特的读出选择操作或停止。实验将初始化错误率和平均循环次数与固定阈值策略作对照。
-  材料范围：选读作者 v1 的图 2、3。图 2 给出决策回路，图 3d 画出初始化错误率随平均循环次数的变化 · `arxiv:2210.16715` · 引用出处：[《Intelligent Optimal Control of Rydberg Gates with Incremental-Update Deep Reinforcement Learning》arXiv:2605.04628v1 参考文献 〔88〕](https://arxiv.org/pdf/2605.04628v1#page=16) · 引用出处：[《Quantum feedback control with a transformer neural network architecture》arXiv:2411.19253v2 参考文献 〔8〕](https://arxiv.org/pdf/2411.19253v2#page=6) · 相关任务：量子控制
+  材料范围：选读作者 v1 的图 2、3。图 2 给出决策回路，图 3d 画出初始化错误率随平均循环次数的变化。第 13 页参考文献 [30] 引用振子态制备仿真 · `arxiv:2210.16715` · 引用出处：[《Intelligent Optimal Control of Rydberg Gates with Incremental-Update Deep Reinforcement Learning》arXiv:2605.04628v1 参考文献 〔88〕](https://arxiv.org/pdf/2605.04628v1#page=16) · 引用出处：[《Quantum feedback control with a transformer neural network architecture》arXiv:2411.19253v2 参考文献 〔8〕](https://arxiv.org/pdf/2411.19253v2#page=6) · 相关任务：量子控制
+
+- [Model-Free Quantum Control with Reinforcement Learning](https://doi.org/10.1103/physrevx.12.011059)。Sivak 等用强化学习训练控制器，根据辅助比特的测量结果选择下一步操作，在振子模拟中制备目标量子态。
+  材料范围：图 1 说明测量、控制器与奖励的关系。图 5 模拟有限时长 SNAP 门制备三光子福克态，先将按理想门训练的开环方案用于有限时长门，再与直接在有限时长门下训练的测量反馈策略比较。参考文献 [47] 给出作者代码 · `arxiv:2104.14539` · [作者代码 · quantum-control-rl](https://github.com/v-sivak/quantum-control-rl/tree/5e66a08f7cd52ce78bfcb938915aabdaddbdbb2a) · 引用出处：[《Intelligent Optimal Control of Rydberg Gates with Incremental-Update Deep Reinforcement Learning》arXiv:2605.04628v1 参考文献 〔38〕](https://arxiv.org/pdf/2605.04628v1#page=14) · 引用出处：[《Non-Markovian feedback for optimized quantum error correction》arXiv:2312.07391v2 参考文献 〔54〕](https://arxiv.org/pdf/2312.07391v2#page=6) · 引用出处：[《Realizing a deep reinforcement learning agent for real-time quantum feedback》arXiv:2210.16715v1 参考文献 〔30〕](https://arxiv.org/pdf/2210.16715v1#page=13) · 引用出处：[《Real-time quantum error correction beyond break-even》arXiv:2211.09116v1 参考文献 〔41〕](https://arxiv.org/pdf/2211.09116v1#page=9) · 相关任务：量子控制
 
 ### AI 自动实验
 
@@ -299,13 +328,13 @@ python3 scripts/find_papers.py '中性原子图 2d 的错误率用哪个脚本�
   材料范围：依据观察站保存的原论文摘要归类；全文、数据与实现情况需另查 · `arxiv:2612.01515`
 
 - [Fully autonomous tuning of a spin qubit](https://www.nature.com/articles/s41928-025-01562-4)。全自动自旋量子比特调参，用候选搜索树、贝叶斯优化和 CNN 从器件测量推进到 Rabi 振荡。
-  材料范围：正式版方法、性能、讨论、Table 1 与 Extended Data Fig. 5；正式版与 arXiv:2402.03931 首版分开。另读 PMC13035472 全文及附件列表，仅列补充 PDF，未列独立 Source Data。对照归档的指定拟合及全部计时，保留正式表行与 GUID、补测选择和计时边界未对齐的部分。ED5 上排仿真、下排实测；仍未找到对应生成模型、完整参数和原始数组。Rabi 振荡不是门保真度 · `autonomous-spin-tuning-paper` · [自旋量子比特全自动调参：从零栅压到 Rabi 振荡](AUTONOMOUS_SPIN_TUNING.md) · 相关任务：冷原子优化器
+  材料范围：正式版方法、性能、讨论、Table 1 与 Extended Data Fig. 5；正式版与 arXiv:2402.03931 首版分开。另读 PMC13035472 全文及附件列表，仅列补充 PDF，未列独立 Source Data。对照归档的指定拟合及全部计时，保留正式表行与 GUID、补测选择和计时边界未对齐的部分。ED5 上排仿真、下排实测；仍未找到对应生成模型、完整参数和原始数组。Rabi 振荡不是门保真度 · `autonomous-spin-tuning-paper` · [自旋量子比特全自动调参：从零栅压到 Rabi 振荡](AUTONOMOUS_SPIN_TUNING.md) · [作者代码 · fully-autonomous-tuning：作者多阶段调参流水线](https://github.com/oxquantum-repo/fully-autonomous-tuning/tree/ea95449327b9e1843d349753211549865055b3e9) · 相关任务：冷原子优化器
 
 - [Automating quantum computing laboratory experiments with an agent-based AI framework](https://doi.org/10.1016/j.patter.2025.101372)。k-agents 用语言模型智能体把自然语言实验计划转换为可执行的量子实验步骤并判断结果。
-  材料范围：通过正式 PDF 与 Europe PMC XML 阅读正文。翻译 AST 基准、合成图判断与真实设备演示分别解释；GHZ 演示不是本地连续测量反馈任务。未调用模型 API · `k-agents-paper` · [k-agents：用已有实验能力组织自动实验](K_AGENTS_LAB_AUTOMATION.md)
+  材料范围：通过正式 PDF 与 Europe PMC XML 阅读正文。翻译 AST 基准、合成图判断与真实设备演示分别解释；GHZ 演示不是本地连续测量反馈任务。未调用模型 API · `k-agents-paper` · [k-agents：用已有实验能力组织自动实验](K_AGENTS_LAB_AUTOMATION.md) · [作者代码 · k_agents：Patterns 论文归档执行器](https://github.com/EvoEvolver/k_agents/tree/50f7bf603906b785a3053dda090d18dd709ae8da) · [作者代码 · LeeQ：Patterns 论文归档与自动实验基准](https://github.com/ShuxiangCao/LeeQ/tree/84947834a02bb2edecf9217b366041d1c0382497)
 
 - [Deep reinforcement learning for efficient measurement of quantum devices](https://www.nature.com/articles/s41534-021-00434-x)。深度强化学习决定量子点栅压图的下一个采样位置，以较少测量寻找偏压三角形。
-  材料范围：正文 pp. 1–8、Fig. 1–5；区分在线设备实验和原测量图离线回放，分位数与块数不能改写为置信区间和时间。未取得补充全文或重算图表 · `active-quantum-measurement-paper` · [DRL 主动测量：用较少采集找到量子点目标区域](ACTIVE_QUANTUM_MEASUREMENT.md) · 相关任务：成像与读出
+  材料范围：正文 pp. 1–8、Fig. 1–5；区分在线设备实验和原测量图离线回放，分位数与块数不能改写为置信区间和时间。未取得补充全文或重算图表 · `active-quantum-measurement-paper` · [DRL 主动测量：用较少采集找到量子点目标区域](ACTIVE_QUANTUM_MEASUREMENT.md) · [作者代码 · drl_for_quantum_measurement：作者主动测量实现](https://github.com/oxquantum-repo/drl_for_quantum_measurement/tree/a02a8f3a7c5b40458f440a63355932409c66921c) · 相关任务：成像与读出
 
 ### 量子机器学习
 
@@ -336,6 +365,9 @@ python3 scripts/find_papers.py '中性原子图 2d 的错误率用哪个脚本�
 
 - [Quantum Reservoir Computing Using Arrays of Rydberg Atoms](https://doi.org/10.1103/PRXQuantum.3.030325)。Araiza Bravo 等用里德堡原子阵列表示循环网络的节点与耦合，数值研究如何整合有噪声的输入，在两种刺激之间作选择。
   材料范围：正式版图 5 说明抑制节点的编码，图 6 对照两路刺激强度差与选择概率。图中的里德堡储备池结果来自数值模拟 · `arxiv:2111.10956` · 引用出处：[《Topological Quantum Reservoir Computing》arXiv:2611.24013v1 参考文献 〔21〕](https://arxiv.org/pdf/2611.24013v1#page=6)
+
+- [Digital–analog quantum learning on Rydberg atom arrays](https://doi.org/10.1088/2058-9565/ad9177)。Lu 等模拟里德堡阵列，把局域数字门与全局模拟演化结合，用于手写数字分类和量子相边界识别。
+  材料范围：图 2 画出数模混合电路。图 4、5 给出八比特手写数字分类流程，以及各电路深度和演化时间下的无噪训练、无噪测试与有噪测试准确率。作者报告在演化时间约 0.25 微秒的最优区域，加入所建模的噪声后，测试准确率与无噪结果相差约一个百分点以内 · `arxiv:2401.02940` · 引用出处：[《Digital-analog quantum genetic algorithm using Rydberg-atom arrays》arXiv:2407.09308v1 参考文献 〔15〕](https://arxiv.org/pdf/2407.09308v1#page=12) · 相关任务：里德堡控制
 
 ### 中性原子解码
 
@@ -446,7 +478,7 @@ python3 scripts/find_papers.py '中性原子图 2d 的错误率用哪个脚本�
 ### 神经解码的参照文献
 
 - [Snowflake: A Distributed Streaming Decoder](https://arxiv.org/html/2406.01701v3)。Snowflake 是分布式流式纠错解码算法，可用于选择神经解码器的传统低延迟参照。
-  材料范围：介绍、§2.5 forward、§3 frugal、§4、§5.1–5.2、Appendix A/D/E 的相关算法、噪声与边界段落；非逐页完整精读。已沿原模型与 FM(UF) 运行两码距小网格，未重现全图；timestep 不是墙钟或硬件时间 · `snowflake-paper` · [Snowflake 逐轮解码与 FM(UF) 对照](../directions/qec/SNOWFLAKE_COMPARISON.md) · 相关任务：噪声与纠错
+  材料范围：介绍、§2.5 forward、§3 frugal、§4、§5.1–5.2、Appendix A/D/E 的相关算法、噪声与边界段落；非逐页完整精读。已沿原模型与 FM(UF) 运行两码距小网格，未重现全图；timestep 不是墙钟或硬件时间 · `snowflake-paper` · [Snowflake 逐轮解码与 FM(UF) 对照](../directions/qec/SNOWFLAKE_COMPARISON.md) · [作者代码 · localuf Snowflake streaming decoder](https://github.com/timchan0/localuf/tree/daf81a10ed5d201c0bcaf6a1d5cdc6563a06b96c) · 相关任务：噪声与纠错
 
 ### 测量反馈与 GHZ的参照文献
 
