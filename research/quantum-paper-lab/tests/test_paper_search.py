@@ -68,6 +68,36 @@ class PaperSearchTests(unittest.TestCase):
                     found.update(r["id"] for r in self.search.find(query)[:3])
                 self.assertLessEqual(set(case["papers"]), found)
 
+    def test_independent_goals_share_the_result_list(self):
+        queries = [
+            ("一个振子反复被测量，能从每次读数决定接下来打什么脉冲，把量子态做出来或留得更久吗？",
+             ["arxiv:2104.14539", "arxiv:2211.09116"], ["#page=9", "#page=4"]),
+            ("超导腔里能制备指定的光子数态，也能延长编码的寿命吗？",
+             ["arxiv:2104.14539", "arxiv:2211.09116"], ["#page=9", "#page=4"]),
+            ("超导腔除了比较寿命，还能制备目标量子态吗？",
+             ["arxiv:2211.09116", "arxiv:2104.14539"], ["#page=4", "#page=9"]),
+            ("Can a quantum dot reach an operating region and show Rabi oscillations?",
+             ["arxiv:2001.02589", "autonomous-spin-tuning-paper"], ["#Fig5", "#Tab1"]),
+        ]
+        for query, expected, anchors in queries:
+            with self.subTest(query=query):
+                rows = self.search.find(query)
+                self.assertEqual([r["id"] for r in rows[:2]], expected)
+                self.assertEqual(len(rows), len({r["id"] for r in rows}))
+                self.assertEqual(self.search.find(query, 1), rows[:1])
+                for row, suffix in zip(rows, anchors):
+                    self.assertTrue(any(g.get("url", "").endswith(suffix) and g["locator"]
+                                        for g in row["retrieval_goals"]))
+                    self.assertNotIn("retrieval_goals", self.search.find(row["id"])[0])
+
+    def test_only_split_separate_goals_in_one_context(self):
+        for query in ("如何制备寿命更长的振子态？", "振子存储寿命有多长？",
+                      "量子点制备与存储寿命", "量子点和超导腔的制备和寿命",
+                      "我只关心振子态制备，不问寿命", "准备和寿命要一起比较吗？",
+                      "Can an oscillator prepare a state and not change its lifetime?"):
+            with self.subTest(query=query):
+                self.assertFalse(any("retrieval_goals" in r for r in self.search.find(query)))
+
     def test_plain_queries_with_one_method_or_an_author(self):
         for query, expected in (
             ("我在找一篇讲三维卷积的文章", "arxiv:2611.34891"),

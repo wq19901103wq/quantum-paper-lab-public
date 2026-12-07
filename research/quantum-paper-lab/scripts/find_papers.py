@@ -215,6 +215,10 @@ def alternatives(terms):
     return "|".join(variant_pattern(normalize(term)) for term in terms)
 
 
+JOIN_GOALS = re.compile(r"和|与|或|以及|还能|也能|同时|能否再|能不能再|[？?；;]|\b(?:and|or|also)\b")
+RESTRICT_GOAL = re.compile(r"不问|不关心|不考虑|不用考虑|不讨论|只问|只想|只关心|哪个更|哪种更|\b(?:not|only|rather than|instead of|which is)\b")
+
+
 def question_index(knowledge):
     """命中每一列概念才归入一组。论文按阅读顺序排列，点名的作者或平台优先。"""
     docs = by_id(knowledge["documents"])
@@ -241,16 +245,21 @@ class PaperSearch:
         self.single_questions = set()
         records = {(r["catalog"], r["id"]): r for r in self.records}
         self.question_sets = []
-        contributions = defaultdict(list)
+        self.goal_groups = []
+        for group in knowledge.get("search_goal_groups", []):
+            context = re.compile(alternatives(group["aliases"]))
+            goals = {goal: re.compile(alternatives(terms)) for goal, terms in group["goals"].items()}
+            self.goal_groups.append((group["context"], context, goals))
+        self.passages = defaultdict(list)
         for question in question_index(knowledge):
             hits = []
             for member in question["members"]:
                 record = records[member["catalog"], member["id"]]
-                contributions[member["catalog"], member["id"]].append(member["contribution"])
                 match = {k: member[k] for k in ("contribution", "locator", "url")}
                 match.update(id=question["id"], question=question["question"])
                 if "path" in question:
                     match["path"] = question["path"]
+                self.passages[record["id"]].append(match)
                 hits.append((re.compile(member["focus"]) if member["focus"] else None,
                              dict(record, matched_question=match)))
             names = {question["id"], *question["aliases"]}
@@ -279,8 +288,7 @@ class PaperSearch:
                       (1, " ".join(other_titles)),
                       (2, record["title"] + " " + record["reason"]),
                       (2, route.get("question", "") + " " + route.get("section", ""))]
-            for contribution in contributions[record["catalog"], record["id"]]:
-                fields.append((1, contribution))
+            fields.extend((1, p["contribution"]) for p in self.passages[record["id"]])
             if record["catalog"] == "papers":
                 paper = papers[record["id"]]
                 fields.append((1, paper["platform"]))
@@ -318,10 +326,60 @@ class PaperSearch:
                 if question_text in names or all(pattern.search(query) for pattern in patterns):
                     ordered = sorted(hits, key=lambda hit: not (hit[0] and hit[0].search(query)))
                     return [record for _, record in ordered[:limit]]
+            combined = self.find_goals(query, search_limit)
+            if combined:
+                return combined
+        return self.rank(query)[:search_limit]
+
+    def find_goals(self, query, limit):
+        scenes = [group for group in self.goal_groups if group[1].search(query)]
+        if len(scenes) != 1 or RESTRICT_GOAL.search(query):
+            return []
+        scene, context, goal_patterns = scenes[0]
+        goals = sorted((match.start(), match.end(), goal) for goal, pattern in goal_patterns.items()
+                       if (match := pattern.search(query)))
+        if len(goals) < 2 or not all(JOIN_GOALS.search(query[left[1]:right[0]])
+                                     for left, right in zip(goals, goals[1:])):
+            return []
+        # 书目有时也写了它引用谁。用研究本身的描述限定对象，避免把参考文献当命中。
+        scope = {r["id"] for r in self.records if context.search(normalize(
+            " ".join([r["title"], r["reason"], r.get("question_route", {}).get("question", "")])))}
+        hits = {}
+        queues = []
+        for _, _, goal in goals:
+            subquery = f"{scene} {goal}"
+            ranked = []
+            for row in self.rank(subquery, scope):
+                key = row["id"]
+                passages = self.passages.get(key, ())
+                relevant = next((p for p in passages if goal_patterns[goal].search(normalize(p["contribution"]))), None)
+                content = " ".join([row["title"], row["reason"], row["reading_scope"],
+                                    row.get("question_route", {}).get("question", "")])
+                if not relevant and not goal_patterns[goal].search(normalize(content)):
+                    continue
+                detail = {"query": subquery}
+                if relevant:
+                    detail.update({k: relevant[k] for k in ("contribution", "locator", "url")})
+                result = hits.setdefault(key, dict(row, retrieval_goals=[]))
+                result["retrieval_goals"].append(detail)
+                ranked.append((relevant is None, key))
+            # 明确写有本目标的贡献和出处时优先，同等条件沿用词法顺序。
+            if not ranked:
+                return []
+            queues.append([key for _, key in sorted(ranked, key=lambda item: item[0])])
+        # 各目标的首篇先占一位，再优先保留原问也找得到的相关论文。
+        order = [queue[0] for queue in queues]
+        order.extend(row["id"] for row in self.rank(query) if row["id"] in hits)
+        order.extend(key for queue in queues for key in queue)
+        return [hits[key] for key in dict.fromkeys(order)][:limit]
+
+    def rank(self, query, scope=None):
         terms = tokens(query, query=True)
         phrases = re.findall(r"[a-z0-9]+(?: [a-z0-9]+)+", query)
         ranked = []
         for record, weights, body in zip(self.records, self.terms, self.texts):
+            if scope is not None and record["id"] not in scope:
+                continue
             common = terms.intersection(weights)
             if not common:
                 continue
@@ -340,7 +398,7 @@ class PaperSearch:
         if not ranked:
             return []
         ranked.sort(key=lambda pair: -pair[0])
-        return [record for score, record in ranked[:search_limit] if score >= ranked[0][0] * 0.35]
+        return [record for score, record in ranked if score >= ranked[0][0] * 0.35]
 
 
 def main():

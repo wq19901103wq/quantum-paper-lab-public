@@ -30,6 +30,45 @@
 
 沿这条路径回到原问题，Bluvstein 等的作者归档提供了一个可以直接核对的比较。在同一批码距 5、四轮存储的数据上，混合解码器忽略丢失标记时，每轮逻辑错误率为 **1.6147%**，利用标记时为 **0.6228%**。两值来自归档 Notebook 的同一组输出。正式版图 2d、作者归档与本地重算均可分别打开。[归档原数与汇总顺序](NEUTRAL_ATOM_DECODING.md#早期作者-notebook-保留的基线数值) · [正式版图 2](https://pmc.ncbi.nlm.nih.gov/articles/PMC12727508/#Fig2) · [重算脚本](../directions/qec/scripts/neutral_atom_decode.py)
 
+## 从源文件到可查询的条目
+
+五家选择的基本单位不同。要解决同一论文有几个版本的问题，可以顺着 OpenAlex 的一行看。想让读者从一段讲解找到运行所用的代码，可以顺着 PennyLane 的一行看。
+
+```mermaid
+flowchart LR
+    OA["OpenAlex · 多处来源记录"] --> OM["匹配、合并到 Work ID"] --> OW["同一论文的发表与存放位置"]
+    EZ["Error Correction Zoo · 每个码一份 YAML"] --> ER["码 ID、关系说明、参考文献"] --> EW["码条目与关系图"]
+    C7["Context7 · 库名和问题"] --> CI["解析到库 ID，再带问题查片段"] --> CW["指令示例与上游文件"]
+    PL["PennyLane · demo.py 与元数据"] --> PB["Sphinx 构建、打包"] --> PW["图文教程、Notebook 与源码"]
+    ML["OpenML · 任务 ID"] --> MT["取数据、目标列和测试划分"] --> MW["同一任务下的算法运行"]
+```
+
+| 知识库 | 顺着代码能看到怎样的构建过程 | 对本库的取舍 |
+| --- | --- | --- |
+| OpenAlex | 入队记录按 DOI、PMID、规范化题名统计批内冲突。遇到可能冲突的记录，逐条处理并提交。合并已判定为同一成果的 Work 时，旧 ID 留下去向，来源记录改指目标 Work。Bluvstein 那篇由一个 Work 连到四处收录位置。[分配代码](https://github.com/ourresearch/openalex-guts/blob/8b0e87d0589abb75e03b66dbc7e6b6a00896688f/scripts/queue_record_assign_work.py#L33-L76) · [合并代码](https://github.com/ourresearch/openalex-guts/blob/8b0e87d0589abb75e03b66dbc7e6b6a00896688f/merge/merge_work.py#L55-L83) · [实际记录](https://api.openalex.org/works/W4416075932) | 同一篇从多个问法、多个地址被找到，候选只占一个位置。原图链接仍保留各自版本。 |
+| Error Correction Zoo | 表面码的 YAML 同时写了解码适用条件、文献、上位码 ID 和关系说明。例如它解释了为何表面码的 CSS 稳定子构造可推广到高维流形。构建任务读取数据，在独立的站点生成器目录运行 `yarn buildall`，复用文献与关系图缓存。[解码段](https://github.com/errorcorrectionzoo/eczoo_data/blob/1cbdc38c28fd32079c0177b7b591fecd5d2d8127/codes/quantum/qubits/stabilizer/topological/surface/2d_surface/surface.yml#L123-L130) · [关系及说明](https://github.com/errorcorrectionzoo/eczoo_data/blob/1cbdc38c28fd32079c0177b7b591fecd5d2d8127/codes/quantum/qubits/stabilizer/topological/surface/2d_surface/surface.yml#L194-L201) · [站点构建](https://github.com/errorcorrectionzoo/eczoo_data/blob/1cbdc38c28fd32079c0177b7b591fecd5d2d8127/.github/workflows/build-and-deploy-site.yml#L139-L144) | 本库的专题成员写明“这篇回答哪一步”。检索可以按这句话选论文，读者可沿旁边的图号核对。 |
+| Context7 | 客户端先带库名和问题调用 `/v2/libs/search`，再带选定的库 ID 和同一问题调用 `/v2/context`，还可指定版本。Stim 页返回的测量示例可追到上游 `doc/gates.md`。公开客户端能说明请求顺序，服务端的分段和排序仍需其他资料才能确认。[查库](https://github.com/upstash/context7/blob/fc8cf8b2331e83072a0562f3a4854ba57a027170/packages/mcp/src/lib/api.ts#L166-L190) · [取片段](https://github.com/upstash/context7/blob/fc8cf8b2331e83072a0562f3a4854ba57a027170/packages/mcp/src/lib/api.ts#L588-L609) · [Stim 条目](https://context7.com/quantumlib/stim) | 回答“哪篇”后还要回答“在哪里”。返回论文 ID、对应原图或章节、版本链接，让 AI 继续读原段落。 |
+| PennyLane Demos | 表面码教程的 `metadata.json` 登记分类、参考文献和相关教程。`demo.py` 把码格、稳定子、综合征提取电路按阅读顺序配图。打包代码提取 Sphinx 生成的正文，连同图、Notebook、源代码和依赖一起分发。[教程元数据](https://github.com/PennyLaneAI/demos/blob/c38f8d3ecf8a2108f108e612c04e6e4f1fbff82d/demonstrations_v2/intro_to_surface_code/metadata.json) · [三张图的出处](https://github.com/PennyLaneAI/demos/blob/c38f8d3ecf8a2108f108e612c04e6e4f1fbff82d/demonstrations_v2/intro_to_surface_code/demo.py#L31-L70) · [打包代码](https://github.com/PennyLaneAI/demos/blob/c38f8d3ecf8a2108f108e612c04e6e4f1fbff82d/lib/demo/lib/demo.py#L404-L447) | 在方法图上交代输入、操作与输出；有实现的步骤直接连脚本。教程演示和论文复现分别标明完成范围。 |
+| OpenML | Task 59 把数据集 61、目标列、十折分层划分和准确率固定为同一个任务。Python 客户端 `get_task(59, download_splits=True)` 先取任务，再按其中的 ID 取数据和划分。两个算法的预测可对回同一折、同一行。[任务原始字段](https://www.openml.org/api/v1/json/task/59) · [客户端实现](https://github.com/openml/openml-python/blob/ccb524473f91b22a66b8680df569736161ff7b0d/openml/tasks/functions.py#L159-L209) | 对照两篇解码论文时，把数据来自哪台器件、用多少轮、指标如何计数留在运行记录。检索入口用 ID 引到该记录。 |
+
+### 同一句话里有两个研究目标时
+
+多查一次怎样写进程序，可以对照 LlamaIndex 的查询合并组件。它保留原问，可让模型生成补充问法，每条都执行检索，再合并结果。可选的一种合并方法按节点哈希认出同一段材料，再累计它在各张结果表里的倒数排名。五家知识库解决的是资料如何组织，这个组件解决的是怎样查同一批资料。[生成补充问法](https://github.com/run-llama/llama_index/blob/abf5e30743f8c2c46fce69c9a935091e10423fb9/llama-index-core/llama_index/core/retrievers/fusion_retriever.py#L83-L111) · [执行各查询](https://github.com/run-llama/llama_index/blob/abf5e30743f8c2c46fce69c9a935091e10423fb9/llama-index-core/llama_index/core/retrievers/fusion_retriever.py#L265-L299) · [按排名合并](https://github.com/run-llama/llama_index/blob/abf5e30743f8c2c46fce69c9a935091e10423fb9/llama-index-core/llama_index/core/retrievers/fusion_retriever.py#L113-L149)
+
+```mermaid
+flowchart LR
+    Q["读者问：超导腔能制备指定态，也能延长寿命吗？"] --> A["按对象和目标查：振子＋制备"]
+    Q --> B["按对象和目标查：振子＋寿命"]
+    A --> C["制备仿真 · 图 5"]
+    B --> D["存储实验 · 图 3d"]
+    C --> E["每个目标优先留一篇，按论文 ID 合并"]
+    D --> E
+    Q --> F["原句也做书目检索"]
+    F --> E
+```
+
+本库在机器索引的 `search_goal_groups` 维护对象、目标和中英文问法，`paper_questions.members` 维护各篇的贡献、原图位置和链接。补查时把这两处连起来，按书目的稳定 ID 去重。这样新增问法只需改索引，也能复用以前读论文时找到的图。目前覆盖振子制备与存储、量子点粗调与自旋振荡两组。实际测试中，先给每个目标留一个位置，才让超导腔实验进入前三；联网作答的收益还要看模型自己能否找到那篇论文。[机器索引](../catalog/knowledge.json) · [检索实现](../scripts/find_papers.py) · [三组联网答卷的逐篇对照](RESEARCH_PRACTICE.md#自动补查后联网-gpt-少漏了论文吗)
+
 ## 用光子阻塞检验这套做法
 
 假设有人问“单个原子造成光子阻塞时，扣背景前后的零延迟关联怎么比较？”只从开放获取链接取文件，会遇到一个真实的歧义。OpenAlex 将 Nature 实验条目连到 `quant-ph/0507065`。Caltech 也在同一条记录下列出这份 PDF。打开论文，引言把实验列为作者此前发表的工作，本文给出理论模型。[OpenAlex 实验条目](https://openalex.org/W2140322314) · [Caltech 馆藏](https://authors.library.caltech.edu/records/ev7p1-k4c06) · [理论稿](https://arxiv.org/abs/quant-ph/0507065)

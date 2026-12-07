@@ -155,7 +155,7 @@
       "path": "docs/KNOWLEDGE_BASE_DESIGN.md",
       "title": "五个公开知识库怎样构建，我们可以借用什么",
       "category": "methods",
-      "summary": "五个公开知识库如何组织资料，代表条目各能回答什么；含中性原子丢失标记的查找路径与光子阻塞论文的版本辨认。",
+      "summary": "对照五个公开知识库的源文件、构建代码和实际条目，说明如何合并版本、记录关系、连接图表与运行，以及怎样将这些做法用于本库检索。",
       "topic_ids": [
         "agent-navigation"
       ]
@@ -2217,7 +2217,7 @@
       "path": "docs/RESEARCH_PRACTICE.md",
       "title": "从查论文到做复现，我们怎么少走弯路？",
       "category": "issues",
-      "summary": "记录找论文、核对图表、比较测量指标和排查复现偏差时实际遇到的问题、改法和原始出处。",
+      "summary": "用九道问法和振子反馈题的三份联网答卷对照自动补查前后的候选、实际引用与图页。另记比较指标和排查复现偏差的实例。",
       "topic_ids": [
         "agent-navigation",
         "reproduction-methods"
@@ -2233,6 +2233,24 @@
         "agent-navigation",
         "imaging-readout"
       ]
+    }
+  ],
+  "search_goal_groups": [
+    {
+      "context": "量子振子",
+      "aliases": ["振子", "超导腔", "谐振腔", "玻色模式", "oscillator", "oscillators", "bosonic mode", "cavity"],
+      "goals": {
+        "量子态制备": ["制备", "态制备", "做出来", "做出目标态", "造出", "prepare", "preparing", "preparation"],
+        "存储寿命": ["寿命", "存储时间", "存多久", "留得更久", "保存更久", "多存一会", "保护量子信息", "lifetime", "lifetimes", "last longer", "store it longer"]
+      }
+    },
+    {
+      "context": "量子点",
+      "aliases": ["量子点", "自旋比特", "自旋量子比特", "quantum dot", "quantum dots", "spin qubit"],
+      "goals": {
+        "双量子点工作区粗调": ["粗调", "工作区", "导通边界", "双点区", "operating region", "coarse tuning"],
+        "自旋 Rabi 振荡": ["rabi", "拉比", "自旋振荡"]
+      }
     }
   ],
   "paper_questions": [

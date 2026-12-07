@@ -1,0 +1,31 @@
+[
+  {
+    "title": "Born-rule physics-informed spiking neural networks for shot-noise-aware quantum state tomography",
+    "url": "https://link.springer.com/article/10.1007/s10489-026-07546-x",
+    "reason": "BR-PISNN 按 Born 规则把每次测量建模为 Bernoulli 脉冲，用物理约束脉冲神经网络做量子态层析。在 2–5 比特上评估，能耗为运算模型估算。",
+    "reading_scope": "本次核对出版社正式摘要，尚未逐节阅读全文。",
+    "question_route": {
+      "question": "用脉冲神经网络做量子态层析，文中给的能耗是实测还是估算？"
+    }
+  },
+  {
+    "title": "Non-Markovian feedback for optimized quantum error correction",
+    "url": "https://doi.org/10.1103/PhysRevLett.134.020601",
+    "reason": "Puviani 等让循环神经网络记住历次辅助比特读数，给出后续 GKP 纠错门的参数，在有耗散的腔振子模型中评估逻辑态寿命。",
+    "reading_scope": "图 1、2 说明辅助比特测量、网络记忆与后续纠错门的顺序。图 3 比较逻辑态寿命。引用这篇论文的 Transformer 工作使用了早期题名，两版共用 arXiv:2312.07391。第 5、6 页参考文献 [3]、[54] 分别指向超导腔纠错实验和控制仿真。",
+    "question_route": {
+      "question": "辅助比特以前几轮的测量结果，怎样用来调整 GKP 振子的下一轮纠错？",
+      "reading_url": "https://arxiv.org/pdf/2312.07391v2#page=2"
+    }
+  },
+  {
+    "title": "Model-Free Quantum Control with Reinforcement Learning",
+    "url": "https://doi.org/10.1103/physrevx.12.011059",
+    "reason": "Sivak 等用强化学习训练控制器，根据辅助比特的测量结果选择下一步操作，在振子模拟中制备目标量子态。",
+    "reading_scope": "图 1 说明测量、控制器与奖励的关系。图 5 模拟有限时长 SNAP 门制备三光子福克态，先将按理想门训练的开环方案用于有限时长门，再与直接在有限时长门下训练的测量反馈策略比较。参考文献 [47] 给出作者代码。",
+    "question_route": {
+      "question": "模拟制备三光子福克态时，SNAP 门有误差，测量反馈比开环控制能改善多少？",
+      "reading_url": "https://arxiv.org/pdf/2104.14539v1#page=9"
+    }
+  }
+]
