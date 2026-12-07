@@ -1,6 +1,6 @@
 # AI × 量子计算逐篇书目
 
-本专题共 120 篇。其中 92 篇直接研究 AI 与量子计算的交叉问题，包括 83 篇用 AI 研究量子问题、9 篇研究量子机器学习。其余 28 篇提供传统算法、实验平台或相邻研究的参照。本专题中有 36 篇进入[实现登记表](../PAPERS.md)，可查代码和运行进展。
+本专题共 123 篇。其中 95 篇直接研究 AI 与量子计算的交叉问题，包括 86 篇用 AI 研究量子问题、9 篇研究量子机器学习。其余 28 篇提供传统算法、实验平台或相邻研究的参照。本专题中有 36 篇进入[实现登记表](../PAPERS.md)，可查代码和运行进展。
 
 按研究任务浏览，每篇列出方法、原文和阅读范围。有本地解读或实现对照时，可从条目直接打开。
 
@@ -51,25 +51,32 @@ python3 scripts/find_papers.py '中性原子图 2d 的错误率用哪个脚本�
 | 超导腔 GKP 纠错后的逻辑比特寿命超过哪种物理编码，增益是多少？ | [打开原文图表](https://arxiv.org/pdf/2211.09116v1#page=4) · 图 2 说明实验怎样给纠错参数打分。图 3d 从平均信道保真度的衰减比较 GKP 逻辑比特、腔内物理比特与辅助比特。第 9 页参考文献 [41] 引用团队此前的控制仿真 |  |
 | 量子比特连通性受限时，怎样比较强化学习找到的容错逻辑态制备电路的接受率和逻辑错误率？ | [打开原文图表](https://arxiv.org/pdf/2402.17761v1#page=12) · 图 7a–d 画出全连接、Sycamore 和 IBMQ Tokyo 连通性约束下找到的电路。图 7e、f 比较这些电路在模拟噪声下的接受率与逻辑错误率。参考文献 [96] 给出作者代码 |  |
 | 存在单光子和双光子损失时，强化学习找到的自治纠错编码与二项式编码的保真度怎样比较？ | [打开原文图表](https://arxiv.org/pdf/2511.12482v1#page=7) · 图 4 说明两阶段训练。图 5c 比较 GRL、此前的 RL 编码、二项式编码、T4C 编码和盈亏平衡参照的保真度，分别画出单光子损失与含双光子损失的结果。参考文献 [53] 给出作者代码 |  |
+| 表面码的丢失标记怎样输入三维卷积网络，和丢失感知 MLE 相比，码块逻辑错误率怎样？ | [打开原文图表](https://arxiv.org/pdf/2611.34891v1#page=4) · 预印本图 2a–b 与方法段。双轨编码区分测量结果和丢失，固定丢失错误占比 λ=0.98 时将网络与 envelope MLE、envelope matching 比较 |  |
+| 纠错轮数增加时，GPU 解码一整段综合征记录要多久？相机曝光后的各段延迟在哪里看？ | [打开原文图表](https://arxiv.org/pdf/2611.15104v1#page=5) · 预印本图 2、图 4 和表 I。相机读出与控制链路经过实测，图 4 的输入为模拟综合征。图 4b 在物理错误率 0.5% 下报告完整记录的一次 GPU 前向耗时，表 I 列出曝光后的分段延迟 |  |
+| Duet 怎样在横向 CNOT 门两侧交换特征，再把各层的逻辑翻转预测合并？ | [打开原文图表](https://arxiv.org/pdf/2611.31607v1#page=5) · 预印本图 2 的跨码块特征交换、逐层输出与 soft XOR，图 3 的模拟基准及第 14 页的作者代码说明 |  |
 | Snowflake 逐轮解码的 timestep 能换算成硬件延迟吗？ | [5. 运行成本与前置开销](../directions/qec/SNOWFLAKE_COMPARISON.md#5-运行成本与前置开销) · [原文](https://arxiv.org/html/2406.01701v3) | [Snowflake 逐轮解码与 FM(UF) 小网格对照](../directions/qec/results/snowflake-stream-20261101/metrics.json) · [脚本](../directions/qec/scripts/snowflake_stream.py) · [运行记录](../directions/qec/results/snowflake-stream-20261101/run.json) |
 
 ## 沿参考文献找论文
 
-左栏是查找的起点。右栏按该版本的参考文献编号列出被引论文，点击作者可打开其原文。
+左栏是查找的起点。点击右栏的参考文献编号可查看引用所在页，点击作者或题名可打开被引论文。
 
 | 从哪篇论文出发 | 它引用了哪些已收录论文 |
 | --- | --- |
-| [Intelligent Optimal Control of Rydberg Gates with Incremental-Update Deep Reinforcement Learning](https://arxiv.org/pdf/2605.04628v1#page=14) | [28 · Aleix Llenas](https://arxiv.org/pdf/2407.09308v1) · [38 · V. V. Sivak](https://arxiv.org/pdf/2104.14539v1) · [39 · Remmy Zen](https://arxiv.org/pdf/2402.17761v1) · [42 · David F. Wise](https://arxiv.org/pdf/2005.01144v1) · [55 · Yue Yin](https://arxiv.org/pdf/2511.12482v1) · [88 · Kevin Reuer](https://arxiv.org/pdf/2210.16715v1) |
-| [Review and experimental benchmarking of machine learning algorithms for efficient optimization of cold atom experiments](https://arxiv.org/pdf/2312.13397v1#page=20) | [25 · Aaron D. Tranter](https://arxiv.org/pdf/1805.00654v1) · [28 · P. B. Wigley](https://arxiv.org/pdf/1507.04964v2) · [30 · Adam J. Barker](https://arxiv.org/pdf/1908.08495v2) · [31 · E. T. Davletov](https://arxiv.org/pdf/2003.00346v1) |
-| [Topological Quantum Reservoir Computing](https://arxiv.org/pdf/2611.24013v1#page=6) | [10 · Keisuke Fujii](https://arxiv.org/pdf/1602.08159v2) · [11 · Kohei Nakajima](https://arxiv.org/pdf/1803.04574v1) · [21 · Rodrigo Araiza Bravo](https://harvest.aps.org/v2/journals/articles/10.1103/PRXQuantum.3.030325/fulltext) |
-| [A fault-tolerant neutral-atom architecture for universal quantum computation](https://pmc.ncbi.nlm.nih.gov/articles/PMC12727508/#CR50) | [50 · J. Pablo Bonilla Ataides](https://arxiv.org/pdf/2509.11370v1) |
-| [Quantum feedback control with a transformer neural network architecture](https://arxiv.org/pdf/2411.19253v2#page=5) | [2 · Matteo Puviani](https://arxiv.org/pdf/2312.07391v2) · [5 · Thomas Fösel](https://harvest.aps.org/v2/journals/articles/10.1103/PhysRevX.8.031084/fulltext) · [6 · Zhikang T. Wang](https://arxiv.org/pdf/1910.09200v4) · [8 · Kevin Reuer](https://arxiv.org/pdf/2210.16715v1) |
-| [Non-Markovian feedback for optimized quantum error correction](https://arxiv.org/pdf/2312.07391v2#page=5) | [3 · V. V. Sivak](https://arxiv.org/pdf/2211.09116v1) · [54 · V. V. Sivak](https://arxiv.org/pdf/2104.14539v1) |
-| [Realizing a deep reinforcement learning agent for real-time quantum feedback](https://arxiv.org/pdf/2210.16715v1#page=13) | [30 · V. V. Sivak](https://arxiv.org/pdf/2104.14539v1) |
-| [Digital-analog quantum genetic algorithm using Rydberg-atom arrays](https://arxiv.org/pdf/2407.09308v1#page=12) | [15 · Jonathan Z Lu](https://arxiv.org/pdf/2401.02940v1) |
-| [Real-time quantum error correction beyond break-even](https://arxiv.org/pdf/2211.09116v1#page=9) | [41 · V. V. Sivak](https://arxiv.org/pdf/2104.14539v1) |
+| [Intelligent Optimal Control of Rydberg Gates with Incremental-Update Deep Reinforcement Learning](https://arxiv.org/abs/2605.04628) | [〔28〕](https://arxiv.org/pdf/2605.04628v1#page=14) [Aleix Llenas](https://arxiv.org/pdf/2407.09308v1) · [〔38〕](https://arxiv.org/pdf/2605.04628v1#page=14) [V. V. Sivak](https://arxiv.org/pdf/2104.14539v1) · [〔39〕](https://arxiv.org/pdf/2605.04628v1#page=14) [Remmy Zen](https://arxiv.org/pdf/2402.17761v1) · [〔42〕](https://arxiv.org/pdf/2605.04628v1#page=14) [David F. Wise](https://arxiv.org/pdf/2005.01144v1) · [〔55〕](https://arxiv.org/pdf/2605.04628v1#page=15) [Yue Yin](https://arxiv.org/pdf/2511.12482v1) · [〔88〕](https://arxiv.org/pdf/2605.04628v1#page=16) [Kevin Reuer](https://arxiv.org/pdf/2210.16715v1) |
+| [Review and experimental benchmarking of machine learning algorithms for efficient optimization of cold atom experiments](https://arxiv.org/abs/2312.13397) | [〔25〕](https://arxiv.org/pdf/2312.13397v1#page=20) [Aaron D. Tranter](https://arxiv.org/pdf/1805.00654v1) · [〔28〕](https://arxiv.org/pdf/2312.13397v1#page=20) [P. B. Wigley](https://arxiv.org/pdf/1507.04964v2) · [〔30〕](https://arxiv.org/pdf/2312.13397v1#page=21) [Adam J. Barker](https://arxiv.org/pdf/1908.08495v2) · [〔31〕](https://arxiv.org/pdf/2312.13397v1#page=21) [E. T. Davletov](https://arxiv.org/pdf/2003.00346v1) |
+| [Topological Quantum Reservoir Computing](https://arxiv.org/abs/2611.24013) | [〔10〕](https://arxiv.org/pdf/2611.24013v1#page=6) [Keisuke Fujii](https://arxiv.org/pdf/1602.08159v2) · [〔11〕](https://arxiv.org/pdf/2611.24013v1#page=6) [Kohei Nakajima](https://arxiv.org/pdf/1803.04574v1) · [〔21〕](https://arxiv.org/pdf/2611.24013v1#page=6) [Rodrigo Araiza Bravo](https://harvest.aps.org/v2/journals/articles/10.1103/PRXQuantum.3.030325/fulltext) |
+| [A fault-tolerant neutral-atom architecture for universal quantum computation](https://pmc.ncbi.nlm.nih.gov/articles/PMC12727508/) | [〔50〕](https://pmc.ncbi.nlm.nih.gov/articles/PMC12727508/#CR50) [J. Pablo Bonilla Ataides](https://arxiv.org/pdf/2509.11370v1) |
+| [Quantum feedback control with a transformer neural network architecture](https://arxiv.org/html/2411.19253v2) | [〔2〕](https://arxiv.org/pdf/2411.19253v2#page=5) [Matteo Puviani](https://arxiv.org/pdf/2312.07391v2) · [〔5〕](https://arxiv.org/pdf/2411.19253v2#page=6) [Thomas Fösel](https://harvest.aps.org/v2/journals/articles/10.1103/PhysRevX.8.031084/fulltext) · [〔6〕](https://arxiv.org/pdf/2411.19253v2#page=6) [Zhikang T. Wang](https://arxiv.org/pdf/1910.09200v4) · [〔8〕](https://arxiv.org/pdf/2411.19253v2#page=6) [Kevin Reuer](https://arxiv.org/pdf/2210.16715v1) |
+| [Non-Markovian feedback for optimized quantum error correction](https://doi.org/10.1103/PhysRevLett.134.020601) | [〔3〕](https://arxiv.org/pdf/2312.07391v2#page=5) [V. V. Sivak](https://arxiv.org/pdf/2211.09116v1) · [〔54〕](https://arxiv.org/pdf/2312.07391v2#page=6) [V. V. Sivak](https://arxiv.org/pdf/2104.14539v1) |
+| [Realizing a deep reinforcement learning agent for real-time quantum feedback](https://doi.org/10.1038/s41467-023-42901-3) | [〔30〕](https://arxiv.org/pdf/2210.16715v1#page=13) [V. V. Sivak](https://arxiv.org/pdf/2104.14539v1) |
+| [Neural Decoders for Universal Quantum Algorithms](https://doi.org/10.1103/vjn1-mbxl) | [〔29〕](https://arxiv.org/pdf/2509.11370v1#page=8) [A fault-tolerant neutral-atom architecture for universal quantum computation](https://pmc.ncbi.nlm.nih.gov/articles/PMC12727508/) · [〔53〕](https://arxiv.org/pdf/2509.11370v1#page=9) [Leveraging Qubit Loss Detection in Fault-Tolerant Quantum Algorithms](https://doi.org/10.1103/ycwc-3myc) |
+| [Digital-analog quantum genetic algorithm using Rydberg-atom arrays](https://doi.org/10.1103/physreva.110.042603) | [〔15〕](https://arxiv.org/pdf/2407.09308v1#page=12) [Jonathan Z Lu](https://arxiv.org/pdf/2401.02940v1) |
+| [Real-time quantum error correction beyond break-even](https://doi.org/10.1038/s41586-023-05782-6) | [〔41〕](https://arxiv.org/pdf/2211.09116v1#page=9) [V. V. Sivak](https://arxiv.org/pdf/2104.14539v1) |
+| [Neural-Network Decoders for Qubit Loss](https://arxiv.org/abs/2611.34891) | [〔15〕](https://arxiv.org/pdf/2611.34891v1#page=7) [Leveraging Qubit Loss Detection in Fault-Tolerant Quantum Algorithms](https://doi.org/10.1103/ycwc-3myc) · [〔44〕](https://arxiv.org/pdf/2611.34891v1#page=8) [J. Pablo Bonilla Ataides](https://arxiv.org/pdf/2509.11370v1) · [〔50〕](https://arxiv.org/pdf/2611.34891v1#page=8) [A fault-tolerant neutral-atom architecture for universal quantum computation](https://pmc.ncbi.nlm.nih.gov/articles/PMC12727508/) |
+| [An Architecture for Real-Time Quantum Error Correction with Neutral Atoms](https://arxiv.org/abs/2611.15104) | [〔44〕](https://arxiv.org/pdf/2611.15104v1#page=9) [A fault-tolerant neutral-atom architecture for universal quantum computation](https://pmc.ncbi.nlm.nih.gov/articles/PMC12727508/) |
+| [Neural Decoding of Logical Clifford Circuits with Transversal Gates](https://arxiv.org/abs/2611.31607) | [〔10〕](https://arxiv.org/pdf/2611.31607v1#page=28) [J. Pablo Bonilla Ataides](https://arxiv.org/pdf/2509.11370v1) |
 
-## AI × 量子计算论文（92 篇）
+## AI × 量子计算论文（95 篇）
 
 ### 神经解码
 
@@ -114,6 +121,9 @@ python3 scripts/find_papers.py '中性原子图 2d 的错误率用哪个脚本�
 
 - [Quantum error correction below the surface code threshold](https://pmc.ncbi.nlm.nih.gov/articles/PMC11864966/)。Willow 表面码存储将离线神经解码与匹配算法对照。实时路径使用另一套解码器，不能把离线准确率与实时延迟合并。
   材料范围：Real-time decoding 与 Fig. 4；用于区分流式处理、软件响应与未实施的反馈，不作为中性原子同任务基线。 正文及 Fig. 1、4 区分离线神经解码与实时解码 · `surface-code-realtime-google` · [中性原子实时解码的适用条件](NEUTRAL_ATOM_REALTIME_DECODING.md) · 相关任务：噪声与纠错
+
+- [Neural Decoding of Logical Clifford Circuits with Transversal Gates](https://arxiv.org/abs/2611.31607)。Guang 等用 Duet 解码通用逻辑 Clifford 电路，在横向门连接的码块之间传递特征，按层预测并合并逻辑翻转。两组基准使用模拟数据。
+  材料范围：预印本图 2 的跨码块特征交换、逐层输出与 soft XOR，图 3 的模拟基准及第 14 页的作者代码说明 · `arxiv:2611.31607` · [中性原子神经解码的适用条件](NEUTRAL_ATOM_DECODING.md) · [作者代码 · Duet](https://github.com/a85tract/Duet/tree/d651a0408bc4b025ce646eadb1d7025cd6460c11)
 
 ### 冷原子优化器
 
@@ -371,11 +381,17 @@ python3 scripts/find_papers.py '中性原子图 2d 的错误率用哪个脚本�
 
 ### 中性原子解码
 
-- [A fault-tolerant neutral-atom architecture for universal quantum computation](https://pmc.ncbi.nlm.nih.gov/articles/PMC12727508/)。在中性原子逻辑存储实验中，神经解码器用综合征和原子丢失信息判断逻辑错误；有公开归档的离线推理与比较。
-  材料范围：正文摘录 · `doi:10.1038/s41586-025-09848-5` · [实现登记](../directions/qec/PAPERS.md#a-fault-tolerant-neutral-atom-architecture-for-universal-quantum-computation) · [中性原子神经解码的适用条件](NEUTRAL_ATOM_DECODING.md) · [中性原子解码：作者结果重算与轮数仿真](../directions/qec/NEUTRAL_ATOM_DECODING_COMPARISON.md) · 相关任务：神经解码
+- [A fault-tolerant neutral-atom architecture for universal quantum computation](https://pmc.ncbi.nlm.nih.gov/articles/PMC12727508/)。在中性原子逻辑存储实验中用综合征和原子丢失信息判断逻辑错误。作者归档支持在同批四轮记录上比较混合解码器保留与忽略丢失标记的每轮逻辑错误率。
+  材料范围：正文摘录 · `doi:10.1038/s41586-025-09848-5` · [实现登记](../directions/qec/PAPERS.md#a-fault-tolerant-neutral-atom-architecture-for-universal-quantum-computation) · 早期预印本 · [Architectural mechanisms of a universal fault-tolerant quantum computer](https://arxiv.org/abs/2506.20661v1) · [中性原子神经解码的适用条件](NEUTRAL_ATOM_DECODING.md) · [中性原子解码：作者结果重算与轮数仿真](../directions/qec/NEUTRAL_ATOM_DECODING_COMPARISON.md) · 引用出处：[《Neural Decoders for Universal Quantum Algorithms》arXiv:2509.11370v1 参考文献 〔29〕](https://arxiv.org/pdf/2509.11370v1#page=8) · 引用出处：[《Neural-Network Decoders for Qubit Loss》arXiv:2611.34891v1 参考文献 〔50〕](https://arxiv.org/pdf/2611.34891v1#page=8) · 引用出处：[《An Architecture for Real-Time Quantum Error Correction with Neutral Atoms》arXiv:2611.15104v1 参考文献 〔44〕](https://arxiv.org/pdf/2611.15104v1#page=9) · 相关任务：神经解码
 
 - [Neural Decoders for Universal Quantum Algorithms](https://doi.org/10.1103/vjn1-mbxl)。Bonilla Ataides 等用模块化注意力网络处理逻辑门传播的综合征关联。论文比较有、无丢失信息时的解码表现，并关联中性原子容错架构实验。
-  材料范围：v1 图 1 给出跨逻辑门的解码结构。图 2 在含丢失的 [[15,1,3]] 码传态电路上做数值比较。中性原子设备的实验结果见引用该文的架构论文 · `arxiv:2509.11370` · 引用出处：[《A fault-tolerant neutral-atom architecture for universal quantum computation》Nature 正式版参考文献 〔50〕](https://pmc.ncbi.nlm.nih.gov/articles/PMC12727508/#CR50) · 相关任务：神经解码
+  材料范围：v1 图 1 给出跨逻辑门的解码结构。图 2 在含丢失的 [[15,1,3]] 码传态电路上做数值比较。中性原子设备的实验结果见引用该文的架构论文 · `arxiv:2509.11370` · 引用出处：[《A fault-tolerant neutral-atom architecture for universal quantum computation》Nature 正式版参考文献 〔50〕](https://pmc.ncbi.nlm.nih.gov/articles/PMC12727508/#CR50) · 引用出处：[《Neural-Network Decoders for Qubit Loss》arXiv:2611.34891v1 参考文献 〔44〕](https://arxiv.org/pdf/2611.34891v1#page=8) · 引用出处：[《Neural Decoding of Logical Clifford Circuits with Transversal Gates》arXiv:2611.31607v1 参考文献 〔10〕](https://arxiv.org/pdf/2611.31607v1#page=28) · 相关任务：神经解码
+
+- [Neural-Network Decoders for Qubit Loss](https://arxiv.org/abs/2611.34891)。Staples 等在含 Pauli 错误与里德堡门丢失的模拟电路上训练三维卷积解码器，利用三值测量与噪声参数预测逻辑翻转。
+  材料范围：预印本图 2a–b 与方法段。双轨编码区分测量结果和丢失，固定丢失错误占比 λ=0.98 时将网络与 envelope MLE、envelope matching 比较 · `arxiv:2611.34891` · [中性原子神经解码的适用条件](NEUTRAL_ATOM_DECODING.md) · 相关任务：神经解码
+
+- [An Architecture for Real-Time Quantum Error Correction with Neutral Atoms](https://arxiv.org/abs/2611.15104)。Wang 等将电路级模拟综合征注入中性原子控制链路，比较循环 Transformer 和 MWPM 的逻辑错误率，并测量 GPU 处理完整记录的耗时。
+  材料范围：预印本图 2、图 4 和表 I。相机读出与控制链路经过实测，图 4 的输入为模拟综合征。图 4b 在物理错误率 0.5% 下报告完整记录的一次 GPU 前向耗时，表 I 列出曝光后的分段延迟 · `arxiv:2611.15104` · [中性原子神经解码的适用条件](NEUTRAL_ATOM_DECODING.md) · 相关任务：神经解码
 
 ## 量子论文的基线与相邻研究（28 篇）
 
@@ -464,7 +480,7 @@ python3 scripts/find_papers.py '中性原子图 2d 的错误率用哪个脚本�
 ### 中性原子解码的参照文献
 
 - [Leveraging Qubit Loss Detection in Fault-Tolerant Quantum Algorithms](https://doi.org/10.1103/ycwc-3myc)。在丢失发生时刻未知时构造候选错误模型和解码先验，可对照丢失感知神经解码。
-  材料范围：既有摘要及 Appendix A 摘录；适配研究补读 arXiv v3 §2、Appendix B.1/B.2 的生命周期、候选丢失时刻、门取消、superchecks 与条件超图近似，未逐段对照正式版。HTML 页头日期与版本页不一致，以 v3 标识来源；完整作者实现尚未取得并确认 · `loss-detection-algorithms` · [晚到丢失标记对逐轮解码的影响](../directions/qec/DELAYED_LOSS_COMPARISON.md)
+  材料范围：既有摘要及 Appendix A 摘录；适配研究补读 arXiv v3 §2、Appendix B.1/B.2 的生命周期、候选丢失时刻、门取消、superchecks 与条件超图近似，未逐段对照正式版。HTML 页头日期与版本页不一致，以 v3 标识来源；完整作者实现尚未取得并确认 · `loss-detection-algorithms` · [晚到丢失标记对逐轮解码的影响](../directions/qec/DELAYED_LOSS_COMPARISON.md) · 引用出处：[《Neural Decoders for Universal Quantum Algorithms》arXiv:2509.11370v1 参考文献 〔53〕](https://arxiv.org/pdf/2509.11370v1#page=9) · 引用出处：[《Neural-Network Decoders for Qubit Loss》arXiv:2611.34891v1 参考文献 〔15〕](https://arxiv.org/pdf/2611.34891v1#page=7)
 
 - [Repeated Ancilla Reuse for Logical Computation on a Neutral Atom Quantum Computer](https://doi.org/10.1103/v7ny-fg31)。辅助原子复用实验报告中途测量、成像与再冷却的时序和损耗。
   材料范围：选择性阅读 arXiv:2506.09936v1 正文 Fig. 1 及 Appendix B/D/E：成像、冷却、光泵、识别/移动编程和完整 MCM 循环损耗及保留时序的对照。另补 Section VI、Fig. 5：补充储备原子与等时空闲的相干性对照，区分逐位置拟合再平均和全阵列先平均后拟合。全循环物理损耗、contrast 与本地逻辑等待通道分别解释；不是丢失 herald 到达分布 · `neutral-atom-ancilla-reuse` · [中性原子丢失信息的实际到达时间与等待损耗](NEUTRAL_ATOM_WAITING_CONDITIONS.md) · 相关任务：成像与读出

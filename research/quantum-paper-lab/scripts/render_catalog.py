@@ -64,7 +64,7 @@ def bibliography(papers):
     seeds = [r for r in records.values() if r.get("citations")]
     if seeds:
         lines += ["## 沿参考文献找论文", "",
-                  "左栏是查找的起点。右栏按该版本的参考文献编号列出被引论文，点击作者可打开其原文。", "",
+                  "左栏是查找的起点。点击右栏的参考文献编号可查看引用所在页，点击作者或题名可打开被引论文。", "",
                   "| 从哪篇论文出发 | 它引用了哪些已收录论文 |", "| --- | --- |"]
         for seed in seeds:
             links = []
@@ -72,8 +72,8 @@ def bibliography(papers):
                 source = entities["sources"][citation["source_id"]]
                 number = citation["locator"].split("参考文献 ")[-1].strip("[]")
                 author = next(iter(source.get("authors", [])), source["title"])
-                links.append(f"[{number} · {author}]({source.get('reading_url') or source['url']})")
-            lines.append(f"| [{seed['title']}]({seed['citations'][0]['citation_url']}) | {' · '.join(links)} |")
+                links.append(f"[〔{number}〕]({citation['citation_url']}) [{author}]({source.get('reading_url') or source['url']})")
+            lines.append(f"| [{seed['title']}]({seed['url']}) | {' · '.join(links)} |")
         lines.append("")
     seen = set()
     for group in BIBLIOGRAPHY_TOPICS:
@@ -95,6 +95,8 @@ def bibliography(papers):
                 url, scope = row["url"], row["read_scope"].rstrip("。")
             if not url.startswith(("https://", "http://")):
                 raise ValueError(f"Missing publication URL: {key}")
+            if preprint := rel.get("preprint"):
+                links.append(f"早期预印本 · [{preprint['title']}]({preprint['url']})")
             for doc_id in dict.fromkeys(row.get("document_ids", [])[:1] + rel.get("document_ids", [])):
                 doc = docs[doc_id]
                 dest = ROOT / doc["path"]

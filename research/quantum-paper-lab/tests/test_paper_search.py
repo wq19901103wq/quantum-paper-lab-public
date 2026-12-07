@@ -77,6 +77,18 @@ class PaperSearchTests(unittest.TestCase):
                         if run.get(key):
                             self.assertTrue((ROOT / run[key]).is_file(), run[key])
 
+    def test_citation_to_source_reaches_implementation_record(self):
+        architecture, = self.search.find("10.1038/s41586-025-09848-5")
+        for query in ("2506.20661", "arXiv:2506.20661v1", "Architectural mechanisms of a universal fault-tolerant quantum computer"):
+            self.assertEqual(self.search.find(query), [architecture])
+        citing = {ref["id"]: ref for ref in architecture["cited_by"]}
+        for key in ("arxiv:2611.34891", "arxiv:2611.15104", "arxiv:2509.11370"):
+            paper, = self.search.find(key)
+            ref, = [c for c in paper["citations"] if c["source_id"] == "neutral-atom-architecture"]
+            self.assertEqual(ref["paper_id"], architecture["id"])
+            self.assertEqual(ref["locator"], citing[key]["locator"])
+            self.assertEqual(ref["citation_url"], citing[key]["citation_url"])
+
     def test_two_references_to_one_paper(self):
         reuer, = self.search.find("10.1038/s41467-023-42901-3")
         self.assertEqual(self.search.find(reuer["alternate_titles"][0]), [reuer])

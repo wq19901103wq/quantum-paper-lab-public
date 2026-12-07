@@ -16,6 +16,20 @@
 
 这套查找方式也已接入 [AI × 量子书目](AI_QUANTUM_PAPERS.md#按问题找材料)。例如问中性原子图 2d 的逻辑错误率，先由书目 ID 找到那篇架构论文，再分别打开正式版图表对照和作者数据的离线推理脚本。问超导芯片识别重味喷注，同一入口会给出预印本摘要与已读范围。查询逻辑和阅读表共用同一组条目。[查询脚本](../scripts/find_papers.py)
 
+## 同一个纠错问题，五家的内容各能回答哪一段
+
+“中性原子丢失后，把丢失标记交给解码器，每轮逻辑错误率会怎样变化？我能从哪里看到原图和算法？”这个问题涵盖好几类知识。下面逐家打开一个公开条目或接口，用同一个问题检视其内容。OpenML 采用鸢尾花分类作为记录格式的对照。比较范围是表中样例。
+
+| 知识库和实际查看的内容 | 能据此回答什么 | 在我们的库里怎样接下去 |
+| --- | --- | --- |
+| **OpenAlex** 的 Bluvstein 论文记录把正式 DOI、PMC、PubMed 和 arXiv:2506.20661 列在同一 Work 下，并列出它引用的 134 项成果的 ID。[作品记录](https://openalex.org/W4416075932) · [结构化记录](https://api.openalex.org/works/https://doi.org/10.1038/s41586-025-09848-5) | 从预印本能认出正式版，也能沿参考表继续找论文。 | 输入[早期预印本](https://arxiv.org/abs/2506.20661v1)的编号、旧题名或正式 DOI，均可查到同一条书目。实验数值链接到正式版图 2d，复算链接到使用作者归档的运行。[正式版图 2](https://pmc.ncbi.nlm.nih.gov/articles/PMC12727508/#Fig2) · [图 2d 对照](../directions/qec/NEUTRAL_ATOM_DECODING_COMPARISON.md#fig-2d-与正式论文逐项对照) |
+| **Error Correction Zoo** 的表面码条目解释为何解码要用多轮综合征，列出码族的上位和近缘关系。[表面码的 Decoding、Parents、Cousins](https://errorcorrectionzoo.org/c/surface) | 读者能先弄清码和测量记录之间的关系。要判断实验里何时发现丢失，还需看读出协议。 | 专题用同一空位可能来自不同轮次的例子，解释读出信息的边界，再连到使用该信息的方法。[丢失标记的含义](NEUTRAL_ATOM_DECODING.md#同一个最终丢失标记为什么不够) |
+| **Context7** 的 Stim 页面返回带上游文件出处的指令片段，例如 `MY !5` 反转记录值，`MY(0.01) 5` 令测量记录以 1% 概率翻转。[指令片段](https://context7.com/quantumlib/stim) · [Stim 门指令原文](https://github.com/quantumlib/Stim/blob/main/doc/gates.md) | 可以查明一条测量指令到底向记录里写了什么。中性原子数据中第三种取值的物理含义要查作者的编码说明。 | 给“网络怎样读入丢失”同时提供输入含义、原图和论文版本。Staples 等的图 2a 给出了三值测量的双轨编码。[原文图 2a](https://arxiv.org/pdf/2611.34891v1#page=4) |
+| **PennyLane Demos** 的表面码教程画出码距 5 的旋转表面码、数据与辅助比特、X/Z 稳定子和综合征提取电路。同一目录可查代码和参考文献。[教程](https://pennylane.ai/qml/demos/intro_to_surface_code) · [教程源码及元数据](https://github.com/PennyLaneAI/demos/tree/master/demonstrations_v2/intro_to_surface_code) | 可以沿图看懂哪一组测量产生一个稳定子结果。实验中利用丢失信息能改善多少，需要另看同批数据的基线。 | 方法图旁放输入、输出与可比较的运行。中性原子专题的图从同一批四轮测量分别连到传统解码和神经网络，再连到混合结果。[方法图与实验条件](NEUTRAL_ATOM_DECODING.md) |
+| **OpenML** 的 Task 59 指定数据集 61、目标 `class`、分层十折划分、准确率，还规定输出含 `row_id` 和预测值。[鸢尾花分类任务](https://www.openml.org/t/59) · [任务字段](https://www.openml.org/api/v1/json/task/59) | 可以判断两个算法是否在相同任务和测试划分上比较。这个样例提供的是分类任务的记录方式。 | 比较解码器时保留码距、轮数、测试记录与每轮逻辑错误率的汇总规则。通过运行 ID 打开输入和脚本，才能解释同一模型在两种汇总方式下的差别。[作者归档的离线重算](../directions/qec/NEUTRAL_ATOM_DECODING_COMPARISON.md) |
+
+沿这条路径回到原问题，Bluvstein 等的作者归档提供了一个可以直接核对的比较。在同一批码距 5、四轮存储的数据上，混合解码器忽略丢失标记时，每轮逻辑错误率为 **1.6147%**，利用标记时为 **0.6228%**。两值来自归档 Notebook 的同一组输出。正式版图 2d、作者归档与本地重算均可分别打开。[归档原数与汇总顺序](NEUTRAL_ATOM_DECODING.md#早期作者-notebook-保留的基线数值) · [正式版图 2](https://pmc.ncbi.nlm.nih.gov/articles/PMC12727508/#Fig2) · [重算脚本](../directions/qec/scripts/neutral_atom_decode.py)
+
 ## 用光子阻塞检验这套做法
 
 假设有人问“单个原子造成光子阻塞时，扣背景前后的零延迟关联怎么比较？”只从开放获取链接取文件，会遇到一个真实的歧义。OpenAlex 将 Nature 实验条目连到 `quant-ph/0507065`。Caltech 也在同一条记录下列出这份 PDF。打开论文，引言把实验列为作者此前发表的工作，本文给出理论模型。[OpenAlex 实验条目](https://openalex.org/W2140322314) · [Caltech 馆藏](https://authors.library.caltech.edu/records/ev7p1-k4c06) · [理论稿](https://arxiv.org/abs/quant-ph/0507065)

@@ -124,7 +124,7 @@
       "path": "docs/KNOWLEDGE_BASE_DESIGN.md",
       "title": "五个公开知识库怎样构建，我们可以借用什么",
       "category": "methods",
-      "summary": "OpenAlex、Error Correction Zoo、Context7、PennyLane Demos 和 OpenML 的收录、关系、检索与运行组织方式，附光子阻塞实验和理论稿的辨认实例。",
+      "summary": "五个公开知识库如何组织资料，代表条目各能回答什么；含中性原子丢失标记的查找路径与光子阻塞论文的版本辨认。",
       "topic_ids": [
         "agent-navigation"
       ]
@@ -273,7 +273,7 @@
       "path": "docs/NEUTRAL_ATOM_DECODING.md",
       "title": "中性原子神经解码的适用条件",
       "category": "learning",
-      "summary": "丢失感知 MLE、神经集成与混合；正式版和早期作者归档分列。",
+      "summary": "中性原子丢失标记如何影响解码；从四轮存储实验沿引用读丢失仿真、GPU 解码耗时与通用横向门电路。",
       "topic_ids": [
         "neutral-atom-decoding",
         "neural-decoding"
@@ -2875,7 +2875,7 @@
         {
           "catalog": "papers",
           "id": "doi:10.1038/s41586-025-09848-5",
-          "reason": "在中性原子逻辑存储实验中，神经解码器用综合征和原子丢失信息判断逻辑错误；有公开归档的离线推理与比较。",
+          "reason": "在中性原子逻辑存储实验中用综合征和原子丢失信息判断逻辑错误。作者归档支持在同批四轮记录上比较混合解码器保留与忽略丢失标记的每轮逻辑错误率。",
           "task_ids": [
             "neutral-atom-decoding",
             "neural-decoding"
@@ -2896,7 +2896,11 @@
               "locator": "Nature 正式版参考文献 [50]",
               "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12727508/#CR50"
             }
-          ]
+          ],
+          "preprint": {
+            "title": "Architectural mechanisms of a universal fault-tolerant quantum computer",
+            "url": "https://arxiv.org/abs/2506.20661v1"
+          }
         },
         {
           "catalog": "sources",
@@ -3168,7 +3172,19 @@
           "answer": {
             "question": "中性原子发生丢失时，神经解码器怎样利用逻辑传态时读出的丢失标记？",
             "page": 5
-          }
+          },
+          "citations": [
+            {
+              "source_id": "neutral-atom-architecture",
+              "locator": "arXiv:2509.11370v1 参考文献 [29]",
+              "url": "https://arxiv.org/pdf/2509.11370v1#page=8"
+            },
+            {
+              "source_id": "loss-detection-algorithms",
+              "locator": "arXiv:2509.11370v1 参考文献 [53]",
+              "url": "https://arxiv.org/pdf/2509.11370v1#page=9"
+            }
+          ]
         },
         {
           "catalog": "sources",
@@ -3273,6 +3289,84 @@
             "question": "存在单光子和双光子损失时，强化学习找到的自治纠错编码与二项式编码的保真度怎样比较？",
             "page": 7
           }
+        },
+        {
+          "catalog": "sources",
+          "id": "arxiv:2611.34891",
+          "reason": "Staples 等在含 Pauli 错误与里德堡门丢失的模拟电路上训练三维卷积解码器，利用三值测量与噪声参数预测逻辑翻转。",
+          "task_ids": [
+            "neutral-atom-decoding",
+            "neural-decoding"
+          ],
+          "document_ids": [
+            "neutral-atom-decoding"
+          ],
+          "answer": {
+            "question": "表面码的丢失标记怎样输入三维卷积网络，和丢失感知 MLE 相比，码块逻辑错误率怎样？",
+            "page": 4
+          },
+          "citations": [
+            {
+              "source_id": "loss-detection-algorithms",
+              "locator": "arXiv:2611.34891v1 参考文献 [15]",
+              "url": "https://arxiv.org/pdf/2611.34891v1#page=7"
+            },
+            {
+              "source_id": "arxiv:2509.11370",
+              "locator": "arXiv:2611.34891v1 参考文献 [44]",
+              "url": "https://arxiv.org/pdf/2611.34891v1#page=8"
+            },
+            {
+              "source_id": "neutral-atom-architecture",
+              "locator": "arXiv:2611.34891v1 参考文献 [50]",
+              "url": "https://arxiv.org/pdf/2611.34891v1#page=8"
+            }
+          ]
+        },
+        {
+          "catalog": "sources",
+          "id": "arxiv:2611.15104",
+          "reason": "Wang 等将电路级模拟综合征注入中性原子控制链路，比较循环 Transformer 和 MWPM 的逻辑错误率，并测量 GPU 处理完整记录的耗时。",
+          "task_ids": [
+            "neutral-atom-decoding",
+            "neural-decoding"
+          ],
+          "document_ids": [
+            "neutral-atom-decoding"
+          ],
+          "answer": {
+            "question": "纠错轮数增加时，GPU 解码一整段综合征记录要多久？相机曝光后的各段延迟在哪里看？",
+            "page": 5
+          },
+          "citations": [
+            {
+              "source_id": "neutral-atom-architecture",
+              "locator": "arXiv:2611.15104v1 参考文献 [44]",
+              "url": "https://arxiv.org/pdf/2611.15104v1#page=9"
+            }
+          ]
+        },
+        {
+          "catalog": "sources",
+          "id": "arxiv:2611.31607",
+          "reason": "Guang 等用 Duet 解码通用逻辑 Clifford 电路，在横向门连接的码块之间传递特征，按层预测并合并逻辑翻转。两组基准使用模拟数据。",
+          "task_ids": [
+            "neural-decoding"
+          ],
+          "document_ids": [
+            "neutral-atom-decoding"
+          ],
+          "answer": {
+            "question": "Duet 怎样在横向 CNOT 门两侧交换特征，再把各层的逻辑翻转预测合并？",
+            "page": 5
+          },
+          "citations": [
+            {
+              "source_id": "arxiv:2509.11370",
+              "locator": "arXiv:2611.31607v1 参考文献 [10]",
+              "url": "https://arxiv.org/pdf/2611.31607v1#page=28"
+            }
+          ]
         }
       ]
     },
@@ -19682,6 +19776,100 @@
       "read_scope": "ppo.py 定义 QECEnv 环境及策略网络，QSolver.py 提供主方程求解器。已核对源码入口，本库尚无对应运行。",
       "related_source_ids": [
         "arxiv:2511.12482"
+      ]
+    },
+    {
+      "id": "arxiv:2611.34891",
+      "kind": "research-paper",
+      "title": "Neural-Network Decoders for Qubit Loss",
+      "authors": [
+        "J. Wilson Staples",
+        "Winston Fu",
+        "Yihe Dong",
+        "Jeff D. Thompson"
+      ],
+      "doi": "10.48550/arxiv.2611.34891",
+      "url": "https://arxiv.org/abs/2611.34891",
+      "version": "arXiv:2611.34891v1",
+      "reading_url": "https://arxiv.org/pdf/2611.34891v1",
+      "reading_level": "selected-sections",
+      "read_scope": "预印本图 2a–b 与方法段。双轨编码区分测量结果和丢失，固定丢失错误占比 λ=0.98 时将网络与 envelope MLE、envelope matching 比较。",
+      "reading_date": "2026-12-07",
+      "reading_file": {
+        "role": "main",
+        "pages": 14,
+        "sha256": "a88ae54582903951e64985d23c9d576a1bf0b35f9f8359b2e8d18aa5150b5830"
+      },
+      "alternate_titles": [
+        "Neural Network Decoders For Qubit Loss"
+      ]
+    },
+    {
+      "id": "arxiv:2611.15104",
+      "kind": "research-paper",
+      "title": "An Architecture for Real-Time Quantum Error Correction with Neutral Atoms",
+      "authors": [
+        "X. Wang",
+        "Y. Jing",
+        "Z. Yu",
+        "S. Wang",
+        "D. Niu",
+        "Y. Liu",
+        "T. Xiao",
+        "A. Yang",
+        "J. Han",
+        "Y. Wu",
+        "X. Lv"
+      ],
+      "doi": "10.48550/arxiv.2611.15104",
+      "url": "https://arxiv.org/abs/2611.15104",
+      "version": "arXiv:2611.15104v1",
+      "reading_url": "https://arxiv.org/pdf/2611.15104v1",
+      "reading_level": "selected-sections",
+      "read_scope": "预印本图 2、图 4 和表 I。相机读出与控制链路经过实测，图 4 的输入为模拟综合征。图 4b 在物理错误率 0.5% 下报告完整记录的一次 GPU 前向耗时，表 I 列出曝光后的分段延迟。",
+      "reading_date": "2026-12-07",
+      "reading_file": {
+        "role": "main",
+        "pages": 14,
+        "sha256": "748898beba55be55cb5532e50d6205fea8ea57bebddaec69806c497be7611055"
+      }
+    },
+    {
+      "id": "arxiv:2611.31607",
+      "kind": "research-paper",
+      "title": "Neural Decoding of Logical Clifford Circuits with Transversal Gates",
+      "authors": [
+        "Yicheng Guang",
+        "Yuliang Xiong",
+        "Xun Gao",
+        "Yueqi Chen"
+      ],
+      "doi": "10.48550/arxiv.2611.31607",
+      "url": "https://arxiv.org/abs/2611.31607",
+      "version": "arXiv:2611.31607v1",
+      "reading_url": "https://arxiv.org/pdf/2611.31607v1",
+      "reading_level": "selected-sections",
+      "read_scope": "预印本图 2 的跨码块特征交换、逐层输出与 soft XOR，图 3 的模拟基准及第 14 页的作者代码说明。",
+      "reading_date": "2026-12-07",
+      "reading_file": {
+        "role": "main",
+        "pages": 28,
+        "sha256": "5a0ae674c1786f321b10401bf8a9ed90edd982bc3c25a633889d6bbe0d8009db"
+      },
+      "related_source_ids": [
+        "guang-duet"
+      ]
+    },
+    {
+      "id": "guang-duet",
+      "kind": "author-code",
+      "title": "Duet",
+      "url": "https://github.com/a85tract/Duet/tree/d651a0408bc4b025ce646eadb1d7025cd6460c11",
+      "version": "commit d651a0408bc4",
+      "commit": "d651a0408bc4b025ce646eadb1d7025cd6460c11",
+      "read_scope": "已读作者仓库说明与 duet/net/model_cl.py 的 NetCL。作者另提供训练入口、权重索引与论文图表脚本，本库尚无该论文的运行。",
+      "related_source_ids": [
+        "arxiv:2611.31607"
       ]
     }
   ],
