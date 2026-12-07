@@ -130,6 +130,16 @@
       ]
     },
     {
+      "id": "gpt-new-questions",
+      "path": "docs/GPT_NEW_QUESTIONS.md",
+      "title": "遇到还没整理过的问题，知识库能帮联网 GPT 多答对多少？",
+      "category": "methods",
+      "summary": "用校准日志和 FPGA 解码延迟两道新题对照直接联网与先检索书目再联网，含两次独立作答、计时与原图。",
+      "topic_ids": [
+        "agent-navigation"
+      ]
+    },
+    {
       "id": "knowledge-base-design",
       "path": "docs/KNOWLEDGE_BASE_DESIGN.md",
       "title": "五个公开知识库怎样构建，我们可以借用什么",
@@ -2629,6 +2639,7 @@
         "knowledge-base",
         "knowledge-base-design",
         "gpt-qec-comparison",
+        "gpt-new-questions",
         "implementation-issues",
         "kimble-fulltext-status",
         "core-topic-coverage"
@@ -3254,7 +3265,13 @@
           "reason": "Rapids 在 FPGA 上做流式实时神经解码，比较延迟、准确率与实现规模。",
           "task_ids": [
             "neural-decoding"
-          ]
+          ],
+          "answer": {
+            "question": "Rapids 在码距 19 每微秒能收一轮综合征，单片和双片 FPGA 多久给出逻辑判决？",
+            "document_id": "gpt-new-questions",
+            "section": "解码器每微秒收一轮，多久出判决？",
+            "page": 10
+          }
         },
         {
           "catalog": "sources",
@@ -3305,7 +3322,13 @@
           "task_ids": [
             "autonomous-experiments",
             "rydberg-control"
-          ]
+          ],
+          "answer": {
+            "question": "中性原子智能体校准的日志一条算什么，能据此算出省了多少人工工时吗？",
+            "document_id": "gpt-new-questions",
+            "section": "校准日志能说明省了多少人力吗？",
+            "page": 5
+          }
         },
         {
           "catalog": "sources",
@@ -19403,8 +19426,14 @@
         "Andi Gu"
       ],
       "url": "https://arxiv.org/abs/2611.26447",
-      "read_scope": "依据观察站保存的原论文摘要归类；全文、数据与实现情况需另查。",
-      "version": "arXiv 摘要页"
+      "read_scope": "选读 v1 图 1e–f、扩展数据表 1 与 FPGA 和片间链路方法。分别记录每轮时间、缓冲与判决延迟，计时止于解码器输出。",
+      "version": "arXiv:2611.26447v1",
+      "reading_level": "selected-sections",
+      "reading_date": "2026-12-07",
+      "reading_url": "https://arxiv.org/pdf/2611.26447v1",
+      "document_ids": [
+        "gpt-new-questions"
+      ]
     },
     {
       "id": "arxiv:2611.29983",
@@ -19540,8 +19569,14 @@
         "Pan Zhang"
       ],
       "url": "https://arxiv.org/abs/2611.36787",
-      "read_scope": "依据观察站保存的原论文摘要归类；全文、数据与实现情况需另查。",
-      "version": "arXiv 摘要页"
+      "read_scope": "选读 v1 正文第 4–5 页、图 3b 与补充材料 S3–S4。图中按智能体执行计数，作者讨论了缺少人工操作计时对照的限制。",
+      "version": "arXiv:2611.36787v1",
+      "reading_level": "selected-sections",
+      "reading_date": "2026-12-07",
+      "reading_url": "https://arxiv.org/pdf/2611.36787v1",
+      "document_ids": [
+        "gpt-new-questions"
+      ]
     },
     {
       "id": "arxiv:2611.38575",

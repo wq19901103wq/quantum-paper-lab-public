@@ -77,6 +77,8 @@ python3 scripts/find_papers.py '中性原子图 2d 的错误率用哪个脚本�
 | 用脉冲神经网络做量子态层析，文中给的能耗是实测还是估算？ | [原文](https://link.springer.com/article/10.1007/s10489-026-07546-x) · 本次核对出版社正式摘要，尚未逐节阅读全文 |  |
 | 图 6 增广探测器错误模型时，Willow 的芯片记录有单独留出吗？ | [怎样读图 6 的芯片结果](../docs/QEC_ON_NEW_DATA.md#怎样读图-6-的芯片结果) · [原文图表](https://arxiv.org/pdf/2611.06605v1#page=13) |  |
 | 哪篇实验在超导量子处理器上端到端训练模型，识别重味喷注？ | [原文](https://arxiv.org/abs/2611.16607) · 依据观察站保存的原论文摘要归类；全文、数据与实现情况需另查 |  |
+| Rapids 在码距 19 每微秒能收一轮综合征，单片和双片 FPGA 多久给出逻辑判决？ | [解码器每微秒收一轮，多久出判决？](../docs/GPT_NEW_QUESTIONS.md#解码器每微秒收一轮多久出判决) · [原文图表](https://arxiv.org/pdf/2611.26447v1#page=10) |  |
+| 中性原子智能体校准的日志一条算什么，能据此算出省了多少人工工时吗？ | [校准日志能说明省了多少人力吗？](../docs/GPT_NEW_QUESTIONS.md#校准日志能说明省了多少人力吗) · [原文图表](https://arxiv.org/pdf/2611.36787v1#page=5) |  |
 | 中性原子丢失后，怎样用作者数据重算图 2d 的每轮逻辑错误率？ | [Fig. 2d 与正式论文逐项对照](../directions/qec/NEUTRAL_ATOM_DECODING_COMPARISON.md#fig-2d-与正式论文逐项对照) · [原文](https://pmc.ncbi.nlm.nih.gov/articles/PMC12727508/) | [中性原子作者权重解码重算](../directions/qec/results/neutral-atom-decoding-20261101-r2/metrics.json) · [脚本](../directions/qec/scripts/neutral_atom_decode.py) · [运行记录](../directions/qec/results/neutral-atom-decoding-20261101-r2/run.json) |
 | 换一台器件，自动调参还有效吗？ | [两台器件的粗调结果](../docs/CROSS_DEVICE_DOT_TUNING.md#两台器件的粗调结果) · [原文图表](https://www.nature.com/articles/s41467-020-17835-9.pdf#page=6) |  |
 | 用大模型把自然语言实验计划翻译成量子实验步骤，作者代码和评估入口在哪？ | [6. 作者代码与复现路径](../docs/K_AGENTS_LAB_AUTOMATION.md#6-作者代码与复现路径) · [原文](https://doi.org/10.1016/j.patter.2025.101372) |  |
@@ -166,7 +168,7 @@ python3 scripts/find_papers.py '中性原子图 2d 的错误率用哪个脚本�
   材料范围：依据观察站保存的原论文摘要归类；全文、数据与实现情况需另查 · `doi:10.1088/2058-9565/aebd16`
 
 - [Scaling classical hardware for accurate real-time quantum error correction](https://arxiv.org/abs/2611.26447)。Rapids 在 FPGA 上做流式实时神经解码，比较延迟、准确率与实现规模。
-  材料范围：依据观察站保存的原论文摘要归类；全文、数据与实现情况需另查 · `arxiv:2611.26447`
+  材料范围：选读 v1 图 1e–f、扩展数据表 1 与 FPGA 和片间链路方法。分别记录每轮时间、缓冲与判决延迟，计时止于解码器输出 · `arxiv:2611.26447` · [遇到还没整理过的问题，知识库能帮联网 GPT 多答对多少？](GPT_NEW_QUESTIONS.md)
 
 - [Scaling Laws for Neural Quantum Error Decoding](https://arxiv.org/abs/2612.02250)。研究物理噪声和码结构对循环神经网络 RNN 解码器容量的影响，据此选择候选网络宽度。
   材料范围：依据观察站保存的原论文摘要归类；全文、数据与实现情况需另查 · `arxiv:2612.02250`
@@ -393,7 +395,7 @@ python3 scripts/find_papers.py '中性原子图 2d 的错误率用哪个脚本�
   材料范围：依据观察站保存的原论文摘要归类；全文、数据与实现情况需另查 · `arxiv:2611.29983` · 相关任务：编译
 
 - [Agent-Based Autonomous Calibration and Control of a Neutral-Atom Quantum Processor](https://arxiv.org/abs/2611.36787)。智能体参与中性原子处理器的校准与控制，覆盖单比特门、里德堡光束对准和双比特门优化。
-  材料范围：依据观察站保存的原论文摘要归类；全文、数据与实现情况需另查 · `arxiv:2611.36787` · 相关任务：里德堡控制
+  材料范围：选读 v1 正文第 4–5 页、图 3b 与补充材料 S3–S4。图中按智能体执行计数，作者讨论了缺少人工操作计时对照的限制 · `arxiv:2611.36787` · [遇到还没整理过的问题，知识库能帮联网 GPT 多答对多少？](GPT_NEW_QUESTIONS.md) · 相关任务：里德堡控制
 
 - [qibocal-mcp: connecting LLM agents to an open-source calibration framework for superconducting qubits](https://arxiv.org/abs/2612.01515)。qibocal-mcp 让 LLM 智能体调用超导量子比特校准流程，记录操作员监督下的重校和故障诊断案例。
   材料范围：依据观察站保存的原论文摘要归类；全文、数据与实现情况需另查 · `arxiv:2612.01515`
