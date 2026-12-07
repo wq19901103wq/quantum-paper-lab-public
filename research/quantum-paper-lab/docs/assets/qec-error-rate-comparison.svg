@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 360" role="img" aria-labelledby="title desc">
+  <title id="title">先对齐测量记录，再比较纠错结果</title>
+  <desc id="desc">上支路用同批 Sycamore 测量回答扩大码距或更换解码器两种问题。下方分别给出中性原子四轮换算与颜色码每次失败两种计分方法。</desc>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M1 1 9 5 1 9Z" fill="#26706c"/></marker>
+    <style>
+      text { font-family: system-ui, "PingFang SC", "Noto Sans CJK SC", sans-serif; fill: #17354a; }
+      .head { font-size: 21px; font-weight: 650; }
+      .label { font-size: 18px; font-weight: 650; }
+      .note { font-size: 16px; }
+      .branch { fill: none; stroke: #26706c; stroke-width: 2.5; marker-end: url(#arrow); }
+    </style>
+  </defs>
+  <rect width="880" height="360" rx="16" fill="#f7fafb"/>
+  <text class="head" x="24" y="37">同一批测量，可以固定哪个条件？</text>
+  <rect x="24" y="83" width="290" height="80" rx="11" fill="#deefee" stroke="#89b9b6"/>
+  <text class="label" x="40" y="116">Sycamore 表面码存储实验</text>
+  <text class="note" x="40" y="143">两篇论文共用一批芯片测量</text>
+  <path class="branch" d="M314 123 H351 V87 H380"/>
+  <path class="branch" d="M351 123 V164 H380"/>
+  <rect x="388" y="55" width="468" height="65" rx="10" fill="#edf5ef" stroke="#94b5a4"/>
+  <text class="label" x="406" y="81">固定张量网络，码距从 3 到 5</text>
+  <text class="note" x="406" y="105">Google 图 3 · 码距 5 与四个小区域的平均值比较</text>
+  <rect x="388" y="132" width="468" height="65" rx="10" fill="#edf5ef" stroke="#94b5a4"/>
+  <text class="label" x="406" y="158">固定码距 5，张量网络换成 AlphaQubit</text>
+  <text class="note" x="406" y="182">Bausch 等图 3 · 同一测试任务上比较解码器</text>
+  <line x1="24" y1="215" x2="856" y2="215" stroke="#c3d3d8"/>
+  <text class="head" x="24" y="247">另外两篇怎样计分？</text>
+  <rect x="24" y="264" width="402" height="76" rx="10" fill="#f6eee2" stroke="#cfb88e"/>
+  <text class="label" x="40" y="293">中性原子表面码 · 实测</text>
+  <text class="note" x="40" y="320">四轮末逻辑翻转 → 换算有效每轮率</text>
+  <rect x="440" y="264" width="416" height="76" rx="10" fill="#edf0f7" stroke="#abbad0"/>
+  <text class="label" x="456" y="293">SAQ 颜色码 · 电路噪声仿真</text>
+  <text class="note" x="456" y="320">整次解码成功或失败 → 每次解码的失败率</text>
+</svg>

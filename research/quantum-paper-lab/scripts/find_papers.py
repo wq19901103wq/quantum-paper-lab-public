@@ -193,11 +193,15 @@ def alternatives(terms):
 
 def question_index(knowledge):
     """命中每一列概念才归入一组。论文按阅读顺序排列，点名的作者或平台优先。"""
+    docs = by_id(knowledge["documents"])
     for question in knowledge["paper_questions"]:
-        yield dict(id=question["id"], question=question["question"],
-                   patterns=[alternatives(terms) for terms in question["concepts"]],
-                   members=[dict(member, focus=alternatives(member.get("names", [])))
-                            for member in question["members"]])
+        group = dict(id=question["id"], question=question["question"],
+                     patterns=[alternatives(terms) for terms in question["concepts"]],
+                     members=[dict(member, focus=alternatives(member.get("names", [])))
+                              for member in question["members"]])
+        if doc_id := question.get("document_id"):
+            group["path"] = docs[doc_id]["path"]
+        yield group
 
 
 class PaperSearch:
@@ -217,6 +221,8 @@ class PaperSearch:
                 record = records[member["catalog"], member["id"]]
                 match = {k: member[k] for k in ("contribution", "locator", "url")}
                 match.update(id=question["id"], question=question["question"])
+                if "path" in question:
+                    match["path"] = question["path"]
                 hits.append((re.compile(member["focus"]) if member["focus"] else None,
                              dict(record, matched_question=match)))
             self.question_sets.append((question["id"], [re.compile(p) for p in question["patterns"]], hits))
@@ -258,17 +264,18 @@ class PaperSearch:
             self.terms.append(weights)
         self.idf = {t: math.log1p(len(self.records) / count) for t, count in frequency.items()}
 
-    def find(self, query, limit=3):
+    def find(self, query, limit=None):
         """先查明确题名、任务或编号，再查互补论文组，其余按书目关键词排序。"""
         query = normalize(query)
+        search_limit = 3 if limit is None else limit
         if query in self.exact:
-            return self.exact[query][:limit]
+            return self.exact[query][:search_limit]
         if query in self.by_task:
-            return self.by_task[query][:limit]
+            return self.by_task[query][:search_limit]
         ids = list(publication_ids(query))
         if ids:
             matches = {r["id"]: r for key in ids for r in self.exact.get(key, [])}
-            return list(matches.values())[:limit]
+            return list(matches.values())[:search_limit]
         if query.strip(" ?!。？！") not in self.single_questions:
             for key, patterns, hits in self.question_sets:
                 if query == key or all(pattern.search(query) for pattern in patterns):
@@ -295,15 +302,15 @@ class PaperSearch:
         if not ranked:
             return []
         ranked.sort(key=lambda pair: -pair[0])
-        return [record for score, record in ranked[:limit] if score >= ranked[0][0] * 0.35]
+        return [record for score, record in ranked[:search_limit] if score >= ranked[0][0] * 0.35]
 
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("query", help="中文问题、英文关键词、完整题名、DOI 或书目 ID")
-    parser.add_argument("--limit", type=int, default=3, help="最多返回多少条，默认 3")
+    parser.add_argument("--limit", type=int, help="最多返回多少条。默认返回整组跨篇材料，其他查询最多三条")
     args = parser.parse_args()
-    if args.limit < 1:
+    if args.limit is not None and args.limit < 1:
         parser.error("--limit 必须大于零")
     print(json.dumps(PaperSearch().find(args.query, args.limit), ensure_ascii=False, indent=2))
 

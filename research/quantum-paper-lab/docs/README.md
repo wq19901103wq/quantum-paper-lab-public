@@ -36,6 +36,7 @@
 | [噪声与纠错](NEUTRAL_ATOM_NOISE_QEC.md) | 相位噪声、泄漏、原子丢失与擦除；重复码算例、论文比较和本地解码模型 |
 | [表面码怎样适应噪声](NOISE_ADAPTED_SURFACE_CODES.md) | 从同一晶格看纯相位翻转、X/Z 对称和局部缺陷三种噪声下，比特该加多少、加在哪里 |
 | [逻辑处理器实验精读](NEUTRAL_ATOM_LOGICAL_EXPERIMENT.md) | Bluvstein 实验的编码、相关解码、后选择与反馈；原文比较对象、Bell/XEB 算例及本地实现差异 |
+| [不同纠错论文的逻辑错误率可以直接比吗？](QEC_ERROR_RATE_COMPARISON.md) | 同批 Sycamore 测量上的两种比较，以及中性原子和颜色码的计分差异 |
 | [换一批数据，量子纠错模型还能解准吗？](QEC_ON_NEW_DATA.md) | 同一芯片留出测量、同一电路独立采样，以及测试时改变噪声率的三篇对照 |
 | [AlphaQubit 神经解码精读](NEURAL_DECODING_ALPHAQUBIT.md) | AI 解码何时有帮助；超导真实数据与模拟扩展、强基线、训练预算、每轮错误率算例及公开代码限制 |
 | [中性原子神经解码](NEUTRAL_ATOM_DECODING.md) | 原子丢失输入、逐 shot 丢失模型、神经集成与 MLE 混合；正式论文与作者归档的基线、版本差异和数据格式 |

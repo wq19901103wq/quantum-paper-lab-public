@@ -55,13 +55,16 @@ python3 scripts/find_papers.py '丢失标记怎样送进三维卷积，和 MLE �
 
 这两种问法都会找到同一篇丢失感知解码论文。打开 `question_route.reading_url` 可到[预印本第 4 页的图 2a–b](https://arxiv.org/pdf/2611.34891v1#page=4)，`reading_scope` 说明图中固定了丢失错误占比 λ = 0.98，比较的是码块逻辑错误率。
 
-[按问题找材料](AI_QUANTUM_PAPERS.md#按问题找材料)列出可以直接打开的章节和运行。自由提问可以混用已收录的中英文术语和缩写，也能用目录里已有的作者、旧题名、图表说明和任务线索。默认最多返回三篇。若只记得一个通用方法，加上实验平台或比较对象有助于定位。按任务名或任务 ID 浏览时，可用 `--limit 200` 查看更多条目。
+[按问题找材料](AI_QUANTUM_PAPERS.md#按问题找材料)列出可以直接打开的章节和运行。自由提问可以混用已收录的中英文术语和缩写，也能用目录里已有的作者、旧题名、图表说明和任务线索。普通检索默认最多返回三篇，命中已整理的跨论文问题会返回整组。可用 `--limit` 限制条数。若只记得一个通用方法，加上实验平台或比较对象有助于定位。按任务名或任务 ID 浏览时，可用 `--limit 200` 查看更多条目。
 
 想用多篇论文回答同一个问题，可直接试下面的问法。命中[跨论文问题](AI_QUANTUM_PAPERS.md#一次提问读多篇论文)后，按返回顺序阅读各篇的 `matched_question.contribution`，再沿 `matched_question.url` 打开标出的图表。新问题组在 `catalog/knowledge.json` 的 `paper_questions` 里通过书目 ID 关联已有论文。
 
 ```sh
 python3 scripts/find_papers.py '解码来得及给下一次条件门用吗？'
+python3 scripts/find_papers.py '不同纠错论文的逻辑错误率可以直接比吗？'
 ```
+
+第二个问题会返回四篇。打开 `matched_question.path` 可读整组的[错误率对照表](QEC_ERROR_RATE_COMPARISON.md)，每条的 `matched_question.url` 指向该篇原图。
 
 例如，问“超导比特复位的平均循环次数和初始化错误率在哪张图？”，打开结果的 `question_route.reading_url` 会到 Reuer 等人预印本的图 3。图 3d 同时画出学习策略与固定阈值策略。查它的 `cited_by` 可以回到两篇引用它的论文，查这两篇各自的 `citations` 又能向前找到它们所引的研究。每条关系的 `citation_url` 都指向引用方的参考表。
 

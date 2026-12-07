@@ -185,6 +185,18 @@
       ]
     },
     {
+      "id": "qec-error-rate-comparability",
+      "path": "docs/QEC_ERROR_RATE_COMPARISON.md",
+      "title": "不同纠错论文的逻辑错误率可以直接比吗？",
+      "category": "methods",
+      "summary": "沿四篇原图比较 Sycamore 上的码距收益和解码器收益，区分多轮拟合、固定四轮换算与每次解码失败率。",
+      "topic_ids": [
+        "neural-decoding",
+        "noise-qec",
+        "neutral-atom-decoding"
+      ]
+    },
+    {
       "id": "research-map",
       "path": "docs/RESEARCH_MAP.md",
       "title": "研究体系",
@@ -2520,6 +2532,129 @@
       ]
     },
     {
+      "id": "qec-error-rate-comparability",
+      "question": "不同纠错论文的逻辑错误率可以直接比吗？",
+      "document_id": "qec-error-rate-comparability",
+      "diagram": {
+        "path": "assets/qec-error-rate-comparison.svg",
+        "alt": "同一批 Sycamore 测量能对照码距或解码器；中性原子四轮换算和颜色码每次解码失败分别在本实验内比较。"
+      },
+      "concepts": [
+        [
+          "量子纠错",
+          "纠错论文",
+          "纠错解码",
+          "逻辑错误",
+          "逻辑失败",
+          "表面码",
+          "颜色码",
+          "神经解码",
+          "神经译码",
+          "sycamore",
+          "alphaqubit",
+          "saq",
+          "qec",
+          "surface code",
+          "color code",
+          "colour code",
+          "logical error",
+          "logical errors",
+          "logical failure",
+          "ler"
+        ],
+        [
+          "直接比",
+          "直接拿来比",
+          "能横比",
+          "横向比",
+          "可比",
+          "一起比",
+          "横向对照",
+          "能不能比",
+          "能比吗",
+          "跨论文",
+          "跨篇",
+          "不同论文",
+          "不同的论文",
+          "几篇论文",
+          "这几篇",
+          "不同平台",
+          "比较口径",
+          "同一批测量",
+          "同一批数据",
+          "共用数据",
+          "给解码器排名",
+          "每轮和每次",
+          "每次和每轮",
+          "directly compare",
+          "directly comparable",
+          "compare directly",
+          "comparable",
+          "across papers",
+          "across studies",
+          "same dataset",
+          "same measurements",
+          "per shot",
+          "per-shot"
+        ]
+      ],
+      "members": [
+        {
+          "catalog": "sources",
+          "id": "surface-code-scaling-google-2023",
+          "label": "Google Quantum AI · 扩大码距",
+          "contribution": "固定张量网络解码器，Sycamore 码距 3 四区平均 3.028%/轮，码距 5 为 2.914%/轮，相对低约 3.77%。这是 AlphaQubit 后来使用的同一批公开测量。",
+          "locator": "正式版图 3a–b",
+          "url": "https://www.nature.com/articles/s41586-022-05434-1#Fig3",
+          "names": [
+            "google quantum ai",
+            "扩大码距"
+          ]
+        },
+        {
+          "catalog": "papers",
+          "id": "alphaqubit",
+          "label": "Bausch 等 · 固定码距更换解码器",
+          "contribution": "同一批 Sycamore 码距 5 测量，在论文自己的评估中，张量网络 2.915%/轮，AlphaQubit 2.748%/轮。差 0.167 个百分点，相对低约 5.73%。",
+          "locator": "正式版图 3b–c 与 Methods",
+          "url": "https://www.nature.com/articles/s41586-024-08148-8#Fig3",
+          "names": [
+            "bausch",
+            "alphaqubit"
+          ]
+        },
+        {
+          "catalog": "papers",
+          "id": "doi:10.1038/s41586-025-09848-5",
+          "label": "Bluvstein 等 · 四轮中性原子存储",
+          "contribution": "码距 5 混合解码器的 (0.62 ± 0.03)%/轮来自含丢失标记的四轮末读出换算。与 Sycamore 的 2.748%/轮在平台、输入和估计方法上均有差异，无法从两数判定解码器优劣。",
+          "locator": "正式版图 2d 与 Methods",
+          "url": "https://www.nature.com/articles/s41586-025-09848-5#Fig2",
+          "names": [
+            "bluvstein",
+            "中性原子",
+            "neutral atom"
+          ]
+        },
+        {
+          "catalog": "sources",
+          "id": "saq-decoder-v2",
+          "label": "Zenati 与 Nachmani · 每次解码的失败率",
+          "contribution": "码距 5 颜色码仿真中物理错误率为 2% 时，每次解码的失败率约为 SAQ 17.6%、QECCT 20.6%、MWPM 28.9%。三者可在图内比较，无法据此换算成实测每轮率。",
+          "locator": "预印本 v2 图 6b",
+          "url": "https://arxiv.org/html/2512.08914v2#S5.F6.sf2",
+          "names": [
+            "saq",
+            "zenati",
+            "nachmani",
+            "颜色码",
+            "color code",
+            "colour code"
+          ]
+        }
+      ]
+    },
+    {
       "id": "neural-decoding-error-reduction",
       "question": "神经解码在什么条件下能降低错误率？",
       "concepts": [
@@ -2759,13 +2894,21 @@
           "document_ids": [
             "alphaqubit-reading",
             "alphaqubit-comparison",
-            "qec-on-new-data"
+            "qec-on-new-data",
+            "qec-error-rate-comparability"
           ],
           "answer": {
             "question": "AlphaQubit 在哪些码距上用了芯片实测数据？更大码距的数据从哪里来？",
             "document_id": "alphaqubit-reading",
             "section": "真实实验和模拟扩展分别比较"
-          }
+          },
+          "citations": [
+            {
+              "source_id": "surface-code-scaling-google-2023",
+              "locator": "Nature 正式版参考文献 [4]",
+              "url": "https://www.nature.com/articles/s41586-024-08148-8#ref-CR4"
+            }
+          ]
         },
         {
           "catalog": "papers",
@@ -3512,7 +3655,8 @@
           ],
           "document_ids": [
             "neutral-atom-decoding",
-            "neutral-atom-decoding-comparison"
+            "neutral-atom-decoding-comparison",
+            "qec-error-rate-comparability"
           ],
           "answer": {
             "question": "中性原子丢失后，怎样用作者数据重算图 2d 的每轮逻辑错误率？",
@@ -3576,6 +3720,9 @@
               "locator": "arXiv:2512.08914v2 第 13 页，Liu 与 Poulin（2019）",
               "url": "https://arxiv.org/pdf/2512.08914v2#page=13"
             }
+          ],
+          "document_ids": [
+            "qec-error-rate-comparability"
           ]
         },
         {
@@ -4356,12 +4503,13 @@
         {
           "catalog": "sources",
           "id": "surface-code-scaling-google-2023",
-          "reason": "表面码逻辑比特扩展实验；项目选读补充图 S11，用于对照综合征提取邻接次序。",
+          "reason": "Sycamore 表面码存储实验。正式版图 3 比较码距 3 和 5 的每轮逻辑错误率，AlphaQubit 随后使用同一批测量比较解码器。预印本补图 S11 可查综合征提取的邻接次序。",
           "task_ids": [
             "noise-qec"
           ],
           "document_ids": [
-            "neutral-atom-decoding"
+            "neutral-atom-decoding",
+            "qec-error-rate-comparability"
           ]
         }
       ]
@@ -4508,7 +4656,8 @@
         "neutral-atom-waiting-conditions",
         "waiting-stability-protocol",
         "waiting-stability-comparison",
-        "method-selection"
+        "method-selection",
+        "qec-error-rate-comparability"
       ],
       "relations": [
         {
@@ -4712,7 +4861,8 @@
         "saq-decoder-reading",
         "core-topic-coverage",
         "neural-belief-propagation",
-        "qec-on-new-data"
+        "qec-on-new-data",
+        "qec-error-rate-comparability"
       ],
       "relations": [
         {
@@ -4837,7 +4987,8 @@
         "saq-decoder-reading",
         "core-topic-coverage",
         "noise-adapted-surface-codes",
-        "qec-on-new-data"
+        "qec-on-new-data",
+        "qec-error-rate-comparability"
       ],
       "relations": [
         {
@@ -8716,7 +8867,9 @@
       "doi": "10.1038/s41586-022-05434-1",
       "url": "https://arxiv.org/html/2207.06431v1",
       "version": "arXiv:2207.06431v1; Nature 614, 676–681 (2023)",
-      "read_scope": "仅Fig. S11四层邻接次序和末端测量；它是中性原子ED8a的ref. 131。坐标旋转后对照Stim，不导入Google ZXXZ/CZ+H的完整模型。"
+      "read_scope": "Nature 正式版图 3a–b、图注及相邻结果段，核对张量网络解码下两个码距的每轮逻辑错误率、拟合轮次和四区域平均。另读预印本 Fig. S11 的四层邻接次序和末端测量，用于中性原子 ED8a 所引 ref. 131 的 Stim 次序对照。",
+      "reading_url": "https://www.nature.com/articles/s41586-022-05434-1",
+      "reading_version": "Nature 614, 676–681 (2023)，正式版"
     },
     {
       "id": "measurement-feedback-cpl-main",

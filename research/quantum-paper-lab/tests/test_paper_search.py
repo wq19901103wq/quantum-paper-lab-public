@@ -117,6 +117,9 @@ class PaperSearchTests(unittest.TestCase):
              ["arxiv:2104.14539", "arxiv:2211.09116"]),
             (["换一台量子点器件，自动调参能做到哪一步？", "Does quantum dot tuning work across devices?"],
              ["arxiv:2001.02589", "autonomous-spin-tuning-paper"]),
+            (["不同纠错论文的逻辑错误率可以直接比吗？", "这几篇表面码的错误率能横比吗？",
+              "量子纠错的错误率能一起比较吗？", "Are logical error rates across papers comparable?"],
+             ["surface-code-scaling-google-2023", "alphaqubit", "doi:10.1038/s41586-025-09848-5", "saq-decoder-v2"]),
             (["补读纠错模型在新数据上的表现", "神经解码换一批测量，逻辑错误率还能降吗？",
               "How well do quantum decoders generalize to held-out shots?"],
              ["arxiv:2611.06605", "alphaqubit", "arxiv:2605.12046"]),
@@ -129,12 +132,19 @@ class PaperSearchTests(unittest.TestCase):
                 with self.subTest(query=query):
                     rows = self.search.find(query, 10)
                     self.assertEqual([r["id"] for r in rows], ids)
+                    self.assertEqual(self.search.find(query), rows)
                     self.assertEqual(self.search.find(query, 1), rows[:1])
+                    self.assertEqual(self.search.find(query, 3), rows[:3])
                     routes = [r["matched_question"] for r in rows]
                     self.assertEqual(self.search.find(routes[0]["id"]), rows)
                     for route in routes:
                         self.assertTrue(route["contribution"] and route["locator"])
                         self.assertRegex(route["url"], r"^https://.+#.+")
+        comparison = self.search.find("qec-error-rate-comparability")
+        for row in comparison:
+            path = row["matched_question"]["path"]
+            self.assertIn(path, row["notes"])
+            self.assertTrue((ROOT / path).is_file())
         rows = self.search.find("Willow 的解码赶得上下一轮纠错吗？")
         self.assertEqual(rows[0]["id"], "surface-code-realtime-google")
         for query, first in [("Liu 的神经解码能减少逻辑错误吗？", "arxiv:1811.07835"),

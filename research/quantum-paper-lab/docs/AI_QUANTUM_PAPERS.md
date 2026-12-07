@@ -50,6 +50,19 @@ python3 scripts/find_papers.py '中性原子图 2d 的错误率用哪个脚本�
 | [Bausch 等 · 同一芯片上没参与训练的测量](https://www.nature.com/articles/s41586-024-08148-8) | Sycamore 每个设置按奇偶测量分两折。在码距 5 上，AlphaQubit 的每轮逻辑错误率为 2.748%，张量网络为 2.915%。 | [图 3b–c 与 Methods](https://www.nature.com/articles/s41586-024-08148-8#Fig3) |
 | [Yan 等 · 测试时降低物理噪声率](https://arxiv.org/abs/2605.12046) | 码距 5 的 SI1000 仿真，基础率从训练的 0.004 降到 0.002，TCN 固定权重的每次失败率为 0.28%，微调为 0.27%，MWPM 为 0.39%。 | [附录 E.4 表 20](https://arxiv.org/html/2605.12046v1#A5.T20) |
 
+#### 不同纠错论文的逻辑错误率可以直接比吗？
+
+[阅读完整对照](../docs/QEC_ERROR_RATE_COMPARISON.md)
+
+![同一批 Sycamore 测量能对照码距或解码器；中性原子四轮换算和颜色码每次解码失败分别在本实验内比较。](assets/qec-error-rate-comparison.svg)
+
+| 先读哪篇 | 这篇能回答什么 | 原文位置 |
+| --- | --- | --- |
+| [Google Quantum AI · 扩大码距](https://arxiv.org/html/2207.06431v1) | 固定张量网络解码器，Sycamore 码距 3 四区平均 3.028%/轮，码距 5 为 2.914%/轮，相对低约 3.77%。这是 AlphaQubit 后来使用的同一批公开测量。 | [正式版图 3a–b](https://www.nature.com/articles/s41586-022-05434-1#Fig3) |
+| [Bausch 等 · 固定码距更换解码器](https://www.nature.com/articles/s41586-024-08148-8) | 同一批 Sycamore 码距 5 测量，在论文自己的评估中，张量网络 2.915%/轮，AlphaQubit 2.748%/轮。差 0.167 个百分点，相对低约 5.73%。 | [正式版图 3b–c 与 Methods](https://www.nature.com/articles/s41586-024-08148-8#Fig3) |
+| [Bluvstein 等 · 四轮中性原子存储](https://pmc.ncbi.nlm.nih.gov/articles/PMC12727508/) | 码距 5 混合解码器的 (0.62 ± 0.03)%/轮来自含丢失标记的四轮末读出换算。与 Sycamore 的 2.748%/轮在平台、输入和估计方法上均有差异，无法从两数判定解码器优劣。 | [正式版图 2d 与 Methods](https://www.nature.com/articles/s41586-025-09848-5#Fig2) |
+| [Zenati 与 Nachmani · 每次解码的失败率](https://arxiv.org/html/2512.08914v2) | 码距 5 颜色码仿真中物理错误率为 2% 时，每次解码的失败率约为 SAQ 17.6%、QECCT 20.6%、MWPM 28.9%。三者可在图内比较，无法据此换算成实测每轮率。 | [预印本 v2 图 6b](https://arxiv.org/html/2512.08914v2#S5.F6.sf2) |
+
 #### 神经解码在什么条件下能降低错误率？
 
 ![从要比较的条件选原图。训练数据是否来自目标芯片看 AlphaQubit 图 3，训练前后哪类失败改变看 Liu 与 Poulin 图 2，同一噪声下换比较对象看 SAQ 图 6b。](assets/neural-decoding-error-conditions.svg)
@@ -123,6 +136,7 @@ python3 scripts/find_papers.py '中性原子图 2d 的错误率用哪个脚本�
 
 | 从哪篇论文出发 | 它引用了哪些已收录论文 |
 | --- | --- |
+| [Learning high-accuracy error decoding for quantum processors](https://www.nature.com/articles/s41586-024-08148-8) | [〔4〕](https://www.nature.com/articles/s41586-024-08148-8#ref-CR4) [Suppressing quantum errors by scaling a surface code logical qubit](https://www.nature.com/articles/s41586-022-05434-1) |
 | [Intelligent Optimal Control of Rydberg Gates with Incremental-Update Deep Reinforcement Learning](https://arxiv.org/abs/2605.04628) | [〔28〕](https://arxiv.org/pdf/2605.04628v1#page=14) [Aleix Llenas](https://arxiv.org/pdf/2407.09308v1) · [〔38〕](https://arxiv.org/pdf/2605.04628v1#page=14) [V. V. Sivak](https://arxiv.org/pdf/2104.14539v1) · [〔39〕](https://arxiv.org/pdf/2605.04628v1#page=14) [Remmy Zen](https://arxiv.org/pdf/2402.17761v1) · [〔42〕](https://arxiv.org/pdf/2605.04628v1#page=14) [David F. Wise](https://arxiv.org/pdf/2005.01144v1) · [〔55〕](https://arxiv.org/pdf/2605.04628v1#page=15) [Yue Yin](https://arxiv.org/pdf/2511.12482v1) · [〔88〕](https://arxiv.org/pdf/2605.04628v1#page=16) [Kevin Reuer](https://arxiv.org/pdf/2210.16715v1) |
 | [Review and experimental benchmarking of machine learning algorithms for efficient optimization of cold atom experiments](https://arxiv.org/abs/2312.13397) | [〔25〕](https://arxiv.org/pdf/2312.13397v1#page=20) [Aaron D. Tranter](https://arxiv.org/pdf/1805.00654v1) · [〔28〕](https://arxiv.org/pdf/2312.13397v1#page=20) [P. B. Wigley](https://arxiv.org/pdf/1507.04964v2) · [〔30〕](https://arxiv.org/pdf/2312.13397v1#page=21) [Adam J. Barker](https://arxiv.org/pdf/1908.08495v2) · [〔31〕](https://arxiv.org/pdf/2312.13397v1#page=21) [E. T. Davletov](https://arxiv.org/pdf/2003.00346v1) |
 | [Topological Quantum Reservoir Computing](https://arxiv.org/abs/2611.24013) | [〔10〕](https://arxiv.org/pdf/2611.24013v1#page=6) [Keisuke Fujii](https://arxiv.org/pdf/1602.08159v2) · [〔11〕](https://arxiv.org/pdf/2611.24013v1#page=6) [Kohei Nakajima](https://arxiv.org/pdf/1803.04574v1) · [〔21〕](https://arxiv.org/pdf/2611.24013v1#page=6) [Rodrigo Araiza Bravo](https://harvest.aps.org/v2/journals/articles/10.1103/PRXQuantum.3.030325/fulltext) |
@@ -145,7 +159,7 @@ python3 scripts/find_papers.py '中性原子图 2d 的错误率用哪个脚本�
 ### 神经解码
 
 - [Learning high-accuracy error decoding for quantum processors](https://www.nature.com/articles/s41586-024-08148-8)。AlphaQubit 用循环 Transformer 从表面码测量记录预测逻辑错误。Sycamore 处理器的数据与更大码距的模拟要分开比较。
-  材料范围：正文摘录 · `alphaqubit` · [实现登记](../directions/qec/PAPERS.md#learning-high-accuracy-error-decoding-for-quantum-processors) · [AlphaQubit 神经解码精读](NEURAL_DECODING_ALPHAQUBIT.md) · [AlphaQubit 仿真实现对照](../directions/qec/ALPHAQUBIT_COMPARISON.md) · [换一批数据，量子纠错模型还能解准吗？](QEC_ON_NEW_DATA.md)
+  材料范围：正文摘录 · `alphaqubit` · [实现登记](../directions/qec/PAPERS.md#learning-high-accuracy-error-decoding-for-quantum-processors) · [AlphaQubit 神经解码精读](NEURAL_DECODING_ALPHAQUBIT.md) · [AlphaQubit 仿真实现对照](../directions/qec/ALPHAQUBIT_COMPARISON.md) · [换一批数据，量子纠错模型还能解准吗？](QEC_ON_NEW_DATA.md) · [不同纠错论文的逻辑错误率可以直接比吗？](QEC_ERROR_RATE_COMPARISON.md)
 
 - [Rethink the Role of Neural Decoders in Quantum Error Correction](https://arxiv.org/abs/2605.12046)。用相同噪声和码距比较神经解码器与匹配算法，可用于选择训练和评估基线。
   材料范围：正文摘录 · `arxiv:2605.12046` · [实现登记](../directions/qec/PAPERS.md#rethink-the-role-of-neural-decoders-in-quantum-error-correction) · [神经解码器软件基准：作者实现与历史结果](../directions/qec/NEURAL_DECODERS_COMPARISON.md) · [换一批数据，量子纠错模型还能解准吗？](QEC_ON_NEW_DATA.md)
@@ -181,7 +195,7 @@ python3 scripts/find_papers.py '中性原子图 2d 的错误率用哪个脚本�
   材料范围：依据观察站保存的原论文摘要归类；全文、数据与实现情况需另查 · `arxiv:2612.02250`
 
 - [SAQ: Stabilizer-Aware Quantum Error Correction Decoder](https://arxiv.org/html/2512.08914v2)。SAQ 用双流 Transformer 预测错误并用稳定子约束的 CPND 后处理。
-  材料范围：正文§3–6、附录A部分、B关键算法及D–F。双流Transformer、逻辑类与CPND，Fig.5 code-capacity阈值、Fig.6电路噪声及Table1时间；训练样本总量描述不自洽，计时batch与后处理范围未明确 · `saq-decoder-v2` · [SAQ 神经解码：用逻辑类别和约束修正组织学习](NEURAL_DECODING_SAQ.md)
+  材料范围：正文§3–6、附录A部分、B关键算法及D–F。双流Transformer、逻辑类与CPND，Fig.5 code-capacity阈值、Fig.6电路噪声及Table1时间；训练样本总量描述不自洽，计时batch与后处理范围未明确 · `saq-decoder-v2` · [SAQ 神经解码：用逻辑类别和约束修正组织学习](NEURAL_DECODING_SAQ.md) · [不同纠错论文的逻辑错误率可以直接比吗？](QEC_ERROR_RATE_COMPARISON.md)
 
 - [Quantum error correction below the surface code threshold](https://pmc.ncbi.nlm.nih.gov/articles/PMC11864966/)。Willow 表面码存储将离线神经解码与匹配算法对照。实时路径使用另一套解码器，不能把离线准确率与实时延迟合并。
   材料范围：Real-time decoding 与 Fig. 4；用于区分流式处理、软件响应与未实施的反馈，不作为中性原子同任务基线。 正文及 Fig. 1、4 区分离线神经解码与实时解码 · `surface-code-realtime-google` · [中性原子实时解码的适用条件](NEUTRAL_ATOM_REALTIME_DECODING.md) · 相关任务：噪声与纠错
@@ -455,7 +469,7 @@ python3 scripts/find_papers.py '中性原子图 2d 的错误率用哪个脚本�
 ### 中性原子解码
 
 - [A fault-tolerant neutral-atom architecture for universal quantum computation](https://pmc.ncbi.nlm.nih.gov/articles/PMC12727508/)。在中性原子逻辑存储实验中用综合征和原子丢失信息判断逻辑错误。作者归档支持在同批四轮记录上比较混合解码器保留与忽略丢失标记的每轮逻辑错误率。
-  材料范围：正文摘录 · `doi:10.1038/s41586-025-09848-5` · [实现登记](../directions/qec/PAPERS.md#a-fault-tolerant-neutral-atom-architecture-for-universal-quantum-computation) · 早期预印本 · [Architectural mechanisms of a universal fault-tolerant quantum computer](https://arxiv.org/abs/2506.20661v1) · [中性原子神经解码的适用条件](NEUTRAL_ATOM_DECODING.md) · [中性原子解码：作者结果重算与轮数仿真](../directions/qec/NEUTRAL_ATOM_DECODING_COMPARISON.md) · 引用出处：[《Neural Decoders for Universal Quantum Algorithms》arXiv:2509.11370v1 参考文献 〔29〕](https://arxiv.org/pdf/2509.11370v1#page=8) · 引用出处：[《Neural-Network Decoders for Qubit Loss》arXiv:2611.34891v1 参考文献 〔50〕](https://arxiv.org/pdf/2611.34891v1#page=8) · 引用出处：[《An Architecture for Real-Time Quantum Error Correction with Neutral Atoms》arXiv:2611.15104v1 参考文献 〔44〕](https://arxiv.org/pdf/2611.15104v1#page=9) · 相关任务：神经解码
+  材料范围：正文摘录 · `doi:10.1038/s41586-025-09848-5` · [实现登记](../directions/qec/PAPERS.md#a-fault-tolerant-neutral-atom-architecture-for-universal-quantum-computation) · 早期预印本 · [Architectural mechanisms of a universal fault-tolerant quantum computer](https://arxiv.org/abs/2506.20661v1) · [中性原子神经解码的适用条件](NEUTRAL_ATOM_DECODING.md) · [中性原子解码：作者结果重算与轮数仿真](../directions/qec/NEUTRAL_ATOM_DECODING_COMPARISON.md) · [不同纠错论文的逻辑错误率可以直接比吗？](QEC_ERROR_RATE_COMPARISON.md) · 引用出处：[《Neural Decoders for Universal Quantum Algorithms》arXiv:2509.11370v1 参考文献 〔29〕](https://arxiv.org/pdf/2509.11370v1#page=8) · 引用出处：[《Neural-Network Decoders for Qubit Loss》arXiv:2611.34891v1 参考文献 〔50〕](https://arxiv.org/pdf/2611.34891v1#page=8) · 引用出处：[《An Architecture for Real-Time Quantum Error Correction with Neutral Atoms》arXiv:2611.15104v1 参考文献 〔44〕](https://arxiv.org/pdf/2611.15104v1#page=9) · 相关任务：神经解码
 
 - [Neural Decoders for Universal Quantum Algorithms](https://doi.org/10.1103/vjn1-mbxl)。Bonilla Ataides 等用模块化注意力网络处理逻辑门传播的综合征关联。论文比较有、无丢失信息时的解码表现，并关联中性原子容错架构实验。
   材料范围：v1 图 1 给出跨逻辑门的解码结构。图 2 在含丢失的 [[15,1,3]] 码传态电路上做数值比较。中性原子设备的实验结果见引用该文的架构论文 · `arxiv:2509.11370` · 引用出处：[《A fault-tolerant neutral-atom architecture for universal quantum computation》Nature 正式版参考文献 〔50〕](https://pmc.ncbi.nlm.nih.gov/articles/PMC12727508/#CR50) · 引用出处：[《Neural-Network Decoders for Qubit Loss》arXiv:2611.34891v1 参考文献 〔44〕](https://arxiv.org/pdf/2611.34891v1#page=8) · 引用出处：[《Neural Decoding of Logical Clifford Circuits with Transversal Gates》arXiv:2611.31607v1 参考文献 〔10〕](https://arxiv.org/pdf/2611.31607v1#page=28) · 相关任务：神经解码
@@ -529,8 +543,8 @@ python3 scripts/find_papers.py '中性原子图 2d 的错误率用哪个脚本�
 - [Demonstrating real-time and low-latency quantum error correction with superconducting qubits](https://www.nature.com/articles/s41467-026-73331-6)。超导纠错使用 FPGA 解码与条件物理门，可查实时反馈时延的测量起止点。
   材料范围：正式版图 4 及相邻正文给出九轮测量后从末次读出到条件物理 X 门的计时。Discussion 和 Data availability 已读公开片段。Zenodo 13961129 的电路与数据尚未读取 · `low-latency-feedback-caune` · [中性原子实时解码的适用条件](NEUTRAL_ATOM_REALTIME_DECODING.md) · 相关任务：测量反馈与 GHZ
 
-- [Suppressing quantum errors by scaling a surface code logical qubit](https://arxiv.org/html/2207.06431v1)。表面码逻辑比特扩展实验；项目选读补充图 S11，用于对照综合征提取邻接次序。
-  材料范围：仅Fig. S11四层邻接次序和末端测量；它是中性原子ED8a的ref. 131。坐标旋转后对照Stim，不导入Google ZXXZ/CZ+H的完整模型 · `surface-code-scaling-google-2023` · [中性原子神经解码的适用条件](NEUTRAL_ATOM_DECODING.md)
+- [Suppressing quantum errors by scaling a surface code logical qubit](https://arxiv.org/html/2207.06431v1)。Sycamore 表面码存储实验。正式版图 3 比较码距 3 和 5 的每轮逻辑错误率，AlphaQubit 随后使用同一批测量比较解码器。预印本补图 S11 可查综合征提取的邻接次序。
+  材料范围：Nature 正式版图 3a–b、图注及相邻结果段，核对张量网络解码下两个码距的每轮逻辑错误率、拟合轮次和四区域平均。另读预印本 Fig. S11 的四层邻接次序和末端测量，用于中性原子 ED8a 所引 ref. 131 的 Stim 次序对照 · `surface-code-scaling-google-2023` · [中性原子神经解码的适用条件](NEUTRAL_ATOM_DECODING.md) · [不同纠错论文的逻辑错误率可以直接比吗？](QEC_ERROR_RATE_COMPARISON.md) · 引用出处：[《Learning high-accuracy error decoding for quantum processors》Nature 正式版参考文献 〔4〕](https://www.nature.com/articles/s41586-024-08148-8#ref-CR4)
 
 ### 量子控制的参照文献
 
