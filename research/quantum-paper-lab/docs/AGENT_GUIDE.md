@@ -42,6 +42,8 @@ jq -c --arg term '光子阻塞' --slurpfile ft references/kimble/fulltext-status
 
 ## 找 AI 与量子计算论文
 
+遇到“哪些问题已经能回答、还缺哪篇论文”，先读[自动实验、量子纠错与神经解码的内容盘点](CORE_TOPIC_COVERAGE.md)。三个主题在机器索引中都关联到文档 ID `core-topic-coverage`。
+
 在研究目录运行下面的命令。把问题换成自己的问法、英文题名、DOI 或书目 ID 都可以。只需 Python 3 标准库。
 
 ```sh

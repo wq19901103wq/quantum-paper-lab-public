@@ -27,6 +27,7 @@
 | 某一方向有哪些论文，用了哪些方法？ | [AI × 量子计算逐篇书目](research/quantum-paper-lab/docs/AI_QUANTUM_PAPERS.md)按研究任务列出论文、方法、来源和阅读范围。 |
 | 某个实验用哪个脚本启动？ | [实验清单](research/quantum-paper-lab/catalog/experiments.json)列出实验 ID、方向和入口脚本，可按下方命令查询。 |
 | 某个结果用的是什么指标和预算？ | [运行索引](research/quantum-paper-lab/catalog/runs.json)中的路径相对于研究目录。每条记录可追到指标文件和对应研究报告。 |
+| 自动实验、量子纠错和神经解码还缺哪些答案？ | [核心主题内容盘点](research/quantum-paper-lab/docs/CORE_TOPIC_COVERAGE.md)把已有答案、仅有摘要的条目和优先补的三篇原文放在一起。 |
 | 这套知识库参考了哪些做法？ | [五个公开知识库的组织与内容对比](research/quantum-paper-lab/docs/KNOWLEDGE_BASE_DESIGN.md)用实际条目说明怎样找概念、论文原图、代码与可比较的运行。 |
 | AI 怎么按主题检索？ | [Agent 指南](research/quantum-paper-lab/docs/AGENT_GUIDE.md)解释主题别名、稳定 ID、文档与实验之间的关联。[机器可读索引](research/quantum-paper-lab/catalog/knowledge.json)支持按任务查询。 |
 | 腔量子电动力学与量子网络从哪里读起？ | [Kimble 书目](research/quantum-paper-lab/docs/KIMBLE_BIBLIOGRAPHY.md)与[阅读索引](research/quantum-paper-lab/docs/KIMBLE_READING_INDEX.md)分别列出版记录和已有笔记。[Kimble 全文清单](research/quantum-paper-lab/references/kimble/FULLTEXT_STATUS.md)可按中文主题词找到馆藏主文。 |
