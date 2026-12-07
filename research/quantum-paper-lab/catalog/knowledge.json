@@ -2148,6 +2148,232 @@
       ]
     }
   ],
+  "paper_questions": [
+    {
+      "id": "decoding-feedback-deadline",
+      "question": "解码能否在下一次纠错反馈前完成？",
+      "concepts": [
+        [
+          "解码",
+          "译码",
+          "decoder",
+          "decoders",
+          "decoding",
+          "decode",
+          "量子纠错",
+          "quantum error correction",
+          "qec"
+        ],
+        [
+          "纠错",
+          "条件门",
+          "量子门",
+          "综合征",
+          "下一次反馈",
+          "下一轮反馈",
+          "下次反馈",
+          "反馈时限",
+          "反馈截止",
+          "量子",
+          "quantum",
+          "qec",
+          "error correction",
+          "conditional gate",
+          "feedback gate",
+          "next feedback",
+          "syndrome"
+        ],
+        [
+          "下一次",
+          "下一轮",
+          "下次",
+          "下轮",
+          "来不来得及",
+          "吞吐",
+          "throughput",
+          "赶上",
+          "赶得上",
+          "来得及",
+          "及时",
+          "跟得上",
+          "赶得及",
+          "时限",
+          "截止",
+          "延迟预算",
+          "积压",
+          "deadline",
+          "before",
+          "in time",
+          "keep up",
+          "backlog",
+          "latency budget"
+        ]
+      ],
+      "members": [
+        {
+          "catalog": "sources",
+          "id": "low-latency-feedback-caune",
+          "label": "Caune 等 · 条件门",
+          "contribution": "九轮测量结束后，从最后一次读出到执行条件物理 X 门用时 9.6 μs，其中解码用时 6.5 μs。",
+          "locator": "图 4",
+          "url": "https://www.nature.com/articles/s41467-026-73331-6#Fig4",
+          "names": [
+            "caune",
+            "ankaa"
+          ]
+        },
+        {
+          "catalog": "sources",
+          "id": "surface-code-realtime-google",
+          "label": "Google Quantum AI · 连续纠错轮",
+          "contribution": "Willow 在码距 5、每轮 1.1 μs 下持续解码至一百万轮。软件收到末轮数据后，平均 63 ± 17 μs 返回结果。实验未执行条件门。",
+          "locator": "图 4 与 Real-time decoding",
+          "url": "https://www.nature.com/articles/s41586-024-08449-y#Fig4",
+          "names": [
+            "willow",
+            "google"
+          ]
+        },
+        {
+          "catalog": "sources",
+          "id": "arxiv:2611.15104",
+          "label": "Wang 等 · GPU 推理",
+          "contribution": "将模拟综合征注入中性原子控制系统，一次 GPU 前向处理完整的多轮记录。图中计时只覆盖解码计算，实际读出到条件门的总耗时仍待测量。",
+          "locator": "预印本图 4b，第 5 页",
+          "url": "https://arxiv.org/pdf/2611.15104v1#page=5",
+          "names": [
+            "wang"
+          ]
+        }
+      ],
+      "diagram": {
+        "path": "assets/guide-neutral-atom-realtime-decoding.svg",
+        "alt": "连续纠错轮是否积压，和单次解码能否赶上反馈，各自怎样计时？"
+      }
+    },
+    {
+      "id": "oscillator-rl-feedback",
+      "question": "强化学习怎样用测量反馈控制量子振子？",
+      "concepts": [
+        [
+          "强化学习",
+          "reinforcement learning",
+          "rl",
+          "ppo"
+        ],
+        [
+          "振子",
+          "超导腔",
+          "玻色模式",
+          "谐振腔",
+          "oscillator",
+          "oscillators",
+          "cavity",
+          "bosonic mode"
+        ],
+        [
+          "测量",
+          "反馈",
+          "measurement",
+          "measurements",
+          "feedback"
+        ]
+      ],
+      "members": [
+        {
+          "catalog": "sources",
+          "id": "arxiv:2104.14539",
+          "label": "Sivak 等 · 态制备仿真",
+          "contribution": "在有时长和误差的 SNAP 门模型中制备三光子福克态，比较开环策略与根据测量结果选择动作的反馈策略。",
+          "locator": "预印本图 5，第 9 页",
+          "url": "https://arxiv.org/pdf/2104.14539v1#page=9",
+          "names": [
+            "sivak"
+          ]
+        },
+        {
+          "catalog": "sources",
+          "id": "arxiv:2211.09116",
+          "label": "Sivak 等 · 超导腔纠错实验",
+          "contribution": "用实验测得的奖励调节 45 个纠错参数，再比较 GKP 逻辑比特与同腔物理比特的寿命。这里的任务是保护量子信息。",
+          "locator": "预印本图 3d，第 4 页",
+          "url": "https://arxiv.org/pdf/2211.09116v1#page=4",
+          "names": [
+            "sivak"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "cross-device-dot-tuning",
+      "question": "换一台量子点器件，自动调参能做到哪一步？",
+      "concepts": [
+        [
+          "量子点",
+          "双点",
+          "自旋比特",
+          "quantum dot",
+          "quantum dots",
+          "spin qubit",
+          "spin qubits"
+        ],
+        [
+          "换一",
+          "换台",
+          "换了",
+          "另一",
+          "不同器件",
+          "不同芯片",
+          "跨器件",
+          "跨芯片",
+          "两台",
+          "两块",
+          "another device",
+          "another chip",
+          "across devices",
+          "different devices",
+          "cross-device"
+        ],
+        [
+          "调参",
+          "调谐",
+          "粗调",
+          "调到",
+          "工作区",
+          "全流程",
+          "调试",
+          "tune",
+          "tuning",
+          "autotuning",
+          "autotune"
+        ]
+      ],
+      "members": [
+        {
+          "catalog": "sources",
+          "id": "arxiv:2001.02589",
+          "label": "Moon 等 · 两台器件的粗调",
+          "contribution": "在两台同栅极设计的器件上分别读取电流并重新搜索，两台都找到了双量子点工作区。",
+          "locator": "图 5 与 Device tuning",
+          "url": "https://www.nature.com/articles/s41467-020-17835-9#Fig5",
+          "names": [
+            "moon"
+          ]
+        },
+        {
+          "catalog": "sources",
+          "id": "autonomous-spin-tuning-paper",
+          "label": "Schuff 等 · 单台器件的全流程",
+          "contribution": "在同一器件上重复运行 13 次，10 次获得 Rabi 振荡。粗调之后能否在另一台器件上自动走完全程，仍缺跨器件实验。",
+          "locator": "Performance 与表 1",
+          "url": "https://www.nature.com/articles/s41928-025-01562-4#Tab1",
+          "names": [
+            "schuff"
+          ]
+        }
+      ]
+    }
+  ],
   "topics": [
     {
       "id": "agent-navigation",
@@ -7995,7 +8221,7 @@
       "doi": "10.1038/s41467-026-73331-6",
       "url": "https://www.nature.com/articles/s41467-026-73331-6",
       "version": "Nature Communications 17, 7383 (2026); published 2026-06-01",
-      "read_scope": "公开正文检索片段中的 Fig. 4、Discussion 和 Data availability；有限块 FPGA 解码与条件物理 X 门。网页直接抓取受限；未读取 Zenodo 13961129，未取得完整控制栈。"
+      "read_scope": "正式版图 4 及相邻正文给出九轮测量后从末次读出到条件物理 X 门的计时。Discussion 和 Data availability 已读公开片段。Zenodo 13961129 的电路与数据尚未读取。"
     },
     {
       "id": "deltakit-realtime-qec",

@@ -14,6 +14,36 @@ python3 scripts/find_papers.py '中性原子图 2d 的错误率用哪个脚本�
 
 ![从中文问题定位论文，再沿图表、实现或运行记录查找回答材料。](assets/knowledge-retrieval-path.svg)
 
+### 一次提问读多篇论文
+
+同一个问题可能需要几种实验来回答。每组按阅读顺序列出论文，末栏直达支撑该结论的原图或表。
+
+**解码能否在下一次纠错反馈前完成？**
+
+![连续纠错轮是否积压，和单次解码能否赶上反馈，各自怎样计时？](assets/guide-neutral-atom-realtime-decoding.svg)
+
+| 先读哪篇 | 这篇能回答什么 | 原文位置 |
+| --- | --- | --- |
+| [Caune 等 · 条件门](https://www.nature.com/articles/s41467-026-73331-6) | 九轮测量结束后，从最后一次读出到执行条件物理 X 门用时 9.6 μs，其中解码用时 6.5 μs。 | [图 4](https://www.nature.com/articles/s41467-026-73331-6#Fig4) |
+| [Google Quantum AI · 连续纠错轮](https://pmc.ncbi.nlm.nih.gov/articles/PMC11864966/) | Willow 在码距 5、每轮 1.1 μs 下持续解码至一百万轮。软件收到末轮数据后，平均 63 ± 17 μs 返回结果。实验未执行条件门。 | [图 4 与 Real-time decoding](https://www.nature.com/articles/s41586-024-08449-y#Fig4) |
+| [Wang 等 · GPU 推理](https://arxiv.org/abs/2611.15104) | 将模拟综合征注入中性原子控制系统，一次 GPU 前向处理完整的多轮记录。图中计时只覆盖解码计算，实际读出到条件门的总耗时仍待测量。 | [预印本图 4b，第 5 页](https://arxiv.org/pdf/2611.15104v1#page=5) |
+
+**强化学习怎样用测量反馈控制量子振子？**
+
+| 先读哪篇 | 这篇能回答什么 | 原文位置 |
+| --- | --- | --- |
+| [Sivak 等 · 态制备仿真](https://doi.org/10.1103/physrevx.12.011059) | 在有时长和误差的 SNAP 门模型中制备三光子福克态，比较开环策略与根据测量结果选择动作的反馈策略。 | [预印本图 5，第 9 页](https://arxiv.org/pdf/2104.14539v1#page=9) |
+| [Sivak 等 · 超导腔纠错实验](https://doi.org/10.1038/s41586-023-05782-6) | 用实验测得的奖励调节 45 个纠错参数，再比较 GKP 逻辑比特与同腔物理比特的寿命。这里的任务是保护量子信息。 | [预印本图 3d，第 4 页](https://arxiv.org/pdf/2211.09116v1#page=4) |
+
+**换一台量子点器件，自动调参能做到哪一步？**
+
+| 先读哪篇 | 这篇能回答什么 | 原文位置 |
+| --- | --- | --- |
+| [Moon 等 · 两台器件的粗调](https://www.nature.com/articles/s41467-020-17835-9) | 在两台同栅极设计的器件上分别读取电流并重新搜索，两台都找到了双量子点工作区。 | [图 5 与 Device tuning](https://www.nature.com/articles/s41467-020-17835-9#Fig5) |
+| [Schuff 等 · 单台器件的全流程](https://www.nature.com/articles/s41928-025-01562-4) | 在同一器件上重复运行 13 次，10 次获得 Rabi 振荡。粗调之后能否在另一台器件上自动走完全程，仍缺跨器件实验。 | [Performance 与表 1](https://www.nature.com/articles/s41928-025-01562-4#Tab1) |
+
+### 按单篇论文找图表和运行
+
 点章节看比较条件，点脚本或指标看对应运行。末列留空的问题可直接从阅读材料回答。
 更多任务与题名见下方分组。[Agent 查询说明](AGENT_GUIDE.md#找-ai-与量子计算论文)
 
@@ -469,7 +499,7 @@ python3 scripts/find_papers.py '中性原子图 2d 的错误率用哪个脚本�
   材料范围：Europe PMC全文XML中的Sliding window decoding、Parallel window decoding、Fig.3–4和Data availability。已取得正文，未读取全部补充材料；作者列出的Stim电路和数据归档10.5281/zenodo.8422904未取得，未取得完整解码实现或重跑 · `parallel-window-decoding` · [逐轮解码方案及中性原子适用条件](NEUTRAL_ATOM_STREAMING_DECODING.md)
 
 - [Demonstrating real-time and low-latency quantum error correction with superconducting qubits](https://www.nature.com/articles/s41467-026-73331-6)。超导纠错使用 FPGA 解码与条件物理门，可查实时反馈时延的测量起止点。
-  材料范围：公开正文检索片段中的 Fig. 4、Discussion 和 Data availability；有限块 FPGA 解码与条件物理 X 门。网页直接抓取受限；未读取 Zenodo 13961129，未取得完整控制栈 · `low-latency-feedback-caune` · [中性原子实时解码的适用条件](NEUTRAL_ATOM_REALTIME_DECODING.md) · 相关任务：测量反馈与 GHZ
+  材料范围：正式版图 4 及相邻正文给出九轮测量后从末次读出到条件物理 X 门的计时。Discussion 和 Data availability 已读公开片段。Zenodo 13961129 的电路与数据尚未读取 · `low-latency-feedback-caune` · [中性原子实时解码的适用条件](NEUTRAL_ATOM_REALTIME_DECODING.md) · 相关任务：测量反馈与 GHZ
 
 - [Suppressing quantum errors by scaling a surface code logical qubit](https://arxiv.org/html/2207.06431v1)。表面码逻辑比特扩展实验；项目选读补充图 S11，用于对照综合征提取邻接次序。
   材料范围：仅Fig. S11四层邻接次序和末端测量；它是中性原子ED8a的ref. 131。坐标旋转后对照Stim，不导入Google ZXXZ/CZ+H的完整模型 · `surface-code-scaling-google-2023` · [中性原子神经解码的适用条件](NEUTRAL_ATOM_DECODING.md)

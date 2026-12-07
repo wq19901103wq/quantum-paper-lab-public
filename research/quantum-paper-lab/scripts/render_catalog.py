@@ -37,6 +37,19 @@ def bibliography(papers):
              "用自己的问法查整份书目。从研究目录运行下面的命令，会返回包含出处和阅读范围的 JSON。", "",
              "```sh", "python3 scripts/find_papers.py '中性原子图 2d 的错误率用哪个脚本重算？'", "```", "",
              "![从中文问题定位论文，再沿图表、实现或运行记录查找回答材料。](assets/knowledge-retrieval-path.svg)", "",
+             "### 一次提问读多篇论文", "",
+             "同一个问题可能需要几种实验来回答。每组按阅读顺序列出论文，末栏直达支撑该结论的原图或表。", ""]
+    for question in knowledge["paper_questions"]:
+        lines += [f"**{question['question']}**", ""]
+        if diagram := question.get("diagram"):
+            lines += [f"![{diagram['alt']}]({diagram['path']})", ""]
+        lines += ["| 先读哪篇 | 这篇能回答什么 | 原文位置 |", "| --- | --- | --- |"]
+        for member in question["members"]:
+            record = records[member["catalog"], member["id"]]
+            lines.append(f"| [{member['label']}]({record['url']}) | {member['contribution']} | "
+                         f"[{member['locator']}]({member['url']}) |")
+        lines.append("")
+    lines += ["### 按单篇论文找图表和运行", "",
              "点章节看比较条件，点脚本或指标看对应运行。末列留空的问题可直接从阅读材料回答。",
              "更多任务与题名见下方分组。[Agent 查询说明](AGENT_GUIDE.md#找-ai-与量子计算论文)", "",
              "| 想回答的问题 | 先读哪里 | 对应的本地运行 |", "| --- | --- | --- |"]

@@ -108,6 +108,37 @@ class PaperSearchTests(unittest.TestCase):
             self.assertEqual(ref["locator"], citing[key]["locator"])
             self.assertEqual(ref["citation_url"], citing[key]["citation_url"])
 
+    def test_questions_find_complementary_papers(self):
+        groups = [
+            (["解码能否在下一次纠错反馈前完成？", "综合征译码来得及触发条件门吗",
+              "Can decoding finish before the next feedback gate?"],
+             ["low-latency-feedback-caune", "surface-code-realtime-google", "arxiv:2611.15104"]),
+            (["强化学习怎样用测量反馈控制量子振子？", "How is measurement used for RL in a bosonic mode?"],
+             ["arxiv:2104.14539", "arxiv:2211.09116"]),
+            (["换一台量子点器件，自动调参能做到哪一步？", "Does quantum dot tuning work across devices?"],
+             ["arxiv:2001.02589", "autonomous-spin-tuning-paper"]),
+        ]
+        for queries, ids in groups:
+            for query in queries:
+                with self.subTest(query=query):
+                    rows = self.search.find(query, 10)
+                    self.assertEqual([r["id"] for r in rows], ids)
+                    self.assertEqual(self.search.find(query, 1), rows[:1])
+                    routes = [r["matched_question"] for r in rows]
+                    self.assertEqual(self.search.find(routes[0]["id"]), rows)
+                    for route in routes:
+                        self.assertTrue(route["contribution"] and route["locator"])
+                        self.assertRegex(route["url"], r"^https://.+#.+")
+        rows = self.search.find("Willow 的解码赶得上下一轮纠错吗？")
+        self.assertEqual(rows[0]["id"], "surface-code-realtime-google")
+
+    def test_specific_and_unrelated_queries_skip_paper_sets(self):
+        for query in ("解码积压与 10.1038/s41586-024-08449-y 有什么关系？",
+                      "视频解码能赶上游戏反馈吗？", "另一台电脑的显卡来得及处理反馈吗？",
+                      "用强化学习给推荐系统加反馈", "how do you tune an oscillator?"):
+            self.assertFalse(any("matched_question" in row for row in self.search.find(query)), query)
+        self.assertNotIn("matched_question", self.search.find("low-latency-feedback-caune")[0])
+
     def test_two_references_to_one_paper(self):
         reuer, = self.search.find("10.1038/s41467-023-42901-3")
         self.assertEqual(self.search.find(reuer["alternate_titles"][0]), [reuer])

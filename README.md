@@ -25,6 +25,7 @@
 | 我想找什么 | 从哪里开始 |
 | --- | --- |
 | 某一方向有哪些论文，用了哪些方法？ | [AI × 量子计算逐篇书目](research/quantum-paper-lab/docs/AI_QUANTUM_PAPERS.md)按研究任务列出论文、方法、来源和阅读范围。 |
+| 解码赶得上下一次纠错反馈吗？ | [一次提问读多篇论文](research/quantum-paper-lab/docs/AI_QUANTUM_PAPERS.md#一次提问读多篇论文)并排看条件门、连续纠错轮和 GPU 推理的计时。 |
 | 某个实验用哪个脚本启动？ | [实验清单](research/quantum-paper-lab/catalog/experiments.json)列出实验 ID、方向和入口脚本，可按下方命令查询。 |
 | 某个结果用的是什么指标和预算？ | [运行索引](research/quantum-paper-lab/catalog/runs.json)中的路径相对于研究目录。每条记录可追到指标文件和对应研究报告。 |
 | 换一台器件，自动调参还有效吗？ | [跨器件双量子点粗调](research/quantum-paper-lab/docs/CROSS_DEVICE_DOT_TUNING.md)列出两台器件的结果、判定方法及作者源码入口。 |

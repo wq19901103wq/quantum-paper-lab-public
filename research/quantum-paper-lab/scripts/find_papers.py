@@ -187,6 +187,19 @@ def identifiers(record):
     return values
 
 
+def alternatives(terms):
+    return "|".join(variant_pattern(normalize(term)) for term in terms)
+
+
+def question_index(knowledge):
+    """命中每一列概念才归入一组。论文按阅读顺序排列，点名的作者或平台优先。"""
+    for question in knowledge["paper_questions"]:
+        yield dict(id=question["id"], question=question["question"],
+                   patterns=[alternatives(terms) for terms in question["concepts"]],
+                   members=[dict(member, focus=alternatives(member.get("names", [])))
+                            for member in question["members"]])
+
+
 class PaperSearch:
     """为两份交叉书目建立本地查询索引。"""
     def __init__(self):
@@ -195,6 +208,18 @@ class PaperSearch:
         topics = by_id(knowledge["topics"])
         self.exact = {}
         self.by_task = {}
+        self.single_questions = set()
+        records = {(r["catalog"], r["id"]): r for r in self.records}
+        self.question_sets = []
+        for question in question_index(knowledge):
+            hits = []
+            for member in question["members"]:
+                record = records[member["catalog"], member["id"]]
+                match = {k: member[k] for k in ("contribution", "locator", "url")}
+                match.update(id=question["id"], question=question["question"])
+                hits.append((re.compile(member["focus"]) if member["focus"] else None,
+                             dict(record, matched_question=match)))
+            self.question_sets.append((question["id"], [re.compile(p) for p in question["patterns"]], hits))
         self.terms = []
         self.texts = []
         frequency = Counter()
@@ -202,6 +227,8 @@ class PaperSearch:
             for key in identifiers(record):
                 self.exact.setdefault(key, []).append(record)
             route = record.get("question_route", {})
+            if route:
+                self.single_questions.add(normalize(route["question"]).strip(" ?!。？！"))
             names = [topics[task]["aliases"][0] for task in record["tasks"]]
             for task in record["tasks"]:
                 acronym = "".join(word[0] for word in task.split("-"))
@@ -232,7 +259,7 @@ class PaperSearch:
         self.idf = {t: math.log1p(len(self.records) / count) for t, count in frequency.items()}
 
     def find(self, query, limit=3):
-        """先匹配题名、任务或编号，自由问句按书目关键词和英文短语排序。"""
+        """先查明确题名、任务或编号，再查互补论文组，其余按书目关键词排序。"""
         query = normalize(query)
         if query in self.exact:
             return self.exact[query][:limit]
@@ -242,6 +269,11 @@ class PaperSearch:
         if ids:
             matches = {r["id"]: r for key in ids for r in self.exact.get(key, [])}
             return list(matches.values())[:limit]
+        if query.strip(" ?!。？！") not in self.single_questions:
+            for key, patterns, hits in self.question_sets:
+                if query == key or all(pattern.search(query) for pattern in patterns):
+                    ordered = sorted(hits, key=lambda hit: not (hit[0] and hit[0].search(query)))
+                    return [record for _, record in ordered[:limit]]
         terms = tokens(query, query=True)
         phrases = re.findall(r"[a-z0-9]+(?: [a-z0-9]+)+", query)
         ranked = []
