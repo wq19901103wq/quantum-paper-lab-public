@@ -60,6 +60,13 @@ python3 scripts/find_papers.py '中性原子图 2d 的错误率用哪个脚本�
 | [Liu 与 Poulin · 训练置信传播权重](https://doi.org/10.1103/PhysRevLett.122.200501) | 边长 8 的环面码仿真中，综合征测量无误，每个比特独立发生 X、Z 错误的概率各为 1%。训练同一张图上的置信传播权重后，总失败率从约 7% 降到 0.008%，但校验全过仍留下逻辑错误的样本占比从约 0.00013% 升到 0.0024%。 | [预印本图 2a、b、d，第 3 页](https://arxiv.org/pdf/1811.07835v2#page=3) |
 | [SAQ · 同一电路噪声下更换基线](https://arxiv.org/html/2512.08914v2) | 码距 5 的颜色码仿真中，电路物理错误率为 2% 时，图上每次解码的逻辑失败率约为 SAQ 17.6%、QECCT 20.6%、最小权完美匹配（MWPM）28.9%。以各基线为分母，SAQ 分别低约 14.6% 和 39.1%。 | [预印本图 6b](https://arxiv.org/html/2512.08914v2#S5.F6.sf2) |
 
+#### 制备铷原子凝聚体要做多少次实验，蒸发冷却优化的轮数能跨论文比较吗？
+
+| 先读哪篇 | 这篇能回答什么 | 原文位置 |
+| --- | --- | --- |
+| [Wigley 等 · 交叉光偶极阱](https://doi.org/10.1038/srep25890) | 16 个参数。共用 20 次初始评估后，高斯过程再用约 10 次收敛，单纯形法从头约 145 次找到凝聚体。每组设置实做两遍取均值。论文没有单列首次见凝聚到最优的间隔。 | [图 2 及第 4 页正文；每点评估次数见第 2 页](https://arxiv.org/pdf/1507.04964v2#page=3) |
+| [Barker 等 · 四极磁阱与 TOP 阱](https://doi.org/10.1088/2632-2153/ab6432) | 计入各自 70 次训练，高斯过程第 84 次见凝聚、再 33 次达到报告的最佳点；神经网络第 145 次见凝聚、再 42 次达最佳点。单独用差分进化第 156 次见凝聚，在时限内未收敛。 | [图 3、第 4.1 节与第 10 页脚注](https://arxiv.org/pdf/1908.08495v2#page=10) |
+
 ### 按单篇论文找图表和运行
 
 点章节看比较条件，点脚本或指标看对应运行。末列留空的问题可直接从阅读材料回答。
@@ -85,8 +92,8 @@ python3 scripts/find_papers.py '中性原子图 2d 的错误率用哪个脚本�
 | 用强化学习少扫几个栅压点就能找到量子点偏压三角形，论文跟哪些扫描方法比过？ | [3. 训练、实验与基线](../docs/ACTIVE_QUANTUM_MEASUREMENT.md#3-训练实验与基线) · [原文](https://www.nature.com/articles/s41534-021-00434-x) |  |
 | Willow 的离线神经解码准确率和实时延迟来自同一个解码器吗？ | [4. 公开实验怎样报告这些条件](../docs/NEUTRAL_ATOM_REALTIME_DECODING.md#4-公开实验怎样报告这些条件) · [原文](https://pmc.ncbi.nlm.nih.gov/articles/PMC11864966/) |  |
 | 怎样自动调磁光阱的磁场和激光，让冷原子团的光学深度更大？ | [打开原文图表](https://arxiv.org/pdf/1805.00654v1#page=4) · 图 1 画出探测与优化回路。图 2 对照人工压缩时序、网络找到的时序与两种方案的光学深度 |  |
-| 每做一次超冷原子实验，高斯过程怎样决定下一条蒸发冷却曲线？ | [打开原文图表](https://arxiv.org/pdf/1507.04964v2#page=3) · 图 1 说明实验如何向学习器返回代价。图 2 展示 16 参数蒸发曲线优化，标明 Nelder–Mead 初始采样和随后学习器的作用 |  |
-| 制备量子气体时，差分进化、高斯过程和神经网络调蒸发冷却的结果怎样比较？ | [打开原文图表](https://arxiv.org/pdf/1908.08495v2#page=9) · 图 1 给出实验反馈回路。图 3 在四极阱与 TOP 阱蒸发阶段比较三种方法，插图列出所得凝聚体的原子数和温度 |  |
+| 每做一次超冷原子实验，高斯过程怎样决定下一条蒸发冷却曲线？ | [打开原文图表](https://arxiv.org/pdf/1507.04964v2#page=3) · 图 1 说明实验如何向学习器返回代价。图 2 展示 16 参数蒸发曲线优化，标明 Nelder–Mead 初始采样和随后学习器的作用。选读第 2 页的重复制备规则和第 4 页对图 2 收敛轮数的说明 |  |
+| 制备量子气体时，差分进化、高斯过程和神经网络调蒸发冷却的结果怎样比较？ | [打开原文图表](https://arxiv.org/pdf/1908.08495v2#page=9) · 图 1 给出实验反馈回路。图 3 在四极阱与 TOP 阱蒸发阶段比较三种方法，插图列出所得凝聚体的原子数和温度。选读第 4.1 节与第 10 页脚注，区分训练序列、首次出现凝聚成分和优化收敛 |  |
 | 怎样用高斯过程调铥原子的蒸发冷却，再从密度分布看出已经形成凝聚体？ | [打开原文图表](https://arxiv.org/pdf/2003.00346v1#page=6) · 图 1 说明高斯过程如何选择蒸发参数。图 2a 给出原子云图像、双峰拟合和热成分，可用来判读玻色–爱因斯坦凝聚 |  |
 | 辅助比特以前几轮的测量结果，怎样用来调整 GKP 振子的下一轮纠错？ | [打开原文图表](https://arxiv.org/pdf/2312.07391v2#page=2) · 图 1、2 说明辅助比特测量、网络记忆与后续纠错门的顺序。图 3 比较逻辑态寿命。引用这篇论文的 Transformer 工作使用了早期题名，两版共用 arXiv:2312.07391。第 5、6 页参考文献 [3]、[54] 分别指向超导腔纠错实验和控制仿真 |  |
 | 控制器只看测量记录，怎样学会选量子门和测量来保护未知的逻辑态？ | [打开原文图表](https://harvest.aps.org/v2/journals/articles/10.1103/PhysRevX.8.031084/fulltext#page=4) · 正式版图 1 给出存储任务、可选控制和测量。图 2 对照训练时可见量子演化的网络与实际策略所用的循环网络 |  |
@@ -200,10 +207,10 @@ python3 scripts/find_papers.py '中性原子图 2d 的错误率用哪个脚本�
   材料范围：图 1 画出探测与优化回路。图 2 对照人工压缩时序、网络找到的时序与两种方案的光学深度 · `arxiv:1805.00654` · 引用出处：[《Review and experimental benchmarking of machine learning algorithms for efficient optimization of cold atom experiments》arXiv:2312.13397v1 参考文献 〔25〕](https://arxiv.org/pdf/2312.13397v1#page=20)
 
 - [Fast machine-learning online optimization of ultra-cold-atom experiments](https://doi.org/10.1038/srep25890)。Wigley 等把蒸发冷却装置当作黑箱。高斯过程根据各轮实验测得的代价和不确定度，选择下一组制备凝聚体的参数。
-  材料范围：图 1 说明实验如何向学习器返回代价。图 2 展示 16 参数蒸发曲线优化，标明 Nelder–Mead 初始采样和随后学习器的作用 · `arxiv:1507.04964` · 引用出处：[《Review and experimental benchmarking of machine learning algorithms for efficient optimization of cold atom experiments》arXiv:2312.13397v1 参考文献 〔28〕](https://arxiv.org/pdf/2312.13397v1#page=20)
+  材料范围：图 1 说明实验如何向学习器返回代价。图 2 展示 16 参数蒸发曲线优化，标明 Nelder–Mead 初始采样和随后学习器的作用。选读第 2 页的重复制备规则和第 4 页对图 2 收敛轮数的说明 · `arxiv:1507.04964` · [两篇蒸发冷却论文的实验轮数能直接比吗？](GPT_CROSS_PAPER_COMPARISON.md) · 引用出处：[《Review and experimental benchmarking of machine learning algorithms for efficient optimization of cold atom experiments》arXiv:2312.13397v1 参考文献 〔28〕](https://arxiv.org/pdf/2312.13397v1#page=20)
 
 - [Applying machine learning optimization methods to the production of a quantum gas](https://doi.org/10.1088/2632-2153/ab6432)。Barker 等在同一套量子气体装置上比较三种优化器。读者可以对照各轮实验的代价，以及用各方法找到的参数制备出的凝聚体。
-  材料范围：图 1 给出实验反馈回路。图 3 在四极阱与 TOP 阱蒸发阶段比较三种方法，插图列出所得凝聚体的原子数和温度 · `arxiv:1908.08495` · 引用出处：[《Review and experimental benchmarking of machine learning algorithms for efficient optimization of cold atom experiments》arXiv:2312.13397v1 参考文献 〔30〕](https://arxiv.org/pdf/2312.13397v1#page=21)
+  材料范围：图 1 给出实验反馈回路。图 3 在四极阱与 TOP 阱蒸发阶段比较三种方法，插图列出所得凝聚体的原子数和温度。选读第 4.1 节与第 10 页脚注，区分训练序列、首次出现凝聚成分和优化收敛 · `arxiv:1908.08495` · [两篇蒸发冷却论文的实验轮数能直接比吗？](GPT_CROSS_PAPER_COMPARISON.md) · 引用出处：[《Review and experimental benchmarking of machine learning algorithms for efficient optimization of cold atom experiments》arXiv:2312.13397v1 参考文献 〔30〕](https://arxiv.org/pdf/2312.13397v1#page=21)
 
 - [Machine Learning for Achieving Bose-Einstein Condensation of Thulium Atoms](https://doi.org/10.1103/PhysRevA.102.011302)。Davletov 等用高斯过程选择铥原子蒸发冷却的光束参数。冷却后的密度剖面同时出现热云和凝聚体成分。
   材料范围：图 1 说明高斯过程如何选择蒸发参数。图 2a 给出原子云图像、双峰拟合和热成分，可用来判读玻色–爱因斯坦凝聚 · `arxiv:2003.00346` · 引用出处：[《Review and experimental benchmarking of machine learning algorithms for efficient optimization of cold atom experiments》arXiv:2312.13397v1 参考文献 〔31〕](https://arxiv.org/pdf/2312.13397v1#page=21)

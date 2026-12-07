@@ -140,6 +140,17 @@
       ]
     },
     {
+      "id": "gpt-cross-paper-comparison",
+      "path": "docs/GPT_CROSS_PAPER_COMPARISON.md",
+      "title": "两篇蒸发冷却论文的实验轮数能直接比吗？",
+      "category": "methods",
+      "summary": "同一联网 GPT 四次回答一题。对照两篇原文，分开初始训练、重复制备、首次见凝聚和优化收敛。",
+      "topic_ids": [
+        "agent-navigation",
+        "optimization"
+      ]
+    },
+    {
       "id": "knowledge-base-design",
       "path": "docs/KNOWLEDGE_BASE_DESIGN.md",
       "title": "五个公开知识库怎样构建，我们可以借用什么",
@@ -2619,6 +2630,85 @@
         "path": "assets/neural-decoding-error-conditions.svg",
         "alt": "从要比较的条件选原图。训练数据是否来自目标芯片看 AlphaQubit 图 3，训练前后哪类失败改变看 Liu 与 Poulin 图 2，同一噪声下换比较对象看 SAQ 图 6b。"
       }
+    },
+    {
+      "id": "bec-evaporation-run-counts",
+      "question": "制备铷原子凝聚体要做多少次实验，蒸发冷却优化的轮数能跨论文比较吗？",
+      "concepts": [
+        [
+          "凝聚体",
+          "凝聚",
+          "蒸发冷却",
+          "BEC",
+          "Bose-Einstein condensate",
+          "evaporative cooling"
+        ],
+        [
+          "实验次数",
+          "多少次",
+          "多少轮",
+          "几次",
+          "几轮",
+          "轮数",
+          "从零",
+          "训练开销",
+          "训练轮次",
+          "评估次数",
+          "experiment count",
+          "evaluations",
+          "how many runs",
+          "training runs"
+        ],
+        [
+          "铷",
+          "Rb",
+          "rubidium",
+          "交叉光阱",
+          "交叉光偶极阱",
+          "交叉光学偶极阱",
+          "TOP 阱",
+          "TOP 磁阱",
+          "四极磁阱",
+          "光阱和磁阱",
+          "光阱与磁阱",
+          "Wigley",
+          "Barker",
+          "crossed optical trap",
+          "crossed optical dipole trap",
+          "TOP trap"
+        ]
+      ],
+      "members": [
+        {
+          "catalog": "sources",
+          "id": "arxiv:1507.04964",
+          "label": "Wigley 等 · 交叉光偶极阱",
+          "contribution": "16 个参数。共用 20 次初始评估后，高斯过程再用约 10 次收敛，单纯形法从头约 145 次找到凝聚体。每组设置实做两遍取均值。论文没有单列首次见凝聚到最优的间隔。",
+          "locator": "图 2 及第 4 页正文；每点评估次数见第 2 页",
+          "url": "https://arxiv.org/pdf/1507.04964v2#page=3",
+          "names": [
+            "Wigley",
+            "交叉光阱",
+            "光偶极阱",
+            "optical dipole trap"
+          ]
+        },
+        {
+          "catalog": "sources",
+          "id": "arxiv:1908.08495",
+          "label": "Barker 等 · 四极磁阱与 TOP 阱",
+          "contribution": "计入各自 70 次训练，高斯过程第 84 次见凝聚、再 33 次达到报告的最佳点；神经网络第 145 次见凝聚、再 42 次达最佳点。单独用差分进化第 156 次见凝聚，在时限内未收敛。",
+          "locator": "图 3、第 4.1 节与第 10 页脚注",
+          "url": "https://arxiv.org/pdf/1908.08495v2#page=10",
+          "names": [
+            "Barker",
+            "TOP",
+            "四极磁阱",
+            "磁阱",
+            "magnetic trap"
+          ]
+        }
+      ]
     }
   ],
   "topics": [
@@ -2642,7 +2732,8 @@
         "gpt-new-questions",
         "implementation-issues",
         "kimble-fulltext-status",
-        "core-topic-coverage"
+        "core-topic-coverage",
+        "gpt-cross-paper-comparison"
       ],
       "relations": []
     },
@@ -4846,7 +4937,8 @@
         "implementation-issues",
         "method-selection",
         "autonomous-spin-tuning-reading",
-        "active-quantum-measurement-reading"
+        "active-quantum-measurement-reading",
+        "gpt-cross-paper-comparison"
       ],
       "relations": [
         {
@@ -20024,13 +20116,16 @@
       "version": "arXiv:1507.04964v2",
       "reading_url": "https://arxiv.org/pdf/1507.04964v2",
       "reading_level": "selected-sections",
-      "read_scope": "图 1 说明实验如何向学习器返回代价。图 2 展示 16 参数蒸发曲线优化，标明 Nelder–Mead 初始采样和随后学习器的作用。",
+      "read_scope": "图 1 说明实验如何向学习器返回代价。图 2 展示 16 参数蒸发曲线优化，标明 Nelder–Mead 初始采样和随后学习器的作用。选读第 2 页的重复制备规则和第 4 页对图 2 收敛轮数的说明。",
       "reading_date": "2026-12-07",
       "reading_file": {
         "role": "main",
         "pages": 6,
         "sha256": "1ca20a7a76be0a4efbf113df33347bd750379d197a530d0c9ea84c8132e251a3"
-      }
+      },
+      "document_ids": [
+        "gpt-cross-paper-comparison"
+      ]
     },
     {
       "id": "arxiv:1908.08495",
@@ -20051,13 +20146,16 @@
       "version": "arXiv:1908.08495v2",
       "reading_url": "https://arxiv.org/pdf/1908.08495v2",
       "reading_level": "selected-sections",
-      "read_scope": "图 1 给出实验反馈回路。图 3 在四极阱与 TOP 阱蒸发阶段比较三种方法，插图列出所得凝聚体的原子数和温度。",
+      "read_scope": "图 1 给出实验反馈回路。图 3 在四极阱与 TOP 阱蒸发阶段比较三种方法，插图列出所得凝聚体的原子数和温度。选读第 4.1 节与第 10 页脚注，区分训练序列、首次出现凝聚成分和优化收敛。",
       "reading_date": "2026-12-07",
       "reading_file": {
         "role": "main",
         "pages": 19,
         "sha256": "017a24aad62c23d191ea8e12a4c42f2b0d4d54489d0188138e713e680393b6e0"
-      }
+      },
+      "document_ids": [
+        "gpt-cross-paper-comparison"
+      ]
     },
     {
       "id": "arxiv:2003.00346",
