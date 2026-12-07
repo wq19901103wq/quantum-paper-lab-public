@@ -120,6 +120,9 @@ class PaperSearchTests(unittest.TestCase):
             (["不同纠错论文的逻辑错误率可以直接比吗？", "这几篇表面码的错误率能横比吗？",
               "量子纠错的错误率能一起比较吗？", "Are logical error rates across papers comparable?"],
              ["surface-code-scaling-google-2023", "alphaqubit", "doi:10.1038/s41586-025-09848-5", "saq-decoder-v2"]),
+            (["补读解码器换芯片后的表现", "解码器换一颗芯片还能用吗？", "量子纠错换了颗芯片还准吗",
+              "How well do quantum decoders work on an unseen device?"],
+             ["arxiv:2601.16123", "arxiv:2607.28422", "surface-code-realtime-google", "doi:10.5281/zenodo.22673884"]),
             (["补读纠错模型在新数据上的表现", "神经解码换一批测量，逻辑错误率还能降吗？",
               "How well do quantum decoders generalize to held-out shots?"],
              ["arxiv:2611.06605", "alphaqubit", "arxiv:2605.12046"]),
@@ -154,6 +157,7 @@ class PaperSearchTests(unittest.TestCase):
     def test_specific_and_unrelated_queries_skip_paper_sets(self):
         for query in ("解码积压与 10.1038/s41586-024-08449-y 有什么关系？",
                       "视频解码能赶上游戏反馈吗？", "另一台电脑的显卡来得及处理反馈吗？",
+                      "视频解码器换芯片后的表现", "音频解码器换一颗芯片还能用吗？",
                       "视频解码器在新数据上表现如何？", "Does the image classifier generalize to new data?",
                       "神经网络能降低图像分类的错误率吗？", "量子解码的失败率怎么计算？",
                       "AlphaQubit 在哪些码距上用了芯片实测数据？更大码距的数据从哪里来？",

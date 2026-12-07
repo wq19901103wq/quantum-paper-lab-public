@@ -174,6 +174,17 @@
       ]
     },
     {
+      "id": "qec-chip-transfer",
+      "path": "docs/QEC_CHIP_TRANSFER.md",
+      "title": "解码器换一颗芯片还能用吗？",
+      "category": "methods",
+      "summary": "四篇研究分别测试同芯片换链、从仿真到实机、两颗目标芯片各自微调和跨芯片零样本预测。逐项列出训练数据、测试条件与错误率或 AUC。",
+      "topic_ids": [
+        "neural-decoding",
+        "noise-qec"
+      ]
+    },
+    {
       "id": "qec-on-new-data",
       "path": "docs/QEC_ON_NEW_DATA.md",
       "title": "换一批数据，量子纠错模型还能解准吗？",
@@ -2428,6 +2439,125 @@
       ]
     },
     {
+      "id": "qec-chip-transfer",
+      "question": "解码器换一颗芯片还能用吗？",
+      "aliases": [
+        "补读解码器换芯片后的表现",
+        "解码器换芯片后的表现",
+        "解码器换一颗芯片还能用吗",
+        "解码器换芯片还能用吗",
+        "换一颗芯片，解码器还准吗"
+      ],
+      "document_id": "qec-chip-transfer",
+      "diagram": {
+        "path": "assets/qec-chip-transfer.svg",
+        "alt": "四篇论文怎样从训练走到测试：Kingston 换链，QAdapt 从仿真到 Willow，两颗 Willow 各自微调，以及 Fez 和 Phoenix 的预测 AUC。"
+      },
+      "concepts": [
+        [
+          "纠错模型",
+          "纠错解码",
+          "量子纠错",
+          "表面码",
+          "重复码",
+          "神经解码",
+          "神经译码",
+          "量子解码",
+          "量子译码",
+          "量子处理器",
+          "qec",
+          "quantum decoder",
+          "quantum decoders",
+          "surface code",
+          "repetition code",
+          "syndrome decoder",
+          "willow",
+          "qadapt",
+          "kingston"
+        ],
+        [
+          "换芯片",
+          "换颗芯片",
+          "换了颗芯片",
+          "换一颗芯片",
+          "另一颗芯片",
+          "另一台量子处理器",
+          "换一台量子处理器",
+          "跨芯片",
+          "换机",
+          "新芯片",
+          "另一块芯片",
+          "another chip",
+          "across chips",
+          "cross-chip",
+          "different chip",
+          "unseen chip",
+          "unseen device",
+          "another processor",
+          "different processor",
+          "between processors",
+          "across processors",
+          "unseen processor"
+        ]
+      ],
+      "members": [
+        {
+          "catalog": "sources",
+          "id": "arxiv:2601.16123",
+          "label": "Stein 等 · 同芯片换链",
+          "contribution": "Kingston 参与训练。一周后在新比特链上，码距和轮数均为 11，Z 基 FiLM 每次实验失败率为 0.879%，改进匹配为 6.52%。固定记录另换校准图可分离输入校准的影响。",
+          "locator": "正式版表 V、VI",
+          "url": "https://harvest.aps.org/v2/journals/articles/10.1103/ftdh-t3yg/fulltext#page=15",
+          "names": [
+            "stein",
+            "kingston",
+            "film"
+          ]
+        },
+        {
+          "catalog": "sources",
+          "id": "arxiv:2607.28422",
+          "label": "Miao 等 · 仿真直接迁到实机",
+          "contribution": "纯仿真训练后冻结，直接解 Willow。10 轮时多噪声续训相对基础模型的等效每轮率下降 19.44%（三个码距等权），其中码距 5 的改善区间跨零。",
+          "locator": "预印本 v3 补表 S3",
+          "url": "https://arxiv.org/html/2607.28422v3#A5.T3",
+          "names": [
+            "qadapt",
+            "miao",
+            "仿真",
+            "模拟训练"
+          ]
+        },
+        {
+          "catalog": "sources",
+          "id": "surface-code-realtime-google",
+          "label": "Google Quantum AI · 两颗芯片各自微调",
+          "contribution": "在目标实验各自微调后，72 比特码距 5 离线神经解码为 (0.269 ± 0.008)%/轮，105 比特码距 7 为 (0.143 ± 0.003)%/轮。两数相减混入了码距与适配条件。",
+          "locator": "正式版图 4d（72 比特）",
+          "url": "https://www.nature.com/articles/s41586-024-08449-y#Fig4",
+          "names": [
+            "google",
+            "两颗 willow",
+            "72 比特",
+            "105 比特"
+          ]
+        },
+        {
+          "catalog": "sources",
+          "id": "doi:10.5281/zenodo.22673884",
+          "label": "Spain · 跨芯片预测",
+          "contribution": "作者摘要报告零样本测试的预测 AUC，Fez 为 0.700，Phoenix 为 0.587。这能比较区分能力，纠错后的逻辑失败率仍待测。",
+          "locator": "固定版本作者摘要",
+          "url": "https://zenodo.org/records/22673884#:~:text=IBM%20Fez",
+          "names": [
+            "spain",
+            "phoenix",
+            "auc"
+          ]
+        }
+      ]
+    },
+    {
       "id": "qec-on-new-data",
       "question": "纠错模型在新数据上的表现怎样？",
       "concepts": [
@@ -2473,7 +2603,6 @@
           "换一天",
           "跨天",
           "跨日",
-          "换芯片",
           "new data",
           "unseen",
           "held out",
@@ -3791,7 +3920,8 @@
             "noise-qec"
           ],
           "document_ids": [
-            "neutral-atom-realtime-decoding"
+            "neutral-atom-realtime-decoding",
+            "qec-chip-transfer"
           ],
           "answer": {
             "question": "Willow 的离线神经解码准确率和实时延迟来自同一个解码器吗？",
@@ -4207,6 +4337,47 @@
             "section": "同一码和噪声下少错多少",
             "page": 3
           }
+        },
+        {
+          "catalog": "sources",
+          "id": "arxiv:2601.16123",
+          "task_ids": [
+            "neural-decoding",
+            "noise-qec"
+          ],
+          "reason": "用 IBM 芯片校准量调节神经重复码解码器，在 Kingston 新链上比较 FiLM、普通 CNN 与改进匹配。",
+          "preprint": {
+            "title": "Calibration-Conditioned FiLM Decoders for Low-Latency Decoding of Quantum Error Correction Evaluated on IBM Repetition-Code Experiments",
+            "url": "https://arxiv.org/abs/2601.16123"
+          },
+          "answer": {
+            "question": "Kingston 重校准一周后的新链上，FiLM 和匹配各错多少？",
+            "document_id": "qec-chip-transfer",
+            "section": "Kingston 换了比特链和校准后还准吗？",
+            "page": 15
+          }
+        },
+        {
+          "catalog": "sources",
+          "id": "arxiv:2607.28422",
+          "task_ids": [
+            "neural-decoding",
+            "noise-qec"
+          ],
+          "reason": "仿真中训练适应多种噪声的神经预解码器，冻结后用匹配完成恢复，在 Willow 实测上逐码距对照。",
+          "citations": [
+            {
+              "source_id": "surface-code-realtime-google",
+              "locator": "预印本 v3 参考文献 [10]",
+              "url": "https://arxiv.org/html/2607.28422v3#bib.bib10"
+            }
+          ],
+          "answer": {
+            "question": "QAdapt 在 Willow 十轮实测中，哪个码距的改善区间包含零？",
+            "document_id": "qec-chip-transfer",
+            "section": "只用仿真训练，直接解 Willow 会怎样？",
+            "page": 14
+          }
         }
       ]
     },
@@ -4511,6 +4682,14 @@
             "neutral-atom-decoding",
             "qec-error-rate-comparability"
           ]
+        },
+        {
+          "catalog": "sources",
+          "id": "doi:10.5281/zenodo.22673884",
+          "task_ids": [
+            "neural-decoding"
+          ],
+          "reason": "从综合征时间史预测错误，提供跨芯片 AUC 参照。摘要未给端到端解码失败率。"
         }
       ]
     },
@@ -4862,7 +5041,8 @@
         "core-topic-coverage",
         "neural-belief-propagation",
         "qec-on-new-data",
-        "qec-error-rate-comparability"
+        "qec-error-rate-comparability",
+        "qec-chip-transfer"
       ],
       "relations": [
         {
@@ -4959,6 +5139,21 @@
           "catalog": "sources",
           "id": "arxiv:1811.07835",
           "reason": "给定码、理想综合征和独立物理错误，沿图 2 分开比较普通 BP 与训练后的有标记和无标记失败，图 5 可查其他码族。"
+        },
+        {
+          "catalog": "sources",
+          "id": "arxiv:2601.16123",
+          "reason": "用 IBM 芯片校准量调节神经重复码解码器，在 Kingston 新链上比较 FiLM、普通 CNN 与改进匹配。"
+        },
+        {
+          "catalog": "sources",
+          "id": "arxiv:2607.28422",
+          "reason": "仿真中训练适应多种噪声的神经预解码器，冻结后用匹配完成恢复，在 Willow 实测上逐码距对照。"
+        },
+        {
+          "catalog": "sources",
+          "id": "doi:10.5281/zenodo.22673884",
+          "reason": "从综合征时间史预测错误，提供跨芯片 AUC 参照。摘要未给端到端解码失败率。"
         }
       ]
     },
@@ -4988,7 +5183,8 @@
         "core-topic-coverage",
         "noise-adapted-surface-codes",
         "qec-on-new-data",
-        "qec-error-rate-comparability"
+        "qec-error-rate-comparability",
+        "qec-chip-transfer"
       ],
       "relations": [
         {
@@ -5015,6 +5211,16 @@
           "catalog": "sources",
           "id": "arxiv:1812.08451",
           "reason": "同一初始环面表面码在三种噪声下怎样布局新增比特，沿图 6–9 区分多智能体统计与单个晶格方案。"
+        },
+        {
+          "catalog": "sources",
+          "id": "arxiv:2601.16123",
+          "reason": "用 IBM 芯片校准量调节神经重复码解码器，在 Kingston 新链上比较 FiLM、普通 CNN 与改进匹配。"
+        },
+        {
+          "catalog": "sources",
+          "id": "arxiv:2607.28422",
+          "reason": "仿真中训练适应多种噪声的神经预解码器，冻结后用匹配完成恢复，在 Willow 实测上逐码距对照。"
         }
       ]
     },
@@ -8714,9 +8920,12 @@
       "doi": "10.1038/s41586-024-08449-y",
       "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11864966/",
       "version": "Nature 638, 920–926 (2025); online 2024-12-09; correction 2026-04-28",
-      "read_scope": "Real-time decoding 与 Fig. 4；用于区分流式处理、软件响应与未实施的反馈，不作为中性原子同任务基线。 正文及 Fig. 1、4 区分离线神经解码与实时解码。",
+      "read_scope": "Real-time decoding 与 Fig. 4；用于区分流式处理、软件响应与未实施的反馈，不作为中性原子同任务基线。 正文及 Fig. 1、4 区分离线神经解码与实时解码。 正式版图 1、4d 与补充材料 Neural Network Decoder Details 核对两颗 Willow 各自的微调、码距和奇偶实测留出。",
       "related_source_ids": [
         "surface-code-realtime-google-correction"
+      ],
+      "document_ids": [
+        "qec-chip-transfer"
       ]
     },
     {
@@ -20943,6 +21152,80 @@
       ],
       "document_ids": [
         "neural-belief-propagation"
+      ]
+    },
+    {
+      "id": "arxiv:2601.16123",
+      "kind": "research-paper",
+      "title": "Calibration-conditioned featurewise linear modulation decoders for low-latency decoding of quantum error correction evaluated on IBM repetition-code experiments",
+      "authors": [
+        "Samuel Stein",
+        "Shuwen Kan",
+        "Chenxu Liu",
+        "Adrian Harkness",
+        "Sean Garner",
+        "Zefan Du",
+        "Yufei Ding",
+        "Ying Mao",
+        "Ang Li"
+      ],
+      "url": "https://doi.org/10.1103/ftdh-t3yg",
+      "doi": "10.1103/ftdh-t3yg",
+      "version": "Physical Review Research 8, 033194（2026-08-17），期刊正式版。",
+      "reading_url": "https://harvest.aps.org/v2/journals/articles/10.1103/ftdh-t3yg/fulltext",
+      "reading_level": "selected-sections",
+      "read_scope": "期刊正式版第 IV.A、IV.C 节与表 V–IX。核对三台设备的训练数据、Kingston 一周后的新链、两种测量基的每次实验失败率和错配校准的消融。",
+      "reading_date": "2026-12-07",
+      "document_ids": [
+        "qec-chip-transfer"
+      ],
+      "reading_file": {
+        "role": "main",
+        "pages": 19,
+        "sha256": "eb56e856ac51b2aee25abb1b009ecff55422affc572706a0fdd0e04064cad1af"
+      }
+    },
+    {
+      "id": "arxiv:2607.28422",
+      "kind": "research-paper",
+      "title": "QAdapt: Noise-Adaptive Neural Pre-Decoding for Surface-Code Quantum Error Correction",
+      "authors": [
+        "Ran Miao",
+        "Rui Luo",
+        "Xiaohan Shan",
+        "Xiaoming Sun"
+      ],
+      "url": "https://arxiv.org/abs/2607.28422v3",
+      "version": "arXiv:2607.28422v3（2026-11-18）。",
+      "reading_level": "selected-sections",
+      "reading_url": "https://arxiv.org/pdf/2607.28422v3",
+      "read_scope": "预印本 v3 的训练和外部测试方法、图 5、附录 E 补表 S3。核对仿真训练、目标实测不微调、10/30/50 轮的固定权重测试与按码距分组的配对区间。",
+      "reading_date": "2026-12-07",
+      "document_ids": [
+        "qec-chip-transfer"
+      ],
+      "reading_file": {
+        "role": "main",
+        "pages": 16,
+        "sha256": "9f9bd5fd62634ccf42c0f3f27cfeddc04e5a4746be65f3a2f06c9dce3fd11e92"
+      }
+    },
+    {
+      "id": "doi:10.5281/zenodo.22673884",
+      "kind": "background-paper",
+      "title": "Predictive Transferability and Physical Sensitivity of History-Conditioned Quantum Error Representations",
+      "authors": [
+        "Nigel Spain"
+      ],
+      "doi": "10.5281/zenodo.22673884",
+      "url": "https://doi.org/10.5281/zenodo.22673884",
+      "version": "Zenodo 预印本，2026-09-09 的固定记录 22673884。",
+      "reading_level": "abstract-only",
+      "reading_url": "https://api.datacite.org/dois/10.5281/zenodo.22673884",
+      "read_scope": "仅核到 DataCite 登记的作者摘要。Fez 和 Phoenix 的零样本迁移指标为预测 AUC。训练源芯片、事件标签、区间和纠错后的逻辑失败率待核。",
+      "reading_date": "2026-12-07",
+      "document_ids": [
+        "qec-chip-transfer"
       ]
     }
   ],

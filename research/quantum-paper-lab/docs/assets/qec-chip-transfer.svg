@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="980" height="452" viewBox="0 0 980 452" role="img" aria-labelledby="title desc">
+  <title id="title">四种实验中，哪些数据从训练流向了测试？</title>
+  <desc id="desc">Kingston 参与训练，一周后换链。QAdapt 在仿真中训练，冻结后解 Willow。Google 为两颗 Willow 分别微调。Spain 在两个目标芯片测预测 AUC。</desc>
+  <defs>
+    <marker id="arrow" markerWidth="6" markerHeight="6" refX="5" refY="3" orient="auto"><path d="M0 0 L6 3 L0 6" fill="none" stroke="#627989" stroke-width="1.3"/></marker>
+    <style>
+      text{font-family:system-ui,'PingFang SC','Noto Sans CJK SC',sans-serif;fill:#203947;font-size:18px}
+      .heading{font-size:27px;font-weight:700}.label{font-size:16px;fill:#526774}.main{font-weight:650}.muted{font-size:16px;fill:#415c68}
+      .arrow{stroke:#627989;stroke-width:2;marker-end:url(#arrow)}
+    </style>
+  </defs>
+  <rect width="980" height="452" rx="15" fill="#f8faf9"/>
+  <text class="heading" x="28" y="43">换芯片时，模型已经见过哪些数据？</text>
+  <g class="label"><text x="30" y="84">论文</text><text x="162" y="84">训练或适配用的数据</text><text x="460" y="84">测试对象</text><text x="746" y="84">作者测了什么</text></g>
+  <g transform="translate(0 99)">
+    <rect x="16" width="948" height="74" rx="8" fill="#e6f1f1"/>
+    <text class="main" x="30" y="43">Stein 等</text>
+    <text x="162" y="31">三颗 IBM 芯片的实测</text><text class="muted" x="162" y="56">包括 Kingston</text>
+    <path class="arrow" d="M394 37 h45"/>
+    <text x="460" y="31">Kingston 一周后的新链</text><text class="muted" x="460" y="56">冻结权重，输入当期校准</text>
+    <path class="arrow" d="M696 37 h34"/><text x="746" y="43">每次实验逻辑失败率</text>
+  </g>
+  <g transform="translate(0 184)">
+    <rect x="16" width="948" height="74" rx="8" fill="#e8eff9"/>
+    <text class="main" x="30" y="43">QAdapt</text>
+    <text x="162" y="31">电路级噪声仿真</text><text class="muted" x="162" y="56">基础噪声或多种噪声续训</text>
+    <path class="arrow" d="M394 37 h45"/>
+    <text x="460" y="31">Willow 的实测记录</text><text class="muted" x="460" y="56">两个模型都冻结</text>
+    <path class="arrow" d="M696 37 h34"/><text x="746" y="43">等效每轮逻辑错误率</text>
+  </g>
+  <g transform="translate(0 269)">
+    <rect x="16" width="948" height="74" rx="8" fill="#e6f1f1"/>
+    <text class="main" x="30" y="43">Google</text>
+    <text x="162" y="31">各自的校准和实测</text><text class="muted" x="162" y="56">在每个目标实验微调</text>
+    <path class="arrow" d="M394 37 h45"/>
+    <text x="460" y="31">两颗 Willow 各自留出</text><text class="muted" x="460" y="56">72 比特码距 5，105 比特码距 7</text>
+    <path class="arrow" d="M708 37 h22"/><text x="746" y="43">每轮逻辑错误率</text>
+  </g>
+  <g transform="translate(0 354)">
+    <rect x="16" width="948" height="74" rx="8" fill="#f3ece0"/>
+    <text class="main" x="30" y="43">Spain</text>
+    <text x="162" y="31">综合征的时间序列</text><text class="muted" x="162" y="56">源设备待全文确认</text>
+    <path class="arrow" d="M394 37 h45"/>
+    <text x="460" y="31">IBM Fez 和 Phoenix</text><text class="muted" x="460" y="56">目标芯片零样本测试</text>
+    <path class="arrow" d="M696 37 h34"/><text x="746" y="43">预测排序能力 AUC</text>
+  </g>
+</svg>

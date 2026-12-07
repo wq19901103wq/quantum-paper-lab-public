@@ -1,6 +1,6 @@
 # AI × 量子计算逐篇书目
 
-本专题共 126 篇。其中 98 篇直接研究 AI 与量子计算的交叉问题，包括 89 篇用 AI 研究量子问题、9 篇研究量子机器学习。其余 28 篇提供传统算法、实验平台或相邻研究的参照。本专题中有 36 篇进入[实现登记表](../PAPERS.md)，可查代码和运行进展。
+本专题共 129 篇。其中 100 篇直接研究 AI 与量子计算的交叉问题，包括 91 篇用 AI 研究量子问题、9 篇研究量子机器学习。其余 29 篇提供传统算法、实验平台或相邻研究的参照。本专题中有 36 篇进入[实现登记表](../PAPERS.md)，可查代码和运行进展。
 
 按研究任务浏览，每篇列出方法、原文和阅读范围。有本地解读或实现对照时，可从条目直接打开。
 
@@ -41,6 +41,19 @@ python3 scripts/find_papers.py '中性原子图 2d 的错误率用哪个脚本�
 | --- | --- | --- |
 | [Moon 等 · 两台器件的粗调](https://www.nature.com/articles/s41467-020-17835-9) | 在两台同栅极设计的器件上分别读取电流并重新搜索，两台都找到了双量子点工作区。 | [图 5 与 Device tuning](https://www.nature.com/articles/s41467-020-17835-9#Fig5) |
 | [Schuff 等 · 单台器件的全流程](https://www.nature.com/articles/s41928-025-01562-4) | 在同一器件上重复运行 13 次，10 次获得 Rabi 振荡。粗调之后能否在另一台器件上自动走完全程，仍缺跨器件实验。 | [Performance 与表 1](https://www.nature.com/articles/s41928-025-01562-4#Tab1) |
+
+#### 解码器换一颗芯片还能用吗？
+
+[阅读完整对照](../docs/QEC_CHIP_TRANSFER.md)
+
+![四篇论文怎样从训练走到测试：Kingston 换链，QAdapt 从仿真到 Willow，两颗 Willow 各自微调，以及 Fez 和 Phoenix 的预测 AUC。](assets/qec-chip-transfer.svg)
+
+| 先读哪篇 | 这篇能回答什么 | 原文位置 |
+| --- | --- | --- |
+| [Stein 等 · 同芯片换链](https://doi.org/10.1103/ftdh-t3yg) | Kingston 参与训练。一周后在新比特链上，码距和轮数均为 11，Z 基 FiLM 每次实验失败率为 0.879%，改进匹配为 6.52%。固定记录另换校准图可分离输入校准的影响。 | [正式版表 V、VI](https://harvest.aps.org/v2/journals/articles/10.1103/ftdh-t3yg/fulltext#page=15) |
+| [Miao 等 · 仿真直接迁到实机](https://arxiv.org/abs/2607.28422v3) | 纯仿真训练后冻结，直接解 Willow。10 轮时多噪声续训相对基础模型的等效每轮率下降 19.44%（三个码距等权），其中码距 5 的改善区间跨零。 | [预印本 v3 补表 S3](https://arxiv.org/html/2607.28422v3#A5.T3) |
+| [Google Quantum AI · 两颗芯片各自微调](https://pmc.ncbi.nlm.nih.gov/articles/PMC11864966/) | 在目标实验各自微调后，72 比特码距 5 离线神经解码为 (0.269 ± 0.008)%/轮，105 比特码距 7 为 (0.143 ± 0.003)%/轮。两数相减混入了码距与适配条件。 | [正式版图 4d（72 比特）](https://www.nature.com/articles/s41586-024-08449-y#Fig4) |
+| [Spain · 跨芯片预测](https://doi.org/10.5281/zenodo.22673884) | 作者摘要报告零样本测试的预测 AUC，Fez 为 0.700，Phoenix 为 0.587。这能比较区分能力，纠错后的逻辑失败率仍待测。 | [固定版本作者摘要](https://zenodo.org/records/22673884#:~:text=IBM%20Fez) |
 
 #### 纠错模型在新数据上的表现怎样？
 
@@ -128,6 +141,8 @@ python3 scripts/find_papers.py '中性原子图 2d 的错误率用哪个脚本�
 | Duet 怎样在横向 CNOT 门两侧交换特征，再把各层的逻辑翻转预测合并？ | [打开原文图表](https://arxiv.org/pdf/2611.31607v1#page=5) · 预印本图 2 的跨码块特征交换、逐层输出与 soft XOR，图 3 的模拟基准及第 14 页的作者代码说明 |  |
 | 相位翻转占主导时，表面码要多加几个数据比特？噪声集中在两个格面又该加在哪里？ | [三种噪声下怎样加比特](../docs/NOISE_ADAPTED_SURFACE_CODES.md#三种噪声下怎样加比特) · [原文图表](https://quantum-journal.org/papers/q-2019-12-16-215/pdf/#page=8) |  |
 | 训练置信传播的权重能少解错多少？为什么综合征清零后仍有逻辑错误？ | [同一码和噪声下少错多少](../docs/NEURAL_BELIEF_PROPAGATION.md#同一码和噪声下少错多少) · [原文图表](https://arxiv.org/pdf/1811.07835v2#page=3) |  |
+| Kingston 重校准一周后的新链上，FiLM 和匹配各错多少？ | [Kingston 换了比特链和校准后还准吗？](../docs/QEC_CHIP_TRANSFER.md#kingston-换了比特链和校准后还准吗) · [原文图表](https://harvest.aps.org/v2/journals/articles/10.1103/ftdh-t3yg/fulltext#page=15) |  |
+| QAdapt 在 Willow 十轮实测中，哪个码距的改善区间包含零？ | [只用仿真训练，直接解 Willow 会怎样？](../docs/QEC_CHIP_TRANSFER.md#只用仿真训练直接解-willow-会怎样) · [原文图表](https://arxiv.org/pdf/2607.28422v3#page=14) |  |
 | Snowflake 逐轮解码的 timestep 能换算成硬件延迟吗？ | [5. 运行成本与前置开销](../directions/qec/SNOWFLAKE_COMPARISON.md#5-运行成本与前置开销) · [原文](https://arxiv.org/html/2406.01701v3) | [Snowflake 逐轮解码与 FM(UF) 小网格对照](../directions/qec/results/snowflake-stream-20261101/metrics.json) · [脚本](../directions/qec/scripts/snowflake_stream.py) · [运行记录](../directions/qec/results/snowflake-stream-20261101/run.json) |
 
 ## 沿参考文献找论文
@@ -153,8 +168,9 @@ python3 scripts/find_papers.py '中性原子图 2d 的错误率用哪个脚本�
 | [Neural-Network Decoders for Qubit Loss](https://arxiv.org/abs/2611.34891) | [〔15〕](https://arxiv.org/pdf/2611.34891v1#page=7) [Leveraging Qubit Loss Detection in Fault-Tolerant Quantum Algorithms](https://doi.org/10.1103/ycwc-3myc) · [〔44〕](https://arxiv.org/pdf/2611.34891v1#page=8) [J. Pablo Bonilla Ataides](https://arxiv.org/pdf/2509.11370v1) · [〔50〕](https://arxiv.org/pdf/2611.34891v1#page=8) [A fault-tolerant neutral-atom architecture for universal quantum computation](https://pmc.ncbi.nlm.nih.gov/articles/PMC12727508/) |
 | [An Architecture for Real-Time Quantum Error Correction with Neutral Atoms](https://arxiv.org/abs/2611.15104) | [〔44〕](https://arxiv.org/pdf/2611.15104v1#page=9) [A fault-tolerant neutral-atom architecture for universal quantum computation](https://pmc.ncbi.nlm.nih.gov/articles/PMC12727508/) |
 | [Neural Decoding of Logical Clifford Circuits with Transversal Gates](https://arxiv.org/abs/2611.31607) | [〔10〕](https://arxiv.org/pdf/2611.31607v1#page=28) [J. Pablo Bonilla Ataides](https://arxiv.org/pdf/2509.11370v1) |
+| [QAdapt: Noise-Adaptive Neural Pre-Decoding for Surface-Code Quantum Error Correction](https://arxiv.org/abs/2607.28422v3) | [〔10〕](https://arxiv.org/html/2607.28422v3#bib.bib10) [Quantum error correction below the surface code threshold](https://pmc.ncbi.nlm.nih.gov/articles/PMC11864966/) |
 
-## AI × 量子计算论文（98 篇）
+## AI × 量子计算论文（100 篇）
 
 ### 神经解码
 
@@ -198,13 +214,19 @@ python3 scripts/find_papers.py '中性原子图 2d 的错误率用哪个脚本�
   材料范围：正文§3–6、附录A部分、B关键算法及D–F。双流Transformer、逻辑类与CPND，Fig.5 code-capacity阈值、Fig.6电路噪声及Table1时间；训练样本总量描述不自洽，计时batch与后处理范围未明确 · `saq-decoder-v2` · [SAQ 神经解码：用逻辑类别和约束修正组织学习](NEURAL_DECODING_SAQ.md) · [不同纠错论文的逻辑错误率可以直接比吗？](QEC_ERROR_RATE_COMPARISON.md)
 
 - [Quantum error correction below the surface code threshold](https://pmc.ncbi.nlm.nih.gov/articles/PMC11864966/)。Willow 表面码存储将离线神经解码与匹配算法对照。实时路径使用另一套解码器，不能把离线准确率与实时延迟合并。
-  材料范围：Real-time decoding 与 Fig. 4；用于区分流式处理、软件响应与未实施的反馈，不作为中性原子同任务基线。 正文及 Fig. 1、4 区分离线神经解码与实时解码 · `surface-code-realtime-google` · [中性原子实时解码的适用条件](NEUTRAL_ATOM_REALTIME_DECODING.md) · 相关任务：噪声与纠错
+  材料范围：Real-time decoding 与 Fig. 4；用于区分流式处理、软件响应与未实施的反馈，不作为中性原子同任务基线。 正文及 Fig. 1、4 区分离线神经解码与实时解码。 正式版图 1、4d 与补充材料 Neural Network Decoder Details 核对两颗 Willow 各自的微调、码距和奇偶实测留出 · `surface-code-realtime-google` · [解码器换一颗芯片还能用吗？](QEC_CHIP_TRANSFER.md) · [中性原子实时解码的适用条件](NEUTRAL_ATOM_REALTIME_DECODING.md) · 引用出处：[《QAdapt: Noise-Adaptive Neural Pre-Decoding for Surface-Code Quantum Error Correction》预印本 v3 参考文献 〔10〕](https://arxiv.org/html/2607.28422v3#bib.bib10) · 相关任务：噪声与纠错
 
 - [Neural Decoding of Logical Clifford Circuits with Transversal Gates](https://arxiv.org/abs/2611.31607)。Guang 等用 Duet 解码通用逻辑 Clifford 电路，在横向门连接的码块之间传递特征，按层预测并合并逻辑翻转。两组基准使用模拟数据。
   材料范围：预印本图 2 的跨码块特征交换、逐层输出与 soft XOR，图 3 的模拟基准及第 14 页的作者代码说明 · `arxiv:2611.31607` · [中性原子神经解码的适用条件](NEUTRAL_ATOM_DECODING.md) · [作者代码 · Duet](https://github.com/a85tract/Duet/tree/d651a0408bc4b025ce646eadb1d7025cd6460c11)
 
 - [Neural Belief-Propagation Decoders for Quantum Error-Correcting Codes](https://doi.org/10.1103/PhysRevLett.122.200501)。在环面码上比较普通置信传播 BP 与可学习权重的 NBP。训练消息权重后，解码失败率降低多少？残余综合征非零的有标记失败大幅减少，但校验全过却恢复到错误逻辑态的无标记失败在 L=8 时上升。量子简并性允许相差稳定子的不同恢复。图 5 给出自行车码 bicycle 和超图乘积码的对照。
   材料范围：预印本 v2 第 2–4 页图 1、2、5 及式 4–6、8。图 2a–d 在相同边长和噪声下比较 BP 与 NBP 的总失败、仍有校验未通过的失败、等价恢复和未检出的逻辑错误。图 5 比较两种高码率量子 LDPC 码 · `arxiv:1811.07835` · [训练置信传播的权重，能少解错多少？](NEURAL_BELIEF_PROPAGATION.md) · 引用出处：[《SAQ: Stabilizer-Aware Quantum Error Correction Decoder》arXiv:2512.08914v2 第 13 页，Liu 与 Poulin（2019）](https://arxiv.org/pdf/2512.08914v2#page=13)
+
+- [Calibration-conditioned featurewise linear modulation decoders for low-latency decoding of quantum error correction evaluated on IBM repetition-code experiments](https://doi.org/10.1103/ftdh-t3yg)。用 IBM 芯片校准量调节神经重复码解码器，在 Kingston 新链上比较 FiLM、普通 CNN 与改进匹配。
+  材料范围：期刊正式版第 IV.A、IV.C 节与表 V–IX。核对三台设备的训练数据、Kingston 一周后的新链、两种测量基的每次实验失败率和错配校准的消融 · `arxiv:2601.16123` · 早期预印本 · [Calibration-Conditioned FiLM Decoders for Low-Latency Decoding of Quantum Error Correction Evaluated on IBM Repetition-Code Experiments](https://arxiv.org/abs/2601.16123) · [解码器换一颗芯片还能用吗？](QEC_CHIP_TRANSFER.md) · 相关任务：噪声与纠错
+
+- [QAdapt: Noise-Adaptive Neural Pre-Decoding for Surface-Code Quantum Error Correction](https://arxiv.org/abs/2607.28422v3)。仿真中训练适应多种噪声的神经预解码器，冻结后用匹配完成恢复，在 Willow 实测上逐码距对照。
+  材料范围：预印本 v3 的训练和外部测试方法、图 5、附录 E 补表 S3。核对仿真训练、目标实测不微调、10/30/50 轮的固定权重测试与按码距分组的配对区间 · `arxiv:2607.28422` · [解码器换一颗芯片还能用吗？](QEC_CHIP_TRANSFER.md) · 相关任务：噪声与纠错
 
 ### 冷原子优化器
 
@@ -480,7 +502,7 @@ python3 scripts/find_papers.py '中性原子图 2d 的错误率用哪个脚本�
 - [An Architecture for Real-Time Quantum Error Correction with Neutral Atoms](https://arxiv.org/abs/2611.15104)。Wang 等将电路级模拟综合征注入中性原子控制链路，比较循环 Transformer 和 MWPM 的逻辑错误率，并测量 GPU 处理完整记录的耗时。
   材料范围：预印本图 2、图 4 和表 I。相机读出与控制链路经过实测，图 4 的输入为模拟综合征。图 4b 在物理错误率 0.5% 下报告完整记录的一次 GPU 前向耗时，表 I 列出曝光后的分段延迟 · `arxiv:2611.15104` · [中性原子神经解码的适用条件](NEUTRAL_ATOM_DECODING.md) · 相关任务：神经解码
 
-## 量子论文的基线与相邻研究（28 篇）
+## 量子论文的基线与相邻研究（29 篇）
 
 ### 成像与读出的参照文献
 
@@ -582,6 +604,9 @@ python3 scripts/find_papers.py '中性原子图 2d 的错误率用哪个脚本�
 
 - [Snowflake: A Distributed Streaming Decoder](https://arxiv.org/html/2406.01701v3)。Snowflake 是分布式流式纠错解码算法，可用于选择神经解码器的传统低延迟参照。
   材料范围：介绍、§2.5 forward、§3 frugal、§4、§5.1–5.2、Appendix A/D/E 的相关算法、噪声与边界段落；非逐页完整精读。已沿原模型与 FM(UF) 运行两码距小网格，未重现全图；timestep 不是墙钟或硬件时间 · `snowflake-paper` · [Snowflake 逐轮解码与 FM(UF) 对照](../directions/qec/SNOWFLAKE_COMPARISON.md) · [作者代码 · localuf Snowflake streaming decoder](https://github.com/timchan0/localuf/tree/daf81a10ed5d201c0bcaf6a1d5cdc6563a06b96c) · 相关任务：噪声与纠错
+
+- [Predictive Transferability and Physical Sensitivity of History-Conditioned Quantum Error Representations](https://doi.org/10.5281/zenodo.22673884)。从综合征时间史预测错误，提供跨芯片 AUC 参照。摘要未给端到端解码失败率。
+  材料范围：仅核到 DataCite 登记的作者摘要。Fez 和 Phoenix 的零样本迁移指标为预测 AUC。训练源芯片、事件标签、区间和纠错后的逻辑失败率待核 · `doi:10.5281/zenodo.22673884` · [解码器换一颗芯片还能用吗？](QEC_CHIP_TRANSFER.md)
 
 ### 测量反馈与 GHZ的参照文献
 

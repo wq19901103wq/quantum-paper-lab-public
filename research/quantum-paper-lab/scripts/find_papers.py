@@ -199,6 +199,7 @@ def question_index(knowledge):
                      patterns=[alternatives(terms) for terms in question["concepts"]],
                      members=[dict(member, focus=alternatives(member.get("names", [])))
                               for member in question["members"]])
+        group["aliases"] = [normalize(a).strip(" ?!。？！") for a in question.get("aliases", [])]
         if doc_id := question.get("document_id"):
             group["path"] = docs[doc_id]["path"]
         yield group
@@ -225,7 +226,8 @@ class PaperSearch:
                     match["path"] = question["path"]
                 hits.append((re.compile(member["focus"]) if member["focus"] else None,
                              dict(record, matched_question=match)))
-            self.question_sets.append((question["id"], [re.compile(p) for p in question["patterns"]], hits))
+            names = {question["id"], *question["aliases"]}
+            self.question_sets.append((names, [re.compile(p) for p in question["patterns"]], hits))
         self.terms = []
         self.texts = []
         frequency = Counter()
@@ -276,9 +278,10 @@ class PaperSearch:
         if ids:
             matches = {r["id"]: r for key in ids for r in self.exact.get(key, [])}
             return list(matches.values())[:search_limit]
-        if query.strip(" ?!。？！") not in self.single_questions:
-            for key, patterns, hits in self.question_sets:
-                if query == key or all(pattern.search(query) for pattern in patterns):
+        question_text = query.strip(" ?!。？！")
+        if question_text not in self.single_questions:
+            for names, patterns, hits in self.question_sets:
+                if question_text in names or all(pattern.search(query) for pattern in patterns):
                     ordered = sorted(hits, key=lambda hit: not (hit[0] and hit[0].search(query)))
                     return [record for _, record in ordered[:limit]]
         terms = tokens(query, query=True)
