@@ -42,6 +42,14 @@ python3 scripts/find_papers.py '中性原子图 2d 的错误率用哪个脚本�
 | [Moon 等 · 两台器件的粗调](https://www.nature.com/articles/s41467-020-17835-9) | 在两台同栅极设计的器件上分别读取电流并重新搜索，两台都找到了双量子点工作区。 | [图 5 与 Device tuning](https://www.nature.com/articles/s41467-020-17835-9#Fig5) |
 | [Schuff 等 · 单台器件的全流程](https://www.nature.com/articles/s41928-025-01562-4) | 在同一器件上重复运行 13 次，10 次获得 Rabi 振荡。粗调之后能否在另一台器件上自动走完全程，仍缺跨器件实验。 | [Performance 与表 1](https://www.nature.com/articles/s41928-025-01562-4#Tab1) |
 
+#### 纠错模型在新数据上的表现怎样？
+
+| 先读哪篇 | 这篇能回答什么 | 原文位置 |
+| --- | --- | --- |
+| [Schwartzman-Nowik 等 · 模拟与芯片的两种划分](https://arxiv.org/abs/2611.06605) | 图 5 用 100 万次模拟记录建模，另用 400 万次解码。图 6 在 Willow 上报告码距 7 的每轮错误率从 0.209% 降到 0.180%，没有说明芯片记录的独立测试划分。 | [图 5、6 与第 IV 节](https://arxiv.org/html/2611.06605v1#S4.F5) |
+| [Bausch 等 · 同一芯片上没参与训练的测量](https://www.nature.com/articles/s41586-024-08148-8) | Sycamore 每个设置按奇偶测量分两折。在码距 5 上，AlphaQubit 的每轮逻辑错误率为 2.748%，张量网络为 2.915%。 | [图 3b–c 与 Methods](https://www.nature.com/articles/s41586-024-08148-8#Fig3) |
+| [Yan 等 · 测试时降低物理噪声率](https://arxiv.org/abs/2605.12046) | 码距 5 的 SI1000 仿真，基础率从训练的 0.004 降到 0.002，TCN 固定权重的每次失败率为 0.28%，微调为 0.27%，MWPM 为 0.39%。 | [附录 E.4 表 20](https://arxiv.org/html/2605.12046v1#A5.T20) |
+
 #### 神经解码在什么条件下能降低错误率？
 
 ![从要比较的条件选原图。训练数据是否来自目标芯片看 AlphaQubit 图 3，训练前后哪类失败改变看 Liu 与 Poulin 图 2，同一噪声下换比较对象看 SAQ 图 6b。](assets/neural-decoding-error-conditions.svg)
@@ -67,6 +75,7 @@ python3 scripts/find_papers.py '中性原子图 2d 的错误率用哪个脚本�
 | RLIonS 离子搬运步数和 SAT 最优解的差距，是怎么从作者的归档表算出来的？ | [归档重算结果](../directions/compilation/RLIONS_COMPARISON.md#归档重算结果) · [原文](https://doi.org/10.1103/b7ck-8wh4) | [RLIonS 作者归档结果表重算](../directions/compilation/results/rlions-author-table-20261102/metrics.json) · [脚本](../directions/compilation/scripts/rlions_author_table.py) · [运行记录](../directions/compilation/results/rlions-author-table-20261102/run.json) |
 | 测量反馈训练的 GHZ 保真度卡在 50%，怎么判断策略是不是只保住了初态？ | [50% 保真度不表示完成了一半 GHZ 制备](../docs/MEASUREMENT_FEEDBACK_GHZ.md#50-保真度不表示完成了一半-ghz-制备) · [原文](https://doi.org/10.1088/0256-307x/43/11/110602) | [GHZ4 从训练早期保持反馈探索](../directions/control/results/measurement-ghz4-early-exploration-20261104/final-comparison/comparison.json) · [脚本](../directions/control/scripts/run_measurement_feedback.py) · [运行记录](../directions/control/results/measurement-ghz4-early-exploration-20261104/floor03/run.json) |
 | 用脉冲神经网络做量子态层析，文中给的能耗是实测还是估算？ | [原文](https://link.springer.com/article/10.1007/s10489-026-07546-x) · 本次核对出版社正式摘要，尚未逐节阅读全文 |  |
+| 图 6 增广探测器错误模型时，Willow 的芯片记录有单独留出吗？ | [怎样读图 6 的芯片结果](../docs/QEC_ON_NEW_DATA.md#怎样读图-6-的芯片结果) · [原文图表](https://arxiv.org/pdf/2611.06605v1#page=13) |  |
 | 哪篇实验在超导量子处理器上端到端训练模型，识别重味喷注？ | [原文](https://arxiv.org/abs/2611.16607) · 依据观察站保存的原论文摘要归类；全文、数据与实现情况需另查 |  |
 | 中性原子丢失后，怎样用作者数据重算图 2d 的每轮逻辑错误率？ | [Fig. 2d 与正式论文逐项对照](../directions/qec/NEUTRAL_ATOM_DECODING_COMPARISON.md#fig-2d-与正式论文逐项对照) · [原文](https://pmc.ncbi.nlm.nih.gov/articles/PMC12727508/) | [中性原子作者权重解码重算](../directions/qec/results/neutral-atom-decoding-20261101-r2/metrics.json) · [脚本](../directions/qec/scripts/neutral_atom_decode.py) · [运行记录](../directions/qec/results/neutral-atom-decoding-20261101-r2/run.json) |
 | 换一台器件，自动调参还有效吗？ | [两台器件的粗调结果](../docs/CROSS_DEVICE_DOT_TUNING.md#两台器件的粗调结果) · [原文图表](https://www.nature.com/articles/s41467-020-17835-9.pdf#page=6) |  |
@@ -127,10 +136,10 @@ python3 scripts/find_papers.py '中性原子图 2d 的错误率用哪个脚本�
 ### 神经解码
 
 - [Learning high-accuracy error decoding for quantum processors](https://www.nature.com/articles/s41586-024-08148-8)。AlphaQubit 用循环 Transformer 从表面码测量记录预测逻辑错误。Sycamore 处理器的数据与更大码距的模拟要分开比较。
-  材料范围：正文摘录 · `alphaqubit` · [实现登记](../directions/qec/PAPERS.md#learning-high-accuracy-error-decoding-for-quantum-processors) · [AlphaQubit 神经解码精读](NEURAL_DECODING_ALPHAQUBIT.md) · [AlphaQubit 仿真实现对照](../directions/qec/ALPHAQUBIT_COMPARISON.md)
+  材料范围：正文摘录 · `alphaqubit` · [实现登记](../directions/qec/PAPERS.md#learning-high-accuracy-error-decoding-for-quantum-processors) · [AlphaQubit 神经解码精读](NEURAL_DECODING_ALPHAQUBIT.md) · [AlphaQubit 仿真实现对照](../directions/qec/ALPHAQUBIT_COMPARISON.md) · [换一批数据，量子纠错模型还能解准吗？](QEC_ON_NEW_DATA.md)
 
 - [Rethink the Role of Neural Decoders in Quantum Error Correction](https://arxiv.org/abs/2605.12046)。用相同噪声和码距比较神经解码器与匹配算法，可用于选择训练和评估基线。
-  材料范围：正文摘录 · `arxiv:2605.12046` · [实现登记](../directions/qec/PAPERS.md#rethink-the-role-of-neural-decoders-in-quantum-error-correction) · [神经解码器软件基准：作者实现与历史结果](../directions/qec/NEURAL_DECODERS_COMPARISON.md)
+  材料范围：正文摘录 · `arxiv:2605.12046` · [实现登记](../directions/qec/PAPERS.md#rethink-the-role-of-neural-decoders-in-quantum-error-correction) · [神经解码器软件基准：作者实现与历史结果](../directions/qec/NEURAL_DECODERS_COMPARISON.md) · [换一批数据，量子纠错模型还能解准吗？](QEC_ON_NEW_DATA.md)
 
 - [Efficient and Universal Neural-Network Decoder for Stabilizer-Based Quantum Error Correction](https://arxiv.org/abs/2502.19971)。GraphQEC 把稳定子综合征表示成图，研究跨码的图神经网络解码。
   材料范围：正文摘录 · `arxiv:2502.19971` · [实现登记](../directions/qec/PAPERS.md#efficient-and-universal-neural-network-decoder-for-stabilizer-based-quantum-error-correction) · [GraphQEC 作者网络与 BP+OSD](../directions/qec/GRAPHQEC_COMPARISON.md)
@@ -148,7 +157,7 @@ python3 scripts/find_papers.py '中性原子图 2d 的错误率用哪个脚本�
   材料范围：依据观察站保存的原论文摘要归类；全文、数据与实现情况需另查 · `arxiv:2610.40490`
 
 - [Discovering correlated error mechanisms: data-driven augmentation of detector error models improving decoding](https://arxiv.org/abs/2611.06605)。从探测事件的相关统计学习遗漏的错误机制，补充探测器错误模型 DEM，改善下游解码先验。
-  材料范围：依据观察站保存的原论文摘要归类；全文、数据与实现情况需另查 · `arxiv:2611.06605` · 相关任务：噪声与纠错
+  材料范围：预印本 v1 第 II.D、III.C–E、IV.A–B 节、图 5、6 及附录 C 选读。图 5 将建模与模拟解码数据分开；图 6 为芯片实测，未列出拟合与解码样本的独立划分 · `arxiv:2611.06605` · [换一批数据，量子纠错模型还能解准吗？](QEC_ON_NEW_DATA.md) · 相关任务：噪声与纠错
 
 - [Machine-learning decoders for fusion-based quantum computing in real time](https://arxiv.org/abs/2611.13630)。在基于光子融合的量子计算中研究机器学习解码与实时处理。
   材料范围：依据观察站保存的原论文摘要归类；全文、数据与实现情况需另查 · `arxiv:2611.13630`

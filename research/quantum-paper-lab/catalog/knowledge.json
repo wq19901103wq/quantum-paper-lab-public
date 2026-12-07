@@ -143,6 +143,17 @@
       ]
     },
     {
+      "id": "qec-on-new-data",
+      "path": "docs/QEC_ON_NEW_DATA.md",
+      "title": "换一批数据，量子纠错模型还能解准吗？",
+      "category": "methods",
+      "summary": "并读三篇论文，区分独立模拟记录、芯片上的留出测量和测试时改变噪声率，定位数据划分、基线与原图。",
+      "topic_ids": [
+        "neural-decoding",
+        "noise-qec"
+      ]
+    },
+    {
       "id": "research-map",
       "path": "docs/RESEARCH_MAP.md",
       "title": "研究体系",
@@ -2374,6 +2385,110 @@
       ]
     },
     {
+      "id": "qec-on-new-data",
+      "question": "纠错模型在新数据上的表现怎样？",
+      "concepts": [
+        [
+          "纠错模型",
+          "纠错解码",
+          "量子纠错",
+          "表面码",
+          "神经解码",
+          "神经译码",
+          "探测器错误模型",
+          "量子解码",
+          "量子译码",
+          "逻辑错误率",
+          "qec",
+          "quantum error correction",
+          "quantum decoder",
+          "quantum decoders",
+          "surface code",
+          "logical error rate",
+          "syndrome decoder",
+          "alphaqubit",
+          "sycamore",
+          "willow"
+        ],
+        [
+          "新数据",
+          "新样本",
+          "换一批",
+          "新一批",
+          "另一批",
+          "新测量",
+          "留出",
+          "没见过",
+          "没参与训练",
+          "没参加训练",
+          "未见过",
+          "没有见过",
+          "独立测试",
+          "泛化",
+          "噪声率变",
+          "噪声强度变",
+          "换一天",
+          "跨天",
+          "跨日",
+          "换芯片",
+          "new data",
+          "unseen",
+          "held out",
+          "out of sample",
+          "fresh shots",
+          "new shots",
+          "test set",
+          "noise rate changes",
+          "different noise rates",
+          "generalize",
+          "generalise"
+        ]
+      ],
+      "members": [
+        {
+          "catalog": "sources",
+          "id": "arxiv:2611.06605",
+          "label": "Schwartzman-Nowik 等 · 模拟与芯片的两种划分",
+          "contribution": "图 5 用 100 万次模拟记录建模，另用 400 万次解码。图 6 在 Willow 上报告码距 7 的每轮错误率从 0.209% 降到 0.180%，没有说明芯片记录的独立测试划分。",
+          "locator": "图 5、6 与第 IV 节",
+          "url": "https://arxiv.org/html/2611.06605v1#S4.F5",
+          "names": [
+            "schwartzman",
+            "willow",
+            "增广",
+            "探测器错误模型",
+            "dem"
+          ]
+        },
+        {
+          "catalog": "papers",
+          "id": "alphaqubit",
+          "label": "Bausch 等 · 同一芯片上没参与训练的测量",
+          "contribution": "Sycamore 每个设置按奇偶测量分两折。在码距 5 上，AlphaQubit 的每轮逻辑错误率为 2.748%，张量网络为 2.915%。",
+          "locator": "图 3b–c 与 Methods",
+          "url": "https://www.nature.com/articles/s41586-024-08148-8#Fig3",
+          "names": [
+            "bausch",
+            "sycamore",
+            "alphaqubit"
+          ]
+        },
+        {
+          "catalog": "papers",
+          "id": "arxiv:2605.12046",
+          "label": "Yan 等 · 测试时降低物理噪声率",
+          "contribution": "码距 5 的 SI1000 仿真，基础率从训练的 0.004 降到 0.002，TCN 固定权重的每次失败率为 0.28%，微调为 0.27%，MWPM 为 0.39%。",
+          "locator": "附录 E.4 表 20",
+          "url": "https://arxiv.org/html/2605.12046v1#A5.T20",
+          "names": [
+            "yan",
+            "tcn",
+            "si1000"
+          ]
+        }
+      ]
+    },
+    {
       "id": "neural-decoding-error-reduction",
       "question": "神经解码在什么条件下能降低错误率？",
       "concepts": [
@@ -2530,7 +2645,8 @@
           ],
           "document_ids": [
             "alphaqubit-reading",
-            "alphaqubit-comparison"
+            "alphaqubit-comparison",
+            "qec-on-new-data"
           ],
           "answer": {
             "question": "AlphaQubit 在哪些码距上用了芯片实测数据？更大码距的数据从哪里来？",
@@ -2546,7 +2662,8 @@
             "neural-decoding"
           ],
           "document_ids": [
-            "neural-decoders-comparison"
+            "neural-decoders-comparison",
+            "qec-on-new-data"
           ]
         },
         {
@@ -2975,7 +3092,13 @@
           "task_ids": [
             "neural-decoding",
             "noise-qec"
-          ]
+          ],
+          "answer": {
+            "question": "图 6 增广探测器错误模型时，Willow 的芯片记录有单独留出吗？",
+            "document_id": "qec-on-new-data",
+            "section": "怎样读图 6 的芯片结果",
+            "page": 13
+          }
         },
         {
           "catalog": "sources",
@@ -4463,7 +4586,8 @@
         "method-selection",
         "saq-decoder-reading",
         "core-topic-coverage",
-        "neural-belief-propagation"
+        "neural-belief-propagation",
+        "qec-on-new-data"
       ],
       "relations": [
         {
@@ -4587,7 +4711,8 @@
         "adaptive-rl-comparison",
         "saq-decoder-reading",
         "core-topic-coverage",
-        "noise-adapted-surface-codes"
+        "noise-adapted-surface-codes",
+        "qec-on-new-data"
       ],
       "relations": [
         {
@@ -18950,8 +19075,19 @@
         "Joan Camps"
       ],
       "url": "https://arxiv.org/abs/2611.06605",
-      "read_scope": "依据观察站保存的原论文摘要归类；全文、数据与实现情况需另查。",
-      "version": "arXiv 摘要页"
+      "read_scope": "预印本 v1 第 II.D、III.C–E、IV.A–B 节、图 5、6 及附录 C 选读。图 5 将建模与模拟解码数据分开；图 6 为芯片实测，未列出拟合与解码样本的独立划分。",
+      "version": "arXiv:2611.06605v1（2026-11-04）。",
+      "reading_level": "selected-sections",
+      "reading_date": "2026-12-07",
+      "reading_url": "https://arxiv.org/pdf/2611.06605v1",
+      "document_ids": [
+        "qec-on-new-data"
+      ],
+      "reading_file": {
+        "role": "main",
+        "pages": 20,
+        "sha256": "ce72e3af53daeea7a16df1251b8f8cbbf9111053e77c1328e6598e7a9e67ab25"
+      }
     },
     {
       "id": "doi:10.1088/2058-9565/aebdc4",

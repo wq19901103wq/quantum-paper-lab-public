@@ -117,6 +117,9 @@ class PaperSearchTests(unittest.TestCase):
              ["arxiv:2104.14539", "arxiv:2211.09116"]),
             (["换一台量子点器件，自动调参能做到哪一步？", "Does quantum dot tuning work across devices?"],
              ["arxiv:2001.02589", "autonomous-spin-tuning-paper"]),
+            (["补读纠错模型在新数据上的表现", "神经解码换一批测量，逻辑错误率还能降吗？",
+              "How well do quantum decoders generalize to held-out shots?"],
+             ["arxiv:2611.06605", "alphaqubit", "arxiv:2605.12046"]),
             (["神经解码在什么条件下能降低错误率？", "量子纠错用学习型译码器，什么时候比传统方法更准？",
               "When do neural decoders reduce logical errors?", "Do learned decoders have a lower failure rate?"],
              ["alphaqubit", "arxiv:1811.07835", "saq-decoder-v2"]),
@@ -141,6 +144,7 @@ class PaperSearchTests(unittest.TestCase):
     def test_specific_and_unrelated_queries_skip_paper_sets(self):
         for query in ("解码积压与 10.1038/s41586-024-08449-y 有什么关系？",
                       "视频解码能赶上游戏反馈吗？", "另一台电脑的显卡来得及处理反馈吗？",
+                      "视频解码器在新数据上表现如何？", "Does the image classifier generalize to new data?",
                       "神经网络能降低图像分类的错误率吗？", "量子解码的失败率怎么计算？",
                       "AlphaQubit 在哪些码距上用了芯片实测数据？更大码距的数据从哪里来？",
                       "用强化学习给推荐系统加反馈", "how do you tune an oscillator?"):
