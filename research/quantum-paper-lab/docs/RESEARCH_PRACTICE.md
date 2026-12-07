@@ -34,8 +34,8 @@ flowchart TD
 | 几个原子能一起搬，还是得排队？ | 0/3 | 3/3 | 找到两篇并行规划与一篇阵列组装研究 |
 | 把空格看成有原子、把有原子的格子漏掉，各怎么算？ | 0/2 | 0/2 | 用“空位误报率、占据位漏报率”再查，两篇排在前二 |
 | 最后一轮量完要等多久，有谁真接着做了门？ | 0/2 | 1/2 | 原句找到 Caune。再查“末轮测量到判决、是否执行条件门”，Google 和 Caune 排在前二 |
-| 换一片量子点样品，还能自动调好吗？ | 2/2 | 2/2 | 两版都命中已有跨器件专题 |
-| 用振子的读数调下一步脉冲，能制备量子态，也能存得更久吗？ | 1/2 | 1/2 | 一起问会漏掉超导腔实验。拆成制备与存储寿命两问后，两篇都能找到 |
+| 换一片量子点样品，还能自动调好吗？ | 2/2 | 2/2 | 两版都命中已有跨器件专题。[两篇分别给了哪张图或表](#换一片量子点样品) |
+| 用振子的读数调下一步脉冲，能制备量子态，也能存得更久吗？ | 1/2 | 1/2 | 一起问会漏掉超导腔实验。[原句的三篇与拆问后的顺序](#用振子的读数选脉冲) |
 
 前三道用于开发，随后两道用于试排，英文凝聚题影响了权重调整。第六、七道暴露出过严的过滤会丢掉仍有用的候选。末轮时延题里，Rapids 虽在预选外，却能说明计时止于解码器输出，值得保留。最后两道在排序定稿后才查，原句的结果两版持平。整组九道中有六道用新版原句找齐，旧版有一道。这里测的是本地检索，联网 GPT 的作答表现见上面的独立对照。[Rapids 扩展数据表 1](https://arxiv.org/html/2611.26447v1#Sx5.T1) · [振子态制备仿真](https://arxiv.org/pdf/2104.14539v1#page=9) · [超导腔存储寿命实验](https://arxiv.org/pdf/2211.09116v1#page=4)
 
@@ -51,6 +51,40 @@ flowchart TD
 ```
 
 表里的补检词由人根据原问拟定，脚本每次执行一条查询。第一遍若只找到同平台论文，AI 可以自己补上测量对象、动作或计时终点再查，最后说明每篇回答了哪一部分。逐题合并原句和表中补检词各自的前三条，新版九道都找齐，旧版四道找齐。原句成绩仍按第一遍的排名计数。
+
+### 换一片量子点样品
+
+> 换了一片做量子点的样品，测出来的电荷图和以前不一样，还能让程序自己把它调到能用吗？
+
+原句命中“换一台器件，自动调参还有效吗？”专题，返回以下两篇，预选的 **2/2** 都在。两篇里的“能用”对应不同的实验终点。[当时的检索版本与原问](https://github.com/wq19901103wq/quantum-paper-lab-public/blob/1c594669f0f8f7592a12d48a52383910b92db5b8/research/quantum-paper-lab/tests/paper_search_discovery.json)
+
+| 原句排名与论文 | 能回答哪一步 | 当时的结果能直达哪里 |
+| --- | --- | --- |
+| 1 · Moon 等，*Machine learning enables completely automatic tuning of a quantum device faster than human experts* | 两台同栅极设计的 GaAs 器件各用本机电流重新搜索，都找到了双量子点。图中主面板给出器件 2，插图给出器件 1。 | [正式版图 5](https://www.nature.com/articles/s41467-020-17835-9#Fig5) |
+| 2 · Schuff 等，*Fully autonomous tuning of a spin qubit* | 在同一台 Ge–Si 器件上做了 13 次完整调参，10 次观测到 Rabi 振荡。表中列出成功运行的参数。 | [正式版表 1](https://www.nature.com/articles/s41928-025-01562-4#Tab1) |
+
+想看 Schuff 实际测到的振荡条纹，可以打开这次补查的图 3c，下排展示了两次运行。图 3a 同时画出了 10 次成功和 3 次失败。两篇合读，能确认跨器件粗调，也能确认单器件从零栅压调到自旋振荡。要回答整套流程换器件后有多大成功率，还缺多台器件跑完全程的实验。[Schuff 正式版图 3a、3c](https://www.nature.com/articles/s41928-025-01562-4#Fig3)
+
+### 用振子的读数选脉冲
+
+> 一个振子反复被测量，能从每次读数决定接下来打什么脉冲，把量子态做出来或留得更久吗？
+
+原句走普通书目检索，前三条找回预选的 **1/2**。它找到了态制备仿真，也找到一篇预选外的反馈研究，漏掉了实测存储寿命的超导腔论文。
+
+| 原句排名与论文 | 对原问有什么用 | 当时的结果能直达哪里 |
+| --- | --- | --- |
+| 1 · *Born-rule physics-informed spiking neural networks for shot-noise-aware quantum state tomography* | 误命中。这里的“脉冲”指神经网络用来做态层析的信号，论文研究怎样由读数估计量子态。 | [出版社文章入口，无相关原图定位](https://link.springer.com/article/10.1007/s10489-026-07546-x) |
+| 2 · Puviani 等，*Non-Markovian feedback for optimized quantum error correction* | 预选外的相关研究。每轮测辅助比特，循环神经网络结合先前读数，给出后续纠错门的参数。 | [arXiv v2 第 2 页图 2，反馈电路](https://arxiv.org/pdf/2312.07391v2#page=2) |
+| 3 · Sivak 等，*Model-Free Quantum Control with Reinforcement Learning* | 预选的态制备论文。在有限时长 SNAP 门的仿真里，比较开环控制和利用测量反馈制备三光子福克态的效果。 | [arXiv v1 第 9 页图 5，态制备](https://arxiv.org/pdf/2104.14539v1#page=9) |
+
+沿用当时的两条拆问，各取前三篇。表中简称对应上面的论文，“泄漏测量”指 *High-precision measurement of level leakage via intelligent coherent control*。它只提供摘要入口，研究怎样测能级泄漏，对这里的两个目标都没有给出相关原图。[泄漏测量摘要](https://arxiv.org/abs/2611.15031)
+
+| 当时的补查原句 | 第 1 位 | 第 2 位 | 第 3 位 |
+| --- | --- | --- | --- |
+| 振子中利用测量结果控制脉冲制备量子态 | Sivak 态制备 | 泄漏测量 | Puviani 反馈仿真 |
+| 振子中利用测量反馈延长编码量子态的存储寿命 | Sivak 态制备 | Puviani 反馈仿真 | **找回漏篇** · Sivak 等，*Real-time quantum error correction beyond break-even*。[arXiv v1 第 4 页图 3d](https://arxiv.org/pdf/2211.09116v1#page=4) |
+
+加上寿命这条拆问，两篇预选论文才都找到。要回答“能留得更久吗”，可以把两张图并排读。Puviani 的寿命曲线是仿真，这次从结果中的电路图再往后翻一页才看到。Sivak 的图 3d 是真实超导腔的测量，纠错后 GKP 逻辑比特的寿命是同腔最低两个光子数态编码的 **2.27 ± 0.07 倍**。这个数衡量训练完成后的存储表现。[Puviani 图 3，仿真](https://arxiv.org/pdf/2312.07391v2#page=3) · [Sivak 图 3d，实测](https://arxiv.org/pdf/2211.09116v1#page=4) · [增益定义与数值，第 5 页](https://arxiv.org/pdf/2211.09116v1#page=5)
 
 ## 实际遇到的问题，下次怎样处理？
 
