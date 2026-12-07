@@ -1,3 +1,4 @@
+import json
 import re
 import sys
 import unittest
@@ -40,9 +41,27 @@ class PaperSearchTests(unittest.TestCase):
         for query in ("这篇10.1038/s41586-024-08148-8测了什么？", "doi:10.1038/s41586-024-08148-8"):
             self.assertEqual(self.search.find(query)[0]["id"], "alphaqubit")
         self.assertEqual(self.search.find("想读2406.01701v3的解码方法")[0]["id"], "snowflake-paper")
-        for query in ("", "怎么查代码", "语文老师怎样批改读后感", "请找 arXiv:9999.99999 的解码方法",
+        for query in ("", "怎么查代码", "语文老师怎样批改读后感", "请帮忙看看显卡风扇怎么清灰？",
+                      "GPX", "GPX 路线如何导入地图", "家庭蓄水池怎么清洗", "手机重置后怎么恢复照片",
+                      "请找 arXiv:9999.99999 的解码方法",
                       "对于 DOI 10.99999/unknown，如何用 PPO 搬原子？"):
             self.assertEqual(self.search.find(query), [], query)
+
+    def test_paraphrases_find_same_paper(self):
+        cases = json.loads(Path(__file__).with_name("paper_search_paraphrases.json").read_text())
+        for case in cases:
+            for query in [*case["development"], case["held_out"]]:
+                with self.subTest(query=query):
+                    self.assertEqual([r["id"] for r in self.search.find(query, 1)], [case["paper_id"]])
+
+    def test_plain_queries_with_one_method_or_an_author(self):
+        for query, expected in (
+            ("我在找一篇讲三维卷积的文章", "arxiv:2611.34891"),
+            ("想找专门讲 soft-XOR 的文章", "arxiv:2611.31607"),
+            ("Wigley 的 Nelder–Mead 用在哪一步", "arxiv:1507.04964"),
+        ):
+            with self.subTest(query=query):
+                self.assertEqual([r["id"] for r in self.search.find(query, 1)], [expected])
 
     def test_task_and_reading_scope(self):
         qml = [r for r in self.search.records if "quantum-machine-learning" in r["tasks"]]

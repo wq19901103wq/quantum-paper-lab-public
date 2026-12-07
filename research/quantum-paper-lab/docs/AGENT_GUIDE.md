@@ -45,12 +45,15 @@ jq -c --arg term '光子阻塞' --slurpfile ft references/kimble/fulltext-status
 在研究目录运行下面的命令。把问题换成自己的问法、英文题名、DOI 或书目 ID 都可以。只需 Python 3 标准库。
 
 ```sh
-python3 scripts/find_papers.py 'Snowflake 的通信步数等于多少微秒？' --limit 1
+python3 scripts/find_papers.py '有些比特丢了，3D CNN 能赢过最大似然译码吗？' --limit 1
+python3 scripts/find_papers.py '丢失标记怎样送进三维卷积，和 MLE 怎么比？' --limit 1
 ```
 
 先读返回的 `reason` 和 `reading_scope`，判断文章与提问的关系及可引用的范围。有 `question_route` 时，核对里面的示例问题，再打开 `path` 定位章节，或沿 `run` 取得对应脚本、指标与运行记录。其他文章可沿 `notes`、`related_sources` 或原文 `url` 继续查。实现条目的 `code[].relationship` 标明作者源码、工具或独立示例，`related_runs` 也可能包括共用基线。所有本地路径从研究目录起算。
 
-[按问题找材料](AI_QUANTUM_PAPERS.md#按问题找材料)列出已有章节和运行入口。自由提问用题名、中文说明、任务和已整理的问题做关键词匹配，默认最多返回三篇。遇到宽泛问法，可以加上方法、平台或图号。按任务名或任务 ID 查询时，可用 `--limit 200` 提高返回上限。
+这两种问法都会找到同一篇丢失感知解码论文。打开 `question_route.reading_url` 可到[预印本第 4 页的图 2a–b](https://arxiv.org/pdf/2611.34891v1#page=4)，`reading_scope` 说明图中固定了丢失错误占比 λ = 0.98，比较的是码块逻辑错误率。
+
+[按问题找材料](AI_QUANTUM_PAPERS.md#按问题找材料)列出可以直接打开的章节和运行。自由提问可以混用已收录的中英文术语和缩写，也能用目录里已有的作者、旧题名、图表说明和任务线索。默认最多返回三篇。若只记得一个通用方法，加上实验平台或比较对象有助于定位。按任务名或任务 ID 浏览时，可用 `--limit 200` 查看更多条目。
 
 例如，问“超导比特复位的平均循环次数和初始化错误率在哪张图？”，打开结果的 `question_route.reading_url` 会到 Reuer 等人预印本的图 3。图 3d 同时画出学习策略与固定阈值策略。查它的 `cited_by` 可以回到两篇引用它的论文，查这两篇各自的 `citations` 又能向前找到它们所引的研究。每条关系的 `citation_url` 都指向引用方的参考表。
 

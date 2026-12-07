@@ -18,15 +18,50 @@ def normalize(value):
 
 
 # 保留 PPO 等英文方法名，中文按相邻两个字匹配。
-FILLER = re.compile(r"为什么|有没有|是不是|怎么|哪个|哪些|怎样|如何|可以|是否|哪里|哪篇|在哪|什么|多少|一个|一种|论文|代码|脚本|的是|的|吗")
+FILLER = re.compile(r"想了解|想找|请问|为什么|有没有|是不是|怎么|哪个|哪些|怎样|如何|可以|是否|哪里|哪篇|在哪|什么|多少|一个|一种|一篇|文章|论文|代码|脚本|的是|的|吗")
 SKIP = set("a an and are as at by can do does for from how in is it of on or paper the to using what which with".split())
 PAPER_ID = re.compile(r"10\.\d{4,9}/[a-z0-9._()/:-]+|(?<![a-z0-9])\d{4}\.\d{4,5}(?:v\d+)?(?![a-z0-9])")
 
+# 每组只放一个概念，原文与问句使用同一份词表。
+TERM_VARIANTS = (
+    ("3d cnn", "三维卷积", "三维 cnn", "3d 卷积", "3d convolution"),
+    ("maximum likelihood", "最大似然", "极大似然", "mle"),
+    ("qubit loss", "比特丢失", "比特丢了", "丢失的比特"),
+    ("decoder", "decoders", "decode", "decoding", "译码", "解码"),
+    ("syndrome", "syndromes", "综合征", "伴随式"),
+    ("gpu", "gpus", "显卡", "图形处理器"),
+    ("soft xor", "软异或"),
+    ("qubit reset", "比特复位", "比特重置", "实时复位"),
+    ("quantum reservoir", "quantum reservoirs", "量子储备池", "量子蓄水池", "量子水库", "qrc"),
+    ("shared input", "same input", "共享输入", "共用输入", "同一输入", "相同输入"),
+    ("gaussian process", "gaussian processes", "高斯过程", "gp"),
+    ("slm", "spatial light modulator", "空间光调制器"),
+)
 
-def tokens(value):
-    """提取中文双字和英文关键词，用于比较问句与目录说明。"""
+
+def variant_pattern(form):
+    # 缩写可以紧贴中文，但 GP 不能匹配 GPX。
+    left = r"(?<![a-z0-9])" if form[0].isascii() else ""
+    right = r"(?![a-z0-9])" if form[-1].isascii() else ""
+    return left + re.escape(form).replace(r"\ ", r"[\s‐‑–-]*") + right
+
+
+VARIANT_PATTERNS = {
+    "@" + forms[0]: re.compile("|".join(variant_pattern(form) for form in forms))
+    for forms in TERM_VARIANTS
+}
+
+
+def tokens(value, *, query=False):
+    """书目保留原词以便部分匹配。问句里同一术语只计一次。"""
+    value = normalize(value)
     result = set()
-    for word in re.findall(r"[a-z0-9]+|[\u3400-\u9fff]+", FILLER.sub(" ", normalize(value))):
+    for term, pattern in VARIANT_PATTERNS.items():
+        if pattern.search(value):
+            result.add(term)
+            if query:
+                value = pattern.sub(" ", value)
+    for word in re.findall(r"[a-z0-9]+|[\u3400-\u9fff]+", FILLER.sub(" ", value)):
         if word.isascii():
             result.add(word)
         elif len(word) > 1:
@@ -94,6 +129,8 @@ def bibliography_records(knowledge, papers):
                     record["reading_version"] = version
             if row.get("alternate_titles"):
                 record["alternate_titles"] = row["alternate_titles"]
+            if row.get("authors"):
+                record["authors"] = row["authors"]
             if relation.get("preprint"):
                 record["preprint"] = relation["preprint"]
             if (namespace, key) in references:
@@ -173,9 +210,18 @@ class PaperSearch:
                     task_names.add(acronym)
                 for name in task_names:
                     self.by_task.setdefault(normalize(name), []).append(record)
+            other_titles = list(record.get("alternate_titles", []))
+            if preprint := record.get("preprint"):
+                other_titles.append(preprint["title"])
             fields = [(1, " ".join(record["tasks"] + names)),
+                      (1, " ".join(other_titles)),
                       (2, record["title"] + " " + record["reason"]),
                       (2, route.get("question", "") + " " + route.get("section", ""))]
+            if record["catalog"] == "sources" and (record.get("reading_url") or record["notes"]):
+                fields.append((1, record["reading_scope"]))
+            if authors := record.get("authors"):
+                # 缩写名的单字母也常见于图号和公式，只索引较完整的名字。
+                fields.append((1, re.sub(r"\b[^\W\d_]\b", " ", " ".join(authors))))
             self.texts.append(normalize(" ".join(field for _, field in fields)))
             weights = {}
             for weight, field in fields:
@@ -196,17 +242,24 @@ class PaperSearch:
         if ids:
             matches = {r["id"]: r for key in ids for r in self.exact.get(key, [])}
             return list(matches.values())[:limit]
-        terms = tokens(query)
+        terms = tokens(query, query=True)
         phrases = re.findall(r"[a-z0-9]+(?: [a-z0-9]+)+", query)
         ranked = []
         for record, weights, body in zip(self.records, self.terms, self.texts):
             common = terms.intersection(weights)
-            if common:
-                score = sum(self.idf[t] * weights[t] * (2 if t.isascii() else 1) for t in sorted(common))
-                for phrase in phrases:
-                    if phrase in body:
-                        score += sum(self.idf.get(t, 0) for t in tokens(phrase))
-                ranked.append((score, record))
+            if not common:
+                continue
+            # 长问句只碰巧匹配一个双字或显卡这样的通用设备时，略过该结果。
+            # 单个完整方法名仍可找到材料，例如“想找专门讲 soft-XOR 的文章”。
+            if len(common) == 1 and len(terms) > 3:
+                only = next(iter(common))
+                if not only.isascii() or only == "@gpu":
+                    continue
+            score = sum(self.idf[t] * weights[t] * (2 if t.isascii() else 1) for t in sorted(common))
+            for phrase in phrases:
+                if phrase in body:
+                    score += sum(self.idf.get(t, 0) for t in tokens(phrase, query=True))
+            ranked.append((score, record))
         if not ranked:
             return []
         ranked.sort(key=lambda pair: -pair[0])
