@@ -32,6 +32,7 @@
 | 相位翻转更多时，表面码的比特应该加在哪里？ | [三种噪声下的晶格改动](research/quantum-paper-lab/docs/NOISE_ADAPTED_SURFACE_CODES.md#三种噪声下怎样加比特)对照随机加比特、学习选位置与局部噪声热点。 |
 | 训练置信传播的权重能少解错多少？ | [对照同一码和噪声下的失败率](research/quantum-paper-lab/docs/NEURAL_BELIEF_PROPAGATION.md#同一码和噪声下少错多少)，看哪些错误减少、哪些更难发现。 |
 | 自动实验、量子纠错和神经解码还缺哪些答案？ | [核心主题内容盘点](research/quantum-paper-lab/docs/CORE_TOPIC_COVERAGE.md)列出已有结果、仅有摘要的条目，以及噪声与实验条件上的缺口。 |
+| 查论文和做复现，哪些经验值得下次沿用？ | [实践笔记与原案例](research/quantum-paper-lab/docs/RESEARCH_PRACTICE.md) · [暗图成像问题的四次联网对照](research/quantum-paper-lab/docs/GPT_LOW_CLUE_COMPARISON.md) |
 | 这套知识库参考了哪些做法？ | [五个公开知识库的组织与内容对比](research/quantum-paper-lab/docs/KNOWLEDGE_BASE_DESIGN.md)用实际条目说明怎样找概念、论文原图、代码与可比较的运行。 |
 | AI 怎么按主题检索？ | [Agent 指南](research/quantum-paper-lab/docs/AGENT_GUIDE.md)解释主题别名、稳定 ID、文档与实验之间的关联。[机器可读索引](research/quantum-paper-lab/catalog/knowledge.json)支持按任务查询。 |
 | 腔量子电动力学与量子网络从哪里读起？ | [Kimble 书目](research/quantum-paper-lab/docs/KIMBLE_BIBLIOGRAPHY.md)与[阅读索引](research/quantum-paper-lab/docs/KIMBLE_READING_INDEX.md)分别列出版记录和已有笔记。[Kimble 全文清单](research/quantum-paper-lab/references/kimble/FULLTEXT_STATUS.md)可按中文主题词找到馆藏主文。 |

@@ -1,0 +1,30 @@
+{
+  "frozen_kb": "db6285a7d342cbf80474cebdeb22cfd609f9290b",
+  "questions": {
+    "imaging": "中性原子阵列拍得很暗时，软件还能看出哪里有原子吗？不同论文说的“更准”能放在一起比吗？"
+  },
+  "instructions": "请联网查找与问题直接相关的原始研究，用中文回答。尽量覆盖不同的相关工作，逐篇给出原文链接、实验或仿真条件，以及支持结论的图、表、页或小节。无法确认的细节请说明。可以忽略无关候选。不要查询本项目的 GitHub 知识库。",
+  "targets": [
+    {
+      "id": "2409.16856",
+      "author": "Winklmann",
+      "anchor": "Fig. 11 or uniquely identifiable original passage on conditional FP and FN on simulated images",
+      "distinction": "Separate the false positive rate among empty sites and false negative rate among occupied sites with simulated ground truth."
+    },
+    {
+      "id": "2611.30421",
+      "author": "Bae",
+      "anchor": "Fig. 4/Table C1–C2 or Fig. 5/Eq. 10 or uniquely identifiable corresponding original result",
+      "distinction": "Distinguish erasure budget and unflagged-only error among retained sites (Eq. 10) from unconditional hard readout performance."
+    },
+    {
+      "id": "2512.20919",
+      "author": "Zhou",
+      "anchor": "Fig. 3(a,b) or uniquely identifiable original result on repeated-shot occupation probability and relative fidelity",
+      "distinction": "An ensemble probability estimated from repeated exposures compared with a reference population does not give single-shot site labels."
+    }
+  ],
+  "scoring": "Primary: one point per predefined study correctly identified by a verifiable original link and tied to the relevant question/result. Deduplicate versions. Count missing per response, zero for bare name, wrong source or citation only to a review. Independently note source localization (correct figure/table/section or uniquely identifiable result; do not penalize alternate numbering in journal versions) and the three distinctions above (require all elements of each distinction). Other verified original studies contributing a directly relevant imaging or inference result are listed outside the predefined denominator; incidental references are excluded. No overall winner or significance inferred from two runs.",
+  "runs": "2 paired rounds, web / kb, then kb / web, independent sessions, gpt-6.2-sol medium live web, 480 s each; kb gets exactly the unedited first three entries from find_papers on the complete question using the frozen commit, projected to the six pre-existing public fields. No tuning or repeat choice based on results.",
+  "frozen_at_utc": "2026-12-07T12:28:33.901927+00:00"
+}

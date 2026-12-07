@@ -93,6 +93,16 @@ python3 scripts/find_papers.py '中性原子图 2d 的错误率用哪个脚本�
 | [Wigley 等 · 交叉光偶极阱](https://doi.org/10.1038/srep25890) | 16 个参数。共用 20 次初始评估后，高斯过程再用约 10 次收敛，单纯形法从头约 145 次找到凝聚体。每组设置实做两遍取均值。论文没有单列首次见凝聚到最优的间隔。 | [图 2 及第 4 页正文；每点评估次数见第 2 页](https://arxiv.org/pdf/1507.04964v2#page=3) |
 | [Barker 等 · 四极磁阱与 TOP 阱](https://doi.org/10.1088/2632-2153/ab6432) | 计入各自 70 次训练，高斯过程第 84 次见凝聚、再 33 次达到报告的最佳点；神经网络第 145 次见凝聚、再 42 次达最佳点。单独用差分进化第 156 次见凝聚，在时限内未收敛。 | [图 3、第 4.1 节与第 10 页脚注](https://arxiv.org/pdf/1908.08495v2#page=10) |
 
+#### 中性原子阵列的暗图能判断每格有没有原子吗？几篇论文的准确率能直接比吗？
+
+[阅读完整对照](../docs/GPT_LOW_CLUE_COMPARISON.md)
+
+| 先读哪篇 | 这篇能回答什么 | 原文位置 |
+| --- | --- | --- |
+| [Bae 等 · 实拍单帧占据](https://arxiv.org/abs/2611.30421) | 3×3 镱阵列的 4 ms 图像上，逐格正确率由 93.68% 提至 96.25%。若把低置信判断标成擦除，还要同时看保留率与保留位点的错误率。 | [表 C1；擦除见图 5、式 (10)](https://arxiv.org/html/2611.30421v1#A3.T1) |
+| [Winklmann 等 · 已知真值的仿真](https://arxiv.org/abs/2409.16856) | 在同一批模拟图上分别以空位和占据位为分母，比较各算法的误报率与漏报率。 | [图 11](https://arxiv.org/html/2409.16856v1#S5.F11) |
+| [Zhou 等 · 重复测量估计亮态比例](https://journals.aps.org/prl/abstract/10.1103/y222-kfxl) | 每个 Rabi 点重复 200 次。6 ms 曝光的 98.87% 衡量所得布居与 200 ms 参考布居的接近程度。 | [图 3(a–b)](https://arxiv.org/html/2512.20919v1#Sx2.F3) |
+
 ### 按单篇论文找图表和运行
 
 点章节看比较条件，点脚本或指标看对应运行。末列留空的问题可直接从阅读材料回答。
@@ -257,7 +267,7 @@ python3 scripts/find_papers.py '中性原子图 2d 的错误率用哪个脚本�
   材料范围：正文摘录 · `arxiv:2401.06014` · [实现登记](../directions/imaging-readout/PAPERS.md#creation-of-a-tweezer-array-for-cold-atoms-utilizing-a-generative-neural-network) · [AI 全息图生成：参考实现、口径与原文对照](../directions/rearrangement/HOLOGRAM_AI_COMPARISON.md) · 相关任务：原子重排
 
 - [Neural-Network-Assisted Bayesian Qubit Readout at the Single-Photon Level for Scalable Atomic Quantum Processors](https://journals.aps.org/prl/abstract/10.1103/y222-kfxl)。把神经网络与贝叶斯判别结合，从少量探测光子推断原子量子比特状态。
-  材料范围：全文 · `https://journals.aps.org/prl/abstract/10.1103/y222-kfxl` · [实现登记](../directions/imaging-readout/PAPERS.md#neural-network-assisted-bayesian-qubit-readout-at-the-single-photon-level-for-scalable-atomic-quantum-processors) · [神经网络辅助贝叶斯读出](../directions/imaging-readout/BAYESIAN_READOUT_COMPARISON.md)
+  材料范围：全文 · `https://journals.aps.org/prl/abstract/10.1103/y222-kfxl` · [实现登记](../directions/imaging-readout/PAPERS.md#neural-network-assisted-bayesian-qubit-readout-at-the-single-photon-level-for-scalable-atomic-quantum-processors) · [神经网络辅助贝叶斯读出](../directions/imaging-readout/BAYESIAN_READOUT_COMPARISON.md) · [原子阵列拍得很暗，联网 GPT 会漏掉哪些论文？](GPT_LOW_CLUE_COMPARISON.md)
 
 - [Qubit Readout Discrimination through Fuzzy Clustering](https://doi.org/10.1145/3847660)。用模糊聚类判别量子比特读出信号，比较聚类中心和数据标注条件。
   材料范围：仅摘要 · `doi:10.1145/3847660` · [实现登记](../directions/imaging-readout/PAPERS.md#qubit-readout-discrimination-through-fuzzy-clustering) · [模糊聚类读出实现条件](../directions/imaging-readout/FUZZY_READOUT_COMPARISON.md)
@@ -269,7 +279,7 @@ python3 scripts/find_papers.py '中性原子图 2d 的错误率用哪个脚本�
   材料范围：依据观察站保存的原论文摘要归类；全文、数据与实现情况需另查 · `arxiv:2611.23448`
 
 - [Confidence-Aware Discriminative Readout of Neutral-Atom Arrays](https://arxiv.org/abs/2611.30421)。用逻辑回归判别中性原子占据，利用置信度控制误报并研究擦除与阵列组装。
-  材料范围：依据观察站保存的原论文摘要归类；全文、数据与实现情况需另查 · `arxiv:2611.30421` · 相关任务：原子重排
+  材料范围：已读 v1 的图 4、表 C1–C2、附录 B.3 与图 5、式 (10)，核对低光子数下的逐格判别和擦除后的残余错误 · `arxiv:2611.30421` · [原子阵列拍得很暗，联网 GPT 会漏掉哪些论文？](GPT_LOW_CLUE_COMPARISON.md) · 相关任务：原子重排
 
 - [Data-driven signal-idler discrimination for faster qubit readout with a traveling-wave parametric amplifier](https://arxiv.org/abs/2611.39023)。把 signal 与 idler 两路读出联合做四维线性判别分析 LDA，比较达到给定保真度所需积分时间。
   材料范围：依据观察站保存的原论文摘要归类；全文、数据与实现情况需另查 · `arxiv:2611.39023`
@@ -510,7 +520,7 @@ python3 scripts/find_papers.py '中性原子图 2d 的错误率用哪个脚本�
   材料范围：正文摘录 · `https://onlinelibrary.wiley.com/doi/10.1515/nanoph-2024-0013` · [实现登记](../directions/imaging-readout/PAPERS.md#deep-learning-for-optical-tweezers) · 相关任务：原子重排
 
 - [Comparison of Atom Detection Algorithms for Neutral Atom Quantum Computing](https://arxiv.org/abs/2409.16856)。对照点扩散函数 PSF 拟合等原子占据检测方法，适合给学习式读出选择传统基线。
-  材料范围：正文摘录 · `arxiv:2409.16856` · [实现登记](../directions/imaging-readout/PAPERS.md#comparison-of-atom-detection-algorithms-for-neutral-atom-quantum-computing) · [原子检测算法对比：本地模拟实现与原文对照](../directions/imaging-readout/ATOM_DETECTION_COMPARISON.md)
+  材料范围：正文摘录 · `arxiv:2409.16856` · [实现登记](../directions/imaging-readout/PAPERS.md#comparison-of-atom-detection-algorithms-for-neutral-atom-quantum-computing) · [原子检测算法对比：本地模拟实现与原文对照](../directions/imaging-readout/ATOM_DETECTION_COMPARISON.md) · [原子阵列拍得很暗，联网 GPT 会漏掉哪些论文？](GPT_LOW_CLUE_COMPARISON.md)
 
 - [Efficient Image Reconstruction Architecture for Neutral Atom Quantum Computing](https://arxiv.org/abs/2603.03149)。FPGA 图像重建架构提供中性原子读出的硬件时序与投影计算参照。
   材料范围：正文摘录 · `arxiv:2603.03149` · [实现登记](../directions/imaging-readout/PAPERS.md#efficient-image-reconstruction-architecture-for-neutral-atom-quantum-computing) · [作者 HLS 图像重建功能对照](../directions/imaging-readout/FPGA_PROJECTION_COMPARISON.md)

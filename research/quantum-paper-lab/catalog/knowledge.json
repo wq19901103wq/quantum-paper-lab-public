@@ -2211,6 +2211,28 @@
       "topic_ids": [
         "neural-decoding"
       ]
+    },
+    {
+      "id": "research-practice",
+      "path": "docs/RESEARCH_PRACTICE.md",
+      "title": "从查论文到做复现，我们怎么少走弯路？",
+      "category": "issues",
+      "summary": "记录找论文、核对图表、比较测量指标和排查复现偏差时实际遇到的问题、改法和原始出处。",
+      "topic_ids": [
+        "agent-navigation",
+        "reproduction-methods"
+      ]
+    },
+    {
+      "id": "gpt-low-clue-comparison",
+      "path": "docs/GPT_LOW_CLUE_COMPARISON.md",
+      "title": "原子阵列拍得很暗，联网 GPT 会漏掉哪些论文？",
+      "category": "methods",
+      "summary": "用暗图成像问题比较四份联网回答。按原文区分单帧定位、允许擦除的判读和多次实验的布居估计。",
+      "topic_ids": [
+        "agent-navigation",
+        "imaging-readout"
+      ]
     }
   ],
   "paper_questions": [
@@ -2973,6 +2995,91 @@
           ]
         }
       ]
+    },
+    {
+      "id": "low-light-atom-occupancy",
+      "document_id": "gpt-low-clue-comparison",
+      "question": "中性原子阵列的暗图能判断每格有没有原子吗？几篇论文的准确率能直接比吗？",
+      "concepts": [
+        [
+          "中性原子",
+          "光镊",
+          "原子阵列",
+          "原子占据",
+          "原子格点",
+          "neutral atom",
+          "neutral-atom",
+          "tweezer",
+          "atom array"
+        ],
+        [
+          "很暗",
+          "暗图",
+          "弱光",
+          "低光",
+          "少光子",
+          "光子很少",
+          "曝光短",
+          "短曝光",
+          "low light",
+          "low-light",
+          "few photons",
+          "low photon",
+          "short exposure"
+        ],
+        [
+          "有原子",
+          "占据",
+          "空位",
+          "定位",
+          "分辨",
+          "判别",
+          "认出",
+          "辨认",
+          "识别",
+          "准确率",
+          "更准",
+          "occupancy",
+          "occupied",
+          "atom detection",
+          "accuracy"
+        ]
+      ],
+      "members": [
+        {
+          "catalog": "sources",
+          "id": "arxiv:2611.30421",
+          "label": "Bae 等 · 实拍单帧占据",
+          "contribution": "3×3 镱阵列的 4 ms 图像上，逐格正确率由 93.68% 提至 96.25%。若把低置信判断标成擦除，还要同时看保留率与保留位点的错误率。",
+          "locator": "表 C1；擦除见图 5、式 (10)",
+          "url": "https://arxiv.org/html/2611.30421v1#A3.T1",
+          "names": [
+            "Bae"
+          ]
+        },
+        {
+          "catalog": "papers",
+          "id": "arxiv:2409.16856",
+          "label": "Winklmann 等 · 已知真值的仿真",
+          "contribution": "在同一批模拟图上分别以空位和占据位为分母，比较各算法的误报率与漏报率。",
+          "locator": "图 11",
+          "url": "https://arxiv.org/html/2409.16856v1#S5.F11",
+          "names": [
+            "Winklmann"
+          ]
+        },
+        {
+          "catalog": "papers",
+          "id": "https://journals.aps.org/prl/abstract/10.1103/y222-kfxl",
+          "label": "Zhou 等 · 重复测量估计亮态比例",
+          "contribution": "每个 Rabi 点重复 200 次。6 ms 曝光的 98.87% 衡量所得布居与 200 ms 参考布居的接近程度。",
+          "locator": "图 3(a–b)",
+          "url": "https://arxiv.org/html/2512.20919v1#Sx2.F3",
+          "names": [
+            "Zhou"
+          ]
+        }
+      ]
     }
   ],
   "topics": [
@@ -2997,7 +3104,9 @@
         "implementation-issues",
         "kimble-fulltext-status",
         "core-topic-coverage",
-        "gpt-cross-paper-comparison"
+        "gpt-cross-paper-comparison",
+        "research-practice",
+        "gpt-low-clue-comparison"
       ],
       "relations": []
     },
@@ -3100,7 +3209,8 @@
             "imaging-readout"
           ],
           "document_ids": [
-            "bayesian-readout-comparison"
+            "bayesian-readout-comparison",
+            "gpt-low-clue-comparison"
           ]
         },
         {
@@ -3660,6 +3770,9 @@
           "task_ids": [
             "imaging-readout",
             "rearrangement"
+          ],
+          "document_ids": [
+            "gpt-low-clue-comparison"
           ]
         },
         {
@@ -4433,7 +4546,8 @@
             "imaging-readout"
           ],
           "document_ids": [
-            "atom-detection-comparison"
+            "atom-detection-comparison",
+            "gpt-low-clue-comparison"
           ]
         },
         {
@@ -5448,7 +5562,8 @@
         "fuzzy-readout-comparison",
         "fpga-projection-comparison",
         "method-selection",
-        "active-quantum-measurement-reading"
+        "active-quantum-measurement-reading",
+        "gpt-low-clue-comparison"
       ],
       "relations": [
         {
@@ -5799,7 +5914,8 @@
         "autonomous-experiments-feasibility",
         "k-agents-synthetic-comparison",
         "spin-tuning-comparison",
-        "atommovr-comparison"
+        "atommovr-comparison",
+        "research-practice"
       ],
       "relations": [
         {
@@ -19932,8 +20048,11 @@
         "Jongchul Mun"
       ],
       "url": "https://arxiv.org/abs/2611.30421",
-      "read_scope": "依据观察站保存的原论文摘要归类；全文、数据与实现情况需另查。",
-      "version": "arXiv 摘要页"
+      "read_scope": "已读 v1 的图 4、表 C1–C2、附录 B.3 与图 5、式 (10)，核对低光子数下的逐格判别和擦除后的残余错误。",
+      "version": "arXiv v1",
+      "document_ids": [
+        "gpt-low-clue-comparison"
+      ]
     },
     {
       "id": "arxiv:2611.32923",
