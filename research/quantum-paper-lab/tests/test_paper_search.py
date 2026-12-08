@@ -2,6 +2,7 @@ import json
 import re
 import sys
 import unittest
+from unittest.mock import patch
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "scripts"))
@@ -89,6 +90,51 @@ class PaperSearchTests(unittest.TestCase):
                     self.assertTrue(any(g.get("url", "").endswith(suffix) and g["locator"]
                                         for g in row["retrieval_goals"]))
                     self.assertNotIn("retrieval_goals", self.search.find(row["id"])[0])
+
+    def test_answer_keeps_late_followup_hits_from_frozen_search(self):
+        trace = json.loads((ROOT / "docs/comparisons/steane-preparation/trace.json").read_text())
+        query = trace["original_query"]
+        hits = {query: trace["original_hits"], **{r["query"]: r["hits"] for r in trace["followups"]}}
+        followups = [r["query"] for r in trace["followups"]]
+        frozen = {q: [self.search.find(key, 1)[0] for key in keys] for q, keys in hits.items()}
+        with patch.object(self.search, "find", side_effect=lambda q, limit, **kw: frozen[q][:limit]):
+            result = self.search.answer_materials(query, followups, 3)
+        papers = {p["id"]: p for p in result["papers"]}
+        self.assertEqual(len(result["papers"]), len(set().union(*hits.values())))
+        self.assertEqual(papers["arxiv:2402.17761"]["found_by"], [query, *followups])
+        self.assertEqual(papers["arxiv:2611.18504"]["found_by"], [followups[1]])
+        self.assertEqual(papers["arxiv:2611.18504"]["passages"], [])
+        self.assertNotIn("arxiv:2611.18504", [r["id"] for r in trace["candidates"]])
+
+    def test_answer_tracks_each_automatic_goal_and_its_cap(self):
+        query = "超导腔里能制备指定的光子数态，也能延长编码的寿命吗？"
+        rows = self.search.answer_materials(query, limit=1)["papers"]
+        self.assertEqual([r["id"] for r in rows], ["arxiv:2104.14539", "arxiv:2211.09116"])
+        for row, suffix in zip(rows, ["#page=9", "#page=4"]):
+            self.assertIn(query, row["found_by"])
+            passage, = row["passages"]
+            self.assertIn(passage["query"], row["found_by"])
+            self.assertTrue(passage["url"].endswith(suffix))
+        rows = self.search.answer_materials(query, limit=2)["papers"]
+        self.assertGreater(len(rows), 2)
+        self.assertTrue(any(not row["passages"] for row in rows))
+
+    def test_answer_separates_a_papers_other_topics_from_matching_passages(self):
+        doi = "10.1038/s43588-025-00897-4"
+        exact, = self.search.answer_materials(doi)["papers"]
+        self.assertFalse(exact["passages"])
+        self.assertTrue(exact["other_indexed_questions"])
+        topic = "logical-circuit-scaling"
+        result = self.search.answer_materials(topic, [doi, doi], 3)
+        self.assertEqual(result["queries"], [topic, doi])
+        self.assertEqual(len(result["papers"]), 3)
+        zhou, = [row for row in result["papers"] if row["id"] == exact["id"]]
+        self.assertEqual(zhou["found_by"], [topic, doi])
+        passage, = zhou["passages"]
+        self.assertEqual(passage["id"], topic)
+        self.assertTrue(passage["url"].endswith("#page=5"))
+        self.assertEqual([p["url"].split("#")[-1] for p in passage["also_read"]], ["page=6", "page=8"])
+        self.assertFalse(self.search.answer_materials("9999.99999")["papers"])
 
     def test_only_split_separate_goals_in_one_context(self):
         for query in ("如何制备寿命更长的振子态？", "振子存储寿命有多长？",

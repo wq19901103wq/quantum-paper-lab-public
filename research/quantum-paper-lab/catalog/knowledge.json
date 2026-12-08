@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-07",
+  "updated_at": "2026-12-08",
   "path_base": ".",
   "scope": "文档、主题、来源和数据语义的导航；论文状态与结果仍从原目录读取。",
   "catalogs": {
@@ -2213,6 +2213,17 @@
       ]
     },
     {
+      "id": "answer-coverage-review",
+      "path": "docs/comparisons/answer-coverage/README.md",
+      "title": "同一道纠错题，找到的论文最后用上了吗？",
+      "category": "methods",
+      "summary": "对照七比特逻辑零态制备与逻辑电路解码两道题的联网原答，逐篇说明补查找回的论文、实际引用和原图表里的例外。",
+      "topic_ids": [
+        "agent-navigation",
+        "neural-decoding"
+      ]
+    },
+    {
       "id": "research-practice",
       "path": "docs/RESEARCH_PRACTICE.md",
       "title": "从查论文到做复现，我们怎么少走弯路？",
@@ -3174,6 +3185,97 @@
           ]
         }
       ]
+    },
+    {
+      "id": "logical-circuit-scaling",
+      "question": "跨码块解码器能用在更宽、更深的逻辑电路上吗？",
+      "aliases": [
+        "两个编码比特做门时，一个码块上的错会传到另一个码块。如果用神经网络解码，增加逻辑比特数或把电路加深，还能沿用原来的模型吗？哪些规模在训练时真的没见过？"
+      ],
+      "concepts": [
+        [
+          "逻辑电路",
+          "编码比特",
+          "logical circuit",
+          "logical circuits",
+          "码块"
+        ],
+        [
+          "解码",
+          "译码",
+          "decoder",
+          "decoders",
+          "decoding"
+        ],
+        [
+          "更深",
+          "加深",
+          "深度扩展",
+          "更宽",
+          "规模外推",
+          "训练时没见过",
+          "unseen depths",
+          "more blocks",
+          "deeper"
+        ]
+      ],
+      "members": [
+        {
+          "catalog": "sources",
+          "id": "arxiv:2509.11370",
+          "label": "Bonilla Ataides 等 · 时空尺寸",
+          "contribution": "Steane 码簇态只有近邻 CZ 门。图 3b 横轴为空间、纵轴为时间。训练最多 10 × 10，在 p = 0.01 下测到 20 × 20，即 400 个时空格点。色标是局域稳定子期望值与 1 的绝对偏差，插图另画逻辑错误率随噪声强度的变化。由此能看到空间和时间方向的外推，同时运行的逻辑比特数不能用两轴相乘得到。",
+          "locator": "v1 图 3b，第 6 页",
+          "url": "https://arxiv.org/pdf/2509.11370v1#page=6",
+          "names": [
+            "Bonilla Ataides"
+          ]
+        },
+        {
+          "catalog": "sources",
+          "id": "arxiv:2611.31607",
+          "label": "Guang 等 · 码块数与电路深度",
+          "contribution": "Duet 每个码距单独训练。末次训练各半来自两类电路。基准 I 的训练用 2–4 块和 4、6、8 层，测试中的 12、16 层超出该家族的训练深度。基准 II 的训练用 4 块和 2–20 层。基准 I 的独立测试重抽电路和噪声，基准 II 在相同电路上重抽噪声。两项都未测第 5 个码块。表 I 按相同样本上基线的失败数归一，表 II 的 (a) 用对方已发表错误率推算期望失败数，(b) 限于有精确最大似然结果的样本。",
+          "locator": "v1 表 I、II，第 8 页",
+          "url": "https://arxiv.org/pdf/2611.31607v1#page=8",
+          "also_read": [
+            {
+              "locator": "末次训练配比，第 5 页",
+              "url": "https://arxiv.org/pdf/2611.31607v1#page=5"
+            },
+            {
+              "locator": "两套测试如何取样与图 3，第 7 页",
+              "url": "https://arxiv.org/pdf/2611.31607v1#page=7"
+            }
+          ],
+          "names": [
+            "Guang",
+            "Duet"
+          ]
+        },
+        {
+          "catalog": "sources",
+          "id": "arxiv:2504.16999",
+          "label": "Zhou 等 · 36 层是否在训练外",
+          "contribution": "MCCD 图 5a、b 在 d = 3、5 的表面码上画出 Type II 镜像电路的逻辑准确率，横轴深度到 36 层。5c、d 画单条综合征轨迹的解码耗时。在 5c 的码距 3、深度 4 处，BP-OSD 的点略低于 MCCD，更深处 MCCD 较快。方法节列训练深度 4、8、12、16、20，数据说明又将 4–36 层列为训练数据。可确认测过 36 层，能否算训练外仍有冲突。",
+          "locator": "正式版图 5，第 5 页",
+          "url": "https://inspirehep.net/files/7f80e39b09363c1482a2227185d0477a#page=5",
+          "also_read": [
+            {
+              "locator": "方法，第 6 页",
+              "url": "https://inspirehep.net/files/7f80e39b09363c1482a2227185d0477a#page=6"
+            },
+            {
+              "locator": "数据说明，第 8 页",
+              "url": "https://inspirehep.net/files/7f80e39b09363c1482a2227185d0477a#page=8"
+            }
+          ],
+          "names": [
+            "Zhou",
+            "MCCD"
+          ]
+        }
+      ]
     }
   ],
   "topics": [
@@ -3200,7 +3302,8 @@
         "core-topic-coverage",
         "gpt-cross-paper-comparison",
         "research-practice",
-        "gpt-low-clue-comparison"
+        "gpt-low-clue-comparison",
+        "answer-coverage-review"
       ],
       "relations": []
     },
@@ -4615,6 +4718,14 @@
             "section": "只用仿真训练，直接解 Willow 会怎样？",
             "page": 14
           }
+        },
+        {
+          "catalog": "sources",
+          "id": "arxiv:2504.16999",
+          "reason": "Zhou 等用 MCCD 解码含横向 CNOT 的逻辑电路，在模拟的镜像电路上比较不同深度的逻辑准确率与耗时。",
+          "task_ids": [
+            "neural-decoding"
+          ]
         }
       ]
     },
@@ -5289,7 +5400,8 @@
         "neural-belief-propagation",
         "qec-on-new-data",
         "qec-error-rate-comparability",
-        "qec-chip-transfer"
+        "qec-chip-transfer",
+        "answer-coverage-review"
       ],
       "relations": [
         {
@@ -20997,8 +21109,8 @@
       "version": "arXiv:2509.11370v1",
       "reading_url": "https://arxiv.org/pdf/2509.11370v1",
       "reading_level": "selected-sections",
-      "read_scope": "v1 图 1 给出跨逻辑门的解码结构。图 2 在含丢失的 [[15,1,3]] 码传态电路上做数值比较。中性原子设备的实验结果见引用该文的架构论文。",
-      "reading_date": "2026-12-07",
+      "read_scope": "v1 图 1 给出跨逻辑门的解码结构。图 2 在含丢失的 [[15,1,3]] 码传态电路上做数值比较。中性原子设备的实验结果见引用该文的架构论文。另读图 3b 的时空坐标、色标及训练区域。",
+      "reading_date": "2026-12-08",
       "reading_file": {
         "role": "main",
         "pages": 12,
@@ -21306,8 +21418,8 @@
       "version": "arXiv:2611.31607v1",
       "reading_url": "https://arxiv.org/pdf/2611.31607v1",
       "reading_level": "selected-sections",
-      "read_scope": "预印本图 2 的跨码块特征交换、逐层输出与 soft XOR，图 3 的模拟基准及第 14 页的作者代码说明。",
-      "reading_date": "2026-12-07",
+      "read_scope": "预印本图 2 的跨码块特征交换、逐层输出与 soft XOR，图 3 的模拟基准及第 14 页的作者代码说明。另读第 5 页的训练配比、第 6–7 页的测试划分及第 8 页表 I、II 的比较分母。",
+      "reading_date": "2026-12-08",
       "reading_file": {
         "role": "main",
         "pages": 28,
@@ -21502,6 +21614,31 @@
       "reading_url": "https://www.nature.com/articles/srep19578",
       "read_scope": "选读正式版图 1(c) 及其推导。编码采用 Paetznick 与 Reichardt 的 8 个 CNOT，Goto 增加 1 个辅助比特和 3 个 CNOT 来验证七比特逻辑零态。",
       "reading_date": "2026-12-07"
+    },
+    {
+      "id": "arxiv:2504.16999",
+      "kind": "research-paper",
+      "title": "Learning to decode logical circuits",
+      "authors": [
+        "Yiqing Zhou",
+        "Chao Wan",
+        "Yichen Xu",
+        "Jin Peng Zhou",
+        "Kilian Q. Weinberger",
+        "Eun-Ah Kim"
+      ],
+      "doi": "10.1038/s43588-025-00897-4",
+      "url": "https://doi.org/10.1038/s43588-025-00897-4",
+      "version": "Nature Computational Science 5, 1158–1167 (2025)",
+      "reading_url": "https://inspirehep.net/files/7f80e39b09363c1482a2227185d0477a",
+      "reading_level": "selected-sections",
+      "read_scope": "正式版图 5、方法节和数据说明。图 5a、b 画含纠缠门的镜像电路在不同深度下的逻辑准确率。方法节和数据说明对训练深度的记载不同。",
+      "reading_date": "2026-12-08",
+      "reading_file": {
+        "role": "main",
+        "pages": 10,
+        "sha256": "ef83683d6026cd4375466d13a16f9bbfa0a5bf6ea25739b1ceba6b5aef272d81"
+      }
     }
   ],
   "data_collections": [
@@ -22536,5 +22673,5 @@
       ]
     }
   ],
-  "checked_at": "2026-12-07"
+  "checked_at": "2026-12-08"
 }

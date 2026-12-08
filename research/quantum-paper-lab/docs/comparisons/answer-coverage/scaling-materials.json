@@ -1,0 +1,174 @@
+{
+  "question": "两个编码比特做门时，一个码块上的错会传到另一个码块。如果用神经网络解码，增加逻辑比特数或把电路加深，还能沿用原来的模型吗？哪些规模在训练时真的没见过？",
+  "queries": [
+    "两个编码比特做门时，一个码块上的错会传到另一个码块。如果用神经网络解码，增加逻辑比特数或把电路加深，还能沿用原来的模型吗？哪些规模在训练时真的没见过？",
+    "量子纠错神经网络解码 跨码块误差传播 逻辑比特数扩展 logical qubit count generalization unseen training sizes",
+    "量子纠错神经网络解码 跨码块误差传播 电路深度扩展 circuit depth generalization unseen training depths"
+  ],
+  "papers": [
+    {
+      "id": "arxiv:2509.11370",
+      "title": "Neural Decoders for Universal Quantum Algorithms",
+      "url": "https://doi.org/10.1103/vjn1-mbxl",
+      "reading_url": "https://arxiv.org/pdf/2509.11370v1",
+      "reading_version": "arXiv:2509.11370v1",
+      "reading_scope": "v1 图 1 给出跨逻辑门的解码结构。图 2 在含丢失的 [[15,1,3]] 码传态电路上做数值比较。中性原子设备的实验结果见引用该文的架构论文。另读图 3b 的时空坐标、色标及训练区域。",
+      "question_route": {
+        "question": "中性原子发生丢失时，神经解码器怎样利用逻辑传态时读出的丢失标记？",
+        "reading_url": "https://arxiv.org/pdf/2509.11370v1#page=5"
+      },
+      "found_by": [
+        "两个编码比特做门时，一个码块上的错会传到另一个码块。如果用神经网络解码，增加逻辑比特数或把电路加深，还能沿用原来的模型吗？哪些规模在训练时真的没见过？"
+      ],
+      "passages": [
+        {
+          "contribution": "Steane 码簇态只有近邻 CZ 门。图 3b 横轴为空间、纵轴为时间。训练最多 10 × 10，在 p = 0.01 下测到 20 × 20，即 400 个时空格点。色标是局域稳定子期望值与 1 的绝对偏差，插图另画逻辑错误率随噪声强度的变化。由此能看到空间和时间方向的外推，同时运行的逻辑比特数不能用两轴相乘得到。",
+          "locator": "v1 图 3b，第 6 页",
+          "url": "https://arxiv.org/pdf/2509.11370v1#page=6",
+          "id": "logical-circuit-scaling",
+          "question": "跨码块解码器能用在更宽、更深的逻辑电路上吗？"
+        }
+      ]
+    },
+    {
+      "id": "arxiv:2611.31607",
+      "title": "Neural Decoding of Logical Clifford Circuits with Transversal Gates",
+      "url": "https://arxiv.org/abs/2611.31607",
+      "reading_url": "https://arxiv.org/pdf/2611.31607v1",
+      "reading_version": "arXiv:2611.31607v1",
+      "reading_scope": "预印本图 2 的跨码块特征交换、逐层输出与 soft XOR，图 3 的模拟基准及第 14 页的作者代码说明。另读第 5 页的训练配比、第 6–7 页的测试划分及第 8 页表 I、II 的比较分母。",
+      "question_route": {
+        "question": "Duet 怎样在横向 CNOT 门两侧交换特征，再把各层的逻辑翻转预测合并？",
+        "reading_url": "https://arxiv.org/pdf/2611.31607v1#page=5"
+      },
+      "found_by": [
+        "两个编码比特做门时，一个码块上的错会传到另一个码块。如果用神经网络解码，增加逻辑比特数或把电路加深，还能沿用原来的模型吗？哪些规模在训练时真的没见过？"
+      ],
+      "passages": [
+        {
+          "contribution": "Duet 每个码距单独训练。末次训练各半来自两类电路。基准 I 的训练用 2–4 块和 4、6、8 层，测试中的 12、16 层超出该家族的训练深度。基准 II 的训练用 4 块和 2–20 层，两套测试在同一批电路上重抽噪声。两项都未测第 5 个码块。表 I 按相同样本上基线的失败数归一，表 II 的 (a) 用对方已发表错误率推算期望失败数，(b) 限于有精确最大似然结果的样本。",
+          "locator": "v1 表 I、II，第 8 页",
+          "url": "https://arxiv.org/pdf/2611.31607v1#page=8",
+          "also_read": [
+            {
+              "locator": "末次训练配比，第 5 页",
+              "url": "https://arxiv.org/pdf/2611.31607v1#page=5"
+            },
+            {
+              "locator": "两套测试如何取样与图 3，第 7 页",
+              "url": "https://arxiv.org/pdf/2611.31607v1#page=7"
+            }
+          ],
+          "id": "logical-circuit-scaling",
+          "question": "跨码块解码器能用在更宽、更深的逻辑电路上吗？"
+        }
+      ]
+    },
+    {
+      "id": "arxiv:2504.16999",
+      "title": "Learning to decode logical circuits",
+      "url": "https://doi.org/10.1038/s43588-025-00897-4",
+      "reading_url": "https://inspirehep.net/files/7f80e39b09363c1482a2227185d0477a",
+      "reading_version": "Nature Computational Science 5, 1158–1167 (2025)",
+      "reading_scope": "正式版图 5、方法节和数据说明。图 5a、b 画含纠缠门的镜像电路在不同深度下的逻辑准确率。方法节和数据说明对训练深度的记载不同。",
+      "found_by": [
+        "两个编码比特做门时，一个码块上的错会传到另一个码块。如果用神经网络解码，增加逻辑比特数或把电路加深，还能沿用原来的模型吗？哪些规模在训练时真的没见过？"
+      ],
+      "passages": [
+        {
+          "contribution": "MCCD 图 5a、b 在 d = 3、5 的表面码上画出 Type II 镜像电路的逻辑准确率，横轴深度到 36 层；5c、d 画耗时。方法节列训练深度 4、8、12、16、20，数据说明又将 4–36 层列为训练数据。可确认测过 36 层，能否算训练外仍有冲突。",
+          "locator": "正式版图 5，第 5 页",
+          "url": "https://inspirehep.net/files/7f80e39b09363c1482a2227185d0477a#page=5",
+          "also_read": [
+            {
+              "locator": "方法，第 6 页",
+              "url": "https://inspirehep.net/files/7f80e39b09363c1482a2227185d0477a#page=6"
+            },
+            {
+              "locator": "数据说明，第 8 页",
+              "url": "https://inspirehep.net/files/7f80e39b09363c1482a2227185d0477a#page=8"
+            }
+          ],
+          "id": "logical-circuit-scaling",
+          "question": "跨码块解码器能用在更宽、更深的逻辑电路上吗？"
+        }
+      ]
+    },
+    {
+      "id": "arxiv:2611.06605",
+      "title": "Discovering correlated error mechanisms: data-driven augmentation of detector error models improving decoding",
+      "url": "https://arxiv.org/abs/2611.06605",
+      "reading_url": "https://arxiv.org/pdf/2611.06605v1",
+      "reading_version": "arXiv:2611.06605v1（2026-11-04）。",
+      "reading_scope": "预印本 v1 第 II.D、III.C–E、IV.A–B 节、图 5、6 及附录 C 选读。图 5 将建模与模拟解码数据分开；图 6 为芯片实测，未列出拟合与解码样本的独立划分。",
+      "question_route": {
+        "question": "图 6 增广探测器错误模型时，Willow 的芯片记录有单独留出吗？",
+        "reading_url": "https://arxiv.org/pdf/2611.06605v1#page=13",
+        "section": "怎样读图 6 的芯片结果",
+        "path": "docs/QEC_ON_NEW_DATA.md#怎样读图-6-的芯片结果"
+      },
+      "found_by": [
+        "量子纠错神经网络解码 跨码块误差传播 逻辑比特数扩展 logical qubit count generalization unseen training sizes",
+        "量子纠错神经网络解码 跨码块误差传播 电路深度扩展 circuit depth generalization unseen training depths"
+      ],
+      "passages": [
+        {
+          "contribution": "图 5 用 100 万次模拟记录建模，另用 400 万次解码。图 6 在 Willow 上报告码距 7 的每轮错误率从 0.209% 降到 0.180%，没有说明芯片记录的独立测试划分。",
+          "locator": "图 5、6 与第 IV 节",
+          "url": "https://arxiv.org/html/2611.06605v1#S4.F5",
+          "id": "qec-on-new-data",
+          "question": "纠错模型在新数据上的表现怎样？"
+        }
+      ]
+    },
+    {
+      "id": "alphaqubit",
+      "title": "Learning high-accuracy error decoding for quantum processors",
+      "url": "https://www.nature.com/articles/s41586-024-08148-8",
+      "reading_scope": "fulltext-excerpts",
+      "question_route": {
+        "question": "AlphaQubit 在哪些码距上用了芯片实测数据？更大码距的数据从哪里来？",
+        "section": "真实实验和模拟扩展分别比较",
+        "path": "docs/NEURAL_DECODING_ALPHAQUBIT.md#真实实验和模拟扩展分别比较"
+      },
+      "found_by": [
+        "量子纠错神经网络解码 跨码块误差传播 逻辑比特数扩展 logical qubit count generalization unseen training sizes",
+        "量子纠错神经网络解码 跨码块误差传播 电路深度扩展 circuit depth generalization unseen training depths"
+      ],
+      "passages": [
+        {
+          "contribution": "Sycamore 每个设置按奇偶测量分两折。在码距 5 上，AlphaQubit 的每轮逻辑错误率为 2.748%，张量网络为 2.915%。",
+          "locator": "图 3b–c 与 Methods",
+          "url": "https://www.nature.com/articles/s41586-024-08148-8#Fig3",
+          "id": "qec-on-new-data",
+          "question": "纠错模型在新数据上的表现怎样？"
+        }
+      ]
+    },
+    {
+      "id": "arxiv:2605.12046",
+      "title": "Rethink the Role of Neural Decoders in Quantum Error Correction",
+      "url": "https://arxiv.org/abs/2605.12046",
+      "reading_scope": "fulltext-excerpts",
+      "found_by": [
+        "量子纠错神经网络解码 跨码块误差传播 逻辑比特数扩展 logical qubit count generalization unseen training sizes",
+        "量子纠错神经网络解码 跨码块误差传播 电路深度扩展 circuit depth generalization unseen training depths"
+      ],
+      "passages": [
+        {
+          "contribution": "码距 5 的 SI1000 仿真，基础率从训练的 0.004 降到 0.002，TCN 固定权重的每次失败率为 0.28%，微调为 0.27%，MWPM 为 0.39%。",
+          "locator": "附录 E.4 表 20",
+          "url": "https://arxiv.org/html/2605.12046v1#A5.T20",
+          "id": "qec-on-new-data",
+          "question": "纠错模型在新数据上的表现怎样？"
+        }
+      ]
+    }
+  ],
+  "instructions": [
+    "按研究问题逐篇判断相关性。每篇确能回答问题的论文，都把它独有的结果或参照写进最终答案，紧跟原图表链接。略过无关项。",
+    "passages 是命中目标的段落。other_indexed_questions 和 question_route 是该论文已整理的其他入口，须回原文确认是否支持本题。没有图表定位时先补查原文。",
+    "核对所引版本、页码和图表。图要读轴、单位、色标与插图；表要读行、列、分母与对照组。区分作者的新结果、引自前人的结果、训练与测试范围。",
+    "原文两处说法冲突时分别链接并说明。读不到或无法判定的地方保留疑问。交稿前逐篇对照实际引用和所链接的图表。"
+  ]
+}

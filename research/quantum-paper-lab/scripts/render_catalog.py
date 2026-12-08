@@ -38,7 +38,7 @@ def bibliography(papers):
              "```sh", "python3 scripts/find_papers.py '中性原子图 2d 的错误率用哪个脚本重算？'", "```", "",
              "![从中文问题定位论文，再沿图表、实现或运行记录查找回答材料。](assets/knowledge-retrieval-path.svg)", "",
              "### 一次提问读多篇论文", "",
-             "同一个问题可能需要几种实验来回答。每组按阅读顺序列出论文，末栏直达支撑该结论的原图或表。", ""]
+             "同一个问题可能需要几种实验来回答。每组按阅读顺序列出论文，末栏链接到原图表及解释结果所需的方法段。AI 作答时可用 [`--for-answer` 合并原问与补查材料](AGENT_GUIDE.md#从检索到作答)。", ""]
     for question in knowledge["paper_questions"]:
         lines += [f"#### {question['question']}", ""]
         if doc_id := question.get("document_id"):
@@ -61,8 +61,9 @@ def bibliography(papers):
         lines += ["| 先读哪篇 | 这篇能回答什么 | 原文位置 |", "| --- | --- | --- |"]
         for member in question["members"]:
             record = records[member["catalog"], member["id"]]
-            lines.append(f"| [{member['label']}]({record['url']}) | {member['contribution']} | "
-                         f"[{member['locator']}]({member['url']}) |")
+            locations = [member, *member.get("also_read", [])]
+            links = " · ".join(f"[{item['locator']}]({item['url']})" for item in locations)
+            lines.append(f"| [{member['label']}]({record['url']}) | {member['contribution']} | {links} |")
         lines.append("")
     lines += ["### 按单篇论文找图表和运行", "",
              "点章节看比较条件，点脚本或指标看对应运行。末列留空的问题可直接从阅读材料回答。",

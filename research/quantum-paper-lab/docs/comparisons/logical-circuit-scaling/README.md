@@ -58,3 +58,5 @@ flowchart TD
 三组都用 gpt-6.2-sol、中等推理、实时网页搜索和同一段作答要求。每份都在独立会话中完成。另一次关闭网页搜索的会话只接收原问，生成两条补查词。检索记录保留了原问和两条补查词各自排在前三的论文，以及 GPT 作答前收到的全部候选与引文。首次启动时，本机权限阻止了客户端初始化，恢复运行后使用原定提示。[完整候选与引文](trace.json)
 
 原句返回 Staples 的丢失解码、Fösel 的量子反馈，以及 Poulsen Nautrup 等用强化学习优化纠错码的研究。补查宽度与深度时，两条各自的前三完全相同，首篇都在研究从探测事件学习错误模型。合并后保留它、Staples 和 Fösel。只有带引文组随三条候选收到了 Staples 的第 44 条参考文献，里面有 Bonilla Ataides 的题名和入口。这条记录同时给出了 Staples 的参考文献页和被引论文的 DOI。要查测试尺寸，还得打开 Bonilla Ataides 的原文。从 Bonilla Ataides 的被引记录再走一步可到 Duet。提示只展开原候选的一层关系，Duet 留在了提示之外。[Staples 参考文献第 44 条](https://arxiv.org/pdf/2611.34891v1#page=8) · [Duet 参考文献第 10 条](https://arxiv.org/pdf/2611.31607v1#page=28)
+
+后续沿用同一道题，逐篇核对新版知识库交给 GPT 的材料、最终引用和原图表。[新版答卷与逐篇对照](../answer-coverage/README.md)

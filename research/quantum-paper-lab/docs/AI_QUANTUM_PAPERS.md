@@ -1,6 +1,6 @@
 # AI × 量子计算逐篇书目
 
-本专题共 130 篇。其中 100 篇直接研究 AI 与量子计算的交叉问题，包括 91 篇用 AI 研究量子问题、9 篇研究量子机器学习。其余 30 篇提供传统算法、实验平台或相邻研究的参照。本专题中有 36 篇进入[实现登记表](../PAPERS.md)，可查代码和运行进展。
+本专题共 131 篇。其中 101 篇直接研究 AI 与量子计算的交叉问题，包括 92 篇用 AI 研究量子问题、9 篇研究量子机器学习。其余 30 篇提供传统算法、实验平台或相邻研究的参照。本专题中有 36 篇进入[实现登记表](../PAPERS.md)，可查代码和运行进展。
 
 按研究任务浏览，每篇列出方法、原文和阅读范围。有本地解读或实现对照时，可从条目直接打开。
 
@@ -16,7 +16,7 @@ python3 scripts/find_papers.py '中性原子图 2d 的错误率用哪个脚本�
 
 ### 一次提问读多篇论文
 
-同一个问题可能需要几种实验来回答。每组按阅读顺序列出论文，末栏直达支撑该结论的原图或表。
+同一个问题可能需要几种实验来回答。每组按阅读顺序列出论文，末栏链接到原图表及解释结果所需的方法段。AI 作答时可用 [`--for-answer` 合并原问与补查材料](AGENT_GUIDE.md#从检索到作答)。
 
 #### 解码能否在下一次纠错反馈前完成？
 
@@ -123,6 +123,14 @@ flowchart TD
 | [Lahiri 与 Marquardt · 枚举单故障](https://arxiv.org/abs/2611.18504) | 表 I 的七比特全连接对照中，Goto 和 Zen 的线路各用 1 辅助、11 个双比特门，作者新生成的两条各用 3 辅助，分别为 17、15 门。对该逻辑零态，四行均有 silent₁ = 0，即在枚举的电路级 Pauli 单故障中，未报警且留下不可纠正残差的故障数为零。 | [v1 表 I，[[7,1,3]] 的四行](https://arxiv.org/html/2611.18504v1#S2.T1) |
 | [Goto · 手工参照线路](https://www.nature.com/articles/srep19578) | 图 1(c) 在已有的 8 个 CNOT 编码门后，用 1 个辅助比特和 3 个 CNOT 做验证。可对照图中的测量位置，分清后来的搜索沿用了哪段线路。 | [正式版图 1(c)](https://www.nature.com/articles/srep19578/figures/1#Fig1) |
 
+#### 跨码块解码器能用在更宽、更深的逻辑电路上吗？
+
+| 先读哪篇 | 这篇能回答什么 | 原文位置 |
+| --- | --- | --- |
+| [Bonilla Ataides 等 · 时空尺寸](https://doi.org/10.1103/vjn1-mbxl) | Steane 码簇态只有近邻 CZ 门。图 3b 横轴为空间、纵轴为时间。训练最多 10 × 10，在 p = 0.01 下测到 20 × 20，即 400 个时空格点。色标是局域稳定子期望值与 1 的绝对偏差，插图另画逻辑错误率随噪声强度的变化。由此能看到空间和时间方向的外推，同时运行的逻辑比特数不能用两轴相乘得到。 | [v1 图 3b，第 6 页](https://arxiv.org/pdf/2509.11370v1#page=6) |
+| [Guang 等 · 码块数与电路深度](https://arxiv.org/abs/2611.31607) | Duet 每个码距单独训练。末次训练各半来自两类电路。基准 I 的训练用 2–4 块和 4、6、8 层，测试中的 12、16 层超出该家族的训练深度。基准 II 的训练用 4 块和 2–20 层。基准 I 的独立测试重抽电路和噪声，基准 II 在相同电路上重抽噪声。两项都未测第 5 个码块。表 I 按相同样本上基线的失败数归一，表 II 的 (a) 用对方已发表错误率推算期望失败数，(b) 限于有精确最大似然结果的样本。 | [v1 表 I、II，第 8 页](https://arxiv.org/pdf/2611.31607v1#page=8) · [末次训练配比，第 5 页](https://arxiv.org/pdf/2611.31607v1#page=5) · [两套测试如何取样与图 3，第 7 页](https://arxiv.org/pdf/2611.31607v1#page=7) |
+| [Zhou 等 · 36 层是否在训练外](https://doi.org/10.1038/s43588-025-00897-4) | MCCD 图 5a、b 在 d = 3、5 的表面码上画出 Type II 镜像电路的逻辑准确率，横轴深度到 36 层。5c、d 画单条综合征轨迹的解码耗时。在 5c 的码距 3、深度 4 处，BP-OSD 的点略低于 MCCD，更深处 MCCD 较快。方法节列训练深度 4、8、12、16、20，数据说明又将 4–36 层列为训练数据。可确认测过 36 层，能否算训练外仍有冲突。 | [正式版图 5，第 5 页](https://inspirehep.net/files/7f80e39b09363c1482a2227185d0477a#page=5) · [方法，第 6 页](https://inspirehep.net/files/7f80e39b09363c1482a2227185d0477a#page=6) · [数据说明，第 8 页](https://inspirehep.net/files/7f80e39b09363c1482a2227185d0477a#page=8) |
+
 ### 按单篇论文找图表和运行
 
 点章节看比较条件，点脚本或指标看对应运行。末列留空的问题可直接从阅读材料回答。
@@ -159,7 +167,7 @@ flowchart TD
 | 无序自旋系统加一个线性读出，怎样学会计时和预测 NARMA 输出？ | [打开原文图表](https://arxiv.org/pdf/1602.08159v2#page=6) · 图 1 说明输入、储备池与线性读出的连接。图 4a、b 对照六量子比特模型在计时任务和 NARMA 任务上的预测与目标 |  |
 | 多个小型量子储备池接收同一输入，合并读出能提高记忆容量吗？ | [打开原文图表](https://arxiv.org/pdf/1803.04574v1#page=7) · 图 1 说明如何共享输入并合并观测。图 3 比较不同复用数下的记忆函数与容量，图 5 比较 NARMA 预测误差 |  |
 | 里德堡原子阵列怎样模拟兴奋和抑制节点，并学会区分两路有噪声的刺激？ | [打开原文图表](https://harvest.aps.org/v2/journals/articles/10.1103/PRXQuantum.3.030325/fulltext#page=9) · 正式版图 5 说明抑制节点的编码，图 6 对照两路刺激强度差与选择概率。图中的里德堡储备池结果来自数值模拟 |  |
-| 中性原子发生丢失时，神经解码器怎样利用逻辑传态时读出的丢失标记？ | [打开原文图表](https://arxiv.org/pdf/2509.11370v1#page=5) · v1 图 1 给出跨逻辑门的解码结构。图 2 在含丢失的 [[15,1,3]] 码传态电路上做数值比较。中性原子设备的实验结果见引用该文的架构论文 |  |
+| 中性原子发生丢失时，神经解码器怎样利用逻辑传态时读出的丢失标记？ | [打开原文图表](https://arxiv.org/pdf/2509.11370v1#page=5) · v1 图 1 给出跨逻辑门的解码结构。图 2 在含丢失的 [[15,1,3]] 码传态电路上做数值比较。中性原子设备的实验结果见引用该文的架构论文。另读图 3b 的时空坐标、色标及训练区域 |  |
 | 遗传算法为氢化锂基态找到的六比特里德堡电路，对应什么激光脉冲？ | [打开原文图表](https://arxiv.org/pdf/2407.09308v1#page=8) · 图 1 是搜索流程。图 8、9 将核间距 1.5 Å 时 LiH 的六比特电路与实现它的激光脉冲一一对照。第 12 页参考文献 [15] 引用 Lu 等的量子学习研究 |  |
 | 用八个里德堡原子区分手写数字 3 和 8，加入噪声后测试准确率怎样变化？ | [打开原文图表](https://arxiv.org/pdf/2401.02940v1#page=8) · 图 2 画出数模混合电路。图 4、5 给出八比特手写数字分类流程，以及各电路深度和演化时间下的无噪训练、无噪测试与有噪测试准确率。作者报告在演化时间约 0.25 微秒的最优区域，加入所建模的噪声后，测试准确率与无噪结果相差约一个百分点以内 |  |
 | 从量子比特相干衰减曲线反推噪声谱，LSTM 和 δ 函数近似的误差怎样比较？ | [打开原文图表](https://arxiv.org/pdf/2005.01144v1#page=5) · 图 2 给出 LSTM 的输入与输出。图 3 比较三类噪声谱在留出样本上的预测误差分布，并给出两种方法的预测谱实例。同页表 I 中，洛伦兹谱的平均误差分别为神经网络 0.39%、δ 函数近似 28.4% |  |
@@ -169,7 +177,7 @@ flowchart TD
 | 存在单光子和双光子损失时，强化学习找到的自治纠错编码与二项式编码的保真度怎样比较？ | [打开原文图表](https://arxiv.org/pdf/2511.12482v1#page=7) · 图 4 说明两阶段训练。图 5c 比较 GRL、此前的 RL 编码、二项式编码、T4C 编码和盈亏平衡参照的保真度，分别画出单光子损失与含双光子损失的结果。参考文献 [53] 给出作者代码 |  |
 | 表面码的丢失标记怎样输入三维卷积网络，和丢失感知 MLE 相比，码块逻辑错误率怎样？ | [打开原文图表](https://arxiv.org/pdf/2611.34891v1#page=4) · 预印本图 2a–b 与方法段。双轨编码区分测量结果和丢失，固定丢失错误占比 λ=0.98 时将网络与 envelope MLE、envelope matching 比较 |  |
 | 纠错轮数增加时，GPU 解码一整段综合征记录要多久？相机曝光后的各段延迟在哪里看？ | [打开原文图表](https://arxiv.org/pdf/2611.15104v1#page=5) · 预印本图 2、图 4 和表 I。相机读出与控制链路经过实测，图 4 的输入为模拟综合征。图 4b 在物理错误率 0.5% 下报告完整记录的一次 GPU 前向耗时，表 I 列出曝光后的分段延迟 |  |
-| Duet 怎样在横向 CNOT 门两侧交换特征，再把各层的逻辑翻转预测合并？ | [打开原文图表](https://arxiv.org/pdf/2611.31607v1#page=5) · 预印本图 2 的跨码块特征交换、逐层输出与 soft XOR，图 3 的模拟基准及第 14 页的作者代码说明 |  |
+| Duet 怎样在横向 CNOT 门两侧交换特征，再把各层的逻辑翻转预测合并？ | [打开原文图表](https://arxiv.org/pdf/2611.31607v1#page=5) · 预印本图 2 的跨码块特征交换、逐层输出与 soft XOR，图 3 的模拟基准及第 14 页的作者代码说明。另读第 5 页的训练配比、第 6–7 页的测试划分及第 8 页表 I、II 的比较分母 |  |
 | 相位翻转占主导时，表面码要多加几个数据比特？噪声集中在两个格面又该加在哪里？ | [三种噪声下怎样加比特](../docs/NOISE_ADAPTED_SURFACE_CODES.md#三种噪声下怎样加比特) · [原文图表](https://quantum-journal.org/papers/q-2019-12-16-215/pdf/#page=8) |  |
 | 训练置信传播的权重能少解错多少？为什么综合征清零后仍有逻辑错误？ | [同一码和噪声下少错多少](../docs/NEURAL_BELIEF_PROPAGATION.md#同一码和噪声下少错多少) · [原文图表](https://arxiv.org/pdf/1811.07835v2#page=3) |  |
 | Kingston 重校准一周后的新链上，FiLM 和匹配各错多少？ | [Kingston 换了比特链和校准后还准吗？](../docs/QEC_CHIP_TRANSFER.md#kingston-换了比特链和校准后还准吗) · [原文图表](https://harvest.aps.org/v2/journals/articles/10.1103/ftdh-t3yg/fulltext#page=15) |  |
@@ -202,7 +210,7 @@ flowchart TD
 | [Neural Decoding of Logical Clifford Circuits with Transversal Gates](https://arxiv.org/abs/2611.31607) | [〔10〕](https://arxiv.org/pdf/2611.31607v1#page=28) [J. Pablo Bonilla Ataides](https://arxiv.org/pdf/2509.11370v1) |
 | [QAdapt: Noise-Adaptive Neural Pre-Decoding for Surface-Code Quantum Error Correction](https://arxiv.org/abs/2607.28422v3) | [〔10〕](https://arxiv.org/html/2607.28422v3#bib.bib10) [Quantum error correction below the surface code threshold](https://pmc.ncbi.nlm.nih.gov/articles/PMC11864966/) |
 
-## AI × 量子计算论文（100 篇）
+## AI × 量子计算论文（101 篇）
 
 ### 神经解码
 
@@ -249,7 +257,7 @@ flowchart TD
   材料范围：Real-time decoding 与 Fig. 4；用于区分流式处理、软件响应与未实施的反馈，不作为中性原子同任务基线。 正文及 Fig. 1、4 区分离线神经解码与实时解码。 正式版图 1、4d 与补充材料 Neural Network Decoder Details 核对两颗 Willow 各自的微调、码距和奇偶实测留出 · `surface-code-realtime-google` · [解码器换一颗芯片还能用吗？](QEC_CHIP_TRANSFER.md) · [中性原子实时解码的适用条件](NEUTRAL_ATOM_REALTIME_DECODING.md) · 引用出处：[《QAdapt: Noise-Adaptive Neural Pre-Decoding for Surface-Code Quantum Error Correction》预印本 v3 参考文献 〔10〕](https://arxiv.org/html/2607.28422v3#bib.bib10) · 相关任务：噪声与纠错
 
 - [Neural Decoding of Logical Clifford Circuits with Transversal Gates](https://arxiv.org/abs/2611.31607)。Guang 等用 Duet 解码通用逻辑 Clifford 电路，在横向门连接的码块之间传递特征，按层预测并合并逻辑翻转。两组基准使用模拟数据。
-  材料范围：预印本图 2 的跨码块特征交换、逐层输出与 soft XOR，图 3 的模拟基准及第 14 页的作者代码说明 · `arxiv:2611.31607` · [中性原子神经解码的适用条件](NEUTRAL_ATOM_DECODING.md) · [作者代码 · Duet](https://github.com/a85tract/Duet/tree/d651a0408bc4b025ce646eadb1d7025cd6460c11)
+  材料范围：预印本图 2 的跨码块特征交换、逐层输出与 soft XOR，图 3 的模拟基准及第 14 页的作者代码说明。另读第 5 页的训练配比、第 6–7 页的测试划分及第 8 页表 I、II 的比较分母 · `arxiv:2611.31607` · [中性原子神经解码的适用条件](NEUTRAL_ATOM_DECODING.md) · [作者代码 · Duet](https://github.com/a85tract/Duet/tree/d651a0408bc4b025ce646eadb1d7025cd6460c11)
 
 - [Neural Belief-Propagation Decoders for Quantum Error-Correcting Codes](https://doi.org/10.1103/PhysRevLett.122.200501)。在环面码上比较普通置信传播 BP 与可学习权重的 NBP。训练消息权重后，解码失败率降低多少？残余综合征非零的有标记失败大幅减少，但校验全过却恢复到错误逻辑态的无标记失败在 L=8 时上升。量子简并性允许相差稳定子的不同恢复。图 5 给出自行车码 bicycle 和超图乘积码的对照。
   材料范围：预印本 v2 第 2–4 页图 1、2、5 及式 4–6、8。图 2a–d 在相同边长和噪声下比较 BP 与 NBP 的总失败、仍有校验未通过的失败、等价恢复和未检出的逻辑错误。图 5 比较两种高码率量子 LDPC 码 · `arxiv:1811.07835` · [训练置信传播的权重，能少解错多少？](NEURAL_BELIEF_PROPAGATION.md) · 引用出处：[《SAQ: Stabilizer-Aware Quantum Error Correction Decoder》arXiv:2512.08914v2 第 13 页，Liu 与 Poulin（2019）](https://arxiv.org/pdf/2512.08914v2#page=13)
@@ -259,6 +267,9 @@ flowchart TD
 
 - [QAdapt: Noise-Adaptive Neural Pre-Decoding for Surface-Code Quantum Error Correction](https://arxiv.org/abs/2607.28422v3)。仿真中训练适应多种噪声的神经预解码器，冻结后用匹配完成恢复，在 Willow 实测上逐码距对照。
   材料范围：预印本 v3 的训练和外部测试方法、图 5、附录 E 补表 S3。核对仿真训练、目标实测不微调、10/30/50 轮的固定权重测试与按码距分组的配对区间 · `arxiv:2607.28422` · [解码器换一颗芯片还能用吗？](QEC_CHIP_TRANSFER.md) · 相关任务：噪声与纠错
+
+- [Learning to decode logical circuits](https://doi.org/10.1038/s43588-025-00897-4)。Zhou 等用 MCCD 解码含横向 CNOT 的逻辑电路，在模拟的镜像电路上比较不同深度的逻辑准确率与耗时。
+  材料范围：正式版图 5、方法节和数据说明。图 5a、b 画含纠缠门的镜像电路在不同深度下的逻辑准确率。方法节和数据说明对训练深度的记载不同 · `arxiv:2504.16999`
 
 ### 冷原子优化器
 
@@ -526,7 +537,7 @@ flowchart TD
   材料范围：正文摘录 · `doi:10.1038/s41586-025-09848-5` · [实现登记](../directions/qec/PAPERS.md#a-fault-tolerant-neutral-atom-architecture-for-universal-quantum-computation) · 早期预印本 · [Architectural mechanisms of a universal fault-tolerant quantum computer](https://arxiv.org/abs/2506.20661v1) · [中性原子神经解码的适用条件](NEUTRAL_ATOM_DECODING.md) · [中性原子解码：作者结果重算与轮数仿真](../directions/qec/NEUTRAL_ATOM_DECODING_COMPARISON.md) · [不同纠错论文的逻辑错误率可以直接比吗？](QEC_ERROR_RATE_COMPARISON.md) · 引用出处：[《Neural Decoders for Universal Quantum Algorithms》arXiv:2509.11370v1 参考文献 〔29〕](https://arxiv.org/pdf/2509.11370v1#page=8) · 引用出处：[《Neural-Network Decoders for Qubit Loss》arXiv:2611.34891v1 参考文献 〔50〕](https://arxiv.org/pdf/2611.34891v1#page=8) · 引用出处：[《An Architecture for Real-Time Quantum Error Correction with Neutral Atoms》arXiv:2611.15104v1 参考文献 〔44〕](https://arxiv.org/pdf/2611.15104v1#page=9) · 相关任务：神经解码
 
 - [Neural Decoders for Universal Quantum Algorithms](https://doi.org/10.1103/vjn1-mbxl)。Bonilla Ataides 等用模块化注意力网络处理逻辑门传播的综合征关联。论文比较有、无丢失信息时的解码表现，并关联中性原子容错架构实验。
-  材料范围：v1 图 1 给出跨逻辑门的解码结构。图 2 在含丢失的 [[15,1,3]] 码传态电路上做数值比较。中性原子设备的实验结果见引用该文的架构论文 · `arxiv:2509.11370` · 引用出处：[《A fault-tolerant neutral-atom architecture for universal quantum computation》Nature 正式版参考文献 〔50〕](https://pmc.ncbi.nlm.nih.gov/articles/PMC12727508/#CR50) · 引用出处：[《Neural-Network Decoders for Qubit Loss》arXiv:2611.34891v1 参考文献 〔44〕](https://arxiv.org/pdf/2611.34891v1#page=8) · 引用出处：[《Neural Decoding of Logical Clifford Circuits with Transversal Gates》arXiv:2611.31607v1 参考文献 〔10〕](https://arxiv.org/pdf/2611.31607v1#page=28) · 相关任务：神经解码
+  材料范围：v1 图 1 给出跨逻辑门的解码结构。图 2 在含丢失的 [[15,1,3]] 码传态电路上做数值比较。中性原子设备的实验结果见引用该文的架构论文。另读图 3b 的时空坐标、色标及训练区域 · `arxiv:2509.11370` · 引用出处：[《A fault-tolerant neutral-atom architecture for universal quantum computation》Nature 正式版参考文献 〔50〕](https://pmc.ncbi.nlm.nih.gov/articles/PMC12727508/#CR50) · 引用出处：[《Neural-Network Decoders for Qubit Loss》arXiv:2611.34891v1 参考文献 〔44〕](https://arxiv.org/pdf/2611.34891v1#page=8) · 引用出处：[《Neural Decoding of Logical Clifford Circuits with Transversal Gates》arXiv:2611.31607v1 参考文献 〔10〕](https://arxiv.org/pdf/2611.31607v1#page=28) · 相关任务：神经解码
 
 - [Neural-Network Decoders for Qubit Loss](https://arxiv.org/abs/2611.34891)。Staples 等在含 Pauli 错误与里德堡门丢失的模拟电路上训练三维卷积解码器，利用三值测量与噪声参数预测逻辑翻转。
   材料范围：预印本图 2a–b 与方法段。双轨编码区分测量结果和丢失，固定丢失错误占比 λ=0.98 时将网络与 envelope MLE、envelope matching 比较 · `arxiv:2611.34891` · [中性原子神经解码的适用条件](NEUTRAL_ATOM_DECODING.md) · 相关任务：神经解码

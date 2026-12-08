@@ -260,6 +260,8 @@ class PaperSearch:
             for member in question["members"]:
                 record = records[member["catalog"], member["id"]]
                 match = {k: member[k] for k in ("contribution", "locator", "url")}
+                if "also_read" in member:
+                    match["also_read"] = member["also_read"]
                 match.update(id=question["id"], question=question["question"])
                 if "path" in question:
                     match["path"] = question["path"]
@@ -312,7 +314,7 @@ class PaperSearch:
             self.terms.append(weights)
         self.idf = {t: math.log1p(len(self.records) / count) for t, count in frequency.items()}
 
-    def find(self, query, limit=None):
+    def find(self, query, limit=None, *, for_answer=False):
         """先查题名、任务、编号和已知专题。普通提问按需拆分研究目标，再返回相关论文。"""
         query = normalize(query)
         search_limit = 3 if limit is None else limit
@@ -330,13 +332,13 @@ class PaperSearch:
                 if question_text in names or all(pattern.search(query) for pattern in patterns):
                     ordered = sorted(hits, key=lambda hit: not (hit[0] and hit[0].search(query)))
                     return [record for _, record in ordered[:limit]]
-            combined = self.find_goals(query, search_limit)
+            combined = self.find_goals(query, search_limit, for_answer=for_answer)
             if combined:
                 return combined
         return self.rank(query)[:search_limit]
 
-    def find_goals(self, query, limit):
-        """同一对象有多个研究目标时分别检索，各选出首篇，再按书目 ID 合并候选。"""
+    def find_goals(self, query, limit, *, for_answer=False):
+        """分别检索同一对象的多个目标。作答时保留各目标前几篇的并集。"""
         scenes = [group for group in self.goal_groups if group[1].search(query)]
         if len(scenes) != 1 or RESTRICT_GOAL.search(query):
             return []
@@ -365,18 +367,57 @@ class PaperSearch:
                 detail = {"query": subquery}
                 if relevant:
                     detail.update({k: relevant[k] for k in ("contribution", "locator", "url")})
-                result = hits.setdefault(key, dict(row, retrieval_goals=[]))
-                result["retrieval_goals"].append(detail)
-                ranked.append((relevant is None, key))
-            # 明确写有本目标的贡献和出处时优先，同等条件沿用词法顺序。
+                    if "also_read" in relevant:
+                        detail["also_read"] = relevant["also_read"]
+                ranked.append((relevant is None, row, detail))
             if not ranked:
                 return []
-            queues.append([key for _, key in sorted(ranked, key=lambda item: item[0])])
+            ranked.sort(key=lambda item: item[0])
+            if for_answer:
+                ranked = ranked[:limit]
+            for _, row, detail in ranked:
+                result = hits.setdefault(row["id"], dict(row, retrieval_goals=[]))
+                result["retrieval_goals"].append(detail)
+            # 明确写有本目标的贡献和出处时优先，同等条件沿用词法顺序。
+            queues.append([row["id"] for _, row, _ in ranked])
         # 各目标的首篇先占一位，再优先保留原问也找得到的相关论文。
         order = [queue[0] for queue in queues]
         order.extend(row["id"] for row in self.rank(query) if row["id"] in hits)
         order.extend(key for queue in queues for key in queue)
-        return [hits[key] for key in dict.fromkeys(order)][:limit]
+        results = [hits[key] for key in dict.fromkeys(order)]
+        return results if for_answer else results[:limit]
+
+    def answer_materials(self, query, followups=(), limit=None):
+        """保留原问和各次补查的候选，逐篇带上研究目标和原图出处。"""
+        papers = {}
+        queries = list(dict.fromkeys([query, *followups]))
+        for term in queries:
+            for row in self.find(term, limit, for_answer=True):
+                key = row["id"]
+                if key not in papers:
+                    entry = {k: row[k] for k in ("id", "title", "url", "reading_url", "reading_version",
+                                                   "reading_scope", "question_route") if k in row}
+                    entry.update(found_by=[], passages=[])
+                    papers[key] = entry
+                entry = papers[key]
+                goals = row.get("retrieval_goals", [])
+                for origin in [term, *(g["query"] for g in goals)]:
+                    if origin not in entry["found_by"]:
+                        entry["found_by"].append(origin)
+                passages = [g for g in goals if "locator" in g]
+                if match := row.get("matched_question"):
+                    passages.append(match)
+                for passage in passages:
+                    if passage not in entry["passages"]:
+                        entry["passages"].append(passage)
+        for key, entry in papers.items():
+            if not entry["passages"] and self.passages.get(key):
+                entry["other_indexed_questions"] = self.passages[key]
+        return dict(question=query, queries=queries, papers=list(papers.values()), instructions=[
+            "按研究问题逐篇判断相关性。每篇确能回答问题的论文，都把它独有的结果或参照写进最终答案，紧跟原图表链接。略过无关项。",
+            "passages 给出原问或补查命中的段落，先看是否回答了用户所问的目标。other_indexed_questions 和 question_route 是该论文已整理的其他入口，须回原文确认是否支持本题。没有图表定位时先补查原文。",
+            "核对所引版本、页码和图表。读图时核对坐标轴、单位、色标和插图。比较曲线还要查看端点、交叉点，以及结论在哪些条件下成立。读表时核对行、列、分母与对照组。区分作者的新结果、引自前人的结果、训练与测试范围。",
+            "原文两处说法冲突时分别链接并说明。读不到或无法判定的地方保留疑问。交稿前逐篇对照实际引用和所链接的图表。"])
 
     def rank(self, query, scope=None):
         """按问句与书目描述的匹配程度排序，可用论文 ID 集合限定检索范围。"""
@@ -410,11 +451,18 @@ class PaperSearch:
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("query", help="中文问题、英文关键词、完整题名、DOI 或书目 ID")
-    parser.add_argument("--limit", type=int, help="最多返回多少条。默认返回整组跨篇材料，其他查询最多三条")
+    parser.add_argument("--limit", type=int, help="返回条数。作答时分别限制每个目标或补查；默认返回整组专题，其他查询各取三篇")
+    parser.add_argument("--for-answer", action="store_true", help="合并各研究目标的候选、原文位置与作答说明")
+    parser.add_argument("--followup", action="append", default=[], help="额外的补查词，可随 --for-answer 多次使用")
     args = parser.parse_args()
     if args.limit is not None and args.limit < 1:
         parser.error("--limit 必须大于零")
-    print(json.dumps(PaperSearch().find(args.query, args.limit), ensure_ascii=False, indent=2))
+    if args.followup and not args.for_answer:
+        parser.error("--followup 需要和 --for-answer 一起使用")
+    search = PaperSearch()
+    result = (search.answer_materials(args.query, args.followup, args.limit)
+              if args.for_answer else search.find(args.query, args.limit))
+    print(json.dumps(result, ensure_ascii=False, indent=2))
 
 
 if __name__ == "__main__":

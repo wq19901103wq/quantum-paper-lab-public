@@ -1,0 +1,23 @@
+**可以沿用同一组权重，但目前的证据取决于电路结构。** 同时加宽、加深最明确的例子，是 Steane 码近邻 CZ 簇态从训练上限 \(10\times10\) 扩到 \(20\times20\)。对随机横向 Clifford 电路，Duet 在一般电路族中测到了该族训练时没用过的 12、16 层，但训练和测试的宽度都在 2–4 个码块。MCCD 的纠缠电路测到了 36 层，正式论文对训练深度有两种记载。 [Steane 簇态图 3](https://arxiv.org/pdf/2509.11370v1#page=6) · [Duet 测试设置](https://arxiv.org/pdf/2611.31607v1#page=6) · [MCCD 图 5](https://inspirehep.net/files/7f80e39b09363c1482a2227185d0477a#page=5)
+
+横向 CNOT 会把控制块的 \(X\) 错误传播到目标块，也会把目标块的 \(Z\) 错误传播回控制块。两个块的综合征因此可能来自同一次故障。Duet 给出了直接的消融对照：在码距 \(d=5\) 的开发集上，去掉跨块特征交换后，两个基准的汇总失败比分别升至完整网络的 **2.00 倍和 3.26 倍**。 [Duet 图 1](https://arxiv.org/pdf/2611.31607v1#page=2) · [表 V](https://arxiv.org/pdf/2611.31607v1#page=12)
+
+### Bonilla Ataides 等，《Neural Decoders for Universal Quantum Algorithms》
+
+- **Steane 簇态确实同时外推了空间和时间。** 作者用七比特 Steane 码、近邻逻辑 CZ 和专门训练的局部 CNN，训练簇态最大 \(10\times10\)，在噪声强度 \(p=0.01\) 下直接测试 \(20\times20\)。图 3b 横轴是空间、纵轴是时间，400 是**时空格点数**，同时在用的逻辑比特数不能由两轴相乘得出。热图颜色表示每个局域簇态稳定子的期望值离理想值 1 有多远，色标刻度约为 \(4\times10^{-3}\) 到 \(10^{-2}\)。插图另画逻辑错误率随 \(p\) 的变化，利用邻域相关性的 CNN 优于忽略这些相关性的版本。这里的复用依赖于 CZ 下错误传播范围有限，且任务是解码 \(X_i\prod_{j\in N(i)}Z_j\) 这类局域稳定子。 [正式版 PDF 图 3](https://journals.aps.org/prxintelligence/pdf/10.1103/vjn1-mbxl#page=6) · [arXiv 同图](https://arxiv.org/pdf/2509.11370v1#page=6)
+- **通用注意力模型的图 1b 是另一项测试。** 训练在线随机抽取码距、逻辑比特数、深度和门序列。测试固定 **4 个表面码逻辑比特**，用随机单比特 Clifford 门和随机配对的横向 CNOT，覆盖 \(d=3,5,7\)、深度 \(D=1\) 至 10，每个深度抽 20 个电路，在 \(p=0.3\%\) 的电路级去极化噪声下比较指定末态稳定子的奇偶校验。一个模型的逻辑错误率接近精确最可能错误解码器（MLE）。论文未列出这个模型训练时宽度和深度的具体取值范围，因此无法从图 1b 确认哪些尺度曾被留出。 [正式版图 1](https://journals.aps.org/prxintelligence/pdf/10.1103/vjn1-mbxl#page=3) · [训练方法](https://journals.aps.org/prxintelligence/pdf/10.1103/vjn1-mbxl#page=4) · [测试电路与指标](https://journals.aps.org/prxintelligence/pdf/10.1103/vjn1-mbxl#page=11)
+
+### Guang 等，Duet《Neural Decoding of Logical Clifford Circuits with Transversal Gates》
+
+- **基准 I：12、16 层是这个电路族的训练外深度。** 表面码 \(d=3,5,7,9\) 各训练一个模型，同一码距跨块数共享权重。末阶段一半批次来自一般随机 Clifford 电路，宽度 \(K=2,3,4\)，深度 \(L=4,6,8\)，门包括横向 CNOT、\(H\) 和 \(S\)。另一半来自基准 II 的四块电路，已经覆盖 2、4、…、20 层。基准 I 在 \(p=0.3\%\) 用新电路和新噪声测试 \(L=1,2,4,8,12,16\)，另在 \(L=8\) 测更低噪声。**两块或三块的 12、16 层**超出了论文列出的对应宽深训练组合。**四块的 12、16 层**在一般电路族里是新的，但相同宽深已出现在另一训练族。没有第五块的测试。 [训练配比](https://arxiv.org/pdf/2611.31607v1#page=5) · [测试设置与划分](https://arxiv.org/pdf/2611.31607v1#page=6) · [附录 B 训练履历](https://arxiv.org/pdf/2611.31607v1#page=15)
+- **基准 I 的结果。** 在 \(p=0.3\%,d=9\) 时，按相同样本对 LoMatching 求失败比，再对三种宽度、六种深度取几何平均，纯 Duet 为 **0.146**，把低置信度样本交给 Tesseract 后为 **0.0225**。这两个数涵盖全部六个深度。单看训练外深度，首轮测试中 \(d=7,K=3\) 的纯 Duet 在 12、16 层分别为 LoMatching 失败数的 **0.155、0.142 倍**。 [图 3](https://arxiv.org/pdf/2611.31607v1#page=7) · [表 I](https://arxiv.org/pdf/2611.31607v1#page=8) · [逐深度表 XVI](https://arxiv.org/pdf/2611.31607v1#page=24)
+- **基准 II：宽度和深度均已纳入训练。** 它重建了 Bonilla Ataides 等的四块电路，每个深度有 20 个固定电路，两轮测试在这些电路上重抽噪声。这里每个深度单位包含一个单比特门层和一个 CNOT 层，因此 \(D=10\) 对应 \(L=20\)。在 \(d=7\)，Duet 加 Tesseract 的失败比为 **0.299**，分母是用对方发表的逐深度错误率推算的期望失败数。双方分别按各自有认证的精确 MLE 结果归一后，比值为 **0.600**。纯 Duet 在 \(d=5,7\) 相对对方神经网络的区间均跨过 1。结论适用于论文模拟的表面码、门集和噪声模型。 [测试协议](https://arxiv.org/pdf/2611.31607v1#page=7) · [表 II](https://arxiv.org/pdf/2611.31607v1#page=8) · [适用范围](https://arxiv.org/pdf/2611.31607v1#page=11)
+
+### Zhou 等，MCCD《Learning to decode logical circuits》
+
+- **训练与测试。** 用中性原子实验启发的电路级噪声模拟 \(d=3,5\) 的旋转表面码。先在只有单比特门的 Type I 镜像电路上训练，再冻结已有模块，用 Type II 训练跨块 CNOT 模块。Type II 交替施加随机单比特门和随机配对的横向 CNOT，再反向执行门序列。图 3c 画了四条逻辑线的示例，图 5 没有按逻辑比特数扫描。图 5a、b 的逻辑准确率随深度下降，MLE 更准确。图 5c、d 的单条综合征轨迹解码耗时对 MCCD 近似随深度线性增长，明显低于 MLE 和 BP-OSD。 [电路图 3](https://inspirehep.net/files/7f80e39b09363c1482a2227185d0477a#page=3) · [结果图 5](https://inspirehep.net/files/7f80e39b09363c1482a2227185d0477a#page=5)
+- **36 层测过，是否训练外仍无法确认。** 正式版方法节和 arXiv 预印本都列 Type II 训练深度为 **4、8、12、16、20**，按这份清单，图 5 的 **24、28、32、36** 层都在训练外。但正式版的数据可用性声明又把 **4–36 层**列为 Type II 训练数据。我未能从公开材料核实生成图 5 的模型实际采用了哪份训练划分。 [正式版方法](https://inspirehep.net/files/7f80e39b09363c1482a2227185d0477a#page=6) · [预印本训练说明](https://arxiv.org/html/2504.16999v1) · [正式版数据声明](https://inspirehep.net/files/7f80e39b09363c1482a2227185d0477a#page=8)
+
+### Bluvstein 等的中性原子实机检验
+
+实机论文也用 CNN 解码一维和二维逻辑簇态。作者按 \([[7,1,3]]\)、\([[16,6,4]]\) 两种码和两种几何分别训练了四个网络，每个用超过一亿次电路级模拟样本。图 6h 的高码率簇态最多同时激活 **16 个码块、96 个逻辑比特**。图 6i 报告前九个传态层上、经后选择的簇态稳定子期望值。论文没有给出这四个模型各自的训练宽深上限，因此这项结果确认了实机应用规模，**96 个逻辑比特是否超出训练范围仍未知**。 [实机图 6](https://www.nature.com/articles/s41586-025-09848-5.pdf#page=7) · [CNN 训练方法](https://www.nature.com/articles/s41586-025-09848-5.pdf#page=14)
