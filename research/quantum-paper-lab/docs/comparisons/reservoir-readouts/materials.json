@@ -1,0 +1,79 @@
+{
+  "question": "用几个自旋做时间序列预测，同一段演化里多读几次，短期记忆能一直增加吗？如果把同样多的读出分给几组独立的自旋，对记忆和非线性预测误差各有什么影响？",
+  "queries": [
+    "用几个自旋做时间序列预测，同一段演化里多读几次，短期记忆能一直增加吗？如果把同样多的读出分给几组独立的自旋，对记忆和非线性预测误差各有什么影响？",
+    "量子储备池计算 quantum reservoir computing 自旋时间序列 时间复用 temporal multiplexing 读出次数 短期记忆容量",
+    "量子储备池计算 quantum reservoir computing 并行独立自旋储备池 spatial multiplexing 等量读出 记忆容量 非线性时间序列预测误差"
+  ],
+  "papers": [
+    {
+      "id": "arxiv:1803.04574",
+      "title": "Boosting computational power through spatial multiplexing in quantum reservoir computing",
+      "url": "https://doi.org/10.1103/PhysRevApplied.11.034021",
+      "reading_url": "https://arxiv.org/pdf/1803.04574v1",
+      "reading_version": "arXiv:1803.04574v1",
+      "reading_scope": "图 1 说明如何共享输入并合并观测。图 3 比较不同复用数下的记忆函数与容量，图 5 比较 NARMA 预测误差。",
+      "question_route": {
+        "question": "多个小型量子储备池接收同一输入，合并读出能提高记忆容量吗？",
+        "reading_url": "https://arxiv.org/pdf/1803.04574v1#page=7"
+      },
+      "found_by": [
+        "用几个自旋做时间序列预测，同一段演化里多读几次，短期记忆能一直增加吗？如果把同样多的读出分给几组独立的自旋，对记忆和非线性预测误差各有什么影响？",
+        "量子储备池计算 quantum reservoir computing 自旋时间序列 时间复用 temporal multiplexing 读出次数 短期记忆容量",
+        "量子储备池计算 quantum reservoir computing 并行独立自旋储备池 spatial multiplexing 等量读出 记忆容量 非线性时间序列预测误差"
+      ],
+      "passages": []
+    },
+    {
+      "id": "arxiv:2005.01144",
+      "title": "Using Deep Learning to Understand and Mitigate the Qubit Noise Environment",
+      "url": "https://doi.org/10.1103/prxquantum.2.010316",
+      "reading_url": "https://arxiv.org/pdf/2005.01144v1",
+      "reading_version": "arXiv:2005.01144v1",
+      "reading_scope": "图 2 给出 LSTM 的输入与输出。图 3 比较三类噪声谱在留出样本上的预测误差分布，并给出两种方法的预测谱实例。同页表 I 中，洛伦兹谱的平均误差分别为神经网络 0.39%、δ 函数近似 28.4%。",
+      "question_route": {
+        "question": "从量子比特相干衰减曲线反推噪声谱，LSTM 和 δ 函数近似的误差怎样比较？",
+        "reading_url": "https://arxiv.org/pdf/2005.01144v1#page=5"
+      },
+      "found_by": [
+        "用几个自旋做时间序列预测，同一段演化里多读几次，短期记忆能一直增加吗？如果把同样多的读出分给几组独立的自旋，对记忆和非线性预测误差各有什么影响？"
+      ],
+      "passages": []
+    },
+    {
+      "id": "arxiv:1602.08159",
+      "title": "Harnessing Disordered-Ensemble Quantum Dynamics for Machine Learning",
+      "url": "https://doi.org/10.1103/PhysRevApplied.8.024030",
+      "reading_url": "https://arxiv.org/pdf/1602.08159v2",
+      "reading_version": "arXiv:1602.08159v2",
+      "reading_scope": "图 1 说明输入、储备池与线性读出的连接。图 4a、b 对照六量子比特模型在计时任务和 NARMA 任务上的预测与目标。",
+      "question_route": {
+        "question": "无序自旋系统加一个线性读出，怎样学会计时和预测 NARMA 输出？",
+        "reading_url": "https://arxiv.org/pdf/1602.08159v2#page=6"
+      },
+      "found_by": [
+        "用几个自旋做时间序列预测，同一段演化里多读几次，短期记忆能一直增加吗？如果把同样多的读出分给几组独立的自旋，对记忆和非线性预测误差各有什么影响？"
+      ],
+      "passages": []
+    },
+    {
+      "id": "arxiv:2611.24013",
+      "title": "Topological Quantum Reservoir Computing",
+      "url": "https://arxiv.org/abs/2611.24013",
+      "reading_url": "https://arxiv.org/pdf/2611.24013v1",
+      "reading_version": "arXiv:2611.24013v1",
+      "reading_scope": "已读摘要与 v1 第 6 页参考文献 [10]、[11]、[21]。方法与结果的归类依据摘要。",
+      "found_by": [
+        "量子储备池计算 quantum reservoir computing 自旋时间序列 时间复用 temporal multiplexing 读出次数 短期记忆容量",
+        "量子储备池计算 quantum reservoir computing 并行独立自旋储备池 spatial multiplexing 等量读出 记忆容量 非线性时间序列预测误差"
+      ],
+      "passages": []
+    }
+  ],
+  "instructions": [
+    "按研究问题逐篇判断相关性。每篇确能回答问题的论文，都把它独有的结果或参照写进最终答案，紧跟原图表链接。略过无关项。",
+    "passages 给出原问或补查命中的段落，先看是否回答了用户所问的目标。other_indexed_questions 和 question_route 是该论文已整理的其他入口，须回原文确认是否支持本题。没有图表定位时先补查原文。",
+    "核对所引版本、页码和图表。读图时核对坐标轴、单位、色标和插图。比较曲线还要查看端点、交叉点，以及结论在哪些条件下成立。读表时核对行、列、分母与对照组。区分作者的新结果、引自前人的结果、训练与测试范围。",
+    "原文两处说法冲突时分别链接并说明。读不到或无法判定的地方保留疑问。交稿前逐篇对照实际引用和所链接的图表。"
+  ]
+}
