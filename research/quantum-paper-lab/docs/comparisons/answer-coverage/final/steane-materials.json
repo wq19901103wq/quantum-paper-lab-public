@@ -1,0 +1,90 @@
+{
+  "question": "制备七比特编码的逻辑零态时，让机器自己设计线路，能只用一个辅助比特吗？如果一次故障没触发警报，留下的错误还能纠正吗？",
+  "queries": [
+    "制备七比特编码的逻辑零态时，让机器自己设计线路，能只用一个辅助比特吗？如果一次故障没触发警报，留下的错误还能纠正吗？",
+    "七比特量子码 逻辑零态制备 自动量子线路设计 单辅助比特 single ancilla",
+    "七比特量子码 逻辑零态容错制备 单故障未触发旗标 unflagged single fault 残余错误可纠正性"
+  ],
+  "papers": [
+    {
+      "id": "arxiv:2402.17761",
+      "title": "Quantum Circuit Discovery for Fault-Tolerant Logical State Preparation with Reinforcement Learning",
+      "url": "https://doi.org/10.1103/gqpr-dgz7",
+      "reading_url": "https://arxiv.org/pdf/2402.17761v1",
+      "reading_version": "arXiv:2402.17761v1",
+      "reading_scope": "选读 v1 图 5a、c、d（分步搜索与 Goto 线路对照）、表 I（门数与辅助比特）和图 7。图 7a–d 画出全连接、Sycamore 和 IBMQ Tokyo 连通性约束下找到的电路。图 7e、f 比较这些电路在模拟噪声下的接受率与逻辑错误率。参考文献 [96] 给出作者代码。",
+      "question_route": {
+        "question": "量子比特连通性受限时，怎样比较强化学习找到的容错逻辑态制备电路的接受率和逻辑错误率？",
+        "reading_url": "https://arxiv.org/pdf/2402.17761v1#page=12"
+      },
+      "found_by": [
+        "制备七比特编码的逻辑零态时，让机器自己设计线路，能只用一个辅助比特吗？如果一次故障没触发警报，留下的错误还能纠正吗？",
+        "七比特量子码 逻辑零态制备 自动量子线路设计 单辅助比特 single ancilla",
+        "七比特量子码 逻辑零态容错制备 单故障未触发旗标 unflagged single fault 残余错误可纠正性"
+      ],
+      "passages": [
+        {
+          "contribution": "全连接时，联合搜索得到 1 个旗标辅助比特、11 个双比特门的制备线路。图 7a 画出线路，7e、f 给出接受率和逻辑错误率的噪声仿真。",
+          "locator": "v1 图 7a、e、f，第 12 页",
+          "url": "https://arxiv.org/pdf/2402.17761v1#page=12",
+          "id": "steane-zero-preparation",
+          "question": "七比特逻辑零态只用一个辅助比特够吗？未触发警报的单故障还能纠正吗？"
+        }
+      ]
+    },
+    {
+      "id": "arxiv:2611.18504",
+      "title": "Agentic AI for Discovering Fault-Tolerant Quantum Circuits",
+      "url": "https://arxiv.org/abs/2611.18504",
+      "reading_url": "https://arxiv.org/pdf/2611.18504v1",
+      "reading_version": "arXiv:2611.18504v1",
+      "reading_scope": "选读 v1 的式 (1)、表 I 中七比特 Steane 码的四行及附录 B。单故障枚举采用电路级 Pauli 故障模型，CSS 逻辑零态的残差判定假定后续分别解码 X 和 Z。表中 silent₁ 统计故障种类。",
+      "question_route": {
+        "question": "Lahiri 与 Marquardt 表 I 的 silent₁ 如何统计七比特制备中未报警的单故障？",
+        "reading_url": "https://arxiv.org/pdf/2611.18504v1#page=6"
+      },
+      "found_by": [
+        "制备七比特编码的逻辑零态时，让机器自己设计线路，能只用一个辅助比特吗？如果一次故障没触发警报，留下的错误还能纠正吗？",
+        "七比特量子码 逻辑零态制备 自动量子线路设计 单辅助比特 single ancilla",
+        "七比特量子码 逻辑零态容错制备 单故障未触发旗标 unflagged single fault 残余错误可纠正性"
+      ],
+      "passages": [
+        {
+          "contribution": "表 I 的七比特全连接对照中，Goto 和 Zen 的线路各用 1 辅助、11 个双比特门，作者新生成的两条各用 3 辅助，分别为 17、15 门。对该逻辑零态，四行均有 silent₁ = 0，即在枚举的电路级 Pauli 单故障中，未报警且留下不可纠正残差的故障数为零。",
+          "locator": "v1 表 I，[[7,1,3]] 的四行",
+          "url": "https://arxiv.org/html/2611.18504v1#S2.T1",
+          "id": "steane-zero-preparation",
+          "question": "七比特逻辑零态只用一个辅助比特够吗？未触发警报的单故障还能纠正吗？"
+        }
+      ]
+    },
+    {
+      "id": "doi:10.1038/srep19578",
+      "title": "Minimizing resource overheads for fault-tolerant preparation of encoded states of the Steane code",
+      "url": "https://www.nature.com/articles/srep19578",
+      "reading_url": "https://www.nature.com/articles/srep19578",
+      "reading_version": "Scientific Reports 6, 19578 (2016)",
+      "reading_scope": "选读正式版图 1(c) 及其推导。编码采用 Paetznick 与 Reichardt 的 8 个 CNOT，Goto 增加 1 个辅助比特和 3 个 CNOT 来验证七比特逻辑零态。",
+      "found_by": [
+        "制备七比特编码的逻辑零态时，让机器自己设计线路，能只用一个辅助比特吗？如果一次故障没触发警报，留下的错误还能纠正吗？",
+        "七比特量子码 逻辑零态制备 自动量子线路设计 单辅助比特 single ancilla",
+        "七比特量子码 逻辑零态容错制备 单故障未触发旗标 unflagged single fault 残余错误可纠正性"
+      ],
+      "passages": [
+        {
+          "contribution": "图 1(c) 在已有的 8 个 CNOT 编码门后，用 1 个辅助比特和 3 个 CNOT 做验证。可对照图中的测量位置，分清后来的搜索沿用了哪段线路。",
+          "locator": "正式版图 1(c)",
+          "url": "https://www.nature.com/articles/srep19578/figures/1#Fig1",
+          "id": "steane-zero-preparation",
+          "question": "七比特逻辑零态只用一个辅助比特够吗？未触发警报的单故障还能纠正吗？"
+        }
+      ]
+    }
+  ],
+  "instructions": [
+    "按研究问题逐篇判断相关性。每篇确能回答问题的论文，都把它独有的结果或参照写进最终答案，紧跟原图表链接。略过无关项。",
+    "passages 给出原问或补查命中的段落，先看是否回答了用户所问的目标。other_indexed_questions 和 question_route 是该论文已整理的其他入口，须回原文确认是否支持本题。没有图表定位时先补查原文。",
+    "核对所引版本、页码和图表。读图时核对坐标轴、单位、色标和插图。比较曲线还要查看端点、交叉点，以及结论在哪些条件下成立。读表时核对行、列、分母与对照组。区分作者的新结果、引自前人的结果、训练与测试范围。",
+    "原文两处说法冲突时分别链接并说明。读不到或无法判定的地方保留疑问。交稿前逐篇对照实际引用和所链接的图表。"
+  ]
+}
