@@ -1,0 +1,114 @@
+{
+  "protocol_sha256": "49c4de507ed2510ffbbeacfbc140e0f53c587fbb0e0594d5cf90a0d5327500a2",
+  "original_query": "两个编码比特做门时，一个码块上的错会传到另一个码块。如果用神经网络解码，增加逻辑比特数或把电路加深，还能沿用原来的模型吗？哪些规模在训练时真的没见过？",
+  "original_hits": [
+    "arxiv:2611.34891",
+    "arxiv:1802.05267",
+    "arxiv:1812.08451"
+  ],
+  "configured_goals": [],
+  "matched_question": [],
+  "followups": [
+    {
+      "query": "量子纠错神经网络解码 跨码块误差传播 逻辑比特数扩展 logical qubit count generalization unseen training sizes",
+      "hits": [
+        "arxiv:2611.06605",
+        "alphaqubit",
+        "arxiv:2605.12046"
+      ]
+    },
+    {
+      "query": "量子纠错神经网络解码 跨码块误差传播 电路深度扩展 circuit depth generalization unseen training depths",
+      "hits": [
+        "arxiv:2611.06605",
+        "alphaqubit",
+        "arxiv:2605.12046"
+      ]
+    }
+  ],
+  "candidates": [
+    {
+      "id": "arxiv:2611.06605",
+      "title": "Discovering correlated error mechanisms: data-driven augmentation of detector error models improving decoding",
+      "url": "https://arxiv.org/abs/2611.06605",
+      "reason": "从探测事件的相关统计学习遗漏的错误机制，补充探测器错误模型 DEM，改善下游解码先验。",
+      "reading_scope": "预印本 v1 第 II.D、III.C–E、IV.A–B 节、图 5、6 及附录 C 选读。图 5 将建模与模拟解码数据分开；图 6 为芯片实测，未列出拟合与解码样本的独立划分。",
+      "question_route": {
+        "question": "图 6 增广探测器错误模型时，Willow 的芯片记录有单独留出吗？",
+        "reading_url": "https://arxiv.org/pdf/2611.06605v1#page=13",
+        "section": "怎样读图 6 的芯片结果",
+        "path": "docs/QEC_ON_NEW_DATA.md#怎样读图-6-的芯片结果"
+      },
+      "matched_question": {
+        "contribution": "图 5 用 100 万次模拟记录建模，另用 400 万次解码。图 6 在 Willow 上报告码距 7 的每轮错误率从 0.209% 降到 0.180%，没有说明芯片记录的独立测试划分。",
+        "locator": "图 5、6 与第 IV 节",
+        "url": "https://arxiv.org/html/2611.06605v1#S4.F5",
+        "id": "qec-on-new-data",
+        "question": "纠错模型在新数据上的表现怎样？"
+      }
+    },
+    {
+      "id": "arxiv:2611.34891",
+      "title": "Neural-Network Decoders for Qubit Loss",
+      "url": "https://arxiv.org/abs/2611.34891",
+      "reason": "Staples 等在含 Pauli 错误与里德堡门丢失的模拟电路上训练三维卷积解码器，利用三值测量与噪声参数预测逻辑翻转。",
+      "reading_scope": "预印本图 2a–b 与方法段。双轨编码区分测量结果和丢失，固定丢失错误占比 λ=0.98 时将网络与 envelope MLE、envelope matching 比较。",
+      "question_route": {
+        "question": "表面码的丢失标记怎样输入三维卷积网络，和丢失感知 MLE 相比，码块逻辑错误率怎样？",
+        "reading_url": "https://arxiv.org/pdf/2611.34891v1#page=4"
+      }
+    },
+    {
+      "id": "arxiv:1802.05267",
+      "title": "Reinforcement Learning with Neural Networks for Quantum Feedback",
+      "url": "https://doi.org/10.1103/PhysRevX.8.031084",
+      "reason": "Fösel 等在小规模量子存储模型上用可恢复的量子信息构造奖励。先让能看模拟状态的网络学习策略，再让循环网络根据测量记录选择操作。",
+      "reading_scope": "正式版图 1 给出存储任务、可选控制和测量。图 2 对照训练时可见量子演化的网络与实际策略所用的循环网络。",
+      "question_route": {
+        "question": "控制器只看测量记录，怎样学会选量子门和测量来保护未知的逻辑态？",
+        "reading_url": "https://harvest.aps.org/v2/journals/articles/10.1103/PhysRevX.8.031084/fulltext#page=4"
+      }
+    }
+  ],
+  "relations": [
+    {
+      "id": "arxiv:2611.34891",
+      "citations": [
+        {
+          "source_id": "loss-detection-algorithms",
+          "title": "Leveraging Qubit Loss Detection in Fault-Tolerant Quantum Algorithms",
+          "url": "https://doi.org/10.1103/ycwc-3myc",
+          "locator": "arXiv:2611.34891v1 参考文献 [15]",
+          "citation_url": "https://arxiv.org/pdf/2611.34891v1#page=7"
+        },
+        {
+          "source_id": "arxiv:2509.11370",
+          "title": "Neural Decoders for Universal Quantum Algorithms",
+          "url": "https://doi.org/10.1103/vjn1-mbxl",
+          "locator": "arXiv:2611.34891v1 参考文献 [44]",
+          "citation_url": "https://arxiv.org/pdf/2611.34891v1#page=8"
+        },
+        {
+          "source_id": "neutral-atom-architecture",
+          "title": "A fault-tolerant neutral-atom architecture for universal quantum computation",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12727508/",
+          "locator": "arXiv:2611.34891v1 参考文献 [50]",
+          "citation_url": "https://arxiv.org/pdf/2611.34891v1#page=8",
+          "paper_id": "doi:10.1038/s41586-025-09848-5"
+        }
+      ]
+    },
+    {
+      "id": "arxiv:1802.05267",
+      "cited_by": [
+        {
+          "catalog": "sources",
+          "id": "transformer-feedback-v2",
+          "title": "Quantum feedback control with a transformer neural network architecture",
+          "locator": "arXiv:2411.19253v2 参考文献 [5]",
+          "citation_url": "https://arxiv.org/pdf/2411.19253v2#page=6"
+        }
+      ]
+    }
+  ]
+}
