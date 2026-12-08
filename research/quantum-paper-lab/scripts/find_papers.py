@@ -417,6 +417,7 @@ class PaperSearch:
             "按研究问题逐篇判断相关性。每篇确能回答问题的论文，都把它独有的结果或参照写进最终答案，紧跟原图表链接。略过无关项。",
             "passages 给出原问或补查命中的段落，先看是否回答了用户所问的目标。other_indexed_questions 和 question_route 是该论文已整理的其他入口，须回原文确认是否支持本题。没有图表定位时先补查原文。",
             "核对所引版本、页码和图表。读图时核对坐标轴、单位、色标和插图。比较曲线还要查看端点、交叉点，以及结论在哪些条件下成立。读表时核对行、列、分母与对照组。区分作者的新结果、引自前人的结果、训练与测试范围。",
+            "概括比较结果前，打开原图逐面板找一次趋势反转：认清指标往哪边更好、基准线两侧或曲线交叉前后各是谁占优。看到反例，就在最终回答给出图号、图例标记、两项读数和共同的比较条件，解释哪种方法在这里占优。读数来自图上时写约数，未标出的参数留作未知。若只能读到正文或图注，先尝试查看原 PDF 图页；若仍看不清，写明能确认的范围，勿补造反例或把贴线、误差条重叠当作确定反转。",
             "原文两处说法冲突时分别链接并说明。读不到或无法判定的地方保留疑问。交稿前逐篇对照实际引用和所链接的图表。"])
 
     def rank(self, query, scope=None):
@@ -452,7 +453,7 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("query", help="中文问题、英文关键词、完整题名、DOI 或书目 ID")
     parser.add_argument("--limit", type=int, help="返回条数。作答时分别限制每个目标或补查；默认返回整组专题，其他查询各取三篇")
-    parser.add_argument("--for-answer", action="store_true", help="合并各研究目标的候选、原文位置与作答说明")
+    parser.add_argument("--for-answer", action="store_true", help="合并各研究目标的候选、原文位置与作答说明。需要查看 PDF 原图时，可用同目录的 render_figure_page.py")
     parser.add_argument("--followup", action="append", default=[], help="额外的补查词，可随 --for-answer 多次使用")
     args = parser.parse_args()
     if args.limit is not None and args.limit < 1:

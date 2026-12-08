@@ -81,6 +81,14 @@ python3 scripts/find_papers.py '跨码块解码器能用在更宽、更深的逻
 
 同一张图分左右两列时，先认清每列固定了什么。量子储备池的图 7 左列固定每组采样次数再扩组，右列固定每步特征数，再比较五组各读一次和一组读五次。想查两种方案哪个误差更低，沿右下图的对角线看两侧各有哪些任务。[自旋读出的四份联网回答与图 7 的例外点](comparisons/reservoir-readouts/README.md)
 
+比较散点图时，先写出横轴、纵轴和分母，再沿等值线查看两侧各是谁占优。若看见偏离总体趋势的点，从图例读出任务或条件，给出两轴约数。图上没有标出的参数保留为未知。[图 7 的读图步骤与实际答卷](comparisons/reservoir-readouts/counterexamples/README.md)
+
+如果联网只读到了正文或图注，从自己的初稿里选出决定结论的 PDF 图页，保留版本和 `#page=N`。在研究库根目录用下面的命令渲染，然后把整页 PNG 交给能看图的模型连同初稿再读一次。如果还看不清，说清能辨认到哪一步。命令需要 Poppler 的 `pdftoppm`，已有同版 PDF 时可追加 `--pdf 文件路径`。[图页渲染脚本](../scripts/render_figure_page.py)
+
+```sh
+python3 scripts/render_figure_page.py 'https://arxiv.org/pdf/1803.04574v1#page=12' figure.png
+```
+
 若两个研究目标的首篇恰好相同，回看各自第二、第三篇，检查另一目标有没有独立结果可引用。七比特逻辑零态制备这一题，两次补查都把同一篇线路论文排在第一，单故障枚举论文排在第二次补查的第三位，合并后丢失。写答复时，按两个目标看哪些论文进了候选、哪些进了回答，再逐篇标出所引版本的图表。[七比特制备的四份原答、补查记录与原图](comparisons/steane-preparation/README.md)
 
 现在查询这道已整理的问题，先读 Zen 的线路，再读 Lahiri 与 Marquardt 表 I 的四行。要找手工线路的出处，查 Goto 的 DOI `10.1038/srep19578`，沿 `cited_by` 可以反查两篇后续研究。每条关系的 `reason` 说明后来的研究怎样使用早先的线路，`evidence_url` 直达出现这项比较的原图或原表。[三篇论文的关系图与阅读表](AI_QUANTUM_PAPERS.md#七比特逻辑零态只用一个辅助比特够吗未触发警报的单故障还能纠正吗)
