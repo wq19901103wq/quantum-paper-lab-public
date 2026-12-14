@@ -859,6 +859,55 @@
       "environment": ".deps/bk98",
       "script": "scripts/w_loss_bounds.py",
       "scope": "针对图 11、12 的 24 组损耗设置，展开完全可分和二分纯态，在 37 个点上逐一比较上界。"
+    },
+    {
+      "id": "qec-dejmps-stopping",
+      "direction": "qec",
+      "environment": "../control/.deps/bk98",
+      "script": "scripts/dejmps_stopping.py",
+      "scope": "按图 2 的十轮留存率求全区间倍率上界，另比较首次达到相同保真度的 1,623 段目标。"
+    },
+    {
+      "id": "qec-bbpssw-grid",
+      "direction": "qec",
+      "environment": "../control/.deps/bk98",
+      "script": "scripts/bbpssw_grid.py",
+      "scope": "从内点横坐标的舍入区间重建采样网格，用 Bell 概率复算四条曲线，在对数坐标裁切。"
+    },
+    {
+      "id": "control-bk-noise",
+      "direction": "control",
+      "environment": ".deps/bk98",
+      "script": "scripts/bk_noise.py",
+      "scope": "用两支保真度分别反演合成噪声，再与图 2b 的 Wigner 函数中心值比较。"
+    },
+    {
+      "id": "control-cirac-inputs",
+      "direction": "control",
+      "environment": ".deps/bk98",
+      "script": "scripts/cirac_inputs.py",
+      "scope": "固定原文演化，从图 3 的 150 个点反推共同输入态的前两阶矩。"
+    },
+    {
+      "id": "control-neutral-modes",
+      "direction": "control",
+      "environment": ".deps/bk98",
+      "script": "scripts/neutral_modes.py",
+      "scope": "对反射波包的时间模式取偏迹，比较条件存活、逐支归一和最佳共同目标波包。"
+    },
+    {
+      "id": "control-duan-paths",
+      "direction": "control",
+      "environment": ".deps/bk98",
+      "script": "scripts/duan_paths.py",
+      "scope": "允许脉冲与偏振概率任意变化，在独立同分布模型中计算总成功率、纠缠率及联合分布误差界。"
+    },
+    {
+      "id": "control-broadband-grid",
+      "direction": "control",
+      "environment": ".deps/bk98",
+      "script": "scripts/broadband_grid.py",
+      "scope": "用原图折线、解析交点和固定步长分别计算 10 项带宽，检验式 (62) 的参数舍入。"
     }
   ]
 }

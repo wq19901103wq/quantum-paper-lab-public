@@ -1,0 +1,147 @@
+{
+  "task": "图 2(b) 中心与正文两项 F_e 的共同探测效率反演与交叉验证",
+  "source": {
+    "paper": "S. L. Braunstein and H. J. Kimble, Teleportation of Continuous Quantum Variables, Phys. Rev. Lett. 80, 869-872 (1998).",
+    "equations": "式 (5)-(8) s̄=exp(-2r)+(1-η²)/η²; 式 (11) 位移积分; 式 (12) F_e 闭式; 图 2(b) 中心读数 W(0,0)。",
+    "paper_values_from": "保真度 0.6285/0.2487 出自 p.872 式 (12) 下方; 中心约 −0.270 由 p.871 图 2 刻度估读。",
+    "conventions": "α=x+ip，真空每个实分量方差 1/4；η 为振幅效率，η² 为探测量子效率；原图估计不当作精确值。"
+  },
+  "paper": {
+    "alpha_im": 1.5,
+    "phase": "pi",
+    "a_squared": 2.25,
+    "r_quantum": 1.15,
+    "r_classical": 0.0,
+    "eta_squared": 0.99,
+    "F_quantum": 0.6285,
+    "F_classical": 0.2487,
+    "f_bound_half_last_digit": 5e-05,
+    "fig2b_center_approx": -0.27,
+    "center_comparison_bound": 0.01
+  },
+  "parameters": {
+    "s_quantum_paper": 0.11035985382381386,
+    "s_classical_paper": 1.0101010101010102,
+    "s_source": "由式 (5)-(8) 代入 r=1.15 / r=0 与 η²=0.99 计算。"
+  },
+  "recomputed": {
+    "F_quantum": {
+      "paper": 0.6285,
+      "this": 0.6284580043675211,
+      "delta": -4.1995632478863953e-05,
+      "eq12": 0.6284580043675211,
+      "eq11_gh48": 0.6284580043675195,
+      "convolution_overlap": 0.628458004367318,
+      "within_f_bound": true
+    },
+    "F_classical": {
+      "paper": 0.2487,
+      "this": 0.24874516359175428,
+      "delta": 4.5163591754271426e-05,
+      "eq12": 0.24874516359175428,
+      "eq11_gh48": 0.24874516358668228,
+      "convolution_overlap": 0.248745163572295,
+      "within_f_bound": true
+    },
+    "fig2b_center": {
+      "paper_read": -0.27,
+      "this": -0.2205325541020594,
+      "delta": 0.04946744589794061,
+      "bound": 0.01,
+      "within": false
+    },
+    "convolution_check": {
+      "extent": 5.0,
+      "step": 0.1,
+      "grid_points": 101,
+      "quantum_max_abs_error": 8.634815085173386e-12,
+      "quantum_overlap_fe": 0.628458004367318,
+      "quantum_output_integral": 0.9999999998770287,
+      "classical_max_abs_error": 1.0991440452173137e-10,
+      "classical_overlap_fe": 0.248745163572295,
+      "classical_output_integral": 0.9999779649321257
+    }
+  },
+  "inversion": {
+    "s_from_F_quantum": {
+      "target": 0.6285,
+      "value": 0.11033819900361885,
+      "lo": 0.11031242182119369,
+      "hi": 0.11036398167171624,
+      "width": 5.1559850522547856e-05,
+      "paper_param": 0.11035985382381386,
+      "delta_vs_paper_param": -2.1654820195005087e-05
+    },
+    "s_from_F_classical": {
+      "target": 0.2487,
+      "value": 1.0104668986944652,
+      "lo": 1.0100618380719202,
+      "hi": 1.0108721595018033,
+      "width": 0.0008103214298831318,
+      "paper_param": 1.0101010101010102,
+      "delta_vs_paper_param": 0.00036588859345498825
+    },
+    "eta_squared_recovered": {
+      "value": 0.9896415224407761,
+      "lo": 0.9892447730411712,
+      "hi": 0.990038393994642,
+      "contains_paper_0.99": true
+    },
+    "r_recovered": {
+      "value": 1.1519364593971468,
+      "lo": 1.1497841061801546,
+      "hi": 1.1540990969083222,
+      "contains_paper_1.15": true
+    },
+    "center_predicted_from_F_q_interval": {
+      "lo": -0.22062046276382383,
+      "hi": -0.22052490572909814,
+      "observed": -0.27,
+      "observed_to_interval": 0.04937953723617619
+    },
+    "s_from_center_target_minus_0.270": {
+      "value": 0.08682654043725363,
+      "fe_at": 0.6789409125347724,
+      "physical_lower_bound_s": 0.10025884372280375,
+      "center_at_physical_lower_bound": -0.24026317019642543,
+      "observed_to_physical_center": 0.029736829803574588,
+      "below_physical_lower_bound": true
+    },
+    "required_reading_error_delta_star": 0.04937953723617619,
+    "s_center_ranges_by_delta": {
+      "0.00500": [
+        0.08474895000444804,
+        0.08895273068997675
+      ],
+      "0.01000": [
+        0.08271807323526553,
+        0.09112951563858745
+      ],
+      "0.02000": [
+        0.07878941543873225,
+        0.09564344240038919
+      ],
+      "0.03000": [
+        0.07502738313140578,
+        0.10038678348864566
+      ],
+      "0.04938": [
+        0.06816777080696873,
+        0.11031242182119366
+      ]
+    }
+  },
+  "identifiability": {
+    "dF_ds_at_s_quantum": -1.939493621816446,
+    "dc_ds_at_s_quantum": 1.8533225948358378,
+    "s_quantum_width_from_F_bound": 5.1559850522547856e-05,
+    "center_width_from_F_bound": 9.555703472569066e-05,
+    "s_width_from_center_delta_0.01": 0.008411442403321923
+  },
+  "cross_validation_summary": {
+    "two_fidelities_same_eta": true,
+    "fig2b_center_same_noise": false,
+    "paper_reproduced": false
+  },
+  "deterministic": true
+}

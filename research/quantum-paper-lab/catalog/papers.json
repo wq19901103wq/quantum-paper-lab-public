@@ -3921,7 +3921,7 @@
       ],
       "author_code_status": "not_confirmed",
       "reusable_part": "由压缩和探测损耗求附加协方差，作二维卷积。另算位移积分和闭式。",
-      "missing_conditions": "原文给出仿真物理条件。未确认作者图 2 的数值数组和作图程序，无法确定纵幅偏差的来源。",
+      "missing_conditions": "原文给出仿真物理条件。未确认作者图 2 的数值数组和作图程序，无法确定纵幅偏差的来源。在原模型下，中心读数的允许偏差至少要达到约 0.04938 才与保真度相容。",
       "comparison_notes": "在相同探测效率下用 r = 0 的测量制备通道作基线。比较式 (12) 下的两项保真度与图 2 的可见轮廓，详见[仿真对照](BRAUNSTEIN_KIMBLE_COMPARISON.md)。",
       "sources": [
         {
@@ -3934,12 +3934,14 @@
       ],
       "document_ids": [
         "kimble-teleportation-theory-1998",
-        "braunstein-kimble-comparison"
+        "braunstein-kimble-comparison",
+        "bk-noise-comparison"
       ],
       "experiments": [
-        "control-braunstein-kimble"
+        "control-braunstein-kimble",
+        "control-bk-noise"
       ],
-      "implementation_summary": "部分复现。按论文条件独立仿真传态通道，正文两项保真度达标，图 2 轮廓仍有偏差。",
+      "implementation_summary": "部分复现。按论文条件独立仿真传态通道，正文两项保真度达标，图 2 轮廓仍有偏差。两项保真度与正文一致，图 2b 中心约为 −0.270，计算为 −0.22053。",
       "reproduction_validation": {
         "paper_version": "Physical Review Letters 80, 869–872；1998-01-26 正式版",
         "data_split": "固定奇猫态，无训练、抽样、选模或后选择。",
@@ -3979,7 +3981,7 @@
       ],
       "author_code_status": "not_confirmed",
       "reusable_part": "按暗态约束构造带符号的控制脉冲，另从初态前向积分，独立累计输出泄漏。",
-      "missing_conditions": "未确认作者实际使用的初值、复数脉冲、相位约定与图 2 作图程序。原文未写明图 3 的保真度定义。改变损耗约定的对照只用于诊断。",
+      "missing_conditions": "未确认作者实际使用的初值、复数脉冲、相位约定与图 2 作图程序。原文未写明图 3 的保真度定义。改变损耗约定的对照只用于诊断。在原演化与投影定义下，改变共同输入分布无法同时解释三条曲线。",
       "comparison_notes": "比较式 (10) 的接收振幅与图 2 占据和脉冲。原文无独立基线。见[仿真对照](CIRAC_TRANSFER_COMPARISON.md)。",
       "sources": [
         {
@@ -4000,13 +4002,15 @@
       "document_ids": [
         "kimble-state-transfer-1997",
         "cirac-transfer-comparison",
-        "cirac-loss-comparison"
+        "cirac-loss-comparison",
+        "cirac-inputs-comparison"
       ],
       "experiments": [
         "control-cirac-transfer",
-        "control-cirac-loss"
+        "control-cirac-loss",
+        "control-cirac-inputs"
       ],
-      "implementation_summary": "部分复现。理想传输末态符合式 (10)，图 2 中三条占据曲线超差。按正文损耗演化，接收概率仅 3/150 点落在原图半线宽内。",
+      "implementation_summary": "部分复现。理想传输末态符合式 (10)，图 2 中三条占据曲线超差。按正文损耗演化，接收概率仅 3/150 点落在原图半线宽内。等权输入吻合 50/150 点。两处读数分别要求平均激发占比至少为 0.93885、至多为 0.52366。",
       "reproduction_validation": {
         "paper_version": "Physical Review Letters 78, 3221–3224（1997-04-21 正式版）",
         "data_split": "单激发与真空分支，无训练、选模或后选择。",
@@ -4169,7 +4173,7 @@
       "code": [],
       "author_code_status": "not_confirmed",
       "reusable_part": "独立计算接受分支与存留比例，按各自坐标轴标定原图。",
-      "missing_conditions": "正文约千倍的比较缺少确切初值和停止条件。",
+      "missing_conditions": "正文约千倍的比较缺少确切初值和停止条件。正文未说明“约千倍”的停止条件，不能用等保真度比较代替图 2 的固定轮数。",
       "comparison_notes": "原图按固定轮数核对。另以 Bennett 等的标准递推比较不同停止条件，不用事后选择的保真度门槛判定倍率。有限网格不能证明连续区域上的结论，原文没有给出抽样与停止精度。",
       "sources": [
         {
@@ -4195,13 +4199,15 @@
         }
       ],
       "document_ids": [
-        "dejmps-comparison"
+        "dejmps-comparison",
+        "dejmps-stopping-comparison"
       ],
       "experiments": [
         "qec-dejmps",
-        "qec-dejmps-basin"
+        "qec-dejmps-basin",
+        "qec-dejmps-stopping"
       ],
-      "implementation_summary": "图 1 的 121 个点和图 2 的 11 个点均达标。最大绝对差分别为 0.00717 和 0.00353。A > 1/2 的 22,100 组百分比初值全部在 19 轮内收敛到指定精度。其中 8,006 组的 A 曾下降。"
+      "implementation_summary": "图 1 的 121 个点和图 2 的 11 个点均达标。最大绝对差分别为 0.00717 和 0.00353。A > 1/2 的 22,100 组百分比初值全部在 19 轮内收敛到指定精度。其中 8,006 组的 A 曾下降。双方固定十轮的留存率之比不超过 3.273340。初始保真度为 0.55、首次达到 0.90 时为 1049.24 倍。"
     },
     {
       "id": "arxiv:quant-ph/9511027",
@@ -4227,7 +4233,7 @@
       "code": [],
       "author_code_status": "not_confirmed",
       "reusable_part": "模拟双边门与测量，按勘误处理随机旋转，枚举切换至 breeding 的轮数。",
-      "missing_conditions": "改进递推最左端超差。对数折线裁切可解释差异，未确认作者的采样与绘图程序。",
+      "missing_conditions": "改进递推最左端超差。对数折线裁切可解释差异，未确认作者的采样与绘图程序。作者处理非正净率的方式未知，连续与折线两种判定分别保留。",
       "comparison_notes": "区分直接净产率、标准递推、改进递推和上界。原图端点保留直接比较结果。",
       "sources": [
         {
@@ -4253,12 +4259,14 @@
         }
       ],
       "document_ids": [
-        "bbpssw-comparison"
+        "bbpssw-comparison",
+        "bbpssw-grid-comparison"
       ],
       "experiments": [
-        "qec-bbpssw"
+        "qec-bbpssw",
+        "qec-bbpssw-grid"
       ],
-      "implementation_summary": "101 个采样点上的公式均达标。图 1 有 113/114 个顶点在半线宽内。"
+      "implementation_summary": "101 个采样点上的公式均达标。图 1 有 113/114 个顶点在半线宽内。折线解释了 DM 左端，D₀ 底边起点仍未匹配，重建共通过 113/114 个顶点。"
     },
     {
       "id": "arxiv:1204.4221",
@@ -4585,7 +4593,7 @@
       "code": [],
       "author_code_status": "not_confirmed",
       "reusable_part": "按独立真空模传播直接传态和纠缠交换噪声，逐频率优化交换增益，对照图 5–7 及峰值和带宽。",
-      "missing_conditions": "连续求根仅有 1/10 个带宽符合正文精度。步长 0.1 的补充扫描吻合 10/10 个，但原文未给步长。频率换算为 0.501266，比正文 0.56 低 0.058734。",
+      "missing_conditions": "连续求根仅有 1/10 个带宽符合正文精度。步长 0.1 的补充扫描吻合 10/10 个，但原文未给步长。频率换算为 0.501266，比正文 0.56 低 0.058734。能同时符合 10 项的固定步长在 0.1 附近，原图无法确认该规则。",
       "comparison_notes": "以理想经典保真度 0.5 为参照，分别比较无损、带损耗及交换后的光谱。以 0.51 为阈值，连续求根和离散扫描分列。",
       "sources": [
         {
@@ -4611,12 +4619,14 @@
         }
       ],
       "document_ids": [
-        "broadband-comparison"
+        "broadband-comparison",
+        "broadband-grid-comparison"
       ],
       "experiments": [
-        "control-broadband"
+        "control-broadband",
+        "control-broadband-grid"
       ],
-      "implementation_summary": "图 5–7 的 974 个量子曲线点、75 个经典参照点和正文 10 个峰值均吻合。纠缠交换后五组带宽都变窄。"
+      "implementation_summary": "图 5–7 的 974 个量子曲线点、75 个经典参照点和正文 10 个峰值均吻合。纠缠交换后五组带宽都变窄。连续解仅 1/10 项与正文一致，原图能读出 7 项。式 (62) 得 0.50127，原文为 0.56。"
     },
     {
       "id": "doi:10.1103/PhysRevA.64.022321",
@@ -4701,7 +4711,7 @@
       "code": [],
       "author_code_status": "not_confirmed",
       "reusable_part": "从联合态计算两腔偏振读出，按单腔的等概率路径模型计数，逐次激发制备 Dicke 态和叠加态。",
-      "missing_conditions": "5 个原子的纠缠概率为 0.00018，平均 5555.56 次，超出正文 0.00019 和 5400 次的容差。筛选 N 次点击后，17 个联合概率均与二项式有差异。光子旋转和印刷激发算符的相位约定不同。",
+      "missing_conditions": "5 个原子的纠缠概率为 0.00018，平均 5555.56 次，超出正文 0.00019 和 5400 次的容差。筛选 N 次点击后，17 个联合概率均与二项式有差异。光子旋转和印刷激发算符的相位约定不同。任意独立同分布路径偏置都无法使两例的联合概率达到 10⁻¹⁰ 容差。",
       "comparison_notes": "按绝热同波包极限计算。分列正文算例、印刷公式和无碰撞路径计数。对相同相位与反号相位分别比较复系数目标态。无训练或同条件数值基线。",
       "sources": [
         {
@@ -4720,12 +4730,14 @@
         }
       ],
       "document_ids": [
-        "duan-comparison"
+        "duan-comparison",
+        "duan-paths-comparison"
       ],
       "experiments": [
-        "control-duan"
+        "control-duan",
+        "control-duan-paths"
       ],
-      "implementation_summary": "两腔 9 组共 36 种读出和单腔总成功率吻合。10 个原子按路径计数得到纠缠概率 0.01772281，平均 56.424 次，均符合正文精度。"
+      "implementation_summary": "两腔 9 组共 36 种读出和单腔总成功率吻合。10 个原子按路径计数得到纠缠概率 0.01772281，平均 56.424 次，均符合正文精度。五原子纠缠概率上界为 0.00018，比正文低 0.00001。十原子例按正文精度吻合。"
     },
     {
       "id": "doi:10.1103/PhysRevA.72.032333",
@@ -4748,7 +4760,7 @@
       "code": [],
       "author_code_status": "not_confirmed",
       "reusable_part": "对单光子散射求解腔和原子的振幅方程，逐点比较反射波形、门保真度与静态和时变耦合下的光子损失。",
-      "missing_conditions": "按分支归一后图 3B 的八个值全部偏低。按正文计算，图 3C、D 的损失偏高。按文献 [24] 的衰减项计算，图 3C 损失 48 点吻合，图 3D 时变均值仅 1/4 达标，原文未给相位分布和样本。",
+      "missing_conditions": "按分支归一后图 3B 的八个值全部偏低。按正文计算，图 3C、D 的损失偏高。按文献 [24] 的衰减项计算，图 3C 损失 48 点吻合，图 3D 时变均值仅 1/4 达标，原文未给相位分布和样本。共同目标波包的最优上界仍低于原图。",
       "comparison_notes": "按时间积分输入输出方程。经验式与两种振幅衰减约定分别报告。以空腔分支推算保真度上界，另从图 3A 波形独立估计。无训练或择优。",
       "sources": [
         {
@@ -4767,12 +4779,14 @@
         }
       ],
       "document_ids": [
-        "neutral-gates-comparison"
+        "neutral-gates-comparison",
+        "neutral-modes-comparison"
       ],
       "experiments": [
-        "control-neutral-gates"
+        "control-neutral-gates",
+        "control-neutral-modes"
       ],
-      "implementation_summary": "图 3A 五条波形按峰值归一后 4,790 个顶点吻合，图 3C 经验式 10 点吻合。同步改变耦合时，八组保真度极差均小于 0.0001。"
+      "implementation_summary": "图 3A 五条波形按峰值归一后 4,790 个顶点吻合，图 3C 经验式 10 点吻合。同步改变耦合时，八组保真度极差均小于 0.0001。图 3B 在两种衰减下均为 0/8 点达标。T=100、N=2 时原图为 0.993573，正文衰减下条件存活得到 0.990540。"
     },
     {
       "id": "doi:10.1088/1367-2630/11/6/063029",

@@ -1,0 +1,28 @@
+{
+  "experiment": {
+    "id": "control-bk-noise",
+    "direction": "control",
+    "script": "scripts/bk_noise.py"
+  },
+  "status": "passed",
+  "exit_code": 0,
+  "elapsed_seconds": 0.22787116601830348,
+  "command": [
+    "python3",
+    "-B",
+    "scripts/bk_noise.py",
+    "--output",
+    "results/bk-noise-20261215/metrics.json"
+  ],
+  "additional_commands": [],
+  "timestamp_utc": "2026-12-14T18:03:04.457855+00:00",
+  "environment": {
+    "python": "3.11.15",
+    "machine": "arm64",
+    "packages": {}
+  },
+  "sha256": {
+    "scripts/bk_noise.py": "533849ab45674f9bff7c6e4bd89a555f694cdbae4e31ca6765786c32daed1f72",
+    "tests/test_bk_noise.py": "519e8948ec4524310b7e688d173910ed79ed3b60bf177209cba74cd71c9c6dba"
+  }
+}

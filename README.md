@@ -14,7 +14,7 @@
 
 五个方向共登记 [64 篇论文](research/quantum-paper-lab/PAPERS.md)，**30 篇有仿真复现成果，其中 3 篇整篇达标、27 篇部分复现**。整篇达标要求模型、方法、基线、训练预算和结果选取规则与原文一致。部分复现按论文去重，下表的 26 篇加上单列的 [Sivak 等的图 5c](#图-5c-的规模效应)，每篇只算一次。公开实验数据的离线重算另列。
 
-按运行进度统计，58 篇已有运行记录，包含整篇达标的 3 篇、运行了参考实现的 34 篇、跑通部分作者工程的 16 篇和跑通配套基线的 5 篇。其余 4 篇还缺实现条件，2 篇是背景或综述。可查阅 [207 条运行记录](research/quantum-paper-lab/catalog/runs.json)、[复算示例](research/quantum-paper-lab/docs/REPRODUCTION_DIAGNOSIS.md)和[外部依赖说明](SYNC_SCOPE.md)。
+按运行进度统计，58 篇已有运行记录，包含整篇达标的 3 篇、运行了参考实现的 34 篇、跑通部分作者工程的 16 篇和跑通配套基线的 5 篇。其余 4 篇还缺实现条件，2 篇是背景或综述。可查阅 [214 条运行记录](research/quantum-paper-lab/catalog/runs.json)、[复算示例](research/quantum-paper-lab/docs/REPRODUCTION_DIAGNOSIS.md)和[外部依赖说明](SYNC_SCOPE.md)。
 
 ### 整篇仿真达标
 
@@ -41,14 +41,14 @@
 | [Boozer 等，单原子激光](research/quantum-paper-lab/directions/control/BOOZER_LASER_COMPARISON.md) | 正文参数下图 7、8 有 192/244 点达标，四能级布居全部吻合。图 10 按式 (1) 有 12/57 点达标，另列衰减率和失谐写法对双峰的影响。[腔长效应和发射谱](research/quantum-paper-lab/directions/control/BOOZER_SCALING_COMPARISON.md)中，图 2、4–6、9、11 按正文参数有 1,145/1,351 点达标。 |
 | [Duan 与 Kimble，腔辅助光子门](research/quantum-paper-lab/directions/control/PHOTONIC_CPF_COMPARISON.md) | 式 (1) 四组输入的相位与原子复位均正确，图 2a 三项时间读数达标。图 2b 保真度有 1/5 个点达标，图 2c 损失概率为 0/5。[反射波包的时间模式](research/quantum-paper-lab/directions/control/CPF_MODES_COMPARISON.md)中，条件存活时图 2b 有 2/5 点达标，图 2c 仍为 0/5。 |
 | [Lougovski 等，W 态纠缠边界](research/quantum-paper-lab/directions/control/W_STATE_COMPARISON.md) | 图 2 三个极值吻合，图 3–12 的 311 个边界点有 288 个达标。23 个超差点均为有损曲线，改变损耗位置可对齐图 11，仍无法同时对齐图 12。[有损测量的可行态](research/quantum-paper-lab/directions/control/W_LOSS_BOUNDS_COMPARISON.md)中，图 11、12 的可行态排除了 24 组测量设置中的 20 组。 |
-| [Duan、Wang 与 Kimble，中性原子门图 3](research/quantum-paper-lab/directions/control/NEUTRAL_GATES_COMPARISON.md) | 五条波形按峰值归一后，4,790 个顶点均吻合。保真度的八个值全部偏低。按正文计算的损失偏高，改用所引文献的衰减约定可对齐图 3C 全部 48 个损失点。 |
-| [Duan 与 Kimble，单光子探测制备多原子纠缠](research/quantum-paper-lab/directions/control/DUAN_COMPARISON.md) | 两腔的 36 种读出和单腔的总成功率吻合。10 个原子的算例达标，5 个原子的纠缠概率为 0.00018，低于原文的 0.00019。保留 N 次点击后，偏振分布也有差异。 |
+| [Duan、Wang 与 Kimble，中性原子门图 3](research/quantum-paper-lab/directions/control/NEUTRAL_GATES_COMPARISON.md) | 五条波形按峰值归一后，4,790 个顶点均吻合。保真度的八个值全部偏低。按正文计算的损失偏高，改用所引文献的衰减约定可对齐图 3C 全部 48 个损失点。[中性原子门的共同波包](research/quantum-paper-lab/directions/control/NEUTRAL_MODES_COMPARISON.md)的复算显示，图 3B 在两种衰减下均为 0/8 点达标。T=100、N=2 时原图为 0.993573，正文衰减下条件存活得到 0.990540。 |
+| [Duan 与 Kimble，单光子探测制备多原子纠缠](research/quantum-paper-lab/directions/control/DUAN_COMPARISON.md) | 两腔的 36 种读出和单腔的总成功率吻合。10 个原子的算例达标，5 个原子的纠缠概率为 0.00018，低于原文的 0.00019。保留 N 次点击后，偏振分布也有差异。[多原子纠缠的概率上界](research/quantum-paper-lab/directions/control/DUAN_PATHS_COMPARISON.md)的复算显示，五原子纠缠概率上界为 0.00018，比正文低 0.00001。十原子例按正文精度吻合。 |
 | [Braunstein 与 Kimble，连续变量密集编码](research/quantum-paper-lab/directions/control/DENSE_CODING_COMPARISON.md) | 密集编码和三条单模基线共 804 个容量值符合公式。超过压缩零拍的分界是平均 1 个光子。与理想计数的交点为 1.883486，较原文 1.884 低 0.000514，略超容差。 |
-| [van Loock 等，宽带传态](research/quantum-paper-lab/directions/control/BROADBAND_COMPARISON.md) | 图 5–7 的 974 个量子曲线点和 75 个经典参照点均吻合。五组纠缠交换后的带宽都缩小。连续求根有 1/10 个带宽符合正文，步长 0.1 的补充扫描能得到全部 10 个值。原文未注明步长。 |
+| [van Loock 等，宽带传态](research/quantum-paper-lab/directions/control/BROADBAND_COMPARISON.md) | 图 5–7 的 974 个量子曲线点和 75 个经典参照点均吻合。五组纠缠交换后的带宽都缩小。连续求根有 1/10 个带宽符合正文，步长 0.1 的补充扫描能得到全部 10 个值。原文未注明步长。[宽带传态的采样与频率换算](research/quantum-paper-lab/directions/control/BROADBAND_GRID_COMPARISON.md)的复算显示，连续解仅 1/10 项与正文一致，原图能读出 7 项。式 (62) 得 0.50127，原文为 0.56。 |
 | [Takeno 等，压缩光谱](research/quantum-paper-lab/directions/control/TAKENO_OPO_COMPARISON.md) | 图 3 按印刷式计算有 78/588 点达标。把频率换算为角频率后，图 3 的 588 点和图 4 色带边界的 5,367 点全部达标。按标称 3.9° 计算，无损极限比正文低 0.0137 dB。小角近似和角度取整都能解释差异。 |
 | [Zhang 等，连续变量传态](research/quantum-paper-lab/directions/control/ZHANG_TELEPORT_COMPARISON.md) | Bob 输出保真度 0.68618、噪声 2.82094 dB，按原文精度为 0.69 和 2.82 dB。保留 99/1 分束镜后，图 2–5 的 7,111 个点均达标。图 15 用探测前增益作横轴时 189/189 点达标。图 8、10、19 尚未全部吻合。[传态增益与噪声的共同损耗](research/quantum-paper-lab/directions/control/ZHANG_LOSS_COMPARISON.md)中，130 mW 时，两组原文转换系数下图 8 和图 10 给出的损耗区间均不相交。 |
-| [Deutsch 等，纠缠提纯，图 1、2](research/quantum-paper-lab/directions/qec/DEJMPS_COMPARISON.md) | 两幅图的 132 个点全部达标。初始保真度为 0.55 时，十轮后达到 0.999835，每百万对输入平均留下 30.38 对。另对初始保真度高于 1/2 的 22,100 组网格点仿真，均在 19 轮内收敛到距 1 不超过 10⁻¹²。正文中“约千倍”的比较缺少停止条件，暂未确认。 |
-| [Bennett 等，纠缠纯化，式 (7)–(10)](research/quantum-paper-lab/directions/qec/BBPSSW_COMPARISON.md) | 101 个采样点的公式均吻合。图 1 的 114 个顶点中有 113 个落在半线宽内，改进递推曲线的左端点超差。 |
+| [Deutsch 等，纠缠提纯，图 1、2](research/quantum-paper-lab/directions/qec/DEJMPS_COMPARISON.md) | 两幅图的 132 个点全部达标。初始保真度为 0.55 时，十轮后达到 0.999835，每百万对输入平均留下 30.38 对。另对初始保真度高于 1/2 的 22,100 组网格点仿真，均在 19 轮内收敛到距 1 不超过 10⁻¹²。正文中“约千倍”的比较缺少停止条件，暂未确认。[纠缠提纯的停止条件](research/quantum-paper-lab/directions/qec/DEJMPS_STOPPING_COMPARISON.md)的复算显示，双方固定十轮的留存率之比不超过 3.273340。初始保真度为 0.55、首次达到 0.90 时为 1049.24 倍。 |
+| [Bennett 等，纠缠纯化，式 (7)–(10)](research/quantum-paper-lab/directions/qec/BBPSSW_COMPARISON.md) | 101 个采样点的公式均吻合。图 1 的 114 个顶点中有 113 个落在半线宽内，改进递推曲线的左端点超差。[图 1 的采样网格与对数裁切](research/quantum-paper-lab/directions/qec/BBPSSW_GRID_COMPARISON.md)的复算显示，折线解释了 DM 左端，D₀ 底边起点仍未匹配，重建共通过 113/114 个顶点。 |
 | [AtomMovr 双物种原子重排，图 5c](research/quantum-paper-lab/directions/rearrangement/ATOMMOVR_FIG5C_COMPARISON.md) | 在 4 至 144 个目标位点的六种规模上，InsideOut 各成功 1,000/1,000 次，与作者结果一致。并行匈牙利基线最多相差 3.2 个百分点。 |
 | [Peters 等，单原子冷却](research/quantum-paper-lab/directions/control/CAVITY_COMPARISON.md) | 初版图 6 的能量和温度标定共 101 点吻合。修订版图 4 的微分反馈、Kalman 滤波和粒子滤波均从头调参并达标。SAC 重训的 12 个柱值达标，仿射策略曲线仍有 3 点超差。 |
 | [Anteneh 等，光学参数估计，图 6、11](research/quantum-paper-lab/directions/imaging-readout/ENSEMBLE_COMPARISON.md) | 在图 6 的全部 40 个测试点上，对抗训练的集成模型误差都低于普通单网络，平均降幅为 30.66%，原图约为 29.54%。图 11 中 CNN 的平均归一化均方根误差为 1.31707，原图约为 1.31808。 |
@@ -58,8 +58,8 @@
 | [Colmenarez 等，表面码编码，表 1](research/quantum-paper-lab/directions/qec/COLMENAREZ_COMPARISON.md) | 30 种设计的双比特门数、层数和是否使用测量均与原表一致。图 5a 的逻辑错误率仍有系统偏差。 |
 | [Yan 等，神经解码器基准，表 9、19](research/quantum-paper-lab/directions/qec/NEURAL_DECODERS_COMPARISON.md) | TCN 和 Transformer 的 8 项参数量完全相符。最小权完美匹配基线的 10 组逻辑错误率与原表最多相差 0.05533 个百分点。 |
 | [Birnbaum 等，双偏振腔能谱，表 I](research/quantum-paper-lab/directions/control/BIRNBAUM_BLOCKADE_COMPARISON.md) | 计入正负能量分支后，36 组简并度全部相同。以耦合强度 g₀ 为单位，能量最大绝对差为 0.000427。 |
-| [Braunstein 与 Kimble，连续变量量子传态，式（12）](research/quantum-paper-lab/directions/control/BRAUNSTEIN_KIMBLE_COMPARISON.md) | 量子传态和经典测量制备的纠缠保真度分别为 0.6285 和 0.2487，均与正文一致。图 2 的轮廓仍有偏差。 |
-| [Cirac 等，腔间量子态传输，式（10）](research/quantum-paper-lab/directions/control/CIRAC_TRANSFER_COMPARISON.md) | 按论文补偿相位后，接收振幅与 +1 相差约 2.22 × 10⁻¹⁶。图 2 的三条占据曲线未达标。[图 3](research/quantum-paper-lab/directions/control/CIRAC_LOSS_COMPARISON.md) 按正文损耗计算接收概率，仅 3/150 个点落在原图半线宽内。 |
+| [Braunstein 与 Kimble，连续变量量子传态，式（12）](research/quantum-paper-lab/directions/control/BRAUNSTEIN_KIMBLE_COMPARISON.md) | 量子传态和经典测量制备的纠缠保真度分别为 0.6285 和 0.2487，均与正文一致。图 2 的轮廓仍有偏差。[猫态传态的噪声与图心](research/quantum-paper-lab/directions/control/BK_NOISE_COMPARISON.md)的复算显示，两项保真度与正文一致，图 2b 中心约为 −0.270，计算为 −0.22053。 |
+| [Cirac 等，腔间量子态传输，式（10）](research/quantum-paper-lab/directions/control/CIRAC_TRANSFER_COMPARISON.md) | 按论文补偿相位后，接收振幅与 +1 相差约 2.22 × 10⁻¹⁶。图 2 的三条占据曲线未达标。[图 3](research/quantum-paper-lab/directions/control/CIRAC_LOSS_COMPARISON.md) 按正文损耗计算接收概率，仅 3/150 个点落在原图半线宽内。[腔间传输的输入态分布](research/quantum-paper-lab/directions/control/CIRAC_INPUTS_COMPARISON.md)的复算显示，等权输入吻合 50/150 点。两处读数分别要求平均激发占比至少为 0.93885、至多为 0.52366。 |
 | [Fujii 与 Nakajima，量子储备池，图 5](research/quantum-paper-lab/directions/control/FUJII_RESERVOIR_COMPARISON.md) | 左栏 14 条延迟曲线中有 3 条达标，分别为线性基线的短时记忆和奇偶校验，以及单虚拟节点的奇偶校验。[中栏](research/quantum-paper-lab/directions/control/FUJII_MIDDLE_COMPARISON.md) 的 12 条曲线中，仅 5 个虚拟节点的短时记忆曲线整条达标。右栏总容量曲线未达标。 |
 
 <details>

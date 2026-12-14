@@ -3082,6 +3082,91 @@
         "quantum-networks",
         "reproduction-methods"
       ]
+    },
+    {
+      "id": "dejmps-stopping-comparison",
+      "path": "directions/qec/DEJMPS_STOPPING_COMPARISON.md",
+      "title": "纠缠提纯的停止条件",
+      "category": "implementation",
+      "summary": "按图 2 的十轮留存率求全区间倍率上界，另比较首次达到相同保真度的 1,623 段目标。",
+      "topic_ids": [
+        "noise-qec",
+        "reproduction-methods"
+      ]
+    },
+    {
+      "id": "bbpssw-grid-comparison",
+      "path": "directions/qec/BBPSSW_GRID_COMPARISON.md",
+      "title": "图 1 的采样网格与对数裁切",
+      "category": "implementation",
+      "summary": "从内点横坐标的舍入区间重建采样网格，用 Bell 概率复算四条曲线，在对数坐标裁切。",
+      "topic_ids": [
+        "noise-qec",
+        "reproduction-methods"
+      ]
+    },
+    {
+      "id": "bk-noise-comparison",
+      "path": "directions/control/BK_NOISE_COMPARISON.md",
+      "title": "猫态传态的噪声与图心",
+      "category": "implementation",
+      "summary": "用两支保真度分别反演合成噪声，再与图 2b 的 Wigner 函数中心值比较。",
+      "topic_ids": [
+        "kimble-lab",
+        "quantum-networks",
+        "quantum-squeezing",
+        "reproduction-methods"
+      ]
+    },
+    {
+      "id": "cirac-inputs-comparison",
+      "path": "directions/control/CIRAC_INPUTS_COMPARISON.md",
+      "title": "腔间传输的输入态分布",
+      "category": "implementation",
+      "summary": "固定原文演化，从图 3 的 150 个点反推共同输入态的前两阶矩。",
+      "topic_ids": [
+        "kimble-lab",
+        "quantum-networks",
+        "reproduction-methods"
+      ]
+    },
+    {
+      "id": "neutral-modes-comparison",
+      "path": "directions/control/NEUTRAL_MODES_COMPARISON.md",
+      "title": "中性原子门的共同波包",
+      "category": "implementation",
+      "summary": "对反射波包的时间模式取偏迹，比较条件存活、逐支归一和最佳共同目标波包。",
+      "topic_ids": [
+        "kimble-lab",
+        "neutral-atom-foundations",
+        "quantum-networks",
+        "reproduction-methods"
+      ]
+    },
+    {
+      "id": "duan-paths-comparison",
+      "path": "directions/control/DUAN_PATHS_COMPARISON.md",
+      "title": "多原子纠缠的概率上界",
+      "category": "implementation",
+      "summary": "允许脉冲与偏振概率任意变化，在独立同分布模型中计算总成功率、纠缠率及联合分布误差界。",
+      "topic_ids": [
+        "kimble-lab",
+        "quantum-networks",
+        "reproduction-methods"
+      ]
+    },
+    {
+      "id": "broadband-grid-comparison",
+      "path": "directions/control/BROADBAND_GRID_COMPARISON.md",
+      "title": "宽带传态的采样与频率换算",
+      "category": "implementation",
+      "summary": "用原图折线、解析交点和固定步长分别计算 10 项带宽，检验式 (62) 的参数舍入。",
+      "topic_ids": [
+        "kimble-lab",
+        "quantum-networks",
+        "quantum-squeezing",
+        "reproduction-methods"
+      ]
     }
   ],
   "search_goal_groups": [
@@ -6066,7 +6151,8 @@
         "noise-qec",
         "atommovr-reading",
         "kimble-lab",
-        "neutral-gates-comparison"
+        "neutral-gates-comparison",
+        "neutral-modes-comparison"
       ],
       "relations": [
         {
@@ -6098,6 +6184,11 @@
           "catalog": "runs",
           "id": "control-neutral-gates",
           "reason": "对单光子散射求解腔和原子的振幅方程，逐点比较反射波形、门保真度与静态和时变耦合下的光子损失。"
+        },
+        {
+          "catalog": "runs",
+          "id": "control-neutral-modes",
+          "reason": "对反射波包的时间模式取偏迹，比较条件存活、逐支归一和最佳共同目标波包。"
         }
       ]
     },
@@ -6550,7 +6641,9 @@
         "bdsw-five-comparison",
         "cat-capacity-comparison",
         "mek-precision-comparison",
-        "cat-axes-comparison"
+        "cat-axes-comparison",
+        "dejmps-stopping-comparison",
+        "bbpssw-grid-comparison"
       ],
       "relations": [
         {
@@ -6742,6 +6835,16 @@
           "catalog": "runs",
           "id": "qec-cat-axes",
           "reason": "按注 [36] 比较六种统一轴和 20 个逐块等价类，保留全部综合征。"
+        },
+        {
+          "catalog": "runs",
+          "id": "qec-dejmps-stopping",
+          "reason": "按图 2 的十轮留存率求全区间倍率上界，另比较首次达到相同保真度的 1,623 段目标。"
+        },
+        {
+          "catalog": "runs",
+          "id": "qec-bbpssw-grid",
+          "reason": "从内点横坐标的舍入区间重建采样网格，用 Bell 概率复算四条曲线，在对数坐标裁切。"
         }
       ]
     },
@@ -7461,7 +7564,14 @@
         "zhang-loss-comparison",
         "qnd-fixed-comparison",
         "boozer-scaling-comparison",
-        "w-loss-bounds-comparison"
+        "w-loss-bounds-comparison",
+        "dejmps-stopping-comparison",
+        "bbpssw-grid-comparison",
+        "bk-noise-comparison",
+        "cirac-inputs-comparison",
+        "neutral-modes-comparison",
+        "duan-paths-comparison",
+        "broadband-grid-comparison"
       ],
       "relations": [
         {
@@ -7838,6 +7948,41 @@
           "catalog": "runs",
           "id": "control-w-loss-bounds",
           "reason": "针对图 11、12 的 24 组损耗设置，展开完全可分和二分纯态，在 37 个点上逐一比较上界。"
+        },
+        {
+          "catalog": "runs",
+          "id": "qec-dejmps-stopping",
+          "reason": "按图 2 的十轮留存率求全区间倍率上界，另比较首次达到相同保真度的 1,623 段目标。"
+        },
+        {
+          "catalog": "runs",
+          "id": "qec-bbpssw-grid",
+          "reason": "从内点横坐标的舍入区间重建采样网格，用 Bell 概率复算四条曲线，在对数坐标裁切。"
+        },
+        {
+          "catalog": "runs",
+          "id": "control-bk-noise",
+          "reason": "用两支保真度分别反演合成噪声，再与图 2b 的 Wigner 函数中心值比较。"
+        },
+        {
+          "catalog": "runs",
+          "id": "control-cirac-inputs",
+          "reason": "固定原文演化，从图 3 的 150 个点反推共同输入态的前两阶矩。"
+        },
+        {
+          "catalog": "runs",
+          "id": "control-neutral-modes",
+          "reason": "对反射波包的时间模式取偏迹，比较条件存活、逐支归一和最佳共同目标波包。"
+        },
+        {
+          "catalog": "runs",
+          "id": "control-duan-paths",
+          "reason": "允许脉冲与偏振概率任意变化，在独立同分布模型中计算总成功率、纠缠率及联合分布误差界。"
+        },
+        {
+          "catalog": "runs",
+          "id": "control-broadband-grid",
+          "reason": "用原图折线、解析交点和固定步长分别计算 10 项带宽，检验式 (62) 的参数舍入。"
         }
       ]
     },
@@ -8388,7 +8533,12 @@
         "zhang-loss-comparison",
         "qnd-fixed-comparison",
         "boozer-scaling-comparison",
-        "w-loss-bounds-comparison"
+        "w-loss-bounds-comparison",
+        "bk-noise-comparison",
+        "cirac-inputs-comparison",
+        "neutral-modes-comparison",
+        "duan-paths-comparison",
+        "broadband-grid-comparison"
       ],
       "relations": [
         {
@@ -10157,6 +10307,31 @@
           "catalog": "runs",
           "id": "control-w-loss-bounds",
           "reason": "针对图 11、12 的 24 组损耗设置，展开完全可分和二分纯态，在 37 个点上逐一比较上界。"
+        },
+        {
+          "catalog": "runs",
+          "id": "control-bk-noise",
+          "reason": "用两支保真度分别反演合成噪声，再与图 2b 的 Wigner 函数中心值比较。"
+        },
+        {
+          "catalog": "runs",
+          "id": "control-cirac-inputs",
+          "reason": "固定原文演化，从图 3 的 150 个点反推共同输入态的前两阶矩。"
+        },
+        {
+          "catalog": "runs",
+          "id": "control-neutral-modes",
+          "reason": "对反射波包的时间模式取偏迹，比较条件存活、逐支归一和最佳共同目标波包。"
+        },
+        {
+          "catalog": "runs",
+          "id": "control-duan-paths",
+          "reason": "允许脉冲与偏振概率任意变化，在独立同分布模型中计算总成功率、纠缠率及联合分布误差界。"
+        },
+        {
+          "catalog": "runs",
+          "id": "control-broadband-grid",
+          "reason": "用原图折线、解析交点和固定步长分别计算 10 项带宽，检验式 (62) 的参数舍入。"
         }
       ]
     },
@@ -10380,7 +10555,12 @@
         "photonic-cpf-comparison",
         "cpf-modes-comparison",
         "zhang-loss-comparison",
-        "w-loss-bounds-comparison"
+        "w-loss-bounds-comparison",
+        "bk-noise-comparison",
+        "cirac-inputs-comparison",
+        "neutral-modes-comparison",
+        "duan-paths-comparison",
+        "broadband-grid-comparison"
       ],
       "relations": [
         {
@@ -10602,6 +10782,31 @@
           "catalog": "runs",
           "id": "control-w-loss-bounds",
           "reason": "针对图 11、12 的 24 组损耗设置，展开完全可分和二分纯态，在 37 个点上逐一比较上界。"
+        },
+        {
+          "catalog": "runs",
+          "id": "control-bk-noise",
+          "reason": "用两支保真度分别反演合成噪声，再与图 2b 的 Wigner 函数中心值比较。"
+        },
+        {
+          "catalog": "runs",
+          "id": "control-cirac-inputs",
+          "reason": "固定原文演化，从图 3 的 150 个点反推共同输入态的前两阶矩。"
+        },
+        {
+          "catalog": "runs",
+          "id": "control-neutral-modes",
+          "reason": "对反射波包的时间模式取偏迹，比较条件存活、逐支归一和最佳共同目标波包。"
+        },
+        {
+          "catalog": "runs",
+          "id": "control-duan-paths",
+          "reason": "允许脉冲与偏振概率任意变化，在独立同分布模型中计算总成功率、纠缠率及联合分布误差界。"
+        },
+        {
+          "catalog": "runs",
+          "id": "control-broadband-grid",
+          "reason": "用原图折线、解析交点和固定步长分别计算 10 项带宽，检验式 (62) 的参数舍入。"
         }
       ]
     },
@@ -10999,7 +11204,9 @@
         "broadband-comparison",
         "domains-comparison",
         "qnd-optics-comparison",
-        "qnd-fixed-comparison"
+        "qnd-fixed-comparison",
+        "bk-noise-comparison",
+        "broadband-grid-comparison"
       ],
       "relations": [
         {
@@ -11121,6 +11328,16 @@
           "catalog": "runs",
           "id": "control-qnd-fixed",
           "reason": "比较图 4 的固定角虚线与式 (52)，遍历全部两点组合检验协方差的行列式下限。"
+        },
+        {
+          "catalog": "runs",
+          "id": "control-bk-noise",
+          "reason": "用两支保真度分别反演合成噪声，再与图 2b 的 Wigner 函数中心值比较。"
+        },
+        {
+          "catalog": "runs",
+          "id": "control-broadband-grid",
+          "reason": "用原图折线、解析交点和固定步长分别计算 10 项带宽，检验式 (62) 的参数舍入。"
         }
       ]
     },
@@ -15317,7 +15534,8 @@
       "document_ids": [
         "kimble-bibliography",
         "kimble-lab",
-        "neutral-gates-comparison"
+        "neutral-gates-comparison",
+        "neutral-modes-comparison"
       ],
       "related_source_ids": [
         "kimble-author-feed"
@@ -16141,7 +16359,8 @@
       "document_ids": [
         "kimble-bibliography",
         "kimble-lab",
-        "duan-comparison"
+        "duan-comparison",
+        "duan-paths-comparison"
       ],
       "related_source_ids": [
         "kimble-author-feed"
@@ -16814,7 +17033,8 @@
       "document_ids": [
         "kimble-bibliography",
         "kimble-lab",
-        "broadband-comparison"
+        "broadband-comparison",
+        "broadband-grid-comparison"
       ],
       "related_source_ids": [
         "kimble-author-feed"
@@ -17850,7 +18070,8 @@
         "kimble-lab",
         "kimble-teleportation-theory-1998",
         "kimble-reading-index",
-        "braunstein-kimble-comparison"
+        "braunstein-kimble-comparison",
+        "bk-noise-comparison"
       ],
       "related_source_ids": [
         "kimble-author-feed",
@@ -18054,7 +18275,8 @@
         "kimble-state-transfer-1997",
         "kimble-reading-index",
         "cirac-transfer-comparison",
-        "cirac-loss-comparison"
+        "cirac-loss-comparison",
+        "cirac-inputs-comparison"
       ],
       "related_source_ids": [
         "kimble-author-feed"
@@ -22273,7 +22495,8 @@
       "read_scope": "选读预印本第 5–9 页的递推、第 12–13 页图 1、2，核对同版源包。另核对第 8 页吸引域描述。",
       "paper_id": "arxiv:quant-ph/9604039",
       "document_ids": [
-        "dejmps-comparison"
+        "dejmps-comparison",
+        "dejmps-stopping-comparison"
       ],
       "version": "arXiv:quant-ph/9604039v1，1996-04-30",
       "reading_level": "selected-sections",
@@ -22301,7 +22524,8 @@
       "read_scope": "选读预印本第 3–5 页式 (7)–(10) 和图 1，核对同版源包。",
       "paper_id": "arxiv:quant-ph/9511027",
       "document_ids": [
-        "bbpssw-comparison"
+        "bbpssw-comparison",
+        "bbpssw-grid-comparison"
       ],
       "version": "arXiv:quant-ph/9511027v2，1995-11-22",
       "reading_level": "selected-sections",

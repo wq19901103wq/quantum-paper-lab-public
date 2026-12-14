@@ -1,0 +1,32 @@
+kind,n,m,eta,k,item,assignment_count,paper_value,model_value,delta,text_value,tolerance,within_tol,note
+joint,10,50,0.70,0,"P(k, success); k horizontal clicks",37276043023296000,1.7327994770273708e-05,1.052955953474025e-05,-6.798435235533456e-06,,1e-10,False,
+joint,10,50,0.70,1,"P(k, success); k horizontal clicks",454585890528000000,0.00017327994770273707,0.00012840926261878355,-4.4870685083953524e-05,,1e-10,False,
+joint,10,50,0.70,2,"P(k, success); k horizontal clicks",2386575925272000000,0.0007797597646623167,0.0006741486287486136,-0.0001056111359137032,,1e-10,False,
+joint,10,50,0.70,3,"P(k, success); k horizontal clicks",7104226010112000000,0.002079359372432845,0.0020067680111586638,-7.259136127418107e-05,,1e-10,False,
+joint,10,50,0.70,4,"P(k, success); k horizontal clicks",13280058848448000000,0.0036388789017574785,0.0037512879299500023,0.00011240902819252369,,1e-10,False,
+joint,10,50,0.70,5,"P(k, success); k horizontal clicks",16290205520762880000,0.004366654682108974,0.004601579860738669,0.00023492517862969513,,1e-10,False,
+joint,10,50,0.70,6,"P(k, success); k horizontal clicks",13280058848448000000,0.0036388789017574785,0.0037512879299500023,0.00011240902819252369,,1e-10,False,
+joint,10,50,0.70,7,"P(k, success); k horizontal clicks",7104226010112000000,0.002079359372432845,0.0020067680111586638,-7.259136127418107e-05,,1e-10,False,
+joint,10,50,0.70,8,"P(k, success); k horizontal clicks",2386575925272000000,0.0007797597646623167,0.0006741486287486136,-0.0001056111359137032,,1e-10,False,
+joint,10,50,0.70,9,"P(k, success); k horizontal clicks",454585890528000000,0.00017327994770273707,0.00012840926261878355,-4.4870685083953524e-05,,1e-10,False,
+joint,10,50,0.70,10,"P(k, success); k horizontal clicks",37276043023296000,1.7327994770273708e-05,1.052955953474025e-05,-6.798435235533456e-06,,1e-10,False,
+bound,10,50,0.70,,p_succ_upper_bound,,0.018,0.017743866644760277,-0.0002561333552397217,0.018,0.0005,True,diagnostic only: total success versus printed entanglement probability
+bound,10,50,0.70,,p_en_upper_bound,,0.018,0.017722807525690797,-0.00027719247430920205,0.018,0.0005,True,"duan_paths.max excluding k=0,N; uniform attains"
+bound,10,50,0.70,,p_en_paper_binomial,,0.018,0.01770921065521973,-0.00029078934478026994,0.018,0.0005,True,paper formula p_succ*(1-2^{1-N})
+trials,10,50,0.70,,mean_trials_success,,56,56.357502004519276,0.35750200451927583,56,0.5,True,total success versus printed entanglement trials
+trials,10,50,0.70,,mean_trials_entanglement,,56,56.424468784102665,0.42446878410266464,56,0.5,True,
+trials,10,50,0.70,,mean_trials_paper_binomial,,56,56.46779065814847,0.4677906581484734,56,0.5,True,
+impossibility,10,50,0.70,,A/B interval required for binomial,,,,,,,,"A/B >= 50/41 and A/B <= 41/50; impossible (needed for P_0/P_1=1/N, P_N/P_{N-1}=1/N). Newton inequality contradiction for N>=2"
+joint,5,10,0.20,0,"P(k, success); k horizontal clicks",30240,5.814e-06,3.024e-06,-2.79e-06,,1e-10,False,
+joint,5,10,0.20,1,"P(k, success); k horizontal clicks",252000,2.907e-05,2.52e-05,-3.87e-06,,1e-10,False,
+joint,5,10,0.20,2,"P(k, success); k horizontal clicks",648000,5.814e-05,6.48e-05,6.66e-06,,1e-10,False,
+joint,5,10,0.20,3,"P(k, success); k horizontal clicks",648000,5.814e-05,6.48e-05,6.66e-06,,1e-10,False,
+joint,5,10,0.20,4,"P(k, success); k horizontal clicks",252000,2.907e-05,2.52e-05,-3.87e-06,,1e-10,False,
+joint,5,10,0.20,5,"P(k, success); k horizontal clicks",30240,5.814e-06,3.024e-06,-2.79e-06,,1e-10,False,
+bound,5,10,0.20,,p_succ_upper_bound,,0.00019,0.000186048,-3.952000000000019e-06,0.00019,5e-06,True,diagnostic only: total success versus printed entanglement probability
+bound,5,10,0.20,,p_en_upper_bound,,0.00019,0.00018,-9.999999999999999e-06,0.00019,5e-06,False,"duan_paths.max excluding k=0,N; uniform attains"
+bound,5,10,0.20,,p_en_paper_binomial,,0.00019,0.00017442,-1.558000000000001e-05,0.00019,5e-06,False,paper formula p_succ*(1-2^{1-N})
+trials,5,10,0.20,,mean_trials_success,,5400,5374.957000343998,-25.042999656002394,5400,50,True,total success versus printed entanglement trials
+trials,5,10,0.20,,mean_trials_entanglement,,5400,5555.555555555556,155.55555555555566,5400,50,False,
+trials,5,10,0.20,,mean_trials_paper_binomial,,5400,5733.287467033597,333.28746703359684,5400,50,False,
+impossibility,5,10,0.20,,A/B interval required for binomial,,,,,,,,"A/B >= 5/3 and A/B <= 3/5; impossible (needed for P_0/P_1=1/N, P_N/P_{N-1}=1/N). Newton inequality contradiction for N>=2"

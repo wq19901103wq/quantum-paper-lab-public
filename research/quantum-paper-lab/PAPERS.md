@@ -1,6 +1,6 @@
 # 逐篇实现清单
 
-共 64 篇，207 项运行记录（含本地模拟与分析）；完整复现 3 篇。
+共 64 篇，214 项运行记录（含本地模拟与分析）；完整复现 3 篇。
 
 查跨方向的论文、方法和原文，可打开 [AI × 量子计算逐篇书目](docs/AI_QUANTUM_PAPERS.md)。本表按实现登记统计。
 
@@ -12,8 +12,8 @@
 | --- | ---: | --- |
 | [原子重排](directions/rearrangement/PAPERS.md) | 10 | 30 项运行记录；完整复现 0 篇 |
 | [成像、光镊生成与读出](directions/imaging-readout/PAPERS.md) | 7 | 30 项运行记录；完整复现 0 篇 |
-| [实验控制与自动优化](directions/control/PAPERS.md) | 28 | 81 项运行记录；完整复现 1 篇 |
-| [纠错与神经解码](directions/qec/PAPERS.md) | 17 | 62 项运行记录；完整复现 2 篇 |
+| [实验控制与自动优化](directions/control/PAPERS.md) | 28 | 86 项运行记录；完整复现 1 篇 |
+| [纠错与神经解码](directions/qec/PAPERS.md) | 17 | 64 项运行记录；完整复现 2 篇 |
 | [编译与调度](directions/compilation/PAPERS.md) | 2 | 4 项运行记录；完整复现 0 篇 |
 
 状态分布：
@@ -234,3 +234,10 @@
 - [固定角压缩的物理约束](directions/control/results/qnd-fixed-20261215/metrics.json)：固定功率与归一化时，任意固定物理协方差的最大振幅相对偏差至少为 13.1834%。 限制：图 4 只有 14/101 个虚线顶点满足 3% 的要求，尚未确定原图的作图条件。
 - [单原子激光的腔长效应与发射谱](directions/control/results/boozer-scaling-20261215/metrics.json)：正文 4.2 MHz 下新增 1,145/1,351 点达标，图 11 发射谱为 205/213。 限制：图 5 的有限截断能减小差距，收敛结果仍超差。图 12–14 的多能级模型尚未完成。
 - [W 态损耗边界的可行态](directions/control/results/w-loss-bounds-20261215/metrics.json)：888 项中有 176 项的可行值低于原图容差下限，涉及 20 组测量设置。 限制：另外 4 组没有发现这类反例，仍缺全局下界。
+- [纠缠提纯的停止条件](directions/qec/results/dejmps-stopping-20261215/metrics.json)：双方固定十轮的留存率之比不超过 3.273340。初始保真度为 0.55、首次达到 0.90 时为 1049.24 倍。 限制：正文未说明“约千倍”的停止条件，不能用等保真度比较代替图 2 的固定轮数。
+- [图 1 的采样网格与对数裁切](directions/qec/results/bbpssw-grid-20261215/metrics.json)：折线解释了 DM 左端，D₀ 底边起点仍未匹配，重建共通过 113/114 个顶点。 限制：作者处理非正净率的方式未知，连续与折线两种判定分别保留。
+- [猫态传态的噪声与图心](directions/control/results/bk-noise-20261215/metrics.json)：两项保真度与正文一致，图 2b 中心约为 −0.270，计算为 −0.22053。 限制：在原模型下，中心读数的允许偏差至少要达到约 0.04938 才与保真度相容。
+- [腔间传输的输入态分布](directions/control/results/cirac-inputs-20261215/metrics.json)：等权输入吻合 50/150 点。两处读数分别要求平均激发占比至少为 0.93885、至多为 0.52366。 限制：在原演化与投影定义下，改变共同输入分布无法同时解释三条曲线。
+- [中性原子门的共同波包](directions/control/results/neutral-modes-20261215/metrics.json)：图 3B 在两种衰减下均为 0/8 点达标。T=100、N=2 时原图为 0.993573，正文衰减下条件存活得到 0.990540。 限制：共同目标波包的最优上界仍低于原图。
+- [多原子纠缠的概率上界](directions/control/results/duan-paths-20261215/metrics.json)：五原子纠缠概率上界为 0.00018，比正文低 0.00001。十原子例按正文精度吻合。 限制：任意独立同分布路径偏置都无法使两例的联合概率达到 10⁻¹⁰ 容差。
+- [宽带传态的采样与频率换算](directions/control/results/broadband-grid-20261215/metrics.json)：连续解仅 1/10 项与正文一致，原图能读出 7 项。式 (62) 得 0.50127，原文为 0.56。 限制：能同时符合 10 项的固定步长在 0.1 附近，原图无法确认该规则。

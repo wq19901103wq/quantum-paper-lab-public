@@ -36,6 +36,34 @@
 
 寻找最小值时，每个可行态只给出上界。先逐项检查单激发态归一化，发现原候选筛选和相位选择使用了未归一的振幅。总点击归一会消掉公因子，逐投影归一仍受影响。统一使用单位向量并加回归测试后，低于容差下限的项由 160 增至 176。其余 4 组还需要全局下界。[原文对照](../directions/control/W_LOSS_BOUNDS_COMPARISON.md) · [逐项结果](../directions/control/results/w-loss-bounds-20261215/comparison.csv)
 
+## 纠缠提纯的停止条件
+
+固定轮数与相同保真度会给出不同的留存比。将十轮比值改写为非负参数的两个正系数多项式之比，用系数比上界覆盖连续初值。初版留存率初始化混入浮点数，影响与精确分数的核对。修正后有理数回归测试通过，另与独立门操作的 11 点比较，最大差为 4.98×10⁻¹⁵。极高保真度处应直接比较剩余错误率，避免相减丢失有效位。[原文对照](../directions/qec/DEJMPS_STOPPING_COMPARISON.md) · [逐项结果](../directions/qec/results/dejmps-stopping-20261215/comparison.csv)
+
+## 图 1 的采样网格与对数裁切
+
+仅用舍入后的间隔中位数做有理近似会得到 47/2302。联合 19 个内点的舍入区间，在纯态端锚定后得到 49/2400。保留不规则细化，原 DM 左端与裁切值只差 −0.00000327。D₀ 的左邻净率非正，不能在对数轴跨越缺口画线，也不能合并两种方法各自通过的点。[原文对照](../directions/qec/BBPSSW_GRID_COMPARISON.md) · [逐项结果](../directions/qec/results/bbpssw-grid-20261215/comparison.csv)
+
+## 猫态传态的噪声与图心
+
+同一支的保真度和图心只依赖同一个合成噪声。先限制反演区间再判断单调性，不能将局部性质推广到全域。最初误取较远端点，比较两端后改用最近端点。与图心相容所需的最小容差为 0.049379537，此值只用于诊断。[原文对照](../directions/control/BK_NOISE_COMPARISON.md) · [逐项结果](../directions/control/results/bk-noise-20261215/comparison.csv)
+
+## 腔间传输的输入态分布
+
+把任意纯态分布的平均投影写成两个矩的函数，利用二阶矩介于均值平方与均值之间，逐点约束均值。只用两点就得到互斥区间。这个结论要求三条曲线使用同一输入分布和演化约定，逐点换输入会破坏这一前提。[原文对照](../directions/control/CIRAC_INPUTS_COMPARISON.md) · [逐项结果](../directions/control/results/cirac-inputs-20261215/comparison.csv)
+
+## 中性原子门的共同波包
+
+探测不分辨时间时，利用带符号的分支波包和求保真度。由柯西不等式求出所有共同目标波包的上界，避免只试几个高斯脉宽。有限时间窗口内还可能残留激发，因此要积分反射强度，不能直接用一减自发损失代替存活率。[原文对照](../directions/control/NEUTRAL_MODES_COMPARISON.md) · [逐项结果](../directions/control/results/neutral-modes-20261215/comparison.csv)
+
+## 多原子纠缠的概率上界
+
+正文统计纠缠事件，需剔除两个全同偏振的可分端点。五原子例若保留端点，总成功率会舍入到正文值。只证明精确相等不可能，还不能说明是否超差。用 Newton 不等式同时约束端点及相邻点，得到两例最大绝对误差均至少为 2×10⁻⁶。[原文对照](../directions/control/DUAN_PATHS_COMPARISON.md) · [逐项结果](../directions/control/results/duan-paths-20261215/comparison.csv)
+
+## 宽带传态的采样与频率换算
+
+读阈值带宽须先检查两个交点是否都落在图域内，三项超出图域，保留为空。以最后达标采样为规则，求各读数允许的步长区间并取交集。初次测试把限制下端的泵浦写为图 5 的 0.1，代回边界发现实际为 1，已修正测试，区间不变。[原文对照](../directions/control/BROADBAND_GRID_COMPARISON.md) · [逐项结果](../directions/control/results/broadband-grid-20261215/comparison.csv)
+
 ## 只有一条噪声曲线偏离时，怎样查公式
 
 [干涉仪图 4](../directions/control/QND_OPTICS_COMPARISON.md)的纵轴是相对于固定参考频率的振幅。把当地 SQL 换算为 γ 处的 SQL 后，五条实线 195 点全部达标。固定角虚线在最低点附近接近原图，在两侧却系统偏高。将式 (52) 的双曲函数改写为压缩和反压缩两个方向上的方差投影，101 点结果一致，仍有 87 点超差。应保留这条差异。计算滤波参数时，初稿注释混淆了失谐的单位，已按式中各腔自身半宽更正。用两个边带的相位还原角度，按模 π 计算的最大差小于 10⁻¹⁵ rad。[分曲线结果](../directions/control/results/qnd-optics-20261215/metrics.json)

@@ -2232,6 +2232,76 @@
       "metrics_path": "directions/control/results/w-loss-bounds-20261215/metrics.json",
       "run_path": "directions/control/results/w-loss-bounds-20261215/run.json",
       "paper_reproduced": false
+    },
+    {
+      "id": "qec-dejmps-stopping",
+      "direction": "qec",
+      "title": "纠缠提纯的停止条件",
+      "summary": "双方固定十轮的留存率之比不超过 3.273340。初始保真度为 0.55、首次达到 0.90 时为 1049.24 倍。",
+      "limitations": "正文未说明“约千倍”的停止条件，不能用等保真度比较代替图 2 的固定轮数。",
+      "metrics_path": "directions/qec/results/dejmps-stopping-20261215/metrics.json",
+      "run_path": "directions/qec/results/dejmps-stopping-20261215/run.json",
+      "paper_reproduced": false
+    },
+    {
+      "id": "qec-bbpssw-grid",
+      "direction": "qec",
+      "title": "图 1 的采样网格与对数裁切",
+      "summary": "折线解释了 DM 左端，D₀ 底边起点仍未匹配，重建共通过 113/114 个顶点。",
+      "limitations": "作者处理非正净率的方式未知，连续与折线两种判定分别保留。",
+      "metrics_path": "directions/qec/results/bbpssw-grid-20261215/metrics.json",
+      "run_path": "directions/qec/results/bbpssw-grid-20261215/run.json",
+      "paper_reproduced": false
+    },
+    {
+      "id": "control-bk-noise",
+      "direction": "control",
+      "title": "猫态传态的噪声与图心",
+      "summary": "两项保真度与正文一致，图 2b 中心约为 −0.270，计算为 −0.22053。",
+      "limitations": "在原模型下，中心读数的允许偏差至少要达到约 0.04938 才与保真度相容。",
+      "metrics_path": "directions/control/results/bk-noise-20261215/metrics.json",
+      "run_path": "directions/control/results/bk-noise-20261215/run.json",
+      "paper_reproduced": false
+    },
+    {
+      "id": "control-cirac-inputs",
+      "direction": "control",
+      "title": "腔间传输的输入态分布",
+      "summary": "等权输入吻合 50/150 点。两处读数分别要求平均激发占比至少为 0.93885、至多为 0.52366。",
+      "limitations": "在原演化与投影定义下，改变共同输入分布无法同时解释三条曲线。",
+      "metrics_path": "directions/control/results/cirac-inputs-20261215/metrics.json",
+      "run_path": "directions/control/results/cirac-inputs-20261215/run.json",
+      "paper_reproduced": false
+    },
+    {
+      "id": "control-neutral-modes",
+      "direction": "control",
+      "title": "中性原子门的共同波包",
+      "summary": "图 3B 在两种衰减下均为 0/8 点达标。T=100、N=2 时原图为 0.993573，正文衰减下条件存活得到 0.990540。",
+      "limitations": "共同目标波包的最优上界仍低于原图。",
+      "metrics_path": "directions/control/results/neutral-modes-20261215/metrics.json",
+      "run_path": "directions/control/results/neutral-modes-20261215/run.json",
+      "paper_reproduced": false
+    },
+    {
+      "id": "control-duan-paths",
+      "direction": "control",
+      "title": "多原子纠缠的概率上界",
+      "summary": "五原子纠缠概率上界为 0.00018，比正文低 0.00001。十原子例按正文精度吻合。",
+      "limitations": "任意独立同分布路径偏置都无法使两例的联合概率达到 10⁻¹⁰ 容差。",
+      "metrics_path": "directions/control/results/duan-paths-20261215/metrics.json",
+      "run_path": "directions/control/results/duan-paths-20261215/run.json",
+      "paper_reproduced": false
+    },
+    {
+      "id": "control-broadband-grid",
+      "direction": "control",
+      "title": "宽带传态的采样与频率换算",
+      "summary": "连续解仅 1/10 项与正文一致，原图能读出 7 项。式 (62) 得 0.50127，原文为 0.56。",
+      "limitations": "能同时符合 10 项的固定步长在 0.1 附近，原图无法确认该规则。",
+      "metrics_path": "directions/control/results/broadband-grid-20261215/metrics.json",
+      "run_path": "directions/control/results/broadband-grid-20261215/run.json",
+      "paper_reproduced": false
     }
   ]
 }
