@@ -789,6 +789,13 @@
       "environment": ".deps/bk98",
       "script": "scripts/w_state_loss.py",
       "scope": "计算四模单激发投影方差，比较完全可分、二分和有损测量边界，另以两组随机态和显式分块态检查适用区间。"
+    },
+    {
+      "id": "control-cpf-gate",
+      "direction": "control",
+      "environment": ".deps/bk98",
+      "script": "scripts/cpf_gate.py",
+      "scope": "核对三次反射的理想相位与原子复位，分别用时域方程、时间分箱和频域传递函数计算一次反射的时延、波包失配与损失。"
     }
   ]
 }

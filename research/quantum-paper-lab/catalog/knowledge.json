@@ -2961,6 +2961,19 @@
         "quantum-networks",
         "reproduction-methods"
       ]
+    },
+    {
+      "id": "photonic-cpf-comparison",
+      "path": "directions/control/PHOTONIC_CPF_COMPARISON.md",
+      "title": "Duan 与 Kimble 的腔辅助光子受控相位门",
+      "category": "implementation",
+      "summary": "核对三次反射的理想相位与原子复位，分别用时域方程、时间分箱和频域传递函数计算一次反射的时延、波包失配与损失。",
+      "topic_ids": [
+        "kimble-lab",
+        "cavity-qed",
+        "quantum-networks",
+        "reproduction-methods"
+      ]
     }
   ],
   "search_goal_groups": [
@@ -7312,7 +7325,8 @@
         "domains-comparison",
         "duan-comparison",
         "neutral-gates-comparison",
-        "w-state-comparison"
+        "w-state-comparison",
+        "photonic-cpf-comparison"
       ],
       "relations": [
         {
@@ -7639,6 +7653,11 @@
           "catalog": "runs",
           "id": "control-w-state-loss",
           "reason": "计算四模单激发投影方差，比较完全可分、二分和有损测量边界，另以两组随机态和显式分块态检查适用区间。"
+        },
+        {
+          "catalog": "runs",
+          "id": "control-cpf-gate",
+          "reason": "核对三次反射的理想相位与原子复位，分别用时域方程、时间分箱和频域传递函数计算一次反射的时延、波包失配与损失。"
         }
       ]
     },
@@ -8181,7 +8200,8 @@
         "domains-comparison",
         "duan-comparison",
         "neutral-gates-comparison",
-        "w-state-comparison"
+        "w-state-comparison",
+        "photonic-cpf-comparison"
       ],
       "relations": [
         {
@@ -9910,6 +9930,11 @@
           "catalog": "runs",
           "id": "control-w-state-loss",
           "reason": "计算四模单激发投影方差，比较完全可分、二分和有损测量边界，另以两组随机态和显式分块态检查适用区间。"
+        },
+        {
+          "catalog": "runs",
+          "id": "control-cpf-gate",
+          "reason": "核对三次反射的理想相位与原子复位，分别用时域方程、时间分箱和频域传递函数计算一次反射的时延、波包失配与损失。"
         }
       ]
     },
@@ -9947,7 +9972,8 @@
         "related-constrained-cavity-2026",
         "related-markov-interferometry-2026",
         "kimble-conditional-phase-shifts-1995",
-        "kimble-fulltext-status"
+        "kimble-fulltext-status",
+        "photonic-cpf-comparison"
       ],
       "relations": [
         {
@@ -10054,6 +10080,11 @@
           "catalog": "sources",
           "id": "kimble-publication-9zsaw-5h828",
           "reason": "驻波腔内两能级原子的光学双稳态。"
+        },
+        {
+          "catalog": "runs",
+          "id": "control-cpf-gate",
+          "reason": "核对三次反射的理想相位与原子复位，分别用时域方程、时间分箱和频域传递函数计算一次反射的时延、波包失配与损失。"
         }
       ]
     },
@@ -10105,7 +10136,8 @@
         "domains-comparison",
         "duan-comparison",
         "neutral-gates-comparison",
-        "w-state-comparison"
+        "w-state-comparison",
+        "photonic-cpf-comparison"
       ],
       "relations": [
         {
@@ -10307,6 +10339,11 @@
           "catalog": "runs",
           "id": "control-w-state-loss",
           "reason": "计算四模单激发投影方差，比较完全可分、二分和有损测量边界，另以两组随机态和显式分块态检查适用区间。"
+        },
+        {
+          "catalog": "runs",
+          "id": "control-cpf-gate",
+          "reason": "核对三次反射的理想相位与原子复位，分别用时域方程、时间分箱和频域传递函数计算一次反射的时延、波包失配与损失。"
         }
       ]
     },
@@ -15608,12 +15645,13 @@
       "title": "Scalable Photonic Quantum Computation through Cavity-Assisted Interactions",
       "url": "https://authors.library.caltech.edu/records/nn8yd-3em39",
       "version": "2004-03-26；article；2026-11-11 目录快照。",
-      "read_scope": "通读所列预印本全部正文、公式和图注，查看 Fig. 2；未另行核对正式版全部数值。",
+      "read_scope": "通读所列预印本全部正文、公式和图注，查看 Fig. 2；未另行核对正式版全部数值。2026-12-15 依据预印本 v1 复算式 (1) 与图 2。",
       "document_ids": [
         "kimble-bibliography",
         "kimble-lab",
         "kimble-photonic-gate-2004",
-        "kimble-reading-index"
+        "kimble-reading-index",
+        "photonic-cpf-comparison"
       ],
       "related_source_ids": [
         "kimble-author-feed"
@@ -15634,7 +15672,8 @@
       "reading_version": "quant-ph/0309187v1；2003-09-25",
       "reading_url": "https://arxiv.org/pdf/quant-ph/0309187v1",
       "reading_level": "full-main-text",
-      "reading_date": "2026-11-11"
+      "reading_date": "2026-11-11",
+      "paper_id": "doi:10.1103/PhysRevLett.92.127902"
     },
     {
       "id": "kimble-publication-q5t3w-8tq55",

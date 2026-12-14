@@ -4817,6 +4817,45 @@
         "control-w-state-loss"
       ],
       "implementation_summary": "图 2 三个极值吻合，图 3–12 的 311 个边界读数有 288 个达标，图 3–10 全部取点在容差内。"
+    },
+    {
+      "id": "doi:10.1103/PhysRevLett.92.127902",
+      "title": "Scalable Photonic Quantum Computation through Cavity-Assisted Interactions",
+      "authors": [
+        "L.-M. Duan",
+        "H. J. Kimble"
+      ],
+      "paper_url": "https://doi.org/10.1103/PhysRevLett.92.127902",
+      "reading_url": "https://arxiv.org/pdf/quant-ph/0309187v1",
+      "reading_version": "arXiv:quant-ph/0309187v1，2003-09-25",
+      "direction": "control",
+      "platform": "单原子光腔与顺序反射的偏振光子",
+      "role": "method",
+      "collection_status": "reference",
+      "reading_scope": "fulltext",
+      "implementation_status": "reference_run",
+      "paper_reproduced": false,
+      "code": [],
+      "author_code_status": "not_confirmed",
+      "reusable_part": "核对三次反射的理想相位与原子复位，分别用时域方程、时间分箱和频域传递函数计算一次反射的时延、波包失配与损失。",
+      "missing_conditions": "原文未列出实现中的衰减和归一细节。实验参数下的平均损失为 3.11808%，原文约 0.8%。事后改用四分之一衰减率可对齐图 2c，图 2b 仍有四点超差。",
+      "comparison_notes": "按预印本哈密顿量中相对衰减率计算，另列激发态振幅半衰减率。对照图 2c 的圆点，经验拟合单列。无训练和择优。",
+      "sources": [
+        {
+          "id": "arxiv:quant-ph/0309187",
+          "type": "preprint",
+          "url": "https://arxiv.org/pdf/quant-ph/0309187v1",
+          "version": "arXiv:quant-ph/0309187v1，2003-09-25",
+          "location": "式 (1)–(5)、图 2 与第 4 页实验参数"
+        }
+      ],
+      "document_ids": [
+        "photonic-cpf-comparison"
+      ],
+      "experiments": [
+        "control-cpf-gate"
+      ],
+      "implementation_summary": "式 (1) 四组输入和图 2a 三项时间读数达标，图 2b 保真度为 1/5，图 2c 损失概率为 0/5。"
     }
   ]
 }
