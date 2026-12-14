@@ -698,6 +698,41 @@
       "environment": ".deps/bk98",
       "script": "scripts/zhang_curves.py",
       "scope": "对照图 2–5 的压缩量、光学可见度及相位涨落曲线，比较第 IV D 节两种压缩量回推方法。"
+    },
+    {
+      "id": "qec-bdsw-hashing",
+      "direction": "qec",
+      "environment": "../control/.deps/bk98",
+      "script": "scripts/bdsw_hashing.py",
+      "scope": "以 Werner 对为输入，比对直接 hashing、标准递推和保留完整分布的改进递推。"
+    },
+    {
+      "id": "qec-bdsw-five",
+      "direction": "qec",
+      "environment": "../control/.deps/bk98",
+      "script": "scripts/bdsw_five.py",
+      "scope": "逐位比较表 3 和两种二元变换，穷举 1,024 个输入，检查恢复歧义和可逆性。"
+    },
+    {
+      "id": "qec-cat-capacity",
+      "direction": "qec",
+      "environment": "../control/.deps/bk98",
+      "script": "scripts/cat_capacity.py",
+      "scope": "保留内层综合征，计算可达率与零率阈值，核对表 I、注 [36]、图 8 和图 9。"
+    },
+    {
+      "id": "control-takeno-opo",
+      "direction": "control",
+      "environment": ".deps/bk98",
+      "script": "scripts/takeno_opo.py",
+      "scope": "计算两个相位涨落下的光谱，比较图 3、4 的曲线、色带和最优损耗。"
+    },
+    {
+      "id": "control-zhang-pump",
+      "direction": "control",
+      "environment": ".deps/bk98",
+      "script": "scripts/zhang_pump.py",
+      "scope": "用图 7 的损耗估算图 8、10，按式 (4) 对照图 15，并由图 10 和图 18 回推图 19。"
     }
   ]
 }

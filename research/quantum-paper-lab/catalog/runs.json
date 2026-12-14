@@ -1998,9 +1998,59 @@
       "direction": "control",
       "title": "Zhang 等连续变量传态图 2–5 的噪声与保真度",
       "summary": "图 2–5 首轮有 13/15 条理论曲线全线落在半线宽内。理想探测时保留正文的 99% 功率反射率，全部 7,111 个顶点通过。",
-      "limitations": "压缩量回推的传递函数未明列。泵浦功率扫描、频率相关通道增益和 EOM 串扰尚未完成。",
+      "limitations": "本项只覆盖固定光学参数及相位扫描，压缩量回推的传递函数未明列。",
       "metrics_path": "directions/control/results/zhang-curves-20261214/metrics.json",
       "run_path": "directions/control/results/zhang-curves-20261214/run.json",
+      "paper_reproduced": false
+    },
+    {
+      "id": "qec-bdsw-hashing",
+      "direction": "qec",
+      "title": "Bennett 等的纠缠提纯与单向 hashing",
+      "summary": "图 7–9 的 731 个有效点全部落在原图半线宽内，单向 hashing 的阈值为 0.810710375。",
+      "limitations": "仅验证产率与递推停止规则。",
+      "metrics_path": "directions/qec/results/bdsw-hashing-20261214/metrics.json",
+      "run_path": "directions/qec/results/bdsw-hashing-20261214/run.json",
+      "paper_reproduced": false
+    },
+    {
+      "id": "qec-bdsw-five",
+      "direction": "qec",
+      "title": "Bennett 等的五对纠错电路",
+      "summary": "图 18 电路与表 3 的 16 行完全吻合，原文矩阵有 2 行不符。",
+      "limitations": "式 (77) 与图 18 的差异尚无勘误确认。原文未给完整搜索顺序与预算，未重跑电路搜索。",
+      "metrics_path": "directions/qec/results/bdsw-five-20261214/metrics.json",
+      "run_path": "directions/qec/results/bdsw-five-20261214/run.json",
+      "paper_reproduced": false
+    },
+    {
+      "id": "qec-cat-capacity",
+      "direction": "qec",
+      "title": "DiVincenzo、Shor 与 Smolin 的猫码阈值",
+      "summary": "表 I 的 15 行和图 9 的 43 项全部吻合，内 5 外 5 阈值为 0.809438577。",
+      "limitations": "注 [36] 内 3 外 5 的阈值超差。图 8 有 245/1,259 点在半线宽外。",
+      "metrics_path": "directions/qec/results/cat-capacity-20261214/metrics.json",
+      "run_path": "directions/qec/results/cat-capacity-20261214/run.json",
+      "paper_reproduced": false
+    },
+    {
+      "id": "control-takeno-opo",
+      "direction": "control",
+      "title": "Takeno 等的相位涨落与压缩光谱",
+      "summary": "图 3 按印刷式通过 78/588 点。换算为角频率后通过 588/588 点，图 4 色带边界通过 5,367/5,367 点。",
+      "limitations": "频率单位和黑线寻优时的损耗条件不明确，缺八组实测损耗。3.9° 无损极限超差。",
+      "metrics_path": "directions/control/results/takeno-opo-20261214/metrics.json",
+      "run_path": "directions/control/results/takeno-opo-20261214/run.json",
+      "paper_reproduced": false
+    },
+    {
+      "id": "control-zhang-pump",
+      "direction": "control",
+      "title": "Zhang 等连续变量传态的泵浦与增益扫描",
+      "summary": "图 15 首轮通过 11/189 点，统一使用探测前增益后通过 189/189 点。",
+      "limitations": "图 8、10 缺逐点损耗，图 19 两组预测无法在同一条件下吻合。",
+      "metrics_path": "directions/control/results/zhang-pump-20261214/metrics.json",
+      "run_path": "directions/control/results/zhang-pump-20261214/run.json",
       "paper_reproduced": false
     }
   ]

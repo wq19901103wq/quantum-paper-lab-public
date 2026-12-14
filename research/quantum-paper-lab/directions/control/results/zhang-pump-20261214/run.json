@@ -1,0 +1,36 @@
+{
+  "experiment": {
+    "id": "control-zhang-pump",
+    "direction": "control",
+    "script": "scripts/zhang_pump.py"
+  },
+  "status": "passed",
+  "exit_code": 0,
+  "elapsed_seconds": 0.6372698750346899,
+  "command": [
+    "python3",
+    "scripts/zhang_pump.py",
+    "--output",
+    "results/zhang-pump-20261214/metrics.json"
+  ],
+  "additional_commands": [],
+  "timestamp_utc": "2026-12-14T10:23:38.993740+00:00",
+  "environment": {
+    "python": "3.11.15",
+    "machine": "arm64",
+    "packages": {
+      "numpy": "1.26.4",
+      "scipy": "1.12.0",
+      "matplotlib": "3.7.2"
+    }
+  },
+  "sha256": {
+    "scripts/zhang_pump.py": "c8d4142c991b0a477857a4957a2dee28a95f5c1767dc3e699d1a44ad9c830cfc",
+    "scripts/opo_spectrum.py": "75b2f5f6fd8ac3f1adb103accf291ed81c7c3367907c7002d401494e1da8ddcb",
+    "scripts/zhang_teleport.py": "0cceade1a18d72a356044d47e617698ba315ec5976f1d5bdc46255753fb80b4b",
+    "scripts/zhang_curves.py": "057fd83e776cf967caf0a9a5f296e59cb853e44746faa83498112307fc43eeb4",
+    "tests/test_zhang_pump.py": "6158e64529e1f5afa1fe09be644d9c51e650c18d99c9d00fa29fe0227c68f12e",
+    "results/zhang-pump-20261214/protocol.md": "d5dc9b9794309a6c3ab5aa99b3441298826f894a5e53a55e0aef1d6b831615df",
+    "results/zhang-pump-20261214/vertices.csv": "574b16c18784cfd0ef5325ece025e61a0d9f993134275256213a13a99800f3df"
+  }
+}

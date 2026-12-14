@@ -1,11 +1,11 @@
 # 纠错与神经解码：逐篇实现状态
 
-55 项运行记录；完整复现 2 篇。共享基线运行不代表论文方法已实现。
+58 项运行记录；完整复现 2 篇。共享基线运行不代表论文方法已实现。
 
 ![纠错与神经解码的论文任务与评测路径](figures/papers.svg)
 
 由总仓库 scripts/render_catalog.py 生成；修改 catalog/papers.json 后重新生成。
-清单 SHA256：`3ec3c45060011f0b2a299bee4766f0d9cb83b2816f6f1e4af98ed17b06caaf83`
+清单 SHA256：`64983dee0dced75ca444ed372e9483fcc8fbac155c7d0009429a394b1204bae1`
 
 ## Learning high-accuracy error decoding for quantum processors
 
@@ -498,3 +498,58 @@
 
 - [arXiv:1204.4221v1，2012-04-18](https://arxiv.org/pdf/1204.4221v1)：第 III–V 节，表 I 和图 4–7
 - [arXiv v1 源包](https://arxiv.org/src/1204.4221v1)：图 5–7 的矢量原图
+
+## Mixed State Entanglement and Quantum Error Correction
+
+[论文](https://arxiv.org/abs/quant-ph/9604024) · `arxiv:quant-ph/9604024`
+
+平台：独立 Bell 对、理想双侧操作与单向 hashing。材料：正文摘录。收录：参考库。角色：method。
+
+当前状态：**参考实现已运行**。图 7–9 的 731 个有效点全部落在原图半线宽内，单向 hashing 的阈值为 0.810710375。图 18 电路与表 3 的 16 行完全吻合，原文矩阵有 2 行不符。
+
+运行记录：
+
+- [Bennett 等的纠缠提纯与单向 hashing](results/bdsw-hashing-20261214/metrics.json)：图 7–9 的 731 个有效点全部落在原图半线宽内，单向 hashing 的阈值为 0.810710375。 限制：仅验证产率与递推停止规则。
+- [Bennett 等的五对纠错电路](results/bdsw-five-20261214/metrics.json)：图 18 电路与表 3 的 16 行完全吻合，原文矩阵有 2 行不符。 限制：式 (77) 与图 18 的差异尚无勘误确认。原文未给完整搜索顺序与预算，未重跑电路搜索。
+
+可复用源码：
+
+- 现有材料中尚未确认对应源码；下列工具建议仍需选定版本和验证，不表示作者提供了实现。
+
+可实现部分：以 Werner 对为输入，比对直接 hashing、标准递推和保留完整分布的改进递推。逐位比较表 3 和两种二元变换，穷举 1,024 个输入，检查恢复歧义和可逆性。
+
+缺少的条件：式 (77) 与图 18 的差异尚无勘误确认。原文未给完整搜索顺序与预算，未重跑电路搜索。
+
+比较方式与限制：以直接 hashing 和标准递推为基线，分别比较投料后的净产率与五对电路的完整输出。
+
+来源与版本：
+
+- [arXiv:quant-ph/9604024v2，1996-08-08](https://arxiv.org/pdf/quant-ph/9604024v2)：第 28–32、37、58–64 页，图 7–9、18、表 3 和式 (77)、(78)
+- [arXiv v2 源包](https://arxiv.org/src/quant-ph/9604024v2)：EPP30.tex 和图 7–9、18
+
+## Quantum Channel Capacity of Very Noisy Channels
+
+[论文](https://arxiv.org/abs/quant-ph/9706061) · `arxiv:quant-ph/9706061`
+
+平台：独立退极化信道和单层、两层猫码。材料：正文摘录。收录：参考库。角色：method。
+
+当前状态：**参考实现已运行**。表 I 的 15 行和图 9 的 43 项全部吻合，内 5 外 5 阈值为 0.809438577。
+
+运行记录：
+
+- [DiVincenzo、Shor 与 Smolin 的猫码阈值](results/cat-capacity-20261214/metrics.json)：表 I 的 15 行和图 9 的 43 项全部吻合，内 5 外 5 阈值为 0.809438577。 限制：注 [36] 内 3 外 5 的阈值超差。图 8 有 245/1,259 点在半线宽外。
+
+可复用源码：
+
+- 现有材料中尚未确认对应源码；下列工具建议仍需选定版本和验证，不表示作者提供了实现。
+
+可实现部分：保留内层综合征，计算可达率与零率阈值，核对表 I、注 [36]、图 8 和图 9。
+
+缺少的条件：注 [36] 内 3 外 5 的阈值超差。图 8 有 245/1,259 点在半线宽外。
+
+比较方式与限制：以直接 hashing 为基线。报告可达率下界，分开比较临界保真度和固定输入保真度下的传输率。
+
+来源与版本：
+
+- [arXiv:quant-ph/9706061v3，1998-11-03](https://arxiv.org/pdf/quant-ph/9706061v3)：第 17–19、24、25、30、31 页，式 (38)–(43)、表 I、图 8、9 和注 [36]
+- [arXiv v3 源包](https://arxiv.org/src/quant-ph/9706061v3)：表 I 与图 8、9 的矢量原图

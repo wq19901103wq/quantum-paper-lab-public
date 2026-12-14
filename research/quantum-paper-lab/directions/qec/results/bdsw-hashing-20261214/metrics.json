@@ -1,0 +1,589 @@
+{
+  "paper": "C. H. Bennett, D. P. DiVincenzo, J. A. Smolin, W. K. Wootters, Phys. Rev. A 54, 3824 (1996)",
+  "paper_id": "quant-ph/9604024",
+  "section": "3.2.1, 3.2.3, Figs. 7-9",
+  "protocol_file": "results/bdsw-hashing-20261214/protocol.md",
+  "items": [
+    {
+      "id": "threshold_hashing",
+      "description": "Hashing onset singlet fraction F for Werner states",
+      "reference": "Sec. 3.2.3 text; same root as companion BBPSSW eq. (8)",
+      "paper": 0.8107,
+      "calculated": 0.8107103750847684,
+      "delta": 1.0375084768421416e-05,
+      "tolerance": 5e-05,
+      "pass": true
+    },
+    {
+      "id": "recurrence_keep_F05",
+      "description": "Acceptance probability one round at F = 1/2 (lower bound 5/9)",
+      "reference": "companion BBPSSW erratum",
+      "paper": 0.5555555555555556,
+      "calculated": 0.5555555555555555,
+      "delta": -1.1102230246251565e-16,
+      "tolerance": 1e-12,
+      "pass": true
+    },
+    {
+      "id": "recurrence_Fp_F05",
+      "description": "New singlet fraction after one round at F = 1/2 (fixed point)",
+      "reference": null,
+      "paper": 0.5,
+      "calculated": 0.5000000000000001,
+      "delta": 1.1102230246251565e-16,
+      "tolerance": 1e-12,
+      "pass": true
+    },
+    {
+      "id": "recurrence_Fp_F075",
+      "description": "New singlet fraction after one standard round at F = 3/4",
+      "reference": "companion bbpssw test value (41,9,1,1)/52",
+      "paper": 0.7884615384615384,
+      "calculated": 0.7884615384615384,
+      "delta": 0.0,
+      "tolerance": 1e-12,
+      "pass": true
+    },
+    {
+      "id": "full_plain_F075_singlet",
+      "description": "Plain recurrence singlet at F = 3/4",
+      "reference": "companion modified spectrum (41,9,1,1)/52",
+      "paper": 0.7884615384615384,
+      "calculated": 0.7884615384615383,
+      "delta": -1.1102230246251565e-16,
+      "tolerance": 1e-12,
+      "pass": true
+    },
+    {
+      "id": "full_improved_F075_spectrum",
+      "description": "Improved (Bx) recurrence spectrum F = 3/4 in Bell order SINGLET,PHIP,PHIM,PSIP",
+      "reference": "companion bbpssw test spectrum",
+      "paper": [
+        41.0,
+        9.0,
+        1.0,
+        1.0
+      ],
+      "calculated": [
+        40.99999999999999,
+        8.999999999999998,
+        0.9999999999999999,
+        0.9999999999999999
+      ],
+      "delta": 7.105427357601002e-15,
+      "tolerance": 1e-09,
+      "pass": true
+    },
+    {
+      "id": "full_keep_F075",
+      "description": "Full acceptance probability at F = 3/4",
+      "reference": "companion bbpssw test value",
+      "paper": 0.7222222222222222,
+      "calculated": 0.7222222222222223,
+      "delta": 1.1102230246251565e-16,
+      "tolerance": 1e-12,
+      "pass": true
+    },
+    {
+      "id": "d0_formula_F0.6",
+      "description": "Direct hashing yield identity D0 = 1 - S(rho_F)",
+      "reference": "Sec. 3.2.3 hashing rate formula",
+      "paper": -0.6049355947431313,
+      "calculated": -0.6049355947431312,
+      "delta": 1.1102230246251565e-16,
+      "tolerance": 1e-09,
+      "pass": true
+    },
+    {
+      "id": "d0_clamped_F0.6",
+      "description": "Clamped direct hashing yield",
+      "reference": "see separate EPS anchors",
+      "paper": null,
+      "calculated": 0.0,
+      "delta": null,
+      "tolerance": null,
+      "pass": null
+    },
+    {
+      "id": "d0_formula_F0.8",
+      "description": "Direct hashing yield identity D0 = 1 - S(rho_F)",
+      "reference": "Sec. 3.2.3 hashing rate formula",
+      "paper": -0.0389205950315934,
+      "calculated": -0.0389205950315934,
+      "delta": 0.0,
+      "tolerance": 1e-09,
+      "pass": true
+    },
+    {
+      "id": "d0_clamped_F0.8",
+      "description": "Clamped direct hashing yield",
+      "reference": "see separate EPS anchors",
+      "paper": null,
+      "calculated": 0.0,
+      "delta": null,
+      "tolerance": null,
+      "pass": null
+    },
+    {
+      "id": "d0_formula_F0.9",
+      "description": "Direct hashing yield identity D0 = 1 - S(rho_F)",
+      "reference": "Sec. 3.2.3 hashing rate formula",
+      "paper": 0.37250815633860335,
+      "calculated": 0.37250815633860324,
+      "delta": -1.1102230246251565e-16,
+      "tolerance": 1e-09,
+      "pass": true
+    },
+    {
+      "id": "d0_clamped_F0.9",
+      "description": "Clamped direct hashing yield",
+      "reference": "see separate EPS anchors",
+      "paper": null,
+      "calculated": 0.37250815633860324,
+      "delta": null,
+      "tolerance": null,
+      "pass": null
+    },
+    {
+      "id": "composite_standard_F0.6",
+      "description": "standard recurrence -> hashing net yield",
+      "reference": "companion BBPSSW archived value (identical kernel)",
+      "paper": 3.093e-05,
+      "calculated": 3.092686855096975e-05,
+      "delta": -3.131449030249311e-09,
+      "tolerance": 1e-06,
+      "pass": true
+    },
+    {
+      "id": "composite_standard_F0.6_rounds",
+      "description": "standard recurrence -> hashing optimal switch round",
+      "reference": "companion BBPSSW archived rounds",
+      "paper": 8,
+      "calculated": 8,
+      "delta": 0.0,
+      "tolerance": 0.0,
+      "pass": true
+    },
+    {
+      "id": "composite_standard_F0.8",
+      "description": "standard recurrence -> hashing net yield",
+      "reference": "companion BBPSSW archived value (identical kernel)",
+      "paper": 0.04027361,
+      "calculated": 0.04027360548540607,
+      "delta": -4.514593934801248e-09,
+      "tolerance": 1e-06,
+      "pass": true
+    },
+    {
+      "id": "composite_standard_F0.8_rounds",
+      "description": "standard recurrence -> hashing optimal switch round",
+      "reference": "companion BBPSSW archived rounds",
+      "paper": 1,
+      "calculated": 1,
+      "delta": 0.0,
+      "tolerance": 0.0,
+      "pass": true
+    },
+    {
+      "id": "composite_standard_F0.9",
+      "description": "standard recurrence -> hashing net yield",
+      "reference": "companion BBPSSW archived value (identical kernel)",
+      "paper": 0.37250816,
+      "calculated": 0.37250815633860324,
+      "delta": -3.6613967413501314e-09,
+      "tolerance": 1e-06,
+      "pass": true
+    },
+    {
+      "id": "composite_standard_F0.9_rounds",
+      "description": "standard recurrence -> hashing optimal switch round",
+      "reference": "companion BBPSSW archived rounds",
+      "paper": 0,
+      "calculated": 0,
+      "delta": 0.0,
+      "tolerance": 0.0,
+      "pass": true
+    },
+    {
+      "id": "composite_full_F0.6",
+      "description": "full recurrence -> hashing net yield",
+      "reference": "companion BBPSSW archived value (identical kernel)",
+      "paper": 0.00200807,
+      "calculated": 0.0020080680901672964,
+      "delta": -1.909832703442249e-09,
+      "tolerance": 1e-06,
+      "pass": true
+    },
+    {
+      "id": "composite_full_F0.6_rounds",
+      "description": "full recurrence -> hashing optimal switch round",
+      "reference": "companion BBPSSW archived rounds",
+      "paper": 5,
+      "calculated": 5,
+      "delta": 0.0,
+      "tolerance": 0.0,
+      "pass": true
+    },
+    {
+      "id": "composite_full_F0.8",
+      "description": "full recurrence -> hashing net yield",
+      "reference": "companion BBPSSW archived value (identical kernel)",
+      "paper": 0.09318941,
+      "calculated": 0.09318941041848877,
+      "delta": 4.1848877141426044e-10,
+      "tolerance": 1e-06,
+      "pass": true
+    },
+    {
+      "id": "composite_full_F0.8_rounds",
+      "description": "full recurrence -> hashing optimal switch round",
+      "reference": "companion BBPSSW archived rounds",
+      "paper": 1,
+      "calculated": 1,
+      "delta": 0.0,
+      "tolerance": 0.0,
+      "pass": true
+    },
+    {
+      "id": "composite_full_F0.9",
+      "description": "full recurrence -> hashing net yield",
+      "reference": "companion BBPSSW archived value (identical kernel)",
+      "paper": 0.37250816,
+      "calculated": 0.37250815633860324,
+      "delta": -3.6613967413501314e-09,
+      "tolerance": 1e-06,
+      "pass": true
+    },
+    {
+      "id": "composite_full_F0.9_rounds",
+      "description": "full recurrence -> hashing optimal switch round",
+      "reference": "companion BBPSSW archived rounds",
+      "paper": 0,
+      "calculated": 0,
+      "delta": 0.0,
+      "tolerance": 0.0,
+      "pass": true
+    }
+  ],
+  "threshold": {
+    "doc": 0.8107,
+    "calculated": 0.8107103750847684,
+    "delta": 1.0375084768421416e-05,
+    "tolerance": 5e-05
+  },
+  "comparison_csv": "comparison.csv",
+  "reference_csv": "reference.csv",
+  "figures": {
+    "7_Fprime": {
+      "anchors": 101,
+      "within": 101,
+      "outside": 0,
+      "worst": {
+        "figure": 7,
+        "curve": "Fprime",
+        "x": "1276",
+        "y": "1304",
+        "F": 0.5,
+        "paper": 0.4995366079703429,
+        "calculated": 0.5,
+        "delta": 0.000463392029657117,
+        "dx": 0.0,
+        "dy": 0.5000000000000293,
+        "half_width": 6,
+        "outside": false,
+        "passed": true
+      }
+    },
+    "7_retained": {
+      "anchors": 101,
+      "within": 101,
+      "outside": 0,
+      "worst": {
+        "figure": 7,
+        "curve": "retained",
+        "x": "1951",
+        "y": "1304",
+        "F": 1.0,
+        "paper": 0.4995366079703429,
+        "calculated": 0.5,
+        "delta": 0.000463392029657117,
+        "dx": 0.0,
+        "dy": 0.5000000000000293,
+        "half_width": 6,
+        "outside": false,
+        "passed": true
+      }
+    },
+    "7_identity": {
+      "anchors": 101,
+      "within": 101,
+      "outside": 0,
+      "worst": {
+        "figure": 7,
+        "curve": "identity",
+        "x": "1276",
+        "y": "1304",
+        "F": 0.5,
+        "paper": 0.4995366079703429,
+        "calculated": 0.5,
+        "delta": 0.000463392029657117,
+        "dx": 0.0,
+        "dy": 0.5000000000000293,
+        "half_width": 4,
+        "outside": false,
+        "passed": true
+      }
+    },
+    "8_DH": {
+      "anchors": 50,
+      "within": 50,
+      "outside": 0,
+      "worst": {
+        "figure": 8,
+        "curve": "DH",
+        "x": "1647",
+        "y": "1651",
+        "F": 0.87,
+        "paper": 0.23696248856358645,
+        "calculated": 0.23651668987826047,
+        "delta": -0.00044579868532598765,
+        "dx": 0.35999999999989996,
+        "dy": -0.48725796306130453,
+        "half_width": 4,
+        "outside": false,
+        "passed": true
+      }
+    },
+    "8_DM": {
+      "anchors": 50,
+      "within": 50,
+      "outside": 0,
+      "worst": {
+        "figure": 8,
+        "curve": "DM",
+        "x": "1202",
+        "y": "1862",
+        "F": 0.74,
+        "paper": 0.04391582799634035,
+        "calculated": 0.04346557013429921,
+        "delta": -0.00045025786204113544,
+        "dx": -0.2800000000002001,
+        "dy": -0.49213184321096104,
+        "half_width": 4,
+        "outside": false,
+        "passed": true
+      }
+    },
+    "8_DR": {
+      "anchors": 50,
+      "within": 50,
+      "outside": 0,
+      "worst": {
+        "figure": 8,
+        "curve": "DR",
+        "x": "1647",
+        "y": "1651",
+        "F": 0.87,
+        "paper": 0.23696248856358645,
+        "calculated": 0.23651668987826047,
+        "delta": -0.00044579868532598765,
+        "dx": 0.35999999999989996,
+        "dy": -0.48725796306130453,
+        "half_width": 4,
+        "outside": false,
+        "passed": true
+      }
+    },
+    "8_E": {
+      "anchors": 50,
+      "within": 50,
+      "outside": 0,
+      "worst": {
+        "figure": 8,
+        "curve": "E",
+        "x": "1065",
+        "y": "1637",
+        "F": 0.7,
+        "paper": 0.24977127172918573,
+        "calculated": 0.2502249116110703,
+        "delta": 0.00045363988188457105,
+        "dx": -0.40000000000009095,
+        "dy": 0.49582839089983616,
+        "half_width": 4,
+        "outside": false,
+        "passed": true
+      }
+    },
+    "8_DCS": {
+      "anchors": 6,
+      "within": 6,
+      "outside": 1,
+      "worst": {
+        "figure": 8,
+        "curve": "DCS",
+        "x": "2024",
+        "y": "1347",
+        "F": 0.98,
+        "paper": 0.515096065873742,
+        "calculated": 0.5154156218351702,
+        "delta": 0.0003195559614281862,
+        "dx": 0.4399999999998272,
+        "dy": 0.3492746658410075,
+        "half_width": 4,
+        "outside": false,
+        "passed": true
+      }
+    },
+    "8_BKL": {
+      "anchors": 50,
+      "within": 50,
+      "outside": 0,
+      "worst": {
+        "figure": 8,
+        "curve": "BKL",
+        "x": "1784",
+        "y": "1210",
+        "F": 0.91,
+        "paper": 0.6404391582799634,
+        "calculated": 0.6400000000000001,
+        "delta": -0.00043915827996332535,
+        "dx": 0.4800000000000182,
+        "dy": -0.4799999999999146,
+        "half_width": 4,
+        "outside": false,
+        "passed": true
+      }
+    },
+    "9_DH": {
+      "anchors": 19,
+      "within": 19,
+      "outside": 1,
+      "worst": {
+        "figure": 9,
+        "curve": "DH",
+        "x": "1950",
+        "y": "571",
+        "F": 0.91,
+        "paper": 0.41897344249415985,
+        "calculated": 0.4208835578709931,
+        "delta": 0.0019101153768332213,
+        "dx": 0.2553083629761659,
+        "dy": 0.49149565862061234,
+        "half_width": 6,
+        "outside": false,
+        "passed": true
+      }
+    },
+    "9_DM": {
+      "anchors": 41,
+      "within": 41,
+      "outside": 1,
+      "worst": {
+        "figure": 9,
+        "curve": "DM",
+        "x": "1950",
+        "y": "571",
+        "F": 0.91,
+        "paper": 0.41897344249415985,
+        "calculated": 0.4208835578709931,
+        "delta": 0.0019101153768332213,
+        "dx": 0.2553083629761659,
+        "dy": 0.49149565862061234,
+        "half_width": 6,
+        "outside": false,
+        "passed": true
+      }
+    },
+    "9_DR": {
+      "anchors": 41,
+      "within": 41,
+      "outside": 1,
+      "worst": {
+        "figure": 9,
+        "curve": "DR",
+        "x": "1950",
+        "y": "571",
+        "F": 0.91,
+        "paper": 0.41897344249415985,
+        "calculated": 0.4208835578709931,
+        "delta": 0.0019101153768332213,
+        "dx": 0.2553083629761659,
+        "dy": 0.49149565862061234,
+        "half_width": 6,
+        "outside": false,
+        "passed": true
+      }
+    },
+    "9_DCS": {
+      "anchors": 6,
+      "within": 6,
+      "outside": 1,
+      "worst": {
+        "figure": 9,
+        "curve": "DCS",
+        "x": "2015",
+        "y": "777",
+        "F": 0.95,
+        "paper": 0.06226044474448564,
+        "calculated": 0.06200881282143711,
+        "delta": -0.00025163192304852866,
+        "dx": -0.5997635334774714,
+        "dy": -0.4375899201329259,
+        "half_width": 6,
+        "outside": false,
+        "passed": true
+      }
+    },
+    "9_E": {
+      "anchors": 41,
+      "within": 41,
+      "outside": 1,
+      "worst": {
+        "figure": 9,
+        "curve": "E",
+        "x": "1637",
+        "y": "582",
+        "F": 0.76,
+        "paper": 0.37842017004318923,
+        "calculated": 0.37671574830114885,
+        "delta": -0.001704421742040385,
+        "dx": -0.5948609457057046,
+        "dy": -0.487772551873208,
+        "half_width": 6,
+        "outside": false,
+        "passed": true
+      }
+    },
+    "9_BKL": {
+      "anchors": 24,
+      "within": 24,
+      "outside": 1,
+      "worst": {
+        "figure": 9,
+        "curve": "BKL",
+        "x": "1983",
+        "y": "512",
+        "F": 0.93,
+        "paper": 0.7233104820557726,
+        "calculated": 0.7200000000000002,
+        "delta": -0.0033104820557724457,
+        "dx": 0.07391287142809233,
+        "dy": -0.49567488790036573,
+        "half_width": 6,
+        "outside": false,
+        "passed": true
+      }
+    }
+  },
+  "paper_reproduced": false,
+  "summary": {
+    "reference_present": 22,
+    "reference_passed": 22,
+    "all_reference_pass": true,
+    "paper_reproduced": false,
+    "section_formulas_pass": true,
+    "threshold_pass": true,
+    "composite_consistent_with_companion": true
+  },
+  "scope": "Werner asymptotic rates and original EPS anchors, excluding finite blocks."
+}

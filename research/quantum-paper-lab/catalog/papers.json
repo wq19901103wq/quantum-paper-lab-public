@@ -4329,8 +4329,8 @@
       "paper_reproduced": false,
       "code": [],
       "author_code_status": "not_confirmed",
-      "reusable_part": "从光学参数计算单位增益下的方差和保真度，分别比较 Bob 输出与 Victor 探测结果。对照图 2–5 的压缩量、光学可见度及相位涨落曲线，比较第 IV D 节两种压缩量回推方法。",
-      "missing_conditions": "压缩量回推的传递函数未明列。泵浦功率扫描、频率相关通道增益和 EOM 串扰尚未完成。",
+      "reusable_part": "从光学参数计算单位增益下的方差和保真度，分别比较 Bob 输出与 Victor 探测结果。对照图 2–5 的压缩量、光学可见度及相位涨落曲线，比较第 IV D 节两种压缩量回推方法。用图 7 的损耗估算图 8、10，按式 (4) 对照图 15，并由图 10 和图 18 回推图 19。",
+      "missing_conditions": "图 8、10 缺逐点损耗，图 19 两组预测无法在同一条件下吻合。压缩量回推的传递函数未明列。频率相关通道增益和 EOM 串扰尚未完成。",
       "comparison_notes": "原文经典基线为无纠缠传态。分开报告理论预测和实验汇总值的换算。",
       "sources": [
         {
@@ -4338,21 +4338,21 @@
           "type": "journal",
           "url": "https://authors.library.caltech.edu/records/bvfk2-97t92",
           "version": "Physical Review A 67, 033802 (2003)",
-          "location": "正式版第 3–5 页图 2–5、第 12 页输出噪声和保真度"
+          "location": "正式版第 3–5、7、8、12–14 页，理论曲线、泵浦、增益和保真度"
         },
         {
           "id": "arxiv:quant-ph/0207076",
           "type": "preprint",
           "url": "https://arxiv.org/pdf/quant-ph/0207076v1",
           "version": "arXiv:quant-ph/0207076v1，2002-07-11",
-          "location": "第 II A、II B、IV D 节，图 2–5"
+          "location": "第 II A、II B、III、IV 节，图 2–5、7、8、10、15、18、19"
         },
         {
           "id": "arxiv-source:quant-ph/0207076",
           "type": "preprint-source",
           "url": "https://arxiv.org/src/quant-ph/0207076v1",
           "version": "arXiv v1 源包",
-          "location": "QToflightbeams.tex 及图 2–5 的 EPS 文件"
+          "location": "QToflightbeams.tex 及图 2–5、7、8、10、15、18、19 的 EPS 文件"
         }
       ],
       "document_ids": [
@@ -4360,9 +4360,155 @@
       ],
       "experiments": [
         "control-zhang-teleport",
-        "control-zhang-curves"
+        "control-zhang-curves",
+        "control-zhang-pump"
       ],
-      "implementation_summary": "给定压缩和反压缩量，Bob 输出保真度 0.686184、噪声 2.82094 dB 均与第 IV D 节一致。图 2–5 首轮有 13/15 条理论曲线全线落在半线宽内。理想探测时保留正文的 99% 功率反射率，全部 7,111 个顶点通过。"
+      "implementation_summary": "给定压缩和反压缩量，Bob 输出保真度 0.686184、噪声 2.82094 dB 均与第 IV D 节一致。图 2–5 首轮有 13/15 条理论曲线全线落在半线宽内。理想探测时保留正文的 99% 功率反射率，全部 7,111 个顶点通过。图 15 首轮通过 11/189 点，统一使用探测前增益后通过 189/189 点。"
+    },
+    {
+      "id": "arxiv:quant-ph/9604024",
+      "title": "Mixed State Entanglement and Quantum Error Correction",
+      "authors": [
+        "Charles H. Bennett",
+        "David P. DiVincenzo",
+        "John A. Smolin",
+        "William K. Wootters"
+      ],
+      "paper_url": "https://arxiv.org/abs/quant-ph/9604024",
+      "reading_url": "https://arxiv.org/pdf/quant-ph/9604024v2",
+      "reading_version": "arXiv:quant-ph/9604024v2，1996-08-08",
+      "direction": "qec",
+      "platform": "独立 Bell 对、理想双侧操作与单向 hashing",
+      "role": "method",
+      "collection_status": "reference",
+      "reading_scope": "fulltext-excerpts",
+      "implementation_status": "reference_run",
+      "paper_reproduced": false,
+      "code": [],
+      "author_code_status": "not_confirmed",
+      "reusable_part": "以 Werner 对为输入，比对直接 hashing、标准递推和保留完整分布的改进递推。逐位比较表 3 和两种二元变换，穷举 1,024 个输入，检查恢复歧义和可逆性。",
+      "missing_conditions": "式 (77) 与图 18 的差异尚无勘误确认。原文未给完整搜索顺序与预算，未重跑电路搜索。",
+      "comparison_notes": "以直接 hashing 和标准递推为基线，分别比较投料后的净产率与五对电路的完整输出。",
+      "sources": [
+        {
+          "id": "arxiv:quant-ph/9604024",
+          "type": "preprint",
+          "url": "https://arxiv.org/pdf/quant-ph/9604024v2",
+          "version": "arXiv:quant-ph/9604024v2，1996-08-08",
+          "location": "第 28–32、37、58–64 页，图 7–9、18、表 3 和式 (77)、(78)"
+        },
+        {
+          "id": "arxiv-source:quant-ph/9604024",
+          "type": "preprint-source",
+          "url": "https://arxiv.org/src/quant-ph/9604024v2",
+          "version": "arXiv v2 源包",
+          "location": "EPP30.tex 和图 7–9、18"
+        }
+      ],
+      "document_ids": [
+        "bdsw-hashing-comparison",
+        "bdsw-five-comparison"
+      ],
+      "experiments": [
+        "qec-bdsw-hashing",
+        "qec-bdsw-five"
+      ],
+      "implementation_summary": "图 7–9 的 731 个有效点全部落在原图半线宽内，单向 hashing 的阈值为 0.810710375。图 18 电路与表 3 的 16 行完全吻合，原文矩阵有 2 行不符。"
+    },
+    {
+      "id": "arxiv:quant-ph/9706061",
+      "title": "Quantum Channel Capacity of Very Noisy Channels",
+      "authors": [
+        "David P. DiVincenzo",
+        "Peter W. Shor",
+        "John A. Smolin"
+      ],
+      "paper_url": "https://arxiv.org/abs/quant-ph/9706061",
+      "reading_url": "https://arxiv.org/pdf/quant-ph/9706061v3",
+      "reading_version": "arXiv:quant-ph/9706061v3，1998-11-03",
+      "direction": "qec",
+      "platform": "独立退极化信道和单层、两层猫码",
+      "role": "method",
+      "collection_status": "reference",
+      "reading_scope": "fulltext-excerpts",
+      "implementation_status": "reference_run",
+      "paper_reproduced": false,
+      "code": [],
+      "author_code_status": "not_confirmed",
+      "reusable_part": "保留内层综合征，计算可达率与零率阈值，核对表 I、注 [36]、图 8 和图 9。",
+      "missing_conditions": "注 [36] 内 3 外 5 的阈值超差。图 8 有 245/1,259 点在半线宽外。",
+      "comparison_notes": "以直接 hashing 为基线。报告可达率下界，分开比较临界保真度和固定输入保真度下的传输率。",
+      "sources": [
+        {
+          "id": "arxiv:quant-ph/9706061",
+          "type": "preprint",
+          "url": "https://arxiv.org/pdf/quant-ph/9706061v3",
+          "version": "arXiv:quant-ph/9706061v3，1998-11-03",
+          "location": "第 17–19、24、25、30、31 页，式 (38)–(43)、表 I、图 8、9 和注 [36]"
+        },
+        {
+          "id": "arxiv-source:quant-ph/9706061",
+          "type": "preprint-source",
+          "url": "https://arxiv.org/src/quant-ph/9706061v3",
+          "version": "arXiv v3 源包",
+          "location": "表 I 与图 8、9 的矢量原图"
+        }
+      ],
+      "document_ids": [
+        "cat-capacity-comparison"
+      ],
+      "experiments": [
+        "qec-cat-capacity"
+      ],
+      "implementation_summary": "表 I 的 15 行和图 9 的 43 项全部吻合，内 5 外 5 阈值为 0.809438577。"
+    },
+    {
+      "id": "arxiv:quant-ph/0702139",
+      "title": "Observation of -9 dB quadrature squeezing with improvement of phase stability in homodyne measurement",
+      "authors": [
+        "Yuishi Takeno",
+        "Mitsuyoshi Yukawa",
+        "Hidehiro Yonezawa",
+        "Akira Furusawa"
+      ],
+      "paper_url": "https://arxiv.org/abs/quant-ph/0702139",
+      "reading_url": "https://arxiv.org/pdf/quant-ph/0702139v1",
+      "reading_version": "arXiv:quant-ph/0702139v1，2007-02-14",
+      "direction": "control",
+      "platform": "阈下光学参量振荡器和零拍探测",
+      "role": "method",
+      "collection_status": "reference",
+      "reading_scope": "fulltext-excerpts",
+      "implementation_status": "reference_run",
+      "paper_reproduced": false,
+      "code": [],
+      "author_code_status": "not_confirmed",
+      "reusable_part": "计算两个相位涨落下的光谱，比较图 3、4 的曲线、色带和最优损耗。",
+      "missing_conditions": "频率单位和黑线寻优时的损耗条件不明确，缺八组实测损耗。3.9° 无损极限超差。",
+      "comparison_notes": "分别计算印刷式和角频率形式，比较有无电路噪声的结果。实验数据换算单列。",
+      "sources": [
+        {
+          "id": "arxiv:quant-ph/0702139",
+          "type": "preprint",
+          "url": "https://arxiv.org/pdf/quant-ph/0702139v1",
+          "version": "arXiv:quant-ph/0702139v1，2007-02-14",
+          "location": "第 1–4 页，式 (1)–(4)、图 2–4"
+        },
+        {
+          "id": "arxiv-source:quant-ph/0702139",
+          "type": "preprint-source",
+          "url": "https://arxiv.org/src/quant-ph/0702139v1",
+          "version": "arXiv v1 源包",
+          "location": "OptExp_9dB_rev.tex、ppd3.eps 和 levels8.eps"
+        }
+      ],
+      "document_ids": [
+        "takeno-opo-comparison"
+      ],
+      "experiments": [
+        "control-takeno-opo"
+      ],
+      "implementation_summary": "图 3 按印刷式通过 78/588 点。换算为角频率后通过 588/588 点，图 4 色带边界通过 5,367/5,367 点。"
     }
   ]
 }

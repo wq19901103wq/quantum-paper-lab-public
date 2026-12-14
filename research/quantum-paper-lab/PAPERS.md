@@ -1,6 +1,6 @@
 # 逐篇实现清单
 
-共 52 篇，184 项运行记录（含本地模拟与分析）；完整复现 2 篇。
+共 55 篇，189 项运行记录（含本地模拟与分析）；完整复现 2 篇。
 
 查跨方向的论文、方法和原文，可打开 [AI × 量子计算逐篇书目](docs/AI_QUANTUM_PAPERS.md)。本表按实现登记统计。
 
@@ -12,15 +12,15 @@
 | --- | ---: | --- |
 | [原子重排](directions/rearrangement/PAPERS.md) | 10 | 30 项运行记录；完整复现 0 篇 |
 | [成像、光镊生成与读出](directions/imaging-readout/PAPERS.md) | 7 | 30 项运行记录；完整复现 0 篇 |
-| [实验控制与自动优化](directions/control/PAPERS.md) | 18 | 65 项运行记录；完整复现 0 篇 |
-| [纠错与神经解码](directions/qec/PAPERS.md) | 15 | 55 项运行记录；完整复现 2 篇 |
+| [实验控制与自动优化](directions/control/PAPERS.md) | 19 | 67 项运行记录；完整复现 0 篇 |
+| [纠错与神经解码](directions/qec/PAPERS.md) | 17 | 58 项运行记录；完整复现 2 篇 |
 | [编译与调度](directions/compilation/PAPERS.md) | 2 | 4 项运行记录；完整复现 0 篇 |
 
 状态分布：
 
 - 配套基线已运行：5 篇。
 - 作者工程部分已运行：16 篇。
-- 参考实现已运行：23 篇。
+- 参考实现已运行：26 篇。
 - 尚缺实现条件：4 篇。
 - 背景与综述：2 篇。
 - 论文复现已核对：2 篇。
@@ -210,4 +210,9 @@
 - [Fujii 与 Nakajima 图 5 中栏的记忆容量](directions/control/results/fujii-middle-20261214/metrics.json)：短时记忆达标 54/66 点，奇偶校验达标 14/66 点。仅 V = 5 的短时记忆整线达标。 限制：缺少作者逐实例数据，热图数值由颜色反推。同条件下中栏和右栏的读数有差异。
 - [Cirac 等图 3 的有损腔间传输](directions/control/results/cirac-loss-1997-20261214/metrics.json)：按正文损耗演化，接收概率仅 3/150 点落在原图半线宽内。 限制：原文未写明图 3 的保真度定义。改变损耗约定的对照只用于诊断。
 - [Zhang 等连续变量传态的输出保真度](directions/control/results/zhang-teleport-2003-20261214/metrics.json)：给定压缩和反压缩量，Bob 输出保真度 0.686184、噪声 2.82094 dB 均与第 IV D 节一致。 限制：该项直接采用论文给出的压缩量，只计算固定输入下的预测和初步取点。
-- [Zhang 等连续变量传态图 2–5 的噪声与保真度](directions/control/results/zhang-curves-20261214/metrics.json)：图 2–5 首轮有 13/15 条理论曲线全线落在半线宽内。理想探测时保留正文的 99% 功率反射率，全部 7,111 个顶点通过。 限制：压缩量回推的传递函数未明列。泵浦功率扫描、频率相关通道增益和 EOM 串扰尚未完成。
+- [Zhang 等连续变量传态图 2–5 的噪声与保真度](directions/control/results/zhang-curves-20261214/metrics.json)：图 2–5 首轮有 13/15 条理论曲线全线落在半线宽内。理想探测时保留正文的 99% 功率反射率，全部 7,111 个顶点通过。 限制：本项只覆盖固定光学参数及相位扫描，压缩量回推的传递函数未明列。
+- [Bennett 等的纠缠提纯与单向 hashing](directions/qec/results/bdsw-hashing-20261214/metrics.json)：图 7–9 的 731 个有效点全部落在原图半线宽内，单向 hashing 的阈值为 0.810710375。 限制：仅验证产率与递推停止规则。
+- [Bennett 等的五对纠错电路](directions/qec/results/bdsw-five-20261214/metrics.json)：图 18 电路与表 3 的 16 行完全吻合，原文矩阵有 2 行不符。 限制：式 (77) 与图 18 的差异尚无勘误确认。原文未给完整搜索顺序与预算，未重跑电路搜索。
+- [DiVincenzo、Shor 与 Smolin 的猫码阈值](directions/qec/results/cat-capacity-20261214/metrics.json)：表 I 的 15 行和图 9 的 43 项全部吻合，内 5 外 5 阈值为 0.809438577。 限制：注 [36] 内 3 外 5 的阈值超差。图 8 有 245/1,259 点在半线宽外。
+- [Takeno 等的相位涨落与压缩光谱](directions/control/results/takeno-opo-20261214/metrics.json)：图 3 按印刷式通过 78/588 点。换算为角频率后通过 588/588 点，图 4 色带边界通过 5,367/5,367 点。 限制：频率单位和黑线寻优时的损耗条件不明确，缺八组实测损耗。3.9° 无损极限超差。
+- [Zhang 等连续变量传态的泵浦与增益扫描](directions/control/results/zhang-pump-20261214/metrics.json)：图 15 首轮通过 11/189 点，统一使用探测前增益后通过 189/189 点。 限制：图 8、10 缺逐点损耗，图 19 两组预测无法在同一条件下吻合。

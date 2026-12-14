@@ -1,0 +1,90 @@
+{
+  "scope": "quant-ph/9604024v2, Figure 18, Table 3, Eqs. (77)-(78)",
+  "paper_reproduced": false,
+  "training_steps": 0,
+  "inputs": 1024,
+  "circuit_unique": 1024,
+  "affine_unique": 1024,
+  "implementations_equal": 512,
+  "inverse_recovered": 1024,
+  "affine_inverse_recovered": 1024,
+  "table": {
+    "figure18": {
+      "final_matches": 16,
+      "measurement_matches": 16
+    },
+    "eq77_78": {
+      "final_matches": 14,
+      "measurement_matches": 14
+    }
+  },
+  "recovery": {
+    "figure18": {
+      "unique_syndromes": 16,
+      "ambiguous_syndromes": 0,
+      "recovered": 16
+    },
+    "eq77_78": {
+      "unique_syndromes": 14,
+      "ambiguous_syndromes": 2,
+      "recovered": 12
+    }
+  },
+  "operations": {
+    "paper_operations": 12,
+    "layers": 12,
+    "elementary_gates": 14,
+    "bxor": 7
+  },
+  "mismatches": [
+    {
+      "i": "2",
+      "implementation": "eq77_78",
+      "initial": "0100000000",
+      "expected_final": "0100000101",
+      "actual_final": "0100000011",
+      "expected_measurement": "0011",
+      "actual_measurement": "0001",
+      "final_match": false,
+      "measurement_match": false
+    },
+    {
+      "i": "4",
+      "implementation": "eq77_78",
+      "initial": "1100000000",
+      "expected_final": "1101000101",
+      "actual_final": "1101000011",
+      "expected_measurement": "1011",
+      "actual_measurement": "1001",
+      "final_match": false,
+      "measurement_match": false
+    }
+  ],
+  "matrix_differences": [
+    {
+      "row": 8,
+      "column": 2,
+      "paper": 0,
+      "circuit": 1
+    },
+    {
+      "row": 9,
+      "column": 2,
+      "paper": 1,
+      "circuit": 0
+    }
+  ],
+  "circuit_derived_matrix": [
+    "1000010100",
+    "0110000010",
+    "0010000010",
+    "1001000110",
+    "0000010010",
+    "0010111110",
+    "0000010100",
+    "0100011010",
+    "0000000010",
+    "0001101001"
+  ],
+  "diagnostic_amended_equal": 1024
+}

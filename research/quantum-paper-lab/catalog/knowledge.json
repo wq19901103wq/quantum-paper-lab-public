@@ -2833,10 +2833,55 @@
       "path": "directions/control/ZHANG_TELEPORT_COMPARISON.md",
       "title": "Zhang 等连续变量传态的输出保真度",
       "category": "implementation",
-      "summary": "从光学参数计算单位增益下的方差和保真度，分别比较 Bob 输出与 Victor 探测结果。对照图 2–5 的压缩量、光学可见度及相位涨落曲线，比较第 IV D 节两种压缩量回推方法。",
+      "summary": "从光学参数计算单位增益下的方差和保真度，分别比较 Bob 输出与 Victor 探测结果。对照图 2–5 的压缩量、光学可见度及相位涨落曲线，比较第 IV D 节两种压缩量回推方法。用图 7 的损耗估算图 8、10，按式 (4) 对照图 15，并由图 10 和图 18 回推图 19。",
       "topic_ids": [
         "kimble-lab",
         "quantum-networks",
+        "reproduction-methods"
+      ]
+    },
+    {
+      "id": "bdsw-hashing-comparison",
+      "path": "directions/qec/BDSW_HASHING_COMPARISON.md",
+      "title": "Bennett 等的纠缠提纯与单向 hashing",
+      "category": "implementation",
+      "summary": "以 Werner 对为输入，比对直接 hashing、标准递推和保留完整分布的改进递推。",
+      "topic_ids": [
+        "noise-qec",
+        "reproduction-methods"
+      ]
+    },
+    {
+      "id": "bdsw-five-comparison",
+      "path": "directions/qec/BDSW_FIVE_COMPARISON.md",
+      "title": "Bennett 等的五对纠错电路",
+      "category": "implementation",
+      "summary": "逐位比较表 3 和两种二元变换，穷举 1,024 个输入，检查恢复歧义和可逆性。",
+      "topic_ids": [
+        "noise-qec",
+        "reproduction-methods"
+      ]
+    },
+    {
+      "id": "cat-capacity-comparison",
+      "path": "directions/qec/CAT_CAPACITY_COMPARISON.md",
+      "title": "DiVincenzo、Shor 与 Smolin 的猫码阈值",
+      "category": "implementation",
+      "summary": "保留内层综合征，计算可达率与零率阈值，核对表 I、注 [36]、图 8 和图 9。",
+      "topic_ids": [
+        "noise-qec",
+        "reproduction-methods"
+      ]
+    },
+    {
+      "id": "takeno-opo-comparison",
+      "path": "directions/control/TAKENO_OPO_COMPARISON.md",
+      "title": "Takeno 等的相位涨落与压缩光谱",
+      "category": "implementation",
+      "summary": "计算两个相位涨落下的光谱，比较图 3、4 的曲线、色带和最优损耗。",
+      "topic_ids": [
+        "quantum-squeezing",
+        "quantum-control",
         "reproduction-methods"
       ]
     }
@@ -6282,7 +6327,10 @@
         "qec-on-new-data",
         "qec-error-rate-comparability",
         "qec-chip-transfer",
-        "mek-comparison"
+        "mek-comparison",
+        "bdsw-hashing-comparison",
+        "bdsw-five-comparison",
+        "cat-capacity-comparison"
       ],
       "relations": [
         {
@@ -6439,6 +6487,21 @@
           "catalog": "runs",
           "id": "qec-dejmps-basin",
           "reason": "按第 8 页式 (10) 扫描 Bell 分布，核对首轮四比特门和边界不变性。"
+        },
+        {
+          "catalog": "runs",
+          "id": "qec-bdsw-hashing",
+          "reason": "以 Werner 对为输入，比对直接 hashing、标准递推和保留完整分布的改进递推。"
+        },
+        {
+          "catalog": "runs",
+          "id": "qec-bdsw-five",
+          "reason": "逐位比较表 3 和两种二元变换，穷举 1,024 个输入，检查恢复歧义和可逆性。"
+        },
+        {
+          "catalog": "runs",
+          "id": "qec-cat-capacity",
+          "reason": "保留内层综合征，计算可达率与零率阈值，核对表 I、注 [36]、图 8 和图 9。"
         }
       ]
     },
@@ -6868,7 +6931,8 @@
         "k-agents-synthetic-comparison",
         "spin-tuning-comparison",
         "kimble-lab",
-        "moon-autodot-sim-comparison"
+        "moon-autodot-sim-comparison",
+        "takeno-opo-comparison"
       ],
       "relations": [
         {
@@ -6975,6 +7039,11 @@
           "catalog": "sources",
           "id": "kimble-publication-fd5kb-hsd21",
           "reason": "原子运动与可逆光物质接口，保留与里德堡控制不同的物理模型。"
+        },
+        {
+          "catalog": "runs",
+          "id": "control-takeno-opo",
+          "reason": "计算两个相位涨落下的光谱，比较图 3、4 的曲线、色带和最优损耗。"
         }
       ]
     },
@@ -7132,7 +7201,11 @@
         "mek-comparison",
         "fujii-middle-comparison",
         "cirac-loss-comparison",
-        "zhang-teleport-comparison"
+        "zhang-teleport-comparison",
+        "bdsw-hashing-comparison",
+        "bdsw-five-comparison",
+        "cat-capacity-comparison",
+        "takeno-opo-comparison"
       ],
       "relations": [
         {
@@ -7394,6 +7467,31 @@
           "catalog": "runs",
           "id": "control-zhang-curves",
           "reason": "对照图 2–5 的压缩量、光学可见度及相位涨落曲线，比较第 IV D 节两种压缩量回推方法。"
+        },
+        {
+          "catalog": "runs",
+          "id": "qec-bdsw-hashing",
+          "reason": "以 Werner 对为输入，比对直接 hashing、标准递推和保留完整分布的改进递推。"
+        },
+        {
+          "catalog": "runs",
+          "id": "qec-bdsw-five",
+          "reason": "逐位比较表 3 和两种二元变换，穷举 1,024 个输入，检查恢复歧义和可逆性。"
+        },
+        {
+          "catalog": "runs",
+          "id": "qec-cat-capacity",
+          "reason": "保留内层综合征，计算可达率与零率阈值，核对表 I、注 [36]、图 8 和图 9。"
+        },
+        {
+          "catalog": "runs",
+          "id": "control-takeno-opo",
+          "reason": "计算两个相位涨落下的光谱，比较图 3、4 的曲线、色带和最优损耗。"
+        },
+        {
+          "catalog": "runs",
+          "id": "control-zhang-pump",
+          "reason": "用图 7 的损耗估算图 8、10，按式 (4) 对照图 15，并由图 10 和图 18 回推图 19。"
         }
       ]
     },
@@ -9624,6 +9722,11 @@
           "catalog": "runs",
           "id": "control-zhang-curves",
           "reason": "对照图 2–5 的压缩量、光学可见度及相位涨落曲线，比较第 IV D 节两种压缩量回推方法。"
+        },
+        {
+          "catalog": "runs",
+          "id": "control-zhang-pump",
+          "reason": "用图 7 的损耗估算图 8、10，按式 (4) 对照图 15，并由图 10 和图 18 回推图 19。"
         }
       ]
     },
@@ -9980,6 +10083,11 @@
           "catalog": "runs",
           "id": "control-zhang-curves",
           "reason": "对照图 2–5 的压缩量、光学可见度及相位涨落曲线，比较第 IV D 节两种压缩量回推方法。"
+        },
+        {
+          "catalog": "runs",
+          "id": "control-zhang-pump",
+          "reason": "用图 7 的损耗估算图 8、10，按式 (4) 对照图 15，并由图 10 和图 18 回推图 19。"
         }
       ]
     },
@@ -10371,7 +10479,8 @@
         "related-markov-interferometry-2026",
         "related-frequency-beamsplitter-2025",
         "kimble-neoclassical-light-2009",
-        "kimble-fulltext-status"
+        "kimble-fulltext-status",
+        "takeno-opo-comparison"
       ],
       "relations": [
         {
@@ -10463,6 +10572,11 @@
           "catalog": "sources",
           "id": "kimble-publication-g12w3-bj761",
           "reason": "耦合系统的简正模与压缩态产生。"
+        },
+        {
+          "catalog": "runs",
+          "id": "control-takeno-opo",
+          "reason": "计算两个相位涨落下的光谱，比较图 3、4 的曲线、色带和最优损耗。"
         }
       ]
     },
@@ -15592,7 +15706,7 @@
       "title": "Quantum teleportation of light beams",
       "url": "https://authors.library.caltech.edu/records/bvfk2-97t92",
       "version": "2003-03；article；2026-11-11 目录快照。",
-      "read_scope": "选读正式版和预印本第 II A、II B、IV D 节，核对图 2–5 和预印本源包的对应曲线。",
+      "read_scope": "选读正式版和预印本第 II A、II B、III、IV 节，核对图 2–5、7、8、10、15、18、19 和预印本源图。",
       "document_ids": [
         "kimble-bibliography",
         "kimble-lab",
@@ -23307,6 +23421,84 @@
         "role": "main",
         "pages": 10,
         "sha256": "99971a54c0ca10e8865507cc5fdd93a0729c05f4c370f4f22635c326ada26956"
+      }
+    },
+    {
+      "id": "arxiv:quant-ph/9604024",
+      "kind": "research-paper",
+      "title": "Mixed State Entanglement and Quantum Error Correction",
+      "authors": [
+        "Charles H. Bennett",
+        "David P. DiVincenzo",
+        "John A. Smolin",
+        "William K. Wootters"
+      ],
+      "url": "https://arxiv.org/abs/quant-ph/9604024",
+      "read_scope": "选读第 28–32、37、58–64 页，图 7–9、18、表 3 和式 (77)、(78)，对照同版源包。",
+      "paper_id": "arxiv:quant-ph/9604024",
+      "document_ids": [
+        "bdsw-hashing-comparison",
+        "bdsw-five-comparison"
+      ],
+      "version": "arXiv:quant-ph/9604024v2，1996-08-08",
+      "reading_level": "selected-sections",
+      "reading_url": "https://arxiv.org/pdf/quant-ph/9604024v2",
+      "reading_date": "2026-12-14",
+      "reading_file": {
+        "role": "main",
+        "pages": 82,
+        "sha256": "425cdf3207761ede8d8e87d1b64194e9cbfa99dbf7007200d520f725096c9e3a"
+      }
+    },
+    {
+      "id": "arxiv:quant-ph/9706061",
+      "kind": "research-paper",
+      "title": "Quantum Channel Capacity of Very Noisy Channels",
+      "authors": [
+        "David P. DiVincenzo",
+        "Peter W. Shor",
+        "John A. Smolin"
+      ],
+      "url": "https://arxiv.org/abs/quant-ph/9706061",
+      "read_scope": "选读第 17–19、24、25、30、31 页，式 (38)–(43)、表 I、图 8、9 和注 [36]，对照同版源包。",
+      "paper_id": "arxiv:quant-ph/9706061",
+      "document_ids": [
+        "cat-capacity-comparison"
+      ],
+      "version": "arXiv:quant-ph/9706061v3，1998-11-03",
+      "reading_level": "selected-sections",
+      "reading_url": "https://arxiv.org/pdf/quant-ph/9706061v3",
+      "reading_date": "2026-12-14",
+      "reading_file": {
+        "role": "main",
+        "pages": 31,
+        "sha256": "ef2c0745231cbc8001cd9472a70c7a50c31c70951ca7578d96a4a2813ebc0b19"
+      }
+    },
+    {
+      "id": "arxiv:quant-ph/0702139",
+      "kind": "research-paper",
+      "title": "Observation of -9 dB quadrature squeezing with improvement of phase stability in homodyne measurement",
+      "authors": [
+        "Yuishi Takeno",
+        "Mitsuyoshi Yukawa",
+        "Hidehiro Yonezawa",
+        "Akira Furusawa"
+      ],
+      "url": "https://arxiv.org/abs/quant-ph/0702139",
+      "read_scope": "选读第 1–4 页，式 (1)–(4)、图 2–4，对照同版源包。",
+      "paper_id": "arxiv:quant-ph/0702139",
+      "document_ids": [
+        "takeno-opo-comparison"
+      ],
+      "version": "arXiv:quant-ph/0702139v1，2007-02-14",
+      "reading_level": "selected-sections",
+      "reading_url": "https://arxiv.org/pdf/quant-ph/0702139v1",
+      "reading_date": "2026-12-14",
+      "reading_file": {
+        "role": "main",
+        "pages": 4,
+        "sha256": "f1fa5102619ef8f33829eb5c1d711e6f7ce25ece781da997d3336b820071df48"
       }
     }
   ],
