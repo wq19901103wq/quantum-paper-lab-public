@@ -2974,6 +2974,30 @@
         "quantum-networks",
         "reproduction-methods"
       ]
+    },
+    {
+      "id": "qnd-optics-comparison",
+      "path": "directions/control/QND_OPTICS_COMPARISON.md",
+      "title": "Kimble 等的量子无损干涉仪",
+      "category": "implementation",
+      "summary": "比较四种方案的功率与最低幅度，对照原图量子噪声谱、两腔失谐和半宽，用上下边带相位还原滤波角。",
+      "topic_ids": [
+        "kimble-lab",
+        "quantum-squeezing",
+        "reproduction-methods"
+      ]
+    },
+    {
+      "id": "boozer-laser-comparison",
+      "path": "directions/control/BOOZER_LASER_COMPARISON.md",
+      "title": "Boozer 等的单原子激光",
+      "category": "implementation",
+      "summary": "比较两种腔长的四能级稳态和半经典基线，扫描泵浦失谐，检验真空拉比分裂。",
+      "topic_ids": [
+        "kimble-lab",
+        "cavity-qed",
+        "reproduction-methods"
+      ]
     }
   ],
   "search_goal_groups": [
@@ -7326,7 +7350,9 @@
         "duan-comparison",
         "neutral-gates-comparison",
         "w-state-comparison",
-        "photonic-cpf-comparison"
+        "photonic-cpf-comparison",
+        "qnd-optics-comparison",
+        "boozer-laser-comparison"
       ],
       "relations": [
         {
@@ -7658,6 +7684,16 @@
           "catalog": "runs",
           "id": "control-cpf-gate",
           "reason": "核对三次反射的理想相位与原子复位，分别用时域方程、时间分箱和频域传递函数计算一次反射的时延、波包失配与损失。"
+        },
+        {
+          "catalog": "runs",
+          "id": "control-qnd-optics",
+          "reason": "比较四种方案的功率与最低幅度，对照原图量子噪声谱、两腔失谐和半宽，用上下边带相位还原滤波角。"
+        },
+        {
+          "catalog": "runs",
+          "id": "control-boozer-laser",
+          "reason": "比较两种腔长的四能级稳态和半经典基线，扫描泵浦失谐，检验真空拉比分裂。"
         }
       ]
     },
@@ -8201,7 +8237,9 @@
         "duan-comparison",
         "neutral-gates-comparison",
         "w-state-comparison",
-        "photonic-cpf-comparison"
+        "photonic-cpf-comparison",
+        "qnd-optics-comparison",
+        "boozer-laser-comparison"
       ],
       "relations": [
         {
@@ -9935,6 +9973,16 @@
           "catalog": "runs",
           "id": "control-cpf-gate",
           "reason": "核对三次反射的理想相位与原子复位，分别用时域方程、时间分箱和频域传递函数计算一次反射的时延、波包失配与损失。"
+        },
+        {
+          "catalog": "runs",
+          "id": "control-qnd-optics",
+          "reason": "比较四种方案的功率与最低幅度，对照原图量子噪声谱、两腔失谐和半宽，用上下边带相位还原滤波角。"
+        },
+        {
+          "catalog": "runs",
+          "id": "control-boozer-laser",
+          "reason": "比较两种腔长的四能级稳态和半经典基线，扫描泵浦失谐，检验真空拉比分裂。"
         }
       ]
     },
@@ -9973,7 +10021,8 @@
         "related-markov-interferometry-2026",
         "kimble-conditional-phase-shifts-1995",
         "kimble-fulltext-status",
-        "photonic-cpf-comparison"
+        "photonic-cpf-comparison",
+        "boozer-laser-comparison"
       ],
       "relations": [
         {
@@ -10085,6 +10134,11 @@
           "catalog": "runs",
           "id": "control-cpf-gate",
           "reason": "核对三次反射的理想相位与原子复位，分别用时域方程、时间分箱和频域传递函数计算一次反射的时延、波包失配与损失。"
+        },
+        {
+          "catalog": "runs",
+          "id": "control-boozer-laser",
+          "reason": "比较两种腔长的四能级稳态和半经典基线，扫描泵浦失谐，检验真空拉比分裂。"
         }
       ]
     },
@@ -10739,7 +10793,8 @@
         "takeno-opo-comparison",
         "dense-coding-comparison",
         "broadband-comparison",
-        "domains-comparison"
+        "domains-comparison",
+        "qnd-optics-comparison"
       ],
       "relations": [
         {
@@ -10851,6 +10906,11 @@
           "catalog": "runs",
           "id": "control-domains",
           "reason": "传播放大和损耗噪声，计算相干态传态保真度与位移宇称，分别优化 CHSH 关联量和给定先验下的平均保真度。"
+        },
+        {
+          "catalog": "runs",
+          "id": "control-qnd-optics",
+          "reason": "比较四种方案的功率与最低幅度，对照原图量子噪声谱、两腔失谐和半宽，用上下边带相位还原滤波角。"
         }
       ]
     },
@@ -15451,12 +15511,13 @@
       "title": "Comparison of theory and experiment for a one-atom laser in a regime of strong coupling",
       "url": "https://authors.library.caltech.edu/records/bdsa7-fyz36",
       "version": "2004-08；article；2026-11-11 目录快照。",
-      "read_scope": "通读全部 19 页、§§I–VI、Eqs. 1–17、Figs. 1–14，并查看图页。PDF 首页署期 2018-10-30，与 arXiv 修订日期分开。所读 v2 与 Caltech 接受稿文件摘要不同，未逐页比较接受稿及 PRA 正式版；Eq. 1/15/16 的下标和 Fig. 4/12 图注差异记录在笔记中。Figs. 12–14 沿用 2003 实验数据，多能级模型仅近似比较。",
+      "read_scope": "通读全部 19 页、§§I–VI、Eqs. 1–17、Figs. 1–14，并查看图页。PDF 首页署期 2018-10-30，与 arXiv 修订日期分开。所读 v2 与 Caltech 接受稿文件摘要不同，未逐页比较接受稿及 PRA 正式版；Eq. 1/15/16 的下标和 Fig. 4/12 图注差异记录在笔记中。Figs. 12–14 沿用 2003 实验数据，多能级模型仅近似比较。2026-12-15 依据预印本 v2 对照式 (1)–(10)、图 1、7、8、10。",
       "document_ids": [
         "kimble-bibliography",
         "kimble-lab",
         "kimble-one-atom-laser-theory-2004",
-        "kimble-reading-index"
+        "kimble-reading-index",
+        "boozer-laser-comparison"
       ],
       "related_source_ids": [
         "kimble-author-feed",
@@ -15481,7 +15542,8 @@
       "reading_version": "quant-ph/0309133v2；2004-05-26",
       "reading_url": "https://arxiv.org/pdf/quant-ph/0309133v2",
       "reading_level": "full-main-text",
-      "reading_date": "2026-11-11"
+      "reading_date": "2026-11-11",
+      "paper_id": "doi:10.1103/PhysRevA.70.023814"
     },
     {
       "id": "kimble-publication-vpd8r-7tm37",
@@ -16278,14 +16340,15 @@
       "title": "Conversion of conventional gravitational-wave interferometers into quantum nondemolition interferometers by modifying their input and/or output optics",
       "url": "https://authors.library.caltech.edu/records/e57k4-bb344",
       "version": "2002-01-15；article；2026-11-11 目录快照。",
-      "read_scope": "通读 v2 正文 §§I–VIII、附录 A–C、公式与全部图注；参考文献查相关条目，未逐式重推。PDF 作者拼作 Vyatchanin，authors 保留目录快照 Vyatchanim。Eq. 121 的 ε* 数值与分量、后文及 Table II 不一致，未确认正式勘误。",
+      "read_scope": "通读 v2 正文 §§I–VIII、附录 A–C、公式与全部图注；参考文献查相关条目，未逐式重推。PDF 作者拼作 Vyatchanin，authors 保留目录快照 Vyatchanim。Eq. 121 的 ε* 数值与分量、后文及 Table II 不一致，未确认正式勘误。2026-12-15 依据预印本 v2 对照表 II、图 4、10、12–14。",
       "document_ids": [
         "kimble-bibliography",
         "kimble-lab",
         "kimble-qnd-interferometers-2002",
         "kimble-reading-index",
         "kimble-visual-guide",
-        "kimble-resources"
+        "kimble-resources",
+        "qnd-optics-comparison"
       ],
       "related_source_ids": [
         "kimble-author-feed"
@@ -16309,7 +16372,8 @@
       "reading_level": "full-main-text",
       "reading_version": "arXiv:gr-qc/0008026v2（2001-09-03），33 页；2026-11-14 通读。正式发表 2002-01-15；PRD 正式排版版 KIMprd02.pdf 已取得，尚未逐页阅读或比较。",
       "reading_url": "https://arxiv.org/abs/gr-qc/0008026v2",
-      "file_scope": "已取得 arXiv v2 PDF 与可检索正文；未将其混入 Caltech 文件清单。arXiv 列有 TeX 入口，本轮未下载或执行；作者代码及原始曲线数组未确认。"
+      "file_scope": "已取得 arXiv v2 PDF 与可检索正文；未将其混入 Caltech 文件清单。arXiv 列有 TeX 入口，本轮未下载或执行；作者代码及原始曲线数组未确认。",
+      "paper_id": "doi:10.1103/PhysRevD.65.022002"
     },
     {
       "id": "kimble-publication-q95pd-e6x87",

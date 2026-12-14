@@ -4856,6 +4856,90 @@
         "control-cpf-gate"
       ],
       "implementation_summary": "式 (1) 四组输入和图 2a 三项时间读数达标，图 2b 保真度为 1/5，图 2c 损失概率为 0/5。"
+    },
+    {
+      "id": "doi:10.1103/PhysRevD.65.022002",
+      "title": "Conversion of conventional gravitational-wave interferometers into quantum nondemolition interferometers by modifying their input and/or output optics",
+      "authors": [
+        "H. J. Kimble",
+        "Yuri Levin",
+        "Andrey B. Matsko",
+        "Kip S. Thorne",
+        "Sergey P. Vyatchanin"
+      ],
+      "paper_url": "https://doi.org/10.1103/PhysRevD.65.022002",
+      "reading_url": "https://arxiv.org/pdf/gr-qc/0008026v2",
+      "reading_version": "arXiv:gr-qc/0008026v2，2001-09-03",
+      "direction": "control",
+      "platform": "引力波干涉仪与双滤波腔",
+      "role": "method",
+      "collection_status": "reference",
+      "reading_scope": "fulltext",
+      "implementation_status": "reference_run",
+      "paper_reproduced": false,
+      "code": [],
+      "author_code_status": "not_confirmed",
+      "reusable_part": "比较四种方案的功率与最低幅度，对照原图量子噪声谱、两腔失谐和半宽，用上下边带相位还原滤波角。",
+      "missing_conditions": "图 4 固定角虚线只有 14/101 点达标。按式 (52) 和主轴投影计算得出一致的结果，未确定原图与公式差距的原因。",
+      "comparison_notes": "按表 II 取有效损失 0.01，图 4 用无损条件。区分当地 SQL 和固定频率的 SQL。无训练和择优。",
+      "sources": [
+        {
+          "id": "arxiv:gr-qc/0008026",
+          "type": "preprint",
+          "url": "https://arxiv.org/pdf/gr-qc/0008026v2",
+          "version": "arXiv:gr-qc/0008026v2，2001-09-03",
+          "location": "表 II、图 4、10、12–14"
+        }
+      ],
+      "document_ids": [
+        "qnd-optics-comparison"
+      ],
+      "experiments": [
+        "control-qnd-optics"
+      ],
+      "implementation_summary": "表 II 四行达标，五幅图共 1,173/1,260 点达标。图 10 和图 12–14 所比曲线全部达标。"
+    },
+    {
+      "id": "doi:10.1103/PhysRevA.70.023814",
+      "title": "Comparison of theory and experiment for a one-atom laser in a regime of strong coupling",
+      "authors": [
+        "A. D. Boozer",
+        "A. Boca",
+        "J. R. Buck",
+        "J. McKeever",
+        "H. J. Kimble"
+      ],
+      "paper_url": "https://doi.org/10.1103/PhysRevA.70.023814",
+      "reading_url": "https://arxiv.org/pdf/quant-ph/0309133v2",
+      "reading_version": "arXiv:quant-ph/0309133v2，2004-05-26",
+      "direction": "control",
+      "platform": "单原子四能级光腔",
+      "role": "method",
+      "collection_status": "reference",
+      "reading_scope": "fulltext",
+      "implementation_status": "reference_run",
+      "paper_reproduced": false,
+      "code": [],
+      "author_code_status": "not_confirmed",
+      "reusable_part": "比较两种腔长的四能级稳态和半经典基线，扫描泵浦失谐，检验真空拉比分裂。",
+      "missing_conditions": "改用 4.0 MHz 后图 7、8 的 244 点全部达标，图 10 还需让腔与原子同向平移才达标。原文未确认这组条件。其他腔长、发射频谱和多能级仿真尚未覆盖。",
+      "comparison_notes": "以正文 4.2 MHz 为主，图 1 确定回泵跃迁。半经典曲线结束后停止对比。无训练和择优。",
+      "sources": [
+        {
+          "id": "arxiv:quant-ph/0309133",
+          "type": "preprint",
+          "url": "https://arxiv.org/pdf/quant-ph/0309133v2",
+          "version": "arXiv:quant-ph/0309133v2，2004-05-26",
+          "location": "式 (1)–(10)、图 1、7、8、10"
+        }
+      ],
+      "document_ids": [
+        "boozer-laser-comparison"
+      ],
+      "experiments": [
+        "control-boozer-laser"
+      ],
+      "implementation_summary": "正文参数下图 7、8 有 192/244 点达标，四能级布居全部吻合。图 10 直接按式 (1) 有 12/57 点达标。"
     }
   ]
 }

@@ -2,6 +2,8 @@
 
 ## 从原图和公式核对仿真
 
+- [Kimble 等的量子无损干涉仪](QND_OPTICS_COMPARISON.md)比较四种方案的最低噪声、所需功率和图 4、10、12–14，附滤波腔的角度还原检查。
+- [Boozer 等的单原子激光](BOOZER_LASER_COMPARISON.md)对照图 7、8 的四能级稳态与半经典基线，用图 10 检验真空拉比分裂。
 - [Duan 与 Kimble 的腔辅助光子门](PHOTONIC_CPF_COMPARISON.md)对照式 (1) 和图 2，分别报告反射波包的时延、保真度与自发辐射损失。
 - [Lougovski 等的 W 态纠缠边界](W_STATE_COMPARISON.md)核对图 2–12。图 11、12 的有损虚线有 23 个点超差，附 24 组测量条件和两套独立抽样。
 - [Duan、Wang 和 Kimble 的中性原子门](NEUTRAL_GATES_COMPARISON.md)比较图 3 的五条脉冲、门保真度和光子损失。图 3A 归一波形与图 3C 经验式吻合，正文衰减率下的损失偏高。另列两种衰减定义和 32 组运动相位的结果。

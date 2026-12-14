@@ -796,6 +796,20 @@
       "environment": ".deps/bk98",
       "script": "scripts/cpf_gate.py",
       "scope": "核对三次反射的理想相位与原子复位，分别用时域方程、时间分箱和频域传递函数计算一次反射的时延、波包失配与损失。"
+    },
+    {
+      "id": "control-qnd-optics",
+      "direction": "control",
+      "environment": ".deps/bk98",
+      "script": "scripts/qnd_optics.py",
+      "scope": "比较四种方案的功率与最低幅度，对照原图量子噪声谱、两腔失谐和半宽，用上下边带相位还原滤波角。"
+    },
+    {
+      "id": "control-boozer-laser",
+      "direction": "control",
+      "environment": ".deps/bk98",
+      "script": "scripts/boozer_laser.py",
+      "scope": "比较两种腔长的四能级稳态和半经典基线，扫描泵浦失谐，检验真空拉比分裂。"
     }
   ]
 }

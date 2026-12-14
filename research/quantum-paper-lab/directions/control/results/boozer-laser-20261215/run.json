@@ -1,0 +1,35 @@
+{
+  "experiment": {
+    "id": "control-boozer-laser",
+    "direction": "control",
+    "script": "scripts/boozer_laser.py"
+  },
+  "status": "passed",
+  "exit_code": 0,
+  "elapsed_seconds": 3.4349117500241846,
+  "command": [
+    "python3",
+    "scripts/boozer_laser.py",
+    "--output",
+    "results/boozer-laser-20261215/metrics.json"
+  ],
+  "additional_commands": [],
+  "timestamp_utc": "2026-12-14T16:43:26.575282+00:00",
+  "environment": {
+    "python": "3.11.15",
+    "machine": "arm64",
+    "packages": {
+      "numpy": "1.26.4",
+      "matplotlib": "3.7.2"
+    }
+  },
+  "sha256": {
+    "scripts/boozer_laser.py": "d26538c2417cc329dc719801022040f699549aaa41308679b2b6549ce1e56c7c",
+    "scripts/compare_optics.py": "c047c240c372734969acf986a7c1f95c336a2752801eebc47afde222e70c192c",
+    "scripts/read_optics_curves.py": "51267d0cf4a3f6c56e0c1a180cab7fe6f045520978d744344698e931e4556eeb",
+    "tests/test_boozer_laser.py": "dc8e5a6717e544396cc3e63ef533f8a629c687e65197dc526be6ab8658712c2b",
+    "tests/test_compare_optics.py": "94d4b44f7e60234a05f339ccf42969be20856f1634a91a53b9381fde7edf8f92",
+    "results/boozer-laser-20261215/protocol.md": "9685b8930b2bee104b39b82851b4014aa518a62d560753c984ab2c91947f8557",
+    "results/boozer-laser-20261215/reference.csv": "dc3857df410c7e781be2cc1ae5917e39c17aaf767cd9e57ea27f26f347be3418"
+  }
+}

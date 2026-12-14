@@ -1,0 +1,35 @@
+{
+  "experiment": {
+    "id": "control-qnd-optics",
+    "direction": "control",
+    "script": "scripts/qnd_optics.py"
+  },
+  "status": "passed",
+  "exit_code": 0,
+  "elapsed_seconds": 0.955842291994486,
+  "command": [
+    "python3",
+    "scripts/qnd_optics.py",
+    "--output",
+    "results/qnd-optics-20261215/metrics.json"
+  ],
+  "additional_commands": [],
+  "timestamp_utc": "2026-12-14T16:43:25.614606+00:00",
+  "environment": {
+    "python": "3.11.15",
+    "machine": "arm64",
+    "packages": {
+      "numpy": "1.26.4",
+      "matplotlib": "3.7.2"
+    }
+  },
+  "sha256": {
+    "scripts/qnd_optics.py": "597df4364a4ae2e6f40182c2ac037f0b8fc3160a01ee0ba42a3edd13365df3e8",
+    "scripts/compare_optics.py": "c047c240c372734969acf986a7c1f95c336a2752801eebc47afde222e70c192c",
+    "scripts/read_optics_curves.py": "51267d0cf4a3f6c56e0c1a180cab7fe6f045520978d744344698e931e4556eeb",
+    "tests/test_qnd_optics.py": "17dae3aad43a078c8005039277aa7c6ac5ab6b564e212daa2c1c34e16fa0df4d",
+    "tests/test_compare_optics.py": "94d4b44f7e60234a05f339ccf42969be20856f1634a91a53b9381fde7edf8f92",
+    "results/qnd-optics-20261215/protocol.md": "5cd97ff86e0f50972f05e6e334e4ffd410d26032500edb567289b83e18e4e2f7",
+    "results/qnd-optics-20261215/reference.csv": "4e6f21a7773bbd626054ca89f7172cf90084cf1b5a3c1152362d999757b6cb2a"
+  }
+}
