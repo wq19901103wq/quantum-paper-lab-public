@@ -150,6 +150,46 @@ Braunstein 与 Kimble (1998) 图 2。用光子数基和高斯传态通道独立�
 
 对照原文保真度和图 2，诊断方案独立保存。
 
+## [cirac_loss.py](scripts/cirac_loss.py)
+
+Cirac 等 (1997) 图 3 的级联腔传态。积分复振幅和三条独立损耗通道。
+
+### `sha(path)`
+
+
+
+### `read_figure(source)`
+
+按线型对应图注，避免将点划线、虚线按源文件的先后顺序错配。
+
+### `coordinates(paths)`
+
+
+
+### `evolution(s, state, x, c, coupling='printed')`
+
+x=κ′/κ，c=Δ/(Δ+iΓ/2)。激光相位和 Raman 失谐固定在无损设定。
+
+### `propagate(x, gamma, window=40.0, coupling='printed')`
+
+各损耗条件独立演化，共用一组自适应时间步。
+
+### `propagate.rhs(s, flat)`
+
+
+
+### `observables(y)`
+
+
+
+### `simulate(paths)`
+
+
+
+### `plot(rows, dest)`
+
+
+
 ## [cirac_transfer.py](scripts/cirac_transfer.py)
 
 Cirac 等 (1997) 图 2。由暗态设计脉冲，在两腔完整单激发空间前向传播。
@@ -515,6 +555,58 @@ Replay parity targets and inspect Fig. 5b left using the archived 20 trials.
 
 
 ### `diagnose(folder)`
+
+
+
+## [fujii_middle.py](scripts/fujii_middle.py)
+
+Fujii & Nakajima, Fig. 5 middle. Simulate all heatmap knots at J/Δ = 1.
+
+### `scores(readings, output)`
+
+
+
+### `simulate()`
+
+
+
+## [fujii_middle_compare.py](scripts/fujii_middle_compare.py)
+
+Compare 20 simulated reservoirs against the archived Fig. 5 middle readings.
+
+### `compare(trials, paper)`
+
+
+
+### `plot(metrics, path)`
+
+
+
+## [fujii_middle_reference.py](scripts/fujii_middle_reference.py)
+
+Recover Fig. 5 middle heatmap knots from vector colours, independently check contours.
+
+### `palette(t)`
+
+Smooth colourbar model in 8-bit RGB (before quantisation).
+
+### `rgb(s)`
+
+
+
+### `basis(n)`
+
+Interpolate n+1 knots onto 10 subcell centres per interval.
+
+### `recover(cells)`
+
+
+
+### `read_panel(page, task)`
+
+
+
+### `extract(pdf)`
 
 
 
@@ -2943,3 +3035,50 @@ Independent matrix ODE check of rotating-frame endpoints and IQ gradients.
 
 
 ### `test_iq_gradient_including_zero_drive()`
+
+
+
+## [zhang_teleport.py](scripts/zhang_teleport.py)
+
+Zhang et al., PRA 67 033802 (2003), Eqs. (2), (4), (7).
+
+Pure standard library; vacuum quadrature variance = 1. Visibilities are
+amplitudes, alpha is a power efficiency, and reflectivity is r_B squared.
+
+### `linear(db)`
+
+
+
+### `decibels(variance)`
+
+
+
+### `class Optics()`
+
+
+
+### `Optics.__post_init__(self)`
+
+
+
+### `victor_variance(squeezed, antisqueezed, optics, gain=1.0, quadrature='x')`
+
+Eq. (4); gain is normalized at Victor, not bare electronic gain.
+
+### `alice_variance(squeezed, antisqueezed, optics, quadrature='x')`
+
+Eq. (7), coherent input.
+
+### `fidelity(vx, vp)`
+
+Eqs. (2)–(3), matched coherent means (unity normalized gains).
+
+### `evaluate(squeezed_db, antisqueezed_db, optics)`
+
+
+
+### `metrics()`
+
+
+
+### `main()`

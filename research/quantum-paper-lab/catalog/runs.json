@@ -1942,6 +1942,56 @@
       "metrics_path": "directions/qec/results/bbpssw-20261214/metrics.json",
       "run_path": "directions/qec/results/bbpssw-20261214/run.json",
       "paper_reproduced": false
+    },
+    {
+      "id": "qec-mek",
+      "direction": "qec",
+      "title": "Meier 等的四比特码魔态蒸馏",
+      "summary": "图 5、6 的 1,638 个顶点和图 7 的成本与切换点均符合原图。表 I 有 7/10 行完全符合。",
+      "limitations": "表 I 的三行超差。放开操作顺序后有六段目标能进一步降低成本。",
+      "metrics_path": "directions/qec/results/mek-20261214/metrics.json",
+      "run_path": "directions/qec/results/mek-20261214/run.json",
+      "paper_reproduced": false
+    },
+    {
+      "id": "qec-dejmps-basin",
+      "direction": "qec",
+      "title": "Deutsch 等的纠缠提纯吸引域",
+      "summary": "A > 1/2 的 22,100 组百分比初值全部在 19 轮内收敛到指定精度。其中 8,006 组的 A 曾下降。",
+      "limitations": "有限网格不能证明连续区域上的结论，原文没有给出抽样与停止精度。",
+      "metrics_path": "directions/qec/results/dejmps-basin-20261214/metrics.json",
+      "run_path": "directions/qec/results/dejmps-basin-20261214/run.json",
+      "paper_reproduced": false
+    },
+    {
+      "id": "control-fujii-middle",
+      "direction": "control",
+      "title": "Fujii 与 Nakajima 图 5 中栏的记忆容量",
+      "summary": "短时记忆达标 54/66 点，奇偶校验达标 14/66 点。仅 V = 5 的短时记忆整线达标。",
+      "limitations": "缺少作者逐实例数据，热图数值由颜色反推。同条件下中栏和右栏的读数有差异。",
+      "metrics_path": "directions/control/results/fujii-middle-20261214/metrics.json",
+      "run_path": "directions/control/results/fujii-middle-20261214/run.json",
+      "paper_reproduced": false
+    },
+    {
+      "id": "control-cirac-loss",
+      "direction": "control",
+      "title": "Cirac 等图 3 的有损腔间传输",
+      "summary": "按正文损耗演化，接收概率仅 3/150 点落在原图半线宽内。",
+      "limitations": "原文未写明图 3 的保真度定义。改变损耗约定的对照只用于诊断。",
+      "metrics_path": "directions/control/results/cirac-loss-1997-20261214/metrics.json",
+      "run_path": "directions/control/results/cirac-loss-1997-20261214/run.json",
+      "paper_reproduced": false
+    },
+    {
+      "id": "control-zhang-teleport",
+      "direction": "control",
+      "title": "Zhang 等连续变量传态的输出保真度",
+      "summary": "给定压缩和反压缩量，Bob 输出保真度 0.686184、噪声 2.82094 dB 均与第 IV D 节一致。",
+      "limitations": "未重建由探测读数反推压缩量的全部步骤。相位涨落和泵浦功率扫描尚未完成。",
+      "metrics_path": "directions/control/results/zhang-teleport-2003-20261214/metrics.json",
+      "run_path": "directions/control/results/zhang-teleport-2003-20261214/run.json",
+      "paper_reproduced": false
     }
   ]
 }

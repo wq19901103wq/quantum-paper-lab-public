@@ -2624,7 +2624,7 @@
       "path": "directions/qec/DEJMPS_COMPARISON.md",
       "title": "Deutsch 等的十轮纠缠提纯",
       "category": "implementation",
-      "summary": "图 1 的 121 个点和图 2 的 11 个点均达标。最大绝对差分别为 0.00717 和 0.00353。",
+      "summary": "图 1 的 121 个点和图 2 的 11 个点均达标。最大绝对差分别为 0.00717 和 0.00353。另按式 (10) 扫描非对称初值和边界。",
       "topic_ids": [
         "noise-qec",
         "reproduction-methods"
@@ -2791,6 +2791,52 @@
       "summary": "独立仿真五自旋量子储备池，逐点对照延迟曲线、总容量和最佳输入间隔，比较计入零延迟的影响。",
       "topic_ids": [
         "quantum-machine-learning",
+        "reproduction-methods"
+      ]
+    },
+    {
+      "id": "mek-comparison",
+      "path": "directions/qec/MEK_COMPARISON.md",
+      "title": "Meier 等的四比特码魔态蒸馏",
+      "category": "implementation",
+      "summary": "枚举两种电路的错误模式，对照表 I 和图 5–7，再搜索所有不超过五轮的排列。",
+      "topic_ids": [
+        "noise-qec",
+        "reproduction-methods"
+      ]
+    },
+    {
+      "id": "fujii-middle-comparison",
+      "path": "directions/control/FUJII_MIDDLE_COMPARISON.md",
+      "title": "Fujii 与 Nakajima 图 5 中栏的记忆容量",
+      "category": "implementation",
+      "summary": "五自旋模型固定 J/Δ = 1，取 20 个实例平均，对照两张热图的 132 个结点。",
+      "topic_ids": [
+        "quantum-machine-learning",
+        "reproduction-methods"
+      ]
+    },
+    {
+      "id": "cirac-loss-comparison",
+      "path": "directions/control/CIRAC_LOSS_COMPARISON.md",
+      "title": "Cirac 等图 3 的有损腔间传输",
+      "category": "implementation",
+      "summary": "用图 2 的脉冲传播单激发振幅，逐点比较图 3 并检查各通道的概率守恒。",
+      "topic_ids": [
+        "kimble-lab",
+        "quantum-networks",
+        "reproduction-methods"
+      ]
+    },
+    {
+      "id": "zhang-teleport-comparison",
+      "path": "directions/control/ZHANG_TELEPORT_COMPARISON.md",
+      "title": "Zhang 等连续变量传态的输出保真度",
+      "category": "implementation",
+      "summary": "从光学参数计算单位增益下的方差和保真度，分别比较 Bob 输出与 Victor 探测结果。",
+      "topic_ids": [
+        "kimble-lab",
+        "quantum-networks",
         "reproduction-methods"
       ]
     }
@@ -5723,7 +5769,8 @@
         "reservoir-readouts-gpt-comparison",
         "reservoir-figure-counterexamples",
         "schuld-interference-comparison",
-        "fujii-reservoir-comparison"
+        "fujii-reservoir-comparison",
+        "fujii-middle-comparison"
       ],
       "relations": [
         {
@@ -5735,6 +5782,11 @@
           "catalog": "sources",
           "id": "schuld-interference-qasm",
           "reason": "合著者发布的两条原始量子线路。"
+        },
+        {
+          "catalog": "runs",
+          "id": "control-fujii-middle",
+          "reason": "五自旋模型固定 J/Δ = 1，取 20 个实例平均，对照两张热图的 132 个结点。"
         }
       ]
     },
@@ -6229,7 +6281,8 @@
         "noise-adapted-surface-codes",
         "qec-on-new-data",
         "qec-error-rate-comparability",
-        "qec-chip-transfer"
+        "qec-chip-transfer",
+        "mek-comparison"
       ],
       "relations": [
         {
@@ -6376,6 +6429,16 @@
           "catalog": "sources",
           "id": "arxiv:2607.28422",
           "reason": "仿真中训练适应多种噪声的神经预解码器，冻结后用匹配完成恢复，在 Willow 实测上逐码距对照。"
+        },
+        {
+          "catalog": "runs",
+          "id": "qec-mek",
+          "reason": "枚举两种电路的错误模式，对照表 I 和图 5–7，再搜索所有不超过五轮的排列。"
+        },
+        {
+          "catalog": "runs",
+          "id": "qec-dejmps-basin",
+          "reason": "按第 8 页式 (10) 扫描 Bell 分布，核对首轮四比特门和边界不变性。"
         }
       ]
     },
@@ -7065,7 +7128,11 @@
         "spin-tuning-comparison",
         "atommovr-comparison",
         "research-practice",
-        "moon-autodot-sim-comparison"
+        "moon-autodot-sim-comparison",
+        "mek-comparison",
+        "fujii-middle-comparison",
+        "cirac-loss-comparison",
+        "zhang-teleport-comparison"
       ],
       "relations": [
         {
@@ -7297,6 +7364,31 @@
           "catalog": "runs",
           "id": "rearrangement-atommovr-fig4",
           "reason": "按公开图 4 设置完成新采样并与作者归档对照；方法选择随损耗改变，逐点差异与字段限制见报告。"
+        },
+        {
+          "catalog": "runs",
+          "id": "qec-mek",
+          "reason": "枚举两种电路的错误模式，对照表 I 和图 5–7，再搜索所有不超过五轮的排列。"
+        },
+        {
+          "catalog": "runs",
+          "id": "qec-dejmps-basin",
+          "reason": "按第 8 页式 (10) 扫描 Bell 分布，核对首轮四比特门和边界不变性。"
+        },
+        {
+          "catalog": "runs",
+          "id": "control-fujii-middle",
+          "reason": "五自旋模型固定 J/Δ = 1，取 20 个实例平均，对照两张热图的 132 个结点。"
+        },
+        {
+          "catalog": "runs",
+          "id": "control-cirac-loss",
+          "reason": "用图 2 的脉冲传播单激发振幅，逐点比较图 3 并检查各通道的概率守恒。"
+        },
+        {
+          "catalog": "runs",
+          "id": "control-zhang-teleport",
+          "reason": "从光学参数计算单位增益下的方差和保真度，分别比较 Bob 输出与 Victor 探测结果。"
         }
       ]
     },
@@ -7831,7 +7923,9 @@
         "related-network-randomness-2026",
         "kimble-conditional-phase-shifts-1995",
         "kimble-fulltext-status",
-        "kimble-neoclassical-light-2009"
+        "kimble-neoclassical-light-2009",
+        "cirac-loss-comparison",
+        "zhang-teleport-comparison"
       ],
       "relations": [
         {
@@ -9510,6 +9604,16 @@
           "document_ids": [
             "kimble-reading-index"
           ]
+        },
+        {
+          "catalog": "runs",
+          "id": "control-cirac-loss",
+          "reason": "用图 2 的脉冲传播单激发振幅，逐点比较图 3 并检查各通道的概率守恒。"
+        },
+        {
+          "catalog": "runs",
+          "id": "control-zhang-teleport",
+          "reason": "从光学参数计算单位增益下的方差和保真度，分别比较 Bob 输出与 Victor 探测结果。"
         }
       ]
     },
@@ -9697,7 +9801,9 @@
         "related-network-randomness-2026",
         "kimble-conditional-phase-shifts-1995",
         "kimble-neoclassical-light-2009",
-        "kimble-fulltext-status"
+        "kimble-fulltext-status",
+        "cirac-loss-comparison",
+        "zhang-teleport-comparison"
       ],
       "relations": [
         {
@@ -9849,6 +9955,16 @@
           "catalog": "sources",
           "id": "kimble-publication-vpd8r-7tm37",
           "reason": "囚禁离子的确定性量子隐形传态。Kimble 与 van Enk 比较 Riebe 和 Barrett 两组实验，图 1 说明联合测量与接收离子的条件操作。"
+        },
+        {
+          "catalog": "runs",
+          "id": "control-cirac-loss",
+          "reason": "用图 2 的脉冲传播单激发振幅，逐点比较图 3 并检查各通道的概率守恒。"
+        },
+        {
+          "catalog": "runs",
+          "id": "control-zhang-teleport",
+          "reason": "从光学参数计算单位增益下的方差和保真度，分别比较 Bob 输出与 Victor 探测结果。"
         }
       ]
     },
@@ -15461,10 +15577,11 @@
       "title": "Quantum teleportation of light beams",
       "url": "https://authors.library.caltech.edu/records/bvfk2-97t92",
       "version": "2003-03；article；2026-11-11 目录快照。",
-      "read_scope": "已整理书目与来源；正文未逐篇阅读。代表作的摘要或局部正文阅读范围见专题导读。",
+      "read_scope": "选读正式版和预印本第 II A、IV D 节，查看图 2–4。",
       "document_ids": [
         "kimble-bibliography",
-        "kimble-lab"
+        "kimble-lab",
+        "zhang-teleport-comparison"
       ],
       "related_source_ids": [
         "kimble-author-feed"
@@ -15484,7 +15601,11 @@
       "issue": "3",
       "pages": "Art. No. 033802",
       "abstract": "We experimentally demonstrate quantum teleportation for continuous variables using squeezed-state entanglement. The teleportation fidelity for a real experimental system is calculated explicitly, including relevant imperfection factors such as propagation losses, detection inefficiencies, and phase fluctuations. The inferred fidelity for input coherent states is F = 0.61±0.02, which when corrected for the efficiency of detection by the output observer, gives a fidelity of 0.62. By contrast, the projected result based on the independently measured entanglement and efficiencies is 0.69. The teleportation protocol is explained in detail, including a discussion on discrepancy between experiment and theory, as well as on the limitations of the current apparatus.",
-      "abstract_scope": "官方元数据原摘要，用于检索；保存不表示逐篇精读。"
+      "abstract_scope": "官方元数据原摘要，用于检索；保存不表示逐篇精读。",
+      "reading_level": "selected-sections",
+      "reading_date": "2026-12-14",
+      "reading_url": "https://arxiv.org/pdf/quant-ph/0207076v1",
+      "paper_id": "doi:10.1103/PhysRevA.67.033802"
     },
     {
       "id": "kimble-publication-0p7r9-2hp68",
@@ -17215,13 +17336,14 @@
       "title": "Quantum State Transfer and Entanglement Distribution among Distant Nodes in a Quantum Network",
       "url": "https://authors.library.caltech.edu/records/p0cr2-d6f76",
       "version": "1997-04-21；article；2026-11-11 目录快照。",
-      "read_scope": "2026-11-11 通读 quant-ph/9611017v1 的正文、公式和图注。2026-12-13 对读正式版四页、预印本源文件和图 2、3，重推脉冲初值并单独仿真理想传输。",
+      "read_scope": "2026-11-11 通读 quant-ph/9611017v1 的正文、公式和图注。2026-12-13 对读正式版四页、预印本源文件和图 2、3，重推脉冲初值并单独仿真理想传输。2026-12-14 对照图 3 的有损传输。",
       "document_ids": [
         "kimble-bibliography",
         "kimble-lab",
         "kimble-state-transfer-1997",
         "kimble-reading-index",
-        "cirac-transfer-comparison"
+        "cirac-transfer-comparison",
+        "cirac-loss-comparison"
       ],
       "related_source_ids": [
         "kimble-author-feed"
@@ -21437,7 +21559,7 @@
         "Anna Sanpera"
       ],
       "url": "https://doi.org/10.1103/PhysRevLett.77.2818",
-      "read_scope": "选读预印本第 5–9 页的递推、第 12–13 页图 1、2，核对同版源包。",
+      "read_scope": "选读预印本第 5–9 页的递推、第 12–13 页图 1、2，核对同版源包。另核对第 8 页吸引域描述。",
       "paper_id": "arxiv:quant-ph/9604039",
       "document_ids": [
         "dejmps-comparison"
@@ -22479,10 +22601,11 @@
       "version": "arXiv:1602.08159v2",
       "reading_url": "https://arxiv.org/pdf/1602.08159v2",
       "reading_level": "selected-sections",
-      "read_scope": "图 1 说明输入、储备池与线性读出的连接。图 4a、b 对照六量子比特模型在计时任务和 NARMA 任务上的预测与目标。第 II、III、IV 节给出读出、自旋模型和容量公式。图 5 左右两栏已逐点对照。",
-      "reading_date": "2026-12-11",
+      "read_scope": "图 1 说明输入、储备池与线性读出的连接。图 4a、b 对照六量子比特模型在计时任务和 NARMA 任务上的预测与目标。第 II、III、IV 节给出读出、自旋模型和容量公式。图 5 三栏已逐点对照。",
+      "reading_date": "2026-12-14",
       "document_ids": [
-        "fujii-reservoir-comparison"
+        "fujii-reservoir-comparison",
+        "fujii-middle-comparison"
       ],
       "reading_file": {
         "role": "main",
@@ -23145,6 +23268,31 @@
         "schuld-interference-comparison"
       ],
       "read_scope": "old_qasm_files 的两个原始输入，与表 I 对照。"
+    },
+    {
+      "id": "arxiv:1204.4221",
+      "kind": "research-paper",
+      "title": "Magic-state distillation with the four-qubit code",
+      "authors": [
+        "Adam M. Meier",
+        "Bryan Eastin",
+        "Emanuel Knill"
+      ],
+      "url": "https://arxiv.org/abs/1204.4221",
+      "read_scope": "选读第 III–V 节，表 I 和图 4–7，核对同版源包。",
+      "paper_id": "arxiv:1204.4221",
+      "document_ids": [
+        "mek-comparison"
+      ],
+      "version": "arXiv:1204.4221v1，2012-04-18",
+      "reading_level": "selected-sections",
+      "reading_url": "https://arxiv.org/pdf/1204.4221v1",
+      "reading_date": "2026-12-14",
+      "reading_file": {
+        "role": "main",
+        "pages": 10,
+        "sha256": "99971a54c0ca10e8865507cc5fdd93a0729c05f4c370f4f22635c326ada26956"
+      }
     }
   ],
   "data_collections": [

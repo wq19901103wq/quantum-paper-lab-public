@@ -656,6 +656,41 @@
       "environment": ".deps/purification",
       "script": "scripts/bbpssw_compare.py",
       "scope": "逐点核对式 (7)–(10)、图 1 四条曲线及勘误中的旋转。"
+    },
+    {
+      "id": "qec-mek",
+      "direction": "qec",
+      "environment": ".deps/purification",
+      "script": "scripts/mek_compare.py",
+      "scope": "枚举两种电路的错误模式，对照表 I 和图 5–7，再搜索所有不超过五轮的排列。"
+    },
+    {
+      "id": "qec-dejmps-basin",
+      "direction": "qec",
+      "environment": ".deps/purification",
+      "script": "scripts/dejmps_basin.py",
+      "scope": "按第 8 页式 (10) 扫描 Bell 分布，核对首轮四比特门和边界不变性。"
+    },
+    {
+      "id": "control-fujii-middle",
+      "direction": "control",
+      "environment": ".venv-spin",
+      "script": "scripts/fujii_middle_compare.py",
+      "scope": "五自旋模型固定 J/Δ = 1，取 20 个实例平均，对照两张热图的 132 个结点。"
+    },
+    {
+      "id": "control-cirac-loss",
+      "direction": "control",
+      "environment": ".deps/bk98",
+      "script": "scripts/cirac_loss.py",
+      "scope": "用图 2 的脉冲传播单激发振幅，逐点比较图 3 并检查各通道的概率守恒。"
+    },
+    {
+      "id": "control-zhang-teleport",
+      "direction": "control",
+      "environment": ".deps/bk98",
+      "script": "scripts/zhang_teleport.py",
+      "scope": "从光学参数计算单位增益下的方差和保真度，分别比较 Bob 输出与 Victor 探测结果。"
     }
   ]
 }

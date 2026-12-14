@@ -705,6 +705,42 @@ Ideal two-copy density-matrix purification. Qubit order A0, B0, A1, B1.
 
 Yield Bell populations, conditional acceptance and cumulative pairs per input.
 
+## [dejmps_basin.py](scripts/dejmps_basin.py)
+
+Deutsch et al. (10), conditional Bell populations on the full percentage grid.
+
+### `grid()`
+
+
+
+### `step(a, b, c, d)`
+
+
+
+### `auxiliary(a, b, *_)`
+
+
+
+### `analyze(weights)`
+
+
+
+### `boundary(weights)`
+
+
+
+### `decimal_hit(q)`
+
+
+
+### `first_step_error(weights)`
+
+
+
+### `run()`
+
+
+
 ## [dejmps_compare.py](scripts/dejmps_compare.py)
 
 Compare four-qubit simulations to Deutsch et al., quant-ph/9604039v1.
@@ -1323,6 +1359,62 @@ Rescore Zen's PRX Appendix M and S circuits under Lahiri v2 Table I.
 
 
 ### `color()`
+
+
+
+## [mek_compare.py](scripts/mek_compare.py)
+
+Meier–Eastin–Knill, arXiv:1204.4221v1, Table I and Figs. 5–7.
+
+### `extract(source)`
+
+Read only numerical path vertices from the standalone v1 plots.
+
+### `powers(counts)`
+
+
+
+### `channels()`
+
+
+
+### `schedules(ch, p, rounds=5)`
+
+
+
+### `frontier(paths, pure=False)`
+
+
+
+### `table_rows(paths)`
+
+
+
+### `vertices(ch, reference, fig)`
+
+
+
+### `steps(paths, reference)`
+
+
+
+### `optimal_steps(paths)`
+
+Compare the global lower envelope with the menu used for the mixed curve.
+
+### `plot(output, curves, levels, optimal)`
+
+
+
+### `compare(reference, output)`
+
+
+
+### `compare.stats(values, limit)`
+
+
+
+### `main()`
 
 
 

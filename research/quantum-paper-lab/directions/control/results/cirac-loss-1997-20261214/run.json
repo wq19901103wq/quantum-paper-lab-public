@@ -1,0 +1,35 @@
+{
+  "experiment": {
+    "id": "control-cirac-loss",
+    "direction": "control",
+    "script": "scripts/cirac_loss.py"
+  },
+  "status": "passed",
+  "exit_code": 0,
+  "elapsed_seconds": 77.52326745796017,
+  "command": [
+    "python3",
+    "scripts/cirac_loss.py",
+    "--source",
+    ".upstream/quant-ph-9611017v1.tar.gz",
+    "--output",
+    "results/cirac-loss-1997-20261214/metrics.json"
+  ],
+  "additional_commands": [],
+  "timestamp_utc": "2026-12-14T09:06:53.961398+00:00",
+  "environment": {
+    "python": "3.11.15",
+    "machine": "arm64",
+    "packages": {
+      "numpy": "1.26.4",
+      "scipy": "1.12.0",
+      "matplotlib": "3.7.2"
+    }
+  },
+  "sha256": {
+    "scripts/cirac_loss.py": "103efd63150cff4c5366cf9f8da40b03c9f723a786cf654cc7e018c5bf2ea2c4",
+    "scripts/cirac_transfer.py": "c149072bbbe223d5598b5af3360e4c05eda45fa3c22c9039f1e178e1331659ab",
+    "results/cirac-loss-1997-20261214/paper.json": "58d863486eff263079a0bad2141b4b0ff7ab035a4ecedc580248e112384122e8",
+    "results/cirac-loss-1997-20261214/protocol.md": "c48aa066f9a0d2f2c61ecf2f2cdca0fa0af0ed525803e95c714d8281bff4a2f8"
+  }
+}

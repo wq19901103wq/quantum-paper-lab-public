@@ -475,3 +475,19 @@ python -m unittest discover -s "$I/tests" -p test_ensemble_replay.py
 **极低错误率要避免相近浮点数相减。** [Bravyi–Haah 表 I 的最后一行](../directions/qec/results/bravyi-haah-20261214/table.csv)中，按式 (20) 用双精度从 1 减去正确率会得到 0。改为按重量对错误模式做整数计数，再把概率逐项相加，得到 9.71454 × 10⁻³¹。[用 90 位十进制精度重算原式](../directions/qec/tests/test_bravyi_haah.py)也得到相同结果。
 
 **充分条件失效时，列出未覆盖的情形。** [附录 B](../directions/qec/BRAVYI_HAAH_CLASSIFICATION.md)中，低重对偶字张成全 1 字的办法只覆盖十类中的九类。直接计算发现三角图码的低重空间秩为 38，余下 512 个奇重掩码。逐个限制补零坐标后再删列，全部都有距离 1 的见证。[逐类统计](../directions/qec/results/bravyi-haah-20261214/classification.json)保留了两种计算途径的结果。
+
+## 怎样定位曲线吻合后仍然存在的差异（2026-12-14）
+
+### 先固定比较的目标
+
+[Meier、Eastin 与 Knill 图 6、7](../directions/qec/MEK_COMPARISON.md)的折线都吻合，但只在每条折线自己的输出错误率上比较，553 个点都会选回原顺序。对所有候选序列保留未舍入的输出错误率，再用相邻切换点之间的目标比较成本，发现[六个区间](../directions/qec/results/mek-20261214/optimal.csv)可以更省。枚举之前还要给更长序列的成本做下界，避免把截断搜索当作全局最优。
+
+[Zhang 等第 IV D 节](../directions/control/ZHANG_TELEPORT_COMPARISON.md)中，直接使用 Victor 探测效率得到的保真度为 0.67733，低于论文的 0.69。按 Bob 输出端重新归一化单位增益后，保真度与噪声同时吻合。光学链路先标出每个损耗对应的端口，分开记录幅度可见度和功率效率。固定电子增益做损耗反演是另一个问题。
+
+### 用边界和独立读数排查偏差
+
+[Deutsch 等的收敛扫描](../directions/qec/DEJMPS_COMPARISON.md)中，直接迭代浮点概率会让 1,323 组边界初值在 100 轮内偏离超过 10⁻¹²。由公式先推出边界不变量，再递推到边界的有符号距离，1,326 组都保持在边界。另用四比特门核对首轮，用高精度复算最慢的 130 组，避免把数值漂移误判为不收敛。
+
+[Fujii 与 Nakajima 图 5 中栏](../directions/control/FUJII_MIDDLE_COMPARISON.md)的每张热图有 5,000 个插值色块，只有 66 个网格结点。反推结点时留出等高线独立核对，再看其他分图的重合参数。删去零延迟项会让一条奇偶校验曲线的均方根误差从 1.032 降到 0.149，但改变了求和范围，主结果仍保留原端点。
+
+[Cirac 等图 3](../directions/control/CIRAC_LOSS_COMPARISON.md)仅 3/150 点吻合。先独立积分各通道的概率流，再延长演化时间，排除了概率不守恒和积分窗口过短。更换观测量和损耗约定后，两种不同计算都能覆盖全部点。仅凭图形无法判别作者采用的定义，保留原条件下的偏差。

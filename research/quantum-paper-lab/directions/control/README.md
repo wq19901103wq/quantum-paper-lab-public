@@ -1,5 +1,11 @@
 # 实验控制与自动优化
 
+## 从原图和公式核对仿真
+
+- [Zhang 等的连续变量传态](ZHANG_TELEPORT_COMPARISON.md)给出了 Bob 输出的两个预测。保真度和噪声都与正文一致，换到 Victor 的实际探测端后数值会改变。
+- [Fujii 与 Nakajima 图 5 中栏](FUJII_MIDDLE_COMPARISON.md)按 20 个实例的均值比较短时记忆和奇偶校验容量。12 条曲线中有 1 条整线达标。
+- [Cirac 等图 3](CIRAC_LOSS_COMPARISON.md)按正文损耗计算的接收概率偏离原图。报告分别检查了观测量、损耗约定和积分窗口。
+
 ![循环策略用测量设置和读数更新记忆，给仿真器下一步驱动和测量设置。终点用仿真态评估 GHZ 保真度。](figures/measurement-feedback.svg)
 
 [代码目录](CODE_INDEX.md)；总仓库 checkout 内可查看[体系文档](../../docs/README.md)。

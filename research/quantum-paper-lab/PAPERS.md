@@ -1,6 +1,6 @@
 # 逐篇实现清单
 
-共 50 篇，178 项运行记录（含本地模拟与分析）；完整复现 2 篇。
+共 52 篇，183 项运行记录（含本地模拟与分析）；完整复现 2 篇。
 
 查跨方向的论文、方法和原文，可打开 [AI × 量子计算逐篇书目](docs/AI_QUANTUM_PAPERS.md)。本表按实现登记统计。
 
@@ -12,15 +12,15 @@
 | --- | ---: | --- |
 | [原子重排](directions/rearrangement/PAPERS.md) | 10 | 30 项运行记录；完整复现 0 篇 |
 | [成像、光镊生成与读出](directions/imaging-readout/PAPERS.md) | 7 | 30 项运行记录；完整复现 0 篇 |
-| [实验控制与自动优化](directions/control/PAPERS.md) | 17 | 61 项运行记录；完整复现 0 篇 |
-| [纠错与神经解码](directions/qec/PAPERS.md) | 14 | 53 项运行记录；完整复现 2 篇 |
+| [实验控制与自动优化](directions/control/PAPERS.md) | 18 | 64 项运行记录；完整复现 0 篇 |
+| [纠错与神经解码](directions/qec/PAPERS.md) | 15 | 55 项运行记录；完整复现 2 篇 |
 | [编译与调度](directions/compilation/PAPERS.md) | 2 | 4 项运行记录；完整复现 0 篇 |
 
 状态分布：
 
 - 配套基线已运行：5 篇。
 - 作者工程部分已运行：16 篇。
-- 参考实现已运行：21 篇。
+- 参考实现已运行：23 篇。
 - 尚缺实现条件：4 篇。
 - 背景与综述：2 篇。
 - 论文复现已核对：2 篇。
@@ -205,3 +205,8 @@
 - [Bravyi–Haah 魔态蒸馏的最小输入成本](directions/qec/results/bravyi-haah-20261214/metrics.json)：表 I 的 28 个序列及 84 个数值、图 3 的 56 个点全部吻合。24 个目标成本下降，4 个持平。 限制：按公开矩阵验证 49 位码，作者发现该矩阵的具体搜索过程未公开。成本采用原文大批量近似。
 - [Deutsch 等的十轮纠缠提纯](directions/qec/results/dejmps-20261214/metrics.json)：图 1 的 121 个点和图 2 的 11 个点均达标。最大绝对差分别为 0.00717 和 0.00353。 限制：正文约千倍的比较缺少确切初值和停止条件。两图只覆盖 B=C=D 的初值，未覆盖任意 Bell 分布的吸引域。
 - [Bennett 等的纠缠纯化净产率](directions/qec/results/bbpssw-20261214/metrics.json)：101 个采样点上的公式均达标。图 1 有 113/114 个顶点在半线宽内。 限制：改进递推最左端超差。对数折线裁切可解释差异，未确认作者的采样与绘图程序。
+- [Meier 等的四比特码魔态蒸馏](directions/qec/results/mek-20261214/metrics.json)：图 5、6 的 1,638 个顶点和图 7 的成本与切换点均符合原图。表 I 有 7/10 行完全符合。 限制：表 I 的三行超差。放开操作顺序后有六段目标能进一步降低成本。
+- [Deutsch 等的纠缠提纯吸引域](directions/qec/results/dejmps-basin-20261214/metrics.json)：A > 1/2 的 22,100 组百分比初值全部在 19 轮内收敛到指定精度。其中 8,006 组的 A 曾下降。 限制：有限网格不能证明连续区域上的结论，原文没有给出抽样与停止精度。
+- [Fujii 与 Nakajima 图 5 中栏的记忆容量](directions/control/results/fujii-middle-20261214/metrics.json)：短时记忆达标 54/66 点，奇偶校验达标 14/66 点。仅 V = 5 的短时记忆整线达标。 限制：缺少作者逐实例数据，热图数值由颜色反推。同条件下中栏和右栏的读数有差异。
+- [Cirac 等图 3 的有损腔间传输](directions/control/results/cirac-loss-1997-20261214/metrics.json)：按正文损耗演化，接收概率仅 3/150 点落在原图半线宽内。 限制：原文未写明图 3 的保真度定义。改变损耗约定的对照只用于诊断。
+- [Zhang 等连续变量传态的输出保真度](directions/control/results/zhang-teleport-2003-20261214/metrics.json)：给定压缩和反压缩量，Bob 输出保真度 0.686184、噪声 2.82094 dB 均与第 IV D 节一致。 限制：未重建由探测读数反推压缩量的全部步骤。相位涨落和泵浦功率扫描尚未完成。

@@ -164,7 +164,7 @@ flowchart TD
 | 控制器只看测量记录，怎样学会选量子门和测量来保护未知的逻辑态？ | [打开原文图表](https://harvest.aps.org/v2/journals/articles/10.1103/PhysRevX.8.031084/fulltext#page=4) · 正式版图 1 给出存储任务、可选控制和测量。图 2 对照训练时可见量子演化的网络与实际策略所用的循环网络 |  |
 | 连续弱测量下，强化学习能让量子倒立摆稳定多久，又怎样评价振子冷却？ | [打开原文图表](https://arxiv.org/pdf/1910.09200v4#page=3) · 图 1 定义稳定与冷却任务，图 2 给出四次势下的波函数、控制效果和比较结果。正文讨论线性二次高斯控制（LQG）的适用条件 |  |
 | 在超导量子比特上用 FPGA 做实时复位，初始化错误率和平均反馈轮数怎样权衡？ | [打开原文图表](https://arxiv.org/pdf/2210.16715v1#page=4) · 选读作者 v1 的图 2、3。图 2 给出决策回路，图 3d 画出初始化错误率随平均循环次数的变化。第 13 页参考文献 [30] 引用振子态制备仿真 |  |
-| 无序自旋系统加一个线性读出，怎样学会计时和预测 NARMA 输出？ | [打开原文图表](https://arxiv.org/pdf/1602.08159v2#page=6) · 图 1 说明输入、储备池与线性读出的连接。图 4a、b 对照六量子比特模型在计时任务和 NARMA 任务上的预测与目标。第 II、III、IV 节给出读出、自旋模型和容量公式。图 5 左右两栏已逐点对照 |  |
+| 无序自旋系统加一个线性读出，怎样学会计时和预测 NARMA 输出？ | [打开原文图表](https://arxiv.org/pdf/1602.08159v2#page=6) · 图 1 说明输入、储备池与线性读出的连接。图 4a、b 对照六量子比特模型在计时任务和 NARMA 任务上的预测与目标。第 II、III、IV 节给出读出、自旋模型和容量公式。图 5 三栏已逐点对照 |  |
 | 多个小型量子储备池接收同一输入，合并读出能提高记忆容量吗？ | [打开原文图表](https://arxiv.org/pdf/1803.04574v1#page=7) · 图 1 说明如何共享输入并合并观测。图 3 比较不同复用数下的记忆函数与容量，图 5 比较 NARMA 预测误差 |  |
 | 里德堡原子阵列怎样模拟兴奋和抑制节点，并学会区分两路有噪声的刺激？ | [打开原文图表](https://harvest.aps.org/v2/journals/articles/10.1103/PRXQuantum.3.030325/fulltext#page=9) · 正式版图 5 说明抑制节点的编码，图 6 对照两路刺激强度差与选择概率。图中的里德堡储备池结果来自数值模拟 |  |
 | 中性原子发生丢失时，神经解码器怎样利用逻辑传态时读出的丢失标记？ | [打开原文图表](https://arxiv.org/pdf/2509.11370v1#page=5) · v1 图 1 给出跨逻辑门的解码结构。图 2 在含丢失的 [[15,1,3]] 码传态电路上做数值比较。中性原子设备的实验结果见引用该文的架构论文。另读图 3b 的时空坐标、色标及训练区域 |  |
@@ -525,7 +525,7 @@ flowchart TD
   材料范围：依据观察站保存的原论文摘要归类；全文、数据与实现情况需另查 · `arxiv:2612.00839`
 
 - [Harnessing Disordered-Ensemble Quantum Dynamics for Machine Learning](https://doi.org/10.1103/PhysRevApplied.8.024030)。Fujii 与 Nakajima 将输入逐步写入一个自旋，从多体动力学中取得可观测量，仅训练线性读出，在数值模拟中完成计时与非线性时序任务。
-  材料范围：图 1 说明输入、储备池与线性读出的连接。图 4a、b 对照六量子比特模型在计时任务和 NARMA 任务上的预测与目标。第 II、III、IV 节给出读出、自旋模型和容量公式。图 5 左右两栏已逐点对照 · `arxiv:1602.08159` · [Fujii 与 Nakajima 图 5 的短时记忆、奇偶校验与总容量](../directions/control/FUJII_RESERVOIR_COMPARISON.md) · 引用出处：[《Topological Quantum Reservoir Computing》arXiv:2611.24013v1 参考文献 〔10〕](https://arxiv.org/pdf/2611.24013v1#page=6)
+  材料范围：图 1 说明输入、储备池与线性读出的连接。图 4a、b 对照六量子比特模型在计时任务和 NARMA 任务上的预测与目标。第 II、III、IV 节给出读出、自旋模型和容量公式。图 5 三栏已逐点对照 · `arxiv:1602.08159` · [Fujii 与 Nakajima 图 5 的短时记忆、奇偶校验与总容量](../directions/control/FUJII_RESERVOIR_COMPARISON.md) · 引用出处：[《Topological Quantum Reservoir Computing》arXiv:2611.24013v1 参考文献 〔10〕](https://arxiv.org/pdf/2611.24013v1#page=6)
 
 - [Boosting computational power through spatial multiplexing in quantum reservoir computing](https://doi.org/10.1103/PhysRevApplied.11.034021)。Nakajima 等模拟多个独立自旋储备池，把各池的观测量交给同一个线性读出。空间复用让作者可以比较储备池数量、记忆容量和预测误差。
   材料范围：图 1 说明如何共享输入并合并观测。图 3 比较不同复用数下的记忆函数与容量，图 5 比较 NARMA 预测误差 · `arxiv:1803.04574` · 引用出处：[《Topological Quantum Reservoir Computing》arXiv:2611.24013v1 参考文献 〔11〕](https://arxiv.org/pdf/2611.24013v1#page=6)

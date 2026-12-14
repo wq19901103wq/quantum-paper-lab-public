@@ -11,11 +11,11 @@
 | 总仓库 | 6 | 本页下方 |
 | 原子重排 | 52 | [代码目录](../directions/rearrangement/CODE_INDEX.md) |
 | 成像、光镊生成与读出 | 37 | [代码目录](../directions/imaging-readout/CODE_INDEX.md) |
-| 实验控制与自动优化 | 84 | [代码目录](../directions/control/CODE_INDEX.md) |
-| 纠错与神经解码 | 120 | [代码目录](../directions/qec/CODE_INDEX.md) |
+| 实验控制与自动优化 | 89 | [代码目录](../directions/control/CODE_INDEX.md) |
+| 纠错与神经解码 | 122 | [代码目录](../directions/qec/CODE_INDEX.md) |
 | 编译与调度 | 6 | [代码目录](../directions/compilation/CODE_INDEX.md) |
 
-共 305 个自有脚本。以下说明来自源码注释；生成目录不运行算法。
+共 312 个自有脚本。以下说明来自源码注释；生成目录不运行算法。
 
 ## [catalog_io.py](../scripts/catalog_io.py)
 

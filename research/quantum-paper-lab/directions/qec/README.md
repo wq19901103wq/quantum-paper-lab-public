@@ -4,7 +4,8 @@
 
 - [Bravyi–Kitaev](BRAVYI_KITAEV_COMPARISON.md) 的五进一和十五进一协议在输入错误率为 15% 时效果相反。[两条曲线](results/bravyi-kitaev-20261213/curves.png)分别在 17.2673% 和 14.1480% 处与输入基线相交。
 - [Bravyi–Haah](BRAVYI_HAAH_COMPARISON.md) 在同一错误率目标下比较所需输入数。表 I 的 28 行和图 3 的 56 个点均吻合。[附录 B](BRAVYI_HAAH_CLASSIFICATION.md)另查了为什么该构造要达到距离 5 至少需要 49 位。
-- [Bennett 等](BBPSSW_COMPARISON.md)的式 (7)–(10) 达标，图 1 的一个端点超差。[Deutsch 等](DEJMPS_COMPARISON.md)的两幅图达标。比较协议存留率时，需说明是固定轮次还是固定输出保真度。
+- [Meier、Eastin 与 Knill](MEK_COMPARISON.md) 的图 5–7 所列曲线吻合，表 I 有三行超差。先做十进二还是十五进一，取决于[目标错误率](results/mek-20261214/optimal.csv)。
+- [Bennett 等](BBPSSW_COMPARISON.md)的式 (7)–(10) 达标，图 1 的一个端点超差。[Deutsch 等](DEJMPS_COMPARISON.md)的两幅图达标。另对 22,100 组初始保真度高于 1/2 的分布做了[收敛扫描](results/dejmps-basin-20261214/metrics.json)，其中 8,006 组在收敛前曾下降。比较协议存留率时，需说明是固定轮次还是固定输出保真度。
 
 ### 复跑 Bravyi–Haah、Bennett 和 Deutsch 三项仿真
 
@@ -28,7 +29,7 @@ python3.11 scripts/bravyi_haah_classification.py | cmp - results/bravyi-haah-202
 
 `scripts/decoder_metrics.py` 共用按 shot 计数的逻辑块错误与 Wilson 区间；码构造、噪声和各解码算法分别保留。Snowflake 的连续流另按每 d 轮逻辑翻转频率统计，不套用独立 shot 的区间。
 
-复用已有库和作者工程，分别保留基线、作者部分复现与本地参考实现。53 项运行记录，[14 篇逐篇状态](PAPERS.md) · [早期运行记录（节选）](RESULTS.md) · [第三方来源与许可](THIRD_PARTY.md)。
+复用已有库和作者工程，分别保留基线、作者部分复现与本地参考实现。55 项运行记录，[15 篇逐篇状态](PAPERS.md) · [早期运行记录（节选）](RESULTS.md) · [第三方来源与许可](THIRD_PARTY.md)。
 
 - **中性原子作者归档解码**：复用 Zenodo 的全部 100 个模型，重算四轮、d=3/5 的六种方法，12 项 LEPR 和 6 项抑制比与归档一致，并重画 Fig. 2d/2e；2e 保留作者原图及只修正阴影引用的图。MLE 使用缓存，未重新训练或运行求解器；正式版与归档配置不同。见[结果与限制](NEUTRAL_ATOM_DECODING_COMPARISON.md)和[运行约定](NEUTRAL_ATOM_DECODING_PROTOCOL.md)。
 - **ED8a 轮数仿真**：按论文 Pauli 噪声模型描述，复用 Stim/PyMatching 完成 d=3/5/7/9、1–20 轮、2,560 万 shots。d3/d5 的绝对水平和四→二十轮变化与原图不符，另两组较接近；未分解匹配图的端点诊断能让三组 20 轮比值进入读图范围，但作者配置未确认，“最多约 17%”仍未完整重现。它不包含神经/MLE 比较；见[主报告](NEUTRAL_ATOM_DECODING_COMPARISON.md)与[原始指标](results/neutral-atom-rounds-20261101/metrics.json)。

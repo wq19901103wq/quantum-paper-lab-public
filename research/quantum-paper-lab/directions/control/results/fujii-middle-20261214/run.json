@@ -1,0 +1,36 @@
+{
+  "experiment": {
+    "id": "control-fujii-middle",
+    "direction": "control",
+    "script": "scripts/fujii_middle_compare.py"
+  },
+  "status": "passed",
+  "exit_code": 0,
+  "elapsed_seconds": 70.11550937499851,
+  "command": [
+    "python3",
+    "scripts/fujii_middle_compare.py",
+    "--output",
+    "results/fujii-middle-20261214/metrics.json"
+  ],
+  "additional_commands": [],
+  "timestamp_utc": "2026-12-14T09:23:11.399064+00:00",
+  "environment": {
+    "python": "3.11.15",
+    "machine": "arm64",
+    "packages": {
+      "numpy": "1.23.5",
+      "scipy": "1.9.3",
+      "matplotlib": "3.6.3"
+    }
+  },
+  "sha256": {
+    "scripts/fujii_middle.py": "16722d6356f40ffedccdd7cfafd26eff189c23a9bcc1d2b330b7cb6a61ef3a0f",
+    "scripts/fujii_middle_compare.py": "1ca7a5d08648ec13225ec0e85b3b4e7afcb9aab094dc1f74344f22f38214d354",
+    "scripts/fujii_middle_reference.py": "ee5c1908e5aa2896cfda846ee92200e611e7109a8b06311fbafb7159ddd0d3ab",
+    "scripts/fujii_capacity_sweep.py": "159a3f70faa6dd3901de51d873e0d0a2faddde00228e96d4ad5a8930df56eea1",
+    "scripts/fujii_reservoir_capacity.py": "52e3859d127248945877411b55595242a85b4f080a5271975b6d9a9caa4e939e",
+    "scripts/fujii_fig5_compare.py": "3359ad2406eee6349b1b17b4f78401dd8897500310915e6e65cc5059c285b808",
+    "results/fujii-middle-20261214/paper.json": "9b238c729e7568106f5816ab22f4bd1a9b8f58c38f244f3adda84b6893317e84"
+  }
+}
