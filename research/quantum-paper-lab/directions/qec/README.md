@@ -22,7 +22,8 @@
 - **AlphaQubit 公开数据诊断**：按正文重建循环 Transformer，在公开 Pauli+ 数据上训练 1,024 更新；测试每 shot LER 1.348%/轮，全零预测参照 2.409%/轮。未取得作者预训练权重、DEM 与同条件 MWPM 基线，不能与原文 Fig. 4 对齐。见[AlphaQubit 对照](ALPHAQUBIT_COMPARISON.md)。
 - **神经解码器软件基准**：历史 MLP/3D-CNN/TCN/Transformer 使用简化架构和单项噪声，不能据 MLP 0.61% 与 MWPM 0.76% 的点估计宣称原论文已验证。作者五模型沿原四项噪声与训练循环；d3/10万 MLP 三种子已完成，最终 LER 1.778%–1.794%，同批 MWPM 1.59%，其余网格未跑。版本与差异见 [神经解码对照](NEURAL_DECODERS_COMPARISON.md)。
 - **持续/元 RL 解码**：完成原规模和十种子预算的平稳 MWPM 对照；精确电路与 CMDA 仍缺。见 [平稳基线与原文条件](ADAPTIVE_RL_COMPARISON.md)。
-- **RL 控制量子纠错**：独立 qec-rl-lab 已归入（third_party 子模块钉版）并完成正式对照——全文预算（1.8e9 周期/运行）漂移频率网格 {1000,150,75}×2 seed：改进 +0.13/−0.28~−0.30/−0.89，定性复现论文 Fig 5a 临界频率存在性，本地临界值低于论文 ~1/150。见 [RL 漂移对照](QEC_RL_STEERING_COMPARISON.md) 与 [RL-QEC 方法阅读](RL_QEC_LAB_REVIEW.md)。
+- **强化学习控制量子纠错**。在 [Stim 图 5c 对照](SIVAK_EMBEDDED_COMPARISON.md)中，码距从 13 增至 15 时，按式（8）从原图重算的整码学习速度下降约 5.54%，本地下降 2.64%。直接更新条件一致的 467 对门上，超额错误率衰减速度下降 0.35%。整码结果对训练种子敏感，仍为部分复现。
+- [早期 Qiskit 漂移对照](QEC_RL_STEERING_COMPARISON.md)使用外部项目 qec-rl-lab（版本 `1be3efa`，本仓库未附）。固定一个熵系数时，两个种子在漂移周期 1000 均有正收益，在 150 和 75 均为负。仅凭这组结果无法确定图 5a 的临界频率。另见[三个熵系数的 Stim 对照](SIVAK_STIM_COMPARISON.md)和[旧版实现审查](RL_QEC_LAB_REVIEW.md)。
 
 ## 环境与运行
 

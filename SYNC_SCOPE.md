@@ -10,7 +10,8 @@
 
 - [81 个实验入口](research/quantum-paper-lab/catalog/experiments.json)中有 79 个脚本随库提供。两个 Auctopus 入口从指定上游版本运行。各方向的依赖、许可和来源见相应目录的 README 和 THIRD_PARTY。
 - [归档复算示例](research/quantum-paper-lab/docs/REPRODUCTION_DIAGNOSIS.md#从归档数据重算既有结果2026-12-14)包括 Peters、光学读出和魔态蒸馏。[AtomMovr](research/quantum-paper-lab/directions/rearrangement/ATOMMOVR_REPLAY.md)另列六份作者数据、图 3 的下界和复算步骤。
-- 收录实验脚本、测试、配置、结果表，以及复算所需的预测数组、初始状态、搜索记录和训练轨迹。未随附的论文图像、第三方源码包、外部数据集和训练权重需按报告另取。部分研究用到了未随库提供的外部项目，运行条件以各篇说明为准。历史机器路径已经泛化。清理过路径的文件按公开版内容更新了对应摘要。
+- 收录实验脚本、测试、配置、结果表，以及复算所需的预测数组、初始状态、搜索记录和训练轨迹。未随附的论文图像、第三方源码包、外部数据集和训练权重需按报告另取。[早期 Qiskit 漂移对照](research/quantum-paper-lab/directions/qec/QEC_RL_STEERING_COMPARISON.md)依赖未随库提供的 qec-rl-lab 旧版。图 5c 的 Stim 分析不需要它。历史机器路径已经泛化。清理过路径的文件按公开版内容更新了对应摘要。
+- [GHZ4 早期探索](research/quantum-paper-lab/directions/control/results/measurement-ghz4-early-exploration-20261104/prepare.py)保留了当时的准备脚本。它需要原训练的设置、初始评估和检查点等未随附文件，无法只用公开版重建那次训练的起点。
 - 下面的命令从 `research/quantum-paper-lab` 运行。建议在新副本操作，光学读出脚本会重写对应结果目录中的文件。
 
 ## 图 5c 的局部条件对照

@@ -301,7 +301,7 @@ python "$CONTROL/scripts/peters_differentiator_search_compare.py" \
 
 论文对照取自修订图 4 的公开作图数据。标准工况下，小网络、大网络、仿射策略的平均能量依次为 119.224、104.425、144.259 μK，高温工况下分别是 199.217、167.241、229.630 μK。高温下大网络是六种反馈控制器中平均能量最低的一种。预定判断覆盖两种工况的 12 个柱值、三条完整高温曲线和这项排序。柱值按配对训练种子与配对测试回合估计差异，曲线按配对训练种子估计全曲线同时容限。[论文作图数值](https://github.com/math2peters/deep_RL_cavity_feedback_cooling/blob/ad938ca8c7643891f7e21e0e93caba17471b89c9/outputs/Fig4.json) · [逐点数值与容限](results/peters-sac-20261212/metrics.json)
 
-图 4a 的排名对应反馈开始后 546 μs。用作者的高温测试轨迹重算，大网络按五个种子等权平均为 167.241 μK，按图 4c 合并幸存轨迹，在同一时点为 167.515 μK。到曲线末端 2.7027 ms，大网络为 70.818 μK，Kalman 为 61.280 μK，此时 Kalman 更低。[作者原图](results/cavity-full-20261102/AuthorFig4.png) · [作者的两种平均方式](https://github.com/math2peters/deep_RL_cavity_feedback_cooling/blob/ad938ca8c7643891f7e21e0e93caba17471b89c9/src/evaluation/fig4.py)
+图 4a 的排名对应反馈开始后 546 μs。用作者的高温测试轨迹重算，大网络按五个种子等权平均为 167.241 μK，按图 4c 合并幸存轨迹，在同一时点为 167.515 μK。到曲线末端 2.7027 ms，大网络为 70.818 μK，Kalman 为 61.280 μK，此时 Kalman 更低。[用作者数据重绘的图 4](results/cavity-full-20261102/AuthorFig4.png) · [作者的两种平均方式](https://github.com/math2peters/deep_RL_cavity_feedback_cooling/blob/ad938ca8c7643891f7e21e0e93caba17471b89c9/src/evaluation/fig4.py)
 
 **图 4a、4b 的 12 项能量和存活率均达到预定标准。** 30 个策略共完成 30,658,560 个环境步、7,603,200 次梯度更新。每行对应五次独立训练和 5,000 个测试回合。能量单位为 μK，存活率的差值和容限单位为百分点。[作者图 4a、4b 作图数据](https://github.com/math2peters/deep_RL_cavity_feedback_cooling/blob/ad938ca8c7643891f7e21e0e93caba17471b89c9/outputs/Fig4.json) · [逐种子对照](results/peters-sac-20261212/comparison.md)
 
