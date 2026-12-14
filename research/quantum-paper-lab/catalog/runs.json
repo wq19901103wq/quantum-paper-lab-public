@@ -2892,6 +2892,46 @@
       "metrics_path": "directions/qec/results/graphqec-neighbor-20261215/metrics.json",
       "run_path": "directions/qec/results/graphqec-neighbor-20261215/run.json",
       "paper_reproduced": false
+    },
+    {
+      "id": "control-fujii-timer",
+      "direction": "control",
+      "title": "Fujii 与 Nakajima 图 11 的计时任务",
+      "summary": "总容量 4/4 项在 ±1 内。逐延迟的相关系数平方有 198/404 点在 ±0.02 内，短延迟处的低估与后段高估部分抵消。",
+      "limitations": "图 11 各实例的耦合及初态抽样方式未确定，计时曲线尚有 206 点超差。",
+      "metrics_path": "directions/control/results/fujii-timer-20261215/metrics.json",
+      "run_path": "directions/control/results/fujii-timer-20261215/run.json",
+      "paper_reproduced": false
+    },
+    {
+      "id": "qec-graphqec-tail",
+      "direction": "qec",
+      "title": "Hu 等 BB72 的九个噪声点",
+      "summary": "新增 24 万次采样，三个新点中只有 0.60% 在预定范围内。合计 9 点有 5 点符合范围，本地错误率均偏高。",
+      "limitations": "九点来自两组软件版本，不能把差异仅归因于噪声。",
+      "metrics_path": "directions/qec/results/graphqec-tail-20261215/metrics.json",
+      "run_path": "directions/qec/results/graphqec-tail-20261215/run.json",
+      "paper_reproduced": false
+    },
+    {
+      "id": "control-w-separable",
+      "direction": "control",
+      "title": "Lougovski 等图 11、12 的纯态下界",
+      "summary": "25 个原图点中，8 个超出纯态下界允许范围。图 11 在 R=0.2 的 1+3 纯态下界比原图高 0.021408，混态仍不能排除。",
+      "limitations": "1+3 的纯态界不能推广到混态，分支搜索仍有未展开区域。",
+      "metrics_path": "directions/control/results/w-separable-20261215/metrics.json",
+      "run_path": "directions/control/results/w-separable-20261215/run.json",
+      "paper_reproduced": false
+    },
+    {
+      "id": "control-boozer-recycling",
+      "direction": "control",
+      "title": "Boozer 等图 12 的四能级激光模型",
+      "summary": "正文参数下，90 个理论曲线顶点仅两个零泵浦点吻合。最大绝对差为 0.003752，改用图注通道后升至 0.103178。",
+      "limitations": "图 12a、12b 的非零泵浦点均超差，正文与图注的衰减下标不一致。",
+      "metrics_path": "directions/control/results/boozer-recycling-20261215/metrics.json",
+      "run_path": "directions/control/results/boozer-recycling-20261215/run.json",
+      "paper_reproduced": false
     }
   ]
 }

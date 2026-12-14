@@ -1,6 +1,6 @@
 # 逐篇实现清单
 
-共 64 篇，273 项运行记录（含本地模拟与分析）；完整复现 3 篇。
+共 64 篇，277 项运行记录（含本地模拟与分析）；完整复现 3 篇。
 
 查跨方向的论文、方法和原文，可打开 [AI × 量子计算逐篇书目](docs/AI_QUANTUM_PAPERS.md)。本表按实现登记统计。
 
@@ -12,8 +12,8 @@
 | --- | ---: | --- |
 | [原子重排](directions/rearrangement/PAPERS.md) | 10 | 45 项运行记录；完整复现 0 篇 |
 | [成像、光镊生成与读出](directions/imaging-readout/PAPERS.md) | 7 | 34 项运行记录；完整复现 0 篇 |
-| [实验控制与自动优化](directions/control/PAPERS.md) | 28 | 105 项运行记录；完整复现 1 篇 |
-| [纠错与神经解码](directions/qec/PAPERS.md) | 17 | 83 项运行记录；完整复现 2 篇 |
+| [实验控制与自动优化](directions/control/PAPERS.md) | 28 | 108 项运行记录；完整复现 1 篇 |
+| [纠错与神经解码](directions/qec/PAPERS.md) | 17 | 84 项运行记录；完整复现 2 篇 |
 | [编译与调度](directions/compilation/PAPERS.md) | 2 | 6 项运行记录；完整复现 0 篇 |
 
 状态分布：
@@ -300,3 +300,7 @@
 - [Birnbaum 等补充图 1 的同偏振频谱](directions/control/results/birnbaum-zz-20261215/metrics.json)：同偏振零延迟关联整线 386/386 点达标。透射通过 317/344，27 个超差点均在两处共振峰附近。 限制：黑色虚线的透射峰偏差尚未解释，未覆盖非零时延。
 - [Fujii 与 Nakajima 表 I 的六比特储备池](directions/control/results/fujii-narma-20261215/metrics.json)：表 I 的 25 项 NMSE 有 5 项达标，线性基线 4/5、量子读出 1/20。五个任务均重现增加虚拟节点时误差逐档下降。 限制：表 I 实例未取得，式 (A1) 的测试区间按文字说明取最后 1000 步。
 - [Hu 等 BB72 解码的相邻噪声点](directions/qec/results/graphqec-neighbor-20261215/metrics.json)：物理错误率 0.55% 时，每逻辑位每轮错误率从作者数据的 1.000352% 变为本次的 1.068118%，高 0.067766 个百分点。 限制：锁定版主种子下相邻两点均超差，斜率区间只反映本地抽样波动。
+- [Fujii 与 Nakajima 图 11 的计时任务](directions/control/results/fujii-timer-20261215/metrics.json)：总容量 4/4 项在 ±1 内。逐延迟的相关系数平方有 198/404 点在 ±0.02 内，短延迟处的低估与后段高估部分抵消。 限制：图 11 各实例的耦合及初态抽样方式未确定，计时曲线尚有 206 点超差。
+- [Hu 等 BB72 的九个噪声点](directions/qec/results/graphqec-tail-20261215/metrics.json)：新增 24 万次采样，三个新点中只有 0.60% 在预定范围内。合计 9 点有 5 点符合范围，本地错误率均偏高。 限制：九点来自两组软件版本，不能把差异仅归因于噪声。
+- [Lougovski 等图 11、12 的纯态下界](directions/control/results/w-separable-20261215/metrics.json)：25 个原图点中，8 个超出纯态下界允许范围。图 11 在 R=0.2 的 1+3 纯态下界比原图高 0.021408，混态仍不能排除。 限制：1+3 的纯态界不能推广到混态，分支搜索仍有未展开区域。
+- [Boozer 等图 12 的四能级激光模型](directions/control/results/boozer-recycling-20261215/metrics.json)：正文参数下，90 个理论曲线顶点仅两个零泵浦点吻合。最大绝对差为 0.003752，改用图注通道后升至 0.103178。 限制：图 12a、12b 的非零泵浦点均超差，正文与图注的衰减下标不一致。

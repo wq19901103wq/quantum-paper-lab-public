@@ -18,7 +18,7 @@ Agent 先读[阅读与数据指南](docs/AGENT_GUIDE.md)，用[机器可读知�
 
 ## 当前内容
 
-五个方向共登记 64 篇论文，273 项运行。按论文去重，30 篇有仿真复现成果，其中 3 篇整篇达标、27 篇部分复现。[Braunstein 等](directions/control/DOMAINS_COMPARISON.md)的图 1–5 说明，在原文的贝尔检验中，传态保真度高于 2/3 也可能不违反不等式。另两篇研究魔态蒸馏。[Bravyi–Kitaev](directions/qec/BRAVYI_KITAEV_COMPARISON.md) 给出两套协议的输入错误率阈值，[Bravyi–Haah](directions/qec/BRAVYI_HAAH_COMPARISON.md) 比较 28 个精度目标下的平均成本。纠缠提纯方面，[Deutsch 等的图 1、2](directions/qec/DEJMPS_COMPARISON.md)和[Bennett 等的式 (7)–(10)](directions/qec/BBPSSW_COMPARISON.md)达标，两篇都保留为部分复现。
+五个方向共登记 64 篇论文，277 项运行。按论文去重，30 篇有仿真复现成果，其中 3 篇整篇达标、27 篇部分复现。[Braunstein 等](directions/control/DOMAINS_COMPARISON.md)的图 1–5 说明，在原文的贝尔检验中，传态保真度高于 2/3 也可能不违反不等式。另两篇研究魔态蒸馏。[Bravyi–Kitaev](directions/qec/BRAVYI_KITAEV_COMPARISON.md) 给出两套协议的输入错误率阈值，[Bravyi–Haah](directions/qec/BRAVYI_HAAH_COMPARISON.md) 比较 28 个精度目标下的平均成本。纠缠提纯方面，[Deutsch 等的图 1、2](directions/qec/DEJMPS_COMPARISON.md)和[Bennett 等的式 (7)–(10)](directions/qec/BBPSSW_COMPARISON.md)达标，两篇都保留为部分复现。
 
 [纠缠提纯的净产率](directions/qec/BDSW_HASHING_COMPARISON.md)、[五对纠错电路](directions/qec/BDSW_FIVE_COMPARISON.md)和[猫码的零率阈值](directions/qec/CAT_CAPACITY_COMPARISON.md)都可从原文图表复算。[四态优化、码字和电路搜索](directions/qec/results/bdsw-search-20261214/protocol.md)分别对照了逐态成本、逻辑标签和操作数。[五比特以内的搜索](directions/qec/results/cat-search-20261214/profiles.csv)还列出了穷举与随机抽样分别找到的码。
 

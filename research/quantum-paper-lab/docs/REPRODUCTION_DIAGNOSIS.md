@@ -20,6 +20,22 @@ NARMA 目标用原信号递推，只对注入的量子态另作缩放。按式 (
 
 首次采样停在第一流，日志显示 OpenMP 无法建立共享内存。换到支持共享内存的环境后，同配置八流跑完。按流重抽，分别计算同种子配对和独立抽样的斜率区间。两个区间都覆盖作者斜率，但相邻两点都偏高。作差会抵消部分共同偏移，应同时列出逐点偏差。[原文对照](../directions/qec/GRAPHQEC_NEIGHBOR_COMPARISON.md) · [逐项结果](../directions/qec/results/graphqec-neighbor-20261215/comparison.csv)
 
+## Fujii 与 Nakajima 图 11 的计时任务
+
+先在每条评估轨迹内计算相关系数平方，再对试次和系统分层平均。只看 301 项的和，会漏掉短延迟低估和后段高估相互抵消的问题。PDF 折线合并了部分共线顶点，须沿原折线恢复整数延迟位置。[原文对照](../directions/control/FUJII_TIMER_COMPARISON.md) · [逐项结果](../directions/control/results/fujii-timer-20261215/comparison.csv)
+
+## Hu 等 BB72 的九个噪声点
+
+在流内按一次试验中出错的逻辑位数计算方差。新三点的计数均高于作者值，只有一个差值小于较窄的三倍合并标准误。重算时将输入目录映射为固定的归档名称，避免临时路径改变结果。[原文对照](../directions/qec/GRAPHQEC_TAIL_COMPARISON.md) · [逐项结果](../directions/qec/results/graphqec-tail-20261215/comparison.csv)
+
+## Lougovski 等图 11、12 的纯态下界
+
+对 1+3 纯态同时使用单路振幅的三角上界和下界。只用旧下界时，图 11 的 R=0.2 仍可落入误差范围。细分输出概率后纯态可以排除，混态需独立使用按单激发概率加权的界。[原文对照](../directions/control/W_SEPARABLE_COMPARISON.md) · [逐项结果](../directions/control/results/w-separable-20261215/comparison.csv)
+
+## Boozer 等图 12 的四能级激光模型
+
+正文与图注对衰减通道的下标相反，需按始末能级列出两个模型。两个截断得到相同的光子数，仍未重现曲线。不可只凭稳态残差小认定模型参数正确。[原文对照](../directions/control/BOOZER_RECYCLING_COMPARISON.md) · [逐项结果](../directions/control/results/boozer-recycling-20261215/comparison.csv)
+
 ## 表 I 高精度复算
 
 相邻有效数字的间隔在十进制整次幂处改变。初稿把一位有效数字 1 的舍入下界写成 0.5，检查前一个可表示数 0.9 后改为 0.95。用有理数核算 AA 的成本和误差，在输入错误率 0.0099 处两项分别偏低和偏高。利用单调性，可排除不作中间舍入时同一个输入错误率同时满足两项的可能。[原文对照](../directions/qec/MEK_PRECISION_COMPARISON.md) · [逐项结果](../directions/qec/results/mek-precision-20261215/comparison.csv)

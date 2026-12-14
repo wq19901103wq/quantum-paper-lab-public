@@ -301,7 +301,7 @@
       ],
       "author_code_status": "author_inference_run",
       "reusable_part": "作者模型、权重、电路及 BP+OSD；CPU 推理移植和原公式对照见 directions/qec/GRAPHQEC_COMPARISON.md。",
-      "missing_conditions": "六个 BP+OSD 噪声点分别达到发布表的 8 万次样本量。没有复原按失败数和分布式时间同步停止的过程。其余基线点和全部神经网络点仍为小样本，其他码族、原预算训练和 CUDA 对照未完成。锁定版主种子下相邻两点均超差，斜率区间只反映本地抽样波动。",
+      "missing_conditions": "九个 BP+OSD 噪声点分别达到发布表的 8 万次样本量。没有复原按失败数和分布式时间同步停止的过程。其余基线点和全部神经网络点仍为小样本，其他码族、原预算训练和 CUDA 对照未完成。锁定版主种子下相邻两点均超差，斜率区间只反映本地抽样波动。九点来自两组软件版本，不能把差异仅归因于噪声。",
       "comparison_notes": "surface/color/QLDPC 分开记录逻辑错误率和批次延迟，不能跨噪声模型直接排名。",
       "sources": [
         {
@@ -342,13 +342,15 @@
         "qec-graphqec-comparison",
         "qec-graphqec-bposd-budget",
         "qec-graphqec-band",
-        "qec-graphqec-neighbor"
+        "qec-graphqec-neighbor",
+        "qec-graphqec-tail"
       ],
-      "implementation_summary": "BB72 的作者神经模型与传统 BP+OSD 在 14 个噪声点各完成 1,024 shots。BP+OSD 在 p=0.0075 按原表 80,000 次采样重跑，差 +0.04346272 个百分点。新增 48 万次采样。三个低噪声点均在预定范围内。表 1 的每逻辑位每轮错误率为 0.665%，本次为 0.708296%，按作者锁定版本为 0.709657%。物理错误率 0.55% 时，每逻辑位每轮错误率从作者数据的 1.000352% 变为本次的 1.068118%，高 0.067766 个百分点。",
+      "implementation_summary": "BB72 的作者神经模型与传统 BP+OSD 在 14 个噪声点各完成 1,024 shots。BP+OSD 在 p=0.0075 按原表 80,000 次采样重跑，差 +0.04346272 个百分点。新增 48 万次采样。三个低噪声点均在预定范围内。表 1 的每逻辑位每轮错误率为 0.665%，本次为 0.708296%，按作者锁定版本为 0.709657%。物理错误率 0.55% 时，每逻辑位每轮错误率从作者数据的 1.000352% 变为本次的 1.068118%，高 0.067766 个百分点。新增 24 万次采样，三个新点中只有 0.60% 在预定范围内。合计 9 点有 5 点符合范围，本地错误率均偏高。",
       "document_ids": [
         "graphqec-comparison",
         "graphqec-band-comparison",
-        "graphqec-neighbor-comparison"
+        "graphqec-neighbor-comparison",
+        "graphqec-tail-comparison"
       ]
     },
     {
@@ -3940,7 +3942,7 @@
       "code": [],
       "author_code_status": "not_confirmed",
       "reusable_part": "按第 II、III 节构造自旋演化和线性读出，用第 IV 节的训练预算、去偏和求和公式计算短时记忆与奇偶校验容量。矢量原图可读取均值和标准差。",
-      "missing_conditions": "未取得作者图 5 的作图程序、逐实例耦合和输入及伪逆截断值。其他主要任务尚未完成。权重变化是诊断，保留原仿真数据和判定。原图耦合与输入实例仍未确认。表 I 实例未取得，式 (A1) 的测试区间按文字说明取最后 1000 步。",
+      "missing_conditions": "未取得作者图 5 的作图程序、逐实例耦合和输入及伪逆截断值。其他主要任务尚未完成。权重变化是诊断，保留原仿真数据和判定。原图耦合与输入实例仍未确认。表 I 实例未取得，式 (A1) 的测试区间按文字说明取最后 1000 步。图 11 各实例的耦合及初态抽样方式未确定，计时曲线尚有 206 点超差。",
       "comparison_notes": "图 5 左栏 3/14 条曲线达到预定精度，其中两条为线性基线。右栏短时记忆峰位符合 4/5 档耦合，按正文求和的总容量曲线通过 0/10。缺少作者逐实例数据，热图数值由颜色反推。同条件下中栏和右栏的读数有差异。",
       "sources": [
         {
@@ -3962,16 +3964,18 @@
         "fujii-reservoir-comparison",
         "fujii-middle-comparison",
         "fujii-delay-comparison",
-        "fujii-narma-comparison"
+        "fujii-narma-comparison",
+        "fujii-timer-comparison"
       ],
       "experiments": [
         "control-fujii-delay",
         "control-fujii-capacity-sweep",
         "control-fujii-middle",
         "control-fujii-delay-weight",
-        "control-fujii-narma"
+        "control-fujii-narma",
+        "control-fujii-timer"
       ],
-      "implementation_summary": "独立仿真图 5 左右两栏，对照 537 个均值。左栏两条基线和一条量子曲线达到精度。右栏五档耦合中四档重现短时记忆峰位，十条总容量曲线尚有数值差距。短时记忆达标 54/66 点，奇偶校验达标 14/66 点。仅 V = 5 的短时记忆整线达标。按原定义 12 条曲线仅 1 条达标。仅算过去的延迟时有 2 条达标，仍没有能统一解释所有曲线的权重。表 I 的 25 项 NMSE 有 5 项达标，线性基线 4/5、量子读出 1/20。五个任务均重现增加虚拟节点时误差逐档下降。"
+      "implementation_summary": "独立仿真图 5 左右两栏，对照 537 个均值。左栏两条基线和一条量子曲线达到精度。右栏五档耦合中四档重现短时记忆峰位，十条总容量曲线尚有数值差距。短时记忆达标 54/66 点，奇偶校验达标 14/66 点。仅 V = 5 的短时记忆整线达标。按原定义 12 条曲线仅 1 条达标。仅算过去的延迟时有 2 条达标，仍没有能统一解释所有曲线的权重。表 I 的 25 项 NMSE 有 5 项达标，线性基线 4/5、量子读出 1/20。五个任务均重现增加虚拟节点时误差逐档下降。总容量 4/4 项在 ±1 内。逐延迟的相关系数平方有 198/404 点在 ±0.02 内，短延迟处的低估与后段高估部分抵消。"
     },
     {
       "id": "arxiv:quant-ph/0403025",
@@ -4993,7 +4997,7 @@
       "code": [],
       "author_code_status": "not_confirmed",
       "reusable_part": "计算四模单激发投影方差，比较完全可分、二分和有损测量边界，另以两组随机态和显式分块态检查适用区间。",
-      "missing_conditions": "图 11、12 有损虚线有 23 个点超差。原文未指明单路衰减位置，24 组设定均无法同时对齐两图。有限复振幅搜索不保证全局最小，原文未提供散点分布和种子。输出端四种接法均不能解释全图。原文损耗位置不明，1+3 与完全可分态的最小值尚未全部确定。",
+      "missing_conditions": "图 11、12 有损虚线有 23 个点超差。原文未指明单路衰减位置，24 组设定均无法同时对齐两图。有限复振幅搜索不保证全局最小，原文未提供散点分布和种子。输出端四种接法均不能解释全图。原文损耗位置不明，1+3 与完全可分态的最小值尚未全部确定。1+3 的纯态界不能推广到混态，分支搜索仍有未展开区域。",
       "comparison_notes": "同横坐标逐点比较，保留第一级之后首臂衰减、按总点击归一的主结果。另列位置和归一约定的影响。无训练或择优。",
       "sources": [
         {
@@ -5014,14 +5018,16 @@
       "document_ids": [
         "w-state-comparison",
         "w-loss-bounds-comparison",
-        "w-output-comparison"
+        "w-output-comparison",
+        "w-separable-comparison"
       ],
       "experiments": [
         "control-w-state-loss",
         "control-w-loss-bounds",
-        "control-w-output"
+        "control-w-output",
+        "control-w-separable"
       ],
-      "implementation_summary": "图 2 三个极值吻合，图 3–12 的 311 个边界读数有 288 个达标，图 3–10 全部取点在容差内。888 项中有 176 项的可行值低于原图容差下限，涉及 20 组测量设置。2+2 分割的 12 个最小值均可构造，其中 10 个超出原图 ±0.02。图 11 的 R=0.3 处，原图 0.227855，理论最小值 0.275，差 +0.047145。"
+      "implementation_summary": "图 2 三个极值吻合，图 3–12 的 311 个边界读数有 288 个达标，图 3–10 全部取点在容差内。888 项中有 176 项的可行值低于原图容差下限，涉及 20 组测量设置。2+2 分割的 12 个最小值均可构造，其中 10 个超出原图 ±0.02。图 11 的 R=0.3 处，原图 0.227855，理论最小值 0.275，差 +0.047145。25 个原图点中，8 个超出纯态下界允许范围。图 11 在 R=0.2 的 1+3 纯态下界比原图高 0.021408，混态仍不能排除。"
     },
     {
       "id": "doi:10.1103/PhysRevLett.92.127902",
@@ -5135,7 +5141,7 @@
       "code": [],
       "author_code_status": "not_confirmed",
       "reusable_part": "比较两种腔长的四能级稳态和半经典基线，扫描泵浦失谐，检验真空拉比分裂。",
-      "missing_conditions": "改用 4.0 MHz 后图 7、8 的 244 点全部达标，图 10 还需让腔与原子同向平移才达标。原文未确认这组条件。图 5 的有限截断能减小差距，收敛结果仍超差。图 12–14 的多能级模型尚未完成。",
+      "missing_conditions": "改用 4.0 MHz 后图 7、8 的 244 点全部达标，图 10 还需让腔与原子同向平移才达标。原文未确认这组条件。图 5 的有限截断能减小差距，收敛结果仍超差。图 12–14 的多能级模型尚未完成。图 12a、12b 的非零泵浦点均超差，正文与图注的衰减下标不一致。",
       "comparison_notes": "以正文 4.2 MHz 为主，图 1 确定回泵跃迁。半经典曲线结束后停止对比。无训练和择优。",
       "sources": [
         {
@@ -5148,13 +5154,15 @@
       ],
       "document_ids": [
         "boozer-laser-comparison",
-        "boozer-scaling-comparison"
+        "boozer-scaling-comparison",
+        "boozer-recycling-comparison"
       ],
       "experiments": [
         "control-boozer-laser",
-        "control-boozer-scaling"
+        "control-boozer-scaling",
+        "control-boozer-recycling"
       ],
-      "implementation_summary": "正文参数下图 7、8 有 192/244 点达标，四能级布居全部吻合。图 10 直接按式 (1) 有 12/57 点达标。正文 4.2 MHz 下新增 1,145/1,351 点达标，图 11 发射谱为 205/213。"
+      "implementation_summary": "正文参数下图 7、8 有 192/244 点达标，四能级布居全部吻合。图 10 直接按式 (1) 有 12/57 点达标。正文 4.2 MHz 下新增 1,145/1,351 点达标，图 11 发射谱为 205/213。正文参数下，90 个理论曲线顶点仅两个零泵浦点吻合。最大绝对差为 0.003752，改用图注通道后升至 0.103178。"
     }
   ]
 }

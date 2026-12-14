@@ -1,0 +1,60 @@
+{
+  "experiment": {
+    "id": "control-boozer-recycling",
+    "direction": "control",
+    "script": "scripts/boozer_recycling.py"
+  },
+  "status": "passed",
+  "paper_reproduced": false,
+  "exit_code": 0,
+  "elapsed_seconds": 3.11548783298349,
+  "command": [
+    "python3",
+    "-B",
+    "scripts/boozer_recycling.py",
+    "--output",
+    "results/boozer-recycling-20261215/metrics.json"
+  ],
+  "additional_commands": [
+    [
+      "python3",
+      "-B",
+      "scripts/read_boozer_recycling.py",
+      "page.svg",
+      "results/boozer-recycling-20261215/reference.csv"
+    ],
+    [
+      "python3",
+      "-B",
+      "scripts/plot_timer_recycling.py",
+      "results/boozer-recycling-20261215/comparison.csv",
+      "results/boozer-recycling-20261215/comparison.png"
+    ]
+  ],
+  "timestamp_utc": "2026-12-14T22:50:37.971748+00:00",
+  "environment": {
+    "python": "3.11.15",
+    "machine": "arm64",
+    "packages": {
+      "numpy": "1.26.4",
+      "matplotlib": "3.7.2"
+    },
+    "OPENBLAS_NUM_THREADS": "1",
+    "VECLIB_MAXIMUM_THREADS": "1",
+    "OMP_NUM_THREADS": "1",
+    "MKL_NUM_THREADS": "1",
+    "pdf_extraction": "pdftocairo version 26.06.0"
+  },
+  "sha256": {
+    "results/boozer-recycling-20261215/comparison.csv": "9dbf086220aaf3bde94914407955ec737978e6816a220e9f834a4e8eaf0d685d",
+    "results/boozer-recycling-20261215/comparison.png": "b321f893ca225073568939d3d346eefc867a60d65cb5ffb84f3edd71253a639a",
+    "results/boozer-recycling-20261215/metrics.json": "70123f380b74534f31b1d6799d73abaf18834a02865628752850150d86918167",
+    "results/boozer-recycling-20261215/protocol.md": "42b2178ab9eb2f94c273a8df0497232c7dbd2861370edfdab885f1fb1b140b4e",
+    "results/boozer-recycling-20261215/reference.csv": "3e906538769ac60e31ee3b7040513b3dd27d04e97477dea851e88f4e80fdfde0",
+    "scripts/boozer_laser.py": "9b845b5a37aed3285bb329638c9a3c02b5e3a05b435d400d9d4a368905a6ad01",
+    "scripts/boozer_recycling.py": "d449f22ac2ef3cf2277bfcdf44124d7ad1aa76cc5d97d3bcbf2c79619211eb02",
+    "scripts/plot_timer_recycling.py": "c7bb9cd45ce6d2c290b4c83408981bf99ab05da40a000935c1de252e5c63b559",
+    "scripts/read_boozer_recycling.py": "05e63656c25ffe7a35c81fdd209d1e96d7a75bc2808d845d5d87f65dc6291c3d",
+    "tests/test_boozer_recycling.py": "ae9be7197a766e30e329d80f2cffee781387a5bb0cd135e17588a61dc11d97e3"
+  }
+}

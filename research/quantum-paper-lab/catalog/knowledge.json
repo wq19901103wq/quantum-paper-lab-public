@@ -3802,6 +3802,52 @@
       "topic_ids": [
         "neural-decoding"
       ]
+    },
+    {
+      "id": "fujii-timer-comparison",
+      "path": "directions/control/FUJII_TIMER_COMPARISON.md",
+      "title": "Fujii 与 Nakajima 图 11 的计时任务",
+      "category": "implementation",
+      "summary": "对照六比特储备池的四条计时曲线及四个总容量。",
+      "topic_ids": [
+        "quantum-machine-learning",
+        "reproduction-methods"
+      ]
+    },
+    {
+      "id": "graphqec-tail-comparison",
+      "path": "directions/qec/GRAPHQEC_TAIL_COMPARISON.md",
+      "title": "Hu 等 BB72 的九个噪声点",
+      "category": "implementation",
+      "summary": "在作者配置内补齐三个单批噪声点，按逐次错误位数估计不确定性。",
+      "topic_ids": [
+        "neural-decoding"
+      ]
+    },
+    {
+      "id": "w-separable-comparison",
+      "path": "directions/control/W_SEPARABLE_COMPARISON.md",
+      "title": "Lougovski 等图 11、12 的纯态下界",
+      "category": "implementation",
+      "summary": "在输出端单路损耗的假设下，分别计算完全可分及 1+3 分割的纯态与混态下界。",
+      "topic_ids": [
+        "kimble-lab",
+        "quantum-characterization",
+        "quantum-networks",
+        "reproduction-methods"
+      ]
+    },
+    {
+      "id": "boozer-recycling-comparison",
+      "path": "directions/control/BOOZER_RECYCLING_COMPARISON.md",
+      "title": "Boozer 等图 12 的四能级激光模型",
+      "category": "implementation",
+      "summary": "按正文与图注分别改变衰减通道，对照图 12a、12b 的腔内平均光子数。",
+      "topic_ids": [
+        "kimble-lab",
+        "cavity-qed",
+        "reproduction-methods"
+      ]
     }
   ],
   "search_goal_groups": [
@@ -6720,7 +6766,8 @@
       "document_ids": [
         "w-state-comparison",
         "w-loss-bounds-comparison",
-        "w-output-comparison"
+        "w-output-comparison",
+        "w-separable-comparison"
       ],
       "relations": [
         {
@@ -6737,6 +6784,11 @@
           "catalog": "runs",
           "id": "control-w-output",
           "reason": "对逐投影归一的四种输出端损耗位置求混合态下界，用显式乘积态检验 2+2 分割的可达性。"
+        },
+        {
+          "catalog": "runs",
+          "id": "control-w-separable",
+          "reason": "在输出端单路损耗的假设下，分别计算完全可分及 1+3 分割的纯态与混态下界。"
         }
       ]
     },
@@ -6755,7 +6807,8 @@
         "fujii-reservoir-comparison",
         "fujii-middle-comparison",
         "fujii-delay-comparison",
-        "fujii-narma-comparison"
+        "fujii-narma-comparison",
+        "fujii-timer-comparison"
       ],
       "relations": [
         {
@@ -6782,6 +6835,11 @@
           "catalog": "runs",
           "id": "control-fujii-narma",
           "reason": "沿用图 5 的模型约定，按附录 A2 的叠加正弦信号比较五个 NARMA 任务、线性回归和四种虚拟节点数。"
+        },
+        {
+          "catalog": "runs",
+          "id": "control-fujii-timer",
+          "reason": "对照六比特储备池的四条计时曲线及四个总容量。"
         }
       ]
     },
@@ -7142,7 +7200,8 @@
         "yan-si1000-comparison",
         "graphqec-band-comparison",
         "cmda-faults-comparison",
-        "graphqec-neighbor-comparison"
+        "graphqec-neighbor-comparison",
+        "graphqec-tail-comparison"
       ],
       "relations": [
         {
@@ -7274,6 +7333,11 @@
           "catalog": "runs",
           "id": "qec-graphqec-neighbor",
           "reason": "按作者锁定版本在 p=0.0055 增加 8 万次 BP+OSD 采样，并与 p=0.005 比较逐点偏差和斜率。"
+        },
+        {
+          "catalog": "runs",
+          "id": "qec-graphqec-tail",
+          "reason": "在作者配置内补齐三个单批噪声点，按逐次错误位数估计不确定性。"
         }
       ]
     },
@@ -8582,7 +8646,10 @@
         "dejmps-convergence-comparison",
         "w-output-comparison",
         "birnbaum-zz-comparison",
-        "fujii-narma-comparison"
+        "fujii-narma-comparison",
+        "fujii-timer-comparison",
+        "w-separable-comparison",
+        "boozer-recycling-comparison"
       ],
       "relations": [
         {
@@ -9134,6 +9201,21 @@
           "catalog": "runs",
           "id": "control-fujii-narma",
           "reason": "沿用图 5 的模型约定，按附录 A2 的叠加正弦信号比较五个 NARMA 任务、线性回归和四种虚拟节点数。"
+        },
+        {
+          "catalog": "runs",
+          "id": "control-fujii-timer",
+          "reason": "对照六比特储备池的四条计时曲线及四个总容量。"
+        },
+        {
+          "catalog": "runs",
+          "id": "control-w-separable",
+          "reason": "在输出端单路损耗的假设下，分别计算完全可分及 1+3 分割的纯态与混态下界。"
+        },
+        {
+          "catalog": "runs",
+          "id": "control-boozer-recycling",
+          "reason": "按正文与图注分别改变衰减通道，对照图 12a、12b 的腔内平均光子数。"
         }
       ]
     },
@@ -9698,7 +9780,9 @@
         "cpf-joint-comparison",
         "neutral-phases-comparison",
         "w-output-comparison",
-        "birnbaum-zz-comparison"
+        "birnbaum-zz-comparison",
+        "w-separable-comparison",
+        "boozer-recycling-comparison"
       ],
       "relations": [
         {
@@ -11537,6 +11621,16 @@
           "catalog": "runs",
           "id": "control-birnbaum-zz",
           "reason": "沿用双偏振腔的稳态模型，改用 z 驱动，按半线宽对照黑色虚线的零延迟关联和透射。"
+        },
+        {
+          "catalog": "runs",
+          "id": "control-w-separable",
+          "reason": "在输出端单路损耗的假设下，分别计算完全可分及 1+3 分割的纯态与混态下界。"
+        },
+        {
+          "catalog": "runs",
+          "id": "control-boozer-recycling",
+          "reason": "按正文与图注分别改变衰减通道，对照图 12a、12b 的腔内平均光子数。"
         }
       ]
     },
@@ -11579,7 +11673,8 @@
         "boozer-laser-comparison",
         "cpf-modes-comparison",
         "boozer-scaling-comparison",
-        "cpf-joint-comparison"
+        "cpf-joint-comparison",
+        "boozer-recycling-comparison"
       ],
       "relations": [
         {
@@ -11711,6 +11806,11 @@
           "catalog": "runs",
           "id": "control-cpf-joint",
           "reason": "同时检验波形保真度、自发损耗和正文泄漏率，覆盖同一频域模型的全部正衰减率。"
+        },
+        {
+          "catalog": "runs",
+          "id": "control-boozer-recycling",
+          "reason": "按正文与图注分别改变衰减通道，对照图 12a、12b 的腔内平均光子数。"
         }
       ]
     },
@@ -11776,7 +11876,8 @@
         "zhang-continuous-comparison",
         "cpf-joint-comparison",
         "neutral-phases-comparison",
-        "w-output-comparison"
+        "w-output-comparison",
+        "w-separable-comparison"
       ],
       "relations": [
         {
@@ -12048,6 +12149,11 @@
           "catalog": "runs",
           "id": "control-w-output",
           "reason": "对逐投影归一的四种输出端损耗位置求混合态下界，用显式乘积态检验 2+2 分割的可达性。"
+        },
+        {
+          "catalog": "runs",
+          "id": "control-w-separable",
+          "reason": "在输出端单路损耗的假设下，分别计算完全可分及 1+3 分割的纯态与混态下界。"
         }
       ]
     },
@@ -15711,7 +15817,8 @@
         "kimble-reading-index",
         "w-state-comparison",
         "w-loss-bounds-comparison",
-        "w-output-comparison"
+        "w-output-comparison",
+        "w-separable-comparison"
       ],
       "related_source_ids": [
         "kimble-author-feed"
@@ -17221,7 +17328,8 @@
         "kimble-one-atom-laser-theory-2004",
         "kimble-reading-index",
         "boozer-laser-comparison",
-        "boozer-scaling-comparison"
+        "boozer-scaling-comparison",
+        "boozer-recycling-comparison"
       ],
       "related_source_ids": [
         "kimble-author-feed",
@@ -24828,7 +24936,8 @@
         "fujii-reservoir-comparison",
         "fujii-middle-comparison",
         "fujii-delay-comparison",
-        "fujii-narma-comparison"
+        "fujii-narma-comparison",
+        "fujii-timer-comparison"
       ],
       "reading_file": {
         "role": "main",

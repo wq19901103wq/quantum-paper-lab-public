@@ -1,6 +1,6 @@
 # GraphQEC：作者模型的 CPU 推理与 BP+OSD 对照
 
-更新至 2026-12-15。BB72 的 BP+OSD 已在 6 个物理错误率下分别按作者发布的 80,000 次采样对照。[低噪声三点和表 1 的版本与种子比较](GRAPHQEC_BAND_COMPARISON.md)以及[0.0055 的新增采样和相邻点斜率](GRAPHQEC_NEIGHBOR_COMPARISON.md)另列。下文保留 0.0075 及早期每点 1,024 次的两种解码结果。
+更新至 2026-12-15。BB72 的 BP+OSD 已在 9 个物理错误率下分别按作者发布的 80,000 次采样对照，见[九点汇总及新增三点](GRAPHQEC_TAIL_COMPARISON.md)。[低噪声三点和表 1 的版本与种子比较](GRAPHQEC_BAND_COMPARISON.md)以及[0.0055 的新增采样和相邻点斜率](GRAPHQEC_NEIGHBOR_COMPARISON.md)另列。下文保留 0.0075 及早期每点 1,024 次的两种解码结果。
 
 来源：[论文](https://arxiv.org/abs/2502.19971)、[作者工程](https://github.com/Fadelis98/graphqec-paper)，提交 `51c40743d9cb83a468c4512e34752ea807f1ce21`（MIT）；作者发布的 BB72 checkpoint SHA256 为 `b5b5bb3f64fb9d07887a3c29bef182794f745b77d1f268db80eaf3296445f149`。
 

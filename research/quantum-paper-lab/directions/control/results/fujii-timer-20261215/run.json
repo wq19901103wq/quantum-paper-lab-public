@@ -1,0 +1,60 @@
+{
+  "experiment": {
+    "id": "control-fujii-timer",
+    "direction": "control",
+    "script": "scripts/fujii_timer.py"
+  },
+  "status": "passed",
+  "paper_reproduced": false,
+  "exit_code": 0,
+  "elapsed_seconds": 26.63229095801944,
+  "command": [
+    "python3",
+    "-B",
+    "scripts/fujii_timer.py",
+    "--output",
+    "results/fujii-timer-20261215/metrics.json"
+  ],
+  "additional_commands": [
+    [
+      "python3",
+      "-B",
+      "scripts/read_fujii_timer.py",
+      "page.svg",
+      "results/fujii-timer-20261215/reference.csv"
+    ],
+    [
+      "python3",
+      "-B",
+      "scripts/plot_timer_recycling.py",
+      "results/fujii-timer-20261215/comparison.csv",
+      "results/fujii-timer-20261215/comparison.png"
+    ]
+  ],
+  "timestamp_utc": "2026-12-14T22:50:06.470663+00:00",
+  "environment": {
+    "python": "3.11.15",
+    "machine": "arm64",
+    "packages": {
+      "numpy": "1.26.4",
+      "matplotlib": "3.7.2"
+    },
+    "OPENBLAS_NUM_THREADS": "1",
+    "VECLIB_MAXIMUM_THREADS": "1",
+    "OMP_NUM_THREADS": "1",
+    "MKL_NUM_THREADS": "1",
+    "pdf_extraction": "pdftocairo version 26.06.0"
+  },
+  "sha256": {
+    "results/fujii-timer-20261215/comparison.csv": "e3881fa58e1686d74d06354ce6db3baabf8639e3a0327795442d58b5fad19299",
+    "results/fujii-timer-20261215/comparison.png": "0382e008f993a199f4fa9e213fa518053ffda9ac9e8664ee0584ae4dbdea8ba0",
+    "results/fujii-timer-20261215/metrics.json": "91770a209394eb286a844ea2c071e910526a0f69c419a2a224cc753b5cd59fe6",
+    "results/fujii-timer-20261215/protocol.md": "ff4d04f7cc2def8e057eafb7376eb4ce84ebfd2430d7cbd8b420c20fb6370507",
+    "results/fujii-timer-20261215/reference.csv": "6c6a3d6f437022a05381ad334de1acf6640fc1c88e54b7bb0d9c334f4f2b242b",
+    "scripts/fujii_narma.py": "01904cd9bb7f9384c716f7b6200ad888be943f4c55b010fec3d46ad383f1aa68",
+    "scripts/fujii_timer.py": "c0fd8a2f1cbd205d700db7645bd2ef27019cc228a46042049b2cb1b83225b9e0",
+    "scripts/plot_timer_recycling.py": "c7bb9cd45ce6d2c290b4c83408981bf99ab05da40a000935c1de252e5c63b559",
+    "scripts/read_fujii_timer.py": "32989deec372a72ec9230619e71aa24e6f85f358fef022254b3db5c9be3072a4",
+    "tests/test_fujii_timer.py": "34ee4f1ad5c73e467758fbe101b739b6888460324ea2d4a71eb3c33a0cae99bb"
+  }
+}

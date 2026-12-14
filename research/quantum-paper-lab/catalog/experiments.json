@@ -1321,6 +1321,34 @@
       "environment": "../control/.deps/bk98",
       "script": "scripts/graphqec_neighbor.py",
       "scope": "按作者锁定版本在 p=0.0055 增加 8 万次 BP+OSD 采样，并与 p=0.005 比较逐点偏差和斜率。"
+    },
+    {
+      "id": "control-fujii-timer",
+      "direction": "control",
+      "environment": ".deps/bk98",
+      "script": "scripts/fujii_timer.py",
+      "scope": "对照六比特储备池的四条计时曲线及四个总容量。"
+    },
+    {
+      "id": "qec-graphqec-tail",
+      "direction": "qec",
+      "environment": "../control/.deps/bk98",
+      "script": "scripts/graphqec_tail.py",
+      "scope": "在作者配置内补齐三个单批噪声点，按逐次错误位数估计不确定性。"
+    },
+    {
+      "id": "control-w-separable",
+      "direction": "control",
+      "environment": ".deps/bk98",
+      "script": "scripts/w_separable.py",
+      "scope": "在输出端单路损耗的假设下，分别计算完全可分及 1+3 分割的纯态与混态下界。"
+    },
+    {
+      "id": "control-boozer-recycling",
+      "direction": "control",
+      "environment": ".deps/bk98",
+      "script": "scripts/boozer_recycling.py",
+      "scope": "按正文与图注分别改变衰减通道，对照图 12a、12b 的腔内平均光子数。"
     }
   ]
 }
