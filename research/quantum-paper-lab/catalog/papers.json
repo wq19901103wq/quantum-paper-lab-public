@@ -4674,6 +4674,52 @@
         "observed_metrics": "图 1–4 的 12,184 个可见顶点和图 5 的 648 次比较均达标。η=0.90 时，最大 CHSH 关联量回落至 2 对应 F=0.656914，较原文约 0.66 低 0.003086。图 1–4 的最大图面距离为 0.692 个绘图单位，图 5 为 2.195 像素，经典界的最大绝对差小于 2×10⁻¹⁶。",
         "remaining_differences": "仅考察原文的四个位移设置。图 5 有 126 列两支曲线共用线心。正文引用的实验读数不计入仿真。"
       }
+    },
+    {
+      "id": "doi:10.1103/PhysRevLett.90.253601",
+      "title": "Efficient Engineering of Multiatom Entanglement through Single-Photon Detections",
+      "authors": [
+        "L.-M. Duan",
+        "H. J. Kimble"
+      ],
+      "paper_url": "https://doi.org/10.1103/PhysRevLett.90.253601",
+      "reading_url": "https://authors.library.caltech.edu/api/records/pvnjv-fzc80/files/DUAprl03.pdf/content",
+      "reading_version": "Physical Review Letters 90, 253601 (2003)",
+      "direction": "control",
+      "platform": "光学腔内原子、偏振分束与单光子探测",
+      "role": "method",
+      "collection_status": "reference",
+      "reading_scope": "fulltext",
+      "implementation_status": "reference_run",
+      "paper_reproduced": false,
+      "code": [],
+      "author_code_status": "not_confirmed",
+      "reusable_part": "从联合态计算两腔偏振读出，按单腔的等概率路径模型计数，逐次激发制备 Dicke 态和叠加态。",
+      "missing_conditions": "5 个原子的纠缠概率为 0.00018，平均 5555.56 次，超出正文 0.00019 和 5400 次的容差。筛选 N 次点击后，17 个联合概率均与二项式有差异。光子旋转和印刷激发算符的相位约定不同。",
+      "comparison_notes": "按绝热同波包极限计算。分列正文算例、印刷公式和无碰撞路径计数。对相同相位与反号相位分别比较复系数目标态。无训练或同条件数值基线。",
+      "sources": [
+        {
+          "id": "kimble-publication-pvnjv-fzc80",
+          "type": "journal",
+          "url": "https://authors.library.caltech.edu/api/records/pvnjv-fzc80/files/DUAprl03.pdf/content",
+          "version": "Physical Review Letters 90, 253601 (2003)",
+          "location": "第 1–4 页，图 1、2 和式 (1)–(6)，第 3 页两组算例"
+        },
+        {
+          "id": "arxiv:quant-ph/0301164",
+          "type": "preprint",
+          "url": "https://arxiv.org/pdf/quant-ph/0301164v1",
+          "version": "arXiv:quant-ph/0301164v1，2003-01-29",
+          "location": "预印本只列出 10 个原子的算例，正式版另有 5 个原子的算例。"
+        }
+      ],
+      "document_ids": [
+        "duan-comparison"
+      ],
+      "experiments": [
+        "control-duan"
+      ],
+      "implementation_summary": "两腔 9 组共 36 种读出和单腔总成功率吻合。10 个原子按路径计数得到纠缠概率 0.01772281，平均 56.424 次，均符合正文精度。"
     }
   ]
 }

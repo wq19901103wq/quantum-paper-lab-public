@@ -1,11 +1,11 @@
 # 实验控制与自动优化：逐篇实现状态
 
-70 项运行记录；完整复现 1 篇。共享基线运行不代表论文方法已实现。
+71 项运行记录；完整复现 1 篇。共享基线运行不代表论文方法已实现。
 
 ![实验控制与自动优化的论文任务与评测路径](figures/papers.svg)
 
 由总仓库 scripts/render_catalog.py 生成；修改 catalog/papers.json 后重新生成。
-清单 SHA256：`95dd7005dc03ee0ccd7ad3e7708721805d98d4622e9d6b466a787090c0f4e375`
+清单 SHA256：`4f927c36cbf5a98bd8b2e7ba7f3d92336d45cdf99ae38237b1625ca82456bf91`
 
 ## Reinforcement learning in cold atom experiments
 
@@ -748,3 +748,30 @@
 - [Physical Review A 64, 022321 (2001)](https://authors.library.caltech.edu/api/records/84sjw-9bt70/files/BRApra01.pdf/content)：第 IV、V 节和附录，图 1–5、式 (45)、(47)–(49)、(A1)–(A7) 及注 [49]
 - [arXiv:quant-ph/0012001v3，2000-12-12](https://arxiv.org/pdf/quant-ph/0012001v3)：图 1–4，缺正式版图 5
 - [arXiv v3 源包](https://arxiv.org/src/quant-ph/0012001v3)：figure1.eps 到 figure4b.eps，共九幅
+
+## Efficient Engineering of Multiatom Entanglement through Single-Photon Detections
+
+[论文](https://doi.org/10.1103/PhysRevLett.90.253601) · `doi:10.1103/PhysRevLett.90.253601`
+
+平台：光学腔内原子、偏振分束与单光子探测。材料：全文。收录：参考库。角色：method。
+
+当前状态：**参考实现已运行**。两腔 9 组共 36 种读出和单腔总成功率吻合。10 个原子按路径计数得到纠缠概率 0.01772281，平均 56.424 次，均符合正文精度。
+
+运行记录：
+
+- [Duan 与 Kimble 的单光子探测制备多原子纠缠](results/duan-20261214/metrics.json)：两腔 9 组共 36 种读出和单腔总成功率吻合。10 个原子按路径计数得到纠缠概率 0.01772281，平均 56.424 次，均符合正文精度。 限制：5 个原子的纠缠概率为 0.00018，平均 5555.56 次，超出正文 0.00019 和 5400 次的容差。筛选 N 次点击后，17 个联合概率均与二项式有差异。光子旋转和印刷激发算符的相位约定不同。
+
+可复用源码：
+
+- 现有材料中尚未确认对应源码；下列工具建议仍需选定版本和验证，不表示作者提供了实现。
+
+可实现部分：从联合态计算两腔偏振读出，按单腔的等概率路径模型计数，逐次激发制备 Dicke 态和叠加态。
+
+缺少的条件：5 个原子的纠缠概率为 0.00018，平均 5555.56 次，超出正文 0.00019 和 5400 次的容差。筛选 N 次点击后，17 个联合概率均与二项式有差异。光子旋转和印刷激发算符的相位约定不同。
+
+比较方式与限制：按绝热同波包极限计算。分列正文算例、印刷公式和无碰撞路径计数。对相同相位与反号相位分别比较复系数目标态。无训练或同条件数值基线。
+
+来源与版本：
+
+- [Physical Review Letters 90, 253601 (2003)](https://authors.library.caltech.edu/api/records/pvnjv-fzc80/files/DUAprl03.pdf/content)：第 1–4 页，图 1、2 和式 (1)–(6)，第 3 页两组算例
+- [arXiv:quant-ph/0301164v1，2003-01-29](https://arxiv.org/pdf/quant-ph/0301164v1)：预印本只列出 10 个原子的算例，正式版另有 5 个原子的算例。
