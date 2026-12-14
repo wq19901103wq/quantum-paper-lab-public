@@ -8,6 +8,12 @@
 
 ![论文与本地指标差得很远时，先查哪里？ 物理模型与可见信息，逐项比较动力学、噪声和策略输入 → 方法及预算，核对原训练、基线、初值和停止规则 → 同口径计分，按原文主指标与选模规则重读结果 → 回到具体运行，用配置、轨迹和失败例定位仍未解释的差异。](assets/guide-reproduction-diagnosis.svg)
 
+## 连续变量光路的阈值为何与正文末位不同
+
+[密集编码](../directions/control/DENSE_CODING_COMPARISON.md)中，相位和测量端口必须配套。在 r=1、位移方差为 1 时，只换一处会把互信息从 2.126928 降到 0.126928。用[九组积分和端口对照](../directions/control/results/dense-coding-20261214/integrals.csv)确认符号后再求交点。50 位精度二分也给出 n=1.883486。先舍入 r 再回代，才会把 n 的第三位小数从 3 变成 4。正文没有写舍入顺序，保留[直接求根的差值](../directions/control/results/dense-coding-20261214/metrics.json)。
+
+[宽带传态](../directions/control/BROADBAND_COMPARISON.md)的直接通道最初只计算了最终闭式，无法独立发现噪声项遗漏。改为先约去临界点的公共因子，再累加独立真空模的方差。交换通道另从四路振幅数值优化增益。图 5–7 的 974 个量子曲线点都吻合，但[连续带宽](../directions/control/results/broadband-20261214/text.csv)有 9 个超差。取双边全宽时，单边步长 0.1 会使带宽按 0.2 递增。[阈值两侧的数值](../directions/control/results/broadband-20261214/grid.csv)说明这一规则能重现正文全部带宽，原文是否采用此规则仍不清楚。
+
 ## 公式、电路与原图给出不同结果时该信哪一个？
 
 **先用能暴露差异的输入。** [Bennett 等的递推](../directions/qec/BDSW_HASHING_COMPARISON.md)初版把 Bell 分量配错了。各向同性输入下有两项相等，只核对第一轮保真度看不出错误。改用非对称分布逐项与密度矩阵计算比较，修正配对并保留各轮的完整分布。每轮两对输入至多产生一对输出，存留比例是成功概率的一半，累计存留比例后再比较切换到 hashing 的净产率。图 7–9 的 731 个有效点全部吻合。

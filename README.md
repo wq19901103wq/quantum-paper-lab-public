@@ -12,7 +12,7 @@
 
 ## 仿真复现进展
 
-五个方向共登记 [55 篇论文](research/quantum-paper-lab/PAPERS.md)，包括上方专题书目以外的工作。按论文的模型、方法、基线、训练预算和结果选取规则，**2 篇达到整篇仿真标准**。其余 53 篇中，26 篇运行了参考实现，16 篇跑通了作者工程的一部分，5 篇跑通了配套基线，4 篇还缺实现条件，2 篇是背景或综述。单图和单项指标单独列出，公开实验数据的离线重算另列。可查阅 [191 条运行记录](research/quantum-paper-lab/catalog/runs.json)、[复算示例](research/quantum-paper-lab/docs/REPRODUCTION_DIAGNOSIS.md)和[外部依赖说明](SYNC_SCOPE.md)。
+五个方向共登记 [57 篇论文](research/quantum-paper-lab/PAPERS.md)，包括上方专题书目以外的工作。按论文的模型、方法、基线、训练预算和结果选取规则，**2 篇达到整篇仿真标准**。其余 55 篇中，28 篇运行了参考实现，16 篇跑通了作者工程的一部分，5 篇跑通了配套基线，4 篇还缺实现条件，2 篇是背景或综述。单图和单项指标单独列出，公开实验数据的离线重算另列。可查阅 [193 条运行记录](research/quantum-paper-lab/catalog/runs.json)、[复算示例](research/quantum-paper-lab/docs/REPRODUCTION_DIAGNOSIS.md)和[外部依赖说明](SYNC_SCOPE.md)。
 
 ### 整篇仿真达标
 
@@ -31,6 +31,8 @@
 | [Meier、Eastin 与 Knill，四比特码蒸馏](research/quantum-paper-lab/directions/qec/MEK_COMPARISON.md) | 图 5、6 的 1,638 个点和图 7 所列方案的成本、切换点均吻合。表 I 有 3 行超差。枚举 63 种顺序后，发现 6 段目标错误率可用更低成本达到。 |
 | Bennett 等，纠缠提纯与量子纠错 | [图 7–9、表 1、2、4](research/quantum-paper-lab/directions/qec/BDSW_HASHING_COMPARISON.md) 的 731 个图点、80 项表格对照和附录 40 项全部达标。直接 hashing 阈值为 0.810710，原文为 0.8107。F = 5/8 时双向产率为 0.004570055，高于原文下界 0.00457。四态优化得到 0.117619，与解析式吻合，逐态与正文 0.117 的差值均超出预设容差。[图 18 的电路](research/quantum-paper-lab/directions/qec/BDSW_FIVE_COMPARISON.md)重现了表 3 全部 16 行，按式 (77)、(78) 计算则只吻合 14 行。式 (89)、(90) 的 256 个错误对全部通过，但两个逻辑码字的标签互换。随机搜索最短 31 步，原文 11 步。另用精确搜索找到 [9 步电路](research/quantum-paper-lab/directions/qec/results/bdsw-search-20261214/metrics.json)，按表 1 可恢复全部 16 种输入。 |
 | [DiVincenzo、Shor 与 Smolin，猫码](research/quantum-paper-lab/directions/qec/CAT_CAPACITY_COMPARISON.md) | 表 I 的 15 行和图 9 的 41 个标记、两条参考线全部吻合。内外码长均为 5 时，临界保真度为 0.809439，原文为 0.80944。图 8 的 245 个超差点中，[196 个（80%）集中在低传输率区](research/quantum-paper-lab/directions/qec/results/cat-capacity-20261214/sampling.png)。[穷举用一至五个物理比特编码一个逻辑比特的稳定子码](research/quantum-paper-lab/directions/qec/results/cat-search-20261214/profiles.csv)，五比特猫码的阈值最低，为 0.809644。本地随机搜索漏了这一组。注 [36] 内 3 外 5 的阈值仍有差异。 |
+| [Braunstein 与 Kimble，连续变量密集编码](research/quantum-paper-lab/directions/control/DENSE_CODING_COMPARISON.md) | 密集编码和三条单模基线共 804 个容量值符合公式。超过压缩零拍的分界是平均 1 个光子。与理想计数的交点为 1.883486，较原文 1.884 低 0.000514，略超容差。 |
+| [van Loock 等，宽带传态](research/quantum-paper-lab/directions/control/BROADBAND_COMPARISON.md) | 图 5–7 的 974 个量子曲线点和 75 个经典参照点均吻合。五组纠缠交换后的带宽都缩小。连续求根有 1/10 个带宽符合正文，步长 0.1 的补充扫描能得到全部 10 个值。原文未注明步长。 |
 | [Takeno 等，压缩光谱](research/quantum-paper-lab/directions/control/TAKENO_OPO_COMPARISON.md) | 图 3 按印刷式计算有 78/588 点达标。把频率换算为角频率后，图 3 的 588 点和图 4 色带边界的 5,367 点全部达标。按标称 3.9° 计算，无损极限比正文低 0.0137 dB。小角近似和角度取整都能解释差异。 |
 | [Zhang 等，连续变量传态](research/quantum-paper-lab/directions/control/ZHANG_TELEPORT_COMPARISON.md) | Bob 输出保真度 0.68618、噪声 2.82094 dB，按原文精度为 0.69 和 2.82 dB。保留 99/1 分束镜后，图 2–5 的 7,111 个点均达标。图 15 用探测前增益作横轴时 189/189 点达标。图 8、10、19 尚未全部吻合。 |
 | [Deutsch 等，纠缠提纯，图 1、2](research/quantum-paper-lab/directions/qec/DEJMPS_COMPARISON.md) | 两幅图的 132 个点全部达标。初始保真度为 0.55 时，十轮后达到 0.999835，每百万对输入平均留下 30.38 对。另对初始保真度高于 1/2 的 22,100 组网格点仿真，均在 19 轮内收敛到距 1 不超过 10⁻¹²。正文中“约千倍”的比较缺少停止条件，暂未确认。 |

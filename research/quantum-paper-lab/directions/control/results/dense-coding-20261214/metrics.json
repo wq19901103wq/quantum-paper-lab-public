@@ -1,0 +1,126 @@
+{
+  "source": "10.1103/PhysRevA.61.042302",
+  "unit": "nat/use",
+  "points": 201,
+  "max_abs_delta": {
+    "dense": 8.881784197001252e-16,
+    "r": 1.2417195605074483e-08,
+    "thermal": 4.884981308350689e-15,
+    "coherent": 1.7763568394002505e-15,
+    "squeezed": 8.881784197001252e-16,
+    "squeezed_r": 2.2766238005900163e-08
+  },
+  "order": {
+    "coherent": true,
+    "squeezed": true,
+    "thermal": true
+  },
+  "crossings": {
+    "thermal": {
+      "values": {
+        "n": {
+          "paper": 1.884,
+          "actual": 1.883485761829344,
+          "delta": -0.0005142381706559895,
+          "tolerance": 0.0005,
+          "passed": false
+        },
+        "r": {
+          "paper": 0.7809,
+          "actual": 0.7808556010065273,
+          "delta": -4.439899347274956e-05,
+          "tolerance": 5e-05,
+          "passed": true
+        },
+        "dB": {
+          "paper": 6.78,
+          "actual": 6.782425573607641,
+          "delta": 0.0024255736076410628,
+          "tolerance": 0.005,
+          "passed": true
+        }
+      },
+      "capacity": 1.8611307277376612,
+      "gap": 2.220446049250313e-16,
+      "change_of_sign": true,
+      "n_from_printed_r": 1.8836974186485882
+    },
+    "squeezed": {
+      "values": {
+        "n": {
+          "paper": 1.0,
+          "actual": 1.0,
+          "delta": 0.0,
+          "tolerance": 1e-09,
+          "passed": true
+        },
+        "r": {
+          "paper": 0.5493,
+          "actual": 0.5493061477437083,
+          "delta": 6.147743708329045e-06,
+          "tolerance": 5e-05,
+          "passed": true
+        },
+        "dB": {
+          "paper": 4.77,
+          "actual": 4.771212576812498,
+          "delta": 0.0012125768124988667,
+          "tolerance": 0.005,
+          "passed": true
+        }
+      },
+      "capacity": 1.0986122886681096,
+      "gap": 0.0,
+      "change_of_sign": true,
+      "n_from_printed_r": 0.9999815671110935
+    }
+  },
+  "asymptotes": {
+    "points": [
+      {
+        "r": 2,
+        "n": 26.799075016572118,
+        "dense": 6.614711520695036,
+        "thermal": 4.306796903374413,
+        "ratio": 1.5358772816782589
+      },
+      {
+        "r": 4,
+        "n": 1489.9789935208642,
+        "dense": 14.613705976485576,
+        "thermal": 8.306852800684192,
+        "ratio": 1.7592349746804135
+      },
+      {
+        "r": 6,
+        "n": 81376.89570950196,
+        "dense": 22.613705638993363,
+        "thermal": 12.306852819433765,
+        "ratio": 1.8374889153857463
+      },
+      {
+        "r": 8,
+        "n": 4443054.760253936,
+        "dense": 30.61370563888015,
+        "thermal": 16.30685281944005,
+        "ratio": 1.8773521768948775
+      }
+    ],
+    "slopes": {
+      "dense": 3.999999999943393,
+      "thermal": 2.0000000000031424
+    },
+    "closer_to_two": true,
+    "passed": true
+  },
+  "max_abs_integral_delta": 1.7763568394002505e-15,
+  "checks": {
+    "grid": true,
+    "order": true,
+    "integral_and_phase": true,
+    "asymptotes": true,
+    "thermal": false,
+    "squeezed": true
+  },
+  "paper_reproduced": false
+}

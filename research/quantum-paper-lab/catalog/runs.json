@@ -2072,6 +2072,26 @@
       "metrics_path": "directions/qec/results/bdsw-search-20261214/metrics.json",
       "run_path": "directions/qec/results/bdsw-search-20261214/run.json",
       "paper_reproduced": false
+    },
+    {
+      "id": "control-dense-coding",
+      "direction": "control",
+      "title": "Braunstein 与 Kimble 的连续变量密集编码",
+      "summary": "密集编码和三条基线的 804 个容量值均符合公式，与压缩零拍的非零交点为 1 个光子。",
+      "limitations": "与理想计数的交点为 1.883486，较正文 1.884 低 0.000514，略超容差。原文未说明舍入顺序。",
+      "metrics_path": "directions/control/results/dense-coding-20261214/metrics.json",
+      "run_path": "directions/control/results/dense-coding-20261214/run.json",
+      "paper_reproduced": false
+    },
+    {
+      "id": "control-broadband",
+      "direction": "control",
+      "title": "van Loock 等的宽带传态",
+      "summary": "图 5–7 的 974 个量子曲线点、75 个经典参照点和正文 10 个峰值均吻合。纠缠交换后五组带宽都变窄。",
+      "limitations": "连续求根仅有 1/10 个带宽符合正文精度。步长 0.1 的补充扫描吻合 10/10 个，但原文未给步长。频率换算为 0.501266，比正文 0.56 低 0.058734。",
+      "metrics_path": "directions/control/results/broadband-20261214/metrics.json",
+      "run_path": "directions/control/results/broadband-20261214/run.json",
+      "paper_reproduced": false
     }
   ]
 }

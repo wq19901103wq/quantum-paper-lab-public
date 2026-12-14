@@ -2884,6 +2884,32 @@
         "quantum-control",
         "reproduction-methods"
       ]
+    },
+    {
+      "id": "dense-coding-comparison",
+      "path": "directions/control/DENSE_CODING_COMPARISON.md",
+      "title": "Braunstein 与 Kimble 的连续变量密集编码",
+      "category": "implementation",
+      "summary": "在相同信号路光子预算下优化密集编码和压缩零拍，另算相干态外差、热分布光子计数及两处非零交点。",
+      "topic_ids": [
+        "kimble-lab",
+        "quantum-networks",
+        "quantum-squeezing",
+        "reproduction-methods"
+      ]
+    },
+    {
+      "id": "broadband-comparison",
+      "path": "directions/control/BROADBAND_COMPARISON.md",
+      "title": "van Loock 等的宽带传态",
+      "category": "implementation",
+      "summary": "按独立真空模传播直接传态和纠缠交换噪声，逐频率优化交换增益，对照图 5–7 及峰值和带宽。",
+      "topic_ids": [
+        "kimble-lab",
+        "quantum-networks",
+        "quantum-squeezing",
+        "reproduction-methods"
+      ]
     }
   ],
   "search_goal_groups": [
@@ -7215,7 +7241,9 @@
         "bdsw-hashing-comparison",
         "bdsw-five-comparison",
         "cat-capacity-comparison",
-        "takeno-opo-comparison"
+        "takeno-opo-comparison",
+        "dense-coding-comparison",
+        "broadband-comparison"
       ],
       "relations": [
         {
@@ -7512,6 +7540,16 @@
           "catalog": "runs",
           "id": "qec-bdsw-search",
           "reason": "数值最小化四态制备成本，按两种目标搜索五对纠错电路，逐码字、逐错误对核对恢复条件。"
+        },
+        {
+          "catalog": "runs",
+          "id": "control-dense-coding",
+          "reason": "在相同信号路光子预算下优化密集编码和压缩零拍，另算相干态外差、热分布光子计数及两处非零交点。"
+        },
+        {
+          "catalog": "runs",
+          "id": "control-broadband",
+          "reason": "按独立真空模传播直接传态和纠缠交换噪声，逐频率优化交换增益，对照图 5–7 及峰值和带宽。"
         }
       ]
     },
@@ -8048,7 +8086,9 @@
         "kimble-fulltext-status",
         "kimble-neoclassical-light-2009",
         "cirac-loss-comparison",
-        "zhang-teleport-comparison"
+        "zhang-teleport-comparison",
+        "dense-coding-comparison",
+        "broadband-comparison"
       ],
       "relations": [
         {
@@ -9747,6 +9787,16 @@
           "catalog": "runs",
           "id": "control-zhang-pump",
           "reason": "用图 7 的损耗估算图 8、10，按式 (4) 对照图 15，并由图 10 和图 18 回推图 19。"
+        },
+        {
+          "catalog": "runs",
+          "id": "control-dense-coding",
+          "reason": "在相同信号路光子预算下优化密集编码和压缩零拍，另算相干态外差、热分布光子计数及两处非零交点。"
+        },
+        {
+          "catalog": "runs",
+          "id": "control-broadband",
+          "reason": "按独立真空模传播直接传态和纠缠交换噪声，逐频率优化交换增益，对照图 5–7 及峰值和带宽。"
         }
       ]
     },
@@ -9936,7 +9986,9 @@
         "kimble-neoclassical-light-2009",
         "kimble-fulltext-status",
         "cirac-loss-comparison",
-        "zhang-teleport-comparison"
+        "zhang-teleport-comparison",
+        "dense-coding-comparison",
+        "broadband-comparison"
       ],
       "relations": [
         {
@@ -10108,6 +10160,16 @@
           "catalog": "runs",
           "id": "control-zhang-pump",
           "reason": "用图 7 的损耗估算图 8、10，按式 (4) 对照图 15，并由图 10 和图 18 回推图 19。"
+        },
+        {
+          "catalog": "runs",
+          "id": "control-dense-coding",
+          "reason": "在相同信号路光子预算下优化密集编码和压缩零拍，另算相干态外差、热分布光子计数及两处非零交点。"
+        },
+        {
+          "catalog": "runs",
+          "id": "control-broadband",
+          "reason": "按独立真空模传播直接传态和纠缠交换噪声，逐频率优化交换增益，对照图 5–7 及峰值和带宽。"
         }
       ]
     },
@@ -10500,7 +10562,9 @@
         "related-frequency-beamsplitter-2025",
         "kimble-neoclassical-light-2009",
         "kimble-fulltext-status",
-        "takeno-opo-comparison"
+        "takeno-opo-comparison",
+        "dense-coding-comparison",
+        "broadband-comparison"
       ],
       "relations": [
         {
@@ -10597,6 +10661,16 @@
           "catalog": "runs",
           "id": "control-takeno-opo",
           "reason": "计算两个相位涨落下的光谱，比较图 3、4 的曲线、色带和最优损耗。"
+        },
+        {
+          "catalog": "runs",
+          "id": "control-dense-coding",
+          "reason": "在相同信号路光子预算下优化密集编码和压缩零拍，另算相干态外差、热分布光子计数及两处非零交点。"
+        },
+        {
+          "catalog": "runs",
+          "id": "control-broadband",
+          "reason": "按独立真空模传播直接传态和纠缠交换噪声，逐频率优化交换增益，对照图 5–7 及峰值和带宽。"
         }
       ]
     },
@@ -16258,10 +16332,11 @@
       "title": "Broadband teleportation",
       "url": "https://authors.library.caltech.edu/records/d66sd-kdr91",
       "version": "2000-08；article；2026-11-11 目录快照。",
-      "read_scope": "已整理书目与来源；正文未逐篇阅读。代表作的摘要或局部正文阅读范围见专题导读。",
+      "read_scope": "选读正式版图 5–7 和式 (62)–(78)，核对预印本。",
       "document_ids": [
         "kimble-bibliography",
-        "kimble-lab"
+        "kimble-lab",
+        "broadband-comparison"
       ],
       "related_source_ids": [
         "kimble-author-feed"
@@ -16279,7 +16354,11 @@
       "issue": "2",
       "pages": "Art. No. 022309",
       "abstract": "Quantum teleportation of an unknown broadband electromagnetic field is investigated. The continuous-variable teleportation protocol by Braunstein and Kimble [Phys. Rev. Lett. 80, 869 (1998)] for teleporting the quantum state of a single mode of the electromagnetic field is generalized for the case of a multimode field with finite bandwith. We discuss criteria for continuous-variable teleportation with various sets of input states and apply them to the teleportation of broadband fields. We first consider as a set of input fields (from which an independent state preparer draws the inputs to be teleported) arbitrary pure Gaussian states with unknown coherent amplitude (squeezed or coherent states). This set of input states, further restricted to an alphabet of coherent states, was used in the experiment by Furusawa et al. [Science 282, 706 (1998)]. It requires unit-gain teleportation for optimizing the teleportation fidelity. In our broadband scheme, the excess noise added through unit-gain teleportation due to the finite degree of the squeezed-state entanglement is just twice the (entanglement) source's squeezing spectrum for its \"quiet quadrature.\" The teleportation of one half of an entangled state (two-mode squeezed vacuum state), i.e., \"entanglement swapping,\" and its verification are optimized under a certain nonunit gain condition. We will also give a broadband description of this continuous-variable entanglement swapping based on the single-mode scheme by van Loock and Braunstein [Phys. Rev. A 61, 10 302 (2000)].",
-      "abstract_scope": "官方元数据原摘要，用于检索；保存不表示逐篇精读。"
+      "abstract_scope": "官方元数据原摘要，用于检索；保存不表示逐篇精读。",
+      "paper_id": "doi:10.1103/PhysRevA.62.022309",
+      "reading_level": "selected-sections",
+      "reading_date": "2026-12-14",
+      "reading_url": "https://arxiv.org/pdf/quant-ph/9902030v2"
     },
     {
       "id": "kimble-publication-wz5tz-p7288",
@@ -16425,11 +16504,12 @@
       "title": "Dense coding for continuous variables",
       "url": "https://authors.library.caltech.edu/records/ar1s5-xbt97",
       "version": "2000-04；article；2026-11-11 目录快照。",
-      "read_scope": "已整理书目与来源；正文未逐篇阅读。代表作的摘要或局部正文阅读范围见专题导读。",
+      "read_scope": "选读正式版第 2–3 页，图 1、2 和式 (3)–(17)，核对预印本。",
       "document_ids": [
         "kimble-bibliography",
         "kimble-lab",
-        "kimble-reading-index"
+        "kimble-reading-index",
+        "dense-coding-comparison"
       ],
       "related_source_ids": [
         "kimble-author-feed",
@@ -16449,7 +16529,11 @@
       "issue": "4",
       "pages": "Art. No. 042302",
       "abstract": "A scheme to achieve dense quantum coding for the quadrature amplitudes of the electromagnetic field is presented. The protocol utilizes shared entanglement provided by nondegenerate parametric down-conversion in the limit of large gain to attain high efficiency. For a constraint in the mean number of photons n̄ associated with modulation in the signal channel, the channel capacity for dense coding is found to be ln(1+n̄+n̄^2), which always beats coherent-state communication and surpasses squeezed-state communication for n̄>1. For n̄≫1, the dense coding capacity approaches twice that of either scheme.",
-      "abstract_scope": "官方元数据原摘要，用于检索；保存不表示逐篇精读。"
+      "abstract_scope": "官方元数据原摘要，用于检索；保存不表示逐篇精读。",
+      "paper_id": "doi:10.1103/PhysRevA.61.042302",
+      "reading_level": "selected-sections",
+      "reading_date": "2026-12-14",
+      "reading_url": "https://arxiv.org/pdf/quant-ph/9910010v1"
     },
     {
       "id": "kimble-publication-e0gv9-y9k16",

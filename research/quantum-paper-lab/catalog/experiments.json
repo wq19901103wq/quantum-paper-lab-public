@@ -747,6 +747,20 @@
       "environment": "../control/.deps/bk98",
       "script": "scripts/bdsw_search.py",
       "scope": "数值最小化四态制备成本，按两种目标搜索五对纠错电路，逐码字、逐错误对核对恢复条件。"
+    },
+    {
+      "id": "control-dense-coding",
+      "direction": "control",
+      "environment": ".deps/bk98",
+      "script": "scripts/dense_coding.py",
+      "scope": "在相同信号路光子预算下优化密集编码和压缩零拍，另算相干态外差、热分布光子计数及两处非零交点。"
+    },
+    {
+      "id": "control-broadband",
+      "direction": "control",
+      "environment": ".deps/bk98",
+      "script": "scripts/broadband.py",
+      "scope": "按独立真空模传播直接传态和纠缠交换噪声，逐频率优化交换增益，对照图 5–7 及峰值和带宽。"
     }
   ]
 }

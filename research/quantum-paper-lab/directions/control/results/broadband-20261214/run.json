@@ -1,0 +1,38 @@
+{
+  "experiment": {
+    "id": "control-broadband",
+    "direction": "control",
+    "script": "scripts/broadband.py"
+  },
+  "status": "passed",
+  "exit_code": 0,
+  "elapsed_seconds": 1.1192725420114584,
+  "command": [
+    "python3",
+    "scripts/broadband.py",
+    "--output",
+    "results/broadband-20261214/metrics.json"
+  ],
+  "additional_commands": [],
+  "timestamp_utc": "2026-12-14T13:14:01.620190+00:00",
+  "environment": {
+    "python": "3.11.15",
+    "machine": "arm64",
+    "packages": {
+      "numpy": "1.26.4",
+      "scipy": "1.12.0",
+      "matplotlib": "3.7.2"
+    }
+  },
+  "sha256": {
+    "scripts/broadband_direct.py": "a48db81a73a7dad8c381345e9a8aa7fd1e590d4039fedd277a186b563e5af77c",
+    "scripts/broadband_swap.py": "4efe0f8e39744faab47ed642a1579135ef4805df17e2f6b35ce31662d992b0eb",
+    "tests/test_broadband_direct.py": "35dc5450c24d55597820de69cc67ff929b00a3abbb962a2459f1af35596fd21d",
+    "tests/test_broadband_swap.py": "5edc8764645390b274536203b89a35fe398fda6be42a6d949ea7d3bfbe68b743",
+    "results/broadband-20261214/protocol.md": "46ff1ebac49793a70385470f805f4c6ac0deee8db29276ebda23301def72b1fa",
+    "scripts/broadband.py": "aee748f50fe6e42c8bfb3877c50eac74e37498c5d8083f9fe45a8d116fec9b57",
+    "tests/test_broadband.py": "fc15f8019082364c2258c53109281bfbb4845ceadf6511b97b2e2f1489e10958",
+    "scripts/opo_spectrum.py": "75b2f5f6fd8ac3f1adb103accf291ed81c7c3367907c7002d401494e1da8ddcb",
+    "results/broadband-20261214/reference.csv": "e2daa4957a05e408cd9924de1883e600b6f32f380169210b83367c1ab3167ac6"
+  }
+}

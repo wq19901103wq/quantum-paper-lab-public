@@ -4511,6 +4511,106 @@
         "control-takeno-opo"
       ],
       "implementation_summary": "图 3 按印刷式通过 78/588 点。换算为角频率后通过 588/588 点，图 4 色带边界通过 5,367/5,367 点。3.9° 时无损极限与正文相差 −0.013703 dB，小角近似相差 −0.000280 dB。"
+    },
+    {
+      "id": "doi:10.1103/PhysRevA.61.042302",
+      "title": "Dense coding for continuous variables",
+      "authors": [
+        "Samuel L. Braunstein",
+        "H. J. Kimble"
+      ],
+      "paper_url": "https://doi.org/10.1103/PhysRevA.61.042302",
+      "reading_url": "https://arxiv.org/pdf/quant-ph/9910010v1",
+      "reading_version": "arXiv:quant-ph/9910010v1，1999-10-04",
+      "direction": "control",
+      "platform": "双模压缩真空、信号路高斯位移和联合零拍",
+      "role": "method",
+      "collection_status": "reference",
+      "reading_scope": "fulltext-excerpts",
+      "implementation_status": "reference_run",
+      "paper_reproduced": false,
+      "code": [],
+      "author_code_status": "not_confirmed",
+      "reusable_part": "在相同信号路光子预算下优化密集编码和压缩零拍，另算相干态外差、热分布光子计数及两处非零交点。",
+      "missing_conditions": "与理想计数的交点为 1.883486，较正文 1.884 低 0.000514，略超容差。原文未说明舍入顺序。",
+      "comparison_notes": "从协方差传播和独立积分计算互信息，比较最优容量、交点和大压缩极限。按未舍入的压缩参数换算光子数。",
+      "sources": [
+        {
+          "id": "kimble-publication-ar1s5-xbt97",
+          "type": "journal",
+          "url": "https://authors.library.caltech.edu/records/ar1s5-xbt97",
+          "version": "Physical Review A 61, 042302 (2000)",
+          "location": "第 2–3 页，图 1、2 和式 (3)–(17)"
+        },
+        {
+          "id": "arxiv:quant-ph/9910010",
+          "type": "preprint",
+          "url": "https://arxiv.org/pdf/quant-ph/9910010v1",
+          "version": "arXiv:quant-ph/9910010v1，1999-10-04",
+          "location": "图 1、2 和式 (3)–(17)"
+        }
+      ],
+      "document_ids": [
+        "dense-coding-comparison"
+      ],
+      "experiments": [
+        "control-dense-coding"
+      ],
+      "implementation_summary": "密集编码和三条基线的 804 个容量值均符合公式，与压缩零拍的非零交点为 1 个光子。"
+    },
+    {
+      "id": "doi:10.1103/PhysRevA.62.022309",
+      "title": "Broadband teleportation",
+      "authors": [
+        "P. van Loock",
+        "Samuel L. Braunstein",
+        "H. J. Kimble"
+      ],
+      "paper_url": "https://doi.org/10.1103/PhysRevA.62.022309",
+      "reading_url": "https://arxiv.org/pdf/quant-ph/9902030v2",
+      "reading_version": "arXiv:quant-ph/9902030v2，2000-06-16",
+      "direction": "control",
+      "platform": "相干态输入、宽带压缩光和单位增益传态",
+      "role": "method",
+      "collection_status": "reference",
+      "reading_scope": "fulltext-excerpts",
+      "implementation_status": "reference_run",
+      "paper_reproduced": false,
+      "code": [],
+      "author_code_status": "not_confirmed",
+      "reusable_part": "按独立真空模传播直接传态和纠缠交换噪声，逐频率优化交换增益，对照图 5–7 及峰值和带宽。",
+      "missing_conditions": "连续求根仅有 1/10 个带宽符合正文精度。步长 0.1 的补充扫描吻合 10/10 个，但原文未给步长。频率换算为 0.501266，比正文 0.56 低 0.058734。",
+      "comparison_notes": "以理想经典保真度 0.5 为参照，分别比较无损、带损耗及交换后的光谱。以 0.51 为阈值，连续求根和离散扫描分列。",
+      "sources": [
+        {
+          "id": "kimble-publication-d66sd-kdr91",
+          "type": "journal",
+          "url": "https://authors.library.caltech.edu/records/d66sd-kdr91",
+          "version": "Physical Review A 62, 022309 (2000)",
+          "location": "图 5–7 和式 (62)–(78)"
+        },
+        {
+          "id": "arxiv:quant-ph/9902030",
+          "type": "preprint",
+          "url": "https://arxiv.org/pdf/quant-ph/9902030v2",
+          "version": "arXiv:quant-ph/9902030v2，2000-06-16",
+          "location": "图 5–7 和式 (62)–(78)"
+        },
+        {
+          "id": "arxiv-source:quant-ph/9902030",
+          "type": "preprint-source",
+          "url": "https://arxiv.org/src/quant-ph/9902030v2",
+          "version": "arXiv v2 源包",
+          "location": "fig5.eps 到 fig7.eps"
+        }
+      ],
+      "document_ids": [
+        "broadband-comparison"
+      ],
+      "experiments": [
+        "control-broadband"
+      ],
+      "implementation_summary": "图 5–7 的 974 个量子曲线点、75 个经典参照点和正文 10 个峰值均吻合。纠缠交换后五组带宽都变窄。"
     }
   ]
 }
