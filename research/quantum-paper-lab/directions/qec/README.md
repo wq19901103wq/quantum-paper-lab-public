@@ -1,12 +1,34 @@
 # 纠错与神经解码
 
+## 魔态蒸馏和纠缠提纯
+
+- [Bravyi–Kitaev](BRAVYI_KITAEV_COMPARISON.md) 的五进一和十五进一协议在输入错误率为 15% 时效果相反。[两条曲线](results/bravyi-kitaev-20261213/curves.png)分别在 17.2673% 和 14.1480% 处与输入基线相交。
+- [Bravyi–Haah](BRAVYI_HAAH_COMPARISON.md) 在同一错误率目标下比较所需输入数。表 I 的 28 行和图 3 的 56 个点均吻合。[附录 B](BRAVYI_HAAH_CLASSIFICATION.md)另查了为什么该构造要达到距离 5 至少需要 49 位。
+- [Bennett 等](BBPSSW_COMPARISON.md)的式 (7)–(10) 达标，图 1 的一个端点超差。[Deutsch 等](DEJMPS_COMPARISON.md)的两幅图达标。比较协议存留率时，需说明是固定轮次还是固定输出保真度。
+
+### 复跑 Bravyi–Haah、Bennett 和 Deutsch 三项仿真
+
+从本目录运行。安装依赖后可离线复算。三个入口分别写入新目录，论文原图的坐标从归档读取。各篇报告也给出了从原始材料重新取数的步骤。
+
+```sh
+python3.11 -m venv .deps/purification
+.deps/purification/bin/python -m pip install numpy==1.26.4 matplotlib==3.9.4
+out=$(mktemp -d)
+for study in bravyi-haah bbpssw dejmps; do
+  .deps/purification/bin/python ../../scripts/run_experiment.py "qec-$study" --output "$out/$study"
+done
+python3.11 scripts/bravyi_haah_classification.py | cmp - results/bravyi-haah-20261214/classification.json
+```
+
+## 纠错与神经解码的运行记录
+
 ![AlphaQubit 在一轮内整合各稳定子的读数，用循环隐状态连接各轮，在终止测量后预测逻辑翻转。](figures/alphaqubit-rounds.svg)
 
 [代码目录](CODE_INDEX.md)；总仓库 checkout 内可查看[体系文档](../../docs/README.md)。
 
 `scripts/decoder_metrics.py` 共用按 shot 计数的逻辑块错误与 Wilson 区间；码构造、噪声和各解码算法分别保留。Snowflake 的连续流另按每 d 轮逻辑翻转频率统计，不套用独立 shot 的区间。
 
-复用已有库和作者工程，分别保留基线、作者部分复现与本地参考实现。16 项记录；[7 篇逐篇状态](PAPERS.md) · [早期运行记录（节选）](RESULTS.md) · [第三方来源与许可](THIRD_PARTY.md)。
+复用已有库和作者工程，分别保留基线、作者部分复现与本地参考实现。53 项运行记录，[14 篇逐篇状态](PAPERS.md) · [早期运行记录（节选）](RESULTS.md) · [第三方来源与许可](THIRD_PARTY.md)。
 
 - **中性原子作者归档解码**：复用 Zenodo 的全部 100 个模型，重算四轮、d=3/5 的六种方法，12 项 LEPR 和 6 项抑制比与归档一致，并重画 Fig. 2d/2e；2e 保留作者原图及只修正阴影引用的图。MLE 使用缓存，未重新训练或运行求解器；正式版与归档配置不同。见[结果与限制](NEUTRAL_ATOM_DECODING_COMPARISON.md)和[运行约定](NEUTRAL_ATOM_DECODING_PROTOCOL.md)。
 - **ED8a 轮数仿真**：按论文 Pauli 噪声模型描述，复用 Stim/PyMatching 完成 d=3/5/7/9、1–20 轮、2,560 万 shots。d3/d5 的绝对水平和四→二十轮变化与原图不符，另两组较接近；未分解匹配图的端点诊断能让三组 20 轮比值进入读图范围，但作者配置未确认，“最多约 17%”仍未完整重现。它不包含神经/MLE 比较；见[主报告](NEUTRAL_ATOM_DECODING_COMPARISON.md)与[原始指标](results/neutral-atom-rounds-20261101/metrics.json)。

@@ -1912,6 +1912,36 @@
       "metrics_path": "directions/control/results/birnbaum-blockade-2005-20261213/metrics.json",
       "run_path": null,
       "paper_reproduced": false
+    },
+    {
+      "id": "qec-bravyi-haah",
+      "direction": "qec",
+      "title": "Bravyi–Haah 魔态蒸馏的最小输入成本",
+      "summary": "表 I 的 28 个序列及 84 个数值、图 3 的 56 个点全部吻合。24 个目标成本下降，4 个持平。",
+      "limitations": "按公开矩阵验证 49 位码，作者发现该矩阵的具体搜索过程未公开。成本采用原文大批量近似。",
+      "metrics_path": "directions/qec/results/bravyi-haah-20261214/metrics.json",
+      "run_path": "directions/qec/results/bravyi-haah-20261214/run.json",
+      "paper_reproduced": true
+    },
+    {
+      "id": "qec-dejmps",
+      "direction": "qec",
+      "title": "Deutsch 等的十轮纠缠提纯",
+      "summary": "图 1 的 121 个点和图 2 的 11 个点均达标。最大绝对差分别为 0.00717 和 0.00353。",
+      "limitations": "正文约千倍的比较缺少确切初值和停止条件。两图只覆盖 B=C=D 的初值，未覆盖任意 Bell 分布的吸引域。",
+      "metrics_path": "directions/qec/results/dejmps-20261214/metrics.json",
+      "run_path": "directions/qec/results/dejmps-20261214/run.json",
+      "paper_reproduced": false
+    },
+    {
+      "id": "qec-bbpssw",
+      "direction": "qec",
+      "title": "Bennett 等的纠缠纯化净产率",
+      "summary": "101 个采样点上的公式均达标。图 1 有 113/114 个顶点在半线宽内。",
+      "limitations": "改进递推最左端超差。对数折线裁切可解释差异，未确认作者的采样与绘图程序。",
+      "metrics_path": "directions/qec/results/bbpssw-20261214/metrics.json",
+      "run_path": "directions/qec/results/bbpssw-20261214/run.json",
+      "paper_reproduced": false
     }
   ]
 }

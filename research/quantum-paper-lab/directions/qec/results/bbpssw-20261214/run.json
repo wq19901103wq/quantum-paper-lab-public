@@ -1,0 +1,40 @@
+{
+  "experiment": {
+    "id": "qec-bbpssw",
+    "direction": "qec",
+    "script": "scripts/bbpssw_compare.py",
+    "scope": "式 (7)–(10)、勘误与图 1 四条曲线"
+  },
+  "status": "passed",
+  "exit_code": 0,
+  "failure_reason": null,
+  "elapsed_seconds": 0.8570346669876017,
+  "command": [
+    "python",
+    "scripts/bbpssw_compare.py",
+    "--output",
+    "results/bbpssw-20261214/metrics.json"
+  ],
+  "timestamp_utc": "2026-12-14T07:53:23.517480+00:00",
+  "environment": {
+    "python": "3.11.15",
+    "machine": "arm64",
+    "packages": {
+      "numpy": "1.26.4",
+      "matplotlib": "3.9.4"
+    }
+  },
+  "paper_reproduced": false,
+  "script_sha256": "01d2dcef46f5ee1a1b1c2ecaa6e79a89a37f84b541166d6e9162805bf02ef116",
+  "adapter_sha256": {
+    "scripts/bbpssw_compare.py": "01d2dcef46f5ee1a1b1c2ecaa6e79a89a37f84b541166d6e9162805bf02ef116",
+    "scripts/bbpssw.py": "1d8c908128e370ea972c72efc90529e0e1be5c369401285280e2ebd1ea6e8ac7"
+  },
+  "sources": {
+    "paper": "https://arxiv.org/abs/quant-ph/9511027v2",
+    "erratum": "https://doi.org/10.1103/PhysRevLett.78.2031",
+    "source": "https://arxiv.org/src/quant-ph/9511027v2",
+    "purification_figure.ps": "471f884ef935b5a4465d66f31c12729750ca044144b06680219b60057fdbe859",
+    "vertices.csv": "8d8cdcf0fb828db5bc881ef66947398694ce3e23c7435ddac62bbae272fe6856"
+  }
+}

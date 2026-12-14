@@ -635,6 +635,27 @@
       "environment": ".deps/zen-ppo",
       "script": "scripts/sivak_embedded_analysis.py",
       "scope": "把码距 13 嵌入 15，复算图 5c 的整码收敛系数和直接更新条件一致的门、奖励的衰减速度。见 SIVAK_EMBEDDED_COMPARISON.md。"
+    },
+    {
+      "id": "qec-bravyi-haah",
+      "direction": "qec",
+      "environment": ".deps/purification",
+      "script": "scripts/bravyi_haah_compare.py",
+      "scope": "搜索两套协议库的最小成本，逐项比较表 I、图 3 和附录 B 的 49 位码。"
+    },
+    {
+      "id": "qec-dejmps",
+      "direction": "qec",
+      "environment": ".deps/purification",
+      "script": "scripts/dejmps_compare.py",
+      "scope": "从四比特密度矩阵求存留率及保真度，核对图 1、2。"
+    },
+    {
+      "id": "qec-bbpssw",
+      "direction": "qec",
+      "environment": ".deps/purification",
+      "script": "scripts/bbpssw_compare.py",
+      "scope": "逐点核对式 (7)–(10)、图 1 四条曲线及勘误中的旋转。"
     }
   ]
 }

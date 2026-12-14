@@ -269,6 +269,218 @@ Compare matching graphs on saved ED8a diagnostic shots; no new sampling.
 
 
 
+## [bbpssw.py](scripts/bbpssw.py)
+
+Bennett et al., quant-ph/9511027v2. Basis |source A,B; target A,B>.
+
+### `projector(ket)`
+
+
+
+### `werner(f)`
+
+
+
+### `apply(u, rho)`
+
+
+
+### `twirl(rho)`
+
+Discrete twirl from the 1997 erratum, including off-diagonal inputs.
+
+### `step(rho, modified=False)`
+
+
+
+### `entropy(rho)`
+
+
+
+### `formation(f)`
+
+Eq. (10): mix eight purifications and trace out Bob for each entropy.
+
+### `optimal(f, modified)`
+
+Maximize the asymptotic yield over integer stopping rounds.
+
+### `simulate(f, method)`
+
+
+
+## [bbpssw_compare.py](scripts/bbpssw_compare.py)
+
+Reproduce Bennett et al., quant-ph/9511027v2, Fig. 1 and Eqs. (7)–(10).
+
+### `vertices(path=None)`
+
+
+
+### `f_at(x)`
+
+
+
+### `yield_at(y)`
+
+
+
+### `compare(method, x, y)`
+
+
+
+### `compare.intersects(dx, dy)`
+
+
+
+### `formula_checks(f)`
+
+
+
+### `root(func, target)`
+
+
+
+### `frame(rows)`
+
+Post-hoc diagnostics. Never replace the direct comparisons at the frame.
+
+### `summarize(rows, checks)`
+
+
+
+### `plot(rows, out)`
+
+
+
+### `write_csv(path, rows)`
+
+
+
+### `main()`
+
+
+
+## [bravyi_haah.py](scripts/bravyi_haah.py)
+
+Single-output error channels and concatenation, arXiv:1209.2426v1 §§V–VIII.
+
+### `class Channel()`
+
+Counts of accepted patterns and the subset with one specified output wrong.
+
+### `Channel.n(self)`
+
+
+
+### `Channel.distance(self)`
+
+
+
+### `Channel.step(self, p)`
+
+
+
+### `Channel.threshold(self)`
+
+
+
+### `g_matrix(k)`
+
+Return even checks, odd logical rows of Eqs. (24)–(25) as bit masks.
+
+### `dual_counts(n, spectrum)`
+
+MacWilliams transform via the binary Krawtchouk recurrence, all exact.
+
+### `code_channel(n, checks, logical)`
+
+
+
+### `from_projection(k, probabilities)`
+
+
+
+### `mek_projection()`
+
+MEK Figs. 3(b), 4(a). Each column is one of 1024 input Y-error strings.
+
+### `mek_projection.gate(matrix, target, control=None, fault=None)`
+
+
+
+### `mek_projection.noisy_ch(target, first)`
+
+
+
+### `baselines()`
+
+
+
+### `protocols(matrix49)`
+
+Build Sec. VIII's 23 channels using only the published code definition.
+
+### `optimize(channels, rounds=5)`
+
+Evaluate every ordered sequence. Keep only previous levels in memory.
+
+## [bravyi_haah_classification.py](scripts/bravyi_haah_classification.py)
+
+Verify arXiv:1209.2426v1 Appendix B (B1) using arXiv:1012.4134v3 Thm 29.
+
+### `matrices(author_file=None)`
+
+
+
+### `columns(rows, keep)`
+
+
+
+### `shortened_distance(rows, keep)`
+
+Restrict all omitted positions to zero, then drop them. Find B1 up to 3.
+
+### `reduce_word(word, pivots)`
+
+
+
+### `small_checks(rows)`
+
+GF(2) echelon basis for the span of dual words of weights 2 and 4.
+
+### `residual_masks(pivots)`
+
+
+
+### `classify(author_file=None)`
+
+
+
+## [bravyi_haah_compare.py](scripts/bravyi_haah_compare.py)
+
+Compare arXiv:1209.2426v1 Table I, Fig. 3 and Appendix B to simulation.
+
+### `extract(source)`
+
+Keep trailing zeros to recover each individual printing tolerance.
+
+### `channel_checks(channels, spectra)`
+
+
+
+### `compare(ref)`
+
+
+
+### `plot(points, path)`
+
+
+
+### `main()`
+
+
+
 ## [bravyi_kitaev.py](scripts/bravyi_kitaev.py)
 
 Bravyi–Kitaev §§V–VI. Project every component of the dephased input.
@@ -472,6 +684,82 @@ errors 为应用解码器后任一逻辑位错误的 shot 数；uncorrected 为�
 
 errors、shots 是整数计数且 0 <= errors <= shots、shots > 0。
 适用于独立 shot；零错误也有非零上界，不能据此宣称真实错误率为零。
+
+## [dejmps.py](scripts/dejmps.py)
+
+Ideal two-copy density-matrix purification. Qubit order A0, B0, A1, B1.
+
+### `rotate(rho, unitary)`
+
+
+
+### `populations(rho)`
+
+
+
+### `purify(control, target)`
+
+
+
+### `trajectory(initial, rounds, *, bennett=False)`
+
+Yield Bell populations, conditional acceptance and cumulative pairs per input.
+
+## [dejmps_compare.py](scripts/dejmps_compare.py)
+
+Compare four-qubit simulations to Deutsch et al., quant-ph/9604039v1.
+
+### `load_objects(source)`
+
+Read the two vector files without executing PostScript.
+
+### `read_surface(objects)`
+
+
+
+### `read_surface.height(x, y, u, v)`
+
+
+
+### `read_efficiency(objects)`
+
+
+
+### `coordinates(source)`
+
+Keep numerical paths, without the source archive or PostScript program.
+
+### `paper(paths)`
+
+
+
+### `equations(initial, rounds)`
+
+Independent recursion, Deutsch (7), (10) and Bennett (7).
+
+### `summary(rows, tolerance)`
+
+
+
+### `compare(surface, efficiency)`
+
+
+
+### `sensitivity()`
+
+Fixed rounds and first crossings are different stopping rules.
+
+### `save_csv(path, rows)`
+
+
+
+### `plot(path, fig1, fig2)`
+
+
+
+### `main()`
+
+
 
 ## [delayed_loss.py](scripts/delayed_loss.py)
 

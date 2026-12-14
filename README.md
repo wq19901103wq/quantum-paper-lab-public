@@ -12,7 +12,7 @@
 
 ## 仿真复现进展
 
-五个方向共登记 [47 篇论文](research/quantum-paper-lab/PAPERS.md)，包括上方专题书目以外的工作。按论文的模型、方法、基线、训练预算和结果选取规则，**1 篇达到整篇仿真标准**。其余成果按实际复现的图表、指标或基线列出。可查阅 [175 条运行记录](research/quantum-paper-lab/catalog/runs.json)、[复算示例](research/quantum-paper-lab/docs/REPRODUCTION_DIAGNOSIS.md)和[外部依赖说明](SYNC_SCOPE.md)。
+五个方向共登记 [50 篇论文](research/quantum-paper-lab/PAPERS.md)，包括上方专题书目以外的工作。按论文的模型、方法、基线、训练预算和结果选取规则，**2 篇达到整篇仿真标准**。其余 48 篇中，21 篇运行了参考实现，16 篇跑通了作者工程的一部分，5 篇跑通了配套基线，4 篇还缺实现条件，2 篇是背景或综述。单图和单项指标单独列出，公开实验数据的离线重算另列。可查阅 [178 条运行记录](research/quantum-paper-lab/catalog/runs.json)、[复算示例](research/quantum-paper-lab/docs/REPRODUCTION_DIAGNOSIS.md)和[外部依赖说明](SYNC_SCOPE.md)。
 
 ### 整篇仿真达标
 
@@ -20,10 +20,16 @@
 
 [原图与仿真曲线](research/quantum-paper-lab/directions/qec/results/bravyi-kitaev-20261213/curves.png) · [仿真代码](research/quantum-paper-lab/directions/qec/scripts/bravyi_kitaev.py) · [逐点差值](research/quantum-paper-lab/directions/qec/results/bravyi-kitaev-20261213/comparison.csv)
 
+**[Bravyi–Haah 魔态蒸馏，表 I 和图 3](research/quantum-paper-lab/directions/qec/BRAVYI_HAAH_COMPARISON.md)**。把输入错误率从 1% 压到 10⁻¹² 以下，论文的基线平均要消耗 418.0 个输入魔态。加入新协议后，最优方案为 15–24–36，平均只需 187.9 个，成本降低 **55.06%**。在全部 28 个目标中，24 个成本下降，4 个持平。表 I 的 28 个最优序列和 84 个数值、图 3 的 56 个点均在预定误差内。
+
+[成本曲线](research/quantum-paper-lab/directions/qec/results/bravyi-haah-20261214/curves.png) · [逐行比较](research/quantum-paper-lab/directions/qec/results/bravyi-haah-20261214/table.csv) · [仿真代码](research/quantum-paper-lab/directions/qec/scripts/bravyi_haah.py) · [附录 B 的短码界](research/quantum-paper-lab/directions/qec/BRAVYI_HAAH_CLASSIFICATION.md)
+
 ### 已复现的图表和单项结果
 
 | 论文与对照报告 | 复现到哪一步 |
 | --- | --- |
+| [Deutsch 等，纠缠提纯，图 1、2](research/quantum-paper-lab/directions/qec/DEJMPS_COMPARISON.md) | 两幅图的 132 个点全部达标。初始保真度为 0.55 时，十轮后达到 0.999835，每百万对输入平均留下 30.38 对。正文中“约千倍”的比较缺少停止条件，暂未确认。 |
+| [Bennett 等，纠缠纯化，式 (7)–(10)](research/quantum-paper-lab/directions/qec/BBPSSW_COMPARISON.md) | 101 个采样点的公式均吻合。图 1 的 114 个顶点中有 113 个落在半线宽内，改进递推曲线的左端点超差。 |
 | [AtomMovr 双物种原子重排，图 5c](research/quantum-paper-lab/directions/rearrangement/ATOMMOVR_FIG5C_COMPARISON.md) | 在 4 至 144 个目标位点的六种规模上，InsideOut 各成功 1,000/1,000 次，与作者结果一致。并行匈牙利基线最多相差 3.2 个百分点。 |
 | [Peters 等，单原子冷却](research/quantum-paper-lab/directions/control/CAVITY_COMPARISON.md) | 初版图 6 的能量和温度标定共 101 点吻合。修订版图 4 的微分反馈、Kalman 滤波和粒子滤波均从头调参并达标。SAC 重训的 12 个柱值达标，仿射策略曲线仍有 3 点超差。 |
 | [Anteneh 等，光学参数估计，图 6、11](research/quantum-paper-lab/directions/imaging-readout/ENSEMBLE_COMPARISON.md) | 在图 6 的全部 40 个测试点上，对抗训练的集成模型误差都低于普通单网络，平均降幅为 30.66%，原图约为 29.54%。图 11 中 CNN 的平均归一化均方根误差为 1.31707，原图约为 1.31808。 |

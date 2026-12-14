@@ -1,0 +1,27 @@
+{
+  "experiment": {
+    "id": "qec-bravyi-haah",
+    "direction": "qec",
+    "script": "scripts/bravyi_haah_compare.py"
+  },
+  "status": "passed",
+  "exit_code": 0,
+  "rerun_command": [
+    "python3",
+    "scripts/bravyi_haah_compare.py",
+    "--output",
+    "rerun/metrics.json"
+  ],
+  "reference_origin": "https://arxiv.org/src/1209.2426v1",
+  "source_sha256": "9b438b8e0bf3aa03ea77801d59b15a5faca0131bdd28b3facf8aabfb15ba1dd3",
+  "environment": {
+    "python": "3.11.15",
+    "numpy": "1.26.4",
+    "matplotlib": "3.9.4"
+  },
+  "adapter_sha256": {
+    "bravyi_haah.py": "cbf869080f8fdb57183c91fc74de37131c3cd80e90b905baa2cf194161f57ae6",
+    "bravyi_haah_compare.py": "80323dada7ca86ecdd1921c019a8a3ca45238f4e5d32b6a3efc4771cd89a89b4",
+    "bravyi_kitaev.py": "e3594ca3792d4a6008d253fdf92e146b24e393fc2fdf51e5848b25dcc2bd4407"
+  }
+}

@@ -1,11 +1,11 @@
 # 纠错与神经解码：逐篇实现状态
 
-50 项运行记录；完整复现 1 篇。共享基线运行不代表论文方法已实现。
+53 项运行记录；完整复现 2 篇。共享基线运行不代表论文方法已实现。
 
 ![纠错与神经解码的论文任务与评测路径](figures/papers.svg)
 
 由总仓库 scripts/render_catalog.py 生成；修改 catalog/papers.json 后重新生成。
-清单 SHA256：`34c9844e50e67e40db89dc0249dab846ae7f5cbb8a690336905dbb9e57760682`
+清单 SHA256：`a6a39319007a3c0700a6be876c8e57861c797d09ac38d21a1fc7cf435caff57c`
 
 ## Learning high-accuracy error decoding for quantum processors
 
@@ -387,3 +387,86 @@
 
 - [arXiv:quant-ph/0403025v2，2004-12-16](https://arxiv.org/pdf/quant-ph/0403025v2)：第 3 页定理 2、3，第 V、VI 节图 2、图 3 与单轮公式，第 VII 节结论
 - [arXiv v2 源包](https://arxiv.org/src/quant-ph/0403025v2)：final.tex 及 graph1.eps、graph2.eps、Fig3.eps 的原始坐标
+
+## Magic state distillation with low overhead
+
+[论文](https://doi.org/10.1103/PhysRevA.86.052329) · `arxiv:1209.2426`
+
+平台：独立含噪魔态与理想 Clifford 操作。材料：正文摘录。收录：参考库。角色：method。
+
+当前状态：**论文复现已核对**。表 I 的 28 个序列及 84 个数值、图 3 的 56 个点全部吻合。24 个目标成本下降，4 个持平。
+
+运行记录：
+
+- [Bravyi–Haah 魔态蒸馏的最小输入成本](results/bravyi-haah-20261214/metrics.json)：表 I 的 28 个序列及 84 个数值、图 3 的 56 个点全部吻合。24 个目标成本下降，4 个持平。 限制：按公开矩阵验证 49 位码，作者发现该矩阵的具体搜索过程未公开。成本采用原文大批量近似。
+
+可复用源码：
+
+- 现有材料中尚未确认对应源码；下列工具建议仍需选定版本和验证，不表示作者提供了实现。
+
+可实现部分：生成 20 个 G(k)，复用十五进一投影并模拟 MEK 十进二电路。另按文献分类检查奇数长度不超过 47 的三重偶码。
+
+缺少的条件：按公开矩阵验证 49 位码，作者发现该矩阵的具体搜索过程未公开。成本采用原文大批量近似。
+
+比较方式与限制：基线仅用十五进一和 MEK。扩展库增加 20 个 G(k) 和 49 进一，以相同轮数上限和精度目标比较。
+
+来源与版本：
+
+- [arXiv:1209.2426v1，2012-09-11](https://arxiv.org/pdf/1209.2426v1)：第 V–VIII 节、表 I、图 3 和附录 B
+- [arXiv v1 源包](https://arxiv.org/src/1209.2426v1)：magic.tex 的矩阵和表格、cost-delta.eps 的两组坐标
+
+## Quantum Privacy Amplification and the Security of Quantum Cryptography over Noisy Channels
+
+[论文](https://doi.org/10.1103/PhysRevLett.77.2818) · `arxiv:quant-ph/9604039`
+
+平台：独立 Bell 对角态与理想双边操作。材料：正文摘录。收录：参考库。角色：method。
+
+当前状态：**参考实现已运行**。图 1 的 121 个点和图 2 的 11 个点均达标。最大绝对差分别为 0.00717 和 0.00353。
+
+运行记录：
+
+- [Deutsch 等的十轮纠缠提纯](results/dejmps-20261214/metrics.json)：图 1 的 121 个点和图 2 的 11 个点均达标。最大绝对差分别为 0.00717 和 0.00353。 限制：正文约千倍的比较缺少确切初值和停止条件。两图只覆盖 B=C=D 的初值，未覆盖任意 Bell 分布的吸引域。
+
+可复用源码：
+
+- 现有材料中尚未确认对应源码；下列工具建议仍需选定版本和验证，不表示作者提供了实现。
+
+可实现部分：独立计算接受分支与存留比例，按各自坐标轴标定原图。
+
+缺少的条件：正文约千倍的比较缺少确切初值和停止条件。两图只覆盖 B=C=D 的初值，未覆盖任意 Bell 分布的吸引域。
+
+比较方式与限制：原图按固定轮数核对。另以 Bennett 等的标准递推比较不同停止条件，不用事后选择的保真度门槛判定倍率。
+
+来源与版本：
+
+- [arXiv:quant-ph/9604039v1，1996-04-30](https://arxiv.org/pdf/quant-ph/9604039v1)：第 5–9 页的递推、第 12–13 页图 1、2
+- [arXiv v1 源包](https://arxiv.org/src/quant-ph/9604039v1)：图 1 网格与图 2 效率点
+- [期刊勘误](https://doi.org/10.1103/PhysRevLett.80.2022)：正文
+
+## Purification of Noisy Entanglement and Faithful Teleportation via Noisy Channels
+
+[论文](https://doi.org/10.1103/PhysRevLett.76.722) · `arxiv:quant-ph/9511027`
+
+平台：独立 Werner 对与理想双边操作。材料：正文摘录。收录：参考库。角色：method。
+
+当前状态：**参考实现已运行**。101 个采样点上的公式均达标。图 1 有 113/114 个顶点在半线宽内。
+
+运行记录：
+
+- [Bennett 等的纠缠纯化净产率](results/bbpssw-20261214/metrics.json)：101 个采样点上的公式均达标。图 1 有 113/114 个顶点在半线宽内。 限制：改进递推最左端超差。对数折线裁切可解释差异，未确认作者的采样与绘图程序。
+
+可复用源码：
+
+- 现有材料中尚未确认对应源码；下列工具建议仍需选定版本和验证，不表示作者提供了实现。
+
+可实现部分：模拟双边门与测量，按勘误处理随机旋转，枚举切换至 breeding 的轮数。
+
+缺少的条件：改进递推最左端超差。对数折线裁切可解释差异，未确认作者的采样与绘图程序。
+
+比较方式与限制：区分直接净产率、标准递推、改进递推和上界。原图端点保留直接比较结果。
+
+来源与版本：
+
+- [arXiv:quant-ph/9511027v2，1995-11-22](https://arxiv.org/pdf/quant-ph/9511027v2)：第 3–5 页式 (7)–(10) 和图 1
+- [arXiv v2 源包](https://arxiv.org/src/quant-ph/9511027v2)：图 1 的四条折线
+- [期刊勘误](https://doi.org/10.1103/PhysRevLett.78.2031)：正文

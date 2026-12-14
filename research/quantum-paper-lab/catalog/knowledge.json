@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-13T17:31:22Z",
+  "updated_at": "2026-12-14T08:05:17Z",
   "path_base": ".",
   "scope": "文档、主题、来源和数据语义的导航；论文状态与结果仍从原目录读取。",
   "catalogs": {
@@ -2594,6 +2594,50 @@
         "kimble-lab",
         "quantum-networks",
         "quantum-squeezing",
+        "reproduction-methods"
+      ]
+    },
+    {
+      "id": "bravyi-haah-comparison",
+      "path": "directions/qec/BRAVYI_HAAH_COMPARISON.md",
+      "title": "Bravyi–Haah 魔态蒸馏的最小输入成本",
+      "category": "implementation",
+      "summary": "表 I 的 28 个序列及 84 个数值、图 3 的 56 个点全部吻合。24 个目标成本下降，4 个持平。",
+      "topic_ids": [
+        "noise-qec",
+        "reproduction-methods"
+      ]
+    },
+    {
+      "id": "bravyi-haah-classification",
+      "path": "directions/qec/BRAVYI_HAAH_CLASSIFICATION.md",
+      "title": "为什么 47 位以内没有距离 5 的候选码？",
+      "category": "implementation",
+      "summary": "从十类长度 48 的极大三重偶码缩短，检查全部奇数短码。对低重对偶字未覆盖的 512 个掩码直接求距离。",
+      "topic_ids": [
+        "noise-qec",
+        "reproduction-methods"
+      ]
+    },
+    {
+      "id": "dejmps-comparison",
+      "path": "directions/qec/DEJMPS_COMPARISON.md",
+      "title": "Deutsch 等的十轮纠缠提纯",
+      "category": "implementation",
+      "summary": "图 1 的 121 个点和图 2 的 11 个点均达标。最大绝对差分别为 0.00717 和 0.00353。",
+      "topic_ids": [
+        "noise-qec",
+        "reproduction-methods"
+      ]
+    },
+    {
+      "id": "bbpssw-comparison",
+      "path": "directions/qec/BBPSSW_COMPARISON.md",
+      "title": "Bennett 等的纠缠纯化净产率",
+      "category": "implementation",
+      "summary": "101 个采样点上的公式均达标。图 1 有 113/114 个顶点在半线宽内。",
+      "topic_ids": [
+        "noise-qec",
         "reproduction-methods"
       ]
     },
@@ -6155,6 +6199,10 @@
         "code-capacity"
       ],
       "document_ids": [
+        "bravyi-haah-comparison",
+        "bravyi-haah-classification",
+        "dejmps-comparison",
+        "bbpssw-comparison",
         "sivak-stim-comparison",
         "sivak-scaling-comparison",
         "sivak-static-comparison",
@@ -6184,6 +6232,36 @@
         "qec-chip-transfer"
       ],
       "relations": [
+        {
+          "catalog": "runs",
+          "id": "qec-bravyi-haah",
+          "reason": "搜索两套协议库的最小成本，逐项比较表 I、图 3 和附录 B 的 49 位码。"
+        },
+        {
+          "catalog": "sources",
+          "id": "arxiv:1209.2426",
+          "reason": "查第 V–VIII 节、表 I、图 3 和附录 B。"
+        },
+        {
+          "catalog": "runs",
+          "id": "qec-dejmps",
+          "reason": "从四比特密度矩阵求存留率及保真度，核对图 1、2。"
+        },
+        {
+          "catalog": "sources",
+          "id": "arxiv:quant-ph/9604039",
+          "reason": "查第 5–9 页的递推、第 12–13 页图 1、2。"
+        },
+        {
+          "catalog": "runs",
+          "id": "qec-bbpssw",
+          "reason": "逐点核对式 (7)–(10)、图 1 四条曲线及勘误中的旋转。"
+        },
+        {
+          "catalog": "sources",
+          "id": "arxiv:quant-ph/9511027",
+          "reason": "查第 3–5 页式 (7)–(10) 和图 1。"
+        },
         {
           "catalog": "runs",
           "id": "qec-sivak-stim",
@@ -6945,6 +7023,10 @@
         "计分输出"
       ],
       "document_ids": [
+        "bravyi-haah-comparison",
+        "bravyi-haah-classification",
+        "dejmps-comparison",
+        "bbpssw-comparison",
         "birnbaum-blockade-comparison",
         "sivak-stim-comparison",
         "sivak-scaling-comparison",
@@ -6986,6 +7068,36 @@
         "moon-autodot-sim-comparison"
       ],
       "relations": [
+        {
+          "catalog": "runs",
+          "id": "qec-bravyi-haah",
+          "reason": "搜索两套协议库的最小成本，逐项比较表 I、图 3 和附录 B 的 49 位码。"
+        },
+        {
+          "catalog": "sources",
+          "id": "arxiv:1209.2426",
+          "reason": "查第 V–VIII 节、表 I、图 3 和附录 B。"
+        },
+        {
+          "catalog": "runs",
+          "id": "qec-dejmps",
+          "reason": "从四比特密度矩阵求存留率及保真度，核对图 1、2。"
+        },
+        {
+          "catalog": "sources",
+          "id": "arxiv:quant-ph/9604039",
+          "reason": "查第 5–9 页的递推、第 12–13 页图 1、2。"
+        },
+        {
+          "catalog": "runs",
+          "id": "qec-bbpssw",
+          "reason": "逐点核对式 (7)–(10)、图 1 四条曲线及勘误中的旋转。"
+        },
+        {
+          "catalog": "sources",
+          "id": "arxiv:quant-ph/9511027",
+          "reason": "查第 3–5 页式 (7)–(10) 和图 1。"
+        },
         {
           "catalog": "runs",
           "id": "control-birnbaum-blockade",
@@ -21286,6 +21398,87 @@
       "url": "https://arxiv.org/abs/2611.17652",
       "read_scope": "依据观察站保存的原论文摘要归类；全文、数据与实现情况需另查。",
       "version": "arXiv 摘要页"
+    },
+    {
+      "id": "arxiv:1209.2426",
+      "kind": "research-paper",
+      "title": "Magic state distillation with low overhead",
+      "authors": [
+        "Sergey Bravyi",
+        "Jeongwan Haah"
+      ],
+      "url": "https://doi.org/10.1103/PhysRevA.86.052329",
+      "read_scope": "选读预印本第 V–VIII 节、表 I、图 3 和附录 B，核对同版源包。",
+      "paper_id": "arxiv:1209.2426",
+      "document_ids": [
+        "bravyi-haah-comparison",
+        "bravyi-haah-classification"
+      ],
+      "version": "arXiv:1209.2426v1，2012-09-11",
+      "reading_level": "selected-sections",
+      "reading_url": "https://arxiv.org/pdf/1209.2426v1",
+      "reading_date": "2026-12-14",
+      "reading_file": {
+        "role": "main",
+        "pages": 11,
+        "sha256": "202d243e02f5ac9dfd9eda25cb075a3b91de4480f918b144e00ff4e795d516f3"
+      }
+    },
+    {
+      "id": "arxiv:quant-ph/9604039",
+      "kind": "research-paper",
+      "title": "Quantum Privacy Amplification and the Security of Quantum Cryptography over Noisy Channels",
+      "authors": [
+        "David Deutsch",
+        "Artur Ekert",
+        "Richard Jozsa",
+        "Chiara Macchiavello",
+        "Sandu Popescu",
+        "Anna Sanpera"
+      ],
+      "url": "https://doi.org/10.1103/PhysRevLett.77.2818",
+      "read_scope": "选读预印本第 5–9 页的递推、第 12–13 页图 1、2，核对同版源包。",
+      "paper_id": "arxiv:quant-ph/9604039",
+      "document_ids": [
+        "dejmps-comparison"
+      ],
+      "version": "arXiv:quant-ph/9604039v1，1996-04-30",
+      "reading_level": "selected-sections",
+      "reading_url": "https://arxiv.org/pdf/quant-ph/9604039v1",
+      "reading_date": "2026-12-14",
+      "reading_file": {
+        "role": "main",
+        "pages": 13,
+        "sha256": "9ccf117d76273260e1be51c9df3fcaa5adb91fae98a21a3e4000b360ceb0ff46"
+      }
+    },
+    {
+      "id": "arxiv:quant-ph/9511027",
+      "kind": "research-paper",
+      "title": "Purification of Noisy Entanglement and Faithful Teleportation via Noisy Channels",
+      "authors": [
+        "Charles H. Bennett",
+        "Gilles Brassard",
+        "Sandu Popescu",
+        "Benjamin Schumacher",
+        "John A. Smolin",
+        "William K. Wootters"
+      ],
+      "url": "https://doi.org/10.1103/PhysRevLett.76.722",
+      "read_scope": "选读预印本第 3–5 页式 (7)–(10) 和图 1，核对同版源包。",
+      "paper_id": "arxiv:quant-ph/9511027",
+      "document_ids": [
+        "bbpssw-comparison"
+      ],
+      "version": "arXiv:quant-ph/9511027v2，1995-11-22",
+      "reading_level": "selected-sections",
+      "reading_url": "https://arxiv.org/pdf/quant-ph/9511027v2",
+      "reading_date": "2026-12-14",
+      "reading_file": {
+        "role": "main",
+        "pages": 5,
+        "sha256": "a8074d8857aa8cb794829d3f16c55954821c3950d272134f4143526afd9b62bb"
+      }
     },
     {
       "id": "arxiv:quant-ph/0403025",

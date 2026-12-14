@@ -4085,6 +4085,175 @@
         "observed_metrics": "含负支的 36 组简并度全对，能量最大绝对差 0.000427。简并下的关联为 0.034983，加入光阱与双折射后为 0.053929，理想强耦合两点均为 0.001610。",
         "remaining_differences": "修正点高出 0.033929。附加光子上限可贴合补充图 2 红线，却使简并和理想对照超差。"
       }
+    },
+    {
+      "id": "arxiv:1209.2426",
+      "title": "Magic state distillation with low overhead",
+      "authors": [
+        "Sergey Bravyi",
+        "Jeongwan Haah"
+      ],
+      "paper_url": "https://doi.org/10.1103/PhysRevA.86.052329",
+      "reading_url": "https://arxiv.org/pdf/1209.2426v1",
+      "reading_version": "arXiv:1209.2426v1，2012-09-11",
+      "direction": "qec",
+      "platform": "独立含噪魔态与理想 Clifford 操作",
+      "role": "method",
+      "collection_status": "reference",
+      "reading_scope": "fulltext-excerpts",
+      "implementation_status": "reproduced",
+      "paper_reproduced": true,
+      "code": [],
+      "author_code_status": "not_confirmed",
+      "reusable_part": "生成 20 个 G(k)，复用十五进一投影并模拟 MEK 十进二电路。另按文献分类检查奇数长度不超过 47 的三重偶码。",
+      "missing_conditions": "按公开矩阵验证 49 位码，作者发现该矩阵的具体搜索过程未公开。成本采用原文大批量近似。",
+      "comparison_notes": "基线仅用十五进一和 MEK。扩展库增加 20 个 G(k) 和 49 进一，以相同轮数上限和精度目标比较。",
+      "sources": [
+        {
+          "id": "arxiv:1209.2426",
+          "type": "preprint",
+          "url": "https://arxiv.org/pdf/1209.2426v1",
+          "version": "arXiv:1209.2426v1，2012-09-11",
+          "location": "第 V–VIII 节、表 I、图 3 和附录 B"
+        },
+        {
+          "id": "arxiv-source:1209.2426",
+          "type": "preprint-source",
+          "url": "https://arxiv.org/src/1209.2426v1",
+          "version": "arXiv v1 源包",
+          "location": "magic.tex 的矩阵和表格、cost-delta.eps 的两组坐标"
+        }
+      ],
+      "document_ids": [
+        "bravyi-haah-comparison",
+        "bravyi-haah-classification"
+      ],
+      "experiments": [
+        "qec-bravyi-haah"
+      ],
+      "implementation_summary": "表 I 的 28 个序列及 84 个数值、图 3 的 56 个点全部吻合。24 个目标成本下降，4 个持平。",
+      "reproduction_validation": {
+        "paper_version": "arXiv:1209.2426v1，2012-09-11",
+        "data_split": "独立 Z 错误率 0.01。无训练或抽样。依次取 δ=3 至 30，在 1 至 5 轮可重复的有序序列中比较基线 62 个与全库 6,728,903 个方案。",
+        "protocol": "按式 (21)–(26) 计算单输出条件错误率和平均成本，取末轮 q≤10⁻δ 中未舍入成本最低者。见 directions/qec/results/bravyi-haah-20261214/protocol.md。",
+        "reported_metrics": "表 I 的序列和三列数值、图 3 的两条曲线。δ=12 时成本为 187.9，基线为 418.0。附录 B 的距离为 5，首项 1411p⁵，阈值约 0.1366。",
+        "observed_metrics": "表 I 的 28 个序列及 84 个数值、图 3 的 56 个点全部吻合。24 个目标成本下降，4 个持平。δ=12 时成本为 187.8623，基线为 418.0155。49 位码的距离、首项符合原文，阈值约 0.136573。",
+        "remaining_differences": "按公开矩阵验证 49 位码，作者发现该矩阵的具体搜索过程未公开。成本采用原文大批量近似。"
+      }
+    },
+    {
+      "id": "arxiv:quant-ph/9604039",
+      "title": "Quantum Privacy Amplification and the Security of Quantum Cryptography over Noisy Channels",
+      "authors": [
+        "David Deutsch",
+        "Artur Ekert",
+        "Richard Jozsa",
+        "Chiara Macchiavello",
+        "Sandu Popescu",
+        "Anna Sanpera"
+      ],
+      "paper_url": "https://doi.org/10.1103/PhysRevLett.77.2818",
+      "reading_url": "https://arxiv.org/pdf/quant-ph/9604039v1",
+      "reading_version": "arXiv:quant-ph/9604039v1，1996-04-30",
+      "direction": "qec",
+      "platform": "独立 Bell 对角态与理想双边操作",
+      "role": "method",
+      "collection_status": "reference",
+      "reading_scope": "fulltext-excerpts",
+      "implementation_status": "reference_run",
+      "paper_reproduced": false,
+      "code": [],
+      "author_code_status": "not_confirmed",
+      "reusable_part": "独立计算接受分支与存留比例，按各自坐标轴标定原图。",
+      "missing_conditions": "正文约千倍的比较缺少确切初值和停止条件。两图只覆盖 B=C=D 的初值，未覆盖任意 Bell 分布的吸引域。",
+      "comparison_notes": "原图按固定轮数核对。另以 Bennett 等的标准递推比较不同停止条件，不用事后选择的保真度门槛判定倍率。",
+      "sources": [
+        {
+          "id": "arxiv:quant-ph/9604039",
+          "type": "preprint",
+          "url": "https://arxiv.org/pdf/quant-ph/9604039v1",
+          "version": "arXiv:quant-ph/9604039v1，1996-04-30",
+          "location": "第 5–9 页的递推、第 12–13 页图 1、2"
+        },
+        {
+          "id": "arxiv-source:quant-ph/9604039",
+          "type": "preprint-source",
+          "url": "https://arxiv.org/src/quant-ph/9604039v1",
+          "version": "arXiv v1 源包",
+          "location": "图 1 网格与图 2 效率点"
+        },
+        {
+          "id": "doi:10.1103/PhysRevLett.80.2022",
+          "type": "erratum",
+          "url": "https://doi.org/10.1103/PhysRevLett.80.2022",
+          "version": "期刊勘误",
+          "location": "正文"
+        }
+      ],
+      "document_ids": [
+        "dejmps-comparison"
+      ],
+      "experiments": [
+        "qec-dejmps"
+      ],
+      "implementation_summary": "图 1 的 121 个点和图 2 的 11 个点均达标。最大绝对差分别为 0.00717 和 0.00353。"
+    },
+    {
+      "id": "arxiv:quant-ph/9511027",
+      "title": "Purification of Noisy Entanglement and Faithful Teleportation via Noisy Channels",
+      "authors": [
+        "Charles H. Bennett",
+        "Gilles Brassard",
+        "Sandu Popescu",
+        "Benjamin Schumacher",
+        "John A. Smolin",
+        "William K. Wootters"
+      ],
+      "paper_url": "https://doi.org/10.1103/PhysRevLett.76.722",
+      "reading_url": "https://arxiv.org/pdf/quant-ph/9511027v2",
+      "reading_version": "arXiv:quant-ph/9511027v2，1995-11-22",
+      "direction": "qec",
+      "platform": "独立 Werner 对与理想双边操作",
+      "role": "method",
+      "collection_status": "reference",
+      "reading_scope": "fulltext-excerpts",
+      "implementation_status": "reference_run",
+      "paper_reproduced": false,
+      "code": [],
+      "author_code_status": "not_confirmed",
+      "reusable_part": "模拟双边门与测量，按勘误处理随机旋转，枚举切换至 breeding 的轮数。",
+      "missing_conditions": "改进递推最左端超差。对数折线裁切可解释差异，未确认作者的采样与绘图程序。",
+      "comparison_notes": "区分直接净产率、标准递推、改进递推和上界。原图端点保留直接比较结果。",
+      "sources": [
+        {
+          "id": "arxiv:quant-ph/9511027",
+          "type": "preprint",
+          "url": "https://arxiv.org/pdf/quant-ph/9511027v2",
+          "version": "arXiv:quant-ph/9511027v2，1995-11-22",
+          "location": "第 3–5 页式 (7)–(10) 和图 1"
+        },
+        {
+          "id": "arxiv-source:quant-ph/9511027",
+          "type": "preprint-source",
+          "url": "https://arxiv.org/src/quant-ph/9511027v2",
+          "version": "arXiv v2 源包",
+          "location": "图 1 的四条折线"
+        },
+        {
+          "id": "doi:10.1103/PhysRevLett.78.2031",
+          "type": "erratum",
+          "url": "https://doi.org/10.1103/PhysRevLett.78.2031",
+          "version": "期刊勘误",
+          "location": "正文"
+        }
+      ],
+      "document_ids": [
+        "bbpssw-comparison"
+      ],
+      "experiments": [
+        "qec-bbpssw"
+      ],
+      "implementation_summary": "101 个采样点上的公式均达标。图 1 有 113/114 个顶点在半线宽内。"
     }
   ]
 }

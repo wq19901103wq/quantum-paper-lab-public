@@ -461,3 +461,17 @@ python -m unittest discover -s "$I/tests" -p test_ensemble_replay.py
 [最初约定](../directions/qec/results/rl-qec-embedded-20261214/protocol.md)将两套电路分别抽样写成了跨距独立。核对候选编号后发现两距使用相同整数种子。已在解码前补记，并将两个码距和两种灵敏度的同编号训练整组保留或删除。初值和精确期望相等，抽样基线仍可能不同。固定训练后更换周边门率可比较当次读数，不能替代重新训练。[局部轨迹和拟合](../directions/qec/results/rl-qec-embedded-20261214/speeds.csv)
 
 **门错误率数组不能代替训练快照。** 在单独副本[重算图 5c](../directions/qec/SIVAK_SIZE_COMPARISON.md#如何复算)时，旧脚本把任意 NumPy 文件都当成了快照，只有门率数组时会找不到训练状态。现改为检查 `state.npz`，[回归测试](../directions/qec/tests/test_sivak_size.py)覆盖仅有门率和存在训练快照两种情况。
+
+## 蒸馏成本与纠缠提纯（2026-12-14）
+
+**比较产率前固定停止条件。** [Deutsch 等的图 2](../directions/qec/DEJMPS_COMPARISON.md)用 2⁻¹⁰ 作单位。按每轮接受率除以 2 累乘，才能得到实际存留比例。初值为 0.55 时，固定十轮和首次达到保真度 0.90 分别得到 3.104 倍和 1049 倍。原文未指定后一个条件，保留[所有预定门槛的结果](../directions/qec/results/dejmps-20261214/sensitivity.csv)，不据此确认“约千倍”。
+
+**先核对图形的边和刻度。** [三维图的左右边框](../directions/qec/results/dejmps-20261214/figure1.csv)遍历方向相反。初版按相同顺序配对，反算保真度超过 1.13。根据面片共边修正配对，用 13 个刻度标定后，121 个节点全部达标。[Bennett 等的图 1](../directions/qec/BBPSSW_COMPARISON.md)则在图框边界出现偏差。改进递推在 F=0.6 的直接差为 −0.00008325。将 F−0.5 和净产率都变换到对数坐标，再连接相邻样本并裁切可解释偏差，但没有作者采样程序，保留[原来的超差点](../directions/qec/results/bbpssw-20261214/figure1.csv)。
+
+**对勘误选用能暴露差异的输入。** 只看 Bell 对角态可能漏掉旋转平均中的错误。换成计算基的 |00⟩ 后，原版与目标 Werner 态的最大矩阵元素差为 7/24。按勘误改成两步随机旋转后降至 1.67×10⁻¹⁶，已加入[测试](../directions/qec/tests/test_bbpssw.py)。
+
+**最优成本要从同一个候选读出。** [Bravyi–Haah 表 I](../directions/qec/results/bravyi-haah-20261214/table.csv)按单个输出的条件错误率筛选，按未舍入的平均输入数排序。先用相同轮数上限跑基线，再放入新协议。仅要求末轮达标，保留中间不降错的路径，才能覆盖论文规定的有序序列。
+
+**极低错误率要避免相近浮点数相减。** [Bravyi–Haah 表 I 的最后一行](../directions/qec/results/bravyi-haah-20261214/table.csv)中，按式 (20) 用双精度从 1 减去正确率会得到 0。改为按重量对错误模式做整数计数，再把概率逐项相加，得到 9.71454 × 10⁻³¹。[用 90 位十进制精度重算原式](../directions/qec/tests/test_bravyi_haah.py)也得到相同结果。
+
+**充分条件失效时，列出未覆盖的情形。** [附录 B](../directions/qec/BRAVYI_HAAH_CLASSIFICATION.md)中，低重对偶字张成全 1 字的办法只覆盖十类中的九类。直接计算发现三角图码的低重空间秩为 38，余下 512 个奇重掩码。逐个限制补零坐标后再删列，全部都有距离 1 的见证。[逐类统计](../directions/qec/results/bravyi-haah-20261214/classification.json)保留了两种计算途径的结果。

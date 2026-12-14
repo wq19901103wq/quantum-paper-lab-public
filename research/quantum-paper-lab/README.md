@@ -18,7 +18,9 @@ Agent 先读[阅读与数据指南](docs/AGENT_GUIDE.md)，用[机器可读知�
 
 ## 当前内容
 
-[AI × 量子计算逐篇书目](docs/AI_QUANTUM_PAPERS.md)可按任务查原文与方法。[逐篇实现清单](PAPERS.md)统计进入实现登记的论文，五个方向的运行及后处理保存在[运行目录](catalog/runs.json)，可运行配置见[实验入口](catalog/experiments.json)。历史归档继续保留，部分导入记录没有独立的 `run.json`。目前仅 [Bravyi–Kitaev](directions/qec/BRAVYI_KITAEV_COMPARISON.md) 按 v2 两套协议完成整篇仿真复现。其余条目按图表、指标或离线重算列出进展。
+五个方向共登记 50 篇论文，178 项运行。整篇仿真达标的两篇都是魔态蒸馏研究。[Bravyi–Kitaev](directions/qec/BRAVYI_KITAEV_COMPARISON.md) 给出两套协议的输入错误率阈值，[Bravyi–Haah](directions/qec/BRAVYI_HAAH_COMPARISON.md) 比较 28 个精度目标下的平均成本。纠缠提纯方面，[Deutsch 等的图 1、2](directions/qec/DEJMPS_COMPARISON.md)和[Bennett 等的式 (7)–(10)](directions/qec/BBPSSW_COMPARISON.md)达标，两篇都保留为部分复现。
+
+[AI × 量子计算逐篇书目](docs/AI_QUANTUM_PAPERS.md)可按任务查原文与方法。[逐篇实现清单](PAPERS.md)统计进入实现登记的论文，五个方向的运行及后处理保存在[运行目录](catalog/runs.json)，可运行配置见[实验入口](catalog/experiments.json)。历史归档继续保留，部分导入记录没有独立的 `run.json`。
 
 [图 5c 的规模对照](directions/qec/SIVAK_EMBEDDED_COMPARISON.md) · [按归档数据复算](../../SYNC_SCOPE.md)
 
@@ -26,8 +28,8 @@ Agent 先读[阅读与数据指南](docs/AGENT_GUIDE.md)，用[机器可读知�
 | --- | ---: | --- |
 | [原子重排](directions/rearrangement/README.md) | 10 | HiPARS、SciPy 分配/相邻调度、MMH 两阶段匹配及搬运损耗预测、Tetris 第三方并行规划、PPM 参考实现、SB3 PPO 续训与原文对照 |
 | [成像与读出](directions/imaging-readout/README.md) | 7 | 传统检测、slmsuite GS/WGS、CAPS C++ 重建 |
-| [实验控制](directions/control/README.md) | 10 | 六类优化器及带噪推荐点对照、作者腔冷却控制器、Pulser 脉冲、四能级里德堡 IU/TU、同模型脉冲搜索、探索尺度对照、完整门分析、新旧目标训练、实际追加控制、缩时代价、Haar 训练取舍及好起点残差训练 |
-| [纠错](directions/qec/README.md) | 7 | Stim/PyMatching、作者 BB72 与 BP+OSD、中性原子作者归档权重推理及缓存 MLE 同数据对照 |
+| [实验控制](directions/control/README.md) | 17 | 六类优化器及带噪推荐点对照、作者腔冷却控制器、Pulser 脉冲、四能级里德堡 IU/TU、同模型脉冲搜索、探索尺度对照、完整门分析、新旧目标训练、实际追加控制、缩时代价、Haar 训练取舍及好起点残差训练 |
+| [纠错](directions/qec/README.md) | 14 | 魔态蒸馏、纠缠提纯、Stim/PyMatching、作者 BB72 与 BP+OSD、中性原子作者归档权重推理及缓存 MLE 同数据对照 |
 | [编译](directions/compilation/README.md) | 2 | PPO/GINE 自适应编译、固定 pass/搜索同集对照、RLIonS 作者测试 |
 
 [逐篇状态与原因](PAPERS.md) · [源码项目](catalog/projects.json) · [运行索引](catalog/runs.json)
