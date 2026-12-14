@@ -1181,6 +1181,125 @@
       "environment": ".deps/bk98",
       "script": "scripts/birnbaum_wings.py",
       "scope": "在原有双偏振稳态谱上检验独立泊松背景能否同时解释透射和零延迟关联。"
+    },
+    {
+      "id": "control-zhang-continuous",
+      "direction": "control",
+      "environment": ".deps/bk98",
+      "script": "scripts/zhang_continuous.py",
+      "scope": "给六个功率点各自留出原图半线宽，检验连续的共同转换系数和带宽参数。"
+    },
+    {
+      "id": "rearrangement-tetris-supply",
+      "direction": "rearrangement",
+      "environment": "../control/.deps/bk98",
+      "script": "scripts/tetris_supply.py",
+      "scope": "用二项分布和对数域卷积，复算 28 个规模在搬运前原子不足的概率。"
+    },
+    {
+      "id": "control-ghz-open-loop",
+      "direction": "control",
+      "environment": ".deps/bk98",
+      "script": "scripts/ghz_open_loop.py",
+      "scope": "六组预定局域控制均传播十步密度矩阵，求非选择性测量下的保真度上界。"
+    },
+    {
+      "id": "rearrangement-qrm-parallel",
+      "direction": "rearrangement",
+      "environment": "../control/.deps/bk98",
+      "script": "scripts/qrm_parallel.py",
+      "scope": "穷举 4×4 象限全部 65,536 个初态，比较四轮固定扫描和按初态选取的最短并行调度。"
+    },
+    {
+      "id": "rearrangement-ppo-astar",
+      "direction": "rearrangement",
+      "environment": "../control/.deps/bk98",
+      "script": "scripts/ppo_astar.py",
+      "scope": "在八个规模各搜索 1,000 个独立初态，按相邻移动次数对照表 3。"
+    },
+    {
+      "id": "control-cpf-joint",
+      "direction": "control",
+      "environment": ".deps/bk98",
+      "script": "scripts/cpf_joint.py",
+      "scope": "同时检验波形保真度、自发损耗和正文泄漏率，覆盖同一频域模型的全部正衰减率。"
+    },
+    {
+      "id": "control-neutral-phases",
+      "direction": "control",
+      "environment": ".deps/bk98",
+      "script": "scripts/neutral_phases.py",
+      "scope": "保持同一次抽样中两到五个原子的相位关系，比较等权均值、单次抽样与共同加权。"
+    },
+    {
+      "id": "qec-cat-strokes",
+      "direction": "qec",
+      "environment": "../control/.deps/bk98",
+      "script": "scripts/cat_strokes.py",
+      "scope": "按原公式生成整数锚点，比较七条曲线的低码率首段和其余部分。"
+    },
+    {
+      "id": "qec-bbpssw-segments",
+      "direction": "qec",
+      "environment": "../control/.deps/bk98",
+      "script": "scripts/bbpssw_segments.py",
+      "scope": "分别求零产率阈值和图框下界，核对四条曲线所有顶点与相邻顶点中点。"
+    },
+    {
+      "id": "rearrangement-mmh-cost",
+      "direction": "rearrangement",
+      "environment": "../control/.deps/bk98",
+      "script": "scripts/mmh_cost.py",
+      "scope": "固定每例最优瓶颈，用稀疏增广路求最小平方距离和，逐一核对整数对偶解。"
+    },
+    {
+      "id": "rearrangement-fast-loading",
+      "direction": "rearrangement",
+      "environment": "../control/.deps/bk98",
+      "script": "scripts/fast_loading.py",
+      "scope": "独立装载下，反解 1024 例供给充足的概率，按供给条件计算搬运距离下界。"
+    },
+    {
+      "id": "qec-mek-continuum",
+      "direction": "qec",
+      "environment": "../control/.deps/bk98",
+      "script": "scripts/mek_continuum.py",
+      "scope": "从 83 个归档坐标间的连续输入中，逐段检验原图 11 种方案之外是否存在更省的顺序。"
+    },
+    {
+      "id": "control-robust-ramsey",
+      "direction": "control",
+      "environment": ".deps/bk98",
+      "script": "scripts/robust_ramsey.py",
+      "scope": "在 1,201 个失谐频点重算双脉冲转移概率，与原图下半部分标出的 0.995 频带比较。"
+    },
+    {
+      "id": "qec-dejmps-convergence",
+      "direction": "qec",
+      "environment": "../control/.deps/bk98",
+      "script": "scripts/dejmps_convergence.py",
+      "scope": "核对 Bell 分布在 A>1/2 时的收敛性，按首次达到误差 10⁻¹² 的轮数记录全部 442 个初态。"
+    },
+    {
+      "id": "control-w-output",
+      "direction": "control",
+      "environment": ".deps/bk98",
+      "script": "scripts/w_output.py",
+      "scope": "对逐投影归一的四种输出端损耗位置求混合态下界，用显式乘积态检验 2+2 分割的可达性。"
+    },
+    {
+      "id": "rearrangement-ppm-square",
+      "direction": "rearrangement",
+      "environment": "../control/.deps/bk98",
+      "script": "scripts/ppm_square.py",
+      "scope": "在 500 个方形初态上独立回放保序调度，按规模与图 5 的步数、总位移拟合比较。"
+    },
+    {
+      "id": "imaging-readout-fisher-joint",
+      "direction": "imaging-readout",
+      "environment": "../control/.deps/bk98",
+      "script": "scripts/fisher_joint.py",
+      "scope": "对照图 5 全部 47 个可见标记，另按等先验高斯模型反求空位方差。"
     }
   ]
 }

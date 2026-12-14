@@ -3583,6 +3583,193 @@
         "kimble-lab",
         "reproduction-methods"
       ]
+    },
+    {
+      "id": "zhang-continuous-comparison",
+      "path": "directions/control/ZHANG_CONTINUOUS_COMPARISON.md",
+      "title": "Zhang 等图 8 与图 10 的共同参数",
+      "category": "implementation",
+      "summary": "给六个功率点各自留出原图半线宽，检验连续的共同转换系数和带宽参数。",
+      "topic_ids": [
+        "kimble-lab",
+        "quantum-networks",
+        "reproduction-methods"
+      ]
+    },
+    {
+      "id": "tetris-supply-comparison",
+      "path": "directions/rearrangement/TETRIS_SUPPLY_COMPARISON.md",
+      "title": "Wang 等 Tetris 图 3 的初始装载",
+      "category": "implementation",
+      "summary": "用二项分布和对数域卷积，复算 28 个规模在搬运前原子不足的概率。",
+      "topic_ids": [
+        "rearrangement"
+      ]
+    },
+    {
+      "id": "ghz-open-loop-comparison",
+      "path": "directions/control/GHZ_OPEN_LOOP_COMPARISON.md",
+      "title": "Nie 等四比特 GHZ 态的无反馈上界",
+      "category": "implementation",
+      "summary": "六组预定局域控制均传播十步密度矩阵，求非选择性测量下的保真度上界。",
+      "topic_ids": [
+        "quantum-control",
+        "measurement-feedback",
+        "reproduction-methods"
+      ]
+    },
+    {
+      "id": "qrm-parallel-comparison",
+      "path": "directions/rearrangement/QRM_PARALLEL_COMPARISON.md",
+      "title": "QRM 的并行搬运顺序",
+      "category": "implementation",
+      "summary": "穷举 4×4 象限全部 65,536 个初态，比较四轮固定扫描和按初态选取的最短并行调度。",
+      "topic_ids": [
+        "rearrangement"
+      ]
+    },
+    {
+      "id": "ppo-astar-comparison",
+      "path": "directions/rearrangement/PPO_ASTAR_COMPARISON.md",
+      "title": "一维光镊重排表 3 的 A* 基线",
+      "category": "implementation",
+      "summary": "在八个规模各搜索 1,000 个独立初态，按相邻移动次数对照表 3。",
+      "topic_ids": [
+        "rearrangement"
+      ]
+    },
+    {
+      "id": "cpf-joint-comparison",
+      "path": "directions/control/CPF_JOINT_COMPARISON.md",
+      "title": "Duan 与 Kimble 光子门图 2 的共同衰减率",
+      "category": "implementation",
+      "summary": "同时检验波形保真度、自发损耗和正文泄漏率，覆盖同一频域模型的全部正衰减率。",
+      "topic_ids": [
+        "kimble-lab",
+        "cavity-qed",
+        "quantum-networks",
+        "reproduction-methods"
+      ]
+    },
+    {
+      "id": "neutral-phases-comparison",
+      "path": "directions/control/NEUTRAL_PHASES_COMPARISON.md",
+      "title": "Duan、Wang 与 Kimble 图 3D 的四组相位",
+      "category": "implementation",
+      "summary": "保持同一次抽样中两到五个原子的相位关系，比较等权均值、单次抽样与共同加权。",
+      "topic_ids": [
+        "kimble-lab",
+        "neutral-atom-foundations",
+        "quantum-networks",
+        "reproduction-methods"
+      ]
+    },
+    {
+      "id": "cat-strokes-comparison",
+      "path": "directions/qec/CAT_STROKES_COMPARISON.md",
+      "title": "DiVincenzo 等猫码图 8 的作图坐标",
+      "category": "implementation",
+      "summary": "按原公式生成整数锚点，比较七条曲线的低码率首段和其余部分。",
+      "topic_ids": [
+        "noise-qec",
+        "reproduction-methods"
+      ]
+    },
+    {
+      "id": "bbpssw-segments-comparison",
+      "path": "directions/qec/BBPSSW_SEGMENTS_COMPARISON.md",
+      "title": "Bennett 等纠缠纯化图 1 的对数边界",
+      "category": "implementation",
+      "summary": "分别求零产率阈值和图框下界，核对四条曲线所有顶点与相邻顶点中点。",
+      "topic_ids": [
+        "noise-qec",
+        "reproduction-methods"
+      ]
+    },
+    {
+      "id": "mmh-cost-comparison",
+      "path": "directions/rearrangement/MMH_COST_COMPARISON.md",
+      "title": "Yan 等 MMH 表 1 的两阶段分配",
+      "category": "implementation",
+      "summary": "固定每例最优瓶颈，用稀疏增广路求最小平方距离和，逐一核对整数对偶解。",
+      "topic_ids": [
+        "rearrangement"
+      ]
+    },
+    {
+      "id": "fast-loading-comparison",
+      "path": "directions/rearrangement/FAST_LOADING_COMPARISON.md",
+      "title": "快速组装图 3 的装载条件",
+      "category": "implementation",
+      "summary": "独立装载下，反解 1024 例供给充足的概率，按供给条件计算搬运距离下界。",
+      "topic_ids": [
+        "rearrangement"
+      ]
+    },
+    {
+      "id": "mek-continuum-comparison",
+      "path": "directions/qec/MEK_CONTINUUM_COMPARISON.md",
+      "title": "Meier、Eastin 与 Knill 图 6 的连续输入",
+      "category": "implementation",
+      "summary": "从 83 个归档坐标间的连续输入中，逐段检验原图 11 种方案之外是否存在更省的顺序。",
+      "topic_ids": [
+        "noise-qec",
+        "reproduction-methods"
+      ]
+    },
+    {
+      "id": "robust-ramsey-comparison",
+      "path": "directions/control/ROBUST_RAMSEY_COMPARISON.md",
+      "title": "鲁棒量子门图 16 的 Ramsey 频带",
+      "category": "implementation",
+      "summary": "在 1,201 个失谐频点重算双脉冲转移概率，与原图下半部分标出的 0.995 频带比较。",
+      "topic_ids": [
+        "quantum-control"
+      ]
+    },
+    {
+      "id": "dejmps-convergence-comparison",
+      "path": "directions/qec/DEJMPS_CONVERGENCE_COMPARISON.md",
+      "title": "Deutsch 等纠缠纯化式 (10) 的收敛条件",
+      "category": "implementation",
+      "summary": "核对 Bell 分布在 A>1/2 时的收敛性，按首次达到误差 10⁻¹² 的轮数记录全部 442 个初态。",
+      "topic_ids": [
+        "noise-qec",
+        "reproduction-methods"
+      ]
+    },
+    {
+      "id": "w-output-comparison",
+      "path": "directions/control/W_OUTPUT_COMPARISON.md",
+      "title": "W 态图 11、12 的输出端损耗与方差下界",
+      "category": "implementation",
+      "summary": "对逐投影归一的四种输出端损耗位置求混合态下界，用显式乘积态检验 2+2 分割的可达性。",
+      "topic_ids": [
+        "kimble-lab",
+        "quantum-characterization",
+        "quantum-networks",
+        "reproduction-methods"
+      ]
+    },
+    {
+      "id": "ppm-square-comparison",
+      "path": "directions/rearrangement/PPM_SQUARE_COMPARISON.md",
+      "title": "Li 等图 5 的方形源重排",
+      "category": "implementation",
+      "summary": "在 500 个方形初态上独立回放保序调度，按规模与图 5 的步数、总位移拟合比较。",
+      "topic_ids": [
+        "rearrangement"
+      ]
+    },
+    {
+      "id": "fisher-joint-comparison",
+      "path": "directions/imaging-readout/FISHER_JOINT_COMPARISON.md",
+      "title": "Winklmann 等图 5 的方差与阈值联合对照",
+      "category": "implementation",
+      "summary": "对照图 5 全部 47 个可见标记，另按等先验高斯模型反求空位方差。",
+      "topic_ids": [
+        "imaging-readout"
+      ]
     }
   ],
   "search_goal_groups": [
@@ -6500,7 +6687,8 @@
       ],
       "document_ids": [
         "w-state-comparison",
-        "w-loss-bounds-comparison"
+        "w-loss-bounds-comparison",
+        "w-output-comparison"
       ],
       "relations": [
         {
@@ -6512,6 +6700,11 @@
           "catalog": "runs",
           "id": "control-w-loss-bounds",
           "reason": "针对图 11、12 的 24 组损耗设置，展开完全可分和二分纯态，在 37 个点上逐一比较上界。"
+        },
+        {
+          "catalog": "runs",
+          "id": "control-w-output",
+          "reason": "对逐投影归一的四种输出端损耗位置求混合态下界，用显式乘积态检验 2+2 分割的可达性。"
         }
       ]
     },
@@ -6574,7 +6767,8 @@
         "atommovr-reading",
         "kimble-lab",
         "neutral-gates-comparison",
-        "neutral-modes-comparison"
+        "neutral-modes-comparison",
+        "neutral-phases-comparison"
       ],
       "relations": [
         {
@@ -6611,6 +6805,11 @@
           "catalog": "runs",
           "id": "control-neutral-modes",
           "reason": "对反射波包的时间模式取偏迹，比较条件存活、逐支归一和最佳共同目标波包。"
+        },
+        {
+          "catalog": "runs",
+          "id": "control-neutral-phases",
+          "reason": "保持同一次抽样中两到五个原子的相位关系，比较等权均值、单次抽样与共同加权。"
         }
       ]
     },
@@ -7100,7 +7299,11 @@
         "colmenarez-plus-comparison",
         "bdsw-formation-comparison",
         "dejmps-boundary-comparison",
-        "mek-envelope-comparison"
+        "mek-envelope-comparison",
+        "cat-strokes-comparison",
+        "bbpssw-segments-comparison",
+        "mek-continuum-comparison",
+        "dejmps-convergence-comparison"
       ],
       "relations": [
         {
@@ -7357,6 +7560,26 @@
           "catalog": "runs",
           "id": "qec-mek-envelope",
           "reason": "在图 6 的 83 个不同输入下，比较原图 11 个方案和放开先后顺序后的最低成本。"
+        },
+        {
+          "catalog": "runs",
+          "id": "qec-cat-strokes",
+          "reason": "按原公式生成整数锚点，比较七条曲线的低码率首段和其余部分。"
+        },
+        {
+          "catalog": "runs",
+          "id": "qec-bbpssw-segments",
+          "reason": "分别求零产率阈值和图框下界，核对四条曲线所有顶点与相邻顶点中点。"
+        },
+        {
+          "catalog": "runs",
+          "id": "qec-mek-continuum",
+          "reason": "从 83 个归档坐标间的连续输入中，逐段检验原图 11 种方案之外是否存在更省的顺序。"
+        },
+        {
+          "catalog": "runs",
+          "id": "qec-dejmps-convergence",
+          "reason": "核对 Bell 分布在 A>1/2 时的收敛性，按首次达到误差 10⁻¹² 的轮数记录全部 442 个初态。"
         }
       ]
     },
@@ -7509,7 +7732,13 @@
         "tetris-fit-comparison",
         "cnn-label-ties-comparison",
         "hologram-phase-comparison",
-        "atommovr-time-comparison"
+        "atommovr-time-comparison",
+        "tetris-supply-comparison",
+        "qrm-parallel-comparison",
+        "ppo-astar-comparison",
+        "mmh-cost-comparison",
+        "fast-loading-comparison",
+        "ppm-square-comparison"
       ],
       "relations": [
         {
@@ -7671,6 +7900,36 @@
           "catalog": "runs",
           "id": "rearrangement-atommovr-time",
           "reason": "按作者成功试次的平均耗时，比较两种方法随装载率改变的快慢次序。"
+        },
+        {
+          "catalog": "runs",
+          "id": "rearrangement-tetris-supply",
+          "reason": "用二项分布和对数域卷积，复算 28 个规模在搬运前原子不足的概率。"
+        },
+        {
+          "catalog": "runs",
+          "id": "rearrangement-qrm-parallel",
+          "reason": "穷举 4×4 象限全部 65,536 个初态，比较四轮固定扫描和按初态选取的最短并行调度。"
+        },
+        {
+          "catalog": "runs",
+          "id": "rearrangement-ppo-astar",
+          "reason": "在八个规模各搜索 1,000 个独立初态，按相邻移动次数对照表 3。"
+        },
+        {
+          "catalog": "runs",
+          "id": "rearrangement-mmh-cost",
+          "reason": "固定每例最优瓶颈，用稀疏增广路求最小平方距离和，逐一核对整数对偶解。"
+        },
+        {
+          "catalog": "runs",
+          "id": "rearrangement-fast-loading",
+          "reason": "独立装载下，反解 1024 例供给充足的概率，按供给条件计算搬运距离下界。"
+        },
+        {
+          "catalog": "runs",
+          "id": "rearrangement-ppm-square",
+          "reason": "在 500 个方形初态上独立回放保序调度，按规模与图 5 的步数、总位移拟合比较。"
         }
       ]
     },
@@ -7699,7 +7958,8 @@
         "ensemble-edges-comparison",
         "projection-rounding-comparison",
         "hologram-phase-comparison",
-        "fisher-curves-comparison"
+        "fisher-curves-comparison",
+        "fisher-joint-comparison"
       ],
       "relations": [
         {
@@ -7796,6 +8056,11 @@
           "catalog": "runs",
           "id": "imaging-readout-fisher-curves",
           "reason": "用公开相机配置下的本地方差重算 240 个剂量的分类阈值及条件误报、漏报率。"
+        },
+        {
+          "catalog": "runs",
+          "id": "imaging-readout-fisher-joint",
+          "reason": "对照图 5 全部 47 个可见标记，另按等先验高斯模型反求空位方差。"
         }
       ]
     },
@@ -7895,7 +8160,9 @@
         "ghz-conditional-comparison",
         "mot-trajectories-comparison",
         "snap-matched-comparison",
-        "robust-response-comparison"
+        "robust-response-comparison",
+        "ghz-open-loop-comparison",
+        "robust-ramsey-comparison"
       ],
       "relations": [
         {
@@ -8037,6 +8304,16 @@
           "catalog": "runs",
           "id": "control-robust-response",
           "reason": "按训练损失从九次搜索中选三种复合脉冲，与本地神经脉冲一起对照正式版图 16 上半图。"
+        },
+        {
+          "catalog": "runs",
+          "id": "control-ghz-open-loop",
+          "reason": "六组预定局域控制均传播十步密度矩阵，求非选择性测量下的保真度上界。"
+        },
+        {
+          "catalog": "runs",
+          "id": "control-robust-ramsey",
+          "reason": "在 1,201 个失谐频点重算双脉冲转移概率，与原图下半部分标出的 0.995 频带比较。"
         }
       ]
     },
@@ -8064,7 +8341,8 @@
         "method-selection",
         "transformer-feedback-reading",
         "kimble-lab",
-        "ghz-conditional-comparison"
+        "ghz-conditional-comparison",
+        "ghz-open-loop-comparison"
       ],
       "relations": [
         {
@@ -8131,6 +8409,11 @@
           "catalog": "runs",
           "id": "control-ghz-conditional",
           "reason": "以九次条件测量的确定性积分检验固定动作，比较相干、分布和无条件解析解。"
+        },
+        {
+          "catalog": "runs",
+          "id": "control-ghz-open-loop",
+          "reason": "六组预定局域控制均传播十步密度矩阵，求非选择性测量下的保真度上界。"
         }
       ]
     },
@@ -8244,7 +8527,16 @@
         "dejmps-boundary-comparison",
         "qnd-minimax-comparison",
         "mek-envelope-comparison",
-        "birnbaum-wings-comparison"
+        "birnbaum-wings-comparison",
+        "zhang-continuous-comparison",
+        "ghz-open-loop-comparison",
+        "cpf-joint-comparison",
+        "neutral-phases-comparison",
+        "cat-strokes-comparison",
+        "bbpssw-segments-comparison",
+        "mek-continuum-comparison",
+        "dejmps-convergence-comparison",
+        "w-output-comparison"
       ],
       "relations": [
         {
@@ -8741,6 +9033,51 @@
           "catalog": "runs",
           "id": "control-birnbaum-wings",
           "reason": "在原有双偏振稳态谱上检验独立泊松背景能否同时解释透射和零延迟关联。"
+        },
+        {
+          "catalog": "runs",
+          "id": "control-zhang-continuous",
+          "reason": "给六个功率点各自留出原图半线宽，检验连续的共同转换系数和带宽参数。"
+        },
+        {
+          "catalog": "runs",
+          "id": "control-ghz-open-loop",
+          "reason": "六组预定局域控制均传播十步密度矩阵，求非选择性测量下的保真度上界。"
+        },
+        {
+          "catalog": "runs",
+          "id": "control-cpf-joint",
+          "reason": "同时检验波形保真度、自发损耗和正文泄漏率，覆盖同一频域模型的全部正衰减率。"
+        },
+        {
+          "catalog": "runs",
+          "id": "control-neutral-phases",
+          "reason": "保持同一次抽样中两到五个原子的相位关系，比较等权均值、单次抽样与共同加权。"
+        },
+        {
+          "catalog": "runs",
+          "id": "qec-cat-strokes",
+          "reason": "按原公式生成整数锚点，比较七条曲线的低码率首段和其余部分。"
+        },
+        {
+          "catalog": "runs",
+          "id": "qec-bbpssw-segments",
+          "reason": "分别求零产率阈值和图框下界，核对四条曲线所有顶点与相邻顶点中点。"
+        },
+        {
+          "catalog": "runs",
+          "id": "qec-mek-continuum",
+          "reason": "从 83 个归档坐标间的连续输入中，逐段检验原图 11 种方案之外是否存在更省的顺序。"
+        },
+        {
+          "catalog": "runs",
+          "id": "qec-dejmps-convergence",
+          "reason": "核对 Bell 分布在 A>1/2 时的收敛性，按首次达到误差 10⁻¹² 的轮数记录全部 442 个初态。"
+        },
+        {
+          "catalog": "runs",
+          "id": "control-w-output",
+          "reason": "对逐投影归一的四种输出端损耗位置求混合态下界，用显式乘积态检验 2+2 分割的可达性。"
         }
       ]
     },
@@ -9300,7 +9637,11 @@
         "dense-bounds-comparison",
         "birnbaum-ideal-comparison",
         "qnd-minimax-comparison",
-        "birnbaum-wings-comparison"
+        "birnbaum-wings-comparison",
+        "zhang-continuous-comparison",
+        "cpf-joint-comparison",
+        "neutral-phases-comparison",
+        "w-output-comparison"
       ],
       "relations": [
         {
@@ -11114,6 +11455,26 @@
           "catalog": "runs",
           "id": "control-birnbaum-wings",
           "reason": "在原有双偏振稳态谱上检验独立泊松背景能否同时解释透射和零延迟关联。"
+        },
+        {
+          "catalog": "runs",
+          "id": "control-zhang-continuous",
+          "reason": "给六个功率点各自留出原图半线宽，检验连续的共同转换系数和带宽参数。"
+        },
+        {
+          "catalog": "runs",
+          "id": "control-cpf-joint",
+          "reason": "同时检验波形保真度、自发损耗和正文泄漏率，覆盖同一频域模型的全部正衰减率。"
+        },
+        {
+          "catalog": "runs",
+          "id": "control-neutral-phases",
+          "reason": "保持同一次抽样中两到五个原子的相位关系，比较等权均值、单次抽样与共同加权。"
+        },
+        {
+          "catalog": "runs",
+          "id": "control-w-output",
+          "reason": "对逐投影归一的四种输出端损耗位置求混合态下界，用显式乘积态检验 2+2 分割的可达性。"
         }
       ]
     },
@@ -11155,7 +11516,8 @@
         "photonic-cpf-comparison",
         "boozer-laser-comparison",
         "cpf-modes-comparison",
-        "boozer-scaling-comparison"
+        "boozer-scaling-comparison",
+        "cpf-joint-comparison"
       ],
       "relations": [
         {
@@ -11282,6 +11644,11 @@
           "catalog": "runs",
           "id": "control-boozer-scaling",
           "reason": "按腔长缩放耦合与衰减，计算稳态和量子回归谱，对照图 2、4–6、9、11 的 22 个子图。"
+        },
+        {
+          "catalog": "runs",
+          "id": "control-cpf-joint",
+          "reason": "同时检验波形保真度、自发损耗和正文泄漏率，覆盖同一频域模型的全部正衰减率。"
         }
       ]
     },
@@ -11343,7 +11710,11 @@
         "neutral-modes-comparison",
         "duan-paths-comparison",
         "broadband-grid-comparison",
-        "dense-bounds-comparison"
+        "dense-bounds-comparison",
+        "zhang-continuous-comparison",
+        "cpf-joint-comparison",
+        "neutral-phases-comparison",
+        "w-output-comparison"
       ],
       "relations": [
         {
@@ -11595,6 +11966,26 @@
           "catalog": "runs",
           "id": "control-dense-bounds",
           "reason": "以有理区间和有界对数余项判断全部正光子数上的容量排序，核对两处交点的六项印刷数字。"
+        },
+        {
+          "catalog": "runs",
+          "id": "control-zhang-continuous",
+          "reason": "给六个功率点各自留出原图半线宽，检验连续的共同转换系数和带宽参数。"
+        },
+        {
+          "catalog": "runs",
+          "id": "control-cpf-joint",
+          "reason": "同时检验波形保真度、自发损耗和正文泄漏率，覆盖同一频域模型的全部正衰减率。"
+        },
+        {
+          "catalog": "runs",
+          "id": "control-neutral-phases",
+          "reason": "保持同一次抽样中两到五个原子的相位关系，比较等权均值、单次抽样与共同加权。"
+        },
+        {
+          "catalog": "runs",
+          "id": "control-w-output",
+          "reason": "对逐投影归一的四种输出端损耗位置求混合态下界，用显式乘积态检验 2+2 分割的可达性。"
         }
       ]
     },
@@ -12548,7 +12939,8 @@
         "measurement-feedback-ghz",
         "measurement-feedback-comparison",
         "reproduction-diagnosis",
-        "ghz-conditional-comparison"
+        "ghz-conditional-comparison",
+        "ghz-open-loop-comparison"
       ]
     },
     {
@@ -12567,7 +12959,8 @@
         "measurement-feedback-ghz",
         "measurement-feedback-comparison",
         "reproduction-diagnosis",
-        "ghz-conditional-comparison"
+        "ghz-conditional-comparison",
+        "ghz-open-loop-comparison"
       ]
     },
     {
@@ -12584,7 +12977,8 @@
         "measurement-feedback-ghz",
         "measurement-feedback-comparison",
         "reproduction-diagnosis",
-        "ghz-conditional-comparison"
+        "ghz-conditional-comparison",
+        "ghz-open-loop-comparison"
       ]
     },
     {
@@ -15254,7 +15648,8 @@
         "kimble-w-state-verification-2009",
         "kimble-reading-index",
         "w-state-comparison",
-        "w-loss-bounds-comparison"
+        "w-loss-bounds-comparison",
+        "w-output-comparison"
       ],
       "related_source_ids": [
         "kimble-author-feed"
@@ -16348,7 +16743,8 @@
         "kimble-bibliography",
         "kimble-lab",
         "neutral-gates-comparison",
-        "neutral-modes-comparison"
+        "neutral-modes-comparison",
+        "neutral-phases-comparison"
       ],
       "related_source_ids": [
         "kimble-author-feed"
@@ -16959,7 +17355,8 @@
         "kimble-photonic-gate-2004",
         "kimble-reading-index",
         "photonic-cpf-comparison",
-        "cpf-modes-comparison"
+        "cpf-modes-comparison",
+        "cpf-joint-comparison"
       ],
       "related_source_ids": [
         "kimble-author-feed"
@@ -17308,7 +17705,8 @@
         "kimble-bibliography",
         "kimble-lab",
         "zhang-teleport-comparison",
-        "zhang-loss-comparison"
+        "zhang-loss-comparison",
+        "zhang-continuous-comparison"
       ],
       "related_source_ids": [
         "kimble-author-feed"
@@ -23314,7 +23712,8 @@
       "document_ids": [
         "dejmps-comparison",
         "dejmps-stopping-comparison",
-        "dejmps-boundary-comparison"
+        "dejmps-boundary-comparison",
+        "dejmps-convergence-comparison"
       ],
       "version": "arXiv:quant-ph/9604039v1，1996-04-30",
       "reading_level": "selected-sections",
@@ -23343,7 +23742,8 @@
       "paper_id": "arxiv:quant-ph/9511027",
       "document_ids": [
         "bbpssw-comparison",
-        "bbpssw-grid-comparison"
+        "bbpssw-grid-comparison",
+        "bbpssw-segments-comparison"
       ],
       "version": "arXiv:quant-ph/9511027v2，1995-11-22",
       "reading_level": "selected-sections",
@@ -23886,7 +24286,8 @@
       "read_scope": "核对 v2 摘要和已有测量反馈对照报告。报告中的固定反馈和扫描未复现原文的贝叶斯优化预算。",
       "document_ids": [
         "measurement-feedback-comparison",
-        "ghz-conditional-comparison"
+        "ghz-conditional-comparison",
+        "ghz-open-loop-comparison"
       ]
     },
     {
@@ -25043,7 +25444,8 @@
       "document_ids": [
         "mek-comparison",
         "mek-precision-comparison",
-        "mek-envelope-comparison"
+        "mek-envelope-comparison",
+        "mek-continuum-comparison"
       ],
       "version": "arXiv:1204.4221v1，2012-04-18",
       "reading_level": "selected-sections",
@@ -25099,7 +25501,8 @@
       "document_ids": [
         "cat-capacity-comparison",
         "cat-axes-comparison",
-        "cat-interpolation-comparison"
+        "cat-interpolation-comparison",
+        "cat-strokes-comparison"
       ],
       "version": "arXiv:quant-ph/9706061v3，1998-11-03",
       "reading_level": "selected-sections",

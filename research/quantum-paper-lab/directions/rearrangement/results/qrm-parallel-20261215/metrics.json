@@ -1,0 +1,74 @@
+{
+  "board_probability": {
+    "alternating_four": 0.7604270908898424,
+    "fixed_four": 0.75502403691888,
+    "parallel_four": 0.8984607917480049,
+    "serial_four_budget": 0.9490620494930251,
+    "serial_reachable": 0.9490620494930251,
+    "supply": 0.9581323642993762
+  },
+  "checked_edges": 557056,
+  "conditions": "8->4 (independently scheduled quadrants); 4x4 quadrant -> 2x2 bottom-right; p=.5 Bernoulli per site; 4 rounds; Fig.4 normalisation; parallel stage = (axis, slot>=2) on all four lines; round = H3,H2,V3,V2; local conventions only, no extrapolation",
+  "counts": {
+    "alternating_four": 61199,
+    "fixed_four": 61090,
+    "fixed_full": 61090,
+    "parallel_four": 63805,
+    "parallel_reachable": 63805,
+    "serial_four_budget": 64685,
+    "serial_policy_failure": 3595,
+    "serial_reachable": 64685,
+    "stable_failure": 4446,
+    "supply": 64839,
+    "supply_stable_failure": 3749
+  },
+  "diagnostics": {
+    "gap_resolved_by_slot1": 0,
+    "parallel_reachable_with_slot1": 63805,
+    "parallel_slot1_stages": "(0,1),(1,1) added to the 4-stage model",
+    "serial_minus_parallel_gap": 880
+  },
+  "old_100": {
+    "fixed_four": 0.76,
+    "source": "results/qrm-functional-20261102/metrics.json",
+    "supply": 0.95
+  },
+  "paper": "2411.12401v1",
+  "paper_latency_us": {
+    "10": 0.8,
+    "50": 1.0,
+    "90": 1.9
+  },
+  "paper_reproduced": false,
+  "paper_success": null,
+  "parallel_budget_stages": 16,
+  "serial_budget_line_actions": 64,
+  "shortest_parallel_stage_histogram": {
+    "0": 4096,
+    "1": 16384,
+    "2": 25136,
+    "3": 13904,
+    "4": 3951,
+    "5": 334,
+    "unreachable": 1731
+  },
+  "shortest_serial_action_histogram": {
+    "0": 4096,
+    "1": 12288,
+    "2": 17600,
+    "3": 15320,
+    "4": 9064,
+    "5": 4090,
+    "6": 1573,
+    "7": 528,
+    "8": 114,
+    "9": 12,
+    "unreachable": 851
+  },
+  "stage_model": {
+    "alternating": "same 16 stages but each round starts H-led / V-led alternately; local baseline, not the author schedule",
+    "parallel": "one (axis, slot>=2) command applied to all four lines (row concurrency H, column concurrency V); four stage types H3,H2,V3,V2; 4 rounds == 16 stages",
+    "serial": "single line-slot prefix action; 24 types, slots {1,2,3}; no-parallelism extreme and existing upper bound"
+  },
+  "total": 65536
+}

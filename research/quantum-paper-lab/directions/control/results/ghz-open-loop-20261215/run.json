@@ -1,0 +1,30 @@
+{
+  "experiment": {
+    "id": "control-ghz-open-loop",
+    "direction": "control",
+    "script": "scripts/ghz_open_loop.py"
+  },
+  "status": "passed",
+  "exit_code": 0,
+  "elapsed_seconds": 0.0972429999965243,
+  "command": [
+    "python3",
+    "-B",
+    "scripts/ghz_open_loop.py",
+    "--output",
+    "results/ghz-open-loop-20261215/metrics.json"
+  ],
+  "additional_commands": [],
+  "timestamp_utc": "2026-12-14T20:54:25.135649+00:00",
+  "environment": {
+    "python": "3.11.15",
+    "machine": "arm64",
+    "packages": {}
+  },
+  "sha256": {
+    "scripts/ghz_open_loop.py": "38058da5d8d0f7a6cda86c0065319778559b8b1c20b45b0e4741020bb987d650",
+    "tests/test_ghz_open_loop.py": "06c28115fc95eeba9068186537790f189e1fa28ece8b9744c78b65603c2421a3",
+    "scripts/ghz_conditional.py": "42502eb2a3b59080c54d09f3b6c1b9cf7a31ba26dc9500bf87e829106ebf01df",
+    "results/ghz-conditional-20261215/metrics.json": "580e195c42d52a788dd8f2f20e35b3078b7c1dd952dec8497242bc6856b253cc"
+  }
+}

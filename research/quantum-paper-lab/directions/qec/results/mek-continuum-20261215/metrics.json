@@ -1,0 +1,52 @@
+{
+  "paper_reproduced": false,
+  "example": {
+    "p": "0.01",
+    "sequence": "AB",
+    "target": "2.857040179591014660062156164899119609289254164659309335313685297683325751302268192908234618609337072E-8",
+    "cost": "83.98553542543734933149294518276022329053742525470314791430919342633660781254427957268820250220158010",
+    "reference": "BA",
+    "reference_error": "1.172248629184627026531041250419420726650206939757973497372044659580023914906943312144334155398341474E-8",
+    "reference_cost": "87.23161617829215181537169581407780551072817821559992186232479843347013835456592430087963106730347673",
+    "cost_difference": "-3.24608075285480248387875063131758222019075296089677394801560500713353054202164472819142856510189663",
+    "percent_saved": "3.721220464630803633965141969047409409802324043345614114861852865673252912368313190609837864697273630"
+  },
+  "precision": 80,
+  "domain": [
+    "0.000003162277660168379",
+    "0.03162277660168379"
+  ],
+  "domain_definition": "closed hull of archived inputs",
+  "target_range": [
+    "1E-30",
+    "1"
+  ],
+  "target_rule": "candidate output at each p",
+  "strict_tolerance": "zero; outward-rounded inequalities",
+  "budget": {
+    "max_boxes": 12000,
+    "max_level": 24,
+    "candidate_depth": 16,
+    "max_candidates": 64
+  },
+  "candidate_source": "results/mek-envelope-20261215/comparison.csv",
+  "candidate_pool": [
+    "AAAB",
+    "AAB",
+    "AABA",
+    "AB",
+    "ABA",
+    "ABAA",
+    "ABB",
+    "BAB"
+  ],
+  "boxes": 86,
+  "covered_boxes": 84,
+  "unresolved": [],
+  "full_coverage": true,
+  "sequences": [
+    "AAB",
+    "AB"
+  ],
+  "interpretation": "existence against fixed menu; no global optimality or author selection recovery"
+}

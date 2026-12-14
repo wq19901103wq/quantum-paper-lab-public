@@ -1,0 +1,99 @@
+{
+  "paper_reproduced": false,
+  "source": "quant-ph/9604039v1 p.8 equation (10); quant-ph/9807074 eq. (6); qec/DEJMPS_COMPARISON.md, qec/DEJMPS_BOUNDARY_COMPARISON.md",
+  "claim": "Equation (10): every Bell input with A>1/2 converges to (1,0,0,0); A=1/2 is an exact separatrix, listed separately.",
+  "argument": "V=(2A-1)(1-2B) with s=A+B and N=s^2+(1-s)^2 obeys V'/V=(s^2+(C-D)^2)/N^2; s-N=(1-s)(2s-1)>=0 on (1/2,1] gives factor>=1, so V is non-decreasing and bounded; compactness and V>0 rule out every other limit point; V=1 forces A=1,B=C=D=0. A can decrease within a step.",
+  "protocol": {
+    "stop": "error=B+C+D<=1E-12",
+    "max_rounds": 4096,
+    "precision_main": 220,
+    "cross_check_near_precision": 120,
+    "cross_check_relative_tolerance": "1e-12",
+    "input_selection": "all fixed inputs below; no training, optimization or sampling",
+    "exponents": [
+      2,
+      4,
+      8,
+      12,
+      16,
+      20,
+      40,
+      80
+    ],
+    "grid_a_step_percent": 2,
+    "shapes": [
+      "B",
+      "C",
+      "D",
+      "BC-1",
+      "BC-500000",
+      "BC-999999",
+      "BD-1",
+      "BD-500000",
+      "BD-999999",
+      "CD-1",
+      "CD-500000",
+      "CD-999999",
+      "Werner"
+    ],
+    "yield_definition": "product of acceptance/2 per round"
+  },
+  "total": 442,
+  "interior": 429,
+  "boundary": 13,
+  "statuses": {
+    "hit": 429,
+    "boundary_budget": 13
+  },
+  "interior_statuses": {
+    "hit": 429
+  },
+  "rounds": {
+    "near": {
+      "fastest": 10,
+      "slowest": 536,
+      "slowest_inputs": [
+        {
+          "exponent": 80,
+          "shape": "BC-500000",
+          "rounds": 536
+        },
+        {
+          "exponent": 80,
+          "shape": "BC-999999",
+          "rounds": 536
+        },
+        {
+          "exponent": 80,
+          "shape": "BD-500000",
+          "rounds": 536
+        },
+        {
+          "exponent": 80,
+          "shape": "BD-999999",
+          "rounds": 536
+        },
+        {
+          "exponent": 80,
+          "shape": "Werner",
+          "rounds": 536
+        }
+      ]
+    },
+    "grid": {
+      "fastest": 3,
+      "slowest": 18
+    },
+    "all_interior_slowest": 536
+  },
+  "decreased_inputs": 222,
+  "boundary_max_drift": "0.00000000000000e+00",
+  "identity_checks": {
+    "max_normalization_error": "4.000e-220",
+    "max_v_identity_error": "1.386e-219",
+    "max_v_fall": "4.506e-220",
+    "min_v_factor": "1.000e+0",
+    "max_consecutive_unit_factors": 1
+  },
+  "limitations": "Near block reuses the 13 A=1/2+10^-k B,C,D splits of qec-dejmps-boundary so its round range 10..536 cross-checks that record; grid adds odd percentages 51..99. Finite sample plus the monotone-V argument; the paper gives no round or efficiency table, so this is not a \"~1000x\" comparison."
+}

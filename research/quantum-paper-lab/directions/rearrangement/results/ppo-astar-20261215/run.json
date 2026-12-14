@@ -1,0 +1,30 @@
+{
+  "experiment": {
+    "id": "rearrangement-ppo-astar",
+    "direction": "rearrangement",
+    "script": "scripts/ppo_astar.py"
+  },
+  "status": "passed",
+  "exit_code": 0,
+  "elapsed_seconds": 50.225525750021916,
+  "command": [
+    "python3",
+    "-B",
+    "scripts/ppo_astar.py",
+    "--output",
+    "results/ppo-astar-20261215/metrics.json"
+  ],
+  "additional_commands": [],
+  "timestamp_utc": "2026-12-14T20:58:01.317836+00:00",
+  "environment": {
+    "python": "3.11.15",
+    "machine": "arm64",
+    "packages": {}
+  },
+  "sha256": {
+    "scripts/ppo_astar.py": "d30b9f31b359913abae1b079e7bced70d94415cbb641c5ab52a8e0c9fc4e41cc",
+    "tests/test_ppo_astar.py": "3b730161cc09d783fc35a8692f987c2a2e47297c249dcf8eee9897aa48583795",
+    "scripts/ppo_exact.py": "80eed26664fbd589cfbe949c9a160de538f74bb366acf2049d1427a8b5525130",
+    "configs/ppo-paper-v1.json": "2855f22a7dd7368c7be7dfd3c33d94a1eba0305e0dc7d85d34a3632060c64c49"
+  }
+}

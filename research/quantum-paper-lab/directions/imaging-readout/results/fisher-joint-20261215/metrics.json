@@ -1,0 +1,1201 @@
+{
+  "paper_reproduced": false,
+  "paper": "https://arxiv.org/html/2409.16856v1",
+  "scope": "All 240 SN doses of results/author-fisher-refined-20261102/metrics.json: back-calculate the equal-prior Gaussian empty variance implied by the paper variance fit (occupied) and the paper threshold fit, for every dose; check whether the paper threshold is the optimal single threshold of each branch; compare branches with the archived empty-site crb and known variances; separately predict the threshold when only the occupied variance is replaced by the paper fit.  Gaussian classes are an extra assumption; this does not replace the discrete Fig. 5 error curve. The figure5 field separately compares visible FP/FN markers.",
+  "input": "results/author-fisher-refined-20261102/metrics.json",
+  "input_sha256": "451691b31926493b1ce8d57e3cbfdbcb8acf491c30c5dece195c944fcc171453",
+  "paper_fits": {
+    "variance_e2": "4.183*k**0.896 + 31.618",
+    "threshold_e": "0.391*k**0.951 + 2.160"
+  },
+  "model": "equal-prior Gaussian classes N(0, v0) empty and N(k, V_p) occupied with single threshold t = T_p; v0 back-calculated from log(y) + 1/y = log(V_p/t^2) + (t-k)^2/V_p, y = v0/t^2",
+  "tolerances": {
+    "case_boundary": 1e-12,
+    "optimality_atol": 1e-09,
+    "optimality_rtol": 1e-06
+  },
+  "selection": "all 240 doses; branches : no-solution / double-root / two-roots",
+  "summary": {
+    "case_counts": {
+      "no_solution": 2,
+      "double_root": 0,
+      "two_roots": 238
+    },
+    "no_solution_doses": [
+      9.0,
+      10.0
+    ],
+    "optimal_single_threshold": {
+      "low": 238,
+      "low_not": 0,
+      "high": 238,
+      "high_not": 0
+    },
+    "back_calculated_v0_vs_archived_empty": {
+      "v0_low_over_crb": {
+        "min": 0.4119652938948971,
+        "min_dose": 1.0,
+        "max": 2.1512382445576286,
+        "max_dose": 11.0
+      },
+      "v0_low_over_known": {
+        "min": 0.4226516641165578,
+        "min_dose": 1.0,
+        "max": 2.216057288309176,
+        "max_dose": 11.0
+      },
+      "v0_high_over_crb": {
+        "min": 2.2986831076734084,
+        "min_dose": 8.0,
+        "max": 5.510882961622528e+20,
+        "max_dose": 240.0
+      },
+      "v0_high_over_known": {
+        "min": 2.3665106391009876,
+        "min_dose": 8.0,
+        "max": 5.712325278460711e+20,
+        "max_dose": 240.0
+      }
+    },
+    "replace_occupied_variance": {
+      "abs_rel_pred_crb": {
+        "min": 0.017589566280123935,
+        "min_dose": 5.0,
+        "max": 0.3175863247123155,
+        "max_dose": 1.0
+      },
+      "abs_rel_pred_known": {
+        "min": 0.012450741146918846,
+        "min_dose": 5.0,
+        "max": 0.30807918570102916,
+        "max_dose": 1.0
+      },
+      "abs_diff_pred_crb_local": {
+        "min": 0.00019084958232795657,
+        "min_dose": 15.0,
+        "max": 0.9840437739196224,
+        "max_dose": 1.0
+      },
+      "abs_diff_pred_known_local": {
+        "min": 0.007924708766582356,
+        "min_dose": 15.0,
+        "max": 1.7752401782440188,
+        "max_dose": 240.0
+      }
+    }
+  },
+  "record_count": 240,
+  "figure5": {
+    "half_width_pt": 0.19925,
+    "hits": {
+      "crb": 0,
+      "known": 0,
+      "fit": 8
+    },
+    "points": [
+      {
+        "neighborhood": "NN",
+        "dose": 14.407045673464872,
+        "rate": "fp",
+        "paper": 0.08640306431252132,
+        "crb": {
+          "rate": 0.02735253305338188,
+          "difference": -0.059050531259139435,
+          "offset_pt": -14.111117046637935,
+          "within_half_width": false
+        },
+        "known": {
+          "rate": 0.026390448878829943,
+          "difference": -0.06001261543369137,
+          "offset_pt": -14.550406169729847,
+          "within_half_width": false
+        }
+      },
+      {
+        "neighborhood": "NN",
+        "dose": 14.407045673464872,
+        "rate": "fn",
+        "paper": 0.1820145084394275,
+        "crb": {
+          "rate": 0.10346943038156925,
+          "difference": -0.07854507805785826,
+          "offset_pt": -6.929234643001119,
+          "within_half_width": false
+        },
+        "known": {
+          "rate": 0.09705130591982727,
+          "difference": -0.08496320251960024,
+          "offset_pt": -7.714849986402285,
+          "within_half_width": false
+        }
+      },
+      {
+        "neighborhood": "NN",
+        "dose": 28.814090729243645,
+        "rate": "fp",
+        "paper": 0.016903583599637798,
+        "crb": {
+          "rate": 0.003703429360867941,
+          "difference": -0.013200154238769857,
+          "offset_pt": -18.626477237987416,
+          "within_half_width": false
+        },
+        "known": {
+          "rate": 0.003236907532247191,
+          "difference": -0.013666676067390606,
+          "offset_pt": -20.278285157825003,
+          "within_half_width": false
+        }
+      },
+      {
+        "neighborhood": "NN",
+        "dose": 28.814090729243645,
+        "rate": "fn",
+        "paper": 0.03900353306947725,
+        "crb": {
+          "rate": 0.013746699708644916,
+          "difference": -0.025256833360832336,
+          "offset_pt": -12.793990697563268,
+          "within_half_width": false
+        },
+        "known": {
+          "rate": 0.011677905136764468,
+          "difference": -0.02732562793271278,
+          "offset_pt": -14.79494491336805,
+          "within_half_width": false
+        }
+      },
+      {
+        "neighborhood": "NN",
+        "dose": 43.221136402708524,
+        "rate": "fp",
+        "paper": 0.0026699540624288316,
+        "crb": {
+          "rate": 0.0004170744705168907,
+          "difference": -0.002252879591911941,
+          "offset_pt": -22.776647720211386,
+          "within_half_width": false
+        },
+        "known": {
+          "rate": 0.0003222584645492984,
+          "difference": -0.002347695597879533,
+          "offset_pt": -25.940763845359537,
+          "within_half_width": false
+        }
+      },
+      {
+        "neighborhood": "NN",
+        "dose": 43.221136402708524,
+        "rate": "fn",
+        "paper": 0.006639340281327706,
+        "crb": {
+          "rate": 0.0015646098500042914,
+          "difference": -0.005074730431323414,
+          "offset_pt": -17.732240620182914,
+          "within_half_width": false
+        },
+        "known": {
+          "rate": 0.001174731003008214,
+          "difference": -0.005464609278319491,
+          "offset_pt": -21.248289073098334,
+          "within_half_width": false
+        }
+      },
+      {
+        "neighborhood": "NN",
+        "dose": 57.62818207617339,
+        "rate": "fp",
+        "paper": 0.00035897050907408905,
+        "crb": {
+          "rate": 4.124983055927307e-05,
+          "difference": -0.00031772067851481596,
+          "offset_pt": -26.543510442707,
+          "within_half_width": false
+        },
+        "known": {
+          "rate": 2.765736251493601e-05,
+          "difference": -0.000331313146559153,
+          "offset_pt": -31.44780661282595,
+          "within_half_width": false
+        }
+      },
+      {
+        "neighborhood": "NN",
+        "dose": 57.62818207617339,
+        "rate": "fn",
+        "paper": 0.0009471093060933379,
+        "crb": {
+          "rate": 0.00015715240738603585,
+          "difference": -0.000789956898707302,
+          "offset_pt": -22.03621781146754,
+          "within_half_width": false
+        },
+        "known": {
+          "rate": 0.00010235297422361234,
+          "difference": -0.0008447563318697255,
+          "offset_pt": -27.296706456157768,
+          "within_half_width": false
+        }
+      },
+      {
+        "neighborhood": "NN",
+        "dose": 72.03281445007842,
+        "rate": "fp",
+        "paper": 4.2208269523161195e-05,
+        "crb": {
+          "rate": 3.6878402141326323e-06,
+          "difference": -3.8520429309028564e-05,
+          "offset_pt": -29.904790492590454,
+          "within_half_width": false
+        },
+        "known": {
+          "rate": 2.1135533373752165e-06,
+          "difference": -4.0094716185785975e-05,
+          "offset_pt": -36.734164146040165,
+          "within_half_width": false
+        }
+      },
+      {
+        "neighborhood": "NN",
+        "dose": 72.03281445007842,
+        "rate": "fn",
+        "paper": 0.00011699637316005651,
+        "crb": {
+          "rate": 1.4270907971486827e-05,
+          "difference": -0.00010272546518856969,
+          "offset_pt": -25.81142259905146,
+          "within_half_width": false
+        },
+        "known": {
+          "rate": 7.94161122503572e-06,
+          "difference": -0.00010905476193502079,
+          "offset_pt": -33.001930405738435,
+          "within_half_width": false
+        }
+      },
+      {
+        "neighborhood": "NN",
+        "dose": 86.4398601235433,
+        "rate": "fp",
+        "paper": 4.431067750401428e-06,
+        "crb": {
+          "rate": 3.033114098950502e-07,
+          "difference": -4.1277563405063784e-06,
+          "offset_pt": -32.89898837404554,
+          "within_half_width": false
+        },
+        "known": {
+          "rate": 1.4670262889195395e-07,
+          "difference": -4.284365121509474e-06,
+          "offset_pt": -41.81006415620162,
+          "within_half_width": false
+        }
+      },
+      {
+        "neighborhood": "NN",
+        "dose": 86.4398601235433,
+        "rate": "fn",
+        "paper": 1.280146629015421e-05,
+        "crb": {
+          "rate": 1.191080493062259e-06,
+          "difference": -1.1610385797091951e-05,
+          "offset_pt": -29.13340763957182,
+          "within_half_width": false
+        },
+        "known": {
+          "rate": 5.591438321448204e-07,
+          "difference": -1.224232245800939e-05,
+          "offset_pt": -38.41077643463106,
+          "within_half_width": false
+        }
+      },
+      {
+        "neighborhood": "NN",
+        "dose": 100.84690579700816,
+        "rate": "fp",
+        "paper": 4.240133920224176e-07,
+        "crb": {
+          "rate": 2.3263548677536196e-08,
+          "difference": -4.007498433448814e-07,
+          "offset_pt": -35.6132353301008,
+          "within_half_width": false
+        },
+        "known": {
+          "rate": 9.39188878268133e-09,
+          "difference": -4.1462150323973625e-07,
+          "offset_pt": -46.74104776747639,
+          "within_half_width": false
+        }
+      },
+      {
+        "neighborhood": "NN",
+        "dose": 100.84690579700816,
+        "rate": "fn",
+        "paper": 1.2702666126766071e-06,
+        "crb": {
+          "rate": 9.259673963581971e-08,
+          "difference": -1.1776698730407874e-06,
+          "offset_pt": -32.12722111014862,
+          "within_half_width": false
+        },
+        "known": {
+          "rate": 3.626803412023721e-08,
+          "difference": -1.2339985785563699e-06,
+          "offset_pt": -43.62646598520645,
+          "within_half_width": false
+        }
+      },
+      {
+        "neighborhood": "NN",
+        "dose": 115.25395147047303,
+        "rate": "fn",
+        "paper": 1.1603180952062708e-07,
+        "crb": {
+          "rate": 6.771413410607788e-09,
+          "difference": -1.0926039611001929e-07,
+          "offset_pt": -34.85600429688772,
+          "within_half_width": false
+        },
+        "known": {
+          "rate": 2.191533283280231e-09,
+          "difference": -1.1384027623734685e-07,
+          "offset_pt": -48.695924378409416,
+          "within_half_width": false
+        }
+      },
+      {
+        "neighborhood": "SN",
+        "dose": 14.407045673464872,
+        "rate": "fp",
+        "paper": 0.10300542472776246,
+        "crb": {
+          "rate": 0.06319172049962331,
+          "difference": -0.03981370422813915,
+          "offset_pt": -5.994371343758099,
+          "within_half_width": false
+        },
+        "known": {
+          "rate": 0.061497871231455746,
+          "difference": -0.041507553496306714,
+          "offset_pt": -6.327708721742153,
+          "within_half_width": false
+        }
+      },
+      {
+        "neighborhood": "SN",
+        "dose": 14.407045673464872,
+        "rate": "fn",
+        "paper": 0.20000327047949137,
+        "crb": {
+          "rate": 0.1563679209644357,
+          "difference": -0.04363534951505568,
+          "offset_pt": -3.0194873635489268,
+          "within_half_width": false
+        },
+        "known": {
+          "rate": 0.14969657909921502,
+          "difference": -0.05030669138027635,
+          "offset_pt": -3.5543986620564323,
+          "within_half_width": false
+        },
+        "fit": {
+          "rate": 0.2030244827855358,
+          "difference": 0.003021212306044435,
+          "offset_pt": 0.18393618168416126,
+          "within_half_width": true
+        }
+      },
+      {
+        "neighborhood": "SN",
+        "dose": 28.814090729243645,
+        "rate": "fp",
+        "paper": 0.02840379445724871,
+        "crb": {
+          "rate": 0.01661315561419099,
+          "difference": -0.01179063884305772,
+          "offset_pt": -6.579806138863284,
+          "within_half_width": false
+        },
+        "known": {
+          "rate": 0.015304139575882426,
+          "difference": -0.013099654881366284,
+          "offset_pt": -7.586680555704653,
+          "within_half_width": false
+        }
+      },
+      {
+        "neighborhood": "SN",
+        "dose": 28.814090729243645,
+        "rate": "fn",
+        "paper": 0.05700783595132576,
+        "crb": {
+          "rate": 0.03894280186133572,
+          "difference": -0.018065034089990044,
+          "offset_pt": -4.675367409785429,
+          "within_half_width": false
+        },
+        "known": {
+          "rate": 0.03535139386624544,
+          "difference": -0.021656442085080323,
+          "offset_pt": -5.862396132332361,
+          "within_half_width": false
+        },
+        "fit": {
+          "rate": 0.056653453816788005,
+          "difference": -0.00035438213453775624,
+          "offset_pt": -0.07650210535697943,
+          "within_half_width": true
+        }
+      },
+      {
+        "neighborhood": "SN",
+        "dose": 43.221136402708524,
+        "rate": "fp",
+        "paper": 0.0072700085458655824,
+        "crb": {
+          "rate": 0.004044090776843427,
+          "difference": -0.003225917769022156,
+          "offset_pt": -7.195339549491033,
+          "within_half_width": false
+        },
+        "known": {
+          "rate": 0.0035005538788024128,
+          "difference": -0.0037694546670631697,
+          "offset_pt": -8.966084570187466,
+          "within_half_width": false
+        }
+      },
+      {
+        "neighborhood": "SN",
+        "dose": 43.221136402708524,
+        "rate": "fn",
+        "paper": 0.014901144444346238,
+        "crb": {
+          "rate": 0.009356915201634564,
+          "difference": -0.005544229242711675,
+          "offset_pt": -5.708692647971512,
+          "within_half_width": false
+        },
+        "known": {
+          "rate": 0.007987974898196021,
+          "difference": -0.006913169546150217,
+          "offset_pt": -7.649265256110935,
+          "within_half_width": false
+        },
+        "fit": {
+          "rate": 0.014711137553209198,
+          "difference": -0.0001900068911370404,
+          "offset_pt": -0.15744039693695913,
+          "within_half_width": true
+        }
+      },
+      {
+        "neighborhood": "SN",
+        "dose": 57.62818207617339,
+        "rate": "fp",
+        "paper": 0.0017498680968581403,
+        "crb": {
+          "rate": 0.0009358030158765022,
+          "difference": -0.0008140650809816382,
+          "offset_pt": -7.6785857001912765,
+          "within_half_width": false
+        },
+        "known": {
+          "rate": 0.0007568509169604793,
+          "difference": -0.0009930171798976611,
+          "offset_pt": -10.282383972520666,
+          "within_half_width": false
+        }
+      },
+      {
+        "neighborhood": "SN",
+        "dose": 57.62818207617339,
+        "rate": "fn",
+        "paper": 0.003669832374590254,
+        "crb": {
+          "rate": 0.0021597287870031936,
+          "difference": -0.0015101035875870602,
+          "offset_pt": -6.5041782291098675,
+          "within_half_width": false
+        },
+        "known": {
+          "rate": 0.001723498616569085,
+          "difference": -0.0019463337580211688,
+          "offset_pt": -9.27221948236884,
+          "within_half_width": false
+        },
+        "fit": {
+          "rate": 0.0036191387997147246,
+          "difference": -5.069357487552922e-05,
+          "offset_pt": -0.17065005328203195,
+          "within_half_width": true
+        }
+      },
+      {
+        "neighborhood": "SN",
+        "dose": 72.03281445007842,
+        "rate": "fp",
+        "paper": 0.00040398098456014757,
+        "crb": {
+          "rate": 0.00020829761024813878,
+          "difference": -0.0001956833743120088,
+          "offset_pt": -8.126490360640696,
+          "within_half_width": false
+        },
+        "known": {
+          "rate": 0.00015670043588669435,
+          "difference": -0.00024728054867345325,
+          "offset_pt": -11.618427235999606,
+          "within_half_width": false
+        }
+      },
+      {
+        "neighborhood": "SN",
+        "dose": 72.03281445007842,
+        "rate": "fn",
+        "paper": 0.0008600051260576808,
+        "crb": {
+          "rate": 0.0004812990952985431,
+          "difference": -0.0003787060307591377,
+          "offset_pt": -7.121101087507524,
+          "within_half_width": false
+        },
+        "known": {
+          "rate": 0.0003573560973444957,
+          "difference": -0.0005026490287131851,
+          "offset_pt": -10.774048926086675,
+          "within_half_width": false
+        },
+        "fit": {
+          "rate": 0.0008524075031789035,
+          "difference": -7.59762287877734e-06,
+          "offset_pt": -0.10886415363704556,
+          "within_half_width": true
+        }
+      },
+      {
+        "neighborhood": "SN",
+        "dose": 86.4398601235433,
+        "rate": "fp",
+        "paper": 8.959693352975132e-05,
+        "crb": {
+          "rate": 4.489887710109153e-05,
+          "difference": -4.469805642865979e-05,
+          "offset_pt": -8.476238352605328,
+          "within_half_width": false
+        },
+        "known": {
+          "rate": 3.1301228465164515e-05,
+          "difference": -5.82957050645868e-05,
+          "offset_pt": -12.902077582912764,
+          "within_half_width": false
+        }
+      },
+      {
+        "neighborhood": "SN",
+        "dose": 86.4398601235433,
+        "rate": "fn",
+        "paper": 0.00019398232792982955,
+        "crb": {
+          "rate": 0.00010402308840592495,
+          "difference": -8.99592395239046e-05,
+          "offset_pt": -7.645013547154814,
+          "within_half_width": false
+        },
+        "known": {
+          "rate": 7.158533232117588e-05,
+          "difference": -0.00012239699560865366,
+          "offset_pt": -12.229938173347433,
+          "within_half_width": false
+        },
+        "fit": {
+          "rate": 0.00019341072683332045,
+          "difference": -5.716010965090934e-07,
+          "offset_pt": -0.03620381009476359,
+          "within_half_width": true
+        }
+      },
+      {
+        "neighborhood": "SN",
+        "dose": 100.84690579700816,
+        "rate": "fp",
+        "paper": 1.9297612391667617e-05,
+        "crb": {
+          "rate": 9.423306951771849e-06,
+          "difference": -9.874305439895768e-06,
+          "offset_pt": -8.793826445612206,
+          "within_half_width": false
+        },
+        "known": {
+          "rate": 6.0688178773109845e-06,
+          "difference": -1.3228794514356632e-05,
+          "offset_pt": -14.19213094123409,
+          "within_half_width": false
+        }
+      },
+      {
+        "neighborhood": "SN",
+        "dose": 100.84690579700816,
+        "rate": "fn",
+        "paper": 4.2208269523161195e-05,
+        "crb": {
+          "rate": 2.190402575614342e-05,
+          "difference": -2.0304243767017775e-05,
+          "offset_pt": -8.047308405979482,
+          "within_half_width": false
+        },
+        "known": {
+          "rate": 1.3926229336057643e-05,
+          "difference": -2.828204018710355e-05,
+          "offset_pt": -13.60355604374163,
+          "within_half_width": false
+        },
+        "fit": {
+          "rate": 4.249089971176744e-05,
+          "difference": 2.8263018860624295e-07,
+          "offset_pt": 0.08187545938937045,
+          "within_half_width": true
+        }
+      },
+      {
+        "neighborhood": "SN",
+        "dose": 115.25395147047303,
+        "rate": "fp",
+        "paper": 4.040238493799099e-06,
+        "crb": {
+          "rate": 1.9331211977401093e-06,
+          "difference": -2.1071172960589897e-06,
+          "offset_pt": -9.043761825183577,
+          "within_half_width": false
+        },
+        "known": {
+          "rate": 1.1469816681153894e-06,
+          "difference": -2.8932568256837096e-06,
+          "offset_pt": -15.44781525092438,
+          "within_half_width": false
+        }
+      },
+      {
+        "neighborhood": "SN",
+        "dose": 115.25395147047303,
+        "rate": "fn",
+        "paper": 8.930263225358005e-06,
+        "crb": {
+          "rate": 4.509189323880307e-06,
+          "difference": -4.421073901477698e-06,
+          "offset_pt": -8.383247132149986,
+          "within_half_width": false
+        },
+        "known": {
+          "rate": 2.6413597264527273e-06,
+          "difference": -6.288903498905277e-06,
+          "offset_pt": -14.944598119608987,
+          "within_half_width": false
+        },
+        "fit": {
+          "rate": 9.071289900834517e-06,
+          "difference": 1.4102667547651225e-07,
+          "offset_pt": 0.19222634871001465,
+          "within_half_width": true
+        }
+      },
+      {
+        "neighborhood": "AN",
+        "dose": 14.407045673464872,
+        "rate": "fp",
+        "paper": 0.11401753633223478,
+        "crb": {
+          "rate": 0.08061439278550239,
+          "difference": -0.03340314354673239,
+          "offset_pt": -4.253097548532967,
+          "within_half_width": false
+        },
+        "known": {
+          "rate": 0.07879989739028812,
+          "difference": -0.03521763894194667,
+          "offset_pt": -4.5323905909718585,
+          "within_half_width": false
+        }
+      },
+      {
+        "neighborhood": "AN",
+        "dose": 14.407045673464872,
+        "rate": "fn",
+        "paper": 0.21200322925014195,
+        "crb": {
+          "rate": 0.1775908291485134,
+          "difference": -0.03441240010162855,
+          "offset_pt": -2.172944676033366,
+          "within_half_width": false
+        },
+        "known": {
+          "rate": 0.17125269247465885,
+          "difference": -0.0407505367754831,
+          "offset_pt": -2.618797450455283,
+          "within_half_width": false
+        }
+      },
+      {
+        "neighborhood": "AN",
+        "dose": 28.814090729243645,
+        "rate": "fp",
+        "paper": 0.036807544149230854,
+        "crb": {
+          "rate": 0.02569955281932422,
+          "difference": -0.011107991329906634,
+          "offset_pt": -4.407115370265286,
+          "within_half_width": false
+        },
+        "known": {
+          "rate": 0.024082369388500845,
+          "difference": -0.012725174760730009,
+          "offset_pt": -5.2044730864083775,
+          "within_half_width": false
+        }
+      },
+      {
+        "neighborhood": "AN",
+        "dose": 28.814090729243645,
+        "rate": "fn",
+        "paper": 0.06889878870074868,
+        "crb": {
+          "rate": 0.0533922349530454,
+          "difference": -0.01550655374770328,
+          "offset_pt": -3.1280767938629226,
+          "within_half_width": false
+        },
+        "known": {
+          "rate": 0.0494519444592865,
+          "difference": -0.01944684424146218,
+          "offset_pt": -4.068609494026263,
+          "within_half_width": false
+        }
+      },
+      {
+        "neighborhood": "AN",
+        "dose": 43.221136402708524,
+        "rate": "fp",
+        "paper": 0.011400543502090825,
+        "crb": {
+          "rate": 0.007797970566847462,
+          "difference": -0.003602572935243363,
+          "offset_pt": -4.659452211912731,
+          "within_half_width": false
+        },
+        "known": {
+          "rate": 0.0069769043264826585,
+          "difference": -0.004423639175608166,
+          "offset_pt": -6.024396071845699,
+          "within_half_width": false
+        }
+      },
+      {
+        "neighborhood": "AN",
+        "dose": 43.221136402708524,
+        "rate": "fn",
+        "paper": 0.02160005964683358,
+        "crb": {
+          "rate": 0.015929633318973315,
+          "difference": -0.005670426327860266,
+          "offset_pt": -3.7358668828067128,
+          "within_half_width": false
+        },
+        "known": {
+          "rate": 0.01409988744509447,
+          "difference": -0.007500172201739111,
+          "offset_pt": -5.232769142139003,
+          "within_half_width": false
+        }
+      },
+      {
+        "neighborhood": "AN",
+        "dose": 57.62818207617339,
+        "rate": "fp",
+        "paper": 0.003410685555660761,
+        "crb": {
+          "rate": 0.0022928003330755023,
+          "difference": -0.0011178852225852587,
+          "offset_pt": -4.872206752518699,
+          "within_half_width": false
+        },
+        "known": {
+          "rate": 0.0019523539621391277,
+          "difference": -0.0014583315935216333,
+          "offset_pt": -6.844182754879344,
+          "within_half_width": false
+        }
+      },
+      {
+        "neighborhood": "AN",
+        "dose": 57.62818207617339,
+        "rate": "fn",
+        "paper": 0.006519929515534584,
+        "crb": {
+          "rate": 0.004657168809493877,
+          "difference": -0.0018627607060407066,
+          "offset_pt": -4.127725732405097,
+          "within_half_width": false
+        },
+        "known": {
+          "rate": 0.003925262357626359,
+          "difference": -0.002594667157908225,
+          "offset_pt": -6.225284503454047,
+          "within_half_width": false
+        }
+      },
+      {
+        "neighborhood": "AN",
+        "dose": 72.03281445007842,
+        "rate": "fp",
+        "paper": 0.0009940741302385796,
+        "crb": {
+          "rate": 0.0006580430070980477,
+          "difference": -0.00033603112314053193,
+          "offset_pt": -5.06116364097382,
+          "within_half_width": false
+        },
+        "known": {
+          "rate": 0.000531913734908028,
+          "difference": -0.0004621603953305517,
+          "offset_pt": -7.671712634013257,
+          "within_half_width": false
+        }
+      },
+      {
+        "neighborhood": "AN",
+        "dose": 72.03281445007842,
+        "rate": "fn",
+        "paper": 0.0019197513135137576,
+        "crb": {
+          "rate": 0.00133470885467149,
+          "difference": -0.0005850424588422676,
+          "offset_pt": -4.459295139055514,
+          "within_half_width": false
+        },
+        "known": {
+          "rate": 0.001068240787344779,
+          "difference": -0.0008515105261689786,
+          "offset_pt": -7.191435339139549,
+          "within_half_width": false
+        }
+      },
+      {
+        "neighborhood": "AN",
+        "dose": 86.4398601235433,
+        "rate": "fp",
+        "paper": 0.000282984775695061,
+        "crb": {
+          "rate": 0.00018508184745167906,
+          "difference": -9.790292824338192e-05,
+          "offset_pt": -5.209038570752777,
+          "within_half_width": false
+        },
+        "known": {
+          "rate": 0.00014171606895965524,
+          "difference": -0.00014126870673540574,
+          "offset_pt": -8.484326182649065,
+          "within_half_width": false
+        }
+      },
+      {
+        "neighborhood": "AN",
+        "dose": 86.4398601235433,
+        "rate": "fn",
+        "paper": 0.0005510418572924584,
+        "crb": {
+          "rate": 0.00037557430700629684,
+          "difference": -0.0001754675502861616,
+          "offset_pt": -4.703089393028947,
+          "within_half_width": false
+        },
+        "known": {
+          "rate": 0.00028480050810856275,
+          "difference": -0.0002662413491838957,
+          "offset_pt": -8.097314923923541,
+          "within_half_width": false
+        }
+      },
+      {
+        "neighborhood": "AN",
+        "dose": 100.84690579700816,
+        "rate": "fp",
+        "paper": 7.928542406182217e-05,
+        "crb": {
+          "rate": 5.11888948792047e-05,
+          "difference": -2.8096529182617468e-05,
+          "offset_pt": -5.3677497581400955,
+          "within_half_width": false
+        },
+        "known": {
+          "rate": 3.706159363052755e-05,
+          "difference": -4.222383043129462e-05,
+          "offset_pt": -9.329676629446388,
+          "within_half_width": false
+        }
+      },
+      {
+        "neighborhood": "AN",
+        "dose": 100.84690579700816,
+        "rate": "fn",
+        "paper": 0.0001550288576400611,
+        "crb": {
+          "rate": 0.00010401722892159285,
+          "difference": -5.1011628718468255e-05,
+          "offset_pt": -4.895704621275789,
+          "within_half_width": false
+        },
+        "known": {
+          "rate": 7.459473058569353e-05,
+          "difference": -8.043412705436758e-05,
+          "offset_pt": -8.97473551446149,
+          "within_half_width": false
+        }
+      },
+      {
+        "neighborhood": "AN",
+        "dose": 115.25395147047303,
+        "rate": "fp",
+        "paper": 2.1800430230413176e-05,
+        "crb": {
+          "rate": 1.3954970540493567e-05,
+          "difference": -7.845459689919609e-06,
+          "offset_pt": -5.472793691162878,
+          "within_half_width": false
+        },
+        "known": {
+          "rate": 9.539063134738905e-06,
+          "difference": -1.2261367095674271e-05,
+          "offset_pt": -10.140133966098938,
+          "within_half_width": false
+        }
+      },
+      {
+        "neighborhood": "AN",
+        "dose": 115.25395147047303,
+        "rate": "fn",
+        "paper": 4.3008680418085053e-05,
+        "crb": {
+          "rate": 2.840884832409943e-05,
+          "difference": -1.4599832093985623e-05,
+          "offset_pt": -5.087660812581764,
+          "within_half_width": false
+        },
+        "known": {
+          "rate": 1.923671892986455e-05,
+          "difference": -2.3771961488220503e-05,
+          "offset_pt": -9.870804583326372,
+          "within_half_width": false
+        }
+      }
+    ],
+    "inferred": [
+      {
+        "neighborhood": "NN",
+        "dose": 14.407045673464872,
+        "threshold": 6.80575033343068,
+        "v0": 24.923317844308578,
+        "v1": 70.1255937757479,
+        "v0_crb": 6.800484828415983,
+        "v1_crb": 55.44177596811387
+      },
+      {
+        "neighborhood": "NN",
+        "dose": 28.814090729243645,
+        "threshold": 10.788096010546397,
+        "v0": 25.837458286864386,
+        "v1": 104.61767438456197,
+        "v0_crb": 8.857020018797419,
+        "v1_crb": 89.40777276160632
+      },
+      {
+        "neighborhood": "NN",
+        "dose": 43.221136402708524,
+        "threshold": 14.3730742701167,
+        "v0": 26.619854196935435,
+        "v1": 135.72492860379836,
+        "v0_crb": 10.53665241316436,
+        "v1_crb": 120.05811464818613
+      },
+      {
+        "neighborhood": "NN",
+        "dose": 57.62818207617339,
+        "threshold": 17.72797245624697,
+        "v0": 27.466794492299574,
+        "v1": 164.98851713810157,
+        "v0_crb": 12.021960421510096,
+        "v1_crb": 148.96355683463972
+      },
+      {
+        "neighborhood": "NN",
+        "dose": 72.03281445007842,
+        "threshold": 20.911967958195923,
+        "v0": 28.2925861797636,
+        "v1": 193.06163229456345,
+        "v0_crb": 13.383033080201773,
+        "v1_crb": 176.7409938000517
+      },
+      {
+        "neighborhood": "NN",
+        "dose": 86.4398601235433,
+        "threshold": 23.97732394544274,
+        "v0": 29.12093134323089,
+        "v1": 220.1887458248153,
+        "v0_crb": 14.656088027720903,
+        "v1_crb": 203.72130992748242
+      },
+      {
+        "neighborhood": "NN",
+        "dose": 100.84690579700816,
+        "threshold": 26.934965896012837,
+        "v0": 29.92269982241071,
+        "v1": 246.7957828895677,
+        "v0_crb": 15.862342622384293,
+        "v1_crb": 230.09499294190516
+      },
+      {
+        "neighborhood": "SN",
+        "dose": 14.407045673464872,
+        "threshold": 7.065723779000729,
+        "v0": 31.21759775439675,
+        "v1": 76.08993661277246,
+        "v0_crb": 17.14867175023356,
+        "v1_crb": 64.02081881981948
+      },
+      {
+        "neighborhood": "SN",
+        "dose": 28.814090729243645,
+        "threshold": 11.712005983471544,
+        "v0": 37.806730279763514,
+        "v1": 117.10217987743827,
+        "v0_crb": 25.326966109738585,
+        "v1_crb": 105.36910726081874
+      },
+      {
+        "neighborhood": "SN",
+        "dose": 43.221136402708524,
+        "threshold": 16.238192237203016,
+        "v0": 44.1572176058659,
+        "v1": 154.2324923321978,
+        "v0_crb": 32.422328828444584,
+        "v1_crb": 143.25562151014265
+      },
+      {
+        "neighborhood": "SN",
+        "dose": 57.62818207617339,
+        "threshold": 20.631667336049677,
+        "v0": 49.92150283021967,
+        "v1": 190.42296827393812,
+        "v0_crb": 38.95228999351225,
+        "v1_crb": 179.34798513728919
+      },
+      {
+        "neighborhood": "SN",
+        "dose": 72.03281445007842,
+        "threshold": 25.004844757712732,
+        "v0": 55.71152622664806,
+        "v1": 225.06441095013707,
+        "v0_crb": 45.1175039512377,
+        "v1_crb": 214.2966427168759
+      },
+      {
+        "neighborhood": "SN",
+        "dose": 86.4398601235433,
+        "threshold": 29.26543660300652,
+        "v0": 61.01237417959531,
+        "v1": 259.658499891096,
+        "v0_crb": 51.02349794046625,
+        "v1_crb": 248.45112949513603
+      },
+      {
+        "neighborhood": "SN",
+        "dose": 100.84690579700816,
+        "threshold": 33.56351396363652,
+        "v0": 66.50290746529791,
+        "v1": 292.8859853356019,
+        "v0_crb": 56.73172367259131,
+        "v1_crb": 282.0093499931535
+      },
+      {
+        "neighborhood": "SN",
+        "dose": 115.25395147047303,
+        "threshold": 37.79860165365748,
+        "v0": 71.72817977354669,
+        "v1": 325.96515395362627,
+        "v0_crb": 62.28258028863264,
+        "v1_crb": 315.10272599304585
+      },
+      {
+        "neighborhood": "AN",
+        "dose": 14.407045673464872,
+        "threshold": 7.216766021572256,
+        "v0": 35.842394306612434,
+        "v1": 80.8845750917184,
+        "v0_crb": 22.913261017208363,
+        "v1_crb": 69.37461238574575
+      },
+      {
+        "neighborhood": "AN",
+        "dose": 28.814090729243645,
+        "threshold": 12.176335880450475,
+        "v0": 46.32478155255503,
+        "v1": 125.68880972547714,
+        "v0_crb": 34.89006387604113,
+        "v1_crb": 115.15128241454187
+      },
+      {
+        "neighborhood": "AN",
+        "dose": 43.221136402708524,
+        "threshold": 17.042381638128447,
+        "v0": 56.03113547671408,
+        "v1": 167.6619362504218,
+        "v0_crb": 45.44456300955683,
+        "v1_crb": 157.3238822567995
+      },
+      {
+        "neighborhood": "AN",
+        "dose": 57.62818207617339,
+        "threshold": 21.866350695563167,
+        "v0": 65.32454600064817,
+        "v1": 207.49059392615132,
+        "v0_crb": 55.25506219382008,
+        "v1_crb": 197.64005492489235
+      },
+      {
+        "neighborhood": "AN",
+        "dose": 72.03281445007842,
+        "threshold": 26.623443824787874,
+        "v0": 74.13961439278192,
+        "v1": 246.70508215578354,
+        "v0_crb": 64.58525841131689,
+        "v1_crb": 236.78001352718772
+      },
+      {
+        "neighborhood": "AN",
+        "dose": 86.4398601235433,
+        "threshold": 31.354032316915095,
+        "v0": 82.7177279512789,
+        "v1": 284.98650466035025,
+        "v0_crb": 73.57464726493457,
+        "v1_crb": 275.10975560210363
+      },
+      {
+        "neighborhood": "AN",
+        "dose": 100.84690579700816,
+        "threshold": 36.12083811169438,
+        "v0": 91.44598645192518,
+        "v1": 322.0525081550845,
+        "v0_crb": 82.30414651003684,
+        "v1_crb": 312.83504195696986
+      },
+      {
+        "neighborhood": "AN",
+        "dose": 115.25395147047303,
+        "threshold": 40.75414444450027,
+        "v0": 99.40854644902201,
+        "v1": 359.90826637359845,
+        "v0_crb": 90.82714576755394,
+        "v1_crb": 350.0925026973979
+      }
+    ]
+  }
+}

@@ -14,7 +14,7 @@
 
 五个方向共登记 [64 篇论文](research/quantum-paper-lab/PAPERS.md)，**30 篇有仿真复现成果，其中 3 篇整篇达标、27 篇部分复现**。整篇达标要求模型、方法、基线、训练预算和结果选取规则与原文一致。部分复现按论文去重，下表的 26 篇加上单列的 [Sivak 等的图 5c](#图-5c-的规模效应)，每篇只算一次。公开实验数据的离线重算另列。
 
-按运行进度统计，58 篇已有运行记录，包含整篇达标的 3 篇、运行了参考实现的 34 篇、跑通部分作者工程的 16 篇和跑通配套基线的 5 篇。其余 4 篇还缺实现条件，2 篇是背景或综述。可查阅 [253 条运行记录](research/quantum-paper-lab/catalog/runs.json)、[复算示例](research/quantum-paper-lab/docs/REPRODUCTION_DIAGNOSIS.md)和[外部依赖说明](SYNC_SCOPE.md)。
+按运行进度统计，58 篇已有运行记录，包含整篇达标的 3 篇、运行了参考实现的 34 篇、跑通部分作者工程的 16 篇和跑通配套基线的 5 篇。其余 4 篇还缺实现条件，2 篇是背景或综述。可查阅 [270 条运行记录](research/quantum-paper-lab/catalog/runs.json)、[复算示例](research/quantum-paper-lab/docs/REPRODUCTION_DIAGNOSIS.md)和[外部依赖说明](SYNC_SCOPE.md)。
 
 ### 整篇仿真达标
 
@@ -70,6 +70,30 @@
 - **[144 比特 gross 码](research/quantum-paper-lab/directions/qec/LAHIRI_GROSS_COMPARISON.md)** 按附录给出的物理态制备，电路深度为 15，共 828 个双比特门。一至六阶均未出现未报警且超过纠错容限的故障。作者的逻辑位编号仍待确认。
 
 </details>
+
+### 原图对照、共同参数和重排基线
+
+这批继续核对 17 篇已有运行记录的论文，整篇达标数仍为 3 篇。各篇报告列出原文出处、复跑步骤和逐项差值。使用推断网格、变更衰减率或另选权重的结果只用于解释偏差。
+
+| 论文与报告 | 本次结果 |
+| --- | --- |
+| [Zhang 等图 8 与图 10 的共同参数](research/quantum-paper-lab/directions/control/ZHANG_CONTINUOUS_COMPARISON.md) | 原文的 0.021/W 和图 10 的 0.019/W 都低于必要下界 0.023951/W。即使放开转换系数，90 和 130 mW 两点的 b² 允许区间仍相隔至少 0.000563。 |
+| [Wang 等 Tetris 图 3 的初始装载](research/quantum-paper-lab/directions/rearrangement/TETRIS_SUPPLY_COMPARISON.md) | 论文全部仿真中有 0.18% 原子不足。图 3 归档为 3,821/280,000（1.3646%），高 1.1846 个百分点，独立装载模型预计 1.3667%。 |
+| [Nie 等四比特 GHZ 态的无反馈上界](research/quantum-paper-lab/directions/control/GHZ_OPEN_LOOP_COMPARISON.md) | 论文反馈控制的保真度为 99.79%。本地无反馈、无后选择的预定局域控制最多达到 50%，相差 49.79 个百分点。零旋转可达上界。 |
+| [QRM 的并行搬运顺序](research/quantum-paper-lab/directions/rearrangement/QRM_PARALLEL_COMPARISON.md) | 在四象限可独立调度的本地模型下，8×8 阵列填满中央 4×4 的概率从固定扫描的 75.5024% 升至 89.8461%，提高 14.3437 个百分点。 |
+| [一维光镊重排表 3 的 A* 基线](research/quantum-paper-lab/directions/rearrangement/PPO_ASTAR_COMPARISON.md) | 8,000 个初态中 7,968 个有合法最短路，32 个不可达。300 位点时平均移动 2,429.864 次，原表 A* 为 2,452 次，少 22.136 次。 |
+| [Duan 与 Kimble 光子门图 2 的共同衰减率](research/quantum-paper-lab/directions/control/CPF_JOINT_COMPARISON.md) | 损耗要求衰减系数在 0.24089 至 0.25899 之间。该区间内 T=100 的保真度至少为 0.988867，原图含容差的上限为 0.987697。 |
+| [Duan、Wang 与 Kimble 图 3D 的四组相位](research/quantum-paper-lab/directions/control/NEUTRAL_PHASES_COMPARISON.md) | 正文模型在归档的 32 组相位上，任意非负混合都无法同时解释四点。半衰减模型的等权均值达标 1/4，另选共同权重可达 4/4。 |
+| [DiVincenzo 等猫码图 8 的作图坐标](research/quantum-paper-lab/directions/qec/CAT_STROKES_COMPARISON.md) | 206 个实线锚点全部吻合。整数折线解释了全部 209 个低码率点，全图仍有 142/1,259 点超差，整数 PCHIP 有 94 点超差。 |
+| [Bennett 等纠缠纯化图 1 的对数边界](research/quantum-paper-lab/directions/qec/BBPSSW_SEGMENTS_COMPARISON.md) | 按推断的内点网格连线，114/114 个顶点与 110/110 个中点在半线宽内。按末位舍入有 113/114 个顶点达标。仅用 E 的步长独立细分时为 110/114。 |
+| [Yan 等 MMH 表 1 的两阶段分配](research/quantum-paper-lab/directions/rearrangement/MMH_COST_COMPARISON.md) | 60 例的最小平方距离和与原有计算完全相同。60²→45² 时最长距离的均值为 16.290 μm，比表 1 的 9.40 μm 长 6.890 μm。 |
+| [快速组装图 3 的装载条件](research/quantum-paper-lab/directions/rearrangement/FAST_LOADING_COMPARISON.md) | 127²→101² 时，独立装载率从 64% 增至 65%，1024 例不重抽且都够用的概率从 5.84×10⁻¹¹ 升到 99.84%。 |
+| [Meier、Eastin 与 Knill 图 6 的连续输入](research/quantum-paper-lab/directions/qec/MEK_CONTINUUM_COMPARISON.md) | 84 个闭区间覆盖全部输入，每个输入至少有一个目标能用 AB 或 AAB 降低成本。输入为 1% 且目标取 AB 输出时，原库最低成本为 87.2316，AB 为 83.9855，节省 3.72%。 |
+| [鲁棒量子门图 16 的 Ramsey 频带](research/quantum-paper-lab/directions/control/ROBUST_RAMSEY_COMPARISON.md) | 原图为 [−18.250, 26.500] MHz，本地为 [−13.292, 18.663] MHz。两端分别向内缩了 4.959 和 7.837 MHz，均超过灰线半宽 0.193 MHz。 |
+| [Deutsch 等纠缠纯化式 (10) 的收敛条件](research/quantum-paper-lab/directions/qec/DEJMPS_CONVERGENCE_COMPARISON.md) | 429 个内点全部收敛，其中 222 个曾短暂降低保真度。13 个 A=1/2 的输入均未越过分界面。近边界的 104 个输入与旧记录的轮数和留存率均一致。 |
+| [W 态图 11、12 的输出端损耗与方差下界](research/quantum-paper-lab/directions/control/W_OUTPUT_COMPARISON.md) | 2+2 分割的 12 个最小值均可构造，其中 10 个超出原图 ±0.02。图 11 的 R=0.3 处，原图 0.227855，理论最小值 0.275，差 +0.047145。 |
+| [Li 等图 5 的方形源重排](research/quantum-paper-lab/directions/rearrangement/PPM_SQUARE_COMPARISON.md) | 方形源完成数从 35/500 增至 499/500，余下 1 例原子不足。N=1024 时平均 132.31 批，原拟合 63.36，多 68.95 批。 |
+| [Winklmann 等图 5 的方差与阈值联合对照](research/quantum-paper-lab/directions/imaging-readout/FISHER_JOINT_COMPARISON.md) | 用本地方差预测的误差率在图 5 的 47 个可见点全部偏低。把原文拟合代入高斯尾概率公式，部分邻位占据时的漏报率 8/8 在半线宽内。联合求解时，9 和 10 e⁻ 无正解。 |
 
 ### 逻辑加态、脉冲响应与其他仿真对照
 

@@ -1,0 +1,247 @@
+{
+  "scope": "BBPSSW Fig. 1: distinguish zero yield from the log-frame cutoff.\n\nUse the Bell recursion on the grid inferred from interior abscissae.\nClip finite chords to the frame. A nonpositive rate has no log ordinate,\nso start D0 at the model crossing of 10^-3. Report a second reconstruction\nusing only the spacing from E, without the other curves' interior samples.\n",
+  "step": "49/2400",
+  "points": 114,
+  "inference": "E interior joint rounding intervals; simplest anchored rational <=10000; coarse lattice + coarsest dyadic interior refinements per curve",
+  "rule": "one segment rule on the inferred full grid: D0 log-frame border root from 1-S(F)=0.001, every chord clipped to the log frame [0,1]x[0,H]; no per-point threshold or selection",
+  "tolerances": {
+    "half_last_digit": 5e-06,
+    "half_line_width": 0.002
+  },
+  "uniform_spacing_only": {
+    "parts": 256,
+    "visual": 110,
+    "missed": [
+      38,
+      39,
+      40,
+      41
+    ]
+  },
+  "d0_threshold": {
+    "F": 0.8107103750847684,
+    "x": 0.7044018372547921
+  },
+  "d0_bottom": {
+    "F": 0.8109817580328127,
+    "x": 0.704944291334526,
+    "paper_x_at_printed_threshold": 0.7043810896043675,
+    "vertex_x": 0.704381,
+    "residual": 0.0005632913345259283
+  },
+  "border_roots": {
+    "DM": {
+      "left": [
+        0.06600673148545014
+      ],
+      "bottom": [],
+      "right": [
+        0.618034
+      ],
+      "top": [
+        1.0
+      ]
+    },
+    "D0": {
+      "left": [],
+      "bottom": [
+        0.704944291334526
+      ],
+      "right": [
+        0.618034
+      ],
+      "top": [
+        1.0
+      ]
+    },
+    "DR": {
+      "left": [],
+      "bottom": [
+        0.3381773615461787
+      ],
+      "right": [
+        0.618034
+      ],
+      "top": [
+        1.0
+      ]
+    },
+    "E": {
+      "left": [
+        0.3936410420429252
+      ],
+      "bottom": [],
+      "right": [
+        0.618034
+      ],
+      "top": [
+        1.0
+      ]
+    }
+  },
+  "curves": {
+    "DM": {
+      "points": 36,
+      "rounded": 36,
+      "visual": 36,
+      "clipped_ends": [
+        [
+          [
+            0.0,
+            0.06600673148545014
+          ],
+          [
+            0.0708772021452666,
+            0.10094822350739398
+          ]
+        ],
+        [
+          [
+            0.9992066444494576,
+            0.6172518986163831
+          ],
+          [
+            1.0,
+            0.618034
+          ]
+        ]
+      ]
+    },
+    "D0": {
+      "points": 26,
+      "rounded": 25,
+      "visual": 26,
+      "clipped_ends": [
+        [
+          [
+            0.704944291334526,
+            0.0
+          ],
+          [
+            0.7052720238443525,
+            0.04232604664919546
+          ]
+        ],
+        [
+          [
+            0.9992066444494576,
+            0.6172518986163831
+          ],
+          [
+            1.0,
+            0.618034
+          ]
+        ]
+      ]
+    },
+    "DR": {
+      "points": 31,
+      "rounded": 31,
+      "visual": 31,
+      "clipped_ends": [
+        [
+          [
+            0.3381773615461787,
+            0.0
+          ],
+          [
+            0.34176300475449006,
+            0.003487689770958119
+          ]
+        ],
+        [
+          [
+            0.9992066444494576,
+            0.6172518986163831
+          ],
+          [
+            1.0,
+            0.618034
+          ]
+        ]
+      ]
+    },
+    "E": {
+      "points": 21,
+      "rounded": 21,
+      "visual": 21,
+      "clipped_ends": [
+        [
+          [
+            0.0,
+            0.3936410420429252
+          ],
+          [
+            0.0708772021452666,
+            0.41054086637669945
+          ]
+        ],
+        [
+          [
+            0.9740962812345109,
+            0.6126404566458068
+          ],
+          [
+            1.0,
+            0.618034
+          ]
+        ]
+      ]
+    }
+  },
+  "midpoint_shapes": {
+    "DM": {
+      "segments": 35,
+      "visual": 35,
+      "failures": []
+    },
+    "D0": {
+      "segments": 25,
+      "visual": 25,
+      "failures": []
+    },
+    "DR": {
+      "segments": 30,
+      "visual": 30,
+      "failures": []
+    },
+    "E": {
+      "segments": 20,
+      "visual": 20,
+      "failures": []
+    }
+  },
+  "failures_rounded": [
+    {
+      "vertex": 36,
+      "method": "D0",
+      "x": 0.704381,
+      "y": 0.0
+    }
+  ],
+  "failures_visual": [],
+  "legacy": {
+    "continuous": {
+      "method": "DM",
+      "x": 0.0,
+      "y": 0.06601,
+      "unified_rounded": true,
+      "unified_visual": true
+    },
+    "grid": {
+      "method": "D0",
+      "x": 0.704381,
+      "y": 0.0,
+      "unified_rounded": false,
+      "unified_visual": true,
+      "residual_x": 0.0005632913345259283
+    }
+  },
+  "max_bell_matrix_delta": 8.881784197001252e-16,
+  "round_mismatches": [],
+  "sources": {
+    "vertices.csv": "8d8cdcf0fb828db5bc881ef66947398694ce3e23c7435ddac62bbae272fe6856",
+    "figure1.csv": "e88c1b6de7187fe9411d5160befc07f1fd59ca22a397b3e230a8569ff7da380a",
+    "protocol.md": "23edaf89e53afeb931fd01d66d7c53709caa2cc29763f487973fc7af15f6ca31"
+  }
+}

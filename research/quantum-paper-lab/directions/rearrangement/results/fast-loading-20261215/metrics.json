@@ -1,0 +1,379 @@
+{
+  "paper": "arXiv:2604.08669v1 Fig.3 (2026-04-09)",
+  "paper_reproduced": false,
+  "primary_metric": "independent necessary conditions for Fig.3 under i.i.d. Bernoulli(p) loading of the 127x127 array into a concentric 101x101 defect-free target: per-instance supply insufficiency q(p)=P[Bin(16129,p)<10201], whole-batch feasible probability (1-q)^1024 over 1024 unscreened instances, inverse loading thresholds, and rigorous lower bounds on the expected average / maximum displacement given sufficient supply",
+  "baseline": "Fig.3 observed values recorded in FAST_ASSEMBLY_COMPARISON.md: average distance GNN 0.5120 / Hungarian 0.5112; max distance GNN 1.93 / Hungarian 1.82; 1024 instances; 127^2 initial, 101^2 target",
+  "model": "independent Bernoulli loading with unknown rate p; target is a concentric 101x101 subset on the same square lattice (lattice constant 1); no screening, all 1024 instances kept; displacement is Euclidean distance in lattice units; squared distances are the graph edge encoding, not the Fig.3 metric",
+  "assumptions": [
+    "independent loading: each of the 16129 sites occupied independently with probability p",
+    "same lattice: target sites are a concentric 101x101 subset of the same square lattice",
+    "no screening: every sample used as drawn; supply below 10201 makes that instance infeasible",
+    "exact loading rate p of Fig.3 is not published (50-80% range per FAST_ASSEMBLY_COMPARISON.md); p is kept as a free parameter here",
+    "1024 instances treated as independent across instances"
+  ],
+  "selection": "no result selection; a grid of loading fractions in the stated 50-80% range (and the break-even point) are evaluated; GNN weights, auction rules and the original training budget are not implemented",
+  "budget": "no training budget; Python 3 standard library only; deterministic analytic output",
+  "geometry": {
+    "initial_side": 127,
+    "target_side": 101,
+    "n_sites": 16129,
+    "n_target": 10201,
+    "n_instances": 1024,
+    "ring_sites": 5928,
+    "break_even_loading": 0.6324632649265298
+  },
+  "circle_counts": {
+    "1": 1,
+    "2": 9,
+    "3": 25,
+    "4": 45,
+    "5": 69,
+    "6": 109,
+    "7": 145,
+    "8": 193,
+    "9": 249,
+    "10": 305,
+    "11": 373,
+    "12": 437,
+    "13": 517
+  },
+  "disjoint_subset_sizes": {
+    "1": 2601,
+    "2": 676,
+    "3": 289,
+    "4": 169,
+    "5": 121,
+    "6": 81,
+    "7": 64,
+    "8": 49,
+    "9": 36,
+    "10": 36,
+    "11": 25,
+    "12": 25,
+    "13": 16
+  },
+  "supply": {
+    "break_even_loading": 0.6324632649265298,
+    "rows": [
+      {
+        "loading_fraction": 0.5,
+        "expected_supply": 8064.5,
+        "expected_vacancies": 5100.5,
+        "expected_surplus": -2136.5,
+        "supply_insufficiency_rate": 1.0,
+        "supply_insuff_log10": -1.1285649293246707e-251,
+        "whole_batch_feasible_probability": 0.0,
+        "whole_batch_feasible_log10": -256599.30394732015
+      },
+      {
+        "loading_fraction": 0.55,
+        "expected_supply": 8870.95,
+        "expected_vacancies": 4590.45,
+        "expected_surplus": -1330.0499999999993,
+        "supply_insufficiency_rate": 1.0,
+        "supply_insuff_log10": -1.6160944738094144e-100,
+        "whole_batch_feasible_probability": 0.0,
+        "whole_batch_feasible_log10": -101815.62118767333
+      },
+      {
+        "loading_fraction": 0.6,
+        "expected_supply": 9677.4,
+        "expected_vacancies": 4080.4,
+        "expected_surplus": -523.6000000000004,
+        "supply_insufficiency_rate": 1.0,
+        "supply_insuff_log10": -6.4045410025987876e-18,
+        "whole_batch_feasible_probability": 0.0,
+        "whole_batch_feasible_log10": -17235.247412119963
+      },
+      {
+        "loading_fraction": 0.62,
+        "expected_supply": 9999.98,
+        "expected_vacancies": 3876.38,
+        "expected_surplus": -201.02000000000044,
+        "supply_insufficiency_rate": 0.9994415283749455,
+        "supply_insuff_log10": -0.00024260889646044944,
+        "whole_batch_feasible_probability": 0.0,
+        "whole_batch_feasible_log10": -3331.0708610164033
+      },
+      {
+        "loading_fraction": 0.6324632649265298,
+        "expected_supply": 10201.0,
+        "expected_vacancies": 3749.2422344844695,
+        "expected_surplus": 0.0,
+        "supply_insufficiency_rate": 0.4964547145840099,
+        "supply_insuff_log10": -0.3041203606695985,
+        "whole_batch_feasible_probability": 7.71718540816653e-306,
+        "whole_batch_feasible_log10": -305.1125410655429
+      },
+      {
+        "loading_fraction": 0.64,
+        "expected_supply": 10322.56,
+        "expected_vacancies": 3672.3599999999997,
+        "expected_surplus": 121.55999999999949,
+        "supply_insufficiency_rate": 0.022748279482345236,
+        "supply_insuff_log10": -1.643051444702677,
+        "whole_batch_feasible_probability": 5.842495124930182e-11,
+        "whole_batch_feasible_log10": -10.23340164131773
+      },
+      {
+        "loading_fraction": 0.645,
+        "expected_supply": 10403.205,
+        "expected_vacancies": 3621.355,
+        "expected_surplus": 202.20499999999993,
+        "supply_insufficiency_rate": 0.0004378014546225597,
+        "supply_insuff_log10": -3.358722799795265,
+        "whole_batch_feasible_probability": 0.6386447964328933,
+        "whole_batch_feasible_log10": -0.19474062203007148
+      },
+      {
+        "loading_fraction": 0.65,
+        "expected_supply": 10483.85,
+        "expected_vacancies": 3570.35,
+        "expected_surplus": 282.85000000000036,
+        "supply_insufficiency_rate": 1.572710137497398e-06,
+        "supply_insuff_log10": -5.80335131379472,
+        "whole_batch_feasible_probability": 0.9983908396419258,
+        "whole_batch_feasible_log10": -0.0006994123483644649
+      },
+      {
+        "loading_fraction": 0.66,
+        "expected_supply": 10645.140000000001,
+        "expected_vacancies": 3468.3399999999997,
+        "expected_surplus": 444.14000000000124,
+        "supply_insufficiency_rate": 1.0208719323187327e-13,
+        "supply_insuff_log10": -12.991028736439853,
+        "whole_batch_feasible_probability": 0.9999999998954627,
+        "whole_batch_feasible_log10": -4.539996640657245e-11
+      },
+      {
+        "loading_fraction": 0.68,
+        "expected_supply": 10967.720000000001,
+        "expected_vacancies": 3264.3199999999997,
+        "expected_surplus": 766.7200000000012,
+        "supply_insufficiency_rate": 8.484474456626441e-38,
+        "supply_insuff_log10": -37.07137505348252,
+        "whole_batch_feasible_probability": 1.0,
+        "whole_batch_feasible_log10": -3.7731946889118106e-35
+      },
+      {
+        "loading_fraction": 0.7,
+        "expected_supply": 11290.3,
+        "expected_vacancies": 3060.3000000000006,
+        "expected_surplus": 1089.2999999999993,
+        "supply_insufficiency_rate": 1.0397440216497178e-75,
+        "supply_insuff_log10": -74.98307356807483,
+        "whole_batch_feasible_probability": 1.0,
+        "whole_batch_feasible_log10": -4.623924133861865e-73
+      },
+      {
+        "loading_fraction": 0.75,
+        "expected_supply": 12096.75,
+        "expected_vacancies": 2550.25,
+        "expected_surplus": 1895.75,
+        "supply_insufficiency_rate": 9.25760507943238e-240,
+        "supply_insuff_log10": -239.03350134974474,
+        "whole_batch_feasible_probability": 1.0,
+        "whole_batch_feasible_log10": -4.1170194449043685e-237
+      },
+      {
+        "loading_fraction": 0.8,
+        "expected_supply": 12903.2,
+        "expected_vacancies": 2040.1999999999996,
+        "expected_surplus": 2702.2000000000007,
+        "supply_insufficiency_rate": 0.0,
+        "supply_insuff_log10": -527.8456411393743,
+        "whole_batch_feasible_probability": 1.0,
+        "whole_batch_feasible_log10": -0.0
+      }
+    ],
+    "note": "supply_insufficiency_rate q = P[Bin(16129,p) <= 10200]; whole_batch_feasible_probability = survival^1024 computed via log10 survival to avoid catastrophic cancellation when q is near 1"
+  },
+  "thresholds": {
+    "break_even_loading": 0.6324632649265298,
+    "p_batch_0.50": 0.6445365505275773,
+    "p_batch_0.90": 0.6464425883535012,
+    "p_batch_0.99": 0.6485322239726808,
+    "p_q_1e-4": 0.6464695870370534,
+    "batch_checks": {
+      "p_batch_0.50": 0.49999999999941197,
+      "p_batch_0.50_target": 0.5,
+      "p_batch_0.90": 0.899999999999986,
+      "p_batch_0.90_target": 0.9,
+      "p_batch_0.99": 0.99,
+      "p_batch_0.99_target": 0.99
+    },
+    "note": "p_batch_r = smallest p with (1-q(p))^1024 >= r; p_q_1e-4 = smallest p with q(p) <= 1e-4"
+  },
+  "distance_lower_bounds": {
+    "rows": [
+      {
+        "loading_fraction": 0.5,
+        "avg_distance_lb": 0.36757254644592396,
+        "max_dist_lb": 1.5030098761071042,
+        "avg_hungarian_minus_lb": 0.14362745355407602,
+        "avg_gnn_minus_lb": 0.14442745355407605,
+        "max_hungarian_minus_lb": 0.3169901238928958,
+        "max_gnn_minus_lb": 0.4269901238928957,
+        "unconditioned_local_mean": 0.5019531548023508,
+        "unconditioned_local_max_lb_disjoint": 1.7333013321520472,
+        "unconditioned_local_max_lb": 1.9213590066726325
+      },
+      {
+        "loading_fraction": 0.55,
+        "avg_distance_lb": 0.3675069407935793,
+        "max_dist_lb": 1.5026336935677602,
+        "avg_hungarian_minus_lb": 0.14369305920642067,
+        "avg_gnn_minus_lb": 0.1444930592064207,
+        "max_hungarian_minus_lb": 0.31736630643223984,
+        "max_gnn_minus_lb": 0.4273663064322397,
+        "unconditioned_local_mean": 0.45075668278208103,
+        "unconditioned_local_max_lb_disjoint": 1.4005308531684812,
+        "unconditioned_local_max_lb": 1.8388752877283838
+      },
+      {
+        "loading_fraction": 0.6,
+        "avg_distance_lb": 0.36724771114600313,
+        "max_dist_lb": 1.5011392641214565,
+        "avg_hungarian_minus_lb": 0.14395228885399686,
+        "avg_gnn_minus_lb": 0.14475228885399688,
+        "max_hungarian_minus_lb": 0.3188607358785436,
+        "max_gnn_minus_lb": 0.42886073587854345,
+        "unconditioned_local_mean": 0.40026214411259003,
+        "unconditioned_local_max_lb_disjoint": 1.1624150721961062,
+        "unconditioned_local_max_lb": 1.6697646827062456
+      },
+      {
+        "loading_fraction": 0.62,
+        "avg_distance_lb": 0.36667539975572605,
+        "max_dist_lb": 1.497803755664584,
+        "avg_hungarian_minus_lb": 0.14452460024427394,
+        "avg_gnn_minus_lb": 0.14532460024427396,
+        "max_hungarian_minus_lb": 0.32219624433541605,
+        "max_gnn_minus_lb": 0.4321962443354159,
+        "unconditioned_local_mean": 0.38016521613249415,
+        "unconditioned_local_max_lb_disjoint": 1.1056833051431432,
+        "unconditioned_local_max_lb": 1.5709093748008391
+      },
+      {
+        "loading_fraction": 0.6324632649265298,
+        "avg_distance_lb": 0.36464244976140275,
+        "max_dist_lb": 1.485788409983937,
+        "avg_hungarian_minus_lb": 0.14655755023859723,
+        "avg_gnn_minus_lb": 0.14735755023859726,
+        "max_hungarian_minus_lb": 0.33421159001606315,
+        "max_gnn_minus_lb": 0.44421159001606303,
+        "unconditioned_local_mean": 0.36765911405249824,
+        "unconditioned_local_max_lb_disjoint": 1.0794033139873722,
+        "unconditioned_local_max_lb": 1.5021063287447645
+      },
+      {
+        "loading_fraction": 0.64,
+        "avg_distance_lb": 0.3598918681925939,
+        "max_dist_lb": 1.4578137526138042,
+        "avg_hungarian_minus_lb": 0.1513081318074061,
+        "avg_gnn_minus_lb": 0.15210813180740612,
+        "max_hungarian_minus_lb": 0.36218624738619587,
+        "max_gnn_minus_lb": 0.47218624738619575,
+        "unconditioned_local_mean": 0.36010155996475124,
+        "unconditioned_local_max_lb_disjoint": 1.0663540860210157,
+        "unconditioned_local_max_lb": 1.4588752326861465
+      },
+      {
+        "loading_fraction": 0.645,
+        "avg_distance_lb": 0.35508359358966574,
+        "max_dist_lb": 1.4298608722819093,
+        "avg_hungarian_minus_lb": 0.15611640641033425,
+        "avg_gnn_minus_lb": 0.15691640641033427,
+        "max_hungarian_minus_lb": 0.3901391277180908,
+        "max_gnn_minus_lb": 0.5001391277180907,
+        "unconditioned_local_mean": 0.35508954785866353,
+        "unconditioned_local_max_lb_disjoint": 1.058741115507288,
+        "unconditioned_local_max_lb": 1.4298885091890692
+      },
+      {
+        "loading_fraction": 0.65,
+        "avg_distance_lb": 0.35007878676165427,
+        "max_dist_lb": 1.4008887403095165,
+        "avg_hungarian_minus_lb": 0.16112121323834572,
+        "avg_gnn_minus_lb": 0.16192121323834574,
+        "max_hungarian_minus_lb": 0.4191112596904836,
+        "max_gnn_minus_lb": 0.5291112596904834,
+        "unconditioned_local_mean": 0.3500788156426685,
+        "unconditioned_local_max_lb_disjoint": 1.0518868930302596,
+        "unconditioned_local_max_lb": 1.4008888608363061
+      },
+      {
+        "loading_fraction": 0.66,
+        "avg_distance_lb": 0.3400607169946998,
+        "max_dist_lb": 1.3436788548672711,
+        "avg_hungarian_minus_lb": 0.17113928300530018,
+        "avg_gnn_minus_lb": 0.1719392830053002,
+        "max_hungarian_minus_lb": 0.47632114513272894,
+        "max_gnn_minus_lb": 0.5863211451327288,
+        "unconditioned_local_mean": 0.3400607169947027,
+        "unconditioned_local_max_lb_disjoint": 1.040214957637573,
+        "unconditioned_local_max_lb": 1.3436788548672811
+      },
+      {
+        "loading_fraction": 0.68,
+        "avg_distance_lb": 0.3200351843725141,
+        "max_dist_lb": 1.2379622644726582,
+        "avg_hungarian_minus_lb": 0.19116481562748588,
+        "avg_gnn_minus_lb": 0.1919648156274859,
+        "max_hungarian_minus_lb": 0.5820377355273418,
+        "max_gnn_minus_lb": 0.6920377355273417,
+        "unconditioned_local_mean": 0.3200351843725141,
+        "unconditioned_local_max_lb_disjoint": 1.0235044190685572,
+        "unconditioned_local_max_lb": 1.237962264472658
+      },
+      {
+        "loading_fraction": 0.7,
+        "avg_distance_lb": 0.30001968300008475,
+        "max_dist_lb": 1.1519297275843363,
+        "avg_hungarian_minus_lb": 0.21118031699991524,
+        "avg_gnn_minus_lb": 0.21198031699991526,
+        "max_hungarian_minus_lb": 0.6680702724156637,
+        "max_gnn_minus_lb": 0.7780702724156636,
+        "unconditioned_local_mean": 0.30001968300008475,
+        "unconditioned_local_max_lb_disjoint": 1.0132177076194835,
+        "unconditioned_local_max_lb": 1.1519297275843363
+      },
+      {
+        "loading_fraction": 0.75,
+        "avg_distance_lb": 0.2500038146972665,
+        "max_dist_lb": 1.03518353909199,
+        "avg_hungarian_minus_lb": 0.2611961853027335,
+        "avg_gnn_minus_lb": 0.2619961853027335,
+        "max_hungarian_minus_lb": 0.7848164609080102,
+        "max_gnn_minus_lb": 0.89481646090801,
+        "unconditioned_local_mean": 0.2500038146972665,
+        "unconditioned_local_max_lb_disjoint": 1.0025754181759083,
+        "unconditioned_local_max_lb": 1.0351835390919901
+      },
+      {
+        "loading_fraction": 0.8,
+        "avg_distance_lb": 0.200000512,
+        "max_dist_lb": 1.0050292433364059,
+        "avg_hungarian_minus_lb": 0.31119948799999997,
+        "avg_gnn_minus_lb": 0.311999488,
+        "max_hungarian_minus_lb": 0.8149707566635942,
+        "max_gnn_minus_lb": 0.9249707566635941,
+        "unconditioned_local_mean": 0.20000051199999996,
+        "unconditioned_local_max_lb_disjoint": 1.0003460521986933,
+        "unconditioned_local_max_lb": 1.0050292433364059
+      }
+    ],
+    "note": "Given adequate supply, sum empty-ball probabilities at radii 1..13 for mean distance and use the second moment at 2,3 plus the exact probability at 1 for maximum distance. Unconditioned columns are nearest-source diagnostics only."
+  },
+  "observed": {
+    "average_hungarian": 0.5112,
+    "average_gnn": 0.512,
+    "max_hungarian": 1.82,
+    "max_gnn": 1.93
+  },
+  "meta": {
+    "schema_version": 1,
+    "language": "zh",
+    "impl_note": "no GNN, no auction, no resampling; analytic counts only"
+  }
+}

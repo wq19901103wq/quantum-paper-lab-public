@@ -1,0 +1,609 @@
+{
+  "paper": "quant-ph/9706061v3",
+  "figure": 8,
+  "diagnostic_only": true,
+  "tolerance_ps": 2,
+  "training_steps": 0,
+  "selection": "four fixed integer-anchor hypotheses; all reported; no pointwise tuning; chordal is follow-up exploration",
+  "anchor_summary": {
+    "count": 206,
+    "matches": 206,
+    "max_raw_distance_ps": 0.6506806604258949
+  },
+  "anchors_by_method": {
+    "cat_1": {
+      "count": 44,
+      "integer_matches": 44,
+      "max_raw_distance_ps": 0.6506806604258949
+    },
+    "cat_3": {
+      "count": 53,
+      "integer_matches": 53,
+      "max_raw_distance_ps": 0.6233485047293426
+    },
+    "cat_5": {
+      "count": 55,
+      "integer_matches": 55,
+      "max_raw_distance_ps": 0.6444717446808045
+    },
+    "cat_7": {
+      "count": 54,
+      "integer_matches": 54,
+      "max_raw_distance_ps": 0.6353801399870641
+    }
+  },
+  "first_turns": [
+    {
+      "method": "cat_1",
+      "anchor": [
+        917,
+        1466
+      ],
+      "before": [
+        [
+          917.0,
+          1501.0
+        ],
+        [
+          917.0,
+          1466.0
+        ]
+      ],
+      "after": [
+        [
+          918.0,
+          1444.0
+        ],
+        [
+          921.0,
+          1424.0
+        ]
+      ]
+    },
+    {
+      "method": "cat_3",
+      "anchor": [
+        678,
+        1806
+      ],
+      "before": [
+        [
+          678.0,
+          1841.0
+        ],
+        [
+          678.0,
+          1806.0
+        ]
+      ],
+      "after": [
+        [
+          679.0,
+          1764.0
+        ],
+        [
+          682.0,
+          1724.0
+        ]
+      ]
+    },
+    {
+      "method": "cat_5",
+      "anchor": [
+        625,
+        1861
+      ],
+      "before": [
+        [
+          625.0,
+          1895.0
+        ],
+        [
+          625.0,
+          1861.0
+        ]
+      ],
+      "after": [
+        [
+          626.0,
+          1832.0
+        ],
+        [
+          629.0,
+          1804.0
+        ]
+      ]
+    },
+    {
+      "method": "cat_7",
+      "anchor": [
+        652,
+        2085
+      ],
+      "before": [
+        [
+          652.0,
+          2119.0
+        ],
+        [
+          652.0,
+          2085.0
+        ]
+      ],
+      "after": [
+        [
+          653.0,
+          2045.0
+        ],
+        [
+          656.0,
+          2007.0
+        ]
+      ]
+    }
+  ],
+  "dash_geometry": [
+    {
+      "method": "cat_2",
+      "complete_dashes": 130,
+      "incomplete_dashes": 2,
+      "median_length_ps": 8.0,
+      "min_length_ps": 1.0,
+      "max_length_ps": 8.94427190999916,
+      "width_identifiable": false
+    },
+    {
+      "method": "cat_4",
+      "complete_dashes": 144,
+      "incomplete_dashes": 1,
+      "median_length_ps": 8.0,
+      "min_length_ps": 1.0,
+      "max_length_ps": 8.94427190999916,
+      "width_identifiable": false
+    },
+    {
+      "method": "cat_6",
+      "complete_dashes": 142,
+      "incomplete_dashes": 1,
+      "median_length_ps": 8.06225774829855,
+      "min_length_ps": 1.0,
+      "max_length_ps": 8.94427190999916,
+      "width_identifiable": false
+    }
+  ],
+  "grids": {
+    "cat_1": {
+      "first_positive_f": 0.8108,
+      "first_positive_rate": 0.00033017595688289436,
+      "first_integer_anchor": [
+        917,
+        1466
+      ],
+      "placeholder": [
+        891,
+        19087
+      ]
+    },
+    "cat_2": {
+      "first_positive_f": 0.8115,
+      "first_positive_rate": 4.5885604114476175e-05,
+      "first_integer_anchor": [
+        1103,
+        1765
+      ],
+      "placeholder": [
+        1077,
+        19087
+      ]
+    },
+    "cat_3": {
+      "first_positive_f": 0.8099,
+      "first_positive_rate": 3.500754503297602e-05,
+      "first_integer_anchor": [
+        678,
+        1806
+      ],
+      "placeholder": [
+        652,
+        19087
+      ]
+    },
+    "cat_4": {
+      "first_positive_f": 0.8102,
+      "first_positive_rate": 6.71903882123008e-05,
+      "first_integer_anchor": [
+        758,
+        1708
+      ],
+      "placeholder": [
+        731,
+        19087
+      ]
+    },
+    "cat_5": {
+      "first_positive_f": 0.8097,
+      "first_positive_rate": 2.447630552966096e-05,
+      "first_integer_anchor": [
+        625,
+        1861
+      ],
+      "placeholder": [
+        599,
+        19087
+      ]
+    },
+    "cat_6": {
+      "first_positive_f": 0.81,
+      "first_positive_rate": 2.371096310676823e-05,
+      "first_integer_anchor": [
+        705,
+        1865
+      ],
+      "placeholder": [
+        678,
+        19087
+      ]
+    },
+    "cat_7": {
+      "first_positive_f": 0.8098,
+      "first_positive_rate": 5.5536617677196474e-06,
+      "first_integer_anchor": [
+        652,
+        2085
+      ],
+      "placeholder": [
+        625,
+        19087
+      ]
+    }
+  },
+  "placeholder": {
+    "rate": 1e-54,
+    "raw_y": 19087.4,
+    "integer_y": 19087,
+    "inverse_integer_rate": 1.0026440686350973e-54
+  },
+  "overall": {
+    "continuous": {
+      "count": 1259,
+      "outside": 245,
+      "max_distance_ps": 23.424140129109247
+    },
+    "integer_linear": {
+      "count": 1259,
+      "outside": 142,
+      "max_distance_ps": 6.456251849647327
+    },
+    "integer_pchip": {
+      "count": 1259,
+      "outside": 94,
+      "max_distance_ps": 2.7882660370075896
+    },
+    "detached": {
+      "count": 1259,
+      "outside": 100,
+      "max_distance_ps": 5.1753794836165605
+    },
+    "chordal": {
+      "count": 1259,
+      "outside": 280,
+      "max_distance_ps": 175.72764076222273
+    }
+  },
+  "by_method": {
+    "cat_1": {
+      "continuous": {
+        "count": 100,
+        "outside": 21,
+        "max_distance_ps": 21.891739144421496
+      },
+      "integer_linear": {
+        "count": 100,
+        "outside": 7,
+        "max_distance_ps": 5.870156269414999
+      },
+      "integer_pchip": {
+        "count": 100,
+        "outside": 7,
+        "max_distance_ps": 2.7882660370075896
+      },
+      "detached": {
+        "count": 100,
+        "outside": 6,
+        "max_distance_ps": 4.593252263786056
+      },
+      "chordal": {
+        "count": 100,
+        "outside": 21,
+        "max_distance_ps": 175.72764076222273
+      }
+    },
+    "cat_2": {
+      "continuous": {
+        "count": 262,
+        "outside": 56,
+        "max_distance_ps": 4.749133123948047
+      },
+      "integer_linear": {
+        "count": 262,
+        "outside": 46,
+        "max_distance_ps": 6.391987418055915
+      },
+      "integer_pchip": {
+        "count": 262,
+        "outside": 26,
+        "max_distance_ps": 2.7412952487091387
+      },
+      "detached": {
+        "count": 262,
+        "outside": 34,
+        "max_distance_ps": 4.0563728524242055
+      },
+      "chordal": {
+        "count": 262,
+        "outside": 78,
+        "max_distance_ps": 54.89953583031277
+      }
+    },
+    "cat_3": {
+      "continuous": {
+        "count": 108,
+        "outside": 8,
+        "max_distance_ps": 6.325481003030485
+      },
+      "integer_linear": {
+        "count": 108,
+        "outside": 13,
+        "max_distance_ps": 6.237818793483979
+      },
+      "integer_pchip": {
+        "count": 108,
+        "outside": 2,
+        "max_distance_ps": 2.3806063433005407
+      },
+      "detached": {
+        "count": 108,
+        "outside": 6,
+        "max_distance_ps": 4.065136471239894
+      },
+      "chordal": {
+        "count": 108,
+        "outside": 12,
+        "max_distance_ps": 51.570844051042826
+      }
+    },
+    "cat_4": {
+      "continuous": {
+        "count": 289,
+        "outside": 74,
+        "max_distance_ps": 23.424140129109247
+      },
+      "integer_linear": {
+        "count": 289,
+        "outside": 25,
+        "max_distance_ps": 6.456251849647327
+      },
+      "integer_pchip": {
+        "count": 289,
+        "outside": 34,
+        "max_distance_ps": 2.7723539148227427
+      },
+      "detached": {
+        "count": 289,
+        "outside": 21,
+        "max_distance_ps": 5.1753794836165605
+      },
+      "chordal": {
+        "count": 289,
+        "outside": 81,
+        "max_distance_ps": 139.03702734084501
+      }
+    },
+    "cat_5": {
+      "continuous": {
+        "count": 111,
+        "outside": 13,
+        "max_distance_ps": 13.067691543649705
+      },
+      "integer_linear": {
+        "count": 111,
+        "outside": 10,
+        "max_distance_ps": 5.8410754764149715
+      },
+      "integer_pchip": {
+        "count": 111,
+        "outside": 2,
+        "max_distance_ps": 2.4256882489115785
+      },
+      "detached": {
+        "count": 111,
+        "outside": 7,
+        "max_distance_ps": 4.27772805423425
+      },
+      "chordal": {
+        "count": 111,
+        "outside": 14,
+        "max_distance_ps": 73.5720886860987
+      }
+    },
+    "cat_6": {
+      "continuous": {
+        "count": 285,
+        "outside": 68,
+        "max_distance_ps": 21.30700243689834
+      },
+      "integer_linear": {
+        "count": 285,
+        "outside": 28,
+        "max_distance_ps": 6.310298651741241
+      },
+      "integer_pchip": {
+        "count": 285,
+        "outside": 23,
+        "max_distance_ps": 2.6456728452028218
+      },
+      "detached": {
+        "count": 285,
+        "outside": 19,
+        "max_distance_ps": 4.679533679488184
+      },
+      "chordal": {
+        "count": 285,
+        "outside": 65,
+        "max_distance_ps": 97.09257623508395
+      }
+    },
+    "cat_7": {
+      "continuous": {
+        "count": 104,
+        "outside": 5,
+        "max_distance_ps": 5.851785221975948
+      },
+      "integer_linear": {
+        "count": 104,
+        "outside": 13,
+        "max_distance_ps": 5.871908864657572
+      },
+      "integer_pchip": {
+        "count": 104,
+        "outside": 0,
+        "max_distance_ps": 1.83827105948973
+      },
+      "detached": {
+        "count": 104,
+        "outside": 7,
+        "max_distance_ps": 3.6635426464309395
+      },
+      "chordal": {
+        "count": 104,
+        "outside": 9,
+        "max_distance_ps": 24.109293142846266
+      }
+    }
+  },
+  "by_role": {
+    "inference_solid": {
+      "continuous": {
+        "count": 423,
+        "outside": 47,
+        "max_distance_ps": 21.891739144421496
+      },
+      "integer_linear": {
+        "count": 423,
+        "outside": 43,
+        "max_distance_ps": 6.237818793483979
+      },
+      "integer_pchip": {
+        "count": 423,
+        "outside": 11,
+        "max_distance_ps": 2.7882660370075896
+      },
+      "detached": {
+        "count": 423,
+        "outside": 26,
+        "max_distance_ps": 4.593252263786056
+      },
+      "chordal": {
+        "count": 423,
+        "outside": 56,
+        "max_distance_ps": 175.72764076222273
+      }
+    },
+    "even_transfer": {
+      "continuous": {
+        "count": 836,
+        "outside": 198,
+        "max_distance_ps": 23.424140129109247
+      },
+      "integer_linear": {
+        "count": 836,
+        "outside": 99,
+        "max_distance_ps": 6.456251849647327
+      },
+      "integer_pchip": {
+        "count": 836,
+        "outside": 83,
+        "max_distance_ps": 2.7723539148227427
+      },
+      "detached": {
+        "count": 836,
+        "outside": 74,
+        "max_distance_ps": 5.1753794836165605
+      },
+      "chordal": {
+        "count": 836,
+        "outside": 224,
+        "max_distance_ps": 139.03702734084501
+      }
+    }
+  },
+  "by_first_segment": {
+    "True": {
+      "continuous": {
+        "count": 209,
+        "outside": 196,
+        "max_distance_ps": 23.424140129109247
+      },
+      "integer_linear": {
+        "count": 209,
+        "outside": 0,
+        "max_distance_ps": 1.1975645827025752
+      },
+      "integer_pchip": {
+        "count": 209,
+        "outside": 71,
+        "max_distance_ps": 2.7882660370075896
+      },
+      "detached": {
+        "count": 209,
+        "outside": 0,
+        "max_distance_ps": 1.1975645827025752
+      },
+      "chordal": {
+        "count": 209,
+        "outside": 202,
+        "max_distance_ps": 175.72764076222273
+      }
+    },
+    "False": {
+      "continuous": {
+        "count": 1050,
+        "outside": 49,
+        "max_distance_ps": 4.053769788029698
+      },
+      "integer_linear": {
+        "count": 1050,
+        "outside": 142,
+        "max_distance_ps": 6.456251849647327
+      },
+      "integer_pchip": {
+        "count": 1050,
+        "outside": 23,
+        "max_distance_ps": 2.571559484543038
+      },
+      "detached": {
+        "count": 1050,
+        "outside": 100,
+        "max_distance_ps": 5.1753794836165605
+      },
+      "chordal": {
+        "count": 1050,
+        "outside": 78,
+        "max_distance_ps": 5.503559925628506
+      }
+    }
+  },
+  "inputs": {
+    "results/cat-capacity-20261214/strokes.csv": "a75e372f9478d93bae37a2169b4250fcf2af2d9935eb43de5bcf60696f39b4dc",
+    "results/cat-capacity-20261214/vertices.csv": "d39ae677ba512ad744148b2fe4d99de1a5025bf94d7041a732b250c11370b6cd",
+    "results/cat-capacity-20261214/sampling.csv": "5f168d8f7ef1240ec8686b470927a3e1b2eefd3df82c324d38398f1572f5e75c",
+    "scripts/cat_strokes.py": "7d80b20b06d88ee40ff6cfd077d72595507af0b7cedac9dea2dfe9c25f2c948f",
+    "scripts/cat_capacity.py": "f665914bb3917154cf1b4eea489ec523841da300f108898fd67bd086f43da01a",
+    "scripts/cat_interpolation.py": "5660e710b337c300511d6d44c8923cde21a7eb4188d005565b89fce1f3ba0483"
+  },
+  "limitations": [
+    "Raw dash polygons absent: width cannot be independently measured.",
+    "Solid anchors infer grid/rounding; even curves are holdout.",
+    "Original continuous criterion and Note 36 unchanged."
+  ]
+}

@@ -220,6 +220,74 @@
 
 在反聚束区，叠加独立泊松背景只能把二阶关联从下方推近 1。先判断变化方向，再求背景强度与透射允许区间的交集。背景有限时无法达到或穿过 1，这个边界已加入测试。[原文对照](../directions/control/BIRNBAUM_WINGS_COMPARISON.md) · [逐项结果](../directions/control/results/birnbaum-wings-20261215/comparison.csv)
 
+## Zhang 等图 8 与图 10 的共同参数
+
+此前只扫了 701 个离散取值，无法排除网格之间的解。这次先消去带宽约束，保留转换系数的整个必要区间，再把各点增益的半线宽向外传播。两个功率点的带宽允许区间已经分开，无需再细分。[原文对照](../directions/control/ZHANG_CONTINUOUS_COMPARISON.md) · [逐项结果](../directions/control/results/zhang-continuous-20261215/comparison.csv)
+
+## Wang 等 Tetris 图 3 的初始装载
+
+先按每个阵列的格数与目标数计算初始不足率，再分辨统计单位。允许重抽一次时，原先沿用各规模相同的权重，忽略了较难规模的额外尝试。改为按期望尝试数加权，得到 1.3775%，按最终任务数则为 0.0296%。卷积转到对数域，避免将极小概率误作零，另用整数计数与 50 位十进制复核。[原文对照](../directions/rearrangement/TETRIS_SUPPLY_COMPARISON.md) · [逐项结果](../directions/rearrangement/results/tetris-supply-20261215/comparison.csv)
+
+## Nie 等四比特 GHZ 态的无反馈上界
+
+有限条预定动作的结果无法给出全局上界。将完整测量记录积分掉后，集体退相干等价于带共同随机相位的局域酉混合，乘积初态保持可分。用 Schmidt 系数给出界，再给出等号成立的序列。反馈和后选择都要单独处理。[原文对照](../directions/control/GHZ_OPEN_LOOP_COMPARISON.md) · [逐项结果](../directions/control/results/ghz-open-loop-20261215/comparison.csv)
+
+## QRM 的并行搬运顺序
+
+调度可达性取决于一次指令能选择哪些线。同一槽位对全部行或列生效时，单象限有 63,805 个可达状态。若允许单条线单独运作，上限再增 880 个。独立调度时才能把单象限概率直接取四次方。[原文对照](../directions/rearrangement/QRM_PARALLEL_COMPARISON.md) · [逐项结果](../directions/rearrangement/results/qrm-parallel-20261215/comparison.csv)
+
+## 一维光镊重排表 3 的 A* 基线
+
+先用反向广度优先搜索核对十位点全部 1,024 个状态，再用精确剩余代价引导搜索。总代价相同时优先展开深层节点，逐条回放动作。分开记录无解、超预算和已到达的回合，避免把无解当作零成本成功。[原文对照](../directions/rearrangement/PPO_ASTAR_COMPARISON.md) · [逐项结果](../directions/rearrangement/results/ppo-astar-20261215/comparison.csv)
+
+## Duan 与 Kimble 光子门图 2 的共同衰减率
+
+损耗随衰减率只在有限区间严格递增，不能把二分法外推到全部正值。先用两个耦合强度的带内能量和大衰减尾界排除其余范围，再把损耗允许区间向外取整，用带外最坏相位给出保真度下界。[原文对照](../directions/control/CPF_JOINT_COMPARISON.md) · [逐项结果](../directions/control/results/cpf-joint-20261215/comparison.csv)
+
+## Duan、Wang 与 Kimble 图 3D 的四组相位
+
+各点分开达标不意味着同一组相位可以解释整条曲线。把四个结果作为一个向量，用分离不等式排除任意共同混合。首次浮点解归一后略微越界，改为向内搜索并按原容差用有理数核对。[原文对照](../directions/control/NEUTRAL_PHASES_COMPARISON.md) · [逐项结果](../directions/control/results/neutral-phases-20261215/comparison.csv)
+
+## DiVincenzo 等猫码图 8 的作图坐标
+
+先对齐源图作图整数，再分开检查占位与正率。占位对应的图坐标从 19087.4 取整为 19087，反算物理率出现微小差别。沿用未取整首个正率划分首段，避免改变分组。[原文对照](../directions/qec/CAT_STROKES_COMPARISON.md) · [逐项结果](../directions/qec/results/cat-strokes-20261215/comparison.csv)
+
+## Bennett 等纠缠纯化图 1 的对数边界
+
+对数轴的零坐标对应有限产率。首版把零净率当作图框底边，按纵轴反变换查出应求净率 0.001 的根。修正后横坐标误差为 0.000563，保留连续模型和独立网格的失败点。[原文对照](../directions/qec/BBPSSW_SEGMENTS_COMPARISON.md) · [逐项结果](../directions/qec/results/bbpssw-segments-20261215/comparison.csv)
+
+## Yan 等 MMH 表 1 的两阶段分配
+
+先证明瓶颈半径最小，再检查每条允许边的对偶不等式、分配边取等和未用源的势为零。检验中故意破坏最后一项就会出现对偶间隙。最优费用相同仍可能对应不同的搬运路径。[原文对照](../directions/rearrangement/MMH_COST_COMPARISON.md) · [逐项结果](../directions/rearrangement/results/mmh-cost-20261215/comparison.csv)
+
+## 快速组装图 3 的装载条件
+
+把平均供给等于需求误当成单例门槛，会遗漏低装载率下仍可成功的少数样本。用二项尾保留稀有事件，再按供给充足重算空邻域概率。50% 装载时最大距离的下界从无条件局部统计的 1.92 降至 1.50。已撤去用局部距离方差排除匹配结果的判断。[原文对照](../directions/rearrangement/FAST_LOADING_COMPARISON.md) · [逐项结果](../directions/rearrangement/results/fast-loading-20261215/comparison.csv)
+
+## Meier、Eastin 与 Knill 图 6 的连续输入
+
+用旧离散结果提出候选，再按向外舍入区间逐一证明原库方案不可行或更贵。测试曾误用 A 的接受率公式，有理数对照发现后改按 10 输入的模式权重计数。每个输入存在可改进目标，不能推断所有目标都有改进。[原文对照](../directions/qec/MEK_CONTINUUM_COMPARISON.md) · [逐项结果](../directions/qec/results/mek-continuum-20261215/comparison.csv)
+
+## 鲁棒量子门图 16 的 Ramsey 频带
+
+图 4 与图 16 的门槛不同。按图注分别记录，直接用灰线中心与半宽核对含零连通区间。用四种相位的复矩阵乘法核对双脉冲最大转移率，另报 1 MHz 稀网格的反推结果，避免把上图线宽传播当作下图独立观测。[原文对照](../directions/control/ROBUST_RAMSEY_COMPARISON.md) · [逐项结果](../directions/control/results/robust-ramsey-20261215/comparison.csv)
+
+## Deutsch 等纠缠纯化式 (10) 的收敛条件
+
+沿用 Macchiavello 后续证明的二次函数，检查单步取等时第二步是否严格增大。测试初稿误将分界面纳入严格增加的范围，已按恒等式分开。用 2A−1 单独递推，防止反复相减使边界误判为达标。旧版诊断中把最小增长因子初始化为 1 会截去大于 1 的结果，改用正无穷并保留更多位数。[原文对照](../directions/qec/DEJMPS_CONVERGENCE_COMPARISON.md) · [逐项结果](../directions/qec/results/dejmps-convergence-20261215/comparison.csv)
+
+## W 态图 11、12 的输出端损耗与方差下界
+
+纯态搜索得到的可行上界高于原图时，不能据此排除模型。按单激发概率重加权混合分量，先给出每个投影的凹上界，再用完整乘积态达到它。四条路径在归一后等价，不能把 10 个独立偏差算成 40 个。[原文对照](../directions/control/W_OUTPUT_COMPARISON.md) · [逐项结果](../directions/control/results/w-output-20261215/comparison.csv)
+
+## Li 等图 5 的方形源重排
+
+把旧调度失败的原始占据逐个交给保序构造，并独立回放整步和半步。该例全部 464 个旧死锁或超时输入都有可行路径。比较性能时须注明成功子集已改变。[原文对照](../directions/rearrangement/PPM_SQUARE_COMPARISON.md) · [逐项结果](../directions/rearrangement/results/ppm-square-20261215/comparison.csv)
+
+## Winklmann 等图 5 的方差与阈值联合对照
+
+式 (10) 排印的误差函数分子未扣除占据均值，照式计算的漏报率会超过 1/2。按正文的高斯模型扣除均值后，拟合与 8 个漏报标记吻合。把两个近似拟合联立，先用函数极小值查无解区，再枚举两支并比较交点与端点。初稿误以为只替换占据方差能缩小差距，逐点重算发现高剂量下恰好相反。[原文对照](../directions/imaging-readout/FISHER_JOINT_COMPARISON.md) · [逐项结果](../directions/imaging-readout/results/fisher-joint-20261215/comparison.csv)
+
 ## 只有一条噪声曲线偏离时，怎样查公式
 
 [干涉仪图 4](../directions/control/QND_OPTICS_COMPARISON.md)的纵轴是相对于固定参考频率的振幅。把当地 SQL 换算为 γ 处的 SQL 后，五条实线 195 点全部达标。固定角虚线在最低点附近接近原图，在两侧却系统偏高。将式 (52) 的双曲函数改写为压缩和反压缩两个方向上的方差投影，101 点结果一致，仍有 87 点超差。应保留这条差异。计算滤波参数时，初稿注释混淆了失谐的单位，已按式中各腔自身半宽更正。用两个边带的相位还原角度，按模 π 计算的最大差小于 10⁻¹⁵ rad。[分曲线结果](../directions/control/results/qnd-optics-20261215/metrics.json)

@@ -1,0 +1,62 @@
+{
+  "scope": "Lougovski arXiv:0903.0851v1 Figs. 11/12, output-stage eq30 per-projection normalisation: rigorous class lower bounds and exact 2+2 minima including mixtures",
+  "max_construction_gap": 3.3306690738754696e-16,
+  "max_constraint_error": 4.440892098500626e-16,
+  "tolerance": 0.02,
+  "rows": 148,
+  "distinct_points": 37,
+  "output_arm_equivalent": true,
+  "max_orthogonality_error": 5.551115123125783e-17,
+  "source": "results/w-state-20261214/loss.csv",
+  "source_sha256": "68337ce0c46060d2fefc6e03e3f68ed7af623a419a03c28285dfb8ca545ac0dd",
+  "previous": "results/w-loss-bounds-20261215/comparison.csv",
+  "root_condition": "2+2/1+3 at q=0.1: u(1-u)<=3R/8, u in [0,v] u [1-v,1], v=(1-sqrt(1-1.5R))/2",
+  "cap_rule": "F_i<=(sqrt(u w_i)+sqrt((1-u)(1-w_i)))^2; sum F=1; sum F^2 saturated from the largest cap x",
+  "counts": {
+    "certified_above": 40,
+    "inside_band_not_certificate": 36,
+    "unresolved_separable": 72
+  },
+  "by_figure_cut": {
+    "11-separable": {
+      "certified_above": 0,
+      "inside_band_not_certificate": 0,
+      "unresolved_separable": 36,
+      "n": 36
+    },
+    "11-1+3": {
+      "certified_above": 0,
+      "inside_band_not_certificate": 16,
+      "unresolved_separable": 0,
+      "n": 16
+    },
+    "11-2+2": {
+      "certified_above": 20,
+      "inside_band_not_certificate": 4,
+      "unresolved_separable": 0,
+      "n": 24
+    },
+    "12-separable": {
+      "certified_above": 0,
+      "inside_band_not_certificate": 0,
+      "unresolved_separable": 36,
+      "n": 36
+    },
+    "12-1+3": {
+      "certified_above": 0,
+      "inside_band_not_certificate": 12,
+      "unresolved_separable": 0,
+      "n": 12
+    },
+    "12-2+2": {
+      "certified_above": 20,
+      "inside_band_not_certificate": 4,
+      "unresolved_separable": 0,
+      "n": 24
+    }
+  },
+  "monotonicity_checked": true,
+  "monotone_ok": true,
+  "max_abs_diff_lb_paper": 0.04714493999999991,
+  "max_abs_diff_upper_paper": 0.14086276844198814
+}

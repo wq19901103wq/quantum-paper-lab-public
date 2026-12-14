@@ -1,6 +1,6 @@
 # 逐篇实现清单
 
-共 64 篇，253 项运行记录（含本地模拟与分析）；完整复现 3 篇。
+共 64 篇，270 项运行记录（含本地模拟与分析）；完整复现 3 篇。
 
 查跨方向的论文、方法和原文，可打开 [AI × 量子计算逐篇书目](docs/AI_QUANTUM_PAPERS.md)。本表按实现登记统计。
 
@@ -10,10 +10,10 @@
 
 | 方向 | 篇数 | 当前状态 |
 | --- | ---: | --- |
-| [原子重排](directions/rearrangement/PAPERS.md) | 10 | 39 项运行记录；完整复现 0 篇 |
-| [成像、光镊生成与读出](directions/imaging-readout/PAPERS.md) | 7 | 33 项运行记录；完整复现 0 篇 |
-| [实验控制与自动优化](directions/control/PAPERS.md) | 28 | 97 项运行记录；完整复现 1 篇 |
-| [纠错与神经解码](directions/qec/PAPERS.md) | 17 | 78 项运行记录；完整复现 2 篇 |
+| [原子重排](directions/rearrangement/PAPERS.md) | 10 | 45 项运行记录；完整复现 0 篇 |
+| [成像、光镊生成与读出](directions/imaging-readout/PAPERS.md) | 7 | 34 项运行记录；完整复现 0 篇 |
+| [实验控制与自动优化](directions/control/PAPERS.md) | 28 | 103 项运行记录；完整复现 1 篇 |
+| [纠错与神经解码](directions/qec/PAPERS.md) | 17 | 82 项运行记录；完整复现 2 篇 |
 | [编译与调度](directions/compilation/PAPERS.md) | 2 | 6 项运行记录；完整复现 0 篇 |
 
 状态分布：
@@ -280,3 +280,20 @@
 - [鲁棒量子门图 16 的脉冲响应](directions/control/results/robust-response-20261215/metrics.json)：−50 至 50 MHz 内，复合脉冲 159/606 点、神经脉冲 50/202 点在原图半线宽内。零失谐时有 7/8 条曲线吻合。 限制：三种复合脉冲的搜索边界与作者配置未对齐，图 16 下半图仍待对照。
 - [Meier 等四比特码的蒸馏成本](directions/qec/results/mek-envelope-20261215/metrics.json)：1,014 个目标区间中，648 段同成本，253 段有更省方案，113 段原图方案库没有可行解。图 7 的 16 段最优次序均与前次一致。 限制：成本比较覆盖固定的 83 个输入，不能外推到连续输入。表 I 仍有三行超差。
 - [Birnbaum 等光子阻塞谱的外翼](directions/control/results/birnbaum-wings-20261215/metrics.json)：原图 8 个外翼超差点中，4 点可用共同背景解释，其余 4 点偏差方向相反。全部 8 点的共同可行区间为空。 限制：泊松背景只用于排查，零背景原判定不变。未覆盖同偏振频谱与时延。
+- [Zhang 等图 8 与图 10 的共同参数](directions/control/results/zhang-continuous-20261215/metrics.json)：原文的 0.021/W 和图 10 的 0.019/W 都低于必要下界 0.023951/W。即使放开转换系数，90 和 130 mW 两点的 b² 允许区间仍相隔至少 0.000563。 限制：结论限于固定的横坐标、原插值与损耗模型，图 19 尚未吻合。
+- [Wang 等 Tetris 图 3 的初始装载](directions/rearrangement/results/tetris-supply-20261215/metrics.json)：论文全部仿真中有 0.18% 原子不足。图 3 归档为 3,821/280,000（1.3646%），高 1.1846 个百分点，独立装载模型预计 1.3667%。 限制：作者全部仿真的分母和重抽规则不明，不能据此认定论文统计有误。
+- [Nie 等四比特 GHZ 态的无反馈上界](directions/control/results/ghz-open-loop-20261215/metrics.json)：论文反馈控制的保真度为 99.79%。本地无反馈、无后选择的预定局域控制最多达到 50%，相差 49.79 个百分点。零旋转可达上界。 限制：此界不约束依赖测量记录的反馈策略，论文 PPO 的完整训练与权重选择仍未对齐。
+- [QRM 的并行搬运顺序](directions/rearrangement/results/qrm-parallel-20261215/metrics.json)：在四象限可独立调度的本地模型下，8×8 阵列填满中央 4×4 的概率从固定扫描的 75.5024% 升至 89.8461%，提高 14.3437 个百分点。 限制：原文报告规划延迟和资源，未报告填满概率。缺少原调度时序，不能由阶段数推算加速比。
+- [一维光镊重排表 3 的 A* 基线](directions/rearrangement/results/ppo-astar-20261215/metrics.json)：8,000 个初态中 7,968 个有合法最短路，32 个不可达。300 位点时平均移动 2,429.864 次，原表 A* 为 2,452 次，少 22.136 次。 限制：采用本地精确启发式，不可达时按零次计，未恢复作者的 A* 设定或 PPO 策略。
+- [Duan 与 Kimble 光子门图 2 的共同衰减率](directions/control/results/cpf-joint-20261215/metrics.json)：损耗要求衰减系数在 0.24089 至 0.25899 之间。该区间内 T=100 的保真度至少为 0.988867，原图含容差的上限为 0.987697。 限制：这一矛盾限于给定的脉冲、频域离散和保真度定义，尚未确定作者实际采用的约定。
+- [Duan、Wang 与 Kimble 图 3D 的四组相位](directions/control/results/neutral-phases-20261215/metrics.json)：正文模型在归档的 32 组相位上，任意非负混合都无法同时解释四点。半衰减模型的等权均值达标 1/4，另选共同权重可达 4/4。 限制：共同权重是事后构造，作者的相位分布、样本数与衰减约定仍未知。
+- [DiVincenzo 等猫码图 8 的作图坐标](directions/qec/results/cat-strokes-20261215/metrics.json)：206 个实线锚点全部吻合。整数折线解释了全部 209 个低码率点，全图仍有 142/1,259 点超差，整数 PCHIP 有 94 点超差。 限制：原平滑方式和虚线轮廓未取得，注 36 的阈值差异仍在。
+- [Bennett 等纠缠纯化图 1 的对数边界](directions/qec/results/bbpssw-segments-20261215/metrics.json)：按推断的内点网格连线，114/114 个顶点与 110/110 个中点在半线宽内。按末位舍入有 113/114 个顶点达标。仅用 E 的步长独立细分时为 110/114。 限制：连线使用了原图内部横坐标，不能确认作者作图算法。连续模型仍为 113/114。
+- [Yan 等 MMH 表 1 的两阶段分配](directions/rearrangement/results/mmh-cost-20261215/metrics.json)：60 例的最小平方距离和与原有计算完全相同。60²→45² 时最长距离的均值为 16.290 μm，比表 1 的 9.40 μm 长 6.890 μm。 限制：平方距离和是补充指标。作者的初态和多余原子处理规则仍未知。
+- [快速组装图 3 的装载条件](directions/rearrangement/results/fast-loading-20261215/metrics.json)：127²→101² 时，独立装载率从 64% 增至 65%，1024 例不重抽且都够用的概率从 5.84×10⁻¹¹ 升到 99.84%。 限制：同心同格距和独立装载是本地假设，图 3 的装载率及筛样规则未知。
+- [Meier、Eastin 与 Knill 图 6 的连续输入](directions/qec/results/mek-continuum-20261215/metrics.json)：84 个闭区间覆盖全部输入，每个输入至少有一个目标能用 AB 或 AAB 降低成本。输入为 1% 且目标取 AB 输出时，原库最低成本为 87.2316，AB 为 83.9855，节省 3.72%。 限制：只比较固定方案库，不保证全局最优，表 I 仍有三行超差。
+- [鲁棒量子门图 16 的 Ramsey 频带](directions/control/results/robust-ramsey-20261215/metrics.json)：原图为 [−18.250, 26.500] MHz，本地为 [−13.292, 18.663] MHz。两端分别向内缩了 4.959 和 7.837 MHz，均超过灰线半宽 0.193 MHz。 限制：三能级和 DRAG 比较仍缺。上半图分量反推的 404 个概率只作补充。
+- [Deutsch 等纠缠纯化式 (10) 的收敛条件](directions/qec/results/dejmps-convergence-20261215/metrics.json)：429 个内点全部收敛，其中 222 个曾短暂降低保真度。13 个 A=1/2 的输入均未越过分界面。近边界的 104 个输入与旧记录的轮数和留存率均一致。 限制：收敛性不能确定原文的效率倍率。
+- [W 态图 11、12 的输出端损耗与方差下界](directions/control/results/w-output-20261215/metrics.json)：2+2 分割的 12 个最小值均可构造，其中 10 个超出原图 ±0.02。图 11 的 R=0.3 处，原图 0.227855，理论最小值 0.275，差 +0.047145。 限制：输出端四种接法均不能解释全图。原文损耗位置不明，1+3 与完全可分态的最小值尚未全部确定。
+- [Li 等图 5 的方形源重排](directions/rearrangement/results/ppm-square-20261215/metrics.json)：方形源完成数从 35/500 增至 499/500，余下 1 例原子不足。N=1024 时平均 132.31 批，原拟合 63.36，多 68.95 批。 限制：本地三阶段构造未恢复作者匹配与修正规则，单点样本量为原文的十分之一。
+- [Winklmann 等图 5 的方差与阈值联合对照](directions/imaging-readout/results/fisher-joint-20261215/metrics.json)：用本地方差预测的误差率在图 5 的 47 个可见点全部偏低。把原文拟合代入高斯尾概率公式，部分邻位占据时的漏报率 8/8 在半线宽内。联合求解时，9 和 10 e⁻ 无正解。 限制：两条近似拟合无法唯一确定空位方差。尚未确认原相机配置，读图值不能代替原始数组。
