@@ -1,3 +1,4 @@
+import csv
 import importlib.util
 import itertools
 import math
@@ -108,6 +109,34 @@ class CatCapacityTest(unittest.TestCase):
             self.assertEqual(len((output/'comparison.csv').read_text().splitlines()), 227)
             self.assertEqual(len((output/'figures.csv').read_text().splitlines()), 1303)
             self.assertTrue((output/'capacity.png').is_file())
+            self.assertTrue((output/'sampling.png').is_file())
+            stats = list(result['sampling_diagnostic'].values())
+            self.assertEqual(sum(s.get('positive_anchors', 0) for s in stats), 202)
+            self.assertEqual(sum(s.get('positive_anchors_within_2', 0) for s in stats), 202)
+            self.assertEqual(sum(s['curve_only_outside'] for s in stats), 199)
+            self.assertEqual(sum(s['polyline_only_outside'] for s in stats), 89)
+            with (output/'sampling.csv').open() as stream:
+                points = list(csv.DictReader(stream))
+            self.assertEqual(len(points), 1259)
+            for band, total, curve, line in [(0, 209, 196, 0), (1, 147, 37, 100),
+                                              (2, 68, 1, 19), (3, 835, 11, 16)]:
+                group = [r for r in points if int(r['band']) == band]
+                self.assertEqual(len(group), total)
+                self.assertEqual(sum(float(r['curve_distance_ps']) > 2 for r in group), curve)
+                self.assertEqual(sum(float(r['polyline_distance_ps']) > 2 for r in group), line)
+
+    def test_grid_and_segments(self):
+        for p in range(1, 8):
+            grid = cat.sample_grid(p)
+            self.assertLess(cat.single_rate(p, grid[0][0]), 0)
+            self.assertGreater(grid[1][1], 0)
+            self.assertEqual(grid[-1][0], .815)
+            for (f, rate), (g, next_rate) in itertools.pairwise(grid):
+                self.assertAlmostEqual(g-f, .0001)
+                self.assertGreater(next_rate, rate)
+        path = [(0, 10), (0, 0), (4, 0)]
+        self.assertAlmostEqual(cat.polyline_distance(2, 7, path), 2)
+        self.assertAlmostEqual(cat.polyline_distance(7, 4, path), 5)
 
     def test_archive_and_projection(self):
         with self.assertRaises(ValueError):

@@ -4,6 +4,7 @@ The rate calculation does not use the reference values. Rates are
 achievable lower bounds, not evaluations of the unknown quantum capacity.
 """
 import argparse
+import bisect
 import csv
 import hashlib
 import itertools
@@ -167,6 +168,7 @@ BASE = Path(__file__).resolve().parents[1]/"results/cat-capacity-20261214"
 CHART = "efc5b1a8add79ab1d74567be91e34f4ae554901b6af2cf8e4814734005876b60"
 POINTS = "3c6f732ebb74019795ed3b5faded10e14452794cb0d5c1a3bf9c9862fb281d47"
 ARCHIVE = "d39ae677ba512ad744148b2fe4d99de1a5025bf94d7041a732b250c11370b6cd"
+STROKES = "a75e372f9478d93bae37a2169b4250fcf2af2d9935eb43de5bcf60696f39b4dc"
 
 
 def read(path, sha):
@@ -178,6 +180,7 @@ def read(path, sha):
 
 def extract(folder):
     rows = []
+    strokes = []
     lines = read(folder/"sschart.ps", CHART)
     # Windows PostScript uses solid strokes for odd p and filled dashes for even p.
     ends = [101, 527, 1469, 1952, 2985, 3478, 4490, 4975]
@@ -189,6 +192,10 @@ def extract(folder):
                 continue
             if p % 2:
                 points = [tuple(map(float, parts[:2]))]
+                # Before clipping, record every solid path start and the final endpoint.
+                end_point = dict(method=f"cat_{p}", line=i+1, x=int(parts[0]), y=int(parts[1]))
+                if parts[-1] == "M":
+                    strokes.append(end_point)
             elif parts[-1] == "M":
                 rect = [list(map(float, l.split()[:2])) for l in lines[i:i+4]]
                 points = [tuple((a+b)/2 for a, b in zip(rect[k], rect[3-k])) for k in (0, 1)]
@@ -198,6 +205,8 @@ def extract(folder):
                 if 572 <= x <= 2033 and 601 <= y <= 2345 and (x, y) not in seen:
                     rows.append(dict(figure=8, method=f"cat_{p}", line=i+1, x=x, y=y))
                     seen.add((x, y))
+        if p % 2:
+            strokes.append(end_point)
     for i, line in enumerate(read(folder/"threshold.ps", POINTS), 1):
         if "25 25 0 360 DrawEllipse" in line or i in (111, 115):
             x, y = map(int, line.split()[1:3])
@@ -205,7 +214,7 @@ def extract(folder):
             if not name:
                 name = "cat_inf" if x == 9600 else f"cat_{(x-2400)//120}"
             rows.append(dict(figure=9, method=name, line=i, x=x, y=y))
-    return rows
+    return rows, strokes
 
 
 def table(path, rows):
@@ -273,6 +282,60 @@ def figures(vertices, result):
     return rows
 
 
+def sample_grid(p):
+    """Hypothesis for Fig. 8 only. The off-frame point is a plotting convention."""
+    positive = [(i/10000, rate) for i in range(8095, 8151)
+                if (rate := single_rate(p, i/10000)) > 0]
+    return [(positive[0][0] - .0001, 1e-54)] + positive
+
+
+def polyline_distance(x, y, points):
+    def segment(a, b):
+        dx, dy = b[0]-a[0], b[1]-a[1]
+        u, v = x-a[0], y-a[1]
+        t = max(0, min(1, (u*dx + v*dy)/(dx*dx + dy*dy)))
+        return math.hypot(u-t*dx, v-t*dy)
+    return min(segment(a, b) for a, b in itertools.pairwise(points))
+
+
+def sampling_diagnostic(vertices, rows, strokes, result):
+    """Compare rendering hypotheses separately from the continuous-curve test."""
+    details, summary = [], {}
+    for p in range(1, 8):
+        method = f"cat_{p}"
+        grid = sample_grid(p)
+        points = [(572+(f-.8095)*1461/.0055, 601-(1+math.log10(r))*1744/5)
+                  for f, r in grid]
+        rates = [r for _, r in grid[1:4]]
+        stats = dict(first_positive_f=grid[1][0], rate_boundaries=rates,
+                     counts=[0]*4, outside_curve=[0]*4, outside_polyline=[0]*4,
+                     curve_only_outside=0, polyline_only_outside=0)
+        if p % 2:
+            anchors = [s for s in strokes if s["method"] == method]
+            distances = [math.hypot(float(s["x"])-x, float(s["y"])-y)
+                         for s, (x, y) in zip(anchors, points, strict=True)]
+            stats.update(off_frame_distance_ps=distances[0], positive_anchors=len(distances)-1,
+                         positive_anchors_within_2=sum(d <= 2 for d in distances[1:]),
+                         max_positive_distance_ps=max(distances[1:]))
+        for v, r in zip(vertices, rows, strict=True):
+            if r["figure"] != 8 or r["method"] != method:
+                continue
+            band = bisect.bisect_right(rates, r["paper"])
+            d = polyline_distance(float(v["x"]), float(v["y"]), points)
+            outside = d > r["tolerance_ps"]
+            stats["counts"][band] += 1
+            stats["outside_curve"][band] += not r["passed"]
+            stats["outside_polyline"][band] += outside
+            stats["curve_only_outside"] += not r["passed"] and not outside
+            stats["polyline_only_outside"] += r["passed"] and outside
+            details.append(dict(method=method, line=r["line"], x=v["x"], y=v["y"],
+                                band=band, curve_distance_ps=r["distance_ps"],
+                                polyline_distance_ps=d, tolerance_ps=r["tolerance_ps"]))
+        summary[method] = stats
+    result["sampling_diagnostic"] = summary
+    return details
+
+
 def plot(rows, result, path):
     import matplotlib
     matplotlib.use("Agg")
@@ -307,6 +370,28 @@ def plot(rows, result, path):
     fig.savefig(path, dpi=145)
     plt.close(fig)
 
+    fig, axes = plt.subplots(1, 2, figsize=(11, 4.5), layout="constrained")
+    for ax, p in zip(axes, (1, 4)):
+        key = f"cat_{p}"
+        trace = [r for r in rows if r["figure"] == 8 and r["method"] == key]
+        grid = sample_grid(p)
+        f = roots[key] + np.geomspace(1e-8, grid[4][0]-roots[key], 300)
+        ax.plot(f, [single_rate(p, x) for x in f], lw=2, color="#176189", label="Continuous rate")
+        ax.plot(*zip(*grid[:5]), "--", color="#c35219", lw=1.7, label="Log-linear segments")
+        ax.scatter([r["paper_f"] for r in trace], [r["paper"] for r in trace],
+                   s=17, lw=.8, facecolors="none", edgecolors="#252d34", zorder=3,
+                   label="Paper vertices" if p == 1 else "Paper dash endpoints")
+        ax.axhline(grid[1][1], color="#567753", lw=1.2, ls=":", label="First positive sample")
+        ax.set(yscale="log", ylim=(1e-6, grid[4][1]*1.4), xlabel="Fidelity F",
+               ylabel="Qubits per channel use", title=f"Fig. 8    p = {p}")
+        ax.set_xticks([f for f, _ in grid[:5]])
+        ax.ticklabel_format(axis="x", style="plain", useOffset=False)
+        ax.set_xlim(roots[key]-.000025, grid[4][0]+.00001)
+        ax.grid(alpha=.15)
+        ax.legend(loc="lower right", frameon=False, fontsize=9)
+    fig.savefig(path.with_name("sampling.png"), dpi=145)
+    plt.close(fig)
+
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
@@ -315,13 +400,16 @@ def main():
     args = parser.parse_args()
     args.output.mkdir(parents=True, exist_ok=True)
     if args.source:
-        vertices = extract(args.source)
+        vertices, strokes = extract(args.source)
         table(args.output/"vertices.csv", vertices)
+        table(args.output/"strokes.csv", strokes)
     else:
         vertices = list(csv.DictReader(read(BASE/"vertices.csv", ARCHIVE)))
+        strokes = list(csv.DictReader(read(BASE/"strokes.csv", STROKES)))
     result = calculate()
     rows = figures(vertices, result)
     table(args.output/"figures.csv", rows)
+    table(args.output/"sampling.csv", sampling_diagnostic(vertices, rows, strokes, result))
     write_results(args.output, result)
     plot(rows, result, args.output/"capacity.png")
 
