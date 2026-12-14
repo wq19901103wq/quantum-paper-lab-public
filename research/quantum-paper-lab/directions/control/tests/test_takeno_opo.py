@@ -58,6 +58,43 @@ class OpoTest(unittest.TestCase):
         self.assertEqual(self.counts("100_", "angular"), (1, 2))
         self.assertEqual(self.counts("100_", "angular_gain"), (2, 2))
 
+    def test_ideal_and_small_angle(self):
+        for angle, ref, count in ((3.9, -8.66, 386), (1.5, -12.81, 202)):
+            t = math.radians(angle)
+            v = math.tan(t)
+            exact = to.db(v*math.cos(t)**2 + math.sin(t)**2/v)
+            limit = to.comparison("lossless", "ideal", angle, ref, exact, .005)
+            d = to.lossless_diagnostic(limit, self.rows)
+            self.assertEqual(limit["within"], angle == 1.5)
+            self.assertTrue(d["small_angle"]["within"])
+            self.assertEqual(d["figure3_points"], count)
+            for model, optimum in (("ideal", v), ("small_angle", t)):
+                fit = d["numerical_minima"][model]
+                self.assertAlmostEqual(fit["variance"], optimum, places=8)
+                self.assertLess(abs(fit["delta_from_formula_db"]), 1e-12)
+            for bound, delta in zip(d["text_deg"], (-.005, .005)):
+                self.assertAlmostEqual(to.db(math.sin(2*math.radians(bound))), ref+delta)
+            low, high = d["shared_deg"]
+            self.assertTrue(angle-.05 <= low < high <= angle+.05)
+            self.assertEqual(low <= angle <= high, angle == 1.5)
+
+    def test_angle_bounds_by_forward_spectra(self):
+        for phase in ("1.5", "3.9"):
+            rows = [r for r in self.rows if r["model"] == "angular"
+                    and r["series"].startswith(phase+"_")]
+            def excess(theta):
+                return max(abs(to.spectrum(r["x"], theta, r["loss"], True)[
+                    int(r["series"].endswith("_a"))]-r["paper"])-r["tolerance"] for r in rows)
+            low, high = to.figure3_angles(rows)
+            self.assertLess(abs(excess(low)), 1e-12)
+            self.assertLess(abs(excess(high)), 1e-12)
+            self.assertGreater(excess(low-1e-6), 0)
+            self.assertGreater(excess(high+1e-6), 0)
+            self.assertLess(excess((low+high)/2), 0)
+        self.assertIsNone(to.intersection([1., 2.], [3., 4.]))
+        self.assertIsNone(to.figure3_angles([dict(rows[0], x=0., paper=1.)]))
+        self.assertIsNone(to.figure3_angles([dict(rows[-1], paper=-100.)]))
+
     def test_optimal_surface(self):
         self.assertEqual(self.counts("level_", "printed"), (5219, 5367))
         self.assertEqual(self.counts("level_", "angular"), (5367, 5367))

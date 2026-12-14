@@ -1,4 +1,5 @@
 """Tests for the BDSW (quant-ph/9604024) Sec. 3.2 hashing reproduction."""
+from decimal import Decimal, localcontext
 import math
 import sys
 import unittest
@@ -7,10 +8,60 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / 'scripts'))
 from bdsw_hashing import (COMBINED_REF, bx_rotate, composite, d0_formula,
                           entropy, hashing_threshold, hashing_yield,
-                          recurrence_full, recurrence_identity, werner_bell)
+                          recurrence_full, recurrence_identity, werner_bell, werner_example)
 
 
 class BDSWHashingTest(unittest.TestCase):
+    def test_werner_preparation_cost(self):
+        case = werner_example()
+        self.assertEqual(case["direct_cost"]["actual"], 0.5)
+        # The printed approximation falls outside its half-unit interval.
+        comparison = case["formation"]
+        self.assertEqual((comparison["paper"], comparison["tolerance"]), (0.117, 0.0005))
+        self.assertFalse(comparison["matches"])
+        self.assertGreater(comparison["delta"], 0.0005)
+        self.assertAlmostEqual(comparison["actual"], 0.1176188737709178, places=14)
+        for key, size in (("eq30_eight_states", 8), ("local_four_states", 4)):
+            result = case[key]
+            self.assertEqual(len(result["costs"]), size)
+            self.assertLessEqual(result["max_matrix_error"], 1e-12)
+            for cost in result["costs"]:
+                self.assertAlmostEqual(cost, case["formation"]["actual"], delta=1e-12)
+
+    def test_werner_distillation_bound(self):
+        case = werner_example()
+        self.assertEqual(case["DH"], 0)
+        self.assertGreater(case["DM"]["rate"], 0.00457)
+        self.assertAlmostEqual(case["eq48"]["DM_margin"], case["DM"]["rate"] - 0.00457)
+        for method in ("DM", "DR"):
+            rate = case[method]
+            self.assertEqual(rate["rounds"], rate["density_rounds"])
+            self.assertAlmostEqual(rate["rate"], rate["density_rate"], delta=1e-12)
+
+    def test_small_margin_at_high_precision(self):
+        # Propagate integer Bell weights and postpone normalization.
+        case = werner_example()
+        with localcontext() as ctx:
+            ctx.prec = 60
+            def bits(probs):
+                return -sum(p * p.ln() for p in probs) / Decimal(2).ln()
+
+            r = (4 + Decimal(15).sqrt()) / 8
+            cost = bits((r, 1-r))
+            self.assertGreater(cost, Decimal("0.1175"))
+            self.assertAlmostEqual(float(cost), case["formation"]["actual"], places=14)
+            weights = (5, 1, 1, 1)
+            remaining = Decimal(1)
+            self.assertEqual(case["DM"]["rounds"], 4)
+            for _ in range(4):
+                a, b, c, d = weights
+                total = sum(weights)
+                weights = (a*a+d*d, 2*a*d, b*b+c*c, 2*b*c)
+                remaining *= Decimal(sum(weights)) / (2 * total**2)
+            rate = remaining * (1 - bits(Decimal(w)/sum(weights) for w in weights))
+            self.assertGreater(rate, Decimal("0.00457"))
+            self.assertAlmostEqual(float(rate), case["DM"]["rate"], places=15)
+
     def test_entropy_at_known_points(self):
         self.assertAlmostEqual(entropy(werner_bell(0.9)), 0.62749184, places=6)
         self.assertAlmostEqual(hashing_yield(0.9), 0.37250816, places=6)
@@ -89,6 +140,23 @@ class BDSWHashingTest(unittest.TestCase):
         self.assertAlmostEqual(prob, keep, places=13)
         np.testing.assert_allclose(out, sum(w * projector(k) for w, k in zip(weights, kets)),
                                    atol=1e-13, rtol=0)
+
+    def test_table2_recovers_recurrence(self):
+        from bdsw_gates import simulate
+        rows = simulate()['table2']['rows']
+        # Undo the unilateral Y on both input labels and the surviving source.
+        order = ('00', '11', '01', '10')
+        for weights in ((.71, .12, .10, .07), (.03, .19, .27, .51), (0., 0., 1., 0.)):
+            p = dict(zip(order, weights))
+            output = dict.fromkeys(order, 0.)
+            for row in rows:
+                s, t = row['input']
+                output[row['actual'][0]] += p[s]*p[t]*row['actual_parallel_probability']
+            total = sum(output.values())
+            keep, conditional = recurrence_full(weights)
+            self.assertAlmostEqual(total, keep, places=13)
+            for label, expected in zip(order, conditional):
+                self.assertAlmostEqual(output[label]/total, expected, places=13)
 
     def test_anchors_and_input_integrity(self):
         import csv

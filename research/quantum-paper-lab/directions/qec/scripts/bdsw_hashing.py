@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Bennett-DiVincenzo-Smolin-Wootters (quant-ph/9604024), Figs. 7-9.
+"""Bennett-DiVincenzo-Smolin-Wootters (quant-ph/9604024), Figs. 7-9, Tables 1, 2, 4.
 
 Werner-state bilateral-XOR recurrence followed by one-way hashing: net ebit
 yield per input pair and the optimal number of recurrence rounds before
@@ -13,11 +13,11 @@ recurrence round; in the Bell-label order SINGLET, PHIP, PHIM, PSIP this swaps
 the PHIP and PSIP labels and fixes SINGLET and PHIM.  The recurrence does NOT
 commute with that swap, so faithful multi-round simulation must re-apply it.
 
-The model uses the standard library. Plotting requires Matplotlib.
+The state-vector checks require NumPy. Plotting requires Matplotlib.
 
 Usage:
     python3 bdsw_hashing.py --output /tmp/out/metrics.json
-Writes metrics.json at --output and comparison.csv next to it.
+Writes metrics.json, tables.json, comparison CSV files and a plot.
 """
 
 import argparse
@@ -27,10 +27,16 @@ import json
 import math
 from pathlib import Path
 
+import numpy as np
+
+import bbpssw
+import bdsw_gates
+import bdsw_twirl
+
 PAPER_ID = "quant-ph/9604024"
 PAPER_REF = ("C. H. Bennett, D. P. DiVincenzo, J. A. Smolin, W. K. Wootters, "
              "Phys. Rev. A 54, 3824 (1996)")
-SECTION = "3.2.1, 3.2.3, Figs. 7-9"
+SECTION = "2, 3.1, 3.2.1, 3.2.3, Eq. 48, Figs. 7-9, Tables 1, 2, 4, Appendix"
 HASHING_THRESHOLD_DOC = 0.8107          # text value quoted for the hashing onset
 THRESHOLD_TOL = 5e-5
 IDENTITY_TOL = 1e-9
@@ -331,6 +337,53 @@ def model(f, label):
     raise ValueError(label)
 
 
+def werner_example():
+    """BDSW pp. 10-11, 16, 19-20, 42. Eq. (48) is a bound, not a rate target."""
+    f = 5 / 8
+    target = bbpssw.werner(f)
+    analytic = model(f, "E")
+    tol = 1e-12
+
+    def ensemble(costs, mixture):
+        error = float(np.max(np.abs(mixture - target)))
+        spread = float(np.max(np.abs(costs - analytic)))
+        return dict(costs=costs.tolist(), max_matrix_error=error,
+                    max_entropy_error=spread, matches=max(error, spread) <= tol)
+
+    eight = ensemble(*bbpssw.formation(f))
+    # Local four-state construction: keep signs (a,b,a*b) in the eight-state
+    # ensemble. All cross terms still cancel when the projectors are averaged.
+    costs = []
+    mix = np.zeros_like(target, dtype=complex)
+    for a in (-1, 1):
+        for b in (-1, 1):
+            psi = math.sqrt(f) * bbpssw.SINGLET + math.sqrt((1-f)/3) * (
+                a * bbpssw.PSIP + b * bbpssw.PHIM + 1j*a*b * bbpssw.PHIP)
+            mix += bbpssw.projector(psi) / 4
+            amplitudes = psi.reshape(2, 2)
+            costs.append(bbpssw.entropy(amplitudes @ amplitudes.conj().T))
+    four = ensemble(np.array(costs), mix)
+    rates = {}
+    for method, mode in (("DR", "standard"), ("DM", "full")):
+        rate, rounds = composite(f, mode)
+        independent, stop = bbpssw.optimal(f, modified=method == "DM")
+        rates[method] = dict(rate=rate, rounds=rounds, density_rate=float(independent),
+                             density_rounds=stop,
+                             matches=bool(rounds == stop and abs(rate-independent) <= tol))
+    margin = rates["DM"]["rate"] - 0.00457
+    direct = (4*f-1)/3
+    return {
+        "F": f, "tolerance": tol,
+        "direct_cost": {"paper": 0.5, "actual": direct, "delta": direct - 0.5},
+        "formation": {"paper": 0.117, "actual": analytic, "delta": analytic - 0.117,
+                      "tolerance": 0.0005, "matches": abs(analytic - 0.117) <= 0.0005},
+        "eq30_eight_states": eight, "local_four_states": four,
+        "DH": hashing_yield(f), **rates,
+        "eq48": {"paper_strict_lower_bound": 0.00457, "DM_margin": margin,
+                 "exceeds_bound": margin > 0},
+    }
+
+
 def compare_anchors(rows):
     results, totals = [], {}
     for row in rows:
@@ -406,6 +459,9 @@ def main():
 
     reference = Path(__file__).resolve().parents[1]/"results/bdsw-hashing-20261214/reference.csv"
     if args.source:
+        # Table entries are transcribed from this TeX version, curves from EPS.
+        digest(args.source / "EPP30.tex",
+               "f0c0bed6a67adacd94b49a731429e493f4ee93fbaeb560a8182303bdb2c52ecf")
         anchors = extract(args.source)
     else:
         anchors = list(csv.DictReader(digest(reference, "2f2ff3cace4e6c599f4ed7c6e2319fb993cd2bcec1155fc5e9e6e7121709311f").splitlines()))
@@ -435,6 +491,11 @@ def main():
                       for f in (0.6, 0.8, 0.9)]
     composite_consistent = all(ids.get(i) is True for i in composite_ids)
 
+    tables = {"gates": bdsw_gates.simulate(), "twirl": bdsw_twirl.simulate()}
+    out.with_name("tables.json").write_text(json.dumps(tables, indent=2, allow_nan=False) + "\n")
+    checks = {key: {k: v for k, v in block.items() if k != "rows"}
+              for group in tables.values() for key, block in group.items()
+              if isinstance(block, dict) and "rows" in block}
     metrics = {
         "paper": PAPER_REF,
         "paper_id": PAPER_ID,
@@ -448,6 +509,9 @@ def main():
         "comparison_csv": "comparison.csv",
         "reference_csv": "reference.csv",
         "figures": totals,
+        "werner_5_8": werner_example(),
+        "tables_json": "tables.json",
+        "tables_and_appendix": checks,
         "paper_reproduced": False,
         "summary": {
             "reference_present": n_present,
@@ -458,7 +522,7 @@ def main():
             "threshold_pass": bool(threshold_pass),
             "composite_consistent_with_companion": bool(composite_consistent),
         },
-        "scope": "Werner asymptotic rates and original EPS anchors, excluding finite blocks.",
+        "scope": "Werner formation and asymptotic rates, EPS anchors, Bell gates and twirling. Finite blocks excluded.",
     }
 
     out.write_text(json.dumps(metrics, indent=2, allow_nan=False) + "\n")

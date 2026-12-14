@@ -195,6 +195,63 @@ def diagnostics(rows):
                                value, r["tolerance"], loss=r["loss"], pump=x))
 
 
+def intersection(*ranges):
+    if None in ranges:
+        return None
+    lo, hi = max(r[0] for r in ranges), min(r[1] for r in ranges)
+    return [lo, hi] if lo <= hi else None
+
+
+def figure3_angles(points):
+    """Invert both noise bands in sin²(theta) at the original pump coordinates."""
+    if not points:
+        raise ValueError("missing Figure 3 curves")
+    interval = [0., .5]  # 0 to 45 degrees
+    for r in points:
+        loss = r["loss"]
+        s, a = quadratures(r["x"], efficiency(loss), frequency(loss, True))
+        if s == a:  # zero pump
+            if abs(db((s+CIRCUIT)/(1+CIRCUIT))-r["paper"]) > r["tolerance"]:
+                return None
+            continue
+        base, other = (s, a) if r["series"].endswith("_s") else (a, s)
+        bounds = []
+        for sign in (-1, 1):
+            level = r["paper"] + sign*r["tolerance"]
+            variance = (1+CIRCUIT)*10**(level/10) - CIRCUIT
+            bounds.append((variance-base)/(other-base))
+        interval = intersection(interval, sorted(bounds))
+        if interval is None:
+            return None
+    return [math.degrees(math.asin(math.sqrt(q))) for q in interval]
+
+
+def lossless_diagnostic(limit, rows):
+    """Post-hoc alternatives only. Keep the printed-angle calculation unchanged."""
+    angle, ref, tol = limit["x"], limit["paper"], limit["tolerance"]
+    t = math.radians(angle)
+    approx = comparison("lossless", "small_angle", angle, ref, db(2*t), tol)
+    numeric = {}
+    for model, c, s, result in (("ideal", math.cos(t), math.sin(t), limit),
+                                ("small_angle", 1., t, approx)):
+        fit = minimize_scalar(lambda v: c*c*v+s*s/v, bounds=(0., 1.),
+                              method="bounded", options={"xatol": 1e-14})
+        if not fit.success:
+            raise ValueError("lossless optimization failed")
+        value = db(fit.fun)
+        numeric[model] = dict(variance=float(fit.x), minimum_db=value,
+                              delta_from_formula_db=value-result["calculated"])
+
+    printed = [angle-.05, angle+.05]
+    text = [math.degrees(math.asin(10**((ref+sign*tol)/10)))/2 for sign in (-1, 1)]
+    points = [r for r in rows if r["model"] == "angular"
+              and r["series"] in (f"{angle}_s", f"{angle}_a")]
+    figure = figure3_angles(points)
+    return dict(small_angle=approx, numerical_minima=numeric, figure3_points=len(points),
+                printed_deg=printed, text_deg=text, figure3_deg=figure,
+                shared_deg=intersection(printed, text, figure))
+
+
 def plot(rows, path):
     import matplotlib
     matplotlib.use("Agg")
@@ -256,6 +313,7 @@ def main():
               for a, ref in ((3.9, -8.66), (1.5, -12.81))]
     save(args.output, rows, source="quant-ph/0702139v1", primary="printed", offline=offline(),
          optima=details(), ideal_limits=limits, figure3_minimum_db=minimum,
+         lossless_diagnostics=[lossless_diagnostic(limit, rows) for limit in limits],
          figure3_minimum_x=[r["x"] for r in trace if r["paper"] == minimum])
     plot(rows, args.output.with_name("opo.png"))
 

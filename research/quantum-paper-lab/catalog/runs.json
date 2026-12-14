@@ -2007,8 +2007,8 @@
       "id": "qec-bdsw-hashing",
       "direction": "qec",
       "title": "Bennett 等的纠缠提纯与单向 hashing",
-      "summary": "图 7–9 的 731 个有效点全部落在原图半线宽内，单向 hashing 的阈值为 0.810710375。",
-      "limitations": "仅验证产率与递推停止规则。",
+      "summary": "图 7–9 的 731 个有效点均在半线宽内，单向 hashing 阈值为 0.810710375。表 1、2、4 共 80 项和附录 40 项全部吻合。F = 5/8 时 DM 净率为 0.004570055，高于原文下界 0.00457。",
+      "limitations": "生成纠缠为 0.117619，与正文约 0.117 相差 0.000619，超过 0.0005。四态构造未复跑原文数值搜索。",
       "metrics_path": "directions/qec/results/bdsw-hashing-20261214/metrics.json",
       "run_path": "directions/qec/results/bdsw-hashing-20261214/run.json",
       "paper_reproduced": false
@@ -2037,8 +2037,8 @@
       "id": "control-takeno-opo",
       "direction": "control",
       "title": "Takeno 等的相位涨落与压缩光谱",
-      "summary": "图 3 按印刷式通过 78/588 点。换算为角频率后通过 588/588 点，图 4 色带边界通过 5,367/5,367 点。",
-      "limitations": "频率单位和黑线寻优时的损耗条件不明确，缺八组实测损耗。3.9° 无损极限超差。",
+      "summary": "图 3 按印刷式通过 78/588 点。换算为角频率后通过 588/588 点，图 4 色带边界通过 5,367/5,367 点。3.9° 时无损极限与正文相差 −0.013703 dB，小角近似相差 −0.000280 dB。",
+      "limitations": "频率单位和黑线寻优时的损耗条件不明确，缺八组实测损耗。标称 3.9° 的无损极限超差，尚不能区分小角近似和角度取整。",
       "metrics_path": "directions/control/results/takeno-opo-20261214/metrics.json",
       "run_path": "directions/control/results/takeno-opo-20261214/run.json",
       "paper_reproduced": false

@@ -2,7 +2,45 @@
 
 **图 7–9 的 731 个有效点全部落在原图半线宽内。** 在输入保真度 F = 0.60 时，标准递推做 8 轮，每对输入的净产率为 0.00003093 ebit。保留完整 Bell 分布的改进递推只做 5 轮，净产率为 0.00200807。两者均计入了递推消耗。
 
-Charles H. Bennett、David P. DiVincenzo、John A. Smolin 和 William K. Wootters，*Mixed State Entanglement and Quantum Error Correction*，Phys. Rev. A 54, 3824 (1996)。选读 [v2 第 28–32、37 页](https://arxiv.org/pdf/quant-ph/9604024v2#page=28)和五对纠错部分，核对图 7–9、18。按论文编号在 GitHub 及项目中未检出对应作者实现。独立实现概率递推，另用已有的 [BBPSSW 密度矩阵实现](scripts/bbpssw.py)核对非对称分布。
+Charles H. Bennett、David P. DiVincenzo、John A. Smolin 和 William K. Wootters，*Mixed State Entanglement and Quantum Error Correction*，Phys. Rev. A 54, 3824 (1996)。选读 [v2](https://arxiv.org/pdf/quant-ph/9604024v2) 的制备、递推、五对纠错与旋转平均部分，核对图 7–9、18 和表 1–4。按论文编号在 GitHub 及项目中未检出对应作者实现。独立实现概率递推，另用已有的 [BBPSSW 密度矩阵实现](scripts/bbpssw.py)核对非对称分布。
+
+## 制备一对 W₅⁄₈ 要多少纠缠，又能回收多少？
+
+[原文第 10–11、16 页](https://arxiv.org/pdf/quant-ph/9604024v2#page=10)给出的例子中，单态权重是 5/8，其余三种 Bell 态各占 1/8。制备成本以 ebit/制备对计，提纯产率以 ebit/输入对计。两者的差别不能用一个往返效率替代。
+
+| 指标 | 论文值 | 本次 | 差值或高出下界的量 |
+| --- | ---: | ---: | ---: |
+| 单态与完全混态直接混合的成本 | 0.5 | 0.5 | 0 |
+| 生成纠缠 E | 约 0.117 | 0.117618873771 | +0.000618873771 |
+| 第 42 页式 (48) 上文给出的双向产率下界 | > 0.00457 | DM 得 0.004570054898 | +0.000000054898 |
+
+**制备成本与解析式吻合，但超过正文约数的预定容差。** 直接混合时，纯单态占比为 (4F−1)/3。按[第 19–20 页式 (30)、(31)](https://arxiv.org/pdf/quant-ph/9604024v2#page=19)，改用八个等权纯态。对每个态求单侧约化熵，与二元熵 h₂(1/2+√(F(1−F))) 最大相差 2.36×10⁻¹⁶。混合后密度矩阵与目标逐元素最大相差 1.11×10⁻¹⁶。正文只写约 0.117，差值超过预设的 0.0005，保留超差记录。
+
+第 16 页提到数值最小化得到四个纯态，未给搜索细节。作为独立构造，固定单态的系数为 √F，把另外三项写成 √((1−F)/3) 乘以 aΨ⁺、bΦ⁻、iabΦ⁺。让 a、b 各取 ±1，四个等权符号组合就能消去所有交叉项。四态和八态得到同样的成本与矩阵误差。这个构造仅验证存在性，未重跑作者的数值搜索。
+
+**双向提纯超过正文下界。** 直接 hashing 的净率为 0。DR 做 7 轮得 0.000125830371，DM 做 4 轮得 0.004570054898。密度矩阵和概率递推给出相同轮数，净率差不超过 2×10⁻¹⁷。另用整数权重递推四轮，以 60 位十进制精度计算熵，仍严格高于 0.00457。这里给出可达到的产率。所有单向协议的最优值 D₁ = 0 来自[第 42 页的证明](https://arxiv.org/pdf/quant-ph/9604024v2#page=42)，不能靠直接 hashing 为零推出。
+
+## 门操作和旋转平均
+
+按[表 1](https://arxiv.org/pdf/quant-ph/9604024v2#page=24)和[表 2](https://arxiv.org/pdf/quant-ph/9604024v2#page=27)枚举所有输入。表 1、2 只比较态标签，消去整体相位后计算态矢量误差。表 2 还比较两个输出、平行测量概率、保留标记和输入概率的幂次。另按表 2 的保留分支加权，复算三组输入的成功概率及条件分布，与递推式相差不超过 10⁻¹²。
+
+[表 4 和附录式 (99)–(103)](https://arxiv.org/pdf/quant-ph/9604024v2#page=72)需要保留相位。使用原文列序 Ψ⁻、Φ⁻、Φ⁺、Ψ⁺，单比特旋转为 (I+iσ)/√2。按式 (99) 对 U†MU 等权平均。下表按原文的适用范围计数，绝对误差上限为 10⁻¹²。
+
+| 原文目标 | 原文格数或输入数 | 本次吻合 | 差额 | 最大绝对误差 |
+| --- | ---: | ---: | ---: | ---: |
+| 表 1 单侧 Pauli | 16 | 16 | 0 | 0 |
+| 表 1 双侧旋转 | 16 | 16 | 0 | 1.12×10⁻¹⁶ |
+| 表 1 双侧受控非门 | 16 | 16 | 0 | 0 |
+| 表 2 双对分支 | 16 | 16 | 0 | 4.44×10⁻¹⁶ |
+| 表 4 含相位的旋转 | 16 | 16 | 0 | 3.33×10⁻¹⁶ |
+| 式 (100) 的 12 种操作，得到 Werner 态 | 16 | 16 | 0 | 2.11×10⁻¹⁵ |
+| 式 (101) 的 4 种操作，去掉非对角元 | 16 | 16 | 0 | 9.99×10⁻¹⁶ |
+| 式 (102) 的 3 种操作，均分三个三重态的权重 | 4 | 4 | 0 | 1.78×10⁻¹⁵ |
+| 式 (103) 的 3 种操作，同一目标 | 4 | 4 | 0 | 6.66×10⁻¹⁶ |
+
+式 (100)、(101) 用 16 个 Bell 基矩阵单位检验线性映射。式 (102)、(103) 假定输入已经对角化，只需四个对角投影。另把两组短序列作用于 12 个非对角矩阵单位，各有 0/12 与完整 Werner 化相符，最大残差均为 1/3。这些矩阵单位用来检验映射，单独一个非对角单位不能代表物理态。
+
+[表 1、2 的代码](scripts/bdsw_gates.py) · [表 4 与附录代码](scripts/bdsw_twirl.py) · [逐项原值和计算值](results/bdsw-hashing-20261214/tables.json) · [门测试](tests/test_bdsw_gates.py) · [旋转测试](tests/test_bdsw_twirl.py) · [制备与产率](results/bdsw-hashing-20261214/metrics.json)
 
 ## 产率和停止规则
 
@@ -37,16 +75,16 @@ Charles H. Bennett、David P. DiVincenzo、John A. Smolin 和 William K. Wootter
 | 9 · E | 41/41 | 1 | 0.76 | 0.37842017 | 0.37671575 | -0.001704422 | 0.488 / 6 |
 | 9 · BKL | 24/24 | 1 | 0.93 | 0.72331048 | 0.72 | -0.003310482 | 0.496 / 6 |
 
-本项限于渐近率。[图 18 和表 3](BDSW_FIVE_COMPARISON.md)另有电路与式 (77) 不一致的问题。第 61 页所述电路搜索没有完整顺序和预算，本次没有复跑该搜索。整篇保留部分复现。
+正文约数与生成纠缠的差异仍保留。[图 18 和表 3](BDSW_FIVE_COMPARISON.md)另有电路与式 (77) 不一致的问题。第 61 页所述电路搜索没有完整顺序和预算，本次没有复跑该搜索。整篇保留部分复现。
 
 ## 复算方法
 
-从 `research/quantum-paper-lab/directions/qec` 运行[脚本](scripts/bdsw_hashing.py)和[测试](tests/test_bdsw_hashing.py)。默认离线读取归档输入。另可解开[原文源包](https://arxiv.org/src/quant-ph/9604024v2)，在计算命令末尾加 `--source` 和解包目录。脚本会核对所用文件的 SHA-256。两种输入方式生成的对应结果逐字节相同。
+从 `research/quantum-paper-lab/directions/qec` 运行[脚本](scripts/bdsw_hashing.py)和[测试](tests/test_bdsw_hashing.py)。默认离线读取归档输入。另可解开[原文源包](https://arxiv.org/src/quant-ph/9604024v2)，在计算命令末尾加 `--source` 和解包目录。表格按 EPP30.tex 手工转录，图的顶点由脚本从 EPS 提取。使用源包时会核对 TeX 和三幅 EPS 的 SHA-256。两种输入方式生成的对应结果逐字节相同。
 
 ```sh
 python3.11 -m pip install numpy==1.26.4 scipy==1.12.0 matplotlib==3.7.2
 python3.11 scripts/bdsw_hashing.py --output /tmp/bdsw-hashing-20261214/metrics.json
-python3.11 -m unittest discover -s tests -p 'test_bdsw_hashing.py'
+python3.11 -m unittest discover -s tests -p 'test_bdsw*.py'
 ```
 
 [比较条件](results/bdsw-hashing-20261214/protocol.md) · [环境与输入版本](results/bdsw-hashing-20261214/run.json) · [原文参照](results/bdsw-hashing-20261214/reference.csv) · [数值对照](results/bdsw-hashing-20261214/comparison.csv) · [逐点对照](results/bdsw-hashing-20261214/figures.csv) · [指标](results/bdsw-hashing-20261214/metrics.json)
