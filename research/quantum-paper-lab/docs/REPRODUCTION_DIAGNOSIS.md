@@ -8,6 +8,34 @@
 
 ![论文与本地指标差得很远时，先查哪里？ 物理模型与可见信息，逐项比较动力学、噪声和策略输入 → 方法及预算，核对原训练、基线、初值和停止规则 → 同口径计分，按原文主指标与选模规则重读结果 → 回到具体运行，用配置、轨迹和失败例定位仍未解释的差异。](assets/guide-reproduction-diagnosis.svg)
 
+## 表 I 高精度复算
+
+相邻有效数字的间隔在十进制整次幂处改变。初稿把一位有效数字 1 的舍入下界写成 0.5，检查前一个可表示数 0.9 后改为 0.95。用有理数核算 AA 的成本和误差，在输入错误率 0.0099 处两项分别偏低和偏高。利用单调性，可排除不作中间舍入时同一个输入错误率同时满足两项的可能。[原文对照](../directions/qec/MEK_PRECISION_COMPARISON.md) · [逐项结果](../directions/qec/results/mek-precision-20261215/comparison.csv)
+
+## 两层猫码的逻辑轴
+
+等价综合征可合并计算，但要按发生概率和重数加权各自的条件熵。用表 I 的 15 行复核后，比较 6 种统一轴置换和 20 个逐块等价类。已有轴约定能重现两组阈值，却不能解释内长 3、外长 5 的结果。结论限于固定操作。[原文对照](../directions/qec/CAT_AXES_COMPARISON.md) · [逐项结果](../directions/qec/results/cat-axes-20261215/comparison.csv)
+
+## 反射波包的时间模式
+
+探测不分辨到达时间时，对所有分支的时间模式取偏迹，保留波包之间的复内积。先把每支归一会丢失不同损耗造成的权重变化。分别计算后，图 2b 达标点由逐支归一的 1 个变为条件存活的 2 个。两种处理都不改变图 2c 的损失概率。[原文对照](../directions/control/CPF_MODES_COMPARISON.md) · [逐项结果](../directions/control/results/cpf-modes-20261215/comparison.csv)
+
+## 传态增益与噪声的共同损耗
+
+从增益和噪声曲线的线宽分别反演损耗。增益触顶时只保留单侧约束。两组原文转换系数都无法让两幅图共用同一损耗。放开转换系数后的 701 个网格点没有找到共同带宽，网格间仍需检验。图 19 的实测点重算与理论预测分别记录。[原文对照](../directions/control/ZHANG_LOSS_COMPARISON.md) · [逐项结果](../directions/control/results/zhang-loss-20261215/comparison.csv)
+
+## 腔长效应和发射谱
+
+按守恒量分块时，稳态用相同激发荷的矩阵元，发射谱的回归初态需要相差一的分块。单独增加光子截断，检查各观测量是否收敛。诊断值 4.0 MHz 下图 5 在有限截断时 172 点全过，收敛后只有 161 点。保留正文的 4.2 MHz 和收敛解，避免用截断去配图。[原文对照](../directions/control/BOOZER_SCALING_COMPARISON.md) · [逐项结果](../directions/control/results/boozer-scaling-20261215/comparison.csv)
+
+## 固定压缩角的物理约束
+
+有限角度网格不能证明所有固定压缩态都失败。将两个频率的读出向量叠成矩阵 M，对投影方差使用 det(MVMᵀ) ≤ 两个对角元之积。用原图线宽以外另行约定的 3% 振幅容差，5,050 对频率给出的最紧 det V 上界为 0.685832，低于物理下界 1。这个判据要求输入功率与归一化固定。[原文对照](../directions/control/QND_FIXED_COMPARISON.md) · [逐项结果](../directions/control/results/qnd-fixed-20261215/comparison.csv)
+
+## 有损测量的可行态
+
+寻找最小值时，每个可行态只给出上界。先逐项检查单激发态归一化，发现原候选筛选和相位选择使用了未归一的振幅。总点击归一会消掉公因子，逐投影归一仍受影响。统一使用单位向量并加回归测试后，低于容差下限的项由 160 增至 176。其余 4 组还需要全局下界。[原文对照](../directions/control/W_LOSS_BOUNDS_COMPARISON.md) · [逐项结果](../directions/control/results/w-loss-bounds-20261215/comparison.csv)
+
 ## 只有一条噪声曲线偏离时，怎样查公式
 
 [干涉仪图 4](../directions/control/QND_OPTICS_COMPARISON.md)的纵轴是相对于固定参考频率的振幅。把当地 SQL 换算为 γ 处的 SQL 后，五条实线 195 点全部达标。固定角虚线在最低点附近接近原图，在两侧却系统偏高。将式 (52) 的双曲函数改写为压缩和反压缩两个方向上的方差投影，101 点结果一致，仍有 87 点超差。应保留这条差异。计算滤波参数时，初稿注释混淆了失谐的单位，已按式中各腔自身半宽更正。用两个边带的相位还原角度，按模 π 计算的最大差小于 10⁻¹⁵ rad。[分曲线结果](../directions/control/results/qnd-optics-20261215/metrics.json)

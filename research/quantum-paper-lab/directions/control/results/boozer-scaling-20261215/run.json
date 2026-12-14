@@ -1,0 +1,38 @@
+{
+  "experiment": {
+    "id": "control-boozer-scaling",
+    "direction": "control",
+    "script": "scripts/compare_boozer_scaling.py"
+  },
+  "status": "passed",
+  "exit_code": 0,
+  "elapsed_seconds": 5.07705275004264,
+  "command": [
+    "python3",
+    "-B",
+    "scripts/compare_boozer_scaling.py",
+    "--output",
+    "results/boozer-scaling-20261215/metrics.json"
+  ],
+  "additional_commands": [],
+  "timestamp_utc": "2026-12-14T17:27:29.940048+00:00",
+  "environment": {
+    "python": "3.11.15",
+    "machine": "arm64",
+    "packages": {
+      "numpy": "1.26.4",
+      "matplotlib": "3.7.2",
+      "scipy": "1.12.0"
+    }
+  },
+  "sha256": {
+    "scripts/compare_boozer_scaling.py": "49fadd6f8d809455aba028217457ca864a7878c1011e834188958553098014ea",
+    "tests/test_boozer_scaling.py": "23c71c5905ca74bf89dc54c4cac8c841b7ff775efb15a91344f85a50fc2060d0",
+    "scripts/boozer_laser.py": "9b845b5a37aed3285bb329638c9a3c02b5e3a05b435d400d9d4a368905a6ad01",
+    "scripts/boozer_scaling.py": "e8be32fbe4364f8b43ee657580f8afd4e6868ba15f9d174d68025c01c5002c37",
+    "scripts/boozer_curves.py": "4033edb6e4821c86a1d9089890a649e7eb62c25524e1d0a9309a90f911f56170",
+    "scripts/read_optics_curves.py": "51267d0cf4a3f6c56e0c1a180cab7fe6f045520978d744344698e931e4556eeb",
+    "results/boozer-scaling-20261215/protocol.md": "5ed0061968ad075dc2c2d524f11dfd6351b80a652c0e8a30c250349ca6ddfcd3",
+    "results/boozer-scaling-20261215/reference.csv": "53057f5278c8ca57069718db748e14c58a19d920f16389c2caa37f88423f2a43"
+  }
+}

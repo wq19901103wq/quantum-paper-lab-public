@@ -2998,6 +2998,90 @@
         "cavity-qed",
         "reproduction-methods"
       ]
+    },
+    {
+      "id": "mek-precision-comparison",
+      "path": "directions/qec/MEK_PRECISION_COMPARISON.md",
+      "title": "四比特码蒸馏表 I 的成本与错误率",
+      "category": "implementation",
+      "summary": "以百位十进制数复算十行，比较 506 种统一舍入规则，并用有理数检验共同初始错误率。",
+      "topic_ids": [
+        "noise-qec",
+        "reproduction-methods"
+      ]
+    },
+    {
+      "id": "cat-axes-comparison",
+      "path": "directions/qec/CAT_AXES_COMPARISON.md",
+      "title": "两层猫码的逻辑轴",
+      "category": "implementation",
+      "summary": "按注 [36] 比较六种统一轴和 20 个逐块等价类，保留全部综合征。",
+      "topic_ids": [
+        "noise-qec",
+        "reproduction-methods"
+      ]
+    },
+    {
+      "id": "cpf-modes-comparison",
+      "path": "directions/control/CPF_MODES_COMPARISON.md",
+      "title": "腔辅助光子门的时间模式",
+      "category": "implementation",
+      "summary": "对输出波包的时间模式取偏迹，比较条件存活与逐支归一的图 2b 保真度，并复算图 2c 和平均泄漏。",
+      "topic_ids": [
+        "kimble-lab",
+        "cavity-qed",
+        "quantum-networks",
+        "reproduction-methods"
+      ]
+    },
+    {
+      "id": "zhang-loss-comparison",
+      "path": "directions/control/ZHANG_LOSS_COMPARISON.md",
+      "title": "连续变量传态的共同损耗",
+      "category": "implementation",
+      "summary": "用图 8 的增益和图 10 的两支谱分别反演损耗，检验共同带宽并前推图 19。",
+      "topic_ids": [
+        "kimble-lab",
+        "quantum-networks",
+        "reproduction-methods"
+      ]
+    },
+    {
+      "id": "qnd-fixed-comparison",
+      "path": "directions/control/QND_FIXED_COMPARISON.md",
+      "title": "固定角压缩的物理约束",
+      "category": "implementation",
+      "summary": "比较图 4 的固定角虚线与式 (52)，遍历全部两点组合检验协方差的行列式下限。",
+      "topic_ids": [
+        "kimble-lab",
+        "quantum-squeezing",
+        "reproduction-methods"
+      ]
+    },
+    {
+      "id": "boozer-scaling-comparison",
+      "path": "directions/control/BOOZER_SCALING_COMPARISON.md",
+      "title": "单原子激光的腔长效应与发射谱",
+      "category": "implementation",
+      "summary": "按腔长缩放耦合与衰减，计算稳态和量子回归谱，对照图 2、4–6、9、11 的 22 个子图。",
+      "topic_ids": [
+        "kimble-lab",
+        "cavity-qed",
+        "reproduction-methods"
+      ]
+    },
+    {
+      "id": "w-loss-bounds-comparison",
+      "path": "directions/control/W_LOSS_BOUNDS_COMPARISON.md",
+      "title": "W 态损耗边界的可行态",
+      "category": "implementation",
+      "summary": "针对图 11、12 的 24 组损耗设置，展开完全可分和二分纯态，在 37 个点上逐一比较上界。",
+      "topic_ids": [
+        "kimble-lab",
+        "quantum-characterization",
+        "quantum-networks",
+        "reproduction-methods"
+      ]
     }
   ],
   "search_goal_groups": [
@@ -5914,13 +5998,19 @@
         "系统辨识"
       ],
       "document_ids": [
-        "w-state-comparison"
+        "w-state-comparison",
+        "w-loss-bounds-comparison"
       ],
       "relations": [
         {
           "catalog": "runs",
           "id": "control-w-state-loss",
           "reason": "计算四模单激发投影方差，比较完全可分、二分和有损测量边界，另以两组随机态和显式分块态检查适用区间。"
+        },
+        {
+          "catalog": "runs",
+          "id": "control-w-loss-bounds",
+          "reason": "针对图 11、12 的 24 组损耗设置，展开完全可分和二分纯态，在 37 个点上逐一比较上界。"
         }
       ]
     },
@@ -6458,7 +6548,9 @@
         "mek-comparison",
         "bdsw-hashing-comparison",
         "bdsw-five-comparison",
-        "cat-capacity-comparison"
+        "cat-capacity-comparison",
+        "mek-precision-comparison",
+        "cat-axes-comparison"
       ],
       "relations": [
         {
@@ -6640,6 +6732,16 @@
           "catalog": "runs",
           "id": "qec-bdsw-search",
           "reason": "数值最小化四态制备成本，按两种目标搜索五对纠错电路，逐码字、逐错误对核对恢复条件。"
+        },
+        {
+          "catalog": "runs",
+          "id": "qec-mek-precision",
+          "reason": "以百位十进制数复算十行，比较 506 种统一舍入规则，并用有理数检验共同初始错误率。"
+        },
+        {
+          "catalog": "runs",
+          "id": "qec-cat-axes",
+          "reason": "按注 [36] 比较六种统一轴和 20 个逐块等价类，保留全部综合征。"
         }
       ]
     },
@@ -7352,7 +7454,14 @@
         "w-state-comparison",
         "photonic-cpf-comparison",
         "qnd-optics-comparison",
-        "boozer-laser-comparison"
+        "boozer-laser-comparison",
+        "mek-precision-comparison",
+        "cat-axes-comparison",
+        "cpf-modes-comparison",
+        "zhang-loss-comparison",
+        "qnd-fixed-comparison",
+        "boozer-scaling-comparison",
+        "w-loss-bounds-comparison"
       ],
       "relations": [
         {
@@ -7694,6 +7803,41 @@
           "catalog": "runs",
           "id": "control-boozer-laser",
           "reason": "比较两种腔长的四能级稳态和半经典基线，扫描泵浦失谐，检验真空拉比分裂。"
+        },
+        {
+          "catalog": "runs",
+          "id": "qec-mek-precision",
+          "reason": "以百位十进制数复算十行，比较 506 种统一舍入规则，并用有理数检验共同初始错误率。"
+        },
+        {
+          "catalog": "runs",
+          "id": "qec-cat-axes",
+          "reason": "按注 [36] 比较六种统一轴和 20 个逐块等价类，保留全部综合征。"
+        },
+        {
+          "catalog": "runs",
+          "id": "control-cpf-modes",
+          "reason": "对输出波包的时间模式取偏迹，比较条件存活与逐支归一的图 2b 保真度，并复算图 2c 和平均泄漏。"
+        },
+        {
+          "catalog": "runs",
+          "id": "control-zhang-loss",
+          "reason": "用图 8 的增益和图 10 的两支谱分别反演损耗，检验共同带宽并前推图 19。"
+        },
+        {
+          "catalog": "runs",
+          "id": "control-qnd-fixed",
+          "reason": "比较图 4 的固定角虚线与式 (52)，遍历全部两点组合检验协方差的行列式下限。"
+        },
+        {
+          "catalog": "runs",
+          "id": "control-boozer-scaling",
+          "reason": "按腔长缩放耦合与衰减，计算稳态和量子回归谱，对照图 2、4–6、9、11 的 22 个子图。"
+        },
+        {
+          "catalog": "runs",
+          "id": "control-w-loss-bounds",
+          "reason": "针对图 11、12 的 24 组损耗设置，展开完全可分和二分纯态，在 37 个点上逐一比较上界。"
         }
       ]
     },
@@ -8239,7 +8383,12 @@
         "w-state-comparison",
         "photonic-cpf-comparison",
         "qnd-optics-comparison",
-        "boozer-laser-comparison"
+        "boozer-laser-comparison",
+        "cpf-modes-comparison",
+        "zhang-loss-comparison",
+        "qnd-fixed-comparison",
+        "boozer-scaling-comparison",
+        "w-loss-bounds-comparison"
       ],
       "relations": [
         {
@@ -9983,6 +10132,31 @@
           "catalog": "runs",
           "id": "control-boozer-laser",
           "reason": "比较两种腔长的四能级稳态和半经典基线，扫描泵浦失谐，检验真空拉比分裂。"
+        },
+        {
+          "catalog": "runs",
+          "id": "control-cpf-modes",
+          "reason": "对输出波包的时间模式取偏迹，比较条件存活与逐支归一的图 2b 保真度，并复算图 2c 和平均泄漏。"
+        },
+        {
+          "catalog": "runs",
+          "id": "control-zhang-loss",
+          "reason": "用图 8 的增益和图 10 的两支谱分别反演损耗，检验共同带宽并前推图 19。"
+        },
+        {
+          "catalog": "runs",
+          "id": "control-qnd-fixed",
+          "reason": "比较图 4 的固定角虚线与式 (52)，遍历全部两点组合检验协方差的行列式下限。"
+        },
+        {
+          "catalog": "runs",
+          "id": "control-boozer-scaling",
+          "reason": "按腔长缩放耦合与衰减，计算稳态和量子回归谱，对照图 2、4–6、9、11 的 22 个子图。"
+        },
+        {
+          "catalog": "runs",
+          "id": "control-w-loss-bounds",
+          "reason": "针对图 11、12 的 24 组损耗设置，展开完全可分和二分纯态，在 37 个点上逐一比较上界。"
         }
       ]
     },
@@ -10022,7 +10196,9 @@
         "kimble-conditional-phase-shifts-1995",
         "kimble-fulltext-status",
         "photonic-cpf-comparison",
-        "boozer-laser-comparison"
+        "boozer-laser-comparison",
+        "cpf-modes-comparison",
+        "boozer-scaling-comparison"
       ],
       "relations": [
         {
@@ -10139,6 +10315,16 @@
           "catalog": "runs",
           "id": "control-boozer-laser",
           "reason": "比较两种腔长的四能级稳态和半经典基线，扫描泵浦失谐，检验真空拉比分裂。"
+        },
+        {
+          "catalog": "runs",
+          "id": "control-cpf-modes",
+          "reason": "对输出波包的时间模式取偏迹，比较条件存活与逐支归一的图 2b 保真度，并复算图 2c 和平均泄漏。"
+        },
+        {
+          "catalog": "runs",
+          "id": "control-boozer-scaling",
+          "reason": "按腔长缩放耦合与衰减，计算稳态和量子回归谱，对照图 2、4–6、9、11 的 22 个子图。"
         }
       ]
     },
@@ -10191,7 +10377,10 @@
         "duan-comparison",
         "neutral-gates-comparison",
         "w-state-comparison",
-        "photonic-cpf-comparison"
+        "photonic-cpf-comparison",
+        "cpf-modes-comparison",
+        "zhang-loss-comparison",
+        "w-loss-bounds-comparison"
       ],
       "relations": [
         {
@@ -10398,6 +10587,21 @@
           "catalog": "runs",
           "id": "control-cpf-gate",
           "reason": "核对三次反射的理想相位与原子复位，分别用时域方程、时间分箱和频域传递函数计算一次反射的时延、波包失配与损失。"
+        },
+        {
+          "catalog": "runs",
+          "id": "control-cpf-modes",
+          "reason": "对输出波包的时间模式取偏迹，比较条件存活与逐支归一的图 2b 保真度，并复算图 2c 和平均泄漏。"
+        },
+        {
+          "catalog": "runs",
+          "id": "control-zhang-loss",
+          "reason": "用图 8 的增益和图 10 的两支谱分别反演损耗，检验共同带宽并前推图 19。"
+        },
+        {
+          "catalog": "runs",
+          "id": "control-w-loss-bounds",
+          "reason": "针对图 11、12 的 24 组损耗设置，展开完全可分和二分纯态，在 37 个点上逐一比较上界。"
         }
       ]
     },
@@ -10794,7 +10998,8 @@
         "dense-coding-comparison",
         "broadband-comparison",
         "domains-comparison",
-        "qnd-optics-comparison"
+        "qnd-optics-comparison",
+        "qnd-fixed-comparison"
       ],
       "relations": [
         {
@@ -10911,6 +11116,11 @@
           "catalog": "runs",
           "id": "control-qnd-optics",
           "reason": "比较四种方案的功率与最低幅度，对照原图量子噪声谱、两腔失谐和半宽，用上下边带相位还原滤波角。"
+        },
+        {
+          "catalog": "runs",
+          "id": "control-qnd-fixed",
+          "reason": "比较图 4 的固定角虚线与式 (52)，遍历全部两点组合检验协方差的行列式下限。"
         }
       ]
     },
@@ -14013,7 +14223,8 @@
         "kimble-lab",
         "kimble-w-state-verification-2009",
         "kimble-reading-index",
-        "w-state-comparison"
+        "w-state-comparison",
+        "w-loss-bounds-comparison"
       ],
       "related_source_ids": [
         "kimble-author-feed"
@@ -15517,7 +15728,8 @@
         "kimble-lab",
         "kimble-one-atom-laser-theory-2004",
         "kimble-reading-index",
-        "boozer-laser-comparison"
+        "boozer-laser-comparison",
+        "boozer-scaling-comparison"
       ],
       "related_source_ids": [
         "kimble-author-feed",
@@ -15713,7 +15925,8 @@
         "kimble-lab",
         "kimble-photonic-gate-2004",
         "kimble-reading-index",
-        "photonic-cpf-comparison"
+        "photonic-cpf-comparison",
+        "cpf-modes-comparison"
       ],
       "related_source_ids": [
         "kimble-author-feed"
@@ -16060,7 +16273,8 @@
       "document_ids": [
         "kimble-bibliography",
         "kimble-lab",
-        "zhang-teleport-comparison"
+        "zhang-teleport-comparison",
+        "zhang-loss-comparison"
       ],
       "related_source_ids": [
         "kimble-author-feed"
@@ -16348,7 +16562,8 @@
         "kimble-reading-index",
         "kimble-visual-guide",
         "kimble-resources",
-        "qnd-optics-comparison"
+        "qnd-optics-comparison",
+        "qnd-fixed-comparison"
       ],
       "related_source_ids": [
         "kimble-author-feed"
@@ -23778,7 +23993,8 @@
       "read_scope": "选读第 III–V 节，表 I 和图 4–7，核对同版源包。",
       "paper_id": "arxiv:1204.4221",
       "document_ids": [
-        "mek-comparison"
+        "mek-comparison",
+        "mek-precision-comparison"
       ],
       "version": "arXiv:1204.4221v1，2012-04-18",
       "reading_level": "selected-sections",
@@ -23830,7 +24046,8 @@
       "read_scope": "选读第 17–20、24、25、30、31 页，式 (38)–(43)、短码随机搜索、表 I、图 8、9 和注 [36]，对照同版源包。",
       "paper_id": "arxiv:quant-ph/9706061",
       "document_ids": [
-        "cat-capacity-comparison"
+        "cat-capacity-comparison",
+        "cat-axes-comparison"
       ],
       "version": "arXiv:quant-ph/9706061v3，1998-11-03",
       "reading_level": "selected-sections",

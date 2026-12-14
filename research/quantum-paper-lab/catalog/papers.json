@@ -4281,7 +4281,7 @@
       "code": [],
       "author_code_status": "not_confirmed",
       "reusable_part": "枚举两种电路的错误模式，对照表 I 和图 5–7，再搜索所有不超过五轮的排列。",
-      "missing_conditions": "表 I 的三行超差。放开操作顺序后有六段目标能进一步降低成本。",
+      "missing_conditions": "表 I 的三行超差。放开操作顺序后有六段目标能进一步降低成本。无中间舍入时，改变初始错误率无法同时修正成本和错误率。",
       "comparison_notes": "以不蒸馏和纯十五进一分别作阈值与成本基线，区分原图列出的序列和放开顺序的搜索。",
       "sources": [
         {
@@ -4300,12 +4300,14 @@
         }
       ],
       "document_ids": [
-        "mek-comparison"
+        "mek-comparison",
+        "mek-precision-comparison"
       ],
       "experiments": [
-        "qec-mek"
+        "qec-mek",
+        "qec-mek-precision"
       ],
-      "implementation_summary": "图 5、6 的 1,638 个顶点和图 7 的成本与切换点均符合原图。表 I 有 7/10 行完全符合。"
+      "implementation_summary": "图 5、6 的 1,638 个顶点和图 7 的成本与切换点均符合原图。表 I 有 7/10 行完全符合。表 I 仍为 7/10 行达标，506 种规则最多通过 7 行。"
     },
     {
       "id": "doi:10.1103/PhysRevA.67.033802",
@@ -4330,7 +4332,7 @@
       "code": [],
       "author_code_status": "not_confirmed",
       "reusable_part": "从光学参数计算单位增益下的方差和保真度，分别比较 Bob 输出与 Victor 探测结果。对照图 2–5 的压缩量、光学可见度及相位涨落曲线，比较第 IV D 节两种压缩量回推方法。用图 7 的损耗估算图 8、10，按式 (4) 对照图 15，并由图 10 和图 18 回推图 19。",
-      "missing_conditions": "图 8、10 缺逐点损耗，图 19 两组预测无法在同一条件下吻合。压缩量回推的传递函数未明列。频率相关通道增益和 EOM 串扰尚未完成。",
+      "missing_conditions": "图 8、10 缺逐点损耗，图 19 两组预测无法在同一条件下吻合。压缩量回推的传递函数未明列。频率相关通道增益和 EOM 串扰尚未完成。放开转换系数后，有限网格不能排除所有连续取值。图 19 理论三角仍未吻合。",
       "comparison_notes": "原文经典基线为无纠缠传态。分开报告理论预测和实验汇总值的换算。",
       "sources": [
         {
@@ -4356,14 +4358,16 @@
         }
       ],
       "document_ids": [
-        "zhang-teleport-comparison"
+        "zhang-teleport-comparison",
+        "zhang-loss-comparison"
       ],
       "experiments": [
         "control-zhang-teleport",
         "control-zhang-curves",
-        "control-zhang-pump"
+        "control-zhang-pump",
+        "control-zhang-loss"
       ],
-      "implementation_summary": "给定压缩和反压缩量，Bob 输出保真度 0.686184、噪声 2.82094 dB 均与第 IV D 节一致。图 2–5 首轮有 13/15 条理论曲线全线落在半线宽内。理想探测时保留正文的 99% 功率反射率，全部 7,111 个顶点通过。图 15 首轮通过 11/189 点，统一使用探测前增益后通过 189/189 点。"
+      "implementation_summary": "给定压缩和反压缩量，Bob 输出保真度 0.686184、噪声 2.82094 dB 均与第 IV D 节一致。图 2–5 首轮有 13/15 条理论曲线全线落在半线宽内。理想探测时保留正文的 99% 功率反射率，全部 7,111 个顶点通过。图 15 首轮通过 11/189 点，统一使用探测前增益后通过 189/189 点。130 mW 时，两组原文转换系数下的图 8 损耗区间均与图 10 不相交。"
     },
     {
       "id": "arxiv:quant-ph/9604024",
@@ -4437,7 +4441,7 @@
       "code": [],
       "author_code_status": "not_confirmed",
       "reusable_part": "保留内层综合征，计算可达率与零率阈值，核对表 I、注 [36]、图 8 和图 9。按相同的信道和输入比较短稳定子码的阈值、条件熵和每比特传输率，并从物理错误复算注 [36]。",
-      "missing_conditions": "注 [36] 内 3 外 5 的阈值超差。图 8 有 245/1,259 点在半线宽外。原文未列搜索分布、预算、种子和取点。",
+      "missing_conditions": "注 [36] 内 3 外 5 的阈值超差。图 8 有 245/1,259 点在半线宽外。原文未列搜索分布、预算、种子和取点。固定的逐块 Clifford 操作无法消除这个差距，未覆盖自适应操作。",
       "comparison_notes": "以直接 hashing 为基线。报告可达率下界，分开比较临界保真度和固定输入保真度下的传输率。",
       "sources": [
         {
@@ -4456,13 +4460,15 @@
         }
       ],
       "document_ids": [
-        "cat-capacity-comparison"
+        "cat-capacity-comparison",
+        "cat-axes-comparison"
       ],
       "experiments": [
         "qec-cat-capacity",
-        "qec-cat-search"
+        "qec-cat-search",
+        "qec-cat-axes"
       ],
-      "implementation_summary": "表 I 的 15 行和图 9 的 43 项全部吻合，内 5 外 5 阈值为 0.809438577。五比特以内穷举所得最低阈值为 0.809643912，来自五比特猫码。本地随机抽样命中 56 组中的 55 组，漏掉最低阈值组。"
+      "implementation_summary": "表 I 的 15 行和图 9 的 43 项全部吻合，内 5 外 5 阈值为 0.809438577。五比特以内穷举所得最低阈值为 0.809643912，来自五比特猫码。本地随机抽样命中 56 组中的 55 组，漏掉最低阈值组。表 I 的 15 项仍达标。内 3 外 5 的最近阈值为 0.810918641421，原文为 0.81112。"
     },
     {
       "id": "arxiv:quant-ph/0702139",
@@ -4792,7 +4798,7 @@
       "code": [],
       "author_code_status": "not_confirmed",
       "reusable_part": "计算四模单激发投影方差，比较完全可分、二分和有损测量边界，另以两组随机态和显式分块态检查适用区间。",
-      "missing_conditions": "图 11、12 有损虚线有 23 个点超差。原文未指明单路衰减位置，24 组设定均无法同时对齐两图。有限实振幅搜索不保证全局最小，原文未提供散点分布和种子。",
+      "missing_conditions": "图 11、12 有损虚线有 23 个点超差。原文未指明单路衰减位置，24 组设定均无法同时对齐两图。有限复振幅搜索不保证全局最小，原文未提供散点分布和种子。另外 4 组没有发现这类反例，仍缺全局下界。",
       "comparison_notes": "同横坐标逐点比较，保留第一级之后首臂衰减、按总点击归一的主结果。另列位置和归一约定的影响。无训练或择优。",
       "sources": [
         {
@@ -4811,12 +4817,14 @@
         }
       ],
       "document_ids": [
-        "w-state-comparison"
+        "w-state-comparison",
+        "w-loss-bounds-comparison"
       ],
       "experiments": [
-        "control-w-state-loss"
+        "control-w-state-loss",
+        "control-w-loss-bounds"
       ],
-      "implementation_summary": "图 2 三个极值吻合，图 3–12 的 311 个边界读数有 288 个达标，图 3–10 全部取点在容差内。"
+      "implementation_summary": "图 2 三个极值吻合，图 3–12 的 311 个边界读数有 288 个达标，图 3–10 全部取点在容差内。888 项中有 176 项的可行值低于原图容差下限，涉及 20 组测量设置。"
     },
     {
       "id": "doi:10.1103/PhysRevLett.92.127902",
@@ -4838,7 +4846,7 @@
       "code": [],
       "author_code_status": "not_confirmed",
       "reusable_part": "核对三次反射的理想相位与原子复位，分别用时域方程、时间分箱和频域传递函数计算一次反射的时延、波包失配与损失。",
-      "missing_conditions": "原文未列出实现中的衰减和归一细节。实验参数下的平均损失为 3.11808%，原文约 0.8%。事后改用四分之一衰减率可对齐图 2c，图 2b 仍有四点超差。",
+      "missing_conditions": "原文未列出实现中的衰减和归一细节。实验参数下的平均损失为 3.11808%，原文约 0.8%。事后改用四分之一衰减率可对齐图 2c，图 2b 仍有四点超差。对时间模式取偏迹后，原衰减约定下图 2c 仍为 0/5。",
       "comparison_notes": "按预印本哈密顿量中相对衰减率计算，另列激发态振幅半衰减率。对照图 2c 的圆点，经验拟合单列。无训练和择优。",
       "sources": [
         {
@@ -4850,12 +4858,14 @@
         }
       ],
       "document_ids": [
-        "photonic-cpf-comparison"
+        "photonic-cpf-comparison",
+        "cpf-modes-comparison"
       ],
       "experiments": [
-        "control-cpf-gate"
+        "control-cpf-gate",
+        "control-cpf-modes"
       ],
-      "implementation_summary": "式 (1) 四组输入和图 2a 三项时间读数达标，图 2b 保真度为 1/5，图 2c 损失概率为 0/5。"
+      "implementation_summary": "式 (1) 四组输入和图 2a 三项时间读数达标，图 2b 保真度为 1/5，图 2c 损失概率为 0/5。图 2b 按条件存活归一有 2/5 点达标，逐支归一有 1/5 点达标。"
     },
     {
       "id": "doi:10.1103/PhysRevD.65.022002",
@@ -4880,7 +4890,7 @@
       "code": [],
       "author_code_status": "not_confirmed",
       "reusable_part": "比较四种方案的功率与最低幅度，对照原图量子噪声谱、两腔失谐和半宽，用上下边带相位还原滤波角。",
-      "missing_conditions": "图 4 固定角虚线只有 14/101 点达标。按式 (52) 和主轴投影计算得出一致的结果，未确定原图与公式差距的原因。",
+      "missing_conditions": "图 4 只有 14/101 个虚线顶点满足 3% 的要求，尚未确定原图的作图条件。",
       "comparison_notes": "按表 II 取有效损失 0.01，图 4 用无损条件。区分当地 SQL 和固定频率的 SQL。无训练和择优。",
       "sources": [
         {
@@ -4892,12 +4902,14 @@
         }
       ],
       "document_ids": [
-        "qnd-optics-comparison"
+        "qnd-optics-comparison",
+        "qnd-fixed-comparison"
       ],
       "experiments": [
-        "control-qnd-optics"
+        "control-qnd-optics",
+        "control-qnd-fixed"
       ],
-      "implementation_summary": "表 II 四行达标，五幅图共 1,173/1,260 点达标。图 10 和图 12–14 所比曲线全部达标。"
+      "implementation_summary": "表 II 四行达标，五幅图共 1,173/1,260 点达标。图 10 和图 12–14 所比曲线全部达标。固定功率与归一化时，任意固定物理协方差的最大振幅相对偏差至少为 13.1834%。"
     },
     {
       "id": "doi:10.1103/PhysRevA.70.023814",
@@ -4922,7 +4934,7 @@
       "code": [],
       "author_code_status": "not_confirmed",
       "reusable_part": "比较两种腔长的四能级稳态和半经典基线，扫描泵浦失谐，检验真空拉比分裂。",
-      "missing_conditions": "改用 4.0 MHz 后图 7、8 的 244 点全部达标，图 10 还需让腔与原子同向平移才达标。原文未确认这组条件。其他腔长、发射频谱和多能级仿真尚未覆盖。",
+      "missing_conditions": "改用 4.0 MHz 后图 7、8 的 244 点全部达标，图 10 还需让腔与原子同向平移才达标。原文未确认这组条件。图 5 的有限截断能减小差距，收敛结果仍超差。图 12–14 的多能级模型尚未完成。",
       "comparison_notes": "以正文 4.2 MHz 为主，图 1 确定回泵跃迁。半经典曲线结束后停止对比。无训练和择优。",
       "sources": [
         {
@@ -4934,12 +4946,14 @@
         }
       ],
       "document_ids": [
-        "boozer-laser-comparison"
+        "boozer-laser-comparison",
+        "boozer-scaling-comparison"
       ],
       "experiments": [
-        "control-boozer-laser"
+        "control-boozer-laser",
+        "control-boozer-scaling"
       ],
-      "implementation_summary": "正文参数下图 7、8 有 192/244 点达标，四能级布居全部吻合。图 10 直接按式 (1) 有 12/57 点达标。"
+      "implementation_summary": "正文参数下图 7、8 有 192/244 点达标，四能级布居全部吻合。图 10 直接按式 (1) 有 12/57 点达标。正文 4.2 MHz 下新增 1,145/1,351 点达标，图 11 发射谱为 205/213。"
     }
   ]
 }

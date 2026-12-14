@@ -155,7 +155,7 @@ def convergence(i3, f=1.0, nmax=8):
     return {key: abs(a[key]-b[key]) for key in METRICS}
 
 
-def semiclassical_state(i3, f=1.0, *, kappa_mhz=4.2):
+def semiclassical_state(i3, f=1.0, *, kappa_mhz=4.2, i4=3.):
     """Solve the 4x4 atomic steady state and real-alpha field balance.
 
     Nonzero lasing branch when small-signal gain exceeds loss, else zero.
@@ -167,7 +167,7 @@ def semiclassical_state(i3, f=1.0, *, kappa_mhz=4.2):
     target = kappa/g**2
     def atom(x):
         h = [[0j]*4 for _ in range(4)]
-        for i, j, v in ((0, 2, math.sqrt(i3)), (1, 3, math.sqrt(3)), (1, 2, x)):
+        for i, j, v in ((0, 2, math.sqrt(i3)), (1, 3, math.sqrt(i4)), (1, 2, x)):
             h[i][j] = h[j][i] = v
         return _stationary(h, [{s: (t, complex(math.sqrt(r)))} for t, s, r in RATES], [0]*4)
     def gain(x):

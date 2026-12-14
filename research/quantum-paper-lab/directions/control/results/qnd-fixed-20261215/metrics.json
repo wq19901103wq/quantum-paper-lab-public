@@ -1,0 +1,152 @@
+{
+  "subject": "Fig. 4 fixed-angle (dashed) curve, gr-qc/0008026v2",
+  "protocol": {
+    "p": 1.0,
+    "s": 0.1,
+    "tolerance_amplitude": 0.03,
+    "power_bounds": [
+      0.9409,
+      1.0609
+    ],
+    "unit": "amplitude sqrt(Sh)/h_SQL after the Fig. 4 /x division",
+    "covariance_units": "vacuum input = [[1,0],[0,1]] (so vacuum noise W=(1/K+K)/2)",
+    "selection": "all 101 PDF-polyline vertices of the 'fixed' curve",
+    "model": "W=(aK^2-2gK+b)/(2K), physical means a>0, b>0, ab-g^2>=1"
+  },
+  "point_count": 101,
+  "eq52": {
+    "model": "implemented Eq. (52) multiplier, s=0.1, lambda=-pi/4 in paper, +pi/4 in cov_from_squeeze in vacuum units",
+    "max_rel_error": 0.27476780850271076,
+    "passed_within_3pct": 14,
+    "worst_point": {
+      "x": 1.405444196756429,
+      "paper": 1.0183809458639552,
+      "model": 1.298199246579912,
+      "rel_error": 0.27476780850271076
+    }
+  },
+  "quadratic_in_K": {
+    "statement": "A^2 * 2K x^2 is exactly a quadratic in K for any fixed covariance; verified for the Eq-52 model",
+    "max_abs_consistency_deviation": 2.6645352591003757e-15,
+    "quadratic_fit_to_paper_targets": {
+      "a": 3.6115788868715875,
+      "b": 3.4812081144405673,
+      "g": -1.8300854480472535,
+      "max_abs_residual": 114.60400050048395,
+      "rms_residual": 15.318071737476751,
+      "rel_max_residual_to_max_target": 0.3510388265041245
+    }
+  },
+  "determinant": {
+    "physical_minimum": 1.0,
+    "eq52_value": 0.9999999999999964,
+    "pair_bound": {
+      "upper": 0.6858316364954745,
+      "excluded": true,
+      "necessary_max_error": 0.1318342870673035,
+      "witnesses": [
+        {
+          "x": 0.9654223685047875,
+          "paper": 0.36123620897250364,
+          "K": 1.110654778289353,
+          "R": 0.2701632990205576
+        },
+        {
+          "x": 1.2103955227432668,
+          "paper": 0.6565248498010602,
+          "K": 0.5537941399633434,
+          "R": 0.6994155870550789
+        }
+      ]
+    },
+    "anchors": [
+      {
+        "x": 10.07002096446341,
+        "y": 9.486871041672371,
+        "K": 0.00019259575819570318,
+        "R2Kxy2": 3.5154704933718826
+      },
+      {
+        "x": 1.000992789698378,
+        "y": 0.32039855427487013,
+        "K": 0.997027044059233,
+        "R2Kxy2": 0.20510673822625558
+      },
+      {
+        "x": 0.4043694847288479,
+        "y": 9.744919364187895,
+        "K": 10.51238793697597,
+        "R2Kxy2": 326.4710107476884
+      }
+    ],
+    "implied_quadratic_through_anchors": {
+      "a": 3.5776745255075366,
+      "b": 3.5167970764714287,
+      "g": 3.44430173101379,
+      "det": 0.7187408976066223,
+      "max_abs_residual_all_points": 3.458452449782939,
+      "rms_residual_all_points": 0.44115055090796834,
+      "note": "Interpolation only. The pair bound tests feasibility."
+    }
+  },
+  "reading_baseline": {
+    "SQL": 0.0001574095512314096,
+    "conv": 0.029001384100703936,
+    "si": 0.023808917421027115,
+    "vo": 0.0002176343781251293,
+    "sv": 0.00019154896622902774
+  },
+  "numerical_candidates": {
+    "pure_squeeze": {
+      "R": 1.0157515703364581,
+      "lambda": 0.789780744688106,
+      "a": 3.911183535056956,
+      "b": 3.845494726364613,
+      "g": 3.7470569328348384,
+      "max_rel_error": 0.13495738589013948,
+      "within_tolerance": false
+    },
+    "physical_covariance": {
+      "a": 3.911183535056956,
+      "b": 3.845494726364613,
+      "g": 3.7470569328348384,
+      "det": 1.0,
+      "max_rel_error": 0.13495738589013948,
+      "within_tolerance": false,
+      "worst_point": {
+        "x": 1.107095731200611,
+        "paper": 0.4425766589110432,
+        "model": 0.5023056478536695,
+        "rel_error": 0.13495738589013948
+      }
+    },
+    "angle_fixed_s": {
+      "lambda": 0.7947812119892796,
+      "a": 5.142886728904247,
+      "b": 4.957113271095751,
+      "g": 4.949128413730388,
+      "max_rel_error": 0.25293518333875337,
+      "within_tolerance": false
+    },
+    "scale_factor": {
+      "factor": 0.8849339889640278,
+      "max_rel_error": 0.12808536178123578,
+      "within_tolerance": false,
+      "implied_det": 0.613258397813678
+    }
+  },
+  "conclusion": {
+    "fixed_covariance_excluded": true,
+    "criterion": "det(V) >= 1 is necessary. An upper bound below 1 rules it out."
+  },
+  "sources": {
+    "paper": "Phys. Rev. D 65, 022002 (2002)",
+    "arxiv": "https://arxiv.org/abs/gr-qc/0008026v2",
+    "doi": "https://doi.org/10.1103/PhysRevD.65.022002",
+    "reference_csv": "results/qnd-optics-20261215/reference.csv"
+  },
+  "rerun": [
+    "python3 -B scripts/qnd_fixed.py --output out/metrics.json",
+    "python3 -B -m unittest discover -s tests -p test_qnd_fixed.py"
+  ]
+}

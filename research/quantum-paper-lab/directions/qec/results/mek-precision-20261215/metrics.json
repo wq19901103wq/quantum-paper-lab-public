@@ -1,0 +1,6720 @@
+{
+  "protocol": {
+    "model": "A=10->2 four-qubit code, B=15->1; exact polynomial channels; per-round conditional single-output error; large-batch grouping; cost=(inputs/outputs)/accept per round (5/accept for A, 15/accept for B).",
+    "p": "0.01",
+    "tolerances": {
+      "cost": "0.05",
+      "error_display": "round half up to one significant figure",
+      "factor": "half of last printed digit"
+    },
+    "baseline": "shortest pure-B prefix with error <= row error, under the same hypothesis",
+    "selection": "Table I fixed 10 rows, arXiv 1204.4221v1",
+    "monotone_domain": [
+      "0.000001",
+      "0.06"
+    ]
+  },
+  "reference": {
+    "passed": 7,
+    "failed": [
+      "AA",
+      "AAA",
+      "AAAA"
+    ]
+  },
+  "grid": {
+    "max_hits": 7,
+    "best": [
+      {
+        "label": "accept/ceil/sig/10",
+        "passed": [
+          "A",
+          "B",
+          "BA",
+          "BB",
+          "BAA",
+          "BBA",
+          "BAAA"
+        ],
+        "count": 7
+      },
+      {
+        "label": "accept/ceil/sig/11",
+        "passed": [
+          "A",
+          "B",
+          "BA",
+          "BB",
+          "BAA",
+          "BBA",
+          "BAAA"
+        ],
+        "count": 7
+      },
+      {
+        "label": "accept/ceil/sig/12",
+        "passed": [
+          "A",
+          "B",
+          "BA",
+          "BB",
+          "BAA",
+          "BBA",
+          "BAAA"
+        ],
+        "count": 7
+      },
+      {
+        "label": "accept/ceil/sig/13",
+        "passed": [
+          "A",
+          "B",
+          "BA",
+          "BB",
+          "BAA",
+          "BBA",
+          "BAAA"
+        ],
+        "count": 7
+      },
+      {
+        "label": "accept/ceil/sig/14",
+        "passed": [
+          "A",
+          "B",
+          "BA",
+          "BB",
+          "BAA",
+          "BBA",
+          "BAAA"
+        ],
+        "count": 7
+      },
+      {
+        "label": "accept/ceil/sig/15",
+        "passed": [
+          "A",
+          "B",
+          "BA",
+          "BB",
+          "BAA",
+          "BBA",
+          "BAAA"
+        ],
+        "count": 7
+      },
+      {
+        "label": "accept/ceil/sig/16",
+        "passed": [
+          "A",
+          "B",
+          "BA",
+          "BB",
+          "BAA",
+          "BBA",
+          "BAAA"
+        ],
+        "count": 7
+      },
+      {
+        "label": "accept/ceil/sig/17",
+        "passed": [
+          "A",
+          "B",
+          "BA",
+          "BB",
+          "BAA",
+          "BBA",
+          "BAAA"
+        ],
+        "count": 7
+      },
+      {
+        "label": "accept/ceil/sig/5",
+        "passed": [
+          "A",
+          "B",
+          "BA",
+          "BB",
+          "BAA",
+          "BBA",
+          "BAAA"
+        ],
+        "count": 7
+      },
+      {
+        "label": "accept/ceil/sig/6",
+        "passed": [
+          "A",
+          "B",
+          "BA",
+          "BB",
+          "BAA",
+          "BBA",
+          "BAAA"
+        ],
+        "count": 7
+      },
+      {
+        "label": "accept/ceil/sig/7",
+        "passed": [
+          "A",
+          "B",
+          "BA",
+          "BB",
+          "BAA",
+          "BBA",
+          "BAAA"
+        ],
+        "count": 7
+      },
+      {
+        "label": "accept/ceil/sig/8",
+        "passed": [
+          "A",
+          "B",
+          "BA",
+          "BB",
+          "BAA",
+          "BBA",
+          "BAAA"
+        ],
+        "count": 7
+      }
+    ],
+    "total": 506,
+    "perfect": [],
+    "all": [
+      {
+        "label": "accept/half_up/sig/1",
+        "passed": [],
+        "count": 0
+      },
+      {
+        "label": "accept/half_up/sig/2",
+        "passed": [
+          "A",
+          "B",
+          "BA"
+        ],
+        "count": 3
+      },
+      {
+        "label": "accept/half_up/sig/3",
+        "passed": [
+          "A",
+          "B",
+          "BA"
+        ],
+        "count": 3
+      },
+      {
+        "label": "accept/half_up/sig/4",
+        "passed": [
+          "A",
+          "B",
+          "BA",
+          "BB",
+          "BAA"
+        ],
+        "count": 5
+      },
+      {
+        "label": "accept/half_up/sig/5",
+        "passed": [
+          "A",
+          "B",
+          "BA",
+          "BB",
+          "BAA",
+          "BBA",
+          "BAAA"
+        ],
+        "count": 7
+      },
+      {
+        "label": "accept/half_up/sig/6",
+        "passed": [
+          "A",
+          "B",
+          "BA",
+          "BB",
+          "BAA",
+          "BBA",
+          "BAAA"
+        ],
+        "count": 7
+      },
+      {
+        "label": "accept/half_up/sig/7",
+        "passed": [
+          "A",
+          "B",
+          "BA",
+          "BB",
+          "BAA",
+          "BBA",
+          "BAAA"
+        ],
+        "count": 7
+      },
+      {
+        "label": "accept/half_up/sig/8",
+        "passed": [
+          "A",
+          "B",
+          "BA",
+          "BB",
+          "BAA",
+          "BBA",
+          "BAAA"
+        ],
+        "count": 7
+      },
+      {
+        "label": "accept/half_up/sig/9",
+        "passed": [
+          "A",
+          "B",
+          "BA",
+          "BB",
+          "BAA",
+          "BBA",
+          "BAAA"
+        ],
+        "count": 7
+      },
+      {
+        "label": "accept/half_up/sig/10",
+        "passed": [
+          "A",
+          "B",
+          "BA",
+          "BB",
+          "BAA",
+          "BBA",
+          "BAAA"
+        ],
+        "count": 7
+      },
+      {
+        "label": "accept/half_up/sig/11",
+        "passed": [
+          "A",
+          "B",
+          "BA",
+          "BB",
+          "BAA",
+          "BBA",
+          "BAAA"
+        ],
+        "count": 7
+      },
+      {
+        "label": "accept/half_up/sig/12",
+        "passed": [
+          "A",
+          "B",
+          "BA",
+          "BB",
+          "BAA",
+          "BBA",
+          "BAAA"
+        ],
+        "count": 7
+      },
+      {
+        "label": "accept/half_up/sig/13",
+        "passed": [
+          "A",
+          "B",
+          "BA",
+          "BB",
+          "BAA",
+          "BBA",
+          "BAAA"
+        ],
+        "count": 7
+      },
+      {
+        "label": "accept/half_up/sig/14",
+        "passed": [
+          "A",
+          "B",
+          "BA",
+          "BB",
+          "BAA",
+          "BBA",
+          "BAAA"
+        ],
+        "count": 7
+      },
+      {
+        "label": "accept/half_up/sig/15",
+        "passed": [
+          "A",
+          "B",
+          "BA",
+          "BB",
+          "BAA",
+          "BBA",
+          "BAAA"
+        ],
+        "count": 7
+      },
+      {
+        "label": "accept/half_up/sig/16",
+        "passed": [
+          "A",
+          "B",
+          "BA",
+          "BB",
+          "BAA",
+          "BBA",
+          "BAAA"
+        ],
+        "count": 7
+      },
+      {
+        "label": "accept/half_up/sig/17",
+        "passed": [
+          "A",
+          "B",
+          "BA",
+          "BB",
+          "BAA",
+          "BBA",
+          "BAAA"
+        ],
+        "count": 7
+      },
+      {
+        "label": "accept/half_even/sig/1",
+        "passed": [],
+        "count": 0
+      },
+      {
+        "label": "accept/half_even/sig/2",
+        "passed": [
+          "A",
+          "B",
+          "BA"
+        ],
+        "count": 3
+      },
+      {
+        "label": "accept/half_even/sig/3",
+        "passed": [
+          "A",
+          "B",
+          "BA"
+        ],
+        "count": 3
+      },
+      {
+        "label": "accept/half_even/sig/4",
+        "passed": [
+          "A",
+          "B",
+          "BA",
+          "BB",
+          "BAA"
+        ],
+        "count": 5
+      },
+      {
+        "label": "accept/half_even/sig/5",
+        "passed": [
+          "A",
+          "B",
+          "BA",
+          "BB",
+          "BAA",
+          "BBA",
+          "BAAA"
+        ],
+        "count": 7
+      },
+      {
+        "label": "accept/half_even/sig/6",
+        "passed": [
+          "A",
+          "B",
+          "BA",
+          "BB",
+          "BAA",
+          "BBA",
+          "BAAA"
+        ],
+        "count": 7
+      },
+      {
+        "label": "accept/half_even/sig/7",
+        "passed": [
+          "A",
+          "B",
+          "BA",
+          "BB",
+          "BAA",
+          "BBA",
+          "BAAA"
+        ],
+        "count": 7
+      },
+      {
+        "label": "accept/half_even/sig/8",
+        "passed": [
+          "A",
+          "B",
+          "BA",
+          "BB",
+          "BAA",
+          "BBA",
+          "BAAA"
+        ],
+        "count": 7
+      },
+      {
+        "label": "accept/half_even/sig/9",
+        "passed": [
+          "A",
+          "B",
+          "BA",
+          "BB",
+          "BAA",
+          "BBA",
+          "BAAA"
+        ],
+        "count": 7
+      },
+      {
+        "label": "accept/half_even/sig/10",
+        "passed": [
+          "A",
+          "B",
+          "BA",
+          "BB",
+          "BAA",
+          "BBA",
+          "BAAA"
+        ],
+        "count": 7
+      },
+      {
+        "label": "accept/half_even/sig/11",
+        "passed": [
+          "A",
+          "B",
+          "BA",
+          "BB",
+          "BAA",
+          "BBA",
+          "BAAA"
+        ],
+        "count": 7
+      },
+      {
+        "label": "accept/half_even/sig/12",
+        "passed": [
+          "A",
+          "B",
+          "BA",
+          "BB",
+          "BAA",
+          "BBA",
+          "BAAA"
+        ],
+        "count": 7
+      },
+      {
+        "label": "accept/half_even/sig/13",
+        "passed": [
+          "A",
+          "B",
+          "BA",
+          "BB",
+          "BAA",
+          "BBA",
+          "BAAA"
+        ],
+        "count": 7
+      },
+      {
+        "label": "accept/half_even/sig/14",
+        "passed": [
+          "A",
+          "B",
+          "BA",
+          "BB",
+          "BAA",
+          "BBA",
+          "BAAA"
+        ],
+        "count": 7
+      },
+      {
+        "label": "accept/half_even/sig/15",
+        "passed": [
+          "A",
+          "B",
+          "BA",
+          "BB",
+          "BAA",
+          "BBA",
+          "BAAA"
+        ],
+        "count": 7
+      },
+      {
+        "label": "accept/half_even/sig/16",
+        "passed": [
+          "A",
+          "B",
+          "BA",
+          "BB",
+          "BAA",
+          "BBA",
+          "BAAA"
+        ],
+        "count": 7
+      },
+      {
+        "label": "accept/half_even/sig/17",
+        "passed": [
+          "A",
+          "B",
+          "BA",
+          "BB",
+          "BAA",
+          "BBA",
+          "BAAA"
+        ],
+        "count": 7
+      },
+      {
+        "label": "accept/trunc/sig/1",
+        "passed": [],
+        "count": 0
+      },
+      {
+        "label": "accept/trunc/sig/2",
+        "passed": [
+          "B"
+        ],
+        "count": 1
+      },
+      {
+        "label": "accept/trunc/sig/3",
+        "passed": [
+          "A",
+          "B"
+        ],
+        "count": 2
+      },
+      {
+        "label": "accept/trunc/sig/4",
+        "passed": [
+          "A",
+          "B",
+          "BA"
+        ],
+        "count": 3
+      },
+      {
+        "label": "accept/trunc/sig/5",
+        "passed": [
+          "A",
+          "B",
+          "BA",
+          "BB",
+          "BAA",
+          "BBA"
+        ],
+        "count": 6
+      },
+      {
+        "label": "accept/trunc/sig/6",
+        "passed": [
+          "A",
+          "B",
+          "BA",
+          "BB",
+          "BAA",
+          "BBA",
+          "BAAA"
+        ],
+        "count": 7
+      },
+      {
+        "label": "accept/trunc/sig/7",
+        "passed": [
+          "A",
+          "B",
+          "BA",
+          "BB",
+          "BAA",
+          "BBA",
+          "BAAA"
+        ],
+        "count": 7
+      },
+      {
+        "label": "accept/trunc/sig/8",
+        "passed": [
+          "A",
+          "B",
+          "BA",
+          "BB",
+          "BAA",
+          "BBA",
+          "BAAA"
+        ],
+        "count": 7
+      },
+      {
+        "label": "accept/trunc/sig/9",
+        "passed": [
+          "A",
+          "B",
+          "BA",
+          "BB",
+          "BAA",
+          "BBA",
+          "BAAA"
+        ],
+        "count": 7
+      },
+      {
+        "label": "accept/trunc/sig/10",
+        "passed": [
+          "A",
+          "B",
+          "BA",
+          "BB",
+          "BAA",
+          "BBA",
+          "BAAA"
+        ],
+        "count": 7
+      },
+      {
+        "label": "accept/trunc/sig/11",
+        "passed": [
+          "A",
+          "B",
+          "BA",
+          "BB",
+          "BAA",
+          "BBA",
+          "BAAA"
+        ],
+        "count": 7
+      },
+      {
+        "label": "accept/trunc/sig/12",
+        "passed": [
+          "A",
+          "B",
+          "BA",
+          "BB",
+          "BAA",
+          "BBA",
+          "BAAA"
+        ],
+        "count": 7
+      },
+      {
+        "label": "accept/trunc/sig/13",
+        "passed": [
+          "A",
+          "B",
+          "BA",
+          "BB",
+          "BAA",
+          "BBA",
+          "BAAA"
+        ],
+        "count": 7
+      },
+      {
+        "label": "accept/trunc/sig/14",
+        "passed": [
+          "A",
+          "B",
+          "BA",
+          "BB",
+          "BAA",
+          "BBA",
+          "BAAA"
+        ],
+        "count": 7
+      },
+      {
+        "label": "accept/trunc/sig/15",
+        "passed": [
+          "A",
+          "B",
+          "BA",
+          "BB",
+          "BAA",
+          "BBA",
+          "BAAA"
+        ],
+        "count": 7
+      },
+      {
+        "label": "accept/trunc/sig/16",
+        "passed": [
+          "A",
+          "B",
+          "BA",
+          "BB",
+          "BAA",
+          "BBA",
+          "BAAA"
+        ],
+        "count": 7
+      },
+      {
+        "label": "accept/trunc/sig/17",
+        "passed": [
+          "A",
+          "B",
+          "BA",
+          "BB",
+          "BAA",
+          "BBA",
+          "BAAA"
+        ],
+        "count": 7
+      },
+      {
+        "label": "accept/ceil/sig/1",
+        "passed": [],
+        "count": 0
+      },
+      {
+        "label": "accept/ceil/sig/2",
+        "passed": [],
+        "count": 0
+      },
+      {
+        "label": "accept/ceil/sig/3",
+        "passed": [
+          "A",
+          "B"
+        ],
+        "count": 2
+      },
+      {
+        "label": "accept/ceil/sig/4",
+        "passed": [
+          "A",
+          "B",
+          "BA",
+          "BB"
+        ],
+        "count": 4
+      },
+      {
+        "label": "accept/ceil/sig/5",
+        "passed": [
+          "A",
+          "B",
+          "BA",
+          "BB",
+          "BAA",
+          "BBA",
+          "BAAA"
+        ],
+        "count": 7
+      },
+      {
+        "label": "accept/ceil/sig/6",
+        "passed": [
+          "A",
+          "B",
+          "BA",
+          "BB",
+          "BAA",
+          "BBA",
+          "BAAA"
+        ],
+        "count": 7
+      },
+      {
+        "label": "accept/ceil/sig/7",
+        "passed": [
+          "A",
+          "B",
+          "BA",
+          "BB",
+          "BAA",
+          "BBA",
+          "BAAA"
+        ],
+        "count": 7
+      },
+      {
+        "label": "accept/ceil/sig/8",
+        "passed": [
+          "A",
+          "B",
+          "BA",
+          "BB",
+          "BAA",
+          "BBA",
+          "BAAA"
+        ],
+        "count": 7
+      },
+      {
+        "label": "accept/ceil/sig/9",
+        "passed": [
+          "A",
+          "B",
+          "BA",
+          "BB",
+          "BAA",
+          "BBA",
+          "BAAA"
+        ],
+        "count": 7
+      },
+      {
+        "label": "accept/ceil/sig/10",
+        "passed": [
+          "A",
+          "B",
+          "BA",
+          "BB",
+          "BAA",
+          "BBA",
+          "BAAA"
+        ],
+        "count": 7
+      },
+      {
+        "label": "accept/ceil/sig/11",
+        "passed": [
+          "A",
+          "B",
+          "BA",
+          "BB",
+          "BAA",
+          "BBA",
+          "BAAA"
+        ],
+        "count": 7
+      },
+      {
+        "label": "accept/ceil/sig/12",
+        "passed": [
+          "A",
+          "B",
+          "BA",
+          "BB",
+          "BAA",
+          "BBA",
+          "BAAA"
+        ],
+        "count": 7
+      },
+      {
+        "label": "accept/ceil/sig/13",
+        "passed": [
+          "A",
+          "B",
+          "BA",
+          "BB",
+          "BAA",
+          "BBA",
+          "BAAA"
+        ],
+        "count": 7
+      },
+      {
+        "label": "accept/ceil/sig/14",
+        "passed": [
+          "A",
+          "B",
+          "BA",
+          "BB",
+          "BAA",
+          "BBA",
+          "BAAA"
+        ],
+        "count": 7
+      },
+      {
+        "label": "accept/ceil/sig/15",
+        "passed": [
+          "A",
+          "B",
+          "BA",
+          "BB",
+          "BAA",
+          "BBA",
+          "BAAA"
+        ],
+        "count": 7
+      },
+      {
+        "label": "accept/ceil/sig/16",
+        "passed": [
+          "A",
+          "B",
+          "BA",
+          "BB",
+          "BAA",
+          "BBA",
+          "BAAA"
+        ],
+        "count": 7
+      },
+      {
+        "label": "accept/ceil/sig/17",
+        "passed": [
+          "A",
+          "B",
+          "BA",
+          "BB",
+          "BAA",
+          "BBA",
+          "BAAA"
+        ],
+        "count": 7
+      },
+      {
+        "label": "error/half_up/sig/1",
+        "passed": [
+          "A",
+          "B",
+          "AA",
+          "BA"
+        ],
+        "count": 4
+      },
+      {
+        "label": "error/half_up/sig/2",
+        "passed": [
+          "A",
+          "B",
+          "BA",
+          "BB",
+          "BAA",
+          "BBA"
+        ],
+        "count": 6
+      },
+      {
+        "label": "error/half_up/sig/3",
+        "passed": [
+          "A",
+          "B",
+          "BA",
+          "BB",
+          "BAA",
+          "BBA",
+          "BAAA"
+        ],
+        "count": 7
+      },
+      {
+        "label": "error/half_up/sig/4",
+        "passed": [
+          "A",
+          "B",
+          "BA",
+          "BB",
+          "BAA",
+          "BBA",
+          "BAAA"
+        ],
+        "count": 7
+      },
+      {
+        "label": "error/half_up/sig/5",
+        "passed": [
+          "A",
+          "B",
+          "BA",
+          "BB",
+          "BAA",
+          "BBA",
+          "BAAA"
+        ],
+        "count": 7
+      },
+      {
+        "label": "error/half_up/sig/6",
+        "passed": [
+          "A",
+          "B",
+          "BA",
+          "BB",
+          "BAA",
+          "BBA",
+          "BAAA"
+        ],
+        "count": 7
+      },
+      {
+        "label": "error/half_up/sig/7",
+        "passed": [
+          "A",
+          "B",
+          "BA",
+          "BB",
+          "BAA",
+          "BBA",
+          "BAAA"
+        ],
+        "count": 7
+      },
+      {
+        "label": "error/half_up/sig/8",
+        "passed": [
+          "A",
+          "B",
+          "BA",
+          "BB",
+          "BAA",
+          "BBA",
+          "BAAA"
+        ],
+        "count": 7
+      },
+      {
+        "label": "error/half_up/sig/9",
+        "passed": [
+          "A",
+          "B",
+          "BA",
+          "BB",
+          "BAA",
+          "BBA",
+          "BAAA"
+        ],
+        "count": 7
+      },
+      {
+        "label": "error/half_up/sig/10",
+        "passed": [
+          "A",
+          "B",
+          "BA",
+          "BB",
+          "BAA",
+          "BBA",
+          "BAAA"
+        ],
+        "count": 7
+      },
+      {
+        "label": "error/half_up/sig/11",
+        "passed": [
+          "A",
+          "B",
+          "BA",
+          "BB",
+          "BAA",
+          "BBA",
+          "BAAA"
+        ],
+        "count": 7
+      },
+      {
+        "label": "error/half_up/sig/12",
+        "passed": [
+          "A",
+          "B",
+          "BA",
+          "BB",
+          "BAA",
+          "BBA",
+          "BAAA"
+        ],
+        "count": 7
+      },
+      {
+        "label": "error/half_up/sig/13",
+        "passed": [
+          "A",
+          "B",
+          "BA",
+          "BB",
+          "BAA",
+          "BBA",
+          "BAAA"
+        ],
+        "count": 7
+      },
+      {
+        "label": "error/half_up/sig/14",
+        "passed": [
+          "A",
+          "B",
+          "BA",
+          "BB",
+          "BAA",
+          "BBA",
+          "BAAA"
+        ],
+        "count": 7
+      },
+      {
+        "label": "error/half_up/sig/15",
+        "passed": [
+          "A",
+          "B",
+          "BA",
+          "BB",
+          "BAA",
+          "BBA",
+          "BAAA"
+        ],
+        "count": 7
+      },
+      {
+        "label": "error/half_up/sig/16",
+        "passed": [
+          "A",
+          "B",
+          "BA",
+          "BB",
+          "BAA",
+          "BBA",
+          "BAAA"
+        ],
+        "count": 7
+      },
+      {
+        "label": "error/half_up/sig/17",
+        "passed": [
+          "A",
+          "B",
+          "BA",
+          "BB",
+          "BAA",
+          "BBA",
+          "BAAA"
+        ],
+        "count": 7
+      },
+      {
+        "label": "error/half_even/sig/1",
+        "passed": [
+          "A",
+          "B",
+          "AA",
+          "BA"
+        ],
+        "count": 4
+      },
+      {
+        "label": "error/half_even/sig/2",
+        "passed": [
+          "A",
+          "B",
+          "BA",
+          "BB",
+          "BAA",
+          "BBA"
+        ],
+        "count": 6
+      },
+      {
+        "label": "error/half_even/sig/3",
+        "passed": [
+          "A",
+          "B",
+          "BA",
+          "BB",
+          "BAA",
+          "BBA",
+          "BAAA"
+        ],
+        "count": 7
+      },
+      {
+        "label": "error/half_even/sig/4",
+        "passed": [
+          "A",
+          "B",
+          "BA",
+          "BB",
+          "BAA",
+          "BBA",
+          "BAAA"
+        ],
+        "count": 7
+      },
+      {
+        "label": "error/half_even/sig/5",
+        "passed": [
+          "A",
+          "B",
+          "BA",
+          "BB",
+          "BAA",
+          "BBA",
+          "BAAA"
+        ],
+        "count": 7
+      },
+      {
+        "label": "error/half_even/sig/6",
+        "passed": [
+          "A",
+          "B",
+          "BA",
+          "BB",
+          "BAA",
+          "BBA",
+          "BAAA"
+        ],
+        "count": 7
+      },
+      {
+        "label": "error/half_even/sig/7",
+        "passed": [
+          "A",
+          "B",
+          "BA",
+          "BB",
+          "BAA",
+          "BBA",
+          "BAAA"
+        ],
+        "count": 7
+      },
+      {
+        "label": "error/half_even/sig/8",
+        "passed": [
+          "A",
+          "B",
+          "BA",
+          "BB",
+          "BAA",
+          "BBA",
+          "BAAA"
+        ],
+        "count": 7
+      },
+      {
+        "label": "error/half_even/sig/9",
+        "passed": [
+          "A",
+          "B",
+          "BA",
+          "BB",
+          "BAA",
+          "BBA",
+          "BAAA"
+        ],
+        "count": 7
+      },
+      {
+        "label": "error/half_even/sig/10",
+        "passed": [
+          "A",
+          "B",
+          "BA",
+          "BB",
+          "BAA",
+          "BBA",
+          "BAAA"
+        ],
+        "count": 7
+      },
+      {
+        "label": "error/half_even/sig/11",
+        "passed": [
+          "A",
+          "B",
+          "BA",
+          "BB",
+          "BAA",
+          "BBA",
+          "BAAA"
+        ],
+        "count": 7
+      },
+      {
+        "label": "error/half_even/sig/12",
+        "passed": [
+          "A",
+          "B",
+          "BA",
+          "BB",
+          "BAA",
+          "BBA",
+          "BAAA"
+        ],
+        "count": 7
+      },
+      {
+        "label": "error/half_even/sig/13",
+        "passed": [
+          "A",
+          "B",
+          "BA",
+          "BB",
+          "BAA",
+          "BBA",
+          "BAAA"
+        ],
+        "count": 7
+      },
+      {
+        "label": "error/half_even/sig/14",
+        "passed": [
+          "A",
+          "B",
+          "BA",
+          "BB",
+          "BAA",
+          "BBA",
+          "BAAA"
+        ],
+        "count": 7
+      },
+      {
+        "label": "error/half_even/sig/15",
+        "passed": [
+          "A",
+          "B",
+          "BA",
+          "BB",
+          "BAA",
+          "BBA",
+          "BAAA"
+        ],
+        "count": 7
+      },
+      {
+        "label": "error/half_even/sig/16",
+        "passed": [
+          "A",
+          "B",
+          "BA",
+          "BB",
+          "BAA",
+          "BBA",
+          "BAAA"
+        ],
+        "count": 7
+      },
+      {
+        "label": "error/half_even/sig/17",
+        "passed": [
+          "A",
+          "B",
+          "BA",
+          "BB",
+          "BAA",
+          "BBA",
+          "BAAA"
+        ],
+        "count": 7
+      },
+      {
+        "label": "error/trunc/sig/1",
+        "passed": [
+          "A",
+          "AA"
+        ],
+        "count": 2
+      },
+      {
+        "label": "error/trunc/sig/2",
+        "passed": [
+          "A",
+          "B",
+          "BA",
+          "AAA",
+          "BB",
+          "BAA",
+          "BBA"
+        ],
+        "count": 7
+      },
+      {
+        "label": "error/trunc/sig/3",
+        "passed": [
+          "A",
+          "B",
+          "BA",
+          "BB",
+          "BAA",
+          "BBA",
+          "BAAA"
+        ],
+        "count": 7
+      },
+      {
+        "label": "error/trunc/sig/4",
+        "passed": [
+          "A",
+          "B",
+          "BA",
+          "BB",
+          "BAA",
+          "BBA",
+          "BAAA"
+        ],
+        "count": 7
+      },
+      {
+        "label": "error/trunc/sig/5",
+        "passed": [
+          "A",
+          "B",
+          "BA",
+          "BB",
+          "BAA",
+          "BBA",
+          "BAAA"
+        ],
+        "count": 7
+      },
+      {
+        "label": "error/trunc/sig/6",
+        "passed": [
+          "A",
+          "B",
+          "BA",
+          "BB",
+          "BAA",
+          "BBA",
+          "BAAA"
+        ],
+        "count": 7
+      },
+      {
+        "label": "error/trunc/sig/7",
+        "passed": [
+          "A",
+          "B",
+          "BA",
+          "BB",
+          "BAA",
+          "BBA",
+          "BAAA"
+        ],
+        "count": 7
+      },
+      {
+        "label": "error/trunc/sig/8",
+        "passed": [
+          "A",
+          "B",
+          "BA",
+          "BB",
+          "BAA",
+          "BBA",
+          "BAAA"
+        ],
+        "count": 7
+      },
+      {
+        "label": "error/trunc/sig/9",
+        "passed": [
+          "A",
+          "B",
+          "BA",
+          "BB",
+          "BAA",
+          "BBA",
+          "BAAA"
+        ],
+        "count": 7
+      },
+      {
+        "label": "error/trunc/sig/10",
+        "passed": [
+          "A",
+          "B",
+          "BA",
+          "BB",
+          "BAA",
+          "BBA",
+          "BAAA"
+        ],
+        "count": 7
+      },
+      {
+        "label": "error/trunc/sig/11",
+        "passed": [
+          "A",
+          "B",
+          "BA",
+          "BB",
+          "BAA",
+          "BBA",
+          "BAAA"
+        ],
+        "count": 7
+      },
+      {
+        "label": "error/trunc/sig/12",
+        "passed": [
+          "A",
+          "B",
+          "BA",
+          "BB",
+          "BAA",
+          "BBA",
+          "BAAA"
+        ],
+        "count": 7
+      },
+      {
+        "label": "error/trunc/sig/13",
+        "passed": [
+          "A",
+          "B",
+          "BA",
+          "BB",
+          "BAA",
+          "BBA",
+          "BAAA"
+        ],
+        "count": 7
+      },
+      {
+        "label": "error/trunc/sig/14",
+        "passed": [
+          "A",
+          "B",
+          "BA",
+          "BB",
+          "BAA",
+          "BBA",
+          "BAAA"
+        ],
+        "count": 7
+      },
+      {
+        "label": "error/trunc/sig/15",
+        "passed": [
+          "A",
+          "B",
+          "BA",
+          "BB",
+          "BAA",
+          "BBA",
+          "BAAA"
+        ],
+        "count": 7
+      },
+      {
+        "label": "error/trunc/sig/16",
+        "passed": [
+          "A",
+          "B",
+          "BA",
+          "BB",
+          "BAA",
+          "BBA",
+          "BAAA"
+        ],
+        "count": 7
+      },
+      {
+        "label": "error/trunc/sig/17",
+        "passed": [
+          "A",
+          "B",
+          "BA",
+          "BB",
+          "BAA",
+          "BBA",
+          "BAAA"
+        ],
+        "count": 7
+      },
+      {
+        "label": "error/ceil/sig/1",
+        "passed": [
+          "B"
+        ],
+        "count": 1
+      },
+      {
+        "label": "error/ceil/sig/2",
+        "passed": [
+          "A",
+          "B",
+          "BA",
+          "BB"
+        ],
+        "count": 4
+      },
+      {
+        "label": "error/ceil/sig/3",
+        "passed": [
+          "A",
+          "B",
+          "BA",
+          "BB",
+          "BAA",
+          "BBA",
+          "BAAA"
+        ],
+        "count": 7
+      },
+      {
+        "label": "error/ceil/sig/4",
+        "passed": [
+          "A",
+          "B",
+          "BA",
+          "BB",
+          "BAA",
+          "BBA",
+          "BAAA"
+        ],
+        "count": 7
+      },
+      {
+        "label": "error/ceil/sig/5",
+        "passed": [
+          "A",
+          "B",
+          "BA",
+          "BB",
+          "BAA",
+          "BBA",
+          "BAAA"
+        ],
+        "count": 7
+      },
+      {
+        "label": "error/ceil/sig/6",
+        "passed": [
+          "A",
+          "B",
+          "BA",
+          "BB",
+          "BAA",
+          "BBA",
+          "BAAA"
+        ],
+        "count": 7
+      },
+      {
+        "label": "error/ceil/sig/7",
+        "passed": [
+          "A",
+          "B",
+          "BA",
+          "BB",
+          "BAA",
+          "BBA",
+          "BAAA"
+        ],
+        "count": 7
+      },
+      {
+        "label": "error/ceil/sig/8",
+        "passed": [
+          "A",
+          "B",
+          "BA",
+          "BB",
+          "BAA",
+          "BBA",
+          "BAAA"
+        ],
+        "count": 7
+      },
+      {
+        "label": "error/ceil/sig/9",
+        "passed": [
+          "A",
+          "B",
+          "BA",
+          "BB",
+          "BAA",
+          "BBA",
+          "BAAA"
+        ],
+        "count": 7
+      },
+      {
+        "label": "error/ceil/sig/10",
+        "passed": [
+          "A",
+          "B",
+          "BA",
+          "BB",
+          "BAA",
+          "BBA",
+          "BAAA"
+        ],
+        "count": 7
+      },
+      {
+        "label": "error/ceil/sig/11",
+        "passed": [
+          "A",
+          "B",
+          "BA",
+          "BB",
+          "BAA",
+          "BBA",
+          "BAAA"
+        ],
+        "count": 7
+      },
+      {
+        "label": "error/ceil/sig/12",
+        "passed": [
+          "A",
+          "B",
+          "BA",
+          "BB",
+          "BAA",
+          "BBA",
+          "BAAA"
+        ],
+        "count": 7
+      },
+      {
+        "label": "error/ceil/sig/13",
+        "passed": [
+          "A",
+          "B",
+          "BA",
+          "BB",
+          "BAA",
+          "BBA",
+          "BAAA"
+        ],
+        "count": 7
+      },
+      {
+        "label": "error/ceil/sig/14",
+        "passed": [
+          "A",
+          "B",
+          "BA",
+          "BB",
+          "BAA",
+          "BBA",
+          "BAAA"
+        ],
+        "count": 7
+      },
+      {
+        "label": "error/ceil/sig/15",
+        "passed": [
+          "A",
+          "B",
+          "BA",
+          "BB",
+          "BAA",
+          "BBA",
+          "BAAA"
+        ],
+        "count": 7
+      },
+      {
+        "label": "error/ceil/sig/16",
+        "passed": [
+          "A",
+          "B",
+          "BA",
+          "BB",
+          "BAA",
+          "BBA",
+          "BAAA"
+        ],
+        "count": 7
+      },
+      {
+        "label": "error/ceil/sig/17",
+        "passed": [
+          "A",
+          "B",
+          "BA",
+          "BB",
+          "BAA",
+          "BBA",
+          "BAAA"
+        ],
+        "count": 7
+      },
+      {
+        "label": "both/half_up/sig/1",
+        "passed": [],
+        "count": 0
+      },
+      {
+        "label": "both/half_up/sig/2",
+        "passed": [
+          "A",
+          "B",
+          "BA"
+        ],
+        "count": 3
+      },
+      {
+        "label": "both/half_up/sig/3",
+        "passed": [
+          "A",
+          "B",
+          "BA"
+        ],
+        "count": 3
+      },
+      {
+        "label": "both/half_up/sig/4",
+        "passed": [
+          "A",
+          "B",
+          "BA",
+          "BB",
+          "BAA"
+        ],
+        "count": 5
+      },
+      {
+        "label": "both/half_up/sig/5",
+        "passed": [
+          "A",
+          "B",
+          "BA",
+          "BB",
+          "BAA",
+          "BBA",
+          "BAAA"
+        ],
+        "count": 7
+      },
+      {
+        "label": "both/half_up/sig/6",
+        "passed": [
+          "A",
+          "B",
+          "BA",
+          "BB",
+          "BAA",
+          "BBA",
+          "BAAA"
+        ],
+        "count": 7
+      },
+      {
+        "label": "both/half_up/sig/7",
+        "passed": [
+          "A",
+          "B",
+          "BA",
+          "BB",
+          "BAA",
+          "BBA",
+          "BAAA"
+        ],
+        "count": 7
+      },
+      {
+        "label": "both/half_up/sig/8",
+        "passed": [
+          "A",
+          "B",
+          "BA",
+          "BB",
+          "BAA",
+          "BBA",
+          "BAAA"
+        ],
+        "count": 7
+      },
+      {
+        "label": "both/half_up/sig/9",
+        "passed": [
+          "A",
+          "B",
+          "BA",
+          "BB",
+          "BAA",
+          "BBA",
+          "BAAA"
+        ],
+        "count": 7
+      },
+      {
+        "label": "both/half_up/sig/10",
+        "passed": [
+          "A",
+          "B",
+          "BA",
+          "BB",
+          "BAA",
+          "BBA",
+          "BAAA"
+        ],
+        "count": 7
+      },
+      {
+        "label": "both/half_up/sig/11",
+        "passed": [
+          "A",
+          "B",
+          "BA",
+          "BB",
+          "BAA",
+          "BBA",
+          "BAAA"
+        ],
+        "count": 7
+      },
+      {
+        "label": "both/half_up/sig/12",
+        "passed": [
+          "A",
+          "B",
+          "BA",
+          "BB",
+          "BAA",
+          "BBA",
+          "BAAA"
+        ],
+        "count": 7
+      },
+      {
+        "label": "both/half_up/sig/13",
+        "passed": [
+          "A",
+          "B",
+          "BA",
+          "BB",
+          "BAA",
+          "BBA",
+          "BAAA"
+        ],
+        "count": 7
+      },
+      {
+        "label": "both/half_up/sig/14",
+        "passed": [
+          "A",
+          "B",
+          "BA",
+          "BB",
+          "BAA",
+          "BBA",
+          "BAAA"
+        ],
+        "count": 7
+      },
+      {
+        "label": "both/half_up/sig/15",
+        "passed": [
+          "A",
+          "B",
+          "BA",
+          "BB",
+          "BAA",
+          "BBA",
+          "BAAA"
+        ],
+        "count": 7
+      },
+      {
+        "label": "both/half_up/sig/16",
+        "passed": [
+          "A",
+          "B",
+          "BA",
+          "BB",
+          "BAA",
+          "BBA",
+          "BAAA"
+        ],
+        "count": 7
+      },
+      {
+        "label": "both/half_up/sig/17",
+        "passed": [
+          "A",
+          "B",
+          "BA",
+          "BB",
+          "BAA",
+          "BBA",
+          "BAAA"
+        ],
+        "count": 7
+      },
+      {
+        "label": "both/half_even/sig/1",
+        "passed": [],
+        "count": 0
+      },
+      {
+        "label": "both/half_even/sig/2",
+        "passed": [
+          "A",
+          "B",
+          "BA"
+        ],
+        "count": 3
+      },
+      {
+        "label": "both/half_even/sig/3",
+        "passed": [
+          "A",
+          "B",
+          "BA"
+        ],
+        "count": 3
+      },
+      {
+        "label": "both/half_even/sig/4",
+        "passed": [
+          "A",
+          "B",
+          "BA",
+          "BB",
+          "BAA"
+        ],
+        "count": 5
+      },
+      {
+        "label": "both/half_even/sig/5",
+        "passed": [
+          "A",
+          "B",
+          "BA",
+          "BB",
+          "BAA",
+          "BBA",
+          "BAAA"
+        ],
+        "count": 7
+      },
+      {
+        "label": "both/half_even/sig/6",
+        "passed": [
+          "A",
+          "B",
+          "BA",
+          "BB",
+          "BAA",
+          "BBA",
+          "BAAA"
+        ],
+        "count": 7
+      },
+      {
+        "label": "both/half_even/sig/7",
+        "passed": [
+          "A",
+          "B",
+          "BA",
+          "BB",
+          "BAA",
+          "BBA",
+          "BAAA"
+        ],
+        "count": 7
+      },
+      {
+        "label": "both/half_even/sig/8",
+        "passed": [
+          "A",
+          "B",
+          "BA",
+          "BB",
+          "BAA",
+          "BBA",
+          "BAAA"
+        ],
+        "count": 7
+      },
+      {
+        "label": "both/half_even/sig/9",
+        "passed": [
+          "A",
+          "B",
+          "BA",
+          "BB",
+          "BAA",
+          "BBA",
+          "BAAA"
+        ],
+        "count": 7
+      },
+      {
+        "label": "both/half_even/sig/10",
+        "passed": [
+          "A",
+          "B",
+          "BA",
+          "BB",
+          "BAA",
+          "BBA",
+          "BAAA"
+        ],
+        "count": 7
+      },
+      {
+        "label": "both/half_even/sig/11",
+        "passed": [
+          "A",
+          "B",
+          "BA",
+          "BB",
+          "BAA",
+          "BBA",
+          "BAAA"
+        ],
+        "count": 7
+      },
+      {
+        "label": "both/half_even/sig/12",
+        "passed": [
+          "A",
+          "B",
+          "BA",
+          "BB",
+          "BAA",
+          "BBA",
+          "BAAA"
+        ],
+        "count": 7
+      },
+      {
+        "label": "both/half_even/sig/13",
+        "passed": [
+          "A",
+          "B",
+          "BA",
+          "BB",
+          "BAA",
+          "BBA",
+          "BAAA"
+        ],
+        "count": 7
+      },
+      {
+        "label": "both/half_even/sig/14",
+        "passed": [
+          "A",
+          "B",
+          "BA",
+          "BB",
+          "BAA",
+          "BBA",
+          "BAAA"
+        ],
+        "count": 7
+      },
+      {
+        "label": "both/half_even/sig/15",
+        "passed": [
+          "A",
+          "B",
+          "BA",
+          "BB",
+          "BAA",
+          "BBA",
+          "BAAA"
+        ],
+        "count": 7
+      },
+      {
+        "label": "both/half_even/sig/16",
+        "passed": [
+          "A",
+          "B",
+          "BA",
+          "BB",
+          "BAA",
+          "BBA",
+          "BAAA"
+        ],
+        "count": 7
+      },
+      {
+        "label": "both/half_even/sig/17",
+        "passed": [
+          "A",
+          "B",
+          "BA",
+          "BB",
+          "BAA",
+          "BBA",
+          "BAAA"
+        ],
+        "count": 7
+      },
+      {
+        "label": "both/trunc/sig/1",
+        "passed": [],
+        "count": 0
+      },
+      {
+        "label": "both/trunc/sig/2",
+        "passed": [
+          "B"
+        ],
+        "count": 1
+      },
+      {
+        "label": "both/trunc/sig/3",
+        "passed": [
+          "A",
+          "B"
+        ],
+        "count": 2
+      },
+      {
+        "label": "both/trunc/sig/4",
+        "passed": [
+          "A",
+          "B",
+          "BA"
+        ],
+        "count": 3
+      },
+      {
+        "label": "both/trunc/sig/5",
+        "passed": [
+          "A",
+          "B",
+          "BA",
+          "BB",
+          "BAA",
+          "BBA"
+        ],
+        "count": 6
+      },
+      {
+        "label": "both/trunc/sig/6",
+        "passed": [
+          "A",
+          "B",
+          "BA",
+          "BB",
+          "BAA",
+          "BBA",
+          "BAAA"
+        ],
+        "count": 7
+      },
+      {
+        "label": "both/trunc/sig/7",
+        "passed": [
+          "A",
+          "B",
+          "BA",
+          "BB",
+          "BAA",
+          "BBA",
+          "BAAA"
+        ],
+        "count": 7
+      },
+      {
+        "label": "both/trunc/sig/8",
+        "passed": [
+          "A",
+          "B",
+          "BA",
+          "BB",
+          "BAA",
+          "BBA",
+          "BAAA"
+        ],
+        "count": 7
+      },
+      {
+        "label": "both/trunc/sig/9",
+        "passed": [
+          "A",
+          "B",
+          "BA",
+          "BB",
+          "BAA",
+          "BBA",
+          "BAAA"
+        ],
+        "count": 7
+      },
+      {
+        "label": "both/trunc/sig/10",
+        "passed": [
+          "A",
+          "B",
+          "BA",
+          "BB",
+          "BAA",
+          "BBA",
+          "BAAA"
+        ],
+        "count": 7
+      },
+      {
+        "label": "both/trunc/sig/11",
+        "passed": [
+          "A",
+          "B",
+          "BA",
+          "BB",
+          "BAA",
+          "BBA",
+          "BAAA"
+        ],
+        "count": 7
+      },
+      {
+        "label": "both/trunc/sig/12",
+        "passed": [
+          "A",
+          "B",
+          "BA",
+          "BB",
+          "BAA",
+          "BBA",
+          "BAAA"
+        ],
+        "count": 7
+      },
+      {
+        "label": "both/trunc/sig/13",
+        "passed": [
+          "A",
+          "B",
+          "BA",
+          "BB",
+          "BAA",
+          "BBA",
+          "BAAA"
+        ],
+        "count": 7
+      },
+      {
+        "label": "both/trunc/sig/14",
+        "passed": [
+          "A",
+          "B",
+          "BA",
+          "BB",
+          "BAA",
+          "BBA",
+          "BAAA"
+        ],
+        "count": 7
+      },
+      {
+        "label": "both/trunc/sig/15",
+        "passed": [
+          "A",
+          "B",
+          "BA",
+          "BB",
+          "BAA",
+          "BBA",
+          "BAAA"
+        ],
+        "count": 7
+      },
+      {
+        "label": "both/trunc/sig/16",
+        "passed": [
+          "A",
+          "B",
+          "BA",
+          "BB",
+          "BAA",
+          "BBA",
+          "BAAA"
+        ],
+        "count": 7
+      },
+      {
+        "label": "both/trunc/sig/17",
+        "passed": [
+          "A",
+          "B",
+          "BA",
+          "BB",
+          "BAA",
+          "BBA",
+          "BAAA"
+        ],
+        "count": 7
+      },
+      {
+        "label": "both/ceil/sig/1",
+        "passed": [],
+        "count": 0
+      },
+      {
+        "label": "both/ceil/sig/2",
+        "passed": [],
+        "count": 0
+      },
+      {
+        "label": "both/ceil/sig/3",
+        "passed": [
+          "A",
+          "B"
+        ],
+        "count": 2
+      },
+      {
+        "label": "both/ceil/sig/4",
+        "passed": [
+          "A",
+          "B",
+          "BA",
+          "BB"
+        ],
+        "count": 4
+      },
+      {
+        "label": "both/ceil/sig/5",
+        "passed": [
+          "A",
+          "B",
+          "BA",
+          "BB",
+          "BAA",
+          "BBA",
+          "BAAA"
+        ],
+        "count": 7
+      },
+      {
+        "label": "both/ceil/sig/6",
+        "passed": [
+          "A",
+          "B",
+          "BA",
+          "BB",
+          "BAA",
+          "BBA",
+          "BAAA"
+        ],
+        "count": 7
+      },
+      {
+        "label": "both/ceil/sig/7",
+        "passed": [
+          "A",
+          "B",
+          "BA",
+          "BB",
+          "BAA",
+          "BBA",
+          "BAAA"
+        ],
+        "count": 7
+      },
+      {
+        "label": "both/ceil/sig/8",
+        "passed": [
+          "A",
+          "B",
+          "BA",
+          "BB",
+          "BAA",
+          "BBA",
+          "BAAA"
+        ],
+        "count": 7
+      },
+      {
+        "label": "both/ceil/sig/9",
+        "passed": [
+          "A",
+          "B",
+          "BA",
+          "BB",
+          "BAA",
+          "BBA",
+          "BAAA"
+        ],
+        "count": 7
+      },
+      {
+        "label": "both/ceil/sig/10",
+        "passed": [
+          "A",
+          "B",
+          "BA",
+          "BB",
+          "BAA",
+          "BBA",
+          "BAAA"
+        ],
+        "count": 7
+      },
+      {
+        "label": "both/ceil/sig/11",
+        "passed": [
+          "A",
+          "B",
+          "BA",
+          "BB",
+          "BAA",
+          "BBA",
+          "BAAA"
+        ],
+        "count": 7
+      },
+      {
+        "label": "both/ceil/sig/12",
+        "passed": [
+          "A",
+          "B",
+          "BA",
+          "BB",
+          "BAA",
+          "BBA",
+          "BAAA"
+        ],
+        "count": 7
+      },
+      {
+        "label": "both/ceil/sig/13",
+        "passed": [
+          "A",
+          "B",
+          "BA",
+          "BB",
+          "BAA",
+          "BBA",
+          "BAAA"
+        ],
+        "count": 7
+      },
+      {
+        "label": "both/ceil/sig/14",
+        "passed": [
+          "A",
+          "B",
+          "BA",
+          "BB",
+          "BAA",
+          "BBA",
+          "BAAA"
+        ],
+        "count": 7
+      },
+      {
+        "label": "both/ceil/sig/15",
+        "passed": [
+          "A",
+          "B",
+          "BA",
+          "BB",
+          "BAA",
+          "BBA",
+          "BAAA"
+        ],
+        "count": 7
+      },
+      {
+        "label": "both/ceil/sig/16",
+        "passed": [
+          "A",
+          "B",
+          "BA",
+          "BB",
+          "BAA",
+          "BBA",
+          "BAAA"
+        ],
+        "count": 7
+      },
+      {
+        "label": "both/ceil/sig/17",
+        "passed": [
+          "A",
+          "B",
+          "BA",
+          "BB",
+          "BAA",
+          "BBA",
+          "BAAA"
+        ],
+        "count": 7
+      },
+      {
+        "label": "cost/half_up/sig/1",
+        "passed": [],
+        "count": 0
+      },
+      {
+        "label": "cost/half_up/sig/2",
+        "passed": [],
+        "count": 0
+      },
+      {
+        "label": "cost/half_up/sig/3",
+        "passed": [
+          "A",
+          "B"
+        ],
+        "count": 2
+      },
+      {
+        "label": "cost/half_up/sig/4",
+        "passed": [
+          "A",
+          "B",
+          "BA",
+          "BB",
+          "BAA"
+        ],
+        "count": 5
+      },
+      {
+        "label": "cost/half_up/sig/5",
+        "passed": [
+          "A",
+          "B",
+          "BA",
+          "BB",
+          "BAA",
+          "BBA",
+          "BAAA"
+        ],
+        "count": 7
+      },
+      {
+        "label": "cost/half_up/sig/6",
+        "passed": [
+          "A",
+          "B",
+          "BA",
+          "BB",
+          "BAA",
+          "BBA",
+          "BAAA"
+        ],
+        "count": 7
+      },
+      {
+        "label": "cost/half_up/sig/7",
+        "passed": [
+          "A",
+          "B",
+          "BA",
+          "BB",
+          "BAA",
+          "BBA",
+          "BAAA"
+        ],
+        "count": 7
+      },
+      {
+        "label": "cost/half_up/sig/8",
+        "passed": [
+          "A",
+          "B",
+          "BA",
+          "BB",
+          "BAA",
+          "BBA",
+          "BAAA"
+        ],
+        "count": 7
+      },
+      {
+        "label": "cost/half_up/sig/9",
+        "passed": [
+          "A",
+          "B",
+          "BA",
+          "BB",
+          "BAA",
+          "BBA",
+          "BAAA"
+        ],
+        "count": 7
+      },
+      {
+        "label": "cost/half_up/sig/10",
+        "passed": [
+          "A",
+          "B",
+          "BA",
+          "BB",
+          "BAA",
+          "BBA",
+          "BAAA"
+        ],
+        "count": 7
+      },
+      {
+        "label": "cost/half_up/sig/11",
+        "passed": [
+          "A",
+          "B",
+          "BA",
+          "BB",
+          "BAA",
+          "BBA",
+          "BAAA"
+        ],
+        "count": 7
+      },
+      {
+        "label": "cost/half_up/sig/12",
+        "passed": [
+          "A",
+          "B",
+          "BA",
+          "BB",
+          "BAA",
+          "BBA",
+          "BAAA"
+        ],
+        "count": 7
+      },
+      {
+        "label": "cost/half_up/sig/13",
+        "passed": [
+          "A",
+          "B",
+          "BA",
+          "BB",
+          "BAA",
+          "BBA",
+          "BAAA"
+        ],
+        "count": 7
+      },
+      {
+        "label": "cost/half_up/sig/14",
+        "passed": [
+          "A",
+          "B",
+          "BA",
+          "BB",
+          "BAA",
+          "BBA",
+          "BAAA"
+        ],
+        "count": 7
+      },
+      {
+        "label": "cost/half_up/sig/15",
+        "passed": [
+          "A",
+          "B",
+          "BA",
+          "BB",
+          "BAA",
+          "BBA",
+          "BAAA"
+        ],
+        "count": 7
+      },
+      {
+        "label": "cost/half_up/sig/16",
+        "passed": [
+          "A",
+          "B",
+          "BA",
+          "BB",
+          "BAA",
+          "BBA",
+          "BAAA"
+        ],
+        "count": 7
+      },
+      {
+        "label": "cost/half_up/sig/17",
+        "passed": [
+          "A",
+          "B",
+          "BA",
+          "BB",
+          "BAA",
+          "BBA",
+          "BAAA"
+        ],
+        "count": 7
+      },
+      {
+        "label": "cost/half_even/sig/1",
+        "passed": [],
+        "count": 0
+      },
+      {
+        "label": "cost/half_even/sig/2",
+        "passed": [],
+        "count": 0
+      },
+      {
+        "label": "cost/half_even/sig/3",
+        "passed": [
+          "A",
+          "B"
+        ],
+        "count": 2
+      },
+      {
+        "label": "cost/half_even/sig/4",
+        "passed": [
+          "A",
+          "B",
+          "BA",
+          "BB",
+          "BAA"
+        ],
+        "count": 5
+      },
+      {
+        "label": "cost/half_even/sig/5",
+        "passed": [
+          "A",
+          "B",
+          "BA",
+          "BB",
+          "BAA",
+          "BBA",
+          "BAAA"
+        ],
+        "count": 7
+      },
+      {
+        "label": "cost/half_even/sig/6",
+        "passed": [
+          "A",
+          "B",
+          "BA",
+          "BB",
+          "BAA",
+          "BBA",
+          "BAAA"
+        ],
+        "count": 7
+      },
+      {
+        "label": "cost/half_even/sig/7",
+        "passed": [
+          "A",
+          "B",
+          "BA",
+          "BB",
+          "BAA",
+          "BBA",
+          "BAAA"
+        ],
+        "count": 7
+      },
+      {
+        "label": "cost/half_even/sig/8",
+        "passed": [
+          "A",
+          "B",
+          "BA",
+          "BB",
+          "BAA",
+          "BBA",
+          "BAAA"
+        ],
+        "count": 7
+      },
+      {
+        "label": "cost/half_even/sig/9",
+        "passed": [
+          "A",
+          "B",
+          "BA",
+          "BB",
+          "BAA",
+          "BBA",
+          "BAAA"
+        ],
+        "count": 7
+      },
+      {
+        "label": "cost/half_even/sig/10",
+        "passed": [
+          "A",
+          "B",
+          "BA",
+          "BB",
+          "BAA",
+          "BBA",
+          "BAAA"
+        ],
+        "count": 7
+      },
+      {
+        "label": "cost/half_even/sig/11",
+        "passed": [
+          "A",
+          "B",
+          "BA",
+          "BB",
+          "BAA",
+          "BBA",
+          "BAAA"
+        ],
+        "count": 7
+      },
+      {
+        "label": "cost/half_even/sig/12",
+        "passed": [
+          "A",
+          "B",
+          "BA",
+          "BB",
+          "BAA",
+          "BBA",
+          "BAAA"
+        ],
+        "count": 7
+      },
+      {
+        "label": "cost/half_even/sig/13",
+        "passed": [
+          "A",
+          "B",
+          "BA",
+          "BB",
+          "BAA",
+          "BBA",
+          "BAAA"
+        ],
+        "count": 7
+      },
+      {
+        "label": "cost/half_even/sig/14",
+        "passed": [
+          "A",
+          "B",
+          "BA",
+          "BB",
+          "BAA",
+          "BBA",
+          "BAAA"
+        ],
+        "count": 7
+      },
+      {
+        "label": "cost/half_even/sig/15",
+        "passed": [
+          "A",
+          "B",
+          "BA",
+          "BB",
+          "BAA",
+          "BBA",
+          "BAAA"
+        ],
+        "count": 7
+      },
+      {
+        "label": "cost/half_even/sig/16",
+        "passed": [
+          "A",
+          "B",
+          "BA",
+          "BB",
+          "BAA",
+          "BBA",
+          "BAAA"
+        ],
+        "count": 7
+      },
+      {
+        "label": "cost/half_even/sig/17",
+        "passed": [
+          "A",
+          "B",
+          "BA",
+          "BB",
+          "BAA",
+          "BBA",
+          "BAAA"
+        ],
+        "count": 7
+      },
+      {
+        "label": "cost/trunc/sig/1",
+        "passed": [],
+        "count": 0
+      },
+      {
+        "label": "cost/trunc/sig/2",
+        "passed": [],
+        "count": 0
+      },
+      {
+        "label": "cost/trunc/sig/3",
+        "passed": [
+          "A",
+          "B"
+        ],
+        "count": 2
+      },
+      {
+        "label": "cost/trunc/sig/4",
+        "passed": [
+          "A",
+          "B",
+          "BA",
+          "BB"
+        ],
+        "count": 4
+      },
+      {
+        "label": "cost/trunc/sig/5",
+        "passed": [
+          "A",
+          "B",
+          "BA",
+          "BB",
+          "BAA",
+          "BBA"
+        ],
+        "count": 6
+      },
+      {
+        "label": "cost/trunc/sig/6",
+        "passed": [
+          "A",
+          "B",
+          "BA",
+          "BB",
+          "BAA",
+          "BBA",
+          "BAAA"
+        ],
+        "count": 7
+      },
+      {
+        "label": "cost/trunc/sig/7",
+        "passed": [
+          "A",
+          "B",
+          "BA",
+          "BB",
+          "BAA",
+          "BBA",
+          "BAAA"
+        ],
+        "count": 7
+      },
+      {
+        "label": "cost/trunc/sig/8",
+        "passed": [
+          "A",
+          "B",
+          "BA",
+          "BB",
+          "BAA",
+          "BBA",
+          "BAAA"
+        ],
+        "count": 7
+      },
+      {
+        "label": "cost/trunc/sig/9",
+        "passed": [
+          "A",
+          "B",
+          "BA",
+          "BB",
+          "BAA",
+          "BBA",
+          "BAAA"
+        ],
+        "count": 7
+      },
+      {
+        "label": "cost/trunc/sig/10",
+        "passed": [
+          "A",
+          "B",
+          "BA",
+          "BB",
+          "BAA",
+          "BBA",
+          "BAAA"
+        ],
+        "count": 7
+      },
+      {
+        "label": "cost/trunc/sig/11",
+        "passed": [
+          "A",
+          "B",
+          "BA",
+          "BB",
+          "BAA",
+          "BBA",
+          "BAAA"
+        ],
+        "count": 7
+      },
+      {
+        "label": "cost/trunc/sig/12",
+        "passed": [
+          "A",
+          "B",
+          "BA",
+          "BB",
+          "BAA",
+          "BBA",
+          "BAAA"
+        ],
+        "count": 7
+      },
+      {
+        "label": "cost/trunc/sig/13",
+        "passed": [
+          "A",
+          "B",
+          "BA",
+          "BB",
+          "BAA",
+          "BBA",
+          "BAAA"
+        ],
+        "count": 7
+      },
+      {
+        "label": "cost/trunc/sig/14",
+        "passed": [
+          "A",
+          "B",
+          "BA",
+          "BB",
+          "BAA",
+          "BBA",
+          "BAAA"
+        ],
+        "count": 7
+      },
+      {
+        "label": "cost/trunc/sig/15",
+        "passed": [
+          "A",
+          "B",
+          "BA",
+          "BB",
+          "BAA",
+          "BBA",
+          "BAAA"
+        ],
+        "count": 7
+      },
+      {
+        "label": "cost/trunc/sig/16",
+        "passed": [
+          "A",
+          "B",
+          "BA",
+          "BB",
+          "BAA",
+          "BBA",
+          "BAAA"
+        ],
+        "count": 7
+      },
+      {
+        "label": "cost/trunc/sig/17",
+        "passed": [
+          "A",
+          "B",
+          "BA",
+          "BB",
+          "BAA",
+          "BBA",
+          "BAAA"
+        ],
+        "count": 7
+      },
+      {
+        "label": "cost/ceil/sig/1",
+        "passed": [],
+        "count": 0
+      },
+      {
+        "label": "cost/ceil/sig/2",
+        "passed": [],
+        "count": 0
+      },
+      {
+        "label": "cost/ceil/sig/3",
+        "passed": [
+          "A"
+        ],
+        "count": 1
+      },
+      {
+        "label": "cost/ceil/sig/4",
+        "passed": [
+          "A",
+          "B"
+        ],
+        "count": 2
+      },
+      {
+        "label": "cost/ceil/sig/5",
+        "passed": [
+          "A",
+          "B",
+          "BA",
+          "BAA"
+        ],
+        "count": 4
+      },
+      {
+        "label": "cost/ceil/sig/6",
+        "passed": [
+          "A",
+          "B",
+          "BA",
+          "BB",
+          "BAA",
+          "BBA",
+          "BAAA"
+        ],
+        "count": 7
+      },
+      {
+        "label": "cost/ceil/sig/7",
+        "passed": [
+          "A",
+          "B",
+          "BA",
+          "BB",
+          "BAA",
+          "BBA",
+          "BAAA"
+        ],
+        "count": 7
+      },
+      {
+        "label": "cost/ceil/sig/8",
+        "passed": [
+          "A",
+          "B",
+          "BA",
+          "BB",
+          "BAA",
+          "BBA",
+          "BAAA"
+        ],
+        "count": 7
+      },
+      {
+        "label": "cost/ceil/sig/9",
+        "passed": [
+          "A",
+          "B",
+          "BA",
+          "BB",
+          "BAA",
+          "BBA",
+          "BAAA"
+        ],
+        "count": 7
+      },
+      {
+        "label": "cost/ceil/sig/10",
+        "passed": [
+          "A",
+          "B",
+          "BA",
+          "BB",
+          "BAA",
+          "BBA",
+          "BAAA"
+        ],
+        "count": 7
+      },
+      {
+        "label": "cost/ceil/sig/11",
+        "passed": [
+          "A",
+          "B",
+          "BA",
+          "BB",
+          "BAA",
+          "BBA",
+          "BAAA"
+        ],
+        "count": 7
+      },
+      {
+        "label": "cost/ceil/sig/12",
+        "passed": [
+          "A",
+          "B",
+          "BA",
+          "BB",
+          "BAA",
+          "BBA",
+          "BAAA"
+        ],
+        "count": 7
+      },
+      {
+        "label": "cost/ceil/sig/13",
+        "passed": [
+          "A",
+          "B",
+          "BA",
+          "BB",
+          "BAA",
+          "BBA",
+          "BAAA"
+        ],
+        "count": 7
+      },
+      {
+        "label": "cost/ceil/sig/14",
+        "passed": [
+          "A",
+          "B",
+          "BA",
+          "BB",
+          "BAA",
+          "BBA",
+          "BAAA"
+        ],
+        "count": 7
+      },
+      {
+        "label": "cost/ceil/sig/15",
+        "passed": [
+          "A",
+          "B",
+          "BA",
+          "BB",
+          "BAA",
+          "BBA",
+          "BAAA"
+        ],
+        "count": 7
+      },
+      {
+        "label": "cost/ceil/sig/16",
+        "passed": [
+          "A",
+          "B",
+          "BA",
+          "BB",
+          "BAA",
+          "BBA",
+          "BAAA"
+        ],
+        "count": 7
+      },
+      {
+        "label": "cost/ceil/sig/17",
+        "passed": [
+          "A",
+          "B",
+          "BA",
+          "BB",
+          "BAA",
+          "BBA",
+          "BAAA"
+        ],
+        "count": 7
+      },
+      {
+        "label": "accept_cost/half_up/sig/1",
+        "passed": [],
+        "count": 0
+      },
+      {
+        "label": "accept_cost/half_up/sig/2",
+        "passed": [],
+        "count": 0
+      },
+      {
+        "label": "accept_cost/half_up/sig/3",
+        "passed": [
+          "A",
+          "B"
+        ],
+        "count": 2
+      },
+      {
+        "label": "accept_cost/half_up/sig/4",
+        "passed": [
+          "A",
+          "B",
+          "BA",
+          "BB",
+          "BAA"
+        ],
+        "count": 5
+      },
+      {
+        "label": "accept_cost/half_up/sig/5",
+        "passed": [
+          "A",
+          "B",
+          "BA",
+          "BB",
+          "BAA",
+          "BBA",
+          "BAAA"
+        ],
+        "count": 7
+      },
+      {
+        "label": "accept_cost/half_up/sig/6",
+        "passed": [
+          "A",
+          "B",
+          "BA",
+          "BB",
+          "BAA",
+          "BBA",
+          "BAAA"
+        ],
+        "count": 7
+      },
+      {
+        "label": "accept_cost/half_up/sig/7",
+        "passed": [
+          "A",
+          "B",
+          "BA",
+          "BB",
+          "BAA",
+          "BBA",
+          "BAAA"
+        ],
+        "count": 7
+      },
+      {
+        "label": "accept_cost/half_up/sig/8",
+        "passed": [
+          "A",
+          "B",
+          "BA",
+          "BB",
+          "BAA",
+          "BBA",
+          "BAAA"
+        ],
+        "count": 7
+      },
+      {
+        "label": "accept_cost/half_up/sig/9",
+        "passed": [
+          "A",
+          "B",
+          "BA",
+          "BB",
+          "BAA",
+          "BBA",
+          "BAAA"
+        ],
+        "count": 7
+      },
+      {
+        "label": "accept_cost/half_up/sig/10",
+        "passed": [
+          "A",
+          "B",
+          "BA",
+          "BB",
+          "BAA",
+          "BBA",
+          "BAAA"
+        ],
+        "count": 7
+      },
+      {
+        "label": "accept_cost/half_up/sig/11",
+        "passed": [
+          "A",
+          "B",
+          "BA",
+          "BB",
+          "BAA",
+          "BBA",
+          "BAAA"
+        ],
+        "count": 7
+      },
+      {
+        "label": "accept_cost/half_up/sig/12",
+        "passed": [
+          "A",
+          "B",
+          "BA",
+          "BB",
+          "BAA",
+          "BBA",
+          "BAAA"
+        ],
+        "count": 7
+      },
+      {
+        "label": "accept_cost/half_up/sig/13",
+        "passed": [
+          "A",
+          "B",
+          "BA",
+          "BB",
+          "BAA",
+          "BBA",
+          "BAAA"
+        ],
+        "count": 7
+      },
+      {
+        "label": "accept_cost/half_up/sig/14",
+        "passed": [
+          "A",
+          "B",
+          "BA",
+          "BB",
+          "BAA",
+          "BBA",
+          "BAAA"
+        ],
+        "count": 7
+      },
+      {
+        "label": "accept_cost/half_up/sig/15",
+        "passed": [
+          "A",
+          "B",
+          "BA",
+          "BB",
+          "BAA",
+          "BBA",
+          "BAAA"
+        ],
+        "count": 7
+      },
+      {
+        "label": "accept_cost/half_up/sig/16",
+        "passed": [
+          "A",
+          "B",
+          "BA",
+          "BB",
+          "BAA",
+          "BBA",
+          "BAAA"
+        ],
+        "count": 7
+      },
+      {
+        "label": "accept_cost/half_up/sig/17",
+        "passed": [
+          "A",
+          "B",
+          "BA",
+          "BB",
+          "BAA",
+          "BBA",
+          "BAAA"
+        ],
+        "count": 7
+      },
+      {
+        "label": "accept_cost/half_even/sig/1",
+        "passed": [],
+        "count": 0
+      },
+      {
+        "label": "accept_cost/half_even/sig/2",
+        "passed": [],
+        "count": 0
+      },
+      {
+        "label": "accept_cost/half_even/sig/3",
+        "passed": [
+          "A",
+          "B"
+        ],
+        "count": 2
+      },
+      {
+        "label": "accept_cost/half_even/sig/4",
+        "passed": [
+          "A",
+          "B",
+          "BA",
+          "BB",
+          "BAA"
+        ],
+        "count": 5
+      },
+      {
+        "label": "accept_cost/half_even/sig/5",
+        "passed": [
+          "A",
+          "B",
+          "BA",
+          "BB",
+          "BAA",
+          "BBA",
+          "BAAA"
+        ],
+        "count": 7
+      },
+      {
+        "label": "accept_cost/half_even/sig/6",
+        "passed": [
+          "A",
+          "B",
+          "BA",
+          "BB",
+          "BAA",
+          "BBA",
+          "BAAA"
+        ],
+        "count": 7
+      },
+      {
+        "label": "accept_cost/half_even/sig/7",
+        "passed": [
+          "A",
+          "B",
+          "BA",
+          "BB",
+          "BAA",
+          "BBA",
+          "BAAA"
+        ],
+        "count": 7
+      },
+      {
+        "label": "accept_cost/half_even/sig/8",
+        "passed": [
+          "A",
+          "B",
+          "BA",
+          "BB",
+          "BAA",
+          "BBA",
+          "BAAA"
+        ],
+        "count": 7
+      },
+      {
+        "label": "accept_cost/half_even/sig/9",
+        "passed": [
+          "A",
+          "B",
+          "BA",
+          "BB",
+          "BAA",
+          "BBA",
+          "BAAA"
+        ],
+        "count": 7
+      },
+      {
+        "label": "accept_cost/half_even/sig/10",
+        "passed": [
+          "A",
+          "B",
+          "BA",
+          "BB",
+          "BAA",
+          "BBA",
+          "BAAA"
+        ],
+        "count": 7
+      },
+      {
+        "label": "accept_cost/half_even/sig/11",
+        "passed": [
+          "A",
+          "B",
+          "BA",
+          "BB",
+          "BAA",
+          "BBA",
+          "BAAA"
+        ],
+        "count": 7
+      },
+      {
+        "label": "accept_cost/half_even/sig/12",
+        "passed": [
+          "A",
+          "B",
+          "BA",
+          "BB",
+          "BAA",
+          "BBA",
+          "BAAA"
+        ],
+        "count": 7
+      },
+      {
+        "label": "accept_cost/half_even/sig/13",
+        "passed": [
+          "A",
+          "B",
+          "BA",
+          "BB",
+          "BAA",
+          "BBA",
+          "BAAA"
+        ],
+        "count": 7
+      },
+      {
+        "label": "accept_cost/half_even/sig/14",
+        "passed": [
+          "A",
+          "B",
+          "BA",
+          "BB",
+          "BAA",
+          "BBA",
+          "BAAA"
+        ],
+        "count": 7
+      },
+      {
+        "label": "accept_cost/half_even/sig/15",
+        "passed": [
+          "A",
+          "B",
+          "BA",
+          "BB",
+          "BAA",
+          "BBA",
+          "BAAA"
+        ],
+        "count": 7
+      },
+      {
+        "label": "accept_cost/half_even/sig/16",
+        "passed": [
+          "A",
+          "B",
+          "BA",
+          "BB",
+          "BAA",
+          "BBA",
+          "BAAA"
+        ],
+        "count": 7
+      },
+      {
+        "label": "accept_cost/half_even/sig/17",
+        "passed": [
+          "A",
+          "B",
+          "BA",
+          "BB",
+          "BAA",
+          "BBA",
+          "BAAA"
+        ],
+        "count": 7
+      },
+      {
+        "label": "accept_cost/trunc/sig/1",
+        "passed": [],
+        "count": 0
+      },
+      {
+        "label": "accept_cost/trunc/sig/2",
+        "passed": [],
+        "count": 0
+      },
+      {
+        "label": "accept_cost/trunc/sig/3",
+        "passed": [
+          "A",
+          "B"
+        ],
+        "count": 2
+      },
+      {
+        "label": "accept_cost/trunc/sig/4",
+        "passed": [
+          "A",
+          "B",
+          "BA",
+          "BB"
+        ],
+        "count": 4
+      },
+      {
+        "label": "accept_cost/trunc/sig/5",
+        "passed": [
+          "A",
+          "B",
+          "BA",
+          "BB",
+          "BAA",
+          "BBA",
+          "BAAA"
+        ],
+        "count": 7
+      },
+      {
+        "label": "accept_cost/trunc/sig/6",
+        "passed": [
+          "A",
+          "B",
+          "BA",
+          "BB",
+          "BAA",
+          "BBA",
+          "BAAA"
+        ],
+        "count": 7
+      },
+      {
+        "label": "accept_cost/trunc/sig/7",
+        "passed": [
+          "A",
+          "B",
+          "BA",
+          "BB",
+          "BAA",
+          "BBA",
+          "BAAA"
+        ],
+        "count": 7
+      },
+      {
+        "label": "accept_cost/trunc/sig/8",
+        "passed": [
+          "A",
+          "B",
+          "BA",
+          "BB",
+          "BAA",
+          "BBA",
+          "BAAA"
+        ],
+        "count": 7
+      },
+      {
+        "label": "accept_cost/trunc/sig/9",
+        "passed": [
+          "A",
+          "B",
+          "BA",
+          "BB",
+          "BAA",
+          "BBA",
+          "BAAA"
+        ],
+        "count": 7
+      },
+      {
+        "label": "accept_cost/trunc/sig/10",
+        "passed": [
+          "A",
+          "B",
+          "BA",
+          "BB",
+          "BAA",
+          "BBA",
+          "BAAA"
+        ],
+        "count": 7
+      },
+      {
+        "label": "accept_cost/trunc/sig/11",
+        "passed": [
+          "A",
+          "B",
+          "BA",
+          "BB",
+          "BAA",
+          "BBA",
+          "BAAA"
+        ],
+        "count": 7
+      },
+      {
+        "label": "accept_cost/trunc/sig/12",
+        "passed": [
+          "A",
+          "B",
+          "BA",
+          "BB",
+          "BAA",
+          "BBA",
+          "BAAA"
+        ],
+        "count": 7
+      },
+      {
+        "label": "accept_cost/trunc/sig/13",
+        "passed": [
+          "A",
+          "B",
+          "BA",
+          "BB",
+          "BAA",
+          "BBA",
+          "BAAA"
+        ],
+        "count": 7
+      },
+      {
+        "label": "accept_cost/trunc/sig/14",
+        "passed": [
+          "A",
+          "B",
+          "BA",
+          "BB",
+          "BAA",
+          "BBA",
+          "BAAA"
+        ],
+        "count": 7
+      },
+      {
+        "label": "accept_cost/trunc/sig/15",
+        "passed": [
+          "A",
+          "B",
+          "BA",
+          "BB",
+          "BAA",
+          "BBA",
+          "BAAA"
+        ],
+        "count": 7
+      },
+      {
+        "label": "accept_cost/trunc/sig/16",
+        "passed": [
+          "A",
+          "B",
+          "BA",
+          "BB",
+          "BAA",
+          "BBA",
+          "BAAA"
+        ],
+        "count": 7
+      },
+      {
+        "label": "accept_cost/trunc/sig/17",
+        "passed": [
+          "A",
+          "B",
+          "BA",
+          "BB",
+          "BAA",
+          "BBA",
+          "BAAA"
+        ],
+        "count": 7
+      },
+      {
+        "label": "accept_cost/ceil/sig/1",
+        "passed": [],
+        "count": 0
+      },
+      {
+        "label": "accept_cost/ceil/sig/2",
+        "passed": [],
+        "count": 0
+      },
+      {
+        "label": "accept_cost/ceil/sig/3",
+        "passed": [
+          "A"
+        ],
+        "count": 1
+      },
+      {
+        "label": "accept_cost/ceil/sig/4",
+        "passed": [
+          "A",
+          "B",
+          "BA",
+          "BAA"
+        ],
+        "count": 4
+      },
+      {
+        "label": "accept_cost/ceil/sig/5",
+        "passed": [
+          "A",
+          "B",
+          "BA",
+          "BB",
+          "BAA",
+          "BAAA"
+        ],
+        "count": 6
+      },
+      {
+        "label": "accept_cost/ceil/sig/6",
+        "passed": [
+          "A",
+          "B",
+          "BA",
+          "BB",
+          "BAA",
+          "BBA",
+          "BAAA"
+        ],
+        "count": 7
+      },
+      {
+        "label": "accept_cost/ceil/sig/7",
+        "passed": [
+          "A",
+          "B",
+          "BA",
+          "BB",
+          "BAA",
+          "BBA",
+          "BAAA"
+        ],
+        "count": 7
+      },
+      {
+        "label": "accept_cost/ceil/sig/8",
+        "passed": [
+          "A",
+          "B",
+          "BA",
+          "BB",
+          "BAA",
+          "BBA",
+          "BAAA"
+        ],
+        "count": 7
+      },
+      {
+        "label": "accept_cost/ceil/sig/9",
+        "passed": [
+          "A",
+          "B",
+          "BA",
+          "BB",
+          "BAA",
+          "BBA",
+          "BAAA"
+        ],
+        "count": 7
+      },
+      {
+        "label": "accept_cost/ceil/sig/10",
+        "passed": [
+          "A",
+          "B",
+          "BA",
+          "BB",
+          "BAA",
+          "BBA",
+          "BAAA"
+        ],
+        "count": 7
+      },
+      {
+        "label": "accept_cost/ceil/sig/11",
+        "passed": [
+          "A",
+          "B",
+          "BA",
+          "BB",
+          "BAA",
+          "BBA",
+          "BAAA"
+        ],
+        "count": 7
+      },
+      {
+        "label": "accept_cost/ceil/sig/12",
+        "passed": [
+          "A",
+          "B",
+          "BA",
+          "BB",
+          "BAA",
+          "BBA",
+          "BAAA"
+        ],
+        "count": 7
+      },
+      {
+        "label": "accept_cost/ceil/sig/13",
+        "passed": [
+          "A",
+          "B",
+          "BA",
+          "BB",
+          "BAA",
+          "BBA",
+          "BAAA"
+        ],
+        "count": 7
+      },
+      {
+        "label": "accept_cost/ceil/sig/14",
+        "passed": [
+          "A",
+          "B",
+          "BA",
+          "BB",
+          "BAA",
+          "BBA",
+          "BAAA"
+        ],
+        "count": 7
+      },
+      {
+        "label": "accept_cost/ceil/sig/15",
+        "passed": [
+          "A",
+          "B",
+          "BA",
+          "BB",
+          "BAA",
+          "BBA",
+          "BAAA"
+        ],
+        "count": 7
+      },
+      {
+        "label": "accept_cost/ceil/sig/16",
+        "passed": [
+          "A",
+          "B",
+          "BA",
+          "BB",
+          "BAA",
+          "BBA",
+          "BAAA"
+        ],
+        "count": 7
+      },
+      {
+        "label": "accept_cost/ceil/sig/17",
+        "passed": [
+          "A",
+          "B",
+          "BA",
+          "BB",
+          "BAA",
+          "BBA",
+          "BAAA"
+        ],
+        "count": 7
+      },
+      {
+        "label": "error_cost/half_up/sig/1",
+        "passed": [],
+        "count": 0
+      },
+      {
+        "label": "error_cost/half_up/sig/2",
+        "passed": [],
+        "count": 0
+      },
+      {
+        "label": "error_cost/half_up/sig/3",
+        "passed": [
+          "A",
+          "B"
+        ],
+        "count": 2
+      },
+      {
+        "label": "error_cost/half_up/sig/4",
+        "passed": [
+          "A",
+          "B",
+          "BA",
+          "BB",
+          "BAA"
+        ],
+        "count": 5
+      },
+      {
+        "label": "error_cost/half_up/sig/5",
+        "passed": [
+          "A",
+          "B",
+          "BA",
+          "BB",
+          "BAA",
+          "BBA",
+          "BAAA"
+        ],
+        "count": 7
+      },
+      {
+        "label": "error_cost/half_up/sig/6",
+        "passed": [
+          "A",
+          "B",
+          "BA",
+          "BB",
+          "BAA",
+          "BBA",
+          "BAAA"
+        ],
+        "count": 7
+      },
+      {
+        "label": "error_cost/half_up/sig/7",
+        "passed": [
+          "A",
+          "B",
+          "BA",
+          "BB",
+          "BAA",
+          "BBA",
+          "BAAA"
+        ],
+        "count": 7
+      },
+      {
+        "label": "error_cost/half_up/sig/8",
+        "passed": [
+          "A",
+          "B",
+          "BA",
+          "BB",
+          "BAA",
+          "BBA",
+          "BAAA"
+        ],
+        "count": 7
+      },
+      {
+        "label": "error_cost/half_up/sig/9",
+        "passed": [
+          "A",
+          "B",
+          "BA",
+          "BB",
+          "BAA",
+          "BBA",
+          "BAAA"
+        ],
+        "count": 7
+      },
+      {
+        "label": "error_cost/half_up/sig/10",
+        "passed": [
+          "A",
+          "B",
+          "BA",
+          "BB",
+          "BAA",
+          "BBA",
+          "BAAA"
+        ],
+        "count": 7
+      },
+      {
+        "label": "error_cost/half_up/sig/11",
+        "passed": [
+          "A",
+          "B",
+          "BA",
+          "BB",
+          "BAA",
+          "BBA",
+          "BAAA"
+        ],
+        "count": 7
+      },
+      {
+        "label": "error_cost/half_up/sig/12",
+        "passed": [
+          "A",
+          "B",
+          "BA",
+          "BB",
+          "BAA",
+          "BBA",
+          "BAAA"
+        ],
+        "count": 7
+      },
+      {
+        "label": "error_cost/half_up/sig/13",
+        "passed": [
+          "A",
+          "B",
+          "BA",
+          "BB",
+          "BAA",
+          "BBA",
+          "BAAA"
+        ],
+        "count": 7
+      },
+      {
+        "label": "error_cost/half_up/sig/14",
+        "passed": [
+          "A",
+          "B",
+          "BA",
+          "BB",
+          "BAA",
+          "BBA",
+          "BAAA"
+        ],
+        "count": 7
+      },
+      {
+        "label": "error_cost/half_up/sig/15",
+        "passed": [
+          "A",
+          "B",
+          "BA",
+          "BB",
+          "BAA",
+          "BBA",
+          "BAAA"
+        ],
+        "count": 7
+      },
+      {
+        "label": "error_cost/half_up/sig/16",
+        "passed": [
+          "A",
+          "B",
+          "BA",
+          "BB",
+          "BAA",
+          "BBA",
+          "BAAA"
+        ],
+        "count": 7
+      },
+      {
+        "label": "error_cost/half_up/sig/17",
+        "passed": [
+          "A",
+          "B",
+          "BA",
+          "BB",
+          "BAA",
+          "BBA",
+          "BAAA"
+        ],
+        "count": 7
+      },
+      {
+        "label": "error_cost/half_even/sig/1",
+        "passed": [],
+        "count": 0
+      },
+      {
+        "label": "error_cost/half_even/sig/2",
+        "passed": [],
+        "count": 0
+      },
+      {
+        "label": "error_cost/half_even/sig/3",
+        "passed": [
+          "A",
+          "B"
+        ],
+        "count": 2
+      },
+      {
+        "label": "error_cost/half_even/sig/4",
+        "passed": [
+          "A",
+          "B",
+          "BA",
+          "BB",
+          "BAA"
+        ],
+        "count": 5
+      },
+      {
+        "label": "error_cost/half_even/sig/5",
+        "passed": [
+          "A",
+          "B",
+          "BA",
+          "BB",
+          "BAA",
+          "BBA",
+          "BAAA"
+        ],
+        "count": 7
+      },
+      {
+        "label": "error_cost/half_even/sig/6",
+        "passed": [
+          "A",
+          "B",
+          "BA",
+          "BB",
+          "BAA",
+          "BBA",
+          "BAAA"
+        ],
+        "count": 7
+      },
+      {
+        "label": "error_cost/half_even/sig/7",
+        "passed": [
+          "A",
+          "B",
+          "BA",
+          "BB",
+          "BAA",
+          "BBA",
+          "BAAA"
+        ],
+        "count": 7
+      },
+      {
+        "label": "error_cost/half_even/sig/8",
+        "passed": [
+          "A",
+          "B",
+          "BA",
+          "BB",
+          "BAA",
+          "BBA",
+          "BAAA"
+        ],
+        "count": 7
+      },
+      {
+        "label": "error_cost/half_even/sig/9",
+        "passed": [
+          "A",
+          "B",
+          "BA",
+          "BB",
+          "BAA",
+          "BBA",
+          "BAAA"
+        ],
+        "count": 7
+      },
+      {
+        "label": "error_cost/half_even/sig/10",
+        "passed": [
+          "A",
+          "B",
+          "BA",
+          "BB",
+          "BAA",
+          "BBA",
+          "BAAA"
+        ],
+        "count": 7
+      },
+      {
+        "label": "error_cost/half_even/sig/11",
+        "passed": [
+          "A",
+          "B",
+          "BA",
+          "BB",
+          "BAA",
+          "BBA",
+          "BAAA"
+        ],
+        "count": 7
+      },
+      {
+        "label": "error_cost/half_even/sig/12",
+        "passed": [
+          "A",
+          "B",
+          "BA",
+          "BB",
+          "BAA",
+          "BBA",
+          "BAAA"
+        ],
+        "count": 7
+      },
+      {
+        "label": "error_cost/half_even/sig/13",
+        "passed": [
+          "A",
+          "B",
+          "BA",
+          "BB",
+          "BAA",
+          "BBA",
+          "BAAA"
+        ],
+        "count": 7
+      },
+      {
+        "label": "error_cost/half_even/sig/14",
+        "passed": [
+          "A",
+          "B",
+          "BA",
+          "BB",
+          "BAA",
+          "BBA",
+          "BAAA"
+        ],
+        "count": 7
+      },
+      {
+        "label": "error_cost/half_even/sig/15",
+        "passed": [
+          "A",
+          "B",
+          "BA",
+          "BB",
+          "BAA",
+          "BBA",
+          "BAAA"
+        ],
+        "count": 7
+      },
+      {
+        "label": "error_cost/half_even/sig/16",
+        "passed": [
+          "A",
+          "B",
+          "BA",
+          "BB",
+          "BAA",
+          "BBA",
+          "BAAA"
+        ],
+        "count": 7
+      },
+      {
+        "label": "error_cost/half_even/sig/17",
+        "passed": [
+          "A",
+          "B",
+          "BA",
+          "BB",
+          "BAA",
+          "BBA",
+          "BAAA"
+        ],
+        "count": 7
+      },
+      {
+        "label": "error_cost/trunc/sig/1",
+        "passed": [],
+        "count": 0
+      },
+      {
+        "label": "error_cost/trunc/sig/2",
+        "passed": [],
+        "count": 0
+      },
+      {
+        "label": "error_cost/trunc/sig/3",
+        "passed": [
+          "A",
+          "B"
+        ],
+        "count": 2
+      },
+      {
+        "label": "error_cost/trunc/sig/4",
+        "passed": [
+          "A",
+          "B",
+          "BA",
+          "BB"
+        ],
+        "count": 4
+      },
+      {
+        "label": "error_cost/trunc/sig/5",
+        "passed": [
+          "A",
+          "B",
+          "BA",
+          "BB",
+          "BAA",
+          "BBA"
+        ],
+        "count": 6
+      },
+      {
+        "label": "error_cost/trunc/sig/6",
+        "passed": [
+          "A",
+          "B",
+          "BA",
+          "BB",
+          "BAA",
+          "BBA",
+          "BAAA"
+        ],
+        "count": 7
+      },
+      {
+        "label": "error_cost/trunc/sig/7",
+        "passed": [
+          "A",
+          "B",
+          "BA",
+          "BB",
+          "BAA",
+          "BBA",
+          "BAAA"
+        ],
+        "count": 7
+      },
+      {
+        "label": "error_cost/trunc/sig/8",
+        "passed": [
+          "A",
+          "B",
+          "BA",
+          "BB",
+          "BAA",
+          "BBA",
+          "BAAA"
+        ],
+        "count": 7
+      },
+      {
+        "label": "error_cost/trunc/sig/9",
+        "passed": [
+          "A",
+          "B",
+          "BA",
+          "BB",
+          "BAA",
+          "BBA",
+          "BAAA"
+        ],
+        "count": 7
+      },
+      {
+        "label": "error_cost/trunc/sig/10",
+        "passed": [
+          "A",
+          "B",
+          "BA",
+          "BB",
+          "BAA",
+          "BBA",
+          "BAAA"
+        ],
+        "count": 7
+      },
+      {
+        "label": "error_cost/trunc/sig/11",
+        "passed": [
+          "A",
+          "B",
+          "BA",
+          "BB",
+          "BAA",
+          "BBA",
+          "BAAA"
+        ],
+        "count": 7
+      },
+      {
+        "label": "error_cost/trunc/sig/12",
+        "passed": [
+          "A",
+          "B",
+          "BA",
+          "BB",
+          "BAA",
+          "BBA",
+          "BAAA"
+        ],
+        "count": 7
+      },
+      {
+        "label": "error_cost/trunc/sig/13",
+        "passed": [
+          "A",
+          "B",
+          "BA",
+          "BB",
+          "BAA",
+          "BBA",
+          "BAAA"
+        ],
+        "count": 7
+      },
+      {
+        "label": "error_cost/trunc/sig/14",
+        "passed": [
+          "A",
+          "B",
+          "BA",
+          "BB",
+          "BAA",
+          "BBA",
+          "BAAA"
+        ],
+        "count": 7
+      },
+      {
+        "label": "error_cost/trunc/sig/15",
+        "passed": [
+          "A",
+          "B",
+          "BA",
+          "BB",
+          "BAA",
+          "BBA",
+          "BAAA"
+        ],
+        "count": 7
+      },
+      {
+        "label": "error_cost/trunc/sig/16",
+        "passed": [
+          "A",
+          "B",
+          "BA",
+          "BB",
+          "BAA",
+          "BBA",
+          "BAAA"
+        ],
+        "count": 7
+      },
+      {
+        "label": "error_cost/trunc/sig/17",
+        "passed": [
+          "A",
+          "B",
+          "BA",
+          "BB",
+          "BAA",
+          "BBA",
+          "BAAA"
+        ],
+        "count": 7
+      },
+      {
+        "label": "error_cost/ceil/sig/1",
+        "passed": [],
+        "count": 0
+      },
+      {
+        "label": "error_cost/ceil/sig/2",
+        "passed": [],
+        "count": 0
+      },
+      {
+        "label": "error_cost/ceil/sig/3",
+        "passed": [
+          "A"
+        ],
+        "count": 1
+      },
+      {
+        "label": "error_cost/ceil/sig/4",
+        "passed": [
+          "A",
+          "B"
+        ],
+        "count": 2
+      },
+      {
+        "label": "error_cost/ceil/sig/5",
+        "passed": [
+          "A",
+          "B",
+          "BA",
+          "BAA"
+        ],
+        "count": 4
+      },
+      {
+        "label": "error_cost/ceil/sig/6",
+        "passed": [
+          "A",
+          "B",
+          "BA",
+          "BB",
+          "BAA",
+          "BBA",
+          "BAAA"
+        ],
+        "count": 7
+      },
+      {
+        "label": "error_cost/ceil/sig/7",
+        "passed": [
+          "A",
+          "B",
+          "BA",
+          "BB",
+          "BAA",
+          "BBA",
+          "BAAA"
+        ],
+        "count": 7
+      },
+      {
+        "label": "error_cost/ceil/sig/8",
+        "passed": [
+          "A",
+          "B",
+          "BA",
+          "BB",
+          "BAA",
+          "BBA",
+          "BAAA"
+        ],
+        "count": 7
+      },
+      {
+        "label": "error_cost/ceil/sig/9",
+        "passed": [
+          "A",
+          "B",
+          "BA",
+          "BB",
+          "BAA",
+          "BBA",
+          "BAAA"
+        ],
+        "count": 7
+      },
+      {
+        "label": "error_cost/ceil/sig/10",
+        "passed": [
+          "A",
+          "B",
+          "BA",
+          "BB",
+          "BAA",
+          "BBA",
+          "BAAA"
+        ],
+        "count": 7
+      },
+      {
+        "label": "error_cost/ceil/sig/11",
+        "passed": [
+          "A",
+          "B",
+          "BA",
+          "BB",
+          "BAA",
+          "BBA",
+          "BAAA"
+        ],
+        "count": 7
+      },
+      {
+        "label": "error_cost/ceil/sig/12",
+        "passed": [
+          "A",
+          "B",
+          "BA",
+          "BB",
+          "BAA",
+          "BBA",
+          "BAAA"
+        ],
+        "count": 7
+      },
+      {
+        "label": "error_cost/ceil/sig/13",
+        "passed": [
+          "A",
+          "B",
+          "BA",
+          "BB",
+          "BAA",
+          "BBA",
+          "BAAA"
+        ],
+        "count": 7
+      },
+      {
+        "label": "error_cost/ceil/sig/14",
+        "passed": [
+          "A",
+          "B",
+          "BA",
+          "BB",
+          "BAA",
+          "BBA",
+          "BAAA"
+        ],
+        "count": 7
+      },
+      {
+        "label": "error_cost/ceil/sig/15",
+        "passed": [
+          "A",
+          "B",
+          "BA",
+          "BB",
+          "BAA",
+          "BBA",
+          "BAAA"
+        ],
+        "count": 7
+      },
+      {
+        "label": "error_cost/ceil/sig/16",
+        "passed": [
+          "A",
+          "B",
+          "BA",
+          "BB",
+          "BAA",
+          "BBA",
+          "BAAA"
+        ],
+        "count": 7
+      },
+      {
+        "label": "error_cost/ceil/sig/17",
+        "passed": [
+          "A",
+          "B",
+          "BA",
+          "BB",
+          "BAA",
+          "BBA",
+          "BAAA"
+        ],
+        "count": 7
+      },
+      {
+        "label": "all/half_up/sig/1",
+        "passed": [],
+        "count": 0
+      },
+      {
+        "label": "all/half_up/sig/2",
+        "passed": [],
+        "count": 0
+      },
+      {
+        "label": "all/half_up/sig/3",
+        "passed": [
+          "A",
+          "B"
+        ],
+        "count": 2
+      },
+      {
+        "label": "all/half_up/sig/4",
+        "passed": [
+          "A",
+          "B",
+          "BA",
+          "BB",
+          "BAA"
+        ],
+        "count": 5
+      },
+      {
+        "label": "all/half_up/sig/5",
+        "passed": [
+          "A",
+          "B",
+          "BA",
+          "BB",
+          "BAA",
+          "BBA",
+          "BAAA"
+        ],
+        "count": 7
+      },
+      {
+        "label": "all/half_up/sig/6",
+        "passed": [
+          "A",
+          "B",
+          "BA",
+          "BB",
+          "BAA",
+          "BBA",
+          "BAAA"
+        ],
+        "count": 7
+      },
+      {
+        "label": "all/half_up/sig/7",
+        "passed": [
+          "A",
+          "B",
+          "BA",
+          "BB",
+          "BAA",
+          "BBA",
+          "BAAA"
+        ],
+        "count": 7
+      },
+      {
+        "label": "all/half_up/sig/8",
+        "passed": [
+          "A",
+          "B",
+          "BA",
+          "BB",
+          "BAA",
+          "BBA",
+          "BAAA"
+        ],
+        "count": 7
+      },
+      {
+        "label": "all/half_up/sig/9",
+        "passed": [
+          "A",
+          "B",
+          "BA",
+          "BB",
+          "BAA",
+          "BBA",
+          "BAAA"
+        ],
+        "count": 7
+      },
+      {
+        "label": "all/half_up/sig/10",
+        "passed": [
+          "A",
+          "B",
+          "BA",
+          "BB",
+          "BAA",
+          "BBA",
+          "BAAA"
+        ],
+        "count": 7
+      },
+      {
+        "label": "all/half_up/sig/11",
+        "passed": [
+          "A",
+          "B",
+          "BA",
+          "BB",
+          "BAA",
+          "BBA",
+          "BAAA"
+        ],
+        "count": 7
+      },
+      {
+        "label": "all/half_up/sig/12",
+        "passed": [
+          "A",
+          "B",
+          "BA",
+          "BB",
+          "BAA",
+          "BBA",
+          "BAAA"
+        ],
+        "count": 7
+      },
+      {
+        "label": "all/half_up/sig/13",
+        "passed": [
+          "A",
+          "B",
+          "BA",
+          "BB",
+          "BAA",
+          "BBA",
+          "BAAA"
+        ],
+        "count": 7
+      },
+      {
+        "label": "all/half_up/sig/14",
+        "passed": [
+          "A",
+          "B",
+          "BA",
+          "BB",
+          "BAA",
+          "BBA",
+          "BAAA"
+        ],
+        "count": 7
+      },
+      {
+        "label": "all/half_up/sig/15",
+        "passed": [
+          "A",
+          "B",
+          "BA",
+          "BB",
+          "BAA",
+          "BBA",
+          "BAAA"
+        ],
+        "count": 7
+      },
+      {
+        "label": "all/half_up/sig/16",
+        "passed": [
+          "A",
+          "B",
+          "BA",
+          "BB",
+          "BAA",
+          "BBA",
+          "BAAA"
+        ],
+        "count": 7
+      },
+      {
+        "label": "all/half_up/sig/17",
+        "passed": [
+          "A",
+          "B",
+          "BA",
+          "BB",
+          "BAA",
+          "BBA",
+          "BAAA"
+        ],
+        "count": 7
+      },
+      {
+        "label": "all/half_even/sig/1",
+        "passed": [],
+        "count": 0
+      },
+      {
+        "label": "all/half_even/sig/2",
+        "passed": [],
+        "count": 0
+      },
+      {
+        "label": "all/half_even/sig/3",
+        "passed": [
+          "A",
+          "B"
+        ],
+        "count": 2
+      },
+      {
+        "label": "all/half_even/sig/4",
+        "passed": [
+          "A",
+          "B",
+          "BA",
+          "BB",
+          "BAA"
+        ],
+        "count": 5
+      },
+      {
+        "label": "all/half_even/sig/5",
+        "passed": [
+          "A",
+          "B",
+          "BA",
+          "BB",
+          "BAA",
+          "BBA",
+          "BAAA"
+        ],
+        "count": 7
+      },
+      {
+        "label": "all/half_even/sig/6",
+        "passed": [
+          "A",
+          "B",
+          "BA",
+          "BB",
+          "BAA",
+          "BBA",
+          "BAAA"
+        ],
+        "count": 7
+      },
+      {
+        "label": "all/half_even/sig/7",
+        "passed": [
+          "A",
+          "B",
+          "BA",
+          "BB",
+          "BAA",
+          "BBA",
+          "BAAA"
+        ],
+        "count": 7
+      },
+      {
+        "label": "all/half_even/sig/8",
+        "passed": [
+          "A",
+          "B",
+          "BA",
+          "BB",
+          "BAA",
+          "BBA",
+          "BAAA"
+        ],
+        "count": 7
+      },
+      {
+        "label": "all/half_even/sig/9",
+        "passed": [
+          "A",
+          "B",
+          "BA",
+          "BB",
+          "BAA",
+          "BBA",
+          "BAAA"
+        ],
+        "count": 7
+      },
+      {
+        "label": "all/half_even/sig/10",
+        "passed": [
+          "A",
+          "B",
+          "BA",
+          "BB",
+          "BAA",
+          "BBA",
+          "BAAA"
+        ],
+        "count": 7
+      },
+      {
+        "label": "all/half_even/sig/11",
+        "passed": [
+          "A",
+          "B",
+          "BA",
+          "BB",
+          "BAA",
+          "BBA",
+          "BAAA"
+        ],
+        "count": 7
+      },
+      {
+        "label": "all/half_even/sig/12",
+        "passed": [
+          "A",
+          "B",
+          "BA",
+          "BB",
+          "BAA",
+          "BBA",
+          "BAAA"
+        ],
+        "count": 7
+      },
+      {
+        "label": "all/half_even/sig/13",
+        "passed": [
+          "A",
+          "B",
+          "BA",
+          "BB",
+          "BAA",
+          "BBA",
+          "BAAA"
+        ],
+        "count": 7
+      },
+      {
+        "label": "all/half_even/sig/14",
+        "passed": [
+          "A",
+          "B",
+          "BA",
+          "BB",
+          "BAA",
+          "BBA",
+          "BAAA"
+        ],
+        "count": 7
+      },
+      {
+        "label": "all/half_even/sig/15",
+        "passed": [
+          "A",
+          "B",
+          "BA",
+          "BB",
+          "BAA",
+          "BBA",
+          "BAAA"
+        ],
+        "count": 7
+      },
+      {
+        "label": "all/half_even/sig/16",
+        "passed": [
+          "A",
+          "B",
+          "BA",
+          "BB",
+          "BAA",
+          "BBA",
+          "BAAA"
+        ],
+        "count": 7
+      },
+      {
+        "label": "all/half_even/sig/17",
+        "passed": [
+          "A",
+          "B",
+          "BA",
+          "BB",
+          "BAA",
+          "BBA",
+          "BAAA"
+        ],
+        "count": 7
+      },
+      {
+        "label": "all/trunc/sig/1",
+        "passed": [],
+        "count": 0
+      },
+      {
+        "label": "all/trunc/sig/2",
+        "passed": [],
+        "count": 0
+      },
+      {
+        "label": "all/trunc/sig/3",
+        "passed": [
+          "A",
+          "B"
+        ],
+        "count": 2
+      },
+      {
+        "label": "all/trunc/sig/4",
+        "passed": [
+          "A",
+          "B",
+          "BA",
+          "BB"
+        ],
+        "count": 4
+      },
+      {
+        "label": "all/trunc/sig/5",
+        "passed": [
+          "A",
+          "B",
+          "BA",
+          "BB",
+          "BAA",
+          "BBA",
+          "BAAA"
+        ],
+        "count": 7
+      },
+      {
+        "label": "all/trunc/sig/6",
+        "passed": [
+          "A",
+          "B",
+          "BA",
+          "BB",
+          "BAA",
+          "BBA",
+          "BAAA"
+        ],
+        "count": 7
+      },
+      {
+        "label": "all/trunc/sig/7",
+        "passed": [
+          "A",
+          "B",
+          "BA",
+          "BB",
+          "BAA",
+          "BBA",
+          "BAAA"
+        ],
+        "count": 7
+      },
+      {
+        "label": "all/trunc/sig/8",
+        "passed": [
+          "A",
+          "B",
+          "BA",
+          "BB",
+          "BAA",
+          "BBA",
+          "BAAA"
+        ],
+        "count": 7
+      },
+      {
+        "label": "all/trunc/sig/9",
+        "passed": [
+          "A",
+          "B",
+          "BA",
+          "BB",
+          "BAA",
+          "BBA",
+          "BAAA"
+        ],
+        "count": 7
+      },
+      {
+        "label": "all/trunc/sig/10",
+        "passed": [
+          "A",
+          "B",
+          "BA",
+          "BB",
+          "BAA",
+          "BBA",
+          "BAAA"
+        ],
+        "count": 7
+      },
+      {
+        "label": "all/trunc/sig/11",
+        "passed": [
+          "A",
+          "B",
+          "BA",
+          "BB",
+          "BAA",
+          "BBA",
+          "BAAA"
+        ],
+        "count": 7
+      },
+      {
+        "label": "all/trunc/sig/12",
+        "passed": [
+          "A",
+          "B",
+          "BA",
+          "BB",
+          "BAA",
+          "BBA",
+          "BAAA"
+        ],
+        "count": 7
+      },
+      {
+        "label": "all/trunc/sig/13",
+        "passed": [
+          "A",
+          "B",
+          "BA",
+          "BB",
+          "BAA",
+          "BBA",
+          "BAAA"
+        ],
+        "count": 7
+      },
+      {
+        "label": "all/trunc/sig/14",
+        "passed": [
+          "A",
+          "B",
+          "BA",
+          "BB",
+          "BAA",
+          "BBA",
+          "BAAA"
+        ],
+        "count": 7
+      },
+      {
+        "label": "all/trunc/sig/15",
+        "passed": [
+          "A",
+          "B",
+          "BA",
+          "BB",
+          "BAA",
+          "BBA",
+          "BAAA"
+        ],
+        "count": 7
+      },
+      {
+        "label": "all/trunc/sig/16",
+        "passed": [
+          "A",
+          "B",
+          "BA",
+          "BB",
+          "BAA",
+          "BBA",
+          "BAAA"
+        ],
+        "count": 7
+      },
+      {
+        "label": "all/trunc/sig/17",
+        "passed": [
+          "A",
+          "B",
+          "BA",
+          "BB",
+          "BAA",
+          "BBA",
+          "BAAA"
+        ],
+        "count": 7
+      },
+      {
+        "label": "all/ceil/sig/1",
+        "passed": [],
+        "count": 0
+      },
+      {
+        "label": "all/ceil/sig/2",
+        "passed": [],
+        "count": 0
+      },
+      {
+        "label": "all/ceil/sig/3",
+        "passed": [
+          "A"
+        ],
+        "count": 1
+      },
+      {
+        "label": "all/ceil/sig/4",
+        "passed": [
+          "A",
+          "B",
+          "BA",
+          "BAA"
+        ],
+        "count": 4
+      },
+      {
+        "label": "all/ceil/sig/5",
+        "passed": [
+          "A",
+          "B",
+          "BA",
+          "BB",
+          "BAA",
+          "BAAA"
+        ],
+        "count": 6
+      },
+      {
+        "label": "all/ceil/sig/6",
+        "passed": [
+          "A",
+          "B",
+          "BA",
+          "BB",
+          "BAA",
+          "BBA",
+          "BAAA"
+        ],
+        "count": 7
+      },
+      {
+        "label": "all/ceil/sig/7",
+        "passed": [
+          "A",
+          "B",
+          "BA",
+          "BB",
+          "BAA",
+          "BBA",
+          "BAAA"
+        ],
+        "count": 7
+      },
+      {
+        "label": "all/ceil/sig/8",
+        "passed": [
+          "A",
+          "B",
+          "BA",
+          "BB",
+          "BAA",
+          "BBA",
+          "BAAA"
+        ],
+        "count": 7
+      },
+      {
+        "label": "all/ceil/sig/9",
+        "passed": [
+          "A",
+          "B",
+          "BA",
+          "BB",
+          "BAA",
+          "BBA",
+          "BAAA"
+        ],
+        "count": 7
+      },
+      {
+        "label": "all/ceil/sig/10",
+        "passed": [
+          "A",
+          "B",
+          "BA",
+          "BB",
+          "BAA",
+          "BBA",
+          "BAAA"
+        ],
+        "count": 7
+      },
+      {
+        "label": "all/ceil/sig/11",
+        "passed": [
+          "A",
+          "B",
+          "BA",
+          "BB",
+          "BAA",
+          "BBA",
+          "BAAA"
+        ],
+        "count": 7
+      },
+      {
+        "label": "all/ceil/sig/12",
+        "passed": [
+          "A",
+          "B",
+          "BA",
+          "BB",
+          "BAA",
+          "BBA",
+          "BAAA"
+        ],
+        "count": 7
+      },
+      {
+        "label": "all/ceil/sig/13",
+        "passed": [
+          "A",
+          "B",
+          "BA",
+          "BB",
+          "BAA",
+          "BBA",
+          "BAAA"
+        ],
+        "count": 7
+      },
+      {
+        "label": "all/ceil/sig/14",
+        "passed": [
+          "A",
+          "B",
+          "BA",
+          "BB",
+          "BAA",
+          "BBA",
+          "BAAA"
+        ],
+        "count": 7
+      },
+      {
+        "label": "all/ceil/sig/15",
+        "passed": [
+          "A",
+          "B",
+          "BA",
+          "BB",
+          "BAA",
+          "BBA",
+          "BAAA"
+        ],
+        "count": 7
+      },
+      {
+        "label": "all/ceil/sig/16",
+        "passed": [
+          "A",
+          "B",
+          "BA",
+          "BB",
+          "BAA",
+          "BBA",
+          "BAAA"
+        ],
+        "count": 7
+      },
+      {
+        "label": "all/ceil/sig/17",
+        "passed": [
+          "A",
+          "B",
+          "BA",
+          "BB",
+          "BAA",
+          "BBA",
+          "BAAA"
+        ],
+        "count": 7
+      },
+      {
+        "label": "accept/half_up/dec/1",
+        "passed": [],
+        "count": 0
+      },
+      {
+        "label": "accept/half_up/dec/2",
+        "passed": [
+          "A",
+          "B",
+          "BA"
+        ],
+        "count": 3
+      },
+      {
+        "label": "accept/half_up/dec/3",
+        "passed": [
+          "A",
+          "B",
+          "BA"
+        ],
+        "count": 3
+      },
+      {
+        "label": "accept/half_up/dec/4",
+        "passed": [
+          "A",
+          "B",
+          "BA",
+          "BB",
+          "BAA"
+        ],
+        "count": 5
+      },
+      {
+        "label": "accept/half_up/dec/6",
+        "passed": [
+          "A",
+          "B",
+          "BA",
+          "BB",
+          "BAA",
+          "BBA",
+          "BAAA"
+        ],
+        "count": 7
+      },
+      {
+        "label": "accept/trunc/dec/1",
+        "passed": [],
+        "count": 0
+      },
+      {
+        "label": "accept/trunc/dec/2",
+        "passed": [
+          "B"
+        ],
+        "count": 1
+      },
+      {
+        "label": "accept/trunc/dec/3",
+        "passed": [
+          "A",
+          "B"
+        ],
+        "count": 2
+      },
+      {
+        "label": "accept/trunc/dec/4",
+        "passed": [
+          "A",
+          "B",
+          "BA"
+        ],
+        "count": 3
+      },
+      {
+        "label": "accept/trunc/dec/6",
+        "passed": [
+          "A",
+          "B",
+          "BA",
+          "BB",
+          "BAA",
+          "BBA",
+          "BAAA"
+        ],
+        "count": 7
+      },
+      {
+        "label": "error/half_up/dec/1",
+        "passed": [],
+        "count": 0
+      },
+      {
+        "label": "error/half_up/dec/2",
+        "passed": [],
+        "count": 0
+      },
+      {
+        "label": "error/half_up/dec/3",
+        "passed": [],
+        "count": 0
+      },
+      {
+        "label": "error/half_up/dec/4",
+        "passed": [
+          "A"
+        ],
+        "count": 1
+      },
+      {
+        "label": "error/half_up/dec/6",
+        "passed": [
+          "A",
+          "B"
+        ],
+        "count": 2
+      },
+      {
+        "label": "error/trunc/dec/1",
+        "passed": [],
+        "count": 0
+      },
+      {
+        "label": "error/trunc/dec/2",
+        "passed": [],
+        "count": 0
+      },
+      {
+        "label": "error/trunc/dec/3",
+        "passed": [],
+        "count": 0
+      },
+      {
+        "label": "error/trunc/dec/4",
+        "passed": [
+          "A"
+        ],
+        "count": 1
+      },
+      {
+        "label": "error/trunc/dec/6",
+        "passed": [
+          "A",
+          "B",
+          "AA"
+        ],
+        "count": 3
+      },
+      {
+        "label": "both/half_up/dec/1",
+        "passed": [],
+        "count": 0
+      },
+      {
+        "label": "both/half_up/dec/2",
+        "passed": [],
+        "count": 0
+      },
+      {
+        "label": "both/half_up/dec/3",
+        "passed": [],
+        "count": 0
+      },
+      {
+        "label": "both/half_up/dec/4",
+        "passed": [
+          "A"
+        ],
+        "count": 1
+      },
+      {
+        "label": "both/half_up/dec/6",
+        "passed": [
+          "A",
+          "B"
+        ],
+        "count": 2
+      },
+      {
+        "label": "both/trunc/dec/1",
+        "passed": [],
+        "count": 0
+      },
+      {
+        "label": "both/trunc/dec/2",
+        "passed": [],
+        "count": 0
+      },
+      {
+        "label": "both/trunc/dec/3",
+        "passed": [],
+        "count": 0
+      },
+      {
+        "label": "both/trunc/dec/4",
+        "passed": [
+          "A"
+        ],
+        "count": 1
+      },
+      {
+        "label": "both/trunc/dec/6",
+        "passed": [
+          "A",
+          "B",
+          "AA"
+        ],
+        "count": 3
+      }
+    ]
+  },
+  "monotone_sample_101": {
+    "A": true,
+    "B": true,
+    "AA": true,
+    "BA": true,
+    "AAA": true,
+    "BB": true,
+    "BAA": true,
+    "AAAA": true,
+    "BBA": true,
+    "BAAA": true
+  },
+  "common_p": {
+    "rows": [
+      {
+        "sequence": "A",
+        "cost_lo": 0.008681698641757848,
+        "cost_hi": 0.010531228980062366,
+        "half_up": {
+          "err_lo_p": 0.00954893040995225,
+          "err_hi_p": 0.010085344951257508,
+          "row_lo": 0.00954893040995225,
+          "row_hi": 0.010085344951257508,
+          "nonempty": true,
+          "p01_in": true
+        },
+        "trunc": {
+          "err_lo_p": 0.00982098847446655,
+          "err_hi_p": 0.010342601578456111,
+          "row_lo": 0.00982098847446655,
+          "row_hi": 0.010342601578456111,
+          "nonempty": true,
+          "p01_in": true
+        }
+      },
+      {
+        "sequence": "B",
+        "cost_lo": 0.00965810683170252,
+        "cost_hi": 0.010037752785168729,
+        "half_up": {
+          "err_lo_p": 0.009899539964652785,
+          "err_hi_p": 0.010754988518758831,
+          "row_lo": 0.009899539964652785,
+          "row_hi": 0.010037752785168729,
+          "nonempty": true,
+          "p01_in": true
+        },
+        "trunc": {
+          "err_lo_p": 0.010345330409345014,
+          "err_hi_p": 0.01113500366717036,
+          "row_lo": 0.010345330409345014,
+          "row_hi": 0.010037752785168729,
+          "nonempty": false,
+          "p01_in": false
+        }
+      },
+      {
+        "sequence": "AA",
+        "cost_lo": 0.009955853330326185,
+        "cost_hi": 0.010261138451765048,
+        "half_up": {
+          "err_lo_p": 0.009540524402178169,
+          "err_hi_p": 0.009881408069294096,
+          "row_lo": 0.009955853330326185,
+          "row_hi": 0.009881408069294096,
+          "nonempty": false,
+          "p01_in": false
+        },
+        "trunc": {
+          "err_lo_p": 0.009715593333192772,
+          "err_hi_p": 0.010039026904970362,
+          "row_lo": 0.009955853330326185,
+          "row_hi": 0.010039026904970362,
+          "nonempty": true,
+          "p01_in": true
+        }
+      },
+      {
+        "sequence": "BA",
+        "cost_lo": 0.009938612447933615,
+        "cost_hi": 0.01001381825235566,
+        "half_up": {
+          "err_lo_p": 0.009659145724989463,
+          "err_hi_p": 0.01041493445384979,
+          "row_lo": 0.009938612447933615,
+          "row_hi": 0.01001381825235566,
+          "nonempty": true,
+          "p01_in": true
+        },
+        "trunc": {
+          "err_lo_p": 0.009741239146799703,
+          "err_hi_p": 0.01092066645700912,
+          "row_lo": 0.009938612447933615,
+          "row_hi": 0.01001381825235566,
+          "nonempty": true,
+          "p01_in": true
+        }
+      },
+      {
+        "sequence": "AAA",
+        "cost_lo": 0.009949268767936626,
+        "cost_hi": 0.010010367715985293,
+        "half_up": {
+          "err_lo_p": 0.009739667024341,
+          "err_hi_p": 0.009982306803623822,
+          "row_lo": 0.009949268767936626,
+          "row_hi": 0.009982306803623822,
+          "nonempty": true,
+          "p01_in": false
+        },
+        "trunc": {
+          "err_lo_p": 0.00986633317058206,
+          "err_hi_p": 0.01008934830585626,
+          "row_lo": 0.009949268767936626,
+          "row_hi": 0.010010367715985293,
+          "nonempty": true,
+          "p01_in": true
+        }
+      },
+      {
+        "sequence": "BB",
+        "cost_lo": 0.009977008777683519,
+        "cost_hi": 0.010001977645780997,
+        "half_up": {
+          "err_lo_p": 0.009898972121501719,
+          "err_hi_p": 0.010470821290826438,
+          "row_lo": 0.009977008777683519,
+          "row_hi": 0.010001977645780997,
+          "nonempty": true,
+          "p01_in": true
+        },
+        "trunc": {
+          "err_lo_p": 0.010217109560586196,
+          "err_hi_p": 0.010682734795875498,
+          "row_lo": 0.010217109560586196,
+          "row_hi": 0.010001977645780997,
+          "nonempty": false,
+          "p01_in": false
+        }
+      },
+      {
+        "sequence": "BAA",
+        "cost_lo": 0.009998777353117546,
+        "cost_hi": 0.010013810500893162,
+        "half_up": {
+          "err_lo_p": 0.00978478304027242,
+          "err_hi_p": 0.01016040911526077,
+          "row_lo": 0.009998777353117546,
+          "row_hi": 0.010013810500893162,
+          "nonempty": true,
+          "p01_in": true
+        },
+        "trunc": {
+          "err_lo_p": 0.009826270928952637,
+          "err_hi_p": 0.01040427459745367,
+          "row_lo": 0.009998777353117546,
+          "row_hi": 0.010013810500893162,
+          "nonempty": true,
+          "p01_in": true
+        }
+      },
+      {
+        "sequence": "AAAA",
+        "cost_lo": 0.009985940157617062,
+        "cost_hi": 0.009998155777566908,
+        "half_up": {
+          "err_lo_p": 0.009624023257225254,
+          "err_hi_p": 0.009930270397149285,
+          "row_lo": 0.009985940157617062,
+          "row_hi": 0.009930270397149285,
+          "nonempty": false,
+          "p01_in": false
+        },
+        "trunc": {
+          "err_lo_p": 0.009795335081813678,
+          "err_hi_p": 0.010041871518539478,
+          "row_lo": 0.009985940157617062,
+          "row_hi": 0.009998155777566908,
+          "nonempty": true,
+          "p01_in": false
+        }
+      },
+      {
+        "sequence": "BBA",
+        "cost_lo": 0.009996984785561432,
+        "cost_hi": 0.010001977644704136,
+        "half_up": {
+          "err_lo_p": 0.009736943936161337,
+          "err_hi_p": 0.010014332908604913,
+          "row_lo": 0.009996984785561432,
+          "row_hi": 0.010001977644704136,
+          "nonempty": true,
+          "p01_in": true
+        },
+        "trunc": {
+          "err_lo_p": 0.009892212509439866,
+          "err_hi_p": 0.010115218654019075,
+          "row_lo": 0.009996984785561432,
+          "row_hi": 0.010001977644704136,
+          "nonempty": true,
+          "p01_in": true
+        }
+      },
+      {
+        "sequence": "BAAA",
+        "cost_lo": 0.009998777353116736,
+        "cost_hi": 0.010001784300266376,
+        "half_up": {
+          "err_lo_p": 0.009848206685219229,
+          "err_hi_p": 0.010035463081849987,
+          "row_lo": 0.009998777353116736,
+          "row_hi": 0.010001784300266376,
+          "nonempty": true,
+          "p01_in": true
+        },
+        "trunc": {
+          "err_lo_p": 0.009869061802822859,
+          "err_hi_p": 0.010155206710488526,
+          "row_lo": 0.009998777353116736,
+          "row_hi": 0.010001784300266376,
+          "nonempty": true,
+          "p01_in": true
+        }
+      }
+    ],
+    "half_up_intersection": [
+      0.009998777353117546,
+      0.009881408069294096
+    ],
+    "half_up_nonempty": false,
+    "p01_in_half_up": false,
+    "trunc_intersection": [
+      0.010345330409345014,
+      0.009998155777566908
+    ],
+    "trunc_nonempty": false,
+    "p01_in_trunc": false
+  },
+  "rational_separators": {
+    "AA_half_up": {
+      "p": 0.0099,
+      "cost": 27.83179374667632,
+      "error": 7.5577078205511115e-06
+    },
+    "B_trunc": {
+      "p": 0.0101,
+      "cost": 17.466454143944357,
+      "error": 3.719277329463456e-05
+    }
+  },
+  "findings": {
+    "A_fixable": 446,
+    "A_rules": [
+      "accept/half_up/sig/2",
+      "accept/half_up/sig/3",
+      "accept/half_up/sig/4",
+      "accept/half_up/sig/5",
+      "accept/half_up/sig/6",
+      "accept/half_up/sig/7",
+      "accept/half_up/sig/8",
+      "accept/half_up/sig/9"
+    ],
+    "B_fixable": 441,
+    "B_rules": [
+      "accept/half_up/sig/2",
+      "accept/half_up/sig/3",
+      "accept/half_up/sig/4",
+      "accept/half_up/sig/5",
+      "accept/half_up/sig/6",
+      "accept/half_up/sig/7",
+      "accept/half_up/sig/8",
+      "accept/half_up/sig/9"
+    ],
+    "AA_fixable": 5,
+    "AA_rules": [
+      "error/half_up/sig/1",
+      "error/half_even/sig/1",
+      "error/trunc/sig/1",
+      "error/trunc/dec/6",
+      "both/trunc/dec/6"
+    ],
+    "BA_fixable": 414,
+    "BA_rules": [
+      "accept/half_up/sig/2",
+      "accept/half_up/sig/3",
+      "accept/half_up/sig/4",
+      "accept/half_up/sig/5",
+      "accept/half_up/sig/6",
+      "accept/half_up/sig/7",
+      "accept/half_up/sig/8",
+      "accept/half_up/sig/9"
+    ],
+    "AAA_fixable": 1,
+    "AAA_rules": [
+      "error/trunc/sig/2"
+    ],
+    "BB_fixable": 395,
+    "BB_rules": [
+      "accept/half_up/sig/4",
+      "accept/half_up/sig/5",
+      "accept/half_up/sig/6",
+      "accept/half_up/sig/7",
+      "accept/half_up/sig/8",
+      "accept/half_up/sig/9",
+      "accept/half_up/sig/10",
+      "accept/half_up/sig/11"
+    ],
+    "BAA_fixable": 392,
+    "BAA_rules": [
+      "accept/half_up/sig/4",
+      "accept/half_up/sig/5",
+      "accept/half_up/sig/6",
+      "accept/half_up/sig/7",
+      "accept/half_up/sig/8",
+      "accept/half_up/sig/9",
+      "accept/half_up/sig/10",
+      "accept/half_up/sig/11"
+    ],
+    "AAAA_fixable": 0,
+    "AAAA_rules": [],
+    "BBA_fixable": 373,
+    "BBA_rules": [
+      "accept/half_up/sig/5",
+      "accept/half_up/sig/6",
+      "accept/half_up/sig/7",
+      "accept/half_up/sig/8",
+      "accept/half_up/sig/9",
+      "accept/half_up/sig/10",
+      "accept/half_up/sig/11",
+      "accept/half_up/sig/12"
+    ],
+    "BAAA_fixable": 368,
+    "BAAA_rules": [
+      "accept/half_up/sig/5",
+      "accept/half_up/sig/6",
+      "accept/half_up/sig/7",
+      "accept/half_up/sig/8",
+      "accept/half_up/sig/9",
+      "accept/half_up/sig/10",
+      "accept/half_up/sig/11",
+      "accept/half_up/sig/12"
+    ],
+    "fixes_two_of_three": 0,
+    "fixes_all_three": 0,
+    "max_hits": 7,
+    "max_hits_labels": [
+      "accept/half_up/sig/5",
+      "accept/half_up/sig/6",
+      "accept/half_up/sig/7",
+      "accept/half_up/sig/8",
+      "accept/half_up/sig/9",
+      "accept/half_up/sig/10",
+      "accept/half_up/sig/11",
+      "accept/half_up/sig/12",
+      "accept/half_up/sig/13",
+      "accept/half_up/sig/14",
+      "accept/half_up/sig/15",
+      "accept/half_up/sig/16",
+      "accept/half_up/sig/17",
+      "accept/half_even/sig/5",
+      "accept/half_even/sig/6",
+      "accept/half_even/sig/7",
+      "accept/half_even/sig/8",
+      "accept/half_even/sig/9",
+      "accept/half_even/sig/10",
+      "accept/half_even/sig/11",
+      "accept/half_even/sig/12",
+      "accept/half_even/sig/13",
+      "accept/half_even/sig/14",
+      "accept/half_even/sig/15",
+      "accept/half_even/sig/16",
+      "accept/half_even/sig/17",
+      "accept/trunc/sig/6",
+      "accept/trunc/sig/7",
+      "accept/trunc/sig/8",
+      "accept/trunc/sig/9",
+      "accept/trunc/sig/10",
+      "accept/trunc/sig/11",
+      "accept/trunc/sig/12",
+      "accept/trunc/sig/13",
+      "accept/trunc/sig/14",
+      "accept/trunc/sig/15",
+      "accept/trunc/sig/16",
+      "accept/trunc/sig/17",
+      "accept/ceil/sig/5",
+      "accept/ceil/sig/6",
+      "accept/ceil/sig/7",
+      "accept/ceil/sig/8",
+      "accept/ceil/sig/9",
+      "accept/ceil/sig/10",
+      "accept/ceil/sig/11",
+      "accept/ceil/sig/12",
+      "accept/ceil/sig/13",
+      "accept/ceil/sig/14",
+      "accept/ceil/sig/15",
+      "accept/ceil/sig/16",
+      "accept/ceil/sig/17",
+      "error/half_up/sig/3",
+      "error/half_up/sig/4",
+      "error/half_up/sig/5",
+      "error/half_up/sig/6",
+      "error/half_up/sig/7",
+      "error/half_up/sig/8",
+      "error/half_up/sig/9",
+      "error/half_up/sig/10",
+      "error/half_up/sig/11",
+      "error/half_up/sig/12",
+      "error/half_up/sig/13",
+      "error/half_up/sig/14",
+      "error/half_up/sig/15",
+      "error/half_up/sig/16",
+      "error/half_up/sig/17",
+      "error/half_even/sig/3",
+      "error/half_even/sig/4",
+      "error/half_even/sig/5",
+      "error/half_even/sig/6",
+      "error/half_even/sig/7",
+      "error/half_even/sig/8",
+      "error/half_even/sig/9",
+      "error/half_even/sig/10",
+      "error/half_even/sig/11",
+      "error/half_even/sig/12",
+      "error/half_even/sig/13",
+      "error/half_even/sig/14",
+      "error/half_even/sig/15",
+      "error/half_even/sig/16",
+      "error/half_even/sig/17",
+      "error/trunc/sig/2",
+      "error/trunc/sig/3",
+      "error/trunc/sig/4",
+      "error/trunc/sig/5",
+      "error/trunc/sig/6",
+      "error/trunc/sig/7",
+      "error/trunc/sig/8",
+      "error/trunc/sig/9",
+      "error/trunc/sig/10",
+      "error/trunc/sig/11",
+      "error/trunc/sig/12",
+      "error/trunc/sig/13",
+      "error/trunc/sig/14",
+      "error/trunc/sig/15",
+      "error/trunc/sig/16",
+      "error/trunc/sig/17",
+      "error/ceil/sig/3",
+      "error/ceil/sig/4",
+      "error/ceil/sig/5",
+      "error/ceil/sig/6",
+      "error/ceil/sig/7",
+      "error/ceil/sig/8",
+      "error/ceil/sig/9",
+      "error/ceil/sig/10",
+      "error/ceil/sig/11",
+      "error/ceil/sig/12",
+      "error/ceil/sig/13",
+      "error/ceil/sig/14",
+      "error/ceil/sig/15",
+      "error/ceil/sig/16",
+      "error/ceil/sig/17",
+      "both/half_up/sig/5",
+      "both/half_up/sig/6",
+      "both/half_up/sig/7",
+      "both/half_up/sig/8",
+      "both/half_up/sig/9",
+      "both/half_up/sig/10",
+      "both/half_up/sig/11",
+      "both/half_up/sig/12",
+      "both/half_up/sig/13",
+      "both/half_up/sig/14",
+      "both/half_up/sig/15",
+      "both/half_up/sig/16",
+      "both/half_up/sig/17",
+      "both/half_even/sig/5",
+      "both/half_even/sig/6",
+      "both/half_even/sig/7",
+      "both/half_even/sig/8",
+      "both/half_even/sig/9",
+      "both/half_even/sig/10",
+      "both/half_even/sig/11",
+      "both/half_even/sig/12",
+      "both/half_even/sig/13",
+      "both/half_even/sig/14",
+      "both/half_even/sig/15",
+      "both/half_even/sig/16",
+      "both/half_even/sig/17",
+      "both/trunc/sig/6",
+      "both/trunc/sig/7",
+      "both/trunc/sig/8",
+      "both/trunc/sig/9",
+      "both/trunc/sig/10",
+      "both/trunc/sig/11",
+      "both/trunc/sig/12",
+      "both/trunc/sig/13",
+      "both/trunc/sig/14",
+      "both/trunc/sig/15",
+      "both/trunc/sig/16",
+      "both/trunc/sig/17",
+      "both/ceil/sig/5",
+      "both/ceil/sig/6",
+      "both/ceil/sig/7",
+      "both/ceil/sig/8",
+      "both/ceil/sig/9",
+      "both/ceil/sig/10",
+      "both/ceil/sig/11",
+      "both/ceil/sig/12",
+      "both/ceil/sig/13",
+      "both/ceil/sig/14",
+      "both/ceil/sig/15",
+      "both/ceil/sig/16",
+      "both/ceil/sig/17",
+      "cost/half_up/sig/5",
+      "cost/half_up/sig/6",
+      "cost/half_up/sig/7",
+      "cost/half_up/sig/8",
+      "cost/half_up/sig/9",
+      "cost/half_up/sig/10",
+      "cost/half_up/sig/11",
+      "cost/half_up/sig/12",
+      "cost/half_up/sig/13",
+      "cost/half_up/sig/14",
+      "cost/half_up/sig/15",
+      "cost/half_up/sig/16",
+      "cost/half_up/sig/17",
+      "cost/half_even/sig/5",
+      "cost/half_even/sig/6",
+      "cost/half_even/sig/7",
+      "cost/half_even/sig/8",
+      "cost/half_even/sig/9",
+      "cost/half_even/sig/10",
+      "cost/half_even/sig/11",
+      "cost/half_even/sig/12",
+      "cost/half_even/sig/13",
+      "cost/half_even/sig/14",
+      "cost/half_even/sig/15",
+      "cost/half_even/sig/16",
+      "cost/half_even/sig/17",
+      "cost/trunc/sig/6",
+      "cost/trunc/sig/7",
+      "cost/trunc/sig/8",
+      "cost/trunc/sig/9",
+      "cost/trunc/sig/10",
+      "cost/trunc/sig/11",
+      "cost/trunc/sig/12",
+      "cost/trunc/sig/13",
+      "cost/trunc/sig/14",
+      "cost/trunc/sig/15",
+      "cost/trunc/sig/16",
+      "cost/trunc/sig/17",
+      "cost/ceil/sig/6",
+      "cost/ceil/sig/7",
+      "cost/ceil/sig/8",
+      "cost/ceil/sig/9",
+      "cost/ceil/sig/10",
+      "cost/ceil/sig/11",
+      "cost/ceil/sig/12",
+      "cost/ceil/sig/13",
+      "cost/ceil/sig/14",
+      "cost/ceil/sig/15",
+      "cost/ceil/sig/16",
+      "cost/ceil/sig/17",
+      "accept_cost/half_up/sig/5",
+      "accept_cost/half_up/sig/6",
+      "accept_cost/half_up/sig/7",
+      "accept_cost/half_up/sig/8",
+      "accept_cost/half_up/sig/9",
+      "accept_cost/half_up/sig/10",
+      "accept_cost/half_up/sig/11",
+      "accept_cost/half_up/sig/12",
+      "accept_cost/half_up/sig/13",
+      "accept_cost/half_up/sig/14",
+      "accept_cost/half_up/sig/15",
+      "accept_cost/half_up/sig/16",
+      "accept_cost/half_up/sig/17",
+      "accept_cost/half_even/sig/5",
+      "accept_cost/half_even/sig/6",
+      "accept_cost/half_even/sig/7",
+      "accept_cost/half_even/sig/8",
+      "accept_cost/half_even/sig/9",
+      "accept_cost/half_even/sig/10",
+      "accept_cost/half_even/sig/11",
+      "accept_cost/half_even/sig/12",
+      "accept_cost/half_even/sig/13",
+      "accept_cost/half_even/sig/14",
+      "accept_cost/half_even/sig/15",
+      "accept_cost/half_even/sig/16",
+      "accept_cost/half_even/sig/17",
+      "accept_cost/trunc/sig/5",
+      "accept_cost/trunc/sig/6",
+      "accept_cost/trunc/sig/7",
+      "accept_cost/trunc/sig/8",
+      "accept_cost/trunc/sig/9",
+      "accept_cost/trunc/sig/10",
+      "accept_cost/trunc/sig/11",
+      "accept_cost/trunc/sig/12",
+      "accept_cost/trunc/sig/13",
+      "accept_cost/trunc/sig/14",
+      "accept_cost/trunc/sig/15",
+      "accept_cost/trunc/sig/16",
+      "accept_cost/trunc/sig/17",
+      "accept_cost/ceil/sig/6",
+      "accept_cost/ceil/sig/7",
+      "accept_cost/ceil/sig/8",
+      "accept_cost/ceil/sig/9",
+      "accept_cost/ceil/sig/10",
+      "accept_cost/ceil/sig/11",
+      "accept_cost/ceil/sig/12",
+      "accept_cost/ceil/sig/13",
+      "accept_cost/ceil/sig/14",
+      "accept_cost/ceil/sig/15",
+      "accept_cost/ceil/sig/16",
+      "accept_cost/ceil/sig/17",
+      "error_cost/half_up/sig/5",
+      "error_cost/half_up/sig/6",
+      "error_cost/half_up/sig/7",
+      "error_cost/half_up/sig/8",
+      "error_cost/half_up/sig/9",
+      "error_cost/half_up/sig/10",
+      "error_cost/half_up/sig/11",
+      "error_cost/half_up/sig/12",
+      "error_cost/half_up/sig/13",
+      "error_cost/half_up/sig/14",
+      "error_cost/half_up/sig/15",
+      "error_cost/half_up/sig/16",
+      "error_cost/half_up/sig/17",
+      "error_cost/half_even/sig/5",
+      "error_cost/half_even/sig/6",
+      "error_cost/half_even/sig/7",
+      "error_cost/half_even/sig/8",
+      "error_cost/half_even/sig/9",
+      "error_cost/half_even/sig/10",
+      "error_cost/half_even/sig/11",
+      "error_cost/half_even/sig/12",
+      "error_cost/half_even/sig/13",
+      "error_cost/half_even/sig/14",
+      "error_cost/half_even/sig/15",
+      "error_cost/half_even/sig/16",
+      "error_cost/half_even/sig/17",
+      "error_cost/trunc/sig/6",
+      "error_cost/trunc/sig/7",
+      "error_cost/trunc/sig/8",
+      "error_cost/trunc/sig/9",
+      "error_cost/trunc/sig/10",
+      "error_cost/trunc/sig/11",
+      "error_cost/trunc/sig/12",
+      "error_cost/trunc/sig/13",
+      "error_cost/trunc/sig/14",
+      "error_cost/trunc/sig/15",
+      "error_cost/trunc/sig/16",
+      "error_cost/trunc/sig/17",
+      "error_cost/ceil/sig/6",
+      "error_cost/ceil/sig/7",
+      "error_cost/ceil/sig/8",
+      "error_cost/ceil/sig/9",
+      "error_cost/ceil/sig/10",
+      "error_cost/ceil/sig/11",
+      "error_cost/ceil/sig/12",
+      "error_cost/ceil/sig/13",
+      "error_cost/ceil/sig/14",
+      "error_cost/ceil/sig/15",
+      "error_cost/ceil/sig/16",
+      "error_cost/ceil/sig/17",
+      "all/half_up/sig/5",
+      "all/half_up/sig/6",
+      "all/half_up/sig/7",
+      "all/half_up/sig/8",
+      "all/half_up/sig/9",
+      "all/half_up/sig/10",
+      "all/half_up/sig/11",
+      "all/half_up/sig/12",
+      "all/half_up/sig/13",
+      "all/half_up/sig/14",
+      "all/half_up/sig/15",
+      "all/half_up/sig/16",
+      "all/half_up/sig/17",
+      "all/half_even/sig/5",
+      "all/half_even/sig/6",
+      "all/half_even/sig/7",
+      "all/half_even/sig/8",
+      "all/half_even/sig/9",
+      "all/half_even/sig/10",
+      "all/half_even/sig/11",
+      "all/half_even/sig/12",
+      "all/half_even/sig/13",
+      "all/half_even/sig/14",
+      "all/half_even/sig/15",
+      "all/half_even/sig/16",
+      "all/half_even/sig/17",
+      "all/trunc/sig/5",
+      "all/trunc/sig/6",
+      "all/trunc/sig/7",
+      "all/trunc/sig/8",
+      "all/trunc/sig/9",
+      "all/trunc/sig/10",
+      "all/trunc/sig/11",
+      "all/trunc/sig/12",
+      "all/trunc/sig/13",
+      "all/trunc/sig/14",
+      "all/trunc/sig/15",
+      "all/trunc/sig/16",
+      "all/trunc/sig/17",
+      "all/ceil/sig/6",
+      "all/ceil/sig/7",
+      "all/ceil/sig/8",
+      "all/ceil/sig/9",
+      "all/ceil/sig/10",
+      "all/ceil/sig/11",
+      "all/ceil/sig/12",
+      "all/ceil/sig/13",
+      "all/ceil/sig/14",
+      "all/ceil/sig/15",
+      "all/ceil/sig/16",
+      "all/ceil/sig/17",
+      "accept/half_up/dec/6",
+      "accept/trunc/dec/6"
+    ]
+  }
+}

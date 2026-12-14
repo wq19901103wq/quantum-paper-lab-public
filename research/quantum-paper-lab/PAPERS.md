@@ -1,6 +1,6 @@
 # 逐篇实现清单
 
-共 64 篇，200 项运行记录（含本地模拟与分析）；完整复现 3 篇。
+共 64 篇，207 项运行记录（含本地模拟与分析）；完整复现 3 篇。
 
 查跨方向的论文、方法和原文，可打开 [AI × 量子计算逐篇书目](docs/AI_QUANTUM_PAPERS.md)。本表按实现登记统计。
 
@@ -12,8 +12,8 @@
 | --- | ---: | --- |
 | [原子重排](directions/rearrangement/PAPERS.md) | 10 | 30 项运行记录；完整复现 0 篇 |
 | [成像、光镊生成与读出](directions/imaging-readout/PAPERS.md) | 7 | 30 项运行记录；完整复现 0 篇 |
-| [实验控制与自动优化](directions/control/PAPERS.md) | 28 | 76 项运行记录；完整复现 1 篇 |
-| [纠错与神经解码](directions/qec/PAPERS.md) | 17 | 60 项运行记录；完整复现 2 篇 |
+| [实验控制与自动优化](directions/control/PAPERS.md) | 28 | 81 项运行记录；完整复现 1 篇 |
+| [纠错与神经解码](directions/qec/PAPERS.md) | 17 | 62 项运行记录；完整复现 2 篇 |
 | [编译与调度](directions/compilation/PAPERS.md) | 2 | 4 项运行记录；完整复现 0 篇 |
 
 状态分布：
@@ -227,3 +227,10 @@
 - [Duan 与 Kimble 的腔辅助光子受控相位门](directions/control/results/photonic-cpf-20261214/metrics.json)：式 (1) 四组输入和图 2a 三项时间读数达标，图 2b 保真度为 1/5，图 2c 损失概率为 0/5。 限制：原文未列出实现中的衰减和归一细节。实验参数下的平均损失为 3.11808%，原文约 0.8%。事后改用四分之一衰减率可对齐图 2c，图 2b 仍有四点超差。
 - [Kimble 等的量子无损干涉仪](directions/control/results/qnd-optics-20261215/metrics.json)：表 II 四行达标，五幅图共 1,173/1,260 点达标。图 10 和图 12–14 所比曲线全部达标。 限制：图 4 固定角虚线只有 14/101 点达标。按式 (52) 和主轴投影计算得出一致的结果，未确定原图与公式差距的原因。
 - [Boozer 等的单原子激光](directions/control/results/boozer-laser-20261215/metrics.json)：正文参数下图 7、8 有 192/244 点达标，四能级布居全部吻合。图 10 直接按式 (1) 有 12/57 点达标。 限制：改用 4.0 MHz 后图 7、8 的 244 点全部达标，图 10 还需让腔与原子同向平移才达标。原文未确认这组条件。其他腔长、发射频谱和多能级仿真尚未覆盖。
+- [四比特码蒸馏表 I 的成本与错误率](directions/qec/results/mek-precision-20261215/metrics.json)：表 I 仍为 7/10 行达标，506 种规则最多通过 7 行。 限制：无中间舍入时，改变初始错误率无法同时修正成本和错误率。
+- [两层猫码的逻辑轴](directions/qec/results/cat-axes-20261215/metrics.json)：表 I 的 15 项仍达标。内 3 外 5 的最近阈值为 0.810918641421，原文为 0.81112。 限制：固定的逐块 Clifford 操作无法消除这个差距，未覆盖自适应操作。
+- [腔辅助光子门的时间模式](directions/control/results/cpf-modes-20261215/metrics.json)：图 2b 按条件存活归一有 2/5 点达标，逐支归一有 1/5 点达标。 限制：对时间模式取偏迹后，原衰减约定下图 2c 仍为 0/5。
+- [连续变量传态的共同损耗](directions/control/results/zhang-loss-20261215/metrics.json)：130 mW 时，两组原文转换系数下的图 8 损耗区间均与图 10 不相交。 限制：放开转换系数后，有限网格不能排除所有连续取值。图 19 理论三角仍未吻合。
+- [固定角压缩的物理约束](directions/control/results/qnd-fixed-20261215/metrics.json)：固定功率与归一化时，任意固定物理协方差的最大振幅相对偏差至少为 13.1834%。 限制：图 4 只有 14/101 个虚线顶点满足 3% 的要求，尚未确定原图的作图条件。
+- [单原子激光的腔长效应与发射谱](directions/control/results/boozer-scaling-20261215/metrics.json)：正文 4.2 MHz 下新增 1,145/1,351 点达标，图 11 发射谱为 205/213。 限制：图 5 的有限截断能减小差距，收敛结果仍超差。图 12–14 的多能级模型尚未完成。
+- [W 态损耗边界的可行态](directions/control/results/w-loss-bounds-20261215/metrics.json)：888 项中有 176 项的可行值低于原图容差下限，涉及 20 组测量设置。 限制：另外 4 组没有发现这类反例，仍缺全局下界。

@@ -2162,6 +2162,76 @@
       "metrics_path": "directions/control/results/boozer-laser-20261215/metrics.json",
       "run_path": "directions/control/results/boozer-laser-20261215/run.json",
       "paper_reproduced": false
+    },
+    {
+      "id": "qec-mek-precision",
+      "direction": "qec",
+      "title": "四比特码蒸馏表 I 的成本与错误率",
+      "summary": "表 I 仍为 7/10 行达标，506 种规则最多通过 7 行。",
+      "limitations": "无中间舍入时，改变初始错误率无法同时修正成本和错误率。",
+      "metrics_path": "directions/qec/results/mek-precision-20261215/metrics.json",
+      "run_path": "directions/qec/results/mek-precision-20261215/run.json",
+      "paper_reproduced": false
+    },
+    {
+      "id": "qec-cat-axes",
+      "direction": "qec",
+      "title": "两层猫码的逻辑轴",
+      "summary": "表 I 的 15 项仍达标。内 3 外 5 的最近阈值为 0.810918641421，原文为 0.81112。",
+      "limitations": "固定的逐块 Clifford 操作无法消除这个差距，未覆盖自适应操作。",
+      "metrics_path": "directions/qec/results/cat-axes-20261215/metrics.json",
+      "run_path": "directions/qec/results/cat-axes-20261215/run.json",
+      "paper_reproduced": false
+    },
+    {
+      "id": "control-cpf-modes",
+      "direction": "control",
+      "title": "腔辅助光子门的时间模式",
+      "summary": "图 2b 按条件存活归一有 2/5 点达标，逐支归一有 1/5 点达标。",
+      "limitations": "对时间模式取偏迹后，原衰减约定下图 2c 仍为 0/5。",
+      "metrics_path": "directions/control/results/cpf-modes-20261215/metrics.json",
+      "run_path": "directions/control/results/cpf-modes-20261215/run.json",
+      "paper_reproduced": false
+    },
+    {
+      "id": "control-zhang-loss",
+      "direction": "control",
+      "title": "连续变量传态的共同损耗",
+      "summary": "130 mW 时，两组原文转换系数下的图 8 损耗区间均与图 10 不相交。",
+      "limitations": "放开转换系数后，有限网格不能排除所有连续取值。图 19 理论三角仍未吻合。",
+      "metrics_path": "directions/control/results/zhang-loss-20261215/metrics.json",
+      "run_path": "directions/control/results/zhang-loss-20261215/run.json",
+      "paper_reproduced": false
+    },
+    {
+      "id": "control-qnd-fixed",
+      "direction": "control",
+      "title": "固定角压缩的物理约束",
+      "summary": "固定功率与归一化时，任意固定物理协方差的最大振幅相对偏差至少为 13.1834%。",
+      "limitations": "图 4 只有 14/101 个虚线顶点满足 3% 的要求，尚未确定原图的作图条件。",
+      "metrics_path": "directions/control/results/qnd-fixed-20261215/metrics.json",
+      "run_path": "directions/control/results/qnd-fixed-20261215/run.json",
+      "paper_reproduced": false
+    },
+    {
+      "id": "control-boozer-scaling",
+      "direction": "control",
+      "title": "单原子激光的腔长效应与发射谱",
+      "summary": "正文 4.2 MHz 下新增 1,145/1,351 点达标，图 11 发射谱为 205/213。",
+      "limitations": "图 5 的有限截断能减小差距，收敛结果仍超差。图 12–14 的多能级模型尚未完成。",
+      "metrics_path": "directions/control/results/boozer-scaling-20261215/metrics.json",
+      "run_path": "directions/control/results/boozer-scaling-20261215/run.json",
+      "paper_reproduced": false
+    },
+    {
+      "id": "control-w-loss-bounds",
+      "direction": "control",
+      "title": "W 态损耗边界的可行态",
+      "summary": "888 项中有 176 项的可行值低于原图容差下限，涉及 20 组测量设置。",
+      "limitations": "另外 4 组没有发现这类反例，仍缺全局下界。",
+      "metrics_path": "directions/control/results/w-loss-bounds-20261215/metrics.json",
+      "run_path": "directions/control/results/w-loss-bounds-20261215/run.json",
+      "paper_reproduced": false
     }
   ]
 }

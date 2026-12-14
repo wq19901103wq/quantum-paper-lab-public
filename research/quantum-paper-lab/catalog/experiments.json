@@ -810,6 +810,55 @@
       "environment": ".deps/bk98",
       "script": "scripts/boozer_laser.py",
       "scope": "比较两种腔长的四能级稳态和半经典基线，扫描泵浦失谐，检验真空拉比分裂。"
+    },
+    {
+      "id": "qec-mek-precision",
+      "direction": "qec",
+      "environment": "../control/.deps/bk98",
+      "script": "scripts/mek_precision.py",
+      "scope": "以百位十进制数复算十行，比较 506 种统一舍入规则，并用有理数检验共同初始错误率。"
+    },
+    {
+      "id": "qec-cat-axes",
+      "direction": "qec",
+      "environment": "../control/.deps/bk98",
+      "script": "scripts/cat_axes.py",
+      "scope": "按注 [36] 比较六种统一轴和 20 个逐块等价类，保留全部综合征。"
+    },
+    {
+      "id": "control-cpf-modes",
+      "direction": "control",
+      "environment": ".deps/bk98",
+      "script": "scripts/cpf_modes.py",
+      "scope": "对输出波包的时间模式取偏迹，比较条件存活与逐支归一的图 2b 保真度，并复算图 2c 和平均泄漏。"
+    },
+    {
+      "id": "control-zhang-loss",
+      "direction": "control",
+      "environment": ".deps/bk98",
+      "script": "scripts/zhang_loss.py",
+      "scope": "用图 8 的增益和图 10 的两支谱分别反演损耗，检验共同带宽并前推图 19。"
+    },
+    {
+      "id": "control-qnd-fixed",
+      "direction": "control",
+      "environment": ".deps/bk98",
+      "script": "scripts/qnd_fixed.py",
+      "scope": "比较图 4 的固定角虚线与式 (52)，遍历全部两点组合检验协方差的行列式下限。"
+    },
+    {
+      "id": "control-boozer-scaling",
+      "direction": "control",
+      "environment": ".deps/bk98",
+      "script": "scripts/compare_boozer_scaling.py",
+      "scope": "按腔长缩放耦合与衰减，计算稳态和量子回归谱，对照图 2、4–6、9、11 的 22 个子图。"
+    },
+    {
+      "id": "control-w-loss-bounds",
+      "direction": "control",
+      "environment": ".deps/bk98",
+      "script": "scripts/w_loss_bounds.py",
+      "scope": "针对图 11、12 的 24 组损耗设置，展开完全可分和二分纯态，在 37 个点上逐一比较上界。"
     }
   ]
 }
