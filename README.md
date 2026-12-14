@@ -12,7 +12,7 @@
 
 ## 仿真复现进展
 
-五个方向共登记 [60 篇论文](research/quantum-paper-lab/PAPERS.md)，包括上方专题书目以外的工作。按论文的模型、方法、基线、训练预算和结果选取规则，**3 篇达到整篇仿真标准**。其余 57 篇中，30 篇运行了参考实现，16 篇跑通了作者工程的一部分，5 篇跑通了配套基线，4 篇还缺实现条件，2 篇是背景或综述。单图和单项指标单独列出，公开实验数据的离线重算另列。可查阅 [196 条运行记录](research/quantum-paper-lab/catalog/runs.json)、[复算示例](research/quantum-paper-lab/docs/REPRODUCTION_DIAGNOSIS.md)和[外部依赖说明](SYNC_SCOPE.md)。
+五个方向共登记 [61 篇论文](research/quantum-paper-lab/PAPERS.md)，包括上方专题书目以外的工作。按论文的模型、方法、基线、训练预算和结果选取规则，**3 篇达到整篇仿真标准**。其余 58 篇中，31 篇运行了参考实现，16 篇跑通了作者工程的一部分，5 篇跑通了配套基线，4 篇还缺实现条件，2 篇是背景或综述。单图和单项指标单独列出，公开实验数据的离线重算另列。可查阅 [197 条运行记录](research/quantum-paper-lab/catalog/runs.json)、[复算示例](research/quantum-paper-lab/docs/REPRODUCTION_DIAGNOSIS.md)和[外部依赖说明](SYNC_SCOPE.md)。
 
 ### 整篇仿真达标
 
@@ -35,6 +35,7 @@
 | [Meier、Eastin 与 Knill，四比特码蒸馏](research/quantum-paper-lab/directions/qec/MEK_COMPARISON.md) | 图 5、6 的 1,638 个点和图 7 所列方案的成本、切换点均吻合。表 I 有 3 行超差。枚举 63 种顺序后，发现 6 段目标错误率可用更低成本达到。 |
 | Bennett 等，纠缠提纯与量子纠错 | [图 7–9、表 1、2、4](research/quantum-paper-lab/directions/qec/BDSW_HASHING_COMPARISON.md) 的 731 个图点、80 项表格对照和附录 40 项全部达标。直接 hashing 阈值为 0.810710，原文为 0.8107。F = 5/8 时双向产率为 0.004570055，高于原文下界 0.00457。四态优化得到 0.117619，与解析式吻合，逐态与正文 0.117 的差值均超出预设容差。[图 18 的电路](research/quantum-paper-lab/directions/qec/BDSW_FIVE_COMPARISON.md)重现了表 3 全部 16 行，按式 (77)、(78) 计算则只吻合 14 行。式 (89)、(90) 的 256 个错误对全部通过，但两个逻辑码字的标签互换。随机搜索最短 31 步，原文 11 步。另用精确搜索找到 [9 步电路](research/quantum-paper-lab/directions/qec/results/bdsw-search-20261214/metrics.json)，按表 1 可恢复全部 16 种输入。 |
 | [DiVincenzo、Shor 与 Smolin，猫码](research/quantum-paper-lab/directions/qec/CAT_CAPACITY_COMPARISON.md) | 表 I 的 15 行和图 9 的 41 个标记、两条参考线全部吻合。内外码长均为 5 时，临界保真度为 0.809439，原文为 0.80944。图 8 的 245 个超差点中，[196 个（80%）集中在低传输率区](research/quantum-paper-lab/directions/qec/results/cat-capacity-20261214/sampling.png)。[穷举用一至五个物理比特编码一个逻辑比特的稳定子码](research/quantum-paper-lab/directions/qec/results/cat-search-20261214/profiles.csv)，五比特猫码的阈值最低，为 0.809644。本地随机搜索漏了这一组。注 [36] 内 3 外 5 的阈值仍有差异。 |
+| [Lougovski 等，W 态纠缠边界](research/quantum-paper-lab/directions/control/W_STATE_COMPARISON.md) | 图 2 三个极值吻合，图 3–12 的 311 个边界点有 288 个达标。23 个超差点均为有损曲线，改变损耗位置可对齐图 11，仍无法同时对齐图 12。 |
 | [Duan、Wang 与 Kimble，中性原子门图 3](research/quantum-paper-lab/directions/control/NEUTRAL_GATES_COMPARISON.md) | 五条波形按峰值归一后，4,790 个顶点均吻合。保真度的八个值全部偏低。按正文计算的损失偏高，改用所引文献的衰减约定可对齐图 3C 全部 48 个损失点。 |
 | [Duan 与 Kimble，单光子探测制备多原子纠缠](research/quantum-paper-lab/directions/control/DUAN_COMPARISON.md) | 两腔的 36 种读出和单腔的总成功率吻合。10 个原子的算例达标，5 个原子的纠缠概率为 0.00018，低于原文的 0.00019。保留 N 次点击后，偏振分布也有差异。 |
 | [Braunstein 与 Kimble，连续变量密集编码](research/quantum-paper-lab/directions/control/DENSE_CODING_COMPARISON.md) | 密集编码和三条单模基线共 804 个容量值符合公式。超过压缩零拍的分界是平均 1 个光子。与理想计数的交点为 1.883486，较原文 1.884 低 0.000514，略超容差。 |

@@ -4767,6 +4767,56 @@
         "control-neutral-gates"
       ],
       "implementation_summary": "图 3A 五条波形按峰值归一后 4,790 个顶点吻合，图 3C 经验式 10 点吻合。同步改变耦合时，八组保真度极差均小于 0.0001。"
+    },
+    {
+      "id": "doi:10.1088/1367-2630/11/6/063029",
+      "title": "Verifying multipartite mode entanglement of W states",
+      "authors": [
+        "Pavel Lougovski",
+        "S. J. van Enk",
+        "Kyung Soo Choi",
+        "Scott B. Papp",
+        "Hui Deng",
+        "H. J. Kimble"
+      ],
+      "paper_url": "https://doi.org/10.1088/1367-2630/11/6/063029",
+      "reading_url": "https://arxiv.org/pdf/0903.0851v1",
+      "reading_version": "arXiv:0903.0851v1，2009-03-04",
+      "direction": "control",
+      "platform": "四个光学模式与单激发投影测量",
+      "role": "method",
+      "collection_status": "reference",
+      "reading_scope": "fulltext",
+      "implementation_status": "reference_run",
+      "paper_reproduced": false,
+      "code": [],
+      "author_code_status": "not_confirmed",
+      "reusable_part": "计算四模单激发投影方差，比较完全可分、二分和有损测量边界，另以两组随机态和显式分块态检查适用区间。",
+      "missing_conditions": "图 11、12 有损虚线有 23 个点超差。原文未指明单路衰减位置，24 组设定均无法同时对齐两图。有限实振幅搜索不保证全局最小，原文未提供散点分布和种子。",
+      "comparison_notes": "同横坐标逐点比较，保留第一级之后首臂衰减、按总点击归一的主结果。另列位置和归一约定的影响。无训练或择优。",
+      "sources": [
+        {
+          "id": "arxiv:0903.0851",
+          "type": "preprint",
+          "url": "https://arxiv.org/pdf/0903.0851v1",
+          "version": "arXiv:0903.0851v1，2009-03-04",
+          "location": "式 (1)–(45) 和图 2–12"
+        },
+        {
+          "id": "kimble-publication-nn44k-rjp22",
+          "type": "journal",
+          "url": "https://doi.org/10.1088/1367-2630/11/6/063029",
+          "version": "New Journal of Physics 11, 063029 (2009)",
+          "location": "第 4 节图 11、12 的测量条件"
+        }
+      ],
+      "document_ids": [
+        "w-state-comparison"
+      ],
+      "experiments": [
+        "control-w-state-loss"
+      ],
+      "implementation_summary": "图 2 三个极值吻合，图 3–12 的 311 个边界读数有 288 个达标，图 3–10 全部取点在容差内。"
     }
   ]
 }

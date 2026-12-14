@@ -1,0 +1,41 @@
+{
+  "experiment": {
+    "id": "control-w-state-loss",
+    "direction": "control",
+    "script": "scripts/w_state_loss.py"
+  },
+  "status": "passed",
+  "exit_code": 0,
+  "elapsed_seconds": 19.74390850000782,
+  "command": [
+    "python3",
+    "scripts/w_state_loss.py",
+    "--output",
+    "results/w-state-20261214/metrics.json"
+  ],
+  "additional_commands": [],
+  "timestamp_utc": "2026-12-14T15:37:18.360739+00:00",
+  "environment": {
+    "python": "3.11.15",
+    "machine": "arm64",
+    "packages": {
+      "numpy": "1.26.4",
+      "matplotlib": "3.7.2"
+    }
+  },
+  "sha256": {
+    "scripts/w_state_verification.py": "27194b50decb390be8a82988b2a5f0d55732fe8cf1a8b7caf0b7e9ea58d848ea",
+    "scripts/w_scatter_product.py": "88f1b99da6663a4cd21a82d0bb5779484d960b40fc8c709946df713bf8b0c650",
+    "scripts/w_scatter_biseparable.py": "f6d6a9a2d1fd22af2042b5313f2773f0140181c21d90eb497a7e2f1b2e9bb32a",
+    "scripts/w_state_loss.py": "8cfd31d452ee6cd03361201dbf883b7dfd735b0a577e1683a93b0f778e077d2e",
+    "tests/test_w_scatter_product.py": "2f4d84bc12477535bcd372eca6468576b166ad3393777ec939777c1e0750e151",
+    "tests/test_w_scatter_biseparable.py": "c9fddb5d8f044c09927a295b375dda632126919416191b7bc9de59376cf0d2af",
+    "tests/test_w_state_loss.py": "49df999fa1e05e73bb2d07418d6e4a890d8d84dc6d26b2ef165f5b4a92359282",
+    "results/w-state-20261214/protocol.md": "b3f016e9f4a6fc3e5b87d2b6577a35282bbda9e5fc0cd20fc64b1f89a86aec69",
+    "results/kimble-crosscheck-20261214/compare_w.py": "479e3de00c1cb84df5fce05c2c9f4637fa624483d8850921e6d6c680315d09d7",
+    "results/kimble-crosscheck-20261214/original.csv": "655f975a0bf1bd9621cfd7c5c1b855ab8a0999155b39ea0b663a9f02f6af9200",
+    "results/kimble-crosscheck-20261214/digitize.py": "021dd2dbc36175d274c83dac64e4078759bac75685e0a0731b11a50d19b25490",
+    "results/kimble-crosscheck-20261214/w_comparison.csv": "6109a5684152e5845546b8b2626594901b747dc6de0579a284ebd98179d9529b",
+    "results/kimble-crosscheck-20261214/protocol.md": "3000753e8010800462c5f6c4ca3b5754c29d2ce17c7cc371b64ba9ff3d4f3420"
+  }
+}

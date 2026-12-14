@@ -2948,6 +2948,19 @@
         "quantum-networks",
         "reproduction-methods"
       ]
+    },
+    {
+      "id": "w-state-comparison",
+      "path": "directions/control/W_STATE_COMPARISON.md",
+      "title": "Lougovski 等的 W 态纠缠判据图 2–12",
+      "category": "implementation",
+      "summary": "计算四模单激发投影方差，比较完全可分、二分和有损测量边界，另以两组随机态和显式分块态检查适用区间。",
+      "topic_ids": [
+        "kimble-lab",
+        "quantum-characterization",
+        "quantum-networks",
+        "reproduction-methods"
+      ]
     }
   ],
   "search_goal_groups": [
@@ -5863,8 +5876,16 @@
         "参数估计",
         "系统辨识"
       ],
-      "document_ids": [],
-      "relations": []
+      "document_ids": [
+        "w-state-comparison"
+      ],
+      "relations": [
+        {
+          "catalog": "runs",
+          "id": "control-w-state-loss",
+          "reason": "计算四模单激发投影方差，比较完全可分、二分和有损测量边界，另以两组随机态和显式分块态检查适用区间。"
+        }
+      ]
     },
     {
       "id": "quantum-machine-learning",
@@ -7290,7 +7311,8 @@
         "broadband-comparison",
         "domains-comparison",
         "duan-comparison",
-        "neutral-gates-comparison"
+        "neutral-gates-comparison",
+        "w-state-comparison"
       ],
       "relations": [
         {
@@ -7612,6 +7634,11 @@
           "catalog": "runs",
           "id": "control-neutral-gates",
           "reason": "对单光子散射求解腔和原子的振幅方程，逐点比较反射波形、门保真度与静态和时变耦合下的光子损失。"
+        },
+        {
+          "catalog": "runs",
+          "id": "control-w-state-loss",
+          "reason": "计算四模单激发投影方差，比较完全可分、二分和有损测量边界，另以两组随机态和显式分块态检查适用区间。"
         }
       ]
     },
@@ -8153,7 +8180,8 @@
         "broadband-comparison",
         "domains-comparison",
         "duan-comparison",
-        "neutral-gates-comparison"
+        "neutral-gates-comparison",
+        "w-state-comparison"
       ],
       "relations": [
         {
@@ -9877,6 +9905,11 @@
           "catalog": "runs",
           "id": "control-neutral-gates",
           "reason": "对单光子散射求解腔和原子的振幅方程，逐点比较反射波形、门保真度与静态和时变耦合下的光子损失。"
+        },
+        {
+          "catalog": "runs",
+          "id": "control-w-state-loss",
+          "reason": "计算四模单激发投影方差，比较完全可分、二分和有损测量边界，另以两组随机态和显式分块态检查适用区间。"
         }
       ]
     },
@@ -10071,7 +10104,8 @@
         "broadband-comparison",
         "domains-comparison",
         "duan-comparison",
-        "neutral-gates-comparison"
+        "neutral-gates-comparison",
+        "w-state-comparison"
       ],
       "relations": [
         {
@@ -10268,6 +10302,11 @@
           "catalog": "runs",
           "id": "control-neutral-gates",
           "reason": "对单光子散射求解腔和原子的振幅方程，逐点比较反射波形、门保真度与静态和时变耦合下的光子损失。"
+        },
+        {
+          "catalog": "runs",
+          "id": "control-w-state-loss",
+          "reason": "计算四模单激发投影方差，比较完全可分、二分和有损测量边界，另以两组随机态和显式分块态检查适用区间。"
         }
       ]
     },
@@ -13871,12 +13910,13 @@
       "title": "Verifying multipartite mode entanglement of W states",
       "url": "https://authors.library.caltech.edu/records/nn44k-rjp22",
       "version": "2009-06-16；article；2026-11-11 目录快照。",
-      "read_scope": "通读 arXiv:0903.0851v1 全部 11 页、§§I–V、Eqs. 1–45、Figs. 1–12 与图注及参考文献；未与 NJP 正式排版版逐页比较，未逐式重推或运行数值模型。作者程序与原图数组尚未确认。",
+      "read_scope": "通读 arXiv:0903.0851v1 全部 11 页、§§I–V、式 (1)–(45)、图 1–12 与图注及参考文献。2026-12-14 复算图 2–12，另对读期刊版的有损测量条件，未逐页比较两个版本。",
       "document_ids": [
         "kimble-bibliography",
         "kimble-lab",
         "kimble-w-state-verification-2009",
-        "kimble-reading-index"
+        "kimble-reading-index",
+        "w-state-comparison"
       ],
       "related_source_ids": [
         "kimble-author-feed"
@@ -13915,7 +13955,8 @@
       "reading_version": "arXiv:0903.0851v1；2009-03-04",
       "reading_url": "https://arxiv.org/pdf/0903.0851v1",
       "reading_level": "full-main-text",
-      "reading_date": "2026-11-11"
+      "reading_date": "2026-11-11",
+      "paper_id": "doi:10.1088/1367-2630/11/6/063029"
     },
     {
       "id": "kimble-publication-fr6eb-ta892",

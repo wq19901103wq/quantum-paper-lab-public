@@ -8,6 +8,12 @@
 
 ![论文与本地指标差得很远时，先查哪里？ 物理模型与可见信息，逐项比较动力学、噪声和策略输入 → 方法及预算，核对原训练、基线、初值和停止规则 → 同口径计分，按原文主指标与选模规则重读结果 → 回到具体运行，用配置、轨迹和失败例定位仍未解释的差异。](assets/guide-reproduction-diagnosis.svg)
 
+## 为什么有些边界偏差无法靠增加搜索次数解决
+
+[W 态图 11](../directions/control/W_STATE_COMPARISON.md)在 R=0.4 时读出 0.15449。把两块张量积直接展开，得到满足 q 与 R 的态，方差只有 0.10319。这一可行值已低于原图的容差下限。保持同一光路再优化，只能让最小值相同或更低。改查[衰减器位置与归一方式](../directions/control/results/w-state-20261214/loss.csv)，输入端损耗能解释图 11 的全部点，在图 12 仍有 8 个点超差。
+
+另一处易错点是混合后筛选单激发。初版抽样用目标 q 做归一，无法独立检验构造出的 q。现改用实际概率，以 wᵢqᵢ 加权合并投影，另用密度矩阵复算。图 5、6 的低方差混态集中在纯态曲线第一个零点之后。求出相同投影对应的两个根并混合，两根之间也能得到零方差。原图采样止于第一个零点之前，故这些混态不推翻图上读数。[分支和可行态](../directions/control/results/w-state-20261214/metrics.json)
+
 ## 波形吻合时，怎样查门保真度和光子损失
 
 [中性原子门图 3](../directions/control/NEUTRAL_GATES_COMPARISON.md)的五条波形按峰值归一后均吻合，但原图输入的平方积分约为 0.2054，不能从归一波形读出透过率。我们保留原振幅，用全零分支的有符号重叠和其余分支的理想值算出[保真度上界](../directions/control/results/neutral-gates-20261214/curves.csv)。图 3B 的八个值都超过这一约定下的上界。全零分支与原子无耦合，所以继续调 g 无法补上差距。从图 3A 的两条绝对值曲线积分也能估计差距，但相位未知，不能把估计当成精确值。
@@ -547,3 +553,7 @@ python -m unittest discover -s "$I/tests" -p test_ensemble_replay.py
 [Zhang 等图 2–5](../directions/control/ZHANG_TELEPORT_COMPARISON.md)的初步取点都在人工读图容差内。改用原图折线后，两条理想曲线随压缩量增大出现相反方向的系统偏差。首轮把理想探测扩展到了 Bob 的分束镜。只将该器件恢复为正文的 99% 功率反射率，两条线从 471/1,202 点提高到 1,202/1,202 点。遇到多个器件串联时，应先列出图注明确设为理想的器件，再查其余器件的正文参数。保留[两种条件的全部差值](../directions/control/results/zhang-curves-20261214/comparison.csv)。
 
 同文第 IV D 节从实测值回推压缩量，单看保真度会接受两种损耗模型。再看原文同时给出的噪声和两项压缩量，只有加入 EPR 模式重叠的一组全部吻合。作者未列出完整传递函数，这个解释仍有不确定性。[回推结果](../directions/control/results/zhang-curves-20261214/metrics.json)
+
+### 换轴与损耗位置对纠缠边界的影响
+
+[Lougovski 等图 2–12](../directions/control/results/kimble-crosscheck-20261214/README.md)中，按 r 和按 R=8rp/(3q²) 取下凸包可得到不同的边界。按各图的横坐标独立核对后，图 3–9 的 202 个采样均达标。计算稀有的多激发概率 r 时，用 1−q−p 相减会在小概率端得到负数，已改为直接累加。图 11、12 的功率透射率虽同为 60%，损耗放在输入端和第一级分束后会给出不同曲线。将损耗移至输入端只使图 11 完全达标，不能据此判定作者采用了这种接法。[逐点误差和不同假设](../directions/control/results/kimble-crosscheck-20261214/w_comparison.csv)
