@@ -2935,6 +2935,19 @@
         "quantum-networks",
         "reproduction-methods"
       ]
+    },
+    {
+      "id": "neutral-gates-comparison",
+      "path": "directions/control/NEUTRAL_GATES_COMPARISON.md",
+      "title": "Duan、Wang 和 Kimble 的中性原子门图 3",
+      "category": "implementation",
+      "summary": "对单光子散射求解腔和原子的振幅方程，逐点比较反射波形、门保真度与静态和时变耦合下的光子损失。",
+      "topic_ids": [
+        "kimble-lab",
+        "neutral-atom-foundations",
+        "quantum-networks",
+        "reproduction-methods"
+      ]
     }
   ],
   "search_goal_groups": [
@@ -5904,7 +5917,8 @@
         "gate-metrics",
         "noise-qec",
         "atommovr-reading",
-        "kimble-lab"
+        "kimble-lab",
+        "neutral-gates-comparison"
       ],
       "relations": [
         {
@@ -5931,6 +5945,11 @@
           "catalog": "sources",
           "id": "kimble-publication-zk072-cgw23",
           "reason": "近表面输运、Casimir–Polder 力与 LG 光镊，补充已有自由空间原子制备路线。"
+        },
+        {
+          "catalog": "runs",
+          "id": "control-neutral-gates",
+          "reason": "对单光子散射求解腔和原子的振幅方程，逐点比较反射波形、门保真度与静态和时变耦合下的光子损失。"
         }
       ]
     },
@@ -7270,7 +7289,8 @@
         "dense-coding-comparison",
         "broadband-comparison",
         "domains-comparison",
-        "duan-comparison"
+        "duan-comparison",
+        "neutral-gates-comparison"
       ],
       "relations": [
         {
@@ -7587,6 +7607,11 @@
           "catalog": "runs",
           "id": "control-duan",
           "reason": "从联合态计算两腔偏振读出，按单腔的等概率路径模型计数，逐次激发制备 Dicke 态和叠加态。"
+        },
+        {
+          "catalog": "runs",
+          "id": "control-neutral-gates",
+          "reason": "对单光子散射求解腔和原子的振幅方程，逐点比较反射波形、门保真度与静态和时变耦合下的光子损失。"
         }
       ]
     },
@@ -8127,7 +8152,8 @@
         "dense-coding-comparison",
         "broadband-comparison",
         "domains-comparison",
-        "duan-comparison"
+        "duan-comparison",
+        "neutral-gates-comparison"
       ],
       "relations": [
         {
@@ -9846,6 +9872,11 @@
           "catalog": "runs",
           "id": "control-duan",
           "reason": "从联合态计算两腔偏振读出，按单腔的等概率路径模型计数，逐次激发制备 Dicke 态和叠加态。"
+        },
+        {
+          "catalog": "runs",
+          "id": "control-neutral-gates",
+          "reason": "对单光子散射求解腔和原子的振幅方程，逐点比较反射波形、门保真度与静态和时变耦合下的光子损失。"
         }
       ]
     },
@@ -10039,7 +10070,8 @@
         "dense-coding-comparison",
         "broadband-comparison",
         "domains-comparison",
-        "duan-comparison"
+        "duan-comparison",
+        "neutral-gates-comparison"
       ],
       "relations": [
         {
@@ -10231,6 +10263,11 @@
           "catalog": "runs",
           "id": "control-duan",
           "reason": "从联合态计算两腔偏振读出，按单腔的等概率路径模型计数，逐次激发制备 Dicke 态和叠加态。"
+        },
+        {
+          "catalog": "runs",
+          "id": "control-neutral-gates",
+          "reason": "对单光子散射求解腔和原子的振幅方程，逐点比较反射波形、门保真度与静态和时变耦合下的光子损失。"
         }
       ]
     },
@@ -14927,10 +14964,11 @@
       "title": "Robust quantum gates on neutral atoms with cavity-assisted photon scattering",
       "url": "https://authors.library.caltech.edu/records/xcpmd-42277",
       "version": "2005-09；article；2026-11-11 目录快照。",
-      "read_scope": "已整理书目与来源；正文未逐篇阅读。代表作的摘要或局部正文阅读范围见专题导读。",
+      "read_scope": "对读正式版和预印本的单光子输入输出、门保真度、损失与图 3，另查正式版文献 [24] 的式 (6)。",
       "document_ids": [
         "kimble-bibliography",
-        "kimble-lab"
+        "kimble-lab",
+        "neutral-gates-comparison"
       ],
       "related_source_ids": [
         "kimble-author-feed"
@@ -14948,7 +14986,11 @@
       "issue": "3",
       "pages": "Art. No. 032333",
       "abstract": "We propose a scheme to achieve quantum computation with neutral atoms whose interactions are catalyzed by single photons. Conditional quantum gates, including an N-atom Toffoli gate and nonlocal gates on remote atoms, are obtained through cavity-assisted photon scattering in a manner that is robust to random variation in the atom-photon coupling rate and which does not require localization in the Lamb-Dicke regime. The dominant noise in our scheme is automatically detected for each gate operation, leading to signalled errors which do not preclude efficient quantum computation even if the error probability is close to the unity.",
-      "abstract_scope": "官方元数据原摘要，用于检索；保存不表示逐篇精读。"
+      "abstract_scope": "官方元数据原摘要，用于检索；保存不表示逐篇精读。",
+      "paper_id": "doi:10.1103/PhysRevA.72.032333",
+      "reading_level": "selected-sections",
+      "reading_date": "2026-12-14",
+      "reading_url": "https://authors.library.caltech.edu/api/records/xcpmd-42277/files/DUApra05.pdf/content"
     },
     {
       "id": "kimble-publication-988a7-jw356",

@@ -4720,6 +4720,53 @@
         "control-duan"
       ],
       "implementation_summary": "两腔 9 组共 36 种读出和单腔总成功率吻合。10 个原子按路径计数得到纠缠概率 0.01772281，平均 56.424 次，均符合正文精度。"
+    },
+    {
+      "id": "doi:10.1103/PhysRevA.72.032333",
+      "title": "Robust quantum gates on neutral atoms with cavity-assisted photon scattering",
+      "authors": [
+        "L.-M. Duan",
+        "B. Wang",
+        "H. J. Kimble"
+      ],
+      "paper_url": "https://doi.org/10.1103/PhysRevA.72.032333",
+      "reading_url": "https://authors.library.caltech.edu/api/records/xcpmd-42277/files/DUApra05.pdf/content",
+      "reading_version": "Physical Review A 72, 032333 (2005)",
+      "direction": "control",
+      "platform": "中性原子、单边光学腔与单光子散射",
+      "role": "method",
+      "collection_status": "reference",
+      "reading_scope": "fulltext",
+      "implementation_status": "reference_run",
+      "paper_reproduced": false,
+      "code": [],
+      "author_code_status": "not_confirmed",
+      "reusable_part": "对单光子散射求解腔和原子的振幅方程，逐点比较反射波形、门保真度与静态和时变耦合下的光子损失。",
+      "missing_conditions": "按分支归一后图 3B 的八个值全部偏低。按正文计算，图 3C、D 的损失偏高。按文献 [24] 的衰减项计算，图 3C 损失 48 点吻合，图 3D 时变均值仅 1/4 达标，原文未给相位分布和样本。",
+      "comparison_notes": "按时间积分输入输出方程。经验式与两种振幅衰减约定分别报告。以空腔分支推算保真度上界，另从图 3A 波形独立估计。无训练或择优。",
+      "sources": [
+        {
+          "id": "kimble-publication-xcpmd-42277",
+          "type": "journal",
+          "url": "https://authors.library.caltech.edu/api/records/xcpmd-42277/files/DUApra05.pdf/content",
+          "version": "Physical Review A 72, 032333 (2005)",
+          "location": "式 (1)、(2)，第 3–4 页图 3 和正文"
+        },
+        {
+          "id": "arxiv:quant-ph/0505054",
+          "type": "preprint",
+          "url": "https://arxiv.org/src/quant-ph/0505054v1",
+          "version": "arXiv:quant-ph/0505054v1，2005-05-09",
+          "location": "图 3 矢量路径 d77p3n.eps 和图注"
+        }
+      ],
+      "document_ids": [
+        "neutral-gates-comparison"
+      ],
+      "experiments": [
+        "control-neutral-gates"
+      ],
+      "implementation_summary": "图 3A 五条波形按峰值归一后 4,790 个顶点吻合，图 3C 经验式 10 点吻合。同步改变耦合时，八组保真度极差均小于 0.0001。"
     }
   ]
 }

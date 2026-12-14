@@ -1,11 +1,11 @@
 # 实验控制与自动优化：逐篇实现状态
 
-71 项运行记录；完整复现 1 篇。共享基线运行不代表论文方法已实现。
+72 项运行记录；完整复现 1 篇。共享基线运行不代表论文方法已实现。
 
 ![实验控制与自动优化的论文任务与评测路径](figures/papers.svg)
 
 由总仓库 scripts/render_catalog.py 生成；修改 catalog/papers.json 后重新生成。
-清单 SHA256：`4f927c36cbf5a98bd8b2e7ba7f3d92336d45cdf99ae38237b1625ca82456bf91`
+清单 SHA256：`f0e2a4a645048035b92655a308a54dc064a0ae46dff2cc4255366b9ae23ad890`
 
 ## Reinforcement learning in cold atom experiments
 
@@ -775,3 +775,30 @@
 
 - [Physical Review Letters 90, 253601 (2003)](https://authors.library.caltech.edu/api/records/pvnjv-fzc80/files/DUAprl03.pdf/content)：第 1–4 页，图 1、2 和式 (1)–(6)，第 3 页两组算例
 - [arXiv:quant-ph/0301164v1，2003-01-29](https://arxiv.org/pdf/quant-ph/0301164v1)：预印本只列出 10 个原子的算例，正式版另有 5 个原子的算例。
+
+## Robust quantum gates on neutral atoms with cavity-assisted photon scattering
+
+[论文](https://doi.org/10.1103/PhysRevA.72.032333) · `doi:10.1103/PhysRevA.72.032333`
+
+平台：中性原子、单边光学腔与单光子散射。材料：全文。收录：参考库。角色：method。
+
+当前状态：**参考实现已运行**。图 3A 五条波形按峰值归一后 4,790 个顶点吻合，图 3C 经验式 10 点吻合。同步改变耦合时，八组保真度极差均小于 0.0001。
+
+运行记录：
+
+- [Duan、Wang 和 Kimble 的中性原子门图 3](results/neutral-gates-20261214/metrics.json)：图 3A 五条波形按峰值归一后 4,790 个顶点吻合，图 3C 经验式 10 点吻合。同步改变耦合时，八组保真度极差均小于 0.0001。 限制：按分支归一后图 3B 的八个值全部偏低。按正文计算，图 3C、D 的损失偏高。按文献 [24] 的衰减项计算，图 3C 损失 48 点吻合，图 3D 时变均值仅 1/4 达标，原文未给相位分布和样本。
+
+可复用源码：
+
+- 现有材料中尚未确认对应源码；下列工具建议仍需选定版本和验证，不表示作者提供了实现。
+
+可实现部分：对单光子散射求解腔和原子的振幅方程，逐点比较反射波形、门保真度与静态和时变耦合下的光子损失。
+
+缺少的条件：按分支归一后图 3B 的八个值全部偏低。按正文计算，图 3C、D 的损失偏高。按文献 [24] 的衰减项计算，图 3C 损失 48 点吻合，图 3D 时变均值仅 1/4 达标，原文未给相位分布和样本。
+
+比较方式与限制：按时间积分输入输出方程。经验式与两种振幅衰减约定分别报告。以空腔分支推算保真度上界，另从图 3A 波形独立估计。无训练或择优。
+
+来源与版本：
+
+- [Physical Review A 72, 032333 (2005)](https://authors.library.caltech.edu/api/records/xcpmd-42277/files/DUApra05.pdf/content)：式 (1)、(2)，第 3–4 页图 3 和正文
+- [arXiv:quant-ph/0505054v1，2005-05-09](https://arxiv.org/src/quant-ph/0505054v1)：图 3 矢量路径 d77p3n.eps 和图注
