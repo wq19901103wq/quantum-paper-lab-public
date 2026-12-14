@@ -1,6 +1,6 @@
 # 逐篇实现清单
 
-共 64 篇，221 项运行记录（含本地模拟与分析）；完整复现 3 篇。
+共 64 篇，227 项运行记录（含本地模拟与分析）；完整复现 3 篇。
 
 查跨方向的论文、方法和原文，可打开 [AI × 量子计算逐篇书目](docs/AI_QUANTUM_PAPERS.md)。本表按实现登记统计。
 
@@ -10,10 +10,10 @@
 
 | 方向 | 篇数 | 当前状态 |
 | --- | ---: | --- |
-| [原子重排](directions/rearrangement/PAPERS.md) | 10 | 30 项运行记录；完整复现 0 篇 |
-| [成像、光镊生成与读出](directions/imaging-readout/PAPERS.md) | 7 | 30 项运行记录；完整复现 0 篇 |
-| [实验控制与自动优化](directions/control/PAPERS.md) | 28 | 90 项运行记录；完整复现 1 篇 |
-| [纠错与神经解码](directions/qec/PAPERS.md) | 17 | 67 项运行记录；完整复现 2 篇 |
+| [原子重排](directions/rearrangement/PAPERS.md) | 10 | 31 项运行记录；完整复现 0 篇 |
+| [成像、光镊生成与读出](directions/imaging-readout/PAPERS.md) | 7 | 31 项运行记录；完整复现 0 篇 |
+| [实验控制与自动优化](directions/control/PAPERS.md) | 28 | 91 项运行记录；完整复现 1 篇 |
+| [纠错与神经解码](directions/qec/PAPERS.md) | 17 | 70 项运行记录；完整复现 2 篇 |
 | [编译与调度](directions/compilation/PAPERS.md) | 2 | 4 项运行记录；完整复现 0 篇 |
 
 状态分布：
@@ -248,3 +248,9 @@
 - [表面码图 5a 的桥接位噪声](directions/qec/results/colmenarez-bridge-20261215/metrics.json)：旋转 UEA 的原电路有 4/67 点达标。按整次试验选择电路，额外噪声分支至少要占 97.40% 才能覆盖 67 个可读点。 限制：混合区间只针对两组既有计数。作者作图电路和另 8 个点仍无法确定。
 - [储备池容量的零延迟项](directions/control/results/fujii-delay-20261215/metrics.json)：按原定义 12 条曲线仅 1 条达标。仅算过去的延迟时有 2 条达标，仍没有能统一解释所有曲线的权重。 限制：权重变化是诊断，保留原仿真数据和判定。原图耦合与输入实例仍未确认。
 - [强耦合下的交叉偏振频谱](directions/control/results/birnbaum-ideal-20261215/metrics.json)：补充图 1 红色透射曲线 291/291 点达标，零延迟关联曲线为 496/504。 限制：关联曲线两侧外翼各有 4 点超差。未覆盖同偏振频谱与时延。
+- [Yan 等表 20 的匹配解码](directions/qec/results/yan-si1000-20261215/metrics.json)：表 20 的匹配解码共模拟 3,450 万次，8 个均值都落在预定范围内。最大差出现在码距 7、p=0.004，论文为 2.17%，本次为 2.13533%，差 −0.03467 个百分点。 限制：空闲噪声按每轮开始前的数据错误处理，作者入口只给出统一噪声。表 20 的 TCN 迁移与微调尚未重训。
+- [Sivak 等图 5c 的配对训练](directions/qec/results/sivak-pairs-20261215/metrics.json)：码距 13→15 的式（8）学习速度变化，原图为 −5.54%，本次为 −2.64%，差 +2.90 个百分点。两套灵敏度场分别得到 −6.86% 和 +1.58%。 限制：四组配对训练不足以确认变化方向。36 个重叠窗口共用训练数据。
+- [Lahiri 与 Marquardt 表 I 的逻辑位串](directions/qec/results/lahiri-gross-basis-20261215/metrics.json)：表 I 标注 010101000000，独立逻辑基读作 010010000011，相差 5 位。固定基平移有 36 种读数，原顺序无命中，另许重排时有 6 个偏移可命中。 限制：事后选择位序或换基无法证明作者采用了该逻辑基。
+- [AtomMovr 图 5d 的装载与重排](directions/rearrangement/results/atommovr-supply-20261215/metrics.json)：图 5d 在 30% 装载、分区布局下，InsideOut 成功次数从论文 348/400 变为 338/400。差值 −2.50 个百分点中，−2.25 来自数量不足，−0.25 来自足量后失败。 限制：未取得作者逐次初态，短缺分解只依据归档汇总数据。
+- [Peters 等修订图 4c 的仿射策略](directions/control/results/peters-affine-20261215/metrics.json)：高温曲线的起点能量，作者权重复跑为 506.51 μK，重训为 494.48 μK，差 −12.02 μK。枚举全部配对抽法后仍为 97/100 个时点在容限内。 限制：三个超差时点未变，五个种子的重采样无法补足作者训练过程记录。
+- [Anteneh 等图 10 的边界误差](directions/imaging-readout/results/ensemble-edges-20261215/metrics.json)：统一每分量 RMSE 后，外侧五层网络减贝叶斯的均值，原图约为 0.030950，本地重训与缓存为 0.029748，差 −0.001202。两者均为贝叶斯误差较低。 限制：放宽读图误差后部分边带无法区分。作者二维权重与具体训练批次仍缺失。

@@ -1,0 +1,1120 @@
+{
+  "scope": "Lahiri & Marquardt arXiv:2611.18504v2 表 I [[144,12,12]] gross 码：附录 30 位 flip 与 Bravyi arXiv:2308.07915v2 式(16)+表7 逻辑基的 GF(2) 诊断（纯标准库离线复算，非论文新指标）",
+  "paper": "arXiv:2611.18504v2 表 I；逻辑基取自 arXiv:2308.07915v2 式(16)+表 7",
+  "offline": true,
+  "stim_used": false,
+  "python_min": "3.9",
+  "paper_reproduced": false,
+  "reproduction_status": "diagnostic-only",
+  "inputs": {
+    "flip_source": "scripts/lahiri_gross.py",
+    "flip_sha256": "f96e7ecc55d7ff8572261b273378fb8ce1b3321bc1f4cb5c57a709cbf8c4d045",
+    "flip": [
+      3,
+      10,
+      17,
+      19,
+      25,
+      28,
+      34,
+      39,
+      43,
+      53,
+      58,
+      67,
+      77,
+      80,
+      82,
+      85,
+      87,
+      96,
+      100,
+      101,
+      104,
+      113,
+      116,
+      118,
+      120,
+      121,
+      132,
+      136,
+      137,
+      143
+    ],
+    "flip_qubit_count": 30,
+    "baseline_metrics": "results/lahiri-gross-20261213/metrics.json",
+    "baseline_bravyi_bits": "010010000011",
+    "archive_consistent": true,
+    "target": "010101000000"
+  },
+  "gf2_verification": {
+    "rank_x_checks": 66,
+    "rank_z_checks": 66,
+    "x_z_checks_commute": true,
+    "logical_x_commutes_z_checks": true,
+    "logical_z_commutes_x_checks": true,
+    "logical_symplectic_dual": true,
+    "flip_commutes_z_checks": true,
+    "flip_syndrome": "010010000011",
+    "rank_x_ok": true,
+    "rank_z_ok": true
+  },
+  "fixed_basis": {
+    "translations": [
+      {
+        "a": 0,
+        "b": 0,
+        "bitstring": "010010000011",
+        "distance": 5,
+        "weight": 4
+      },
+      {
+        "a": 0,
+        "b": 1,
+        "bitstring": "001111001010",
+        "distance": 5,
+        "weight": 6
+      },
+      {
+        "a": 0,
+        "b": 2,
+        "bitstring": "110000001001",
+        "distance": 5,
+        "weight": 4
+      },
+      {
+        "a": 0,
+        "b": 3,
+        "bitstring": "001101000011",
+        "distance": 4,
+        "weight": 5
+      },
+      {
+        "a": 0,
+        "b": 4,
+        "bitstring": "100010001010",
+        "distance": 7,
+        "weight": 4
+      },
+      {
+        "a": 0,
+        "b": 5,
+        "bitstring": "000010001001",
+        "distance": 6,
+        "weight": 3
+      },
+      {
+        "a": 1,
+        "b": 0,
+        "bitstring": "110011010101",
+        "distance": 6,
+        "weight": 7
+      },
+      {
+        "a": 1,
+        "b": 1,
+        "bitstring": "000111100100",
+        "distance": 4,
+        "weight": 5
+      },
+      {
+        "a": 1,
+        "b": 2,
+        "bitstring": "101011110001",
+        "distance": 8,
+        "weight": 7
+      },
+      {
+        "a": 1,
+        "b": 3,
+        "bitstring": "000001010101",
+        "distance": 5,
+        "weight": 4
+      },
+      {
+        "a": 1,
+        "b": 4,
+        "bitstring": "011000100100",
+        "distance": 5,
+        "weight": 4
+      },
+      {
+        "a": 1,
+        "b": 5,
+        "bitstring": "000110110001",
+        "distance": 6,
+        "weight": 5
+      },
+      {
+        "a": 2,
+        "b": 0,
+        "bitstring": "111110010110",
+        "distance": 7,
+        "weight": 8
+      },
+      {
+        "a": 2,
+        "b": 1,
+        "bitstring": "100101101110",
+        "distance": 6,
+        "weight": 7
+      },
+      {
+        "a": 2,
+        "b": 2,
+        "bitstring": "101001111000",
+        "distance": 7,
+        "weight": 6
+      },
+      {
+        "a": 2,
+        "b": 3,
+        "bitstring": "010011010110",
+        "distance": 5,
+        "weight": 6
+      },
+      {
+        "a": 2,
+        "b": 4,
+        "bitstring": "010111101110",
+        "distance": 5,
+        "weight": 8
+      },
+      {
+        "a": 2,
+        "b": 5,
+        "bitstring": "110110111000",
+        "distance": 6,
+        "weight": 7
+      },
+      {
+        "a": 3,
+        "b": 0,
+        "bitstring": "111111000011",
+        "distance": 5,
+        "weight": 8
+      },
+      {
+        "a": 3,
+        "b": 1,
+        "bitstring": "111101001010",
+        "distance": 4,
+        "weight": 7
+      },
+      {
+        "a": 3,
+        "b": 2,
+        "bitstring": "101111001001",
+        "distance": 6,
+        "weight": 7
+      },
+      {
+        "a": 3,
+        "b": 3,
+        "bitstring": "100000000011",
+        "distance": 6,
+        "weight": 3
+      },
+      {
+        "a": 3,
+        "b": 4,
+        "bitstring": "010000001010",
+        "distance": 4,
+        "weight": 3
+      },
+      {
+        "a": 3,
+        "b": 5,
+        "bitstring": "011101001001",
+        "distance": 3,
+        "weight": 6
+      },
+      {
+        "a": 4,
+        "b": 0,
+        "bitstring": "101100010101",
+        "distance": 7,
+        "weight": 6
+      },
+      {
+        "a": 4,
+        "b": 1,
+        "bitstring": "101010100100",
+        "distance": 8,
+        "weight": 5
+      },
+      {
+        "a": 4,
+        "b": 2,
+        "bitstring": "011001110001",
+        "distance": 5,
+        "weight": 6
+      },
+      {
+        "a": 4,
+        "b": 3,
+        "bitstring": "011110010101",
+        "distance": 6,
+        "weight": 7
+      },
+      {
+        "a": 4,
+        "b": 4,
+        "bitstring": "110101100100",
+        "distance": 3,
+        "weight": 6
+      },
+      {
+        "a": 4,
+        "b": 5,
+        "bitstring": "110100110001",
+        "distance": 5,
+        "weight": 6
+      },
+      {
+        "a": 5,
+        "b": 0,
+        "bitstring": "001100010110",
+        "distance": 6,
+        "weight": 5
+      },
+      {
+        "a": 5,
+        "b": 1,
+        "bitstring": "111010101110",
+        "distance": 9,
+        "weight": 8
+      },
+      {
+        "a": 5,
+        "b": 2,
+        "bitstring": "000100111000",
+        "distance": 5,
+        "weight": 4
+      },
+      {
+        "a": 5,
+        "b": 3,
+        "bitstring": "100001010110",
+        "distance": 6,
+        "weight": 5
+      },
+      {
+        "a": 5,
+        "b": 4,
+        "bitstring": "001000101110",
+        "distance": 8,
+        "weight": 5
+      },
+      {
+        "a": 5,
+        "b": 5,
+        "bitstring": "011011111000",
+        "distance": 6,
+        "weight": 7
+      },
+      {
+        "a": 6,
+        "b": 0,
+        "bitstring": "010010000011",
+        "distance": 5,
+        "weight": 4
+      },
+      {
+        "a": 6,
+        "b": 1,
+        "bitstring": "001111001010",
+        "distance": 5,
+        "weight": 6
+      },
+      {
+        "a": 6,
+        "b": 2,
+        "bitstring": "110000001001",
+        "distance": 5,
+        "weight": 4
+      },
+      {
+        "a": 6,
+        "b": 3,
+        "bitstring": "001101000011",
+        "distance": 4,
+        "weight": 5
+      },
+      {
+        "a": 6,
+        "b": 4,
+        "bitstring": "100010001010",
+        "distance": 7,
+        "weight": 4
+      },
+      {
+        "a": 6,
+        "b": 5,
+        "bitstring": "000010001001",
+        "distance": 6,
+        "weight": 3
+      },
+      {
+        "a": 7,
+        "b": 0,
+        "bitstring": "110011010101",
+        "distance": 6,
+        "weight": 7
+      },
+      {
+        "a": 7,
+        "b": 1,
+        "bitstring": "000111100100",
+        "distance": 4,
+        "weight": 5
+      },
+      {
+        "a": 7,
+        "b": 2,
+        "bitstring": "101011110001",
+        "distance": 8,
+        "weight": 7
+      },
+      {
+        "a": 7,
+        "b": 3,
+        "bitstring": "000001010101",
+        "distance": 5,
+        "weight": 4
+      },
+      {
+        "a": 7,
+        "b": 4,
+        "bitstring": "011000100100",
+        "distance": 5,
+        "weight": 4
+      },
+      {
+        "a": 7,
+        "b": 5,
+        "bitstring": "000110110001",
+        "distance": 6,
+        "weight": 5
+      },
+      {
+        "a": 8,
+        "b": 0,
+        "bitstring": "111110010110",
+        "distance": 7,
+        "weight": 8
+      },
+      {
+        "a": 8,
+        "b": 1,
+        "bitstring": "100101101110",
+        "distance": 6,
+        "weight": 7
+      },
+      {
+        "a": 8,
+        "b": 2,
+        "bitstring": "101001111000",
+        "distance": 7,
+        "weight": 6
+      },
+      {
+        "a": 8,
+        "b": 3,
+        "bitstring": "010011010110",
+        "distance": 5,
+        "weight": 6
+      },
+      {
+        "a": 8,
+        "b": 4,
+        "bitstring": "010111101110",
+        "distance": 5,
+        "weight": 8
+      },
+      {
+        "a": 8,
+        "b": 5,
+        "bitstring": "110110111000",
+        "distance": 6,
+        "weight": 7
+      },
+      {
+        "a": 9,
+        "b": 0,
+        "bitstring": "111111000011",
+        "distance": 5,
+        "weight": 8
+      },
+      {
+        "a": 9,
+        "b": 1,
+        "bitstring": "111101001010",
+        "distance": 4,
+        "weight": 7
+      },
+      {
+        "a": 9,
+        "b": 2,
+        "bitstring": "101111001001",
+        "distance": 6,
+        "weight": 7
+      },
+      {
+        "a": 9,
+        "b": 3,
+        "bitstring": "100000000011",
+        "distance": 6,
+        "weight": 3
+      },
+      {
+        "a": 9,
+        "b": 4,
+        "bitstring": "010000001010",
+        "distance": 4,
+        "weight": 3
+      },
+      {
+        "a": 9,
+        "b": 5,
+        "bitstring": "011101001001",
+        "distance": 3,
+        "weight": 6
+      },
+      {
+        "a": 10,
+        "b": 0,
+        "bitstring": "101100010101",
+        "distance": 7,
+        "weight": 6
+      },
+      {
+        "a": 10,
+        "b": 1,
+        "bitstring": "101010100100",
+        "distance": 8,
+        "weight": 5
+      },
+      {
+        "a": 10,
+        "b": 2,
+        "bitstring": "011001110001",
+        "distance": 5,
+        "weight": 6
+      },
+      {
+        "a": 10,
+        "b": 3,
+        "bitstring": "011110010101",
+        "distance": 6,
+        "weight": 7
+      },
+      {
+        "a": 10,
+        "b": 4,
+        "bitstring": "110101100100",
+        "distance": 3,
+        "weight": 6
+      },
+      {
+        "a": 10,
+        "b": 5,
+        "bitstring": "110100110001",
+        "distance": 5,
+        "weight": 6
+      },
+      {
+        "a": 11,
+        "b": 0,
+        "bitstring": "001100010110",
+        "distance": 6,
+        "weight": 5
+      },
+      {
+        "a": 11,
+        "b": 1,
+        "bitstring": "111010101110",
+        "distance": 9,
+        "weight": 8
+      },
+      {
+        "a": 11,
+        "b": 2,
+        "bitstring": "000100111000",
+        "distance": 5,
+        "weight": 4
+      },
+      {
+        "a": 11,
+        "b": 3,
+        "bitstring": "100001010110",
+        "distance": 6,
+        "weight": 5
+      },
+      {
+        "a": 11,
+        "b": 4,
+        "bitstring": "001000101110",
+        "distance": 8,
+        "weight": 5
+      },
+      {
+        "a": 11,
+        "b": 5,
+        "bitstring": "011011111000",
+        "distance": 6,
+        "weight": 7
+      }
+    ],
+    "distinct_bitstrings": 36,
+    "exact_matches": 0,
+    "min_distance": 3,
+    "matches_allowing_permutation": 6,
+    "example": {
+      "a": 0,
+      "b": 5,
+      "bitstring": "000010001001",
+      "distance": 6,
+      "weight": 3,
+      "source_index_for_each_target": [
+        0,
+        4,
+        1,
+        8,
+        2,
+        11,
+        3,
+        5,
+        6,
+        7,
+        9,
+        10
+      ],
+      "reordered": "010101000000"
+    }
+  },
+  "translation_enumeration": {
+    "mode": "joint_translation_of_flip_and_basis",
+    "a_range": 12,
+    "b_range": 6,
+    "translations_tested": 72,
+    "distinct_bitstrings": [
+      {
+        "bitstring": "010010000011",
+        "count": 72
+      }
+    ],
+    "exact_matches": 0,
+    "target_weight": 3,
+    "observed_weight": 4,
+    "raw_hamming_identity": 5,
+    "min_hamming_after_logical_permutation": 1,
+    "example_permutation_to_minimum": {
+      "0": 2,
+      "1": 0,
+      "2": 4,
+      "3": 6,
+      "4": 1,
+      "5": 7,
+      "6": 8,
+      "7": 9,
+      "8": 10,
+      "9": 11,
+      "10": 3,
+      "11": 5
+    },
+    "example_min_bitstring": "110101000000",
+    "translated_codes_valid": true
+  },
+  "logical_cnot_basis": {
+    "length": 5,
+    "lower_bound": 5,
+    "gates": [
+      {
+        "control": 1,
+        "target": 3
+      },
+      {
+        "control": 1,
+        "target": 4
+      },
+      {
+        "control": 1,
+        "target": 5
+      },
+      {
+        "control": 1,
+        "target": 10
+      },
+      {
+        "control": 1,
+        "target": 11
+      }
+    ],
+    "M_rows": {
+      "0": [
+        1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "1": [
+        0,
+        1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "2": [
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "3": [
+        0,
+        1,
+        0,
+        1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "4": [
+        0,
+        1,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "5": [
+        0,
+        1,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "6": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "7": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        0
+      ],
+      "8": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0
+      ],
+      "9": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0
+      ],
+      "10": [
+        0,
+        1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0
+      ],
+      "11": [
+        0,
+        1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        1
+      ]
+    },
+    "M_inv_T_rows": {
+      "0": [
+        1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "1": [
+        0,
+        1,
+        0,
+        1,
+        1,
+        1,
+        0,
+        0,
+        0,
+        0,
+        1,
+        1
+      ],
+      "2": [
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "3": [
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "4": [
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "5": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "6": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "7": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        0
+      ],
+      "8": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0
+      ],
+      "9": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0
+      ],
+      "10": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0
+      ],
+      "11": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        1
+      ]
+    },
+    "M_maps_v_to_t": true,
+    "new_flip_syndrome": "010101000000",
+    "symplectic_dual_preserved": true,
+    "stabilizers_preserved": true,
+    "reads_as_target_label": true
+  },
+  "comparisons": [
+    {
+      "metric": "logical_bitstring",
+      "reference": "010101000000",
+      "calculated": "010010000011",
+      "delta": 5,
+      "tolerance": 0,
+      "passed": false,
+      "source": "v2 Table I (Hamming)"
+    },
+    {
+      "metric": "bravyi_bits_archive_consistent",
+      "reference": "010010000011",
+      "calculated": "010010000011",
+      "delta": 0,
+      "tolerance": 0,
+      "passed": true,
+      "source": "archive (Hamming)"
+    },
+    {
+      "metric": "weight",
+      "reference": 3,
+      "calculated": 4,
+      "delta": 1,
+      "tolerance": 0,
+      "passed": false,
+      "source": "local"
+    },
+    {
+      "metric": "translation_exact_match",
+      "reference": true,
+      "calculated": false,
+      "delta": -1,
+      "tolerance": 0,
+      "passed": false,
+      "source": "local"
+    },
+    {
+      "metric": "min_hamming_after_rearrangement",
+      "reference": 0,
+      "calculated": 1,
+      "delta": 1,
+      "tolerance": 0,
+      "passed": false,
+      "source": "local"
+    },
+    {
+      "metric": "distinct_bitstrings_under_translation",
+      "reference": 1,
+      "calculated": 1,
+      "delta": 0,
+      "tolerance": 0,
+      "passed": true,
+      "source": "local"
+    },
+    {
+      "metric": "fixed_basis_min_hamming",
+      "reference": 0,
+      "calculated": 3,
+      "delta": 3,
+      "tolerance": 0,
+      "passed": false,
+      "source": "local"
+    },
+    {
+      "metric": "fixed_basis_permutation_possible",
+      "reference": true,
+      "calculated": true,
+      "delta": 0,
+      "tolerance": 0,
+      "passed": true,
+      "source": "local"
+    },
+    {
+      "metric": "cnot_gates",
+      "reference": 5,
+      "calculated": 5,
+      "delta": 0,
+      "tolerance": 0,
+      "passed": true,
+      "source": "Hamming lower bound"
+    },
+    {
+      "metric": "m_maps_syndrome_to_target",
+      "reference": true,
+      "calculated": true,
+      "delta": 0,
+      "tolerance": 0,
+      "passed": true,
+      "source": "local"
+    },
+    {
+      "metric": "symplectic_after_cnot",
+      "reference": true,
+      "calculated": true,
+      "delta": 0,
+      "tolerance": 0,
+      "passed": true,
+      "source": "local"
+    },
+    {
+      "metric": "stabilizers_after_cnot",
+      "reference": true,
+      "calculated": true,
+      "delta": 0,
+      "tolerance": 0,
+      "passed": true,
+      "source": "local"
+    },
+    {
+      "metric": "flip_reads_as_target",
+      "reference": true,
+      "calculated": true,
+      "delta": 0,
+      "tolerance": 0,
+      "passed": true,
+      "source": "local"
+    }
+  ],
+  "conclusion": "共同改变坐标保持读数。固定基平移物理支撑并事后重排可得到目标，但不能确定作者的逻辑基。"
+}

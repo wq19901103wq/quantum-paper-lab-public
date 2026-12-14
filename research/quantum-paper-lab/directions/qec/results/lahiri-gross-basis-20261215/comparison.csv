@@ -1,0 +1,14 @@
+metric,reference,calculated,delta,tolerance,passed,source
+logical_bitstring,010101000000,010010000011,5,0,False,v2 Table I (Hamming)
+bravyi_bits_archive_consistent,010010000011,010010000011,0,0,True,archive (Hamming)
+weight,3,4,1,0,False,local
+translation_exact_match,True,False,-1,0,False,local
+min_hamming_after_rearrangement,0,1,1,0,False,local
+distinct_bitstrings_under_translation,1,1,0,0,True,local
+fixed_basis_min_hamming,0,3,3,0,False,local
+fixed_basis_permutation_possible,True,True,0,0,True,local
+cnot_gates,5,5,0,0,True,Hamming lower bound
+m_maps_syndrome_to_target,True,True,0,0,True,local
+symplectic_after_cnot,True,True,0,0,True,local
+stabilizers_after_cnot,True,True,0,0,True,local
+flip_reads_as_target,True,True,0,0,True,local

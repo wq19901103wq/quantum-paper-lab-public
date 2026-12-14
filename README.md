@@ -14,7 +14,7 @@
 
 五个方向共登记 [64 篇论文](research/quantum-paper-lab/PAPERS.md)，**30 篇有仿真复现成果，其中 3 篇整篇达标、27 篇部分复现**。整篇达标要求模型、方法、基线、训练预算和结果选取规则与原文一致。部分复现按论文去重，下表的 26 篇加上单列的 [Sivak 等的图 5c](#图-5c-的规模效应)，每篇只算一次。公开实验数据的离线重算另列。
 
-按运行进度统计，58 篇已有运行记录，包含整篇达标的 3 篇、运行了参考实现的 34 篇、跑通部分作者工程的 16 篇和跑通配套基线的 5 篇。其余 4 篇还缺实现条件，2 篇是背景或综述。可查阅 [221 条运行记录](research/quantum-paper-lab/catalog/runs.json)、[复算示例](research/quantum-paper-lab/docs/REPRODUCTION_DIAGNOSIS.md)和[外部依赖说明](SYNC_SCOPE.md)。
+按运行进度统计，58 篇已有运行记录，包含整篇达标的 3 篇、运行了参考实现的 34 篇、跑通部分作者工程的 16 篇和跑通配套基线的 5 篇。其余 4 篇还缺实现条件，2 篇是背景或综述。可查阅 [227 条运行记录](research/quantum-paper-lab/catalog/runs.json)、[复算示例](research/quantum-paper-lab/docs/REPRODUCTION_DIAGNOSIS.md)和[外部依赖说明](SYNC_SCOPE.md)。
 
 ### 整篇仿真达标
 
@@ -70,6 +70,19 @@
 - **[144 比特 gross 码](research/quantum-paper-lab/directions/qec/LAHIRI_GROSS_COMPARISON.md)** 按附录给出的物理态制备，电路深度为 15，共 828 个双比特门。一至六阶均未出现未报警且超过纠错容限的故障。作者的逻辑位编号仍待确认。
 
 </details>
+
+### 六篇部分复现论文的最新对照
+
+表中第一项为新增的匹配解码仿真，其余五项复算已归档的数据。论文篇数按原有条目统计。
+
+| 论文与报告 | 与原文的对照 |
+| --- | --- |
+| [Yan 等表 20 的匹配解码](research/quantum-paper-lab/directions/qec/YAN_SI1000_COMPARISON.md) | 表 20 的 8 个均值都在预定范围内，最大差 0.03467 个百分点。TCN 迁移与微调仍待重训。 |
+| [Sivak 等图 5c 的配对训练](research/quantum-paper-lab/directions/qec/SIVAK_PAIRS_COMPARISON.md) | 码距 13→15 时，式（8）的学习速度从原图的下降 5.54% 变为本次下降 2.64%。两套灵敏度场下的方向不同。 |
+| [Lahiri 与 Marquardt 表 I 的逻辑位串](research/quantum-paper-lab/directions/qec/LAHIRI_GROSS_BASIS_COMPARISON.md) | 原顺序与表 I 相差 5 位。固定逻辑基后，72 种平移中有 6 种再经过重排可以命中，仍缺作者的位序约定。 |
+| [AtomMovr 图 5d 的装载与重排](research/quantum-paper-lab/directions/rearrangement/ATOMMOVR_SUPPLY_COMPARISON.md) | 30% 装载、分区布局的成功率比原文低 2.50 个百分点。其中 2.25 个百分点来自数量不足，0.25 来自足量后重排失败。 |
+| [Peters 等修订图 4c 的仿射策略](research/quantum-paper-lab/directions/control/PETERS_AFFINE_COMPARISON.md) | 枚举全部 3,125 种配对抽法后，重训曲线仍有 97/100 个时点在容限内。起点能量比作者权重复跑低 12.02 μK。 |
+| [Anteneh 等图 10 的边界误差](research/quantum-paper-lab/directions/imaging-readout/ENSEMBLE_EDGES_COMPARISON.md) | 统一 RMSE 定义后，外侧五层的网络误差均高于贝叶斯误差。原图差值为 0.030950，本次为 0.029748，均未显示正文所述的网络优势。 |
 
 ### 公开数据的离线重算
 

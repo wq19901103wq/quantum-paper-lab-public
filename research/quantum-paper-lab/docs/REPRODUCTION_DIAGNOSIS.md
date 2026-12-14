@@ -92,6 +92,30 @@
 
 弱信号处即使主方程残差很小，也要单独检查密度矩阵。四阶截断的三个点厄米性误差超过 10⁻⁹。保留初始结果，用原方程残差再解一次带迹约束的方程，三处误差均降到 6×10⁻¹² 以下。归一化关联的分母是平均光子数的平方，透射吻合不能保证关联吻合。[原文对照](../directions/control/BIRNBAUM_IDEAL_COMPARISON.md) · [逐项结果](../directions/control/results/birnbaum-ideal-20261215/comparison.csv)
 
+## Yan 等表 20 的匹配解码
+
+同一项噪声可能对应不同电路时刻。先记录作者入口中每个噪声参数的作用位置，再固定论文给出的倍率。按两种码距复算时，表 20 的八个均值都在预定范围内。空闲噪声的具体插入时刻仍需原电路确认，不能用八个均值反推唯一实现。[原文对照](../directions/qec/YAN_SI1000_COMPARISON.md) · [逐项结果](../directions/qec/results/yan-si1000-20261215/comparison.csv)
+
+## Sivak 等图 5c 的配对训练
+
+同编号的两套灵敏度场共享训练随机流，必须把它们连同两种码距一起重抽。枚举 256 种抽法后，式（8）速度变化的中央 95% 范围跨零。36 个重叠窗口中有 8 个变化为正，应保留预定主窗口，不能把窗口数算作独立训练次数。[原文对照](../directions/qec/SIVAK_PAIRS_COMPARISON.md) · [逐项结果](../directions/qec/results/sivak-pairs-20261215/comparison.csv)
+
+## Lahiri 与 Marquardt 表 I 的逻辑位串
+
+起初把翻转支撑和读出算符一起移动，得到不变的读数，却遗漏了固定逻辑基的情形。补做固定基对照，逐个确认稳定子行集合不变后，72 个偏移产生了 36 种读数。允许重排时用等重条件找候选，再输出明确的重排作验证。原位序的差异仍保留。[原文对照](../directions/qec/LAHIRI_GROSS_BASIS_COMPARISON.md) · [逐项结果](../directions/qec/results/lahiri-gross-basis-20261215/comparison.csv)
+
+## AtomMovr 图 5d 的装载与重排
+
+两个物种在同一位点互斥，不能相乘两个独立尾概率。先按总装载数做条件求和，再用三项分布独立复算。保留全部尝试作分母，另列数量足够时的失败。这样才能看见分区布局 339 次足量却只有 338 次成功的例外。[原文对照](../directions/rearrangement/ATOMMOVR_SUPPLY_COMPARISON.md) · [逐项结果](../directions/rearrangement/results/atommovr-supply-20261215/comparison.csv)
+
+## Peters 等修订图 4c 的仿射策略
+
+每个策略先按幸存人数池化，再让两侧使用同一组训练种子索引。五个种子可枚举全部 3,125 种有放回抽法，避免把有限抽样波动误认作曲线差异。独立随机流的临界值不能直接归到原脚本，另取原归档逐点容限对照。[原文对照](../directions/control/PETERS_AFFINE_COMPARISON.md) · [逐项结果](../directions/control/results/peters-affine-20261215/comparison.csv)
+
+## Anteneh 等图 10 的边界误差
+
+两幅热图采用不同的 RMSE 分母，原色阶不能直接比较。先分别换算上下界，再传播到均值差。两侧读数误差都放宽到 0.0125 时，高失谐边有 16 种累积厚度无法区分；去重边带的全部 20 种厚度仍支持贝叶斯误差较低。[原文对照](../directions/imaging-readout/ENSEMBLE_EDGES_COMPARISON.md) · [逐项结果](../directions/imaging-readout/results/ensemble-edges-20261215/comparison.csv)
+
 ## 只有一条噪声曲线偏离时，怎样查公式
 
 [干涉仪图 4](../directions/control/QND_OPTICS_COMPARISON.md)的纵轴是相对于固定参考频率的振幅。把当地 SQL 换算为 γ 处的 SQL 后，五条实线 195 点全部达标。固定角虚线在最低点附近接近原图，在两侧却系统偏高。将式 (52) 的双曲函数改写为压缩和反压缩两个方向上的方差投影，101 点结果一致，仍有 87 点超差。应保留这条差异。计算滤波参数时，初稿注释混淆了失谐的单位，已按式中各腔自身半宽更正。用两个边带的相位还原角度，按模 π 计算的最大差小于 10⁻¹⁵ rad。[分曲线结果](../directions/control/results/qnd-optics-20261215/metrics.json)

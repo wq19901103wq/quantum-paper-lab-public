@@ -957,6 +957,48 @@
       "environment": ".deps/bk98",
       "script": "scripts/birnbaum_ideal.py",
       "scope": "在补充图 1 的 557 个不同失谐上求解双偏振稳态，比较两档截断和全部红线顶点。"
+    },
+    {
+      "id": "qec-yan-si1000",
+      "direction": "qec",
+      "environment": ".venv-tmp",
+      "script": "scripts/yan_si1000.py",
+      "scope": "按表 20 的非均匀噪声倍率模拟两种码距和四档噪声的 MWPM 逻辑错误率。"
+    },
+    {
+      "id": "qec-sivak-pairs",
+      "direction": "qec",
+      "environment": "../control/.deps/bk98",
+      "script": "scripts/sivak_pairs.py",
+      "scope": "从归档中心重拟合式（8）和图 5c，按共享训练编号配对，遍历全部 36 个连续窗口。"
+    },
+    {
+      "id": "qec-lahiri-gross-basis",
+      "direction": "qec",
+      "environment": "../control/.deps/bk98",
+      "script": "scripts/lahiri_gross_basis.py",
+      "scope": "对 gross 码的翻转和逻辑基做二元域运算，比较共同重标和固定读出下的 72 种平移。"
+    },
+    {
+      "id": "rearrangement-atommovr-supply",
+      "direction": "rearrangement",
+      "environment": "../control/.deps/bk98",
+      "script": "scripts/atommovr_supply.py",
+      "scope": "从两物种互斥装载模型计算 17 个充足概率，分解两批数据的 102 个成功率差值。"
+    },
+    {
+      "id": "control-peters-affine",
+      "direction": "control",
+      "environment": ".deps/bk98",
+      "script": "scripts/peters_affine.py",
+      "scope": "按幸存数合并高温冷却轨迹，枚举 3,125 次配对重采样，并逐个去掉训练种子。"
+    },
+    {
+      "id": "imaging-readout-ensemble-edges",
+      "direction": "imaging-readout",
+      "environment": "../control/.deps/bk98",
+      "script": "scripts/ensemble_edges.py",
+      "scope": "用每分量 RMSE 比较网络和贝叶斯热图，传播两幅原图的色阶误差，检查边带和四角的 20 种厚度。"
     }
   ]
 }

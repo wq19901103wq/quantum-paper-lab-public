@@ -3248,6 +3248,69 @@
         "kimble-lab",
         "reproduction-methods"
       ]
+    },
+    {
+      "id": "yan-si1000-comparison",
+      "path": "directions/qec/YAN_SI1000_COMPARISON.md",
+      "title": "Yan 等表 20 的匹配解码",
+      "category": "implementation",
+      "summary": "按表 20 的非均匀噪声倍率模拟两种码距和四档噪声的 MWPM 逻辑错误率。",
+      "topic_ids": [
+        "neural-decoding"
+      ]
+    },
+    {
+      "id": "sivak-pairs-comparison",
+      "path": "directions/qec/SIVAK_PAIRS_COMPARISON.md",
+      "title": "Sivak 等图 5c 的配对训练",
+      "category": "implementation",
+      "summary": "从归档中心重拟合式（8）和图 5c，按共享训练编号配对，遍历全部 36 个连续窗口。",
+      "topic_ids": [
+        "noise-qec",
+        "reproduction-methods"
+      ]
+    },
+    {
+      "id": "lahiri-gross-basis-comparison",
+      "path": "directions/qec/LAHIRI_GROSS_BASIS_COMPARISON.md",
+      "title": "Lahiri 与 Marquardt 表 I 的逻辑位串",
+      "category": "implementation",
+      "summary": "对 gross 码的翻转和逻辑基做二元域运算，比较共同重标和固定读出下的 72 种平移。",
+      "topic_ids": [
+        "noise-qec",
+        "compilation",
+        "reproduction-methods"
+      ]
+    },
+    {
+      "id": "atommovr-supply-comparison",
+      "path": "directions/rearrangement/ATOMMOVR_SUPPLY_COMPARISON.md",
+      "title": "AtomMovr 图 5d 的装载与重排",
+      "category": "implementation",
+      "summary": "从两物种互斥装载模型计算 17 个充足概率，分解两批数据的 102 个成功率差值。",
+      "topic_ids": [
+        "rearrangement"
+      ]
+    },
+    {
+      "id": "peters-affine-comparison",
+      "path": "directions/control/PETERS_AFFINE_COMPARISON.md",
+      "title": "Peters 等修订图 4c 的仿射策略",
+      "category": "implementation",
+      "summary": "按幸存数合并高温冷却轨迹，枚举 3,125 次配对重采样，并逐个去掉训练种子。",
+      "topic_ids": [
+        "quantum-control"
+      ]
+    },
+    {
+      "id": "ensemble-edges-comparison",
+      "path": "directions/imaging-readout/ENSEMBLE_EDGES_COMPARISON.md",
+      "title": "Anteneh 等图 10 的边界误差",
+      "category": "implementation",
+      "summary": "用每分量 RMSE 比较网络和贝叶斯热图，传播两幅原图的色阶误差，检查边带和四角的 20 种厚度。",
+      "topic_ids": [
+        "imaging-readout"
+      ]
     }
   ],
   "search_goal_groups": [
@@ -6560,7 +6623,8 @@
         "qec-error-rate-comparability",
         "qec-chip-transfer",
         "answer-coverage-review",
-        "answer-figure-reading"
+        "answer-figure-reading",
+        "yan-si1000-comparison"
       ],
       "relations": [
         {
@@ -6672,6 +6736,11 @@
           "catalog": "sources",
           "id": "doi:10.5281/zenodo.22673884",
           "reason": "从综合征时间史预测错误，提供跨芯片 AUC 参照。摘要未给端到端解码失败率。"
+        },
+        {
+          "catalog": "runs",
+          "id": "qec-yan-si1000",
+          "reason": "按表 20 的非均匀噪声倍率模拟两种码距和四档噪声的 MWPM 逻辑错误率。"
         }
       ]
     },
@@ -6733,7 +6802,9 @@
         "bbpssw-grid-comparison",
         "bdsw-symplectic-comparison",
         "zen-fault-orders-comparison",
-        "colmenarez-bridge-comparison"
+        "colmenarez-bridge-comparison",
+        "sivak-pairs-comparison",
+        "lahiri-gross-basis-comparison"
       ],
       "relations": [
         {
@@ -6950,6 +7021,16 @@
           "catalog": "runs",
           "id": "qec-colmenarez-bridge",
           "reason": "用归档计数比较原电路与额外一次桥接位 X 噪声的电路，逐点反解混合比例。"
+        },
+        {
+          "catalog": "runs",
+          "id": "qec-sivak-pairs",
+          "reason": "从归档中心重拟合式（8）和图 5c，按共享训练编号配对，遍历全部 36 个连续窗口。"
+        },
+        {
+          "catalog": "runs",
+          "id": "qec-lahiri-gross-basis",
+          "reason": "对 gross 码的翻转和逻辑基做二元域运算，比较共同重标和固定读出下的 72 种平移。"
         }
       ]
     },
@@ -7093,7 +7174,8 @@
         "atommovr-fig2b-comparison",
         "atommovr-fig2a-comparison",
         "atommovr-fig5de-comparison",
-        "atommovr-fig3-comparison"
+        "atommovr-fig3-comparison",
+        "atommovr-supply-comparison"
       ],
       "relations": [
         {
@@ -7210,6 +7292,11 @@
           "catalog": "runs",
           "id": "rearrangement-atommovr-fig3",
           "reason": "图 3 与表 1 已按每点 100 次完成。三种重排算法的 1,800 次试验均成功，按作者绘图横轴拟合的五个指数与论文最多相差 0.0130。"
+        },
+        {
+          "catalog": "runs",
+          "id": "rearrangement-atommovr-supply",
+          "reason": "从两物种互斥装载模型计算 17 个充足概率，分解两批数据的 102 个成功率差值。"
         }
       ]
     },
@@ -7234,7 +7321,8 @@
         "fpga-projection-comparison",
         "method-selection",
         "active-quantum-measurement-reading",
-        "gpt-low-clue-comparison"
+        "gpt-low-clue-comparison",
+        "ensemble-edges-comparison"
       ],
       "relations": [
         {
@@ -7311,6 +7399,11 @@
           "catalog": "sources",
           "id": "active-quantum-measurement-paper",
           "reason": "分类器输出会影响下一测量和停止，误判带来采集成本。"
+        },
+        {
+          "catalog": "runs",
+          "id": "imaging-readout-ensemble-edges",
+          "reason": "用每分量 RMSE 比较网络和贝叶斯热图，传播两幅原图的色阶误差，检查边带和四角的 20 种厚度。"
         }
       ]
     },
@@ -7330,7 +7423,8 @@
         "compilation-results",
         "rlions-comparison",
         "method-selection",
-        "zen-fault-orders-comparison"
+        "zen-fault-orders-comparison",
+        "lahiri-gross-basis-comparison"
       ],
       "relations": [
         {
@@ -7357,6 +7451,11 @@
           "catalog": "runs",
           "id": "qec-zen-fault-orders",
           "reason": "按错误门数分解接受与失败的概率，重算两条电路的 40 个点并对照已归档的精确解。"
+        },
+        {
+          "catalog": "runs",
+          "id": "qec-lahiri-gross-basis",
+          "reason": "对 gross 码的翻转和逻辑基做二元域运算，比较共同重标和固定读出下的 72 种平移。"
         }
       ]
     },
@@ -7387,7 +7486,8 @@
         "kimble-lab",
         "moon-autodot-sim-comparison",
         "takeno-opo-comparison",
-        "takeno-frequency-comparison"
+        "takeno-frequency-comparison",
+        "peters-affine-comparison"
       ],
       "relations": [
         {
@@ -7504,6 +7604,11 @@
           "catalog": "runs",
           "id": "control-takeno-frequency",
           "reason": "按图 3 的半线宽反解所有非负频率换算系数，对 588 个顶点的可行区间求交。"
+        },
+        {
+          "catalog": "runs",
+          "id": "control-peters-affine",
+          "reason": "按幸存数合并高温冷却轨迹，枚举 3,125 次配对重采样，并逐个去掉训练种子。"
         }
       ]
     },
@@ -7695,7 +7800,9 @@
         "zen-fault-orders-comparison",
         "colmenarez-bridge-comparison",
         "fujii-delay-comparison",
-        "birnbaum-ideal-comparison"
+        "birnbaum-ideal-comparison",
+        "sivak-pairs-comparison",
+        "lahiri-gross-basis-comparison"
       ],
       "relations": [
         {
@@ -8142,6 +8249,16 @@
           "catalog": "runs",
           "id": "control-birnbaum-ideal",
           "reason": "在补充图 1 的 557 个不同失谐上求解双偏振稳态，比较两档截断和全部红线顶点。"
+        },
+        {
+          "catalog": "runs",
+          "id": "qec-sivak-pairs",
+          "reason": "从归档中心重拟合式（8）和图 5c，按共享训练编号配对，遍历全部 36 个连续窗口。"
+        },
+        {
+          "catalog": "runs",
+          "id": "qec-lahiri-gross-basis",
+          "reason": "对 gross 码的翻转和逻辑基做二元域运算，比较共同重标和固定读出下的 72 种平移。"
         }
       ]
     },
@@ -12052,7 +12169,8 @@
         "atommovr-fig2b-comparison",
         "atommovr-fig2a-comparison",
         "atommovr-fig5de-comparison",
-        "atommovr-fig3-comparison"
+        "atommovr-fig3-comparison",
+        "atommovr-supply-comparison"
       ]
     },
     {
@@ -12074,7 +12192,8 @@
         "atommovr-fig2b-comparison",
         "atommovr-fig2a-comparison",
         "atommovr-fig5de-comparison",
-        "atommovr-fig3-comparison"
+        "atommovr-fig3-comparison",
+        "atommovr-supply-comparison"
       ]
     },
     {
@@ -22798,7 +22917,8 @@
         "lahiri-v2-comparison",
         "lahiri-surface-comparison",
         "lahiri-gross-comparison",
-        "lahiri-search-comparison"
+        "lahiri-search-comparison",
+        "lahiri-gross-basis-comparison"
       ],
       "version": "arXiv:2611.18504v2",
       "reading_level": "selected-sections",

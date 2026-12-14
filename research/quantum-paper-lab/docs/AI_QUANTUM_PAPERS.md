@@ -609,7 +609,7 @@ flowchart TD
   材料范围：正文摘录 · `https://opg.optica.org/oe/fulltext.cfm` · [实现登记](../directions/rearrangement/PAPERS.md#rapid-parallel-atomic-array-assembly-method-via-reduced-path-planning-algorithm)
 
 - [atommovr: An open-source simulation framework for rearrangement in atomic arrays](https://doi.org/10.22331/q-2026-07-29-2177)。atommovr 在相同仿真框架下比较传统原子重排算法、损耗与搬运时序。
-  材料范围：正文摘录 · `arxiv:2508.02670` · [实现登记](../directions/rearrangement/PAPERS.md#atommovr-an-open-source-simulation-framework-for-rearrangement-in-atomic-arrays) · [atommovr：把重排策略放进相同的时间与损耗模型](ATOMMOVR_REARRANGEMENT.md) · [atommovr 图 4：损耗条件下的原子重排对照](../directions/rearrangement/ATOMMOVR_COMPARISON.md)
+  材料范围：正文摘录 · `arxiv:2508.02670` · [实现登记](../directions/rearrangement/PAPERS.md#atommovr-an-open-source-simulation-framework-for-rearrangement-in-atomic-arrays) · [atommovr 图 5d、5e 的双物种重排成功率和搬运时间](../directions/rearrangement/ATOMMOVR_FIG5DE_COMPARISON.md) · [atommovr：把重排策略放进相同的时间与损耗模型](ATOMMOVR_REARRANGEMENT.md) · [atommovr 图 4：损耗条件下的原子重排对照](../directions/rearrangement/ATOMMOVR_COMPARISON.md)
 
 - [Low-latency FPGA-based electronic control system for fast preparation of defect-free atom arrays](https://arxiv.org/html/2607.08687v1)。FPGA 触发原子阵列搬运，给出占据检测结束到波形启动的电子响应时间。
   材料范围：选择性阅读 II–V、Fig. 2/4/5、Table 1：占据检测完成信号到 AWG 重排启动信号的实测电子响应；采用 real-value counts 模式，不含曝光、搬运与冷却，不是 QEC 解码时间。未来估计与其他模式未作实测替代；未确认作者固件或逐次原始时延样本公开入口 · `neutral-atom-fpga-rearrangement-latency` · [中性原子丢失信息的实际到达时间与等待损耗](NEUTRAL_ATOM_WAITING_CONDITIONS.md) · 相关任务：成像与读出
