@@ -1,0 +1,31 @@
+{
+  "experiment": {
+    "id": "rearrangement-ppo-exact",
+    "direction": "rearrangement",
+    "script": "scripts/ppo_exact.py"
+  },
+  "status": "passed",
+  "exit_code": 0,
+  "elapsed_seconds": 2.6590725000132807,
+  "command": [
+    "python3",
+    "-B",
+    "scripts/ppo_exact.py",
+    "--verify",
+    "--output",
+    "results/ppo-exact-20261215/metrics.json"
+  ],
+  "additional_commands": [],
+  "timestamp_utc": "2026-12-14T19:46:53.216285+00:00",
+  "environment": {
+    "python": "3.11.15",
+    "machine": "arm64",
+    "packages": {}
+  },
+  "sha256": {
+    "scripts/ppo_exact.py": "80eed26664fbd589cfbe949c9a160de538f74bb366acf2049d1427a8b5525130",
+    "tests/test_ppo_exact.py": "a1f36745fec8af012176115a7d998cddd3d12dfdc02d859c6fc3aa28d26491d5",
+    "configs/ppo-paper-v1.json": "2855f22a7dd7368c7be7dfd3c33d94a1eba0305e0dc7d85d34a3632060c64c49",
+    "results/ppo-comparison-20261027/metrics.json": "aa7762d7f405a3e72fdc54464cc05967549da01f02ac0e45f940621c65ee7ee2"
+  }
+}

@@ -1,6 +1,6 @@
 # 逐篇实现清单
 
-共 64 篇，227 项运行记录（含本地模拟与分析）；完整复现 3 篇。
+共 64 篇，240 项运行记录（含本地模拟与分析）；完整复现 3 篇。
 
 查跨方向的论文、方法和原文，可打开 [AI × 量子计算逐篇书目](docs/AI_QUANTUM_PAPERS.md)。本表按实现登记统计。
 
@@ -10,11 +10,11 @@
 
 | 方向 | 篇数 | 当前状态 |
 | --- | ---: | --- |
-| [原子重排](directions/rearrangement/PAPERS.md) | 10 | 31 项运行记录；完整复现 0 篇 |
-| [成像、光镊生成与读出](directions/imaging-readout/PAPERS.md) | 7 | 31 项运行记录；完整复现 0 篇 |
-| [实验控制与自动优化](directions/control/PAPERS.md) | 28 | 91 项运行记录；完整复现 1 篇 |
-| [纠错与神经解码](directions/qec/PAPERS.md) | 17 | 70 项运行记录；完整复现 2 篇 |
-| [编译与调度](directions/compilation/PAPERS.md) | 2 | 4 项运行记录；完整复现 0 篇 |
+| [原子重排](directions/rearrangement/PAPERS.md) | 10 | 37 项运行记录；完整复现 0 篇 |
+| [成像、光镊生成与读出](directions/imaging-readout/PAPERS.md) | 7 | 32 项运行记录；完整复现 0 篇 |
+| [实验控制与自动优化](directions/control/PAPERS.md) | 28 | 93 项运行记录；完整复现 1 篇 |
+| [纠错与神经解码](directions/qec/PAPERS.md) | 17 | 73 项运行记录；完整复现 2 篇 |
+| [编译与调度](directions/compilation/PAPERS.md) | 2 | 5 项运行记录；完整复现 0 篇 |
 
 状态分布：
 
@@ -254,3 +254,16 @@
 - [AtomMovr 图 5d 的装载与重排](directions/rearrangement/results/atommovr-supply-20261215/metrics.json)：图 5d 在 30% 装载、分区布局下，InsideOut 成功次数从论文 348/400 变为 338/400。差值 −2.50 个百分点中，−2.25 来自数量不足，−0.25 来自足量后失败。 限制：未取得作者逐次初态，短缺分解只依据归档汇总数据。
 - [Peters 等修订图 4c 的仿射策略](directions/control/results/peters-affine-20261215/metrics.json)：高温曲线的起点能量，作者权重复跑为 506.51 μK，重训为 494.48 μK，差 −12.02 μK。枚举全部配对抽法后仍为 97/100 个时点在容限内。 限制：三个超差时点未变，五个种子的重采样无法补足作者训练过程记录。
 - [Anteneh 等图 10 的边界误差](directions/imaging-readout/results/ensemble-edges-20261215/metrics.json)：统一每分量 RMSE 后，外侧五层网络减贝叶斯的均值，原图约为 0.030950，本地重训与缓存为 0.029748，差 −0.001202。两者均为贝叶斯误差较低。 限制：放宽读图误差后部分边带无法区分。作者二维权重与具体训练批次仍缺失。
+- [Hu 等表 1 的 BB72 解码](directions/qec/results/graphqec-band-20261215/metrics.json)：新增 48 万次采样。三个低噪声点均在预定范围内。表 1 的每逻辑位每轮错误率为 0.665%，本次为 0.708296%，按作者锁定版本为 0.709657%。 限制：五个 BP+OSD 噪声点分别达到发布表的 8 万次样本量。没有复原按失败数和分布式时间同步停止的过程。其余基线点和全部神经网络点仍为小样本，其他码族、原预算训练和 CUDA 对照未完成。
+- [DiVincenzo 等猫码图 8 的插值](directions/qec/results/cat-interpolation-20261215/metrics.json)：图 8 的 1,259 个点中，按连续理论曲线、网格折线、保形插值计算，超出半线宽的点分别为 245、135 和 89 个。 限制：作者绘图规则未知，插值仅供排查，原判定仍为 1,014/1,259。
+- [Yan 等表 1 的原子重排瓶颈](directions/rearrangement/results/mmh-lattice-20261215/metrics.json)：独立匹配的 60 个最长距离与本地原值全部相同。表 1 三种规模的平均步数为 16.8、15.7、19.2，本次为 15.4、24.4、32.6。 限制：没有作者逐次初态。几何可行性未覆盖二次目标、损耗与全息训练。
+- [Li 等图 5 的矩形阵列重排](directions/rearrangement/results/ppm-rectangular-20261215/metrics.json)：旧调度成功 34/500，新调度成功 493/500，其余 7 例供给不足。另做 1,000 次 32×32 重排，正文 35 步，本次平均 39.04 步，多 4.04 步。 限制：新调度替换了匹配和轨迹修正规则，未确认作者的计分与调度细则。
+- [Nie 等图 3a 的四比特 GHZ 态](directions/control/results/ghz-conditional-20261215/metrics.json)：论文反馈训练的保真度为 99.79%。本地固定等权和正负相消两种测量分别为 48.0363% 和 48.0460%，后者低 51.7440 个百分点。 限制：固定动作仅用于诊断相干项，未复现原文的反馈训练结果。
+- [磁光阱图 4b 的转冷时刻](directions/control/results/mot-trajectories-20261215/metrics.json)：第 16 步论文补偿约 93.98%，本地为 82.90%，低 11.08 个百分点。按设定值 6Γ 判断，两组均值曲线本地第 24 步转冷，原图第 25 步转冷。 限制：原图只有均值曲线，无法由此确定各回合转冷步，也无法估计提早转冷对末端奖励的影响。
+- [QRM 图 4 的四轮重排](directions/rearrangement/results/qrm-reachable-20261215/metrics.json)：8×8 阵列按本地固定调度四轮填满的概率为 75.50%，比旧样本的 76% 低 0.50 个百分点。允许改变调度时上界为 94.91%。原文未给出成功率。 限制：未确定作者的使能调度，成功率上界不能替代延迟、资源和加速比。
+- [Mills 等第 4 节的自适应编译](directions/compilation/results/adaptive-replay-20261215/metrics.json)：论文同分布与外推平均去门率为 57.7% 和 55.7%，本地短训练三种子为 45.47% 和 37.81%。离线选择规则比固定 KAK 分别高 0.52 和 0.00 个百分点。 限制：本次只回放本地短训练输出，未按原文数据量、版本和预算重训九个种子。
+- [自适应解码表 1 的平稳噪声](directions/qec/results/cmda-faults-20261215/metrics.json)：论文 MWPM 为 1.14%，本地为 1.16%。同批窗口按已知本地分布解码为 0.9643%，少错 587 次。理论最小错误率为 0.9398%。 限制：已知本地模型的最优解码不代表论文 CMDA 的训练结果或漂移表现。
+- [一维原子重排表 3 的最短步数](directions/rearrangement/results/ppo-exact-20261215/metrics.json)：50 位点时，论文 PPO 与 A* 分别为 72 和 75 步。最短路径在成功回合平均 71.49 步，失败按零步计时平均 70.40 步。 限制：理论最短值只作参照，未解决原策略的无效动作循环。
+- [Tetris 图 3 的三条虚线](directions/rearrangement/results/tetris-fit-20261215/metrics.json)：顺序曲线的指数原文为 1.6(1)，原图散点等权拟合为 1.4701，本地仿真为 1.4801。虚线与原图散点的残差只变号两次，无法满足三参数正权拟合的内点条件。 限制：尚未获得作者拟合程序。变号判断受拟合函数和原图读数误差范围限制。
+- [原子分配表 1 的最优标签](directions/rearrangement/results/cnn-label-ties-20261215/metrics.json)：10×10 单位置准确率原文 99.63%，本地短训练 57.62%，低 42.01 个百分点。新测 60 个初态全部有多组最优解，三种尺寸最多分别有 32、51、94 个标签不同。 限制：没有作者训练集、同分处理规则和完整训练配置，无法把预测差距归因于标签歧义。
+- [图像重建亮度的归一化偏差](directions/imaging-readout/results/projection-rounding-20261215/metrics.json)：原文仅定性说明舍入差异。按两份输入去重后，7 组中有 5 组的归档缩放消除了 99.76%–99.96% 的误差能量。16×16 组反而增加 231.31%。 限制：现有代码对应后续版本。误差分解无法确定全部舍入来源，未复现原文周期时序。

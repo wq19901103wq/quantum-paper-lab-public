@@ -1,0 +1,62 @@
+{
+  "command": [
+    "directions/qec/scripts/graphqec_bposd_budget.py",
+    "--upstream",
+    "../../tmp/research-all/graphqec-paper",
+    "--author-csv",
+    "../../tmp/research-all/graphqec-benchmark/full_acc_results.csv",
+    "--output",
+    "directions/qec/results/graphqec-band-20261215/alternate",
+    "--rates",
+    ".005",
+    "--seed",
+    "524242",
+    "--workers",
+    "6"
+  ],
+  "status": "passed",
+  "paper_reproduced": false,
+  "commit": "51c40743d9cb83a468c4512e34752ea807f1ce21",
+  "config": {
+    "code": {
+      "code_type": "ETHBBCode",
+      "profile_name": "[[72,12,6]]",
+      "check_basis": "Z"
+    },
+    "decoder": {
+      "name": "BPOSD",
+      "max_iter": 3000,
+      "osd_order": 10
+    },
+    "dataset": {
+      "error_range": [
+        0.001,
+        0.0075,
+        14
+      ],
+      "rmax_range": 5,
+      "seed": 524242
+    },
+    "distributed": {
+      "type": "slurm",
+      "partition": null,
+      "account": null,
+      "ntasks_per_node": 8,
+      "cpus_per_task": 16,
+      "job_name": "BPOSD_BB72_Acc",
+      "array_parallelism": 16
+    },
+    "metrics": {
+      "benchmark": "acc",
+      "num_fails_required": 1000,
+      "chunk_size": 10000,
+      "batch_size": 25
+    }
+  },
+  "source_csv_sha256": "b1cab7acaafb7eb2b128b566cd14d606c5185910c4380b2f17e97974e40028b5",
+  "python": "3.11.15",
+  "stim": "1.15.0",
+  "ldpc": "2.3.6",
+  "numpy": "1.26.4",
+  "scope": "Published fixed shot counts, sequential rank chunks using rank seeds, no distributed timing or neural training."
+}

@@ -1,0 +1,255 @@
+{
+  "paper": "doi:10.34218/ijcet_17_05_007",
+  "paper_reproduced": false,
+  "scope": "Minimum single-window decoder error rate of the tracked detector_error_model.dem interpreted as an independent multi-outcome error model; not a CMDA reproduction, not a physical fault-order count.",
+  "input": {
+    "dem": "results/adaptive-rl-stationary-20261102/detector_error_model.dem",
+    "dem_sha256": "7acead9fb3142d34ce9c467212c3eac10c01444163e19343f4712a49be9fa2f6",
+    "error_events": 286,
+    "detectors": 24,
+    "logical_labels": [
+      "L0"
+    ]
+  },
+  "model": {
+    "dem_interpretation": "One joint XOR event per error instruction, including all ^ components.",
+    "full_distribution": "Walsh inversion of signed syndrome probabilities from raw events",
+    "merged_sources": 219,
+    "max_order": 3,
+    "min_decoder_error": "E* = sum_s min(P(s,0), P(s,1)) over the DEM model",
+    "lower_bound": "LB_K = sum_s min(d_K(s,0), d_K(s,1)), d_K the <=K-source partial mass",
+    "upper_bound": "LB_K + R_K with R_K = 1 - M_K the leaked mass"
+  },
+  "references": {
+    "local_mwpm_mean_percent": 1.16,
+    "local_mwpm_t95_percent": [
+      1.1133271959858684,
+      1.2066728040141315
+    ],
+    "paper_mwpm_percent": 1.1400000000000001,
+    "paper_mwpm_t95_percent": [
+      1.11,
+      1.17
+    ],
+    "paper_cmda_percent": 1.11,
+    "paper_cmda_t95_percent": [
+      1.06,
+      1.16
+    ],
+    "circuit_no_decoder_flip_percent": 8.453666666666667,
+    "dem_model_flip_percent": 8.491018471813494
+  },
+  "replay": {
+    "non_decomposed_events": 219,
+    "per_seed": [
+      {
+        "seed": 0,
+        "windows": 30000,
+        "ml_errors": 275,
+        "mwpm_errors": 329,
+        "mwpm_only_wrong": 90,
+        "ml_only_wrong": 36
+      },
+      {
+        "seed": 1,
+        "windows": 30000,
+        "ml_errors": 265,
+        "mwpm_errors": 325,
+        "mwpm_only_wrong": 101,
+        "ml_only_wrong": 41
+      },
+      {
+        "seed": 2,
+        "windows": 30000,
+        "ml_errors": 288,
+        "mwpm_errors": 362,
+        "mwpm_only_wrong": 108,
+        "ml_only_wrong": 34
+      },
+      {
+        "seed": 3,
+        "windows": 30000,
+        "ml_errors": 279,
+        "mwpm_errors": 352,
+        "mwpm_only_wrong": 106,
+        "ml_only_wrong": 33
+      },
+      {
+        "seed": 4,
+        "windows": 30000,
+        "ml_errors": 291,
+        "mwpm_errors": 318,
+        "mwpm_only_wrong": 84,
+        "ml_only_wrong": 57
+      },
+      {
+        "seed": 5,
+        "windows": 30000,
+        "ml_errors": 329,
+        "mwpm_errors": 378,
+        "mwpm_only_wrong": 109,
+        "ml_only_wrong": 60
+      },
+      {
+        "seed": 6,
+        "windows": 30000,
+        "ml_errors": 295,
+        "mwpm_errors": 365,
+        "mwpm_only_wrong": 113,
+        "ml_only_wrong": 43
+      },
+      {
+        "seed": 7,
+        "windows": 30000,
+        "ml_errors": 286,
+        "mwpm_errors": 363,
+        "mwpm_only_wrong": 117,
+        "ml_only_wrong": 40
+      },
+      {
+        "seed": 8,
+        "windows": 30000,
+        "ml_errors": 301,
+        "mwpm_errors": 344,
+        "mwpm_only_wrong": 95,
+        "ml_only_wrong": 52
+      },
+      {
+        "seed": 9,
+        "windows": 30000,
+        "ml_errors": 284,
+        "mwpm_errors": 344,
+        "mwpm_only_wrong": 106,
+        "ml_only_wrong": 46
+      }
+    ],
+    "mean_percent": 0.9643333333333335,
+    "t95_percent": [
+      0.9231079714212608,
+      1.005558695245406
+    ],
+    "paired_delta_pp": -0.19566666666666666,
+    "paired_t95_pp": [
+      -0.23355399534490165,
+      -0.15777933798843166
+    ]
+  },
+  "orders": [
+    {
+      "order": 0,
+      "configs": 1,
+      "mass": 0.504695378272734,
+      "cumulative_mass": 0.504695378272734,
+      "leakage": 0.49530462172726597,
+      "lower_bound_percent": 0.0,
+      "upper_bound_percent": 49.530462172726594,
+      "upper_bound_always_label_percent": 49.530462172726594,
+      "partial_label0_mass": 0.504695378272734,
+      "partial_label1_mass": 0.0,
+      "inc_label0_mass": 0.504695378272734,
+      "inc_label1_mass": 0.0,
+      "syndromes": 1
+    },
+    {
+      "order": 1,
+      "configs": 219,
+      "mass": 0.34690031586484754,
+      "cumulative_mass": 0.8515956941375807,
+      "leakage": 0.14840430586241926,
+      "lower_bound_percent": 0.0,
+      "upper_bound_percent": 14.840430586241926,
+      "upper_bound_always_label_percent": 19.536829153262605,
+      "partial_label0_mass": 0.8046317084673743,
+      "partial_label1_mass": 0.0469639856702068,
+      "inc_label0_mass": 0.29993633019464094,
+      "inc_label1_mass": 0.0469639856702068,
+      "syndromes": 220
+    },
+    {
+      "order": 2,
+      "configs": 23871,
+      "mass": 0.11741265811863567,
+      "cumulative_mass": 0.9690083522562352,
+      "leakage": 0.03099164774376484,
+      "lower_bound_percent": 0.4992330077198319,
+      "upper_bound_percent": 3.598397782096316,
+      "upper_bound_always_label_percent": 10.586594549458464,
+      "partial_label0_mass": 0.8941340545054105,
+      "partial_label1_mass": 0.0748742977508198,
+      "inc_label0_mass": 0.08950234603802354,
+      "inc_label1_mass": 0.027910312080615347,
+      "syndromes": 13051
+    },
+    {
+      "order": 3,
+      "configs": 1726669,
+      "mass": 0.02609108481788232,
+      "cumulative_mass": 0.995099437073804,
+      "leakage": 0.004900562926196006,
+      "lower_bound_percent": 0.8246991815987709,
+      "upper_bound_percent": 1.3147554742183714,
+      "upper_bound_always_label_percent": 8.796911304011857,
+      "partial_label0_mass": 0.9120308869599008,
+      "partial_label1_mass": 0.08306855011392257,
+      "inc_label0_mass": 0.017896832454750374,
+      "inc_label1_mass": 0.008194252363106263,
+      "syndromes": 266446
+    }
+  ],
+  "label_margins_by_order": [
+    {
+      "order": 0,
+      "mass": 0.504695378272734,
+      "label0": 0.504695378272734,
+      "label1": 0.0
+    },
+    {
+      "order": 1,
+      "mass": 0.346900315864848,
+      "label0": 0.29993633019464117,
+      "label1": 0.04696398567020682
+    },
+    {
+      "order": 2,
+      "mass": 0.11741265811863515,
+      "label0": 0.08950234603802111,
+      "label1": 0.02791031208061403
+    },
+    {
+      "order": 3,
+      "mass": 0.026091084817832188,
+      "label0": 0.017896832454725536,
+      "label1": 0.008194252363106651
+    }
+  ],
+  "result": {
+    "bayes_error_percent": 0.939799623610732,
+    "syndrome_space_size": 16777216,
+    "lower_bound_percent": 0.8246991815987709,
+    "upper_bound_percent": 1.3147554742183714,
+    "leakage": 0.004900562926196006,
+    "cumulative_mass": 0.995099437073804,
+    "sandwich_percent": [
+      0.8246991815987709,
+      1.3147554742183714
+    ],
+    "dem_model_flip_exact_percent": 8.491018471813494,
+    "distinct_syndromes": 266446
+  },
+  "differences": {
+    "optimal_minus_local_mwpm_pp": -0.22020037638926793,
+    "optimal_minus_paper_mwpm_pp": -0.20020037638926813,
+    "optimal_minus_paper_cmda_pp": -0.1702003763892681,
+    "lb_minus_local_mwpm_pp": -0.33530081840122905,
+    "ub_minus_local_mwpm_pp": 0.15475547421837144,
+    "lb_minus_paper_mwpm_pp": -0.31530081840122925,
+    "ub_minus_paper_cmda_pp": 0.20475547421837126,
+    "dem_model_flip_minus_circuit_no_decoder_pp": 0.03735180514682773
+  },
+  "limitations": [
+    "The independent DEM model is the tracked matching representation, not the unpublished original circuit; its raw flip rate (8.4910%) differs from the circuit-sampled no-decoder rate (8.4537%).",
+    "Results are the floor of the DEM-as-noise-model, not CMDA's error and not a physical fault-order decomposition.",
+    "Enumeration is truncated at concurrent-firing order 3; the remaining leaked mass is used for the upper bound.",
+    "Only the stationary window (d=3, three rounds, p0=0.004) DEM is used; drift conditions and CMDA training are out of scope."
+  ]
+}

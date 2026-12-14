@@ -1,0 +1,847 @@
+{
+  "scope": "对 results/adaptive-20261028-r2 的离线重算与 validation-only 单层规则策略选择仿真",
+  "paper_reproduced": false,
+  "decision_simulation": "基于归档输出 ppo_trained_7/43(KAK) 与 ppo_trained_19(GreedyPauli) 的离线决策仿真，不替代原文 GINE/PPO 训练",
+  "input_archive": [
+    "metrics.json",
+    "circuits.json"
+  ],
+  "strategies": {
+    "KAK": {
+      "method": "ppo_trained_7",
+      "identical_twin": "ppo_trained_43",
+      "action": "RebaseKAKDecomposition"
+    },
+    "Pauli": {
+      "method": "ppo_trained_19",
+      "action": "RebasePauliSimp"
+    }
+  },
+  "verification": {
+    "ok": true,
+    "records": 715,
+    "circuits": 129,
+    "max_unitary_error": 4.4141990756605263e-13,
+    "max_unitary_tolerance": 1e-08,
+    "disjoint_splits": true,
+    "trained_collapse": {
+      "7": "RebaseKAKDecomposition",
+      "19": "RebasePauliSimp",
+      "43": "RebaseKAKDecomposition"
+    },
+    "kak_twins_identical": true
+  },
+  "recompute_vs_archive": {
+    "groups": [
+      {
+        "split": "edge",
+        "method": "beam_depth2_width2",
+        "count": 1,
+        "mean": null,
+        "median": null,
+        "regressions": 0,
+        "null_count": 1,
+        "archived_mean": null,
+        "archived_median": null,
+        "diff_mean": null,
+        "diff_median": null
+      },
+      {
+        "split": "edge",
+        "method": "default_2",
+        "count": 1,
+        "mean": null,
+        "median": null,
+        "regressions": 0,
+        "null_count": 1,
+        "archived_mean": null,
+        "archived_median": null,
+        "diff_mean": null,
+        "diff_median": null
+      },
+      {
+        "split": "edge",
+        "method": "default_3",
+        "count": 1,
+        "mean": null,
+        "median": null,
+        "regressions": 0,
+        "null_count": 1,
+        "archived_mean": null,
+        "archived_median": null,
+        "diff_mean": null,
+        "diff_median": null
+      },
+      {
+        "split": "edge",
+        "method": "full_peephole",
+        "count": 1,
+        "mean": null,
+        "median": null,
+        "regressions": 0,
+        "null_count": 1,
+        "archived_mean": null,
+        "archived_median": null,
+        "diff_mean": null,
+        "diff_median": null
+      },
+      {
+        "split": "edge",
+        "method": "greedy_depth1",
+        "count": 1,
+        "mean": null,
+        "median": null,
+        "regressions": 0,
+        "null_count": 1,
+        "archived_mean": null,
+        "archived_median": null,
+        "diff_mean": null,
+        "diff_median": null
+      },
+      {
+        "split": "edge",
+        "method": "ppo_trained_19",
+        "count": 1,
+        "mean": null,
+        "median": null,
+        "regressions": 0,
+        "null_count": 1,
+        "archived_mean": null,
+        "archived_median": null,
+        "diff_mean": null,
+        "diff_median": null
+      },
+      {
+        "split": "edge",
+        "method": "ppo_trained_43",
+        "count": 1,
+        "mean": null,
+        "median": null,
+        "regressions": 0,
+        "null_count": 1,
+        "archived_mean": null,
+        "archived_median": null,
+        "diff_mean": null,
+        "diff_median": null
+      },
+      {
+        "split": "edge",
+        "method": "ppo_trained_7",
+        "count": 1,
+        "mean": null,
+        "median": null,
+        "regressions": 0,
+        "null_count": 1,
+        "archived_mean": null,
+        "archived_median": null,
+        "diff_mean": null,
+        "diff_median": null
+      },
+      {
+        "split": "edge",
+        "method": "ppo_untrained_19",
+        "count": 1,
+        "mean": null,
+        "median": null,
+        "regressions": 0,
+        "null_count": 1,
+        "archived_mean": null,
+        "archived_median": null,
+        "diff_mean": null,
+        "diff_median": null
+      },
+      {
+        "split": "edge",
+        "method": "ppo_untrained_43",
+        "count": 1,
+        "mean": null,
+        "median": null,
+        "regressions": 0,
+        "null_count": 1,
+        "archived_mean": null,
+        "archived_median": null,
+        "diff_mean": null,
+        "diff_median": null
+      },
+      {
+        "split": "edge",
+        "method": "ppo_untrained_7",
+        "count": 1,
+        "mean": null,
+        "median": null,
+        "regressions": 0,
+        "null_count": 1,
+        "archived_mean": null,
+        "archived_median": null,
+        "diff_mean": null,
+        "diff_median": null
+      },
+      {
+        "split": "ood",
+        "method": "beam_depth2_width2",
+        "count": 16,
+        "mean": 0.39957611832611833,
+        "median": 0.44047619047619047,
+        "regressions": 0,
+        "null_count": 0,
+        "archived_mean": 0.3995761183261183,
+        "archived_median": 0.44047619047619047,
+        "diff_mean": 5.551115123125783e-17,
+        "diff_median": 0.0
+      },
+      {
+        "split": "ood",
+        "method": "default_2",
+        "count": 16,
+        "mean": 0.3834325396825397,
+        "median": 0.42857142857142855,
+        "regressions": 0,
+        "null_count": 0,
+        "archived_mean": 0.38343253968253965,
+        "archived_median": 0.42857142857142855,
+        "diff_mean": 5.551115123125783e-17,
+        "diff_median": 0.0
+      },
+      {
+        "split": "ood",
+        "method": "default_3",
+        "count": 16,
+        "mean": 0.36981421356421357,
+        "median": 0.369047619047619,
+        "regressions": 0,
+        "null_count": 0,
+        "archived_mean": 0.36981421356421357,
+        "archived_median": 0.369047619047619,
+        "diff_mean": 0.0,
+        "diff_median": 0.0
+      },
+      {
+        "split": "ood",
+        "method": "full_peephole",
+        "count": 16,
+        "mean": 0.3731511544011544,
+        "median": 0.41666666666666663,
+        "regressions": 0,
+        "null_count": 0,
+        "archived_mean": 0.37315115440115443,
+        "archived_median": 0.41666666666666663,
+        "diff_mean": -5.551115123125783e-17,
+        "diff_median": 0.0
+      },
+      {
+        "split": "ood",
+        "method": "greedy_depth1",
+        "count": 16,
+        "mean": 0.3921356421356421,
+        "median": 0.41666666666666663,
+        "regressions": 0,
+        "null_count": 0,
+        "archived_mean": 0.3921356421356421,
+        "archived_median": 0.41666666666666663,
+        "diff_mean": 0.0,
+        "diff_median": 0.0
+      },
+      {
+        "split": "ood",
+        "method": "ppo_trained_19",
+        "count": 16,
+        "mean": 0.37279040404040403,
+        "median": 0.39285714285714285,
+        "regressions": 1,
+        "null_count": 0,
+        "archived_mean": 0.37279040404040403,
+        "archived_median": 0.39285714285714285,
+        "diff_mean": 0.0,
+        "diff_median": 0.0
+      },
+      {
+        "split": "ood",
+        "method": "ppo_trained_43",
+        "count": 16,
+        "mean": 0.380726911976912,
+        "median": 0.41666666666666663,
+        "regressions": 0,
+        "null_count": 0,
+        "archived_mean": 0.380726911976912,
+        "archived_median": 0.41666666666666663,
+        "diff_mean": 0.0,
+        "diff_median": 0.0
+      },
+      {
+        "split": "ood",
+        "method": "ppo_trained_7",
+        "count": 16,
+        "mean": 0.380726911976912,
+        "median": 0.41666666666666663,
+        "regressions": 0,
+        "null_count": 0,
+        "archived_mean": 0.380726911976912,
+        "archived_median": 0.41666666666666663,
+        "diff_mean": 0.0,
+        "diff_median": 0.0
+      },
+      {
+        "split": "ood",
+        "method": "ppo_untrained_19",
+        "count": 16,
+        "mean": 0.17518939393939395,
+        "median": 0.0,
+        "regressions": 0,
+        "null_count": 0,
+        "archived_mean": 0.17518939393939395,
+        "archived_median": 0.0,
+        "diff_mean": 0.0,
+        "diff_median": 0.0
+      },
+      {
+        "split": "ood",
+        "method": "ppo_untrained_43",
+        "count": 16,
+        "mean": -0.45833333333333337,
+        "median": -0.4166666666666667,
+        "regressions": 10,
+        "null_count": 0,
+        "archived_mean": -0.45833333333333337,
+        "archived_median": -0.4166666666666667,
+        "diff_mean": 0.0,
+        "diff_median": 0.0
+      },
+      {
+        "split": "ood",
+        "method": "ppo_untrained_7",
+        "count": 16,
+        "mean": 0.380726911976912,
+        "median": 0.41666666666666663,
+        "regressions": 0,
+        "null_count": 0,
+        "archived_mean": 0.380726911976912,
+        "archived_median": 0.41666666666666663,
+        "diff_mean": 0.0,
+        "diff_median": 0.0
+      },
+      {
+        "split": "test",
+        "method": "beam_depth2_width2",
+        "count": 32,
+        "mean": 0.5052421536796536,
+        "median": 0.5833333333333333,
+        "regressions": 0,
+        "null_count": 0,
+        "archived_mean": 0.5052421536796537,
+        "archived_median": 0.5833333333333333,
+        "diff_mean": -1.1102230246251565e-16,
+        "diff_median": 0.0
+      },
+      {
+        "split": "test",
+        "method": "default_2",
+        "count": 32,
+        "mean": 0.44382440476190477,
+        "median": 0.48863636363636365,
+        "regressions": 0,
+        "null_count": 0,
+        "archived_mean": 0.44382440476190477,
+        "archived_median": 0.48863636363636365,
+        "diff_mean": 0.0,
+        "diff_median": 0.0
+      },
+      {
+        "split": "test",
+        "method": "default_3",
+        "count": 32,
+        "mean": 0.40875270562770566,
+        "median": 0.47619047619047616,
+        "regressions": 0,
+        "null_count": 0,
+        "archived_mean": 0.4087527056277056,
+        "archived_median": 0.47619047619047616,
+        "diff_mean": 5.551115123125783e-17,
+        "diff_median": 0.0
+      },
+      {
+        "split": "test",
+        "method": "full_peephole",
+        "count": 32,
+        "mean": 0.428808170995671,
+        "median": 0.4772727272727273,
+        "regressions": 0,
+        "null_count": 0,
+        "archived_mean": 0.428808170995671,
+        "archived_median": 0.4772727272727273,
+        "diff_mean": 0.0,
+        "diff_median": 0.0
+      },
+      {
+        "split": "test",
+        "method": "greedy_depth1",
+        "count": 32,
+        "mean": 0.4812973484848485,
+        "median": 0.5833333333333333,
+        "regressions": 0,
+        "null_count": 0,
+        "archived_mean": 0.4812973484848485,
+        "archived_median": 0.5833333333333333,
+        "diff_mean": 0.0,
+        "diff_median": 0.0
+      },
+      {
+        "split": "test",
+        "method": "ppo_trained_19",
+        "count": 32,
+        "mean": 0.4109848484848485,
+        "median": 0.47619047619047616,
+        "regressions": 1,
+        "null_count": 0,
+        "archived_mean": 0.4109848484848485,
+        "archived_median": 0.47619047619047616,
+        "diff_mean": 0.0,
+        "diff_median": 0.0
+      },
+      {
+        "split": "test",
+        "method": "ppo_trained_43",
+        "count": 32,
+        "mean": 0.4765963203463203,
+        "median": 0.5833333333333333,
+        "regressions": 0,
+        "null_count": 0,
+        "archived_mean": 0.4765963203463203,
+        "archived_median": 0.5833333333333333,
+        "diff_mean": 0.0,
+        "diff_median": 0.0
+      },
+      {
+        "split": "test",
+        "method": "ppo_trained_7",
+        "count": 32,
+        "mean": 0.4765963203463203,
+        "median": 0.5833333333333333,
+        "regressions": 0,
+        "null_count": 0,
+        "archived_mean": 0.4765963203463203,
+        "archived_median": 0.5833333333333333,
+        "diff_mean": 0.0,
+        "diff_median": 0.0
+      },
+      {
+        "split": "test",
+        "method": "ppo_untrained_19",
+        "count": 32,
+        "mean": 0.12121212121212122,
+        "median": 0.0,
+        "regressions": 0,
+        "null_count": 0,
+        "archived_mean": 0.12121212121212122,
+        "archived_median": 0.0,
+        "diff_mean": 0.0,
+        "diff_median": 0.0
+      },
+      {
+        "split": "test",
+        "method": "ppo_untrained_43",
+        "count": 32,
+        "mean": -0.3317099567099567,
+        "median": -0.4642857142857143,
+        "regressions": 18,
+        "null_count": 0,
+        "archived_mean": -0.3317099567099567,
+        "archived_median": -0.4642857142857143,
+        "diff_mean": 0.0,
+        "diff_median": 0.0
+      },
+      {
+        "split": "test",
+        "method": "ppo_untrained_7",
+        "count": 32,
+        "mean": 0.44889745670995673,
+        "median": 0.5,
+        "regressions": 0,
+        "null_count": 0,
+        "archived_mean": 0.44889745670995673,
+        "archived_median": 0.5,
+        "diff_mean": 0.0,
+        "diff_median": 0.0
+      },
+      {
+        "split": "validation",
+        "method": "beam_depth2_width2",
+        "count": 16,
+        "mean": 0.5150838744588745,
+        "median": 0.5833333333333333,
+        "regressions": 0,
+        "null_count": 0,
+        "archived_mean": 0.5150838744588745,
+        "archived_median": 0.5833333333333333,
+        "diff_mean": 0.0,
+        "diff_median": 0.0
+      },
+      {
+        "split": "validation",
+        "method": "default_2",
+        "count": 16,
+        "mean": 0.45670995670995673,
+        "median": 0.5340909090909092,
+        "regressions": 0,
+        "null_count": 0,
+        "archived_mean": 0.45670995670995673,
+        "archived_median": 0.5340909090909092,
+        "diff_mean": 0.0,
+        "diff_median": 0.0
+      },
+      {
+        "split": "validation",
+        "method": "default_3",
+        "count": 16,
+        "mean": 0.3886634199134199,
+        "median": 0.4226190476190476,
+        "regressions": 0,
+        "null_count": 0,
+        "archived_mean": 0.3886634199134199,
+        "archived_median": 0.4226190476190476,
+        "diff_mean": 0.0,
+        "diff_median": 0.0
+      },
+      {
+        "split": "validation",
+        "method": "full_peephole",
+        "count": 16,
+        "mean": 0.44352002164502163,
+        "median": 0.5227272727272727,
+        "regressions": 0,
+        "null_count": 0,
+        "archived_mean": 0.44352002164502163,
+        "archived_median": 0.5227272727272727,
+        "diff_mean": 0.0,
+        "diff_median": 0.0
+      },
+      {
+        "split": "validation",
+        "method": "greedy_depth1",
+        "count": 16,
+        "mean": 0.4824134199134199,
+        "median": 0.5833333333333333,
+        "regressions": 0,
+        "null_count": 0,
+        "archived_mean": 0.4824134199134199,
+        "archived_median": 0.5833333333333333,
+        "diff_mean": 0.0,
+        "diff_median": 0.0
+      },
+      {
+        "split": "validation",
+        "method": "ppo_trained_19",
+        "count": 16,
+        "mean": 0.37527056277056275,
+        "median": 0.4226190476190476,
+        "regressions": 2,
+        "null_count": 0,
+        "archived_mean": 0.37527056277056275,
+        "archived_median": 0.4226190476190476,
+        "diff_mean": 0.0,
+        "diff_median": 0.0
+      },
+      {
+        "split": "validation",
+        "method": "ppo_trained_43",
+        "count": 16,
+        "mean": 0.48085768398268397,
+        "median": 0.5833333333333333,
+        "regressions": 0,
+        "null_count": 0,
+        "archived_mean": 0.48085768398268397,
+        "archived_median": 0.5833333333333333,
+        "diff_mean": 0.0,
+        "diff_median": 0.0
+      },
+      {
+        "split": "validation",
+        "method": "ppo_trained_7",
+        "count": 16,
+        "mean": 0.48085768398268397,
+        "median": 0.5833333333333333,
+        "regressions": 0,
+        "null_count": 0,
+        "archived_mean": 0.48085768398268397,
+        "archived_median": 0.5833333333333333,
+        "diff_mean": 0.0,
+        "diff_median": 0.0
+      },
+      {
+        "split": "validation",
+        "method": "ppo_untrained_19",
+        "count": 16,
+        "mean": 0.1240530303030303,
+        "median": 0.0,
+        "regressions": 0,
+        "null_count": 0,
+        "archived_mean": 0.1240530303030303,
+        "archived_median": 0.0,
+        "diff_mean": 0.0,
+        "diff_median": 0.0
+      },
+      {
+        "split": "validation",
+        "method": "ppo_untrained_43",
+        "count": 16,
+        "mean": -0.3013392857142857,
+        "median": -0.2857142857142857,
+        "regressions": 8,
+        "null_count": 0,
+        "archived_mean": -0.3013392857142857,
+        "archived_median": -0.2857142857142857,
+        "diff_mean": 0.0,
+        "diff_median": 0.0
+      },
+      {
+        "split": "validation",
+        "method": "ppo_untrained_7",
+        "count": 16,
+        "mean": 0.4410849567099567,
+        "median": 0.5227272727272727,
+        "regressions": 0,
+        "null_count": 0,
+        "archived_mean": 0.44108495670995673,
+        "archived_median": 0.5227272727272727,
+        "diff_mean": -5.551115123125783e-17,
+        "diff_median": 0.0
+      }
+    ],
+    "max_abs_diff_mean": 1.1102230246251565e-16,
+    "max_abs_diff_median": 0.0
+  },
+  "paper": {
+    "reference": {
+      "same_distribution": {
+        "mean": 0.577,
+        "median": 0.567,
+        "label": "原文 §4：9 个策略种子，聚合方式未确认，同分布（作者数据/预算）"
+      },
+      "extrapolation": {
+        "mean": 0.557,
+        "median": 0.52,
+        "label": "原文 §4：外推 8–12 量子位"
+      },
+      "default_same_distribution": {
+        "mean": 0.418,
+        "median": 0.5,
+        "label": "原文 §4：次优默认编译流程，同分布"
+      },
+      "default_extrapolation": {
+        "mean": 0.415,
+        "median": 0.5,
+        "label": "原文 §4：默认编译流程，外推"
+      }
+    },
+    "local": {
+      "test": {
+        "7": {
+          "mean": 0.4765963203463203,
+          "median": 0.5833333333333333,
+          "count": 32,
+          "regressions": 0
+        },
+        "19": {
+          "mean": 0.4109848484848485,
+          "median": 0.47619047619047616,
+          "count": 32,
+          "regressions": 1
+        },
+        "43": {
+          "mean": 0.4765963203463203,
+          "median": 0.5833333333333333,
+          "count": 32,
+          "regressions": 0
+        },
+        "seeds_equal_weight": {
+          "mean": 0.4547258297258297,
+          "median": 0.5833333333333333,
+          "count": 96,
+          "regressions": 1
+        },
+        "default_2": {
+          "mean": 0.44382440476190477,
+          "median": 0.48863636363636365,
+          "count": 32,
+          "regressions": 0
+        }
+      },
+      "ood": {
+        "7": {
+          "mean": 0.380726911976912,
+          "median": 0.41666666666666663,
+          "count": 16,
+          "regressions": 0
+        },
+        "19": {
+          "mean": 0.37279040404040403,
+          "median": 0.39285714285714285,
+          "count": 16,
+          "regressions": 1
+        },
+        "43": {
+          "mean": 0.380726911976912,
+          "median": 0.41666666666666663,
+          "count": 16,
+          "regressions": 0
+        },
+        "seeds_equal_weight": {
+          "mean": 0.3780814093314093,
+          "median": 0.41666666666666663,
+          "count": 48,
+          "regressions": 1
+        },
+        "default_2": {
+          "mean": 0.3834325396825397,
+          "median": 0.42857142857142855,
+          "count": 16,
+          "regressions": 0
+        }
+      }
+    }
+  },
+  "selection": {
+    "feature_order": [
+      "n_qubits",
+      "gates_before",
+      "rz_count",
+      "phasedx_count",
+      "total_gates"
+    ],
+    "rule": {
+      "feature": "rz_count",
+      "threshold": 10,
+      "kak_when": "gt",
+      "mean": 0.48606601731601734,
+      "n_circuits": 16
+    },
+    "rule_fit": "validation=16 circuits; pre-inference features only; deterministic first-best tie-break",
+    "per_split": {
+      "validation": {
+        "n_circuits": 16,
+        "zero_denominator": [],
+        "fixed_kak": {
+          "mean": 0.48085768398268397,
+          "median": 0.5833333333333333
+        },
+        "fixed_pauli": {
+          "mean": 0.37527056277056275,
+          "median": 0.4226190476190476
+        },
+        "selector": {
+          "mean": 0.48606601731601734,
+          "median": 0.5833333333333333
+        },
+        "oracle": {
+          "mean": 0.4972267316017316,
+          "median": 0.5833333333333333
+        },
+        "best_fixed_mean": 0.48085768398268397,
+        "best_fixed_strategy": "KAK",
+        "selector_vs_kak": {
+          "win": 1,
+          "loss": 0,
+          "tie": 15
+        },
+        "selector_vs_pauli": {
+          "win": 7,
+          "loss": 2,
+          "tie": 7
+        },
+        "oracle_agreement": {
+          "matches": 13,
+          "total": 16,
+          "rate": 0.8125
+        },
+        "recovery": {
+          "gap": 0.016369047619047616,
+          "recovered": 0.00520833333333337,
+          "recovery_fraction": 0.3181818181818205
+        }
+      },
+      "test": {
+        "n_circuits": 32,
+        "zero_denominator": [],
+        "fixed_kak": {
+          "mean": 0.4765963203463203,
+          "median": 0.5833333333333333
+        },
+        "fixed_pauli": {
+          "mean": 0.4109848484848485,
+          "median": 0.47619047619047616
+        },
+        "selector": {
+          "mean": 0.4818046536796537,
+          "median": 0.5833333333333333
+        },
+        "oracle": {
+          "mean": 0.4940814393939394,
+          "median": 0.5833333333333333
+        },
+        "best_fixed_mean": 0.4765963203463203,
+        "best_fixed_strategy": "KAK",
+        "selector_vs_kak": {
+          "win": 2,
+          "loss": 0,
+          "tie": 30
+        },
+        "selector_vs_pauli": {
+          "win": 13,
+          "loss": 6,
+          "tie": 13
+        },
+        "oracle_agreement": {
+          "matches": 24,
+          "total": 32,
+          "rate": 0.75
+        },
+        "recovery": {
+          "gap": 0.01748511904761907,
+          "recovered": 0.00520833333333337,
+          "recovery_fraction": 0.2978723404255337
+        }
+      },
+      "ood": {
+        "n_circuits": 16,
+        "zero_denominator": [],
+        "fixed_kak": {
+          "mean": 0.380726911976912,
+          "median": 0.41666666666666663
+        },
+        "fixed_pauli": {
+          "mean": 0.37279040404040403,
+          "median": 0.39285714285714285
+        },
+        "selector": {
+          "mean": 0.380726911976912,
+          "median": 0.41666666666666663
+        },
+        "oracle": {
+          "mean": 0.3876713564213564,
+          "median": 0.41666666666666663
+        },
+        "best_fixed_mean": 0.380726911976912,
+        "best_fixed_strategy": "KAK",
+        "selector_vs_kak": {
+          "win": 0,
+          "loss": 0,
+          "tie": 16
+        },
+        "selector_vs_pauli": {
+          "win": 3,
+          "loss": 2,
+          "tie": 11
+        },
+        "oracle_agreement": {
+          "matches": 14,
+          "total": 16,
+          "rate": 0.875
+        },
+        "recovery": {
+          "gap": 0.00694444444444442,
+          "recovered": 0.0,
+          "recovery_fraction": 0.0
+        }
+      }
+    }
+  }
+}

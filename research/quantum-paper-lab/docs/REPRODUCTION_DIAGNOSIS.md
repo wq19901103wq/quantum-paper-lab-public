@@ -116,6 +116,58 @@
 
 两幅热图采用不同的 RMSE 分母，原色阶不能直接比较。先分别换算上下界，再传播到均值差。两侧读数误差都放宽到 0.0125 时，高失谐边有 16 种累积厚度无法区分；去重边带的全部 20 种厚度仍支持贝叶斯误差较低。[原文对照](../directions/imaging-readout/ENSEMBLE_EDGES_COMPARISON.md) · [逐项结果](../directions/imaging-readout/results/ensemble-edges-20261215/comparison.csv)
 
+## Hu 等表 1 的 BB72 解码
+
+一个采样块中多个逻辑位可能一起出错。先按每次采样的错位数求方差。作者只有出错块数和错误位总数时，可在整数约束下求平方和的上下界。另一次排查发现，切换版本后四条流的失败计数刚好逆序。重新生成输入并逐流核对两组矩阵的摘要，确认四条流共用相同输入，因而没有合并样本。[原文对照](../directions/qec/GRAPHQEC_BAND_COMPARISON.md) · [逐项结果](../directions/qec/results/graphqec-band-20261215/comparison.csv)
+
+## DiVincenzo 等猫码图 8 的插值
+
+根据离散采样点作图时，先将数据换到原图坐标，再以统一规则比较折线和保形插值。图 8 仍有 89 点超差，其中 67 个集中在首段。未确认作者插值设置前，保留连续理论曲线的原始判定。[原文对照](../directions/qec/CAT_INTERPOLATION_COMPARISON.md) · [逐项结果](../directions/qec/results/cat-interpolation-20261215/comparison.csv)
+
+## Yan 等表 1 的原子重排瓶颈
+
+先在整数平方距离上查最小可匹配半径，再按每一步允许的最大位移换算步数。六行印刷均值均能由一组整数半径同时满足，故仅凭两个均值无法确定原初态或端点计数规则。[原文对照](../directions/rearrangement/MMH_LATTICE_COMPARISON.md) · [逐项结果](../directions/rearrangement/results/mmh-lattice-20261215/comparison.csv)
+
+## Li 等图 5 的矩形阵列重排
+
+同一个种子交给不同的随机数库可能得到不同初态。初稿沿用了同分布重采样的结果，整合时改为逐格读取旧归档，并拒绝缺失或重复的试次。把供给不足与调度失败分开后，才看出 459 个曾经卡住的输入都有可行路径。[原文对照](../directions/rearrangement/PPM_RECTANGULAR_COMPARISON.md) · [逐项结果](../directions/rearrangement/results/ppm-rectangular-20261215/comparison.csv)
+
+## Nie 等图 3a 的四比特 GHZ 态
+
+先按重置、动作、测量、评分的先后关系数非零测量次数。十步只包含九次有效测量。两端本征值相同可以保留已有相干，却不能放大它。无旋转时二阶矩相减曾产生伪波动，已用恒定保真度的解析极限处理。[原文对照](../directions/control/GHZ_CONDITIONAL_COMPARISON.md) · [逐项结果](../directions/control/results/ghz-conditional-20261215/comparison.csv)
+
+## 磁光阱图 4b 的转冷时刻
+
+比较突变响应时，按共同种子整条抽取两组轨迹。第 24 步的设定接近指令下限，原稿误写为精确到达，逐回合核对后改用事先约定的阈值。分开保存指令和带偏移的实际失谐，避免把终点接近当成全程一致。[原文对照](../directions/control/MOT_TRAJECTORIES_COMPARISON.md) · [逐项结果](../directions/control/results/mot-trajectories-20261215/comparison.csv)
+
+## QRM 图 4 的四轮重排
+
+仅凭原子数不能判定重排是否可行。若每次有效移动都严格增加位掩码，可倒序枚举全部状态，并用小规模独立搜索复核。该模型有 3,595 个失败初态能靠改调度填满，另有 154 个初态供给充足却不可达。[原文对照](../directions/rearrangement/QRM_REACHABLE_COMPARISON.md) · [逐项结果](../directions/rearrangement/results/qrm-reachable-20261215/comparison.csv)
+
+## Mills 等第 4 节的自适应编译
+
+分别计算每个种子的均值，再注明中位数是否合并了各个种子的样本。去重以后才查重复种子会漏检，已改为检查原列表并逐组排除重叠。规则只从验证集的输入门数确定，测试集有 4 个低 Rz 数电路，外推集没有，因而外推没有收益。[原文对照](../directions/compilation/ADAPTIVE_REPLAY_COMPARISON.md) · [逐项结果](../directions/compilation/results/adaptive-replay-20261215/comparison.csv)
+
+## 自适应解码表 1 的平稳噪声
+
+初稿把一行错误指令中用 ^ 分隔的分量独立采样，导致理论下界高于实测错误率。改为整行一次触发、重复位异或，分解前后的全分布解一致。再从电路生成同一批窗口，逐种子核对已有摘要和 MWPM 错误计数。[原文对照](../directions/qec/CMDA_FAULTS_COMPARISON.md) · [逐项结果](../directions/qec/results/cmda-faults-20261215/comparison.csv)
+
+## 一维原子重排表 3 的最短步数
+
+同一条初态的最短路径才给出该条初态的下界。初稿用总体与样本之差推测调度漏解，逐条核对 8,000 个初态后发现可达性和最短步数全部一致，已撤回该归因。小规模穷举所有状态，独立检查组合计数。[原文对照](../directions/rearrangement/PPO_EXACT_COMPARISON.md) · [逐项结果](../directions/rearrangement/results/ppo-exact-20261215/comparison.csv)
+
+## Tetris 图 3 的三条虚线
+
+先分开读散点和拟合线，再检验拟合一阶条件。三参数偏置幂律的残差至少需变号三次才能在正权重下形成非零残差的内点驻点。满足条件不能确定作者权重，读图误差也应加入变号敏感性分析。[原文对照](../directions/rearrangement/TETRIS_FIT_COMPARISON.md) · [逐项结果](../directions/rearrangement/results/tetris-fit-20261215/comparison.csv)
+
+## 原子分配表 1 的最优标签
+
+先固定首解，再将整数代价乘以位置数加一，另加与首解相同的标签数作为次级目标。穷举小阵列验证后，再用于大阵列。即使总代价一样，两个解的单位置准确率也可能相差很大。[原文对照](../directions/rearrangement/CNN_LABEL_TIES_COMPARISON.md) · [逐项结果](../directions/rearrangement/results/cnn-label-ties-20261215/comparison.csv)
+
+## 图像重建亮度的归一化偏差
+
+比较相对误差的平方之前，要统一分母，并核对归一化系数实际采用的精度。缩放接近一时，单靠两次误差很难恢复平行分量。用原始向量点积复查后，确认 16×16 组的残差几乎全在正交方向。[原文对照](../directions/imaging-readout/PROJECTION_ROUNDING_COMPARISON.md) · [逐项结果](../directions/imaging-readout/results/projection-rounding-20261215/comparison.csv)
+
 ## 只有一条噪声曲线偏离时，怎样查公式
 
 [干涉仪图 4](../directions/control/QND_OPTICS_COMPARISON.md)的纵轴是相对于固定参考频率的振幅。把当地 SQL 换算为 γ 处的 SQL 后，五条实线 195 点全部达标。固定角虚线在最低点附近接近原图，在两侧却系统偏高。将式 (52) 的双曲函数改写为压缩和反压缩两个方向上的方差投影，101 点结果一致，仍有 87 点超差。应保留这条差异。计算滤波参数时，初稿注释混淆了失谐的单位，已按式中各腔自身半宽更正。用两个边带的相位还原角度，按模 π 计算的最大差小于 10⁻¹⁵ rad。[分曲线结果](../directions/control/results/qnd-optics-20261215/metrics.json)

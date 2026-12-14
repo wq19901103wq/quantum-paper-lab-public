@@ -226,7 +226,7 @@ flowchart TD
   材料范围：正文摘录 · `arxiv:2502.19971` · [实现登记](../directions/qec/PAPERS.md#efficient-and-universal-neural-network-decoder-for-stabilizer-based-quantum-error-correction) · [GraphQEC 作者网络与 BP+OSD](../directions/qec/GRAPHQEC_COMPARISON.md)
 
 - [ADAPTIVE REINFORCEMENT LEARNING FOR QUANTUM ERROR CORRECTION UNDER NON-STATIONARY NOISE: A CONTINUAL/META-RL FRAMEWORK FOR DRIFT-ROBUST DECODING](https://doi.org/10.34218/ijcet_17_05_007)。用持续学习和元强化学习在非平稳噪声下调节解码策略，结论限于所评估的模拟。
-  材料范围：正文摘录 · `doi:10.34218/ijcet_17_05_007` · [实现登记](../directions/qec/PAPERS.md#adaptive-reinforcement-learning-for-quantum-error-correction-under-non-stationary-noise-a-continualmeta-rl-framework-for-drift-robust-decoding) · 相关任务：噪声与纠错
+  材料范围：正文摘录 · `doi:10.34218/ijcet_17_05_007` · [实现登记](../directions/qec/PAPERS.md#adaptive-reinforcement-learning-for-quantum-error-correction-under-non-stationary-noise-a-continualmeta-rl-framework-for-drift-robust-decoding) · [持续/元 RL 解码条件与平稳基线](../directions/qec/ADAPTIVE_RL_COMPARISON.md) · 相关任务：噪声与纠错
 
 - [A unified framework for calibration, decoding and resource-aware processing in hybrid quantum–classical machine learning](https://doi.org/10.1098/rsos.260812)。QCOP 联合校准、分层综合征解码与观测量压缩。公开演示中的 CNN/GRU 未训练，不能用其错误率验证论文结果。
   材料范围：正文摘录 · `doi:10.1098/rsos.260812` · [实现登记](../directions/qec/PAPERS.md#a-unified-framework-for-calibration-decoding-and-resource-aware-processing-in-hybrid-quantumclassical-machine-learning) · 相关任务：噪声与纠错
@@ -356,7 +356,7 @@ flowchart TD
   材料范围：正文摘录 · `arxiv:2412.14647` · [实现登记](../directions/rearrangement/PAPERS.md#ai-enabled-rapid-assembly-of-thousands-of-defect-free-neutral-atom-arrays-with-constant-time-overhead) · 相关任务：成像与读出
 
 - [Towards Real-Time Neutral Atom Array Assembly via Unsupervised Hologram Generation and Path Optimization](https://ojs.aaai.org/index.php/AAAI/article/view/39967)。Fourier U-Net 无监督生成全息图，并与路径优化结合组装目标原子阵列。
-  材料范围：正文摘录 · `https://ojs.aaai.org/index.php/AAAI/article/view/39967` · [实现登记](../directions/rearrangement/PAPERS.md#towards-real-time-neutral-atom-array-assembly-via-unsupervised-hologram-generation-and-path-optimization) · [生成网络光镊阵列实现条件](../directions/imaging-readout/UNET_TWEEZERS_COMPARISON.md) · 相关任务：成像与读出
+  材料范围：正文摘录 · `https://ojs.aaai.org/index.php/AAAI/article/view/39967` · [实现登记](../directions/rearrangement/PAPERS.md#towards-real-time-neutral-atom-array-assembly-via-unsupervised-hologram-generation-and-path-optimization) · [AAAI 2026：两阶段原子匹配](../directions/rearrangement/MINIMAX_COMPARISON.md) · [生成网络光镊阵列实现条件](../directions/imaging-readout/UNET_TWEEZERS_COMPARISON.md) · 相关任务：成像与读出
 
 - [An Algorithm for Fast Assembling Large-Scale Defect-Free Atom Arrays](https://arxiv.org/abs/2604.08669)。用图神经网络 GNN 与拍卖指派算法为大规模原子阵列规划搬运。
   材料范围：正文摘录 · `arxiv:2604.08669` · [实现登记](../directions/rearrangement/PAPERS.md#an-algorithm-for-fast-assembling-large-scale-defect-free-atom-arrays) · [大规模快速组装实现条件](../directions/rearrangement/FAST_ASSEMBLY_COMPARISON.md)
@@ -448,7 +448,7 @@ flowchart TD
 ### 测量反馈与 GHZ
 
 - [Experiment-compatible measurement-feedback quantum state preparation with reinforcement learning](https://doi.org/10.1088/0256-307x/43/11/110602)。用 PPO 根据连续测量结果选择反馈动作，研究 GHZ 和 Bose–Hubbard 态制备。
-  材料范围：全文与补充材料 · `doi:10.1088/0256-307x/43/11/110602` · [实现登记](../directions/control/PAPERS.md#experiment-compatible-measurement-feedback-quantum-state-preparation-with-reinforcement-learning) · [测量反馈与 GHZ：初态停滞的机制与限制](MEASUREMENT_FEEDBACK_GHZ.md) · [测量反馈态制备对照](../directions/control/MEASUREMENT_FEEDBACK_COMPARISON.md) · 相关任务：量子控制
+  材料范围：全文与补充材料 · `doi:10.1088/0256-307x/43/11/110602` · [实现登记](../directions/control/PAPERS.md#experiment-compatible-measurement-feedback-quantum-state-preparation-with-reinforcement-learning) · [测量反馈态制备对照](../directions/control/MEASUREMENT_FEEDBACK_COMPARISON.md) · [测量反馈与 GHZ：初态停滞的机制与限制](MEASUREMENT_FEEDBACK_GHZ.md) · 相关任务：量子控制
 
 - [Quantum feedback control with a transformer neural network architecture](https://arxiv.org/html/2411.19253v2)。Transformer 根据测量历史选择量子反馈动作，含非马尔可夫环境和多体任务。
   材料范围：正文及附录A–E相关内容：TLS监督反馈、非马尔可夫历史、多体IR-DT，Fig.2/3及Tables 1/2。v1不含同样的多体任务；训练数据需索取，任务预算与公开脚本尚未完整对应 · `transformer-feedback-v2` · [Transformer 测量反馈：学习控制历史，也要分清训练目标](TRANSFORMER_FEEDBACK.md) · 相关任务：量子控制
@@ -600,13 +600,13 @@ flowchart TD
   材料范围：正文摘录 · `arxiv:2607.11490` · [实现登记](../directions/rearrangement/PAPERS.md#atomflow-an-end-to-end-fpga-based-control-architecture-for-neutral-atom-quantum-computers) · [AtomFlow作者控制器功能仿真](../directions/rearrangement/ATOMFLOW_COMPARISON.md)
 
 - [Accelerating the Assembly of Defect-Free Atomic Arrays with Maximum Parallelisms](https://doi.org/10.1103/PhysRevApplied.19.054032)。通过最大化并行搬运加速无缺陷阵列组装，为学习式重排提供传统规划对照。
-  材料范围：正文摘录 · `https://doi.org/10.1103/PhysRevApplied.19.054032` · [实现登记](../directions/rearrangement/PAPERS.md#accelerating-the-assembly-of-defect-free-atomic-arrays-with-maximum-parallelisms)
+  材料范围：正文摘录 · `https://doi.org/10.1103/PhysRevApplied.19.054032` · [实现登记](../directions/rearrangement/PAPERS.md#accelerating-the-assembly-of-defect-free-atomic-arrays-with-maximum-parallelisms) · [Tetris：第三方实现、并行位移与原文对照](../directions/rearrangement/TETRIS_COMPARISON.md)
 
 - [Design of an FPGA-Based Neutral Atom Rearrangement Accelerator for Quantum Computing](https://arxiv.org/abs/2411.12401)。FPGA 中性原子重排加速器，用于对照路径规划和调度的硬件开销。
-  材料范围：正文摘录 · `arxiv:2411.12401` · [实现登记](../directions/rearrangement/PAPERS.md#design-of-an-fpga-based-neutral-atom-rearrangement-accelerator-for-quantum-computing)
+  材料范围：正文摘录 · `arxiv:2411.12401` · [实现登记](../directions/rearrangement/PAPERS.md#design-of-an-fpga-based-neutral-atom-rearrangement-accelerator-for-quantum-computing) · [QRM 象限重排功能与失败诊断](../directions/rearrangement/QRM_COMPARISON.md)
 
 - [Rapid parallel atomic array assembly method via reduced path-planning algorithm](https://opg.optica.org/oe/fulltext.cfm?uri=oe-33-24-50034)。用精简路径规划进行并行原子阵列组装，可对照原文搬运步骤与规划策略。
-  材料范围：正文摘录 · `https://opg.optica.org/oe/fulltext.cfm` · [实现登记](../directions/rearrangement/PAPERS.md#rapid-parallel-atomic-array-assembly-method-via-reduced-path-planning-algorithm)
+  材料范围：正文摘录 · `https://opg.optica.org/oe/fulltext.cfm` · [实现登记](../directions/rearrangement/PAPERS.md#rapid-parallel-atomic-array-assembly-method-via-reduced-path-planning-algorithm) · [PPM：参考实现、并行调度约定与原文对照](../directions/rearrangement/PPM_COMPARISON.md)
 
 - [atommovr: An open-source simulation framework for rearrangement in atomic arrays](https://doi.org/10.22331/q-2026-07-29-2177)。atommovr 在相同仿真框架下比较传统原子重排算法、损耗与搬运时序。
   材料范围：正文摘录 · `arxiv:2508.02670` · [实现登记](../directions/rearrangement/PAPERS.md#atommovr-an-open-source-simulation-framework-for-rearrangement-in-atomic-arrays) · [atommovr 图 5d、5e 的双物种重排成功率和搬运时间](../directions/rearrangement/ATOMMOVR_FIG5DE_COMPARISON.md) · [atommovr：把重排策略放进相同的时间与损耗模型](ATOMMOVR_REARRANGEMENT.md) · [atommovr 图 4：损耗条件下的原子重排对照](../directions/rearrangement/ATOMMOVR_COMPARISON.md)

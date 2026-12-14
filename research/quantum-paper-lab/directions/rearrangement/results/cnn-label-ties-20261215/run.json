@@ -1,0 +1,29 @@
+{
+  "experiment": {
+    "id": "rearrangement-cnn-label-ties",
+    "direction": "rearrangement",
+    "script": "scripts/cnn_label_ties.py"
+  },
+  "status": "passed",
+  "exit_code": 0,
+  "elapsed_seconds": 1.2570465000462718,
+  "command": [
+    "python3",
+    "-B",
+    "scripts/cnn_label_ties.py",
+    "--output",
+    "results/cnn-label-ties-20261215/metrics.json"
+  ],
+  "additional_commands": [],
+  "timestamp_utc": "2026-12-14T19:50:26.678903+00:00",
+  "environment": {
+    "python": "3.11.15",
+    "machine": "arm64",
+    "packages": {}
+  },
+  "sha256": {
+    "scripts/cnn_label_ties.py": "16585251605a9a82b7362b55e2b1ce4c536acc4d0aff65a89f99d42422e906eb",
+    "tests/test_cnn_label_ties.py": "48ad074a21e359a36094d1ce55f03d992784f1f88dbc61ba32dda2c598ddf8ae",
+    "results/local-cnn-assignment/metrics.json": "0c9bc30cc07a23c44e84881dbf71b7524539cd8349b60f3264bec678fa0bac04"
+  }
+}

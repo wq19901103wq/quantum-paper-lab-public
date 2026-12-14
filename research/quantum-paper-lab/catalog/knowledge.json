@@ -3311,6 +3311,140 @@
       "topic_ids": [
         "imaging-readout"
       ]
+    },
+    {
+      "id": "graphqec-band-comparison",
+      "path": "directions/qec/GRAPHQEC_BAND_COMPARISON.md",
+      "title": "Hu 等表 1 的 BB72 解码",
+      "category": "implementation",
+      "summary": "用作者电路和 BP+OSD 复算三个低噪声点及表 1，比较两种软件版本和独立种子。",
+      "topic_ids": [
+        "neural-decoding"
+      ]
+    },
+    {
+      "id": "cat-interpolation-comparison",
+      "path": "directions/qec/CAT_INTERPOLATION_COMPARISON.md",
+      "title": "DiVincenzo 等猫码图 8 的插值",
+      "category": "implementation",
+      "summary": "在论文源图的坐标系中用同一条保形插值规则重画七条曲线，逐点量到曲线的距离。",
+      "topic_ids": [
+        "noise-qec",
+        "reproduction-methods"
+      ]
+    },
+    {
+      "id": "mmh-lattice-comparison",
+      "path": "directions/rearrangement/MMH_LATTICE_COMPARISON.md",
+      "title": "Yan 等表 1 的原子重排瓶颈",
+      "category": "implementation",
+      "summary": "在整数晶格上独立搜索 MMH 最短可行瓶颈，计算 60 个归档初态的最少移动步数。",
+      "topic_ids": [
+        "rearrangement"
+      ]
+    },
+    {
+      "id": "ppm-rectangular-comparison",
+      "path": "directions/rearrangement/PPM_RECTANGULAR_COMPARISON.md",
+      "title": "Li 等图 5 的矩形阵列重排",
+      "category": "implementation",
+      "summary": "对原有 500 组初态逐批检查无碰撞搬运，另以两个尺寸各 1,000 例对照图 5。",
+      "topic_ids": [
+        "rearrangement"
+      ]
+    },
+    {
+      "id": "ghz-conditional-comparison",
+      "path": "directions/control/GHZ_CONDITIONAL_COMPARISON.md",
+      "title": "Nie 等图 3a 的四比特 GHZ 态",
+      "category": "implementation",
+      "summary": "以九次条件测量的确定性积分检验固定动作，比较相干、分布和无条件解析解。",
+      "topic_ids": [
+        "quantum-control",
+        "measurement-feedback",
+        "reproduction-methods"
+      ]
+    },
+    {
+      "id": "mot-trajectories-comparison",
+      "path": "directions/control/MOT_TRAJECTORIES_COMPARISON.md",
+      "title": "磁光阱图 4b 的转冷时刻",
+      "category": "implementation",
+      "summary": "复算归档的两组 200 条轨迹，按共同种子重采样，比较第 16 步的偏移补偿及转冷设定。",
+      "topic_ids": [
+        "quantum-control"
+      ]
+    },
+    {
+      "id": "qrm-reachable-comparison",
+      "path": "directions/rearrangement/QRM_REACHABLE_COMPARISON.md",
+      "title": "QRM 图 4 的四轮重排",
+      "category": "implementation",
+      "summary": "枚举 4×4 象限的全部初态，比较固定调度、任意允许调度和供给条件。",
+      "topic_ids": [
+        "rearrangement"
+      ]
+    },
+    {
+      "id": "adaptive-replay-comparison",
+      "path": "directions/compilation/ADAPTIVE_REPLAY_COMPARISON.md",
+      "title": "Mills 等第 4 节的自适应编译",
+      "category": "implementation",
+      "summary": "复算 715 条电路记录的双比特门去除比例，限定用 16 条验证电路选择规则。",
+      "topic_ids": [
+        "compilation"
+      ]
+    },
+    {
+      "id": "cmda-faults-comparison",
+      "path": "directions/qec/CMDA_FAULTS_COMPARISON.md",
+      "title": "自适应解码表 1 的平稳噪声",
+      "category": "implementation",
+      "summary": "对全部 24 位检测结果求最大似然解码表，在原有 30 万个窗口上与 MWPM 配对比较。",
+      "topic_ids": [
+        "neural-decoding",
+        "noise-qec"
+      ]
+    },
+    {
+      "id": "ppo-exact-comparison",
+      "path": "directions/rearrangement/PPO_EXACT_COMPARISON.md",
+      "title": "一维原子重排表 3 的最短步数",
+      "category": "implementation",
+      "summary": "对八个规模求总体可达率和最少移动数的前两阶矩，与 8,000 个原有初态逐例比较。",
+      "topic_ids": [
+        "rearrangement"
+      ]
+    },
+    {
+      "id": "tetris-fit-comparison",
+      "path": "directions/rearrangement/TETRIS_FIT_COMPARISON.md",
+      "title": "Tetris 图 3 的三条虚线",
+      "category": "implementation",
+      "summary": "重新拟合 28 个原图均值和归档仿真，用正权最小二乘的必要条件检查虚线。",
+      "topic_ids": [
+        "rearrangement"
+      ]
+    },
+    {
+      "id": "cnn-label-ties-comparison",
+      "path": "directions/rearrangement/CNN_LABEL_TIES_COMPARISON.md",
+      "title": "原子分配表 1 的最优标签",
+      "category": "implementation",
+      "summary": "对三种原尺寸各 20 个初态求整数最优指派，再寻找代价不变而标签与首解差异最大的指派。",
+      "topic_ids": [
+        "rearrangement"
+      ]
+    },
+    {
+      "id": "projection-rounding-comparison",
+      "path": "directions/imaging-readout/PROJECTION_ROUNDING_COMPARISON.md",
+      "title": "图像重建亮度的归一化偏差",
+      "category": "implementation",
+      "summary": "由两次相对误差反推可用缩放去除的平行分量，与原始向量直接点积比较。",
+      "topic_ids": [
+        "imaging-readout"
+      ]
     }
   ],
   "search_goal_groups": [
@@ -6624,7 +6758,9 @@
         "qec-chip-transfer",
         "answer-coverage-review",
         "answer-figure-reading",
-        "yan-si1000-comparison"
+        "yan-si1000-comparison",
+        "graphqec-band-comparison",
+        "cmda-faults-comparison"
       ],
       "relations": [
         {
@@ -6741,6 +6877,16 @@
           "catalog": "runs",
           "id": "qec-yan-si1000",
           "reason": "按表 20 的非均匀噪声倍率模拟两种码距和四档噪声的 MWPM 逻辑错误率。"
+        },
+        {
+          "catalog": "runs",
+          "id": "qec-graphqec-band",
+          "reason": "用作者电路和 BP+OSD 复算三个低噪声点及表 1，比较两种软件版本和独立种子。"
+        },
+        {
+          "catalog": "runs",
+          "id": "qec-cmda-faults",
+          "reason": "对全部 24 位检测结果求最大似然解码表，在原有 30 万个窗口上与 MWPM 配对比较。"
         }
       ]
     },
@@ -6804,7 +6950,9 @@
         "zen-fault-orders-comparison",
         "colmenarez-bridge-comparison",
         "sivak-pairs-comparison",
-        "lahiri-gross-basis-comparison"
+        "lahiri-gross-basis-comparison",
+        "cat-interpolation-comparison",
+        "cmda-faults-comparison"
       ],
       "relations": [
         {
@@ -7031,6 +7179,16 @@
           "catalog": "runs",
           "id": "qec-lahiri-gross-basis",
           "reason": "对 gross 码的翻转和逻辑基做二元域运算，比较共同重标和固定读出下的 72 种平移。"
+        },
+        {
+          "catalog": "runs",
+          "id": "qec-cat-interpolation",
+          "reason": "在论文源图的坐标系中用同一条保形插值规则重画七条曲线，逐点量到曲线的距离。"
+        },
+        {
+          "catalog": "runs",
+          "id": "qec-cmda-faults",
+          "reason": "对全部 24 位检测结果求最大似然解码表，在原有 30 万个窗口上与 MWPM 配对比较。"
         }
       ]
     },
@@ -7175,7 +7333,13 @@
         "atommovr-fig2a-comparison",
         "atommovr-fig5de-comparison",
         "atommovr-fig3-comparison",
-        "atommovr-supply-comparison"
+        "atommovr-supply-comparison",
+        "mmh-lattice-comparison",
+        "ppm-rectangular-comparison",
+        "qrm-reachable-comparison",
+        "ppo-exact-comparison",
+        "tetris-fit-comparison",
+        "cnn-label-ties-comparison"
       ],
       "relations": [
         {
@@ -7297,6 +7461,36 @@
           "catalog": "runs",
           "id": "rearrangement-atommovr-supply",
           "reason": "从两物种互斥装载模型计算 17 个充足概率，分解两批数据的 102 个成功率差值。"
+        },
+        {
+          "catalog": "runs",
+          "id": "rearrangement-mmh-lattice",
+          "reason": "在整数晶格上独立搜索 MMH 最短可行瓶颈，计算 60 个归档初态的最少移动步数。"
+        },
+        {
+          "catalog": "runs",
+          "id": "rearrangement-ppm-rectangular",
+          "reason": "对原有 500 组初态逐批检查无碰撞搬运，另以两个尺寸各 1,000 例对照图 5。"
+        },
+        {
+          "catalog": "runs",
+          "id": "rearrangement-qrm-reachable",
+          "reason": "枚举 4×4 象限的全部初态，比较固定调度、任意允许调度和供给条件。"
+        },
+        {
+          "catalog": "runs",
+          "id": "rearrangement-ppo-exact",
+          "reason": "对八个规模求总体可达率和最少移动数的前两阶矩，与 8,000 个原有初态逐例比较。"
+        },
+        {
+          "catalog": "runs",
+          "id": "rearrangement-tetris-fit",
+          "reason": "重新拟合 28 个原图均值和归档仿真，用正权最小二乘的必要条件检查虚线。"
+        },
+        {
+          "catalog": "runs",
+          "id": "rearrangement-cnn-label-ties",
+          "reason": "对三种原尺寸各 20 个初态求整数最优指派，再寻找代价不变而标签与首解差异最大的指派。"
         }
       ]
     },
@@ -7322,7 +7516,8 @@
         "method-selection",
         "active-quantum-measurement-reading",
         "gpt-low-clue-comparison",
-        "ensemble-edges-comparison"
+        "ensemble-edges-comparison",
+        "projection-rounding-comparison"
       ],
       "relations": [
         {
@@ -7404,6 +7599,11 @@
           "catalog": "runs",
           "id": "imaging-readout-ensemble-edges",
           "reason": "用每分量 RMSE 比较网络和贝叶斯热图，传播两幅原图的色阶误差，检查边带和四角的 20 种厚度。"
+        },
+        {
+          "catalog": "runs",
+          "id": "imaging-readout-projection-rounding",
+          "reason": "由两次相对误差反推可用缩放去除的平行分量，与原始向量直接点积比较。"
         }
       ]
     },
@@ -7424,7 +7624,8 @@
         "rlions-comparison",
         "method-selection",
         "zen-fault-orders-comparison",
-        "lahiri-gross-basis-comparison"
+        "lahiri-gross-basis-comparison",
+        "adaptive-replay-comparison"
       ],
       "relations": [
         {
@@ -7456,6 +7657,11 @@
           "catalog": "runs",
           "id": "qec-lahiri-gross-basis",
           "reason": "对 gross 码的翻转和逻辑基做二元域运算，比较共同重标和固定读出下的 72 种平移。"
+        },
+        {
+          "catalog": "runs",
+          "id": "compilation-adaptive-replay",
+          "reason": "复算 715 条电路记录的双比特门去除比例，限定用 16 条验证电路选择规则。"
         }
       ]
     },
@@ -7487,7 +7693,9 @@
         "moon-autodot-sim-comparison",
         "takeno-opo-comparison",
         "takeno-frequency-comparison",
-        "peters-affine-comparison"
+        "peters-affine-comparison",
+        "ghz-conditional-comparison",
+        "mot-trajectories-comparison"
       ],
       "relations": [
         {
@@ -7609,6 +7817,16 @@
           "catalog": "runs",
           "id": "control-peters-affine",
           "reason": "按幸存数合并高温冷却轨迹，枚举 3,125 次配对重采样，并逐个去掉训练种子。"
+        },
+        {
+          "catalog": "runs",
+          "id": "control-ghz-conditional",
+          "reason": "以九次条件测量的确定性积分检验固定动作，比较相干、分布和无条件解析解。"
+        },
+        {
+          "catalog": "runs",
+          "id": "control-mot-trajectories",
+          "reason": "复算归档的两组 200 条轨迹，按共同种子重采样，比较第 16 步的偏移补偿及转冷设定。"
         }
       ]
     },
@@ -7635,7 +7853,8 @@
         "control-code-index",
         "method-selection",
         "transformer-feedback-reading",
-        "kimble-lab"
+        "kimble-lab",
+        "ghz-conditional-comparison"
       ],
       "relations": [
         {
@@ -7697,6 +7916,11 @@
           "catalog": "sources",
           "id": "kimble-publication-b05yt-2qm24",
           "reason": "测量宣告纠缠与存储等待；条件态质量、成功率和损耗分别解释。"
+        },
+        {
+          "catalog": "runs",
+          "id": "control-ghz-conditional",
+          "reason": "以九次条件测量的确定性积分检验固定动作，比较相干、分布和无条件解析解。"
         }
       ]
     },
@@ -7802,7 +8026,9 @@
         "fujii-delay-comparison",
         "birnbaum-ideal-comparison",
         "sivak-pairs-comparison",
-        "lahiri-gross-basis-comparison"
+        "lahiri-gross-basis-comparison",
+        "cat-interpolation-comparison",
+        "ghz-conditional-comparison"
       ],
       "relations": [
         {
@@ -8259,6 +8485,16 @@
           "catalog": "runs",
           "id": "qec-lahiri-gross-basis",
           "reason": "对 gross 码的翻转和逻辑基做二元域运算，比较共同重标和固定读出下的 72 种平移。"
+        },
+        {
+          "catalog": "runs",
+          "id": "qec-cat-interpolation",
+          "reason": "在论文源图的坐标系中用同一条保形插值规则重画七条曲线，逐点量到曲线的距离。"
+        },
+        {
+          "catalog": "runs",
+          "id": "control-ghz-conditional",
+          "reason": "以九次条件测量的确定性积分检验固定动作，比较相干、分布和无条件解析解。"
         }
       ]
     },
@@ -12047,7 +12283,8 @@
       "document_ids": [
         "measurement-feedback-ghz",
         "measurement-feedback-comparison",
-        "reproduction-diagnosis"
+        "reproduction-diagnosis",
+        "ghz-conditional-comparison"
       ]
     },
     {
@@ -12065,7 +12302,8 @@
       "document_ids": [
         "measurement-feedback-ghz",
         "measurement-feedback-comparison",
-        "reproduction-diagnosis"
+        "reproduction-diagnosis",
+        "ghz-conditional-comparison"
       ]
     },
     {
@@ -12081,7 +12319,8 @@
       "document_ids": [
         "measurement-feedback-ghz",
         "measurement-feedback-comparison",
-        "reproduction-diagnosis"
+        "reproduction-diagnosis",
+        "ghz-conditional-comparison"
       ]
     },
     {
@@ -23376,7 +23615,8 @@
       "version": "arXiv:2212.02336v2，2022-12-06",
       "read_scope": "核对 v2 摘要和已有测量反馈对照报告。报告中的固定反馈和扫描未复现原文的贝叶斯优化预算。",
       "document_ids": [
-        "measurement-feedback-comparison"
+        "measurement-feedback-comparison",
+        "ghz-conditional-comparison"
       ]
     },
     {
@@ -24586,7 +24826,8 @@
       "paper_id": "arxiv:quant-ph/9706061",
       "document_ids": [
         "cat-capacity-comparison",
-        "cat-axes-comparison"
+        "cat-axes-comparison",
+        "cat-interpolation-comparison"
       ],
       "version": "arXiv:quant-ph/9706061v3，1998-11-03",
       "reading_level": "selected-sections",

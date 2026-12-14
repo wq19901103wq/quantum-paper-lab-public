@@ -19,6 +19,7 @@ def main():
     parser.add_argument('--output', type=Path, required=True)
     parser.add_argument('--rates', type=float, nargs='+', required=True)
     parser.add_argument('--workers', type=int, default=4)
+    parser.add_argument('--seed', type=int, help='Override the initial rank seed for sensitivity analysis')
     args = parser.parse_args()
     sys.path.insert(0, str(args.upstream.resolve()))
     from graphqec.qecc import get_code
@@ -33,6 +34,8 @@ def main():
         published = {float(row['p']): row for row in csv.DictReader(stream)
                      if row['profile'] == '[[72,12,6]]' and row['decoder'] == 'BPOSD' and int(row['rmax']) == 5}
     code = get_code(config['code']['code_type'], profile_name=config['code']['profile_name'], check_basis=config['code']['check_basis'])
+    if args.seed is not None:
+        config['dataset']['seed'] = args.seed
     base_seed = config['dataset']['seed']
     ranks = config['distributed']['ntasks_per_node']
     cycles = config['dataset']['rmax_range']

@@ -999,6 +999,97 @@
       "environment": "../control/.deps/bk98",
       "script": "scripts/ensemble_edges.py",
       "scope": "用每分量 RMSE 比较网络和贝叶斯热图，传播两幅原图的色阶误差，检查边带和四角的 20 种厚度。"
+    },
+    {
+      "id": "qec-graphqec-band",
+      "direction": "qec",
+      "environment": "../control/.deps/bk98",
+      "script": "scripts/graphqec_band.py",
+      "scope": "用作者电路和 BP+OSD 复算三个低噪声点及表 1，比较两种软件版本和独立种子。"
+    },
+    {
+      "id": "qec-cat-interpolation",
+      "direction": "qec",
+      "environment": "../control/.deps/bk98",
+      "script": "scripts/cat_interpolation.py",
+      "scope": "在论文源图的坐标系中用同一条保形插值规则重画七条曲线，逐点量到曲线的距离。"
+    },
+    {
+      "id": "rearrangement-mmh-lattice",
+      "direction": "rearrangement",
+      "environment": "../control/.deps/bk98",
+      "script": "scripts/mmh_lattice.py",
+      "scope": "在整数晶格上独立搜索 MMH 最短可行瓶颈，计算 60 个归档初态的最少移动步数。"
+    },
+    {
+      "id": "rearrangement-ppm-rectangular",
+      "direction": "rearrangement",
+      "environment": "../control/.deps/bk98",
+      "script": "scripts/ppm_rectangular.py",
+      "scope": "对原有 500 组初态逐批检查无碰撞搬运，另以两个尺寸各 1,000 例对照图 5。"
+    },
+    {
+      "id": "control-ghz-conditional",
+      "direction": "control",
+      "environment": ".deps/bk98",
+      "script": "scripts/ghz_conditional.py",
+      "scope": "以九次条件测量的确定性积分检验固定动作，比较相干、分布和无条件解析解。"
+    },
+    {
+      "id": "control-mot-trajectories",
+      "direction": "control",
+      "environment": ".deps/bk98",
+      "script": "scripts/mot_trajectories.py",
+      "scope": "复算归档的两组 200 条轨迹，按共同种子重采样，比较第 16 步的偏移补偿及转冷设定。"
+    },
+    {
+      "id": "rearrangement-qrm-reachable",
+      "direction": "rearrangement",
+      "environment": "../control/.deps/bk98",
+      "script": "scripts/qrm_reachable.py",
+      "scope": "枚举 4×4 象限的全部初态，比较固定调度、任意允许调度和供给条件。"
+    },
+    {
+      "id": "compilation-adaptive-replay",
+      "direction": "compilation",
+      "environment": "../control/.deps/bk98",
+      "script": "scripts/adaptive_replay.py",
+      "scope": "复算 715 条电路记录的双比特门去除比例，限定用 16 条验证电路选择规则。"
+    },
+    {
+      "id": "qec-cmda-faults",
+      "direction": "qec",
+      "environment": ".venv-tmp",
+      "script": "scripts/cmda_faults.py",
+      "scope": "对全部 24 位检测结果求最大似然解码表，在原有 30 万个窗口上与 MWPM 配对比较。"
+    },
+    {
+      "id": "rearrangement-ppo-exact",
+      "direction": "rearrangement",
+      "environment": "../control/.deps/bk98",
+      "script": "scripts/ppo_exact.py",
+      "scope": "对八个规模求总体可达率和最少移动数的前两阶矩，与 8,000 个原有初态逐例比较。"
+    },
+    {
+      "id": "rearrangement-tetris-fit",
+      "direction": "rearrangement",
+      "environment": "../control/.deps/bk98",
+      "script": "scripts/tetris_fit.py",
+      "scope": "重新拟合 28 个原图均值和归档仿真，用正权最小二乘的必要条件检查虚线。"
+    },
+    {
+      "id": "rearrangement-cnn-label-ties",
+      "direction": "rearrangement",
+      "environment": "../control/.deps/bk98",
+      "script": "scripts/cnn_label_ties.py",
+      "scope": "对三种原尺寸各 20 个初态求整数最优指派，再寻找代价不变而标签与首解差异最大的指派。"
+    },
+    {
+      "id": "imaging-readout-projection-rounding",
+      "direction": "imaging-readout",
+      "environment": "../control/.deps/bk98",
+      "script": "scripts/projection_rounding.py",
+      "scope": "由两次相对误差反推可用缩放去除的平行分量，与原始向量直接点积比较。"
     }
   ]
 }

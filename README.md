@@ -14,7 +14,7 @@
 
 五个方向共登记 [64 篇论文](research/quantum-paper-lab/PAPERS.md)，**30 篇有仿真复现成果，其中 3 篇整篇达标、27 篇部分复现**。整篇达标要求模型、方法、基线、训练预算和结果选取规则与原文一致。部分复现按论文去重，下表的 26 篇加上单列的 [Sivak 等的图 5c](#图-5c-的规模效应)，每篇只算一次。公开实验数据的离线重算另列。
 
-按运行进度统计，58 篇已有运行记录，包含整篇达标的 3 篇、运行了参考实现的 34 篇、跑通部分作者工程的 16 篇和跑通配套基线的 5 篇。其余 4 篇还缺实现条件，2 篇是背景或综述。可查阅 [227 条运行记录](research/quantum-paper-lab/catalog/runs.json)、[复算示例](research/quantum-paper-lab/docs/REPRODUCTION_DIAGNOSIS.md)和[外部依赖说明](SYNC_SCOPE.md)。
+按运行进度统计，58 篇已有运行记录，包含整篇达标的 3 篇、运行了参考实现的 34 篇、跑通部分作者工程的 16 篇和跑通配套基线的 5 篇。其余 4 篇还缺实现条件，2 篇是背景或综述。可查阅 [240 条运行记录](research/quantum-paper-lab/catalog/runs.json)、[复算示例](research/quantum-paper-lab/docs/REPRODUCTION_DIAGNOSIS.md)和[外部依赖说明](SYNC_SCOPE.md)。
 
 ### 整篇仿真达标
 
@@ -71,7 +71,28 @@
 
 </details>
 
-### 六篇部分复现论文的最新对照
+### 新增仿真与差异排查
+
+本批在已有论文上继续核对原图和表格。新的基线、插值或统计口径单独列出，论文篇数按上面的标准统计。
+
+| 论文与报告 | 本次结果 |
+| --- | --- |
+| [Hu 等表 1 的 BB72 解码](research/quantum-paper-lab/directions/qec/GRAPHQEC_BAND_COMPARISON.md) | 新增 48 万次采样。三个低噪声点均在预定范围内。表 1 的每逻辑位每轮错误率为 0.665%，本次为 0.708296%，按作者锁定版本为 0.709657%。 |
+| [DiVincenzo 等猫码图 8 的插值](research/quantum-paper-lab/directions/qec/CAT_INTERPOLATION_COMPARISON.md) | 图 8 的 1,259 个点中，按连续理论曲线、网格折线、保形插值计算，超出半线宽的点分别为 245、135 和 89 个。 |
+| [Yan 等表 1 的原子重排瓶颈](research/quantum-paper-lab/directions/rearrangement/MMH_LATTICE_COMPARISON.md) | 独立匹配的 60 个最长距离与本地原值全部相同。表 1 三种规模的平均步数为 16.8、15.7、19.2，本次为 15.4、24.4、32.6。 |
+| [Li 等图 5 的矩形阵列重排](research/quantum-paper-lab/directions/rearrangement/PPM_RECTANGULAR_COMPARISON.md) | 旧调度成功 34/500，新调度成功 493/500，其余 7 例供给不足。另做 1,000 次 32×32 重排，正文 35 步，本次平均 39.04 步，多 4.04 步。 |
+| [Nie 等图 3a 的四比特 GHZ 态](research/quantum-paper-lab/directions/control/GHZ_CONDITIONAL_COMPARISON.md) | 论文反馈训练的保真度为 99.79%。本地固定等权和正负相消两种测量分别为 48.0363% 和 48.0460%，后者低 51.7440 个百分点。 |
+| [磁光阱图 4b 的转冷时刻](research/quantum-paper-lab/directions/control/MOT_TRAJECTORIES_COMPARISON.md) | 第 16 步论文补偿约 93.98%，本地为 82.90%，低 11.08 个百分点。按设定值 6Γ 判断，两组均值曲线本地第 24 步转冷，原图第 25 步转冷。 |
+| [QRM 图 4 的四轮重排](research/quantum-paper-lab/directions/rearrangement/QRM_REACHABLE_COMPARISON.md) | 8×8 阵列按本地固定调度四轮填满的概率为 75.50%，比旧样本的 76% 低 0.50 个百分点。允许改变调度时上界为 94.91%。原文未给出成功率。 |
+| [Mills 等第 4 节的自适应编译](research/quantum-paper-lab/directions/compilation/ADAPTIVE_REPLAY_COMPARISON.md) | 论文同分布与外推平均去门率为 57.7% 和 55.7%，本地短训练三种子为 45.47% 和 37.81%。离线选择规则比固定 KAK 分别高 0.52 和 0.00 个百分点。 |
+| [自适应解码表 1 的平稳噪声](research/quantum-paper-lab/directions/qec/CMDA_FAULTS_COMPARISON.md) | 论文 MWPM 为 1.14%，本地为 1.16%。同批窗口按已知本地分布解码为 0.9643%，少错 587 次。理论最小错误率为 0.9398%。 |
+| [一维原子重排表 3 的最短步数](research/quantum-paper-lab/directions/rearrangement/PPO_EXACT_COMPARISON.md) | 50 位点时，论文 PPO 与 A* 分别为 72 和 75 步。最短路径在成功回合平均 71.49 步，失败按零步计时平均 70.40 步。 |
+| [Tetris 图 3 的三条虚线](research/quantum-paper-lab/directions/rearrangement/TETRIS_FIT_COMPARISON.md) | 顺序曲线的指数原文为 1.6(1)，原图散点等权拟合为 1.4701，本地仿真为 1.4801。虚线与原图散点的残差只变号两次，无法满足三参数正权拟合的内点条件。 |
+| [原子分配表 1 的最优标签](research/quantum-paper-lab/directions/rearrangement/CNN_LABEL_TIES_COMPARISON.md) | 10×10 单位置准确率原文 99.63%，本地短训练 57.62%，低 42.01 个百分点。新测 60 个初态全部有多组最优解，三种尺寸最多分别有 32、51、94 个标签不同。 |
+| [图像重建亮度的归一化偏差](research/quantum-paper-lab/directions/imaging-readout/PROJECTION_ROUNDING_COMPARISON.md) | 原文仅定性说明舍入差异。按两份输入去重后，7 组中有 5 组的归档缩放消除了 99.76%–99.96% 的误差能量。16×16 组反而增加 231.31%。 |
+
+<a id="六篇部分复现论文的最新对照"></a>
+### 先前六篇部分复现论文的对照
 
 表中第一项为新增的匹配解码仿真，其余五项复算已归档的数据。论文篇数按原有条目统计。
 
@@ -93,7 +114,7 @@
 | [Isogawa 等，NV 量子传感](research/quantum-paper-lab/directions/control/NV_SENSING_COMPARISON.md) | 图 3 的 60 格通过次数、图 4 对应补表 S1 的 36 组分类计数均与作者记录一致。 |
 | [Peters 等，修订版图 3c、3d](research/quantum-paper-lab/directions/control/CAVITY_COMPARISON.md) | 用 522 个实测回合重放两套策略。在 37,456 个窗口中，实验数据训练的策略给出更深光阱的比例为 89.56%，与归档一致。 |
 | [中性原子存储解码，图 2d、2e](research/quantum-paper-lab/directions/qec/NEUTRAL_ATOM_DECODING_COMPARISON.md) | 用作者权重推理，12 项每轮逻辑错误率和 6 项码距抑制比与作者记录一致。未重新训练模型。 |
-| [GraphQEC，BB72 码的 BP+OSD 基线](research/quantum-paper-lab/directions/qec/GRAPHQEC_COMPARISON.md) | 在物理错误率 0.75% 下，从作者计数重算的每逻辑位每轮错误率为 3.594316%。另做 80,000 次独立采样，得到 3.637779%。 |
+| [GraphQEC，BB72 码的 BP+OSD 基线](research/quantum-paper-lab/directions/qec/GRAPHQEC_COMPARISON.md) | 在物理错误率 0.75% 下，从作者计数重算的每逻辑位每轮错误率为 3.594316%。[另列独立采样和表 1 对照](research/quantum-paper-lab/directions/qec/GRAPHQEC_BAND_COMPARISON.md)。 |
 | [自旋量子比特自动调参](research/quantum-paper-lab/directions/control/SPIN_TUNING_COMPARISON.md) | 成功运行的平均耗时为 40.20 小时，与作者 Notebook 一致，仍高于论文的 38 小时。 |
 | [RLIonS 离子搬运编译](research/quantum-paper-lab/directions/compilation/RLIONS_COMPARISON.md) | 用 778,389 行归档记录重算 100 个问题的搬运步数差距和达到最优解的比例。未重新训练或编译。 |
 

@@ -301,7 +301,7 @@
       ],
       "author_code_status": "author_inference_run",
       "reusable_part": "作者模型、权重、电路及 BP+OSD；CPU 推理移植和原公式对照见 directions/qec/GRAPHQEC_COMPARISON.md。",
-      "missing_conditions": "80,000 个 shots 覆盖一个 BB72 基线点，未重建作者按失败数及分布式时间同步的停止过程。其余点仍为小样本，其他码族、原预算训练和 CPU 移植与 CUDA 数值对照未完成。",
+      "missing_conditions": "五个 BP+OSD 噪声点分别达到发布表的 8 万次样本量。没有复原按失败数和分布式时间同步停止的过程。其余基线点和全部神经网络点仍为小样本，其他码族、原预算训练和 CUDA 对照未完成。",
       "comparison_notes": "surface/color/QLDPC 分开记录逻辑错误率和批次延迟，不能跨噪声模型直接排名。",
       "sources": [
         {
@@ -340,9 +340,14 @@
       "experiments": [
         "qec-graphqec",
         "qec-graphqec-comparison",
-        "qec-graphqec-bposd-budget"
+        "qec-graphqec-bposd-budget",
+        "qec-graphqec-band"
       ],
-      "implementation_summary": "BB72 的作者神经模型与传统 BP+OSD 在 14 个噪声点各完成 1,024 shots。BP+OSD 在 p=0.0075 另按原表 80,000 shots 重跑，每逻辑位每轮错误率差 +0.04346272 个百分点。"
+      "implementation_summary": "BB72 的作者神经模型与传统 BP+OSD 在 14 个噪声点各完成 1,024 shots。BP+OSD 在 p=0.0075 按原表 80,000 次采样重跑，差 +0.04346272 个百分点。新增 48 万次采样。三个低噪声点均在预定范围内。表 1 的每逻辑位每轮错误率为 0.665%，本次为 0.708296%，按作者锁定版本为 0.709657%。",
+      "document_ids": [
+        "graphqec-comparison",
+        "graphqec-band-comparison"
+      ]
     },
     {
       "id": "https://www.nature.com/articles/s41467-024-52775-8",
@@ -366,7 +371,7 @@
       ],
       "author_code_status": "compatibility_port_run",
       "reusable_part": "从作者 1.0 发布版本的模拟 MOT 环境与已有训练/评估入口开始。",
-      "missing_conditions": "正文与发布版的预热、噪声和插值设定有差异。图 4b 只有一个独立训练种子，第 24 步进入最大红失谐过早。图 5a 七档漂移输入已与原图对照，部署时如何叠加随机偏移、奖励取样及归一化方式仍未确认。图 5b 的三输入生成器未在 1.0 版中找到。",
+      "missing_conditions": "正文与发布版的预热、噪声和插值设定有差异。图 4b 只有一个独立训练种子，第 24 步进入最大红失谐过早。图 5a 七档漂移输入已与原图对照，部署时如何叠加随机偏移、奖励取样及归一化方式仍未确认。图 5b 的三输入生成器未在 1.0 版中找到。原图只有均值曲线，无法由此确定各回合转冷步，也无法估计提早转冷对末端奖励的影响。",
       "comparison_notes": "原子数、温度、扰动恢复和训练成本；仿真与真机分别报告。",
       "sources": [
         {
@@ -453,9 +458,14 @@
       "experiments": [
         "control-mot-smoke",
         "control-mot-full",
-        "control-mot-fig4b"
+        "control-mot-fig4b",
+        "control-mot-trajectories"
       ],
-      "implementation_summary": "用作者的磁光阱查表模型和荧光图像生成器，按发布版预算完成 DDPG 训练。图 4b 两种偏移各评估 200 回合，重现了突变后下一步的补偿和末步设定。第 24 步本地提前接近最大红失谐，两组分别比原图高 3.841Γ 和 5.324Γ。"
+      "implementation_summary": "用作者的磁光阱查表模型和荧光图像生成器，按发布版预算完成 DDPG 训练。图 4b 两种偏移各评估 200 回合，重现了突变后下一步的补偿和末步设定。第 24 步本地提前接近最大红失谐，两组分别比原图高 3.841Γ 和 5.324Γ。第 16 步论文补偿约 93.98%，本地为 82.90%，低 11.08 个百分点。按设定值 6Γ 判断，两组均值曲线本地第 24 步转冷，原图第 25 步转冷。",
+      "document_ids": [
+        "cold-atom-comparison",
+        "mot-trajectories-comparison"
+      ]
     },
     {
       "id": "arxiv:2401.06014",
@@ -1364,7 +1374,7 @@
       ],
       "author_code_status": "not_confirmed",
       "reusable_part": "已按正文实现 MMH 两阶段分配：先最小化最长欧氏距离，再最小化阈值内的平方距离和。复用 SciPy 求解器和既有输入/统计；新增公共同步直线间距与论文移动/交叉损耗预测，直接读取已存分配。HiPARS 与 slmsuite 保留规划、全息对照。",
-      "missing_conditions": "作者工程未确认；未取得原始装载初态、种子、装载概率、UDG 坐标及多余原子选择规则。正文传统目标存在距离和/平方和表述差异，Table 1 TDH 目标尚未消除歧义；作者步数代码、间距采样与未选原子处理未对齐。Fourier U-Net缩小训练已完成但效果不符；原3000静态/2000动态样本、400/900光镊及同输入监督CNN对照尚缺；作者分辨率、网络宽度/层数/频域模式数、光斑定义未披露。",
+      "missing_conditions": "作者工程未确认；未取得原始装载初态、种子、装载概率、UDG 坐标及多余原子选择规则。正文传统目标存在距离和/平方和表述差异，Table 1 TDH 目标尚未消除歧义；作者步数代码、间距采样与未选原子处理未对齐。Fourier U-Net缩小训练已完成但效果不符；原3000静态/2000动态样本、400/900光镊及同输入监督CNN对照尚缺；作者分辨率、网络宽度/层数/频域模式数、光斑定义未披露。没有作者逐次初态。几何可行性未覆盖二次目标、损耗与全息训练。",
       "comparison_notes": "三组规模、4 μm 晶格、0.5 μm 每步，补算 180 条已存分配的连续同步间距与论文损耗预测。MMH 本地模型存活比例 87.98%/52.08%/26.04%，原文 87.51%/91.12%/83.20%；本地中、大尺度损失主要来自移动距离和步数项，预计存活数也低于欧氏距离和对照。Bernoulli(0.75) 与矩形匹配是本地约定，未选原子不建模；这些结果不能确定作者差异的唯一原因。Ptotal 是预计存活原子数，不是整阵列全成功概率。详见 directions/rearrangement/MINIMAX_COMPARISON.md。",
       "sources": [
         {
@@ -1443,9 +1453,14 @@
         "rearrangement-assignment",
         "rearrangement-minimax",
         "rearrangement-minimax-transport",
-        "rearrangement-fourier-hologram"
+        "rearrangement-fourier-hologram",
+        "rearrangement-mmh-lattice"
       ],
-      "implementation_summary": "MMH分配、同步运动与损耗预测已完成，中大尺度与原文不符。Fourier U-Net及U-Net缩小静态数据200epochs完成，均匀度16.15%/5.05%，同输入WGS30为97.98%；未重现原Table2约97%的网络效果。"
+      "implementation_summary": "MMH分配、同步运动与损耗预测已完成，中大尺度与原文不符。Fourier U-Net及U-Net缩小静态数据200epochs完成，均匀度16.15%/5.05%，同输入WGS30为97.98%；未重现原Table2约97%的网络效果。独立匹配的 60 个最长距离与本地原值全部相同。表 1 三种规模的平均步数为 16.8、15.7、19.2，本次为 15.4、24.4、32.6。",
+      "document_ids": [
+        "minimax-comparison",
+        "mmh-lattice-comparison"
+      ]
     },
     {
       "id": "arxiv:2604.08669",
@@ -1554,7 +1569,7 @@
       ],
       "author_code_status": "not_confirmed",
       "reusable_part": "SB3 复用 PPO、Adam 状态和权重存取；SciPy 复用最小费用匹配。本地共用初态、1D 动作评估、训练记录及指标，仅另补论文任务、定向调度和方法差异。",
-      "missing_conditions": "四组确定性均为 0/1,000，未消除无效动作循环；随机诊断仅 32 回合，不能视为性能结论。相加奖励鼓励等待，作者奖励、软更新及部分训练细节尚未确认；每组新增仅 1–4 个完整训练回合，仍缺论文预算、其他规模 PPO及2D。",
+      "missing_conditions": "四组确定性均为 0/1,000，未消除无效动作循环；随机诊断仅 32 回合，不能视为性能结论。相加奖励鼓励等待，作者奖励、软更新及部分训练细节尚未确认；每组新增仅 1–4 个完整训练回合，仍缺论文预算、其他规模 PPO及2D。理论最短值只作参照，未解决原策略的无效动作循环。",
       "comparison_notes": "按 arXiv:2401.04893v1 §2–4、Eqs. 3/5/7、Algorithm 2、Tables 1–3 核对：argmax 采集与一步 TD critic 均保留为明确标注约定的分支，Adam 已确认。accuracy 为有效动作比例；Table 3 的 50 位点 PPO 为 72±26 次移动。本地四组确定性全超时，随机成功子集均值 113.21/118.60/114.54/114.54，分母和预算不同，不能认定复现。此前独立匹配 7,962/8,000 成功，不是作者 A*。",
       "sources": [
         {
@@ -1601,9 +1616,14 @@
       "experiments": [
         "rearrangement-ppo",
         "rearrangement-ppo-comparison",
-        "rearrangement-ppo-method-comparison"
+        "rearrangement-ppo-method-comparison",
+        "rearrangement-ppo-exact"
       ],
-      "implementation_summary": "复用 SB3 与 SciPy；已完成八规模传统对照，并从同一 73,728 步权重分出默认、一步 TD critic、argmax 采集及组合四组，各追加到 90,112 步。共用初态、环境评估与训练记录。"
+      "implementation_summary": "复用 SB3 与 SciPy；已完成八规模传统对照，并从同一 73,728 步权重分出默认、一步 TD critic、argmax 采集及组合四组，各追加到 90,112 步。共用初态、环境评估与训练记录。50 位点时，论文 PPO 与 A* 分别为 72 和 75 步。最短路径在成功回合平均 71.49 步，失败按零步计时平均 70.40 步。",
+      "document_ids": [
+        "ppo-method-comparison",
+        "ppo-exact-comparison"
+      ]
     },
     {
       "id": "https://inspirehep.net/files/27f467c317b229764f23aa7a84dcbae1",
@@ -1634,7 +1654,7 @@
       ],
       "author_code_status": "not_confirmed",
       "reusable_part": "已按论文 §2–§4 完成纯软件参考实现（SciPy 匹配 + PyTorch 小 CNN，.venv-rl 已有依赖）；口径与差距见 CNN_COMPARISON.md。",
-      "missing_conditions": "作者 CNN/数据集未公开（依请求提供）；网络通道数、训练轮数未公布；补齐需等规模数据与 GPU 训练预算；碰撞调度未覆盖。",
+      "missing_conditions": "作者 CNN/数据集未公开（依请求提供）；网络通道数、训练轮数未公布；补齐需等规模数据与 GPU 训练预算；碰撞调度未覆盖。没有作者训练集、同分处理规则和完整训练配置，无法把预测差距归因于标签歧义。",
       "comparison_notes": "单位置准确率与 ≥98%/≥99%/无缺陷样本比例按论文 Table 1 口径统计；计时为 SciPy 求解中位 vs CNN 前向中位（MATLAB 基线已不可得，加速比口径不同）；本地准确率显著低于原文，原因尚未确认；数据集小 50–500 倍、训练预算和网络宽度均为候选差异。详见 CNN_COMPARISON.md。",
       "sources": [
         {
@@ -1680,9 +1700,14 @@
       ],
       "experiments": [
         "rearrangement-assignment",
-        "rearrangement-cnn-assignment"
+        "rearrangement-cnn-assignment",
+        "rearrangement-cnn-label-ties"
       ],
-      "implementation_summary": "CNN 分配参考实现已运行：SciPy Hungarian 生成最优标签（论文 α=2 代价的等价子矩阵形式），按论文数位拆分编码训练小型 CNN（MSE+Adam）。10×10 单位置准确率 57.62%、13×13 14.36%、21×21 7.95%，CNN 前向较 SciPy 求解快 3.2–3.7 倍。这是可运行的参考实现，尚未复现论文效果；准确率差距原因未确认（数据集规模、训练预算与网络宽度均为候选差异）。"
+      "implementation_summary": "CNN 分配参考实现已运行：SciPy Hungarian 生成最优标签（论文 α=2 代价的等价子矩阵形式），按论文数位拆分编码训练小型 CNN（MSE+Adam）。10×10 单位置准确率 57.62%、13×13 14.36%、21×21 7.95%，CNN 前向较 SciPy 求解快 3.2–3.7 倍。这是可运行的参考实现，尚未复现论文效果；准确率差距原因未确认（数据集规模、训练预算与网络宽度均为候选差异）。10×10 单位置准确率原文 99.63%，本地短训练 57.62%，低 42.01 个百分点。新测 60 个初态全部有多组最优解，三种尺寸最多分别有 32、51、94 个标签不同。",
+      "document_ids": [
+        "cnn-assignment-comparison",
+        "cnn-label-ties-comparison"
+      ]
     },
     {
       "id": "https://www.nature.com/articles/s41586-023-06927-3",
@@ -2018,7 +2043,7 @@
       ],
       "author_code_status": "related_author_source_run",
       "reusable_part": "已调用同组后续 DAC 论文的原 HLS reconstruct 与原 CPU-opt，复用全部归档输入；Image_analysis 子目录许可明确。",
-      "missing_conditions": "现有源码 README 指向 arXiv:2604.00816，尚未确认与 DATE 2603.03149 的版本对应；缺原图完整输入、占据阈值和周期时序仿真。当前源码是 float32 而非定点；不要求板卡实测。",
+      "missing_conditions": "现有源码 README 指向 arXiv:2604.00816，尚未确认与 DATE 2603.03149 的版本对应；缺原图完整输入、占据阈值和周期时序仿真。当前源码是 float32 而非定点；不要求板卡实测。现有代码对应后续版本。误差分解无法确定全部舍入来源，未复现原文周期时序。",
       "comparison_notes": "帧大小、阵列大小、图像处理时间、资源；不把 115 微秒等同完整组装时间。",
       "sources": [
         {
@@ -2056,9 +2081,14 @@
       ],
       "experiments": [
         "imaging-projection",
-        "imaging-hls-projection"
+        "imaging-hls-projection",
+        "imaging-readout-projection-rounding"
       ],
-      "implementation_summary": "相关作者 HLS 功能仿真已完成：8 归档目录含 7 组独立输入，5372 个独立位点，与原 CPU-opt 相对 L2 为 4.98e-8–2.87e-6；未复现原文时序与资源。"
+      "implementation_summary": "相关作者 HLS 功能仿真已完成：8 归档目录含 7 组独立输入，5372 个独立位点，与原 CPU-opt 相对 L2 为 4.98e-8–2.87e-6；未复现原文时序与资源。原文仅定性说明舍入差异。按两份输入去重后，7 组中有 5 组的归档缩放消除了 99.76%–99.96% 的误差能量。16×16 组反而增加 231.31%。",
+      "document_ids": [
+        "fpga-projection-comparison",
+        "projection-rounding-comparison"
+      ]
     },
     {
       "id": "https://doi.org/10.1103/PhysRevApplied.19.054032",
@@ -2096,7 +2126,7 @@
       ],
       "author_code_status": "not_confirmed",
       "reusable_part": "第三方 Tetris 核心、多余原子处理、SciPy 欧氏最优分配与矢量图读数均有入口。图 3 的独立批次覆盖 28 个原图点，每点 10,000 个初态。",
-      "missing_conditions": "尚缺作者实现、目标锚点和多余原子选择规则、原始数组及具体拟合权重、范围。文中原子不足比例的分母与重抽规则也待确认。",
+      "missing_conditions": "尚缺作者实现、目标锚点和多余原子选择规则、原始数组及具体拟合权重、范围。文中原子不足比例的分母与重抽规则也待确认。尚未获得作者拟合程序。变号判断受拟合函数和原图读数误差范围限制。",
       "comparison_notes": "并行代价为各批最大位移之和，顺序代价为欧氏位移之和。先逐点比较均值和 SD，再对原图和本次均值统一拟合；软件时间换算另列。详见 TETRIS_COMPARISON.md。",
       "sources": [
         {
@@ -2153,9 +2183,14 @@
         "rearrangement-tetris",
         "rearrangement-tetris-transport",
         "rearrangement-tetris-timing",
-        "rearrangement-tetris-fig3"
+        "rearrangement-tetris-fig3",
+        "rearrangement-tetris-fit"
       ],
-      "implementation_summary": "图 3 部分复现。独立仿真的三条位移曲线标度次序与论文一致，28 点中最大均值差为 −98.029 格。另从原图拟合线还原了三条指数。同批紧凑阵列上，按图 2a 行规则修正后仍高 1.245 至 16.805 格，第二份第三方实现采用其优化策略后仍高 2.067 至 14.163 格。图 2a 十步活动行列全相符，整帧 9/10。另有 985 份历史计划的回放、连续间距与运动耗时分析。"
+      "implementation_summary": "图 3 部分复现。独立仿真的三条位移曲线标度次序与论文一致，28 点中最大均值差为 −98.029 格。另从原图拟合线还原了三条指数。同批紧凑阵列上，按图 2a 行规则修正后仍高 1.245 至 16.805 格，第二份第三方实现采用其优化策略后仍高 2.067 至 14.163 格。图 2a 十步活动行列全相符，整帧 9/10。另有 985 份历史计划的回放、连续间距与运动耗时分析。顺序曲线的指数原文为 1.6(1)，原图散点等权拟合为 1.4701，本地仿真为 1.4801。虚线与原图散点的残差只变号两次，无法满足三参数正权拟合的内点条件。",
+      "document_ids": [
+        "tetris-comparison",
+        "tetris-fit-comparison"
+      ]
     },
     {
       "id": "arxiv:2411.12401",
@@ -2179,7 +2214,7 @@
       ],
       "author_code_status": "not_confirmed",
       "reusable_part": "已重建四象限移位与独立回放；HiPARS、AtomFlow 另列，不替代本篇。",
-      "missing_conditions": "未确认作者 HLS 源码、手动 s_en 调度与测试向量；图文方向不一致，本地启用规则有明确补定，周期/资源仿真仍缺。",
+      "missing_conditions": "未确认作者 HLS 源码、手动 s_en 调度与测试向量；图文方向不一致，本地启用规则有明确补定，周期/资源仿真仍缺。未确定作者的使能调度，成功率上界不能替代延迟、资源和加速比。",
       "comparison_notes": "FPGA 规划时间/资源/阵列大小分别记录；不能把微秒规划时间写成原子搬运总时间。",
       "sources": [
         {
@@ -2233,9 +2268,14 @@
       ],
       "experiments": [
         "rearrangement-hipars",
-        "rearrangement-qrm"
+        "rearrangement-qrm",
+        "rearrangement-qrm-reachable"
       ],
-      "implementation_summary": "已完成本地 QRM 移位功能及七规模 700 输入，存在足量但不能填满的固定点；原调度与延迟/资源结果未重现。"
+      "implementation_summary": "已完成本地 QRM 移位功能及七规模 700 输入，存在足量但不能填满的固定点；原调度与延迟/资源结果未重现。8×8 阵列按本地固定调度四轮填满的概率为 75.50%，比旧样本的 76% 低 0.50 个百分点。允许改变调度时上界为 94.91%。原文未给出成功率。",
+      "document_ids": [
+        "qrm-comparison",
+        "qrm-reachable-comparison"
+      ]
     },
     {
       "id": "https://opg.optica.org/oe/fulltext.cfm",
@@ -2266,7 +2306,7 @@
       ],
       "author_code_status": "not_confirmed",
       "reusable_part": "已按论文 §2 完成纯软件参考实现（SciPy 匹配复用公共依赖）；同输入 Tetris/SciPy 对照与失败口径见 PPM_COMPARISON.md。",
-      "missing_conditions": "作者 PPM 源码、原始输入与 Fig.2/4/5 原始点未公开；论文轨迹修正与并行调度细则未给出，本地约定在高密度下成功率不足，连续波形、损耗与多余原子物理清除未覆盖。",
+      "missing_conditions": "作者 PPM 源码、原始输入与 Fig.2/4/5 原始点未公开；论文轨迹修正与并行调度细则未给出，旧调度在高密度下成功率不足，连续波形、损耗与多余原子物理清除未覆盖。新调度替换了匹配和轨迹修正规则，未确认作者的计分与调度细则。",
       "comparison_notes": "步数/总位移/并行位移/最长路径/装配成功率按组记录；成功子集与原文 a·N^b 拟合并列；失败（deadlock/unreachable_target/insufficient_atoms）保留在分母；调度口径与作者未公开实现不同，不能直接当复现。详见 PPM_COMPARISON.md。",
       "sources": [
         {
@@ -2313,9 +2353,14 @@
       "experiments": [
         "rearrangement-hipars",
         "rearrangement-assignment",
-        "rearrangement-ppm"
+        "rearrangement-ppm",
+        "rearrangement-ppm-rectangular"
       ],
-      "implementation_summary": "PPM 参考实现已运行：reduced 位置匹配（Manhattan 代价+对角罚 L，rect 模式 0.01 沿行系数）、单转角路径规划、轨迹修正级联激活与最远优先同批并行调度；论文条件与归档 Tetris 同输入共 2,985 条。交错小阵列装配率 96/100（L=4）随密度下降，L≥24 为 0；成功子集步数/位移与原文拟合同量级。"
+      "implementation_summary": "PPM 参考实现已运行：reduced 位置匹配（Manhattan 代价+对角罚 L，rect 模式 0.01 沿行系数）、单转角路径规划、轨迹修正级联激活与最远优先同批并行调度；论文条件与归档 Tetris 同输入共 2,985 条。交错小阵列装配率 96/100（L=4）随密度下降，L≥24 为 0；成功子集步数/位移与原文拟合同量级。旧调度成功 34/500，新调度成功 493/500，其余 7 例供给不足。另做 1,000 次 32×32 重排，正文 35 步，本次平均 39.04 步，多 4.04 步。",
+      "document_ids": [
+        "ppm-comparison",
+        "ppm-rectangular-comparison"
+      ]
     },
     {
       "id": "arxiv:2511.08493",
@@ -2509,7 +2554,7 @@
       ],
       "author_code_status": "not_confirmed",
       "reusable_part": "复用 Stim 与传统匹配对照，先核对已执行 d=3 试验的数据和噪声漂移协议。",
-      "missing_conditions": "种子 0–9 与已执行 d3 预算已确认；仍缺精确噪声电路、CMDA 代码、NRSM 分组、热点与 PPO/Reptile 细节。d5/7 属原文计划。",
+      "missing_conditions": "种子 0–9 与已执行 d3 预算已确认；仍缺精确噪声电路、CMDA 代码、NRSM 分组、热点与 PPO/Reptile 细节。d5/7 属原文计划。已知本地模型的最优解码不代表论文 CMDA 的训练结果或漂移表现。",
       "comparison_notes": "突变与平稳噪声分开；保留弱于匹配解码的条件，不仅摘取最好结果。",
       "sources": [
         {
@@ -2547,9 +2592,14 @@
       ],
       "experiments": [
         "qec-mwpm",
-        "qec-adaptive-rl-stationary"
+        "qec-adaptive-rl-stationary",
+        "qec-cmda-faults"
       ],
-      "implementation_summary": "已完成 d3 三轮平稳 MWPM 十种子 30 万评分窗：LER 1.16%，原表 1.14%；CMDA 与漂移条件尚未实现。"
+      "implementation_summary": "已完成 d3 三轮平稳 MWPM 十种子 30 万评分窗：LER 1.16%，原表 1.14%；CMDA 与漂移条件尚未实现。论文 MWPM 为 1.14%，本地为 1.16%。同批窗口按已知本地分布解码为 0.9643%，少错 587 次。理论最小错误率为 0.9398%。",
+      "document_ids": [
+        "adaptive-rl-comparison",
+        "cmda-faults-comparison"
+      ]
     },
     {
       "id": "doi:10.1103/4zzl-qbsf",
@@ -2858,7 +2908,7 @@
       "code": [],
       "author_code_status": "not_confirmed",
       "reusable_part": "复用 PureJaxRL 31756b197773a52db763fdbe6d635e4b46522a73 的 recurrent PPO 序列更新、GAE 和裁剪损失，按补充材料实现连续动作、GRU128 及 BHM/GHZ 测量环境；未取得作者控制策略。",
-      "missing_conditions": "已按CPL γT=.6修正并重训，原始失败批保留；GHZ进一步修正为精确Born有限步模拟并完成重训和探索研究。剩余：作者GHZ独立步长/超参数、ensemble=32、首步输入、动作边界和选模规则仍未齐备，固定反馈尺度/BO未取得；20,000预算沿用BHM表S2。单训练种子和单探索尺度，不能概括为所有探索无效；其他相互作用、GHZ2及噪声/延迟任务未全部完成。",
+      "missing_conditions": "已按CPL γT=.6修正并重训，原始失败批保留；GHZ进一步修正为精确Born有限步模拟并完成重训和探索研究。剩余：作者GHZ独立步长/超参数、ensemble=32、首步输入、动作边界和选模规则仍未齐备，固定反馈尺度/BO未取得；20,000预算沿用BHM表S2。单训练种子和单探索尺度，不能概括为所有探索无效；其他相互作用、GHZ2及噪声/延迟任务未全部完成。固定动作仅用于诊断相干项，未复现原文的反馈训练结果。",
       "comparison_notes": "以CPL 2026-10-16的平方重叠保真度、能量和γT=.6为对照；旧γT=1.2批分开保留。修正BHM U0最终F=86.3244%（论文99.26%）。GHZ探索研究最终update20000，主测试seed100042全1000条、补充两seed各1000条，两种权重×两种采样规则交叉比较；±仅为固定策略的轨迹标准误。撤去下限得到49.7959%是补充评估，不能替代自身规则46.8228%的主结果。统一正常采样的补充改进0.0418±0.0991个百分点，尚无稳定GHZ优势。详细条件、失败分析与原始JSON见MEASUREMENT_FEEDBACK_COMPARISON.md。",
       "sources": [
         {
@@ -2916,9 +2966,14 @@
         "control-measurement-ghz4-full",
         "control-measurement-bhm-u0-full",
         "control-measurement-bhm-u0-fixed-comparison",
-        "control-measurement-ghz4-early-exploration"
+        "control-measurement-ghz4-early-exploration",
+        "control-ghz-conditional"
       ],
-      "implementation_summary": "BHM U0/GHZ4旧批、时长修正批、GHZ精确Born重训和探索研究均已归档，仍未达到论文指标。GHZ从早期保持β标准差下限0.3完成512环境×20,000更新，自身规则主测试F=46.8228±0.2841%，正常组49.6288±0.1248%；本地零反馈50%，论文99.79%但条件尚未完全对齐。12组最终交叉测试均未超过50%；说明仅维持该尺度探索不足以解除停滞。"
+      "implementation_summary": "BHM U0/GHZ4旧批、时长修正批、GHZ精确Born重训和探索研究均已归档，仍未达到论文指标。GHZ从早期保持β标准差下限0.3完成512环境×20,000更新，自身规则主测试F=46.8228±0.2841%，正常组49.6288±0.1248%；本地零反馈50%，论文99.79%但条件尚未完全对齐。12组最终交叉测试均未超过50%；说明仅维持该尺度探索不足以解除停滞。论文反馈训练的保真度为 99.79%。本地固定等权和正负相消两种测量分别为 48.0363% 和 48.0460%，后者低 51.7440 个百分点。",
+      "document_ids": [
+        "measurement-feedback-comparison",
+        "ghz-conditional-comparison"
+      ]
     },
     {
       "id": "doi:10.1088/2632-2153/aeb2a2",
@@ -2949,7 +3004,7 @@
       ],
       "author_code_status": "confirmed",
       "reusable_part": "已直接复用作者 pass、奖励与搜索，使用 SB3/PyG 补齐 PPO/GINE；新旧任务共用矩阵误差，自适应编译的环境与评估共用原生门计数。",
-      "missing_conditions": "作者仓库未提供训练器、GNN、数据生成器或权重，也未声明许可。本地使用 64 个小电路和三个 seed 各 2,048 步；图细节、停止条件、软件版本与原文不同，未完成论文规模训练。",
+      "missing_conditions": "作者仓库未提供训练器、GNN、数据生成器或权重，也未声明许可。本地使用 64 个小电路和三个 seed 各 2,048 步；图细节、停止条件、软件版本与原文不同，未完成论文规模训练。本次只回放本地短训练输出，未按原文数据量、版本和预算重训九个种子。",
       "comparison_notes": "11 种方法在同一批验证、测试、外推输入上比较，保留三个 seed 的训练前后、增门结果和动作。训练后策略偏向单一 pass，尚无稳定自适应优势；顺序单次计时不支持稳定加速结论，无 QPU 测量。",
       "sources": [
         {
@@ -3002,9 +3057,14 @@
       ],
       "experiments": [
         "compilation-adaptive",
-        "compilation-tket"
+        "compilation-tket",
+        "compilation-adaptive-replay"
       ],
-      "implementation_summary": "作者 pass/奖励/搜索 + 本地 PPO/GINE 参考实现已运行，11 种方法共 715 条结果；训练后同分布/外推平均去门 45.47%/37.81%，两步搜索 50.52%/39.96%。"
+      "implementation_summary": "作者 pass/奖励/搜索 + 本地 PPO/GINE 参考实现已运行，11 种方法共 715 条结果；训练后同分布/外推平均去门 45.47%/37.81%，两步搜索 50.52%/39.96%。论文同分布与外推平均去门率为 57.7% 和 55.7%，本地短训练三种子为 45.47% 和 37.81%。离线选择规则比固定 KAK 分别高 0.52 和 0.00 个百分点。",
+      "document_ids": [
+        "compilation-comparison",
+        "adaptive-replay-comparison"
+      ]
     },
     {
       "id": "doi:10.1098/rsos.260812",
@@ -4483,7 +4543,7 @@
       "code": [],
       "author_code_status": "not_confirmed",
       "reusable_part": "保留内层综合征，计算可达率与零率阈值，核对表 I、注 [36]、图 8 和图 9。按相同的信道和输入比较短稳定子码的阈值、条件熵和每比特传输率，并从物理错误复算注 [36]。",
-      "missing_conditions": "注 [36] 内 3 外 5 的阈值超差。图 8 有 245/1,259 点在半线宽外。原文未列搜索分布、预算、种子和取点。固定的逐块 Clifford 操作无法消除这个差距，未覆盖自适应操作。",
+      "missing_conditions": "注 [36] 内 3 外 5 的阈值超差。图 8 有 245/1,259 点在半线宽外。原文未列搜索分布、预算、种子和取点。固定的逐块 Clifford 操作无法消除这个差距，未覆盖自适应操作。作者绘图规则未知，插值仅供排查，原判定仍为 1,014/1,259。",
       "comparison_notes": "以直接 hashing 为基线。报告可达率下界，分开比较临界保真度和固定输入保真度下的传输率。",
       "sources": [
         {
@@ -4503,14 +4563,16 @@
       ],
       "document_ids": [
         "cat-capacity-comparison",
-        "cat-axes-comparison"
+        "cat-axes-comparison",
+        "cat-interpolation-comparison"
       ],
       "experiments": [
         "qec-cat-capacity",
         "qec-cat-search",
-        "qec-cat-axes"
+        "qec-cat-axes",
+        "qec-cat-interpolation"
       ],
-      "implementation_summary": "表 I 的 15 行和图 9 的 43 项全部吻合，内 5 外 5 阈值为 0.809438577。五比特以内穷举所得最低阈值为 0.809643912，来自五比特猫码。本地随机抽样命中 56 组中的 55 组，漏掉最低阈值组。表 I 的 15 项仍达标。内 3 外 5 的最近阈值为 0.810918641421，原文为 0.81112。"
+      "implementation_summary": "表 I 的 15 行和图 9 的 43 项全部吻合，内 5 外 5 阈值为 0.809438577。五比特以内穷举所得最低阈值为 0.809643912，来自五比特猫码。本地随机抽样命中 56 组中的 55 组，漏掉最低阈值组。表 I 的 15 项仍达标。内 3 外 5 的最近阈值为 0.810918641421，原文为 0.81112。图 8 的 1,259 个点中，按连续理论曲线、网格折线、保形插值计算，超出半线宽的点分别为 245、135 和 89 个。"
     },
     {
       "id": "arxiv:quant-ph/0702139",

@@ -1,0 +1,226 @@
+{
+  "paper": "quant-ph/9706061v3",
+  "figure": 8,
+  "diagnostic_only": true,
+  "rule": "PCHIP in PS x,y; harmonic internal slopes; one-sided endpoints",
+  "grid": "F=8095..8150 / 10000; positive rates plus preceding 1e-54 placeholder",
+  "units": "original PostScript units",
+  "tolerance_ps": 2,
+  "root_tolerances": [
+    1e-09,
+    1e-11
+  ],
+  "training_steps": 0,
+  "selection": "one fixed rule for all seven lines; no vertex fitting",
+  "inputs": {
+    "results/cat-capacity-20261214/vertices.csv": "d39ae677ba512ad744148b2fe4d99de1a5025bf94d7041a732b250c11370b6cd",
+    "results/cat-capacity-20261214/sampling.csv": "5f168d8f7ef1240ec8686b470927a3e1b2eefd3df82c324d38398f1572f5e75c",
+    "scripts/cat_capacity.py": "f665914bb3917154cf1b4eea489ec523841da300f108898fd67bd086f43da01a",
+    "scripts/cat_interpolation.py": "5660e710b337c300511d6d44c8923cde21a7eb4188d005565b89fce1f3ba0483"
+  },
+  "grids": {
+    "cat_1": {
+      "samples": 44,
+      "first_positive_f": 0.8108,
+      "first_positive_rate": 0.00033017595688289436,
+      "placeholder_f": 0.8107,
+      "placeholder_rate": 1e-54
+    },
+    "cat_2": {
+      "samples": 37,
+      "first_positive_f": 0.8115,
+      "first_positive_rate": 4.5885604114476175e-05,
+      "placeholder_f": 0.8114,
+      "placeholder_rate": 1e-54
+    },
+    "cat_3": {
+      "samples": 53,
+      "first_positive_f": 0.8099,
+      "first_positive_rate": 3.500754503297602e-05,
+      "placeholder_f": 0.8098,
+      "placeholder_rate": 1e-54
+    },
+    "cat_4": {
+      "samples": 50,
+      "first_positive_f": 0.8102,
+      "first_positive_rate": 6.71903882123008e-05,
+      "placeholder_f": 0.8101,
+      "placeholder_rate": 1e-54
+    },
+    "cat_5": {
+      "samples": 55,
+      "first_positive_f": 0.8097,
+      "first_positive_rate": 2.447630552966096e-05,
+      "placeholder_f": 0.8096,
+      "placeholder_rate": 1e-54
+    },
+    "cat_6": {
+      "samples": 52,
+      "first_positive_f": 0.81,
+      "first_positive_rate": 2.371096310676823e-05,
+      "placeholder_f": 0.8099000000000001,
+      "placeholder_rate": 1e-54
+    },
+    "cat_7": {
+      "samples": 54,
+      "first_positive_f": 0.8098,
+      "first_positive_rate": 5.5536617677196474e-06,
+      "placeholder_f": 0.8097,
+      "placeholder_rate": 1e-54
+    }
+  },
+  "overall": {
+    "count": 1259,
+    "outside": 89,
+    "max_distance_ps": 2.7673215560957116,
+    "continuous_outside": 245,
+    "polyline_outside": 135,
+    "max_convergence_change_ps": 2.125159857119252e-11,
+    "classification_changes": 0
+  },
+  "by_method": {
+    "cat_1": {
+      "count": 100,
+      "outside": 6,
+      "max_distance_ps": 2.549128943238371,
+      "continuous_outside": 21,
+      "polyline_outside": 7,
+      "max_convergence_change_ps": 2.4864554859505006e-12,
+      "classification_changes": 0
+    },
+    "cat_2": {
+      "count": 262,
+      "outside": 20,
+      "max_distance_ps": 2.5518164624842483,
+      "continuous_outside": 56,
+      "polyline_outside": 47,
+      "max_convergence_change_ps": 2.125159857119252e-11,
+      "classification_changes": 0
+    },
+    "cat_3": {
+      "count": 108,
+      "outside": 3,
+      "max_distance_ps": 2.2013956926676714,
+      "continuous_outside": 8,
+      "polyline_outside": 13,
+      "max_convergence_change_ps": 1.807887173299605e-12,
+      "classification_changes": 0
+    },
+    "cat_4": {
+      "count": 289,
+      "outside": 29,
+      "max_distance_ps": 2.7673215560957116,
+      "continuous_outside": 74,
+      "polyline_outside": 21,
+      "max_convergence_change_ps": 2.2573054536678683e-12,
+      "classification_changes": 0
+    },
+    "cat_5": {
+      "count": 111,
+      "outside": 2,
+      "max_distance_ps": 2.380019928766793,
+      "continuous_outside": 13,
+      "polyline_outside": 7,
+      "max_convergence_change_ps": 1.0680345496894006e-12,
+      "classification_changes": 0
+    },
+    "cat_6": {
+      "count": 285,
+      "outside": 28,
+      "max_distance_ps": 2.759130993393642,
+      "continuous_outside": 68,
+      "polyline_outside": 27,
+      "max_convergence_change_ps": 1.4064305275951483e-12,
+      "classification_changes": 0
+    },
+    "cat_7": {
+      "count": 104,
+      "outside": 1,
+      "max_distance_ps": 2.1165242988747885,
+      "continuous_outside": 5,
+      "polyline_outside": 13,
+      "max_convergence_change_ps": 2.097488849273077e-13,
+      "classification_changes": 0
+    }
+  },
+  "by_style": {
+    "solid": {
+      "count": 423,
+      "outside": 12,
+      "max_distance_ps": 2.549128943238371,
+      "continuous_outside": 47,
+      "polyline_outside": 40,
+      "max_convergence_change_ps": 2.4864554859505006e-12,
+      "classification_changes": 0
+    },
+    "dashed": {
+      "count": 836,
+      "outside": 77,
+      "max_distance_ps": 2.7673215560957116,
+      "continuous_outside": 198,
+      "polyline_outside": 95,
+      "max_convergence_change_ps": 2.125159857119252e-11,
+      "classification_changes": 0
+    }
+  },
+  "by_first_segment": {
+    "true": {
+      "count": 209,
+      "outside": 67,
+      "max_distance_ps": 2.7673215560957116,
+      "continuous_outside": 196,
+      "polyline_outside": 0,
+      "max_convergence_change_ps": 2.125159857119252e-11,
+      "classification_changes": 0
+    },
+    "false": {
+      "count": 1050,
+      "outside": 22,
+      "max_distance_ps": 2.5119968549110037,
+      "continuous_outside": 49,
+      "polyline_outside": 135,
+      "max_convergence_change_ps": 2.554623179662485e-13,
+      "classification_changes": 0
+    }
+  },
+  "by_band": {
+    "0": {
+      "count": 209,
+      "outside": 67,
+      "max_distance_ps": 2.7673215560957116,
+      "continuous_outside": 196,
+      "polyline_outside": 0,
+      "max_convergence_change_ps": 2.125159857119252e-11,
+      "classification_changes": 0
+    },
+    "1": {
+      "count": 147,
+      "outside": 11,
+      "max_distance_ps": 2.3609879264001155,
+      "continuous_outside": 37,
+      "polyline_outside": 100,
+      "max_convergence_change_ps": 1.9673151996357774e-13,
+      "classification_changes": 0
+    },
+    "2": {
+      "count": 68,
+      "outside": 0,
+      "max_distance_ps": 1.9307031342248562,
+      "continuous_outside": 1,
+      "polyline_outside": 19,
+      "max_convergence_change_ps": 1.9806378759312793e-13,
+      "classification_changes": 0
+    },
+    "3": {
+      "count": 835,
+      "outside": 11,
+      "max_distance_ps": 2.5119968549110037,
+      "continuous_outside": 11,
+      "polyline_outside": 16,
+      "max_convergence_change_ps": 2.554623179662485e-13,
+      "classification_changes": 0
+    }
+  },
+  "explains_all": false,
+  "original_criterion": "continuous remains 1014/1259; Note 36 discrepancy unchanged"
+}
