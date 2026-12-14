@@ -1,0 +1,51 @@
+{
+  "experiment": {
+    "id": "control-birnbaum-ideal",
+    "direction": "control",
+    "script": "scripts/birnbaum_ideal.py"
+  },
+  "status": "passed",
+  "exit_code": 0,
+  "elapsed_seconds": 154.0,
+  "command": [
+    "python3",
+    "-B",
+    "scripts/birnbaum_ideal.py",
+    "--workers",
+    "4",
+    "--output",
+    "results/birnbaum-ideal-20261215/metrics.json"
+  ],
+  "additional_commands": [
+    [
+      "python3",
+      "-B",
+      "scripts/plot_birnbaum_ideal.py",
+      "results/birnbaum-ideal-20261215/comparison.csv",
+      "results/birnbaum-ideal-20261215/comparison.png"
+    ]
+  ],
+  "timestamp_utc": "2026-12-14T18:21:38+00:00",
+  "environment": {
+    "python": "3.11.15",
+    "machine": "arm64",
+    "packages": {
+      "qutip": "5.3.1",
+      "numpy": "1.26.4",
+      "scipy": "1.12.0",
+      "matplotlib": "3.7.2"
+    },
+    "OPENBLAS_NUM_THREADS": "1",
+    "VECLIB_MAXIMUM_THREADS": "1",
+    "pdf_extraction": "pdftocairo 26.06.0"
+  },
+  "sha256": {
+    "scripts/birnbaum_ideal.py": "e6dd63eef36c2700caea247747d1f3c21a6c99ae86b88b606818613671d1fa82",
+    "scripts/plot_birnbaum_ideal.py": "0bc4e3d6b3e164c638ca52419e0faac8c70258266ffb679c5f88d7c605eb7698",
+    "scripts/birnbaum_blockade.py": "8c72d9d36b2abd78c8f69cae184fc0ad635f765736a2d3a7ec84723eb7ecc137",
+    "scripts/read_birnbaum_figures.py": "287a1d9af40020f673deb243ebf83a3eef95bf8275fb28afb708103077bea6ca",
+    "tests/test_birnbaum_ideal.py": "d39634a223fc4cb3de7b2710855df2f469534cbc55cddb1e29261ff5d8a90759",
+    "results/birnbaum-ideal-20261215/reference.csv": "8e8576c0e9209d3d14beb45de63cce6a13ffae624c7ef4ef99a7af227d4ed204",
+    "results/birnbaum-ideal-20261215/protocol.md": "cd57ea2a5dbfb4c2934e5dd90c27f81e39e38b8c535d66c5d6c28bdedb3a0852"
+  }
+}

@@ -1,0 +1,31 @@
+{
+  "experiment": {
+    "id": "qec-zen-fault-orders",
+    "direction": "qec",
+    "script": "scripts/zen_fault_orders.py"
+  },
+  "status": "passed",
+  "exit_code": 0,
+  "elapsed_seconds": 0.04042291600489989,
+  "command": [
+    "python3",
+    "-B",
+    "scripts/zen_fault_orders.py",
+    "--output",
+    "results/zen-fault-orders-20261215/metrics.json"
+  ],
+  "additional_commands": [],
+  "timestamp_utc": "2026-12-14T18:24:08.123518+00:00",
+  "environment": {
+    "python": "3.11.15",
+    "machine": "arm64",
+    "packages": {}
+  },
+  "sha256": {
+    "scripts/zen_fault_orders.py": "51a9f57de763d5344a166ae2faa88ce63006758e3c04c615ff31e7c530d541fe",
+    "tests/test_zen_fault_orders.py": "7aac6aa8265d034de8280c342b4eb941d67a811c91358c2c24588ae97f663b5d",
+    "references/zen-fig9.json": "5ef5db814cdfa6e0353d73afe1614f402215a995cff0ee889cfab07636387d11",
+    "references/zen-table1.json": "07361cf6ccf159132617f935af13ab938db1875a7c5b11bd0788723132586407",
+    "results/zen-surface17-20261211/metrics.json": "111e87cc484e6cf7789719a8862501ffbc5716303feb53800f9da0e1e5e4abec"
+  }
+}

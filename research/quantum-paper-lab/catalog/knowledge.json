@@ -3167,6 +3167,87 @@
         "quantum-squeezing",
         "reproduction-methods"
       ]
+    },
+    {
+      "id": "bdsw-symplectic-comparison",
+      "path": "directions/qec/BDSW_SYMPLECTIC_COMPARISON.md",
+      "title": "五对纠错的交换关系",
+      "category": "implementation",
+      "summary": "由表 3 还原仿射映射，穷举 3,840 种坐标置换、100 种单格和 4,950 种双格改动，检查辛条件及全部输入。",
+      "topic_ids": [
+        "noise-qec",
+        "reproduction-methods"
+      ]
+    },
+    {
+      "id": "takeno-frequency-comparison",
+      "path": "directions/control/TAKENO_FREQUENCY_COMPARISON.md",
+      "title": "压缩光谱的频率单位",
+      "category": "implementation",
+      "summary": "按图 3 的半线宽反解所有非负频率换算系数，对 588 个顶点的可行区间求交。",
+      "topic_ids": [
+        "quantum-squeezing",
+        "quantum-control",
+        "reproduction-methods"
+      ]
+    },
+    {
+      "id": "dense-bounds-comparison",
+      "path": "directions/control/DENSE_BOUNDS_COMPARISON.md",
+      "title": "密集编码的容量交点",
+      "category": "implementation",
+      "summary": "以有理区间和有界对数余项判断全部正光子数上的容量排序，核对两处交点的六项印刷数字。",
+      "topic_ids": [
+        "kimble-lab",
+        "quantum-networks",
+        "quantum-squeezing",
+        "reproduction-methods"
+      ]
+    },
+    {
+      "id": "zen-fault-orders-comparison",
+      "path": "directions/qec/ZEN_FAULT_ORDERS_COMPARISON.md",
+      "title": "图 9b 的故障阶数",
+      "category": "implementation",
+      "summary": "按错误门数分解接受与失败的概率，重算两条电路的 40 个点并对照已归档的精确解。",
+      "topic_ids": [
+        "noise-qec",
+        "compilation",
+        "reproduction-methods"
+      ]
+    },
+    {
+      "id": "colmenarez-bridge-comparison",
+      "path": "directions/qec/COLMENAREZ_BRIDGE_COMPARISON.md",
+      "title": "表面码图 5a 的桥接位噪声",
+      "category": "implementation",
+      "summary": "用归档计数比较原电路与额外一次桥接位 X 噪声的电路，逐点反解混合比例。",
+      "topic_ids": [
+        "noise-qec",
+        "reproduction-methods"
+      ]
+    },
+    {
+      "id": "fujii-delay-comparison",
+      "path": "directions/control/FUJII_DELAY_COMPARISON.md",
+      "title": "储备池容量的零延迟项",
+      "category": "implementation",
+      "summary": "用 20 个配对实例重算图 5 中栏的 132 项容量，求零延迟项权重与整线、逐点限制的共同区间。",
+      "topic_ids": [
+        "quantum-machine-learning",
+        "reproduction-methods"
+      ]
+    },
+    {
+      "id": "birnbaum-ideal-comparison",
+      "path": "directions/control/BIRNBAUM_IDEAL_COMPARISON.md",
+      "title": "强耦合下的交叉偏振频谱",
+      "category": "implementation",
+      "summary": "在补充图 1 的 557 个不同失谐上求解双偏振稳态，比较两档截断和全部红线顶点。",
+      "topic_ids": [
+        "kimble-lab",
+        "reproduction-methods"
+      ]
     }
   ],
   "search_goal_groups": [
@@ -6112,7 +6193,8 @@
         "reservoir-figure-counterexamples",
         "schuld-interference-comparison",
         "fujii-reservoir-comparison",
-        "fujii-middle-comparison"
+        "fujii-middle-comparison",
+        "fujii-delay-comparison"
       ],
       "relations": [
         {
@@ -6129,6 +6211,11 @@
           "catalog": "runs",
           "id": "control-fujii-middle",
           "reason": "五自旋模型固定 J/Δ = 1，取 20 个实例平均，对照两张热图的 132 个结点。"
+        },
+        {
+          "catalog": "runs",
+          "id": "control-fujii-delay-weight",
+          "reason": "用 20 个配对实例重算图 5 中栏的 132 项容量，求零延迟项权重与整线、逐点限制的共同区间。"
         }
       ]
     },
@@ -6643,7 +6730,10 @@
         "mek-precision-comparison",
         "cat-axes-comparison",
         "dejmps-stopping-comparison",
-        "bbpssw-grid-comparison"
+        "bbpssw-grid-comparison",
+        "bdsw-symplectic-comparison",
+        "zen-fault-orders-comparison",
+        "colmenarez-bridge-comparison"
       ],
       "relations": [
         {
@@ -6845,6 +6935,21 @@
           "catalog": "runs",
           "id": "qec-bbpssw-grid",
           "reason": "从内点横坐标的舍入区间重建采样网格，用 Bell 概率复算四条曲线，在对数坐标裁切。"
+        },
+        {
+          "catalog": "runs",
+          "id": "qec-bdsw-symplectic",
+          "reason": "由表 3 还原仿射映射，穷举 3,840 种坐标置换、100 种单格和 4,950 种双格改动，检查辛条件及全部输入。"
+        },
+        {
+          "catalog": "runs",
+          "id": "qec-zen-fault-orders",
+          "reason": "按错误门数分解接受与失败的概率，重算两条电路的 40 个点并对照已归档的精确解。"
+        },
+        {
+          "catalog": "runs",
+          "id": "qec-colmenarez-bridge",
+          "reason": "用归档计数比较原电路与额外一次桥接位 X 噪声的电路，逐点反解混合比例。"
         }
       ]
     },
@@ -7224,7 +7329,8 @@
         "compilation-comparison",
         "compilation-results",
         "rlions-comparison",
-        "method-selection"
+        "method-selection",
+        "zen-fault-orders-comparison"
       ],
       "relations": [
         {
@@ -7246,6 +7352,11 @@
           "catalog": "projects",
           "id": "adaptive-compilation-author",
           "reason": "复用作者 pass、奖励和搜索。"
+        },
+        {
+          "catalog": "runs",
+          "id": "qec-zen-fault-orders",
+          "reason": "按错误门数分解接受与失败的概率，重算两条电路的 40 个点并对照已归档的精确解。"
         }
       ]
     },
@@ -7275,7 +7386,8 @@
         "spin-tuning-comparison",
         "kimble-lab",
         "moon-autodot-sim-comparison",
-        "takeno-opo-comparison"
+        "takeno-opo-comparison",
+        "takeno-frequency-comparison"
       ],
       "relations": [
         {
@@ -7387,6 +7499,11 @@
           "catalog": "runs",
           "id": "control-takeno-opo",
           "reason": "计算两个相位涨落下的光谱，比较图 3、4 的曲线、色带和最优损耗。"
+        },
+        {
+          "catalog": "runs",
+          "id": "control-takeno-frequency",
+          "reason": "按图 3 的半线宽反解所有非负频率换算系数，对 588 个顶点的可行区间求交。"
         }
       ]
     },
@@ -7571,7 +7688,14 @@
         "cirac-inputs-comparison",
         "neutral-modes-comparison",
         "duan-paths-comparison",
-        "broadband-grid-comparison"
+        "broadband-grid-comparison",
+        "bdsw-symplectic-comparison",
+        "takeno-frequency-comparison",
+        "dense-bounds-comparison",
+        "zen-fault-orders-comparison",
+        "colmenarez-bridge-comparison",
+        "fujii-delay-comparison",
+        "birnbaum-ideal-comparison"
       ],
       "relations": [
         {
@@ -7983,6 +8107,41 @@
           "catalog": "runs",
           "id": "control-broadband-grid",
           "reason": "用原图折线、解析交点和固定步长分别计算 10 项带宽，检验式 (62) 的参数舍入。"
+        },
+        {
+          "catalog": "runs",
+          "id": "qec-bdsw-symplectic",
+          "reason": "由表 3 还原仿射映射，穷举 3,840 种坐标置换、100 种单格和 4,950 种双格改动，检查辛条件及全部输入。"
+        },
+        {
+          "catalog": "runs",
+          "id": "control-takeno-frequency",
+          "reason": "按图 3 的半线宽反解所有非负频率换算系数，对 588 个顶点的可行区间求交。"
+        },
+        {
+          "catalog": "runs",
+          "id": "control-dense-bounds",
+          "reason": "以有理区间和有界对数余项判断全部正光子数上的容量排序，核对两处交点的六项印刷数字。"
+        },
+        {
+          "catalog": "runs",
+          "id": "qec-zen-fault-orders",
+          "reason": "按错误门数分解接受与失败的概率，重算两条电路的 40 个点并对照已归档的精确解。"
+        },
+        {
+          "catalog": "runs",
+          "id": "qec-colmenarez-bridge",
+          "reason": "用归档计数比较原电路与额外一次桥接位 X 噪声的电路，逐点反解混合比例。"
+        },
+        {
+          "catalog": "runs",
+          "id": "control-fujii-delay-weight",
+          "reason": "用 20 个配对实例重算图 5 中栏的 132 项容量，求零延迟项权重与整线、逐点限制的共同区间。"
+        },
+        {
+          "catalog": "runs",
+          "id": "control-birnbaum-ideal",
+          "reason": "在补充图 1 的 557 个不同失谐上求解双偏振稳态，比较两档截断和全部红线顶点。"
         }
       ]
     },
@@ -8538,7 +8697,9 @@
         "cirac-inputs-comparison",
         "neutral-modes-comparison",
         "duan-paths-comparison",
-        "broadband-grid-comparison"
+        "broadband-grid-comparison",
+        "dense-bounds-comparison",
+        "birnbaum-ideal-comparison"
       ],
       "relations": [
         {
@@ -10332,6 +10493,16 @@
           "catalog": "runs",
           "id": "control-broadband-grid",
           "reason": "用原图折线、解析交点和固定步长分别计算 10 项带宽，检验式 (62) 的参数舍入。"
+        },
+        {
+          "catalog": "runs",
+          "id": "control-dense-bounds",
+          "reason": "以有理区间和有界对数余项判断全部正光子数上的容量排序，核对两处交点的六项印刷数字。"
+        },
+        {
+          "catalog": "runs",
+          "id": "control-birnbaum-ideal",
+          "reason": "在补充图 1 的 557 个不同失谐上求解双偏振稳态，比较两档截断和全部红线顶点。"
         }
       ]
     },
@@ -10560,7 +10731,8 @@
         "cirac-inputs-comparison",
         "neutral-modes-comparison",
         "duan-paths-comparison",
-        "broadband-grid-comparison"
+        "broadband-grid-comparison",
+        "dense-bounds-comparison"
       ],
       "relations": [
         {
@@ -10807,6 +10979,11 @@
           "catalog": "runs",
           "id": "control-broadband-grid",
           "reason": "用原图折线、解析交点和固定步长分别计算 10 项带宽，检验式 (62) 的参数舍入。"
+        },
+        {
+          "catalog": "runs",
+          "id": "control-dense-bounds",
+          "reason": "以有理区间和有界对数余项判断全部正光子数上的容量排序，核对两处交点的六项印刷数字。"
         }
       ]
     },
@@ -11206,7 +11383,9 @@
         "qnd-optics-comparison",
         "qnd-fixed-comparison",
         "bk-noise-comparison",
-        "broadband-grid-comparison"
+        "broadband-grid-comparison",
+        "takeno-frequency-comparison",
+        "dense-bounds-comparison"
       ],
       "relations": [
         {
@@ -11338,6 +11517,16 @@
           "catalog": "runs",
           "id": "control-broadband-grid",
           "reason": "用原图折线、解析交点和固定步长分别计算 10 项带宽，检验式 (62) 的参数舍入。"
+        },
+        {
+          "catalog": "runs",
+          "id": "control-takeno-frequency",
+          "reason": "按图 3 的半线宽反解所有非负频率换算系数，对 588 个顶点的可行区间求交。"
+        },
+        {
+          "catalog": "runs",
+          "id": "control-dense-bounds",
+          "reason": "以有理区间和有界对数余项判断全部正光子数上的容量排序，核对两处交点的六项印刷数字。"
         }
       ]
     },
@@ -15629,7 +15818,8 @@
         "kimble-reading-index",
         "kimble-blockade-experiment-2005",
         "birnbaum-blockade-comparison",
-        "kimble-fulltext-status"
+        "kimble-fulltext-status",
+        "birnbaum-ideal-comparison"
       ],
       "related_source_ids": [
         "kimble-author-feed",
@@ -17207,7 +17397,8 @@
         "kimble-bibliography",
         "kimble-lab",
         "kimble-reading-index",
-        "dense-coding-comparison"
+        "dense-coding-comparison",
+        "dense-bounds-comparison"
       ],
       "related_source_ids": [
         "kimble-author-feed",
@@ -22576,7 +22767,8 @@
       "read_scope": "选读正式版第 4–7 页式 (1)–(3)、图 3–5、表 1 及数据声明。对照补图 S4 的目标态、预印本图 5 源文件和 Zenodo 电路。",
       "paper_id": "arxiv:2601.05113",
       "document_ids": [
-        "colmenarez-comparison"
+        "colmenarez-comparison",
+        "colmenarez-bridge-comparison"
       ],
       "version": "npj Quantum Information 12, 159 (2026)",
       "reading_level": "selected-sections",
@@ -23540,7 +23732,8 @@
       "reading_date": "2026-12-14",
       "document_ids": [
         "fujii-reservoir-comparison",
-        "fujii-middle-comparison"
+        "fujii-middle-comparison",
+        "fujii-delay-comparison"
       ],
       "reading_file": {
         "role": "main",
@@ -23769,7 +23962,8 @@
         "zen-steane-verification-comparison",
         "zen-surface17-comparison",
         "zen-distance5-comparison",
-        "zen-table1-comparison"
+        "zen-table1-comparison",
+        "zen-fault-orders-comparison"
       ],
       "title": "Quantum Circuit Discovery for Fault-Tolerant Logical State Preparation with Reinforcement Learning",
       "authors": [
@@ -24245,7 +24439,8 @@
       "paper_id": "arxiv:quant-ph/9604024",
       "document_ids": [
         "bdsw-hashing-comparison",
-        "bdsw-five-comparison"
+        "bdsw-five-comparison",
+        "bdsw-symplectic-comparison"
       ],
       "version": "arXiv:quant-ph/9604024v2，1996-08-08",
       "reading_level": "selected-sections",
@@ -24297,7 +24492,8 @@
       "read_scope": "选读第 1–4 页，式 (1)–(4)、图 2–4，对照同版源包。",
       "paper_id": "arxiv:quant-ph/0702139",
       "document_ids": [
-        "takeno-opo-comparison"
+        "takeno-opo-comparison",
+        "takeno-frequency-comparison"
       ],
       "version": "arXiv:quant-ph/0702139v1，2007-02-14",
       "reading_level": "selected-sections",

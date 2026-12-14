@@ -908,6 +908,55 @@
       "environment": ".deps/bk98",
       "script": "scripts/broadband_grid.py",
       "scope": "用原图折线、解析交点和固定步长分别计算 10 项带宽，检验式 (62) 的参数舍入。"
+    },
+    {
+      "id": "qec-bdsw-symplectic",
+      "direction": "qec",
+      "environment": "../control/.deps/bk98",
+      "script": "scripts/bdsw_symplectic.py",
+      "scope": "由表 3 还原仿射映射，穷举 3,840 种坐标置换、100 种单格和 4,950 种双格改动，检查辛条件及全部输入。"
+    },
+    {
+      "id": "control-takeno-frequency",
+      "direction": "control",
+      "environment": ".deps/bk98",
+      "script": "scripts/takeno_frequency.py",
+      "scope": "按图 3 的半线宽反解所有非负频率换算系数，对 588 个顶点的可行区间求交。"
+    },
+    {
+      "id": "control-dense-bounds",
+      "direction": "control",
+      "environment": ".deps/bk98",
+      "script": "scripts/dense_bounds.py",
+      "scope": "以有理区间和有界对数余项判断全部正光子数上的容量排序，核对两处交点的六项印刷数字。"
+    },
+    {
+      "id": "qec-zen-fault-orders",
+      "direction": "qec",
+      "environment": "../control/.deps/bk98",
+      "script": "scripts/zen_fault_orders.py",
+      "scope": "按错误门数分解接受与失败的概率，重算两条电路的 40 个点并对照已归档的精确解。"
+    },
+    {
+      "id": "qec-colmenarez-bridge",
+      "direction": "qec",
+      "environment": "../control/.deps/bk98",
+      "script": "scripts/colmenarez_bridge.py",
+      "scope": "用归档计数比较原电路与额外一次桥接位 X 噪声的电路，逐点反解混合比例。"
+    },
+    {
+      "id": "control-fujii-delay-weight",
+      "direction": "control",
+      "environment": ".deps/bk98",
+      "script": "scripts/fujii_delay.py",
+      "scope": "用 20 个配对实例重算图 5 中栏的 132 项容量，求零延迟项权重与整线、逐点限制的共同区间。"
+    },
+    {
+      "id": "control-birnbaum-ideal",
+      "direction": "control",
+      "environment": ".deps/bk98",
+      "script": "scripts/birnbaum_ideal.py",
+      "scope": "在补充图 1 的 557 个不同失谐上求解双偏振稳态，比较两档截断和全部红线顶点。"
     }
   ]
 }

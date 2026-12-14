@@ -1,6 +1,6 @@
 # 逐篇实现清单
 
-共 64 篇，214 项运行记录（含本地模拟与分析）；完整复现 3 篇。
+共 64 篇，221 项运行记录（含本地模拟与分析）；完整复现 3 篇。
 
 查跨方向的论文、方法和原文，可打开 [AI × 量子计算逐篇书目](docs/AI_QUANTUM_PAPERS.md)。本表按实现登记统计。
 
@@ -12,8 +12,8 @@
 | --- | ---: | --- |
 | [原子重排](directions/rearrangement/PAPERS.md) | 10 | 30 项运行记录；完整复现 0 篇 |
 | [成像、光镊生成与读出](directions/imaging-readout/PAPERS.md) | 7 | 30 项运行记录；完整复现 0 篇 |
-| [实验控制与自动优化](directions/control/PAPERS.md) | 28 | 86 项运行记录；完整复现 1 篇 |
-| [纠错与神经解码](directions/qec/PAPERS.md) | 17 | 64 项运行记录；完整复现 2 篇 |
+| [实验控制与自动优化](directions/control/PAPERS.md) | 28 | 90 项运行记录；完整复现 1 篇 |
+| [纠错与神经解码](directions/qec/PAPERS.md) | 17 | 67 项运行记录；完整复现 2 篇 |
 | [编译与调度](directions/compilation/PAPERS.md) | 2 | 4 项运行记录；完整复现 0 篇 |
 
 状态分布：
@@ -241,3 +241,10 @@
 - [中性原子门的共同波包](directions/control/results/neutral-modes-20261215/metrics.json)：图 3B 在两种衰减下均为 0/8 点达标。T=100、N=2 时原图为 0.993573，正文衰减下条件存活得到 0.990540。 限制：共同目标波包的最优上界仍低于原图。
 - [多原子纠缠的概率上界](directions/control/results/duan-paths-20261215/metrics.json)：五原子纠缠概率上界为 0.00018，比正文低 0.00001。十原子例按正文精度吻合。 限制：任意独立同分布路径偏置都无法使两例的联合概率达到 10⁻¹⁰ 容差。
 - [宽带传态的采样与频率换算](directions/control/results/broadband-grid-20261215/metrics.json)：连续解仅 1/10 项与正文一致，原图能读出 7 项。式 (62) 得 0.50127，原文为 0.56。 限制：能同时符合 10 项的固定步长在 0.1 附近，原图无法确认该规则。
+- [五对纠错的交换关系](directions/qec/results/bdsw-symplectic-20261215/metrics.json)：原矩阵有六对列违反交换关系。只有同时翻转第 2 列第 8、9 行才能在两格内恢复辛条件、吻合表 3 和图 18 的全部 1,024 个输入。 限制：改动只用于定位差异，未确认作者勘误，原矩阵仍为主对照。
+- [压缩光谱的频率单位](directions/control/results/takeno-frequency-20261215/metrics.json)：计入电噪时，允许系数约为 6.25570 至 6.29813。用 2π 时 588 点全过，用 1 时通过 78 点。 限制：去掉电噪后没有共同可行值。结论限于固定相角与原损耗模型，尚不能确认作者采用的单位。
+- [密集编码的容量交点](directions/control/results/dense-bounds-20261215/metrics.json)：理想计数交点为 1.883485762，比原文 1.884 低 0.000514238，超出容差约 0.000014238。另五项通过。 限制：三个计数读数要由同一近似交点得到，容量残差至少为 4.49×10⁻⁶ nat/次。原求根顺序不明。
+- [图 9b 的故障阶数](directions/qec/results/zen-fault-orders-20261215/metrics.json)：稳定子测量方法通过 20/20 点，flag 电路通过 13/20 点。两种方法均从双门故障开始出现逻辑失败。 限制：低噪声倍率为 4.3023，低于原定 4.5 下限。缩减高阶失败仅为本地诊断。
+- [表面码图 5a 的桥接位噪声](directions/qec/results/colmenarez-bridge-20261215/metrics.json)：旋转 UEA 的原电路有 4/67 点达标。按整次试验选择电路，额外噪声分支至少要占 97.40% 才能覆盖 67 个可读点。 限制：混合区间只针对两组既有计数。作者作图电路和另 8 个点仍无法确定。
+- [储备池容量的零延迟项](directions/control/results/fujii-delay-20261215/metrics.json)：按原定义 12 条曲线仅 1 条达标。仅算过去的延迟时有 2 条达标，仍没有能统一解释所有曲线的权重。 限制：权重变化是诊断，保留原仿真数据和判定。原图耦合与输入实例仍未确认。
+- [强耦合下的交叉偏振频谱](directions/control/results/birnbaum-ideal-20261215/metrics.json)：补充图 1 红色透射曲线 291/291 点达标，零延迟关联曲线为 496/504。 限制：关联曲线两侧外翼各有 4 点超差。未覆盖同偏振频谱与时延。

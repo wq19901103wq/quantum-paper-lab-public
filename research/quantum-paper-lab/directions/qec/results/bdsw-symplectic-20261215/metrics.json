@@ -1,0 +1,812 @@
+{
+  "scope": "quant-ph/9604024v2, Figure 18, Table 3, Eqs. (77)-(78): GF(2) symplectic physical-implementability diagnosis",
+  "paper_reproduced": false,
+  "training_steps": 0,
+  "inputs": 1024,
+  "model": "y = M x + b on ten-bit Bell labels (five pairs of phase, amplitude); Lambda = blockdiag([[0,1],[1,0]]); a Clifford-type map must satisfy M^T Lambda M = Lambda",
+  "control": {
+    "table3_matches": 14,
+    "recovery": {
+      "unique_syndromes": 14,
+      "ambiguous_syndromes": 2,
+      "recovered": 12
+    },
+    "unique_outputs": 1024,
+    "agrees_with_circuit": 512
+  },
+  "symplectic_check": {
+    "paper_symplectic": false,
+    "circuit_symplectic": true,
+    "table3_symplectic": true,
+    "paper_mtlm_diagonal": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "violating_column_pairs": [
+      {
+        "column_i": 2,
+        "column_j": 4,
+        "expected": 0,
+        "actual": 1
+      },
+      {
+        "column_i": 2,
+        "column_j": 5,
+        "expected": 0,
+        "actual": 1
+      },
+      {
+        "column_i": 2,
+        "column_j": 6,
+        "expected": 0,
+        "actual": 1
+      },
+      {
+        "column_i": 2,
+        "column_j": 7,
+        "expected": 0,
+        "actual": 1
+      },
+      {
+        "column_i": 2,
+        "column_j": 8,
+        "expected": 0,
+        "actual": 1
+      },
+      {
+        "column_i": 2,
+        "column_j": 10,
+        "expected": 0,
+        "actual": 1
+      }
+    ],
+    "violating_columns": [
+      2,
+      4,
+      5,
+      6,
+      7,
+      8,
+      10
+    ]
+  },
+  "coordinate_rename": {
+    "permutations_tested": 3840,
+    "within_pair_repairs": 0,
+    "same_side_repairs": 0,
+    "domain_repairs": 0,
+    "codomain_repairs": 0,
+    "two_sided_symplectic": 0,
+    "conjugate_to_table3": 0
+  },
+  "table3_reconstruction": {
+    "offset": "0000000001",
+    "linear_consistent": true,
+    "differs_from_paper": [
+      {
+        "row": 8,
+        "column": 2,
+        "paper": 0,
+        "reconstructed": 1
+      },
+      {
+        "row": 9,
+        "column": 2,
+        "paper": 1,
+        "reconstructed": 0
+      }
+    ],
+    "equals_circuit": true,
+    "symplectic": true
+  },
+  "min_edit_repairs": {
+    "single_flip": {
+      "symplectic": [],
+      "recoverable": [
+        [
+          8,
+          2
+        ]
+      ],
+      "table3": []
+    },
+    "double_flip": {
+      "symplectic_count": 1,
+      "recoverable_count": 65,
+      "table3_count": 1,
+      "only_symplectic_count": 0,
+      "only_recoverable_count": 64,
+      "only_recoverable": [
+        [
+          [
+            1,
+            1
+          ],
+          [
+            8,
+            2
+          ]
+        ],
+        [
+          [
+            1,
+            2
+          ],
+          [
+            8,
+            2
+          ]
+        ],
+        [
+          [
+            1,
+            3
+          ],
+          [
+            8,
+            2
+          ]
+        ],
+        [
+          [
+            1,
+            4
+          ],
+          [
+            8,
+            2
+          ]
+        ],
+        [
+          [
+            1,
+            5
+          ],
+          [
+            8,
+            2
+          ]
+        ],
+        [
+          [
+            1,
+            6
+          ],
+          [
+            8,
+            2
+          ]
+        ],
+        [
+          [
+            1,
+            7
+          ],
+          [
+            8,
+            2
+          ]
+        ],
+        [
+          [
+            1,
+            8
+          ],
+          [
+            8,
+            2
+          ]
+        ],
+        [
+          [
+            1,
+            9
+          ],
+          [
+            8,
+            2
+          ]
+        ],
+        [
+          [
+            1,
+            10
+          ],
+          [
+            8,
+            2
+          ]
+        ],
+        [
+          [
+            2,
+            1
+          ],
+          [
+            8,
+            2
+          ]
+        ],
+        [
+          [
+            2,
+            2
+          ],
+          [
+            8,
+            2
+          ]
+        ],
+        [
+          [
+            2,
+            3
+          ],
+          [
+            8,
+            2
+          ]
+        ],
+        [
+          [
+            2,
+            4
+          ],
+          [
+            8,
+            2
+          ]
+        ],
+        [
+          [
+            2,
+            5
+          ],
+          [
+            8,
+            2
+          ]
+        ],
+        [
+          [
+            2,
+            6
+          ],
+          [
+            8,
+            2
+          ]
+        ],
+        [
+          [
+            2,
+            7
+          ],
+          [
+            8,
+            2
+          ]
+        ],
+        [
+          [
+            2,
+            8
+          ],
+          [
+            8,
+            2
+          ]
+        ],
+        [
+          [
+            2,
+            9
+          ],
+          [
+            8,
+            2
+          ]
+        ],
+        [
+          [
+            2,
+            10
+          ],
+          [
+            8,
+            2
+          ]
+        ],
+        [
+          [
+            3,
+            1
+          ],
+          [
+            8,
+            2
+          ]
+        ],
+        [
+          [
+            3,
+            2
+          ],
+          [
+            8,
+            2
+          ]
+        ],
+        [
+          [
+            3,
+            3
+          ],
+          [
+            8,
+            2
+          ]
+        ],
+        [
+          [
+            3,
+            4
+          ],
+          [
+            8,
+            2
+          ]
+        ],
+        [
+          [
+            3,
+            5
+          ],
+          [
+            8,
+            2
+          ]
+        ],
+        [
+          [
+            3,
+            6
+          ],
+          [
+            8,
+            2
+          ]
+        ],
+        [
+          [
+            3,
+            7
+          ],
+          [
+            8,
+            2
+          ]
+        ],
+        [
+          [
+            3,
+            8
+          ],
+          [
+            8,
+            2
+          ]
+        ],
+        [
+          [
+            3,
+            9
+          ],
+          [
+            8,
+            2
+          ]
+        ],
+        [
+          [
+            3,
+            10
+          ],
+          [
+            8,
+            2
+          ]
+        ],
+        [
+          [
+            4,
+            2
+          ],
+          [
+            8,
+            1
+          ]
+        ],
+        [
+          [
+            4,
+            2
+          ],
+          [
+            8,
+            2
+          ]
+        ],
+        [
+          [
+            5,
+            1
+          ],
+          [
+            8,
+            2
+          ]
+        ],
+        [
+          [
+            5,
+            2
+          ],
+          [
+            8,
+            2
+          ]
+        ],
+        [
+          [
+            5,
+            3
+          ],
+          [
+            8,
+            2
+          ]
+        ],
+        [
+          [
+            5,
+            4
+          ],
+          [
+            8,
+            2
+          ]
+        ],
+        [
+          [
+            5,
+            5
+          ],
+          [
+            8,
+            2
+          ]
+        ],
+        [
+          [
+            5,
+            6
+          ],
+          [
+            8,
+            2
+          ]
+        ],
+        [
+          [
+            5,
+            7
+          ],
+          [
+            8,
+            2
+          ]
+        ],
+        [
+          [
+            5,
+            8
+          ],
+          [
+            8,
+            2
+          ]
+        ],
+        [
+          [
+            5,
+            9
+          ],
+          [
+            8,
+            2
+          ]
+        ],
+        [
+          [
+            5,
+            10
+          ],
+          [
+            8,
+            2
+          ]
+        ],
+        [
+          [
+            6,
+            4
+          ],
+          [
+            8,
+            2
+          ]
+        ],
+        [
+          [
+            7,
+            1
+          ],
+          [
+            8,
+            2
+          ]
+        ],
+        [
+          [
+            7,
+            2
+          ],
+          [
+            8,
+            2
+          ]
+        ],
+        [
+          [
+            7,
+            3
+          ],
+          [
+            8,
+            2
+          ]
+        ],
+        [
+          [
+            7,
+            4
+          ],
+          [
+            8,
+            2
+          ]
+        ],
+        [
+          [
+            7,
+            5
+          ],
+          [
+            8,
+            2
+          ]
+        ],
+        [
+          [
+            7,
+            6
+          ],
+          [
+            8,
+            2
+          ]
+        ],
+        [
+          [
+            7,
+            7
+          ],
+          [
+            8,
+            2
+          ]
+        ],
+        [
+          [
+            7,
+            8
+          ],
+          [
+            8,
+            2
+          ]
+        ],
+        [
+          [
+            7,
+            9
+          ],
+          [
+            8,
+            2
+          ]
+        ],
+        [
+          [
+            7,
+            10
+          ],
+          [
+            8,
+            2
+          ]
+        ],
+        [
+          [
+            8,
+            1
+          ],
+          [
+            8,
+            2
+          ]
+        ],
+        [
+          [
+            8,
+            2
+          ],
+          [
+            9,
+            1
+          ]
+        ],
+        [
+          [
+            8,
+            2
+          ],
+          [
+            9,
+            3
+          ]
+        ],
+        [
+          [
+            8,
+            2
+          ],
+          [
+            9,
+            4
+          ]
+        ],
+        [
+          [
+            8,
+            2
+          ],
+          [
+            9,
+            5
+          ]
+        ],
+        [
+          [
+            8,
+            2
+          ],
+          [
+            9,
+            6
+          ]
+        ],
+        [
+          [
+            8,
+            2
+          ],
+          [
+            9,
+            7
+          ]
+        ],
+        [
+          [
+            8,
+            2
+          ],
+          [
+            9,
+            8
+          ]
+        ],
+        [
+          [
+            8,
+            2
+          ],
+          [
+            9,
+            9
+          ]
+        ],
+        [
+          [
+            8,
+            2
+          ],
+          [
+            9,
+            10
+          ]
+        ],
+        [
+          [
+            8,
+            2
+          ],
+          [
+            10,
+            9
+          ]
+        ]
+      ],
+      "all_three": [
+        [
+          [
+            8,
+            2
+          ],
+          [
+            9,
+            2
+          ]
+        ]
+      ]
+    }
+  },
+  "full_1024_checks": [
+    {
+      "implementation": "paper_control",
+      "unique_outputs": 1024,
+      "agrees_with_circuit": 512
+    },
+    {
+      "implementation": "single_flip_82",
+      "unique_outputs": 1024,
+      "agrees_with_circuit": 512
+    },
+    {
+      "implementation": "double_flip_82_92",
+      "unique_outputs": 1024,
+      "agrees_with_circuit": 1024
+    },
+    {
+      "implementation": "table3_reconstruction",
+      "unique_outputs": 1024,
+      "agrees_with_circuit": 1024
+    }
+  ],
+  "table3_matches_by_implementation": {
+    "paper_control": 14,
+    "figure18": 16,
+    "table3_reconstruction": 16,
+    "single_flip_82": 14,
+    "double_flip_82_92": 16
+  }
+}

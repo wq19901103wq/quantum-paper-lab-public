@@ -1,0 +1,242 @@
+{
+  "source": "quant-ph/0702139v1, ppd3.eps via archived vertices.csv",
+  "input_sha256": "d1f43e4e63f7df248ee22c7dbce87a5138058631571d3577efae0e021867dda3",
+  "points": 588,
+  "training_steps": 0,
+  "fixed_parameters": {
+    "theta_degrees": [
+      1.5,
+      3.9
+    ],
+    "T": 0.123,
+    "eta": 0.998,
+    "xi": 0.988,
+    "zeta": 0.99,
+    "length_m": 0.5,
+    "frequency_hz": 1000000.0,
+    "c_m_s": 299792458,
+    "loss": "0.00249+0.00222*x"
+  },
+  "diagnostic_only": true,
+  "tolerance_db": 0.04725339633786178,
+  "numerical_k_absolute_tolerance": 1e-10,
+  "modes": {
+    "circuit": {
+      "intervals": [
+        [
+          6.255703623409064,
+          6.298134024210194
+        ]
+      ],
+      "contains_1": false,
+      "contains_2pi": true,
+      "max_point_components": 2,
+      "empty_intersection_witness": [],
+      "boundaries": [
+        {
+          "side": "lower",
+          "k": 6.255703623409064,
+          "limiting_vertex": {
+            "condition": "lower",
+            "k": 6.255703623409064,
+            "series": "3.9_s",
+            "line": 2071,
+            "x": 0.9913344887348353,
+            "paper": -1.4754873006497338,
+            "calculated": -1.428233904311872,
+            "delta": 0.04725339633786185,
+            "tolerance": 0.04725339633786178,
+            "within": false
+          },
+          "independent_bisection_bracket": [
+            6.255703623408301,
+            6.255703623409064
+          ],
+          "max_excess_db": 6.938893903907228e-17,
+          "inside": {
+            "count": 588,
+            "within": 588,
+            "worst": {
+              "condition": "lower",
+              "k": 6.255703723409065,
+              "series": "3.9_s",
+              "line": 2071,
+              "x": 0.9913344887348353,
+              "paper": -1.4754873006497338,
+              "calculated": -1.428234024731514,
+              "delta": 0.04725327591821982,
+              "tolerance": 0.04725339633786178,
+              "within": true
+            }
+          },
+          "outside": {
+            "count": 588,
+            "within": 587,
+            "worst": {
+              "condition": "lower",
+              "k": 6.255703523409064,
+              "series": "3.9_s",
+              "line": 2071,
+              "x": 0.9913344887348353,
+              "paper": -1.4754873006497338,
+              "calculated": -1.4282337838922272,
+              "delta": 0.04725351675750655,
+              "tolerance": 0.04725339633786178,
+              "within": false
+            }
+          }
+        },
+        {
+          "side": "upper",
+          "k": 6.298134024210194,
+          "limiting_vertex": {
+            "condition": "upper",
+            "k": 6.298134024210194,
+            "series": "3.9_a",
+            "line": 2381,
+            "x": 0.9484402079722704,
+            "paper": 20.771411695215594,
+            "calculated": 20.724158298877732,
+            "delta": -0.04725339633786163,
+            "tolerance": 0.04725339633786178,
+            "within": true
+          },
+          "independent_bisection_bracket": [
+            6.298134024209431,
+            6.298134024210194
+          ],
+          "max_excess_db": -1.5265566588595902e-16,
+          "inside": {
+            "count": 588,
+            "within": 588,
+            "worst": {
+              "condition": "upper",
+              "k": 6.298133924210194,
+              "series": "3.9_a",
+              "line": 2381,
+              "x": 0.9484402079722704,
+              "paper": 20.771411695215594,
+              "calculated": 20.724158423414806,
+              "delta": -0.047253271800787644,
+              "tolerance": 0.04725339633786178,
+              "within": true
+            }
+          },
+          "outside": {
+            "count": 588,
+            "within": 587,
+            "worst": {
+              "condition": "upper",
+              "k": 6.298134124210194,
+              "series": "3.9_a",
+              "line": 2381,
+              "x": 0.9484402079722704,
+              "paper": 20.771411695215594,
+              "calculated": 20.724158174340662,
+              "delta": -0.047253520874932065,
+              "tolerance": 0.04725339633786178,
+              "within": false
+            }
+          }
+        }
+      ],
+      "original_conditions": {
+        "printed": {
+          "count": 588,
+          "within": 78,
+          "worst": {
+            "condition": "circuit/printed",
+            "k": 1.0,
+            "series": "1.5_a",
+            "line": 1744,
+            "x": 1.0,
+            "paper": 21.414057885410514,
+            "calculated": 37.32967309213408,
+            "delta": 15.915615206723565,
+            "tolerance": 0.04725339633786178,
+            "within": false
+          }
+        },
+        "angular": {
+          "count": 588,
+          "within": 588,
+          "worst": {
+            "condition": "circuit/angular",
+            "k": 6.283185307179586,
+            "series": "3.9_a",
+            "line": 2381,
+            "x": 0.9484402079722704,
+            "paper": 20.771411695215594,
+            "calculated": 20.74279350035485,
+            "delta": -0.02861819486074424,
+            "tolerance": 0.04725339633786178,
+            "within": true
+          }
+        }
+      }
+    },
+    "no_circuit": {
+      "intervals": [],
+      "contains_1": false,
+      "contains_2pi": false,
+      "max_point_components": 2,
+      "empty_intersection_witness": [
+        {
+          "series": "1.5_s",
+          "line": 1566,
+          "intervals": [
+            [
+              6.112187124532125,
+              8.075335440021933
+            ]
+          ]
+        },
+        {
+          "series": "1.5_s",
+          "line": 1602,
+          "intervals": [
+            [
+              8.132977527971036,
+              9.108363571351715
+            ]
+          ]
+        }
+      ],
+      "boundaries": [],
+      "original_conditions": {
+        "printed": {
+          "count": 588,
+          "within": 59,
+          "worst": {
+            "condition": "no_circuit/printed",
+            "k": 1.0,
+            "series": "1.5_a",
+            "line": 1744,
+            "x": 1.0,
+            "paper": 21.414057885410514,
+            "calculated": 37.358930798605,
+            "delta": 15.944872913194487,
+            "tolerance": 0.04725339633786178,
+            "within": false
+          }
+        },
+        "angular": {
+          "count": 588,
+          "within": 416,
+          "worst": {
+            "condition": "no_circuit/angular",
+            "k": 6.283185307179586,
+            "series": "1.5_s",
+            "line": 1612,
+            "x": 0.7699306759098787,
+            "paper": -9.130537507383343,
+            "calculated": -9.347009549249783,
+            "delta": -0.21647204186644053,
+            "tolerance": 0.04725339633786178,
+            "within": false
+          }
+        }
+      }
+    }
+  }
+}

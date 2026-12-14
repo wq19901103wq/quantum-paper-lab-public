@@ -54,7 +54,7 @@ def levels(ops, excitation):
     return [(float(g.mean()), len(g)) for g in groups]
 
 
-def stationary(ops, x, g, kappa, gamma, split=0., trap=0.):
+def stationary(ops, x, g, kappa, gamma, split=0., trap=0., *, refine=False):
     """Solve the trace-constrained master equation in the probe frame (MHz)."""
     n, m, e, z, y, v, a, b, ds = ops
     beta = np.array([-.15, -.14, -.10, -.03, .06, .18])
@@ -88,6 +88,15 @@ def stationary(ops, x, g, kappa, gamma, split=0., trap=0.):
         solution, info = gmres(matrix, rhs, M=pre, rtol=2e-14, maxiter=10, restart=40)
         if info:
             raise ArithmeticError(f"GMRES did not converge: {info}")
+
+        if refine:
+            # Correct the original linear system, keeping its trace constraint.
+            residual = rhs - matrix @ solution
+            correction, info = gmres(matrix, residual, M=pre, rtol=1e-5,
+                                     maxiter=10, restart=40)
+            if info:
+                raise ArithmeticError(f"GMRES correction failed: {info}")
+            solution += correction
 
     vec = np.zeros(len(n)**2, complex)
     vec[keep] = solution

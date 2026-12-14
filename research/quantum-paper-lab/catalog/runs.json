@@ -2302,6 +2302,76 @@
       "metrics_path": "directions/control/results/broadband-grid-20261215/metrics.json",
       "run_path": "directions/control/results/broadband-grid-20261215/run.json",
       "paper_reproduced": false
+    },
+    {
+      "id": "qec-bdsw-symplectic",
+      "direction": "qec",
+      "title": "五对纠错的交换关系",
+      "summary": "原矩阵有六对列违反交换关系。只有同时翻转第 2 列第 8、9 行才能在两格内恢复辛条件、吻合表 3 和图 18 的全部 1,024 个输入。",
+      "limitations": "改动只用于定位差异，未确认作者勘误，原矩阵仍为主对照。",
+      "metrics_path": "directions/qec/results/bdsw-symplectic-20261215/metrics.json",
+      "run_path": "directions/qec/results/bdsw-symplectic-20261215/run.json",
+      "paper_reproduced": false
+    },
+    {
+      "id": "control-takeno-frequency",
+      "direction": "control",
+      "title": "压缩光谱的频率单位",
+      "summary": "计入电噪时，允许系数约为 6.25570 至 6.29813。用 2π 时 588 点全过，用 1 时通过 78 点。",
+      "limitations": "去掉电噪后没有共同可行值。结论限于固定相角与原损耗模型，尚不能确认作者采用的单位。",
+      "metrics_path": "directions/control/results/takeno-frequency-20261215/metrics.json",
+      "run_path": "directions/control/results/takeno-frequency-20261215/run.json",
+      "paper_reproduced": false
+    },
+    {
+      "id": "control-dense-bounds",
+      "direction": "control",
+      "title": "密集编码的容量交点",
+      "summary": "理想计数交点为 1.883485762，比原文 1.884 低 0.000514238，超出容差约 0.000014238。另五项通过。",
+      "limitations": "三个计数读数要由同一近似交点得到，容量残差至少为 4.49×10⁻⁶ nat/次。原求根顺序不明。",
+      "metrics_path": "directions/control/results/dense-bounds-20261215/metrics.json",
+      "run_path": "directions/control/results/dense-bounds-20261215/run.json",
+      "paper_reproduced": false
+    },
+    {
+      "id": "qec-zen-fault-orders",
+      "direction": "qec",
+      "title": "图 9b 的故障阶数",
+      "summary": "稳定子测量方法通过 20/20 点，flag 电路通过 13/20 点。两种方法均从双门故障开始出现逻辑失败。",
+      "limitations": "低噪声倍率为 4.3023，低于原定 4.5 下限。缩减高阶失败仅为本地诊断。",
+      "metrics_path": "directions/qec/results/zen-fault-orders-20261215/metrics.json",
+      "run_path": "directions/qec/results/zen-fault-orders-20261215/run.json",
+      "paper_reproduced": false
+    },
+    {
+      "id": "qec-colmenarez-bridge",
+      "direction": "qec",
+      "title": "表面码图 5a 的桥接位噪声",
+      "summary": "旋转 UEA 的原电路有 4/67 点达标。按整次试验选择电路，额外噪声分支至少要占 97.40% 才能覆盖 67 个可读点。",
+      "limitations": "混合区间只针对两组既有计数。作者作图电路和另 8 个点仍无法确定。",
+      "metrics_path": "directions/qec/results/colmenarez-bridge-20261215/metrics.json",
+      "run_path": "directions/qec/results/colmenarez-bridge-20261215/run.json",
+      "paper_reproduced": false
+    },
+    {
+      "id": "control-fujii-delay-weight",
+      "direction": "control",
+      "title": "储备池容量的零延迟项",
+      "summary": "按原定义 12 条曲线仅 1 条达标。仅算过去的延迟时有 2 条达标，仍没有能统一解释所有曲线的权重。",
+      "limitations": "权重变化是诊断，保留原仿真数据和判定。原图耦合与输入实例仍未确认。",
+      "metrics_path": "directions/control/results/fujii-delay-20261215/metrics.json",
+      "run_path": "directions/control/results/fujii-delay-20261215/run.json",
+      "paper_reproduced": false
+    },
+    {
+      "id": "control-birnbaum-ideal",
+      "direction": "control",
+      "title": "强耦合下的交叉偏振频谱",
+      "summary": "补充图 1 红色透射曲线 291/291 点达标，零延迟关联曲线为 496/504。",
+      "limitations": "关联曲线两侧外翼各有 4 点超差。未覆盖同偏振频谱与时延。",
+      "metrics_path": "directions/control/results/birnbaum-ideal-20261215/metrics.json",
+      "run_path": "directions/control/results/birnbaum-ideal-20261215/run.json",
+      "paper_reproduced": false
     }
   ]
 }

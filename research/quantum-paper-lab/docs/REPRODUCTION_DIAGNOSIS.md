@@ -64,6 +64,34 @@
 
 读阈值带宽须先检查两个交点是否都落在图域内，三项超出图域，保留为空。以最后达标采样为规则，求各读数允许的步长区间并取交集。初次测试把限制下端的泵浦写为图 5 的 0.1，代回边界发现实际为 1，已修正测试，区间不变。[原文对照](../directions/control/BROADBAND_GRID_COMPARISON.md) · [逐项结果](../directions/control/results/broadband-grid-20261215/comparison.csv)
 
+## 五对纠错的交换关系
+
+矩阵可逆、测量可区分与保持 Pauli 交换关系是三个条件。原矩阵可逆却违反六对交换关系。初表误写其余 64 个只恢复测量的双格候选均涉及第 8 行第 2 列。保存候选坐标后找到例外 (4,2) 与 (8,1)，已改表并加入测试。对角全零只能说明交错性，非退化性另由矩阵可逆性保证。[原文对照](../directions/qec/BDSW_SYMPLECTIC_COMPARISON.md) · [逐项结果](../directions/qec/results/bdsw-symplectic-20261215/comparison.csv)
+
+## 压缩光谱的频率单位
+
+相位混合使压缩支不一定单调。对上、下容差边界各求全部非负实根，逐段代回，保留孤立切点再求交。无电噪时，原图第 1566 与 1602 行的两个点已给出不相交区间。含电噪时，两端都可用独立二分复核。[原文对照](../directions/control/TAKENO_FREQUENCY_COMPARISON.md) · [逐项结果](../directions/control/results/takeno-frequency-20261215/comparison.csv)
+
+## 密集编码的容量交点
+
+先用导数符号证明正根唯一，再用有余项上界的对数区间判根。将光子数、压缩参数和 dB 的舍入区间都映回同一个未舍入的光子数。共同区间从 1.8835 开始，严格高于真根。零拍交点 n=1 仍按原 10⁻⁹ 容差核对，并且满足精确等式。[原文对照](../directions/control/DENSE_BOUNDS_COMPARISON.md) · [逐项结果](../directions/control/results/dense-bounds-20261215/comparison.csv)
+
+## 图 9b 的故障阶数
+
+删去全部三门及以上失败只能使 7 个超差点中的 3 个达标。此前据此排除了高阶贡献，漏掉了过度修正的可能。固定接受率并反解所有保留比例，发现保留约 79% 至 83% 时 20 个点可同时达标。这个比例没有对应的已知物理实现。另将报告中的恢复操作改为根据 Z 综合征进行 X 恢复，与实际查表一致。[原文对照](../directions/qec/ZEN_FAULT_ORDERS_COMPARISON.md) · [逐项结果](../directions/qec/results/zen-fault-orders-20261215/comparison.csv)
+
+## 表面码图 5a 的桥接位噪声
+
+原容差用的是图中错误率，故改变试验混合比例时可保持同一容差。逐点核对原始计数和误差棒后再对各码距求交。混合的是整次试验，并且沿用各自解码器，不能推成每个桥接门的额外错误概率。[原文对照](../directions/qec/COLMENAREZ_BRIDGE_COMPARISON.md) · [逐项结果](../directions/qec/results/colmenarez-bridge-20261215/comparison.csv)
+
+## 储备池容量的零延迟项
+
+逐实例扣除当步项，再按权重加回。均值为一次式，配对均值的方差为含协方差的二次式。逐点判据平方后，须用原不等式复核根和各区间。STM 的 V=5 要求权重至少约 0.813，PC 的 V=2 则至多约 0.119，两个条件无法同时满足。[原文对照](../directions/control/FUJII_DELAY_COMPARISON.md) · [逐项结果](../directions/control/results/fujii-delay-20261215/comparison.csv)
+
+## 强耦合下的交叉偏振频谱
+
+弱信号处即使主方程残差很小，也要单独检查密度矩阵。四阶截断的三个点厄米性误差超过 10⁻⁹。保留初始结果，用原方程残差再解一次带迹约束的方程，三处误差均降到 6×10⁻¹² 以下。归一化关联的分母是平均光子数的平方，透射吻合不能保证关联吻合。[原文对照](../directions/control/BIRNBAUM_IDEAL_COMPARISON.md) · [逐项结果](../directions/control/results/birnbaum-ideal-20261215/comparison.csv)
+
 ## 只有一条噪声曲线偏离时，怎样查公式
 
 [干涉仪图 4](../directions/control/QND_OPTICS_COMPARISON.md)的纵轴是相对于固定参考频率的振幅。把当地 SQL 换算为 γ 处的 SQL 后，五条实线 195 点全部达标。固定角虚线在最低点附近接近原图，在两侧却系统偏高。将式 (52) 的双曲函数改写为压缩和反压缩两个方向上的方差投影，101 点结果一致，仍有 87 点超差。应保留这条差异。计算滤波参数时，初稿注释混淆了失谐的单位，已按式中各腔自身半宽更正。用两个边带的相位还原角度，按模 π 计算的最大差小于 10⁻¹⁵ rad。[分曲线结果](../directions/control/results/qnd-optics-20261215/metrics.json)
