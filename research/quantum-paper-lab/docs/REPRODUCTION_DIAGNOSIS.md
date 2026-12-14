@@ -8,6 +8,18 @@
 
 ![论文与本地指标差得很远时，先查哪里？ 物理模型与可见信息，逐项比较动力学、噪声和策略输入 → 方法及预算，核对原训练、基线、初值和停止规则 → 同口径计分，按原文主指标与选模规则重读结果 → 回到具体运行，用配置、轨迹和失败例定位仍未解释的差异。](assets/guide-reproduction-diagnosis.svg)
 
+## Birnbaum 等补充图 1 的同偏振频谱
+
+切换驱动后重新推导宇称，逐项检查跃迁算符，再在小截断下与全空间结果比较。虚线按路径取点，接缝去重后关联仍达标，透射仍有 27 点超差。峰顶最大误差超过两个半线宽，增加截断时数值变化远小于偏差，峰形的差异仍待解释。[原文对照](../directions/control/BIRNBAUM_ZZ_COMPARISON.md) · [逐项结果](../directions/control/results/birnbaum-zz-20261215/comparison.csv)
+
+## Fujii 与 Nakajima 表 I 的六比特储备池
+
+NARMA 目标用原信号递推，只对注入的量子态另作缩放。按式 (A1) 印刷上下限代入正文长度会得到空区间，本次按文字取最后 1000 步。N5 线性基线用标量递推和中心化回归仍超差，量子分块传播与完整密度矩阵在短序列上一致。误差排序吻合仍不能说明找到了原表所用实例。[原文对照](../directions/control/FUJII_NARMA_COMPARISON.md) · [逐项结果](../directions/control/results/fujii-narma-20261215/comparison.csv)
+
+## Hu 等 BB72 解码的相邻噪声点
+
+首次采样停在第一流，日志显示 OpenMP 无法建立共享内存。换到支持共享内存的环境后，同配置八流跑完。按流重抽，分别计算同种子配对和独立抽样的斜率区间。两个区间都覆盖作者斜率，但相邻两点都偏高。作差会抵消部分共同偏移，应同时列出逐点偏差。[原文对照](../directions/qec/GRAPHQEC_NEIGHBOR_COMPARISON.md) · [逐项结果](../directions/qec/results/graphqec-neighbor-20261215/comparison.csv)
+
 ## 表 I 高精度复算
 
 相邻有效数字的间隔在十进制整次幂处改变。初稿把一位有效数字 1 的舍入下界写成 0.5，检查前一个可表示数 0.9 后改为 0.95。用有理数核算 AA 的成本和误差，在输入错误率 0.0099 处两项分别偏低和偏高。利用单调性，可排除不作中间舍入时同一个输入错误率同时满足两项的可能。[原文对照](../directions/qec/MEK_PRECISION_COMPARISON.md) · [逐项结果](../directions/qec/results/mek-precision-20261215/comparison.csv)

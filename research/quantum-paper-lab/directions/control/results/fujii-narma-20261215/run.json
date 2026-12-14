@@ -1,0 +1,39 @@
+{
+  "experiment": {
+    "id": "control-fujii-narma",
+    "direction": "control",
+    "script": "scripts/fujii_narma.py"
+  },
+  "status": "passed",
+  "paper_reproduced": false,
+  "exit_code": 0,
+  "elapsed_seconds": 2.6876163750421256,
+  "command": [
+    "python3",
+    "-B",
+    "scripts/fujii_narma.py",
+    "--output",
+    "results/fujii-narma-20261215/metrics.json"
+  ],
+  "additional_commands": [],
+  "timestamp_utc": "2026-12-14T21:55:29.357774+00:00",
+  "environment": {
+    "python": "3.11.15",
+    "machine": "arm64",
+    "packages": {
+      "numpy": "1.26.4",
+      "scipy": "1.12.0"
+    },
+    "OPENBLAS_NUM_THREADS": "1",
+    "VECLIB_MAXIMUM_THREADS": "1",
+    "OMP_NUM_THREADS": "1",
+    "MKL_NUM_THREADS": "1"
+  },
+  "sha256": {
+    "results/fujii-narma-20261215/comparison.csv": "d112513937c8ae33ad50e72810efb42b7e53d2791ab6b9818abd93796db88714",
+    "results/fujii-narma-20261215/metrics.json": "e53d2ae4e8584eb2c7c01fde993eee79c4b3568362b51ecd925b06c57e07f004",
+    "results/fujii-narma-20261215/protocol.md": "7fa10985ecbfede8463f369ed236574af93a4f605c0976a3ac4454df7a07c0a2",
+    "scripts/fujii_narma.py": "01904cd9bb7f9384c716f7b6200ad888be943f4c55b010fec3d46ad383f1aa68",
+    "tests/test_fujii_narma.py": "ce51627d0faad9823721521b745c8b96b585bbd69b1bde821bab477e7ab9962a"
+  }
+}

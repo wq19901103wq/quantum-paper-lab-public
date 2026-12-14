@@ -1,0 +1,94 @@
+{
+  "paper_reproduced": false,
+  "records": [
+    {
+      "p": 0.005,
+      "shots": 80000,
+      "author_per_round": 0.006646518870959517,
+      "local_per_round": 0.007096570966315385,
+      "difference": 0.00045005209535586843,
+      "local_se": 9.188369975735138e-05,
+      "author_se_min": 8.454168535165076e-05,
+      "author_se_max": 0.00011605453704629299,
+      "narrow_3se": 0.0003745786934527504,
+      "wide_3se": 0.00044407367480087844,
+      "verdict": "outside",
+      "author_failed_qubits": 37034,
+      "failed_qubits": 39453,
+      "bit_count_difference": 2419,
+      "author_failed_shots": 6116,
+      "failed_shots": 6486,
+      "block_count_difference": 370,
+      "author_block_rate": 0.07645,
+      "local_block_rate": 0.081075,
+      "block_rate_difference": 0.004625,
+      "local_bootstrap_low": 0.006929259338803839,
+      "local_bootstrap_high": 0.0072751883459094,
+      "author_csv_line": 10,
+      "paper_table1_center": 0.00665,
+      "paper_table1_difference": 0.00044657096631538565,
+      "paper_reproduced": false
+    },
+    {
+      "p": 0.0055,
+      "shots": 80000,
+      "author_per_round": 0.010003523067172837,
+      "local_per_round": 0.0106811848739356,
+      "difference": 0.0006776618067627638,
+      "local_se": 0.00011353925565444763,
+      "author_se_min": 0.00010441277220131555,
+      "author_se_max": 0.00014457402309605156,
+      "narrow_3se": 0.0004627512357195478,
+      "wide_3se": 0.00055148462948544,
+      "verdict": "outside",
+      "author_failed_qubits": 54814,
+      "failed_qubits": 58330,
+      "bit_count_difference": 3516,
+      "author_failed_shots": 9036,
+      "failed_shots": 9594,
+      "block_count_difference": 558,
+      "author_block_rate": 0.11295,
+      "local_block_rate": 0.119925,
+      "block_rate_difference": 0.006975,
+      "local_bootstrap_low": 0.010512487673111692,
+      "local_bootstrap_high": 0.010839712006763036,
+      "author_csv_line": 11,
+      "paper_table1_center": null,
+      "paper_table1_difference": null,
+      "paper_reproduced": false
+    }
+  ],
+  "source_csv_sha256": "b1cab7acaafb7eb2b128b566cd14d606c5185910c4380b2f17e97974e40028b5",
+  "inputs": {
+    "commit": "51c40743d9cb83a468c4512e34752ea807f1ce21",
+    "stim": "1.15.0",
+    "ldpc": "2.3.6"
+  },
+  "bootstrap": {
+    "unit": "whole 10000-shot stream",
+    "streams": 8,
+    "multisets": 6435,
+    "ordered_resamples": 16777216,
+    "seed_for_sampling_tests": 250219971,
+    "quantile": "inverse weighted CDF at .025 and .975",
+    "scope": "local sampling only; no author uncertainty inferred"
+  },
+  "slope": {
+    "local": 7.169227815240431,
+    "author_csv": 6.71400839242664,
+    "difference": 0.4552194228137907,
+    "paired_interval": [
+      6.6063982404374055,
+      7.63481284839318
+    ],
+    "independent_interval": [
+      6.6818174477150105,
+      7.634783347891583
+    ],
+    "scope": "same-seed pairing is an assumption, not proof of identical noise"
+  },
+  "limitations": [
+    "This comparison reads saved BP+OSD counts. Table 1 only covers p=.005.",
+    "Pointwise verdict unchanged; bootstrap is descriptive."
+  ]
+}

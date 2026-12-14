@@ -301,7 +301,7 @@
       ],
       "author_code_status": "author_inference_run",
       "reusable_part": "作者模型、权重、电路及 BP+OSD；CPU 推理移植和原公式对照见 directions/qec/GRAPHQEC_COMPARISON.md。",
-      "missing_conditions": "五个 BP+OSD 噪声点分别达到发布表的 8 万次样本量。没有复原按失败数和分布式时间同步停止的过程。其余基线点和全部神经网络点仍为小样本，其他码族、原预算训练和 CUDA 对照未完成。",
+      "missing_conditions": "六个 BP+OSD 噪声点分别达到发布表的 8 万次样本量。没有复原按失败数和分布式时间同步停止的过程。其余基线点和全部神经网络点仍为小样本，其他码族、原预算训练和 CUDA 对照未完成。锁定版主种子下相邻两点均超差，斜率区间只反映本地抽样波动。",
       "comparison_notes": "surface/color/QLDPC 分开记录逻辑错误率和批次延迟，不能跨噪声模型直接排名。",
       "sources": [
         {
@@ -341,12 +341,14 @@
         "qec-graphqec",
         "qec-graphqec-comparison",
         "qec-graphqec-bposd-budget",
-        "qec-graphqec-band"
+        "qec-graphqec-band",
+        "qec-graphqec-neighbor"
       ],
-      "implementation_summary": "BB72 的作者神经模型与传统 BP+OSD 在 14 个噪声点各完成 1,024 shots。BP+OSD 在 p=0.0075 按原表 80,000 次采样重跑，差 +0.04346272 个百分点。新增 48 万次采样。三个低噪声点均在预定范围内。表 1 的每逻辑位每轮错误率为 0.665%，本次为 0.708296%，按作者锁定版本为 0.709657%。",
+      "implementation_summary": "BB72 的作者神经模型与传统 BP+OSD 在 14 个噪声点各完成 1,024 shots。BP+OSD 在 p=0.0075 按原表 80,000 次采样重跑，差 +0.04346272 个百分点。新增 48 万次采样。三个低噪声点均在预定范围内。表 1 的每逻辑位每轮错误率为 0.665%，本次为 0.708296%，按作者锁定版本为 0.709657%。物理错误率 0.55% 时，每逻辑位每轮错误率从作者数据的 1.000352% 变为本次的 1.068118%，高 0.067766 个百分点。",
       "document_ids": [
         "graphqec-comparison",
-        "graphqec-band-comparison"
+        "graphqec-band-comparison",
+        "graphqec-neighbor-comparison"
       ]
     },
     {
@@ -3938,7 +3940,7 @@
       "code": [],
       "author_code_status": "not_confirmed",
       "reusable_part": "按第 II、III 节构造自旋演化和线性读出，用第 IV 节的训练预算、去偏和求和公式计算短时记忆与奇偶校验容量。矢量原图可读取均值和标准差。",
-      "missing_conditions": "未取得作者图 5 的作图程序、逐实例耦合和输入及伪逆截断值。其他主要任务尚未完成。权重变化是诊断，保留原仿真数据和判定。原图耦合与输入实例仍未确认。",
+      "missing_conditions": "未取得作者图 5 的作图程序、逐实例耦合和输入及伪逆截断值。其他主要任务尚未完成。权重变化是诊断，保留原仿真数据和判定。原图耦合与输入实例仍未确认。表 I 实例未取得，式 (A1) 的测试区间按文字说明取最后 1000 步。",
       "comparison_notes": "图 5 左栏 3/14 条曲线达到预定精度，其中两条为线性基线。右栏短时记忆峰位符合 4/5 档耦合，按正文求和的总容量曲线通过 0/10。缺少作者逐实例数据，热图数值由颜色反推。同条件下中栏和右栏的读数有差异。",
       "sources": [
         {
@@ -3959,15 +3961,17 @@
       "document_ids": [
         "fujii-reservoir-comparison",
         "fujii-middle-comparison",
-        "fujii-delay-comparison"
+        "fujii-delay-comparison",
+        "fujii-narma-comparison"
       ],
       "experiments": [
         "control-fujii-delay",
         "control-fujii-capacity-sweep",
         "control-fujii-middle",
-        "control-fujii-delay-weight"
+        "control-fujii-delay-weight",
+        "control-fujii-narma"
       ],
-      "implementation_summary": "独立仿真图 5 左右两栏，对照 537 个均值。左栏两条基线和一条量子曲线达到精度。右栏五档耦合中四档重现短时记忆峰位，十条总容量曲线尚有数值差距。短时记忆达标 54/66 点，奇偶校验达标 14/66 点。仅 V = 5 的短时记忆整线达标。按原定义 12 条曲线仅 1 条达标。仅算过去的延迟时有 2 条达标，仍没有能统一解释所有曲线的权重。"
+      "implementation_summary": "独立仿真图 5 左右两栏，对照 537 个均值。左栏两条基线和一条量子曲线达到精度。右栏五档耦合中四档重现短时记忆峰位，十条总容量曲线尚有数值差距。短时记忆达标 54/66 点，奇偶校验达标 14/66 点。仅 V = 5 的短时记忆整线达标。按原定义 12 条曲线仅 1 条达标。仅算过去的延迟时有 2 条达标，仍没有能统一解释所有曲线的权重。表 I 的 25 项 NMSE 有 5 项达标，线性基线 4/5、量子读出 1/20。五个任务均重现增加虚拟节点时误差逐档下降。"
     },
     {
       "id": "arxiv:quant-ph/0403025",
@@ -4204,7 +4208,7 @@
       ],
       "author_code_status": "not_confirmed",
       "reusable_part": "先按总激发数和简并度核对能谱，再分开检查平均光子数和二阶阶乘矩的截断收敛。",
-      "missing_conditions": "未确认作者实际采用的各偏振截断和稳态求解程序。关联曲线两侧外翼各有 4 点超差。未覆盖同偏振频谱与时延。泊松背景只用于排查，零背景原判定不变。未覆盖同偏振频谱与时延。",
+      "missing_conditions": "未确认作者实际采用的各偏振截断和稳态求解程序。红色关联曲线两侧外翼各有 4 点超差。泊松背景只用于排查，零背景原判定不变。黑色虚线的透射峰偏差尚未解释，未覆盖非零时延。",
       "comparison_notes": "[能谱和稳态对照](BIRNBAUM_BLOCKADE_COMPARISON.md)保留简并、双折射和光阱修正、理想强耦合三组，另列跨论文截断诊断。",
       "sources": [
         {
@@ -4226,14 +4230,16 @@
         "kimble-blockade-experiment-2005",
         "birnbaum-blockade-comparison",
         "birnbaum-ideal-comparison",
-        "birnbaum-wings-comparison"
+        "birnbaum-wings-comparison",
+        "birnbaum-zz-comparison"
       ],
       "experiments": [
         "control-birnbaum-blockade",
         "control-birnbaum-ideal",
-        "control-birnbaum-wings"
+        "control-birnbaum-wings",
+        "control-birnbaum-zz"
       ],
-      "implementation_summary": "部分复现。表 I 能谱和简并度吻合，四个零延迟关联点通过三个，双折射和光阱修正的方向不符。补充图 1 红色透射曲线 291/291 点达标，零延迟关联曲线为 496/504。原图 8 个外翼超差点中，4 点可用共同背景解释，其余 4 点偏差方向相反。全部 8 点的共同可行区间为空。",
+      "implementation_summary": "部分复现。表 I 能谱和简并度吻合，四个零延迟关联点通过三个，双折射和光阱修正的方向不符。补充图 1 红色透射曲线 291/291 点达标，零延迟关联曲线为 496/504。原图 8 个外翼超差点中，4 点可用共同背景解释，其余 4 点偏差方向相反。全部 8 点的共同可行区间为空。同偏振零延迟关联整线 386/386 点达标。透射通过 317/344，27 个超差点均在两处共振峰附近。",
       "reproduction_validation": {
         "paper_version": "Nature 436, 87–90 (2005)，正式版图 2 与四页补充材料",
         "data_split": "固定原子稳态，无训练与选模，按指定失谐取值。",

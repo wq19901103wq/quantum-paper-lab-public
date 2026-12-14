@@ -3770,6 +3770,38 @@
       "topic_ids": [
         "imaging-readout"
       ]
+    },
+    {
+      "id": "birnbaum-zz-comparison",
+      "path": "directions/control/BIRNBAUM_ZZ_COMPARISON.md",
+      "title": "Birnbaum 等补充图 1 的同偏振频谱",
+      "category": "implementation",
+      "summary": "沿用双偏振腔的稳态模型，改用 z 驱动，按半线宽对照黑色虚线的零延迟关联和透射。",
+      "topic_ids": [
+        "kimble-lab",
+        "reproduction-methods"
+      ]
+    },
+    {
+      "id": "fujii-narma-comparison",
+      "path": "directions/control/FUJII_NARMA_COMPARISON.md",
+      "title": "Fujii 与 Nakajima 表 I 的六比特储备池",
+      "category": "implementation",
+      "summary": "沿用图 5 的模型约定，按附录 A2 的叠加正弦信号比较五个 NARMA 任务、线性回归和四种虚拟节点数。",
+      "topic_ids": [
+        "quantum-machine-learning",
+        "reproduction-methods"
+      ]
+    },
+    {
+      "id": "graphqec-neighbor-comparison",
+      "path": "directions/qec/GRAPHQEC_NEIGHBOR_COMPARISON.md",
+      "title": "Hu 等 BB72 解码的相邻噪声点",
+      "category": "implementation",
+      "summary": "按作者锁定版本在 p=0.0055 增加 8 万次 BP+OSD 采样，并与 p=0.005 比较逐点偏差和斜率。",
+      "topic_ids": [
+        "neural-decoding"
+      ]
     }
   ],
   "search_goal_groups": [
@@ -6722,7 +6754,8 @@
         "schuld-interference-comparison",
         "fujii-reservoir-comparison",
         "fujii-middle-comparison",
-        "fujii-delay-comparison"
+        "fujii-delay-comparison",
+        "fujii-narma-comparison"
       ],
       "relations": [
         {
@@ -6744,6 +6777,11 @@
           "catalog": "runs",
           "id": "control-fujii-delay-weight",
           "reason": "用 20 个配对实例重算图 5 中栏的 132 项容量，求零延迟项权重与整线、逐点限制的共同区间。"
+        },
+        {
+          "catalog": "runs",
+          "id": "control-fujii-narma",
+          "reason": "沿用图 5 的模型约定，按附录 A2 的叠加正弦信号比较五个 NARMA 任务、线性回归和四种虚拟节点数。"
         }
       ]
     },
@@ -7103,7 +7141,8 @@
         "answer-figure-reading",
         "yan-si1000-comparison",
         "graphqec-band-comparison",
-        "cmda-faults-comparison"
+        "cmda-faults-comparison",
+        "graphqec-neighbor-comparison"
       ],
       "relations": [
         {
@@ -7230,6 +7269,11 @@
           "catalog": "runs",
           "id": "qec-cmda-faults",
           "reason": "对全部 24 位检测结果求最大似然解码表，在原有 30 万个窗口上与 MWPM 配对比较。"
+        },
+        {
+          "catalog": "runs",
+          "id": "qec-graphqec-neighbor",
+          "reason": "按作者锁定版本在 p=0.0055 增加 8 万次 BP+OSD 采样，并与 p=0.005 比较逐点偏差和斜率。"
         }
       ]
     },
@@ -8536,7 +8580,9 @@
         "bbpssw-segments-comparison",
         "mek-continuum-comparison",
         "dejmps-convergence-comparison",
-        "w-output-comparison"
+        "w-output-comparison",
+        "birnbaum-zz-comparison",
+        "fujii-narma-comparison"
       ],
       "relations": [
         {
@@ -9078,6 +9124,16 @@
           "catalog": "runs",
           "id": "control-w-output",
           "reason": "对逐投影归一的四种输出端损耗位置求混合态下界，用显式乘积态检验 2+2 分割的可达性。"
+        },
+        {
+          "catalog": "runs",
+          "id": "control-birnbaum-zz",
+          "reason": "沿用双偏振腔的稳态模型，改用 z 驱动，按半线宽对照黑色虚线的零延迟关联和透射。"
+        },
+        {
+          "catalog": "runs",
+          "id": "control-fujii-narma",
+          "reason": "沿用图 5 的模型约定，按附录 A2 的叠加正弦信号比较五个 NARMA 任务、线性回归和四种虚拟节点数。"
         }
       ]
     },
@@ -9641,7 +9697,8 @@
         "zhang-continuous-comparison",
         "cpf-joint-comparison",
         "neutral-phases-comparison",
-        "w-output-comparison"
+        "w-output-comparison",
+        "birnbaum-zz-comparison"
       ],
       "relations": [
         {
@@ -11475,6 +11532,11 @@
           "catalog": "runs",
           "id": "control-w-output",
           "reason": "对逐投影归一的四种输出端损耗位置求混合态下界，用显式乘积态检验 2+2 分割的可达性。"
+        },
+        {
+          "catalog": "runs",
+          "id": "control-birnbaum-zz",
+          "reason": "沿用双偏振腔的稳态模型，改用 z 驱动，按半线宽对照黑色虚线的零延迟关联和透射。"
         }
       ]
     },
@@ -16840,7 +16902,8 @@
         "birnbaum-blockade-comparison",
         "kimble-fulltext-status",
         "birnbaum-ideal-comparison",
-        "birnbaum-wings-comparison"
+        "birnbaum-wings-comparison",
+        "birnbaum-zz-comparison"
       ],
       "related_source_ids": [
         "kimble-author-feed",
@@ -24764,7 +24827,8 @@
       "document_ids": [
         "fujii-reservoir-comparison",
         "fujii-middle-comparison",
-        "fujii-delay-comparison"
+        "fujii-delay-comparison",
+        "fujii-narma-comparison"
       ],
       "reading_file": {
         "role": "main",

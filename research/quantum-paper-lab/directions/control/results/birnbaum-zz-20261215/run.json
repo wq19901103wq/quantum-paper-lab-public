@@ -1,0 +1,80 @@
+{
+  "experiment": {
+    "id": "control-birnbaum-zz",
+    "direction": "control",
+    "script": "scripts/birnbaum_zz.py"
+  },
+  "status": "passed",
+  "paper_reproduced": false,
+  "exit_code": 0,
+  "elapsed_seconds": 165.0,
+  "command": [
+    "python3",
+    "-B",
+    "scripts/birnbaum_zz.py",
+    "--pdf",
+    "../../references/kimble/fulltext/ev7p1-k4c06/nature03804-s1.pdf",
+    "--workers",
+    "4",
+    "--output",
+    "results/birnbaum-zz-20261215/metrics.json"
+  ],
+  "additional_commands": [
+    [
+      "python3",
+      "-B",
+      "scripts/birnbaum_zz.py",
+      "--workers",
+      "4",
+      "--output",
+      "results/birnbaum-zz-20261215/metrics.json"
+    ],
+    [
+      "python3",
+      "-B",
+      "scripts/birnbaum_zz.py",
+      "--output",
+      "results/birnbaum-zz-20261215/metrics.json",
+      "--states",
+      "results/birnbaum-zz-20261215/states.csv"
+    ],
+    [
+      "python3",
+      "-B",
+      "scripts/plot_birnbaum_ideal.py",
+      "results/birnbaum-zz-20261215/comparison.csv",
+      "results/birnbaum-zz-20261215/comparison.png",
+      "--zz"
+    ]
+  ],
+  "timestamp_utc": "2026-12-14T21:52:27Z",
+  "environment": {
+    "python": "3.11.15",
+    "machine": "arm64",
+    "packages": {
+      "numpy": "1.26.4",
+      "scipy": "1.12.0",
+      "qutip": "5.3.1",
+      "matplotlib": "3.7.2"
+    },
+    "pdf_extraction": "pdftocairo version 26.06.0",
+    "OPENBLAS_NUM_THREADS": "1",
+    "VECLIB_MAXIMUM_THREADS": "1",
+    "OMP_NUM_THREADS": "1",
+    "MKL_NUM_THREADS": "1"
+  },
+  "sha256": {
+    "results/birnbaum-zz-20261215/comparison.csv": "a058581b7e28c94680fec17fe2cad929430d1de1d0643c8bf01ba80aa6bcc214",
+    "results/birnbaum-zz-20261215/comparison.png": "0bf60845f01a900913ef3c405b32d87d15c7f3c35d86e6ca9c5384f3e23f956b",
+    "results/birnbaum-zz-20261215/metrics.json": "cc90ea300494893caa3ed0607b3c951db8bf9c6cbfadb792601aea76190f4e74",
+    "results/birnbaum-zz-20261215/protocol.md": "f9e6cfe7576be575d36d2b3c3897bf1e7cfb64cb7059e7537c27f2f9c7cd8e14",
+    "results/birnbaum-zz-20261215/reference.csv": "2bf0085584f3a3eb4aad7d02d7e80cd7d9225f1ef23f5c04e460567d087ead6e",
+    "results/birnbaum-zz-20261215/states.csv": "44dd825ef2036034450a13998c4d361da6e6a70418572deae3142432159ff9d1",
+    "scripts/birnbaum_blockade.py": "082b72b6bd61c2090b38057143f21655d217ee453c6faf5f83f89151a32eb6bb",
+    "scripts/birnbaum_ideal.py": "e6dd63eef36c2700caea247747d1f3c21a6c99ae86b88b606818613671d1fa82",
+    "scripts/birnbaum_zz.py": "c2d832595fcbc2d5244d787cf90769b41accee9daf5e02a6f98fa58c3713643a",
+    "scripts/plot_birnbaum_ideal.py": "763b80e1101eb8286a27fd58514cbee79e1ba7eb8c755bac3be3c7e783e0a50e",
+    "scripts/read_birnbaum_figures.py": "0b4e76a27ff5bccd17ede931280753b4a5d472f558bc0236c8f3cfd1c2c6322a",
+    "tests/test_birnbaum_zz.py": "a96a60d53177b008b62a53137e90525901ca5ba7ba9b28e8b4e9c0793263226b"
+  }
+}

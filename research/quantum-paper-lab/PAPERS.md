@@ -1,6 +1,6 @@
 # 逐篇实现清单
 
-共 64 篇，270 项运行记录（含本地模拟与分析）；完整复现 3 篇。
+共 64 篇，273 项运行记录（含本地模拟与分析）；完整复现 3 篇。
 
 查跨方向的论文、方法和原文，可打开 [AI × 量子计算逐篇书目](docs/AI_QUANTUM_PAPERS.md)。本表按实现登记统计。
 
@@ -12,8 +12,8 @@
 | --- | ---: | --- |
 | [原子重排](directions/rearrangement/PAPERS.md) | 10 | 45 项运行记录；完整复现 0 篇 |
 | [成像、光镊生成与读出](directions/imaging-readout/PAPERS.md) | 7 | 34 项运行记录；完整复现 0 篇 |
-| [实验控制与自动优化](directions/control/PAPERS.md) | 28 | 103 项运行记录；完整复现 1 篇 |
-| [纠错与神经解码](directions/qec/PAPERS.md) | 17 | 82 项运行记录；完整复现 2 篇 |
+| [实验控制与自动优化](directions/control/PAPERS.md) | 28 | 105 项运行记录；完整复现 1 篇 |
+| [纠错与神经解码](directions/qec/PAPERS.md) | 17 | 83 项运行记录；完整复现 2 篇 |
 | [编译与调度](directions/compilation/PAPERS.md) | 2 | 6 项运行记录；完整复现 0 篇 |
 
 状态分布：
@@ -297,3 +297,6 @@
 - [W 态图 11、12 的输出端损耗与方差下界](directions/control/results/w-output-20261215/metrics.json)：2+2 分割的 12 个最小值均可构造，其中 10 个超出原图 ±0.02。图 11 的 R=0.3 处，原图 0.227855，理论最小值 0.275，差 +0.047145。 限制：输出端四种接法均不能解释全图。原文损耗位置不明，1+3 与完全可分态的最小值尚未全部确定。
 - [Li 等图 5 的方形源重排](directions/rearrangement/results/ppm-square-20261215/metrics.json)：方形源完成数从 35/500 增至 499/500，余下 1 例原子不足。N=1024 时平均 132.31 批，原拟合 63.36，多 68.95 批。 限制：本地三阶段构造未恢复作者匹配与修正规则，单点样本量为原文的十分之一。
 - [Winklmann 等图 5 的方差与阈值联合对照](directions/imaging-readout/results/fisher-joint-20261215/metrics.json)：用本地方差预测的误差率在图 5 的 47 个可见点全部偏低。把原文拟合代入高斯尾概率公式，部分邻位占据时的漏报率 8/8 在半线宽内。联合求解时，9 和 10 e⁻ 无正解。 限制：两条近似拟合无法唯一确定空位方差。尚未确认原相机配置，读图值不能代替原始数组。
+- [Birnbaum 等补充图 1 的同偏振频谱](directions/control/results/birnbaum-zz-20261215/metrics.json)：同偏振零延迟关联整线 386/386 点达标。透射通过 317/344，27 个超差点均在两处共振峰附近。 限制：黑色虚线的透射峰偏差尚未解释，未覆盖非零时延。
+- [Fujii 与 Nakajima 表 I 的六比特储备池](directions/control/results/fujii-narma-20261215/metrics.json)：表 I 的 25 项 NMSE 有 5 项达标，线性基线 4/5、量子读出 1/20。五个任务均重现增加虚拟节点时误差逐档下降。 限制：表 I 实例未取得，式 (A1) 的测试区间按文字说明取最后 1000 步。
+- [Hu 等 BB72 解码的相邻噪声点](directions/qec/results/graphqec-neighbor-20261215/metrics.json)：物理错误率 0.55% 时，每逻辑位每轮错误率从作者数据的 1.000352% 变为本次的 1.068118%，高 0.067766 个百分点。 限制：锁定版主种子下相邻两点均超差，斜率区间只反映本地抽样波动。

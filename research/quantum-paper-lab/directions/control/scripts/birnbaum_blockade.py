@@ -54,19 +54,22 @@ def levels(ops, excitation):
     return [(float(g.mean()), len(g)) for g in groups]
 
 
-def stationary(ops, x, g, kappa, gamma, split=0., trap=0., *, refine=False):
+def stationary(ops, x, g, kappa, gamma, split=0., trap=0., *, refine=False, drive_mode="y", full_space=False):
     """Solve the trace-constrained master equation in the probe frame (MHz)."""
     n, m, e, z, y, v, a, b, ds = ops
     beta = np.array([-.15, -.14, -.10, -.03, .06, .18])
     h = g*v + qt.qdiags(-x*g*n - split*y + trap*e*beta[abs(m)], 0)
-    drive = 1j*kappa*np.sqrt(.05)*(b.dag() - b)
+    if drive_mode not in ("y", "z"):
+        raise ValueError("Expected y or z drive")
+    probe = b if drive_mode == "y" else a
+    drive = 1j*kappa*np.sqrt(.05)*(probe.dag() - probe)
     jumps = [np.sqrt(2*kappa)*c for c in (a, b)] + [np.sqrt(2*gamma)*d for d in ds]
     base = qt.liouvillian(h, jumps).to("csr").data.as_scipy()
     pump = qt.liouvillian(drive).to("csr").data.as_scipy()
 
     # H preserves parity, and each individual jump either flips it or preserves it.
-    parity = (m + z + e) % 2
-    ii, jj = np.where(parity[:, None] == parity)
+    parity = (m + z + e) % 2 if drive_mode == "y" else (m + y) % 2
+    ii, jj = (np.indices((len(n), len(n))).reshape(2, -1) if full_space else np.where(parity[:, None] == parity))
     keep = ii*len(n) + jj  # column stacking
     rhs = np.zeros(len(keep), complex)
     rhs[0] = kappa

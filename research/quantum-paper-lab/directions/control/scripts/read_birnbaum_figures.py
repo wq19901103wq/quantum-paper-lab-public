@@ -6,8 +6,6 @@ import subprocess
 import tempfile
 import xml.etree.ElementTree as ET
 
-import numpy as np
-
 PDF = (Path(__file__).resolve().parents[3] /
        "references/kimble/fulltext/ev7p1-k4c06/nature03804-s1.pdf")
 SHA256 = "10c3d35eee45fb9ef037112da97ae66b5eb50cda0b9eb6a358a1c3dda1410d55"
@@ -18,6 +16,7 @@ AXES = {2: (668.631562, 262.2256, 3131.626909, 35.001, 2630.932551, 5302.13),
 
 
 def curves(pdf, page):
+    import numpy as np
     if hashlib.sha256(pdf.read_bytes()).hexdigest() != SHA256:
         raise ValueError("Expected nature03804-s1.pdf from Caltech ev7p1-k4c06")
     x0, dx, yg, dg, yt, dt = AXES[page]
@@ -48,6 +47,7 @@ def curves(pdf, page):
 
 
 def interpolate(series, x):
+    import numpy as np
     log_g, transmission = series
     return dict(figure_g2=float(10**np.interp(x, *np.transpose(log_g))),
                 figure_T=float(np.interp(x, *np.transpose(transmission))))

@@ -1300,6 +1300,27 @@
       "environment": "../control/.deps/bk98",
       "script": "scripts/fisher_joint.py",
       "scope": "对照图 5 全部 47 个可见标记，另按等先验高斯模型反求空位方差。"
+    },
+    {
+      "id": "control-birnbaum-zz",
+      "direction": "control",
+      "environment": ".deps/bk98",
+      "script": "scripts/birnbaum_zz.py",
+      "scope": "沿用双偏振腔的稳态模型，改用 z 驱动，按半线宽对照黑色虚线的零延迟关联和透射。"
+    },
+    {
+      "id": "control-fujii-narma",
+      "direction": "control",
+      "environment": ".deps/bk98",
+      "script": "scripts/fujii_narma.py",
+      "scope": "沿用图 5 的模型约定，按附录 A2 的叠加正弦信号比较五个 NARMA 任务、线性回归和四种虚拟节点数。"
+    },
+    {
+      "id": "qec-graphqec-neighbor",
+      "direction": "qec",
+      "environment": "../control/.deps/bk98",
+      "script": "scripts/graphqec_neighbor.py",
+      "scope": "按作者锁定版本在 p=0.0055 增加 8 万次 BP+OSD 采样，并与 p=0.005 比较逐点偏差和斜率。"
     }
   ]
 }

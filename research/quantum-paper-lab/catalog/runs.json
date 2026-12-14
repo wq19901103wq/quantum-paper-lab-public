@@ -2862,6 +2862,36 @@
       "metrics_path": "directions/imaging-readout/results/fisher-joint-20261215/metrics.json",
       "run_path": "directions/imaging-readout/results/fisher-joint-20261215/run.json",
       "paper_reproduced": false
+    },
+    {
+      "id": "control-birnbaum-zz",
+      "direction": "control",
+      "title": "Birnbaum 等补充图 1 的同偏振频谱",
+      "summary": "同偏振零延迟关联整线 386/386 点达标。透射通过 317/344，27 个超差点均在两处共振峰附近。",
+      "limitations": "黑色虚线的透射峰偏差尚未解释，未覆盖非零时延。",
+      "metrics_path": "directions/control/results/birnbaum-zz-20261215/metrics.json",
+      "run_path": "directions/control/results/birnbaum-zz-20261215/run.json",
+      "paper_reproduced": false
+    },
+    {
+      "id": "control-fujii-narma",
+      "direction": "control",
+      "title": "Fujii 与 Nakajima 表 I 的六比特储备池",
+      "summary": "表 I 的 25 项 NMSE 有 5 项达标，线性基线 4/5、量子读出 1/20。五个任务均重现增加虚拟节点时误差逐档下降。",
+      "limitations": "表 I 实例未取得，式 (A1) 的测试区间按文字说明取最后 1000 步。",
+      "metrics_path": "directions/control/results/fujii-narma-20261215/metrics.json",
+      "run_path": "directions/control/results/fujii-narma-20261215/run.json",
+      "paper_reproduced": false
+    },
+    {
+      "id": "qec-graphqec-neighbor",
+      "direction": "qec",
+      "title": "Hu 等 BB72 解码的相邻噪声点",
+      "summary": "物理错误率 0.55% 时，每逻辑位每轮错误率从作者数据的 1.000352% 变为本次的 1.068118%，高 0.067766 个百分点。",
+      "limitations": "锁定版主种子下相邻两点均超差，斜率区间只反映本地抽样波动。",
+      "metrics_path": "directions/qec/results/graphqec-neighbor-20261215/metrics.json",
+      "run_path": "directions/qec/results/graphqec-neighbor-20261215/run.json",
+      "paper_reproduced": false
     }
   ]
 }
