@@ -168,6 +168,58 @@
 
 比较相对误差的平方之前，要统一分母，并核对归一化系数实际采用的精度。缩放接近一时，单靠两次误差很难恢复平行分量。用原始向量点积复查后，确认 16×16 组的残差几乎全在正交方向。[原文对照](../directions/imaging-readout/PROJECTION_ROUNDING_COMPARISON.md) · [逐项结果](../directions/imaging-readout/results/projection-rounding-20261215/comparison.csv)
 
+## SNAP 脉冲蒸馏与同宽微调
+
+此前用未微调的同宽基线判断论文中的微调比较，漏掉了决定排名的一步。先核对 1,000 个角度和 32,000 个脉冲系数，确认模型重建无漂移。补上 10 轮物理微调后排序反转，旧报告已更正。[原文对照](../directions/control/SNAP_MATCHED_COMPARISON.md) · [逐项结果](../directions/control/results/snap-matched-20261215/comparison.csv)
+
+## Bluvstein 等 ED8a 的解码设置
+
+新采样先逐电路检查哈希，再把同一批检测事件同时交给两种解码器。d3/d5 的端点趋势随构图改变。选用更接近原图的一支会掩盖配置的不确定性，应保留预定主结果，同时报告每种解码器单独出错的样本数。[原文对照](../directions/qec/ED8A_ROUNDS_COMPARISON.md) · [逐项结果](../directions/qec/results/ed8a-rounds-20261215/comparison.csv)
+
+## RLIonS 表 II 的最优步数差距
+
+对重复重排的结果，先按每题的抽取次数恢复整数事件。10 秒档没有超过两步的事件，仍不能保证永不超过两步。在固定归档和独立重排的条件下，以各题零事件概率的乘积求平均事件率上界，无须假定各题同分布。[原文对照](../directions/compilation/RLIONS_GAPS_COMPARISON.md) · [逐项结果](../directions/compilation/results/rlions-gaps-20261215/comparison.csv)
+
+## 全息光镊图 3 的相位误差
+
+同一输入有三路预测时，抽样必须保留完整的三元组。相位投影带来的平均变化区间跨零，教师相对 CNN 的差距却覆盖所有样本。按样本分别求包裹相位差的标准差再平均，避免把光镊合池改变权重。[原文对照](../directions/rearrangement/HOLOGRAM_PHASE_COMPARISON.md) · [逐项结果](../directions/rearrangement/results/hologram-phase-20261215/comparison.csv)
+
+## Colmenarez 等的表面码逻辑加态
+
+换到逻辑加态后，末轮 X 基读出在三种方案中都出现。改查编码阶段的 Z 基测量后，30 种设计都与表 1 一致。原图一条折线省略了中间点，按独立标记和误差棒读数，再把跨面板重复的测量编码基线合并，避免多算。[原文对照](../directions/qec/COLMENAREZ_PLUS_COMPARISON.md) · [逐项结果](../directions/qec/results/colmenarez-plus-20261215/comparison.csv)
+
+## Bennett 等的四态制备成本
+
+继续增加优化次数前，先给平均成本求解析下界，并构造能达到下界的系综。若所有成员都在印刷区间内，均值也应在区间内。本例下界已超过上端，排除了搜索预算不足这一解释。不能由平均下界推出每一个成员的下界。[原文对照](../directions/qec/BDSW_FORMATION_COMPARISON.md) · [逐项结果](../directions/qec/results/bdsw-formation-20261215/comparison.csv)
+
+## Deutsch 等的纯化收敛边界
+
+直接计算四个概率时，即使保留 220 位精度，13 个边界输入中仍有 8 个错误越界达标。将到分界面的距离作为独立变量，按精确恒等式更新，边界不再漂移。内点用直接高精度迭代核对首次达标轮次。[原文对照](../directions/qec/DEJMPS_BOUNDARY_COMPARISON.md) · [逐项结果](../directions/qec/results/dejmps-boundary-20261215/comparison.csv)
+
+## Winklmann 等的原子检测阈值
+
+重算高斯分类阈值时，方差不同时可能有两个交点。先在两个交点及恒判类别中按先验选出总误差最小者，再分别比较误报和漏报。重算吻合已有代码，低剂量下的方差仍与论文拟合相差较大。[原文对照](../directions/imaging-readout/FISHER_CURVES_COMPARISON.md) · [逐项结果](../directions/imaging-readout/results/fisher-curves-20261215/comparison.csv)
+
+## AtomMovr 图 5e 的重排时间
+
+找两种方法的时间交叉点时，先限制在共同有成功试次的区间。某一方零成功时，均时无定义，补零或跨缺口连线都可能造出交叉。水平条纹两次交叉中，只有第二次换了采样区间。[原文对照](../directions/rearrangement/ATOMMOVR_TIME_COMPARISON.md) · [逐项结果](../directions/rearrangement/results/atommovr-time-20261215/comparison.csv)
+
+## Kimble 等图 4 的固定角压缩
+
+数值优化只给出一个可行上界。先选择支撑点，再用有理权重给出所有固定协方差都必须满足的下界，同时逐点检查达到上界的矩阵。本例把两界的间隔缩小到 2.49×10⁻²⁴ 以内，排除了搜索精度不足的解释。[原文对照](../directions/control/QND_MINIMAX_COMPARISON.md) · [逐项结果](../directions/control/results/qnd-minimax-20261215/comparison.csv)
+
+## 鲁棒量子门图 16 的脉冲响应
+
+原图路径含三次贝塞尔段。按目标横坐标反解参数后再读纵坐标，避免把控制点当样本。零失谐 7/8 点吻合，但整段只有 209/808 点吻合。翻转纵向分量符号能减小部分差异，未消除误差，原公式下的判定保持不变。[原文对照](../directions/control/ROBUST_RESPONSE_COMPARISON.md) · [逐项结果](../directions/control/results/robust-response-20261215/comparison.csv)
+
+## Meier 等四比特码的蒸馏成本
+
+只在原曲线顶点自身的误差目标上找最优，会漏掉两个顶点之间更便宜的方案。对固定输入，按未舍入错误率拆分连续目标范围，再用成本下界剪枝。原方案库不可行的区间单独计数，避免给不存在的基线计算节省率。[原文对照](../directions/qec/MEK_ENVELOPE_COMPARISON.md) · [逐项结果](../directions/qec/results/mek-envelope-20261215/comparison.csv)
+
+## Birnbaum 等光子阻塞谱的外翼
+
+在反聚束区，叠加独立泊松背景只能把二阶关联从下方推近 1。先判断变化方向，再求背景强度与透射允许区间的交集。背景有限时无法达到或穿过 1，这个边界已加入测试。[原文对照](../directions/control/BIRNBAUM_WINGS_COMPARISON.md) · [逐项结果](../directions/control/results/birnbaum-wings-20261215/comparison.csv)
+
 ## 只有一条噪声曲线偏离时，怎样查公式
 
 [干涉仪图 4](../directions/control/QND_OPTICS_COMPARISON.md)的纵轴是相对于固定参考频率的振幅。把当地 SQL 换算为 γ 处的 SQL 后，五条实线 195 点全部达标。固定角虚线在最低点附近接近原图，在两侧却系统偏高。将式 (52) 的双曲函数改写为压缩和反压缩两个方向上的方差投影，101 点结果一致，仍有 87 点超差。应保留这条差异。计算滤波参数时，初稿注释混淆了失谐的单位，已按式中各腔自身半宽更正。用两个边带的相位还原角度，按模 π 计算的最大差小于 10⁻¹⁵ rad。[分曲线结果](../directions/control/results/qnd-optics-20261215/metrics.json)

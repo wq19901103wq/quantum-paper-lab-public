@@ -1,0 +1,58 @@
+{
+  "experiment": {
+    "id": "control-robust-response",
+    "direction": "control",
+    "script": "scripts/robust_response.py"
+  },
+  "status": "passed",
+  "exit_code": 0,
+  "elapsed_seconds": 0.14405141700990498,
+  "command": [
+    "python3",
+    "-B",
+    "scripts/robust_response.py",
+    "--output",
+    "results/robust-response-20261215/metrics.json"
+  ],
+  "additional_commands": [
+    {
+      "command": [
+        "python3",
+        "scripts/robust_response_reference.py",
+        "robust-published.pdf",
+        "--output",
+        "reread.csv"
+      ],
+      "packages": {
+        "pdftocairo": "26.06.0"
+      },
+      "pdf_sha256": "c3e3bc681d994f445df1d45a91de917e28617e7e184ed99f2b4f5e7b135eac58"
+    }
+  ],
+  "timestamp_utc": "2026-12-14T20:41:20.761484+00:00",
+  "environment": {
+    "python": "3.11.15",
+    "machine": "arm64",
+    "packages": {
+      "numpy": "1.26.4"
+    }
+  },
+  "sha256": {
+    "scripts/robust_response.py": "2dbaaecd887963036e2b65f2cf7068ffbf56dd57bb71aab5a46accf1559bfe37",
+    "tests/test_robust_response.py": "d79343e5caa4564abe19fe55f3c7a867a4b3c49e72418dff6f5747f78533eac7",
+    "scripts/robust_response_reference.py": "0578226fcfeb93429ffee63d68fb31f685bebc0a7e478c770bfd87f0925894f9",
+    "tests/test_robust_response_reference.py": "631adbb3f1415ed91668724e364911ecdcf0ff9bd95b15142424de7e21f4758a",
+    "results/robust-response-20261215/reference.csv": "2c8c1c5e2480eed81f730245cc6b5fcba333c909bf3bfcc53d596f7f36fb4481",
+    "results/robust-qubit-20261102/curves.npz": "e8b6f76ce97099fc9430a77ca7369ac01e8b51aa39b54f19bb1d9d0fbfdf3eb7",
+    "results/robust-composite-20261102/metrics.json": "3577c59e072b92abf0023a8c55390b10df0aee797f0577f4d619414697b818b8",
+    "results/robust-composite-20261102/search-n3-seed17.json": "bff70800d6573eaf103fa4e36a0b78793e315e2d4421440510eb01ec1f7cae43",
+    "results/robust-composite-20261102/search-n3-seed29.json": "3f362725f82dfc732133adddb7abb541195bf596044fd1b718c8b39b5982896b",
+    "results/robust-composite-20261102/search-n3-seed43.json": "126735385ca95957e2277f932d86b9429490d2e3ea3a1732ee95082de5d70c7c",
+    "results/robust-composite-20261102/search-n4-seed17.json": "9f47aa05d73fb9586c311c864aa6feea6fa3763940e8b004c6c8ddcf3471c468",
+    "results/robust-composite-20261102/search-n4-seed29.json": "0e103b852f85315cf911d755e07c7a49dffe552c0b24ba8812a3634523b5c5b9",
+    "results/robust-composite-20261102/search-n4-seed43.json": "1c914d0515aca22df02e73197d470a12b69347af041602ff1be7f6b6e90b9cd6",
+    "results/robust-composite-20261102/search-n5-seed17.json": "e6f3714bf0a1d353dab5f1809add9dcf594c57405e39902d06e9d53f769d31f2",
+    "results/robust-composite-20261102/search-n5-seed29.json": "589740255d808fe5fb473639a34d5faf25ef11074aa97f46ffd63d727d8a5f0c",
+    "results/robust-composite-20261102/search-n5-seed43.json": "777f946581fd008a05c6e1538cbb52b97d4c597a1f2519760d8dc7b168435666"
+  }
+}

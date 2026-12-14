@@ -1090,6 +1090,97 @@
       "environment": "../control/.deps/bk98",
       "script": "scripts/projection_rounding.py",
       "scope": "由两次相对误差反推可用缩放去除的平行分量，与原始向量直接点积比较。"
+    },
+    {
+      "id": "control-snap-matched",
+      "direction": "control",
+      "environment": ".deps/bk98",
+      "script": "scripts/snap_matched.py",
+      "scope": "固定 6,368 参数和 1,000 个测试角，重建同宽 MLP 并做 10 轮物理微调。"
+    },
+    {
+      "id": "qec-ed8a-rounds",
+      "direction": "qec",
+      "environment": ".venv-tmp",
+      "script": "scripts/ed8a_rounds.py",
+      "scope": "固定 20 个电路，把同一组检测事件交给分解和未分解两种匹配图。"
+    },
+    {
+      "id": "compilation-rlions-gaps",
+      "direction": "compilation",
+      "environment": "../control/.deps/bk98",
+      "script": "scripts/rlions_gaps.py",
+      "scope": "对照作者归档的六行五列，按每档 5,000 次还原四类差距的次数。"
+    },
+    {
+      "id": "rearrangement-hologram-phase",
+      "direction": "rearrangement",
+      "environment": "../control/.deps/bk98",
+      "script": "scripts/hologram_phase.py",
+      "scope": "用同一批 26 个留出样本比较相位型 CNN、未投影预测和裁剪教师。"
+    },
+    {
+      "id": "qec-colmenarez-plus",
+      "direction": "qec",
+      "environment": "../control/.deps/bk98",
+      "script": "scripts/colmenarez_plus.py",
+      "scope": "用作者 450 条逻辑加态电路仿真，逐一对照论文四个面板的编码方案。"
+    },
+    {
+      "id": "qec-bdsw-formation",
+      "direction": "qec",
+      "environment": "../control/.deps/bk98",
+      "script": "scripts/bdsw_formation.py",
+      "scope": "以解析下界、独立等权构造和原有 16 个解核对单副本生成纠缠。"
+    },
+    {
+      "id": "qec-dejmps-boundary",
+      "direction": "qec",
+      "environment": "../control/.deps/bk98",
+      "script": "scripts/dejmps_boundary.py",
+      "scope": "按式（10）迭代 117 个 Bell 分布，同时保留到分界面的距离。"
+    },
+    {
+      "id": "imaging-readout-fisher-curves",
+      "direction": "imaging-readout",
+      "environment": "../control/.deps/bk98",
+      "script": "scripts/fisher_curves.py",
+      "scope": "用公开相机配置下的本地方差重算 240 个剂量的分类阈值及条件误报、漏报率。"
+    },
+    {
+      "id": "rearrangement-atommovr-time",
+      "direction": "rearrangement",
+      "environment": "../control/.deps/bk98",
+      "script": "scripts/atommovr_time.py",
+      "scope": "按作者成功试次的平均耗时，比较两种方法随装载率改变的快慢次序。"
+    },
+    {
+      "id": "control-qnd-minimax",
+      "direction": "control",
+      "environment": ".deps/bk98",
+      "script": "scripts/qnd_minimax.py",
+      "scope": "允许任意固定物理协方差，求 101 个原图读数上最大相对偏差的最小值。"
+    },
+    {
+      "id": "control-robust-response",
+      "direction": "control",
+      "environment": ".deps/bk98",
+      "script": "scripts/robust_response.py",
+      "scope": "按训练损失从九次搜索中选三种复合脉冲，与本地神经脉冲一起对照正式版图 16 上半图。"
+    },
+    {
+      "id": "qec-mek-envelope",
+      "direction": "qec",
+      "environment": "../control/.deps/bk98",
+      "script": "scripts/mek_envelope.py",
+      "scope": "在图 6 的 83 个不同输入下，比较原图 11 个方案和放开先后顺序后的最低成本。"
+    },
+    {
+      "id": "control-birnbaum-wings",
+      "direction": "control",
+      "environment": ".deps/bk98",
+      "script": "scripts/birnbaum_wings.py",
+      "scope": "在原有双偏振稳态谱上检验独立泊松背景能否同时解释透射和零延迟关联。"
     }
   ]
 }

@@ -1,0 +1,29 @@
+{
+  "experiment": {
+    "id": "control-qnd-minimax",
+    "direction": "control",
+    "script": "scripts/qnd_minimax.py"
+  },
+  "status": "passed",
+  "exit_code": 0,
+  "elapsed_seconds": 0.1620343750109896,
+  "command": [
+    "python3",
+    "-B",
+    "scripts/qnd_minimax.py",
+    "--output",
+    "results/qnd-minimax-20261215/metrics.json"
+  ],
+  "additional_commands": [],
+  "timestamp_utc": "2026-12-14T20:41:20.536167+00:00",
+  "environment": {
+    "python": "3.11.15",
+    "machine": "arm64",
+    "packages": {}
+  },
+  "sha256": {
+    "scripts/qnd_minimax.py": "0c671aa874a469ac029c0f7ca2ea5f93c1847d8d2ebbb79f2022a15418302873",
+    "tests/test_qnd_minimax.py": "d9e52b42cca7dbd621638ae7d600127986b7182886954ddced3b1214138a9334",
+    "results/qnd-optics-20261215/reference.csv": "4e6f21a7773bbd626054ca89f7172cf90084cf1b5a3c1152362d999757b6cb2a"
+  }
+}

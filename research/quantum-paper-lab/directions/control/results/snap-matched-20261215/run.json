@@ -1,0 +1,68 @@
+{
+  "experiment": {
+    "id": "control-snap-matched",
+    "direction": "control",
+    "script": "scripts/snap_matched.py"
+  },
+  "status": "passed",
+  "exit_code": 0,
+  "elapsed_seconds": 0.18217899999581277,
+  "command": [
+    "python3",
+    "-B",
+    "scripts/snap_matched.py",
+    "--output",
+    "results/snap-matched-20261215/metrics.json"
+  ],
+  "additional_commands": [
+    {
+      "command": [
+        "python3",
+        "scripts/snap_matched.py",
+        "--train",
+        "--output",
+        "results/snap-refit/metrics.json"
+      ],
+      "elapsed_seconds": 37.747,
+      "packages": {
+        "numpy": "1.26.4",
+        "jax": "0.4.28",
+        "jaxlib": "0.4.28",
+        "flax": "0.8.4",
+        "optax": "0.2.2",
+        "scipy": "1.13.1"
+      }
+    }
+  ],
+  "timestamp_utc": "2026-12-14T20:14:59.218432+00:00",
+  "environment": {
+    "python": "3.11.15",
+    "machine": "arm64",
+    "packages": {
+      "numpy": "1.26.4"
+    }
+  },
+  "sha256": {
+    "scripts/snap_matched.py": "8c2e106115e14537e1e0eb2a76bb9d9343c82d040f69761106834ec17274cec9",
+    "tests/test_snap_matched.py": "a07c8d8465d58ee85aefa608b0c44b256c45751185f698fd2493bb7ff7e80695",
+    "results/qudit-snap-distill-20261102/baseline-64x64.npz": "6eb3090d6176941c3630304b12af113e5ddf13bc4275290437030f8817defeb1",
+    "results/qudit-snap-distill-20261102/kd-64x64.npz": "ad744e1c04fd75af8d5d956208ade868a2c7914d81e7d16aa0db666800201085",
+    "results/qudit-snap-learning-10000-20261102/dataset.npz": "2e5b66d0c2f883890b9617a906b3cab6f5e5d9507b89f076c225d9092febbadb",
+    "scripts/qudit_snap.py": "0ec450ad6b5020f0bddcf1a2d3ed89f59259dc19767872aa7f842895fe800605",
+    "scripts/qudit_snap_distill.py": "86d9d9637b3df7cf35761d0eb4006a5cbc33f0fdc4d9dcbf58637a4fd58e50f1",
+    "scripts/qudit_snap_learning.py": "13c0e76da5130254ffdd8285a6bd832e83d80e9e56598eecd1ac4ab42d12ee4a",
+    "scripts/qudit_snap_search_finetune.py": "038fa4da7e6345390c1651277fe3babc1f23d380dbbfe8372a1b1a1dd25ec459",
+    "results/snap-matched-20261215/finetuned.npz": "7704f5df0f095aab97668d27259a70921f1d7ebe98629ffaafeb4b8ebeec754f",
+    "results/snap-matched-20261215/training.json": "1bf1ce4abfcb88bf5c9404809129fc3118faa210cc12492e05aa51e44ca4aac9"
+  },
+  "physical_config": {
+    "duration_us": 0.29,
+    "chi_mhz": 5.0,
+    "xi_mhz": 200.0,
+    "frequency_factor": 6.283185307179586,
+    "target_photon": 1,
+    "segments": 512,
+    "fidelity": "squared_trace",
+    "exponential": "spectral"
+  }
+}

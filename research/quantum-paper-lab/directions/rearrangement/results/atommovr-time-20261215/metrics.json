@@ -1,0 +1,1336 @@
+{
+  "paper_reproduced": false,
+  "analysis": "offline_conditional_mean_curve_comparison",
+  "definition": "gap=InsideOut-ParHungarian; gap_shift=fresh-author; unit ms",
+  "tolerance_ms": 1e-09,
+  "low_success_max": 10,
+  "success_thresholds": [
+    0.9,
+    0.95,
+    0.99,
+    1.0
+  ],
+  "interpolation": "linear in probability and ms; never bridge missing points",
+  "new_simulation_evaluations": 0,
+  "layouts": {
+    "CHECKERBOARD": {
+      "curves": {
+        "author": {
+          "stats": {
+            "points": 12,
+            "point_mean_ms": 4.636842385876934,
+            "point_mae_ms": 8.392876670165437,
+            "max_abs_ms": 12.629618161305899,
+            "negative_points": 3,
+            "positive_points": 9,
+            "tied_points": 0,
+            "integrated_width": 0.7,
+            "signed_area_ms_probability": 5.7272229597161335,
+            "absolute_area_ms_probability": 6.558410856621655,
+            "loading_weighted_mean_ms": 8.181747085308762,
+            "loading_weighted_mae_ms": 9.369158366602365
+          },
+          "crossings": [
+            {
+              "bracket": [
+                0.9,
+                0.925
+              ],
+              "probability": 0.9024883799539094
+            }
+          ]
+        },
+        "fresh": {
+          "stats": {
+            "points": 12,
+            "point_mean_ms": 4.490095939322545,
+            "point_mae_ms": 8.408040737728696,
+            "max_abs_ms": 12.376255332181117,
+            "negative_points": 3,
+            "positive_points": 9,
+            "tied_points": 0,
+            "integrated_width": 0.7,
+            "signed_area_ms_probability": 5.6510826145915845,
+            "absolute_area_ms_probability": 6.527218309472932,
+            "loading_weighted_mean_ms": 8.072975163702264,
+            "loading_weighted_mae_ms": 9.324597584961332
+          },
+          "crossings": [
+            {
+              "bracket": [
+                0.9,
+                0.925
+              ],
+              "probability": 0.9020804210125958
+            }
+          ]
+        },
+        "gap_shift": {
+          "stats": {
+            "points": 12,
+            "point_mean_ms": -0.1467464465543884,
+            "point_mae_ms": 0.1898434547143649,
+            "max_abs_ms": 0.522979116389152,
+            "negative_points": 10,
+            "positive_points": 2,
+            "tied_points": 0,
+            "integrated_width": 0.7,
+            "signed_area_ms_probability": -0.07614034512455034,
+            "absolute_area_ms_probability": 0.10679668370578085,
+            "loading_weighted_mean_ms": -0.1087719216065005,
+            "loading_weighted_mae_ms": 0.15256669100825837
+          },
+          "crossings": [
+            {
+              "bracket": [
+                0.275,
+                0.3
+              ],
+              "probability": 0.28039834698611465
+            },
+            {
+              "bracket": [
+                0.4,
+                0.5
+              ],
+              "probability": 0.4101337916218984
+            }
+          ]
+        }
+      },
+      "excluding_any_low_success": {
+        "author": {
+          "stats": {
+            "points": 12,
+            "point_mean_ms": 4.636842385876934,
+            "point_mae_ms": 8.392876670165437,
+            "max_abs_ms": 12.629618161305899,
+            "negative_points": 3,
+            "positive_points": 9,
+            "tied_points": 0,
+            "integrated_width": 0.7,
+            "signed_area_ms_probability": 5.7272229597161335,
+            "absolute_area_ms_probability": 6.558410856621655,
+            "loading_weighted_mean_ms": 8.181747085308762,
+            "loading_weighted_mae_ms": 9.369158366602365
+          },
+          "crossings": [
+            {
+              "bracket": [
+                0.9,
+                0.925
+              ],
+              "probability": 0.9024883799539094
+            }
+          ]
+        },
+        "fresh": {
+          "stats": {
+            "points": 12,
+            "point_mean_ms": 4.490095939322545,
+            "point_mae_ms": 8.408040737728696,
+            "max_abs_ms": 12.376255332181117,
+            "negative_points": 3,
+            "positive_points": 9,
+            "tied_points": 0,
+            "integrated_width": 0.7,
+            "signed_area_ms_probability": 5.6510826145915845,
+            "absolute_area_ms_probability": 6.527218309472932,
+            "loading_weighted_mean_ms": 8.072975163702264,
+            "loading_weighted_mae_ms": 9.324597584961332
+          },
+          "crossings": [
+            {
+              "bracket": [
+                0.9,
+                0.925
+              ],
+              "probability": 0.9020804210125958
+            }
+          ]
+        },
+        "gap_shift": {
+          "stats": {
+            "points": 12,
+            "point_mean_ms": -0.1467464465543884,
+            "point_mae_ms": 0.1898434547143649,
+            "max_abs_ms": 0.522979116389152,
+            "negative_points": 10,
+            "positive_points": 2,
+            "tied_points": 0,
+            "integrated_width": 0.7,
+            "signed_area_ms_probability": -0.07614034512455034,
+            "absolute_area_ms_probability": 0.10679668370578085,
+            "loading_weighted_mean_ms": -0.1087719216065005,
+            "loading_weighted_mae_ms": 0.15256669100825837
+          },
+          "crossings": [
+            {
+              "bracket": [
+                0.275,
+                0.3
+              ],
+              "probability": 0.28039834698611465
+            },
+            {
+              "bracket": [
+                0.4,
+                0.5
+              ],
+              "probability": 0.4101337916218984
+            }
+          ]
+        }
+      },
+      "algorithms": {
+        "InsideOut": {
+          "author_optimum": {
+            "probability": 1.0,
+            "mean_ms": 38.39267327491327,
+            "successes": 400,
+            "tied_probabilities": [
+              1.0
+            ]
+          },
+          "fresh_optimum": {
+            "probability": 1.0,
+            "mean_ms": 38.270555688385635,
+            "successes": 400,
+            "tied_probabilities": [
+              1.0
+            ]
+          },
+          "optimum_position_preserved": true,
+          "optimum_delta_ms": -0.12211758652763649,
+          "optimum_delta_pp": 0.0,
+          "fresh_minus_author_curve": {
+            "points": 13,
+            "point_mean_ms": -0.024727661050302066,
+            "point_mae_ms": 0.13178207540160586,
+            "max_abs_ms": 0.25856079092434214,
+            "negative_points": 8,
+            "positive_points": 5,
+            "tied_points": 0,
+            "integrated_width": 0.725,
+            "signed_area_ms_probability": -0.01023797994555923,
+            "absolute_area_ms_probability": 0.0691634616210618,
+            "loading_weighted_mean_ms": -0.014121351649047213,
+            "loading_weighted_mae_ms": 0.09539787809801627
+          },
+          "zero_success": {
+            "author": [],
+            "fresh": []
+          },
+          "low_success": {
+            "author": [],
+            "fresh": []
+          },
+          "success_thresholds": {
+            "0.9": {
+              "common_probabilities": [
+                0.4,
+                0.5,
+                0.6,
+                0.7,
+                0.8,
+                0.85,
+                0.9,
+                0.925,
+                0.95
+              ],
+              "author": {
+                "probability": 0.95,
+                "mean_ms": 40.50786737214434,
+                "successes": 400,
+                "tied_probabilities": [
+                  0.95
+                ]
+              },
+              "fresh": {
+                "probability": 0.95,
+                "mean_ms": 40.31271892787441,
+                "successes": 400,
+                "tied_probabilities": [
+                  0.95
+                ]
+              }
+            },
+            "0.95": {
+              "common_probabilities": [
+                0.4,
+                0.5,
+                0.6,
+                0.7,
+                0.8,
+                0.85,
+                0.9,
+                0.925,
+                0.95
+              ],
+              "author": {
+                "probability": 0.95,
+                "mean_ms": 40.50786737214434,
+                "successes": 400,
+                "tied_probabilities": [
+                  0.95
+                ]
+              },
+              "fresh": {
+                "probability": 0.95,
+                "mean_ms": 40.31271892787441,
+                "successes": 400,
+                "tied_probabilities": [
+                  0.95
+                ]
+              }
+            },
+            "0.99": {
+              "common_probabilities": [
+                0.4,
+                0.5,
+                0.6,
+                0.7,
+                0.8,
+                0.85,
+                0.9,
+                0.925
+              ],
+              "author": {
+                "probability": 0.925,
+                "mean_ms": 40.81029154692962,
+                "successes": 400,
+                "tied_probabilities": [
+                  0.925
+                ]
+              },
+              "fresh": {
+                "probability": 0.925,
+                "mean_ms": 40.59189754439792,
+                "successes": 400,
+                "tied_probabilities": [
+                  0.925
+                ]
+              }
+            },
+            "1.0": {
+              "common_probabilities": [
+                0.4,
+                0.5,
+                0.6,
+                0.7
+              ],
+              "author": {
+                "probability": 0.7,
+                "mean_ms": 44.08085483064785,
+                "successes": 400,
+                "tied_probabilities": [
+                  0.7
+                ]
+              },
+              "fresh": {
+                "probability": 0.7,
+                "mean_ms": 43.82229403972351,
+                "successes": 400,
+                "tied_probabilities": [
+                  0.7
+                ]
+              }
+            }
+          }
+        },
+        "NaiveParHung": {
+          "author_optimum": {
+            "probability": 0.6,
+            "mean_ms": 33.9729962993675,
+            "successes": 400,
+            "tied_probabilities": [
+              0.6
+            ]
+          },
+          "fresh_optimum": {
+            "probability": 0.6,
+            "mean_ms": 33.92870540380922,
+            "successes": 400,
+            "tied_probabilities": [
+              0.6
+            ]
+          },
+          "optimum_position_preserved": true,
+          "optimum_delta_ms": -0.044290895558283694,
+          "optimum_delta_pp": 0.0,
+          "fresh_minus_author_curve": {
+            "points": 12,
+            "point_mean_ms": 0.13013461262719753,
+            "point_mae_ms": 0.22397882838846547,
+            "max_abs_ms": 0.45373816415393264,
+            "negative_points": 4,
+            "positive_points": 8,
+            "tied_points": 0,
+            "integrated_width": 0.7,
+            "signed_area_ms_probability": 0.06438289469243727,
+            "absolute_area_ms_probability": 0.12516876769616717,
+            "loading_weighted_mean_ms": 0.09197556384633897,
+            "loading_weighted_mae_ms": 0.17881252528023883
+          },
+          "zero_success": {
+            "author": [
+              1.0
+            ],
+            "fresh": [
+              1.0
+            ]
+          },
+          "low_success": {
+            "author": [],
+            "fresh": []
+          },
+          "success_thresholds": {
+            "0.9": {
+              "common_probabilities": [
+                0.4,
+                0.5,
+                0.6,
+                0.7,
+                0.8,
+                0.85,
+                0.9,
+                0.925,
+                0.95
+              ],
+              "author": {
+                "probability": 0.6,
+                "mean_ms": 33.9729962993675,
+                "successes": 400,
+                "tied_probabilities": [
+                  0.6
+                ]
+              },
+              "fresh": {
+                "probability": 0.6,
+                "mean_ms": 33.92870540380922,
+                "successes": 400,
+                "tied_probabilities": [
+                  0.6
+                ]
+              }
+            },
+            "0.95": {
+              "common_probabilities": [
+                0.4,
+                0.5,
+                0.6,
+                0.7,
+                0.8,
+                0.85,
+                0.9,
+                0.925,
+                0.95
+              ],
+              "author": {
+                "probability": 0.6,
+                "mean_ms": 33.9729962993675,
+                "successes": 400,
+                "tied_probabilities": [
+                  0.6
+                ]
+              },
+              "fresh": {
+                "probability": 0.6,
+                "mean_ms": 33.92870540380922,
+                "successes": 400,
+                "tied_probabilities": [
+                  0.6
+                ]
+              }
+            },
+            "0.99": {
+              "common_probabilities": [
+                0.4,
+                0.5,
+                0.6,
+                0.7,
+                0.8,
+                0.85,
+                0.9,
+                0.925
+              ],
+              "author": {
+                "probability": 0.6,
+                "mean_ms": 33.9729962993675,
+                "successes": 400,
+                "tied_probabilities": [
+                  0.6
+                ]
+              },
+              "fresh": {
+                "probability": 0.6,
+                "mean_ms": 33.92870540380922,
+                "successes": 400,
+                "tied_probabilities": [
+                  0.6
+                ]
+              }
+            },
+            "1.0": {
+              "common_probabilities": [
+                0.4,
+                0.5,
+                0.6,
+                0.7
+              ],
+              "author": {
+                "probability": 0.6,
+                "mean_ms": 33.9729962993675,
+                "successes": 400,
+                "tied_probabilities": [
+                  0.6
+                ]
+              },
+              "fresh": {
+                "probability": 0.6,
+                "mean_ms": 33.92870540380922,
+                "successes": 400,
+                "tied_probabilities": [
+                  0.6
+                ]
+              }
+            }
+          }
+        }
+      }
+    },
+    "ZEBRA_HORIZONTAL": {
+      "curves": {
+        "author": {
+          "stats": {
+            "points": 12,
+            "point_mean_ms": -4.409842337600194,
+            "point_mae_ms": 4.541227039751109,
+            "max_abs_ms": 16.169991728038724,
+            "negative_points": 10,
+            "positive_points": 2,
+            "tied_points": 0,
+            "integrated_width": 0.7,
+            "signed_area_ms_probability": -1.3531765895093923,
+            "absolute_area_ms_probability": 1.4601830975328385,
+            "loading_weighted_mean_ms": -1.9331094135848463,
+            "loading_weighted_mae_ms": 2.085975853618341
+          },
+          "crossings": [
+            {
+              "bracket": [
+                0.4,
+                0.5
+              ],
+              "probability": 0.46767229908278013
+            },
+            {
+              "bracket": [
+                0.6,
+                0.7
+              ],
+              "probability": 0.6387625398091954
+            }
+          ]
+        },
+        "fresh": {
+          "stats": {
+            "points": 12,
+            "point_mean_ms": -4.456777870832146,
+            "point_mae_ms": 4.691457727727943,
+            "max_abs_ms": 17.353070399676376,
+            "negative_points": 9,
+            "positive_points": 3,
+            "tied_points": 0,
+            "integrated_width": 0.7,
+            "signed_area_ms_probability": -1.3282150589256672,
+            "absolute_area_ms_probability": 1.568392712040077,
+            "loading_weighted_mean_ms": -1.8974500841795245,
+            "loading_weighted_mae_ms": 2.24056101720011
+          },
+          "crossings": [
+            {
+              "bracket": [
+                0.4,
+                0.5
+              ],
+              "probability": 0.4920677996109563
+            },
+            {
+              "bracket": [
+                0.7,
+                0.8
+              ],
+              "probability": 0.7245119875015105
+            }
+          ]
+        },
+        "gap_shift": {
+          "stats": {
+            "points": 12,
+            "point_mean_ms": -0.04693553323195113,
+            "point_mae_ms": 0.668681592785731,
+            "max_abs_ms": 1.2806509491698108,
+            "negative_points": 7,
+            "positive_points": 5,
+            "tied_points": 0,
+            "integrated_width": 0.7,
+            "signed_area_ms_probability": 0.024961530583725296,
+            "absolute_area_ms_probability": 0.2983597766791034,
+            "loading_weighted_mean_ms": 0.035659329405321856,
+            "loading_weighted_mae_ms": 0.4262282523987192
+          },
+          "crossings": [
+            {
+              "bracket": [
+                0.275,
+                0.3
+              ],
+              "probability": 0.29399925963723217
+            },
+            {
+              "bracket": [
+                0.3,
+                0.4
+              ],
+              "probability": 0.36625465591136813
+            },
+            {
+              "bracket": [
+                0.5,
+                0.6
+              ],
+              "probability": 0.5394585738080424
+            },
+            {
+              "bracket": [
+                0.7,
+                0.8
+              ],
+              "probability": 0.7476765612594823
+            },
+            {
+              "bracket": [
+                0.9,
+                0.925
+              ],
+              "probability": 0.9143896014949947
+            },
+            {
+              "bracket": [
+                0.95,
+                0.975
+              ],
+              "probability": 0.9629950435546382
+            }
+          ]
+        }
+      },
+      "excluding_any_low_success": {
+        "author": {
+          "stats": {
+            "points": 12,
+            "point_mean_ms": -4.409842337600194,
+            "point_mae_ms": 4.541227039751109,
+            "max_abs_ms": 16.169991728038724,
+            "negative_points": 10,
+            "positive_points": 2,
+            "tied_points": 0,
+            "integrated_width": 0.7,
+            "signed_area_ms_probability": -1.3531765895093923,
+            "absolute_area_ms_probability": 1.4601830975328385,
+            "loading_weighted_mean_ms": -1.9331094135848463,
+            "loading_weighted_mae_ms": 2.085975853618341
+          },
+          "crossings": [
+            {
+              "bracket": [
+                0.4,
+                0.5
+              ],
+              "probability": 0.46767229908278013
+            },
+            {
+              "bracket": [
+                0.6,
+                0.7
+              ],
+              "probability": 0.6387625398091954
+            }
+          ]
+        },
+        "fresh": {
+          "stats": {
+            "points": 12,
+            "point_mean_ms": -4.456777870832146,
+            "point_mae_ms": 4.691457727727943,
+            "max_abs_ms": 17.353070399676376,
+            "negative_points": 9,
+            "positive_points": 3,
+            "tied_points": 0,
+            "integrated_width": 0.7,
+            "signed_area_ms_probability": -1.3282150589256672,
+            "absolute_area_ms_probability": 1.568392712040077,
+            "loading_weighted_mean_ms": -1.8974500841795245,
+            "loading_weighted_mae_ms": 2.24056101720011
+          },
+          "crossings": [
+            {
+              "bracket": [
+                0.4,
+                0.5
+              ],
+              "probability": 0.4920677996109563
+            },
+            {
+              "bracket": [
+                0.7,
+                0.8
+              ],
+              "probability": 0.7245119875015105
+            }
+          ]
+        },
+        "gap_shift": {
+          "stats": {
+            "points": 12,
+            "point_mean_ms": -0.04693553323195113,
+            "point_mae_ms": 0.668681592785731,
+            "max_abs_ms": 1.2806509491698108,
+            "negative_points": 7,
+            "positive_points": 5,
+            "tied_points": 0,
+            "integrated_width": 0.7,
+            "signed_area_ms_probability": 0.024961530583725296,
+            "absolute_area_ms_probability": 0.2983597766791034,
+            "loading_weighted_mean_ms": 0.035659329405321856,
+            "loading_weighted_mae_ms": 0.4262282523987192
+          },
+          "crossings": [
+            {
+              "bracket": [
+                0.275,
+                0.3
+              ],
+              "probability": 0.29399925963723217
+            },
+            {
+              "bracket": [
+                0.3,
+                0.4
+              ],
+              "probability": 0.36625465591136813
+            },
+            {
+              "bracket": [
+                0.5,
+                0.6
+              ],
+              "probability": 0.5394585738080424
+            },
+            {
+              "bracket": [
+                0.7,
+                0.8
+              ],
+              "probability": 0.7476765612594823
+            },
+            {
+              "bracket": [
+                0.9,
+                0.925
+              ],
+              "probability": 0.9143896014949947
+            },
+            {
+              "bracket": [
+                0.95,
+                0.975
+              ],
+              "probability": 0.9629950435546382
+            }
+          ]
+        }
+      },
+      "algorithms": {
+        "InsideOut": {
+          "author_optimum": {
+            "probability": 1.0,
+            "mean_ms": 42.76648236525709,
+            "successes": 400,
+            "tied_probabilities": [
+              1.0
+            ]
+          },
+          "fresh_optimum": {
+            "probability": 1.0,
+            "mean_ms": 42.34859701177649,
+            "successes": 400,
+            "tied_probabilities": [
+              1.0
+            ]
+          },
+          "optimum_position_preserved": true,
+          "optimum_delta_ms": -0.4178853534805995,
+          "optimum_delta_pp": 0.0,
+          "fresh_minus_author_curve": {
+            "points": 13,
+            "point_mean_ms": 0.11354212011562755,
+            "point_mae_ms": 0.2753609046057734,
+            "max_abs_ms": 0.786210389533764,
+            "negative_points": 4,
+            "positive_points": 9,
+            "tied_points": 0,
+            "integrated_width": 0.725,
+            "signed_area_ms_probability": 0.040419336904845754,
+            "absolute_area_ms_probability": 0.11361574801901334,
+            "loading_weighted_mean_ms": 0.05575080952392518,
+            "loading_weighted_mae_ms": 0.15671137657794942
+          },
+          "zero_success": {
+            "author": [],
+            "fresh": []
+          },
+          "low_success": {
+            "author": [],
+            "fresh": []
+          },
+          "success_thresholds": {
+            "0.9": {
+              "common_probabilities": [
+                0.4,
+                0.5,
+                0.6,
+                0.7,
+                0.8,
+                0.85
+              ],
+              "author": {
+                "probability": 0.7,
+                "mean_ms": 43.83038010545371,
+                "successes": 400,
+                "tied_probabilities": [
+                  0.7
+                ]
+              },
+              "fresh": {
+                "probability": 0.8,
+                "mean_ms": 44.01560841127761,
+                "successes": 400,
+                "tied_probabilities": [
+                  0.8
+                ]
+              }
+            },
+            "0.95": {
+              "common_probabilities": [
+                0.4,
+                0.5,
+                0.6,
+                0.7,
+                0.8
+              ],
+              "author": {
+                "probability": 0.7,
+                "mean_ms": 43.83038010545371,
+                "successes": 400,
+                "tied_probabilities": [
+                  0.7
+                ]
+              },
+              "fresh": {
+                "probability": 0.8,
+                "mean_ms": 44.01560841127761,
+                "successes": 400,
+                "tied_probabilities": [
+                  0.8
+                ]
+              }
+            },
+            "0.99": {
+              "common_probabilities": [
+                0.4,
+                0.5,
+                0.6,
+                0.7
+              ],
+              "author": {
+                "probability": 0.7,
+                "mean_ms": 43.83038010545371,
+                "successes": 400,
+                "tied_probabilities": [
+                  0.7
+                ]
+              },
+              "fresh": {
+                "probability": 0.7,
+                "mean_ms": 44.02117052751507,
+                "successes": 400,
+                "tied_probabilities": [
+                  0.7
+                ]
+              }
+            },
+            "1.0": {
+              "common_probabilities": [
+                0.5,
+                0.6
+              ],
+              "author": {
+                "probability": 0.6,
+                "mean_ms": 44.94651041214943,
+                "successes": 400,
+                "tied_probabilities": [
+                  0.6
+                ]
+              },
+              "fresh": {
+                "probability": 0.6,
+                "mean_ms": 44.64837563583858,
+                "successes": 400,
+                "tied_probabilities": [
+                  0.6
+                ]
+              }
+            }
+          }
+        },
+        "NaiveParHung": {
+          "author_optimum": {
+            "probability": 0.8,
+            "mean_ms": 44.307204330156324,
+            "successes": 389,
+            "tied_probabilities": [
+              0.8
+            ]
+          },
+          "fresh_optimum": {
+            "probability": 0.7,
+            "mean_ms": 43.56046139112348,
+            "successes": 399,
+            "tied_probabilities": [
+              0.7
+            ]
+          },
+          "optimum_position_preserved": false,
+          "optimum_delta_ms": -0.746742939032842,
+          "optimum_delta_pp": -10.000000000000009,
+          "fresh_minus_author_curve": {
+            "points": 12,
+            "point_mean_ms": 0.20476327614726428,
+            "point_mae_ms": 0.6691807573294964,
+            "max_abs_ms": 1.6467605979935058,
+            "negative_points": 5,
+            "positive_points": 7,
+            "tied_points": 0,
+            "integrated_width": 0.7,
+            "signed_area_ms_probability": 0.0148853491601798,
+            "absolute_area_ms_probability": 0.3273709986973567,
+            "loading_weighted_mean_ms": 0.021264784514542574,
+            "loading_weighted_mae_ms": 0.4676728552819382
+          },
+          "zero_success": {
+            "author": [
+              1.0
+            ],
+            "fresh": [
+              1.0
+            ]
+          },
+          "low_success": {
+            "author": [],
+            "fresh": []
+          },
+          "success_thresholds": {
+            "0.9": {
+              "common_probabilities": [
+                0.4,
+                0.5,
+                0.6,
+                0.7,
+                0.8,
+                0.85
+              ],
+              "author": {
+                "probability": 0.8,
+                "mean_ms": 44.307204330156324,
+                "successes": 389,
+                "tied_probabilities": [
+                  0.8
+                ]
+              },
+              "fresh": {
+                "probability": 0.7,
+                "mean_ms": 43.56046139112348,
+                "successes": 399,
+                "tied_probabilities": [
+                  0.7
+                ]
+              }
+            },
+            "0.95": {
+              "common_probabilities": [
+                0.4,
+                0.5,
+                0.6,
+                0.7,
+                0.8
+              ],
+              "author": {
+                "probability": 0.8,
+                "mean_ms": 44.307204330156324,
+                "successes": 389,
+                "tied_probabilities": [
+                  0.8
+                ]
+              },
+              "fresh": {
+                "probability": 0.7,
+                "mean_ms": 43.56046139112348,
+                "successes": 399,
+                "tied_probabilities": [
+                  0.7
+                ]
+              }
+            },
+            "0.99": {
+              "common_probabilities": [
+                0.4,
+                0.5,
+                0.6,
+                0.7
+              ],
+              "author": {
+                "probability": 0.7,
+                "mean_ms": 44.49116602312219,
+                "successes": 400,
+                "tied_probabilities": [
+                  0.7
+                ]
+              },
+              "fresh": {
+                "probability": 0.7,
+                "mean_ms": 43.56046139112348,
+                "successes": 399,
+                "tied_probabilities": [
+                  0.7
+                ]
+              }
+            },
+            "1.0": {
+              "common_probabilities": [
+                0.5,
+                0.6
+              ],
+              "author": {
+                "probability": 0.6,
+                "mean_ms": 44.52824126187487,
+                "successes": 400,
+                "tied_probabilities": [
+                  0.6
+                ]
+              },
+              "fresh": {
+                "probability": 0.6,
+                "mean_ms": 43.773345342921864,
+                "successes": 400,
+                "tied_probabilities": [
+                  0.6
+                ]
+              }
+            }
+          }
+        }
+      }
+    },
+    "SEPARATE": {
+      "curves": {
+        "author": {
+          "stats": {
+            "points": 9,
+            "point_mean_ms": -36.0025889239447,
+            "point_mae_ms": 36.0025889239447,
+            "max_abs_ms": 75.93516175250342,
+            "negative_points": 9,
+            "positive_points": 0,
+            "tied_points": 0,
+            "integrated_width": 0.625,
+            "signed_area_ms_probability": -20.40995804052633,
+            "absolute_area_ms_probability": 20.40995804052633,
+            "loading_weighted_mean_ms": -32.65593286484213,
+            "loading_weighted_mae_ms": 32.65593286484213
+          },
+          "crossings": []
+        },
+        "fresh": {
+          "stats": {
+            "points": 9,
+            "point_mean_ms": -35.09401042213593,
+            "point_mae_ms": 35.09401042213593,
+            "max_abs_ms": 68.49020333420258,
+            "negative_points": 9,
+            "positive_points": 0,
+            "tied_points": 0,
+            "integrated_width": 0.625,
+            "signed_area_ms_probability": -20.01540014774537,
+            "absolute_area_ms_probability": 20.01540014774537,
+            "loading_weighted_mean_ms": -32.02464023639259,
+            "loading_weighted_mae_ms": 32.02464023639259
+          },
+          "crossings": []
+        },
+        "gap_shift": {
+          "stats": {
+            "points": 9,
+            "point_mean_ms": 0.9085785018087731,
+            "point_mae_ms": 1.6572990261341276,
+            "max_abs_ms": 7.444958418300843,
+            "negative_points": 4,
+            "positive_points": 5,
+            "tied_points": 0,
+            "integrated_width": 0.625,
+            "signed_area_ms_probability": 0.39455789278095454,
+            "absolute_area_ms_probability": 0.7643546566967963,
+            "loading_weighted_mean_ms": 0.6312926284495273,
+            "loading_weighted_mae_ms": 1.222967450714874
+          },
+          "crossings": [
+            {
+              "bracket": [
+                0.4,
+                0.5
+              ],
+              "probability": 0.4842306454531523
+            },
+            {
+              "bracket": [
+                0.8,
+                0.85
+              ],
+              "probability": 0.8251152882982291
+            },
+            {
+              "bracket": [
+                0.85,
+                0.9
+              ],
+              "probability": 0.8504797779552556
+            }
+          ]
+        }
+      },
+      "excluding_any_low_success": {
+        "author": {
+          "stats": {
+            "points": 8,
+            "point_mean_ms": -31.011017320374858,
+            "point_mae_ms": 31.011017320374858,
+            "max_abs_ms": 54.74374231413657,
+            "negative_points": 8,
+            "positive_points": 0,
+            "tied_points": 0,
+            "integrated_width": 0.575,
+            "signed_area_ms_probability": -17.14298543886033,
+            "absolute_area_ms_probability": 17.14298543886033,
+            "loading_weighted_mean_ms": -29.813887719757098,
+            "loading_weighted_mae_ms": 29.813887719757098
+          },
+          "crossings": []
+        },
+        "fresh": {
+          "stats": {
+            "points": 8,
+            "point_mean_ms": -30.919486308127595,
+            "point_mae_ms": 30.919486308127595,
+            "max_abs_ms": 54.81587298680739,
+            "negative_points": 8,
+            "positive_points": 0,
+            "tied_points": 0,
+            "integrated_width": 0.575,
+            "signed_area_ms_probability": -16.93274823972012,
+            "absolute_area_ms_probability": 16.93274823972012,
+            "loading_weighted_mean_ms": -29.448257808208904,
+            "loading_weighted_mae_ms": 29.448257808208904
+          },
+          "crossings": []
+        },
+        "gap_shift": {
+          "stats": {
+            "points": 8,
+            "point_mean_ms": 0.09153101224726434,
+            "point_mae_ms": 0.9338416021132883,
+            "max_abs_ms": 2.6497957507714887,
+            "negative_points": 4,
+            "positive_points": 4,
+            "tied_points": 0,
+            "integrated_width": 0.575,
+            "signed_area_ms_probability": 0.21023719914020395,
+            "absolute_area_ms_probability": 0.5799993563494004,
+            "loading_weighted_mean_ms": 0.3656299115481808,
+            "loading_weighted_mae_ms": 1.008694532781566
+          },
+          "crossings": [
+            {
+              "bracket": [
+                0.4,
+                0.5
+              ],
+              "probability": 0.4842306454531523
+            },
+            {
+              "bracket": [
+                0.8,
+                0.85
+              ],
+              "probability": 0.8251152882982291
+            }
+          ]
+        }
+      },
+      "algorithms": {
+        "InsideOut": {
+          "author_optimum": {
+            "probability": 0.4,
+            "mean_ms": 63.70350743244381,
+            "successes": 400,
+            "tied_probabilities": [
+              0.4
+            ]
+          },
+          "fresh_optimum": {
+            "probability": 0.4,
+            "mean_ms": 63.9963329644275,
+            "successes": 400,
+            "tied_probabilities": [
+              0.4
+            ]
+          },
+          "optimum_position_preserved": true,
+          "optimum_delta_ms": 0.292825531983695,
+          "optimum_delta_pp": 0.0,
+          "fresh_minus_author_curve": {
+            "points": 13,
+            "point_mean_ms": 0.05259384168175201,
+            "point_mae_ms": 0.22318640050069624,
+            "max_abs_ms": 0.34634293375870584,
+            "negative_points": 6,
+            "positive_points": 7,
+            "tied_points": 0,
+            "integrated_width": 0.725,
+            "signed_area_ms_probability": 0.08190469083064454,
+            "absolute_area_ms_probability": 0.1525688547794779,
+            "loading_weighted_mean_ms": 0.11297198735261317,
+            "loading_weighted_mae_ms": 0.2104397996958316
+          },
+          "zero_success": {
+            "author": [],
+            "fresh": []
+          },
+          "low_success": {
+            "author": [],
+            "fresh": []
+          },
+          "success_thresholds": {
+            "0.9": {
+              "common_probabilities": [],
+              "author": null,
+              "fresh": null
+            },
+            "0.95": {
+              "common_probabilities": [],
+              "author": null,
+              "fresh": null
+            },
+            "0.99": {
+              "common_probabilities": [],
+              "author": null,
+              "fresh": null
+            },
+            "1.0": {
+              "common_probabilities": [],
+              "author": null,
+              "fresh": null
+            }
+          }
+        },
+        "NaiveParHung": {
+          "author_optimum": {
+            "probability": 0.4,
+            "mean_ms": 82.7911643576106,
+            "successes": 189,
+            "tied_probabilities": [
+              0.4
+            ]
+          },
+          "fresh_optimum": {
+            "probability": 0.4,
+            "mean_ms": 84.64461193392191,
+            "successes": 186,
+            "tied_probabilities": [
+              0.4
+            ]
+          },
+          "optimum_position_preserved": true,
+          "optimum_delta_ms": 1.8534475763113107,
+          "optimum_delta_pp": 0.0,
+          "fresh_minus_author_curve": {
+            "points": 9,
+            "point_mean_ms": -0.7805930203502653,
+            "point_mae_ms": 1.6789949563597224,
+            "max_abs_ms": 7.476618505789588,
+            "negative_points": 5,
+            "positive_points": 4,
+            "tied_points": 0,
+            "integrated_width": 0.625,
+            "signed_area_ms_probability": -0.297274405109359,
+            "absolute_area_ms_probability": 0.760324509022628,
+            "loading_weighted_mean_ms": -0.4756390481749744,
+            "loading_weighted_mae_ms": 1.216519214436205
+          },
+          "zero_success": {
+            "author": [],
+            "fresh": []
+          },
+          "low_success": {
+            "author": [],
+            "fresh": [
+              0.9
+            ]
+          },
+          "success_thresholds": {
+            "0.9": {
+              "common_probabilities": [],
+              "author": null,
+              "fresh": null
+            },
+            "0.95": {
+              "common_probabilities": [],
+              "author": null,
+              "fresh": null
+            },
+            "0.99": {
+              "common_probabilities": [],
+              "author": null,
+              "fresh": null
+            },
+            "1.0": {
+              "common_probabilities": [],
+              "author": null,
+              "fresh": null
+            }
+          }
+        }
+      }
+    }
+  },
+  "sources": [
+    {
+      "path": "results/atommovr-fig5de-author-20261210/metrics.json",
+      "sha256": "ad9fc66f2142c2a8fd82b074ee9a64c0d9abd78177da92ca8adcbfc6dd4f2794"
+    },
+    {
+      "path": "results/atommovr-fig5de-20261210/metrics.json",
+      "sha256": "b65b3e09549a0c6fc751f8d9bb385819cdbec02469c92e3c630fd583327106d4"
+    }
+  ]
+}

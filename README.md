@@ -14,7 +14,7 @@
 
 五个方向共登记 [64 篇论文](research/quantum-paper-lab/PAPERS.md)，**30 篇有仿真复现成果，其中 3 篇整篇达标、27 篇部分复现**。整篇达标要求模型、方法、基线、训练预算和结果选取规则与原文一致。部分复现按论文去重，下表的 26 篇加上单列的 [Sivak 等的图 5c](#图-5c-的规模效应)，每篇只算一次。公开实验数据的离线重算另列。
 
-按运行进度统计，58 篇已有运行记录，包含整篇达标的 3 篇、运行了参考实现的 34 篇、跑通部分作者工程的 16 篇和跑通配套基线的 5 篇。其余 4 篇还缺实现条件，2 篇是背景或综述。可查阅 [240 条运行记录](research/quantum-paper-lab/catalog/runs.json)、[复算示例](research/quantum-paper-lab/docs/REPRODUCTION_DIAGNOSIS.md)和[外部依赖说明](SYNC_SCOPE.md)。
+按运行进度统计，58 篇已有运行记录，包含整篇达标的 3 篇、运行了参考实现的 34 篇、跑通部分作者工程的 16 篇和跑通配套基线的 5 篇。其余 4 篇还缺实现条件，2 篇是背景或综述。可查阅 [253 条运行记录](research/quantum-paper-lab/catalog/runs.json)、[复算示例](research/quantum-paper-lab/docs/REPRODUCTION_DIAGNOSIS.md)和[外部依赖说明](SYNC_SCOPE.md)。
 
 ### 整篇仿真达标
 
@@ -70,6 +70,26 @@
 - **[144 比特 gross 码](research/quantum-paper-lab/directions/qec/LAHIRI_GROSS_COMPARISON.md)** 按附录给出的物理态制备，电路深度为 15，共 828 个双比特门。一至六阶均未出现未报警且超过纠错容限的故障。作者的逻辑位编号仍待确认。
 
 </details>
+
+### 逻辑加态、脉冲响应与其他仿真对照
+
+这 13 篇都有过运行记录。本批新增仿真、补算基线，并核对原图和作者归档。附加诊断和同一篇论文的新图不重复计数。
+
+| 论文与报告 | 本次结果 |
+| --- | --- |
+| [SNAP 脉冲蒸馏与同宽微调](research/quantum-paper-lab/directions/control/SNAP_MATCHED_COMPARISON.md) | 论文称超过千参数的蒸馏学生平均失真度更低。本地蒸馏为 0.003971，微调为 0.001698，蒸馏高 0.002273，排序相反。 |
+| [Bluvstein 等 ED8a 的解码设置](research/quantum-paper-lab/directions/qec/ED8A_ROUNDS_COMPARISON.md) | 新增 400 万次采样。4 到 20 轮的 d3/d5 抑制比原图约 2.00→2.06，主方案 1.841→1.570。未分解图为 2.058→2.130，仅作诊断。 |
+| [RLIonS 表 II 的最优步数差距](research/quantum-paper-lab/directions/compilation/RLIONS_GAPS_COMPARISON.md) | 按印刷精度，RLIonS 为 4/20 格、启发式和 SAT 为 10/10 格吻合。10 秒档最优率原文 57.52%，重算 57.16%，低 0.36 个百分点。 |
+| [全息光镊图 3 的相位误差](research/quantum-paper-lab/directions/rearrangement/HOLOGRAM_PHASE_COMPARISON.md) | 原图约 0.2 rad，相位型 CNN 为 0.3058 rad，高约 0.1058 rad。投影平均改变 −0.0028 rad，26 个样本的 CNN 误差都高于教师。 |
+| [Colmenarez 等的表面码逻辑加态](research/quantum-paper-lab/directions/qec/COLMENAREZ_PLUS_COMPARISON.md) | 14.1 亿次采样。原图可读的 362 点中 360 点在容限内，两点超差。234 组配对的方案优劣全部同向。 |
+| [Bennett 等的四态制备成本](research/quantum-paper-lab/directions/qec/BDSW_FORMATION_COMPARISON.md) | 正文写 0.117 ebit，精确最小均值为 0.117619，高 0.000619。四个态无法同时落在约定的印刷区间内。 |
+| [Deutsch 等的纯化收敛边界](research/quantum-paper-lab/directions/qec/DEJMPS_BOUNDARY_COMPARISON.md) | 原文预期 A 大于 1/2 时收敛。104 个内点均在 10–536 轮达到误差 10⁻¹²，13 个边界对照均未达到。 |
+| [Winklmann 等的原子检测阈值](research/quantum-paper-lab/directions/imaging-readout/FISHER_CURVES_COMPARISON.md) | 在 60 个电子的剂量下，SN 占据方差的论文拟合为 195.568，本次为 185.170，低 10.398 平方电子。低剂量的相对差距更大。 |
+| [AtomMovr 图 5e 的重排时间](research/quantum-paper-lab/directions/rearrangement/ATOMMOVR_TIME_COMPARISON.md) | 棋盘交叉点从作者数据的 90.249% 移至本地 90.208%，低 0.041 个百分点。水平条纹第二次交叉从 63.876% 移至 72.451%，高 8.575 个百分点。 |
+| [Kimble 等图 4 的固定角压缩](research/quantum-paper-lab/directions/control/QND_MINIMAX_COMPARISON.md) | 原文公式最大偏差 27.477%。放开压缩量、固定角和混合度后，最小仍有 13.496%，高于 3% 容差 10.496 个百分点。 |
+| [鲁棒量子门图 16 的脉冲响应](research/quantum-paper-lab/directions/control/ROBUST_RESPONSE_COMPARISON.md) | −50 至 50 MHz 内，复合脉冲 159/606 点、神经脉冲 50/202 点在原图半线宽内。零失谐时有 7/8 条曲线吻合。 |
+| [Meier 等四比特码的蒸馏成本](research/quantum-paper-lab/directions/qec/MEK_ENVELOPE_COMPARISON.md) | 1,014 个目标区间中，648 段同成本，253 段有更省方案，113 段原图方案库没有可行解。图 7 的 16 段最优次序均与前次一致。 |
+| [Birnbaum 等光子阻塞谱的外翼](research/quantum-paper-lab/directions/control/BIRNBAUM_WINGS_COMPARISON.md) | 原图 8 个外翼超差点中，4 点可用共同背景解释，其余 4 点偏差方向相反。全部 8 点的共同可行区间为空。 |
 
 ### 新增仿真与差异排查
 

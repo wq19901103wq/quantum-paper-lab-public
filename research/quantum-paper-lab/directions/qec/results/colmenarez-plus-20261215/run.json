@@ -1,0 +1,66 @@
+{
+  "experiment": {
+    "id": "qec-colmenarez-plus",
+    "direction": "qec",
+    "script": "scripts/colmenarez_plus.py"
+  },
+  "status": "passed",
+  "exit_code": 0,
+  "elapsed_seconds": 0.026558374986052513,
+  "command": [
+    "python3",
+    "-B",
+    "scripts/colmenarez_plus.py",
+    "--output",
+    "results/colmenarez-plus-20261215/metrics.json"
+  ],
+  "additional_commands": [
+    {
+      "command": [
+        "python3",
+        "scripts/colmenarez_plus.py",
+        "--sample",
+        "--output",
+        "results/colmenarez-plus-20261215/metrics.json"
+      ],
+      "timestamp_utc": "2026-12-14T20:13:02Z",
+      "packages": {
+        "numpy": "1.26.4",
+        "stim": "1.16.0",
+        "pymatching": "2.4.0"
+      },
+      "archive_sha256": "c9f3d465ee495d51e403725b28a0dcfb68d2a085a57734a0dfd2b657c5a7bd25"
+    },
+    {
+      "command": [
+        "python3",
+        "scripts/colmenarez_plus_reference.py",
+        "fig5-plus-new.pdf",
+        "--output",
+        "reference.csv"
+      ],
+      "packages": {
+        "numpy": "1.26.4",
+        "pdftocairo": "26.06.0"
+      },
+      "pdf_sha256": "898c3e0d054c8bf6caf81670c6112bd625c1dc72851bfd18ba79a57e91523f26"
+    }
+  ],
+  "timestamp_utc": "2026-12-14T20:24:29.800580+00:00",
+  "environment": {
+    "python": "3.11.15",
+    "machine": "arm64",
+    "packages": {}
+  },
+  "sha256": {
+    "scripts/colmenarez_plus.py": "834bd6815964af76012604102aea3e0b85dc1c42994d8260e72b3ebbf69beec0",
+    "tests/test_colmenarez_plus.py": "f4ff56afce4a8299b222737f3335639a44d18dbcf29aadc5b95474222e70c70f",
+    "scripts/colmenarez_plus_reference.py": "b03d4c1c9e31c892e289a0b62d2c24dcd854a0b569c039726c96d250ae86bbb4",
+    "tests/test_colmenarez_plus_reference.py": "7469535f76542af2ac297000c731e2b3728e40f6c057358f4a150de170d0e9d8",
+    "scripts/colmenarez_compare.py": "105dba85e33245e24bf4f83d896538f44aebbc0021479519aabb0f29968ef443",
+    "scripts/colmenarez_fig5.py": "0219bb0ab6fd9bfcd1b325c6ee94b43b40612cf15588723de904cfe4f4d44413",
+    "scripts/decoder_metrics.py": "b688ac11226f4d8e7b63b5743a3d9d56060d8ed2366e526236a50a94a4f78cda",
+    "results/colmenarez-plus-20261215/reference.csv": "bff07c673ca9925f5fdc01c3244b40438428ab2b3589266e04eab5a640323f07",
+    "results/colmenarez-plus-20261215/sampled.json": "c634643e3476bfc8b2b600dddcd11a05fbe4d0c2ab04343bb218c9d6f699b9ba"
+  }
+}

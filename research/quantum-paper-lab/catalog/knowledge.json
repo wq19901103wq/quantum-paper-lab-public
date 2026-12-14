@@ -3445,6 +3445,144 @@
       "topic_ids": [
         "imaging-readout"
       ]
+    },
+    {
+      "id": "snap-matched-comparison",
+      "path": "directions/control/SNAP_MATCHED_COMPARISON.md",
+      "title": "SNAP 脉冲蒸馏与同宽微调",
+      "category": "implementation",
+      "summary": "固定 6,368 参数和 1,000 个测试角，重建同宽 MLP 并做 10 轮物理微调。",
+      "topic_ids": [
+        "quantum-control"
+      ]
+    },
+    {
+      "id": "ed8a-rounds-comparison",
+      "path": "directions/qec/ED8A_ROUNDS_COMPARISON.md",
+      "title": "Bluvstein 等 ED8a 的解码设置",
+      "category": "implementation",
+      "summary": "固定 20 个电路，把同一组检测事件交给分解和未分解两种匹配图。",
+      "topic_ids": [
+        "neutral-atom-decoding"
+      ]
+    },
+    {
+      "id": "rlions-gaps-comparison",
+      "path": "directions/compilation/RLIONS_GAPS_COMPARISON.md",
+      "title": "RLIonS 表 II 的最优步数差距",
+      "category": "implementation",
+      "summary": "对照作者归档的六行五列，按每档 5,000 次还原四类差距的次数。",
+      "topic_ids": [
+        "compilation"
+      ]
+    },
+    {
+      "id": "hologram-phase-comparison",
+      "path": "directions/rearrangement/HOLOGRAM_PHASE_COMPARISON.md",
+      "title": "全息光镊图 3 的相位误差",
+      "category": "implementation",
+      "summary": "用同一批 26 个留出样本比较相位型 CNN、未投影预测和裁剪教师。",
+      "topic_ids": [
+        "rearrangement",
+        "imaging-readout"
+      ]
+    },
+    {
+      "id": "colmenarez-plus-comparison",
+      "path": "directions/qec/COLMENAREZ_PLUS_COMPARISON.md",
+      "title": "Colmenarez 等的表面码逻辑加态",
+      "category": "implementation",
+      "summary": "用作者 450 条逻辑加态电路仿真，逐一对照论文四个面板的编码方案。",
+      "topic_ids": [
+        "noise-qec",
+        "reproduction-methods"
+      ]
+    },
+    {
+      "id": "bdsw-formation-comparison",
+      "path": "directions/qec/BDSW_FORMATION_COMPARISON.md",
+      "title": "Bennett 等的四态制备成本",
+      "category": "implementation",
+      "summary": "以解析下界、独立等权构造和原有 16 个解核对单副本生成纠缠。",
+      "topic_ids": [
+        "noise-qec",
+        "reproduction-methods"
+      ]
+    },
+    {
+      "id": "dejmps-boundary-comparison",
+      "path": "directions/qec/DEJMPS_BOUNDARY_COMPARISON.md",
+      "title": "Deutsch 等的纯化收敛边界",
+      "category": "implementation",
+      "summary": "按式（10）迭代 117 个 Bell 分布，同时保留到分界面的距离。",
+      "topic_ids": [
+        "noise-qec",
+        "reproduction-methods"
+      ]
+    },
+    {
+      "id": "fisher-curves-comparison",
+      "path": "directions/imaging-readout/FISHER_CURVES_COMPARISON.md",
+      "title": "Winklmann 等的原子检测阈值",
+      "category": "implementation",
+      "summary": "用公开相机配置下的本地方差重算 240 个剂量的分类阈值及条件误报、漏报率。",
+      "topic_ids": [
+        "imaging-readout"
+      ]
+    },
+    {
+      "id": "atommovr-time-comparison",
+      "path": "directions/rearrangement/ATOMMOVR_TIME_COMPARISON.md",
+      "title": "AtomMovr 图 5e 的重排时间",
+      "category": "implementation",
+      "summary": "按作者成功试次的平均耗时，比较两种方法随装载率改变的快慢次序。",
+      "topic_ids": [
+        "rearrangement"
+      ]
+    },
+    {
+      "id": "qnd-minimax-comparison",
+      "path": "directions/control/QND_MINIMAX_COMPARISON.md",
+      "title": "Kimble 等图 4 的固定角压缩",
+      "category": "implementation",
+      "summary": "允许任意固定物理协方差，求 101 个原图读数上最大相对偏差的最小值。",
+      "topic_ids": [
+        "kimble-lab",
+        "quantum-squeezing",
+        "reproduction-methods"
+      ]
+    },
+    {
+      "id": "robust-response-comparison",
+      "path": "directions/control/ROBUST_RESPONSE_COMPARISON.md",
+      "title": "鲁棒量子门图 16 的脉冲响应",
+      "category": "implementation",
+      "summary": "按训练损失从九次搜索中选三种复合脉冲，与本地神经脉冲一起对照正式版图 16 上半图。",
+      "topic_ids": [
+        "quantum-control"
+      ]
+    },
+    {
+      "id": "mek-envelope-comparison",
+      "path": "directions/qec/MEK_ENVELOPE_COMPARISON.md",
+      "title": "Meier 等四比特码的蒸馏成本",
+      "category": "implementation",
+      "summary": "在图 6 的 83 个不同输入下，比较原图 11 个方案和放开先后顺序后的最低成本。",
+      "topic_ids": [
+        "noise-qec",
+        "reproduction-methods"
+      ]
+    },
+    {
+      "id": "birnbaum-wings-comparison",
+      "path": "directions/control/BIRNBAUM_WINGS_COMPARISON.md",
+      "title": "Birnbaum 等光子阻塞谱的外翼",
+      "category": "implementation",
+      "summary": "在原有双偏振稳态谱上检验独立泊松背景能否同时解释透射和零延迟关联。",
+      "topic_ids": [
+        "kimble-lab",
+        "reproduction-methods"
+      ]
     }
   ],
   "search_goal_groups": [
@@ -6549,7 +6687,8 @@
         "waiting-stability-protocol",
         "waiting-stability-comparison",
         "method-selection",
-        "qec-error-rate-comparability"
+        "qec-error-rate-comparability",
+        "ed8a-rounds-comparison"
       ],
       "relations": [
         {
@@ -6721,6 +6860,11 @@
           "catalog": "sources",
           "id": "surface-code-scaling-google-2023",
           "reason": "论文ref. 131的邻接次序及末端测量参考，不能等同于ED8a完整电路。"
+        },
+        {
+          "catalog": "runs",
+          "id": "qec-ed8a-rounds",
+          "reason": "固定 20 个电路，把同一组检测事件交给分解和未分解两种匹配图。"
         }
       ]
     },
@@ -6952,7 +7096,11 @@
         "sivak-pairs-comparison",
         "lahiri-gross-basis-comparison",
         "cat-interpolation-comparison",
-        "cmda-faults-comparison"
+        "cmda-faults-comparison",
+        "colmenarez-plus-comparison",
+        "bdsw-formation-comparison",
+        "dejmps-boundary-comparison",
+        "mek-envelope-comparison"
       ],
       "relations": [
         {
@@ -7189,6 +7337,26 @@
           "catalog": "runs",
           "id": "qec-cmda-faults",
           "reason": "对全部 24 位检测结果求最大似然解码表，在原有 30 万个窗口上与 MWPM 配对比较。"
+        },
+        {
+          "catalog": "runs",
+          "id": "qec-colmenarez-plus",
+          "reason": "用作者 450 条逻辑加态电路仿真，逐一对照论文四个面板的编码方案。"
+        },
+        {
+          "catalog": "runs",
+          "id": "qec-bdsw-formation",
+          "reason": "以解析下界、独立等权构造和原有 16 个解核对单副本生成纠缠。"
+        },
+        {
+          "catalog": "runs",
+          "id": "qec-dejmps-boundary",
+          "reason": "按式（10）迭代 117 个 Bell 分布，同时保留到分界面的距离。"
+        },
+        {
+          "catalog": "runs",
+          "id": "qec-mek-envelope",
+          "reason": "在图 6 的 83 个不同输入下，比较原图 11 个方案和放开先后顺序后的最低成本。"
         }
       ]
     },
@@ -7339,7 +7507,9 @@
         "qrm-reachable-comparison",
         "ppo-exact-comparison",
         "tetris-fit-comparison",
-        "cnn-label-ties-comparison"
+        "cnn-label-ties-comparison",
+        "hologram-phase-comparison",
+        "atommovr-time-comparison"
       ],
       "relations": [
         {
@@ -7491,6 +7661,16 @@
           "catalog": "runs",
           "id": "rearrangement-cnn-label-ties",
           "reason": "对三种原尺寸各 20 个初态求整数最优指派，再寻找代价不变而标签与首解差异最大的指派。"
+        },
+        {
+          "catalog": "runs",
+          "id": "rearrangement-hologram-phase",
+          "reason": "用同一批 26 个留出样本比较相位型 CNN、未投影预测和裁剪教师。"
+        },
+        {
+          "catalog": "runs",
+          "id": "rearrangement-atommovr-time",
+          "reason": "按作者成功试次的平均耗时，比较两种方法随装载率改变的快慢次序。"
         }
       ]
     },
@@ -7517,7 +7697,9 @@
         "active-quantum-measurement-reading",
         "gpt-low-clue-comparison",
         "ensemble-edges-comparison",
-        "projection-rounding-comparison"
+        "projection-rounding-comparison",
+        "hologram-phase-comparison",
+        "fisher-curves-comparison"
       ],
       "relations": [
         {
@@ -7604,6 +7786,16 @@
           "catalog": "runs",
           "id": "imaging-readout-projection-rounding",
           "reason": "由两次相对误差反推可用缩放去除的平行分量，与原始向量直接点积比较。"
+        },
+        {
+          "catalog": "runs",
+          "id": "rearrangement-hologram-phase",
+          "reason": "用同一批 26 个留出样本比较相位型 CNN、未投影预测和裁剪教师。"
+        },
+        {
+          "catalog": "runs",
+          "id": "imaging-readout-fisher-curves",
+          "reason": "用公开相机配置下的本地方差重算 240 个剂量的分类阈值及条件误报、漏报率。"
         }
       ]
     },
@@ -7625,7 +7817,8 @@
         "method-selection",
         "zen-fault-orders-comparison",
         "lahiri-gross-basis-comparison",
-        "adaptive-replay-comparison"
+        "adaptive-replay-comparison",
+        "rlions-gaps-comparison"
       ],
       "relations": [
         {
@@ -7662,6 +7855,11 @@
           "catalog": "runs",
           "id": "compilation-adaptive-replay",
           "reason": "复算 715 条电路记录的双比特门去除比例，限定用 16 条验证电路选择规则。"
+        },
+        {
+          "catalog": "runs",
+          "id": "compilation-rlions-gaps",
+          "reason": "对照作者归档的六行五列，按每档 5,000 次还原四类差距的次数。"
         }
       ]
     },
@@ -7695,7 +7893,9 @@
         "takeno-frequency-comparison",
         "peters-affine-comparison",
         "ghz-conditional-comparison",
-        "mot-trajectories-comparison"
+        "mot-trajectories-comparison",
+        "snap-matched-comparison",
+        "robust-response-comparison"
       ],
       "relations": [
         {
@@ -7827,6 +8027,16 @@
           "catalog": "runs",
           "id": "control-mot-trajectories",
           "reason": "复算归档的两组 200 条轨迹，按共同种子重采样，比较第 16 步的偏移补偿及转冷设定。"
+        },
+        {
+          "catalog": "runs",
+          "id": "control-snap-matched",
+          "reason": "固定 6,368 参数和 1,000 个测试角，重建同宽 MLP 并做 10 轮物理微调。"
+        },
+        {
+          "catalog": "runs",
+          "id": "control-robust-response",
+          "reason": "按训练损失从九次搜索中选三种复合脉冲，与本地神经脉冲一起对照正式版图 16 上半图。"
         }
       ]
     },
@@ -8028,7 +8238,13 @@
         "sivak-pairs-comparison",
         "lahiri-gross-basis-comparison",
         "cat-interpolation-comparison",
-        "ghz-conditional-comparison"
+        "ghz-conditional-comparison",
+        "colmenarez-plus-comparison",
+        "bdsw-formation-comparison",
+        "dejmps-boundary-comparison",
+        "qnd-minimax-comparison",
+        "mek-envelope-comparison",
+        "birnbaum-wings-comparison"
       ],
       "relations": [
         {
@@ -8495,6 +8711,36 @@
           "catalog": "runs",
           "id": "control-ghz-conditional",
           "reason": "以九次条件测量的确定性积分检验固定动作，比较相干、分布和无条件解析解。"
+        },
+        {
+          "catalog": "runs",
+          "id": "qec-colmenarez-plus",
+          "reason": "用作者 450 条逻辑加态电路仿真，逐一对照论文四个面板的编码方案。"
+        },
+        {
+          "catalog": "runs",
+          "id": "qec-bdsw-formation",
+          "reason": "以解析下界、独立等权构造和原有 16 个解核对单副本生成纠缠。"
+        },
+        {
+          "catalog": "runs",
+          "id": "qec-dejmps-boundary",
+          "reason": "按式（10）迭代 117 个 Bell 分布，同时保留到分界面的距离。"
+        },
+        {
+          "catalog": "runs",
+          "id": "control-qnd-minimax",
+          "reason": "允许任意固定物理协方差，求 101 个原图读数上最大相对偏差的最小值。"
+        },
+        {
+          "catalog": "runs",
+          "id": "qec-mek-envelope",
+          "reason": "在图 6 的 83 个不同输入下，比较原图 11 个方案和放开先后顺序后的最低成本。"
+        },
+        {
+          "catalog": "runs",
+          "id": "control-birnbaum-wings",
+          "reason": "在原有双偏振稳态谱上检验独立泊松背景能否同时解释透射和零延迟关联。"
         }
       ]
     },
@@ -9052,7 +9298,9 @@
         "duan-paths-comparison",
         "broadband-grid-comparison",
         "dense-bounds-comparison",
-        "birnbaum-ideal-comparison"
+        "birnbaum-ideal-comparison",
+        "qnd-minimax-comparison",
+        "birnbaum-wings-comparison"
       ],
       "relations": [
         {
@@ -10856,6 +11104,16 @@
           "catalog": "runs",
           "id": "control-birnbaum-ideal",
           "reason": "在补充图 1 的 557 个不同失谐上求解双偏振稳态，比较两档截断和全部红线顶点。"
+        },
+        {
+          "catalog": "runs",
+          "id": "control-qnd-minimax",
+          "reason": "允许任意固定物理协方差，求 101 个原图读数上最大相对偏差的最小值。"
+        },
+        {
+          "catalog": "runs",
+          "id": "control-birnbaum-wings",
+          "reason": "在原有双偏振稳态谱上检验独立泊松背景能否同时解释透射和零延迟关联。"
         }
       ]
     },
@@ -11738,7 +11996,8 @@
         "bk-noise-comparison",
         "broadband-grid-comparison",
         "takeno-frequency-comparison",
-        "dense-bounds-comparison"
+        "dense-bounds-comparison",
+        "qnd-minimax-comparison"
       ],
       "relations": [
         {
@@ -11880,6 +12139,11 @@
           "catalog": "runs",
           "id": "control-dense-bounds",
           "reason": "以有理区间和有界对数余项判断全部正光子数上的容量排序，核对两处交点的六项印刷数字。"
+        },
+        {
+          "catalog": "runs",
+          "id": "control-qnd-minimax",
+          "reason": "允许任意固定物理协方差，求 101 个原图读数上最大相对偏差的最小值。"
         }
       ]
     },
@@ -12409,7 +12673,8 @@
         "atommovr-fig2a-comparison",
         "atommovr-fig5de-comparison",
         "atommovr-fig3-comparison",
-        "atommovr-supply-comparison"
+        "atommovr-supply-comparison",
+        "atommovr-time-comparison"
       ]
     },
     {
@@ -12432,7 +12697,8 @@
         "atommovr-fig2a-comparison",
         "atommovr-fig5de-comparison",
         "atommovr-fig3-comparison",
-        "atommovr-supply-comparison"
+        "atommovr-supply-comparison",
+        "atommovr-time-comparison"
       ]
     },
     {
@@ -16177,7 +16443,8 @@
         "kimble-blockade-experiment-2005",
         "birnbaum-blockade-comparison",
         "kimble-fulltext-status",
-        "birnbaum-ideal-comparison"
+        "birnbaum-ideal-comparison",
+        "birnbaum-wings-comparison"
       ],
       "related_source_ids": [
         "kimble-author-feed",
@@ -17330,7 +17597,8 @@
         "kimble-visual-guide",
         "kimble-resources",
         "qnd-optics-comparison",
-        "qnd-fixed-comparison"
+        "qnd-fixed-comparison",
+        "qnd-minimax-comparison"
       ],
       "related_source_ids": [
         "kimble-author-feed"
@@ -23045,7 +23313,8 @@
       "paper_id": "arxiv:quant-ph/9604039",
       "document_ids": [
         "dejmps-comparison",
-        "dejmps-stopping-comparison"
+        "dejmps-stopping-comparison",
+        "dejmps-boundary-comparison"
       ],
       "version": "arXiv:quant-ph/9604039v1，1996-04-30",
       "reading_level": "selected-sections",
@@ -23126,7 +23395,8 @@
       "paper_id": "arxiv:2601.05113",
       "document_ids": [
         "colmenarez-comparison",
-        "colmenarez-bridge-comparison"
+        "colmenarez-bridge-comparison",
+        "colmenarez-plus-comparison"
       ],
       "version": "npj Quantum Information 12, 159 (2026)",
       "reading_level": "selected-sections",
@@ -24772,7 +25042,8 @@
       "paper_id": "arxiv:1204.4221",
       "document_ids": [
         "mek-comparison",
-        "mek-precision-comparison"
+        "mek-precision-comparison",
+        "mek-envelope-comparison"
       ],
       "version": "arXiv:1204.4221v1，2012-04-18",
       "reading_level": "selected-sections",
@@ -24800,7 +25071,8 @@
       "document_ids": [
         "bdsw-hashing-comparison",
         "bdsw-five-comparison",
-        "bdsw-symplectic-comparison"
+        "bdsw-symplectic-comparison",
+        "bdsw-formation-comparison"
       ],
       "version": "arXiv:quant-ph/9604024v2，1996-08-08",
       "reading_level": "selected-sections",

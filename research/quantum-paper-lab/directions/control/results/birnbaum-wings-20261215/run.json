@@ -1,0 +1,31 @@
+{
+  "experiment": {
+    "id": "control-birnbaum-wings",
+    "direction": "control",
+    "script": "scripts/birnbaum_wings.py"
+  },
+  "status": "passed",
+  "exit_code": 0,
+  "elapsed_seconds": 0.019126125029288232,
+  "command": [
+    "python3",
+    "-B",
+    "scripts/birnbaum_wings.py",
+    "--output",
+    "results/birnbaum-wings-20261215/metrics.json"
+  ],
+  "additional_commands": [],
+  "timestamp_utc": "2026-12-14T20:41:20.741418+00:00",
+  "environment": {
+    "python": "3.11.15",
+    "machine": "arm64",
+    "packages": {}
+  },
+  "sha256": {
+    "scripts/birnbaum_wings.py": "40e59f4ea816e23c2cb7bc79fe787bd4c8f249f4fdc23b2fed5db894d9428e86",
+    "tests/test_birnbaum_wings.py": "d66f6feeb8270a2479b7ffe69e4d9c7e1965e1cf485cc7a395f3b26aff362251",
+    "results/birnbaum-ideal-20261215/comparison.csv": "07d6c771e7b928f3a0355a4e02615dbdeae26011671548e510ecbd792825dded",
+    "results/birnbaum-ideal-20261215/states.csv": "17cf178953066e6c902bf420ffcc0f1dbe014fc4493c19e20ac3aa1057693c60",
+    "results/birnbaum-ideal-20261215/metrics.json": "f6b9a8d5004eaa543c8bb17541de11d18e8f0f78bca00a2c9542097f89656214"
+  }
+}

@@ -1,0 +1,596 @@
+{
+  "paper_id": "arxiv:quant-ph/9604024v2",
+  "paper_reproduced": false,
+  "scope": "single-copy two-qubit E_F; not regularized cost",
+  "units": "ebit per prepared pair",
+  "protocol": {
+    "claim_abs_tolerance": 0.0005,
+    "feasibility": 1e-12,
+    "average_abs_tolerance": 1e-09,
+    "new_search_starts": 0,
+    "selection": "fixed archived best; report all stored runs",
+    "decimal_precisions": [
+      60,
+      80
+    ]
+  },
+  "archive": {
+    "path": "results/bdsw-search-20261214/metrics.json",
+    "sha256": "b495f1206033c583fb119c19fd6faa467dcd100a3e81f7204edb9e0bbba021e8",
+    "selected_start": 8,
+    "original_budget": {
+      "seed": 20261214,
+      "n_starts": 16,
+      "max_iter_per_start": 500
+    }
+  },
+  "wootters": {
+    "concurrence": "0.250",
+    "schmidt_large": "0.984122918275927110647408174972799951354115213161448853323445",
+    "entropy": "0.117618873770917911667680827941591911005607294847946937516458",
+    "precision_80": {
+      "concurrence": "0.250",
+      "schmidt_large": "0.9841229182759271106474081749727999513541152131614488533234467207641853864921224",
+      "entropy": "0.11761887377091791166768082794159191100560729484794693751644735354175442092567604"
+    },
+    "precision_difference": "1.064645824557907432396E-59",
+    "spin_flip_square_root_spectrum": [
+      "0.625",
+      "0.125",
+      "0.125",
+      "0.125"
+    ],
+    "exact_expression": "h2((4+sqrt(15))/8)"
+  },
+  "independent_decomposition": {
+    "per_state_entropy": [
+      0.11761887377091715,
+      0.11761887377091715,
+      0.11761887377091715,
+      0.11761887377091715
+    ],
+    "average_entropy": 0.11761887377091715,
+    "per_state_concurrence": [
+      0.2500000000000001,
+      0.2500000000000001,
+      0.2500000000000001,
+      0.2500000000000001
+    ],
+    "normalization_max_diff": 0.0,
+    "mixing_max_diff": 5.551115123125783e-17,
+    "feasible": true,
+    "differences_per_state_vs_print": [
+      0.0006188737709171416,
+      0.0006188737709171416,
+      0.0006188737709171416,
+      0.0006188737709171416
+    ],
+    "all_states_match_print": false
+  },
+  "archived_best": {
+    "per_state_entropy": [
+      0.11761887377090657,
+      0.11761887377090459,
+      0.11761887377089071,
+      0.1176188737709687
+    ],
+    "average_entropy": 0.11761887377091763,
+    "per_state_concurrence": [
+      0.2499999999999852,
+      0.2499999999999841,
+      0.24999999999996406,
+      0.2500000000000656
+    ],
+    "normalization_max_diff": 4.440892098500626e-16,
+    "mixing_max_diff": 9.769963343818204e-15,
+    "feasible": true,
+    "differences_per_state_vs_print": [
+      0.0006188737709065667,
+      0.0006188737709045822,
+      0.0006188737708907044,
+      0.0006188737709686976
+    ],
+    "all_states_match_print": false
+  },
+  "archive_audit": [
+    {
+      "start": 1,
+      "solver_success": true,
+      "per_state_entropy": [
+        0.1176188737709449,
+        0.11761887377089071,
+        0.11761887377091516,
+        0.1176188737709264
+      ],
+      "average_entropy": 0.1176188737709193,
+      "per_state_concurrence": [
+        0.25000000000003436,
+        0.24999999999996564,
+        0.24999999999999678,
+        0.250000000000011
+      ],
+      "normalization_max_diff": 2.220446049250313e-16,
+      "mixing_max_diff": 3.2848327995759005e-15,
+      "feasible": true,
+      "differences_per_state_vs_print": [
+        0.0006188737709448972,
+        0.0006188737708907044,
+        0.000618873770915157,
+        0.0006188737709263981
+      ],
+      "all_states_match_print": false
+    },
+    {
+      "start": 2,
+      "solver_success": true,
+      "per_state_entropy": [
+        0.11761887377089467,
+        0.11761887377095813,
+        0.11761887377094624,
+        0.11761887377089335
+      ],
+      "average_entropy": 0.1176188737709231,
+      "per_state_concurrence": [
+        0.24999999999996936,
+        0.2500000000000537,
+        0.2500000000000377,
+        0.2499999999999691
+      ],
+      "normalization_max_diff": 2.220446049250313e-16,
+      "mixing_max_diff": 9.214851641760209e-15,
+      "feasible": true,
+      "differences_per_state_vs_print": [
+        0.0006188737708946596,
+        0.0006188737709581227,
+        0.0006188737709462294,
+        0.0006188737708933412
+      ],
+      "all_states_match_print": false
+    },
+    {
+      "start": 3,
+      "solver_success": true,
+      "per_state_entropy": [
+        0.11761887377089995,
+        0.11761887377089071,
+        0.11761887377089467,
+        0.1176188737709925
+      ],
+      "average_entropy": 0.11761887377091947,
+      "per_state_concurrence": [
+        0.249999999999977,
+        0.24999999999996547,
+        0.24999999999997122,
+        0.250000000000097
+      ],
+      "normalization_max_diff": 2.220446049250313e-16,
+      "mixing_max_diff": 6.602589996598519e-15,
+      "feasible": true,
+      "differences_per_state_vs_print": [
+        0.000618873770899947,
+        0.0006188737708907044,
+        0.0006188737708946596,
+        0.000618873770992498
+      ],
+      "all_states_match_print": false
+    },
+    {
+      "start": 4,
+      "solver_success": true,
+      "per_state_entropy": [
+        0.1176188737708927,
+        0.1176188737708927,
+        0.11761887377092706,
+        0.11761887377096276
+      ],
+      "average_entropy": 0.1176188737709188,
+      "per_state_concurrence": [
+        0.2499999999999682,
+        0.24999999999996697,
+        0.2500000000000128,
+        0.2500000000000592
+      ],
+      "normalization_max_diff": 2.220446049250313e-16,
+      "mixing_max_diff": 4.9960045832826994e-15,
+      "feasible": true,
+      "differences_per_state_vs_print": [
+        0.0006188737708926889,
+        0.0006188737708926889,
+        0.0006188737709270503,
+        0.0006188737709627579
+      ],
+      "all_states_match_print": false
+    },
+    {
+      "start": 5,
+      "solver_success": true,
+      "per_state_entropy": [
+        0.11761887377092442,
+        0.11761887377091847,
+        0.11761887377090392,
+        0.11761887377092706
+      ],
+      "average_entropy": 0.11761887377091847,
+      "per_state_concurrence": [
+        0.2500000000000086,
+        0.2499999999999998,
+        0.2499999999999837,
+        0.25000000000001193
+      ],
+      "normalization_max_diff": 4.440892098500626e-16,
+      "mixing_max_diff": 2.5535138990000147e-15,
+      "feasible": true,
+      "differences_per_state_vs_print": [
+        0.0006188737709244135,
+        0.00061887377091846,
+        0.000618873770903916,
+        0.0006188737709270503
+      ],
+      "all_states_match_print": false
+    },
+    {
+      "start": 6,
+      "solver_success": true,
+      "per_state_entropy": [
+        0.11761887377092244,
+        0.11761887377091979,
+        0.11761887377093433,
+        0.11761887377089733
+      ],
+      "average_entropy": 0.11761887377091848,
+      "per_state_concurrence": [
+        0.25000000000000616,
+        0.25000000000000233,
+        0.2500000000000213,
+        0.24999999999997405
+      ],
+      "normalization_max_diff": 4.440892098500626e-16,
+      "mixing_max_diff": 2.6090252315211686e-15,
+      "feasible": true,
+      "differences_per_state_vs_print": [
+        0.000618873770922429,
+        0.0006188737709197784,
+        0.0006188737709343223,
+        0.0006188737708973241
+      ],
+      "all_states_match_print": false
+    },
+    {
+      "start": 7,
+      "solver_success": true,
+      "per_state_entropy": [
+        0.11761887377094293,
+        0.11761887377090526,
+        0.11761887377091186,
+        0.11761887377091583
+      ],
+      "average_entropy": 0.11761887377091897,
+      "per_state_concurrence": [
+        0.2500000000000337,
+        0.24999999999998532,
+        0.24999999999999134,
+        0.249999999999998
+      ],
+      "normalization_max_diff": 2.220446049250313e-16,
+      "mixing_max_diff": 4.6074255526674e-15,
+      "feasible": true,
+      "differences_per_state_vs_print": [
+        0.0006188737709429265,
+        0.0006188737709052483,
+        0.0006188737709118541,
+        0.0006188737709158232
+      ],
+      "all_states_match_print": false
+    },
+    {
+      "start": 8,
+      "solver_success": true,
+      "per_state_entropy": [
+        0.11761887377090657,
+        0.11761887377090459,
+        0.11761887377089071,
+        0.1176188737709687
+      ],
+      "average_entropy": 0.11761887377091763,
+      "per_state_concurrence": [
+        0.2499999999999852,
+        0.2499999999999841,
+        0.24999999999996406,
+        0.2500000000000656
+      ],
+      "normalization_max_diff": 4.440892098500626e-16,
+      "mixing_max_diff": 9.769963343818204e-15,
+      "feasible": true,
+      "differences_per_state_vs_print": [
+        0.0006188737709065667,
+        0.0006188737709045822,
+        0.0006188737708907044,
+        0.0006188737709686976
+      ],
+      "all_states_match_print": false
+    },
+    {
+      "start": 9,
+      "solver_success": true,
+      "per_state_entropy": [
+        0.11761887377093301,
+        0.11761887377093962,
+        0.11761887377091913,
+        0.1176188737709026
+      ],
+      "average_entropy": 0.11761887377092359,
+      "per_state_concurrence": [
+        0.25000000000001876,
+        0.250000000000028,
+        0.2500000000000007,
+        0.24999999999998015
+      ],
+      "normalization_max_diff": 4.440892098500626e-16,
+      "mixing_max_diff": 1.998402358065734e-15,
+      "feasible": true,
+      "differences_per_state_vs_print": [
+        0.0006188737709330039,
+        0.0006188737709396097,
+        0.0006188737709191261,
+        0.0006188737709025977
+      ],
+      "all_states_match_print": false
+    },
+    {
+      "start": 10,
+      "solver_success": true,
+      "per_state_entropy": [
+        0.11761887377091847,
+        0.1176188737709145,
+        0.11761887377092375,
+        0.11761887377092045
+      ],
+      "average_entropy": 0.1176188737709193,
+      "per_state_concurrence": [
+        0.25000000000000083,
+        0.2499999999999967,
+        0.25000000000000683,
+        0.2500000000000032
+      ],
+      "normalization_max_diff": 4.440892098500626e-16,
+      "mixing_max_diff": 5.159599556442958e-16,
+      "feasible": true,
+      "differences_per_state_vs_print": [
+        0.00061887377091846,
+        0.0006188737709144909,
+        0.0006188737709237474,
+        0.0006188737709204445
+      ],
+      "all_states_match_print": false
+    },
+    {
+      "start": 11,
+      "solver_success": true,
+      "per_state_entropy": [
+        0.11761887377092906,
+        0.11761887377090526,
+        0.11761887377091847,
+        0.11761887377092112
+      ],
+      "average_entropy": 0.11761887377091847,
+      "per_state_concurrence": [
+        0.25000000000001443,
+        0.24999999999998299,
+        0.25000000000000183,
+        0.2500000000000042
+      ],
+      "normalization_max_diff": 4.440892098500626e-16,
+      "mixing_max_diff": 2.1094271701673803e-15,
+      "feasible": true,
+      "differences_per_state_vs_print": [
+        0.0006188737709290487,
+        0.0006188737709052483,
+        0.00061887377091846,
+        0.0006188737709211106
+      ],
+      "all_states_match_print": false
+    },
+    {
+      "start": 12,
+      "solver_success": true,
+      "per_state_entropy": [
+        0.11761887377091913,
+        0.11761887377091583,
+        0.11761887377092178,
+        0.11761887377091715
+      ],
+      "average_entropy": 0.11761887377091848,
+      "per_state_concurrence": [
+        0.2500000000000017,
+        0.24999999999999897,
+        0.2500000000000049,
+        0.24999999999999853
+      ],
+      "normalization_max_diff": 4.440892098500626e-16,
+      "mixing_max_diff": 4.440917654451429e-16,
+      "feasible": true,
+      "differences_per_state_vs_print": [
+        0.0006188737709191261,
+        0.0006188737709158232,
+        0.0006188737709217768,
+        0.0006188737709171416
+      ],
+      "all_states_match_print": false
+    },
+    {
+      "start": 13,
+      "solver_success": true,
+      "per_state_entropy": [
+        0.11761887377090459,
+        0.11761887377090657,
+        0.11761887377090921,
+        0.11761887377095681
+      ],
+      "average_entropy": 0.11761887377091929,
+      "per_state_concurrence": [
+        0.24999999999998235,
+        0.24999999999998546,
+        0.24999999999998856,
+        0.2500000000000513
+      ],
+      "normalization_max_diff": 0.0,
+      "mixing_max_diff": 3.4245884353598233e-15,
+      "feasible": true,
+      "differences_per_state_vs_print": [
+        0.0006188737709045822,
+        0.0006188737709065667,
+        0.0006188737709092035,
+        0.0006188737709568043
+      ],
+      "all_states_match_print": false
+    },
+    {
+      "start": 14,
+      "solver_success": true,
+      "per_state_entropy": [
+        0.11761887377092045,
+        0.11761887377091715,
+        0.11761887377091583,
+        0.11761887377091516
+      ],
+      "average_entropy": 0.11761887377091715,
+      "per_state_concurrence": [
+        0.25000000000000383,
+        0.2500000000000002,
+        0.24999999999999886,
+        0.24999999999999703
+      ],
+      "normalization_max_diff": 2.220446049250313e-16,
+      "mixing_max_diff": 4.44124257317327e-16,
+      "feasible": true,
+      "differences_per_state_vs_print": [
+        0.0006188737709204445,
+        0.0006188737709171416,
+        0.0006188737709158232,
+        0.000618873770915157
+      ],
+      "all_states_match_print": false
+    },
+    {
+      "start": 15,
+      "solver_success": true,
+      "per_state_entropy": [
+        0.11761887377092906,
+        0.11761887377094227,
+        0.11761887377088014,
+        0.11761887377092772
+      ],
+      "average_entropy": 0.1176188737709198,
+      "per_state_concurrence": [
+        0.2500000000000151,
+        0.2500000000000308,
+        0.24999999999995198,
+        0.2500000000000118
+      ],
+      "normalization_max_diff": 4.440892098500626e-16,
+      "mixing_max_diff": 7.605029269853553e-15,
+      "feasible": true,
+      "differences_per_state_vs_print": [
+        0.0006188737709290487,
+        0.0006188737709422604,
+        0.0006188737708801295,
+        0.0006188737709277164
+      ],
+      "all_states_match_print": false
+    },
+    {
+      "start": 16,
+      "solver_success": true,
+      "per_state_entropy": [
+        0.1176188737709264,
+        0.11761887377093169,
+        0.11761887377092772,
+        0.11761887377089204
+      ],
+      "average_entropy": 0.11761887377091947,
+      "per_state_concurrence": [
+        0.25000000000001255,
+        0.25000000000001904,
+        0.2500000000000112,
+        0.249999999999967
+      ],
+      "normalization_max_diff": 4.440892098500626e-16,
+      "mixing_max_diff": 5.440094118263378e-15,
+      "feasible": true,
+      "differences_per_state_vs_print": [
+        0.0006188737709263981,
+        0.0006188737709316855,
+        0.0006188737709277164,
+        0.0006188737708920367
+      ],
+      "all_states_match_print": false
+    }
+  ],
+  "comparison": [
+    {
+      "metric": "minimum_average",
+      "reference": 0.11761887377091791,
+      "computed": 0.11761887377091715,
+      "tolerance": 1e-09,
+      "difference": -7.632783294297951e-16,
+      "passed": true
+    },
+    {
+      "metric": "archived_average",
+      "reference": 0.11761887377091791,
+      "computed": 0.11761887377091763,
+      "tolerance": 1e-09,
+      "difference": -2.7755575615628914e-16,
+      "passed": true
+    },
+    {
+      "metric": "printed_average_comparison",
+      "reference": 0.117,
+      "computed": 0.11761887377091791,
+      "tolerance": 0.0005,
+      "difference": 0.0006188737709179049,
+      "passed": false
+    },
+    {
+      "metric": "archived_state_1",
+      "reference": 0.117,
+      "computed": 0.11761887377090657,
+      "tolerance": 0.0005,
+      "difference": 0.0006188737709065667,
+      "passed": false
+    },
+    {
+      "metric": "archived_state_2",
+      "reference": 0.117,
+      "computed": 0.11761887377090459,
+      "tolerance": 0.0005,
+      "difference": 0.0006188737709045822,
+      "passed": false
+    },
+    {
+      "metric": "archived_state_3",
+      "reference": 0.117,
+      "computed": 0.11761887377089071,
+      "tolerance": 0.0005,
+      "difference": 0.0006188737708907044,
+      "passed": false
+    },
+    {
+      "metric": "archived_state_4",
+      "reference": 0.117,
+      "computed": 0.1176188737709687,
+      "tolerance": 0.0005,
+      "difference": 0.0006188737709686976,
+      "passed": false
+    }
+  ],
+  "conclusions": {
+    "exact_bound_attained": true,
+    "printed_interval_upper": 0.11750000000000001,
+    "minimum_minus_printed_interval_upper": 0.00011887377091790441,
+    "all_states_in_printed_interval_possible": false,
+    "round_to_three_decimals": "0.118",
+    "truncate_to_three_decimals": "0.117",
+    "further_average_improvement_beyond_tolerance_possible": false
+  }
+}

@@ -1,6 +1,6 @@
 # 逐篇实现清单
 
-共 64 篇，240 项运行记录（含本地模拟与分析）；完整复现 3 篇。
+共 64 篇，253 项运行记录（含本地模拟与分析）；完整复现 3 篇。
 
 查跨方向的论文、方法和原文，可打开 [AI × 量子计算逐篇书目](docs/AI_QUANTUM_PAPERS.md)。本表按实现登记统计。
 
@@ -10,11 +10,11 @@
 
 | 方向 | 篇数 | 当前状态 |
 | --- | ---: | --- |
-| [原子重排](directions/rearrangement/PAPERS.md) | 10 | 37 项运行记录；完整复现 0 篇 |
-| [成像、光镊生成与读出](directions/imaging-readout/PAPERS.md) | 7 | 32 项运行记录；完整复现 0 篇 |
-| [实验控制与自动优化](directions/control/PAPERS.md) | 28 | 93 项运行记录；完整复现 1 篇 |
-| [纠错与神经解码](directions/qec/PAPERS.md) | 17 | 73 项运行记录；完整复现 2 篇 |
-| [编译与调度](directions/compilation/PAPERS.md) | 2 | 5 项运行记录；完整复现 0 篇 |
+| [原子重排](directions/rearrangement/PAPERS.md) | 10 | 39 项运行记录；完整复现 0 篇 |
+| [成像、光镊生成与读出](directions/imaging-readout/PAPERS.md) | 7 | 33 项运行记录；完整复现 0 篇 |
+| [实验控制与自动优化](directions/control/PAPERS.md) | 28 | 97 项运行记录；完整复现 1 篇 |
+| [纠错与神经解码](directions/qec/PAPERS.md) | 17 | 78 项运行记录；完整复现 2 篇 |
+| [编译与调度](directions/compilation/PAPERS.md) | 2 | 6 项运行记录；完整复现 0 篇 |
 
 状态分布：
 
@@ -267,3 +267,16 @@
 - [Tetris 图 3 的三条虚线](directions/rearrangement/results/tetris-fit-20261215/metrics.json)：顺序曲线的指数原文为 1.6(1)，原图散点等权拟合为 1.4701，本地仿真为 1.4801。虚线与原图散点的残差只变号两次，无法满足三参数正权拟合的内点条件。 限制：尚未获得作者拟合程序。变号判断受拟合函数和原图读数误差范围限制。
 - [原子分配表 1 的最优标签](directions/rearrangement/results/cnn-label-ties-20261215/metrics.json)：10×10 单位置准确率原文 99.63%，本地短训练 57.62%，低 42.01 个百分点。新测 60 个初态全部有多组最优解，三种尺寸最多分别有 32、51、94 个标签不同。 限制：没有作者训练集、同分处理规则和完整训练配置，无法把预测差距归因于标签歧义。
 - [图像重建亮度的归一化偏差](directions/imaging-readout/results/projection-rounding-20261215/metrics.json)：原文仅定性说明舍入差异。按两份输入去重后，7 组中有 5 组的归档缩放消除了 99.76%–99.96% 的误差能量。16×16 组反而增加 231.31%。 限制：现有代码对应后续版本。误差分解无法确定全部舍入来源，未复现原文周期时序。
+- [SNAP 脉冲蒸馏与同宽微调](directions/control/results/snap-matched-20261215/metrics.json)：论文称超过千参数的蒸馏学生平均失真度更低。本地蒸馏为 0.003971，微调为 0.001698，蒸馏高 0.002273，排序相反。 限制：原教师和表 1 架构未对齐，不能把本地排序推广到作者配置。
+- [Bluvstein 等 ED8a 的解码设置](directions/qec/results/ed8a-rounds-20261215/metrics.json)：新增 400 万次采样。4 到 20 轮的 d3/d5 抑制比原图约 2.00→2.06，主方案 1.841→1.570。未分解图为 2.058→2.130，仅作诊断。 限制：更换匹配图能改变 d3/d5 的趋势，无法由此确定原文参数。
+- [RLIonS 表 II 的最优步数差距](directions/compilation/results/rlions-gaps-20261215/metrics.json)：按印刷精度，RLIonS 为 4/20 格、启发式和 SAT 为 10/10 格吻合。10 秒档最优率原文 57.52%，重算 57.16%，低 0.36 个百分点。 限制：差距分布仅为作者归档重排，未验证新电路表现。
+- [全息光镊图 3 的相位误差](directions/rearrangement/results/hologram-phase-20261215/metrics.json)：原图约 0.2 rad，相位型 CNN 为 0.3058 rad，高约 0.1058 rad。投影平均改变 −0.0028 rad，26 个样本的 CNN 误差都高于教师。 限制：归档重算仅刻画留出样本波动，无法推断完整网格的训练表现。
+- [Colmenarez 等的表面码逻辑加态](directions/qec/results/colmenarez-plus-20261215/metrics.json)：14.1 亿次采样。原图可读的 362 点中 360 点在容限内，两点超差。234 组配对的方案优劣全部同向。 限制：88 点没有独立读数。两处超差均在旋转布局，论文未公开逐点预算与误差棒定义。
+- [Bennett 等的四态制备成本](directions/qec/results/bdsw-formation-20261215/metrics.json)：正文写 0.117 ebit，精确最小均值为 0.117619，高 0.000619。四个态无法同时落在约定的印刷区间内。 限制：截断可得到 0.117，原文是否截断未知。该下界限于单副本生成纠缠。
+- [Deutsch 等的纯化收敛边界](directions/qec/results/dejmps-boundary-20261215/metrics.json)：原文预期 A 大于 1/2 时收敛。104 个内点均在 10–536 轮达到误差 10⁻¹²，13 个边界对照均未达到。 限制：有限点检查不能推广到连续全域，正文效率倍率的取点和停止条件仍缺。
+- [Winklmann 等的原子检测阈值](directions/imaging-readout/results/fisher-curves-20261215/metrics.json)：在 60 个电子的剂量下，SN 占据方差的论文拟合为 195.568，本次为 185.170，低 10.398 平方电子。低剂量的相对差距更大。 限制：原相机参数未确认，阈值换算假定两类均为高斯分布。
+- [AtomMovr 图 5e 的重排时间](directions/rearrangement/results/atommovr-time-20261215/metrics.json)：棋盘交叉点从作者数据的 90.249% 移至本地 90.208%，低 0.041 个百分点。水平条纹第二次交叉从 63.876% 移至 72.451%，高 8.575 个百分点。 限制：成功条件均时无法说明失败试次的耗时。交叉点取自相邻装载率的线性插值。
+- [Kimble 等图 4 的固定角压缩](directions/control/results/qnd-minimax-20261215/metrics.json)：原文公式最大偏差 27.477%。放开压缩量、固定角和混合度后，最小仍有 13.496%，高于 3% 容差 10.496 个百分点。 限制：结论限于归档的 101 个顶点和固定协方差，尚未确定原图作图条件。
+- [鲁棒量子门图 16 的脉冲响应](directions/control/results/robust-response-20261215/metrics.json)：−50 至 50 MHz 内，复合脉冲 159/606 点、神经脉冲 50/202 点在原图半线宽内。零失谐时有 7/8 条曲线吻合。 限制：三种复合脉冲的搜索边界与作者配置未对齐，图 16 下半图仍待对照。
+- [Meier 等四比特码的蒸馏成本](directions/qec/results/mek-envelope-20261215/metrics.json)：1,014 个目标区间中，648 段同成本，253 段有更省方案，113 段原图方案库没有可行解。图 7 的 16 段最优次序均与前次一致。 限制：成本比较覆盖固定的 83 个输入，不能外推到连续输入。表 I 仍有三行超差。
+- [Birnbaum 等光子阻塞谱的外翼](directions/control/results/birnbaum-wings-20261215/metrics.json)：原图 8 个外翼超差点中，4 点可用共同背景解释，其余 4 点偏差方向相反。全部 8 点的共同可行区间为空。 限制：泊松背景只用于排查，零背景原判定不变。未覆盖同偏振频谱与时延。

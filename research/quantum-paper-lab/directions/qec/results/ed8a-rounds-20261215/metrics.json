@@ -1,0 +1,1413 @@
+{
+  "task": "ED8a_rounds_matching_grid",
+  "paper_reproduced": false,
+  "scope": "Fixed tracked p=0.006 surface-code circuits; 20 (distance, rounds) points, 200000 independent shots each; every sampled batch decoded by decomposed-DEM MWPM (formal) and undecomposed-DEM MWPM (diagnostic).",
+  "physical_error_probability": 0.006,
+  "grid": {
+    "distances": [
+      3,
+      5,
+      7,
+      9
+    ],
+    "rounds": [
+      4,
+      8,
+      12,
+      16,
+      20
+    ],
+    "shots": 200000,
+    "batch": 10000,
+    "seed_base": 2026121500,
+    "seed_rule": "seed_base + 100*distance + rounds"
+  },
+  "decoder": "PyMatching ordinary MWPM, correlations disabled; decomposed DEM is the formal ED8a setting; undecomposed DEM is diagnostic only (hyperedges ignored).",
+  "circuit_source": "results/neutral-atom-rounds-20261101/circuits",
+  "records_source": "results/neutral-atom-rounds-20261101/records.jsonl",
+  "circuit_checks": {
+    "points": 20,
+    "all_circuits_match_tracked_sha256": true
+  },
+  "paper_readings": {
+    "source": "references/neutral-atom-ed8a-figure-readings.json",
+    "series": [
+      {
+        "distance": 3,
+        "next_distance": 5,
+        "ratio_reading_ranges": {
+          "4": [
+            1.95,
+            2.05
+          ],
+          "20": [
+            2.02,
+            2.1
+          ]
+        }
+      },
+      {
+        "distance": 5,
+        "next_distance": 7,
+        "ratio_reading_ranges": {
+          "4": [
+            1.95,
+            2.05
+          ],
+          "20": [
+            1.67,
+            1.75
+          ]
+        }
+      },
+      {
+        "distance": 7,
+        "next_distance": 9,
+        "ratio_reading_ranges": {
+          "4": [
+            1.95,
+            2.05
+          ],
+          "20": [
+            1.59,
+            1.67
+          ]
+        }
+      }
+    ]
+  },
+  "versions": {
+    "python": "3.11.15",
+    "numpy": "1.26.4",
+    "stim": "1.16.0",
+    "pymatching": "2.4.0"
+  },
+  "records": [
+    {
+      "distance": 3,
+      "rounds": 4,
+      "shots": 200000,
+      "seed": 2026121804,
+      "circuit_sha256": "a98f5a997ed902f9b0848160d51b44a6d0536953af83c57bed54b921b275b660",
+      "num_detectors": 32,
+      "num_observables": 1,
+      "standard": {
+        "errors": 4954,
+        "logical_error_probability": 0.02477,
+        "lepr": 0.006310983274037066,
+        "lepr_standard_error": 9.025913292563487e-05,
+        "lepr_wilson95": [
+          0.006136527496080001,
+          0.0064903704190682945
+        ]
+      },
+      "undecomposed": {
+        "errors": 5972,
+        "logical_error_probability": 0.02986,
+        "lepr": 0.007638252982060927,
+        "lepr_standard_error": 9.964240912984715e-05,
+        "lepr_wilson95": [
+          0.007445422514365548,
+          0.007836044291287042
+        ]
+      },
+      "pairwise": {
+        "changed_predictions": 3406,
+        "only_standard": 1194,
+        "only_undecomposed": 2212,
+        "both_errors": 3760
+      },
+      "sampling_summary": {
+        "shots": 200000,
+        "batch": 10000,
+        "seed": 2026121804,
+        "detector_sha256": "702e291cfaa12173cbab3b300521d5306d9e0fa4ff57e52cce1337a84381b421",
+        "observable_sha256": "4f8bb92640afd5adfe52248aa0f8815db5e42521270ae3b91739368db04863a5"
+      }
+    },
+    {
+      "distance": 3,
+      "rounds": 8,
+      "shots": 200000,
+      "seed": 2026121808,
+      "circuit_sha256": "1bd6a7bc86deedb7cd38423bf98fffc9f6b5e290c4d2638ef73e987324f87c01",
+      "num_detectors": 64,
+      "num_observables": 1,
+      "standard": {
+        "errors": 10128,
+        "logical_error_probability": 0.05064,
+        "lepr": 0.0066296398422451145,
+        "lepr_standard_error": 6.72877447701521e-05,
+        "lepr_wilson95": [
+          0.00649905977496085,
+          0.006762835756325238
+        ]
+      },
+      "undecomposed": {
+        "errors": 13596,
+        "logical_error_probability": 0.06798,
+        "lepr": 0.00905059800731494,
+        "lepr_standard_error": 7.995232436552253e-05,
+        "lepr_wilson95": [
+          0.008895242277825705,
+          0.00920866131266389
+        ]
+      },
+      "pairwise": {
+        "changed_predictions": 8892,
+        "only_standard": 2712,
+        "only_undecomposed": 6180,
+        "both_errors": 7416
+      },
+      "sampling_summary": {
+        "shots": 200000,
+        "batch": 10000,
+        "seed": 2026121808,
+        "detector_sha256": "a14ab3623085f573d9d222e80b4eaeda0bc88f958bdbf6813b7529191dc14af0",
+        "observable_sha256": "748250caf7c0bdb47ea8ac798561c9ab773d510960a2d5415c047683019c33a4"
+      }
+    },
+    {
+      "distance": 3,
+      "rounds": 12,
+      "shots": 200000,
+      "seed": 2026121812,
+      "circuit_sha256": "f47a326c58e1dbf769b245ca8ec7887143ce8727945edddf26ac846dffa3933f",
+      "num_detectors": 96,
+      "num_observables": 1,
+      "standard": {
+        "errors": 15286,
+        "logical_error_probability": 0.07643,
+        "lepr": 0.0068644974297671375,
+        "lepr_standard_error": 5.76383675013209e-05,
+        "lepr_wilson95": [
+          0.006752456048501799,
+          0.00697840212040424
+        ]
+      },
+      "undecomposed": {
+        "errors": 21295,
+        "logical_error_probability": 0.106475,
+        "lepr": 0.009878751339696817,
+        "lepr_standard_error": 7.158336967392767e-05,
+        "lepr_wilson95": [
+          0.009739452099972469,
+          0.01002006135456835
+        ]
+      },
+      "pairwise": {
+        "changed_predictions": 14719,
+        "only_standard": 4355,
+        "only_undecomposed": 10364,
+        "both_errors": 10931
+      },
+      "sampling_summary": {
+        "shots": 200000,
+        "batch": 10000,
+        "seed": 2026121812,
+        "detector_sha256": "908d6cf8c6f42a25df9f917303ba7d20bd7d127c0f236d9fa88d606dff82c450",
+        "observable_sha256": "5dc056867a1df46aed1f2bd526be096e573fc510eec8447fb208320509825e45"
+      }
+    },
+    {
+      "distance": 3,
+      "rounds": 16,
+      "shots": 200000,
+      "seed": 2026121816,
+      "circuit_sha256": "3e18334aa8cd3dc13ea881863b0a74b1e82d5e49edefec26de4a0affbd1c3d87",
+      "num_detectors": 128,
+      "num_observables": 1,
+      "standard": {
+        "errors": 19500,
+        "logical_error_probability": 0.0975,
+        "lepr": 0.006732789752610988,
+        "lepr_standard_error": 5.08050981609786e-05,
+        "lepr_wilson95": [
+          0.006633953587651408,
+          0.006833111736658576
+        ]
+      },
+      "undecomposed": {
+        "errors": 27358,
+        "logical_error_probability": 0.13679,
+        "lepr": 0.0098892352925268,
+        "lepr_standard_error": 6.480177023727213e-05,
+        "lepr_wilson95": [
+          0.009763058279921234,
+          0.010017082733669972
+        ]
+      },
+      "pairwise": {
+        "changed_predictions": 19610,
+        "only_standard": 5876,
+        "only_undecomposed": 13734,
+        "both_errors": 13624
+      },
+      "sampling_summary": {
+        "shots": 200000,
+        "batch": 10000,
+        "seed": 2026121816,
+        "detector_sha256": "8ce7bbf2ef3aef9efc184b5d771ca198ef896540030aca6ed6bc9a5f558493ff",
+        "observable_sha256": "8791aa07273a7c46922cc5d4d31db255cab7a12f552efb6e9c3373211987d303"
+      }
+    },
+    {
+      "distance": 3,
+      "rounds": 20,
+      "shots": 200000,
+      "seed": 2026121820,
+      "circuit_sha256": "c06916bb3b0015e1e06bbd39f8e08f7fe72d7fb88fbcacbf27e7cbd1cccb1c33",
+      "num_detectors": 160,
+      "num_observables": 1,
+      "standard": {
+        "errors": 24300,
+        "logical_error_probability": 0.1215,
+        "lepr": 0.006911585783463389,
+        "lepr_standard_error": 4.758531437657932e-05,
+        "lepr_wilson95": [
+          0.006818958996377114,
+          0.007005494841897751
+        ]
+      },
+      "undecomposed": {
+        "errors": 33987,
+        "logical_error_probability": 0.169935,
+        "lepr": 0.01027589880630947,
+        "lepr_standard_error": 6.230235727927572e-05,
+        "lepr_wilson95": [
+          0.010154545105701691,
+          0.010398771656146201
+        ]
+      },
+      "pairwise": {
+        "changed_predictions": 25079,
+        "only_standard": 7696,
+        "only_undecomposed": 17383,
+        "both_errors": 16604
+      },
+      "sampling_summary": {
+        "shots": 200000,
+        "batch": 10000,
+        "seed": 2026121820,
+        "detector_sha256": "23ab8f9293d3ff43ab5a01c1f30b4ddbda9b044d81d9a984cdf8c5a81048bf34",
+        "observable_sha256": "391cefe12fbc3e4411c176ce375849f3ece356f8c437e0d071797dbb1474e005"
+      }
+    },
+    {
+      "distance": 5,
+      "rounds": 4,
+      "shots": 200000,
+      "seed": 2026122004,
+      "circuit_sha256": "9e153c62d16bcdbc36fc540fee481892e41aa37dbaaf8c26242afb1608a554fd",
+      "num_detectors": 96,
+      "num_observables": 1,
+      "standard": {
+        "errors": 2715,
+        "logical_error_probability": 0.013575,
+        "lepr": 0.003428860271159488,
+        "lepr_standard_error": 6.603779333418435e-05,
+        "lepr_wilson95": [
+          0.0033018410018369375,
+          0.003560749622498028
+        ]
+      },
+      "undecomposed": {
+        "errors": 2937,
+        "logical_error_probability": 0.014685,
+        "lepr": 0.003712391272291316,
+        "lepr_standard_error": 6.876370218882559e-05,
+        "lepr_wilson95": [
+          0.003580033118552373,
+          0.003849625375850719
+        ]
+      },
+      "pairwise": {
+        "changed_predictions": 1550,
+        "only_standard": 664,
+        "only_undecomposed": 886,
+        "both_errors": 2051
+      },
+      "sampling_summary": {
+        "shots": 200000,
+        "batch": 10000,
+        "seed": 2026122004,
+        "detector_sha256": "dce117dd8a73200be4d1f00b9659d119873787dafb474cdfe533f3aafb65b0e6",
+        "observable_sha256": "123fcf057b15ba9fd2c0e86dd0179abc0195c74121af97b6c6fea922045a60fc"
+      }
+    },
+    {
+      "distance": 5,
+      "rounds": 8,
+      "shots": 200000,
+      "seed": 2026122008,
+      "circuit_sha256": "8eb984d2cd262d810a2b773fdc98154aeb14e8957f51128dba5e8b0e4a74c751",
+      "num_detectors": 192,
+      "num_observables": 1,
+      "standard": {
+        "errors": 6545,
+        "logical_error_probability": 0.032725,
+        "lepr": 0.004212786418030193,
+        "lepr_standard_error": 5.276337900601452e-05,
+        "lepr_wilson95": [
+          0.00411063025913277,
+          0.0043174742521781264
+        ]
+      },
+      "undecomposed": {
+        "errors": 7071,
+        "logical_error_probability": 0.035355,
+        "lepr": 0.004562458052908696,
+        "lepr_standard_error": 5.5039165300007595e-05,
+        "lepr_wilson95": [
+          0.004455847556207917,
+          0.004671611968388577
+        ]
+      },
+      "pairwise": {
+        "changed_predictions": 3770,
+        "only_standard": 1622,
+        "only_undecomposed": 2148,
+        "both_errors": 4923
+      },
+      "sampling_summary": {
+        "shots": 200000,
+        "batch": 10000,
+        "seed": 2026122008,
+        "detector_sha256": "90dcaccecaa56f7f90b3880a056505f8911a4517e32cb5f21365d134e6c1260a",
+        "observable_sha256": "8c1e43f3ea7e7fc00f81abcdd5e3b6596292a636b24a56e7c47554620128ee93"
+      }
+    },
+    {
+      "distance": 5,
+      "rounds": 12,
+      "shots": 200000,
+      "seed": 2026122012,
+      "circuit_sha256": "76f9f6e97672ea4829e3f4db929c5af590f55b59475199303809173843ee7a23",
+      "num_detectors": 288,
+      "num_observables": 1,
+      "standard": {
+        "errors": 9784,
+        "logical_error_probability": 0.04892,
+        "lepr": 0.004271788509966406,
+        "lepr_standard_error": 4.417184789908975e-05,
+        "lepr_wilson95": [
+          0.004186085464043365,
+          0.004359244806438767
+        ]
+      },
+      "undecomposed": {
+        "errors": 10668,
+        "logical_error_probability": 0.05334,
+        "lepr": 0.004678409142139337,
+        "lepr_standard_error": 4.6434147090208153e-05,
+        "lepr_wilson95": [
+          0.004588280361378012,
+          0.00477030749542068
+        ]
+      },
+      "pairwise": {
+        "changed_predictions": 5824,
+        "only_standard": 2470,
+        "only_undecomposed": 3354,
+        "both_errors": 7314
+      },
+      "sampling_summary": {
+        "shots": 200000,
+        "batch": 10000,
+        "seed": 2026122012,
+        "detector_sha256": "97eb858ddc348a73e46a5bc4e4f79a90090b7de000795488f8f53393659cc0a2",
+        "observable_sha256": "a0525df20b4a18bd02d99fa731d2b253e5813c29e720f7edfedfcfdacb550c88"
+      }
+    },
+    {
+      "distance": 5,
+      "rounds": 16,
+      "shots": 200000,
+      "seed": 2026122016,
+      "circuit_sha256": "7f5f1b11887eace2fb7e928bcd7d154c3ca8bfd20d3f4a0d016371c500e77399",
+      "num_detectors": 384,
+      "num_observables": 1,
+      "standard": {
+        "errors": 13187,
+        "logical_error_probability": 0.065935,
+        "lepr": 0.004399709679776933,
+        "lepr_standard_error": 3.959937739005987e-05,
+        "lepr_wilson95": [
+          0.004322779353446491,
+          0.004478012220354879
+        ]
+      },
+      "undecomposed": {
+        "errors": 14434,
+        "logical_error_probability": 0.07217,
+        "lepr": 0.004847665199072541,
+        "lepr_standard_error": 4.185479066116248e-05,
+        "lepr_wilson95": [
+          0.004766324641095524,
+          0.004930398440294953
+        ]
+      },
+      "pairwise": {
+        "changed_predictions": 7911,
+        "only_standard": 3332,
+        "only_undecomposed": 4579,
+        "both_errors": 9855
+      },
+      "sampling_summary": {
+        "shots": 200000,
+        "batch": 10000,
+        "seed": 2026122016,
+        "detector_sha256": "913a167d5f56f7fc863a9dd53c2faebbdf8b0f1c2e8b329ec8abfb4eaece730a",
+        "observable_sha256": "e0f3a601e6ec360bf123aa0419f0e45c2288aa86f1de52992f826de7f7f6d3a0"
+      }
+    },
+    {
+      "distance": 5,
+      "rounds": 20,
+      "shots": 200000,
+      "seed": 2026122020,
+      "circuit_sha256": "2bbf512688ba93df4adf6c8055efe96c94c36f0da41ac4b812c17da918a6a8e9",
+      "num_detectors": 480,
+      "num_observables": 1,
+      "standard": {
+        "errors": 16213,
+        "logical_error_probability": 0.081065,
+        "lepr": 0.0044028087667552255,
+        "lepr_standard_error": 3.6099092797996725e-05,
+        "lepr_wilson95": [
+          0.004332625368755934,
+          0.004474135993226986
+        ]
+      },
+      "undecomposed": {
+        "errors": 17626,
+        "logical_error_probability": 0.08813,
+        "lepr": 0.004824085739412486,
+        "lepr_standard_error": 3.810506509598068e-05,
+        "lepr_wilson95": [
+          0.004749981376618458,
+          0.004899355225727828
+        ]
+      },
+      "pairwise": {
+        "changed_predictions": 9879,
+        "only_standard": 4233,
+        "only_undecomposed": 5646,
+        "both_errors": 11980
+      },
+      "sampling_summary": {
+        "shots": 200000,
+        "batch": 10000,
+        "seed": 2026122020,
+        "detector_sha256": "730d9b329261e5ec893b38d86f7aff4b99d08d1aab2265f7054f45bff08e8d0e",
+        "observable_sha256": "a95f32a4f38c4f1e354358b85c708a98432ce3c0879d0665d1582c927a105cb6"
+      }
+    },
+    {
+      "distance": 7,
+      "rounds": 4,
+      "shots": 200000,
+      "seed": 2026122204,
+      "circuit_sha256": "ea157673be11ccbdeddcb1ffbd66380c5965c14402ea65e808a1f912b90b150b",
+      "num_detectors": 192,
+      "num_observables": 1,
+      "standard": {
+        "errors": 1355,
+        "logical_error_probability": 0.006775,
+        "lepr": 0.0017024250335642471,
+        "lepr_standard_error": 4.632838638074439e-05,
+        "lepr_wilson95": [
+          0.0016140086438405409,
+          0.0017956765140705307
+        ]
+      },
+      "undecomposed": {
+        "errors": 1435,
+        "logical_error_probability": 0.007175,
+        "lepr": 0.0018034842234620648,
+        "lepr_standard_error": 4.769581466091934e-05,
+        "lepr_wilson95": [
+          0.001712389632360101,
+          0.001899415919064983
+        ]
+      },
+      "pairwise": {
+        "changed_predictions": 784,
+        "only_standard": 352,
+        "only_undecomposed": 432,
+        "both_errors": 1003
+      },
+      "sampling_summary": {
+        "shots": 200000,
+        "batch": 10000,
+        "seed": 2026122204,
+        "detector_sha256": "53035e9d443a7f8fc509facb41476f91caed6142d710f92486d268b6771243f7",
+        "observable_sha256": "9f4d6c705fa1cd95e0c54f14ac5596ad2858e29e939ce84bc0a985ea319194e4"
+      }
+    },
+    {
+      "distance": 7,
+      "rounds": 8,
+      "shots": 200000,
+      "seed": 2026122208,
+      "circuit_sha256": "7619a6a55d2a3348e4bc5ae60c5319d9ce7b30e0603c57ea99691e84003e2720",
+      "num_detectors": 384,
+      "num_observables": 1,
+      "standard": {
+        "errors": 3713,
+        "logical_error_probability": 0.018565,
+        "lepr": 0.002359220950023419,
+        "lepr_standard_error": 3.899882875467147e-05,
+        "lepr_wilson95": [
+          0.002284010611666225,
+          0.002436903050167127
+        ]
+      },
+      "undecomposed": {
+        "errors": 3937,
+        "logical_error_probability": 0.019685,
+        "lepr": 0.002504081048506374,
+        "lepr_standard_error": 4.021693058598794e-05,
+        "lepr_wilson95": [
+          0.0024264858142034004,
+          0.002584152588577464
+        ]
+      },
+      "pairwise": {
+        "changed_predictions": 2068,
+        "only_standard": 922,
+        "only_undecomposed": 1146,
+        "both_errors": 2791
+      },
+      "sampling_summary": {
+        "shots": 200000,
+        "batch": 10000,
+        "seed": 2026122208,
+        "detector_sha256": "bb83dffc82e15952e326f9ca1580f1dc2e11d7fd393f6654a773c3baafa01b34",
+        "observable_sha256": "60e34b120b8016fb5a2b7389f74cbe4b4833270b86f66a49760c1a9288ea50ad"
+      }
+    },
+    {
+      "distance": 7,
+      "rounds": 12,
+      "shots": 200000,
+      "seed": 2026122212,
+      "circuit_sha256": "5372e472c0df0781366e0abb514126f15baecbfa4f486887e5b52aa70561ca24",
+      "num_detectors": 576,
+      "num_observables": 1,
+      "standard": {
+        "errors": 5863,
+        "logical_error_probability": 0.029315,
+        "lepr": 0.002511132104262791,
+        "lepr_standard_error": 3.322315509174936e-05,
+        "lepr_wilson95": [
+          0.00244685364104995,
+          0.0025770968892993335
+        ]
+      },
+      "undecomposed": {
+        "errors": 6196,
+        "logical_error_probability": 0.03098,
+        "lepr": 0.0026580217380817346,
+        "lepr_standard_error": 3.42353355099544e-05,
+        "lepr_wilson95": [
+          0.0025917622435435972,
+          0.0027259729133651818
+        ]
+      },
+      "pairwise": {
+        "changed_predictions": 3303,
+        "only_standard": 1485,
+        "only_undecomposed": 1818,
+        "both_errors": 4378
+      },
+      "sampling_summary": {
+        "shots": 200000,
+        "batch": 10000,
+        "seed": 2026122212,
+        "detector_sha256": "29579d801b2de25b52c309816a25d28153d48140cbccb172356d545220ae77bf",
+        "observable_sha256": "bfb8a9a1c22af9b95b5d649f8c9651952fde5878e72297f4c86373c7b084a064"
+      }
+    },
+    {
+      "distance": 7,
+      "rounds": 16,
+      "shots": 200000,
+      "seed": 2026122216,
+      "circuit_sha256": "820b529c9bc341b0a33b1e4fecc44f5979794d6a7df4effd9e316708f930a058",
+      "num_detectors": 768,
+      "num_observables": 1,
+      "standard": {
+        "errors": 8186,
+        "logical_error_probability": 0.04093,
+        "lepr": 0.0026618081102132343,
+        "lepr_standard_error": 2.999742273305063e-05,
+        "lepr_wilson95": [
+          0.002603659814222095,
+          0.0027212547285306054
+        ]
+      },
+      "undecomposed": {
+        "errors": 8653,
+        "logical_error_probability": 0.043265,
+        "lepr": 0.002820289194833987,
+        "lepr_standard_error": 3.095125823061051e-05,
+        "lepr_wilson95": [
+          0.0027602746841690947,
+          0.002881608418407604
+        ]
+      },
+      "pairwise": {
+        "changed_predictions": 4587,
+        "only_standard": 2060,
+        "only_undecomposed": 2527,
+        "both_errors": 6126
+      },
+      "sampling_summary": {
+        "shots": 200000,
+        "batch": 10000,
+        "seed": 2026122216,
+        "detector_sha256": "21c36abdbb2e9e922b58988ecd0b87905edbfc9abab47d466c9d8c8b41e8c377",
+        "observable_sha256": "db0c170d9f894738162c22dfc8160d5cc9f201ae45d69f9129097b17f400d65f"
+      }
+    },
+    {
+      "distance": 7,
+      "rounds": 20,
+      "shots": 200000,
+      "seed": 2026122220,
+      "circuit_sha256": "8178756d52bea7e3007ca0f0ca54487e4f19962860d80821614ee889dae31e19",
+      "num_detectors": 960,
+      "num_observables": 1,
+      "standard": {
+        "errors": 10548,
+        "logical_error_probability": 0.05274,
+        "lepr": 0.0027789491433116006,
+        "lepr_standard_error": 2.7781079432621038e-05,
+        "lepr_wilson95": [
+          0.002725030743271424,
+          0.002833935863666514
+        ]
+      },
+      "undecomposed": {
+        "errors": 11102,
+        "logical_error_probability": 0.05551,
+        "lepr": 0.002933375030505958,
+        "lepr_standard_error": 2.8628059507308963e-05,
+        "lepr_wilson95": [
+          0.0028777999983409432,
+          0.002990025137222009
+        ]
+      },
+      "pairwise": {
+        "changed_predictions": 5774,
+        "only_standard": 2610,
+        "only_undecomposed": 3164,
+        "both_errors": 7938
+      },
+      "sampling_summary": {
+        "shots": 200000,
+        "batch": 10000,
+        "seed": 2026122220,
+        "detector_sha256": "d471ecca0926376411b809f3a15533b22713e7ff0b661c58ed982d8b6db74d45",
+        "observable_sha256": "153b5f6f732a0eeb50368e5660b278f946d06b0868c284319ad0c70e04e9da71"
+      }
+    },
+    {
+      "distance": 9,
+      "rounds": 4,
+      "shots": 200000,
+      "seed": 2026122404,
+      "circuit_sha256": "25d3e9ee12e15ff0f0de48b53924d3720726556c588baa2dd18a6aafffe8aa6f",
+      "num_detectors": 320,
+      "num_observables": 1,
+      "standard": {
+        "errors": 691,
+        "logical_error_probability": 0.003455,
+        "lepr": 0.0008659972570496072,
+        "lepr_standard_error": 3.297281587095712e-05,
+        "lepr_wilson95": [
+          0.0008037362765117525,
+          0.0009330768239616495
+        ]
+      },
+      "undecomposed": {
+        "errors": 738,
+        "logical_error_probability": 0.00369,
+        "lepr": 0.0009250640655704846,
+        "lepr_standard_error": 3.4083812893767977e-05,
+        "lepr_wilson95": [
+          0.000860627595451973,
+          0.000994320278113562
+        ]
+      },
+      "pairwise": {
+        "changed_predictions": 363,
+        "only_standard": 158,
+        "only_undecomposed": 205,
+        "both_errors": 533
+      },
+      "sampling_summary": {
+        "shots": 200000,
+        "batch": 10000,
+        "seed": 2026122404,
+        "detector_sha256": "19302c7d78f037efe2d9c92a4c0219b26e83322ce0aac5e7555cb3d5d8d7ce5a",
+        "observable_sha256": "aedfeaff299f364c166685fb3b6a15c81bc33f07aaa6d55b81d07aabc3837702"
+      }
+    },
+    {
+      "distance": 9,
+      "rounds": 8,
+      "shots": 200000,
+      "seed": 2026122408,
+      "circuit_sha256": "a3b74a3182e0d908404eb57f2d05fc54e9d029b8ce7f8adaff1769d3f74357f8",
+      "num_detectors": 640,
+      "num_observables": 1,
+      "standard": {
+        "errors": 2150,
+        "logical_error_probability": 0.01075,
+        "lepr": 0.0013565621628647334,
+        "lepr_standard_error": 2.937727782934276e-05,
+        "lepr_wilson95": [
+          0.0013001913497743822,
+          0.0014153739088870975
+        ]
+      },
+      "undecomposed": {
+        "errors": 2272,
+        "logical_error_probability": 0.01136,
+        "lepr": 0.001434318561900495,
+        "lepr_standard_error": 3.0222934862258823e-05,
+        "lepr_wilson95": [
+          0.0013762918064301535,
+          0.0014947886026410754
+        ]
+      },
+      "pairwise": {
+        "changed_predictions": 1138,
+        "only_standard": 508,
+        "only_undecomposed": 630,
+        "both_errors": 1642
+      },
+      "sampling_summary": {
+        "shots": 200000,
+        "batch": 10000,
+        "seed": 2026122408,
+        "detector_sha256": "4d5401ee3c5fe9cc8e8b8862704e64e8733f93018dcaa6e6936283b3a634df0a",
+        "observable_sha256": "80710d83a38361f1e8356d0423b5e1311802d55264a9586a998bbddb4ff6ee03"
+      }
+    },
+    {
+      "distance": 9,
+      "rounds": 12,
+      "shots": 200000,
+      "seed": 2026122412,
+      "circuit_sha256": "5eb974b7f0d490144fef67a299180221ba2b14d23c83a78b7bad7881df5ea5ee",
+      "num_detectors": 960,
+      "num_observables": 1,
+      "standard": {
+        "errors": 3511,
+        "logical_error_probability": 0.017555,
+        "lepr": 0.0014870000112273004,
+        "lepr_standard_error": 2.528639831441762e-05,
+        "lepr_wilson95": [
+          0.0014382577633578217,
+          0.0015373923035499183
+        ]
+      },
+      "undecomposed": {
+        "errors": 3799,
+        "logical_error_probability": 0.018995,
+        "lepr": 0.0016111666088367818,
+        "lepr_standard_error": 2.6355892524145253e-05,
+        "lepr_wilson95": [
+          0.0015603305844299697,
+          0.0016636569765933176
+        ]
+      },
+      "pairwise": {
+        "changed_predictions": 1920,
+        "only_standard": 816,
+        "only_undecomposed": 1104,
+        "both_errors": 2695
+      },
+      "sampling_summary": {
+        "shots": 200000,
+        "batch": 10000,
+        "seed": 2026122412,
+        "detector_sha256": "2138548aa99517d3bbc8913f639a317d756ab05fffef5410c5d27e3ef770615d",
+        "observable_sha256": "1f329e42a2f91658da4d5e6e24462eddca4855596590aa3450e0c4f03d236d49"
+      }
+    },
+    {
+      "distance": 9,
+      "rounds": 16,
+      "shots": 200000,
+      "seed": 2026122416,
+      "circuit_sha256": "7e7dda97f0b0a697e31759cde6b4ea68872cf186397368ede16a3420029738b0",
+      "num_detectors": 1280,
+      "num_observables": 1,
+      "standard": {
+        "errors": 4929,
+        "logical_error_probability": 0.024645,
+        "lepr": 0.0015770764969757708,
+        "lepr_standard_error": 2.271907943009074e-05,
+        "lepr_wilson95": [
+          0.001533171668681812,
+          0.001622237666466663
+        ]
+      },
+      "undecomposed": {
+        "errors": 5191,
+        "logical_error_probability": 0.025955,
+        "lepr": 0.001663035805376062,
+        "lepr_standard_error": 2.3359770881622565e-05,
+        "lepr_wilson95": [
+          0.0016178769523400526,
+          0.0017094542172078678
+        ]
+      },
+      "pairwise": {
+        "changed_predictions": 2704,
+        "only_standard": 1221,
+        "only_undecomposed": 1483,
+        "both_errors": 3708
+      },
+      "sampling_summary": {
+        "shots": 200000,
+        "batch": 10000,
+        "seed": 2026122416,
+        "detector_sha256": "d5488cf39443e1085c23bede6f46d0affe1b944c135aa86bdef7785eb40a64a7",
+        "observable_sha256": "97474eda456841a42c28f6e2d7125370fd95ff2ad099a681723e16749fbdb4dd"
+      }
+    },
+    {
+      "distance": 9,
+      "rounds": 20,
+      "shots": 200000,
+      "seed": 2026122420,
+      "circuit_sha256": "fe9070bc7de054182d081c69a8b4cdd48170bc4f7ecc6ab3aba27831ce234d12",
+      "num_detectors": 1600,
+      "num_observables": 1,
+      "standard": {
+        "errors": 6374,
+        "logical_error_probability": 0.03187,
+        "lepr": 0.0016438434239470711,
+        "lepr_standard_error": 2.090673581617861e-05,
+        "lepr_wilson95": [
+          0.001603374402788404,
+          0.0016853336678629295
+        ]
+      },
+      "undecomposed": {
+        "errors": 6765,
+        "logical_error_probability": 0.033825,
+        "lepr": 0.001748111921053641,
+        "lepr_standard_error": 2.1602388919522276e-05,
+        "lepr_wilson95": [
+          0.0017062815932095997,
+          0.0017909676167438473
+        ]
+      },
+      "pairwise": {
+        "changed_predictions": 3595,
+        "only_standard": 1602,
+        "only_undecomposed": 1993,
+        "both_errors": 4772
+      },
+      "sampling_summary": {
+        "shots": 200000,
+        "batch": 10000,
+        "seed": 2026122420,
+        "detector_sha256": "9721ff02d970f6f7f9bb9a9cf6dc1e995b2531363d350157d9e3e6f39bdfbd46",
+        "observable_sha256": "bb2bd6d5ef06e6186f79e06fbe8b8be8beedefbe2e146c183ed4e3148f67892c"
+      }
+    }
+  ],
+  "ratios": [
+    {
+      "distance": 3,
+      "next_distance": 5,
+      "rounds": 4,
+      "standard": {
+        "ratio": 1.840548396538472,
+        "standard_error": 0.0441528042224389,
+        "lower": 1.7540089002624917,
+        "upper": 1.9270878928144521
+      },
+      "undecomposed": {
+        "ratio": 2.0575021386004226,
+        "standard_error": 0.04661362428168434,
+        "lower": 1.9661394350083214,
+        "upper": 2.148864842192524
+      }
+    },
+    {
+      "distance": 3,
+      "next_distance": 5,
+      "rounds": 8,
+      "standard": {
+        "ratio": 1.5736947436668267,
+        "standard_error": 0.02536911629455685,
+        "lower": 1.5239712757294952,
+        "upper": 1.6234182116041582
+      },
+      "undecomposed": {
+        "ratio": 1.9837109519384903,
+        "standard_error": 0.029660694788666453,
+        "lower": 1.925575990152704,
+        "upper": 2.0418459137242766
+      }
+    },
+    {
+      "distance": 3,
+      "next_distance": 5,
+      "rounds": 12,
+      "standard": {
+        "ratio": 1.6069375657881342,
+        "standard_error": 0.02140461605384899,
+        "lower": 1.5649845183225901,
+        "upper": 1.6488906132536783
+      },
+      "undecomposed": {
+        "ratio": 2.111562080091925,
+        "standard_error": 0.025948766049929253,
+        "lower": 2.0607024986340634,
+        "upper": 2.162421661549786
+      }
+    },
+    {
+      "distance": 3,
+      "next_distance": 5,
+      "rounds": 16,
+      "standard": {
+        "ratio": 1.5302804599944293,
+        "standard_error": 0.01797340708094471,
+        "lower": 1.4950525821157776,
+        "upper": 1.565508337873081
+      },
+      "undecomposed": {
+        "ratio": 2.039999646514123,
+        "standard_error": 0.022111636550530226,
+        "lower": 1.9966608388750837,
+        "upper": 2.083338454153162
+      }
+    },
+    {
+      "distance": 3,
+      "next_distance": 5,
+      "rounds": 20,
+      "standard": {
+        "ratio": 1.5698128512079523,
+        "standard_error": 0.01680701879890038,
+        "lower": 1.5368710943621076,
+        "upper": 1.602754608053797
+      },
+      "undecomposed": {
+        "ratio": 2.130123584321067,
+        "standard_error": 0.021210769800603897,
+        "lower": 2.0885504755118833,
+        "upper": 2.1716966931302504
+      }
+    },
+    {
+      "distance": 5,
+      "next_distance": 7,
+      "rounds": 4,
+      "standard": {
+        "ratio": 2.014103530879551,
+        "standard_error": 0.06714796666242978,
+        "lower": 1.8824935162211887,
+        "upper": 2.1457135455379133
+      },
+      "undecomposed": {
+        "ratio": 2.058455085991721,
+        "standard_error": 0.06646320172016695,
+        "lower": 1.9281872106201936,
+        "upper": 2.188722961363248
+      }
+    },
+    {
+      "distance": 5,
+      "next_distance": 7,
+      "rounds": 8,
+      "standard": {
+        "ratio": 1.7856684504214728,
+        "standard_error": 0.03703351942142935,
+        "lower": 1.7130827523554712,
+        "upper": 1.8582541484874744
+      },
+      "undecomposed": {
+        "ratio": 1.8220089384207816,
+        "standard_error": 0.03659786035294157,
+        "lower": 1.750277132129016,
+        "upper": 1.8937407447125472
+      }
+    },
+    {
+      "distance": 5,
+      "next_distance": 7,
+      "rounds": 12,
+      "standard": {
+        "ratio": 1.7011404946457418,
+        "standard_error": 0.028565247640379987,
+        "lower": 1.645152609270597,
+        "upper": 1.7571283800208866
+      },
+      "undecomposed": {
+        "ratio": 1.7601094359430236,
+        "standard_error": 0.028620275075138455,
+        "lower": 1.7040136967957522,
+        "upper": 1.816205175090295
+      }
+    },
+    {
+      "distance": 5,
+      "next_distance": 7,
+      "rounds": 16,
+      "standard": {
+        "ratio": 1.652902650230665,
+        "standard_error": 0.02383914657389914,
+        "lower": 1.6061779229458226,
+        "upper": 1.6996273775155073
+      },
+      "undecomposed": {
+        "ratio": 1.718853941628455,
+        "standard_error": 0.02400161132649741,
+        "lower": 1.67181078342852,
+        "upper": 1.7658970998283898
+      }
+    },
+    {
+      "distance": 5,
+      "next_distance": 7,
+      "rounds": 20,
+      "standard": {
+        "ratio": 1.5843430518877772,
+        "standard_error": 0.020484323953103182,
+        "lower": 1.544193776939695,
+        "upper": 1.6244923268358595
+      },
+      "undecomposed": {
+        "ratio": 1.644551306683896,
+        "standard_error": 0.020648083061996773,
+        "lower": 1.6040810638823824,
+        "upper": 1.6850215494854095
+      }
+    },
+    {
+      "distance": 7,
+      "next_distance": 9,
+      "rounds": 4,
+      "standard": {
+        "ratio": 1.9658549951581736,
+        "standard_error": 0.0920024292154063,
+        "lower": 1.7855302338959773,
+        "upper": 2.14617975642037
+      },
+      "undecomposed": {
+        "ratio": 1.949577646116716,
+        "standard_error": 0.08842053022816211,
+        "lower": 1.7762734068695183,
+        "upper": 2.1228818853639138
+      }
+    },
+    {
+      "distance": 7,
+      "next_distance": 9,
+      "rounds": 8,
+      "standard": {
+        "ratio": 1.7391174651674723,
+        "standard_error": 0.04738008845637933,
+        "lower": 1.6462524917929688,
+        "upper": 1.8319824385419758
+      },
+      "undecomposed": {
+        "ratio": 1.7458332584000211,
+        "standard_error": 0.04625438383560454,
+        "lower": 1.6551746660822362,
+        "upper": 1.836491850717806
+      }
+    },
+    {
+      "distance": 7,
+      "next_distance": 9,
+      "rounds": 12,
+      "standard": {
+        "ratio": 1.6887236619387915,
+        "standard_error": 0.03638450367209746,
+        "lower": 1.6174100347414806,
+        "upper": 1.7600372891361025
+      },
+      "undecomposed": {
+        "ratio": 1.6497497673445167,
+        "standard_error": 0.03434838556933784,
+        "lower": 1.5824269316286146,
+        "upper": 1.7170726030604189
+      }
+    },
+    {
+      "distance": 7,
+      "next_distance": 9,
+      "rounds": 16,
+      "standard": {
+        "ratio": 1.6878116662809721,
+        "standard_error": 0.030870382641656795,
+        "lower": 1.6273057163033249,
+        "upper": 1.7483176162586194
+      },
+      "undecomposed": {
+        "ratio": 1.6958679937719294,
+        "standard_error": 0.030229422794486597,
+        "lower": 1.6366183250947357,
+        "upper": 1.7551176624491232
+      }
+    },
+    {
+      "distance": 7,
+      "next_distance": 9,
+      "rounds": 20,
+      "standard": {
+        "ratio": 1.690519366278207,
+        "standard_error": 0.02734736716035184,
+        "lower": 1.6369185266439175,
+        "upper": 1.7441202059124965
+      },
+      "undecomposed": {
+        "ratio": 1.6780247278091451,
+        "standard_error": 0.026423192996793368,
+        "lower": 1.62623526953543,
+        "upper": 1.7298141860828602
+      }
+    }
+  ],
+  "decrease_4_to_20": [
+    {
+      "distance": 3,
+      "next_distance": 5,
+      "standard": {
+        "value": 0.14709504289031095,
+        "standard_error": 0.022405536825909504,
+        "lower": 0.10318019071152831,
+        "upper": 0.19100989506909358
+      },
+      "undecomposed": {
+        "value": -0.03529592721106156,
+        "standard_error": 0.025620625945505866,
+        "lower": -0.08551235406425306,
+        "upper": 0.014920499642129936
+      },
+      "paper_decrease_reading_range": [
+        -0.0769230769230771,
+        0.014634146341463317
+      ],
+      "paper_ratio_reading_ranges": {
+        "4": [
+          1.95,
+          2.05
+        ],
+        "20": [
+          2.02,
+          2.1
+        ]
+      },
+      "paper_source": "references/neutral-atom-ed8a-figure-readings.json",
+      "local_vs_paper": {
+        "standard": false,
+        "undecomposed": true
+      },
+      "decrease_definition": "1 - ratio(20)/ratio(4); positive means worse suppression"
+    },
+    {
+      "distance": 5,
+      "next_distance": 7,
+      "standard": {
+        "value": 0.2133755650605007,
+        "standard_error": 0.028128243119192653,
+        "lower": 0.1582442085468831,
+        "upper": 0.2685069215741183
+      },
+      "undecomposed": {
+        "value": 0.20107496254085844,
+        "standard_error": 0.02767728332196224,
+        "lower": 0.14682748722981245,
+        "upper": 0.25532243785190445
+      },
+      "paper_decrease_reading_range": [
+        0.10256410256410253,
+        0.18536585365853653
+      ],
+      "paper_ratio_reading_ranges": {
+        "4": [
+          1.95,
+          2.05
+        ],
+        "20": [
+          1.67,
+          1.75
+        ]
+      },
+      "paper_source": "references/neutral-atom-ed8a-figure-readings.json",
+      "local_vs_paper": {
+        "standard": true,
+        "undecomposed": true
+      },
+      "decrease_definition": "1 - ratio(20)/ratio(4); positive means worse suppression"
+    },
+    {
+      "distance": 7,
+      "next_distance": 9,
+      "standard": {
+        "value": 0.14005897157120328,
+        "standard_error": 0.042581862018917734,
+        "lower": 0.05659852201412453,
+        "upper": 0.22351942112828205
+      },
+      "undecomposed": {
+        "value": 0.13928807547032873,
+        "standard_error": 0.04132235111093198,
+        "lower": 0.05829626729290205,
+        "upper": 0.22027988364775541
+      },
+      "paper_decrease_reading_range": [
+        0.14358974358974363,
+        0.2243902439024389
+      ],
+      "paper_ratio_reading_ranges": {
+        "4": [
+          1.95,
+          2.05
+        ],
+        "20": [
+          1.59,
+          1.67
+        ]
+      },
+      "paper_source": "references/neutral-atom-ed8a-figure-readings.json",
+      "local_vs_paper": {
+        "standard": true,
+        "undecomposed": true
+      },
+      "decrease_definition": "1 - ratio(20)/ratio(4); positive means worse suppression"
+    }
+  ],
+  "max_decrease_over_sampled_rounds": [
+    {
+      "distance": 3,
+      "next_distance": 5,
+      "setting": "standard",
+      "max_decrease": 0.16857363660068103,
+      "peak_ratio": 1.840548396538472,
+      "rounds_at_peak_ratio": [
+        4
+      ],
+      "rounds_at_max": [
+        16
+      ],
+      "max_decrease_approx95": [
+        0.12504731361329666,
+        0.2120999595880654
+      ],
+      "note": "descriptive maximum over the sampled rounds > reference; per-point interval, not simultaneous"
+    },
+    {
+      "distance": 3,
+      "next_distance": 5,
+      "setting": "undecomposed",
+      "max_decrease": 0.035864451986488466,
+      "peak_ratio": 2.130123584321067,
+      "rounds_at_peak_ratio": [
+        20
+      ],
+      "rounds_at_max": [
+        8
+      ],
+      "max_decrease_approx95": [
+        -0.015431057375914943,
+        0.08715996134889187
+      ],
+      "note": "descriptive maximum over the sampled rounds > reference; per-point interval, not simultaneous"
+    },
+    {
+      "distance": 5,
+      "next_distance": 7,
+      "setting": "standard",
+      "max_decrease": 0.2133755650605007,
+      "peak_ratio": 2.014103530879551,
+      "rounds_at_peak_ratio": [
+        4
+      ],
+      "rounds_at_max": [
+        20
+      ],
+      "max_decrease_approx95": [
+        0.1582442085468831,
+        0.2685069215741183
+      ],
+      "note": "descriptive maximum over the sampled rounds > reference; per-point interval, not simultaneous"
+    },
+    {
+      "distance": 5,
+      "next_distance": 7,
+      "setting": "undecomposed",
+      "max_decrease": 0.20107496254085844,
+      "peak_ratio": 2.058455085991721,
+      "rounds_at_peak_ratio": [
+        4
+      ],
+      "rounds_at_max": [
+        20
+      ],
+      "max_decrease_approx95": [
+        0.14682748722981245,
+        0.25532243785190445
+      ],
+      "note": "descriptive maximum over the sampled rounds > reference; per-point interval, not simultaneous"
+    },
+    {
+      "distance": 7,
+      "next_distance": 9,
+      "setting": "standard",
+      "max_decrease": 0.1414363366382626,
+      "peak_ratio": 1.9658549951581736,
+      "rounds_at_peak_ratio": [
+        4
+      ],
+      "rounds_at_max": [
+        16
+      ],
+      "max_decrease_approx95": [
+        0.05688095529193393,
+        0.22599171798459128
+      ],
+      "note": "descriptive maximum over the sampled rounds > reference; per-point interval, not simultaneous"
+    },
+    {
+      "distance": 7,
+      "next_distance": 9,
+      "setting": "undecomposed",
+      "max_decrease": 0.15379119645191575,
+      "peak_ratio": 1.949577646116716,
+      "rounds_at_peak_ratio": [
+        4
+      ],
+      "rounds_at_max": [
+        12
+      ],
+      "max_decrease_approx95": [
+        0.07102137564503751,
+        0.23656101725879397
+      ],
+      "note": "descriptive maximum over the sampled rounds > reference; per-point interval, not simultaneous"
+    }
+  ],
+  "total_shots": 4000000,
+  "reused_shots": 0,
+  "selection": "Grid, shots, seeds, batch and decoder settings fixed before sampling; all 20 points retained; no fitting or selection of settings.",
+  "limitations": [
+    "Original ED8a circuit, exact point values, DEM/matching configuration, shots, seeds and software versions remain unavailable to this project.",
+    "Paper readings are conservative image-read ranges, not author data or confidence intervals.",
+    "Local intervals are pointwise approximate 95% intervals; ratios and decreases share the four-round reference, so they are not simultaneous over the whole grid.",
+    "Closer agreement of the undecomposed diagnostic with the figure does not establish the author decoder setting; decomposed DEM remains the formal result."
+  ]
+}
