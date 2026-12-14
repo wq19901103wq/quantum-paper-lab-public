@@ -12,7 +12,7 @@
 
 ## 仿真复现进展
 
-五个方向共登记 [57 篇论文](research/quantum-paper-lab/PAPERS.md)，包括上方专题书目以外的工作。按论文的模型、方法、基线、训练预算和结果选取规则，**2 篇达到整篇仿真标准**。其余 55 篇中，28 篇运行了参考实现，16 篇跑通了作者工程的一部分，5 篇跑通了配套基线，4 篇还缺实现条件，2 篇是背景或综述。单图和单项指标单独列出，公开实验数据的离线重算另列。可查阅 [193 条运行记录](research/quantum-paper-lab/catalog/runs.json)、[复算示例](research/quantum-paper-lab/docs/REPRODUCTION_DIAGNOSIS.md)和[外部依赖说明](SYNC_SCOPE.md)。
+五个方向共登记 [58 篇论文](research/quantum-paper-lab/PAPERS.md)，包括上方专题书目以外的工作。按论文的模型、方法、基线、训练预算和结果选取规则，**3 篇达到整篇仿真标准**。其余 55 篇中，28 篇运行了参考实现，16 篇跑通了作者工程的一部分，5 篇跑通了配套基线，4 篇还缺实现条件，2 篇是背景或综述。单图和单项指标单独列出，公开实验数据的离线重算另列。可查阅 [194 条运行记录](research/quantum-paper-lab/catalog/runs.json)、[复算示例](research/quantum-paper-lab/docs/REPRODUCTION_DIAGNOSIS.md)和[外部依赖说明](SYNC_SCOPE.md)。
 
 ### 整篇仿真达标
 
@@ -23,6 +23,10 @@
 **[Bravyi–Haah 魔态蒸馏，表 I 和图 3](research/quantum-paper-lab/directions/qec/BRAVYI_HAAH_COMPARISON.md)**。把输入错误率从 1% 压到 10⁻¹² 以下，论文的基线平均要消耗 418.0 个输入魔态。加入新协议后，最优方案为 15–24–36，平均只需 187.9 个，成本降低 **55.06%**。在全部 28 个目标中，24 个成本下降，4 个持平。表 I 的 28 个最优序列和 84 个数值、图 3 的 56 个点均在预定误差内。
 
 [成本曲线](research/quantum-paper-lab/directions/qec/results/bravyi-haah-20261214/curves.png) · [逐行比较](research/quantum-paper-lab/directions/qec/results/bravyi-haah-20261214/table.csv) · [仿真代码](research/quantum-paper-lab/directions/qec/scripts/bravyi_haah.py) · [附录 B 的短码界](research/quantum-paper-lab/directions/qec/BRAVYI_HAAH_CLASSIFICATION.md)
+
+**[Braunstein 等，连续变量传态与贝尔不等式，图 1–5](research/quantum-paper-lab/directions/control/DOMAINS_COMPARISON.md)**。传态保真度越高，越容易违反贝尔不等式吗？在论文选定的测量下，两路效率同为 90% 时，保真度为 0.645161 的状态能违反，保真度为 0.818463 的状态却不能。两者之间的分界是 **0.656914**，原文约为 0.66。图 1–4 的 12,184 个可见顶点和图 5 的 648 次比较均在预定误差内。
+
+[13 幅子图对照](research/quantum-paper-lab/directions/control/results/domains-20261214/comparison.png) · [逐点差值](research/quantum-paper-lab/directions/control/results/domains-20261214/curves.csv) · [仿真代码](research/quantum-paper-lab/directions/control/scripts/domains.py)
 
 ### 已复现的图表和单项结果
 

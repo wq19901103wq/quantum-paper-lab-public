@@ -4611,6 +4611,69 @@
         "control-broadband"
       ],
       "implementation_summary": "图 5–7 的 974 个量子曲线点、75 个经典参照点和正文 10 个峰值均吻合。纠缠交换后五组带宽都变窄。"
+    },
+    {
+      "id": "doi:10.1103/PhysRevA.64.022321",
+      "title": "Quantum versus classical domains for teleportation with continuous variables",
+      "authors": [
+        "Samuel L. Braunstein",
+        "Christopher A. Fuchs",
+        "H. J. Kimble",
+        "P. van Loock"
+      ],
+      "paper_url": "https://doi.org/10.1103/PhysRevA.64.022321",
+      "reading_url": "https://authors.library.caltech.edu/api/records/84sjw-9bt70/files/BRApra01.pdf/content",
+      "reading_version": "Physical Review A 64, 022321 (2001)",
+      "direction": "control",
+      "platform": "双模压缩真空、对称纯损耗与相干态传态",
+      "role": "method",
+      "collection_status": "reference",
+      "reading_scope": "fulltext-excerpts",
+      "implementation_status": "reproduced",
+      "paper_reproduced": true,
+      "code": [],
+      "author_code_status": "not_confirmed",
+      "reusable_part": "传播放大和损耗噪声，计算相干态传态保真度与位移宇称，分别优化 CHSH 关联量和给定先验下的平均保真度。",
+      "missing_conditions": "仿真所需参数齐备。未确认有公开的作者代码。",
+      "comparison_notes": "按刻度比较曲线在图面上的距离。数值求根另与驻点公式比较。仅考察原文的四个位移设置。图 5 有 126 列两支曲线共用线心。正文引用的实验读数不计入仿真。",
+      "sources": [
+        {
+          "id": "kimble-publication-84sjw-9bt70",
+          "type": "journal",
+          "url": "https://authors.library.caltech.edu/api/records/84sjw-9bt70/files/BRApra01.pdf/content",
+          "version": "Physical Review A 64, 022321 (2001)",
+          "location": "第 IV、V 节和附录，图 1–5、式 (45)、(47)–(49)、(A1)–(A7) 及注 [49]"
+        },
+        {
+          "id": "arxiv:quant-ph/0012001",
+          "type": "preprint",
+          "url": "https://arxiv.org/pdf/quant-ph/0012001v3",
+          "version": "arXiv:quant-ph/0012001v3，2000-12-12",
+          "location": "图 1–4，缺正式版图 5"
+        },
+        {
+          "id": "arxiv-source:quant-ph/0012001",
+          "type": "preprint-source",
+          "url": "https://arxiv.org/src/quant-ph/0012001v3",
+          "version": "arXiv v3 源包",
+          "location": "figure1.eps 到 figure4b.eps，共九幅"
+        }
+      ],
+      "document_ids": [
+        "domains-comparison"
+      ],
+      "experiments": [
+        "control-domains"
+      ],
+      "implementation_summary": "图 1–4 的 12,184 个可见顶点和图 5 的 648 次比较均达标。η=0.90 时，最大 CHSH 关联量回落至 2 对应 F=0.656914，较原文约 0.66 低 0.003086。",
+      "reproduction_validation": {
+        "paper_version": "Physical Review A 64, 022321 (2001)，图 1–4 另核对 arXiv:quant-ph/0012001v3。",
+        "data_split": "无训练或选模。比较全部可见实线顶点和图 5 每幅子图固定 81 列的两支曲线。",
+        "protocol": "零热噪声与对称损耗，四种效率。按原文设置位移和先验，逐点寻优。详见 directions/control/results/domains-20261214/protocol.md。",
+        "reported_metrics": "图 1–5 的 F、B、最优 B 和最优平均 F。η=0.90 的非零分界 F 约为 0.66。单位增益的经典界为 1/2，有限先验时为 (1+λ)/(2+λ)。",
+        "observed_metrics": "图 1–4 的 12,184 个可见顶点和图 5 的 648 次比较均达标。η=0.90 时，最大 CHSH 关联量回落至 2 对应 F=0.656914，较原文约 0.66 低 0.003086。图 1–4 的最大图面距离为 0.692 个绘图单位，图 5 为 2.195 像素，经典界的最大绝对差小于 2×10⁻¹⁶。",
+        "remaining_differences": "仅考察原文的四个位移设置。图 5 有 126 列两支曲线共用线心。正文引用的实验读数不计入仿真。"
+      }
     }
   ]
 }

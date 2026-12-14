@@ -1,11 +1,11 @@
 # 实验控制与自动优化：逐篇实现状态
 
-69 项运行记录；完整复现 0 篇。共享基线运行不代表论文方法已实现。
+70 项运行记录；完整复现 1 篇。共享基线运行不代表论文方法已实现。
 
 ![实验控制与自动优化的论文任务与评测路径](figures/papers.svg)
 
 由总仓库 scripts/render_catalog.py 生成；修改 catalog/papers.json 后重新生成。
-清单 SHA256：`8f0ac4d4f136c6e312e728424e4f0d4787664847d4f31f3ac6eb6b8ae48286b4`
+清单 SHA256：`95dd7005dc03ee0ccd7ad3e7708721805d98d4622e9d6b466a787090c0f4e375`
 
 ## Reinforcement learning in cold atom experiments
 
@@ -720,3 +720,31 @@
 - [Physical Review A 62, 022309 (2000)](https://authors.library.caltech.edu/records/d66sd-kdr91)：图 5–7 和式 (62)–(78)
 - [arXiv:quant-ph/9902030v2，2000-06-16](https://arxiv.org/pdf/quant-ph/9902030v2)：图 5–7 和式 (62)–(78)
 - [arXiv v2 源包](https://arxiv.org/src/quant-ph/9902030v2)：fig5.eps 到 fig7.eps
+
+## Quantum versus classical domains for teleportation with continuous variables
+
+[论文](https://doi.org/10.1103/PhysRevA.64.022321) · `doi:10.1103/PhysRevA.64.022321`
+
+平台：双模压缩真空、对称纯损耗与相干态传态。材料：正文摘录。收录：参考库。角色：method。
+
+当前状态：**论文复现已核对**。图 1–4 的 12,184 个可见顶点和图 5 的 648 次比较均达标。η=0.90 时，最大 CHSH 关联量回落至 2 对应 F=0.656914，较原文约 0.66 低 0.003086。
+
+运行记录：
+
+- [Braunstein 等的连续变量传态与贝尔不等式](results/domains-20261214/metrics.json)：图 1–4 的 12,184 个可见顶点和图 5 的 648 次比较均达标。η=0.90 时，最大 CHSH 关联量回落至 2 对应 F=0.656914，较原文约 0.66 低 0.003086。 限制：仅考察原文的四个位移设置。图 5 有 126 列两支曲线共用线心。正文引用的实验读数不计入仿真。
+
+可复用源码：
+
+- 现有材料中尚未确认对应源码；下列工具建议仍需选定版本和验证，不表示作者提供了实现。
+
+可实现部分：传播放大和损耗噪声，计算相干态传态保真度与位移宇称，分别优化 CHSH 关联量和给定先验下的平均保真度。
+
+缺少的条件：仿真所需参数齐备。未确认有公开的作者代码。
+
+比较方式与限制：按刻度比较曲线在图面上的距离。数值求根另与驻点公式比较。仅考察原文的四个位移设置。图 5 有 126 列两支曲线共用线心。正文引用的实验读数不计入仿真。
+
+来源与版本：
+
+- [Physical Review A 64, 022321 (2001)](https://authors.library.caltech.edu/api/records/84sjw-9bt70/files/BRApra01.pdf/content)：第 IV、V 节和附录，图 1–5、式 (45)、(47)–(49)、(A1)–(A7) 及注 [49]
+- [arXiv:quant-ph/0012001v3，2000-12-12](https://arxiv.org/pdf/quant-ph/0012001v3)：图 1–4，缺正式版图 5
+- [arXiv v3 源包](https://arxiv.org/src/quant-ph/0012001v3)：figure1.eps 到 figure4b.eps，共九幅
