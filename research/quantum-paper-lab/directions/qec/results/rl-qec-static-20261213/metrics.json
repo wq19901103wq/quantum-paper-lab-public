@@ -1,0 +1,306 @@
+{
+  "paper_reproduced": false,
+  "model": "local static XZZX with generic SI1000 prior",
+  "jobs": 21,
+  "train_cycles": 17203200000,
+  "eval_shots": 165412864,
+  "scan_extra_shots": 6553600,
+  "worker_seconds": 7430.462,
+  "endpoints": {
+    "initial": {
+      "close": 0,
+      "outside": 7,
+      "low_count": 0
+    },
+    "final": {
+      "close": 1,
+      "outside": 5,
+      "low_count": 1
+    },
+    "optimum": {
+      "close": 0,
+      "outside": 3,
+      "low_count": 4
+    }
+  },
+  "units": {
+    "cycles": {
+      "start": {
+        "n": 7,
+        "max_low": 5.345874637156657,
+        "min_high": 3.8205729592188624,
+        "overlap": false,
+        "wide_max_low": 5.267571371735604,
+        "wide_min_high": 3.9159187928246926,
+        "wide_overlap": false
+      },
+      "optimum": {
+        "n": 3,
+        "max_low": 1.3040548098182736,
+        "min_high": 0.9573342436426717,
+        "overlap": false,
+        "wide_max_low": 1.2608641375950815,
+        "wide_min_high": 1.2223700195171463,
+        "wide_overlap": false
+      },
+      "combined": {
+        "n": 10,
+        "max_low": 5.345874637156657,
+        "min_high": 0.9573342436426717,
+        "overlap": false,
+        "wide_max_low": 5.267571371735604,
+        "wide_min_high": 1.2223700195171463,
+        "wide_overlap": false
+      }
+    },
+    "x_ratio": {
+      "start": {
+        "n": 7,
+        "max_low": 1.3705671600269342,
+        "min_high": 1.4796167705224796,
+        "overlap": true,
+        "wide_max_low": 1.364451859958445,
+        "wide_min_high": 1.4877890502092124,
+        "wide_overlap": true
+      },
+      "threshold": {
+        "n": 7,
+        "max_low": 1.4405871601876805,
+        "min_high": 1.5425607791288252,
+        "overlap": true,
+        "wide_max_low": 1.4336150238943064,
+        "wide_min_high": 1.5528323740259267,
+        "wide_overlap": true
+      },
+      "combined": {
+        "n": 14,
+        "max_low": 1.4405871601876805,
+        "min_high": 1.4796167705224796,
+        "overlap": true,
+        "wide_max_low": 1.4336150238943064,
+        "wide_min_high": 1.4877890502092124,
+        "wide_overlap": true
+      }
+    }
+  },
+  "transfer": {
+    "factor": 1.46,
+    "scaled_starts_in_range": 0,
+    "eligible": 335,
+    "common": 78,
+    "band": {
+      "covered": 167,
+      "below": 64,
+      "above": 42
+    },
+    "wide_band": {
+      "covered": 166,
+      "below": 51,
+      "above": 25
+    },
+    "original": {
+      "covered": 92,
+      "within_20pct": 0,
+      "common_within_20pct": 0,
+      "common_median_abs_relative": 0.6864136528202773
+    },
+    "scaled": {
+      "covered": 169,
+      "within_20pct": 46,
+      "common_within_20pct": 30,
+      "common_median_abs_relative": 0.25014284622001004
+    }
+  },
+  "training": {
+    "paper": 0.00179,
+    "delta": 0.0008873926111283435,
+    "relative": 0.4957500620828734,
+    "within_5pct": false,
+    "interval": [
+      0.0011222364771716628,
+      0.0027069927251429705
+    ],
+    "adjacent": {
+      "3-5": [
+        0.002325937417568887
+      ],
+      "5-7": [],
+      "7-9": [
+        0.0026494395940985967
+      ],
+      "9-11": [],
+      "11-13": [
+        0.002640472426406307,
+        0.0026434154557723184
+      ],
+      "13-15": []
+    },
+    "min_dispersion_at": 0.0026773926111283435,
+    "boundary": false,
+    "adjacent_pairs_crossing": 3,
+    "estimate": 0.0026773926111283435
+  },
+  "scan": {
+    "paper": 0.00179,
+    "delta": 0.0009236495556551936,
+    "relative": 0.5160053383548568,
+    "within_5pct": false,
+    "interval": [
+      0.0015906336545788169,
+      0.004349533584742929
+    ],
+    "adjacent": {
+      "3-5": [
+        0.002315459598629754
+      ],
+      "5-7": [
+        0.0028471464654276626
+      ],
+      "7-9": [
+        0.0026783241986884313
+      ],
+      "9-11": [
+        0.002868645807740845
+      ],
+      "11-13": [
+        0.0026846906154804583
+      ],
+      "13-15": [
+        0.002822315100642656
+      ]
+    },
+    "min_dispersion_at": 0.0027136495556551936,
+    "boundary": false,
+    "adjacent_pairs_crossing": 6,
+    "estimate": 0.0027136495556551936
+  },
+  "common_x": {
+    "points": 113,
+    "below": 113,
+    "within_20pct": 0
+  },
+  "decoder": {
+    "replayed_shots": 3801088,
+    "new_shots": 3801088,
+    "rows": 40,
+    "within_20pct": 0
+  },
+  "slopes": [
+    {
+      "P": 1,
+      "axis": "caption",
+      "d": "all",
+      "n": 67,
+      "red": 8.019683390798827,
+      "slope": 2.116964473462011,
+      "delta": -5.9027189173368155,
+      "relative": -0.7360289215543279,
+      "within_10pct": false,
+      "excluded": "",
+      "distances": [
+        3,
+        5
+      ],
+      "matched_n": null,
+      "matched_paper": null,
+      "matched_delta": null
+    },
+    {
+      "P": 1,
+      "axis": "reciprocal",
+      "d": "all",
+      "n": 67,
+      "red": 8.019683390798827,
+      "slope": 3.927921193162322,
+      "delta": -4.091762197636505,
+      "relative": -0.5102149297229215,
+      "within_10pct": false,
+      "excluded": "",
+      "distances": [
+        3,
+        5
+      ],
+      "matched_n": 29,
+      "matched_paper": 10.169603084450959,
+      "matched_delta": -6.2416818912886365
+    },
+    {
+      "P": 10,
+      "axis": "caption",
+      "d": "all",
+      "n": 73,
+      "red": 3.0308768837233915,
+      "slope": 0.5654102430064435,
+      "delta": -2.465466640716948,
+      "relative": -0.8134499470952299,
+      "within_10pct": false,
+      "excluded": "",
+      "distances": [
+        3,
+        5,
+        7
+      ],
+      "matched_n": null,
+      "matched_paper": null,
+      "matched_delta": null
+    },
+    {
+      "P": 10,
+      "axis": "reciprocal",
+      "d": "all",
+      "n": 73,
+      "red": 3.0308768837233915,
+      "slope": 0.9277450187861522,
+      "delta": -2.1031318649372395,
+      "relative": -0.6939021100565359,
+      "within_10pct": false,
+      "excluded": "",
+      "distances": [
+        3,
+        5,
+        7
+      ],
+      "matched_n": 148,
+      "matched_paper": 3.210920746114761,
+      "matched_delta": -2.283175727328609
+    },
+    {
+      "P": 30,
+      "axis": "caption",
+      "d": "all",
+      "n": 24,
+      "red": 1.3571618568488522,
+      "slope": 0.2963789329146606,
+      "delta": -1.0607829239341915,
+      "relative": -0.7816185804080784,
+      "within_10pct": false,
+      "excluded": "",
+      "distances": [
+        3,
+        5
+      ],
+      "matched_n": null,
+      "matched_paper": null,
+      "matched_delta": null
+    },
+    {
+      "P": 30,
+      "axis": "reciprocal",
+      "d": "all",
+      "n": 24,
+      "red": 1.3571618568488522,
+      "slope": 0.5156477947036945,
+      "delta": -0.8415140621451577,
+      "relative": -0.62005431253354,
+      "within_10pct": false,
+      "excluded": "",
+      "distances": [
+        3,
+        5
+      ],
+      "matched_n": 84,
+      "matched_paper": 1.4037632726999698,
+      "matched_delta": -0.8881154779962753
+    }
+  ]
+}

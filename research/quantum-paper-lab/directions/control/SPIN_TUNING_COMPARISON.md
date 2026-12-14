@@ -41,7 +41,7 @@ FFT 横轴依赖采样约定。作者用 `N/t[-1]` 定义采样率，标准均�
 
 数据库中的 `run_id=42`，两个电流通道均为 **40 个磁场 × 45 个时间点**，每通道 1,800 个点，均无非有限值。磁场范围约 84.014913–94.446626 mT，步长约 0.267480 mT；时间范围 0–45 ns。选中磁场的零基索引为 9，包含直流项的频率格点索引为 3。表中多位小数用于检查程序一致性，不代表测量精度或磁场估计误差。
 
-作者数据的 PCA chevron、FFT 功率与选定磁场时间曲线（公开版未附）
+![作者数据的 PCA chevron、FFT 功率与选定磁场时间曲线](results/spin-rabi-chevron-20261106/rabi-chevron.png)
 
 左图虚线为选中磁场，中图红色十字为全局峰，右图为该磁场下的 PCA 曲线。图使用实际坐标中心绘制；作者 Notebook 原 `imshow` 的磁场下界用了数组第二个点，本图修正的只是显示范围，数值选择完全沿用原程序。PCA 信号以 pA 表示，中图除以全局最大功率，仅用于显示。
 
@@ -97,9 +97,9 @@ FFT 横轴依赖采样约定。作者用 `N/t[-1]` 定义采样率，标准均�
 
 多数有限拟合的频率非常接近作者缓存，但不是逐位完全一致。最大有限频率差出现在 cell 26，为 +0.001900 MHz，其误差差为 −0.070656 MHz；cell 14 分别为 +0.000129 MHz、−0.009520 MHz。cell 36 缓存为 0.123557 MHz ± ∞，本地为 0.115334 MHz ± ∞。本地依赖小版本差异或拟合病态可能与差值有关，目前未证明原因；没有为贴近缓存而调参。
 
-全部指定拟合，含失败与补测（公开版未附）
+![全部指定拟合，含失败与补测](results/spin-summary-20261106-v2/rabi-fits.png)
 
-图中点为作者平滑后信号的归一化值，曲线为原拟合模型；未沿用出版图的纵向平移。完整参数、数组、警告、GUID 与缓存差值见[本批指标](results/spin-summary-20261106-v2/metrics.json)和拟合数组（公开版未附）。
+图中点为作者平滑后信号的归一化值，曲线为原拟合模型；未沿用出版图的纵向平移。完整参数、数组、警告、GUID 与缓存差值见[本批指标](results/spin-summary-20261106-v2/metrics.json)和[拟合数组](results/spin-summary-20261106-v2/fit-arrays.npz)。
 
 ### 全部运行的计时
 
@@ -192,7 +192,7 @@ Notebook cell 21 提到旧 arXiv 位置图包含找到量子比特后的额外 P
 
 [本地入口](scripts/recompute_spin_rabi.py)执行固定作者 Notebook 的 cell 1–2 原文，PCA 直接从作者 `data_visualisation/utils.py` 导入。只替换 cell 0 的数据库路径与无界面绘图设置，另保存数组和补充图；未调用设备初始化、训练或模型服务。Notebook 的两条 `plt.show()` 在 Agg 后端提示不能弹窗，分析与保存正常，进程退出码为 0。
 
-本地 Python 3.11.15，NumPy 1.23.5、SciPy 1.9.3、Matplotlib 3.6.3、QCoDeS 0.39.0。作者 NumPy 1.23.3 / Matplotlib 3.5.2 为兼容本地 Python 做了小版本适配；QCoDeS 作者未锁版本，本地固定了版本。直接依赖见 [requirements-spin.txt](requirements-spin.txt)，完整依赖见环境清单（公开版未附）。第一批分析耗时 **4.405 秒**，包含导入、数据库复制/读取、计算和输出；不包含约 314 MB 下载、资料搜索与环境安装，不与论文设备运行的小时数比较。
+本地 Python 3.11.15，NumPy 1.23.5、SciPy 1.9.3、Matplotlib 3.6.3、QCoDeS 0.39.0。作者 NumPy 1.23.3 / Matplotlib 3.5.2 为兼容本地 Python 做了小版本适配；QCoDeS 作者未锁版本，本地固定了版本。直接依赖见 [requirements-spin.txt](requirements-spin.txt)，完整依赖见[环境清单](results/spin-rabi-chevron-20261106/environment-freeze.txt)。第一批分析耗时 **4.405 秒**，包含导入、数据库复制/读取、计算和输出；不包含约 314 MB 下载、资料搜索与环境安装，不与论文设备运行的小时数比较。
 
 从研究仓库根目录执行；输出目录必须尚不存在：
 
@@ -221,8 +221,8 @@ directions/control/.venv-spin/bin/python directions/control/scripts/recompute_sp
 
 ## 文件与结论范围
 
-- 追加批次：[指标与逐次记录](results/spin-summary-20261106-v2/metrics.json)、拟合参数与 GUID（公开版未附）、数组（公开版未附）、[运行记录](results/spin-summary-20261106-v2/run.json)、PDF 图（公开版未附）。
-- 第一批：[指标](results/spin-rabi-chevron-20261106/metrics.json)、[运行记录](results/spin-rabi-chevron-20261106/run.json)、作者输出（公开版未附）、数组（公开版未附）、PDF 图（公开版未附）。
+- 追加批次：[指标与逐次记录](results/spin-summary-20261106-v2/metrics.json)、[拟合参数与 GUID](results/spin-summary-20261106-v2/fits.json)、[数组](results/spin-summary-20261106-v2/fit-arrays.npz)、[运行记录](results/spin-summary-20261106-v2/run.json)、PDF 图（公开版仅附 PNG）。
+- 第一批：[指标](results/spin-rabi-chevron-20261106/metrics.json)、[运行记录](results/spin-rabi-chevron-20261106/run.json)、作者输出（公开版未附）、[数组](results/spin-rabi-chevron-20261106/arrays.npz)、PDF 图（公开版仅附 PNG）。
 - 原文：[正式版及 Table 1](https://www.nature.com/articles/s41928-025-01562-4)、[作者实验室正式 PDF](https://zumbuhllab.unibas.ch/fileadmin/user_upload/zumbuhllab/Publications/2024/SchuffCarballido_NatureElectronics_AutonomousTuning.pdf)、[补充材料 S4/S5](https://zumbuhllab.unibas.ch/fileadmin/user_upload/zumbuhllab/Publications/2024/SchuffCarballido_NatureElectronics_AutonomousTuning_SUPP.pdf)。
 - 正式全文附件：[PMC13035472](https://pmc.ncbi.nlm.nih.gov/articles/PMC13035472/)、[其补充 PDF 入口](https://pmc.ncbi.nlm.nih.gov/articles/instance/13035472/bin/41928_2025_1562_MOESM1_ESM.pdf)。本轮读取全文 HTML 与附件列表，补充内容沿用已有作者实验室 PDF；版本查询入口见上表。
 - 固定源码：[拟合 Notebook](https://github.com/oxquantum-repo/fully-autonomous-tuning/blob/ea95449327b9e1843d349753211549865055b3e9/data_visualisation/All%20qubits%20found.ipynb)、[计时 Notebook](https://github.com/oxquantum-repo/fully-autonomous-tuning/blob/ea95449327b9e1843d349753211549865055b3e9/data_visualisation/Tuning%20times%20and%20locations.ipynb)。

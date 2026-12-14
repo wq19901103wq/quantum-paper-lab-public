@@ -1,0 +1,130 @@
+{
+  "status": "passed",
+  "training_performed": true,
+  "paper_reproduced": false,
+  "scope": "Noiseless one-parameter Fig. 3, candidates and ten ensemble members from scratch",
+  "paper_version": "https://arxiv.org/html/2509.10756v3#S3.F3",
+  "author_repository": "https://github.com/amanuelanteneh/ensemble-param-est",
+  "source_commit": "b1affcb7c6033c2c6a18d5e772130c730afae471",
+  "archive": "https://doi.org/10.5281/zenodo.17014659",
+  "test_archive": "https://doi.org/10.5281/zenodo.8305509",
+  "physics": "TLS H=delta*sigma_dag*sigma+omega*(sigma+sigma_dag), L=sigma, gamma=omega=1",
+  "train": 32000,
+  "validation": 8000,
+  "test_shape": [
+    40,
+    10000,
+    48
+  ],
+  "train_delta": [
+    0,
+    5
+  ],
+  "test_delta": [
+    0,
+    2.1
+  ],
+  "budget": {
+    "trial_epochs": 1342,
+    "member_epochs": 1460,
+    "trial_updates": 236108,
+    "member_updates": 365000
+  },
+  "candidate_count": 20,
+  "complete_candidate_count": 14,
+  "chosen_trial": 8,
+  "ensemble_members": 10,
+  "epochs_per_member": 146,
+  "batch_per_member": 128,
+  "selection": "Replay archived candidate parameters and stopping/pruning epochs. Rank full candidates by final validation RMSE. Main panel fixes the published configuration, on both sides; selection never uses test data.",
+  "seed_rule": "20261210 + trial; 20261210 + 100 + member. Full shuffled training set for each member.",
+  "precision": "CPU float32 with compiled Gaussian histogram; authors used mixed precision. Fresh random starts and batch order.",
+  "baselines": "Single network retrained. Bayesian posterior means and estimator-specific Bayes SD bound reused from existing calculations on these records. No original 1D Bayes cache available.",
+  "input_sha256": {
+    "train_data_1D.npy": "e5038d5e60f52b587329b127b753f3a33098f5fb2d0ddbf6adaed67581743d6e",
+    "train_labels_1D.npy": "b5e95f5bfbc742a54fd2fcba5fe2f4e43042efb4cd864e6ba52c50cf7f4104a2",
+    "val_data_1D.npy": "ec18d4a593531376749315c5811b3c90ecf2b1117e6eab5b8bff6d626c026bc5",
+    "val_labels_1D.npy": "5213f8fb59bce4f810f63d0e3a022b0b06a7d0fc4221bfc8d6dfa9b6b97fde3d",
+    "validation-trajectories-1D-delta-nsets-10000.npy": "5b1d1a45876706c53c7a6c0bfceaab147b6f3690de925b6781ffc0b44358eeb4",
+    "validation-deltas-1D-delta-nsets-10000.npy": "69cdb1a970aae6ba92d6ead38564a3e8aa2402405c90bf838d8d8574b90a8c28"
+  },
+  "source_sha256": {
+    "ml/models.py": "d5e856561f82a43ff36cb05b9fe34cdc46cd11128cb4b8366dc584f73de77ac8",
+    "ml/layers.py": "62b9c9d3f40a36387a18af7d6bada0525995df397a2acfd0f1ad110d6a7ac1b8",
+    "ml/loss.py": "1ddf09797c43578200cc83af7318527acb6a3a035e46cab5b938ec784674dbc5",
+    "ml/train.py": "15b27c69750bcd7a2dc52093c025006b3ccb7ab6d0f10021686e2c428c6ec88c",
+    "ml/tune.py": "dd5505978b5974a6a6fe15001e8924c777fa240f7e6aebbb7dda4fc4cb8e2ca3",
+    "ml/eval.py": "dd58e199a0a0f85afcdf3baee35b5c589a75edfebe08ec7a4211b5cccf09f2f7",
+    "train_nn.ipynb": "ca0c30b530232cf560f609151af49a83361303a0148600e94776f4ad427dac9e",
+    "ensemble_train.ipynb": "4b14ae91d205f50b8aeff9568528edef75a9aa9a3d55556d7e3d571124b2825e",
+    "plots.ipynb": "a697050572b17ad04469c8b186e10a7c475f59f069398588b1aba55fbf94310e"
+  },
+  "weights_sha256": {
+    "trial-00": "92b9228e148f284b58d5b70abfb6ad318178f285f9ce5df84b5232fa47a0df00",
+    "trial-01": "f1aa89f825f892c99f66d51ada8ac3716c1012fa6d7ed8a9b67c4e5fa1b3cfba",
+    "trial-02": "cfdc3a37fa8b100d94c4183cf81a357d7013e79c51f30b0d5242427b310067e9",
+    "trial-03": "85e634eaa55e17646729100f76a7554db85d5d67786ef02c705d6b752920c834",
+    "trial-04": "f0082dcdfb5e6ae3fb67604a5eb3fb682e6c5884d95e450628ea176ad5b384a2",
+    "trial-05": "52c0d571ce7b9908617f38927a1fff43f6ad717f939dc349d3389b7067b1c7bb",
+    "trial-06": "6908a2e18818387c58a4e65aff245895a105dbcbc4a552319ce7930a22c0ba59",
+    "trial-07": "453184377d8d11e82c1005a143724c02a45b35ba9ac698c399efc7e8a2de3bf4",
+    "trial-08": "bcc5bcb785549e5690b295398a41ce634bfa7918ba29bba9e6e65a6cfd3f328a",
+    "trial-09": "03f2df161a79b15f4721fc88ede86823048e9daf7bec2d2eab5487922abff6c5",
+    "trial-10": "50a9ba6087711366acb9f16c9d7c018a429a32d48265fc264506ca09e15721da",
+    "trial-11": "029b0ba770ea93a03a3077e92c8ae25772e66fb2597f1c2115227a483143377f",
+    "trial-12": "4a5c4d44d247609fd07e1820310787daf00f76726c357c12623459afaebcdb36",
+    "trial-13": "1f6a9059d5282fd1e1fc0a43f83a3c53ac4f3ef7b22574cee18ddcb015baa6ea",
+    "trial-14": "a26d951e6155ad54560ff3847062c67d3e30d9ba989a53831c451589ef3dd2a1",
+    "trial-15": "bb32acc558ca63a1c5575a816f895780fb7275e33fe73dcc7be36b8b38e056af",
+    "trial-16": "3c40b6a5adb0e57a744e65d8227933082eeec7e95c93ccc82eda3049db9ad552",
+    "trial-17": "ec09067641f1915c684127cd1adbaeaff6086e64e129377ee4a8d81d1aa1eb37",
+    "trial-18": "64c0af0c11cb1db557af37a07ac703a96e2ee788344b14af009aa7c2b75b4d8c",
+    "trial-19": "4d88c5aa48460772051f41d09564880cbd5bc776ad88c5e292621879ce35e0bb",
+    "member-00": "2215e523e1dfa4a89bc6fbf024a812875919559e127d61a347fab813cc55679a",
+    "member-01": "b8e7e35f1a43ae616af72be5fc684a0643f258060da40e1ec7c44bff6cc17ba8",
+    "member-02": "96a3918102e7ce968947d1f713f1b08905c7158cad9969ab7b53a2b7c2a7a8c4",
+    "member-03": "4c03c1e64f30cd414172c0bdd92c82aa166759336beeaeefb8fc8d85910a026c",
+    "member-04": "2c40ec211f85146e79a348aa3a939e43c7e36288365758a6e78cb41ae2dc0c25",
+    "member-05": "bd101cce199063bb51002612971b41f9aa3b191b8211c9403e18520eb6b9abeb",
+    "member-06": "b4d167b83505759f20c86bceb6c4a66260dcf336a187c10c9d9ba11a149a9e6c",
+    "member-07": "1bdf43b4f34932d7e79fda5004da8e1f1b43d68bae672a1a1d742c96881f9617",
+    "member-08": "c49b2fedf8235e8ded0dd0148737e59cd3851e771ef8f8cd4e240989f63d898a",
+    "member-09": "53cedd477a12908d45b518cda6b17abffea0eb22ce03e8ed32c35a243c65eb88"
+  },
+  "paper_figure_sha256": {
+    "paper-ensemble_vs_single.png": "cc1d2aaeb0f899c1664a0e11f0a51def90bbe28600a4c01013c7e396095971a6",
+    "paper-biases.png": "6fd5d233483f0dae819c53525d6c8024b2fe17a165eea072541a82dda2b1f89d"
+  },
+  "reference_metrics_sha256": "eef2b9cdc4773cf3e2fbcef848d976facb9414a17730b92e49683f5849f7cb90",
+  "reference_bounds_sha256": "2f6d8ae8e50da05d351890a76241931cbaeeaaed708f5652b3ea6778c090aa6c",
+  "training_plan_sha256": "106251862d41a7a390351a85a6f5a5d0bc065dc15f14a6e365cfe465f0bb56ec",
+  "kernel_sha256": "0f4075e0d205cb876bff90ae59671dd8595ee9dc58b16ddf710ee3e79ccec986",
+  "predictions_sha256": "ef976a52108b253c7c5241c0f815fa7d2f3cc3e34119af04b9e367fe5ef54a43",
+  "per_model_forward_probe_max": [
+    7.152557373046875e-07,
+    1.2516975402832031e-06,
+    5.960464477539062e-07,
+    9.5367431640625e-07,
+    5.960464477539062e-07,
+    4.76837158203125e-07,
+    5.960464477539062e-07,
+    8.344650268554688e-07,
+    7.152557373046875e-07,
+    7.152557373046875e-07,
+    7.152557373046875e-07,
+    5.364418029785156e-07
+  ],
+  "probe_records_per_delta": 6,
+  "platform": "macOS-27.2.1-arm64-arm-64bit",
+  "torch": "2.5.1",
+  "numpy": "1.26.4",
+  "execution_note": "Initial worker startup failed at OpenMP shared-memory initialization; successful run used native arm64 Python, one thread per worker.",
+  "command": [
+    "python",
+    "research/quantum-paper-lab/directions/imaging-readout/scripts/ensemble_one_parameter_compare.py"
+  ],
+  "commands": [
+    "python research/quantum-paper-lab/directions/imaging-readout/scripts/ensemble_one_parameter.py --workers 6",
+    "python research/quantum-paper-lab/directions/imaging-readout/scripts/ensemble_one_parameter_compare.py"
+  ]
+}

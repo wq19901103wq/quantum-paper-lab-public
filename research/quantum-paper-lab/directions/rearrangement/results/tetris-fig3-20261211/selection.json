@@ -1,0 +1,470 @@
+{
+  "paper": "arXiv:2210.10364v2 Fig.3",
+  "reference_url": "https://arxiv.org/src/2210.10364v2",
+  "baseline_sha256": "79d9c862f1ad378ee68e57cb3563315668b6768bf3495a53cd3c2cc033198fb3",
+  "seed": 20261211,
+  "versions": {
+    "numpy": "1.26.4",
+    "scipy": "1.12.0"
+  },
+  "units": "lattice spacings",
+  "rows": [
+    {
+      "L": 3,
+      "N": 9,
+      "reservoir_side": 6,
+      "trials": 10000,
+      "success": 9996,
+      "insufficient": 4,
+      "paper_mean": 6.8,
+      "paper_sd": 2.6,
+      "source_sets": {
+        "changed": 3205,
+        "mean_atoms_replaced": 0.34563825530212083,
+        "changed_equal_grid_cost": 2316,
+        "changed_lower_grid_cost": 889
+      },
+      "straight": {
+        "mean": 6.109979131667403,
+        "sd": 2.4014391639718218,
+        "minus_paper": -0.6900208683325966
+      },
+      "rescore": {
+        "mean": 7.142356942777111,
+        "sd": 3.0736893776434107,
+        "minus_paper": 0.34235694277711115
+      },
+      "grid": {
+        "mean": 7.049619847939176,
+        "sd": 2.992393032937686,
+        "minus_paper": 0.2496198479391758
+      },
+      "grid_with_straight_sources": {
+        "mean": 7.141756702681072,
+        "sd": 3.0724148388036636,
+        "minus_paper": 0.3417567026810726
+      },
+      "straight_with_grid_sources": {
+        "mean": 6.284237711365769,
+        "sd": 2.469019517363647,
+        "minus_paper": -0.5157622886342308
+      },
+      "score_change": {
+        "mean": 1.0323778111097077,
+        "paired_se": 0.008628100502168118
+      },
+      "assignment_change": {
+        "mean": -0.09273709483793517,
+        "paired_se": 0.0030196907103101278
+      },
+      "combined_change": {
+        "mean": 0.9396407162717726,
+        "paired_se": 0.007882560535783173
+      },
+      "rematch_same_sources": {
+        "mean": -0.0006002400960384153,
+        "paired_se": 0.00034651410707732473
+      },
+      "allow_new_sources": {
+        "mean": -0.09213685474189676,
+        "paired_se": 0.003001587303349267
+      },
+      "change_sources_at_straight_cost": {
+        "mean": 0.17425857969836683,
+        "paired_se": 0.003047773712234498
+      }
+    },
+    {
+      "L": 5,
+      "N": 25,
+      "reservoir_side": 9,
+      "trials": 10000,
+      "success": 9999,
+      "insufficient": 1,
+      "paper_mean": 25.5,
+      "paper_sd": 6.2,
+      "source_sets": {
+        "changed": 8799,
+        "mean_atoms_replaced": 1.5318531853185318,
+        "changed_equal_grid_cost": 3176,
+        "changed_lower_grid_cost": 5623
+      },
+      "straight": {
+        "mean": 22.57304707947384,
+        "sd": 5.803757520172386,
+        "minus_paper": -2.9269529205261584
+      },
+      "rescore": {
+        "mean": 27.01050105010501,
+        "sd": 7.3426815764760365,
+        "minus_paper": 1.5105010501050096
+      },
+      "grid": {
+        "mean": 26.19191919191919,
+        "sd": 7.169334040005818,
+        "minus_paper": 0.6919191919191903
+      },
+      "grid_with_straight_sources": {
+        "mean": 26.987898789878987,
+        "sd": 7.326041752058756,
+        "minus_paper": 1.4878987898789866
+      },
+      "straight_with_grid_sources": {
+        "mean": 23.393437087680045,
+        "sd": 5.841289443442248,
+        "minus_paper": -2.106562912319955
+      },
+      "score_change": {
+        "mean": 4.437453970631168,
+        "paired_se": 0.019318645538253465
+      },
+      "assignment_change": {
+        "mean": -0.8185818581858186,
+        "paired_se": 0.008774518278455691
+      },
+      "combined_change": {
+        "mean": 3.6188721124453505,
+        "paired_se": 0.017840445231133276
+      },
+      "rematch_same_sources": {
+        "mean": -0.022602260226022602,
+        "paired_se": 0.002188688169395752
+      },
+      "allow_new_sources": {
+        "mean": -0.795979597959796,
+        "paired_se": 0.00856270858580846
+      },
+      "change_sources_at_straight_cost": {
+        "mean": 0.8203900082062011,
+        "paired_se": 0.006412006925289743
+      }
+    },
+    {
+      "L": 7,
+      "N": 49,
+      "reservoir_side": 11,
+      "trials": 10000,
+      "success": 9866,
+      "insufficient": 134,
+      "paper_mean": 64.1,
+      "paper_sd": 14.9,
+      "source_sets": {
+        "changed": 8631,
+        "mean_atoms_replaced": 1.6864990877762012,
+        "changed_equal_grid_cost": 2093,
+        "changed_lower_grid_cost": 6538
+      },
+      "straight": {
+        "mean": 57.28566399994684,
+        "sd": 11.30451962091887,
+        "minus_paper": -6.814336000053153
+      },
+      "rescore": {
+        "mean": 70.05797689033042,
+        "sd": 15.416096790869497,
+        "minus_paper": 5.957976890330428
+      },
+      "grid": {
+        "mean": 68.6645043584026,
+        "sd": 15.69332782453885,
+        "minus_paper": 4.564504358402601
+      },
+      "grid_with_straight_sources": {
+        "mean": 69.91648084330022,
+        "sd": 15.35475802613125,
+        "minus_paper": 5.816480843300226
+      },
+      "straight_with_grid_sources": {
+        "mean": 58.16390398834646,
+        "sd": 11.043382343327545,
+        "minus_paper": -5.936096011653532
+      },
+      "score_change": {
+        "mean": 12.772312890383587,
+        "paired_se": 0.04730366854098538
+      },
+      "assignment_change": {
+        "mean": -1.393472531927833,
+        "paired_se": 0.012940624817567538
+      },
+      "combined_change": {
+        "mean": 11.378840358455754,
+        "paired_se": 0.05007563723866356
+      },
+      "rematch_same_sources": {
+        "mean": -0.14149604703020474,
+        "paired_se": 0.005449607786602499
+      },
+      "allow_new_sources": {
+        "mean": -1.2519764848976283,
+        "paired_se": 0.012386079873559408
+      },
+      "change_sources_at_straight_cost": {
+        "mean": 0.8782399883996177,
+        "paired_se": 0.007508678318813834
+      }
+    },
+    {
+      "L": 10,
+      "N": 100,
+      "reservoir_side": 16,
+      "trials": 10000,
+      "success": 9998,
+      "insufficient": 2,
+      "paper_mean": 183.6,
+      "paper_sd": 30.2,
+      "source_sets": {
+        "changed": 9931,
+        "mean_atoms_replaced": 4.031306261252251,
+        "changed_equal_grid_cost": 263,
+        "changed_lower_grid_cost": 9668
+      },
+      "straight": {
+        "mean": 158.54642044361478,
+        "sd": 23.07978484467822,
+        "minus_paper": -25.053579556385216
+      },
+      "rescore": {
+        "mean": 192.3108621724345,
+        "sd": 30.44866040260066,
+        "minus_paper": 8.710862172434503
+      },
+      "grid": {
+        "mean": 186.49709941988397,
+        "sd": 31.695345400615796,
+        "minus_paper": 2.897099419883972
+      },
+      "grid_with_straight_sources": {
+        "mean": 191.85877175435087,
+        "sd": 30.405894397237244,
+        "minus_paper": 8.258771754350875
+      },
+      "straight_with_grid_sources": {
+        "mean": 161.3300374232719,
+        "sd": 22.393519282905917,
+        "minus_paper": -22.26996257672809
+      },
+      "score_change": {
+        "mean": 33.7644417288197,
+        "paired_se": 0.08592026464471482
+      },
+      "assignment_change": {
+        "mean": -5.8137627525505104,
+        "paired_se": 0.030044692544050285
+      },
+      "combined_change": {
+        "mean": 27.950678976269185,
+        "paired_se": 0.0992067225901182
+      },
+      "rematch_same_sources": {
+        "mean": -0.4520904180836167,
+        "paired_se": 0.010004776602919447
+      },
+      "allow_new_sources": {
+        "mean": -5.361672334466894,
+        "paired_se": 0.029451580163532946
+      },
+      "change_sources_at_straight_cost": {
+        "mean": 2.7836169796571113,
+        "paired_se": 0.015010409074030055
+      }
+    },
+    {
+      "L": 12,
+      "N": 144,
+      "reservoir_side": 18,
+      "trials": 10000,
+      "success": 9789,
+      "insufficient": 211,
+      "paper_mean": 310.0,
+      "paper_sd": 50.3,
+      "source_sets": {
+        "changed": 9194,
+        "mean_atoms_replaced": 2.61701910307488,
+        "changed_equal_grid_cost": 1139,
+        "changed_lower_grid_cost": 8055
+      },
+      "straight": {
+        "mean": 270.90501883188625,
+        "sd": 34.16240800510336,
+        "minus_paper": -39.09498116811375
+      },
+      "rescore": {
+        "mean": 336.28102972724486,
+        "sd": 49.99468493125233,
+        "minus_paper": 26.281029727244857
+      },
+      "grid": {
+        "mean": 332.332005312085,
+        "sd": 51.88870766866609,
+        "minus_paper": 22.332005312085016
+      },
+      "grid_with_straight_sources": {
+        "mean": 335.5056696291756,
+        "sd": 50.017384529207256,
+        "minus_paper": 25.5056696291756
+      },
+      "straight_with_grid_sources": {
+        "mean": 272.58203407114786,
+        "sd": 33.39981681030553,
+        "minus_paper": -37.41796592885214
+      },
+      "score_change": {
+        "mean": 65.37601089535862,
+        "paired_se": 0.17328690206124397
+      },
+      "assignment_change": {
+        "mean": -3.9490244151598732,
+        "paired_se": 0.032273333356771884
+      },
+      "combined_change": {
+        "mean": 61.42698648019875,
+        "paired_se": 0.19285758085158008
+      },
+      "rematch_same_sources": {
+        "mean": -0.7753600980692614,
+        "paired_se": 0.013382278254990504
+      },
+      "allow_new_sources": {
+        "mean": -3.173664317090612,
+        "paired_se": 0.030198600759227808
+      },
+      "change_sources_at_straight_cost": {
+        "mean": 1.6770152392616215,
+        "paired_se": 0.013751836295717999
+      }
+    },
+    {
+      "L": 14,
+      "N": 196,
+      "reservoir_side": 21,
+      "trials": 10000,
+      "success": 9913,
+      "insufficient": 87,
+      "paper_mean": 482.5,
+      "paper_sd": 56.4,
+      "source_sets": {
+        "changed": 9539,
+        "mean_atoms_replaced": 3.720064561686674,
+        "changed_equal_grid_cost": 560,
+        "changed_lower_grid_cost": 8979
+      },
+      "straight": {
+        "mean": 430.9844440788317,
+        "sd": 49.24332886126292,
+        "minus_paper": -51.5155559211683
+      },
+      "rescore": {
+        "mean": 536.4706950469081,
+        "sd": 70.66948652250298,
+        "minus_paper": 53.97069504690808
+      },
+      "grid": {
+        "mean": 529.2849793200847,
+        "sd": 74.04926180095805,
+        "minus_paper": 46.784979320084744
+      },
+      "grid_with_straight_sources": {
+        "mean": 535.4502168869162,
+        "sd": 70.6975132943173,
+        "minus_paper": 52.95021688691622
+      },
+      "straight_with_grid_sources": {
+        "mean": 433.98183030086426,
+        "sd": 47.86566272204406,
+        "minus_paper": -48.51816969913574
+      },
+      "score_change": {
+        "mean": 105.48625096807642,
+        "paired_se": 0.23242943390891743
+      },
+      "assignment_change": {
+        "mean": -7.185715726823363,
+        "paired_se": 0.05417158963076743
+      },
+      "combined_change": {
+        "mean": 98.30053524125306,
+        "paired_se": 0.26736642847407677
+      },
+      "rematch_same_sources": {
+        "mean": -1.0204781599919297,
+        "paired_se": 0.016069463064537933
+      },
+      "allow_new_sources": {
+        "mean": -6.165237566831434,
+        "paired_se": 0.05231149512221428
+      },
+      "change_sources_at_straight_cost": {
+        "mean": 2.997386222032537,
+        "paired_se": 0.02338240981360431
+      }
+    },
+    {
+      "L": 17,
+      "N": 289,
+      "reservoir_side": 26,
+      "trials": 10000,
+      "success": 10000,
+      "insufficient": 0,
+      "paper_mean": 857.8,
+      "paper_sd": 81.9,
+      "source_sets": {
+        "changed": 9981,
+        "mean_atoms_replaced": 6.7728,
+        "changed_equal_grid_cost": 86,
+        "changed_lower_grid_cost": 9895
+      },
+      "straight": {
+        "mean": 759.7709471119529,
+        "sd": 69.56700390923054,
+        "minus_paper": -98.02905288804709
+      },
+      "rescore": {
+        "mean": 933.507,
+        "sd": 98.25032958584094,
+        "minus_paper": 75.707
+      },
+      "grid": {
+        "mean": 917.5067,
+        "sd": 104.62801373071996,
+        "minus_paper": 59.70670000000007
+      },
+      "grid_with_straight_sources": {
+        "mean": 932.1202,
+        "sd": 98.31540033867724,
+        "minus_paper": 74.3202
+      },
+      "straight_with_grid_sources": {
+        "mean": 766.2733181282676,
+        "sd": 67.09275146817015,
+        "minus_paper": -91.52668187173231
+      },
+      "score_change": {
+        "mean": 173.73605288804717,
+        "paired_se": 0.31453994014322884
+      },
+      "assignment_change": {
+        "mean": -16.0003,
+        "paired_se": 0.0950599475613312
+      },
+      "combined_change": {
+        "mean": 157.7357528880472,
+        "paired_se": 0.37989738927638433
+      },
+      "rematch_same_sources": {
+        "mean": -1.3868,
+        "paired_se": 0.019525283600244248
+      },
+      "allow_new_sources": {
+        "mean": -14.6135,
+        "paired_se": 0.09317081010158437
+      },
+      "change_sources_at_straight_cost": {
+        "mean": 6.502371016314857,
+        "paired_se": 0.03979331149337359
+      }
+    }
+  ],
+  "costs_sha256": "191f5326f07a9d52ba99c3fb6f20f32a574f0bbfe3bd558155cdc6b0b5f2148a",
+  "scope": "Sequential comparison on the original random stream, occupied target sites fixed. Lock Euclidean-selected sources, rematch at city-block cost, then free source selection. Also score city-block-selected sources after Euclidean rematching. Source identities follow SciPy ties in row-major coordinate order."
+}

@@ -1,24 +1,16 @@
 # 实验控制与自动优化
 
-## 只有测量读数时，怎样决定下一步驱动？
-
 ![循环策略用测量设置和读数更新记忆，给仿真器下一步驱动和测量设置。终点用仿真态评估 GHZ 保真度。](figures/measurement-feedback.svg)
-
-目标是让四个量子比特处于 `|0000⟩` 与 `|1111⟩` 的等权同相叠加态。策略根据连续测量记录选择动作，完整量子态只在仿真器内演化。报告解释了为什么已有训练会停在接近初态的保真度。
-
-[算法源码](scripts/measurement_ppo.py) · [和原论文的对照](MEASUREMENT_FEEDBACK_COMPARISON.md) · [反馈探索对照的终点保真度](results/measurement-ghz4-early-exploration-20261104/final-comparison/comparison.json)
-
-## 本方向的实现与运行
 
 [代码目录](CODE_INDEX.md)；总仓库 checkout 内可查看[体系文档](../../docs/README.md)。
 
 `scripts/optimization.py` 共用目标函数、真实调用预算与最优值轨迹，六种搜索方法继续复用现成库；腔冷却和脉冲控制保留各自任务。
 
-复用已有库和作者工程，实际运行从[运行目录](../../catalog/runs.json)读取。[逐篇实现登记](PAPERS.md) · [早期运行记录（节选）](RESULTS.md) · [第三方来源与许可](THIRD_PARTY.md)。
+复用已有库和作者工程，实际运行从[运行目录](../../catalog/runs.json)读取。[10 篇逐篇状态](PAPERS.md) · [早期运行记录（节选）](RESULTS.md) · [第三方来源与许可](THIRD_PARTY.md)。
 
 - **自旋全自动调参**：已沿作者程序完成共振定位、指定重复/替代振荡拟合与全部归档计时的离线重算；保留拟合失败及正式表/计时差异，未完成整篇论文仿真。[结果、原输出对照与范围](SPIN_TUNING_COMPARISON.md)。
 
-- **k-agents 合成结果判断**：作者四类输入已生成；用户暂时无法配置模型授权，评估暂缓，accuracy 尚未取得。[范围、输入、论文参考值与拟合异常](K_AGENTS_SYNTHETIC_COMPARISON.md)。
+- **k-agents 合成结果判断**：作者四类输入已生成；模型评估暂缓，accuracy 尚未取得。[范围、输入、论文参考值与拟合异常](K_AGENTS_SYNTHETIC_COMPARISON.md)。
 
 - **六种现成优化器**：2 个函数 × 2 个种子 × 6 个方法，每组 64 次目标调用，共 1,536 次。 合成函数对照；LILDE、AX、商业 JCM 和冷原子装置目标尚未接入。
 - **带噪优化器对照**：10/18D × 两档噪声 × 10 重复 × 6 类方法，共 240 组、96,000 次调用。区分观测最好值与推荐点真值；[原文协议、结果与限制](OPTIMIZER_BENCHMARK_COMPARISON.md)。

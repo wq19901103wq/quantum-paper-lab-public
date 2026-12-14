@@ -1,0 +1,42 @@
+{
+  "source": "evaluation.npz",
+  "source_sha256": "9f328ec634abda5ea2c18707ff7e344365340bb87c3d44925d3cfcb5502ec2f1",
+  "evaluation_seed": 100042,
+  "trajectories": 1000,
+  "new_independent_samples": 0,
+  "replay_max_abs_difference": {
+    "energy": 0.0,
+    "fidelity": 0.0,
+    "reward": 0.0
+  },
+  "population_0000_mean": 0.9964896930056538,
+  "population_1111_mean": 3.837988475561593e-13,
+  "coherence_real_mean": 2.6341026103761714e-08,
+  "coherence_abs_mean": 2.7213878513831586e-07,
+  "xxxx_mean": 4.17840035761785e-07,
+  "fidelity_from_components_mean": 0.49824487284404495,
+  "norm_max_abs_error": 2.448281513078854e-07,
+  "executed_alpha_steps": 9,
+  "clip_threshold": 4.999,
+  "executed_alpha_clip_fraction_by_channel": [
+    0.19411111111111112,
+    0.4846666666666667,
+    0.49844444444444447,
+    0.25622222222222224
+  ],
+  "executed_alpha_sum_quantiles": {
+    "p10": 12.996779251098634,
+    "p50": 16.387447237968445,
+    "p90": 18.87743470668793
+  },
+  "beta_abs_mean_by_channel": [
+    0.1223386303620202,
+    0.14309174770003882,
+    0.1507897094464046,
+    0.16114943829259137
+  ],
+  "limitations": [
+    "Single trained policy; replay reuses all original evaluation trajectories.",
+    "Endpoint and action statistics describe failure, not causal attribution to clipping or exploration."
+  ]
+}

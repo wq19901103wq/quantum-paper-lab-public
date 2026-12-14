@@ -1,0 +1,365 @@
+{
+  "paper": "Zen et al., Phys. Rev. X 15, 041012 (2025)",
+  "doi": "10.1103/gqpr-dgz7",
+  "official_pdf_sha256": "1e2299a9aa673cc1c28c8c7d20f21d0031aad909f9a2547299651880e4ca4196",
+  "author_source": "https://arxiv.org/src/2402.17761",
+  "author_figure_pdf_sha256": {
+    "ler-ar-iftlsp.pdf": "43a71f37944258c6c3306295472367147dc339f86c97d42825ef13bae41b38b6",
+    "result-ft-logical.pdf": "8209299abfc21abbbc104c5c468e643488e8db850913f13692ab81cb64b855ad"
+  },
+  "digitization": "Pixel origin top left in pdfimages PNGs of figures/ler-ar-iftlsp.pdf. Blue disks (all-to-all) and red downward triangles (grid) located independently of simulated values. Fit marker templates against their visible color and white background. Opaque overprints excluded. Unresolved dots at the fit line and regions with fewer than 12 visible marker pixels are null.",
+  "marker": {
+    "all": "blue disk",
+    "grid": "red downward triangle"
+  },
+  "circuits": {
+    "all": {
+      "figure": "8b",
+      "wire_order": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "gates": [
+        "H 0",
+        "H 3",
+        "CX 0 2",
+        "CX 3 1",
+        "H 2",
+        "H 3",
+        "CX 0 4",
+        "CX 1 4",
+        "CX 3 0",
+        "H 1",
+        "H 3",
+        "H 5",
+        "CZ 0 5",
+        "CZ 4 5",
+        "H 6",
+        "CX 5 3",
+        "CZ 3 6",
+        "CX 6 1",
+        "CX 6 0",
+        "CX 5 1",
+        "H 5",
+        "H 6"
+      ]
+    },
+    "grid": {
+      "figure": "8d",
+      "wire_order": [
+        4,
+        1,
+        0,
+        3,
+        2,
+        5,
+        6
+      ],
+      "gates": [
+        "H 1",
+        "CX 1 0",
+        "CX 0 3",
+        "H 0",
+        "H 3",
+        "CX 0 2",
+        "H 0",
+        "CX 0 4",
+        "CX 3 0",
+        "CX 1 0",
+        "H 3",
+        "H 1",
+        "H 5",
+        "H 6",
+        "CX 6 3",
+        "CZ 6 0",
+        "CX 5 1",
+        "CZ 5 1",
+        "CX 6 2",
+        "CZ 6 0",
+        "CZ 5 0",
+        "CZ 6 0",
+        "CZ 5 4",
+        "CX 5 4",
+        "H 6",
+        "H 5"
+      ]
+    }
+  },
+  "panels": {
+    "21a": {
+      "image_sha256": "dfdda6e2b199d0a84c481f08391184d146ce65e3582293c76c5bce9edb72136a",
+      "image_size": [
+        935,
+        723
+      ],
+      "x_ticks_px_log10": [
+        [
+          210.5,
+          -3
+        ],
+        [
+          481.0,
+          -2
+        ],
+        [
+          751.5,
+          -1
+        ]
+      ],
+      "y_scale": "linear",
+      "y_ticks_px_value": [
+        [
+          37.5,
+          1
+        ],
+        [
+          292.5,
+          0.5
+        ],
+        [
+          547.5,
+          0
+        ]
+      ],
+      "marker_center_y_px": {
+        "all": [
+          43.75,
+          47.0,
+          49.75,
+          53.75,
+          59.0,
+          65.75,
+          74.75,
+          88.0,
+          104.0,
+          124.0,
+          150.0,
+          182.0,
+          219.0,
+          261.0,
+          304.0,
+          346.0,
+          379.75,
+          403.25,
+          416.0,
+          419.75
+        ],
+        "grid": [
+          null,
+          null,
+          null,
+          61.75,
+          68.25,
+          78.0,
+          90.5,
+          107.5,
+          129.5,
+          156.5,
+          189.5,
+          227.5,
+          269.5,
+          311.5,
+          351.5,
+          383.5,
+          404.5,
+          415.75,
+          null,
+          null
+        ]
+      },
+      "visible_pixels": {
+        "all": [
+          42,
+          69,
+          93,
+          129,
+          149,
+          148,
+          150,
+          145,
+          149,
+          148,
+          147,
+          148,
+          146,
+          147,
+          146,
+          145,
+          150,
+          150,
+          145,
+          145
+        ],
+        "grid": [
+          8,
+          5,
+          12,
+          26,
+          46,
+          82,
+          105,
+          106,
+          106,
+          105,
+          105,
+          106,
+          106,
+          106,
+          105,
+          98,
+          106,
+          75,
+          6,
+          8
+        ]
+      },
+      "unresolved_indices_zero_based": {
+        "all": [],
+        "grid": [
+          0,
+          1,
+          2,
+          18,
+          19
+        ]
+      }
+    },
+    "21b": {
+      "image_sha256": "76a68f6d09f7995b3b8ee196a2dbdd0acc6d2bd1ae5bcc2afef1f317ceeace66",
+      "image_size": [
+        980,
+        723
+      ],
+      "x_ticks_px_log10": [
+        [
+          254.5,
+          -3
+        ],
+        [
+          525.0,
+          -2
+        ],
+        [
+          795.5,
+          -1
+        ]
+      ],
+      "y_scale": "log10",
+      "y_ticks_px_value": [
+        [
+          149.5,
+          -1
+        ],
+        [
+          306.5,
+          -3
+        ],
+        [
+          464.5,
+          -5
+        ]
+      ],
+      "marker_center_y_px": {
+        "all": [
+          449.0,
+          429.0,
+          406.25,
+          388.0,
+          366.0,
+          346.0,
+          322.25,
+          304.0,
+          282.0,
+          262.0,
+          240.0,
+          219.0,
+          198.0,
+          177.75,
+          157.0,
+          138.0,
+          120.75,
+          108.0,
+          100.0,
+          96.0
+        ],
+        "grid": [
+          437.5,
+          416.5,
+          398.5,
+          375.5,
+          355.5,
+          333.5,
+          313.5,
+          292.5,
+          271.5,
+          249.5,
+          228.5,
+          206.5,
+          184.5,
+          163.5,
+          143.5,
+          125.5,
+          111.5,
+          102.5,
+          97.25,
+          94.25
+        ]
+      },
+      "visible_pixels": {
+        "all": [
+          145,
+          148,
+          148,
+          147,
+          146,
+          147,
+          147,
+          145,
+          145,
+          145,
+          145,
+          145,
+          145,
+          124,
+          110,
+          145,
+          145,
+          145,
+          114,
+          115
+        ],
+        "grid": [
+          102,
+          104,
+          82,
+          104,
+          98,
+          103,
+          87,
+          102,
+          98,
+          103,
+          101,
+          104,
+          67,
+          105,
+          105,
+          104,
+          92,
+          55,
+          38,
+          27
+        ]
+      },
+      "unresolved_indices_zero_based": {
+        "all": [],
+        "grid": []
+      }
+    }
+  }
+}

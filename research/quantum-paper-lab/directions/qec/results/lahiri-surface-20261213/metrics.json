@@ -1,0 +1,521 @@
+{
+  "ours-d3": {
+    "metrics": {
+      "available_ancillas": 8,
+      "used_ancillas": 8,
+      "depth": 6,
+      "two_qubit_gates": 27,
+      "detectors": 4,
+      "silent1": 0,
+      "herald": 1.0666666666666667,
+      "waste": 9.2
+    },
+    "target_checks_passed": 9,
+    "ideal_branches": 1,
+    "single_faults": 472,
+    "single_faults_by_kind": {
+      "readout": 4,
+      "CX": 405,
+      "H": 12,
+      "input": 51
+    },
+    "silent1_if_flags_ignored": 16,
+    "exact_herald": "16/15",
+    "exact_waste": "46/5"
+  },
+  "ME-d3": {
+    "metrics": {
+      "available_ancillas": 8,
+      "used_ancillas": 4,
+      "depth": 7,
+      "two_qubit_gates": 12,
+      "detectors": 0,
+      "silent1": 16
+    },
+    "target_checks_passed": 9,
+    "ideal_branches": 16,
+    "single_faults": 289,
+    "single_faults_by_kind": {
+      "H": 54,
+      "readout": 4,
+      "CX": 180,
+      "input": 51
+    },
+    "silent1_if_flags_ignored": 16
+  },
+  "ours-d5": {
+    "metrics": {
+      "available_ancillas": 24,
+      "used_ancillas": 24,
+      "depth": 7,
+      "two_qubit_gates": 78,
+      "detectors": 12,
+      "silent1": 0,
+      "herald": 4.266666666666667,
+      "waste": 51.46666666666667,
+      "silent2": 0
+    },
+    "target_checks_passed": 25,
+    "ideal_branches": 4096,
+    "single_faults": 1563,
+    "single_faults_by_kind": {
+      "readout": 24,
+      "H": 222,
+      "CX": 1170,
+      "input": 147
+    },
+    "silent1_if_flags_ignored": 64,
+    "exact_herald": "64/15",
+    "exact_waste": "772/15",
+    "distinct_location_fault_pairs": 1212144
+  },
+  "ME-d5": {
+    "metrics": {
+      "available_ancillas": 24,
+      "used_ancillas": 12,
+      "depth": 7,
+      "two_qubit_gates": 40,
+      "detectors": 0,
+      "silent1": 64,
+      "silent2": 25184
+    },
+    "target_checks_passed": 25,
+    "ideal_branches": 4096,
+    "single_faults": 909,
+    "single_faults_by_kind": {
+      "H": 150,
+      "readout": 12,
+      "CX": 600,
+      "input": 147
+    },
+    "silent1_if_flags_ignored": 64,
+    "distinct_location_fault_pairs": 408189
+  },
+  "UEA-d5": {
+    "metrics": {
+      "available_ancillas": 24,
+      "used_ancillas": 12,
+      "depth": 18,
+      "two_qubit_gates": 52,
+      "detectors": 0,
+      "silent1": 64,
+      "silent2": 24864
+    },
+    "target_checks_passed": 25,
+    "ideal_branches": 1,
+    "single_faults": 963,
+    "single_faults_by_kind": {
+      "CX": 780,
+      "H": 36,
+      "input": 147
+    },
+    "silent1_if_flags_ignored": 64,
+    "distinct_location_fault_pairs": 457560
+  },
+  "ours-d7": {
+    "metrics": {
+      "available_ancillas": 48,
+      "used_ancillas": 48,
+      "depth": 7,
+      "two_qubit_gates": 165,
+      "detectors": 24,
+      "silent1": 0,
+      "herald": 9.6,
+      "waste": 112.4,
+      "silent2": 0,
+      "silent3": 0
+    },
+    "target_checks_passed": 49,
+    "ideal_branches": 16777216,
+    "single_faults": 3252,
+    "single_faults_by_kind": {
+      "readout": 48,
+      "H": 438,
+      "CX": 2475,
+      "input": 291
+    },
+    "silent1_if_flags_ignored": 144,
+    "exact_herald": "48/5",
+    "exact_waste": "562/5",
+    "distinct_location_fault_pairs": 5268072,
+    "higher_order_signature_counts": {
+      "3": 157
+    }
+  },
+  "ME-d7": {
+    "metrics": {
+      "available_ancillas": 48,
+      "used_ancillas": 24,
+      "depth": 7,
+      "two_qubit_gates": 84,
+      "detectors": 0,
+      "silent1": 144,
+      "silent2": 133568
+    },
+    "target_checks_passed": 49,
+    "ideal_branches": 16777216,
+    "single_faults": 1869,
+    "single_faults_by_kind": {
+      "H": 294,
+      "readout": 24,
+      "CX": 1260,
+      "input": 291
+    },
+    "silent1_if_flags_ignored": 144,
+    "distinct_location_fault_pairs": 1736241
+  },
+  "UEA-d7": {
+    "metrics": {
+      "available_ancillas": 48,
+      "used_ancillas": 24,
+      "depth": 26,
+      "two_qubit_gates": 108,
+      "detectors": 0,
+      "silent1": 144,
+      "silent2": 132864
+    },
+    "target_checks_passed": 49,
+    "ideal_branches": 1,
+    "single_faults": 1983,
+    "single_faults_by_kind": {
+      "CX": 1620,
+      "H": 72,
+      "input": 291
+    },
+    "silent1_if_flags_ignored": 144,
+    "distinct_location_fault_pairs": 1953450
+  },
+  "ours-d9": {
+    "metrics": {
+      "available_ancillas": 80,
+      "used_ancillas": 80,
+      "depth": 7,
+      "two_qubit_gates": 284,
+      "detectors": 40,
+      "silent1": 0,
+      "herald": 17.066666666666666,
+      "waste": 196.0,
+      "silent2": 0,
+      "silent3": 0,
+      "silent4": 0
+    },
+    "target_checks_passed": 81,
+    "ideal_branches": 1099511627776,
+    "single_faults": 5549,
+    "single_faults_by_kind": {
+      "readout": 80,
+      "H": 726,
+      "CX": 4260,
+      "input": 483
+    },
+    "silent1_if_flags_ignored": 256,
+    "exact_herald": "256/15",
+    "exact_waste": "196",
+    "distinct_location_fault_pairs": 15361897,
+    "higher_order_signature_counts": {
+      "3": 288,
+      "4": 9134
+    }
+  },
+  "ME-d9": {
+    "metrics": {
+      "available_ancillas": 80,
+      "used_ancillas": 40,
+      "depth": 7,
+      "two_qubit_gates": 144,
+      "detectors": 0,
+      "silent1": 256,
+      "silent2": 423776
+    },
+    "target_checks_passed": 81,
+    "ideal_branches": 1099511627776,
+    "single_faults": 3169,
+    "single_faults_by_kind": {
+      "H": 486,
+      "readout": 40,
+      "CX": 2160,
+      "input": 483
+    },
+    "silent1_if_flags_ignored": 256,
+    "distinct_location_fault_pairs": 5003607
+  },
+  "UEA-d9": {
+    "metrics": {
+      "available_ancillas": 80,
+      "used_ancillas": 40,
+      "depth": 34,
+      "two_qubit_gates": 184,
+      "detectors": 0,
+      "silent1": 256,
+      "silent2": 422560
+    },
+    "target_checks_passed": 81,
+    "ideal_branches": 1,
+    "single_faults": 3363,
+    "single_faults_by_kind": {
+      "CX": 2760,
+      "H": 120,
+      "input": 483
+    },
+    "silent1_if_flags_ignored": 256,
+    "distinct_location_fault_pairs": 5633280
+  },
+  "ME-ancilla-1032-d3": {
+    "metrics": {
+      "available_ancillas": 8,
+      "used_ancillas": 4,
+      "depth": 8,
+      "two_qubit_gates": 12,
+      "detectors": 0,
+      "silent1": 16
+    },
+    "target_checks_passed": 9,
+    "ideal_branches": 16,
+    "single_faults": 259,
+    "single_faults_by_kind": {
+      "readout": 4,
+      "H": 24,
+      "CX": 180,
+      "input": 51
+    },
+    "silent1_if_flags_ignored": 16,
+    "x_order": [
+      1,
+      0,
+      3,
+      2
+    ],
+    "depth_through_readout": 7
+  },
+  "ME-ancilla-3201-d3": {
+    "metrics": {
+      "available_ancillas": 8,
+      "used_ancillas": 4,
+      "depth": 8,
+      "two_qubit_gates": 12,
+      "detectors": 0,
+      "silent1": 16
+    },
+    "target_checks_passed": 9,
+    "ideal_branches": 16,
+    "single_faults": 259,
+    "single_faults_by_kind": {
+      "readout": 4,
+      "H": 24,
+      "CX": 180,
+      "input": 51
+    },
+    "silent1_if_flags_ignored": 16,
+    "x_order": [
+      3,
+      2,
+      0,
+      1
+    ],
+    "depth_through_readout": 7
+  },
+  "ME-ancilla-1032-d5": {
+    "metrics": {
+      "available_ancillas": 24,
+      "used_ancillas": 12,
+      "depth": 8,
+      "two_qubit_gates": 40,
+      "detectors": 0,
+      "silent1": 64,
+      "silent2": 20000
+    },
+    "target_checks_passed": 25,
+    "ideal_branches": 4096,
+    "single_faults": 831,
+    "single_faults_by_kind": {
+      "readout": 12,
+      "H": 72,
+      "CX": 600,
+      "input": 147
+    },
+    "silent1_if_flags_ignored": 64,
+    "x_order": [
+      1,
+      0,
+      3,
+      2
+    ],
+    "depth_through_readout": 7,
+    "distinct_location_fault_pairs": 340446
+  },
+  "ME-ancilla-3201-d5": {
+    "metrics": {
+      "available_ancillas": 24,
+      "used_ancillas": 12,
+      "depth": 8,
+      "two_qubit_gates": 40,
+      "detectors": 0,
+      "silent1": 64,
+      "silent2": 19936
+    },
+    "target_checks_passed": 25,
+    "ideal_branches": 4096,
+    "single_faults": 831,
+    "single_faults_by_kind": {
+      "readout": 12,
+      "H": 72,
+      "CX": 600,
+      "input": 147
+    },
+    "silent1_if_flags_ignored": 64,
+    "x_order": [
+      3,
+      2,
+      0,
+      1
+    ],
+    "depth_through_readout": 7,
+    "distinct_location_fault_pairs": 340446
+  },
+  "ME-ancilla-silent2-d5": {
+    "0123": 19872,
+    "0132": 19936,
+    "1023": 19936,
+    "1032": 20000,
+    "2301": 20000,
+    "2310": 19936,
+    "3201": 19936,
+    "3210": 19872
+  },
+  "ME-ancilla-1032-d7": {
+    "metrics": {
+      "available_ancillas": 48,
+      "used_ancillas": 24,
+      "depth": 8,
+      "two_qubit_gates": 84,
+      "detectors": 0,
+      "silent1": 144,
+      "silent2": 107968
+    },
+    "target_checks_passed": 49,
+    "ideal_branches": 16777216,
+    "single_faults": 1719,
+    "single_faults_by_kind": {
+      "readout": 24,
+      "H": 144,
+      "CX": 1260,
+      "input": 291
+    },
+    "silent1_if_flags_ignored": 144,
+    "x_order": [
+      1,
+      0,
+      3,
+      2
+    ],
+    "depth_through_readout": 7,
+    "distinct_location_fault_pairs": 1467366
+  },
+  "ME-ancilla-3201-d7": {
+    "metrics": {
+      "available_ancillas": 48,
+      "used_ancillas": 24,
+      "depth": 8,
+      "two_qubit_gates": 84,
+      "detectors": 0,
+      "silent1": 144,
+      "silent2": 107904
+    },
+    "target_checks_passed": 49,
+    "ideal_branches": 16777216,
+    "single_faults": 1719,
+    "single_faults_by_kind": {
+      "readout": 24,
+      "H": 144,
+      "CX": 1260,
+      "input": 291
+    },
+    "silent1_if_flags_ignored": 144,
+    "x_order": [
+      3,
+      2,
+      0,
+      1
+    ],
+    "depth_through_readout": 7,
+    "distinct_location_fault_pairs": 1467366
+  },
+  "ME-ancilla-silent2-d7": {
+    "0123": 107840,
+    "0132": 107904,
+    "1023": 107904,
+    "1032": 107968,
+    "2301": 107968,
+    "2310": 107904,
+    "3201": 107904,
+    "3210": 107840
+  },
+  "ME-ancilla-1032-d9": {
+    "metrics": {
+      "available_ancillas": 80,
+      "used_ancillas": 40,
+      "depth": 8,
+      "two_qubit_gates": 144,
+      "detectors": 0,
+      "silent1": 256,
+      "silent2": 345376
+    },
+    "target_checks_passed": 81,
+    "ideal_branches": 1099511627776,
+    "single_faults": 2923,
+    "single_faults_by_kind": {
+      "readout": 40,
+      "H": 240,
+      "CX": 2160,
+      "input": 483
+    },
+    "silent1_if_flags_ignored": 256,
+    "x_order": [
+      1,
+      0,
+      3,
+      2
+    ],
+    "depth_through_readout": 7,
+    "distinct_location_fault_pairs": 4254660
+  },
+  "ME-ancilla-3201-d9": {
+    "metrics": {
+      "available_ancillas": 80,
+      "used_ancillas": 40,
+      "depth": 8,
+      "two_qubit_gates": 144,
+      "detectors": 0,
+      "silent1": 256,
+      "silent2": 345312
+    },
+    "target_checks_passed": 81,
+    "ideal_branches": 1099511627776,
+    "single_faults": 2923,
+    "single_faults_by_kind": {
+      "readout": 40,
+      "H": 240,
+      "CX": 2160,
+      "input": 483
+    },
+    "silent1_if_flags_ignored": 256,
+    "x_order": [
+      3,
+      2,
+      0,
+      1
+    ],
+    "depth_through_readout": 7,
+    "distinct_location_fault_pairs": 4254660
+  },
+  "ME-ancilla-silent2-d9": {
+    "0123": 345248,
+    "0132": 345312,
+    "1023": 345312,
+    "1032": 345376,
+    "2301": 345376,
+    "2310": 345312,
+    "3201": 345312,
+    "3210": 345248
+  }
+}

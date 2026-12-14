@@ -1,0 +1,73 @@
+{
+  "experiment": {
+    "id": "qec-lahiri-code-switch",
+    "direction": "qec",
+    "environment": ".deps/loss-env",
+    "script": "scripts/lahiri_code_switch.py",
+    "scope": "按 Lahiri 与 Marquardt 表 III 枚举两条码转换电路的全部测量分支及单故障，并复算图 6a 的错误门序。"
+  },
+  "status": "passed",
+  "exit_code": 0,
+  "failure_reason": null,
+  "elapsed_seconds": 1.5996360419958364,
+  "command": [
+    "research/quantum-paper-lab/directions/qec/.deps/loss-env/bin/python",
+    "research/quantum-paper-lab/directions/qec/scripts/lahiri_code_switch.py",
+    "--output",
+    "research/quantum-paper-lab/directions/qec/results/lahiri-code-switch-20261211-r2/metrics.json"
+  ],
+  "timestamp_utc": "2026-12-11T11:25:20.711596+00:00",
+  "environment": {
+    "python": "3.12.13",
+    "machine": "arm64",
+    "packages": {
+      "packaging": "26.3",
+      "Pygments": "2.21.0",
+      "pytest": "8.4.1",
+      "iniconfig": "2.3.1",
+      "numpy": "1.26.4",
+      "stim": "1.16.0",
+      "pluggy": "1.7.0",
+      "scipy": "1.16.3",
+      "clifft": "0.7.0"
+    }
+  },
+  "paper_reproduced": false,
+  "script_sha256": "f231698f66f6ab958391f41da243ea0528f68abe91efa740fc34222128fd7c4c",
+  "adapter_sha256": {
+    "scripts/alphaqubit_data.py": "bf92e291c5f1ff8b7022bef009ab9e1d179baf2a248451fb4e129b557922c576",
+    "scripts/alphaqubit_model.py": "dba7b7cf71a6ce54beb3b885a9bcea2118a1d537cfcab1bacdf39e2964f67ba0",
+    "scripts/alphaqubit_ref.py": "38c1077ee6ba0fda305ed3023dfc8fba6802017aec7a647a6362dc910599ac17",
+    "scripts/analyze_neutral_atom_matching.py": "cae2937f23dd25c4be6b6ee2c90633073e98fa0f8e458e48402e042ed75135c4",
+    "scripts/compare_neutral_atom_rounds.py": "eb5160040ab5cae19dea451b0be77d5231eaaad1975948586aa6c58b802ba618",
+    "scripts/decoder_metrics.py": "b688ac11226f4d8e7b63b5743a3d9d56060d8ed2366e526236a50a94a4f78cda",
+    "scripts/delayed_loss.py": "bc4453288dc47673649c6e15066a87b45aa64ed404328dfc75db155fc1492df9",
+    "scripts/diagnose_neutral_atom_matching_grid.py": "7e499c1fcef73b2ab96ba106f44d529da71e7cbb55b3c88f4e948964bfae1f3f",
+    "scripts/graphqec_author_inference.py": "a41ec6513d57c6f8f516bcab844fbe604089125f0c3356aab4410128e11aeec3",
+    "scripts/graphqec_bposd_budget.py": "7781be48985411f6d560877ef9eb117b5cff6228c1d0cf2d5553735d8b56b4b7",
+    "scripts/graphqec_compare.py": "ae42c06ad9985971a45bf80a29aa106f7e521f948be202bb80e54c9c3c0a82bb",
+    "scripts/graphqec_cpu.py": "0eec706467a0fd0f82b031a03dfc8c5b93ab4bba71564ca3c730c0166ef242fb",
+    "scripts/inspect_neutral_atom_rounds.py": "3e041af98ac78fcdc7fb804351623cc25b04b64e4984909d86d523c731566762",
+    "scripts/lahiri_code_switch.py": "f231698f66f6ab958391f41da243ea0528f68abe91efa740fc34222128fd7c4c",
+    "scripts/neural_decoders.py": "8ff4ce5ef4438d03ee25cbeae5da6e0939c4310b14cc528d42baee6d886d8bc2",
+    "scripts/neutral_atom_decode.py": "58c182af905b9be50c1c8354957a3df830c7d7af22b035a28d24e47e439a56b4",
+    "scripts/neutral_atom_decode_cost.py": "c2a57af1b7d79a45388c34bd9f92b258be7c0b48c5acffd7a6fb4f4d91aa5254",
+    "scripts/neutral_atom_rounds.py": "c8208ca03dbdc0ff5c4aba227c751e8ddf6813659306dfb38ded7aed7ae01827",
+    "scripts/plot_neutral_atom_decoding.py": "83d24dda8c25987f5a7018087f948f2ecab156a496988ddc51c4e3730fec07e2",
+    "scripts/plot_neutral_atom_loss.py": "81e5cd871ce967ed9ded57c9f7ae2bfc4a0624de797cca35d069e614ea66bcf5",
+    "scripts/prepare_neutral_atom_archive.py": "157a2015470ac8a5e3ed67f453e92f1c7cd4cf8ffd633cac42a90c5248580cbd",
+    "scripts/run_adaptive_rl_baseline.py": "e5da69b28758ef0ee06d2a844092406d163b4dd575f0ca3e5e833e50ea108326",
+    "scripts/run_author_neural.py": "27255c83eae796f97017e31f6c9ca8b46c643543198f8aca6e47bf25628fa617",
+    "scripts/run_graphqec.py": "2632a1144bb8b15b823b72b362fa04814848a589bacb373dcb63a4402febaddc",
+    "scripts/run_mwpm.py": "f63a15b3b67d432b87b6796d188738a2b9db869a3aee064b354c5f4f54401f78",
+    "scripts/run_neural_decoders.py": "a390f543ceb655e8c94b30b6f62d758c9435b593ddb26e4f54b9b35d36c2d2a2",
+    "scripts/run_qec_rl_steering.py": "978f1d40f27c3e1ef5fde08ff742701a5c2f1467d073ae62b4f5e65d8643d12e",
+    "scripts/snowflake_stream.py": "59aa2aa2be2fd5cf00f172dcc57ac5ad817c0c053b9090a2ff655362d4202d3f",
+    "scripts/test_graphqec_cpu.py": "677f48844d03375062d89cb3b18a3efb0beec63201a24004c272e4325b21f671",
+    "scripts/train_alphaqubit.py": "1548950e442a6ccfce65f3870e2724b15fea07a7bfb6e281738aeee09a8758c1",
+    "scripts/waiting_cost.py": "08bbef12e7e6e99031a73478eb2247f2648949c1fe927c6b1fd6d42e9072d38e",
+    "scripts/waiting_stability.py": "52e38c3bc42dba597b7536061abe0c67ce8de75f21d3d595904e848cd2f93a27",
+    "scripts/yan_decoder_tables.py": "7a80ce751a738aaeecf6851fc86e76585112c2f62e326f95ed122486771842aa",
+    "scripts/yan_tcn_capacity.py": "dead5551c4840c859972f8c55ecf7d263a057a2efe4b5b8878cb6769615f2d85"
+  }
+}

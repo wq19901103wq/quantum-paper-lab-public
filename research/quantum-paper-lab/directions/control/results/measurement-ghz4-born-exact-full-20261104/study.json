@@ -1,0 +1,37 @@
+{
+  "scope": "GHZ4 from-scratch 20000-update training after the finite-step Born measurement correction",
+  "configuration_changes_from_old": {
+    "physical.measurement_rule": [
+      "s4_s5",
+      "born_exact"
+    ]
+  },
+  "initial_parameters_identical_across_measurement_rules": true,
+  "initial_parameters_sha256": "ea0b3fcb6ab1dccee725fbc9663eac51b34ca8aeeaf8d56326c0a12c1b1ab60a",
+  "source_files_sha256": {
+    "results/measurement-ghz4-cpl06-20261103/settings.json": "be2fea30a592033a878f0395fc579e559b5375bef9da878b41614273dd2341e8",
+    "results/measurement-ghz4-cpl06-20261103/checkpoint.msgpack": "874e11ea05d7b1903aecbbbb8123ea77568b75052d46a812702e463d80e8411c",
+    "results/measurement-ghz4-cpl06-20261103/evaluation.npz": "9f328ec634abda5ea2c18707ff7e344365340bb87c3d44925d3cfcb5502ec2f1",
+    "results/measurement-ghz4-cpl06-20261103/progress.jsonl": "6b398d0556449c2e9098c56d010a9fda8995c74ca4e9018ad86792ec9265efc7"
+  },
+  "code_sha256": {
+    "scripts/measurement_feedback.py": "d32379baa7b6ca27f2500efdbaf21fd430c099bed2867ded45731651e3091ebc",
+    "scripts/measurement_ppo.py": "bea81dced4d581d48c615586b732caa0e948185eb2d95005559924508ca75cec",
+    "scripts/run_measurement_feedback.py": "7145ff2c8cd2db7db1ad9f537b1d74b554bb0c0a3fcba0eeb460232a64e74acd"
+  },
+  "primary_evaluation_seed": 100042,
+  "supplemental_evaluation_seeds": [
+    200042,
+    300042
+  ],
+  "episodes_per_seed": 1000,
+  "selection": "Final update 20000 only; stochastic actions; all trajectories; report all three evaluation seeds separately",
+  "training_episodes": 10240000,
+  "training_environment_steps": 102400000,
+  "limitations": [
+    "Single training seed42.",
+    "20000-update budget borrowed from BHM Table S2; author GHZ budget unknown.",
+    "S3 Born-exact finite-step correction is a local variant of author S4/S5 approximation.",
+    "Author GHZ dt/hyperparameters, ensemble32, first input, sampled action boundaries and model/evaluation selection remain unresolved."
+  ]
+}

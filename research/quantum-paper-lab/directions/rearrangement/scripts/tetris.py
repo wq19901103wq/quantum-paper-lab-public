@@ -18,6 +18,10 @@ def load_core(checkout):
     Python dataclass 解析类型注解所需；上游算法与数据类均原样使用。
     """
     path = Path(checkout) / 'src/scheduler/tetris/core.py'
+    return load_core_file(path)
+
+
+def load_core_file(path):
     spec = importlib.util.spec_from_file_location('_upstream_tetris_core', path)
     module = importlib.util.module_from_spec(spec)
     sys.modules[spec.name] = module

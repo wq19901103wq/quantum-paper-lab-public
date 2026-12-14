@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-08",
+  "updated_at": "2026-12-13T17:31:22Z",
   "path_base": ".",
   "scope": "文档、主题、来源和数据语义的导航；论文状态与结果仍从原目录读取。",
   "catalogs": {
@@ -213,6 +213,16 @@
       "title": "研究体系",
       "category": "methods",
       "summary": "成像读出、原子重排、电路编译、控制与纠错解码的关系图，五种算法图解和论文到源码、指标的阅读示例。",
+      "topic_ids": [
+        "agent-navigation"
+      ]
+    },
+    {
+      "id": "deep-reading-threads",
+      "path": "docs/DEEP_READING_THREADS.md",
+      "title": "论文深读的脉络：九条线怎样连成一张图？",
+      "category": "methods",
+      "summary": "把单篇精读、跨论文问题线和七组联网答卷对照按九条脉络组织，附三层架构图、脉络总览图和各线已回答与仍缺的问题。",
       "topic_ids": [
         "agent-navigation"
       ]
@@ -612,9 +622,9 @@
     {
       "id": "qec-rl-comparison",
       "path": "directions/qec/QEC_RL_STEERING_COMPARISON.md",
-      "title": "RL 控制量子纠错：正式对照实验（漂移频率临界值）",
+      "title": "RL 控制量子纠错：Qiskit 固定熵系数的漂移对照",
       "category": "implementation",
-      "summary": "独立 Qiskit 漂移研究与论文装置的差别。",
+      "summary": "Qiskit 下一个熵系数的漂移实验，以及据此推断临界频率的局限。",
       "topic_ids": [
         "noise-qec"
       ]
@@ -1211,9 +1221,9 @@
     {
       "id": "reproduction-diagnosis",
       "path": "docs/REPRODUCTION_DIAGNOSIS.md",
-      "title": "复现差距怎样定位",
+      "title": "论文复现经验、已知错误与差距定位",
       "category": "methods",
-      "summary": "原文版本、源码身份、数值近似、信息约束、训练与统计；本项目不足及跨方向可复用的判断方法。",
+      "summary": "从图表追查作者代码、基线原件与公开数据，按材料判断能复现到哪一步。记录仿真做法、已确认的错误、修正效果和仍未解释的差距。",
       "topic_ids": [
         "reproduction-methods"
       ]
@@ -1359,7 +1369,7 @@
       "path": "directions/control/K_AGENTS_SYNTHETIC_COMPARISON.md",
       "title": "k-agents 合成结果判断：输入、论文对照与待评估条件",
       "category": "implementation",
-      "summary": "直接复用作者四类合成模型；说明输入与评分、GPT-4o 替代选型、JSON 修复分工、费用假设和账户访问限制，原文 accuracy 与本地结果分别读取。",
+      "summary": "直接复用作者四类合成模型；说明输入与评分、GPT-4o 替代选型、JSON 修复分工和费用假设，原文 accuracy 与本地结果分别读取。",
       "topic_ids": [
         "autonomous-experiments",
         "quantum-control",
@@ -1388,6 +1398,16 @@
         "rearrangement",
         "reproduction-methods",
         "method-selection"
+      ]
+    },
+    {
+      "id": "atommovr-fig5c-comparison",
+      "path": "directions/rearrangement/ATOMMOVR_FIG5C_COMPARISON.md",
+      "title": "atommovr 图 5c 的双物种重排成功率",
+      "category": "implementation",
+      "summary": "无噪声分区目标下，InsideOut 与并行匈牙利基线在六种目标规模上的新仿真及作者归档对照。",
+      "topic_ids": [
+        "rearrangement"
       ]
     },
     {
@@ -2167,6 +2187,18 @@
       ]
     },
     {
+      "id": "kimble-neoclassical-light-2009",
+      "path": "docs/kimble/neoclassical-light-2009.md",
+      "title": "2009：从反聚束到远端纠缠，实验怎样识别非经典光",
+      "category": "learning",
+      "summary": "通读 IOP 会议讲稿，从 P 表示的经典混合出发，区分光子到达时间、真空噪声标定、EPR 条件推断与两地系综的纠缠见证。",
+      "topic_ids": [
+        "kimble-lab",
+        "quantum-squeezing",
+        "quantum-networks"
+      ]
+    },
+    {
       "id": "kimble-fulltext-status",
       "path": "references/kimble/FULLTEXT_STATUS.md",
       "title": "Kimble 全文取得情况",
@@ -2177,18 +2209,6 @@
         "agent-navigation",
         "quantum-squeezing",
         "cavity-qed",
-        "quantum-networks"
-      ]
-    },
-    {
-      "id": "kimble-neoclassical-light-2009",
-      "path": "docs/kimble/neoclassical-light-2009.md",
-      "title": "2009：从反聚束到远端纠缠，实验怎样识别非经典光",
-      "category": "learning",
-      "summary": "通读 IOP 会议讲稿，从 P 表示的经典混合出发，区分光子到达时间、真空噪声标定、EPR 条件推断与两地系综的纠缠见证。",
-      "topic_ids": [
-        "kimble-lab",
-        "quantum-squeezing",
         "quantum-networks"
       ]
     },
@@ -2277,23 +2297,523 @@
         "agent-navigation",
         "imaging-readout"
       ]
+    },
+    {
+      "id": "moon-autodot-sim-comparison",
+      "path": "directions/control/MOON_SIMULATION_COMPARISON.md",
+      "title": "Moon 自动调参的五轮仿真与论文成功次数",
+      "category": "implementation",
+      "summary": "并列补表 1 两台器件的三人判读计数与五轮模拟的分段计数，说明坐标记录可以回答什么、为何无法从中判读双量子点。",
+      "topic_ids": [
+        "autonomous-experiments",
+        "quantum-control",
+        "reproduction-methods"
+      ]
+    },
+    {
+      "id": "nv-sensing-comparison",
+      "path": "directions/control/NV_SENSING_COMPARISON.md",
+      "title": "NV 量子传感智能体能发现校准偏差，也能认出没有共振的谱吗？",
+      "category": "implementation",
+      "summary": "从逐次回答重算图 3 与图 4，比较补表 S3 原版与十月修正版，并单列六模型扩展的评分方式。",
+      "topic_ids": [
+        "autonomous-experiments"
+      ]
+    },
+    {
+      "id": "fpga-rearrangement-timing-comparison",
+      "path": "docs/comparisons/fpga-rearrangement-timing/README.md",
+      "title": "FPGA 算出搬运计划要 1 微秒，从哪里开始计时？",
+      "category": "methods",
+      "summary": "四份联网答卷对照 QRM 的占据图规划时间与 AtomFlow 的首包、末包时间，逐项核对两篇原文的计时范围和数值。",
+      "topic_ids": [
+        "agent-navigation",
+        "rearrangement"
+      ]
+    },
+    {
+      "id": "atommovr-fig2b-comparison",
+      "path": "directions/rearrangement/ATOMMOVR_FIG2B_COMPARISON.md",
+      "title": "atommovr 图 2b 的多轮重排填充率",
+      "category": "implementation",
+      "summary": "在有限原子寿命下，比较论文与新仿真允许一至三轮重排时的最终填充率分布。",
+      "topic_ids": [
+        "rearrangement"
+      ]
+    },
+    {
+      "id": "atommovr-fig2a-comparison",
+      "path": "directions/rearrangement/ATOMMOVR_FIG2A_COMPARISON.md",
+      "title": "atommovr 图 2a 的原子寿命与无缺陷阵列规模",
+      "category": "implementation",
+      "summary": "并列论文与新仿真在四种寿命下的完整阵列成功率曲线、50% 阈值及外推范围。",
+      "topic_ids": [
+        "rearrangement"
+      ]
+    },
+    {
+      "id": "atommovr-fig5de-comparison",
+      "path": "directions/rearrangement/ATOMMOVR_FIG5DE_COMPARISON.md",
+      "title": "atommovr 图 5d、5e 的双物种重排成功率和搬运时间",
+      "category": "implementation",
+      "summary": "按三个目标布局、两种算法和十七个装载率，对照作者归档和本次仿真的成功率及成功试次均时。",
+      "topic_ids": [
+        "rearrangement"
+      ]
+    },
+    {
+      "id": "atommovr-fig3-comparison",
+      "path": "directions/rearrangement/ATOMMOVR_FIG3_COMPARISON.md",
+      "title": "atommovr 图 3 与表 1 的重排时间和标度指数",
+      "category": "implementation",
+      "summary": "对照三种算法的成功试次均时、两种理论下界和五个指数，列出公开代码生成的目标规模与图上位点数。",
+      "topic_ids": [
+        "rearrangement"
+      ]
+    },
+    {
+      "id": "schuld-interference-comparison",
+      "path": "docs/comparisons/quantum-interference-classifier/README.md",
+      "title": "Schuld 等人的量子干涉分类器仿真",
+      "category": "implementation",
+      "summary": "表 I 按原始电路比较条件概率，表 II 比较 Iris 与同心圆的测试错误率、方差、接受概率和分层划分差异。",
+      "topic_ids": [
+        "quantum-machine-learning"
+      ]
+    },
+    {
+      "id": "lahiri-code-switch-comparison",
+      "path": "directions/qec/LAHIRI_CODE_SWITCH_COMPARISON.md",
+      "title": "Lahiri 与 Marquardt 表 III 的双向纠错码转换",
+      "category": "implementation",
+      "summary": "对照两条转换线路的资源、理想测量分支和单故障容错结果，并检查第一版图 6a 的错误门序。",
+      "topic_ids": [
+        "noise-qec",
+        "compilation",
+        "reproduction-methods"
+      ]
+    },
+    {
+      "id": "lahiri-state-preparation-comparison",
+      "path": "directions/qec/LAHIRI_STATE_PREPARATION_COMPARISON.md",
+      "title": "Lahiri 与 Marquardt 表 I 的四条逻辑零态制备基线",
+      "category": "implementation",
+      "summary": "对照 Goto 和 Zen 的制备电路、独立目标态、原表电路资源与逐阶故障结果。",
+      "topic_ids": [
+        "noise-qec",
+        "compilation",
+        "reproduction-methods"
+      ]
+    },
+    {
+      "id": "lahiri-cube-hadamard-comparison",
+      "path": "directions/qec/LAHIRI_CUBE_HADAMARD_COMPARISON.md",
+      "title": "Lahiri 与 Marquardt 表 II 的立方码逻辑 Hadamard 门",
+      "category": "implementation",
+      "summary": "按 Lahiri 表 II 的门集与距离二故障定义，比较 Kuehnke 图 3 三条电路的逻辑作用、辅助读出、不可解码代价与电路资源。",
+      "topic_ids": [
+        "noise-qec",
+        "compilation",
+        "reproduction-methods"
+      ]
+    },
+    {
+      "id": "lahiri-v2-comparison",
+      "path": "directions/qec/LAHIRI_V2_COMPARISON.md",
+      "title": "Lahiri 第二版的 Reed–Muller 逻辑 H 和两条 Zen 基线",
+      "category": "implementation",
+      "summary": "逐分支检验图 6 的两辅助比特逻辑 H，对照附录与仓库中五比特制备的报警代价，区分两版十九比特电路。",
+      "topic_ids": [
+        "noise-qec",
+        "compilation",
+        "reproduction-methods"
+      ]
+    },
+    {
+      "id": "sivak-scaling-comparison",
+      "path": "directions/qec/SIVAK_SCALING_COMPARISON.md",
+      "title": "强化学习控制量子纠错时，码距增大会拖慢学习吗？",
+      "category": "implementation",
+      "summary": "仿真表面码的局部依赖，比较图 5b 的交叉点与图 5c 的学习速度，核对图注和散点的对应关系。",
+      "topic_ids": [
+        "noise-qec",
+        "reproduction-methods"
+      ]
+    },
+    {
+      "id": "sivak-static-comparison",
+      "path": "directions/qec/SIVAK_STATIC_COMPARISON.md",
+      "title": "强化学习能否跨过表面码阈值，码距增大后还学得一样快吗？",
+      "category": "implementation",
+      "summary": "比较图 5b、5c 的独立带噪训练、最优参照、固定方向扫描和解码先验。",
+      "topic_ids": [
+        "noise-qec",
+        "reproduction-methods"
+      ]
+    },
+    {
+      "id": "sivak-threshold-comparison",
+      "path": "directions/qec/SIVAK_THRESHOLD_COMPARISON.md",
+      "title": "图 5b、5c 的独立仿真能重现哪些结果？",
+      "category": "implementation",
+      "summary": "比较奖励基线初值、训练前和控制归零时的错误率，区分多条曲线的交叉位置与单条下穿时间，按相同轮次重算学习速度。",
+      "topic_ids": [
+        "noise-qec",
+        "reproduction-methods"
+      ]
+    },
+    {
+      "id": "sivak-speed-comparison",
+      "path": "directions/qec/SIVAK_SPEED_COMPARISON.md",
+      "title": "每门控制量固定时，图 5c 的学习速度随码距变化吗？",
+      "category": "implementation",
+      "summary": "比较相同轮次和相近训练进度下的速度，区分独立训练的波动和共享理想参照的抽样误差。",
+      "topic_ids": [
+        "noise-qec",
+        "reproduction-methods"
+      ]
+    },
+    {
+      "id": "sivak-size-comparison",
+      "path": "directions/qec/SIVAK_SIZE_COMPARISON.md",
+      "title": "换一组门灵敏度后，图 5c 的规模效应还在吗？",
+      "category": "implementation",
+      "summary": "配对比较两组门灵敏度，用同一批时刻核对差分和指数拟合。另看可调门误差，报告各码距的共同结构覆盖率。",
+      "topic_ids": [
+        "noise-qec",
+        "reproduction-methods"
+      ]
+    },
+    {
+      "id": "sivak-precision-comparison",
+      "path": "directions/qec/SIVAK_PRECISION_COMPARISON.md",
+      "title": "局部电路相近时，更大的纠错系统学得慢吗？",
+      "category": "implementation",
+      "summary": "按门和探测区域的结构分布选取相近的码距，对整套电路独立解码。用相同轮次比较补测前后的精度，分开看理想控制和各轮策略的影响。",
+      "topic_ids": [
+        "noise-qec",
+        "reproduction-methods"
+      ]
+    },
+    {
+      "id": "sivak-seeds-comparison",
+      "path": "directions/qec/SIVAK_SEEDS_COMPARISON.md",
+      "title": "图 5c 的规模效应对训练种子和理想参照有多敏感？",
+      "category": "implementation",
+      "summary": "比较补充材料的收敛系数与图 5c 散点。先增加独立训练，再固定策略复测理想参照，分开估计训练种子、理想控制和策略测量的影响。",
+      "topic_ids": [
+        "noise-qec",
+        "reproduction-methods"
+      ]
+    },
+    {
+      "id": "sivak-matched-comparison",
+      "path": "directions/qec/SIVAK_MATCHED_COMPARISON.md",
+      "title": "图 5c 的三个相近码距学得一样快吗？",
+      "category": "implementation",
+      "summary": "对齐三个码距的独立训练次数，把增加训练种子和提高理想控制精度的影响分开。并列比较图注公式、原图散点与仿真。",
+      "topic_ids": [
+        "noise-qec",
+        "reproduction-methods"
+      ]
+    },
+    {
+      "id": "sivak-endpoints-comparison",
+      "path": "directions/qec/SIVAK_ENDPOINTS_COMPARISON.md",
+      "title": "图 5c 中理想参照与差分端点对规模比较的影响",
+      "category": "implementation",
+      "summary": "固定三距的全部训练，比较分别补测理想控制和策略端点对学习速度估计的影响，检查第 220–330 轮内改变拟合区间会怎样。",
+      "topic_ids": [
+        "noise-qec",
+        "reproduction-methods"
+      ]
+    },
+    {
+      "id": "sivak-dispersion-comparison",
+      "path": "directions/qec/SIVAK_DISPERSION_COMPARISON.md",
+      "title": "图 5c 的学习速度差异能和测量波动分开吗？",
+      "category": "implementation",
+      "summary": "用已有计数估计共享理想参照对种子差异和跨码距比较的影响，检查移除一组训练或更换拟合窗口时的变化。",
+      "topic_ids": [
+        "noise-qec",
+        "reproduction-methods"
+      ]
+    },
+    {
+      "id": "sivak-embedded-comparison",
+      "path": "directions/qec/SIVAK_EMBEDDED_COMPARISON.md",
+      "title": "图 5c 局部电路相同的门学得一样快吗？",
+      "category": "implementation",
+      "summary": "把小码距逐门嵌入大码距，核对完整的局部奖励和反向探测区，分别对照整码与局部速率。",
+      "topic_ids": [
+        "noise-qec",
+        "reproduction-methods"
+      ]
+    },
+    {
+      "id": "sivak-stim-comparison",
+      "path": "directions/qec/SIVAK_STIM_COMPARISON.md",
+      "title": "强化学习控制量子纠错时，跟踪漂移的收益能抵消探索代价吗？",
+      "category": "implementation",
+      "summary": "核对图 S8 的随机与均值策略，区分漂移跟踪和在线探索的代价。",
+      "topic_ids": [
+        "noise-qec",
+        "reproduction-methods"
+      ]
+    },
+    {
+      "id": "birnbaum-blockade-comparison",
+      "path": "directions/control/BIRNBAUM_BLOCKADE_COMPARISON.md",
+      "title": "双偏振腔的光子阻塞能复现到哪一步？",
+      "category": "implementation",
+      "summary": "逐个激发子空间比较简并度，检查不同光子上限对关联与透射的影响。",
+      "topic_ids": [
+        "kimble-lab",
+        "reproduction-methods"
+      ]
+    },
+    {
+      "id": "cirac-transfer-comparison",
+      "path": "directions/control/CIRAC_TRANSFER_COMPARISON.md",
+      "title": "两只腔能完整传态，为什么图 2 的低谷对不上？",
+      "category": "implementation",
+      "summary": "从暗态条件设计双腔控制，独立检验接收振幅、占据曲线和脉冲符号。",
+      "topic_ids": [
+        "kimble-lab",
+        "quantum-networks",
+        "reproduction-methods"
+      ]
+    },
+    {
+      "id": "braunstein-kimble-comparison",
+      "path": "directions/control/BRAUNSTEIN_KIMBLE_COMPARISON.md",
+      "title": "连续变量传态能保留多少猫态干涉？",
+      "category": "implementation",
+      "summary": "比较奇猫态的量子和经典传态，从相空间卷积、位移积分与原图轮廓区分通道噪声和绘图纵幅。",
+      "topic_ids": [
+        "kimble-lab",
+        "quantum-networks",
+        "quantum-squeezing",
+        "reproduction-methods"
+      ]
+    },
+    {
+      "id": "bravyi-kitaev-comparison",
+      "path": "directions/qec/BRAVYI_KITAEV_COMPARISON.md",
+      "title": "魔态蒸馏能容忍多大的输入错误？",
+      "category": "implementation",
+      "summary": "从稳定子投影计算两种协议的成功率和条件错误率，比较不蒸馏基线、源图与阈值，分析测量分支计数和舍入顺序。",
+      "topic_ids": [
+        "noise-qec",
+        "reproduction-methods"
+      ]
+    },
+    {
+      "id": "colmenarez-comparison",
+      "path": "directions/qec/COLMENAREZ_COMPARISON.md",
+      "title": "表面码制备逻辑零态，去掉辅助位能降低错误率吗？",
+      "category": "implementation",
+      "summary": "从期刊图和预印本源图核对 ME、UE 与 UEA 的逻辑错误率，比较层数口径、桥接位复位噪声和低计数波动。",
+      "topic_ids": [
+        "noise-qec",
+        "reproduction-methods"
+      ]
+    },
+    {
+      "id": "lahiri-surface-comparison",
+      "path": "directions/qec/LAHIRI_SURFACE_COMPARISON.md",
+      "title": "Lahiri 表 I 的旋转表面码制备和两种编码基线",
+      "category": "implementation",
+      "summary": "对照原生布局的作者程序与 Zenodo 的 ME、UEA 原件，区分制备和末端验证，解释门序对二阶计数的影响、高阶故障检查，以及软件跟踪和显式条件门的计时。",
+      "topic_ids": [
+        "noise-qec",
+        "compilation",
+        "reproduction-methods"
+      ]
+    },
+    {
+      "id": "lahiri-gross-comparison",
+      "path": "directions/qec/LAHIRI_GROSS_COMPARISON.md",
+      "title": "144 比特 gross 码的逻辑态制备",
+      "category": "implementation",
+      "summary": "对照附录标注的物理翻转与独立逻辑基下的读数，解释复用辅助比特时如何保留测后状态，以及如何覆盖六阶静默故障。",
+      "topic_ids": [
+        "noise-qec",
+        "compilation",
+        "reproduction-methods"
+      ]
+    },
+    {
+      "id": "lahiri-search-comparison",
+      "path": "directions/qec/LAHIRI_SEARCH_COMPARISON.md",
+      "title": "Lahiri 与 Marquardt 的语言模型电路搜索",
+      "category": "implementation",
+      "summary": "对照有无工具时的逐代最优电路、各档模型刷新纪录的比例和笔记词数，区分原图读数、给定电路的故障仿真与独立搜索。",
+      "topic_ids": [
+        "noise-qec",
+        "compilation",
+        "reproduction-methods"
+      ]
+    },
+    {
+      "id": "zen-steane-connectivity-comparison",
+      "path": "directions/qec/ZEN_STEANE_CONNECTIVITY_COMPARISON.md",
+      "title": "Zen 图 21 七比特 Steane 码的连通性对照",
+      "category": "implementation",
+      "summary": "按图 8a、8c 的门序和物理布局复现接受率与条件逻辑错误率，逐点对照两条曲线的排序，并用错接线路检查比特编号。",
+      "topic_ids": [
+        "noise-qec",
+        "compilation",
+        "reproduction-methods"
+      ]
+    },
+    {
+      "id": "zen-five-connectivity-comparison",
+      "path": "directions/qec/ZEN_FIVE_CONNECTIVITY_COMPARISON.md",
+      "title": "Zen 等人图 21 的五比特连通性对照",
+      "category": "implementation",
+      "summary": "按图 8b、8d 的门序逐点比较全连接与 IBMQ Tokyo 网格的接受率和条件逻辑错误率，区分门数差异、同噪声相对增幅与低噪声拟合。",
+      "topic_ids": [
+        "noise-qec",
+        "compilation",
+        "reproduction-methods"
+      ]
+    },
+    {
+      "id": "zen-five-verification-comparison",
+      "path": "directions/qec/ZEN_FIVE_VERIFICATION_COMPARISON.md",
+      "title": "Zen 等人图 6 的五比特逻辑负态制备",
+      "category": "implementation",
+      "summary": "逐点比较强化学习、Chao–Reichardt 与无验证基线的性能，记录接受率优势、条件错误率的交叉及图面遮挡。",
+      "topic_ids": [
+        "noise-qec",
+        "compilation",
+        "reproduction-methods"
+      ]
+    },
+    {
+      "id": "zen-steane-verification-comparison",
+      "path": "directions/qec/ZEN_STEANE_VERIFICATION_COMPARISON.md",
+      "title": "Zen 等人图 6 的七比特 Steane 逻辑零态制备",
+      "category": "implementation",
+      "summary": "在共用编码和噪声模型下逐点比较强化学习电路、Goto 电路和无验证基线的接受率与条件逻辑错误率。",
+      "topic_ids": [
+        "noise-qec",
+        "compilation",
+        "reproduction-methods"
+      ]
+    },
+    {
+      "id": "zen-surface17-comparison",
+      "path": "directions/qec/ZEN_SURFACE17_COMPARISON.md",
+      "title": "Zen 等人图 9b 的二维 Surface-17 逻辑零态制备",
+      "category": "implementation",
+      "summary": "两种容错制备电路的条件逻辑错误率逐点对照，并用辅助位分布、附录接受率和解码下界排查差距。",
+      "topic_ids": [
+        "noise-qec",
+        "compilation",
+        "reproduction-methods"
+      ]
+    },
+    {
+      "id": "zen-distance5-comparison",
+      "path": "directions/qec/ZEN_DISTANCE5_COMPARISON.md",
+      "title": "Zen 等人图 13 的距离 5 逻辑零态制备",
+      "category": "implementation",
+      "summary": "三种纠错码的容错制备和仅编码基线逐点对照，附录门序与作者文件逐线比较。",
+      "topic_ids": [
+        "noise-qec",
+        "compilation",
+        "reproduction-methods"
+      ]
+    },
+    {
+      "id": "zen-table1-comparison",
+      "path": "directions/qec/ZEN_TABLE1_COMPARISON.md",
+      "title": "Zen 等人表 I 的距离 3 逻辑态制备",
+      "category": "implementation",
+      "summary": "并列分步与联合搜索所得电路的门数和辅助比特数。逐门枚举单故障，用两处原文的逻辑轴定义解释 Shor 码的差异。",
+      "topic_ids": [
+        "noise-qec",
+        "compilation",
+        "reproduction-methods"
+      ]
+    },
+    {
+      "id": "fujii-reservoir-comparison",
+      "path": "directions/control/FUJII_RESERVOIR_COMPARISON.md",
+      "title": "Fujii 与 Nakajima 图 5 的短时记忆、奇偶校验与总容量",
+      "category": "implementation",
+      "summary": "独立仿真五自旋量子储备池，逐点对照延迟曲线、总容量和最佳输入间隔，比较计入零延迟的影响。",
+      "topic_ids": [
+        "quantum-machine-learning",
+        "reproduction-methods"
+      ]
     }
   ],
   "search_goal_groups": [
     {
       "context": "量子振子",
-      "aliases": ["振子", "超导腔", "谐振腔", "玻色模式", "oscillator", "oscillators", "bosonic mode", "cavity"],
+      "aliases": [
+        "振子",
+        "超导腔",
+        "谐振腔",
+        "玻色模式",
+        "oscillator",
+        "oscillators",
+        "bosonic mode",
+        "cavity"
+      ],
       "goals": {
-        "量子态制备": ["制备", "态制备", "做出来", "做出目标态", "造出", "prepare", "preparing", "preparation"],
-        "存储寿命": ["寿命", "存储时间", "存多久", "留得更久", "保存更久", "多存一会", "保护量子信息", "lifetime", "lifetimes", "last longer", "store it longer"]
+        "量子态制备": [
+          "制备",
+          "态制备",
+          "做出来",
+          "做出目标态",
+          "造出",
+          "prepare",
+          "preparing",
+          "preparation"
+        ],
+        "存储寿命": [
+          "寿命",
+          "存储时间",
+          "存多久",
+          "留得更久",
+          "保存更久",
+          "多存一会",
+          "保护量子信息",
+          "lifetime",
+          "lifetimes",
+          "last longer",
+          "store it longer"
+        ]
       }
     },
     {
       "context": "量子点",
-      "aliases": ["量子点", "自旋比特", "自旋量子比特", "quantum dot", "quantum dots", "spin qubit"],
+      "aliases": [
+        "量子点",
+        "自旋比特",
+        "自旋量子比特",
+        "quantum dot",
+        "quantum dots",
+        "spin qubit"
+      ],
       "goals": {
-        "双量子点工作区粗调": ["粗调", "工作区", "导通边界", "双点区", "operating region", "coarse tuning"],
-        "自旋 Rabi 振荡": ["rabi", "拉比", "自旋振荡"]
+        "双量子点工作区粗调": [
+          "粗调",
+          "工作区",
+          "导通边界",
+          "双点区",
+          "operating region",
+          "coarse tuning"
+        ],
+        "自旋 Rabi 振荡": [
+          "rabi",
+          "拉比",
+          "自旋振荡"
+        ]
       }
     }
   ],
@@ -3335,11 +3855,13 @@
         "core-topic-coverage",
         "gpt-cross-paper-comparison",
         "research-practice",
+        "deep-reading-threads",
         "gpt-low-clue-comparison",
         "answer-coverage-review",
         "answer-figure-reading",
         "reservoir-readouts-gpt-comparison",
-        "reservoir-figure-counterexamples"
+        "reservoir-figure-counterexamples",
+        "fpga-rearrangement-timing-comparison"
       ],
       "relations": []
     },
@@ -3616,13 +4138,25 @@
         {
           "catalog": "papers",
           "id": "arxiv:2511.08493",
-          "reason": "在 Willow 纠错任务中用强化学习调校物理控制及解码参数，解码器调参与神经解码是两类任务。",
+          "reason": "在 Willow 纠错任务中用强化学习调校物理控制及解码参数。另有静态和漂移两种表面码控制仿真。解码器调参与神经解码是两类任务。",
           "task_ids": [
             "noise-qec",
             "neural-decoding"
           ],
           "document_ids": [
-            "qec-rl-comparison"
+            "qec-rl-comparison",
+            "sivak-stim-comparison",
+            "sivak-scaling-comparison",
+            "sivak-static-comparison",
+            "sivak-threshold-comparison",
+            "sivak-speed-comparison",
+            "sivak-size-comparison",
+            "sivak-precision-comparison",
+            "sivak-seeds-comparison",
+            "sivak-matched-comparison",
+            "sivak-endpoints-comparison",
+            "sivak-dispersion-comparison",
+            "sivak-embedded-comparison"
           ]
         },
         {
@@ -4762,6 +5296,23 @@
           "task_ids": [
             "neural-decoding"
           ]
+        },
+        {
+          "catalog": "papers",
+          "id": "arxiv:2607.25145",
+          "reason": "Isogawa 等用 NV 色心实验中的五个 Ramsey 检查点和 96 条 pODMR 谱评估校准偏差与共振误报。",
+          "task_ids": [
+            "autonomous-experiments"
+          ],
+          "document_ids": [
+            "nv-sensing-comparison"
+          ],
+          "answer": {
+            "question": "NV 色心 Ramsey 校准偏差和 pODMR 误报怎样重算？",
+            "document_id": "nv-sensing-comparison",
+            "section": "从原始评分重算图 3 和图 4",
+            "run_id": "control-nv-sensing-benchmarks"
+          }
         }
       ]
     },
@@ -4785,6 +5336,24 @@
             "imaging-readout",
             "rearrangement"
           ]
+        },
+        {
+          "catalog": "papers",
+          "id": "arxiv:quant-ph/0403025",
+          "reason": "用理想 Clifford 操作对含噪辅助态做魔态蒸馏（magic state distillation），提供五进一与十五进一的成功率、条件错误率和阈值参照。",
+          "task_ids": [
+            "noise-qec"
+          ],
+          "document_ids": [
+            "bravyi-kitaev-comparison"
+          ],
+          "answer": {
+            "question": "魔态蒸馏能容忍多大的输入错误？",
+            "document_id": "bravyi-kitaev-comparison",
+            "section": "定量对照",
+            "page": 3,
+            "run_id": "qec-bravyi-kitaev"
+          }
         },
         {
           "catalog": "papers",
@@ -5108,9 +5677,22 @@
       ],
       "document_ids": [
         "reservoir-readouts-gpt-comparison",
-        "reservoir-figure-counterexamples"
+        "reservoir-figure-counterexamples",
+        "schuld-interference-comparison",
+        "fujii-reservoir-comparison"
       ],
-      "relations": []
+      "relations": [
+        {
+          "catalog": "sources",
+          "id": "arxiv:1703.10793",
+          "reason": "量子干涉分类器的原始算法和仿真表 I、II。"
+        },
+        {
+          "catalog": "sources",
+          "id": "schuld-interference-qasm",
+          "reason": "合著者发布的两条原始量子线路。"
+        }
+      ]
     },
     {
       "id": "neutral-atom-foundations",
@@ -5562,6 +6144,8 @@
         "噪声与纠错",
         "quantum error correction",
         "QEC",
+        "魔态蒸馏",
+        "magic state distillation",
         "syndrome",
         "擦除",
         "logical error rate",
@@ -5571,6 +6155,20 @@
         "code-capacity"
       ],
       "document_ids": [
+        "sivak-stim-comparison",
+        "sivak-scaling-comparison",
+        "sivak-static-comparison",
+        "sivak-threshold-comparison",
+        "sivak-speed-comparison",
+        "sivak-size-comparison",
+        "sivak-precision-comparison",
+        "sivak-seeds-comparison",
+        "sivak-matched-comparison",
+        "sivak-endpoints-comparison",
+        "sivak-dispersion-comparison",
+        "sivak-embedded-comparison",
+        "bravyi-kitaev-comparison",
+        "colmenarez-comparison",
         "noise-qec",
         "logical-experiment",
         "neutral-atom-decoding",
@@ -5586,6 +6184,86 @@
         "qec-chip-transfer"
       ],
       "relations": [
+        {
+          "catalog": "runs",
+          "id": "qec-sivak-stim",
+          "reason": "比较四个周期下探索能否带来净收益。"
+        },
+        {
+          "catalog": "runs",
+          "id": "qec-sivak-scaling",
+          "reason": "用表面码电路检查门控制与探测器的局部依赖，比较不同码距下的学习速度。"
+        },
+        {
+          "catalog": "runs",
+          "id": "qec-sivak-static",
+          "reason": "用独立带噪训练比较逻辑错误率和收敛速度，另看不更新策略时的交叉位置。"
+        },
+        {
+          "catalog": "runs",
+          "id": "qec-sivak-threshold",
+          "reason": "在同一组噪声下比较两种奖励基线初值、七种码距的错误率和阈值。"
+        },
+        {
+          "catalog": "runs",
+          "id": "qec-sivak-speed",
+          "reason": "固定每门控制量，对照七个码距的收敛系数和图 5c 的散点。"
+        },
+        {
+          "catalog": "runs",
+          "id": "qec-sivak-size",
+          "reason": "更换门灵敏度，用同一组训练种子比较收敛速度，并检查各码距的局部结构。"
+        },
+        {
+          "catalog": "runs",
+          "id": "qec-sivak-precision",
+          "reason": "比较局部结构最接近的两个码距，补测整套电路的理想控制和近优策略。"
+        },
+        {
+          "catalog": "runs",
+          "id": "qec-sivak-seeds",
+          "reason": "在同一批策略上比较新旧理想参照，检查近优学习速度对共享参照的敏感性。"
+        },
+        {
+          "catalog": "runs",
+          "id": "qec-sivak-matched",
+          "reason": "把局部电路相近的三个码距与论文图 5b、5c 逐一对照，检查相邻规模和两端的变化。"
+        },
+        {
+          "catalog": "runs",
+          "id": "qec-sivak-endpoints",
+          "reason": "比较相近码距在增加理想与策略样本前后的学习速度和测量范围。"
+        },
+        {
+          "catalog": "runs",
+          "id": "qec-sivak-dispersion",
+          "reason": "检查不同训练种子的学习速度差异是否超出测量波动。"
+        },
+        {
+          "catalog": "runs",
+          "id": "qec-sivak-embedded",
+          "reason": "在两套完整电路中逐门对齐初值和扰动，对照局部更新和整码学习速度。"
+        },
+        {
+          "catalog": "runs",
+          "id": "qec-bravyi-kitaev",
+          "reason": "从投影与逻辑解码求两种魔态的蒸馏阈值，比较成功率和条件错误率。"
+        },
+        {
+          "catalog": "sources",
+          "id": "arxiv:quant-ph/0403025",
+          "reason": "查第 V、VI 节的输入态、测量与纠正条件。"
+        },
+        {
+          "catalog": "runs",
+          "id": "qec-colmenarez-fig5",
+          "reason": "按图 5 比较两种布局下三种编码的逻辑错误率和表 1 的并行层。"
+        },
+        {
+          "catalog": "sources",
+          "id": "arxiv:2601.05113",
+          "reason": "查原文的噪声模型、目标态、层数和作图条件。"
+        },
         {
           "catalog": "runs",
           "id": "qec-mwpm",
@@ -5757,7 +6435,13 @@
         "qrm-comparison",
         "method-selection",
         "atommovr-reading",
-        "atommovr-comparison"
+        "atommovr-comparison",
+        "fpga-rearrangement-timing-comparison",
+        "atommovr-fig5c-comparison",
+        "atommovr-fig2b-comparison",
+        "atommovr-fig2a-comparison",
+        "atommovr-fig5de-comparison",
+        "atommovr-fig3-comparison"
       ],
       "relations": [
         {
@@ -5824,6 +6508,56 @@
           "catalog": "runs",
           "id": "rearrangement-atommovr-fig4",
           "reason": "按公开图 4 设置完成新采样并与作者归档对照；方法选择随损耗改变，逐点差异与字段限制见报告。"
+        },
+        {
+          "catalog": "runs",
+          "id": "rearrangement-atommovr-fig5c-author",
+          "reason": "从作者图 5c 归档重算逐规模的成功次数。"
+        },
+        {
+          "catalog": "runs",
+          "id": "rearrangement-atommovr-fig5c",
+          "reason": "原预算下比较双物种分区目标的重排成功率。"
+        },
+        {
+          "catalog": "runs",
+          "id": "rearrangement-atommovr-fig2b-author",
+          "reason": "按论文分箱从作者逐次填充率重建图 2b。"
+        },
+        {
+          "catalog": "runs",
+          "id": "rearrangement-atommovr-fig2b",
+          "reason": "在新初态上按论文预算比较三个轮数的最终填充率。"
+        },
+        {
+          "catalog": "runs",
+          "id": "rearrangement-atommovr-fig2a-author",
+          "reason": "从作者逐次填充率重建图 2a 的成功率和阈值。"
+        },
+        {
+          "catalog": "runs",
+          "id": "rearrangement-atommovr-fig2a",
+          "reason": "按论文预算比较寿命和目标规模对单轮重排成功率的影响。"
+        },
+        {
+          "catalog": "runs",
+          "id": "rearrangement-atommovr-fig5de-author",
+          "reason": "从作者归档恢复图 5d 的逐点成功次数与图 5e 的成功试次均时。"
+        },
+        {
+          "catalog": "runs",
+          "id": "rearrangement-atommovr-fig5de",
+          "reason": "比较三个双物种目标布局在不同初始装载率下的重排成功率和搬运时间。"
+        },
+        {
+          "catalog": "runs",
+          "id": "rearrangement-atommovr-fig3-author",
+          "reason": "从作者 NetCDF 恢复 18 个均时，从发表 SVG 读取 12 个理论下界均时，并对照表 1 的五个本研究指数。"
+        },
+        {
+          "catalog": "runs",
+          "id": "rearrangement-atommovr-fig3",
+          "reason": "图 3 与表 1 已按每点 100 次完成。三种重排算法的 1,800 次试验均成功，按作者绘图横轴拟合的五个指数与论文最多相差 0.0130。"
         }
       ]
     },
@@ -5890,6 +6624,31 @@
           "catalog": "runs",
           "id": "imaging-ensemble-bayes-2d",
           "reason": "双参数Bayes缓存及向量/每分量RMSE定义；不含重新推理或训练。"
+        },
+        {
+          "catalog": "runs",
+          "id": "imaging-ensemble-two-parameter",
+          "reason": "图 10 双参数网络的原预算训练、仿真热图与贝叶斯基线的同分母比较。"
+        },
+        {
+          "catalog": "runs",
+          "id": "imaging-ensemble-one-parameter",
+          "reason": "图 3 无噪声一维网络的原预算重训，与论文原图、训练日志和原权重的逐点对照。"
+        },
+        {
+          "catalog": "runs",
+          "id": "imaging-ensemble-feature-retrain",
+          "reason": "图 4 时间抖动条件下的独立重训、逐点误差和贝叶斯基线。"
+        },
+        {
+          "catalog": "runs",
+          "id": "imaging-ensemble-label-retrain",
+          "reason": "图 5a 的抗噪误差门槛与图 5b 的估计量方差，含重训与原权重逐点对照。"
+        },
+        {
+          "catalog": "runs",
+          "id": "imaging-ensemble-adversarial-retrain",
+          "reason": "图 6 原图、公开权重和独立重训在同批含时间抖动轨迹上的逐点误差。"
         },
         {
           "catalog": "runs",
@@ -5967,7 +6726,8 @@
         "k-agents-reading",
         "k-agents-synthetic-comparison",
         "spin-tuning-comparison",
-        "kimble-lab"
+        "kimble-lab",
+        "moon-autodot-sim-comparison"
       ],
       "relations": [
         {
@@ -6172,6 +6932,10 @@
         "reproduction diagnosis",
         "复现难点",
         "源码复用",
+        "上网找复现材料",
+        "作者代码检索",
+        "基线原始数据",
+        "数据 DOI 与公开存档",
         "结果选取",
         "训练预算",
         "统计单位",
@@ -6181,7 +6945,25 @@
         "计分输出"
       ],
       "document_ids": [
+        "birnbaum-blockade-comparison",
+        "sivak-stim-comparison",
+        "sivak-scaling-comparison",
+        "sivak-static-comparison",
+        "sivak-threshold-comparison",
+        "sivak-speed-comparison",
+        "sivak-size-comparison",
+        "sivak-precision-comparison",
+        "sivak-seeds-comparison",
+        "sivak-matched-comparison",
+        "sivak-endpoints-comparison",
+        "sivak-dispersion-comparison",
+        "sivak-embedded-comparison",
+        "cirac-transfer-comparison",
+        "braunstein-kimble-comparison",
+        "bravyi-kitaev-comparison",
+        "colmenarez-comparison",
         "reproduction-diagnosis",
+        "fujii-reservoir-comparison",
         "measurement-feedback-ghz",
         "gate-metrics",
         "optimizer-comparison",
@@ -6200,9 +6982,105 @@
         "k-agents-synthetic-comparison",
         "spin-tuning-comparison",
         "atommovr-comparison",
-        "research-practice"
+        "research-practice",
+        "moon-autodot-sim-comparison"
       ],
       "relations": [
+        {
+          "catalog": "runs",
+          "id": "control-birnbaum-blockade",
+          "reason": "检查截断是否同时保留平均光子数、二阶阶乘矩和各对照组。"
+        },
+        {
+          "catalog": "runs",
+          "id": "qec-sivak-stim",
+          "reason": "先核对临界值来自仿真还是实测，再按图示基线和累计口径比较。"
+        },
+        {
+          "catalog": "runs",
+          "id": "qec-sivak-scaling",
+          "reason": "从同一训练轨迹核对另一面板的两个坐标，区分图注公式和事后推断的变换。"
+        },
+        {
+          "catalog": "runs",
+          "id": "qec-sivak-static",
+          "reason": "单独评估最优控制，区分训练和底噪的影响。对照相同物理错误率下的表现并检查低计数限制。"
+        },
+        {
+          "catalog": "runs",
+          "id": "qec-sivak-threshold",
+          "reason": "保留首段反向的轨迹，用同轮次交集比较变化速度，重采样时保留共享参照。"
+        },
+        {
+          "catalog": "runs",
+          "id": "qec-sivak-speed",
+          "reason": "逐个规模比较学习速度，检查相同轮次能否代表相同进度。区分配对初值和独立训练。"
+        },
+        {
+          "catalog": "runs",
+          "id": "qec-sivak-size",
+          "reason": "比较更换物理实例前后的配对结果，检查共同结构的覆盖率和差分拟合对两端观测的依赖。"
+        },
+        {
+          "catalog": "runs",
+          "id": "qec-sivak-precision",
+          "reason": "把补测前的数据也按复测间隔重算，区分取点变化与独立采样的影响。"
+        },
+        {
+          "catalog": "runs",
+          "id": "qec-sivak-seeds",
+          "reason": "按码距独立抽取训练种子，分别检查删去一个种子和改变理想参照的影响。"
+        },
+        {
+          "catalog": "runs",
+          "id": "qec-sivak-matched",
+          "reason": "固定训练复测共享参照，再固定参照分批比较训练，避免混淆两种变化。"
+        },
+        {
+          "catalog": "runs",
+          "id": "qec-sivak-endpoints",
+          "reason": "用差分公式定位影响速度的时刻，检查端点补测和拟合窗口对结论的影响。"
+        },
+        {
+          "catalog": "runs",
+          "id": "qec-sivak-dispersion",
+          "reason": "区分共享参照对均值和种子差异的影响，按共同抽样比较拟合窗口。"
+        },
+        {
+          "catalog": "runs",
+          "id": "qec-sivak-embedded",
+          "reason": "检查局部奖励的完整依赖，用相同的门率重放以区分输入差异和结构差异。"
+        },
+        {
+          "catalog": "runs",
+          "id": "control-cirac-transfer",
+          "reason": "从约束重推初值，再用完整前向演化检查输出与守恒，识别图上看不到的控制符号。"
+        },
+        {
+          "catalog": "runs",
+          "id": "control-braunstein-kimble",
+          "reason": "用输入标定透视投影，按未参与反推的峰值、保真度和归一化检查图形偏差。"
+        },
+        {
+          "catalog": "runs",
+          "id": "qec-bravyi-kitaev",
+          "reason": "从同版源图确定逐点容限，检查等价分支重数和舍入误差传播。"
+        },
+        {
+          "catalog": "sources",
+          "id": "arxiv:quant-ph/0403025",
+          "reason": "查预印本公式和 TeX 引用的原始绘图文件。"
+        },
+        {
+          "catalog": "runs",
+          "id": "qec-colmenarez-fig5",
+          "reason": "从正式版反查预印本矢量图，区分整组噪声偏差与孤立低计数波动。"
+        },
+        {
+          "catalog": "sources",
+          "id": "arxiv:2601.05113",
+          "reason": "查原文的噪声模型、目标态、层数和作图条件。"
+        },
         {
           "catalog": "runs",
           "id": "control-measurement-ghz4-early-exploration",
@@ -6591,7 +7469,9 @@
         "cold-atom-comparison",
         "k-agents-synthetic-comparison",
         "spin-tuning-comparison",
-        "core-topic-coverage"
+        "core-topic-coverage",
+        "nv-sensing-comparison",
+        "moon-autodot-sim-comparison"
       ],
       "relations": [
         {
@@ -6698,6 +7578,56 @@
           "catalog": "data_cards",
           "id": "local-spin-summary",
           "reason": "解释拟合失败、补测、GUID、计时单位和成功标签，防止把离线重算当作仿真完成。"
+        },
+        {
+          "catalog": "papers",
+          "id": "https://www.nature.com/articles/s41467-020-17835-9",
+          "reason": "两台器件的实验成功次数见补表 1。本地用重构版 Playground 演示配置对照单轮迭代预算。"
+        },
+        {
+          "catalog": "runs",
+          "id": "control-moon-autodot-1",
+          "reason": "从该轮 metrics.json 读取末阶段进入次数、实际存图数及论文成功次数的可用性。"
+        },
+        {
+          "catalog": "runs",
+          "id": "control-moon-autodot-2",
+          "reason": "从该轮 metrics.json 读取末阶段进入次数、实际存图数及论文成功次数的可用性。"
+        },
+        {
+          "catalog": "runs",
+          "id": "control-moon-autodot-3",
+          "reason": "从该轮 metrics.json 读取末阶段进入次数、实际存图数及论文成功次数的可用性。"
+        },
+        {
+          "catalog": "runs",
+          "id": "control-moon-autodot-4",
+          "reason": "从该轮 metrics.json 读取末阶段进入次数、实际存图数及论文成功次数的可用性。"
+        },
+        {
+          "catalog": "runs",
+          "id": "control-moon-autodot-5",
+          "reason": "从该轮 metrics.json 读取末阶段进入次数、实际存图数及论文成功次数的可用性。"
+        },
+        {
+          "catalog": "sources",
+          "id": "arxiv:2610.40589",
+          "reason": "Auctopus：AI 代理研究编排；论文机制与发布边界见精读与对照文档。"
+        },
+        {
+          "catalog": "sources",
+          "id": "auctopus-engine-code",
+          "reason": "Auctopus 1.0.0：作者引擎离线 dry-run 原样运行；固定提交与 macOS 差异见来源说明。"
+        },
+        {
+          "catalog": "papers",
+          "id": "arxiv:2607.25145",
+          "reason": "Isogawa 等用 NV 色心实验中的五个 Ramsey 检查点和 96 条 pODMR 谱评估校准偏差与共振误报。"
+        },
+        {
+          "catalog": "runs",
+          "id": "control-nv-sensing-benchmarks",
+          "reason": "原始评分、实测谱与脚本修订对应的图表结果。"
         }
       ]
     },
@@ -6717,6 +7647,7 @@
         "光子统计"
       ],
       "document_ids": [
+        "birnbaum-blockade-comparison",
         "kimble-lab",
         "kimble-reading-index",
         "kimble-visual-guide",
@@ -6725,6 +7656,8 @@
         "kimble-epr-1992",
         "kimble-state-transfer-1997",
         "kimble-teleportation-theory-1998",
+        "cirac-transfer-comparison",
+        "braunstein-kimble-comparison",
         "kimble-teleportation-1998",
         "kimble-qnd-interferometers-2002",
         "kimble-photon-pairs-2003",
@@ -6789,6 +7722,21 @@
         "kimble-neoclassical-light-2009"
       ],
       "relations": [
+        {
+          "catalog": "runs",
+          "id": "control-birnbaum-blockade",
+          "reason": "比较表 I 和补图中的双偏振腔光子阻塞。"
+        },
+        {
+          "catalog": "runs",
+          "id": "control-cirac-transfer",
+          "reason": "把双腔传输论文的脉冲构造与原图中的原子和场模占据相连。"
+        },
+        {
+          "catalog": "runs",
+          "id": "control-braunstein-kimble",
+          "reason": "从连续变量传态理论的奇猫态输入，追到同探测效率下的原文经典基线。"
+        },
         {
           "catalog": "sources",
           "id": "kimble-publication-rs55z-as568",
@@ -8615,6 +9563,8 @@
         "kimble-state-transfer-1997",
         "kimble-epr-1992",
         "kimble-teleportation-theory-1998",
+        "cirac-transfer-comparison",
+        "braunstein-kimble-comparison",
         "kimble-teleportation-1998",
         "kimble-photon-pairs-2003",
         "kimble-photonic-gate-2004",
@@ -8638,6 +9588,16 @@
         "kimble-fulltext-status"
       ],
       "relations": [
+        {
+          "catalog": "runs",
+          "id": "control-cirac-transfer",
+          "reason": "用最终输出端的泄漏和接收振幅检验远端态传输。"
+        },
+        {
+          "catalog": "runs",
+          "id": "control-braunstein-kimble",
+          "reason": "比较高斯传态通道在有限压缩与无压缩时保留的干涉结构。"
+        },
         {
           "catalog": "sources",
           "id": "kimble-publication-p0cr2-d6f76",
@@ -9160,6 +10120,7 @@
         "kimble-squeezing-1986",
         "kimble-epr-1992",
         "kimble-teleportation-theory-1998",
+        "braunstein-kimble-comparison",
         "kimble-teleportation-1998",
         "kimble-qnd-interferometers-2002",
         "kimble-resources",
@@ -9170,6 +10131,11 @@
         "kimble-fulltext-status"
       ],
       "relations": [
+        {
+          "catalog": "runs",
+          "id": "control-braunstein-kimble",
+          "reason": "分开计算有限压缩与探测损耗对两个正交分量的影响。"
+        },
         {
           "catalog": "sources",
           "id": "kimble-publication-hqdv9-6nc92",
@@ -9254,6 +10220,167 @@
           "catalog": "sources",
           "id": "kimble-publication-g12w3-bj761",
           "reason": "耦合系统的简正模与压缩态产生。"
+        }
+      ]
+    },
+    {
+      "id": "reading-threads",
+      "aliases": [
+        "九条阅读脉络",
+        "阅读脉络",
+        "论文深读脉络",
+        "深度阅读",
+        "问题线",
+        "九条线",
+        "深读脉络"
+      ],
+      "document_ids": [
+        "deep-reading-threads"
+      ],
+      "relations": [
+        {
+          "catalog": "papers",
+          "id": "https://www.nature.com/articles/s41586-023-06927-3",
+          "reason": "① 中性原子实验链：相关解码、逻辑门与后选择的中性原子逻辑处理器实验。",
+          "task_ids": [
+            "reading-threads"
+          ]
+        },
+        {
+          "catalog": "papers",
+          "id": "alphaqubit",
+          "reason": "② 神经解码线：起点精读，Sycamore d=5 上比张量网络每轮逻辑错误率相对降 5.7%。",
+          "task_ids": [
+            "reading-threads"
+          ]
+        },
+        {
+          "catalog": "sources",
+          "id": "arxiv:1811.07835",
+          "reason": "② 神经解码线：训练 BP 在同一校验图上比较，失败主要来自纠完仍有告警。",
+          "task_ids": [
+            "reading-threads"
+          ]
+        },
+        {
+          "catalog": "sources",
+          "id": "arxiv:1812.08451",
+          "reason": "③ 码结构线：Nautrup 噪声适应表面码，同一初始环面码在三种噪声下怎样布局新增比特。",
+          "task_ids": [
+            "reading-threads"
+          ]
+        },
+        {
+          "catalog": "sources",
+          "id": "autonomous-spin-tuning-paper",
+          "reason": "④ 自动实验线：Schuff 全链调参，同一台器件 13 次运行 10 次测到 Rabi 振荡。",
+          "task_ids": [
+            "reading-threads"
+          ]
+        },
+        {
+          "catalog": "sources",
+          "id": "arxiv:2001.02589",
+          "reason": "④ 自动实验线：Moon 跨器件粗调，两台同栅极设计器件都找到双量子点图样。",
+          "task_ids": [
+            "reading-threads"
+          ]
+        },
+        {
+          "catalog": "sources",
+          "id": "k-agents-paper",
+          "reason": "④ 自动实验线：Guo 校准智能体 90 天执行 877 次，缺同等任务的人工工时对照。",
+          "task_ids": [
+            "reading-threads"
+          ]
+        },
+        {
+          "catalog": "sources",
+          "id": "arxiv:2104.14539",
+          "reason": "⑤ 测量反馈与振子线：Sivak 用有限时长 SNAP 门做 RL 态制备。",
+          "task_ids": [
+            "reading-threads"
+          ]
+        },
+        {
+          "catalog": "sources",
+          "id": "arxiv:2211.09116",
+          "reason": "⑤ 测量反馈与振子线：GKP 实验把平均信道保真度衰减时间做到 1.82 ms。",
+          "task_ids": [
+            "reading-threads"
+          ]
+        },
+        {
+          "catalog": "sources",
+          "id": "transformer-feedback-v2",
+          "reason": "⑤ 测量反馈与振子线：PaQS 监督模仿专家、IR-DT 直接优化多体能量的学习控制另一端。",
+          "task_ids": [
+            "reading-threads"
+          ]
+        },
+        {
+          "catalog": "sources",
+          "id": "arxiv:2611.24013",
+          "reason": "⑥ 量子储备池线：Fujii 与 Nakajima 2017，单组多读的上限与记忆容量。",
+          "task_ids": [
+            "reading-threads"
+          ]
+        },
+        {
+          "catalog": "sources",
+          "id": "arxiv:1803.04574",
+          "reason": "⑥ 量子储备池线：Nakajima 2019 空间复用与时间复用的等特征数比较。",
+          "task_ids": [
+            "reading-threads"
+          ]
+        },
+        {
+          "catalog": "sources",
+          "id": "arxiv:2111.10956",
+          "reason": "⑥ 量子储备池线：里德堡原子阵列储备池，与自旋储备池对照。",
+          "task_ids": [
+            "reading-threads"
+          ]
+        },
+        {
+          "catalog": "papers",
+          "id": "arxiv:2409.16856",
+          "reason": "⑦ 低光成像线：原子检测方法比较，暗图每格剩余可判信息的锚点实测。",
+          "task_ids": [
+            "reading-threads"
+          ]
+        },
+        {
+          "catalog": "papers",
+          "id": "https://journals.aps.org/prl/abstract/10.1103/y222-kfxl",
+          "reason": "⑦ 低光成像线：单光子量级的神经辅助读出，约 4.45 个探测光子时的逐格正确率。",
+          "task_ids": [
+            "reading-threads"
+          ]
+        },
+        {
+          "catalog": "sources",
+          "id": "arxiv:2402.17761",
+          "reason": "⑨ 联网对照方法论线：七比特制备对照的候选论文，未触发警报的单故障能否纠正。",
+          "task_ids": [
+            "reading-threads"
+          ]
+        },
+        {
+          "catalog": "sources",
+          "id": "arxiv:2611.18504",
+          "reason": "⑨ 联网对照方法论线：七比特制备对照的候选论文，只加一个旗标是否足够。",
+          "task_ids": [
+            "reading-threads"
+          ]
+        },
+        {
+          "catalog": "sources",
+          "id": "neutral-atom-cavity-feedforward",
+          "reason": "⑧ Kimble 光子路线：腔辅助中途读出的原子—光接口视角；Kimble 主线深读见 KIMBLE_LAB 文档。",
+          "task_ids": [
+            "reading-threads"
+          ]
         }
       ]
     }
@@ -9605,7 +10732,7 @@
       "doi": "10.22331/q-2026-07-29-2177",
       "url": "https://arxiv.org/html/2508.02670v2",
       "version": "arXiv:2508.02670v2，2026-07-21；Quantum 10,2177，2026-07-29，正式页指向v2；2026-11-05阅读，2026-11-06复核Fig. 4及其余面板条件。",
-      "read_scope": "摘要、§2–7、附录A、B1部分和正文双物种说明。Fig.2寿命与多轮填充、Fig.3/Table1标度、Fig.4损耗比较、Fig.5双物种避堵分别说明；引用Tetris不当作同批重跑。补充Fig.2、3、5可行性评估，区分正文概括、图注与Notebook实际取值；Fig.4归档重算与新仿真另见对照报告。",
+      "read_scope": "摘要、§2–7、附录A、B1部分和正文双物种说明。Fig.2寿命与多轮填充、Fig.3/Table1标度、Fig.4损耗比较、Fig.5双物种避堵分别说明；引用Tetris不当作同批重跑。补充Fig.2、3、5可行性评估，区分正文概括、图注与Notebook实际取值；Fig.4归档重算与新仿真另见对照报告。 2026-12-10 已完成图 5c 的原预算新仿真和逐规模对照。 同日完成图 2b 的原预算新仿真与填充率分布对照。 同日完成图 2a 成功率曲线、50% 阈值及外推范围的归档与新仿真对照。 同日完成图 5d、5e 的装载率与布局对照。 同日对照图 3 与表 1，以发表 SVG 恢复下界均时，并对公开代码的目标规模与图上位点数分别采样。",
       "related_source_ids": [
         "atommovr-code"
       ],
@@ -9613,7 +10740,12 @@
         "atommovr-reading",
         "new-papers-2026",
         "method-selection",
-        "atommovr-comparison"
+        "atommovr-comparison",
+        "atommovr-fig5c-comparison",
+        "atommovr-fig2b-comparison",
+        "atommovr-fig2a-comparison",
+        "atommovr-fig5de-comparison",
+        "atommovr-fig3-comparison"
       ]
     },
     {
@@ -9622,7 +10754,7 @@
       "title": "atommovr：作者仿真框架与图表数据",
       "url": "https://github.com/bernienlab/atommovr/tree/cca2553985bb9d81b19cae9b83074df4816502f9",
       "version": "commit cca2553985bb9d81b19cae9b83074df4816502f9；主项目MIT，第三方材料另查；2026-11-05静态阅读，2026-11-06补查Fig.2–5配置及归档，公开main仍为此提交。",
-      "read_scope": "README、LICENSE、pyproject.toml、environment.yml、benchmarking.py、errormodels.py、aod_timing.py、core.py、AtomArray.py、Algorithm_class.py及paper_figures.ipynb。Fig.4已完成归档重算、相关测试及原预算新仿真，最终对照从报告进入。后续评估读取fig2a_final_260505.nc、fig2b_final_260505.nc、fig3_final_260508.nc、fig5c_final_260507.nc、fig5de_260513.nc，逐shot重算成功率；未新增采样。说明双物种总装载与不足重采、多轮无成像等待、末轮时间、阈值外推、成功条件计时、Fig.5e原图切片，以及sufficient_flags数组共享限制。Fig.3下界文件与目标规模映射未齐；仅用pickletools静态查看scaling_250203.pkl，未反序列化，未执行Notebook。归档仍缺具体参数序列化、seed及生成提交。",
+      "read_scope": "README、LICENSE、pyproject.toml、environment.yml、benchmarking.py、errormodels.py、aod_timing.py、core.py、AtomArray.py、Algorithm_class.py及paper_figures.ipynb。Fig.4已完成归档重算、相关测试及原预算新仿真，最终对照从报告进入。后续评估读取fig2a_final_260505.nc、fig2b_final_260505.nc、fig3_final_260508.nc、fig5c_final_260507.nc、fig5de_260513.nc，逐shot重算成功率；未新增采样。说明双物种总装载与不足重采、多轮无成像等待、末轮时间、阈值外推、成功条件计时、Fig.5e原图切片，以及sufficient_flags数组共享限制。11 月评估时 Fig.3 下界文件与目标规模映射未齐；仅用pickletools静态查看scaling_250203.pkl，未反序列化，未执行Notebook。归档仍缺具体参数序列化、seed及生成提交。 2026-12-10 已完成图 5c 的原预算新仿真和逐规模对照。 同日完成图 2b 的原预算新仿真与填充率分布对照。 同日完成图 2a 成功率曲线、50% 阈值及外推范围的归档与新仿真对照。 同日完成图 5d、5e 的装载率与布局对照。 同日对照图 3 与表 1，以发表 SVG 恢复下界均时，并对公开代码的目标规模与图上位点数分别采样。",
       "related_source_ids": [
         "atommovr-v2"
       ],
@@ -9630,7 +10762,12 @@
         "atommovr-reading",
         "new-papers-2026",
         "method-selection",
-        "atommovr-comparison"
+        "atommovr-comparison",
+        "atommovr-fig5c-comparison",
+        "atommovr-fig2b-comparison",
+        "atommovr-fig2a-comparison",
+        "atommovr-fig5de-comparison",
+        "atommovr-fig3-comparison"
       ]
     },
     {
@@ -13364,6 +14501,7 @@
         "kimble-blockade-theory-2005",
         "kimble-reading-index",
         "kimble-blockade-experiment-2005",
+        "birnbaum-blockade-comparison",
         "kimble-fulltext-status"
       ],
       "related_source_ids": [
@@ -15762,12 +16900,13 @@
       "title": "Teleportation of continuous quantum variables",
       "url": "https://authors.library.caltech.edu/records/tc4c5-dgn21",
       "version": "1998-01-26；article；2026-11-11 目录快照。",
-      "read_scope": "通读作者网站保存的正式版全部四页、Eqs. 1–13、Figs. 1–2 与图注，并查看四页图像；区分高斯通道、猫态理论示例与相干态实验。作者代码和数值数组未确认，未运行仿真。",
+      "read_scope": "2026-11-11 通读正式版四页、式 (1)–(13)、图 1–2 与图注，并查看四页图像。2026-12-13 核对作者副本与 Caltech 馆藏，复查第 870–872 页的通道、图 2、经典基线及保真度。仿真与绘图材料的范围见对照文档。",
       "document_ids": [
         "kimble-bibliography",
         "kimble-lab",
         "kimble-teleportation-theory-1998",
-        "kimble-reading-index"
+        "kimble-reading-index",
+        "braunstein-kimble-comparison"
       ],
       "related_source_ids": [
         "kimble-author-feed",
@@ -15790,7 +16929,8 @@
       "reading_version": "Physical Review Letters 80, 869–872；1998-01-26 正式版",
       "reading_url": "https://www-users.york.ac.uk/~sb54/papers/bk98.pdf",
       "reading_level": "full-main-text",
-      "reading_date": "2026-11-11"
+      "reading_date": "2026-11-11",
+      "paper_id": "doi:10.1103/PhysRevLett.80.869"
     },
     {
       "id": "kimble-publication-szrmz-tyh26",
@@ -15963,12 +17103,13 @@
       "title": "Quantum State Transfer and Entanglement Distribution among Distant Nodes in a Quantum Network",
       "url": "https://authors.library.caltech.edu/records/p0cr2-d6f76",
       "version": "1997-04-21；article；2026-11-11 目录快照。",
-      "read_scope": "通读所列预印本全部正文、公式和图注；未逐式重推或运行数值程序，未逐项比对正式版。",
+      "read_scope": "2026-11-11 通读 quant-ph/9611017v1 的正文、公式和图注。2026-12-13 对读正式版四页、预印本源文件和图 2、3，重推脉冲初值并单独仿真理想传输。",
       "document_ids": [
         "kimble-bibliography",
         "kimble-lab",
         "kimble-state-transfer-1997",
-        "kimble-reading-index"
+        "kimble-reading-index",
+        "cirac-transfer-comparison"
       ],
       "related_source_ids": [
         "kimble-author-feed"
@@ -15988,10 +17129,11 @@
       "pages": "3221-3224",
       "abstract": "We propose a scheme to utilize photons for ideal quantum transmission between atoms located at spatially separated nodes of a quantum network. The transmission protocol employs special laser pulses that excite an atom inside an optical cavity at the sending node so that its state is mapped into a time-symmetric photon wave packet that will enter a cavity at the receiving node and be absorbed by an atom there with unit probability. Implementation of our scheme would enable reliable transfer or sharing of entanglement among spatially distant atoms.",
       "abstract_scope": "官方元数据原摘要，用于检索；保存不表示逐篇精读。",
-      "reading_version": "quant-ph/9611017v1；1996-11-12",
-      "reading_url": "https://arxiv.org/pdf/quant-ph/9611017v1",
+      "reading_version": "Physical Review Letters 78, 3221–3224（1997-04-21 正式版）",
+      "reading_url": "https://authors.library.caltech.edu/api/records/p0cr2-d6f76/files/CIRprl97.pdf/content",
       "reading_level": "full-main-text",
-      "reading_date": "2026-11-11"
+      "reading_date": "2026-12-13",
+      "paper_id": "doi:10.1103/PhysRevLett.78.3221"
     },
     {
       "id": "kimble-publication-rbxqs-ecd71",
@@ -19900,8 +21042,15 @@
         "Keigo Arai"
       ],
       "url": "https://arxiv.org/abs/2610.40589",
-      "read_scope": "依据观察站保存的原论文摘要归类；全文、数据与实现情况需另查。",
-      "version": "arXiv 摘要页"
+      "read_scope": "作者仓库 docs/paper.md、README、running.md 与两个离线 dry-run 场景；论文正文未取得全文。机制：PI 拒绝整批、manager 修订/重设计、设计先于采集、漂移后修订协议。",
+      "version": "arXiv 摘要页；作者 Auctopus 1.0.0（2026-10-30, commit bbb98e37）为引擎发布版，论文 prompts 与 NV 仪器描述未发布",
+      "reading_date": "2026-12-09",
+      "related_source_ids": [
+        "auctopus-engine-code"
+      ],
+      "document_ids": [
+        "autonomous-experiments-feasibility"
+      ]
     },
     {
       "id": "arxiv:2611.02269",
@@ -20139,6 +21288,57 @@
       "version": "arXiv 摘要页"
     },
     {
+      "id": "arxiv:quant-ph/0403025",
+      "kind": "research-paper",
+      "title": "Universal quantum computation with ideal Clifford gates and noisy ancillas",
+      "authors": [
+        "Sergey Bravyi",
+        "Alexei Kitaev"
+      ],
+      "url": "https://doi.org/10.1103/PhysRevA.71.022316",
+      "read_scope": "选读预印本 第 3 页定理 2、3，第 V、VI 节图 2、图 3 与单轮公式，第 VII 节结论。对照同版 TeX 和三份 EPS 原图。",
+      "paper_id": "arxiv:quant-ph/0403025",
+      "document_ids": [
+        "bravyi-kitaev-comparison"
+      ],
+      "version": "arXiv:quant-ph/0403025v2，2004-12-16",
+      "reading_level": "selected-sections",
+      "reading_url": "https://arxiv.org/pdf/quant-ph/0403025v2",
+      "reading_date": "2026-12-13",
+      "reading_file": {
+        "role": "main",
+        "pages": 15,
+        "sha256": "10f50c4d23b916068cb5e0de5e77db100bbaf33b8355da61dfaddcd4d61f2a59"
+      }
+    },
+    {
+      "id": "arxiv:2601.05113",
+      "kind": "research-paper",
+      "title": "Unitary fault-tolerant encoding of Pauli states in surface codes",
+      "authors": [
+        "Luis Colmenarez",
+        "Remmy Zen",
+        "Jan Olle",
+        "Florian Marquardt",
+        "Markus Müller"
+      ],
+      "url": "https://doi.org/10.1038/s41534-026-01362-4",
+      "read_scope": "选读正式版第 4–7 页式 (1)–(3)、图 3–5、表 1 及数据声明。对照补图 S4 的目标态、预印本图 5 源文件和 Zenodo 电路。",
+      "paper_id": "arxiv:2601.05113",
+      "document_ids": [
+        "colmenarez-comparison"
+      ],
+      "version": "npj Quantum Information 12, 159 (2026)",
+      "reading_level": "selected-sections",
+      "reading_url": "https://www.nature.com/articles/s41534-026-01362-4.pdf",
+      "reading_date": "2026-12-13",
+      "reading_file": {
+        "role": "main",
+        "pages": 9,
+        "sha256": "ec39199d784f56c8abb2fd7908bd3f943097e815aca257e2cabc583caed286d7"
+      }
+    },
+    {
       "id": "arxiv:2611.18504",
       "kind": "research-paper",
       "title": "Agentic AI for Discovering Fault-Tolerant Quantum Circuits",
@@ -20147,15 +21347,25 @@
         "Florian Marquardt"
       ],
       "url": "https://arxiv.org/abs/2611.18504",
-      "read_scope": "选读 v1 的式 (1)、表 I 中七比特 Steane 码的四行及附录 B。单故障枚举采用电路级 Pauli 故障模型，CSS 逻辑零态的残差判定假定后续分别解码 X 和 Z。表中 silent₁ 统计故障种类。",
-      "version": "arXiv:2611.18504v1",
+      "read_scope": "选读 v1 表 I–III、图 3–5、6a、式 (1)、(3) 和附录 B、D.4，以及 v2 表 I–III、图 2–8、式 (2)–(3) 和附录 B、D。按图 3a 和图 4 对齐搜索代数、选优顺序与模型分档，按图 7–8 核对笔记。用 Bravyi 等式 (16) 与表 7 定义 gross 码的独立逻辑基。表 I 的 CSS 计算基态只查 X 残差，五比特完美码查完整 Pauli。silent₁ 统计未报警且残差超重的单故障种类。表 II 的 Reed–Muller 逻辑 H 分别查 X、Z 分量，距离二立方码查零综合征的静默逻辑错误。表 III 双向转换查联合 Pauli 重量。",
+      "paper_id": "arxiv:2611.18504",
+      "document_ids": [
+        "lahiri-code-switch-comparison",
+        "lahiri-state-preparation-comparison",
+        "lahiri-cube-hadamard-comparison",
+        "lahiri-v2-comparison",
+        "lahiri-surface-comparison",
+        "lahiri-gross-comparison",
+        "lahiri-search-comparison"
+      ],
+      "version": "arXiv:2611.18504v2",
       "reading_level": "selected-sections",
-      "reading_url": "https://arxiv.org/pdf/2611.18504v1",
-      "reading_date": "2026-12-07",
+      "reading_url": "https://arxiv.org/pdf/2611.18504v2",
+      "reading_date": "2026-12-13",
       "reading_file": {
         "role": "main",
-        "pages": 20,
-        "sha256": "1aee3dc2e152b1305eb1ebaf13bf8594ad8f764fd41e9767aa338aa86fd1f722"
+        "pages": 24,
+        "sha256": "34962208931a2ebbb19dffdf721f6fa481af91072aebebbbb192ab97fbead417"
       }
     },
     {
@@ -21076,8 +22286,11 @@
       "version": "arXiv:1602.08159v2",
       "reading_url": "https://arxiv.org/pdf/1602.08159v2",
       "reading_level": "selected-sections",
-      "read_scope": "图 1 说明输入、储备池与线性读出的连接。图 4a、b 对照六量子比特模型在计时任务和 NARMA 任务上的预测与目标。",
-      "reading_date": "2026-12-07",
+      "read_scope": "图 1 说明输入、储备池与线性读出的连接。图 4a、b 对照六量子比特模型在计时任务和 NARMA 任务上的预测与目标。第 II、III、IV 节给出读出、自旋模型和容量公式。图 5 左右两栏已逐点对照。",
+      "reading_date": "2026-12-11",
+      "document_ids": [
+        "fujii-reservoir-comparison"
+      ],
       "reading_file": {
         "role": "main",
         "pages": 19,
@@ -21297,6 +22510,16 @@
     {
       "id": "arxiv:2402.17761",
       "kind": "research-paper",
+      "paper_id": "arxiv:2402.17761",
+      "document_ids": [
+        "zen-steane-connectivity-comparison",
+        "zen-five-connectivity-comparison",
+        "zen-five-verification-comparison",
+        "zen-steane-verification-comparison",
+        "zen-surface17-comparison",
+        "zen-distance5-comparison",
+        "zen-table1-comparison"
+      ],
       "title": "Quantum Circuit Discovery for Fault-Tolerant Logical State Preparation with Reinforcement Learning",
       "authors": [
         "Remmy Zen",
@@ -21370,7 +22593,8 @@
       "url": "https://github.com/remmyzen/rlftqc/tree/849341f5d7cf9051a721f5beb3bb4a6618e43e2a",
       "version": "commit 849341f5d7cf",
       "commit": "849341f5d7cf9051a721f5beb3bb4a6618e43e2a",
-      "read_scope": "已读 README 中逻辑态制备、验证电路合成与联合制备三种任务的示例，可指定 Clifford 门集和比特连通性。本库尚无对应运行。",
+      "project_id": "zen-rlftqc",
+      "read_scope": "已读 README 三种任务示例。按正式版附录 S 核对距离 5 的门序，按附录 M 核对距离 3 的分步、联合候选电路，并查看 pauli_string.py 的错误重量计算。对照表 I 的 Steane 联合搜索还读取了 PPO、训练环境、示例和最终选取代码。相关入口见 qec-zen-distance5、qec-zen-table1、qec-zen-steane-search。",
       "related_source_ids": [
         "arxiv:2402.17761"
       ]
@@ -21679,6 +22903,55 @@
         "pages": 10,
         "sha256": "ef83683d6026cd4375466d13a16f9bbfa0a5bf6ea25739b1ceba6b5aef272d81"
       }
+    },
+    {
+      "id": "auctopus-engine-code",
+      "kind": "code",
+      "title": "Auctopus 1.0.0 引擎（E-zClap/auctopus）",
+      "url": "https://github.com/E-zClap/auctopus",
+      "version": "Auctopus 1.0.0，commit bbb98e3711a8f18a6ca70d4d6787ecaadac9490f，MIT",
+      "read_scope": "离线 dry-run 两场景与 66 项 unittest（64 通过，2 项 macOS 平台差异）；mock 模型与本地文件夹代替远端机器",
+      "reading_date": "2026-12-09",
+      "related_source_ids": [
+        "arxiv:2610.40589"
+      ],
+      "document_ids": [
+        "autonomous-experiments-feasibility"
+      ]
+    },
+    {
+      "id": "arxiv:1703.10793",
+      "kind": "research-paper",
+      "title": "Implementing a distance-based classifier with a quantum interference circuit",
+      "authors": [
+        "Maria Schuld",
+        "Mark Fingerhuth",
+        "Francesco Petruccione"
+      ],
+      "doi": "10.1209/0295-5075/119/60002",
+      "url": "https://doi.org/10.1209/0295-5075/119/60002",
+      "version": "arXiv:1703.10793v2，EPL 119, 60002 (2017)",
+      "reading_url": "https://arxiv.org/pdf/1703.10793v2",
+      "reading_level": "selected-sections",
+      "read_scope": "分类几率推导、表 I、表 II、图 3、4、6 与附录 B 的门角说明。",
+      "reading_date": "2026-12-11",
+      "document_ids": [
+        "schuld-interference-comparison"
+      ]
+    },
+    {
+      "id": "schuld-interference-qasm",
+      "kind": "author-code",
+      "title": "Mark Fingerhuth 发布的两条分类电路",
+      "url": "https://github.com/markf94/earliest_qml_implementation_on_qpu/tree/ccc5ed1da1106ec70e416e8acac7a13c4c5e1dea",
+      "version": "ccc5ed1da1106ec70e416e8acac7a13c4c5e1dea",
+      "related_source_ids": [
+        "arxiv:1703.10793"
+      ],
+      "document_ids": [
+        "schuld-interference-comparison"
+      ],
+      "read_scope": "old_qasm_files 的两个原始输入，与表 I 对照。"
     }
   ],
   "data_collections": [
@@ -22374,7 +23647,7 @@
       },
       "selection": "十批原缓存全部使用；图和数字不做Gaussian smoothing。",
       "missing_conditions": [
-        "匹配双参数网络权重未取得，不能判断统一定义后的排名。",
+        "此运行仅含原贝叶斯预测。匹配的原网络权重未取得，双参数网络独立重训及同分母比较见 imaging-ensemble-two-parameter。",
         "未重新运行UltraNest或训练；当前训练样本配置与Notebook已存输出不同。"
       ]
     },
@@ -22480,7 +23753,7 @@
         "fit-anomalies.json": "作者拟合捕获异常并写入失败提示的分支；冲突在生成标签与输入提示之间，未证明标签错误。保留原标签，主统计不删除，异常子集另列。",
         "scoring-conflicts.json": "作者评分规则、异常提示进入各方法的路径及条件敏感度；上限只适用于固定标签、完整分母且仅列出输出改变的情形，不是实测下降。字段用例是评分语义测试，不是模型预测。",
         "paper-reference.json": "原图标注百分数、补充预算及作者 Notebook 缓存输出；不是本地 accuracy，作者实际分组分母尚不能恢复。",
-        "model-selection.json": "替代模型与官方服务的研究选型、参数、来源、退役期限和离线费用假设；不是执行配置或调用结果。区分文档支持与账户访问，图像费用估算不是总价。",
+        "model-selection.json": "替代模型与官方服务的研究选型、参数、来源、退役期限和离线费用假设；不是执行配置或调用结果。图像费用估算不是总价。",
         "input-check.json": "数组、图片和请求依赖等输入检查；通过不代表模型判断正确。"
       },
       "metrics": {
@@ -22490,7 +23763,7 @@
       },
       "selection": "按原文每类每标签 100 索引，np.random.seed(i)，任务/标签独立进程；保留全部索引、标签和异常，不按拟合或结果筛选。作者 zero/few-shot 依次生成；调用与重试随机消耗省去，不能保证历史逐位一致。",
       "missing_conditions": [
-        "尚无真实模型判断；论文别名已退役，替代型号与官方服务已记录于 model-selection.json，账户访问尚未确认。保留重建依赖的主判断/JSON 修复分工；固定快照不能恢复论文历史权重。",
+        "尚无真实模型判断；论文别名已退役，替代型号与官方服务已记录于 model-selection.json，未执行模型判断。保留重建依赖的主判断/JSON 修复分工；固定快照不能恢复论文历史权重。",
         "本地环境是依赖重建而非作者锁文件；共振拟合异常根因未确认。标签和评分规则、失败提示传播路径已查清，实际准确率影响待模型输出。",
         "原文预算与 CLI 默认值不同；作者缓存总行数不足以恢复各组真实分母，无法断言 Fig. 3 来自原文完整预算。",
         "实际评估还需记录依赖替换、空字段与整条缺失、JSON 修复、重试、费用与分子分母；待响应标记和认证失败不送入评分，不能计模型判断错误。"

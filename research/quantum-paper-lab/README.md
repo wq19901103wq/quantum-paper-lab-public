@@ -18,7 +18,9 @@ Agent 先读[阅读与数据指南](docs/AGENT_GUIDE.md)，用[机器可读知�
 
 ## 当前内容
 
-[AI × 量子计算逐篇书目](docs/AI_QUANTUM_PAPERS.md)可按任务查原文与方法。[逐篇实现清单](PAPERS.md)统计进入实现登记的论文，五个方向的运行及后处理保存在[运行目录](catalog/runs.json)，可运行配置见[实验入口](catalog/experiments.json)。历史归档继续保留，部分导入记录没有独立的 `run.json`。既有目录尚未将任何条目标记为完整复现；仿真完成情况应结合各篇对照报告中的具体任务判断，不能因未做硬件而否定已完成的仿真，也不能把共享基线视为各篇方法已完成。
+[AI × 量子计算逐篇书目](docs/AI_QUANTUM_PAPERS.md)可按任务查原文与方法。[逐篇实现清单](PAPERS.md)统计进入实现登记的论文，五个方向的运行及后处理保存在[运行目录](catalog/runs.json)，可运行配置见[实验入口](catalog/experiments.json)。历史归档继续保留，部分导入记录没有独立的 `run.json`。目前仅 [Bravyi–Kitaev](directions/qec/BRAVYI_KITAEV_COMPARISON.md) 按 v2 两套协议完成整篇仿真复现。其余条目按图表、指标或离线重算列出进展。
+
+[图 5c 的规模对照](directions/qec/SIVAK_EMBEDDED_COMPARISON.md) · [按归档数据复算](../../SYNC_SCOPE.md)
 
 | 研究方向 | 论文数 | 已运行内容 |
 | --- | ---: | --- |

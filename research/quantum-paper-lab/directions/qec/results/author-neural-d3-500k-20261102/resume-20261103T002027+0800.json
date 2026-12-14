@@ -1,0 +1,28 @@
+{
+  "started_at": "2026-11-03T00:20:27.915015+08:00",
+  "pid": 25697,
+  "cwd": ".",
+  "command": [
+    "research/quantum-paper-lab/directions/qec/.venv/bin/python",
+    "research/quantum-paper-lab/directions/qec/scripts/run_author_neural.py",
+    "--source",
+    "tmp/research-all/neural-benchmark",
+    "--output",
+    "research/quantum-paper-lab/directions/qec/results/author-neural-d3-500k-20261102",
+    "--train-shots",
+    "500000",
+    "--data-seed",
+    "20261102",
+    "--resume"
+  ],
+  "log": "resume-20261103T002027+0800.log",
+  "resume_from": {
+    "model": "mlp",
+    "seed": 29,
+    "epoch": 9
+  },
+  "completed_seeds": [
+    17
+  ],
+  "note": "Previous process was absent. Same runner, source, signature, and checkpoints; exit code pending."
+}

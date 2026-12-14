@@ -8,14 +8,14 @@
 
 | 范围 | 脚本数 | 入口 |
 | --- | ---: | --- |
-| 总仓库 | 5 | 本页下方 |
-| 原子重排 | 36 | [代码目录](../directions/rearrangement/CODE_INDEX.md) |
-| 成像、光镊生成与读出 | 24 | [代码目录](../directions/imaging-readout/CODE_INDEX.md) |
-| 实验控制与自动优化 | 59 | [代码目录](../directions/control/CODE_INDEX.md) |
-| 纠错与神经解码 | 30 | [代码目录](../directions/qec/CODE_INDEX.md) |
+| 总仓库 | 6 | 本页下方 |
+| 原子重排 | 52 | [代码目录](../directions/rearrangement/CODE_INDEX.md) |
+| 成像、光镊生成与读出 | 37 | [代码目录](../directions/imaging-readout/CODE_INDEX.md) |
+| 实验控制与自动优化 | 84 | [代码目录](../directions/control/CODE_INDEX.md) |
+| 纠错与神经解码 | 113 | [代码目录](../directions/qec/CODE_INDEX.md) |
 | 编译与调度 | 6 | [代码目录](../directions/compilation/CODE_INDEX.md) |
 
-共 160 个自有脚本。以下说明来自源码注释；生成目录不运行算法。
+共 298 个自有脚本。以下说明来自源码注释；生成目录不运行算法。
 
 ## [catalog_io.py](../scripts/catalog_io.py)
 
@@ -31,6 +31,7 @@
 只接受仓库内部结果文件；统一运行器要求 passed、退出码 0 和匹配的 ID。
 standalone 的 passed 只确认脚本内部完成；evaluation_pending 还要求
 明确退出码 0，表示输入生成完成、模型评估尚未完成。
+outside_tolerance 表示完成对照后超差，指标文件也须明确记录 passed=false。
 论文复现必须提供版本、拆分、协议、报告值、观测值与剩余差异；
 本函数不会判断结论真伪。
 
@@ -82,6 +83,13 @@ standalone 的 passed 只确认脚本内部完成；evaluation_pending 还要求
 
 把同一概念的不同写法合成一个匹配式。
 
+### `thread_index(knowledge, records)`
+
+从阅读脉络专题解析九条线：reason 前缀按编号分组，问题取自脉络文档标题。
+
+锚点与书目条目重叠时沿用书目登记（bibliography_records 已去重）；
+每条线的检索命中只返回该线锚点，不改变普通查询的排序。
+
 ### `question_index(knowledge)`
 
 命中每一列概念才归入一组。论文按阅读顺序排列，点名的作者或平台优先。
@@ -94,13 +102,25 @@ standalone 的 passed 只确认脚本内部完成；evaluation_pending 还要求
 
 
 
-### `PaperSearch.find(self, query, limit=None)`
+### `PaperSearch.matching_threads(self, query)`
+
+按书目或转述命中某条脉络线，返回对应线索锚点。
+
+编号或完整线名总是可信；线名核心词只有在查询接近该线
+（或本身就是核心词）时才命中，避免长提问顺带说到主题
+就被拽进某条线。
+
+### `PaperSearch.find(self, query, limit=None, *, for_answer=False)`
 
 先查题名、任务、编号和已知专题。普通提问按需拆分研究目标，再返回相关论文。
 
-### `PaperSearch.find_goals(self, query, limit)`
+### `PaperSearch.find_goals(self, query, limit, *, for_answer=False)`
 
-同一对象有多个研究目标时分别检索，各选出首篇，再按书目 ID 合并候选。
+分别检索同一对象的多个目标。作答时保留各目标前几篇的并集。
+
+### `PaperSearch.answer_materials(self, query, followups=(), limit=None)`
+
+保留原问和各次补查的候选，逐篇带上研究目标和原图出处。
 
 ### `PaperSearch.rank(self, query, scope=None)`
 
@@ -153,6 +173,14 @@ link 是相对生成文档的源码路径。签名来自 AST；注释直接取�
 ### `main()`
 
 写入总仓库和各方向的代码目录。
+
+## [render_figure_page.py](../scripts/render_figure_page.py)
+
+把回答引用的 PDF 图页渲染成整页 PNG，保留面板、图例与图注。
+
+### `main()`
+
+
 
 ## [run_experiment.py](../scripts/run_experiment.py)
 

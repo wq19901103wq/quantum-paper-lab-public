@@ -1,0 +1,39 @@
+{
+  "source": "Zen et al., PRX 15, 041012 (2025), pp. 13–14, Figures 8(e), 9(a,b); Table III; Eq. (1).",
+  "pdf_sha256": "1e2299a9aa673cc1c28c8c7d20f21d0031aad909f9a2547299651880e4ca4196",
+  "paper_url": "https://journals.aps.org/prx/pdf/10.1103/gqpr-dgz7#page=14",
+  "appendix_acceptance_check": {
+    "source": "Published Fig. 21(a), Appendix O, p. 31. Magenta downward triangles: 2D grid, [[9,1,3]] logical zero. Used after the Fig. 9b comparison.",
+    "render": "pdftoppm -f 31 -l 31 -scale-to 3400 -x 140 -y 2150 -W 1250 -H 650 -singlefile -png paper.pdf crop",
+    "x_ticks_px_log10": [[216,-3],[364,-2],[511,-1]],
+    "y_ticks_px_acceptance": [[89,1],[229,0.5],[369,0]],
+    "marker_center_px_approx": [430,147],
+    "acceptance_reading_range_approx": [0.79,0.80]
+  },
+  "plot": {
+    "pixels": [1405,883],
+    "origin": "top left of the native panel image extracted with pdfimages -f 14 -l 14 -png",
+    "x_ticks_px_log10": [[228,-3],[676,-2],[1124,-1]],
+    "y_ticks_px_log10": [[116,0],[346,-2],[573,-4],[801,-6]],
+    "grid": "20 uniformly spaced points in log10(p) from -3 to -0.5; marker centers within 2.5 pixels of the inferred grid",
+    "markers": "Centers by color and shape matched to the legend symbols, excluding the horizontal dotted legend line. Center placement is approximate where lines touch a marker."
+  },
+  "flag": {
+    "panel": "8(e)",
+    "h_start": [2,0,5,7],
+    "cx": [[2,9],[0,10],[5,11],[7,12],[10,1],[12,6],[9,1],[10,3],[7,12],[10,4],[2,9],[0,10],[11,4],[11,7],[11,8],[5,11]],
+    "h_end": [],
+    "paper_fit": [2.98,2],
+    "x_px": [228,288,346,406,465,523,583,641,699,759,817,877,936,994,1054,1112,1171,1230,1289,1349],
+    "y_px": [740,722,695,666,633,606,576,546,514,484,454,424,393,360,330,297,267,236,207,182]
+  },
+  "msmt": {
+    "panel": "9(a)",
+    "h_start": [9,10,11,12],
+    "cx": [[9,2],[10,4],[11,8],[12,6],[9,1],[10,3],[11,7],[10,0],[11,4],[12,7],[10,1],[11,5]],
+    "h_end": [9,10,11,12],
+    "paper_fit": [15.1,2],
+    "x_px": [228,288,346,405,464,522,582,640,699,758,817,877,935,993,1053,1112,1170,1230,1288,1348],
+    "y_px": [675,643,613,587,553,526,497,466,435,406,378,350,322,295,269,246,220,200,183,169]
+  }
+}

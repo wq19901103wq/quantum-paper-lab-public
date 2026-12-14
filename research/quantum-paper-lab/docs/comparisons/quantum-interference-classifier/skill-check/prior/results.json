@@ -1,0 +1,114 @@
+[
+  {
+    "iris_sample": 28,
+    "qasm": "x0_class0_classification.qasm",
+    "sha256": "f1068a38e92c1bfbf0a0bc3b1e105745024201f36adf03c1fe717ab7ef1bc20e",
+    "radians": {
+      "test": 4.30417579487669,
+      "train1": 1.3245021469658966
+    },
+    "actual_test": [
+      -0.5491038300001828,
+      0.8357541408088448
+    ],
+    "actual_train": [
+      [
+        0,
+        1
+      ],
+      [
+        0.7886100600000263,
+        0.6148936276029822
+      ]
+    ],
+    "analytical_cross_check": [
+      0.7291563079780801,
+      0.6294103612363013,
+      0.3705896387636987
+    ],
+    "normalized_printed_vector_diagnostic": [
+      0.7292031687868556,
+      0.6294116510426537,
+      0.37058834895734616
+    ],
+    "metrics": {
+      "p_acc": {
+        "paper": 0.729,
+        "statevector": 0.7291563079780778,
+        "delta": 0.00015630797807786312,
+        "rounded": "0.729",
+        "match": true
+      },
+      "p_class0_given_acc": {
+        "paper": 0.629,
+        "statevector": 0.6294103612363011,
+        "delta": 0.00041036123630111554,
+        "rounded": "0.629",
+        "match": true
+      },
+      "p_class1_given_acc": {
+        "paper": 0.371,
+        "statevector": 0.37058963876369877,
+        "delta": -0.00041036123630122656,
+        "rounded": "0.371",
+        "match": true
+      }
+    }
+  },
+  {
+    "iris_sample": 36,
+    "qasm": "x1_class0_classification.qasm",
+    "sha256": "db29c9a5b0aa78b7f2a0d65f0da3fc129a202be2896ba9e70399aff7942f543d",
+    "radians": {
+      "test": 3.0357101997648965,
+      "train1": 1.3245021469658966
+    },
+    "actual_test": [
+      0.05291649999986317,
+      0.998598940530063
+    ],
+    "actual_train": [
+      [
+        0,
+        1
+      ],
+      [
+        0.7886100600000263,
+        0.6148936276029822
+      ]
+    ],
+    "analytical_cross_check": [
+      0.9135903874582428,
+      0.5469078287071547,
+      0.4530921712928453
+    ],
+    "normalized_printed_vector_diagnostic": [
+      0.9135718806711655,
+      0.5469180074690403,
+      0.4530819925309597
+    ],
+    "metrics": {
+      "p_acc": {
+        "paper": 0.913,
+        "statevector": 0.9135903874582404,
+        "delta": 0.0005903874582403601,
+        "rounded": "0.914",
+        "match": false
+      },
+      "p_class0_given_acc": {
+        "paper": 0.547,
+        "statevector": 0.5469078287071545,
+        "delta": -9.217129284555536e-05,
+        "rounded": "0.547",
+        "match": true
+      },
+      "p_class1_given_acc": {
+        "paper": 0.453,
+        "statevector": 0.45309217129284546,
+        "delta": 9.217129284544434e-05,
+        "rounded": "0.453",
+        "match": true
+      }
+    }
+  }
+]

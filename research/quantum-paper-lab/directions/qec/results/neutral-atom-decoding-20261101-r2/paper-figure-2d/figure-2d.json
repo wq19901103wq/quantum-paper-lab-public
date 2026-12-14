@@ -1,0 +1,114 @@
+{
+  "task": "author_archive_figure_2d_reaggregation",
+  "training_steps": 0,
+  "model_inference_performed": false,
+  "mle_mode": "cached_author_predictions",
+  "author_archive": "https://zenodo.org/records/15685795",
+  "paper": "https://doi.org/10.1038/s41586-025-09848-5",
+  "source_results": "results/neutral-atom-decoding-20261101-r2",
+  "source_notebook": "research/quantum-paper-lab/directions/qec/.upstream/surface-code-15685795/Zenodo/SurfaceCodeData/SurfaceCodeAnalysis.ipynb",
+  "executed_author_cells": [
+    16,
+    19,
+    21,
+    23
+  ],
+  "author_stdout": {
+    "16": "MLE : 1.0790 (0.0451) % per round\nML : 0.7041 (0.0359) % per round\nHybrid : 0.6228 (0.0337) % per round\nMLE, bare : 2.1042 (0.0646) % per round\nML, bare : 1.7074 (0.0576) % per round\nHybrid, bare : 1.6147 (0.0558) % per round\n",
+    "19": "MLE : 1.8232 (0.0498) % per round\nML : 1.3317 (0.0420) % per round\nHybrid : 1.3346 (0.0421) % per round\nMLE, bare : 2.6080 (0.0610) % per round\nML, bare : 2.5198 (0.0598) % per round\nHybrid, bare : 2.4314 (0.0586) % per round\n",
+    "21": "MLE: 1.69 (0.08)\nML: 1.89 (0.11)\nHybrid: 2.14 (0.13)\nMLE, bare: 1.24 (0.05)\nML, bare: 1.48 (0.06)\nHybrid, bare: 1.51 (0.06)\n"
+  },
+  "unit": "percent per round",
+  "uncertainty": "author standard error",
+  "d3_aggregation": "mean of four quadrant LEPRs, each from equal X/Z mean error probability",
+  "rows": [
+    {
+      "figure_label": "Bare MLE",
+      "saved_method": "MLEbare",
+      "suppression_ratio": 1.2395026930485957,
+      "suppression_standard_error": 0.04784056608352181,
+      "d5_lepr_percent": 2.104248831457056,
+      "d5_se_percent": 0.06461151524630641,
+      "d3_lepr_percent": 2.608222093435382,
+      "d3_se_percent": 0.060994646672195896,
+      "d3_quadrants_percent": {
+        "ll": 2.7521177970136144,
+        "lr": 2.577607223890693,
+        "ul": 2.4955776499089923,
+        "ur": 2.607585702928228
+      },
+      "d3_quadrant_se_percent": {
+        "ll": 0.12396897272675782,
+        "lr": 0.11728291274214726,
+        "ul": 0.12120720788108572,
+        "ur": 0.12534263321040373
+      }
+    },
+    {
+      "figure_label": "Bare ML",
+      "saved_method": "Hybridbare",
+      "suppression_ratio": 1.506203835256306,
+      "suppression_standard_error": 0.06347260721159217,
+      "d5_lepr_percent": 1.6146650740846313,
+      "d5_se_percent": 0.05582499575425415,
+      "d3_lepr_percent": 2.4320147272406794,
+      "d3_se_percent": 0.05859604374851152,
+      "d3_quadrants_percent": {
+        "ll": 2.650015346727319,
+        "lr": 2.3714397926126285,
+        "ul": 2.2635494748249885,
+        "ur": 2.443054294797781
+      },
+      "d3_quadrant_se_percent": {
+        "ll": 0.12128251051806585,
+        "lr": 0.11179815623313846,
+        "ul": 0.11465758862875355,
+        "ur": 0.12075306937210802
+      }
+    },
+    {
+      "figure_label": "MLE w loss",
+      "saved_method": "MLE",
+      "suppression_ratio": 1.690590689983472,
+      "suppression_standard_error": 0.08443822850650569,
+      "d5_lepr_percent": 1.0790009973774772,
+      "d5_se_percent": 0.04509134416359668,
+      "d3_lepr_percent": 1.8241490406492435,
+      "d3_se_percent": 0.0498966056744408,
+      "d3_quadrants_percent": {
+        "ll": 2.1002791851546467,
+        "lr": 1.67902897501791,
+        "ul": 1.683143180718677,
+        "ur": 1.834144821705741
+      },
+      "d3_quadrant_se_percent": {
+        "ll": 0.10626652829376063,
+        "lr": 0.09226802806879206,
+        "ul": 0.09726186698187106,
+        "ur": 0.10280518137321192
+      }
+    },
+    {
+      "figure_label": "ML w loss",
+      "saved_method": "Hybrid",
+      "suppression_ratio": 2.143238086789047,
+      "suppression_standard_error": 0.134164571063182,
+      "d5_lepr_percent": 0.6227770270074429,
+      "d5_se_percent": 0.03368533347841814,
+      "d3_lepr_percent": 1.3347594438596024,
+      "d3_se_percent": 0.04206133253830257,
+      "d3_quadrants_percent": {
+        "ll": 1.4611283742047954,
+        "lr": 1.3095735573321388,
+        "ul": 1.3112752096563485,
+        "ur": 1.2570606342451274
+      },
+      "d3_quadrant_se_percent": {
+        "ll": 0.08705928066677406,
+        "lr": 0.08069232900925732,
+        "ul": 0.08497114194100466,
+        "ur": 0.08364105358285485
+      }
+    }
+  ]
+}

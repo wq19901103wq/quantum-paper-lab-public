@@ -1,11 +1,11 @@
 # 纠错与神经解码：逐篇实现状态
 
-17 项运行记录；完整复现 0 篇。共享基线运行不代表论文方法已实现。
+50 项运行记录；完整复现 1 篇。共享基线运行不代表论文方法已实现。
 
 ![纠错与神经解码的论文任务与评测路径](figures/papers.svg)
 
 由总仓库 scripts/render_catalog.py 生成；修改 catalog/papers.json 后重新生成。
-清单 SHA256：`0c04ab41242a3a665f7cf82e8368cfd2652442ace7d52a0830a988a951c016ca`
+清单 SHA256：`34c9844e50e67e40db89dc0249dab846ae7f5cbb8a690336905dbb9e57760682`
 
 ## Learning high-accuracy error decoding for quantum processors
 
@@ -48,7 +48,7 @@
 
 平台：跨平台稳定子码；含 Sycamore 数据。材料：正文摘录。收录：参考库。角色：method。
 
-当前状态：**参考实现已运行**。历史简化模型不能确认论文data-first或量化结论。已转用作者五类网络并完成接口和训练适配测试；d3/10万MLP三种子最终LER为1.778%–1.794%，同批MWPM为1.590%。d3/50万三种子各100轮均完成，最终1.522/1.504/1.522%，平均1.516%；三个配对比较经Holm调整后均未达0.05显著性水平，尚不能确认稳定优势。与10万点相比数据和计算量同时增加，不能单独归因于数据规模；完整网格与量化未完成。
+当前状态：**作者工程部分已运行**。历史简化模型不能确认论文data-first或量化结论。已转用作者五类网络并完成接口和训练适配测试；d3/10万MLP三种子最终LER为1.778%–1.794%，同批MWPM为1.590%。d3/50万三种子各100轮均完成，最终1.522/1.504/1.522%，平均1.516%；三个配对比较经Holm调整后均未达0.05显著性水平，尚不能确认稳定优势。与10万点相比数据和计算量同时增加，不能单独归因于数据规模；完整网格与量化未完成。 表 19 的 MWPM 完成 3480 万次独立采样，与原表最大绝对差 0.05533 个百分点。表 9 中 TCN 与 Transformer 的 8 项参数量全部一致，3D-CNN 的 4 项低于原表。
 
 运行记录：
 
@@ -56,6 +56,7 @@
 - [历史简化神经解码器参考运行](results/local-neural-decoders/metrics.json)：Stim 表面码 Z-memory 数据上四类神经解码器的数据规模扫描：本次 MLP 的测试 LER 随训练集增加而下降；最大集为 49/8000 个错误，同集 MWPM 为 61/8000。区间重叠，缺少配对统计和多种子重复，未确定稳定优势；其他架构误差仍较高，W8/W4 权重量化探针不能判断原文低比特结论。 限制：历史网络与作者结构不同，噪声仅 after-Clifford；原文最小训练集为 1e5，不能一概称为 1e6–1e7。旧 PTQ 量化轴错误且没有激活量化；采样为 OS 熵，未保存原始样本、权重或配对预测。GNN、QAT/剪枝和 Sycamore 未纳入此运行。
 - [作者神经解码器 d3/10万 MLP 三种子](results/author-neural-d3-100k-20261102/metrics.json)：d3、10万训练样本、MLP三种子各100轮；seeds 17/29/43最终LER为1.784/1.794/1.778%，同批MWPM 1.590%，三种子均较差。 限制：仅MLP一个网格点；其余四模型、更大码距/数据量、QAT与Sycamore未做；MWPM为本地同数据参照。
 - [作者神经解码器 d3/50万 MLP 三种子](results/author-neural-d3-500k-20261102/metrics.json)：三种子各100轮；seeds 17/29/43最终LER为1.522/1.504/1.522%，平均1.516%，同批MWPM 1.590%；三个配对比较的Holm调整p均>0.05，尚不能确认稳定优势。 限制：仅d3、MLP、ratio=.5一个原网格点；三种子共用50,000条final数据。相比10万点同时增加数据与计算量，不能单独归因于数据规模。完整网格、QAT/PTQ/剪枝与Sycamore仍缺。
+- [Yan 等表 19 匹配解码错误率与表 9 网络参数量](results/yan-tables-20261211/metrics.json)：表 19 的 10 组 MWPM 仿真共 3480 万次，五档噪声下降时逻辑错误率均下降，最大绝对差 0.05533 个百分点。表 9 的 TCN 和 Transformer 共 8 项与原表相等，3D-CNN 的 4 项差额均可由第一全连接层宽度加倍解释。 限制：表 19 的高两档噪声按 D.1 通用预算每次测试 5 万条，差值参照原表两位小数。TCN 零样本及微调后的错误率尚未复现，CNN 在原训练中的实际宽度也未确认。
 
 可复用源码：
 
@@ -65,9 +66,9 @@
 
 可实现部分：已取得 ICML 2026 官方论文页所链接的作者工程，固定 aeca633b4c30022193dfe1b18a41e860d3496b87；五类原网络和训练循环的小样本运行完成，新增断点续训入口。旧简化模型结果独立保留。
 
-缺少的条件：已完成d3、MLP、ratio=.5、10万和50万样本两个网格点的三种子训练，每种子100轮；其余数据规模、d5/7/9及CNN/TCN/Transformer/GNN完整训练仍缺。QAT/PTQ/剪枝、Sycamore微调及资源估计的软件对照未完成；作者依赖版本与本机不同。
+缺少的条件：已完成d3、MLP、ratio=.5、10万和50万样本两个网格点的三种子训练，每种子100轮；其余数据规模、d5/7/9及CNN/TCN/Transformer/GNN完整训练仍缺。QAT/PTQ/剪枝、Sycamore微调及资源估计的软件对照未完成；作者依赖版本与本机不同。 表 19 的 TCN 零样本迁移和微调仍缺原在线收敛权重或同预算重训。
 
-比较方式与限制：原主指标为每 shot LER，原测试集 50,000 shots。新增入口沿用作者模型、四处噪声、优化器和选择规则，额外保留独立 final 集及配对预测。MLP 为控制内存拆分前向批次，保留累积目标与更新次数，dropout 序列不同。历史运行仅 after-Clifford 噪声且网络结构不同，PTQ 沿错误轴量化，不能用于原文 W4A4 结论。 10万/50万两点共用相同selection/final数据，三种子也共用数据，不能合并为独立样本。每种子总更新为400/1600次，训练集不嵌套；完整配对统计和预算见NEURAL_DECODERS_COMPARISON.md及50万运行目录的comparison.json。
+比较方式与限制：原主指标为每 shot LER，原测试集 50,000 shots。新增入口沿用作者模型、四处噪声、优化器和选择规则，额外保留独立 final 集及配对预测。MLP 为控制内存拆分前向批次，保留累积目标与更新次数，dropout 序列不同。历史运行仅 after-Clifford 噪声且网络结构不同，PTQ 沿错误轴量化，不能用于原文 W4A4 结论。 10万/50万两点共用相同selection/final数据，三种子也共用数据，不能合并为独立样本。每种子总更新为400/1600次，训练集不嵌套；完整配对统计和预算见NEURAL_DECODERS_COMPARISON.md及50万运行目录的comparison.json。 表 19 均匀退极化 MWPM 的 10 行均已对照，E.4 未单列预算的两档按 D.1 每次 5 万条采样。原表均值保留两位小数。表 5 的 CNN 隐藏宽度与公开代码一致，若仅将该宽度加倍，四个码距的参数总数都与表 9 相等。
 
 来源与版本：
 
@@ -91,12 +92,13 @@
 
 平台：跨平台稳定子码。材料：正文摘录。收录：参考库。角色：method。
 
-当前状态：**作者工程部分已运行**。已运行作者 BB72、5 轮神经解码与 BP+OSD，三点各 1024 shots；以原文每逻辑位每轮错误率比较，神经方法三点均低于传统方法。
+当前状态：**作者工程部分已运行**。BB72 的作者神经模型与传统 BP+OSD 在 14 个噪声点各完成 1,024 shots。BP+OSD 在 p=0.0075 另按原表 80,000 shots 重跑，每逻辑位每轮错误率差 +0.04346272 个百分点。
 
 运行记录：
 
 - [作者 BB72 + BP/OSD](results/graphqec-20261027-r2/metrics.json)：3 个噪声点各 128 shots；p=0.005 时逻辑块错误 19/128。 限制：历史小样本 BP+OSD 运行；后续神经与传统解码对照见 qec-graphqec-comparison，历史数值保持原样。
 - [GraphQEC 作者神经网络与 BP+OSD 对照](results/graphqec-comparison-20261102/metrics.json)：BB72、5 轮，三点各 1024 shots；按作者每逻辑位每轮错误率公式从整数计数重算，三点神经方法均优于 BP+OSD。 限制：CPU 递推移植，未与 CUDA 对照；样本未达作者停止预算，ZX/Z 非配对。不是整篇复现。
+- [GraphQEC 的 BB72 高噪声点按发布样本量重跑 BP+OSD](results/graphqec-bposd-budget-20261211/metrics.json)：BB72、5 轮、p=0.0075 共 80,000 个 shots，每逻辑位每轮错误率作者为 3.59431607%，本次为 3.63777879%，差 +0.04346272 个百分点。 限制：用作者种子固定样本量，未重建跨进程计时停止；两版 Stim、ldpc 不同。作者仅发布聚合计数，无法进行配对比较。
 
 可复用源码：
 
@@ -106,7 +108,7 @@
 
 可实现部分：作者模型、权重、电路及 BP+OSD；CPU 推理移植和原公式对照见 directions/qec/GRAPHQEC_COMPARISON.md。
 
-缺少的条件：仅覆盖 BB72、5 轮及 p=0.003/0.005/0.0075，未达到作者错误数停止预算、全噪声网格和多码族。使用 FLA CPU 递推移植，未做 CUDA 数值对照；未重训。
+缺少的条件：80,000 个 shots 覆盖一个 BB72 基线点，未重建作者按失败数及分布式时间同步的停止过程。其余点仍为小样本，其他码族、原预算训练和 CPU 移植与 CUDA 数值对照未完成。
 
 比较方式与限制：surface/color/QLDPC 分开记录逻辑错误率和批次延迟，不能跨噪声模型直接排名。
 
@@ -241,3 +243,147 @@
 - [published 2025-06-24; updated 2025-06-25; ZIP MD5 4c45c542b63a9bbcda7f2fbd85577eb8](https://zenodo.org/records/15685795)：SurfaceCodeAnalysis.ipynb cells 3、13–23、25–27、ML_decoder、Data；原权重推理、汇总及 Fig. 2d/2e 绘图已执行
 - [Stim 1.16.0; accessed 2026-11-01](https://github.com/quantumlib/Stim/blob/v1.16.0/src/stim/gen/gen_surface_code.cc)：表面码生成器；复用无噪声 rotated_memory_z 的门序、detector、observable，论文噪声由本地包装插入
 - [arXiv:2207.06431v1; Nature 614, 676–681 (2023), DOI 10.1038/s41586-022-05434-1](https://arxiv.org/html/2207.06431v1)：ED8a ref. 131 的 Fig. S11；仅参考邻接次序和末端测量，不采用完整 Google ZXXZ/CZ+H 模型
+
+## Unitary fault-tolerant encoding of Pauli states in surface codes
+
+[论文](https://doi.org/10.1038/s41534-026-01362-4) · `arxiv:2601.05113`
+
+平台：旋转和非旋转表面码，码距 3、5、7、9、11，电路级噪声下制备逻辑零态。材料：正文摘录。收录：参考库。角色：method。
+
+当前状态：**作者工程部分已运行**。用作者 450 条 Z 态电路采样 14.1 亿次。表 1 的 30 种设计逐项相符。图 5 的 370 个可读点有 306 个在预设容限内，UE 与 ME 可成对比较的 111 组均为 UE 错误率更低。
+
+运行记录：
+
+- [Colmenarez 等表 1 与图 5 的表面码逻辑零态制备](results/colmenarez-fig5-20261213/metrics.json)：用作者 450 条 Z 态电路采样 14.1 亿次。表 1 的 30 种设计逐项相符。图 5 的 370 个可读点有 306 个在预设容限内，UE 与 ME 可成对比较的 111 组均为 UE 错误率更低。 限制：旋转 UEA 有 63/67 超差，非旋转 UEA 有 1/66 超差。桥接位加噪和独立重采仅作诊断。未确认作图电路版本、逐点次数和误差棒含义，未跑补图 S4 的加态。
+
+可复用源码：
+
+- [Surface code encodings](https://zenodo.org/records/18014961)（作者源码；许可：CC-BY-4.0）：原包的 noisy_circuits、clean_circuits 以及 plot_main.py 的错误率计算方法。
+- [Stim](https://github.com/quantumlib/Stim)（可借用工具；许可：Apache-2.0）：采样检测事件和可观测量，构建检测器错误模型。
+- [PyMatching](https://github.com/oscarhiggott/PyMatching)（可借用工具；许可：Apache-2.0）：沿用作者方法，以未分解的检测器错误模型批量解码。
+
+可实现部分：Zenodo v1 的 ME、UE 和 UEA 电路，Stim 采样和 PyMatching 解码方法。预印本的矢量源图可与正式版标记逐点核对。
+
+缺少的条件：旋转 UEA 有 63/67 超差，非旋转 UEA 有 1/66 超差。桥接位加噪和独立重采仅作诊断。未确认作图电路版本、逐点次数和误差棒含义，未跑补图 S4 的加态。
+
+比较方式与限制：表 1 只计含 CX 的层。非旋转 d = 5 的 UE 按表和原件为 52 个门，正文写 44。图 5 按布局、方案、码距与错误率比较，合并共享的 ME，未读到的点留空。
+
+来源与版本：
+
+- [npj Quantum Information 12, 159 (2026)](https://www.nature.com/articles/s41534-026-01362-4.pdf)：第 4–7 页式 (1)–(3)、图 3–5、表 1 和数据声明
+- [arXiv:2601.05113 源包，2026-12-13 取得](https://arxiv.org/src/2601.05113)：main.tex 及 fig-5-zero-new.pdf 的逻辑零态曲线和误差棒
+- [Colmenarez 等正式版补充材料](https://static-content.springer.com/esm/art%3A10.1038%2Fs41534-026-01362-4/MediaObjects/41534_2026_1362_MOESM1_ESM.pdf)：图 S4 为加态，另查补充材料有无逐点采样次数
+- [Zenodo v1，2025-12-20，CC BY 4.0](https://doi.org/10.5281/zenodo.18014961)：surface_code_encodings.zip 内 Z 态的全部噪声和无噪声电路及 plot_main.py 第 69–143 行
+- [互联网档案馆 2026-12-08 快照](https://web.archive.org/web/20261208172153id_/https://zenodo.org/records/18014961/files/surface_code_encodings.zip)：原始压缩包。大小和 MD5 与 https://web.archive.org/web/20261208172152/https://zenodo.org/records/18014961 的 Zenodo 记录一致
+
+## Agentic AI for Discovering Fault-Tolerant Quantum Circuits
+
+[论文](https://arxiv.org/abs/2611.18504) · `arxiv:2611.18504`
+
+平台：全连接 Clifford 电路上的五比特完美码、Steane 码、Reed–Muller 码、色码、表面码和 144 比特 gross 码，立方体连线的八比特码，以及原生近邻布局的旋转表面码。材料：正文摘录。收录：参考库。角色：method。
+
+当前状态：**参考实现已运行**。v1 表 III 双向转换、表 I 四条制备基线、表 II 三条立方码基线，以及 v2 逻辑 H 和两条 Zen 基线均符合原表。按公开原件修正 ME 后，三项二阶偏差归零。ME 读出后用软件跟踪纠正时，原生表面码 11 行数值全部吻合。显式执行条件 Z 时，四条 ME 均多一层。另核对 gross 码附录的物理态和全部表列数值，一至六阶静默超重数均为零。原表标作 010101000000，在 Bravyi 等表 7 的基下读作 010010000011。
+
+运行记录：
+
+- [Lahiri 与 Marquardt 第一版表 III 的双向码转换](results/lahiri-code-switch-20261211-r2/metrics.json)：两方向共 14 项与原文相同。正向深度 20、双比特门 40 个，反向深度 4、双比特门 22 个。图 6a 的错误门序在原位置重现一个静默单故障。 限制：覆盖两条给定电路和论文的单故障模型。整篇的其他电路与大语言模型搜索未在本轮重跑。
+- [Lahiri 第一版表 I 引用的三条 Zen 逻辑零态制备基线](results/lahiri-state-preparation-20261211-r2/metrics.json)：7、19、25 比特电路在原表精度下逐项一致。深度 8、18、16，herald 为 1.33、12.53、10.93。距离 5 的两条电路合计枚举 775,677 对双故障，静默超重数为 0。 限制：覆盖三个指定文件和原文的故障模型，未重训 Zen 的强化学习算法，也未重跑 Lahiri 的候选搜索。
+- [Lahiri 表 I 引用的 Goto 七比特制备基线](results/lahiri-goto-preparation-20261211/metrics.json)：按 Goto 图 1c 的门序和 Methods 的目标态，重现深度 7、双比特门 11、herald 2.53、waste 7.00。199 种单故障中，静默超重数为 0。 限制：按 Lahiri 的评分计算距离 3 所需的单故障。Goto 原论文在另一噪声模型下的逻辑门错误率属于不同目标。
+- [Lahiri 表 II 引用的三条立方码逻辑 Hadamard 电路](results/lahiri-cube-hadamard-20261213-r2/metrics.json)：三条电路各七项与原表一致，不可解码代价分别为 32.33、42.93、54.47。逐个注入 1,002 种单故障，静默逻辑错误均为零。 限制：本次复现 Kuehnke 图 3 的三条已发表基线。表 II 中作者新发现的三条电路及生成候选电路的语言模型搜索仍待复现。
+- [Lahiri 与 Marquardt 第二版表 II 的 Reed–Muller 逻辑 H](results/lahiri-rm-hadamard-20261213/metrics.json)：两辅助比特电路的 64 种理想分支都实现逻辑 H。819 种单故障中无静默超重，不可解码代价 0.00，深度 37，双比特门 46 个，逐项符合原表。 限制：只检验第二版图 6 给出的两辅助比特程序，未重跑语言模型搜索。
+- [Lahiri 第二版表 I 引用的 Zen 五比特和十九比特制备电路](results/lahiri-zen-v2-20261213-r2/metrics.json)：按 Zen 附录 M 和 S 的门序，两行逐项相同。五比特逻辑一态的 waste 为 14.67，十九比特逻辑零态的 384,727 对双故障中无静默超重。 限制：同为 12 个双比特门的仓库电路 waste 为 16.80，门序与附录不同。第一版十九比特的四辅助位电路另列。
+- [Lahiri 表 I 原生表面码的作者电路和初次基线重建](results/lahiri-surface-20261213-r3/metrics.json)：作者电路深度依次为 6、7、7、7，各自检到一至四阶均无静默超重。初次重建的三条 UEA 和码距 3 的 ME 数值吻合。码距 5、7、9 的 ME 二阶静默数分别多 5,248、25,664、78,464。 限制：码距 7 的完整数据取自第一版。初次重建在数据位做 H，即使各检查独立换序仍至少多 4,480、23,744、74,880 对。改在辅助位做 H 并反转 CX 后有四种顺序符合二阶数，后续由原文件确定具体门序。
+- [Lahiri 表 I 与 Colmenárez Gómez 公开的七条 ME、UEA 原始电路](results/lahiri-surface-sources-20261213/metrics.json)：四条 ME 均在辅助位做 H，按本地 3201 顺序控制 CX。码距 5、7、9 的二阶静默数为 19,936、107,904、345,312，三项差值均为 0。末端用软件跟踪纠正时，七条基线逐项符合原表。 限制：码距 7 取第一版原值，其余取第二版。原件没有显式条件 Z，本地按实际读出顺序补入纠正。软件跟踪为 7 层，显式执行为 8 层，比原表多 1 层。尚未确认 Lahiri 的导入规则，未重跑搜索。
+- [Lahiri 表 I 的 144 比特 gross 码逻辑态制备](results/lahiri-gross-20261213/metrics.json)：附录指定物理态在全部理想分支上成立。一至六阶静默超重数均为 0，深度 15，双比特门 828，herald 为 105.60，waste 为 0.00，均符合原表。 限制：原表将 30 处翻转标作 010101000000。按 Bravyi 等表 7 的逻辑基读到 010010000011。未取得作者完整逻辑算符，未重跑搜索。
+
+可复用源码：
+
+- [Stim](https://github.com/quantumlib/Stim)（可借用工具；许可：Apache-2.0）：按作者程序和被引电路模拟态制备、逻辑门与码转换，检查理想输出、辅助读出和故障传播。
+
+可实现部分：v2 第 18–21 页的原生表面码多码距制备、Reed–Muller 逻辑 H 和 144 比特 gross 码制备程序。v1 图 3b 和附录 D.4 的双向转换电路。基线取自 Goto、Zen、Colmenarez 的论文和 Zen、Kuehnke 的公开实现，以及 Colmenárez Gómez 在 Zenodo 发布的四条 ME 和三条 UEA 原始电路。
+
+缺少的条件：未取得完整搜索器与验证器，缺原始提示及反馈格式、工具限额、岛数、冷启动轮数、各档调度和迁移周期。图 3a、4 只重读作者结果，未重跑语言模型搜索。部分全连接制备、六边形布局和立方码新电路缺逐门清单。未取得作者的 gross 码完整逻辑算符，不能独立确认表 I 的位串标注。ME 原件无显式条件 Z，Lahiri 与 Marquardt 导入时如何处理末端纠正仍不确定。
+
+比较方式与限制：按版本保留表 I 两条不同的十九比特基线。原生表面码用 v2 程序，码距 7 的具体数值取自 v1 表 I。整数逐项比较，代价按两位小数比较。v1 图 6a 是转换失败的反例，v2 图 6 是逻辑 H。分开原始电路的制备和验证，按 MX 次序补入本地纠正，分别计算软件记录和显式条件 Z 的深度。用 v2 图 5 与表 III 核对显式反馈计时。gross 码分别对照附录 flip 指定的物理态和 Bravyi 等表 7 逻辑基下的读数。
+
+来源与版本：
+
+- [arXiv:2611.18504v2](https://arxiv.org/pdf/2611.18504v2)：第 3–5 页条件门、并行压缩与选优，第 6–10 页表 I–III 和模型档位，第 11–12 页图 3–4 的工具和模型对照，附录 B、D 的验证、搜索、提示和四个程序，图 5–6 的电路及第 21–22 页图 7–8 的搜索笔记
+- [arXiv v2 源包](https://arxiv.org/src/2611.18504v2)：表 I、II 和附录中原生表面码、两辅助比特 Reed–Muller 逻辑 H 和 gross 码制备的 build_circuit 程序，Figures 下的 storm_trajectory_ablation.pdf、tiers_small.pdf 和 circuit_storm.pdf，New_arxiv4.tex 中的笔记原文
+- [arXiv:2308.07915v2](https://arxiv.org/pdf/2308.07915v2)：Bravyi 等表 3、式 (16) 与表 7，gross 码的校验矩阵与十二对逻辑算符
+- [arXiv:2611.18504v1](https://arxiv.org/pdf/2611.18504v1)：第 6 页表 I、第 8 页表 II、第 10 页表 III，式 (1)、第 9 页图 3、第 11 页图 4、图 5、6a 与附录 B、D.4
+- [arXiv v1 源包](https://arxiv.org/src/2611.18504v1)：表 I、II 的逐行参考值、两张矢量线路图、Figures/storm_trajectory.pdf 的线性刻度搜索轨迹与附录 D.4 的 build_circuit
+- [arXiv:2505.20261v2](https://arxiv.org/pdf/2505.20261v2#page=7)：Kuehnke 等人图 3(a–c)，八比特立方码的三个逻辑 Hadamard 操作
+- [2acfa82598e8d6c2ba1f60975aca60cf03d3114d](https://github.com/erkue/htlogicalgates/tree/2acfa82598e8d6c2ba1f60975aca60cf03d3114d)：examples 中图 3 的三个电路文件，src/htlogicalgates/resources 下的码定义与连接图
+- [849341f5d7cf9051a721f5beb3bb4a6618e43e2a](https://github.com/remmyzen/rlftqc/tree/849341f5d7cf9051a721f5beb3bb4a6618e43e2a/circuits)：v1 表 I 的 7_3、19_4_0、25_0_1，以及与附录 M 对照的五比特 5_3_5.stim
+- [Phys. Rev. X 15, 041012 (2025)](https://doi.org/10.1103/gqpr-dgz7)：Zen 等表 III 的目标生成子与逻辑 Z，附录 M 第二条、附录 S 的制备电路和图 9a 的测量编码门序
+- [Scientific Reports 6, 19578 (2016)](https://doi.org/10.1038/srep19578)：Goto 的 Methods，七比特码的稳定子与逻辑算符
+- [Scientific Reports 6, 19578 (2016)](https://www.nature.com/articles/srep19578/figures/1)：图 1c，八条线上的制备与验证顺序
+- [npj Quantum Information (2026)](https://doi.org/10.1038/s41534-026-01362-4)：Colmenarez 等第 3 页的稳定子符号约定、图 2 和图 3 的幺正编码、第 6 页表 1 的门数与深度、第 7 页数据来源
+- [Colmenarez 等正式版补充材料](https://static-content.springer.com/esm/art%3A10.1038%2Fs41534-026-01362-4/MediaObjects/41534_2026_1362_MOESM1_ESM.pdf)：图 S1–S5。图 S4 含逻辑加态的 ME 错误率曲线，未给出逻辑零态 ME 的逐门电路和反馈计时
+- [Zenodo v1，2025-12-20，CC BY 4.0](https://doi.org/10.5281/zenodo.18014961)：Colmenárez Gómez 发布的 surface_code_encodings.zip，clean_circuits/rotated_surface_code 下的 measurement_encoding/Z 和 unitary_encoding_with_ancilla/Z
+- [互联网档案馆 2026-12-08 快照](https://web.archive.org/web/20261208172153id_/https://zenodo.org/records/18014961/files/surface_code_encodings.zip)：原始压缩包。大小和 MD5 与 https://web.archive.org/web/20261208172152/https://zenodo.org/records/18014961 的 Zenodo 记录一致
+
+## Quantum Circuit Discovery for Fault-Tolerant Logical State Preparation with Reinforcement Learning
+
+[论文](https://doi.org/10.1103/gqpr-dgz7) · `arxiv:2402.17761`
+
+平台：二维网格 Surface-17 与全连接 Clifford 电路。距离 3 的五种码，以及距离 5 的 17 和 19 比特色码、25 比特表面码。。材料：正文摘录。收录：参考库。角色：method。
+
+当前状态：**作者工程部分已运行**。表 I 的 20 组资源全部吻合，四项 Shor 态的容错结论依赖逻辑轴约定。图 13b 的 52 个可辨点与六条曲线的低噪声阶数均达到标准。图 13a 的 25 比特电路比图中标注少 1 个 CX。Steane 联合搜索的十次标准预算训练中，7 条探索门序达到原表资源用量，按作者最终选取规则入选 0/10。图 9b 的二次幂与两法排序复现，稳定子测量 20/20 点、flag 法 13/20 点达标，倍率为 4.302 对原文约 5。图 6 的七比特 Steane 码五条曲线全部 100 点达标，同等门数下强化学习电路较 Goto 略有改善。五比特码的 94 个可辨点全部达标，另 6 个基线点被遮挡。两种验证电路均有二阶低噪声标度。图 21 五比特逻辑 1 态的两种连通性共 75 个可辨点达标。网格多 4 个双比特门，20 个噪声点的条件逻辑错误率相对升幅为 1.95% 至 48.58%。图 21 七比特逻辑零态的两种布局共 54 个可辨值达标，另 26 个遮挡。仿真中网格条件逻辑错误率在低噪声 13 点较低，在高噪声 7 点较高。
+
+运行记录：
+
+- [Zen 图 21 七比特 Steane 逻辑零态在两种布局下的制备性能](results/zen-steane-connectivity-20261213/metrics.json)：图 21a 接受率 24/24 个可辨点、图 21b 条件逻辑错误率 30/30 个可辨点达标。两种布局的低噪声幂次均约为 2。网格在 20 个噪声点的接受率均低于全连接。 限制：26 个指标值因遮挡无法从原图读出。条件逻辑错误率能成对读取的 10 点中，6 个较低噪声点的布局排序与仿真相反。此次使用论文已发表的电路，独立搜索另列。
+- [Zen 图 21 的五比特逻辑 1 态在两种连通性下的性能](results/zen-five-connectivity-20261212/metrics.json)：图 21a 接受率 35/35 个可辨点、图 21b 条件逻辑错误率 40/40 点达标。网格比全连接多 4 个双比特门，低噪声下两者的逻辑错误率均呈二阶。p ≈ 0.05135 时网格比全连接的条件错误率高 2.152 个百分点，原图约高 2.263。 限制：网格接受率有 5 个标记无法可靠分辨。附录所述约 25% 的增幅缺少噪声区间与平均方式。本项比较图 8b、8d 指定电路的性能，独立训练搜索另计。
+- [Zen 等人图 6 的五比特逻辑负态制备与验证](results/zen-five-verification-20261211/metrics.json)：强化学习与 Chao–Reichardt 的两条接受率和两条条件逻辑错误率曲线共 80/80 点达标，无验证基线可辨的 14/14 点达标。20 点中强化学习电路的接受率均较高，前 17 点的条件错误率略高，最后 3 点较低。 限制：无验证基线有 6 个高噪声标记被遮挡。使用五比特码的唯一单比特最小重量恢复。比较的是作者已选电路的性能，交点只能从仿真估计。
+- [Zen 等人图 6 的七比特 Steane 制备与验证](results/zen-steane-verification-20261211/metrics.json)：图 6c 接受率 40/40 点、图 6d 条件逻辑错误率 60/60 点达标。使用同样的 11 个 CX 和一个报警位，强化学习电路较 Goto 接受率略高且条件错误率略低。两种验证电路均为二阶，无验证为一阶。 限制：图面读数有重叠，作者未公开逐项解码表。使用七比特码的最小重量恢复。范围为已选电路的性能，图中的五比特码与独立电路搜索另计。
+- [Zen 等人图 9b 的二维 Surface-17 容错制备](results/zen-surface17-20261211/metrics.json)：两法的误差均随门错误率的平方下降，flag 法在全部 20 点优于稳定子测量。稳定子法 20/20 点、flag 法 13/20 点达到原图精度。低噪声错误率比为 4.302，原文约 5，差 −0.698。 限制：图 9 实际使用的逐项解码表缺失。七个 flag 超差点均偏高，按接受数与最佳解码下界排查后原因仍未确定。本项评估已发表电路。
+- [Zen 等人图 13 的距离 5 逻辑零态制备](results/zen-distance5-20261211/metrics.json)：图 13b 中 52 个可辨点均在预定容差内，六条曲线的低噪声阶数与原文相同。图 13a 的 25 比特电路为 54 个 CX，较图中标注的 55 个少 1 个。 限制：原图其余 8 个散点遮挡，作者的逐项解码表未取得。附录电路与图 13a 的一门差异待查。强化学习搜索、训练预算和其余任务尚待复现。
+- [Zen 等人表 I 的距离 3 逻辑态制备](results/zen-table1-20261211/metrics.json)：附录 M 的两种方法、十个目标态均重现表 I 的双比特门数和报警辅助比特数。按表 I 同页定义，16/20 项同时通过理想态和单故障检查。采用第 IV 节的 Shor 例外，20/20 项通过，4,557 个故障中有害的 864 个均触发报警。 限制：Shor 的四项依赖原文两处不同的逻辑轴定义。此项重放作者选定的电路；Steane 联合搜索的独立重训另见 qec-zen-steane-search。
+- [Zen 表 I 的全连接 Steane 逻辑零态独立电路搜索](results/zen-steane-search-20261211/ppo.json)：从空电路训练十个 PPO 智能体，标准预算共 1,000 万步。95 条提前结束的门序全部通过容错检查，7 条与表 I 同为 11 个双比特门、1 个报警辅助位。按作者的最终选取规则入选 0/10。 限制：使用附录 B 的标准预算并修正发布版故障映射和分母。原表该格的实际训练配置及逐种子成功率尚缺。训练中出现的电路仅作诊断。
+
+可复用源码：
+
+- [Zen 等的容错逻辑态制备强化学习实现](https://github.com/remmyzen/rlftqc/tree/849341f5d7cf9051a721f5beb3bb4a6618e43e2a)（作者源码；许可：MIT）：逐线比较公开候选电路与正式版附录 M、S 的门序，并确认公开的联合 Surface-17 候选为全连接布局，核对作者的错误重量计分。 Steane 联合搜索复用该提交的 PPO、Clifford 环境和选取规则。
+- [Stim](https://github.com/quantumlib/Stim)（可借用工具；许可：Apache-2.0）：检查带符号的理想态，对表 I 电路逐门插错，并独立抽样核对图 6、图 9b、图 13 和图 21 的联合概率传播。
+
+可实现部分：按附录 M、S 取电路，与作者发布的 Stim 文件核对。距离 3 电路可用表 III 带符号的目标态检查无故障输出，按第 V.A 节对每个门后故障计分。 对策略搜索可沿用作者 PPO，先用附录电路逐门对照环境得分，再从空电路训练、独立枚举候选的单门故障。
+
+缺少的条件：第 IV 节和表 I 同页对 Shor 逻辑轴的定义冲突。图 13b 有 8 个散点遮挡，作者的逐项解码表未取得。附录电路与图 13a 的一门差异待查。Steane 联合搜索使用附录 B 标准预算，原表这一格的实际预算、逐种子成功率及最终权重缺失。其他态和连通布局的策略搜索尚待复现。图 9 的固定解码表未取得。图 6 的 Steane 码采用唯一的最小重量单 X 恢复，作者未公开该表的逐项内容。五比特码无验证基线的最后 6 个标记重叠，未找到原始作图数组。图 21a 的五比特码网格接受率有 5 个标记难以辨认，附录 O 未交代约 25% 所用的噪声点或平均方式。图 21 七比特结果有 26 个指标值被遮挡，未取得原始作图数组和拟合区间。
+
+比较方式与限制：表 I 的 20 组资源全部吻合。按表 I 同页定义，16/20 项通过理想态与容错检查，采用第 IV 节的 Shor 例外则为 20/20。图 13b 中 52 个可辨点均在预定容差内，六条曲线的低噪声阶数与原文相同。图 13a 的 25 比特电路为 54 个 CX，较图中标注的 55 个少 1 个。Steane 联合搜索从空电路训练时找到 7 条通过容错检查的电路，各用 11 个双比特门和 1 个报警辅助位，与原表差值均为 0。按作者规则从最终策略生成电路，入选 0/10，最终资源差值无法计算。图 9b 的稳定子测量和 flag 法各有 20/20、13/20 点达到精度，低噪声错误率比 4.302，原文约 5，差 −0.698。图 6 的 Steane 接受率 40/40 点、条件逻辑错误率 60/60 点达到预定精度。p ≈ 0.094 时强化学习相对 Goto 的接受率优势原图约 1.81 个百分点，本次 1.74，条件错误率降幅原图约 0.40 个百分点，本次 0.23。图 6 的五比特码 94/94 个可辨点达标。p ≈ 0.05135 时强化学习相对手工电路的接受率优势原图约 18.65 个百分点，本次 18.63，条件错误率代价原图约 0.162 个百分点，本次 0.138。图 21 五比特码 75/75 个可辨点达标。p ≈ 0.05135 时网格的条件错误率较全连接高 2.152 个百分点，原图约高 2.263。图 8b、8d 双比特门数为 12、16，相差 4，与正文一致，附录 O 写多 5 个。图 21 七比特电路的接受率 24/24、条件逻辑错误率 30/30 个可辨点达标，两种布局均有二阶低噪声标度。网格在全部 20 点的接受率较低。条件逻辑错误率在 10 个原图可成对读取的点中有 6 个低噪声点的排序与仿真相反。
+
+来源与版本：
+
+- [Phys. Rev. X 15, 041012 (2025)](https://journals.aps.org/prx/pdf/10.1103/gqpr-dgz7)：第 II、IV、V.A、V.B、VI.B.1 节，式 (1)、(3)，表 I、III，图 6、8a–8e、9、13，附录 B、L、M、O（图 21a、21b）、P、S
+- [arXiv:1705.02329](https://arxiv.org/pdf/1705.02329#page=7)：Chao 与 Reichardt 图 10a，Zen 图 6 五比特码的手工验证基线
+- [849341f5d7cf9051a721f5beb3bb4a6618e43e2a](https://github.com/remmyzen/rlftqc/tree/849341f5d7cf9051a721f5beb3bb4a6618e43e2a)：circuits/distance-5、verification-circuit-synthesis 和 integrated-ft-logical-state-preparation/fully-connected 中的候选电路；rlftqc/agents.py、ft_logical_state_preparation.py 和 envs/ft_logical_state_preparation_env.py
+
+## Universal quantum computation with ideal Clifford gates and noisy ancillas
+
+[论文](https://doi.org/10.1103/PhysRevA.71.022316) · `arxiv:quant-ph/0403025`
+
+平台：理想 Clifford 操作与独立同分布的含噪辅助态。材料：正文摘录。收录：参考库。角色：method。
+
+当前状态：**论文复现已核对**。按预印本 v2 独立仿真两套主协议。T 型五进一和 H 型十五进一的输入错误率阈值分别为 17.2673% 和 14.1480%。
+
+运行记录：
+
+- [Bravyi 与 Kitaev 图 2、图 3 的魔态蒸馏](results/bravyi-kitaev-20261213/metrics.json)：三条曲线共 300 个顶点和两条基线共 200 个顶点均在原图取整范围内。四条公式各 100 点的最大绝对差为 7.77×10⁻¹⁶。 限制：仅限理想 Clifford 操作与独立输入。第 3 页 H 型极化约 0.718，用未舍入的阈值换算为 0.717039。
+
+可复用源码：
+
+- [T-type-distillation](https://github.com/Naohnakazawa/T-type-distillation/blob/3c0ec959ab0f3f96a5613165d327f2e4ac138bb2/five_qubits_code_T_type_distillation.py)（独立示例；许可：Apache-2.0）：对照五比特码的四个稳定子与量子位次序。
+- [magic-state-distillation-15to1](https://github.com/vishal1601-2005/magic-state-distillation-15to1/blob/ac1bda16bf4196f5769e8fb9fce3b1ba0780dab8/magic15/distill.py)（独立示例；许可：该提交未见明确许可）：调用 undetected_patterns 和 exact_round，核对接受串、逻辑错误和单轮概率。
+
+可实现部分：按原文构造投影与解码，枚举每个输入串。用同版源包内的三条折线和两条对角线核对结果。
+
+缺少的条件：两套主协议的仿真条件齐全。未确认作者代码。结尾提及的 11、17 比特码缺少具体构造，未计入。
+
+比较方式与限制：各协议与自身不蒸馏的输入比较，分别核对成功率和成功后的错误率。仅限理想 Clifford 操作与独立输入。第 3 页 H 型极化约 0.718，用未舍入的阈值换算为 0.717039。
+
+来源与版本：
+
+- [arXiv:quant-ph/0403025v2，2004-12-16](https://arxiv.org/pdf/quant-ph/0403025v2)：第 3 页定理 2、3，第 V、VI 节图 2、图 3 与单轮公式，第 VII 节结论
+- [arXiv v2 源包](https://arxiv.org/src/quant-ph/0403025v2)：final.tex 及 graph1.eps、graph2.eps、Fig3.eps 的原始坐标

@@ -1,0 +1,259 @@
+{
+  "scope": "ED8a matching-graph diagnostic at d=3/5/7/9 endpoints; 400000 independent shots per new point",
+  "command": [
+    "scripts/diagnose_neutral_atom_matching_grid.py",
+    "--results",
+    "results/neutral-atom-rounds-20261101",
+    "--diagnostics",
+    "results/neutral-atom-rounds-20261101/intermediates",
+    "--output",
+    "results/neutral-atom-rounds-20261101/intermediates/matching-grid-20261102",
+    "--shots",
+    "400000",
+    "--batch",
+    "100000"
+  ],
+  "versions": {
+    "stim": "1.16.0",
+    "pymatching": "2.4.0",
+    "numpy": "1.26.4"
+  },
+  "script_sha256": "7e499c1fcef73b2ab96ba106f44d529da71e7cbb55b3c88f4e948964bfae1f3f",
+  "parent_metrics_sha256": "248b5df0922d13ee0a43380e4bd38a5b570ca2144e5ecd5c5b95626e2634bfd8",
+  "reused_diagnostic_points": 6,
+  "new_diagnostic_noisy_shots": 1600000,
+  "points": {
+    "d7-r4": {
+      "shots": 400000,
+      "seed": 2026110904,
+      "standard": {
+        "shots": 400000,
+        "errors": 2731,
+        "rounds": 4
+      },
+      "undecomposed": {
+        "shots": 400000,
+        "errors": 2835,
+        "rounds": 4
+      }
+    },
+    "d7-r20": {
+      "shots": 400000,
+      "seed": 2026110920,
+      "standard": {
+        "shots": 400000,
+        "errors": 20436,
+        "rounds": 20
+      },
+      "undecomposed": {
+        "shots": 400000,
+        "errors": 21937,
+        "rounds": 20
+      }
+    },
+    "d9-r4": {
+      "shots": 400000,
+      "seed": 2026111104,
+      "standard": {
+        "shots": 400000,
+        "errors": 1384,
+        "rounds": 4
+      },
+      "undecomposed": {
+        "shots": 400000,
+        "errors": 1497,
+        "rounds": 4
+      }
+    },
+    "d9-r20": {
+      "shots": 400000,
+      "seed": 2026111120,
+      "standard": {
+        "shots": 400000,
+        "errors": 12929,
+        "rounds": 20
+      },
+      "undecomposed": {
+        "shots": 400000,
+        "errors": 13776,
+        "rounds": 20
+      }
+    }
+  },
+  "rows": [
+    {
+      "distance": 7,
+      "rounds": 4,
+      "shots": 400000,
+      "seed": 2026110904,
+      "standard_errors": 2731,
+      "undecomposed_errors": 2835,
+      "changed_predictions": 1476,
+      "standard_lepr": 0.001715685547008583,
+      "undecomposed_lepr": 0.0017813722704138482
+    },
+    {
+      "distance": 7,
+      "rounds": 20,
+      "shots": 400000,
+      "seed": 2026110920,
+      "standard_errors": 20436,
+      "undecomposed_errors": 21937,
+      "changed_predictions": 11675,
+      "standard_lepr": 0.002687393836633997,
+      "undecomposed_lepr": 0.002896078856249042
+    },
+    {
+      "distance": 9,
+      "rounds": 4,
+      "shots": 400000,
+      "seed": 2026111104,
+      "standard_errors": 1384,
+      "undecomposed_errors": 1497,
+      "changed_predictions": 719,
+      "standard_lepr": 0.0008672537793374419,
+      "undecomposed_lepr": 0.0009382627083303432
+    },
+    {
+      "distance": 9,
+      "rounds": 20,
+      "shots": 400000,
+      "seed": 2026111120,
+      "standard_errors": 12929,
+      "undecomposed_errors": 13776,
+      "changed_predictions": 7163,
+      "standard_lepr": 0.0016679403377306001,
+      "undecomposed_lepr": 0.0017809984008965295
+    }
+  ],
+  "ratios": {
+    "d3/d5": {
+      "standard": {
+        "r4": {
+          "ratio": 1.7728791632113914,
+          "standard_error": 0.0857870499670638,
+          "lower": 1.6047365452759463,
+          "upper": 1.9410217811468364
+        },
+        "r20": {
+          "ratio": 1.5092408378322895,
+          "standard_error": 0.03207278398317898,
+          "lower": 1.4463781812252587,
+          "upper": 1.5721034944393202
+        },
+        "decrease": {
+          "value": 0.14870631391569167,
+          "standard_error": 0.04499031992726014,
+          "lower": 0.060525286858261806,
+          "upper": 0.23688734097312153
+        }
+      },
+      "undecomposed": {
+        "r4": {
+          "ratio": 2.097392889111435,
+          "standard_error": 0.09720817521357232,
+          "lower": 1.906864865692833,
+          "upper": 2.2879209125300366
+        },
+        "r20": {
+          "ratio": 2.0720146324872197,
+          "standard_error": 0.04100862915052461,
+          "lower": 1.9916377193521915,
+          "upper": 2.152391545622248
+        },
+        "decrease": {
+          "value": 0.012099905914607523,
+          "standard_error": 0.049786324369730114,
+          "lower": -0.0854812898500635,
+          "upper": 0.10968110167927854
+        }
+      }
+    },
+    "d5/d7": {
+      "standard": {
+        "r4": {
+          "ratio": 1.9903554393382417,
+          "standard_error": 0.08577325697772646,
+          "lower": 1.8222398556618977,
+          "upper": 2.1584710230145854
+        },
+        "r20": {
+          "ratio": 1.696046751143303,
+          "standard_error": 0.029998702840093323,
+          "lower": 1.6372492935767202,
+          "upper": 1.7548442087098859
+        },
+        "decrease": {
+          "value": 0.14786740216249572,
+          "standard_error": 0.03969489379349866,
+          "lower": 0.07006541032723836,
+          "upper": 0.2256693939977531
+        }
+      },
+      "undecomposed": {
+        "r4": {
+          "ratio": 1.9771498074177984,
+          "standard_error": 0.08386337727219303,
+          "lower": 1.8127775879643,
+          "upper": 2.141522026871297
+        },
+        "r20": {
+          "ratio": 1.7087994498972516,
+          "standard_error": 0.029233212293496003,
+          "lower": 1.6515023538019995,
+          "upper": 1.7660965459925038
+        },
+        "decrease": {
+          "value": 0.1357258597774229,
+          "standard_error": 0.039528685735128515,
+          "lower": 0.05824963573657102,
+          "upper": 0.2132020838182748
+        }
+      }
+    },
+    "d7/d9": {
+      "standard": {
+        "r4": {
+          "ratio": 1.9782969966637904,
+          "standard_error": 0.06535111829666075,
+          "lower": 1.8502088048023353,
+          "upper": 2.1063851885252456
+        },
+        "r20": {
+          "ratio": 1.6112050148571055,
+          "standard_error": 0.018460111450609305,
+          "lower": 1.5750231964139114,
+          "upper": 1.6473868333002997
+        },
+        "decrease": {
+          "value": 0.18555959111586917,
+          "standard_error": 0.02847651575761484,
+          "lower": 0.1297456202309441,
+          "upper": 0.24137356200079424
+        }
+      },
+      "undecomposed": {
+        "r4": {
+          "ratio": 1.8985858167419176,
+          "standard_error": 0.06073325750636366,
+          "lower": 1.779548632029445,
+          "upper": 2.0176230014543903
+        },
+        "r20": {
+          "ratio": 1.6260985157489174,
+          "standard_error": 0.018049354286333943,
+          "lower": 1.5907217813477028,
+          "upper": 1.661475250150132
+        },
+        "decrease": {
+          "value": 0.14352119276894426,
+          "standard_error": 0.029000138816415732,
+          "lower": 0.08668092068876943,
+          "upper": 0.2003614648491191
+        }
+      }
+    }
+  },
+  "elapsed_seconds": 259.89858562502195,
+  "limitations": "Independent diagnostic shots; d=3/5 reuse the earlier six-point run. Not a replacement for the formal decomposed-MWPM result, and matching the figure by a decoder known to ignore hyperedges is not evidence of the author setting."
+}

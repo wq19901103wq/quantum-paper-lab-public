@@ -28,9 +28,9 @@
 
 ## Fig. 2d 与正式论文逐项对照
 
-使用原 Notebook 从已有推理结果重画 Fig. 2d（公开版未附）
+![使用原 Notebook 从已有推理结果重画 Fig. 2d](results/neutral-atom-decoding-20261101-r2/paper-figure-2d/figure-2d.png)
 
-图沿用作者坐标与样式，纵轴为**概率/轮**；下表乘 100，以 **%/轮** 展示。小标记是 d=3 的四个象限，大标记为平均值，误差按原代码计算。数值来自 figure-2d.json（公开版未附），可用 SVG（公开版未附） 导出。
+图沿用作者坐标与样式，纵轴为**概率/轮**；下表乘 100，以 **%/轮** 展示。小标记是 d=3 的四个象限，大标记为平均值，误差按原代码计算。数值来自 [figure-2d.json](results/neutral-atom-decoding-20261101-r2/paper-figure-2d/figure-2d.json)，可用 [SVG](results/neutral-atom-decoding-20261101-r2/paper-figure-2d/figure-2d.svg) 导出。
 
 | 作者图例 | 实际计算方法 | 本地 d=5（标准误） | 本地 d=3（标准误） | 本地 d=3/d=5（标准误） | 论文/归档报告的比值 |
 | --- | --- | ---: | ---: | ---: | --- |
@@ -47,9 +47,9 @@
 
 ## Fig. 2e：丢失曲线与原代码中的细节
 
-Fig. 2e，修正 d3 MLE 区间引用，点值保持作者定义（公开版未附）
+![Fig. 2e，修正 d3 MLE 区间引用，点值保持作者定义](results/neutral-atom-decoding-20261101-r2/paper-figure-2e/figure-2e-band-corrected.png)
 
-使用全部已保存预测，执行归档 cells 3/25/26/27，没有重新推理或采样。原样图（公开版未附）、仅修区间的 SVG（公开版未附）、曲线数组（公开版未附）和设置及代表点（公开版未附）均保留。每个码距五种方法的 1001 个点均与独立累计整数错误数计算相同。
+使用全部已保存预测，执行归档 cells 3/25/26/27，没有重新推理或采样。[原样图](results/neutral-atom-decoding-20261101-r2/paper-figure-2e/figure-2e-author.png)、[仅修区间的 SVG](results/neutral-atom-decoding-20261101-r2/paper-figure-2e/figure-2e-band-corrected.svg)、[曲线数组](results/neutral-atom-decoding-20261101-r2/paper-figure-2e/curves.npz)和[设置及代表点](results/neutral-atom-decoding-20261101-r2/paper-figure-2e/figure-2e.json)均保留。每个码距五种方法的 1001 个点均与独立累计整数错误数计算相同。
 
 横轴是按丢失数排序后，**累计子集的平均丢失测量时隙比例**，分母为 121（d=5）或 41（d=3），不是丢失原子百分比或重新设定的物理噪声。下表横坐标为作者阈值网格，纵坐标为 %/轮；这里只摘取四个位置，完整曲线保留全部点。
 
@@ -80,7 +80,7 @@ MPLCONFIGDIR=/private/tmp/qec-matplotlib .venv/bin/python scripts/plot_neutral_a
 
 ## Extended Data Fig. 8a：原图与已有仿真的定量对照
 
-ED8a 模型重建：每轮错误率与相邻码距抑制比（公开版未附）
+![ED8a 模型重建：每轮错误率与相邻码距抑制比](results/neutral-atom-rounds-20261101/figure-ed8a.png)
 
 原文比较旋转 CSS 表面码的 \|0L⟩ 存储，p=0.006，d=3/5/7/9、1–20 轮，用 PyMatching 解码；主指标是相邻码距抑制比 **r=LEPR(d)/LEPR(d+2)，越大越好**。图注写四轮以上最多变化约 17%，Methods 更明确写“a roughly 17% decrease in r from 4 rounds to 20”。因此端点下降定义为 **1−r(20)/r(4)**，正值表示抑制能力变差；不能写成“改善 17%”，也不能要求每条曲线都下降 17%。这是 **Pauli 噪声下的轮数对照**，没有神经训练，也不是神经方法与 MLE 的比较。[S1]
 
@@ -98,7 +98,7 @@ ED8a 模型重建：每轮错误率与相邻码距抑制比（公开版未附）
 
 四轮整数错误数分别为 24,759、13,710、6,796、3,373，20 轮为 120,963、82,029、50,986、31,920；每项分母均为 100 万。完整 80 点、整数计数及 LEPR Wilson 95% 区间在 [metrics.json](results/neutral-atom-rounds-20261101/metrics.json)，不从图像读出高精度原论文数值。
 
-原图四轮与二十轮读数，对比已有本地曲线（公开版未附）
+![原图四轮与二十轮读数，对比已有本地曲线](results/neutral-atom-rounds-20261101/paper-comparison/comparison.png)
 
 原图来源为 [Nature ED8](https://www.nature.com/articles/s41586-025-09848-5/figures/14)，读取 panel a 的四轮、二十轮标记中心。四轮三条曲线重叠，统一保留 1.95–2.05 的保守范围；二十轮中心约为 2.06、1.71、1.63，各留 ±0.04。范围来自图像分辨率与人工读数容差，**不是作者原始数据或统计区间**。原 JPG 尺寸、坐标标定、来源、许可和文件哈希见[读图记录](references/neutral-atom-ed8a-figure-readings.json)；蓝色区间才是本地采样的逐点近似 95% 区间。
 
@@ -122,7 +122,7 @@ ED8a 模型重建：每轮错误率与相邻码距抑制比（公开版未附）
 
 比值与相对四轮变化的标准误使用独立码距/轮数样本的一阶传播，近似区间只描述本地 Monte Carlo 波动；各点共享四轮参考，**不是全曲线同时区间**，也不包含电路模型差异。原 `metrics.json` 的 `change_from_four` 为 r(n)/r(4)−1；新对照的 `local_decrease` 取其负值，不能混用正负号。
 
-端点、读图范围传播和父文件哈希保存在 [comparison.json](results/neutral-atom-rounds-20261101/paper-comparison/comparison.json)，SVG（公开版未附）可直接导出。再分析仅读取旧文件，`new_shots=0`；在本方向目录执行以下命令可生成另一份对照，输出需用尚不存在的目录：
+端点、读图范围传播和父文件哈希保存在 [comparison.json](results/neutral-atom-rounds-20261101/paper-comparison/comparison.json)，[SVG](results/neutral-atom-rounds-20261101/paper-comparison/comparison.svg)可直接导出。再分析仅读取旧文件，`new_shots=0`；在本方向目录执行以下命令可生成另一份对照，输出需用尚不存在的目录：
 
 ```sh
 MPLCONFIGDIR=/private/tmp/qec-matplotlib .venv/bin/python scripts/compare_neutral_atom_rounds.py \
@@ -133,13 +133,13 @@ MPLCONFIGDIR=/private/tmp/qec-matplotlib .venv/bin/python scripts/compare_neutra
 
 正式运行总墙钟 **609.52 秒**，其中采样合计 100.26 秒、解码 389.06 秒；峰值 RSS 116,719,616 bytes（约 111.31 MiB）。这是 CPU 批量仿真成本，不是实时单次延迟。环境、命令、实际运行脚本哈希与外层退出码 0 见 [run.json](results/neutral-atom-rounds-20261101/run.json)。运行后只补范围与退出码说明，保留实际运行时脚本哈希，没有重新采样。
 
-每点电路文本保留在 `circuits/`，计数另存 records.jsonl（公开版未附），可导出 SVG（公开版未附）。原始逐 shot 输入未保存，样本哈希不能还原这些输入。采样前预算和复跑命令见[运行约定](NEUTRAL_ATOM_DECODING_PROTOCOL.md#extended-data-fig-8a-仿真约定2026-11-01采样前)。
+每点电路文本保留在 `circuits/`，计数另存 [records.jsonl](results/neutral-atom-rounds-20261101/records.jsonl)，可导出 [SVG](results/neutral-atom-rounds-20261101/figure-ed8a.svg)。原始逐 shot 输入未保存，样本哈希不能还原这些输入。采样前预算和复跑命令见[运行约定](NEUTRAL_ATOM_DECODING_PROTOCOL.md#extended-data-fig-8a-仿真约定2026-11-01采样前)。
 
 ## ED8a 中间量排查
 
 **没有发现本地计数、标签错位或噪声插入的实现错误；找到了一条具体的解码配置线索。** 相同输入直接交给未分解 DEM 构造的匹配图，d3/d5 比值会接近原图，但原因是 d=3 解码明显变差。不能据此替换正式设置、声称已复现，或认定作者也用了这种图。
 
-本轮先读取原 2,560 万次计数与保存电路，独立重算端点的 P_L→LEPR。正式运行没有保存逐 shot 输入，因此另取 d=3/5、n=1/4/20 六点，各 50,000 次，共 **300,000 次有噪声诊断样本**，seed=2026110200+100d+n；每点另取 256 次无噪声样本。所有测量、检测事件、真值、两种预测均保存为 NPZ。原正式结果不变，诊断运行用时 10.61 秒。diagnostics.json（公开版未附）
+本轮先读取原 2,560 万次计数与保存电路，独立重算端点的 P_L→LEPR。正式运行没有保存逐 shot 输入，因此另取 d=3/5、n=1/4/20 六点，各 50,000 次，共 **300,000 次有噪声诊断样本**，seed=2026110200+100d+n；每点另取 256 次无噪声样本。所有测量、检测事件、真值、两种预测均保存为 NPZ。原正式结果不变，诊断运行用时 10.61 秒。[diagnostics.json](results/neutral-atom-rounds-20261101/intermediates/diagnostics.json)
 
 | 中间量 | 结果与范围 |
 | --- | --- |
@@ -152,7 +152,7 @@ MPLCONFIGDIR=/private/tmp/qec-matplotlib .venv/bin/python scripts/compare_neutra
 
 20 轮数组形状：d=3 原始测量 `[50000,169]`、检测事件 `[50000,160]`；d=5 分别为 `[50000,505]`、`[50000,480]`。d=3 的联合计数为 `[[28365,2856],[3194,15585]]`（行是真值 0/1，列是预测 0/1），错误数为 2,856+3,194=6,050。d=5 为 `[[25065,2096],[2088,20751]]`，错误数为 4,184。
 
-检测事件频率也与本地 DEM 的解析边缘概率逐项比较。原诊断中 d3、20 轮的 D108 出现最大偏离：2,574/50,000=5.148%，模型为 4.73811%，标准化残差 4.31。针对这一已观察到的偏离，仅追加一次固定 seed=2026110701 的 **200,000 次检测事件采样**，不解码、不挑样本：同一 D108 为 9,600/200,000=4.800%，残差降至 1.30；全 160 个事件最大绝对残差为 3.85。没有重现原来的同一事件偏离，但这不是全体频率的同时统计检验。后续频率记录（公开版未附）与原诊断分列；本轮总计新增 500,000 次有噪声样本，其中 300,000 次用于解码对照，另有 1,536 次无噪声样本。
+检测事件频率也与本地 DEM 的解析边缘概率逐项比较。原诊断中 d3、20 轮的 D108 出现最大偏离：2,574/50,000=5.148%，模型为 4.73811%，标准化残差 4.31。针对这一已观察到的偏离，仅追加一次固定 seed=2026110701 的 **200,000 次检测事件采样**，不解码、不挑样本：同一 D108 为 9,600/200,000=4.800%，残差降至 1.30；全 160 个事件最大绝对残差为 3.85。没有重现原来的同一事件偏离，但这不是全体频率的同时统计检验。[后续频率记录](results/neutral-atom-rounds-20261101/intermediates/detector-frequency-followup.json)与原诊断分列；本轮总计新增 500,000 次有噪声样本，其中 300,000 次用于解码对照，另有 1,536 次无噪声样本。
 
 ### 相同样本上的匹配图差异
 
@@ -186,7 +186,7 @@ MPLCONFIGDIR=/private/tmp/qec-matplotlib .venv/bin/python scripts/compare_neutra
 
 #### 扩到 d5/d7 与 d7/d9 的端点
 
-[诊断入口](scripts/diagnose_neutral_atom_matching_grid.py) · 结果（公开版未附）
+[诊断入口](scripts/diagnose_neutral_atom_matching_grid.py) · [结果](results/neutral-atom-rounds-20261101/intermediates/matching-grid-20261102/diagnostics.json)
 
 新增诊断只补 d=7/9 的 n=4/20 四个点，每点 400,000 次；d=3/5 沿用前面的同一 50,000 次样本，所以 d3/d5 行与上表一致。采样按 100,000 次分块，seed=2026110200+100d+n，保存计数及 detector/observable 哈希，不保存逐 shot 数组。
 
@@ -202,7 +202,7 @@ MPLCONFIGDIR=/private/tmp/qec-matplotlib .venv/bin/python scripts/compare_neutra
 
 **当前判断：把未分解图补到 d7/d9 后，三组 20 轮水平与下降都能对上读图范围，四轮端点有两个点估计偏离但诊断区间与读图范围重叠；它同时把 d=3 解码变差，作者是否采用仍无公开依据，不能据此宣布“约 17%”完整重现。** 诊断只覆盖 4/20 轮端点，没有全曲线；不把接近原图当作选择解码器的标准。后续若要确认归因，需要对上作者 ED8a 的图构造代码或配置。
 
-图结构、单故障例子、配对统计、输入哈希见 matching-analysis.json（公开版未附）。原样本已保存，以下命令可只重新解码和统计，不新增采样（输出文件须不存在）：
+图结构、单故障例子、配对统计、输入哈希见 [matching-analysis.json](results/neutral-atom-rounds-20261101/intermediates/matching-analysis.json)。原样本已保存，以下命令可只重新解码和统计，不新增采样（输出文件须不存在）：
 
 ```sh
 MPLCONFIGDIR=/private/tmp/qec-matplotlib .venv/bin/python scripts/analyze_neutral_atom_matching.py \
@@ -269,7 +269,7 @@ MPLCONFIGDIR=/private/tmp/qec-matplotlib .venv/bin/python scripts/analyze_neutra
 | MLbare | 1.7074 | 1.7074 (0.0576) | 2.5198 | 2.5198 (0.0598) |
 | Hybridbare | 1.6147 | 1.6147 (0.0558) | 2.4314 | 2.4314 (0.0586) |
 
-归档表格的 12 个值均在 %/轮的四位小数上相同。使用保存的逐记录 NPZ 再执行原 Notebook cells 16、19、21（从 0 计数），12 项 LEPR 及标准误、6 项抑制比及标准误的打印文本也全部相同，记录在 aggregation-check.json（公开版未附）。
+归档表格的 12 个值均在 %/轮的四位小数上相同。使用保存的逐记录 NPZ 再执行原 Notebook cells 16、19、21（从 0 计数），12 项 LEPR 及标准误、6 项抑制比及标准误的打印文本也全部相同，记录在 [aggregation-check.json](results/neutral-atom-decoding-20261101-r2/aggregation-check.json)。
 
 正式版 Methods 的数字单独保留：
 
@@ -378,7 +378,7 @@ SE(epsilon) = 0.25 * (1 - 2*p)**(-0.75) * SE(p)
 
 ## 文件和来源
 
-- [成功运行](results/neutral-atom-decoding-20261101-r2/run.json)、[全部指标](results/neutral-atom-decoding-20261101-r2/metrics.json)、原 Notebook 汇总与配对结果（公开版未附）、d=5 X 逐记录数据（公开版未附）。复跑命令见[约定](NEUTRAL_ATOM_DECODING_PROTOCOL.md)，后续统计可直接复用 NPZ。
+- [成功运行](results/neutral-atom-decoding-20261101-r2/run.json)、[全部指标](results/neutral-atom-decoding-20261101-r2/metrics.json)、[原 Notebook 汇总与配对结果](results/neutral-atom-decoding-20261101-r2/aggregation-check.json)、[d=5 X 逐记录数据](results/neutral-atom-decoding-20261101-r2/d5-X-predictions.npz)。复跑命令见[约定](NEUTRAL_ATOM_DECODING_PROTOCOL.md)，后续统计可直接复用 NPZ。
 - **S1** [Nature 正式正文](https://www.nature.com/articles/s41586-025-09848-5)（[PMC 副本](https://pmc.ncbi.nlm.nih.gov/articles/PMC12727508/)），DOI [10.1038/s41586-025-09848-5](https://doi.org/10.1038/s41586-025-09848-5)：本次读 Fig. 2、相关 Methods 与 Extended Data Fig. 8 仿真说明，未声称逐节精读整篇。早期 arXiv:2506.20661 题名为 *Architectural mechanisms of a universal fault-tolerant quantum computer*。[2026 年更正](https://doi.org/10.1038/s41586-026-10108-3)针对 Fig. 3d 标签，不改变上述解码数字。
 - **S2** Bluvstein、Alexandra Andrea Geim，[Surface code data and analysis](https://zenodo.org/records/15685795)，DOI [10.5281/zenodo.15685795](https://doi.org/10.5281/zenodo.15685795)，CC-BY 4.0；归档主 Notebook、`ML_decoder/` 模型/预处理/权重及 `Data/` 实验文件。运行及分析日期为 2026-11-01，许可与采用范围见 [THIRD_PARTY.md](THIRD_PARTY.md)。
 - **S3** [Stim 1.16.0 表面码生成器源码](https://github.com/quantumlib/Stim/blob/v1.16.0/src/stim/gen/gen_surface_code.cc)，Apache-2.0；读取并复用无噪声 rotated memory Z 的电路结构，论文噪声通道由本地包装插入。

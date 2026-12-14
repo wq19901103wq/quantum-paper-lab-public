@@ -1,0 +1,105 @@
+{
+  "checked_at": "2026-11-05T06:37:28Z",
+  "status": "passed",
+  "scope": "Input integrity only, no model evaluation",
+  "counts": {
+    "indices": 800,
+    "branches": 1600,
+    "request_occurrences": 8800,
+    "visual_request_occurrences": 4000,
+    "image_reference_occurrences": 7200,
+    "summary_request_occurrences": 4800,
+    "plot_files": 3200
+  },
+  "unique_request_templates": 6800,
+  "unique_png_files_checked": 5216,
+  "groups": [
+    {
+      "group": "drag-failure",
+      "indices": 100,
+      "branches": 200
+    },
+    {
+      "group": "drag-success",
+      "indices": 100,
+      "branches": 200
+    },
+    {
+      "group": "gmm-failure",
+      "indices": 100,
+      "branches": 200
+    },
+    {
+      "group": "gmm-success",
+      "indices": 100,
+      "branches": 200
+    },
+    {
+      "group": "rabi-failure",
+      "indices": 100,
+      "branches": 200
+    },
+    {
+      "group": "rabi-success",
+      "indices": 100,
+      "branches": 200
+    },
+    {
+      "group": "resonator_spec-failure",
+      "indices": 100,
+      "branches": 200
+    },
+    {
+      "group": "resonator_spec-success",
+      "indices": 100,
+      "branches": 200
+    }
+  ],
+  "issues": [],
+  "log_messages": {
+    "drag-failure.log": {
+      "matched_lines": 0,
+      "distinct_messages": {}
+    },
+    "rabi-success.log": {
+      "matched_lines": 0,
+      "distinct_messages": {}
+    },
+    "gmm-failure.log": {
+      "matched_lines": 0,
+      "distinct_messages": {}
+    },
+    "resonator_spec-success.log": {
+      "matched_lines": 2,
+      "distinct_messages": {
+        "[2026-11-05 14:22:32] [ERROR] [leeq.experiments.builtin.basic.calibrations.resonator_spectroscopy] Error fitting phase gradient: ufunc 'isnan' not supported for the input types, and the inputs could not be safely coerced to any supported types according to the casting rule ''safe''": 1,
+        "[2026-11-05 14:23:13] [ERROR] [leeq.experiments.builtin.basic.calibrations.resonator_spectroscopy] Error fitting phase gradient: ufunc 'isnan' not supported for the input types, and the inputs could not be safely coerced to any supported types according to the casting rule ''safe''": 1
+      }
+    },
+    "resonator_spec-failure.log": {
+      "matched_lines": 8,
+      "distinct_messages": {
+        "[2026-11-05 14:23:50] [ERROR] [leeq.experiments.builtin.basic.calibrations.resonator_spectroscopy] Error fitting phase gradient: ufunc 'isnan' not supported for the input types, and the inputs could not be safely coerced to any supported types according to the casting rule ''safe''": 1,
+        "[2026-11-05 14:24:05] [ERROR] [leeq.experiments.builtin.basic.calibrations.resonator_spectroscopy] Error fitting phase gradient: ufunc 'isnan' not supported for the input types, and the inputs could not be safely coerced to any supported types according to the casting rule ''safe''": 1,
+        "[2026-11-05 14:24:23] [ERROR] [leeq.experiments.builtin.basic.calibrations.resonator_spectroscopy] Error fitting phase gradient: ufunc 'isnan' not supported for the input types, and the inputs could not be safely coerced to any supported types according to the casting rule ''safe''": 1,
+        "[2026-11-05 14:24:28] [ERROR] [leeq.experiments.builtin.basic.calibrations.resonator_spectroscopy] Error fitting phase gradient: ufunc 'isnan' not supported for the input types, and the inputs could not be safely coerced to any supported types according to the casting rule ''safe''": 1,
+        "[2026-11-05 14:24:35] [ERROR] [leeq.experiments.builtin.basic.calibrations.resonator_spectroscopy] Error fitting phase gradient: ufunc 'isnan' not supported for the input types, and the inputs could not be safely coerced to any supported types according to the casting rule ''safe''": 1,
+        "[2026-11-05 14:24:48] [ERROR] [leeq.experiments.builtin.basic.calibrations.resonator_spectroscopy] Error fitting phase gradient: ufunc 'isnan' not supported for the input types, and the inputs could not be safely coerced to any supported types according to the casting rule ''safe''": 1,
+        "[2026-11-05 14:24:55] [ERROR] [leeq.experiments.builtin.basic.calibrations.resonator_spectroscopy] Error fitting phase gradient: ufunc 'isnan' not supported for the input types, and the inputs could not be safely coerced to any supported types according to the casting rule ''safe''": 1,
+        "[2026-11-05 14:24:57] [ERROR] [leeq.experiments.builtin.basic.calibrations.resonator_spectroscopy] Error fitting phase gradient: ufunc 'isnan' not supported for the input types, and the inputs could not be safely coerced to any supported types according to the casting rule ''safe''": 1
+      }
+    },
+    "gmm-success.log": {
+      "matched_lines": 0,
+      "distinct_messages": {}
+    },
+    "rabi-failure.log": {
+      "matched_lines": 0,
+      "distinct_messages": {}
+    },
+    "drag-success.log": {
+      "matched_lines": 0,
+      "distinct_messages": {}
+    }
+  }
+}

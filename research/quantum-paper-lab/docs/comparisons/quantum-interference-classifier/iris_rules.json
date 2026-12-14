@@ -1,0 +1,163 @@
+{
+  "seed": 170310793,
+  "splits_per_setting": 1000,
+  "training_size": 80,
+  "test_size": 20,
+  "unmapped": {
+    "random": {
+      "predictions": 20000,
+      "balanced_splits": 196,
+      "different_predictions": 9179,
+      "circuit": {
+        "total_wrong": 1415,
+        "mean_test_error": 0.07075,
+        "variance_test_error": 0.0027819375000000006,
+        "mean_p_acc": 0.4955189961305744
+      },
+      "equation_1": {
+        "total_wrong": 9898,
+        "mean_test_error": 0.4948999999999999,
+        "variance_test_error": 0.048023989999999996
+      }
+    },
+    "stratified": {
+      "predictions": 20000,
+      "balanced_splits": 1000,
+      "different_predictions": 0,
+      "circuit": {
+        "total_wrong": 1358,
+        "mean_test_error": 0.0679,
+        "variance_test_error": 0.00275959,
+        "mean_p_acc": 0.49765417479801316
+      },
+      "equation_1": {
+        "total_wrong": 1358,
+        "mean_test_error": 0.0679,
+        "variance_test_error": 0.00275959
+      }
+    },
+    "always_wrong_if_held_out_in_40_40": [
+      {
+        "iris_data_row": 78,
+        "max_true_minus_other_joint": -0.08744100459155399,
+        "stratified_test_appearances": 200
+      },
+      {
+        "iris_data_row": 107,
+        "max_true_minus_other_joint": -0.07507324584061012,
+        "stratified_test_appearances": 185
+      },
+      {
+        "iris_data_row": 120,
+        "max_true_minus_other_joint": -0.02522451898101307,
+        "stratified_test_appearances": 188
+      },
+      {
+        "iris_data_row": 134,
+        "max_true_minus_other_joint": -0.057920636434071346,
+        "stratified_test_appearances": 195
+      }
+    ]
+  },
+  "map_then_standardize": {
+    "random": {
+      "predictions": 20000,
+      "balanced_splits": 196,
+      "different_predictions": 8917,
+      "circuit": {
+        "total_wrong": 1841,
+        "mean_test_error": 0.09205,
+        "variance_test_error": 0.0039792975,
+        "mean_p_acc": 0.4978389181914006
+      },
+      "equation_1": {
+        "total_wrong": 9954,
+        "mean_test_error": 0.4976999999999999,
+        "variance_test_error": 0.04582471
+      }
+    },
+    "stratified": {
+      "predictions": 20000,
+      "balanced_splits": 1000,
+      "different_predictions": 0,
+      "circuit": {
+        "total_wrong": 1616,
+        "mean_test_error": 0.08080000000000001,
+        "variance_test_error": 0.0038013599999999997,
+        "mean_p_acc": 0.5004695448863982
+      },
+      "equation_1": {
+        "total_wrong": 1616,
+        "mean_test_error": 0.08080000000000001,
+        "variance_test_error": 0.0038013599999999997
+      }
+    },
+    "always_wrong_if_held_out_in_40_40": [
+      {
+        "iris_data_row": 71,
+        "max_true_minus_other_joint": -0.013400167146351885,
+        "stratified_test_appearances": 196
+      },
+      {
+        "iris_data_row": 78,
+        "max_true_minus_other_joint": -0.10989561043627472,
+        "stratified_test_appearances": 200
+      },
+      {
+        "iris_data_row": 107,
+        "max_true_minus_other_joint": -0.15529896370547908,
+        "stratified_test_appearances": 185
+      },
+      {
+        "iris_data_row": 120,
+        "max_true_minus_other_joint": -0.1450758681531902,
+        "stratified_test_appearances": 188
+      },
+      {
+        "iris_data_row": 134,
+        "max_true_minus_other_joint": -0.1966279565073694,
+        "stratified_test_appearances": 195
+      },
+      {
+        "iris_data_row": 135,
+        "max_true_minus_other_joint": -0.09506811082272973,
+        "stratified_test_appearances": 213
+      }
+    ]
+  },
+  "copy_encoded_state": {
+    "random": {
+      "predictions": 20000,
+      "balanced_splits": 196,
+      "different_predictions": 486,
+      "circuit": {
+        "total_wrong": 11644,
+        "mean_test_error": 0.5822,
+        "variance_test_error": 0.006213159999999999,
+        "mean_p_acc": 0.6978811134566699
+      },
+      "equation_1": {
+        "total_wrong": 11630,
+        "mean_test_error": 0.5815,
+        "variance_test_error": 0.005417749999999998
+      }
+    },
+    "stratified": {
+      "predictions": 20000,
+      "balanced_splits": 1000,
+      "different_predictions": 0,
+      "circuit": {
+        "total_wrong": 10333,
+        "mean_test_error": 0.5166499999999999,
+        "variance_test_error": 0.008845277500000002,
+        "mean_p_acc": 0.6978125162334603
+      },
+      "equation_1": {
+        "total_wrong": 10333,
+        "mean_test_error": 0.5166499999999999,
+        "variance_test_error": 0.008845277500000002
+      }
+    },
+    "always_wrong_if_held_out_in_40_40": []
+  }
+}

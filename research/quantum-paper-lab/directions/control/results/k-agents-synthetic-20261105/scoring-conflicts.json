@@ -1,0 +1,486 @@
+{
+  "analysis_date": "2026-11-05",
+  "scope": "Read-only analysis of saved inputs and author scoring; no model evaluation or regeneration.",
+  "model_calls": 0,
+  "evaluated_predictions": 0,
+  "actual_accuracy_effect": null,
+  "sources": {
+    "leeq_commit": "84947834a02bb2edecf9217b366041d1c0382497",
+    "k_agents_commit": "50f7bf603906b785a3053dda090d18dd709ae8da",
+    "notebook": "third_party/LeeQ-patterns/benchmark/inspection/Inspection_benchmark_summary.ipynb",
+    "notebook_sha256": "78852131ab6b2c867fd3802c7061b79b435a76d6678500dac199f4a1e1f2d2d5",
+    "notebook_cells": {
+      "filename_label": 0,
+      "rows": 3,
+      "dataframe": 5,
+      "comparison_and_grouping": 7,
+      "mean_accuracy": 8
+    },
+    "cell_numbering": "zero-based",
+    "generation": "benchmark/inspection/benchmarks.py: EXPERIMENT_CONFIGS and run_benchmark_res_spec",
+    "method_selection": "benchmark/inspection/experiments.py: get_partial_ai_inspection_results",
+    "fitting_report": "leeq/experiments/builtin/basic/calibrations/resonator_spectroscopy.py: fitting",
+    "summary": "k_agents/experiment/experiment.py: _summarize_inspection_results"
+  },
+  "scoring": {
+    "target": "case.str.contains('success'), from author filename/config label; fitting text never replaces target",
+    "prediction": "Final summary success field, not the intermediate visual report",
+    "denominator": "Rows actually loaded per model/run_type; planned denominators below assume all requested summaries are present",
+    "fitting": "Both inspection branches pooled",
+    "visual_combined": "Each inspection branch grouped separately",
+    "missing_field": "Null/missing success in a row compares false against either target when the dataframe has a success column; no boolean coercion of strings",
+    "missing_record": "An absent method creates no row; invalid JSON file is skipped by cell 0; a null method object raises TypeError in cell 3. No automatic completion of missing rows.",
+    "handling": "Keep author labels, all cases and original prompts. Report completion separately. Pending placeholders and authentication failures are not predictions; do not feed them to scoring."
+  },
+  "interpretation": "A generator label conflicts with a fit-failure input message; two competing reference answers or an incorrect ground-truth label have not been established.",
+  "visual_path": "Magnitude is abs(simulated response); plot_magnitude reads that array without fitting. Full/visual_only share the same visual request per branch. No fit-failure message enters visual-only.",
+  "combined_caveat": "Author instruction prioritizes negative visual detection over fitting; it does not explicitly state that positive visual detection overrides a fit exception.",
+  "counts": {
+    "fit_exception_branches": 10,
+    "success_label_conflict_branches": 2,
+    "by_branch": {
+      "few_shot": 5,
+      "zero_shot": 5
+    }
+  },
+  "notebook_semantics_probes": {
+    "kind": "Artificial field/structure tests, not model evaluation",
+    "field_cases": [
+      {
+        "target": true,
+        "input_field": "true",
+        "correct": true
+      },
+      {
+        "target": true,
+        "input_field": "false",
+        "correct": false
+      },
+      {
+        "target": true,
+        "input_field": "null",
+        "correct": false
+      },
+      {
+        "target": true,
+        "input_field": "missing",
+        "correct": false
+      },
+      {
+        "target": true,
+        "input_field": "string_true",
+        "correct": false
+      },
+      {
+        "target": false,
+        "input_field": "true",
+        "correct": false
+      },
+      {
+        "target": false,
+        "input_field": "false",
+        "correct": true
+      },
+      {
+        "target": false,
+        "input_field": "null",
+        "correct": false
+      },
+      {
+        "target": false,
+        "input_field": "missing",
+        "correct": false
+      },
+      {
+        "target": false,
+        "input_field": "string_true",
+        "correct": false
+      }
+    ],
+    "absent_method_rows": 2,
+    "null_method_object": "TypeError in data.update(val)"
+  },
+  "records": [
+    {
+      "task": "resonator_spec",
+      "label": "failure",
+      "index": 1,
+      "branch": "few_shot",
+      "request_templates_path": "resonator_spec-failure/001/few_shot/request_templates.json",
+      "request_templates_sha256": "06a88b3b3100151bfcefccfee7f3239f8d01923d41e4c2e3d1b771e78516c542",
+      "affected_requests": [
+        {
+          "method": "full",
+          "id": "b53cb28a2a287b36cba2fd13c350862288f324b15132c4fc7cdbfce16de3c8fb",
+          "depends_on": [
+            "976a5be1563823ff1bad2f858b8effa885737d01022116dd03c85436f1a8b58b"
+          ]
+        },
+        {
+          "method": "fitting_only",
+          "id": "b55324629136e981b8937d3a57edef8aa8051e8f6814ded5018aad277b0ab2a5",
+          "depends_on": []
+        }
+      ],
+      "visual_request_id": "976a5be1563823ff1bad2f858b8effa885737d01022116dd03c85436f1a8b58b",
+      "visual_summary_id": "06e26d800aa0f97eac507299f5351680317d2379151372f60594999314464eb2",
+      "visual_contains_failure_report": false,
+      "visual_input_image": "resonator_spec-failure/images/66743d29112a7018840d4b563277a5d4b414d3bf4b2f243bef7e19911b32a391.png",
+      "visual_input_image_sha256": "66743d29112a7018840d4b563277a5d4b414d3bf4b2f243bef7e19911b32a391"
+    },
+    {
+      "task": "resonator_spec",
+      "label": "failure",
+      "index": 21,
+      "branch": "zero_shot",
+      "request_templates_path": "resonator_spec-failure/021/zero_shot/request_templates.json",
+      "request_templates_sha256": "59e88bff7a654eed1d6f797ef7270550e8e14723ab941acf7934e8fc0371f5f2",
+      "affected_requests": [
+        {
+          "method": "full",
+          "id": "b12fc0ba813629b7d1d808047c0b7117404ac5af7cbab57ab002590c92d5e6ab",
+          "depends_on": [
+            "7588e4f71fec4fb2aac3c1454fe826c8af45edac9dfc22cd55caece14dcf44d4"
+          ]
+        },
+        {
+          "method": "fitting_only",
+          "id": "89afbdd162ad4b7d6b838907322d492e76b22081c2ee6412529f850acf107313",
+          "depends_on": []
+        }
+      ],
+      "visual_request_id": "7588e4f71fec4fb2aac3c1454fe826c8af45edac9dfc22cd55caece14dcf44d4",
+      "visual_summary_id": "9371d9bc7784119ed352cc22b0d7da0ccae9d053a277021e3a70fc28778b867c",
+      "visual_contains_failure_report": false,
+      "visual_input_image": "resonator_spec-failure/images/66f55db054cb9de2915766b32b2f84533336662db20f99df86ded8033c202f58.png",
+      "visual_input_image_sha256": "66f55db054cb9de2915766b32b2f84533336662db20f99df86ded8033c202f58"
+    },
+    {
+      "task": "resonator_spec",
+      "label": "failure",
+      "index": 45,
+      "branch": "zero_shot",
+      "request_templates_path": "resonator_spec-failure/045/zero_shot/request_templates.json",
+      "request_templates_sha256": "f826e36727d87378d193f5fa1d03582726b70390e6de77603ceac1925f46c52d",
+      "affected_requests": [
+        {
+          "method": "full",
+          "id": "901052c6d742793c226f83f67385ef7b8494ce6c4b7ec702b9658dbe3c4d3a63",
+          "depends_on": [
+            "ecbaee19fba7833e039781b0230d3477c775a9c6f623e0bd255f63cf9a7c532f"
+          ]
+        },
+        {
+          "method": "fitting_only",
+          "id": "b97520677a4a00ee9a1931d29b3cac4e59e46e6c06272d5240f47c6b9ffd55e4",
+          "depends_on": []
+        }
+      ],
+      "visual_request_id": "ecbaee19fba7833e039781b0230d3477c775a9c6f623e0bd255f63cf9a7c532f",
+      "visual_summary_id": "de41416e3793f9ef69347cd20afb4c0ff04895d9cb3f11897a3c1733c923c004",
+      "visual_contains_failure_report": false,
+      "visual_input_image": "resonator_spec-failure/images/ac0545608dd400c944e1305aa4afb87fba39b5aea36fde6dccaf3ee676795306.png",
+      "visual_input_image_sha256": "ac0545608dd400c944e1305aa4afb87fba39b5aea36fde6dccaf3ee676795306"
+    },
+    {
+      "task": "resonator_spec",
+      "label": "failure",
+      "index": 51,
+      "branch": "few_shot",
+      "request_templates_path": "resonator_spec-failure/051/few_shot/request_templates.json",
+      "request_templates_sha256": "5c6f979b524f29852297f61b74cbde8e4c6d95ecbd585df2080543330d6f7bd6",
+      "affected_requests": [
+        {
+          "method": "full",
+          "id": "eb4613d3db3e65502f97a789471c4c55b5af46b284fe39d410d6a768f2bdff32",
+          "depends_on": [
+            "5a02a9fc6faeb766c6dcc924b7e312a65515da96c8a9a8b2390bf81be3ab3bac"
+          ]
+        },
+        {
+          "method": "fitting_only",
+          "id": "9182e46f2dc03fc781bf16815fa9ba0734634ab520958e3ab1c43aef4a97d373",
+          "depends_on": []
+        }
+      ],
+      "visual_request_id": "5a02a9fc6faeb766c6dcc924b7e312a65515da96c8a9a8b2390bf81be3ab3bac",
+      "visual_summary_id": "0ef1ccf0ded8f8073a78cbc76895c89d8b1ea4030916b517cbc1c7a0590ce21f",
+      "visual_contains_failure_report": false,
+      "visual_input_image": "resonator_spec-failure/images/601c93c4e1ab837451f4772eaa890214ab55e6b5b0ef24a970881b9bcac96aec.png",
+      "visual_input_image_sha256": "601c93c4e1ab837451f4772eaa890214ab55e6b5b0ef24a970881b9bcac96aec"
+    },
+    {
+      "task": "resonator_spec",
+      "label": "failure",
+      "index": 60,
+      "branch": "few_shot",
+      "request_templates_path": "resonator_spec-failure/060/few_shot/request_templates.json",
+      "request_templates_sha256": "ab47f2681f663fa139ee22c94319ff87db3bf055c09feafa8379419432e6f339",
+      "affected_requests": [
+        {
+          "method": "full",
+          "id": "4015730b0fc2bc65430856b605b5def27cfe2909da8cac1c2d778543b6bb0b6d",
+          "depends_on": [
+            "b54c40ae66ef3f52e11478182ffc3c2839f93a5126cd5f24844325ad79f545e9"
+          ]
+        },
+        {
+          "method": "fitting_only",
+          "id": "21f914c0cf6760530cc7eb60670dffdb8572cd4b7ab11ccd4537b064b69f9f52",
+          "depends_on": []
+        }
+      ],
+      "visual_request_id": "b54c40ae66ef3f52e11478182ffc3c2839f93a5126cd5f24844325ad79f545e9",
+      "visual_summary_id": "d91116eaee0904aabfe0aa635d8dfa096b66e476422daa297a7dd66e199a9389",
+      "visual_contains_failure_report": false,
+      "visual_input_image": "resonator_spec-failure/images/f37e6526eae8aa7879cc125336088f39c40fe6bc781341f2a5fda7b6b3bcc51b.png",
+      "visual_input_image_sha256": "f37e6526eae8aa7879cc125336088f39c40fe6bc781341f2a5fda7b6b3bcc51b"
+    },
+    {
+      "task": "resonator_spec",
+      "label": "failure",
+      "index": 78,
+      "branch": "zero_shot",
+      "request_templates_path": "resonator_spec-failure/078/zero_shot/request_templates.json",
+      "request_templates_sha256": "1cb24876a2bcc2ec212633b4664f34823d0953608658ba09f08d94db12da9abb",
+      "affected_requests": [
+        {
+          "method": "full",
+          "id": "3e07801f5637adb5c70d77a6982ca1011af570de90bf2760952594777f11e041",
+          "depends_on": [
+            "309f88d8059faf51d3d7e7bea27b4fb9e3d067a2dd4cbacad870b226becbd2dc"
+          ]
+        },
+        {
+          "method": "fitting_only",
+          "id": "138fc65f37f1fe0a85f0463abe4e39af1b05ad95eed50d12cf9cf26d0448c911",
+          "depends_on": []
+        }
+      ],
+      "visual_request_id": "309f88d8059faf51d3d7e7bea27b4fb9e3d067a2dd4cbacad870b226becbd2dc",
+      "visual_summary_id": "543616dd6112a5f2d0875d5af0e0d33ea02fc2471ec8cf3f816f8e1e089f2489",
+      "visual_contains_failure_report": false,
+      "visual_input_image": "resonator_spec-failure/images/58d6347b9bb1eb8cd291741d48855ecd10e690c6ba5512e94a661defeb545ce7.png",
+      "visual_input_image_sha256": "58d6347b9bb1eb8cd291741d48855ecd10e690c6ba5512e94a661defeb545ce7"
+    },
+    {
+      "task": "resonator_spec",
+      "label": "failure",
+      "index": 87,
+      "branch": "few_shot",
+      "request_templates_path": "resonator_spec-failure/087/few_shot/request_templates.json",
+      "request_templates_sha256": "309f70c37ab0fb89ccdba33c3c12e39dfb8ddd0c27016c84a3f6342530c64caa",
+      "affected_requests": [
+        {
+          "method": "full",
+          "id": "3c2015af20319388001623edc26b68492a7e387ca31af2a7b17c63a1f5af4365",
+          "depends_on": [
+            "d6f999e3fc522baf7d077dbc365038f19da19bbf545d11fac450c7494665a223"
+          ]
+        },
+        {
+          "method": "fitting_only",
+          "id": "49d5b36e478c9a87dfa01b0d9b3ffbae67edece4ced13e088a0ca6e06e14702c",
+          "depends_on": []
+        }
+      ],
+      "visual_request_id": "d6f999e3fc522baf7d077dbc365038f19da19bbf545d11fac450c7494665a223",
+      "visual_summary_id": "8b2f3742ad4d78efb3dc7c5b14d5c8c6f60d5c2d9826cef92efee56cf81f08ba",
+      "visual_contains_failure_report": false,
+      "visual_input_image": "resonator_spec-failure/images/2bfa9c1491190c42f149d277dea08a2990ccb455a4b5b3e8c9108963b8cac1af.png",
+      "visual_input_image_sha256": "2bfa9c1491190c42f149d277dea08a2990ccb455a4b5b3e8c9108963b8cac1af"
+    },
+    {
+      "task": "resonator_spec",
+      "label": "failure",
+      "index": 90,
+      "branch": "zero_shot",
+      "request_templates_path": "resonator_spec-failure/090/zero_shot/request_templates.json",
+      "request_templates_sha256": "c1a9f0042333a79f5ade7f1af9bedab8a74b8f83d55d1c5713d622dc92af2aa8",
+      "affected_requests": [
+        {
+          "method": "full",
+          "id": "87fe007ca8cb1bc2e34137faa695ecfe881d95b6b1788bdf7ec1973e57c8c989",
+          "depends_on": [
+            "9c8909e7d3ab3955da84e5301b011f0440eec8931f4a260745deb8d8ee2c582a"
+          ]
+        },
+        {
+          "method": "fitting_only",
+          "id": "ad9c3398e5dd67bd9ee6e0123c39d430ea708c5b3f99e40d6e2f37abe8d13e70",
+          "depends_on": []
+        }
+      ],
+      "visual_request_id": "9c8909e7d3ab3955da84e5301b011f0440eec8931f4a260745deb8d8ee2c582a",
+      "visual_summary_id": "585977800a1a51612041b4b9c862241854b71b585708d03cf658d8e0d712398f",
+      "visual_contains_failure_report": false,
+      "visual_input_image": "resonator_spec-failure/images/b01e658a54b8ee86430e9cbf8183849bc24d724fd49a21ce6565c477bb15c1dc.png",
+      "visual_input_image_sha256": "b01e658a54b8ee86430e9cbf8183849bc24d724fd49a21ce6565c477bb15c1dc"
+    },
+    {
+      "task": "resonator_spec",
+      "label": "success",
+      "index": 11,
+      "branch": "few_shot",
+      "request_templates_path": "resonator_spec-success/011/few_shot/request_templates.json",
+      "request_templates_sha256": "048430ec47bee538dfe6d40f12522d4f08b6edec31f5ed07a56a6ac9a4044802",
+      "affected_requests": [
+        {
+          "method": "full",
+          "id": "d78e11641a8d61e9385d5ca137e4a4f47cbe7b06c06e315d86139fd620f03cca",
+          "depends_on": [
+            "2e6fb9570f41ef15e19e9392ea3b34753bf7551eae2ef30a7ad54a6dc498db6c"
+          ]
+        },
+        {
+          "method": "fitting_only",
+          "id": "845dbcb6cd9dcaed988af7d5b1d0d064c108b55c3aa436de41bf33f4bfa79f68",
+          "depends_on": []
+        }
+      ],
+      "visual_request_id": "2e6fb9570f41ef15e19e9392ea3b34753bf7551eae2ef30a7ad54a6dc498db6c",
+      "visual_summary_id": "63583a7408e49b75706de511d2efba4e982dbace74b7a87d7b12f437ef7d99fe",
+      "visual_contains_failure_report": false,
+      "visual_input_image": "resonator_spec-success/images/18dd6facae90477f5897b3708cc9f30cda32102d81e9245e7587be8b51368526.png",
+      "visual_input_image_sha256": "18dd6facae90477f5897b3708cc9f30cda32102d81e9245e7587be8b51368526"
+    },
+    {
+      "task": "resonator_spec",
+      "label": "success",
+      "index": 68,
+      "branch": "zero_shot",
+      "request_templates_path": "resonator_spec-success/068/zero_shot/request_templates.json",
+      "request_templates_sha256": "64fc4cc443934211250cf30f2f8d2688936f00ec7fda71f5c9a1aa55757f7d29",
+      "affected_requests": [
+        {
+          "method": "full",
+          "id": "784f384852dc38e00c8ad3379101c3719cc3d7d42147582403e0f8759252fdb5",
+          "depends_on": [
+            "7ff236546108fa7c5577805d6431969feb92ced31ad56a4cea894773a9dc5a2c"
+          ]
+        },
+        {
+          "method": "fitting_only",
+          "id": "8a30170b8c59d8154a2bb7935104f166292a049c54b7c7da443818fd4450ddc2",
+          "depends_on": []
+        }
+      ],
+      "visual_request_id": "7ff236546108fa7c5577805d6431969feb92ced31ad56a4cea894773a9dc5a2c",
+      "visual_summary_id": "433db9cb9ca1b160472bc05e7db9e6c4e85f0f11c91d2614b8911af42f3d7485",
+      "visual_contains_failure_report": false,
+      "visual_input_image": "resonator_spec-success/images/39a80c5aad5b724e0559541d42408c423cb87957a7ff7ea73ee850967ea1caba.png",
+      "visual_input_image_sha256": "39a80c5aad5b724e0559541d42408c423cb87957a7ff7ea73ee850967ea1caba"
+    }
+  ],
+  "conditional_sensitivity": [
+    {
+      "subset": "success_label_conflicts",
+      "condition": "fitting_only",
+      "population": "all",
+      "affected_outputs": 2,
+      "planned_denominator": 1600,
+      "max_absolute_change_percentage_points": 0.125
+    },
+    {
+      "subset": "success_label_conflicts",
+      "condition": "fitting_only",
+      "population": "resonator_spec",
+      "affected_outputs": 2,
+      "planned_denominator": 400,
+      "max_absolute_change_percentage_points": 0.5
+    },
+    {
+      "subset": "success_label_conflicts",
+      "condition": "full_zero_shot",
+      "population": "all",
+      "affected_outputs": 1,
+      "planned_denominator": 800,
+      "max_absolute_change_percentage_points": 0.125
+    },
+    {
+      "subset": "success_label_conflicts",
+      "condition": "full_zero_shot",
+      "population": "resonator_spec",
+      "affected_outputs": 1,
+      "planned_denominator": 200,
+      "max_absolute_change_percentage_points": 0.5
+    },
+    {
+      "subset": "success_label_conflicts",
+      "condition": "full_few_shot",
+      "population": "all",
+      "affected_outputs": 1,
+      "planned_denominator": 800,
+      "max_absolute_change_percentage_points": 0.125
+    },
+    {
+      "subset": "success_label_conflicts",
+      "condition": "full_few_shot",
+      "population": "resonator_spec",
+      "affected_outputs": 1,
+      "planned_denominator": 200,
+      "max_absolute_change_percentage_points": 0.5
+    },
+    {
+      "subset": "all_fit_exceptions",
+      "condition": "fitting_only",
+      "population": "all",
+      "affected_outputs": 10,
+      "planned_denominator": 1600,
+      "max_absolute_change_percentage_points": 0.625
+    },
+    {
+      "subset": "all_fit_exceptions",
+      "condition": "fitting_only",
+      "population": "resonator_spec",
+      "affected_outputs": 10,
+      "planned_denominator": 400,
+      "max_absolute_change_percentage_points": 2.5
+    },
+    {
+      "subset": "all_fit_exceptions",
+      "condition": "full_zero_shot",
+      "population": "all",
+      "affected_outputs": 5,
+      "planned_denominator": 800,
+      "max_absolute_change_percentage_points": 0.625
+    },
+    {
+      "subset": "all_fit_exceptions",
+      "condition": "full_zero_shot",
+      "population": "resonator_spec",
+      "affected_outputs": 5,
+      "planned_denominator": 200,
+      "max_absolute_change_percentage_points": 2.5
+    },
+    {
+      "subset": "all_fit_exceptions",
+      "condition": "full_few_shot",
+      "population": "all",
+      "affected_outputs": 5,
+      "planned_denominator": 800,
+      "max_absolute_change_percentage_points": 0.625
+    },
+    {
+      "subset": "all_fit_exceptions",
+      "condition": "full_few_shot",
+      "population": "resonator_spec",
+      "affected_outputs": 5,
+      "planned_denominator": 200,
+      "max_absolute_change_percentage_points": 2.5
+    }
+  ],
+  "sensitivity_assumptions": "Fixed labels, full planned denominator, only listed Fitting/Combined outputs may change, all other predictions unchanged. Arithmetic upper bounds, not measured losses, confidence intervals, or bounds on all environment differences.",
+  "limitations": [
+    "No model predictions; direction and size of actual accuracy effect unknown.",
+    "No relabeling, exclusion, fitter repair or new simulation.",
+    "Fit exception root cause remains unresolved.",
+    "Author raw result files/group denominators not recovered."
+  ],
+  "unchanged_run_files": {
+    "run.json": "7f7f14a42b8dc2c9ce5f16bff0967a0df5728e8a8795936d10854a5b0d6bb7c0",
+    "metrics.json": "1c2e36d44ed7c2478c0b8d3c1cba59ff26c75f7ab890f81328aca92b3a6b7d58",
+    "fit-anomalies.json": "b165f40c2316e4f6425fe1c8973ac2b4c17c07305d0fe03c9cfafc155b3d1948",
+    "generator.py": "1d4e58d3019e4e0752f6abf3917dabe3e90df075ab5c1ed62e1faf42a2f0226e"
+  }
+}

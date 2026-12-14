@@ -19,3 +19,9 @@ CAPS 根 LICENSE 为 LGPL-3.0，setup.py 的 MIT 标注冲突已记录。其 Eig
 - [state_reconstruction](https://github.com/david-wei/state_reconstruction)：`a4cdc3b3f9cf128344b6cdc99552f848828ba136`；原 Wei NPR 投影器。根 LGPL-3.0 与 setup GPLv3 标注不同，保留上游许可文件。
 - [libics](https://github.com/david-wei/libics)：`217173657b784e22bbdc301c1ced375c2d17e2e2`；原投影器依赖。根 LGPL-3.0 与 setup GPLv3 标注不同。本地仅将配置目录改为支持 `LIBICS_CONFIG_DIR`，避免写用户主目录；未更改数学方法。
 - [FFTW](https://www.fftw.org/)：3.3.10，GPL-2.0-or-later；作者光学模拟器的FFT依赖，动态库从 pyfftw 0.15.1 的 macOS arm64 wheel 提取到工作区，未从 FFTW 源码本地编译。作者模拟器本身在本机编译；两者来源分别记录。
+
+## 论文图和数据来源
+
+Amanuel Anteneh, *Quantum parameter estimation with uncertainty quantification from continuous measurement data using neural network ensembles*, [arXiv:2509.10756v3](https://arxiv.org/abs/2509.10756v3)，[CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)。`paper-*.png` 为论文原图。部分对照图将原图缩放后并排展示，其余按图读数重绘，并加入本地仿真结果与差值。
+
+[Zenodo 17014659](https://doi.org/10.5281/zenodo.17014659) 由 Amanuel Anteneh 发布，[Zenodo 8305509](https://doi.org/10.5281/zenodo.8305509) 由 Carlos Sánchez Muñoz 和 Enrico Rinaldi 发布。两份材料均按 [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) 使用。本目录提供本地预测、统计汇总和比较结果。作者代码与模型权重需从上游另行取得。

@@ -69,13 +69,13 @@ f_hat = logical_flips / (noisy_rounds / d)
 | 5 | Snowflake | 50103 | 216/10002 | 0.02159568 | 51.184 |
 | 5 | FM(UF) | 1050103 | 325/10002 | 0.03249350 | 9.773 |
 
-完整精度与每流 CPU、内存字段保留在 records.jsonl（公开版未附） 和 metrics 中。正式运行及先导运行的四种方法/码距组合在零噪声下均为零逻辑翻转。
+完整精度与每流 CPU、内存字段保留在 [records.jsonl](results/snowflake-stream-20261101/records.jsonl) 和 metrics 中。正式运行及先导运行的四种方法/码距组合在零噪声下均为零逻辑翻转。
 
 ## 4. 实际逐轮输入与底层输出
 
 短流使用 d=3、p=0.005、seed=4242、稳态 10 组 d 轮，共调用 `decode` 42 次：3 次预热、30 次稳态、3 次末端有噪声、6 次无噪清空。共有 7 次非零底层输出，索引为 5、9、21、23、26、31、34；最终残余缺陷为 0，逻辑翻转数为 0，主指标分母为 12 组。短流用于观察执行过程，不并入正式效果统计。
 
-`floor_bits` 是**本次 drop 时、加载当前输入之前，即将移出窗口的图边修正**。它处理的是较早区域，因此当前 `input_defects=[]` 仍可能输出旧修正；末尾一步输出全零也不表示此前没有修正。位序见 trace-metadata.json（公开版未附） 的 `floor_edge_order`，图边包含时间方向，不能直接解释为装置数据比特的门指令。
+`floor_bits` 是**本次 drop 时、加载当前输入之前，即将移出窗口的图边修正**。它处理的是较早区域，因此当前 `input_defects=[]` 仍可能输出旧修正；末尾一步输出全零也不表示此前没有修正。位序见 [trace-metadata.json](results/snowflake-stream-20261101/trace-metadata.json) 的 `floor_edge_order`，图边包含时间方向，不能直接解释为装置数据比特的门指令。
 
 下面打印部分实际中间结果，索引从 0 开始：
 
@@ -87,7 +87,7 @@ f_hat = logical_flips / (noisy_rounds / d)
 | 34 | terminal_noisy | `[]` | `0000000000001000000000000000` | 4 | 0 |
 | 41 | cleanse | `[]` | `0000000000000000000000000000` | 4 | 0 |
 
-完整 round-trace.jsonl（公开版未附） 保存每次调用。仅用已保存检测事件重放时，逐轮 floor_bits 和 timestep 与原流一致。这表明该例的解码输出不需要采样器的错误真值；仿真的 `pairs` 同时混入真实错误，仍不能把它当独立修正接口。`Frugal.advance` 自身还负责随机采样，是仿真推进 API；本轮没有把它包装成设备输入接口。[S2]
+完整 [round-trace.jsonl](results/snowflake-stream-20261101/round-trace.jsonl) 保存每次调用。仅用已保存检测事件重放时，逐轮 floor_bits 和 timestep 与原流一致。这表明该例的解码输出不需要采样器的错误真值；仿真的 `pairs` 同时混入真实错误，仍不能把它当独立修正接口。`Frugal.advance` 自身还负责随机采样，是仿真推进 API；本轮没有把它包装成设备输入接口。[S2]
 
 ## 5. 运行成本与前置开销
 

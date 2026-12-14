@@ -188,7 +188,7 @@
       "direction": "qec",
       "environment": "third_party/qec-rl-lab/.venv（须 OMP_NUM_THREADS=1）",
       "script": "scripts/run_qec_rl_steering.py",
-      "scope": "用归入的 qec-rl-lab 跑论文 Fig 5a 漂移频率对照（全文预算 1.8e9 周期/运行）"
+      "scope": "用 qec-rl-lab 比较固定熵系数下的漂移收益（每组 18 亿周期）。图 5a 与 S8 的多档 Stim 仿真见 qec-sivak-stim。"
     },
     {
       "id": "control-optimizer-benchmark",
@@ -324,6 +324,317 @@
         "commit": "daf81a10ed5d201c0bcaf6a1d5cdc6563a06b96c",
         "license": "MIT"
       }
+    },
+    {
+      "id": "control-auctopus-dryrun-default",
+      "direction": "control",
+      "environment": ".venv (tmp/auctopus)",
+      "script": "python -m auctopus dry-run",
+      "scope": "作者 Auctopus 1.0.0 默认离线场景：批量拒绝→修订重选、verify 先行、lab GO/SAFETY、采集与交付",
+      "upstream": {
+        "url": "https://github.com/E-zClap/auctopus.git",
+        "commit": "bbb98e3711a8f18a6ca70d4d6787ecaadac9490f",
+        "license": "MIT"
+      }
+    },
+    {
+      "id": "control-auctopus-lab-redo",
+      "direction": "control",
+      "environment": ".venv (tmp/auctopus)",
+      "script": "python -m auctopus dry-run --scenario lab-redo",
+      "scope": "作者 Auctopus 1.0.0 lab-redo 场景：manager 重设计、安全纠正、失败后包修订与重新采集",
+      "upstream": {
+        "url": "https://github.com/E-zClap/auctopus.git",
+        "commit": "bbb98e3711a8f18a6ca70d4d6787ecaadac9490f",
+        "license": "MIT"
+      }
+    },
+    {
+      "id": "control-nv-sensing-benchmarks",
+      "direction": "control",
+      "environment": ".venv",
+      "script": "scripts/analyze_nv_sensing.py",
+      "scope": "从作者保存的逐次人工评分与模型判断，重算原文图 3 和图 4 的点值。",
+      "upstream": {
+        "url": "https://github.com/takuyaisogawa/nv-autonomous-experiments.git",
+        "commit": "6457379759c93a11527b83b5a5ef9f0ad97775e9",
+        "license": "python/、matlab/、tools/ 下代码 MIT，实验记录、数据、图稿与基准材料依仓库许可 CC BY 4.0。"
+      }
+    },
+    {
+      "id": "qec-lahiri-code-switch",
+      "direction": "qec",
+      "environment": ".deps/loss-env",
+      "script": "scripts/lahiri_code_switch.py",
+      "scope": "按 Lahiri 与 Marquardt 第一版表 III 枚举两条码转换电路的全部测量分支及单故障，并复算第一版图 6a 的错误门序。"
+    },
+    {
+      "id": "qec-lahiri-rm-hadamard",
+      "direction": "qec",
+      "environment": ".deps/loss-env",
+      "script": "scripts/lahiri_rm_hadamard.py",
+      "scope": "按 Lahiri 与 Marquardt 第二版图 6 和作者程序模拟两辅助比特逻辑 H，枚举全部测量分支与单故障，对照表 II。"
+    },
+    {
+      "id": "qec-lahiri-zen-v2",
+      "direction": "qec",
+      "environment": ".deps/loss-env",
+      "script": "scripts/lahiri_zen_v2.py",
+      "scope": "按 Lahiri 与 Marquardt 第二版表 I 复算 Zen 五比特逻辑一态与十九比特逻辑零态基线。",
+      "upstream": {
+        "url": "https://github.com/remmyzen/rlftqc.git",
+        "commit": "849341f5d7cf9051a721f5beb3bb4a6618e43e2a",
+        "license": "MIT"
+      }
+    },
+    {
+      "id": "qec-lahiri-gross",
+      "direction": "qec",
+      "environment": ".deps/loss-env",
+      "script": "scripts/lahiri_gross.py",
+      "scope": "按 Lahiri 与 Marquardt v2 表 I 和附录程序模拟 144 比特 gross 码制备，检查逻辑态、复用辅助比特的读出和一至六阶静默故障。"
+    },
+    {
+      "id": "qec-lahiri-surface",
+      "direction": "qec",
+      "environment": ".deps/loss-env",
+      "script": "scripts/lahiri_surface.py",
+      "scope": "按 Lahiri 与 Marquardt 表 I 模拟四个码距的原生表面码制备程序和 ME、UEA 基线。对照图 5 的条件门计时，计算 ME 各检查独立改变 CX 顺序时的二阶静默数下界。"
+    },
+    {
+      "id": "qec-colmenarez-fig5",
+      "direction": "qec",
+      "environment": ".venv",
+      "script": "scripts/colmenarez_fig5.py",
+      "scope": "按 Colmenarez 等图 5 重新采样作者的逻辑零态电路。先按 COLMENAREZ_COMPARISON.md 准备 Zenodo v1 原包，采样后用 colmenarez_compare.py 比较表 1 和图 5。"
+    },
+    {
+      "id": "qec-lahiri-surface-sources",
+      "direction": "qec",
+      "environment": ".deps/loss-env",
+      "script": "scripts/lahiri_surface_sources.py",
+      "scope": "逐线核对 Colmenárez 第一版的七条 ME、UEA 原始电路，沿用已验证的故障计数，比较 Lahiri 表 I 的各列及两种末端纠正计时。"
+    },
+    {
+      "id": "qec-lahiri-state-preparation",
+      "direction": "qec",
+      "environment": ".deps/loss-env",
+      "script": "scripts/lahiri_state_preparation.py",
+      "scope": "在表 I 点名的三条 Zen 逻辑零态制备线路上核对目标态、资源和逐阶故障结果。",
+      "upstream": {
+        "url": "https://github.com/remmyzen/rlftqc.git",
+        "commit": "849341f5d7cf9051a721f5beb3bb4a6618e43e2a",
+        "license": "MIT"
+      }
+    },
+    {
+      "id": "qec-lahiri-cube-hadamard",
+      "direction": "qec",
+      "environment": ".deps/loss-env",
+      "script": "scripts/lahiri_cube_hadamard.py",
+      "scope": "按 Lahiri 表 II 的距离二故障定义复算 Kuehnke 图 3a–c 的三条立方码逻辑门。",
+      "upstream": {
+        "url": "https://github.com/erkue/htlogicalgates.git",
+        "commit": "2acfa82598e8d6c2ba1f60975aca60cf03d3114d",
+        "license": "MIT"
+      }
+    },
+    {
+      "id": "qec-lahiri-goto-preparation",
+      "direction": "qec",
+      "environment": ".deps/loss-env",
+      "script": "scripts/lahiri_goto_preparation.py",
+      "scope": "从 Goto 图 1c 转录七比特制备线路，按 Lahiri 表 I 的资源和故障指标作对照。"
+    },
+    {
+      "id": "qec-zen-surface17",
+      "direction": "qec",
+      "environment": ".deps/loss-env",
+      "script": "scripts/zen_surface17.py",
+      "scope": "按正式版图 8e、9a 的两条二维电路在相同门后噪声下模拟逻辑零态制备，逐点对照图 9b。"
+    },
+    {
+      "id": "qec-zen-distance5",
+      "direction": "qec",
+      "environment": ".deps/loss-env",
+      "script": "scripts/zen_distance5.py",
+      "scope": "按 Zen 正式版附录 S 运行三条距离 5 制备电路和编码基线，对照图 13 的资源与逻辑错误率。",
+      "upstream": {
+        "url": "https://github.com/remmyzen/rlftqc.git",
+        "commit": "849341f5d7cf9051a721f5beb3bb4a6618e43e2a",
+        "license": "MIT"
+      }
+    },
+    {
+      "id": "qec-zen-table1",
+      "direction": "qec",
+      "environment": ".deps/loss-env",
+      "script": "scripts/zen_table1.py",
+      "scope": "重放 Zen 正式版附录 M 的距离 3 电路，对照表 I 两种方法的资源、目标态及单故障。",
+      "upstream": {
+        "url": "https://github.com/remmyzen/rlftqc.git",
+        "commit": "849341f5d7cf9051a721f5beb3bb4a6618e43e2a",
+        "license": "MIT"
+      }
+    },
+    {
+      "id": "qec-zen-steane-search",
+      "direction": "qec",
+      "environment": ".deps/zen-ppo",
+      "script": "scripts/zen_steane_ppo.py",
+      "scope": "按附录 B 标准预算从空电路重训十个 PPO 智能体，对照表 I 的全连接 Steane 逻辑零态联合搜索。",
+      "upstream": {
+        "url": "https://github.com/remmyzen/rlftqc.git",
+        "commit": "849341f5d7cf9051a721f5beb3bb4a6618e43e2a",
+        "license": "MIT"
+      }
+    },
+    {
+      "id": "control-fujii-capacity-sweep",
+      "direction": "control",
+      "environment": ".venv-spin",
+      "script": "scripts/fujii_capacity_sweep.py",
+      "scope": "独立仿真 Fujii 与 Nakajima 图 5 右侧五档耦合强度的总容量，每条曲线使用 20 个五自旋储备池。"
+    },
+    {
+      "id": "qec-zen-steane-verification",
+      "direction": "qec",
+      "environment": ".deps/loss-env",
+      "script": "scripts/zen_steane_verification.py",
+      "scope": "按正式版图 6a 与 Goto 原图复现 Steane 逻辑零态的两条验证电路和无验证基线，比较图 6c、6d 的接受率和条件逻辑错误率。"
+    },
+    {
+      "id": "qec-zen-five-verification",
+      "direction": "qec",
+      "environment": ".deps/loss-env",
+      "script": "scripts/zen_five_verification.py",
+      "scope": "复现 Zen 图 6b 五比特逻辑负态，对照强化学习、Chao–Reichardt 和无验证电路在图 6c、6d 的接受率及条件逻辑错误率。"
+    },
+    {
+      "id": "qec-zen-steane-connectivity",
+      "direction": "qec",
+      "environment": ".deps/loss-env",
+      "script": "scripts/zen_steane_connectivity.py",
+      "scope": "按图 8a、8c 的门序与物理布局，复现图 21 七比特 Steane 码的接受率和条件逻辑错误率。"
+    },
+    {
+      "id": "qec-zen-five-connectivity",
+      "direction": "qec",
+      "environment": ".deps/loss-env",
+      "script": "scripts/zen_five_connectivity.py",
+      "scope": "按图 8b、8d 的电路逐点对照 Zen 图 21a、21b 的接受率与条件逻辑错误率，比较连通性带来的门数与错误率变化。"
+    },
+    {
+      "id": "qec-bravyi-kitaev",
+      "direction": "qec",
+      "environment": ".deps/zen-ppo",
+      "script": "scripts/bravyi_kitaev_compare.py",
+      "scope": "按 BRAVYI_KITAEV_COMPARISON.md 准备 .upstream/quant-ph-0403025v2.tar，仿真两种魔态蒸馏协议并逐点对照原图和公式。"
+    },
+    {
+      "id": "control-braunstein-kimble",
+      "direction": "control",
+      "environment": ".deps/bk98",
+      "script": "scripts/braunstein_kimble.py",
+      "scope": "按 BRAUNSTEIN_KIMBLE_COMPARISON.md 准备 .upstream/bk98.pdf 和 pdfimages，仿真奇猫态的量子与经典传态，比较式 (12) 下的保真度和图 2 的可见轮廓。"
+    },
+    {
+      "id": "control-cirac-transfer",
+      "direction": "control",
+      "environment": ".deps/bk98",
+      "script": "scripts/cirac_transfer.py",
+      "scope": "按 CIRAC_TRANSFER_COMPARISON.md 准备 .upstream/quant-ph-9611017v1.tar.gz，构造双腔脉冲，独立传播单激发振幅，对照式 (10) 和图 2。"
+    },
+    {
+      "id": "control-birnbaum-blockade",
+      "direction": "control",
+      "environment": ".deps/bk98",
+      "script": "scripts/birnbaum_blockade.py",
+      "scope": "按 BIRNBAUM_BLOCKADE_COMPARISON.md 准备 Nature 补充 PDF 与 pdftocairo，计算铯原子双偏振腔能谱与零延迟强度关联，对照表 I 和两幅补图。"
+    },
+    {
+      "id": "qec-sivak-stim",
+      "direction": "qec",
+      "environment": ".deps/zen-ppo",
+      "script": "scripts/sivak_stim.py",
+      "scope": "按 SIVAK_STIM_COMPARISON.md 准备三个上游模块，按图 5a 和 S8 比较四个漂移周期、三档探索下的累计探测事件。"
+    },
+    {
+      "id": "qec-sivak-scaling",
+      "direction": "qec",
+      "environment": ".deps/zen-ppo",
+      "script": "scripts/sivak_scaling.py",
+      "scope": "按 SIVAK_SCALING_COMPARISON.md 准备三个上游模块，仿真图 5b 的表面码电路与局部依赖，从原图复算交叉阈值和图 5c 的学习速度。"
+    },
+    {
+      "id": "qec-sivak-static",
+      "direction": "qec",
+      "environment": ".deps/zen-ppo",
+      "script": "scripts/sivak_static_analysis.py",
+      "scope": "从 21 组带噪训练记录重算图 5b、5c 的逻辑错误率、交叉区和速度。重新训练及解码对照见 SIVAK_STATIC_COMPARISON.md。"
+    },
+    {
+      "id": "qec-sivak-threshold",
+      "direction": "qec",
+      "environment": ".deps/zen-ppo",
+      "script": "scripts/sivak_threshold_analysis.py",
+      "scope": "图 5b、5c 每门 30 个控制量，默认复算固定初值组，加 --pilot 复算先导组。环境变量、独立输出目录、训练与补测见 SIVAK_THRESHOLD_COMPARISON.md。"
+    },
+    {
+      "id": "qec-sivak-speed",
+      "direction": "qec",
+      "environment": ".deps/zen-ppo",
+      "script": "scripts/sivak_speed_analysis.py",
+      "scope": "重算图 5c 同一批轮次中各码距的收敛系数，分开比较图注公式和图中散点。重复训练、窗口与评估噪声见 SIVAK_SPEED_COMPARISON.md。"
+    },
+    {
+      "id": "qec-sivak-size",
+      "direction": "qec",
+      "environment": ".deps/zen-ppo",
+      "script": "scripts/sivak_size_analysis.py",
+      "scope": "图 5c 更换门灵敏度后，用两对训练种子重算近优逻辑收敛系数。门级结构对照与训练命令见 SIVAK_SIZE_COMPARISON.md。"
+    },
+    {
+      "id": "qec-sivak-precision",
+      "direction": "qec",
+      "environment": ".deps/zen-ppo",
+      "script": "scripts/sivak_precision_analysis.py",
+      "scope": "按局部结构选取相近的码距，分开与合并计算图 5c 近优速度及解码抽样区间。独立解码和重算方法见 SIVAK_PRECISION_COMPARISON.md。"
+    },
+    {
+      "id": "qec-sivak-seeds",
+      "direction": "qec",
+      "environment": ".deps/zen-ppo",
+      "script": "scripts/sivak_reference_analysis.py",
+      "scope": "从已存计数重算图 5c 码距 13 和 15 的学习速度。固定 16 条训练轨迹，比较原有、新增和合并理想参照，分别估计训练种子与测量的影响。见 SIVAK_SEEDS_COMPARISON.md。"
+    },
+    {
+      "id": "qec-sivak-matched",
+      "direction": "qec",
+      "environment": ".deps/zen-ppo",
+      "script": "scripts/sivak_matched_analysis.py",
+      "scope": "从已存计数重算图 5c 码距 11、13、15 的学习速度与抽样范围。训练、参照补测和物理门分析见 SIVAK_MATCHED_COMPARISON.md。"
+    },
+    {
+      "id": "qec-sivak-endpoints",
+      "direction": "qec",
+      "environment": ".deps/zen-ppo",
+      "script": "scripts/sivak_endpoints_analysis.py",
+      "scope": "复用三距 24 条训练和 96 批补测计数，分别重算更新理想参照、更新差分端点及合并后的学习速度。比较 36 个重叠窗口，见 SIVAK_ENDPOINTS_COMPARISON.md。"
+    },
+    {
+      "id": "qec-sivak-dispersion",
+      "direction": "qec",
+      "environment": ".deps/zen-ppo",
+      "script": "scripts/sivak_dispersion.py",
+      "scope": "用图 5c 三距计数估计共享理想参照和策略测量的影响，比较训练种子之间的差异和改变拟合窗口时的配对差值。见 SIVAK_DISPERSION_COMPARISON.md。"
+    },
+    {
+      "id": "qec-sivak-embedded",
+      "direction": "qec",
+      "environment": ".deps/zen-ppo",
+      "script": "scripts/sivak_embedded_analysis.py",
+      "scope": "把码距 13 嵌入 15，复算图 5c 的整码收敛系数和直接更新条件一致的门、奖励的衰减速度。见 SIVAK_EMBEDDED_COMPARISON.md。"
     }
   ]
 }

@@ -1,0 +1,43 @@
+{
+  "status": "passed",
+  "exit_code": 0,
+  "paper_reproduced": false,
+  "scope": "Fresh paired Fig. 4b evaluation of previously independently trained final DDPG; both simulation conditions.",
+  "command": [
+    "tmp/anteneh-fig12b-env/bin/python",
+    "research/quantum-paper-lab/directions/control/scripts/run_mot_fig4b.py",
+    "--data",
+    "tmp/mot-fig4-release/exp_MOT_dataset/FluoImgs7_results",
+    "--checkpoint",
+    "research/quantum-paper-lab/directions/control/results/mot-full-20261102/checkpoint.pt",
+    "--reference",
+    "research/quantum-paper-lab/directions/control/results/mot-fig4b-20261211/paper-curves.csv",
+    "--output",
+    "research/quantum-paper-lab/directions/control/results/mot-fig4b-20261211"
+  ],
+  "training_run": "control-mot-full",
+  "training_seed": 42,
+  "evaluation_seeds": [
+    0,
+    199
+  ],
+  "selection": "final checkpoint, all episodes",
+  "offset_MHz": 4,
+  "offset_jump_MHz": 5,
+  "jump_step": 15,
+  "linewidth_MHz": 6.063,
+  "author_commit": "f2ba16c5e97fbd3dad724815a82908116dfba8bf",
+  "checkpoint_sha256": "1338dc7f5d302e5e202d0bb019eecd32e7b028ad496c49878ed26a17587900f4",
+  "reference_sha256": "bf10c270d69778ff4d219ac960c28e2f28f0b9362f7624e5a420aa7335d8baf8",
+  "data_sha256": {
+    "LUT_L.npy": "d1c833910b426fed625795d14e0d715a0031a7c98ae58193c263c52b21909fac",
+    "LUT_T.npy": "e442dfe2e4d7f0ff7b0f1e3d5cc0bed94a87d541f99a8777f7e9d038e95c4c43",
+    "MOT_fluo_img_generator.h5": "cb43e86214a6af5d147a2640283e8b69466d28fbe14f24a667f878b44faaaac1",
+    "N_max.npy": "0c345ddaa46d8d3680eaf1a595ff7ff0769195c21c813a81f545194b78e0e0ee",
+    "det_L.npy": "0a284a3ec085ceee6f23442716a876d7600d98b6348b42068e6cdaa2c3c9418a",
+    "det_T.npy": "fa7e6d8c530c8dfef624bf0f11eb6cf78fcad8230d1b695757188599458a686c"
+  },
+  "python": "3.11.15",
+  "torch": "2.7.1",
+  "numpy": "1.26.4"
+}

@@ -71,7 +71,7 @@
 
 [完整运行](results/author-detection-full-20261102/run.json) 已完成原文12个曝光点，每点20张独立校准图与100张测试图，共1440张，其中1200张用于测试。运行历时17356.14秒（4.82小时），进程峰值RSS为787.04 MB。原生状态为 `completed`，配置、源码哈希和历史限制保留原样；其中“未做完整Fisher下界”仅指这次图像运行，下文另有Fisher计算。
 
-[全部96条指标](results/author-detection-full-20261102/metrics.json) · [汇总](results/author-detection-full-20261102/summary.json) · FP/FN曲线（公开版未附） · 方差与耗时（公开版未附）
+[全部96条指标](results/author-detection-full-20261102/metrics.json) · [汇总](results/author-detection-full-20261102/summary.json) · [FP/FN曲线](results/author-detection-full-20261102/error-rates.png) · [方差与耗时](results/author-detection-full-20261102/variance-and-cost.png)
 
 下表是条件 FP/FN（%），分别以空位/占据位数作分母。5/20/40ms的分母依次为72193/87807、71786/88214、72158/87842；同帧串扰使位点不独立，未套用独立位点区间。
 
@@ -130,7 +130,7 @@
 
 ## Fisher 矩阵与 NN/SN/AN 方差下界
 
-[结果](results/author-fisher-refined-20261102/metrics.json) · [条件](results/author-fisher-refined-20261102/run.json) · 对照图（公开版未附） · [实现](scripts/atom_fisher.py)
+[结果](results/author-fisher-refined-20261102/metrics.json) · [条件](results/author-fisher-refined-20261102/run.json) · [对照图](results/author-fisher-refined-20261102/comparison.png) · [实现](scripts/atom_fisher.py)
 
 按原文式(1)–(9)计算精确Poisson–Gaussian混合密度及对光电子期望λ的解析导数，再组成25×25 Fisher矩阵。采用101²图像、81² PSF、5×5个位点（坐标10/30/50/70/90），中心下标12；25个位点振幅均作为未知参数，背景、offset、gain与读出σ已知。中心方差下界为逆矩阵的(12,12)元，不能只取中心对角元素的倒数。边界PSF裁剪后保留原质量，没有逐列重新归一化。
 

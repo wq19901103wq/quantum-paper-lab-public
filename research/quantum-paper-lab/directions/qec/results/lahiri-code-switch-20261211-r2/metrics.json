@@ -1,0 +1,140 @@
+{
+  "steane_to_rm": {
+    "metrics": {
+      "available_ancillas": 2,
+      "used_ancillas": 2,
+      "depth": 20,
+      "two_qubit_gates": 40,
+      "detectors": 4,
+      "silent1": 0,
+      "undecodable_cost": 0.0
+    },
+    "ideal_branches": 1,
+    "valid_choi_branches": 1,
+    "detector_masks": [
+      [
+        1,
+        0
+      ],
+      [
+        2,
+        0
+      ],
+      [
+        4,
+        0
+      ],
+      [
+        8,
+        0
+      ]
+    ],
+    "single_faults": 670,
+    "fault_counts": {
+      "input": 51,
+      "CX": 540,
+      "H": 15,
+      "readout": 4,
+      "CZ": 60
+    },
+    "fault_branches": 670,
+    "detected_faults": 542,
+    "undecodable_events": 0,
+    "forfeited_events": 0,
+    "silent_fault_details": []
+  },
+  "rm_to_steane": {
+    "metrics": {
+      "available_ancillas": 16,
+      "used_ancillas": 8,
+      "depth": 4,
+      "two_qubit_gates": 22,
+      "detectors": 1,
+      "silent1": 0,
+      "undecodable_cost": 0.0
+    },
+    "ideal_branches": 128,
+    "valid_choi_branches": 128,
+    "detector_masks": [
+      [
+        255,
+        0
+      ]
+    ],
+    "single_faults": 476,
+    "fault_counts": {
+      "input": 114,
+      "H": 24,
+      "CX": 330,
+      "readout": 8
+    },
+    "fault_branches": 60928,
+    "detected_faults": 120,
+    "undecodable_events": 0,
+    "forfeited_events": 0,
+    "silent_fault_details": []
+  },
+  "figure6a_failed_orientation": {
+    "metrics": {
+      "available_ancillas": 2,
+      "used_ancillas": 2,
+      "depth": 20,
+      "two_qubit_gates": 40,
+      "detectors": 4,
+      "silent1": 1,
+      "undecodable_cost": 0.0
+    },
+    "ideal_branches": 1,
+    "valid_choi_branches": 1,
+    "detector_masks": [
+      [
+        1,
+        0
+      ],
+      [
+        2,
+        0
+      ],
+      [
+        4,
+        0
+      ],
+      [
+        8,
+        0
+      ]
+    ],
+    "single_faults": 670,
+    "fault_counts": {
+      "input": 51,
+      "CX": 540,
+      "H": 15,
+      "readout": 4,
+      "CZ": 60
+    },
+    "fault_branches": 670,
+    "detected_faults": 540,
+    "undecodable_events": 0,
+    "forfeited_events": 0,
+    "silent_fault_details": [
+      {
+        "after": 32,
+        "op": [
+          "CX",
+          6,
+          15
+        ],
+        "paulis": [
+          [
+            6,
+            "X"
+          ],
+          [
+            15,
+            "Z"
+          ]
+        ]
+      }
+    ]
+  }
+}

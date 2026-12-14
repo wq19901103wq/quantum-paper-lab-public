@@ -1,0 +1,30 @@
+{
+  "status": "passed",
+  "exit_code": 0,
+  "run_format": "standalone",
+  "scope": "AtomMovr Fig. 2b author simulation archive, distribution recomputed from stored samples",
+  "identity": "author_archive",
+  "paper_reproduced": false,
+  "completed_at": "2026-12-10T09:34:52.745904+00:00",
+  "command": [
+    "~/.local/bin/python3.11",
+    "scripts/compare_atommovr_fig2b.py",
+    "author-data",
+    "--source",
+    "../../../../tmp/atommovr-feasibility-20261106/fig2b_final_260505.nc",
+    "--output",
+    "results/atommovr-fig2b-author-20261210"
+  ],
+  "source_url": "https://raw.githubusercontent.com/bernienlab/atommovr/cca2553985bb9d81b19cae9b83074df4816502f9/data/fig2b_final_260505.nc",
+  "source_sha256": "e23fc483beb886f598d159a31ca808ebe55ce580fadf92e1ee8f69cd1493d2b1",
+  "environment": {
+    "atommovr": "0.2.0",
+    "numpy": "2.4.6",
+    "scipy": "1.17.1",
+    "matplotlib": "3.11.2",
+    "xarray": "2026.9.0",
+    "pandas": "3.1.1"
+  },
+  "completed_evaluations": 0,
+  "archived_evaluations": 3000
+}

@@ -2,7 +2,7 @@
 
 **图 4 的作者归档重算、原预算新仿真及对照已完成（2026-11-06）。** 新仿真复现了主要趋势：寿命损耗占主导时 Balance & Compact 更有利，交接损耗占主导时 Hungarian 更有利。两算法逐点成功率相对作者归档的平均绝对差分别为 2.23、2.35 个百分点，最大差分别为 9.5、10.0 个百分点，不能称为逐点一致或统计等价。
 
-本次只完成选定的图 4 任务；图 3、图 5 未在本次运行，整篇论文仍标为部分完成。原图随机种子、数据生成时的代码和依赖版本未知，因此这里对齐的是公开 Notebook 设置与固定作者实现，不能保证完全还原当时的生成环境。
+本报告记录 11 月 6 日完成的图 4。原图随机种子、数据生成时的代码和依赖版本未知，这里按公开 Notebook 设置与固定作者实现比较。12 月 10 日另行完成了图 2a 的寿命与目标规模、图 2b 的多轮重排、图 5c 的双物种重排，以及图 5d、5e 的装载率与布局比较。图 3 与表 1 也已重跑。公开下界代码的目标数大于绘图横轴，发表批次缺少可确认规模的逐次数据。[图 3 与表 1 对照](ATOMMOVR_FIG3_COMPARISON.md) · [图 5d、5e 成功率和搬运时间](ATOMMOVR_FIG5DE_COMPARISON.md) · [图 2a 成功率与阈值](ATOMMOVR_FIG2A_COMPARISON.md) · [图 2b 填充率分布](ATOMMOVR_FIG2B_COMPARISON.md) · [图 5c 成功次数与曲线](ATOMMOVR_FIG5C_COMPARISON.md)
 
 [论文阅读](../../docs/ATOMMOVR_REARRANGEMENT.md) · [运行脚本](scripts/run_atommovr_fig4.py) · [来源与许可](THIRD_PARTY.md#atommovr-图-4)
 
@@ -36,9 +36,9 @@
 
 归档的网格最大/最小成功率分别为 Hungarian 0.0025–0.9025、Balance & Compact 0.0475–0.8625。按点估计，Hungarian 在 188 点较高，Balance & Compact 在 208 点较高，4 点相同；这只是曲面描述，不能把所有差异都称为显著优势，也不能把 400 个共享初态池的网格点当作 400 次独立重复实验。
 
-作者归档数据重画的图 4（公开版未附）
+![作者归档数据重画的图 4](results/atommovr-fig4-author-20261106/figure4.png)
 
-矢量 PDF（公开版未附） 保留四面板；颜色、字号和布局作本地展示，数据、轴、切片、平滑宽度与原误差条公式保持原口径。NetCDF 缺少具体损耗坐标和完整物理参数，横纵轴根据同提交 Notebook 循环恢复；尚未确认生成数据时的实际提交和依赖版本。
+矢量 PDF（公开版仅附 PNG） 保留四面板；颜色、字号和布局作本地展示，数据、轴、切片、平滑宽度与原误差条公式保持原口径。NetCDF 缺少具体损耗坐标和完整物理参数，横纵轴根据同提交 Notebook 循环恢复；尚未确认生成数据时的实际提交和依赖版本。
 
 ## 新仿真与最终对照
 
@@ -55,9 +55,9 @@
 
 新仿真全网格成功率范围为 Hungarian 0.0025–0.9050、Balance & Compact 0.0525–0.8525。点估计中，Hungarian 在 190 点较高，Balance & Compact 在 210 点较高，没有相同点。新旧两组都非平局的 396 点中，371 点的算法优劣方向一致、25 点相反；另外 4 点在作者归档中是平局。这个计数描述曲面，没有进行全网格显著性检验。
 
-新采样的图 4（公开版未附）
+![新采样的图 4](results/atommovr-fig4-20261106/figure4.png)
 
-新图矢量 PDF（公开版未附） · [新仿真指标](results/atommovr-fig4-20261106/metrics.json)
+新图矢量 PDF（公开版仅附 PNG） · [新仿真指标](results/atommovr-fig4-20261106/metrics.json)
 
 以下是补充的曲面差异统计，定义为“新仿真减作者归档”，不替代原成功率和比值指标，也没有事后设定通过阈值。
 
@@ -69,9 +69,9 @@
 | 最大绝对差（百分点） | 9.5 | 10.0 |
 | 曲面相关系数 | 0.9942 | 0.9902 |
 
-新仿真与作者归档之差及图 4d 切片（公开版未附）
+![新仿真与作者归档之差及图 4d 切片](results/atommovr-fig4-20261106/comparison/comparison.png)
 
-对照矢量 PDF（公开版未附） · [完整对照数值](results/atommovr-fig4-20261106/comparison/comparison.json)
+对照矢量 PDF（公开版仅附 PNG） · [完整对照数值](results/atommovr-fig4-20261106/comparison/comparison.json)
 
 图 4d 的寿命约 13.90 秒切片也保留了随交接损耗增大、Hungarian 相对更有利的趋势：低交接端 rH/rBC 为作者 0.661、新仿真 0.699；高交接端为作者 1.181、新仿真 1.623。切片并不逐点吻合或严格单调，临界交叉位置不能据此当作精确值。图中继续使用作者的 ratio/√400 误差条；它不是 95% 置信区间，不能用两条误差条是否重叠来判定复现成功。
 
@@ -79,7 +79,7 @@
 
 ## `sufficient_rate` 的解释限制
 
-固定源码的 [`benchmarking.py`](https://github.com/bernienlab/atommovr/blob/cca2553985bb9d81b19cae9b83074df4816502f9/atommovr/utils/benchmarking.py) 在动作完成后才对 `initial_config` 计算 sufficient 标记（第 858–871 行）。但该变量与 `AtomArray.matrix` 共享存储：初始化使用 reshape 视图，重采时又直接赋为同一数组。[`AtomArray.py`](https://github.com/bernienlab/atommovr/blob/cca2553985bb9d81b19cae9b83074df4816502f9/atommovr/utils/AtomArray.py) 的动作与多占据处理会先原地修改它，随后真空损耗通过 [`core.py:atom_loss`](https://github.com/bernienlab/atommovr/blob/cca2553985bb9d81b19cae9b83074df4816502f9/atommovr/utils/core.py) 返回新数组。因而标记所读数组不是不可变的初态快照，也不一定是最终阵列。
+固定源码的 `benchmarking.py`（公开版未附） 在动作完成后才对 `initial_config` 计算 sufficient 标记（第 858–871 行）。但该变量与 `AtomArray.matrix` 共享存储：初始化使用 reshape 视图，重采时又直接赋为同一数组。`AtomArray.py`（公开版未附） 的动作与多占据处理会先原地修改它，随后真空损耗通过 `core.py:atom_loss`（公开版未附） 返回新数组。因而标记所读数组不是不可变的初态快照，也不一定是最终阵列。
 
 新仿真 800 个算法×参数单元中，32 个 `sufficient_rate=0.9975`，其余为 1；按返回比例还原共 32 个 false 标记。作者归档有 41 个单元低于 1，对应 46 个 false 标记。**不能将这些数直接叫作“重采 100 次仍未够原子”的次数。** 没有保存逐次重采计数和动作前数量，无法为每个标记追溯原因；归档生成版本也未知。
 

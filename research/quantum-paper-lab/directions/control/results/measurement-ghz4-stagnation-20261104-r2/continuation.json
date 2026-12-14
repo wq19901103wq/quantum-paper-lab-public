@@ -1,0 +1,64 @@
+{
+  "start_fidelity_mean": 0.49619805812835693,
+  "arms": {
+    "single_shot-20261104": {
+      "mode": "single_shot",
+      "seed": 20261104,
+      "updates": 200,
+      "episodes": 102400,
+      "fidelity_mean": 0.496510856629815,
+      "fidelity_sd": 0.027205464921080117,
+      "energy_mean": -2.9811244010925293,
+      "above_half_count": 0,
+      "paired_change_mean": 0.0003127924334585259,
+      "paired_change_se": 0.000499043816168494,
+      "elapsed_seconds": 96.81518079194939
+    },
+    "single_shot-20261105": {
+      "mode": "single_shot",
+      "seed": 20261105,
+      "updates": 200,
+      "episodes": 102400,
+      "fidelity_mean": 0.496252024098656,
+      "fidelity_sd": 0.027322725370475722,
+      "energy_mean": -2.980292558670044,
+      "above_half_count": 0,
+      "paired_change_mean": 5.3959902299538955e-05,
+      "paired_change_se": 0.0005030238921242448,
+      "elapsed_seconds": 93.05492579197744
+    },
+    "expected_energy-20261104": {
+      "mode": "expected_energy",
+      "seed": 20261104,
+      "updates": 200,
+      "episodes": 102400,
+      "fidelity_mean": 0.4984750017831102,
+      "fidelity_sd": 0.02205569419949526,
+      "energy_mean": -2.9931063652038574,
+      "above_half_count": 0,
+      "paired_change_mean": 0.0022769375867537746,
+      "paired_change_se": 0.0009942632042134467,
+      "elapsed_seconds": 96.19991991604911
+    },
+    "expected_energy-20261105": {
+      "mode": "expected_energy",
+      "seed": 20261105,
+      "updates": 200,
+      "episodes": 102400,
+      "fidelity_mean": 0.4982895323354278,
+      "fidelity_sd": 0.022485159815060763,
+      "energy_mean": -2.9904048442840576,
+      "above_half_count": 0,
+      "paired_change_mean": 0.002091468139071367,
+      "paired_change_se": 0.0009997715607334885,
+      "elapsed_seconds": 90.3801461670082
+    }
+  },
+  "limits": [
+    "Two continuation RNG seeds from ONE failed final policy; not two independent full training runs.",
+    "Both arms reset optimizer and learning rate; neither is ordinary resume at the exhausted schedule.",
+    "Expected reward uses state information unavailable to an experiment; objective mean is unchanged.",
+    "A short continuation only tests local recovery; failure does not rule out a benefit from scratch.",
+    "All arms use seed200042 and 1000 episodes; no checkpoint, trajectory or arm selection."
+  ]
+}

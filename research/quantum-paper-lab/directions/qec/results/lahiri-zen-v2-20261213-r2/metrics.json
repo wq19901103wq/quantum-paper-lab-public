@@ -1,0 +1,310 @@
+{
+  "perfect": {
+    "appendix_m_2": {
+      "metrics": {
+        "available_ancillas": 2,
+        "used_ancillas": 2,
+        "depth": 12,
+        "two_qubit_gates": 12,
+        "detectors": 2,
+        "silent1": 0,
+        "herald": 2.466666666666667,
+        "waste": 14.666666666666666
+      },
+      "waste_breakdown": [
+        {
+          "alarm": 1,
+          "kind": "CX",
+          "faults": 22,
+          "weight15": 22
+        },
+        {
+          "alarm": 1,
+          "kind": "CZ",
+          "faults": 8,
+          "weight15": 8
+        },
+        {
+          "alarm": 1,
+          "kind": "H",
+          "faults": 5,
+          "weight15": 25
+        },
+        {
+          "alarm": 1,
+          "kind": "input",
+          "faults": 4,
+          "weight15": 20
+        },
+        {
+          "alarm": 1,
+          "kind": "readout",
+          "faults": 1,
+          "weight15": 15
+        },
+        {
+          "alarm": 2,
+          "kind": "CX",
+          "faults": 22,
+          "weight15": 22
+        },
+        {
+          "alarm": 2,
+          "kind": "CZ",
+          "faults": 14,
+          "weight15": 14
+        },
+        {
+          "alarm": 2,
+          "kind": "H",
+          "faults": 6,
+          "weight15": 30
+        },
+        {
+          "alarm": 2,
+          "kind": "input",
+          "faults": 4,
+          "weight15": 20
+        },
+        {
+          "alarm": 2,
+          "kind": "readout",
+          "faults": 1,
+          "weight15": 15
+        },
+        {
+          "alarm": 3,
+          "kind": "CX",
+          "faults": 8,
+          "weight15": 8
+        },
+        {
+          "alarm": 3,
+          "kind": "CZ",
+          "faults": 6,
+          "weight15": 6
+        },
+        {
+          "alarm": 3,
+          "kind": "H",
+          "faults": 3,
+          "weight15": 15
+        }
+      ],
+      "target_stabilizer_expectations": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "ancillary_z_expectations": [
+        1,
+        1
+      ],
+      "exact_herald": "37/15",
+      "exact_waste": "44/3",
+      "single_faults": 233,
+      "single_faults_by_kind": {
+        "input": 21,
+        "H": 30,
+        "CX": 135,
+        "CZ": 45,
+        "readout": 2
+      },
+      "distinct_location_fault_pairs": null,
+      "silent1_if_flags_ignored": 33
+    },
+    "5_3_5.stim": {
+      "original_wires": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        7
+      ],
+      "metrics": {
+        "available_ancillas": 2,
+        "used_ancillas": 2,
+        "depth": 12,
+        "two_qubit_gates": 12,
+        "detectors": 2,
+        "silent1": 0,
+        "herald": 2.466666666666667,
+        "waste": 16.8
+      },
+      "waste_breakdown": [
+        {
+          "alarm": 1,
+          "kind": "CX",
+          "faults": 20,
+          "weight15": 20
+        },
+        {
+          "alarm": 1,
+          "kind": "CZ",
+          "faults": 14,
+          "weight15": 14
+        },
+        {
+          "alarm": 1,
+          "kind": "H",
+          "faults": 5,
+          "weight15": 25
+        },
+        {
+          "alarm": 1,
+          "kind": "input",
+          "faults": 2,
+          "weight15": 10
+        },
+        {
+          "alarm": 1,
+          "kind": "readout",
+          "faults": 1,
+          "weight15": 15
+        },
+        {
+          "alarm": 2,
+          "kind": "CX",
+          "faults": 26,
+          "weight15": 26
+        },
+        {
+          "alarm": 2,
+          "kind": "CZ",
+          "faults": 8,
+          "weight15": 8
+        },
+        {
+          "alarm": 2,
+          "kind": "H",
+          "faults": 8,
+          "weight15": 40
+        },
+        {
+          "alarm": 2,
+          "kind": "input",
+          "faults": 6,
+          "weight15": 30
+        },
+        {
+          "alarm": 2,
+          "kind": "readout",
+          "faults": 1,
+          "weight15": 15
+        },
+        {
+          "alarm": 3,
+          "kind": "CX",
+          "faults": 18,
+          "weight15": 18
+        },
+        {
+          "alarm": 3,
+          "kind": "CZ",
+          "faults": 6,
+          "weight15": 6
+        },
+        {
+          "alarm": 3,
+          "kind": "H",
+          "faults": 3,
+          "weight15": 15
+        },
+        {
+          "alarm": 3,
+          "kind": "input",
+          "faults": 2,
+          "weight15": 10
+        }
+      ],
+      "target_stabilizer_expectations": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "ancillary_z_expectations": [
+        1,
+        1
+      ],
+      "exact_herald": "37/15",
+      "exact_waste": "84/5",
+      "single_faults": 233,
+      "single_faults_by_kind": {
+        "input": 21,
+        "H": 30,
+        "CX": 135,
+        "CZ": 45,
+        "readout": 2
+      },
+      "distinct_location_fault_pairs": null,
+      "silent1_if_flags_ignored": 33
+    },
+    "archive_two_qubit_gates": {
+      "5_3_0.stim": 14,
+      "5_3_2.stim": 13,
+      "5_3_5.stim": 12,
+      "5_3_6.stim": 13,
+      "5_3_7.stim": 14,
+      "5_3_8.stim": 13,
+      "5_3_9.stim": 13
+    }
+  },
+  "color_appendix_s": {
+    "metrics": {
+      "available_ancillas": 5,
+      "used_ancillas": 5,
+      "depth": 16,
+      "two_qubit_gates": 52,
+      "detectors": 5,
+      "silent1": 0,
+      "herald": 14.666666666666666,
+      "waste": 7.133333333333334,
+      "silent2": 0
+    },
+    "target_stabilizer_expectations": [
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1
+    ],
+    "ancillary_z_expectations": [
+      1,
+      1,
+      1,
+      1,
+      1
+    ],
+    "exact_herald": "44/3",
+    "exact_waste": "107/15",
+    "single_faults": 884,
+    "single_faults_by_kind": {
+      "input": 72,
+      "H": 27,
+      "CX": 780,
+      "readout": 5
+    },
+    "distinct_location_fault_pairs": 384727,
+    "silent1_if_flags_ignored": 172
+  }
+}

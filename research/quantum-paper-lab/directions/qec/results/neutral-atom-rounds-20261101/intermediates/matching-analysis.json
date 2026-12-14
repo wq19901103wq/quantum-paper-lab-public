@@ -1,0 +1,379 @@
+{
+  "scope": "Same-shot matching-graph sensitivity, not an author-configuration identification",
+  "new_shots": 0,
+  "reused_diagnostic_shots": 300000,
+  "method_order": [
+    "decompose_errors=True",
+    "undecomposed DEM; hyperedges ignored"
+  ],
+  "versions": {
+    "stim": "1.16.0",
+    "pymatching": "2.4.0",
+    "numpy": "1.26.4"
+  },
+  "inputs_sha256": {
+    "results/neutral-atom-rounds-20261101/intermediates/diagnostics.json": "36bc23108fc7fda5ea165fb4654ff6fb01d8cddaa6a8b4a95df429046f6d264f",
+    "research/quantum-paper-lab/directions/qec/scripts/analyze_neutral_atom_matching.py": "cae2937f23dd25c4be6b6ee2c90633073e98fa0f8e458e48402e042ed75135c4",
+    "results/neutral-atom-rounds-20261101/circuits/d3-r1.stim": "7320adc75e4e92c4e8d244dcebeeda792cc129baf48fd6528d91051d9cf84732",
+    "results/neutral-atom-rounds-20261101/intermediates/d3-r1-diagnostic.npz": "37e0f68a57ff52cf10ce5e488cd610047a935962b4d7a4b6b6690ca57a4bebf1",
+    "results/neutral-atom-rounds-20261101/circuits/d5-r1.stim": "44525c17c3d8a66608f1982bd59cf77f9dedd8f0e0702929ae48e5f630ab1b51",
+    "results/neutral-atom-rounds-20261101/intermediates/d5-r1-diagnostic.npz": "7aa71bd372d543611077240f65e174c5f9493f58fd835dffc52b2949e754694e",
+    "results/neutral-atom-rounds-20261101/circuits/d3-r4.stim": "1eff1ad1b6c1886a7d90a5cc61c6d0d8211833a3e4477c609451f80e9584b728",
+    "results/neutral-atom-rounds-20261101/intermediates/d3-r4-diagnostic.npz": "794f8aa35d8cbb8cbfe073fadef1501c02b69f87f540c4e27ea5dc29018fe5d9",
+    "results/neutral-atom-rounds-20261101/circuits/d5-r4.stim": "3c1a9e0d1d6db23041728977781182c9c56199342a5d8c1a214c8868d1db6eef",
+    "results/neutral-atom-rounds-20261101/intermediates/d5-r4-diagnostic.npz": "a13553801018b7d67921bc622c2ccc06a65756c269334cf8d56b7fd94f9506c6",
+    "results/neutral-atom-rounds-20261101/circuits/d3-r20.stim": "02670f88a490d1914680880e478dc03fbf41fb9828e6e64e496972b2ccc3e336",
+    "results/neutral-atom-rounds-20261101/intermediates/d3-r20-diagnostic.npz": "45219f38c2137da2338243084ff3346dd10f7c6a4bf934ba0f1c9bb5db930511",
+    "results/neutral-atom-rounds-20261101/circuits/d5-r20.stim": "aad2d93d158df0c68dcd7286c34330a9cb46e211f0937f257c3b1bc2a9a120b8",
+    "results/neutral-atom-rounds-20261101/intermediates/d5-r20-diagnostic.npz": "ba7b31d95964f7c48791b0d5330970b8bf613eabcfb18d3dbf7c46c4e6a21d64"
+  },
+  "rows": [
+    {
+      "distance": 3,
+      "rounds": 1,
+      "shots": 50000,
+      "errors": [
+        231,
+        230
+      ],
+      "lepr": [
+        0.00462,
+        0.004599999999999999
+      ],
+      "undecomposed_minus_decomposed_probability": -2e-05,
+      "paired_difference_approx95": [
+        -0.0002710049189489854,
+        0.00023100491894898541
+      ],
+      "matching_edges": [
+        23,
+        23
+      ],
+      "common_edges": 23,
+      "common_edges_with_changed_weight": 14,
+      "extra_undecomposed_edges": 0,
+      "raw_hyperedges_ignored": 0,
+      "single_fault_failures": [
+        0,
+        0
+      ],
+      "failed_raw_faults_with_more_than_two_detectors": 0,
+      "first_single_fault_failure": null
+    },
+    {
+      "distance": 5,
+      "rounds": 1,
+      "shots": 50000,
+      "errors": [
+        64,
+        62
+      ],
+      "lepr": [
+        0.00128,
+        0.00124
+      ],
+      "undecomposed_minus_decomposed_probability": -4e-05,
+      "paired_difference_approx95": [
+        -0.00015087489767146877,
+        7.087489767146877e-05
+      ],
+      "matching_edges": [
+        77,
+        77
+      ],
+      "common_edges": 77,
+      "common_edges_with_changed_weight": 22,
+      "extra_undecomposed_edges": 0,
+      "raw_hyperedges_ignored": 0,
+      "single_fault_failures": [
+        0,
+        0
+      ],
+      "failed_raw_faults_with_more_than_two_detectors": 0,
+      "first_single_fault_failure": null
+    },
+    {
+      "distance": 3,
+      "rounds": 4,
+      "shots": 50000,
+      "errors": [
+        1189,
+        1445
+      ],
+      "lepr": [
+        0.006054070423216987,
+        0.007387101318494664
+      ],
+      "undecomposed_minus_decomposed_probability": 0.00512,
+      "paired_difference_approx95": [
+        0.004006619648307305,
+        0.006233380351692696
+      ],
+      "matching_edges": [
+        110,
+        150
+      ],
+      "common_edges": 110,
+      "common_edges_with_changed_weight": 94,
+      "extra_undecomposed_edges": 40,
+      "raw_hyperedges_ignored": 181,
+      "single_fault_failures": [
+        0,
+        12
+      ],
+      "failed_raw_faults_with_more_than_two_detectors": 12,
+      "first_single_fault_failure": {
+        "raw_dem_instruction": "error(0.000401125) D5 D9 D12 D16",
+        "detectors": [
+          5,
+          9,
+          12,
+          16
+        ],
+        "observable": [
+          0
+        ],
+        "predictions": [
+          [
+            0
+          ],
+          [
+            1
+          ]
+        ],
+        "matching_edges": [
+          [
+            [
+              5,
+              16
+            ],
+            [
+              9,
+              12
+            ]
+          ],
+          [
+            [
+              5,
+              12
+            ],
+            [
+              9,
+              16
+            ]
+          ]
+        ],
+        "representative_physical_fault": "ExplainedError {\n    dem_error_terms: D5[coords 2,2,1] D9[coords 2,4,1] D12[coords 2,0,2] D16[coords 0,4,2]\n    CircuitErrorLocation {\n        flipped_pauli_product: Y8[coords 1,3]*Y9[coords 2,2]\n        Circuit location stack trace:\n            (after 11 TICKs)\n            at instruction #55 (DEPOLARIZE2) in the circuit\n            at targets #7 to #8 of the instruction\n            resolving to DEPOLARIZE2(0.006) 8[coords 1,3] 9[coords 2,2]\n    }\n}"
+      }
+    },
+    {
+      "distance": 5,
+      "rounds": 4,
+      "shots": 50000,
+      "errors": [
+        676,
+        697
+      ],
+      "lepr": [
+        0.0034148240606825396,
+        0.0035220398413881465
+      ],
+      "undecomposed_minus_decomposed_probability": 0.00042,
+      "paired_difference_approx95": [
+        -0.0003102131134532036,
+        0.0011502131134532036
+      ],
+      "matching_edges": [
+        390,
+        452
+      ],
+      "common_edges": 390,
+      "common_edges_with_changed_weight": 358,
+      "extra_undecomposed_edges": 62,
+      "raw_hyperedges_ignored": 817,
+      "single_fault_failures": [
+        0,
+        0
+      ],
+      "failed_raw_faults_with_more_than_two_detectors": 0,
+      "first_single_fault_failure": null
+    },
+    {
+      "distance": 3,
+      "rounds": 20,
+      "shots": 50000,
+      "errors": [
+        6050,
+        8482
+      ],
+      "lepr": [
+        0.006879037614503976,
+        0.010254023219212404
+      ],
+      "undecomposed_minus_decomposed_probability": 0.04864,
+      "paired_difference_approx95": [
+        0.04558646621683924,
+        0.051693533783160765
+      ],
+      "matching_edges": [
+        622,
+        854
+      ],
+      "common_edges": 622,
+      "common_edges_with_changed_weight": 542,
+      "extra_undecomposed_edges": 232,
+      "raw_hyperedges_ignored": 1269,
+      "single_fault_failures": [
+        0,
+        140
+      ],
+      "failed_raw_faults_with_more_than_two_detectors": 140,
+      "first_single_fault_failure": {
+        "raw_dem_instruction": "error(0.000401125) D5 D9 D12 D16",
+        "detectors": [
+          5,
+          9,
+          12,
+          16
+        ],
+        "observable": [
+          0
+        ],
+        "predictions": [
+          [
+            0
+          ],
+          [
+            1
+          ]
+        ],
+        "matching_edges": [
+          [
+            [
+              5,
+              16
+            ],
+            [
+              9,
+              12
+            ]
+          ],
+          [
+            [
+              5,
+              12
+            ],
+            [
+              9,
+              16
+            ]
+          ]
+        ],
+        "representative_physical_fault": "ExplainedError {\n    dem_error_terms: D5[coords 2,2,1] D9[coords 2,4,1] D12[coords 2,0,2] D16[coords 0,4,2]\n    CircuitErrorLocation {\n        flipped_pauli_product: Y8[coords 1,3]*Y9[coords 2,2]\n        Circuit location stack trace:\n            (after 11 TICKs)\n            at instruction #55 (DEPOLARIZE2) in the circuit\n            at targets #7 to #8 of the instruction\n            resolving to DEPOLARIZE2(0.006) 8[coords 1,3] 9[coords 2,2]\n    }\n}"
+      }
+    },
+    {
+      "distance": 5,
+      "rounds": 20,
+      "shots": 50000,
+      "errors": [
+        4184,
+        4510
+      ],
+      "lepr": [
+        0.004557945585665627,
+        0.004948817956417425
+      ],
+      "undecomposed_minus_decomposed_probability": 0.00652,
+      "paired_difference_approx95": [
+        0.0045358736088399205,
+        0.008504126391160079
+      ],
+      "matching_edges": [
+        2182,
+        2436
+      ],
+      "common_edges": 2182,
+      "common_edges_with_changed_weight": 2086,
+      "extra_undecomposed_edges": 254,
+      "raw_hyperedges_ignored": 5361,
+      "single_fault_failures": [
+        0,
+        0
+      ],
+      "failed_raw_faults_with_more_than_two_detectors": 0,
+      "first_single_fault_failure": null
+    }
+  ],
+  "ratios": [
+    {
+      "rounds": 4,
+      "method": "decomposed",
+      "ratio": 1.7728791632113914,
+      "standard_error": 0.0857870499670638,
+      "approx95": [
+        1.6047365452759463,
+        1.9410217811468364
+      ]
+    },
+    {
+      "rounds": 4,
+      "method": "undecomposed",
+      "ratio": 2.097392889111435,
+      "standard_error": 0.09720817521357232,
+      "approx95": [
+        1.906864865692833,
+        2.2879209125300366
+      ]
+    },
+    {
+      "rounds": 20,
+      "method": "decomposed",
+      "ratio": 1.5092408378322895,
+      "standard_error": 0.03207278398317898,
+      "approx95": [
+        1.4463781812252587,
+        1.5721034944393202
+      ]
+    },
+    {
+      "rounds": 20,
+      "method": "undecomposed",
+      "ratio": 2.0720146324872197,
+      "standard_error": 0.04100862915052461,
+      "approx95": [
+        1.9916377193521915,
+        2.152391545622248
+      ]
+    }
+  ],
+  "decreases": [
+    {
+      "method": "decomposed",
+      "decrease": 0.14870631391569167,
+      "approx95": [
+        0.060525286858261806,
+        0.23688734097312153
+      ]
+    },
+    {
+      "method": "undecomposed",
+      "decrease": 0.012099905914607523,
+      "approx95": [
+        -0.0854812898500635,
+        0.10968110167927854
+      ]
+    }
+  ],
+  "paper_reproduced": false,
+  "sources": [
+    "https://pymatching.readthedocs.io/en/stable/api.html#pymatching.Matching.from_detector_error_model",
+    "https://www.nature.com/articles/s41586-025-09848-5/figures/14"
+  ],
+  "limitations": [
+    "The author ED8a graph construction remains unknown.",
+    "Intervals are pointwise sampling approximations, not simultaneous intervals.",
+    "A larger ratio can result from worse d3 decoding, not improved d5 decoding.",
+    "Only d3/d5 diagnostic endpoints are compared; no full-grid replacement."
+  ]
+}

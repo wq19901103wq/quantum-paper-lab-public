@@ -1,6 +1,6 @@
 # AI × 量子计算逐篇书目
 
-本专题共 131 篇。其中 101 篇直接研究 AI 与量子计算的交叉问题，包括 92 篇用 AI 研究量子问题、9 篇研究量子机器学习。其余 30 篇提供传统算法、实验平台或相邻研究的参照。本专题中有 36 篇进入[实现登记表](../PAPERS.md)，可查代码和运行进展。
+本专题共 133 篇。其中 102 篇直接研究 AI 与量子计算的交叉问题，包括 93 篇用 AI 研究量子问题、9 篇研究量子机器学习。其余 31 篇提供传统算法、实验平台或相邻研究的参照。本专题中有 38 篇进入[实现登记表](../PAPERS.md)，可查代码和运行进展。
 
 按研究任务浏览，每篇列出方法、原文和阅读范围。有本地解读或实现对照时，可从条目直接打开。
 
@@ -148,7 +148,7 @@ flowchart TD
 | 用脉冲神经网络做量子态层析，文中给的能耗是实测还是估算？ | [原文](https://link.springer.com/article/10.1007/s10489-026-07546-x) · 本次核对出版社正式摘要，尚未逐节阅读全文 |  |
 | 图 6 增广探测器错误模型时，Willow 的芯片记录有单独留出吗？ | [怎样读图 6 的芯片结果](../docs/QEC_ON_NEW_DATA.md#怎样读图-6-的芯片结果) · [原文图表](https://arxiv.org/pdf/2611.06605v1#page=13) |  |
 | 哪篇实验在超导量子处理器上端到端训练模型，识别重味喷注？ | [原文](https://arxiv.org/abs/2611.16607) · 依据观察站保存的原论文摘要归类；全文、数据与实现情况需另查 |  |
-| Lahiri 与 Marquardt 表 I 的 silent₁ 如何统计七比特制备中未报警的单故障？ | [打开原文图表](https://arxiv.org/pdf/2611.18504v1#page=6) · 选读 v1 的式 (1)、表 I 中七比特 Steane 码的四行及附录 B。单故障枚举采用电路级 Pauli 故障模型，CSS 逻辑零态的残差判定假定后续分别解码 X 和 Z。表中 silent₁ 统计故障种类 |  |
+| Lahiri 与 Marquardt 表 I 的 silent₁ 如何统计七比特制备中未报警的单故障？ | [打开原文图表](https://arxiv.org/pdf/2611.18504v2#page=6) · 选读 v1 表 I–III、图 3–5、6a、式 (1)、(3) 和附录 B、D.4，以及 v2 表 I–III、图 2–8、式 (2)–(3) 和附录 B、D。按图 3a 和图 4 对齐搜索代数、选优顺序与模型分档，按图 7–8 核对笔记。用 Bravyi 等式 (16) 与表 7 定义 gross 码的独立逻辑基。表 I 的 CSS 计算基态只查 X 残差，五比特完美码查完整 Pauli。silent₁ 统计未报警且残差超重的单故障种类。表 II 的 Reed–Muller 逻辑 H 分别查 X、Z 分量，距离二立方码查零综合征的静默逻辑错误。表 III 双向转换查联合 Pauli 重量 |  |
 | Rapids 在码距 19 每微秒能收一轮综合征，单片和双片 FPGA 多久给出逻辑判决？ | [解码器每微秒收一轮，多久出判决？](../docs/GPT_NEW_QUESTIONS.md#解码器每微秒收一轮多久出判决) · [原文图表](https://arxiv.org/pdf/2611.26447v1#page=10) |  |
 | 中性原子智能体校准的日志一条算什么，能据此算出省了多少人工工时吗？ | [校准日志能说明省了多少人力吗？](../docs/GPT_NEW_QUESTIONS.md#校准日志能说明省了多少人力吗) · [原文图表](https://arxiv.org/pdf/2611.36787v1#page=5) |  |
 | 中性原子丢失后，怎样用作者数据重算图 2d 的每轮逻辑错误率？ | [Fig. 2d 与正式论文逐项对照](../directions/qec/NEUTRAL_ATOM_DECODING_COMPARISON.md#fig-2d-与正式论文逐项对照) · [原文](https://pmc.ncbi.nlm.nih.gov/articles/PMC12727508/) | [中性原子作者权重解码重算](../directions/qec/results/neutral-atom-decoding-20261101-r2/metrics.json) · [脚本](../directions/qec/scripts/neutral_atom_decode.py) · [运行记录](../directions/qec/results/neutral-atom-decoding-20261101-r2/run.json) |
@@ -164,7 +164,7 @@ flowchart TD
 | 控制器只看测量记录，怎样学会选量子门和测量来保护未知的逻辑态？ | [打开原文图表](https://harvest.aps.org/v2/journals/articles/10.1103/PhysRevX.8.031084/fulltext#page=4) · 正式版图 1 给出存储任务、可选控制和测量。图 2 对照训练时可见量子演化的网络与实际策略所用的循环网络 |  |
 | 连续弱测量下，强化学习能让量子倒立摆稳定多久，又怎样评价振子冷却？ | [打开原文图表](https://arxiv.org/pdf/1910.09200v4#page=3) · 图 1 定义稳定与冷却任务，图 2 给出四次势下的波函数、控制效果和比较结果。正文讨论线性二次高斯控制（LQG）的适用条件 |  |
 | 在超导量子比特上用 FPGA 做实时复位，初始化错误率和平均反馈轮数怎样权衡？ | [打开原文图表](https://arxiv.org/pdf/2210.16715v1#page=4) · 选读作者 v1 的图 2、3。图 2 给出决策回路，图 3d 画出初始化错误率随平均循环次数的变化。第 13 页参考文献 [30] 引用振子态制备仿真 |  |
-| 无序自旋系统加一个线性读出，怎样学会计时和预测 NARMA 输出？ | [打开原文图表](https://arxiv.org/pdf/1602.08159v2#page=6) · 图 1 说明输入、储备池与线性读出的连接。图 4a、b 对照六量子比特模型在计时任务和 NARMA 任务上的预测与目标 |  |
+| 无序自旋系统加一个线性读出，怎样学会计时和预测 NARMA 输出？ | [打开原文图表](https://arxiv.org/pdf/1602.08159v2#page=6) · 图 1 说明输入、储备池与线性读出的连接。图 4a、b 对照六量子比特模型在计时任务和 NARMA 任务上的预测与目标。第 II、III、IV 节给出读出、自旋模型和容量公式。图 5 左右两栏已逐点对照 |  |
 | 多个小型量子储备池接收同一输入，合并读出能提高记忆容量吗？ | [打开原文图表](https://arxiv.org/pdf/1803.04574v1#page=7) · 图 1 说明如何共享输入并合并观测。图 3 比较不同复用数下的记忆函数与容量，图 5 比较 NARMA 预测误差 |  |
 | 里德堡原子阵列怎样模拟兴奋和抑制节点，并学会区分两路有噪声的刺激？ | [打开原文图表](https://harvest.aps.org/v2/journals/articles/10.1103/PRXQuantum.3.030325/fulltext#page=9) · 正式版图 5 说明抑制节点的编码，图 6 对照两路刺激强度差与选择概率。图中的里德堡储备池结果来自数值模拟 |  |
 | 中性原子发生丢失时，神经解码器怎样利用逻辑传态时读出的丢失标记？ | [打开原文图表](https://arxiv.org/pdf/2509.11370v1#page=5) · v1 图 1 给出跨逻辑门的解码结构。图 2 在含丢失的 [[15,1,3]] 码传态电路上做数值比较。中性原子设备的实验结果见引用该文的架构论文。另读图 3b 的时空坐标、色标及训练区域 |  |
@@ -182,6 +182,8 @@ flowchart TD
 | 训练置信传播的权重能少解错多少？为什么综合征清零后仍有逻辑错误？ | [同一码和噪声下少错多少](../docs/NEURAL_BELIEF_PROPAGATION.md#同一码和噪声下少错多少) · [原文图表](https://arxiv.org/pdf/1811.07835v2#page=3) |  |
 | Kingston 重校准一周后的新链上，FiLM 和匹配各错多少？ | [Kingston 换了比特链和校准后还准吗？](../docs/QEC_CHIP_TRANSFER.md#kingston-换了比特链和校准后还准吗) · [原文图表](https://harvest.aps.org/v2/journals/articles/10.1103/ftdh-t3yg/fulltext#page=15) |  |
 | QAdapt 在 Willow 十轮实测中，哪个码距的改善区间包含零？ | [只用仿真训练，直接解 Willow 会怎样？](../docs/QEC_CHIP_TRANSFER.md#只用仿真训练直接解-willow-会怎样) · [原文图表](https://arxiv.org/pdf/2607.28422v3#page=14) |  |
+| NV 色心 Ramsey 校准偏差和 pODMR 误报怎样重算？ | [从原始评分重算图 3 和图 4](../directions/control/NV_SENSING_COMPARISON.md#从原始评分重算图-3-和图-4) · [原文](https://arxiv.org/abs/2607.25145) | [NV 量子传感智能体的 Ramsey 与 pODMR 基准离线重算](../directions/control/results/nv-sensing-20261210/metrics.json) · [脚本](../directions/control/scripts/analyze_nv_sensing.py) · [运行记录](../directions/control/results/nv-sensing-20261210/run.json) |
+| 魔态蒸馏能容忍多大的输入错误？ | [定量对照](../directions/qec/BRAVYI_KITAEV_COMPARISON.md#定量对照) · [原文图表](https://arxiv.org/pdf/quant-ph/0403025v2#page=3) | [Bravyi 与 Kitaev 图 2、图 3 的魔态蒸馏](../directions/qec/results/bravyi-kitaev-20261213/metrics.json) · [脚本](../directions/qec/scripts/bravyi_kitaev_compare.py) |
 | Snowflake 逐轮解码的 timestep 能换算成硬件延迟吗？ | [5. 运行成本与前置开销](../directions/qec/SNOWFLAKE_COMPARISON.md#5-运行成本与前置开销) · [原文](https://arxiv.org/html/2406.01701v3) | [Snowflake 逐轮解码与 FM(UF) 小网格对照](../directions/qec/results/snowflake-stream-20261101/metrics.json) · [脚本](../directions/qec/scripts/snowflake_stream.py) · [运行记录](../directions/qec/results/snowflake-stream-20261101/run.json) |
 
 ## 沿参考文献找论文
@@ -210,7 +212,7 @@ flowchart TD
 | [Neural Decoding of Logical Clifford Circuits with Transversal Gates](https://arxiv.org/abs/2611.31607) | [〔10〕](https://arxiv.org/pdf/2611.31607v1#page=28) [J. Pablo Bonilla Ataides](https://arxiv.org/pdf/2509.11370v1) |
 | [QAdapt: Noise-Adaptive Neural Pre-Decoding for Surface-Code Quantum Error Correction](https://arxiv.org/abs/2607.28422v3) | [〔10〕](https://arxiv.org/html/2607.28422v3#bib.bib10) [Quantum error correction below the surface code threshold](https://pmc.ncbi.nlm.nih.gov/articles/PMC11864966/) |
 
-## AI × 量子计算论文（101 篇）
+## AI × 量子计算论文（102 篇）
 
 ### 神经解码
 
@@ -367,8 +369,8 @@ flowchart TD
 
 ### 噪声与纠错
 
-- [Reinforcement learning control of quantum error correction](https://www.nature.com/articles/s41586-026-10759-2)。在 Willow 纠错任务中用强化学习调校物理控制及解码参数，解码器调参与神经解码是两类任务。
-  材料范围：正文摘录 · `arxiv:2511.08493` · [实现登记](../directions/control/PAPERS.md#reinforcement-learning-control-of-quantum-error-correction) · [RL 控制量子纠错：正式对照实验（漂移频率临界值）](../directions/qec/QEC_RL_STEERING_COMPARISON.md) · 相关任务：神经解码
+- [Reinforcement learning control of quantum error correction](https://www.nature.com/articles/s41586-026-10759-2)。在 Willow 纠错任务中用强化学习调校物理控制及解码参数。另有静态和漂移两种表面码控制仿真。解码器调参与神经解码是两类任务。
+  材料范围：正文摘录 · `arxiv:2511.08493` · [实现登记](../directions/control/PAPERS.md#reinforcement-learning-control-of-quantum-error-correction) · [强化学习控制量子纠错时，跟踪漂移的收益能抵消探索代价吗？](../directions/qec/SIVAK_STIM_COMPARISON.md) · [RL 控制量子纠错：Qiskit 固定熵系数的漂移对照](../directions/qec/QEC_RL_STEERING_COMPARISON.md) · [强化学习控制量子纠错时，码距增大会拖慢学习吗？](../directions/qec/SIVAK_SCALING_COMPARISON.md) · [强化学习能否跨过表面码阈值，码距增大后还学得一样快吗？](../directions/qec/SIVAK_STATIC_COMPARISON.md) · [图 5b、5c 的独立仿真能重现哪些结果？](../directions/qec/SIVAK_THRESHOLD_COMPARISON.md) · [每门控制量固定时，图 5c 的学习速度随码距变化吗？](../directions/qec/SIVAK_SPEED_COMPARISON.md) · [换一组门灵敏度后，图 5c 的规模效应还在吗？](../directions/qec/SIVAK_SIZE_COMPARISON.md) · [局部电路相近时，更大的纠错系统学得慢吗？](../directions/qec/SIVAK_PRECISION_COMPARISON.md) · [图 5c 的规模效应对训练种子和理想参照有多敏感？](../directions/qec/SIVAK_SEEDS_COMPARISON.md) · [图 5c 的三个相近码距学得一样快吗？](../directions/qec/SIVAK_MATCHED_COMPARISON.md) · [图 5c 中理想参照与差分端点对规模比较的影响](../directions/qec/SIVAK_ENDPOINTS_COMPARISON.md) · [图 5c 的学习速度差异能和测量波动分开吗？](../directions/qec/SIVAK_DISPERSION_COMPARISON.md) · [图 5c 局部电路相同的门学得一样快吗？](../directions/qec/SIVAK_EMBEDDED_COMPARISON.md) · 相关任务：神经解码
 
 - [Real-time noise adaptive quantum error correction by multi-agent learning](https://doi.org/10.1088/2058-9565/aebdc4)。用多智能体强化学习发现编码、综合征和恢复策略，结合 bandit 选择应对噪声漂移。
   材料范围：依据观察站保存的原论文摘要归类；全文、数据与实现情况需另查 · `doi:10.1088/2058-9565/aebdc4`
@@ -426,7 +428,7 @@ flowchart TD
   材料范围：依据观察站保存的原论文摘要归类；全文、数据与实现情况需另查 · `arxiv:2611.02269`
 
 - [Agentic AI for Discovering Fault-Tolerant Quantum Circuits](https://arxiv.org/abs/2611.18504)。用智能体生成制备容错逻辑态的程序，并枚举故障。七比特逻辑零态的对照同时包括手工线路、强化学习线路和本文生成的线路。
-  材料范围：选读 v1 的式 (1)、表 I 中七比特 Steane 码的四行及附录 B。单故障枚举采用电路级 Pauli 故障模型，CSS 逻辑零态的残差判定假定后续分别解码 X 和 Z。表中 silent₁ 统计故障种类 · `arxiv:2611.18504` · 相关任务：噪声与纠错
+  材料范围：选读 v1 表 I–III、图 3–5、6a、式 (1)、(3) 和附录 B、D.4，以及 v2 表 I–III、图 2–8、式 (2)–(3) 和附录 B、D。按图 3a 和图 4 对齐搜索代数、选优顺序与模型分档，按图 7–8 核对笔记。用 Bravyi 等式 (16) 与表 7 定义 gross 码的独立逻辑基。表 I 的 CSS 计算基态只查 X 残差，五比特完美码查完整 Pauli。silent₁ 统计未报警且残差超重的单故障种类。表 II 的 Reed–Muller 逻辑 H 分别查 X、Z 分量，距离二立方码查零综合征的静默逻辑错误。表 III 双向转换查联合 Pauli 重量 · `arxiv:2611.18504` · [Lahiri 与 Marquardt 表 III 的双向纠错码转换](../directions/qec/LAHIRI_CODE_SWITCH_COMPARISON.md) · 相关任务：噪声与纠错
 
 - [CREST: A Hardware-Aware GNN-Based Framework for High-Fidelity and Robust Superconducting Quantum Compilation](https://arxiv.org/abs/2611.24886)。CREST 用图神经网络 GNN 结合校准数据，为电路选择超导处理器上的执行区域。
   材料范围：依据观察站保存的原论文摘要归类；全文、数据与实现情况需另查 · `arxiv:2611.24886`
@@ -441,7 +443,7 @@ flowchart TD
   材料范围：依据观察站保存的原论文摘要归类；全文、数据与实现情况需另查 · `arxiv:2612.05973` · 相关任务：量子控制
 
 - [Quantum Circuit Discovery for Fault-Tolerant Logical State Preparation with Reinforcement Learning](https://doi.org/10.1103/gqpr-dgz7)。Zen 等用强化学习在稳定子仿真中搜索带旗标辅助比特的逻辑态制备电路，分别指定全连接和二维芯片布局允许的量子门。
-  材料范围：选读 v1 图 5a、c、d（分步搜索与 Goto 线路对照）、表 I（门数与辅助比特）和图 7。图 7a–d 画出全连接、Sycamore 和 IBMQ Tokyo 连通性约束下找到的电路。图 7e、f 比较这些电路在模拟噪声下的接受率与逻辑错误率。参考文献 [96] 给出作者代码 · `arxiv:2402.17761` · [作者代码 · rlftqc](https://github.com/remmyzen/rlftqc/tree/849341f5d7cf9051a721f5beb3bb4a6618e43e2a) · 引用出处：[《Intelligent Optimal Control of Rydberg Gates with Incremental-Update Deep Reinforcement Learning》arXiv:2605.04628v1 参考文献 〔39〕](https://arxiv.org/pdf/2605.04628v1#page=14) · 引用出处：[《Agentic AI for Discovering Fault-Tolerant Quantum Circuits》arXiv:2611.18504v1 参考文献 〔13〕](https://arxiv.org/html/2611.18504v1#bib.bib13)（枚举 Zen 作者代码中 7_3 线路的单故障，见[v1 表 I，7_3 行](https://arxiv.org/html/2611.18504v1#S2.T1)） · 相关任务：噪声与纠错
+  材料范围：选读 v1 图 5a、c、d（分步搜索与 Goto 线路对照）、表 I（门数与辅助比特）和图 7。图 7a–d 画出全连接、Sycamore 和 IBMQ Tokyo 连通性约束下找到的电路。图 7e、f 比较这些电路在模拟噪声下的接受率与逻辑错误率。参考文献 [96] 给出作者代码 · `arxiv:2402.17761` · [Zen 图 21 七比特 Steane 码的连通性对照](../directions/qec/ZEN_STEANE_CONNECTIVITY_COMPARISON.md) · [作者代码 · rlftqc](https://github.com/remmyzen/rlftqc/tree/849341f5d7cf9051a721f5beb3bb4a6618e43e2a) · 引用出处：[《Intelligent Optimal Control of Rydberg Gates with Incremental-Update Deep Reinforcement Learning》arXiv:2605.04628v1 参考文献 〔39〕](https://arxiv.org/pdf/2605.04628v1#page=14) · 引用出处：[《Agentic AI for Discovering Fault-Tolerant Quantum Circuits》arXiv:2611.18504v1 参考文献 〔13〕](https://arxiv.org/html/2611.18504v1#bib.bib13)（枚举 Zen 作者代码中 7_3 线路的单故障，见[v1 表 I，7_3 行](https://arxiv.org/html/2611.18504v1#S2.T1)） · 相关任务：噪声与纠错
 
 ### 测量反馈与 GHZ
 
@@ -472,7 +474,7 @@ flowchart TD
 ### AI 自动实验
 
 - [Collaborative AI agents for autonomous experimental research with solid-state quantum spins](https://arxiv.org/abs/2610.40589)。多个 AI 智能体在固态量子自旋实验中协作，选择实验、解释测量并修改后续协议。
-  材料范围：依据观察站保存的原论文摘要归类；全文、数据与实现情况需另查 · `arxiv:2610.40589`
+  材料范围：作者仓库 docs/paper.md、README、running.md 与两个离线 dry-run 场景；论文正文未取得全文。机制：PI 拒绝整批、manager 修订/重设计、设计先于采集、漂移后修订协议 · `arxiv:2610.40589` · [自动实验论文的仿真课题筛选](AUTONOMOUS_EXPERIMENTS_FEASIBILITY.md)
 
 - [AI Scientist Discovered Robust Quantum Control](https://arxiv.org/abs/2611.21765)。QORA 多智能体在金刚石 NV 自旋系综上搜索与校准鲁棒脉冲序列，通过实验测量相干时间。
   材料范围：依据观察站保存的原论文摘要归类；全文、数据与实现情况需另查 · `arxiv:2611.21765` · 相关任务：量子控制
@@ -498,6 +500,9 @@ flowchart TD
 - [Deep reinforcement learning for efficient measurement of quantum devices](https://www.nature.com/articles/s41534-021-00434-x)。深度强化学习决定量子点栅压图的下一个采样位置，以较少测量寻找偏压三角形。
   材料范围：正文 pp. 1–8、Fig. 1–5；区分在线设备实验和原测量图离线回放，分位数与块数不能改写为置信区间和时间。未取得补充全文或重算图表 · `active-quantum-measurement-paper` · [DRL 主动测量：用较少采集找到量子点目标区域](ACTIVE_QUANTUM_MEASUREMENT.md) · [作者代码 · drl_for_quantum_measurement：作者主动测量实现](https://github.com/oxquantum-repo/drl_for_quantum_measurement/tree/a02a8f3a7c5b40458f440a63355932409c66921c) · 相关任务：成像与读出
 
+- [Agentic AI for Scientific Reasoning in Autonomous Quantum Sensing Experiments](https://arxiv.org/abs/2607.25145)。Isogawa 等用 NV 色心实验中的五个 Ramsey 检查点和 96 条 pODMR 谱评估校准偏差与共振误报。
+  材料范围：全文与补充材料 · `arxiv:2607.25145` · [实现登记](../directions/control/PAPERS.md#agentic-ai-for-scientific-reasoning-in-autonomous-quantum-sensing-experiments) · [NV 量子传感智能体能发现校准偏差，也能认出没有共振的谱吗？](../directions/control/NV_SENSING_COMPARISON.md)
+
 ### 量子机器学习
 
 ![单量子比特分类示意。输入和可调角度控制测得 1 的概率，按阈值给出预测。](assets/quantum-classification.svg)
@@ -520,7 +525,7 @@ flowchart TD
   材料范围：依据观察站保存的原论文摘要归类；全文、数据与实现情况需另查 · `arxiv:2612.00839`
 
 - [Harnessing Disordered-Ensemble Quantum Dynamics for Machine Learning](https://doi.org/10.1103/PhysRevApplied.8.024030)。Fujii 与 Nakajima 将输入逐步写入一个自旋，从多体动力学中取得可观测量，仅训练线性读出，在数值模拟中完成计时与非线性时序任务。
-  材料范围：图 1 说明输入、储备池与线性读出的连接。图 4a、b 对照六量子比特模型在计时任务和 NARMA 任务上的预测与目标 · `arxiv:1602.08159` · 引用出处：[《Topological Quantum Reservoir Computing》arXiv:2611.24013v1 参考文献 〔10〕](https://arxiv.org/pdf/2611.24013v1#page=6)
+  材料范围：图 1 说明输入、储备池与线性读出的连接。图 4a、b 对照六量子比特模型在计时任务和 NARMA 任务上的预测与目标。第 II、III、IV 节给出读出、自旋模型和容量公式。图 5 左右两栏已逐点对照 · `arxiv:1602.08159` · [Fujii 与 Nakajima 图 5 的短时记忆、奇偶校验与总容量](../directions/control/FUJII_RESERVOIR_COMPARISON.md) · 引用出处：[《Topological Quantum Reservoir Computing》arXiv:2611.24013v1 参考文献 〔10〕](https://arxiv.org/pdf/2611.24013v1#page=6)
 
 - [Boosting computational power through spatial multiplexing in quantum reservoir computing](https://doi.org/10.1103/PhysRevApplied.11.034021)。Nakajima 等模拟多个独立自旋储备池，把各池的观测量交给同一个线性读出。空间复用让作者可以比较储备池数量、记忆容量和预测误差。
   材料范围：图 1 说明如何共享输入并合并观测。图 3 比较不同复用数下的记忆函数与容量，图 5 比较 NARMA 预测误差 · `arxiv:1803.04574` · 引用出处：[《Topological Quantum Reservoir Computing》arXiv:2611.24013v1 参考文献 〔11〕](https://arxiv.org/pdf/2611.24013v1#page=6)
@@ -545,7 +550,7 @@ flowchart TD
 - [An Architecture for Real-Time Quantum Error Correction with Neutral Atoms](https://arxiv.org/abs/2611.15104)。Wang 等将电路级模拟综合征注入中性原子控制链路，比较循环 Transformer 和 MWPM 的逻辑错误率，并测量 GPU 处理完整记录的耗时。
   材料范围：预印本图 2、图 4 和表 I。相机读出与控制链路经过实测，图 4 的输入为模拟综合征。图 4b 在物理错误率 0.5% 下报告完整记录的一次 GPU 前向耗时，表 I 列出曝光后的分段延迟 · `arxiv:2611.15104` · [中性原子神经解码的适用条件](NEUTRAL_ATOM_DECODING.md) · 相关任务：神经解码
 
-## 量子论文的基线与相邻研究（30 篇）
+## 量子论文的基线与相邻研究（31 篇）
 
 ### 成像与读出的参照文献
 
@@ -557,6 +562,29 @@ flowchart TD
 
 - [Efficient Image Reconstruction Architecture for Neutral Atom Quantum Computing](https://arxiv.org/abs/2603.03149)。FPGA 图像重建架构提供中性原子读出的硬件时序与投影计算参照。
   材料范围：正文摘录 · `arxiv:2603.03149` · [实现登记](../directions/imaging-readout/PAPERS.md#efficient-image-reconstruction-architecture-for-neutral-atom-quantum-computing) · [作者 HLS 图像重建功能对照](../directions/imaging-readout/FPGA_PROJECTION_COMPARISON.md)
+
+### 噪声与纠错的参照文献
+
+- [Universal quantum computation with ideal Clifford gates and noisy ancillas](https://doi.org/10.1103/PhysRevA.71.022316)。用理想 Clifford 操作对含噪辅助态做魔态蒸馏（magic state distillation），提供五进一与十五进一的成功率、条件错误率和阈值参照。
+  材料范围：正文摘录 · `arxiv:quant-ph/0403025` · [实现登记](../directions/qec/PAPERS.md#universal-quantum-computation-with-ideal-clifford-gates-and-noisy-ancillas) · [魔态蒸馏能容忍多大的输入错误？](../directions/qec/BRAVYI_KITAEV_COMPARISON.md)
+
+- [Adaptive error management for fault-tolerant quantum computing across hardware-level suppression, system-level diagnosis, and real-time decoding](https://doi.org/10.1007/s44464-026-00050-8)。自适应误差管理综述串联硬件抑制、诊断和实时解码，涉及神经解码的时延要求。
+  材料范围：依据观察站保存的原论文摘要归类；全文、数据与实现情况需另查 · `doi:10.1007/s44464-026-00050-8` · 相关任务：神经解码
+
+- [Adaptive Quantum Error Detection and Correction Architecture for Scalable Fault-Tolerant Quantum Computing Systems](https://doi.org/10.62311/nesx/rp2nov-23112026)。按截止时间在解码器间路由，以既有神经解码结果举例，端到端性能仍待实验。
+  材料范围：依据观察站保存的原论文摘要归类；全文、数据与实现情况需另查 · `doi:10.62311/nesx/rp2nov-23112026` · 相关任务：神经解码
+
+- [Parallel window decoding enables scalable fault tolerant quantum computation](https://pmc.ncbi.nlm.nih.gov/articles/PMC10624853/)。并行滑窗解码给出实时系统的分窗和拼接方法，适合比较吞吐和边界处理。
+  材料范围：Europe PMC全文XML中的Sliding window decoding、Parallel window decoding、Fig.3–4和Data availability。已取得正文，未读取全部补充材料；作者列出的Stim电路和数据归档10.5281/zenodo.8422904未取得，未取得完整解码实现或重跑 · `parallel-window-decoding` · [逐轮解码方案及中性原子适用条件](NEUTRAL_ATOM_STREAMING_DECODING.md)
+
+- [Demonstrating real-time and low-latency quantum error correction with superconducting qubits](https://www.nature.com/articles/s41467-026-73331-6)。超导纠错使用 FPGA 解码与条件物理门，可查实时反馈时延的测量起止点。
+  材料范围：正式版图 4 及相邻正文给出九轮测量后从末次读出到条件物理 X 门的计时。Discussion 和 Data availability 已读公开片段。Zenodo 13961129 的电路与数据尚未读取 · `low-latency-feedback-caune` · [中性原子实时解码的适用条件](NEUTRAL_ATOM_REALTIME_DECODING.md) · 相关任务：测量反馈与 GHZ
+
+- [Suppressing quantum errors by scaling a surface code logical qubit](https://arxiv.org/html/2207.06431v1)。Sycamore 表面码存储实验。正式版图 3 比较码距 3 和 5 的每轮逻辑错误率，AlphaQubit 随后使用同一批测量比较解码器。预印本补图 S11 可查综合征提取的邻接次序。
+  材料范围：Nature 正式版图 3a–b、图注及相邻结果段，核对张量网络解码下两个码距的每轮逻辑错误率、拟合轮次和四区域平均。另读预印本 Fig. S11 的四层邻接次序和末端测量，用于中性原子 ED8a 所引 ref. 131 的 Stim 次序对照 · `surface-code-scaling-google-2023` · [中性原子神经解码的适用条件](NEUTRAL_ATOM_DECODING.md) · [不同纠错论文的逻辑错误率可以直接比吗？](QEC_ERROR_RATE_COMPARISON.md) · 引用出处：[《Learning high-accuracy error decoding for quantum processors》Nature 正式版参考文献 〔4〕](https://www.nature.com/articles/s41586-024-08148-8#ref-CR4)
+
+- [Minimizing resource overheads for fault-tolerant preparation of encoded states of the Steane code](https://www.nature.com/articles/srep19578)。给出 Steane 码逻辑零态的手工制备线路。后来的学习型方法用它比较辅助比特、双比特门数与单故障容错。
+  材料范围：选读正式版图 1(c) 及其推导。编码采用 Paetznick 与 Reichardt 的 8 个 CNOT，Goto 增加 1 个辅助比特和 3 个 CNOT 来验证七比特逻辑零态 · `doi:10.1038/srep19578` · 引用出处：[《Agentic AI for Discovering Fault-Tolerant Quantum Circuits》arXiv:2611.18504v1 参考文献 〔45〕](https://arxiv.org/html/2611.18504v1#bib.bib45)（枚举 Goto 图 1(c) 手工线路的单故障，见[v1 表 I，Fig. 1c 行](https://arxiv.org/html/2611.18504v1#S2.T1)） · 引用出处：[《Quantum Circuit Discovery for Fault-Tolerant Logical State Preparation with Reinforcement Learning》arXiv:2402.17761v1 参考文献 〔32〕](https://arxiv.org/pdf/2402.17761v1#page=16)（沿用 Goto 的编码段，用强化学习搜索验证段，见[v1 图 5a、c、d](https://arxiv.org/pdf/2402.17761v1#page=10)） · 相关任务：编译
 
 ### 中性原子的参照文献
 
@@ -593,26 +621,6 @@ flowchart TD
 
 - [An AI scientist for autonomous quantum microscopy of magnetic minerals](https://arxiv.org/abs/2611.36672)。AI 科学家使用量子显微镜测量磁性矿物，提供自动量子传感实验的相邻案例。
   材料范围：依据观察站保存的原论文摘要归类；全文、数据与实现情况需另查 · `arxiv:2611.36672` · 相关任务：量子表征与态层析
-
-### 噪声与纠错的参照文献
-
-- [Adaptive error management for fault-tolerant quantum computing across hardware-level suppression, system-level diagnosis, and real-time decoding](https://doi.org/10.1007/s44464-026-00050-8)。自适应误差管理综述串联硬件抑制、诊断和实时解码，涉及神经解码的时延要求。
-  材料范围：依据观察站保存的原论文摘要归类；全文、数据与实现情况需另查 · `doi:10.1007/s44464-026-00050-8` · 相关任务：神经解码
-
-- [Adaptive Quantum Error Detection and Correction Architecture for Scalable Fault-Tolerant Quantum Computing Systems](https://doi.org/10.62311/nesx/rp2nov-23112026)。按截止时间在解码器间路由，以既有神经解码结果举例，端到端性能仍待实验。
-  材料范围：依据观察站保存的原论文摘要归类；全文、数据与实现情况需另查 · `doi:10.62311/nesx/rp2nov-23112026` · 相关任务：神经解码
-
-- [Parallel window decoding enables scalable fault tolerant quantum computation](https://pmc.ncbi.nlm.nih.gov/articles/PMC10624853/)。并行滑窗解码给出实时系统的分窗和拼接方法，适合比较吞吐和边界处理。
-  材料范围：Europe PMC全文XML中的Sliding window decoding、Parallel window decoding、Fig.3–4和Data availability。已取得正文，未读取全部补充材料；作者列出的Stim电路和数据归档10.5281/zenodo.8422904未取得，未取得完整解码实现或重跑 · `parallel-window-decoding` · [逐轮解码方案及中性原子适用条件](NEUTRAL_ATOM_STREAMING_DECODING.md)
-
-- [Demonstrating real-time and low-latency quantum error correction with superconducting qubits](https://www.nature.com/articles/s41467-026-73331-6)。超导纠错使用 FPGA 解码与条件物理门，可查实时反馈时延的测量起止点。
-  材料范围：正式版图 4 及相邻正文给出九轮测量后从末次读出到条件物理 X 门的计时。Discussion 和 Data availability 已读公开片段。Zenodo 13961129 的电路与数据尚未读取 · `low-latency-feedback-caune` · [中性原子实时解码的适用条件](NEUTRAL_ATOM_REALTIME_DECODING.md) · 相关任务：测量反馈与 GHZ
-
-- [Suppressing quantum errors by scaling a surface code logical qubit](https://arxiv.org/html/2207.06431v1)。Sycamore 表面码存储实验。正式版图 3 比较码距 3 和 5 的每轮逻辑错误率，AlphaQubit 随后使用同一批测量比较解码器。预印本补图 S11 可查综合征提取的邻接次序。
-  材料范围：Nature 正式版图 3a–b、图注及相邻结果段，核对张量网络解码下两个码距的每轮逻辑错误率、拟合轮次和四区域平均。另读预印本 Fig. S11 的四层邻接次序和末端测量，用于中性原子 ED8a 所引 ref. 131 的 Stim 次序对照 · `surface-code-scaling-google-2023` · [中性原子神经解码的适用条件](NEUTRAL_ATOM_DECODING.md) · [不同纠错论文的逻辑错误率可以直接比吗？](QEC_ERROR_RATE_COMPARISON.md) · 引用出处：[《Learning high-accuracy error decoding for quantum processors》Nature 正式版参考文献 〔4〕](https://www.nature.com/articles/s41586-024-08148-8#ref-CR4)
-
-- [Minimizing resource overheads for fault-tolerant preparation of encoded states of the Steane code](https://www.nature.com/articles/srep19578)。给出 Steane 码逻辑零态的手工制备线路。后来的学习型方法用它比较辅助比特、双比特门数与单故障容错。
-  材料范围：选读正式版图 1(c) 及其推导。编码采用 Paetznick 与 Reichardt 的 8 个 CNOT，Goto 增加 1 个辅助比特和 3 个 CNOT 来验证七比特逻辑零态 · `doi:10.1038/srep19578` · 引用出处：[《Agentic AI for Discovering Fault-Tolerant Quantum Circuits》arXiv:2611.18504v1 参考文献 〔45〕](https://arxiv.org/html/2611.18504v1#bib.bib45)（枚举 Goto 图 1(c) 手工线路的单故障，见[v1 表 I，Fig. 1c 行](https://arxiv.org/html/2611.18504v1#S2.T1)） · 引用出处：[《Quantum Circuit Discovery for Fault-Tolerant Logical State Preparation with Reinforcement Learning》arXiv:2402.17761v1 参考文献 〔32〕](https://arxiv.org/pdf/2402.17761v1#page=16)（沿用 Goto 的编码段，用强化学习搜索验证段，见[v1 图 5a、c、d](https://arxiv.org/pdf/2402.17761v1#page=10)） · 相关任务：编译
 
 ### 量子控制的参照文献
 

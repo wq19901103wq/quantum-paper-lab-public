@@ -135,6 +135,94 @@ MSE + Adam 训练；返回每轮末损失列表。数据已在 CPU 上。
 
 论文 Table 1 口径：≥98%、≥99%、100% 正确各自占的样本比例（%）。
 
+## [compare_atommovr_fig2a.py](scripts/compare_atommovr_fig2a.py)
+
+Reconstruct the archived AtomMovr Fig. 2a, then compare the fresh simulation.
+
+### `sigmoid(sites, threshold, slope)`
+
+
+
+### `log_curve(t, a, b, c)`
+
+
+
+### `metrics(successes, identity)`
+
+
+
+### `author_data(source, out)`
+
+
+
+### `plot(paper, fresh, out)`
+
+
+
+### `compare(author_dir, out)`
+
+
+
+### `main()`
+
+
+
+## [compare_atommovr_fig2b.py](scripts/compare_atommovr_fig2b.py)
+
+Compare the published and independently simulated final-filling distributions.
+
+### `summarize(fractions, targets)`
+
+
+
+### `extract(args)`
+
+
+
+### `plot(author, fresh, output)`
+
+
+
+### `compare(args)`
+
+
+
+## [compare_atommovr_fig3.py](scripts/compare_atommovr_fig3.py)
+
+Compare AtomMovr Fig. 3 times and Table 1 exponents with independent simulations.
+
+### `read_figure(path)`
+
+Recover arithmetic centers of the paper's ±10% bars on log axes.
+
+### `read_figure.ms(y)`
+
+
+
+### `read_reference(folder)`
+
+
+
+### `read_shots(folder, method, i)`
+
+
+
+### `compare_times(fresh, ref)`
+
+
+
+### `fit(rows, xfield)`
+
+
+
+### `plot(rows, out)`
+
+
+
+### `main()`
+
+
+
 ## [compare_atommovr_fig4.py](scripts/compare_atommovr_fig4.py)
 
 Compare completed Fig. 4 runs without drawing new samples.
@@ -144,6 +232,34 @@ Compare completed Fig. 4 runs without drawing new samples.
 
 
 ### `plot(delta, author, fresh, out)`
+
+
+
+## [compare_atommovr_fig5de.py](scripts/compare_atommovr_fig5de.py)
+
+Compare AtomMovr Fig. 5d/e on the author notebook's exact display slices.
+
+### `metrics(identity, count, mean_ms, sufficient)`
+
+
+
+### `author_data(source, out)`
+
+
+
+### `time_slice(algo, layout)`
+
+
+
+### `draw(paper, fresh, out)`
+
+
+
+### `compare(author, out)`
+
+
+
+### `main()`
 
 
 
@@ -693,6 +809,70 @@ Keep functional counts, including the expected partial-fill case.
 
 
 
+## [run_atommovr_fig2a.py](scripts/run_atommovr_fig2a.py)
+
+AtomMovr Fig. 2a. Run the public BCv2 sweep with a shared loading pool.
+
+### `benchmark(side, lifetime, shots, seed, batch_id)`
+
+
+
+### `simulate(pool, side, lifetime, seed, batch_id)`
+
+
+
+### `run_batch(pool_path, side, lifetime, seed, first, count)`
+
+
+
+### `main()`
+
+
+
+### `main.collect(result, key)`
+
+
+
+## [run_atommovr_fig2b.py](scripts/run_atommovr_fig2b.py)
+
+Rerun the three round limits of AtomMovr Fig. 2b with a common loading pool.
+
+### `run_batch(pool, seed, start, rounds)`
+
+
+
+### `main()`
+
+
+
+## [run_atommovr_fig3.py](scripts/run_atommovr_fig3.py)
+
+AtomMovr Fig. 3, independent shots at the paper's full budget.
+
+### `setup()`
+
+
+
+### `heuristic(pool, method, index, first)`
+
+
+
+### `distances(array, crosscheck)`
+
+
+
+### `lower(method, index, first)`
+
+
+
+### `simulate(method, index, first, pool_file)`
+
+
+
+### `main()`
+
+
+
 ## [run_atommovr_fig4.py](scripts/run_atommovr_fig4.py)
 
 Fig. 4 with fixed upstream atommovr; author data and fresh shots stay separate.
@@ -794,6 +974,26 @@ Also seed Python's dual-occupancy resolver used during reloading.
 
 
 ### `main()`
+
+
+
+## [run_atommovr_fig5de.py](scripts/run_atommovr_fig5de.py)
+
+AtomMovr Fig. 5d/e. Share each loading pool across the six author curves.
+
+### `benchmark(prob, shots)`
+
+
+
+### `run_batch(pool_path, point, start, stop)`
+
+
+
+### `main()`
+
+
+
+### `main.collect(row, key)`
 
 
 
@@ -1117,6 +1317,10 @@ Tetris 位移是并行批次最大值之和，SciPy 是顺序欧氏距离和；�
 checkout 应为 experiments.json 固定版本的干净目录。预先注册模块是
 Python dataclass 解析类型注解所需；上游算法与数据类均原样使用。
 
+### `load_core_file(path)`
+
+
+
 ### `replay_selected(plan)`
 
 同时应用每批次端点，检查选中原子的来源、守恒和最终目标集合。
@@ -1132,6 +1336,130 @@ Python dataclass 解析类型注解所需；上游算法与数据类均原样使
 输入为 (row, col) 格点。allow_extra_atoms 沿用上游约定：每行只取最左边
 的所需原子，达到目标数后忽略剩余原子。计时仅含规划调用；位移指标为
 每批最大单原子格点位移之和；实际移动批次数不包括零位移批次。
+
+## [tetris_fig2a.py](scripts/tetris_fig2a.py)
+
+Replay the compact example, comparing the planned states to Fig. 2a of arXiv:2210.10364v2.
+
+### `read_frames(figure)`
+
+
+
+### `replay(initial, target, core)`
+
+
+
+### `main()`
+
+
+
+## [tetris_fig3.py](scripts/tetris_fig3.py)
+
+Recompute Wang et al. Fig. 3 on its digitized sizes; compare to the supplied vector art.
+
+### `references(svg, color)`
+
+
+
+### `parallel_distance(loaded, size, offset, staggered, compact_surplus=False, column_offset=None)`
+
+Same order as the third-party planner, storing only remaining rows and max displacements.
+
+### `assignment_distance(targets, sources)`
+
+
+
+### `point(group, size, reference, core, success_budget=False)`
+
+
+
+### `main()`
+
+
+
+## [tetris_fig3_compact_reference.py](scripts/tetris_fig3_compact_reference.py)
+
+Compare two overfull-line policies from a pinned implementation on the Fig. 3 inputs.
+
+### `compare(reference, row, seed)`
+
+
+
+## [tetris_fig3_costs.py](scripts/tetris_fig3_costs.py)
+
+Replay the seven sequential Fig. 3 points with separate assignment and scoring distances.
+
+### `optimal_with_sources(costs, source_ids)`
+
+
+
+### `scores(targets, sources, compare_sources=False)`
+
+
+
+### `compare(row, seed, reference=None)`
+
+
+
+### `main()`
+
+
+
+## [tetris_fig3_fits.py](scripts/tetris_fig3_fits.py)
+
+Compare the printed fits, marker means and binomial shortage probabilities for Fig. 3.
+
+### `power_fit(n, y, sigma=None)`
+
+
+
+### `power_fit.model(x, amplitude, exponent, intercept)`
+
+
+
+### `dashed_path(svg, color, last_n)`
+
+
+
+### `diagnose(svg, baseline, surplus)`
+
+
+
+## [tetris_fig3_loading.py](scripts/tetris_fig3_loading.py)
+
+Test the loading distribution and target position separately on the same staggered inputs.
+
+### `summary(values, insufficient, row)`
+
+
+
+### `paired(original, alternative)`
+
+
+
+### `compare(row, seed)`
+
+
+
+## [tetris_fig3_squared.py](scripts/tetris_fig3_squared.py)
+
+Test Lee et al.'s squared-distance assignment on Wang Fig. 3 sequential inputs.
+
+### `replay(row, seed)`
+
+
+
+### `main()`
+
+
+
+## [tetris_fig3_surplus.py](scripts/tetris_fig3_surplus.py)
+
+Change only row displacement on compact rows where all atoms fit in the target band.
+
+### `compare(row, seed)`
+
+
 
 ## [tetris_timing.py](scripts/tetris_timing.py)
 

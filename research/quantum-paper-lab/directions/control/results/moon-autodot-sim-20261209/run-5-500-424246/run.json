@@ -1,0 +1,31 @@
+{
+  "command": [
+    "scripts/moon_autodot_run.py",
+    "--iterations",
+    "500",
+    "--seed",
+    "424246",
+    "--output",
+    "results/moon-autodot-sim-20261209/run-5-500-424246"
+  ],
+  "upstream_tag": "v1.0.1",
+  "upstream_commit": "34e0fcc6ddc2da39b65a2fe16065ffa5b278c6f7",
+  "upstream_zenodo": "10.5281/zenodo.3966318",
+  "iterations": 500,
+  "seed": 424246,
+  "pauses_kept": false,
+  "platform": "macOS-27.2.1-arm64-arm-64bit",
+  "python": "3.11.15",
+  "numpy": "1.26.4",
+  "scope": "author AutoDot v1.0.1 Playground pipeline on mock device; no hardware timing claim",
+  "shims": [
+    "mkl no-op",
+    "numpy scalar aliases",
+    "predict_probs 1-d p",
+    "select_point None fallback"
+  ],
+  "status": "passed",
+  "wall_seconds": 181.24211308406666,
+  "paper_validation_summary": "simulated loop stages per author staged investigation; paper Fig. 5 timings require hardware wall-clock and are not reproduced",
+  "paper_reproduced": false
+}

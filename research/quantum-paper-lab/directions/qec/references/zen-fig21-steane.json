@@ -1,0 +1,397 @@
+{
+  "paper": "Zen et al., Phys. Rev. X 15, 041012 (2025)",
+  "doi": "10.1103/gqpr-dgz7",
+  "official_pdf_sha256": "1e2299a9aa673cc1c28c8c7d20f21d0031aad909f9a2547299651880e4ca4196",
+  "author_source": "https://arxiv.org/src/2402.17761",
+  "author_figure_pdf_sha256": {
+    "ler-ar-iftlsp.pdf": "43a71f37944258c6c3306295472367147dc339f86c97d42825ef13bae41b38b6",
+    "result-ft-logical.pdf": "8209299abfc21abbbc104c5c468e643488e8db850913f13692ab81cb64b855ad"
+  },
+  "digitization": "Native pdfimages raster of ler-ar-iftlsp.pdf. Independently fitted green disk and yellow downward triangle centers by visible color and white background at the 20 plotted x positions. Opaque overprints ignored. Excluded a strip of 3 vertical pixels each side of the printed same-color fit, and discarded centers with fewer than 12 visible color pixels outside that strip. No simulated values used.",
+  "marker": {
+    "all": "green disk",
+    "grid": "yellow downward triangle"
+  },
+  "circuits": {
+    "all": {
+      "figure": "8a",
+      "wire_order": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "gates": [
+        "H 0",
+        "H 2",
+        "H 3",
+        "CX 0 4",
+        "CX 2 1",
+        "CX 3 4",
+        "CX 2 5",
+        "CX 0 6",
+        "CX 0 2",
+        "CX 3 5",
+        "CX 5 6",
+        "CX 2 7",
+        "CX 6 7",
+        "CX 3 7"
+      ]
+    },
+    "grid": {
+      "figure": "8c",
+      "wire_order": [
+        0,
+        1,
+        3,
+        4,
+        5,
+        6,
+        2,
+        7
+      ],
+      "layout": [
+        [
+          4,
+          3,
+          0
+        ],
+        [
+          5,
+          7,
+          1
+        ],
+        [
+          2,
+          6,
+          null
+        ]
+      ],
+      "gates": [
+        "H 0",
+        "H 4",
+        "H 5",
+        "CX 0 3",
+        "CX 5 2",
+        "CX 5 7",
+        "CX 7 6",
+        "CX 3 7",
+        "CX 7 1",
+        "CX 4 3",
+        "CX 4 5",
+        "CX 5 7",
+        "CX 7 6",
+        "CX 3 7"
+      ]
+    }
+  },
+  "panels": {
+    "21a": {
+      "image_sha256": "dfdda6e2b199d0a84c481f08391184d146ce65e3582293c76c5bce9edb72136a",
+      "image_size": [
+        935,
+        723
+      ],
+      "x_ticks_px_log10": [
+        [
+          210.5,
+          -3
+        ],
+        [
+          481.0,
+          -2
+        ],
+        [
+          751.5,
+          -1
+        ]
+      ],
+      "y_scale": "linear",
+      "y_ticks_px_value": [
+        [
+          37.5,
+          1
+        ],
+        [
+          292.5,
+          0.5
+        ],
+        [
+          547.5,
+          0
+        ]
+      ],
+      "marker_center_y_px": {
+        "all": [
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          56.0,
+          62.0,
+          69.0,
+          80.0,
+          93.25,
+          110.25,
+          131.5,
+          155.25,
+          184.25,
+          214.25,
+          243.25,
+          267.25,
+          284.0
+        ],
+        "grid": [
+          39.25,
+          40.25,
+          41.25,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          99.5,
+          117.5,
+          139.75,
+          166.25,
+          195.25,
+          225.0,
+          252.25,
+          274.25,
+          null
+        ]
+      },
+      "visible_pixels": {
+        "all": [
+          0,
+          0,
+          0,
+          0,
+          2,
+          2,
+          2,
+          30,
+          30,
+          32,
+          58,
+          68,
+          80,
+          79,
+          70,
+          78,
+          118,
+          129,
+          98,
+          56
+        ],
+        "grid": [
+          14,
+          15,
+          15,
+          8,
+          4,
+          4,
+          1,
+          0,
+          0,
+          6,
+          6,
+          17,
+          24,
+          27,
+          24,
+          52,
+          71,
+          46,
+          25,
+          2
+        ]
+      },
+      "unresolved_indices_zero_based": {
+        "all": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6
+        ],
+        "grid": [
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          19
+        ]
+      }
+    },
+    "21b": {
+      "image_sha256": "76a68f6d09f7995b3b8ee196a2dbdd0acc6d2bd1ae5bcc2afef1f317ceeace66",
+      "image_size": [
+        980,
+        723
+      ],
+      "x_ticks_px_log10": [
+        [
+          254.5,
+          -3
+        ],
+        [
+          525.0,
+          -2
+        ],
+        [
+          795.5,
+          -1
+        ]
+      ],
+      "y_scale": "log10",
+      "y_ticks_px_value": [
+        [
+          149.5,
+          -1
+        ],
+        [
+          306.5,
+          -3
+        ],
+        [
+          464.5,
+          -5
+        ]
+      ],
+      "marker_center_y_px": {
+        "all": [
+          482.0,
+          448.75,
+          428.75,
+          409.75,
+          387.75,
+          368.75,
+          347.0,
+          326.75,
+          306.0,
+          285.75,
+          264.75,
+          244.75,
+          223.75,
+          203.75,
+          183.75,
+          164.75,
+          146.75,
+          129.75,
+          115.75,
+          106.0
+        ],
+        "grid": [
+          478.25,
+          447.25,
+          null,
+          406.25,
+          387.25,
+          366.25,
+          null,
+          null,
+          null,
+          null,
+          null,
+          244.25,
+          null,
+          203.25,
+          183.25,
+          163.25,
+          null,
+          null,
+          114.25,
+          null
+        ]
+      },
+      "visible_pixels": {
+        "all": [
+          114,
+          105,
+          98,
+          86,
+          98,
+          84,
+          89,
+          86,
+          88,
+          84,
+          84,
+          83,
+          83,
+          83,
+          82,
+          80,
+          80,
+          75,
+          107,
+          71
+        ],
+        "grid": [
+          13,
+          27,
+          8,
+          48,
+          15,
+          38,
+          4,
+          8,
+          4,
+          8,
+          8,
+          15,
+          8,
+          15,
+          14,
+          22,
+          10,
+          7,
+          26,
+          0
+        ]
+      },
+      "unresolved_indices_zero_based": {
+        "all": [],
+        "grid": [
+          2,
+          6,
+          7,
+          8,
+          9,
+          10,
+          12,
+          16,
+          17,
+          19
+        ]
+      }
+    }
+  },
+  "paper_fits": {
+    "all": {
+      "acceptance_exp_coefficient": 3.83,
+      "error_quadratic_coefficient": 7.23
+    },
+    "grid": {
+      "acceptance_exp_coefficient": 4.24,
+      "error_quadratic_coefficient": 7.48
+    }
+  }
+}

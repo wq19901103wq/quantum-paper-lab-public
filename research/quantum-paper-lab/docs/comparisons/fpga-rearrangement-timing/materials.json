@@ -1,0 +1,124 @@
+[
+  {
+    "id": "arxiv:2411.12401",
+    "catalog": "papers",
+    "group": "ai-quantum-context",
+    "title": "Design of an FPGA-Based Neutral Atom Rearrangement Accelerator for Quantum Computing",
+    "url": "https://arxiv.org/abs/2411.12401",
+    "reading_scope": "fulltext-excerpts",
+    "reason": "FPGA 中性原子重排加速器，用于对照路径规划和调度的硬件开销。",
+    "tasks": [
+      "rearrangement"
+    ],
+    "notes": [],
+    "implementation": "directions/rearrangement/PAPERS.md#design-of-an-fpga-based-neutral-atom-rearrangement-accelerator-for-quantum-computing",
+    "code": [
+      {
+        "relationship": "tool",
+        "code_url": "https://github.com/caps-tum/HiPARS",
+        "reason": "可参考运行在 CPU 上的原子重排算法，与本文 FPGA 加速器的输入、输出和约束作比较；不含该加速器 RTL 或 HLS 实现，计算耗时不能直接横比。"
+      }
+    ],
+    "related_runs": [
+      {
+        "id": "rearrangement-hipars",
+        "title": "HiPARS 顺序/并行规划",
+        "metrics_path": "directions/rearrangement/results/smoke-20261027-guarded.json",
+        "run_path": null
+      },
+      {
+        "id": "rearrangement-qrm",
+        "title": "QRM 四象限移位功能与失败诊断",
+        "metrics_path": "directions/rearrangement/results/qrm-functional-20261102/metrics.json",
+        "run_path": "directions/rearrangement/results/qrm-functional-20261102/run.json"
+      }
+    ]
+  },
+  {
+    "id": "arxiv:2607.11490",
+    "catalog": "papers",
+    "group": "ai-quantum-context",
+    "title": "AtomFlow: An End-to-End FPGA-Based Control Architecture for Neutral Atom Quantum Computers",
+    "url": "https://arxiv.org/abs/2607.11490",
+    "reading_scope": "fulltext-excerpts",
+    "reason": "AtomFlow 用 FPGA 串接中性原子控制流程，可对照占据检测与重排的系统开销。",
+    "tasks": [
+      "rearrangement"
+    ],
+    "notes": [
+      "directions/rearrangement/ATOMFLOW_COMPARISON.md"
+    ],
+    "implementation": "directions/rearrangement/PAPERS.md#atomflow-an-end-to-end-fpga-based-control-architecture-for-neutral-atom-quantum-computers",
+    "code": [
+      {
+        "relationship": "author",
+        "code_url": "https://github.com/caps-tum/ATOMFLOW",
+        "reason": "论文脚注明确给出该仓库，包含 FPGA 图像分析、重排与控制模块。仓库演示使用模拟相机数据，不能视为完整真实原子闭环；整仓许可尚未注明。"
+      },
+      {
+        "relationship": "tool",
+        "code_url": "https://github.com/caps-tum/neutral-atom-image-analysis",
+        "reason": "已运行独立软件投影/重建配套模块，未验证本文完整流程或 FPGA 实现。"
+      }
+    ],
+    "related_runs": [
+      {
+        "id": "rearrangement-hipars",
+        "title": "HiPARS 顺序/并行规划",
+        "metrics_path": "directions/rearrangement/results/smoke-20261027-guarded.json",
+        "run_path": null
+      },
+      {
+        "id": "imaging-projection",
+        "title": "CAPS 投影与 C++ 重建",
+        "metrics_path": "directions/imaging-readout/results/projection-20261027/metrics.json",
+        "run_path": "directions/imaging-readout/results/projection-20261027/run.json",
+        "script": "directions/imaging-readout/scripts/run_projection.py"
+      },
+      {
+        "id": "rearrangement-atomflow-cpu",
+        "title": "AtomFlow作者控制器功能仿真",
+        "metrics_path": "directions/rearrangement/results/atomflow-cpu-compatible-20261102/metrics.json",
+        "run_path": "directions/rearrangement/results/atomflow-cpu-compatible-20261102/run.json"
+      }
+    ]
+  },
+  {
+    "id": "arxiv:2508.02670",
+    "catalog": "papers",
+    "group": "ai-quantum-context",
+    "title": "atommovr: An open-source simulation framework for rearrangement in atomic arrays",
+    "url": "https://doi.org/10.22331/q-2026-07-29-2177",
+    "reading_scope": "fulltext-excerpts",
+    "reason": "atommovr 在相同仿真框架下比较传统原子重排算法、损耗与搬运时序。",
+    "tasks": [
+      "rearrangement"
+    ],
+    "notes": [
+      "docs/ATOMMOVR_REARRANGEMENT.md",
+      "directions/rearrangement/ATOMMOVR_COMPARISON.md"
+    ],
+    "implementation": "directions/rearrangement/PAPERS.md#atommovr-an-open-source-simulation-framework-for-rearrangement-in-atomic-arrays",
+    "code": [
+      {
+        "relationship": "author",
+        "code_url": "https://github.com/bernienlab/atommovr/tree/cca2553985bb9d81b19cae9b83074df4816502f9",
+        "reason": "固定作者算法、运动计时和损耗模型；相关测试、Fig. 4 归档重算与原预算新仿真均已完成。"
+      }
+    ],
+    "related_runs": [
+      {
+        "id": "rearrangement-atommovr-fig4-author",
+        "title": "atommovr 图 4：作者归档成功率重算",
+        "metrics_path": "directions/rearrangement/results/atommovr-fig4-author-20261106/metrics.json",
+        "run_path": "directions/rearrangement/results/atommovr-fig4-author-20261106/run.json"
+      },
+      {
+        "id": "rearrangement-atommovr-fig4",
+        "title": "atommovr 图 4：原预算新仿真与作者归档对照",
+        "metrics_path": "directions/rearrangement/results/atommovr-fig4-20261106/metrics.json",
+        "run_path": "directions/rearrangement/results/atommovr-fig4-20261106/run.json"
+      }
+    ]
+  }
+]

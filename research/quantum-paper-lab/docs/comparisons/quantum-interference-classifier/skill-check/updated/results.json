@@ -1,0 +1,122 @@
+[
+  {
+    "input": "x′",
+    "qasm": "x0_class0_classification.qasm",
+    "qasm_sha256": "f1068a38e92c1bfbf0a0bc3b1e105745024201f36adf03c1fe717ab7ef1bc20e",
+    "unitary_gates": 73,
+    "state_preparation": {
+      "a0m0": [
+        -0.5491038300001818,
+        0.8357541408088435
+      ],
+      "a0m1": [
+        -0.5491038300001818,
+        0.8357541408088435
+      ],
+      "a1m0": [
+        0.0,
+        0.9999999999999984
+      ],
+      "a1m1": [
+        0.7886100600000255,
+        0.6148936276029815
+      ]
+    },
+    "rows": [
+      {
+        "metric": "P(a=0)",
+        "paper": 0.729,
+        "circuit": 0.7291563079780778,
+        "difference": 0.00015630797807786312,
+        "rounded": "0.729",
+        "matches_3dp": true
+      },
+      {
+        "metric": "P(c=0|a=0)",
+        "paper": 0.629,
+        "circuit": 0.6294103612363011,
+        "difference": 0.00041036123630111554,
+        "rounded": "0.629",
+        "matches_3dp": true
+      },
+      {
+        "metric": "P(c=1|a=0)",
+        "paper": 0.371,
+        "circuit": 0.37058963876369877,
+        "difference": -0.00041036123630122656,
+        "rounded": "0.371",
+        "matches_3dp": true
+      }
+    ],
+    "analytic_from_prepared_vectors": [
+      0.7291563079780781,
+      0.6294103612363011,
+      0.37058963876369877
+    ],
+    "analytic_using_eq3_rounded_inputs_renormalized": [
+      0.7292031687868556,
+      0.6294116510426537,
+      0.37058834895734616
+    ]
+  },
+  {
+    "input": "x″",
+    "qasm": "x1_class0_classification.qasm",
+    "qasm_sha256": "db29c9a5b0aa78b7f2a0d65f0da3fc129a202be2896ba9e70399aff7942f543d",
+    "unitary_gates": 73,
+    "state_preparation": {
+      "a0m0": [
+        0.05291649999986323,
+        0.9985989405300618
+      ],
+      "a0m1": [
+        0.05291649999986323,
+        0.9985989405300618
+      ],
+      "a1m0": [
+        0.0,
+        0.9999999999999984
+      ],
+      "a1m1": [
+        0.7886100600000255,
+        0.6148936276029815
+      ]
+    },
+    "rows": [
+      {
+        "metric": "P(a=0)",
+        "paper": 0.913,
+        "circuit": 0.9135903874582403,
+        "difference": 0.0005903874582402491,
+        "rounded": "0.914",
+        "matches_3dp": false
+      },
+      {
+        "metric": "P(c=0|a=0)",
+        "paper": 0.547,
+        "circuit": 0.5469078287071546,
+        "difference": -9.217129284544434e-05,
+        "rounded": "0.547",
+        "matches_3dp": true
+      },
+      {
+        "metric": "P(c=1|a=0)",
+        "paper": 0.453,
+        "circuit": 0.4530921712928455,
+        "difference": 9.217129284549985e-05,
+        "rounded": "0.453",
+        "matches_3dp": true
+      }
+    ],
+    "analytic_from_prepared_vectors": [
+      0.9135903874582406,
+      0.5469078287071546,
+      0.45309217129284546
+    ],
+    "analytic_using_eq3_rounded_inputs_renormalized": [
+      0.9135718806711655,
+      0.5469180074690403,
+      0.4530819925309597
+    ]
+  }
+]

@@ -1,0 +1,122 @@
+{
+  "record_type": "model_selection_not_execution",
+  "recorded_date": "2026-11-05",
+  "run_id": "control-k-agents-synthetic",
+  "status": "selected_not_evaluated",
+  "is_runtime_config": false,
+  "scope": "为已有合成输入选择替代视觉及汇总模型；本记录不是调用结果，不改变 run.json 与 metrics.json。",
+  "selection_basis": "按同系列、固定版本与原消息接口选择，未依据本批预测成绩选模。",
+  "provider": "OpenAI official API",
+  "endpoint": "https://api.openai.com/v1/chat/completions",
+  "models": {
+    "normal": "gpt-4o-2024-11-20",
+    "expensive": "gpt-4o-2024-11-20",
+    "vision": "gpt-4o-2024-11-20",
+    "json_repair": "gpt-4o-mini-2024-07-18"
+  },
+  "original_model_mapping": {
+    "inspection_roles": "LeeQ run_benchmarks.py 将 normal、expensive、vision 设为 chatgpt-4o-latest。该别名已关停，不能恢复历史权重。",
+    "json_repair": "本地重建的 MinimalLLM parser.py 默认 cheap_model=gpt-4o-mini；本次固定其官方当前快照。该依赖不是论文锁定版本，历史修复模型仍不确定。"
+  },
+  "planned_options": {
+    "temperature": 0.2,
+    "timeout_seconds": 600,
+    "image_detail": "omitted_preserving_source_api_default_auto",
+    "image_transform": "none_preserve_png_bytes_order_and_examples",
+    "parse": "dict",
+    "correct_json_by_model": true,
+    "visual_response_format": "omitted_as_in_pinned_MinimalLLM_for_snapshot_ID",
+    "summary_and_repair_response_format": "json_object",
+    "strict_json_schema": false,
+    "cache": "视觉报告与文字汇总保留原调用的 cache=True；JSON 修复未传 cache，沿用默认 False；重试关闭缓存。命中按实际记录。原缓存查询使用 messages 和模型名，不含 options。",
+    "batch_api": false
+  },
+  "availability": {
+    "documentation_checked_date": "2026-11-05",
+    "deprecation_announced": "2026-10-14",
+    "announced_shutdown_date_for_both_snapshots": "2027-01-14",
+    "model_calls_in_this_selection_step": 0
+  },
+  "comparison_limits": [
+    "仅为同任务替换模型实验；固定快照不能等同于论文当时 chatgpt-4o-latest。",
+    "文档支持图像和 Chat Completions，实际准确率须由本批任务评估。",
+    "GPT-4.1 支持相同输入方式且标准单价更低，但代际变化的效果未知，本次不增加该模型实验。",
+    "官方退役迁移推荐为 gpt-6-luna；本次优先原模型系列。若服务无法访问，不能静默替换型号合并成绩。"
+  ],
+  "offline_input_inventory": {
+    "source_glob": "*/*/*/request_templates.json",
+    "deduplicate_by": "id",
+    "visual_request_occurrences": 4000,
+    "summary_request_occurrences": 4800,
+    "unique_visual_templates": 2000,
+    "unique_summary_templates": 4800,
+    "unique_visual_templates_by_image_count": {
+      "1": 1200,
+      "3": 800
+    },
+    "image_references_in_unique_visual_templates": 3600,
+    "max_raw_png_bytes_per_unique_visual_template": 99956,
+    "all_image_detail_fields_omitted": true,
+    "counts_are_not_api_calls": true
+  },
+  "cost_estimate": {
+    "currency": "USD",
+    "pricing_tier": "standard",
+    "price_date": "2026-11-05",
+    "gpt_4o_input_per_million_tokens": 2.5,
+    "gpt_4o_output_per_million_tokens": 10.0,
+    "gpt_4o_mini_input_per_million_tokens": 0.15,
+    "gpt_4o_mini_output_per_million_tokens": 0.6,
+    "assumption": "每个唯一视觉模板调用一次，无重试、无服务端缓存折扣；不是未来缓存命中或实际调用次数承诺。",
+    "image_token_formula": "85 + 170 * ceil(width/512) * ceil(height/512); all saved images need no scaling under the documented auto rule",
+    "image_references": [
+      {
+        "width": 640,
+        "height": 480,
+        "count": 800,
+        "tokens_each": 425
+      },
+      {
+        "width": 700,
+        "height": 350,
+        "count": 400,
+        "tokens_each": 425
+      },
+      {
+        "width": 300,
+        "height": 300,
+        "count": 800,
+        "tokens_each": 255
+      },
+      {
+        "width": 700,
+        "height": 500,
+        "count": 1600,
+        "tokens_each": 425
+      }
+    ],
+    "image_input_tokens": 1394000,
+    "image_input_cost_only_usd": 3.485,
+    "excluded": [
+      "prompt text",
+      "summary input including visual responses",
+      "all output tokens",
+      "JSON repair",
+      "retries",
+      "duplicate visual calls without cache hits"
+    ],
+    "total_cost_usd": null,
+    "is_total_or_upper_bound": false
+  },
+  "sources": [
+    "https://developers.openai.com/api/docs/models/gpt-4o",
+    "https://developers.openai.com/api/docs/models/gpt-4o-mini",
+    "https://developers.openai.com/api/docs/models/gpt-4.1",
+    "https://developers.openai.com/api/docs/deprecations#2026-10-14-gpt-4-series-model-deprecations",
+    "https://developers.openai.com/api/docs/guides/images-vision",
+    "https://developers.openai.com/api/docs/pricing",
+    "https://github.com/ShuxiangCao/LeeQ/blob/84947834a02bb2edecf9217b366041d1c0382497/benchmark/inspection/run_benchmarks.py",
+    "https://github.com/EvoEvolver/MinimalLLM/blob/0b6665e431e7d8f03dd8f2f85cbccff868464005/mllm/chat.py",
+    "https://github.com/EvoEvolver/MinimalLLM/blob/0b6665e431e7d8f03dd8f2f85cbccff868464005/mllm/utils/parser.py"
+  ]
+}

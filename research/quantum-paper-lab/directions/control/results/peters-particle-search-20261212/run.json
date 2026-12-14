@@ -1,0 +1,68 @@
+{
+  "status": "passed",
+  "search_passed": true,
+  "held_out_arrays_equal": true,
+  "paper_reproduced": false,
+  "scope": "From-scratch particle tuning and held-out evaluation, revised Fig. 4.",
+  "criterion": "All eight winning parameter sets equal, eight absolute reward deltas <= 1e-6, both repeat IDs equal, and held-out source arrays equal.",
+  "source": "https://github.com/math2peters/deep_RL_cavity_feedback_cooling/tree/ad938ca8c7643891f7e21e0e93caba17471b89c9",
+  "new_tuning_sha256": "d92685e5d665b8f22bdf4d75d10a720b1216b06fabd2e83d2f6063a67628c7aa",
+  "reference_sha256": {
+    "evaluations.npz": "4e9a6fcae900dc6a1ed6ab9f7481da3a70b59ba065db7d64b9edb358fd7565a8",
+    "tuning.json": "cee6b7ed63e894eb02128e926029a00699ba7c32dac85607b072cb3c728417c2"
+  },
+  "author_script_sha256": {
+    "tune_fig4.py": "64851355cbdee43b970495910fbf66774c2d3007a43001a76064587420394e8c",
+    "evaluate_fig4.py": "2a2e2186215cb3576d5f43b40ac775d5a017464e2b16cf1bd367c2506ff09f91"
+  },
+  "command": "python \"$CONTROL/scripts/peters_particle_search.py\" --source \"$AUTHOR_REPO\" --output \"$OUT\" && python \"$CONTROL/scripts/peters_differentiator_search_compare.py\" --controller particle --source \"$AUTHOR_REPO\" --output \"$OUT\" --previous-particle-run \"$PREVIOUS_RUN\"",
+  "noise_model": "domokos-corrected-v5",
+  "objective": "mean total episode reward",
+  "stages": [
+    {
+      "name": "coarse",
+      "seed_start": 320001,
+      "episodes": 24
+    },
+    {
+      "name": "refined",
+      "seed_start": 325001,
+      "episodes": 64
+    },
+    {
+      "name": "validation",
+      "seed_start": 330001,
+      "episodes": 256
+    }
+  ],
+  "sobol_seeds": [
+    83126,
+    83127,
+    83128,
+    83129
+  ],
+  "perturbation_seeds": [
+    93126,
+    93127,
+    93128,
+    93129
+  ],
+  "new_search_episodes": 180224,
+  "new_test_episodes": 0,
+  "test_seed_range": [
+    3000000,
+    3000999
+  ],
+  "python": "3.11.15",
+  "platform": "macOS-27.2.1-arm64-arm-64bit",
+  "packages": {
+    "numpy": "1.26.4",
+    "scipy": "1.12.0",
+    "numba": "0.59.1",
+    "sdeint": "0.3.0",
+    "gymnasium": "1.2.3",
+    "torch": "2.5.1",
+    "stable-baselines3": "2.7.1"
+  },
+  "reused_test_episodes": 10000
+}

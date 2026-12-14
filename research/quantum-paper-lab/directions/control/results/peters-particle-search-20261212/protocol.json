@@ -1,0 +1,14 @@
+{
+  "source_commit": "ad938ca8c7643891f7e21e0e93caba17471b89c9",
+  "figure": "revised Fig. 4, particle feedback",
+  "noise_model": "domokos-corrected-v5",
+  "conditions": ["nominal", "hot_delta12p5"],
+  "searches_per_condition": 4,
+  "new_search_episode_budget": 180224,
+  "search_fixed": {"particles": 512, "substeps": 64, "filter_seed": 41026},
+  "search_parameters": ["phase", "gain", "depth", "energy_floor"],
+  "selection": "maximum mean total undiscounted episode reward on 256 validation trajectories",
+  "acceptance": "All 8 sets of 4 tuned parameters and fixed settings match the archive, all validation mean reward absolute differences <= 1e-6, and both winning search IDs agree. For each selected controller the five filter seeds must reproduce the source test arrays including the 100-point hot curve. Pre-existing independent test runs may be reused only for identical selected parameters, model, filter and episode seeds.",
+  "test_environment_seed_range": [3000000, 3000999],
+  "test_filter_seeds": [41026, 51026, 61026, 71026, 81026]
+}

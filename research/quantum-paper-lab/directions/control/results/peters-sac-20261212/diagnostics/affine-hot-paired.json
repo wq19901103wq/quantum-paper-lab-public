@@ -1,0 +1,103 @@
+{
+  "scenario": "hot_delta12p5",
+  "family": "affine",
+  "units": "microkelvin",
+  "test_seed_range": [
+    3000000,
+    3000999
+  ],
+  "archive_fields_matched": [
+    "seeds",
+    "retained",
+    "energy20",
+    "curve_n",
+    "curve_mean",
+    "curve_m2"
+  ],
+  "cohorts_by_policy": {
+    "affine_11_hot_delta12p5": {
+      "both": 742,
+      "author_only": 82,
+      "retrained_only": 66,
+      "neither": 110
+    },
+    "affine_22_hot_delta12p5": {
+      "both": 682,
+      "author_only": 123,
+      "retrained_only": 78,
+      "neither": 117
+    },
+    "affine_33_hot_delta12p5": {
+      "both": 735,
+      "author_only": 81,
+      "retrained_only": 66,
+      "neither": 118
+    },
+    "affine_44_hot_delta12p5": {
+      "both": 745,
+      "author_only": 62,
+      "retrained_only": 84,
+      "neither": 109
+    },
+    "affine_55_hot_delta12p5": {
+      "both": 752,
+      "author_only": 86,
+      "retrained_only": 65,
+      "neither": 97
+    }
+  },
+  "paired_episodes": 5000,
+  "cohorts": {
+    "both": 3656,
+    "author_only": 434,
+    "retrained_only": 359,
+    "neither": 551
+  },
+  "points": [
+    {
+      "curve_index": 0,
+      "energy_index": 6,
+      "time_ms": 0.0,
+      "tolerance": 9.774929319404746,
+      "author_all": 506.50652160701435,
+      "retrained_all": 494.48490804496464,
+      "delta": -12.021613562049708,
+      "author_common": 488.38966771166815,
+      "retrained_common": 488.38966771166815,
+      "common_delta": 0.0,
+      "author_only_mean": 659.1222309189635,
+      "retrained_only_mean": 556.557884809678,
+      "cohort_composition_term": -12.021613562049708
+    },
+    {
+      "curve_index": 1,
+      "energy_index": 7,
+      "time_ms": 0.0273,
+      "tolerance": 10.198430857293644,
+      "author_all": 492.5643761672294,
+      "retrained_all": 481.07888432011356,
+      "delta": -11.485491847115838,
+      "author_common": 474.4051877284994,
+      "retrained_common": 475.0886042969015,
+      "common_delta": 0.6834165684020945,
+      "author_only_mean": 645.5367101119219,
+      "retrained_only_mean": 542.0829616595654,
+      "cohort_composition_term": -12.168908415517933
+    },
+    {
+      "curve_index": 45,
+      "energy_index": 51,
+      "time_ms": 1.2285,
+      "tolerance": 5.622908302780053,
+      "author_all": 135.00059128190534,
+      "retrained_all": 129.24004375038444,
+      "delta": -5.760547531520899,
+      "author_common": 127.48191913436096,
+      "retrained_common": 127.14751221092071,
+      "common_delta": -0.33440692344025535,
+      "author_only_mean": 198.33760826674944,
+      "retrained_only_mean": 150.55005853667814,
+      "cohort_composition_term": -5.426140608080644
+    }
+  ]
+}

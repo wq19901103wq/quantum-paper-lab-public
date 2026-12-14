@@ -1,0 +1,66 @@
+{
+  "id": "control-nv-sensing-benchmarks",
+  "run_date": "2026-12-10",
+  "scope": "由人工评分重算 v1 图 3 的 Ramsey 通过数，由逐次 pODMR 判断重算图 4 及补表 S1 的混淆计数。在同一批实测谱上复算补表 S3 的原版与修正版。",
+  "command_cwd": "project root",
+  "command": [
+    "python3",
+    "research/quantum-paper-lab/directions/control/scripts/analyze_nv_sensing.py",
+    "--upstream",
+    "tmp/nv-autonomous-experiments",
+    "--output",
+    "research/quantum-paper-lab/directions/control/results/nv-sensing-20261210/metrics.json"
+  ],
+  "python": "3.10.9",
+  "upstream": "https://github.com/takuyaisogawa/nv-autonomous-experiments",
+  "upstream_commit": "6457379759c93a11527b83b5a5ef9f0ad97775e9",
+  "upstream_python": "3.11.15",
+  "status": "passed",
+  "exit_code": 0,
+  "paper_reproduced": false,
+  "main_figures": {
+    "scripts": [
+      "benchmarks/three-model-comparison-2026-07/scripts/make_ramsey_checkpoint_benchmark.py",
+      "benchmarks/three-model-comparison-2026-07/scripts/make_podmr_benchmark_summary.py",
+      "benchmarks/three-model-comparison-2026-07/scripts/compose_benchmark_figures.py"
+    ],
+    "outputs": [
+      "figure3_ramsey_benchmark.png",
+      "figure4_podmr_benchmark.png"
+    ],
+    "ramsey_manual_scores": 1200,
+    "ramsey_cells": 60,
+    "podmr_predictions": 10368,
+    "podmr_cells": 36,
+    "comparison": "1,200 份 Ramsey 评分的 60 个通过数与图 3 绘图数据一致，10,368 个 pODMR 判断的 36 组计数与补表 S1 一致。补表 S3 六行重现，作者修正读出轴后一种算法由 78/96 升至 95/96。"
+  },
+  "s3": {
+    "script": "benchmarks/podmr-model-first-resonance-2026-05/scripts/run_non_llm_signal_baselines.py",
+    "input": "Same 96 archived measurements in both runs",
+    "v1_script_commit": "10c6353fe1d7397ed4e30e117078c4e9c2093eb6",
+    "corrected_script_commit": "6457379759c93a11527b83b5a5ef9f0ad97775e9",
+    "fix_commit": "b372c8e22b08bddad0e447cd618cb4e844fd1a44",
+    "outputs": [
+      "s3-original.csv",
+      "s3-corrected.csv"
+    ]
+  },
+  "october_extension": {
+    "scripts": [
+      "benchmarks/additional-models-2026-10/reproduce.py",
+      "benchmarks/additional-models-2026-10/make_main_figures.py"
+    ],
+    "upstream_outputs": [
+      "benchmarks/additional-models-2026-10/reproduced/analysis.json",
+      "benchmarks/additional-models-2026-10/reproduced/main_figures/analysis.json"
+    ],
+    "ramsey_responses": 2400,
+    "ramsey_passes": 581,
+    "podmr_judgments": 20736,
+    "model_effort_combinations": 24,
+    "raw_r": 0.44149294823886476,
+    "model_centered_r": 0.8059025206195749,
+    "scoring": "Ramsey 使用作者保存的 GPT-6.1 Sol high 评分。原三模型取归档汇总，新增三模型有逐次数据。"
+  },
+  "limitations": "原文的整条自主测量流程没有对应的仿真目标。本地重算沿用作者归档的模型回答和人工标签，图 4 区间沿用作者聚类重抽结果。"
+}

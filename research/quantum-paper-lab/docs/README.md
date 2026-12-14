@@ -61,6 +61,8 @@
 | 文档 | 内容摘要 |
 | --- | --- |
 | [跨专题研究方法选择](METHOD_SELECTION.md) | 按输出、可用信息、状态变化与成本比较匹配、黑箱搜索、监督学习、强化学习和解码；附案例与代码入口 |
+| [量子纠错图 5c 的规模对照](../directions/qec/SIVAK_EMBEDDED_COMPARISON.md) | 第 220–330 轮的整码学习速度与局部条件相同的 467 对门 |
+| [量子干涉分类器](comparisons/quantum-interference-classifier/README.md) | 理论概率、Iris 错误率和二阶映射的反例 |
 | [复现差距怎样定位](REPRODUCTION_DIAGNOSIS.md) | 从原文版本追到源码、运行设置与聚合；本项目的不足、已做的对照和跨方向可复用的方法 |
 | [门指标与比较方法](QUANTUM_GATE_METRICS.md) | 四基态得分、完整门保真度、泄漏与实验测量协议；原文主指标和补充指标分别报告 |
 | [中性原子解码运行约定](../directions/qec/NEUTRAL_ATOM_DECODING_PROTOCOL.md) | 作者版本、测试数据、传统基线、LEPR 聚合、预算与模型选取规则；实际结果见对应报告 |

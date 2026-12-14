@@ -1,0 +1,41 @@
+{
+  "status": "passed",
+  "paper_reproduced": false,
+  "scope": "arXiv v1 Fig. 6(a,b); revised repository Fig. 5. Calibration with published measured inputs.",
+  "criterion": "All 101 transmission differences vs author data <= 1e-5 in absolute value; both centers and both 1-sigma errors round to the printed integers.",
+  "author_source": "https://github.com/math2peters/deep_RL_cavity_feedback_cooling/tree/ad938ca8c7643891f7e21e0e93caba17471b89c9",
+  "paper_url": "https://arxiv.org/pdf/2606.30765v1#page=10",
+  "paper_sha256": "ee1705e9cf88b36bdbb062cd2b19dad87ef11cef74883ac02b509b6b8af8daf5",
+  "input_sha256": {
+    "data/source_data_fig6/generate_fixed_energy_transmission_calibration.py": "9466e208d8deec3e1c810064e2495b1ed3c890b52e1fd47067965700f7e8b155",
+    "data/source_data_fig6/generate_thermal_transmission_calibration.py": "d96601b02ad2859e0b2fb1a06b7dd5e454adf903f2db6e18ac36281ca824f449",
+    "data/source_data_fig6/fixed_energy_transmission_calibration.csv": "020adca6903272db8c363fb92b187afe2a5362550bee664335765f34ac5cf56f",
+    "data/source_data_fig6/thermal_transmission_calibration.csv": "05125e60cb682e1c3e7a68464ff54d76040212c3a26134a8877fa7972556ed51",
+    "scripts/params.yaml": "7728067b6f4f21f907b64216231eefc3c799e9379da78346e2fbfb855e64efbc",
+    "scripts/reproduce_fig6.py": "c9ecfc156e3a4a8014ca5f0ac0b9935165469fd321fe15de8b9853471633eeb9"
+  },
+  "command": "python peters_transmission_calibration.py --source \"$AUTHOR_REPO\" --paper-pdf \"$V1_PDF\" --output \"$OUT\"",
+  "budget": {
+    "transverse_slice": 0,
+    "fixed_grid": 51,
+    "fixed_periods": 50,
+    "times_per_period": 1000,
+    "thermal_grid": 50,
+    "samples_per_temperature": 100000,
+    "numpy_seed": 0
+  },
+  "python": "3.10.9",
+  "packages": {
+    "numpy": "1.24.3",
+    "scipy": "1.11.2",
+    "pandas": "2.1.0",
+    "matplotlib": "3.7.2",
+    "pyyaml": "6.0.1",
+    "pyparsing": "3.0.9"
+  },
+  "elapsed_seconds": 29.494,
+  "artifacts": [
+    "metrics.json",
+    "comparison.png"
+  ]
+}

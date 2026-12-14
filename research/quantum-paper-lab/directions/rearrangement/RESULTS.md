@@ -5,6 +5,7 @@
 
 ![有了最优分配，离可执行计划还有多远？ 初始占据与目标，先确认有足够的原子 → 求分配，在约定代价下选源点与目标的配对 → 安排移动批次，按具体算法生成可执行命令 → 按报告回放，区分最终填充、途中间距与模型估计损耗。](figures/results.svg)
 
+
 ## HiPARS 顺序/并行规划
 
 14 条：10 次规划成功、2 次已满、2 次原子不足。
@@ -29,7 +30,7 @@
 
 本地使用 Bernoulli(0.75)、固定种子和矩形分配，未取得作者初态与多余原子规则；本次分配运行没有全息网络、碰撞/损耗或硬件，后续损耗计算单列于下一节。原文 Table 1、条件差异、完整指标见对照文档。T2 仅保留 3 项算法测试，旧入口 14 条分配与修改前一致；本地完整实验退出码 0，总耗时 381.67 秒。没有新增清单校验。
 
-[方法、原文对照与原因](MINIMAX_COMPARISON.md) · [完整结果](results/minimax-20261027/metrics.json) · 逐对坐标（公开版未附） · [环境与命令](results/minimax-20261027/run.json)
+[方法、原文对照与原因](MINIMAX_COMPARISON.md) · [完整结果](results/minimax-20261027/metrics.json) · [逐对坐标](results/minimax-20261027/assignments.npz) · [环境与命令](results/minimax-20261027/run.json)
 
 ## MMH 与距离基线：同步搬运损耗预测
 
@@ -47,7 +48,7 @@
 
 局限：本地装载率、矩形匹配和未选原子规则未与作者对齐；连续间距采样可能不同；没有全息网络或硬件。预计存活数不是整阵列全成功概率，不将本批无零间距解读为物理安全。新增 T2 仅 3 项数学用例，覆盖同步/异时相交、公式与单位换算、空输入/单原子，已通过；统一入口真实后处理已完成。
 
-[完整公式、原文差异与原因](MINIMAX_COMPARISON.md) · [完整结果](results/minimax-transport-20261027/metrics.json) · 逐原子结果（公开版未附） · [环境与命令](results/minimax-transport-20261027/run.json)
+[完整公式、原文差异与原因](MINIMAX_COMPARISON.md) · [完整结果](results/minimax-transport-20261027/metrics.json) · [逐原子结果](results/minimax-transport-20261027/per_atom.npz) · [环境与命令](results/minimax-transport-20261027/run.json)
 
 ## SB3 PPO 重排参考实现
 
@@ -87,7 +88,7 @@
 
 九个 Tetris 相关测试（规划 3 + 连续搬运 3 + 时间换算 3）通过，规划统一入口退出码 0、总用时 57.38 秒。完整初态、目标、忽略原子、行列批次与 SciPy 分配保留在压缩归档中；未新增清单校验。
 
-[方法、条件与原文对照](TETRIS_COMPARISON.md) · [完整指标](results/tetris-20261027/metrics.json) · 完整输入与计划（公开版未附） · [环境与命令](results/tetris-20261027/run.json) · [连续搬运汇总](results/tetris-transport-20261027/metrics.json) · 逐批间距与阻挡者（公开版未附） · [后处理运行记录](results/tetris-transport-20261027/run.json) · [时间对照汇总](results/tetris-timing-20261027/metrics.json) · 逐输入时间（公开版未附） · [时间对照运行记录](results/tetris-timing-20261027/run.json)
+[方法、条件与原文对照](TETRIS_COMPARISON.md) · [完整指标](results/tetris-20261027/metrics.json) · [完整输入与计划](results/tetris-20261027/cases.jsonl.gz) · [环境与命令](results/tetris-20261027/run.json) · [连续搬运汇总](results/tetris-transport-20261027/metrics.json) · [逐批间距与阻挡者](results/tetris-transport-20261027/transport.jsonl.gz) · [后处理运行记录](results/tetris-transport-20261027/run.json) · [时间对照汇总](results/tetris-timing-20261027/metrics.json) · [逐输入时间](results/tetris-timing-20261027/timing.jsonl.gz) · [时间对照运行记录](results/tetris-timing-20261027/run.json)
 
 ## PPM 参考实现蒙特卡洛
 
@@ -97,7 +98,7 @@
 
 调度细则（最远优先、相容同批、激活让路）是论文未公开部分的本地约定，密度升高时成功率降至 0，是与原文差距的主要来源；不模拟连续波形、损耗与多余原子物理清除。3 项必要单测通过，统一入口运行退出码 0。
 
-[方法、约定与原文对照](PPM_COMPARISON.md) · [完整指标](results/ppm-20261028/metrics.json) · 完整输入与逐步记录（公开版未附）
+[方法、约定与原文对照](PPM_COMPARISON.md) · [完整指标](results/ppm-20261028/metrics.json) · [完整输入与逐步记录](results/ppm-20261028/cases.jsonl.gz)
 
 ## CNN 分配参考实现
 

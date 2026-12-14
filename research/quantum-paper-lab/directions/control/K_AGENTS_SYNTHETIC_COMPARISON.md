@@ -2,11 +2,11 @@
 
 [论文解读](../../docs/K_AGENTS_LAB_AUTOMATION.md) · [课题筛选](../../docs/AUTONOMOUS_EXPERIMENTS_FEASIBILITY.md)
 
-2026-11-05 已完成作者合成输入生成：Rabi、共振谱、GMM 读出、DRAG 共 **800 个配置索引、1,600 个 zero/few-shot 分支**。本批替代主模型选定 **`gpt-4o-2024-11-20`，使用 OpenAI 官方 API**；账户访问尚未验证成功。真实模型判断尚未运行，**accuracy 未取得，论文仿真尚未完成**。范围是 Patterns 论文 Fig. 3、补充 Note 3.3 的结果判断模块，不涉及大模型训练或完整实验室流程。
+2026-11-05 已完成作者合成输入生成：Rabi、共振谱、GMM 读出、DRAG 共 **800 个配置索引、1,600 个 zero/few-shot 分支**。本批替代主模型选定 **`gpt-4o-2024-11-20`，使用 OpenAI 官方 API**。真实模型判断尚未运行，**accuracy 未取得，论文仿真尚未完成**。范围是 Patterns 论文 Fig. 3、补充 Note 3.3 的结果判断模块，不涉及大模型训练或完整实验室流程。
 
-**当前安排：用户确认暂时无法配置有效授权，模型评估暂缓。** 已有输入、作者标签、冲突分析和模型选型全部保留；运行仍为 `evaluation_pending`，没有模型判断成绩。待用户提供可用授权后接续本批。
+本批运行状态为 `evaluation_pending`，仅保留合成输入统计、作者标签分析和模型选型。
 
-[运行记录](results/k-agents-synthetic-20261105/run.json) · [本批计数与指标](results/k-agents-synthetic-20261105/metrics.json) · 输入检查（公开版未附） · 论文参考值（公开版未附） · 拟合异常（公开版未附） · 评分与冲突分析（公开版未附） · 模型选型记录（公开版未附） · [生成脚本](scripts/k_agents_synthetic.py)
+[运行记录](results/k-agents-synthetic-20261105/run.json) · [本批计数与指标](results/k-agents-synthetic-20261105/metrics.json) · [输入检查](results/k-agents-synthetic-20261105/input-check.json) · [论文参考值](results/k-agents-synthetic-20261105/paper-reference.json) · [拟合异常](results/k-agents-synthetic-20261105/fit-anomalies.json) · [评分与冲突分析](results/k-agents-synthetic-20261105/scoring-conflicts.json) · [模型选型记录](results/k-agents-synthetic-20261105/model-selection.json) · [生成脚本](scripts/k_agents_synthetic.py)
 
 ## 运行前固定的条件
 
@@ -50,13 +50,13 @@
 | 方法对象本身为 `null` | cell 3 的 `data.update(val)` 抛出 `TypeError`，不能当成已完成评分 |
 | 结果文件不是合法 JSON | cell 0 跳过整个文件 |
 
-本次直接用作者单元格运行了人工字段与缺失结构示例，确认上述区别；它们只测试评分规则，不是模型预测。后续保留作者 accuracy，同时单列各任务、标签、分支的完成数、缺失数和执行失败数，不能把少行结果称为完整预算。待响应标记和认证失败不送入评分；原始返回、JSON 修复与重试仍需保留。具体用例见评分与冲突分析（公开版未附）。
+本次直接用作者单元格运行了人工字段与缺失结构示例，确认上述区别；它们只测试评分规则，不是模型预测。后续保留作者 accuracy，同时单列各任务、标签、分支的完成数、缺失数和执行失败数，不能把少行结果称为完整预算。待响应标记和认证失败不送入评分；原始返回、JSON 修复与重试仍需保留。具体用例见[评分与冲突分析](results/k-agents-synthetic-20261105/scoring-conflicts.json)。
 
 ### 共振拟合异常如何影响判断
 
 共振谱 400 个分支中，10 个在作者拟合函数内触发 `ufunc 'isnan' not supported for the input types`。作者捕获异常后仍保留图像，并向拟合报告写入：`The experiment has an error fitting phase gradient, implying the experiment is failed.`
 
-其中 **2 个属于成功标签**：`resonator_spec-success/011/few_shot`、`resonator_spec-success/068/zero_shot`；其余 8 个为失败标签，逐项位置见异常清单（公开版未附）。冲突发生在**生成配置的成功标签与模型输入中的拟合失败提示之间**，目前未证明参考标签错误。评分仍沿用作者标签；是否被失败提示带偏，取决于最终模型判断。
+其中 **2 个属于成功标签**：`resonator_spec-success/011/few_shot`、`resonator_spec-success/068/zero_shot`；其余 8 个为失败标签，逐项位置见[异常清单](results/k-agents-synthetic-20261105/fit-anomalies.json)。冲突发生在**生成配置的成功标签与模型输入中的拟合失败提示之间**，目前未证明参考标签错误。评分仍沿用作者标签；是否被失败提示带偏，取决于最终模型判断。
 
 沿本批保存的请求和作者 [get_partial_ai_inspection_results](https://github.com/ShuxiangCao/LeeQ/blob/84947834a02bb2edecf9217b366041d1c0382497/benchmark/inspection/experiments.py)、[汇总器](https://github.com/EvoEvolver/k_agents/blob/50f7bf603906b785a3053dda090d18dd709ae8da/k_agents/experiment/experiment.py) 可确认：
 
@@ -90,7 +90,7 @@
 | Claude-3-Opus | 55.0% | 90.0% | 63.1% | 88.1% | 50.6% |
 | Llama-3-70B + LLaVA-v1.6-34B | 61.9% | 不支持 | 57.5% | 不支持 | 48.8% |
 
-作者归档 `Inspection_benchmark_summary.ipynb` 的 cell 8 缓存小数与这些图标注一致，例如 GPT-4o Visual few-shot 为 0.96875；这只是**作者保存的输出**，没有在本机重算。cell 6 显示 3,360 行判断报告，cell 7 按文件名标签比较 `success`，cell 10 不绘制误差条。cell 从 0 编号，数值和版本见论文参考文件（公开版未附）。
+作者归档 `Inspection_benchmark_summary.ipynb` 的 cell 8 缓存小数与这些图标注一致，例如 GPT-4o Visual few-shot 为 0.96875；这只是**作者保存的输出**，没有在本机重算。cell 6 显示 3,360 行判断报告，cell 7 按文件名标签比较 `success`，cell 10 不绘制误差条。cell 从 0 编号，数值和版本见[论文参考文件](results/k-agents-synthetic-20261105/paper-reference.json)。
 
 论文补充材料写每类每标签 100 个案例，而 CLI 与 `run_all.sh` 默认为 20。3,360 行与默认预算下三模型双分支、Llama 单分支及三种判断方式相容，但缺少完整原始 `result/*.json`，无法恢复每组真实分母，不能断言图中数值来自完整的 100 次预算。本批使用 100；后续比较须保留这一来源差异。Fig. 2 的约 97% 是另一项 AST 翻译任务，不作为本实验指标。
 
@@ -108,15 +108,15 @@
 | LabChronicle | `d6d1d280355afedd47295a1f5c0aaf92c83a1c12` | 同上 |
 | Fibers | `705cbdadd95ed49608e3acabbe61d6a502c6c380` | 同上 |
 
-环境为 macOS ARM、Python 3.11.15；主要版本为 NumPy 1.26.0、SciPy 1.15.3、Matplotlib 3.10.3、Plotly 5.24.1、Kaleido 0.2.1、scikit-learn 1.6.1、QuTiP 5.1.1。完整 123 个包版本及源码压缩包 hash 保存在 `run.json`；依赖版本清单（公开版未附）排除五个单独安装的源码包。这是可运行的本地兼容环境，**不是作者锁文件**，不能据此保证与历史输出逐位一致。
+环境为 macOS ARM、Python 3.11.15；主要版本为 NumPy 1.26.0、SciPy 1.15.3、Matplotlib 3.10.3、Plotly 5.24.1、Kaleido 0.2.1、scikit-learn 1.6.1、QuTiP 5.1.1。完整 123 个包版本及源码压缩包 hash 保存在 `run.json`；[依赖版本清单](results/k-agents-synthetic-20261105/requirements-environment.txt)排除五个单独安装的源码包。这是可运行的本地兼容环境，**不是作者锁文件**，不能据此保证与历史输出逐位一致。
 
 各任务/标签使用独立进程，索引 i 固定 NumPy seed i。省去了真实在线调用、重试可能消耗的随机数，因此即使种子相同，也不声称恢复了作者当时的全部输入。few-shot 示例是作者提供的输入条件，没有用本批评估标签选择提示或结果。
 
-先导 [k-agents-synthetic-pilot-20261105（本地保留）](../../../../SYNC_SCOPE.md#未包含的已引用文件) 中的 Kaleido SEGV 与 GUI 缺少真实 `success` 的失败保留；[k-agents-synthetic-pilot2-20261105（本地保留）](../../../../SYNC_SCOPE.md#未包含的已引用文件) 的 8 个索引、16 个分支只用于跑通流程，不并入正式统计。正式运行的 `generator.py` 和 `script_sha256` 保留当时快照。生成结束后仅补充 `scope`、实际父进程 `exit_code=0` 和修改说明；当前入口也补上了这些字段及分支/退出码完成判断，没有重生成本批样本。
+先导 k-agents-synthetic-pilot-20261105（公开版未附） 中的 Kaleido SEGV 与 GUI 缺少真实 `success` 的失败保留；k-agents-synthetic-pilot2-20261105（公开版未附） 的 8 个索引、16 个分支只用于跑通流程，不并入正式统计。正式运行的 [`generator.py`](results/k-agents-synthetic-20261105/generator.py) 和 `script_sha256` 保留当时快照。生成结束后仅补充 `scope`、实际父进程 `exit_code=0` 和修改说明；当前入口也补上了这些字段及分支/退出码完成判断，没有重生成本批样本。
 
 ## 替代模型与接口条件
 
-OpenAI [官方退役说明](https://developers.openai.com/api/docs/deprecations#2025-11-18-chatgpt-4o-latest-snapshot)确认：作者 inspection 使用的 `chatgpt-4o-latest` 已于 2026-02-17 从 API 移除。用户选择继续确认替代视觉模型后，本次按任务可比性选定以下方案，**未依据本批预测成绩选模**。这是研究选型记录，尚未接入执行器，也未修改原始生成配置。
+OpenAI [官方退役说明](https://developers.openai.com/api/docs/deprecations#2025-11-18-chatgpt-4o-latest-snapshot)确认：作者 inspection 使用的 `chatgpt-4o-latest` 已于 2026-02-17 从 API 移除。本次按任务可比性选定以下方案，**未依据本批预测成绩选模**。这是研究选型记录，尚未接入执行器，也未修改原始生成配置。
 
 | 用途 | 本批选定值 | 依据与限制 |
 | --- | --- | --- |
@@ -130,15 +130,7 @@ OpenAI [官方退役说明](https://developers.openai.com/api/docs/deprecations#
 
 截至 **2026-11-05**，这两个选定快照仍在官方公告的服务期内，但已于 2026-10-14 宣布弃用，计划 **2027-01-14 关停**；GPT-4.1 同样在该关停批次，官方迁移推荐是 `gpt-6-luna`。见[退役时间表](https://developers.openai.com/api/docs/deprecations#2026-10-14-gpt-4-series-model-deprecations)。本次为这批论文对照选历史同系列模型；若届时无法访问，需重新记录替代方案，不能静默换型号继续同一统计。
 
-**选型完成不代表账户已可调用。** 2026-11-05 前阶段对官方 `/v1/models` 的只读探测返回 HTTP 401、`invalid_api_key`，不能据此判断某个模型是否已给账户开放。本次没有重新探测凭据或发送模型请求；账户可用性仍未确认。后续需先恢复有效认证并确认两个固定 ID 的访问，再做小批真实调用；小批通过也不代替完整预算结果。原模型已退役，最终结果仍应称**同任务替换模型实验**。
-
-### 补充访问授权
-
-选型完成后，用户于 2026-11-05 选择补充有效模型访问授权。再次仅请求官方 `/v1/models`：项目根目录 `.env` 没有非空的 `OPENAI_API_KEY`，使用进程中的现有值仍返回 **HTTP 401、`invalid_api_key`**；本次没有发送生成请求，也未取得两个型号的账户访问结果。该记录不改变本批 `evaluation_pending` 和 `accuracy=null`。
-
-用户随后确认暂时无法配置授权，因此暂缓模型评估，停止重复访问探测。后续具备授权时，可在完整项目根目录已有的 `.env` 中添加或更新 `OPENAI_API_KEY`，保留其他配置。该文件已被 Git 忽略；不要把密钥放进聊天、文档或看板。若使用其他本地配置，只需提供文件位置。下一次读取授权时，显式使用所指定位置的非空值，避免继续使用旧的进程变量；模型调用前仍须确认固定型号可访问。MinimalLLM 自动寻找的是 `.mllm.env`，不能假定它会自动读取项目 `.env`。
-
-根据 [OpenAI 官方认证说明](https://developers.openai.com/api/reference/overview#authentication)及[错误码说明](https://developers.openai.com/api/docs/guides/error-codes#api-errors)，密钥通过服务端环境变量传入；`invalid_api_key` 需要有效凭据，不能靠重试恢复。此次只记录来源类别、HTTP 状态与错误码，没有输出或保存密钥。
+没有调用上述模型。原模型已退役，采用固定快照的测量只能作为同任务替换模型实验。
 
 ### 本批输入与费用估算
 
@@ -156,7 +148,7 @@ OpenAI [官方退役说明](https://developers.openai.com/api/docs/deprecations#
 | 700×500 | 1,600 | 425 | 680,000 |
 | 合计 | 3,600 | — | 1,394,000 |
 
-图像输入部分为 **US$3.485（约 US$3.49）**。尚未计入提示文字、视觉报告回填后的汇总输入、全部输出、修复、重试及未命中的重复视觉调用；总费用仍未知，实际按返回的 token usage 和账单记录。图像引用次数不等于唯一文件数，6,800 个唯一请求模板也不等于未来真实 API 调用数。计算假设与选型来源一起保存在 model-selection.json（公开版未附）。
+图像输入部分为 **US$3.485（约 US$3.49）**。尚未计入提示文字、视觉报告回填后的汇总输入、全部输出、修复、重试及未命中的重复视觉调用；总费用仍未知，实际按返回的 token usage 和账单记录。图像引用次数不等于唯一文件数，6,800 个唯一请求模板也不等于未来真实 API 调用数。计算假设与选型来源一起保存在 [model-selection.json](results/k-agents-synthetic-20261105/model-selection.json)。
 
 ## 如何读取和复跑
 

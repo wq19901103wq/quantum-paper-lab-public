@@ -6,7 +6,7 @@ import math
 import re
 import unicodedata
 
-from catalog_io import BIBLIOGRAPHY_TOPICS, ROOT
+from catalog_io import BIBLIOGRAPHY_TOPICS, ROOT, THREAD_TOPICS
 
 
 def anchor(heading):
@@ -123,7 +123,7 @@ def bibliography_records(knowledge, papers):
     experiments = by_id(catalog("experiments")["experiments"])
     references = defaultdict(list)
     cited_by = defaultdict(list)
-    for group in BIBLIOGRAPHY_TOPICS:
+    for group in BIBLIOGRAPHY_TOPICS + THREAD_TOPICS:
         for relation in topics[group]["relations"]:
             seed = relation["catalog"], relation["id"]
             for citation in relation.get("citations", []):
@@ -138,9 +138,13 @@ def bibliography_records(knowledge, papers):
                 if paper_id := target.get("paper_id"):
                     reference["paper_id"] = paper_id
                     cited_by["papers", paper_id].append(origin)
-    for group in BIBLIOGRAPHY_TOPICS:
+    results = {}
+    for group in BIBLIOGRAPHY_TOPICS + THREAD_TOPICS:
         for relation in topics[group]["relations"]:
             namespace, key = relation["catalog"], relation["id"]
+            if (namespace, key) in results:
+                # 脉络锚点与书目条目重叠时沿用书目登记，避免重复记录。
+                continue
             row = entities[namespace][key]
             doc_ids = dict.fromkeys(relation.get("document_ids", []) + row.get("document_ids", []))
             url = row.get("paper_url") or row["url"]
@@ -188,7 +192,8 @@ def bibliography_records(knowledge, papers):
                 record["question_route"] = answer
             if namespace == "papers":
                 record["related_runs"] = [run_material(runs[i], experiments) for i in row["experiments"]]
-            yield record
+            results[namespace, key] = record
+    yield from results.values()
 
 
 def publication_ids(text):
@@ -223,6 +228,41 @@ JOIN_GOALS = re.compile(r"和|与|或|以及|还能|也能|同时|能否再|能�
 RESTRICT_GOAL = re.compile(r"不问|不关心|不考虑|不用考虑|不讨论|只问|只想|只关心|哪个更|哪种更|\b(?:not|only|rather than|instead of|which is)\b")
 
 
+THREAD_HEADING = re.compile(r"^##\s+([①-⑨])\s+([^：:]+)(?:[：:]\s*(.+))?$", re.MULTILINE)
+
+
+def thread_index(knowledge, records):
+    """从阅读脉络专题解析九条线：reason 前缀按编号分组，问题取自脉络文档标题。
+
+    锚点与书目条目重叠时沿用书目登记（bibliography_records 已去重）；
+    每条线的检索命中只返回该线锚点，不改变普通查询的排序。"""
+    topics = by_id(knowledge["topics"])
+    thread_topic = topics.get("reading-threads")
+    if not thread_topic:
+        return []
+    groups = defaultdict(list)
+    for relation in thread_topic["relations"]:
+        match = re.match(r"^([①-⑨])\s*([^：:]+)[：:]\s*", relation["reason"])
+        if not match:
+            raise ValueError(f"reading-threads 的 reason 缺少编号线名：{relation['id']}")
+        if (relation["catalog"], relation["id"]) in records:
+            groups[match.group(1)].append(relation)
+    document = ROOT / "docs/DEEP_READING_THREADS.md"
+    questions = {}
+    if document.is_file():
+        for match in THREAD_HEADING.finditer(document.read_text()):
+            questions[match.group(1)] = match.group(3) or ""
+    threads = []
+    for number in "①②③④⑤⑥⑦⑧⑨":
+        relations = groups.get(number)
+        if not relations:
+            continue
+        name = re.match(r"^([①-⑨])\s*([^：:]+)[：:]", relations[0]["reason"]).group(2)
+        threads.append(dict(number=number, name=name, question=questions.get(number, ""),
+                            anchors=[records[r["catalog"], r["id"]] for r in relations]))
+    return threads
+
+
 def question_index(knowledge):
     """命中每一列概念才归入一组。论文按阅读顺序排列，点名的作者或平台优先。"""
     docs = by_id(knowledge["documents"])
@@ -248,6 +288,7 @@ class PaperSearch:
         self.by_task = {}
         self.single_questions = set()
         records = {(r["catalog"], r["id"]): r for r in self.records}
+        self.threads = thread_index(knowledge, records)
         self.question_sets = []
         self.goal_groups = []
         for group in knowledge.get("search_goal_groups", []):
@@ -314,8 +355,31 @@ class PaperSearch:
             self.terms.append(weights)
         self.idf = {t: math.log1p(len(self.records) / count) for t, count in frequency.items()}
 
+    def matching_threads(self, query):
+        """按书目或转述命中某条脉络线，返回对应线索锚点。
+
+        编号或完整线名总是可信；线名核心词只有在查询接近该线
+        （或本身就是核心词）时才命中，避免长提问顺带说到主题
+        就被拽进某条线。"""
+        raw_query = query
+        query = normalize(query)
+        hits = []
+        for thread in self.threads:
+            if thread["number"] in raw_query:
+                hits.append(thread)
+                continue
+            name = normalize(thread["name"])
+            core = name.rstrip("线链")
+            if name in query or core in query:
+                if len(query) <= len(name) + 6 or len(core) + 6 >= len(query):
+                    hits.append(thread)
+            elif 1 < len(query) <= len(core) + 6 and query in core:
+                hits.append(thread)
+        return hits
+
     def find(self, query, limit=None, *, for_answer=False):
         """先查题名、任务、编号和已知专题。普通提问按需拆分研究目标，再返回相关论文。"""
+        raw_query = query
         query = normalize(query)
         search_limit = 3 if limit is None else limit
         if query in self.exact:
@@ -332,6 +396,9 @@ class PaperSearch:
                 if question_text in names or all(pattern.search(query) for pattern in patterns):
                     ordered = sorted(hits, key=lambda hit: not (hit[0] and hit[0].search(query)))
                     return [record for _, record in ordered[:limit]]
+            anchors = [row for thread in self.matching_threads(raw_query) for row in thread["anchors"]]
+            if anchors:
+                return anchors[:limit]
             combined = self.find_goals(query, search_limit, for_answer=for_answer)
             if combined:
                 return combined

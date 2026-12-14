@@ -22,7 +22,7 @@
 | [LabChronicle](https://github.com/ShuxiangCao/LabChronicle/tree/d6d1d280355afedd47295a1f5c0aaf92c83a1c12) | `d6d1d280355afedd47295a1f5c0aaf92c83a1c12` | MIT；复用实验记录及绘图装饰器，使用 memory handler |
 | [Fibers](https://github.com/EvoEvolver/Fibers/tree/705cbdadd95ed49608e3acabbe61d6a502c6c380) | `705cbdadd95ed49608e3acabbe61d6a502c6c380` | MIT；LeeQ 的依赖 |
 
-后三个版本按截至 2025-06-04 UTC 的最后提交重建，不能称为作者固定依赖。压缩包来源、hash 和安装版本见[run.json](results/k-agents-synthetic-20261105/run.json)及各 checkout 的 `UPSTREAM.json`；完整包版本见本地环境清单（公开版未附）。本环境主要使用 NumPy 1.26.0、SciPy 1.15.3、Matplotlib 3.10.3、Plotly 5.24.1、Kaleido 0.2.1、scikit-learn 1.6.1、QuTiP 5.1.1。
+后三个版本按截至 2025-06-04 UTC 的最后提交重建，不能称为作者固定依赖。压缩包来源、hash 和安装版本见[run.json](results/k-agents-synthetic-20261105/run.json)及各 checkout 的 `UPSTREAM.json`；完整包版本见[本地环境清单](results/k-agents-synthetic-20261105/requirements-environment.txt)。本环境主要使用 NumPy 1.26.0、SciPy 1.15.3、Matplotlib 3.10.3、Plotly 5.24.1、Kaleido 0.2.1、scikit-learn 1.6.1、QuTiP 5.1.1。
 
 本地 [k_agents_synthetic.py](scripts/k_agents_synthetic.py) 保存数组、图像和请求模板，省去需要真实 `success` 的 GUI 着色显示，保留作者提取顺序。未修改上游合成模型、标签或拟合函数；共振拟合异常原样保留，接口缺口与先导失败另列。省去真实调用及重试的随机消耗，不能保证恢复历史逐位输入。
 
@@ -91,8 +91,26 @@
 方法参考 [Achiam et al., Constrained Policy Optimization（ICML 2017）摘要](https://proceedings.mlr.press/v70/achiam17a.html)及[作者约束优化器](https://github.com/jachiam/cpo/blob/5c83925a84bc21dfc9f8bceb82f85daf2937e595/optimizers/conjugate_constraint_optimizer.py)，固定 commit `5c83925a84bc21dfc9f8bceb82f85daf2937e595`，阅读约 612–748 行的约束接受、回溯与失败恢复。只借鉴检查和恢复思路，未复制、安装或运行；仓库根未找到许可文件。未实现其约束梯度、可行恢复或理论保证，不能称为 CPO。原文 v1 与 GitHub 仓库搜索 `2605.04628`、`Rydberg TRPO` 已再次查看，在该检索范围内仍未确认里德堡论文作者训练仓库。
 
 
-测量反馈实现改编 [PureJaxRL recurrent PPO](https://github.com/luchris429/purejaxrl/blob/31756b197773a52db763fdbe6d635e4b46522a73/purejaxrl/ppo_rnn.py)，commit `31756b197773a52db763fdbe6d635e4b46522a73`，Apache-2.0，许可全文见 licenses/PureJaxRL-APACHE-2.0.txt（公开版未附）。保留完整序列小批、GAE、PPO裁剪更新结构，改为连续高斯动作、论文GRU128/双MLP256–128、有限回合终端奖励及物理环境；解析高斯概率代替Distrax。物理模型按CPL补充材料重建，未取得作者策略代码。原六项测试覆盖传播、测量、奖励期望、BHM谱、GAE及循环网络/训练断点；精确Born测量及反馈探索下限使当前测试增至九项。
+测量反馈实现改编 [PureJaxRL recurrent PPO](https://github.com/luchris429/purejaxrl/blob/31756b197773a52db763fdbe6d635e4b46522a73/purejaxrl/ppo_rnn.py)，commit `31756b197773a52db763fdbe6d635e4b46522a73`，Apache-2.0，许可全文见 [licenses/PureJaxRL-APACHE-2.0.txt](licenses/PureJaxRL-APACHE-2.0.txt)。保留完整序列小批、GAE、PPO裁剪更新结构，改为连续高斯动作、论文GRU128/双MLP256–128、有限回合终端奖励及物理环境；解析高斯概率代替Distrax。物理模型按CPL补充材料重建，未取得作者策略代码。原六项测试覆盖传播、测量、奖励期望、BHM谱、GAE及循环网络/训练断点；精确Born测量及反馈探索下限使当前测试增至九项。
 
 2026-11-04 的GHZ探索恢复研究继续复用上述PPO，只增加反馈动作标准差下限，并保持采样与概率计算一致。查阅 [Spinning Up PPO 的探索说明](https://spinningup.openai.com/en/latest/algorithms/ppo.html#exploration-vs-exploitation)及 [Huang等（2022）的PPO实现说明](https://iclr-blog-track.github.io/2022/03/25/ppo-implementation-details/)，参考连续高斯策略和执行裁剪前动作的概率计算；未复制新上游代码，也未增加entropy奖励。下限0.3及有限续训方案为本地预设，不是论文或这些参考资料给出的GHZ配置。
 
-同日的早期探索对照（公开版未附）沿用同一标准差下限实现，从相同随机初始化完成单次20,000更新训练，正常组复用旧完整训练。再次阅读Spinning Up的探索说明仅作为研究动机，没有引入新上游代码、参数建议或训练算法；新增入口参数与逐更新记录用于执行既定方案，最终评估继续复用现有闭环回放和末态统计。[最终交叉比较](results/measurement-ghz4-early-exploration-20261104/final-comparison/comparison.json)复用6,000条已有测试、新增6,000条闭环测试，各组来源保存在[分析记录](results/measurement-ghz4-early-exploration-20261104/final-comparison/run.json)。
+同日的[早期探索对照](results/measurement-ghz4-early-exploration-20261104/study.json)沿用同一标准差下限实现，从相同随机初始化完成单次20,000更新训练，正常组复用旧完整训练。再次阅读Spinning Up的探索说明仅作为研究动机，没有引入新上游代码、参数建议或训练算法；新增入口参数与逐更新记录用于执行既定方案，最终评估继续复用现有闭环回放和末态统计。[最终交叉比较](results/measurement-ghz4-early-exploration-20261104/final-comparison/comparison.json)复用6,000条已有测试、新增6,000条闭环测试，各组来源保存在[分析记录](results/measurement-ghz4-early-exploration-20261104/final-comparison/run.json)。
+
+## Braunstein 与 Kimble 的连续变量传态
+
+[图 2 和保真度对照](BRAUNSTEIN_KIMBLE_COMPARISON.md)使用 [QuTiP 5.3.1](https://github.com/qutip/qutip/tree/v5.3.1)（BSD-3-Clause）的 `coherent`、`wigner` 构造奇猫态，在论文的相空间单位下取 `g=2`。SciPy 用于卷积、插值和轮廓距离，Poppler 的 pdfimages 提取同版原图。第三方传态示例只用于检查相位及损耗约定，未复制代码。传态噪声、保真度与投影按原文独立实现，未确认作者作图程序。
+
+## Cirac 等的双腔量子态传输
+
+[式 (10) 与图 2 对照](CIRAC_TRANSFER_COMPARISON.md)复用 [SciPy 1.12.0](https://github.com/scipy/scipy/tree/v1.12.0)（BSD-3-Clause）的 solve_ivp / DOP853。双腔方程与脉冲独立实现。[预印本 v1 源包](https://arxiv.org/src/quant-ph/9611017v1)的 distfig2.ps 仅用于读取图上坐标。未复制第三方协议代码，未确认作者仿真程序。
+
+## Birnbaum 等的光子阻塞
+
+[对照报告](BIRNBAUM_BLOCKADE_COMPARISON.md)中使用 [QuTiP 5.3.1](https://github.com/qutip/qutip/tree/v5.3.1) 构造跃迁系数、算符和主方程，用 [SciPy 1.12.0](https://github.com/scipy/scipy/tree/v1.12.0) 解稀疏线性系统，两者均为 BSD-3-Clause。Poppler 的 pdftocairo 作为外部命令读取作者补充图。未引入他人仿真代码，模型和截断由本地脚本实现。
+
+## 随附许可和作图数据
+
+磁光阱环境移植及单原子腔冷却的许可见 [RL coach for MOT](licenses/RL-coach-for-MOT-Apache-2.0.txt) 和 [Peters 等的腔冷却实现](licenses/Peters-MIT.txt)。
+
+[少激发关联态对照](results/jaworowski-laughlin/README.md)采用 Błażej Jaworowski 与 Darrick Chang 的[作者数据与代码 v1.1.0](https://doi.org/10.5281/zenodo.17209638)，按 [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) 使用。这里汇总逐点数值、比较差值并重绘驱动曲线。

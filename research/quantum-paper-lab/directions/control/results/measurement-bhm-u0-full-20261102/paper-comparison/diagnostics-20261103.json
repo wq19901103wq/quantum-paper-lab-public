@@ -1,0 +1,141 @@
+{
+  "bhm-u0": {
+    "source": "existing evaluation.npz and checkpoint; same evaluation random keys and saved executed controls, no training or new sample set",
+    "episodes": 1000,
+    "replay_max_energy_difference": 0.0,
+    "replay_max_fidelity_difference": 0.0,
+    "final_fidelity_mean": 0.9049339428644162,
+    "final_fidelity_se": 0.0056289139676351995,
+    "final_fidelity_quantiles": {
+      "min": 0.0013742041774094105,
+      "p01": 0.015184130826964974,
+      "p10": 0.8306605875492096,
+      "p25": 0.9282078891992569,
+      "p50": 0.9595125317573547,
+      "p75": 0.9750956594944,
+      "p90": 0.9825374245643616,
+      "p99": 0.9911300718784333,
+      "max": 0.9968384504318237
+    },
+    "count_fidelity_below_half": 50,
+    "count_fidelity_above_099": 17,
+    "applied_measurement_saturation_by_component": [
+      0.0,
+      0.0,
+      0.06563157894736842,
+      0.02542105263157895
+    ],
+    "applied_alpha_sum_quantiles": [
+      -1.6194061279296874,
+      1.0929625565186143,
+      4.1246122449636555
+    ],
+    "initial_state_groups": {
+      "single_occupancy": {
+        "count": 900,
+        "mean_fidelity": 0.9172923538732963,
+        "count_fidelity_below_half": 32
+      },
+      "particle_hole_defect": {
+        "count": 100,
+        "mean_fidelity": 0.7937082437844947,
+        "count_fidelity_below_half": 18
+      }
+    },
+    "policy_action_std_mean_by_component": [
+      0.18509531021118164,
+      0.1554778516292572,
+      0.11178752779960632,
+      0.11505255103111267,
+      0.11944757401943207,
+      0.17040909826755524
+    ],
+    "policy_mean_saturation_by_component": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.12785,
+      0.04655
+    ],
+    "fidelity_gap_decomposition": {
+      "paper_fidelity": 0.9926,
+      "total_gap_pp": 8.766605713558384,
+      "groups": {
+        "below_half": {
+          "count": 50,
+          "mean_fidelity": 0.19473991771694274,
+          "contribution_to_total_paper_gap_pp": 3.9893004114152864
+        },
+        "at_least_half": {
+          "count": 950,
+          "mean_fidelity": 0.9423125757669147,
+          "contribution_to_total_paper_gap_pp": 4.777305302143104
+        }
+      },
+      "interpretation": "algebraic decomposition of existing final test set; no samples removed, no causal attribution",
+      "initial_group_composition_pp": 1.2358411008880166,
+      "single_occupancy_gap_pp": 7.530764612670371
+    }
+  },
+  "ghz4": {
+    "source": "existing evaluation.npz and checkpoint; same evaluation random keys and saved executed controls, no training or new sample set",
+    "episodes": 1000,
+    "replay_max_energy_difference": 0.0,
+    "replay_max_fidelity_difference": 0.0,
+    "final_fidelity_mean": 0.49816017973423005,
+    "final_fidelity_se": 4.2390233833041376e-05,
+    "final_fidelity_quantiles": {
+      "min": 0.49166399240493774,
+      "p01": 0.4937289619445801,
+      "p10": 0.4963359206914902,
+      "p25": 0.4975455403327942,
+      "p50": 0.4984423965215683,
+      "p75": 0.49917103350162506,
+      "p90": 0.49955789744853973,
+      "p99": 0.49987249583005905,
+      "max": 0.49997562170028687
+    },
+    "count_fidelity_below_half": 1000,
+    "count_fidelity_above_099": 0,
+    "applied_measurement_saturation_by_component": [
+      0.395,
+      0.4981052631578947,
+      0.4996315789473684,
+      0.08421052631578947
+    ],
+    "applied_alpha_sum_quantiles": [
+      -13.390342283248902,
+      -11.065536856651306,
+      -8.864186906814572
+    ],
+    "final_state": {
+      "mean_p0000": 0.9963205501339599,
+      "mean_p1111": 2.413601348795254e-12,
+      "mean_real_rho_0000_1111": -7.975035032359301e-08,
+      "mean_abs_rho_0000_1111": 6.2971145098345e-07,
+      "mean_xxxx": -5.661664772560471e-07,
+      "max_norm_error": 2.8682585095918256e-07
+    },
+    "policy_action_std_mean_by_component": [
+      0.18276724219322205,
+      0.10582322627305984,
+      0.12427268922328949,
+      0.0753244087100029,
+      1.14793062210083,
+      0.6305578351020813,
+      0.7787317037582397,
+      1.5379146337509155
+    ],
+    "policy_mean_saturation_by_component": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.10675,
+      0.99805,
+      0.99995,
+      0.0
+    ]
+  }
+}

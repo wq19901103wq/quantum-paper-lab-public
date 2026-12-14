@@ -116,7 +116,7 @@
       "role": "method",
       "collection_status": "reference",
       "reading_scope": "fulltext-excerpts",
-      "implementation_status": "reference_run",
+      "implementation_status": "author_partial",
       "paper_reproduced": false,
       "code": [
         {
@@ -141,10 +141,10 @@
           "code_url": "https://github.com/oscarhiggott/PyMatching"
         }
       ],
-      "author_code_status": "confirmed",
+      "author_code_status": "author_code_run",
       "reusable_part": "已取得 ICML 2026 官方论文页所链接的作者工程，固定 aeca633b4c30022193dfe1b18a41e860d3496b87；五类原网络和训练循环的小样本运行完成，新增断点续训入口。旧简化模型结果独立保留。",
-      "missing_conditions": "已完成d3、MLP、ratio=.5、10万和50万样本两个网格点的三种子训练，每种子100轮；其余数据规模、d5/7/9及CNN/TCN/Transformer/GNN完整训练仍缺。QAT/PTQ/剪枝、Sycamore微调及资源估计的软件对照未完成；作者依赖版本与本机不同。",
-      "comparison_notes": "原主指标为每 shot LER，原测试集 50,000 shots。新增入口沿用作者模型、四处噪声、优化器和选择规则，额外保留独立 final 集及配对预测。MLP 为控制内存拆分前向批次，保留累积目标与更新次数，dropout 序列不同。历史运行仅 after-Clifford 噪声且网络结构不同，PTQ 沿错误轴量化，不能用于原文 W4A4 结论。 10万/50万两点共用相同selection/final数据，三种子也共用数据，不能合并为独立样本。每种子总更新为400/1600次，训练集不嵌套；完整配对统计和预算见NEURAL_DECODERS_COMPARISON.md及50万运行目录的comparison.json。",
+      "missing_conditions": "已完成d3、MLP、ratio=.5、10万和50万样本两个网格点的三种子训练，每种子100轮；其余数据规模、d5/7/9及CNN/TCN/Transformer/GNN完整训练仍缺。QAT/PTQ/剪枝、Sycamore微调及资源估计的软件对照未完成；作者依赖版本与本机不同。 表 19 的 TCN 零样本迁移和微调仍缺原在线收敛权重或同预算重训。",
+      "comparison_notes": "原主指标为每 shot LER，原测试集 50,000 shots。新增入口沿用作者模型、四处噪声、优化器和选择规则，额外保留独立 final 集及配对预测。MLP 为控制内存拆分前向批次，保留累积目标与更新次数，dropout 序列不同。历史运行仅 after-Clifford 噪声且网络结构不同，PTQ 沿错误轴量化，不能用于原文 W4A4 结论。 10万/50万两点共用相同selection/final数据，三种子也共用数据，不能合并为独立样本。每种子总更新为400/1600次，训练集不嵌套；完整配对统计和预算见NEURAL_DECODERS_COMPARISON.md及50万运行目录的comparison.json。 表 19 均匀退极化 MWPM 的 10 行均已对照，E.4 未单列预算的两档按 D.1 每次 5 万条采样。原表均值保留两位小数。表 5 的 CNN 隐藏宽度与公开代码一致，若仅将该宽度加倍，四个码距的参数总数都与表 9 相等。",
       "sources": [
         {
           "id": "S2",
@@ -255,9 +255,10 @@
         "qec-mwpm",
         "qec-neural-decoders",
         "qec-author-neural-d3-100k",
-        "qec-author-neural-d3-500k"
+        "qec-author-neural-d3-500k",
+        "qec-yan-decoder-tables"
       ],
-      "implementation_summary": "历史简化模型不能确认论文data-first或量化结论。已转用作者五类网络并完成接口和训练适配测试；d3/10万MLP三种子最终LER为1.778%–1.794%，同批MWPM为1.590%。d3/50万三种子各100轮均完成，最终1.522/1.504/1.522%，平均1.516%；三个配对比较经Holm调整后均未达0.05显著性水平，尚不能确认稳定优势。与10万点相比数据和计算量同时增加，不能单独归因于数据规模；完整网格与量化未完成。"
+      "implementation_summary": "历史简化模型不能确认论文data-first或量化结论。已转用作者五类网络并完成接口和训练适配测试；d3/10万MLP三种子最终LER为1.778%–1.794%，同批MWPM为1.590%。d3/50万三种子各100轮均完成，最终1.522/1.504/1.522%，平均1.516%；三个配对比较经Holm调整后均未达0.05显著性水平，尚不能确认稳定优势。与10万点相比数据和计算量同时增加，不能单独归因于数据规模；完整网格与量化未完成。 表 19 的 MWPM 完成 3480 万次独立采样，与原表最大绝对差 0.05533 个百分点。表 9 中 TCN 与 Transformer 的 8 项参数量全部一致，3D-CNN 的 4 项低于原表。"
     },
     {
       "id": "arxiv:2502.19971",
@@ -295,7 +296,7 @@
       ],
       "author_code_status": "author_inference_run",
       "reusable_part": "作者模型、权重、电路及 BP+OSD；CPU 推理移植和原公式对照见 directions/qec/GRAPHQEC_COMPARISON.md。",
-      "missing_conditions": "仅覆盖 BB72、5 轮及 p=0.003/0.005/0.0075，未达到作者错误数停止预算、全噪声网格和多码族。使用 FLA CPU 递推移植，未做 CUDA 数值对照；未重训。",
+      "missing_conditions": "80,000 个 shots 覆盖一个 BB72 基线点，未重建作者按失败数及分布式时间同步的停止过程。其余点仍为小样本，其他码族、原预算训练和 CPU 移植与 CUDA 数值对照未完成。",
       "comparison_notes": "surface/color/QLDPC 分开记录逻辑错误率和批次延迟，不能跨噪声模型直接排名。",
       "sources": [
         {
@@ -333,9 +334,10 @@
       ],
       "experiments": [
         "qec-graphqec",
-        "qec-graphqec-comparison"
+        "qec-graphqec-comparison",
+        "qec-graphqec-bposd-budget"
       ],
-      "implementation_summary": "已运行作者 BB72、5 轮神经解码与 BP+OSD，三点各 1024 shots；以原文每逻辑位每轮错误率比较，神经方法三点均低于传统方法。"
+      "implementation_summary": "BB72 的作者神经模型与传统 BP+OSD 在 14 个噪声点各完成 1,024 shots。BP+OSD 在 p=0.0075 另按原表 80,000 shots 重跑，每逻辑位每轮错误率差 +0.04346272 个百分点。"
     },
     {
       "id": "https://www.nature.com/articles/s41467-024-52775-8",
@@ -359,7 +361,7 @@
       ],
       "author_code_status": "compatibility_port_run",
       "reusable_part": "从作者 1.0 发布版本的模拟 MOT 环境与已有训练/评估入口开始。",
-      "missing_conditions": "发布代码与正文预热、噪声、插值和评估安排存在差异；不是原TF1权重的数值对照，仅一个seed和10次评估；本地参照不随隐藏偏移调整；Fig.5漂移与三输入生成器未完成。",
+      "missing_conditions": "正文与发布版的预热、噪声和插值设定有差异。图 4b 只有一个独立训练种子，第 24 步进入最大红失谐过早。图 5a 七档漂移输入已与原图对照，部署时如何叠加随机偏移、奖励取样及归一化方式仍未确认。图 5b 的三输入生成器未在 1.0 版中找到。",
       "comparison_notes": "原子数、温度、扰动恢复和训练成本；仿真与真机分别报告。",
       "sources": [
         {
@@ -445,9 +447,10 @@
       ],
       "experiments": [
         "control-mot-smoke",
-        "control-mot-full"
+        "control-mot-full",
+        "control-mot-fig4b"
       ],
-      "implementation_summary": "作者MOT查表环境、H5生成器及DDPG已移植运行；原预算训练完成（25,000步预热+1,500,000步、60,000次更新），最终10次评估平均奖励6.206，本地固定参照3.079。"
+      "implementation_summary": "用作者的磁光阱查表模型和荧光图像生成器，按发布版预算完成 DDPG 训练。图 4b 两种偏移各评估 200 回合，重现了突变后下一步的补偿和末步设定。第 24 步本地提前接近最大红失谐，两组分别比原图高 3.841Γ 和 5.324Γ。"
     },
     {
       "id": "arxiv:2401.06014",
@@ -542,7 +545,7 @@
       "code": [],
       "author_code_status": "not_confirmed",
       "reusable_part": "先核对公开全文、数据与作者实现，再决定是否接入单光子贝叶斯读出。",
-      "missing_conditions": "缺原校准/测试光子图像、态分辨似然、网络结构与训练预算、占据网格及EM细节；不能以通用单shot二分类替代。",
+      "missing_conditions": "直接贝叶斯仿真缺态条件光子分布和采样参数；离线比较需已标定的光子记录。神经 E 步还缺后验网格、网络结构及训练预算。正文补充 [40] 的 APS 入口本次返回 401。",
       "comparison_notes": "读出保真度随时间/光子数变化；不按摘要自行补训练过程。",
       "sources": [
         {
@@ -874,7 +877,7 @@
       ],
       "author_code_status": "author_code_run",
       "reusable_part": "优先使用作者 deep_RL_cavity_feedback_cooling 的模拟反馈、源码与 source data。",
-      "missing_conditions": "原训练和控制器调参未重新运行；修订仓库Fig.4冻结策略仿真已经同种子重现，与arXiv初版图表分别说明。",
+      "missing_conditions": "图 4 的三种传统控制器已从头调参与测试，SAC 三种策略已完成两工况、全预算的独立训练。高温仿射曲线有三个时点超出预定同时容限。作者公开了图 4 的入选权重和测试归档，定位两次训练首次分开的步骤仍缺作者相应的中间权重和训练记录。",
       "comparison_notes": "冷却、存活时间、光子反馈和仿真到实验偏差；不外推到大阵列。",
       "sources": [
         {
@@ -940,13 +943,28 @@
           "version": "归档摘要；未必与正文摘录版本一致",
           "location": "Abstract（归档文本）",
           "text_sha256": "4b12bc865ee14044d9762cc282870c0209ff7a74d2004db9a60b16762759399f"
+        },
+        {
+          "id": "S10",
+          "type": "fulltext-pdf",
+          "url": "https://arxiv.org/pdf/2606.30765v1#page=10",
+          "version": "arXiv:2606.30765v1 PDF",
+          "location": "第 8–9 页 Temperature and Energy Measurements，第 10 页图 6a、b 的透射率曲线、实验点及图例。",
+          "pdf_sha256": "ee1705e9cf88b36bdbb062cd2b19dad87ef11cef74883ac02b509b6b8af8daf5"
         }
       ],
       "experiments": [
         "control-cavity",
-        "control-cavity-full"
+        "control-cavity-full",
+        "control-peters-fig3",
+        "control-peters-calibration",
+        "control-peters-differentiator-selection",
+        "control-peters-differentiator-search",
+        "control-peters-kalman-search",
+        "control-peters-particle-search",
+        "control-peters-sac-training"
       ],
-      "implementation_summary": "修订仓库Fig.4的45组各1000回合已完成，六类中间数组及聚合统计与作者归档完全相同；冻结策略评估结果已重现，整篇仍部分完成。"
+      "implementation_summary": "修订图 3a、b 的 86 组条件各跑 1,000 回合，图 3c、d 在 522 个实测回合的重叠窗口上另作离线重算。图 4 的 45 组冻结控制器评估已重放，微分控制器另跑 2,048 个验证回合，两个工况的最终选参与归档一致。初版图 6 的两条标定曲线已从模型重新生成，初态能量和末态温度按原图精度均一致。修订图 4 的微分控制器已从 Sobol 初值跑完八次搜索，24 项参数、八个验证均值与作图记录一致。重新测试所得能量、存活率和高温冷却曲线也与作者作图数据一致。同图的 Kalman 控制器也从头跑完八次搜索，48 个参数和八个验证奖励与作者归档一致。两工况共 2,000 个测试回合的能量、存活率及高温冷却曲线均与原图一致。修订图 4 粒子滤波控制器也已从头运行。两种工况共新跑 180,224 个调参回合。八次搜索的参数、入选编号及验证奖励达到预定标准，能量、存活率和高温冷却曲线与原图一致。 修订图 4 的 SAC 共从头训练并测试 30 个策略。两种工况的 12 项柱值均达标，高温 546 μs 的能量最低者均为大网络。小、大网络的高温曲线各通过 100/100 个时点，仿射策略通过 97/100 个时点，整项为部分复现。"
     },
     {
       "id": "arxiv:2305.18822",
@@ -962,7 +980,7 @@
       "code": [],
       "author_code_status": "not_confirmed",
       "reusable_part": "用现有回归库接入外部磁场到中心磁场的数据拟合，优先查作者训练脚本。",
-      "missing_conditions": "缺 UHV 腔体的完整尺寸、314L/304 钢材料响应、网格/边界、传感器位置及三组线圈场响应数据；采样分布和网络宽度也未给全，不能用任意腔体代替。",
+      "missing_conditions": "优先取得三对线圈单位电流及地磁在各传感器和中心的场响应，或作者标注数组。独立生成另需采样分布，原预算重训还需两层网络宽度、优化与早停设置。",
       "comparison_notes": "静态 COMSOL 线性场叠加；主指标为中心场相对向量误差的 90% 分位数，按传感器数量及训练/测试场强比较，不是时间序列或漂移预测。详见 MAGNETIC_REGRESSION_COMPARISON.md。",
       "sources": [
         {
@@ -2067,9 +2085,9 @@
         }
       ],
       "author_code_status": "not_confirmed",
-      "reusable_part": "已直接接入 aod_vs_ripa 的第三方 Tetris 核心，复用公共 assignment.py 与 SciPy 对照；只补离散选中原子回放、失败原因和 Fig.3 位移统计。两种目标各五规模、每点 100 个无条件初态已归档。",
-      "missing_conditions": "作者 Tetris 实现、随机种子、Fig.3 原始点和 Hungarian 对照实现未确认；目标锚点、交错奇偶与多余原子选择未对齐。仍缺未选原子清除及连续搬运模型。",
-      "comparison_notes": "按各批最大位移之和统计，单位为相邻格点；同一成功子集对照 SciPy 顺序距离。985/1,000 计划回放成功，15 原子不足；紧凑/交错指数 0.967/0.792，原文 1.03(7)/0.736(6)。本地每点 100 次，原文 10000；软件回放、FPGA 时间与真实原子实验分别记录，详见 TETRIS_COMPARISON.md。",
+      "reusable_part": "第三方 Tetris 核心、多余原子处理、SciPy 欧氏最优分配与矢量图读数均有入口。图 3 的独立批次覆盖 28 个原图点，每点 10,000 个初态。",
+      "missing_conditions": "尚缺作者实现、目标锚点和多余原子选择规则、原始数组及具体拟合权重、范围。文中原子不足比例的分母与重抽规则也待确认。",
+      "comparison_notes": "并行代价为各批最大位移之和，顺序代价为欧氏位移之和。先逐点比较均值和 SD，再对原图和本次均值统一拟合；软件时间换算另列。详见 TETRIS_COMPARISON.md。",
       "sources": [
         {
           "id": "S2",
@@ -2124,9 +2142,10 @@
         "rearrangement-hipars",
         "rearrangement-tetris",
         "rearrangement-tetris-transport",
-        "rearrangement-tetris-timing"
+        "rearrangement-tetris-timing",
+        "rearrangement-tetris-fig3"
       ],
-      "implementation_summary": "第三方 Tetris 规划已接入：985/1,000 选中原子计划回放成功，15 原子不足；同输入 SciPy 距离对照和原文 Fig.3 条件差异已整理；并在归档计划上补算分批连续间距、多余原子阻挡与运动段时间（保留/预先清除两种条件）；按 §III 常数换算的顺序/Tetris 总时间对照已完成。完整硬件与论文结果未复现。"
+      "implementation_summary": "图 3 部分复现。独立仿真的三条位移曲线标度次序与论文一致，28 点中最大均值差为 −98.029 格。另从原图拟合线还原了三条指数。同批紧凑阵列上，按图 2a 行规则修正后仍高 1.245 至 16.805 格，第二份第三方实现采用其优化策略后仍高 2.067 至 14.163 格。图 2a 十步活动行列全相符，整帧 9/10。另有 985 份历史计划的回放、连续间距与运动耗时分析。"
     },
     {
       "id": "arxiv:2411.12401",
@@ -2303,15 +2322,29 @@
         {
           "project_id": "pymatching",
           "relationship": "tool",
-          "reason": "已运行的传统表面码解码对照，不包含本文神经网络或控制策略。",
+          "reason": "用 Sparse Blossom 和通用 SI1000 先验解码十周期存储样本，在相同样本上另换两种先验比较。",
           "source_url": "https://github.com/oscarhiggott/PyMatching",
           "code_url": "https://github.com/oscarhiggott/PyMatching"
+        },
+        {
+          "project_id": "stim",
+          "relationship": "tool",
+          "reason": "模拟距离 3 的漂移控制以及距离 3 至 15 的静态训练，计算局部依赖和探测器错误模型。",
+          "source_url": "https://github.com/quantumlib/Stim",
+          "code_url": "https://github.com/quantumlib/Stim/tree/v1.16.0"
+        },
+        {
+          "project_id": "qec-sparse-exploration",
+          "relationship": "independent_demo",
+          "reason": "取用电路、加噪、漂移和静态误差模型。逐通道重建掩码，独立实现策略更新与评估。",
+          "source_url": "https://github.com/InfiniData-Lab/qec-sparse-exploration",
+          "code_url": "https://github.com/InfiniData-Lab/qec-sparse-exploration/tree/0610fa04fb09ba3eb5d1031c2cd58e8b59497eb2"
         }
       ],
       "author_code_status": "not_confirmed",
-      "reusable_part": "qec-rl-lab 子模块（钉 1be3efa）提供论文对齐组件（代理目标 C、因子图梯度掩码、高斯 PGPE+PPO、精确位打包采样器）与全文预算运行入口；对照与差距见 QEC_RL_STEERING_COMPARISON.md 与 RL_QEC_LAB_REVIEW.md。",
-      "missing_conditions": "Google 代码专有不公开；Willow Zenodo 数据（7.8 GB）未接入；d=5/7 表面码、色码、解码器引导（AlphaQubit2/Tesseract）与自然漂移分析未覆盖；作者优化器内部超参未公开，独立实现为字面算法实现而非作者配置；论文主文性能宣称不可定量对照。",
-      "comparison_notes": "已完成：独立仿真对照与趋势核对（Review + Steering 两篇文档）。差距保留：论文实机结果（20% LER 抑制、2.4×/3.5× 稳定性、~1/150 临界频率绝对位置）不可定量对照。",
+      "reusable_part": "Stim 逐个噪声通道计算策略梯度掩码。漂移时比较随机、均值、固定和理想轨迹。静态时独立测量起点和最优参照，按同一轮次和同一物理错误率分别比较。保留 qec-rl-lab 的固定熵系数对照。",
+      "missing_conditions": "Google 代码专有。未确认原电路时序、逐门噪声、优化器、回放及损失相对权重。图 5b、5c 缺灵敏度、初始化区间、训练与评估预算、拟合选点。",
+      "comparison_notes": "[图 5a 与 S8](../qec/SIVAK_STIM_COMPARISON.md)分开报告跟踪收益与探索代价。图 5b、5c 分开记录[电路结构与原图复算](../qec/SIVAK_SCALING_COMPARISON.md)和[独立带噪训练](../qec/SIVAK_STATIC_COMPARISON.md)。旧 [Qiskit 对照](../qec/QEC_RL_STEERING_COMPARISON.md)只测一个熵系数，不能确定跨熵的临界值。[新一批 P=30 训练](../qec/SIVAK_THRESHOLD_COMPARISON.md)比较两种奖励基线初值、交叉位置和同轮次速度。[图 5c 分码距对照](../qec/SIVAK_SPEED_COMPARISON.md)比较同轮次和相近进度下的收敛系数。[更换门灵敏度](../qec/SIVAK_SIZE_COMPARISON.md)后，配对比较逻辑学习速度，另看局部物理门错误。[结构相近的三个码距](../qec/SIVAK_PRECISION_COMPARISON.md)保留整套电路，另取独立解码样本，区分式 (8) 和图 5c 的散点拟合。[训练种子与理想参照对照](../qec/SIVAK_SEEDS_COMPARISON.md)在 d=13 和 15 分开比较换训练种子与复测理想控制对速度估计的影响。[三距同轮比较](../qec/SIVAK_MATCHED_COMPARISON.md)补齐 d=11 的训练并增加三距理想参照，分别报告测量和训练种子的影响。[理想参照和差分端点复测](../qec/SIVAK_ENDPOINTS_COMPARISON.md)固定 24 条训练，比较两类测量与拟合轮次的影响。[训练种子与测量波动](../qec/SIVAK_DISPERSION_COMPARISON.md)区分共享参照对种子差异和均值的影响，比较换窗前后的配对变化。[逐门对齐的规模对照](../qec/SIVAK_EMBEDDED_COMPARISON.md)分别比较整码学习速度与局部更新条件相同的门和奖励。",
       "sources": [
         {
           "id": "S2",
@@ -2384,13 +2417,63 @@
           "version": "arXiv 2511.08493 的归档 HTML（含补充材料；缓存未保留版本号）；核心主文结果已与 2026-07-08 Nature 正式版交叉核对",
           "location": "Data availability；Code availability",
           "text_sha256": "66d6bdb4dd24154bc0f57efe6a1d39f5eb70bd7658ae14897d709fea53c8f9f2"
+        },
+        {
+          "id": "nature-10759-2-si",
+          "type": "supplement",
+          "url": "https://static-content.springer.com/esm/art%3A10.1038%2Fs41586-026-10759-2/MediaObjects/41586_2026_10759_MOESM1_ESM.pdf",
+          "version": "Nature 655, 879–884 (2026)，补充材料与 arXiv:2511.08493v4",
+          "location": "补充表 I、VI A、VI B 式 (7)–(9)、VII A、图 S8、VIII 和算法 1。"
+        },
+        {
+          "id": "2511.08493v4-source",
+          "type": "preprint-source",
+          "url": "https://arxiv.org/src/2511.08493v4",
+          "version": "arXiv:2511.08493v4",
+          "location": "supp_figures/figS8.png 的四条策略曲线和第 25 轮起的三档策略熵。figures/fig5.pdf 的面板 b、c 散点与红线。"
         }
       ],
       "experiments": [
         "qec-mwpm",
-        "qec-rl-steering"
+        "qec-rl-steering",
+        "qec-sivak-stim",
+        "qec-sivak-scaling",
+        "qec-sivak-static",
+        "qec-sivak-threshold",
+        "qec-sivak-speed",
+        "qec-sivak-size",
+        "qec-sivak-precision",
+        "qec-sivak-seeds",
+        "qec-sivak-matched",
+        "qec-sivak-endpoints",
+        "qec-sivak-dispersion",
+        "qec-sivak-embedded"
       ],
-      "implementation_summary": "完成范围：独立仿真对照已完成，趋势与论文相似；论文实验仍有复现差距。qec-rl-lab 归入本方向（third_party 子模块钉版），Methods 组件逐一核对一致；全文预算漂移频率对照：周期 1000 改进 +0.13、75 为 −0.89，临界频率存在性定性复现，本地临界值低于论文 ~1/150（模型常数不可对齐）。差距：非 Willow 器件、Google 代码专有、Zenodo 数据未接入、解码器引导未覆盖。"
+      "implementation_summary": "部分复现。图 S8 三档只有中档的累计收益和曲线误差同时达标，最优档位不同。与图 5a 一致，漂移加快后净收益消失。图 5b 首批交叉位置比论文高 49.6%。图 5c 首批每门控制量越多，学习越慢。新一批每门 30 个控制量，按门类型分组并用独立样本估计奖励基线初值，交叉位置高 3.82%，同轮倒数斜率比原图重算值低 2.42%。训练前和理想控制仍未同时吻合。图 5c 固定每门 30 个控制量时，中段从 d=3 到 15 学习速度总体下降，近优时变化方向随选点而变。同一码距内用相同的训练种子比较两套门灵敏度，换一套灵敏度也会改变近优时的变化方向。局部结构最相近的 d=13 和 15，按式 (8) 从图 5b 重算，速度下降约 5.54%。本地每距四个种子、两套灵敏度，固定策略只换理想参照，速度变化从 −1.92% 转为 +3.93%。合并参照后为 +0.97%，与原图相差 6.51 个百分点。直接拟合图 5c 散点为 −3.99%，本地同坐标为 +2.12%。测量波动足以改变方向，仍无法确认近优学习速度与规模无关。补齐 d=11 并提高三距参照精度后，按式 (8)，d=13 到 15 原图 −5.54%，本地 −0.89%。直接拟合图 5c 原图 −3.99%，本地 +0.54%。两种方法下变化都小于本地测量波动。进一步补测理想控制和四轮策略后，13→15 的式 (8) 速度下降 1.17%，图 5c 散点斜率下降 0.66%。只去掉第一个拟合中心，式 (8) 的变化就转为 +2.67%，仍不能确定变化方向。在一个码距去掉一个完整种子组，13→15 的变化介于 −3.22% 和 +2.69% 之间。将 d=13 嵌入 15 后，整码速度下降 2.64%，删去第 4 组配对训练转为上升 1.00%。467 对直接更新条件相同的门，超额错误率的衰减速度下降 0.35%。",
+      "document_ids": [
+        "sivak-stim-comparison",
+        "sivak-scaling-comparison",
+        "sivak-static-comparison",
+        "sivak-threshold-comparison",
+        "sivak-speed-comparison",
+        "sivak-size-comparison",
+        "sivak-precision-comparison",
+        "sivak-seeds-comparison",
+        "sivak-matched-comparison",
+        "sivak-endpoints-comparison",
+        "sivak-dispersion-comparison",
+        "sivak-embedded-comparison",
+        "qec-rl-comparison",
+        "qec-rl-review"
+      ],
+      "reproduction_validation": {
+        "paper_version": "Nature 655, 879–884 (2026)，补充材料与 arXiv:2511.08493v4",
+        "data_split": "图 5a 与 S8 每组从头训练 1000 epoch，每轮 50 个候选，各 36000 个周期，累计全程，不挑检查点。主扫描用种子 17，另用 18 和 19 复查周期 1000 的三档和周期 150 的中档。用种子 17 另做 12 次训练，比较学习率与熵权重的影响。图 5b、5c 各码距在两基上各采 1024 次无噪声样本，另按原图取首末点和框内散点。 静态仿真为 7 个码距 × 3 档每门控制量，每组一个实例，固定 500 轮，每轮 40 个候选，各采样 4096 次十周期存储。每 10 轮评估一次，另测同码距的最优参照。新一批 P=30 的七个码距各做两组同预算训练，先导组另用每码距 40×4096 次估计初值。补测 d=13、15 的理想与末点，并加测 d≥9 第 100 至 220 轮的 13 个时刻。图 5c 按码距比较时保留先导组，每个码距补两次独立的 500 轮训练，用已存策略补测到第 340 轮。灵敏度对照沿用后两次训练，在新 Ω 下逐距各做两次同随机键的完整训练，另用 671,088,640 次十周期存储解码第 100–340 轮的均值策略。结构对照复用 d=11、13、15 的 12 条训练，独立补测 213,909,504 次理想控制和 692,060,160 次均值策略的十周期存储。训练键对照在 d=13、15 各新增两个独立键，与相同两套灵敏度交叉，新训练与基线共 656,670,720 次，另补测新键第 210–340 轮均值策略 1,728,053,248 次十周期存储。随后固定这 16 条训练的 224 个策略观测点，独立复测 24 块理想控制，共 251,658,240 次十周期存储。三距比较复用 20 条轨迹，补 d=11 的四条训练，三距各有四个种子和两套门灵敏度。理想参照新增 60 批，均值策略新增 56 批。端点复测固定这 24 条轨迹，d=13、15 另测 32 批理想控制和 64 批策略，共 503,316,480 次十周期存储。事后分析复用合并后的 339 行计数，无新增训练和测量。嵌入对照复用 d=15 八条轨迹和两距理想参照。重训 d=13 八条，每条 500 轮，每轮 40 个候选各 4096 次，另测初始奖励基线，每条在第 210–340 轮每十轮独立解码 2²² 次。",
+        "protocol": "距离 3 的 Stim 表面码，41 个控制量，4 个正弦漂移周期与 3 档探索。详见 directions/qec/results/rl-qec-stim-20261213/protocol.md。图 5b、5c 的 10 周期电路、读图和局部依赖见 directions/qec/results/rl-qec-scaling-20261213/ 下两份约定。 独立训练使用 XZZX 电路、局部稀疏策略梯度和固定 SI1000 解码先验。每点至少 25 次失败，逻辑错误率、交叉位置和斜率的容差依次为 ±20%、±5%、±10%。见 directions/qec/results/rl-qec-static-20261213/protocol.md。新一批用同一套横轴标定和解码先验，按时间取首段，分别估算交叉位置和首次下穿轮次。速度取第 110 至 210 轮的同码距同轮次交集。见 directions/qec/results/rl-qec-threshold-20261214/ 下两份 protocol.md。图 5c 按码距比较取三次训练和原图共同合格的中心轮，每条至少五点。后段另按剩余差距小于四分之一筛选，并比较各条曲线共同的进度区间。见 directions/qec/results/rl-qec-speed-20261214/protocol.md。配对试验取第 220–330 轮原图和本地全部 35 条线合格的共同轮，用式 (8) 拟合，再按式 (9) 检查同一批点。每次重采样逐距共用同一理想参照，重新筛点。见 directions/qec/results/rl-qec-size-20261214/protocol.md。按门和探测区域类别分布的总变差距离选择码距。相同策略逐点合并解码计数，每十轮取点，另将新旧样本各按二十轮间隔独立计算。详见 directions/qec/results/rl-qec-precision-20261214/protocol.md。训练键对照取四键合并的同一批中心轮，逐键拟合后先平均再取比值，分别做解码重采样区间和留一训练键检查，门级残差按同一式 (8) 拟合。详见 directions/qec/results/rl-qec-seeds-20261214/protocol.md。同一码距内 A、B 两套门灵敏度共享初始化和探索随机数，跨码距独立抽取训练种子。理想参照分原批、新批、按码距合并计数三种，主结果用合并参照。分别只重抽理想、只重抽策略、两者同时重抽，每次按码距共享理想计数，重新选点。详见 directions/qec/results/rl-qec-seeds-20261214/reference/protocol.md。三距以此前全部理想样本为旧组，另列新增与合并，三种参照均取第 220–330 轮 12 个共同中心。详见 directions/qec/results/rl-qec-matched-20261214/protocol.md。复测分别加入理想参照和第 210、220、330、340 轮策略计数，主窗口仍取第 220–330 轮，另比较 36 个重叠窗口。详见 directions/qec/results/rl-qec-endpoints-20261214/protocol.md。固定各层失败总数和预算，每距做 50,000 次条件分配。另对三个窗口做 10,000 次配对重抽，见 directions/qec/results/rl-qec-dispersion-20261214/protocol.md。按平移 (2, 0) 对齐底噪、Ω、初值和每轮探索扰动，跨距按种子整组配对，详见 directions/qec/results/rl-qec-embedded-20261214/protocol.md。",
+        "reported_metrics": "按补充 VI A 和图 S8a 读数，周期 1000、E.R. 0.1、0.01、0.001 的随机策略收益约为 −0.196、+0.797、+0.455。图 5a 临界周期约 150。图 5b 最大控制量 38,670，补充 VI B 阈值 1.79×10⁻³。图 5c 红线显示斜率约 8.020、3.031、1.357。补充 VI B 式 (8) 指出，接近局部最优时收敛系数取决于局部性质，与系统大小无关。原文未给逐码距的系数表。取每门 30 个控制量、第 220–330 轮，按式 (8) 从 arXiv v4 图 5b 重算 d=13、15 的 100γ 约为 0.84920、0.80219（−5.54%）。直接拟合图 5c 倒数坐标散点约为 1.04398、1.00234（−3.99%）。同轮 d=11 的式 (8) 与图 5c 散点斜率约为 0.79517 和 0.97639。",
+        "observed_metrics": "周期 1000、E.R. 0.1、0.01、0.001 的累计收益依次为 −0.641、+0.810、+0.900。三档最高收益在周期 150 为负，在 300 为正。电路最大控制量 38,670。图 5b 原图复算阈值约 1.795×10⁻³。图 5c 原图框内点拟合斜率 8.020、2.658、1.310。 独立训练的图 5b 交叉位置为 2.677×10⁻³，固定方向扫描为 2.714×10⁻³。图 5c 每门 1、10、30 个控制量时，图注口径斜率为 2.117、0.565、0.296，倒数口径为 3.928、0.928、0.516。新一批固定初值组从起点取首段无公共区间。先导组交叉位置按门类型分组为 0.00185834，无标签为 0.00268889。起点、理想、末点分别有 2、5、2 个码距达到点估计要求。67 对同轮数据的倒数斜率为 1.33695，原图同口径为 1.37018。固定每门 30 个控制量，按图注重算，d=3 到 15 的收敛系数在第 130–180 轮原图 −26.8%、本地 −17.8%，第 220–280 轮原图 +11.7%、本地 +5.7%。延长后第 220–330 轮原图 +12.7%、本地 +7.1%，按相近剩余差距选点则原图 −26.0%、本地 −5.8%。配对试验第 220–330 轮原图 +12.66%、旧组 −4.51%、新组 +21.66%，两组平均 +8.54%，解码抽样区间为 −24.46% 至 +47.80%。合并系数原图 0.80828、本地 0.84809。按共有进度 10.24%–19.36% 比较，原图 −26.94%、本地 −4.58%，只有 3,129/10,000 次抽样满足点数要求。结构最接近的 d=13 到 15，第 220–330 轮按式 (8) 从图 5b 重算为 −5.54%，本地 −4.52%，两套灵敏度分别 −12.28% 和 +3.05%。解码抽样的 95% 区间为 −21.34% 至 +18.75%。直接拟合图 5c 散点为 −3.99%，本地倒数坐标为 −3.11%。仍用原参照时，新增两个种子的式 (8) 速度变化为 +0.83%，四个种子合并为 −1.92%。旧、新种子的门级速度变化分别为 −1.11%、−0.56%。固定四个种子的策略后，单用新参照为 +3.93%。两批理想计数合并，式 (8) 的 100γ 从 0.82469 增至 0.83269（+0.97%），与原图变化相差 +6.51 个百分点。倒数斜率从 0.99472 增至 1.01578（+2.12%），相差 +6.11 个百分点。式 (9) 变化为 +3.17%，原图为 −5.91%，相差 +9.08 个百分点。再增加三距理想参照后，d=11、13、15 合并参照的 100γ 为 0.83876、0.84127、0.83380，与原图相差 +0.04359、−0.00793、+0.03161。主比较 13→15 本地 −0.89%，比原图高 4.65 个百分点。图 5c 倒数斜率为 1.00096、1.01147、1.01689，13→15 本地 +0.54%，比原图高 4.53 个百分点。端点与理想补测合并后，三个码距的 100γ 为 0.83876、0.83793、0.82814。13→15 变化 −1.17%，比原图高 4.37 个百分点。图 5c 散点斜率变化 −0.66%，比原图高 3.33 个百分点。固定 12 个中心，13→15 的一阶测量标准误为 5.51 个百分点，共享理想参照占测量方差的 51.45%。逐门对齐后两距的 100γ 为 0.85060 和 0.82814，变化 −2.64%，比原图高 2.90 个百分点。图 5c 散点斜率变化 −2.73%，比原图高 1.26 个百分点。",
+        "remaining_differences": "周期 1000 时，主设置的三个采样种子均为弱探索最优，原图中档最优。另做 12 次训练，减半熵权重可使中档最优，但强档收益与原图异号。只测一个门噪声实例，噪声和熵权重参考过原图，未还原全部优化细节。图 5b、5c 的训练配置仍有缺口。图 5c 有 65 个框内点超出图注横坐标值域，315 对坐标更符合倒数写法。首批静态仿真的七个起点和可比的三个最优参照均低于原图，单改周期数或横轴倍率无法解释。距离 9 及以上的最优参照失败数不足，无法估计速度。按门类型标定后可比较七码距，最初每个条件只有一条完整轨迹。先导组后续增加到每码距三次训练，仍共用该码距的一份物理噪声实例，局部奖励关联门数也随码距改变。配对试验逐距有两份灵敏度，各用相同的两套训练随机数，理想参照仍共用，d=15 的理想控制失败数从补测前 39 次增至 201 次。起点 d≥7 偏高，理想 d=3、5 偏低。未确认门序、底噪和灵敏度分布、错误机制分组、训练与选点细节。结构分布仍有差异。d=11 的式 (8) 速度高出原图重算值 10.55%。只用二十轮间隔新样本时，10,000 次重采样只有 4,757 次够五个共同中心轮。d=13、15 的理想失败数合并后为 549 和 412。固定训练，理想和策略同时重抽时，式 (8) 速度变化的中央 95% 范围为 −12.42% 至 +17.19%。固定观测按码距独立重抽训练种子为 −6.40% 至 +7.62%。两种范围都覆盖零。每距只有四个种子、两套门灵敏度，参照复测共用原有策略，无法确定变化方向或判定等效。三距新增后，理想失败数依次为 1373、840、619，d=11 的原图理想值仍高于本地 95% 区间。13→15 重抽测量为 −13.26% 至 +13.61%，重抽种子为 −8.08% 至 +5.63%。无法判定变化方向或归因于规模。端点复测后，d=13、15 的理想参照区间缩窄 17.06%、16.08%。主比较重抽测量为 −12.17% 至 +11.50%，重抽种子为 −8.71% 至 +5.91%。两者均跨零，作者的局部噪声和拟合规则仍未确认。每距仅四个独立种子。条件抽样未重演补测轮次的选择，未能分清训练差异和测量波动。嵌入对照的测量中央 95% 范围为 −15.09% 至 +10.72%。467 对直接更新条件相同的门所用奖励还依赖 278 个更新条件不同的周边通道。"
+      }
     },
     {
       "id": "doi:10.34218/ijcet_17_05_007",
@@ -2574,10 +2657,10 @@
           "code_url": "https://github.com/amanuelanteneh/ensemble-param-est"
         }
       ],
-      "author_code_status": "author_inference_run",
+      "author_code_status": "author_code_run",
       "reusable_part": "作者 HistDense 单网络、10 模型集成及等待时间似然；Zenodo 权重和独立轨迹。",
-      "missing_conditions": "未重训；漂移、双参数网络及光机械CNN尚缺。部分曲线缺原图数值与随机执行顺序；双参数网络/Bayes RMSE分母不同。光机械Notebook训练/测试标签符号不一致，CNN权重未取得；完整训练CPU测速约需一周以上。INT8后端与论文机器不同。",
-      "comparison_notes": "参数误差与不确定性校准、分布外表现分别报告；没有真实校准部署。",
+      "missing_conditions": "图 10 原网络的具体训练批次未确认，本次测试与贝叶斯缓存按参数点对齐，轨迹独立抽样。双参数网络和 Bayes 的 RMSE 分母不同，图 11 已按物理符号修正训练标签，训练和绘图 Notebook 各自指向的光机械原权重均未取得，原曲线只能读图。图 7 有重叠点，四个驱动漂移档缺作者原始轨迹，随机执行顺序未公开。图 12b 原始逐次计时和量化后端未公开，本次与论文使用不同的 CPU。",
+      "comparison_notes": "图 3 的平均 RMSE 对照作者 MLflow 日志，逐点 RMSE、偏差与点数对照作者原权重在同一测试集上的结果。图 7 按失谐逐点对照论文 v3 的平均总预测方差，论文图上可读的点与同条件本地结果配对。估计误差和校准另列。 图 10 汇报原图两面板各自的 RMSE，并将贝叶斯换为与网络相同的每分量 RMSE 后单列格点及边界比较。 图 4、5a 的平均 RMSE 对照作者 MLflow 日志。两图的逐点 RMSE 及图 5b 的估计量方差对照公开权重在同一测试轨迹上的结果。 图 6 逐点对照论文原图、作者公开权重和独立重训在同一批含抖动轨迹上的 RMSE/γ。 图 11 按 CNN 与 ABC 各自的原图指标逐点对照，并在同一批 20,000 条轨迹上比较普通 RMSE。 图 12b 按正文及作者代码，每批 20 次取算术均值，分别对照原图整批耗时和贝叶斯用时除以 INT8 用时的倍数。",
       "sources": [
         {
           "id": "S2",
@@ -2631,9 +2714,17 @@
         "imaging-ensemble-adversarial",
         "imaging-ensemble-uncertainty",
         "imaging-ensemble-quantization",
-        "imaging-ensemble-optomech-abc"
+        "imaging-ensemble-optomech-abc",
+        "imaging-ensemble-rabi-shift",
+        "imaging-ensemble-two-parameter",
+        "imaging-ensemble-one-parameter",
+        "imaging-ensemble-feature-retrain",
+        "imaging-ensemble-label-retrain",
+        "imaging-ensemble-adversarial-retrain",
+        "imaging-ensemble-optomech-fig11",
+        "imaging-ensemble-fig12b-timing"
       ],
-      "implementation_summary": "作者权重在原40万测试上的无噪声、标签噪声、时间抖动、对抗训练结果已计算；前三项吻合原日志。Bayes、有偏下界、后验示例及五档不确定性/PIT分析已补齐。 INT8精度/存储及光机械20000条ABC已完成；作者量化统计漏计打包权重，ABC原误差定义接近MAE。"
+      "implementation_summary": "作者权重在原40万测试上的无噪声、标签噪声、时间抖动、对抗训练结果已计算；前三项吻合原日志。Bayes、有偏下界、后验示例及五档不确定性/PIT分析已补齐。 INT8精度/存储及光机械20000条ABC已完成；作者量化统计漏计打包权重，ABC原误差定义接近MAE。 图 7a 按论文规模独立模拟 200 万条轨迹，196 个可读点的平均绝对差为 0.000230。图 7b 将已有抖动仿真与原图对照，191 个可读点的平均绝对差为 0.000008。 图 10 已按 16 万条训练轨迹重训十网络集成，并在 1,600 万条独立测试轨迹上逐点对照论文热图。图 3 已按原预算重训无噪声一维网络，单网络与十网络集成的平均 RMSE 分别为 0.183926、0.176080，作者日志为 0.174796、0.172143。 图 4、5 已独立重训。时间抖动及标签噪声下，集成平均 RMSE 分别为 0.246266、0.212879，均高于本次单网络。图 5a 两种网络的 RMSE 在全部 40 点均低于 0.52。 图 6 的 10 个对抗训练网络均完成 146 轮。集成在全部 40 个失谐点上优于普通单网络，平均误差降幅为 30.66%（论文约 29.54%）。零失谐处集成误差比原图高 0.15917。 图 11 已完成 100 个失谐点的独立重训对照。CNN 的 100 点平均 RMSE 为 1.31707，原图约为 1.31808，差 −0.00102。统一在同一批轨迹上比较 RMSE 后，CNN 在 80/100 点低于 ABC。 图 12b 的三种方法已按 9 个批量实测。9 条轨迹时，量化网络相对 ABC 和 NUTS 分别快 556 和 17,012 倍，论文原图约为 467 和 23,255 倍。"
     },
     {
       "id": "doi:10.1002/qute.70483",
@@ -2649,7 +2740,7 @@
       "code": [],
       "author_code_status": "not_confirmed",
       "reusable_part": "先取得同一论文公开全文及作者实现，再定义资源受限控制实验。",
-      "missing_conditions": "仅有出版摘要，Hamiltonian、资源预算、噪声与 DRL 配置缺失，暂不实现。",
+      "missing_conditions": "目前可用摘要，OpenAlex 仅列出版位置。缺 Hamiltonian、噪声及资源约束、确定性协议、主指标和 DRL 训练与选模预算。",
       "comparison_notes": "摘要比较资源限制下的确定性协议与 DRL；完整 Hamiltonian、噪声、资源预算和指标定义未取得，尚不能同条件运行。详见 RESOURCE_AWARE_COMPARISON.md。",
       "sources": [
         {
@@ -3067,7 +3158,7 @@
       "code": [],
       "author_code_status": "not_confirmed",
       "reusable_part": "先取得正文和数据；若确认可用，复用现成 fuzzy c-means 实现。",
-      "missing_conditions": "只有摘要与题录；特征、标签划分、模糊聚类配置和原始读出数据待补。",
+      "missing_conditions": "目前可用摘要，OpenAlex 仅列出版位置。缺 I/Q 数据或读出生成模型、标签划分、FCM 参数和置信阈值。GHZ/W 指标还需相应电路测量记录。",
       "comparison_notes": "FCM 加置信度过滤包含后选择；assignment fidelity、接受比例和 GHZ/W 态保真度需分别报告，不能把后选择提升当成无条件准确率。详见 FUZZY_READOUT_COMPARISON.md。",
       "sources": [
         {
@@ -3148,7 +3239,7 @@
       "title": "atommovr: An open-source simulation framework for rearrangement in atomic arrays",
       "paper_url": "https://doi.org/10.22331/q-2026-07-29-2177",
       "direction": "rearrangement",
-      "platform": "单物种光镊阵列；本次 16×16 储备阵列到 12×12 目标的 Fig. 4 有损仿真",
+      "platform": "光镊阵列。图 2a、2b 和 4 为单物种有损重排，图 5c、5d、5e 为铯、铷双物种无噪声单轮重排。图 3 和表 1 为单物种无噪声重排与理论时间下界。",
       "role": "method",
       "collection_status": "reference",
       "reading_scope": "fulltext-excerpts",
@@ -3158,36 +3249,842 @@
         {
           "project_id": "atommovr",
           "relationship": "author",
-          "reason": "固定作者算法、运动计时和损耗模型；相关测试、Fig. 4 归档重算与原预算新仿真均已完成。",
+          "reason": "图 2a、2b、4、5c、5d 和 5e 均直接使用固定作者实现，按公开 Notebook 设置重新采样，并与各自的逐次归档比较。图 3 和表 1 另用作者的并行 Hungarian、瓶颈匹配及拟合代码，对照归档与发表曲线。",
           "source_url": "https://arxiv.org/html/2508.02670v2",
           "code_url": "https://github.com/bernienlab/atommovr/tree/cca2553985bb9d81b19cae9b83074df4816502f9"
         }
       ],
       "author_code_status": "available_archive",
-      "reusable_part": "Hungarian、BCv2、UniformVacuumTweezerError、Benchmarking 与原图 NetCDF；本地仅外层采样管理和绘图。",
-      "missing_conditions": "原始 seed、生成图表时的代码与依赖版本未知；NetCDF 参数轴需依赖 Notebook 恢复。Fig. 3/5 不在本次范围。",
-      "comparison_notes": "以完整 144 目标成功率和 rH/rBC 对照；原子不足时重采，物理时间只平均成功样本，原误差条不是 95% 区间。sufficient_rate 受数组别名和动作后检查影响，不用于删样；差异描述不能证明统计等价。最终结果见 ATOMMOVR_COMPARISON.md。",
+      "reusable_part": "作者的 Hungarian、BCv2、InsideOut、NaiveParHung、Benchmarking、运动和损耗模型，以及图 2a、2b、4、5c、5d 和 5e 的 Notebook 与 NetCDF。图 3 还使用并行 Hungarian、PPSU 求解器及时间归档。",
+      "missing_conditions": "作者原始种子、初态和生成环境未知。图 5e 只归档了成功条件均时，缺少逐次时间。公开 Notebook 下界的实际目标数为 100–900，绘图横轴为 49–441。发表批次的两份逐次下界数据未找到，其实际目标规模仍无法独立确认。",
+      "comparison_notes": "图 2a 比较四种寿命的成功率曲线和 50% 阈值，最长寿命的阈值来自外推。新仿真沿用公开 Notebook 的 BCv2，归档生成时的算法版本未知。图 2b 按原图分箱对照最终填充率分布，1、2、3 轮组共用初态，各自模拟损耗。图 4 比较完整阵列成功率与 rH/rBC，时间只平均成功样本，sufficient_rate 受动作后检查和数组共享影响。图 5c 要求每个目标位点物种正确，两种算法使用同一批初态。图 5d 的成功率包含全部初态，图 5e 按公开 Notebook 的范围比较成功试次的均时。本次 InsideOut 在 30% 装载、分区布局中有一次原子数足够但仅填对 64/100 个位点。各图均按原预算保留全部失败。图 3 逐点比较成功试次均时和两种距离下界，以六点拟合表 1 指数。另按与算法相同的目标数重跑下界。",
       "sources": [
         {
           "id": "S1",
           "type": "fulltext",
           "url": "https://arxiv.org/html/2508.02670v2",
           "version": "arXiv v2，2026-07-21；Quantum 10,2177，2026-07-29",
-          "location": "§2–7、附录 A、B1 部分；本次主要对齐 Fig. 4"
+          "location": "§2–7、附录 A、B1 部分。本地新仿真覆盖图 2a、2b、4、5c、5d 和 5e。图 3、表 1 已按发表曲线、印刷指数与本地新仿真对照。"
         },
         {
           "id": "S2",
           "type": "author-code-and-data",
           "url": "https://github.com/bernienlab/atommovr/tree/cca2553985bb9d81b19cae9b83074df4816502f9",
           "version": "cca2553985bb9d81b19cae9b83074df4816502f9",
-          "location": "paper_figures.ipynb、data/fig4_final_260505.nc、相关 Python 实现及测试"
+          "location": "paper_figures.ipynb、data/fig2a_final_260505.nc、data/fig2b_final_260505.nc、data/fig3_final_260508.nc、data/fig4_final_260505.nc、data/fig5c_final_260507.nc、data/fig5de_260513.nc，以及相应的算法、基准程序和测试，以及 PPSU2023 下界求解器。"
         }
       ],
       "experiments": [
         "rearrangement-atommovr-fig4-author",
-        "rearrangement-atommovr-fig4"
+        "rearrangement-atommovr-fig4",
+        "rearrangement-atommovr-fig5c-author",
+        "rearrangement-atommovr-fig5c",
+        "rearrangement-atommovr-fig2b-author",
+        "rearrangement-atommovr-fig2b",
+        "rearrangement-atommovr-fig2a-author",
+        "rearrangement-atommovr-fig2a",
+        "rearrangement-atommovr-fig5de-author",
+        "rearrangement-atommovr-fig5de",
+        "rearrangement-atommovr-fig3-author",
+        "rearrangement-atommovr-fig3"
       ],
-      "implementation_summary": "选定的 Fig. 4 已完成作者归档重算、原预算新仿真和最终对照；主要趋势复现，逐点仍有差异。Fig. 3/5 未在本次运行，整篇保持部分完成。"
+      "implementation_summary": "图 2a、2b、4、5c、5d 和 5e 均完成作者数据重算和原预算新仿真。图 2a 中寿命为 10、100、1,000、10,000 秒时，50% 成功率对应的目标位点数按作者归档拟合为 242.6、887.4、3137.1、7225.0，本次为 247.1、892.8、3100.3、7013.7，差值为 +4.5、+5.4、-36.8、-211.3 个位点。10,000 秒的两项阈值均超出实测范围。图 2b 的 1、2、3 轮平均填充率在作者归档为 90.548%、97.105%、98.264%，本次为 90.557%、97.222%、98.434%，相差 +0.009、+0.117、+0.170 个百分点。三轮组峰值均在 98.750% 至 99.375%，论文 465 次，本次 469 次。图 4 复现损耗条件改变算法排名的趋势。图 5c 中 InsideOut 在六种规模均填满目标，并行匈牙利基线的成功率随规模下降。图 5d 的 102 个点，成功率与论文归档平均相差 0.71 个百分点（绝对差）。图 5e 有 72 个点可直接比较成功试次的平均搬运时间，平均绝对差为 0.47 ms。图 3 与表 1 已按每点 100 次完成。三种重排算法的 1,800 次试验均成功，按作者绘图横轴拟合的五个指数与论文最多相差 0.0130。正文定量图均有仿真对照。下界原始目标规模仍待发表批次的数据确认。"
+    },
+    {
+      "id": "https://www.nature.com/articles/s41467-020-17835-9",
+      "title": "Machine learning enables completely automatic tuning of a quantum device faster than human experts",
+      "paper_url": "https://www.nature.com/articles/s41467-020-17835-9",
+      "direction": "control",
+      "platform": "GaAs/AlGaAs 双量子点器件栅压粗调",
+      "role": "method",
+      "collection_status": "reference",
+      "reading_scope": "fulltext-excerpts",
+      "implementation_status": "author_partial",
+      "paper_reproduced": false,
+      "code": [
+        {
+          "project_id": "autodot-author",
+          "relationship": "author",
+          "reason": "论文 Fig. 5 的粗调流程与模拟器件入口来自重构版 AutoDot Playground；作者代码未修改，仅提供运行兼容垫片，见 Moon 对照文档。",
+          "source_url": "https://www.nature.com/articles/s41467-020-17835-9#code-availability",
+          "code_url": "https://github.com/oxquantum-repo/AutoDot/tree/v1.0.1"
+        }
+      ],
+      "author_code_status": "author_code_run",
+      "reusable_part": "重构版 AutoDot v1.0.1 Playground 提供布朗采样、条件 GPR/GPC、剪枝与分段调查。演示配置以栅压区间和到目标点的距离控制调查进度。",
+      "missing_conditions": "演示配置只返回柱塞栅极坐标，缺少可供三人判读的二维电流图。本批未做同一模型下的随机搜索对照。原文两台器件的实验耗时另列。",
+      "comparison_notes": "已按补表 1 摘录两台器件各五轮的三人计数，并按正文取平均。本地进入末阶段的频数和程序运行时间可从存档读取，两者无法换算为成功图数或实验耗时。",
+      "sources": [
+        {
+          "id": "S2",
+          "type": "fulltext-excerpt",
+          "url": "https://www.nature.com/articles/s41467-020-17835-9",
+          "version": "Nature Communications 正式 HTML，2020-08-19，DOI 10.1038/s41467-020-17835-9",
+          "location": "Device tuning；Fig. 3/4/5；Results"
+        },
+        {
+          "id": "S3",
+          "type": "fulltext",
+          "url": "https://www.nature.com/articles/s41467-020-17835-9.pdf",
+          "version": "期刊正式版 PDF，第 6 页图 5 与结果段",
+          "location": "Fig. 5 期望耗时的后验中位数与 80% 可信区间"
+        },
+        {
+          "id": "S4",
+          "type": "fulltext-pdf",
+          "url": "https://static-content.springer.com/esm/art%3A10.1038%2Fs41467-020-17835-9/MediaObjects/41467_2020_17835_MOESM1_ESM.pdf",
+          "version": "补充材料 PDF，第 4/6/8 页",
+          "location": "补表 1（5 次 × 500 迭代与三位读图者计数）；贝叶斯耗时估计；分组栅极实验"
+        },
+        {
+          "id": "S5",
+          "type": "abstract",
+          "url": "https://arxiv.org/abs/2001.02589",
+          "version": "arXiv:2001.02589 预印本 v1",
+          "location": "Abstract（归档文本；正文与图表以期刊正式版为准）"
+        }
+      ],
+      "experiments": [
+        "control-moon-autodot-1",
+        "control-moon-autodot-2",
+        "control-moon-autodot-3",
+        "control-moon-autodot-4",
+        "control-moon-autodot-5"
+      ],
+      "implementation_summary": "五个种子各完成 500 次迭代，依次有 45、42、58、50、54 次进入末阶段。五份存档共保留 249 对末阶段栅压坐标，二维电流图 0 张，本地双量子点成功次数无法判定。"
+    },
+    {
+      "id": "arxiv:2610.40589",
+      "title": "Collaborative AI agents for autonomous experimental research with solid-state quantum spins",
+      "paper_url": "https://arxiv.org/abs/2610.40589",
+      "direction": "control",
+      "platform": "多智能体研究编排；NV 色心系综实验（论文）",
+      "role": "method",
+      "collection_status": "reference",
+      "reading_scope": "abstract-only",
+      "implementation_status": "author_partial",
+      "paper_reproduced": false,
+      "code": [
+        {
+          "project_id": "auctopus-author",
+          "relationship": "author",
+          "reason": "发布版引擎与模板；论文 prompts 与 NV 仪器描述未发布，命令不重现论文。离线 dry-run 两场景原样运行见 Auctopus 对照文档。",
+          "source_url": "https://arxiv.org/abs/2610.40589",
+          "code_url": "https://github.com/E-zClap/auctopus"
+        }
+      ],
+      "author_code_status": "author_code_run",
+      "reusable_part": "作者 Auctopus 1.0.0 引擎：提案批次拒绝/修订、verify 先行、lab packet 先于采集、决策日志；离线 dry-run 全部 8 阶段免 API 键跑通。",
+      "missing_conditions": "论文 prompts 与 NV 仪器描述未发布；真实运行需付费模型 API 与 SSH 远端代理；NV 实验、L2+1 校准定律与 75 次提案被拒历史不在仓库命令可复现范围内。",
+      "comparison_notes": "机制对照以作者 docs/paper.md 描述为准：拒绝/重定向、设计先于采集、漂移后修订协议均有决策日志证据；论文实验数值结论不纳入对照。",
+      "sources": [
+        {
+          "id": "arxiv:2610.40589",
+          "type": "abstract",
+          "url": "https://arxiv.org/abs/2610.40589",
+          "version": "arXiv 摘要页；研究直到 2026-10-30 的 Auctopus 1.0.0 发布版",
+          "location": "Abstract"
+        }
+      ],
+      "experiments": [
+        "control-auctopus-dryrun-default",
+        "control-auctopus-lab-redo"
+      ],
+      "implementation_summary": "作者 Auctopus 1.0.0 离线 dry-run 两场景（默认 revision-then-win、lab-redo）均 8 阶段 done、exit 0；决策日志包含批次拒绝、verify REVISE、SAFETY REJECT/APPROVE、RERUN-DECISION AMEND；64/66 离线测试通过（2 项 macOS 平台差异）；NV 实验与 L2+1 定律验证未发布，未复现。"
+    },
+    {
+      "id": "arxiv:2607.25145",
+      "title": "Agentic AI for Scientific Reasoning in Autonomous Quantum Sensing Experiments",
+      "authors": [
+        "Takuya Isogawa",
+        "Ryotaro Okabe",
+        "Nutdech Phadetsuwannukun",
+        "Mingda Li",
+        "Paola Cappellaro"
+      ],
+      "paper_url": "https://arxiv.org/abs/2607.25145",
+      "reading_url": "https://arxiv.org/html/2607.25145v1",
+      "reading_version": "arXiv v1",
+      "direction": "control",
+      "platform": "金刚石 NV 色心，Ramsey 与脉冲光探测磁共振",
+      "role": "method",
+      "collection_status": "reference",
+      "reading_scope": "fulltext-and-supplement",
+      "implementation_status": "author_partial",
+      "paper_reproduced": false,
+      "code": [
+        {
+          "project_id": "nv-sensing-author",
+          "relationship": "author",
+          "reason": "发布原始测量、保存的答复和评分、绘图与信号分类脚本。",
+          "source_url": "https://arxiv.org/html/2607.25145v1",
+          "code_url": "https://github.com/takuyaisogawa/nv-autonomous-experiments"
+        }
+      ],
+      "author_code_status": "author_code_run",
+      "reusable_part": "由人工评分重算 v1 图 3 的 Ramsey 通过数，由逐次 pODMR 判断重算图 4 及补表 S1 的混淆计数。在同一批实测谱上复算补表 S3 的原版与修正版。",
+      "missing_conditions": "原文的整条自主测量流程没有对应的仿真目标。本地重算沿用作者归档的模型回答和人工标签，图 4 区间沿用作者聚类重抽结果。",
+      "comparison_notes": "v1 人工评分与十月扩展自动评分分别记录。补表 S3 的十月修正只影响一行。",
+      "sources": [
+        {
+          "id": "arxiv:2607.25145",
+          "type": "fulltext-preprint",
+          "url": "https://arxiv.org/html/2607.25145v1",
+          "version": "arXiv:2607.25145v1",
+          "location": "实验案例与方法、图 3–4、补表 S1 和 S3"
+        }
+      ],
+      "experiments": [
+        "control-nv-sensing-benchmarks"
+      ],
+      "implementation_summary": "1,200 份 Ramsey 评分的 60 个通过数与图 3 绘图数据一致，10,368 个 pODMR 判断的 36 组计数与补表 S1 一致。补表 S3 六行重现，作者修正读出轴后一种算法由 78/96 升至 95/96。"
+    },
+    {
+      "id": "arxiv:2601.05113",
+      "title": "Unitary fault-tolerant encoding of Pauli states in surface codes",
+      "authors": [
+        "Luis Colmenarez",
+        "Remmy Zen",
+        "Jan Olle",
+        "Florian Marquardt",
+        "Markus Müller"
+      ],
+      "paper_url": "https://doi.org/10.1038/s41534-026-01362-4",
+      "reading_url": "https://www.nature.com/articles/s41534-026-01362-4.pdf",
+      "reading_version": "npj Quantum Information 12, 159 (2026)",
+      "direction": "qec",
+      "platform": "旋转和非旋转表面码，码距 3、5、7、9、11，电路级噪声下制备逻辑零态",
+      "role": "method",
+      "collection_status": "reference",
+      "reading_scope": "fulltext-excerpts",
+      "implementation_status": "author_partial",
+      "paper_reproduced": false,
+      "code": [
+        {
+          "project_id": "surface-code-18014961",
+          "relationship": "author",
+          "reason": "原包的 noisy_circuits、clean_circuits 以及 plot_main.py 的错误率计算方法。",
+          "source_url": "https://www.nature.com/articles/s41534-026-01362-4.pdf",
+          "code_url": "https://zenodo.org/records/18014961"
+        },
+        {
+          "project_id": "stim",
+          "relationship": "tool",
+          "reason": "采样检测事件和可观测量，构建检测器错误模型。",
+          "source_url": "https://github.com/quantumlib/Stim",
+          "code_url": "https://github.com/quantumlib/Stim"
+        },
+        {
+          "project_id": "pymatching",
+          "relationship": "tool",
+          "reason": "沿用作者方法，以未分解的检测器错误模型批量解码。",
+          "source_url": "https://github.com/oscarhiggott/PyMatching",
+          "code_url": "https://github.com/oscarhiggott/PyMatching"
+        }
+      ],
+      "author_code_status": "available_archive",
+      "reusable_part": "Zenodo v1 的 ME、UE 和 UEA 电路，Stim 采样和 PyMatching 解码方法。预印本的矢量源图可与正式版标记逐点核对。",
+      "missing_conditions": "旋转 UEA 有 63/67 超差，非旋转 UEA 有 1/66 超差。桥接位加噪和独立重采仅作诊断。未确认作图电路版本、逐点次数和误差棒含义，未跑补图 S4 的加态。",
+      "comparison_notes": "表 1 只计含 CX 的层。非旋转 d = 5 的 UE 按表和原件为 52 个门，正文写 44。图 5 按布局、方案、码距与错误率比较，合并共享的 ME，未读到的点留空。",
+      "sources": [
+        {
+          "id": "doi:10.1038/s41534-026-01362-4",
+          "type": "fulltext-journal",
+          "url": "https://www.nature.com/articles/s41534-026-01362-4.pdf",
+          "version": "npj Quantum Information 12, 159 (2026)",
+          "location": "第 4–7 页式 (1)–(3)、图 3–5、表 1 和数据声明"
+        },
+        {
+          "id": "arxiv-source:2601.05113",
+          "type": "preprint-source",
+          "url": "https://arxiv.org/src/2601.05113",
+          "version": "arXiv:2601.05113 源包，2026-12-13 取得",
+          "location": "main.tex 及 fig-5-zero-new.pdf 的逻辑零态曲线和误差棒"
+        },
+        {
+          "id": "colmenarez-2026-supplement",
+          "type": "supplement",
+          "url": "https://static-content.springer.com/esm/art%3A10.1038%2Fs41534-026-01362-4/MediaObjects/41534_2026_1362_MOESM1_ESM.pdf",
+          "version": "Colmenarez 等正式版补充材料",
+          "location": "图 S4 为加态，另查补充材料有无逐点采样次数"
+        },
+        {
+          "id": "doi:10.5281/zenodo.18014961",
+          "type": "author-code-and-data",
+          "url": "https://doi.org/10.5281/zenodo.18014961",
+          "version": "Zenodo v1，2025-12-20，CC BY 4.0",
+          "location": "surface_code_encodings.zip 内 Z 态的全部噪声和无噪声电路及 plot_main.py 第 69–143 行"
+        },
+        {
+          "id": "archive:zenodo.18014961",
+          "type": "cited-data",
+          "url": "https://web.archive.org/web/20261208172153id_/https://zenodo.org/records/18014961/files/surface_code_encodings.zip",
+          "version": "互联网档案馆 2026-12-08 快照",
+          "location": "原始压缩包。大小和 MD5 与 https://web.archive.org/web/20261208172152/https://zenodo.org/records/18014961 的 Zenodo 记录一致"
+        }
+      ],
+      "document_ids": [
+        "colmenarez-comparison"
+      ],
+      "experiments": [
+        "qec-colmenarez-fig5"
+      ],
+      "implementation_summary": "用作者 450 条 Z 态电路采样 14.1 亿次。表 1 的 30 种设计逐项相符。图 5 的 370 个可读点有 306 个在预设容限内，UE 与 ME 可成对比较的 111 组均为 UE 错误率更低。"
+    },
+    {
+      "id": "arxiv:2611.18504",
+      "title": "Agentic AI for Discovering Fault-Tolerant Quantum Circuits",
+      "authors": [
+        "Aritra Lahiri",
+        "Florian Marquardt"
+      ],
+      "paper_url": "https://arxiv.org/abs/2611.18504",
+      "reading_url": "https://arxiv.org/pdf/2611.18504v2",
+      "reading_version": "arXiv:2611.18504v2",
+      "direction": "qec",
+      "platform": "全连接 Clifford 电路上的五比特完美码、Steane 码、Reed–Muller 码、色码、表面码和 144 比特 gross 码，立方体连线的八比特码，以及原生近邻布局的旋转表面码",
+      "role": "method",
+      "collection_status": "reference",
+      "reading_scope": "fulltext-excerpts",
+      "implementation_status": "reference_run",
+      "paper_reproduced": false,
+      "code": [
+        {
+          "project_id": "stim",
+          "relationship": "tool",
+          "reason": "按作者程序和被引电路模拟态制备、逻辑门与码转换，检查理想输出、辅助读出和故障传播。",
+          "source_url": "https://arxiv.org/pdf/2611.18504v2",
+          "code_url": "https://github.com/quantumlib/Stim"
+        }
+      ],
+      "author_code_status": "partial_public",
+      "reusable_part": "v2 第 18–21 页的原生表面码多码距制备、Reed–Muller 逻辑 H 和 144 比特 gross 码制备程序。v1 图 3b 和附录 D.4 的双向转换电路。基线取自 Goto、Zen、Colmenarez 的论文和 Zen、Kuehnke 的公开实现，以及 Colmenárez Gómez 在 Zenodo 发布的四条 ME 和三条 UEA 原始电路。",
+      "missing_conditions": "未取得完整搜索器与验证器，缺原始提示及反馈格式、工具限额、岛数、冷启动轮数、各档调度和迁移周期。图 3a、4 只重读作者结果，未重跑语言模型搜索。部分全连接制备、六边形布局和立方码新电路缺逐门清单。未取得作者的 gross 码完整逻辑算符，不能独立确认表 I 的位串标注。ME 原件无显式条件 Z，Lahiri 与 Marquardt 导入时如何处理末端纠正仍不确定。",
+      "comparison_notes": "按版本保留表 I 两条不同的十九比特基线。原生表面码用 v2 程序，码距 7 的具体数值取自 v1 表 I。整数逐项比较，代价按两位小数比较。v1 图 6a 是转换失败的反例，v2 图 6 是逻辑 H。分开原始电路的制备和验证，按 MX 次序补入本地纠正，分别计算软件记录和显式条件 Z 的深度。用 v2 图 5 与表 III 核对显式反馈计时。gross 码分别对照附录 flip 指定的物理态和 Bravyi 等表 7 逻辑基下的读数。",
+      "sources": [
+        {
+          "id": "arxiv:2611.18504",
+          "type": "fulltext-preprint",
+          "url": "https://arxiv.org/pdf/2611.18504v2",
+          "version": "arXiv:2611.18504v2",
+          "location": "第 3–5 页条件门、并行压缩与选优，第 6–10 页表 I–III 和模型档位，第 11–12 页图 3–4 的工具和模型对照，附录 B、D 的验证、搜索、提示和四个程序，图 5–6 的电路及第 21–22 页图 7–8 的搜索笔记"
+        },
+        {
+          "id": "arxiv-source:2611.18504v2",
+          "type": "preprint-source",
+          "url": "https://arxiv.org/src/2611.18504v2",
+          "version": "arXiv v2 源包",
+          "location": "表 I、II 和附录中原生表面码、两辅助比特 Reed–Muller 逻辑 H 和 gross 码制备的 build_circuit 程序，Figures 下的 storm_trajectory_ablation.pdf、tiers_small.pdf 和 circuit_storm.pdf，New_arxiv4.tex 中的笔记原文"
+        },
+        {
+          "id": "arxiv:2308.07915v2",
+          "type": "cited-paper",
+          "url": "https://arxiv.org/pdf/2308.07915v2",
+          "version": "arXiv:2308.07915v2",
+          "location": "Bravyi 等表 3、式 (16) 与表 7，gross 码的校验矩阵与十二对逻辑算符"
+        },
+        {
+          "id": "arxiv:2611.18504v1",
+          "type": "fulltext-preprint",
+          "url": "https://arxiv.org/pdf/2611.18504v1",
+          "version": "arXiv:2611.18504v1",
+          "location": "第 6 页表 I、第 8 页表 II、第 10 页表 III，式 (1)、第 9 页图 3、第 11 页图 4、图 5、6a 与附录 B、D.4"
+        },
+        {
+          "id": "arxiv-source:2611.18504v1",
+          "type": "preprint-source",
+          "url": "https://arxiv.org/src/2611.18504v1",
+          "version": "arXiv v1 源包",
+          "location": "表 I、II 的逐行参考值、两张矢量线路图、Figures/storm_trajectory.pdf 的线性刻度搜索轨迹与附录 D.4 的 build_circuit"
+        },
+        {
+          "id": "arxiv:2505.20261v2",
+          "type": "cited-paper",
+          "url": "https://arxiv.org/pdf/2505.20261v2#page=7",
+          "version": "arXiv:2505.20261v2",
+          "location": "Kuehnke 等人图 3(a–c)，八比特立方码的三个逻辑 Hadamard 操作"
+        },
+        {
+          "id": "github:erkue/htlogicalgates",
+          "type": "cited-code",
+          "url": "https://github.com/erkue/htlogicalgates/tree/2acfa82598e8d6c2ba1f60975aca60cf03d3114d",
+          "version": "2acfa82598e8d6c2ba1f60975aca60cf03d3114d",
+          "location": "examples 中图 3 的三个电路文件，src/htlogicalgates/resources 下的码定义与连接图"
+        },
+        {
+          "id": "github:remmyzen/rlftqc",
+          "type": "cited-code",
+          "url": "https://github.com/remmyzen/rlftqc/tree/849341f5d7cf9051a721f5beb3bb4a6618e43e2a/circuits",
+          "version": "849341f5d7cf9051a721f5beb3bb4a6618e43e2a",
+          "location": "v1 表 I 的 7_3、19_4_0、25_0_1，以及与附录 M 对照的五比特 5_3_5.stim"
+        },
+        {
+          "id": "doi:10.1103/gqpr-dgz7",
+          "type": "cited-paper",
+          "url": "https://doi.org/10.1103/gqpr-dgz7",
+          "version": "Phys. Rev. X 15, 041012 (2025)",
+          "location": "Zen 等表 III 的目标生成子与逻辑 Z，附录 M 第二条、附录 S 的制备电路和图 9a 的测量编码门序"
+        },
+        {
+          "id": "doi:10.1038/srep19578",
+          "type": "cited-paper",
+          "url": "https://doi.org/10.1038/srep19578",
+          "version": "Scientific Reports 6, 19578 (2016)",
+          "location": "Goto 的 Methods，七比特码的稳定子与逻辑算符"
+        },
+        {
+          "id": "goto-2016-fig1",
+          "type": "cited-figure",
+          "url": "https://www.nature.com/articles/srep19578/figures/1",
+          "version": "Scientific Reports 6, 19578 (2016)",
+          "location": "图 1c，八条线上的制备与验证顺序"
+        },
+        {
+          "id": "doi:10.1038/s41534-026-01362-4",
+          "type": "cited-paper",
+          "url": "https://doi.org/10.1038/s41534-026-01362-4",
+          "version": "npj Quantum Information (2026)",
+          "location": "Colmenarez 等第 3 页的稳定子符号约定、图 2 和图 3 的幺正编码、第 6 页表 1 的门数与深度、第 7 页数据来源"
+        },
+        {
+          "id": "colmenarez-2026-supplement",
+          "type": "supplement",
+          "url": "https://static-content.springer.com/esm/art%3A10.1038%2Fs41534-026-01362-4/MediaObjects/41534_2026_1362_MOESM1_ESM.pdf",
+          "version": "Colmenarez 等正式版补充材料",
+          "location": "图 S1–S5。图 S4 含逻辑加态的 ME 错误率曲线，未给出逻辑零态 ME 的逐门电路和反馈计时"
+        },
+        {
+          "id": "doi:10.5281/zenodo.18014961",
+          "type": "cited-data",
+          "url": "https://doi.org/10.5281/zenodo.18014961",
+          "version": "Zenodo v1，2025-12-20，CC BY 4.0",
+          "location": "Colmenárez Gómez 发布的 surface_code_encodings.zip，clean_circuits/rotated_surface_code 下的 measurement_encoding/Z 和 unitary_encoding_with_ancilla/Z"
+        },
+        {
+          "id": "archive:zenodo.18014961",
+          "type": "cited-data",
+          "url": "https://web.archive.org/web/20261208172153id_/https://zenodo.org/records/18014961/files/surface_code_encodings.zip",
+          "version": "互联网档案馆 2026-12-08 快照",
+          "location": "原始压缩包。大小和 MD5 与 https://web.archive.org/web/20261208172152/https://zenodo.org/records/18014961 的 Zenodo 记录一致"
+        }
+      ],
+      "document_ids": [
+        "lahiri-code-switch-comparison",
+        "lahiri-state-preparation-comparison",
+        "lahiri-cube-hadamard-comparison",
+        "lahiri-v2-comparison",
+        "lahiri-surface-comparison",
+        "lahiri-gross-comparison",
+        "lahiri-search-comparison"
+      ],
+      "experiments": [
+        "qec-lahiri-code-switch",
+        "qec-lahiri-state-preparation",
+        "qec-lahiri-goto-preparation",
+        "qec-lahiri-cube-hadamard",
+        "qec-lahiri-rm-hadamard",
+        "qec-lahiri-zen-v2",
+        "qec-lahiri-surface",
+        "qec-lahiri-surface-sources",
+        "qec-lahiri-gross"
+      ],
+      "implementation_summary": "v1 表 III 双向转换、表 I 四条制备基线、表 II 三条立方码基线，以及 v2 逻辑 H 和两条 Zen 基线均符合原表。按公开原件修正 ME 后，三项二阶偏差归零。ME 读出后用软件跟踪纠正时，原生表面码 11 行数值全部吻合。显式执行条件 Z 时，四条 ME 均多一层。另核对 gross 码附录的物理态和全部表列数值，一至六阶静默超重数均为零。原表标作 010101000000，在 Bravyi 等表 7 的基下读作 010010000011。"
+    },
+    {
+      "id": "arxiv:2402.17761",
+      "title": "Quantum Circuit Discovery for Fault-Tolerant Logical State Preparation with Reinforcement Learning",
+      "authors": [
+        "Remmy Zen",
+        "Jan Olle",
+        "Luis Colmenarez",
+        "Matteo Puviani",
+        "Markus Müller",
+        "Florian Marquardt"
+      ],
+      "paper_url": "https://doi.org/10.1103/gqpr-dgz7",
+      "reading_url": "https://journals.aps.org/prx/pdf/10.1103/gqpr-dgz7",
+      "reading_version": "Phys. Rev. X 15, 041012 (2025)",
+      "direction": "qec",
+      "platform": "二维网格 Surface-17 与全连接 Clifford 电路。距离 3 的五种码，以及距离 5 的 17 和 19 比特色码、25 比特表面码。",
+      "role": "method",
+      "collection_status": "reference",
+      "reading_scope": "fulltext-excerpts",
+      "implementation_status": "author_partial",
+      "paper_reproduced": false,
+      "code": [
+        {
+          "project_id": "zen-rlftqc",
+          "relationship": "author",
+          "reason": "逐线比较公开候选电路与正式版附录 M、S 的门序，并确认公开的联合 Surface-17 候选为全连接布局，核对作者的错误重量计分。 Steane 联合搜索复用该提交的 PPO、Clifford 环境和选取规则。",
+          "source_url": "https://journals.aps.org/prx/pdf/10.1103/gqpr-dgz7",
+          "code_url": "https://github.com/remmyzen/rlftqc/tree/849341f5d7cf9051a721f5beb3bb4a6618e43e2a"
+        },
+        {
+          "project_id": "stim",
+          "relationship": "tool",
+          "reason": "检查带符号的理想态，对表 I 电路逐门插错，并独立抽样核对图 6、图 9b、图 13 和图 21 的联合概率传播。",
+          "source_url": "https://journals.aps.org/prx/pdf/10.1103/gqpr-dgz7",
+          "code_url": "https://github.com/quantumlib/Stim"
+        }
+      ],
+      "author_code_status": "available_archive",
+      "reusable_part": "按附录 M、S 取电路，与作者发布的 Stim 文件核对。距离 3 电路可用表 III 带符号的目标态检查无故障输出，按第 V.A 节对每个门后故障计分。 对策略搜索可沿用作者 PPO，先用附录电路逐门对照环境得分，再从空电路训练、独立枚举候选的单门故障。",
+      "missing_conditions": "第 IV 节和表 I 同页对 Shor 逻辑轴的定义冲突。图 13b 有 8 个散点遮挡，作者的逐项解码表未取得。附录电路与图 13a 的一门差异待查。Steane 联合搜索使用附录 B 标准预算，原表这一格的实际预算、逐种子成功率及最终权重缺失。其他态和连通布局的策略搜索尚待复现。图 9 的固定解码表未取得。图 6 的 Steane 码采用唯一的最小重量单 X 恢复，作者未公开该表的逐项内容。五比特码无验证基线的最后 6 个标记重叠，未找到原始作图数组。图 21a 的五比特码网格接受率有 5 个标记难以辨认，附录 O 未交代约 25% 所用的噪声点或平均方式。图 21 七比特结果有 26 个指标值被遮挡，未取得原始作图数组和拟合区间。",
+      "comparison_notes": "表 I 的 20 组资源全部吻合。按表 I 同页定义，16/20 项通过理想态与容错检查，采用第 IV 节的 Shor 例外则为 20/20。图 13b 中 52 个可辨点均在预定容差内，六条曲线的低噪声阶数与原文相同。图 13a 的 25 比特电路为 54 个 CX，较图中标注的 55 个少 1 个。Steane 联合搜索从空电路训练时找到 7 条通过容错检查的电路，各用 11 个双比特门和 1 个报警辅助位，与原表差值均为 0。按作者规则从最终策略生成电路，入选 0/10，最终资源差值无法计算。图 9b 的稳定子测量和 flag 法各有 20/20、13/20 点达到精度，低噪声错误率比 4.302，原文约 5，差 −0.698。图 6 的 Steane 接受率 40/40 点、条件逻辑错误率 60/60 点达到预定精度。p ≈ 0.094 时强化学习相对 Goto 的接受率优势原图约 1.81 个百分点，本次 1.74，条件错误率降幅原图约 0.40 个百分点，本次 0.23。图 6 的五比特码 94/94 个可辨点达标。p ≈ 0.05135 时强化学习相对手工电路的接受率优势原图约 18.65 个百分点，本次 18.63，条件错误率代价原图约 0.162 个百分点，本次 0.138。图 21 五比特码 75/75 个可辨点达标。p ≈ 0.05135 时网格的条件错误率较全连接高 2.152 个百分点，原图约高 2.263。图 8b、8d 双比特门数为 12、16，相差 4，与正文一致，附录 O 写多 5 个。图 21 七比特电路的接受率 24/24、条件逻辑错误率 30/30 个可辨点达标，两种布局均有二阶低噪声标度。网格在全部 20 点的接受率较低。条件逻辑错误率在 10 个原图可成对读取的点中有 6 个低噪声点的排序与仿真相反。",
+      "sources": [
+        {
+          "id": "doi:10.1103/gqpr-dgz7",
+          "type": "fulltext-journal",
+          "url": "https://journals.aps.org/prx/pdf/10.1103/gqpr-dgz7",
+          "version": "Phys. Rev. X 15, 041012 (2025)",
+          "location": "第 II、IV、V.A、V.B、VI.B.1 节，式 (1)、(3)，表 I、III，图 6、8a–8e、9、13，附录 B、L、M、O（图 21a、21b）、P、S"
+        },
+        {
+          "id": "arxiv:1705.02329",
+          "type": "fulltext-preprint",
+          "url": "https://arxiv.org/pdf/1705.02329#page=7",
+          "version": "arXiv:1705.02329",
+          "location": "Chao 与 Reichardt 图 10a，Zen 图 6 五比特码的手工验证基线"
+        },
+        {
+          "id": "github:remmyzen/rlftqc",
+          "type": "author-code",
+          "url": "https://github.com/remmyzen/rlftqc/tree/849341f5d7cf9051a721f5beb3bb4a6618e43e2a",
+          "version": "849341f5d7cf9051a721f5beb3bb4a6618e43e2a",
+          "location": "circuits/distance-5、verification-circuit-synthesis 和 integrated-ft-logical-state-preparation/fully-connected 中的候选电路；rlftqc/agents.py、ft_logical_state_preparation.py 和 envs/ft_logical_state_preparation_env.py"
+        }
+      ],
+      "document_ids": [
+        "zen-steane-connectivity-comparison",
+        "zen-five-connectivity-comparison",
+        "zen-five-verification-comparison",
+        "zen-steane-verification-comparison",
+        "zen-surface17-comparison",
+        "zen-distance5-comparison",
+        "zen-table1-comparison"
+      ],
+      "experiments": [
+        "qec-zen-steane-connectivity",
+        "qec-zen-five-connectivity",
+        "qec-zen-five-verification",
+        "qec-zen-steane-verification",
+        "qec-zen-surface17",
+        "qec-zen-distance5",
+        "qec-zen-table1",
+        "qec-zen-steane-search"
+      ],
+      "implementation_summary": "表 I 的 20 组资源全部吻合，四项 Shor 态的容错结论依赖逻辑轴约定。图 13b 的 52 个可辨点与六条曲线的低噪声阶数均达到标准。图 13a 的 25 比特电路比图中标注少 1 个 CX。Steane 联合搜索的十次标准预算训练中，7 条探索门序达到原表资源用量，按作者最终选取规则入选 0/10。图 9b 的二次幂与两法排序复现，稳定子测量 20/20 点、flag 法 13/20 点达标，倍率为 4.302 对原文约 5。图 6 的七比特 Steane 码五条曲线全部 100 点达标，同等门数下强化学习电路较 Goto 略有改善。五比特码的 94 个可辨点全部达标，另 6 个基线点被遮挡。两种验证电路均有二阶低噪声标度。图 21 五比特逻辑 1 态的两种连通性共 75 个可辨点达标。网格多 4 个双比特门，20 个噪声点的条件逻辑错误率相对升幅为 1.95% 至 48.58%。图 21 七比特逻辑零态的两种布局共 54 个可辨值达标，另 26 个遮挡。仿真中网格条件逻辑错误率在低噪声 13 点较低，在高噪声 7 点较高。"
+    },
+    {
+      "id": "arxiv:1602.08159",
+      "title": "Harnessing Disordered-Ensemble Quantum Dynamics for Machine Learning",
+      "authors": [
+        "Keisuke Fujii",
+        "Kohei Nakajima"
+      ],
+      "paper_url": "https://doi.org/10.1103/PhysRevApplied.8.024030",
+      "reading_url": "https://arxiv.org/pdf/1602.08159v2",
+      "reading_version": "arXiv:1602.08159v2，Phys. Rev. Applied 8, 024030 (2017)",
+      "direction": "control",
+      "platform": "全连接无序自旋量子储备池，图 5 使用五个自旋。",
+      "role": "method",
+      "collection_status": "reference",
+      "reading_scope": "fulltext-excerpts",
+      "implementation_status": "reference_run",
+      "paper_reproduced": false,
+      "code": [],
+      "author_code_status": "not_confirmed",
+      "reusable_part": "按第 II、III 节构造自旋演化和线性读出，用第 IV 节的训练预算、去偏和求和公式计算短时记忆与奇偶校验容量。矢量原图可读取均值和标准差。",
+      "missing_conditions": "未取得作者图 5 的作图程序、逐实例耦合和输入及伪逆截断值。图 5 中栏及其他主要任务尚未在本轮运行。",
+      "comparison_notes": "图 5 左栏 3/14 条曲线达到预定精度，其中两条为线性基线。右栏短时记忆峰位符合 4/5 档耦合，按正文求和的总容量曲线通过 0/10。",
+      "sources": [
+        {
+          "id": "arxiv:1602.08159",
+          "type": "fulltext-preprint",
+          "url": "https://arxiv.org/pdf/1602.08159v2",
+          "version": "arXiv v2",
+          "location": "第 II、III、IV 节，式 (16)，第 8 页图 5"
+        },
+        {
+          "id": "doi:10.1103/PhysRevApplied.8.024030",
+          "type": "fulltext-journal",
+          "url": "https://link.aps.org/accepted/10.1103/PhysRevApplied.8.024030",
+          "version": "Phys. Rev. Applied 8, 024030 (2017)，接收稿",
+          "location": "印刷页 9 图 5"
+        }
+      ],
+      "document_ids": [
+        "fujii-reservoir-comparison"
+      ],
+      "experiments": [
+        "control-fujii-delay",
+        "control-fujii-capacity-sweep"
+      ],
+      "implementation_summary": "独立仿真图 5 左右两栏，对照 537 个均值。左栏两条基线和一条量子曲线达到精度。右栏五档耦合中四档重现短时记忆峰位，十条总容量曲线尚有数值差距。"
+    },
+    {
+      "id": "arxiv:quant-ph/0403025",
+      "title": "Universal quantum computation with ideal Clifford gates and noisy ancillas",
+      "authors": [
+        "Sergey Bravyi",
+        "Alexei Kitaev"
+      ],
+      "paper_url": "https://doi.org/10.1103/PhysRevA.71.022316",
+      "reading_url": "https://arxiv.org/pdf/quant-ph/0403025v2",
+      "reading_version": "arXiv:quant-ph/0403025v2，2004-12-16",
+      "direction": "qec",
+      "platform": "理想 Clifford 操作与独立同分布的含噪辅助态",
+      "role": "method",
+      "collection_status": "reference",
+      "reading_scope": "fulltext-excerpts",
+      "implementation_status": "reproduced",
+      "paper_reproduced": true,
+      "code": [
+        {
+          "project_id": "t-type-distillation",
+          "relationship": "independent_demo",
+          "reason": "对照五比特码的四个稳定子与量子位次序。",
+          "source_url": "https://github.com/Naohnakazawa/T-type-distillation",
+          "code_url": "https://github.com/Naohnakazawa/T-type-distillation/blob/3c0ec959ab0f3f96a5613165d327f2e4ac138bb2/five_qubits_code_T_type_distillation.py"
+        },
+        {
+          "project_id": "magic-state-distillation-15to1",
+          "relationship": "independent_demo",
+          "reason": "调用 undetected_patterns 和 exact_round，核对接受串、逻辑错误和单轮概率。",
+          "source_url": "https://github.com/vishal1601-2005/magic-state-distillation-15to1",
+          "code_url": "https://github.com/vishal1601-2005/magic-state-distillation-15to1/blob/ac1bda16bf4196f5769e8fb9fce3b1ba0780dab8/magic15/distill.py"
+        }
+      ],
+      "author_code_status": "not_confirmed",
+      "reusable_part": "按原文构造投影与解码，枚举每个输入串。用同版源包内的三条折线和两条对角线核对结果。",
+      "missing_conditions": "两套主协议的仿真条件齐全。未确认作者代码。结尾提及的 11、17 比特码缺少具体构造，未计入。",
+      "comparison_notes": "各协议与自身不蒸馏的输入比较，分别核对成功率和成功后的错误率。仅限理想 Clifford 操作与独立输入。第 3 页 H 型极化约 0.718，用未舍入的阈值换算为 0.717039。",
+      "sources": [
+        {
+          "id": "arxiv:quant-ph/0403025",
+          "type": "preprint",
+          "url": "https://arxiv.org/pdf/quant-ph/0403025v2",
+          "version": "arXiv:quant-ph/0403025v2，2004-12-16",
+          "location": "第 3 页定理 2、3，第 V、VI 节图 2、图 3 与单轮公式，第 VII 节结论"
+        },
+        {
+          "id": "arxiv-source:quant-ph/0403025",
+          "type": "preprint-source",
+          "url": "https://arxiv.org/src/quant-ph/0403025v2",
+          "version": "arXiv v2 源包",
+          "location": "final.tex 及 graph1.eps、graph2.eps、Fig3.eps 的原始坐标"
+        }
+      ],
+      "document_ids": [
+        "bravyi-kitaev-comparison"
+      ],
+      "experiments": [
+        "qec-bravyi-kitaev"
+      ],
+      "implementation_summary": "按预印本 v2 独立仿真两套主协议。T 型五进一和 H 型十五进一的输入错误率阈值分别为 17.2673% 和 14.1480%。",
+      "reproduction_validation": {
+        "paper_version": "arXiv:quant-ph/0403025v2，2004-12-16",
+        "data_split": "无训练、采样或选模。枚举去相干混合态的 32 和 32768 种输入分量，比较原图全部等距顶点。",
+        "protocol": "第 V、VI 节的稳定子投影、纠正和逻辑解码。用输出错误率与不蒸馏基线的交点求阈值。详见 directions/qec/results/bravyi-kitaev-20261213/protocol.md。",
+        "reported_metrics": "阈值约 0.173、0.141，低错率首项为 5ε²、35ε³，极限产率为 1/30、1/15。图 2、图 3 和式 (22)、(23)、(35)、(36) 给出单轮概率。",
+        "observed_metrics": "按预印本 v2 独立仿真两套主协议。T 型五进一和 H 型十五进一的输入错误率阈值分别为 17.2673% 和 14.1480%。低错率首项及极限产率与原文相符。三条曲线共 300 个顶点和两条基线共 200 个顶点均在原图取整范围内。四条公式各 100 点的最大绝对差为 7.77×10⁻¹⁶。",
+        "remaining_differences": "仅限理想 Clifford 操作与独立输入。第 3 页 H 型极化约 0.718，用未舍入的阈值换算为 0.717039。先将式 (37) 中的根舍入到 0.141 可得到 0.718，实际舍入顺序未知。"
+      }
+    },
+    {
+      "id": "doi:10.1103/PhysRevLett.80.869",
+      "title": "Teleportation of Continuous Quantum Variables",
+      "authors": [
+        "Samuel L. Braunstein",
+        "H. J. Kimble"
+      ],
+      "paper_url": "https://doi.org/10.1103/PhysRevLett.80.869",
+      "reading_url": "https://www-users.york.ac.uk/~sb54/papers/bk98.pdf",
+      "reading_version": "Physical Review Letters 80, 869–872；1998-01-26 正式版",
+      "direction": "control",
+      "platform": "双模压缩光、联合零拍探测与条件位移",
+      "role": "method",
+      "collection_status": "reference",
+      "reading_scope": "fulltext",
+      "implementation_status": "reference_run",
+      "paper_reproduced": false,
+      "code": [
+        {
+          "project_id": "qutip",
+          "relationship": "tool",
+          "reason": "用 5.3.1 的相干态与 Wigner 函数生成奇猫态，取 g = 2 匹配相空间坐标。",
+          "source_url": "https://github.com/qutip/qutip",
+          "code_url": "https://github.com/qutip/qutip/tree/v5.3.1"
+        }
+      ],
+      "author_code_status": "not_confirmed",
+      "reusable_part": "由压缩和探测损耗求附加协方差，作二维卷积。另算位移积分和闭式。",
+      "missing_conditions": "原文给出仿真物理条件。未确认作者图 2 的数值数组和作图程序，无法确定纵幅偏差的来源。",
+      "comparison_notes": "在相同探测效率下用 r = 0 的测量制备通道作基线。比较式 (12) 下的两项保真度与图 2 的可见轮廓，详见[仿真对照](BRAUNSTEIN_KIMBLE_COMPARISON.md)。",
+      "sources": [
+        {
+          "id": "kimble-publication-tc4c5-dgn21",
+          "type": "journal",
+          "url": "https://www-users.york.ac.uk/~sb54/papers/bk98.pdf",
+          "version": "Physical Review Letters 80, 869–872；1998-01-26 正式版",
+          "location": "第 870–871 页式 (1)–(11)、图 2 与图注，第 872 页式 (12)–(13) 和保真度读数。"
+        }
+      ],
+      "document_ids": [
+        "kimble-teleportation-theory-1998",
+        "braunstein-kimble-comparison"
+      ],
+      "experiments": [
+        "control-braunstein-kimble"
+      ],
+      "implementation_summary": "部分复现。按论文条件独立仿真传态通道，正文两项保真度达标，图 2 轮廓仍有偏差。",
+      "reproduction_validation": {
+        "paper_version": "Physical Review Letters 80, 869–872；1998-01-26 正式版",
+        "data_split": "固定奇猫态，无训练、抽样、选模或后选择。",
+        "protocol": "按式 (8) 求卷积并算纯态重叠。详见 directions/control/results/braunstein-kimble-1998-20261213/protocol.md。",
+        "reported_metrics": "第 872 页量子与经典保真度为 0.6285 和 0.2487。第 871 页图 2 的输入、输出中心估读为 −0.636 和 −0.270。",
+        "observed_metrics": "量子与经典传态的纠缠保真度分别为 0.628458 和 0.248745，均符合正文四位小数。量子输出保留了 Wigner 负值。输入、输出中心分别为 −0.636620 和 −0.220533。",
+        "remaining_differences": "图 2(a) 有两处陡坡距离超差。图 2(b) 中心约 −0.270，仿真为 −0.220533，正峰也偏低。只改变显示纵幅能解释轮廓，但会破坏归一化。"
+      }
+    },
+    {
+      "id": "doi:10.1103/PhysRevLett.78.3221",
+      "title": "Quantum State Transfer and Entanglement Distribution among Distant Nodes in a Quantum Network",
+      "authors": [
+        "J. I. Cirac",
+        "P. Zoller",
+        "H. J. Kimble",
+        "H. Mabuchi"
+      ],
+      "paper_url": "https://doi.org/10.1103/PhysRevLett.78.3221",
+      "reading_url": "https://authors.library.caltech.edu/api/records/p0cr2-d6f76/files/CIRprl97.pdf/content",
+      "reading_version": "Physical Review Letters 78, 3221–3224（1997-04-21 正式版）",
+      "direction": "control",
+      "platform": "两只单向级联的单原子腔与 Raman 控制脉冲",
+      "role": "method",
+      "collection_status": "reference",
+      "reading_scope": "fulltext",
+      "implementation_status": "reference_run",
+      "paper_reproduced": false,
+      "code": [
+        {
+          "project_id": "scipy",
+          "relationship": "tool",
+          "reason": "用 1.12.0 的 DOP853 积分两个原子、两只腔的振幅及输出泄漏。",
+          "source_url": "https://github.com/scipy/scipy",
+          "code_url": "https://github.com/scipy/scipy/tree/v1.12.0"
+        }
+      ],
+      "author_code_status": "not_confirmed",
+      "reusable_part": "按暗态约束构造带符号的控制脉冲，另从初态前向积分，独立累计输出泄漏。",
+      "missing_conditions": "未确认作者实际使用的初值、复数脉冲、相位约定与图 2 作图程序。",
+      "comparison_notes": "比较式 (10) 的接收振幅与图 2 占据和脉冲。原文无独立基线。见[仿真对照](CIRAC_TRANSFER_COMPARISON.md)。",
+      "sources": [
+        {
+          "id": "kimble-publication-p0cr2-d6f76",
+          "type": "journal",
+          "url": "https://authors.library.caltech.edu/api/records/p0cr2-d6f76/files/CIRprl97.pdf/content",
+          "version": "Physical Review Letters 78, 3221–3224（1997-04-21 正式版）",
+          "location": "第 3222–3223 页式 (2)、(7)–(18)，第 3224 页图 2 和图注。"
+        },
+        {
+          "id": "quant-ph-9611017v1-source",
+          "type": "preprint-source",
+          "url": "https://arxiv.org/src/quant-ph/9611017v1",
+          "version": "quant-ph/9611017v1（1996-11-12）",
+          "location": "distsub.tex 和 distfig2.ps 的四条折线。"
+        }
+      ],
+      "document_ids": [
+        "kimble-state-transfer-1997",
+        "cirac-transfer-comparison"
+      ],
+      "experiments": [
+        "control-cirac-transfer"
+      ],
+      "implementation_summary": "部分复现。理想传输末态符合式 (10)，图 2 中三条占据曲线超差。",
+      "reproduction_validation": {
+        "paper_version": "Physical Review Letters 78, 3221–3224（1997-04-21 正式版）",
+        "data_split": "单激发与真空分支，无训练、选模或后选择。",
+        "protocol": "按式 (13)–(17) 设计控制，再在完整单激发空间积分。详见 directions/control/results/cirac-transfer-1997-20261213/protocol.md。",
+        "reported_metrics": "第 3223 页式 (10) 的接收振幅为 +1。第 3224 页图 2 为三条占据曲线与控制插图，逐点值取自预印本矢量图。",
+        "observed_metrics": "接收振幅 0.9999999999999998，累计泄漏 3.28×10⁻¹⁸。图 2 三条占据曲线同刻最大绝对差依次为 0.01438、0.01505、0.01758。",
+        "remaining_differences": "式 (18) 与初值约束冲突，按暗态和归一化重推。允许横向偏差 0.030 后，三条占据曲线最大纵差仍超过 0.005。插图仅与耦合模值吻合。图 3 未覆盖。"
+      }
+    },
+    {
+      "id": "doi:10.1038/nature03804",
+      "title": "Photon blockade in an optical cavity with one trapped atom",
+      "authors": [
+        "K. M. Birnbaum",
+        "A. Boca",
+        "R. Miller",
+        "A. D. Boozer",
+        "T. E. Northup",
+        "H. J. Kimble"
+      ],
+      "paper_url": "https://doi.org/10.1038/nature03804",
+      "reading_url": "https://authors.library.caltech.edu/api/records/ev7p1-k4c06/files/nature03804-s1.pdf/content",
+      "reading_version": "Nature 436, 87–90 (2005)，正式版图 2 与四页补充材料",
+      "direction": "control",
+      "platform": "单个铯原子与双偏振光学腔",
+      "role": "method",
+      "collection_status": "reference",
+      "reading_scope": "fulltext-excerpts",
+      "implementation_status": "reference_run",
+      "paper_reproduced": false,
+      "code": [
+        {
+          "project_id": "qutip",
+          "relationship": "tool",
+          "reason": "计算 Clebsch–Gordan 系数并核对小空间稳态。",
+          "source_url": "https://github.com/qutip/qutip",
+          "code_url": "https://github.com/qutip/qutip/tree/v5.3.1"
+        },
+        {
+          "project_id": "scipy",
+          "relationship": "tool",
+          "reason": "按宇称分块求解稀疏主方程。",
+          "source_url": "https://github.com/scipy/scipy",
+          "code_url": "https://github.com/scipy/scipy/tree/v1.12.0"
+        }
+      ],
+      "author_code_status": "not_confirmed",
+      "reusable_part": "先按总激发数和简并度核对能谱，再分开检查平均光子数和二阶阶乘矩的截断收敛。",
+      "missing_conditions": "未确认作者实际采用的各偏振截断和稳态求解程序。",
+      "comparison_notes": "[能谱和稳态对照](BIRNBAUM_BLOCKADE_COMPARISON.md)保留简并、双折射和光阱修正、理想强耦合三组，另列跨论文截断诊断。",
+      "sources": [
+        {
+          "id": "kimble-publication-ev7p1-k4c06",
+          "type": "supplement",
+          "url": "https://authors.library.caltech.edu/api/records/ev7p1-k4c06/files/nature03804-s1.pdf/content",
+          "version": "Nature 436, 87–90 (2005)，正式版图 2 与四页补充材料",
+          "location": "式 (1)–(3)、表 I、补充图 1–2 及第 2–3 页正文。"
+        },
+        {
+          "id": "kimble-blockade-theory-0507065",
+          "type": "preprint-source",
+          "url": "https://arxiv.org/src/quant-ph/0507065v1",
+          "version": "quant-ph/0507065v1",
+          "location": "注 [20] 和图 6，只借用截断条件排查偏差。"
+        }
+      ],
+      "document_ids": [
+        "kimble-blockade-experiment-2005",
+        "birnbaum-blockade-comparison"
+      ],
+      "experiments": [
+        "control-birnbaum-blockade"
+      ],
+      "implementation_summary": "部分复现。表 I 能谱和简并度吻合，四个零延迟关联点通过三个，双折射和光阱修正的方向不符。",
+      "reproduction_validation": {
+        "paper_version": "Nature 436, 87–90 (2005)，正式版图 2 与四页补充材料",
+        "data_split": "固定原子稳态，无训练与选模，按指定失谐取值。",
+        "protocol": "F=4 到 F′=5 的双偏振腔，逐级提高总激发数上限。详见 directions/control/results/birnbaum-blockade-2005-20261213/protocol.md。",
+        "reported_metrics": "表 I 非负支 19 行。补充第 2–3 页简并、修正、理想强耦合的零延迟关联约为 0.03、0.02、0.002（正负两点）。",
+        "observed_metrics": "含负支的 36 组简并度全对，能量最大绝对差 0.000427。简并下的关联为 0.034983，加入光阱与双折射后为 0.053929，理想强耦合两点均为 0.001610。",
+        "remaining_differences": "修正点高出 0.033929。附加光子上限可贴合补充图 2 红线，却使简并和理想对照超差。"
+      }
     }
   ]
 }

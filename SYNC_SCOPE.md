@@ -3,3 +3,58 @@
 ![公开库里怎样找到实现和一手材料？ 查实现，从逐篇登记进入方向脚本和运行报告 → 定位公开代码，用源码和指标文件核对实现条件。另一路从查原文，从 Kimble 题录或书目进入来源清单 → 定位出版来源，按版本访问作者或出版机构的入口。](figures/sync-scope.svg)
 
 [仓库首页](README.md#公开范围)说明已收录的研究材料。Kimble 全文取得记录描述研究时的阅读档案；可从[来源清单](research/quantum-paper-lab/references/kimble/FULLTEXT_STATUS.md)访问出版机构与作者链接。
+
+## 2026 年 12 月 14 日的收录范围
+
+[五个方向的 47 篇实现登记](research/quantum-paper-lab/PAPERS.md)对应 [175 份指标](research/quantum-paper-lab/catalog/runs.json)。其中 145 项另有运行说明。整篇仿真达标的 [Bravyi–Kitaev](research/quantum-paper-lab/directions/qec/BRAVYI_KITAEV_COMPARISON.md) 包含两套蒸馏协议。其他论文的达标范围见各篇报告，部分图表、基线和作者实验数据的离线分析分别记录。
+
+- [81 个实验入口](research/quantum-paper-lab/catalog/experiments.json)中有 79 个脚本随库提供。两个 Auctopus 入口从指定上游版本运行。各方向的依赖、许可和来源见相应目录的 README 和 THIRD_PARTY。
+- [归档复算示例](research/quantum-paper-lab/docs/REPRODUCTION_DIAGNOSIS.md#从归档数据重算既有结果2026-12-14)包括 Peters、光学读出和魔态蒸馏。[AtomMovr](research/quantum-paper-lab/directions/rearrangement/ATOMMOVR_REPLAY.md)另列六份作者数据、图 3 的下界和复算步骤。
+- 收录实验脚本、测试、配置、结果表，以及复算所需的预测数组、初始状态、搜索记录和训练轨迹。未随附的论文图像、第三方源码包、外部数据集和训练权重需按报告另取。部分研究用到了未随库提供的外部项目，运行条件以各篇说明为准。历史机器路径已经泛化。清理过路径的文件按公开版内容更新了对应摘要。
+- 下面的命令从 `research/quantum-paper-lab` 运行。建议在新副本操作，光学读出脚本会重写对应结果目录中的文件。
+
+## 图 5c 的局部条件对照
+
+[报告](research/quantum-paper-lab/directions/qec/SIVAK_EMBEDDED_COMPARISON.md)区分整码指标和匹配门的局部指标。复算使用已存的门错误率、原图读数和测量计数，无需训练。先准备 Python 3.11 和[固定版本的三个外部模块](research/quantum-paper-lab/directions/qec/THIRD_PARTY.md#sivak-等图-5a-的-stim-重建)，脚本会核对三个文件的 SHA-256。
+
+```sh
+q=directions/qec
+python3.11 -m venv "$q/.deps/zen-ppo"
+py="$q/.deps/zen-ppo/bin/python"
+"$py" -m pip install numpy==1.26.4 scipy==1.13.1 matplotlib==3.11.2 stim==1.16.0 pillow==13.0.0
+"$py" -m pip install --no-deps --target "$q/.deps/sivak-match" pymatching==2.4.0 networkx==3.6.1
+rev=0610fa04fb09ba3eb5d1031c2cd58e8b59497eb2
+up="$q/.upstream/sivak-0610fa0/qec_sparse_exploration"
+mkdir -p "$up"
+for file in circuit add_noise error_model; do
+  curl -fsSL "https://raw.githubusercontent.com/InfiniData-Lab/qec-sparse-exploration/$rev/qec_sparse_exploration/$file.py" -o "$up/$file.py" || exit 1
+done
+curl -fsSL "https://raw.githubusercontent.com/InfiniData-Lab/qec-sparse-exploration/$rev/LICENSE" -o "$up/../LICENSE" || exit 1
+out="$(mktemp -d)/comparison"
+MPLBACKEND=Agg python3 scripts/run_experiment.py qec-sivak-embedded --output "$out"
+for file in "$q/results/rl-qec-embedded-20261214/"*.csv "$q/results/rl-qec-embedded-20261214/"*.png "$q/results/rl-qec-embedded-20261214/metrics.json"; do
+  cmp "$file" "$out/${file##*/}" || exit 1
+done
+```
+
+六张表、两幅图和摘要均可从上述输入生成。字体及绘图库版本可能影响图片。另一个例子是 [Bravyi–Kitaev 图 2、3](research/quantum-paper-lab/directions/qec/results/bravyi-kitaev-20261213/curves.png)，归档使用 Matplotlib 3.9.4。换用 3.11.2 时表格和指标相同，但图像字节不同。
+
+## 光学读出
+
+下列三张原图已随附，见[来源和 CC BY 4.0 许可](research/quantum-paper-lab/directions/imaging-readout/THIRD_PARTY.md#论文图和数据来源)。保存位置均相对于 `directions/imaging-readout/results/`。
+
+| 论文 | 原图 | 保存位置 |
+|---|---|---|
+| 图 10 | [2D_rmse.png](https://arxiv.org/html/2509.10756v3/img/2D_rmse.png) | `ensemble-two-parameter-20261210/paper-figure10.png` |
+| 图 11 | [abc_ensemble_rmse.png](https://arxiv.org/html/2509.10756v3/img/abc_ensemble_rmse.png) | `ensemble-optomech-fig11-20261211/paper-fig11.png` |
+| 图 12b | [hmc_vs_nn_times.png](https://arxiv.org/html/2509.10756v3/img/hmc_vs_nn_times.png) | `ensemble-fig12b-20261211/paper-fig12b.png` |
+
+在装有 NumPy、SciPy、Matplotlib、Pillow 和 PyTorch 的 Python 3.11 环境中执行。图 10 和图 11 用归档的网格和预测重算，图 12b 从原图与归档计时数据重新比较。这里不重新训练网络。
+
+```sh
+I=directions/imaging-readout
+python -m unittest discover -s "$I/tests" -p test_ensemble_replay.py
+python "$I/scripts/ensemble_two_parameter_compare.py" --replay
+python "$I/scripts/ensemble_optomech_compare.py" --replay
+python "$I/scripts/ensemble_fig12b_compare.py" "$I/results/ensemble-fig12b-20261211"
+```

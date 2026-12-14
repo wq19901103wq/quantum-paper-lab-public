@@ -1,0 +1,198 @@
+{
+  "selection": {
+    "nominal": {
+      "candidates": [
+        {
+          "index": 0,
+          "parameters": {
+            "depth": 0.8374222996522946,
+            "gain": 2.0194642514404912,
+            "filter_time": 6.091943641245261e-05
+          },
+          "author_reward": 332.72536758341965,
+          "local_reward": 332.72536758341965,
+          "delta": 0.0
+        },
+        {
+          "index": 1,
+          "parameters": {
+            "depth": 0.8542251932932106,
+            "gain": 1.043339505890365,
+            "filter_time": 2.952685919094368e-05
+          },
+          "author_reward": 338.0707013941499,
+          "local_reward": 338.0707013941499,
+          "delta": 0.0
+        },
+        {
+          "index": 2,
+          "parameters": {
+            "depth": 0.7679450697147753,
+            "gain": 1.0395030669584815,
+            "filter_time": 3.076656309060713e-05
+          },
+          "author_reward": 331.5009639741128,
+          "local_reward": 331.5009639741128,
+          "delta": 0.0
+        },
+        {
+          "index": 3,
+          "parameters": {
+            "depth": 0.8406074094732745,
+            "gain": 0.8677949831871836,
+            "filter_time": 2.5788451069750583e-05
+          },
+          "author_reward": 330.5246065433407,
+          "local_reward": 330.5246065433407,
+          "delta": 0.0
+        }
+      ],
+      "author_index": 1,
+      "local_index": 1,
+      "passed": true,
+      "frozen_policy_id": "differentiator_nominal",
+      "held_out": {
+        "author": {
+          "energy_uK": 135.67796662482598,
+          "retention_pct": 91.3
+        },
+        "previous_simulation": {
+          "energy_uK": 135.67796662482598,
+          "retention_pct": 91.3
+        },
+        "delta": {
+          "energy_uK": 0.0,
+          "retention_pct": 0.0
+        }
+      }
+    },
+    "hot_delta12p5": {
+      "candidates": [
+        {
+          "index": 0,
+          "parameters": {
+            "depth": 0.8120068799843885,
+            "gain": 2.0959471068941395,
+            "filter_time": 7.363600769698313e-05
+          },
+          "author_reward": 359.9851114410976,
+          "local_reward": 359.9851114410976,
+          "delta": 0.0
+        },
+        {
+          "index": 1,
+          "parameters": {
+            "depth": 0.849051796781229,
+            "gain": 5.71584451684102,
+            "filter_time": 0.00018482603683420563
+          },
+          "author_reward": 354.44652873729893,
+          "local_reward": 354.44652873729893,
+          "delta": 0.0
+        },
+        {
+          "index": 2,
+          "parameters": {
+            "depth": 0.7317462510312858,
+            "gain": 4.770827715798928,
+            "filter_time": 0.00017960922811202296
+          },
+          "author_reward": 350.944543900124,
+          "local_reward": 350.944543900124,
+          "delta": 0.0
+        },
+        {
+          "index": 3,
+          "parameters": {
+            "depth": 0.8065775135294615,
+            "gain": 3.854534099238796,
+            "filter_time": 0.00014518203149040481
+          },
+          "author_reward": 352.532850390666,
+          "local_reward": 352.532850390666,
+          "delta": 0.0
+        }
+      ],
+      "author_index": 0,
+      "local_index": 0,
+      "passed": true,
+      "frozen_policy_id": "differentiator_hot_delta12p5",
+      "held_out": {
+        "author": {
+          "energy_uK": 219.6696021319834,
+          "retention_pct": 83.39999999999999
+        },
+        "previous_simulation": {
+          "energy_uK": 219.6696021319834,
+          "retention_pct": 83.39999999999999
+        },
+        "delta": {
+          "energy_uK": 0.0,
+          "retention_pct": 0.0
+        }
+      }
+    }
+  },
+  "readout_diagnostic": {
+    "settings": {
+      "nominal": {
+        "axial_uK": 440.0,
+        "radial_uK": 60.0,
+        "detuning_MHz": 25.0,
+        "window_us": 27.3,
+        "efficiency": 0.125,
+        "count_min": 4.444539028202595,
+        "count_max": 33,
+        "divisor": 28.555460971797405
+      },
+      "hot_delta12p5": {
+        "axial_uK": 800.0,
+        "radial_uK": 60.0,
+        "detuning_MHz": 12.5,
+        "window_us": 27.3,
+        "efficiency": 0.125,
+        "count_min": 0.8572848462291163,
+        "count_max": 33,
+        "divisor": 32.14271515377089
+      }
+    },
+    "seed": 330001,
+    "source": "nominal trajectory, steps 8-14 (one-based)",
+    "counts": [
+      28,
+      18,
+      46,
+      31,
+      34,
+      39,
+      26
+    ],
+    "reset_filter_on_same_seven_bins": {
+      "nominal": {
+        "centered_counts": [
+          0.32490214376373705,
+          -0.025293568708788905,
+          0.9552544262142837,
+          0.42996085750549484,
+          0.5350195712472525,
+          0.7101174274835154,
+          0.2548630012692319
+        ],
+        "requested_depth_fraction": 1.0
+      },
+      "hot_delta12p5": {
+        "centered_counts": [
+          0.3444437572843494,
+          0.033331271853048516,
+          0.9044462310606911,
+          0.43777750291373974,
+          0.5311112485431302,
+          0.6866674912587805,
+          0.28222126019808924
+        ],
+        "requested_depth_fraction": 1.0
+      }
+    },
+    "hot_minus_nominal_requested_depth_fraction": 0.0
+  }
+}

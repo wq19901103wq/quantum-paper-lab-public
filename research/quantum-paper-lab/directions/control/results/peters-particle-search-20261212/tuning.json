@@ -1,0 +1,162 @@
+{
+ "selected": {
+  "nominal": {
+   "particle": {
+    "parameters": {
+     "scenario": "nominal",
+     "particles": 512,
+     "substeps": 64,
+     "filter_seed": 41026,
+     "phase": 1.1908281243097891,
+     "gain": 0.5252448262679728,
+     "depth": 0.8409991756803699,
+     "energy_floor": 0.0002072067758930991
+    },
+    "validation_reward": 369.57391255065824,
+    "search": 2,
+    "search_rewards": [
+     367.4026578391937,
+     363.87857237180253,
+     369.57391255065824,
+     366.7524851682841
+    ],
+    "search_parameters": [
+     {
+      "scenario": "nominal",
+      "particles": 512,
+      "substeps": 64,
+      "filter_seed": 41026,
+      "phase": 1.3386057579324997,
+      "gain": 0.4377644694916403,
+      "depth": 0.7996272826035055,
+      "energy_floor": 0.0032447900285322564
+     },
+     {
+      "scenario": "nominal",
+      "particles": 512,
+      "substeps": 64,
+      "filter_seed": 41026,
+      "phase": 1.0532201675788833,
+      "gain": 0.4014885556495736,
+      "depth": 0.6899701263816409,
+      "energy_floor": 0.0027247841398213074
+     },
+     {
+      "scenario": "nominal",
+      "particles": 512,
+      "substeps": 64,
+      "filter_seed": 41026,
+      "phase": 1.1908281243097891,
+      "gain": 0.5252448262679728,
+      "depth": 0.8409991756803699,
+      "energy_floor": 0.0002072067758930991
+     },
+     {
+      "scenario": "nominal",
+      "particles": 512,
+      "substeps": 64,
+      "filter_seed": 41026,
+      "phase": 1.089689818234243,
+      "gain": 0.38205040401385837,
+      "depth": 0.8499192313662802,
+      "energy_floor": 0.0005253115608840724
+     }
+    ]
+   }
+  },
+  "hot_delta12p5": {
+   "particle": {
+    "parameters": {
+     "scenario": "hot_delta12p5",
+     "particles": 512,
+     "substeps": 64,
+     "filter_seed": 41026,
+     "phase": 1.144169023075685,
+     "gain": 0.3851233487944453,
+     "depth": 0.8787087755741014,
+     "energy_floor": 0.0013904564135513334
+    },
+    "validation_reward": 405.9694220315844,
+    "search": 1,
+    "search_rewards": [
+     402.63791198908183,
+     405.9694220315844,
+     397.6701942547244,
+     404.13366790896214
+    ],
+    "search_parameters": [
+     {
+      "scenario": "hot_delta12p5",
+      "particles": 512,
+      "substeps": 64,
+      "filter_seed": 41026,
+      "phase": 1.6591367616422676,
+      "gain": 0.5183226407631314,
+      "depth": 0.9749862980781485,
+      "energy_floor": 0.0007345855633829835
+     },
+     {
+      "scenario": "hot_delta12p5",
+      "particles": 512,
+      "substeps": 64,
+      "filter_seed": 41026,
+      "phase": 1.144169023075685,
+      "gain": 0.3851233487944453,
+      "depth": 0.8787087755741014,
+      "energy_floor": 0.0013904564135513334
+     },
+     {
+      "scenario": "hot_delta12p5",
+      "particles": 512,
+      "substeps": 64,
+      "filter_seed": 41026,
+      "phase": 1.1977020425554956,
+      "gain": 0.570643639478277,
+      "depth": 0.95668035674773,
+      "energy_floor": 0.00022181710457925706
+     },
+     {
+      "scenario": "hot_delta12p5",
+      "particles": 512,
+      "substeps": 64,
+      "filter_seed": 41026,
+      "phase": 1.2521666507551057,
+      "gain": 0.3896336812036283,
+      "depth": 0.8560727864179589,
+      "energy_floor": 0.0004676585855546728
+     }
+    ]
+   }
+  }
+ },
+ "noise_model": "domokos-corrected-v5",
+ "objective": "mean total episode reward",
+ "stages": [
+  {
+   "name": "coarse",
+   "seed_start": 320001,
+   "episodes": 24
+  },
+  {
+   "name": "refined",
+   "seed_start": 325001,
+   "episodes": 64
+  },
+  {
+   "name": "validation",
+   "seed_start": 330001,
+   "episodes": 256
+  }
+ ],
+ "searches": 4,
+ "candidates": {
+  "coarse": 256,
+  "refined": 208,
+  "refinement_widths": [
+   0.06,
+   0.03,
+   0.015
+  ],
+  "validation": 12
+ }
+}

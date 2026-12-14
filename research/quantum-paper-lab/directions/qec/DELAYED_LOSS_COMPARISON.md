@@ -119,7 +119,7 @@ delay=0 时两种方式重合，没有额外等待收益。delay=1/2 时，等�
 
 ## 一条实际中间轨迹
 
-取seed 101 轨迹（公开版未附）中第一条改变预测的记录：shot 39（0 起），delay=2，最终 detector 为 `[0,0,0,0,0,0,1,0,1,1]`，标签为 1。这个例子只解释信息到达，不用于效果估计。
+取[seed 101 轨迹](results/delayed-loss-20261101/trace-101.jsonl)中第一条改变预测的记录：shot 39（0 起），delay=2，最终 detector 为 `[0,0,0,0,0,0,1,0,1,1]`，标签为 1。这个例子只解释信息到达，不用于效果估计。
 
 | tick | 已收到 detector 数 | herald | 最终逻辑翻转概率 | 暂定预测及提交 |
 | ---: | ---: | ---: | ---: | --- |
@@ -134,7 +134,7 @@ delay=0 时两种方式重合，没有额外等待收益。delay=1/2 时，等�
 
 ## 实际成本与完成情况
 
-Python 3.12.13，macOS 26.4.1 ARM，CPU；Clifft 0.7.0、Stim 1.16.0、NumPy 1.26.4。独立环境 `.deps/loss-env` 的完整包版本见 environment.txt（公开版未附）。
+Python 3.12.13，macOS 26.4.1 ARM，CPU；Clifft 0.7.0、Stim 1.16.0、NumPy 1.26.4。独立环境 `.deps/loss-env` 的完整包版本见 [environment.txt](results/delayed-loss-20261101/environment.txt)。
 
 | 项目 | 本次测量 |
 | --- | ---: |
@@ -150,7 +150,7 @@ Python 3.12.13，macOS 26.4.1 ARM，CPU；Clifft 0.7.0、Stim 1.16.0、NumPy 1.2
 
 六项测试已通过，覆盖三种隐藏历史的 Clifft/条件 Stim 联合分布、未知丢失时刻与未来 detector 边缘化、未来信息不可提前使用，以及提交截止与已提交值保持。见[测试摘要](results/delayed-loss-20261101/test-summary.md)，摘要从已完成工具输出整理，不是原始 pytest 日志。
 
-正式模拟的 `run.json` 为 `status=passed`，日志含 `stage=complete`，指标与样本文件齐全。外层 `/usr/bin/time -l` 因沙箱拒绝 `sysctl kern.clockrate` 返回 1；独立子进程退出码未单独捕获，不能补写成 0。原始日志保留，原因另见执行说明（公开版未附），没有因此重跑或修改原始指标。
+正式模拟的 `run.json` 为 `status=passed`，日志含 `stage=complete`，指标与样本文件齐全。外层 `/usr/bin/time -l` 因沙箱拒绝 `sysctl kern.clockrate` 返回 1；独立子进程退出码未单独捕获，不能补写成 0。原始日志保留，原因另见[执行说明](results/delayed-loss-20261101/execution-notes.json)，没有因此重跑或修改原始指标。
 
 ## 数据入口与复跑
 

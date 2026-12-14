@@ -1,0 +1,36 @@
+{
+  "comparison_to": "measurement-bhm-u0-full-20261102",
+  "settings_changes": {
+    "physical.gamma_time": {
+      "old": 1.2,
+      "new": 0.6
+    }
+  },
+  "initialization": "fresh seed42, not warm-started from the old long-horizon policy",
+  "resume": "completed 20-update timing segment, resumed same optimizer and training key to original 20000-update budget",
+  "timing_segment": "benchmark20; evaluation from update20 is not a final result",
+  "selection": "final update20000 checkpoint; 1000 trajectories; no trajectory postselection",
+  "source": "CPL publisher-hosted main text and supplement dated 2026-10-16",
+  "paper_pdf_sha256": "9376622b3898716ecb322f624c559da07b5c900ca21850520666de44954be517",
+  "code_sha256": {
+    "measurement_feedback.py": "e3243fe1da3e1195fc9e672ef0f3890d4f5a830788c82b99cf00b85ae6f1dba8",
+    "measurement_ppo.py": "b32c40b27aa8b84f4150dc595534cf8090561959054556fbebeb44c20934adce",
+    "run_measurement_feedback.py": "f79b81f8a508e17be07410ce79430526d0d3cd2a24da1ab1d9ec30834c7a7113"
+  },
+  "unresolved": [
+    "ensemble=32 meaning",
+    "action mean tanh versus sampled-action tanh",
+    "first measurement weights",
+    "BHM initial defect mixture",
+    "GHZ dt and independent training parameters",
+    "author checkpoint selection"
+  ],
+  "boundary_assessment": {
+    "status": "open chain supported by CPL Fig.2 caption, inferred rather than explicitly stated",
+    "paper_U0_ground_energy_rounded": -6.47,
+    "open_chain_ground_energy": -6.47213595499958,
+    "standard_periodic_chain_ground_energy": -8.0,
+    "record": "../measurement-bhm-u0-cpl06-20261103/boundary-check.json",
+    "training_settings_changed": false
+  }
+}

@@ -1,0 +1,320 @@
+{
+  "paper_reproduced": false,
+  "train_shots": 573440000,
+  "pilot_shots": 1146880,
+  "eval_shots": 66322432,
+  "reused_eval_shots": 17432576,
+  "extra_floor_shots": 46137344,
+  "shared_floors": true,
+  "endpoints": {
+    "-1": {
+      "close": 3,
+      "outside": 2,
+      "low_count": 2
+    },
+    "0": {
+      "close": 2,
+      "outside": 5,
+      "low_count": 0
+    },
+    "500": {
+      "close": 2,
+      "outside": 4,
+      "low_count": 1
+    }
+  },
+  "crossings": {
+    "physical_0": {
+      "points": {
+        "3": 35,
+        "5": 38,
+        "7": 36,
+        "9": 21,
+        "11": 15,
+        "13": 13,
+        "15": 11
+      },
+      "paper": 0.00179,
+      "delta": 6.834297489038943e-05,
+      "relative": 0.03818043289965889,
+      "within_5pct": true,
+      "interval": [
+        0.00079773496571691,
+        0.002498313245169782
+      ],
+      "adjacent": {
+        "3-5": [
+          0.0016130133540743496
+        ],
+        "5-7": [
+          0.0019591653765785697
+        ],
+        "7-9": [
+          0.0019043043655029674
+        ],
+        "9-11": [
+          0.001816271584511479
+        ],
+        "11-13": [
+          0.002004657653208337
+        ],
+        "13-15": [
+          0.0018576304511563264
+        ]
+      },
+      "min_dispersion_at": 0.0018583429748903894,
+      "boundary": false,
+      "adjacent_pairs_crossing": 6,
+      "estimate": 0.0018583429748903894
+    },
+    "physical_50": {
+      "points": {
+        "3": 30,
+        "5": 33,
+        "7": 31,
+        "9": 16,
+        "11": 10,
+        "13": 8,
+        "15": 6
+      },
+      "paper": 0.00179,
+      "delta": null,
+      "relative": null,
+      "within_5pct": null,
+      "interval": [
+        0.00079773496571691,
+        0.0013219226603509192
+      ],
+      "adjacent": {
+        "3-5": [],
+        "5-7": [],
+        "7-9": [],
+        "9-11": [],
+        "11-13": [],
+        "13-15": []
+      },
+      "min_dispersion_at": 0.0013219226603509192,
+      "boundary": true,
+      "adjacent_pairs_crossing": 0,
+      "estimate": null,
+      "reason": "no_interior_crossing"
+    },
+    "plain_x_0": {
+      "points": {
+        "3": 35,
+        "5": 38,
+        "7": 36,
+        "9": 21,
+        "11": 15,
+        "13": 13,
+        "15": 11
+      },
+      "paper": 0.00179,
+      "delta": 0.0008988893869964045,
+      "relative": 0.5021728418974327,
+      "within_5pct": false,
+      "interval": [
+        0.0011824121525597748,
+        0.0036938258802599946
+      ],
+      "adjacent": {
+        "3-5": [
+          0.0022682856453090866
+        ],
+        "5-7": [
+          0.0028101601015640947
+        ],
+        "7-9": [
+          0.0027895353743784264
+        ],
+        "9-11": [
+          0.0026545210954938402
+        ],
+        "11-13": [
+          0.0029388539631906925
+        ],
+        "13-15": [
+          0.0027257941813641075
+        ]
+      },
+      "min_dispersion_at": 0.0026888893869964044,
+      "boundary": false,
+      "adjacent_pairs_crossing": 6,
+      "estimate": 0.0026888893869964044
+    },
+    "plain_x_50": {
+      "points": {
+        "3": 30,
+        "5": 33,
+        "7": 31,
+        "9": 16,
+        "11": 10,
+        "13": 8,
+        "15": 6
+      },
+      "paper": 0.00179,
+      "delta": null,
+      "relative": null,
+      "within_5pct": null,
+      "interval": [
+        0.0011824121525597748,
+        0.0019643793003169094
+      ],
+      "adjacent": {
+        "3-5": [],
+        "5-7": [],
+        "7-9": [],
+        "9-11": [],
+        "11-13": [],
+        "13-15": []
+      },
+      "min_dispersion_at": 0.0019643793003169094,
+      "boundary": true,
+      "adjacent_pairs_crossing": 0,
+      "estimate": null,
+      "reason": "no_interior_crossing"
+    }
+  },
+  "slopes": [
+    {
+      "P": 30,
+      "axis": "caption",
+      "d": "all",
+      "n": 126,
+      "red": 1.3571618568488522,
+      "slope": 0.8066951433415668,
+      "delta": -0.5504667135072854,
+      "relative": -0.4056013737266352,
+      "within_10pct": false,
+      "excluded": "",
+      "distances": [
+        3,
+        5,
+        7,
+        9
+      ],
+      "matched_n": null,
+      "matched_paper": null,
+      "matched_delta": null
+    },
+    {
+      "P": 30,
+      "axis": "reciprocal",
+      "d": "all",
+      "n": 126,
+      "red": 1.3571618568488522,
+      "slope": 1.3367922136275348,
+      "delta": -0.0203696432213174,
+      "relative": -0.015009000671897033,
+      "within_10pct": true,
+      "excluded": "",
+      "distances": [
+        3,
+        5,
+        7,
+        9
+      ],
+      "matched_n": 163,
+      "matched_paper": 1.3635460388689762,
+      "matched_delta": -0.02675382524144143
+    }
+  ],
+  "extra_slopes": [
+    {
+      "P": 30,
+      "axis": "caption",
+      "d": "all",
+      "n": 126,
+      "red": 1.3571618568488522,
+      "slope": 0.8066951433415668,
+      "delta": -0.5504667135072854,
+      "relative": -0.4056013737266352,
+      "within_10pct": false,
+      "excluded": "",
+      "distances": [
+        3,
+        5,
+        7,
+        9
+      ],
+      "matched_n": null,
+      "matched_paper": null,
+      "matched_delta": null
+    },
+    {
+      "P": 30,
+      "axis": "reciprocal",
+      "d": "all",
+      "n": 126,
+      "red": 1.3571618568488522,
+      "slope": 1.3367922136275348,
+      "delta": -0.0203696432213174,
+      "relative": -0.015009000671897033,
+      "within_10pct": true,
+      "excluded": "",
+      "distances": [
+        3,
+        5,
+        7,
+        9
+      ],
+      "matched_n": 163,
+      "matched_paper": 1.3635460388689762,
+      "matched_delta": -0.02675382524144143
+    }
+  ],
+  "extra_final_shots": 46137344,
+  "window": {
+    "extra_shots": 46006272,
+    "slopes": [
+      {
+        "P": 30,
+        "axis": "caption",
+        "d": "all",
+        "n": 71,
+        "red": 1.3571618568488522,
+        "slope": 0.8147705665357384,
+        "delta": -0.5423912903131137,
+        "relative": -0.3996511452012611,
+        "within_10pct": false,
+        "excluded": "",
+        "distances": [
+          3,
+          5,
+          7,
+          9,
+          11,
+          13,
+          15
+        ],
+        "matched_n": null,
+        "matched_paper": null,
+        "matched_delta": null
+      },
+      {
+        "P": 30,
+        "axis": "reciprocal",
+        "d": "all",
+        "n": 71,
+        "red": 1.3571618568488522,
+        "slope": 1.3358344253868708,
+        "delta": -0.02132743146198135,
+        "relative": -0.015714729495493462,
+        "within_10pct": true,
+        "excluded": "",
+        "distances": [
+          3,
+          5,
+          7,
+          9,
+          11,
+          13,
+          15
+        ],
+        "matched_n": 279,
+        "matched_paper": 1.3194143217688032,
+        "matched_delta": 0.01642010361806756
+      }
+    ]
+  }
+}

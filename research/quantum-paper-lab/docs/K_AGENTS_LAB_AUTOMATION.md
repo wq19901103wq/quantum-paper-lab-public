@@ -4,7 +4,7 @@
 
 Shuxiang Cao、Zijian Zhang 等，**Automating quantum computing laboratory experiments with an agent-based AI framework**，Patterns **6(10), 101372 (2025)**，2025-09-23 在线发表，卷期日期 2025-10-10，DOI [10.1016/j.patter.2025.101372](https://doi.org/10.1016/j.patter.2025.101372)。预印本 [arXiv:2412.07978](https://arxiv.org/abs/2412.07978) 使用过 *Agents for self-driving laboratories applied to quantum computing* 的标题；本页采用正式版，未逐版比较。
 
-更新日期：2026-11-05。已读正式正文、补充 Document S1 的 Notes 1–3，以及 k_agents/LeeQ 的论文归档提交中部分执行与基准代码。Notes 4–6 的完整日志及硬件细节未系统阅读。已沿作者代码完成四类合成输入生成，并选定固定版 GPT-4o 替代主模型；账户访问尚未确认，模型判断未执行，accuracy 未取得。批次结果、Fig. 3 数字、拟合异常与模型选型见[合成任务实验](../directions/control/K_AGENTS_SYNTHETIC_COMPARISON.md)。
+更新日期：2026-11-05。已读正式正文、补充 Document S1 的 Notes 1–3，以及 k_agents/LeeQ 的论文归档提交中部分执行与基准代码。Notes 4–6 的完整日志及硬件细节未系统阅读。已沿作者代码完成四类合成输入生成，并选定固定版 GPT-4o 替代主模型；模型判断未执行，accuracy 未取得。批次结果、Fig. 3 数字、拟合异常与模型选型见[合成任务实验](../directions/control/K_AGENTS_SYNTHETIC_COMPARISON.md)。
 
 ![一句实验要求怎样变成后续实验决定？ 给出实验任务，从自然语言目标定位可用实验类 → 专家流程选择步骤，根据上下文安排测量、拟合或下一阶段 → 执行实验代码，产生数据、图像与拟合结果 → 解释结果，结合判断和停止条件，决定后续操作。](assets/guide-k-agents-lab-automation.svg)
 
@@ -70,7 +70,7 @@ LeeQ 论文版 `benchmark/exp_recall/embedding_search_benchmarking.py` 设置 te
 
 进一步的[课题筛选](AUTONOMOUS_EXPERIMENTS_FEASIBILITY.md#预算与源码差异)确认：`run_all.sh` 也使用每配置 20 次，即每模型 160 个配置索引，原文则是四类合计 800 个案例；zero/few-shot 分别实例化实验，不能推定图像逐像素相同。所读树未见完整原始 `result/*.json`，汇总 Notebook 的缓存输出不能替代完整预算结果。多项依赖未锁定，Llama 对照仍通过 Replicate 调用文本与视觉模型，尚无已验证的全本地路径。
 
-本项目不要求硬件复现。可对齐的非硬件任务包括指令翻译 AST 基准与合成图判断；本次仅启动后者，已按每类每标签 100 个索引生成并保留两个分支，未执行模型判断。作者使用的 `chatgpt-4o-latest` 已退役，本批选定 OpenAI 官方 `gpt-4o-2024-11-20`，保留重建依赖中 GPT-4o mini 的 JSON 修复分工并固定版本。账户最近探测仍为认证失败，选型不能当成已可调用；模型期限及差异见[接口说明](../directions/control/K_AGENTS_SYNTHETIC_COMPARISON.md#替代模型与接口条件)。更换模型后只能报告同任务替换模型实验。没有确认与全部设备演示一一对应的端到端仿真目标。
+本项目不要求硬件复现。可对齐的非硬件任务包括指令翻译 AST 基准与合成图判断；本次仅启动后者，已按每类每标签 100 个索引生成并保留两个分支，未执行模型判断。作者使用的 `chatgpt-4o-latest` 已退役，本批选定 OpenAI 官方 `gpt-4o-2024-11-20`，保留重建依赖中 GPT-4o mini 的 JSON 修复分工并固定版本。模型期限及差异见[接口说明](../directions/control/K_AGENTS_SYNTHETIC_COMPARISON.md#替代模型与接口条件)。更换模型后只能报告同任务替换模型实验。没有确认与全部设备演示一一对应的端到端仿真目标。
 
 沿已有输入进一步确认，共振生成标签与拟合失败提示的冲突只进入 Fitting/Combined，Visual 不接收该失败提示；尚未证明标签错误或实际准确率受损。作者评分始终比较文件名标签与最终汇总的 `success`，分母是实际加载行数，整条方法缺失不会自动补错。因此保留原标签与全部输入，并将完成数、缺失及异常子集单列。具体规则和影响范围见[实验报告](../directions/control/K_AGENTS_SYNTHETIC_COMPARISON.md#作者评分如何处理标签和缺失)。[S4，`Inspection_benchmark_summary.ipynb` cells 0、3、5、7、8；`inspection/experiments.py`]
 

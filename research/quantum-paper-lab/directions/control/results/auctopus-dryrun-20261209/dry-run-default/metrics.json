@@ -1,0 +1,13 @@
+{
+  "scenario": "revision-then-win (default)",
+  "stages_done": ["proposals", "theory", "verify", "verify-review", "lab", "figures", "reviewers", "deliver"],
+  "exit_code": 0,
+  "journal_lines": 51,
+  "journal_mechanisms": {
+    "batch_rejected_redirected": "01-fresh none-selected -> 02-revision selected proposer-1",
+    "verify_revise_loop": "verify-review REVISE -> verify-review-fix1",
+    "design_before_acquisition": "lab-packet review ACCEPT -> SAFETY APPROVE -> packet sent -> run1 done",
+    "decision_log": "decisions-journal.md with timestamps"
+  },
+  "paper_reproduced": false
+}

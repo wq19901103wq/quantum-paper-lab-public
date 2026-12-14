@@ -1,0 +1,79 @@
+{
+  "status": "passed",
+  "exit_code": 0,
+  "scope": "Figure 12b inference time on CPU, digitized paper reference and all nine batch sizes measured with the three published inference functions.",
+  "paper_reproduced": false,
+  "paper": "https://arxiv.org/html/2509.10756v3#S4.F12",
+  "published_doi": "10.1088/1361-6455/aeb055",
+  "paper_figure_url": "https://arxiv.org/html/2509.10756v3/img/hmc_vs_nn_times.png",
+  "source": "https://github.com/amanuelanteneh/ensemble-param-est/blob/b1affcb7c6033c2c6a18d5e772130c730afae471/plots.ipynb",
+  "source_commit": "b1affcb7c6033c2c6a18d5e772130c730afae471",
+  "model_archive": "https://doi.org/10.5281/zenodo.17014659",
+  "test_archive": "https://doi.org/10.5281/zenodo.8305509",
+  "test": "Simulated resonant two-level emitter at Delta/gamma=0, Omega/gamma=1. Use X_test[0, :n] at n=1,...,9 on all methods and all repeats. Each trajectory contains 48 waiting times.",
+  "methods": {
+    "int8": "Clean trained ten-member ensemble, MLflow run 4c31804a77724d85aa3c2d95c1d3db82. Dynamic INT8 for linear layers on CPU using QNNPACK with four PyTorch threads. One batched forward computes means and variances. No retraining.",
+    "abc": "For each input draw 100000 of 320000 simulated optomechanical training-library candidates without replacement. Compare a 16-bin waiting-time histogram to the candidate histograms made from 80 intervals using NumPy add.at. Return matching parameter values at L2 distance <=9. The staged library is the author split reconstructed with seed 42, as recorded in ../ensemble-optomech-fig11-20261211/labels.json. No estimation accuracy is measured.",
+    "nuts": "PyMC nutpie NUTS, the HMC series in the original figure. For each trajectory build a new model with a uniform Delta/gamma prior on [0,2.1] and the author's waiting-time likelihood. Four cores, four chains, each with 1000 tuning and 1000 retained samples, target acceptance 0.90. Include model construction, compilation, sampling and posterior packaging in the timed function."
+  },
+  "conditions": {
+    "local_cpu": "Apple M6, 12 cores, 32 GB, macOS 27.2.1 arm64",
+    "paper_cpu": "AMD Ryzen 9 3900X 12-core",
+    "repeats_per_method_per_batch": 20,
+    "selection": "Arithmetic mean of all 20 full batch calls, including first calls. Section IV and notebook use 20 repeats. Figure caption states 10. The Bayes/INT8 ratios use a ratio of arithmetic means. No curve fitting or imputation.",
+    "method_order": [
+      "int8",
+      "abc",
+      "nuts"
+    ],
+    "timer": "One process per method. Use timeit(number=1) once per complete batch, repeated 20 times rather than timing one block of 20 calls, to retain individual observations. Setup, building the ABC library, loading the network and its quantization are outside the timer. No explicit warm-up or random seed. Start the formal run with fresh PyTensor/Numba cache directories, reuse those directories for later calls. Collect old model graphs between NUTS batches outside the timer. Notebook cell 51 sets BLAS linker flags for the author's system; this run uses the installed local BLAS configuration.",
+    "interpretation": "This is the timing workload of Figure 12b, with ABC matching two-level inputs against an optomechanical bank. It does not compare the three methods at equal estimation accuracy. The original hardware, quantization backend, cache history and exact software build could affect the contrast. The paper supplies an aggregate plot, not per-repeat timings.",
+    "quantization_backend_note": "PyTorch QNNPACK logged that the qlinear_dynamic operator ignores reduce_range when true. This measurement reports the inference cost of the local CPU backend."
+  },
+  "command": [
+    "From the project root, stage the author checkpoints, split and test arrays in tmp/research-all as in the previous Anteneh runs. Use a fresh output directory for a new measurement.",
+    "Use Python 3.11 and the package versions and environment variables in int8-environment.json, abc-environment.json and nuts-environment.json. Substitute local paths for the compiler and cache directories.",
+    "Set D=research/quantum-paper-lab/directions/imaging-readout and OUT to the result directory. Run python $D/scripts/ensemble_fig12b_timing.py --method int8 --output $OUT, then the same command with abc and nuts in that order.",
+    "Place the pinned original image at $OUT/paper-fig12b.png. Run python $D/scripts/ensemble_fig12b_compare.py $OUT."
+  ],
+  "files": {
+    "raw_batch_wall_clock": [
+      "int8-times.jsonl",
+      "abc-times.jsonl",
+      "nuts-times.jsonl"
+    ],
+    "environment": [
+      "int8-environment.json",
+      "abc-environment.json",
+      "nuts-environment.json"
+    ],
+    "paper_figure": "paper-fig12b.png",
+    "point_comparison": "points.csv",
+    "summary_and_dispersion": "metrics.json",
+    "overlay": "comparison.png"
+  },
+  "batch_calls": {
+    "int8": 180,
+    "abc": 180,
+    "nuts": 180
+  },
+  "trajectory_evaluations": {
+    "int8": 900,
+    "abc": 900,
+    "nuts": 900
+  },
+  "nuts_retained_samples": 3600000,
+  "nuts_tuning_steps": 3600000,
+  "sha256": {
+    "abc-environment.json": "abbaf54d3231c54afa9db49a432281f9ec5dddb3c99cf42ceaa55df2bf66a9e0",
+    "abc-times.jsonl": "ec7c89809c2345cf134d97aaa7e9c21b4baec5a974c0dc64f3ba7ed182dad2c6",
+    "comparison.png": "9f146dc9426f8d3ce7506ce56e5a3d325850e7d4f6ae50c1cf86f0d6a44eb639",
+    "int8-environment.json": "3f9002fb8cccc8d5bead52888125f0415885075bba2ceecb4a22e525072df7c1",
+    "int8-times.jsonl": "1ccde2667cbf373052fd45255bb47b4638ea174edf679eaab6fbe9ae9a2b2dad",
+    "metrics.json": "79b22eefe0ed49eab9c577c6c3c2a0d1fe39ce90523580feac63cebd9bd078b5",
+    "nuts-environment.json": "00a1ebc538a35fa29cdd1f4c0546cefdf95f3c9aa063c7d63fb43516337c9bfd",
+    "nuts-times.jsonl": "0e7a9042823a01413dcc219f05164e74a3a46710b6d31ee9033cc46964a88f46",
+    "paper-fig12b.png": "20fade1724cefb7f375b1125e14e6b51edc7a305a8b9ae36a087ae4a94d3b339",
+    "points.csv": "20a16f075ffd641eff3c2fb3b8fd0159b05135ae14ed215f87dc8135248bb80d"
+  }
+}

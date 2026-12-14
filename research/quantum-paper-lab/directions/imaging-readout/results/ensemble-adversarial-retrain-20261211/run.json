@@ -1,0 +1,120 @@
+{
+  "status": "passed",
+  "training_performed": true,
+  "paper_reproduced": false,
+  "scope": "Fig. 6: independent adversarial ensemble training, independently retrained clean single on identical jittered test trajectories",
+  "paper_version": "https://arxiv.org/html/2509.10756v3#S3.F6",
+  "figure_url": "https://arxiv.org/html/2509.10756v3/img/adv_ensemble.png",
+  "source_url": "https://github.com/amanuelanteneh/ensemble-param-est",
+  "source_commit": "b1affcb7c6033c2c6a18d5e772130c730afae471",
+  "model_archive": "https://doi.org/10.5281/zenodo.17014659",
+  "test_archive": "https://doi.org/10.5281/zenodo.8305509",
+  "source_sha256": {
+    "ml/models.py": "d5e856561f82a43ff36cb05b9fe34cdc46cd11128cb4b8366dc584f73de77ac8",
+    "ml/layers.py": "62b9c9d3f40a36387a18af7d6bada0525995df397a2acfd0f1ad110d6a7ac1b8",
+    "ml/train.py": "15b27c69750bcd7a2dc52093c025006b3ccb7ab6d0f10021686e2c428c6ec88c",
+    "ml/data.py": "7f118ec25c6b70f57e1707a555ee4f65b15d6fe031d633f9670da026a7a1c0ad",
+    "ml/loss.py": "1ddf09797c43578200cc83af7318527acb6a3a035e46cab5b938ec784674dbc5",
+    "ensemble_train.ipynb": "4b14ae91d205f50b8aeff9568528edef75a9aa9a3d55556d7e3d571124b2825e",
+    "plots.ipynb": "a697050572b17ad04469c8b186e10a7c475f59f069398588b1aba55fbf94310e"
+  },
+  "single_author_model": "41deef9190004730a66ed520c7e72926",
+  "ensemble_author_model": "2b395482675d4ea98c8817b2037db293",
+  "physics": "TLS H=delta*sigma_dag*sigma+omega*(sigma+sigma_dag), L=sigma, gamma=omega=1",
+  "train": 32000,
+  "validation": 8000,
+  "test_shape": [
+    40,
+    10000,
+    48
+  ],
+  "train_delta": [
+    0,
+    5
+  ],
+  "test_delta": [
+    0,
+    2.1
+  ],
+  "epsilon": 1.0,
+  "selection": "Use all ten members at the last logged epoch; use published trial for the single.",
+  "member_seeds": [
+    20261311,
+    20261312,
+    20261313,
+    20261314,
+    20261315,
+    20261316,
+    20261317,
+    20261318,
+    20261319,
+    20261320
+  ],
+  "members": 10,
+  "epochs_each": 146,
+  "batch": 128,
+  "updates": 365000,
+  "clean_search_reused": 236108,
+  "clean_single_run": "ensemble-one-parameter-20261210",
+  "local_precision": "CPU float32, independently initialized; original GPU autocast",
+  "bayes": "Reused analytic noiseless likelihood evaluated on clean (500 grid) and jittered (100 grid) records.",
+  "test_noise": {
+    "sigma": 0.76,
+    "numpy_randomstate_seed": 42,
+    "lower_clip": 0.001
+  },
+  "input_sha256": {
+    "train_data_1D.npy": "e5038d5e60f52b587329b127b753f3a33098f5fb2d0ddbf6adaed67581743d6e",
+    "train_labels_1D.npy": "b5e95f5bfbc742a54fd2fcba5fe2f4e43042efb4cd864e6ba52c50cf7f4104a2",
+    "val_data_1D.npy": "ec18d4a593531376749315c5811b3c90ecf2b1117e6eab5b8bff6d626c026bc5",
+    "val_labels_1D.npy": "5213f8fb59bce4f810f63d0e3a022b0b06a7d0fc4221bfc8d6dfa9b6b97fde3d",
+    "validation-trajectories-1D-delta-nsets-10000.npy": "5b1d1a45876706c53c7a6c0bfceaab147b6f3690de925b6781ffc0b44358eeb4",
+    "validation-deltas-1D-delta-nsets-10000.npy": "69cdb1a970aae6ba92d6ead38564a3e8aa2402405c90bf838d8d8574b90a8c28"
+  },
+  "weights_sha256": {
+    "trial-08": "bcc5bcb785549e5690b295398a41ce634bfa7918ba29bba9e6e65a6cfd3f328a",
+    "member-00": "f7f5fe3ee60f53fcb9b43cc4b2fc7e14d292ce9a5a68e6ce1a3f3a54a9827216",
+    "member-01": "082803122c26fcd832728850b6f8c2e0a8f547bd768ed15a19d204a503e7e330",
+    "member-02": "f96b9b40581357647659e302a1b014a4c4e0fa4207d8de924d259ad11f337f86",
+    "member-03": "71f6cfb3b83fe18bfc8b271f3d84018425178bba0eb9cd1eedd0ea6be4b0e6fb",
+    "member-04": "e1707a657635ebe7ae4fae550cddc3923c2887867974464f5c1df12decfff629",
+    "member-05": "b2fd02981e2d68d093b8f8860d33a1dca1ea8b0045d9fe9c0e2e2624ccff9675",
+    "member-06": "40af864d7cf623765089f887beec5126996945799a4858ada8734e1445d76f6d",
+    "member-07": "c3a09182d65eb4b0e90163582a9a764a0762951e99b3e215dda14c1201003734",
+    "member-08": "7d11df113439fc4e31fafd6f01ed8e896ef47b45148e93f98df7928480f26a1d",
+    "member-09": "74091380a6b446e0587a7ec1d117d5af7d1d70f284e96559d4bb248714713eb0"
+  },
+  "initial_training_probes": "Each member JSON records comparison to native autograd and one Adam step.",
+  "per_model_forward_probe_max": [
+    5.602836608886719e-06,
+    7.748603820800781e-07,
+    7.748603820800781e-07,
+    7.152557373046875e-07,
+    9.5367431640625e-07,
+    6.556510925292969e-07,
+    5.960464477539062e-07,
+    2.384185791015625e-06,
+    9.5367431640625e-07,
+    7.152557373046875e-07,
+    7.748603820800781e-07
+  ],
+  "paper_figure_sha256": "f6f50ba8a5e1eb4bb1c2792d4c5b72cd1b56d251ce51fd1167aeb307f904384c",
+  "training_plan_sha256": "10b0d687b6a27f21b9af8f6a9c6304f97f7460ff90d6cfadb167a42babc71ef4",
+  "kernel_sha256": [
+    "0f4075e0d205cb876bff90ae59671dd8595ee9dc58b16ddf710ee3e79ccec986",
+    "be281111444645f95fc0137e230dfece81c086f450b1bb16e6b56136bfaa20b8"
+  ],
+  "archive_metrics_sha256": "3a2ec1dcba508a96b245ecdff0dc566fe5d10b635c060ea143e123a3225b4e01",
+  "predictions_sha256": "0053dc18365969530a7ff281320e92820bdd621150a5e2c0ad038a52cfae0583",
+  "platform": "macOS-27.2.1-arm64-arm-64bit",
+  "torch": "2.5.1",
+  "numpy": "1.26.4",
+  "command": [
+    "python",
+    "research/quantum-paper-lab/directions/imaging-readout/scripts/ensemble_adversarial_compare.py"
+  ],
+  "commands": [
+    "python research/quantum-paper-lab/directions/imaging-readout/scripts/ensemble_adversarial_retrain.py --workers 5",
+    "python research/quantum-paper-lab/directions/imaging-readout/scripts/ensemble_adversarial_compare.py"
+  ]
+}

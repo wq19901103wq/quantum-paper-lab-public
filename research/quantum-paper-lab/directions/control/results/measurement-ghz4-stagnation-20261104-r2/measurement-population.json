@@ -1,0 +1,52 @@
+{
+  "source": "research/quantum-paper-lab/directions/control/results/measurement-ghz4-cpl06-20261103",
+  "first_step_actions": 1000,
+  "state": "After the archived first Y rotations, before the first nonzero measurement",
+  "method": "Double precision, Gaussian quadrature with 128 and 256 nodes; no Monte Carlo sampling",
+  "source_formula": "CPL supplement 2026-10-16, S3/S4/S5, page 1",
+  "gamma": 0.3,
+  "original_control_interval": 0.2,
+  "rows": [
+    {
+      "measurement_interval": 0.2,
+      "before_mean": 0.9855362549929452,
+      "s4_s5_after_mean": 0.9965736166120022,
+      "mean_population_shift": 0.011037361619057119,
+      "quadrature128_to256_mean_difference": 1.3302703383288872e-10
+    },
+    {
+      "measurement_interval": 0.05,
+      "before_mean": 0.9855362549929452,
+      "s4_s5_after_mean": 0.9910906642170793,
+      "mean_population_shift": 0.005554409224134176,
+      "quadrature128_to256_mean_difference": 3.423927807943983e-13
+    },
+    {
+      "measurement_interval": 0.01,
+      "before_mean": 0.9855362549929452,
+      "s4_s5_after_mean": 0.9860185153797569,
+      "mean_population_shift": 0.00048226038681173643,
+      "quadrature128_to256_mean_difference": 1.1102230246251565e-16
+    },
+    {
+      "measurement_interval": 0.002,
+      "before_mean": 0.9855362549929452,
+      "s4_s5_after_mean": 0.985554101282637,
+      "mean_population_shift": 1.7846289691822558e-05,
+      "quadrature128_to256_mean_difference": 0.0
+    }
+  ],
+  "exact_s3_born_mixture": {
+    "after_mean": 0.985536254992778,
+    "before_mean": 0.9855362549929452,
+    "max_absolute_population_conservation_error": 2.1766399793676783e-10,
+    "quadrature128_to256_mean_difference": 8.626432901337466e-11
+  },
+  "limits": [
+    "This is a one-measurement numerical check, not a new controller or training result.",
+    "The smaller intervals hold the premeasurement state and alpha fixed; total duration is not matched.",
+    "S4/S5 are the published simulation approximation, so this is not an established transcription bug.",
+    "GHZ internal timestep is unknown; this does not quantify its contribution to the paper fidelity gap.",
+    "No core measurement code, saved weights, or primary result was changed."
+  ]
+}

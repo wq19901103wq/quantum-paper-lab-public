@@ -1,0 +1,1322 @@
+{
+  "scope": "ED8a intermediate diagnosis; independent diagnostic samples, not a replacement run",
+  "command": [
+    "scripts/inspect_neutral_atom_rounds.py",
+    "--results",
+    "results/neutral-atom-rounds-20261101",
+    "--output",
+    "results/neutral-atom-rounds-20261101/intermediates"
+  ],
+  "versions": {
+    "stim": "1.16.0",
+    "pymatching": "2.4.0",
+    "numpy": "1.26.4"
+  },
+  "script_sha256": "3e041af98ac78fcdc7fb804351623cc25b04b64e4984909d86d523c731566762",
+  "parent_metrics_sha256": "248b5df0922d13ee0a43380e4bd38a5b570ca2144e5ecd5c5b95626e2634bfd8",
+  "formal_run_reused_shots": 25600000,
+  "new_diagnostic_noisy_shots": 300000,
+  "new_diagnostic_noiseless_shots": 1536,
+  "old_endpoints": [
+    {
+      "distance": 3,
+      "rounds": 1,
+      "shots": 1000000,
+      "logical_errors": 4671,
+      "no_decoder_errors": 44778,
+      "logical_error_probability": 0.004671,
+      "lepr": 0.004670999999999981
+    },
+    {
+      "distance": 5,
+      "rounds": 1,
+      "shots": 1000000,
+      "logical_errors": 1317,
+      "no_decoder_errors": 75138,
+      "logical_error_probability": 0.001317,
+      "lepr": 0.0013170000000000126
+    },
+    {
+      "distance": 7,
+      "rounds": 1,
+      "shots": 1000000,
+      "logical_errors": 423,
+      "no_decoder_errors": 104255,
+      "logical_error_probability": 0.000423,
+      "lepr": 0.0004230000000000067
+    },
+    {
+      "distance": 9,
+      "rounds": 1,
+      "shots": 1000000,
+      "logical_errors": 90,
+      "no_decoder_errors": 131500,
+      "logical_error_probability": 9e-05,
+      "lepr": 8.999999999997899e-05
+    },
+    {
+      "distance": 3,
+      "rounds": 4,
+      "shots": 1000000,
+      "logical_errors": 24759,
+      "no_decoder_errors": 129259,
+      "logical_error_probability": 0.024759,
+      "lepr": 0.006308126482563903
+    },
+    {
+      "distance": 5,
+      "rounds": 4,
+      "shots": 1000000,
+      "logical_errors": 13710,
+      "no_decoder_errors": 207041,
+      "logical_error_probability": 0.01371,
+      "lepr": 0.003463317834978996
+    },
+    {
+      "distance": 7,
+      "rounds": 4,
+      "shots": 1000000,
+      "logical_errors": 6796,
+      "no_decoder_errors": 267741,
+      "logical_error_probability": 0.006796,
+      "lepr": 0.001707729111902867
+    },
+    {
+      "distance": 9,
+      "rounds": 4,
+      "shots": 1000000,
+      "logical_errors": 3373,
+      "no_decoder_errors": 317409,
+      "logical_error_probability": 0.003373,
+      "lepr": 0.0008453916453619037
+    },
+    {
+      "distance": 3,
+      "rounds": 20,
+      "shots": 1000000,
+      "logical_errors": 120963,
+      "no_decoder_errors": 376439,
+      "logical_error_probability": 0.120963,
+      "lepr": 0.006876630671287354
+    },
+    {
+      "distance": 5,
+      "rounds": 20,
+      "shots": 1000000,
+      "logical_errors": 82029,
+      "no_decoder_errors": 459175,
+      "logical_error_probability": 0.082029,
+      "lepr": 0.004459891448591546
+    },
+    {
+      "distance": 7,
+      "rounds": 20,
+      "shots": 1000000,
+      "logical_errors": 50986,
+      "no_decoder_errors": 486687,
+      "logical_error_probability": 0.050986,
+      "lepr": 0.0026816337933793233
+    },
+    {
+      "distance": 9,
+      "rounds": 20,
+      "shots": 1000000,
+      "logical_errors": 31920,
+      "no_decoder_errors": 496117,
+      "logical_error_probability": 0.03192,
+      "lepr": 0.0016465049786531516
+    }
+  ],
+  "diagnostics": [
+    {
+      "distance": 3,
+      "rounds": 1,
+      "shots": 50000,
+      "seed": 2026110501,
+      "active_qubits": 17,
+      "data_qubits": 9,
+      "ancilla_qubits": 8,
+      "stim_qubit_index_extent": 26,
+      "measurements": 17,
+      "detectors": 8,
+      "observables": 1,
+      "gate_locations": {
+        "R": 17,
+        "DEPOLARIZE1": 34,
+        "H": 8,
+        "CX": 24,
+        "DEPOLARIZE2": 24,
+        "M": 17
+      },
+      "data_idle_layers": 0,
+      "raw_dem_mechanisms": 23,
+      "decomposed_dem_mechanisms": 29,
+      "raw_hyperedges": 0,
+      "matching_edges": 23,
+      "matching_nodes": 8,
+      "boundary_edges": 8,
+      "observable_labelled_edges": 4,
+      "single_dem_faults_tested": 23,
+      "single_dem_faults_failed": 0,
+      "graphlike_distance": 3,
+      "independent_native_noise_dem_equal": true,
+      "measurement_map_unchanged": true,
+      "manual_record_xor_equal": true,
+      "noiseless_shots": 256,
+      "noiseless_detector_or_observable_flips": 0,
+      "array_shapes": {
+        "measurements": [
+          50000,
+          17
+        ],
+        "detectors": [
+          50000,
+          8
+        ],
+        "observables": [
+          50000,
+          1
+        ],
+        "predictions": [
+          50000,
+          1
+        ]
+      },
+      "detector_groups": {
+        "initial": {
+          "count": 4,
+          "exact_mean": 0.03842889015478734,
+          "sampled_mean": 0.038945
+        },
+        "final": {
+          "count": 4,
+          "exact_mean": 0.03842889015478734,
+          "sampled_mean": 0.038775000000000004
+        }
+      },
+      "detector_max_abs_standardized_residual": 2.8258273507927543,
+      "exact_uncorrected_probability": 0.044465664519753534,
+      "joint_counts_obs_rows_prediction_columns": [
+        [
+          47817,
+          108
+        ],
+        [
+          123,
+          1952
+        ]
+      ],
+      "counts": {
+        "shots": 50000,
+        "errors": 231,
+        "uncorrected": 2075
+      },
+      "lepr": 0.00462,
+      "undecomposed_sensitivity": {
+        "edges": 23,
+        "counts": {
+          "shots": 50000,
+          "errors": 230,
+          "uncorrected": 2075
+        },
+        "lepr": 0.004599999999999999,
+        "changed_predictions": 41,
+        "only_standard_wrong": 21,
+        "only_undecomposed_wrong": 20
+      },
+      "first_failed_shots": [
+        {
+          "index": 26,
+          "detectors": [
+            1,
+            2
+          ],
+          "observable": 1,
+          "prediction": 0
+        },
+        {
+          "index": 154,
+          "detectors": [
+            2,
+            7
+          ],
+          "observable": 0,
+          "prediction": 1
+        },
+        {
+          "index": 409,
+          "detectors": [
+            1,
+            2,
+            6
+          ],
+          "observable": 0,
+          "prediction": 1
+        },
+        {
+          "index": 469,
+          "detectors": [
+            2,
+            3,
+            5
+          ],
+          "observable": 0,
+          "prediction": 1
+        },
+        {
+          "index": 529,
+          "detectors": [
+            3
+          ],
+          "observable": 0,
+          "prediction": 1
+        }
+      ]
+    },
+    {
+      "distance": 5,
+      "rounds": 1,
+      "shots": 50000,
+      "seed": 2026110701,
+      "active_qubits": 49,
+      "data_qubits": 25,
+      "ancilla_qubits": 24,
+      "stim_qubit_index_extent": 64,
+      "measurements": 49,
+      "detectors": 24,
+      "observables": 1,
+      "gate_locations": {
+        "R": 49,
+        "DEPOLARIZE1": 98,
+        "H": 24,
+        "CX": 80,
+        "DEPOLARIZE2": 80,
+        "M": 49
+      },
+      "data_idle_layers": 0,
+      "raw_dem_mechanisms": 77,
+      "decomposed_dem_mechanisms": 87,
+      "raw_hyperedges": 0,
+      "matching_edges": 77,
+      "matching_nodes": 24,
+      "boundary_edges": 12,
+      "observable_labelled_edges": 6,
+      "single_dem_faults_tested": 77,
+      "single_dem_faults_failed": 0,
+      "graphlike_distance": 5,
+      "independent_native_noise_dem_equal": true,
+      "measurement_map_unchanged": true,
+      "manual_record_xor_equal": true,
+      "noiseless_shots": 256,
+      "noiseless_detector_or_observable_flips": 0,
+      "array_shapes": {
+        "measurements": [
+          50000,
+          49
+        ],
+        "detectors": [
+          50000,
+          24
+        ],
+        "observables": [
+          50000,
+          1
+        ],
+        "predictions": [
+          50000,
+          1
+        ]
+      },
+      "detector_groups": {
+        "initial": {
+          "count": 12,
+          "exact_mean": 0.04454432734988156,
+          "sampled_mean": 0.04445166666666667
+        },
+        "final": {
+          "count": 12,
+          "exact_mean": 0.04454432734988153,
+          "sampled_mean": 0.045160000000000006
+        }
+      },
+      "detector_max_abs_standardized_residual": 2.4827633814011523,
+      "exact_uncorrected_probability": 0.0755394791006434,
+      "joint_counts_obs_rows_prediction_columns": [
+        [
+          46169,
+          27
+        ],
+        [
+          37,
+          3767
+        ]
+      ],
+      "counts": {
+        "shots": 50000,
+        "errors": 64,
+        "uncorrected": 3804
+      },
+      "lepr": 0.00128,
+      "undecomposed_sensitivity": {
+        "edges": 77,
+        "counts": {
+          "shots": 50000,
+          "errors": 62,
+          "uncorrected": 3804
+        },
+        "lepr": 0.00124,
+        "changed_predictions": 8,
+        "only_standard_wrong": 5,
+        "only_undecomposed_wrong": 3
+      },
+      "first_failed_shots": [
+        {
+          "index": 1176,
+          "detectors": [
+            0,
+            4,
+            5,
+            6,
+            12
+          ],
+          "observable": 1,
+          "prediction": 0
+        },
+        {
+          "index": 2268,
+          "detectors": [
+            8,
+            9,
+            11,
+            18,
+            20,
+            23
+          ],
+          "observable": 1,
+          "prediction": 0
+        },
+        {
+          "index": 5005,
+          "detectors": [
+            3
+          ],
+          "observable": 1,
+          "prediction": 0
+        },
+        {
+          "index": 5155,
+          "detectors": [
+            6,
+            9,
+            14,
+            15,
+            16,
+            17
+          ],
+          "observable": 1,
+          "prediction": 0
+        },
+        {
+          "index": 5465,
+          "detectors": [
+            7,
+            9,
+            11,
+            15,
+            22
+          ],
+          "observable": 0,
+          "prediction": 1
+        }
+      ]
+    },
+    {
+      "distance": 3,
+      "rounds": 4,
+      "shots": 50000,
+      "seed": 2026110504,
+      "active_qubits": 17,
+      "data_qubits": 9,
+      "ancilla_qubits": 8,
+      "stim_qubit_index_extent": 26,
+      "measurements": 41,
+      "detectors": 32,
+      "observables": 1,
+      "gate_locations": {
+        "R": 41,
+        "DEPOLARIZE1": 109,
+        "H": 32,
+        "CX": 96,
+        "DEPOLARIZE2": 96,
+        "M": 41
+      },
+      "data_idle_layers": 3,
+      "raw_dem_mechanisms": 331,
+      "decomposed_dem_mechanisms": 428,
+      "raw_hyperedges": 181,
+      "matching_edges": 110,
+      "matching_nodes": 32,
+      "boundary_edges": 32,
+      "observable_labelled_edges": 10,
+      "single_dem_faults_tested": 331,
+      "single_dem_faults_failed": 0,
+      "graphlike_distance": 3,
+      "independent_native_noise_dem_equal": true,
+      "measurement_map_unchanged": true,
+      "manual_record_xor_equal": true,
+      "noiseless_shots": 256,
+      "noiseless_detector_or_observable_flips": 0,
+      "array_shapes": {
+        "measurements": [
+          50000,
+          41
+        ],
+        "detectors": [
+          50000,
+          32
+        ],
+        "observables": [
+          50000,
+          1
+        ],
+        "predictions": [
+          50000,
+          1
+        ]
+      },
+      "detector_groups": {
+        "initial": {
+          "count": 4,
+          "exact_mean": 0.0384288901547873,
+          "sampled_mean": 0.0388
+        },
+        "bulk": {
+          "count": 24,
+          "exact_mean": 0.06349171227328164,
+          "sampled_mean": 0.06330583333333334
+        },
+        "final": {
+          "count": 4,
+          "exact_mean": 0.03842889015478734,
+          "sampled_mean": 0.038155
+        }
+      },
+      "detector_max_abs_standardized_residual": 1.716134991961289,
+      "exact_uncorrected_probability": 0.12968661838937096,
+      "joint_counts_obs_rows_prediction_columns": [
+        [
+          43074,
+          533
+        ],
+        [
+          656,
+          5737
+        ]
+      ],
+      "counts": {
+        "shots": 50000,
+        "errors": 1189,
+        "uncorrected": 6393
+      },
+      "lepr": 0.006054070423216987,
+      "undecomposed_sensitivity": {
+        "edges": 150,
+        "counts": {
+          "shots": 50000,
+          "errors": 1445,
+          "uncorrected": 6393
+        },
+        "lepr": 0.007387101318494664,
+        "changed_predictions": 808,
+        "only_standard_wrong": 276,
+        "only_undecomposed_wrong": 532
+      },
+      "first_failed_shots": [
+        {
+          "index": 60,
+          "detectors": [
+            7,
+            10,
+            11,
+            18
+          ],
+          "observable": 1,
+          "prediction": 0
+        },
+        {
+          "index": 76,
+          "detectors": [
+            3
+          ],
+          "observable": 0,
+          "prediction": 1
+        },
+        {
+          "index": 163,
+          "detectors": [
+            10,
+            13,
+            20
+          ],
+          "observable": 1,
+          "prediction": 0
+        },
+        {
+          "index": 165,
+          "detectors": [
+            2,
+            5,
+            6,
+            8,
+            12,
+            16
+          ],
+          "observable": 1,
+          "prediction": 0
+        },
+        {
+          "index": 283,
+          "detectors": [
+            10,
+            21
+          ],
+          "observable": 0,
+          "prediction": 1
+        }
+      ]
+    },
+    {
+      "distance": 5,
+      "rounds": 4,
+      "shots": 50000,
+      "seed": 2026110704,
+      "active_qubits": 49,
+      "data_qubits": 25,
+      "ancilla_qubits": 24,
+      "stim_qubit_index_extent": 64,
+      "measurements": 121,
+      "detectors": 96,
+      "observables": 1,
+      "gate_locations": {
+        "R": 121,
+        "DEPOLARIZE1": 317,
+        "H": 96,
+        "CX": 320,
+        "DEPOLARIZE2": 320,
+        "M": 121
+      },
+      "data_idle_layers": 3,
+      "raw_dem_mechanisms": 1269,
+      "decomposed_dem_mechanisms": 1491,
+      "raw_hyperedges": 817,
+      "matching_edges": 390,
+      "matching_nodes": 96,
+      "boundary_edges": 60,
+      "observable_labelled_edges": 15,
+      "single_dem_faults_tested": 1269,
+      "single_dem_faults_failed": 0,
+      "graphlike_distance": 5,
+      "independent_native_noise_dem_equal": true,
+      "measurement_map_unchanged": true,
+      "manual_record_xor_equal": true,
+      "noiseless_shots": 256,
+      "noiseless_detector_or_observable_flips": 0,
+      "array_shapes": {
+        "measurements": [
+          50000,
+          121
+        ],
+        "detectors": [
+          50000,
+          96
+        ],
+        "observables": [
+          50000,
+          1
+        ],
+        "predictions": [
+          50000,
+          1
+        ]
+      },
+      "detector_groups": {
+        "initial": {
+          "count": 12,
+          "exact_mean": 0.0445443273498815,
+          "sampled_mean": 0.044233333333333326
+        },
+        "bulk": {
+          "count": 72,
+          "exact_mean": 0.07378897947188753,
+          "sampled_mean": 0.07401055555555555
+        },
+        "final": {
+          "count": 12,
+          "exact_mean": 0.04454432734988154,
+          "sampled_mean": 0.04423166666666667
+        }
+      },
+      "detector_max_abs_standardized_residual": 2.641430008975574,
+      "exact_uncorrected_probability": 0.2070698220114558,
+      "joint_counts_obs_rows_prediction_columns": [
+        [
+          39279,
+          318
+        ],
+        [
+          358,
+          10045
+        ]
+      ],
+      "counts": {
+        "shots": 50000,
+        "errors": 676,
+        "uncorrected": 10403
+      },
+      "lepr": 0.0034148240606825396,
+      "undecomposed_sensitivity": {
+        "edges": 452,
+        "counts": {
+          "shots": 50000,
+          "errors": 697,
+          "uncorrected": 10403
+        },
+        "lepr": 0.0035220398413881465,
+        "changed_predictions": 347,
+        "only_standard_wrong": 163,
+        "only_undecomposed_wrong": 184
+      },
+      "first_failed_shots": [
+        {
+          "index": 66,
+          "detectors": [
+            6,
+            10,
+            18,
+            21,
+            25,
+            27,
+            31,
+            38,
+            40,
+            45,
+            50,
+            63,
+            67,
+            68,
+            88,
+            90
+          ],
+          "observable": 0,
+          "prediction": 1
+        },
+        {
+          "index": 116,
+          "detectors": [
+            14,
+            20,
+            21,
+            25,
+            30,
+            31,
+            34,
+            36,
+            44,
+            48,
+            49,
+            68,
+            78
+          ],
+          "observable": 1,
+          "prediction": 0
+        },
+        {
+          "index": 128,
+          "detectors": [
+            2,
+            3,
+            5,
+            14,
+            20,
+            43,
+            48,
+            54,
+            68,
+            77,
+            80
+          ],
+          "observable": 1,
+          "prediction": 0
+        },
+        {
+          "index": 291,
+          "detectors": [
+            14,
+            21,
+            22,
+            25,
+            32,
+            33,
+            39,
+            40,
+            44,
+            45,
+            48,
+            55,
+            56,
+            68,
+            69
+          ],
+          "observable": 0,
+          "prediction": 1
+        },
+        {
+          "index": 339,
+          "detectors": [
+            8,
+            11,
+            42,
+            51,
+            52,
+            65,
+            75,
+            76,
+            80,
+            81,
+            89,
+            91
+          ],
+          "observable": 0,
+          "prediction": 1
+        }
+      ]
+    },
+    {
+      "distance": 3,
+      "rounds": 20,
+      "shots": 50000,
+      "seed": 2026110520,
+      "active_qubits": 17,
+      "data_qubits": 9,
+      "ancilla_qubits": 8,
+      "stim_qubit_index_extent": 26,
+      "measurements": 169,
+      "detectors": 160,
+      "observables": 1,
+      "gate_locations": {
+        "R": 169,
+        "DEPOLARIZE1": 509,
+        "H": 160,
+        "CX": 480,
+        "DEPOLARIZE2": 480,
+        "M": 169
+      },
+      "data_idle_layers": 19,
+      "raw_dem_mechanisms": 2123,
+      "decomposed_dem_mechanisms": 2700,
+      "raw_hyperedges": 1269,
+      "matching_edges": 622,
+      "matching_nodes": 160,
+      "boundary_edges": 160,
+      "observable_labelled_edges": 42,
+      "single_dem_faults_tested": 2123,
+      "single_dem_faults_failed": 0,
+      "graphlike_distance": 3,
+      "independent_native_noise_dem_equal": true,
+      "measurement_map_unchanged": true,
+      "manual_record_xor_equal": true,
+      "noiseless_shots": 256,
+      "noiseless_detector_or_observable_flips": 0,
+      "array_shapes": {
+        "measurements": [
+          50000,
+          169
+        ],
+        "detectors": [
+          50000,
+          160
+        ],
+        "observables": [
+          50000,
+          1
+        ],
+        "predictions": [
+          50000,
+          1
+        ]
+      },
+      "detector_groups": {
+        "initial": {
+          "count": 4,
+          "exact_mean": 0.0384288901547873,
+          "sampled_mean": 0.03703
+        },
+        "bulk": {
+          "count": 152,
+          "exact_mean": 0.06349171227328165,
+          "sampled_mean": 0.06352986842105264
+        },
+        "final": {
+          "count": 4,
+          "exact_mean": 0.03842889015478734,
+          "sampled_mean": 0.038
+        }
+      },
+      "detector_max_abs_standardized_residual": 4.31411675400682,
+      "exact_uncorrected_probability": 0.3773049769339392,
+      "joint_counts_obs_rows_prediction_columns": [
+        [
+          28365,
+          2856
+        ],
+        [
+          3194,
+          15585
+        ]
+      ],
+      "counts": {
+        "shots": 50000,
+        "errors": 6050,
+        "uncorrected": 18779
+      },
+      "lepr": 0.006879037614503976,
+      "undecomposed_sensitivity": {
+        "edges": 854,
+        "counts": {
+          "shots": 50000,
+          "errors": 8482,
+          "uncorrected": 18779
+        },
+        "lepr": 0.010254023219212404,
+        "changed_predictions": 6186,
+        "only_standard_wrong": 1877,
+        "only_undecomposed_wrong": 4309
+      },
+      "first_failed_shots": [
+        {
+          "index": 2,
+          "detectors": [
+            18,
+            21,
+            22,
+            28,
+            58,
+            61,
+            62,
+            64,
+            70,
+            81,
+            85,
+            88,
+            89,
+            138
+          ],
+          "observable": 1,
+          "prediction": 0
+        },
+        {
+          "index": 4,
+          "detectors": [
+            9,
+            50,
+            69,
+            80,
+            81,
+            95,
+            98,
+            137,
+            140,
+            148,
+            156,
+            157
+          ],
+          "observable": 1,
+          "prediction": 0
+        },
+        {
+          "index": 7,
+          "detectors": [
+            1,
+            37,
+            95,
+            97,
+            99,
+            104,
+            105,
+            107,
+            150,
+            154,
+            157
+          ],
+          "observable": 0,
+          "prediction": 1
+        },
+        {
+          "index": 10,
+          "detectors": [
+            92,
+            112,
+            120,
+            151,
+            158
+          ],
+          "observable": 1,
+          "prediction": 0
+        },
+        {
+          "index": 18,
+          "detectors": [
+            26,
+            30,
+            33,
+            34,
+            42,
+            43,
+            44,
+            45,
+            52,
+            55,
+            61,
+            79,
+            87,
+            101,
+            102,
+            108,
+            122
+          ],
+          "observable": 0,
+          "prediction": 1
+        }
+      ]
+    },
+    {
+      "distance": 5,
+      "rounds": 20,
+      "shots": 50000,
+      "seed": 2026110720,
+      "active_qubits": 49,
+      "data_qubits": 25,
+      "ancilla_qubits": 24,
+      "stim_qubit_index_extent": 64,
+      "measurements": 505,
+      "detectors": 480,
+      "observables": 1,
+      "gate_locations": {
+        "R": 505,
+        "DEPOLARIZE1": 1485,
+        "H": 480,
+        "CX": 1600,
+        "DEPOLARIZE2": 1600,
+        "M": 505
+      },
+      "data_idle_layers": 19,
+      "raw_dem_mechanisms": 7797,
+      "decomposed_dem_mechanisms": 8883,
+      "raw_hyperedges": 5361,
+      "matching_edges": 2182,
+      "matching_nodes": 480,
+      "boundary_edges": 252,
+      "observable_labelled_edges": 63,
+      "single_dem_faults_tested": 7797,
+      "single_dem_faults_failed": 0,
+      "graphlike_distance": 5,
+      "independent_native_noise_dem_equal": true,
+      "measurement_map_unchanged": true,
+      "manual_record_xor_equal": true,
+      "noiseless_shots": 256,
+      "noiseless_detector_or_observable_flips": 0,
+      "array_shapes": {
+        "measurements": [
+          50000,
+          505
+        ],
+        "detectors": [
+          50000,
+          480
+        ],
+        "observables": [
+          50000,
+          1
+        ],
+        "predictions": [
+          50000,
+          1
+        ]
+      },
+      "detector_groups": {
+        "initial": {
+          "count": 12,
+          "exact_mean": 0.0445443273498815,
+          "sampled_mean": 0.04419833333333334
+        },
+        "bulk": {
+          "count": 456,
+          "exact_mean": 0.07378897947188755,
+          "sampled_mean": 0.07366771929824562
+        },
+        "final": {
+          "count": 12,
+          "exact_mean": 0.04454432734988154,
+          "sampled_mean": 0.04472500000000001
+        }
+      },
+      "detector_max_abs_standardized_residual": 3.32704731789824,
+      "exact_uncorrected_probability": 0.45947648424844295,
+      "joint_counts_obs_rows_prediction_columns": [
+        [
+          25065,
+          2096
+        ],
+        [
+          2088,
+          20751
+        ]
+      ],
+      "counts": {
+        "shots": 50000,
+        "errors": 4184,
+        "uncorrected": 22839
+      },
+      "lepr": 0.004557945585665627,
+      "undecomposed_sensitivity": {
+        "edges": 2436,
+        "counts": {
+          "shots": 50000,
+          "errors": 4510,
+          "uncorrected": 22839
+        },
+        "lepr": 0.004948817956417425,
+        "changed_predictions": 2564,
+        "only_standard_wrong": 1119,
+        "only_undecomposed_wrong": 1445
+      },
+      "first_failed_shots": [
+        {
+          "index": 3,
+          "detectors": [
+            19,
+            20,
+            22,
+            41,
+            43,
+            58,
+            66,
+            78,
+            79,
+            90,
+            107,
+            129,
+            131,
+            218,
+            224,
+            241,
+            242,
+            243,
+            299,
+            311,
+            323,
+            333,
+            368,
+            386,
+            389,
+            391,
+            398,
+            403,
+            408,
+            415,
+            422,
+            423,
+            437,
+            444,
+            466
+          ],
+          "observable": 1,
+          "prediction": 0
+        },
+        {
+          "index": 8,
+          "detectors": [
+            39,
+            44,
+            54,
+            73,
+            142,
+            145,
+            163,
+            168,
+            170,
+            188,
+            189,
+            194,
+            206,
+            212,
+            219,
+            228,
+            240,
+            242,
+            243,
+            245,
+            254,
+            261,
+            267,
+            268,
+            273,
+            290,
+            291,
+            373,
+            375,
+            376,
+            386,
+            407,
+            430,
+            431,
+            433,
+            440,
+            441,
+            442,
+            471
+          ],
+          "observable": 0,
+          "prediction": 1
+        },
+        {
+          "index": 22,
+          "detectors": [
+            8,
+            23,
+            32,
+            33,
+            54,
+            56,
+            58,
+            89,
+            90,
+            113,
+            114,
+            117,
+            120,
+            121,
+            126,
+            133,
+            157,
+            204,
+            206,
+            207,
+            271,
+            288,
+            305,
+            307,
+            309,
+            312,
+            313,
+            327,
+            376,
+            383,
+            390,
+            395,
+            404,
+            407,
+            410,
+            416,
+            419,
+            430,
+            447,
+            449,
+            459,
+            478
+          ],
+          "observable": 1,
+          "prediction": 0
+        },
+        {
+          "index": 25,
+          "detectors": [
+            9,
+            13,
+            15,
+            17,
+            20,
+            21,
+            22,
+            24,
+            25,
+            35,
+            41,
+            68,
+            69,
+            72,
+            94,
+            97,
+            117,
+            120,
+            315,
+            330,
+            338,
+            339,
+            343,
+            353,
+            365,
+            374,
+            379,
+            380,
+            387,
+            388,
+            404,
+            410,
+            411,
+            426,
+            450,
+            454
+          ],
+          "observable": 0,
+          "prediction": 1
+        },
+        {
+          "index": 38,
+          "detectors": [
+            3,
+            4,
+            7,
+            15,
+            16,
+            22,
+            23,
+            37,
+            46,
+            47,
+            58,
+            65,
+            70,
+            71,
+            79,
+            82,
+            92,
+            96,
+            116,
+            137,
+            138,
+            139,
+            284,
+            285,
+            288,
+            289,
+            362,
+            368,
+            369,
+            371,
+            385,
+            386,
+            410,
+            434,
+            436,
+            460
+          ],
+          "observable": 0,
+          "prediction": 1
+        }
+      ]
+    }
+  ],
+  "elapsed_seconds": 10.610419042001013,
+  "limitations": "No author ED8a circuit or shot-level reference; graph sensitivity is not a replacement for the paper decoder."
+}

@@ -1,0 +1,24 @@
+{
+  "command": ["python", "-m", "auctopus", "dry-run"],
+  "scenario": "revision-then-win (default)",
+  "upstream_repo": "E-zClap/auctopus",
+  "upstream_tag": "Auctopus 1.0.0",
+  "upstream_commit": "bbb98e3711a8f18a6ca70d4d6787ecaadac9490f",
+  "python": "3.11.15",
+  "platform": "macOS-27.2.1-arm64-arm-64bit",
+  "run_id": "20261209-185803-dry-run",
+  "status": "passed",
+  "exit_code": 0,
+  "stages_done": ["proposals", "theory", "verify", "verify-review", "lab", "figures", "reviewers", "deliver"],
+  "wall_seconds": 2.257,
+  "journal_highlights": [
+    "batch 01-fresh ended without a selection (none-selected; best seed: proposer-1)",
+    "batch 02-revision selected proposer-1",
+    "verify-review verdict REVISE -> verify-review-fix1",
+    "lab: FEASIBILITY GO, LAB-DECISION GO, SAFETY APPROVE (review 1)",
+    "acquisition run1 returned status done"
+  ],
+  "paper_reproduced": false,
+  "paper_validation_summary": "reject-and-redirect, design-before-acquisition and decision-journal mechanisms run offline with mock models; NV experiment, L^2+1 law and 75-rejection history not reproducible (prompts/instrument description not released)",
+  "scope": "offline engine workflow with mock models, mock coding agents and local folders; no API keys, no SSH, no instrument"
+}

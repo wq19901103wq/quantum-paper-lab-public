@@ -8,6 +8,8 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 BIBLIOGRAPHY_TOPICS = ("ai-quantum-papers", "ai-quantum-context")
+# 九条阅读脉络的锚点组：与书目共用同一 records 结构，但按线名而不是任务检索。
+THREAD_TOPICS = ("reading-threads",)
 NAMES = {
     "rearrangement": "原子重排",
     "imaging-readout": "成像、光镊生成与读出",
@@ -32,6 +34,7 @@ def load_catalog():
     只接受仓库内部结果文件；统一运行器要求 passed、退出码 0 和匹配的 ID。
     standalone 的 passed 只确认脚本内部完成；evaluation_pending 还要求
     明确退出码 0，表示输入生成完成、模型评估尚未完成。
+    outside_tolerance 表示完成对照后超差，指标文件也须明确记录 passed=false。
     论文复现必须提供版本、拆分、协议、报告值、观测值与剩余差异；
     本函数不会判断结论真伪。"""
     papers = json.loads((ROOT / "catalog/papers.json").read_text())["papers"]
@@ -46,13 +49,17 @@ def load_catalog():
         run_format = run.get('run_format', 'integration')
         if run_format not in ('integration', 'standalone'):
             raise ValueError(f"Unknown run format: {run['id']}")
+        metrics_passed = None
         for key in ('metrics_path', 'run_path'):
             if run[key]:
                 path = (ROOT / run[key]).resolve()
                 if not path.is_relative_to(ROOT) or not path.is_file():
                     raise ValueError(f"Missing or invalid {key}: {run['id']}")
                 data = json.loads(path.read_text())
-                if key == 'run_path':
+                if key == 'metrics_path':
+                    if isinstance(data, dict):
+                        metrics_passed = data.get('passed')
+                else:
                     if run_format == 'integration':
                         valid = (data.get('status') == 'passed' and data.get('exit_code') == 0
                                  and data.get('experiment', {}).get('id') == run['id'])
@@ -61,7 +68,10 @@ def load_catalog():
                                     and data.get('exit_code') in (None, 0))
                         pending = (data.get('status') == 'evaluation_pending'
                                    and data.get('exit_code') == 0)
-                        valid = ((finished or pending) and data.get('command')
+                        outside = (data.get('status') == 'outside_tolerance'
+                                   and data.get('exit_code') in (None, 1)
+                                   and metrics_passed is False)
+                        valid = ((finished or pending or outside) and data.get('command')
                                  and data.get('scope')
                                  and data.get('paper_reproduced') is False
                                  and run.get('paper_reproduced') is False)

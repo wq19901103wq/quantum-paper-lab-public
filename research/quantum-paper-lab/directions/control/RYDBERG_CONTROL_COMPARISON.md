@@ -16,7 +16,7 @@
 | 本地原始 IU，seeds 0/1 | 均为 50.0000% | 零驱动，无有效门 | 每种子 128 回合、16 次更新，原始奖励；完整预算未对齐 |
 | 最新八组本地扩展 | 97.7228%–98.5131% | 八组最佳段末均为 0.400 μs | 旧好脉冲起步、Haar 目标、泄漏惩罚及更新保护；每组新增 128 回合，另有前置搜索和训练 |
 
-最新八组中最高 Fbasis 为 origin0／seed3 的 98.5131%，比论文 Case I 低 1.3969 个百分点。这是同一分数定义下的数值差距，不是相同算法、预算下的性能排名。该条脉冲的补充指标为 F_Haar=98.3039%、末端泄漏=1.4492%。八组原始轨迹见 [本轮归档（本地保留）](../../../../SYNC_SCOPE.md#未包含的已引用文件)。
+最新八组中最高 Fbasis 为 origin0／seed3 的 98.5131%，比论文 Case I 低 1.3969 个百分点。这是同一分数定义下的数值差距，不是相同算法、预算下的性能排名。该条脉冲的补充指标为 F_Haar=98.3039%、末端泄漏=1.4492%。八组原始轨迹见 本轮归档（公开版未附）。
 
 目前仍未按论文条件复现 99.91%。继续比较时须保持原奖励、物理模型、动作限制及训练/选取规则，并补齐论文预算与本地回合/环境步的对应关系；作者未公开或尚未取得的配置仍须列明，不能假定已对齐。Table 1 还报告占据衰减项 γeTe、γrTr 和 10 μK 热运动结果；本地末端泄漏不是这两个积分衰减项，本地无热运动仿真也不能与热运动列相比较。
 
@@ -277,9 +277,9 @@ TU 的未训练 Fbasis 为 0.454556/0.455604，最终为 0.482255/0.503797，但
 
 四个最终策略中，训练传播与完整生成元的 Fbasis 最大差为 1.431×10⁻⁷，惩罚最大差为 2.777×10⁻⁶；加入固定基线后 Fbasis 最大差为 1.952×10⁻⁷。这说明这些已保存脉冲的传播近似差异很小，不是对所有脉冲的误差上界，也不能保证高保真区域的精度。
 
-确定性策略训练曲线（公开版未附）
+![确定性策略训练曲线](results/rydberg-iu-20261028/training-curves.png)
 
-最终控制脉冲（公开版未附）
+![最终控制脉冲](results/rydberg-iu-20261028/final-pulses.png)
 
 图中的相位跳变包含 ±π 周期表示的回绕；不能仅据此判断硬件带宽或脉冲可执行性。
 
@@ -342,9 +342,9 @@ Fbasis 目标 seed 2 的四项重叠为 [0.999712, 0.999712, 0.995639, 0.995639]
 
 四条选中脉冲的快速/完整传播 Fbasis 最大差为 5.754×10⁻⁷，惩罚最大差为 4.215×10⁻⁶。原始回报最大差为 1.047×10⁻⁴，出现在 Fbasis seed 2：接近 1 时，对数奖励会放大得分差异。上述数值仅适用于已保存脉冲，不是整个搜索空间的误差上界。成功运行墙钟 564.83 秒，脚本内部计时 561.39 秒。
 
-两种目标的搜索曲线（公开版未附）
+![两种目标的搜索曲线](results/rydberg-pulse-search-20261029-restart1/search-curves.png)
 
-各组按自身目标选出的脉冲（公开版未附）
+![各组按自身目标选出的脉冲](results/rydberg-pulse-search-20261029-restart1/selected-pulses.png)
 
 ### 首批更新与初始标准差 0.3 对照
 
@@ -436,7 +436,7 @@ CMA 基态目标 seed 1 在原指标中达到 95.22%，完整输入平均却只�
 
 seed 0 有随机回合的 F_Haar 略高于 0.4，但计入原占据惩罚后，两个种子共 256 回合均未超过零驱动的新回报 0.221849。最大保真度和最大回报不一定来自同一回合，随机最佳也不能替代最终策略。
 
-新旧目标的确定性策略曲线（公开版未附）
+![新旧目标的确定性策略曲线](results/rydberg-objective-training-20261029-continued/training-curves.png)
 
 纵轴自动放大了接近零驱动的微小变化：Haar 约为 0.39989–0.4，基态约为 0.499996–0.5。曲线的上升不表示学到了有效门。单独改成完整门目标在本次相同短预算下没有改善最终操作。
 
@@ -468,9 +468,9 @@ seed 0 有随机回合的 F_Haar 略高于 0.4，但计入原占据惩罚后，�
 
 总时长从 0.4 增至 0.8 μs，泄漏从 0.002002/0.044797 增至 0.003307/0.061536；原始回报从 0.147504/−1.884141 降至 −1.727881/−3.943457。完整门效果改善，但额外激发成本没有解决原奖励偏向零驱动的问题。仅两条固定输入、一个优化器种子，不代表鲁棒性、硬件实现或论文 IU/TRPO 复现。
 
-追加控制搜索轨迹及完整脉冲幅度（公开版未附）
+![追加控制搜索轨迹及完整脉冲幅度](results/rydberg-phase-correction-20261029/correction-results.png)
 
-[完整指标](results/rydberg-phase-correction-20261029/metrics.json) · [命令与环境](results/rydberg-phase-correction-20261029/run.json) · 逐阶段日志（公开版未附） · 搜索与幅度曲线（公开版未附）
+[完整指标](results/rydberg-phase-correction-20261029/metrics.json) · [命令与环境](results/rydberg-phase-correction-20261029/run.json) · 逐阶段日志（公开版未附） · [搜索与幅度曲线](results/rydberg-phase-correction-20261029/correction-results.png)
 
 ### 修正尾段的缩时与代价结果
 
@@ -514,9 +514,9 @@ seed 2 的 0.32 μs 代价目标相对旧修正，保真度下降约 0.0169 个�
 
 12 组完整结果全部保存，总调用数 3,084。快速/完整 F_Haar 最大差为 4.211e-07，额外占据惩罚最大差为 2.437e-04；这些值仅说明保存候选的数值差异。统一运行墙钟 719.60 秒。9 项相关测试通过（16.82 秒），包括缩时后的幅相限速、连接处、末端归零和旧初值计入预算。
 
-修正时长、完整门保真度、泄漏与额外占据对照（公开版未附）
+![修正时长、完整门保真度、泄漏与额外占据对照](results/rydberg-correction-cost-20261029/cost-comparison.png)
 
-[完整结果与对照](RYDBERG_CONTROL_COMPARISON.md) · [指标](results/rydberg-correction-cost-20261029/metrics.json) · [命令与环境](results/rydberg-correction-cost-20261029/run.json) · 逐组日志（公开版未附） · 结果图（公开版未附）
+[完整结果与对照](RYDBERG_CONTROL_COMPARISON.md) · [指标](results/rydberg-correction-cost-20261029/metrics.json) · [命令与环境](results/rydberg-correction-cost-20261029/run.json) · 逐组日志（公开版未附） · [结果图](results/rydberg-correction-cost-20261029/cost-comparison.png)
 
 ### Haar 门收益与占据权重的训练结果（2026-10-30）
 
@@ -561,7 +561,7 @@ seed 2 的 0.32 μs 代价目标相对旧修正，保真度下降约 0.0169 个�
 
 权重 0.1 与 0.3 夹住较好 0.4 μs 旧脉冲的临界值 0.195710；这是固定旧脉冲的排序分界，不是全部有效门的全局阈值。0.8 μs 修正脉冲仅用于说明代价如何影响回报，不能作为本轮 0.4 μs 训练的等时长基线。权重 0.1 已让较好 0.4 μs 旧脉冲比零驱动奖励高，最终仍全部回到零驱动；因此此次结果不支持“仅减轻占据惩罚就能学会有效门”。
 
-最终策略训练曲线与固定旧脉冲重评分（公开版未附）
+![最终策略训练曲线与固定旧脉冲重评分](results/rydberg-training-tradeoff-20261030/training-tradeoff.png)
 
 左图每 32 回合记录一次确定性完整门分数，多条曲线重叠在 0.4；权重 0、seed 1 中途还出现下降，最后恢复至 0.399033。右图只重评旧脉冲，未再优化。完整日志逐次打印中间结果；所有训练回合和最终模型均已保存。
 
@@ -614,7 +614,7 @@ seed 2 的 0.32 μs 代价目标相对旧修正，保真度下降约 0.0169 个�
 
 seed 1 在第 96 回合后略有回落，正式成绩仍取第 128 回合。好脉冲、σ=1 的 seed 0 在第 8 回合曾升到 0.849906，但第 32 回合已经降到 0.398915，最终为 0.4；seed 1 第 8 回合即降到 0.399729，最终为 0.399985。这两组不能以早期较好点代替最终失败。小探索好起点两组的全部确定性记录点均未触发“基准加残差”的组合动作裁剪，这不代表全部随机样本无裁剪。
 
-好脉冲与零脉冲、两档探索的完整门与回报曲线（公开版未附）
+![好脉冲与零脉冲、两档探索的完整门与回报曲线](results/rydberg-warm-start-20261030/warm-start.png)
 
 相位诊断中，原脉冲需要的假想输出控制位相位 θ=1.029282 rad，两个成功训练结果的 θ 降为 0.074001/0.244705 rad，说明此前主要相位偏差明显缩小。假想修正后的 F_Haar 分别为 0.975799/0.973933；这些操作未实施，只作诊断，不替换上表成绩。原脉冲假想修正值为 0.997657，训练结果与它的差距也体现出泄漏等误差仍在。
 
@@ -669,7 +669,7 @@ seed 1 在第 96 回合后略有回落，正式成绩仍取第 128 回合。好�
 
 **中间结果与成本。** 第 0、8、32、64、96、128 回合固定打印 F、L、P 和回报，全部保存在日志及各组 `history.json`。曲线并非单调：origin1／λ10／seed1 的 F_Haar 在第 96 回合约为 0.973335，到最终约为 0.969735（分裂传播）；正式成绩仍取第 128 回合，不能选中途较好点。
 
-两条起点、两种目标和两个种子的门效果、末端泄漏与占据代价（公开版未附）
+![两条起点、两种目标和两个种子的门效果、末端泄漏与占据代价](results/rydberg-leakage-20261030/leakage-training.png)
 
 每组 12,800 步、128 回合、16 次更新，八组共 102,400 步；训练合计 384.36 秒，包含完整重放等工作的统一入口用时 682.67 秒。初始模型、最终模型、物理脉冲、完整通道、逐段布居和所有失败组均保存。训练分裂传播与完整 Lindblad 的最终最大差为 F_Haar 7.421×10⁻⁷、L 2.036×10⁻⁷、P 3.069×10⁻⁶、新回报 2.147×10⁻⁵；最小 Choi 特征值为 −1.557×10⁻¹⁴。11 项相关测试已通过（20.13 秒）。
 
@@ -740,7 +740,7 @@ origin1／seed5 的 F 也下降了 0.0753 个百分点，但仍在预设容差�
 
 本轮训练 204,800 步，16 组训练计时合计 782.22 秒；含完整重放和作图的入口耗时 1368.50 秒。快速／完整传播最大差：F_Haar 7.304e-07、L 2.125e-07、P 3.072e-06。旧泄漏对照 102,400 步（入口 682.67 秒）、更早好起点训练 102,400 步（入口 538.07 秒）、CMA 搜索 4,096 次评分（选中组 1,024 次）均另计。
 
-[固定设置](RYDBERG_LEAKAGE_STABILITY_PROTOCOL.md) · [全部指标](results/rydberg-leakage-stability-20261030/metrics.json) · [环境与命令](results/rydberg-leakage-stability-20261030/run.json) · 中间日志（公开版未附） · 配对差值图（公开版未附） · 训练曲线（公开版未附）
+[固定设置](RYDBERG_LEAKAGE_STABILITY_PROTOCOL.md) · [全部指标](results/rydberg-leakage-stability-20261030/metrics.json) · [环境与命令](results/rydberg-leakage-stability-20261030/run.json) · 中间日志（公开版未附） · [配对差值图](results/rydberg-leakage-stability-20261030/paired-stability.png) · [训练曲线](results/rydberg-leakage-stability-20261030/leakage-training.png)
 
 ### 每步保护门效果后的最终取舍（2026-10-31）
 
@@ -820,9 +820,9 @@ origin1／seed5 的 F 也下降了 0.0753 个百分点，但仍在预设容差�
 
 本轮八组最终 F 均高于各自起点，但保护规则只约束固定仿真中的确定性快速传播 F，不保证优于另一条训练轨迹；相对 λ0 仍有两组超过 0.2 个百分点的下降容差。已见种子上的诊断后改进不能作为未见种子稳定性测试。两条起点同源、每组仅 128 回合；未覆盖独立起点、物理扰动或硬件。此规则不是 CPO，实现与原文仍有差异，论文复现状态不变。
 
-三种训练的最终完整门效果、泄漏与占据代价（公开版未附）
+![三种训练的最终完整门效果、泄漏与占据代价](results/rydberg-fidelity-guard-20261031/fidelity-guard.png)
 
-保真度保护训练的全部回合与固定时点结果（公开版未附）
+![保真度保护训练的全部回合与固定时点结果](results/rydberg-fidelity-guard-20261031/leakage-training.png)
 
 ## 5. 局限与结果解释
 
@@ -883,15 +883,15 @@ python3 scripts/run_experiment.py control-rydberg-fidelity-guard \
 
 原始训练脚本可指定 `--steps`（800 的正整数倍）、`--seeds`、`--substeps`。诊断脚本默认读取已归档的 `results/rydberg-iu-20261028`，固定物理参数和 seeds 0/1；可调整 `--steps` 与 `--stochastic-episodes`。探索尺度入口固定使用原始训练及 `rydberg-diagnostics-20261028` 的初始随机记录，不重训完整 std=1 基线。本次已完成的目录无需重跑。统一入口保留完整命令、环境版本和源码哈希；直接运行不生成其 `run.json`。
 
-- 末端泄漏对照：[训练前协议](RYDBERG_LEAKAGE_PROTOCOL.md) · [配置与输入](results/rydberg-leakage-20261030/configuration.json) · [完整结果](results/rydberg-leakage-20261030/metrics.json) · [命令与环境](results/rydberg-leakage-20261030/run.json) · 中间日志（公开版未附） · 训练曲线（公开版未附）。`artifacts/origin{0,1}-lambda{0,10}-seed{0,1}/` 保存初始／最终模型、全部回合、物理脉冲、完整通道和逐段布居 `populations-exact.json`。`record.json` 的 `weighted_return_value` 是基础目标 R0，`leakage_return_value` 才是 Rλ；完整重放中的 `return_value` 仍是历史基态目标回报，不用于新目标比较。
+- 末端泄漏对照：[训练前协议](RYDBERG_LEAKAGE_PROTOCOL.md) · [配置与输入](results/rydberg-leakage-20261030/configuration.json) · [完整结果](results/rydberg-leakage-20261030/metrics.json) · [命令与环境](results/rydberg-leakage-20261030/run.json) · 中间日志（公开版未附） · [训练曲线](results/rydberg-leakage-20261030/leakage-training.png)。`artifacts/origin{0,1}-lambda{0,10}-seed{0,1}/` 保存初始／最终模型、全部回合、物理脉冲、完整通道和逐段布居 `populations-exact.json`。`record.json` 的 `weighted_return_value` 是基础目标 R0，`leakage_return_value` 才是 Rλ；完整重放中的 `return_value` 仍是历史基态目标回报，不用于新目标比较。
 
-- 从好方案起步：[配置与来源](results/rydberg-warm-start-20261030/configuration.json) · [完整结果](results/rydberg-warm-start-20261030/metrics.json) · [命令与环境](results/rydberg-warm-start-20261030/run.json) · 中间日志（公开版未附） · 训练曲线（公开版未附）。`artifacts/{warm,cold}-std{0.03,1}-seed{0,1}/` 保存 `initial-policy.zip`、`policy.zip`、`history.json`、`progress.csv`、`pulse.json`、`record.json` 和快速／完整通道及逐段记录。初始两基准另行保存。完整结果存在时拒绝覆盖；接续未完成目录需保持配置、输入和源码一致，复用已完成组。
+- 从好方案起步：[配置与来源](results/rydberg-warm-start-20261030/configuration.json) · [完整结果](results/rydberg-warm-start-20261030/metrics.json) · [命令与环境](results/rydberg-warm-start-20261030/run.json) · 中间日志（公开版未附） · [训练曲线](results/rydberg-warm-start-20261030/warm-start.png)。`artifacts/{warm,cold}-std{0.03,1}-seed{0,1}/` 保存 `initial-policy.zip`、`policy.zip`、`history.json`、`progress.csv`、`pulse.json`、`record.json` 和快速／完整通道及逐段记录。初始两基准另行保存。完整结果存在时拒绝覆盖；接续未完成目录需保持配置、输入和源码一致，复用已完成组。
 
-- 训练取舍：[配置与来源](results/rydberg-training-tradeoff-20261030/configuration.json) · [完整结果](results/rydberg-training-tradeoff-20261030/metrics.json) · [命令与环境](results/rydberg-training-tradeoff-20261030/run.json) · 中间日志（公开版未附） · 旧脉冲重评分（公开版未附） · 结果图（公开版未附）。`artifacts/weight{0,0.1,0.3}-seed{0,1}/` 保存最终 `policy.zip`、`history.json`、`progress.csv`、`pulse.json`、`replay.json`、完整/快速通道和 `record.json`；复用权重 1 的输入及哈希见配置。完整结果存在时脚本拒绝覆盖；直接重启未完成目录只复用同配置、同源码的已保存组或模型，不重新训练已完成组。
+- 训练取舍：[配置与来源](results/rydberg-training-tradeoff-20261030/configuration.json) · [完整结果](results/rydberg-training-tradeoff-20261030/metrics.json) · [命令与环境](results/rydberg-training-tradeoff-20261030/run.json) · 中间日志（公开版未附） · [旧脉冲重评分](results/rydberg-training-tradeoff-20261030/archived-rescoring.json) · [结果图](results/rydberg-training-tradeoff-20261030/training-tradeoff.png)。`artifacts/weight{0,0.1,0.3}-seed{0,1}/` 保存最终 `policy.zip`、`history.json`、`progress.csv`、`pulse.json`、`replay.json`、完整/快速通道和 `record.json`；复用权重 1 的输入及哈希见配置。完整结果存在时脚本拒绝覆盖；直接重启未完成目录只复用同配置、同源码的已保存组或模型，不重新训练已完成组。
 
-- 缩时与代价对照：[完整结果与对照](RYDBERG_CONTROL_COMPARISON.md) · [指标](results/rydberg-correction-cost-20261029/metrics.json) · [命令与环境](results/rydberg-correction-cost-20261029/run.json) · 逐组日志（公开版未附） · 结果图（公开版未附）。`artifacts/basis_fidelity-seed{2,1}-{80,60,40}-{haar_only,cost_aware}/` 各保存全部 257 次调用、完整脉冲、逐段轨迹、物理末态和通道。输入哈希、公开源码版本、固定目标及选择标准随指标保存。
+- 缩时与代价对照：[完整结果与对照](RYDBERG_CONTROL_COMPARISON.md) · [指标](results/rydberg-correction-cost-20261029/metrics.json) · [命令与环境](results/rydberg-correction-cost-20261029/run.json) · 逐组日志（公开版未附） · [结果图](results/rydberg-correction-cost-20261029/cost-comparison.png)。`artifacts/basis_fidelity-seed{2,1}-{80,60,40}-{haar_only,cost_aware}/` 各保存全部 257 次调用、完整脉冲、逐段轨迹、物理末态和通道。输入哈希、公开源码版本、固定目标及选择标准随指标保存。
 
-- 实际追加控制：[完整指标](results/rydberg-phase-correction-20261029/metrics.json) · [命令与环境](results/rydberg-phase-correction-20261029/run.json) · 逐阶段日志（公开版未附） · 搜索与幅度曲线（公开版未附）。`artifacts/basis_fidelity-seed{2,1}/` 保存全部候选 `trace.jsonl`、200 段脉冲、追加段逐步指标、完整物理末态与最终通道；仅在输出端投影。原输入路径及哈希随结果保存。
+- 实际追加控制：[完整指标](results/rydberg-phase-correction-20261029/metrics.json) · [命令与环境](results/rydberg-phase-correction-20261029/run.json) · 逐阶段日志（公开版未附） · [搜索与幅度曲线](results/rydberg-phase-correction-20261029/correction-results.png)。`artifacts/basis_fidelity-seed{2,1}/` 保存全部候选 `trace.jsonl`、200 段脉冲、追加段逐步指标、完整物理末态与最终通道；仅在输出端投影。原输入路径及哈希随结果保存。
 
 - 新旧目标训练：[完整指标与配对差值](results/rydberg-objective-training-20261029-continued/metrics.json)、[接续命令与环境](results/rydberg-objective-training-20261029-continued/run.json)、日志（公开版未附）。`artifacts/haar-seed{0,1}/` 保存最终模型、脉冲、训练历史、进度、重放以及快速/完整逻辑通道；原 IU 输入路径与哈希在指标中保留。
 - 归档训练脚本见本方向提交 `a76a4ce`。收尾时仅补了 `--output` 和 `--reuse-completed` 的相对路径解析；已完成运行使用绝对路径，训练和结果未重跑。
@@ -905,7 +905,7 @@ python3 scripts/run_experiment.py control-rydberg-fidelity-guard \
 - `artifacts/{iu,tu}-seed{0,1}/` 保存 `policy.zip`、`pulse.json`、`history.json`、`progress.csv`、`replay.json`。脉冲每行是 Ωc、Ωt、φc、φt，单位为 rad/μs、rad/μs、rad、rad，段长 0.004 μs。
 - 追加诊断：[指标与原始输入哈希](results/rydberg-diagnostics-20261028/metrics.json)、[环境与命令](results/rydberg-diagnostics-20261028/run.json)、日志（公开版未附）。`artifacts/iu-seed*-{initial,final}-actions.json` 保存逐步均值动作与边界；对应 `stochastic.json` 保存全部随机回合及脉冲；两个训练对照的子目录保存策略、脉冲、历史、日志和重算轨迹。
 - 平滑脉冲搜索：[指标与配置](results/rydberg-pulse-search-20261029-restart1/metrics.json)、[环境与命令](results/rydberg-pulse-search-20261029-restart1/run.json)、日志（公开版未附）。`artifacts/{return_value,basis_fidelity}-seed{1,2}/` 各保存全部调用的 `trace.json`、选中脉冲 `pulse.json` 和快速/完整重放 `replay.json`。脚本支持 `--budget`（8 的正整数倍），每组结束后才保存产物，尚无断点续跑。
-- 首次搜索在 MAC 服务重启时中断，最后日志为第一组 256 次调用，未保存完整组结果；退出码未知。保留中断说明（公开版未附）与原始日志（公开版未附），不计为成功运行。`restart1` 从头完成四组，未覆盖旧目录；上面的调用数和计时只指成功重跑。
+- 首次搜索在 MAC 服务重启时中断，最后日志为第一组 256 次调用，未保存完整组结果；退出码未知。保留[中断说明](results/rydberg-pulse-search-20261029/interruption.json)与原始日志（公开版未附），不计为成功运行。`restart1` 从头完成四组，未覆盖旧目录；上面的调用数和计时只指成功重跑。
 - [五个计算测试](tests/test_rydberg_control.py)全部通过（23.30 秒），覆盖评分的相位盲点与泄漏、两种传播、动作与零驱动、去掉训练惩罚时动力学保持一致且重算仍扣原始惩罚，以及平滑节点的 IU 可达性与四态/十态搜索评分一致。原始运行的安装依赖兼容性检查通过。
 
 完整通道分析时九项计算测试通过（19.34 秒），包含原六项与新增三项：理想/恒等/相位错误、均匀与输入相关泄漏，以及复叠加态直接传播和完整通道的一致性。泄漏公式另与 50,000 个复 Haar 样本积分比较。新目标训练加入两项测试后共 11 项通过（20.28 秒），覆盖训练评分与 QuTiP 在相位错误/泄漏下的一致性，以及相同脉冲两目标的观测、四态得分、惩罚不变而末端奖励变化。运行命令（在本方向目录）：
@@ -943,7 +943,7 @@ MPLCONFIGDIR=/tmp/rydberg-gate-mpl .venv/bin/python -m pytest -q -c /dev/null -p
 .venv/bin/python -m pytest -q tests/test_rydberg_leakage_stability.py tests/test_rydberg_leakage.py
 ```
 
-[固定设置](RYDBERG_LEAKAGE_STABILITY_PROTOCOL.md) · [全部指标](results/rydberg-leakage-stability-20261030/metrics.json) · [环境与命令](results/rydberg-leakage-stability-20261030/run.json) · 中间日志（公开版未附） · 配对差值图（公开版未附） · 训练曲线（公开版未附）
+[固定设置](RYDBERG_LEAKAGE_STABILITY_PROTOCOL.md) · [全部指标](results/rydberg-leakage-stability-20261030/metrics.json) · [环境与命令](results/rydberg-leakage-stability-20261030/run.json) · 中间日志（公开版未附） · [配对差值图](results/rydberg-leakage-stability-20261030/paired-stability.png) · [训练曲线](results/rydberg-leakage-stability-20261030/leakage-training.png)
 
 本次保真度保护的 4 项相关测试通过：用真实 TRPO 更新覆盖拒绝时恢复全部 actor（含 log_std）、保留独立 critic、接受分支及标准 TRPO 保存加载；原泄漏计算与配对失败条件继续通过。测试计时未单独归档。
 

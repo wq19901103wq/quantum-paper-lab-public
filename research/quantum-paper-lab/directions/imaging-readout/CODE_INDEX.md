@@ -227,6 +227,78 @@ optics on a 2*camera_size padded grid. Both are retained, never silently swapped
 
 
 
+## [ensemble_adversarial_compare.py](scripts/ensemble_adversarial_compare.py)
+
+Compare independent Fig. 6 training, the published curves and the released models.
+
+### `read_figure(labels)`
+
+
+
+### `weights_and_budget(plan, clean)`
+
+
+
+### `ensemble_gain(curves)`
+
+
+
+### `draw(labels, paper, local)`
+
+
+
+### `main()`
+
+
+
+## [ensemble_adversarial_retrain.py](scripts/ensemble_adversarial_retrain.py)
+
+Independently retrain the ten Fig. 6 ensemble members with FGSM.
+
+### `make_plan()`
+
+
+
+### `kernels()`
+
+
+
+### `class CountsWithInputGrad(torch.autograd.Function)`
+
+
+
+### `CountsWithInputGrad.forward(ctx, x, centers, log_sigma, lib)`
+
+
+
+### `CountsWithInputGrad.backward(ctx, grad)`
+
+
+
+### `accelerate(net, lib)`
+
+
+
+### `accelerate.forward(x)`
+
+
+
+### `fgsm(net, x, y, objective)`
+
+
+
+### `optimizer(net, params)`
+
+
+
+### `probe(net, x, y, params, lib)`
+
+
+
+### `fit(i)`
+
+
+
 ## [ensemble_author_inference.py](scripts/ensemble_author_inference.py)
 
 Evaluate released ensemble and single-network weights on released trajectories.
@@ -357,6 +429,133 @@ Import only named function definitions, not notebook downloads or jobs.
 
 
 
+## [ensemble_fig12b_compare.py](scripts/ensemble_fig12b_compare.py)
+
+Read paper markers and compare per-batch arithmetic mean inference times.
+
+### `paper_markers(path)`
+
+
+
+### `plot(rows, dest)`
+
+
+
+### `main()`
+
+
+
+## [ensemble_fig12b_timing.py](scripts/ensemble_fig12b_timing.py)
+
+Measure the three author notebook inference functions at every batch size in Fig. 12b.
+
+### `author_functions(path)`
+
+
+
+### `main()`
+
+
+
+## [ensemble_noise_retrain_compare.py](scripts/ensemble_noise_retrain_compare.py)
+
+Compare the independently trained one-parameter networks with paper Figs. 4 and 5.
+
+### `plot(result, condition, labels, rows, baselines)`
+
+
+
+### `main(condition)`
+
+
+
+## [ensemble_one_parameter.py](scripts/ensemble_one_parameter.py)
+
+Replay the published one-parameter trials (Figs. 3–5) and final ten-member training budget.
+
+Run from the workspace root. Candidate configurations and realized stopping/pruning
+epochs come from the corresponding MLflow archive. The test set is only opened by comparison.
+
+### `set_condition(condition)`
+
+
+
+### `noise_settings()`
+
+
+
+### `noisy_array(array, std, seed, waiting_times)`
+
+
+
+### `metric(path)`
+
+
+
+### `plan()`
+
+
+
+### `load_kernel()`
+
+
+
+### `setup_worker(condition='clean')`
+
+
+
+### `data(split)`
+
+
+
+### `network(params, component)`
+
+
+
+### `probe(layer, x, kernel)`
+
+
+
+### `fit(task)`
+
+
+
+### `main()`
+
+
+
+## [ensemble_one_parameter_compare.py](scripts/ensemble_one_parameter_compare.py)
+
+Test the full-budget Fig. 3 retraining on the authors' archived photon records.
+
+### `read(path)`
+
+
+
+### `load_runs(plan, result=RESULT, seed=SEED)`
+
+
+
+### `load_model(name, params, is_member, result)`
+
+
+
+### `predict(plan, local_winner, x, result=RESULT, *, single_result=None, kernel=None)`
+
+
+
+### `comparison(labels, paper, local)`
+
+
+
+### `plot(labels, reference, local, bound)`
+
+
+
+### `main()`
+
+
+
 ## [ensemble_optomech.py](scripts/ensemble_optomech.py)
 
 Reuse the optomechanical data and ABC in ensemble-param-est (Fig.11).
@@ -390,6 +589,61 @@ Same integer histogram and cutoff; sorted rows avoid large temporaries.
 
 
 ### `main()`
+
+
+
+## [ensemble_optomech_compare.py](scripts/ensemble_optomech_compare.py)
+
+Read Anteneh et al. Fig. 11 markers and compare each method on its published metric.
+
+### `read(path)`
+
+
+
+### `symmetric_ring(patch, radius)`
+
+
+
+### `digitize(path)`
+
+Find marker centers from color and shape alone, including partially occluded blue rings.
+
+### `attach_cnn(result, abc_dir, rows)`
+
+
+
+### `summary(rows, name)`
+
+
+
+### `plot(result, rows, complete)`
+
+
+
+### `compare(result, *, replay=False)`
+
+
+
+## [ensemble_optomech_retrain.py](scripts/ensemble_optomech_retrain.py)
+
+Independent full-budget Anteneh Fig. 11 training on the published simulated library.
+
+From the project root, run this script with the qec scientific Python environment.
+Rerun the same command to resume the latest atomic batch checkpoint.
+
+### `load_data(source)`
+
+
+
+### `save_checkpoint(path, state)`
+
+
+
+### `evaluate(models, dataset, device, result)`
+
+
+
+### `train(source, result, device)`
 
 
 
@@ -429,6 +683,166 @@ Tensor payload and quantization metadata, not process/runtime memory.
 
 
 ### `main()`
+
+
+
+## [ensemble_rabi_compare.py](scripts/ensemble_rabi_compare.py)
+
+Compare Anteneh et al. Fig. 7a and 7b with simulated results at each detuning.
+
+### `read_markers(rgb, color, delta, x_ticks, y_ticks, y_values, candidates, *, square=False)`
+
+Locate open markers at calibrated x positions, using only paper pixels.
+
+### `compare(folder)`
+
+Digitize the original PNG and compare independent simulations at matching points.
+
+### `compare_jitter(folder, source)`
+
+Compare existing Fig. 7b simulations against the versioned panel, with its own axes.
+
+## [ensemble_rabi_shift.py](scripts/ensemble_rabi_shift.py)
+
+Anteneh et al., arXiv:2509.10756v3, Fig. 7a. Run from the project root.
+
+Generate 10,000 fresh quantum trajectories at each of 5 x 40 settings.
+The published test weights are frozen. No training, tuning or seed selection.
+
+### `survival(t, omega, delta)`
+
+Squared no-click norm starting in the ground state, gamma=1.
+
+### `simulate(omega, delta, rng)`
+
+
+
+### `class EnsembleEvaluation()`
+
+Tabulate each member's Gaussian histogram followed by its first linear map.
+
+The raw Gaussian features are summed over photon intervals and normalized.
+Linearity allows the first matrix product to be applied before that sum.
+The denominator is tabulated separately. All later layers are the author's.
+Compare with the untouched torch model on trajectories from every condition.
+
+### `EnsembleEvaluation.__init__(self, model)`
+
+
+
+### `EnsembleEvaluation.__call__(self, gaps)`
+
+
+
+### `main()`
+
+
+
+## [ensemble_two_parameter.py](scripts/ensemble_two_parameter.py)
+
+Run Anteneh et al. Fig. 10 from the project root: prepare, train, then test.
+
+Use the pinned author's PyTorch ensemble. On CPU, skip numerically negligible
+Gaussian tails in its normalized differentiable histogram. Build the native
+kernel with a C compiler. Independent seeded members can train concurrently.
+
+### `save_json(path, values)`
+
+
+
+### `generate_training(n, split)`
+
+
+
+### `prepare()`
+
+
+
+### `setup()`
+
+
+
+### `load_kernel()`
+
+
+
+### `class Counts(torch.autograd.Function)`
+
+
+
+### `Counts.forward(ctx, x, centers, log_sigma, kernel)`
+
+
+
+### `Counts.backward(ctx, grad)`
+
+
+
+### `histogram_forward(layer, kernel)`
+
+
+
+### `histogram_forward.forward(x)`
+
+
+
+### `check_kernel(layer, gaps, kernel)`
+
+
+
+### `split(idx)`
+
+
+
+### `train(idx)`
+
+
+
+### `train.loader_perm(n)`
+
+
+
+### `init_test()`
+
+
+
+### `test_point(i)`
+
+
+
+### `test_grid(workers)`
+
+
+
+### `main()`
+
+
+
+## [ensemble_two_parameter_compare.py](scripts/ensemble_two_parameter_compare.py)
+
+Compare the two original Fig. 10 panels to the 40 x 40 simulation grid.
+
+### `paper_grid()`
+
+
+
+### `paper_grid.index(colors)`
+
+
+
+### `paper_grid.panel(left)`
+
+
+
+### `triplet(reference, result)`
+
+
+
+### `plot(labels, fields)`
+
+
+
+### `main(*, replay=False)`
 
 
 

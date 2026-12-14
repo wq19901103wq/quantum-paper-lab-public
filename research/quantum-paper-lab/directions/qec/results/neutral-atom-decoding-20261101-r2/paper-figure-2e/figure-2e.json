@@ -1,0 +1,172 @@
+{
+  "task": "author_archive_figure_2e_reaggregation",
+  "executed_author_cells": [
+    3,
+    25,
+    26,
+    27
+  ],
+  "source_results": "results/neutral-atom-decoding-20261101-r2",
+  "source_notebook": "research/quantum-paper-lab/directions/qec/.upstream/surface-code-15685795/Zenodo/SurfaceCodeData/SurfaceCodeAnalysis.ipynb",
+  "input_sha256": {
+    "d5-X-predictions.npz": "e657b823c7277820fd1ac73cdc262fc11a3225a1593cf24ad27f138e8ce57249",
+    "d5-Z-predictions.npz": "643ef8aa6d8ab30cd75183981544f1aadb1c7bdb86e28ccb24709f3680ce0c53",
+    "d3-X-ll-predictions.npz": "50ae69c350026991d239ad17a62677f71bf9266b85b3fc9a3562bba3b86f1f1c",
+    "d3-X-lr-predictions.npz": "588e0f1f9ecd6553b85bcf79f0887e812cfafc9feee7df9582ad0a93bee1c3be",
+    "d3-X-ul-predictions.npz": "3730904a50408bba099d605206e004eb9e315858c4776b29defac230ae80b855",
+    "d3-X-ur-predictions.npz": "7f84025b9855280bcc37d4e3bcb3952cd3c5f2487342d88a0dacfea011792fed",
+    "d3-Z-ll-predictions.npz": "50361e9d709b4d619392421aef8ff21498a4656aadf4fb4a8e35dfbb20ef9f16",
+    "d3-Z-lr-predictions.npz": "dbaa7fcac6ce3e975bef38c833c16f7e522f0b47d1bac25e97c27e3bddb8c098",
+    "d3-Z-ul-predictions.npz": "c0d274b81042a0d75b5c076b0ca44fcc9e6db54d7e2a800e2cf71fde1589d1dc",
+    "d3-Z-ur-predictions.npz": "ab63a609ee2065e761f73db4d047afe40de46037d3c84ad302df2e430aceeea3"
+  },
+  "notebook_sha256": "b7ceeaeaa5c24932b33455d9a9239044fbf5861f4f367fd4f6c0d9ea034681c7",
+  "versions": {
+    "python": "3.11.15",
+    "numpy": "1.26.4",
+    "statsmodels": "0.14.6"
+  },
+  "model_inference_performed": false,
+  "training_steps": 0,
+  "new_simulation_shots": 0,
+  "random_seed": 10,
+  "threshold": "score > 0.5 is error",
+  "grouping": "pooled configurations",
+  "interval": {
+    "method": "beta",
+    "alpha": 0.34135,
+    "nominal_coverage": 0.65865,
+    "propagation": "linear derivative to LEPR"
+  },
+  "loss_unit": "lost measurement slots / all measurement slots (121 or 41)",
+  "original_slice": "[:threshold_idx]; last point retains N-1 records",
+  "band_correction": "only d3 MLE band references d3 instead of d5; no point estimates changed",
+  "counts": {
+    "d5": {
+      "records": 14855,
+      "ties": {
+        "MLE": 0,
+        "ML": 0,
+        "Hybrid": 0,
+        "Hybridbare": 0,
+        "MLEbare": 0
+      }
+    },
+    "d3": {
+      "records": 20228,
+      "ties": {
+        "MLE": 9,
+        "ML": 0,
+        "Hybrid": 0,
+        "Hybridbare": 0,
+        "MLEbare": 0
+      }
+    }
+  },
+  "samples": [
+    {
+      "distance": 5,
+      "grid_index": 0,
+      "mean_loss_percent": 0.0,
+      "retained_records": 542,
+      "lepr_percent": {
+        "MLE": 0.13895456242757898,
+        "ML": 0.13895456242757898,
+        "Hybrid": 0.13895456242757898,
+        "Hybridbare": 0.13895456242757898,
+        "MLEbare": 0.13895456242757898
+      }
+    },
+    {
+      "distance": 5,
+      "grid_index": 354,
+      "mean_loss_percent": 1.0001267347444025,
+      "retained_records": 3593,
+      "lepr_percent": {
+        "MLE": 0.5445971346636602,
+        "ML": 0.39428590604492775,
+        "Hybrid": 0.3586981694810809,
+        "Hybridbare": 0.5302226518596798,
+        "MLEbare": 0.7326163991787427
+      }
+    },
+    {
+      "distance": 5,
+      "grid_index": 708,
+      "mean_loss_percent": 2.000253469488805,
+      "retained_records": 10255,
+      "lepr_percent": {
+        "MLE": 0.7862710835379483,
+        "ML": 0.5426564434917291,
+        "Hybrid": 0.5049152030291437,
+        "Hybridbare": 1.0855506628562717,
+        "MLEbare": 1.4329315440213264
+      }
+    },
+    {
+      "distance": 5,
+      "grid_index": 1000,
+      "mean_loss_percent": 2.8252167648146966,
+      "retained_records": 14854,
+      "lepr_percent": {
+        "MLE": 1.0670672483684085,
+        "ML": 0.7030569243715645,
+        "Hybrid": 0.622474608557444,
+        "Hybridbare": 1.6037297045495336,
+        "MLEbare": 2.089845176087829
+      }
+    },
+    {
+      "distance": 3,
+      "grid_index": 0,
+      "mean_loss_percent": 0.0,
+      "retained_records": 6167,
+      "lepr_percent": {
+        "MLE": 0.9124651292933383,
+        "ML": 0.8910584978611247,
+        "Hybrid": 0.8654074358367514,
+        "Hybridbare": 0.8654074358367514,
+        "MLEbare": 0.9124651292933383
+      }
+    },
+    {
+      "distance": 3,
+      "grid_index": 340,
+      "mean_loss_percent": 1.000180864968626,
+      "retained_records": 10454,
+      "lepr_percent": {
+        "MLE": 1.1101825485243744,
+        "ML": 0.9599503554241939,
+        "Hybrid": 0.9523482289106877,
+        "Hybridbare": 1.2695604870993416,
+        "MLEbare": 1.3680220259372156
+      }
+    },
+    {
+      "distance": 3,
+      "grid_index": 680,
+      "mean_loss_percent": 2.000361729937252,
+      "retained_records": 16589,
+      "lepr_percent": {
+        "MLE": 1.4300756449197372,
+        "ML": 1.170748486875428,
+        "Hybrid": 1.1578093001782475,
+        "Hybridbare": 1.843049055843815,
+        "MLEbare": 1.9683574200591247
+      }
+    },
+    {
+      "distance": 3,
+      "grid_index": 1000,
+      "mean_loss_percent": 2.9417084263783115,
+      "retained_records": 20227,
+      "lepr_percent": {
+        "MLE": 1.8116323227124531,
+        "ML": 1.3341584661552885,
+        "Hybrid": 1.3368395581707437,
+        "Hybridbare": 2.4338387521757876,
+        "MLEbare": 2.609953932211495
+      }
+    }
+  ]
+}

@@ -1,0 +1,317 @@
+{
+  "experiment": {
+    "id": "qec-zen-steane-search",
+    "direction": "qec",
+    "environment": ".deps/zen-ppo",
+    "script": "scripts/zen_steane_ppo.py",
+    "scope": "按附录 B 标准预算从空电路重训十个 PPO 智能体，对照表 I 的全连接 Steane 逻辑零态联合搜索。",
+    "upstream": {
+      "url": "https://github.com/remmyzen/rlftqc.git",
+      "commit": "849341f5d7cf9051a721f5beb3bb4a6618e43e2a",
+      "license": "MIT"
+    }
+  },
+  "scope": "按附录 B 标准预算从空电路重训十个 PPO 智能体，对照表 I 的全连接 Steane 逻辑零态联合搜索。",
+  "status": "passed",
+  "exit_code": 0,
+  "paper_reproduced": false,
+  "search_target_met": false,
+  "metrics_written_at_utc": "2026-12-11T13:13:17.385947+00:00",
+  "command": [
+    "/tmp/zen-ppo-env/bin/python",
+    "-u",
+    "research/quantum-paper-lab/directions/qec/scripts/zen_steane_ppo.py",
+    "--upstream",
+    "/private/tmp/lahiri-rlftqc-1211",
+    "--output",
+    "research/quantum-paper-lab/directions/qec/results/zen-steane-search-20261211/ppo.json"
+  ],
+  "cwd": ".",
+  "command_environment": {
+    "MPLCONFIGDIR": "/tmp/zen-mpl"
+  },
+  "environment": {
+    "python": "3.11.15",
+    "machine": "arm64",
+    "platform": "macOS-27.2.1-arm64-arm-64bit",
+    "device": "TFRT_CPU_0",
+    "packages": {
+      "Farama-Notifications": "0.0.6",
+      "PyYAML": "6.0.4",
+      "Pygments": "2.21.0",
+      "absl-py": "2.5.1",
+      "attrs": "26.1.0",
+      "chex": "0.1.90",
+      "cloudpickle": "3.1.3",
+      "contourpy": "1.3.3",
+      "cycler": "0.12.1",
+      "decorator": "5.3.2",
+      "dill": "0.4.1",
+      "distrax": "0.1.5",
+      "dm-tree": "0.1.10",
+      "etils": "1.15.0",
+      "flax": "0.10.2",
+      "fonttools": "4.69.1",
+      "fsspec": "2026.9.0",
+      "gast": "0.7.0",
+      "gym": "0.26.2",
+      "gym-notices": "0.1.0",
+      "gymnasium": "1.4.0",
+      "gymnax": "0.0.8",
+      "humanize": "4.17.0",
+      "jax": "0.4.35",
+      "jaxlib": "0.4.35",
+      "kiwisolver": "1.5.1",
+      "markdown-it-py": "4.3.0",
+      "matplotlib": "3.11.2",
+      "mdurl": "0.1.2",
+      "ml_dtypes": "0.5.4",
+      "more-itertools": "11.2.1",
+      "mpmath": "1.3.0",
+      "msgpack": "1.2.4",
+      "nest-asyncio": "1.6.0",
+      "numpy": "1.26.4",
+      "opt_einsum": "3.4.0",
+      "optax": "0.2.4",
+      "orbax-checkpoint": "0.11.5",
+      "packaging": "26.4",
+      "pandas": "3.0.6",
+      "pillow": "13.0.0",
+      "ply": "3.11",
+      "protobuf": "7.37.0",
+      "psutil": "7.2.2",
+      "pylatexenc": "2.11",
+      "pyparsing": "3.3.3",
+      "python-dateutil": "4.0.0",
+      "qiskit": "0.46.0",
+      "qiskit-terra": "0.46.0",
+      "rich": "15.0.0",
+      "rustworkx": "0.18.1",
+      "scipy": "1.13.1",
+      "seaborn": "0.13.2",
+      "simplejson": "4.3.0",
+      "six": "1.17.0",
+      "stevedore": "5.10.0",
+      "stim": "1.16.0",
+      "symengine": "0.15.0",
+      "sympy": "1.14.0",
+      "tensorflow-probability": "0.25.0",
+      "tensorstore": "0.1.87",
+      "toolz": "1.2.0",
+      "typing_extensions": "4.16.0",
+      "tzdata": "2026.6",
+      "wrapt": "2.5.2",
+      "zipp": "4.1.2"
+    }
+  },
+  "comparison": {
+    "source": "https://doi.org/10.1103/gqpr-dgz7",
+    "target": "Table I, Steane logical zero, all-to-all, IFT-LSP",
+    "reference_two_qubit_gates": 11,
+    "reference_used_flags": 1,
+    "paper_success_fraction": null,
+    "resource_delta_final": null,
+    "training_best_resource_delta": [
+      0,
+      0
+    ],
+    "paper_gpu_training_seconds_approx": 150,
+    "paper_device": "NVIDIA Quadro RTX 6000"
+  },
+  "main": {
+    "agents": 10,
+    "steps_per_agent": 1000000,
+    "total_steps": 10000000,
+    "completed_episodes": 200040,
+    "episodes_below_length_limit": 95,
+    "eligible_for_final_greedy_generation": [
+      6
+    ],
+    "final_selected": 0,
+    "final_selected_cost": null,
+    "final_selection_rule": "Last mean returned episode length below 50, then greedy argmax rollout ending strictly before 50 gates.",
+    "train_seconds": 867.3872174589997,
+    "compile_seconds": 18.58815891699487
+  },
+  "diagnostics": {
+    "trace_files": [
+      "training-traces-3-6.json",
+      "training-traces-9.json"
+    ],
+    "additional_independent_trials": 0,
+    "replay_steps": 3000000,
+    "early_episodes_distinct_gate_sequences": 95,
+    "physics_pass_episodes": 95,
+    "resource_match_episodes": 7,
+    "resource_match_distinct_sequences": 7,
+    "resource_match_distinct_wire_orders": 7,
+    "resource_match_same_wire_order_as_appendix_m6": 0,
+    "by_agent": {
+      "3": {
+        "early_episodes": 24,
+        "physics_pass": 24,
+        "resource_target_episodes": 3,
+        "best_two_qubit_gates": 11,
+        "flags_at_best": 1
+      },
+      "6": {
+        "early_episodes": 64,
+        "physics_pass": 64,
+        "resource_target_episodes": 4,
+        "best_two_qubit_gates": 11,
+        "flags_at_best": 1
+      },
+      "9": {
+        "early_episodes": 7,
+        "physics_pass": 7,
+        "resource_target_episodes": 0,
+        "best_two_qubit_gates": 13,
+        "flags_at_best": 1
+      }
+    },
+    "example": {
+      "agent": 3,
+      "path": "training-example-agent3.stim",
+      "two_qubit_gates": 11,
+      "used_flags": 1,
+      "checks": {
+        "logical_axis": "Z",
+        "css_component_score": true,
+        "target_expectations": [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        "flags": [
+          7
+        ],
+        "flag_z_expectations": [
+          1
+        ],
+        "faults": 174,
+        "flagged": 80,
+        "harmful_ignoring_flags": 28,
+        "silent_harmful": 0,
+        "full_pauli_silent_harmful": 14,
+        "first_examples": {
+          "full_pauli_only": {
+            "gate_index": 3,
+            "gate": "CX 0 6",
+            "injected": "+______Y_",
+            "final_data": "+_____ZY"
+          }
+        },
+        "logical_flip_control": {
+          "target_expectations": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            -1
+          ],
+          "accepted": false
+        }
+      }
+    },
+    "positive_control": "reward-replay.json",
+    "pilot": "ppo-pilot.json",
+    "total_replay_steps_including_policy_diagnosis": 5000000,
+    "policy_diagnosis": {
+      "additional_replay_steps": 2000000,
+      "additional_independent_training_trials": 0,
+      "replayed_agents": [
+        3,
+        6
+      ],
+      "recovered_archived_early_episodes": 88,
+      "paper_selection_result_unchanged": 0,
+      "evaluation_seed": 20261211,
+      "frozen_categorical": {
+        "3": {
+          "episodes": 1024,
+          "early": 11,
+          "physics_pass": 11,
+          "same_resources": 2
+        },
+        "6": {
+          "episodes": 1024,
+          "early": 30,
+          "physics_pass": 30,
+          "same_resources": 8
+        }
+      },
+      "final_greedy_loop_agent_6": {
+        "first_step": 16,
+        "last_step": 50,
+        "distinct_observations": 2,
+        "action": "cx-4-7"
+      },
+      "files": [
+        "policy/replay-3.json",
+        "policy/replay-6.json",
+        "policy/comparison.json"
+      ],
+      "commands": [
+        [
+          "/tmp/zen-ppo-env/bin/python",
+          "-u",
+          "research/quantum-paper-lab/directions/qec/scripts/zen_steane_policy_diagnosis.py",
+          "recover",
+          "--upstream",
+          "/tmp/lahiri-rlftqc-1211",
+          "--run-dir",
+          "research/quantum-paper-lab/directions/qec/results/zen-steane-search-20261211",
+          "--output",
+          "research/quantum-paper-lab/directions/qec/results/zen-steane-search-20261211/policy"
+        ],
+        [
+          "/tmp/zen-ppo-env/bin/python",
+          "-u",
+          "research/quantum-paper-lab/directions/qec/scripts/zen_steane_policy_diagnosis.py",
+          "evaluate",
+          "--upstream",
+          "/tmp/lahiri-rlftqc-1211",
+          "--run-dir",
+          "research/quantum-paper-lab/directions/qec/results/zen-steane-search-20261211",
+          "--output",
+          "research/quantum-paper-lab/directions/qec/results/zen-steane-search-20261211/policy"
+        ]
+      ]
+    }
+  },
+  "limitations": [
+    "Appendix B standard budget with one available flag. Table I cell-specific historical settings, weights and per-agent success counts unavailable.",
+    "Released action-to-fault indexing repaired. Fault-score denominator counts only nonidentity gate-location faults. PPO initialization, episode cap and stopping threshold follow the paper.",
+    "Independent streams run sequentially on CPU; hardware and wall-clock measurements differ from the paper.",
+    "Diagnostics cover only returns strictly before 50 gates. Identical random streams are not extra independent trials."
+  ],
+  "code_sha256": {
+    "scripts/zen_steane_ppo.py": "c5532cc62d5117d1cd82abea6b26cfa64f3137d9bbefaa561898527ca999b4ca",
+    "scripts/zen_steane_reward_replay.py": "6f0929a28d4c5aff1a8c3aff23d47867f5204a7a395d7e5c311ebd80c9b63745",
+    "scripts/zen_steane_training_traces.py": "4626c24b0dbcc705f7e2313f093fece8feb762f8d6b06c63c79556e966e6f8a4",
+    "scripts/zen_table1.py": "dfdfec08c07791a038f8c90d4cf424ea6488f7aa952f37d776d945cf1be08277",
+    "scripts/zen_steane_policy_diagnosis.py": "e41d1ae42bc46045d0a627df71bdb4bbb80c1fa70f81b3c810eb71b22fe0ff25"
+  },
+  "input_sha256": {
+    "references/zen-table1.json": "07361cf6ccf159132617f935af13ab938db1875a7c5b11bd0788723132586407"
+  },
+  "artifact_sha256": {
+    "ppo-pilot.json": "4f71428e67fb279a8f18a03668f44859e882a1c4fa4321613bdbfa772991b17f",
+    "ppo.json": "9363a7d2405c73512e7209b83e88eef7672db96aa5c6794552f3649daf0f8141",
+    "reward-replay.json": "a30ab65d7f0a132d00e2f8a6a57ef476ada46cb3bb40b41542369c64ef7571a1",
+    "training-example-agent3.stim": "9c1ff07d18b1932e793553dfbd68225b9c0b27194ded48a9166de7e5a19fafcc",
+    "training-traces-3-6.json": "7e06a8cf9ded4226d0a34e475e38fff07d05571c5e0f4ca5d80e0703304b0257",
+    "training-traces-9.json": "3fef92154cf59d39d14b854a5af6e82d5ca4c5eb3e72624210e8ae703cc47a2c",
+    "policy/agent-3.msgpack": "b30ab64d741fea023f14dd30d8ea44e45da8ef2c47f4ad9a79808bdcdf0e5f8c",
+    "policy/agent-6.msgpack": "40a41c3121f669656d85b41081666215be4693b30694861a44d7387d23add34d",
+    "policy/comparison.json": "72e2b40d0e83cab6d79426ada670bf6cbc6ce08fbde5a5bdfdf0e20bf4db6478",
+    "policy/replay-3.json": "21c34fb7480656d0c1efe260e8defceef75ca01e1f529dba03a41e339736f37a",
+    "policy/replay-6.json": "be2ce966b3d095a578f8c24a61c0aebb5093601396aef31f130060e3b1df7fc8"
+  }
+}

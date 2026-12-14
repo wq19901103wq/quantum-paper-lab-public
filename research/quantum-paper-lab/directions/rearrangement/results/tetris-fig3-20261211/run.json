@@ -1,0 +1,71 @@
+{
+  "status": "passed",
+  "status_scope": "Simulation and numerical checks finished. Agreement with the paper is evaluated separately.",
+  "figure_reproduced": false,
+  "paper_reproduced": false,
+  "command": [
+    "python",
+    "scripts/tetris_fig3.py",
+    "--svg",
+    "fig3.svg",
+    "--core",
+    "/path/to/fixed/core.py",
+    "--output",
+    "/path/to/new/metrics.json"
+  ],
+  "scope": "Fig. 3, 28 digitized sizes, independent 50% initial loading, 10000 draws per point, conditional mean and sample SD. Third-party Tetris with local layout conventions, sequential Euclidean assignment. The main run (metrics.json) used compact_surplus=false.",
+  "paper_source": "https://arxiv.org/src/2210.10364v2",
+  "reference_commit": "659a4de322a66cb072fe46df3c7ac2c5fb3f8e9a",
+  "seed": 20261211,
+  "versions": {
+    "numpy": "1.26.4",
+    "scipy": "1.12.0",
+    "numba": "0.61.2"
+  },
+  "hashes": {
+    "fig3_pdf_sha256": "67e91a83db76c1eb1ad6c33b98f639aeb965313d6c698a4481d436717f7fbc8f",
+    "svg_sha256": "6328d52cd68113d019f193a262c7b1b2a38ee61190aa83fb1bdc636ac3791cb3",
+    "core_sha256": "135c1706aa7e892c4f92819a7c4b66edfa145910d07e790206e2c58a0a432897"
+  },
+  "diagnostics": [
+    {
+      "script": "scripts/tetris_fig2a.py",
+      "results": "results/tetris-fig2a-20261211/metrics.json"
+    },
+    {
+      "script": "scripts/tetris_fig3_costs.py",
+      "results": "results/tetris-fig3-20261211/costs.json"
+    },
+    {
+      "script": "scripts/tetris_fig3_costs.py",
+      "additional_arguments": ["--selection-reference", "results/tetris-fig3-20261211/costs.json"],
+      "scope": "Same seven sequential sizes and initial draws. Hold the selected atoms fixed and reassign targets under each distance to separate scoring, rematching and source selection.",
+      "results": "results/tetris-fig3-20261211/selection.json"
+    },
+    {
+      "script": "scripts/tetris_fig3_surplus.py",
+      "scope": "Same 10000 draws per compact size, paired with compact_surplus off and on. The comparison table uses variant_mean and variant_sd for these eight sizes.",
+      "results": "results/tetris-fig3-20261211/surplus.json"
+    },
+    {
+      "script": "scripts/tetris_fig3_fits.py",
+      "results": "results/tetris-fig3-20261211/fit-loading.json"
+    },
+    {
+      "script": "scripts/tetris_fig3_loading.py",
+      "results": "results/tetris-fig3-20261211/staggered-loading.json"
+    },
+    {
+      "script": "scripts/tetris_fig3.py",
+      "additional_arguments": ["--success-budget"],
+      "scope": "10000 successes per size, compact_surplus=false.",
+      "results": "results/tetris-fig3-20261211/success-budget.json"
+    },
+    {
+      "script": "scripts/tetris_fig3_compact_reference.py",
+      "results": "results/tetris-fig3-20261211/compact-reference.json",
+      "third_party_repository": "https://github.com/quentinmarolleau/tetris-sorting",
+      "revision": "317788744aeff817c63b76575445a6d86026787d"
+    }
+  ]
+}

@@ -1,0 +1,24 @@
+{
+  "command": ["python", "-m", "auctopus", "dry-run", "--scenario", "lab-redo"],
+  "scenario": "lab-redo",
+  "upstream_repo": "E-zClap/auctopus",
+  "upstream_tag": "Auctopus 1.0.0",
+  "upstream_commit": "bbb98e3711a8f18a6ca70d4d6787ecaadac9490f",
+  "python": "3.11.15",
+  "platform": "macOS-27.2.1-arm64-arm-64bit",
+  "run_id": "20261209-185827-dry-run",
+  "status": "passed",
+  "exit_code": 0,
+  "stages_done": ["proposals", "theory", "verify", "verify-review", "lab", "figures", "reviewers", "deliver"],
+  "wall_seconds": 2.975,
+  "journal_highlights": [
+    "lab: LAB-DECISION NO-GO, then after the manager's design LAB-DECISION GO",
+    "lab: SAFETY REJECT (review 1) -> lab-safety-fix-1 -> SAFETY APPROVE (review 2)",
+    "acquisition run1 returned status failed",
+    "lab: RERUN-DECISION AMEND -> lab-packet-amend-1 -> SAFETY APPROVE (review 3)",
+    "acquisition run2 returned status done"
+  ],
+  "paper_reproduced": false,
+  "paper_validation_summary": "redesign after safety correction and amended rerun exercised offline; NV experiment, L^2+1 law and signal-drift study not reproducible (prompts/instrument description not released)",
+  "scope": "offline engine workflow with mock models, mock coding agents and local folders; no API keys, no SSH, no instrument"
+}

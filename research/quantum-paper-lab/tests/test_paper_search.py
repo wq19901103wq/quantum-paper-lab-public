@@ -288,6 +288,44 @@ class PaperSearchTests(unittest.TestCase):
             self.assertTrue(forward["citation_url"].endswith(ref))
             self.assertTrue(forward["evidence_url"].endswith(figure))
 
+    def test_reading_threads_indexed_from_document_and_topic(self):
+        threads = self.search.threads
+        self.assertEqual([t["number"] for t in threads], list("①②③④⑤⑥⑦⑧⑨"))
+        self.assertEqual([t["name"] for t in threads],
+                         ["中性原子实验链", "神经解码线", "码结构线", "自动实验线", "测量反馈与振子线",
+                          "量子储备池线", "低光成像线", "Kimble 光子路线", "联网对照方法论线"])
+        by_number = {t["number"]: t for t in threads}
+        self.assertTrue(all(t["question"] and len(t["anchors"]) >= 1 for t in threads))
+        for thread in threads:
+            self.assertTrue(all(anchor in self.search.records for anchor in thread["anchors"]))
+        self.assertEqual([a["id"] for a in by_number["②"]["anchors"]], ["alphaqubit", "arxiv:1811.07835"])
+        self.assertEqual([a["id"] for a in by_number["⑥"]["anchors"]],
+                         ["arxiv:2611.24013", "arxiv:1803.04574", "arxiv:2111.10956"])
+
+    def test_reading_thread_queries_return_their_anchors(self):
+        cases = [
+            ("②", ["alphaqubit", "arxiv:1811.07835"]),
+            ("② 神经解码线", ["alphaqubit", "arxiv:1811.07835"]),
+            ("储备池", ["arxiv:2611.24013", "arxiv:1803.04574", "arxiv:2111.10956"]),
+            ("量子储备池有哪些论文", ["arxiv:2611.24013", "arxiv:1803.04574", "arxiv:2111.10956"]),
+            ("光子", ["neutral-atom-cavity-feedforward"]),
+            ("低光成像", ["arxiv:2409.16856", "https://journals.aps.org/prl/abstract/10.1103/y222-kfxl"]),
+            ("自动实验", ["autonomous-spin-tuning-paper", "arxiv:2001.02589", "k-agents-paper"]),
+            ("方法论", ["arxiv:2402.17761", "arxiv:2611.18504"]),
+            ("KIMBLE", ["neutral-atom-cavity-feedforward"]),
+        ]
+        for query, expected in cases:
+            with self.subTest(query=query):
+                self.assertEqual([r["id"] for r in self.search.find(query, 3)], expected)
+
+    def test_long_questions_are_not_hijacked_by_thread_core_words(self):
+        self.assertEqual(
+            [r["id"] for r in self.search.find("把几个量子储备池的观测合起来能增加记忆容量吗？", 1)],
+            ["arxiv:1803.04574"])
+        self.assertEqual(
+            [r["id"] for r in self.search.find("可不可以用量子储备池处理时间序列", 1)],
+            ["arxiv:2611.24013"])
+
 
 if __name__ == "__main__":
     unittest.main()

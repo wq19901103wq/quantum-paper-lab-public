@@ -1,0 +1,13 @@
+{
+  "recorded_at": "2026-11-01",
+  "kind": "post_run_explanation",
+  "command": "/usr/bin/time -l .deps/loss-env/bin/python scripts/delayed_loss.py --output results/delayed-loss-20261101",
+  "outer_command_exit_code": 1,
+  "simulation_exit_code": null,
+  "simulation_exit_code_note": "子进程退出码未独立捕获，不从 run.json 的完成状态推断为 0。",
+  "completion": "run.json status=passed；run.log 含 stage=complete；metrics、模型、三组样本与轨迹齐备。",
+  "outer_failure": "time: sysctl kern.clockrate: Operation not permitted",
+  "timing_source": "process-time.log",
+  "whole_command_seconds": {"real": 13.41, "user": 7.30, "sys": 0.90},
+  "handling": "保留原始 run.json、metrics.json 和日志；未因外层 time 错误重新采样。"
+}

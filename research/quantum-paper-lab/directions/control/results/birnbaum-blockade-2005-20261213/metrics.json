@@ -1,0 +1,170 @@
+{
+  "doi": "10.1038/nature03804",
+  "supplement_sha256": "10c3d35eee45fb9ef037112da97ae66b5eb50cda0b9eb6a358a1c3dda1410d55",
+  "empty_cavity_n": 0.05,
+  "spectrum": {
+    "groups": [
+      1,
+      13,
+      23
+    ],
+    "states": [
+      9,
+      29,
+      49
+    ],
+    "printed_rows": 19,
+    "max_abs_delta": 0.00042719099991594955,
+    "gaps": [
+      0.5857864376269051,
+      0.5857864376269051
+    ],
+    "gap_paper": 0.5857864376269049,
+    "gap_deltas": [
+      2.220446049250313e-16,
+      2.220446049250313e-16
+    ],
+    "first_nonzero_pair_resonance": 0.25819888974716043,
+    "passed": true
+  },
+  "steady_state": {
+    "points": [
+      {
+        "case": "degenerate",
+        "x": -1,
+        "parameters": [
+          33.9,
+          4.1,
+          2.6
+        ],
+        "paper_g2": 0.03,
+        "tolerance": 0.005,
+        "g2": 0.03498273765234473,
+        "delta": 0.004982737652344728,
+        "transmission": 0.08602751938892665,
+        "relative_change": {
+          "n_z": 2.0978381365388543e-08,
+          "factorial2": 5.9222971069416985e-06,
+          "g2": 5.964254119694701e-06
+        },
+        "converged": true,
+        "passed": true
+      },
+      {
+        "case": "corrected",
+        "x": -1,
+        "parameters": [
+          33.9,
+          4.1,
+          2.6,
+          4.4,
+          -43.0
+        ],
+        "paper_g2": 0.02,
+        "tolerance": 0.005,
+        "g2": 0.05392851900067534,
+        "delta": 0.03392851900067534,
+        "transmission": 0.06048524865478895,
+        "relative_change": {
+          "n_z": 1.1888922291092285e-08,
+          "factorial2": 1.2579303402482367e-05,
+          "g2": 1.2603081546602724e-05
+        },
+        "converged": true,
+        "passed": false,
+        "figure_g2": 0.022614888813651274,
+        "figure_T": 0.06159668135796886
+      },
+      {
+        "case": "strong_red",
+        "x": -1,
+        "parameters": [
+          50.0,
+          1.0,
+          1.0
+        ],
+        "paper_g2": 0.002,
+        "tolerance": 0.0005,
+        "g2": 0.0016095892929867094,
+        "delta": -0.0003904107070132907,
+        "transmission": 0.05958994637767631,
+        "relative_change": {
+          "n_z": 1.580513497856373e-11,
+          "factorial2": 1.641941649310752e-08,
+          "g2": 1.6451026763064647e-08
+        },
+        "converged": true,
+        "passed": true,
+        "figure_g2": 0.0015916932576300715,
+        "figure_T": 0.05958331203526825
+      },
+      {
+        "case": "strong_blue",
+        "x": 1,
+        "parameters": [
+          50.0,
+          1.0,
+          1.0
+        ],
+        "paper_g2": 0.002,
+        "tolerance": 0.0005,
+        "g2": 0.0016095892929867094,
+        "delta": -0.0003904107070132907,
+        "transmission": 0.05958994637767631,
+        "relative_change": {
+          "n_z": 1.580513497856373e-11,
+          "factorial2": 1.641941649310752e-08,
+          "g2": 1.6451026763064647e-08
+        },
+        "converged": true,
+        "passed": true,
+        "figure_g2": 0.0015922746555443838,
+        "figure_T": 0.059593352645477556
+      }
+    ],
+    "passed": 3,
+    "max_residual": 9.084440100994413e-15,
+    "all_valid": true
+  },
+  "diagnostic_only": {
+    "N4": {
+      "log10_g2": {
+        "count": 101,
+        "within": 0,
+        "tolerance": 0.0355,
+        "median": 0.3087866352793849,
+        "maximum": 0.8486392035447017,
+        "x_at_max": 0.2946961769578753
+      },
+      "T": {
+        "count": 88,
+        "within": 88,
+        "tolerance": 0.00164,
+        "median": 0.00023446161157964656,
+        "maximum": 0.0015786500257750323,
+        "x_at_max": 0.4135302003800065
+      },
+      "max_residual": 2.2643019336380205e-14
+    },
+    "z2_y1": {
+      "log10_g2": {
+        "count": 101,
+        "within": 101,
+        "tolerance": 0.0355,
+        "median": 0.007904056305416296,
+        "maximum": 0.030270531497284203,
+        "x_at_max": -0.35360491803496996
+      },
+      "T": {
+        "count": 88,
+        "within": 88,
+        "tolerance": 0.00164,
+        "median": 0.00018787026932563702,
+        "maximum": 0.001637391997545451,
+        "x_at_max": -0.9739002241537046
+      },
+      "max_residual": 2.2016391393884817e-14
+    }
+  },
+  "paper_reproduced": false
+}

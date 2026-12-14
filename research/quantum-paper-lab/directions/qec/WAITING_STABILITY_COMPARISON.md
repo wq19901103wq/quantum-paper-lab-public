@@ -105,7 +105,7 @@ C 是幸存条件错误，F 将不可恢复丢失也算作任务失败。两者�
 
 新模拟中，构建模型 0.036523 秒、Clifft 采样 1.544155 秒、回放 8.902344 秒。`replay_streams=600000` 是每个 shot 的三个 delay 回放，不是 600,000 个独立样本。内部计时不含完整启动和末尾写入，外层墙钟另列；峰值 RSS 为各进程累计值。这些都不是在线单条解码或硬件反馈延迟。
 
-实际环境为 macOS ARM、Python 3.12.13、NumPy 1.26.4、Stim 1.16.0、Clifft 0.7.0；分析新增 SciPy 1.16.3。安装首次遇到 uv 缓存权限问题，获准重试后成功；下载 19.9 MiB，准备阶段约 6 分 9 秒。前置搜索与安装的总时间未完整计量，未算入上述模拟成本。旧模拟外层计时权限失败、独立退出码未知的历史说明（公开版未附）保持原样。
+实际环境为 macOS ARM、Python 3.12.13、NumPy 1.26.4、Stim 1.16.0、Clifft 0.7.0；分析新增 SciPy 1.16.3。安装首次遇到 uv 缓存权限问题，获准重试后成功；下载 19.9 MiB，准备阶段约 6 分 9 秒。前置搜索与安装的总时间未完整计量，未算入上述模拟成本。旧模拟外层计时权限失败、独立退出码未知的[历史说明](results/delayed-loss-20261101/execution-notes.json)保持原样。
 
 三项新增测试已通过：小样本三值事件全枚举与分布求和一致；配对结构影响区间并匹配已知二项检验算例；无不一致项和对称模型边界正常。未改动原电路、解码或等待通道脚本。
 
@@ -124,7 +124,7 @@ C 是幸存条件错误，F 将不可恢复丢失也算作任务失败。两者�
   --seeds 104 105 106 107 108 109 110 111 112 113
 ```
 
-分析默认读取旧 seed 101–103 的原目录和新 seed 104–113 的上述目录。若另行重新采样，应使用新的输出目录，并由外层进程记录真实的 `exit_code`、`outer_wall_seconds`，写入新目录的 `execution-notes.json` 后，再以 `--new` 指定该目录分析。这份说明不是 `delayed_loss.py` 自动生成，不能从旧目录复制退出码或耗时。[模拟运行](results/delayed-loss-stability-20261101/run.json)、模拟执行说明（公开版未附）、[分析运行](results/waiting-stability-20261101/run.json)及分析执行说明（公开版未附）保留完整参数、版本、输入及冻结协议摘要。
+分析默认读取旧 seed 101–103 的原目录和新 seed 104–113 的上述目录。若另行重新采样，应使用新的输出目录，并由外层进程记录真实的 `exit_code`、`outer_wall_seconds`，写入新目录的 `execution-notes.json` 后，再以 `--new` 指定该目录分析。这份说明不是 `delayed_loss.py` 自动生成，不能从旧目录复制退出码或耗时。[模拟运行](results/delayed-loss-stability-20261101/run.json)、[模拟执行说明](results/delayed-loss-stability-20261101/execution-notes.json)、[分析运行](results/waiting-stability-20261101/run.json)及[分析执行说明](results/waiting-stability-20261101/execution-notes.json)保留完整参数、版本、输入及冻结协议摘要。
 
 ## 公开参考与已有工作的联系
 

@@ -1,0 +1,14 @@
+{
+  "scenario": "lab-redo",
+  "stages_done": ["proposals", "theory", "verify", "verify-review", "lab", "figures", "reviewers", "deliver"],
+  "exit_code": 0,
+  "journal_lines": 60,
+  "journal_mechanisms": {
+    "manager_redesign": "LAB-DECISION NO-GO -> after the manager's design LAB-DECISION GO",
+    "safety_correction": "SAFETY REJECT (review 1) -> lab-safety-fix-1 -> SAFETY APPROVE (review 2)",
+    "failed_acquisition": "acquisition run1 returned status failed",
+    "amended_rerun": "RERUN-DECISION AMEND -> lab-packet-amend-1 -> SAFETY APPROVE (review 3) -> run2 done",
+    "decision_log": "decisions-journal.md with timestamps"
+  },
+  "paper_reproduced": false
+}

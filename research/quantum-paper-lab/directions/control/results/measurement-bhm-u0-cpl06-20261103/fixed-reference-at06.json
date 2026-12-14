@@ -1,0 +1,163 @@
+{
+  "status": "completed_reference_only",
+  "paper_reproduced": false,
+  "created_at": "2026-11-03T08:53:10.001564+00:00",
+  "physical": {
+    "task": "bhm",
+    "interaction": 0.0,
+    "periodic": false,
+    "dt": 0.2,
+    "strength": 0.3,
+    "gamma_time": 0.6,
+    "admixture": 0.1
+  },
+  "source_settings_sha256": "eccd8bdb40ac6a96d28506691dca698a274d33977bad5a6ea35fc41aba01d410",
+  "eval_seed": 100042,
+  "episodes_per_case": 1000,
+  "metric": "energy and squared-overlap fidelity; full-sample mean and sample SD",
+  "method": "reuse first 10 steps of existing 20-step fixed-feedback trajectories; all six prefixes recomputed with the new horizon and same reset/dynamics keys",
+  "independent_new_test_samples": 0,
+  "replayed_trajectory_evaluations": 7000,
+  "reward_note": "terminal rewards differ at step10 and are excluded from prefix comparison; state evolution, controls, energy and fidelity agree",
+  "selection": "all three original preset scales reported in both modes; no selection by test outcomes",
+  "zero_feedback": {
+    "episodes": 1000,
+    "final_energy_mean": -7.706918712756306e-06,
+    "final_energy_sd": 1.720497593459459e-06,
+    "final_fidelity_mean": 0.0580943762511015,
+    "final_fidelity_sd": 0.010547762622999574
+  },
+  "zero_replay_max_abs_error": {
+    "energy": 1.8430833961247117e-06,
+    "fidelity": 1.4901161193847656e-07,
+    "reward": 0.0,
+    "control": 0.0
+  },
+  "fixed": [
+    {
+      "mode": "bounded",
+      "scale": 0.25,
+      "source_file": "results/measurement-bhm-u0-fixed-comparison-20261103/bounded-scale0.25.npz",
+      "source_sha256": "faceba44aa34b6bc11044aac5808ea1d8ea17d26b9ab9c8a7535e3c36387a095",
+      "endpoint_index": 9,
+      "episodes": 1000,
+      "final_energy_mean": -0.08948029099637643,
+      "final_energy_sd": 0.07123083596420034,
+      "final_fidelity_mean": 0.0579275414114818,
+      "final_fidelity_sd": 0.012175297247842456,
+      "prefix_replay_max_abs_error": {
+        "energy": 0.0,
+        "fidelity": 0.0,
+        "control": 0.0,
+        "raw_control": 0.0,
+        "obs": 0.0
+      }
+    },
+    {
+      "mode": "bounded",
+      "scale": 1.0,
+      "source_file": "results/measurement-bhm-u0-fixed-comparison-20261103/bounded-scale1.npz",
+      "source_sha256": "116e92d0a066324f47f23bb4edeb602813584fa1afe2eff5cfd372c86e1e2fb3",
+      "endpoint_index": 9,
+      "episodes": 1000,
+      "final_energy_mean": -1.1358817005148159,
+      "final_energy_sd": 0.7762636187097537,
+      "final_fidelity_mean": 0.06648404918867164,
+      "final_fidelity_sd": 0.029946561407267033,
+      "prefix_replay_max_abs_error": {
+        "energy": 0.0,
+        "fidelity": 0.0,
+        "control": 0.0,
+        "raw_control": 0.0,
+        "obs": 0.0
+      }
+    },
+    {
+      "mode": "bounded",
+      "scale": 4.0,
+      "source_file": "results/measurement-bhm-u0-fixed-comparison-20261103/bounded-scale4.npz",
+      "source_sha256": "12a92da9bd1f4dd8b5247116f2694acd86206be8f28527b030af6b4cbc0e781d",
+      "endpoint_index": 9,
+      "episodes": 1000,
+      "final_energy_mean": -1.298500796190463,
+      "final_energy_sd": 0.9804957923566452,
+      "final_fidelity_mean": 0.011910944833169651,
+      "final_fidelity_sd": 0.018204459854534793,
+      "prefix_replay_max_abs_error": {
+        "energy": 0.0,
+        "fidelity": 0.0,
+        "control": 0.0,
+        "raw_control": 0.0,
+        "obs": 0.0
+      }
+    },
+    {
+      "mode": "unbounded",
+      "scale": 0.25,
+      "source_file": "results/measurement-bhm-u0-fixed-comparison-20261103/unbounded-scale0.25.npz",
+      "source_sha256": "faceba44aa34b6bc11044aac5808ea1d8ea17d26b9ab9c8a7535e3c36387a095",
+      "endpoint_index": 9,
+      "episodes": 1000,
+      "final_energy_mean": -0.08948029099637643,
+      "final_energy_sd": 0.07123083596420034,
+      "final_fidelity_mean": 0.0579275414114818,
+      "final_fidelity_sd": 0.012175297247842456,
+      "prefix_replay_max_abs_error": {
+        "energy": 0.0,
+        "fidelity": 0.0,
+        "control": 0.0,
+        "raw_control": 0.0,
+        "obs": 0.0
+      }
+    },
+    {
+      "mode": "unbounded",
+      "scale": 1.0,
+      "source_file": "results/measurement-bhm-u0-fixed-comparison-20261103/unbounded-scale1.npz",
+      "source_sha256": "116e92d0a066324f47f23bb4edeb602813584fa1afe2eff5cfd372c86e1e2fb3",
+      "endpoint_index": 9,
+      "episodes": 1000,
+      "final_energy_mean": -1.1358817005148159,
+      "final_energy_sd": 0.7762636187097537,
+      "final_fidelity_mean": 0.06648404918867164,
+      "final_fidelity_sd": 0.029946561407267033,
+      "prefix_replay_max_abs_error": {
+        "energy": 0.0,
+        "fidelity": 0.0,
+        "control": 0.0,
+        "raw_control": 0.0,
+        "obs": 0.0
+      }
+    },
+    {
+      "mode": "unbounded",
+      "scale": 4.0,
+      "source_file": "results/measurement-bhm-u0-fixed-comparison-20261103/unbounded-scale4.npz",
+      "source_sha256": "56e6b9f033a42e9d8613dac05d88c601cc8bba086e7a58f522814cef8a92add9",
+      "endpoint_index": 9,
+      "episodes": 1000,
+      "final_energy_mean": -1.2992240780508146,
+      "final_energy_sd": 0.9814014213379342,
+      "final_fidelity_mean": 0.01200956543577604,
+      "final_fidelity_sd": 0.018349210935088615,
+      "prefix_replay_max_abs_error": {
+        "energy": 0.0,
+        "fidelity": 0.0,
+        "control": 0.0,
+        "raw_control": 0.0,
+        "obs": 0.0
+      }
+    }
+  ],
+  "trained_policy": "pending final update20000; no partial-policy result included",
+  "code_sha256": {
+    "compare_measurement_fixed.py": "c3020b367874287e0677ef74f431ee82de84e3e39b9d02bf71ad7881a7427541",
+    "measurement_feedback.py": "e3243fe1da3e1195fc9e672ef0f3890d4f5a830788c82b99cf00b85ae6f1dba8"
+  },
+  "limitations": [
+    "local fixed references, not author-selected absolute scales",
+    "bounded mode clips record*beta and alpha; unbounded is sensitivity only",
+    "shared random stream, not independent samples across scales",
+    "first measurement alpha=0 and initial mixture remain local choices; open boundary is supported by CPL Fig.2 ground energy (see boundary-check.json)"
+  ]
+}

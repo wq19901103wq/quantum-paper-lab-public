@@ -1,0 +1,981 @@
+{
+  "paper": "arXiv:2509.10756v3",
+  "panels": [
+    "4"
+  ],
+  "condition": "feature",
+  "metric": "RMSE = sqrt(mean squared error + 1e-8) per detuning; average all 40 points equally. Fig. 5b uses the population variance of the estimated detuning across the 10000 test trajectories at each detuning.",
+  "reference": "MLflow for mean network RMSE; released weights for pointwise RMSE and estimator variance. Bayesian reference curves reuse earlier same-record integration without RMSE smoothing.",
+  "comparison": {
+    "single": {
+      "author_logged_rmse": 0.24286618828773499,
+      "difference_from_logged_rmse": -0.0016854511931430893,
+      "rmse": {
+        "reference_mean": 0.2428661758210743,
+        "retrained_mean": 0.2411807370945919,
+        "mean_difference": -0.0016854387264823468,
+        "mean_absolute_difference": 0.016785243252078308,
+        "max_absolute_difference": 0.040094757148134375,
+        "worst_delta": 0.1076923076923077,
+        "worst_reference": 0.30606298926631836,
+        "worst_retrained": 0.34615774641445274,
+        "worst_signed_difference": 0.040094757148134375
+      }
+    },
+    "ensemble": {
+      "author_logged_rmse": 0.23870894312858582,
+      "difference_from_logged_rmse": 0.007557073145044418,
+      "rmse": {
+        "reference_mean": 0.23870893694338485,
+        "retrained_mean": 0.24626601627363023,
+        "mean_difference": 0.007557079330245348,
+        "mean_absolute_difference": 0.02896040315956496,
+        "max_absolute_difference": 0.08832439689891708,
+        "worst_delta": 0.05384615384615385,
+        "worst_reference": 0.36736348629039944,
+        "worst_retrained": 0.4556878831893165,
+        "worst_signed_difference": 0.08832439689891708
+      }
+    }
+  },
+  "counts": {
+    "published_weights": {
+      "ensemble_lower_rmse": 29
+    },
+    "retrained": {
+      "ensemble_lower_rmse": 26
+    }
+  },
+  "records": [
+    {
+      "delta": 0.0,
+      "samples": 10000,
+      "bayes_rmse": {
+        "bayes_clean_500": 0.26926433950673156,
+        "bayes_noisy_100": 0.655720039495827
+      },
+      "single": {
+        "rmse": {
+          "published_weights": 0.3997621182592915,
+          "retrained": 0.4386287859631701,
+          "difference": 0.03886666770387864
+        }
+      },
+      "ensemble": {
+        "rmse": {
+          "published_weights": 0.41691971246077664,
+          "retrained": 0.5051293813881242,
+          "difference": 0.0882096689273476
+        }
+      }
+    },
+    {
+      "delta": 0.05384615384615385,
+      "samples": 10000,
+      "bayes_rmse": {
+        "bayes_clean_500": 0.22276236253811416,
+        "bayes_noisy_100": 0.6144751358737587
+      },
+      "single": {
+        "rmse": {
+          "published_weights": 0.3516828470457937,
+          "retrained": 0.39116219557387044,
+          "difference": 0.03947934852807672
+        }
+      },
+      "ensemble": {
+        "rmse": {
+          "published_weights": 0.36736348629039944,
+          "retrained": 0.4556878831893165,
+          "difference": 0.08832439689891708
+        }
+      }
+    },
+    {
+      "delta": 0.1076923076923077,
+      "samples": 10000,
+      "bayes_rmse": {
+        "bayes_clean_500": 0.18279037574687576,
+        "bayes_noisy_100": 0.5633989117813313
+      },
+      "single": {
+        "rmse": {
+          "published_weights": 0.30606298926631836,
+          "retrained": 0.34615774641445274,
+          "difference": 0.040094757148134375
+        }
+      },
+      "ensemble": {
+        "rmse": {
+          "published_weights": 0.32007093657125457,
+          "retrained": 0.40738231437804734,
+          "difference": 0.08731137780679277
+        }
+      }
+    },
+    {
+      "delta": 0.16153846153846155,
+      "samples": 10000,
+      "bayes_rmse": {
+        "bayes_clean_500": 0.15246129898570362,
+        "bayes_noisy_100": 0.5270884018256959
+      },
+      "single": {
+        "rmse": {
+          "published_weights": 0.2666922526752385,
+          "retrained": 0.3067364645530405,
+          "difference": 0.040044211877801994
+        }
+      },
+      "ensemble": {
+        "rmse": {
+          "published_weights": 0.27776993313843457,
+          "retrained": 0.36382615088158327,
+          "difference": 0.0860562177431487
+        }
+      }
+    },
+    {
+      "delta": 0.2153846153846154,
+      "samples": 10000,
+      "bayes_rmse": {
+        "bayes_clean_500": 0.1363928548147345,
+        "bayes_noisy_100": 0.4893308105798059
+      },
+      "single": {
+        "rmse": {
+          "published_weights": 0.2324210444852974,
+          "retrained": 0.27166991040896676,
+          "difference": 0.03924886592366936
+        }
+      },
+      "ensemble": {
+        "rmse": {
+          "published_weights": 0.23987434614071615,
+          "retrained": 0.3233524017679014,
+          "difference": 0.08347805562718527
+        }
+      }
+    },
+    {
+      "delta": 0.2692307692307693,
+      "samples": 10000,
+      "bayes_rmse": {
+        "bayes_clean_500": 0.12642745874331857,
+        "bayes_noisy_100": 0.4578488982625629
+      },
+      "single": {
+        "rmse": {
+          "published_weights": 0.20222060526216704,
+          "retrained": 0.23925516369444247,
+          "difference": 0.03703455843227543
+        }
+      },
+      "ensemble": {
+        "rmse": {
+          "published_weights": 0.20485220252268702,
+          "retrained": 0.2841972732833565,
+          "difference": 0.07934507076066946
+        }
+      }
+    },
+    {
+      "delta": 0.3230769230769231,
+      "samples": 10000,
+      "bayes_rmse": {
+        "bayes_clean_500": 0.13381276241974488,
+        "bayes_noisy_100": 0.43247597254873477
+      },
+      "single": {
+        "rmse": {
+          "published_weights": 0.18678820210367258,
+          "retrained": 0.2190521229367528,
+          "difference": 0.03226392083308022
+        }
+      },
+      "ensemble": {
+        "rmse": {
+          "published_weights": 0.18340033559797428,
+          "retrained": 0.25385712973591906,
+          "difference": 0.07045679413794478
+        }
+      }
+    },
+    {
+      "delta": 0.3769230769230769,
+      "samples": 10000,
+      "bayes_rmse": {
+        "bayes_clean_500": 0.1456838517660921,
+        "bayes_noisy_100": 0.4098220686617131
+      },
+      "single": {
+        "rmse": {
+          "published_weights": 0.18017008851858907,
+          "retrained": 0.20268214942240745,
+          "difference": 0.02251206090381838
+        }
+      },
+      "ensemble": {
+        "rmse": {
+          "published_weights": 0.1711854215543735,
+          "retrained": 0.2276772757189989,
+          "difference": 0.056491854164625405
+        }
+      }
+    },
+    {
+      "delta": 0.4307692307692308,
+      "samples": 10000,
+      "bayes_rmse": {
+        "bayes_clean_500": 0.15896687817377295,
+        "bayes_noisy_100": 0.3934594619591857
+      },
+      "single": {
+        "rmse": {
+          "published_weights": 0.18309005629448424,
+          "retrained": 0.1945112918083397,
+          "difference": 0.01142123551385546
+        }
+      },
+      "ensemble": {
+        "rmse": {
+          "published_weights": 0.17036431088031256,
+          "retrained": 0.20907712814187118,
+          "difference": 0.03871281726155862
+        }
+      }
+    },
+    {
+      "delta": 0.48461538461538467,
+      "samples": 10000,
+      "bayes_rmse": {
+        "bayes_clean_500": 0.17034253233117008,
+        "bayes_noisy_100": 0.37543066880539067
+      },
+      "single": {
+        "rmse": {
+          "published_weights": 0.1909154924245864,
+          "retrained": 0.19194595607191503,
+          "difference": 0.0010304636473286166
+        }
+      },
+      "ensemble": {
+        "rmse": {
+          "published_weights": 0.17670805911342138,
+          "retrained": 0.19750132928075587,
+          "difference": 0.020793270167334482
+        }
+      }
+    },
+    {
+      "delta": 0.5384615384615385,
+      "samples": 10000,
+      "bayes_rmse": {
+        "bayes_clean_500": 0.17838771570708825,
+        "bayes_noisy_100": 0.35653936726186214
+      },
+      "single": {
+        "rmse": {
+          "published_weights": 0.20077821268337093,
+          "retrained": 0.1899940496722018,
+          "difference": -0.010784163011169134
+        }
+      },
+      "ensemble": {
+        "rmse": {
+          "published_weights": 0.18548139428759272,
+          "retrained": 0.18768474467512247,
+          "difference": 0.002203350387529751
+        }
+      }
+    },
+    {
+      "delta": 0.5923076923076923,
+      "samples": 10000,
+      "bayes_rmse": {
+        "bayes_clean_500": 0.18439439735093308,
+        "bayes_noisy_100": 0.3557743006163251
+      },
+      "single": {
+        "rmse": {
+          "published_weights": 0.2141378777300639,
+          "retrained": 0.1959117619949747,
+          "difference": -0.0182261157350892
+        }
+      },
+      "ensemble": {
+        "rmse": {
+          "published_weights": 0.20041947060369109,
+          "retrained": 0.1893843235707255,
+          "difference": -0.011035147032965598
+        }
+      }
+    },
+    {
+      "delta": 0.6461538461538462,
+      "samples": 10000,
+      "bayes_rmse": {
+        "bayes_clean_500": 0.18681678232634646,
+        "bayes_noisy_100": 0.3385269854726824
+      },
+      "single": {
+        "rmse": {
+          "published_weights": 0.22476793230514014,
+          "retrained": 0.20029319853128877,
+          "difference": -0.02447473377385137
+        }
+      },
+      "ensemble": {
+        "rmse": {
+          "published_weights": 0.21273773059346893,
+          "retrained": 0.19065264326681935,
+          "difference": -0.022085087326649572
+        }
+      }
+    },
+    {
+      "delta": 0.7000000000000001,
+      "samples": 10000,
+      "bayes_rmse": {
+        "bayes_clean_500": 0.1851757613707775,
+        "bayes_noisy_100": 0.33530221812411914
+      },
+      "single": {
+        "rmse": {
+          "published_weights": 0.23581596197161434,
+          "retrained": 0.20787321139623344,
+          "difference": -0.027942750575380898
+        }
+      },
+      "ensemble": {
+        "rmse": {
+          "published_weights": 0.22643437155972695,
+          "retrained": 0.19747213442200573,
+          "difference": -0.028962237137721225
+        }
+      }
+    },
+    {
+      "delta": 0.7538461538461538,
+      "samples": 10000,
+      "bayes_rmse": {
+        "bayes_clean_500": 0.18567002258778503,
+        "bayes_noisy_100": 0.3308754475816215
+      },
+      "single": {
+        "rmse": {
+          "published_weights": 0.24287116953395832,
+          "retrained": 0.21417090885743437,
+          "difference": -0.028700260676523953
+        }
+      },
+      "ensemble": {
+        "rmse": {
+          "published_weights": 0.2354518327642036,
+          "retrained": 0.2048464311743424,
+          "difference": -0.030605401589861192
+        }
+      }
+    },
+    {
+      "delta": 0.8076923076923077,
+      "samples": 10000,
+      "bayes_rmse": {
+        "bayes_clean_500": 0.1774746022318006,
+        "bayes_noisy_100": 0.3270067849972224
+      },
+      "single": {
+        "rmse": {
+          "published_weights": 0.2471403332967562,
+          "retrained": 0.2190147693771878,
+          "difference": -0.028125563919568386
+        }
+      },
+      "ensemble": {
+        "rmse": {
+          "published_weights": 0.24226803591243815,
+          "retrained": 0.21054715010253963,
+          "difference": -0.031720885809898514
+        }
+      }
+    },
+    {
+      "delta": 0.8615384615384616,
+      "samples": 10000,
+      "bayes_rmse": {
+        "bayes_clean_500": 0.1754210917258075,
+        "bayes_noisy_100": 0.3205645531666579
+      },
+      "single": {
+        "rmse": {
+          "published_weights": 0.25110581735477844,
+          "retrained": 0.22398884384478643,
+          "difference": -0.02711697350999201
+        }
+      },
+      "ensemble": {
+        "rmse": {
+          "published_weights": 0.24784482144241596,
+          "retrained": 0.21595157434182718,
+          "difference": -0.03189324710058877
+        }
+      }
+    },
+    {
+      "delta": 0.9153846153846155,
+      "samples": 10000,
+      "bayes_rmse": {
+        "bayes_clean_500": 0.17214553931127324,
+        "bayes_noisy_100": 0.32461483277479103
+      },
+      "single": {
+        "rmse": {
+          "published_weights": 0.2524821486004359,
+          "retrained": 0.2282516347221647,
+          "difference": -0.024230513878271187
+        }
+      },
+      "ensemble": {
+        "rmse": {
+          "published_weights": 0.251137242422931,
+          "retrained": 0.2202215920245747,
+          "difference": -0.03091565039835631
+        }
+      }
+    },
+    {
+      "delta": 0.9692307692307693,
+      "samples": 10000,
+      "bayes_rmse": {
+        "bayes_clean_500": 0.1684710119370317,
+        "bayes_noisy_100": 0.31342704060481047
+      },
+      "single": {
+        "rmse": {
+          "published_weights": 0.2516219894425041,
+          "retrained": 0.23098328509156643,
+          "difference": -0.020638704350937648
+        }
+      },
+      "ensemble": {
+        "rmse": {
+          "published_weights": 0.2513874401562933,
+          "retrained": 0.2225657066542495,
+          "difference": -0.028821733502043784
+        }
+      }
+    },
+    {
+      "delta": 1.0230769230769232,
+      "samples": 10000,
+      "bayes_rmse": {
+        "bayes_clean_500": 0.16628869450345252,
+        "bayes_noisy_100": 0.3171787914294058
+      },
+      "single": {
+        "rmse": {
+          "published_weights": 0.24388495968109256,
+          "retrained": 0.22827600379056817,
+          "difference": -0.015608955890524384
+        }
+      },
+      "ensemble": {
+        "rmse": {
+          "published_weights": 0.2451318077549322,
+          "retrained": 0.22050778817894867,
+          "difference": -0.024624019575983536
+        }
+      }
+    },
+    {
+      "delta": 1.076923076923077,
+      "samples": 10000,
+      "bayes_rmse": {
+        "bayes_clean_500": 0.16582715216874513,
+        "bayes_noisy_100": 0.31513690070008227
+      },
+      "single": {
+        "rmse": {
+          "published_weights": 0.24469332055828724,
+          "retrained": 0.2327234677352538,
+          "difference": -0.01196985282303345
+        }
+      },
+      "ensemble": {
+        "rmse": {
+          "published_weights": 0.2464032304634364,
+          "retrained": 0.22311768735953963,
+          "difference": -0.023285543103896772
+        }
+      }
+    },
+    {
+      "delta": 1.1307692307692307,
+      "samples": 10000,
+      "bayes_rmse": {
+        "bayes_clean_500": 0.16161884671059223,
+        "bayes_noisy_100": 0.31522828766190447
+      },
+      "single": {
+        "rmse": {
+          "published_weights": 0.2426210183329465,
+          "retrained": 0.23420311483119496,
+          "difference": -0.008417903501751534
+        }
+      },
+      "ensemble": {
+        "rmse": {
+          "published_weights": 0.24428470934817945,
+          "retrained": 0.22309923485682606,
+          "difference": -0.021185474491353384
+        }
+      }
+    },
+    {
+      "delta": 1.1846153846153846,
+      "samples": 10000,
+      "bayes_rmse": {
+        "bayes_clean_500": 0.16360913048377326,
+        "bayes_noisy_100": 0.31662505816376474
+      },
+      "single": {
+        "rmse": {
+          "published_weights": 0.23825806863658516,
+          "retrained": 0.23321126629361327,
+          "difference": -0.00504680234297189
+        }
+      },
+      "ensemble": {
+        "rmse": {
+          "published_weights": 0.2402567357127927,
+          "retrained": 0.221225777712944,
+          "difference": -0.01903095799984872
+        }
+      }
+    },
+    {
+      "delta": 1.2384615384615385,
+      "samples": 10000,
+      "bayes_rmse": {
+        "bayes_clean_500": 0.16266437452012553,
+        "bayes_noisy_100": 0.3123509919325049
+      },
+      "single": {
+        "rmse": {
+          "published_weights": 0.23613321849267557,
+          "retrained": 0.23296144616097342,
+          "difference": -0.003171772331702155
+        }
+      },
+      "ensemble": {
+        "rmse": {
+          "published_weights": 0.2367342121018028,
+          "retrained": 0.22093917288344567,
+          "difference": -0.01579503921835712
+        }
+      }
+    },
+    {
+      "delta": 1.2923076923076924,
+      "samples": 10000,
+      "bayes_rmse": {
+        "bayes_clean_500": 0.16336307073015388,
+        "bayes_noisy_100": 0.31190435679032424
+      },
+      "single": {
+        "rmse": {
+          "published_weights": 0.23288261373920796,
+          "retrained": 0.23122154659025473,
+          "difference": -0.001661067148953227
+        }
+      },
+      "ensemble": {
+        "rmse": {
+          "published_weights": 0.23265083848708754,
+          "retrained": 0.21820991910422255,
+          "difference": -0.014440919382864986
+        }
+      }
+    },
+    {
+      "delta": 1.3461538461538463,
+      "samples": 10000,
+      "bayes_rmse": {
+        "bayes_clean_500": 0.15908866887140702,
+        "bayes_noisy_100": 0.3154680233310602
+      },
+      "single": {
+        "rmse": {
+          "published_weights": 0.23254795389568597,
+          "retrained": 0.2299854320816933,
+          "difference": -0.002562521813992663
+        }
+      },
+      "ensemble": {
+        "rmse": {
+          "published_weights": 0.22974472956080183,
+          "retrained": 0.2163088565514785,
+          "difference": -0.013435873009323335
+        }
+      }
+    },
+    {
+      "delta": 1.4000000000000001,
+      "samples": 10000,
+      "bayes_rmse": {
+        "bayes_clean_500": 0.1617690992738994,
+        "bayes_noisy_100": 0.31294629479863595
+      },
+      "single": {
+        "rmse": {
+          "published_weights": 0.2320986008310474,
+          "retrained": 0.22821529170639027,
+          "difference": -0.003883309124657147
+        }
+      },
+      "ensemble": {
+        "rmse": {
+          "published_weights": 0.22737188089181537,
+          "retrained": 0.21529250605311084,
+          "difference": -0.012079374838704526
+        }
+      }
+    },
+    {
+      "delta": 1.453846153846154,
+      "samples": 10000,
+      "bayes_rmse": {
+        "bayes_clean_500": 0.1607061223555456,
+        "bayes_noisy_100": 0.32033291624488264
+      },
+      "single": {
+        "rmse": {
+          "published_weights": 0.23536621078606282,
+          "retrained": 0.22975236216910086,
+          "difference": -0.005613848616961958
+        }
+      },
+      "ensemble": {
+        "rmse": {
+          "published_weights": 0.22811482614219875,
+          "retrained": 0.217262443282719,
+          "difference": -0.010852382859479759
+        }
+      }
+    },
+    {
+      "delta": 1.5076923076923077,
+      "samples": 10000,
+      "bayes_rmse": {
+        "bayes_clean_500": 0.16430294667734127,
+        "bayes_noisy_100": 0.32480660056048255
+      },
+      "single": {
+        "rmse": {
+          "published_weights": 0.23993173740073734,
+          "retrained": 0.23279085508568653,
+          "difference": -0.007140882315050806
+        }
+      },
+      "ensemble": {
+        "rmse": {
+          "published_weights": 0.23107395736670736,
+          "retrained": 0.22050890464717243,
+          "difference": -0.010565052719534923
+        }
+      }
+    },
+    {
+      "delta": 1.5615384615384615,
+      "samples": 10000,
+      "bayes_rmse": {
+        "bayes_clean_500": 0.16461754199751158,
+        "bayes_noisy_100": 0.322745967438976
+      },
+      "single": {
+        "rmse": {
+          "published_weights": 0.2414015831435588,
+          "retrained": 0.23207014942269236,
+          "difference": -0.00933143372086645
+        }
+      },
+      "ensemble": {
+        "rmse": {
+          "published_weights": 0.23090840231653176,
+          "retrained": 0.21999763020459714,
+          "difference": -0.010910772111934613
+        }
+      }
+    },
+    {
+      "delta": 1.6153846153846154,
+      "samples": 10000,
+      "bayes_rmse": {
+        "bayes_clean_500": 0.1646417891399778,
+        "bayes_noisy_100": 0.32466647820869554
+      },
+      "single": {
+        "rmse": {
+          "published_weights": 0.24186985043015893,
+          "retrained": 0.2331341706247827,
+          "difference": -0.008735679805376234
+        }
+      },
+      "ensemble": {
+        "rmse": {
+          "published_weights": 0.23132099969092076,
+          "retrained": 0.22117968412060296,
+          "difference": -0.010141315570317805
+        }
+      }
+    },
+    {
+      "delta": 1.6692307692307693,
+      "samples": 10000,
+      "bayes_rmse": {
+        "bayes_clean_500": 0.1669628636827715,
+        "bayes_noisy_100": 0.32538568389120665
+      },
+      "single": {
+        "rmse": {
+          "published_weights": 0.24166592985963772,
+          "retrained": 0.23259696272033684,
+          "difference": -0.009068967139300887
+        }
+      },
+      "ensemble": {
+        "rmse": {
+          "published_weights": 0.23092957915954868,
+          "retrained": 0.22187414326874474,
+          "difference": -0.009055435890803931
+        }
+      }
+    },
+    {
+      "delta": 1.7230769230769232,
+      "samples": 10000,
+      "bayes_rmse": {
+        "bayes_clean_500": 0.17002982252335622,
+        "bayes_noisy_100": 0.3295014316560877
+      },
+      "single": {
+        "rmse": {
+          "published_weights": 0.24792102681519068,
+          "retrained": 0.23785220144148095,
+          "difference": -0.010068825373709733
+        }
+      },
+      "ensemble": {
+        "rmse": {
+          "published_weights": 0.23771327284900423,
+          "retrained": 0.22996816484240526,
+          "difference": -0.007745108006598972
+        }
+      }
+    },
+    {
+      "delta": 1.776923076923077,
+      "samples": 10000,
+      "bayes_rmse": {
+        "bayes_clean_500": 0.1694853477431456,
+        "bayes_noisy_100": 0.3314085253774705
+      },
+      "single": {
+        "rmse": {
+          "published_weights": 0.2442889424699508,
+          "retrained": 0.23444813546600593,
+          "difference": -0.00984080700394488
+        }
+      },
+      "ensemble": {
+        "rmse": {
+          "published_weights": 0.2344111306681556,
+          "retrained": 0.2298097241732616,
+          "difference": -0.004601406494894017
+        }
+      }
+    },
+    {
+      "delta": 1.830769230769231,
+      "samples": 10000,
+      "bayes_rmse": {
+        "bayes_clean_500": 0.1691744396569553,
+        "bayes_noisy_100": 0.33459681132361463
+      },
+      "single": {
+        "rmse": {
+          "published_weights": 0.24570517464816463,
+          "retrained": 0.23557329722106804,
+          "difference": -0.010131877427096592
+        }
+      },
+      "ensemble": {
+        "rmse": {
+          "published_weights": 0.23546916036939133,
+          "retrained": 0.23248159844828623,
+          "difference": -0.0029875619211051085
+        }
+      }
+    },
+    {
+      "delta": 1.8846153846153848,
+      "samples": 10000,
+      "bayes_rmse": {
+        "bayes_clean_500": 0.17202451264500507,
+        "bayes_noisy_100": 0.33759062172708143
+      },
+      "single": {
+        "rmse": {
+          "published_weights": 0.2501842960005278,
+          "retrained": 0.23950420994663157,
+          "difference": -0.010680086053896198
+        }
+      },
+      "ensemble": {
+        "rmse": {
+          "published_weights": 0.23973575810873587,
+          "retrained": 0.2384449086154301,
+          "difference": -0.001290849493305768
+        }
+      }
+    },
+    {
+      "delta": 1.9384615384615387,
+      "samples": 10000,
+      "bayes_rmse": {
+        "bayes_clean_500": 0.17394074664734466,
+        "bayes_noisy_100": 0.3390539427334662
+      },
+      "single": {
+        "rmse": {
+          "published_weights": 0.25014047983248544,
+          "retrained": 0.24125403330020997,
+          "difference": -0.008886446532275466
+        }
+      },
+      "ensemble": {
+        "rmse": {
+          "published_weights": 0.24026597188989532,
+          "retrained": 0.24303335422159658,
+          "difference": 0.0027673823317012625
+        }
+      }
+    },
+    {
+      "delta": 1.9923076923076923,
+      "samples": 10000,
+      "bayes_rmse": {
+        "bayes_clean_500": 0.17416486596185698,
+        "bayes_noisy_100": 0.3389674288969065
+      },
+      "single": {
+        "rmse": {
+          "published_weights": 0.25050000950118734,
+          "retrained": 0.24229467894769746,
+          "difference": -0.008205330553489876
+        }
+      },
+      "ensemble": {
+        "rmse": {
+          "published_weights": 0.23989194426493934,
+          "retrained": 0.24497664290881954,
+          "difference": 0.005084698643880198
+        }
+      }
+    },
+    {
+      "delta": 2.0461538461538464,
+      "samples": 10000,
+      "bayes_rmse": {
+        "bayes_clean_500": 0.1803249303653493,
+        "bayes_noisy_100": 0.35112581166747675
+      },
+      "single": {
+        "rmse": {
+          "published_weights": 0.2519116652870991,
+          "retrained": 0.24596235155904952,
+          "difference": -0.005949313728049549
+        }
+      },
+      "ensemble": {
+        "rmse": {
+          "published_weights": 0.24262995766505224,
+          "retrained": 0.2506897336541581,
+          "difference": 0.008059775989105844
+        }
+      }
+    },
+    {
+      "delta": 2.1,
+      "samples": 10000,
+      "bayes_rmse": {
+        "bayes_clean_500": 0.18150296071426217,
+        "bayes_noisy_100": 0.3522276821768101
+      },
+      "single": {
+        "rmse": {
+          "published_weights": 0.2501132332466204,
+          "retrained": 0.24691505635379618,
+          "difference": -0.0031981768928242005
+        }
+      },
+      "ensemble": {
+        "rmse": {
+          "published_weights": 0.2416432889103529,
+          "retrained": 0.2546982078588178,
+          "difference": 0.013054918948464916
+        }
+      }
+    }
+  ],
+  "bayes_mean_rmse": {
+    "bayes_clean_500": 0.17072423917369184,
+    "bayes_noisy_100": 0.36927326267762345
+  },
+  "local_selection": {
+    "author_trial": 8,
+    "ranking": [
+      {
+        "trial": 4,
+        "validation_rmse": 0.2856374680995941
+      },
+      {
+        "trial": 8,
+        "validation_rmse": 0.2873515486717224
+      },
+      {
+        "trial": 7,
+        "validation_rmse": 0.28761306405067444
+      },
+      {
+        "trial": 1,
+        "validation_rmse": 0.28952327370643616
+      },
+      {
+        "trial": 9,
+        "validation_rmse": 0.2914806604385376
+      },
+      {
+        "trial": 5,
+        "validation_rmse": 0.2916446924209595
+      },
+      {
+        "trial": 0,
+        "validation_rmse": 0.29512277245521545
+      },
+      {
+        "trial": 6,
+        "validation_rmse": 0.29541411995887756
+      },
+      {
+        "trial": 3,
+        "validation_rmse": 0.2998911738395691
+      },
+      {
+        "trial": 2,
+        "validation_rmse": 0.30929335951805115
+      }
+    ],
+    "selected_single_test_mean_rmse": 0.24629809993762386
+  }
+}

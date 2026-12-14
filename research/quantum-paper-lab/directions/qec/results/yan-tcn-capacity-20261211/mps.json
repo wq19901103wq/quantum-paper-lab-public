@@ -1,0 +1,156 @@
+{
+  "device": "mps",
+  "command": [
+    "research/quantum-paper-lab/directions/qec/scripts/yan_tcn_capacity.py",
+    "--source",
+    "tmp/research-all/neural-benchmark",
+    "--output",
+    "research/quantum-paper-lab/directions/qec/results/yan-tcn-capacity-20261211/mps.json",
+    "--device",
+    "mps",
+    "--case",
+    "5",
+    "32",
+    "--case",
+    "5",
+    "128",
+    "--case",
+    "7",
+    "16",
+    "--case",
+    "7",
+    "64"
+  ],
+  "threads": 6,
+  "platform": "macOS-27.2.1-arm64-arm-64bit",
+  "bn_contiguous_layout": true,
+  "versions": {
+    "torch": "2.9.1",
+    "stim": "1.16.0",
+    "numpy": "1.26.4",
+    "brevitas": "0.12.1"
+  },
+  "source_commit": "aeca633b4c30022193dfe1b18a41e860d3496b87",
+  "results": [
+    {
+      "distance": 5,
+      "ratio": 0.5,
+      "batch": 32,
+      "model": {
+        "c1": 32,
+        "c2": 64,
+        "input_shape": {
+          "T": 6,
+          "H": 6,
+          "W": 6
+        },
+        "ratio": 0.5
+      },
+      "parameters": 103297,
+      "warmup_seconds": [
+        1.2616370409996307,
+        0.015248666000843514
+      ],
+      "measured_seconds": [
+        0.009876000000076601,
+        0.009453083999687806,
+        0.009508125000138534,
+        0.009510791998764034,
+        0.009576915999787161,
+        0.009147583001322346
+      ],
+      "shots": 384,
+      "shots_per_second": 6728.284199947503
+    },
+    {
+      "distance": 5,
+      "ratio": 0.5,
+      "batch": 128,
+      "model": {
+        "c1": 32,
+        "c2": 64,
+        "input_shape": {
+          "T": 6,
+          "H": 6,
+          "W": 6
+        },
+        "ratio": 0.5
+      },
+      "parameters": 103297,
+      "warmup_seconds": [
+        0.4522084999989602,
+        0.02200416600317112
+      ],
+      "measured_seconds": [
+        0.02123974999994971,
+        0.021739208001235966,
+        0.02179574999900069,
+        0.021853041998838307,
+        0.021793167001305846,
+        0.021448417002829956
+      ],
+      "shots": 1536,
+      "shots_per_second": 11827.272479603385
+    },
+    {
+      "distance": 7,
+      "ratio": 1.0,
+      "batch": 16,
+      "model": {
+        "c1": 64,
+        "c2": 128,
+        "input_shape": {
+          "T": 8,
+          "H": 8,
+          "W": 8
+        },
+        "ratio": 1.0
+      },
+      "parameters": 411393,
+      "warmup_seconds": [
+        0.9681899999995949,
+        0.01750341700244462
+      ],
+      "measured_seconds": [
+        0.015421582997078076,
+        0.015804208000190556,
+        0.015486666998185683,
+        0.015178707999439212,
+        0.0157714169981773,
+        0.015484875002584886
+      ],
+      "shots": 192,
+      "shots_per_second": 2061.2478765545557
+    },
+    {
+      "distance": 7,
+      "ratio": 1.0,
+      "batch": 64,
+      "model": {
+        "c1": 64,
+        "c2": 128,
+        "input_shape": {
+          "T": 8,
+          "H": 8,
+          "W": 8
+        },
+        "ratio": 1.0
+      },
+      "parameters": 411393,
+      "warmup_seconds": [
+        0.5682106249987555,
+        0.05866249999962747
+      ],
+      "measured_seconds": [
+        0.058281374997022795,
+        0.05900570800076821,
+        0.058562000001984416,
+        0.05860883299828856,
+        0.05844754200006719,
+        0.058007540999824414
+      ],
+      "shots": 768,
+      "shots_per_second": 2188.576662001838
+    }
+  ]
+}

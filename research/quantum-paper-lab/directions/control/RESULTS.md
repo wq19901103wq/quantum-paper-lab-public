@@ -5,6 +5,7 @@
 
 ![搜索参数和控制原子各怎样算效果？ 带噪参数优化，在固定调用预算内选推荐点 → 推荐点的效果，并列带噪观测最优值和无噪真值。另一路从腔内冷却反馈，对光子计数轨迹选择控制 → 冷却与存活，分开读存活率和幸存轨迹的轴向能量。](figures/results.svg)
 
+
 ## 六种现成优化器
 
 2 个函数 × 2 个种子 × 6 个方法，每组 64 次目标调用，共 1,536 次。
@@ -21,7 +22,7 @@
 
 限制：独立合成目标，噪声、种群和 EI 配置未对齐原文；LILDE/AX/JCM 未运行，不能比较论文真实原子数或声称复现排名。五项相关计算测试通过。
 
-[完整协议与结果表](OPTIMIZER_BENCHMARK_COMPARISON.md) · [指标](results/optimizer-benchmark-20261028/metrics.json) · [环境与命令](results/optimizer-benchmark-20261028/run.json) · 曲线（公开版未附）
+[完整协议与结果表](OPTIMIZER_BENCHMARK_COMPARISON.md) · [指标](results/optimizer-benchmark-20261028/metrics.json) · [环境与命令](results/optimizer-benchmark-20261028/run.json) · [曲线](results/optimizer-benchmark-20261028/recommendation-curves.png)
 
 ## 作者腔冷却控制器
 
@@ -47,7 +48,7 @@ IU 两种子均为零驱动，Fbasis=0.500000；其中 seed 1 初始化即为零
 
 最终策略的快速/完整传播得分最大差为 1.431×10⁻⁷；三个相关计算测试通过。仅两个种子短训练，未对齐原文 25,000 epochs；四基态分数不反映全部相位误差，六叠加态也不是过程保真度。没有作者策略、完整分段基线或硬件实验，论文仍未复现。
 
-[模型与完整结果表](RYDBERG_CONTROL_COMPARISON.md) · [指标](results/rydberg-iu-20261028/metrics.json) · [环境与命令](results/rydberg-iu-20261028/run.json) · 训练曲线（公开版未附） · 最终脉冲（公开版未附）
+[模型与完整结果表](RYDBERG_CONTROL_COMPARISON.md) · [指标](results/rydberg-iu-20261028/metrics.json) · [环境与命令](results/rydberg-iu-20261028/run.json) · [训练曲线](results/rydberg-iu-20261028/training-curves.png) · [最终脉冲](results/rydberg-iu-20261028/final-pulses.png)
 
 ## 里德堡 IU 失败原因分析与单因素对照
 
@@ -69,7 +70,7 @@ IU 两种子均为零驱动，Fbasis=0.500000；其中 seed 1 初始化即为零
 
 首次搜索因 MAC 服务重启中断，日志停在第一组 256 次调用、无完整组产物；中断目录保留，成功重跑使用新目录，未覆盖旧记录，也未把中断运行计为成功。
 
-[完整对照与来源](RYDBERG_CONTROL_COMPARISON.md) · [指标](results/rydberg-pulse-search-20261029-restart1/metrics.json) · [环境与命令](results/rydberg-pulse-search-20261029-restart1/run.json) · 搜索曲线（公开版未附） · 中断说明（公开版未附）
+[完整对照与来源](RYDBERG_CONTROL_COMPARISON.md) · [指标](results/rydberg-pulse-search-20261029-restart1/metrics.json) · [环境与命令](results/rydberg-pulse-search-20261029-restart1/run.json) · [搜索曲线](results/rydberg-pulse-search-20261029-restart1/search-curves.png) · [中断说明](results/rydberg-pulse-search-20261029/interruption.json)
 
 ## 首批更新拆解与探索尺度对照（2026-10-29）
 
@@ -113,7 +114,7 @@ IU 两种子均为零驱动，Fbasis=0.500000；其中 seed 1 初始化即为零
 
 完整/快速传播的 F_Haar 最大差为 3.480×10⁻⁷。额外占据惩罚为 1.649739/1.841716；额外期望辐射次数约 4.91×10⁻⁴/4.90×10⁻⁴，不等于发射概率。7 项相关测试通过，统一运行 425.51 秒。原脉冲、全部候选、连接后的完整物理态和通道均已保存，理想相位矩阵不参与实际成绩。
 
-[完整指标](results/rydberg-phase-correction-20261029/metrics.json) · [命令与环境](results/rydberg-phase-correction-20261029/run.json) · 逐阶段日志（公开版未附） · 搜索与幅度曲线（公开版未附）
+[完整指标](results/rydberg-phase-correction-20261029/metrics.json) · [命令与环境](results/rydberg-phase-correction-20261029/run.json) · 逐阶段日志（公开版未附） · [搜索与幅度曲线](results/rydberg-phase-correction-20261029/correction-results.png)
 
 ## 复跑与历史记录
 
@@ -129,7 +130,7 @@ seed 1 只是相对旧修正的小幅改善，泄漏仍约 6.12%；seed 2 的 0.
 
 统一运行 719.60 秒，9 项相关测试通过；12 组的全部调用、末态、通道和失败结果均保留。
 
-[完整结果与对照](RYDBERG_CONTROL_COMPARISON.md) · [指标](results/rydberg-correction-cost-20261029/metrics.json) · [命令与环境](results/rydberg-correction-cost-20261029/run.json) · 逐组日志（公开版未附） · 结果图（公开版未附）
+[完整结果与对照](RYDBERG_CONTROL_COMPARISON.md) · [指标](results/rydberg-correction-cost-20261029/metrics.json) · [命令与环境](results/rydberg-correction-cost-20261029/run.json) · 逐组日志（公开版未附） · [结果图](results/rydberg-correction-cost-20261029/cost-comparison.png)
 
 ## Haar 训练收益与占据代价（2026-10-30）
 
@@ -151,7 +152,7 @@ seed 1 只是相对旧修正的小幅改善，泄漏仍约 6.12%；seed 2 的 0.
 
 统一入口耗时 538.07 秒；8 组均完整 Lindblad 重放，快速／完整 F_Haar 最大差 6.961×10⁻⁷。9 项相关测试通过（25.09 秒），保存初始／最终模型、首批及中间输出、全部失败组和通道。
 
-[方法与完整结果](RYDBERG_CONTROL_COMPARISON.md) · [指标](results/rydberg-warm-start-20261030/metrics.json) · [环境与命令](results/rydberg-warm-start-20261030/run.json) · 中间日志（公开版未附） · 训练曲线（公开版未附）
+[方法与完整结果](RYDBERG_CONTROL_COMPARISON.md) · [指标](results/rydberg-warm-start-20261030/metrics.json) · [环境与命令](results/rydberg-warm-start-20261030/run.json) · 中间日志（公开版未附） · [训练曲线](results/rydberg-warm-start-20261030/warm-start.png)
 
 ## 降低末端泄漏的配对训练（2026-10-30）
 
@@ -163,7 +164,7 @@ seed 1 只是相对旧修正的小幅改善，泄漏仍约 6.12%；seed 2 的 0.
 
 参考 qopt 末端泄漏定义与 Q-CTRL 占据积分示例，未复制或运行两者代码；本地沿用 SB3-Contrib TRPO 和完整 Lindblad。八组共 102,400 步，统一入口耗时 682.67 秒，最终 F_Haar 快速／完整传播最大差 7.421×10⁻⁷；11 项相关测试通过（20.13 秒）。
 
-[方法与全部结果](RYDBERG_CONTROL_COMPARISON.md) · [固定设置](RYDBERG_LEAKAGE_PROTOCOL.md) · [指标](results/rydberg-leakage-20261030/metrics.json) · [环境与命令](results/rydberg-leakage-20261030/run.json) · 中间日志（公开版未附） · 训练曲线（公开版未附）
+[方法与全部结果](RYDBERG_CONTROL_COMPARISON.md) · [固定设置](RYDBERG_LEAKAGE_PROTOCOL.md) · [指标](results/rydberg-leakage-20261030/metrics.json) · [环境与命令](results/rydberg-leakage-20261030/run.json) · 中间日志（公开版未附） · [训练曲线](results/rydberg-leakage-20261030/leakage-training.png)
 
 ## 降低泄漏的改善能否重复（2026-10-31）
 
@@ -175,7 +176,7 @@ seed 1 只是相对旧修正的小幅改善，泄漏仍约 6.12%；seed 2 的 0.
 
 3 项相关测试通过（17.07 秒）；全部最终策略、失败组和固定时点的中间输出均保留。
 
-[固定设置](RYDBERG_LEAKAGE_STABILITY_PROTOCOL.md) · [全部指标](results/rydberg-leakage-stability-20261030/metrics.json) · [环境与命令](results/rydberg-leakage-stability-20261030/run.json) · 中间日志（公开版未附） · 配对差值图（公开版未附） · 训练曲线（公开版未附）
+[固定设置](RYDBERG_LEAKAGE_STABILITY_PROTOCOL.md) · [全部指标](results/rydberg-leakage-stability-20261030/metrics.json) · [环境与命令](results/rydberg-leakage-stability-20261030/run.json) · 中间日志（公开版未附） · [配对差值图](results/rydberg-leakage-stability-20261030/paired-stability.png) · [训练曲线](results/rydberg-leakage-stability-20261030/leakage-training.png)
 
 ## 每步保护门效果的训练对照（2026-10-31）
 
@@ -187,4 +188,4 @@ seed 1 只是相对旧修正的小幅改善，泄漏仍约 6.12%；seed 2 的 0.
 
 直接复用 SB3-Contrib 2.7.1 TRPO，只在更新后检查确定性 F；参考 CPO 摘要和作者固定源码的约束接受与失败恢复，未复制、安装或运行 CPO。新增 102,400 训练步，旧基线 204,800 步只读复用。新训练合计 456.76 秒，已含额外保护评估 47.89 秒；入口耗时 767.18 秒。保护另做 136 次／13,600 段传播，不进入训练数据。最终快速／完整 F 最大差 7.309×10⁻⁷，4 项相关测试通过。
 
-[方法与全部结果](RYDBERG_CONTROL_COMPARISON.md) · [固定设置](RYDBERG_FIDELITY_GUARD_PROTOCOL.md) · [指标](results/rydberg-fidelity-guard-20261031/metrics.json) · [命令与环境](results/rydberg-fidelity-guard-20261031/run.json) · 中间日志（公开版未附） · 三种方法对照图（公开版未附）
+[方法与全部结果](RYDBERG_CONTROL_COMPARISON.md) · [固定设置](RYDBERG_FIDELITY_GUARD_PROTOCOL.md) · [指标](results/rydberg-fidelity-guard-20261031/metrics.json) · [命令与环境](results/rydberg-fidelity-guard-20261031/run.json) · 中间日志（公开版未附） · [三种方法对照图](results/rydberg-fidelity-guard-20261031/fidelity-guard.png)

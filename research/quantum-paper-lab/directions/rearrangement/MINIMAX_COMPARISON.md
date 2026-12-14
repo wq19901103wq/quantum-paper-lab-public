@@ -75,7 +75,7 @@ MMH 在这些相同输入上降低了最长距离，同时让距离平方和略�
 
 最大尺度 MMH 用时范围为 2.02–110.19 秒，中位数 6.77 秒，平均 15.32 秒，个别输入显著拖慢均值。图转置改善了已观察到的求解耗时，但当前仍不能声称满足论文实时性能。计时来自单次本机运行，不是跨硬件速度对比。
 
-[完整输入与指标](results/minimax-20261027/metrics.json) · 逐对坐标（公开版未附） · [环境与命令](results/minimax-20261027/run.json) · 运行日志（公开版未附）
+[完整输入与指标](results/minimax-20261027/metrics.json) · [逐对坐标](results/minimax-20261027/assignments.npz) · [环境与命令](results/minimax-20261027/run.json) · 运行日志（公开版未附）
 
 ## 复用分配补算运动和损耗
 
@@ -129,7 +129,7 @@ MMH 相对同输入的平方和对照，预测比例提高 **1.43、6.58、3.64 
 
 T2 只增加 3 个有解析结果的用例：同时/不同时刻交叉、平行搬运的损耗与单位换算、单原子/空输入。三项通过；统一入口实际处理 180 条记录，退出码 0。没有新增清单校验，也没有重跑旧匹配或 PPO 训练。
 
-[后处理汇总](results/minimax-transport-20261027/metrics.json) · 逐原子指标（公开版未附） · [命令与环境](results/minimax-transport-20261027/run.json) · 日志（公开版未附）
+[后处理汇总](results/minimax-transport-20261027/metrics.json) · [逐原子指标](results/minimax-transport-20261027/per_atom.npz) · [命令与环境](results/minimax-transport-20261027/run.json) · 日志（公开版未附）
 
 ## 复跑与数据
 

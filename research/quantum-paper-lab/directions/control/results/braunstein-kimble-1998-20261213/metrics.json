@@ -1,0 +1,346 @@
+{
+  "paper_sha256": "c66b79c153aa6a9531d32749cade4d145dd928b93a1924e0f107835aa31eb39a",
+  "python": "3.11.15",
+  "numpy": "1.26.4",
+  "scipy": "1.12.0",
+  "qutip": "5.3.1",
+  "coarse": {
+    "cutoff": 24,
+    "extent": 6,
+    "step": 0.05,
+    "Fe": {
+      "quantum": 0.6284580043675162,
+      "classical": 0.24874516359175244
+    },
+    "centers": {
+      "input": -0.6366197723675814,
+      "quantum": -0.22053255410205755,
+      "classical": 0.03753451415740268
+    }
+  },
+  "fine": {
+    "cutoff": 40,
+    "extent": 7,
+    "step": 0.025
+  },
+  "alpha_im": 1.5,
+  "phase": "pi",
+  "eta_squared": 0.99,
+  "fidelities": {
+    "quantum": {
+      "r": 1.15,
+      "s": 0.11035985382381386,
+      "noise_cov": [
+        [
+          0.05517992691190694,
+          0.0
+        ],
+        [
+          0.0,
+          0.05517992691190694
+        ]
+      ],
+      "paper": 0.6285,
+      "sim": 0.628458004367539,
+      "delta": -4.199563246098936e-05,
+      "eq11": 0.6284580043675206,
+      "eq12": 0.6284580043675211,
+      "fine_minus_coarse": 2.275957200481571e-14,
+      "passed": true
+    },
+    "classical": {
+      "r": 0.0,
+      "s": 1.0101010101010102,
+      "noise_cov": [
+        [
+          0.5050505050505051,
+          0.0
+        ],
+        [
+          0.0,
+          0.5050505050505051
+        ]
+      ],
+      "paper": 0.2487,
+      "sim": 0.24874516359176152,
+      "delta": 4.516359176151563e-05,
+      "eq11": 0.24874516359175414,
+      "eq12": 0.24874516359175428,
+      "fine_minus_coarse": 9.076073226310655e-15,
+      "passed": true
+    }
+  },
+  "fields": {
+    "input": {
+      "center": -0.6366197723675813,
+      "min": -0.6366197723675813,
+      "max": 0.3972222618580872,
+      "integral": 1.0000000000000004,
+      "max_abs_error": 2.6297642389782314e-15,
+      "passed": true
+    },
+    "quantum": {
+      "center": -0.22053255410206551,
+      "min": -0.22053255410206551,
+      "max": 0.25823956827479977,
+      "integral": 1.0000000000000293,
+      "max_abs_error": 7.549516567451064e-15,
+      "passed": true
+    },
+    "classical": {
+      "center": 0.037534514157404025,
+      "min": -4.304520526030051e-18,
+      "max": 0.10453005976957924,
+      "integral": 0.9999999998869665,
+      "max_abs_error": 3.011479954295737e-15,
+      "passed": true
+    }
+  },
+  "fig2": {
+    "input": {
+      "paper_center_approx": -0.636,
+      "center_delta": -0.0006197723675812616,
+      "center_passed": true,
+      "edges": {
+        "top_paper_to_sim": {
+          "p95_px": 4.476505327714585,
+          "max_px": 10.046711441716603,
+          "max_at_offset": 31,
+          "count_over_12": 0,
+          "segment_max_px_supplement": 9.754032618184462,
+          "passed": true
+        },
+        "top_sim_to_paper": {
+          "p95_px": 4.466614756795637,
+          "max_px": 12.899892926908528,
+          "max_at_offset": 39,
+          "count_over_12": 1,
+          "segment_max_px_supplement": 8.515369895835198,
+          "passed": false
+        },
+        "bottom_paper_to_sim": {
+          "p95_px": 5.3158683059654965,
+          "max_px": 8.076555734720861,
+          "max_at_offset": -36,
+          "count_over_12": 0,
+          "segment_max_px_supplement": 7.149732457800955,
+          "passed": true
+        },
+        "bottom_sim_to_paper": {
+          "p95_px": 5.264763844143956,
+          "max_px": 17.082111647301662,
+          "max_at_offset": -53,
+          "count_over_12": 1,
+          "segment_max_px_supplement": 5.508875286671525,
+          "passed": false
+        }
+      },
+      "passed": false
+    },
+    "quantum": {
+      "paper_center_approx": -0.27,
+      "center_delta": 0.0494674458979345,
+      "center_passed": false,
+      "edges": {
+        "top_paper_to_sim": {
+          "p95_px": 67.20200110146352,
+          "max_px": 68.99528533624074,
+          "max_at_offset": 72,
+          "count_over_12": 454,
+          "segment_max_px_supplement": 68.99528533624074,
+          "passed": false
+        },
+        "top_sim_to_paper": {
+          "p95_px": 50.861219138354656,
+          "max_px": 59.44369452953876,
+          "max_at_offset": 22,
+          "count_over_12": 431,
+          "segment_max_px_supplement": 59.44369452953876,
+          "passed": false
+        },
+        "bottom_paper_to_sim": {
+          "p95_px": 33.042640466024125,
+          "max_px": 59.40221498207842,
+          "max_at_offset": -1,
+          "count_over_12": 63,
+          "segment_max_px_supplement": 59.40221498207842,
+          "passed": false
+        },
+        "bottom_sim_to_paper": {
+          "p95_px": 12.6102062331823,
+          "max_px": 24.483787110764823,
+          "max_at_offset": 0,
+          "count_over_12": 41,
+          "segment_max_px_supplement": 24.474067589300564,
+          "passed": false
+        }
+      },
+      "passed": false
+    }
+  },
+  "diagnostics_only": {
+    "even_cat": {
+      "input_center": 0.6366197723675814,
+      "output_center": 0.24154101459884134
+    },
+    "lossless": {
+      "s": 0.10025884372280375,
+      "center": -0.24026317019642543,
+      "Fe": 0.6488933179052121,
+      "edges": {
+        "top_paper_to_sim": {
+          "p95_px": 62.14192942652778,
+          "max_px": 63.91033124649543,
+          "max_at_offset": 72,
+          "count_over_12": 463,
+          "segment_max_px_supplement": 63.90968715356104,
+          "passed": false
+        },
+        "top_sim_to_paper": {
+          "p95_px": 47.952949683799176,
+          "max_px": 55.948302288112274,
+          "max_at_offset": 22,
+          "count_over_12": 441,
+          "segment_max_px_supplement": 55.948302288112274,
+          "passed": false
+        },
+        "bottom_paper_to_sim": {
+          "p95_px": 15.263810176989674,
+          "max_px": 36.26341609246182,
+          "max_at_offset": -1,
+          "count_over_12": 42,
+          "segment_max_px_supplement": 36.26341609246182,
+          "passed": false
+        },
+        "bottom_sim_to_paper": {
+          "p95_px": 9.058634773410736,
+          "max_px": 18.74989513496914,
+          "max_at_offset": 0,
+          "count_over_12": 20,
+          "segment_max_px_supplement": 18.74989513496914,
+          "passed": false
+        }
+      }
+    },
+    "amplitude_099": {
+      "s": 0.12056289432988469,
+      "center": -0.20257367929072698,
+      "Fe": 0.6094754825754466,
+      "edges": {
+        "top_paper_to_sim": {
+          "p95_px": 72.14917610364645,
+          "max_px": 73.96536409374266,
+          "max_at_offset": 72,
+          "count_over_12": 448,
+          "segment_max_px_supplement": 73.96536409374266,
+          "passed": false
+        },
+        "top_sim_to_paper": {
+          "p95_px": 53.4753945195161,
+          "max_px": 62.29945000023229,
+          "max_at_offset": 23,
+          "count_over_12": 427,
+          "segment_max_px_supplement": 62.29945000023229,
+          "passed": false
+        },
+        "bottom_paper_to_sim": {
+          "p95_px": 52.431995635402416,
+          "max_px": 80.46634521903042,
+          "max_at_offset": -1,
+          "count_over_12": 79,
+          "segment_max_px_supplement": 80.46634521903042,
+          "passed": false
+        },
+        "bottom_sim_to_paper": {
+          "p95_px": 16.08986150250688,
+          "max_px": 29.005024708142535,
+          "max_at_offset": 0,
+          "count_over_12": 57,
+          "segment_max_px_supplement": 28.83202556309552,
+          "passed": false
+        }
+      }
+    },
+    "from_valley_only": {
+      "s": 0.08682654043730192,
+      "center": -0.2699999999998851,
+      "Fe": 0.678940912534658,
+      "edges": {
+        "top_paper_to_sim": {
+          "p95_px": 55.1557081832619,
+          "max_px": 56.87284369553911,
+          "max_at_offset": 72,
+          "count_over_12": 472,
+          "segment_max_px_supplement": 56.87283926642337,
+          "passed": false
+        },
+        "top_sim_to_paper": {
+          "p95_px": 43.84434802628475,
+          "max_px": 52.10408478772104,
+          "max_at_offset": 21,
+          "count_over_12": 449,
+          "segment_max_px_supplement": 52.10408478772104,
+          "passed": false
+        },
+        "bottom_paper_to_sim": {
+          "p95_px": 4.981644748938013,
+          "max_px": 6.06386737459622,
+          "max_at_offset": -208,
+          "count_over_12": 0,
+          "segment_max_px_supplement": 6.053431289678241,
+          "passed": true
+        },
+        "bottom_sim_to_paper": {
+          "p95_px": 4.777904440825482,
+          "max_px": 5.596551165259167,
+          "max_at_offset": -206,
+          "count_over_12": 0,
+          "segment_max_px_supplement": 5.596551165259167,
+          "passed": true
+        }
+      }
+    },
+    "display_only": {
+      "factor": 1.2207197076476277,
+      "center": -0.26920843497025804,
+      "integral": 1.220719707647698,
+      "unnormalized_overlap": 0.7671710713603537,
+      "edges": {
+        "top_paper_to_sim": {
+          "p95_px": 3.8620721538173965,
+          "max_px": 7.886314292123438,
+          "max_at_offset": -141,
+          "count_over_12": 0,
+          "segment_max_px_supplement": 7.875590479809364,
+          "passed": true
+        },
+        "top_sim_to_paper": {
+          "p95_px": 3.8553698932446574,
+          "max_px": 9.140015283992966,
+          "max_at_offset": 18,
+          "count_over_12": 0,
+          "segment_max_px_supplement": 9.140015283992966,
+          "passed": true
+        },
+        "bottom_paper_to_sim": {
+          "p95_px": 3.5730412307175166,
+          "max_px": 3.9838986124886264,
+          "max_at_offset": -292,
+          "count_over_12": 0,
+          "segment_max_px_supplement": 3.9799967182320186,
+          "passed": true
+        },
+        "bottom_sim_to_paper": {
+          "p95_px": 3.4149533795554174,
+          "max_px": 5.274113799332968,
+          "max_at_offset": -51,
+          "count_over_12": 0,
+          "segment_max_px_supplement": 5.259093326460695,
+          "passed": true
+        }
+      }
+    }
+  },
+  "paper_reproduced": false,
+  "passed": false
+}

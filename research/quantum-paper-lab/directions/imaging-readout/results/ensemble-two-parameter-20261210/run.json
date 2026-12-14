@@ -1,0 +1,106 @@
+{
+  "status": "passed",
+  "paper_reproduced": false,
+  "training_performed": true,
+  "scope": "Fig. 10, full-budget independent simulation and archived Bayesian baseline",
+  "paper_version": "https://arxiv.org/html/2509.10756v3#S3.F10",
+  "paper_png": "https://arxiv.org/html/2509.10756v3/img/2D_rmse.png",
+  "paper_png_sha256": "2304e3ddef994b467c2a2925ee689aa126f50ae31f330d837d9d53576e0b79df",
+  "source_commit": "b1affcb7c6033c2c6a18d5e772130c730afae471",
+  "author_repository": "https://github.com/amanuelanteneh/ensemble-param-est",
+  "source_hashes": {
+    "ml/models.py": "d5e856561f82a43ff36cb05b9fe34cdc46cd11128cb4b8366dc584f73de77ac8",
+    "ml/layers.py": "62b9c9d3f40a36387a18af7d6bada0525995df397a2acfd0f1ad110d6a7ac1b8",
+    "ml/train.py": "15b27c69750bcd7a2dc52093c025006b3ccb7ab6d0f10021686e2c428c6ec88c",
+    "ml/loss.py": "1ddf09797c43578200cc83af7318527acb6a3a035e46cab5b938ec784674dbc5",
+    "train_2d_ensemble.ipynb": "ff3219149d0cab8af9464cbb0b9b5edc2063eea2d218fa33e4ce3fa7e9bac204"
+  },
+  "labels_sha256": "51ca5cec48a8d9bb4b9aa07edf19852e3be2bac283d7f48d1708f0eea9e44fc8",
+  "bayes_curves_sha256": "577c677d2e4c263fb78ed01f2259af43b163e21a01c2b23a219094735ca81a56",
+  "test_labels_and_bayes_cache_archive": "https://doi.org/10.5281/zenodo.8305509",
+  "published_model_archive_searched": "https://doi.org/10.5281/zenodo.17014659",
+  "samples": "independent TLS no-click inversion, original input ranges and train/test window conventions",
+  "comparison_samples": "network and cache share true parameters, with independent photon records",
+  "heatmap_axes": "Label order is delta-major, omega-minor. Notebook cell 18 maps rows to its printed omega axis. Our figure transposes both decoded panels and simulation fields to show physical coordinates.",
+  "heatmap_smoothing": "Gaussian sigma=2 grid steps, reflect padding, applied to grid-point RMSE before plotting. Digitized paper panels are already smoothed.",
+  "heatmap_metrics": "network: sqrt((MSE_delta+MSE_omega)/2+1e-8); original Bayes: sqrt(MSE_delta+MSE_omega); common denominator uses network definition",
+  "gamma": 1,
+  "train_delta": [
+    0,
+    3
+  ],
+  "train_omega": [
+    0.25,
+    5
+  ],
+  "test_delta": [
+    0,
+    2.1
+  ],
+  "test_omega": [
+    0.25,
+    2.1
+  ],
+  "seed_trajectories": "numpy.default_rng([20261210,10,split]) train/val; [20261210,11,grid_index] test",
+  "train": 160000,
+  "validation": 400,
+  "test": 16000000,
+  "waits": 48,
+  "ensemble_seed": 42,
+  "members": 10,
+  "epochs_each": 100,
+  "batch_size": 1000,
+  "updates_per_member": 16000,
+  "loss": "GaussianNLLLoss",
+  "optimizer": "Adam",
+  "lr": 0.001,
+  "adam_betas": [
+    0.9,
+    0.999
+  ],
+  "bins": 300,
+  "hidden": [
+    128,
+    64,
+    32,
+    16
+  ],
+  "initial_sigma": 0.1,
+  "selection": "final epoch 100, validation at epoch 99, no early stopping or parameter search",
+  "precision": "CPU float32, author training notebook uses CUDA AMP",
+  "sources_missing": "original 2D checkpoint and the exact original training/test samples for network replay",
+  "runtime": {
+    "platform": "macOS-27.2.1-arm64-arm-64bit",
+    "torch": "2.5.1",
+    "numpy": "1.26.4",
+    "scipy": "1.12.0"
+  },
+  "kernel_sha256": "0f4075e0d205cb876bff90ae59671dd8595ee9dc58b16ddf710ee3e79ccec986",
+  "test_sha256": "28c31c8c3716fc22a82ad3331849fac8f28e94daeb80eb08fa69f81e640f804c",
+  "model_sha256": [
+    "4c3a0fbdb7afc526d604272b197129c72822c5ce651f938b42b25ce302e41ee0",
+    "937ab3f4ace2474b039b3247a766cdb1834c2ef3340efce85b1c7989b1a4051c",
+    "e31aefd985b97832bb1bdf1c7800ecfd91be69082b21fc398c47406b74295d68",
+    "36df3449a2b7bc02cfde852ba5ed0419923c7616ccb92d779b6dfc1f00f7b79f",
+    "192bb5f71195096a4922b608bcee0b8abbf116539c2009c3cbe262527d374dd9",
+    "ba1fbb5296cb710d231f443237c956803d9e6cc7f6243495a6096a1d1e3cd616",
+    "f61468d0d5c30c793f4c1bc92e938ad42ba4f1fb15e77ba868af757e44ec7f3d",
+    "73053cd243881402d593dbc8c1094c6fa9c5b3d17ac9a1f282872fb08ebcd7f0",
+    "4d374bb899e2c06154dd1b5f24d08633271a15e1b151b69ee872cf979e5f7ed7",
+    "9c89d361580f28e54e8b1724f718497282abfe3fd28d60c9b7872a23ac437c9a"
+  ],
+  "commands": [
+    "python research/quantum-paper-lab/directions/imaging-readout/scripts/ensemble_two_parameter.py prepare",
+    "python research/quantum-paper-lab/directions/imaging-readout/scripts/ensemble_two_parameter.py train",
+    "python research/quantum-paper-lab/directions/imaging-readout/scripts/ensemble_two_parameter.py test"
+  ],
+  "working_directory": "project root",
+  "author_checkout_path": "tmp/research-all/ensemble-source",
+  "test_labels_path": "tmp/research-all/ensemble-test/validation-deltas-2D-delta-omega-nsets-10000.npy",
+  "command": [
+    "/tmp/anteneh-venv/bin/python",
+    "research/quantum-paper-lab/directions/imaging-readout/scripts/ensemble_two_parameter_compare.py"
+  ],
+  "reference_probes_per_condition": 12,
+  "notebook_conflict": "v3 and notebook code use 160000 training rows; saved interactive cell output shows 64000"
+}

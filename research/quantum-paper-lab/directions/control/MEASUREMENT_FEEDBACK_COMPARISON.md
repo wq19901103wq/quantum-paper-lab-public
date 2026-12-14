@@ -21,8 +21,8 @@ GHZ4 仍几乎保留初态，未形成目标叠加；BHM 的低保真度尾部�
 
 | 修正批 | 运行状态与配置 | 与旧批的差异记录 |
 | --- | --- | --- |
-| BHM U=0 | [run.json](results/measurement-bhm-u0-cpl06-20261103/run.json) · settings.json（公开版未附） | condition-correction.json（公开版未附） |
-| GHZ4 | [run.json](results/measurement-ghz4-cpl06-20261103/run.json) · settings.json（公开版未附） | condition-correction.json（公开版未附） |
+| BHM U=0 | [run.json](results/measurement-bhm-u0-cpl06-20261103/run.json) · [settings.json](results/measurement-bhm-u0-cpl06-20261103/settings.json) | [condition-correction.json](results/measurement-bhm-u0-cpl06-20261103/condition-correction.json) |
+| GHZ4 | [run.json](results/measurement-ghz4-cpl06-20261103/run.json) · [settings.json](results/measurement-ghz4-cpl06-20261103/settings.json) | [condition-correction.json](results/measurement-ghz4-cpl06-20261103/condition-correction.json) |
 
 这一步用于回答“终止时刻不同能解释多少差距”，未改动作映射、首步测量或初态混入。20 次更新的文件已另存各目录 `benchmark20/`，仅作测速；两组根目录的 `metrics.json` / `evaluation.npz` 现均对应完整预算的最终评估。两组固定使用第 20,000 次更新的模型和全部 1,000 条测试轨迹，不按测试保真度挑 checkpoint。
 
@@ -49,13 +49,13 @@ GHZ4 仍几乎保留初态，未形成目标叠加；BHM 的低保真度尾部�
 
 实际执行的 9 次非零测量配置中，四路 α 达到裁剪边界的比例依次为 19.41%、48.47%、49.84%、25.62%（阈值 `|α|≥4.999`）；`Σα` 中位数为 16.39。四路反馈 `|β|` 均值约 0.12–0.16。强测量、弱反馈与保留初态的表现相符，和旧批失败形态一致；这些统计不能单独确定是动作裁剪、探索不足还是其他设置造成。下文关于初态局部能量极小的解释仍适用。
 
-GHZ4 修正时限后的原文与本地结果（公开版未附）
+![GHZ4 修正时限后的原文与本地结果](results/measurement-ghz4-cpl06-20261103/final-comparison/paper-comparison.png)
 
-[最终对照与来源](results/measurement-ghz4-cpl06-20261103/final-comparison/comparison.md) · 终态诊断（公开版未附） · [重放脚本](results/measurement-ghz4-cpl06-20261103/replay_terminal.py)。重放使用现有编译方向环境：`../compilation/.venv/bin/python results/measurement-ghz4-cpl06-20261103/replay_terminal.py`，没有新增训练或独立测试样本。
+[最终对照与来源](results/measurement-ghz4-cpl06-20261103/final-comparison/comparison.md) · [终态诊断](results/measurement-ghz4-cpl06-20261103/terminal-diagnostic.json) · [重放脚本](results/measurement-ghz4-cpl06-20261103/replay_terminal.py)。重放使用现有编译方向环境：`../compilation/.venv/bin/python results/measurement-ghz4-cpl06-20261103/replay_terminal.py`，没有新增训练或独立测试样本。
 
 ### GHZ 训练停滞研究（2026-11-04）
 
-用户选定继续研究 GHZ 为什么停在初态附近。本节复用上述失败模型和已有轨迹，另做有限的机制诊断；原 20,000 次训练结果保留，不用诊断成绩替换论文对照。第一轮新增代码只在[诊断脚本](scripts/diagnose_ghz_stagnation.py)和独立结果目录，未改核心物理模型或 PPO；随后使用精确测量规则的闭环比较另见下一节。
+为判断 GHZ 为什么停在初态附近，本节复用上述失败模型和已有轨迹，另做有限的机制诊断；原 20,000 次训练结果保留，不用诊断成绩替换论文对照。第一轮新增代码只在[诊断脚本](scripts/diagnose_ghz_stagnation.py)和独立结果目录，未改核心物理模型或 PPO；随后使用精确测量规则的闭环比较另见下一节。
 
 **当前更符合“策略逐渐学会保住初态”的解释，而不是从第一步起完全没有学习。** 训练批终点保真度从第1次更新的17.02%，升到第1,000次的44.61%、第4,000次的48.83%，第20,000次为49.63%。这些是每次512回合的训练统计，不是独立测试曲线；只有初始、20次更新的评估和最终评估可回放，不能据此挑选中间模型。反馈 β 的策略标准差由初始约1，降到最终四路的0.136–0.168；测量 α 的第2/3路均值绝对值已为4.956/4.998。探索逐渐收缩到弱反馈、强测量附近，与上述终态几乎只有 `|0000⟩` 相符。
 
@@ -90,7 +90,7 @@ GHZ4 修正时限后的原文与本地结果（公开版未附）
 
 同样的 δt=.2、状态和 α，若只在这项单步计算中使用 S3 对应的精确 Born 混合分布，平均 P(0000) 保持98.5536%，每个输入态的最大守恒误差为2.18×10⁻¹⁰。Gauss–Hermite积分从128点增加到256点，S4/S5平均结果最大变化为1.33×10⁻¹⁰。因而本地所用 δt=.2 在这批强测量动作上，确实有系统性地偏向初态的有限步效应，并非这1,000个测量噪声样本偶然造成。
 
-这是一项单次测量的数值检查：小间隔各行固定输入态和 α，未匹配总演化时间，也没有新增控制决策或重训。它不能给出“换积分方法后最终能提高多少保真度”。GHZ独立步长未公开，S4/S5又是论文明确写出的近似，所以这是值得优先核实的数值条件，尚不是已确认的公式转写错误。该轮尚未把精确 Born 分布用于闭环模拟；后续对照见下一节。[计算脚本](results/measurement-ghz4-stagnation-20261104-r2/check_measurement.py) · 完整数值（公开版未附）
+这是一项单次测量的数值检查：小间隔各行固定输入态和 α，未匹配总演化时间，也没有新增控制决策或重训。它不能给出“换积分方法后最终能提高多少保真度”。GHZ独立步长未公开，S4/S5又是论文明确写出的近似，所以这是值得优先核实的数值条件，尚不是已确认的公式转写错误。该轮尚未把精确 Born 分布用于闭环模拟；后续对照见下一节。[计算脚本](results/measurement-ghz4-stagnation-20261104-r2/check_measurement.py) · [完整数值](results/measurement-ghz4-stagnation-20261104-r2/measurement-population.json)
 
 #### 终点奖励噪声与短续训
 
@@ -111,9 +111,9 @@ GHZ4 修正时限后的原文与本地结果（公开版未附）
 
 **截至第一轮诊断：** 已确定是逐渐形成的保初态方案；固定动作回放显示已有反馈没有越过该方案；终点奖励噪声很大，但短期去噪仍未脱困；此外，本地较大步长与强测量组合确实产生偏向初态的单步数值效应。最后一项比单纯观察动作饱和更具体，但当时尚未做等总时长、重新生成反馈动作的测量规则对照，不能把论文49.9655个百分点的差距分摊给它。初态在局部Y转动乘积态子空间的能量极小，解释了容易走向保初态的方向；本地只在终点奖励，不能说“途中能量升高被逐步惩罚”。作者GHZ步长、独立超参数、ensemble=32、采样后动作边界和模型选择仍限制归因。
 
-GHZ停滞：训练、有限步测量偏移、固定动作回放和短续训（公开版未附）
+![GHZ停滞：训练、有限步测量偏移、固定动作回放和短续训](results/measurement-ghz4-stagnation-20261104-r2/stagnation.png)
 
-[诊断运行](results/measurement-ghz4-stagnation-20261104-r2/run.json) · 回放与奖励统计（公开版未附） · 四组续训（公开版未附） · [绘图脚本](results/measurement-ghz4-stagnation-20261104-r2/plot.py)。主诊断退出码0，耗时385.7秒；原设置、模型、评估和训练记录的SHA256在运行前后相同。积分检查也退出码0，未新增训练。
+[诊断运行](results/measurement-ghz4-stagnation-20261104-r2/run.json) · [回放与奖励统计](results/measurement-ghz4-stagnation-20261104-r2/analysis.json) · [四组续训](results/measurement-ghz4-stagnation-20261104-r2/continuation.json) · [绘图脚本](results/measurement-ghz4-stagnation-20261104-r2/plot.py)。主诊断退出码0，耗时385.7秒；原设置、模型、评估和训练记录的SHA256在运行前后相同。积分检查也退出码0，未新增训练。
 
 诊断开发中的失败另外保留：首次有一个多余括号导致语法错误，尚未创建运行目录；随后首次回放因新增测量前输出改变float32融合、能量最大差3.5763×10⁻⁶超过原绝对容差2×10⁻⁶而停止，也没有开始续训。[该失败目录](results/measurement-ghz4-stagnation-20261104/run.json)记录 `failed_before_training`。重跑容差为 `rtol=10⁻⁶, atol=5×10⁻⁶`，最终三个归档回放最大能量差3.6061×10⁻⁶、最大保真度差5.3644×10⁻⁷，离散奖励完全一致；没有修改主结果或把这些脚本问题计为训练失败。
 
@@ -160,13 +160,13 @@ p(r) = Σ_j |ψ_j|² Normal(r; c_j, 1/(8γδt))
 
 **对保真度差距的解释：** 旧近似对当前原策略的成绩有约2.21个百分点的抬高，去掉它反而先暴露出更多失误。修正后的局部续训有小幅恢复，却仍未跨过保初态方案，因而这项偏差不能解释或消除与论文约50个百分点的差距。两个续训种子共享同一个失败的完整训练模型，200次更新只回答局部恢复能力，不能确定从头采用精确测量训练20,000次会得到什么结果。GHZ独立步长和超参数、ensemble=32含义、采样后动作边界、首步输入及作者选模/评估规则仍未对齐；论文结果继续标记为未复现，原始失败结果完整保留。
 
-精确有限步测量与两组短续训：保真度及初态占据（公开版未附）
+![精确有限步测量与两组短续训：保真度及初态占据](results/measurement-ghz4-born-exact-20261104/comparison.png)
 
 图左为45.5%–50.5%的局部视图，论文99.79%位于范围之外；误差棒仅为测试轨迹标准误。图右各中间点取测量后占据，末点没有终点前的额外测量。
 
 本轮运行正常完成，退出码0，训练与对照共214.6秒；原设置、模型、评估和训练记录在运行前后SHA256一致。8项物理测试通过，包括80,000样本的占据守恒、退相干通道、读数矩和范数，以及简并测量下的相干保留。新增配置后，旧默认环境按seed100042逐项完全重现原评估。旧归档缺少测量规则字段时仍可恢复；尝试以不同规则直接恢复旧训练会被拒绝，避免静默混用，两项兼容性检查均未增加训练。
 
-[运行与预算](results/measurement-ghz4-born-exact-20261104/run.json) · [全部对照及每种子指标](results/measurement-ghz4-born-exact-20261104/comparison.json) · 兼容性结果（公开版未附） · [诊断脚本](scripts/diagnose_ghz_exact_measurement.py) · [绘图脚本](results/measurement-ghz4-born-exact-20261104/plot.py)。各策略子目录保留评估轨迹、末态和指标；两个新续训目录另存最终权重与进度。只重建图可在control目录运行：
+[运行与预算](results/measurement-ghz4-born-exact-20261104/run.json) · [全部对照及每种子指标](results/measurement-ghz4-born-exact-20261104/comparison.json) · [兼容性结果](results/measurement-ghz4-born-exact-20261104/compatibility.json) · [诊断脚本](scripts/diagnose_ghz_exact_measurement.py) · [绘图脚本](results/measurement-ghz4-born-exact-20261104/plot.py)。各策略子目录保留评估轨迹、末态和指标；两个新续训目录另存最终权重与进度。只重建图可在control目录运行：
 
 ```sh
 .venv/bin/python results/measurement-ghz4-born-exact-20261104/plot.py
@@ -174,7 +174,7 @@ p(r) = Σ_j |ψ_j|² Normal(r; c_j, 1/(8γδt))
 
 ### 精确测量下从头完整训练 GHZ（2026-11-04，完整结果）
 
-用户已选定研究“修正后重新训练”。本轮只将旧 γT=.6 完整训练的测量规则从 S4/S5 改为 `born_exact`，从 seed42 的随机初始化开始，不加载失败策略。仍为 GHZ4、初态 `|0000⟩`、γ=.3、δt=.2、γT=.6（10步）、512环境×20,000次更新，共10,240,000回合、102,400,000环境时间步；网络、动作映射 `mean_clip`、S10单次终点奖励及PPO设置不变，学习率从5×10⁻⁵按完整预算退火。20,000次预算沿用此前本地约定和BHM表S2，作者GHZ独立预算仍未确定。
+本轮只将旧 γT=.6 完整训练的测量规则从 S4/S5 改为 `born_exact`，从 seed42 的随机初始化开始，不加载失败策略。仍为 GHZ4、初态 `|0000⟩`、γ=.3、δt=.2、γT=.6（10步）、512环境×20,000次更新，共10,240,000回合、102,400,000环境时间步；网络、动作映射 `mean_clip`、S10单次终点奖励及PPO设置不变，学习率从5×10⁻⁵按完整预算退火。20,000次预算沿用此前本地约定和BHM表S2，作者GHZ独立预算仍未确定。
 
 在读取新训练结果前固定：使用第20,000次更新的最终模型，不选最好checkpoint；主测试seed100042、全部1,000条、随机动作，与旧完整训练的主评估口径相同。补充测试固定seed200042/300042，各1,000条，复用上轮旧策略在精确Born环境的保存结果，比较相同环境内新旧完整策略；三批测试分别列出，不按表现挑种子。终点保真度和能量为主指标，`P(0000)`、`P(1111)`、两端相干、`F>0.500001`条数用于判断是否摆脱保初态停滞。
 
@@ -205,15 +205,15 @@ p(r) = Σ_j |ψ_j|² Normal(r; c_j, 1/(8γδt))
 
 训练和主评估耗时9,349.3秒，补充分析耗时9.3秒，均正常退出、状态为 `passed`；该状态只表示运行完成，`paper_reproduced`仍为 `false`。保存配置与旧完整训练仅测量规则不同，初始化参数逐项相同。末态重放的能量、保真度与保存评估一致至约定float32容差，离散奖励一致，保真度分解吻合；旧结果、权重及本轮使用的核心代码未改。没有挑选中间checkpoint或测试轨迹。
 
-GHZ精确测量完整重训：训练曲线、同环境最终比较和初态占据（公开版未附）
+![GHZ精确测量完整重训：训练曲线、同环境最终比较和初态占据](results/measurement-ghz4-born-exact-full-20261104/final-comparison/comparison.png)
 
 图左是各自训练环境中的批次统计，五个记录点滑动平均，不是独立测试曲线；图中、右为统一精确Born环境中的最终策略。误差线为测试标准误。论文虚线保留上述条件缺口，不能视为已经完全同条件的比较。
 
-预设方案与配置差异（公开版未附） · [训练运行](results/measurement-ghz4-born-exact-full-20261104/run.json) · [全部最终指标](results/measurement-ghz4-born-exact-full-20261104/final-comparison/comparison.json) · [分析运行](results/measurement-ghz4-born-exact-full-20261104/final-comparison/run.json) · [分析脚本](results/measurement-ghz4-born-exact-full-20261104/analyze.py) · [绘图脚本](results/measurement-ghz4-born-exact-full-20261104/plot.py)。逐轨迹末态及测量前后占据保存在该批 `final-comparison/` 的NPZ文件中。只重建图可在control目录运行 `.venv/bin/python results/measurement-ghz4-born-exact-full-20261104/plot.py`，不重新训练或抽样。
+[预设方案与配置差异](results/measurement-ghz4-born-exact-full-20261104/study.json) · [训练运行](results/measurement-ghz4-born-exact-full-20261104/run.json) · [全部最终指标](results/measurement-ghz4-born-exact-full-20261104/final-comparison/comparison.json) · [分析运行](results/measurement-ghz4-born-exact-full-20261104/final-comparison/run.json) · [分析脚本](results/measurement-ghz4-born-exact-full-20261104/analyze.py) · [绘图脚本](results/measurement-ghz4-born-exact-full-20261104/plot.py)。逐轨迹末态及测量前后占据保存在该批 `final-comparison/` 的NPZ文件中。只重建图可在control目录运行 `.venv/bin/python results/measurement-ghz4-born-exact-full-20261104/plot.py`，不重新训练或抽样。
 
 ### 恢复反馈探索的有限对照（2026-11-04）
 
-用户选定研究“探索收缩的影响”。从上节精确Born完整重训的最终模型出发，只改变四路反馈β的高斯标准差下限：正常续训为0，干预组为0.3；测量α、物理模型、原S10单次终点奖励、网络和其余PPO设置保持不变。0.3约为原最终反馈标准差的5–7倍、低于初始约1，是本地预设诊断尺度，不是论文参数。本轮不扫描其他尺度、不改奖励或算法。硬下限同时进入采样与PPO概率计算；下限以下方差梯度为零，均值仍可学习。
+从上节精确Born完整重训的最终模型出发，只改变四路反馈β的高斯标准差下限：正常续训为0，干预组为0.3；测量α、物理模型、原S10单次终点奖励、网络和其余PPO设置保持不变。0.3约为原最终反馈标准差的5–7倍、低于初始约1，是本地预设诊断尺度，不是论文参数。本轮不扫描其他尺度、不改奖励或算法。硬下限同时进入采样与PPO概率计算；下限以下方差梯度为零，均值仍可学习。
 
 运行前固定两续训种子20261106/20261107，每种子两组各1,000更新×512环境，共2,048,000回合、20,480,000步。两组均保留同一模型权重，重置Adam和步计数，学习率从5×10⁻⁵按20,000更新退火；不能沿用已退火到0的原优化器。只评估第1,000次最终模型，不挑中间结果。测试种子200042/300042各1,000条，全部保留；主指标仍为终点保真度和能量，P(0000)、P(1111)、两端相干及F>0.500001用于解释是否产生GHZ。
 
@@ -249,7 +249,7 @@ GHZ精确测量完整重训：训练曲线、同环境最终比较和初态占�
 
 本轮训练与分析共耗时2,061.2秒，正常退出；四组各完成1,000次更新，`run.json`状态为`passed`，`paper_reproduced`仍为`false`。新增反馈下限的分布与概率计算测试后共9项测试通过；默认设置逐项精确重现旧归档评估。源权重、配置、评估与训练记录未改，所有新结果独立保存。
 
-恢复探索后的训练曲线、最终交叉评估和末态组成（公开版未附）
+![恢复探索后的训练曲线、最终交叉评估和末态组成](results/measurement-ghz4-exploration-20261104/comparison.png)
 
 图A为训练批次终点保真度，不是独立测试；图B为β标准差的通道均值与范围；图C对全部权重使用两种采样规则，误差线仅为轨迹标准误；图D按各组自身采样规则展示末态组成。图中50%是本地零反馈参照，论文99.79%保留上述条件缺口。
 
@@ -301,11 +301,11 @@ GHZ保真度满足F=(P(0000)+P(1111))/2+Reρ(0000,1111)。干预组自身规则�
 
 最终分析复用6,000条已有评估，新增6,000条闭环测试，耗时14.5秒，正常退出。各测试组均用保存动作重放末态并核对F分解；原模型、结果及冻结核心源码未变。此前新增分布与概率计算测试后共9项通过，最终分析与作图没有修改核心训练实现。
 
-从头保持探索的训练曲线、交叉评估与末态组成（公开版未附）
+![从头保持探索的训练曲线、交叉评估与末态组成](results/measurement-ghz4-early-exploration-20261104/final-comparison/comparison.png)
 
 图A为平滑后的训练批次均值，不是独立测试；正常组每个窗口仅有5条已保存批次，干预组有500次更新。图B为干预组β标准差的通道均值和范围。图C柱为主测试，空心点为两个补充测试种子，误差线仅为轨迹标准误，论文虚线保留上述条件差异。图D按各自训练采样规则展示主测试末态。
 
-启动前方案（公开版未附） · [完整训练状态](results/measurement-ghz4-early-exploration-20261104/floor03/run.json) · 逐更新记录（公开版未附） · [全部最终指标与配对比较](results/measurement-ghz4-early-exploration-20261104/final-comparison/comparison.json) · [分析状态与复用来源](results/measurement-ghz4-early-exploration-20261104/final-comparison/run.json) · [分析脚本](results/measurement-ghz4-early-exploration-20261104/analyze.py) · [绘图脚本](results/measurement-ghz4-early-exploration-20261104/plot.py)。绘图只读取已完成结果，不训练或抽样。
+[启动前方案](results/measurement-ghz4-early-exploration-20261104/study.json) · [当时生成方案的脚本](results/measurement-ghz4-early-exploration-20261104/prepare.py)（需另备未随附的基线训练快照） · [完整训练状态](results/measurement-ghz4-early-exploration-20261104/floor03/run.json) · [逐更新记录](results/measurement-ghz4-early-exploration-20261104/floor03/progress.jsonl) · [全部最终指标与配对比较](results/measurement-ghz4-early-exploration-20261104/final-comparison/comparison.json) · [分析状态与复用来源](results/measurement-ghz4-early-exploration-20261104/final-comparison/run.json) · [分析脚本](results/measurement-ghz4-early-exploration-20261104/analyze.py) · [绘图脚本](results/measurement-ghz4-early-exploration-20261104/plot.py)。绘图只读取已完成结果，不训练或抽样。
 
 ### BHM U=0 修正后的最终结果
 
@@ -336,9 +336,9 @@ GHZ保真度满足F=(P(0000)+P(1111))/2+Reρ(0000,1111)。干预组自身规则�
 
 无缺陷组自身仍比论文低 **9.8580 个百分点**；本批 10% 缺陷组与无缺陷组的均值差对应整体均值再低 **3.0777 个百分点**，两者相加为 12.9356。因此初态混入不能解释全部差距。两种分组均保留原来的全部 1,000 条轨迹，只是算术分解，不是剔除失败样本后的成绩，也不是消融实验。初态索引用零反馈时保真度守恒核对，最大数值差为 7.00×10⁻⁷；没有新增独立样本。
 
-BHM 修正时限后的原文与本地结果（公开版未附）
+![BHM 修正时限后的原文与本地结果](results/measurement-bhm-u0-cpl06-20261103/final-comparison/paper-comparison.png)
 
-[最终对照与来源](results/measurement-bhm-u0-cpl06-20261103/final-comparison/comparison.md) · 初态分组（公开版未附） · [分组脚本](results/measurement-bhm-u0-cpl06-20261103/summarize_initial_groups.py)。分组重建命令：`../compilation/.venv/bin/python results/measurement-bhm-u0-cpl06-20261103/summarize_initial_groups.py`。
+[最终对照与来源](results/measurement-bhm-u0-cpl06-20261103/final-comparison/comparison.md) · [初态分组](results/measurement-bhm-u0-cpl06-20261103/initial-group-diagnostic.json) · [分组脚本](results/measurement-bhm-u0-cpl06-20261103/summarize_initial_groups.py)。分组重建命令：`../compilation/.venv/bin/python results/measurement-bhm-u0-cpl06-20261103/summarize_initial_groups.py`。
 
 以下命令从本目录重建两组已完成的对照报告，只读取已有结果，不启动或恢复训练：
 
@@ -354,7 +354,7 @@ BHM 修正时限后的原文与本地结果（公开版未附）
 
 ### γt=0.6 的最终策略与本地固定反馈对照
 
-复用旧固定反馈的前 10 步，并在新的 10 步环境中按相同初态与随机流重放六组。能量、保真度、执行动作、原始动作和观测与旧前缀的最大差均为 0，初态索引也相同；第 10 步终止奖励改变，不属于此前缀比较。这里没有新增独立测试样本。最终报告已纳入完成训练的 PPO 与全部六组固定参照。固定参照数值及来源（公开版未附）
+复用旧固定反馈的前 10 步，并在新的 10 步环境中按相同初态与随机流重放六组。能量、保真度、执行动作、原始动作和观测与旧前缀的最大差均为 0，初态索引也相同；第 10 步终止奖励改变，不属于此前缀比较。这里没有新增独立测试样本。最终报告已纳入完成训练的 PPO 与全部六组固定参照。[固定参照数值及来源](results/measurement-bhm-u0-cpl06-20261103/fixed-reference-at06.json)
 
 | 评估对象／固定系数尺度（各 1,000 条） | 平均能量 E/J | 能量 SD | 平均保真度 | 保真度 SD（百分点） |
 | --- | ---: | ---: | ---: | ---: |
@@ -367,11 +367,11 @@ BHM 修正时限后的原文与本地结果（公开版未附）
 
 0.25 和 1 的不裁剪结果逐轨迹相同。尺度沿用原先预设的三档，全部保留；这些是本地重建的固定参照，作者选定尺度仍未知。共用随机流，不能将六组和零反馈重放相加当作 7,000 条独立样本。PPO 的终点能量与保真度优于这六组本地参照，但不能据此认定复现了论文方法、作者基线或其速度比。
 
-BHM 修正时限后的全部预设固定参照（公开版未附）
+![BHM 修正时限后的全部预设固定参照](results/measurement-bhm-u0-cpl06-20261103/final-comparison/fixed-comparison.png)
 
 ### BHM 边界条件的进一步确认
 
-期刊正文第 4 页 Fig.2 图注明确报告 U=0 的精确基态能量为 −6.47 J。本地四站四粒子、J=1、U=0 的开放链对角化得到 −6.472135955 J，吻合该数值；标准周期链则是 −8 J。因此本地开放边界有原图支持，不应继续把它与完全未知的动作规则等量齐观地列为主要疑点。这是由图注推断，并非作者明确写出了“开放边界”。计算与来源（公开版未附）
+期刊正文第 4 页 Fig.2 图注明确报告 U=0 的精确基态能量为 −6.47 J。本地四站四粒子、J=1、U=0 的开放链对角化得到 −6.472135955 J，吻合该数值；标准周期链则是 −8 J。因此本地开放边界有原图支持，不应继续把它与完全未知的动作规则等量齐观地列为主要疑点。这是由图注推断，并非作者明确写出了“开放边界”。[计算与来源](results/measurement-bhm-u0-cpl06-20261103/boundary-check.json)
 
 论文的能量与保真度组合也不支持标准周期链：其能谱为 [−8,8] J，平均保真度 99.26% 时必有平均能量不高于 −7.8816 J，与图中约 −6.46 J 不相容。该判断限定于正文给出的未平移标准 Hamiltonian 和 J=1，不涉及新训练或改变当前设置。
 
@@ -387,9 +387,9 @@ BHM 修正时限后的全部预设固定参照（公开版未附）
 | [CPL 期刊页面](https://cpl.iphy.ac.cn/en/article/doi/10.1088/0256-307X/43/11/110602)的文章元数据 | `supplements` 仅1项，即已读的 `2026-1016supplementary_after_review` PDF；附件外链字段为空 | 本页未列出代码压缩包、第二份补充材料或外部仓库；页面模板中的“Compressed file / External link”不是实际附件 |
 | [作者单位 IQI 网站](https://www.iqitek.com/en/)及上述公开检索 | 未确认当前论文的实现、权重或配置下载入口 | 只报告本次检索范围内未找到，不能据此断言作者没有公开代码 |
 
-工作区缓存为 [arXiv 源包（本地保留）](../../../../SYNC_SCOPE.md#未包含的已引用文件)、期刊页面（公开版未附）及其解码后的文章元数据（公开版未附）。检索日期为2026-11-04；持久来源仍以上面的公开 URL 为准。另检索到同作者相关专利 CN122674893A 的摘要线索，但未取得说明书正文，因此没有用它补写训练设置。
+工作区缓存为 arXiv 源包（公开版未附）、期刊页面（公开版未附）及其解码后的文章元数据（公开版未附）。检索日期为2026-11-04；持久来源仍以上面的公开 URL 为准。另检索到同作者相关专利 CN122674893A 的摘要线索，但未取得说明书正文，因此没有用它补写训练设置。
 
-上述材料没有提供足以支持新改动的明确设置。**该次公开资料排查没有新确认的算法错误，也没有因此改模型或重启训练。** 已确认并修正的是此前正文版本混用造成的终止时刻差异；动作均值 tanh 已与补充材料一致。尤其表 S2 的标题明确限定 BHM，本地将这套参数用于 GHZ 属于尚未确认的沿用，不能称 GHZ 训练条件已与作者对齐。此后用户选定的 GHZ 停滞研究和短续训另见上节。
+上述材料没有提供足以支持新改动的明确设置。**该次公开资料排查没有新确认的算法错误，也没有因此改模型或重启训练。** 已确认并修正的是此前正文版本混用造成的终止时刻差异；动作均值 tanh 已与补充材料一致。尤其表 S2 的标题明确限定 BHM，本地将这套参数用于 GHZ 属于尚未确认的沿用，不能称 GHZ 训练条件已与作者对齐。后续 GHZ 停滞研究和短续训另见上节。
 
 | 条件 | 原文与当前实现 | 对差距的判断 |
 | --- | --- | --- |
@@ -434,9 +434,9 @@ BHM 修正时限后的全部预设固定参照（公开版未附）
 
 **本地用两倍演化时间，最终能量仍比论文高约 0.220 J，保真度低 8.7666 个百分点。** 在论文终点 γt=0.6，本地保真度低 98.5187 个百分点；但该点是按 γT=1.2 训练的长时限策略中途状态，不能当成按 γT=0.6 重新训练的结果，不能据此判断改为短时限训练后会怎样。能量路径非单调，不能用终点差异直接换算达到同一目标的速度比。
 
-CPL 原图与本批 PPO 的能量和保真度对照（公开版未附）
+![CPL 原图与本批 PPO 的能量和保真度对照](results/measurement-bhm-u0-full-20261102/paper-comparison/paper-comparison.png)
 
-[数值、来源哈希与读图坐标](results/measurement-bhm-u0-full-20261102/paper-comparison/comparison.json) · 矢量图（公开版未附）。蓝线仅覆盖论文的 0–0.6，橙线复用本地 0.06–1.2；图中为均值，SD 单列在表中。这次没有增加训练、轨迹采样或 checkpoint 选择。
+[数值、来源哈希与读图坐标](results/measurement-bhm-u0-full-20261102/paper-comparison/comparison.json) · [矢量图](results/measurement-bhm-u0-full-20261102/paper-comparison/paper-comparison.svg)。蓝线仅覆盖论文的 0–0.6，橙线复用本地 0.06–1.2；图中为均值，SD 单列在表中。这次没有增加训练、轨迹采样或 checkpoint 选择。
 
 其他任务也未达到或尚未覆盖：
 
@@ -451,7 +451,7 @@ CPL 原图与本批 PPO 的能量和保真度对照（公开版未附）
 
 ## 旧 γT=1.2 批保真度差距的初步诊断（2026-11-03）
 
-复用两组最终 checkpoint 与各自已有的 1,000 条评估轨迹，按原评估随机流和保存的执行动作回放，恢复终态与网络输出；每一步的能量和保真度与原文件完全一致。没有新增训练或新的测试样本。诊断数值（公开版未附）记录以下统计。这些结果能说明失败形态，尚不能单独确定训练为何进入该状态。
+复用两组最终 checkpoint 与各自已有的 1,000 条评估轨迹，按原评估随机流和保存的执行动作回放，恢复终态与网络输出；每一步的能量和保真度与原文件完全一致。没有新增训练或新的测试样本。[诊断数值](results/measurement-bhm-u0-full-20261102/paper-comparison/diagnostics-20261103.json)记录以下统计。这些结果能说明失败形态，尚不能单独确定训练为何进入该状态。
 
 **GHZ4 几乎保留了初态，没有形成目标叠加。** 最终平均 `P(0000)=0.99632055`、`P(1111)=2.41e-12`，两分量相干项的平均绝对值约 `6.30e-7`，四体 `XXXX` 期望约 `−5.66e-7`。由于 `|GHZ4⟩=(|0000⟩+|1111⟩)/√2`，停在 `|0000⟩` 本来就有 50% 保真度；本批全部 1,000 条轨迹均低于 50%，与“已学会一半纠缠制备”无关。
 
@@ -461,9 +461,9 @@ CPL 原图与本批 PPO 的能量和保真度对照（公开版未附）
 
 原文 Fig.3(a) 的紫色 GHZ4 均值曲线提供了对应线索：保真度从初态的约 50% 降到 γt≈.36 时的约 0.42%，之后在 .54 达约 84.93%、.6 达约 99.79%；能量则先从 −3 升至正值，最终降至约 −3.994。作者策略确实经历了偏离初态的过程，旧本地策略几乎一直停在初态附近。因此不能仅凭中段保真度低判断失败，更应看最终是否形成两分量间的相干性。这里是不同终止时刻策略的轨迹对照，尚不能确定探索、动作映射或其他训练设置各自的因果影响。
 
-GHZ4 原文与旧长时限策略的能量、保真度（公开版未附）
+![GHZ4 原文与旧长时限策略的能量、保真度](results/measurement-ghz4-full-20261102/final-comparison/paper-comparison.png)
 
-GHZ 原图坐标与来源（公开版未附） · [旧策略完整统计](results/measurement-ghz4-full-20261102/final-comparison/comparison.json)。能量与中间保真度是 PDF 矢量图近似读数，99.79% 以正文为准；图中 11 个输出点的间隔约为 Δγt=.06，不能据此认定内部积分步长。旧策略仍为 γT=1.2，本图没有使用修正批的短跑文件或增加独立样本。
+[GHZ 原图坐标与来源](results/measurement-ghz4-full-20261102/paper-comparison/paper-curve.json) · [旧策略完整统计](results/measurement-ghz4-full-20261102/final-comparison/comparison.json)。能量与中间保真度是 PDF 矢量图近似读数，99.79% 以正文为准；图中 11 个输出点的间隔约为 Δγt=.06，不能据此认定内部积分步长。旧策略仍为 γT=1.2，本图没有使用修正批的短跑文件或增加独立样本。
 
 **BHM U=0 是已有收益但仍有失败尾部。** 终点保真度中位数 95.95%，50/1,000 条低于 50%，仅 17/1,000 条高于 99%。900 条无缺陷单占据初态的均值为 91.73%，100 条粒子–空穴初态为 79.37%；缺陷组更困难，但即使只看无缺陷组仍未达到论文 99.26%，所以不能把差距全部归于初态混入。均值的测试标准误约 0.56 个百分点，远小于与论文终点的 8.77 个百分点差距；此处只衡量这一个策略的评估采样波动，不包含训练种子波动。
 
@@ -539,7 +539,7 @@ Wu的贝叶斯优化在六参数[-5,5]中运行，10初始点、50训练轨迹�
 
 ## 旧 γT=1.2 批：GHZ4 的 20,000 次更新结果
 
-[运行记录](results/measurement-ghz4-full-20261102/run.json) · [指标](results/measurement-ghz4-full-20261102/metrics.json) · 训练曲线（公开版未附）
+[运行记录](results/measurement-ghz4-full-20261102/run.json) · [指标](results/measurement-ghz4-full-20261102/metrics.json) · [训练曲线](results/measurement-ghz4-full-20261102/progress.jsonl)
 
 沿用原文 BHM 表 S2 的配置完成 512 环境 × 20,000 次更新（未取得 GHZ 独立预算），共 1,024 万回合；单策略、4 epochs、4 minibatches，其余物理与 PPO 设置沿用运行文件。总墙钟 53,502.1 秒（14.9 小时），峰值 RSS 258.1 MB。
 
@@ -555,7 +555,7 @@ Wu的贝叶斯优化在六参数[-5,5]中运行，10初始点、50训练轨迹�
 
 ## 旧 γT=1.2 批：BHM U=0 的 20,000 次更新与最终对照
 
-[运行记录](results/measurement-bhm-u0-full-20261102/run.json) · [最终指标](results/measurement-bhm-u0-full-20261102/metrics.json) · 接续记录（公开版未附） · 训练曲线（公开版未附）
+[运行记录](results/measurement-bhm-u0-full-20261102/run.json) · [最终指标](results/measurement-bhm-u0-full-20261102/metrics.json) · [接续记录](results/measurement-bhm-u0-full-20261102/resume-20261103T003044+0800.json) · [训练曲线](results/measurement-bhm-u0-full-20261102/progress.jsonl)
 
 2026-11-03 00:30（UTC+8）确认旧进程停止后，从第 2,300 次更新恢复。模型、优化器和随机状态均从原断点读取，继续原先的 20,000 次更新预算；原 run.json 和断点哈希保存在接续记录中。物理设置为四站点／四玻色子的完整 35 维空间、U=0、开放边界、dt=0.2、γ=0.3、γT=1.2、初态激发混入概率 0.1；seed 42、512 环境、4 epochs、4 minibatches、单策略，未改动训练入口。
 
@@ -567,17 +567,17 @@ Wu的贝叶斯优化在六参数[-5,5]中运行，10初始点、50训练轨迹�
 
 | 评估对象（各 1,000 条） | 平均终点能量 | 能量 SD | 平均保真度 | 保真度 SD |
 | --- | ---: | ---: | ---: | ---: |
-| 初始策略（公开版未附） | 0.006169 | 1.31770 | 0.032105 | 0.047444 |
-| 最终 PPO 策略（公开版未附） | −6.238104 | 0.621174 | 0.904934 | 0.178002 |
-| 零反馈本地参照（公开版未附） | −0.0000150 | 0.0000025 | 0.058095 | 0.010548 |
+| [初始策略](results/measurement-bhm-u0-full-20261102/initial.npz) | 0.006169 | 1.31770 | 0.032105 | 0.047444 |
+| [最终 PPO 策略](results/measurement-bhm-u0-full-20261102/evaluation.npz) | −6.238104 | 0.621174 | 0.904934 | 0.178002 |
+| [零反馈本地参照](results/measurement-bhm-u0-full-20261102/zero_feedback.npz) | −0.0000150 | 0.0000025 | 0.058095 | 0.010548 |
 
 这里零反馈将测量和反馈的全部权重置零，保留原 BHM 漂移。U=0 时 Fock 初态的能量期望为零，精确幺正漂移应守恒；保存结果约 1.5×10⁻⁵ 的负能量属于单精度传播的数值偏差，不算冷却收益。开放边界的精确基态能量为 −8 cos(π/5) ≈ −6.472136。
 
 **本批最终策略的平均能量比初始策略低 6.244273、比零反馈低 6.238089，距精确基态仍有 0.234032 的差距；平均保真度为 0.904934。** 这说明当前单策略在本地约定的 BHM U=0 仿真中取得了终点冷却收益。平均能量路径并非单调，不能将终点改善解释为全程单调冷却。仅有一个训练种子，尚不能判断跨训练种子的稳定性。
 
-BHM U=0 最终策略、初始策略与零反馈的能量对照（公开版未附）
+![BHM U=0 最终策略、初始策略与零反馈的能量对照](results/measurement-bhm-u0-full-20261102/energy-comparison.png)
 
-矢量图（公开版未附）。曲线为各时刻 1,000 条轨迹的均值，阴影为均值 ±1 个轨迹样本标准差；阴影不是置信区间或能量取值范围，因此可能跨过基态能量线。横轴首点为 γt=0.06；图中不包含新采样或轨迹后选择。
+[矢量图](results/measurement-bhm-u0-full-20261102/energy-comparison.svg)。曲线为各时刻 1,000 条轨迹的均值，阴影为均值 ±1 个轨迹样本标准差；阴影不是置信区间或能量取值范围，因此可能跨过基态能量线。横轴首点为 γt=0.06；图中不包含新采样或轨迹后选择。
 
 旧 arXiv v1 Fig.2(a) 的 γT=1.2 已由 CPL Fig.2(a1,a2) 的 γT=.6 更新；CPL 仍称 Wu 等方案需 γT>3。已完成 CPL U=0 均值曲线读图，但没有作者原始数值和选定固定反馈尺度，不能直接重现该速度比。上面的 Wu 历史表保留 γ=0.1、dt=0.1、γT=5、均匀 Fock 初态和单列后选择结果；下文另补本批同条件的解析固定反馈比较。
 
@@ -611,9 +611,9 @@ BHM U=0 最终策略、初始策略与零反馈的能量对照（公开版未附
 | 1 | −1.800974 | 1.119061 | 0.098060 | 0.084218 |
 | 4 | −1.059945 | 0.968929 | 0.003179 | 0.005361 |
 
-PPO 与三种尺度固定反馈的同条件能量曲线（公开版未附）
+![PPO 与三种尺度固定反馈的同条件能量曲线](results/measurement-bhm-u0-fixed-comparison-20261103/energy-comparison.png)
 
-矢量图（公开版未附）。左图共享执行动作边界，右图取消固定反馈裁剪；均值与 ±1 轨迹 SD 不代表均值置信区间。PPO 曲线直接读取旧文件。
+[矢量图](results/measurement-bhm-u0-fixed-comparison-20261103/energy-comparison.svg)。左图共享执行动作边界，右图取消固定反馈裁剪；均值与 ±1 轨迹 SD 不代表均值置信区间。PPO 曲线直接读取旧文件。
 
 新增固定反馈评估共 6,000 条，另用 1,000 条零反馈重放确认传播与随机流衔接；这些组合共用随机流，不能相加当成 7,000 份独立测试样本。重放与旧零反馈的最大能量差为 2.63×10⁻⁶、保真度差 1.64×10⁻⁷，回报与动作相同，符合单精度数值误差量级。运行耗时 26.16 秒、峰值 RSS 261.9 MB、退出码 0；相关 8 项测试通过。目录保存六组逐轨迹 NPZ、零重放、原文件哈希、解析谱及版本；数组 `energy/fidelity/reward` 为 `[20,1000]`，`control/raw_control` 为 `[20,1000,6]`，`obs` 为 `[20,1000,5]`，初态索引为 `[1000]`。
 

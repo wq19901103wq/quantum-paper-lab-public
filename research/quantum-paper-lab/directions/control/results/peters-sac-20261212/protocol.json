@@ -1,0 +1,19 @@
+{
+  "figure": "Peters et al., revised Fig. 4a–c; arXiv:2606.30765, author release ad938ca8c7643891f7e21e0e93caba17471b89c9",
+  "question": "Can SAC trained from scratch reproduce the two-condition energy and survival bars, the hot-condition cooling curves and the reported lowest hot-condition energy for the large MLP?",
+  "model": "BenchmarkEnv, domokos-corrected-v5, 28-component input and scalar trap-depth action",
+  "conditions": {"nominal": "440 microkelvin, +25 MHz", "hot_delta12p5": "800 microkelvin, +12.5 MHz"},
+  "actors": {"mlp": [16, 16], "mlp_large": [64, 64], "affine": []},
+  "training_seeds_per_actor_and_scenario": [11, 22, 33, 44, 55],
+  "requested_steps_each": 1020000,
+  "expected_actual_steps_each": 1021952,
+  "expected_gradient_updates_each": {"mlp": 126720, "mlp_large": 506880, "affine": 126720},
+  "optimization": "Author train_actors.py defaults, 8 environments, 256 vector steps per rollout, CPU 1 torch thread, AdamW lr 0.0001, gamma 0.98, tau 0.01, critics [512,256,128], batch 256, replay 500000, warmup 10000, target interval 4, auto_0.1 entropy.",
+  "selection": "For each seed individually select first highest deterministic mean total validation reward at 100000, 200000, ..., 1000000 transitions, on 100 episodes each. Re-seed the single validation environment with 100001 at each evaluation. Keep all five winners in the family mean.",
+  "test": "1000 new episodes per selected checkpoint on seeds 3000000 to 3000999, total 30000. Use the author evaluation code with only newly exported policy weights.",
+  "baselines": "Published traditional and no-feedback results as in outputs/Fig4.json and completed independent control evaluations in cavity-full-20261102.",
+  "bars": "Author metric_mean; energy at 546 us for final survivors only, survival (%) over all episodes; average per-seed means equally and report author's two-level bootstrap SE.",
+  "curves": "Author cooling_curve: pool final survivors in hot condition, report 100 times from 0 to 2.7027 ms with trajectory SEM.",
+  "comparison_rule": "Before training: report each new mean, reference and signed difference. For each bar compare absolute difference to 1.96 times the SD of paired bootstrap differences (same training seed indices and same episode indices drawn for both sets, 2000 replicates, seed 4026). These are descriptive per-bar tolerances. For each hot curve compare its full difference to a simultaneous 95% two-sided bootstrap band, resampling the five paired training seeds jointly over all times (2000 draws, seed 4026) using the saved survivor counts and sums. All 12 bars and 3 curves must pass and the large MLP must still have the lowest mean energy among the six feedback controllers in the hot condition to call this Fig. 4 SAC task reproduced. Report each passing and failing component.",
+  "scope": "Errors and uncertainty apply to the matched seeds, finite training repeats and published test cohort. Fig. 4d contains static operation estimates."
+}

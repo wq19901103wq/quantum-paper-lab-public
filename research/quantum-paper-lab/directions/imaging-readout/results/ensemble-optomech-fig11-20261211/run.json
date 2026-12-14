@@ -1,0 +1,76 @@
+{
+  "status": "passed",
+  "paper_reproduced": false,
+  "scope": "Independent Fig. 11 full-budget optomechanical CNN ensemble; previously computed ABC baseline.",
+  "physics": "Nonlinear optomechanical cavity, g/kappa=4 and omega_M/kappa=4 sqrt(2). Use the published simulated library and preserve all 80 ordered photon waiting times.",
+  "paper": "https://arxiv.org/html/2509.10756v3#S3.F11",
+  "figure": "https://arxiv.org/html/2509.10756v3/img/abc_ensemble_rmse.png",
+  "figure_sha256": "e9309900b64bf691b92c55949c4f0417e8188fe3c3742da5bc4b57f8aae00e86",
+  "paper_curve_source": "v3 Figure 11 image; original training weights and original per-point arrays unavailable.",
+  "source_url": "https://github.com/amanuelanteneh/ensemble-param-est",
+  "source_commit": "b1affcb7c6033c2c6a18d5e772130c730afae471",
+  "labels": "labels.json",
+  "train": {
+    "seed": 42,
+    "members": 10,
+    "epochs": 50,
+    "batch_size": 250,
+    "updates_per_epoch": 1280,
+    "total_member_updates": 640000,
+    "lr": 0.001,
+    "betas": [
+      0.87,
+      0.93
+    ],
+    "weight_decay": 0
+  },
+  "selection": "Use the last epoch of every member. Average the ten means per trajectory, then calculate RMSE per physical detuning across its 800 test trajectories. No validation-based selection or tuning.",
+  "platform": "macOS-27.2.1-arm64-arm-64bit",
+  "command": [
+    "python",
+    "research/quantum-paper-lab/directions/imaging-readout/scripts/ensemble_optomech_retrain.py",
+    "--device",
+    "mps"
+  ],
+  "baseline_run": "../ensemble-optomech-abc-20261102/run.json",
+  "comparison": "metrics.json",
+  "plan_sha256": "b52652828c0028f918c65e3ab0306f49e17e42dacb1dccef4ec7c6b16cf05b0a",
+  "baseline_sha256": "acdf877961ac9af73c957e1373351d8dfa75f025290fab7969998f2e5718796c",
+  "differences": [
+    "Stored delta is file index/10. Physical Delta/kappa is minus this magnitude on both train and test. Omit the second negation in the zero-noise training cell.",
+    "Local PyTorch float32 with Apple Metal, original trainer uses CUDA autocast. Deterministically reshuffle each epoch for restartability. Draw no training information from paper curves or held-out predictions.",
+    {
+      "train_notebook": "032ac3aff7df4d7f8ddd79ac31c9e6ed",
+      "plots_notebook": "4e5fc9c73dff4c48bd2a89523e90b2dc",
+      "included_in_inspected_mlruns_zip": false
+    },
+    "ABC uses fixed per-trajectory random seeds."
+  ],
+  "executed_member_updates": [
+    64000,
+    64000,
+    64000,
+    64000,
+    64000,
+    64000,
+    64000,
+    64000,
+    64000,
+    64000
+  ],
+  "weights_sha256": {
+    "member-00.pt": "bdeac355ce88b085c8e43d2a31f012c4a534017330fcb7fb23ea7507b95dc561",
+    "member-01.pt": "0968db5d1aea41f713360417f6da2291ade31721b778d2746da4e208e3cd59b3",
+    "member-02.pt": "a3068fb023bb14db6998853e9b4d3055ffef53041103075da3ca3fa8a204c695",
+    "member-03.pt": "593eef0293c70d63d50c1dda982c2a9134a4bd3edc48727c0e41094159852d68",
+    "member-04.pt": "47b42e1e00f90d181b5caf0134a72b4e3909b51da9a1d190a096dd04d297be90",
+    "member-05.pt": "532ac4e38bbf0a6aeeb2d7230199fa16ac8143770e4407a05f46a4a93fa9a803",
+    "member-06.pt": "58ab66a25c2f7cf4f2ad59a47c4eb84bb7fc84c98994a272003075cb9c60e30f",
+    "member-07.pt": "c48d23f379ef5af850e5f420f484881911123b0844d28fdd7ff332c037d2b04e",
+    "member-08.pt": "7e66ff386d4faf03ab9f1c485da248620164ff5fc07b73c1c677d44a49a59157",
+    "member-09.pt": "bd36fb825eb25065f2f8a451b87da428f162d731f1f86c75ffa14d83e7f777e5"
+  },
+  "test_trajectories": 80000,
+  "predictions_sha256": "5e7bc7eb2244b88fe0b5802e46478ea51d3cc611be14d6b017c7c193138786ff",
+  "torch": "2.5.1"
+}

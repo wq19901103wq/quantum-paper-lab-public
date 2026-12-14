@@ -1,0 +1,32 @@
+{
+  "status": "passed",
+  "exit_code": 0,
+  "run_format": "standalone",
+  "identity": "author_data_recalculation",
+  "source_path": "tmp/atommovr-feasibility-20261106/fig5c_final_260507.nc",
+  "source_sha256": "2656cb1bfcdb25d12f70b0776383fc4c589fc6b2efcf818a88897fe3f1b09c0b",
+  "source_url": "https://raw.githubusercontent.com/bernienlab/atommovr/cca2553985bb9d81b19cae9b83074df4816502f9/data/fig5c_final_260507.nc",
+  "upstream_commit": "cca2553985bb9d81b19cae9b83074df4816502f9",
+  "completed_at": "2026-11-06T12:33:24.586888+00:00",
+  "wall_seconds": 0.47780954200425185,
+  "new_simulation_shots": 0,
+  "environment": {
+    "atommovr": "0.2.0",
+    "numpy": "2.4.6",
+    "scipy": "1.17.1",
+    "matplotlib": "3.11.2",
+    "xarray": "2026.9.0",
+    "pandas": "3.1.1"
+  },
+  "command": [
+    "directions/rearrangement/scripts/run_atommovr_fig5c.py",
+    "author-data",
+    "--source",
+    "../../tmp/atommovr-feasibility-20261106/fig5c_final_260507.nc",
+    "--output",
+    "directions/rearrangement/results/atommovr-fig5c-author-20261106"
+  ],
+  "scope": "Offline recomputation of Fig. 5c from the published simulation samples in fig5c_final_260507.nc.",
+  "paper_reproduced": false,
+  "metadata_note": "Scope and whole-paper status added for catalog navigation after execution."
+}

@@ -1,0 +1,44 @@
+{
+  "status": "passed",
+  "command": [
+    "research/quantum-paper-lab/directions/imaging-readout/scripts/ensemble_rabi_shift.py",
+    "--source",
+    "tmp/research-all/ensemble-source",
+    "--weights",
+    "tmp/research-all/ensemble/mlruns/317560054260808253/models/m-f0c9f1655f5d4c909e65c84d3f32e10b/artifacts/data/model.pth",
+    "--clean-result",
+    "research/quantum-paper-lab/directions/imaging-readout/results/ensemble-author-test-20261102",
+    "--output",
+    "research/quantum-paper-lab/directions/imaging-readout/results/ensemble-rabi-shift-20261210"
+  ],
+  "scope": "Fig. 7a, independent quantum trajectories with frozen author ensemble at 5 x 40 settings",
+  "paper_version": "https://arxiv.org/html/2509.10756v3#S3.F7",
+  "source_commit": "b1affcb7c6033c2c6a18d5e772130c730afae471",
+  "author_model_sha256": "7ae1c7e35cbc0d5605ae9d388f9fe9946b7167cec6659527ec27e3e42b4d8a14",
+  "source_hashes": {
+    "models.py": "d5e856561f82a43ff36cb05b9fe34cdc46cd11128cb4b8366dc584f73de77ac8",
+    "layers.py": "62b9c9d3f40a36387a18af7d6bada0525995df397a2acfd0f1ad110d6a7ac1b8"
+  },
+  "checkpoint_archive": "https://doi.org/10.5281/zenodo.17014659",
+  "clean_data_archive": "https://doi.org/10.5281/zenodo.8305509",
+  "clean_prediction_sha256": "3fa057c3f57d9b401d84174a4c3acf05adb260651504b4edc7d8bcc0e399619f",
+  "clean_test_data_sha256": "5b1d1a45876706c53c7a6c0bfceaab147b6f3690de925b6781ffc0b44358eeb4",
+  "torch": "2.5.1",
+  "scipy": "1.12.0",
+  "numpy": "1.26.4",
+  "platform": "macOS-27.2.1-arm64-arm-64bit",
+  "seed": "numpy.default_rng([20261210, omega_index, delta_index])",
+  "shape": [
+    5,
+    40,
+    10000,
+    48
+  ],
+  "gamma": 1,
+  "observation_window_in_mean_waits": 60,
+  "interpolation_step": 0.01,
+  "model_reference_probes_per_setting": 48,
+  "paper_reproduced": false,
+  "training_performed": false,
+  "wall_seconds": 39.04400666698348
+}

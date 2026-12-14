@@ -28,7 +28,7 @@ Appendix D的展开式为4(cₓ²+cᵧ²)(c₀cos(β/2)+c_zsin(β/2))²，因此
 
 ## 本次结果
 
-[实际配置与命令](results/robust-qubit-20261102/run.json) · [指标](results/robust-qubit-20261102/metrics.json) · 逐失谐曲线（公开版未附）
+[实际配置与命令](results/robust-qubit-20261102/run.json) · [指标](results/robust-qubit-20261102/metrics.json) · [逐失谐曲线](results/robust-qubit-20261102/curves.npz)
 
 δ∈[−0.8,1.1]，保留最后一次更新权重：
 
@@ -66,7 +66,7 @@ Appendix D的展开式为4(cₓ²+cᵧ²)(c₀cos(β/2)+c_zsin(β/2))²，因此
 
 ## 正式版 GRAPE 与神经脉冲的 50,000 次结果
 
-[运行记录](results/robust-grape-full-20261102/run.json) · [指标](results/robust-grape-full-20261102/metrics.json) · 逐失谐曲线（公开版未附）
+[运行记录](results/robust-grape-full-20261102/run.json) · [指标](results/robust-grape-full-20261102/metrics.json) · [逐失谐曲线](results/robust-grape-full-20261102/curves.npz)
 
 五档 λ 的 60 段 GRAPE 与一条三层宽 20 神经脉冲在同一次循环中训练 50,000 次。每步共用 500 个 δ∼U[−0.8,1.1] 样本，各模型梯度独立累加后由同一个 Adam 更新；这不是原文按档分别重复多次的集成，也没有为 GRAPE 单独调学习率或停止规则。GRAPE 与网络各先比较 50 个随机初值。训练用时 15,315.16 秒，含评估共 15,337.62 秒（含此前中断后的续跑），进程峰值 RSS 355.4 MB。
 

@@ -6,6 +6,258 @@
 
 [方向说明](README.md) · [论文清单](PAPERS.md) · [运行记录](RESULTS.md)
 
+## [analyze_nv_sensing.py](scripts/analyze_nv_sensing.py)
+
+Recount the three-model NV sensing benchmarks in arXiv:2607.25145v1.
+
+### `rows(path)`
+
+Read the released UTF-8 tables without modifying the author checkout.
+
+### `ramsey_counts(benchmarks, three)`
+
+Pool manual labels, requiring all 20 distinct responses at every checkpoint.
+
+### `podmr_counts(original, three)`
+
+Reconstruct the confusion matrices from individual predictions and measurement labels.
+
+### `main()`
+
+Write the v1 Ramsey and pODMR point estimates to a file or standard output.
+
+## [birnbaum_blockade.py](scripts/birnbaum_blockade.py)
+
+Birnbaum et al. (2005) — Cs F=4→5, two cavity modes and fixed-detuning g².
+
+### `dipoles()`
+
+Atomic basis g[-4:4], e[-5:5], with unit cycling matrix element (SI Eq. 1).
+
+### `operators(cutoff, caps=None)`
+
+Project onto n = n_z + n_y + excited <= cutoff, retaining both polarizations.
+
+### `operators.restrict(*ops)`
+
+
+
+### `levels(ops, excitation)`
+
+
+
+### `stationary(ops, x, g, kappa, gamma, split=0.0, trap=0.0)`
+
+Solve the trace-constrained master equation in the probe frame (MHz).
+
+### `write_csv(path, rows)`
+
+
+
+### `spectrum(dest)`
+
+
+
+### `valid(row)`
+
+
+
+### `fixed_points(dest, figures)`
+
+
+
+### `differences(rows, key, tol)`
+
+
+
+### `scan(dest, figure)`
+
+
+
+### `plot(path, rows)`
+
+
+
+### `run(pdf, output)`
+
+
+
+## [braunstein_kimble.py](scripts/braunstein_kimble.py)
+
+Braunstein 与 Kimble (1998) 图 2。用光子数基和高斯传态通道独立求解奇猫态。
+
+### `noise(r, efficiency=EFF)`
+
+按式 (1)、(5) 和 Bob 的位移增益传播真空涨落，返回 x,p 协方差。
+
+### `cat(cutoff, sign=-1)`
+
+式 (10) 取相对相位 π，正号只用于对照偶猫态。
+
+### `channel(grid, wigner, covariance)`
+
+按实际协方差作零延拓线性卷积，保留截断产生的归一化误差。
+
+### `simulate(cutoff, extent, step)`
+
+直接计算输入、两种输出和纯态重叠，不使用原图或保真度公式。
+
+### `width(r, efficiency=EFF)`
+
+式 (8) 的复位移噪声强度，每个实分量方差为其一半。
+
+### `displacement_fidelity(s, order=64)`
+
+式 (11) 在两轴用 Gauss–Hermite 积分，直接累加四个相干态矩阵元。
+
+### `closed_fidelity(s)`
+
+式 (12) 在奇猫态上的取值。
+
+### `analytic(x, p, s, sign=-1)`
+
+对两个相干峰与干涉项分别做式 (8) 的高斯积分。
+
+### `extract(pdf)`
+
+从固定版本的图 2 位图中分离连通网面，按列读取上缘和下缘。
+
+### `projection(grid, field)`
+
+把 x、p、W 的三个轴向量投到图上。对每列用 p 参数化，求可见包络。
+
+### `distances(reference, simulation)`
+
+逐列到另一条轮廓最近点的距离，分别保留两个方向。
+
+### `segment_max(source, target)`
+
+补查相邻像素列之间的空隙。计算源点到整条折线的最大距离，不改主判据。
+
+### `outline_stats(reference, simulation, label, writer)`
+
+保留上下轮廓双向距离，按各自的分位数和最大值判断。
+
+### `diagnostics(grid, fields, scores)`
+
+单独改变相位、损耗、效率定义、噪声宽度或显示纵幅。均不参与判定。
+
+### `plot(dest, grid, fields, ref, sim, display)`
+
+绘制归一化分布和透视轮廓，把额外的纵幅试验单列。
+
+### `run(pdf, output)`
+
+对照原文保真度和图 2，诊断方案独立保存。
+
+## [cirac_transfer.py](scripts/cirac_transfer.py)
+
+Cirac 等 (1997) 图 2。由暗态设计脉冲，在两腔完整单激发空间前向传播。
+
+### `initial_values(g=1.0)`
+
+比较印刷式 (18) 与式 (13)、(14) 的联立解。g 为 g₁(0)/κ。
+
+### `pulse(s)`
+
+式 (16)、(17) 的实解。正时间取常数，负时间保留过零后的符号。
+
+### `evolution(s, state, magnitude=False, detuning=0.0)`
+
+式 (8) 的四个振幅和出射概率。残余频移只用于诊断。
+
+### `propagate(window, magnitude=False, detuning=0.0)`
+
+在脉冲拼接点分段，返回任意有序时点上的未归一化振幅和泄漏。
+
+### `propagate.sample(times)`
+
+
+
+### `observables(y)`
+
+
+
+### `read_plot(path)`
+
+只读指定源包的矢量坐标。各段按相反顺序存储，接缝坐标有微小舍入差。
+
+### `vertical_gaps(x, y, target_x, target_y)`
+
+在每个 x 的 ±DX 内求到目标折线的最小纵差，包含区间端点及内部极值。
+
+### `compare(reference, times, values, exact)`
+
+同刻误差与双向线形差分开算，裁剪到原线段覆盖的时间范围。
+
+### `half_model(s, detuning)`
+
+只改式 (17) 的原子频移，再用对称性和归一化补齐。只供事后诊断。
+
+### `endpoint(state)`
+
+
+
+### `check_transfer(times, model)`
+
+物理条件在正式窗口检查，另用同一时刻的长窗口结果判断截断误差。
+
+### `draw(path, t, curves, ref, differences, alt)`
+
+
+
+### `draw.label(zh, en)`
+
+
+
+### `run(source, output)`
+
+
+
+## [compare_jaworowski_arrays.py](scripts/compare_jaworowski_arrays.py)
+
+Compare independently generated arrays against the data used to draw arXiv:2504.17014v2.
+
+### `fresh_file(run, ref, priority=())`
+
+
+
+### `table(path, fields)`
+
+
+
+### `stats(a, b)`
+
+
+
+### `plotted(script, cwd)`
+
+
+
+### `plotted.collect(file, **kwargs)`
+
+
+
+### `compare_curves(clean, run, out)`
+
+
+
+### `compare_grids(clean, run, out)`
+
+
+
+### `drive(path)`
+
+
+
+### `peaks(clean, run, out)`
+
+
+
+### `fig2b(clean, run, out)`
+
+
+
 ## [compare_measurement_fixed.py](scripts/compare_measurement_fixed.py)
 
 Evaluate Wu's U=0 analytic direction in an existing Nie PPO environment.
@@ -80,6 +332,22 @@ Describe all final samples; thresholds never select the reported score.
 
 
 ### `main()`
+
+
+
+## [compare_mot_fig5a.py](scripts/compare_mot_fig5a.py)
+
+Compare the published Fig. 5a drift input and sample its plotted reward traces.
+
+### `sample(path, x)`
+
+
+
+### `compare_input(pdf, out)`
+
+
+
+### `compare_action_range(data, out)`
 
 
 
@@ -187,6 +455,173 @@ Both modes reuse the original initial-state and Wiener random numbers. The
 mean-action mode is a local sensitivity check, not a confirmed author setting.
 
 ### `summarize(evaluation, mask)`
+
+
+
+### `main()`
+
+
+
+## [fujii_capacity_sweep.py](scripts/fujii_capacity_sweep.py)
+
+Fig. 5 right: total capacity vs input interval for V=10 at five coupling strengths.
+
+### `reference(pdf, coupling)`
+
+
+
+### `simulate(coupling)`
+
+
+
+### `compare(trials, paper, omit_zero=False)`
+
+
+
+### `plot(result, output)`
+
+
+
+## [fujii_fig5_compare.py](scripts/fujii_fig5_compare.py)
+
+Read Fig. 5 left from the v2 PDF, then compare with independently simulated trials.
+
+### `coords(segment)`
+
+
+
+### `reference(svg, task)`
+
+
+
+### `compare(pdf, trials_file)`
+
+
+
+### `plot(result, output)`
+
+
+
+## [fujii_fig5_pc_diagnosis.py](scripts/fujii_fig5_pc_diagnosis.py)
+
+Replay parity targets and inspect Fig. 5b left using the archived 20 trials.
+
+### `replay_labels(run)`
+
+
+
+### `read_paired(run, path)`
+
+
+
+### `diagnose(folder)`
+
+
+
+## [fujii_reservoir_capacity.py](scripts/fujii_reservoir_capacity.py)
+
+Independent simulation of Fujii & Nakajima, arXiv:1602.08159v2, Fig. 5 left.
+
+### `hamiltonian(rng, count_both_orders, coupling_scale=1.0)`
+
+
+
+### `features(matrix, bits, discard, left_endpoints, tau=1.0, nodes=50)`
+
+Propagate the four retained spins and evaluate five nonprojective readouts.
+
+### `direct_check(matrix, left_endpoints, tau=1.0, nodes=50)`
+
+
+
+### `targets(bits, delays=DELAYS)`
+
+
+
+### `test_r2(features_2d, target)`
+
+
+
+### `capacities(features_2d, target)`
+
+
+
+### `simulate(number, left_endpoints, count_both_orders)`
+
+
+
+## [jaworowski_lattices.py](scripts/jaworowski_lattices.py)
+
+Near-field Bloch bands for section II.2 of arXiv:2504.17014v2.
+
+Use the circular-polarization matrix elements and finite cell sums in Zenodo
+17209638/other_lattices, in energy units Gamma0/(k d)**3. The hopping terms
+are shared by every B0 and V0. Evaluate the whole momentum grid in one batch.
+
+### `bloch_hopping(lattice, atoms, extent)`
+
+
+
+### `bands(hamiltonian)`
+
+
+
+### `bands.adjacent(gap)`
+
+
+
+### `main()`
+
+
+
+## [jaworowski_phase_maps.py](scripts/jaworowski_phase_maps.py)
+
+Exact sector Hamiltonians for the full grids of Figs. 13/14 and spectrum 3a.
+
+Run with PYTHONPATH pointing to the three shared modules in the author's archive.
+The angular basis, dipolar couplings and Laughlin polynomials are the author's.
+
+### `positions(size, d)`
+
+
+
+### `particle_matrix(pos, d, dissipative=False)`
+
+
+
+### `class Sector()`
+
+Construct P†HP using one representative per rotational orbit.
+
+### `Sector.__init__(self, basis, mom, l)`
+
+
+
+### `Sector.matrix(self, h)`
+
+
+
+### `Sector.unfold(self, vec)`
+
+
+
+### `get_basis(n, nsite)`
+
+
+
+### `orbitals(sectors, base, pot, v)`
+
+
+
+### `projected(orbitals, sector, occupation, q, prefactors, vec)`
+
+
+
+### `save_map(out, name, grid, ds, vs)`
+
+
+
+### `check_zero_trap(out, size, spbasis, sp, sptrap, target, model, cutoff)`
 
 
 
@@ -456,11 +891,44 @@ Complete finite trajectories: the value beyond the terminal step is 0.
 
 
 
+## [moon_autodot_run.py](scripts/moon_autodot_run.py)
+
+Run the author's Moon AutoDot tuning loop on the mock (simulated) device.
+
+Reproduction scope: the refactored AutoDot v1.0.1 Playground pipeline —
+Brownian sampling, conditional GPR/GPC models, pruning and the staged
+investigation on the author's mock 3D device. The demo returns plunger-gate
+coordinates at each investigation stage. The archive supports stage counts,
+while Table 1 success counts require labelled two-dimensional current maps.
+
+Author code is not modified: dependency shims and config overrides live here.
+
+### `write_json(path, value)`
+
+
+
+### `highres_metrics(extra_measurements)`
+
+Count final-stage entries and the two-dimensional maps saved there.
+
+### `main()`
+
+
+
+### `main._predict_probs_compat(points, gpc_list)`
+
+
+
+### `main._select_point_compat(hypersurface, selection_model, origin, boundary_points, vols_pinchoff, directions, gpr_in_use=True, gpc_in_use=True)`
+
+
+
 ## [mot.py](scripts/mot.py)
 
-PyTorch compatibility port of MPI-IS/RL-coach-for-MOT release 1.0.
+PyTorch compatibility port of MPI-IS/RL-coach-for-MOT.
 
 Source f2ba16c5e97fbd3dad724815a82908116dfba8bf (Apache-2.0).
+The environment, training code and model data match the 1.0 tag at 087b10d.
 The original LUT and Keras image weights are loaded, never refitted. See
 COLD_ATOM_COMPARISON.md for release/paper differences and numerical scope.
 
@@ -673,6 +1141,213 @@ N(x)/scale = 0.15 + Σ strength[k] exp(-Σ ((x-c[k])/width[k])²)。
 
 返回推荐点、两条逐调用曲线和最终得分；除以 scale 后为无量纲。
 真值曲线可以下降，不能把它处理成 oracle 的 best-so-far 曲线。
+
+## [peters_differentiator_search_compare.py](scripts/peters_differentiator_search_compare.py)
+
+Compare from-scratch classical controller searches and held-out tests to revised Fig. 4.
+
+### `read_json(path)`
+
+
+
+### `check_candidates(stages, repeat, controller)`
+
+
+
+### `search_result(folder, repeat, noise_model, controller)`
+
+
+
+### `test_result(directory, reference, policies, expected_seeds, noise_model)`
+
+
+
+### `compare_hot_curve(output, groups, controller)`
+
+
+
+### `particle_evaluations(source, output, previous, scenario, frozen, selected, seeds, noise_model)`
+
+
+
+### `main()`
+
+
+
+## [peters_differentiator_selection.py](scripts/peters_differentiator_selection.py)
+
+Rescore the four published differentiator finalists per condition of revised Fig. 4.
+
+### `compare_test(policy, archive, previous, seeds)`
+
+Read held-out results only after matching the selected candidate to the policy.
+
+### `readout_diagnostic(parameters)`
+
+Re-encode the same seven observed windows with each panel's calibration.
+
+### `main()`
+
+
+
+## [peters_fig3_compare.py](scripts/peters_fig3_compare.py)
+
+Compare the revised Fig. 3 sweeps and archived-policy outputs to the authors' source data.
+
+### `read_sweep(path, axis)`
+
+
+
+### `compare_sweeps(source, local)`
+
+
+
+### `compare_policies(source, local)`
+
+
+
+### `main()`
+
+
+
+## [peters_fig3_independent.py](scripts/peters_fig3_independent.py)
+
+Replay frozen policies on recorded histories. Pass author checkout and a fresh output directory.
+
+### `evaluate(checkpoint)`
+
+
+
+### `evaluate.layer(inputs, key)`
+
+
+
+### `summarize(arrays)`
+
+
+
+## [peters_particle_search.py](scripts/peters_particle_search.py)
+
+Run the author's particle search, journaling its eight-episode tasks between stage writes.
+
+### `class CheckpointPool()`
+
+
+
+### `CheckpointPool.__init__(self, pool, connection, stage)`
+
+
+
+### `CheckpointPool.map(self, run_chunk, tasks)`
+
+
+
+### `main()`
+
+
+
+## [peters_sac.py](scripts/peters_sac.py)
+
+Run Peters Fig. 4 with the published SAC trainer and evaluate each seed's best actor.
+
+Use the interpreter with the author's requirements.txt. Provide the unmodified author
+checkout as --source. Outputs, including all SB3 checkpoints, stay under --output.
+
+### `train_and_test(args, policy)`
+
+
+
+### `main()`
+
+
+
+## [peters_sac_compare.py](scripts/peters_sac_compare.py)
+
+Compare newly trained SAC policies with the Peters revised Fig. 4 source data.
+
+### `read_json(path)`
+
+
+
+### `write_atomic(path, content)`
+
+
+
+### `metric_array(records, metric)`
+
+
+
+### `compare_bar(author, local, metric, reference)`
+
+
+
+### `compare_curve(author, local)`
+
+
+
+### `compare_curve.pooled_curves(records)`
+
+
+
+### `load_seed(policy, output, archive, paper_weights, seeds, noise)`
+
+
+
+### `report(result, published)`
+
+
+
+### `plot_curves(curves, output)`
+
+
+
+### `main()`
+
+
+
+### `compare(args)`
+
+
+
+## [peters_transmission_calibration.py](scripts/peters_transmission_calibration.py)
+
+Recalculate Peters et al., arXiv:2606.30765v1 Fig. 6, at the plotted transverse slice.
+
+### `load_generator(path)`
+
+
+
+### `read_printed_curves(pdf)`
+
+Use the labelled major grid lines in v1 p.10, in the blue paths' coordinates.
+
+### `read_printed_curves.vertices(path)`
+
+
+
+### `thermal_curve(module, temperatures)`
+
+
+
+### `infer(x, y, observed, se, *, thermal=False)`
+
+
+
+### `compare(x, simulated, reference, pdf_points, estimate, printed)`
+
+
+
+### `plot(panels, destination)`
+
+
+
+### `main()`
+
+
+
+### `main.write(name, data)`
+
+
 
 ## [plot_measurement_feedback.py](scripts/plot_measurement_feedback.py)
 
@@ -946,6 +1621,42 @@ Choose configurations using development MSE only, never test physics.
 
 
 
+## [read_birnbaum_figures.py](scripts/read_birnbaum_figures.py)
+
+Read the solid red yz curves from the 2005 Nature supplement with Poppler.
+
+### `curves(pdf, page)`
+
+
+
+### `interpolate(series, x)`
+
+
+
+## [read_mot_fig4b.py](scripts/read_mot_fig4b.py)
+
+Read Fig. 4b (simulation) from the published PDF, page 6. Requires pdftocairo.
+
+### `contour(path)`
+
+Expand the colored stroke outlines (absolute moveto, lineto, cubic).
+
+### `midpoint(points, x)`
+
+
+
+### `read_curve(points)`
+
+
+
+### `units(y)`
+
+
+
+### `extract(pdf, output)`
+
+
+
 ## [recompute_spin_rabi.py](scripts/recompute_spin_rabi.py)
 
 Replay the reviewed author Rabi Notebook, using a temporary database copy.
@@ -1212,6 +1923,18 @@ Run the authors' frozen Fig. 4 policies and baseline controllers, unchanged.
 
 输出回合末轴向能量（微开尔文）与保留标记；作者摘要不是本轮新测量。
 
+## [run_jaworowski_arrays.py](scripts/run_jaworowski_arrays.py)
+
+Run the Zenodo 17209638 solvers in directories containing no reference arrays.
+
+### `jobs()`
+
+
+
+### `execute(work, archive, job)`
+
+
+
 ## [run_measurement_feedback.py](scripts/run_measurement_feedback.py)
 
 Train finite-step measurement-feedback PPO, with exact update-boundary resume.
@@ -1257,6 +1980,38 @@ Run/resume the published MOT DDPG budget; retain every evaluation trajectory.
 
 
 ### `run.save(status='running')`
+
+
+
+## [run_mot_fig4b.py](scripts/run_mot_fig4b.py)
+
+Compare the final release-budget MOT policy with the two Fig. 4b simulation curves.
+
+### `class FixedOffsetMOT(MOT)`
+
+Give both members of a seed pair identical RNG state at reset.
+
+### `FixedOffsetMOT.__init__(self, data, generator, seed, shift)`
+
+
+
+### `FixedOffsetMOT.reset(self, evalshot_idx=1)`
+
+
+
+### `FixedOffsetMOT.step(self, raw_action)`
+
+
+
+### `simulate(checkpoint, data, repeats)`
+
+
+
+### `sha256(path)`
+
+
+
+### `compare(args)`
 
 
 

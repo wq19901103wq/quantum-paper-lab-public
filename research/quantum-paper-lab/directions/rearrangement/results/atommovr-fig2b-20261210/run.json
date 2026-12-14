@@ -1,0 +1,38 @@
+{
+  "status": "passed",
+  "exit_code": 0,
+  "run_format": "standalone",
+  "identity": "fresh_simulation",
+  "paper_reproduced": false,
+  "scope": "AtomMovr Fig. 2b, final filling fraction by round limit",
+  "started_at": "2026-12-10T09:33:39.128677+00:00",
+  "command": [
+    "~/.local/bin/python3.11",
+    "scripts/run_atommovr_fig2b.py",
+    "--workers",
+    "10",
+    "--shots",
+    "1000",
+    "--seed",
+    "20261210",
+    "--batch-size",
+    "10",
+    "--output",
+    "results/atommovr-fig2b-20261210"
+  ],
+  "workers": 10,
+  "python": "3.11.15 (main, Mar  3 2026, 15:47:15) [Clang 21.1.4 ]",
+  "environment": {
+    "atommovr": "0.2.0",
+    "numpy": "2.4.6",
+    "scipy": "1.17.1",
+    "matplotlib": "3.11.2",
+    "xarray": "2026.9.0",
+    "pandas": "3.1.1"
+  },
+  "initial_pool_sha256": "cda9f1cae1f4bfd4dafe26bbfcad78bcfc66c71159c7da7c0fbfe3c7aa5124ad",
+  "completed_evaluations": 3000,
+  "last_update": "2026-12-10T09:38:09.820641+00:00",
+  "elapsed_s": 270.8820050000213,
+  "completed_at": "2026-12-10T09:38:10.013448+00:00"
+}

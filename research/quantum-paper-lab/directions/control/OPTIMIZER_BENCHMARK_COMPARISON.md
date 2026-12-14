@@ -82,9 +82,9 @@ EI 的固定 `alpha` 位于归一化目标尺度上，是本地数值 nugget，�
 
 EI 每组平均耗时约 8.48–12.41 秒，其余方法约 0.006–0.047 秒；此处目标函数非常便宜，未计入论文每次约 2.5 秒的测量等待，不能据此比较真实装置总时间。日志保留了 **570 条 GP 长度尺度接近下界 1e-5 的 ConvergenceWarning**；普通 EI 的本地配置没有获得可靠的高维改进，也未验证单一原因或噪声处理改进。
 
-推荐点真值得分的均值曲线（公开版未附）
+![推荐点真值得分的均值曲线](results/optimizer-benchmark-20261028/recommendation-curves.png)
 
-PDF 图（公开版未附）。六条线在高噪声及 18D 子图中大量重叠；图只展示均值，重复间离散程度见上表。绘图在运行结束后缩短了纵轴标签，未更改指标和算法；运行清单保留运行结束时的原始源码哈希。
+PDF 图（公开版仅附 PNG）。六条线在高噪声及 18D 子图中大量重叠；图只展示均值，重复间离散程度见上表。绘图在运行结束后缩短了纵轴标签，未更改指标和算法；运行清单保留运行结束时的原始源码哈希。
 
 ## 5. 局限与结论边界
 
@@ -105,7 +105,7 @@ python3 scripts/run_experiment.py control-optimizer-benchmark \
 
 先对单个 18D、高噪声 EI 运行做了 400 调用测速，约 11.65 秒；采用 1,800 秒上限给全矩阵留出不同景观的耗时余量。测速见 [profile 指标](results/optimizer-benchmark-profile-20261028/metrics.json) 和 日志（公开版未附），不计入正式 10 次重复的统计。测速命令是在方向目录执行 `scripts/run_optimizer_benchmark.py --methods bayesian_ei --dimensions 18 --noise-levels 0.15 --repeats 1 --output results/optimizer-benchmark-profile-20261028/metrics.json`，使用本方向 `.venv/bin/python`。
 
-正式输出包含 [`metrics.json`](results/optimizer-benchmark-20261028/metrics.json) 的种子、推荐点、逐组得分、实际调用数、耗时和均值曲线；[`metrics-traces/`（本地保留）](../../../../SYNC_SCOPE.md#未包含的已引用文件) 中每次运行一个压缩 JSONL，逐调用保存参数向量、观测损失、观测最优值与真值。统一入口保存 [命令、环境和源码哈希](results/optimizer-benchmark-20261028/run.json)，数值警告保存在 原始日志（公开版未附）。
+正式输出包含 [`metrics.json`](results/optimizer-benchmark-20261028/metrics.json) 的种子、推荐点、逐组得分、实际调用数、耗时和均值曲线；`metrics-traces/`（公开版未附） 中每次运行一个压缩 JSONL，逐调用保存参数向量、观测损失、观测最优值与真值。统一入口保存 [命令、环境和源码哈希](results/optimizer-benchmark-20261028/run.json)，数值警告保存在 原始日志（公开版未附）。
 
 只新增三个针对易错语义的测试：配对景观/噪声缩放；噪声虚高不能偷换成真值最优；17 次非整批预算覆盖六类适配器。新增三项和原有两项共享优化器测试均通过；没有新增清单校验框架。CMA/PSO 最后一批现在可以在预算边界中断，不丢弃余数。
 

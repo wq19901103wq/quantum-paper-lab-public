@@ -1,0 +1,27 @@
+{
+  "status": "passed",
+  "paper_reproduced": false,
+  "commit": "ad938ca8c7643891f7e21e0e93caba17471b89c9",
+  "command": [
+    "python scripts/sweep_fig3.py --sweep detuning --output-dir $OUT",
+    "python scripts/sweep_fig3.py --sweep detuning --noisy --output-dir $OUT",
+    "python scripts/sweep_fig3.py --sweep photon_number --output-dir $OUT",
+    "python scripts/sweep_fig3.py --sweep photon_number --noisy --output-dir $OUT",
+    "python scripts/compare_fig3_policies.py",
+    "cp data/source_data_fig3/policy_comparison.npz \"$OUT/\"",
+    "python scripts/reproduce_fig3.py --simulation $OUT",
+    "python $CONTROL/scripts/peters_fig3_compare.py --source $SOURCE --local $OUT"
+  ],
+  "scope": "Revised Fig. 3. Four frozen-policy sweeps, 86 conditions with 1000 episodes each, same author seed schedule. Archived hardware episodes used for offline policy replay. No retraining.",
+  "seed_start": 5000001,
+  "conditions": 86,
+  "episodes_per_condition": 1000,
+  "author_source": "https://github.com/math2peters/deep_RL_cavity_feedback_cooling/tree/ad938ca8c7643891f7e21e0e93caba17471b89c9",
+  "artifacts": [
+    "metrics.json",
+    "Fig3.json",
+    "Fig3.png",
+    "policy_comparison.npz",
+    "skill-transfer-comparison.json"
+  ]
+}

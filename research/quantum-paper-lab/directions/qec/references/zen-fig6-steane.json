@@ -1,0 +1,263 @@
+{
+  "paper": "Phys. Rev. X 15, 041012 (2025)",
+  "source": "https://journals.aps.org/prx/pdf/10.1103/gqpr-dgz7#page=11",
+  "pdf_sha256": "1e2299a9aa673cc1c28c8c7d20f21d0031aad909f9a2547299651880e4ca4196",
+  "reference": "https://www.nature.com/articles/srep19578/figures/1",
+  "gate_source": "Figure 6a and Appendix L. Data and flag wires numbered from 0 at the top. Goto Fig. 1c confirms the reference suffix.",
+  "encoding_h": [
+    1,
+    2,
+    3
+  ],
+  "encoding_cx": [
+    [
+      1,
+      0
+    ],
+    [
+      3,
+      5
+    ],
+    [
+      2,
+      6
+    ],
+    [
+      1,
+      4
+    ],
+    [
+      2,
+      0
+    ],
+    [
+      3,
+      6
+    ],
+    [
+      1,
+      5
+    ],
+    [
+      6,
+      4
+    ]
+  ],
+  "flag_controls": {
+    "RL": [
+      2,
+      4,
+      5
+    ],
+    "Goto": [
+      0,
+      5,
+      6
+    ],
+    "no_flag": []
+  },
+  "z_checks": [
+    "IIIZZZZ",
+    "ZZIIZZI",
+    "ZIZIZIZ"
+  ],
+  "paper_fit": {
+    "6c": {
+      "RL": "exp(-4.62p)",
+      "Goto": "exp(-5.00p)"
+    },
+    "6d": {
+      "RL": "7.17p^2",
+      "Goto": "7.41p^2"
+    }
+  },
+  "digitization": "Native raster from pdfimages -f 11 -l 11 -png. Pixel origin top left. Markers only: circle (RL), downward triangle (Goto), magenta cross (no flag). Centers estimated from visible colored pixels and marker contours; near-complete overlap makes several centers uncertain by a few pixels, particularly the first green acceptance point (only a small green rim survives). Fractional pixels describe the fit and do not imply equivalent reading accuracy.",
+  "panels": {
+    "6c": {
+      "image_sha256": "9abb471d50d7d51f138c81d82a0530a2885f8cb3905973c79a01f0404702af9f",
+      "image_size": [
+        992,
+        669
+      ],
+      "y_scale": "linear",
+      "y_ticks_px_value": [
+        [
+          26,
+          1
+        ],
+        [
+          301,
+          0.5
+        ],
+        [
+          577,
+          0
+        ]
+      ],
+      "x_ticks_px_log10": [
+        [
+          220.5,
+          -3
+        ],
+        [
+          514,
+          -2
+        ],
+        [
+          807.5,
+          -1
+        ]
+      ],
+      "marker_center_y_px": {
+        "RL": [
+          29.5,
+          30.5,
+          32.25,
+          33.75,
+          36.75,
+          39.5,
+          44.0,
+          49.0,
+          57.75,
+          67.25,
+          79.75,
+          97.5,
+          117.75,
+          144.25,
+          173.0,
+          205.0,
+          236.5,
+          265.0,
+          285.75,
+          297.0
+        ],
+        "Goto": [
+          29.25,
+          30.25,
+          31.25,
+          33.25,
+          36.0,
+          40.0,
+          44.25,
+          51.0,
+          59.25,
+          71.25,
+          85.25,
+          104.25,
+          125.5,
+          153.0,
+          183.25,
+          215.0,
+          245.0,
+          271.0,
+          289.0,
+          297.25
+        ]
+      }
+    },
+    "6d": {
+      "image_sha256": "38bd9aecea94b408ef85c36335a1886ae903f5d5b74e50265a54508808c7b1c0",
+      "image_size": [
+        1005,
+        657
+      ],
+      "y_scale": "log10",
+      "y_ticks_px_value": [
+        [
+          120,
+          -1
+        ],
+        [
+          298,
+          -3
+        ],
+        [
+          476,
+          -5
+        ]
+      ],
+      "x_ticks_px_log10": [
+        [
+          245.5,
+          -3
+        ],
+        [
+          534.5,
+          -2
+        ],
+        [
+          823,
+          -1
+        ]
+      ],
+      "marker_center_y_px": {
+        "RL": [
+          492.75,
+          471.0,
+          442.5,
+          417.5,
+          395.5,
+          371.0,
+          348.75,
+          325.25,
+          300.75,
+          278.25,
+          255.0,
+          231.25,
+          208.0,
+          184.5,
+          162.25,
+          139.75,
+          118.5,
+          99.0,
+          83.25,
+          71.25
+        ],
+        "Goto": [
+          491.0,
+          465.0,
+          441.0,
+          418.0,
+          394.0,
+          370.0,
+          349.25,
+          325.0,
+          300.25,
+          277.0,
+          253.25,
+          230.0,
+          207.0,
+          183.0,
+          160.0,
+          137.25,
+          117.5,
+          98.0,
+          82.75,
+          70.0
+        ],
+        "no_flag": [
+          273.75,
+          263.0,
+          251.25,
+          239.5,
+          228.0,
+          216.25,
+          204.0,
+          192.25,
+          180.75,
+          168.75,
+          158.5,
+          146.25,
+          136.25,
+          125.5,
+          114.75,
+          103.75,
+          94.5,
+          85.25,
+          76.25,
+          68.5
+        ]
+      }
+    }
+  }
+}

@@ -1,0 +1,138 @@
+{
+  "trials": 20,
+  "target_replay": {
+    "delays": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      500
+    ],
+    "train_labels": 660000,
+    "test_labels": 220000,
+    "train_mismatches": 0,
+    "test_mismatches": 0,
+    "max_abs_lr_raw_r2_difference": 4.336808689942018e-19
+  },
+  "V50_d3": {
+    "paper_mean": 0.9470656390408149,
+    "paper_sd": 0.034828758267980486,
+    "corrected_mean": 0.03401470470908371,
+    "delta": -0.9130509343317311,
+    "background_mean": 0.0009925643371600003,
+    "raw_mean": 0.03500726904624372,
+    "raw_min": 2.788304565626365e-06,
+    "raw_median": 0.0028446357978925245,
+    "raw_max": 0.15345339798242555,
+    "raw_below_paper_mean_minus_sd": 20,
+    "three_bits_ending_at_current_raw_mean": 0.4745466654425055
+  },
+  "design_ranks": {
+    "V1": {
+      "columns": 6,
+      "min": 6,
+      "max": 6
+    },
+    "V2": {
+      "columns": 11,
+      "min": 11,
+      "max": 11
+    },
+    "V5": {
+      "columns": 26,
+      "min": 26,
+      "max": 26
+    },
+    "V10": {
+      "columns": 51,
+      "min": 51,
+      "max": 51
+    },
+    "V25": {
+      "columns": 126,
+      "min": 55,
+      "max": 64
+    },
+    "V50": {
+      "columns": 251,
+      "min": 55,
+      "max": 64
+    }
+  },
+  "paired_variants": {
+    "default": {
+      "sample_times": "v/V, v=1..V",
+      "coupling_sum": "i < j",
+      "points": {
+        "V1_d1": {
+          "paper": 0.0008473035187116147,
+          "local": 0.02255780652688371,
+          "delta": 0.021710503008172094
+        },
+        "V2_d1": {
+          "paper": 0.5919104519610432,
+          "local": 0.3104657780002044,
+          "delta": -0.2814446739608388
+        },
+        "V50_d3": {
+          "paper": 0.9470656390408149,
+          "local": 0.03401470470908371,
+          "delta": -0.9130509343317311
+        }
+      }
+    },
+    "sampling-start": {
+      "sample_times": "v/V, v=0..V-1",
+      "coupling_sum": "i < j",
+      "points": {
+        "V1_d1": {
+          "paper": 0.0008473035187116147,
+          "local": -0.0002837255951803644,
+          "delta": -0.0011310291138919792
+        },
+        "V2_d1": {
+          "paper": 0.5919104519610432,
+          "local": 0.08700916184084515,
+          "delta": -0.504901290120198
+        },
+        "V50_d3": {
+          "paper": 0.9470656390408149,
+          "local": 0.037922771344101054,
+          "delta": -0.9091428676967138
+        }
+      }
+    },
+    "ordered-pairs": {
+      "sample_times": "v/V, v=1..V",
+      "coupling_sum": "i != j, Jji = Jij",
+      "points": {
+        "V1_d1": {
+          "paper": 0.0008473035187116147,
+          "local": 0.24179171735720853,
+          "delta": 0.2409444138384969
+        },
+        "V2_d1": {
+          "paper": 0.5919104519610432,
+          "local": 0.5478368632083426,
+          "delta": -0.04407358875270062
+        },
+        "V50_d3": {
+          "paper": 0.9470656390408149,
+          "local": 0.32587897845874914,
+          "delta": -0.6211866605820657
+        }
+      }
+    }
+  },
+  "environment_replay": {
+    "earlier_V50_d3": 0.033968579303657806,
+    "current_V50_d3": 0.03401470470908371,
+    "max_abs_V50_delay_mean_difference": 0.0008168797105677858
+  }
+}

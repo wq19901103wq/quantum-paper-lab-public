@@ -1,0 +1,80 @@
+{
+  "created_at": "2026-11-04T12:39:45.550156+00:00",
+  "paper_reproduced": false,
+  "question": "Does preventing beta exploration shrinking below .3 from initialization avoid GHZ4 stagnation?",
+  "baseline": "results/measurement-ghz4-born-exact-full-20261104",
+  "intervention": "floor03",
+  "physical": {
+    "task": "ghz4",
+    "interaction": 3.0,
+    "periodic": false,
+    "dt": 0.2,
+    "strength": 0.3,
+    "gamma_time": 0.6,
+    "admixture": 0.1,
+    "measurement_rule": "born_exact"
+  },
+  "ppo": {
+    "envs": 512,
+    "updates": 20000,
+    "epochs": 4,
+    "minibatches": 4,
+    "learning_rate": 5e-05,
+    "discount": 0.995,
+    "gae_lambda": 0.95,
+    "actor_clip": 0.05,
+    "value_clip": 0.5,
+    "value_coefficient": 1.0,
+    "max_grad_norm": 0.3,
+    "action_rule": "mean_clip",
+    "feedback_std_floor": 0.3
+  },
+  "train_seed": 42,
+  "changed_parameter": "Only feedback_std_floor: 0 -> .3; alpha and original S10 reward unchanged",
+  "initial_parameters_sha256": "ea0b3fcb6ab1dccee725fbc9663eac51b34ca8aeeaf8d56326c0a12c1b1ab60a",
+  "initial_parameters_identical": true,
+  "both_initial_evaluations_exactly_match_archive": true,
+  "training_updates": 20000,
+  "training_episodes": 10240000,
+  "training_environment_steps": 102400000,
+  "learning_rate": "5e-5 linearly annealed over 20000 updates, fresh Adam from initialization",
+  "selection": "Final update20000, all trajectories; no test-based stopping or intermediate selection",
+  "primary_evaluation_seed": 100042,
+  "supplemental_evaluation_seeds": [
+    200042,
+    300042
+  ],
+  "episodes_per_seed": 1000,
+  "primary": "Final stochastic fidelity and energy under native sampling rules, plus zero-feedback F=.5",
+  "secondary": "Cross-evaluate both final weights under floor0/floor.3; terminal P0000/P1111/coherence; full training F>.500001 counts",
+  "early_diagnostics": "Record every update, compare shared pre-intervention prefix and beta std trajectory; no intermediate checkpoint selection",
+  "source_files_sha256": {
+    "results/measurement-ghz4-born-exact-full-20261104/settings.json": "fbb39f212a939da64ba8c4d028b5d30b2bb90f922677615553a06a4cdecfa3ae",
+    "results/measurement-ghz4-born-exact-full-20261104/checkpoint.msgpack": "b298fcfe7cd17e56bdfe664e1f711da341f03ea7a1e2ef06b703425775ebe908",
+    "results/measurement-ghz4-born-exact-full-20261104/evaluation.npz": "71fdd078ec79825ce6be51a37512799c0f59dedc1f0ebfcab4a0eed20c2db534",
+    "results/measurement-ghz4-born-exact-full-20261104/progress.jsonl": "03a92208494d849f3509b7fb8b205b2b1197235be3e211d3186a698f59b1398f",
+    "results/measurement-ghz4-exploration-20261104/run.json": "db53419a3d813a4c6e32cf80ff30dd0b39c439ab0ace8fd40066c8b2688d9e26",
+    "results/measurement-ghz4-exploration-20261104/comparison.json": "5e98591b4d816ea53f0c8d30255b91b9679f9678ab685a88b4732b07a69e20dc"
+  },
+  "code_sha256": {
+    "measurement_feedback.py": "d32379baa7b6ca27f2500efdbaf21fd430c099bed2867ded45731651e3091ebc",
+    "measurement_ppo.py": "a7dbdd4c7957ea970836eedf6d1757db553b716614a4d9179cc1f76c4ce9976a",
+    "run_measurement_feedback.py": "4363ef8744ea214e107d834c0bc5e9bdc74fa5a84268f9f8ad03e84f794dd3e4"
+  },
+  "paper_target": {
+    "source": "CPL 43 110602, DOI 10.1088/0256-307X/43/11/110602",
+    "ghz4_fidelity": 0.9979,
+    "gamma_time": 0.6
+  },
+  "limitations": [
+    "One paired training seed42, one preset scale; no claim about all exploration interventions.",
+    "Maintaining noise also restricts the policy distribution; failure does not isolate all causes.",
+    "Late recovery had only 1000 updates; early-vs-late difference would mix timing and budget.",
+    "GHZ budget unknown; 20000 comes from BHM Table S2. Exact Born is a local finite-step correction.",
+    "Author GHZ dt/hyperparameters, ensemble32, first input, action boundaries and model selection remain unresolved."
+  ],
+  "references": [
+    "https://spinningup.openai.com/en/latest/algorithms/ppo.html#exploration-vs-exploitation",
+    "https://github.com/luchris429/purejaxrl/tree/31756b197773a52db763fdbe6d635e4b46522a73"
+  ]
+}

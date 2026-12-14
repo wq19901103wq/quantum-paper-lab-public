@@ -6,7 +6,15 @@
 
 [看五个实验方向怎样衔接](research/quantum-paper-lab/docs/RESEARCH_MAP.md) · [看量子机器学习论文](research/quantum-paper-lab/docs/AI_QUANTUM_PAPERS.md#量子机器学习) · [沿 Kimble 时间线读光与原子](research/quantum-paper-lab/docs/KIMBLE_VISUAL_GUIDE.md)
 
-**找论文**可[按自己的问题找原文、章节和代码](research/quantum-paper-lab/docs/AI_QUANTUM_PAPERS.md#按问题找材料)。130 篇交叉书目中，100 篇直接研究 AI 与量子问题，30 篇提供背景。**找代码**可从下表直接打开 Python 文件。书目中有 36 篇进入实现登记，登记表逐项说明已运行部分和仍缺的条件。[逐篇书目](research/quantum-paper-lab/docs/AI_QUANTUM_PAPERS.md) · [实现登记](research/quantum-paper-lab/PAPERS.md) · [完整文档导航](research/quantum-paper-lab/docs/README.md)
+**找论文**可[按自己的问题找原文、章节和代码](research/quantum-paper-lab/docs/AI_QUANTUM_PAPERS.md#按问题找材料)。133 篇交叉书目中，102 篇直接研究 AI 与量子问题，31 篇提供背景。**找代码**可从下表直接打开 Python 文件。书目中有 38 篇进入实现登记，登记表逐项说明已运行部分和仍缺的条件。[逐篇书目](research/quantum-paper-lab/docs/AI_QUANTUM_PAPERS.md) · [实现登记](research/quantum-paper-lab/PAPERS.md) · [完整文档导航](research/quantum-paper-lab/docs/README.md)
+
+## 仿真复现进展
+
+五个方向共登记 47 篇论文、175 条运行记录。实现登记与上方专题书目的范围不同。按论文整体判定，[Bravyi–Kitaev 魔态蒸馏](research/quantum-paper-lab/directions/qec/BRAVYI_KITAEV_COMPARISON.md)已达标。其余工作按图表和单项仿真分别记录，见[复算示例](research/quantum-paper-lab/docs/REPRODUCTION_DIAGNOSIS.md)。
+
+[强化学习控制量子纠错图 5c](research/quantum-paper-lab/directions/qec/SIVAK_EMBEDDED_COMPARISON.md)仍为部分复现。码距由 13 增至 15 时，整码学习速度按论文式（8）从原图重算约下降 5.54%，本地下降 2.64%。在直接更新条件一致的 467 对门上，局部超额错误率的衰减速度只相差约 0.35%。[从保存的计数和门率复算](SYNC_SCOPE.md#图-5c-的局部条件对照)无需重新训练。
+
+[整码与局部对照图](research/quantum-paper-lab/directions/qec/results/rl-qec-embedded-20261214/changes.png) · [配对区域](research/quantum-paper-lab/directions/qec/results/rl-qec-embedded-20261214/region.png) · [分析代码](research/quantum-paper-lab/directions/qec/scripts/sivak_embedded_analysis.py)
 
 ## 论文算法源码
 
@@ -55,4 +63,4 @@ jq -r '.topics[] | select(.id=="ai-quantum-papers") | .relations[] | select(.tas
 
 ## 公开范围
 
-此版本收录整理后的书目、阅读笔记、原创分析、仿真适配代码、测试、已登记运行的指标和第三方许可说明。历史报告中提及的本地模型、原始日志、论文全文和实验数据，可用性见各条目的原始出处。需要外部依赖的实验请按对应方向的 README 和 THIRD_PARTY.md 取得指定版本。运行记录里的机器路径已改为相对位置或通用占位符。
+此版本收录整理后的书目、阅读笔记、原创分析、仿真适配代码、测试、已登记运行的指标和第三方许可说明。随附复算所需且获准再发布的图表和数据。私人信息、第三方整仓源码、模型权重、原始日志和论文全文不随本版发布。需要外部依赖的实验请按对应方向的 README 和 THIRD_PARTY.md 取得指定版本。运行记录里的机器路径已改为相对位置或通用占位符。

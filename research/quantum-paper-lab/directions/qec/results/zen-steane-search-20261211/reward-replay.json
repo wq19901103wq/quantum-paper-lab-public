@@ -1,0 +1,434 @@
+{
+  "appendix_m_circuit": 6,
+  "upstream": "849341f5d7cf9051a721f5beb3bb4a6618e43e2a",
+  "threshold": 0.9999,
+  "independent_physics": {
+    "logical_axis": "Z",
+    "css_component_score": true,
+    "target_expectations": [
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1
+    ],
+    "flags": [
+      7
+    ],
+    "flag_z_expectations": [
+      1
+    ],
+    "faults": 174,
+    "flagged": 80,
+    "harmful_ignoring_flags": 20,
+    "silent_harmful": 0,
+    "full_pauli_silent_harmful": 15,
+    "first_examples": {
+      "full_pauli_only": {
+        "gate_index": 5,
+        "gate": "CX 3 5",
+        "injected": "+_____Y__",
+        "final_data": "+_Z___Y_"
+      }
+    },
+    "logical_flip_control": {
+      "target_expectations": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        -1
+      ],
+      "accepted": false
+    }
+  },
+  "physics_pass": true,
+  "released": [
+    {
+      "step": 1,
+      "gate": "H 0",
+      "distance_score": 0.1034482792019844,
+      "fault_score": 1.0,
+      "product_score": 1.0,
+      "mean_score": 0.7011494264006615,
+      "done": false
+    },
+    {
+      "step": 2,
+      "gate": "H 1",
+      "distance_score": 0.1034482792019844,
+      "fault_score": 1.0,
+      "product_score": 1.0,
+      "mean_score": 0.7011494264006615,
+      "done": false
+    },
+    {
+      "step": 3,
+      "gate": "H 3",
+      "distance_score": 0.1034482792019844,
+      "fault_score": 1.0,
+      "product_score": 1.0,
+      "mean_score": 0.7011494264006615,
+      "done": false
+    },
+    {
+      "step": 4,
+      "gate": "CX 0 2",
+      "distance_score": 0.2142857164144516,
+      "fault_score": 1.0,
+      "product_score": 1.0,
+      "mean_score": 0.7380952388048172,
+      "done": false
+    },
+    {
+      "step": 5,
+      "gate": "CX 3 5",
+      "distance_score": 0.20000000298023224,
+      "fault_score": 1.0,
+      "product_score": 1.0,
+      "mean_score": 0.7333333343267441,
+      "done": false
+    },
+    {
+      "step": 6,
+      "gate": "CX 1 6",
+      "distance_score": 0.2666666805744171,
+      "fault_score": 0.9555555582046509,
+      "product_score": 1.0,
+      "mean_score": 0.7407407462596893,
+      "done": false
+    },
+    {
+      "step": 7,
+      "gate": "CX 0 4",
+      "distance_score": 0.5384615659713745,
+      "fault_score": 0.961904764175415,
+      "product_score": 1.0,
+      "mean_score": 0.8334554433822632,
+      "done": false
+    },
+    {
+      "step": 8,
+      "gate": "CX 1 5",
+      "distance_score": 0.6153846383094788,
+      "fault_score": 0.9333333373069763,
+      "product_score": 1.0,
+      "mean_score": 0.8495726585388184,
+      "done": false
+    },
+    {
+      "step": 9,
+      "gate": "CX 1 2",
+      "distance_score": 0.6296296119689941,
+      "fault_score": 0.9111111164093018,
+      "product_score": 1.0,
+      "mean_score": 0.8469135761260986,
+      "done": false
+    },
+    {
+      "step": 10,
+      "gate": "CX 3 4",
+      "distance_score": 0.807692289352417,
+      "fault_score": 0.9466666579246521,
+      "product_score": 1.0,
+      "mean_score": 0.9181196490923563,
+      "done": false
+    },
+    {
+      "step": 11,
+      "gate": "CX 4 6",
+      "distance_score": 1.0,
+      "fault_score": 0.8303030133247375,
+      "product_score": 1.0,
+      "mean_score": 0.9434343377749125,
+      "done": false
+    },
+    {
+      "step": 12,
+      "gate": "CX 3 7",
+      "distance_score": 1.0,
+      "fault_score": 0.8444444537162781,
+      "product_score": 0.9375,
+      "mean_score": 0.927314817905426,
+      "done": false
+    },
+    {
+      "step": 13,
+      "gate": "CX 6 7",
+      "distance_score": 1.0,
+      "fault_score": 0.9179487228393555,
+      "product_score": 0.875,
+      "mean_score": 0.9309829076131185,
+      "done": false
+    },
+    {
+      "step": 14,
+      "gate": "CX 2 7",
+      "distance_score": 1.0,
+      "fault_score": 0.961904764175415,
+      "product_score": 1.0,
+      "mean_score": 0.9873015880584717,
+      "done": false
+    }
+  ],
+  "fixed_actions": [
+    {
+      "step": 1,
+      "gate": "H 0",
+      "distance_score": 0.1034482792019844,
+      "fault_score": 1.0,
+      "product_score": 1.0,
+      "mean_score": 0.7011494264006615,
+      "done": false
+    },
+    {
+      "step": 2,
+      "gate": "H 1",
+      "distance_score": 0.1034482792019844,
+      "fault_score": 1.0,
+      "product_score": 1.0,
+      "mean_score": 0.7011494264006615,
+      "done": false
+    },
+    {
+      "step": 3,
+      "gate": "H 3",
+      "distance_score": 0.1034482792019844,
+      "fault_score": 1.0,
+      "product_score": 1.0,
+      "mean_score": 0.7011494264006615,
+      "done": false
+    },
+    {
+      "step": 4,
+      "gate": "CX 0 2",
+      "distance_score": 0.2142857164144516,
+      "fault_score": 1.0,
+      "product_score": 1.0,
+      "mean_score": 0.7380952388048172,
+      "done": false
+    },
+    {
+      "step": 5,
+      "gate": "CX 3 5",
+      "distance_score": 0.20000000298023224,
+      "fault_score": 1.0,
+      "product_score": 1.0,
+      "mean_score": 0.7333333343267441,
+      "done": false
+    },
+    {
+      "step": 6,
+      "gate": "CX 1 6",
+      "distance_score": 0.2666666805744171,
+      "fault_score": 1.0,
+      "product_score": 1.0,
+      "mean_score": 0.7555555601914724,
+      "done": false
+    },
+    {
+      "step": 7,
+      "gate": "CX 0 4",
+      "distance_score": 0.5384615659713745,
+      "fault_score": 1.0,
+      "product_score": 1.0,
+      "mean_score": 0.8461538553237915,
+      "done": false
+    },
+    {
+      "step": 8,
+      "gate": "CX 1 5",
+      "distance_score": 0.6153846383094788,
+      "fault_score": 1.0,
+      "product_score": 1.0,
+      "mean_score": 0.8717948794364929,
+      "done": false
+    },
+    {
+      "step": 9,
+      "gate": "CX 1 2",
+      "distance_score": 0.6296296119689941,
+      "fault_score": 0.9407407641410828,
+      "product_score": 1.0,
+      "mean_score": 0.8567901253700256,
+      "done": false
+    },
+    {
+      "step": 10,
+      "gate": "CX 3 4",
+      "distance_score": 0.807692289352417,
+      "fault_score": 0.9466666579246521,
+      "product_score": 1.0,
+      "mean_score": 0.9181196490923563,
+      "done": false
+    },
+    {
+      "step": 11,
+      "gate": "CX 4 6",
+      "distance_score": 1.0,
+      "fault_score": 0.8787878751754761,
+      "product_score": 1.0,
+      "mean_score": 0.9595959583918253,
+      "done": false
+    },
+    {
+      "step": 12,
+      "gate": "CX 3 7",
+      "distance_score": 1.0,
+      "fault_score": 0.8888888955116272,
+      "product_score": 0.9375,
+      "mean_score": 0.9421296318372091,
+      "done": false
+    },
+    {
+      "step": 13,
+      "gate": "CX 6 7",
+      "distance_score": 1.0,
+      "fault_score": 0.9589743614196777,
+      "product_score": 0.875,
+      "mean_score": 0.944658120473226,
+      "done": false
+    },
+    {
+      "step": 14,
+      "gate": "CX 2 7",
+      "distance_score": 1.0,
+      "fault_score": 1.0,
+      "product_score": 1.0,
+      "mean_score": 1.0,
+      "done": true
+    }
+  ],
+  "training_environment": [
+    {
+      "step": 1,
+      "gate": "H 0",
+      "distance_score": 0.1034482792019844,
+      "fault_score": 1.0,
+      "product_score": 1.0,
+      "mean_score": 0.7011494264006615,
+      "done": false
+    },
+    {
+      "step": 2,
+      "gate": "H 1",
+      "distance_score": 0.1034482792019844,
+      "fault_score": 1.0,
+      "product_score": 1.0,
+      "mean_score": 0.7011494264006615,
+      "done": false
+    },
+    {
+      "step": 3,
+      "gate": "H 3",
+      "distance_score": 0.1034482792019844,
+      "fault_score": 1.0,
+      "product_score": 1.0,
+      "mean_score": 0.7011494264006615,
+      "done": false
+    },
+    {
+      "step": 4,
+      "gate": "CX 0 2",
+      "distance_score": 0.2142857164144516,
+      "fault_score": 1.0,
+      "product_score": 1.0,
+      "mean_score": 0.7380952388048172,
+      "done": false
+    },
+    {
+      "step": 5,
+      "gate": "CX 3 5",
+      "distance_score": 0.20000000298023224,
+      "fault_score": 1.0,
+      "product_score": 1.0,
+      "mean_score": 0.7333333343267441,
+      "done": false
+    },
+    {
+      "step": 6,
+      "gate": "CX 1 6",
+      "distance_score": 0.2666666805744171,
+      "fault_score": 1.0,
+      "product_score": 1.0,
+      "mean_score": 0.7555555601914724,
+      "done": false
+    },
+    {
+      "step": 7,
+      "gate": "CX 0 4",
+      "distance_score": 0.5384615659713745,
+      "fault_score": 1.0,
+      "product_score": 1.0,
+      "mean_score": 0.8461538553237915,
+      "done": false
+    },
+    {
+      "step": 8,
+      "gate": "CX 1 5",
+      "distance_score": 0.6153846383094788,
+      "fault_score": 1.0,
+      "product_score": 1.0,
+      "mean_score": 0.8717948794364929,
+      "done": false
+    },
+    {
+      "step": 9,
+      "gate": "CX 1 2",
+      "distance_score": 0.6296296119689941,
+      "fault_score": 0.9191918969154358,
+      "product_score": 1.0,
+      "mean_score": 0.8496071696281433,
+      "done": false
+    },
+    {
+      "step": 10,
+      "gate": "CX 3 4",
+      "distance_score": 0.807692289352417,
+      "fault_score": 0.9298245906829834,
+      "product_score": 1.0,
+      "mean_score": 0.9125056266784668,
+      "done": false
+    },
+    {
+      "step": 11,
+      "gate": "CX 4 6",
+      "distance_score": 1.0,
+      "fault_score": 0.8449612259864807,
+      "product_score": 1.0,
+      "mean_score": 0.9483204086621603,
+      "done": false
+    },
+    {
+      "step": 12,
+      "gate": "CX 3 7",
+      "distance_score": 1.0,
+      "fault_score": 0.8611111044883728,
+      "product_score": 0.9375,
+      "mean_score": 0.9328703681627909,
+      "done": false
+    },
+    {
+      "step": 13,
+      "gate": "CX 6 7",
+      "distance_score": 1.0,
+      "fault_score": 0.9496855139732361,
+      "product_score": 0.875,
+      "mean_score": 0.9415618379910787,
+      "done": false
+    },
+    {
+      "step": 14,
+      "gate": "CX 2 7",
+      "distance_score": 1.0,
+      "fault_score": 1.0,
+      "product_score": 1.0,
+      "mean_score": 1.0,
+      "done": true
+    }
+  ]
+}

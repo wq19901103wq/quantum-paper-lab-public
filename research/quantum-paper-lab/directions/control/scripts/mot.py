@@ -1,6 +1,7 @@
-"""PyTorch compatibility port of MPI-IS/RL-coach-for-MOT release 1.0.
+"""PyTorch compatibility port of MPI-IS/RL-coach-for-MOT.
 
 Source f2ba16c5e97fbd3dad724815a82908116dfba8bf (Apache-2.0).
+The environment, training code and model data match the 1.0 tag at 087b10d.
 The original LUT and Keras image weights are loaded, never refitted. See
 COLD_ATOM_COMPARISON.md for release/paper differences and numerical scope.
 """
@@ -15,6 +16,9 @@ from scipy.interpolate import interp1d
 import torch
 from torch import nn
 from mot_replay_storage import CompressedFrames
+
+
+GAMMA_MHZ = 6.063  # natural linewidth divided by 2*pi, in MHz
 
 
 class ImageGenerator(nn.Module):

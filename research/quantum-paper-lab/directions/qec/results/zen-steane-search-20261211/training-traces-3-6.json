@@ -1,0 +1,6319 @@
+{
+  "upstream": "849341f5d7cf9051a721f5beb3bb4a6618e43e2a",
+  "diagnostic_only": true,
+  "results": [
+    {
+      "agent": 3,
+      "completed_episodes": 20009,
+      "sublimit": 24,
+      "final_mean_length": 50.0,
+      "circuits": [
+        {
+          "gates": [
+            "h-0",
+            "cz-3-7",
+            "cx-0-4",
+            "cz-1-7",
+            "cx-0-6",
+            "h-2",
+            "cx-2-1",
+            "cx-2-5",
+            "h-3",
+            "cx-4-7",
+            "cx-3-5",
+            "cx-0-2",
+            "cx-3-4",
+            "cx-5-6",
+            "cx-6-7",
+            "cx-2-7",
+            "cx-4-7"
+          ],
+          "occurrences": 1,
+          "two_qubit_gates": 14,
+          "used_flags": 1,
+          "physics_pass": true,
+          "checks": {
+            "logical_axis": "Z",
+            "css_component_score": true,
+            "target_expectations": [
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1
+            ],
+            "flags": [
+              7
+            ],
+            "flag_z_expectations": [
+              1
+            ],
+            "faults": 219,
+            "flagged": 96,
+            "harmful_ignoring_flags": 28,
+            "silent_harmful": 0,
+            "full_pauli_silent_harmful": 18,
+            "first_examples": {
+              "full_pauli_only": {
+                "gate_index": 3,
+                "gate": "CX 0 4",
+                "injected": "+____Y___",
+                "final_data": "+___ZY__"
+              }
+            },
+            "logical_flip_control": {
+              "target_expectations": [
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                -1
+              ],
+              "accepted": false
+            }
+          }
+        },
+        {
+          "gates": [
+            "h-2",
+            "h-0",
+            "cx-0-6",
+            "cx-2-1",
+            "cx-2-5",
+            "cx-6-7",
+            "cx-3-4",
+            "h-3",
+            "cx-3-4",
+            "cx-0-2",
+            "cx-0-4",
+            "cx-3-5",
+            "cx-5-6",
+            "cz-6-7",
+            "s-6",
+            "cz-5-7",
+            "s-4",
+            "cx-5-7",
+            "s-1",
+            "cz-5-7",
+            "cz-2-7",
+            "cx-4-7",
+            "s-0",
+            "cz-1-7",
+            "cx-1-7",
+            "s-0"
+          ],
+          "occurrences": 1,
+          "two_qubit_gates": 18,
+          "used_flags": 1,
+          "physics_pass": true,
+          "checks": {
+            "logical_axis": "Z",
+            "css_component_score": true,
+            "target_expectations": [
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1
+            ],
+            "flags": [
+              7
+            ],
+            "flag_z_expectations": [
+              1
+            ],
+            "faults": 294,
+            "flagged": 148,
+            "harmful_ignoring_flags": 20,
+            "silent_harmful": 0,
+            "full_pauli_silent_harmful": 28,
+            "first_examples": {
+              "full_pauli_only": {
+                "gate_index": 5,
+                "gate": "CX 2 5",
+                "injected": "+__X_____",
+                "final_data": "+_ZX_Z__"
+              }
+            },
+            "logical_flip_control": {
+              "target_expectations": [
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                -1
+              ],
+              "accepted": false
+            }
+          }
+        },
+        {
+          "gates": [
+            "cz-4-7",
+            "h-2",
+            "cz-2-6",
+            "h-0",
+            "cz-1-7",
+            "cx-2-1",
+            "cx-0-4",
+            "cx-0-6",
+            "cx-1-5",
+            "cz-6-7",
+            "h-3",
+            "cx-3-4",
+            "cx-0-2",
+            "cx-3-5",
+            "cx-5-6",
+            "cx-2-7",
+            "cx-2-7",
+            "cz-5-7",
+            "cx-2-7",
+            "cx-4-7",
+            "cx-5-7"
+          ],
+          "occurrences": 1,
+          "two_qubit_gates": 18,
+          "used_flags": 1,
+          "physics_pass": true,
+          "checks": {
+            "logical_axis": "Z",
+            "css_component_score": true,
+            "target_expectations": [
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1
+            ],
+            "flags": [
+              7
+            ],
+            "flag_z_expectations": [
+              1
+            ],
+            "faults": 279,
+            "flagged": 136,
+            "harmful_ignoring_flags": 20,
+            "silent_harmful": 0,
+            "full_pauli_silent_harmful": 32,
+            "first_examples": {
+              "full_pauli_only": {
+                "gate_index": 1,
+                "gate": "CZ 4 7",
+                "injected": "+____X__X",
+                "final_data": "+ZZZ_X_Z"
+              }
+            },
+            "logical_flip_control": {
+              "target_expectations": [
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                -1
+              ],
+              "accepted": false
+            }
+          }
+        },
+        {
+          "gates": [
+            "h-2",
+            "h-2",
+            "h-0",
+            "h-2",
+            "cx-0-4",
+            "cx-0-6",
+            "cx-2-1",
+            "cx-4-7",
+            "cx-2-5",
+            "h-3",
+            "cx-3-5",
+            "cx-4-7",
+            "cx-3-4",
+            "cx-5-6",
+            "cx-0-2",
+            "cx-2-7",
+            "cx-5-7",
+            "cx-4-7"
+          ],
+          "occurrences": 1,
+          "two_qubit_gates": 13,
+          "used_flags": 1,
+          "physics_pass": true,
+          "checks": {
+            "logical_axis": "Z",
+            "css_component_score": true,
+            "target_expectations": [
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1
+            ],
+            "flags": [
+              7
+            ],
+            "flag_z_expectations": [
+              1
+            ],
+            "faults": 210,
+            "flagged": 96,
+            "harmful_ignoring_flags": 28,
+            "silent_harmful": 0,
+            "full_pauli_silent_harmful": 14,
+            "first_examples": {
+              "full_pauli_only": {
+                "gate_index": 6,
+                "gate": "CX 0 6",
+                "injected": "+______Y_",
+                "final_data": "+_____ZY"
+              }
+            },
+            "logical_flip_control": {
+              "target_expectations": [
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                -1
+              ],
+              "accepted": false
+            }
+          }
+        },
+        {
+          "gates": [
+            "h-2",
+            "h-0",
+            "cx-0-6",
+            "cx-6-7",
+            "cx-0-4",
+            "cx-2-1",
+            "cx-4-7",
+            "cx-1-5",
+            "h-3",
+            "cz-4-7",
+            "s-6",
+            "cx-4-7",
+            "s-4",
+            "cx-3-4",
+            "cx-3-5",
+            "cx-0-2",
+            "cz-6-7",
+            "cx-5-6",
+            "cx-6-7",
+            "cx-4-7",
+            "cx-2-7"
+          ],
+          "occurrences": 1,
+          "two_qubit_gates": 16,
+          "used_flags": 1,
+          "physics_pass": true,
+          "checks": {
+            "logical_axis": "Z",
+            "css_component_score": true,
+            "target_expectations": [
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1
+            ],
+            "flags": [
+              7
+            ],
+            "flag_z_expectations": [
+              1
+            ],
+            "faults": 255,
+            "flagged": 124,
+            "harmful_ignoring_flags": 20,
+            "silent_harmful": 0,
+            "full_pauli_silent_harmful": 26,
+            "first_examples": {
+              "full_pauli_only": {
+                "gate_index": 3,
+                "gate": "CX 0 6",
+                "injected": "+______Y_",
+                "final_data": "+__ZZ_ZX"
+              }
+            },
+            "logical_flip_control": {
+              "target_expectations": [
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                -1
+              ],
+              "accepted": false
+            }
+          }
+        },
+        {
+          "gates": [
+            "cz-3-7",
+            "h-2",
+            "cx-2-5",
+            "cx-2-1",
+            "h-0",
+            "cx-0-6",
+            "cx-0-4",
+            "h-3",
+            "cz-3-4",
+            "cx-3-4",
+            "cx-0-2",
+            "cz-3-7",
+            "cx-3-5",
+            "s-5",
+            "cz-3-4",
+            "cx-5-6",
+            "cx-2-7",
+            "cz-2-4",
+            "s-4",
+            "cz-1-7",
+            "s-0",
+            "cx-5-7",
+            "s-1",
+            "cx-4-7"
+          ],
+          "occurrences": 1,
+          "two_qubit_gates": 17,
+          "used_flags": 1,
+          "physics_pass": true,
+          "checks": {
+            "logical_axis": "Z",
+            "css_component_score": true,
+            "target_expectations": [
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1
+            ],
+            "flags": [
+              7
+            ],
+            "flag_z_expectations": [
+              1
+            ],
+            "faults": 276,
+            "flagged": 132,
+            "harmful_ignoring_flags": 38,
+            "silent_harmful": 0,
+            "full_pauli_silent_harmful": 32,
+            "first_examples": {
+              "full_pauli_only": {
+                "gate_index": 4,
+                "gate": "CX 2 1",
+                "injected": "+_X______",
+                "final_data": "+_Y__ZZ_"
+              }
+            },
+            "logical_flip_control": {
+              "target_expectations": [
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                -1
+              ],
+              "accepted": false
+            }
+          }
+        },
+        {
+          "gates": [
+            "h-2",
+            "h-0",
+            "cz-3-7",
+            "cx-0-6",
+            "cx-2-1",
+            "cx-2-5",
+            "cx-0-7",
+            "cx-0-4",
+            "h-3",
+            "cx-3-5",
+            "cx-3-4",
+            "cx-0-2",
+            "cx-5-6",
+            "cx-2-7",
+            "cx-6-7",
+            "cx-4-7"
+          ],
+          "occurrences": 1,
+          "two_qubit_gates": 13,
+          "used_flags": 1,
+          "physics_pass": true,
+          "checks": {
+            "logical_axis": "Z",
+            "css_component_score": true,
+            "target_expectations": [
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1
+            ],
+            "flags": [
+              7
+            ],
+            "flag_z_expectations": [
+              1
+            ],
+            "faults": 204,
+            "flagged": 96,
+            "harmful_ignoring_flags": 28,
+            "silent_harmful": 0,
+            "full_pauli_silent_harmful": 14,
+            "first_examples": {
+              "full_pauli_only": {
+                "gate_index": 7,
+                "gate": "CX 0 7",
+                "injected": "+X______Z",
+                "final_data": "+X_Y_Y_Z"
+              }
+            },
+            "logical_flip_control": {
+              "target_expectations": [
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                -1
+              ],
+              "accepted": false
+            }
+          }
+        },
+        {
+          "gates": [
+            "h-0",
+            "h-2",
+            "cx-0-4",
+            "cx-0-6",
+            "cx-2-1",
+            "cx-4-7",
+            "cx-1-5",
+            "h-3",
+            "cx-6-7",
+            "cx-4-7",
+            "cx-6-7",
+            "cx-4-7",
+            "cx-4-7",
+            "s-7",
+            "cx-4-7",
+            "cx-3-5",
+            "cx-4-7",
+            "cx-3-4",
+            "cx-5-6",
+            "cx-0-2",
+            "cx-5-7",
+            "cx-4-7",
+            "cx-2-7"
+          ],
+          "occurrences": 1,
+          "two_qubit_gates": 19,
+          "used_flags": 1,
+          "physics_pass": true,
+          "checks": {
+            "logical_axis": "Z",
+            "css_component_score": true,
+            "target_expectations": [
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1
+            ],
+            "flags": [
+              7
+            ],
+            "flag_z_expectations": [
+              1
+            ],
+            "faults": 297,
+            "flagged": 154,
+            "harmful_ignoring_flags": 28,
+            "silent_harmful": 0,
+            "full_pauli_silent_harmful": 26,
+            "first_examples": {
+              "full_pauli_only": {
+                "gate_index": 4,
+                "gate": "CX 0 6",
+                "injected": "+______Y_",
+                "final_data": "+_____ZY"
+              }
+            },
+            "logical_flip_control": {
+              "target_expectations": [
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                -1
+              ],
+              "accepted": false
+            }
+          }
+        },
+        {
+          "gates": [
+            "h-2",
+            "cx-2-5",
+            "h-0",
+            "cx-0-6",
+            "cx-2-1",
+            "h-3",
+            "cx-0-4",
+            "cx-4-7",
+            "cx-4-7",
+            "cx-0-2",
+            "cz-1-7",
+            "cz-2-7",
+            "cx-3-4",
+            "cx-3-5",
+            "cx-5-6",
+            "cx-5-7",
+            "cx-2-7",
+            "cx-4-7"
+          ],
+          "occurrences": 1,
+          "two_qubit_gates": 15,
+          "used_flags": 1,
+          "physics_pass": true,
+          "checks": {
+            "logical_axis": "Z",
+            "css_component_score": true,
+            "target_expectations": [
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1
+            ],
+            "flags": [
+              7
+            ],
+            "flag_z_expectations": [
+              1
+            ],
+            "faults": 234,
+            "flagged": 112,
+            "harmful_ignoring_flags": 28,
+            "silent_harmful": 0,
+            "full_pauli_silent_harmful": 18,
+            "first_examples": {
+              "full_pauli_only": {
+                "gate_index": 4,
+                "gate": "CX 0 6",
+                "injected": "+______Y_",
+                "final_data": "+_____ZY"
+              }
+            },
+            "logical_flip_control": {
+              "target_expectations": [
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                -1
+              ],
+              "accepted": false
+            }
+          }
+        },
+        {
+          "gates": [
+            "h-2",
+            "h-0",
+            "cx-0-6",
+            "cx-2-1",
+            "cx-2-5",
+            "cx-0-4",
+            "cx-0-2",
+            "h-3",
+            "cx-0-7",
+            "cx-3-4",
+            "cx-3-5",
+            "cx-5-6",
+            "cx-2-7",
+            "cx-5-7",
+            "cx-0-7",
+            "cx-4-7"
+          ],
+          "occurrences": 1,
+          "two_qubit_gates": 13,
+          "used_flags": 1,
+          "physics_pass": true,
+          "checks": {
+            "logical_axis": "Z",
+            "css_component_score": true,
+            "target_expectations": [
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1
+            ],
+            "flags": [
+              7
+            ],
+            "flag_z_expectations": [
+              1
+            ],
+            "faults": 204,
+            "flagged": 88,
+            "harmful_ignoring_flags": 20,
+            "silent_harmful": 0,
+            "full_pauli_silent_harmful": 18,
+            "first_examples": {
+              "full_pauli_only": {
+                "gate_index": 3,
+                "gate": "CX 0 6",
+                "injected": "+______Y_",
+                "final_data": "+_____ZY"
+              }
+            },
+            "logical_flip_control": {
+              "target_expectations": [
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                -1
+              ],
+              "accepted": false
+            }
+          }
+        },
+        {
+          "gates": [
+            "h-2",
+            "cz-1-7",
+            "h-0",
+            "cx-2-1",
+            "cx-0-4",
+            "cx-0-6",
+            "s-3",
+            "cx-2-5",
+            "h-3",
+            "cx-3-5",
+            "cx-3-4",
+            "cx-0-2",
+            "cx-5-6",
+            "cx-5-7",
+            "cx-2-7",
+            "cx-4-7"
+          ],
+          "occurrences": 1,
+          "two_qubit_gates": 12,
+          "used_flags": 1,
+          "physics_pass": true,
+          "checks": {
+            "logical_axis": "Z",
+            "css_component_score": true,
+            "target_expectations": [
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1
+            ],
+            "flags": [
+              7
+            ],
+            "flag_z_expectations": [
+              1
+            ],
+            "faults": 192,
+            "flagged": 88,
+            "harmful_ignoring_flags": 28,
+            "silent_harmful": 0,
+            "full_pauli_silent_harmful": 10,
+            "first_examples": {
+              "full_pauli_only": {
+                "gate_index": 6,
+                "gate": "CX 0 6",
+                "injected": "+______Y_",
+                "final_data": "+_____ZY"
+              }
+            },
+            "logical_flip_control": {
+              "target_expectations": [
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                -1
+              ],
+              "accepted": false
+            }
+          }
+        },
+        {
+          "gates": [
+            "h-2",
+            "h-0",
+            "cx-0-6",
+            "cx-2-5",
+            "cx-0-4",
+            "cx-2-1",
+            "h-3",
+            "cx-3-4",
+            "cx-3-5",
+            "cx-0-2",
+            "cx-5-6",
+            "cx-4-7",
+            "cx-2-7",
+            "cx-5-7"
+          ],
+          "occurrences": 1,
+          "two_qubit_gates": 11,
+          "used_flags": 1,
+          "physics_pass": true,
+          "checks": {
+            "logical_axis": "Z",
+            "css_component_score": true,
+            "target_expectations": [
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1
+            ],
+            "flags": [
+              7
+            ],
+            "flag_z_expectations": [
+              1
+            ],
+            "faults": 174,
+            "flagged": 80,
+            "harmful_ignoring_flags": 28,
+            "silent_harmful": 0,
+            "full_pauli_silent_harmful": 14,
+            "first_examples": {
+              "full_pauli_only": {
+                "gate_index": 3,
+                "gate": "CX 0 6",
+                "injected": "+______Y_",
+                "final_data": "+_____ZY"
+              }
+            },
+            "logical_flip_control": {
+              "target_expectations": [
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                -1
+              ],
+              "accepted": false
+            }
+          }
+        },
+        {
+          "gates": [
+            "h-0",
+            "h-2",
+            "cx-2-5",
+            "cx-0-6",
+            "cx-0-4",
+            "h-3",
+            "cx-2-1",
+            "cz-1-7",
+            "cx-4-7",
+            "cx-3-4",
+            "cx-3-4",
+            "cx-3-4",
+            "cz-1-7",
+            "cx-3-5",
+            "cx-0-2",
+            "cx-0-2",
+            "cz-1-7",
+            "cx-5-6",
+            "cx-0-2",
+            "cx-2-7",
+            "cx-4-7",
+            "cz-3-7",
+            "cz-3-7",
+            "cx-6-7"
+          ],
+          "occurrences": 1,
+          "two_qubit_gates": 21,
+          "used_flags": 1,
+          "physics_pass": true,
+          "checks": {
+            "logical_axis": "Z",
+            "css_component_score": true,
+            "target_expectations": [
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1
+            ],
+            "flags": [
+              7
+            ],
+            "flag_z_expectations": [
+              1
+            ],
+            "faults": 324,
+            "flagged": 168,
+            "harmful_ignoring_flags": 36,
+            "silent_harmful": 0,
+            "full_pauli_silent_harmful": 26,
+            "first_examples": {
+              "full_pauli_only": {
+                "gate_index": 5,
+                "gate": "CX 0 4",
+                "injected": "+____Y___",
+                "final_data": "+___ZY__"
+              }
+            },
+            "logical_flip_control": {
+              "target_expectations": [
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                -1
+              ],
+              "accepted": false
+            }
+          }
+        },
+        {
+          "gates": [
+            "h-2",
+            "h-0",
+            "cx-2-1",
+            "cx-0-4",
+            "cx-0-6",
+            "cx-4-7",
+            "cx-2-5",
+            "h-3",
+            "cx-3-4",
+            "cz-0-4",
+            "cx-3-5",
+            "s-3",
+            "cx-0-2",
+            "cx-0-2",
+            "cx-0-2",
+            "cz-1-7",
+            "cx-6-7",
+            "cx-5-6",
+            "cz-5-7",
+            "cz-3-7",
+            "cz-6-7",
+            "cx-0-7",
+            "cz-6-7",
+            "cx-2-7",
+            "cx-2-7",
+            "cx-5-7",
+            "cx-5-7",
+            "s-3",
+            "s-3",
+            "cx-0-7",
+            "cx-2-7",
+            "cx-5-7",
+            "cx-4-7",
+            "s-3"
+          ],
+          "occurrences": 1,
+          "two_qubit_gates": 27,
+          "used_flags": 1,
+          "physics_pass": true,
+          "checks": {
+            "logical_axis": "Z",
+            "css_component_score": true,
+            "target_expectations": [
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1
+            ],
+            "flags": [
+              7
+            ],
+            "flag_z_expectations": [
+              1
+            ],
+            "faults": 426,
+            "flagged": 200,
+            "harmful_ignoring_flags": 32,
+            "silent_harmful": 0,
+            "full_pauli_silent_harmful": 67,
+            "first_examples": {
+              "full_pauli_only": {
+                "gate_index": 3,
+                "gate": "CX 2 1",
+                "injected": "+_X______",
+                "final_data": "+_XZ_Z_Z"
+              }
+            },
+            "logical_flip_control": {
+              "target_expectations": [
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                -1
+              ],
+              "accepted": false
+            }
+          }
+        },
+        {
+          "gates": [
+            "h-0",
+            "h-2",
+            "cx-0-6",
+            "cx-2-1",
+            "cx-2-5",
+            "cx-0-2",
+            "cx-0-4",
+            "cx-4-7",
+            "cx-3-4",
+            "cx-0-7",
+            "h-3",
+            "s-7",
+            "cx-3-4",
+            "cx-3-5",
+            "cx-5-6",
+            "cx-5-7",
+            "cx-2-7",
+            "cx-4-7"
+          ],
+          "occurrences": 1,
+          "two_qubit_gates": 14,
+          "used_flags": 1,
+          "physics_pass": true,
+          "checks": {
+            "logical_axis": "Z",
+            "css_component_score": true,
+            "target_expectations": [
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1
+            ],
+            "flags": [
+              7
+            ],
+            "flag_z_expectations": [
+              1
+            ],
+            "faults": 222,
+            "flagged": 98,
+            "harmful_ignoring_flags": 20,
+            "silent_harmful": 0,
+            "full_pauli_silent_harmful": 17,
+            "first_examples": {
+              "full_pauli_only": {
+                "gate_index": 3,
+                "gate": "CX 0 6",
+                "injected": "+______Y_",
+                "final_data": "+_____ZY"
+              }
+            },
+            "logical_flip_control": {
+              "target_expectations": [
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                -1
+              ],
+              "accepted": false
+            }
+          }
+        },
+        {
+          "gates": [
+            "h-0",
+            "cx-0-4",
+            "cx-0-6",
+            "h-2",
+            "cx-2-1",
+            "cx-2-5",
+            "h-3",
+            "cx-3-4",
+            "cx-4-7",
+            "cx-3-5",
+            "cx-0-2",
+            "cx-5-6",
+            "cx-2-7",
+            "cx-5-7"
+          ],
+          "occurrences": 1,
+          "two_qubit_gates": 11,
+          "used_flags": 1,
+          "physics_pass": true,
+          "checks": {
+            "logical_axis": "Z",
+            "css_component_score": true,
+            "target_expectations": [
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1
+            ],
+            "flags": [
+              7
+            ],
+            "flag_z_expectations": [
+              1
+            ],
+            "faults": 174,
+            "flagged": 80,
+            "harmful_ignoring_flags": 20,
+            "silent_harmful": 0,
+            "full_pauli_silent_harmful": 10,
+            "first_examples": {
+              "full_pauli_only": {
+                "gate_index": 3,
+                "gate": "CX 0 6",
+                "injected": "+______Y_",
+                "final_data": "+_____ZY"
+              }
+            },
+            "logical_flip_control": {
+              "target_expectations": [
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                -1
+              ],
+              "accepted": false
+            }
+          }
+        },
+        {
+          "gates": [
+            "h-2",
+            "h-0",
+            "cx-6-3",
+            "cx-0-4",
+            "cx-2-1",
+            "cx-0-6",
+            "cx-1-5",
+            "cx-4-7",
+            "h-3",
+            "cx-6-7",
+            "cz-1-7",
+            "cx-3-4",
+            "cz-2-7",
+            "cx-0-2",
+            "cx-3-5",
+            "cx-5-6",
+            "cx-2-7",
+            "cx-2-7",
+            "cz-6-7",
+            "cz-4-7",
+            "cx-5-7",
+            "cx-2-7",
+            "cx-4-7"
+          ],
+          "occurrences": 1,
+          "two_qubit_gates": 20,
+          "used_flags": 1,
+          "physics_pass": true,
+          "checks": {
+            "logical_axis": "Z",
+            "css_component_score": true,
+            "target_expectations": [
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1
+            ],
+            "flags": [
+              7
+            ],
+            "flag_z_expectations": [
+              1
+            ],
+            "faults": 309,
+            "flagged": 152,
+            "harmful_ignoring_flags": 20,
+            "silent_harmful": 0,
+            "full_pauli_silent_harmful": 36,
+            "first_examples": {
+              "full_pauli_only": {
+                "gate_index": 4,
+                "gate": "CX 0 4",
+                "injected": "+____X___",
+                "final_data": "+ZZ__XZZ"
+              }
+            },
+            "logical_flip_control": {
+              "target_expectations": [
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                -1
+              ],
+              "accepted": false
+            }
+          }
+        },
+        {
+          "gates": [
+            "h-2",
+            "cx-2-5",
+            "h-0",
+            "cx-0-6",
+            "cx-0-4",
+            "h-3",
+            "cx-6-7",
+            "cx-2-1",
+            "cx-3-4",
+            "cx-3-5",
+            "cx-0-2",
+            "cx-5-6",
+            "cx-4-7",
+            "cx-2-7",
+            "cx-6-7"
+          ],
+          "occurrences": 1,
+          "two_qubit_gates": 12,
+          "used_flags": 1,
+          "physics_pass": true,
+          "checks": {
+            "logical_axis": "Z",
+            "css_component_score": true,
+            "target_expectations": [
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1
+            ],
+            "flags": [
+              7
+            ],
+            "flag_z_expectations": [
+              1
+            ],
+            "faults": 189,
+            "flagged": 88,
+            "harmful_ignoring_flags": 28,
+            "silent_harmful": 0,
+            "full_pauli_silent_harmful": 18,
+            "first_examples": {
+              "full_pauli_only": {
+                "gate_index": 4,
+                "gate": "CX 0 6",
+                "injected": "+______Y_",
+                "final_data": "+_____ZY"
+              }
+            },
+            "logical_flip_control": {
+              "target_expectations": [
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                -1
+              ],
+              "accepted": false
+            }
+          }
+        },
+        {
+          "gates": [
+            "h-2",
+            "cz-1-7",
+            "h-0",
+            "cx-0-6",
+            "cx-2-1",
+            "cx-2-5",
+            "cx-0-4",
+            "h-3",
+            "cx-3-5",
+            "cx-3-4",
+            "cx-6-7",
+            "cx-5-6",
+            "cx-0-2",
+            "cx-6-7",
+            "cx-2-7",
+            "cx-4-7"
+          ],
+          "occurrences": 1,
+          "two_qubit_gates": 13,
+          "used_flags": 1,
+          "physics_pass": true,
+          "checks": {
+            "logical_axis": "Z",
+            "css_component_score": true,
+            "target_expectations": [
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1
+            ],
+            "flags": [
+              7
+            ],
+            "flag_z_expectations": [
+              1
+            ],
+            "faults": 204,
+            "flagged": 88,
+            "harmful_ignoring_flags": 28,
+            "silent_harmful": 0,
+            "full_pauli_silent_harmful": 18,
+            "first_examples": {
+              "full_pauli_only": {
+                "gate_index": 4,
+                "gate": "CX 0 6",
+                "injected": "+______Y_",
+                "final_data": "+_____ZY"
+              }
+            },
+            "logical_flip_control": {
+              "target_expectations": [
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                -1
+              ],
+              "accepted": false
+            }
+          }
+        },
+        {
+          "gates": [
+            "h-0",
+            "h-2",
+            "cx-0-6",
+            "cx-4-7",
+            "cx-6-7",
+            "cx-2-5",
+            "cx-0-7",
+            "cx-0-4",
+            "cx-2-1",
+            "h-3",
+            "s-7",
+            "cx-3-4",
+            "cz-3-7",
+            "cx-0-2",
+            "cx-3-5",
+            "cx-5-6",
+            "cz-6-7",
+            "cz-5-7",
+            "cz-3-7",
+            "cx-5-7",
+            "cx-4-7",
+            "cx-4-7",
+            "cx-4-7",
+            "cx-2-7"
+          ],
+          "occurrences": 1,
+          "two_qubit_gates": 20,
+          "used_flags": 1,
+          "physics_pass": true,
+          "checks": {
+            "logical_axis": "Z",
+            "css_component_score": true,
+            "target_expectations": [
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1
+            ],
+            "flags": [
+              7
+            ],
+            "flag_z_expectations": [
+              1
+            ],
+            "faults": 312,
+            "flagged": 162,
+            "harmful_ignoring_flags": 28,
+            "silent_harmful": 0,
+            "full_pauli_silent_harmful": 28,
+            "first_examples": {
+              "full_pauli_only": {
+                "gate_index": 4,
+                "gate": "CX 4 7",
+                "injected": "+____X__X",
+                "final_data": "+__Z_Y_Z"
+              }
+            },
+            "logical_flip_control": {
+              "target_expectations": [
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                -1
+              ],
+              "accepted": false
+            }
+          }
+        },
+        {
+          "gates": [
+            "h-2",
+            "h-0",
+            "cx-0-6",
+            "cx-6-7",
+            "cx-2-1",
+            "cx-1-5",
+            "cx-0-4",
+            "cx-4-7",
+            "h-3",
+            "cx-3-4",
+            "cx-0-2",
+            "cx-3-5",
+            "cx-5-6",
+            "cx-5-7",
+            "cx-4-7",
+            "cx-2-7"
+          ],
+          "occurrences": 1,
+          "two_qubit_gates": 13,
+          "used_flags": 1,
+          "physics_pass": true,
+          "checks": {
+            "logical_axis": "Z",
+            "css_component_score": true,
+            "target_expectations": [
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1
+            ],
+            "flags": [
+              7
+            ],
+            "flag_z_expectations": [
+              1
+            ],
+            "faults": 204,
+            "flagged": 104,
+            "harmful_ignoring_flags": 20,
+            "silent_harmful": 0,
+            "full_pauli_silent_harmful": 14,
+            "first_examples": {
+              "full_pauli_only": {
+                "gate_index": 4,
+                "gate": "CX 6 7",
+                "injected": "+______XZ",
+                "final_data": "+__ZZ_ZX"
+              }
+            },
+            "logical_flip_control": {
+              "target_expectations": [
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                -1
+              ],
+              "accepted": false
+            }
+          }
+        },
+        {
+          "gates": [
+            "h-2",
+            "s-7",
+            "h-0",
+            "cx-6-7",
+            "cx-2-1",
+            "cx-0-6",
+            "cx-2-5",
+            "cx-0-4",
+            "h-3",
+            "cx-6-7",
+            "cx-3-5",
+            "cx-3-4",
+            "cx-5-6",
+            "cx-6-7",
+            "cx-0-2",
+            "cx-2-7",
+            "cx-4-7"
+          ],
+          "occurrences": 1,
+          "two_qubit_gates": 13,
+          "used_flags": 1,
+          "physics_pass": true,
+          "checks": {
+            "logical_axis": "Z",
+            "css_component_score": true,
+            "target_expectations": [
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1
+            ],
+            "flags": [
+              7
+            ],
+            "flag_z_expectations": [
+              1
+            ],
+            "faults": 207,
+            "flagged": 90,
+            "harmful_ignoring_flags": 28,
+            "silent_harmful": 0,
+            "full_pauli_silent_harmful": 18,
+            "first_examples": {
+              "full_pauli_only": {
+                "gate_index": 6,
+                "gate": "CX 0 6",
+                "injected": "+______Y_",
+                "final_data": "+_____ZY"
+              }
+            },
+            "logical_flip_control": {
+              "target_expectations": [
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                -1
+              ],
+              "accepted": false
+            }
+          }
+        },
+        {
+          "gates": [
+            "h-2",
+            "h-0",
+            "cx-2-1",
+            "cx-0-4",
+            "s-3",
+            "cx-0-6",
+            "cx-1-5",
+            "h-3",
+            "cx-3-4",
+            "cx-3-5",
+            "cx-0-2",
+            "cz-4-7",
+            "cx-5-6",
+            "cx-5-7",
+            "cx-2-7",
+            "cx-4-7"
+          ],
+          "occurrences": 1,
+          "two_qubit_gates": 12,
+          "used_flags": 1,
+          "physics_pass": true,
+          "checks": {
+            "logical_axis": "Z",
+            "css_component_score": true,
+            "target_expectations": [
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1
+            ],
+            "flags": [
+              7
+            ],
+            "flag_z_expectations": [
+              1
+            ],
+            "faults": 192,
+            "flagged": 96,
+            "harmful_ignoring_flags": 20,
+            "silent_harmful": 0,
+            "full_pauli_silent_harmful": 10,
+            "first_examples": {
+              "full_pauli_only": {
+                "gate_index": 6,
+                "gate": "CX 0 6",
+                "injected": "+______Y_",
+                "final_data": "+_____ZY"
+              }
+            },
+            "logical_flip_control": {
+              "target_expectations": [
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                -1
+              ],
+              "accepted": false
+            }
+          }
+        },
+        {
+          "gates": [
+            "h-2",
+            "h-0",
+            "cx-0-6",
+            "cx-2-1",
+            "cx-1-5",
+            "h-3",
+            "cx-0-4",
+            "cx-3-4",
+            "cx-3-5",
+            "cx-0-2",
+            "cx-5-6",
+            "cx-5-7",
+            "cx-2-7",
+            "cx-4-7"
+          ],
+          "occurrences": 1,
+          "two_qubit_gates": 11,
+          "used_flags": 1,
+          "physics_pass": true,
+          "checks": {
+            "logical_axis": "Z",
+            "css_component_score": true,
+            "target_expectations": [
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1
+            ],
+            "flags": [
+              7
+            ],
+            "flag_z_expectations": [
+              1
+            ],
+            "faults": 174,
+            "flagged": 80,
+            "harmful_ignoring_flags": 20,
+            "silent_harmful": 0,
+            "full_pauli_silent_harmful": 14,
+            "first_examples": {
+              "full_pauli_only": {
+                "gate_index": 3,
+                "gate": "CX 0 6",
+                "injected": "+______Y_",
+                "final_data": "+_____ZY"
+              }
+            },
+            "logical_flip_control": {
+              "target_expectations": [
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                -1
+              ],
+              "accepted": false
+            }
+          }
+        }
+      ]
+    },
+    {
+      "agent": 6,
+      "completed_episodes": 20030,
+      "sublimit": 64,
+      "final_mean_length": 47.875,
+      "circuits": [
+        {
+          "gates": [
+            "cz-3-7",
+            "h-0",
+            "h-1",
+            "cx-0-2",
+            "cx-0-4",
+            "cx-0-6",
+            "cz-6-7",
+            "cx-1-2",
+            "h-3",
+            "cx-1-5",
+            "cx-3-4",
+            "cx-4-7",
+            "cx-3-5",
+            "cz-0-5",
+            "cx-1-7",
+            "cx-6-7",
+            "cz-1-5",
+            "cx-5-6",
+            "cz-3-7",
+            "cz-5-6",
+            "cx-5-7"
+          ],
+          "occurrences": 1,
+          "two_qubit_gates": 18,
+          "used_flags": 1,
+          "physics_pass": true,
+          "checks": {
+            "logical_axis": "Z",
+            "css_component_score": true,
+            "target_expectations": [
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1
+            ],
+            "flags": [
+              7
+            ],
+            "flag_z_expectations": [
+              1
+            ],
+            "faults": 279,
+            "flagged": 128,
+            "harmful_ignoring_flags": 36,
+            "silent_harmful": 0,
+            "full_pauli_silent_harmful": 36,
+            "first_examples": {
+              "full_pauli_only": {
+                "gate_index": 4,
+                "gate": "CX 0 2",
+                "injected": "+__Y_____",
+                "final_data": "+_ZY____"
+              }
+            },
+            "logical_flip_control": {
+              "target_expectations": [
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                -1
+              ],
+              "accepted": false
+            }
+          }
+        },
+        {
+          "gates": [
+            "h-0",
+            "cz-0-7",
+            "cx-0-2",
+            "h-1",
+            "cx-0-4",
+            "cx-0-6",
+            "cx-1-2",
+            "cx-1-5",
+            "h-3",
+            "cx-3-4",
+            "s-7",
+            "cz-0-7",
+            "cx-3-5",
+            "cx-3-7",
+            "cx-1-7",
+            "cx-5-6",
+            "cx-6-7",
+            "cx-4-7",
+            "cx-3-7"
+          ],
+          "occurrences": 1,
+          "two_qubit_gates": 15,
+          "used_flags": 1,
+          "physics_pass": true,
+          "checks": {
+            "logical_axis": "Z",
+            "css_component_score": true,
+            "target_expectations": [
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1
+            ],
+            "flags": [
+              7
+            ],
+            "flag_z_expectations": [
+              1
+            ],
+            "faults": 237,
+            "flagged": 106,
+            "harmful_ignoring_flags": 20,
+            "silent_harmful": 0,
+            "full_pauli_silent_harmful": 22,
+            "first_examples": {
+              "full_pauli_only": {
+                "gate_index": 3,
+                "gate": "CX 0 2",
+                "injected": "+__Y_____",
+                "final_data": "+_ZY____"
+              }
+            },
+            "logical_flip_control": {
+              "target_expectations": [
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                -1
+              ],
+              "accepted": false
+            }
+          }
+        },
+        {
+          "gates": [
+            "h-0",
+            "s-4",
+            "cx-0-2",
+            "cx-0-6",
+            "h-1",
+            "cz-4-7",
+            "cx-0-4",
+            "cx-1-2",
+            "cx-1-5",
+            "h-3",
+            "cx-3-4",
+            "cx-3-5",
+            "cx-1-7",
+            "cx-4-7",
+            "cx-5-6",
+            "cx-6-7"
+          ],
+          "occurrences": 1,
+          "two_qubit_gates": 12,
+          "used_flags": 1,
+          "physics_pass": true,
+          "checks": {
+            "logical_axis": "Z",
+            "css_component_score": true,
+            "target_expectations": [
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1
+            ],
+            "flags": [
+              7
+            ],
+            "flag_z_expectations": [
+              1
+            ],
+            "faults": 192,
+            "flagged": 82,
+            "harmful_ignoring_flags": 20,
+            "silent_harmful": 0,
+            "full_pauli_silent_harmful": 18,
+            "first_examples": {
+              "full_pauli_only": {
+                "gate_index": 3,
+                "gate": "CX 0 2",
+                "injected": "+__Y_____",
+                "final_data": "+_ZY____"
+              }
+            },
+            "logical_flip_control": {
+              "target_expectations": [
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                -1
+              ],
+              "accepted": false
+            }
+          }
+        },
+        {
+          "gates": [
+            "cx-5-4",
+            "h-0",
+            "cx-0-2",
+            "cx-0-6",
+            "h-1",
+            "cx-0-4",
+            "h-3",
+            "cx-1-2",
+            "cx-1-5",
+            "cx-3-4",
+            "cx-3-5",
+            "cx-0-7",
+            "s-7",
+            "cx-1-7",
+            "cz-0-7",
+            "cx-0-7",
+            "cz-1-7",
+            "s-7",
+            "cx-0-7",
+            "s-7",
+            "cx-5-6",
+            "cx-6-7",
+            "cx-3-7"
+          ],
+          "occurrences": 1,
+          "two_qubit_gates": 17,
+          "used_flags": 1,
+          "physics_pass": true,
+          "checks": {
+            "logical_axis": "Z",
+            "css_component_score": true,
+            "target_expectations": [
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1
+            ],
+            "flags": [
+              7
+            ],
+            "flag_z_expectations": [
+              1
+            ],
+            "faults": 273,
+            "flagged": 118,
+            "harmful_ignoring_flags": 24,
+            "silent_harmful": 0,
+            "full_pauli_silent_harmful": 37,
+            "first_examples": {
+              "full_pauli_only": {
+                "gate_index": 3,
+                "gate": "CX 0 2",
+                "injected": "+__Y_____",
+                "final_data": "+_ZY____"
+              }
+            },
+            "logical_flip_control": {
+              "target_expectations": [
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                -1
+              ],
+              "accepted": false
+            }
+          }
+        },
+        {
+          "gates": [
+            "cx-4-7",
+            "h-0",
+            "cx-0-2",
+            "cz-6-7",
+            "h-1",
+            "cx-0-6",
+            "cx-0-4",
+            "cx-1-2",
+            "cx-1-5",
+            "h-3",
+            "cz-3-7",
+            "cx-3-4",
+            "cx-4-7",
+            "s-7",
+            "cx-4-7",
+            "cx-3-5",
+            "cx-0-7",
+            "cx-6-7",
+            "cx-5-6",
+            "cz-2-7",
+            "cz-4-7",
+            "cz-0-3",
+            "cz-2-7",
+            "cz-6-7",
+            "cx-0-7",
+            "cz-3-7",
+            "cx-5-7",
+            "cz-4-7",
+            "cz-2-7",
+            "cx-4-7",
+            "cz-5-7",
+            "cz-3-5",
+            "cz-4-7",
+            "cx-1-7",
+            "s-6",
+            "cx-6-7",
+            "s-1",
+            "cz-6-7",
+            "cx-5-7",
+            "cz-5-7",
+            "cz-6-7",
+            "cz-6-7",
+            "cx-1-7",
+            "cx-3-7",
+            "cx-2-7",
+            "cx-3-7"
+          ],
+          "occurrences": 1,
+          "two_qubit_gates": 40,
+          "used_flags": 1,
+          "physics_pass": true,
+          "checks": {
+            "logical_axis": "Z",
+            "css_component_score": true,
+            "target_expectations": [
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1
+            ],
+            "flags": [
+              7
+            ],
+            "flag_z_expectations": [
+              1
+            ],
+            "faults": 618,
+            "flagged": 326,
+            "harmful_ignoring_flags": 28,
+            "silent_harmful": 0,
+            "full_pauli_silent_harmful": 94,
+            "first_examples": {
+              "full_pauli_only": {
+                "gate_index": 1,
+                "gate": "CX 4 7",
+                "injected": "+____X__X",
+                "final_data": "+____XZZ"
+              }
+            },
+            "logical_flip_control": {
+              "target_expectations": [
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                -1
+              ],
+              "accepted": false
+            }
+          }
+        },
+        {
+          "gates": [
+            "h-1",
+            "h-0",
+            "cx-0-2",
+            "cz-2-7",
+            "cx-0-4",
+            "cx-0-6",
+            "cx-1-2",
+            "h-3",
+            "cx-1-5",
+            "s-7",
+            "cx-3-4",
+            "cx-4-7",
+            "cx-3-5",
+            "cx-3-7",
+            "cx-3-7",
+            "cx-5-6",
+            "cx-1-7",
+            "cx-6-7"
+          ],
+          "occurrences": 1,
+          "two_qubit_gates": 14,
+          "used_flags": 1,
+          "physics_pass": true,
+          "checks": {
+            "logical_axis": "Z",
+            "css_component_score": true,
+            "target_expectations": [
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1
+            ],
+            "flags": [
+              7
+            ],
+            "flag_z_expectations": [
+              1
+            ],
+            "faults": 222,
+            "flagged": 98,
+            "harmful_ignoring_flags": 20,
+            "silent_harmful": 0,
+            "full_pauli_silent_harmful": 24,
+            "first_examples": {
+              "full_pauli_only": {
+                "gate_index": 3,
+                "gate": "CX 0 2",
+                "injected": "+__Y_____",
+                "final_data": "+__Y_Z_Z"
+              }
+            },
+            "logical_flip_control": {
+              "target_expectations": [
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                -1
+              ],
+              "accepted": false
+            }
+          }
+        },
+        {
+          "gates": [
+            "cx-4-7",
+            "cx-7-1",
+            "s-7",
+            "h-0",
+            "cz-6-7",
+            "cx-0-2",
+            "cx-0-6",
+            "h-1",
+            "cx-0-4",
+            "cx-1-2",
+            "cx-1-5",
+            "h-3",
+            "cx-3-4",
+            "cx-3-5",
+            "cx-4-7",
+            "cx-5-6",
+            "cx-6-7",
+            "cx-1-7"
+          ],
+          "occurrences": 1,
+          "two_qubit_gates": 14,
+          "used_flags": 1,
+          "physics_pass": true,
+          "checks": {
+            "logical_axis": "Z",
+            "css_component_score": true,
+            "target_expectations": [
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1
+            ],
+            "flags": [
+              7
+            ],
+            "flag_z_expectations": [
+              1
+            ],
+            "faults": 222,
+            "flagged": 98,
+            "harmful_ignoring_flags": 20,
+            "silent_harmful": 0,
+            "full_pauli_silent_harmful": 22,
+            "first_examples": {
+              "full_pauli_only": {
+                "gate_index": 1,
+                "gate": "CX 4 7",
+                "injected": "+____X__X",
+                "final_data": "+Z___YZ_"
+              }
+            },
+            "logical_flip_control": {
+              "target_expectations": [
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                -1
+              ],
+              "accepted": false
+            }
+          }
+        },
+        {
+          "gates": [
+            "h-0",
+            "h-1",
+            "cx-0-2",
+            "cx-0-6",
+            "cx-0-4",
+            "cx-1-2",
+            "cx-1-5",
+            "h-3",
+            "cx-3-5",
+            "cz-6-7",
+            "cz-0-7",
+            "cx-3-4",
+            "cx-1-7",
+            "cx-1-7",
+            "cx-5-6",
+            "cx-4-7",
+            "cx-6-7",
+            "cx-1-7"
+          ],
+          "occurrences": 1,
+          "two_qubit_gates": 15,
+          "used_flags": 1,
+          "physics_pass": true,
+          "checks": {
+            "logical_axis": "Z",
+            "css_component_score": true,
+            "target_expectations": [
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1
+            ],
+            "flags": [
+              7
+            ],
+            "flag_z_expectations": [
+              1
+            ],
+            "faults": 234,
+            "flagged": 104,
+            "harmful_ignoring_flags": 28,
+            "silent_harmful": 0,
+            "full_pauli_silent_harmful": 20,
+            "first_examples": {
+              "full_pauli_only": {
+                "gate_index": 3,
+                "gate": "CX 0 2",
+                "injected": "+__Y_____",
+                "final_data": "+_ZY____"
+              }
+            },
+            "logical_flip_control": {
+              "target_expectations": [
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                -1
+              ],
+              "accepted": false
+            }
+          }
+        },
+        {
+          "gates": [
+            "h-0",
+            "h-1",
+            "cx-6-7",
+            "cx-0-2",
+            "cx-5-2",
+            "cx-0-6",
+            "cx-0-4",
+            "cx-6-7",
+            "cx-1-2",
+            "h-3",
+            "cx-1-5",
+            "cx-0-7",
+            "cx-4-7",
+            "cx-6-7",
+            "cx-3-4",
+            "cx-3-4",
+            "cx-3-4",
+            "cx-3-5",
+            "cx-0-7",
+            "cx-5-6",
+            "cx-2-7",
+            "cx-5-7",
+            "cx-3-5",
+            "cx-3-5",
+            "cx-3-7"
+          ],
+          "occurrences": 1,
+          "two_qubit_gates": 22,
+          "used_flags": 1,
+          "physics_pass": true,
+          "checks": {
+            "logical_axis": "Z",
+            "css_component_score": true,
+            "target_expectations": [
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1
+            ],
+            "flags": [
+              7
+            ],
+            "flag_z_expectations": [
+              1
+            ],
+            "faults": 339,
+            "flagged": 152,
+            "harmful_ignoring_flags": 32,
+            "silent_harmful": 0,
+            "full_pauli_silent_harmful": 35,
+            "first_examples": {
+              "full_pauli_only": {
+                "gate_index": 5,
+                "gate": "CX 5 2",
+                "injected": "+__Y__X__",
+                "final_data": "+_ZY__XX"
+              }
+            },
+            "logical_flip_control": {
+              "target_expectations": [
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                -1
+              ],
+              "accepted": false
+            }
+          }
+        },
+        {
+          "gates": [
+            "h-1",
+            "h-0",
+            "cx-0-2",
+            "cx-0-6",
+            "cz-6-7",
+            "cx-4-7",
+            "cx-1-2",
+            "cx-1-5",
+            "h-3",
+            "cx-0-4",
+            "cx-3-4",
+            "cx-4-7",
+            "cx-3-5",
+            "cx-5-6",
+            "cx-6-7",
+            "cx-1-7"
+          ],
+          "occurrences": 1,
+          "two_qubit_gates": 13,
+          "used_flags": 1,
+          "physics_pass": true,
+          "checks": {
+            "logical_axis": "Z",
+            "css_component_score": true,
+            "target_expectations": [
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1
+            ],
+            "flags": [
+              7
+            ],
+            "flag_z_expectations": [
+              1
+            ],
+            "faults": 204,
+            "flagged": 88,
+            "harmful_ignoring_flags": 20,
+            "silent_harmful": 0,
+            "full_pauli_silent_harmful": 20,
+            "first_examples": {
+              "full_pauli_only": {
+                "gate_index": 3,
+                "gate": "CX 0 2",
+                "injected": "+__Y_____",
+                "final_data": "+_ZY____"
+              }
+            },
+            "logical_flip_control": {
+              "target_expectations": [
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                -1
+              ],
+              "accepted": false
+            }
+          }
+        },
+        {
+          "gates": [
+            "h-1",
+            "h-0",
+            "cx-0-2",
+            "cx-3-5",
+            "cx-0-6",
+            "cx-6-4",
+            "cx-1-2",
+            "cx-1-5",
+            "h-3",
+            "cz-3-7",
+            "cx-3-5",
+            "cx-3-4",
+            "cx-1-7",
+            "cx-3-7",
+            "cx-5-6",
+            "cx-6-7",
+            "cx-0-7"
+          ],
+          "occurrences": 1,
+          "two_qubit_gates": 14,
+          "used_flags": 1,
+          "physics_pass": true,
+          "checks": {
+            "logical_axis": "Z",
+            "css_component_score": true,
+            "target_expectations": [
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1
+            ],
+            "flags": [
+              7
+            ],
+            "flag_z_expectations": [
+              1
+            ],
+            "faults": 219,
+            "flagged": 96,
+            "harmful_ignoring_flags": 36,
+            "silent_harmful": 0,
+            "full_pauli_silent_harmful": 22,
+            "first_examples": {
+              "full_pauli_only": {
+                "gate_index": 3,
+                "gate": "CX 0 2",
+                "injected": "+__Y_____",
+                "final_data": "+_ZY____"
+              }
+            },
+            "logical_flip_control": {
+              "target_expectations": [
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                -1
+              ],
+              "accepted": false
+            }
+          }
+        },
+        {
+          "gates": [
+            "h-0",
+            "h-1",
+            "cx-0-2",
+            "cx-0-6",
+            "cx-6-4",
+            "cx-1-2",
+            "s-1",
+            "cx-1-5",
+            "cz-3-7",
+            "h-3",
+            "cx-3-4",
+            "cx-3-5",
+            "cx-1-7",
+            "cx-1-7",
+            "cx-6-7",
+            "cx-5-6",
+            "cx-6-7",
+            "cx-1-7",
+            "cx-4-7",
+            "cx-2-7",
+            "cz-1-7",
+            "s-7",
+            "cx-1-7"
+          ],
+          "occurrences": 1,
+          "two_qubit_gates": 18,
+          "used_flags": 1,
+          "physics_pass": true,
+          "checks": {
+            "logical_axis": "Z",
+            "css_component_score": true,
+            "target_expectations": [
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1
+            ],
+            "flags": [
+              7
+            ],
+            "flag_z_expectations": [
+              1
+            ],
+            "faults": 285,
+            "flagged": 148,
+            "harmful_ignoring_flags": 20,
+            "silent_harmful": 0,
+            "full_pauli_silent_harmful": 16,
+            "first_examples": {
+              "full_pauli_only": {
+                "gate_index": 5,
+                "gate": "CX 6 4",
+                "injected": "+____Z_X_",
+                "final_data": "+___ZZ_X"
+              }
+            },
+            "logical_flip_control": {
+              "target_expectations": [
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                -1
+              ],
+              "accepted": false
+            }
+          }
+        },
+        {
+          "gates": [
+            "cx-7-0",
+            "h-1",
+            "h-0",
+            "cx-0-2",
+            "cx-0-4",
+            "cx-0-6",
+            "cx-1-2",
+            "cz-3-7",
+            "cx-1-5",
+            "h-3",
+            "cx-3-4",
+            "cx-3-5",
+            "cx-0-7",
+            "cx-3-7",
+            "cx-5-6",
+            "cx-2-7",
+            "cx-0-7",
+            "cx-6-7"
+          ],
+          "occurrences": 1,
+          "two_qubit_gates": 15,
+          "used_flags": 1,
+          "physics_pass": true,
+          "checks": {
+            "logical_axis": "Z",
+            "css_component_score": true,
+            "target_expectations": [
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1
+            ],
+            "flags": [
+              7
+            ],
+            "flag_z_expectations": [
+              1
+            ],
+            "faults": 234,
+            "flagged": 112,
+            "harmful_ignoring_flags": 20,
+            "silent_harmful": 0,
+            "full_pauli_silent_harmful": 17,
+            "first_examples": {
+              "full_pauli_only": {
+                "gate_index": 5,
+                "gate": "CX 0 4",
+                "injected": "+____Y___",
+                "final_data": "+___ZY__"
+              }
+            },
+            "logical_flip_control": {
+              "target_expectations": [
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                -1
+              ],
+              "accepted": false
+            }
+          }
+        },
+        {
+          "gates": [
+            "h-1",
+            "cz-6-7",
+            "h-0",
+            "cx-0-2",
+            "cx-0-6",
+            "cx-1-2",
+            "cx-1-5",
+            "cx-0-4",
+            "h-3",
+            "cx-3-5",
+            "cx-4-7",
+            "cz-2-7",
+            "cx-6-7",
+            "cx-3-4",
+            "cx-5-6",
+            "s-5",
+            "cz-4-6",
+            "cz-5-6",
+            "cx-0-7",
+            "cz-6-7",
+            "s-1",
+            "cx-2-7",
+            "cx-5-7",
+            "s-4",
+            "s-4",
+            "s-7",
+            "cx-2-7",
+            "cx-4-7",
+            "cx-1-7"
+          ],
+          "occurrences": 1,
+          "two_qubit_gates": 21,
+          "used_flags": 1,
+          "physics_pass": true,
+          "checks": {
+            "logical_axis": "Z",
+            "css_component_score": true,
+            "target_expectations": [
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1
+            ],
+            "flags": [
+              7
+            ],
+            "flag_z_expectations": [
+              1
+            ],
+            "faults": 339,
+            "flagged": 162,
+            "harmful_ignoring_flags": 36,
+            "silent_harmful": 0,
+            "full_pauli_silent_harmful": 66,
+            "first_examples": {
+              "full_pauli_only": {
+                "gate_index": 2,
+                "gate": "CZ 6 7",
+                "injected": "+______XX",
+                "final_data": "+_ZZ___X"
+              }
+            },
+            "logical_flip_control": {
+              "target_expectations": [
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                -1
+              ],
+              "accepted": false
+            }
+          }
+        },
+        {
+          "gates": [
+            "h-0",
+            "h-1",
+            "cx-0-2",
+            "s-5",
+            "cx-0-6",
+            "cx-1-2",
+            "s-4",
+            "h-3",
+            "cx-1-5",
+            "cx-3-4",
+            "cx-0-4",
+            "cx-3-5",
+            "cx-5-6",
+            "cx-4-7",
+            "cx-6-7",
+            "cx-1-7"
+          ],
+          "occurrences": 1,
+          "two_qubit_gates": 11,
+          "used_flags": 1,
+          "physics_pass": true,
+          "checks": {
+            "logical_axis": "Z",
+            "css_component_score": true,
+            "target_expectations": [
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1
+            ],
+            "flags": [
+              7
+            ],
+            "flag_z_expectations": [
+              1
+            ],
+            "faults": 180,
+            "flagged": 76,
+            "harmful_ignoring_flags": 22,
+            "silent_harmful": 0,
+            "full_pauli_silent_harmful": 20,
+            "first_examples": {
+              "full_pauli_only": {
+                "gate_index": 3,
+                "gate": "CX 0 2",
+                "injected": "+__Y_____",
+                "final_data": "+_ZY____"
+              }
+            },
+            "logical_flip_control": {
+              "target_expectations": [
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                -1
+              ],
+              "accepted": false
+            }
+          }
+        },
+        {
+          "gates": [
+            "h-0",
+            "cx-0-2",
+            "cx-0-6",
+            "cx-5-4",
+            "cx-6-7",
+            "h-1",
+            "cx-1-2",
+            "cx-4-7",
+            "cx-6-7",
+            "cx-3-4",
+            "cz-3-7",
+            "h-3",
+            "cx-1-5",
+            "cx-0-4",
+            "cx-3-4",
+            "cx-3-5",
+            "cx-4-7",
+            "cx-5-6",
+            "cx-1-7",
+            "cx-6-7"
+          ],
+          "occurrences": 1,
+          "two_qubit_gates": 17,
+          "used_flags": 1,
+          "physics_pass": true,
+          "checks": {
+            "logical_axis": "Z",
+            "css_component_score": true,
+            "target_expectations": [
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1
+            ],
+            "flags": [
+              7
+            ],
+            "flag_z_expectations": [
+              1
+            ],
+            "faults": 264,
+            "flagged": 120,
+            "harmful_ignoring_flags": 24,
+            "silent_harmful": 0,
+            "full_pauli_silent_harmful": 24,
+            "first_examples": {
+              "full_pauli_only": {
+                "gate_index": 2,
+                "gate": "CX 0 2",
+                "injected": "+__Y_____",
+                "final_data": "+_ZY____"
+              }
+            },
+            "logical_flip_control": {
+              "target_expectations": [
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                -1
+              ],
+              "accepted": false
+            }
+          }
+        },
+        {
+          "gates": [
+            "h-1",
+            "h-0",
+            "cx-0-2",
+            "cx-0-4",
+            "cx-7-3",
+            "cx-6-7",
+            "cx-0-6",
+            "cx-1-2",
+            "cz-3-7",
+            "cz-3-7",
+            "h-3",
+            "cx-1-5",
+            "cz-2-7",
+            "cx-3-4",
+            "cx-3-5",
+            "cz-4-7",
+            "cz-2-7",
+            "cx-0-7",
+            "cx-5-6",
+            "cx-6-7",
+            "cx-4-7",
+            "cx-3-7",
+            "cx-0-7",
+            "cx-1-7",
+            "cx-3-7"
+          ],
+          "occurrences": 1,
+          "two_qubit_gates": 22,
+          "used_flags": 1,
+          "physics_pass": true,
+          "checks": {
+            "logical_axis": "Z",
+            "css_component_score": true,
+            "target_expectations": [
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1
+            ],
+            "flags": [
+              7
+            ],
+            "flag_z_expectations": [
+              1
+            ],
+            "faults": 339,
+            "flagged": 160,
+            "harmful_ignoring_flags": 20,
+            "silent_harmful": 0,
+            "full_pauli_silent_harmful": 34,
+            "first_examples": {
+              "full_pauli_only": {
+                "gate_index": 3,
+                "gate": "CX 0 2",
+                "injected": "+__Y_____",
+                "final_data": "+_ZY____"
+              }
+            },
+            "logical_flip_control": {
+              "target_expectations": [
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                -1
+              ],
+              "accepted": false
+            }
+          }
+        },
+        {
+          "gates": [
+            "h-0",
+            "cx-0-2",
+            "h-1",
+            "cx-0-4",
+            "cx-0-6",
+            "cz-3-7",
+            "cx-1-2",
+            "s-7",
+            "s-7",
+            "h-3",
+            "cx-1-5",
+            "cx-4-7",
+            "cx-6-7",
+            "cx-6-7",
+            "cx-6-7",
+            "cx-0-7",
+            "cx-3-4",
+            "cx-4-7",
+            "cx-1-7",
+            "cx-3-5",
+            "cx-5-6",
+            "cx-2-7",
+            "cx-6-7",
+            "cx-1-7"
+          ],
+          "occurrences": 1,
+          "two_qubit_gates": 19,
+          "used_flags": 1,
+          "physics_pass": true,
+          "checks": {
+            "logical_axis": "Z",
+            "css_component_score": true,
+            "target_expectations": [
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1
+            ],
+            "flags": [
+              7
+            ],
+            "flag_z_expectations": [
+              1
+            ],
+            "faults": 300,
+            "flagged": 156,
+            "harmful_ignoring_flags": 20,
+            "silent_harmful": 0,
+            "full_pauli_silent_harmful": 24,
+            "first_examples": {
+              "full_pauli_only": {
+                "gate_index": 4,
+                "gate": "CX 0 4",
+                "injected": "+____Y___",
+                "final_data": "+___ZY__"
+              }
+            },
+            "logical_flip_control": {
+              "target_expectations": [
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                -1
+              ],
+              "accepted": false
+            }
+          }
+        },
+        {
+          "gates": [
+            "h-0",
+            "h-1",
+            "cx-0-2",
+            "cx-0-6",
+            "cx-1-2",
+            "h-3",
+            "cx-1-5",
+            "cx-0-4",
+            "cx-3-5",
+            "cx-6-7",
+            "cx-3-4",
+            "cx-3-7",
+            "cx-6-7",
+            "cx-0-7",
+            "cx-5-6",
+            "cx-5-7",
+            "cx-2-7"
+          ],
+          "occurrences": 1,
+          "two_qubit_gates": 14,
+          "used_flags": 1,
+          "physics_pass": true,
+          "checks": {
+            "logical_axis": "Z",
+            "css_component_score": true,
+            "target_expectations": [
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1
+            ],
+            "flags": [
+              7
+            ],
+            "flag_z_expectations": [
+              1
+            ],
+            "faults": 219,
+            "flagged": 112,
+            "harmful_ignoring_flags": 28,
+            "silent_harmful": 0,
+            "full_pauli_silent_harmful": 19,
+            "first_examples": {
+              "full_pauli_only": {
+                "gate_index": 4,
+                "gate": "CX 0 6",
+                "injected": "+______Y_",
+                "final_data": "+_____ZY"
+              }
+            },
+            "logical_flip_control": {
+              "target_expectations": [
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                -1
+              ],
+              "accepted": false
+            }
+          }
+        },
+        {
+          "gates": [
+            "h-0",
+            "cx-0-2",
+            "h-1",
+            "cx-0-4",
+            "cx-0-6",
+            "cx-1-2",
+            "h-3",
+            "cx-1-5",
+            "cx-3-4",
+            "cx-3-5",
+            "cx-4-7",
+            "cx-5-6",
+            "cx-1-7",
+            "cx-6-7"
+          ],
+          "occurrences": 1,
+          "two_qubit_gates": 11,
+          "used_flags": 1,
+          "physics_pass": true,
+          "checks": {
+            "logical_axis": "Z",
+            "css_component_score": true,
+            "target_expectations": [
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1
+            ],
+            "flags": [
+              7
+            ],
+            "flag_z_expectations": [
+              1
+            ],
+            "faults": 174,
+            "flagged": 72,
+            "harmful_ignoring_flags": 20,
+            "silent_harmful": 0,
+            "full_pauli_silent_harmful": 18,
+            "first_examples": {
+              "full_pauli_only": {
+                "gate_index": 2,
+                "gate": "CX 0 2",
+                "injected": "+__Y_____",
+                "final_data": "+_ZY____"
+              }
+            },
+            "logical_flip_control": {
+              "target_expectations": [
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                -1
+              ],
+              "accepted": false
+            }
+          }
+        },
+        {
+          "gates": [
+            "h-1",
+            "h-0",
+            "cx-0-2",
+            "cx-6-7",
+            "h-3",
+            "cx-0-6",
+            "cx-0-4",
+            "cx-1-2",
+            "cx-1-5",
+            "cx-3-4",
+            "cx-0-7",
+            "cx-4-7",
+            "cx-3-5",
+            "cx-0-7",
+            "cx-5-6",
+            "cx-6-7",
+            "cx-1-7"
+          ],
+          "occurrences": 1,
+          "two_qubit_gates": 14,
+          "used_flags": 1,
+          "physics_pass": true,
+          "checks": {
+            "logical_axis": "Z",
+            "css_component_score": true,
+            "target_expectations": [
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1
+            ],
+            "flags": [
+              7
+            ],
+            "flag_z_expectations": [
+              1
+            ],
+            "faults": 219,
+            "flagged": 96,
+            "harmful_ignoring_flags": 20,
+            "silent_harmful": 0,
+            "full_pauli_silent_harmful": 22,
+            "first_examples": {
+              "full_pauli_only": {
+                "gate_index": 3,
+                "gate": "CX 0 2",
+                "injected": "+__Y_____",
+                "final_data": "+_ZY____"
+              }
+            },
+            "logical_flip_control": {
+              "target_expectations": [
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                -1
+              ],
+              "accepted": false
+            }
+          }
+        },
+        {
+          "gates": [
+            "h-0",
+            "h-1",
+            "cx-0-2",
+            "cz-1-4",
+            "cx-0-6",
+            "cx-1-2",
+            "s-7",
+            "cx-1-5",
+            "h-3",
+            "cx-0-4",
+            "cx-3-4",
+            "cx-4-7",
+            "cx-3-5",
+            "cx-5-6",
+            "cx-6-7",
+            "cx-1-7"
+          ],
+          "occurrences": 1,
+          "two_qubit_gates": 12,
+          "used_flags": 1,
+          "physics_pass": true,
+          "checks": {
+            "logical_axis": "Z",
+            "css_component_score": true,
+            "target_expectations": [
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1
+            ],
+            "flags": [
+              7
+            ],
+            "flag_z_expectations": [
+              1
+            ],
+            "faults": 192,
+            "flagged": 82,
+            "harmful_ignoring_flags": 20,
+            "silent_harmful": 0,
+            "full_pauli_silent_harmful": 18,
+            "first_examples": {
+              "full_pauli_only": {
+                "gate_index": 3,
+                "gate": "CX 0 2",
+                "injected": "+__Y_____",
+                "final_data": "+_ZY____"
+              }
+            },
+            "logical_flip_control": {
+              "target_expectations": [
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                -1
+              ],
+              "accepted": false
+            }
+          }
+        },
+        {
+          "gates": [
+            "h-0",
+            "h-1",
+            "cx-0-2",
+            "cx-0-6",
+            "cx-1-2",
+            "h-3",
+            "cz-3-7",
+            "cx-1-5",
+            "cx-0-4",
+            "cx-3-4",
+            "cx-3-5",
+            "cx-5-6",
+            "cz-0-7",
+            "s-7",
+            "cz-1-7",
+            "cz-1-7",
+            "cx-6-7",
+            "cx-4-7",
+            "cx-1-7"
+          ],
+          "occurrences": 1,
+          "two_qubit_gates": 15,
+          "used_flags": 1,
+          "physics_pass": true,
+          "checks": {
+            "logical_axis": "Z",
+            "css_component_score": true,
+            "target_expectations": [
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1
+            ],
+            "flags": [
+              7
+            ],
+            "flag_z_expectations": [
+              1
+            ],
+            "faults": 237,
+            "flagged": 106,
+            "harmful_ignoring_flags": 20,
+            "silent_harmful": 0,
+            "full_pauli_silent_harmful": 18,
+            "first_examples": {
+              "full_pauli_only": {
+                "gate_index": 3,
+                "gate": "CX 0 2",
+                "injected": "+__Y_____",
+                "final_data": "+_ZY____"
+              }
+            },
+            "logical_flip_control": {
+              "target_expectations": [
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                -1
+              ],
+              "accepted": false
+            }
+          }
+        },
+        {
+          "gates": [
+            "h-1",
+            "h-0",
+            "cx-0-2",
+            "cx-0-6",
+            "cx-1-2",
+            "h-3",
+            "cx-1-5",
+            "cx-0-4",
+            "cx-3-4",
+            "cx-3-5",
+            "cx-4-7",
+            "cx-1-7",
+            "cx-5-6",
+            "cx-6-7"
+          ],
+          "occurrences": 1,
+          "two_qubit_gates": 11,
+          "used_flags": 1,
+          "physics_pass": true,
+          "checks": {
+            "logical_axis": "Z",
+            "css_component_score": true,
+            "target_expectations": [
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1
+            ],
+            "flags": [
+              7
+            ],
+            "flag_z_expectations": [
+              1
+            ],
+            "faults": 174,
+            "flagged": 72,
+            "harmful_ignoring_flags": 20,
+            "silent_harmful": 0,
+            "full_pauli_silent_harmful": 18,
+            "first_examples": {
+              "full_pauli_only": {
+                "gate_index": 3,
+                "gate": "CX 0 2",
+                "injected": "+__Y_____",
+                "final_data": "+_ZY____"
+              }
+            },
+            "logical_flip_control": {
+              "target_expectations": [
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                -1
+              ],
+              "accepted": false
+            }
+          }
+        },
+        {
+          "gates": [
+            "h-1",
+            "h-1",
+            "h-0",
+            "h-1",
+            "cx-0-2",
+            "cx-0-6",
+            "cx-1-2",
+            "h-3",
+            "cx-1-5",
+            "cx-0-4",
+            "cz-4-7",
+            "cx-6-7",
+            "cx-3-4",
+            "cx-3-5",
+            "cx-4-7",
+            "cx-4-7",
+            "cx-3-7",
+            "cx-4-7",
+            "cx-5-6",
+            "cz-0-7",
+            "cx-3-7",
+            "cx-5-7",
+            "cx-1-7"
+          ],
+          "occurrences": 1,
+          "two_qubit_gates": 18,
+          "used_flags": 1,
+          "physics_pass": true,
+          "checks": {
+            "logical_axis": "Z",
+            "css_component_score": true,
+            "target_expectations": [
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1
+            ],
+            "flags": [
+              7
+            ],
+            "flag_z_expectations": [
+              1
+            ],
+            "faults": 285,
+            "flagged": 128,
+            "harmful_ignoring_flags": 20,
+            "silent_harmful": 0,
+            "full_pauli_silent_harmful": 30,
+            "first_examples": {
+              "full_pauli_only": {
+                "gate_index": 5,
+                "gate": "CX 0 2",
+                "injected": "+__Y_____",
+                "final_data": "+_ZY____"
+              }
+            },
+            "logical_flip_control": {
+              "target_expectations": [
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                -1
+              ],
+              "accepted": false
+            }
+          }
+        },
+        {
+          "gates": [
+            "h-1",
+            "h-0",
+            "cx-0-2",
+            "cx-0-6",
+            "cz-1-4",
+            "h-3",
+            "cz-0-4",
+            "cx-4-7",
+            "cx-0-4",
+            "cz-4-7",
+            "cx-1-2",
+            "cx-1-5",
+            "cx-3-4",
+            "cx-3-5",
+            "cx-4-7",
+            "cx-1-7",
+            "cx-5-6",
+            "cx-6-7"
+          ],
+          "occurrences": 1,
+          "two_qubit_gates": 15,
+          "used_flags": 1,
+          "physics_pass": true,
+          "checks": {
+            "logical_axis": "Z",
+            "css_component_score": true,
+            "target_expectations": [
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1
+            ],
+            "flags": [
+              7
+            ],
+            "flag_z_expectations": [
+              1
+            ],
+            "faults": 234,
+            "flagged": 96,
+            "harmful_ignoring_flags": 24,
+            "silent_harmful": 0,
+            "full_pauli_silent_harmful": 30,
+            "first_examples": {
+              "full_pauli_only": {
+                "gate_index": 3,
+                "gate": "CX 0 2",
+                "injected": "+__Y_____",
+                "final_data": "+_ZY____"
+              }
+            },
+            "logical_flip_control": {
+              "target_expectations": [
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                -1
+              ],
+              "accepted": false
+            }
+          }
+        },
+        {
+          "gates": [
+            "h-0",
+            "h-1",
+            "cz-4-7",
+            "cx-0-2",
+            "cx-0-6",
+            "cx-1-2",
+            "cz-3-7",
+            "h-3",
+            "cx-1-5",
+            "cx-0-4",
+            "cx-3-4",
+            "cx-3-5",
+            "cz-3-7",
+            "cx-5-6",
+            "cx-4-7",
+            "cx-1-7",
+            "cx-6-7"
+          ],
+          "occurrences": 1,
+          "two_qubit_gates": 14,
+          "used_flags": 1,
+          "physics_pass": true,
+          "checks": {
+            "logical_axis": "Z",
+            "css_component_score": true,
+            "target_expectations": [
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1
+            ],
+            "flags": [
+              7
+            ],
+            "flag_z_expectations": [
+              1
+            ],
+            "faults": 219,
+            "flagged": 96,
+            "harmful_ignoring_flags": 20,
+            "silent_harmful": 0,
+            "full_pauli_silent_harmful": 22,
+            "first_examples": {
+              "full_pauli_only": {
+                "gate_index": 3,
+                "gate": "CZ 4 7",
+                "injected": "+____X__X",
+                "final_data": "+_Z_YZXY"
+              }
+            },
+            "logical_flip_control": {
+              "target_expectations": [
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                -1
+              ],
+              "accepted": false
+            }
+          }
+        },
+        {
+          "gates": [
+            "h-1",
+            "h-0",
+            "cx-0-2",
+            "cx-0-6",
+            "cx-1-2",
+            "cx-1-5",
+            "cx-4-7",
+            "cx-6-7",
+            "h-3",
+            "cx-4-7",
+            "cx-6-7",
+            "cx-3-4",
+            "cx-0-4",
+            "cx-3-5",
+            "cx-4-7",
+            "cx-5-6",
+            "cx-6-7",
+            "cx-1-7"
+          ],
+          "occurrences": 1,
+          "two_qubit_gates": 15,
+          "used_flags": 1,
+          "physics_pass": true,
+          "checks": {
+            "logical_axis": "Z",
+            "css_component_score": true,
+            "target_expectations": [
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1
+            ],
+            "flags": [
+              7
+            ],
+            "flag_z_expectations": [
+              1
+            ],
+            "faults": 234,
+            "flagged": 104,
+            "harmful_ignoring_flags": 20,
+            "silent_harmful": 0,
+            "full_pauli_silent_harmful": 26,
+            "first_examples": {
+              "full_pauli_only": {
+                "gate_index": 3,
+                "gate": "CX 0 2",
+                "injected": "+__Y_____",
+                "final_data": "+_ZY____"
+              }
+            },
+            "logical_flip_control": {
+              "target_expectations": [
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                -1
+              ],
+              "accepted": false
+            }
+          }
+        },
+        {
+          "gates": [
+            "cx-0-2",
+            "h-0",
+            "cx-6-7",
+            "h-1",
+            "cz-6-7",
+            "cx-0-2",
+            "cx-0-6",
+            "cx-4-7",
+            "cx-1-2",
+            "h-3",
+            "cx-1-5",
+            "cx-0-4",
+            "cx-3-4",
+            "cx-3-5",
+            "cx-4-7",
+            "cx-5-6",
+            "cx-6-7",
+            "cx-1-7"
+          ],
+          "occurrences": 1,
+          "two_qubit_gates": 15,
+          "used_flags": 1,
+          "physics_pass": true,
+          "checks": {
+            "logical_axis": "Z",
+            "css_component_score": true,
+            "target_expectations": [
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1
+            ],
+            "flags": [
+              7
+            ],
+            "flag_z_expectations": [
+              1
+            ],
+            "faults": 234,
+            "flagged": 96,
+            "harmful_ignoring_flags": 20,
+            "silent_harmful": 0,
+            "full_pauli_silent_harmful": 22,
+            "first_examples": {
+              "full_pauli_only": {
+                "gate_index": 1,
+                "gate": "CX 0 2",
+                "injected": "+X_X_____",
+                "final_data": "+Z_X____"
+              }
+            },
+            "logical_flip_control": {
+              "target_expectations": [
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                -1
+              ],
+              "accepted": false
+            }
+          }
+        },
+        {
+          "gates": [
+            "cz-6-7",
+            "h-1",
+            "h-0",
+            "cx-4-7",
+            "cx-0-2",
+            "cx-0-6",
+            "cx-1-2",
+            "cx-1-5",
+            "h-3",
+            "cx-3-4",
+            "cx-0-4",
+            "cx-3-5",
+            "cz-3-7",
+            "cz-0-7",
+            "cz-0-7",
+            "cx-5-6",
+            "cx-6-7",
+            "cx-4-7",
+            "cx-1-7"
+          ],
+          "occurrences": 1,
+          "two_qubit_gates": 16,
+          "used_flags": 1,
+          "physics_pass": true,
+          "checks": {
+            "logical_axis": "Z",
+            "css_component_score": true,
+            "target_expectations": [
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1
+            ],
+            "flags": [
+              7
+            ],
+            "flag_z_expectations": [
+              1
+            ],
+            "faults": 249,
+            "flagged": 112,
+            "harmful_ignoring_flags": 20,
+            "silent_harmful": 0,
+            "full_pauli_silent_harmful": 28,
+            "first_examples": {
+              "full_pauli_only": {
+                "gate_index": 1,
+                "gate": "CZ 6 7",
+                "injected": "+______XX",
+                "final_data": "+___Z__X"
+              }
+            },
+            "logical_flip_control": {
+              "target_expectations": [
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                -1
+              ],
+              "accepted": false
+            }
+          }
+        },
+        {
+          "gates": [
+            "h-1",
+            "h-0",
+            "cx-0-2",
+            "cx-0-6",
+            "cx-1-2",
+            "h-3",
+            "cx-1-5",
+            "cx-3-4",
+            "cx-0-4",
+            "cx-3-5",
+            "cx-0-7",
+            "cx-3-7",
+            "cx-1-7",
+            "cx-5-6",
+            "cx-6-7"
+          ],
+          "occurrences": 1,
+          "two_qubit_gates": 12,
+          "used_flags": 1,
+          "physics_pass": true,
+          "checks": {
+            "logical_axis": "Z",
+            "css_component_score": true,
+            "target_expectations": [
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1
+            ],
+            "flags": [
+              7
+            ],
+            "flag_z_expectations": [
+              1
+            ],
+            "faults": 189,
+            "flagged": 72,
+            "harmful_ignoring_flags": 20,
+            "silent_harmful": 0,
+            "full_pauli_silent_harmful": 27,
+            "first_examples": {
+              "full_pauli_only": {
+                "gate_index": 3,
+                "gate": "CX 0 2",
+                "injected": "+__Y_____",
+                "final_data": "+_ZY____"
+              }
+            },
+            "logical_flip_control": {
+              "target_expectations": [
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                -1
+              ],
+              "accepted": false
+            }
+          }
+        },
+        {
+          "gates": [
+            "cx-3-7",
+            "h-1",
+            "h-0",
+            "cz-1-6",
+            "cx-4-7",
+            "cx-0-2",
+            "cz-0-5",
+            "cx-0-6",
+            "cx-1-2",
+            "cz-4-7",
+            "cx-1-5",
+            "cx-1-5",
+            "h-3",
+            "cx-1-5",
+            "cx-0-4",
+            "cz-3-7",
+            "cx-3-4",
+            "cz-0-7",
+            "cx-3-5",
+            "cx-5-6",
+            "cz-1-7",
+            "cx-6-7",
+            "cx-4-7",
+            "cx-1-7"
+          ],
+          "occurrences": 1,
+          "two_qubit_gates": 21,
+          "used_flags": 1,
+          "physics_pass": true,
+          "checks": {
+            "logical_axis": "Z",
+            "css_component_score": true,
+            "target_expectations": [
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1
+            ],
+            "flags": [
+              7
+            ],
+            "flag_z_expectations": [
+              1
+            ],
+            "faults": 324,
+            "flagged": 152,
+            "harmful_ignoring_flags": 32,
+            "silent_harmful": 0,
+            "full_pauli_silent_harmful": 32,
+            "first_examples": {
+              "full_pauli_only": {
+                "gate_index": 5,
+                "gate": "CX 4 7",
+                "injected": "+____X__X",
+                "final_data": "+____X_Z"
+              }
+            },
+            "logical_flip_control": {
+              "target_expectations": [
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                -1
+              ],
+              "accepted": false
+            }
+          }
+        },
+        {
+          "gates": [
+            "h-1",
+            "h-0",
+            "cx-0-2",
+            "cx-0-6",
+            "cx-1-2",
+            "cx-1-5",
+            "h-3",
+            "cx-0-4",
+            "cx-4-7",
+            "cx-4-7",
+            "cx-4-7",
+            "cx-4-7",
+            "cx-3-4",
+            "cx-3-5",
+            "cx-0-7",
+            "cx-4-7",
+            "cx-0-7",
+            "cx-5-6",
+            "cx-2-7",
+            "cx-2-7",
+            "cx-1-7",
+            "cx-6-7"
+          ],
+          "occurrences": 1,
+          "two_qubit_gates": 19,
+          "used_flags": 1,
+          "physics_pass": true,
+          "checks": {
+            "logical_axis": "Z",
+            "css_component_score": true,
+            "target_expectations": [
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1
+            ],
+            "flags": [
+              7
+            ],
+            "flag_z_expectations": [
+              1
+            ],
+            "faults": 294,
+            "flagged": 136,
+            "harmful_ignoring_flags": 20,
+            "silent_harmful": 0,
+            "full_pauli_silent_harmful": 34,
+            "first_examples": {
+              "full_pauli_only": {
+                "gate_index": 3,
+                "gate": "CX 0 2",
+                "injected": "+__Y_____",
+                "final_data": "+_ZY____"
+              }
+            },
+            "logical_flip_control": {
+              "target_expectations": [
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                -1
+              ],
+              "accepted": false
+            }
+          }
+        },
+        {
+          "gates": [
+            "h-1",
+            "cz-3-7",
+            "cx-6-7",
+            "h-0",
+            "cx-0-2",
+            "cx-0-4",
+            "cx-0-6",
+            "cx-1-2",
+            "h-3",
+            "cx-1-5",
+            "cx-4-7",
+            "cx-3-4",
+            "cx-6-7",
+            "cx-3-5",
+            "cx-0-7",
+            "cx-5-6",
+            "cx-1-7",
+            "cx-3-7",
+            "cx-6-7"
+          ],
+          "occurrences": 1,
+          "two_qubit_gates": 16,
+          "used_flags": 1,
+          "physics_pass": true,
+          "checks": {
+            "logical_axis": "Z",
+            "css_component_score": true,
+            "target_expectations": [
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1
+            ],
+            "flags": [
+              7
+            ],
+            "flag_z_expectations": [
+              1
+            ],
+            "faults": 249,
+            "flagged": 104,
+            "harmful_ignoring_flags": 20,
+            "silent_harmful": 0,
+            "full_pauli_silent_harmful": 31,
+            "first_examples": {
+              "full_pauli_only": {
+                "gate_index": 5,
+                "gate": "CX 0 2",
+                "injected": "+__Y_____",
+                "final_data": "+_ZY____"
+              }
+            },
+            "logical_flip_control": {
+              "target_expectations": [
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                -1
+              ],
+              "accepted": false
+            }
+          }
+        },
+        {
+          "gates": [
+            "h-1",
+            "cx-6-7",
+            "s-7",
+            "h-0",
+            "cz-6-7",
+            "cx-0-2",
+            "cx-0-6",
+            "cx-1-2",
+            "h-3",
+            "cx-1-5",
+            "cx-0-4",
+            "cx-3-4",
+            "cz-0-7",
+            "cx-3-5",
+            "cx-4-7",
+            "cx-4-7",
+            "cx-5-6",
+            "cx-2-7",
+            "cx-2-7",
+            "cx-6-7",
+            "cx-4-7",
+            "cx-1-7"
+          ],
+          "occurrences": 1,
+          "two_qubit_gates": 18,
+          "used_flags": 1,
+          "physics_pass": true,
+          "checks": {
+            "logical_axis": "Z",
+            "css_component_score": true,
+            "target_expectations": [
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1
+            ],
+            "flags": [
+              7
+            ],
+            "flag_z_expectations": [
+              1
+            ],
+            "faults": 282,
+            "flagged": 130,
+            "harmful_ignoring_flags": 20,
+            "silent_harmful": 0,
+            "full_pauli_silent_harmful": 26,
+            "first_examples": {
+              "full_pauli_only": {
+                "gate_index": 2,
+                "gate": "CX 6 7",
+                "injected": "+______XX",
+                "final_data": "+_____ZY"
+              }
+            },
+            "logical_flip_control": {
+              "target_expectations": [
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                -1
+              ],
+              "accepted": false
+            }
+          }
+        },
+        {
+          "gates": [
+            "h-1",
+            "h-0",
+            "cx-0-2",
+            "cx-0-6",
+            "cx-1-2",
+            "h-3",
+            "cx-1-5",
+            "cx-0-4",
+            "cx-3-4",
+            "cx-3-5",
+            "cx-6-7",
+            "cx-0-7",
+            "cx-5-6",
+            "cz-0-7",
+            "s-7",
+            "cx-4-7",
+            "cx-2-7",
+            "cx-1-7",
+            "cx-3-7",
+            "cx-2-7",
+            "cx-5-7",
+            "cx-4-7"
+          ],
+          "occurrences": 1,
+          "two_qubit_gates": 18,
+          "used_flags": 1,
+          "physics_pass": true,
+          "checks": {
+            "logical_axis": "Z",
+            "css_component_score": true,
+            "target_expectations": [
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1
+            ],
+            "flags": [
+              7
+            ],
+            "flag_z_expectations": [
+              1
+            ],
+            "faults": 282,
+            "flagged": 122,
+            "harmful_ignoring_flags": 20,
+            "silent_harmful": 0,
+            "full_pauli_silent_harmful": 31,
+            "first_examples": {
+              "full_pauli_only": {
+                "gate_index": 3,
+                "gate": "CX 0 2",
+                "injected": "+__Y_____",
+                "final_data": "+_ZY____"
+              }
+            },
+            "logical_flip_control": {
+              "target_expectations": [
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                -1
+              ],
+              "accepted": false
+            }
+          }
+        },
+        {
+          "gates": [
+            "cx-4-0",
+            "h-1",
+            "cz-4-7",
+            "cz-4-7",
+            "cx-6-7",
+            "h-0",
+            "cz-3-7",
+            "cx-0-2",
+            "cx-0-6",
+            "cx-1-2",
+            "cx-1-5",
+            "h-3",
+            "cx-0-4",
+            "cx-3-4",
+            "cx-3-5",
+            "cx-2-7",
+            "cx-4-7",
+            "cx-5-6",
+            "cx-2-7",
+            "cx-5-7",
+            "cx-2-7"
+          ],
+          "occurrences": 1,
+          "two_qubit_gates": 18,
+          "used_flags": 1,
+          "physics_pass": true,
+          "checks": {
+            "logical_axis": "Z",
+            "css_component_score": true,
+            "target_expectations": [
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1
+            ],
+            "flags": [
+              7
+            ],
+            "flag_z_expectations": [
+              1
+            ],
+            "faults": 279,
+            "flagged": 144,
+            "harmful_ignoring_flags": 20,
+            "silent_harmful": 0,
+            "full_pauli_silent_harmful": 12,
+            "first_examples": {
+              "full_pauli_only": {
+                "gate_index": 9,
+                "gate": "CX 0 6",
+                "injected": "+______Y_",
+                "final_data": "+_____ZY"
+              }
+            },
+            "logical_flip_control": {
+              "target_expectations": [
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                -1
+              ],
+              "accepted": false
+            }
+          }
+        },
+        {
+          "gates": [
+            "h-0",
+            "h-1",
+            "cx-0-2",
+            "cx-0-6",
+            "cx-1-2",
+            "h-3",
+            "cx-1-5",
+            "cx-3-4",
+            "cx-0-4",
+            "cx-3-5",
+            "cx-6-7",
+            "cx-4-7",
+            "cx-6-7",
+            "cx-5-6",
+            "cx-6-7",
+            "cx-1-7"
+          ],
+          "occurrences": 1,
+          "two_qubit_gates": 13,
+          "used_flags": 1,
+          "physics_pass": true,
+          "checks": {
+            "logical_axis": "Z",
+            "css_component_score": true,
+            "target_expectations": [
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1
+            ],
+            "flags": [
+              7
+            ],
+            "flag_z_expectations": [
+              1
+            ],
+            "faults": 204,
+            "flagged": 88,
+            "harmful_ignoring_flags": 20,
+            "silent_harmful": 0,
+            "full_pauli_silent_harmful": 27,
+            "first_examples": {
+              "full_pauli_only": {
+                "gate_index": 3,
+                "gate": "CX 0 2",
+                "injected": "+__Y_____",
+                "final_data": "+_ZY____"
+              }
+            },
+            "logical_flip_control": {
+              "target_expectations": [
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                -1
+              ],
+              "accepted": false
+            }
+          }
+        },
+        {
+          "gates": [
+            "h-1",
+            "h-0",
+            "h-3",
+            "cx-0-2",
+            "cx-0-6",
+            "cx-1-2",
+            "cx-1-5",
+            "cx-0-4",
+            "cx-3-4",
+            "cx-3-5",
+            "cx-4-7",
+            "cx-5-6",
+            "cx-4-7",
+            "cx-4-7",
+            "cx-6-7",
+            "cx-1-7"
+          ],
+          "occurrences": 1,
+          "two_qubit_gates": 13,
+          "used_flags": 1,
+          "physics_pass": true,
+          "checks": {
+            "logical_axis": "Z",
+            "css_component_score": true,
+            "target_expectations": [
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1
+            ],
+            "flags": [
+              7
+            ],
+            "flag_z_expectations": [
+              1
+            ],
+            "faults": 204,
+            "flagged": 88,
+            "harmful_ignoring_flags": 20,
+            "silent_harmful": 0,
+            "full_pauli_silent_harmful": 18,
+            "first_examples": {
+              "full_pauli_only": {
+                "gate_index": 4,
+                "gate": "CX 0 2",
+                "injected": "+__Y_____",
+                "final_data": "+_ZY____"
+              }
+            },
+            "logical_flip_control": {
+              "target_expectations": [
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                -1
+              ],
+              "accepted": false
+            }
+          }
+        },
+        {
+          "gates": [
+            "h-0",
+            "h-1",
+            "cz-3-7",
+            "cx-2-7",
+            "cx-0-2",
+            "cx-0-6",
+            "cx-1-2",
+            "cx-1-5",
+            "h-3",
+            "cx-0-4",
+            "cx-3-4",
+            "cx-3-4",
+            "cx-4-7",
+            "cx-6-7",
+            "cx-4-7",
+            "cx-4-7",
+            "s-7",
+            "cx-3-4",
+            "cx-2-7",
+            "cx-4-7",
+            "cx-3-5",
+            "cx-5-6",
+            "cx-6-7",
+            "cx-4-7",
+            "cx-3-7"
+          ],
+          "occurrences": 1,
+          "two_qubit_gates": 21,
+          "used_flags": 1,
+          "physics_pass": true,
+          "checks": {
+            "logical_axis": "Z",
+            "css_component_score": true,
+            "target_expectations": [
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1
+            ],
+            "flags": [
+              7
+            ],
+            "flag_z_expectations": [
+              1
+            ],
+            "faults": 327,
+            "flagged": 162,
+            "harmful_ignoring_flags": 20,
+            "silent_harmful": 0,
+            "full_pauli_silent_harmful": 25,
+            "first_examples": {
+              "full_pauli_only": {
+                "gate_index": 6,
+                "gate": "CX 0 6",
+                "injected": "+______Y_",
+                "final_data": "+__ZZ_ZX"
+              }
+            },
+            "logical_flip_control": {
+              "target_expectations": [
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                -1
+              ],
+              "accepted": false
+            }
+          }
+        },
+        {
+          "gates": [
+            "h-1",
+            "cx-7-0",
+            "h-0",
+            "cx-0-2",
+            "cz-6-7",
+            "cx-0-4",
+            "cx-0-6",
+            "s-7",
+            "cx-1-2",
+            "cx-1-5",
+            "h-3",
+            "cx-3-4",
+            "cx-6-7",
+            "cx-4-7",
+            "cx-3-5",
+            "cx-1-7",
+            "cx-5-6",
+            "cx-5-7"
+          ],
+          "occurrences": 1,
+          "two_qubit_gates": 14,
+          "used_flags": 1,
+          "physics_pass": true,
+          "checks": {
+            "logical_axis": "Z",
+            "css_component_score": true,
+            "target_expectations": [
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1
+            ],
+            "flags": [
+              7
+            ],
+            "flag_z_expectations": [
+              1
+            ],
+            "faults": 222,
+            "flagged": 98,
+            "harmful_ignoring_flags": 20,
+            "silent_harmful": 0,
+            "full_pauli_silent_harmful": 22,
+            "first_examples": {
+              "full_pauli_only": {
+                "gate_index": 4,
+                "gate": "CX 0 2",
+                "injected": "+__Y_____",
+                "final_data": "+_ZY____"
+              }
+            },
+            "logical_flip_control": {
+              "target_expectations": [
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                -1
+              ],
+              "accepted": false
+            }
+          }
+        },
+        {
+          "gates": [
+            "h-1",
+            "h-0",
+            "cx-0-2",
+            "cx-0-6",
+            "cx-1-2",
+            "cx-1-5",
+            "cz-1-7",
+            "h-3",
+            "cx-0-4",
+            "cx-3-4",
+            "cx-3-5",
+            "cx-4-7",
+            "cx-5-6",
+            "cx-6-7",
+            "cx-1-7"
+          ],
+          "occurrences": 1,
+          "two_qubit_gates": 12,
+          "used_flags": 1,
+          "physics_pass": true,
+          "checks": {
+            "logical_axis": "Z",
+            "css_component_score": true,
+            "target_expectations": [
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1
+            ],
+            "flags": [
+              7
+            ],
+            "flag_z_expectations": [
+              1
+            ],
+            "faults": 189,
+            "flagged": 80,
+            "harmful_ignoring_flags": 20,
+            "silent_harmful": 0,
+            "full_pauli_silent_harmful": 18,
+            "first_examples": {
+              "full_pauli_only": {
+                "gate_index": 3,
+                "gate": "CX 0 2",
+                "injected": "+__Y_____",
+                "final_data": "+_ZY____"
+              }
+            },
+            "logical_flip_control": {
+              "target_expectations": [
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                -1
+              ],
+              "accepted": false
+            }
+          }
+        },
+        {
+          "gates": [
+            "h-0",
+            "cz-4-7",
+            "h-1",
+            "cz-4-7",
+            "cx-0-2",
+            "cx-0-6",
+            "cx-1-2",
+            "h-3",
+            "cx-1-5",
+            "cx-0-4",
+            "cx-3-4",
+            "cx-3-5",
+            "cx-2-7",
+            "cx-0-7",
+            "cx-3-7",
+            "cx-5-6",
+            "cx-5-7"
+          ],
+          "occurrences": 1,
+          "two_qubit_gates": 14,
+          "used_flags": 1,
+          "physics_pass": true,
+          "checks": {
+            "logical_axis": "Z",
+            "css_component_score": true,
+            "target_expectations": [
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1
+            ],
+            "flags": [
+              7
+            ],
+            "flag_z_expectations": [
+              1
+            ],
+            "faults": 219,
+            "flagged": 104,
+            "harmful_ignoring_flags": 20,
+            "silent_harmful": 0,
+            "full_pauli_silent_harmful": 17,
+            "first_examples": {
+              "full_pauli_only": {
+                "gate_index": 6,
+                "gate": "CX 0 6",
+                "injected": "+______Y_",
+                "final_data": "+_____ZY"
+              }
+            },
+            "logical_flip_control": {
+              "target_expectations": [
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                -1
+              ],
+              "accepted": false
+            }
+          }
+        },
+        {
+          "gates": [
+            "s-3",
+            "h-0",
+            "h-1",
+            "cx-0-2",
+            "cx-0-6",
+            "cz-3-7",
+            "cx-6-4",
+            "cx-6-7",
+            "cx-1-2",
+            "cx-1-5",
+            "cx-4-7",
+            "h-3",
+            "cx-3-4",
+            "cx-3-5",
+            "cx-0-7",
+            "cx-4-7",
+            "cx-6-7",
+            "cx-5-6",
+            "cx-6-7",
+            "cx-4-7",
+            "cx-2-7",
+            "cx-4-7",
+            "cx-2-7",
+            "cx-0-7",
+            "cx-0-7",
+            "cx-1-7"
+          ],
+          "occurrences": 1,
+          "two_qubit_gates": 22,
+          "used_flags": 1,
+          "physics_pass": true,
+          "checks": {
+            "logical_axis": "Z",
+            "css_component_score": true,
+            "target_expectations": [
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1
+            ],
+            "flags": [
+              7
+            ],
+            "flag_z_expectations": [
+              1
+            ],
+            "faults": 342,
+            "flagged": 160,
+            "harmful_ignoring_flags": 20,
+            "silent_harmful": 0,
+            "full_pauli_silent_harmful": 41,
+            "first_examples": {
+              "full_pauli_only": {
+                "gate_index": 4,
+                "gate": "CX 0 2",
+                "injected": "+__Y_____",
+                "final_data": "+_ZY____"
+              }
+            },
+            "logical_flip_control": {
+              "target_expectations": [
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                -1
+              ],
+              "accepted": false
+            }
+          }
+        },
+        {
+          "gates": [
+            "h-1",
+            "cz-0-2",
+            "cz-2-7",
+            "h-0",
+            "cx-0-2",
+            "cx-0-6",
+            "cx-1-2",
+            "h-3",
+            "cx-1-5",
+            "cx-0-4",
+            "cx-3-4",
+            "cx-3-5",
+            "cx-4-7",
+            "cx-5-6",
+            "cx-6-7",
+            "cx-1-7"
+          ],
+          "occurrences": 1,
+          "two_qubit_gates": 13,
+          "used_flags": 1,
+          "physics_pass": true,
+          "checks": {
+            "logical_axis": "Z",
+            "css_component_score": true,
+            "target_expectations": [
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1
+            ],
+            "flags": [
+              7
+            ],
+            "flag_z_expectations": [
+              1
+            ],
+            "faults": 204,
+            "flagged": 80,
+            "harmful_ignoring_flags": 20,
+            "silent_harmful": 0,
+            "full_pauli_silent_harmful": 22,
+            "first_examples": {
+              "full_pauli_only": {
+                "gate_index": 2,
+                "gate": "CZ 0 2",
+                "injected": "+X_X_____",
+                "final_data": "+ZZX_Z_Z"
+              }
+            },
+            "logical_flip_control": {
+              "target_expectations": [
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                -1
+              ],
+              "accepted": false
+            }
+          }
+        },
+        {
+          "gates": [
+            "h-0",
+            "h-1",
+            "cx-0-2",
+            "cx-0-6",
+            "h-3",
+            "cx-1-2",
+            "cx-1-5",
+            "cx-0-4",
+            "cx-3-4",
+            "cx-3-5",
+            "cx-0-7",
+            "cx-3-7",
+            "cx-5-6",
+            "cx-6-7",
+            "cx-1-7"
+          ],
+          "occurrences": 1,
+          "two_qubit_gates": 12,
+          "used_flags": 1,
+          "physics_pass": true,
+          "checks": {
+            "logical_axis": "Z",
+            "css_component_score": true,
+            "target_expectations": [
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1
+            ],
+            "flags": [
+              7
+            ],
+            "flag_z_expectations": [
+              1
+            ],
+            "faults": 189,
+            "flagged": 72,
+            "harmful_ignoring_flags": 20,
+            "silent_harmful": 0,
+            "full_pauli_silent_harmful": 27,
+            "first_examples": {
+              "full_pauli_only": {
+                "gate_index": 3,
+                "gate": "CX 0 2",
+                "injected": "+__Y_____",
+                "final_data": "+_ZY____"
+              }
+            },
+            "logical_flip_control": {
+              "target_expectations": [
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                -1
+              ],
+              "accepted": false
+            }
+          }
+        },
+        {
+          "gates": [
+            "h-1",
+            "h-0",
+            "h-0",
+            "h-0",
+            "cx-0-2",
+            "cz-0-7",
+            "cx-0-6",
+            "cx-0-4",
+            "cx-1-2",
+            "cx-1-5",
+            "h-3",
+            "cx-3-4",
+            "cx-3-5",
+            "cx-4-7",
+            "cx-0-7",
+            "cx-1-7",
+            "cx-5-6",
+            "cx-2-7",
+            "cx-4-7",
+            "cx-3-7",
+            "cx-5-7",
+            "cx-1-7"
+          ],
+          "occurrences": 1,
+          "two_qubit_gates": 17,
+          "used_flags": 1,
+          "physics_pass": true,
+          "checks": {
+            "logical_axis": "Z",
+            "css_component_score": true,
+            "target_expectations": [
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1
+            ],
+            "flags": [
+              7
+            ],
+            "flag_z_expectations": [
+              1
+            ],
+            "faults": 270,
+            "flagged": 128,
+            "harmful_ignoring_flags": 20,
+            "silent_harmful": 0,
+            "full_pauli_silent_harmful": 23,
+            "first_examples": {
+              "full_pauli_only": {
+                "gate_index": 6,
+                "gate": "CZ 0 7",
+                "injected": "+Y______X",
+                "final_data": "+Y___X_X"
+              }
+            },
+            "logical_flip_control": {
+              "target_expectations": [
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                -1
+              ],
+              "accepted": false
+            }
+          }
+        },
+        {
+          "gates": [
+            "h-1",
+            "h-0",
+            "s-6",
+            "cx-6-7",
+            "cx-0-2",
+            "cx-0-6",
+            "cx-1-2",
+            "cx-1-5",
+            "h-3",
+            "cx-0-4",
+            "cx-4-7",
+            "cx-3-4",
+            "cx-4-7",
+            "cx-3-5",
+            "cx-5-6",
+            "cx-1-7",
+            "cx-0-7",
+            "cx-2-7",
+            "cx-2-7",
+            "cx-6-7"
+          ],
+          "occurrences": 1,
+          "two_qubit_gates": 16,
+          "used_flags": 1,
+          "physics_pass": true,
+          "checks": {
+            "logical_axis": "Z",
+            "css_component_score": true,
+            "target_expectations": [
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1
+            ],
+            "flags": [
+              7
+            ],
+            "flag_z_expectations": [
+              1
+            ],
+            "faults": 252,
+            "flagged": 112,
+            "harmful_ignoring_flags": 20,
+            "silent_harmful": 0,
+            "full_pauli_silent_harmful": 30,
+            "first_examples": {
+              "full_pauli_only": {
+                "gate_index": 5,
+                "gate": "CX 0 2",
+                "injected": "+__Y_____",
+                "final_data": "+_ZY____"
+              }
+            },
+            "logical_flip_control": {
+              "target_expectations": [
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                -1
+              ],
+              "accepted": false
+            }
+          }
+        },
+        {
+          "gates": [
+            "cx-7-1",
+            "h-1",
+            "cz-1-7",
+            "h-0",
+            "cx-0-2",
+            "cx-0-6",
+            "cx-1-2",
+            "cx-1-5",
+            "h-3",
+            "cx-3-4",
+            "cx-0-4",
+            "cx-3-5",
+            "cx-3-7",
+            "cx-5-6",
+            "cx-1-7",
+            "cx-2-7",
+            "cx-6-7",
+            "cx-4-7",
+            "cx-1-7",
+            "cx-5-7",
+            "cx-4-7",
+            "cx-0-7",
+            "cx-6-7"
+          ],
+          "occurrences": 1,
+          "two_qubit_gates": 20,
+          "used_flags": 1,
+          "physics_pass": true,
+          "checks": {
+            "logical_axis": "Z",
+            "css_component_score": true,
+            "target_expectations": [
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1
+            ],
+            "flags": [
+              7
+            ],
+            "flag_z_expectations": [
+              1
+            ],
+            "faults": 309,
+            "flagged": 152,
+            "harmful_ignoring_flags": 20,
+            "silent_harmful": 0,
+            "full_pauli_silent_harmful": 29,
+            "first_examples": {
+              "full_pauli_only": {
+                "gate_index": 6,
+                "gate": "CX 0 6",
+                "injected": "+______Y_",
+                "final_data": "+_____ZY"
+              }
+            },
+            "logical_flip_control": {
+              "target_expectations": [
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                -1
+              ],
+              "accepted": false
+            }
+          }
+        },
+        {
+          "gates": [
+            "h-0",
+            "h-1",
+            "s-2",
+            "s-7",
+            "cx-0-2",
+            "cx-0-6",
+            "h-3",
+            "cx-1-2",
+            "cx-1-5",
+            "cx-0-4",
+            "cx-3-4",
+            "cx-3-5",
+            "cx-1-7",
+            "cx-3-7",
+            "cx-4-7",
+            "cx-5-6",
+            "cx-3-7",
+            "cx-6-7"
+          ],
+          "occurrences": 1,
+          "two_qubit_gates": 13,
+          "used_flags": 1,
+          "physics_pass": true,
+          "checks": {
+            "logical_axis": "Z",
+            "css_component_score": true,
+            "target_expectations": [
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1
+            ],
+            "flags": [
+              7
+            ],
+            "flag_z_expectations": [
+              1
+            ],
+            "faults": 210,
+            "flagged": 90,
+            "harmful_ignoring_flags": 20,
+            "silent_harmful": 0,
+            "full_pauli_silent_harmful": 22,
+            "first_examples": {
+              "full_pauli_only": {
+                "gate_index": 5,
+                "gate": "CX 0 2",
+                "injected": "+__Y_____",
+                "final_data": "+_ZY____"
+              }
+            },
+            "logical_flip_control": {
+              "target_expectations": [
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                -1
+              ],
+              "accepted": false
+            }
+          }
+        },
+        {
+          "gates": [
+            "h-1",
+            "cz-4-7",
+            "h-0",
+            "cz-6-7",
+            "cx-4-7",
+            "cx-0-2",
+            "cx-0-6",
+            "cx-1-2",
+            "cx-1-5",
+            "h-3",
+            "cx-0-4",
+            "cx-3-4",
+            "cx-3-5",
+            "cx-4-7",
+            "cx-1-7",
+            "cx-5-6",
+            "cx-6-7"
+          ],
+          "occurrences": 1,
+          "two_qubit_gates": 14,
+          "used_flags": 1,
+          "physics_pass": true,
+          "checks": {
+            "logical_axis": "Z",
+            "css_component_score": true,
+            "target_expectations": [
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1
+            ],
+            "flags": [
+              7
+            ],
+            "flag_z_expectations": [
+              1
+            ],
+            "faults": 219,
+            "flagged": 96,
+            "harmful_ignoring_flags": 20,
+            "silent_harmful": 0,
+            "full_pauli_silent_harmful": 18,
+            "first_examples": {
+              "full_pauli_only": {
+                "gate_index": 6,
+                "gate": "CX 0 2",
+                "injected": "+__Y_____",
+                "final_data": "+_ZY____"
+              }
+            },
+            "logical_flip_control": {
+              "target_expectations": [
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                -1
+              ],
+              "accepted": false
+            }
+          }
+        },
+        {
+          "gates": [
+            "h-0",
+            "cx-0-2",
+            "cx-0-4",
+            "h-1",
+            "cx-0-6",
+            "cx-4-7",
+            "cx-1-2",
+            "cx-1-5",
+            "h-3",
+            "cx-4-7",
+            "cx-3-4",
+            "cx-3-4",
+            "cz-6-7",
+            "cx-3-4",
+            "cx-4-7",
+            "cx-3-5",
+            "cx-5-6",
+            "cx-6-7",
+            "cx-1-7"
+          ],
+          "occurrences": 1,
+          "two_qubit_gates": 16,
+          "used_flags": 1,
+          "physics_pass": true,
+          "checks": {
+            "logical_axis": "Z",
+            "css_component_score": true,
+            "target_expectations": [
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1
+            ],
+            "flags": [
+              7
+            ],
+            "flag_z_expectations": [
+              1
+            ],
+            "faults": 249,
+            "flagged": 112,
+            "harmful_ignoring_flags": 20,
+            "silent_harmful": 0,
+            "full_pauli_silent_harmful": 24,
+            "first_examples": {
+              "full_pauli_only": {
+                "gate_index": 2,
+                "gate": "CX 0 2",
+                "injected": "+__Y_____",
+                "final_data": "+_ZY____"
+              }
+            },
+            "logical_flip_control": {
+              "target_expectations": [
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                -1
+              ],
+              "accepted": false
+            }
+          }
+        },
+        {
+          "gates": [
+            "h-1",
+            "cz-4-7",
+            "h-0",
+            "cz-3-7",
+            "cx-0-2",
+            "cx-0-6",
+            "cx-1-2",
+            "cx-1-5",
+            "cx-4-7",
+            "h-3",
+            "cx-0-4",
+            "cx-3-4",
+            "cx-3-5",
+            "cx-6-7",
+            "cx-4-7",
+            "cx-5-6",
+            "cx-1-7",
+            "cx-5-7"
+          ],
+          "occurrences": 1,
+          "two_qubit_gates": 15,
+          "used_flags": 1,
+          "physics_pass": true,
+          "checks": {
+            "logical_axis": "Z",
+            "css_component_score": true,
+            "target_expectations": [
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1
+            ],
+            "flags": [
+              7
+            ],
+            "flag_z_expectations": [
+              1
+            ],
+            "faults": 234,
+            "flagged": 104,
+            "harmful_ignoring_flags": 20,
+            "silent_harmful": 0,
+            "full_pauli_silent_harmful": 22,
+            "first_examples": {
+              "full_pauli_only": {
+                "gate_index": 5,
+                "gate": "CX 0 2",
+                "injected": "+__Y_____",
+                "final_data": "+_ZY____"
+              }
+            },
+            "logical_flip_control": {
+              "target_expectations": [
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                -1
+              ],
+              "accepted": false
+            }
+          }
+        },
+        {
+          "gates": [
+            "h-0",
+            "h-1",
+            "cx-0-2",
+            "cx-0-6",
+            "cx-1-2",
+            "cz-3-7",
+            "cx-1-5",
+            "h-3",
+            "cx-0-4",
+            "cx-4-7",
+            "cx-3-4",
+            "cx-3-5",
+            "cx-0-7",
+            "cx-4-7",
+            "cx-5-6",
+            "cx-6-7",
+            "cx-1-7"
+          ],
+          "occurrences": 1,
+          "two_qubit_gates": 14,
+          "used_flags": 1,
+          "physics_pass": true,
+          "checks": {
+            "logical_axis": "Z",
+            "css_component_score": true,
+            "target_expectations": [
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1
+            ],
+            "flags": [
+              7
+            ],
+            "flag_z_expectations": [
+              1
+            ],
+            "faults": 219,
+            "flagged": 96,
+            "harmful_ignoring_flags": 20,
+            "silent_harmful": 0,
+            "full_pauli_silent_harmful": 22,
+            "first_examples": {
+              "full_pauli_only": {
+                "gate_index": 3,
+                "gate": "CX 0 2",
+                "injected": "+__Y_____",
+                "final_data": "+_ZY____"
+              }
+            },
+            "logical_flip_control": {
+              "target_expectations": [
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                -1
+              ],
+              "accepted": false
+            }
+          }
+        },
+        {
+          "gates": [
+            "h-1",
+            "h-0",
+            "cx-0-2",
+            "cx-0-6",
+            "cz-3-7",
+            "h-3",
+            "cx-1-2",
+            "cz-6-7",
+            "h-3",
+            "h-3",
+            "cx-1-5",
+            "cx-4-7",
+            "cx-4-7",
+            "cx-0-4",
+            "cx-3-4",
+            "cx-3-5",
+            "cx-0-7",
+            "cx-5-6",
+            "cx-3-7",
+            "cx-5-7",
+            "cx-2-7"
+          ],
+          "occurrences": 1,
+          "two_qubit_gates": 16,
+          "used_flags": 1,
+          "physics_pass": true,
+          "checks": {
+            "logical_axis": "Z",
+            "css_component_score": true,
+            "target_expectations": [
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1
+            ],
+            "flags": [
+              7
+            ],
+            "flag_z_expectations": [
+              1
+            ],
+            "faults": 255,
+            "flagged": 120,
+            "harmful_ignoring_flags": 20,
+            "silent_harmful": 0,
+            "full_pauli_silent_harmful": 19,
+            "first_examples": {
+              "full_pauli_only": {
+                "gate_index": 4,
+                "gate": "CX 0 6",
+                "injected": "+______Y_",
+                "final_data": "+Z_ZZ__Y"
+              }
+            },
+            "logical_flip_control": {
+              "target_expectations": [
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                -1
+              ],
+              "accepted": false
+            }
+          }
+        },
+        {
+          "gates": [
+            "h-1",
+            "h-0",
+            "cx-0-2",
+            "cx-0-6",
+            "cx-1-2",
+            "h-3",
+            "cx-1-5",
+            "cx-0-4",
+            "cx-3-4",
+            "cx-3-4",
+            "cx-3-4",
+            "cx-0-7",
+            "cx-3-5",
+            "cx-5-6",
+            "cx-2-7",
+            "cx-1-7",
+            "cx-4-7",
+            "cx-0-7",
+            "cx-3-7",
+            "cz-6-7",
+            "cx-5-7",
+            "cx-3-7",
+            "cx-1-7"
+          ],
+          "occurrences": 1,
+          "two_qubit_gates": 20,
+          "used_flags": 1,
+          "physics_pass": true,
+          "checks": {
+            "logical_axis": "Z",
+            "css_component_score": true,
+            "target_expectations": [
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1
+            ],
+            "flags": [
+              7
+            ],
+            "flag_z_expectations": [
+              1
+            ],
+            "faults": 309,
+            "flagged": 160,
+            "harmful_ignoring_flags": 20,
+            "silent_harmful": 0,
+            "full_pauli_silent_harmful": 26,
+            "first_examples": {
+              "full_pauli_only": {
+                "gate_index": 4,
+                "gate": "CX 0 6",
+                "injected": "+______Y_",
+                "final_data": "+_Z_Z__Y"
+              }
+            },
+            "logical_flip_control": {
+              "target_expectations": [
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                -1
+              ],
+              "accepted": false
+            }
+          }
+        },
+        {
+          "gates": [
+            "h-1",
+            "h-0",
+            "cx-0-2",
+            "cx-0-4",
+            "cx-0-6",
+            "cx-1-2",
+            "h-3",
+            "cx-1-5",
+            "cx-4-7",
+            "cx-3-4",
+            "cx-3-5",
+            "cx-0-7",
+            "cx-4-7",
+            "cx-5-6",
+            "cx-3-7",
+            "cx-4-7",
+            "cx-1-7",
+            "cx-5-7"
+          ],
+          "occurrences": 1,
+          "two_qubit_gates": 15,
+          "used_flags": 1,
+          "physics_pass": true,
+          "checks": {
+            "logical_axis": "Z",
+            "css_component_score": true,
+            "target_expectations": [
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1
+            ],
+            "flags": [
+              7
+            ],
+            "flag_z_expectations": [
+              1
+            ],
+            "faults": 234,
+            "flagged": 96,
+            "harmful_ignoring_flags": 20,
+            "silent_harmful": 0,
+            "full_pauli_silent_harmful": 31,
+            "first_examples": {
+              "full_pauli_only": {
+                "gate_index": 3,
+                "gate": "CX 0 2",
+                "injected": "+__Y_____",
+                "final_data": "+_ZY____"
+              }
+            },
+            "logical_flip_control": {
+              "target_expectations": [
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                -1
+              ],
+              "accepted": false
+            }
+          }
+        },
+        {
+          "gates": [
+            "h-1",
+            "h-1",
+            "h-0",
+            "h-1",
+            "cz-4-7",
+            "cx-0-2",
+            "cx-0-6",
+            "cx-1-2",
+            "h-3",
+            "cx-1-5",
+            "cx-4-7",
+            "cx-0-4",
+            "cx-3-4",
+            "cx-3-4",
+            "cx-3-4",
+            "cz-2-7",
+            "cz-6-7",
+            "cx-3-5",
+            "cx-5-6",
+            "cx-2-7",
+            "cx-4-7",
+            "cx-2-7",
+            "cx-1-7",
+            "cx-6-7"
+          ],
+          "occurrences": 1,
+          "two_qubit_gates": 19,
+          "used_flags": 1,
+          "physics_pass": true,
+          "checks": {
+            "logical_axis": "Z",
+            "css_component_score": true,
+            "target_expectations": [
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1
+            ],
+            "flags": [
+              7
+            ],
+            "flag_z_expectations": [
+              1
+            ],
+            "faults": 300,
+            "flagged": 136,
+            "harmful_ignoring_flags": 20,
+            "silent_harmful": 0,
+            "full_pauli_silent_harmful": 32,
+            "first_examples": {
+              "full_pauli_only": {
+                "gate_index": 5,
+                "gate": "CZ 4 7",
+                "injected": "+____X___",
+                "final_data": "+__Z_XZZ"
+              }
+            },
+            "logical_flip_control": {
+              "target_expectations": [
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                -1
+              ],
+              "accepted": false
+            }
+          }
+        },
+        {
+          "gates": [
+            "h-0",
+            "h-1",
+            "cz-4-7",
+            "cz-4-7",
+            "cz-4-7",
+            "cx-0-2",
+            "cx-0-4",
+            "cx-0-6",
+            "cx-1-2",
+            "cx-1-5",
+            "h-3",
+            "cx-4-7",
+            "cx-3-4",
+            "cx-3-5",
+            "cx-0-7",
+            "cx-0-7",
+            "cx-0-7",
+            "cx-6-7",
+            "cx-4-7",
+            "cx-2-7",
+            "cx-5-6",
+            "cx-6-7"
+          ],
+          "occurrences": 1,
+          "two_qubit_gates": 19,
+          "used_flags": 1,
+          "physics_pass": true,
+          "checks": {
+            "logical_axis": "Z",
+            "css_component_score": true,
+            "target_expectations": [
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1
+            ],
+            "flags": [
+              7
+            ],
+            "flag_z_expectations": [
+              1
+            ],
+            "faults": 294,
+            "flagged": 152,
+            "harmful_ignoring_flags": 20,
+            "silent_harmful": 0,
+            "full_pauli_silent_harmful": 16,
+            "first_examples": {
+              "full_pauli_only": {
+                "gate_index": 7,
+                "gate": "CX 0 4",
+                "injected": "+____Y___",
+                "final_data": "+___ZY__"
+              }
+            },
+            "logical_flip_control": {
+              "target_expectations": [
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                -1
+              ],
+              "accepted": false
+            }
+          }
+        },
+        {
+          "gates": [
+            "h-1",
+            "h-0",
+            "cx-0-2",
+            "cx-0-6",
+            "cx-1-2",
+            "cx-1-5",
+            "h-3",
+            "cx-3-4",
+            "cx-0-4",
+            "cx-4-7",
+            "cx-6-7",
+            "cx-3-5",
+            "cx-1-7",
+            "cx-5-6",
+            "cx-6-7",
+            "cx-5-7",
+            "cx-6-7"
+          ],
+          "occurrences": 1,
+          "two_qubit_gates": 14,
+          "used_flags": 1,
+          "physics_pass": true,
+          "checks": {
+            "logical_axis": "Z",
+            "css_component_score": true,
+            "target_expectations": [
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1
+            ],
+            "flags": [
+              7
+            ],
+            "flag_z_expectations": [
+              1
+            ],
+            "faults": 219,
+            "flagged": 96,
+            "harmful_ignoring_flags": 20,
+            "silent_harmful": 0,
+            "full_pauli_silent_harmful": 27,
+            "first_examples": {
+              "full_pauli_only": {
+                "gate_index": 3,
+                "gate": "CX 0 2",
+                "injected": "+__Y_____",
+                "final_data": "+_ZY____"
+              }
+            },
+            "logical_flip_control": {
+              "target_expectations": [
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                -1
+              ],
+              "accepted": false
+            }
+          }
+        },
+        {
+          "gates": [
+            "h-1",
+            "h-1",
+            "h-1",
+            "s-7",
+            "h-0",
+            "cx-0-2",
+            "cx-0-6",
+            "cx-1-2",
+            "cx-1-5",
+            "h-3",
+            "cx-3-4",
+            "cx-0-4",
+            "cx-3-5",
+            "cx-0-7",
+            "cx-3-7",
+            "cx-5-6",
+            "cx-0-7",
+            "cx-6-7",
+            "cx-0-7",
+            "cx-1-7"
+          ],
+          "occurrences": 1,
+          "two_qubit_gates": 14,
+          "used_flags": 1,
+          "physics_pass": true,
+          "checks": {
+            "logical_axis": "Z",
+            "css_component_score": true,
+            "target_expectations": [
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1
+            ],
+            "flags": [
+              7
+            ],
+            "flag_z_expectations": [
+              1
+            ],
+            "faults": 228,
+            "flagged": 90,
+            "harmful_ignoring_flags": 20,
+            "silent_harmful": 0,
+            "full_pauli_silent_harmful": 31,
+            "first_examples": {
+              "full_pauli_only": {
+                "gate_index": 6,
+                "gate": "CX 0 2",
+                "injected": "+__Y_____",
+                "final_data": "+_ZY____"
+              }
+            },
+            "logical_flip_control": {
+              "target_expectations": [
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                -1
+              ],
+              "accepted": false
+            }
+          }
+        },
+        {
+          "gates": [
+            "h-1",
+            "cx-4-7",
+            "h-0",
+            "cx-0-2",
+            "cx-7-3",
+            "cx-0-6",
+            "cx-1-2",
+            "h-3",
+            "cx-1-5",
+            "cx-0-4",
+            "cx-3-4",
+            "cx-3-5",
+            "cx-5-6",
+            "cz-2-7",
+            "cx-4-7",
+            "cx-1-7",
+            "cx-4-7",
+            "cx-3-7",
+            "cx-6-7",
+            "cx-0-7"
+          ],
+          "occurrences": 1,
+          "two_qubit_gates": 17,
+          "used_flags": 1,
+          "physics_pass": true,
+          "checks": {
+            "logical_axis": "Z",
+            "css_component_score": true,
+            "target_expectations": [
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1
+            ],
+            "flags": [
+              7
+            ],
+            "flag_z_expectations": [
+              1
+            ],
+            "faults": 264,
+            "flagged": 112,
+            "harmful_ignoring_flags": 20,
+            "silent_harmful": 0,
+            "full_pauli_silent_harmful": 31,
+            "first_examples": {
+              "full_pauli_only": {
+                "gate_index": 4,
+                "gate": "CX 0 2",
+                "injected": "+__Y_____",
+                "final_data": "+Z_YZ__Z"
+              }
+            },
+            "logical_flip_control": {
+              "target_expectations": [
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                -1
+              ],
+              "accepted": false
+            }
+          }
+        },
+        {
+          "gates": [
+            "h-1",
+            "h-0",
+            "cx-0-2",
+            "cx-0-4",
+            "cx-0-6",
+            "cx-1-2",
+            "h-3",
+            "cx-1-5",
+            "cx-3-4",
+            "cx-3-5",
+            "cx-4-7",
+            "cx-5-6",
+            "cx-6-7",
+            "cx-1-7"
+          ],
+          "occurrences": 1,
+          "two_qubit_gates": 11,
+          "used_flags": 1,
+          "physics_pass": true,
+          "checks": {
+            "logical_axis": "Z",
+            "css_component_score": true,
+            "target_expectations": [
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1
+            ],
+            "flags": [
+              7
+            ],
+            "flag_z_expectations": [
+              1
+            ],
+            "faults": 174,
+            "flagged": 72,
+            "harmful_ignoring_flags": 20,
+            "silent_harmful": 0,
+            "full_pauli_silent_harmful": 18,
+            "first_examples": {
+              "full_pauli_only": {
+                "gate_index": 3,
+                "gate": "CX 0 2",
+                "injected": "+__Y_____",
+                "final_data": "+_ZY____"
+              }
+            },
+            "logical_flip_control": {
+              "target_expectations": [
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                -1
+              ],
+              "accepted": false
+            }
+          }
+        },
+        {
+          "gates": [
+            "h-1",
+            "h-0",
+            "cx-0-2",
+            "cx-0-6",
+            "cx-1-2",
+            "h-3",
+            "cx-1-5",
+            "cx-3-4",
+            "cx-0-4",
+            "cx-3-4",
+            "cx-3-4",
+            "cx-4-7",
+            "cx-3-5",
+            "cx-5-6",
+            "cx-1-7",
+            "cx-6-7"
+          ],
+          "occurrences": 1,
+          "two_qubit_gates": 13,
+          "used_flags": 1,
+          "physics_pass": true,
+          "checks": {
+            "logical_axis": "Z",
+            "css_component_score": true,
+            "target_expectations": [
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1
+            ],
+            "flags": [
+              7
+            ],
+            "flag_z_expectations": [
+              1
+            ],
+            "faults": 204,
+            "flagged": 88,
+            "harmful_ignoring_flags": 20,
+            "silent_harmful": 0,
+            "full_pauli_silent_harmful": 20,
+            "first_examples": {
+              "full_pauli_only": {
+                "gate_index": 3,
+                "gate": "CX 0 2",
+                "injected": "+__Y_____",
+                "final_data": "+_ZY____"
+              }
+            },
+            "logical_flip_control": {
+              "target_expectations": [
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                -1
+              ],
+              "accepted": false
+            }
+          }
+        }
+      ]
+    }
+  ]
+}

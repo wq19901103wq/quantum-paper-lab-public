@@ -124,7 +124,7 @@ Python 3.12.13、NumPy 1.26.4、macOS ARM；直接复用 [Clifft 0.7.0 教程](h
   --output results/waiting-cost-repeat
 ```
 
-输入 [model.npz（本地保留）](../../../../SYNC_SCOPE.md#未包含的已引用文件) 与三个 seed 的原始 shots 保留；[run.json](results/waiting-cost-20261101/run.json)记录输入、协议和脚本摘要。旧模拟外层计时的权限失败及未知独立退出码仍按原执行说明（公开版未附）保留，不由本轮成功覆盖。
+输入 model.npz（公开版未附） 与三个 seed 的原始 shots 保留；[run.json](results/waiting-cost-20261101/run.json)记录输入、协议和脚本摘要。旧模拟外层计时的权限失败及未知独立退出码仍按[原执行说明](results/delayed-loss-20261101/execution-notes.json)保留，不由本轮成功覆盖。
 
 文档与数据通过[知识索引](../../catalog/knowledge.json)中的 `waiting-cost-comparison`、`local-waiting-cost` 和运行 `qec-waiting-cost` 关联；缺少条件也记入[实现问题](../../docs/IMPLEMENTATION_ISSUES.md)。
 

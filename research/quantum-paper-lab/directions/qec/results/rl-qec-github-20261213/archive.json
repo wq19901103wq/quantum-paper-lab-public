@@ -1,0 +1,139 @@
+{
+  "cycles": 1800000000,
+  "million_events_per_epoch": {
+    "optimal": {
+      "paper": 1.5040166999999998,
+      "github": 0.2015941859438078,
+      "delta": -1.3024225140561922,
+      "mae": 1.3024225140561922
+    },
+    "fixed": {
+      "paper": 1.72273693,
+      "github": 0.6297183045662365,
+      "delta": -1.0930186254337637,
+      "mae": 1.0930186254337637
+    },
+    "mean": {
+      "paper": 1.507994585,
+      "github": 0.20620601503909047,
+      "delta": -1.3017885699609095,
+      "mae": 1.3017885699609095
+    },
+    "stochastic": {
+      "paper": 1.5484418599999998,
+      "github": 0.573342008,
+      "delta": -0.9750998519999999,
+      "mae": 0.9750998519999999
+    }
+  },
+  "metrics": {
+    "paper": {
+      "r": 0.7968859121993423,
+      "mean_r": 0.9818129077497757,
+      "cost": 0.1849269955504333,
+      "entropy_last100": 0.241896,
+      "sigma_geomean": 0.3081888504168257
+    },
+    "github": {
+      "r": 0.1316821316856382,
+      "mean_r": 0.9892278222723772,
+      "cost": 0.857545690586739,
+      "entropy_last100": 1.0416110240734167,
+      "sigma_geomean": 0.6856914669009725
+    }
+  },
+  "frozen_trajectory": {
+    "mean": {
+      "scale": 0.0,
+      "r": 0.989227822272377,
+      "million_events_per_epoch": 0.20620601503909047,
+      "mae_to_stochastic_million": 1.3422358449609095,
+      "capped": 0
+    },
+    "original": {
+      "scale": 1.0,
+      "r": 0.13174873916165497,
+      "million_events_per_epoch": 0.5733134917330365,
+      "mae_to_stochastic_million": 0.9751283682669634,
+      "capped": 0
+    },
+    "entropy_ratio": {
+      "scale": 0.44945703030213485,
+      "r": 0.8116675907826222,
+      "million_events_per_epoch": 0.28222383264803624,
+      "mae_to_stochastic_million": 1.2662180273519639,
+      "capped": 0
+    }
+  },
+  "r_expected_given_actions": 0.13174873916165492,
+  "frequency_reuse_errors": {
+    "0.001-17": "Historical completed run missing; refuse implicit retraining",
+    "0.001-29": "Historical completed run missing; refuse implicit retraining",
+    "0.001-43": "Historical completed run missing; refuse implicit retraining",
+    "0.01-17": "[Errno 2] No such file or directory: 'reports/paper-cumulative-20261022/summary.json'",
+    "0.01-29": "Historical completed run missing; refuse implicit retraining",
+    "0.01-43": "Historical completed run missing; refuse implicit retraining",
+    "0.1-17": "Historical completed run missing; refuse implicit retraining",
+    "0.1-29": "Historical completed run missing; refuse implicit retraining",
+    "0.1-43": "Historical completed run missing; refuse implicit retraining"
+  },
+  "first_update_max_abs_diff": {
+    "FrequencyPolicy": {
+      "mu": 0.0,
+      "sigma": 0.0,
+      "baseline": 0.0
+    },
+    "Policy": {
+      "mu": 6.431528788512428e-05,
+      "sigma": 1.961068300804225e-08,
+      "baseline": 0.006373264706791459
+    }
+  },
+  "memory": {
+    "single_faults_per_basis": 1233,
+    "failures": {
+      "X": 0,
+      "Z": 0
+    },
+    "seed": 20261213,
+    "packed_edr": 0.013979117075602213,
+    "by_label": {
+      "Z0": {
+        "failures": 106,
+        "shots": 65536
+      },
+      "Z1": {
+        "failures": 90,
+        "shots": 65536
+      },
+      "X0": {
+        "failures": 80,
+        "shots": 65536
+      },
+      "X1": {
+        "failures": 100,
+        "shots": 65536
+      }
+    },
+    "exact_edr": 0.013999596246097762,
+    "base": [
+      0.001,
+      0.002
+    ]
+  },
+  "versions": {
+    "numpy": "2.5.4",
+    "torch": "2.14.1",
+    "qiskit": "2.6.1",
+    "qiskit-aer": "0.18.2",
+    "pymatching": "2.4.0"
+  },
+  "policy_sha256": {
+    "entropy0.01-seed17": "2024c7186c6f5a49fd0108a89ea559750cec1ebe2a15401f6bb8c6c8512ad647",
+    "period1000-seed29": "780fc318c7a6de36758275715ad0ff7ad784036ad5249730514e665a3ef79832",
+    "period150-seed17": "780fc318c7a6de36758275715ad0ff7ad784036ad5249730514e665a3ef79832",
+    "period150-seed29": "780fc318c7a6de36758275715ad0ff7ad784036ad5249730514e665a3ef79832",
+    "period75-seed17": "780fc318c7a6de36758275715ad0ff7ad784036ad5249730514e665a3ef79832",
+    "period75-seed29": "780fc318c7a6de36758275715ad0ff7ad784036ad5249730514e665a3ef79832"
+  }
+}

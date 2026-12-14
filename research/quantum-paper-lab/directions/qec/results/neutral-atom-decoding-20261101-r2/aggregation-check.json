@@ -1,0 +1,206 @@
+{
+  "method": "Read saved NPZ, recalculate correct=(probability<0.5); run unchanged author Notebook cells 16,19,21 on those arrays. No model inference or training.",
+  "groups": 10,
+  "checkpoints": 100,
+  "configuration_records": 35083,
+  "all_arrays_finite": true,
+  "author_cells": {
+    "16": {
+      "matches_saved_output": true,
+      "actual_stdout": "MLE : 1.0790 (0.0451) % per round\nML : 0.7041 (0.0359) % per round\nHybrid : 0.6228 (0.0337) % per round\nMLE, bare : 2.1042 (0.0646) % per round\nML, bare : 1.7074 (0.0576) % per round\nHybrid, bare : 1.6147 (0.0558) % per round\n"
+    },
+    "19": {
+      "matches_saved_output": true,
+      "actual_stdout": "MLE : 1.8232 (0.0498) % per round\nML : 1.3317 (0.0420) % per round\nHybrid : 1.3346 (0.0421) % per round\nMLE, bare : 2.6080 (0.0610) % per round\nML, bare : 2.5198 (0.0598) % per round\nHybrid, bare : 2.4314 (0.0586) % per round\n"
+    },
+    "21": {
+      "matches_saved_output": true,
+      "actual_stdout": "MLE: 1.69 (0.08)\nML: 1.89 (0.11)\nHybrid: 2.14 (0.13)\nMLE, bare: 1.24 (0.05)\nML, bare: 1.48 (0.06)\nHybrid, bare: 1.51 (0.06)\n"
+    }
+  },
+  "suppression_ratio_max_tolerance": 1e-12,
+  "paired_supplement": {
+    "d5-X": {
+      "ML_vs_MLE": {
+        "method_only_correct": 184,
+        "baseline_only_correct": 73,
+        "both_wrong": 174
+      },
+      "Hybrid_vs_MLE": {
+        "method_only_correct": 168,
+        "baseline_only_correct": 30,
+        "both_wrong": 190
+      },
+      "Hybrid_vs_ML": {
+        "method_only_correct": 43,
+        "baseline_only_correct": 16,
+        "both_wrong": 204
+      }
+    },
+    "d5-Z": {
+      "ML_vs_MLE": {
+        "method_only_correct": 145,
+        "baseline_only_correct": 51,
+        "both_wrong": 111
+      },
+      "Hybrid_vs_MLE": {
+        "method_only_correct": 131,
+        "baseline_only_correct": 18,
+        "both_wrong": 125
+      },
+      "Hybrid_vs_ML": {
+        "method_only_correct": 33,
+        "baseline_only_correct": 14,
+        "both_wrong": 129
+      }
+    },
+    "d3-X-ll": {
+      "ML_vs_MLE": {
+        "method_only_correct": 66,
+        "baseline_only_correct": 28,
+        "both_wrong": 125
+      },
+      "Hybrid_vs_MLE": {
+        "method_only_correct": 52,
+        "baseline_only_correct": 10,
+        "both_wrong": 139
+      },
+      "Hybrid_vs_ML": {
+        "method_only_correct": 18,
+        "baseline_only_correct": 14,
+        "both_wrong": 135
+      }
+    },
+    "d3-X-lr": {
+      "ML_vs_MLE": {
+        "method_only_correct": 59,
+        "baseline_only_correct": 39,
+        "both_wrong": 110
+      },
+      "Hybrid_vs_MLE": {
+        "method_only_correct": 45,
+        "baseline_only_correct": 22,
+        "both_wrong": 124
+      },
+      "Hybrid_vs_ML": {
+        "method_only_correct": 17,
+        "baseline_only_correct": 14,
+        "both_wrong": 132
+      }
+    },
+    "d3-X-ul": {
+      "ML_vs_MLE": {
+        "method_only_correct": 57,
+        "baseline_only_correct": 21,
+        "both_wrong": 108
+      },
+      "Hybrid_vs_MLE": {
+        "method_only_correct": 49,
+        "baseline_only_correct": 18,
+        "both_wrong": 116
+      },
+      "Hybrid_vs_ML": {
+        "method_only_correct": 3,
+        "baseline_only_correct": 8,
+        "both_wrong": 126
+      }
+    },
+    "d3-X-ur": {
+      "ML_vs_MLE": {
+        "method_only_correct": 67,
+        "baseline_only_correct": 21,
+        "both_wrong": 108
+      },
+      "Hybrid_vs_MLE": {
+        "method_only_correct": 52,
+        "baseline_only_correct": 13,
+        "both_wrong": 123
+      },
+      "Hybrid_vs_ML": {
+        "method_only_correct": 8,
+        "baseline_only_correct": 15,
+        "both_wrong": 121
+      }
+    },
+    "d3-Z-ll": {
+      "ML_vs_MLE": {
+        "method_only_correct": 96,
+        "baseline_only_correct": 18,
+        "both_wrong": 123
+      },
+      "Hybrid_vs_MLE": {
+        "method_only_correct": 83,
+        "baseline_only_correct": 6,
+        "both_wrong": 136
+      },
+      "Hybrid_vs_ML": {
+        "method_only_correct": 12,
+        "baseline_only_correct": 13,
+        "both_wrong": 129
+      }
+    },
+    "d3-Z-lr": {
+      "ML_vs_MLE": {
+        "method_only_correct": 73,
+        "baseline_only_correct": 21,
+        "both_wrong": 102
+      },
+      "Hybrid_vs_MLE": {
+        "method_only_correct": 59,
+        "baseline_only_correct": 9,
+        "both_wrong": 116
+      },
+      "Hybrid_vs_ML": {
+        "method_only_correct": 12,
+        "baseline_only_correct": 14,
+        "both_wrong": 111
+      }
+    },
+    "d3-Z-ul": {
+      "ML_vs_MLE": {
+        "method_only_correct": 49,
+        "baseline_only_correct": 13,
+        "both_wrong": 97
+      },
+      "Hybrid_vs_MLE": {
+        "method_only_correct": 43,
+        "baseline_only_correct": 8,
+        "both_wrong": 103
+      },
+      "Hybrid_vs_ML": {
+        "method_only_correct": 5,
+        "baseline_only_correct": 6,
+        "both_wrong": 105
+      }
+    },
+    "d3-Z-ur": {
+      "ML_vs_MLE": {
+        "method_only_correct": 73,
+        "baseline_only_correct": 19,
+        "both_wrong": 84
+      },
+      "Hybrid_vs_MLE": {
+        "method_only_correct": 66,
+        "baseline_only_correct": 5,
+        "both_wrong": 91
+      },
+      "Hybrid_vs_ML": {
+        "method_only_correct": 14,
+        "baseline_only_correct": 7,
+        "both_wrong": 89
+      }
+    }
+  },
+  "inference_mode_comparison": [
+    {
+      "bare": false,
+      "max_abs_difference": 0.0,
+      "classification_differences": 0
+    },
+    {
+      "bare": true,
+      "max_abs_difference": 0.0,
+      "classification_differences": 0
+    }
+  ]
+}
