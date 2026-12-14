@@ -2845,7 +2845,7 @@
       "path": "directions/qec/BDSW_HASHING_COMPARISON.md",
       "title": "Bennett 等的纠缠提纯与单向 hashing",
       "category": "implementation",
-      "summary": "以 Werner 对为输入，比对直接 hashing、标准递推和保留完整分布的改进递推。",
+      "summary": "以 Werner 对为输入，比对直接 hashing、标准递推和保留完整分布的改进递推。用等权四态数值优化和解析分解分别计算制备成本。",
       "topic_ids": [
         "noise-qec",
         "reproduction-methods"
@@ -2856,7 +2856,7 @@
       "path": "directions/qec/BDSW_FIVE_COMPARISON.md",
       "title": "Bennett 等的五对纠错电路",
       "category": "implementation",
-      "summary": "逐位比较表 3 和两种二元变换，穷举 1,024 个输入，检查恢复歧义和可逆性。",
+      "summary": "逐位比较表 3 和两种二元变换，穷举 1,024 个输入，检查恢复歧义和可逆性。比较随机搜索与精确搜索，逐码字和逐错误对核对恢复条件。",
       "topic_ids": [
         "noise-qec",
         "reproduction-methods"
@@ -6507,6 +6507,11 @@
           "catalog": "runs",
           "id": "qec-cat-search",
           "reason": "按相同的信道和输入比较短稳定子码的阈值、条件熵和每比特传输率，并从物理错误复算注 [36]。"
+        },
+        {
+          "catalog": "runs",
+          "id": "qec-bdsw-search",
+          "reason": "数值最小化四态制备成本，按两种目标搜索五对纠错电路，逐码字、逐错误对核对恢复条件。"
         }
       ]
     },
@@ -7502,6 +7507,11 @@
           "catalog": "runs",
           "id": "qec-cat-search",
           "reason": "按相同的信道和输入比较短稳定子码的阈值、条件熵和每比特传输率，并从物理错误复算注 [36]。"
+        },
+        {
+          "catalog": "runs",
+          "id": "qec-bdsw-search",
+          "reason": "数值最小化四态制备成本，按两种目标搜索五对纠错电路，逐码字、逐错误对核对恢复条件。"
         }
       ]
     },
@@ -23444,7 +23454,7 @@
         "William K. Wootters"
       ],
       "url": "https://arxiv.org/abs/quant-ph/9604024",
-      "read_scope": "选读第 28–32、37、58–64 页，图 7–9、18、表 3 和式 (77)、(78)，对照同版源包。",
+      "read_scope": "选读第 10–11、16、19–20、24、27–32、37、42、54–55、57–64、67、72–75 页，图 7–9、16、18、表 1–4 和式 (27)、(30)、(31)、(48)、(73)–(75)、(77)–(79)、(89)–(92)、(99)–(103)，对照同版源包。",
       "paper_id": "arxiv:quant-ph/9604024",
       "document_ids": [
         "bdsw-hashing-comparison",

@@ -6,9 +6,9 @@
 
 ## 2026 年 12 月 14 日的收录范围
 
-[五个方向的 55 篇实现登记](research/quantum-paper-lab/PAPERS.md)对应 [190 份指标](research/quantum-paper-lab/catalog/runs.json)。其中 160 项另有运行说明。两篇魔态蒸馏论文完成整篇仿真，分别是 [Bravyi–Kitaev](research/quantum-paper-lab/directions/qec/BRAVYI_KITAEV_COMPARISON.md) 和 [Bravyi–Haah](research/quantum-paper-lab/directions/qec/BRAVYI_HAAH_COMPARISON.md)。其他论文的达标范围见各篇报告，部分图表、基线和作者实验数据的离线分析分别记录。
+[五个方向的 55 篇实现登记](research/quantum-paper-lab/PAPERS.md)对应 [191 份指标](research/quantum-paper-lab/catalog/runs.json)。其中 161 项另有运行说明。两篇魔态蒸馏论文完成整篇仿真，分别是 [Bravyi–Kitaev](research/quantum-paper-lab/directions/qec/BRAVYI_KITAEV_COMPARISON.md) 和 [Bravyi–Haah](research/quantum-paper-lab/directions/qec/BRAVYI_HAAH_COMPARISON.md)。其他论文的达标范围见各篇报告，部分图表、基线和作者实验数据的离线分析分别记录。
 
-- [96 个实验入口](research/quantum-paper-lab/catalog/experiments.json)中有 94 个入口的脚本随库提供。两个 Auctopus 入口从指定上游版本运行。各方向的依赖、许可和来源见相应目录的 README 和 THIRD_PARTY。
+- [97 个实验入口](research/quantum-paper-lab/catalog/experiments.json)中有 95 个入口的脚本随库提供。两个 Auctopus 入口从指定上游版本运行。各方向的依赖、许可和来源见相应目录的 README 和 THIRD_PARTY。
 - [归档复算示例](research/quantum-paper-lab/docs/REPRODUCTION_DIAGNOSIS.md#从归档数据重算既有结果2026-12-14)包括 Peters、光学读出和魔态蒸馏。[AtomMovr](research/quantum-paper-lab/directions/rearrangement/ATOMMOVR_REPLAY.md)另列六份作者数据、图 3 的下界和复算步骤。
 - 收录实验脚本、测试、配置、结果表，以及复算所需的预测数组、初始状态、搜索记录和训练轨迹。未随附的论文图像、第三方源码包、外部数据集和训练权重需按报告另取。[早期 Qiskit 漂移对照](research/quantum-paper-lab/directions/qec/QEC_RL_STEERING_COMPARISON.md)依赖未随库提供的 qec-rl-lab 旧版。图 5c 的 Stim 分析不需要它。历史机器路径已经泛化。清理过路径的文件按公开版内容更新了对应摘要。
 - [GHZ4 早期探索](research/quantum-paper-lab/directions/control/results/measurement-ghz4-early-exploration-20261104/prepare.py)保留了当时的准备脚本。它需要原训练的设置、初始评估和检查点等未随附文件，无法只用公开版重建那次训练的起点。
