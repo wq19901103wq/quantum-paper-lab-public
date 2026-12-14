@@ -14,7 +14,7 @@
 
 五个方向共登记 [64 篇论文](research/quantum-paper-lab/PAPERS.md)，**30 篇有仿真复现成果，其中 3 篇整篇达标、27 篇部分复现**。整篇达标要求模型、方法、基线、训练预算和结果选取规则与原文一致。部分复现按论文去重，下表的 26 篇加上单列的 [Sivak 等的图 5c](#图-5c-的规模效应)，每篇只算一次。公开实验数据的离线重算另列。
 
-按运行进度统计，58 篇已有运行记录，包含整篇达标的 3 篇、运行了参考实现的 34 篇、跑通部分作者工程的 16 篇和跑通配套基线的 5 篇。其余 4 篇还缺实现条件，2 篇是背景或综述。可查阅 [282 条运行记录](research/quantum-paper-lab/catalog/runs.json)、[复算示例](research/quantum-paper-lab/docs/REPRODUCTION_DIAGNOSIS.md)和[外部依赖说明](SYNC_SCOPE.md)。
+按运行进度统计，58 篇已有运行记录，包含整篇达标的 3 篇、运行了参考实现的 34 篇、跑通部分作者工程的 16 篇和跑通配套基线的 5 篇。其余 4 篇还缺实现条件，2 篇是背景或综述。可查阅 [288 条运行记录](research/quantum-paper-lab/catalog/runs.json)、[复算示例](research/quantum-paper-lab/docs/REPRODUCTION_DIAGNOSIS.md)和[外部依赖说明](SYNC_SCOPE.md)。
 
 ### 整篇仿真达标
 
@@ -70,6 +70,19 @@
 - **[144 比特 gross 码](research/quantum-paper-lab/directions/qec/LAHIRI_GROSS_COMPARISON.md)** 按附录给出的物理态制备，电路深度为 15，共 828 个双比特门。一至六阶均未出现未报警且超过纠错容限的故障。作者的逻辑位编号仍待确认。
 
 </details>
+
+### 开链储备池、解码、光谱、混态下界与脉冲微调
+
+本次补做了六篇论文的原文对照。Fujii 与 Nakajima 的短时记忆有六条曲线达标。Varma 等只比较了解码基线，SNAP 只对齐了参数量，这两篇仍列入已运行待达标。
+
+| 论文与报告 | 本次结果 |
+| --- | --- |
+| [Fujii 与 Nakajima 图 6 的开链储备池](research/quantum-paper-lab/directions/control/FUJII_CHAIN_COMPARISON.md) | 短时记忆的 42 个点都在逐点范围内，7 条曲线中 6 条达标。奇偶校验的 38 个可读点全部超差。 |
+| [Varma 等表 1 的五种噪声漂移](research/quantum-paper-lab/directions/qec/CMDA_DRIFT_COMPARISON.md) | 150 万个评分窗口中，固定权重的两档渐变和中度突变与原文相容。严重突变时，已知真实噪声仍比论文高 0.809 个百分点。 |
+| [Lougovski 等图 11、12 的完全可分混态](research/quantum-paper-lab/directions/control/W_MIXTURE_COMPARISON.md) | 图 11 有 7 个点低于当前模型允许的范围，图 12 的 9 个点均无法排除。1,152 组定点混态未违反下界。 |
+| [SNAP 表 1 两档参数量的微调](research/quantum-paper-lab/directions/control/SNAP_TABLE_COMPARISON.md) | 4308 参数模型的平均失真度为 0.004271，原文为 0.005083。最大失真度为 0.053455，原文为 0.010809。两档模型共六项均超差。 |
+| [Birnbaum 等补充图 2 的同偏振光谱](research/quantum-paper-lab/directions/control/BIRNBAUM_FORT_COMPARISON.md) | 零延迟关联有 30/121 点达标，透射有 3/166 点达标。两条曲线的最高采样点均在原图峰位的另一侧。 |
+| [Yan 等表 18 的两种经典解码基线](research/quantum-paper-lab/directions/qec/YAN_BP_COMPARISON.md) | 两个码距共 30 万次测试，四项逻辑错误率均低于论文值，超出描述性范围。BP+OSD 的剩余综合征全部为零。 |
 
 ### 编译、重排、量子点调谐、成像读出和里德堡门
 

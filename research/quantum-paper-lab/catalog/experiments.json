@@ -1384,6 +1384,48 @@
       "environment": ".venv",
       "script": "scripts/rydberg_cutoff.py",
       "scope": "从八条保存的脉冲重算完整 Lindblad 轨迹，对照原文四基态平均保真度与截断时刻。"
+    },
+    {
+      "id": "control-fujii-chain",
+      "direction": "control",
+      "environment": ".deps/bk98",
+      "script": "scripts/fujii_chain.py",
+      "scope": "以 20 个随机系统比较五自旋开链上两项容量随虚节点数的变化。"
+    },
+    {
+      "id": "qec-cmda-drift",
+      "direction": "qec",
+      "environment": ".venv",
+      "script": "scripts/cmda_drift.py",
+      "scope": "在固定的三轮量子纠错电路上，配对比较名义权重和已知每块真实噪声的 MWPM。"
+    },
+    {
+      "id": "control-w-mixture",
+      "direction": "control",
+      "environment": ".deps/bk98",
+      "script": "scripts/w_mixture.py",
+      "scope": "在输出端损耗和逐投影归一条件下，推导完全可分混态的方差下界并在原图横坐标上仿真。"
+    },
+    {
+      "id": "control-snap-table",
+      "direction": "control",
+      "environment": "../compilation/.venv",
+      "script": "scripts/snap_table.py",
+      "scope": "固定两层隐藏层，穷举与表 1 参数量相同的层宽，训练 50 轮并做 10 轮物理微调。"
+    },
+    {
+      "id": "control-birnbaum-fort",
+      "direction": "control",
+      "environment": ".deps/bk98",
+      "script": "scripts/birnbaum_fort.py",
+      "scope": "同时计入双折射和光阱位移，按原图黑虚线顶点核对关联与透射。"
+    },
+    {
+      "id": "qec-yan-bp",
+      "direction": "qec",
+      "environment": ".venv",
+      "script": "scripts/yan_bp.py",
+      "scope": "用固定版本的作者电路对同一批综合征进行 BP 与 BP+OSD 解码。"
     }
   ]
 }

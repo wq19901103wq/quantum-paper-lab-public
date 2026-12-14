@@ -1,0 +1,44 @@
+{
+  "experiment": {
+    "id": "qec-yan-bp",
+    "direction": "qec",
+    "script": "scripts/yan_bp.py"
+  },
+  "status": "passed",
+  "paper_reproduced": false,
+  "exit_code": 0,
+  "elapsed_seconds": 222.38239074999,
+  "command": [
+    "python3",
+    "-B",
+    "scripts/yan_bp.py",
+    "--source",
+    "<YAN>",
+    "--output",
+    "results/yan-bp-replay/metrics.json"
+  ],
+  "additional_commands": [],
+  "timestamp_utc": "2026-12-14T23:30:11.417981+00:00",
+  "environment": {
+    "python": "3.11.15",
+    "machine": "arm64",
+    "packages": {
+      "numpy": "1.26.4",
+      "scipy": "1.12.0",
+      "ldpc": "2.4.1",
+      "stim": "1.16.0",
+      "torch": "2.5.1"
+    },
+    "OPENBLAS_NUM_THREADS": "1",
+    "VECLIB_MAXIMUM_THREADS": "1",
+    "OMP_NUM_THREADS": "1",
+    "MKL_NUM_THREADS": "1"
+  },
+  "sha256": {
+    "results/yan-bp-20261215/comparison.csv": "c3eee7501901a89c284c2f03ac9a570b7d04a5f1f3701d6eb4c6ceca270e9890",
+    "results/yan-bp-20261215/metrics.json": "4a41900ab4dc14ebbb2717fdacaeef233aac9c7d91a089b68482af63144e7a8b",
+    "results/yan-bp-20261215/protocol.md": "e7c6e98eee466ecdfb8bfcf28edd68ceeaa0ff667c56078e635451b88402a0f4",
+    "scripts/yan_bp.py": "87b5182e3086621dacabecf631fc1b0f426efe22032a9e9e080a364a51efaa89",
+    "tests/test_yan_bp.py": "a30cce0c09675969fbf2fe55aca10d831bf2a0cbc4a221495c4a245311d16dcb"
+  }
+}

@@ -2982,6 +2982,66 @@
       "metrics_path": "directions/control/results/rydberg-cutoff-20261215/metrics.json",
       "run_path": "directions/control/results/rydberg-cutoff-20261215/run.json",
       "paper_reproduced": false
+    },
+    {
+      "id": "control-fujii-chain",
+      "direction": "control",
+      "title": "Fujii 与 Nakajima 图 6 的开链储备池",
+      "summary": "短时记忆的 42 个点都在逐点范围内，7 条曲线中 6 条达标。奇偶校验的 38 个可读点全部超差。",
+      "limitations": "奇偶校验另有 4 点被图框裁切，去掉零延迟项只用于排查。",
+      "metrics_path": "directions/control/results/fujii-chain-20261215/metrics.json",
+      "run_path": "directions/control/results/fujii-chain-20261215/run.json",
+      "paper_reproduced": false
+    },
+    {
+      "id": "qec-cmda-drift",
+      "direction": "qec",
+      "title": "Varma 等表 1 的五种噪声漂移",
+      "summary": "150 万个评分窗口中，固定权重的两档渐变和中度突变与原文相容。严重突变时，已知真实噪声仍比论文高 0.809 个百分点。",
+      "limitations": "作者噪声生成器仍未取得，尚未复现 CMDA 策略训练。",
+      "metrics_path": "directions/qec/results/cmda-drift-20261215/metrics.json",
+      "run_path": "directions/qec/results/cmda-drift-20261215/run.json",
+      "paper_reproduced": false
+    },
+    {
+      "id": "control-w-mixture",
+      "direction": "control",
+      "title": "Lougovski 等图 11、12 的完全可分混态",
+      "summary": "图 11 有 7 个点低于当前模型允许的范围，图 12 的 9 个点均无法排除。1,152 组定点混态未违反下界。",
+      "limitations": "界限只适用于所选损耗位置，未确定真实最小值和其他分割的混态界。",
+      "metrics_path": "directions/control/results/w-mixture-20261215/metrics.json",
+      "run_path": "directions/control/results/w-mixture-20261215/run.json",
+      "paper_reproduced": false
+    },
+    {
+      "id": "control-snap-table",
+      "direction": "control",
+      "title": "SNAP 表 1 两档参数量的微调",
+      "summary": "4308 参数模型的平均失真度为 0.004271，原文为 0.005083。最大失真度为 0.053455，原文为 0.010809。两档模型共六项均超差。",
+      "limitations": "相同参数量不能确定原网络，脉冲标签、单位与作者的划分仍未对齐。",
+      "metrics_path": "directions/control/results/snap-table-20261215/metrics.json",
+      "run_path": "directions/control/results/snap-table-20261215/run.json",
+      "paper_reproduced": false
+    },
+    {
+      "id": "control-birnbaum-fort",
+      "direction": "control",
+      "title": "Birnbaum 等补充图 2 的同偏振光谱",
+      "summary": "零延迟关联有 30/121 点达标，透射有 3/166 点达标。两条曲线的最高采样点均在原图峰位的另一侧。",
+      "limitations": "总激发截断收敛，峰位差仍未解释。附加的单模截断没有独立收敛结论。",
+      "metrics_path": "directions/control/results/birnbaum-fort-20261215/metrics.json",
+      "run_path": "directions/control/results/birnbaum-fort-20261215/run.json",
+      "paper_reproduced": false
+    },
+    {
+      "id": "qec-yan-bp",
+      "direction": "qec",
+      "title": "Yan 等表 18 的两种经典解码基线",
+      "summary": "两个码距共 30 万次测试，四项逻辑错误率均低于论文值，超出描述性范围。BP+OSD 的剩余综合征全部为零。",
+      "limitations": "作者未公布 BP 参数，神经网络的训练与表 18 主比较仍未完成。",
+      "metrics_path": "directions/qec/results/yan-bp-20261215/metrics.json",
+      "run_path": "directions/qec/results/yan-bp-20261215/run.json",
+      "paper_reproduced": false
     }
   ]
 }

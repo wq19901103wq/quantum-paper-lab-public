@@ -1,0 +1,263 @@
+{
+  "paper_reproduced": false,
+  "scope": "Appendix E Figure 8 / Table 18 classical baselines; no GNN training",
+  "paper_source": "PMLR 306 yan26g Table 18; values checked by task owner",
+  "interpretation": "Fixed local settings; public author BP implementation and hyperparameters unavailable",
+  "source_commit": "aeca633b4c30022193dfe1b18a41e860d3496b87",
+  "versions": {
+    "stim": "1.16.0",
+    "ldpc": "2.4.1",
+    "numpy": "1.26.4",
+    "scipy": "1.12.0"
+  },
+  "seeds": [
+    17,
+    29,
+    43
+  ],
+  "shots_per_seed": 50000,
+  "p": 0.005,
+  "rounds": "d",
+  "training": null,
+  "selection": null,
+  "decoder": {
+    "max_iter": "2*d",
+    "bp_method": "product_sum",
+    "schedule": "parallel",
+    "osd_method": "osd_cs",
+    "osd_order": 2
+  },
+  "model": "author data.py rotated surface-code Z memory; four noise probabilities .005",
+  "dem": "decompose_errors=False; allow_undecomposed_hyperedges=True",
+  "formulas": {
+    "logical_error": "any((L @ correction mod 2) != observable truth)",
+    "residual": "any((H @ correction mod 2) != syndrome)",
+    "delta_pp": "three-seed mean percent minus paper percent",
+    "tolerance_pp": ".005 + 3*100*sqrt(p_hat*(1-p_hat)/150000)",
+    "paired": "100*(BP-only errors - OSD-only errors)/shots"
+  },
+  "limitations": [
+    "Tolerance describes agreement only, not reproduction success",
+    "Zero syndrome uses zero corrections and converged=True without reading stale state",
+    "All nonconverged shots included; no training or best-run selection"
+  ],
+  "distances": [
+    {
+      "d": 3,
+      "repeats": [
+        {
+          "seed": 17,
+          "shots": 50000,
+          "bp_errors": 1232,
+          "osd_errors": 781,
+          "bp_residual": 3200,
+          "osd_residual": 0,
+          "bp_only": 638,
+          "osd_only": 187,
+          "both": 594,
+          "neither": 48581,
+          "prediction_disagreement": 825,
+          "converged": 46800,
+          "nonconverged": 3200,
+          "zero_syndrome": 21490,
+          "converged_bp_errors": 405,
+          "nonconverged_bp_errors": 827,
+          "converged_osd_errors": 405,
+          "nonconverged_osd_errors": 376,
+          "convergence_residual_mismatch": 0
+        },
+        {
+          "seed": 29,
+          "shots": 50000,
+          "bp_errors": 1277,
+          "osd_errors": 795,
+          "bp_residual": 3158,
+          "osd_residual": 0,
+          "bp_only": 637,
+          "osd_only": 155,
+          "both": 640,
+          "neither": 48568,
+          "prediction_disagreement": 792,
+          "converged": 46842,
+          "nonconverged": 3158,
+          "zero_syndrome": 21285,
+          "converged_bp_errors": 413,
+          "nonconverged_bp_errors": 864,
+          "converged_osd_errors": 413,
+          "nonconverged_osd_errors": 382,
+          "convergence_residual_mismatch": 0
+        },
+        {
+          "seed": 43,
+          "shots": 50000,
+          "bp_errors": 1295,
+          "osd_errors": 783,
+          "bp_residual": 3282,
+          "osd_residual": 0,
+          "bp_only": 656,
+          "osd_only": 144,
+          "both": 639,
+          "neither": 48561,
+          "prediction_disagreement": 800,
+          "converged": 46718,
+          "nonconverged": 3282,
+          "zero_syndrome": 21370,
+          "converged_bp_errors": 422,
+          "nonconverged_bp_errors": 873,
+          "converged_osd_errors": 422,
+          "nonconverged_osd_errors": 361,
+          "convergence_residual_mismatch": 0
+        }
+      ],
+      "comparison": [
+        {
+          "d": 3,
+          "algorithm": "BP",
+          "shots": 150000,
+          "paper_pct": 9.96,
+          "mean_pct": 2.536,
+          "sample_sd_pp": 0.06489992295835174,
+          "delta_pp": -7.424000000000001,
+          "tolerance_pp": 0.1267789893208184,
+          "within_descriptive_tolerance": false,
+          "residual_nonzero_pct": 6.426666666666667
+        },
+        {
+          "d": 3,
+          "algorithm": "BP+OSD",
+          "shots": 150000,
+          "paper_pct": 2.05,
+          "mean_pct": 1.5726666666666667,
+          "sample_sd_pp": 0.015143755588800743,
+          "delta_pp": -0.47733333333333317,
+          "tolerance_pp": 0.10137221162416755,
+          "within_descriptive_tolerance": false,
+          "residual_nonzero_pct": 0.0
+        }
+      ],
+      "paired": {
+        "bp_only": 1931,
+        "osd_only": 486,
+        "both": 1873,
+        "neither": 145710,
+        "prediction_disagreement": 2417,
+        "bp_minus_osd_pp": 0.9633333333333334
+      },
+      "circuit_sha256": "0670b3c37962732e37e0765b2c3f564fd0bd4ae3dea45dd8cea08b65ef495f91",
+      "dem_sha256": "925c464552db3391a1c351cb581832bba38972acf39274cfb92a14a43264ebb1",
+      "check_shape": [
+        24,
+        219
+      ]
+    },
+    {
+      "d": 5,
+      "repeats": [
+        {
+          "seed": 17,
+          "shots": 50000,
+          "bp_errors": 3530,
+          "osd_errors": 494,
+          "bp_residual": 16610,
+          "osd_residual": 0,
+          "bp_only": 3265,
+          "osd_only": 229,
+          "both": 265,
+          "neither": 46241,
+          "prediction_disagreement": 3494,
+          "converged": 33390,
+          "nonconverged": 16610,
+          "zero_syndrome": 677,
+          "converged_bp_errors": 39,
+          "nonconverged_bp_errors": 3491,
+          "converged_osd_errors": 39,
+          "nonconverged_osd_errors": 455,
+          "convergence_residual_mismatch": 0
+        },
+        {
+          "seed": 29,
+          "shots": 50000,
+          "bp_errors": 3676,
+          "osd_errors": 505,
+          "bp_residual": 16730,
+          "osd_residual": 0,
+          "bp_only": 3376,
+          "osd_only": 205,
+          "both": 300,
+          "neither": 46119,
+          "prediction_disagreement": 3581,
+          "converged": 33270,
+          "nonconverged": 16730,
+          "zero_syndrome": 734,
+          "converged_bp_errors": 49,
+          "nonconverged_bp_errors": 3627,
+          "converged_osd_errors": 49,
+          "nonconverged_osd_errors": 456,
+          "convergence_residual_mismatch": 0
+        },
+        {
+          "seed": 43,
+          "shots": 50000,
+          "bp_errors": 3648,
+          "osd_errors": 522,
+          "bp_residual": 16663,
+          "osd_residual": 0,
+          "bp_only": 3359,
+          "osd_only": 233,
+          "both": 289,
+          "neither": 46119,
+          "prediction_disagreement": 3592,
+          "converged": 33337,
+          "nonconverged": 16663,
+          "zero_syndrome": 610,
+          "converged_bp_errors": 58,
+          "nonconverged_bp_errors": 3590,
+          "converged_osd_errors": 58,
+          "nonconverged_osd_errors": 464,
+          "convergence_residual_mismatch": 0
+        }
+      ],
+      "comparison": [
+        {
+          "d": 5,
+          "algorithm": "BP",
+          "shots": 150000,
+          "paper_pct": 23.64,
+          "mean_pct": 7.236,
+          "sample_sd_pp": 0.15497096502248453,
+          "delta_pp": -16.404,
+          "tolerance_pp": 0.20568487297252874,
+          "within_descriptive_tolerance": false,
+          "residual_nonzero_pct": 33.33533333333333
+        },
+        {
+          "d": 5,
+          "algorithm": "BP+OSD",
+          "shots": 150000,
+          "paper_pct": 1.59,
+          "mean_pct": 1.014,
+          "sample_sd_pp": 0.028213471959331795,
+          "delta_pp": -0.5760000000000001,
+          "tolerance_pp": 0.08260353239382856,
+          "within_descriptive_tolerance": false,
+          "residual_nonzero_pct": 0.0
+        }
+      ],
+      "paired": {
+        "bp_only": 10000,
+        "osd_only": 667,
+        "both": 854,
+        "neither": 138479,
+        "prediction_disagreement": 10667,
+        "bp_minus_osd_pp": 6.222
+      },
+      "circuit_sha256": "25c753d013b1e496d894ff07f15ac5c1602d3d12624da0bf1588652acce47e5f",
+      "dem_sha256": "94d071000e8786aeb696b7266983de5e54cf1844215494ed3adf6428f5d14dfe",
+      "check_shape": [
+        120,
+        1677
+      ]
+    }
+  ],
+  "author_data_sha256": "01aa1dc2c827221a45be028789afa88beb139ab3ddf515d503fb9493608248ac"
+}

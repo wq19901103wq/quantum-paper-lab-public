@@ -1,0 +1,58 @@
+{
+  "experiment": {
+    "id": "control-snap-table",
+    "direction": "control",
+    "script": "scripts/snap_table.py"
+  },
+  "status": "passed",
+  "paper_reproduced": false,
+  "exit_code": 0,
+  "elapsed_seconds": 74.98,
+  "command": [
+    "python3",
+    "-B",
+    "scripts/snap_table.py",
+    "--output",
+    "results/snap-table-replay/metrics.json"
+  ],
+  "additional_commands": [],
+  "timestamp_utc": "2026-12-14T23:39:51Z",
+  "environment": {
+    "python": "3.11.15",
+    "machine": "arm64",
+    "packages": {
+      "jax": "0.4.28",
+      "jaxlib": "0.4.28",
+      "numpy": "1.26.4",
+      "flax": "0.8.4",
+      "optax": "0.2.2",
+      "scipy": "1.13.1"
+    },
+    "OPENBLAS_NUM_THREADS": "1",
+    "VECLIB_MAXIMUM_THREADS": "1",
+    "OMP_NUM_THREADS": "1",
+    "MKL_NUM_THREADS": "1"
+  },
+  "sha256": {
+    "results/qudit-snap-learning-10000-20261102/dataset.npz": "2e5b66d0c2f883890b9617a906b3cab6f5e5d9507b89f076c225d9092febbadb",
+    "results/snap-table-20261215/comparison.csv": "409fdab1a6296073e107ef214db0fd3436a5be895e189e2f78c7f906d6a3de69",
+    "results/snap-table-20261215/metrics.json": "83857150fe0f0e8584338130d47b434c552bfbae15c7ff4f7447ddfa21cb1a06",
+    "results/snap-table-20261215/mlp_4308-after.msgpack": "14ed6f3f9db9f89bb91b9fea8f622fd79f4823238f0b1f5df29cb8829b8519ff",
+    "results/snap-table-20261215/mlp_4308-before.msgpack": "350fdf0a48fbc98c6df2a68bdf1da0c72cd69787bd653dd6a73747e7466780e6",
+    "results/snap-table-20261215/mlp_4308-normalization.npz": "12fe7d45b7a29b2e77e89ed151ba4b155ab146b64c2acc3bac3e42b2c93144ac",
+    "results/snap-table-20261215/mlp_514-after.msgpack": "9c6a41a1e55601d73c0013d06b254c1ca753efac2641e1a7e50263f3ecd2a4d0",
+    "results/snap-table-20261215/mlp_514-before.msgpack": "c1c728938604995826c9ae48a28d1348ff3fcbf2a8dec67b25eb985371a1adac",
+    "results/snap-table-20261215/mlp_514-normalization.npz": "12fe7d45b7a29b2e77e89ed151ba4b155ab146b64c2acc3bac3e42b2c93144ac",
+    "results/snap-table-20261215/predictions.csv": "b24db9989ef1994ef4b60ea1245397e5f6ed2777a53c1fa03fc68719dc22ff56",
+    "results/snap-table-20261215/protocol.md": "f1b5780feaa6e86e786f887acf5b3233b8c0e251b28f6901e97628908a5cac5d",
+    "results/snap-table-20261215/training.json": "6c0899c57f500c7a1ef885284e790f6fb9f88767d0c1cf3effea319c3044d69e",
+    "scripts/qudit_snap.py": "0ec450ad6b5020f0bddcf1a2d3ed89f59259dc19767872aa7f842895fe800605",
+    "scripts/qudit_snap_distill.py": "86d9d9637b3df7cf35761d0eb4006a5cbc33f0fdc4d9dcbf58637a4fd58e50f1",
+    "scripts/qudit_snap_learning.py": "13c0e76da5130254ffdd8285a6bd832e83d80e9e56598eecd1ac4ab42d12ee4a",
+    "scripts/qudit_snap_search_finetune.py": "038fa4da7e6345390c1651277fe3babc1f23d380dbbfe8372a1b1a1dd25ec459",
+    "scripts/snap_table.py": "f9a7cab514023eb9a4fbbcf4d981d0709bc56c411cc198024a87a1241028e33c",
+    "tests/test_snap_table.py": "e5e052105ef6d15a12d95a6977db534390ef74de00e0c1dc8ee4f462e1a463bb"
+  },
+  "physical_config_source": "results/qudit-snap-learning-10000-20261102/run.json",
+  "physical_config_sha256": "e2e9f7b7ad9c264e4cb4e134d244a275436b081cb7fd438d64307fb61ace2aef"
+}

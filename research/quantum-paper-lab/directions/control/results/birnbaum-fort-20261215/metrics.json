@@ -1,0 +1,116 @@
+{
+  "paper_reproduced": false,
+  "figure": "Birnbaum 2005 supplement page 3 Fig. 2 black dashed zz",
+  "source_id": "kimble-publication-ev7p1-k4c06",
+  "reference_sha256": "40d36e3e05cb7b5ea33b0f0d35a660a5e4e084b439f52a8a6e74d46bfa36a9c7",
+  "drive_mode": "z",
+  "parameters": {
+    "g": 33.9,
+    "kappa": 4.1,
+    "gamma": 2.6,
+    "split": 4.4,
+    "trap": -43.0
+  },
+  "empty_cavity_n": 0.05,
+  "standard": "N4",
+  "fixed_sensitivity": {
+    "cutoff": 4,
+    "caps": [
+      2,
+      1
+    ]
+  },
+  "convergence": {
+    "relative_limit": 0.01,
+    "denominator": "N4",
+    "keys": [
+      "n_z",
+      "factorial2",
+      "g2",
+      "transmission"
+    ],
+    "capped_convergence_tested": false
+  },
+  "formulas": {
+    "g2": "factorial2/n_z**2",
+    "T": "n_z/0.05",
+    "log_g": "log10(g2)",
+    "x": "(omega_p-omega_0)/g"
+  },
+  "reference_rows": 287,
+  "unique_detunings": 239,
+  "solver_calls_expected": 717,
+  "summary": {
+    "N3": {
+      "log_g": {
+        "count": 121,
+        "computed": 121,
+        "within": 30,
+        "physical": 121,
+        "converged": 121,
+        "accepted": 0,
+        "median_abs_delta": 1.119760539299231,
+        "max_abs_delta": 2.6571871623511814
+      },
+      "T": {
+        "count": 166,
+        "computed": 166,
+        "within": 3,
+        "physical": 166,
+        "converged": 166,
+        "accepted": 0,
+        "median_abs_delta": 0.04320000218522995,
+        "max_abs_delta": 0.3464481317298708
+      }
+    },
+    "N4": {
+      "log_g": {
+        "count": 121,
+        "computed": 121,
+        "within": 30,
+        "physical": 121,
+        "converged": 121,
+        "accepted": 30,
+        "median_abs_delta": 1.1195366863741287,
+        "max_abs_delta": 2.6573251064267853
+      },
+      "T": {
+        "count": 166,
+        "computed": 166,
+        "within": 3,
+        "physical": 166,
+        "converged": 166,
+        "accepted": 3,
+        "median_abs_delta": 0.04320000035468642,
+        "max_abs_delta": 0.34644838820035584
+      }
+    },
+    "caps_z2_y1": {
+      "log_g": {
+        "count": 121,
+        "computed": 121,
+        "within": 30,
+        "physical": 121,
+        "converged": 121,
+        "accepted": 0,
+        "median_abs_delta": 1.1336494125151206,
+        "max_abs_delta": 2.7438867458302285
+      },
+      "T": {
+        "count": 166,
+        "computed": 166,
+        "within": 3,
+        "physical": 166,
+        "converged": 166,
+        "accepted": 0,
+        "median_abs_delta": 0.043204930095692554,
+        "max_abs_delta": 0.34575424528861853
+      }
+    }
+  },
+  "limitations": [
+    "Capped convergence is not tested.",
+    "Caller must verify reference identity, page and original vertices.",
+    "No fitting, search, interpolation or model selection."
+  ]
+}

@@ -56,6 +56,30 @@ NARMA 目标用原信号递推，只对注入的量子态另作缩放。按式 (
 
 先确认目标函数与论文评分是否一致。早期汇报突出 Haar 门指标，改用原文四基态平均后还需同时报告最佳时刻。逐段重算发现，本地在论文时刻仍有超过三成的占据泄漏。各自最高分会掩盖这个差别。[原文对照](../directions/control/RYDBERG_CUTOFF_COMPARISON.md) · [逐项结果](../directions/control/results/rydberg-cutoff-20261215/comparison.csv)
 
+## Fujii 与 Nakajima 图 6 的开链储备池
+
+初稿按虚节点数分组，检查图例发现每条线固定的是输入间隔。改正分组后再判整线，保留被裁掉的点为空。逐点允许偏差取决于样本方差，全部通过仍可能超过整条线的均方根误差上限。[原文对照](../directions/control/FUJII_CHAIN_COMPARISON.md) · [逐项结果](../directions/control/results/fujii-chain-20261215/comparison.csv)
+
+## Varma 等表 1 的五种噪声漂移
+
+初稿切换噪声模式时漏掉了返回名义状态的路径。检查转移集合后修正，增加了热身结束后四种模式均可达的测试。比较固定权重和真实权重时逐块重放同一批输入，先核对全部固定权重错误数，再计算改用真实权重少错的次数。[原文对照](../directions/qec/CMDA_DRIFT_COMPARISON.md) · [逐项结果](../directions/qec/results/cmda-drift-20261215/comparison.csv)
+
+## Lougovski 等图 11、12 的完全可分混态
+
+先对投影概率偏离均匀分布的向量取范数，再按单激发条件权重混合，可以保留强于直接平均方差的下界。初次随机混合的 R 全大于 2，检验不到图内的非零下界。改为先固定每个分量的多激发与单激发概率比，再用真空调整单激发质量，覆盖原图全部横坐标。[原文对照](../directions/control/W_MIXTURE_COMPARISON.md) · [逐项结果](../directions/control/results/w-mixture-20261215/comparison.csv)
+
+## SNAP 表 1 两档参数量的微调
+
+即使限定两层隐藏层，4308 参数仍有两种宽度组合。事先确定选取规则并在训练后清点实际权重。监督损失要还原到标签单位，另看包含泄漏的平均和最坏失真度。此例的大模型平均误差较小，最差角度却偏高。[原文对照](../directions/control/SNAP_TABLE_COMPARISON.md) · [逐项结果](../directions/control/results/snap-table-20261215/comparison.csv)
+
+## Birnbaum 等补充图 2 的同偏振光谱
+
+对每个不同失谐只求解一次，再按原图的重复顶点分别计分。两个物理观测量都要查截断收敛，并保留同一横坐标的差值。附加单模截断没有改变通过点数，仍不能说明峰位相符。[原文对照](../directions/control/BIRNBAUM_FORT_COMPARISON.md) · [逐项结果](../directions/control/results/birnbaum-fort-20261215/comparison.csv)
+
+## Yan 等表 18 的两种经典解码基线
+
+本地 ldpc 接口要求先验为列表，数组直接传入时报错。改用列表后以非零综合征和紧随其后的零综合征测试，避免复用上次的收敛状态。单独记录不收敛、纠错后综合征非零和逻辑判断错误，保留全部样本。[原文对照](../directions/qec/YAN_BP_COMPARISON.md) · [逐项结果](../directions/qec/results/yan-bp-20261215/comparison.csv)
+
 ## 表 I 高精度复算
 
 相邻有效数字的间隔在十进制整次幂处改变。初稿把一位有效数字 1 的舍入下界写成 0.5，检查前一个可表示数 0.9 后改为 0.95。用有理数核算 AA 的成本和误差，在输入错误率 0.0099 处两项分别偏低和偏高。利用单调性，可排除不作中间舍入时同一个输入错误率同时满足两项的可能。[原文对照](../directions/qec/MEK_PRECISION_COMPARISON.md) · [逐项结果](../directions/qec/results/mek-precision-20261215/comparison.csv)

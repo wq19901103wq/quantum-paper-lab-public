@@ -1,6 +1,6 @@
 # 逐篇实现清单
 
-共 64 篇，282 项运行记录（含本地模拟与分析）；完整复现 3 篇。
+共 64 篇，288 项运行记录（含本地模拟与分析）；完整复现 3 篇。
 
 查跨方向的论文、方法和原文，可打开 [AI × 量子计算逐篇书目](docs/AI_QUANTUM_PAPERS.md)。本表按实现登记统计。
 
@@ -12,8 +12,8 @@
 | --- | ---: | --- |
 | [原子重排](directions/rearrangement/PAPERS.md) | 10 | 46 项运行记录；完整复现 0 篇 |
 | [成像、光镊生成与读出](directions/imaging-readout/PAPERS.md) | 7 | 35 项运行记录；完整复现 0 篇 |
-| [实验控制与自动优化](directions/control/PAPERS.md) | 28 | 110 项运行记录；完整复现 1 篇 |
-| [纠错与神经解码](directions/qec/PAPERS.md) | 17 | 84 项运行记录；完整复现 2 篇 |
+| [实验控制与自动优化](directions/control/PAPERS.md) | 28 | 114 项运行记录；完整复现 1 篇 |
+| [纠错与神经解码](directions/qec/PAPERS.md) | 17 | 86 项运行记录；完整复现 2 篇 |
 | [编译与调度](directions/compilation/PAPERS.md) | 2 | 7 项运行记录；完整复现 0 篇 |
 
 状态分布：
@@ -309,3 +309,9 @@
 - [Moon 等图 5 的随机搜索基线](directions/control/results/moon-random-20261215/metrics.json)：每种方法各 2,500 次。随机搜索有 163 次进入末阶段，完整策略有 249 次，相差 3.44 个百分点。 限制：两种搜索的末阶段都只有坐标，不能据此比较成功图数。
 - [Winklmann 等图 11 的误报和漏报](directions/imaging-readout/results/detection-fig11-20261215/metrics.json)：9 种配置各比较 8 档曝光。误报和漏报各有 4/72 项落在线条半宽内，没有一条完整曲线达标。 限制：同一算法的不同设置分别统计，论文的相机、阈值与配置选择仍未完全对齐。
 - [里德堡 CNOT 表 1 的关断时刻](directions/control/results/rydberg-cutoff-20261215/metrics.json)：原文 0.336 μs 达 99.910%。本地八组此时为 62.7873%–65.8578%，最高分都在 0.400 μs，最好一组为 98.5131%。 限制：沿用本地扩展脉冲和既有搜索。未对齐原文 IU 的训练预算、奖励和初始化。
+- [Fujii 与 Nakajima 图 6 的开链储备池](directions/control/results/fujii-chain-20261215/metrics.json)：短时记忆的 42 个点都在逐点范围内，7 条曲线中 6 条达标。奇偶校验的 38 个可读点全部超差。 限制：奇偶校验另有 4 点被图框裁切，去掉零延迟项只用于排查。
+- [Varma 等表 1 的五种噪声漂移](directions/qec/results/cmda-drift-20261215/metrics.json)：150 万个评分窗口中，固定权重的两档渐变和中度突变与原文相容。严重突变时，已知真实噪声仍比论文高 0.809 个百分点。 限制：作者噪声生成器仍未取得，尚未复现 CMDA 策略训练。
+- [Lougovski 等图 11、12 的完全可分混态](directions/control/results/w-mixture-20261215/metrics.json)：图 11 有 7 个点低于当前模型允许的范围，图 12 的 9 个点均无法排除。1,152 组定点混态未违反下界。 限制：界限只适用于所选损耗位置，未确定真实最小值和其他分割的混态界。
+- [SNAP 表 1 两档参数量的微调](directions/control/results/snap-table-20261215/metrics.json)：4308 参数模型的平均失真度为 0.004271，原文为 0.005083。最大失真度为 0.053455，原文为 0.010809。两档模型共六项均超差。 限制：相同参数量不能确定原网络，脉冲标签、单位与作者的划分仍未对齐。
+- [Birnbaum 等补充图 2 的同偏振光谱](directions/control/results/birnbaum-fort-20261215/metrics.json)：零延迟关联有 30/121 点达标，透射有 3/166 点达标。两条曲线的最高采样点均在原图峰位的另一侧。 限制：总激发截断收敛，峰位差仍未解释。附加的单模截断没有独立收敛结论。
+- [Yan 等表 18 的两种经典解码基线](directions/qec/results/yan-bp-20261215/metrics.json)：两个码距共 30 万次测试，四项逻辑错误率均低于论文值，超出描述性范围。BP+OSD 的剩余综合征全部为零。 限制：作者未公布 BP 参数，神经网络的训练与表 18 主比较仍未完成。

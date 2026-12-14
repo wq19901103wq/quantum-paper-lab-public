@@ -1,0 +1,48 @@
+{
+  "experiment": {
+    "id": "control-birnbaum-fort",
+    "direction": "control",
+    "script": "scripts/birnbaum_fort.py"
+  },
+  "status": "passed",
+  "paper_reproduced": false,
+  "exit_code": 0,
+  "elapsed_seconds": 62.29938320897054,
+  "command": [
+    "python3",
+    "-B",
+    "scripts/birnbaum_fort.py",
+    "--reference",
+    "results/birnbaum-fort-20261215/reference.csv",
+    "--workers",
+    "4",
+    "--output",
+    "results/birnbaum-fort-replay/metrics.json"
+  ],
+  "additional_commands": [],
+  "timestamp_utc": "2026-12-14T23:29:50.758275+00:00",
+  "environment": {
+    "python": "3.11.15",
+    "machine": "arm64",
+    "packages": {
+      "numpy": "1.26.4",
+      "scipy": "1.12.0",
+      "qutip": "5.3.1"
+    },
+    "OPENBLAS_NUM_THREADS": "1",
+    "VECLIB_MAXIMUM_THREADS": "1",
+    "OMP_NUM_THREADS": "1",
+    "MKL_NUM_THREADS": "1"
+  },
+  "sha256": {
+    "results/birnbaum-fort-20261215/comparison.csv": "3ba4cf4f5a4cd46b861f034b705e2a1b22e7fb7d1786623dd61b6293b1e9fb34",
+    "results/birnbaum-fort-20261215/metrics.json": "064e63621ceec6422b16f2e95e5e54f003f41683166620cf71a2477fce644832",
+    "results/birnbaum-fort-20261215/protocol.md": "b952f150ba619d6cdfe4ad241f5cc2c04d70a344a28317878b2420b0184f66c1",
+    "results/birnbaum-fort-20261215/reference.csv": "40d36e3e05cb7b5ea33b0f0d35a660a5e4e084b439f52a8a6e74d46bfa36a9c7",
+    "scripts/birnbaum_blockade.py": "082b72b6bd61c2090b38057143f21655d217ee453c6faf5f83f89151a32eb6bb",
+    "scripts/birnbaum_fort.py": "15c325a149e94331d7a50f5831910da08dab0f8f3ccfa5b69a0247e548b00bad",
+    "scripts/read_birnbaum_figures.py": "0b4e76a27ff5bccd17ede931280753b4a5d472f558bc0236c8f3cfd1c2c6322a",
+    "scripts/read_birnbaum_fort.py": "2e4a91fa768c0bee883e84a3c6521fa093ab0c0db0bd1037bbb0d1c32e3ee6ab",
+    "tests/test_birnbaum_fort.py": "79b6a467560e9d05490859d753be32f3457082a19e6bddd56984326456d7393c"
+  }
+}

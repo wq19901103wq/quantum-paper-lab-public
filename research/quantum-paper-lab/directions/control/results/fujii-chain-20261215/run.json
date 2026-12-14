@@ -1,0 +1,49 @@
+{
+  "experiment": {
+    "id": "control-fujii-chain",
+    "direction": "control",
+    "script": "scripts/fujii_chain.py"
+  },
+  "status": "passed",
+  "paper_reproduced": false,
+  "exit_code": 0,
+  "elapsed_seconds": 17.708553790987935,
+  "command": [
+    "python3",
+    "-B",
+    "scripts/fujii_chain.py",
+    "--reference",
+    "results/fujii-chain-20261215/reference.csv",
+    "--workers",
+    "4",
+    "--output",
+    "results/fujii-chain-replay/metrics.json"
+  ],
+  "additional_commands": [],
+  "timestamp_utc": "2026-12-14T23:31:17.188197+00:00",
+  "environment": {
+    "python": "3.11.15",
+    "machine": "arm64",
+    "packages": {
+      "numpy": "1.26.4",
+      "scipy": "1.12.0"
+    },
+    "OPENBLAS_NUM_THREADS": "1",
+    "VECLIB_MAXIMUM_THREADS": "1",
+    "OMP_NUM_THREADS": "1",
+    "MKL_NUM_THREADS": "1"
+  },
+  "sha256": {
+    "results/fujii-chain-20261215/comparison.csv": "cdfc44899c8b8ed41456da320aa43109b18a67f49fd3f7b03f563445233a1bf3",
+    "results/fujii-chain-20261215/metrics.json": "1558a6625fca84edd8d30c6a8d6d5bb28552203f5b834bb27941a5578e01cd04",
+    "results/fujii-chain-20261215/protocol.md": "078bd9e2273af201d2ffb482e7f4dbdb0abefdfa59e65e991115b8a1aa9998b8",
+    "results/fujii-chain-20261215/reference.csv": "1a0f56d0d848e31eaf25706a4aff4da4f4ecfd5c2ec558f19d866b8aa28bd95a",
+    "scripts/fujii_capacity_sweep.py": "159a3f70faa6dd3901de51d873e0d0a2faddde00228e96d4ad5a8930df56eea1",
+    "scripts/fujii_chain.py": "061927345ec10264397a8aff20fcf6df489c58773d36272c6e3f0807cc005426",
+    "scripts/fujii_fig5_compare.py": "3359ad2406eee6349b1b17b4f78401dd8897500310915e6e65cc5059c285b808",
+    "scripts/fujii_middle.py": "16722d6356f40ffedccdd7cfafd26eff189c23a9bcc1d2b330b7cb6a61ef3a0f",
+    "scripts/fujii_reservoir_capacity.py": "52e3859d127248945877411b55595242a85b4f080a5271975b6d9a9caa4e939e",
+    "scripts/read_fujii_chain.py": "1f20d9c08dde4952c727d0923ef46d465dc26fab55e5df04a9c91e0f27448bb1",
+    "tests/test_fujii_chain.py": "ba2f39bce427cf04f885425d9bfd081a85bedfb7812e27527844f6a45a44502c"
+  }
+}

@@ -3900,6 +3900,72 @@
       "topic_ids": [
         "rydberg-control"
       ]
+    },
+    {
+      "id": "fujii-chain-comparison",
+      "path": "directions/control/FUJII_CHAIN_COMPARISON.md",
+      "title": "Fujii 与 Nakajima 图 6 的开链储备池",
+      "category": "implementation",
+      "summary": "以 20 个随机系统比较五自旋开链上两项容量随虚节点数的变化。",
+      "topic_ids": [
+        "quantum-machine-learning",
+        "reproduction-methods"
+      ]
+    },
+    {
+      "id": "cmda-drift-comparison",
+      "path": "directions/qec/CMDA_DRIFT_COMPARISON.md",
+      "title": "Varma 等表 1 的五种噪声漂移",
+      "category": "implementation",
+      "summary": "在固定的三轮量子纠错电路上，配对比较名义权重和已知每块真实噪声的 MWPM。",
+      "topic_ids": [
+        "neural-decoding",
+        "noise-qec"
+      ]
+    },
+    {
+      "id": "w-mixture-comparison",
+      "path": "directions/control/W_MIXTURE_COMPARISON.md",
+      "title": "Lougovski 等图 11、12 的完全可分混态",
+      "category": "implementation",
+      "summary": "在输出端损耗和逐投影归一条件下，推导完全可分混态的方差下界并在原图横坐标上仿真。",
+      "topic_ids": [
+        "kimble-lab",
+        "quantum-characterization",
+        "quantum-networks",
+        "reproduction-methods"
+      ]
+    },
+    {
+      "id": "snap-table-comparison",
+      "path": "directions/control/SNAP_TABLE_COMPARISON.md",
+      "title": "SNAP 表 1 两档参数量的微调",
+      "category": "implementation",
+      "summary": "固定两层隐藏层，穷举与表 1 参数量相同的层宽，训练 50 轮并做 10 轮物理微调。",
+      "topic_ids": [
+        "quantum-control"
+      ]
+    },
+    {
+      "id": "birnbaum-fort-comparison",
+      "path": "directions/control/BIRNBAUM_FORT_COMPARISON.md",
+      "title": "Birnbaum 等补充图 2 的同偏振光谱",
+      "category": "implementation",
+      "summary": "同时计入双折射和光阱位移，按原图黑虚线顶点核对关联与透射。",
+      "topic_ids": [
+        "kimble-lab",
+        "reproduction-methods"
+      ]
+    },
+    {
+      "id": "yan-bp-comparison",
+      "path": "directions/qec/YAN_BP_COMPARISON.md",
+      "title": "Yan 等表 18 的两种经典解码基线",
+      "category": "implementation",
+      "summary": "用固定版本的作者电路对同一批综合征进行 BP 与 BP+OSD 解码。",
+      "topic_ids": [
+        "neural-decoding"
+      ]
     }
   ],
   "search_goal_groups": [
@@ -6819,7 +6885,8 @@
         "w-state-comparison",
         "w-loss-bounds-comparison",
         "w-output-comparison",
-        "w-separable-comparison"
+        "w-separable-comparison",
+        "w-mixture-comparison"
       ],
       "relations": [
         {
@@ -6841,6 +6908,11 @@
           "catalog": "runs",
           "id": "control-w-separable",
           "reason": "在输出端单路损耗的假设下，分别计算完全可分及 1+3 分割的纯态与混态下界。"
+        },
+        {
+          "catalog": "runs",
+          "id": "control-w-mixture",
+          "reason": "在输出端损耗和逐投影归一条件下，推导完全可分混态的方差下界并在原图横坐标上仿真。"
         }
       ]
     },
@@ -6860,7 +6932,8 @@
         "fujii-middle-comparison",
         "fujii-delay-comparison",
         "fujii-narma-comparison",
-        "fujii-timer-comparison"
+        "fujii-timer-comparison",
+        "fujii-chain-comparison"
       ],
       "relations": [
         {
@@ -6892,6 +6965,11 @@
           "catalog": "runs",
           "id": "control-fujii-timer",
           "reason": "对照六比特储备池的四条计时曲线及四个总容量。"
+        },
+        {
+          "catalog": "runs",
+          "id": "control-fujii-chain",
+          "reason": "以 20 个随机系统比较五自旋开链上两项容量随虚节点数的变化。"
         }
       ]
     },
@@ -7253,7 +7331,9 @@
         "graphqec-band-comparison",
         "cmda-faults-comparison",
         "graphqec-neighbor-comparison",
-        "graphqec-tail-comparison"
+        "graphqec-tail-comparison",
+        "cmda-drift-comparison",
+        "yan-bp-comparison"
       ],
       "relations": [
         {
@@ -7390,6 +7470,16 @@
           "catalog": "runs",
           "id": "qec-graphqec-tail",
           "reason": "在作者配置内补齐三个单批噪声点，按逐次错误位数估计不确定性。"
+        },
+        {
+          "catalog": "runs",
+          "id": "qec-cmda-drift",
+          "reason": "在固定的三轮量子纠错电路上，配对比较名义权重和已知每块真实噪声的 MWPM。"
+        },
+        {
+          "catalog": "runs",
+          "id": "qec-yan-bp",
+          "reason": "用固定版本的作者电路对同一批综合征进行 BP 与 BP+OSD 解码。"
         }
       ]
     },
@@ -7463,7 +7553,8 @@
         "cat-strokes-comparison",
         "bbpssw-segments-comparison",
         "mek-continuum-comparison",
-        "dejmps-convergence-comparison"
+        "dejmps-convergence-comparison",
+        "cmda-drift-comparison"
       ],
       "relations": [
         {
@@ -7740,6 +7831,11 @@
           "catalog": "runs",
           "id": "qec-dejmps-convergence",
           "reason": "核对 Bell 分布在 A>1/2 时的收敛性，按首次达到误差 10⁻¹² 的轮数记录全部 442 个初态。"
+        },
+        {
+          "catalog": "runs",
+          "id": "qec-cmda-drift",
+          "reason": "在固定的三轮量子纠错电路上，配对比较名义权重和已知每块真实噪声的 MWPM。"
         }
       ]
     },
@@ -8347,7 +8443,8 @@
         "robust-response-comparison",
         "ghz-open-loop-comparison",
         "robust-ramsey-comparison",
-        "moon-random-comparison"
+        "moon-random-comparison",
+        "snap-table-comparison"
       ],
       "relations": [
         {
@@ -8504,6 +8601,11 @@
           "catalog": "runs",
           "id": "control-moon-random",
           "reason": "在同一套 AutoDot 三维演示配置下比较随机搜索与完整策略。"
+        },
+        {
+          "catalog": "runs",
+          "id": "control-snap-table",
+          "reason": "固定两层隐藏层，穷举与表 1 参数量相同的层宽，训练 50 轮并做 10 轮物理微调。"
         }
       ]
     },
@@ -8732,7 +8834,10 @@
         "fujii-timer-comparison",
         "w-separable-comparison",
         "boozer-recycling-comparison",
-        "moon-random-comparison"
+        "moon-random-comparison",
+        "fujii-chain-comparison",
+        "w-mixture-comparison",
+        "birnbaum-fort-comparison"
       ],
       "relations": [
         {
@@ -9304,6 +9409,21 @@
           "catalog": "runs",
           "id": "control-moon-random",
           "reason": "在同一套 AutoDot 三维演示配置下比较随机搜索与完整策略。"
+        },
+        {
+          "catalog": "runs",
+          "id": "control-fujii-chain",
+          "reason": "以 20 个随机系统比较五自旋开链上两项容量随虚节点数的变化。"
+        },
+        {
+          "catalog": "runs",
+          "id": "control-w-mixture",
+          "reason": "在输出端损耗和逐投影归一条件下，推导完全可分混态的方差下界并在原图横坐标上仿真。"
+        },
+        {
+          "catalog": "runs",
+          "id": "control-birnbaum-fort",
+          "reason": "同时计入双折射和光阱位移，按原图黑虚线顶点核对关联与透射。"
         }
       ]
     },
@@ -9876,7 +9996,9 @@
         "w-output-comparison",
         "birnbaum-zz-comparison",
         "w-separable-comparison",
-        "boozer-recycling-comparison"
+        "boozer-recycling-comparison",
+        "w-mixture-comparison",
+        "birnbaum-fort-comparison"
       ],
       "relations": [
         {
@@ -11725,6 +11847,16 @@
           "catalog": "runs",
           "id": "control-boozer-recycling",
           "reason": "按正文与图注分别改变衰减通道，对照图 12a、12b 的腔内平均光子数。"
+        },
+        {
+          "catalog": "runs",
+          "id": "control-w-mixture",
+          "reason": "在输出端损耗和逐投影归一条件下，推导完全可分混态的方差下界并在原图横坐标上仿真。"
+        },
+        {
+          "catalog": "runs",
+          "id": "control-birnbaum-fort",
+          "reason": "同时计入双折射和光阱位移，按原图黑虚线顶点核对关联与透射。"
         }
       ]
     },
@@ -11971,7 +12103,8 @@
         "cpf-joint-comparison",
         "neutral-phases-comparison",
         "w-output-comparison",
-        "w-separable-comparison"
+        "w-separable-comparison",
+        "w-mixture-comparison"
       ],
       "relations": [
         {
@@ -12248,6 +12381,11 @@
           "catalog": "runs",
           "id": "control-w-separable",
           "reason": "在输出端单路损耗的假设下，分别计算完全可分及 1+3 分割的纯态与混态下界。"
+        },
+        {
+          "catalog": "runs",
+          "id": "control-w-mixture",
+          "reason": "在输出端损耗和逐投影归一条件下，推导完全可分混态的方差下界并在原图横坐标上仿真。"
         }
       ]
     },
@@ -15912,7 +16050,8 @@
         "w-state-comparison",
         "w-loss-bounds-comparison",
         "w-output-comparison",
-        "w-separable-comparison"
+        "w-separable-comparison",
+        "w-mixture-comparison"
       ],
       "related_source_ids": [
         "kimble-author-feed"
@@ -17104,7 +17243,8 @@
         "kimble-fulltext-status",
         "birnbaum-ideal-comparison",
         "birnbaum-wings-comparison",
-        "birnbaum-zz-comparison"
+        "birnbaum-zz-comparison",
+        "birnbaum-fort-comparison"
       ],
       "related_source_ids": [
         "kimble-author-feed",
@@ -25031,7 +25171,8 @@
         "fujii-middle-comparison",
         "fujii-delay-comparison",
         "fujii-narma-comparison",
-        "fujii-timer-comparison"
+        "fujii-timer-comparison",
+        "fujii-chain-comparison"
       ],
       "reading_file": {
         "role": "main",

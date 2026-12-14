@@ -1,0 +1,371 @@
+{
+  "paper_reproduced": false,
+  "q": 0.1,
+  "tolerance": 0.02,
+  "arithmetic_guard": 1e-10,
+  "scope": "fully separable mixed states only; output eq30; four equivalent arms",
+  "source": "comparison.csv",
+  "source_sha256": "797ea65dfc6aedd6ff18ebfa70014e0ac8c49c6b27930e5a49f8ff8e678570d2",
+  "formulas": {
+    "11": "Delta >= max(0, 3(1-R)/4)",
+    "12": "Delta >= max(0, 3/4-(d+2 sqrt(3gR/8))^2)"
+  },
+  "constants": {
+    "11": {
+      "d": 0.0,
+      "g": 0.5
+    },
+    "12": {
+      "d": 0.07088723439378916,
+      "g": 0.5885537562735554
+    }
+  },
+  "simulations": {
+    "mixtures": 1000,
+    "seed": 20261215,
+    "networks": [
+      11,
+      12
+    ],
+    "q": 0.1,
+    "max_q_error": 4.163336342344337e-17,
+    "R_range": [
+      2.6378834939709535,
+      4.977844339655379
+    ],
+    "minimum_sample_slack": {
+      "11": 0.4705305053527081,
+      "12": 0.43033089221968107
+    },
+    "selection": "all samples; no fitting or optimisation",
+    "zero_q_component": "vacuum in every mixture; additional deterministic tests"
+  },
+  "grid": {
+    "seed": 20261216,
+    "rows": [
+      {
+        "R": 0.1,
+        "count": 128,
+        "max_constraint_error": 7.327471962526033e-15,
+        "minimum_slack": {
+          "11": 0.06638616784210216,
+          "12": 0.11773797153892562
+        }
+      },
+      {
+        "R": 0.2,
+        "count": 128,
+        "max_constraint_error": 2.0539125955565396e-15,
+        "minimum_slack": {
+          "11": 0.12875957315410247,
+          "12": 0.212985910672427
+        }
+      },
+      {
+        "R": 0.3,
+        "count": 128,
+        "max_constraint_error": 2.220446049250313e-15,
+        "minimum_slack": {
+          "11": 0.19791536960796563,
+          "12": 0.2904813162885764
+        }
+      },
+      {
+        "R": 0.4,
+        "count": 128,
+        "max_constraint_error": 7.105427357601002e-15,
+        "minimum_slack": {
+          "11": 0.2682414560920558,
+          "12": 0.40499122925953424
+        }
+      },
+      {
+        "R": 0.5,
+        "count": 128,
+        "max_constraint_error": 1.27675647831893e-15,
+        "minimum_slack": {
+          "11": 0.30578747637217246,
+          "12": 0.44458417747824086
+        }
+      },
+      {
+        "R": 0.6,
+        "count": 128,
+        "max_constraint_error": 4.440892098500626e-15,
+        "minimum_slack": {
+          "11": 0.3893646121018994,
+          "12": 0.5723904938399952
+        }
+      },
+      {
+        "R": 0.7,
+        "count": 128,
+        "max_constraint_error": 3.885780586188048e-15,
+        "minimum_slack": {
+          "11": 0.42141931080953965,
+          "12": 0.5901788781769818
+        }
+      },
+      {
+        "R": 0.8,
+        "count": 128,
+        "max_constraint_error": 2.1094237467877974e-15,
+        "minimum_slack": {
+          "11": 0.5202336469242821,
+          "12": 0.66820855478093
+        }
+      },
+      {
+        "R": 0.9,
+        "count": 128,
+        "max_constraint_error": 2.9976021664879227e-15,
+        "minimum_slack": {
+          "11": 0.6086775375998583,
+          "12": 0.6645629209266264
+        }
+      }
+    ]
+  },
+  "records": [
+    {
+      "figure": 11,
+      "R": 0.1,
+      "paper": 0.66715694,
+      "old_output_lower": 0.425,
+      "old_separable_lower": 0.5128291753873715,
+      "norm_lower": 0.6749999998999999,
+      "new_lower": 0.6749999998999999,
+      "gain": 0.16217082451262843,
+      "difference": 0.007843059899999894,
+      "strictly_excluded": false,
+      "status": "lower_bound_not_minimum"
+    },
+    {
+      "figure": 11,
+      "R": 0.2,
+      "paper": 0.58279015,
+      "old_output_lower": 0.3499999999999999,
+      "old_separable_lower": 0.4145898032750316,
+      "norm_lower": 0.5999999999,
+      "new_lower": 0.5999999999,
+      "gain": 0.18541019662496838,
+      "difference": 0.017209849899999963,
+      "strictly_excluded": false,
+      "status": "lower_bound_not_minimum"
+    },
+    {
+      "figure": 11,
+      "R": 0.3,
+      "paper": 0.49846491,
+      "old_output_lower": 0.2749999999999999,
+      "old_separable_lower": 0.33920808177112544,
+      "norm_lower": 0.5249999999,
+      "new_lower": 0.5249999999,
+      "gain": 0.18579191812887458,
+      "difference": 0.02653508990000003,
+      "strictly_excluded": true,
+      "status": "lower_bound_not_minimum"
+    },
+    {
+      "figure": 11,
+      "R": 0.4,
+      "paper": 0.41347471,
+      "old_output_lower": 0.19999999999999998,
+      "old_separable_lower": 0.2756583508747431,
+      "norm_lower": 0.4499999998999999,
+      "new_lower": 0.4499999998999999,
+      "gain": 0.17434164902525678,
+      "difference": 0.03652528989999987,
+      "strictly_excluded": true,
+      "status": "lower_bound_not_minimum"
+    },
+    {
+      "figure": 11,
+      "R": 0.5,
+      "paper": 0.32902621,
+      "old_output_lower": 0.12500000000000006,
+      "old_separable_lower": 0.2196699140100893,
+      "norm_lower": 0.37499999990000005,
+      "new_lower": 0.37499999990000005,
+      "gain": 0.15533008588991074,
+      "difference": 0.04597378990000006,
+      "strictly_excluded": true,
+      "status": "lower_bound_not_minimum"
+    },
+    {
+      "figure": 11,
+      "R": 0.6,
+      "paper": 0.24645271,
+      "old_output_lower": 0.05000000000000003,
+      "old_separable_lower": 0.16905249796888744,
+      "norm_lower": 0.2999999999,
+      "new_lower": 0.2999999999,
+      "gain": 0.13094750193111254,
+      "difference": 0.05354728989999999,
+      "strictly_excluded": true,
+      "status": "lower_bound_not_minimum"
+    },
+    {
+      "figure": 11,
+      "R": 0.7,
+      "paper": 0.1677307,
+      "old_output_lower": 0.0,
+      "old_separable_lower": 0.12250497999944333,
+      "norm_lower": 0.22499999990000008,
+      "new_lower": 0.22499999990000008,
+      "gain": 0.10249501990055675,
+      "difference": 0.05726929990000007,
+      "strictly_excluded": true,
+      "status": "lower_bound_not_minimum"
+    },
+    {
+      "figure": 11,
+      "R": 0.8,
+      "paper": 0.09598533,
+      "old_output_lower": 0.0,
+      "old_separable_lower": 0.07917960665006311,
+      "norm_lower": 0.1499999998999999,
+      "new_lower": 0.1499999998999999,
+      "gain": 0.07082039324993679,
+      "difference": 0.05401466989999991,
+      "strictly_excluded": true,
+      "status": "lower_bound_not_minimum"
+    },
+    {
+      "figure": 11,
+      "R": 0.9,
+      "paper": 0.03404712,
+      "old_output_lower": 0.0,
+      "old_separable_lower": 0.03848752636211467,
+      "norm_lower": 0.07499999989999996,
+      "new_lower": 0.07499999989999996,
+      "gain": 0.03651247353788529,
+      "difference": 0.04095287989999996,
+      "strictly_excluded": true,
+      "status": "lower_bound_not_minimum"
+    },
+    {
+      "figure": 12,
+      "R": 0.1,
+      "paper": 0.66973666,
+      "old_output_lower": 0.38597184215301894,
+      "old_separable_lower": 0.38597184215301894,
+      "norm_lower": 0.6145672456569587,
+      "new_lower": 0.6145672456569587,
+      "gain": 0.2285954035039398,
+      "difference": -0.055169414343041234,
+      "strictly_excluded": false,
+      "status": "lower_bound_not_minimum"
+    },
+    {
+      "figure": 12,
+      "R": 0.2,
+      "paper": 0.58493255,
+      "old_output_lower": 0.30240394753928784,
+      "old_separable_lower": 0.30240394753928784,
+      "norm_lower": 0.5088355639749605,
+      "new_lower": 0.5088355639749605,
+      "gain": 0.2064316164356727,
+      "difference": -0.07609698602503945,
+      "strictly_excluded": false,
+      "status": "lower_bound_not_minimum"
+    },
+    {
+      "figure": 12,
+      "R": 0.3,
+      "paper": 0.50025474,
+      "old_output_lower": 0.2249999999999999,
+      "old_separable_lower": 0.2249999999999999,
+      "norm_lower": 0.40716370485469294,
+      "new_lower": 0.40716370485469294,
+      "gain": 0.18216370485469305,
+      "difference": -0.09309103514530709,
+      "strictly_excluded": false,
+      "status": "lower_bound_not_minimum"
+    },
+    {
+      "figure": 12,
+      "R": 0.4,
+      "paper": 0.41592262,
+      "old_output_lower": 0.15225576957218423,
+      "old_separable_lower": 0.15225576957218423,
+      "norm_lower": 0.3075933645318508,
+      "new_lower": 0.3075933645318508,
+      "gain": 0.1553375949596666,
+      "difference": -0.1083292554681492,
+      "strictly_excluded": false,
+      "status": "lower_bound_not_minimum"
+    },
+    {
+      "figure": 12,
+      "R": 0.5,
+      "paper": 0.33196772,
+      "old_output_lower": 0.08441578015096483,
+      "old_separable_lower": 0.08441578015096483,
+      "norm_lower": 0.2093660105303834,
+      "new_lower": 0.2093660105303834,
+      "gain": 0.12495023037941856,
+      "difference": -0.12260170946961663,
+      "strictly_excluded": false,
+      "status": "lower_bound_not_minimum"
+    },
+    {
+      "figure": 12,
+      "R": 0.6,
+      "paper": 0.24977653,
+      "old_output_lower": 0.024150376886801366,
+      "old_separable_lower": 0.024150376886801366,
+      "norm_lower": 0.11209262121636877,
+      "new_lower": 0.11209262121636877,
+      "gain": 0.0879422443295674,
+      "difference": -0.13768390878363124,
+      "strictly_excluded": false,
+      "status": "lower_bound_not_minimum"
+    },
+    {
+      "figure": 12,
+      "R": 0.7,
+      "paper": 0.17085069,
+      "old_output_lower": 0.0,
+      "old_separable_lower": 0.0,
+      "norm_lower": 0.01554209989516365,
+      "new_lower": 0.01554209989516365,
+      "gain": 0.01554209989516365,
+      "difference": -0.15530859010483636,
+      "strictly_excluded": false,
+      "status": "lower_bound_not_minimum"
+    },
+    {
+      "figure": 12,
+      "R": 0.8,
+      "paper": 0.0976121,
+      "old_output_lower": 0.0,
+      "old_separable_lower": 0.0,
+      "norm_lower": 0.0,
+      "new_lower": 0.0,
+      "gain": 0.0,
+      "difference": -0.0976121,
+      "strictly_excluded": false,
+      "status": "lower_bound_not_minimum"
+    },
+    {
+      "figure": 12,
+      "R": 0.9,
+      "paper": 0.03253976,
+      "old_output_lower": 0.0,
+      "old_separable_lower": 0.0,
+      "norm_lower": 0.0,
+      "new_lower": 0.0,
+      "gain": 0.0,
+      "difference": -0.03253976,
+      "strictly_excluded": false,
+      "status": "lower_bound_not_minimum"
+    }
+  ],
+  "excluded": 7,
+  "limitations": [
+    "Bounds are not minima; tests do not prove bounds.",
+    "Archived readings and code-search record reused.",
+    "No training; no fitted parameters; no hardware claim."
+  ]
+}

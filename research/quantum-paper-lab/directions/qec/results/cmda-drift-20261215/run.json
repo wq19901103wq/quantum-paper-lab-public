@@ -1,0 +1,51 @@
+{
+  "experiment": {
+    "id": "qec-cmda-drift",
+    "direction": "qec",
+    "script": "scripts/cmda_drift.py"
+  },
+  "status": "passed",
+  "paper_reproduced": false,
+  "exit_code": 0,
+  "elapsed_seconds": 1.618,
+  "command": [
+    "python3",
+    "-B",
+    "scripts/cmda_drift.py",
+    "--output",
+    "results/cmda-drift-replay/metrics.json"
+  ],
+  "additional_commands": [
+    [
+      "python3",
+      "-B",
+      "scripts/cmda_oracle.py",
+      "results/cmda-drift-replay"
+    ]
+  ],
+  "timestamp_utc": "2026-12-14T23:42:38Z",
+  "environment": {
+    "python": "3.11.15",
+    "machine": "arm64",
+    "packages": {
+      "stim": "1.16.0",
+      "pymatching": "2.4.0",
+      "numpy": "1.26.4"
+    },
+    "OPENBLAS_NUM_THREADS": "1",
+    "VECLIB_MAXIMUM_THREADS": "1",
+    "OMP_NUM_THREADS": "1",
+    "MKL_NUM_THREADS": "1"
+  },
+  "sha256": {
+    "results/adaptive-rl-stationary-20261102/circuit.stim": "2f70df1551a07f9b76e514dfa478b40d44ee5a2e85311fe0292c7321af2fca4a",
+    "results/cmda-drift-20261215/comparison.csv": "faede8f75d4d2a2bdd4e2429a6b4a0e449c8b8f506d7f571ab8a79e5ae5e656b",
+    "results/cmda-drift-20261215/metrics.json": "0ea70b8a43d237c59b8f6c354c731614f0419ccc48b60cb287ab289c9837391c",
+    "results/cmda-drift-20261215/oracle.json": "477ddec2d012bb653dd5d385960db647135a4884003d3f3347222766e76b17b5",
+    "results/cmda-drift-20261215/protocol.md": "f70bcd95684f350844547ca73a67b4bc80a7e678e7412203e445e5ae191bacb8",
+    "scripts/cmda_drift.py": "5536755861072feab5fac15a505931c0411e6d577deb17f215957c7df429b242",
+    "scripts/cmda_oracle.py": "b170d1172f3ae902b4e55932ac7114e897b3e3c778b79f213503c85d1aa8dc0e",
+    "tests/test_cmda_drift.py": "033fddf76081b66addce16fcc57e315a27e317f353b2c989a08c908c7f9d099f"
+  },
+  "oracle_elapsed_seconds": 3.033
+}
