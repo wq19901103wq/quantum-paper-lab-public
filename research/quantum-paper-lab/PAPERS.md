@@ -1,6 +1,6 @@
 # 逐篇实现清单
 
-共 52 篇，183 项运行记录（含本地模拟与分析）；完整复现 2 篇。
+共 52 篇，184 项运行记录（含本地模拟与分析）；完整复现 2 篇。
 
 查跨方向的论文、方法和原文，可打开 [AI × 量子计算逐篇书目](docs/AI_QUANTUM_PAPERS.md)。本表按实现登记统计。
 
@@ -12,7 +12,7 @@
 | --- | ---: | --- |
 | [原子重排](directions/rearrangement/PAPERS.md) | 10 | 30 项运行记录；完整复现 0 篇 |
 | [成像、光镊生成与读出](directions/imaging-readout/PAPERS.md) | 7 | 30 项运行记录；完整复现 0 篇 |
-| [实验控制与自动优化](directions/control/PAPERS.md) | 18 | 64 项运行记录；完整复现 0 篇 |
+| [实验控制与自动优化](directions/control/PAPERS.md) | 18 | 65 项运行记录；完整复现 0 篇 |
 | [纠错与神经解码](directions/qec/PAPERS.md) | 15 | 55 项运行记录；完整复现 2 篇 |
 | [编译与调度](directions/compilation/PAPERS.md) | 2 | 4 项运行记录；完整复现 0 篇 |
 
@@ -209,4 +209,5 @@
 - [Deutsch 等的纠缠提纯吸引域](directions/qec/results/dejmps-basin-20261214/metrics.json)：A > 1/2 的 22,100 组百分比初值全部在 19 轮内收敛到指定精度。其中 8,006 组的 A 曾下降。 限制：有限网格不能证明连续区域上的结论，原文没有给出抽样与停止精度。
 - [Fujii 与 Nakajima 图 5 中栏的记忆容量](directions/control/results/fujii-middle-20261214/metrics.json)：短时记忆达标 54/66 点，奇偶校验达标 14/66 点。仅 V = 5 的短时记忆整线达标。 限制：缺少作者逐实例数据，热图数值由颜色反推。同条件下中栏和右栏的读数有差异。
 - [Cirac 等图 3 的有损腔间传输](directions/control/results/cirac-loss-1997-20261214/metrics.json)：按正文损耗演化，接收概率仅 3/150 点落在原图半线宽内。 限制：原文未写明图 3 的保真度定义。改变损耗约定的对照只用于诊断。
-- [Zhang 等连续变量传态的输出保真度](directions/control/results/zhang-teleport-2003-20261214/metrics.json)：给定压缩和反压缩量，Bob 输出保真度 0.686184、噪声 2.82094 dB 均与第 IV D 节一致。 限制：未重建由探测读数反推压缩量的全部步骤。相位涨落和泵浦功率扫描尚未完成。
+- [Zhang 等连续变量传态的输出保真度](directions/control/results/zhang-teleport-2003-20261214/metrics.json)：给定压缩和反压缩量，Bob 输出保真度 0.686184、噪声 2.82094 dB 均与第 IV D 节一致。 限制：该项直接采用论文给出的压缩量，只计算固定输入下的预测和初步取点。
+- [Zhang 等连续变量传态图 2–5 的噪声与保真度](directions/control/results/zhang-curves-20261214/metrics.json)：图 2–5 首轮有 13/15 条理论曲线全线落在半线宽内。理想探测时保留正文的 99% 功率反射率，全部 7,111 个顶点通过。 限制：压缩量回推的传递函数未明列。泵浦功率扫描、频率相关通道增益和 EOM 串扰尚未完成。

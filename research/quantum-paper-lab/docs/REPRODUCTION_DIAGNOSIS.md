@@ -491,3 +491,9 @@ python -m unittest discover -s "$I/tests" -p test_ensemble_replay.py
 [Fujii 与 Nakajima 图 5 中栏](../directions/control/FUJII_MIDDLE_COMPARISON.md)的每张热图有 5,000 个插值色块，只有 66 个网格结点。反推结点时留出等高线独立核对，再看其他分图的重合参数。删去零延迟项会让一条奇偶校验曲线的均方根误差从 1.032 降到 0.149，但改变了求和范围，主结果仍保留原端点。
 
 [Cirac 等图 3](../directions/control/CIRAC_LOSS_COMPARISON.md)仅 3/150 点吻合。先独立积分各通道的概率流，再延长演化时间，排除了概率不守恒和积分窗口过短。更换观测量和损耗约定后，两种不同计算都能覆盖全部点。仅凭图形无法判别作者采用的定义，保留原条件下的偏差。
+
+### 图注中的理想条件覆盖哪些器件
+
+[Zhang 等图 2–5](../directions/control/ZHANG_TELEPORT_COMPARISON.md)的初步取点都在人工读图容差内。改用原图折线后，两条理想曲线随压缩量增大出现相反方向的系统偏差。首轮把理想探测扩展到了 Bob 的分束镜。只将该器件恢复为正文的 99% 功率反射率，两条线从 471/1,202 点提高到 1,202/1,202 点。遇到多个器件串联时，应先列出图注明确设为理想的器件，再查其余器件的正文参数。保留[两种条件的全部差值](../directions/control/results/zhang-curves-20261214/comparison.csv)。
+
+同文第 IV D 节从实测值回推压缩量，单看保真度会接受两种损耗模型。再看原文同时给出的噪声和两项压缩量，只有加入 EPR 模式重叠的一组全部吻合。作者未列出完整传递函数，这个解释仍有不确定性。[回推结果](../directions/control/results/zhang-curves-20261214/metrics.json)

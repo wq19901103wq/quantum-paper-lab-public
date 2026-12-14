@@ -1,11 +1,11 @@
 # 实验控制与自动优化：逐篇实现状态
 
-64 项运行记录；完整复现 0 篇。共享基线运行不代表论文方法已实现。
+65 项运行记录；完整复现 0 篇。共享基线运行不代表论文方法已实现。
 
 ![实验控制与自动优化的论文任务与评测路径](figures/papers.svg)
 
 由总仓库 scripts/render_catalog.py 生成；修改 catalog/papers.json 后重新生成。
-清单 SHA256：`a714a4a79c3970e9988b45a34ea3df8335fc185a609e27b52cdc504c14106c03`
+清单 SHA256：`3ec3c45060011f0b2a299bee4766f0d9cb83b2816f6f1e4af98ed17b06caaf83`
 
 ## Reinforcement learning in cold atom experiments
 
@@ -615,24 +615,25 @@
 
 平台：光学连续变量、相干输入与双模压缩。材料：正文摘录。收录：参考库。角色：method。
 
-当前状态：**参考实现已运行**。给定压缩和反压缩量，Bob 输出保真度 0.686184、噪声 2.82094 dB 均与第 IV D 节一致。
+当前状态：**参考实现已运行**。给定压缩和反压缩量，Bob 输出保真度 0.686184、噪声 2.82094 dB 均与第 IV D 节一致。图 2–5 首轮有 13/15 条理论曲线全线落在半线宽内。理想探测时保留正文的 99% 功率反射率，全部 7,111 个顶点通过。
 
 运行记录：
 
-- [Zhang 等连续变量传态的输出保真度](results/zhang-teleport-2003-20261214/metrics.json)：给定压缩和反压缩量，Bob 输出保真度 0.686184、噪声 2.82094 dB 均与第 IV D 节一致。 限制：未重建由探测读数反推压缩量的全部步骤。相位涨落和泵浦功率扫描尚未完成。
+- [Zhang 等连续变量传态的输出保真度](results/zhang-teleport-2003-20261214/metrics.json)：给定压缩和反压缩量，Bob 输出保真度 0.686184、噪声 2.82094 dB 均与第 IV D 节一致。 限制：该项直接采用论文给出的压缩量，只计算固定输入下的预测和初步取点。
+- [Zhang 等连续变量传态图 2–5 的噪声与保真度](results/zhang-curves-20261214/metrics.json)：图 2–5 首轮有 13/15 条理论曲线全线落在半线宽内。理想探测时保留正文的 99% 功率反射率，全部 7,111 个顶点通过。 限制：压缩量回推的传递函数未明列。泵浦功率扫描、频率相关通道增益和 EOM 串扰尚未完成。
 
 可复用源码：
 
 - 现有材料中尚未确认对应源码；下列工具建议仍需选定版本和验证，不表示作者提供了实现。
 
-可实现部分：从光学参数计算单位增益下的方差和保真度，分别比较 Bob 输出与 Victor 探测结果。
+可实现部分：从光学参数计算单位增益下的方差和保真度，分别比较 Bob 输出与 Victor 探测结果。对照图 2–5 的压缩量、光学可见度及相位涨落曲线，比较第 IV D 节两种压缩量回推方法。
 
-缺少的条件：未重建由探测读数反推压缩量的全部步骤。相位涨落和泵浦功率扫描尚未完成。
+缺少的条件：压缩量回推的传递函数未明列。泵浦功率扫描、频率相关通道增益和 EOM 串扰尚未完成。
 
 比较方式与限制：原文经典基线为无纠缠传态。分开报告理论预测和实验汇总值的换算。
 
 来源与版本：
 
-- [Physical Review A 67, 033802 (2003)](https://authors.library.caltech.edu/records/bvfk2-97t92)：第 12 页，输出噪声和保真度
-- [arXiv:quant-ph/0207076v1，2002-07-11](https://arxiv.org/pdf/quant-ph/0207076v1)：第 II A、IV D 节，图 2–4
-- [arXiv v1 源包](https://arxiv.org/src/quant-ph/0207076v1)：QToflightbeams.tex
+- [Physical Review A 67, 033802 (2003)](https://authors.library.caltech.edu/records/bvfk2-97t92)：正式版第 3–5 页图 2–5、第 12 页输出噪声和保真度
+- [arXiv:quant-ph/0207076v1，2002-07-11](https://arxiv.org/pdf/quant-ph/0207076v1)：第 II A、II B、IV D 节，图 2–5
+- [arXiv v1 源包](https://arxiv.org/src/quant-ph/0207076v1)：QToflightbeams.tex 及图 2–5 的 EPS 文件

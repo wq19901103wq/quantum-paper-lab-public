@@ -12,7 +12,7 @@
 
 ## 仿真复现进展
 
-五个方向共登记 [52 篇论文](research/quantum-paper-lab/PAPERS.md)，包括上方专题书目以外的工作。按论文的模型、方法、基线、训练预算和结果选取规则，**2 篇达到整篇仿真标准**。其余 50 篇中，23 篇运行了参考实现，16 篇跑通了作者工程的一部分，5 篇跑通了配套基线，4 篇还缺实现条件，2 篇是背景或综述。单图和单项指标单独列出，公开实验数据的离线重算另列。可查阅 [183 条运行记录](research/quantum-paper-lab/catalog/runs.json)、[复算示例](research/quantum-paper-lab/docs/REPRODUCTION_DIAGNOSIS.md)和[外部依赖说明](SYNC_SCOPE.md)。
+五个方向共登记 [52 篇论文](research/quantum-paper-lab/PAPERS.md)，包括上方专题书目以外的工作。按论文的模型、方法、基线、训练预算和结果选取规则，**2 篇达到整篇仿真标准**。其余 50 篇中，23 篇运行了参考实现，16 篇跑通了作者工程的一部分，5 篇跑通了配套基线，4 篇还缺实现条件，2 篇是背景或综述。单图和单项指标单独列出，公开实验数据的离线重算另列。可查阅 [184 条运行记录](research/quantum-paper-lab/catalog/runs.json)、[复算示例](research/quantum-paper-lab/docs/REPRODUCTION_DIAGNOSIS.md)和[外部依赖说明](SYNC_SCOPE.md)。
 
 ### 整篇仿真达标
 
@@ -29,7 +29,7 @@
 | 论文与对照报告 | 复现到哪一步 |
 | --- | --- |
 | [Meier、Eastin 与 Knill，四比特码蒸馏](research/quantum-paper-lab/directions/qec/MEK_COMPARISON.md) | 图 5、6 的 1,638 个点和图 7 所列方案的成本、切换点均吻合。表 I 有 3 行超差。枚举 63 种顺序后，发现 6 段目标错误率可用更低成本达到。 |
-| [Zhang 等，连续变量传态，第 IV D 节](research/quantum-paper-lab/directions/control/ZHANG_TELEPORT_COMPARISON.md) | 按论文给定的压缩量计算，Bob 输出保真度为 0.68618，噪声为 2.82094 dB，按原文精度分别为 0.69 和 2.82 dB。相位涨落和功率扫描尚未完成。 |
+| [Zhang 等，连续变量传态，图 2–5 和第 IV D 节](research/quantum-paper-lab/directions/control/ZHANG_TELEPORT_COMPARISON.md) | 按论文给定的压缩量计算，Bob 输出保真度为 0.68618，噪声为 2.82094 dB，按原文精度分别为 0.69 和 2.82 dB。图 2–5 首轮 13/15 条理论曲线全线达标。按正文保留 99/1 分束镜后，另两条也全部达标，共 7,111 个点。泵浦功率扫描待完成。 |
 | [Deutsch 等，纠缠提纯，图 1、2](research/quantum-paper-lab/directions/qec/DEJMPS_COMPARISON.md) | 两幅图的 132 个点全部达标。初始保真度为 0.55 时，十轮后达到 0.999835，每百万对输入平均留下 30.38 对。另对初始保真度高于 1/2 的 22,100 组网格点仿真，均在 19 轮内收敛到距 1 不超过 10⁻¹²。正文中“约千倍”的比较缺少停止条件，暂未确认。 |
 | [Bennett 等，纠缠纯化，式 (7)–(10)](research/quantum-paper-lab/directions/qec/BBPSSW_COMPARISON.md) | 101 个采样点的公式均吻合。图 1 的 114 个顶点中有 113 个落在半线宽内，改进递推曲线的左端点超差。 |
 | [AtomMovr 双物种原子重排，图 5c](research/quantum-paper-lab/directions/rearrangement/ATOMMOVR_FIG5C_COMPARISON.md) | 在 4 至 144 个目标位点的六种规模上，InsideOut 各成功 1,000/1,000 次，与作者结果一致。并行匈牙利基线最多相差 3.2 个百分点。 |

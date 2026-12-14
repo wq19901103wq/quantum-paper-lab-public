@@ -2,7 +2,7 @@
 
 ## 从原图和公式核对仿真
 
-- [Zhang 等的连续变量传态](ZHANG_TELEPORT_COMPARISON.md)给出了 Bob 输出的两个预测。保真度和噪声都与正文一致，换到 Victor 的实际探测端后数值会改变。
+- [Zhang 等的连续变量传态](ZHANG_TELEPORT_COMPARISON.md)对照了图 2–5 的 15 条理论曲线。区分理想探测与 99/1 分束镜后，两条偏离原图的曲线也全部吻合。第 IV D 节的保真度与噪声同时符合正文预测。
 - [Fujii 与 Nakajima 图 5 中栏](FUJII_MIDDLE_COMPARISON.md)按 20 个实例的均值比较短时记忆和奇偶校验容量。12 条曲线中有 1 条整线达标。
 - [Cirac 等图 3](CIRAC_LOSS_COMPARISON.md)按正文损耗计算的接收概率偏离原图。报告分别检查了观测量、损耗约定和积分窗口。
 

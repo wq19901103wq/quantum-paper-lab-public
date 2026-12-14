@@ -1988,9 +1988,19 @@
       "direction": "control",
       "title": "Zhang 等连续变量传态的输出保真度",
       "summary": "给定压缩和反压缩量，Bob 输出保真度 0.686184、噪声 2.82094 dB 均与第 IV D 节一致。",
-      "limitations": "未重建由探测读数反推压缩量的全部步骤。相位涨落和泵浦功率扫描尚未完成。",
+      "limitations": "该项直接采用论文给出的压缩量，只计算固定输入下的预测和初步取点。",
       "metrics_path": "directions/control/results/zhang-teleport-2003-20261214/metrics.json",
       "run_path": "directions/control/results/zhang-teleport-2003-20261214/run.json",
+      "paper_reproduced": false
+    },
+    {
+      "id": "control-zhang-curves",
+      "direction": "control",
+      "title": "Zhang 等连续变量传态图 2–5 的噪声与保真度",
+      "summary": "图 2–5 首轮有 13/15 条理论曲线全线落在半线宽内。理想探测时保留正文的 99% 功率反射率，全部 7,111 个顶点通过。",
+      "limitations": "压缩量回推的传递函数未明列。泵浦功率扫描、频率相关通道增益和 EOM 串扰尚未完成。",
+      "metrics_path": "directions/control/results/zhang-curves-20261214/metrics.json",
+      "run_path": "directions/control/results/zhang-curves-20261214/run.json",
       "paper_reproduced": false
     }
   ]
