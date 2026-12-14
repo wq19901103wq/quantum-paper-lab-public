@@ -2867,7 +2867,7 @@
       "path": "directions/qec/CAT_CAPACITY_COMPARISON.md",
       "title": "DiVincenzo、Shor 与 Smolin 的猫码阈值",
       "category": "implementation",
-      "summary": "保留内层综合征，计算可达率与零率阈值，核对表 I、注 [36]、图 8 和图 9。",
+      "summary": "保留内层综合征，计算可达率与零率阈值，核对表 I、注 [36]、图 8 和图 9。按相同的信道和输入比较短稳定子码的阈值、条件熵和每比特传输率，并从物理错误复算注 [36]。",
       "topic_ids": [
         "noise-qec",
         "reproduction-methods"
@@ -6502,6 +6502,11 @@
           "catalog": "runs",
           "id": "qec-cat-capacity",
           "reason": "保留内层综合征，计算可达率与零率阈值，核对表 I、注 [36]、图 8 和图 9。"
+        },
+        {
+          "catalog": "runs",
+          "id": "qec-cat-search",
+          "reason": "按相同的信道和输入比较短稳定子码的阈值、条件熵和每比特传输率，并从物理错误复算注 [36]。"
         }
       ]
     },
@@ -7492,6 +7497,11 @@
           "catalog": "runs",
           "id": "control-zhang-pump",
           "reason": "用图 7 的损耗估算图 8、10，按式 (4) 对照图 15，并由图 10 和图 18 回推图 19。"
+        },
+        {
+          "catalog": "runs",
+          "id": "qec-cat-search",
+          "reason": "按相同的信道和输入比较短稳定子码的阈值、条件熵和每比特传输率，并从物理错误复算注 [36]。"
         }
       ]
     },
@@ -23460,7 +23470,7 @@
         "John A. Smolin"
       ],
       "url": "https://arxiv.org/abs/quant-ph/9706061",
-      "read_scope": "选读第 17–19、24、25、30、31 页，式 (38)–(43)、表 I、图 8、9 和注 [36]，对照同版源包。",
+      "read_scope": "选读第 17–20、24、25、30、31 页，式 (38)–(43)、短码随机搜索、表 I、图 8、9 和注 [36]，对照同版源包。",
       "paper_id": "arxiv:quant-ph/9706061",
       "document_ids": [
         "cat-capacity-comparison"

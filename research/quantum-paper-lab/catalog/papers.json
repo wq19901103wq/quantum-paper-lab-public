@@ -4435,8 +4435,8 @@
       "paper_reproduced": false,
       "code": [],
       "author_code_status": "not_confirmed",
-      "reusable_part": "保留内层综合征，计算可达率与零率阈值，核对表 I、注 [36]、图 8 和图 9。",
-      "missing_conditions": "注 [36] 内 3 外 5 的阈值超差。图 8 有 245/1,259 点在半线宽外。",
+      "reusable_part": "保留内层综合征，计算可达率与零率阈值，核对表 I、注 [36]、图 8 和图 9。按相同的信道和输入比较短稳定子码的阈值、条件熵和每比特传输率，并从物理错误复算注 [36]。",
+      "missing_conditions": "注 [36] 内 3 外 5 的阈值超差。图 8 有 245/1,259 点在半线宽外。原文未列搜索分布、预算、种子和取点。",
       "comparison_notes": "以直接 hashing 为基线。报告可达率下界，分开比较临界保真度和固定输入保真度下的传输率。",
       "sources": [
         {
@@ -4444,7 +4444,7 @@
           "type": "preprint",
           "url": "https://arxiv.org/pdf/quant-ph/9706061v3",
           "version": "arXiv:quant-ph/9706061v3，1998-11-03",
-          "location": "第 17–19、24、25、30、31 页，式 (38)–(43)、表 I、图 8、9 和注 [36]"
+          "location": "第 17–20、24、25、30、31 页，式 (38)–(43)、短码随机搜索、表 I、图 8、9 和注 [36]"
         },
         {
           "id": "arxiv-source:quant-ph/9706061",
@@ -4458,9 +4458,10 @@
         "cat-capacity-comparison"
       ],
       "experiments": [
-        "qec-cat-capacity"
+        "qec-cat-capacity",
+        "qec-cat-search"
       ],
-      "implementation_summary": "表 I 的 15 行和图 9 的 43 项全部吻合，内 5 外 5 阈值为 0.809438577。"
+      "implementation_summary": "表 I 的 15 行和图 9 的 43 项全部吻合，内 5 外 5 阈值为 0.809438577。五比特以内穷举所得最低阈值为 0.809643912，来自五比特猫码。本地随机抽样命中 56 组中的 55 组，漏掉最低阈值组。"
     },
     {
       "id": "arxiv:quant-ph/0702139",
