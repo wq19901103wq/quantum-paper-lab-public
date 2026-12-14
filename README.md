@@ -1,18 +1,69 @@
 # Quantum Paper Lab · AI × 量子计算知识库
 
+[已复现的论文与图表](#仿真复现进展) · [公开数据的离线重算](#公开数据的离线重算) · [图 5c 的规模效应](#图-5c-的规模效应) · [论文算法源码](#论文算法源码)
+
 从一个具体问题开始读。相机拍到亮点，怎样知道哪些原子要搬？量子电路怎样从样本学习分类？一颗光子又怎样把信息送到远处的原子？
 
 ![三条阅读路线分别追踪测量记录怎样变成控制动作、经典样本怎样经过量子电路得到预测，以及原子态怎样借光子传到远端。](research/quantum-paper-lab/docs/assets/research-reading-map.svg)
 
 [看五个实验方向怎样衔接](research/quantum-paper-lab/docs/RESEARCH_MAP.md) · [看量子机器学习论文](research/quantum-paper-lab/docs/AI_QUANTUM_PAPERS.md#量子机器学习) · [沿 Kimble 时间线读光与原子](research/quantum-paper-lab/docs/KIMBLE_VISUAL_GUIDE.md)
 
-**找论文**可[按自己的问题找原文、章节和代码](research/quantum-paper-lab/docs/AI_QUANTUM_PAPERS.md#按问题找材料)。133 篇交叉书目中，102 篇直接研究 AI 与量子问题，31 篇提供背景。**找代码**可从下表直接打开 Python 文件。书目中有 38 篇进入实现登记，登记表逐项说明已运行部分和仍缺的条件。[逐篇书目](research/quantum-paper-lab/docs/AI_QUANTUM_PAPERS.md) · [实现登记](research/quantum-paper-lab/PAPERS.md) · [完整文档导航](research/quantum-paper-lab/docs/README.md)
+**找论文**可[按自己的问题找原文、章节和代码](research/quantum-paper-lab/docs/AI_QUANTUM_PAPERS.md#按问题找材料)。133 篇交叉书目中，102 篇直接研究 AI 与量子问题，31 篇提供背景。其中 38 篇进入实现登记。[逐篇书目](research/quantum-paper-lab/docs/AI_QUANTUM_PAPERS.md) · [完整文档导航](research/quantum-paper-lab/docs/README.md)
 
 ## 仿真复现进展
 
-五个方向共登记 47 篇论文、175 条运行记录。实现登记与上方专题书目的范围不同。按论文整体判定，[Bravyi–Kitaev 魔态蒸馏](research/quantum-paper-lab/directions/qec/BRAVYI_KITAEV_COMPARISON.md)已达标。其余工作按图表和单项仿真分别记录，见[复算示例](research/quantum-paper-lab/docs/REPRODUCTION_DIAGNOSIS.md)。
+五个方向共登记 [47 篇论文](research/quantum-paper-lab/PAPERS.md)，包括上方专题书目以外的工作。按论文的模型、方法、基线、训练预算和结果选取规则，**1 篇达到整篇仿真标准**。其余成果按实际复现的图表、指标或基线列出。可查阅 [175 条运行记录](research/quantum-paper-lab/catalog/runs.json)、[复算示例](research/quantum-paper-lab/docs/REPRODUCTION_DIAGNOSIS.md)和[外部依赖说明](SYNC_SCOPE.md)。
 
-[强化学习控制量子纠错图 5c](research/quantum-paper-lab/directions/qec/SIVAK_EMBEDDED_COMPARISON.md)仍为部分复现。码距由 13 增至 15 时，整码学习速度按论文式（8）从原图重算约下降 5.54%，本地下降 2.64%。在直接更新条件一致的 467 对门上，局部超额错误率的衰减速度只相差约 0.35%。[从保存的计数和门率复算](SYNC_SCOPE.md#图-5c-的局部条件对照)无需重新训练。
+### 整篇仿真达标
+
+**[Bravyi–Kitaev 魔态蒸馏，图 2、3](research/quantum-paper-lab/directions/qec/BRAVYI_KITAEV_COMPARISON.md)**。在理想 Clifford 操作和独立输入下，两套主协议的输入错误率阈值分别为 **17.2673%（五进一）** 和 **14.1480%（十五进一）**。同样从 15% 的错误率出发，蒸馏成功后，前者降至 13.17%，后者升至 16.75%。两套协议制备不同的目标态，各自与未经蒸馏的输入比较。
+
+[原图与仿真曲线](research/quantum-paper-lab/directions/qec/results/bravyi-kitaev-20261213/curves.png) · [仿真代码](research/quantum-paper-lab/directions/qec/scripts/bravyi_kitaev.py) · [逐点差值](research/quantum-paper-lab/directions/qec/results/bravyi-kitaev-20261213/comparison.csv)
+
+### 已复现的图表和单项结果
+
+| 论文与对照报告 | 复现到哪一步 |
+| --- | --- |
+| [AtomMovr 双物种原子重排，图 5c](research/quantum-paper-lab/directions/rearrangement/ATOMMOVR_FIG5C_COMPARISON.md) | 在 4 至 144 个目标位点的六种规模上，InsideOut 各成功 1,000/1,000 次，与作者结果一致。并行匈牙利基线最多相差 3.2 个百分点。 |
+| [Peters 等，单原子冷却](research/quantum-paper-lab/directions/control/CAVITY_COMPARISON.md) | 初版图 6 的能量和温度标定共 101 点吻合。修订版图 4 的微分反馈、Kalman 滤波和粒子滤波均从头调参并达标。SAC 重训的 12 个柱值达标，仿射策略曲线仍有 3 点超差。 |
+| [Anteneh 等，光学参数估计，图 6、11](research/quantum-paper-lab/directions/imaging-readout/ENSEMBLE_COMPARISON.md) | 在图 6 的全部 40 个测试点上，对抗训练的集成模型误差都低于普通单网络，平均降幅为 30.66%，原图约为 29.54%。图 11 中 CNN 的平均归一化均方根误差为 1.31707，原图约为 1.31808。 |
+| Zen 等，容错态制备，图 6c、6d 和 13b | 用论文给出的电路仿真接受率和条件逻辑错误率。图 6 中，[五比特码的 94 个可读点](research/quantum-paper-lab/directions/qec/ZEN_FIVE_VERIFICATION_COMPARISON.md)和[七比特码的 100 个点](research/quantum-paper-lab/directions/qec/ZEN_STEANE_VERIFICATION_COMPARISON.md)均达标。[图 13b](research/quantum-paper-lab/directions/qec/ZEN_DISTANCE5_COMPARISON.md) 的 52 个可读点及六条曲线的低噪声阶数均吻合。 |
+| Zen 等，全连接与网格布局，图 21a、21b | [五比特码](research/quantum-paper-lab/directions/qec/ZEN_FIVE_CONNECTIVITY_COMPARISON.md)的 75 个和[七比特码](research/quantum-paper-lab/directions/qec/ZEN_STEANE_CONNECTIVITY_COMPARISON.md)的 54 个可读点均在预定误差内。七比特码在低噪声下的布局优劣排序仍与原图相反。 |
+| Lahiri 与 Marquardt，容错电路，第一版表 I–III | [逻辑零态制备](research/quantum-paper-lab/directions/qec/LAHIRI_STATE_PREPARATION_COMPARISON.md)的四条基线达标。[立方码逻辑 H 门](research/quantum-paper-lab/directions/qec/LAHIRI_CUBE_HADAMARD_COMPARISON.md)的 21 项和[双向码转换](research/quantum-paper-lab/directions/qec/LAHIRI_CODE_SWITCH_COMPARISON.md)的 14 项数值均吻合。验证的是已给出的电路，尚未从头复现语言模型搜索。 |
+| [Colmenarez 等，表面码编码，表 1](research/quantum-paper-lab/directions/qec/COLMENAREZ_COMPARISON.md) | 30 种设计的双比特门数、层数和是否使用测量均与原表一致。图 5a 的逻辑错误率仍有系统偏差。 |
+| [Yan 等，神经解码器基准，表 9、19](research/quantum-paper-lab/directions/qec/NEURAL_DECODERS_COMPARISON.md) | TCN 和 Transformer 的 8 项参数量完全相符。最小权完美匹配基线的 10 组逻辑错误率与原表最多相差 0.05533 个百分点。 |
+| [Birnbaum 等，双偏振腔能谱，表 I](research/quantum-paper-lab/directions/control/BIRNBAUM_BLOCKADE_COMPARISON.md) | 计入正负能量分支后，36 组简并度全部相同。以耦合强度 g₀ 为单位，能量最大绝对差为 0.000427。 |
+| [Braunstein 与 Kimble，连续变量量子传态，式（12）](research/quantum-paper-lab/directions/control/BRAUNSTEIN_KIMBLE_COMPARISON.md) | 量子传态和经典测量制备的纠缠保真度分别为 0.6285 和 0.2487，均与正文一致。图 2 的轮廓仍有偏差。 |
+| [Cirac 等，腔间量子态传输，式（10）](research/quantum-paper-lab/directions/control/CIRAC_TRANSFER_COMPARISON.md) | 按论文补偿相位后，接收振幅与 +1 相差约 2.22 × 10⁻¹⁶。图 2 的三条占据曲线未达标。 |
+| [Fujii 与 Nakajima，量子储备池，图 5](research/quantum-paper-lab/directions/control/FUJII_RESERVOIR_COMPARISON.md) | 左栏 14 条延迟曲线中有 3 条达标，分别为线性基线的短时记忆和奇偶校验，以及单虚拟节点的奇偶校验。右栏总容量曲线未达标。 |
+
+<details>
+<summary>更多容错电路结果，包括 Zen 等的表 I 和 Lahiri 与 Marquardt 的第二版</summary>
+
+- **Zen 等**的[表 I](research/quantum-paper-lab/directions/qec/ZEN_TABLE1_COMPARISON.md)中，两种方法在十个目标态上的双比特门数和报警辅助比特数全部吻合。按表中态定义，20 组中有 16 组通过理想输出和门故障检查。[图 9b](research/quantum-paper-lab/directions/qec/ZEN_SURFACE17_COMPARISON.md) 的稳定子测量基线 20 个点均达标，带报警辅助位的电路有 13 个点达标。
+- **Lahiri 与 Marquardt** 的[第二版表 I、II](research/quantum-paper-lab/directions/qec/LAHIRI_V2_COMPARISON.md)中，两条制备基线和双辅助比特逻辑 H 门的各项数值吻合。[旋转表面码](research/quantum-paper-lab/directions/qec/LAHIRI_SURFACE_COMPARISON.md)按软件记录纠正时，原生布局的 11 行均吻合。若实际执行条件 Z 门，四条测量编码电路各多一层。
+- **[144 比特 gross 码](research/quantum-paper-lab/directions/qec/LAHIRI_GROSS_COMPARISON.md)** 按附录给出的物理态制备，电路深度为 15，共 828 个双比特门。一至六阶均未出现未报警且超过纠错容限的故障。作者的逻辑位编号仍待确认。
+
+</details>
+
+### 公开数据的离线重算
+
+以下结果使用作者公开的实验记录、模型或编译结果，单独列出重算范围。
+
+| 论文与数据 | 重算结果 |
+| --- | --- |
+| [Isogawa 等，NV 量子传感](research/quantum-paper-lab/directions/control/NV_SENSING_COMPARISON.md) | 图 3 的 60 格通过次数、图 4 对应补表 S1 的 36 组分类计数均与作者记录一致。 |
+| [Peters 等，修订版图 3c、3d](research/quantum-paper-lab/directions/control/CAVITY_COMPARISON.md) | 用 522 个实测回合重放两套策略。在 37,456 个窗口中，实验数据训练的策略给出更深光阱的比例为 89.56%，与归档一致。 |
+| [中性原子存储解码，图 2d、2e](research/quantum-paper-lab/directions/qec/NEUTRAL_ATOM_DECODING_COMPARISON.md) | 用作者权重推理，12 项每轮逻辑错误率和 6 项码距抑制比与作者记录一致。未重新训练模型。 |
+| [GraphQEC，BB72 码的 BP+OSD 基线](research/quantum-paper-lab/directions/qec/GRAPHQEC_COMPARISON.md) | 在物理错误率 0.75% 下，从作者计数重算的每逻辑位每轮错误率为 3.594316%。另做 80,000 次独立采样，得到 3.637779%。 |
+| [自旋量子比特自动调参](research/quantum-paper-lab/directions/control/SPIN_TUNING_COMPARISON.md) | 成功运行的平均耗时为 40.20 小时，与作者 Notebook 一致，仍高于论文的 38 小时。 |
+| [RLIonS 离子搬运编译](research/quantum-paper-lab/directions/compilation/RLIONS_COMPARISON.md) | 用 778,389 行归档记录重算 100 个问题的搬运步数差距和达到最优解的比例。未重新训练或编译。 |
+
+### 图 5c 的规模效应
+
+**[Sivak 等，强化学习控制量子纠错](research/quantum-paper-lab/directions/qec/SIVAK_EMBEDDED_COMPARISON.md)仍为部分复现。** 码距从 13 增至 15 时，按论文式（8）从图 5b 重算，整码学习速度约下降 5.54%。本次仿真下降 2.64%，相差 2.90 个百分点。去掉第四组训练后，结果转为上升 1.00%。
+
+在直接更新条件一致的 467 对门上，局部超额错误率的衰减速度仅相差约 0.35%。局部结果接近，仍无法据此判断整码学习速度是否与规模无关。[从保存的计数和门率复算](SYNC_SCOPE.md#图-5c-的局部条件对照)无需重新训练。
 
 [整码与局部对照图](research/quantum-paper-lab/directions/qec/results/rl-qec-embedded-20261214/changes.png) · [配对区域](research/quantum-paper-lab/directions/qec/results/rl-qec-embedded-20261214/region.png) · [分析代码](research/quantum-paper-lab/directions/qec/scripts/sivak_embedded_analysis.py)
 
