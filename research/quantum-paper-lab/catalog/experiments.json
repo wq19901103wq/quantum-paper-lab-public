@@ -1349,6 +1349,41 @@
       "environment": ".deps/bk98",
       "script": "scripts/boozer_recycling.py",
       "scope": "按正文与图注分别改变衰减通道，对照图 12a、12b 的腔内平均光子数。"
+    },
+    {
+      "id": "compilation-rlions-short",
+      "direction": "compilation",
+      "environment": "../control/.deps/bk98",
+      "script": "scripts/rlions_short.py",
+      "scope": "用公开的 QV6 编译日志与 SAT 步数计算表 II 最短预算的重排分布。"
+    },
+    {
+      "id": "rearrangement-ppm-budget",
+      "direction": "rearrangement",
+      "environment": "../control/.deps/bk98",
+      "script": "scripts/ppm_budget.py",
+      "scope": "按图 5 的试次数比较本地两种确定性调度与论文拟合值。"
+    },
+    {
+      "id": "control-moon-random",
+      "direction": "control",
+      "environment": ".deps/bk98",
+      "script": "scripts/moon_random.py",
+      "scope": "在同一套 AutoDot 三维演示配置下比较随机搜索与完整策略。"
+    },
+    {
+      "id": "imaging-readout-detection-fig11",
+      "direction": "imaging-readout",
+      "environment": "../control/.deps/bk98",
+      "script": "scripts/detection_fig11.py",
+      "scope": "用两份全规模归档对照五种算法的 80 个原图折点。"
+    },
+    {
+      "id": "control-rydberg-cutoff",
+      "direction": "control",
+      "environment": ".venv",
+      "script": "scripts/rydberg_cutoff.py",
+      "scope": "从八条保存的脉冲重算完整 Lindblad 轨迹，对照原文四基态平均保真度与截断时刻。"
     }
   ]
 }

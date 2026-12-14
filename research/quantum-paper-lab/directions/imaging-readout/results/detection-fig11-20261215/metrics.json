@@ -1,0 +1,1395 @@
+{
+  "paper_reproduced": false,
+  "paper": "https://arxiv.org/abs/2409.16856v1",
+  "figure": "Fig. 11ab (p. 8 of the v1 PDF)",
+  "paper_reference": "integrator-provided marker read; every local point placed at its recorded exposure_ms",
+  "scope": "Archived local detection results versus the Fig. 11ab FP/FN markers read from the PDF by the integrator. No simulation is run here; both author runs and their sites are archived. Method groups GNS/ROI/RL/SR/Wiener are compared with all 10 archived variants kept separate (gn_paper, gn_camera, roi, rl2, rl3, rl4, sr_npr, sr_phase, wiener10, and sr_npr_2nd review duplicate). Exposures 50..80 ms lie outside the figure and are reported local-only; no point is chosen to build a lowest-value curve and no exposure is shifted to match the paper.",
+  "inputs": {
+    "detection_metrics": "results/author-detection-full-20261102/metrics.json",
+    "detection_metrics_sha256": "6d585a4eef36f363d91f7e95c6d04b5700cead8e26244af0d3804631b48a141a",
+    "phase_metrics": "results/author-phase-detection-full-20261102/metrics.json",
+    "phase_metrics_sha256": "bd12da1ebb1e0ae4345368e3295e4dce2c2f2504609f915d5bd4c7801b7d7cea",
+    "reference": "results/detection-fig11-20261215/reference.csv",
+    "reference_sha256": "4a7012e1d9caf5419cc60e8efc44a5a9235c58588f44f138c22c263320fb551c"
+  },
+  "calibration": {
+    "pt_per_ms": 4.6647,
+    "half_width_pt": 0.19925,
+    "point_radius_pt": 2.0,
+    "point_radius_used_as_criterion": false,
+    "paper_pe_per_s": 2881.0,
+    "expected_sites_per_exposure": 160000,
+    "exposure_placement": "recorded exposure_ms of each archived run; 2881 pe/s is stored only as the nominal paper calibration (nominal_dose_e_2881)"
+  },
+  "verification": {
+    "detection": {
+      "records_checked": 96,
+      "rate_consistent": true,
+      "sites_consistent": true,
+      "max_abs_fp_rate_delta": 0.0,
+      "max_abs_fn_rate_delta": 0.0,
+      "rate_mismatches": [],
+      "site_mismatches": []
+    },
+    "phase": {
+      "records_checked": 24,
+      "rate_consistent": true,
+      "sites_consistent": true,
+      "max_abs_fp_rate_delta": 0.0,
+      "max_abs_fn_rate_delta": 0.0,
+      "rate_mismatches": [],
+      "site_mismatches": []
+    }
+  },
+  "sr_npr_review": {
+    "compared_exposures": [
+      5.0,
+      10.0,
+      15.0,
+      20.0,
+      25.0,
+      30.0,
+      35.0,
+      40.0,
+      50.0,
+      60.0,
+      70.0,
+      80.0
+    ],
+    "missing_in_first": [],
+    "missing_in_second": [],
+    "rows": [
+      {
+        "exposure_ms": 5.0,
+        "fp_diff": 0,
+        "fn_diff": 0,
+        "empty_sites_diff": 0,
+        "occupied_sites_diff": 0,
+        "false_positive_rate_diff": 0.0,
+        "false_negative_rate_diff": 0.0
+      },
+      {
+        "exposure_ms": 10.0,
+        "fp_diff": 0,
+        "fn_diff": 0,
+        "empty_sites_diff": 0,
+        "occupied_sites_diff": 0,
+        "false_positive_rate_diff": 0.0,
+        "false_negative_rate_diff": 0.0
+      },
+      {
+        "exposure_ms": 15.0,
+        "fp_diff": 0,
+        "fn_diff": 0,
+        "empty_sites_diff": 0,
+        "occupied_sites_diff": 0,
+        "false_positive_rate_diff": 0.0,
+        "false_negative_rate_diff": 0.0
+      },
+      {
+        "exposure_ms": 20.0,
+        "fp_diff": 0,
+        "fn_diff": 0,
+        "empty_sites_diff": 0,
+        "occupied_sites_diff": 0,
+        "false_positive_rate_diff": 0.0,
+        "false_negative_rate_diff": 0.0
+      },
+      {
+        "exposure_ms": 25.0,
+        "fp_diff": 0,
+        "fn_diff": 0,
+        "empty_sites_diff": 0,
+        "occupied_sites_diff": 0,
+        "false_positive_rate_diff": 0.0,
+        "false_negative_rate_diff": 0.0
+      },
+      {
+        "exposure_ms": 30.0,
+        "fp_diff": 0,
+        "fn_diff": 0,
+        "empty_sites_diff": 0,
+        "occupied_sites_diff": 0,
+        "false_positive_rate_diff": 0.0,
+        "false_negative_rate_diff": 0.0
+      },
+      {
+        "exposure_ms": 35.0,
+        "fp_diff": 0,
+        "fn_diff": 0,
+        "empty_sites_diff": 0,
+        "occupied_sites_diff": 0,
+        "false_positive_rate_diff": 0.0,
+        "false_negative_rate_diff": 0.0
+      },
+      {
+        "exposure_ms": 40.0,
+        "fp_diff": 0,
+        "fn_diff": 0,
+        "empty_sites_diff": 0,
+        "occupied_sites_diff": 0,
+        "false_positive_rate_diff": 0.0,
+        "false_negative_rate_diff": 0.0
+      },
+      {
+        "exposure_ms": 50.0,
+        "fp_diff": 0,
+        "fn_diff": 0,
+        "empty_sites_diff": 0,
+        "occupied_sites_diff": 0,
+        "false_positive_rate_diff": 0.0,
+        "false_negative_rate_diff": 0.0
+      },
+      {
+        "exposure_ms": 60.0,
+        "fp_diff": 0,
+        "fn_diff": 0,
+        "empty_sites_diff": 0,
+        "occupied_sites_diff": 0,
+        "false_positive_rate_diff": 0.0,
+        "false_negative_rate_diff": 0.0
+      },
+      {
+        "exposure_ms": 70.0,
+        "fp_diff": 0,
+        "fn_diff": 0,
+        "empty_sites_diff": 0,
+        "occupied_sites_diff": 0,
+        "false_positive_rate_diff": 0.0,
+        "false_negative_rate_diff": 0.0
+      },
+      {
+        "exposure_ms": 80.0,
+        "fp_diff": 0,
+        "fn_diff": 0,
+        "empty_sites_diff": 0,
+        "occupied_sites_diff": 0,
+        "false_positive_rate_diff": 0.0,
+        "false_negative_rate_diff": 0.0
+      }
+    ],
+    "max_abs_diff": {
+      "fp": 0,
+      "fn": 0,
+      "empty_sites": 0,
+      "occupied_sites": 0,
+      "false_positive_rate": 0,
+      "false_negative_rate": 0
+    },
+    "identical": true
+  },
+  "figure11": {
+    "reference_marker_count": 80,
+    "reference_kinds": [
+      "FN",
+      "FP"
+    ],
+    "reference_methods": [
+      "GNS",
+      "RL",
+      "ROI",
+      "SR",
+      "Wiener"
+    ],
+    "reference_exposures": [
+      5.0,
+      10.0,
+      15.0,
+      20.0,
+      25.0,
+      30.0,
+      35.0,
+      40.0
+    ],
+    "hits": {
+      "GNS": {
+        "FP": {
+          "compared": 16,
+          "within_half_width": 1,
+          "zero_local": 0
+        },
+        "FN": {
+          "compared": 16,
+          "within_half_width": 0,
+          "zero_local": 0
+        }
+      },
+      "RL": {
+        "FP": {
+          "compared": 24,
+          "within_half_width": 1,
+          "zero_local": 0
+        },
+        "FN": {
+          "compared": 24,
+          "within_half_width": 1,
+          "zero_local": 0
+        }
+      },
+      "ROI": {
+        "FP": {
+          "compared": 8,
+          "within_half_width": 1,
+          "zero_local": 0
+        },
+        "FN": {
+          "compared": 8,
+          "within_half_width": 1,
+          "zero_local": 0
+        }
+      },
+      "SR": {
+        "FP": {
+          "compared": 16,
+          "within_half_width": 0,
+          "zero_local": 0
+        },
+        "FN": {
+          "compared": 16,
+          "within_half_width": 1,
+          "zero_local": 0
+        }
+      },
+      "Wiener": {
+        "FP": {
+          "compared": 8,
+          "within_half_width": 1,
+          "zero_local": 0
+        },
+        "FN": {
+          "compared": 8,
+          "within_half_width": 1,
+          "zero_local": 0
+        }
+      }
+    },
+    "by_variant": {
+      "gn_camera": {
+        "FP": {
+          "compared": 8,
+          "within_half_width": 0,
+          "zero_local": 0,
+          "offset_pt_min": 1.8401101600961498,
+          "offset_pt_max": 20.488167762000774
+        },
+        "FN": {
+          "compared": 8,
+          "within_half_width": 0,
+          "zero_local": 0,
+          "offset_pt_min": -4.288607449754115,
+          "offset_pt_max": 10.83537963661229
+        }
+      },
+      "gn_paper": {
+        "FP": {
+          "compared": 8,
+          "within_half_width": 1,
+          "zero_local": 0,
+          "offset_pt_min": -2.0743297077931486,
+          "offset_pt_max": 22.103996976849395
+        },
+        "FN": {
+          "compared": 8,
+          "within_half_width": 0,
+          "zero_local": 0,
+          "offset_pt_min": -2.276829221377841,
+          "offset_pt_max": 10.83537963661229
+        }
+      },
+      "rl2": {
+        "FP": {
+          "compared": 8,
+          "within_half_width": 0,
+          "zero_local": 0,
+          "offset_pt_min": -5.545651879951721,
+          "offset_pt_max": 11.17817630774584
+        },
+        "FN": {
+          "compared": 8,
+          "within_half_width": 0,
+          "zero_local": 0,
+          "offset_pt_min": -9.707582614844455,
+          "offset_pt_max": 0.20218473582729507
+        }
+      },
+      "rl3": {
+        "FP": {
+          "compared": 8,
+          "within_half_width": 0,
+          "zero_local": 0,
+          "offset_pt_min": -3.219251641965322,
+          "offset_pt_max": 9.95793312338702
+        },
+        "FN": {
+          "compared": 8,
+          "within_half_width": 1,
+          "zero_local": 0,
+          "offset_pt_min": -11.245309264908927,
+          "offset_pt_max": 0.09896268743815363
+        }
+      },
+      "rl4": {
+        "FP": {
+          "compared": 8,
+          "within_half_width": 1,
+          "zero_local": 0,
+          "offset_pt_min": -4.9363262773769305,
+          "offset_pt_max": 9.525871976849384
+        },
+        "FN": {
+          "compared": 8,
+          "within_half_width": 0,
+          "zero_local": 0,
+          "offset_pt_min": -11.245309264908927,
+          "offset_pt_max": 3.1187534470196336
+        }
+      },
+      "roi": {
+        "FP": {
+          "compared": 8,
+          "within_half_width": 1,
+          "zero_local": 0,
+          "offset_pt_min": -6.176234564743451,
+          "offset_pt_max": 3.373699715432724
+        },
+        "FN": {
+          "compared": 8,
+          "within_half_width": 1,
+          "zero_local": 0,
+          "offset_pt_min": -2.7610440139219654,
+          "offset_pt_max": 3.691206626006767
+        }
+      },
+      "sr_npr": {
+        "FP": {
+          "compared": 8,
+          "within_half_width": 0,
+          "zero_local": 0,
+          "offset_pt_min": -1.9096410231167331,
+          "offset_pt_max": 23.533731487130428
+        },
+        "FN": {
+          "compared": 8,
+          "within_half_width": 0,
+          "zero_local": 0,
+          "offset_pt_min": -10.462811814148326,
+          "offset_pt_max": 5.701697913558992
+        }
+      },
+      "sr_npr_2nd": {
+        "FP": {
+          "compared": 8,
+          "within_half_width": 0,
+          "zero_local": 0,
+          "offset_pt_min": -1.9096410231167331,
+          "offset_pt_max": 23.533731487130428
+        },
+        "FN": {
+          "compared": 8,
+          "within_half_width": 0,
+          "zero_local": 0,
+          "offset_pt_min": -10.462811814148326,
+          "offset_pt_max": 5.701697913558992
+        }
+      },
+      "sr_phase": {
+        "FP": {
+          "compared": 8,
+          "within_half_width": 0,
+          "zero_local": 0,
+          "offset_pt_min": 9.621332624514139,
+          "offset_pt_max": 60.060954393486746
+        },
+        "FN": {
+          "compared": 8,
+          "within_half_width": 1,
+          "zero_local": 0,
+          "offset_pt_min": -0.12245941558574544,
+          "offset_pt_max": 71.4199247616984
+        }
+      },
+      "wiener10": {
+        "FP": {
+          "compared": 8,
+          "within_half_width": 1,
+          "zero_local": 0,
+          "offset_pt_min": 0.06627640775445834,
+          "offset_pt_max": 9.786624485368161
+        },
+        "FN": {
+          "compared": 8,
+          "within_half_width": 1,
+          "zero_local": 0,
+          "offset_pt_min": -3.509771425539048,
+          "offset_pt_max": 3.7319004397632347
+        }
+      }
+    },
+    "zero_observations": [],
+    "local_only": [
+      {
+        "method": "GNS",
+        "variant": "gn_camera",
+        "kind": "FP",
+        "exposure_ms": 50.0,
+        "local_rate": 0.0,
+        "fp": 0,
+        "fn": 0,
+        "empty_sites": 71836,
+        "occupied_sites": 88164,
+        "local_zero": true
+      },
+      {
+        "method": "GNS",
+        "variant": "gn_camera",
+        "kind": "FN",
+        "exposure_ms": 50.0,
+        "local_rate": 0.0,
+        "fp": 0,
+        "fn": 0,
+        "empty_sites": 71836,
+        "occupied_sites": 88164,
+        "local_zero": true
+      },
+      {
+        "method": "GNS",
+        "variant": "gn_camera",
+        "kind": "FP",
+        "exposure_ms": 60.0,
+        "local_rate": 0.0,
+        "fp": 0,
+        "fn": 0,
+        "empty_sites": 72211,
+        "occupied_sites": 87789,
+        "local_zero": true
+      },
+      {
+        "method": "GNS",
+        "variant": "gn_camera",
+        "kind": "FN",
+        "exposure_ms": 60.0,
+        "local_rate": 0.0,
+        "fp": 0,
+        "fn": 0,
+        "empty_sites": 72211,
+        "occupied_sites": 87789,
+        "local_zero": true
+      },
+      {
+        "method": "GNS",
+        "variant": "gn_camera",
+        "kind": "FP",
+        "exposure_ms": 70.0,
+        "local_rate": 0.0,
+        "fp": 0,
+        "fn": 0,
+        "empty_sites": 72035,
+        "occupied_sites": 87965,
+        "local_zero": true
+      },
+      {
+        "method": "GNS",
+        "variant": "gn_camera",
+        "kind": "FN",
+        "exposure_ms": 70.0,
+        "local_rate": 0.0,
+        "fp": 0,
+        "fn": 0,
+        "empty_sites": 72035,
+        "occupied_sites": 87965,
+        "local_zero": true
+      },
+      {
+        "method": "GNS",
+        "variant": "gn_camera",
+        "kind": "FP",
+        "exposure_ms": 80.0,
+        "local_rate": 0.0,
+        "fp": 0,
+        "fn": 0,
+        "empty_sites": 72037,
+        "occupied_sites": 87963,
+        "local_zero": true
+      },
+      {
+        "method": "GNS",
+        "variant": "gn_camera",
+        "kind": "FN",
+        "exposure_ms": 80.0,
+        "local_rate": 0.0,
+        "fp": 0,
+        "fn": 0,
+        "empty_sites": 72037,
+        "occupied_sites": 87963,
+        "local_zero": true
+      },
+      {
+        "method": "GNS",
+        "variant": "gn_paper",
+        "kind": "FP",
+        "exposure_ms": 50.0,
+        "local_rate": 1.3920596915195724e-05,
+        "fp": 1,
+        "fn": 2,
+        "empty_sites": 71836,
+        "occupied_sites": 88164,
+        "local_zero": false
+      },
+      {
+        "method": "GNS",
+        "variant": "gn_paper",
+        "kind": "FN",
+        "exposure_ms": 50.0,
+        "local_rate": 2.2684996143550654e-05,
+        "fp": 1,
+        "fn": 2,
+        "empty_sites": 71836,
+        "occupied_sites": 88164,
+        "local_zero": false
+      },
+      {
+        "method": "GNS",
+        "variant": "gn_paper",
+        "kind": "FP",
+        "exposure_ms": 60.0,
+        "local_rate": 0.0,
+        "fp": 0,
+        "fn": 0,
+        "empty_sites": 72211,
+        "occupied_sites": 87789,
+        "local_zero": true
+      },
+      {
+        "method": "GNS",
+        "variant": "gn_paper",
+        "kind": "FN",
+        "exposure_ms": 60.0,
+        "local_rate": 0.0,
+        "fp": 0,
+        "fn": 0,
+        "empty_sites": 72211,
+        "occupied_sites": 87789,
+        "local_zero": true
+      },
+      {
+        "method": "GNS",
+        "variant": "gn_paper",
+        "kind": "FP",
+        "exposure_ms": 70.0,
+        "local_rate": 0.0,
+        "fp": 0,
+        "fn": 0,
+        "empty_sites": 72035,
+        "occupied_sites": 87965,
+        "local_zero": true
+      },
+      {
+        "method": "GNS",
+        "variant": "gn_paper",
+        "kind": "FN",
+        "exposure_ms": 70.0,
+        "local_rate": 0.0,
+        "fp": 0,
+        "fn": 0,
+        "empty_sites": 72035,
+        "occupied_sites": 87965,
+        "local_zero": true
+      },
+      {
+        "method": "GNS",
+        "variant": "gn_paper",
+        "kind": "FP",
+        "exposure_ms": 80.0,
+        "local_rate": 0.0,
+        "fp": 0,
+        "fn": 0,
+        "empty_sites": 72037,
+        "occupied_sites": 87963,
+        "local_zero": true
+      },
+      {
+        "method": "GNS",
+        "variant": "gn_paper",
+        "kind": "FN",
+        "exposure_ms": 80.0,
+        "local_rate": 0.0,
+        "fp": 0,
+        "fn": 0,
+        "empty_sites": 72037,
+        "occupied_sites": 87963,
+        "local_zero": true
+      },
+      {
+        "method": "RL",
+        "variant": "rl2",
+        "kind": "FP",
+        "exposure_ms": 50.0,
+        "local_rate": 5.5682387660782896e-05,
+        "fp": 4,
+        "fn": 1,
+        "empty_sites": 71836,
+        "occupied_sites": 88164,
+        "local_zero": false
+      },
+      {
+        "method": "RL",
+        "variant": "rl2",
+        "kind": "FN",
+        "exposure_ms": 50.0,
+        "local_rate": 1.1342498071775327e-05,
+        "fp": 4,
+        "fn": 1,
+        "empty_sites": 71836,
+        "occupied_sites": 88164,
+        "local_zero": false
+      },
+      {
+        "method": "RL",
+        "variant": "rl2",
+        "kind": "FP",
+        "exposure_ms": 60.0,
+        "local_rate": 0.0,
+        "fp": 0,
+        "fn": 0,
+        "empty_sites": 72211,
+        "occupied_sites": 87789,
+        "local_zero": true
+      },
+      {
+        "method": "RL",
+        "variant": "rl2",
+        "kind": "FN",
+        "exposure_ms": 60.0,
+        "local_rate": 0.0,
+        "fp": 0,
+        "fn": 0,
+        "empty_sites": 72211,
+        "occupied_sites": 87789,
+        "local_zero": true
+      },
+      {
+        "method": "RL",
+        "variant": "rl2",
+        "kind": "FP",
+        "exposure_ms": 70.0,
+        "local_rate": 0.0,
+        "fp": 0,
+        "fn": 0,
+        "empty_sites": 72035,
+        "occupied_sites": 87965,
+        "local_zero": true
+      },
+      {
+        "method": "RL",
+        "variant": "rl2",
+        "kind": "FN",
+        "exposure_ms": 70.0,
+        "local_rate": 0.0,
+        "fp": 0,
+        "fn": 0,
+        "empty_sites": 72035,
+        "occupied_sites": 87965,
+        "local_zero": true
+      },
+      {
+        "method": "RL",
+        "variant": "rl2",
+        "kind": "FP",
+        "exposure_ms": 80.0,
+        "local_rate": 0.0,
+        "fp": 0,
+        "fn": 0,
+        "empty_sites": 72037,
+        "occupied_sites": 87963,
+        "local_zero": true
+      },
+      {
+        "method": "RL",
+        "variant": "rl2",
+        "kind": "FN",
+        "exposure_ms": 80.0,
+        "local_rate": 0.0,
+        "fp": 0,
+        "fn": 0,
+        "empty_sites": 72037,
+        "occupied_sites": 87963,
+        "local_zero": true
+      },
+      {
+        "method": "RL",
+        "variant": "rl3",
+        "kind": "FP",
+        "exposure_ms": 50.0,
+        "local_rate": 6.960298457597862e-05,
+        "fp": 5,
+        "fn": 0,
+        "empty_sites": 71836,
+        "occupied_sites": 88164,
+        "local_zero": false
+      },
+      {
+        "method": "RL",
+        "variant": "rl3",
+        "kind": "FN",
+        "exposure_ms": 50.0,
+        "local_rate": 0.0,
+        "fp": 5,
+        "fn": 0,
+        "empty_sites": 71836,
+        "occupied_sites": 88164,
+        "local_zero": true
+      },
+      {
+        "method": "RL",
+        "variant": "rl3",
+        "kind": "FP",
+        "exposure_ms": 60.0,
+        "local_rate": 0.0,
+        "fp": 0,
+        "fn": 0,
+        "empty_sites": 72211,
+        "occupied_sites": 87789,
+        "local_zero": true
+      },
+      {
+        "method": "RL",
+        "variant": "rl3",
+        "kind": "FN",
+        "exposure_ms": 60.0,
+        "local_rate": 0.0,
+        "fp": 0,
+        "fn": 0,
+        "empty_sites": 72211,
+        "occupied_sites": 87789,
+        "local_zero": true
+      },
+      {
+        "method": "RL",
+        "variant": "rl3",
+        "kind": "FP",
+        "exposure_ms": 70.0,
+        "local_rate": 0.0,
+        "fp": 0,
+        "fn": 0,
+        "empty_sites": 72035,
+        "occupied_sites": 87965,
+        "local_zero": true
+      },
+      {
+        "method": "RL",
+        "variant": "rl3",
+        "kind": "FN",
+        "exposure_ms": 70.0,
+        "local_rate": 0.0,
+        "fp": 0,
+        "fn": 0,
+        "empty_sites": 72035,
+        "occupied_sites": 87965,
+        "local_zero": true
+      },
+      {
+        "method": "RL",
+        "variant": "rl3",
+        "kind": "FP",
+        "exposure_ms": 80.0,
+        "local_rate": 0.0,
+        "fp": 0,
+        "fn": 0,
+        "empty_sites": 72037,
+        "occupied_sites": 87963,
+        "local_zero": true
+      },
+      {
+        "method": "RL",
+        "variant": "rl3",
+        "kind": "FN",
+        "exposure_ms": 80.0,
+        "local_rate": 0.0,
+        "fp": 0,
+        "fn": 0,
+        "empty_sites": 72037,
+        "occupied_sites": 87963,
+        "local_zero": true
+      },
+      {
+        "method": "RL",
+        "variant": "rl4",
+        "kind": "FP",
+        "exposure_ms": 50.0,
+        "local_rate": 8.352358149117434e-05,
+        "fp": 6,
+        "fn": 1,
+        "empty_sites": 71836,
+        "occupied_sites": 88164,
+        "local_zero": false
+      },
+      {
+        "method": "RL",
+        "variant": "rl4",
+        "kind": "FN",
+        "exposure_ms": 50.0,
+        "local_rate": 1.1342498071775327e-05,
+        "fp": 6,
+        "fn": 1,
+        "empty_sites": 71836,
+        "occupied_sites": 88164,
+        "local_zero": false
+      },
+      {
+        "method": "RL",
+        "variant": "rl4",
+        "kind": "FP",
+        "exposure_ms": 60.0,
+        "local_rate": 0.0,
+        "fp": 0,
+        "fn": 0,
+        "empty_sites": 72211,
+        "occupied_sites": 87789,
+        "local_zero": true
+      },
+      {
+        "method": "RL",
+        "variant": "rl4",
+        "kind": "FN",
+        "exposure_ms": 60.0,
+        "local_rate": 0.0,
+        "fp": 0,
+        "fn": 0,
+        "empty_sites": 72211,
+        "occupied_sites": 87789,
+        "local_zero": true
+      },
+      {
+        "method": "RL",
+        "variant": "rl4",
+        "kind": "FP",
+        "exposure_ms": 70.0,
+        "local_rate": 0.0,
+        "fp": 0,
+        "fn": 0,
+        "empty_sites": 72035,
+        "occupied_sites": 87965,
+        "local_zero": true
+      },
+      {
+        "method": "RL",
+        "variant": "rl4",
+        "kind": "FN",
+        "exposure_ms": 70.0,
+        "local_rate": 0.0,
+        "fp": 0,
+        "fn": 0,
+        "empty_sites": 72035,
+        "occupied_sites": 87965,
+        "local_zero": true
+      },
+      {
+        "method": "RL",
+        "variant": "rl4",
+        "kind": "FP",
+        "exposure_ms": 80.0,
+        "local_rate": 0.0,
+        "fp": 0,
+        "fn": 0,
+        "empty_sites": 72037,
+        "occupied_sites": 87963,
+        "local_zero": true
+      },
+      {
+        "method": "RL",
+        "variant": "rl4",
+        "kind": "FN",
+        "exposure_ms": 80.0,
+        "local_rate": 0.0,
+        "fp": 0,
+        "fn": 0,
+        "empty_sites": 72037,
+        "occupied_sites": 87963,
+        "local_zero": true
+      },
+      {
+        "method": "ROI",
+        "variant": "roi",
+        "kind": "FP",
+        "exposure_ms": 50.0,
+        "local_rate": 2.7841193830391448e-05,
+        "fp": 2,
+        "fn": 7,
+        "empty_sites": 71836,
+        "occupied_sites": 88164,
+        "local_zero": false
+      },
+      {
+        "method": "ROI",
+        "variant": "roi",
+        "kind": "FN",
+        "exposure_ms": 50.0,
+        "local_rate": 7.939748650242729e-05,
+        "fp": 2,
+        "fn": 7,
+        "empty_sites": 71836,
+        "occupied_sites": 88164,
+        "local_zero": false
+      },
+      {
+        "method": "ROI",
+        "variant": "roi",
+        "kind": "FP",
+        "exposure_ms": 60.0,
+        "local_rate": 4.154491697940757e-05,
+        "fp": 3,
+        "fn": 1,
+        "empty_sites": 72211,
+        "occupied_sites": 87789,
+        "local_zero": false
+      },
+      {
+        "method": "ROI",
+        "variant": "roi",
+        "kind": "FN",
+        "exposure_ms": 60.0,
+        "local_rate": 1.1390948752121565e-05,
+        "fp": 3,
+        "fn": 1,
+        "empty_sites": 72211,
+        "occupied_sites": 87789,
+        "local_zero": false
+      },
+      {
+        "method": "ROI",
+        "variant": "roi",
+        "kind": "FP",
+        "exposure_ms": 70.0,
+        "local_rate": 0.0,
+        "fp": 0,
+        "fn": 0,
+        "empty_sites": 72035,
+        "occupied_sites": 87965,
+        "local_zero": true
+      },
+      {
+        "method": "ROI",
+        "variant": "roi",
+        "kind": "FN",
+        "exposure_ms": 70.0,
+        "local_rate": 0.0,
+        "fp": 0,
+        "fn": 0,
+        "empty_sites": 72035,
+        "occupied_sites": 87965,
+        "local_zero": true
+      },
+      {
+        "method": "ROI",
+        "variant": "roi",
+        "kind": "FP",
+        "exposure_ms": 80.0,
+        "local_rate": 0.0,
+        "fp": 0,
+        "fn": 0,
+        "empty_sites": 72037,
+        "occupied_sites": 87963,
+        "local_zero": true
+      },
+      {
+        "method": "ROI",
+        "variant": "roi",
+        "kind": "FN",
+        "exposure_ms": 80.0,
+        "local_rate": 0.0,
+        "fp": 0,
+        "fn": 0,
+        "empty_sites": 72037,
+        "occupied_sites": 87963,
+        "local_zero": true
+      },
+      {
+        "method": "SR",
+        "variant": "sr_npr",
+        "kind": "FP",
+        "exposure_ms": 50.0,
+        "local_rate": 1.3920596915195724e-05,
+        "fp": 1,
+        "fn": 2,
+        "empty_sites": 71836,
+        "occupied_sites": 88164,
+        "local_zero": false
+      },
+      {
+        "method": "SR",
+        "variant": "sr_npr",
+        "kind": "FN",
+        "exposure_ms": 50.0,
+        "local_rate": 2.2684996143550654e-05,
+        "fp": 1,
+        "fn": 2,
+        "empty_sites": 71836,
+        "occupied_sites": 88164,
+        "local_zero": false
+      },
+      {
+        "method": "SR",
+        "variant": "sr_npr",
+        "kind": "FP",
+        "exposure_ms": 60.0,
+        "local_rate": 0.0,
+        "fp": 0,
+        "fn": 0,
+        "empty_sites": 72211,
+        "occupied_sites": 87789,
+        "local_zero": true
+      },
+      {
+        "method": "SR",
+        "variant": "sr_npr",
+        "kind": "FN",
+        "exposure_ms": 60.0,
+        "local_rate": 0.0,
+        "fp": 0,
+        "fn": 0,
+        "empty_sites": 72211,
+        "occupied_sites": 87789,
+        "local_zero": true
+      },
+      {
+        "method": "SR",
+        "variant": "sr_npr",
+        "kind": "FP",
+        "exposure_ms": 70.0,
+        "local_rate": 0.0,
+        "fp": 0,
+        "fn": 0,
+        "empty_sites": 72035,
+        "occupied_sites": 87965,
+        "local_zero": true
+      },
+      {
+        "method": "SR",
+        "variant": "sr_npr",
+        "kind": "FN",
+        "exposure_ms": 70.0,
+        "local_rate": 0.0,
+        "fp": 0,
+        "fn": 0,
+        "empty_sites": 72035,
+        "occupied_sites": 87965,
+        "local_zero": true
+      },
+      {
+        "method": "SR",
+        "variant": "sr_npr",
+        "kind": "FP",
+        "exposure_ms": 80.0,
+        "local_rate": 0.0,
+        "fp": 0,
+        "fn": 0,
+        "empty_sites": 72037,
+        "occupied_sites": 87963,
+        "local_zero": true
+      },
+      {
+        "method": "SR",
+        "variant": "sr_npr",
+        "kind": "FN",
+        "exposure_ms": 80.0,
+        "local_rate": 0.0,
+        "fp": 0,
+        "fn": 0,
+        "empty_sites": 72037,
+        "occupied_sites": 87963,
+        "local_zero": true
+      },
+      {
+        "method": "SR",
+        "variant": "sr_npr_2nd",
+        "kind": "FP",
+        "exposure_ms": 50.0,
+        "local_rate": 1.3920596915195724e-05,
+        "fp": 1,
+        "fn": 2,
+        "empty_sites": 71836,
+        "occupied_sites": 88164,
+        "local_zero": false
+      },
+      {
+        "method": "SR",
+        "variant": "sr_npr_2nd",
+        "kind": "FN",
+        "exposure_ms": 50.0,
+        "local_rate": 2.2684996143550654e-05,
+        "fp": 1,
+        "fn": 2,
+        "empty_sites": 71836,
+        "occupied_sites": 88164,
+        "local_zero": false
+      },
+      {
+        "method": "SR",
+        "variant": "sr_npr_2nd",
+        "kind": "FP",
+        "exposure_ms": 60.0,
+        "local_rate": 0.0,
+        "fp": 0,
+        "fn": 0,
+        "empty_sites": 72211,
+        "occupied_sites": 87789,
+        "local_zero": true
+      },
+      {
+        "method": "SR",
+        "variant": "sr_npr_2nd",
+        "kind": "FN",
+        "exposure_ms": 60.0,
+        "local_rate": 0.0,
+        "fp": 0,
+        "fn": 0,
+        "empty_sites": 72211,
+        "occupied_sites": 87789,
+        "local_zero": true
+      },
+      {
+        "method": "SR",
+        "variant": "sr_npr_2nd",
+        "kind": "FP",
+        "exposure_ms": 70.0,
+        "local_rate": 0.0,
+        "fp": 0,
+        "fn": 0,
+        "empty_sites": 72035,
+        "occupied_sites": 87965,
+        "local_zero": true
+      },
+      {
+        "method": "SR",
+        "variant": "sr_npr_2nd",
+        "kind": "FN",
+        "exposure_ms": 70.0,
+        "local_rate": 0.0,
+        "fp": 0,
+        "fn": 0,
+        "empty_sites": 72035,
+        "occupied_sites": 87965,
+        "local_zero": true
+      },
+      {
+        "method": "SR",
+        "variant": "sr_npr_2nd",
+        "kind": "FP",
+        "exposure_ms": 80.0,
+        "local_rate": 0.0,
+        "fp": 0,
+        "fn": 0,
+        "empty_sites": 72037,
+        "occupied_sites": 87963,
+        "local_zero": true
+      },
+      {
+        "method": "SR",
+        "variant": "sr_npr_2nd",
+        "kind": "FN",
+        "exposure_ms": 80.0,
+        "local_rate": 0.0,
+        "fp": 0,
+        "fn": 0,
+        "empty_sites": 72037,
+        "occupied_sites": 87963,
+        "local_zero": true
+      },
+      {
+        "method": "SR",
+        "variant": "sr_phase",
+        "kind": "FP",
+        "exposure_ms": 50.0,
+        "local_rate": 1.3920596915195724e-05,
+        "fp": 1,
+        "fn": 2,
+        "empty_sites": 71836,
+        "occupied_sites": 88164,
+        "local_zero": false
+      },
+      {
+        "method": "SR",
+        "variant": "sr_phase",
+        "kind": "FN",
+        "exposure_ms": 50.0,
+        "local_rate": 2.2684996143550654e-05,
+        "fp": 1,
+        "fn": 2,
+        "empty_sites": 71836,
+        "occupied_sites": 88164,
+        "local_zero": false
+      },
+      {
+        "method": "SR",
+        "variant": "sr_phase",
+        "kind": "FP",
+        "exposure_ms": 60.0,
+        "local_rate": 0.0,
+        "fp": 0,
+        "fn": 0,
+        "empty_sites": 72211,
+        "occupied_sites": 87789,
+        "local_zero": true
+      },
+      {
+        "method": "SR",
+        "variant": "sr_phase",
+        "kind": "FN",
+        "exposure_ms": 60.0,
+        "local_rate": 0.0,
+        "fp": 0,
+        "fn": 0,
+        "empty_sites": 72211,
+        "occupied_sites": 87789,
+        "local_zero": true
+      },
+      {
+        "method": "SR",
+        "variant": "sr_phase",
+        "kind": "FP",
+        "exposure_ms": 70.0,
+        "local_rate": 0.0,
+        "fp": 0,
+        "fn": 0,
+        "empty_sites": 72035,
+        "occupied_sites": 87965,
+        "local_zero": true
+      },
+      {
+        "method": "SR",
+        "variant": "sr_phase",
+        "kind": "FN",
+        "exposure_ms": 70.0,
+        "local_rate": 0.0,
+        "fp": 0,
+        "fn": 0,
+        "empty_sites": 72035,
+        "occupied_sites": 87965,
+        "local_zero": true
+      },
+      {
+        "method": "SR",
+        "variant": "sr_phase",
+        "kind": "FP",
+        "exposure_ms": 80.0,
+        "local_rate": 0.0,
+        "fp": 0,
+        "fn": 0,
+        "empty_sites": 72037,
+        "occupied_sites": 87963,
+        "local_zero": true
+      },
+      {
+        "method": "SR",
+        "variant": "sr_phase",
+        "kind": "FN",
+        "exposure_ms": 80.0,
+        "local_rate": 0.0,
+        "fp": 0,
+        "fn": 0,
+        "empty_sites": 72037,
+        "occupied_sites": 87963,
+        "local_zero": true
+      },
+      {
+        "method": "Wiener",
+        "variant": "wiener10",
+        "kind": "FP",
+        "exposure_ms": 50.0,
+        "local_rate": 1.3920596915195724e-05,
+        "fp": 1,
+        "fn": 0,
+        "empty_sites": 71836,
+        "occupied_sites": 88164,
+        "local_zero": false
+      },
+      {
+        "method": "Wiener",
+        "variant": "wiener10",
+        "kind": "FN",
+        "exposure_ms": 50.0,
+        "local_rate": 0.0,
+        "fp": 1,
+        "fn": 0,
+        "empty_sites": 71836,
+        "occupied_sites": 88164,
+        "local_zero": true
+      },
+      {
+        "method": "Wiener",
+        "variant": "wiener10",
+        "kind": "FP",
+        "exposure_ms": 60.0,
+        "local_rate": 0.0,
+        "fp": 0,
+        "fn": 0,
+        "empty_sites": 72211,
+        "occupied_sites": 87789,
+        "local_zero": true
+      },
+      {
+        "method": "Wiener",
+        "variant": "wiener10",
+        "kind": "FN",
+        "exposure_ms": 60.0,
+        "local_rate": 0.0,
+        "fp": 0,
+        "fn": 0,
+        "empty_sites": 72211,
+        "occupied_sites": 87789,
+        "local_zero": true
+      },
+      {
+        "method": "Wiener",
+        "variant": "wiener10",
+        "kind": "FP",
+        "exposure_ms": 70.0,
+        "local_rate": 0.0,
+        "fp": 0,
+        "fn": 0,
+        "empty_sites": 72035,
+        "occupied_sites": 87965,
+        "local_zero": true
+      },
+      {
+        "method": "Wiener",
+        "variant": "wiener10",
+        "kind": "FN",
+        "exposure_ms": 70.0,
+        "local_rate": 0.0,
+        "fp": 0,
+        "fn": 0,
+        "empty_sites": 72035,
+        "occupied_sites": 87965,
+        "local_zero": true
+      },
+      {
+        "method": "Wiener",
+        "variant": "wiener10",
+        "kind": "FP",
+        "exposure_ms": 80.0,
+        "local_rate": 0.0,
+        "fp": 0,
+        "fn": 0,
+        "empty_sites": 72037,
+        "occupied_sites": 87963,
+        "local_zero": true
+      },
+      {
+        "method": "Wiener",
+        "variant": "wiener10",
+        "kind": "FN",
+        "exposure_ms": 80.0,
+        "local_rate": 0.0,
+        "fp": 0,
+        "fn": 0,
+        "empty_sites": 72037,
+        "occupied_sites": 87963,
+        "local_zero": true
+      }
+    ],
+    "local_only_count": 80
+  },
+  "selection": "all archived exposures 5..80 ms for every variant; in-figure (5..40 ms) rows compared with the reference markers, outside-figure rows kept local-only; no minimum-error selection and no variant merging",
+  "record_count": 240
+}

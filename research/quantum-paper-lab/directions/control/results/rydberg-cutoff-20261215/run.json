@@ -1,0 +1,49 @@
+{
+  "experiment": {
+    "id": "control-rydberg-cutoff",
+    "direction": "control",
+    "script": "scripts/rydberg_cutoff.py"
+  },
+  "status": "passed",
+  "paper_reproduced": false,
+  "exit_code": 0,
+  "elapsed_seconds": 6.556555833958555,
+  "command": [
+    "python3",
+    "-B",
+    "scripts/rydberg_cutoff.py",
+    "--pulses",
+    "results/rydberg-cutoff-20261215/pulses.json",
+    "--workers",
+    "4",
+    "--output",
+    "results/rydberg-cutoff-replay/metrics.json"
+  ],
+  "additional_commands": [],
+  "timestamp_utc": "2026-12-14T23:12:26.825400+00:00",
+  "environment": {
+    "python": "3.11.15",
+    "machine": "arm64",
+    "packages": {
+      "numpy": "1.26.4",
+      "qutip": "5.3.1",
+      "scipy": "1.12.0",
+      "gymnasium": "1.2.3"
+    },
+    "OPENBLAS_NUM_THREADS": "1",
+    "VECLIB_MAXIMUM_THREADS": "1",
+    "OMP_NUM_THREADS": "1",
+    "MKL_NUM_THREADS": "1",
+    "setup": "Python 3.11 with control environment packages on PYTHONPATH"
+  },
+  "sha256": {
+    "results/rydberg-cutoff-20261215/comparison.csv": "08dfdd2a81056d9593194b8025145655855d587c0f79247180652d96dbe18186",
+    "results/rydberg-cutoff-20261215/metrics.json": "19cfbeba8235082a050e8baaed76e3e1a8c2b5ae859f3f4563f2526fcd781023",
+    "results/rydberg-cutoff-20261215/protocol.md": "37dcf6c5fad7d36bd0259b114e1dbc3019de976aa3a287b7faf8891c2978c35a",
+    "results/rydberg-cutoff-20261215/pulses.json": "9c3d3e4a4221f8118f824f9239eed2abad16650d39360ab59c2610a43cd22b80",
+    "results/rydberg-fidelity-guard-20261031/metrics.json": "06c62a4e5bdce68fe3b4692aa6564fa7987ad359a24e431b3ca8c07546b4aadb",
+    "scripts/rydberg_control.py": "61e6f1af805fe0c20c9c57ae10b13712534780876f2e0aa80f16021d934e7e82",
+    "scripts/rydberg_cutoff.py": "d7baca5e547d85158626076a8a484fb042ae58e36825756110a019dbb4853671",
+    "tests/test_rydberg_cutoff.py": "a634d98180c891f14cb45ccdbcd6a24c165362c58ebaf5e7c0d9e58ef188b4bf"
+  }
+}

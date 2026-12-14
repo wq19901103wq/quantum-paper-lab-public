@@ -1,0 +1,377 @@
+{
+  "comparison_csv": "comparison.csv",
+  "comparison_rows": [
+    {
+      "random_highres_stage_entries": 27,
+      "random_peak_fraction_observed": 0.278,
+      "random_peak_passed": 139,
+      "random_stage_counts": {
+        "0_no_pinch": 0,
+        "1_no_peak": 361,
+        "2_poor_region": 112,
+        "3_nice_region": 27
+      },
+      "round": 1,
+      "seed": 424242,
+      "strategy_highres_stage_entries": 45,
+      "strategy_stage_counts": {
+        "0_no_pinch": 20,
+        "1_no_peak": 232,
+        "2_poor_region": 203,
+        "3_nice_region": 45
+      }
+    },
+    {
+      "random_highres_stage_entries": 26,
+      "random_peak_fraction_observed": 0.236,
+      "random_peak_passed": 118,
+      "random_stage_counts": {
+        "0_no_pinch": 0,
+        "1_no_peak": 382,
+        "2_poor_region": 92,
+        "3_nice_region": 26
+      },
+      "round": 2,
+      "seed": 424243,
+      "strategy_highres_stage_entries": 42,
+      "strategy_stage_counts": {
+        "0_no_pinch": 11,
+        "1_no_peak": 250,
+        "2_poor_region": 197,
+        "3_nice_region": 42
+      }
+    },
+    {
+      "random_highres_stage_entries": 38,
+      "random_peak_fraction_observed": 0.272,
+      "random_peak_passed": 136,
+      "random_stage_counts": {
+        "0_no_pinch": 0,
+        "1_no_peak": 364,
+        "2_poor_region": 98,
+        "3_nice_region": 38
+      },
+      "round": 3,
+      "seed": 424244,
+      "strategy_highres_stage_entries": 58,
+      "strategy_stage_counts": {
+        "0_no_pinch": 12,
+        "1_no_peak": 212,
+        "2_poor_region": 218,
+        "3_nice_region": 58
+      }
+    },
+    {
+      "random_highres_stage_entries": 38,
+      "random_peak_fraction_observed": 0.29,
+      "random_peak_passed": 145,
+      "random_stage_counts": {
+        "0_no_pinch": 0,
+        "1_no_peak": 355,
+        "2_poor_region": 107,
+        "3_nice_region": 38
+      },
+      "round": 4,
+      "seed": 424245,
+      "strategy_highres_stage_entries": 50,
+      "strategy_stage_counts": {
+        "0_no_pinch": 10,
+        "1_no_peak": 196,
+        "2_poor_region": 244,
+        "3_nice_region": 50
+      }
+    },
+    {
+      "random_highres_stage_entries": 34,
+      "random_peak_fraction_observed": 0.276,
+      "random_peak_passed": 138,
+      "random_stage_counts": {
+        "0_no_pinch": 0,
+        "1_no_peak": 362,
+        "2_poor_region": 104,
+        "3_nice_region": 34
+      },
+      "round": 5,
+      "seed": 424246,
+      "strategy_highres_stage_entries": 54,
+      "strategy_stage_counts": {
+        "0_no_pinch": 4,
+        "1_no_peak": 230,
+        "2_poor_region": 212,
+        "3_nice_region": 54
+      }
+    },
+    {
+      "random_highres_stage_entries": 163,
+      "random_peak_fraction_observed": 0.2704,
+      "random_peak_passed": 676,
+      "random_stage_counts": {
+        "0_no_pinch": 0,
+        "1_no_peak": 1824,
+        "2_poor_region": 513,
+        "3_nice_region": 163
+      },
+      "round": "total",
+      "seed": "all",
+      "strategy_highres_stage_entries": 249,
+      "strategy_stage_counts": {
+        "0_no_pinch": 57,
+        "1_no_peak": 1120,
+        "2_poor_region": 1074,
+        "3_nice_region": 249
+      }
+    }
+  ],
+  "first_investigation_rule": "first investigation, if a peak, ends at stage 2",
+  "gate_range": [
+    -2000.0,
+    0.0
+  ],
+  "iterations_per_round": 500,
+  "paper_reference": {
+    "figure5": {
+      "device1": {
+        "credible_80_percent_hours": [
+          1.9,
+          7.3
+        ],
+        "expected_hours_median": 2.8,
+        "search_space": "eight gates"
+      },
+      "device2": {
+        "credible_80_percent_hours": [
+          0.9,
+          1.6
+        ],
+        "expected_hours_median": 1.1,
+        "search_space": "seven gates, V6 fixed at 0 mV"
+      }
+    },
+    "notes": [
+      "paper per-round runs are indexed by device round, not paired with the local seed-ordered rounds; the local round number only reflects the seed order",
+      "the mock demo saves no two-dimensional current maps, so the paper reader counts cannot be compared with local stage entries",
+      "the random baseline records local stage entries only; it is not a paper success-image count",
+      "paper Fig. 5 timings require hardware wall-clock and are not reproduced"
+    ],
+    "supplement_table1": {
+      "per_round": [
+        {
+          "device1_labellers": [
+            7,
+            8,
+            7
+          ],
+          "device1_mean": 7.333333333333333,
+          "device2_labellers": [
+            2,
+            3,
+            1
+          ],
+          "device2_mean": 2.0,
+          "round": 1
+        },
+        {
+          "device1_labellers": [
+            7,
+            8,
+            6
+          ],
+          "device1_mean": 7.0,
+          "device2_labellers": [
+            1,
+            6,
+            6
+          ],
+          "device2_mean": 4.333333333333333,
+          "round": 2
+        },
+        {
+          "device1_labellers": [
+            5,
+            4,
+            6
+          ],
+          "device1_mean": 5.0,
+          "device2_labellers": [
+            0,
+            4,
+            2
+          ],
+          "device2_mean": 2.0,
+          "round": 3
+        },
+        {
+          "device1_labellers": [
+            5,
+            11,
+            10
+          ],
+          "device1_mean": 8.666666666666666,
+          "device2_labellers": [
+            3,
+            9,
+            7
+          ],
+          "device2_mean": 6.333333333333333,
+          "round": 4
+        },
+        {
+          "device1_labellers": [
+            4,
+            6,
+            4
+          ],
+          "device1_mean": 4.666666666666667,
+          "device2_labellers": [
+            3,
+            4,
+            5
+          ],
+          "device2_mean": 4.0,
+          "round": 5
+        }
+      ],
+      "totals": {
+        "device1_labellers": [
+          28,
+          37,
+          33
+        ],
+        "device1_mean": 6.533333333333333,
+        "device2_labellers": [
+          9,
+          26,
+          21
+        ],
+        "device2_mean": 3.733333333333333
+      },
+      "unit": "number of high-resolution current maps each of three readers independently identified as a double quantum dot"
+    }
+  },
+  "paper_reproduced": false,
+  "paper_validation_summary": "same-model random baseline parallel to the stored full-strategy rounds; local stage entries only, not paper success-image counts",
+  "peak_interval": [
+    -1000.0,
+    0.0
+  ],
+  "rounds": [
+    {
+      "highres_stage_entries": 27,
+      "iterations": 500,
+      "peak_expected": 125.0,
+      "peak_fraction_observed": 0.278,
+      "peak_passed": 139,
+      "peak_z_score": 1.4459137825841024,
+      "round": 1,
+      "seed": 424242,
+      "stage_counts": {
+        "0_no_pinch": 0,
+        "1_no_peak": 361,
+        "2_poor_region": 112,
+        "3_nice_region": 27
+      }
+    },
+    {
+      "highres_stage_entries": 26,
+      "iterations": 500,
+      "peak_expected": 125.0,
+      "peak_fraction_observed": 0.236,
+      "peak_passed": 118,
+      "peak_z_score": -0.7229568912920512,
+      "round": 2,
+      "seed": 424243,
+      "stage_counts": {
+        "0_no_pinch": 0,
+        "1_no_peak": 382,
+        "2_poor_region": 92,
+        "3_nice_region": 26
+      }
+    },
+    {
+      "highres_stage_entries": 38,
+      "iterations": 500,
+      "peak_expected": 125.0,
+      "peak_fraction_observed": 0.272,
+      "peak_passed": 136,
+      "peak_z_score": 1.136075114887509,
+      "round": 3,
+      "seed": 424244,
+      "stage_counts": {
+        "0_no_pinch": 0,
+        "1_no_peak": 364,
+        "2_poor_region": 98,
+        "3_nice_region": 38
+      }
+    },
+    {
+      "highres_stage_entries": 38,
+      "iterations": 500,
+      "peak_expected": 125.0,
+      "peak_fraction_observed": 0.29,
+      "peak_passed": 145,
+      "peak_z_score": 2.0655911179772892,
+      "round": 4,
+      "seed": 424245,
+      "stage_counts": {
+        "0_no_pinch": 0,
+        "1_no_peak": 355,
+        "2_poor_region": 107,
+        "3_nice_region": 38
+      }
+    },
+    {
+      "highres_stage_entries": 34,
+      "iterations": 500,
+      "peak_expected": 125.0,
+      "peak_fraction_observed": 0.276,
+      "peak_passed": 138,
+      "peak_z_score": 1.3426342266852378,
+      "round": 5,
+      "seed": 424246,
+      "stage_counts": {
+        "0_no_pinch": 0,
+        "1_no_peak": 362,
+        "2_poor_region": 104,
+        "3_nice_region": 34
+      }
+    }
+  ],
+  "scope": "uniform random-search baseline on the author AutoDot v1.0.1 mock device; stage counts only, no current maps for labelling",
+  "score_formula": "score = 100 / euclidean distance from (coordinate1, coordinate2) to (-500, -250)",
+  "score_scale": 100.0,
+  "seeds": [
+    424242,
+    424243,
+    424244,
+    424245,
+    424246
+  ],
+  "strategy_comparison_available": true,
+  "target_point": [
+    -500.0,
+    -250.0
+  ],
+  "theoretical_peak_fraction": 0.25,
+  "theoretical_peak_note": "P(peak) = (0.5)^2 because the two plunger coordinates must both fall strictly inside (-1000, 0)",
+  "threshold_rule": "if len(peak_history) > 10: max(0.001, linear_quantile(history, 0.85)); else 0.001; score >= threshold -> stage 3, otherwise stage 2",
+  "totals": {
+    "highres_stage_entries": 163,
+    "iterations": 2500,
+    "peak_expected": 625.0,
+    "peak_fraction_observed": 0.2704,
+    "peak_passed": 676,
+    "peak_z_score": 2.3555890982936734,
+    "round": "total",
+    "seed": "all",
+    "stage_counts": {
+      "0_no_pinch": 0,
+      "1_no_peak": 1824,
+      "2_poor_region": 513,
+      "3_nice_region": 163
+    }
+  },
+  "trials_csv": "trials.csv",
+  "upstream_commit": "34e0fcc6ddc2da39b65a2fe16065ffa5b278c6f7",
+  "upstream_tag": "v1.0.1",
+  "upstream_zenodo": "10.5281/zenodo.3966318"
+}

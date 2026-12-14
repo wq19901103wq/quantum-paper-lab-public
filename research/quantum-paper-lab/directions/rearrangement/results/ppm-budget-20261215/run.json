@@ -1,0 +1,57 @@
+{
+  "experiment": {
+    "id": "rearrangement-ppm-budget",
+    "direction": "rearrangement",
+    "script": "scripts/ppm_budget.py"
+  },
+  "status": "passed",
+  "paper_reproduced": false,
+  "exit_code": 0,
+  "elapsed_seconds": 0.16279516700888053,
+  "command": [
+    "python3",
+    "-B",
+    "scripts/ppm_budget.py",
+    "--replay",
+    "results/ppm-budget-20261215/counts.jsonl.gz",
+    "--output",
+    "results/ppm-budget-replay/metrics.json"
+  ],
+  "additional_commands": [
+    [
+      "python3",
+      "-B",
+      "scripts/ppm_budget.py",
+      "--workers",
+      "4",
+      "--output",
+      "results/ppm-budget-new/metrics.json"
+    ]
+  ],
+  "timestamp_utc": "2026-12-14T23:00:52.386345+00:00",
+  "environment": {
+    "python": "3.11.15",
+    "machine": "arm64",
+    "packages": {
+      "numpy": "1.26.4"
+    },
+    "OPENBLAS_NUM_THREADS": "1",
+    "VECLIB_MAXIMUM_THREADS": "1",
+    "OMP_NUM_THREADS": "1",
+    "MKL_NUM_THREADS": "1"
+  },
+  "sha256": {
+    "results/ppm-20261028/cases.jsonl.gz": "a078c785a011c33b1ece8eb314149e703832e23463b3f79149530b75fc04e632",
+    "results/ppm-20261028/metrics.json": "d0d9f193bd09e22223b4b189411dc5d7898cb87051246c51b948ad54348659de",
+    "results/ppm-budget-20261215/comparison.csv": "df86bdaee87d4804efce75fe2e73094b5370510a9994e221b6171277c19e5cb7",
+    "results/ppm-budget-20261215/counts.jsonl.gz": "c0090325bd8886e602093a4f5018c019d29520dae1ef54ee1cf022778048888a",
+    "results/ppm-budget-20261215/metrics.json": "3bcdc091c72ae8eed413b2182e8098f98cbc518e9d4946dc170d60020e388de0",
+    "results/ppm-budget-20261215/protocol.md": "667a5fdb3901f91530973d5e05242ffffad13e06bb629e8b2a0d5a8b97256a88",
+    "results/ppm-rectangular-20261215/metrics.json": "9a29d1469e77587b8d9cc8ba2800b3886059b6f49699b9920e96531312510e8b",
+    "results/ppm-square-20261215/metrics.json": "a4d75804aa9d7b72cf9333b930c1e1ddfb8ffe6b55d629a08974dad8a5c0b88f",
+    "scripts/ppm_budget.py": "e0a1e622874e87c7b0ec0a34c5108927f228ae21c078cc9ae3cea0f03eee07b1",
+    "scripts/ppm_rectangular.py": "f76ccdf6c46b3c60ac4f83a01e51cd96ad3be7127acede96c07ceb741b901521",
+    "scripts/ppm_square.py": "0fbb80b6d565c2e803d57fe0c257803eee4d60e41f8365322037f7d100465585",
+    "tests/test_ppm_budget.py": "0d1df1803a2dc01a155807608f44c197b10d1ff2e09b31a41f31d367241004b7"
+  }
+}

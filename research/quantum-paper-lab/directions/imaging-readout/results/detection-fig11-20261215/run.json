@@ -1,0 +1,41 @@
+{
+  "experiment": {
+    "id": "imaging-readout-detection-fig11",
+    "direction": "imaging-readout",
+    "script": "scripts/detection_fig11.py"
+  },
+  "status": "passed",
+  "paper_reproduced": false,
+  "exit_code": 0,
+  "elapsed_seconds": 0.023109792033210397,
+  "command": [
+    "python3",
+    "-B",
+    "scripts/detection_fig11.py",
+    "--reference",
+    "results/detection-fig11-20261215/reference.csv",
+    "--output",
+    "results/detection-fig11-replay/metrics.json"
+  ],
+  "additional_commands": [],
+  "timestamp_utc": "2026-12-14T23:14:19.838152+00:00",
+  "environment": {
+    "python": "3.11.15",
+    "machine": "arm64",
+    "packages": {},
+    "OPENBLAS_NUM_THREADS": "1",
+    "VECLIB_MAXIMUM_THREADS": "1",
+    "OMP_NUM_THREADS": "1",
+    "MKL_NUM_THREADS": "1"
+  },
+  "sha256": {
+    "results/author-detection-full-20261102/metrics.json": "6d585a4eef36f363d91f7e95c6d04b5700cead8e26244af0d3804631b48a141a",
+    "results/author-phase-detection-full-20261102/metrics.json": "bd12da1ebb1e0ae4345368e3295e4dce2c2f2504609f915d5bd4c7801b7d7cea",
+    "results/detection-fig11-20261215/comparison.csv": "d14a47a5ae0f789fbbbce7938fcd90b8cbc8487b7dfc52fc7f0f81ce56e5f433",
+    "results/detection-fig11-20261215/metrics.json": "0182140a5d0a976243bfdadf1cd9da2ce20bdb7455790398d5923a5f295e093c",
+    "results/detection-fig11-20261215/protocol.md": "ea3de189f2371d949e762d876101e26c550242112dff1d6892c4a2a645e18236",
+    "results/detection-fig11-20261215/reference.csv": "4a7012e1d9caf5419cc60e8efc44a5a9235c58588f44f138c22c263320fb551c",
+    "scripts/detection_fig11.py": "f27e67feff1a7b9f69e73bd75ffd5511316e5eac133022f82ab8f47da13fbd78",
+    "tests/test_detection_fig11.py": "a2f6a3b6171266f5604a4884b84fd763df84a08f4923c69419440cf91799d67b"
+  }
+}

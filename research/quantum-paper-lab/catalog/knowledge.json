@@ -3848,6 +3848,58 @@
         "cavity-qed",
         "reproduction-methods"
       ]
+    },
+    {
+      "id": "rlions-short-comparison",
+      "path": "directions/compilation/RLIONS_SHORT_COMPARISON.md",
+      "title": "Schier 等表 II 的 0.1 秒重排",
+      "category": "implementation",
+      "summary": "用公开的 QV6 编译日志与 SAT 步数计算表 II 最短预算的重排分布。",
+      "topic_ids": [
+        "compilation"
+      ]
+    },
+    {
+      "id": "ppm-budget-comparison",
+      "path": "directions/rearrangement/PPM_BUDGET_COMPARISON.md",
+      "title": "Li 等图 5 每个尺寸 1,000 次的重排",
+      "category": "implementation",
+      "summary": "按图 5 的试次数比较本地两种确定性调度与论文拟合值。",
+      "topic_ids": [
+        "rearrangement"
+      ]
+    },
+    {
+      "id": "moon-random-comparison",
+      "path": "directions/control/MOON_RANDOM_COMPARISON.md",
+      "title": "Moon 等图 5 的随机搜索基线",
+      "category": "implementation",
+      "summary": "在同一套 AutoDot 三维演示配置下比较随机搜索与完整策略。",
+      "topic_ids": [
+        "autonomous-experiments",
+        "quantum-control",
+        "reproduction-methods"
+      ]
+    },
+    {
+      "id": "detection-fig11-comparison",
+      "path": "directions/imaging-readout/DETECTION_FIG11_COMPARISON.md",
+      "title": "Winklmann 等图 11 的误报和漏报",
+      "category": "implementation",
+      "summary": "用两份全规模归档对照五种算法的 80 个原图折点。",
+      "topic_ids": [
+        "imaging-readout"
+      ]
+    },
+    {
+      "id": "rydberg-cutoff-comparison",
+      "path": "directions/control/RYDBERG_CUTOFF_COMPARISON.md",
+      "title": "里德堡 CNOT 表 1 的关断时刻",
+      "category": "implementation",
+      "summary": "从八条保存的脉冲重算完整 Lindblad 轨迹，对照原文四基态平均保真度与截断时刻。",
+      "topic_ids": [
+        "rydberg-control"
+      ]
     }
   ],
   "search_goal_groups": [
@@ -7711,7 +7763,8 @@
         "implementation-issues",
         "rydberg-leakage",
         "rydberg-stability",
-        "rydberg-fidelity-guard"
+        "rydberg-fidelity-guard",
+        "rydberg-cutoff-comparison"
       ],
       "relations": [
         {
@@ -7743,6 +7796,11 @@
           "catalog": "runs",
           "id": "control-rydberg-fidelity-guard",
           "reason": "最近的本地训练扩展；不代替原文方法。"
+        },
+        {
+          "catalog": "runs",
+          "id": "control-rydberg-cutoff",
+          "reason": "从八条保存的脉冲重算完整 Lindblad 轨迹，对照原文四基态平均保真度与截断时刻。"
         }
       ]
     },
@@ -7846,7 +7904,8 @@
         "ppo-astar-comparison",
         "mmh-cost-comparison",
         "fast-loading-comparison",
-        "ppm-square-comparison"
+        "ppm-square-comparison",
+        "ppm-budget-comparison"
       ],
       "relations": [
         {
@@ -8038,6 +8097,11 @@
           "catalog": "runs",
           "id": "rearrangement-ppm-square",
           "reason": "在 500 个方形初态上独立回放保序调度，按规模与图 5 的步数、总位移拟合比较。"
+        },
+        {
+          "catalog": "runs",
+          "id": "rearrangement-ppm-budget",
+          "reason": "按图 5 的试次数比较本地两种确定性调度与论文拟合值。"
         }
       ]
     },
@@ -8067,7 +8131,8 @@
         "projection-rounding-comparison",
         "hologram-phase-comparison",
         "fisher-curves-comparison",
-        "fisher-joint-comparison"
+        "fisher-joint-comparison",
+        "detection-fig11-comparison"
       ],
       "relations": [
         {
@@ -8169,6 +8234,11 @@
           "catalog": "runs",
           "id": "imaging-readout-fisher-joint",
           "reason": "对照图 5 全部 47 个可见标记，另按等先验高斯模型反求空位方差。"
+        },
+        {
+          "catalog": "runs",
+          "id": "imaging-readout-detection-fig11",
+          "reason": "用两份全规模归档对照五种算法的 80 个原图折点。"
         }
       ]
     },
@@ -8191,7 +8261,8 @@
         "zen-fault-orders-comparison",
         "lahiri-gross-basis-comparison",
         "adaptive-replay-comparison",
-        "rlions-gaps-comparison"
+        "rlions-gaps-comparison",
+        "rlions-short-comparison"
       ],
       "relations": [
         {
@@ -8233,6 +8304,11 @@
           "catalog": "runs",
           "id": "compilation-rlions-gaps",
           "reason": "对照作者归档的六行五列，按每档 5,000 次还原四类差距的次数。"
+        },
+        {
+          "catalog": "runs",
+          "id": "compilation-rlions-short",
+          "reason": "用公开的 QV6 编译日志与 SAT 步数计算表 II 最短预算的重排分布。"
         }
       ]
     },
@@ -8270,7 +8346,8 @@
         "snap-matched-comparison",
         "robust-response-comparison",
         "ghz-open-loop-comparison",
-        "robust-ramsey-comparison"
+        "robust-ramsey-comparison",
+        "moon-random-comparison"
       ],
       "relations": [
         {
@@ -8422,6 +8499,11 @@
           "catalog": "runs",
           "id": "control-robust-ramsey",
           "reason": "在 1,201 个失谐频点重算双脉冲转移概率，与原图下半部分标出的 0.995 频带比较。"
+        },
+        {
+          "catalog": "runs",
+          "id": "control-moon-random",
+          "reason": "在同一套 AutoDot 三维演示配置下比较随机搜索与完整策略。"
         }
       ]
     },
@@ -8649,7 +8731,8 @@
         "fujii-narma-comparison",
         "fujii-timer-comparison",
         "w-separable-comparison",
-        "boozer-recycling-comparison"
+        "boozer-recycling-comparison",
+        "moon-random-comparison"
       ],
       "relations": [
         {
@@ -9216,6 +9299,11 @@
           "catalog": "runs",
           "id": "control-boozer-recycling",
           "reason": "按正文与图注分别改变衰减通道，对照图 12a、12b 的腔内平均光子数。"
+        },
+        {
+          "catalog": "runs",
+          "id": "control-moon-random",
+          "reason": "在同一套 AutoDot 三维演示配置下比较随机搜索与完整策略。"
         }
       ]
     },
@@ -9502,7 +9590,8 @@
         "spin-tuning-comparison",
         "core-topic-coverage",
         "nv-sensing-comparison",
-        "moon-autodot-sim-comparison"
+        "moon-autodot-sim-comparison",
+        "moon-random-comparison"
       ],
       "relations": [
         {
@@ -9659,6 +9748,11 @@
           "catalog": "runs",
           "id": "control-nv-sensing-benchmarks",
           "reason": "原始评分、实测谱与脚本修订对应的图表结果。"
+        },
+        {
+          "catalog": "runs",
+          "id": "control-moon-random",
+          "reason": "在同一套 AutoDot 三维演示配置下比较随机搜索与完整策略。"
         }
       ]
     },

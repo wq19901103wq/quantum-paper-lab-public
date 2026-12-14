@@ -1,0 +1,50 @@
+{
+  "experiment": {
+    "id": "compilation-rlions-short",
+    "direction": "compilation",
+    "script": "scripts/rlions_short.py"
+  },
+  "status": "passed",
+  "paper_reproduced": false,
+  "exit_code": 0,
+  "elapsed_seconds": 0.24465187499299645,
+  "command": [
+    "python3",
+    "-B",
+    "scripts/rlions_short.py",
+    "--replay",
+    "results/rlions-short-20261215/metrics.json",
+    "--output",
+    "results/rlions-short-replay/metrics.json"
+  ],
+  "additional_commands": [
+    [
+      "python3",
+      "-B",
+      "scripts/rlions_short.py",
+      "--upstream",
+      "<rlions-0ff54cb1252b3fda1a7024ac42c8ca355c486d01>",
+      "--output",
+      "results/rlions-short-new/metrics.json"
+    ]
+  ],
+  "timestamp_utc": "2026-12-14T23:00:52.140766+00:00",
+  "environment": {
+    "python": "3.11.15",
+    "machine": "arm64",
+    "packages": {
+      "numpy": "1.26.4"
+    },
+    "OPENBLAS_NUM_THREADS": "1",
+    "VECLIB_MAXIMUM_THREADS": "1",
+    "OMP_NUM_THREADS": "1",
+    "MKL_NUM_THREADS": "1"
+  },
+  "sha256": {
+    "results/rlions-short-20261215/comparison.csv": "fa0db201dff4396776c8772ada02dde96ccc7a643addbb14dd69683688bbd621",
+    "results/rlions-short-20261215/metrics.json": "e7daee09c78f3ad57e6cb1233bcf62ac18e6fa4cb7b54d767e136c594817fe35",
+    "results/rlions-short-20261215/protocol.md": "7f1bb1c70aded38db9fcdd826250725a75d6bee736bd62ca5ac43c1c3346cc5a",
+    "scripts/rlions_short.py": "f25b42ce2498e55a1ac427acb00e47d7e50f269a56b0fc674c5cc01869224ce1",
+    "tests/test_rlions_short.py": "da8974bcd6c75039ed86c0370c48786b61403cb31e5e5dfea19ebe980e6a4399"
+  }
+}

@@ -14,7 +14,7 @@
 
 五个方向共登记 [64 篇论文](research/quantum-paper-lab/PAPERS.md)，**30 篇有仿真复现成果，其中 3 篇整篇达标、27 篇部分复现**。整篇达标要求模型、方法、基线、训练预算和结果选取规则与原文一致。部分复现按论文去重，下表的 26 篇加上单列的 [Sivak 等的图 5c](#图-5c-的规模效应)，每篇只算一次。公开实验数据的离线重算另列。
 
-按运行进度统计，58 篇已有运行记录，包含整篇达标的 3 篇、运行了参考实现的 34 篇、跑通部分作者工程的 16 篇和跑通配套基线的 5 篇。其余 4 篇还缺实现条件，2 篇是背景或综述。可查阅 [277 条运行记录](research/quantum-paper-lab/catalog/runs.json)、[复算示例](research/quantum-paper-lab/docs/REPRODUCTION_DIAGNOSIS.md)和[外部依赖说明](SYNC_SCOPE.md)。
+按运行进度统计，58 篇已有运行记录，包含整篇达标的 3 篇、运行了参考实现的 34 篇、跑通部分作者工程的 16 篇和跑通配套基线的 5 篇。其余 4 篇还缺实现条件，2 篇是背景或综述。可查阅 [282 条运行记录](research/quantum-paper-lab/catalog/runs.json)、[复算示例](research/quantum-paper-lab/docs/REPRODUCTION_DIAGNOSIS.md)和[外部依赖说明](SYNC_SCOPE.md)。
 
 ### 整篇仿真达标
 
@@ -70,6 +70,18 @@
 - **[144 比特 gross 码](research/quantum-paper-lab/directions/qec/LAHIRI_GROSS_COMPARISON.md)** 按附录给出的物理态制备，电路深度为 15，共 828 个双比特门。一至六阶均未出现未报警且超过纠错容限的故障。作者的逻辑位编号仍待确认。
 
 </details>
+
+### 编译、重排、量子点调谐、成像读出和里德堡门
+
+本批为 5 篇已有运行记录的论文补做原文对照。Li 等的试次数已补齐，Moon 等补做了随机搜索基线。表中记录仍有差距的结果，整篇达标数不变。
+
+| 论文与报告 | 本次结果 |
+| --- | --- |
+| [Schier 等表 II 的 0.1 秒重排](research/quantum-paper-lab/directions/compilation/RLIONS_SHORT_COMPARISON.md) | 比最优方案多用至少 3 步的比例为 2.20554%，原文为 1.82%。按归档重排，得到 1.82% 或更低的概率约为 0.355%。 |
+| [Li 等图 5 每个尺寸 1,000 次的重排](research/quantum-paper-lab/directions/rearrangement/PPM_BUDGET_COMPARISON.md) | 10,000 例中 9,924 例完成，76 例原子不足。矩形源 N=1,024 时为 38.528 步，较正文 35 步多 3.528 步。 |
+| [Moon 等图 5 的随机搜索基线](research/quantum-paper-lab/directions/control/MOON_RANDOM_COMPARISON.md) | 每种方法各 2,500 次。随机搜索有 163 次进入末阶段，完整策略有 249 次，相差 3.44 个百分点。 |
+| [Winklmann 等图 11 的误报和漏报](research/quantum-paper-lab/directions/imaging-readout/DETECTION_FIG11_COMPARISON.md) | 9 种配置各比较 8 档曝光。误报和漏报各有 4/72 项落在线条半宽内，没有一条完整曲线达标。 |
+| [里德堡 CNOT 表 1 的关断时刻](research/quantum-paper-lab/directions/control/RYDBERG_CUTOFF_COMPARISON.md) | 原文 0.336 μs 达 99.910%。本地八组此时为 62.7873%–65.8578%，最高分都在 0.400 μs，最好一组为 98.5131%。 |
 
 ### 计时容量、BB72 解码、W 态损耗与单原子激光
 

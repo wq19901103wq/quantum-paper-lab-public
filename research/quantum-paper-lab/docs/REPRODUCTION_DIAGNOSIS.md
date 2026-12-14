@@ -36,6 +36,26 @@ NARMA 目标用原信号递推，只对注入的量子态另作缩放。按式 (
 
 正文与图注对衰减通道的下标相反，需按始末能级列出两个模型。两个截断得到相同的光子数，仍未重现曲线。不可只凭稳态残差小认定模型参数正确。[原文对照](../directions/control/BOOZER_RECYCLING_COMPARISON.md) · [逐项结果](../directions/control/results/boozer-recycling-20261215/comparison.csv)
 
+## Schier 等表 II 的 0.1 秒重排
+
+先检查每题最快三条时间之和，再按无放回的有序对计数。本地初版程序把累计概率越过分位点后的下一格当成了端点，导致区间偏大一格。用集中在单点的概率分布发现并修正，逐次卷积与按题卷积的五组区间现已一致。[原文对照](../directions/compilation/RLIONS_SHORT_COMPARISON.md) · [逐项结果](../directions/compilation/results/rlions-short-20261215/comparison.csv)
+
+## Li 等图 5 每个尺寸 1,000 次的重排
+
+增加试次前，先按形状、尺寸、种子和试次逐个恢复旧输入。对全部输入单列供给不足，保留成功数作为均值的分母。正文单点、回归预测和本地试次均值分别对照，不能把拟合曲线当作逐点真值。[原文对照](../directions/rearrangement/PPM_BUDGET_COMPARISON.md) · [逐项结果](../directions/rearrangement/results/ppm-budget-20261215/comparison.csv)
+
+## Moon 等图 5 的随机搜索基线
+
+动态门限启用依据是是否已有调查，分位数只使用其中过峰的分数。初版等到有过峰历史才启用，错过了四轮中各一个候选。按上游判断顺序修正后，五轮合计从 159 变成 163。用首点过峰和先失败再过峰两种序列分别测试。[原文对照](../directions/control/MOON_RANDOM_COMPARISON.md) · [逐项结果](../directions/control/results/moon-random-20261215/comparison.csv)
+
+## Winklmann 等图 11 的误报和漏报
+
+用图中的曝光标定核对所有横坐标，再从空位和占据位两种分母还原纵坐标。相同帧上重复运行的算法只用于确认两次统计相同。复现配置不同会增加对照项数，不会增加论文原图的折点数。[原文对照](../directions/imaging-readout/DETECTION_FIG11_COMPARISON.md) · [逐项结果](../directions/imaging-readout/results/detection-fig11-20261215/comparison.csv)
+
+## 里德堡 CNOT 表 1 的关断时刻
+
+先确认目标函数与论文评分是否一致。早期汇报突出 Haar 门指标，改用原文四基态平均后还需同时报告最佳时刻。逐段重算发现，本地在论文时刻仍有超过三成的占据泄漏。各自最高分会掩盖这个差别。[原文对照](../directions/control/RYDBERG_CUTOFF_COMPARISON.md) · [逐项结果](../directions/control/results/rydberg-cutoff-20261215/comparison.csv)
+
 ## 表 I 高精度复算
 
 相邻有效数字的间隔在十进制整次幂处改变。初稿把一位有效数字 1 的舍入下界写成 0.5，检查前一个可表示数 0.9 后改为 0.95。用有理数核算 AA 的成本和误差，在输入错误率 0.0099 处两项分别偏低和偏高。利用单调性，可排除不作中间舍入时同一个输入错误率同时满足两项的可能。[原文对照](../directions/qec/MEK_PRECISION_COMPARISON.md) · [逐项结果](../directions/qec/results/mek-precision-20261215/comparison.csv)

@@ -1,0 +1,44 @@
+{
+  "experiment": {
+    "id": "control-moon-random",
+    "direction": "control",
+    "script": "scripts/moon_random.py"
+  },
+  "status": "passed",
+  "paper_reproduced": false,
+  "exit_code": 0,
+  "elapsed_seconds": 0.031064917042385787,
+  "command": [
+    "python3",
+    "-B",
+    "scripts/moon_random.py",
+    "--output",
+    "results/moon-random-replay/metrics.json"
+  ],
+  "additional_commands": [],
+  "timestamp_utc": "2026-12-14T23:08:03.319706+00:00",
+  "environment": {
+    "python": "3.11.15",
+    "machine": "arm64",
+    "packages": {
+      "numpy": "1.26.4"
+    },
+    "OPENBLAS_NUM_THREADS": "1",
+    "VECLIB_MAXIMUM_THREADS": "1",
+    "OMP_NUM_THREADS": "1",
+    "MKL_NUM_THREADS": "1"
+  },
+  "sha256": {
+    "results/moon-autodot-sim-20261209/run-1-500-424242/metrics.json": "066a189e79aece34cf7570d74a9d08111398efef161921b4aef58a7504860888",
+    "results/moon-autodot-sim-20261209/run-2-500-424243/metrics.json": "2373d47fbda9e7a838987c3d20857bf66b999ab63d2e0a07749eacc3d6cdffbc",
+    "results/moon-autodot-sim-20261209/run-3-500-424244/metrics.json": "09948c5a61b1922d06ec7768e1c84956e36f41352195a84548efecc8d6ddfdeb",
+    "results/moon-autodot-sim-20261209/run-4-500-424245/metrics.json": "80992cda2440cc8866b2fd77adc644180e8f2417b3cceadc4221775a5e21837c",
+    "results/moon-autodot-sim-20261209/run-5-500-424246/metrics.json": "83fc2e98fe3a076658342277e57abe56c09382d575114899ee7283b64ba1e7c3",
+    "results/moon-random-20261215/comparison.csv": "bb43670d4b8b21605bffbed2b23fdd4cf1951589a48fef89aa578d13cbf7ca33",
+    "results/moon-random-20261215/metrics.json": "15bc716b3459699d49cbe1facc25ba3ea830d3ac66ef65d9f3db537727ce3bcc",
+    "results/moon-random-20261215/protocol.md": "3a2886451528720b9f1a36b3467661edf59dd576d4a1d822a93252295aeb759d",
+    "results/moon-random-20261215/trials.csv": "f77b7ed4d9a6897dc8377ecbdb11c1ab0caa78125d021e0cc39539e3b9d99925",
+    "scripts/moon_random.py": "593444e404088e3f39ba55875ea5f7419534c69fc19a72cf60dd2bf041c4a447",
+    "tests/test_moon_random.py": "56ccb6721b4395050ee801bbd9aa1c77c86622d75482411d9a9e5f65c7112b15"
+  }
+}

@@ -1,6 +1,6 @@
 # 逐篇实现清单
 
-共 64 篇，277 项运行记录（含本地模拟与分析）；完整复现 3 篇。
+共 64 篇，282 项运行记录（含本地模拟与分析）；完整复现 3 篇。
 
 查跨方向的论文、方法和原文，可打开 [AI × 量子计算逐篇书目](docs/AI_QUANTUM_PAPERS.md)。本表按实现登记统计。
 
@@ -10,11 +10,11 @@
 
 | 方向 | 篇数 | 当前状态 |
 | --- | ---: | --- |
-| [原子重排](directions/rearrangement/PAPERS.md) | 10 | 45 项运行记录；完整复现 0 篇 |
-| [成像、光镊生成与读出](directions/imaging-readout/PAPERS.md) | 7 | 34 项运行记录；完整复现 0 篇 |
-| [实验控制与自动优化](directions/control/PAPERS.md) | 28 | 108 项运行记录；完整复现 1 篇 |
+| [原子重排](directions/rearrangement/PAPERS.md) | 10 | 46 项运行记录；完整复现 0 篇 |
+| [成像、光镊生成与读出](directions/imaging-readout/PAPERS.md) | 7 | 35 项运行记录；完整复现 0 篇 |
+| [实验控制与自动优化](directions/control/PAPERS.md) | 28 | 110 项运行记录；完整复现 1 篇 |
 | [纠错与神经解码](directions/qec/PAPERS.md) | 17 | 84 项运行记录；完整复现 2 篇 |
-| [编译与调度](directions/compilation/PAPERS.md) | 2 | 6 项运行记录；完整复现 0 篇 |
+| [编译与调度](directions/compilation/PAPERS.md) | 2 | 7 项运行记录；完整复现 0 篇 |
 
 状态分布：
 
@@ -304,3 +304,8 @@
 - [Hu 等 BB72 的九个噪声点](directions/qec/results/graphqec-tail-20261215/metrics.json)：新增 24 万次采样，三个新点中只有 0.60% 在预定范围内。合计 9 点有 5 点符合范围，本地错误率均偏高。 限制：九点来自两组软件版本，不能把差异仅归因于噪声。
 - [Lougovski 等图 11、12 的纯态下界](directions/control/results/w-separable-20261215/metrics.json)：25 个原图点中，8 个超出纯态下界允许范围。图 11 在 R=0.2 的 1+3 纯态下界比原图高 0.021408，混态仍不能排除。 限制：1+3 的纯态界不能推广到混态，分支搜索仍有未展开区域。
 - [Boozer 等图 12 的四能级激光模型](directions/control/results/boozer-recycling-20261215/metrics.json)：正文参数下，90 个理论曲线顶点仅两个零泵浦点吻合。最大绝对差为 0.003752，改用图注通道后升至 0.103178。 限制：图 12a、12b 的非零泵浦点均超差，正文与图注的衰减下标不一致。
+- [Schier 等表 II 的 0.1 秒重排](directions/compilation/results/rlions-short-20261215/metrics.json)：比最优方案多用至少 3 步的比例为 2.20554%，原文为 1.82%。按归档重排，得到 1.82% 或更低的概率约为 0.355%。 限制：只分析作者日志的重排波动，未重训策略。期望值与原文 5 格均超出原容差。
+- [Li 等图 5 每个尺寸 1,000 次的重排](directions/rearrangement/results/ppm-budget-20261215/metrics.json)：10,000 例中 9,924 例完成，76 例原子不足。矩形源 N=1,024 时为 38.528 步，较正文 35 步多 3.528 步。 限制：试次已经补齐。匹配、轨迹修正和位移计分仍与原实现有差异。
+- [Moon 等图 5 的随机搜索基线](directions/control/results/moon-random-20261215/metrics.json)：每种方法各 2,500 次。随机搜索有 163 次进入末阶段，完整策略有 249 次，相差 3.44 个百分点。 限制：两种搜索的末阶段都只有坐标，不能据此比较成功图数。
+- [Winklmann 等图 11 的误报和漏报](directions/imaging-readout/results/detection-fig11-20261215/metrics.json)：9 种配置各比较 8 档曝光。误报和漏报各有 4/72 项落在线条半宽内，没有一条完整曲线达标。 限制：同一算法的不同设置分别统计，论文的相机、阈值与配置选择仍未完全对齐。
+- [里德堡 CNOT 表 1 的关断时刻](directions/control/results/rydberg-cutoff-20261215/metrics.json)：原文 0.336 μs 达 99.910%。本地八组此时为 62.7873%–65.8578%，最高分都在 0.400 μs，最好一组为 98.5131%。 限制：沿用本地扩展脉冲和既有搜索。未对齐原文 IU 的训练预算、奖励和初始化。
