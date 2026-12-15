@@ -1,0 +1,392 @@
+{
+  "author_schedule_identified": false,
+  "flip_mismatch": 0,
+  "frames": {
+    "Flip": {
+      "cells": 64,
+      "counts": [
+        10,
+        8,
+        9,
+        8
+      ],
+      "quadrants": [
+        "1110/1001/1110/0110",
+        "0101/1010/0101/1001",
+        "1101/0110/1001/1001",
+        "0110/1011/0110/0001"
+      ],
+      "restored_center_filled": 8,
+      "total": 35
+    },
+    "Move1": {
+      "cells": 64,
+      "counts": [
+        11,
+        8,
+        9,
+        8
+      ],
+      "quadrants": [
+        "1111/0101/0111/0011",
+        "0011/0101/0011/0101",
+        "0111/0011/0101/0101",
+        "0011/0111/0011/0001"
+      ],
+      "restored_center_filled": 12,
+      "total": 36
+    },
+    "Move2": {
+      "cells": 64,
+      "counts": [
+        11,
+        8,
+        9,
+        8
+      ],
+      "quadrants": [
+        "1111/0101/0111/0011",
+        "0011/0101/0011/0011",
+        "0111/0011/0011/0011",
+        "0001/0011/0111/0011"
+      ],
+      "restored_center_filled": 16,
+      "total": 36
+    },
+    "Split": {
+      "cells": 64,
+      "counts": [
+        10,
+        8,
+        9,
+        8
+      ],
+      "quadrants": [
+        "1110/1001/1110/0110",
+        "1010/0101/1010/1001",
+        "1001/1001/0110/1101",
+        "1000/0110/1101/0110"
+      ],
+      "total": 35
+    }
+  },
+  "initial": "11101010/10010101/11101010/01101001/10011000/10010110/01101101/11010110",
+  "initial_total": 35,
+  "paper": "arXiv:2411.12401v1 Fig.4 p.3",
+  "paper_reproduced": false,
+  "policies": {
+    "HV": [
+      {
+        "center_filled": 15,
+        "counts": [
+          10,
+          8,
+          9,
+          8
+        ],
+        "mismatch": 13,
+        "mismatch_per_quadrant": [
+          3,
+          4,
+          2,
+          4
+        ],
+        "quadrants": [
+          "0011/0101/0111/0111",
+          "0001/0011/0011/0111",
+          "0101/0011/0111/0101",
+          "0001/0011/1011/0011"
+        ],
+        "restored_board": "00111000/01011100/01111100/01111110/01011100/01111101/00111100/01011000"
+      },
+      {
+        "center_filled": 16,
+        "counts": [
+          10,
+          8,
+          9,
+          8
+        ],
+        "mismatch": 13,
+        "mismatch_per_quadrant": [
+          5,
+          4,
+          2,
+          2
+        ],
+        "quadrants": [
+          "0011/0011/0111/0111",
+          "0001/0011/0011/0111",
+          "0011/0011/0011/0111",
+          "0001/0011/0011/1011"
+        ],
+        "restored_board": "00111000/00111100/01111100/01111110/01111101/00111100/00111100/00111000"
+      }
+    ],
+    "VH": [
+      {
+        "center_filled": 15,
+        "counts": [
+          10,
+          8,
+          9,
+          8
+        ],
+        "mismatch": 25,
+        "mismatch_per_quadrant": [
+          7,
+          6,
+          4,
+          8
+        ],
+        "quadrants": [
+          "0011/0010/1111/0111",
+          "0001/0000/1111/0111",
+          "0101/0010/1111/0101",
+          "0000/0001/1111/0111"
+        ],
+        "restored_board": "00111000/00100000/11111111/01111110/01011110/11111111/00101000/01010000"
+      },
+      {
+        "center_filled": 16,
+        "counts": [
+          10,
+          8,
+          9,
+          8
+        ],
+        "mismatch": 21,
+        "mismatch_per_quadrant": [
+          5,
+          6,
+          6,
+          4
+        ],
+        "quadrants": [
+          "0011/0001/0111/1111",
+          "0001/0000/0111/1111",
+          "0011/0000/0111/1111",
+          "0000/0001/0111/1111"
+        ],
+        "restored_board": "00111000/00010000/01111110/11111111/11111111/01111110/00001000/00110000"
+      }
+    ]
+  },
+  "quadrant_order": [
+    "TL",
+    "TR",
+    "BL",
+    "BR"
+  ],
+  "split_mismatch": 0,
+  "transitions": {
+    "Flip->Move1": {
+      "conservation_mismatch_lower_bound": 1,
+      "count_delta": [
+        1,
+        0,
+        0,
+        0
+      ],
+      "line_models": {
+        "BL": {
+          "H": {
+            "best_endpoints": 1,
+            "minimum_mismatch": 6,
+            "unique_endpoints": 3
+          },
+          "HV": {
+            "best_endpoints": 2,
+            "minimum_mismatch": 6,
+            "unique_endpoints": 14
+          },
+          "V": {
+            "best_endpoints": 4,
+            "minimum_mismatch": 8,
+            "unique_endpoints": 6
+          },
+          "VH": {
+            "best_endpoints": 4,
+            "minimum_mismatch": 6,
+            "unique_endpoints": 18
+          }
+        },
+        "BR": {
+          "H": {
+            "best_endpoints": 1,
+            "minimum_mismatch": 2,
+            "unique_endpoints": 18
+          },
+          "HV": {
+            "best_endpoints": 12,
+            "minimum_mismatch": 2,
+            "unique_endpoints": 332
+          },
+          "V": {
+            "best_endpoints": 6,
+            "minimum_mismatch": 4,
+            "unique_endpoints": 24
+          },
+          "VH": {
+            "best_endpoints": 10,
+            "minimum_mismatch": 2,
+            "unique_endpoints": 436
+          }
+        },
+        "TL": {
+          "H": {
+            "best_endpoints": 2,
+            "minimum_mismatch": 3,
+            "unique_endpoints": 12
+          },
+          "HV": {
+            "best_endpoints": 1,
+            "minimum_mismatch": 1,
+            "unique_endpoints": 76
+          },
+          "V": {
+            "best_endpoints": 3,
+            "minimum_mismatch": 7,
+            "unique_endpoints": 6
+          },
+          "VH": {
+            "best_endpoints": 1,
+            "minimum_mismatch": 1,
+            "unique_endpoints": 76
+          }
+        },
+        "TR": {
+          "H": {
+            "best_endpoints": 4,
+            "minimum_mismatch": 6,
+            "unique_endpoints": 8
+          },
+          "HV": {
+            "best_endpoints": 6,
+            "minimum_mismatch": 4,
+            "unique_endpoints": 80
+          },
+          "V": {
+            "best_endpoints": 4,
+            "minimum_mismatch": 4,
+            "unique_endpoints": 12
+          },
+          "VH": {
+            "best_endpoints": 14,
+            "minimum_mismatch": 4,
+            "unique_endpoints": 76
+          }
+        }
+      }
+    },
+    "Move1->Move2": {
+      "conservation_mismatch_lower_bound": 0,
+      "count_delta": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "line_models": {
+        "BL": {
+          "H": {
+            "best_endpoints": 4,
+            "minimum_mismatch": 4,
+            "unique_endpoints": 16
+          },
+          "HV": {
+            "best_endpoints": 16,
+            "minimum_mismatch": 4,
+            "unique_endpoints": 100
+          },
+          "V": {
+            "best_endpoints": 2,
+            "minimum_mismatch": 4,
+            "unique_endpoints": 2
+          },
+          "VH": {
+            "best_endpoints": 6,
+            "minimum_mismatch": 4,
+            "unique_endpoints": 32
+          }
+        },
+        "BR": {
+          "H": {
+            "best_endpoints": 4,
+            "minimum_mismatch": 4,
+            "unique_endpoints": 16
+          },
+          "HV": {
+            "best_endpoints": 1,
+            "minimum_mismatch": 0,
+            "unique_endpoints": 186
+          },
+          "V": {
+            "best_endpoints": 1,
+            "minimum_mismatch": 0,
+            "unique_endpoints": 6
+          },
+          "VH": {
+            "best_endpoints": 1,
+            "minimum_mismatch": 0,
+            "unique_endpoints": 96
+          }
+        },
+        "TL": {
+          "H": {
+            "best_endpoints": 1,
+            "minimum_mismatch": 0,
+            "unique_endpoints": 8
+          },
+          "HV": {
+            "best_endpoints": 1,
+            "minimum_mismatch": 0,
+            "unique_endpoints": 32
+          },
+          "V": {
+            "best_endpoints": 1,
+            "minimum_mismatch": 0,
+            "unique_endpoints": 4
+          },
+          "VH": {
+            "best_endpoints": 1,
+            "minimum_mismatch": 0,
+            "unique_endpoints": 32
+          }
+        },
+        "TR": {
+          "H": {
+            "best_endpoints": 2,
+            "minimum_mismatch": 2,
+            "unique_endpoints": 16
+          },
+          "HV": {
+            "best_endpoints": 5,
+            "minimum_mismatch": 2,
+            "unique_endpoints": 134
+          },
+          "V": {
+            "best_endpoints": 1,
+            "minimum_mismatch": 2,
+            "unique_endpoints": 4
+          },
+          "VH": {
+            "best_endpoints": 2,
+            "minimum_mismatch": 2,
+            "unique_endpoints": 64
+          }
+        }
+      }
+    },
+    "Split->Flip": {
+      "conservation_mismatch_lower_bound": 0,
+      "count_delta": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "line_models": null
+    }
+  }
+}

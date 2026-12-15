@@ -2245,6 +2245,27 @@
       "environment": ".deps/bk98",
       "script": "scripts/bk_scale.py",
       "scope": "保持物理归一化和观察方向，对两幅投影共用的纵轴比例及零点求界。"
+    },
+    {
+      "id": "rearrangement-ppm-markers",
+      "direction": "rearrangement",
+      "environment": ".venv-rl",
+      "script": "scripts/ppm_markers.py",
+      "scope": "按正式 PDF 中的十个规模模拟两种源，每组 1,000 次，比较步数与位移的均值和标准差。"
+    },
+    {
+      "id": "rearrangement-qrm-schedule",
+      "direction": "rearrangement",
+      "environment": ".venv-rl",
+      "script": "scripts/qrm_schedule.py",
+      "scope": "从论文五帧读取 320 个格子，前推分区、翻转和两轮移动，检查每帧原子数。"
+    },
+    {
+      "id": "control-mot-mixture",
+      "direction": "control",
+      "environment": ".deps/bk98",
+      "script": "scripts/mot_mixture.py",
+      "scope": "复算 200 对轨迹的两组 25 步均值，检验能否用一组共同种子权重同时对齐。"
     }
   ]
 }

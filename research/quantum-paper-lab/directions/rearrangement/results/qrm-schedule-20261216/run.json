@@ -1,0 +1,57 @@
+{
+  "experiment": {
+    "id": "rearrangement-qrm-schedule",
+    "direction": "rearrangement",
+    "script": "scripts/qrm_schedule.py"
+  },
+  "status": "passed",
+  "result_kind": "schedule_diagnostic",
+  "status_scope": "execution",
+  "exit_code": 0,
+  "paper_reproduced": false,
+  "scope": "从论文五帧读取 320 个格子，前推分区、翻转和两轮移动，检查每帧原子数。",
+  "command": [
+    "python3.11",
+    "-B",
+    "scripts/qrm_schedule.py",
+    "--output",
+    "replay/qrm-schedule/metrics.json"
+  ],
+  "test_command": [
+    "python3.11",
+    "-B",
+    "-m",
+    "unittest",
+    "discover",
+    "-s",
+    "tests",
+    "-p",
+    "test_qrm_schedule.py"
+  ],
+  "summary": "分区、翻转均为 64/64。第一次移动时原图从 35 个黑点增至 36 个。",
+  "limitations": "本地守恒调度填满中央 16 格，最终全板仍与图示相差 13 格。",
+  "sha256": {
+    "results/qrm-schedule-20261216/comparison.csv": "80e2e58b00a50426788e58db5fe19e71ff2a801b705fb7faf060c17fccbc2792",
+    "results/qrm-schedule-20261216/metrics.json": "41b5f4fdfcd6f02a075b5570b2b9dae2d0a0544ee0a65163d683ca2e61fa2f5a",
+    "results/qrm-schedule-20261216/protocol.md": "5d701f51819cef9ed09795c6eedde7d89999463de771c2d14fb257ec091a4cd4",
+    "scripts/qrm_reachable.py": "600c9aae65d0540d4f5852868fe80cea9d4802515db60131050fa80fdbce610a",
+    "scripts/qrm_schedule.py": "d8dae3c81b21315a24fc3b585acaf354a3ccd5a51b3109b9a4b1388616db8da0",
+    "scripts/read_qrm_schedule.py": "53cff32a57a61b4c907b986e3166c1f3f09eccd0f317c35f568caa69f833dfe3",
+    "tests/test_qrm_schedule.py": "bd45427c9862b77d5189f60e35982c133e5f8ccfac4ecc425f2a132e3b654e3e"
+  },
+  "environment": {
+    "python": "3.11.15",
+    "packages": {},
+    "extraction": "Poppler 26.06.0"
+  },
+  "paper_id": "arxiv:2411.12401",
+  "paper": "https://arxiv.org/pdf/2411.12401v1#page=3",
+  "script_sha256": "d8dae3c81b21315a24fc3b585acaf354a3ccd5a51b3109b9a4b1388616db8da0",
+  "pdf_sha256": "84f1ecbb839db3ec90e3735a9459e5a12fbfeefc4497d0728ed69bac5bcacdac",
+  "raw_commands": [
+    "mkdir -p replay/qrm-schedule",
+    "curl -fsSL https://arxiv.org/pdf/2411.12401v1 -o replay/qrm-schedule/qrm.pdf",
+    "pdftoppm -f 3 -l 3 -singlefile -scale-to 3200 -x 145 -y 780 -W 1785 -H 338 -gray replay/qrm-schedule/qrm.pdf replay/qrm-schedule/diagram",
+    "python3.11 -B scripts/read_qrm_schedule.py replay/qrm-schedule/diagram.pgm"
+  ]
+}

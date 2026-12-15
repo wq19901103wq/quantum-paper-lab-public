@@ -1,0 +1,80 @@
+{
+  "experiment": {
+    "id": "rearrangement-ppm-markers",
+    "direction": "rearrangement",
+    "script": "scripts/ppm_markers.py"
+  },
+  "status": "passed",
+  "result_kind": "scheduler_simulation",
+  "status_scope": "execution",
+  "exit_code": 0,
+  "paper_reproduced": false,
+  "scope": "按正式 PDF 中的十个规模模拟两种源，每组 1,000 次，比较步数与位移的均值和标准差。",
+  "command": [
+    "python3.11",
+    "-B",
+    "scripts/ppm_markers.py",
+    "--output",
+    "replay/ppm-markers/metrics.json"
+  ],
+  "test_command": [
+    "python3.11",
+    "-B",
+    "-m",
+    "unittest",
+    "discover",
+    "-s",
+    "tests",
+    "-p",
+    "test_ppm_markers.py"
+  ],
+  "summary": "20,000 例全部完成装配。矩形源 1,024 位点时，图上约 34.372 步，正文 35 步，本地 38.528 步。",
+  "limitations": "40 个均值中仅 1 个与标记相容，尚缺作者的逐批调度和计分。",
+  "sha256": {
+    "results/ppm-budget-20261215/counts.jsonl.gz": "c0090325bd8886e602093a4f5018c019d29520dae1ef54ee1cf022778048888a",
+    "results/ppm-markers-20261216/comparison.csv": "b60c41defb8ebda0e985105b6ad5e1e250f95e5e37c08963016a6cdbbbc29888",
+    "results/ppm-markers-20261216/comparison.png": "0b7d9a6d60ea6326ebbbda214cde77edda2c4642847f9b24cd91ffabfe112f40",
+    "results/ppm-markers-20261216/metrics.json": "2863313952cb5abbcc404f1b84df8674a037452bf5303e211b4369457ec28cbc",
+    "results/ppm-markers-20261216/new.jsonl.gz": "5881af849e3edf2c74ff92512c15e33d61e0107991851642eb3c3caf19312bca",
+    "results/ppm-markers-20261216/protocol.md": "25b714e292b20c74aca89df96918b2363bc4690bb1c8970d80e03c2ffeb070fb",
+    "results/ppm-markers-20261216/reference.csv": "aa21dc3a4285acf55ed0920098c52a02b37c60ea07dd9d6f9324c6154827a9fd",
+    "scripts/plot_ppm_markers.py": "c206a7881ca3a45424ee3ef4470581952cde5687f1f52418fa9b57f13e64b2d1",
+    "scripts/ppm_budget.py": "e0a1e622874e87c7b0ec0a34c5108927f228ae21c078cc9ae3cea0f03eee07b1",
+    "scripts/ppm_markers.py": "4ac940d11ed7969fab2cb049cb97eabafae4a2d5d450fee15c23d726c3eecf33",
+    "scripts/ppm_rectangular.py": "f76ccdf6c46b3c60ac4f83a01e51cd96ad3be7127acede96c07ceb741b901521",
+    "scripts/ppm_square.py": "0fbb80b6d565c2e803d57fe0c257803eee4d60e41f8365322037f7d100465585",
+    "scripts/read_ppm_markers.py": "8c913c5347c89268b28e0726a576af19828cce15298c2fddb673b1810ad24800",
+    "scripts/sample_ppm_markers.py": "a514bf39493ba2551285db1c596f3725b88f04667fbafc2cd5990a932c2d07ec",
+    "tests/test_ppm_markers.py": "a333b8bbcc6c176cef9b8c4468d738238870f8a709227d1099c98fae18217d2f"
+  },
+  "environment": {
+    "python": "3.11.15",
+    "packages": {},
+    "simulation": {
+      "numpy": "1.26.4"
+    },
+    "figure": "matplotlib 3.11.2",
+    "extraction": "Poppler 26.06.0"
+  },
+  "paper_id": "https://opg.optica.org/oe/fulltext.cfm",
+  "paper": "https://doi.org/10.1364/OE.578094",
+  "script_sha256": "4ac940d11ed7969fab2cb049cb97eabafae4a2d5d450fee15c23d726c3eecf33",
+  "figure_command": [
+    "python3.11",
+    "-B",
+    "scripts/plot_ppm_markers.py",
+    "replay/ppm-markers"
+  ],
+  "pdf_sha256": "372afb37becead01f0418d5b6f6e290240cc1fb6be42d72bdbb763ba57f75375",
+  "raw_commands": [
+    "mkdir -p replay/ppm-markers",
+    "cd replay/ppm-markers",
+    "curl -fsSL https://laserspec.sxu.edu.cn/docs/2025-11/62a7770cc09f411e885f7f02d7d3b3d2.pdf -o ppm.pdf",
+    "pdftocairo -svg -f 7 -l 7 ppm.pdf ppm.svg",
+    "python3.11 -B ../../scripts/read_ppm_markers.py ppm.svg --output reference.csv",
+    "cmp reference.csv ../../results/ppm-markers-20261216/reference.csv",
+    "python3.11 -B ../../scripts/sample_ppm_markers.py --workers 4 --output new.jsonl.gz",
+    "gzip -dc new.jsonl.gz > fresh.jsonl",
+    "gzip -dc ../../results/ppm-markers-20261216/new.jsonl.gz | cmp fresh.jsonl -"
+  ]
+}

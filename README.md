@@ -14,7 +14,7 @@
 
 五个方向共登记 [64 篇论文](research/quantum-paper-lab/PAPERS.md)，**35 篇有仿真复现成果，其中 4 篇整篇达标、31 篇部分复现**。整篇达标要求模型、方法、基线、训练预算和结果选取规则与原文一致。部分复现按论文去重，下表的 30 篇加上单列的 [Sivak 等的图 5c](#图-5c-的规模效应)，每篇只算一次。公开实验数据的离线重算另列。
 
-按运行进度统计，58 篇已有运行记录，包含整篇达标的 4 篇、运行了参考实现的 33 篇、跑通部分作者工程的 16 篇和跑通配套基线的 5 篇。其余 4 篇还缺实现条件，2 篇是背景或综述。可查阅 [405 条运行记录](research/quantum-paper-lab/catalog/runs.json)、[复算示例](research/quantum-paper-lab/docs/REPRODUCTION_DIAGNOSIS.md)和[外部依赖说明](SYNC_SCOPE.md)。
+按运行进度统计，58 篇已有运行记录，包含整篇达标的 4 篇、运行了参考实现的 33 篇、跑通部分作者工程的 16 篇和跑通配套基线的 5 篇。其余 4 篇还缺实现条件，2 篇是背景或综述。可查阅 [408 条运行记录](research/quantum-paper-lab/catalog/runs.json)、[复算示例](research/quantum-paper-lab/docs/REPRODUCTION_DIAGNOSIS.md)和[外部依赖说明](SYNC_SCOPE.md)。
 
 ### 整篇仿真达标
 
@@ -78,6 +78,16 @@
 - **[144 比特 gross 码](research/quantum-paper-lab/directions/qec/LAHIRI_GROSS_COMPARISON.md)** 按附录给出的物理态制备，电路深度为 15，共 828 个双比特门。一至六阶均未出现未报警且超过纠错容限的故障。作者的逻辑位编号仍待确认。
 
 </details>
+
+### 仍待达标的重排与磁光阱仿真
+
+[两万次装配与原图的逐点比较](research/quantum-paper-lab/directions/rearrangement/results/ppm-markers-20261216/comparison.png)覆盖两种源阵列各十个规模。三篇论文均保持已运行、待达标状态。
+
+| 原文与复跑 | 本次结果 | 仍未解决的问题 |
+|---|---|---|
+| [Li 等图 5 的并行重排](research/quantum-paper-lab/directions/rearrangement/PPM_MARKERS_COMPARISON.md) | 20,000 例全部完成装配。矩形源 1,024 位点时，图上约 34.372 步，正文 35 步，本地 38.528 步。 | 40 个均值中仅 1 个与标记相容，尚缺作者的逐批调度和计分。 |
+| [QRM 图 4 的两次移动](research/quantum-paper-lab/directions/rearrangement/QRM_SCHEDULE_COMPARISON.md) | 分区、翻转均为 64/64。第一次移动时原图从 35 个黑点增至 36 个。 | 本地守恒调度填满中央 16 格，最终全板仍与图示相差 13 格。 |
+| [磁光阱图 4b 的配对种子](research/quantum-paper-lab/directions/control/MOT_MIXTURE_COMPARISON.md) | 等权通过 3/50 点。突变组第 24 步原图为 2.921Γ，已有轨迹最低为 8.24145Γ。 | 共同重加权也无法补齐。结论只涵盖这批轨迹和固定策略。 |
 
 ### Kimble 干涉仪与另外六篇论文的对照
 

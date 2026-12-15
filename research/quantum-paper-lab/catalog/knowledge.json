@@ -5272,6 +5272,36 @@
         "quantum-squeezing",
         "reproduction-methods"
       ]
+    },
+    {
+      "id": "ppm-markers-comparison",
+      "path": "directions/rearrangement/PPM_MARKERS_COMPARISON.md",
+      "title": "Li 等图 5 的并行重排",
+      "category": "implementation",
+      "summary": "按正式 PDF 中的十个规模模拟两种源，每组 1,000 次，比较步数与位移的均值和标准差。",
+      "topic_ids": [
+        "rearrangement"
+      ]
+    },
+    {
+      "id": "qrm-schedule-comparison",
+      "path": "directions/rearrangement/QRM_SCHEDULE_COMPARISON.md",
+      "title": "QRM 图 4 的两次移动",
+      "category": "implementation",
+      "summary": "从论文五帧读取 320 个格子，前推分区、翻转和两轮移动，检查每帧原子数。",
+      "topic_ids": [
+        "rearrangement"
+      ]
+    },
+    {
+      "id": "mot-mixture-comparison",
+      "path": "directions/control/MOT_MIXTURE_COMPARISON.md",
+      "title": "磁光阱图 4b 的配对种子",
+      "category": "implementation",
+      "summary": "复算 200 对轨迹的两组 25 步均值，检验能否用一组共同种子权重同时对齐。",
+      "topic_ids": [
+        "quantum-control"
+      ]
     }
   ],
   "search_goal_groups": [
@@ -9701,7 +9731,9 @@
         "mmh-center-comparison",
         "ppo-loading-comparison",
         "tetris-loading-comparison",
-        "atommovr-transport-comparison"
+        "atommovr-transport-comparison",
+        "ppm-markers-comparison",
+        "qrm-schedule-comparison"
       ],
       "relations": [
         {
@@ -9978,6 +10010,16 @@
           "catalog": "runs",
           "id": "rearrangement-atommovr-transport",
           "reason": "对六个规模的同一批初态逐物种做一一匹配，求自由直达时的最小瓶颈距离。"
+        },
+        {
+          "catalog": "runs",
+          "id": "rearrangement-ppm-markers",
+          "reason": "按正式 PDF 中的十个规模模拟两种源，每组 1,000 次，比较步数与位移的均值和标准差。"
+        },
+        {
+          "catalog": "runs",
+          "id": "rearrangement-qrm-schedule",
+          "reason": "从论文五帧读取 320 个格子，前推分区、翻转和两轮移动，检查每帧原子数。"
         }
       ]
     },
@@ -10344,7 +10386,8 @@
         "peters-training-comparison",
         "robust-waveforms-comparison",
         "takeno-phase-comparison",
-        "takeno-joint-comparison"
+        "takeno-joint-comparison",
+        "mot-mixture-comparison"
       ],
       "relations": [
         {
@@ -10566,6 +10609,11 @@
           "catalog": "runs",
           "id": "control-takeno-joint",
           "reason": "由 588 个曲线顶点求共同频率范围，用两支噪声和反推九档泵浦功率。"
+        },
+        {
+          "catalog": "runs",
+          "id": "control-mot-mixture",
+          "reason": "复算 200 对轨迹的两组 25 步均值，检验能否用一组共同种子权重同时对齐。"
         }
       ]
     },

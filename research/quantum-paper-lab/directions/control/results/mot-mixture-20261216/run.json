@@ -1,0 +1,50 @@
+{
+  "experiment": {
+    "id": "control-mot-mixture",
+    "direction": "control",
+    "script": "scripts/mot_mixture.py"
+  },
+  "status": "passed",
+  "result_kind": "sampling_diagnostic",
+  "status_scope": "execution",
+  "exit_code": 0,
+  "paper_reproduced": false,
+  "scope": "复算 200 对轨迹的两组 25 步均值，检验能否用一组共同种子权重同时对齐。",
+  "command": [
+    "python3.11",
+    "-B",
+    "scripts/mot_mixture.py",
+    "--output",
+    "replay/mot-mixture/metrics.json"
+  ],
+  "test_command": [
+    "python3.11",
+    "-B",
+    "-m",
+    "unittest",
+    "discover",
+    "-s",
+    "tests",
+    "-p",
+    "test_mot_mixture.py"
+  ],
+  "summary": "等权通过 3/50 点。突变组第 24 步原图为 2.921Γ，已有轨迹最低为 8.24145Γ。",
+  "limitations": "共同重加权也无法补齐。结论只涵盖这批轨迹和固定策略。",
+  "sha256": {
+    "results/mot-fig4b-20261211/paper-curves.csv": "bf10c270d69778ff4d219ac960c28e2f28f0b9362f7624e5a420aa7335d8baf8",
+    "results/mot-fig4b-20261211/trajectories.npz": "94787bcf9a7dc86cccd036b0f8fa027850c064ce9326145a4dfebc3ed5cdf58d",
+    "results/mot-mixture-20261216/comparison.csv": "1dc5b1d3c97ab6d8a7b7865d35c52f6492ffab3ef330132278f1aef0d26a6e44",
+    "results/mot-mixture-20261216/metrics.json": "581b00f38cb0514944444ba78eeb26cee49b5cf1a010f5b30b157e9af535589a",
+    "results/mot-mixture-20261216/protocol.md": "16dadfd2fbd8a3d7716468925b4bde4d28ce57d6c32490c592ffb77fb49f9067",
+    "scripts/mot_mixture.py": "ac2553b5f7fc6fb057ad81bd0f6a4471d459a07575e243e0c007fc9fe7108a40",
+    "scripts/mot_trajectories.py": "89ba62692fef50cfac8c62f3ac6e47a0ce948adc94d00ec8824b6b0f3882e9b4",
+    "tests/test_mot_mixture.py": "c96d15341858e75b9a7bcfb055921a7ef2c55f3af1c4a5e15dc6c7659e84b4aa"
+  },
+  "environment": {
+    "python": "3.11.15",
+    "packages": {}
+  },
+  "paper_id": "https://www.nature.com/articles/s41467-024-52775-8",
+  "paper": "https://doi.org/10.1038/s41467-024-52775-8",
+  "script_sha256": "ac2553b5f7fc6fb057ad81bd0f6a4471d459a07575e243e0c007fc9fe7108a40"
+}

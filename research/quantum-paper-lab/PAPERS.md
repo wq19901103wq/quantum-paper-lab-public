@@ -1,6 +1,6 @@
 # 逐篇实现清单
 
-共 64 篇，405 项运行记录（含本地模拟与分析）；完整复现 4 篇。
+共 64 篇，408 项运行记录（含本地模拟与分析）；完整复现 4 篇。
 
 查跨方向的论文、方法和原文，可打开 [AI × 量子计算逐篇书目](docs/AI_QUANTUM_PAPERS.md)。本表按实现登记统计。
 
@@ -10,9 +10,9 @@
 
 | 方向 | 篇数 | 当前状态 |
 | --- | ---: | --- |
-| [原子重排](directions/rearrangement/PAPERS.md) | 10 | 62 项运行记录；完整复现 0 篇 |
+| [原子重排](directions/rearrangement/PAPERS.md) | 10 | 64 项运行记录；完整复现 0 篇 |
 | [成像、光镊生成与读出](directions/imaging-readout/PAPERS.md) | 7 | 40 项运行记录；完整复现 0 篇 |
-| [实验控制与自动优化](directions/control/PAPERS.md) | 28 | 160 项运行记录；完整复现 1 篇 |
+| [实验控制与自动优化](directions/control/PAPERS.md) | 28 | 161 项运行记录；完整复现 1 篇 |
 | [纠错与神经解码](directions/qec/PAPERS.md) | 17 | 133 项运行记录；完整复现 3 篇 |
 | [编译与调度](directions/compilation/PAPERS.md) | 2 | 10 项运行记录；完整复现 0 篇 |
 
@@ -432,3 +432,6 @@
 - [Duan 与 Kimble 图 2b 的条件保真度](directions/control/results/cpf-conditional-20261216/metrics.json)：三种衰减与两种指标共六种组合，均无法用同一输入分布解释五个点。 限制：原文的波形重叠算法仍待确认。
 - [Cirac 等图 3 的三类损耗](directions/control/results/cirac-branches-20261216/metrics.json)：即使每点可独立改变返回率，最大保真度误差也至少为 0.02845，约为半线宽的 14.14 倍。 限制：结论限于当前演化和无相干的分支返回模型。
 - [Braunstein 与 Kimble 图 2 的纵轴标尺](directions/control/results/bk-scale-20261216/metrics.json)：量子输出谷底需至少达到第 880 行，模型至多到 850.93 行，仍差 29.07 像素。 限制：仅排除共用纵轴标尺和零点的解释，投影及作图设置仍待确认。
+- [Li 等图 5 的并行重排](directions/rearrangement/results/ppm-markers-20261216/metrics.json)：20,000 例全部完成装配。矩形源 1,024 位点时，图上约 34.372 步，正文 35 步，本地 38.528 步。 限制：40 个均值中仅 1 个与标记相容，尚缺作者的逐批调度和计分。
+- [QRM 图 4 的两次移动](directions/rearrangement/results/qrm-schedule-20261216/metrics.json)：分区、翻转均为 64/64。第一次移动时原图从 35 个黑点增至 36 个。 限制：本地守恒调度填满中央 16 格，最终全板仍与图示相差 13 格。
+- [磁光阱图 4b 的配对种子](directions/control/results/mot-mixture-20261216/metrics.json)：等权通过 3/50 点。突变组第 24 步原图为 2.921Γ，已有轨迹最低为 8.24145Γ。 限制：共同重加权也无法补齐。结论只涵盖这批轨迹和固定策略。

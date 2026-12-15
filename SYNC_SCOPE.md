@@ -6,11 +6,12 @@
 
 ## 2026 年 12 月 16 日的收录范围
 
-[五个方向的 64 篇实现登记](research/quantum-paper-lab/PAPERS.md)对应 [405 份指标](research/quantum-paper-lab/catalog/runs.json)。其中 375 项另有运行说明。完成整篇仿真的有 [Bennett 等的纠缠纯化](research/quantum-paper-lab/directions/qec/BBPSSW_DOMAIN_COMPARISON.md)、[Braunstein 等的连续变量传态与贝尔不等式](research/quantum-paper-lab/directions/control/DOMAINS_COMPARISON.md)，以及两篇魔态蒸馏论文 [Bravyi–Kitaev](research/quantum-paper-lab/directions/qec/BRAVYI_KITAEV_COMPARISON.md) 和 [Bravyi–Haah](research/quantum-paper-lab/directions/qec/BRAVYI_HAAH_COMPARISON.md)。其他论文的达标范围见各篇报告，部分图表、基线和作者实验数据的离线分析分别记录。
+[五个方向的 64 篇实现登记](research/quantum-paper-lab/PAPERS.md)对应 [408 份指标](research/quantum-paper-lab/catalog/runs.json)。其中 378 项另有运行说明。完成整篇仿真的有 [Bennett 等的纠缠纯化](research/quantum-paper-lab/directions/qec/BBPSSW_DOMAIN_COMPARISON.md)、[Braunstein 等的连续变量传态与贝尔不等式](research/quantum-paper-lab/directions/control/DOMAINS_COMPARISON.md)，以及两篇魔态蒸馏论文 [Bravyi–Kitaev](research/quantum-paper-lab/directions/qec/BRAVYI_KITAEV_COMPARISON.md) 和 [Bravyi–Haah](research/quantum-paper-lab/directions/qec/BRAVYI_HAAH_COMPARISON.md)。其他论文的达标范围见各篇报告，部分图表、基线和作者实验数据的离线分析分别记录。
 
-- [311 个实验入口](research/quantum-paper-lab/catalog/experiments.json)中有 309 个入口的脚本随库提供。两个 Auctopus 入口从指定上游版本运行。各方向的依赖、许可和来源见相应目录的 README 和 THIRD_PARTY。
+- [314 个实验入口](research/quantum-paper-lab/catalog/experiments.json)中有 312 个入口的脚本随库提供。两个 Auctopus 入口从指定上游版本运行。各方向的依赖、许可和来源见相应目录的 README 和 THIRD_PARTY。
 - [全尺寸重算](research/quantum-paper-lab/directions/imaging-readout/DETECTION_REPLAY_COMPARISON.md)附 1,440 帧种子和哈希、逐曝光统计、六种参数的逐帧错分数。离线复核用 NumPy 和 SciPy。重新生成图像需要固定版本的上游模拟器、相机配置、FFTW3 和 scikit-image，平台变化可能导致哈希不同。
 - [宽带传态](research/quantum-paper-lab/directions/control/BROADBAND_CAVITY_COMPARISON.md)、[猫码](research/quantum-paper-lab/directions/qec/CAT_NETWORK_COMPARISON.md)和 [BDSW 三方共享](research/quantum-paper-lab/directions/qec/BDSW_SHARING_COMPARISON.md)可用 Python 3.11 标准库复跑。随库提供原图坐标、已有概率算法和双向提纯产率，分别用于曲线比较、独立核算和式（48）下界对照。
+- [并行重排图 5](research/quantum-paper-lab/directions/rearrangement/PPM_MARKERS_COMPARISON.md)附 18,000 次新增记录，另复用 2,000 次旧记录。公开的取数脚本依赖 Poppler，重新模拟需要 NumPy，重算归档仅用标准库。另附 [QRM 图 4](research/quantum-paper-lab/directions/rearrangement/QRM_SCHEDULE_COMPARISON.md)的逐格对照和[磁光阱图 4b](research/quantum-paper-lab/directions/control/MOT_MIXTURE_COMPARISON.md)的配对统计。
 - [Kimble 干涉仪图 4](research/quantum-paper-lab/directions/control/QND_SOURCE_COMPARISON.md)附源图坐标、光学传递计算和频带对照。七个新增入口使用标准库复算。重新提取作者图和传播噪声需单独取得源包、安装 GWINC 0.6.2，作图另需 Matplotlib。
 - [中性原子纠错图 8a](research/quantum-paper-lab/directions/qec/ED8A_CORRELATED_COMPARISON.md)附原图坐标、80 组配对计数和 12 组首轮时序比较。重算指标只需标准库，重新采样需要 Stim、NumPy 和 PyMatching。其余六项复用已归档的读数、初态和回放数据。
 - [GraphQEC 颜色码](research/quantum-paper-lab/directions/qec/GRAPHQEC_COLOR_COMPARISON.md)随库提供抽样计数、穷举结果、补图坐标和原文对照。重新采样还需作者仓库、模型和两份精度表，链接、版本和命令见报告。其余六项输入、相位、顺序和逻辑基比较可用 Python 3.11 标准库复算。
