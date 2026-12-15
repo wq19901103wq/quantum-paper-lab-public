@@ -1,0 +1,49 @@
+{
+  "experiment": {
+    "id": "rearrangement-qrm-supply",
+    "direction": "rearrangement",
+    "script": "scripts/qrm_supply.py",
+    "environment": "../control/.deps/bk98"
+  },
+  "date": "2026-12-16",
+  "status": "passed",
+  "status_scope": "execution",
+  "paper_reproduced": false,
+  "exit_code": 0,
+  "scope": "穷举 65,536 个小象限初态，再用相同的 100 块整板比较单向配对上界和固定使能调度。",
+  "result": "原来 100 块板均能给全部 900 个目标分配不同原子。固定调度四轮后没有一块填满，共缺 1,167 个位置。",
+  "limitations": "匹配放宽了移动和碰撞限制。原文四轮调度的使能时序仍缺。",
+  "python": "Python 3.11.15",
+  "dependencies": "Python standard library",
+  "command": [
+    "python3",
+    "-B",
+    "scripts/qrm_supply.py",
+    "--output",
+    "replay/qrm-supply/metrics.json"
+  ],
+  "test_command": [
+    "python3",
+    "-B",
+    "-m",
+    "unittest",
+    "discover",
+    "-s",
+    "tests",
+    "-p",
+    "test_qrm_supply.py"
+  ],
+  "sha256": {
+    "scripts/qrm_supply.py": "4c359032940685ea43c9945b951f39e73f17901fcee44cb8688c1f2c247da646",
+    "tests/test_qrm_supply.py": "c211693de1af376332f330a8659d8d35f619673f5255616ca342dfb03480c9ae",
+    "results/qrm-supply-20261216/comparison.csv": "9e90b1ef4f995e22ecdda7b70e8511d44e9b655b14c42818ea7dcdf5f4e381b5",
+    "results/qrm-supply-20261216/initial.txt": "68285104a04c3ebf18790fdf701c5a07bcaeab74782b94f5ced66664d4c401ee",
+    "results/qrm-supply-20261216/metrics.json": "0d8723bce8e712a9a47f0f373d284903af76c6913983d6049cf769d2190491b0",
+    "results/qrm-supply-20261216/protocol.md": "53808d5edd593835083b01f0c8449762f848da7a762c6319803903b75f760f0b",
+    "scripts/qrm_reachable.py": "600c9aae65d0540d4f5852868fe80cea9d4802515db60131050fa80fdbce610a",
+    "results/qrm-functional-20261102/metrics.json": "46d39a5608b9d1819f5d583708930955614d77f02d4fecf277f09c198077835f"
+  },
+  "result_kind": "upper_bound",
+  "paired_boards": 100,
+  "new_boards": 10000
+}

@@ -1,0 +1,64 @@
+{
+  "experiment": {
+    "id": "control-boozer-modes",
+    "direction": "control",
+    "script": "scripts/boozer_modes.py",
+    "environment": ".deps/bk98"
+  },
+  "date": "2026-12-16",
+  "status": "passed",
+  "status_scope": "execution",
+  "paper_reproduced": false,
+  "exit_code": 0,
+  "scope": "对双偏振和 32 个铯原子态求稳态，另做 32 条量子跳跃轨迹，计算 5 ns 平滑后的零延迟关联。",
+  "result": "图 12c、d 仅两个原点吻合。图 13、14 的零延迟关联为 0.162 和 0.241，分别比正文约值低 0.138 和 0.359。",
+  "limitations": "实际赝场、失谐、偶极归一化及轨迹预算未确认。尚缺运动模型和完整时延曲线。",
+  "python": "Python 3.11.15",
+  "dependencies": {
+    "numpy": "1.26.4",
+    "scipy": "1.12.0"
+  },
+  "command": [
+    "python3",
+    "-B",
+    "scripts/boozer_modes.py",
+    "--output",
+    "replay/boozer-modes/metrics.json"
+  ],
+  "test_command": [
+    "python3",
+    "-B",
+    "-m",
+    "unittest",
+    "discover",
+    "-s",
+    "tests",
+    "-p",
+    "test_boozer_modes.py"
+  ],
+  "sha256": {
+    "scripts/boozer_modes.py": "ff8bb6596c916f975160de98c8175f4cdf4eff6880cd459d7f41bfcb84a2ab41",
+    "tests/test_boozer_modes.py": "a0943fdbae1b8b375ca4563fbf4f714cefebb719938b8751ff59cef2937431ce",
+    "results/boozer-modes-20261216/comparison.csv": "78aa328ca818493ac54ce372683cf756f5844b1d3ab435d388b5a1510120ffbf",
+    "results/boozer-modes-20261216/comparison.png": "1ebb0565088ec9795729d1b76d6b1527abbae3f293099860c073e8a57bfcecda",
+    "results/boozer-modes-20261216/jumps.csv": "9075eef37f75160a90b584941a91d6f348e797435fcf3f0088d45c575964be09",
+    "results/boozer-modes-20261216/metrics.json": "f9085f0160c93309d036e0e5934d04cb7a6fd6d1fa8a1e5ad208ad03edd0e37f",
+    "results/boozer-modes-20261216/protocol.md": "80b90a7bb7717ac777350171cd965468b4adc639de093a091ef00427c1bd2fba",
+    "results/boozer-modes-20261216/reference.csv": "bc5c1b3976a9fb023553b88663f90103bdded0d96384e161071b07ee1caf60f2",
+    "scripts/read_boozer_modes.py": "448614fef8eaffaa9d48af1046e1d2b81cd9dd18ef8fb4a2e74ac963d18de960",
+    "scripts/sample_boozer_modes.py": "e7d705ea6694d9b025e9eeb385a84e97580ab34efd12fbfb7589198b23fcb0d2",
+    "scripts/plot_boozer_modes.py": "5e7a9d81dd6d4fbec63e6731ee4aaddcd39162e3d2330c18a9b3dfea65348cea",
+    "scripts/boozer_dark.py": "d3e69554b81e84f5bd9f7f6f40651a9c151a95112caec39f084c599e826b9c39",
+    "scripts/boozer_recycling.py": "d449f22ac2ef3cf2277bfcdf44124d7ad1aa76cc5d97d3bcbf2c79619211eb02",
+    "scripts/boozer_laser.py": "9b845b5a37aed3285bb329638c9a3c02b5e3a05b435d400d9d4a368905a6ad01"
+  },
+  "plot": "Matplotlib 3.11.2",
+  "digitization": "Poppler 26.06.0",
+  "source_pdf_sha256": "f50fb999435516128eaf34eb0ea7cf3d975e83ed6f1e58b376956566fd6c67d2",
+  "trajectories": 32,
+  "reference_points": 99,
+  "auxiliary_commands": [
+    "python3 -B scripts/sample_boozer_modes.py --output replay/boozer-modes/jumps.csv",
+    "python3 -B scripts/plot_boozer_modes.py replay/boozer-modes"
+  ]
+}

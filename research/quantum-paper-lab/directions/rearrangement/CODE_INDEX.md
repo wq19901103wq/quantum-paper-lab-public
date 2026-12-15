@@ -2689,6 +2689,65 @@ Translate every atom in each complete line, retaining all atoms.
 
 
 
+## [qrm_supply.py](scripts/qrm_supply.py)
+
+Monotone assignment upper bound; no path or scheduling claim. Standard library.
+
+### `validate(rows, target)`
+
+
+
+### `max_fill(rows, target)`
+
+Maximum distinct atoms assigned to bottom-right target, i<=r and j<=c.
+
+Sweep target rows and columns increasingly. Among available columns <=c,
+take the largest. Counts retain all as-yet-unused atoms from earlier rows.
+
+### `bipartite_fill(rows, target)`
+
+Independent augmenting-path maximum matching (no greedy reuse).
+
+### `bipartite_fill.augment(s, seen)`
+
+
+
+### `rows_from_mask(s, n=4)`
+
+
+
+### `exhaustive()`
+
+
+
+### `wilson(k, n)`
+
+
+
+### `quadrants(board)`
+
+
+
+### `sample()`
+
+
+
+### `sample.rate(k)`
+
+
+
+### `paired()`
+
+Return to the fixed schedule's actual inputs, including deficient boards.
+
+### `compute()`
+
+
+
+### `main()`
+
+
+
 ## [read_ppm_markers.py](scripts/read_ppm_markers.py)
 
 Read Li et al. Optics Express 33 p.50040, Fig.5 paths (pdftocairo 26.06.0).

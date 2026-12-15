@@ -1,6 +1,6 @@
 # 逐篇实现清单
 
-共 64 篇，446 项运行记录（含本地模拟与分析）；完整复现 4 篇。
+共 64 篇，450 项运行记录（含本地模拟与分析）；完整复现 4 篇。
 
 查跨方向的论文、方法和原文，可打开 [AI × 量子计算逐篇书目](docs/AI_QUANTUM_PAPERS.md)。本表按实现登记统计。
 
@@ -10,10 +10,10 @@
 
 | 方向 | 篇数 | 当前状态 |
 | --- | ---: | --- |
-| [原子重排](directions/rearrangement/PAPERS.md) | 10 | 71 项运行记录；完整复现 0 篇 |
+| [原子重排](directions/rearrangement/PAPERS.md) | 10 | 72 项运行记录；完整复现 0 篇 |
 | [成像、光镊生成与读出](directions/imaging-readout/PAPERS.md) | 7 | 41 项运行记录；完整复现 0 篇 |
-| [实验控制与自动优化](directions/control/PAPERS.md) | 28 | 179 项运行记录；完整复现 1 篇 |
-| [纠错与神经解码](directions/qec/PAPERS.md) | 17 | 143 项运行记录；完整复现 3 篇 |
+| [实验控制与自动优化](directions/control/PAPERS.md) | 28 | 180 项运行记录；完整复现 1 篇 |
+| [纠错与神经解码](directions/qec/PAPERS.md) | 17 | 145 项运行记录；完整复现 3 篇 |
 | [编译与调度](directions/compilation/PAPERS.md) | 2 | 12 项运行记录；完整复现 0 篇 |
 
 状态分布：
@@ -473,3 +473,7 @@
 - [Bluvstein 扩展数据图 8a 的整条曲线](directions/qec/results/ed8a-shape-20261216/metrics.json)：按计数中心，所有固定权重中最小的最大偏差在原图误差棒半长的 17.0405 至 17.0582 倍之间。 限制：图上半长的统计含义未知。考虑抽样误差的保守区间仍允许全部点相容。
 - [Yan 表 2 的三维卷积解码器](directions/qec/results/yan-cnn-20261216/metrics.json)：按公开网络的层宽，四行乘加次数与周期均有可行分配。计入容量后只有码距 3 仍可能吻合。 限制：首个全连接层加倍能解释表 9，但与公开代码不同。还缺剪枝掩码和原训练结果。
 - [Winklmann 图 11 的误报和漏报](directions/imaging-readout/results/detection-counts-20261216/metrics.json)：空位和占据各 8 万时，80 个读数都可表示。按本地分母只能表示 69 个，余下 11 个集中在 35 和 40 ms。 限制：这是分母的必要条件，作者真实占据数未知。算法仿真仍未达标。
+- [MEK 图 8 的逻辑门和辅助位测量](directions/qec/results/mek-identities-20261216/metrics.json)：图 8a 相邻电路的最大振幅差为 1.12×10⁻¹⁶ 以内。图 8b 取编码零态，第三电路与第二电路的正号概率均为 1/2，条件态保真度却只有 1/4。 限制：仅将第三电路的 CZ 改接到控制位才恢复相邻等式。表 I 仍有三行超差。
+- [Deutsch 式（11）和 CHSH 不等式](directions/qec/results/dejmps-chsh-20261216/metrics.json)：A=0.75 时完全纠缠分数为 0.75，最大 CHSH 值为 1.88562。旋转后固定 Bell 态布居均为 0.25，先校正再纯化，十轮后分数接近 1。 限制：见证满足原文存在性主张。正文所说约千倍的初值和停止条件仍未知。
+- [Boozer 图 12c、d 及图 13、14 的零延迟关联](directions/control/results/boozer-modes-20261216/metrics.json)：图 12c、d 仅两个原点吻合。图 13、14 的零延迟关联为 0.162 和 0.241，分别比正文约值低 0.138 和 0.359。 限制：实际赝场、失谐、偶极归一化及轨迹预算未确认。尚缺运动模型和完整时延曲线。
+- [QRM 的几何配对与四轮调度](directions/rearrangement/results/qrm-supply-20261216/metrics.json)：原来 100 块板均能给全部 900 个目标分配不同原子。固定调度四轮后没有一块填满，共缺 1,167 个位置。 限制：匹配放宽了移动和碰撞限制。原文四轮调度的使能时序仍缺。

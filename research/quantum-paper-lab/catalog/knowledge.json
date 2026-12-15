@@ -5728,6 +5728,50 @@
       "topic_ids": [
         "imaging-readout"
       ]
+    },
+    {
+      "id": "mek-identities-comparison",
+      "path": "directions/qec/MEK_IDENTITIES_COMPARISON.md",
+      "title": "MEK 图 8 的逻辑门和辅助位测量",
+      "category": "implementation",
+      "summary": "逐列比较四条编码电路及四条测量电路，分别保留 X 正负分支。",
+      "topic_ids": [
+        "noise-qec",
+        "reproduction-methods"
+      ]
+    },
+    {
+      "id": "dejmps-chsh-comparison",
+      "path": "directions/qec/DEJMPS_CHSH_COMPARISON.md",
+      "title": "Deutsch 式（11）和 CHSH 不等式",
+      "category": "implementation",
+      "summary": "计算最大纠缠分数与最大 CHSH 值，比较同一态在局域旋转校正前后的十轮纯化。",
+      "topic_ids": [
+        "noise-qec",
+        "reproduction-methods"
+      ]
+    },
+    {
+      "id": "boozer-modes-comparison",
+      "path": "directions/control/BOOZER_MODES_COMPARISON.md",
+      "title": "Boozer 图 12c、d 及图 13、14 的零延迟关联",
+      "category": "implementation",
+      "summary": "对双偏振和 32 个铯原子态求稳态，另做 32 条量子跳跃轨迹，计算 5 ns 平滑后的零延迟关联。",
+      "topic_ids": [
+        "kimble-lab",
+        "cavity-qed",
+        "reproduction-methods"
+      ]
+    },
+    {
+      "id": "qrm-supply-comparison",
+      "path": "directions/rearrangement/QRM_SUPPLY_COMPARISON.md",
+      "title": "QRM 的几何配对与四轮调度",
+      "category": "implementation",
+      "summary": "穷举 65,536 个小象限初态，再用相同的 100 块整板比较单向配对上界和固定使能调度。",
+      "topic_ids": [
+        "rearrangement"
+      ]
     }
   ],
   "search_goal_groups": [
@@ -9564,7 +9608,9 @@
         "sivak-nonlinear-comparison",
         "bdsw-frames-comparison",
         "dejmps-tolerance-comparison",
-        "zen-surface-layouts-comparison"
+        "zen-surface-layouts-comparison",
+        "mek-identities-comparison",
+        "dejmps-chsh-comparison"
       ],
       "relations": [
         {
@@ -10066,6 +10112,16 @@
           "catalog": "runs",
           "id": "qec-zen-surface-layouts",
           "reason": "用附录 M 和图 8e 的两条电路逐点计算接受率及条件错误率，按原预算抽样并与图 21 比较。"
+        },
+        {
+          "catalog": "runs",
+          "id": "qec-mek-identities",
+          "reason": "逐列比较四条编码电路及四条测量电路，分别保留 X 正负分支。"
+        },
+        {
+          "catalog": "runs",
+          "id": "qec-dejmps-chsh",
+          "reason": "计算最大纠缠分数与最大 CHSH 值，比较同一态在局域旋转校正前后的十轮纯化。"
         }
       ]
     },
@@ -10256,7 +10312,8 @@
         "atomflow-grid-comparison",
         "qrm-cycles-comparison",
         "mmh-loading-comparison",
-        "atommovr-axis-comparison"
+        "atommovr-axis-comparison",
+        "qrm-supply-comparison"
       ],
       "relations": [
         {
@@ -10578,6 +10635,11 @@
           "catalog": "runs",
           "id": "rearrangement-atommovr-axis",
           "reason": "从 1,200 个初态还原两种配对下界，按原 100 次预算比较两种规模设置的抽样波动。"
+        },
+        {
+          "catalog": "runs",
+          "id": "rearrangement-qrm-supply",
+          "reason": "穷举 65,536 个小象限初态，再用相同的 100 块整板比较单向配对上界和固定使能调度。"
         }
       ]
     },
@@ -11566,7 +11628,10 @@
         "zhang-gain-comparison",
         "takeno-threshold-comparison",
         "w-paths-comparison",
-        "zen-surface-layouts-comparison"
+        "zen-surface-layouts-comparison",
+        "mek-identities-comparison",
+        "dejmps-chsh-comparison",
+        "boozer-modes-comparison"
       ],
       "relations": [
         {
@@ -12638,6 +12703,21 @@
           "catalog": "runs",
           "id": "qec-zen-surface-layouts",
           "reason": "用附录 M 和图 8e 的两条电路逐点计算接受率及条件错误率，按原预算抽样并与图 21 比较。"
+        },
+        {
+          "catalog": "runs",
+          "id": "qec-mek-identities",
+          "reason": "逐列比较四条编码电路及四条测量电路，分别保留 X 正负分支。"
+        },
+        {
+          "catalog": "runs",
+          "id": "qec-dejmps-chsh",
+          "reason": "计算最大纠缠分数与最大 CHSH 值，比较同一态在局域旋转校正前后的十轮纯化。"
+        },
+        {
+          "catalog": "runs",
+          "id": "control-boozer-modes",
+          "reason": "对双偏振和 32 个铯原子态求稳态，另做 32 条量子跳跃轨迹，计算 5 ns 平滑后的零延迟关联。"
         }
       ]
     },
@@ -13254,7 +13334,8 @@
         "cpf-delay-comparison",
         "boozer-dark-comparison",
         "zhang-gain-comparison",
-        "w-paths-comparison"
+        "w-paths-comparison",
+        "boozer-modes-comparison"
       ],
       "relations": [
         {
@@ -15323,6 +15404,11 @@
           "catalog": "runs",
           "id": "control-w-paths",
           "reason": "将单个输入到输出的振幅乘以 √0.6，在两种归一方式下比较 16 个位置的 37 个原图读数。"
+        },
+        {
+          "catalog": "runs",
+          "id": "control-boozer-modes",
+          "reason": "对双偏振和 32 个铯原子态求稳态，另做 32 条量子跳跃轨迹，计算 5 ns 平滑后的零延迟关联。"
         }
       ]
     },
@@ -15373,7 +15459,8 @@
         "cpf-ensemble-comparison",
         "cpf-conditional-comparison",
         "cpf-delay-comparison",
-        "boozer-dark-comparison"
+        "boozer-dark-comparison",
+        "boozer-modes-comparison"
       ],
       "relations": [
         {
@@ -15545,6 +15632,11 @@
           "catalog": "runs",
           "id": "control-boozer-dark",
           "reason": "按同 F 跃迁计算两组暗态随 y 向进动的耦合，另查式（16）的能级下标。"
+        },
+        {
+          "catalog": "runs",
+          "id": "control-boozer-modes",
+          "reason": "对双偏振和 32 个铯原子态求稳态，另做 32 条量子跳跃轨迹，计算 5 ns 平滑后的零延迟关联。"
         }
       ]
     },
@@ -21404,7 +21496,8 @@
         "boozer-scaling-comparison",
         "boozer-recycling-comparison",
         "boozer-branching-comparison",
-        "boozer-dark-comparison"
+        "boozer-dark-comparison",
+        "boozer-modes-comparison"
       ],
       "related_source_ids": [
         "kimble-author-feed",
@@ -27989,7 +28082,8 @@
         "dejmps-breeding-comparison",
         "dejmps-units-comparison",
         "dejmps-matched-comparison",
-        "dejmps-tolerance-comparison"
+        "dejmps-tolerance-comparison",
+        "dejmps-chsh-comparison"
       ],
       "version": "arXiv:quant-ph/9604039v1，1996-04-30",
       "reading_level": "selected-sections",
@@ -29755,7 +29849,8 @@
         "mek-switches-comparison",
         "mek-truncation-comparison",
         "mek-rounds-comparison",
-        "mek-blocks-comparison"
+        "mek-blocks-comparison",
+        "mek-identities-comparison"
       ],
       "version": "arXiv:1204.4221v1，2012-04-18",
       "reading_level": "selected-sections",

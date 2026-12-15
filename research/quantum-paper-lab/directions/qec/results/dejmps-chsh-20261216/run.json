@@ -1,0 +1,46 @@
+{
+  "experiment": {
+    "id": "qec-dejmps-chsh",
+    "direction": "qec",
+    "script": "scripts/dejmps_chsh.py",
+    "environment": "../control/.deps/bk98"
+  },
+  "date": "2026-12-16",
+  "status": "passed",
+  "status_scope": "execution",
+  "paper_reproduced": false,
+  "exit_code": 0,
+  "scope": "计算最大纠缠分数与最大 CHSH 值，比较同一态在局域旋转校正前后的十轮纯化。",
+  "result": "A=0.75 时完全纠缠分数为 0.75，最大 CHSH 值为 1.88562。旋转后固定 Bell 态布居均为 0.25，先校正再纯化，十轮后分数接近 1。",
+  "limitations": "见证满足原文存在性主张。正文所说约千倍的初值和停止条件仍未知。",
+  "python": "Python 3.11.15",
+  "dependencies": "Python standard library",
+  "command": [
+    "python3",
+    "-B",
+    "scripts/dejmps_chsh.py",
+    "--output",
+    "replay/dejmps-chsh/metrics.json"
+  ],
+  "test_command": [
+    "python3",
+    "-B",
+    "-m",
+    "unittest",
+    "discover",
+    "-s",
+    "tests",
+    "-p",
+    "test_dejmps_chsh.py"
+  ],
+  "sha256": {
+    "scripts/dejmps_chsh.py": "3944ba5bc111b14bc24d94537d97652e26377a80e4154b22463c7106ec8a2bc9",
+    "tests/test_dejmps_chsh.py": "d0ca1ae284a674749f107520fdfd6cc3ce8a7a6ca9a3c38d51b2d4874ea1ae9e",
+    "results/dejmps-chsh-20261216/comparison.csv": "62e5d75fe3b668fcc420f5657761fe7e8a75a1a74041c88ae394c7afe5b17e6f",
+    "results/dejmps-chsh-20261216/metrics.json": "967c79b1e84df7245445e7b9b873738758cf9d0b0f05a214f69bd861e80785e3",
+    "results/dejmps-chsh-20261216/protocol.md": "b8f4dccb9cd3360a275ee2188899c7accdcd8dcf5896cb968b6a613408c1317f",
+    "results/dejmps-20261214/figure1.csv": "8d01c89e574bc1bd2664a0b852bff3d7e97f3c970eb9f1b29f597b4117306adf",
+    "results/dejmps-20261214/figure2.csv": "24be0de6eebf52f02a84aec5cc42c79b731ceb2c5ddb06c385ec112530d2f7c2"
+  },
+  "source_pdf_sha256": "9ccf117d76273260e1be51c9df3fcaa5adb91fae98a21a3e4000b360ceb0ff46"
+}

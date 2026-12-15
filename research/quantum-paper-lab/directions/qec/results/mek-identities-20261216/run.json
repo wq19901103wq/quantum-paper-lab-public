@@ -1,0 +1,44 @@
+{
+  "experiment": {
+    "id": "qec-mek-identities",
+    "direction": "qec",
+    "script": "scripts/mek_identities.py",
+    "environment": "../control/.deps/bk98"
+  },
+  "date": "2026-12-16",
+  "status": "passed",
+  "status_scope": "execution",
+  "paper_reproduced": false,
+  "exit_code": 0,
+  "scope": "逐列比较四条编码电路及四条测量电路，分别保留 X 正负分支。",
+  "result": "图 8a 相邻电路的最大振幅差为 1.12×10⁻¹⁶ 以内。图 8b 取编码零态，第三电路与第二电路的正号概率均为 1/2，条件态保真度却只有 1/4。",
+  "limitations": "仅将第三电路的 CZ 改接到控制位才恢复相邻等式。表 I 仍有三行超差。",
+  "python": "Python 3.11.15",
+  "dependencies": "Python standard library",
+  "command": [
+    "python3",
+    "-B",
+    "scripts/mek_identities.py",
+    "--output",
+    "replay/mek-identities/metrics.json"
+  ],
+  "test_command": [
+    "python3",
+    "-B",
+    "-m",
+    "unittest",
+    "discover",
+    "-s",
+    "tests",
+    "-p",
+    "test_mek_identities.py"
+  ],
+  "sha256": {
+    "scripts/mek_identities.py": "27abbcbafd529dbf96b66e4f5fc620cd56662c11c0f8f3baca95b7a006a57a4e",
+    "tests/test_mek_identities.py": "ce2187466c60616d496f7bcc535ab0eaa3cf959968c7d7846c98b39117603e93",
+    "results/mek-identities-20261216/comparison.csv": "1441fad0a49e51b5c907749cb67d9999a8e024a955572342e0c1b1080be06fe4",
+    "results/mek-identities-20261216/metrics.json": "9fe82c3d79c3f3e10fced5fdc68ab2c8baae09be6cb1348f41cc14083f51b1c5",
+    "results/mek-identities-20261216/protocol.md": "4cfb2cb209d158ef1353dc0752264d980cf52b9f3122627154cccca66685f4da"
+  },
+  "source_pdf_sha256": "99971a54c0ca10e8865507cc5fdd93a0729c05f4c370f4f22635c326ada26956"
+}

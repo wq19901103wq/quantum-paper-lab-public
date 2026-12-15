@@ -18,6 +18,8 @@ Agent 先读[阅读与数据指南](docs/AGENT_GUIDE.md)，用[机器可读知�
 
 ## 当前内容
 
+[MEK 图 8](directions/qec/MEK_IDENTITIES_COMPARISON.md)的逻辑门等式成立，测量化简中的第三电路与相邻电路不等价。[Deutsch 式（11）](directions/qec/DEJMPS_CHSH_COMPARISON.md)新增混合态见证。另有 [Boozer 双偏振模型](directions/control/BOOZER_MODES_COMPARISON.md)的 99 个点和 [QRM](directions/rearrangement/QRM_SUPPLY_COMPARISON.md) 的 100 块原始初态对照。
+
 [Zen 图 21](directions/qec/ZEN_SURFACE_LAYOUTS_COMPARISON.md)补齐九比特逻辑零态两种布局的比较。全连接的接受率和条件逻辑错误率共 40 点全部吻合。按图 8e 门序的网格有 4 个可辨点超差，另列两个作者候选和一像素的读图影响。
 
 [AtomFlow 图 7](directions/rearrangement/ATOMFLOW_GRID_COMPARISON.md)从原图初态生成 38 条指令，中心 320 格全对。外围还有 27 处差异。[BDSW 表 3](directions/qec/BDSW_FRAMES_COMPARISON.md)换算公开实现的坐标后，全部 1,024 个错误的判定都与论文电路相同。
@@ -62,7 +64,7 @@ RLIonS 在[表 I 的 30 类电路](directions/compilation/RLIONS_MQT_COMPARISON.
 
 [五篇论文的新对照](docs/REPRODUCTION_DIAGNOSIS.md#先判断一项改动最多能解释多少偏差)包括成像窗口、压缩光谱、猫码、W 态和原子传态。成像算法的误报和漏报需要同一个阈值，72 组中有 56 组无法只靠阈值对齐。
 
-五个方向共登记 64 篇论文，446 项运行。按论文去重，35 篇有仿真复现成果，其中 4 篇整篇达标、31 篇部分复现。[Braunstein 等](directions/control/DOMAINS_COMPARISON.md)的图 1–5 说明，在原文的贝尔检验中，传态保真度高于 2/3 也可能不违反不等式。两篇研究魔态蒸馏。[Bravyi–Kitaev](directions/qec/BRAVYI_KITAEV_COMPARISON.md) 给出两套协议的输入错误率阈值，[Bravyi–Haah](directions/qec/BRAVYI_HAAH_COMPARISON.md) 比较 28 个精度目标下的平均成本。[Bennett 等的纠缠纯化](directions/qec/BBPSSW_DOMAIN_COMPARISON.md)按首次约定达标，图 1 的 114 个顶点和 101 个公式采样点均吻合。[Deutsch 等](directions/qec/DEJMPS_BREEDING_COMPARISON.md)两幅图达标，正文约千倍的比较条件仍不明确，保留为部分复现。
+五个方向共登记 64 篇论文，450 项运行。按论文去重，35 篇有仿真复现成果，其中 4 篇整篇达标、31 篇部分复现。[Braunstein 等](directions/control/DOMAINS_COMPARISON.md)的图 1–5 说明，在原文的贝尔检验中，传态保真度高于 2/3 也可能不违反不等式。两篇研究魔态蒸馏。[Bravyi–Kitaev](directions/qec/BRAVYI_KITAEV_COMPARISON.md) 给出两套协议的输入错误率阈值，[Bravyi–Haah](directions/qec/BRAVYI_HAAH_COMPARISON.md) 比较 28 个精度目标下的平均成本。[Bennett 等的纠缠纯化](directions/qec/BBPSSW_DOMAIN_COMPARISON.md)按首次约定达标，图 1 的 114 个顶点和 101 个公式采样点均吻合。[Deutsch 等](directions/qec/DEJMPS_BREEDING_COMPARISON.md)两幅图达标，正文约千倍的比较条件仍不明确，保留为部分复现。
 
 [AtomFlow 图 8](directions/rearrangement/ATOMFLOW_TIMELINE_COMPARISON.md)按作者保存的 22 次搬运轨迹重算快慢两套执行时间。两种速度的 88 个起止边界均与原图相差不到 1 像素。[怎么找到这份输入](docs/RESEARCH_PRACTICE.md#网上找到的实现怎样判断能不能用)
 

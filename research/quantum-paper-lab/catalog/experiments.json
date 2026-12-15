@@ -2532,6 +2532,34 @@
       "environment": "../control/.deps/bk98",
       "script": "scripts/detection_counts.py",
       "scope": "在每档 16 万个位点下枚举空位与占据数，检查五种算法的 80 个折点能否由整数错分数得到。"
+    },
+    {
+      "id": "qec-mek-identities",
+      "direction": "qec",
+      "environment": "../control/.deps/bk98",
+      "script": "scripts/mek_identities.py",
+      "scope": "逐列比较四条编码电路及四条测量电路，分别保留 X 正负分支。"
+    },
+    {
+      "id": "qec-dejmps-chsh",
+      "direction": "qec",
+      "environment": "../control/.deps/bk98",
+      "script": "scripts/dejmps_chsh.py",
+      "scope": "计算最大纠缠分数与最大 CHSH 值，比较同一态在局域旋转校正前后的十轮纯化。"
+    },
+    {
+      "id": "control-boozer-modes",
+      "direction": "control",
+      "environment": ".deps/bk98",
+      "script": "scripts/boozer_modes.py",
+      "scope": "对双偏振和 32 个铯原子态求稳态，另做 32 条量子跳跃轨迹，计算 5 ns 平滑后的零延迟关联。"
+    },
+    {
+      "id": "rearrangement-qrm-supply",
+      "direction": "rearrangement",
+      "environment": "../control/.deps/bk98",
+      "script": "scripts/qrm_supply.py",
+      "scope": "穷举 65,536 个小象限初态，再用相同的 100 块整板比较单向配对上界和固定使能调度。"
     }
   ]
 }

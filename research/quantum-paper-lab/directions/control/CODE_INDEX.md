@@ -780,6 +780,74 @@ Bisection variable x=g*alpha is invariant under cavity-length scaling.
 
 Return |alpha|²/n0 for I4=3 (independent of f).
 
+## [boozer_modes.py](scripts/boozer_modes.py)
+
+Boozer et al. Fig. 12c,d. Constant phase, both linear modes and 32 Cs states.
+
+### `dagger(a)`
+
+
+
+### `dipole(f, e, q)`
+
+
+
+### `operators(x, theta=np.pi / 2)`
+
+Use gamma as frequency unit and photon indices (a,b) with b fastest.
+
+### `class Model()`
+
+No-jump propagation preserves n_a+n_b+1_{F=3}. Jumps change it by 0 or ±1.
+
+### `Model.__init__(self, x)`
+
+
+
+### `Model.split(self, v)`
+
+
+
+### `Model.feed(self, state)`
+
+
+
+### `Model.density(self)`
+
+
+
+### `Model.density.action(vec)`
+
+
+
+### `Model.steady(self)`
+
+
+
+### `dark_residual(f)`
+
+
+
+### `jumping(path)`
+
+Both output modes leak at 2*kappa*n. Estimate their mean, not sum.
+
+### `correlation(x, paper)`
+
+Unresolved two-mode HBT, Eq. 17. Condition on either cavity leak.
+
+### `correlation.kron(a, b)`
+
+
+
+### `correlation.avg(step)`
+
+
+
+### `main(path)`
+
+
+
 ## [boozer_recycling.py](scripts/boozer_recycling.py)
 
 Offline Fig.12a,b four-state solid lines, quant-ph/0309133v2 Eqs.1--6.
@@ -5887,6 +5955,14 @@ Overlay the yz or zz curves and show deviations in units of half a line width.
 
 
 
+## [plot_boozer_modes.py](scripts/plot_boozer_modes.py)
+
+Plot both original theory lines, the stationary model and jump cross-checks.
+
+### `plot(directory)`
+
+
+
 ## [plot_chain_fort.py](scripts/plot_chain_fort.py)
 
 Plot only the archived measurements and calculations. Never bridge missing points.
@@ -7201,6 +7277,14 @@ Read the six vertical-axis ticks per panel in the original page-3 bitmap.
 
 
 ### `read(path)`
+
+
+
+## [read_boozer_modes.py](scripts/read_boozer_modes.py)
+
+Extract both green model lines in Fig. 12 from page 15 exported by pdftocairo.
+
+### `extract(svg)`
 
 
 
@@ -8887,6 +8971,26 @@ Offline full Lindblad replay; local extensions, not original IU training.
 ### `FidelityGuardTRPO.train(self)`
 
 候选更新仅一次，无额外重试；critic 保留本批训练，下一批来自接受的策略。
+
+## [sample_boozer_modes.py](scripts/sample_boozer_modes.py)
+
+Continuous-time quantum jumps, with a fixed time window in units of 1/gamma.
+
+### `jump(model, k, psi, rng)`
+
+
+
+### `jump.evolved(t)`
+
+
+
+### `jump.residual(t)`
+
+
+
+### `trajectory(model, seed)`
+
+
 
 ## [simulate_fujii_esn.py](scripts/simulate_fujii_esn.py)
 

@@ -3754,6 +3754,126 @@ T conjugates the DM map into DE; local Bell frames differ.
 
 
 
+## [dejmps_chsh.py](scripts/dejmps_chsh.py)
+
+Check Deutsch et al. quant-ph/9604039v1 p.9 Eq (11) and CHSH claim. Pure stdlib.
+
+### `eye(n)`
+
+
+
+### `add(a, b, z=1.0)`
+
+
+
+### `scale(a, z)`
+
+
+
+### `mm(a, b)`
+
+
+
+### `dag(a)`
+
+
+
+### `kron(a, b)`
+
+
+
+### `trace(a)`
+
+
+
+### `apply_u(u, r)`
+
+
+
+### `expect(r, o)`
+
+
+
+### `ketbra(v)`
+
+
+
+### `matvec(a, v)`
+
+
+
+### `jacobi_eigh(a, tol=1e-15, sweeps=60)`
+
+
+
+### `werner(a)`
+
+
+
+### `coherent(a)`
+
+
+
+### `bell_pops(r)`
+
+
+
+### `max_chsh(r)`
+
+
+
+### `fef(r)`
+
+
+
+### `purify(c, t)`
+
+
+
+### `eq7_step(p)`
+
+
+
+### `branch_diff(b0, b1)`
+
+
+
+### `trajectory(r, a=None)`
+
+
+
+### `mrec(m)`
+
+
+
+### `mrec.z(x)`
+
+
+
+### `compute()`
+
+
+
+### `csv_row(r)`
+
+
+
+### `fmt(x)`
+
+
+
+### `clean(x, d=12)`
+
+
+
+### `write_outputs(output, recs, boundary, witness, checks, summary)`
+
+
+
+### `main()`
+
+
+
 ## [dejmps_compare.py](scripts/dejmps_compare.py)
 
 Compare four-qubit simulations to Deutsch et al., quant-ph/9604039v1.
@@ -5841,6 +5961,51 @@ Fixed-input MEK target envelopes; Python standard library only.
 
 
 ### `run()`
+
+
+
+### `main()`
+
+
+
+## [mek_identities.py](scripts/mek_identities.py)
+
+MEK v1 Figs. 8 and 2: exhaustive complex matrix comparisons, stdlib only.
+
+### `identity(n)`
+
+
+
+### `circuit(n, columns)`
+
+Rows top to bottom = most to least significant bit. Columns chronological.
+Each gate is (name,target[,control]); controlled target glyph is not a solo gate.
+
+### `multiply(a, b)`
+
+
+
+### `dagger(a)`
+
+
+
+### `compare(a, b)`
+
+a = phase*b, using one common phase over ALL matrix entries.
+
+### `kraus(u, sign)`
+
+<X=sign| U |+>, leaving all four data inputs unconstrained.
+
+### `code_basis()`
+
+
+
+### `row(name, a, b, expected_equal=True)`
+
+
+
+### `build()`
 
 
 

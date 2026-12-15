@@ -14,7 +14,7 @@
 
 五个方向共登记 [64 篇论文](research/quantum-paper-lab/PAPERS.md)，**35 篇有仿真复现成果，其中 4 篇整篇达标、31 篇部分复现**。整篇达标要求模型、方法、基线、训练预算和结果选取规则与原文一致。部分复现按论文去重，下表的 30 篇加上单列的 [Sivak 等的图 5c](#图-5c-的规模效应)，每篇只算一次。公开实验数据的离线重算另列。
 
-按运行进度统计，58 篇已有运行记录，包含整篇达标的 4 篇、运行了参考实现的 33 篇、跑通部分作者工程的 16 篇和跑通配套基线的 5 篇。其余 4 篇还缺实现条件，2 篇是背景或综述。可查阅 [446 条运行记录](research/quantum-paper-lab/catalog/runs.json)、[复算示例](research/quantum-paper-lab/docs/REPRODUCTION_DIAGNOSIS.md)和[外部依赖说明](SYNC_SCOPE.md)。
+按运行进度统计，58 篇已有运行记录，包含整篇达标的 4 篇、运行了参考实现的 33 篇、跑通部分作者工程的 16 篇和跑通配套基线的 5 篇。其余 4 篇还缺实现条件，2 篇是背景或综述。可查阅 [450 条运行记录](research/quantum-paper-lab/catalog/runs.json)、[复算示例](research/quantum-paper-lab/docs/REPRODUCTION_DIAGNOSIS.md)和[外部依赖说明](SYNC_SCOPE.md)。
 
 ### 整篇仿真达标
 
@@ -78,6 +78,17 @@
 - **[144 比特 gross 码](research/quantum-paper-lab/directions/qec/LAHIRI_GROSS_COMPARISON.md)** 按附录给出的物理态制备，电路深度为 15，共 828 个双比特门。一至六阶均未出现未报警且超过纠错容限的故障。作者的逻辑位编号仍待确认。
 
 </details>
+
+### 电路等式、光子关联和同批初态的对照
+
+MEK 图 8a 的逻辑门和 Deutsch 式（11）后的存在性结论得到验证。另两篇还存在明显差距。按 [Boozer 图 12d 的逐点比较](research/quantum-paper-lab/directions/control/results/boozer-modes-20261216/comparison.png)，泵浦比为 2.34936 时，原图每模光子数约 0.004510，本次为 0.023557，差 +0.019047。
+
+| 论文与复跑 | 本次结果 | 范围与缺口 |
+|---|---|---|
+| [MEK 图 8 的逻辑门和辅助位测量](research/quantum-paper-lab/directions/qec/MEK_IDENTITIES_COMPARISON.md) | 图 8a 相邻电路的最大振幅差为 1.12×10⁻¹⁶ 以内。图 8b 取编码零态，第三电路与第二电路的正号概率均为 1/2，条件态保真度却只有 1/4。 | 仅将第三电路的 CZ 改接到控制位才恢复相邻等式。表 I 仍有三行超差。 |
+| [Deutsch 式（11）和 CHSH 不等式](research/quantum-paper-lab/directions/qec/DEJMPS_CHSH_COMPARISON.md) | A=0.75 时完全纠缠分数为 0.75，最大 CHSH 值为 1.88562。旋转后固定 Bell 态布居均为 0.25，先校正再纯化，十轮后分数接近 1。 | 见证满足原文存在性主张。正文所说约千倍的初值和停止条件仍未知。 |
+| [Boozer 图 12c、d 及图 13、14 的零延迟关联](research/quantum-paper-lab/directions/control/BOOZER_MODES_COMPARISON.md) | 图 12c、d 仅两个原点吻合。图 13、14 的零延迟关联为 0.162 和 0.241，分别比正文约值低 0.138 和 0.359。 | 实际赝场、失谐、偶极归一化及轨迹预算未确认。尚缺运动模型和完整时延曲线。 |
+| [QRM 的几何配对与四轮调度](research/quantum-paper-lab/directions/rearrangement/QRM_SUPPLY_COMPARISON.md) | 原来 100 块板均能给全部 900 个目标分配不同原子。固定调度四轮后没有一块填满，共缺 1,167 个位置。 | 匹配放宽了移动和碰撞限制。原文四轮调度的使能时序仍缺。 |
 
 ### 九比特逻辑零态的仿真与原图对照
 
