@@ -2098,6 +2098,55 @@
       "environment": "../control/.deps/bk98",
       "script": "scripts/bdsw_sharing.py",
       "scope": "用三比特密度矩阵求两体边缘，分别枚举固定一半和独立分配下的联合测量。"
+    },
+    {
+      "id": "qec-graphqec-color",
+      "direction": "qec",
+      "environment": "../control/.deps/bk98",
+      "script": "scripts/graphqec_color.py",
+      "scope": "用作者权重和两种基线模拟码距 3 的颜色码，按 14 个噪声率比较原始计数，并穷举 Z 检查的逻辑错误率。"
+    },
+    {
+      "id": "control-takeno-phase",
+      "direction": "control",
+      "environment": ".deps/bk98",
+      "script": "scripts/takeno_phase.py",
+      "scope": "利用压缩与反压缩的线性噪声和排除逐档相位、损耗和阈值变化。"
+    },
+    {
+      "id": "control-cpf-ensemble",
+      "direction": "control",
+      "environment": ".deps/bk98",
+      "script": "scripts/cpf_ensemble.py",
+      "scope": "按存活事件合并计分，以前两阶矩检验共同输入分布。"
+    },
+    {
+      "id": "qec-lahiri-logical",
+      "direction": "qec",
+      "environment": "../control/.deps/bk98",
+      "script": "scripts/lahiri_logical.py",
+      "scope": "从校验矩阵构造有序逻辑基，核对固定翻转的读数与商空间关系。"
+    },
+    {
+      "id": "control-fujii-order",
+      "direction": "control",
+      "environment": ".deps/bk98",
+      "script": "scripts/fujii_order.py",
+      "scope": "把两轴同时满足原容差的点匹配，检验未知的点序能否解释容量差异。"
+    },
+    {
+      "id": "control-zhang-calibration",
+      "direction": "control",
+      "environment": ".deps/bk98",
+      "script": "scripts/zhang_calibration.py",
+      "scope": "把图 10 两支输入的共同偏差传到图 19 的 12 个非零点。"
+    },
+    {
+      "id": "control-neutral-binary",
+      "direction": "control",
+      "environment": ".deps/bk98",
+      "script": "scripts/neutral_binary.py",
+      "scope": "共享四个等权相位，原子独立选同相或反相，求解两组亮态并检查整个概率区间。"
     }
   ]
 }

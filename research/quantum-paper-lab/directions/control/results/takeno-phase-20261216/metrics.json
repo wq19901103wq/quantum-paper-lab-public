@@ -1,0 +1,1347 @@
+{
+  "source": "quant-ph/0702139v1 Figure 3, ppd3.eps lines 2406-2450",
+  "source_sha256": "7dd6572c429b8444dc5a0676785eb83248ebd61d0c28c38c2b4f31ee54318b5a",
+  "diagnostic_only": true,
+  "training_steps": 0,
+  "tolerance_db": 0.264619019492026,
+  "horizontal_halfwidth": 0.006065857885615251,
+  "constants": {
+    "T": 0.123,
+    "eta": 0.998,
+    "xi": 0.988,
+    "zeta": 0.99,
+    "noise": 0.006760829753919818,
+    "Q0": 0.0006852326227130631,
+    "Lfit": ".00249+.00222*x"
+  },
+  "domains": {
+    "Pth_mw": [
+      178.0,
+      182.0
+    ],
+    "loss": [
+      0.0,
+      0.01
+    ]
+  },
+  "enclosure": {
+    "relative_padding": 1e-12,
+    "box_budget": 20000,
+    "normalized_width_limit": 1e-07
+  },
+  "range_meaning": "Pth is free per point in [178,182] for inevitable-out check; common-Q witness uses Pth=180.",
+  "summary": {
+    "printed": {
+      "baseline_branches_pass": 7,
+      "baseline_pairs_pass": 3,
+      "phase_independent_empty_pairs": 5,
+      "inevitable_pairs": 5,
+      "feasible_pairs": 4,
+      "undetermined_pairs": 0
+    },
+    "angular": {
+      "baseline_branches_pass": 15,
+      "baseline_pairs_pass": 6,
+      "phase_independent_empty_pairs": 2,
+      "inevitable_pairs": 2,
+      "feasible_pairs": 7,
+      "undetermined_pairs": 0
+    }
+  },
+  "points": [
+    {
+      "power_mw": 10,
+      "paper_db": [
+        -3.3845245126993504,
+        3.5900767867690497
+      ],
+      "eps_center_x": 0.23570190641247835,
+      "caption_x": 0.23570226039551584,
+      "fitted_loss": 0.003013259018078045,
+      "linear_bands": [
+        [
+          0.4277613573251887,
+          0.4840744384179598
+        ],
+        [
+          2.1583098902853233,
+          2.4388981010938946
+        ]
+      ],
+      "sum_band": [
+        2.586071247610512,
+        2.9229725395118544
+      ],
+      "models": {
+        "printed": {
+          "baseline": {
+            "db": [
+              -3.722815393807678,
+              3.9897112439881193
+            ],
+            "delta": [
+              -0.3382908811083274,
+              0.39963445721906954
+            ],
+            "within": [
+              false,
+              false
+            ]
+          },
+          "phase_independent_sum_empty": false,
+          "sum_check": {
+            "proved_empty": false,
+            "boxes": 0,
+            "budget": 20000,
+            "unresolved": false,
+            "sum_witness": [
+              0.23571317351961815,
+              0.0050000000000000044,
+              2.922182002432935
+            ]
+          },
+          "inevitable_out_of_tolerance": false,
+          "phase_check": {
+            "status": "feasible",
+            "boxes": 0,
+            "budget": 20000,
+            "unresolved": false,
+            "witness": {
+              "x": 0.23571317351961815,
+              "loss": 0.0050000000000000044,
+              "Q": 0.026944311757011372,
+              "Q_bracket": [
+                0.026753006490408487,
+                0.027135617023614257
+              ],
+              "linear": [
+                0.4836791698785,
+                2.4385028325544345
+              ],
+              "db": [
+                -3.1234042658855747,
+                3.8539938407620866
+              ],
+              "Pth_mw": 179.98333299038194,
+              "within": [
+                true,
+                true
+              ]
+            }
+          }
+        },
+        "angular": {
+          "baseline": {
+            "db": [
+              -3.622099271866243,
+              3.873129295658412
+            ],
+            "delta": [
+              -0.2375747591668924,
+              0.2830525088893623
+            ],
+            "within": [
+              true,
+              false
+            ]
+          },
+          "phase_independent_sum_empty": false,
+          "sum_check": {
+            "proved_empty": false,
+            "boxes": 0,
+            "budget": 20000,
+            "unresolved": false,
+            "sum_witness": [
+              0.23571317351961815,
+              0.0050000000000000044,
+              2.8678934610070677
+            ]
+          },
+          "inevitable_out_of_tolerance": false,
+          "phase_check": {
+            "status": "feasible",
+            "boxes": 0,
+            "budget": 20000,
+            "unresolved": false,
+            "witness": {
+              "x": 0.23571317351961815,
+              "loss": 0.0050000000000000044,
+              "Q": 0.01165470035117193,
+              "Q_bracket": [
+                0.0,
+                0.02330940070234386
+              ],
+              "linear": [
+                0.46085082764726454,
+                2.4070426333598034
+              ],
+              "db": [
+                -3.330409805823006,
+                3.7977559602074766
+              ],
+              "Pth_mw": 179.98333299038194,
+              "within": [
+                true,
+                true
+              ]
+            }
+          }
+        }
+      }
+    },
+    {
+      "power_mw": 20,
+      "paper_db": [
+        -5.180153573538098,
+        5.782634376845836
+      ],
+      "eps_center_x": 0.3331889081455806,
+      "caption_x": 0.3333333333333333,
+      "fitted_loss": 0.0032300000000000002,
+      "linear_bands": [
+        [
+          0.2806142142110657,
+          0.31785736228509637
+        ],
+        [
+          3.5802100071942395,
+          4.045073219303804
+        ]
+      ],
+      "sum_band": [
+        3.8608242214053052,
+        4.3629305815889
+      ],
+      "models": {
+        "printed": {
+          "baseline": {
+            "db": [
+              -5.191668012762114,
+              5.79050678933317
+            ],
+            "delta": [
+              -0.011514439224016293,
+              0.007872412487333946
+            ],
+            "within": [
+              true,
+              true
+            ]
+          },
+          "phase_independent_sum_empty": false,
+          "sum_check": {
+            "proved_empty": false,
+            "boxes": 0,
+            "budget": 20000,
+            "unresolved": false,
+            "sum_witness": [
+              0.3333487668214467,
+              0.0050000000000000044,
+              4.0815103151849
+            ]
+          },
+          "inevitable_out_of_tolerance": false,
+          "phase_check": {
+            "status": "feasible",
+            "boxes": 0,
+            "budget": 20000,
+            "unresolved": false,
+            "witness": {
+              "x": 0.3333487668214467,
+              "loss": 0.0050000000000000044,
+              "Q": 0.0018279132188816637,
+              "Q_bracket": [
+                0.0,
+                0.0036558264377633274
+              ],
+              "linear": [
+                0.3115123544808907,
+                3.7699979607040097
+              ],
+              "db": [
+                -5.001262608748641,
+                5.741929386871002
+              ],
+              "Pth_mw": 179.9833329903819,
+              "within": [
+                true,
+                true
+              ]
+            }
+          }
+        },
+        "angular": {
+          "baseline": {
+            "db": [
+              -5.046300598931266,
+              5.604505257721788
+            ],
+            "delta": [
+              0.13385297460683176,
+              -0.17812911912404772
+            ],
+            "within": [
+              true,
+              true
+            ]
+          },
+          "phase_independent_sum_empty": false,
+          "sum_check": {
+            "proved_empty": false,
+            "boxes": 0,
+            "budget": 20000,
+            "unresolved": false,
+            "sum_witness": [
+              0.3333487668214467,
+              0.0050000000000000044,
+              3.9376169767792284
+            ]
+          },
+          "inevitable_out_of_tolerance": false,
+          "phase_check": {
+            "status": "feasible",
+            "boxes": 0,
+            "budget": 20000,
+            "unresolved": false,
+            "witness": {
+              "x": 0.3333487668214467,
+              "loss": 0.0050000000000000044,
+              "Q": 0.00039744882555274304,
+              "Q_bracket": [
+                0.0,
+                0.0007948976511054861
+              ],
+              "linear": [
+                0.3165429354432477,
+                3.621074041335981
+              ],
+              "db": [
+                -4.933155475856928,
+                5.5672120094390785
+              ],
+              "Pth_mw": 179.9833329903819,
+              "within": [
+                true,
+                true
+              ]
+            }
+          }
+        }
+      }
+    },
+    {
+      "power_mw": 50,
+      "paper_db": [
+        -7.6751329001772,
+        9.657412876550502
+      ],
+      "eps_center_x": 0.5268630849220104,
+      "caption_x": 0.5270462766947299,
+      "fitted_loss": 0.0036600427342623008,
+      "linear_bands": [
+        [
+          0.1550289627617894,
+          0.17599654963500252
+        ],
+        [
+          8.747222106519088,
+          9.881718262604501
+        ]
+      ],
+      "sum_band": [
+        8.902251069280878,
+        10.057714812239503
+      ],
+      "models": {
+        "printed": {
+          "baseline": {
+            "db": [
+              -7.80512245593391,
+              9.882969330997739
+            ],
+            "delta": [
+              -0.12998955575671012,
+              0.22555645444723638
+            ],
+            "within": [
+              true,
+              true
+            ]
+          },
+          "phase_independent_sum_empty": false,
+          "sum_check": {
+            "proved_empty": false,
+            "boxes": 0,
+            "budget": 20000,
+            "unresolved": false,
+            "sum_witness": [
+              0.5270706791820696,
+              0.0050000000000000044,
+              9.87188234849684
+            ]
+          },
+          "inevitable_out_of_tolerance": false,
+          "phase_check": {
+            "status": "feasible",
+            "boxes": 0,
+            "budget": 20000,
+            "unresolved": false,
+            "witness": {
+              "x": 0.5270706791820696,
+              "loss": 0.0050000000000000044,
+              "Q": 0.0007143161186492813,
+              "Q_bracket": [
+                0.0,
+                0.0014286322372985625
+              ],
+              "linear": [
+                0.16917685362137652,
+                9.702705494875463
+              ],
+              "db": [
+                -7.575674408366956,
+                9.842690497891184
+              ],
+              "Pth_mw": 179.98333299038188,
+              "within": [
+                true,
+                true
+              ]
+            }
+          }
+        },
+        "angular": {
+          "baseline": {
+            "db": [
+              -7.57879429232151,
+              9.447631047656323
+            ],
+            "delta": [
+              0.0963386078556896,
+              -0.2097818288941795
+            ],
+            "within": [
+              true,
+              true
+            ]
+          },
+          "phase_independent_sum_empty": false,
+          "sum_check": {
+            "proved_empty": false,
+            "boxes": 0,
+            "budget": 20000,
+            "unresolved": false,
+            "sum_witness": [
+              0.5270706791820696,
+              0.0050000000000000044,
+              8.972524333277427
+            ]
+          },
+          "inevitable_out_of_tolerance": false,
+          "phase_check": {
+            "status": "feasible",
+            "boxes": 0,
+            "budget": 20000,
+            "unresolved": false,
+            "witness": {
+              "x": 0.5270706791820696,
+              "loss": 0.0050000000000000044,
+              "Q": 0.0002526137769603931,
+              "Q_bracket": [
+                0.0,
+                0.0005052275539207862
+              ],
+              "linear": [
+                0.1738166820222111,
+                8.798707651255215
+              ],
+              "db": [
+                -7.462626455489158,
+                9.418261568460052
+              ],
+              "Pth_mw": 179.98333299038188,
+              "within": [
+                true,
+                true
+              ]
+            }
+          }
+        }
+      }
+    },
+    {
+      "power_mw": 65,
+      "paper_db": [
+        -8.582398109864146,
+        12.001181334908445
+      ],
+      "eps_center_x": 0.6009532062391681,
+      "caption_x": 0.6009252125773316,
+      "fitted_loss": 0.003824053971921676,
+      "linear_bands": [
+        [
+          0.12452703862831563,
+          0.1415416459338797
+        ],
+        [
+          15.01021706800119,
+          16.956383038970763
+        ]
+      ],
+      "sum_band": [
+        15.134744106629505,
+        17.097924684904644
+      ],
+      "models": {
+        "printed": {
+          "baseline": {
+            "db": [
+              -8.568470043904453,
+              11.746933015159877
+            ],
+            "delta": [
+              0.01392806595969276,
+              -0.25424831974856765
+            ],
+            "within": [
+              true,
+              true
+            ]
+          },
+          "phase_independent_sum_empty": false,
+          "sum_check": {
+            "proved_empty": false,
+            "boxes": 25,
+            "budget": 20000,
+            "unresolved": false,
+            "sum_witness": [
+              0.6034570839635905,
+              0.0062500000000000056,
+              15.16811960615358
+            ]
+          },
+          "inevitable_out_of_tolerance": false,
+          "phase_check": {
+            "status": "feasible",
+            "boxes": 11,
+            "budget": 20000,
+            "unresolved": false,
+            "witness": {
+              "x": 0.6034570839635905,
+              "loss": 0.0062500000000000056,
+              "Q": 0.00010067237982423499,
+              "Q_bracket": [
+                0.0,
+                0.00020134475964846997
+              ],
+              "linear": [
+                0.14004253022616667,
+                15.028077075927413
+              ],
+              "db": [
+                -8.361903143597196,
+                11.741724402029117
+              ],
+              "Pth_mw": 178.4927484844755,
+              "within": [
+                true,
+                true
+              ]
+            }
+          }
+        },
+        "angular": {
+          "baseline": {
+            "db": [
+              -8.33792404262674,
+              11.12646022107685
+            ],
+            "delta": [
+              0.24447406723740528,
+              -0.874721113831594
+            ],
+            "within": [
+              true,
+              false
+            ]
+          },
+          "phase_independent_sum_empty": true,
+          "sum_check": {
+            "proved_empty": true,
+            "boxes": 0,
+            "budget": 20000,
+            "unresolved": false,
+            "sum_witness": null
+          },
+          "inevitable_out_of_tolerance": true,
+          "phase_check": {
+            "status": "proved_infeasible",
+            "boxes": 0,
+            "budget": 20000,
+            "unresolved": false,
+            "witness": null
+          }
+        }
+      }
+    },
+    {
+      "power_mw": 90,
+      "paper_db": [
+        -9.111636148848199,
+        13.796810395747194
+      ],
+      "eps_center_x": 0.707105719237435,
+      "caption_x": 0.7071067811865476,
+      "fitted_loss": 0.004059777054234136,
+      "linear_bands": [
+        [
+          0.10946450164672908,
+          0.1245270386283156
+        ],
+        [
+          22.699490866361472,
+          25.642169125604013
+        ]
+      ],
+      "sum_band": [
+        22.808955368008203,
+        25.76669616423233
+      ],
+      "models": {
+        "printed": {
+          "baseline": {
+            "db": [
+              -9.152495035226023,
+              14.956918914143353
+            ],
+            "delta": [
+              -0.04085888637782453,
+              1.160108518396159
+            ],
+            "within": [
+              true,
+              false
+            ]
+          },
+          "phase_independent_sum_empty": true,
+          "sum_check": {
+            "proved_empty": true,
+            "boxes": 0,
+            "budget": 20000,
+            "unresolved": false,
+            "sum_witness": null
+          },
+          "inevitable_out_of_tolerance": true,
+          "phase_check": {
+            "status": "proved_infeasible",
+            "boxes": 0,
+            "budget": 20000,
+            "unresolved": false,
+            "witness": null
+          }
+        },
+        "angular": {
+          "baseline": {
+            "db": [
+              -9.03861793341774,
+              13.837576669682692
+            ],
+            "delta": [
+              0.07301821543045861,
+              0.04076627393549792
+            ],
+            "within": [
+              true,
+              true
+            ]
+          },
+          "phase_independent_sum_empty": false,
+          "sum_check": {
+            "proved_empty": false,
+            "boxes": 0,
+            "budget": 20000,
+            "unresolved": false,
+            "sum_witness": [
+              0.7071395205588544,
+              0.0050000000000000044,
+              24.394372256212797
+            ]
+          },
+          "inevitable_out_of_tolerance": false,
+          "phase_check": {
+            "status": "feasible",
+            "boxes": 0,
+            "budget": 20000,
+            "unresolved": false,
+            "witness": {
+              "x": 0.7071395205588544,
+              "loss": 0.0050000000000000044,
+              "Q": 0.000343206413287719,
+              "Q_bracket": [
+                3.170060466707523e-05,
+                0.0006547122219083628
+              ],
+              "linear": [
+                0.11699577013752234,
+                24.277376486075276
+              ],
+              "db": [
+                -9.10357941042901,
+                13.82396369924735
+              ],
+              "Pth_mw": 179.98333299038194,
+              "within": [
+                true,
+                true
+              ]
+            }
+          }
+        }
+      }
+    },
+    {
+      "power_mw": 100,
+      "paper_db": [
+        -9.376255168340224,
+        15.611340815121086
+      ],
+      "eps_center_x": 0.7452339688041595,
+      "caption_x": 0.7453559924999299,
+      "fitted_loss": 0.004144690303349845,
+      "linear_bands": [
+        [
+          0.10259423226886727,
+          0.11676639806088254
+        ],
+        [
+          34.47571890010967,
+          38.944569364019635
+        ]
+      ],
+      "sum_band": [
+        34.57831313237854,
+        39.06133576208052
+      ],
+      "models": {
+        "printed": {
+          "baseline": {
+            "db": [
+              -9.111563098456509,
+              16.34814601690058
+            ],
+            "delta": [
+              0.26469206988371496,
+              0.736805201779493
+            ],
+            "within": [
+              false,
+              false
+            ]
+          },
+          "phase_independent_sum_empty": true,
+          "sum_check": {
+            "proved_empty": true,
+            "boxes": 3,
+            "budget": 20000,
+            "unresolved": false,
+            "sum_witness": null
+          },
+          "inevitable_out_of_tolerance": true,
+          "phase_check": {
+            "status": "proved_infeasible",
+            "boxes": 3,
+            "budget": 20000,
+            "unresolved": false,
+            "witness": null
+          }
+        },
+        "angular": {
+          "baseline": {
+            "db": [
+              -9.129540340925393,
+              14.91453309369527
+            ],
+            "delta": [
+              0.24671482741483075,
+              -0.6968077214258148
+            ],
+            "within": [
+              true,
+              false
+            ]
+          },
+          "phase_independent_sum_empty": true,
+          "sum_check": {
+            "proved_empty": true,
+            "boxes": 1,
+            "budget": 20000,
+            "unresolved": false,
+            "sum_witness": null
+          },
+          "inevitable_out_of_tolerance": true,
+          "phase_check": {
+            "status": "proved_infeasible",
+            "boxes": 1,
+            "budget": 20000,
+            "unresolved": false,
+            "witness": null
+          }
+        }
+      }
+    },
+    {
+      "power_mw": 120,
+      "paper_db": [
+        -9.054932073242764,
+        17.31246308328411
+      ],
+      "eps_center_x": 0.8162911611785095,
+      "caption_x": 0.816496580927726,
+      "fitted_loss": 0.004302622409659552,
+      "linear_bands": [
+        [
+          0.11099195883078838,
+          0.12625245076802372
+        ],
+        [
+          51.009745747319435,
+          57.62136825446106
+        ]
+      ],
+      "sum_band": [
+        51.12073770615022,
+        57.74762070522908
+      ],
+      "models": {
+        "printed": {
+          "baseline": {
+            "db": [
+              -8.387658859299572,
+              19.489924154983047
+            ],
+            "delta": [
+              0.6672732139431918,
+              2.1774610716989358
+            ],
+            "within": [
+              false,
+              false
+            ]
+          },
+          "phase_independent_sum_empty": true,
+          "sum_check": {
+            "proved_empty": true,
+            "boxes": 0,
+            "budget": 20000,
+            "unresolved": false,
+            "sum_witness": null
+          },
+          "inevitable_out_of_tolerance": true,
+          "phase_check": {
+            "status": "proved_infeasible",
+            "boxes": 0,
+            "budget": 20000,
+            "unresolved": false,
+            "witness": null
+          }
+        },
+        "angular": {
+          "baseline": {
+            "db": [
+              -8.995616129342952,
+              17.050358778062588
+            ],
+            "delta": [
+              0.05931594389981143,
+              -0.2621043052215235
+            ],
+            "within": [
+              true,
+              true
+            ]
+          },
+          "phase_independent_sum_empty": false,
+          "sum_check": {
+            "proved_empty": false,
+            "boxes": 0,
+            "budget": 20000,
+            "unresolved": false,
+            "sum_witness": [
+              0.8165343850985551,
+              0.0050000000000000044,
+              51.147807586411126
+            ]
+          },
+          "inevitable_out_of_tolerance": false,
+          "phase_check": {
+            "status": "feasible",
+            "boxes": 0,
+            "budget": 20000,
+            "unresolved": false,
+            "witness": {
+              "x": 0.8165343850985551,
+              "loss": 0.0050000000000000044,
+              "Q": 0.0005601908147893872,
+              "Q_bracket": [
+                0.00041048323534786506,
+                0.0007098983942309094
+              ],
+              "linear": [
+                0.11862220479940605,
+                51.02918538161172
+              ],
+              "db": [
+                -9.046875334823575,
+                17.049498610209103
+              ],
+              "Pth_mw": 179.9833329903819,
+              "within": [
+                true,
+                true
+              ]
+            }
+          }
+        }
+      }
+    },
+    {
+      "power_mw": 130,
+      "paper_db": [
+        -8.71470761961016,
+        17.898405197873597
+      ],
+      "eps_center_x": 0.8496533795493935,
+      "caption_x": 0.8498365855987975,
+      "fitted_loss": 0.004376637220029331,
+      "linear_bands": [
+        [
+          0.12058761517954683,
+          0.13709168222105553
+        ],
+        [
+          58.37872896673247,
+          65.94535483606265
+        ]
+      ],
+      "sum_band": [
+        58.49931658191201,
+        66.0824465182837
+      ],
+      "models": {
+        "printed": {
+          "baseline": {
+            "db": [
+              -7.579775426809481,
+              21.343243252316885
+            ],
+            "delta": [
+              1.1349321928006786,
+              3.444838054443288
+            ],
+            "within": [
+              false,
+              false
+            ]
+          },
+          "phase_independent_sum_empty": true,
+          "sum_check": {
+            "proved_empty": true,
+            "boxes": 0,
+            "budget": 20000,
+            "unresolved": false,
+            "sum_witness": null
+          },
+          "inevitable_out_of_tolerance": true,
+          "phase_check": {
+            "status": "proved_infeasible",
+            "boxes": 0,
+            "budget": 20000,
+            "unresolved": false,
+            "witness": null
+          }
+        },
+        "angular": {
+          "baseline": {
+            "db": [
+              -8.784389591669704,
+              18.083904958256582
+            ],
+            "delta": [
+              -0.06968197205954496,
+              0.1854997603829851
+            ],
+            "within": [
+              true,
+              true
+            ]
+          },
+          "phase_independent_sum_empty": false,
+          "sum_check": {
+            "proved_empty": false,
+            "boxes": 0,
+            "budget": 20000,
+            "unresolved": false,
+            "sum_witness": [
+              0.8498759334273238,
+              0.0050000000000000044,
+              64.93144264170866
+            ]
+          },
+          "inevitable_out_of_tolerance": false,
+          "phase_check": {
+            "status": "feasible",
+            "boxes": 0,
+            "budget": 20000,
+            "unresolved": false,
+            "witness": {
+              "x": 0.8498759334273238,
+              "loss": 0.0050000000000000044,
+              "Q": 0.0006540456526920592,
+              "Q_bracket": [
+                0.0005266177950679455,
+                0.0007814735103161729
+              ],
+              "linear": [
+                0.12883964870030118,
+                64.80260299300835
+              ],
+              "db": [
+                -8.70665088119097,
+                18.08711448360054
+              ],
+              "Pth_mw": 179.98333299038197,
+              "within": [
+                true,
+                true
+              ]
+            }
+          }
+        }
+      }
+    },
+    {
+      "power_mw": 150,
+      "paper_db": [
+        -8.166568222090962,
+        19.807442409923212
+      ],
+      "eps_center_x": 0.9129116117850953,
+      "caption_x": 0.9128709291752769,
+      "fitted_loss": 0.004516573462769115,
+      "linear_bands": [
+        [
+          0.1377191213074149,
+          0.15644339233966784
+        ],
+        [
+          90.61002402768946,
+          102.35375197940945
+        ]
+      ],
+      "sum_band": [
+        90.74774314899688,
+        102.51019537174912
+      ],
+      "models": {
+        "printed": {
+          "baseline": {
+            "db": [
+              -4.460476594903538,
+              26.11120496255669
+            ],
+            "delta": [
+              3.7060916271874245,
+              6.303762552633479
+            ],
+            "within": [
+              false,
+              false
+            ]
+          },
+          "phase_independent_sum_empty": true,
+          "sum_check": {
+            "proved_empty": true,
+            "boxes": 0,
+            "budget": 20000,
+            "unresolved": false,
+            "sum_witness": null
+          },
+          "inevitable_out_of_tolerance": true,
+          "phase_check": {
+            "status": "proved_infeasible",
+            "boxes": 0,
+            "budget": 20000,
+            "unresolved": false,
+            "witness": null
+          }
+        },
+        "angular": {
+          "baseline": {
+            "db": [
+              -8.179493732900632,
+              19.931533645998655
+            ],
+            "delta": [
+              -0.012925510809669305,
+              0.12409123607544359
+            ],
+            "within": [
+              true,
+              true
+            ]
+          },
+          "phase_independent_sum_empty": false,
+          "sum_check": {
+            "proved_empty": false,
+            "boxes": 0,
+            "budget": 20000,
+            "unresolved": false,
+            "sum_witness": [
+              0.9129131955231802,
+              0.0050000000000000044,
+              99.47820569338717
+            ]
+          },
+          "inevitable_out_of_tolerance": false,
+          "phase_check": {
+            "status": "feasible",
+            "boxes": 0,
+            "budget": 20000,
+            "unresolved": false,
+            "witness": {
+              "x": 0.9129131955231802,
+              "loss": 0.0050000000000000044,
+              "Q": 0.0006565968115449107,
+              "Q_bracket": [
+                0.0005623292164789933,
+                0.0007508644066108279
+              ],
+              "linear": [
+                0.14708125682354137,
+                99.33112443656363
+              ],
+              "db": [
+                -8.158511483671774,
+                19.941886003485784
+              ],
+              "Pth_mw": 179.98333299038194,
+              "within": [
+                true,
+                true
+              ]
+            }
+          }
+        }
+      }
+    }
+  ],
+  "common_q": {
+    "printed": {
+      "all_nine_common_q_possible": false,
+      "inevitable_powers": [
+        90,
+        100,
+        120,
+        130,
+        150
+      ],
+      "remaining_powers": [
+        10,
+        20,
+        50,
+        65
+      ],
+      "shared_q": 0.0006852326227130631,
+      "shared_Pth_mw": 180.0,
+      "remaining_witness_exists": true,
+      "remaining_witnesses": [
+        {
+          "power_mw": 10,
+          "loss_intervals": [
+            [
+              0.00979224737392309,
+              0.010000000000000009
+            ]
+          ],
+          "chosen_loss": 0.00989612368696155,
+          "db": [
+            -3.428167893751822,
+            3.8527024493368227
+          ],
+          "within": true
+        },
+        {
+          "power_mw": 20,
+          "loss_intervals": [
+            [
+              0.00020152017908298125,
+              0.006933351874487903
+            ]
+          ],
+          "chosen_loss": 0.003567436026785442,
+          "db": [
+            -5.165082132740847,
+            5.781998699116178
+          ],
+          "within": true
+        },
+        {
+          "power_mw": 50,
+          "loss_intervals": [
+            [
+              0.0028960394398780953,
+              0.006101366128162311
+            ]
+          ],
+          "chosen_loss": 0.004498702784020203,
+          "db": [
+            -7.663757997935331,
+            9.857418968064135
+          ],
+          "within": true
+        },
+        {
+          "power_mw": 65,
+          "loss_intervals": [
+            [
+              0.0025636903700537728,
+              0.004151884779387438
+            ]
+          ],
+          "chosen_loss": 0.0033577875747206054,
+          "db": [
+            -8.668805635396486,
+            11.76173156629442
+          ],
+          "within": true
+        }
+      ]
+    },
+    "angular": {
+      "all_nine_common_q_possible": false,
+      "inevitable_powers": [
+        65,
+        100
+      ],
+      "remaining_powers": [
+        10,
+        20,
+        50,
+        90,
+        120,
+        130,
+        150
+      ],
+      "shared_q": 0.0006852326227130631,
+      "shared_Pth_mw": 180.0,
+      "remaining_witness_exists": true,
+      "remaining_witnesses": [
+        {
+          "power_mw": 10,
+          "loss_intervals": [
+            [
+              0.004014472209218745,
+              0.010000000000000009
+            ]
+          ],
+          "chosen_loss": 0.007007236104609377,
+          "db": [
+            -3.4573688286173105,
+            3.800611320043046
+          ],
+          "within": true
+        },
+        {
+          "power_mw": 20,
+          "loss_intervals": [
+            [
+              0.0,
+              0.005067045191802733
+            ]
+          ],
+          "chosen_loss": 0.0025335225959013663,
+          "db": [
+            -5.097906138933888,
+            5.61988766360585
+          ],
+          "within": true
+        },
+        {
+          "power_mw": 50,
+          "loss_intervals": [
+            [
+              0.0015106419550646177,
+              0.004751591130636779
+            ]
+          ],
+          "chosen_loss": 0.003131116542850698,
+          "db": [
+            -7.663796356443886,
+            9.460216231861015
+          ],
+          "within": true
+        },
+        {
+          "power_mw": 90,
+          "loss_intervals": [
+            [
+              0.002705338827352466,
+              0.00489045774525132
+            ]
+          ],
+          "chosen_loss": 0.003797898286301893,
+          "db": [
+            -9.101346644013518,
+            13.842023370044332
+          ],
+          "within": true
+        },
+        {
+          "power_mw": 120,
+          "loss_intervals": [
+            [
+              0.003019447866480174,
+              0.004983690299756205
+            ]
+          ],
+          "chosen_loss": 0.004001569083118189,
+          "db": [
+            -9.068902185197906,
+            17.051436297018384
+          ],
+          "within": true
+        },
+        {
+          "power_mw": 130,
+          "loss_intervals": [
+            [
+              0.0035607161875145232,
+              0.005891363124535365
+            ]
+          ],
+          "chosen_loss": 0.004726039656024944,
+          "db": [
+            -8.704244564948436,
+            18.084956942227286
+          ],
+          "within": true
+        },
+        {
+          "power_mw": 150,
+          "loss_intervals": [
+            [
+              0.003363753607573794,
+              0.005893994333978192
+            ]
+          ],
+          "chosen_loss": 0.004628873970775993,
+          "db": [
+            -8.155965585857977,
+            19.933656438800067
+          ],
+          "within": true
+        }
+      ]
+    }
+  }
+}

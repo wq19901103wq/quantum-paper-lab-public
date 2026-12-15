@@ -1,0 +1,51 @@
+{
+  "experiment": {
+    "id": "control-cpf-ensemble",
+    "direction": "control",
+    "script": "scripts/cpf_ensemble.py"
+  },
+  "status": "passed",
+  "result_kind": "ensemble_diagnostic",
+  "status_scope": "execution",
+  "exit_code": 0,
+  "paper_reproduced": false,
+  "scope": "按存活事件合并计分，以前两阶矩检验共同输入分布。",
+  "command": [
+    "python3.11",
+    "-B",
+    "scripts/cpf_ensemble.py",
+    "--output",
+    "replay/cpf-ensemble/metrics.json"
+  ],
+  "test_command": [
+    "python3.11",
+    "-B",
+    "-m",
+    "unittest",
+    "discover",
+    "-s",
+    "tests",
+    "-p",
+    "test_cpf_ensemble.py"
+  ],
+  "summary": "正文衰减下，等权输入在投影和时间偏迹下分别通过 1/5 和 2/5 点。三个衰减约定均无共同分布能补齐五点。",
+  "limitations": "原作者的保真度定义仍待确定。",
+  "sha256": {
+    "results/cpf-ensemble-20261216/comparison.csv": "1cf798ca612ec2b767102eba5ba509894088c19a4a77d797474d98702e08115e",
+    "results/cpf-ensemble-20261216/metrics.json": "162eee515edd178ddee9db0f38221c90d479fa594e50b03ccdb34710d14f95e9",
+    "results/cpf-ensemble-20261216/protocol.md": "6b3cc0748824a5ff8ac6979bceded2d2dbff517bd2fc06bf956dad840baa71e9",
+    "results/kimble-crosscheck-20261214/original.csv": "655f975a0bf1bd9621cfd7c5c1b855ab8a0999155b39ea0b663a9f02f6af9200",
+    "scripts/cpf_ensemble.py": "8fcdb6e9039dbcdcec8d90f9f1ac116e66621320e33965f78d7d7783c6b3367c",
+    "scripts/cpf_inputs.py": "d5a1f7641965018c92b1fc40703eb9e5545179daf0bac689762f4281b74a8a57",
+    "scripts/cpf_modes.py": "b95572ed9815ead45d7aaf8d98b1547b064e485e972e7bf56edac4159950b736",
+    "scripts/cpf_survival.py": "48cca9aade1850089c679e9bbe34173d8a395e64a7a2a36034e125de431e7dad",
+    "tests/test_cpf_ensemble.py": "6da85e8cffe45307df781d28100e5ecacf8ac70aeab0507cf4e16888e3573abc"
+  },
+  "environment": {
+    "python": "3.11.15",
+    "packages": {}
+  },
+  "paper_id": "doi:10.1103/PhysRevLett.92.127902",
+  "paper": "https://arxiv.org/pdf/quant-ph/0309187v1#page=3",
+  "script_sha256": "8fcdb6e9039dbcdcec8d90f9f1ac116e66621320e33965f78d7d7783c6b3367c"
+}

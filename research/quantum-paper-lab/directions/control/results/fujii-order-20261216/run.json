@@ -1,0 +1,48 @@
+{
+  "experiment": {
+    "id": "control-fujii-order",
+    "direction": "control",
+    "script": "scripts/fujii_order.py"
+  },
+  "status": "passed",
+  "result_kind": "order_diagnostic",
+  "status_scope": "execution",
+  "exit_code": 0,
+  "paper_reproduced": false,
+  "scope": "把两轴同时满足原容差的点匹配，检验未知的点序能否解释容量差异。",
+  "command": [
+    "python3.11",
+    "-B",
+    "scripts/fujii_order.py",
+    "--output",
+    "replay/fujii-order/metrics.json"
+  ],
+  "test_command": [
+    "python3.11",
+    "-B",
+    "-m",
+    "unittest",
+    "discover",
+    "-s",
+    "tests",
+    "-p",
+    "test_fujii_order.py"
+  ],
+  "summary": "原顺序下两轴同时通过 0/640 点，任意重排后最多 62/640。",
+  "limitations": "仅靠重排不能解释差异，求和窗口和逐点权重仍待确认。",
+  "sha256": {
+    "results/fujii-esn-20261215/comparison.csv": "dff456857265c2578b769ed7b213e8a4054830fa0c403a5012979019a3be30e6",
+    "results/fujii-order-20261216/comparison.csv": "6f5ce961fe9b40ed5f306072fa272c9b0fd8d3bf43332250492f12abf76dfd8d",
+    "results/fujii-order-20261216/metrics.json": "6e2fc5784a98dab5716270a0d8518d409e3e08f6b64a7e03f43d0a4e32487ea1",
+    "results/fujii-order-20261216/protocol.md": "06cb3738ef94b38c65a41e0e07e2a68379428f806e54b45caf7e043a6add508f",
+    "scripts/fujii_order.py": "d4639707fb1190887bcccaf51587b207177a867cd49e59523ec45cff97c9ce68",
+    "tests/test_fujii_order.py": "0a9454be828ccff1e328c79f72b3fac383ac57886014d5f5d2c1d2294190049f"
+  },
+  "environment": {
+    "python": "3.11.15",
+    "packages": {}
+  },
+  "paper_id": "arxiv:1602.08159",
+  "paper": "https://arxiv.org/pdf/1602.08159v2#page=17",
+  "script_sha256": "d4639707fb1190887bcccaf51587b207177a867cd49e59523ec45cff97c9ce68"
+}

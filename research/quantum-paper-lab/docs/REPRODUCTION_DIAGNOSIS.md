@@ -8,6 +8,13 @@
 
 ![论文与本地指标差得很远时，先查哪里？ 物理模型与可见信息，逐项比较动力学、噪声和策略输入 → 方法及预算，核对原训练、基线、初值和停止规则 → 同口径计分，按原文主指标与选模规则重读结果 → 回到具体运行，用配置、轨迹和失败例定位仍未解释的差异。](assets/guide-reproduction-diagnosis.svg)
 
+## 找回发布数据后怎样复现原图
+
+- [GraphQEC 图 S1](../directions/qec/GRAPHQEC_COLOR_COMPARISON.md)从仓库历次发布附件找回颜色码权重与新版 414 行表。首发计数与原图 28 个标记的最大位置差为 0.00193 PDF 点以内。用 41,903 种综合征复用 292 万次神经网络预测，保留每次抽样的真值。两条曲线共 28 点达标。BP-OSD 在 Z 检查全部 4,096 种输入上穷举后，本地与 GitHub v2 的计数均在预期范围，首发仅 4/14 点满足。改 ZX 的单点比原配置偏差更大。初次多进程穷举遇到共享内存限制，重复安装 CPU 适配也报错，改为单进程只装一次后，14 点预测摘要与抽样一致。
+- [Takeno 图 3](../directions/control/TAKENO_PHASE_COMPARISON.md)先撤销 dB 变换与电噪，再对两支求和。相位重分配不改变总量，角频率下仍有两档无法同时成立。[Zhang 图 19](../directions/control/ZHANG_CALIBRATION_COMPARISON.md)逐点允许误差后存在可行输入，要求整张图共享一个校准因子却无解。应先区分读图误差与整图标定。
+- [Duan–Kimble 图 2b](../directions/control/CPF_ENSEMBLE_COMPARISON.md)按存活事件汇总时要先分别求分子与分母的均值，再相除。分子二次、分母一次时，整个输入分布只需两个矩。测试初版把半平面常数项的符号写反，定位后修正测试，保留了过切点和窄区间的检查。[相关运动图 3D](../directions/control/NEUTRAL_BINARY_COMPARISON.md)按同相和反相原子数分组，借相位对称性减少积分次数，校对完整原子方程后再给出全区间约束。
+- [Fujii 图 14](../directions/control/FUJII_ORDER_COMPARISON.md)没有逐点标签。把两轴同时相容的点连边，用一对一最大匹配给任意重排的上界。即使每组分别重排也只有 62/640，不能将重排成绩当原顺序达标。[Lahiri 表 I](../directions/qec/LAHIRI_LOGICAL_COMPARISON.md)只按校验矩阵构造基，验证商空间双向映射后再读目标位。16 种规范都未命中，不能据此推断论文标签错误。
+
 ## 从量子态与光路直接计算
 
 - [宽带传态图 4、5、7](../directions/control/BROADBAND_CAVITY_COMPARISON.md)把入射和损耗真空分别传播，临界点只解有定义的压缩通道。原频率下得到 0.815239，按正文 MHz 数值换算后得到 0.825205。确认曲线通过后还要独立检查单位与参数来源。

@@ -1,0 +1,88 @@
+{
+  "experiment": {
+    "id": "qec-graphqec-color",
+    "direction": "qec",
+    "script": "scripts/graphqec_color.py"
+  },
+  "status": "passed",
+  "result_kind": "released_model_inference",
+  "status_scope": "execution",
+  "exit_code": 0,
+  "paper_reproduced": false,
+  "scope": "用作者权重和两种基线模拟码距 3 的颜色码，按 14 个噪声率比较原始计数，并穷举 Z 检查的逻辑错误率。",
+  "command": [
+    "python3.11",
+    "-B",
+    "scripts/graphqec_color.py",
+    "--output",
+    "replay/graphqec-color/metrics.json"
+  ],
+  "test_command": [
+    "python3.11",
+    "-B",
+    "-m",
+    "unittest",
+    "discover",
+    "-s",
+    "tests",
+    "-p",
+    "test_graphqec_color.py"
+  ],
+  "summary": "图 S1 码距 3 的 GraphQEC 和 Concat-Matching 共 28/28 点在三倍合并标准误内。表 1 的神经网络错误率为 0.025967，原文为 0.0252。",
+  "limitations": "表 1 的 BP-OSD 为 0.036635，原文为 0.0384，超差。未重训或覆盖全部码族。",
+  "sha256": {
+    "references/graphqec-table1.csv": "b2caed917ceb109f2de2d7c283041f48968eaa75f8df5935180617bb01c8e89a",
+    "results/graphqec-color-20261216/basis.json": "b3edc2ac8b5f7eb4e19b3b40ddacf67991436f815ec3dcd324b13240fcda5843",
+    "results/graphqec-color-20261216/comparison.csv": "7cbe05349443507ce9c2970d1b3681ecc418fbbba8dd610d0611479482fa7d2a",
+    "results/graphqec-color-20261216/comparison.png": "a7577011be0cf1df9a51f6d4589c7db96acb036261538ff2ed5f3dacb0dd5d91",
+    "results/graphqec-color-20261216/counts.json": "cad7d29096896da404b8d3a20bcfb5b0a02cd1399ce41c7266ae520284d90524",
+    "results/graphqec-color-20261216/exact.json": "4c9daf2da270a7278262a50f8df36dfeb3b8fa54e9850b056215a4f1b399d5c4",
+    "results/graphqec-color-20261216/metrics.json": "64bbf2814fe4f381858f37cc650cbc285ebe5b35a418f819cdcf5785c75da413",
+    "results/graphqec-color-20261216/protocol.md": "cc4d14233c7082d0ca46e3f6ecbc472a665b0ce685a31cf7fc06da205d05206e",
+    "results/graphqec-color-20261216/s1.csv": "dea03a399a06ca34b27194b13a4046c76dc4d8cc76800948280a66e90d15d863",
+    "scripts/FLA_LICENSE.txt": "98d913740dd16462d79ca94c88269a166673058d95c941f8fc98cb3fb39a7b45",
+    "scripts/graphqec_color.py": "d7649d2177ee9e1850344c425496c2d53707b5dbc53a8c0d9f11d1ebc5948c69",
+    "scripts/graphqec_color_basis.py": "3df92e0bda4dc38248ca8a70cadbee6e55faed4565e34079cbf5cf3757b8a5da",
+    "scripts/graphqec_color_exact.py": "468f83f7031b4e2d4525d75abe677ea3929d293f80d7f465ebb7cd52ccd80250",
+    "scripts/graphqec_color_plot.py": "903e33909a37bdf85d6bdfe525120b42534d72c186e41024a5b6499ff7f28247",
+    "scripts/graphqec_color_s1.py": "ff29f2cb01419cdd43a51923110a31d0f5c61eafea4143a73c5b19ace8d73842",
+    "scripts/graphqec_cpu.py": "0eec706467a0fd0f82b031a03dfc8c5b93ab4bba71564ca3c730c0166ef242fb",
+    "scripts/sample_graphqec_color.py": "41ecda5ae0e4f50c36f36487e5f26fa4a1cb69a7fd0b7b0fcaadc190c8323ab5",
+    "tests/test_graphqec_color.py": "6230eba56ca19209330d44e08a8c2807a8e98cd2000074853c35e68123494442"
+  },
+  "environment": {
+    "python": "3.11.15",
+    "packages": {},
+    "simulation": {
+      "torch": "2.5.1",
+      "numpy": "1.26.4",
+      "stim": "1.15.0",
+      "ldpc": "2.3.6",
+      "pymatching": "2.2.2",
+      "scipy": "1.12.0",
+      "einops": "0.8.1",
+      "safetensors": "0.8.0"
+    },
+    "figure": "matplotlib 3.11.2",
+    "extraction": "pdftocairo 26.06.0"
+  },
+  "paper_id": "arxiv:2502.19971",
+  "paper": "https://arxiv.org/pdf/2502.19971v2#page=32",
+  "script_sha256": "d7649d2177ee9e1850344c425496c2d53707b5dbc53a8c0d9f11d1ebc5948c69",
+  "partial_reproduction": "Figure S1, [[7,1,3]], GraphQEC and Concat-Matching only",
+  "upstream_commit": "51c40743d9cb83a468c4512e34752ea807f1ce21",
+  "raw_commands": [
+    "src=./graphqec-paper",
+    "data=./inputs",
+    "out=./replay/independent",
+    "git clone https://github.com/Fadelis98/graphqec-paper.git \"$src\"",
+    "git -C \"$src\" checkout 51c40743d9cb83a468c4512e34752ea807f1ce21",
+    "python3 -m pip install torch==2.5.1 numpy==1.26.4 stim==1.15.0 ldpc==2.3.6 pymatching==2.2.2 scipy==1.12.0 einops==0.8.1 safetensors==0.8.0 matplotlib==3.11.2",
+    "python3 -B scripts/sample_graphqec_color.py --upstream \"$src\" --checkpoint \"$data/TCd3/pretrain_latest/model.safetensors\" --initial \"$data/initial/full_acc_results.csv\" --updated \"$data/v2/full_acc_results.csv\" --output \"$out/counts.json\"",
+    "python3 -B scripts/graphqec_color_exact.py --upstream \"$src\" --counts \"$out/counts.json\" --output \"$out/exact.json\"",
+    "python3 -B scripts/graphqec_color_basis.py --upstream \"$src\" --counts \"$out/counts.json\" --output \"$out/basis.json\"",
+    "pdftocairo -svg -f 32 -l 32 \"$data/2502.19971v2.pdf\" \"$out/s1.svg\"",
+    "python3 -B scripts/graphqec_color_s1.py \"$out/s1.svg\" \"$out/s1.csv\"",
+    "python3 -B scripts/graphqec_color.py --data \"$out\" --output \"$out/metrics.json\""
+  ]
+}

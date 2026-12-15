@@ -1,6 +1,6 @@
 # 逐篇实现清单
 
-共 64 篇，384 项运行记录（含本地模拟与分析）；完整复现 4 篇。
+共 64 篇，391 项运行记录（含本地模拟与分析）；完整复现 4 篇。
 
 查跨方向的论文、方法和原文，可打开 [AI × 量子计算逐篇书目](docs/AI_QUANTUM_PAPERS.md)。本表按实现登记统计。
 
@@ -12,8 +12,8 @@
 | --- | ---: | --- |
 | [原子重排](directions/rearrangement/PAPERS.md) | 10 | 60 项运行记录；完整复现 0 篇 |
 | [成像、光镊生成与读出](directions/imaging-readout/PAPERS.md) | 7 | 39 项运行记录；完整复现 0 篇 |
-| [实验控制与自动优化](directions/control/PAPERS.md) | 28 | 147 项运行记录；完整复现 1 篇 |
-| [纠错与神经解码](directions/qec/PAPERS.md) | 17 | 128 项运行记录；完整复现 3 篇 |
+| [实验控制与自动优化](directions/control/PAPERS.md) | 28 | 152 项运行记录；完整复现 1 篇 |
+| [纠错与神经解码](directions/qec/PAPERS.md) | 17 | 130 项运行记录；完整复现 3 篇 |
 | [编译与调度](directions/compilation/PAPERS.md) | 2 | 10 项运行记录；完整复现 0 篇 |
 
 状态分布：
@@ -411,3 +411,10 @@
 - [宽带传态图 4 的耦合腔](directions/control/results/broadband-cavity-20261215/metrics.json)：图 5 和图 7 的量子曲线 576 点及经典线 50 点全部在半线宽内。按正文频率计算保真度为 0.815239，原文为 0.815。 限制：用正文的 MHz 数值换算得到 0.501266，与采用的 0.56 仍相差 −0.058734。
 - [猫码图 7 的逐门仿真](directions/qec/results/cat-network-20261215/metrics.json)：五比特猫码的 1024 种错误均得到预期的综合征、相位与 Bell 标签。临界保真度为 0.809643912，表 I 为 0.80964。 限制：图 8 的曲线与注 [36] 中的两层阈值差异仍未解决。
 - [BDSW 图 12 的三方共享](directions/qec/results/bdsw-sharing-20261215/metrics.json)：两份边缘的单态保真度均为 5/8。按标签保留的比例为 1/2，保真度为 1，与正文一致。 限制：保留操作需要位置标签。式（48）的单向零产率依赖不可克隆定理，有限次模拟不能证明渐近上界。
+- [Hu 等图 S1 的三角颜色码](directions/qec/results/graphqec-color-20261216/metrics.json)：图 S1 码距 3 的 GraphQEC 和 Concat-Matching 共 28/28 点在三倍合并标准误内。表 1 的神经网络错误率为 0.025967，原文为 0.0252。 限制：表 1 的 BP-OSD 为 0.036635，原文为 0.0384，超差。未重训或覆盖全部码族。
+- [Takeno 图 3 的相位混合](directions/control/results/takeno-phase-20261216/metrics.json)：角频率约定下，65 和 100 mW 两档仍超差。印刷约定下有 5 档超差。 限制：相位混合不能解释九档方块，实测增益和损耗仍不全。
+- [Duan–Kimble 图 2b 的原子输入分布](directions/control/results/cpf-ensemble-20261216/metrics.json)：正文衰减下，等权输入在投影和时间偏迹下分别通过 1/5 和 2/5 点。三个衰减约定均无共同分布能补齐五点。 限制：原作者的保真度定义仍待确定。
+- [Lahiri 等表 I 的逻辑基](directions/qec/results/lahiri-logical-20261216/metrics.json)：16 种预设规范相对原文 010101000000 相差 2 至 9 位。 限制：未取得作者的有序逻辑算符，无法据此判定原文标签有误。
+- [Fujii 图 14 的谱半径顺序](directions/control/results/fujii-order-20261216/metrics.json)：原顺序下两轴同时通过 0/640 点，任意重排后最多 62/640。 限制：仅靠重排不能解释差异，求和窗口和逐点权重仍待确认。
+- [Zhang 图 19 的统一校准偏差](directions/control/results/zhang-calibration-20261216/metrics.json)：在 Victor 参考面，即使允许探测效率变化，60 mW 的两个标记仍要求互不相容的参数。 限制：逐点调整输入能得到的解不能由共同校准偏差解释。
+- [Duan、Wang 与 Kimble 图 3D 的相关运动](directions/control/results/neutral-binary-20261216/metrics.json)：两个原子取等概率时，原文损失为 0.075154，正文衰减得到 0.141452，半衰减得到 0.075682。 限制：两种衰减下都无法用这一类相关相位解释原图，实际运动分布未知。

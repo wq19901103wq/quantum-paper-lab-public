@@ -4004,6 +4004,76 @@
       "metrics_path": "directions/qec/results/bdsw-sharing-20261215/metrics.json",
       "run_path": "directions/qec/results/bdsw-sharing-20261215/run.json",
       "paper_reproduced": false
+    },
+    {
+      "id": "qec-graphqec-color",
+      "direction": "qec",
+      "title": "Hu 等图 S1 的三角颜色码",
+      "summary": "图 S1 码距 3 的 GraphQEC 和 Concat-Matching 共 28/28 点在三倍合并标准误内。表 1 的神经网络错误率为 0.025967，原文为 0.0252。",
+      "limitations": "表 1 的 BP-OSD 为 0.036635，原文为 0.0384，超差。未重训或覆盖全部码族。",
+      "metrics_path": "directions/qec/results/graphqec-color-20261216/metrics.json",
+      "run_path": "directions/qec/results/graphqec-color-20261216/run.json",
+      "paper_reproduced": false
+    },
+    {
+      "id": "control-takeno-phase",
+      "direction": "control",
+      "title": "Takeno 图 3 的相位混合",
+      "summary": "角频率约定下，65 和 100 mW 两档仍超差。印刷约定下有 5 档超差。",
+      "limitations": "相位混合不能解释九档方块，实测增益和损耗仍不全。",
+      "metrics_path": "directions/control/results/takeno-phase-20261216/metrics.json",
+      "run_path": "directions/control/results/takeno-phase-20261216/run.json",
+      "paper_reproduced": false
+    },
+    {
+      "id": "control-cpf-ensemble",
+      "direction": "control",
+      "title": "Duan–Kimble 图 2b 的原子输入分布",
+      "summary": "正文衰减下，等权输入在投影和时间偏迹下分别通过 1/5 和 2/5 点。三个衰减约定均无共同分布能补齐五点。",
+      "limitations": "原作者的保真度定义仍待确定。",
+      "metrics_path": "directions/control/results/cpf-ensemble-20261216/metrics.json",
+      "run_path": "directions/control/results/cpf-ensemble-20261216/run.json",
+      "paper_reproduced": false
+    },
+    {
+      "id": "qec-lahiri-logical",
+      "direction": "qec",
+      "title": "Lahiri 等表 I 的逻辑基",
+      "summary": "16 种预设规范相对原文 010101000000 相差 2 至 9 位。",
+      "limitations": "未取得作者的有序逻辑算符，无法据此判定原文标签有误。",
+      "metrics_path": "directions/qec/results/lahiri-logical-20261216/metrics.json",
+      "run_path": "directions/qec/results/lahiri-logical-20261216/run.json",
+      "paper_reproduced": false
+    },
+    {
+      "id": "control-fujii-order",
+      "direction": "control",
+      "title": "Fujii 图 14 的谱半径顺序",
+      "summary": "原顺序下两轴同时通过 0/640 点，任意重排后最多 62/640。",
+      "limitations": "仅靠重排不能解释差异，求和窗口和逐点权重仍待确认。",
+      "metrics_path": "directions/control/results/fujii-order-20261216/metrics.json",
+      "run_path": "directions/control/results/fujii-order-20261216/run.json",
+      "paper_reproduced": false
+    },
+    {
+      "id": "control-zhang-calibration",
+      "direction": "control",
+      "title": "Zhang 图 19 的统一校准偏差",
+      "summary": "在 Victor 参考面，即使允许探测效率变化，60 mW 的两个标记仍要求互不相容的参数。",
+      "limitations": "逐点调整输入能得到的解不能由共同校准偏差解释。",
+      "metrics_path": "directions/control/results/zhang-calibration-20261216/metrics.json",
+      "run_path": "directions/control/results/zhang-calibration-20261216/run.json",
+      "paper_reproduced": false
+    },
+    {
+      "id": "control-neutral-binary",
+      "direction": "control",
+      "title": "Duan、Wang 与 Kimble 图 3D 的相关运动",
+      "summary": "两个原子取等概率时，原文损失为 0.075154，正文衰减得到 0.141452，半衰减得到 0.075682。",
+      "limitations": "两种衰减下都无法用这一类相关相位解释原图，实际运动分布未知。",
+      "metrics_path": "directions/control/results/neutral-binary-20261216/metrics.json",
+      "run_path": "directions/control/results/neutral-binary-20261216/run.json",
+      "paper_reproduced": false
     }
   ]
 }

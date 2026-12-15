@@ -1,0 +1,154 @@
+{
+  "source": "https://arxiv.org/pdf/quant-ph/0207076v1",
+  "doi": "10.1103/PhysRevA.67.033802",
+  "input_sha256": "574b16c18784cfd0ef5325ece025e61a0d9f993134275256213a13a99800f3df",
+  "tolerance": 0.00407654852225116,
+  "fig10_error_db": 0.05329922183,
+  "calibration_factor_interval": [
+    0.9878024018487139,
+    1.0123482167369282
+  ],
+  "parameters": {
+    "C": 0.970225,
+    "D0": 4.065392814994091,
+    "a": 0.985,
+    "bob_b": 0.9750876883644876,
+    "victor_b": 0.9507104961553754,
+    "q_max": 0.988
+  },
+  "baseline": [
+    {
+      "series": "square",
+      "model": "Bob-0.972",
+      "passed": 1,
+      "total": 7,
+      "max_abs_delta": 0.009034548534714193
+    },
+    {
+      "series": "square",
+      "model": "Bob-0.990",
+      "passed": 7,
+      "total": 7,
+      "max_abs_delta": 0.00025345144675836817
+    },
+    {
+      "series": "square",
+      "model": "Victor-0.972",
+      "passed": 7,
+      "total": 7,
+      "max_abs_delta": 0.0009040404187564688
+    },
+    {
+      "series": "square",
+      "model": "Victor-0.990",
+      "passed": 2,
+      "total": 7,
+      "max_abs_delta": 0.008116000075987007
+    },
+    {
+      "series": "triangle",
+      "model": "Bob-0.972",
+      "passed": 1,
+      "total": 7,
+      "max_abs_delta": 0.02334353195200478
+    },
+    {
+      "series": "triangle",
+      "model": "Bob-0.990",
+      "passed": 1,
+      "total": 7,
+      "max_abs_delta": 0.011221555005880401
+    },
+    {
+      "series": "triangle",
+      "model": "Victor-0.972",
+      "passed": 1,
+      "total": 7,
+      "max_abs_delta": 0.011742807558992374
+    },
+    {
+      "series": "triangle",
+      "model": "Victor-0.990",
+      "passed": 7,
+      "total": 7,
+      "max_abs_delta": 0.0005625707346031961
+    },
+    {
+      "series": "circle",
+      "model": "offline",
+      "passed": 4,
+      "total": 6,
+      "max_abs_delta": 0.007848543943576813
+    }
+  ],
+  "fixed_t1": {
+    "Bob": {
+      "t": 1.0,
+      "bob": true,
+      "method": "exact half-plane elimination in (q,c); no grid",
+      "feasible": false,
+      "c_interval": [
+        1.0052553814231722,
+        0.980675577423217
+      ],
+      "gap": -0.024579803999955185,
+      "reason": "c_interval_empty",
+      "witness": null
+    },
+    "Victor": {
+      "t": 1.0,
+      "bob": false,
+      "method": "exact half-plane elimination in (q,c); no grid",
+      "feasible": false,
+      "c_interval": [
+        0.9878024018487139,
+        0.9754574497632434
+      ],
+      "gap": -0.012344952085470484,
+      "reason": "c_interval_empty",
+      "witness": null
+    }
+  },
+  "victor_open_t": {
+    "domain": "0<t<=1; analytic bound proved on closure [0,1]",
+    "method": "necessary pair inequality + quadratic extrema; no t/c grid",
+    "feasible": false,
+    "status": "excluded",
+    "necessary_inequality": "N(triangle@60)/a - N(square@60)/b >= 0",
+    "lower_point": "triangle@60",
+    "upper_point": "square@60",
+    "a": 1.2287799190214321,
+    "b": 1.0477331329230424,
+    "u_coeff": [
+      0.13237651951273888,
+      0.0,
+      0.12332044257783659
+    ],
+    "v_coeff": [
+      -0.37914043498559646,
+      0.47133600344375015,
+      -0.35320286719789307
+    ],
+    "v_max": -0.22189537218019173,
+    "v_argmax": 0.6672312815338348,
+    "c_at_bound": 0.9878024018487139,
+    "w_coeff": [
+      -0.24213931280399947,
+      0.4655868362795101,
+      -0.22557419798009454
+    ],
+    "w_max": -0.0021266745045839253,
+    "w_argmax": 1.0,
+    "violation_margin": 0.0021266745045839253,
+    "witness": null
+  },
+  "paper_reproduced": false,
+  "scope": "Fig.19 only; same multiplicative Fig.10 y factor c for both branches and both series; 12 nonzero points; baseline acceptance unchanged; infeasibility is a diagnostic, not paper success",
+  "limitations": [
+    "No raw experimental arrays or confirmed dedicated author code",
+    "Only common Fig.10 y error tested; x error, phases and non-unity normalized gains omitted",
+    "Common-c infeasibility does not identify a unique physical cause",
+    "Original four-baseline pass standard is unchanged and is not replaced by calibration feasibility",
+    "No claim that the paper is reproduced"
+  ]
+}

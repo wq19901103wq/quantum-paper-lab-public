@@ -1,0 +1,51 @@
+{
+  "experiment": {
+    "id": "control-zhang-calibration",
+    "direction": "control",
+    "script": "scripts/zhang_calibration.py"
+  },
+  "status": "passed",
+  "result_kind": "calibration_diagnostic",
+  "status_scope": "execution",
+  "exit_code": 0,
+  "paper_reproduced": false,
+  "scope": "把图 10 两支输入的共同偏差传到图 19 的 12 个非零点。",
+  "command": [
+    "python3.11",
+    "-B",
+    "scripts/zhang_calibration.py",
+    "--output",
+    "replay/zhang-calibration/metrics.json"
+  ],
+  "test_command": [
+    "python3.11",
+    "-B",
+    "-m",
+    "unittest",
+    "discover",
+    "-s",
+    "tests",
+    "-p",
+    "test_zhang_calibration.py"
+  ],
+  "summary": "在 Victor 参考面，即使允许探测效率变化，60 mW 的两个标记仍要求互不相容的参数。",
+  "limitations": "逐点调整输入能得到的解不能由共同校准偏差解释。",
+  "sha256": {
+    "results/zhang-calibration-20261216/comparison.csv": "d4e5f3ba29e09db4ef5a5c5738e00adab59a1d934e39419647e5c69facbb7133",
+    "results/zhang-calibration-20261216/metrics.json": "c0171c9bd404bb879519f520fa67622f482c726a55d289fb518462914b364c6d",
+    "results/zhang-calibration-20261216/protocol.md": "0ed36cdb90595ee16731e2b7903186c6ceb6e357cc7544891519753b160fa941",
+    "results/zhang-pump-20261214/vertices.csv": "574b16c18784cfd0ef5325ece025e61a0d9f993134275256213a13a99800f3df",
+    "scripts/zhang_calibration.py": "33690dc1ea5460a8b900cb0a24c86ff05392a8c83f572304bc42957e94e7ebb0",
+    "scripts/zhang_intervals.py": "b3967121b718703d7efc83179b861ad461da0c1150c0c356141aeb6afb28901e",
+    "scripts/zhang_joint.py": "c691bbf63d8e8656bc7458bae89aee365c30dd03a9a2648010e3f9f4c4b53069",
+    "scripts/zhang_teleport.py": "0cceade1a18d72a356044d47e617698ba315ec5976f1d5bdc46255753fb80b4b",
+    "tests/test_zhang_calibration.py": "1c0aae2602d64c50bf813ead7028e1ea0d978f2e0a0a18ce898b663150b23748"
+  },
+  "environment": {
+    "python": "3.11.15",
+    "packages": {}
+  },
+  "paper_id": "doi:10.1103/PhysRevA.67.033802",
+  "paper": "https://arxiv.org/pdf/quant-ph/0207076v1",
+  "script_sha256": "33690dc1ea5460a8b900cb0a24c86ff05392a8c83f572304bc42957e94e7ebb0"
+}

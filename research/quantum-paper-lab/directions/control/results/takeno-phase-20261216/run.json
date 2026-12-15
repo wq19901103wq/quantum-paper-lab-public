@@ -1,0 +1,48 @@
+{
+  "experiment": {
+    "id": "control-takeno-phase",
+    "direction": "control",
+    "script": "scripts/takeno_phase.py"
+  },
+  "status": "passed",
+  "result_kind": "phase_diagnostic",
+  "status_scope": "execution",
+  "exit_code": 0,
+  "paper_reproduced": false,
+  "scope": "利用压缩与反压缩的线性噪声和排除逐档相位、损耗和阈值变化。",
+  "command": [
+    "python3.11",
+    "-B",
+    "scripts/takeno_phase.py",
+    "--output",
+    "replay/takeno-phase/metrics.json"
+  ],
+  "test_command": [
+    "python3.11",
+    "-B",
+    "-m",
+    "unittest",
+    "discover",
+    "-s",
+    "tests",
+    "-p",
+    "test_takeno_phase.py"
+  ],
+  "summary": "角频率约定下，65 和 100 mW 两档仍超差。印刷约定下有 5 档超差。",
+  "limitations": "相位混合不能解释九档方块，实测增益和损耗仍不全。",
+  "sha256": {
+    "results/takeno-phase-20261216/comparison.csv": "e71694cbcc245481bdd7577f7a7dc0c9a6e17eafb96a551df4a1ab4aa31336f0",
+    "results/takeno-phase-20261216/metrics.json": "ef263938f54c4f9e48afe59c1dcae4a17e061502b63dadf1c43d919733502248",
+    "results/takeno-phase-20261216/protocol.md": "d222e31cfc71ab84adfa9f0cbca4c6bde3dc426f2f365d0a2593502f31e5a3d9",
+    "scripts/takeno_phase.py": "ef27b71ae22cee8c0c8acd4920d11e8466fb899aad516d0ef726bd585b50c398",
+    "scripts/takeno_squares.py": "86983e91a5c4070a29eb2b580263a75c52aa3891233f71513cd3fafcc3b02cbe",
+    "tests/test_takeno_phase.py": "0595d31048dfa85220d475bd772f3f61135221235e2d1cba9fe6d113a4f6e263"
+  },
+  "environment": {
+    "python": "3.11.15",
+    "packages": {}
+  },
+  "paper_id": "arxiv:quant-ph/0702139",
+  "paper": "https://arxiv.org/pdf/quant-ph/0702139v1#page=3",
+  "script_sha256": "ef27b71ae22cee8c0c8acd4920d11e8466fb899aad516d0ef726bd585b50c398"
+}

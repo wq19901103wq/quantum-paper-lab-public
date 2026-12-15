@@ -1,0 +1,49 @@
+{
+  "experiment": {
+    "id": "qec-lahiri-logical",
+    "direction": "qec",
+    "script": "scripts/lahiri_logical.py"
+  },
+  "status": "passed",
+  "result_kind": "basis_diagnostic",
+  "status_scope": "execution",
+  "exit_code": 0,
+  "paper_reproduced": false,
+  "scope": "从校验矩阵构造有序逻辑基，核对固定翻转的读数与商空间关系。",
+  "command": [
+    "python3.11",
+    "-B",
+    "scripts/lahiri_logical.py",
+    "--output",
+    "replay/lahiri-logical/metrics.json"
+  ],
+  "test_command": [
+    "python3.11",
+    "-B",
+    "-m",
+    "unittest",
+    "discover",
+    "-s",
+    "tests",
+    "-p",
+    "test_lahiri_logical.py"
+  ],
+  "summary": "16 种预设规范相对原文 010101000000 相差 2 至 9 位。",
+  "limitations": "未取得作者的有序逻辑算符，无法据此判定原文标签有误。",
+  "sha256": {
+    "results/lahiri-logical-20261216/comparison.csv": "2a98d81ca7868ae37d7e6b32fbd911128d94ad522c40c2247f2337759e4710a9",
+    "results/lahiri-logical-20261216/metrics.json": "b2ad22c47b383eb5ced6c537c2901f54b597b51d8d77287197c01656d46f2aa7",
+    "results/lahiri-logical-20261216/protocol.md": "5622d0ec48d08ec5ab3b2824906c222b3d9cace884578b537d964119dad88f29",
+    "scripts/lahiri_gross.py": "f96e7ecc55d7ff8572261b273378fb8ce1b3321bc1f4cb5c57a709cbf8c4d045",
+    "scripts/lahiri_gross_basis.py": "ec559489e629277a51b793fe9b53151d71e76203cff4e36769979f51933e2e0e",
+    "scripts/lahiri_logical.py": "bb05828d6d141752062489d54243767aebc04fa1d8bfe7f5a17a0b9bb431311f",
+    "tests/test_lahiri_logical.py": "ef3703bc6c7b498e641a15c2d338713c67bb14f9193132f5b63d7ed5b1ae4db8"
+  },
+  "environment": {
+    "python": "3.11.15",
+    "packages": {}
+  },
+  "paper_id": "arxiv:2611.18504",
+  "paper": "https://arxiv.org/pdf/2611.18504v2#page=6",
+  "script_sha256": "bb05828d6d141752062489d54243767aebc04fa1d8bfe7f5a17a0b9bb431311f"
+}

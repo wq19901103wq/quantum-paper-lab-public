@@ -1,0 +1,49 @@
+{
+  "experiment": {
+    "id": "control-neutral-binary",
+    "direction": "control",
+    "script": "scripts/neutral_binary.py"
+  },
+  "status": "passed",
+  "result_kind": "phase_diagnostic",
+  "status_scope": "execution",
+  "exit_code": 0,
+  "paper_reproduced": false,
+  "scope": "共享四个等权相位，原子独立选同相或反相，求解两组亮态并检查整个概率区间。",
+  "command": [
+    "python3.11",
+    "-B",
+    "scripts/neutral_binary.py",
+    "--output",
+    "replay/neutral-binary/metrics.json"
+  ],
+  "test_command": [
+    "python3.11",
+    "-B",
+    "-m",
+    "unittest",
+    "discover",
+    "-s",
+    "tests",
+    "-p",
+    "test_neutral_binary.py"
+  ],
+  "summary": "两个原子取等概率时，原文损失为 0.075154，正文衰减得到 0.141452，半衰减得到 0.075682。",
+  "limitations": "两种衰减下都无法用这一类相关相位解释原图，实际运动分布未知。",
+  "sha256": {
+    "results/neutral-binary-20261216/comparison.csv": "d7500c0b613194821a7c3149389dbac03f8b548e1a6bf4f9694a79afe44e21b6",
+    "results/neutral-binary-20261216/metrics.json": "9ff57edb7017c867810da64a233e20ad5c4e699aa354e99eb6fd0c674fe917d9",
+    "results/neutral-binary-20261216/protocol.md": "e10925f0e3e036cd749250521c6183f0550f7b9909ef16a07d15fb2796417d81",
+    "results/neutral-gates-20261214/curves.csv": "e159e6f48e8d1cb48c55ba07ccd963970bfe81585098f6a9a834c4b01938ce86",
+    "scripts/neutral_binary.py": "88cc7db96b0540dd97da839537637944504b0d1be3c0de1ae98015b7f1c25d80",
+    "scripts/neutral_motion_grid.py": "84c2a7056f1fadb4024ab2f944df3f0eb0d84485716861a27fdac03e448fff7e",
+    "tests/test_neutral_binary.py": "b9de97f43e4979d194431fa47178df9dd9804ef7a725815a1a6a4aaaf284aca5"
+  },
+  "environment": {
+    "python": "3.11.15",
+    "packages": {}
+  },
+  "paper_id": "doi:10.1103/PhysRevA.72.032333",
+  "paper": "https://arxiv.org/pdf/quant-ph/0505054v1",
+  "script_sha256": "88cc7db96b0540dd97da839537637944504b0d1be3c0de1ae98015b7f1c25d80"
+}
