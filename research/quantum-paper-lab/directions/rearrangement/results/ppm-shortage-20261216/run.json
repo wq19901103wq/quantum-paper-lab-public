@@ -1,0 +1,45 @@
+{
+  "experiment": {
+    "id": "rearrangement-ppm-shortage",
+    "direction": "rearrangement",
+    "script": "scripts/ppm_shortage.py",
+    "environment": "../control/.deps/bk98"
+  },
+  "date": "2026-12-16",
+  "status": "passed",
+  "status_scope": "execution",
+  "paper_reproduced": false,
+  "exit_code": 0,
+  "scope": "按原图十个尺寸计算原子总数充足时的逐行缺额矩，独立模拟 21 万个初态。",
+  "result": "每个缺原子增加一步，十档均值全部偏低。边长 32 时，原图 34.372 步，本地 34.026 步，差 −0.346。",
+  "limitations": "该假设没有恢复原文的约简匹配和轨迹修正。",
+  "python": "Python 3.11.15",
+  "dependencies": "Python standard library",
+  "command": [
+    "python3",
+    "-B",
+    "scripts/ppm_shortage.py",
+    "--output",
+    "replay/ppm-shortage/metrics.json"
+  ],
+  "test_command": [
+    "python3",
+    "-B",
+    "-m",
+    "unittest",
+    "discover",
+    "-s",
+    "tests",
+    "-p",
+    "test_ppm_shortage.py"
+  ],
+  "sha256": {
+    "scripts/ppm_shortage.py": "08cd8b1d1207b4e08172fbba7827426288e982cba146d97f194ed8d4b9da4904",
+    "tests/test_ppm_shortage.py": "f8c4902c02451c3566da761aba7cf94279525b9728697c1c80ff179a4cab24b2",
+    "results/ppm-shortage-20261216/comparison.csv": "445313a65ac3dac613ad02c53562a7db6167cad40d94c36ef598b138dba84df7",
+    "results/ppm-shortage-20261216/metrics.json": "b6a9bdff9abba3bc6f0c00fd462abc533bd161e80b719ed8393504a92645a739",
+    "results/ppm-shortage-20261216/protocol.md": "5be8c3fab44cbee1c29f3bc8951bf659992fc1b981e87a5f626509984fb693f7",
+    "results/ppm-markers-20261216/reference.csv": "aa21dc3a4285acf55ed0920098c52a02b37c60ea07dd9d6f9324c6154827a9fd"
+  },
+  "source_pdf_sha256": "372afb37becead01f0418d5b6f6e290240cc1fb6be42d72bdbb763ba57f75375"
+}

@@ -187,6 +187,38 @@ Compile the pinned CAPS projection kernel unchanged; retain build provenance.
 
 构建固定提交的 CAPS C++17 扩展，检查 OpenMP 架构、导入和产物哈希。
 
+## [detection_aperture.py](scripts/detection_aperture.py)
+
+Fit readout scales and compare equal-input aperture changes against arXiv:2409.16856.
+
+### `read(path)`
+
+
+
+### `write_csv(path, rows)`
+
+
+
+### `split_gn(scores, labels)`
+
+
+
+### `archive(cache, dest)`
+
+
+
+### `scales(moments)`
+
+Difference-of-means calibration. The free slope is not normalized to 2881.
+
+### `paired(errors, reference)`
+
+
+
+### `run(archive_path, output)`
+
+
+
 ## [detection_background.py](scripts/detection_background.py)
 
 Predict Winklmann Figs. 4 and 5 from a PSF and two background conventions.
@@ -1681,6 +1713,18 @@ Forward estimates use only archived variances and the read-off dose.
 
 
 
+## [plot_detection_aperture.py](scripts/plot_detection_aperture.py)
+
+Plot the change of PSF window at fixed input frames, with signed errors.
+
+### `rows(file)`
+
+
+
+### `plot(folder)`
+
+
+
 ## [plot_detection_background.py](scripts/plot_detection_background.py)
 
 Compare Fisher predictions across all neighbours and both signal classes.
@@ -1934,6 +1978,18 @@ Wei state_reconstruction path are not exercised by this separated-site fixture.
 ### `main.score(images)`
 
 对每帧减去已知背景 1.5 后调用 C++ solver，返回按同一位点顺序的分数。
+
+## [sample_detection_aperture.py](scripts/sample_detection_aperture.py)
+
+Rebuild the 50% frames, independently checking each image before fitting.
+
+### `batch(args)`
+
+
+
+### `main()`
+
+
 
 ## [sample_detection_half.py](scripts/sample_detection_half.py)
 

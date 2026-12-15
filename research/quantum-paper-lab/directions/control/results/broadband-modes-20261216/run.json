@@ -1,0 +1,45 @@
+{
+  "experiment": {
+    "id": "control-broadband-modes",
+    "direction": "control",
+    "script": "scripts/broadband_modes.py",
+    "environment": ".deps/bk98"
+  },
+  "date": "2026-12-16",
+  "status": "passed",
+  "status_scope": "execution",
+  "paper_reproduced": false,
+  "exit_code": 0,
+  "scope": "按两种频率起点枚举 165,568 个候选区间，比较十条带宽及作者绘图横坐标。",
+  "result": "间隔 0.1 时，整数模式两端跨度与单侧截到一位小数后翻倍均通过 10/10，按模式数计宽为 0/10。",
+  "limitations": "原图顶点并非直接取自这个均匀网格，无法区分作者用的是截断还是离散采样。",
+  "python": "Python 3.11.15",
+  "dependencies": "Python standard library",
+  "command": [
+    "python3",
+    "-B",
+    "scripts/broadband_modes.py",
+    "--output",
+    "replay/broadband-modes/metrics.json"
+  ],
+  "test_command": [
+    "python3",
+    "-B",
+    "-m",
+    "unittest",
+    "discover",
+    "-s",
+    "tests",
+    "-p",
+    "test_broadband_modes.py"
+  ],
+  "sha256": {
+    "scripts/broadband_modes.py": "5d9dbdef8dd2b5096a0298a191e1c6a707c50671bb997fd6bba84261a443a610",
+    "tests/test_broadband_modes.py": "03274d192f8b9c8a1198a498a758549cad67383165fa8393d835f6a9ab5f3223",
+    "results/broadband-modes-20261216/comparison.csv": "cca178b59ac8f496f3aaa82d4dfde21841e8b0e6f5b5a1dc5428d7701ccaa092",
+    "results/broadband-modes-20261216/metrics.json": "0a85fd2ba2d2b61045d03b8a7bfe969c3e7aa2475cd5b8094e8c5f98638bdd28",
+    "results/broadband-modes-20261216/protocol.md": "472e8af02b351b53645082f6fc90a61073e6e5f63be3d6fb91321594e7bd97a7",
+    "results/broadband-20261214/reference.csv": "e2daa4957a05e408cd9924de1883e600b6f32f380169210b83367c1ab3167ac6"
+  },
+  "source_pdf_sha256": "555672662499d8e6c5922e5707bec7ebd905312fbe44a82b04f6fa6f1b113f4b"
+}

@@ -1,0 +1,91 @@
+{
+  "experiment": {
+    "id": "imaging-readout-detection-aperture",
+    "direction": "imaging-readout",
+    "script": "scripts/detection_aperture.py",
+    "environment": "../control/.deps/bk98"
+  },
+  "date": "2026-12-16",
+  "status": "passed",
+  "status_scope": "execution",
+  "paper_reproduced": false,
+  "exit_code": 0,
+  "scope": "按 50% 装载重建 1,440 张图像，比较两种拟合窗口，补算半径 2 与两档 Wiener。",
+  "result": "81×81 窗口的空位方差通过 11/12 点，原为 1/12。图 11 共少错 1,026 次。",
+  "limitations": "占据方差仍为 0/12，15 ms 至 80 ms 的两类方差不能用同一档的共同倍数对齐。",
+  "python": "Python 3.11.15",
+  "dependencies": {
+    "numpy": "1.26.4"
+  },
+  "command": [
+    "python3",
+    "-B",
+    "scripts/detection_aperture.py",
+    "--output",
+    "replay/detection-aperture/metrics.json"
+  ],
+  "test_command": [
+    "python3",
+    "-B",
+    "-m",
+    "unittest",
+    "discover",
+    "-s",
+    "tests",
+    "-p",
+    "test_detection_aperture.py"
+  ],
+  "sha256": {
+    "scripts/detection_aperture.py": "ef97013f1c74e3415e76a39e8b8f5403bb6ff6f4a0a8dfdeb00a847fe0f38738",
+    "tests/test_detection_aperture.py": "02bad9230cb51bf080e804e94c7cfcdbbc2b461abe001bdd9c42f2c31d06dbd7",
+    "results/detection-aperture-20261216/comparison.csv": "9a34717b0482e61e1888518de922434d167d72d4d2e06160dfcfefd665ef32c1",
+    "results/detection-aperture-20261216/comparison.png": "c531d51ed826c53f46de3e160ee8ca22f24206c8c88da0a10c770b7b21c81b6d",
+    "results/detection-aperture-20261216/metrics.json": "6151fb0fc2996b32a2442728a3b82a6baaa3f90b92c1f11c1d1f2cab1d6e70db",
+    "results/detection-aperture-20261216/moments.npz": "46f07d2dc05035bcee831ff1ff44d3eac7d34a52042fa5d91406eeaeddd12c66",
+    "results/detection-aperture-20261216/protocol.md": "1f2e6c120c46d38685b9e6e48d608cfe57b857586ed7c7dabf415ec5aa0d1588",
+    "results/detection-aperture-20261216/rates.csv": "746d7bb16248ba77dd4b6faf561d16501fe61bbfb7c0e8d429327d9b652c2868",
+    "scripts/atom_detection.py": "1bd0a9260bc5e8897a833a6245fd3a825899dc65e0cfcdab8642308da7925d80",
+    "scripts/author_detection.py": "02576fca75771a0b7e97892c8fe886994ec3e2626bfd3552096bc790e7c2cb61",
+    "scripts/detection_counts.py": "a858e673c8b612684b5f4dcd311484bbb9bcf7d5dfe94c06c783f607815a4497",
+    "scripts/detection_protocol.py": "9d6ec8e349017406eb9a39219e3b000b13cd0ff5f04b689d29494fd31ee8d0f0",
+    "scripts/read_detection_half.py": "824a2869d9152228f55f8f11ac49e411c6d5429283e845ed8516ef14f95ef076",
+    "scripts/sample_detection_half.py": "75dadc09dd761db03970107c521085b51063a91146dd7d01752cd800ff238e38",
+    "results/detection-half-20261216/frames.csv": "523a26f572ed96c36cd62134d9cab8fa2513cfd6f6cbe8a2b878d4b65503342a",
+    "results/detection-half-20261216/ranks.npz": "59493ddc4ca1dc81b42e94dd8509339932e2bbb11285b67d177eceac4984d003",
+    "results/detection-half-20261216/source.csv": "945e9286f2e4ec55699a6a122bf1446af409be6d91f645aeaf959aaa418e8b52",
+    "results/detection-half-20261216/variance.csv": "d9106eb7385c0e840428c250fc74273be42c1c4e8a55cb46a33e1323c3c192ff",
+    "results/detection-fig11-20261215/reference.csv": "4a7012e1d9caf5419cc60e8efc44a5a9235c58588f44f138c22c263320fb551c",
+    "scripts/sample_detection_aperture.py": "4cd0bdf00b1ef14043c9f317bf67e7d8fc66c7e8fdb5c2fbed8d714875f818ee",
+    "scripts/plot_detection_aperture.py": "db630b3476ccf26016f647a9bfd3bd9dcaf99346dd3714aff109e4830a9004d8"
+  },
+  "source_pdf_sha256": "39abc67000f6d112c5fb316d865dbe782f2e89efc5de73102e20d7e23f3fbac9",
+  "plot": "Matplotlib 3.11.2",
+  "source_archive": "https://arxiv.org/src/2409.16856v1",
+  "source_archive_sha256": "0f812d35501a162b7bf6afc811d29f2ca6c0b98400e93bda59a596ddd678b371",
+  "simulation": {
+    "platform": "macOS arm64",
+    "seed": 20261102,
+    "fill": 0.5,
+    "frames": 1440,
+    "test_per_exposure": 100,
+    "scipy": "1.12.0",
+    "scikit-image": "0.23.2",
+    "config_sha256": "1891e3d4cf5c6f3012e75450de289475cfd9951969d8684c303230a2b30e9c17",
+    "simulator": "c7e2ab25dd763fb16c3881ffe38c124363991f1c",
+    "config_commit": "eab153f2ad5d163ac333f1d7833b5add50adb38a",
+    "patch_ref": "results/author-detection-full-20261102/run.json#config.source_diff",
+    "methods": [
+      "gn81",
+      "roi2",
+      "wiener3",
+      "wiener35"
+    ],
+    "workers": 5,
+    "window": 81
+  },
+  "auxiliary_commands": [
+    "python3 -B scripts/sample_detection_aperture.py --config \"$CFG\" --cache replay/detection-aperture/cache --workers 5",
+    "python3 -B scripts/detection_aperture.py --cache replay/detection-aperture/cache --output replay/detection-aperture/rebuilt/metrics.json",
+    "python3 -B scripts/plot_detection_aperture.py replay/detection-aperture"
+  ]
+}

@@ -2595,6 +2595,48 @@
       "environment": ".deps/fisher-source",
       "script": "scripts/detection_background.py",
       "scope": "按作者模拟器的点扩散函数和图 3 三种邻域，比较背景按速率或固定项处理、时间按标称值或剂量换算的四种组合。"
+    },
+    {
+      "id": "control-broadband-modes",
+      "direction": "control",
+      "environment": ".deps/bk98",
+      "script": "scripts/broadband_modes.py",
+      "scope": "按两种频率起点枚举 165,568 个候选区间，比较十条带宽及作者绘图横坐标。"
+    },
+    {
+      "id": "rearrangement-ppm-shortage",
+      "direction": "rearrangement",
+      "environment": "../control/.deps/bk98",
+      "script": "scripts/ppm_shortage.py",
+      "scope": "按原图十个尺寸计算原子总数充足时的逐行缺额矩，独立模拟 21 万个初态。"
+    },
+    {
+      "id": "qec-dejmps-finite",
+      "direction": "qec",
+      "environment": "../control/.deps/bk98",
+      "script": "scripts/dejmps_finite.py",
+      "scope": "用二项筛选、对数分布和概率生成函数核对两种提纯协议的十轮留存。"
+    },
+    {
+      "id": "rearrangement-atomflow-queue",
+      "direction": "rearrangement",
+      "environment": "../control/.deps/bk98",
+      "script": "scripts/atomflow_queue.py",
+      "scope": "以原图同一次的 22 条记录计算队列及各前缀余量，另对照笔记本五次清洗后的时延。"
+    },
+    {
+      "id": "qec-sivak-cutoff",
+      "direction": "qec",
+      "environment": "../control/.deps/bk98",
+      "script": "scripts/sivak_cutoff.py",
+      "scope": "枚举三组每门控制量共用的横坐标上限，按原图斜率和图 5b 轨迹重算。"
+    },
+    {
+      "id": "imaging-readout-detection-aperture",
+      "direction": "imaging-readout",
+      "environment": "../control/.deps/bk98",
+      "script": "scripts/detection_aperture.py",
+      "scope": "按 50% 装载重建 1,440 张图像，比较两种拟合窗口，补算半径 2 与两档 Wiener。"
     }
   ]
 }

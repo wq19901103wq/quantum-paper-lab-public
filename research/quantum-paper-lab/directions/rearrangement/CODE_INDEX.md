@@ -74,6 +74,52 @@ Pair tones in order. All pickup sites are cleared before any placement.
 
 
 
+## [atomflow_queue.py](scripts/atomflow_queue.py)
+
+AtomFlow Fig. 8 queue replay and public Table I output recalculation.
+
+Python 3.11 standard library only. No notebook execution or network access.
+
+### `validate(source)`
+
+
+
+### `fifo(arrivals, durations)`
+
+Direct FIFO recursion; idle excludes time before the first arrival.
+
+### `prefix_queue(arrivals, durations)`
+
+Independent closed form: F_i=P_(i+1)+max_(j<=i)(a_j-P_j).
+
+### `threshold(arrivals, durations)`
+
+Largest interval multiplier r yielding zero post-first idle.
+
+### `scaled(arrivals, r)`
+
+
+
+### `summary(arrivals, durations)`
+
+
+
+### `public_table()`
+
+Notebook cell 31, five cleaned runs; never includes cell 29.
+
+### `calculate(source)`
+
+
+
+### `serialize(metrics, rows)`
+
+
+
+### `main()`
+
+
+
 ## [atomflow_timeline.py](scripts/atomflow_timeline.py)
 
 Replay AtomFlow Fig. 8 from saved author outputs, without running notebook code.
@@ -1927,6 +1973,46 @@ Compare Li et al. Fig. 5 means and error bars at the actual marker positions.
 
 
 ### `main(argv=None)`
+
+
+
+## [ppm_shortage.py](scripts/ppm_shortage.py)
+
+Conditional shortage moments for Li Fig.5a; Python 3.11 standard library.
+
+### `binomial(n)`
+
+
+
+### `convolution(a, b)`
+
+
+
+### `summarize(raw)`
+
+
+
+### `exact(L)`
+
+Exchangeability + <=4 distinguished rows; no tail truncation.
+
+### `exact.moment(kind, order)`
+
+
+
+### `simulate(L, attempts, seed)`
+
+
+
+### `sd_se(stats, n)`
+
+
+
+### `iid_bound(L, stats, paper_mean, paper_sd, margin)`
+
+Var(sum_i^D Y_i)=ED Var(Y)+Var(D) E(Y)^2, Y independent of D.
+
+### `run(output)`
 
 
 

@@ -4051,6 +4051,86 @@ Deterministic enumeration of every fixed input (no randomness).
 
 
 
+## [dejmps_finite.py](scripts/dejmps_finite.py)
+
+Finite-pool ten-round DEJMPS/Bennett retention; Python 3.11 stdlib only.
+
+### `protocol_data(a)`
+
+Return Decimal p_t (acceptance, not p/2) and ten-round yields.
+
+### `log_add(a, b)`
+
+
+
+### `normalise_log(values)`
+
+
+
+### `log_distribution(n_pairs, probabilities)`
+
+Exact final distribution in log space; no underflow in rare outcomes.
+
+### `all_success_log(n_pairs, ps)`
+
+N=1024: any failed attempt leaves zero survivors after ten floors.
+
+### `decimal_distribution(n_pairs, ps)`
+
+Independent direct probability distribution using Decimal.
+
+### `bound_expectation(n_pairs, ps)`
+
+Strict bounds using at most one discarded pair per round.
+
+### `exp_float(x)`
+
+
+
+### `down(x)`
+
+
+
+### `up(x)`
+
+
+
+### `window_status(lo, hi)`
+
+
+
+### `sig(x, digits=10)`
+
+
+
+### `exact_row(n_pairs, a, ps_d, ps_b, yd, yb)`
+
+
+
+### `bound_row(n_pairs, a, ps_d, ps_b, yd, yb)`
+
+
+
+### `pgf(n, ps, z)`
+
+G_next(z) = E[(1-p+p*z)^floor(M/2)], split by parity of M.
+
+### `refine(n, probabilities, invert=False)`
+
+
+
+### `figure_check(cache)`
+
+
+
+### `crosscheck(cache)`
+
+
+
+### `run(output)`
+
+
+
 ## [dejmps_matched.py](scripts/dejmps_matched.py)
 
 Matched Deutsch ten-round target, continuous near-critical inputs.
@@ -7254,6 +7334,65 @@ Three uniquely determined differences suffice to test N=500 million.
 Choose one count per epoch, reusing it in both axes and adjacent differences.
 
 ### `extended(b, c)`
+
+
+
+## [sivak_cutoff.py](scripts/sivak_cutoff.py)
+
+Offline common-cutoff sensitivity of fixed Sivak v4 figure data (stdlib only).
+
+### `read(path)`
+
+
+
+### `fit(rows, x='x', y='y')`
+
+
+
+### `span(values)`
+
+
+
+### `change(a, b)`
+
+
+
+### `states(rows)`
+
+All nonempty prefix states, including ties atomically and final +infinity.
+
+State after value v represents v < c <= next distinct ORIGINAL x.
+This exactly represents strict x<c, with no positive-x or y filtering.
+
+### `evaluate(rows, lo)`
+
+
+
+### `merge_intervals(items)`
+
+
+
+### `paired(b, c)`
+
+Reuse scaling's inferred object-order pairing, never nearest-neighbour.
+
+### `cross_summary(items, pairs, red)`
+
+
+
+### `scan(c, b)`
+
+
+
+### `local_summary()`
+
+
+
+### `analyze()`
+
+
+
+### `main()`
 
 
 

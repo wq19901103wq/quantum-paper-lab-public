@@ -4714,6 +4714,66 @@
       "metrics_path": "directions/imaging-readout/results/detection-background-20261216/metrics.json",
       "run_path": "directions/imaging-readout/results/detection-background-20261216/run.json",
       "paper_reproduced": false
+    },
+    {
+      "id": "control-broadband-modes",
+      "direction": "control",
+      "title": "宽带传态图 5、6 的频率间隔与计宽方法",
+      "summary": "间隔 0.1 时，整数模式两端跨度与单侧截到一位小数后翻倍均通过 10/10，按模式数计宽为 0/10。",
+      "limitations": "原图顶点并非直接取自这个均匀网格，无法区分作者用的是截断还是离散采样。",
+      "metrics_path": "directions/control/results/broadband-modes-20261216/metrics.json",
+      "run_path": "directions/control/results/broadband-modes-20261216/run.json",
+      "paper_reproduced": false
+    },
+    {
+      "id": "rearrangement-ppm-shortage",
+      "direction": "rearrangement",
+      "title": "Li 等图 5a 的矩形源缺额与搬运步数",
+      "summary": "每个缺原子增加一步，十档均值全部偏低。边长 32 时，原图 34.372 步，本地 34.026 步，差 −0.346。",
+      "limitations": "该假设没有恢复原文的约简匹配和轨迹修正。",
+      "metrics_path": "directions/rearrangement/results/ppm-shortage-20261216/metrics.json",
+      "run_path": "directions/rearrangement/results/ppm-shortage-20261216/run.json",
+      "paper_reproduced": false
+    },
+    {
+      "id": "qec-dejmps-finite",
+      "direction": "qec",
+      "title": "Deutsch 等图 2 的有限输入与十轮效率",
+      "summary": "大池极限复现图 2 全部 11 点，最大差 0.003531。65,536 对、初始保真度 0.51 时，留存倍率约 0.467。",
+      "limitations": "所测有限池不能解释初始保真度近 0.5 时的约千倍优势。",
+      "metrics_path": "directions/qec/results/dejmps-finite-20261216/metrics.json",
+      "run_path": "directions/qec/results/dejmps-finite-20261216/run.json",
+      "paper_reproduced": false
+    },
+    {
+      "id": "rearrangement-atomflow-queue",
+      "direction": "rearrangement",
+      "title": "AtomFlow 图 8 的队列等待与生成速度",
+      "summary": "图 8 执行边界 88/88 在一像素内。快速模型要把首条之后的生成速率提到 6.4604 倍才无等待。",
+      "limitations": "加速倍数为条件推算。五次公开计时不能代替表 I 十次。",
+      "metrics_path": "directions/rearrangement/results/atomflow-queue-20261216/metrics.json",
+      "run_path": "directions/rearrangement/results/atomflow-queue-20261216/run.json",
+      "paper_reproduced": false
+    },
+    {
+      "id": "qec-sivak-cutoff",
+      "direction": "qec",
+      "title": "Sivak 图 5c 的共同筛点规则与规模效应",
+      "summary": "与三条红线相差不超过 10% 时，码距从 13 增到 15，每门 30 个控制量的速度下降 1.15% 至 4.87%，每门 10 个时方向随选点改变。",
+      "limitations": "这是既有数据的敏感性分析，不能确定作者采用的筛点规则。",
+      "metrics_path": "directions/qec/results/sivak-cutoff-20261216/metrics.json",
+      "run_path": "directions/qec/results/sivak-cutoff-20261216/run.json",
+      "paper_reproduced": false
+    },
+    {
+      "id": "imaging-readout-detection-aperture",
+      "direction": "imaging-readout",
+      "title": "Winklmann 图 10、11 的拟合窗口与分类误差",
+      "summary": "81×81 窗口的空位方差通过 11/12 点，原为 1/12。图 11 共少错 1,026 次。",
+      "limitations": "占据方差仍为 0/12，15 ms 至 80 ms 的两类方差不能用同一档的共同倍数对齐。",
+      "metrics_path": "directions/imaging-readout/results/detection-aperture-20261216/metrics.json",
+      "run_path": "directions/imaging-readout/results/detection-aperture-20261216/run.json",
+      "paper_reproduced": false
     }
   ]
 }

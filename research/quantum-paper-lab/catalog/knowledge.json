@@ -5828,6 +5828,71 @@
       "topic_ids": [
         "imaging-readout"
       ]
+    },
+    {
+      "id": "broadband-modes-comparison",
+      "path": "directions/control/BROADBAND_MODES_COMPARISON.md",
+      "title": "宽带传态图 5、6 的频率间隔与计宽方法",
+      "category": "implementation",
+      "summary": "按两种频率起点枚举 165,568 个候选区间，比较十条带宽及作者绘图横坐标。",
+      "topic_ids": [
+        "kimble-lab",
+        "quantum-networks",
+        "quantum-squeezing",
+        "reproduction-methods"
+      ]
+    },
+    {
+      "id": "ppm-shortage-comparison",
+      "path": "directions/rearrangement/PPM_SHORTAGE_COMPARISON.md",
+      "title": "Li 等图 5a 的矩形源缺额与搬运步数",
+      "category": "implementation",
+      "summary": "按原图十个尺寸计算原子总数充足时的逐行缺额矩，独立模拟 21 万个初态。",
+      "topic_ids": [
+        "rearrangement"
+      ]
+    },
+    {
+      "id": "dejmps-finite-comparison",
+      "path": "directions/qec/DEJMPS_FINITE_COMPARISON.md",
+      "title": "Deutsch 等图 2 的有限输入与十轮效率",
+      "category": "implementation",
+      "summary": "用二项筛选、对数分布和概率生成函数核对两种提纯协议的十轮留存。",
+      "topic_ids": [
+        "noise-qec",
+        "reproduction-methods"
+      ]
+    },
+    {
+      "id": "atomflow-queue-comparison",
+      "path": "directions/rearrangement/ATOMFLOW_QUEUE_COMPARISON.md",
+      "title": "AtomFlow 图 8 的队列等待与生成速度",
+      "category": "implementation",
+      "summary": "以原图同一次的 22 条记录计算队列及各前缀余量，另对照笔记本五次清洗后的时延。",
+      "topic_ids": [
+        "rearrangement"
+      ]
+    },
+    {
+      "id": "sivak-cutoff-comparison",
+      "path": "directions/qec/SIVAK_CUTOFF_COMPARISON.md",
+      "title": "Sivak 图 5c 的共同筛点规则与规模效应",
+      "category": "implementation",
+      "summary": "枚举三组每门控制量共用的横坐标上限，按原图斜率和图 5b 轨迹重算。",
+      "topic_ids": [
+        "noise-qec",
+        "reproduction-methods"
+      ]
+    },
+    {
+      "id": "detection-aperture-comparison",
+      "path": "directions/imaging-readout/DETECTION_APERTURE_COMPARISON.md",
+      "title": "Winklmann 图 10、11 的拟合窗口与分类误差",
+      "category": "implementation",
+      "summary": "按 50% 装载重建 1,440 张图像，比较两种拟合窗口，补算半径 2 与两档 Wiener。",
+      "topic_ids": [
+        "imaging-readout"
+      ]
     }
   ],
   "search_goal_groups": [
@@ -9673,7 +9738,9 @@
         "zen-surface-layouts-comparison",
         "mek-identities-comparison",
         "dejmps-chsh-comparison",
-        "cat-concatenated-comparison"
+        "cat-concatenated-comparison",
+        "dejmps-finite-comparison",
+        "sivak-cutoff-comparison"
       ],
       "relations": [
         {
@@ -10190,6 +10257,16 @@
           "catalog": "runs",
           "id": "qec-cat-concatenated",
           "reason": "对 15 个物理位逐门传播 Pauli 错误，再用整数逆 Walsh 变换计算 65,536 项联合分布。"
+        },
+        {
+          "catalog": "runs",
+          "id": "qec-dejmps-finite",
+          "reason": "用二项筛选、对数分布和概率生成函数核对两种提纯协议的十轮留存。"
+        },
+        {
+          "catalog": "runs",
+          "id": "qec-sivak-cutoff",
+          "reason": "枚举三组每门控制量共用的横坐标上限，按原图斜率和图 5b 轨迹重算。"
         }
       ]
     },
@@ -10381,7 +10458,9 @@
         "qrm-cycles-comparison",
         "mmh-loading-comparison",
         "atommovr-axis-comparison",
-        "qrm-supply-comparison"
+        "qrm-supply-comparison",
+        "ppm-shortage-comparison",
+        "atomflow-queue-comparison"
       ],
       "relations": [
         {
@@ -10708,6 +10787,16 @@
           "catalog": "runs",
           "id": "rearrangement-qrm-supply",
           "reason": "穷举 65,536 个小象限初态，再用相同的 100 块整板比较单向配对上界和固定使能调度。"
+        },
+        {
+          "catalog": "runs",
+          "id": "rearrangement-ppm-shortage",
+          "reason": "按原图十个尺寸计算原子总数充足时的逐行缺额矩，独立模拟 21 万个初态。"
+        },
+        {
+          "catalog": "runs",
+          "id": "rearrangement-atomflow-queue",
+          "reason": "以原图同一次的 22 条记录计算队列及各前缀余量，另对照笔记本五次清洗后的时延。"
         }
       ]
     },
@@ -10747,7 +10836,8 @@
         "detection-mixture-comparison",
         "detection-counts-comparison",
         "detection-half-comparison",
-        "detection-background-comparison"
+        "detection-background-comparison",
+        "detection-aperture-comparison"
       ],
       "relations": [
         {
@@ -10899,6 +10989,11 @@
           "catalog": "runs",
           "id": "imaging-readout-detection-background",
           "reason": "按作者模拟器的点扩散函数和图 3 三种邻域，比较背景按速率或固定项处理、时间按标称值或剂量换算的四种组合。"
+        },
+        {
+          "catalog": "runs",
+          "id": "imaging-readout-detection-aperture",
+          "reason": "按 50% 装载重建 1,440 张图像，比较两种拟合窗口，补算半径 2 与两档 Wiener。"
         }
       ]
     },
@@ -11714,7 +11809,10 @@
         "boozer-modes-comparison",
         "qnd-ellipses-comparison",
         "cat-concatenated-comparison",
-        "neutral-sampling-comparison"
+        "neutral-sampling-comparison",
+        "broadband-modes-comparison",
+        "dejmps-finite-comparison",
+        "sivak-cutoff-comparison"
       ],
       "relations": [
         {
@@ -12816,6 +12914,21 @@
           "catalog": "runs",
           "id": "control-neutral-sampling",
           "reason": "沿用六节点相位模型，按原子数枚举单次损失，并计算有限次抽样的均值分布。"
+        },
+        {
+          "catalog": "runs",
+          "id": "control-broadband-modes",
+          "reason": "按两种频率起点枚举 165,568 个候选区间，比较十条带宽及作者绘图横坐标。"
+        },
+        {
+          "catalog": "runs",
+          "id": "qec-dejmps-finite",
+          "reason": "用二项筛选、对数分布和概率生成函数核对两种提纯协议的十轮留存。"
+        },
+        {
+          "catalog": "runs",
+          "id": "qec-sivak-cutoff",
+          "reason": "枚举三组每门控制量共用的横坐标上限，按原图斜率和图 5b 轨迹重算。"
         }
       ]
     },
@@ -13435,7 +13548,8 @@
         "w-paths-comparison",
         "boozer-modes-comparison",
         "qnd-ellipses-comparison",
-        "neutral-sampling-comparison"
+        "neutral-sampling-comparison",
+        "broadband-modes-comparison"
       ],
       "relations": [
         {
@@ -15519,6 +15633,11 @@
           "catalog": "runs",
           "id": "control-neutral-sampling",
           "reason": "沿用六节点相位模型，按原子数枚举单次损失，并计算有限次抽样的均值分布。"
+        },
+        {
+          "catalog": "runs",
+          "id": "control-broadband-modes",
+          "reason": "按两种频率起点枚举 165,568 个候选区间，比较十条带宽及作者绘图横坐标。"
         }
       ]
     },
@@ -15848,7 +15967,8 @@
         "cpf-delay-comparison",
         "zhang-gain-comparison",
         "w-paths-comparison",
-        "neutral-sampling-comparison"
+        "neutral-sampling-comparison",
+        "broadband-modes-comparison"
       ],
       "relations": [
         {
@@ -16300,6 +16420,11 @@
           "catalog": "runs",
           "id": "control-neutral-sampling",
           "reason": "沿用六节点相位模型，按原子数枚举单次损失，并计算有限次抽样的均值分布。"
+        },
+        {
+          "catalog": "runs",
+          "id": "control-broadband-modes",
+          "reason": "按两种频率起点枚举 165,568 个候选区间，比较十条带宽及作者绘图横坐标。"
         }
       ]
     },
@@ -16719,7 +16844,8 @@
         "qnd-layer-comparison",
         "bk-view-comparison",
         "takeno-threshold-comparison",
-        "qnd-ellipses-comparison"
+        "qnd-ellipses-comparison",
+        "broadband-modes-comparison"
       ],
       "relations": [
         {
@@ -16951,6 +17077,11 @@
           "catalog": "runs",
           "id": "control-qnd-ellipses",
           "reason": "按 117 个频率点传播协方差和 64 个单位圆边界样本，比较五种无损读出。"
+        },
+        {
+          "catalog": "runs",
+          "id": "control-broadband-modes",
+          "reason": "按两种频率起点枚举 165,568 个候选区间，比较十条带宽及作者绘图横坐标。"
         }
       ]
     },
@@ -22730,7 +22861,8 @@
         "broadband-grid-comparison",
         "broadband-cavity-comparison",
         "broadband-threshold-comparison",
-        "broadband-network-comparison"
+        "broadband-network-comparison",
+        "broadband-modes-comparison"
       ],
       "related_source_ids": [
         "kimble-author-feed"
@@ -28207,7 +28339,8 @@
         "dejmps-units-comparison",
         "dejmps-matched-comparison",
         "dejmps-tolerance-comparison",
-        "dejmps-chsh-comparison"
+        "dejmps-chsh-comparison",
+        "dejmps-finite-comparison"
       ],
       "version": "arXiv:quant-ph/9604039v1，1996-04-30",
       "reading_level": "selected-sections",

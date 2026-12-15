@@ -1,6 +1,6 @@
 # 逐篇实现清单
 
-共 64 篇，455 项运行记录（含本地模拟与分析）；完整复现 4 篇。
+共 64 篇，461 项运行记录（含本地模拟与分析）；完整复现 4 篇。
 
 查跨方向的论文、方法和原文，可打开 [AI × 量子计算逐篇书目](docs/AI_QUANTUM_PAPERS.md)。本表按实现登记统计。
 
@@ -10,10 +10,10 @@
 
 | 方向 | 篇数 | 当前状态 |
 | --- | ---: | --- |
-| [原子重排](directions/rearrangement/PAPERS.md) | 10 | 72 项运行记录；完整复现 0 篇 |
-| [成像、光镊生成与读出](directions/imaging-readout/PAPERS.md) | 7 | 43 项运行记录；完整复现 0 篇 |
-| [实验控制与自动优化](directions/control/PAPERS.md) | 28 | 182 项运行记录；完整复现 1 篇 |
-| [纠错与神经解码](directions/qec/PAPERS.md) | 17 | 146 项运行记录；完整复现 3 篇 |
+| [原子重排](directions/rearrangement/PAPERS.md) | 10 | 74 项运行记录；完整复现 0 篇 |
+| [成像、光镊生成与读出](directions/imaging-readout/PAPERS.md) | 7 | 44 项运行记录；完整复现 0 篇 |
+| [实验控制与自动优化](directions/control/PAPERS.md) | 28 | 183 项运行记录；完整复现 1 篇 |
+| [纠错与神经解码](directions/qec/PAPERS.md) | 17 | 148 项运行记录；完整复现 3 篇 |
 | [编译与调度](directions/compilation/PAPERS.md) | 2 | 12 项运行记录；完整复现 0 篇 |
 
 状态分布：
@@ -482,3 +482,9 @@
 - [DiVincenzo 等图 7 与注 [36] 的两层猫码](directions/qec/results/cat-concatenated-20261216/metrics.json)：内 5 外 3 阈值为 0.809522，原文 0.80952。内 3 外 5 为 0.809748，原文 0.81112，差 −0.001372。 限制：两种层序的结果都与分层计算一致。内 3 外 5 和图 8 的偏差仍未解释。
 - [Duan 等中性原子门图 3D 的抽样次数](directions/control/results/neutral-sampling-20261216/metrics.json)：正文衰减下，N=2 原图为 0.075154，计算均值为 0.141338，最低也有 0.138667。四种原子数均超差。 限制：限于六节点均匀相位模型。作者未说明运动相位分布和重复次数。
 - [Winklmann 图 4、5 的背景光与剂量换算](directions/imaging-readout/results/detection-background-20261216/metrics.json)：固定背景加杂散光，按理论收集速率换算曝光，图 4 方差 72/72 与原表相差不超过 0.005，图 5 错误率 48/48 通过。 限制：背景处理和时间换算是根据残差提出的假设，尚未确认作者实现。公开成像器的规则保持原样，图 6–11 仍有差异。
+- [宽带传态图 5、6 的频率间隔与计宽方法](directions/control/results/broadband-modes-20261216/metrics.json)：间隔 0.1 时，整数模式两端跨度与单侧截到一位小数后翻倍均通过 10/10，按模式数计宽为 0/10。 限制：原图顶点并非直接取自这个均匀网格，无法区分作者用的是截断还是离散采样。
+- [Li 等图 5a 的矩形源缺额与搬运步数](directions/rearrangement/results/ppm-shortage-20261216/metrics.json)：每个缺原子增加一步，十档均值全部偏低。边长 32 时，原图 34.372 步，本地 34.026 步，差 −0.346。 限制：该假设没有恢复原文的约简匹配和轨迹修正。
+- [Deutsch 等图 2 的有限输入与十轮效率](directions/qec/results/dejmps-finite-20261216/metrics.json)：大池极限复现图 2 全部 11 点，最大差 0.003531。65,536 对、初始保真度 0.51 时，留存倍率约 0.467。 限制：所测有限池不能解释初始保真度近 0.5 时的约千倍优势。
+- [AtomFlow 图 8 的队列等待与生成速度](directions/rearrangement/results/atomflow-queue-20261216/metrics.json)：图 8 执行边界 88/88 在一像素内。快速模型要把首条之后的生成速率提到 6.4604 倍才无等待。 限制：加速倍数为条件推算。五次公开计时不能代替表 I 十次。
+- [Sivak 图 5c 的共同筛点规则与规模效应](directions/qec/results/sivak-cutoff-20261216/metrics.json)：与三条红线相差不超过 10% 时，码距从 13 增到 15，每门 30 个控制量的速度下降 1.15% 至 4.87%，每门 10 个时方向随选点改变。 限制：这是既有数据的敏感性分析，不能确定作者采用的筛点规则。
+- [Winklmann 图 10、11 的拟合窗口与分类误差](directions/imaging-readout/results/detection-aperture-20261216/metrics.json)：81×81 窗口的空位方差通过 11/12 点，原为 1/12。图 11 共少错 1,026 次。 限制：占据方差仍为 0/12，15 ms 至 80 ms 的两类方差不能用同一档的共同倍数对齐。

@@ -1,0 +1,45 @@
+{
+  "experiment": {
+    "id": "rearrangement-atomflow-queue",
+    "direction": "rearrangement",
+    "script": "scripts/atomflow_queue.py",
+    "environment": "../control/.deps/bk98"
+  },
+  "date": "2026-12-16",
+  "status": "passed",
+  "status_scope": "execution",
+  "paper_reproduced": false,
+  "exit_code": 0,
+  "scope": "以原图同一次的 22 条记录计算队列及各前缀余量，另对照笔记本五次清洗后的时延。",
+  "result": "图 8 执行边界 88/88 在一像素内。快速模型要把首条之后的生成速率提到 6.4604 倍才无等待。",
+  "limitations": "加速倍数为条件推算。五次公开计时不能代替表 I 十次。",
+  "python": "Python 3.11.15",
+  "dependencies": "Python standard library",
+  "command": [
+    "python3",
+    "-B",
+    "scripts/atomflow_queue.py",
+    "--output",
+    "replay/atomflow-queue/metrics.json"
+  ],
+  "test_command": [
+    "python3",
+    "-B",
+    "-m",
+    "unittest",
+    "discover",
+    "-s",
+    "tests",
+    "-p",
+    "test_atomflow_queue.py"
+  ],
+  "sha256": {
+    "scripts/atomflow_queue.py": "24ad32b19ee0a22f582d06fc314507cdc148f449b3dd06e4d4392a7d1e7fcd28",
+    "tests/test_atomflow_queue.py": "274c5718ff413f182e2f7879368a4d8801a80718cfb6691115e731cb7b2581ba",
+    "results/atomflow-queue-20261216/comparison.csv": "7c64bd8b9270bd61d38bd2076f99a28ec6351ffe6e189aeba78d839b934878c3",
+    "results/atomflow-queue-20261216/metrics.json": "f0aef49902710e5079b9c34646ecb5cc3459e92b899274fcd478010c51a2de2a",
+    "results/atomflow-queue-20261216/protocol.md": "8c9e9aff0f17ab589cf79bdb7e126d35d60dffa73f7994218d4c71c21f3ebbda",
+    "results/atomflow-timeline-20261215/inputs.json": "17ad40f902792636bfed919f1eabb6d8c25b4e1ed8f3a4c8ac5086a7ca98314a"
+  },
+  "source_pdf_sha256": "6e59b5498a709f897f030ed82ab352154732988fcf6b4bc239ea7517911f0375"
+}

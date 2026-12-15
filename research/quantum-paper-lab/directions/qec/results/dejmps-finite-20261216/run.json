@@ -1,0 +1,46 @@
+{
+  "experiment": {
+    "id": "qec-dejmps-finite",
+    "direction": "qec",
+    "script": "scripts/dejmps_finite.py",
+    "environment": "../control/.deps/bk98"
+  },
+  "date": "2026-12-16",
+  "status": "passed",
+  "status_scope": "execution",
+  "paper_reproduced": false,
+  "exit_code": 0,
+  "scope": "用二项筛选、对数分布和概率生成函数核对两种提纯协议的十轮留存。",
+  "result": "大池极限复现图 2 全部 11 点，最大差 0.003531。65,536 对、初始保真度 0.51 时，留存倍率约 0.467。",
+  "limitations": "所测有限池不能解释初始保真度近 0.5 时的约千倍优势。",
+  "python": "Python 3.11.15",
+  "dependencies": "Python standard library",
+  "command": [
+    "python3",
+    "-B",
+    "scripts/dejmps_finite.py",
+    "--output",
+    "replay/dejmps-finite/metrics.json"
+  ],
+  "test_command": [
+    "python3",
+    "-B",
+    "-m",
+    "unittest",
+    "discover",
+    "-s",
+    "tests",
+    "-p",
+    "test_dejmps_finite.py"
+  ],
+  "sha256": {
+    "scripts/dejmps_finite.py": "17f5b2f9a5d4842744ad0530cd34c0af7c7ae3380ca3c66044c24fd9cd3891e0",
+    "tests/test_dejmps_finite.py": "68da639e3c0dd0d774bb11e5e7304a419ee24dd32e3e24695045d478fccd0801",
+    "results/dejmps-finite-20261216/comparison.csv": "2b6fa40593ac3bf94693b9e1d2a0f04d1244e0949d7b86a9e18a817612dc3eb5",
+    "results/dejmps-finite-20261216/metrics.json": "d9826eac2f634b5292a425765270cde0ed34a481c6184177feaa0e1fada97d50",
+    "results/dejmps-finite-20261216/protocol.md": "6d07aa792d16c2ab7866993dffea3fd06765701444fa2077c5ffb8d5ddbf89ff",
+    "scripts/dejmps_stopping.py": "38278f16e2ea66046e9c7aead3efcbe86b024eb6436aef4158e1a1a7406c413a",
+    "results/dejmps-20261214/figure2.csv": "24be0de6eebf52f02a84aec5cc42c79b731ceb2c5ddb06c385ec112530d2f7c2"
+  },
+  "source_pdf_sha256": "9ccf117d76273260e1be51c9df3fcaa5adb91fae98a21a3e4000b360ceb0ff46"
+}

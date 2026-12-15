@@ -1124,6 +1124,42 @@ Offline standard-library diagnostics for archived broadband teleportation.
 
 
 
+## [broadband_modes.py](scripts/broadband_modes.py)
+
+Finite-window mode diagnostics; Python 3.11 standard library, offline.
+
+### `fidelity(fig, e, w)`
+
+
+
+### `radius(fig, e)`
+
+
+
+### `intersect(a, b)`
+
+
+
+### `mode_summary(fig, e, h, phase)`
+
+
+
+### `allowed(rows, phase, counting)`
+
+
+
+### `eps_summary()`
+
+
+
+### `evaluate()`
+
+
+
+### `main()`
+
+
+
 ## [broadband_network.py](scripts/broadband_network.py)
 
 Independent four-mode cavity-noise simulation for Fig. 6, van Loock et al.

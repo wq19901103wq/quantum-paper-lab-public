@@ -1,0 +1,47 @@
+{
+  "experiment": {
+    "id": "qec-sivak-cutoff",
+    "direction": "qec",
+    "script": "scripts/sivak_cutoff.py",
+    "environment": "../control/.deps/bk98"
+  },
+  "date": "2026-12-16",
+  "status": "passed",
+  "status_scope": "execution",
+  "paper_reproduced": false,
+  "exit_code": 0,
+  "scope": "枚举三组每门控制量共用的横坐标上限，按原图斜率和图 5b 轨迹重算。",
+  "result": "与三条红线相差不超过 10% 时，码距从 13 增到 15，每门 30 个控制量的速度下降 1.15% 至 4.87%，每门 10 个时方向随选点改变。",
+  "limitations": "这是既有数据的敏感性分析，不能确定作者采用的筛点规则。",
+  "python": "Python 3.11.15",
+  "dependencies": "Python standard library",
+  "command": [
+    "python3",
+    "-B",
+    "scripts/sivak_cutoff.py",
+    "--output",
+    "replay/sivak-cutoff/metrics.json"
+  ],
+  "test_command": [
+    "python3",
+    "-B",
+    "-m",
+    "unittest",
+    "discover",
+    "-s",
+    "tests",
+    "-p",
+    "test_sivak_cutoff.py"
+  ],
+  "sha256": {
+    "scripts/sivak_cutoff.py": "1d5bd3e176b1fee865fd5be34d4c120bef197411388e981c2ad0d4a46ef35afa",
+    "tests/test_sivak_cutoff.py": "7e2cd3c7ee60b86e1871278f60a49803208375de1fe88d24eb7ad98c3df2761b",
+    "results/sivak-cutoff-20261216/comparison.csv": "5bacd53bb7c5368ef582ee0b1244226d6f51d9d360c78a577b3e1a1c5b869d9f",
+    "results/sivak-cutoff-20261216/metrics.json": "b2783ee747f1347f588e45f6621bf8c1746b3a25a48fb10bb1ead2f717e94f68",
+    "results/sivak-cutoff-20261216/protocol.md": "810bfb3b80b6079d93dcf76bca689de2d50fa358c1edd2fec5bd6fe66aff311f",
+    "results/rl-qec-scaling-20261213/fig5c.csv": "b1d6571252f8465bd80cfe927480be6d44abff6f48b53a3e0d13f448052ddd13",
+    "results/rl-qec-scaling-20261213/fig5b.csv": "14f6e64a6af8a0d104837f8814431f29a231a49bbd81f4d697fca647ca4bdde6",
+    "results/rl-qec-size-20261214/slopes.csv": "3aa32344614abb44e80cf330203212fb34974e80e765ba921c6328268bfeaedd"
+  },
+  "source_pdf_sha256": "d6a52af4d650acd41a01e453e23f75b95749573aa64044ca80bd99fc3a6efc00"
+}
