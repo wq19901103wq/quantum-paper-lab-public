@@ -1,0 +1,50 @@
+{
+  "experiment": {
+    "id": "qec-bdsw-logical",
+    "direction": "qec",
+    "script": "scripts/bdsw_logical.py",
+    "environment": "../control/.deps/bk98"
+  },
+  "date": "2026-12-16",
+  "status": "passed",
+  "status_scope": "execution",
+  "paper_reproduced": false,
+  "exit_code": 0,
+  "scope": "把式 (91)、(92) 的印刷码字作为输入，模拟无错和单错后的全部测量与恢复分支。",
+  "result": "16 个非零分支保留相同的逻辑 X，纠缠保真度为 0。补一次固定 X 后，信道与相干检查误差小于 10⁻¹²。",
+  "limitations": "补充纠正不能消除固定标签下的 0.25 振幅差，原矩阵的两处偏差仍在。",
+  "python": "Python 3.11.15",
+  "dependencies": "Python standard library",
+  "command": [
+    "python3",
+    "-B",
+    "scripts/bdsw_logical.py",
+    "--output",
+    "replay/bdsw-logical/metrics.json"
+  ],
+  "test_command": [
+    "python3",
+    "-B",
+    "-m",
+    "unittest",
+    "discover",
+    "-s",
+    "tests",
+    "-p",
+    "test_bdsw_logical.py"
+  ],
+  "sha256": {
+    "scripts/bdsw_logical.py": "1da5acc0bb294054340d57a7962837a6024a1770eea88daecb0299b334f87780",
+    "tests/test_bdsw_logical.py": "1584a862aba6a6077900b68d9250ee9fc80a7fcbc5a9db3ba6e386dfdfd74fea",
+    "results/bdsw-logical-20261216/comparison.csv": "943084ae03fe24610f7123a8af9f66afdb7bf476e71053135890ee7024610389",
+    "results/bdsw-logical-20261216/metrics.json": "f35620c96e8048312dacc2988f0b398ff7ad4ac0c660257c54cbc9a9021f0c8d",
+    "results/bdsw-logical-20261216/protocol.md": "4e111b5f8374d7e49282bba6c2fe03eaf16356e7656898e4e29bf63d8b806046",
+    "scripts/bdsw_coherent.py": "c30116cf9a41d6afec84e28e8817cc09511f3aeabbad0074969a6041fc917307",
+    "scripts/bdsw_recovery.py": "95cf6e955fada190a32b547ddfadd9b0d6b2aa5878bec25b1a985af575afa416",
+    "scripts/bdsw_five.py": "6e557c83573f5f502c8e167c244a70b0b6f0e4cc31723b5dc84dcc6024072630",
+    "scripts/bdsw_codewords.py": "fc88f8ae7de9f9113deb9defd3005d744d1aa6a6bbc9e17b8c075b8d51676c01",
+    "results/bdsw-five-20261214/reference.csv": "34ad3b2589cf6a612ef9a1055fdb58d7e93efd522053f169689fbbc0ad9bcba9"
+  },
+  "paper_id": "arxiv:quant-ph/9604024",
+  "reproduction_guide": "BDSW_LOGICAL_COMPARISON.md"
+}

@@ -4874,6 +4874,66 @@
       "metrics_path": "directions/qec/results/graphqec-d5-20261216/metrics.json",
       "run_path": "directions/qec/results/graphqec-d5-20261216/run.json",
       "paper_reproduced": false
+    },
+    {
+      "id": "qec-lahiri-normalizer",
+      "direction": "qec",
+      "title": "Lahiri 表 I 的环面平移与逻辑标签",
+      "summary": "384 种群自同构下，原串与目标的轨道秩始终为 6 和 4，无法相互变换。",
+      "limitations": "未确定作者十二对有序逻辑算符，目标标签仍相差 5 位。",
+      "metrics_path": "directions/qec/results/lahiri-normalizer-20261216/metrics.json",
+      "run_path": "directions/qec/results/lahiri-normalizer-20261216/run.json",
+      "paper_reproduced": false
+    },
+    {
+      "id": "control-zhang-axes",
+      "direction": "control",
+      "title": "Zhang 图 19 的两轴增益",
+      "summary": "单位增益下四组分别通过 2、8、8、9 点。四组都不存在覆盖全部 14 点的非负增益对。",
+      "limitations": "同一对噪声用于两轴，未取得各轴独立的噪声和校准。",
+      "metrics_path": "directions/control/results/zhang-axes-20261216/metrics.json",
+      "run_path": "directions/control/results/zhang-axes-20261216/run.json",
+      "paper_reproduced": false
+    },
+    {
+      "id": "compilation-rlions-joint",
+      "direction": "compilation",
+      "title": "RLIonS 表 II 的五项联合重放",
+      "summary": "0.1 秒档的五项期望均超差。两万次整行重放中没有一行同时达标，联合尾概率为 7.67%。",
+      "limitations": "不能据此排除重排随机性，原始选取与训练条件仍不确定。",
+      "metrics_path": "directions/compilation/results/rlions-joint-20261216/metrics.json",
+      "run_path": "directions/compilation/results/rlions-joint-20261216/run.json",
+      "paper_reproduced": false
+    },
+    {
+      "id": "qec-zen-fits",
+      "direction": "qec",
+      "title": "Zen 图 21 的有限区间拟合",
+      "summary": "两类拟合各检查 171 个公共区间，均不能同时还原图例系数。",
+      "limitations": "图 8e 仍有四点超差，作图电路、取点和权重未确定。",
+      "metrics_path": "directions/qec/results/zen-fits-20261216/metrics.json",
+      "run_path": "directions/qec/results/zen-fits-20261216/run.json",
+      "paper_reproduced": false
+    },
+    {
+      "id": "qec-mek-postselection",
+      "direction": "qec",
+      "title": "MEK 图 8b 的实际筛选与图 4 的接受率",
+      "summary": "理想输入时图 4 接受率为 1，图 8b 第三幅为 0.25。其余三幅的十输入枚举与正文公式最大差 1.89×10⁻¹⁵。",
+      "limitations": "第三幅在实际筛选下仍不等价，表 I 的成本差异也保留。",
+      "metrics_path": "directions/qec/results/mek-postselection-20261216/metrics.json",
+      "run_path": "directions/qec/results/mek-postselection-20261216/run.json",
+      "paper_reproduced": false
+    },
+    {
+      "id": "qec-bdsw-logical",
+      "direction": "qec",
+      "title": "BDSW 图 18 的逻辑列与相干恢复",
+      "summary": "16 个非零分支保留相同的逻辑 X，纠缠保真度为 0。补一次固定 X 后，信道与相干检查误差小于 10⁻¹²。",
+      "limitations": "补充纠正不能消除固定标签下的 0.25 振幅差，原矩阵的两处偏差仍在。",
+      "metrics_path": "directions/qec/results/bdsw-logical-20261216/metrics.json",
+      "run_path": "directions/qec/results/bdsw-logical-20261216/run.json",
+      "paper_reproduced": false
     }
   ]
 }

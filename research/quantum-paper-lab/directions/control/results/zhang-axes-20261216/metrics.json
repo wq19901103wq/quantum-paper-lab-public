@@ -1,0 +1,191 @@
+{
+  "source": "https://arxiv.org/pdf/quant-ph/0207076v1",
+  "source_id": "kimble-publication-bvfk2-97t92",
+  "input_sha256": "574b16c18784cfd0ef5325ece025e61a0d9f993134275256213a13a99800f3df",
+  "tolerance": 0.00407654852225116,
+  "axes_input": {
+    "independent_readings_available": false,
+    "archive_labels": [
+      "observed_s",
+      "observed_a",
+      "squeezed",
+      "anti"
+    ],
+    "meaning": "measured/theoretical squeezing and antisqueezing; not independent x/p",
+    "assumption": "same (S,A) reused on both axes; zero phase"
+  },
+  "model": "vacuum beta=0; Qj=1+Vj(gj), F=2/sqrt(Qx*Qp)",
+  "gain_definition": "normalized amplitude gain at selected plane; original gx=gp=1",
+  "baseline": [
+    {
+      "series": "square",
+      "model": "Bob-0.972",
+      "passed": 1,
+      "total": 7,
+      "max_abs_delta": 0.009034548534714193
+    },
+    {
+      "series": "square",
+      "model": "Bob-0.990",
+      "passed": 7,
+      "total": 7,
+      "max_abs_delta": 0.00025345144675836817
+    },
+    {
+      "series": "square",
+      "model": "Victor-0.972",
+      "passed": 7,
+      "total": 7,
+      "max_abs_delta": 0.0009040404187564688
+    },
+    {
+      "series": "square",
+      "model": "Victor-0.990",
+      "passed": 2,
+      "total": 7,
+      "max_abs_delta": 0.008116000075987007
+    },
+    {
+      "series": "triangle",
+      "model": "Bob-0.972",
+      "passed": 1,
+      "total": 7,
+      "max_abs_delta": 0.02334353195200478
+    },
+    {
+      "series": "triangle",
+      "model": "Bob-0.990",
+      "passed": 1,
+      "total": 7,
+      "max_abs_delta": 0.011221555005880401
+    },
+    {
+      "series": "triangle",
+      "model": "Victor-0.972",
+      "passed": 1,
+      "total": 7,
+      "max_abs_delta": 0.011742807558992374
+    },
+    {
+      "series": "triangle",
+      "model": "Victor-0.990",
+      "passed": 7,
+      "total": 7,
+      "max_abs_delta": 0.0005625707346031961
+    },
+    {
+      "series": "circle",
+      "model": "offline",
+      "passed": 4,
+      "total": 6,
+      "max_abs_delta": 0.007848543943576813
+    }
+  ],
+  "shared_unequal_gain": {
+    "Bob-0.972": {
+      "status": "excluded",
+      "visited": 263,
+      "pending": 0,
+      "witness": null,
+      "tail_excluded": true,
+      "rejected_by_point": {
+        "square@0": 53,
+        "triangle@45": 5,
+        "square@7": 4,
+        "square@45": 8,
+        "square@60": 15,
+        "triangle@20": 13,
+        "triangle@12": 9,
+        "triangle@7": 13,
+        "triangle@30": 7,
+        "square@12": 3,
+        "square@20": 1,
+        "square@30": 1
+      },
+      "unity_passed": 2
+    },
+    "Bob-0.990": {
+      "status": "excluded",
+      "visited": 431,
+      "pending": 0,
+      "witness": null,
+      "tail_excluded": true,
+      "rejected_by_point": {
+        "square@0": 36,
+        "square@7": 20,
+        "square@30": 26,
+        "triangle@45": 21,
+        "square@45": 14,
+        "square@60": 36,
+        "triangle@7": 24,
+        "triangle@30": 12,
+        "triangle@20": 10,
+        "triangle@12": 6,
+        "square@12": 7,
+        "triangle@60": 4
+      },
+      "unity_passed": 8
+    },
+    "Victor-0.972": {
+      "status": "excluded",
+      "visited": 429,
+      "pending": 0,
+      "witness": null,
+      "tail_excluded": true,
+      "rejected_by_point": {
+        "square@0": 28,
+        "square@7": 23,
+        "square@30": 12,
+        "triangle@30": 32,
+        "triangle@45": 5,
+        "square@45": 21,
+        "square@60": 48,
+        "triangle@7": 24,
+        "triangle@12": 10,
+        "triangle@20": 10,
+        "square@12": 1,
+        "square@20": 1
+      },
+      "unity_passed": 8
+    },
+    "Victor-0.990": {
+      "status": "excluded",
+      "visited": 875,
+      "pending": 0,
+      "witness": null,
+      "tail_excluded": true,
+      "rejected_by_point": {
+        "square@12": 6,
+        "square@7": 9,
+        "square@45": 39,
+        "square@60": 149,
+        "square@0": 45,
+        "square@30": 18,
+        "triangle@7": 68,
+        "triangle@30": 61,
+        "triangle@12": 20,
+        "triangle@45": 21,
+        "triangle@60": 2
+      },
+      "unity_passed": 9
+    }
+  },
+  "budget": {
+    "boxes_per_case": 300000,
+    "domain": [
+      0,
+      2
+    ],
+    "guard": 1e-10,
+    "training_steps": 0
+  },
+  "paper_reproduced": false,
+  "limitations": [
+    "Definitions and vertices reused from archived v1 reading",
+    "No independently labelled x/p Fig10 arrays; arbitrary two-axis noise combinations not identified",
+    "Gain exclusions apply only to vacuum input, fixed nominal pairs and four separate optical baselines",
+    "Fig10 reading-error feasibility in INTERVALS is sensitivity, not original-condition success",
+    "COUPLED varies common q,t at unity gain; its exclusion is not a theorem for independent axis noise",
+    "No raw author arrays or confirmed author-specific program; Fig10 physical scan remains incomplete"
+  ]
+}

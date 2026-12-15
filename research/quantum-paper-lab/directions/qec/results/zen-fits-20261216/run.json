@@ -1,0 +1,52 @@
+{
+  "experiment": {
+    "id": "qec-zen-fits",
+    "direction": "qec",
+    "script": "scripts/zen_fits.py",
+    "environment": "../control/.deps/bk98"
+  },
+  "date": "2026-12-16",
+  "status": "passed",
+  "status_scope": "execution",
+  "paper_reproduced": false,
+  "exit_code": 0,
+  "scope": "对五、七、九比特的八条电路比较前向概率和两个面板的拟合系数。",
+  "result": "两类拟合各检查 171 个公共区间，均不能同时还原图例系数。",
+  "limitations": "图 8e 仍有四点超差，作图电路、取点和权重未确定。",
+  "python": "Python 3.11.15",
+  "dependencies": "Python standard library",
+  "command": [
+    "python3",
+    "-B",
+    "scripts/zen_fits.py",
+    "--output",
+    "replay/zen-fits/metrics.json"
+  ],
+  "test_command": [
+    "python3",
+    "-B",
+    "-m",
+    "unittest",
+    "discover",
+    "-s",
+    "tests",
+    "-p",
+    "test_zen_fits.py"
+  ],
+  "sha256": {
+    "scripts/zen_fits.py": "69155d2e5591ed81130e7a5b76df363ec90caae4d89f99e333f654aa75ddd1be",
+    "tests/test_zen_fits.py": "90926e3c41480d53dcfb441c47ad27fe24961d3ae4dd74b79a2cf31109bd7115",
+    "results/zen-fits-20261216/comparison.csv": "ade172c58e4f9dc71515a293f7131297b19ec1a538268bef62cd47452a263473",
+    "results/zen-fits-20261216/metrics.json": "82dcbe72238f746c4fabf76ac5cc5cd7c33862daac801dd340e0857223c6e169",
+    "results/zen-fits-20261216/protocol.md": "0e7bc1c82e876ceca3687d565cf06a685738b60437abd5e5a8131c546b1789f3",
+    "results/zen-surface-layouts-20261216/metrics.json": "db442e63e27893c9fbe953df4f584e015b5609208d818689659990bb9af1eacc",
+    "results/zen-surface-layouts-20261216/comparison.csv": "4d6146daeae8537fd7b9fcc4258685fdaac3597b208da7e0ade8f47738ddaa85",
+    "results/zen-five-connectivity-20261212/metrics.json": "e5e7357b570ba97ca593589356b5fbbfbb8f541f101ff7ba40cbb5d1d268c176",
+    "results/zen-steane-connectivity-20261213/metrics.json": "609ae4aaa00e5dff476a8b5db8227b40198883e53bf50e262cdc776e7250dbd7",
+    "results/zen-steane-connectivity-20261213/ordering.json": "7b9b2c46dbdc96c1b994df67d65b4835851e8e735521800d285772c4f7523ee9",
+    "references/zen-fig21-steane.json": "a3b0dfc62f6d6c0b6f774e057223d95d87c4b007d6ded882e8b572e41991c0b6"
+  },
+  "source_pdf_sha256": "43a71f37944258c6c3306295472367147dc339f86c97d42825ef13bae41b38b6",
+  "paper_id": "arxiv:2402.17761",
+  "reproduction_guide": "ZEN_FITS_COMPARISON.md"
+}

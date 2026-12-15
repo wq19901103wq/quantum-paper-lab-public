@@ -1,6 +1,6 @@
 # 逐篇实现清单
 
-共 64 篇，471 项运行记录（含本地模拟与分析）；完整复现 4 篇。
+共 64 篇，477 项运行记录（含本地模拟与分析）；完整复现 4 篇。
 
 查跨方向的论文、方法和原文，可打开 [AI × 量子计算逐篇书目](docs/AI_QUANTUM_PAPERS.md)。本表按实现登记统计。
 
@@ -12,9 +12,9 @@
 | --- | ---: | --- |
 | [原子重排](directions/rearrangement/PAPERS.md) | 10 | 75 项运行记录；完整复现 0 篇 |
 | [成像、光镊生成与读出](directions/imaging-readout/PAPERS.md) | 7 | 44 项运行记录；完整复现 0 篇 |
-| [实验控制与自动优化](directions/control/PAPERS.md) | 28 | 189 项运行记录；完整复现 1 篇 |
-| [纠错与神经解码](directions/qec/PAPERS.md) | 17 | 151 项运行记录；完整复现 3 篇 |
-| [编译与调度](directions/compilation/PAPERS.md) | 2 | 12 项运行记录；完整复现 0 篇 |
+| [实验控制与自动优化](directions/control/PAPERS.md) | 28 | 190 项运行记录；完整复现 1 篇 |
+| [纠错与神经解码](directions/qec/PAPERS.md) | 17 | 155 项运行记录；完整复现 3 篇 |
+| [编译与调度](directions/compilation/PAPERS.md) | 2 | 13 项运行记录；完整复现 0 篇 |
 
 状态分布：
 
@@ -498,3 +498,9 @@
 - [光子阻塞图 6 的时间校准与曲线差异](directions/control/results/birnbaum-timing-20261216/metrics.json)：首次上穿 1 仍为 79.993 ns。即使允许横向半笔宽，最小所需纵向容差约 0.007176，原定为 0.003009。 限制：时间校准不能解释全部差异，结论限于离散仿真的线性插值。
 - [鲁棒量子门图 5、6 的自适应积分](directions/control/results/robust-dopri-20261216/metrics.json)：图 5 的四个系数各命中 187/187 点，图 6 不保真度仍为 59/179。等权平均为 1.33493×10⁻⁵，原文约 10⁻⁵。 限制：更换积分方法没有改变任何逐点判定，原始控制值及训练条件仍不全。
 - [GraphQEC 表 1 的码距 5、图 S1 的匹配基线与四项阈值](directions/qec/results/graphqec-d5-20261216/metrics.json)：码距 5 三项均与表 1 相容，图 S1 的匹配基线 69/70 点通过。用作者旧版拟合重算首发计数，两个颜色码阈值达到印刷精度。 限制：匹配基线在码距 7 有一点超差，独立仿真阈值未达印刷精度。BB 两项阈值从首发计数也未能还原，未重训模型。
+- [Lahiri 表 I 的环面平移与逻辑标签](directions/qec/results/lahiri-normalizer-20261216/metrics.json)：384 种群自同构下，原串与目标的轨道秩始终为 6 和 4，无法相互变换。 限制：未确定作者十二对有序逻辑算符，目标标签仍相差 5 位。
+- [Zhang 图 19 的两轴增益](directions/control/results/zhang-axes-20261216/metrics.json)：单位增益下四组分别通过 2、8、8、9 点。四组都不存在覆盖全部 14 点的非负增益对。 限制：同一对噪声用于两轴，未取得各轴独立的噪声和校准。
+- [RLIonS 表 II 的五项联合重放](directions/compilation/results/rlions-joint-20261216/metrics.json)：0.1 秒档的五项期望均超差。两万次整行重放中没有一行同时达标，联合尾概率为 7.67%。 限制：不能据此排除重排随机性，原始选取与训练条件仍不确定。
+- [Zen 图 21 的有限区间拟合](directions/qec/results/zen-fits-20261216/metrics.json)：两类拟合各检查 171 个公共区间，均不能同时还原图例系数。 限制：图 8e 仍有四点超差，作图电路、取点和权重未确定。
+- [MEK 图 8b 的实际筛选与图 4 的接受率](directions/qec/results/mek-postselection-20261216/metrics.json)：理想输入时图 4 接受率为 1，图 8b 第三幅为 0.25。其余三幅的十输入枚举与正文公式最大差 1.89×10⁻¹⁵。 限制：第三幅在实际筛选下仍不等价，表 I 的成本差异也保留。
+- [BDSW 图 18 的逻辑列与相干恢复](directions/qec/results/bdsw-logical-20261216/metrics.json)：16 个非零分支保留相同的逻辑 X，纠缠保真度为 0。补一次固定 X 后，信道与相干检查误差小于 10⁻¹²。 限制：补充纠正不能消除固定标签下的 0.25 振幅差，原矩阵的两处偏差仍在。

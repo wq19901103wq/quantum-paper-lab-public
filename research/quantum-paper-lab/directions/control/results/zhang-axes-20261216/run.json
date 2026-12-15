@@ -1,0 +1,49 @@
+{
+  "experiment": {
+    "id": "control-zhang-axes",
+    "direction": "control",
+    "script": "scripts/zhang_axes.py",
+    "environment": ".deps/bk98"
+  },
+  "date": "2026-12-16",
+  "status": "passed",
+  "status_scope": "execution",
+  "paper_reproduced": false,
+  "exit_code": 0,
+  "scope": "在真空输入及图 10 读数固定时，检验两个正交轴取不同增益能否解释全部 14 点。",
+  "result": "单位增益下四组分别通过 2、8、8、9 点。四组都不存在覆盖全部 14 点的非负增益对。",
+  "limitations": "同一对噪声用于两轴，未取得各轴独立的噪声和校准。",
+  "python": "Python 3.11.15",
+  "dependencies": "Python standard library",
+  "command": [
+    "python3",
+    "-B",
+    "scripts/zhang_axes.py",
+    "--output",
+    "replay/zhang-axes/metrics.json"
+  ],
+  "test_command": [
+    "python3",
+    "-B",
+    "-m",
+    "unittest",
+    "discover",
+    "-s",
+    "tests",
+    "-p",
+    "test_zhang_axes.py"
+  ],
+  "sha256": {
+    "scripts/zhang_axes.py": "28a03b60bb7aec195821cac4722343da2f2962bd29a97e47ab8e8d3d95b764c3",
+    "tests/test_zhang_axes.py": "107f22b1753137f497c8ad5f7c23e6366e6cbce9fe27de1166ea4a44f3e72e01",
+    "results/zhang-axes-20261216/comparison.csv": "d4e5f3ba29e09db4ef5a5c5738e00adab59a1d934e39419647e5c69facbb7133",
+    "results/zhang-axes-20261216/metrics.json": "3202f8c56677993db7edbc730897c7d8e403e801d0010490ab96f36e7883cde7",
+    "results/zhang-axes-20261216/protocol.md": "7a57eb8f8178b769f52edf0178af380463a036b76b9f5c3676e9355453a35672",
+    "scripts/zhang_gain.py": "008ac828a18a216ccc3d565a5717b47e15751b2aaad522731c9409d37833ffb5",
+    "scripts/zhang_joint.py": "c691bbf63d8e8656bc7458bae89aee365c30dd03a9a2648010e3f9f4c4b53069",
+    "scripts/zhang_teleport.py": "0cceade1a18d72a356044d47e617698ba315ec5976f1d5bdc46255753fb80b4b",
+    "results/zhang-pump-20261214/vertices.csv": "574b16c18784cfd0ef5325ece025e61a0d9f993134275256213a13a99800f3df"
+  },
+  "paper_id": "doi:10.1103/PhysRevA.67.033802",
+  "reproduction_guide": "ZHANG_AXES_COMPARISON.md"
+}

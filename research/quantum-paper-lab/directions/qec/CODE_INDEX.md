@@ -1344,6 +1344,46 @@ BDSW pp. 10-11, 16, 19-20, 42. Eq. (48) is a bound, not a rate target.
 
 
 
+## [bdsw_logical.py](scripts/bdsw_logical.py)
+
+Fixed printed BDSW inputs through Fig18; standard library only.
+
+### `bob(v)`
+
+
+
+### `matrix(columns, s)`
+
+
+
+### `distance(a, b)`
+
+
+
+### `pack(a)`
+
+
+
+### `channel_error(ks)`
+
+
+
+### `fe(ks)`
+
+
+
+### `branches()`
+
+
+
+### `evaluate()`
+
+
+
+### `run(output)`
+
+
+
 ## [bdsw_minimize.py](scripts/bdsw_minimize.py)
 
 Numerical minimization for BDSW (quant-ph/9604024v2) p. 16, W_{5/8}.
@@ -5832,6 +5872,30 @@ Target-independent ordered CSS quotient bases; Python 3.11 standard library.
 
 
 
+## [lahiri_normalizer.py](scripts/lahiri_normalizer.py)
+
+Exact gross-code torus-normalizer obstruction; Python standard library.
+
+### `image(a, b, c_, d, i, j)`
+
+
+
+### `automorphisms()`
+
+Homomorphism iff 6*c=0 mod12; injectivity is tested on all 72 elements.
+
+### `orbit(matrices, v)`
+
+
+
+### `evaluate()`
+
+
+
+### `main(argv=None)`
+
+
+
 ## [lahiri_rm_hadamard.py](scripts/lahiri_rm_hadamard.py)
 
 Replay Lahiri and Marquardt v2 Fig. 6, the two-ancilla Reed–Muller Hadamard.
@@ -6432,6 +6496,42 @@ Exact vs leading error maps against the archived Fig. 5/6 values.
 ### `leading_witnesses()`
 
 Leading coefficient of u_A and u_B from the exact polynomials.
+
+### `main()`
+
+
+
+## [mek_postselection.py](scripts/mek_postselection.py)
+
+MEK actual encoded inputs, joint postselection, exact error enumeration.
+
+### `gate(state, matrix, target, control=None)`
+
+
+
+### `run_block(label, error=0)`
+
+
+
+### `run_block.ch(target, bit)`
+
+
+
+### `evaluate(sums, n, p)`
+
+
+
+### `enumerate_block(label, n)`
+
+
+
+### `polynomial(coeffs, p)`
+
+
+
+### `build()`
+
+
 
 ### `main()`
 
@@ -9931,6 +10031,42 @@ Allowed fraction of high-order failures retained, with acceptance fixed.
 
 
 ### `main()`
+
+
+
+## [zen_fits.py](scripts/zen_fits.py)
+
+Offline finite-window fits of Zen Fig.21; Python 3.11 standard library.
+
+### `load(path)`
+
+
+
+### `forward(a, b, p)`
+
+Positive Bernstein-form path weights, not ordinary power coefficients.
+
+### `forward.mass(weights)`
+
+
+
+### `fit(points, rule)`
+
+
+
+### `compatible(value, target, tolerance)`
+
+
+
+### `inputs()`
+
+
+
+### `run()`
+
+
+
+### `main(output)`
 
 
 

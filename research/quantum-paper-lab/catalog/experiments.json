@@ -2707,6 +2707,48 @@
       "environment": "../control/.deps/bk98",
       "script": "scripts/graphqec_d5.py",
       "scope": "固定完整空闲噪声和首发权重，复现码距 5 的三种解码结果，检查图 S1 的匹配基线与式 S15。"
+    },
+    {
+      "id": "qec-lahiri-normalizer",
+      "direction": "qec",
+      "environment": "../control/.deps/bk98",
+      "script": "scripts/lahiri_normalizer.py",
+      "scope": "允许替换两条平移生成元，检查原翻转和目标标签是否存在可逆换基。"
+    },
+    {
+      "id": "control-zhang-axes",
+      "direction": "control",
+      "environment": ".deps/bk98",
+      "script": "scripts/zhang_axes.py",
+      "scope": "在真空输入及图 10 读数固定时，检验两个正交轴取不同增益能否解释全部 14 点。"
+    },
+    {
+      "id": "compilation-rlions-joint",
+      "direction": "compilation",
+      "environment": "../control/.deps/bk98",
+      "script": "scripts/rlions_joint.py",
+      "scope": "按作者归档中每题的离散分布重排，保留四档差距份额和平均步数之间的相关性。"
+    },
+    {
+      "id": "qec-zen-fits",
+      "direction": "qec",
+      "environment": "../control/.deps/bk98",
+      "script": "scripts/zen_fits.py",
+      "scope": "对五、七、九比特的八条电路比较前向概率和两个面板的拟合系数。"
+    },
+    {
+      "id": "qec-mek-postselection",
+      "direction": "qec",
+      "environment": "../control/.deps/bk98",
+      "script": "scripts/mek_postselection.py",
+      "scope": "把图 8b 的四个电路分别放回实际编码、投影和解码步骤。"
+    },
+    {
+      "id": "qec-bdsw-logical",
+      "direction": "qec",
+      "environment": "../control/.deps/bk98",
+      "script": "scripts/bdsw_logical.py",
+      "scope": "把式 (91)、(92) 的印刷码字作为输入，模拟无错和单错后的全部测量与恢复分支。"
     }
   ]
 }

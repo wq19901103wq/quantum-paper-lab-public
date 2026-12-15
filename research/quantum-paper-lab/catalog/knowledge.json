@@ -6006,6 +6006,74 @@
       "topic_ids": [
         "neural-decoding"
       ]
+    },
+    {
+      "id": "lahiri-normalizer-comparison",
+      "path": "directions/qec/LAHIRI_NORMALIZER_COMPARISON.md",
+      "title": "Lahiri 表 I 的环面平移与逻辑标签",
+      "category": "implementation",
+      "summary": "允许替换两条平移生成元，检查原翻转和目标标签是否存在可逆换基。",
+      "topic_ids": [
+        "noise-qec",
+        "compilation",
+        "reproduction-methods"
+      ]
+    },
+    {
+      "id": "zhang-axes-comparison",
+      "path": "directions/control/ZHANG_AXES_COMPARISON.md",
+      "title": "Zhang 图 19 的两轴增益",
+      "category": "implementation",
+      "summary": "在真空输入及图 10 读数固定时，检验两个正交轴取不同增益能否解释全部 14 点。",
+      "topic_ids": [
+        "kimble-lab",
+        "quantum-networks",
+        "reproduction-methods"
+      ]
+    },
+    {
+      "id": "rlions-joint-comparison",
+      "path": "directions/compilation/RLIONS_JOINT_COMPARISON.md",
+      "title": "RLIonS 表 II 的五项联合重放",
+      "category": "implementation",
+      "summary": "按作者归档中每题的离散分布重排，保留四档差距份额和平均步数之间的相关性。",
+      "topic_ids": [
+        "compilation"
+      ]
+    },
+    {
+      "id": "zen-fits-comparison",
+      "path": "directions/qec/ZEN_FITS_COMPARISON.md",
+      "title": "Zen 图 21 的有限区间拟合",
+      "category": "implementation",
+      "summary": "对五、七、九比特的八条电路比较前向概率和两个面板的拟合系数。",
+      "topic_ids": [
+        "noise-qec",
+        "compilation",
+        "reproduction-methods"
+      ]
+    },
+    {
+      "id": "mek-postselection-comparison",
+      "path": "directions/qec/MEK_POSTSELECTION_COMPARISON.md",
+      "title": "MEK 图 8b 的实际筛选与图 4 的接受率",
+      "category": "implementation",
+      "summary": "把图 8b 的四个电路分别放回实际编码、投影和解码步骤。",
+      "topic_ids": [
+        "noise-qec",
+        "reproduction-methods"
+      ]
+    },
+    {
+      "id": "bdsw-logical-comparison",
+      "path": "directions/qec/BDSW_LOGICAL_COMPARISON.md",
+      "title": "BDSW 图 18 的逻辑列与相干恢复",
+      "category": "implementation",
+      "summary": "把式 (91)、(92) 的印刷码字作为输入，模拟无错和单错后的全部测量与恢复分支。",
+      "topic_ids": [
+        "noise-qec",
+        "reproduction-methods"
+      ]
     }
   ],
   "search_goal_groups": [
@@ -9866,7 +9934,11 @@
         "cat-concatenated-comparison",
         "dejmps-finite-comparison",
         "sivak-cutoff-comparison",
-        "lahiri-commutant-comparison"
+        "lahiri-commutant-comparison",
+        "lahiri-normalizer-comparison",
+        "zen-fits-comparison",
+        "mek-postselection-comparison",
+        "bdsw-logical-comparison"
       ],
       "relations": [
         {
@@ -10398,6 +10470,26 @@
           "catalog": "runs",
           "id": "qec-lahiri-commutant",
           "reason": "按原文 30 位翻转和标准逻辑基求解保持平移作用的全部换基。"
+        },
+        {
+          "catalog": "runs",
+          "id": "qec-lahiri-normalizer",
+          "reason": "允许替换两条平移生成元，检查原翻转和目标标签是否存在可逆换基。"
+        },
+        {
+          "catalog": "runs",
+          "id": "qec-zen-fits",
+          "reason": "对五、七、九比特的八条电路比较前向概率和两个面板的拟合系数。"
+        },
+        {
+          "catalog": "runs",
+          "id": "qec-mek-postselection",
+          "reason": "把图 8b 的四个电路分别放回实际编码、投影和解码步骤。"
+        },
+        {
+          "catalog": "runs",
+          "id": "qec-bdsw-logical",
+          "reason": "把式 (91)、(92) 的印刷码字作为输入，模拟无错和单错后的全部测量与恢复分支。"
         }
       ]
     },
@@ -11171,7 +11263,10 @@
         "rlions-source-comparison",
         "zen-surface-layouts-comparison",
         "rlions-ranks-comparison",
-        "lahiri-commutant-comparison"
+        "lahiri-commutant-comparison",
+        "lahiri-normalizer-comparison",
+        "rlions-joint-comparison",
+        "zen-fits-comparison"
       ],
       "relations": [
         {
@@ -11303,6 +11398,21 @@
           "catalog": "runs",
           "id": "qec-lahiri-commutant",
           "reason": "按原文 30 位翻转和标准逻辑基求解保持平移作用的全部换基。"
+        },
+        {
+          "catalog": "runs",
+          "id": "qec-lahiri-normalizer",
+          "reason": "允许替换两条平移生成元，检查原翻转和目标标签是否存在可逆换基。"
+        },
+        {
+          "catalog": "runs",
+          "id": "compilation-rlions-joint",
+          "reason": "按作者归档中每题的离散分布重排，保留四档差距份额和平均步数之间的相关性。"
+        },
+        {
+          "catalog": "runs",
+          "id": "qec-zen-fits",
+          "reason": "对五、七、九比特的八条电路比较前向概率和两个面板的拟合系数。"
         }
       ]
     },
@@ -11967,7 +12077,12 @@
         "cpf-linewidth-comparison",
         "qnd-rotation-comparison",
         "broadband-window-comparison",
-        "birnbaum-timing-comparison"
+        "birnbaum-timing-comparison",
+        "lahiri-normalizer-comparison",
+        "zhang-axes-comparison",
+        "zen-fits-comparison",
+        "mek-postselection-comparison",
+        "bdsw-logical-comparison"
       ],
       "relations": [
         {
@@ -13114,6 +13229,31 @@
           "catalog": "runs",
           "id": "control-birnbaum-timing",
           "reason": "在 501 点计算折线上保留不相连的时间区间，检查公共平移和正时间尺度。"
+        },
+        {
+          "catalog": "runs",
+          "id": "qec-lahiri-normalizer",
+          "reason": "允许替换两条平移生成元，检查原翻转和目标标签是否存在可逆换基。"
+        },
+        {
+          "catalog": "runs",
+          "id": "control-zhang-axes",
+          "reason": "在真空输入及图 10 读数固定时，检验两个正交轴取不同增益能否解释全部 14 点。"
+        },
+        {
+          "catalog": "runs",
+          "id": "qec-zen-fits",
+          "reason": "对五、七、九比特的八条电路比较前向概率和两个面板的拟合系数。"
+        },
+        {
+          "catalog": "runs",
+          "id": "qec-mek-postselection",
+          "reason": "把图 8b 的四个电路分别放回实际编码、投影和解码步骤。"
+        },
+        {
+          "catalog": "runs",
+          "id": "qec-bdsw-logical",
+          "reason": "把式 (91)、(92) 的印刷码字作为输入，模拟无错和单错后的全部测量与恢复分支。"
         }
       ]
     },
@@ -13739,7 +13879,8 @@
         "cpf-linewidth-comparison",
         "qnd-rotation-comparison",
         "broadband-window-comparison",
-        "birnbaum-timing-comparison"
+        "birnbaum-timing-comparison",
+        "zhang-axes-comparison"
       ],
       "relations": [
         {
@@ -15853,6 +15994,11 @@
           "catalog": "runs",
           "id": "control-birnbaum-timing",
           "reason": "在 501 点计算折线上保留不相连的时间区间，检查公共平移和正时间尺度。"
+        },
+        {
+          "catalog": "runs",
+          "id": "control-zhang-axes",
+          "reason": "在真空输入及图 10 读数固定时，检验两个正交轴取不同增益能否解释全部 14 点。"
         }
       ]
     },
@@ -16192,7 +16338,8 @@
         "broadband-modes-comparison",
         "duan-split-comparison",
         "cpf-linewidth-comparison",
-        "broadband-window-comparison"
+        "broadband-window-comparison",
+        "zhang-axes-comparison"
       ],
       "relations": [
         {
@@ -16664,6 +16811,11 @@
           "catalog": "runs",
           "id": "control-broadband-window",
           "reason": "计算矩形窗下噪声谱的投影和模式间相关，与无限窗结果和十项正文带宽比较。"
+        },
+        {
+          "catalog": "runs",
+          "id": "control-zhang-axes",
+          "reason": "在真空输入及图 10 读数固定时，检验两个正交轴取不同增益能否解释全部 14 点。"
         }
       ]
     },
@@ -22564,7 +22716,8 @@
         "zhang-coupled-comparison",
         "zhang-intervals-comparison",
         "zhang-calibration-comparison",
-        "zhang-gain-comparison"
+        "zhang-gain-comparison",
+        "zhang-axes-comparison"
       ],
       "related_source_ids": [
         "kimble-author-feed"
@@ -28723,7 +28876,8 @@
         "lahiri-rowspace-comparison",
         "lahiri-logical-comparison",
         "lahiri-standard-comparison",
-        "lahiri-commutant-comparison"
+        "lahiri-commutant-comparison",
+        "lahiri-normalizer-comparison"
       ],
       "version": "arXiv:2611.18504v2",
       "reading_level": "selected-sections",
@@ -29907,7 +30061,8 @@
         "zen-shor-comparison",
         "zen-layouts-comparison",
         "zen-concatenation-comparison",
-        "zen-surface-layouts-comparison"
+        "zen-surface-layouts-comparison",
+        "zen-fits-comparison"
       ],
       "title": "Quantum Circuit Discovery for Fault-Tolerant Logical State Preparation with Reinforcement Learning",
       "authors": [
@@ -30364,7 +30519,8 @@
         "mek-truncation-comparison",
         "mek-rounds-comparison",
         "mek-blocks-comparison",
-        "mek-identities-comparison"
+        "mek-identities-comparison",
+        "mek-postselection-comparison"
       ],
       "version": "arXiv:1204.4221v1，2012-04-18",
       "reading_level": "selected-sections",
@@ -30398,7 +30554,8 @@
         "bdsw-recovery-comparison",
         "bdsw-coherent-comparison",
         "bdsw-sharing-comparison",
-        "bdsw-frames-comparison"
+        "bdsw-frames-comparison",
+        "bdsw-logical-comparison"
       ],
       "version": "arXiv:quant-ph/9604024v2，1996-08-08",
       "reading_level": "selected-sections",

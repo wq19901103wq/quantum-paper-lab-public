@@ -1,0 +1,50 @@
+{
+  "experiment": {
+    "id": "qec-mek-postselection",
+    "direction": "qec",
+    "script": "scripts/mek_postselection.py",
+    "environment": "../control/.deps/bk98"
+  },
+  "date": "2026-12-16",
+  "status": "passed",
+  "status_scope": "execution",
+  "paper_reproduced": false,
+  "exit_code": 0,
+  "scope": "把图 8b 的四个电路分别放回实际编码、投影和解码步骤。",
+  "result": "理想输入时图 4 接受率为 1，图 8b 第三幅为 0.25。其余三幅的十输入枚举与正文公式最大差 1.89×10⁻¹⁵。",
+  "limitations": "第三幅在实际筛选下仍不等价，表 I 的成本差异也保留。",
+  "python": "Python 3.11.15",
+  "dependencies": "Python standard library",
+  "command": [
+    "python3",
+    "-B",
+    "scripts/mek_postselection.py",
+    "--output",
+    "replay/mek-postselection/metrics.json"
+  ],
+  "test_command": [
+    "python3",
+    "-B",
+    "-m",
+    "unittest",
+    "discover",
+    "-s",
+    "tests",
+    "-p",
+    "test_mek_postselection.py"
+  ],
+  "sha256": {
+    "scripts/mek_postselection.py": "600d1c985c10dcac0709e8673d867ea0c1df84001d802ad4647892c0e826a14c",
+    "tests/test_mek_postselection.py": "ba99aa667b14fc6ae65bb69d3210d2e7453c6907eb91bba39507b717c8dda511",
+    "results/mek-postselection-20261216/comparison.csv": "b5d825a4c8914e333876a061c63bdb1cf786be1dc63c4f09805d4407cd92f655",
+    "results/mek-postselection-20261216/metrics.json": "8ed663ffdbe76cccec34f0db5977da8f32961974ecdb69b55ef8a6b61d25fed5",
+    "results/mek-postselection-20261216/protocol.md": "eb3c3c4958cad5f5f97a8391392c14423d71ac75c5b504102cd0e3419a3b2437",
+    "scripts/mek_identities.py": "27abbcbafd529dbf96b66e4f5fc620cd56662c11c0f8f3baca95b7a006a57a4e",
+    "scripts/mek_compare.py": "bbccfc4acafc1db7a7ebc34bc7798d1355548f71d3742eb553583910bd3dc6cd",
+    "scripts/bravyi_haah.py": "cbf869080f8fdb57183c91fc74de37131c3cd80e90b905baa2cf194161f57ae6",
+    "results/mek-20261214/metrics.json": "67cbeaaed808439c6918f8e5b32f38f94ce0ad4bc6068f743e4186c1428b83db"
+  },
+  "source_pdf_sha256": "99971a54c0ca10e8865507cc5fdd93a0729c05f4c370f4f22635c326ada26956",
+  "paper_id": "arxiv:1204.4221",
+  "reproduction_guide": "MEK_POSTSELECTION_COMPARISON.md"
+}

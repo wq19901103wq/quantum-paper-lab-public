@@ -1,0 +1,117 @@
+{
+  "scope": "archived-data whole-row reanalysis, not training",
+  "paper_reproduced": false,
+  "source_metadata": {
+    "upstream_commit": "0ff54cb1252b3fda1a7024ac42c8ca355c486d01",
+    "sat_sha256": "011ae62431df1e8b9c42f3430ab447b1c83f84aaa9d0609b712219cb567a32c1",
+    "data_sha256": "961fd5233acdcd3b4ba3e57d09fd02ed1ea9485adbeb96e8ada7ed8751eb19a3",
+    "data_sha256_matches_prior": true,
+    "total_rows": 778389,
+    "python": "3.11.15"
+  },
+  "trials": 20000,
+  "seed": 20261216,
+  "problems": 100,
+  "repeats_per_problem": 50,
+  "events_per_row": 5000,
+  "comparison": [
+    {
+      "metric": "gap_0_percent",
+      "paper": 47.24,
+      "actual": 47.228866015882296,
+      "delta": -0.011133984117705609,
+      "tolerance": 0.005,
+      "within": false
+    },
+    {
+      "metric": "gap_1_percent",
+      "paper": 36.28,
+      "actual": 36.243923694786844,
+      "delta": -0.03607630521315741,
+      "tolerance": 0.005,
+      "within": false
+    },
+    {
+      "metric": "gap_2_percent",
+      "paper": 14.66,
+      "actual": 14.321672918181656,
+      "delta": -0.3383270818183437,
+      "tolerance": 0.005,
+      "within": false
+    },
+    {
+      "metric": "gap_gt2_percent",
+      "paper": 1.82,
+      "actual": 2.205537371149221,
+      "delta": 0.38553737114922115,
+      "tolerance": 0.005,
+      "within": false
+    },
+    {
+      "metric": "average_gap_steps",
+      "paper": 0.71,
+      "actual": 0.7150428185804496,
+      "delta": 0.005042818580449637,
+      "tolerance": 0.005,
+      "within": false
+    }
+  ],
+  "matched": 0,
+  "mean_reduced_counts_and_gap_sum": [
+    2361.4433007941147,
+    1812.1961847393422,
+    716.0836459090829,
+    3575.214092902248
+  ],
+  "covariance_reduced": [
+    [
+      39.80159438599282,
+      -36.68782780556021,
+      -1.7013245016550516,
+      -44.32867063705413
+    ],
+    [
+      -36.68782780556021,
+      111.06280698719031,
+      -73.36309886285244,
+      -38.699514876770806
+    ],
+    [
+      -1.7013245016550516,
+      -73.36309886285244,
+      121.6048298080376,
+      30.219468493178173
+    ],
+    [
+      -44.32867063705413,
+      -38.699514876770806,
+      30.219468493178173,
+      180.1950179041986
+    ]
+  ],
+  "joint": {
+    "statistic": "reduced Mahalanobis squared; no chi-square calibration",
+    "paper_center_distance": 462.73844344358906,
+    "tolerance_min_distance": 7.629422165825105,
+    "minimizing_gap_sum": 3553,
+    "tail_hits": 1534,
+    "probability": 0.0767,
+    "wilson95": [
+      0.07309265139211343,
+      0.08046992633298475
+    ],
+    "hoeffding95_absolute_error": 0.009603227913199208,
+    "reject_randomness_only_at_005": false
+  },
+  "simultaneous_match": {
+    "hits": 0,
+    "probability": 0.0,
+    "wilson95": [
+      0,
+      0.00019203605610462553
+    ],
+    "zero_hits_one_sided95_upper": 0.000149775396222962
+  },
+  "source": "results/rlions-short-20261215/metrics.json",
+  "source_sha256": "e7daee09c78f3ad57e6cb1233bcf62ac18e6fa4cb7b54d767e136c594817fe35"
+}

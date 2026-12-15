@@ -1,0 +1,47 @@
+{
+  "experiment": {
+    "id": "compilation-rlions-joint",
+    "direction": "compilation",
+    "script": "scripts/rlions_joint.py",
+    "environment": "../control/.deps/bk98"
+  },
+  "date": "2026-12-16",
+  "status": "passed",
+  "status_scope": "execution",
+  "paper_reproduced": false,
+  "exit_code": 0,
+  "scope": "按作者归档中每题的离散分布重排，保留四档差距份额和平均步数之间的相关性。",
+  "result": "0.1 秒档的五项期望均超差。两万次整行重放中没有一行同时达标，联合尾概率为 7.67%。",
+  "limitations": "不能据此排除重排随机性，原始选取与训练条件仍不确定。",
+  "python": "Python 3.11.15",
+  "dependencies": "Python standard library",
+  "command": [
+    "python3",
+    "-B",
+    "scripts/rlions_joint.py",
+    "--output",
+    "replay/rlions-joint/metrics.json"
+  ],
+  "test_command": [
+    "python3",
+    "-B",
+    "-m",
+    "unittest",
+    "discover",
+    "-s",
+    "tests",
+    "-p",
+    "test_rlions_joint.py"
+  ],
+  "sha256": {
+    "scripts/rlions_joint.py": "156fa363b66b7188ed62c13b0f275f558ccf509496e65d71c793f46584ae433d",
+    "tests/test_rlions_joint.py": "7ad0e7beb7cc9e5df28a1831bf8e90de9c1fd9de260c92a2783aca8eced225b7",
+    "results/rlions-joint-20261216/comparison.csv": "98536a07e156bb0ad76f80f3383b3d626deb23d97428adc7647daa6e4c8304e0",
+    "results/rlions-joint-20261216/metrics.json": "7790dc76ad84747a956003c5f8f4a5e40c89f9544b473e9b6ea698c5d1c61ba2",
+    "results/rlions-joint-20261216/protocol.md": "d138a7dc17f2b39ca79762368028d64de500cb0dab5e98a323ea409a29b8aa28",
+    "results/rlions-short-20261215/metrics.json": "e7daee09c78f3ad57e6cb1233bcf62ac18e6fa4cb7b54d767e136c594817fe35"
+  },
+  "source_pdf_sha256": "fd6d8aa0a0396743b2abfd062d4c4fb64eb58d55e905eab03a95742afda00201",
+  "paper_id": "doi:10.1103/b7ck-8wh4",
+  "reproduction_guide": "RLIONS_JOINT_COMPARISON.md"
+}

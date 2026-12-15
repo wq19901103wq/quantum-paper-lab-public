@@ -14,7 +14,7 @@
 
 五个方向共登记 [64 篇论文](research/quantum-paper-lab/PAPERS.md)，**36 篇有仿真复现成果，其中 4 篇整篇达标、32 篇部分复现**。整篇达标要求模型、方法、基线、训练预算和结果选取规则与原文一致。部分复现按论文去重，下表的 31 篇加上单列的 [Sivak 等的图 5c](#图-5c-的规模效应)，每篇只算一次。公开实验数据的离线重算另列。
 
-按运行进度统计，58 篇已有运行记录，包含整篇达标的 4 篇、运行了参考实现的 33 篇、跑通部分作者工程的 16 篇和跑通配套基线的 5 篇。其余 4 篇还缺实现条件，2 篇是背景或综述。可查阅 [471 条运行记录](research/quantum-paper-lab/catalog/runs.json)、[复算示例](research/quantum-paper-lab/docs/REPRODUCTION_DIAGNOSIS.md)和[外部依赖说明](SYNC_SCOPE.md)。
+按运行进度统计，58 篇已有运行记录，包含整篇达标的 4 篇、运行了参考实现的 33 篇、跑通部分作者工程的 16 篇和跑通配套基线的 5 篇。其余 4 篇还缺实现条件，2 篇是背景或综述。可查阅 [477 条运行记录](research/quantum-paper-lab/catalog/runs.json)、[复算示例](research/quantum-paper-lab/docs/REPRODUCTION_DIAGNOSIS.md)和[外部依赖说明](SYNC_SCOPE.md)。
 
 ### 整篇仿真达标
 
@@ -79,6 +79,15 @@
 - **[144 比特 gross 码](research/quantum-paper-lab/directions/qec/LAHIRI_GROSS_COMPARISON.md)** 按附录给出的物理态制备，电路深度为 15，共 828 个双比特门。一至六阶均未出现未报警且超过纠错容限的故障。作者的逻辑位编号仍待确认。
 
 </details>
+
+### 按原文逐项核对仍有差距的结果
+
+- [Lahiri 表 I 的环面平移与逻辑标签](research/quantum-paper-lab/directions/qec/LAHIRI_NORMALIZER_COMPARISON.md)384 种群自同构下，原串与目标的轨道秩始终为 6 和 4，无法相互变换。
+- [Zhang 图 19 的两轴增益](research/quantum-paper-lab/directions/control/ZHANG_AXES_COMPARISON.md)单位增益下四组分别通过 2、8、8、9 点。四组都不存在覆盖全部 14 点的非负增益对。
+- [RLIonS 表 II 的五项联合重放](research/quantum-paper-lab/directions/compilation/RLIONS_JOINT_COMPARISON.md)0.1 秒档的五项期望均超差。两万次整行重放中没有一行同时达标，联合尾概率为 7.67%。
+- [Zen 图 21 的有限区间拟合](research/quantum-paper-lab/directions/qec/ZEN_FITS_COMPARISON.md)两类拟合各检查 171 个公共区间，均不能同时还原图例系数。
+- [MEK 图 8b 的实际筛选与图 4 的接受率](research/quantum-paper-lab/directions/qec/MEK_POSTSELECTION_COMPARISON.md)理想输入时图 4 接受率为 1，图 8b 第三幅为 0.25。其余三幅的十输入枚举与正文公式最大差 1.89×10⁻¹⁵。
+- [BDSW 图 18 的逻辑列与相干恢复](research/quantum-paper-lab/directions/qec/BDSW_LOGICAL_COMPARISON.md)16 个非零分支保留相同的逻辑 X，纠缠保真度为 0。补一次固定 X 后，信道与相干检查误差小于 10⁻¹²。
 
 ### GraphQEC 表 1 的码距 5 和图 S1 匹配基线
 

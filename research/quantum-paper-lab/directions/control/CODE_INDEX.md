@@ -11121,6 +11121,34 @@ Upper bound of (||D||-k||P||)/S on a whole closed box.
 
 
 
+## [zhang_axes.py](scripts/zhang_axes.py)
+
+Fig19: shared unequal quadrature gains, vacuum input; stdlib only.
+
+### `two_axis(s, a, optics, gx, gp)`
+
+
+
+### `span(c, lo, hi)`
+
+
+
+### `prepare(recs, bob, xi)`
+
+
+
+### `exclude(points, limit=LIMIT)`
+
+
+
+### `calculate()`
+
+
+
+### `main()`
+
+
+
 ## [zhang_calibration.py](scripts/zhang_calibration.py)
 
 Fig.19: common Fig.10 y-calibration factor; exact (q,c) LP + analytic t bound.

@@ -1,0 +1,49 @@
+{
+  "experiment": {
+    "id": "qec-lahiri-normalizer",
+    "direction": "qec",
+    "script": "scripts/lahiri_normalizer.py",
+    "environment": "../control/.deps/bk98"
+  },
+  "date": "2026-12-16",
+  "status": "passed",
+  "status_scope": "execution",
+  "paper_reproduced": false,
+  "exit_code": 0,
+  "scope": "允许替换两条平移生成元，检查原翻转和目标标签是否存在可逆换基。",
+  "result": "384 种群自同构下，原串与目标的轨道秩始终为 6 和 4，无法相互变换。",
+  "limitations": "未确定作者十二对有序逻辑算符，目标标签仍相差 5 位。",
+  "python": "Python 3.11.15",
+  "dependencies": "Python standard library",
+  "command": [
+    "python3",
+    "-B",
+    "scripts/lahiri_normalizer.py",
+    "--output",
+    "replay/lahiri-normalizer/metrics.json"
+  ],
+  "test_command": [
+    "python3",
+    "-B",
+    "-m",
+    "unittest",
+    "discover",
+    "-s",
+    "tests",
+    "-p",
+    "test_lahiri_normalizer.py"
+  ],
+  "sha256": {
+    "scripts/lahiri_normalizer.py": "1468651cb8c4956acfe84c403b84a9f25261bb5d50e2a0c4ca17dfa86db8b38c",
+    "tests/test_lahiri_normalizer.py": "44d983d452606b7d6c9733cfe03bf0f823c8270d8c8601844b1c7e2af8288985",
+    "results/lahiri-normalizer-20261216/comparison.csv": "906198cc125c5ba7f9ee7da32dbccf8f31daed4e5f993d11b4aa022c14f624d0",
+    "results/lahiri-normalizer-20261216/metrics.json": "0ec45cccdba0ca70788d70d4f9459d834a3d711bb3a0a7a80701ca02dfb2ef00",
+    "results/lahiri-normalizer-20261216/protocol.md": "254605552f87882e7ef4f61f71f0cdec9d215aba53cec79502385d36c98297ea",
+    "scripts/lahiri_commutant.py": "f2a737ee125dfd1166a3fe8c6f34d65014362e4ddab8b2aaa26226c7798dbd26",
+    "scripts/lahiri_gross_basis.py": "ec559489e629277a51b793fe9b53151d71e76203cff4e36769979f51933e2e0e",
+    "scripts/lahiri_gross.py": "f96e7ecc55d7ff8572261b273378fb8ce1b3321bc1f4cb5c57a709cbf8c4d045"
+  },
+  "source_pdf_sha256": "34962208931a2ebbb19dffdf721f6fa481af91072aebebbbb192ab97fbead417",
+  "paper_id": "arxiv:2611.18504",
+  "reproduction_guide": "LAHIRI_NORMALIZER_COMPARISON.md"
+}

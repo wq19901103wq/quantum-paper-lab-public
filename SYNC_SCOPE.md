@@ -6,11 +6,12 @@
 
 ## 2026 年 12 月 16 日的收录范围
 
-[五个方向的 64 篇实现登记](research/quantum-paper-lab/PAPERS.md)对应 [471 份指标](research/quantum-paper-lab/catalog/runs.json)。其中 441 项另有运行说明。完成整篇仿真的有 [Bennett 等的纠缠纯化](research/quantum-paper-lab/directions/qec/BBPSSW_DOMAIN_COMPARISON.md)、[Braunstein 等的连续变量传态与贝尔不等式](research/quantum-paper-lab/directions/control/DOMAINS_COMPARISON.md)，以及两篇魔态蒸馏论文 [Bravyi–Kitaev](research/quantum-paper-lab/directions/qec/BRAVYI_KITAEV_COMPARISON.md) 和 [Bravyi–Haah](research/quantum-paper-lab/directions/qec/BRAVYI_HAAH_COMPARISON.md)。其他论文的达标范围见各篇报告，部分图表、基线和作者实验数据的离线分析分别记录。
+[五个方向的 64 篇实现登记](research/quantum-paper-lab/PAPERS.md)对应 [477 份指标](research/quantum-paper-lab/catalog/runs.json)。其中 447 项另有运行说明。完成整篇仿真的有 [Bennett 等的纠缠纯化](research/quantum-paper-lab/directions/qec/BBPSSW_DOMAIN_COMPARISON.md)、[Braunstein 等的连续变量传态与贝尔不等式](research/quantum-paper-lab/directions/control/DOMAINS_COMPARISON.md)，以及两篇魔态蒸馏论文 [Bravyi–Kitaev](research/quantum-paper-lab/directions/qec/BRAVYI_KITAEV_COMPARISON.md) 和 [Bravyi–Haah](research/quantum-paper-lab/directions/qec/BRAVYI_HAAH_COMPARISON.md)。其他论文的达标范围见各篇报告，部分图表、基线和作者实验数据的离线分析分别记录。
 
-- [377 个实验入口](research/quantum-paper-lab/catalog/experiments.json)中有 375 个入口的脚本随库提供。两个 Auctopus 入口从指定上游版本运行。各方向的依赖、许可和来源见相应目录的 README 和 THIRD_PARTY。
+- [383 个实验入口](research/quantum-paper-lab/catalog/experiments.json)中有 381 个入口的脚本随库提供。两个 Auctopus 入口从指定上游版本运行。各方向的依赖、许可和来源见相应目录的 README 和 THIRD_PARTY。
 - [全尺寸重算](research/quantum-paper-lab/directions/imaging-readout/DETECTION_REPLAY_COMPARISON.md)附 1,440 帧种子和哈希、逐曝光统计、六种参数的逐帧错分数。离线复核用 NumPy 和 SciPy。重新生成图像需要固定版本的上游模拟器、相机配置、FFTW3 和 scikit-image，平台变化可能导致哈希不同。
 - [宽带传态](research/quantum-paper-lab/directions/control/BROADBAND_CAVITY_COMPARISON.md)、[猫码](research/quantum-paper-lab/directions/qec/CAT_NETWORK_COMPARISON.md)和 [BDSW 三方共享](research/quantum-paper-lab/directions/qec/BDSW_SHARING_COMPARISON.md)可用 Python 3.11 标准库复跑。随库提供原图坐标、已有概率算法和双向提纯产率，分别用于曲线比较、独立核算和式（48）下界对照。
+- [MEK 测量分支](research/quantum-paper-lab/directions/qec/MEK_POSTSELECTION_COMPARISON.md)、[BDSW 码字](research/quantum-paper-lab/directions/qec/BDSW_LOGICAL_COMPARISON.md)等 6 项对照含 Python 3.11 标准库入口、输入、比较表与测试，保留原条件下的偏差。论文原文和作者工程见各自来源。
 - [GraphQEC 码距 5 和图 S1](research/quantum-paper-lab/directions/qec/GRAPHQEC_D5_COMPARISON.md)含分块计数、论文坐标、阈值拟合输入和对照图。重新采样另需指定提交的作者工程、首发权重和数据，离线复算与本次五篇控制方向对照可用 Python 3.11 标准库。
 - [GraphQEC 表 1 的历史版本与电路对照](research/quantum-paper-lab/directions/qec/GRAPHQEC_VERSIONS_COMPARISON.md)可由标准库从预测表重算。重新生成需另取作者仓库、Stim 和三版 ldpc。
 - [原子检测图 10、11 的拟合窗口](research/quantum-paper-lab/directions/imaging-readout/DETECTION_APERTURE_COMPARISON.md)使用 NumPy 1.26.4 和已归档的统计量复算，绘图另用 Matplotlib。从头生成图像需要原生模拟器和与归档一致的随机数实现。

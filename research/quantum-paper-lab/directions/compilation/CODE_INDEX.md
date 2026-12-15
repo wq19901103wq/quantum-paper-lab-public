@@ -342,6 +342,46 @@ Python 3.11 standard-library archive comparison.
 
 
 
+## [rlions_joint.py](scripts/rlions_joint.py)
+
+Offline whole-row RLIonS Table II replay; Python 3.11 standard library.
+
+### `features(g)`
+
+
+
+### `inverse(a)`
+
+
+
+### `quadratic(d, inv)`
+
+
+
+### `moments(problems, repeats=50)`
+
+
+
+### `wilson(k, n)`
+
+
+
+### `sample_row(prepared, rng, repeats=50)`
+
+
+
+### `prepare(problems)`
+
+
+
+### `run(source)`
+
+
+
+### `main()`
+
+
+
 ## [rlions_mqt.py](scripts/rlions_mqt.py)
 
 Offline RLIonS trajectory replay; Python standard library only.
