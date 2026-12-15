@@ -4018,6 +4018,72 @@
         "quantum-machine-learning",
         "reproduction-methods"
       ]
+    },
+    {
+      "id": "graphqec-multichunk-comparison",
+      "path": "directions/qec/GRAPHQEC_MULTICHUNK_COMPARISON.md",
+      "title": "Hu 等的 BB72 解码基线",
+      "category": "implementation",
+      "summary": "用作者版本和公布的总样本数补齐五个低噪声点，穷举每点的均衡分配。",
+      "topic_ids": [
+        "neural-decoding"
+      ]
+    },
+    {
+      "id": "fujii-noise-comparison",
+      "path": "directions/control/FUJII_NOISE_COMPARISON.md",
+      "title": "Fujii 与 Nakajima 图 10 的读出噪声",
+      "category": "implementation",
+      "summary": "在 20 个五自旋系统中比较观测噪声下短时记忆和奇偶校验的容量分布。",
+      "topic_ids": [
+        "quantum-machine-learning",
+        "reproduction-methods"
+      ]
+    },
+    {
+      "id": "w-singleton-comparison",
+      "path": "directions/control/W_SINGLETON_COMPARISON.md",
+      "title": "Lougovski 等图 11 的 1+3 混态",
+      "category": "implementation",
+      "summary": "在等幅网络、输出端单臂衰减和逐行归一的条件下，对混态下界构造可达态。",
+      "topic_ids": [
+        "kimble-lab",
+        "quantum-characterization",
+        "quantum-networks",
+        "reproduction-methods"
+      ]
+    },
+    {
+      "id": "sivak-allocation-comparison",
+      "path": "directions/qec/SIVAK_ALLOCATION_COMPARISON.md",
+      "title": "Sivak 等图 5c 的解码次数",
+      "category": "implementation",
+      "summary": "固定嵌入实验的十二个中心，量化共享参照和各时刻计数如何影响跨码距速度变化。",
+      "topic_ids": [
+        "noise-qec",
+        "reproduction-methods"
+      ]
+    },
+    {
+      "id": "birnbaum-signs-comparison",
+      "path": "directions/control/BIRNBAUM_SIGNS_COMPARISON.md",
+      "title": "Birnbaum 等补充图 2 的双偏振频谱",
+      "category": "implementation",
+      "summary": "按式（3）比较四条原图曲线，检验双折射和光阱频移的符号能否同时解释两种偏振。",
+      "topic_ids": [
+        "kimble-lab",
+        "reproduction-methods"
+      ]
+    },
+    {
+      "id": "fast-imports-comparison",
+      "path": "directions/rearrangement/FAST_IMPORTS_COMPARISON.md",
+      "title": "快速原子组装图 3 的搬运下界",
+      "category": "implementation",
+      "summary": "在同心同格距的条件下，计算一一分配的平均与最大距离下界以及 1024 例的下尾界。",
+      "topic_ids": [
+        "rearrangement"
+      ]
     }
   ],
   "search_goal_groups": [
@@ -6938,7 +7004,8 @@
         "w-loss-bounds-comparison",
         "w-output-comparison",
         "w-separable-comparison",
-        "w-mixture-comparison"
+        "w-mixture-comparison",
+        "w-singleton-comparison"
       ],
       "relations": [
         {
@@ -6965,6 +7032,11 @@
           "catalog": "runs",
           "id": "control-w-mixture",
           "reason": "在输出端损耗和逐投影归一条件下，推导完全可分混态的方差下界并在原图横坐标上仿真。"
+        },
+        {
+          "catalog": "runs",
+          "id": "control-w-singleton",
+          "reason": "在等幅网络、输出端单臂衰减和逐行归一的条件下，对混态下界构造可达态。"
         }
       ]
     },
@@ -6986,7 +7058,8 @@
         "fujii-narma-comparison",
         "fujii-timer-comparison",
         "fujii-chain-comparison",
-        "fujii-size-comparison"
+        "fujii-size-comparison",
+        "fujii-noise-comparison"
       ],
       "relations": [
         {
@@ -7028,6 +7101,11 @@
           "catalog": "runs",
           "id": "control-fujii-size",
           "reason": "在全连接模型上比较 2 至 7 个自旋的短时记忆与奇偶校验容量。五自旋复用图 5 的同条件样本。"
+        },
+        {
+          "catalog": "runs",
+          "id": "control-fujii-noise",
+          "reason": "在 20 个五自旋系统中比较观测噪声下短时记忆和奇偶校验的容量分布。"
         }
       ]
     },
@@ -7392,7 +7470,8 @@
         "graphqec-tail-comparison",
         "cmda-drift-comparison",
         "yan-bp-comparison",
-        "graphqec-locked-comparison"
+        "graphqec-locked-comparison",
+        "graphqec-multichunk-comparison"
       ],
       "relations": [
         {
@@ -7544,6 +7623,11 @@
           "catalog": "runs",
           "id": "qec-graphqec-locked",
           "reason": "在作者指定的 Stim 和 ldpc 版本下补算四个噪声点，合成九点对照，另重建五个噪声点的跨版本输入。"
+        },
+        {
+          "catalog": "runs",
+          "id": "qec-graphqec-multichunk",
+          "reason": "用作者版本和公布的总样本数补齐五个低噪声点，穷举每点的均衡分配。"
         }
       ]
     },
@@ -7619,7 +7703,8 @@
         "mek-continuum-comparison",
         "dejmps-convergence-comparison",
         "cmda-drift-comparison",
-        "colmenarez-slice-comparison"
+        "colmenarez-slice-comparison",
+        "sivak-allocation-comparison"
       ],
       "relations": [
         {
@@ -7906,6 +7991,11 @@
           "catalog": "runs",
           "id": "qec-colmenarez-slice",
           "reason": "在作者的 450 组逻辑加态电路上独立重采样，比较两组种子及合并计数。"
+        },
+        {
+          "catalog": "runs",
+          "id": "qec-sivak-allocation",
+          "reason": "固定嵌入实验的十二个中心，量化共享参照和各时刻计数如何影响跨码距速度变化。"
         }
       ]
     },
@@ -8071,7 +8161,8 @@
         "mmh-cost-comparison",
         "fast-loading-comparison",
         "ppm-square-comparison",
-        "ppm-budget-comparison"
+        "ppm-budget-comparison",
+        "fast-imports-comparison"
       ],
       "relations": [
         {
@@ -8268,6 +8359,11 @@
           "catalog": "runs",
           "id": "rearrangement-ppm-budget",
           "reason": "按图 5 的试次数比较本地两种确定性调度与论文拟合值。"
+        },
+        {
+          "catalog": "runs",
+          "id": "rearrangement-fast-imports",
+          "reason": "在同心同格距的条件下，计算一一分配的平均与最大距离下界以及 1024 例的下尾界。"
         }
       ]
     },
@@ -8921,7 +9017,11 @@
         "w-mixture-comparison",
         "birnbaum-fort-comparison",
         "colmenarez-slice-comparison",
-        "fujii-size-comparison"
+        "fujii-size-comparison",
+        "fujii-noise-comparison",
+        "w-singleton-comparison",
+        "sivak-allocation-comparison",
+        "birnbaum-signs-comparison"
       ],
       "relations": [
         {
@@ -9518,6 +9618,26 @@
           "catalog": "runs",
           "id": "control-fujii-size",
           "reason": "在全连接模型上比较 2 至 7 个自旋的短时记忆与奇偶校验容量。五自旋复用图 5 的同条件样本。"
+        },
+        {
+          "catalog": "runs",
+          "id": "control-fujii-noise",
+          "reason": "在 20 个五自旋系统中比较观测噪声下短时记忆和奇偶校验的容量分布。"
+        },
+        {
+          "catalog": "runs",
+          "id": "control-w-singleton",
+          "reason": "在等幅网络、输出端单臂衰减和逐行归一的条件下，对混态下界构造可达态。"
+        },
+        {
+          "catalog": "runs",
+          "id": "qec-sivak-allocation",
+          "reason": "固定嵌入实验的十二个中心，量化共享参照和各时刻计数如何影响跨码距速度变化。"
+        },
+        {
+          "catalog": "runs",
+          "id": "control-birnbaum-signs",
+          "reason": "按式（3）比较四条原图曲线，检验双折射和光阱频移的符号能否同时解释两种偏振。"
         }
       ]
     },
@@ -10092,7 +10212,9 @@
         "w-separable-comparison",
         "boozer-recycling-comparison",
         "w-mixture-comparison",
-        "birnbaum-fort-comparison"
+        "birnbaum-fort-comparison",
+        "w-singleton-comparison",
+        "birnbaum-signs-comparison"
       ],
       "relations": [
         {
@@ -11951,6 +12073,16 @@
           "catalog": "runs",
           "id": "control-birnbaum-fort",
           "reason": "同时计入双折射和光阱位移，按原图黑虚线顶点核对关联与透射。"
+        },
+        {
+          "catalog": "runs",
+          "id": "control-w-singleton",
+          "reason": "在等幅网络、输出端单臂衰减和逐行归一的条件下，对混态下界构造可达态。"
+        },
+        {
+          "catalog": "runs",
+          "id": "control-birnbaum-signs",
+          "reason": "按式（3）比较四条原图曲线，检验双折射和光阱频移的符号能否同时解释两种偏振。"
         }
       ]
     },
@@ -12198,7 +12330,8 @@
         "neutral-phases-comparison",
         "w-output-comparison",
         "w-separable-comparison",
-        "w-mixture-comparison"
+        "w-mixture-comparison",
+        "w-singleton-comparison"
       ],
       "relations": [
         {
@@ -12480,6 +12613,11 @@
           "catalog": "runs",
           "id": "control-w-mixture",
           "reason": "在输出端损耗和逐投影归一条件下，推导完全可分混态的方差下界并在原图横坐标上仿真。"
+        },
+        {
+          "catalog": "runs",
+          "id": "control-w-singleton",
+          "reason": "在等幅网络、输出端单臂衰减和逐行归一的条件下，对混态下界构造可达态。"
         }
       ]
     },
@@ -16145,7 +16283,8 @@
         "w-loss-bounds-comparison",
         "w-output-comparison",
         "w-separable-comparison",
-        "w-mixture-comparison"
+        "w-mixture-comparison",
+        "w-singleton-comparison"
       ],
       "related_source_ids": [
         "kimble-author-feed"
@@ -17338,7 +17477,8 @@
         "birnbaum-ideal-comparison",
         "birnbaum-wings-comparison",
         "birnbaum-zz-comparison",
-        "birnbaum-fort-comparison"
+        "birnbaum-fort-comparison",
+        "birnbaum-signs-comparison"
       ],
       "related_source_ids": [
         "kimble-author-feed",
@@ -25268,7 +25408,8 @@
         "fujii-narma-comparison",
         "fujii-timer-comparison",
         "fujii-chain-comparison",
-        "fujii-size-comparison"
+        "fujii-size-comparison",
+        "fujii-noise-comparison"
       ],
       "reading_file": {
         "role": "main",

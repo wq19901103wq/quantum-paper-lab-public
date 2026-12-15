@@ -100,6 +100,30 @@ NARMA 目标用原信号递推，只对注入的量子态另作缩放。按式 (
 
 原图折线会省去共线顶点，用方形标记的中心配对竖直误差棒，跳过图例的重复路径。共享模型、样本和时间间隔时可直接复用旧读出。与开链模型一样，去掉当前输入项能减小奇偶校验的偏差，仍不能替代正文定义。[原文对照](../directions/control/FUJII_SIZE_COMPARISON.md) · [逐项结果](../directions/control/results/fujii-size-20261215/comparison.csv)
 
+## Hu 等的 BB72 解码基线
+
+固定总样本数时，连续从同一采样器取块。给每个随机流多留一批就能比较所有均衡分配。五点共 143 种分配都在预定范围内，仍不能推断作者的同步停止时间。重启后重建输入核对摘要，复用了 640 块已有解码。[原文对照](../directions/qec/GRAPHQEC_MULTICHUNK_COMPARISON.md) · [逐项结果](../directions/qec/results/graphqec-multichunk-20261215/comparison.csv)
+
+## Fujii 与 Nakajima 图 10 的读出噪声
+
+按颜色区分噪声档后，在两轴容差内求一一配对的最大数量。不要把一条仿真记录同时用于多个观测。把噪声尺度和延迟起点分别改变，配对数从 40 变为 53 和 52，同时改变则为 106。不能据此改写图注条件。[原文对照](../directions/control/FUJII_NOISE_COMPARISON.md) · [逐项结果](../directions/control/results/fujii-noise-20261215/comparison.csv)
+
+## Lougovski 等图 11 的 1+3 混态
+
+三路内部的干涉向量与跨块向量各自成组正交，两组之间用三角不等式。按单激发概率重加权后，再用凹性控制混合。256 个可达态的直接展开都达到解析界。这一步依赖等幅正交网络。[原文对照](../directions/control/W_SINGLETON_COMPARISON.md) · [逐项结果](../directions/control/results/w-singleton-20261215/comparison.csv)
+
+## Sivak 等图 5c 的解码次数
+
+把每条轨迹对共享理想值的导数相加，再求平方。相邻差分共用的时刻也只计一份噪声。固定现有轨迹时，若追加 10% 次数，两个指标都优先补码距 13 的共享理想参照。条件方差不包含重新筛点和训练随机性。[原文对照](../directions/qec/SIVAK_ALLOCATION_COMPARISON.md) · [逐项结果](../directions/qec/results/sivak-allocation-20261215/comparison.csv)
+
+## Birnbaum 等补充图 2 的双偏振频谱
+
+对不同偏振使用同一对符号，保留原失谐横坐标。反转光阱位移可改变黑线最高点所在的一侧，却破坏原有红线透射的一致性。只核对峰在哪侧会漏掉这项矛盾。[原文对照](../directions/control/BIRNBAUM_SIGNS_COMPARISON.md) · [逐项结果](../directions/control/results/birnbaum-signs-20261215/comparison.csv)
+
+## 快速原子组装图 3 的搬运下界
+
+初稿把空格到最近原子的距离当作到目标外的距离，算回了旧结果。中心空格可有一步之遥的邻居，但它到方阵外仍有 51 步。改用不依赖装载的边界距离，对不同起点的势求和，再以小阵列实际匹配及条件抽样核对。[原文对照](../directions/rearrangement/FAST_IMPORTS_COMPARISON.md) · [逐项结果](../directions/rearrangement/results/fast-imports-20261215/comparison.csv)
+
 ## 表 I 高精度复算
 
 相邻有效数字的间隔在十进制整次幂处改变。初稿把一位有效数字 1 的舍入下界写成 0.5，检查前一个可表示数 0.9 后改为 0.95。用有理数核算 AA 的成本和误差，在输入错误率 0.0099 处两项分别偏低和偏高。利用单调性，可排除不作中间舍入时同一个输入错误率同时满足两项的可能。[原文对照](../directions/qec/MEK_PRECISION_COMPARISON.md) · [逐项结果](../directions/qec/results/mek-precision-20261215/comparison.csv)

@@ -1,0 +1,408 @@
+{
+  "paper": "arXiv:2604.08669v1 Fig.3 (2026-04-09)",
+  "paper_reproduced": false,
+  "primary_metric": "per-instance one-to-one assignment lower bound L on Euclidean mean and max displacement for a fixed concentric 101x101 target inside a 127x127 array under independent Bernoulli(p) loading; L sums a position-only potential h=min(i+1,j+1,101-i,101-j) over initially empty target cells divided by 10201",
+  "baseline": "Fig.3 observed values from FAST_LOADING_COMPARISON.md: avg GNN 0.5120 / Hungarian 0.5112; max GNN 1.93 / Hungarian 1.82; 1024 instances; author loading fractions and target spacing unstated",
+  "model": "concentric same-lattice 127^2 -> 101^2; each site loaded independently with probability p; only fixed global potential h (no empty balls, nearest-neighbour, circles or truncation); supply-conditioned on S>=10201; displacement in lattice units",
+  "assumptions": [
+    "independent Bernoulli loading with rate p (50-80% per FAST_LOADING_COMPARISON.md)",
+    "target is the concentric 101x101 square on the same square lattice",
+    "a match cannot reuse an atom: total displacement >= sum h over empty target cells",
+    "h is position-only and equals the Euclidean distance to outside the target square",
+    "analytic moments use the truncated binomial on S>=10201 with a normalized logpmf",
+    "author actual loading, screening and target spacing UNKNOWN; conditional diagnostic only"
+  ],
+  "selection": "no result selection; eight analytic loading levels plus Monte Carlo at 50% and 80% (1024 each, fixed seeds); no resampling, no network",
+  "geometry": {
+    "initial_side": 127,
+    "target_side": 101,
+    "n_sites": 16129,
+    "n_target": 10201,
+    "ring_sites": 5928,
+    "n_instances": 1024
+  },
+  "potential": {
+    "sum_h": 176851.0,
+    "sum_h2": 4511001.0,
+    "mean_target_h": 17.336633663366335,
+    "population_mean_h": 10.96478392956786,
+    "population_variance_h": 159.45613474313313,
+    "identity": "sum h == sum_{k=1,3,..,101} k^2"
+  },
+  "levels": [
+    {
+      "loading_fraction": 0.5,
+      "log10_supply": -250.5852577610563,
+      "expected_supply": 8064.5,
+      "feasible_supply_probability": 2.5986167827489103e-251,
+      "expected_L_mu": 6.370361515809417,
+      "variance_L": 0.005748723136970552,
+      "sd_L": 0.07582033458756662,
+      "cantelli": [
+        {
+          "metric": "avg_hungarian",
+          "paper_value": 0.5112,
+          "decimals": 4,
+          "threshold_a": 0.51125,
+          "difference_paper_minus_mu": -5.859161515809418,
+          "cantelli_upper_bound": 1.635339164004366e-07
+        },
+        {
+          "metric": "avg_gnn",
+          "paper_value": 0.512,
+          "decimals": 4,
+          "threshold_a": 0.51205,
+          "difference_paper_minus_mu": -5.858361515809417,
+          "cantelli_upper_bound": 1.6357858321070057e-07
+        },
+        {
+          "metric": "max_hungarian",
+          "paper_value": 1.82,
+          "decimals": 2,
+          "threshold_a": 1.825,
+          "difference_paper_minus_mu": -4.550361515809417,
+          "cantelli_upper_bound": 2.717280407297351e-07
+        },
+        {
+          "metric": "max_gnn",
+          "paper_value": 1.93,
+          "decimals": 2,
+          "threshold_a": 1.9349999999999998,
+          "difference_paper_minus_mu": -4.440361515809418,
+          "cantelli_upper_bound": 2.853732522908948e-07
+        }
+      ]
+    },
+    {
+      "loading_fraction": 0.62,
+      "log10_supply": -3.252998887711948,
+      "expected_supply": 9999.98,
+      "feasible_supply_probability": 0.000558471625057837,
+      "expected_L_mu": 6.354853312899908,
+      "variance_L": 0.006012710218976302,
+      "sd_L": 0.07754166763086993,
+      "cantelli": [
+        {
+          "metric": "avg_hungarian",
+          "paper_value": 0.5112,
+          "decimals": 4,
+          "threshold_a": 0.51125,
+          "difference_paper_minus_mu": -5.843653312899908,
+          "cantelli_upper_bound": 1.719526166865304e-07
+        },
+        {
+          "metric": "avg_gnn",
+          "paper_value": 0.512,
+          "decimals": 4,
+          "threshold_a": 0.51205,
+          "difference_paper_minus_mu": -5.8428533128999085,
+          "cantelli_upper_bound": 1.7199970760500234e-07
+        },
+        {
+          "metric": "max_hungarian",
+          "paper_value": 1.82,
+          "decimals": 2,
+          "threshold_a": 1.825,
+          "difference_paper_minus_mu": -4.534853312899908,
+          "cantelli_upper_bound": 2.8615537978655795e-07
+        },
+        {
+          "metric": "max_gnn",
+          "paper_value": 1.93,
+          "decimals": 2,
+          "threshold_a": 1.9349999999999998,
+          "difference_paper_minus_mu": -4.424853312899908,
+          "cantelli_upper_bound": 3.0057612011859453e-07
+        }
+      ]
+    },
+    {
+      "loading_fraction": 0.6324632649265298,
+      "log10_supply": -0.2979614658845014,
+      "expected_supply": 10201.0,
+      "feasible_supply_probability": 0.5035452854121667,
+      "expected_L_mu": 6.319707071291856,
+      "variance_L": 0.007302823363044692,
+      "sd_L": 0.08545655833840193,
+      "cantelli": [
+        {
+          "metric": "avg_hungarian",
+          "paper_value": 0.5112,
+          "decimals": 4,
+          "threshold_a": 0.51125,
+          "difference_paper_minus_mu": -5.8085070712918565,
+          "cantelli_upper_bound": 2.1138257299547305e-07
+        },
+        {
+          "metric": "avg_gnn",
+          "paper_value": 0.512,
+          "decimals": 4,
+          "threshold_a": 0.51205,
+          "difference_paper_minus_mu": -5.807707071291857,
+          "cantelli_upper_bound": 2.114408125463531e-07
+        },
+        {
+          "metric": "max_hungarian",
+          "paper_value": 1.82,
+          "decimals": 2,
+          "threshold_a": 1.825,
+          "difference_paper_minus_mu": -4.499707071291856,
+          "cantelli_upper_bound": 3.530107248736098e-07
+        },
+        {
+          "metric": "max_gnn",
+          "paper_value": 1.93,
+          "decimals": 2,
+          "threshold_a": 1.9349999999999998,
+          "difference_paper_minus_mu": -4.389707071291856,
+          "cantelli_upper_bound": 3.7094498921334156e-07
+        }
+      ]
+    },
+    {
+      "loading_fraction": 0.64,
+      "log10_supply": -0.009993556290423726,
+      "expected_supply": 10322.56,
+      "feasible_supply_probability": 0.9772517205173219,
+      "expected_L_mu": 6.237562775883378,
+      "variance_L": 0.009497063242586055,
+      "sd_L": 0.09745287703596059,
+      "cantelli": [
+        {
+          "metric": "avg_hungarian",
+          "paper_value": 0.5112,
+          "decimals": 4,
+          "threshold_a": 0.51125,
+          "difference_paper_minus_mu": -5.726362775883378,
+          "cantelli_upper_bound": 2.828388865391572e-07
+        },
+        {
+          "metric": "avg_gnn",
+          "paper_value": 0.512,
+          "decimals": 4,
+          "threshold_a": 0.51205,
+          "difference_paper_minus_mu": -5.725562775883377,
+          "cantelli_upper_bound": 2.829179316350247e-07
+        },
+        {
+          "metric": "max_hungarian",
+          "paper_value": 1.82,
+          "decimals": 2,
+          "threshold_a": 1.825,
+          "difference_paper_minus_mu": -4.417562775883377,
+          "cantelli_upper_bound": 4.7632938323875986e-07
+        },
+        {
+          "metric": "max_gnn",
+          "paper_value": 1.93,
+          "decimals": 2,
+          "threshold_a": 1.9349999999999998,
+          "difference_paper_minus_mu": -4.307562775883378,
+          "cantelli_upper_bound": 5.00996537914293e-07
+        }
+      ]
+    },
+    {
+      "loading_fraction": 0.645,
+      "log10_supply": -0.0001901763884384366,
+      "expected_supply": 10403.205,
+      "feasible_supply_probability": 0.9995621985459792,
+      "expected_L_mu": 6.154401992918147,
+      "variance_L": 0.009903528005525943,
+      "sd_L": 0.09951647102628762,
+      "cantelli": [
+        {
+          "metric": "avg_hungarian",
+          "paper_value": 0.5112,
+          "decimals": 4,
+          "threshold_a": 0.51125,
+          "difference_paper_minus_mu": -5.643201992918147,
+          "cantelli_upper_bound": 3.0370108957793453e-07
+        },
+        {
+          "metric": "avg_gnn",
+          "paper_value": 0.512,
+          "decimals": 4,
+          "threshold_a": 0.51205,
+          "difference_paper_minus_mu": -5.642401992918147,
+          "cantelli_upper_bound": 3.03787216080584e-07
+        },
+        {
+          "metric": "max_hungarian",
+          "paper_value": 1.82,
+          "decimals": 2,
+          "threshold_a": 1.825,
+          "difference_paper_minus_mu": -4.3344019929181465,
+          "cantelli_upper_bound": 5.159812589846607e-07
+        },
+        {
+          "metric": "max_gnn",
+          "paper_value": 1.93,
+          "decimals": 2,
+          "threshold_a": 1.9349999999999998,
+          "difference_paper_minus_mu": -4.224401992918147,
+          "cantelli_upper_bound": 5.432352387459629e-07
+        }
+      ]
+    },
+    {
+      "loading_fraction": 0.65,
+      "log10_supply": -6.830198842855661e-07,
+      "expected_supply": 10483.85,
+      "feasible_supply_probability": 0.9999984272898329,
+      "expected_L_mu": 6.067821282718326,
+      "variance_L": 0.009861934595910525,
+      "sd_L": 0.09930727363043719,
+      "cantelli": [
+        {
+          "metric": "avg_hungarian",
+          "paper_value": 0.5112,
+          "decimals": 4,
+          "threshold_a": 0.51125,
+          "difference_paper_minus_mu": -5.556621282718327,
+          "cantelli_upper_bound": 3.119236080237742e-07
+        },
+        {
+          "metric": "avg_gnn",
+          "paper_value": 0.512,
+          "decimals": 4,
+          "threshold_a": 0.51205,
+          "difference_paper_minus_mu": -5.555821282718327,
+          "cantelli_upper_bound": 3.120134449742018e-07
+        },
+        {
+          "metric": "max_hungarian",
+          "paper_value": 1.82,
+          "decimals": 2,
+          "threshold_a": 1.825,
+          "difference_paper_minus_mu": -4.247821282718326,
+          "cantelli_upper_bound": 5.349983611127054e-07
+        },
+        {
+          "metric": "max_gnn",
+          "paper_value": 1.93,
+          "decimals": 2,
+          "threshold_a": 1.9349999999999998,
+          "difference_paper_minus_mu": -4.137821282718327,
+          "cantelli_upper_bound": 5.638565968407438e-07
+        }
+      ]
+    },
+    {
+      "loading_fraction": 0.7,
+      "log10_supply": -3.9151695142063453e-13,
+      "expected_supply": 11290.3,
+      "feasible_supply_probability": 0.9999999999990985,
+      "expected_L_mu": 5.200990099009921,
+      "variance_L": 0.00910346491938106,
+      "sd_L": 0.09541207952550379,
+      "cantelli": [
+        {
+          "metric": "avg_hungarian",
+          "paper_value": 0.5112,
+          "decimals": 4,
+          "threshold_a": 0.51125,
+          "difference_paper_minus_mu": -4.6897900990099215,
+          "cantelli_upper_bound": 4.042118491916923e-07
+        },
+        {
+          "metric": "avg_gnn",
+          "paper_value": 0.512,
+          "decimals": 4,
+          "threshold_a": 0.51205,
+          "difference_paper_minus_mu": -4.688990099009921,
+          "cantelli_upper_bound": 4.0434978950548594e-07
+        },
+        {
+          "metric": "max_hungarian",
+          "paper_value": 1.82,
+          "decimals": 2,
+          "threshold_a": 1.825,
+          "difference_paper_minus_mu": -3.380990099009921,
+          "cantelli_upper_bound": 7.800170557787661e-07
+        },
+        {
+          "metric": "max_gnn",
+          "paper_value": 1.93,
+          "decimals": 2,
+          "threshold_a": 1.9349999999999998,
+          "difference_paper_minus_mu": -3.2709900990099214,
+          "cantelli_upper_bound": 8.334444841920374e-07
+        }
+      ]
+    },
+    {
+      "loading_fraction": 0.8,
+      "log10_supply": 0.0,
+      "expected_supply": 12903.2,
+      "feasible_supply_probability": 1.0,
+      "expected_L_mu": 3.4673267326732504,
+      "variance_L": 0.006935973271910124,
+      "sd_L": 0.08328249078834113,
+      "cantelli": [
+        {
+          "metric": "avg_hungarian",
+          "paper_value": 0.5112,
+          "decimals": 4,
+          "threshold_a": 0.51125,
+          "difference_paper_minus_mu": -2.9561267326732503,
+          "cantelli_upper_bound": 7.751320803697409e-07
+        },
+        {
+          "metric": "avg_gnn",
+          "paper_value": 0.512,
+          "decimals": 4,
+          "threshold_a": 0.51205,
+          "difference_paper_minus_mu": -2.9553267326732504,
+          "cantelli_upper_bound": 7.755517968101287e-07
+        },
+        {
+          "metric": "max_hungarian",
+          "paper_value": 1.82,
+          "decimals": 2,
+          "threshold_a": 1.825,
+          "difference_paper_minus_mu": -1.6473267326732504,
+          "cantelli_upper_bound": 2.5112343281311366e-06
+        },
+        {
+          "metric": "max_gnn",
+          "paper_value": 1.93,
+          "decimals": 2,
+          "threshold_a": 1.9349999999999998,
+          "difference_paper_minus_mu": -1.5373267326732505,
+          "cantelli_upper_bound": 2.884718534441191e-06
+        }
+      ]
+    }
+  ],
+  "monte_carlo": {
+    "0.50": {
+      "seed": 20261215,
+      "n": 1024,
+      "sample_mean": 6.3654821295093615,
+      "sample_var": 0.005317181367477496,
+      "analytic_mu": 6.370361515809417,
+      "analytic_var": 0.005748723136970552
+    },
+    "0.80": {
+      "seed": 20261216,
+      "n": 1024,
+      "sample_mean": 3.469452003020537,
+      "sample_var": 0.007467855456910028,
+      "analytic_mu": 3.4673267326732504,
+      "analytic_var": 0.006935973271910124
+    }
+  },
+  "observed": {
+    "avg_hungarian": 0.5112,
+    "avg_gnn": 0.512,
+    "max_hungarian": 1.82,
+    "max_gnn": 1.93
+  },
+  "limit": "Conditional batch tail bounds only. Unknown geometry, selection and distance units prevent attribution to an algorithm.",
+  "meta": {
+    "schema_version": 1,
+    "language": "zh",
+    "impl_note": "Python 3 standard library only; no scipy, no network, no training"
+  }
+}

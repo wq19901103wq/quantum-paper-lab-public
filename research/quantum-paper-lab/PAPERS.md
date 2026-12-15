@@ -1,6 +1,6 @@
 # 逐篇实现清单
 
-共 64 篇，293 项运行记录（含本地模拟与分析）；完整复现 3 篇。
+共 64 篇，299 项运行记录（含本地模拟与分析）；完整复现 3 篇。
 
 查跨方向的论文、方法和原文，可打开 [AI × 量子计算逐篇书目](docs/AI_QUANTUM_PAPERS.md)。本表按实现登记统计。
 
@@ -10,10 +10,10 @@
 
 | 方向 | 篇数 | 当前状态 |
 | --- | ---: | --- |
-| [原子重排](directions/rearrangement/PAPERS.md) | 10 | 46 项运行记录；完整复现 0 篇 |
+| [原子重排](directions/rearrangement/PAPERS.md) | 10 | 47 项运行记录；完整复现 0 篇 |
 | [成像、光镊生成与读出](directions/imaging-readout/PAPERS.md) | 7 | 36 项运行记录；完整复现 0 篇 |
-| [实验控制与自动优化](directions/control/PAPERS.md) | 28 | 116 项运行记录；完整复现 1 篇 |
-| [纠错与神经解码](directions/qec/PAPERS.md) | 17 | 88 项运行记录；完整复现 2 篇 |
+| [实验控制与自动优化](directions/control/PAPERS.md) | 28 | 119 项运行记录；完整复现 1 篇 |
+| [纠错与神经解码](directions/qec/PAPERS.md) | 17 | 90 项运行记录；完整复现 2 篇 |
 | [编译与调度](directions/compilation/PAPERS.md) | 2 | 7 项运行记录；完整复现 0 篇 |
 
 状态分布：
@@ -320,3 +320,9 @@
 - [Hu 等的 BB72 解码基线](directions/qec/results/graphqec-locked-20261215/metrics.json)：同一套版本下的 9 个噪声点中，4 个在范围内，4 个超差，1 个无法判定。两版共有 20 对输入完全相同，其中 20 对的错误位数直方图一致。 限制：五个更低噪声点仍需多批分布式采样。尚未复现作者的停止规则与神经网络训练。
 - [Winklmann 等图 6–10 的原子检测方差](directions/imaging-readout/results/detection-variance-20261215/metrics.json)：图 6–10 有 192 个原图读数。两种 GN 权重分别比较，216 项中 47 项落在原图半线宽内。18 条曲线各自调整固定增益，也都无法同时覆盖 12 档曝光。 限制：作者未说明每种算法的方差换算细节。ROI 半径 2 和另三种 Wiener 配置没有本地全规模数据。
 - [Fujii 与 Nakajima 图 8 的储备池规模效应](directions/control/results/fujii-size-20261215/metrics.json)：图 8 短时记忆 265/288 点、29/48 条曲线达标。奇偶校验的 260 个可读点全部偏高，其中 24 个仍在容差内，整线 0/48。 限制：28 个奇偶校验点没有完整读数。关于当前输入项的作图约定仍未确认。
+- [Hu 等的 BB72 解码基线](directions/qec/results/graphqec-multichunk-20261215/metrics.json)：BP+OSD 新增五点均在三倍合并标准误内。14 点共 9 点在范围内、4 点超差、1 点未定。表 1 的 p=0.005 仍超差。 限制：多批采样时作者各随机流的实际分配未知。
+- [Fujii 与 Nakajima 图 10 的读出噪声](directions/control/results/fujii-noise-20261215/metrics.json)：图 10 有 113 个可读点。按图注将 σ 当方差，最多配对 40 个。将 σ 当标准差并去掉 PC 零延迟项时可配对 106 个，仅供排查。 限制：图 10 缺少逐点参数标签，ESN 未纳入本次仿真。
+- [Lougovski 等图 11 的 1+3 混态](directions/control/results/w-singleton-20261215/metrics.json)：图 11 的四个 1+3 混态最小值已确定。R=0.2 时原图约 0.08186，最小值 0.10349，差 +0.02162，超过 0.02。 限制：图 12 的非等幅网络和完全可分混态尚未全部解决。
+- [Sivak 等图 5c 的解码次数](directions/qec/results/sivak-allocation-20261215/metrics.json)：式（8）的变化为 −2.64%，原图 −5.54%。当前解码测量的一阶标准误约 6.09 个百分点，固定总数重分配且每处预期至少 25 次失败时约 4.78 个百分点。 限制：分配仅为估算，未增加训练或解码，未确定变化方向。
+- [Birnbaum 等补充图 2 的双偏振频谱](directions/control/results/birnbaum-signs-20261215/metrics.json)：按式（3），红线透射 88/88、关联 0/101，黑线透射 3/166、关联 30/121。另三组频移符号都不能使四条曲线同时吻合。 限制：变号仅作诊断，未确定作者计算中的偏差来源。
+- [快速原子组装图 3 的搬运下界](directions/rearrangement/results/fast-imports-20261215/metrics.json)：80% 独立装载时平均距离的期望下界为 3.467 格，图 3 的 Hungarian 和 GNN 分别为 0.5112、0.5120。 限制：此结论依赖距离单位和目标几何，不能直接归因于算法。

@@ -1461,6 +1461,48 @@
       "environment": ".deps/bk98",
       "script": "scripts/fujii_size.py",
       "scope": "在全连接模型上比较 2 至 7 个自旋的短时记忆与奇偶校验容量。五自旋复用图 5 的同条件样本。"
+    },
+    {
+      "id": "qec-graphqec-multichunk",
+      "direction": "qec",
+      "environment": "../control/.deps/bk98",
+      "script": "scripts/graphqec_multichunk.py",
+      "scope": "用作者版本和公布的总样本数补齐五个低噪声点，穷举每点的均衡分配。"
+    },
+    {
+      "id": "control-fujii-noise",
+      "direction": "control",
+      "environment": ".deps/bk98",
+      "script": "scripts/fujii_noise.py",
+      "scope": "在 20 个五自旋系统中比较观测噪声下短时记忆和奇偶校验的容量分布。"
+    },
+    {
+      "id": "control-w-singleton",
+      "direction": "control",
+      "environment": ".deps/bk98",
+      "script": "scripts/w_singleton.py",
+      "scope": "在等幅网络、输出端单臂衰减和逐行归一的条件下，对混态下界构造可达态。"
+    },
+    {
+      "id": "qec-sivak-allocation",
+      "direction": "qec",
+      "environment": "../control/.deps/bk98",
+      "script": "scripts/sivak_allocation.py",
+      "scope": "固定嵌入实验的十二个中心，量化共享参照和各时刻计数如何影响跨码距速度变化。"
+    },
+    {
+      "id": "control-birnbaum-signs",
+      "direction": "control",
+      "environment": ".deps/bk98",
+      "script": "scripts/birnbaum_signs.py",
+      "scope": "按式（3）比较四条原图曲线，检验双折射和光阱频移的符号能否同时解释两种偏振。"
+    },
+    {
+      "id": "rearrangement-fast-imports",
+      "direction": "rearrangement",
+      "environment": "../control/.deps/bk98",
+      "script": "scripts/fast_imports.py",
+      "scope": "在同心同格距的条件下，计算一一分配的平均与最大距离下界以及 1024 例的下尾界。"
     }
   ]
 }

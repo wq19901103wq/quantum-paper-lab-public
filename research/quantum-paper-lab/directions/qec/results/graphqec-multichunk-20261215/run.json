@@ -1,0 +1,73 @@
+{
+  "experiment": {
+    "id": "qec-graphqec-multichunk",
+    "direction": "qec",
+    "script": "scripts/graphqec_multichunk.py"
+  },
+  "status": "passed",
+  "paper_reproduced": false,
+  "exit_code": 0,
+  "elapsed_seconds": 0.041382,
+  "command": [
+    "python3",
+    "-B",
+    "scripts/graphqec_multichunk.py",
+    "--raw",
+    "results/graphqec-multichunk-20261215/chunks.json",
+    "--locked",
+    "results/graphqec-locked-20261215/metrics.json",
+    "--output",
+    "replay/graphqec-multichunk/metrics.json"
+  ],
+  "additional_commands": [
+    {
+      "command": [
+        "python3",
+        "-B",
+        "scripts/sample_graphqec_multichunk.py",
+        "--upstream",
+        "<graphqec-paper>",
+        "--author-csv",
+        "<full_acc_results.csv>",
+        "--cache",
+        "replay/graphqec-multichunk/cache",
+        "--output",
+        "replay/graphqec-multichunk/chunks.json",
+        "--workers",
+        "8"
+      ],
+      "commit": "51c40743d9cb83a468c4512e34752ea807f1ce21",
+      "source_csv_sha256": "b1cab7acaafb7eb2b128b566cd14d606c5185910c4380b2f17e97974e40028b5",
+      "packages": {
+        "numpy": "1.26.4",
+        "stim": "1.15.0",
+        "ldpc": "2.3.6"
+      },
+      "shot_count": 11040000,
+      "primary_shots": 10890000,
+      "reused_chunks_on_resume": 640,
+      "additional_chunks_on_resume": 464,
+      "reference_prediction_bits": 3000
+    }
+  ],
+  "timestamp_utc": "2026-12-15T01:32:52.915938+00:00",
+  "environment": {
+    "python": "3.11.15",
+    "machine": "arm64",
+    "packages": {}
+  },
+  "sha256": {
+    "results/graphqec-locked-20261215/metrics.json": "25de312e1b9d418f55d0aa0dfbeed72782fcb8c406ef9add43c8d22371ba1a56",
+    "results/graphqec-multichunk-20261215/chunks.json": "6f81d89542d8416cb8f8732d176b8696e99b5f71afd999b0340308f62cd8620a",
+    "results/graphqec-multichunk-20261215/comparison.csv": "73f5e57e7e4aaca5e6f0f6dff9b4d9d10e9209c89f783e61381a7881826b444b",
+    "results/graphqec-multichunk-20261215/metrics.json": "3d329199e51d1e784d200a35725cefe81f90d0a6f5ac440b91a28b51f9e9b448",
+    "results/graphqec-multichunk-20261215/protocol.md": "6b6ed8acdde1616fbb89fb6ca36e87e2b13a39804779c36b77ba021dad4e16c0",
+    "scripts/graphqec_band.py": "dc45f02c5493b16ab54aac23e3dcb1138c5a61aa07ddf5527cd5603d1d6c2994",
+    "scripts/graphqec_locked.py": "944707c4ee286114345a0ec8e3a7f568ee6253b43aac0115cb997152a49d1d36",
+    "scripts/graphqec_multichunk.py": "ffd021d1ba77027d620dd941199771bf5641c9c80dd966f35dded866819827c3",
+    "scripts/graphqec_neighbor.py": "eb7bb1288111a6ff91d90a3974ec7b732ae76d5d97070d63fe127017beba39de",
+    "scripts/graphqec_tail.py": "d95247e0aa017d811361220492cf4924ed7f3f5c91c88aa77697959b51abd65f",
+    "scripts/sample_graphqec_multichunk.py": "6a0aa70e2502288d77e72ad9b2dd3038c7aedf301ebd4f2bd30de579d9f89913",
+    "tests/test_graphqec_multichunk.py": "0712234ce250c14b6ba6ff44d0d74f4228d7b93a09aadeb01effc39809595cd8"
+  }
+}

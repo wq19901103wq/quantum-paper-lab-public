@@ -1,0 +1,60 @@
+{
+  "experiment": {
+    "id": "control-birnbaum-signs",
+    "direction": "control",
+    "script": "scripts/birnbaum_signs.py"
+  },
+  "status": "passed",
+  "paper_reproduced": false,
+  "exit_code": 0,
+  "elapsed_seconds": 0.055503,
+  "command": [
+    "python3",
+    "-B",
+    "scripts/birnbaum_signs.py",
+    "--states",
+    "results/birnbaum-signs-20261215/states.csv",
+    "--output",
+    "replay/birnbaum-signs/metrics.json"
+  ],
+  "additional_commands": [
+    {
+      "command": [
+        "python3",
+        "-B",
+        "scripts/birnbaum_signs.py",
+        "--simulate",
+        "--workers",
+        "4",
+        "--output",
+        "replay/birnbaum-signs/new/metrics.json"
+      ],
+      "timestamp_utc": "2026-12-15T01:20:11Z",
+      "end_utc": "2026-12-15T01:24:48Z",
+      "packages": {
+        "numpy": "1.26.4",
+        "scipy": "1.12.0",
+        "qutip": "5.3.1"
+      }
+    }
+  ],
+  "timestamp_utc": "2026-12-15T01:32:54.134919+00:00",
+  "environment": {
+    "python": "3.11.15",
+    "machine": "arm64",
+    "packages": {}
+  },
+  "sha256": {
+    "results/birnbaum-blockade-2005-20261213/figure2.csv": "927e0ef9d7742569206d4c914c92c1908b6235960562773edb7c4af2c5d15782",
+    "results/birnbaum-fort-20261215/comparison.csv": "3ba4cf4f5a4cd46b861f034b705e2a1b22e7fb7d1786623dd61b6293b1e9fb34",
+    "results/birnbaum-signs-20261215/comparison.csv": "2dc19b72d170f6a7ba67d436e4bc4f5f93271874ce4e3db7d4428a142f69e6cf",
+    "results/birnbaum-signs-20261215/metrics.json": "8b02f5576a02882e1152a6d1e83757cfc111cd1f9e196528fa7671750f7f506c",
+    "results/birnbaum-signs-20261215/protocol.md": "394b2b0531f993d4cc61dd12dabfe53538e40aca962a3741cadf576e11a303b2",
+    "results/birnbaum-signs-20261215/states.csv": "436d783c928742284db9b24583e5eefd3387830759011176b77f9fc9bf010a07",
+    "scripts/birnbaum_blockade.py": "082b72b6bd61c2090b38057143f21655d217ee453c6faf5f83f89151a32eb6bb",
+    "scripts/birnbaum_fort.py": "15c325a149e94331d7a50f5831910da08dab0f8f3ccfa5b69a0247e548b00bad",
+    "scripts/birnbaum_signs.py": "e54c9d2b7fb4ce03d6d5e06bc1c99776773439a191efb734e761fbb686e74677",
+    "scripts/read_birnbaum_figures.py": "0b4e76a27ff5bccd17ede931280753b4a5d472f558bc0236c8f3cfd1c2c6322a",
+    "tests/test_birnbaum_signs.py": "58f8da31d98d646f62789183998caa73b0e428f6ce26502dc0a0613235630271"
+  }
+}

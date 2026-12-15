@@ -14,7 +14,7 @@
 
 五个方向共登记 [64 篇论文](research/quantum-paper-lab/PAPERS.md)，**30 篇有仿真复现成果，其中 3 篇整篇达标、27 篇部分复现**。整篇达标要求模型、方法、基线、训练预算和结果选取规则与原文一致。部分复现按论文去重，下表的 26 篇加上单列的 [Sivak 等的图 5c](#图-5c-的规模效应)，每篇只算一次。公开实验数据的离线重算另列。
 
-按运行进度统计，58 篇已有运行记录，包含整篇达标的 3 篇、运行了参考实现的 34 篇、跑通部分作者工程的 16 篇和跑通配套基线的 5 篇。其余 4 篇还缺实现条件，2 篇是背景或综述。可查阅 [293 条运行记录](research/quantum-paper-lab/catalog/runs.json)、[复算示例](research/quantum-paper-lab/docs/REPRODUCTION_DIAGNOSIS.md)和[外部依赖说明](SYNC_SCOPE.md)。
+按运行进度统计，58 篇已有运行记录，包含整篇达标的 3 篇、运行了参考实现的 34 篇、跑通部分作者工程的 16 篇和跑通配套基线的 5 篇。其余 4 篇还缺实现条件，2 篇是背景或综述。可查阅 [299 条运行记录](research/quantum-paper-lab/catalog/runs.json)、[复算示例](research/quantum-paper-lab/docs/REPRODUCTION_DIAGNOSIS.md)和[外部依赖说明](SYNC_SCOPE.md)。
 
 ### 整篇仿真达标
 
@@ -70,6 +70,19 @@
 - **[144 比特 gross 码](research/quantum-paper-lab/directions/qec/LAHIRI_GROSS_COMPARISON.md)** 按附录给出的物理态制备，电路深度为 15，共 828 个双比特门。一至六阶均未出现未报警且超过纠错容限的故障。作者的逻辑位编号仍待确认。
 
 </details>
+
+### 新增仿真与差异排查
+
+已有论文的后续结果按原图列出。补充诊断不改变整篇达标数。
+
+| 论文与报告 | 对照结果 |
+| --- | --- |
+| [Hu 等的 BB72 解码基线](research/quantum-paper-lab/directions/qec/GRAPHQEC_MULTICHUNK_COMPARISON.md) | BP+OSD 新增五点均在三倍合并标准误内。14 点共 9 点在范围内、4 点超差、1 点未定。表 1 的 p=0.005 仍超差。 |
+| [Fujii 与 Nakajima 图 10 的读出噪声](research/quantum-paper-lab/directions/control/FUJII_NOISE_COMPARISON.md) | 图 10 有 113 个可读点。按图注将 σ 当方差，最多配对 40 个。将 σ 当标准差并去掉 PC 零延迟项时可配对 106 个，仅供排查。 |
+| [Lougovski 等图 11 的 1+3 混态](research/quantum-paper-lab/directions/control/W_SINGLETON_COMPARISON.md) | 图 11 的四个 1+3 混态最小值已确定。R=0.2 时原图约 0.08186，最小值 0.10349，差 +0.02162，超过 0.02。 |
+| [Sivak 等图 5c 的解码次数](research/quantum-paper-lab/directions/qec/SIVAK_ALLOCATION_COMPARISON.md) | 式（8）的变化为 −2.64%，原图 −5.54%。当前解码测量的一阶标准误约 6.09 个百分点，固定总数重分配且每处预期至少 25 次失败时约 4.78 个百分点。 |
+| [Birnbaum 等补充图 2 的双偏振频谱](research/quantum-paper-lab/directions/control/BIRNBAUM_SIGNS_COMPARISON.md) | 按式（3），红线透射 88/88、关联 0/101，黑线透射 3/166、关联 30/121。另三组频移符号都不能使四条曲线同时吻合。 |
+| [快速原子组装图 3 的搬运下界](research/quantum-paper-lab/directions/rearrangement/FAST_IMPORTS_COMPARISON.md) | 80% 独立装载时平均距离的期望下界为 3.467 格，图 3 的 Hungarian 和 GNN 分别为 0.5112、0.5120。 |
 
 ### 储备池规模与原子检测方差
 

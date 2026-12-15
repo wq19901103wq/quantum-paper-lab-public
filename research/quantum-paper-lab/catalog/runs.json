@@ -3092,6 +3092,66 @@
       "metrics_path": "directions/control/results/fujii-size-20261215/metrics.json",
       "run_path": "directions/control/results/fujii-size-20261215/run.json",
       "paper_reproduced": false
+    },
+    {
+      "id": "qec-graphqec-multichunk",
+      "direction": "qec",
+      "title": "Hu 等的 BB72 解码基线",
+      "summary": "BP+OSD 新增五点均在三倍合并标准误内。14 点共 9 点在范围内、4 点超差、1 点未定。表 1 的 p=0.005 仍超差。",
+      "limitations": "多批采样时作者各随机流的实际分配未知。",
+      "metrics_path": "directions/qec/results/graphqec-multichunk-20261215/metrics.json",
+      "run_path": "directions/qec/results/graphqec-multichunk-20261215/run.json",
+      "paper_reproduced": false
+    },
+    {
+      "id": "control-fujii-noise",
+      "direction": "control",
+      "title": "Fujii 与 Nakajima 图 10 的读出噪声",
+      "summary": "图 10 有 113 个可读点。按图注将 σ 当方差，最多配对 40 个。将 σ 当标准差并去掉 PC 零延迟项时可配对 106 个，仅供排查。",
+      "limitations": "图 10 缺少逐点参数标签，ESN 未纳入本次仿真。",
+      "metrics_path": "directions/control/results/fujii-noise-20261215/metrics.json",
+      "run_path": "directions/control/results/fujii-noise-20261215/run.json",
+      "paper_reproduced": false
+    },
+    {
+      "id": "control-w-singleton",
+      "direction": "control",
+      "title": "Lougovski 等图 11 的 1+3 混态",
+      "summary": "图 11 的四个 1+3 混态最小值已确定。R=0.2 时原图约 0.08186，最小值 0.10349，差 +0.02162，超过 0.02。",
+      "limitations": "图 12 的非等幅网络和完全可分混态尚未全部解决。",
+      "metrics_path": "directions/control/results/w-singleton-20261215/metrics.json",
+      "run_path": "directions/control/results/w-singleton-20261215/run.json",
+      "paper_reproduced": false
+    },
+    {
+      "id": "qec-sivak-allocation",
+      "direction": "qec",
+      "title": "Sivak 等图 5c 的解码次数",
+      "summary": "式（8）的变化为 −2.64%，原图 −5.54%。当前解码测量的一阶标准误约 6.09 个百分点，固定总数重分配且每处预期至少 25 次失败时约 4.78 个百分点。",
+      "limitations": "分配仅为估算，未增加训练或解码，未确定变化方向。",
+      "metrics_path": "directions/qec/results/sivak-allocation-20261215/metrics.json",
+      "run_path": "directions/qec/results/sivak-allocation-20261215/run.json",
+      "paper_reproduced": false
+    },
+    {
+      "id": "control-birnbaum-signs",
+      "direction": "control",
+      "title": "Birnbaum 等补充图 2 的双偏振频谱",
+      "summary": "按式（3），红线透射 88/88、关联 0/101，黑线透射 3/166、关联 30/121。另三组频移符号都不能使四条曲线同时吻合。",
+      "limitations": "变号仅作诊断，未确定作者计算中的偏差来源。",
+      "metrics_path": "directions/control/results/birnbaum-signs-20261215/metrics.json",
+      "run_path": "directions/control/results/birnbaum-signs-20261215/run.json",
+      "paper_reproduced": false
+    },
+    {
+      "id": "rearrangement-fast-imports",
+      "direction": "rearrangement",
+      "title": "快速原子组装图 3 的搬运下界",
+      "summary": "80% 独立装载时平均距离的期望下界为 3.467 格，图 3 的 Hungarian 和 GNN 分别为 0.5112、0.5120。",
+      "limitations": "此结论依赖距离单位和目标几何，不能直接归因于算法。",
+      "metrics_path": "directions/rearrangement/results/fast-imports-20261215/metrics.json",
+      "run_path": "directions/rearrangement/results/fast-imports-20261215/run.json",
+      "paper_reproduced": false
     }
   ]
 }
