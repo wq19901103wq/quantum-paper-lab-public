@@ -1,0 +1,47 @@
+{
+  "experiment": {
+    "id": "qec-dejmps-bell",
+    "direction": "qec",
+    "script": "scripts/dejmps_bell.py",
+    "environment": "../control/.deps/bk98"
+  },
+  "date": "2026-12-16",
+  "status": "passed",
+  "status_scope": "execution",
+  "paper_reproduced": false,
+  "exit_code": 0,
+  "scope": "按勘误先做双边随机旋转，对所有目标分量至少为一半的 Bell 对角态比较两种方法的十轮留存率。",
+  "result": "图 2 的 11 点仍通过。联立两轮后，十轮留存之比不超过 178.523362，网格及边界细化最高约 10.489。",
+  "limitations": "任意调整 Bell 对角误差分配仍不能解释约千倍，正文的停止规则未确认。",
+  "python": "Python 3.11.15",
+  "dependencies": "Python standard library",
+  "command": [
+    "python3",
+    "-B",
+    "scripts/dejmps_bell.py",
+    "--output",
+    "replay/dejmps-bell/metrics.json"
+  ],
+  "test_command": [
+    "python3",
+    "-B",
+    "-m",
+    "unittest",
+    "discover",
+    "-s",
+    "tests",
+    "-p",
+    "test_dejmps_bell.py"
+  ],
+  "sha256": {
+    "scripts/dejmps_bell.py": "783b15dc19bfea26ef7037c90885c6318f7aace514d15e973f2d4abcff1a6bbd",
+    "tests/test_dejmps_bell.py": "9e58cf627bca42ace1528a952c88cd132ce79a8adff52d08078d31fd6bcc5983",
+    "results/dejmps-bell-20261216/comparison.csv": "af1dc111885bc12de51021dcca90f2ac40b4efa11bdc85a2980f45273ef3924c",
+    "results/dejmps-bell-20261216/metrics.json": "e6b73c79afbc420056172f428e2bbee95dc35005313b6478d1632e6796bc4656",
+    "results/dejmps-bell-20261216/protocol.md": "6d1a35d11a13ced77f3eb817ab5305a10db3aca459eca8ebaf07c73f53ba4c00",
+    "results/dejmps-20261214/figure2.csv": "24be0de6eebf52f02a84aec5cc42c79b731ceb2c5ddb06c385ec112530d2f7c2"
+  },
+  "source_pdf_sha256": "9ccf117d76273260e1be51c9df3fcaa5adb91fae98a21a3e4000b360ceb0ff46",
+  "paper_id": "arxiv:quant-ph/9604039",
+  "reproduction_guide": "DEJMPS_BELL_COMPARISON.md"
+}

@@ -1,0 +1,98 @@
+{
+  "global_upper_bound": {
+    "ratio": 178.523362,
+    "exact": "9^10/(2*5^10)",
+    "single_round_ratio": 357.046723,
+    "strictly_below_1000": true
+  },
+  "grid": {
+    "A_grid": {
+      "min": 0.5,
+      "max": 1.0,
+      "step": 0.005,
+      "count": 101
+    },
+    "simplex_resolution": 33,
+    "points": 60095,
+    "werner_points": 695,
+    "distinct_states": 59501,
+    "distinct_werner_states": 101,
+    "non_werner_points": 59400,
+    "interior_points": 49600,
+    "boundary_points": 10495,
+    "min_ratio": 0.3486784401,
+    "min_at": [
+      0.5,
+      0.0,
+      0.0,
+      0.5
+    ],
+    "max_ratio": 10.475463251041,
+    "max_at": [
+      0.535,
+      0.0,
+      0.0,
+      0.465
+    ],
+    "interior_max_ratio": 7.323065692717,
+    "interior_max_at": [
+      0.55,
+      0.013636363636,
+      0.013636363636,
+      0.422727272727
+    ],
+    "boundary_min_ratio": 0.3486784401,
+    "boundary_min_at": [
+      0.5,
+      0.0,
+      0.0,
+      0.5
+    ]
+  },
+  "boundary": {
+    "fine_edges": {
+      "points": 60903,
+      "min_ratio": 0.3486784401,
+      "min_at": [
+        0.5,
+        0.0,
+        0.0,
+        0.5
+      ],
+      "max_ratio": 10.475463251041,
+      "max_at": [
+        0.535,
+        0.0,
+        0.0,
+        0.465
+      ]
+    },
+    "refined_C_or_D_edge_max": {
+      "A": 0.536806662529,
+      "ratio": 10.488736513031,
+      "allocation": [
+        0.536806662529,
+        0.0,
+        0.0,
+        0.463193337471
+      ]
+    }
+  },
+  "figure2": {
+    "points": 11,
+    "max_abs_diff": 0.003530443388812,
+    "tolerance": 0.006802721088435,
+    "passed": true,
+    "max_abs_diff_vs_archived_simulation": 9.3258734e-15,
+    "max_abs_diff_vs_archived_bennett": 7.771561e-16
+  },
+  "conclusions": [
+    "任意 Bell 对角分配且 A>=1/2 时，两方固定十轮的 DEJMPS/Bennett 留存倍率严格低于 1000；全域上界为 178.523362。",
+    "网格最大 10.475463，边界细化最大 10.488737；改误差分配不能产生正文所说的约千倍固定十轮优势。",
+    "图 2 的 11 个 Werner 点仍通过原 1/147 判据，改用非 Werner 初态只是本地扩展，不是原图。"
+  ],
+  "limitations": [
+    "理想独立 Bell 对，固定十轮；无噪声、有限池、繁殖、硬件或窃听。",
+    "严格界不是精确最大值；原文“约千倍”的精确初值和比较条件仍未确定。"
+  ]
+}

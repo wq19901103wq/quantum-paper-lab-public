@@ -492,6 +492,50 @@ MSE + Adam 训练；返回每轮末损失列表。数据已在 CPU 上。
 
 论文 Table 1 口径：≥98%、≥99%、100% 正确各自占的样本比例（%）。
 
+## [cnn_consistency.py](scripts/cnn_consistency.py)
+
+CNN 分配论文 Table 1 指标与整数错位数分布的一致性诊断（仅标准库）。
+
+### `count_range(N, q)`
+
+两位小数 half-up 的百分比 q/100 所允许的整数计数区间 [lo, hi]。
+
+### `sum_range(N, denom, p)`
+
+N*denom 个位置上的总体正确率 p/100 所允许的整数错位和区间。
+
+### `thresholds(denom)`
+
+
+
+### `tier_names(ks)`
+
+
+
+### `analyze(source, grid, m, N, acc, q, zero_tiers)`
+
+
+
+### `joint(n, m, N, accuracy, perfect, mode)`
+
+All four columns must come from the same histogram of wrong positions.
+
+### `compare_archive()`
+
+
+
+### `build_payload()`
+
+
+
+### `write_outputs(output, payload)`
+
+
+
+### `main(argv=None)`
+
+
+
 ## [cnn_label_ties.py](scripts/cnn_label_ties.py)
 
 CNN 分配标签歧义诊断（仅标准库）。

@@ -3821,6 +3821,58 @@ Deutsch et al. (10), conditional Bell populations on the full percentage grid.
 
 
 
+## [dejmps_bell.py](scripts/dejmps_bell.py)
+
+Rigorous fixed-ten-round DEJMPS/Bennett bound over Bell-diagonal A>=1/2.
+
+### `dejmps(A, B, C, D, rounds=10)`
+
+
+
+### `bennett(A, rounds=10)`
+
+
+
+### `ratio(A, B, C, D)`
+
+
+
+### `ceil6(num, den)`
+
+
+
+### `global_bound()`
+
+
+
+### `_point(p)`
+
+
+
+### `_upd(hi, lo, value, point)`
+
+
+
+### `scan_grid()`
+
+
+
+### `scan_edges()`
+
+
+
+### `refine_edge()`
+
+
+
+### `check_figure2()`
+
+
+
+### `run(output)`
+
+
+
 ## [dejmps_boundary.py](scripts/dejmps_boundary.py)
 
 Offline DEJMPS equation (10) boundary diagnostics; standard library only.

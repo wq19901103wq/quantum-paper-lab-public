@@ -1,0 +1,47 @@
+{
+  "experiment": {
+    "id": "rearrangement-cnn-consistency",
+    "direction": "rearrangement",
+    "script": "scripts/cnn_consistency.py",
+    "environment": "../control/.deps/bk98"
+  },
+  "date": "2026-12-16",
+  "status": "passed",
+  "status_scope": "execution",
+  "paper_reproduced": false,
+  "exit_code": 0,
+  "scope": "从图 6–8 核对横轴，按整数错位数检验四列百分数，重算表 2 时间比。",
+  "result": "只统计原子时两组无法同时满足四项。全网格计分三组均有解，但即使空格全对，旧模型的准确率仍至少低 20.40 个百分点。",
+  "limitations": "原训练通道和选模条件未知，完整计分公式仍待确认。",
+  "python": "Python 3.11.15",
+  "dependencies": "Python standard library",
+  "command": [
+    "python3",
+    "-B",
+    "scripts/cnn_consistency.py",
+    "--output",
+    "replay/cnn-consistency/metrics.json"
+  ],
+  "test_command": [
+    "python3",
+    "-B",
+    "-m",
+    "unittest",
+    "discover",
+    "-s",
+    "tests",
+    "-p",
+    "test_cnn_consistency.py"
+  ],
+  "sha256": {
+    "scripts/cnn_consistency.py": "bcba1a29add711061651a21fdba4356bcf8a618ac70355082c36ce267c0a3a1b",
+    "tests/test_cnn_consistency.py": "c578481e53d86d65049d3bda7f1cd90bbaaaee1c42a243bfdee3d211d746d7a1",
+    "results/cnn-consistency-20261216/comparison.csv": "45388b9ca013111ab593f241c54546235f5c19d6d8acc201fd5d014f47e0bf74",
+    "results/cnn-consistency-20261216/metrics.json": "c979d89ab5687a8ca7aa9e3db50d8cc8ac762ac270e7bf17a11aa5dd70eabf5f",
+    "results/cnn-consistency-20261216/protocol.md": "994b1e4eb45208d2257c2d7cef5e9e0da3902bc74892a7aa01ddc65500a7795e",
+    "results/local-cnn-assignment/metrics.json": "0c9bc30cc07a23c44e84881dbf71b7524539cd8349b60f3264bec678fa0bac04"
+  },
+  "source_pdf_sha256": "b0f834e81feeda0d6f43e18ab29085c5e9c3ab4a4dfe5ff21db4de7423138632",
+  "paper_id": "https://inspirehep.net/files/27f467c317b229764f23aa7a84dcbae1",
+  "reproduction_guide": "CNN_CONSISTENCY_COMPARISON.md"
+}
