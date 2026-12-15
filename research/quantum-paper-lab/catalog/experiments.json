@@ -2266,6 +2266,55 @@
       "environment": ".deps/bk98",
       "script": "scripts/mot_mixture.py",
       "scope": "复算 200 对轨迹的两组 25 步均值，检验能否用一组共同种子权重同时对齐。"
+    },
+    {
+      "id": "control-birnbaum-delay",
+      "direction": "control",
+      "environment": ".deps/bk98",
+      "script": "scripts/birnbaum_delay.py",
+      "scope": "按同组理论稿图 6 的双模截断，求光子探测后的条件演化，对照 501 个时间点。"
+    },
+    {
+      "id": "rearrangement-atommovr-rounds",
+      "direction": "rearrangement",
+      "environment": ".venv-rl",
+      "script": "scripts/atommovr_rounds.py",
+      "scope": "逐轮回放基线的全部 2,076 次失败，按原 30 轮核对终态，再把内部规划上限增加到 60 轮。"
+    },
+    {
+      "id": "control-broadband-network",
+      "direction": "control",
+      "environment": ".deps/bk98",
+      "script": "scripts/broadband_network.py",
+      "scope": "从两台独立双模腔传播四路真空噪声，逐频率求最优增益，对照图 6 和正文。"
+    },
+    {
+      "id": "qec-dejmps-matched",
+      "direction": "qec",
+      "environment": "../control/.deps/bk98",
+      "script": "scripts/dejmps_matched.py",
+      "scope": "固定 Deutsch 十轮的输出为目标，对初始保真度 (0.5, 0.55] 求 Bennett 首达轮数和双方留存率比。"
+    },
+    {
+      "id": "rearrangement-mmh-supply",
+      "direction": "rearrangement",
+      "environment": ".venv-rl",
+      "script": "scripts/mmh_supply.py",
+      "scope": "按局部供给必要条件计算独立抽取 20 个初态时，距离和帧数同时低于原表舍入上端的概率上界。"
+    },
+    {
+      "id": "qec-lahiri-standard",
+      "direction": "qec",
+      "environment": "../control/.deps/bk98",
+      "script": "scripts/lahiri_standard.py",
+      "scope": "按公开 qLDPC 的 CSS 标准形计算 12 个逻辑位，逐位核对上游库和论文。"
+    },
+    {
+      "id": "control-neutral-quadrature",
+      "direction": "control",
+      "environment": ".deps/bk98",
+      "script": "scripts/neutral_quadrature.py",
+      "scope": "对独立均匀相位做周期求积，按活跃原子数分组，复算四个时变损失。"
     }
   ]
 }

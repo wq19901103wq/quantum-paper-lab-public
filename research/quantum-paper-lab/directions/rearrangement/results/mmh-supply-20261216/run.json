@@ -1,0 +1,49 @@
+{
+  "experiment": {
+    "id": "rearrangement-mmh-supply",
+    "direction": "rearrangement",
+    "script": "scripts/mmh_supply.py"
+  },
+  "status": "passed",
+  "result_kind": "supply_bound",
+  "status_scope": "execution",
+  "exit_code": 0,
+  "paper_reproduced": false,
+  "scope": "按局部供给必要条件计算独立抽取 20 个初态时，距离和帧数同时低于原表舍入上端的概率上界。",
+  "command": [
+    "python3.11",
+    "-B",
+    "scripts/mmh_supply.py",
+    "--output",
+    "replay/mmh-supply/metrics.json"
+  ],
+  "test_command": [
+    "python3.11",
+    "-B",
+    "-m",
+    "unittest",
+    "discover",
+    "-s",
+    "tests",
+    "-p",
+    "test_mmh_supply.py"
+  ],
+  "summary": "本地 75% 装载假设下，40² 和 60² 两组概率分别不超过 2.331×10⁻¹²⁴ 和 7.572×10⁻²⁵⁵。",
+  "limitations": "小规模尚不能排除，作者装载与坐标规则未知。",
+  "sha256": {
+    "results/minimax-20261027/metrics.json": "12a5bb2c96a350fdedc850fea25d00f82878c675f85a20a2246b4a8e4aa75deb",
+    "results/mmh-lattice-20261215/metrics.json": "b37b16463c3d356f45105ef22d5c4ee646df3160e77a3db236686dcfc38fdc0b",
+    "results/mmh-supply-20261216/comparison.csv": "c963221b50d053954e9cba8310bbf2b50c92898f7937c6a52a529b5a75134986",
+    "results/mmh-supply-20261216/metrics.json": "43bfef53387aa7681789df468b9b5e8b6eacdebd16d701789be8703f31bfd54c",
+    "results/mmh-supply-20261216/protocol.md": "415a6696b5ef74f8c64c71110506b6bcdda5b8eaea60d7a37a0a3a337f313322",
+    "scripts/mmh_supply.py": "6e071f1e75e6078c8b00020a3d6d8354f93813b61bef912fc35e6d8e8c187a61",
+    "tests/test_mmh_supply.py": "ce6a9694f303aa7ded6c594c5db170f5ca442ccfb45bf48f8f8fbfc71bbe8df0"
+  },
+  "environment": {
+    "python": "3.11.15",
+    "packages": {}
+  },
+  "paper_id": "https://ojs.aaai.org/index.php/AAAI/article/view/39967",
+  "paper": "https://doi.org/10.1609/aaai.v40i32.39967",
+  "script_sha256": "6e071f1e75e6078c8b00020a3d6d8354f93813b61bef912fc35e6d8e8c187a61"
+}

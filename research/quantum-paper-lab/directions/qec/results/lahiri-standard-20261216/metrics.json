@@ -1,0 +1,941 @@
+{
+  "scope": "Lahiri gross code standard-form CSS logical basis diagnostic",
+  "paper_url": "https://arxiv.org/pdf/2611.18504v2#page=6",
+  "flip_url": "https://arxiv.org/pdf/2611.18504v2#page=21",
+  "bravyi_url": "https://arxiv.org/pdf/2308.07915v2",
+  "upstream_url": "https://github.com/qLDPCOrg/qLDPC/blob/b1c8df6f043fa77b31385352ea32f8373876db8c/src/qldpc/codes/common.py",
+  "upstream_sha256": "791ee4393f797d6659290d9bd505444e176c01b572b585e122edd41d53b5c108",
+  "author_disclosed_upstream": false,
+  "paper_reproduced": false,
+  "reproduction_status": "diagnostic-only",
+  "target": "010101000000",
+  "bravyi_bits": "010010000011",
+  "bravyi_paper_difference": {
+    "xor": "000111000011",
+    "positions": [
+      3,
+      4,
+      5,
+      10,
+      11
+    ],
+    "hamming": 5
+  },
+  "flip": [
+    3,
+    10,
+    17,
+    19,
+    25,
+    28,
+    34,
+    39,
+    43,
+    53,
+    58,
+    67,
+    77,
+    80,
+    82,
+    85,
+    87,
+    96,
+    100,
+    101,
+    104,
+    113,
+    116,
+    118,
+    120,
+    121,
+    132,
+    136,
+    137,
+    143
+  ],
+  "input_checks": {
+    "rank_x_checks": 66,
+    "rank_z_checks": 66,
+    "x_z_checks_commute": true,
+    "logical_x_commutes_z_checks": true,
+    "logical_z_commutes_x_checks": true,
+    "logical_symplectic_dual": true,
+    "flip_commutes_z_checks": true,
+    "flip_syndrome": "010010000011",
+    "rank_x_ok": true,
+    "rank_z_ok": true
+  },
+  "input_sha256": {
+    "lahiri_standard.py": "aa03eed4b55a82dbdb4051df94f7a53f016e94dfd623f0d3a3d29fc516dccb7a",
+    "lahiri_gross_basis.py": "ec559489e629277a51b793fe9b53151d71e76203cff4e36769979f51933e2e0e",
+    "lahiri_logical.py": "bb05828d6d141752062489d54243767aebc04fa1d8bfe7f5a17a0b9bb431311f",
+    "lahiri_rowspace.py": "f8be3a265cdc8a7ab6fdba2f01f0a0ac4ea90778ff3bb124e592f458d5954512",
+    "lahiri_incidence.py": "1a033132fa9c92baed589e2ed0367bea159a0575ba36166a5a277d759f43ba03",
+    "lahiri_automorphisms.py": "fea7b85e797401813b0ae637f96312f60a0dc86aaabd56eaf52650b307ead79d",
+    "lahiri_gross.py": "f96e7ecc55d7ff8572261b273378fb8ce1b3321bc1f4cb5c57a709cbf8c4d045"
+  },
+  "standard_form": {
+    "css_order": "XZ",
+    "logical_x_int": [
+      2383298657112163897236301992256107184128,
+      3062561746957326652096312498227398049792,
+      5528280004132274278628766061167330197504,
+      11939056731487872706716384876663849091072,
+      22459079189677046802248190920945754439680,
+      44604917803859617081539562275621524471808,
+      87509725097429334092913951122289789501440,
+      174906015723193595361459128750454029156352,
+      1742285595500432072697623107314399576064000,
+      3484571191000864145395246214628799152128000,
+      5923687283337733378874699453477952793083904,
+      11847290825311731089452179795564899820634112
+    ],
+    "logical_z_int": [
+      1361129467683753910596853274362192842498,
+      2722258935367507769247657231481710496516,
+      5444517870735015783832366636113091359105,
+      10889035741470031477939769825022272251458,
+      21778071482940062568424140918129065932804,
+      43556142965880123658747555242213298303368,
+      87112285931760247317273744211911276217104,
+      174224571863520494266202884477237120909984,
+      1393796574908163946988224233987939271615236,
+      2787593149816327893608103881762086749209224,
+      5575186299632655785700328122795763220874448,
+      11150372599265311571400656245310120184514976
+    ],
+    "bit_order": "LSB is physical qubit 0",
+    "column_order": [
+      130,
+      131,
+      132,
+      133,
+      134,
+      135,
+      136,
+      137,
+      140,
+      141,
+      142,
+      143,
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16,
+      17,
+      18,
+      19,
+      20,
+      21,
+      22,
+      23,
+      24,
+      25,
+      26,
+      27,
+      28,
+      29,
+      30,
+      31,
+      32,
+      33,
+      34,
+      35,
+      36,
+      37,
+      38,
+      39,
+      40,
+      41,
+      42,
+      43,
+      44,
+      45,
+      46,
+      47,
+      48,
+      49,
+      50,
+      51,
+      52,
+      53,
+      54,
+      55,
+      60,
+      61,
+      66,
+      67,
+      72,
+      73,
+      74,
+      75,
+      78,
+      79,
+      56,
+      57,
+      58,
+      59,
+      62,
+      63,
+      64,
+      65,
+      68,
+      69,
+      70,
+      71,
+      76,
+      77,
+      80,
+      81,
+      82,
+      83,
+      84,
+      85,
+      86,
+      87,
+      88,
+      89,
+      90,
+      91,
+      92,
+      93,
+      94,
+      95,
+      96,
+      97,
+      98,
+      99,
+      100,
+      101,
+      102,
+      103,
+      104,
+      105,
+      106,
+      107,
+      108,
+      109,
+      110,
+      111,
+      112,
+      113,
+      114,
+      115,
+      116,
+      117,
+      118,
+      119,
+      120,
+      121,
+      122,
+      123,
+      124,
+      125,
+      126,
+      127,
+      128,
+      129,
+      138,
+      139
+    ],
+    "logical_dimension": 12,
+    "rank_x": 66,
+    "rank_z": 66,
+    "readout": "110001110001",
+    "readout_vs_paper": {
+      "xor": "100100110001",
+      "positions": [
+        0,
+        3,
+        6,
+        7,
+        11
+      ],
+      "hamming": 5
+    },
+    "readout_vs_bravyi": {
+      "xor": "100011110010",
+      "positions": [
+        0,
+        4,
+        5,
+        6,
+        7,
+        10
+      ],
+      "hamming": 6
+    },
+    "validity": {
+      "x_z_commute": true,
+      "z_x_commute": true,
+      "symplectic": true
+    },
+    "basis_vs_bravyi": {
+      "x_rows_same_coset": 0,
+      "z_rows_same_coset": 0,
+      "same_basis": false,
+      "transform_identity": false,
+      "X_in_ref": [
+        2240,
+        576,
+        1714,
+        3848,
+        1728,
+        3840,
+        2048,
+        384,
+        60,
+        3,
+        16,
+        18
+      ],
+      "Z_in_ref": [
+        1408,
+        1536,
+        36,
+        12,
+        960,
+        2024,
+        2660,
+        1764,
+        4,
+        1,
+        23,
+        39
+      ]
+    }
+  },
+  "css_swap_diagnostic": {
+    "css_order": "ZX",
+    "logical_x_int": [
+      5444517870735015760146748687348630844342,
+      10889035741470031477792199024540070765046,
+      21778071482940061978054536090733198284433,
+      43556142965880123956109072181466396568866,
+      87112285931760246977189562740345604802978,
+      174224571863520493954379107466293773603653,
+      348449143727040987224015183210732039195858,
+      696898287454081973494112336604651169307139,
+      1393796574908163946988224672932157762675782,
+      2787593149816327892998919483910298966105520,
+      5575186299632655785997837814899162028063585,
+      11150372599265311571136203776994612723066148
+    ],
+    "logical_z_int": [
+      6189976104411171853496062214765411303424,
+      12274428812552334381743894834108912631808,
+      24548857625104668763487789668217825263616,
+      43719477076916301454545457265644817874944,
+      87314920711225208870806649521830811926528,
+      174626917957471658747692101655918756757504,
+      349197171997007328265585517024147983564800,
+      698270310551407262492886769038837143306240,
+      1396537697637924897674680888069724156461056,
+      2787715947677319073069824837937910111010816,
+      5575407704559965002846150513746201089671168,
+      11150756175165703831214927449796311833903104
+    ],
+    "column_order": [
+      132,
+      133,
+      134,
+      135,
+      136,
+      137,
+      138,
+      139,
+      140,
+      141,
+      142,
+      143,
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16,
+      17,
+      18,
+      19,
+      20,
+      21,
+      22,
+      23,
+      24,
+      25,
+      26,
+      27,
+      28,
+      29,
+      30,
+      31,
+      32,
+      33,
+      34,
+      35,
+      36,
+      37,
+      38,
+      39,
+      40,
+      41,
+      42,
+      43,
+      44,
+      45,
+      46,
+      47,
+      48,
+      49,
+      50,
+      51,
+      52,
+      53,
+      54,
+      55,
+      56,
+      57,
+      58,
+      59,
+      72,
+      73,
+      74,
+      75,
+      78,
+      79,
+      60,
+      61,
+      62,
+      63,
+      64,
+      65,
+      66,
+      67,
+      68,
+      69,
+      70,
+      71,
+      76,
+      77,
+      80,
+      81,
+      82,
+      83,
+      84,
+      85,
+      86,
+      87,
+      88,
+      89,
+      90,
+      91,
+      92,
+      93,
+      94,
+      95,
+      96,
+      97,
+      98,
+      99,
+      100,
+      101,
+      102,
+      103,
+      104,
+      105,
+      106,
+      107,
+      108,
+      109,
+      110,
+      111,
+      112,
+      113,
+      114,
+      115,
+      116,
+      117,
+      118,
+      119,
+      120,
+      121,
+      122,
+      123,
+      124,
+      125,
+      126,
+      127,
+      128,
+      129,
+      130,
+      131
+    ],
+    "readout": "100011110101",
+    "readout_vs_paper": {
+      "xor": "110110110101",
+      "positions": [
+        0,
+        1,
+        3,
+        4,
+        6,
+        7,
+        9,
+        11
+      ],
+      "hamming": 8
+    },
+    "readout_vs_bravyi": {
+      "xor": "110001110110",
+      "positions": [
+        0,
+        1,
+        5,
+        6,
+        7,
+        9,
+        10
+      ],
+      "hamming": 7
+    },
+    "validity": {
+      "x_z_commute": true,
+      "z_x_commute": true,
+      "symplectic": true
+    },
+    "basis_vs_bravyi": {
+      "x_rows_same_coset": 0,
+      "z_rows_same_coset": 0,
+      "same_basis": false,
+      "transform_identity": false,
+      "X_in_ref": [
+        33,
+        580,
+        3958,
+        76,
+        1367,
+        2440,
+        108,
+        1361,
+        2448,
+        18,
+        60,
+        1475
+      ],
+      "Z_in_ref": [
+        2305,
+        3840,
+        3328,
+        383,
+        1882,
+        1366,
+        2623,
+        3034,
+        86,
+        4056,
+        3614,
+        1408
+      ]
+    }
+  },
+  "sixteen_candidates": [
+    {
+      "candidate": "LR-ij-left-X",
+      "same_basis_primary": false,
+      "x_rows_match_primary": 0,
+      "z_rows_match_primary": 0,
+      "same_basis_css_swap": false
+    },
+    {
+      "candidate": "LR-ij-left-Z",
+      "same_basis_primary": false,
+      "x_rows_match_primary": 0,
+      "z_rows_match_primary": 0,
+      "same_basis_css_swap": false
+    },
+    {
+      "candidate": "LR-ij-right-X",
+      "same_basis_primary": false,
+      "x_rows_match_primary": 0,
+      "z_rows_match_primary": 0,
+      "same_basis_css_swap": false
+    },
+    {
+      "candidate": "LR-ij-right-Z",
+      "same_basis_primary": false,
+      "x_rows_match_primary": 0,
+      "z_rows_match_primary": 0,
+      "same_basis_css_swap": false
+    },
+    {
+      "candidate": "LR-ji-left-X",
+      "same_basis_primary": false,
+      "x_rows_match_primary": 0,
+      "z_rows_match_primary": 0,
+      "same_basis_css_swap": false
+    },
+    {
+      "candidate": "LR-ji-left-Z",
+      "same_basis_primary": false,
+      "x_rows_match_primary": 0,
+      "z_rows_match_primary": 0,
+      "same_basis_css_swap": false
+    },
+    {
+      "candidate": "LR-ji-right-X",
+      "same_basis_primary": false,
+      "x_rows_match_primary": 0,
+      "z_rows_match_primary": 0,
+      "same_basis_css_swap": false
+    },
+    {
+      "candidate": "LR-ji-right-Z",
+      "same_basis_primary": false,
+      "x_rows_match_primary": 0,
+      "z_rows_match_primary": 0,
+      "same_basis_css_swap": false
+    },
+    {
+      "candidate": "RL-ij-left-X",
+      "same_basis_primary": false,
+      "x_rows_match_primary": 0,
+      "z_rows_match_primary": 0,
+      "same_basis_css_swap": false
+    },
+    {
+      "candidate": "RL-ij-left-Z",
+      "same_basis_primary": false,
+      "x_rows_match_primary": 0,
+      "z_rows_match_primary": 0,
+      "same_basis_css_swap": false
+    },
+    {
+      "candidate": "RL-ij-right-X",
+      "same_basis_primary": false,
+      "x_rows_match_primary": 0,
+      "z_rows_match_primary": 0,
+      "same_basis_css_swap": false
+    },
+    {
+      "candidate": "RL-ij-right-Z",
+      "same_basis_primary": false,
+      "x_rows_match_primary": 0,
+      "z_rows_match_primary": 0,
+      "same_basis_css_swap": false
+    },
+    {
+      "candidate": "RL-ji-left-X",
+      "same_basis_primary": false,
+      "x_rows_match_primary": 0,
+      "z_rows_match_primary": 0,
+      "same_basis_css_swap": false
+    },
+    {
+      "candidate": "RL-ji-left-Z",
+      "same_basis_primary": false,
+      "x_rows_match_primary": 0,
+      "z_rows_match_primary": 1,
+      "same_basis_css_swap": false
+    },
+    {
+      "candidate": "RL-ji-right-X",
+      "same_basis_primary": false,
+      "x_rows_match_primary": 0,
+      "z_rows_match_primary": 0,
+      "same_basis_css_swap": false
+    },
+    {
+      "candidate": "RL-ji-right-Z",
+      "same_basis_primary": false,
+      "x_rows_match_primary": 0,
+      "z_rows_match_primary": 0,
+      "same_basis_css_swap": false
+    }
+  ],
+  "primary_same_basis_as_bravyi": false,
+  "css_swap_same_basis_as_bravyi": false,
+  "primary_same_basis_candidates": [],
+  "css_swap_same_basis_candidates": [],
+  "automorphisms": {
+    "count": 144,
+    "rowspaces_preserved": true,
+    "all_actions_invertible": true,
+    "all_z_actions_dual": true,
+    "all_cosets_restored": true,
+    "all_flip_readouts_match": true,
+    "distinct_readouts": 36,
+    "readout_histogram": [
+      {
+        "bitstring": "000110100000",
+        "count": 4,
+        "hamming": 4
+      },
+      {
+        "bitstring": "000110100110",
+        "count": 4,
+        "hamming": 6
+      },
+      {
+        "bitstring": "000110101011",
+        "count": 4,
+        "hamming": 7
+      },
+      {
+        "bitstring": "000110101101",
+        "count": 4,
+        "hamming": 7
+      },
+      {
+        "bitstring": "001000000000",
+        "count": 4,
+        "hamming": 4
+      },
+      {
+        "bitstring": "001000000110",
+        "count": 4,
+        "hamming": 6
+      },
+      {
+        "bitstring": "001000001011",
+        "count": 4,
+        "hamming": 7
+      },
+      {
+        "bitstring": "001000001101",
+        "count": 4,
+        "hamming": 7
+      },
+      {
+        "bitstring": "001110100000",
+        "count": 4,
+        "hamming": 5
+      },
+      {
+        "bitstring": "001110100110",
+        "count": 4,
+        "hamming": 7
+      },
+      {
+        "bitstring": "001110101011",
+        "count": 4,
+        "hamming": 8
+      },
+      {
+        "bitstring": "001110101101",
+        "count": 4,
+        "hamming": 8
+      },
+      {
+        "bitstring": "010010010011",
+        "count": 4,
+        "hamming": 6
+      },
+      {
+        "bitstring": "010010010101",
+        "count": 4,
+        "hamming": 6
+      },
+      {
+        "bitstring": "010010011000",
+        "count": 4,
+        "hamming": 5
+      },
+      {
+        "bitstring": "010010011110",
+        "count": 4,
+        "hamming": 7
+      },
+      {
+        "bitstring": "011100110011",
+        "count": 4,
+        "hamming": 6
+      },
+      {
+        "bitstring": "011100110101",
+        "count": 4,
+        "hamming": 6
+      },
+      {
+        "bitstring": "011100111000",
+        "count": 4,
+        "hamming": 5
+      },
+      {
+        "bitstring": "011100111110",
+        "count": 4,
+        "hamming": 7
+      },
+      {
+        "bitstring": "100011100010",
+        "count": 4,
+        "hamming": 6
+      },
+      {
+        "bitstring": "100011100100",
+        "count": 4,
+        "hamming": 6
+      },
+      {
+        "bitstring": "100011101001",
+        "count": 4,
+        "hamming": 7
+      },
+      {
+        "bitstring": "100011101111",
+        "count": 4,
+        "hamming": 9
+      },
+      {
+        "bitstring": "100101000010",
+        "count": 4,
+        "hamming": 3
+      },
+      {
+        "bitstring": "100101000100",
+        "count": 4,
+        "hamming": 3
+      },
+      {
+        "bitstring": "100101001001",
+        "count": 4,
+        "hamming": 4
+      },
+      {
+        "bitstring": "100101001111",
+        "count": 4,
+        "hamming": 6
+      },
+      {
+        "bitstring": "110001110001",
+        "count": 4,
+        "hamming": 5
+      },
+      {
+        "bitstring": "110001110111",
+        "count": 4,
+        "hamming": 7
+      },
+      {
+        "bitstring": "110001111010",
+        "count": 4,
+        "hamming": 6
+      },
+      {
+        "bitstring": "110001111100",
+        "count": 4,
+        "hamming": 6
+      },
+      {
+        "bitstring": "111001110001",
+        "count": 4,
+        "hamming": 6
+      },
+      {
+        "bitstring": "111001110111",
+        "count": 4,
+        "hamming": 8
+      },
+      {
+        "bitstring": "111001111010",
+        "count": 4,
+        "hamming": 7
+      },
+      {
+        "bitstring": "111001111100",
+        "count": 4,
+        "hamming": 7
+      }
+    ],
+    "target_exact_matches": 0,
+    "target_reachable": false,
+    "minimum_hamming": 3
+  },
+  "comparisons": [
+    {
+      "metric": "primary_readout_vs_paper",
+      "reference": "010101000000",
+      "calculated": "110001110001",
+      "delta": 5,
+      "tolerance": 0,
+      "source": "2611.18504v2 Table I p6"
+    },
+    {
+      "metric": "primary_readout_vs_bravyi",
+      "reference": "010010000011",
+      "calculated": "110001110001",
+      "delta": 6,
+      "tolerance": 0,
+      "source": "Bravyi 2308.07915v2 eq(16), Table 7"
+    },
+    {
+      "metric": "bravyi_vs_paper",
+      "reference": "010101000000",
+      "calculated": "010010000011",
+      "delta": 5,
+      "tolerance": 0,
+      "source": "Bravyi reference"
+    },
+    {
+      "metric": "css_swap_readout_vs_paper",
+      "reference": "010101000000",
+      "calculated": "100011110101",
+      "delta": 8,
+      "tolerance": 0,
+      "source": "local CSS-order diagnostic"
+    },
+    {
+      "metric": "css_swap_readout_vs_bravyi",
+      "reference": "010010000011",
+      "calculated": "100011110101",
+      "delta": 7,
+      "tolerance": 0,
+      "source": "local CSS-order diagnostic"
+    },
+    {
+      "metric": "automorphism_min_hamming_local",
+      "reference": 0,
+      "calculated": 3,
+      "delta": 3,
+      "tolerance": 0,
+      "source": "144 automorphisms; local extension"
+    },
+    {
+      "metric": "automorphism_target_matches_local",
+      "reference": 1,
+      "calculated": 0,
+      "delta": -1,
+      "tolerance": 0,
+      "source": "144 automorphisms; local extension"
+    }
+  ],
+  "limitations": [
+    "Authors did not disclose qLDPC or their ordered logical operators",
+    "Standard-form basis is not asserted to be the author's basis",
+    "Automorphism target hits are local extensions, not paper conditions",
+    "No circuit resource or fault-tolerance reproduction"
+  ]
+}

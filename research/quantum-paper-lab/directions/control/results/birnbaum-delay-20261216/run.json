@@ -1,0 +1,75 @@
+{
+  "experiment": {
+    "id": "control-birnbaum-delay",
+    "direction": "control",
+    "script": "scripts/birnbaum_delay.py"
+  },
+  "status": "passed",
+  "result_kind": "conditional_dynamics",
+  "status_scope": "execution",
+  "exit_code": 0,
+  "paper_reproduced": false,
+  "scope": "按同组理论稿图 6 的双模截断，求光子探测后的条件演化，对照 501 个时间点。",
+  "command": [
+    "python3.11",
+    "-B",
+    "scripts/birnbaum_delay.py",
+    "--output",
+    "replay/birnbaum-delay/metrics.json"
+  ],
+  "test_command": [
+    "python3.11",
+    "-B",
+    "-m",
+    "unittest",
+    "discover",
+    "-s",
+    "tests",
+    "-p",
+    "test_birnbaum_delay.py"
+  ],
+  "summary": "首次上穿 1 的时间为 79.993 ns，正文约 80 ns。501 点中 450 点落在半线宽内。",
+  "limitations": "同组理论稿的 51 点仍超差，不能将该图截断推广到静态频谱。",
+  "sha256": {
+    "results/birnbaum-delay-20261216/comparison.csv": "57af97c06827cd4108fb5ca1344ab484f8cf90837595f59249bc1003e0f59125",
+    "results/birnbaum-delay-20261216/comparison.png": "a4731da1ff5d4906c101b63092a18ee1df9f664bf4d8cc9b6f1252c2e57e62a3",
+    "results/birnbaum-delay-20261216/metrics.json": "21cfe971d35263fbc715cb2569eac0592b2a1a565a39545c97f21de0c6a70872",
+    "results/birnbaum-delay-20261216/protocol.md": "d213e0bcfb157f78c0f9591baa4c139871db1a00df9f9f240cf96c55ca43a534",
+    "results/birnbaum-delay-20261216/reference.csv": "5385a41552d30b4c7f6387b2f7b79896954cea9b8cc9c756c5b942362aeeb8ca",
+    "scripts/birnbaum_blockade.py": "082b72b6bd61c2090b38057143f21655d217ee453c6faf5f83f89151a32eb6bb",
+    "scripts/birnbaum_delay.py": "d3667c673c7801707925e49e5e4db97b85d0d2d28547677ace00855c4384c626",
+    "scripts/plot_birnbaum_delay.py": "2882c87f024496d01e23e963dad15bc393dd777b74f4553bb806e4ae059ab8b6",
+    "scripts/read_birnbaum_delay.py": "8ba4c78d111104091356877f9fb3f172018d7a99f7cb955255da543cefd8206e",
+    "scripts/read_birnbaum_figures.py": "0b4e76a27ff5bccd17ede931280753b4a5d472f558bc0236c8f3cfd1c2c6322a",
+    "tests/test_birnbaum_delay.py": "931d5beef15fde7b629f7cc4d111fd788aa15f952fc76f478d29b217354254df"
+  },
+  "environment": {
+    "python": "3.11.15",
+    "packages": {
+      "numpy": "1.26.4",
+      "scipy": "1.12.0",
+      "qutip": "5.3.1",
+      "matplotlib": "3.7.2"
+    }
+  },
+  "paper_id": "doi:10.1038/nature03804",
+  "paper": "https://arxiv.org/pdf/quant-ph/0507065v1#page=8",
+  "script_sha256": "d3667c673c7801707925e49e5e4db97b85d0d2d28547677ace00855c4384c626",
+  "primary_paper": "https://doi.org/10.1038/nature03804",
+  "source_archive": "https://arxiv.org/src/quant-ph/0507065v1",
+  "source_sha256": "d4a4ae465395ccaa665af1f9d38cba4bad1ddcbb3dd08c6ab8668c1d1df5739f",
+  "eps_sha256": "87dbd5c4b920f17a168196a6b44b87df3d1558537bfc6b52659e567cf417eb74",
+  "eps_command": [
+    "python3.11",
+    "-B",
+    "scripts/read_birnbaum_delay.py",
+    "g2_of_tau.eps",
+    "replay/birnbaum-delay/reference.csv"
+  ],
+  "figure_command": [
+    "python3.11",
+    "-B",
+    "scripts/plot_birnbaum_delay.py",
+    "replay/birnbaum-delay"
+  ]
+}

@@ -5302,6 +5302,86 @@
       "topic_ids": [
         "quantum-control"
       ]
+    },
+    {
+      "id": "birnbaum-delay-comparison",
+      "path": "directions/control/BIRNBAUM_DELAY_COMPARISON.md",
+      "title": "光子阻塞的有限时延",
+      "category": "implementation",
+      "summary": "按同组理论稿图 6 的双模截断，求光子探测后的条件演化，对照 501 个时间点。",
+      "topic_ids": [
+        "kimble-lab",
+        "reproduction-methods"
+      ]
+    },
+    {
+      "id": "atommovr-rounds-comparison",
+      "path": "directions/rearrangement/ATOMMOVR_ROUNDS_COMPARISON.md",
+      "title": "AtomMovr 图 5c 的规划轮数",
+      "category": "implementation",
+      "summary": "逐轮回放基线的全部 2,076 次失败，按原 30 轮核对终态，再把内部规划上限增加到 60 轮。",
+      "topic_ids": [
+        "rearrangement"
+      ]
+    },
+    {
+      "id": "broadband-network-comparison",
+      "path": "directions/control/BROADBAND_NETWORK_COMPARISON.md",
+      "title": "宽带传态图 6 的四模噪声",
+      "category": "implementation",
+      "summary": "从两台独立双模腔传播四路真空噪声，逐频率求最优增益，对照图 6 和正文。",
+      "topic_ids": [
+        "kimble-lab",
+        "quantum-networks",
+        "quantum-squeezing",
+        "reproduction-methods"
+      ]
+    },
+    {
+      "id": "dejmps-matched-comparison",
+      "path": "directions/qec/DEJMPS_MATCHED_COMPARISON.md",
+      "title": "Deutsch 提纯的同保真度比较",
+      "category": "implementation",
+      "summary": "固定 Deutsch 十轮的输出为目标，对初始保真度 (0.5, 0.55] 求 Bennett 首达轮数和双方留存率比。",
+      "topic_ids": [
+        "noise-qec",
+        "reproduction-methods"
+      ]
+    },
+    {
+      "id": "mmh-supply-comparison",
+      "path": "directions/rearrangement/MMH_SUPPLY_COMPARISON.md",
+      "title": "MMH 表 1 的原子供给约束",
+      "category": "implementation",
+      "summary": "按局部供给必要条件计算独立抽取 20 个初态时，距离和帧数同时低于原表舍入上端的概率上界。",
+      "topic_ids": [
+        "rearrangement"
+      ]
+    },
+    {
+      "id": "lahiri-standard-comparison",
+      "path": "directions/qec/LAHIRI_STANDARD_COMPARISON.md",
+      "title": "Lahiri 表 I 与 qLDPC 标准形",
+      "category": "implementation",
+      "summary": "按公开 qLDPC 的 CSS 标准形计算 12 个逻辑位，逐位核对上游库和论文。",
+      "topic_ids": [
+        "noise-qec",
+        "compilation",
+        "reproduction-methods"
+      ]
+    },
+    {
+      "id": "neutral-quadrature-comparison",
+      "path": "directions/control/NEUTRAL_QUADRATURE_COMPARISON.md",
+      "title": "中性原子门图 3D 的随机相位",
+      "category": "implementation",
+      "summary": "对独立均匀相位做周期求积，按活跃原子数分组，复算四个时变损失。",
+      "topic_ids": [
+        "kimble-lab",
+        "neutral-atom-foundations",
+        "quantum-networks",
+        "reproduction-methods"
+      ]
     }
   ],
   "search_goal_groups": [
@@ -8404,7 +8484,8 @@
         "neutral-modes-comparison",
         "neutral-phases-comparison",
         "neutral-motion-grid-comparison",
-        "neutral-binary-comparison"
+        "neutral-binary-comparison",
+        "neutral-quadrature-comparison"
       ],
       "relations": [
         {
@@ -8456,6 +8537,11 @@
           "catalog": "runs",
           "id": "control-neutral-binary",
           "reason": "共享四个等权相位，原子独立选同相或反相，求解两组亮态并检查整个概率区间。"
+        },
+        {
+          "catalog": "runs",
+          "id": "control-neutral-quadrature",
+          "reason": "对独立均匀相位做周期求积，按活跃原子数分组，复算四个时变损失。"
         }
       ]
     },
@@ -9083,7 +9169,9 @@
         "cat-network-comparison",
         "bdsw-sharing-comparison",
         "lahiri-logical-comparison",
-        "cat-registration-comparison"
+        "cat-registration-comparison",
+        "dejmps-matched-comparison",
+        "lahiri-standard-comparison"
       ],
       "relations": [
         {
@@ -9550,6 +9638,16 @@
           "catalog": "runs",
           "id": "qec-cat-registration",
           "reason": "将所有绘图点平移同一偏移，保持码率公式、半宽和短划反推规则不变。"
+        },
+        {
+          "catalog": "runs",
+          "id": "qec-dejmps-matched",
+          "reason": "固定 Deutsch 十轮的输出为目标，对初始保真度 (0.5, 0.55] 求 Bennett 首达轮数和双方留存率比。"
+        },
+        {
+          "catalog": "runs",
+          "id": "qec-lahiri-standard",
+          "reason": "按公开 qLDPC 的 CSS 标准形计算 12 个逻辑位，逐位核对上游库和论文。"
         }
       ]
     },
@@ -9733,7 +9831,9 @@
         "tetris-loading-comparison",
         "atommovr-transport-comparison",
         "ppm-markers-comparison",
-        "qrm-schedule-comparison"
+        "qrm-schedule-comparison",
+        "atommovr-rounds-comparison",
+        "mmh-supply-comparison"
       ],
       "relations": [
         {
@@ -10020,6 +10120,16 @@
           "catalog": "runs",
           "id": "rearrangement-qrm-schedule",
           "reason": "从论文五帧读取 320 个格子，前推分区、翻转和两轮移动，检查每帧原子数。"
+        },
+        {
+          "catalog": "runs",
+          "id": "rearrangement-atommovr-rounds",
+          "reason": "逐轮回放基线的全部 2,076 次失败，按原 30 轮核对终态，再把内部规划上限增加到 60 轮。"
+        },
+        {
+          "catalog": "runs",
+          "id": "rearrangement-mmh-supply",
+          "reason": "按局部供给必要条件计算独立抽取 20 个初态时，距离和帧数同时低于原表舍入上端的概率上界。"
         }
       ]
     },
@@ -10228,7 +10338,8 @@
         "rlions-qv-comparison",
         "rlions-bands-comparison",
         "zen-concatenation-comparison",
-        "lahiri-logical-comparison"
+        "lahiri-logical-comparison",
+        "lahiri-standard-comparison"
       ],
       "relations": [
         {
@@ -10335,6 +10446,11 @@
           "catalog": "runs",
           "id": "qec-lahiri-logical",
           "reason": "从校验矩阵构造有序逻辑基，核对固定翻转的读数与商空间关系。"
+        },
+        {
+          "catalog": "runs",
+          "id": "qec-lahiri-standard",
+          "reason": "按公开 qLDPC 的 CSS 标准形计算 12 个逻辑位，逐位核对上游库和论文。"
         }
       ]
     },
@@ -10925,7 +11041,12 @@
         "fujii-background-comparison",
         "cpf-conditional-comparison",
         "cirac-branches-comparison",
-        "bk-scale-comparison"
+        "bk-scale-comparison",
+        "birnbaum-delay-comparison",
+        "broadband-network-comparison",
+        "dejmps-matched-comparison",
+        "lahiri-standard-comparison",
+        "neutral-quadrature-comparison"
       ],
       "relations": [
         {
@@ -11882,6 +12003,31 @@
           "catalog": "runs",
           "id": "control-bk-scale",
           "reason": "保持物理归一化和观察方向，对两幅投影共用的纵轴比例及零点求界。"
+        },
+        {
+          "catalog": "runs",
+          "id": "control-birnbaum-delay",
+          "reason": "按同组理论稿图 6 的双模截断，求光子探测后的条件演化，对照 501 个时间点。"
+        },
+        {
+          "catalog": "runs",
+          "id": "control-broadband-network",
+          "reason": "从两台独立双模腔传播四路真空噪声，逐频率求最优增益，对照图 6 和正文。"
+        },
+        {
+          "catalog": "runs",
+          "id": "qec-dejmps-matched",
+          "reason": "固定 Deutsch 十轮的输出为目标，对初始保真度 (0.5, 0.55] 求 Bennett 首达轮数和双方留存率比。"
+        },
+        {
+          "catalog": "runs",
+          "id": "qec-lahiri-standard",
+          "reason": "按公开 qLDPC 的 CSS 标准形计算 12 个逻辑位，逐位核对上游库和论文。"
+        },
+        {
+          "catalog": "runs",
+          "id": "control-neutral-quadrature",
+          "reason": "对独立均匀相位做周期求积，按活跃原子数分组，复算四个时变损失。"
         }
       ]
     },
@@ -12485,7 +12631,10 @@
         "qnd-source-comparison",
         "cpf-conditional-comparison",
         "cirac-branches-comparison",
-        "bk-scale-comparison"
+        "bk-scale-comparison",
+        "birnbaum-delay-comparison",
+        "broadband-network-comparison",
+        "neutral-quadrature-comparison"
       ],
       "relations": [
         {
@@ -14489,6 +14638,21 @@
           "catalog": "runs",
           "id": "control-bk-scale",
           "reason": "保持物理归一化和观察方向，对两幅投影共用的纵轴比例及零点求界。"
+        },
+        {
+          "catalog": "runs",
+          "id": "control-birnbaum-delay",
+          "reason": "按同组理论稿图 6 的双模截断，求光子探测后的条件演化，对照 501 个时间点。"
+        },
+        {
+          "catalog": "runs",
+          "id": "control-broadband-network",
+          "reason": "从两台独立双模腔传播四路真空噪声，逐频率求最优增益，对照图 6 和正文。"
+        },
+        {
+          "catalog": "runs",
+          "id": "control-neutral-quadrature",
+          "reason": "对独立均匀相位做周期求积，按活跃原子数分组，复算四个时变损失。"
         }
       ]
     },
@@ -14789,7 +14953,9 @@
         "broadband-threshold-comparison",
         "cpf-conditional-comparison",
         "cirac-branches-comparison",
-        "bk-scale-comparison"
+        "bk-scale-comparison",
+        "broadband-network-comparison",
+        "neutral-quadrature-comparison"
       ],
       "relations": [
         {
@@ -15186,6 +15352,16 @@
           "catalog": "runs",
           "id": "control-bk-scale",
           "reason": "保持物理归一化和观察方向，对两幅投影共用的纵轴比例及零点求界。"
+        },
+        {
+          "catalog": "runs",
+          "id": "control-broadband-network",
+          "reason": "从两台独立双模腔传播四路真空噪声，逐频率求最优增益，对照图 6 和正文。"
+        },
+        {
+          "catalog": "runs",
+          "id": "control-neutral-quadrature",
+          "reason": "对独立均匀相位做周期求积，按活跃原子数分组，复算四个时变损失。"
         }
       ]
     },
@@ -15600,7 +15776,8 @@
         "broadband-threshold-comparison",
         "qnd-source-comparison",
         "takeno-joint-comparison",
-        "bk-scale-comparison"
+        "bk-scale-comparison",
+        "broadband-network-comparison"
       ],
       "relations": [
         {
@@ -15807,6 +15984,11 @@
           "catalog": "runs",
           "id": "control-bk-scale",
           "reason": "保持物理归一化和观察方向，对两幅投影共用的纵轴比例及零点求界。"
+        },
+        {
+          "catalog": "runs",
+          "id": "control-broadband-network",
+          "reason": "从两台独立双模腔传播四路真空噪声，逐频率求最优增益，对照图 6 和正文。"
         }
       ]
     },
@@ -16346,7 +16528,8 @@
         "atommovr-time-comparison",
         "atommovr-pairs-comparison",
         "atommovr-regions-comparison",
-        "atommovr-transport-comparison"
+        "atommovr-transport-comparison",
+        "atommovr-rounds-comparison"
       ]
     },
     {
@@ -16373,7 +16556,8 @@
         "atommovr-time-comparison",
         "atommovr-pairs-comparison",
         "atommovr-regions-comparison",
-        "atommovr-transport-comparison"
+        "atommovr-transport-comparison",
+        "atommovr-rounds-comparison"
       ]
     },
     {
@@ -20036,7 +20220,8 @@
         "neutral-modes-comparison",
         "neutral-phases-comparison",
         "neutral-motion-grid-comparison",
-        "neutral-binary-comparison"
+        "neutral-binary-comparison",
+        "neutral-quadrature-comparison"
       ],
       "related_source_ids": [
         "kimble-author-feed"
@@ -20135,7 +20320,8 @@
         "birnbaum-wings-comparison",
         "birnbaum-zz-comparison",
         "birnbaum-fort-comparison",
-        "birnbaum-signs-comparison"
+        "birnbaum-signs-comparison",
+        "birnbaum-delay-comparison"
       ],
       "related_source_ids": [
         "kimble-author-feed",
@@ -21559,7 +21745,8 @@
         "broadband-comparison",
         "broadband-grid-comparison",
         "broadband-cavity-comparison",
-        "broadband-threshold-comparison"
+        "broadband-threshold-comparison",
+        "broadband-network-comparison"
       ],
       "related_source_ids": [
         "kimble-author-feed"
@@ -27031,7 +27218,8 @@
         "dejmps-convergence-comparison",
         "dejmps-netqasm-comparison",
         "dejmps-breeding-comparison",
-        "dejmps-units-comparison"
+        "dejmps-units-comparison",
+        "dejmps-matched-comparison"
       ],
       "version": "arXiv:quant-ph/9604039v1，1996-04-30",
       "reading_level": "selected-sections",
@@ -27156,7 +27344,8 @@
         "lahiri-automorphisms-comparison",
         "lahiri-incidence-comparison",
         "lahiri-rowspace-comparison",
-        "lahiri-logical-comparison"
+        "lahiri-logical-comparison",
+        "lahiri-standard-comparison"
       ],
       "version": "arXiv:2611.18504v2",
       "reading_level": "selected-sections",

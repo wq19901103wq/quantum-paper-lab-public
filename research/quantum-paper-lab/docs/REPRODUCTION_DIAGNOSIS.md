@@ -23,6 +23,16 @@
 - [Fujii 图 14](../directions/control/FUJII_BACKGROUND_COMPARISON.md)逐个样本还原扣背景前的和，随扣除次数同步更新均值与方差。去除 PC 零延迟项后，任何共同扣除次数都至少剩 33 个方标超差。若只移动均值，误差棒和判据都会不一致。
 - [光子相位门图 2b](../directions/control/CPF_CONDITIONAL_COMPARISON.md)先对每个输入按存活率归一，再对共同分布取平均。分子、分母各自平均后相除会改变存活率低的输入所占的权重。两种顺序分别算过，均未补齐五点。[量子态传输图 3](../directions/control/CIRAC_BRANCHES_COMPARISON.md)先核对三类损耗的总概率，再用两个点对同一输入分布的必要条件排除分支返回率的解释。
 
+## 先判断差距能否通过增加预算解决
+
+- [AtomMovr 图 5c](../directions/rearrangement/ATOMMOVR_ROUNDS_COMPARISON.md)的 2,076 次失败中，只有 19 次多给 30 轮就成功。遇到其他迭代规划器，也可以存每轮的整张阵列，分开统计配对、路径和实际移动。只看填充率不变，无法排除阵列还在变化。
+- [MMH 表 1](../directions/rearrangement/MMH_SUPPLY_COMPARISON.md)用中心目标的可达邻域给出最低供给要求，再把单次距离与帧数的下界卷积到 20 次。中、大规模在本地装载模型下仅换初态很难接近原表。多层邻域共享源位点，不能把它们的概率当独立事件相乘。
+- [Deutsch 十轮提纯](../directions/qec/DEJMPS_MATCHED_COMPARISON.md)最初用归一化概率逐项算区间，50,000 个区间后仍有三段没分清。换用错误概率与目标概率之比，并在分界点除去共同的初始偏移，用 2,159 个区间就分离了 11 个切换点。先确认整个边界盒内只可能有相邻两个轮数，再核对端点和导数。约千倍的比较规则仍不明。
+- [双偏振光子阻塞](../directions/control/BIRNBAUM_DELAY_COMPARISON.md)沿馆藏文件追到同组理论稿的图注。原图 500 段包含 125 个填充多边形，漏读后会丢掉快速上升段。初版测试误以为奇偶子空间各 60 态，现按磁量子数和光子数得到 62 和 58 态，并与全空间 QuTiP 演化核对。首次穿越达标，仍有 51 个点超差。
+- [宽带传态图 6](../directions/control/BROADBAND_NETWORK_COMPARISON.md)从腔场散射传播四路真空噪声，逐频求最优增益，全部 423 个点吻合。带宽需要另查取样步长，不能用曲线吻合推出正文阈值位置也吻合。
+- [Lahiri 表 I](../directions/qec/LAHIRI_STANDARD_COMPARISON.md)从函数名追到 qLDPC 的标准形，核对公开版本和每个逻辑算符。即使全部一致，固定顺序读数仍比原文差 5 位，不能按目标重排后计为达标。
+- [中性原子门图 3D](../directions/control/NEUTRAL_QUADRATURE_COMPARISON.md)利用交换对称性，把重复相位合并成亮态并按排列数加权。相位与时间网格分别加密，独立均匀相位下四点仍超差。早先 32 组抽样中一个点进入容差，不能外推到整体。
+
 ## 重跑前先确认原图输入
 
 - [Li 等图 5](../directions/rearrangement/PPM_MARKERS_COMPARISON.md)给出的误差棒是 1,000 次模拟的标准差。论文拟合式不能代替标记。按十个原图规模补跑后，矩形源的平均步数差为 4.607 步。若把图中标准差当作均值容差，会高估一致程度。比较均值时另算标准误，比较分散程度时直接列两边的标准差。

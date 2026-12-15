@@ -1,6 +1,6 @@
 # 逐篇实现清单
 
-共 64 篇，408 项运行记录（含本地模拟与分析）；完整复现 4 篇。
+共 64 篇，415 项运行记录（含本地模拟与分析）；完整复现 4 篇。
 
 查跨方向的论文、方法和原文，可打开 [AI × 量子计算逐篇书目](docs/AI_QUANTUM_PAPERS.md)。本表按实现登记统计。
 
@@ -10,10 +10,10 @@
 
 | 方向 | 篇数 | 当前状态 |
 | --- | ---: | --- |
-| [原子重排](directions/rearrangement/PAPERS.md) | 10 | 64 项运行记录；完整复现 0 篇 |
+| [原子重排](directions/rearrangement/PAPERS.md) | 10 | 66 项运行记录；完整复现 0 篇 |
 | [成像、光镊生成与读出](directions/imaging-readout/PAPERS.md) | 7 | 40 项运行记录；完整复现 0 篇 |
-| [实验控制与自动优化](directions/control/PAPERS.md) | 28 | 161 项运行记录；完整复现 1 篇 |
-| [纠错与神经解码](directions/qec/PAPERS.md) | 17 | 133 项运行记录；完整复现 3 篇 |
+| [实验控制与自动优化](directions/control/PAPERS.md) | 28 | 164 项运行记录；完整复现 1 篇 |
+| [纠错与神经解码](directions/qec/PAPERS.md) | 17 | 135 项运行记录；完整复现 3 篇 |
 | [编译与调度](directions/compilation/PAPERS.md) | 2 | 10 项运行记录；完整复现 0 篇 |
 
 状态分布：
@@ -435,3 +435,10 @@
 - [Li 等图 5 的并行重排](directions/rearrangement/results/ppm-markers-20261216/metrics.json)：20,000 例全部完成装配。矩形源 1,024 位点时，图上约 34.372 步，正文 35 步，本地 38.528 步。 限制：40 个均值中仅 1 个与标记相容，尚缺作者的逐批调度和计分。
 - [QRM 图 4 的两次移动](directions/rearrangement/results/qrm-schedule-20261216/metrics.json)：分区、翻转均为 64/64。第一次移动时原图从 35 个黑点增至 36 个。 限制：本地守恒调度填满中央 16 格，最终全板仍与图示相差 13 格。
 - [磁光阱图 4b 的配对种子](directions/control/results/mot-mixture-20261216/metrics.json)：等权通过 3/50 点。突变组第 24 步原图为 2.921Γ，已有轨迹最低为 8.24145Γ。 限制：共同重加权也无法补齐。结论只涵盖这批轨迹和固定策略。
+- [光子阻塞的有限时延](directions/control/results/birnbaum-delay-20261216/metrics.json)：首次上穿 1 的时间为 79.993 ns，正文约 80 ns。501 点中 450 点落在半线宽内。 限制：同组理论稿的 51 点仍超差，不能将该图截断推广到静态频谱。
+- [AtomMovr 图 5c 的规划轮数](directions/rearrangement/results/atommovr-rounds-20261216/metrics.json)：144 位点原图 6.3%，本地基线 9.5%。六规模合计仅 19 次在追加规划后成功。 限制：其余 2,057 次有配对但未生成可执行路径。追加规划仅为本地对照。
+- [宽带传态图 6 的四模噪声](directions/control/results/broadband-network-20261216/metrics.json)：398 个量子曲线点、25 个经典点和 5 个峰值均吻合。 限制：连续带宽仍只通过 1/5 项。
+- [Deutsch 提纯的同保真度比较](directions/qec/results/dejmps-matched-20261216/metrics.json)：分离出 11 个轮数切换点。该规则下的倍率下界为 28,329 倍，排除约千倍窗口。 限制：作者比较的停止规则仍未知。
+- [MMH 表 1 的原子供给约束](directions/rearrangement/results/mmh-supply-20261216/metrics.json)：本地 75% 装载假设下，40² 和 60² 两组概率分别不超过 2.331×10⁻¹²⁴ 和 7.572×10⁻²⁵⁵。 限制：小规模尚不能排除，作者装载与坐标规则未知。
+- [Lahiri 表 I 与 qLDPC 标准形](directions/qec/results/lahiri-standard-20261216/metrics.json)：本地和公开库的 24 个算符全部相同，读数 110001110001 与论文 010101000000 相差 5 位。 限制：作者选取的有序逻辑基仍未知。
+- [中性原子门图 3D 的随机相位](directions/control/results/neutral-quadrature-20261216/metrics.json)：相位从 4 节点加密到 6 节点，最大变化 2.80×10⁻⁷。正文和半衰减各通过 0/4 点。 限制：独立均匀相位为本地假设，原图分布和样本数仍缺。

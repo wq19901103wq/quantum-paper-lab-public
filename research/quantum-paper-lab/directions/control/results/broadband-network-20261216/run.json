@@ -1,0 +1,48 @@
+{
+  "experiment": {
+    "id": "control-broadband-network",
+    "direction": "control",
+    "script": "scripts/broadband_network.py"
+  },
+  "status": "passed",
+  "result_kind": "quadrature_simulation",
+  "status_scope": "execution",
+  "exit_code": 0,
+  "paper_reproduced": false,
+  "scope": "从两台独立双模腔传播四路真空噪声，逐频率求最优增益，对照图 6 和正文。",
+  "command": [
+    "python3.11",
+    "-B",
+    "scripts/broadband_network.py",
+    "--output",
+    "replay/broadband-network/metrics.json"
+  ],
+  "test_command": [
+    "python3.11",
+    "-B",
+    "-m",
+    "unittest",
+    "discover",
+    "-s",
+    "tests",
+    "-p",
+    "test_broadband_network.py"
+  ],
+  "summary": "398 个量子曲线点、25 个经典点和 5 个峰值均吻合。",
+  "limitations": "连续带宽仍只通过 1/5 项。",
+  "sha256": {
+    "results/broadband-20261214/reference.csv": "e2daa4957a05e408cd9924de1883e600b6f32f380169210b83367c1ab3167ac6",
+    "results/broadband-network-20261216/comparison.csv": "1a51052b5f3f6ce54e6104001ef78ba495ac3f2356baf68a49bb6fdb1eb1e470",
+    "results/broadband-network-20261216/metrics.json": "20332bddfc2e44902b50c74dfa1bc3fd5bb382434da1769dd90fd618c2229833",
+    "results/broadband-network-20261216/protocol.md": "127d9f4d1c606e0fcffc747f3b10766f57b1f9e577e3d812c8a355da304672dd",
+    "scripts/broadband_network.py": "263d167c897329678a85dc5ccf19d627c4665758c4606d75521ab93259ea66f9",
+    "tests/test_broadband_network.py": "827a70d33505461455644e4beb1d0abd996c620b73b9edcec65125b38655c43d"
+  },
+  "environment": {
+    "python": "3.11.15",
+    "packages": {}
+  },
+  "paper_id": "doi:10.1103/PhysRevA.62.022309",
+  "paper": "https://arxiv.org/pdf/quant-ph/9902030v2",
+  "script_sha256": "263d167c897329678a85dc5ccf19d627c4665758c4606d75521ab93259ea66f9"
+}

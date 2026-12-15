@@ -1,0 +1,64 @@
+{
+  "experiment": {
+    "id": "qec-lahiri-standard",
+    "direction": "qec",
+    "script": "scripts/lahiri_standard.py"
+  },
+  "status": "passed",
+  "result_kind": "logical_basis",
+  "status_scope": "execution",
+  "exit_code": 0,
+  "paper_reproduced": false,
+  "scope": "按公开 qLDPC 的 CSS 标准形计算 12 个逻辑位，逐位核对上游库和论文。",
+  "command": [
+    "python3.11",
+    "-B",
+    "scripts/lahiri_standard.py",
+    "--output",
+    "replay/lahiri-standard/metrics.json"
+  ],
+  "test_command": [
+    "python3.11",
+    "-B",
+    "-m",
+    "unittest",
+    "discover",
+    "-s",
+    "tests",
+    "-p",
+    "test_lahiri_standard.py"
+  ],
+  "summary": "本地和公开库的 24 个算符全部相同，读数 110001110001 与论文 010101000000 相差 5 位。",
+  "limitations": "作者选取的有序逻辑基仍未知。",
+  "sha256": {
+    "results/lahiri-standard-20261216/comparison.csv": "d8bd231e206c8c0a04616a282333a00db357c58c4bfdfaaea7e09ef461a34c32",
+    "results/lahiri-standard-20261216/metrics.json": "d47d6d18a7031a956ca9c1e94d36d6c7cfd6b157fceda8ed9d90b37cefac7f1e",
+    "results/lahiri-standard-20261216/protocol.md": "204b23cab649dc5f29e72460e29c15d135265eb80e8f7f93e57d388d710d5d78",
+    "scripts/check_lahiri_qldpc.py": "5b0caa335dcad61f464032f6bec863eb866c541a3c473e294f23bb44d350cecb",
+    "scripts/lahiri_automorphisms.py": "fea7b85e797401813b0ae637f96312f60a0dc86aaabd56eaf52650b307ead79d",
+    "scripts/lahiri_gross.py": "f96e7ecc55d7ff8572261b273378fb8ce1b3321bc1f4cb5c57a709cbf8c4d045",
+    "scripts/lahiri_gross_basis.py": "ec559489e629277a51b793fe9b53151d71e76203cff4e36769979f51933e2e0e",
+    "scripts/lahiri_incidence.py": "1a033132fa9c92baed589e2ed0367bea159a0575ba36166a5a277d759f43ba03",
+    "scripts/lahiri_logical.py": "bb05828d6d141752062489d54243767aebc04fa1d8bfe7f5a17a0b9bb431311f",
+    "scripts/lahiri_rowspace.py": "f8be3a265cdc8a7ab6fdba2f01f0a0ac4ea90778ff3bb124e592f458d5954512",
+    "scripts/lahiri_standard.py": "aa03eed4b55a82dbdb4051df94f7a53f016e94dfd623f0d3a3d29fc516dccb7a",
+    "tests/test_lahiri_standard.py": "26d84a1cc8da777d278fdd21b8349431b09a9674914b1733fca0e2b1bc0ee545"
+  },
+  "environment": {
+    "python": "3.11.15",
+    "packages": {},
+    "comparison": {
+      "python": "3.12.13",
+      "qldpc": "0.5.0",
+      "sha256_common": "791ee4393f797d6659290d9bd505444e176c01b572b585e122edd41d53b5c108"
+    }
+  },
+  "paper_id": "arxiv:2611.18504",
+  "paper": "https://arxiv.org/pdf/2611.18504v2#page=6",
+  "script_sha256": "aa03eed4b55a82dbdb4051df94f7a53f016e94dfd623f0d3a3d29fc516dccb7a",
+  "comparison_command": [
+    "python3.12",
+    "-B",
+    "scripts/check_lahiri_qldpc.py"
+  ]
+}

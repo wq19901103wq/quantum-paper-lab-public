@@ -1,0 +1,178 @@
+{
+  "experiment": "broadband-network",
+  "paper_reproduced": false,
+  "scope": "Fig. 6 independent four-mode lossless cavity network; Eqs. (27)-(35), (68)-(71)",
+  "reference_sha256": "e2daa4957a05e408cd9924de1883e600b6f32f380169210b83367c1ab3167ac6",
+  "scattering": {
+    "max_abs_error": 8.881784197001252e-16,
+    "samples": 34,
+    "tolerance": 1e-12,
+    "passed": true
+  },
+  "figures": {
+    "fig6_classical": {
+      "points": 25,
+      "within": 25,
+      "max_abs_delta": 1.6334193237987904e-06
+    },
+    "fig6_quantum": {
+      "points": 398,
+      "within": 398,
+      "max_abs_delta": 1.9958222007177007e-05
+    }
+  },
+  "symmetry": {
+    "max_fidelity_difference": 0.0,
+    "max_gain_difference": 0.0,
+    "tolerance": 1e-12,
+    "passed": true
+  },
+  "critical": {
+    "gain": 1.0,
+    "variance_x": 0.0,
+    "variance_p": 0.0,
+    "fidelity": 1.0,
+    "approach": [
+      {
+        "epsilon": 1.0,
+        "omega": 0.0001,
+        "gain": 1.0,
+        "variance_x": 5.000000111176633e-09,
+        "variance_p": 5.000000111176633e-09,
+        "fidelity": 0.9999999949999998
+      },
+      {
+        "epsilon": 0.999999,
+        "omega": 0.0,
+        "gain": 1.0,
+        "variance_x": 5.000076145223603e-13,
+        "variance_p": 5.000076145223603e-13,
+        "fidelity": 0.9999999999995
+      }
+    ],
+    "passed": true
+  },
+  "peaks": [
+    {
+      "epsilon": 0.1,
+      "paper": 0.52,
+      "calculated": 0.5196059209881384,
+      "delta": -0.0003940790118616144,
+      "tolerance": 0.005,
+      "within": true
+    },
+    {
+      "epsilon": 0.2,
+      "paper": 0.57,
+      "calculated": 0.57396449704142,
+      "delta": 0.003964497041420101,
+      "tolerance": 0.005,
+      "within": true
+    },
+    {
+      "epsilon": 0.4,
+      "paper": 0.74,
+      "calculated": 0.7378121284185494,
+      "delta": -0.0021878715814506178,
+      "tolerance": 0.005,
+      "within": true
+    },
+    {
+      "epsilon": 0.6,
+      "paper": 0.89,
+      "calculated": 0.889273356401384,
+      "delta": -0.0007266435986159614,
+      "tolerance": 0.005,
+      "within": true
+    },
+    {
+      "epsilon": 1.0,
+      "paper": 1.0,
+      "calculated": 1.0,
+      "delta": 0.0,
+      "tolerance": 1e-09,
+      "within": true
+    }
+  ],
+  "bandwidths": [
+    {
+      "epsilon": 0.1,
+      "paper_width": 1.2,
+      "continuous_width": 1.271555838133903,
+      "continuous_delta": 0.07155583813390298,
+      "tolerance": 0.05,
+      "continuous_within": false,
+      "discrete_diagnostic_width": 1.2000000000000002,
+      "discrete_diagnostic_delta": 2.220446049250313e-16,
+      "discrete_diagnostic_within": true
+    },
+    {
+      "epsilon": 0.2,
+      "paper_width": 2.6,
+      "continuous_width": 2.674641751522029,
+      "continuous_delta": 0.07464175152202879,
+      "tolerance": 0.05,
+      "continuous_within": false,
+      "discrete_diagnostic_width": 2.6,
+      "discrete_diagnostic_delta": 0.0,
+      "discrete_diagnostic_within": true
+    },
+    {
+      "epsilon": 0.4,
+      "paper_width": 4.2,
+      "continuous_width": 4.241157506857014,
+      "continuous_delta": 0.04115750685701425,
+      "tolerance": 0.05,
+      "continuous_within": true,
+      "discrete_diagnostic_width": 4.2,
+      "discrete_diagnostic_delta": 0.0,
+      "discrete_diagnostic_within": true
+    },
+    {
+      "epsilon": 0.6,
+      "paper_width": 5.2,
+      "continuous_width": 5.338644537422816,
+      "continuous_delta": 0.1386445374228158,
+      "tolerance": 0.05,
+      "continuous_within": false,
+      "discrete_diagnostic_width": 5.2,
+      "discrete_diagnostic_delta": 0.0,
+      "discrete_diagnostic_within": true
+    },
+    {
+      "epsilon": 1.0,
+      "paper_width": 6.8,
+      "continuous_width": 6.969113465493594,
+      "continuous_delta": 0.16911346549359418,
+      "tolerance": 0.05,
+      "continuous_within": false,
+      "discrete_diagnostic_width": 6.800000000000001,
+      "discrete_diagnostic_delta": 8.881784197001252e-16,
+      "discrete_diagnostic_within": true
+    }
+  ],
+  "summary": {
+    "vertices_within": 423,
+    "vertices_total": 423,
+    "peaks_within": 5,
+    "peaks_total": 5,
+    "continuous_bandwidths_within": 1,
+    "bandwidths_total": 5,
+    "discrete_diagnostic_within": 5
+  },
+  "diagnostic_only": "step 0.1 scan separate; continuous judgment unchanged",
+  "checks": {
+    "scattering_identity": true,
+    "figure_6": true,
+    "peaks": true,
+    "continuous_bandwidths": false,
+    "symmetry": true,
+    "critical_limit": true
+  },
+  "limitations": [
+    "Linear lossless cavity noise, four independent vacuum modes only.",
+    "Common scattering phase absorbed by quadrature rotation.",
+    "EPS vertices use half printed linewidth.",
+    "Step 0.1 scan is post-hoc, not continuous bandwidth."
+  ]
+}

@@ -1,0 +1,50 @@
+{
+  "experiment": {
+    "id": "control-neutral-quadrature",
+    "direction": "control",
+    "script": "scripts/neutral_quadrature.py"
+  },
+  "status": "passed",
+  "result_kind": "quadrature_simulation",
+  "status_scope": "execution",
+  "exit_code": 0,
+  "paper_reproduced": false,
+  "scope": "对独立均匀相位做周期求积，按活跃原子数分组，复算四个时变损失。",
+  "command": [
+    "python3.11",
+    "-B",
+    "scripts/neutral_quadrature.py",
+    "--output",
+    "replay/neutral-quadrature/metrics.json"
+  ],
+  "test_command": [
+    "python3.11",
+    "-B",
+    "-m",
+    "unittest",
+    "discover",
+    "-s",
+    "tests",
+    "-p",
+    "test_neutral_quadrature.py"
+  ],
+  "summary": "相位从 4 节点加密到 6 节点，最大变化 2.80×10⁻⁷。正文和半衰减各通过 0/4 点。",
+  "limitations": "独立均匀相位为本地假设，原图分布和样本数仍缺。",
+  "sha256": {
+    "results/neutral-gates-20261214/curves.csv": "e159e6f48e8d1cb48c55ba07ccd963970bfe81585098f6a9a834c4b01938ce86",
+    "results/neutral-gates-20261214/motion.csv": "9632a9bf7f26283fc12590b36790a5aa4b727c667178a79f5df0ed8d2dace076",
+    "results/neutral-quadrature-20261216/comparison.csv": "c9187ab4a2764e04e413a7254efe7ae398952616fcbffc78a66c482e6033bf95",
+    "results/neutral-quadrature-20261216/metrics.json": "8bca6b34e8cc27e649f0f1fa21eaccc21737272383cfcca33bd216f2fc6dad04",
+    "results/neutral-quadrature-20261216/protocol.md": "9a9b11ff913fcf253a04d557abdb93397fc6a4b44d6b3200e5220143971fc0f4",
+    "scripts/neutral_motion_grid.py": "84c2a7056f1fadb4024ab2f944df3f0eb0d84485716861a27fdac03e448fff7e",
+    "scripts/neutral_quadrature.py": "08298adf022b8c5096c2e06984e0ea848a453eefe0b97f97a514df61dd820905",
+    "tests/test_neutral_quadrature.py": "e830f050fca93dca250cf5c92669f99bc381856868fa7665141c5fd1193b46e3"
+  },
+  "environment": {
+    "python": "3.11.15",
+    "packages": {}
+  },
+  "paper_id": "doi:10.1103/PhysRevA.72.032333",
+  "paper": "https://arxiv.org/pdf/quant-ph/0505054v1",
+  "script_sha256": "08298adf022b8c5096c2e06984e0ea848a453eefe0b97f97a514df61dd820905"
+}

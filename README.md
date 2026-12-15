@@ -14,7 +14,7 @@
 
 五个方向共登记 [64 篇论文](research/quantum-paper-lab/PAPERS.md)，**35 篇有仿真复现成果，其中 4 篇整篇达标、31 篇部分复现**。整篇达标要求模型、方法、基线、训练预算和结果选取规则与原文一致。部分复现按论文去重，下表的 30 篇加上单列的 [Sivak 等的图 5c](#图-5c-的规模效应)，每篇只算一次。公开实验数据的离线重算另列。
 
-按运行进度统计，58 篇已有运行记录，包含整篇达标的 4 篇、运行了参考实现的 33 篇、跑通部分作者工程的 16 篇和跑通配套基线的 5 篇。其余 4 篇还缺实现条件，2 篇是背景或综述。可查阅 [408 条运行记录](research/quantum-paper-lab/catalog/runs.json)、[复算示例](research/quantum-paper-lab/docs/REPRODUCTION_DIAGNOSIS.md)和[外部依赖说明](SYNC_SCOPE.md)。
+按运行进度统计，58 篇已有运行记录，包含整篇达标的 4 篇、运行了参考实现的 33 篇、跑通部分作者工程的 16 篇和跑通配套基线的 5 篇。其余 4 篇还缺实现条件，2 篇是背景或综述。可查阅 [415 条运行记录](research/quantum-paper-lab/catalog/runs.json)、[复算示例](research/quantum-paper-lab/docs/REPRODUCTION_DIAGNOSIS.md)和[外部依赖说明](SYNC_SCOPE.md)。
 
 ### 整篇仿真达标
 
@@ -78,6 +78,20 @@
 - **[144 比特 gross 码](research/quantum-paper-lab/directions/qec/LAHIRI_GROSS_COMPARISON.md)** 按附录给出的物理态制备，电路深度为 15，共 828 个双比特门。一至六阶均未出现未报警且超过纠错容限的故障。作者的逻辑位编号仍待确认。
 
 </details>
+
+### 七篇论文的新增仿真与原文对照
+
+[光子探测后的相关曲线](research/quantum-paper-lab/directions/control/results/birnbaum-delay-20261216/comparison.png)给出了 501 个时刻的逐点差值。七篇均沿用既有论文条目，未增加整篇达标数。
+
+| 原文与复跑 | 本次结果 | 仍未解决的问题 |
+|---|---|---|
+| [光子阻塞的有限时延](research/quantum-paper-lab/directions/control/BIRNBAUM_DELAY_COMPARISON.md) | 首次上穿 1 的时间为 79.993 ns，正文约 80 ns。501 点中 450 点落在半线宽内。 | 同组理论稿的 51 点仍超差，不能将该图截断推广到静态频谱。 |
+| [AtomMovr 图 5c 的规划轮数](research/quantum-paper-lab/directions/rearrangement/ATOMMOVR_ROUNDS_COMPARISON.md) | 144 位点原图 6.3%，本地基线 9.5%。六规模合计仅 19 次在追加规划后成功。 | 其余 2,057 次有配对但未生成可执行路径。追加规划仅为本地对照。 |
+| [宽带传态图 6 的四模噪声](research/quantum-paper-lab/directions/control/BROADBAND_NETWORK_COMPARISON.md) | 398 个量子曲线点、25 个经典点和 5 个峰值均吻合。 | 连续带宽仍只通过 1/5 项。 |
+| [Deutsch 提纯的同保真度比较](research/quantum-paper-lab/directions/qec/DEJMPS_MATCHED_COMPARISON.md) | 分离出 11 个轮数切换点。该规则下的倍率下界为 28,329 倍，排除约千倍窗口。 | 作者比较的停止规则仍未知。 |
+| [MMH 表 1 的原子供给约束](research/quantum-paper-lab/directions/rearrangement/MMH_SUPPLY_COMPARISON.md) | 本地 75% 装载假设下，40² 和 60² 两组概率分别不超过 2.331×10⁻¹²⁴ 和 7.572×10⁻²⁵⁵。 | 小规模尚不能排除，作者装载与坐标规则未知。 |
+| [Lahiri 表 I 与 qLDPC 标准形](research/quantum-paper-lab/directions/qec/LAHIRI_STANDARD_COMPARISON.md) | 本地和公开库的 24 个算符全部相同，读数 110001110001 与论文 010101000000 相差 5 位。 | 作者选取的有序逻辑基仍未知。 |
+| [中性原子门图 3D 的随机相位](research/quantum-paper-lab/directions/control/NEUTRAL_QUADRATURE_COMPARISON.md) | 相位从 4 节点加密到 6 节点，最大变化 2.80×10⁻⁷。正文和半衰减各通过 0/4 点。 | 独立均匀相位为本地假设，原图分布和样本数仍缺。 |
 
 ### 仍待达标的重排与磁光阱仿真
 

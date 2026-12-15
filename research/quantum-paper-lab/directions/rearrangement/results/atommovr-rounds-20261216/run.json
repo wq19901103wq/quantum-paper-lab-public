@@ -1,0 +1,65 @@
+{
+  "experiment": {
+    "id": "rearrangement-atommovr-rounds",
+    "direction": "rearrangement",
+    "script": "scripts/atommovr_rounds.py"
+  },
+  "status": "passed",
+  "result_kind": "planner_replay",
+  "status_scope": "execution",
+  "exit_code": 0,
+  "paper_reproduced": false,
+  "scope": "逐轮回放基线的全部 2,076 次失败，按原 30 轮核对终态，再把内部规划上限增加到 60 轮。",
+  "command": [
+    "python3.11",
+    "-B",
+    "scripts/atommovr_rounds.py",
+    "--output",
+    "replay/atommovr-rounds/metrics.json"
+  ],
+  "test_command": [
+    "python3.11",
+    "-B",
+    "-m",
+    "unittest",
+    "discover",
+    "-s",
+    "tests",
+    "-p",
+    "test_atommovr_rounds.py"
+  ],
+  "summary": "144 位点原图 6.3%，本地基线 9.5%。六规模合计仅 19 次在追加规划后成功。",
+  "limitations": "其余 2,057 次有配对但未生成可执行路径。追加规划仅为本地对照。",
+  "sha256": {
+    "results/atommovr-fig5c-20261210/initial-pool.npy": "7c1b3dcd2b4dee33d8a068cd1f11ae6594429c6ce3a9a5e4c4b5ec0bee3fe34e",
+    "results/atommovr-pairs-20261215/comparison.csv": "dc896b69b79c9226e681486d24cc7ba3ab4bbfef1a1ec2b5768dce3fb7bb475f",
+    "results/atommovr-pairs-20261215/endpoints.csv": "4b641c15e1a23fa2515fccb96e93bafd04d7e432b92e9a02105a59a5d77ad706",
+    "results/atommovr-rounds-20261216/comparison.csv": "4627b8cdd1a6824f749d8e663bd1b0b524bd3523b624ba63dbad2e4c01bca158",
+    "results/atommovr-rounds-20261216/metrics.json": "3830b433cdcb7c36cd9689c186237778ce5d544741194a8e4c7c91382472d05c",
+    "results/atommovr-rounds-20261216/protocol.md": "10e607d537bf856e588d782f71b697cddf2fcd7789ef4a8ebd1d309cccc8ac76",
+    "results/atommovr-rounds-20261216/trace.csv.gz": "060dc785c72e9424c628069789b16305fa5a19e1c9cf6e173102c983896a4459",
+    "scripts/atommovr_rounds.py": "75817a85b1b1a735a07f44ad05f320bb0711479d17d7c49b8a4f742af09489c9",
+    "scripts/replay_atommovr_rounds.py": "5a0d431a15e5c6599ac891369c78828b61129e928784373337df087991244c30",
+    "scripts/run_atommovr_fig4.py": "cf6d7814ba973bd1b4000af8a89f32f102aee7225fa6d3d94dc382413341bb0e",
+    "scripts/run_atommovr_fig5c.py": "bc5813053c665fa7e55b29bcd0b1476c09682dd89863440f065af24137c00339",
+    "tests/test_atommovr_rounds.py": "ab448d03ab0c24f2b425e373f34b446eacdd48bae9dc67239e4bb80695c40879"
+  },
+  "environment": {
+    "python": "3.11.15",
+    "packages": {},
+    "replay": {
+      "numpy": "2.4.6",
+      "scipy": "1.17.1",
+      "upstream": "https://github.com/bernienlab/atommovr",
+      "commit": "cca2553985bb9d81b19cae9b83074df4816502f9",
+      "planner_sha256": "15f984b5c2aa17ad015e1c6da479b39a9f8ea57384429e5feb4652d6ddd7b6df"
+    }
+  },
+  "paper_id": "arxiv:2508.02670",
+  "paper": "https://arxiv.org/html/2508.02670v2",
+  "script_sha256": "75817a85b1b1a735a07f44ad05f320bb0711479d17d7c49b8a4f742af09489c9",
+  "raw_commands": [
+    "PYTHONPATH=third_party/atommovr .venv-atommovr/bin/python -B scripts/replay_atommovr_rounds.py --output replay/rounds/trace.csv --workers 5",
+    "gzip -dc results/atommovr-rounds-20261216/trace.csv.gz | cmp - replay/rounds/trace.csv"
+  ]
+}

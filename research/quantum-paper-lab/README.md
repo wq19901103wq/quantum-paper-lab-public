@@ -18,6 +18,8 @@ Agent 先读[阅读与数据指南](docs/AGENT_GUIDE.md)，用[机器可读知�
 
 ## 当前内容
 
+[双偏振腔的有限时延](directions/control/BIRNBAUM_DELAY_COMPARISON.md)在 79.993 ns 首次达到泊松值，正文约 80 ns。[图 5c 的逐轮回放](directions/rearrangement/ATOMMOVR_ROUNDS_COMPARISON.md)显示多给 30 轮只能挽回 2,076 次失败中的 19 次。
+
 [并行重排图 5 的两万次模拟](directions/rearrangement/PPM_MARKERS_COMPARISON.md)按原图十个尺寸比较步数和位移。全部初态均完成装配，40 个均值中仍有 39 个超出辅助比较范围。
 
 [Kimble 干涉仪图 4](directions/control/QND_SOURCE_COMPARISON.md)的中心振幅比为 0.31623，与正文约 0.32 一致。固定角降噪带宽按图读为 0.50583，公式给出 0.39317。[七篇论文的原图对照与排查方法](docs/REPRODUCTION_DIAGNOSIS.md#公式吻合后怎样查原图差距)
@@ -52,7 +54,7 @@ RLIonS 在[表 I 的 30 类电路](directions/compilation/RLIONS_MQT_COMPARISON.
 
 [五篇论文的新对照](docs/REPRODUCTION_DIAGNOSIS.md#先判断一项改动最多能解释多少偏差)包括成像窗口、压缩光谱、猫码、W 态和原子传态。成像算法的误报和漏报需要同一个阈值，72 组中有 56 组无法只靠阈值对齐。
 
-五个方向共登记 64 篇论文，408 项运行。按论文去重，35 篇有仿真复现成果，其中 4 篇整篇达标、31 篇部分复现。[Braunstein 等](directions/control/DOMAINS_COMPARISON.md)的图 1–5 说明，在原文的贝尔检验中，传态保真度高于 2/3 也可能不违反不等式。两篇研究魔态蒸馏。[Bravyi–Kitaev](directions/qec/BRAVYI_KITAEV_COMPARISON.md) 给出两套协议的输入错误率阈值，[Bravyi–Haah](directions/qec/BRAVYI_HAAH_COMPARISON.md) 比较 28 个精度目标下的平均成本。[Bennett 等的纠缠纯化](directions/qec/BBPSSW_DOMAIN_COMPARISON.md)按首次约定达标，图 1 的 114 个顶点和 101 个公式采样点均吻合。[Deutsch 等](directions/qec/DEJMPS_BREEDING_COMPARISON.md)两幅图达标，正文约千倍的比较条件仍不明确，保留为部分复现。
+五个方向共登记 64 篇论文，415 项运行。按论文去重，35 篇有仿真复现成果，其中 4 篇整篇达标、31 篇部分复现。[Braunstein 等](directions/control/DOMAINS_COMPARISON.md)的图 1–5 说明，在原文的贝尔检验中，传态保真度高于 2/3 也可能不违反不等式。两篇研究魔态蒸馏。[Bravyi–Kitaev](directions/qec/BRAVYI_KITAEV_COMPARISON.md) 给出两套协议的输入错误率阈值，[Bravyi–Haah](directions/qec/BRAVYI_HAAH_COMPARISON.md) 比较 28 个精度目标下的平均成本。[Bennett 等的纠缠纯化](directions/qec/BBPSSW_DOMAIN_COMPARISON.md)按首次约定达标，图 1 的 114 个顶点和 101 个公式采样点均吻合。[Deutsch 等](directions/qec/DEJMPS_BREEDING_COMPARISON.md)两幅图达标，正文约千倍的比较条件仍不明确，保留为部分复现。
 
 [AtomFlow 图 8](directions/rearrangement/ATOMFLOW_TIMELINE_COMPARISON.md)按作者保存的 22 次搬运轨迹重算快慢两套执行时间。两种速度的 88 个起止边界均与原图相差不到 1 像素。[怎么找到这份输入](docs/RESEARCH_PRACTICE.md#网上找到的实现怎样判断能不能用)
 

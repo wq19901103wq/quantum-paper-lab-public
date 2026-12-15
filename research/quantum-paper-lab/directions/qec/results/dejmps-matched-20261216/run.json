@@ -1,0 +1,49 @@
+{
+  "experiment": {
+    "id": "qec-dejmps-matched",
+    "direction": "qec",
+    "script": "scripts/dejmps_matched.py"
+  },
+  "status": "passed",
+  "result_kind": "stopping_rule_comparison",
+  "status_scope": "execution",
+  "exit_code": 0,
+  "paper_reproduced": false,
+  "scope": "固定 Deutsch 十轮的输出为目标，对初始保真度 (0.5, 0.55] 求 Bennett 首达轮数和双方留存率比。",
+  "command": [
+    "python3.11",
+    "-B",
+    "scripts/dejmps_matched.py",
+    "--output",
+    "replay/dejmps-matched/metrics.json"
+  ],
+  "test_command": [
+    "python3.11",
+    "-B",
+    "-m",
+    "unittest",
+    "discover",
+    "-s",
+    "tests",
+    "-p",
+    "test_dejmps_matched.py"
+  ],
+  "summary": "分离出 11 个轮数切换点。该规则下的倍率下界为 28,329 倍，排除约千倍窗口。",
+  "limitations": "作者比较的停止规则仍未知。",
+  "sha256": {
+    "results/dejmps-matched-20261216/comparison.csv": "eff88b34d40657afdf3b69fa6b899f3d3b18cdd1efdab58cbfd3ae9b34fceb1e",
+    "results/dejmps-matched-20261216/metrics.json": "ca9a6c89e501367f7373fb7fa8afa81530df3d43117213d41d4ee2eb61b67306",
+    "results/dejmps-matched-20261216/protocol.md": "a70cb1558218c3abc59d4ebc4de9ad3f018b5ac7ce74fe3e0d954af88ff47df6",
+    "scripts/dejmps_matched.py": "eec6e4d80d9f1d24c720687f355fdfd7fcd47d297b5e7168e6df8c542c06c219",
+    "scripts/dejmps_stopping.py": "38278f16e2ea66046e9c7aead3efcbe86b024eb6436aef4158e1a1a7406c413a",
+    "scripts/dejmps_units.py": "4f6e3ec4f64040e6a6af19cd9af3521ccfd54ca08635d916034510e4c21c0816",
+    "tests/test_dejmps_matched.py": "de15c5f4da0710e652fc20e3b7e7939af53e108d61f6098346cf92adc9eae6c6"
+  },
+  "environment": {
+    "python": "3.11.15",
+    "packages": {}
+  },
+  "paper_id": "arxiv:quant-ph/9604039",
+  "paper": "https://arxiv.org/pdf/quant-ph/9604039v1#page=9",
+  "script_sha256": "eec6e4d80d9f1d24c720687f355fdfd7fcd47d297b5e7168e6df8c542c06c219"
+}
