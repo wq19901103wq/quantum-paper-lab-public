@@ -44,6 +44,39 @@ class ComparisonTest(unittest.TestCase):
             self.assertAlmostEqual(r["vs_print"], r["local"] - r["print_value"])
             self.assertEqual(r["within"], abs(r["delta"]) < r["limit"])
 
+    def test_grid_precision(self):
+        import csv
+        import math
+
+        misses = []
+        for d in (3, *g.DS):
+            base = g.DATA if d == 3 else g.HERE
+            with (base / "comparison.csv").open() as f:
+                archived = {
+                    float(r["p"]): r
+                    for r in csv.DictReader(f)
+                    if int(r.get("d", 3)) == d and r["method"] == "ConcatMatching"
+                }
+            data = g.read(g.HERE / f"grid-{d}.json")
+            self.assertEqual([r["p"] for r in data], [0.0045, 0.0055])
+            for r in data:
+                p = r["p"]
+                self.assertEqual((r["d"], r["shots"]), (d, 80000))
+                self.assertEqual(math.nextafter(p, math.inf), r["linspace"])
+                self.assertEqual(len(set(r["dem"])), 2)
+                for key in ("syndromes", "labels", "predictions"):
+                    self.assertEqual(r["changed_" + key], 0)
+                self.assertEqual(r["rounded_errors"], int(archived[p]["errors"]))
+                self.assertEqual(r["linspace_errors"], r["rounded_errors"])
+                self.assertEqual(r["author_errors"], int(archived[p]["author_errors"]))
+                self.assertAlmostEqual(r["delta"], float(archived[p]["delta"]))
+                self.assertAlmostEqual(
+                    r["limit"], float(archived[p]["limit" if d > 3 else "tolerance"])
+                )
+                if abs(r["delta"]) > r["limit"]:
+                    misses.append((d, p))
+        self.assertEqual(misses, [(7, 0.0045)])
+
     def test_logfit(self):
         rows = [
             dict(

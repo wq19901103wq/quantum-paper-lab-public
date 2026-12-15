@@ -36,6 +36,20 @@
 
 匹配基线共 25,850,000 次，已含表中码距 5 的同一批采样。另两种方法共 160,000 次，本次新增共 26,010,000 次。每点沿用首发总量，基线按 10,000 次分块用种子 424242+j，网络用单流 424242。未还原作者多进程连续采样与同步停机。不同 p 复用种子，逐点判定不能解释为整组联合置信度。
 
+## 复查唯一超差点的输入精度
+
+[作者说明第 11 节](https://github.com/Fadelis98/graphqec-paper/blob/121405599013db25a669f3c9b7f48da10484ddff/REPRODUCTION.md)提醒，早期电路按浮点等分网格生成。回查[作者取点程序](https://github.com/Fadelis98/graphqec-paper/blob/51c40743d9cb83a468c4512e34752ea807f1ce21/graphqec/benchmark/evaluate.py#L89)和[对应配置](https://github.com/Fadelis98/graphqec-paper/blob/51c40743d9cb83a468c4512e34752ea807f1ce21/configs/benchmark/concat_matching_acc/TCd7.json)，这组 14 点中的 0.0045 和 0.0055 都比程序实际取值小一个浮点间隔。
+
+用相同的 8 个种子，对每个码距的两点各做 80,000 对比较。10 组的探测器错误模型文本摘要都改变了，但 **800,000 对样本中，探测记录、逻辑真值与预测各有 0 对改变**。码距 7 的 0.0045000000000000005 与 0.0045 同为 7,538 次错误。舍入无法解释本环境与这批种子下的超差。配对复查沿用相同随机流，不增加主结果的独立样本数。
+
+| 码距与原始记录 | p=0.0045 首发 | 四舍五入 / 等分 | p=0.0055 首发 | 四舍五入 / 等分 |
+|---|---:|---:|---:|---:|
+| [3](results/graphqec-d5-20261216/grid-3.json) | 7205 | 7227 / 7227 | 9051 | 9224 / 9224 |
+| [5](results/graphqec-d5-20261216/grid-5.json) | 6657 | 6503 / 6503 | 9706 | 9714 / 9714 |
+| [7](results/graphqec-d5-20261216/grid-7.json) | 7101 | 7538 / 7538 | 11921 | 12219 / 12219 |
+| [9](results/graphqec-d5-20261216/grid-9.json) | 8097 | 8285 / 8285 | 14579 | 14841 / 14841 |
+| [11](results/graphqec-d5-20261216/grid-11.json) | 9184 | 9124 / 9124 | 17369 | 17541 / 17541 |
+
 ## 先用作者计数重算四项阈值
 
 [正文第 7 页](https://arxiv.org/pdf/2502.19971v2#page=7)给出四个印数。[式 S15](https://arxiv.org/pdf/2502.19971v2#page=27)给出函数形式。先用全部 d≥5 的 56 点按对数残差等权拟合，首发匹配基线得到 0.005773689，偏高 0.000474689。用 git ls-remote --symref 确认作者默认分支为 camera_ready，从[复跑说明第 5 节](https://github.com/Fadelis98/graphqec-paper/blob/121405599013db25a669f3c9b7f48da10484ddff/REPRODUCTION.md)追到 [legacy_fit 和筛选条件](https://github.com/Fadelis98/graphqec-paper/blob/121405599013db25a669f3c9b7f48da10484ddff/graphqec/benchmark/threshold.py#L339-L350)。沿用旧版初值 [0.05, 0.009, 0.15, 0.9]，对照目标固定为 arXiv v2 印数。
@@ -78,4 +92,12 @@ python3 -B scripts/fit_graphqec_matching.py --source "$fit" --data "$out"
 python3 -B scripts/graphqec_threshold_counts.py --source "$fit" --initial "$initial" --output "$out/thresholds.json"
 python3 -B scripts/graphqec_d5.py --data "$out" --output "$out/metrics.json"
 python3 -B scripts/plot_graphqec_d5.py "$out"
+```
+
+在同一个模拟环境中，可用归档的两份 comparison.csv 单独复跑浮点精度比较。脚本检查作者提交、配置与四位小数下的错误数。若平台生成的抽样不同，脚本会报告计数不一致。
+
+```sh
+for d in 3 5 7 9 11; do
+  python3 -B scripts/graphqec_matching_grid.py --upstream "$src" --distance "$d" --output "$out/grid-$d.json"
+done
 ```

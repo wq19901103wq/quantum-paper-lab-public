@@ -35,7 +35,7 @@
   ],
   "sha256": {
     "scripts/graphqec_d5.py": "b0e9d1aa4a1a7b0f5da43a2587788d7e0c1676541e3bb5d77f10b967c9553a61",
-    "tests/test_graphqec_d5.py": "7589cf47af18d2c058faa65954d279243e49e28546637c3320b1159d0f4e961b",
+    "tests/test_graphqec_d5.py": "04149e468ef4991bb275e6c7cc19cc482feffda15cb67723fa4fb4f0ca7f041b",
     "results/graphqec-d5-20261216/author-fit.json": "959bfa26938d14deb31a93213a3aa3fec38cb9ab8677a5eda0b71a7816723f06",
     "results/graphqec-d5-20261216/cm-11.json": "dfd5a61ae69392d987cf9cf417fb66186e48fb36651ec0a1a2ec2c979c3248ed",
     "results/graphqec-d5-20261216/cm-5.json": "b5849aa0c15acc854e72b81a510fce3a027ce278f19bbe0d8bff65810cad9141",
@@ -48,7 +48,7 @@
     "results/graphqec-d5-20261216/d5-ConcatMatching.json": "f1ec0a4843b748354b55e5a27faeab375ad153944253660e0ae96b29ef30a9f2",
     "results/graphqec-d5-20261216/d5-GraphQEC.json": "474fb822b568807459cce86cdecf3fe520feb135c09018ec77a79ed1902b16cb",
     "results/graphqec-d5-20261216/metrics.json": "18d15995e0a3200ebceca5219f49ddf275d29d153972c00c3750928d1a35cda9",
-    "results/graphqec-d5-20261216/protocol.md": "ea1437286feb4081098e1365bf254c9e07d3c8238c79f62a258155592a9a44b3",
+    "results/graphqec-d5-20261216/protocol.md": "30402b187b4d3c8e4eec83920b48b31f5891bb4252001c10cc1f141935bf3e77",
     "results/graphqec-d5-20261216/s1.csv": "a46bca6fdad1cd39c965afcb21056e811cf351b9d178fb1868747b8c79f47300",
     "results/graphqec-d5-20261216/threshold-inputs.csv": "674e07b5e9e4b12f397aeb8c158c7b2a62fa72274e1391a3f0330d13a206c040",
     "results/graphqec-d5-20261216/thresholds.json": "0df8d46f1219110b3f78b4bc725a8ef1a20e8685fad6bb83811a9f3393933bc7",
@@ -70,7 +70,13 @@
     "scripts/read_graphqec_matching.py": "811feda7b827d129633f677d53a8702f8aa67bce7117a630c38d577aebc746d3",
     "scripts/fit_graphqec_matching.py": "d9e7f676e9c6569885f9c2069febbe99a529f6775a5746558b36011f9ed92bb6",
     "scripts/graphqec_threshold_counts.py": "0abc155e0530c5648f35ba8ba8c5c4f8280919bf65ad2e52bf787837762090e8",
-    "scripts/plot_graphqec_d5.py": "7e8ed58adb7880d7c03e2b85e989b1480bbfd312ed14d2458ef429a3e3cdc1c0"
+    "scripts/plot_graphqec_d5.py": "7e8ed58adb7880d7c03e2b85e989b1480bbfd312ed14d2458ef429a3e3cdc1c0",
+    "scripts/graphqec_matching_grid.py": "d33e17b6781b67ecb3fafeed5b8dc2e8251e59e7a9c0ef134a8863f92641092e",
+    "results/graphqec-d5-20261216/grid-11.json": "a0145e427ec05d2f050ed7c384c364417d7fd97c5569148b7ef3d14162663655",
+    "results/graphqec-d5-20261216/grid-3.json": "1007dc9b1ba180c55b9306339efbaf84651071293a8eb8bf55129fe473090920",
+    "results/graphqec-d5-20261216/grid-5.json": "90475e41ea0ae3d989bf010b66e17ae9ccceb7b0a8d498998fcd3ed37a5940a6",
+    "results/graphqec-d5-20261216/grid-7.json": "58a7feda7f657252d46cc01a7a9a0b29c61a2c9e2c97352d2030a26c8adab18d",
+    "results/graphqec-d5-20261216/grid-9.json": "3f5c6625f2e6ef8e797de5d095d9c127106ae58b566de04afdc5249be12d2475"
   },
   "source_pdf_sha256": "e14d4f86d218d0c0047071be88591b00381c945cd0f8fe97e91aea6cd96af0ad",
   "paper_id": "arxiv:2502.19971",
@@ -90,5 +96,19 @@
   "checkpoint_sha256": "ffb268bd14b9c5c16ab182b5342ed5ea0ba6c2f5ac8573d6d663948e77e49b9f",
   "fit_commit": "121405599013db25a669f3c9b7f48da10484ddff",
   "plot": "Matplotlib 3.11.2",
-  "partial_reproduction": "Table 1, [[19,1,5]], three methods. Fig. S1 Concat-Matching d=5,9,11. One miss at d=7. Published count refits are separate from new shots."
+  "partial_reproduction": "Table 1, [[19,1,5]], three methods. Fig. S1 Concat-Matching d=5,9,11. One miss at d=7. Published count refits are separate from new shots.",
+  "grid_precision_check": {
+    "paired_shots": 800000,
+    "independent_shots_added": 0,
+    "distances": [
+      3,
+      5,
+      7,
+      9,
+      11
+    ],
+    "changed_predictions": 0,
+    "source": "REPRODUCTION.md section 11 at fit_commit",
+    "script": "scripts/graphqec_matching_grid.py"
+  }
 }

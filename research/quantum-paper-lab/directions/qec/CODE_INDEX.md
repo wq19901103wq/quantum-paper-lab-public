@@ -5046,6 +5046,18 @@ Read one fixed-budget folder; return (result, streams, raw record) per point.
 
 
 
+## [graphqec_matching_grid.py](scripts/graphqec_matching_grid.py)
+
+Compare the original np.linspace grid to the rates written in the S1 count table.
+
+### `paired(d, rate, archived)`
+
+
+
+### `check(src, d)`
+
+
+
 ## [graphqec_multichunk.py](scripts/graphqec_multichunk.py)
 
 Offline BB72 low-noise five-point multi-chunk comparison, standard library only.
