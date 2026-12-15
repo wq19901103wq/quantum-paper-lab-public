@@ -1,0 +1,81 @@
+{
+  "paper": "quant-ph/9706061v3",
+  "figure": 8,
+  "diagnostic_only": true,
+  "tolerance_ps": 2,
+  "training_steps": 0,
+  "population": 1259,
+  "baseline": {
+    "continuous": {
+      "count": 1259,
+      "outside": 245,
+      "max_distance_ps": 23.424140129109247
+    },
+    "before": {
+      "count": 1259,
+      "outside": 11,
+      "max_distance_ps": 2.3951008787244996
+    },
+    "after": {
+      "count": 1259,
+      "outside": 1,
+      "max_distance_ps": 2.0099851486720497
+    }
+  },
+  "status_counts": {
+    "short_unresolved": 70,
+    "solid_unchanged": 423,
+    "square_cap_hypothesis": 762,
+    "unpaired_unchanged": 4
+  },
+  "zero_enclosure": {
+    "lower_ps": 2.009985092101138,
+    "upper_ps": 2.0099856098610784
+  },
+  "registration": {
+    "lower_ps": 1.9515962047810704,
+    "upper_ps": 1.9516952422811267,
+    "offset": [
+      -0.2838134765625,
+      0.417236328125
+    ],
+    "centers": 793,
+    "active_boxes": 397,
+    "budget_exhausted": false,
+    "gap_ps": 9.903750005624268e-05,
+    "decision": "feasible",
+    "full_check_upper_ps": 1.9516952422811267,
+    "full_check_inside": 1259,
+    "full_check_outside": 0,
+    "candidate_points": 221,
+    "search_distance_calls": 20235
+  },
+  "protocol": {
+    "domain": [
+      [
+        -0.5,
+        0.5
+      ],
+      [
+        -0.5,
+        0.5
+      ]
+    ],
+    "budget": 4095,
+    "target_gap_ps": 0.0001,
+    "distance_gap_ps": 2e-06,
+    "floating_guard_ps": 1e-08,
+    "numerical_scope": "geometric enclosures with floating cushion; not formal interval arithmetic",
+    "selection": "smallest verified center upper bound; entire closed square covered"
+  },
+  "inputs": {
+    "results/cat-capacity-20261214/vertices.csv": "d39ae677ba512ad744148b2fe4d99de1a5025bf94d7041a732b250c11370b6cd",
+    "results/cat-capacity-20261214/sampling.csv": "5f168d8f7ef1240ec8686b470927a3e1b2eefd3df82c324d38398f1572f5e75c",
+    "scripts/cat_caps.py": "278f92ee66e93b0d0f20780b07763f4fadf7e3d8ef999429bf74f38e4d015379",
+    "scripts/cat_bezier.py": "1f7aba55aedd409003941db19e3222e251f8d034f32fcae8aa8adc7d2bdbfea8",
+    "scripts/cat_strokes.py": "7d80b20b06d88ee40ff6cfd077d72595507af0b7cedac9dea2dfe9c25f2c948f",
+    "scripts/cat_capacity.py": "f665914bb3917154cf1b4eea489ec523841da300f108898fd67bd086f43da01a",
+    "scripts/cat_interpolation.py": "5660e710b337c300511d6d44c8923cde21a7eb4188d005565b89fce1f3ba0483",
+    "directions/qec/scripts/cat_registration.py": "e7e995d586d4ce1e813a259ce13ea71e221b9ddfb41bbd2ea48c3aa2eb45ee8c"
+  }
+}

@@ -1,0 +1,49 @@
+{
+  "experiment": {
+    "id": "control-bk-scale",
+    "direction": "control",
+    "script": "scripts/bk_scale.py"
+  },
+  "status": "passed",
+  "result_kind": "projection_diagnostic",
+  "status_scope": "execution",
+  "exit_code": 0,
+  "paper_reproduced": false,
+  "scope": "保持物理归一化和观察方向，对两幅投影共用的纵轴比例及零点求界。",
+  "command": [
+    "python3.11",
+    "-B",
+    "scripts/bk_scale.py",
+    "--output",
+    "replay/bk-scale/metrics.json"
+  ],
+  "test_command": [
+    "python3.11",
+    "-B",
+    "-m",
+    "unittest",
+    "discover",
+    "-s",
+    "tests",
+    "-p",
+    "test_bk_scale.py"
+  ],
+  "summary": "量子输出谷底需至少达到第 880 行，模型至多到 850.93 行，仍差 29.07 像素。",
+  "limitations": "仅排除共用纵轴标尺和零点的解释，投影及作图设置仍待确认。",
+  "sha256": {
+    "results/bk-scale-20261216/comparison.csv": "7bfbc9b2f719c04f5d5c5c09ca0303d7c9fa67f918a1b9abef4ef0b996f05f4b",
+    "results/bk-scale-20261216/metrics.json": "75d7b87eac6e6399920d7da00802947f8baf02fc4fe5f70debc5480eae118d0c",
+    "results/bk-scale-20261216/protocol.md": "36fa2090fb5ea78333952d4f77f92397c7074d53e472d030a2152d0a90d9e32a",
+    "results/braunstein-kimble-1998-20261213/outlines.csv": "fb1d93eb0d0c08da499e8ba83b2fb4523e15a19321e6cf8f8da701c0cf2af546",
+    "scripts/bk_projection.py": "8c4054f079104b0f593a175374227d71d926aadbdbe81665106e2377ad7ec787",
+    "scripts/bk_scale.py": "e51808ce578531a07d11e48910315e31f75f5fd63941f6414130641924942498",
+    "tests/test_bk_scale.py": "13bbab5be556bb251d76efe557d23d17fc18216077e8cbc710fc106fc998b2d5"
+  },
+  "environment": {
+    "python": "3.11.15",
+    "packages": {}
+  },
+  "paper_id": "doi:10.1103/PhysRevLett.80.869",
+  "paper": "https://doi.org/10.1103/PhysRevLett.80.869",
+  "script_sha256": "e51808ce578531a07d11e48910315e31f75f5fd63941f6414130641924942498"
+}

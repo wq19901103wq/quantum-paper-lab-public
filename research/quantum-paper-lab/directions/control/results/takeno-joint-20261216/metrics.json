@@ -1,0 +1,914 @@
+{
+  "source": "quant-ph/0702139v1 Figure 3",
+  "diagnostic_only": true,
+  "training_steps": 0,
+  "tolerance_db": 0.264619019492026,
+  "frequency": {
+    "vertices": 588,
+    "input_sha256": "d1f43e4e63f7df248ee22c7dbce87a5138058631571d3577efae0e021867dda3",
+    "tolerance_db": 0.04725339633786178,
+    "common_k": [
+      6.255703623409064,
+      6.298134024210194
+    ],
+    "contains_2pi": true,
+    "contains_1": false
+  },
+  "domains": {
+    "Pth_mw": [
+      178.0,
+      182.0
+    ],
+    "loss": [
+      0.0,
+      0.01
+    ],
+    "Q": [
+      0.0,
+      1.0
+    ],
+    "k": [
+      6.255703623409064,
+      6.298134024210194
+    ]
+  },
+  "numerical": {
+    "sum_budget": 50000,
+    "normalized_width": 1e-07,
+    "bisection": 1e-15,
+    "membership_slack_db": 1e-10
+  },
+  "monotone_constants": {
+    "qmax": 0.0004413492475522038,
+    "a_t_negative": true,
+    "s_t_positive": true,
+    "S_t_negative": true
+  },
+  "summary": {
+    "printed": {
+      "branches_pass": 7,
+      "pairs_pass": 3
+    },
+    "angular": {
+      "branches_pass": 15,
+      "pairs_pass": 6
+    }
+  },
+  "joint": {
+    "proved_infeasible": [
+      65,
+      100
+    ],
+    "feasible": [
+      10,
+      20,
+      50,
+      90,
+      120,
+      130,
+      150
+    ],
+    "undetermined": []
+  },
+  "points": [
+    {
+      "power_mw": 10,
+      "paper_db": [
+        -3.3845245126993504,
+        3.5900767867690497
+      ],
+      "caption_x": 0.23570226039551584,
+      "fitted_loss": 0.003013259018078045,
+      "eps_center_x": 0.23570190641247835,
+      "baseline": {
+        "printed": {
+          "db": [
+            -3.722815393807678,
+            3.9897112439881193
+          ],
+          "delta": [
+            -0.3382908811083274,
+            0.39963445721906954
+          ],
+          "within": [
+            false,
+            false
+          ]
+        },
+        "angular": {
+          "db": [
+            -3.622099271866243,
+            3.873129295658412
+          ],
+          "delta": [
+            -0.2375747591668924,
+            0.2830525088893623
+          ],
+          "within": [
+            true,
+            false
+          ]
+        }
+      },
+      "frequency_interval": {
+        "x_range": [
+          0.2344036154692477,
+          0.2370227315699886
+        ],
+        "sum_check": {
+          "proved_empty": false,
+          "boxes": 1,
+          "unresolved": false
+        },
+        "status": "feasible",
+        "inevitable_out_of_tolerance": false,
+        "phase_invariant_sum_empty": false,
+        "witness": {
+          "x": 0.23570226039551584,
+          "loss": 0.007007236104609377,
+          "k": 6.283185307179586,
+          "Pth_mw": 180.0,
+          "Q": 0.0006852326227130631,
+          "db": [
+            -3.4573688286173105,
+            3.800611320043046
+          ],
+          "within": [
+            true,
+            true
+          ]
+        }
+      },
+      "power_offset": {
+        "lower_bound_mw": 0.0,
+        "offset_witness_mw": 0.0,
+        "sufficient": true,
+        "necessary_only": false,
+        "exact": true,
+        "direction": "zero",
+        "witness": {
+          "x": 0.23570226039551584,
+          "loss": 0.007007236104609377,
+          "k": 6.283185307179586,
+          "Pth_mw": 180.0,
+          "Q": 0.0006852326227130631,
+          "db": [
+            -3.4573688286173105,
+            3.800611320043046
+          ],
+          "within": [
+            true,
+            true
+          ],
+          "actual_power_mw": 10,
+          "offset_mw": 0.0,
+          "direction": "zero"
+        }
+      }
+    },
+    {
+      "power_mw": 20,
+      "paper_db": [
+        -5.180153573538098,
+        5.782634376845836
+      ],
+      "caption_x": 0.3333333333333333,
+      "fitted_loss": 0.0032300000000000002,
+      "eps_center_x": 0.3331889081455806,
+      "baseline": {
+        "printed": {
+          "db": [
+            -5.191668012762114,
+            5.79050678933317
+          ],
+          "delta": [
+            -0.011514439224016293,
+            0.007872412487333946
+          ],
+          "within": [
+            true,
+            true
+          ]
+        },
+        "angular": {
+          "db": [
+            -5.046300598931266,
+            5.604505257721788
+          ],
+          "delta": [
+            0.13385297460683176,
+            -0.17812911912404772
+          ],
+          "within": [
+            true,
+            true
+          ]
+        }
+      },
+      "frequency_interval": {
+        "x_range": [
+          0.33149677206589795,
+          0.33520076157699547
+        ],
+        "sum_check": {
+          "proved_empty": false,
+          "boxes": 1,
+          "unresolved": false
+        },
+        "status": "feasible",
+        "inevitable_out_of_tolerance": false,
+        "phase_invariant_sum_empty": false,
+        "witness": {
+          "x": 0.3333333333333333,
+          "loss": 0.0025335225959013663,
+          "k": 6.283185307179586,
+          "Pth_mw": 180.0,
+          "Q": 0.0006852326227130631,
+          "db": [
+            -5.097906138933888,
+            5.61988766360585
+          ],
+          "within": [
+            true,
+            true
+          ]
+        }
+      },
+      "power_offset": {
+        "lower_bound_mw": 0.0,
+        "offset_witness_mw": 0.0,
+        "sufficient": true,
+        "necessary_only": false,
+        "exact": true,
+        "direction": "zero",
+        "witness": {
+          "x": 0.3333333333333333,
+          "loss": 0.0025335225959013663,
+          "k": 6.283185307179586,
+          "Pth_mw": 180.0,
+          "Q": 0.0006852326227130631,
+          "db": [
+            -5.097906138933888,
+            5.61988766360585
+          ],
+          "within": [
+            true,
+            true
+          ],
+          "actual_power_mw": 20,
+          "offset_mw": 0.0,
+          "direction": "zero"
+        }
+      }
+    },
+    {
+      "power_mw": 50,
+      "paper_db": [
+        -7.6751329001772,
+        9.657412876550502
+      ],
+      "caption_x": 0.5270462766947299,
+      "fitted_loss": 0.0036600427342623008,
+      "eps_center_x": 0.5268630849220104,
+      "baseline": {
+        "printed": {
+          "db": [
+            -7.80512245593391,
+            9.882969330997739
+          ],
+          "delta": [
+            -0.12998955575671012,
+            0.22555645444723638
+          ],
+          "within": [
+            true,
+            true
+          ]
+        },
+        "angular": {
+          "db": [
+            -7.57879429232151,
+            9.447631047656323
+          ],
+          "delta": [
+            0.0963386078556896,
+            -0.2097818288941795
+          ],
+          "within": [
+            true,
+            true
+          ]
+        }
+      },
+      "frequency_interval": {
+        "x_range": [
+          0.5241424183609592,
+          0.52999894000318
+        ],
+        "sum_check": {
+          "proved_empty": false,
+          "boxes": 1,
+          "unresolved": false
+        },
+        "status": "feasible",
+        "inevitable_out_of_tolerance": false,
+        "phase_invariant_sum_empty": false,
+        "witness": {
+          "x": 0.5270462766947299,
+          "loss": 0.003131116542850698,
+          "k": 6.283185307179586,
+          "Pth_mw": 180.0,
+          "Q": 0.0006852326227130631,
+          "db": [
+            -7.663796356443886,
+            9.460216231861015
+          ],
+          "within": [
+            true,
+            true
+          ]
+        }
+      },
+      "power_offset": {
+        "lower_bound_mw": 0.0,
+        "offset_witness_mw": 0.0,
+        "sufficient": true,
+        "necessary_only": false,
+        "exact": true,
+        "direction": "zero",
+        "witness": {
+          "x": 0.5270462766947299,
+          "loss": 0.003131116542850698,
+          "k": 6.283185307179586,
+          "Pth_mw": 180.0,
+          "Q": 0.0006852326227130631,
+          "db": [
+            -7.663796356443886,
+            9.460216231861015
+          ],
+          "within": [
+            true,
+            true
+          ],
+          "actual_power_mw": 50,
+          "offset_mw": 0.0,
+          "direction": "zero"
+        }
+      }
+    },
+    {
+      "power_mw": 65,
+      "paper_db": [
+        -8.582398109864146,
+        12.001181334908445
+      ],
+      "caption_x": 0.6009252125773316,
+      "fitted_loss": 0.003824053971921676,
+      "eps_center_x": 0.6009532062391681,
+      "baseline": {
+        "printed": {
+          "db": [
+            -8.568470043904453,
+            11.746933015159877
+          ],
+          "delta": [
+            0.01392806595969276,
+            -0.25424831974856765
+          ],
+          "within": [
+            true,
+            true
+          ]
+        },
+        "angular": {
+          "db": [
+            -8.33792404262674,
+            11.12646022107685
+          ],
+          "delta": [
+            0.24447406723740528,
+            -0.874721113831594
+          ],
+          "within": [
+            true,
+            false
+          ]
+        }
+      },
+      "frequency_interval": {
+        "x_range": [
+          0.5976143046671968,
+          0.6042917667202182
+        ],
+        "sum_check": {
+          "proved_empty": true,
+          "boxes": 1,
+          "unresolved": false
+        },
+        "status": "proved_infeasible",
+        "inevitable_out_of_tolerance": true,
+        "phase_invariant_sum_empty": true,
+        "witness": null
+      },
+      "power_offset": {
+        "necessary_only": false,
+        "unresolved": false,
+        "lower_bound_mw": 4.020690384524485,
+        "sufficient": true,
+        "witness": {
+          "x": 0.6227011221713901,
+          "loss": 0.0,
+          "k": 6.255703623409064,
+          "Q": 0.0018054468039072355,
+          "db": [
+            -8.847017129356095,
+            11.73656231541642
+          ],
+          "within": [
+            true,
+            true
+          ],
+          "x_lower": 0.62270112217139,
+          "x_witness": 0.6227011221713901,
+          "Pth_mw": 178.0,
+          "actual_power_mw": 69.0206903845245,
+          "offset_mw": 4.0206903845244994,
+          "direction": "increase"
+        },
+        "offset_witness_mw": 4.0206903845244994,
+        "x_lower": 0.62270112217139,
+        "x_witness": 0.6227011221713901,
+        "p_lower_mw": 69.02069038452449,
+        "p_witness_mw": 69.0206903845245,
+        "direction": "increase"
+      }
+    },
+    {
+      "power_mw": 90,
+      "paper_db": [
+        -9.111636148848199,
+        13.796810395747194
+      ],
+      "caption_x": 0.7071067811865476,
+      "fitted_loss": 0.004059777054234136,
+      "eps_center_x": 0.707105719237435,
+      "baseline": {
+        "printed": {
+          "db": [
+            -9.152495035226023,
+            14.956918914143353
+          ],
+          "delta": [
+            -0.04085888637782453,
+            1.160108518396159
+          ],
+          "within": [
+            true,
+            false
+          ]
+        },
+        "angular": {
+          "db": [
+            -9.03861793341774,
+            13.837576669682692
+          ],
+          "delta": [
+            0.07301821543045861,
+            0.04076627393549792
+          ],
+          "within": [
+            true,
+            true
+          ]
+        }
+      },
+      "frequency_interval": {
+        "x_range": [
+          0.7032108464077431,
+          0.7110681947099659
+        ],
+        "sum_check": {
+          "proved_empty": false,
+          "boxes": 1,
+          "unresolved": false
+        },
+        "status": "feasible",
+        "inevitable_out_of_tolerance": false,
+        "phase_invariant_sum_empty": false,
+        "witness": {
+          "x": 0.7071067811865476,
+          "loss": 0.003797898286301893,
+          "k": 6.283185307179586,
+          "Pth_mw": 179.99999999999997,
+          "Q": 0.0006852326227130631,
+          "db": [
+            -9.101346644013518,
+            13.842023370044332
+          ],
+          "within": [
+            true,
+            true
+          ]
+        }
+      },
+      "power_offset": {
+        "lower_bound_mw": 0.0,
+        "offset_witness_mw": 0.0,
+        "sufficient": true,
+        "necessary_only": false,
+        "exact": true,
+        "direction": "zero",
+        "witness": {
+          "x": 0.7071067811865476,
+          "loss": 0.003797898286301893,
+          "k": 6.283185307179586,
+          "Pth_mw": 179.99999999999997,
+          "Q": 0.0006852326227130631,
+          "db": [
+            -9.101346644013518,
+            13.842023370044332
+          ],
+          "within": [
+            true,
+            true
+          ],
+          "actual_power_mw": 90,
+          "offset_mw": 0.0,
+          "direction": "zero"
+        }
+      }
+    },
+    {
+      "power_mw": 100,
+      "paper_db": [
+        -9.376255168340224,
+        15.611340815121086
+      ],
+      "caption_x": 0.7453559924999299,
+      "fitted_loss": 0.004144690303349845,
+      "eps_center_x": 0.7452339688041595,
+      "baseline": {
+        "printed": {
+          "db": [
+            -9.111563098456509,
+            16.34814601690058
+          ],
+          "delta": [
+            0.26469206988371496,
+            0.736805201779493
+          ],
+          "within": [
+            false,
+            false
+          ]
+        },
+        "angular": {
+          "db": [
+            -9.129540340925393,
+            14.91453309369527
+          ],
+          "delta": [
+            0.24671482741483075,
+            -0.6968077214258148
+          ],
+          "within": [
+            true,
+            false
+          ]
+        }
+      },
+      "frequency_interval": {
+        "x_range": [
+          0.7412493166611012,
+          0.7495316889958614
+        ],
+        "sum_check": {
+          "proved_empty": true,
+          "boxes": 5,
+          "unresolved": false
+        },
+        "status": "proved_infeasible",
+        "inevitable_out_of_tolerance": true,
+        "phase_invariant_sum_empty": true,
+        "witness": null
+      },
+      "power_offset": {
+        "necessary_only": false,
+        "unresolved": false,
+        "lower_bound_mw": 2.315588577277566,
+        "sufficient": true,
+        "witness": {
+          "x": 0.7581600605415956,
+          "loss": 0.0,
+          "k": 6.255703623409064,
+          "Q": 0.0011629470089813258,
+          "db": [
+            -9.640874187831823,
+            15.346721795629058
+          ],
+          "within": [
+            true,
+            true
+          ],
+          "x_lower": 0.7581600605415955,
+          "x_witness": 0.7581600605415956,
+          "Pth_mw": 178.0,
+          "actual_power_mw": 102.31558857727758,
+          "offset_mw": 2.3155885772775804,
+          "direction": "increase"
+        },
+        "offset_witness_mw": 2.3155885772775804,
+        "x_lower": 0.7581600605415955,
+        "x_witness": 0.7581600605415956,
+        "p_lower_mw": 102.31558857727757,
+        "p_witness_mw": 102.31558857727758,
+        "direction": "increase"
+      }
+    },
+    {
+      "power_mw": 120,
+      "paper_db": [
+        -9.054932073242764,
+        17.31246308328411
+      ],
+      "caption_x": 0.816496580927726,
+      "fitted_loss": 0.004302622409659552,
+      "eps_center_x": 0.8162911611785095,
+      "baseline": {
+        "printed": {
+          "db": [
+            -8.387658859299572,
+            19.489924154983047
+          ],
+          "delta": [
+            0.6672732139431918,
+            2.1774610716989358
+          ],
+          "within": [
+            false,
+            false
+          ]
+        },
+        "angular": {
+          "db": [
+            -8.995616129342952,
+            17.050358778062588
+          ],
+          "delta": [
+            0.05931594389981143,
+            -0.2621043052215235
+          ],
+          "within": [
+            true,
+            true
+          ]
+        }
+      },
+      "frequency_interval": {
+        "x_range": [
+          0.8119979429411501,
+          0.82107082725596
+        ],
+        "sum_check": {
+          "proved_empty": false,
+          "boxes": 1,
+          "unresolved": false
+        },
+        "status": "feasible",
+        "inevitable_out_of_tolerance": false,
+        "phase_invariant_sum_empty": false,
+        "witness": {
+          "x": 0.816496580927726,
+          "loss": 0.004001569083118189,
+          "k": 6.283185307179586,
+          "Pth_mw": 180.0,
+          "Q": 0.0006852326227130631,
+          "db": [
+            -9.068902185197906,
+            17.051436297018384
+          ],
+          "within": [
+            true,
+            true
+          ]
+        }
+      },
+      "power_offset": {
+        "lower_bound_mw": 0.0,
+        "offset_witness_mw": 0.0,
+        "sufficient": true,
+        "necessary_only": false,
+        "exact": true,
+        "direction": "zero",
+        "witness": {
+          "x": 0.816496580927726,
+          "loss": 0.004001569083118189,
+          "k": 6.283185307179586,
+          "Pth_mw": 180.0,
+          "Q": 0.0006852326227130631,
+          "db": [
+            -9.068902185197906,
+            17.051436297018384
+          ],
+          "within": [
+            true,
+            true
+          ],
+          "actual_power_mw": 120,
+          "offset_mw": 0.0,
+          "direction": "zero"
+        }
+      }
+    },
+    {
+      "power_mw": 130,
+      "paper_db": [
+        -8.71470761961016,
+        17.898405197873597
+      ],
+      "caption_x": 0.8498365855987975,
+      "fitted_loss": 0.004376637220029331,
+      "eps_center_x": 0.8496533795493935,
+      "baseline": {
+        "printed": {
+          "db": [
+            -7.579775426809481,
+            21.343243252316885
+          ],
+          "delta": [
+            1.1349321928006786,
+            3.444838054443288
+          ],
+          "within": [
+            false,
+            false
+          ]
+        },
+        "angular": {
+          "db": [
+            -8.784389591669704,
+            18.083904958256582
+          ],
+          "delta": [
+            -0.06968197205954496,
+            0.1854997603829851
+          ],
+          "within": [
+            true,
+            true
+          ]
+        }
+      },
+      "frequency_interval": {
+        "x_range": [
+          0.8451542547285166,
+          0.8545976121261312
+        ],
+        "sum_check": {
+          "proved_empty": false,
+          "boxes": 1,
+          "unresolved": false
+        },
+        "status": "feasible",
+        "inevitable_out_of_tolerance": false,
+        "phase_invariant_sum_empty": false,
+        "witness": {
+          "x": 0.8498365855987975,
+          "loss": 0.004726039656024944,
+          "k": 6.283185307179586,
+          "Pth_mw": 180.0,
+          "Q": 0.0006852326227130631,
+          "db": [
+            -8.704244564948436,
+            18.084956942227286
+          ],
+          "within": [
+            true,
+            true
+          ]
+        }
+      },
+      "power_offset": {
+        "lower_bound_mw": 0.0,
+        "offset_witness_mw": 0.0,
+        "sufficient": true,
+        "necessary_only": false,
+        "exact": true,
+        "direction": "zero",
+        "witness": {
+          "x": 0.8498365855987975,
+          "loss": 0.004726039656024944,
+          "k": 6.283185307179586,
+          "Pth_mw": 180.0,
+          "Q": 0.0006852326227130631,
+          "db": [
+            -8.704244564948436,
+            18.084956942227286
+          ],
+          "within": [
+            true,
+            true
+          ],
+          "actual_power_mw": 130,
+          "offset_mw": 0.0,
+          "direction": "zero"
+        }
+      }
+    },
+    {
+      "power_mw": 150,
+      "paper_db": [
+        -8.166568222090962,
+        19.807442409923212
+      ],
+      "caption_x": 0.9128709291752769,
+      "fitted_loss": 0.004516573462769115,
+      "eps_center_x": 0.9129116117850953,
+      "baseline": {
+        "printed": {
+          "db": [
+            -4.460476594903538,
+            26.11120496255669
+          ],
+          "delta": [
+            3.7060916271874245,
+            6.303762552633479
+          ],
+          "within": [
+            false,
+            false
+          ]
+        },
+        "angular": {
+          "db": [
+            -8.179493732900632,
+            19.931533645998655
+          ],
+          "delta": [
+            -0.012925510809669305,
+            0.12409123607544359
+          ],
+          "within": [
+            true,
+            true
+          ]
+        }
+      },
+      "frequency_interval": {
+        "x_range": [
+          0.9078412990032037,
+          0.9179850920431568
+        ],
+        "sum_check": {
+          "proved_empty": false,
+          "boxes": 1,
+          "unresolved": false
+        },
+        "status": "feasible",
+        "inevitable_out_of_tolerance": false,
+        "phase_invariant_sum_empty": false,
+        "witness": {
+          "x": 0.9128709291752769,
+          "loss": 0.004628873970775993,
+          "k": 6.283185307179586,
+          "Pth_mw": 180.0,
+          "Q": 0.0006852326227130631,
+          "db": [
+            -8.155965585857977,
+            19.933656438800067
+          ],
+          "within": [
+            true,
+            true
+          ]
+        }
+      },
+      "power_offset": {
+        "lower_bound_mw": 0.0,
+        "offset_witness_mw": 0.0,
+        "sufficient": true,
+        "necessary_only": false,
+        "exact": true,
+        "direction": "zero",
+        "witness": {
+          "x": 0.9128709291752769,
+          "loss": 0.004628873970775993,
+          "k": 6.283185307179586,
+          "Pth_mw": 180.0,
+          "Q": 0.0006852326227130631,
+          "db": [
+            -8.155965585857977,
+            19.933656438800067
+          ],
+          "within": [
+            true,
+            true
+          ],
+          "actual_power_mw": 150,
+          "offset_mw": 0.0,
+          "direction": "zero"
+        }
+      }
+    }
+  ]
+}

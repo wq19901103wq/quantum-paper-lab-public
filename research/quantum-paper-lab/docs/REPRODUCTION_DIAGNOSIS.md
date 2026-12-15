@@ -15,6 +15,14 @@
 - [Kimble 表 II](../directions/control/QND_LOSS_COMPARISON.md)同时约束功率和最小振幅，才把三个候选损失缩到 0.01。只看图 14 的标称振幅无法区分 0.0096 与 0.01。[宽带传态](../directions/control/BROADBAND_THRESHOLD_COMPARISON.md)的连续阈值无共同解，步长 0.1 时才可解释十个印刷数，步长仍未获原文确认。
 - [AlphaQubit 图 2a](../directions/qec/ALPHA_SIMPLEX_COMPARISON.md)同时约束堆叠后验的两条边界和中间宽度，即使允许前两态不等权，也排除图注 0.5%。[单原子成像图 11](../directions/imaging-readout/DETECTION_MIXTURE_COMPARISON.md)用同一排序下误报和漏报的联合凸包，避免给两类错误各挑一个阈值。任意与类别无关的阈值混合也只能解释 29/72 组。
 
+## 公式吻合后怎样查原图差距
+
+- [Kimble 图 4](../directions/control/QND_SOURCE_COMPARISON.md)中，原程序按每条曲线最多 101 点抽样，部分文字误称全部顶点。回查源包发现虚线有 117 个顶点，已修正四份报告的措辞，保留原取点统计。GWINC 与解析式对六条路径的最大相对差小于 5×10⁻¹³，固定角的两个频带边界仍偏向中心。把振幅平方变成 K 的二次式，四个顶点就能排除任意常系数组合。去掉图框外末点也不能过 3%。
+- [猫码图 8](../directions/qec/CAT_REGISTRATION_COMPARISON.md)保留 74 个无法反推的点，只允许全图共享一个偏移。方端帽模型下 1,259 点均可进入线宽，但原连续公式仍有 245 点超差。[传态图 2](../directions/control/BK_SCALE_COMPARISON.md)先用两面板的投影点夹住共同标尺，再检查谷底能否到达原图，仍差至少 29.07 像素。手抄中心值曾写错末位，现用独立闭式测试。
+- [Takeno 图 3](../directions/control/TAKENO_JOINT_COMPARISON.md)先从 588 个顶点约束频率换算，再利用两支线性噪声之和与混合相位无关的性质，排除 65 和 100 mW。检查导数时发现脚本把随损耗增加而上升的压缩方差标作下降，已改正字段名和测试。推导和求根方向正确，两个功率下界不变。
+- [Fujii 图 14](../directions/control/FUJII_BACKGROUND_COMPARISON.md)逐个样本还原扣背景前的和，随扣除次数同步更新均值与方差。去除 PC 零延迟项后，任何共同扣除次数都至少剩 33 个方标超差。若只移动均值，误差棒和判据都会不一致。
+- [光子相位门图 2b](../directions/control/CPF_CONDITIONAL_COMPARISON.md)先对每个输入按存活率归一，再对共同分布取平均。分子、分母各自平均后相除会改变存活率低的输入所占的权重。两种顺序分别算过，均未补齐五点。[量子态传输图 3](../directions/control/CIRAC_BRANCHES_COMPARISON.md)先核对三类损耗的总概率，再用两个点对同一输入分布的必要条件排除分支返回率的解释。
+
 ## 找回发布数据后怎样复现原图
 
 - [GraphQEC 图 S1](../directions/qec/GRAPHQEC_COLOR_COMPARISON.md)从仓库历次发布附件找回颜色码权重与新版 414 行表。首发计数与原图 28 个标记的最大位置差为 0.00193 PDF 点以内。用 41,903 种综合征复用 292 万次神经网络预测，保留每次抽样的真值。两条曲线共 28 点达标。BP-OSD 在 Z 检查全部 4,096 种输入上穷举后，本地与 GitHub v2 的计数均在预期范围，首发仅 4/14 点满足。改 ZX 的单点比原配置偏差更大。初次多进程穷举遇到共享内存限制，重复安装 CPU 适配也报错，改为单进程只装一次后，14 点预测摘要与抽样一致。

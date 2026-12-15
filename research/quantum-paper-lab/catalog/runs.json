@@ -4144,6 +4144,76 @@
       "metrics_path": "directions/control/results/broadband-threshold-20261216/metrics.json",
       "run_path": "directions/control/results/broadband-threshold-20261216/run.json",
       "paper_reproduced": false
+    },
+    {
+      "id": "control-qnd-source",
+      "direction": "control",
+      "title": "Kimble 等图 4 的标准量子极限与降噪频带",
+      "summary": "中心振幅比 0.31623 符合正文约 0.32。五条参照线通过 197/197 点，固定角虚线通过 16/117 点。",
+      "limitations": "固定角带宽从图上读为 0.50583，计算为 0.39317。任意常系数二次式的最大振幅误差至少为 3.228%。",
+      "metrics_path": "directions/control/results/qnd-source-20261216/metrics.json",
+      "run_path": "directions/control/results/qnd-source-20261216/run.json",
+      "paper_reproduced": false
+    },
+    {
+      "id": "qec-cat-registration",
+      "direction": "qec",
+      "title": "DiVincenzo 等猫码图 8 的全图取整",
+      "summary": "方端帽假设下，统一偏移把符合线宽的点从 1,258 增至 1,259 个。",
+      "limitations": "连续理论曲线仍为 1,014/1,259，原工作簿与取整方式未确认。",
+      "metrics_path": "directions/qec/results/cat-registration-20261216/metrics.json",
+      "run_path": "directions/qec/results/cat-registration-20261216/run.json",
+      "paper_reproduced": false
+    },
+    {
+      "id": "control-takeno-joint",
+      "direction": "control",
+      "title": "Takeno 等图 3 的泵浦功率",
+      "summary": "在同一频率约定下，七档方块可由逐档损耗解释，65 和 100 mW 两档仍超差。",
+      "limitations": "若只放开实际功率和模型内的不确定量，两档各需至少增加约 4.021 和 2.316 mW。缺少实测标定。",
+      "metrics_path": "directions/control/results/takeno-joint-20261216/metrics.json",
+      "run_path": "directions/control/results/takeno-joint-20261216/run.json",
+      "paper_reproduced": false
+    },
+    {
+      "id": "control-fujii-background",
+      "direction": "control",
+      "title": "Fujii 与 Nakajima 图 14 的经典基线",
+      "summary": "正文完整求和仍为 0/640。去掉 PC 的零延迟项后为 604/640，调整背景扣除次数最多达到 607/640。",
+      "limitations": "仍有至少 33 个方标不能同时符合两个坐标的要求。",
+      "metrics_path": "directions/control/results/fujii-background-20261216/metrics.json",
+      "run_path": "directions/control/results/fujii-background-20261216/run.json",
+      "paper_reproduced": false
+    },
+    {
+      "id": "control-cpf-conditional",
+      "direction": "control",
+      "title": "Duan 与 Kimble 图 2b 的条件保真度",
+      "summary": "三种衰减与两种指标共六种组合，均无法用同一输入分布解释五个点。",
+      "limitations": "原文的波形重叠算法仍待确认。",
+      "metrics_path": "directions/control/results/cpf-conditional-20261216/metrics.json",
+      "run_path": "directions/control/results/cpf-conditional-20261216/run.json",
+      "paper_reproduced": false
+    },
+    {
+      "id": "control-cirac-branches",
+      "direction": "control",
+      "title": "Cirac 等图 3 的三类损耗",
+      "summary": "即使每点可独立改变返回率，最大保真度误差也至少为 0.02845，约为半线宽的 14.14 倍。",
+      "limitations": "结论限于当前演化和无相干的分支返回模型。",
+      "metrics_path": "directions/control/results/cirac-branches-20261216/metrics.json",
+      "run_path": "directions/control/results/cirac-branches-20261216/run.json",
+      "paper_reproduced": false
+    },
+    {
+      "id": "control-bk-scale",
+      "direction": "control",
+      "title": "Braunstein 与 Kimble 图 2 的纵轴标尺",
+      "summary": "量子输出谷底需至少达到第 880 行，模型至多到 850.93 行，仍差 29.07 像素。",
+      "limitations": "仅排除共用纵轴标尺和零点的解释，投影及作图设置仍待确认。",
+      "metrics_path": "directions/control/results/bk-scale-20261216/metrics.json",
+      "run_path": "directions/control/results/bk-scale-20261216/run.json",
+      "paper_reproduced": false
     }
   ]
 }

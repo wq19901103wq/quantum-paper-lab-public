@@ -1,0 +1,49 @@
+{
+  "experiment": {
+    "id": "control-cirac-branches",
+    "direction": "control",
+    "script": "scripts/cirac_branches.py"
+  },
+  "status": "passed",
+  "result_kind": "channel_diagnostic",
+  "status_scope": "execution",
+  "exit_code": 0,
+  "paper_reproduced": false,
+  "scope": "用已存演化求三类损耗返回基态的概率范围，比较 150 个顶点。",
+  "command": [
+    "python3.11",
+    "-B",
+    "scripts/cirac_branches.py",
+    "--output",
+    "replay/cirac-branches/metrics.json"
+  ],
+  "test_command": [
+    "python3.11",
+    "-B",
+    "-m",
+    "unittest",
+    "discover",
+    "-s",
+    "tests",
+    "-p",
+    "test_cirac_branches.py"
+  ],
+  "summary": "即使每点可独立改变返回率，最大保真度误差也至少为 0.02845，约为半线宽的 14.14 倍。",
+  "limitations": "结论限于当前演化和无相干的分支返回模型。",
+  "sha256": {
+    "results/cirac-branches-20261216/comparison.csv": "a762ee9a4596ed3b2152f608c4a83da94d4155c996f9a25cc7c7189bfb7e2854",
+    "results/cirac-branches-20261216/metrics.json": "9e6138e6b1ff7f83a6656a493c79c0f0ed7dd4fa12231a9379482624aa770ba9",
+    "results/cirac-branches-20261216/protocol.md": "87b5a1af04ff9e1b51cfbe9789366933de2b8b65909940b34aa894999233c3b9",
+    "results/cirac-loss-1997-20261214/comparison.csv": "9bc4ee09ecba4994e1f36a2a52b9e931bffd57eeaab96001d61a6acbb0392fe6",
+    "scripts/cirac_branches.py": "70756c8bc337edea0549da82fe173ef538f1c22c5679f925e9ce54440be1e881",
+    "scripts/cirac_inputs.py": "b83938f7d4e4ac34068892b6da0509d8fc4ea84cff521281e551771d41394b0f",
+    "tests/test_cirac_branches.py": "7a4a027a76ce6d728e5b15ff292a6793a7162bd859a3e8a1d3cfcf4aa612b0f0"
+  },
+  "environment": {
+    "python": "3.11.15",
+    "packages": {}
+  },
+  "paper_id": "doi:10.1103/PhysRevLett.78.3221",
+  "paper": "https://arxiv.org/pdf/quant-ph/9611017v1",
+  "script_sha256": "70756c8bc337edea0549da82fe173ef538f1c22c5679f925e9ce54440be1e881"
+}

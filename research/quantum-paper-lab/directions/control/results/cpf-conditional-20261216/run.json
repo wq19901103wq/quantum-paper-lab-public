@@ -1,0 +1,51 @@
+{
+  "experiment": {
+    "id": "control-cpf-conditional",
+    "direction": "control",
+    "script": "scripts/cpf_conditional.py"
+  },
+  "status": "passed",
+  "result_kind": "conditional_simulation",
+  "status_scope": "execution",
+  "exit_code": 0,
+  "paper_reproduced": false,
+  "scope": "在每个输入内先按存活概率归一，再对同一输入分布求平均，比较五个脉宽。",
+  "command": [
+    "python3.11",
+    "-B",
+    "scripts/cpf_conditional.py",
+    "--output",
+    "replay/cpf-conditional/metrics.json"
+  ],
+  "test_command": [
+    "python3.11",
+    "-B",
+    "-m",
+    "unittest",
+    "discover",
+    "-s",
+    "tests",
+    "-p",
+    "test_cpf_conditional.py"
+  ],
+  "summary": "三种衰减与两种指标共六种组合，均无法用同一输入分布解释五个点。",
+  "limitations": "原文的波形重叠算法仍待确认。",
+  "sha256": {
+    "results/cpf-conditional-20261216/comparison.csv": "a8c4c58638447a9b42890c496f0c1fd4e910b2694054627e9be8306f9ba252a3",
+    "results/cpf-conditional-20261216/metrics.json": "ecea3ba9729f7e60c3e5549f57c7480db5c25dfb9dbb58b3ad613f02bd688b30",
+    "results/cpf-conditional-20261216/protocol.md": "13b1109d2e619e1a3b7dd75f6e70d108b1e71d589b90c0ec0e7581ef66a01564",
+    "results/kimble-crosscheck-20261214/original.csv": "655f975a0bf1bd9621cfd7c5c1b855ab8a0999155b39ea0b663a9f02f6af9200",
+    "scripts/cpf_conditional.py": "032d92d6b1aeb13d79b6c138fa58e86e4c8b8a1f57b7c2f6f01905cfe694e93c",
+    "scripts/cpf_inputs.py": "d5a1f7641965018c92b1fc40703eb9e5545179daf0bac689762f4281b74a8a57",
+    "scripts/cpf_modes.py": "b95572ed9815ead45d7aaf8d98b1547b064e485e972e7bf56edac4159950b736",
+    "scripts/cpf_survival.py": "48cca9aade1850089c679e9bbe34173d8a395e64a7a2a36034e125de431e7dad",
+    "tests/test_cpf_conditional.py": "d203af9e2273de0915b0eada0eefedc0bd8a9bea0032481f6cc457dd419376f9"
+  },
+  "environment": {
+    "python": "3.11.15",
+    "packages": {}
+  },
+  "paper_id": "doi:10.1103/PhysRevLett.92.127902",
+  "paper": "https://arxiv.org/pdf/quant-ph/0309187v1#page=3",
+  "script_sha256": "032d92d6b1aeb13d79b6c138fa58e86e4c8b8a1f57b7c2f6f01905cfe694e93c"
+}

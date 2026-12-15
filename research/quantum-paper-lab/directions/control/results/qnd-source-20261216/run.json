@@ -1,0 +1,77 @@
+{
+  "experiment": {
+    "id": "control-qnd-source",
+    "direction": "control",
+    "script": "scripts/qnd_source.py"
+  },
+  "status": "passed",
+  "result_kind": "optical_simulation",
+  "status_scope": "execution",
+  "exit_code": 0,
+  "paper_reproduced": false,
+  "scope": "从两版 EPS 提取六条路径，用 GWINC 传播光场，并独立解出低于 SQL 的频带。",
+  "command": [
+    "python3.11",
+    "-B",
+    "scripts/qnd_source.py",
+    "--output",
+    "replay/qnd-source/metrics.json"
+  ],
+  "test_command": [
+    "python3.11",
+    "-B",
+    "-m",
+    "unittest",
+    "discover",
+    "-s",
+    "tests",
+    "-p",
+    "test_qnd_source.py"
+  ],
+  "summary": "中心振幅比 0.31623 符合正文约 0.32。五条参照线通过 197/197 点，固定角虚线通过 16/117 点。",
+  "limitations": "固定角带宽从图上读为 0.50583，计算为 0.39317。任意常系数二次式的最大振幅误差至少为 3.228%。",
+  "sha256": {
+    "results/qnd-optics-20261215/reference.csv": "4e6f21a7773bbd626054ca89f7172cf90084cf1b5a3c1152362d999757b6cb2a",
+    "results/qnd-source-20261216/comparison.csv": "39e404bfdd7a7ff35d8ea9c9ecaaef9f76baf61bfc2c2d24c127ed9638a0695a",
+    "results/qnd-source-20261216/comparison.png": "4a4bc7665ab9bed59cb86e200d3fa467b76995e594883cfc36e947db4eb8e977",
+    "results/qnd-source-20261216/metrics.json": "249818b1d603d0ff209e95ed7f713e91986f31eb274e800d48030eec441c1f38",
+    "results/qnd-source-20261216/protocol.md": "077aad0efd2e4ca8bb52b4256bf132e00f69aece5f471b30dedb47acbd50d599",
+    "results/qnd-source-20261216/source.csv": "0aa03016d2fb2c41ef09cb15c75cf51e64d7be27e74e11456959fa81de30d57f",
+    "scripts/qnd_gwinc.py": "c0d75f5d75b490e52cb14ecaa86e7c1ceaded6ad2c0501243d445a5a0cdc6c35",
+    "scripts/qnd_optics.py": "597df4364a4ae2e6f40182c2ac037f0b8fc3160a01ee0ba42a3edd13365df3e8",
+    "scripts/qnd_source.py": "adda04f5bbc456e1289d1790dcba5136d777ec246150a6b7def8417d9b0e1f9a",
+    "scripts/qnd_source_plot.py": "e1525840fe4f1ad0567c08951847ba3f2471d038e4875ee49660d78d4b90276d",
+    "tests/test_qnd_source.py": "b457feb3485a03c8ae175df40d31cd970c0d26b8f36a98509b659c6b14ed3d84"
+  },
+  "environment": {
+    "python": "3.11.15",
+    "packages": {},
+    "simulation": {
+      "gwinc": "0.6.2",
+      "numpy": "1.26.4",
+      "scipy": "1.12.0",
+      "h5py": "3.14.0",
+      "PyYAML": "6.0.3"
+    },
+    "figure": "matplotlib 3.11.2"
+  },
+  "paper_id": "doi:10.1103/PhysRevD.65.022002",
+  "paper": "https://arxiv.org/pdf/gr-qc/0008026v2#page=9",
+  "script_sha256": "adda04f5bbc456e1289d1790dcba5136d777ec246150a6b7def8417d9b0e1f9a",
+  "figure_command": [
+    "python3.11",
+    "-B",
+    "scripts/qnd_source_plot.py",
+    "replay/qnd-source"
+  ],
+  "raw_commands": [
+    "mkdir -p replay/qnd-source",
+    "curl -fsSL https://arxiv.org/src/gr-qc/0008026v2 -o replay/qnd-source/v2.tar.gz",
+    "tar -xOzf replay/qnd-source/v2.tar.gz ./Fig4.eps > replay/qnd-source/v2.eps",
+    "curl -fsSL https://arxiv.org/src/gr-qc/0008026v1 -o replay/qnd-source/v1.tar.gz",
+    "tar -xOzf replay/qnd-source/v1.tar.gz Fig4.eps > replay/qnd-source/v1.eps",
+    "cmp replay/qnd-source/v1.eps replay/qnd-source/v2.eps",
+    "python3.11 -B scripts/qnd_gwinc.py replay/qnd-source/v2.eps --output replay/qnd-source/source.csv",
+    "cmp results/qnd-source-20261216/source.csv replay/qnd-source/source.csv"
+  ]
+}

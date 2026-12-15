@@ -1,0 +1,215 @@
+{
+  "points": 150,
+  "tolerance": 0.0020122907004259346,
+  "arithmetic_allowance": 1e-12,
+  "source_sha256": "9bc4ee09ecba4994e1f36a2a52b9e931bffd57eeaab96001d61a6acbb0392fe6",
+  "csv_max_decimal_distance_ulp": 0.49873505147158526,
+  "conservation": {
+    "max_abs_remainder": 6.855627177060342e-15,
+    "max_abs_probability_sum_minus_one": 6.8833827526759706e-15,
+    "remainder_treatment": "orthogonal, no ground return"
+  },
+  "model": {
+    "branch_return_rates": [
+      "output",
+      "cavity",
+      "spontaneous"
+    ],
+    "domain": "r_k in [0,1], common to all 150 points",
+    "moments": "0<=m<=1, m^2<=n<=m, common to all 150 points",
+    "formula": "F=1+(a0+L)*m+(b0-L)*n, a0=-2*(1-Re(alpha)), b0=1-2*Re(alpha)+p, L=sum(r_k*loss_k)"
+  },
+  "degeneracy": {
+    "no_return_vs_old_no_jump_max_gap": 0.0,
+    "full_return_vs_old_channel_max_gap": 1.6653345369377348e-15
+  },
+  "status": "excluded",
+  "witness": null,
+  "witness_summary": null,
+  "exclusion": {
+    "processed": 1,
+    "pruned": 1,
+    "unresolved": 0,
+    "excluded": true,
+    "root_vertices": [
+      [
+        0.9388496693522019,
+        0.0
+      ],
+      [
+        1.0,
+        0.0
+      ],
+      [
+        1.0,
+        0.4366337592265781
+      ],
+      [
+        0.9532062918477646,
+        0.44933102322741214
+      ]
+    ],
+    "root_physical_max": -0.4592712115907537,
+    "envelope_minimax_lower_bound": 0.028445793177989565,
+    "pair_certificate": {
+      "allow_row": 100,
+      "need_row": 49,
+      "allow_coefficients": [
+        -0.1277847517310755,
+        0.004082863960995109,
+        -0.11997067191097345
+      ],
+      "need_coefficients": [
+        0.12375063313380219,
+        0.4560628974980049,
+        0.3228830905121216
+      ],
+      "m_lower": 0.9388496693522019,
+      "n_lower": 0.8814387016427389,
+      "lhs": 0.5181747292378628,
+      "excess": 0.19529163872574118
+    }
+  },
+  "baselines": {
+    "no_return": {
+      "r": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "models": {
+        "equal": [
+          {
+            "gamma": 0.0,
+            "within": 50,
+            "max_abs": 0.00011719546527799718,
+            "mean_abs": 4.7978696065311686e-05
+          },
+          {
+            "gamma": 0.01,
+            "within": 0,
+            "max_abs": 0.01335777752434597,
+            "mean_abs": 0.009030618709595374
+          },
+          {
+            "gamma": 0.05,
+            "within": 0,
+            "max_abs": 0.059111302737110405,
+            "mean_abs": 0.04062692867584359
+          }
+        ],
+        "haar": [
+          {
+            "gamma": 0.0,
+            "within": 18,
+            "max_abs": 0.010338928972492223,
+            "mean_abs": 0.004127986371374856
+          },
+          {
+            "gamma": 0.01,
+            "within": 0,
+            "max_abs": 0.016861180212829785,
+            "mean_abs": 0.01342550097178709
+          },
+          {
+            "gamma": 0.05,
+            "within": 0,
+            "max_abs": 0.059451541400526664,
+            "mean_abs": 0.04632322225520272
+          }
+        ],
+        "worst": [
+          {
+            "gamma": 0.0,
+            "within": 1,
+            "max_abs": 0.2589427308211114,
+            "mean_abs": 0.15932965885876324
+          },
+          {
+            "gamma": 0.01,
+            "within": 1,
+            "max_abs": 0.2563248258860732,
+            "mean_abs": 0.15760685660822693
+          },
+          {
+            "gamma": 0.05,
+            "within": 1,
+            "max_abs": 0.2469534407204751,
+            "mean_abs": 0.15181873611773292
+          }
+        ]
+      },
+      "common_distribution_feasible": false
+    },
+    "full_return": {
+      "r": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "models": {
+        "equal": [
+          {
+            "gamma": 0.0,
+            "within": 1,
+            "max_abs": 0.14497975886929337,
+            "mean_abs": 0.08585680898644388
+          },
+          {
+            "gamma": 0.01,
+            "within": 0,
+            "max_abs": 0.15345418326228244,
+            "mean_abs": 0.0989416797617943
+          },
+          {
+            "gamma": 0.05,
+            "within": 0,
+            "max_abs": 0.1839258476458936,
+            "mean_abs": 0.1453942014416706
+          }
+        ],
+        "haar": [
+          {
+            "gamma": 0.0,
+            "within": 1,
+            "max_abs": 0.10697451741112629,
+            "mean_abs": 0.06133997321224616
+          },
+          {
+            "gamma": 0.01,
+            "within": 0,
+            "max_abs": 0.11509152861930416,
+            "mean_abs": 0.07336620833991969
+          },
+          {
+            "gamma": 0.05,
+            "within": 0,
+            "max_abs": 0.1443822877473363,
+            "mean_abs": 0.11616807076575408
+          }
+        ],
+        "worst": [
+          {
+            "gamma": 0.0,
+            "within": 1,
+            "max_abs": 0.2589427308211114,
+            "mean_abs": 0.15932965885876324
+          },
+          {
+            "gamma": 0.01,
+            "within": 1,
+            "max_abs": 0.2563248258860732,
+            "mean_abs": 0.15760685660822693
+          },
+          {
+            "gamma": 0.05,
+            "within": 1,
+            "max_abs": 0.2469534407204751,
+            "mean_abs": 0.15181873611773292
+          }
+        ]
+      },
+      "common_distribution_feasible": false
+    }
+  }
+}

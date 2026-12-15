@@ -1,8 +1,10 @@
 # Kimble 图 4 固定角虚线的相位写法对照
 
+这里的 101 点沿用原抽样。完整虚线路径有 117 个顶点，见[源图与独立光学仿真](QND_SOURCE_COMPARISON.md)。
+
 [原文第 9 页图 4、式 (52)](https://arxiv.org/pdf/gr-qc/0008026v2) · [前次四种方案和双滤波腔对照](QND_OPTICS_COMPARISON.md) · [固定协方差判定](QND_FIXED_COMPARISON.md) · [全局最优界](QND_MINIMAX_COMPARISON.md) · [本次运行协议](results/qnd-phase-20261215/protocol.md)
 
-固定输入功率 `p=1`、压缩噪声 `s=e^{−2R}=0.1`，沿用 [PDF 路径全部 101 个 `fixed` 顶点](results/qnd-optics-20261215/reference.csv)（SHA256 `4e6f21a7…6cb2a`），振幅相对容差保留 3%。本次只比较式 (52) 的**角度/相位写法**：把固定压缩角写进直接式、旋转相位式或乘子式，并对照少量有论文依据的读法与本地假设，**不重复固定协方差搜索**（qnd-fixed / qnd-minimax），不做逐点拟合、不搜索参数。全部为确定性闭式计算。
+固定输入功率 `p=1`、压缩噪声 `s=e^{−2R}=0.1`，沿用 [PDF 路径抽取的 101 个 `fixed` 顶点](results/qnd-optics-20261215/reference.csv)（SHA256 `4e6f21a7…6cb2a`），振幅相对容差保留 3%。本次只比较式 (52) 的**角度/相位写法**：把固定压缩角写进直接式、旋转相位式或乘子式，并对照少量有论文依据的读法与本地假设，**不重复固定协方差搜索**（qnd-fixed / qnd-minimax），不做逐点拟合、不搜索参数。全部为确定性闭式计算。
 
 ## 结论
 

@@ -2196,6 +2196,55 @@
       "environment": ".deps/bk98",
       "script": "scripts/broadband_threshold.py",
       "scope": "用十个正文带宽反求连续与离散阈值区间，计算连续模型的最小最大偏差。"
+    },
+    {
+      "id": "control-qnd-source",
+      "direction": "control",
+      "environment": ".deps/bk98",
+      "script": "scripts/qnd_source.py",
+      "scope": "从两版 EPS 提取六条路径，用 GWINC 传播光场，并独立解出低于 SQL 的频带。"
+    },
+    {
+      "id": "qec-cat-registration",
+      "direction": "qec",
+      "environment": "../control/.deps/bk98",
+      "script": "scripts/cat_registration.py",
+      "scope": "将所有绘图点平移同一偏移，保持码率公式、半宽和短划反推规则不变。"
+    },
+    {
+      "id": "control-takeno-joint",
+      "direction": "control",
+      "environment": ".deps/bk98",
+      "script": "scripts/takeno_joint.py",
+      "scope": "由 588 个曲线顶点求共同频率范围，用两支噪声和反推九档泵浦功率。"
+    },
+    {
+      "id": "control-fujii-background",
+      "direction": "control",
+      "environment": ".deps/bk98",
+      "script": "scripts/fujii_background.py",
+      "scope": "复用 800 个网络的试次，对照 640 个方标，保留均值和标准差。"
+    },
+    {
+      "id": "control-cpf-conditional",
+      "direction": "control",
+      "environment": ".deps/bk98",
+      "script": "scripts/cpf_conditional.py",
+      "scope": "在每个输入内先按存活概率归一，再对同一输入分布求平均，比较五个脉宽。"
+    },
+    {
+      "id": "control-cirac-branches",
+      "direction": "control",
+      "environment": ".deps/bk98",
+      "script": "scripts/cirac_branches.py",
+      "scope": "用已存演化求三类损耗返回基态的概率范围，比较 150 个顶点。"
+    },
+    {
+      "id": "control-bk-scale",
+      "direction": "control",
+      "environment": ".deps/bk98",
+      "script": "scripts/bk_scale.py",
+      "scope": "保持物理归一化和观察方向，对两幅投影共用的纵轴比例及零点求界。"
     }
   ]
 }

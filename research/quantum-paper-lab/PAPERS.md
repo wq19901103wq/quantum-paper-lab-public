@@ -1,6 +1,6 @@
 # 逐篇实现清单
 
-共 64 篇，398 项运行记录（含本地模拟与分析）；完整复现 4 篇。
+共 64 篇，405 项运行记录（含本地模拟与分析）；完整复现 4 篇。
 
 查跨方向的论文、方法和原文，可打开 [AI × 量子计算逐篇书目](docs/AI_QUANTUM_PAPERS.md)。本表按实现登记统计。
 
@@ -12,8 +12,8 @@
 | --- | ---: | --- |
 | [原子重排](directions/rearrangement/PAPERS.md) | 10 | 62 项运行记录；完整复现 0 篇 |
 | [成像、光镊生成与读出](directions/imaging-readout/PAPERS.md) | 7 | 40 项运行记录；完整复现 0 篇 |
-| [实验控制与自动优化](directions/control/PAPERS.md) | 28 | 154 项运行记录；完整复现 1 篇 |
-| [纠错与神经解码](directions/qec/PAPERS.md) | 17 | 132 项运行记录；完整复现 3 篇 |
+| [实验控制与自动优化](directions/control/PAPERS.md) | 28 | 160 项运行记录；完整复现 1 篇 |
+| [纠错与神经解码](directions/qec/PAPERS.md) | 17 | 133 项运行记录；完整复现 3 篇 |
 | [编译与调度](directions/compilation/PAPERS.md) | 2 | 10 项运行记录；完整复现 0 篇 |
 
 状态分布：
@@ -425,3 +425,10 @@
 - [AtomMovr 图 5c 的搬移距离与规模](directions/rearrangement/results/atommovr-transport-20261216/metrics.json)：251 次相邻规模恢复中，最小瓶颈距离上升 179 次、不变 72 次。六个规模均有距离相同而成败相反的初态。 限制：直达分配不含路径阻挡，无法单靠这一距离解释作者和本地的成功率差异。
 - [AlphaQubit 扩展数据图 2a 的三态先验](directions/qec/results/alpha-simplex-20261216/metrics.json)：同时满足全部读数要求泄漏先验为 0.09832% 至 0.10175%。图注 0.5% 只通过 833/1,035 项。 限制：图形约束无法确认作图参数，公开样本的等效先验 0.1348% 也不在区间内。
 - [van Loock 等图 5、6 的带宽阈值](directions/control/results/broadband-threshold-20261216/metrics.json)：连续模型的共同阈值即使取最优，最大误差仍为 0.11287，大于 0.05。步长 0.1、阈值 0.51 时十项全部吻合。 限制：作者未说明带宽搜索步长，不能用离散诊断代替连续模型。
+- [Kimble 等图 4 的标准量子极限与降噪频带](directions/control/results/qnd-source-20261216/metrics.json)：中心振幅比 0.31623 符合正文约 0.32。五条参照线通过 197/197 点，固定角虚线通过 16/117 点。 限制：固定角带宽从图上读为 0.50583，计算为 0.39317。任意常系数二次式的最大振幅误差至少为 3.228%。
+- [DiVincenzo 等猫码图 8 的全图取整](directions/qec/results/cat-registration-20261216/metrics.json)：方端帽假设下，统一偏移把符合线宽的点从 1,258 增至 1,259 个。 限制：连续理论曲线仍为 1,014/1,259，原工作簿与取整方式未确认。
+- [Takeno 等图 3 的泵浦功率](directions/control/results/takeno-joint-20261216/metrics.json)：在同一频率约定下，七档方块可由逐档损耗解释，65 和 100 mW 两档仍超差。 限制：若只放开实际功率和模型内的不确定量，两档各需至少增加约 4.021 和 2.316 mW。缺少实测标定。
+- [Fujii 与 Nakajima 图 14 的经典基线](directions/control/results/fujii-background-20261216/metrics.json)：正文完整求和仍为 0/640。去掉 PC 的零延迟项后为 604/640，调整背景扣除次数最多达到 607/640。 限制：仍有至少 33 个方标不能同时符合两个坐标的要求。
+- [Duan 与 Kimble 图 2b 的条件保真度](directions/control/results/cpf-conditional-20261216/metrics.json)：三种衰减与两种指标共六种组合，均无法用同一输入分布解释五个点。 限制：原文的波形重叠算法仍待确认。
+- [Cirac 等图 3 的三类损耗](directions/control/results/cirac-branches-20261216/metrics.json)：即使每点可独立改变返回率，最大保真度误差也至少为 0.02845，约为半线宽的 14.14 倍。 限制：结论限于当前演化和无相干的分支返回模型。
+- [Braunstein 与 Kimble 图 2 的纵轴标尺](directions/control/results/bk-scale-20261216/metrics.json)：量子输出谷底需至少达到第 880 行，模型至多到 850.93 行，仍差 29.07 像素。 限制：仅排除共用纵轴标尺和零点的解释，投影及作图设置仍待确认。

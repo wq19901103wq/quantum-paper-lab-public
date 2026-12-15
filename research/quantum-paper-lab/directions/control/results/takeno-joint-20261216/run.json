@@ -1,0 +1,51 @@
+{
+  "experiment": {
+    "id": "control-takeno-joint",
+    "direction": "control",
+    "script": "scripts/takeno_joint.py"
+  },
+  "status": "passed",
+  "result_kind": "power_diagnostic",
+  "status_scope": "execution",
+  "exit_code": 0,
+  "paper_reproduced": false,
+  "scope": "由 588 个曲线顶点求共同频率范围，用两支噪声和反推九档泵浦功率。",
+  "command": [
+    "python3.11",
+    "-B",
+    "scripts/takeno_joint.py",
+    "--output",
+    "replay/takeno-joint/metrics.json"
+  ],
+  "test_command": [
+    "python3.11",
+    "-B",
+    "-m",
+    "unittest",
+    "discover",
+    "-s",
+    "tests",
+    "-p",
+    "test_takeno_joint.py"
+  ],
+  "summary": "在同一频率约定下，七档方块可由逐档损耗解释，65 和 100 mW 两档仍超差。",
+  "limitations": "若只放开实际功率和模型内的不确定量，两档各需至少增加约 4.021 和 2.316 mW。缺少实测标定。",
+  "sha256": {
+    "results/takeno-joint-20261216/comparison.csv": "e71694cbcc245481bdd7577f7a7dc0c9a6e17eafb96a551df4a1ab4aa31336f0",
+    "results/takeno-joint-20261216/metrics.json": "7aa21421e8d4ff313a29fa7f365626caceb5acf04473b6b4aa518984bb46e7d8",
+    "results/takeno-joint-20261216/protocol.md": "3c9ffdbd6b5ca0196ba44b53a3081f63eb2ac2e12362405c1da4eda119f72597",
+    "results/takeno-opo-20261214/vertices.csv": "d1f43e4e63f7df248ee22c7dbce87a5138058631571d3577efae0e021867dda3",
+    "scripts/takeno_frequency.py": "ebf92ef07d87df2da4a6c51dab105839f33a6e6a8583f4da685f19b78142378d",
+    "scripts/takeno_joint.py": "39374e8e4d978d4a979be79c58c2c99275ab6f8b0026afbccd2d81c2094edad1",
+    "scripts/takeno_phase.py": "ef27b71ae22cee8c0c8acd4920d11e8466fb899aad516d0ef726bd585b50c398",
+    "scripts/takeno_squares.py": "86983e91a5c4070a29eb2b580263a75c52aa3891233f71513cd3fafcc3b02cbe",
+    "tests/test_takeno_joint.py": "1d32b4d8b80203f17f5db5686ef129715c9d5f1950bb140210b90d1cee3df6f8"
+  },
+  "environment": {
+    "python": "3.11.15",
+    "packages": {}
+  },
+  "paper_id": "arxiv:quant-ph/0702139",
+  "paper": "https://arxiv.org/pdf/quant-ph/0702139v1#page=3",
+  "script_sha256": "39374e8e4d978d4a979be79c58c2c99275ab6f8b0026afbccd2d81c2094edad1"
+}

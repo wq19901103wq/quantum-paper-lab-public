@@ -5188,6 +5188,90 @@
         "quantum-squeezing",
         "reproduction-methods"
       ]
+    },
+    {
+      "id": "qnd-source-comparison",
+      "path": "directions/control/QND_SOURCE_COMPARISON.md",
+      "title": "Kimble 等图 4 的标准量子极限与降噪频带",
+      "category": "implementation",
+      "summary": "从两版 EPS 提取六条路径，用 GWINC 传播光场，并独立解出低于 SQL 的频带。",
+      "topic_ids": [
+        "kimble-lab",
+        "quantum-squeezing",
+        "reproduction-methods"
+      ]
+    },
+    {
+      "id": "cat-registration-comparison",
+      "path": "directions/qec/CAT_REGISTRATION_COMPARISON.md",
+      "title": "DiVincenzo 等猫码图 8 的全图取整",
+      "category": "implementation",
+      "summary": "将所有绘图点平移同一偏移，保持码率公式、半宽和短划反推规则不变。",
+      "topic_ids": [
+        "noise-qec",
+        "reproduction-methods"
+      ]
+    },
+    {
+      "id": "takeno-joint-comparison",
+      "path": "directions/control/TAKENO_JOINT_COMPARISON.md",
+      "title": "Takeno 等图 3 的泵浦功率",
+      "category": "implementation",
+      "summary": "由 588 个曲线顶点求共同频率范围，用两支噪声和反推九档泵浦功率。",
+      "topic_ids": [
+        "quantum-squeezing",
+        "quantum-control",
+        "reproduction-methods"
+      ]
+    },
+    {
+      "id": "fujii-background-comparison",
+      "path": "directions/control/FUJII_BACKGROUND_COMPARISON.md",
+      "title": "Fujii 与 Nakajima 图 14 的经典基线",
+      "category": "implementation",
+      "summary": "复用 800 个网络的试次，对照 640 个方标，保留均值和标准差。",
+      "topic_ids": [
+        "quantum-machine-learning",
+        "reproduction-methods"
+      ]
+    },
+    {
+      "id": "cpf-conditional-comparison",
+      "path": "directions/control/CPF_CONDITIONAL_COMPARISON.md",
+      "title": "Duan 与 Kimble 图 2b 的条件保真度",
+      "category": "implementation",
+      "summary": "在每个输入内先按存活概率归一，再对同一输入分布求平均，比较五个脉宽。",
+      "topic_ids": [
+        "kimble-lab",
+        "cavity-qed",
+        "quantum-networks",
+        "reproduction-methods"
+      ]
+    },
+    {
+      "id": "cirac-branches-comparison",
+      "path": "directions/control/CIRAC_BRANCHES_COMPARISON.md",
+      "title": "Cirac 等图 3 的三类损耗",
+      "category": "implementation",
+      "summary": "用已存演化求三类损耗返回基态的概率范围，比较 150 个顶点。",
+      "topic_ids": [
+        "kimble-lab",
+        "quantum-networks",
+        "reproduction-methods"
+      ]
+    },
+    {
+      "id": "bk-scale-comparison",
+      "path": "directions/control/BK_SCALE_COMPARISON.md",
+      "title": "Braunstein 与 Kimble 图 2 的纵轴标尺",
+      "category": "implementation",
+      "summary": "保持物理归一化和观察方向，对两幅投影共用的纵轴比例及零点求界。",
+      "topic_ids": [
+        "kimble-lab",
+        "quantum-networks",
+        "quantum-squeezing",
+        "reproduction-methods"
+      ]
     }
   ],
   "search_goal_groups": [
@@ -8201,7 +8285,8 @@
         "fujii-size-comparison",
         "fujii-noise-comparison",
         "fujii-esn-comparison",
-        "fujii-order-comparison"
+        "fujii-order-comparison",
+        "fujii-background-comparison"
       ],
       "relations": [
         {
@@ -8258,6 +8343,11 @@
           "catalog": "runs",
           "id": "control-fujii-order",
           "reason": "把两轴同时满足原容差的点匹配，检验未知的点序能否解释容量差异。"
+        },
+        {
+          "catalog": "runs",
+          "id": "control-fujii-background",
+          "reason": "复用 800 个网络的试次，对照 640 个方标，保留均值和标准差。"
         }
       ]
     },
@@ -8962,7 +9052,8 @@
         "sivak-fields-comparison",
         "cat-network-comparison",
         "bdsw-sharing-comparison",
-        "lahiri-logical-comparison"
+        "lahiri-logical-comparison",
+        "cat-registration-comparison"
       ],
       "relations": [
         {
@@ -9424,6 +9515,11 @@
           "catalog": "runs",
           "id": "qec-lahiri-logical",
           "reason": "从校验矩阵构造有序逻辑基，核对固定翻转的读数与商空间关系。"
+        },
+        {
+          "catalog": "runs",
+          "id": "qec-cat-registration",
+          "reason": "将所有绘图点平移同一偏移，保持码率公式、半宽和短划反推规则不变。"
         }
       ]
     },
@@ -10247,7 +10343,8 @@
         "ghz-feedback-comparison",
         "peters-training-comparison",
         "robust-waveforms-comparison",
-        "takeno-phase-comparison"
+        "takeno-phase-comparison",
+        "takeno-joint-comparison"
       ],
       "relations": [
         {
@@ -10464,6 +10561,11 @@
           "catalog": "runs",
           "id": "control-takeno-phase",
           "reason": "利用压缩与反压缩的线性噪声和排除逐档相位、损耗和阈值变化。"
+        },
+        {
+          "catalog": "runs",
+          "id": "control-takeno-joint",
+          "reason": "由 588 个曲线顶点求共同频率范围，用两支噪声和反推九档泵浦功率。"
         }
       ]
     },
@@ -10768,7 +10870,14 @@
         "zhang-calibration-comparison",
         "neutral-binary-comparison",
         "qnd-loss-comparison",
-        "broadband-threshold-comparison"
+        "broadband-threshold-comparison",
+        "qnd-source-comparison",
+        "cat-registration-comparison",
+        "takeno-joint-comparison",
+        "fujii-background-comparison",
+        "cpf-conditional-comparison",
+        "cirac-branches-comparison",
+        "bk-scale-comparison"
       ],
       "relations": [
         {
@@ -11690,6 +11799,41 @@
           "catalog": "runs",
           "id": "control-broadband-threshold",
           "reason": "用十个正文带宽反求连续与离散阈值区间，计算连续模型的最小最大偏差。"
+        },
+        {
+          "catalog": "runs",
+          "id": "control-qnd-source",
+          "reason": "从两版 EPS 提取六条路径，用 GWINC 传播光场，并独立解出低于 SQL 的频带。"
+        },
+        {
+          "catalog": "runs",
+          "id": "qec-cat-registration",
+          "reason": "将所有绘图点平移同一偏移，保持码率公式、半宽和短划反推规则不变。"
+        },
+        {
+          "catalog": "runs",
+          "id": "control-takeno-joint",
+          "reason": "由 588 个曲线顶点求共同频率范围，用两支噪声和反推九档泵浦功率。"
+        },
+        {
+          "catalog": "runs",
+          "id": "control-fujii-background",
+          "reason": "复用 800 个网络的试次，对照 640 个方标，保留均值和标准差。"
+        },
+        {
+          "catalog": "runs",
+          "id": "control-cpf-conditional",
+          "reason": "在每个输入内先按存活概率归一，再对同一输入分布求平均，比较五个脉宽。"
+        },
+        {
+          "catalog": "runs",
+          "id": "control-cirac-branches",
+          "reason": "用已存演化求三类损耗返回基态的概率范围，比较 150 个顶点。"
+        },
+        {
+          "catalog": "runs",
+          "id": "control-bk-scale",
+          "reason": "保持物理归一化和观察方向，对两幅投影共用的纵轴比例及零点求界。"
         }
       ]
     },
@@ -12289,7 +12433,11 @@
         "zhang-calibration-comparison",
         "neutral-binary-comparison",
         "qnd-loss-comparison",
-        "broadband-threshold-comparison"
+        "broadband-threshold-comparison",
+        "qnd-source-comparison",
+        "cpf-conditional-comparison",
+        "cirac-branches-comparison",
+        "bk-scale-comparison"
       ],
       "relations": [
         {
@@ -14273,6 +14421,26 @@
           "catalog": "runs",
           "id": "control-broadband-threshold",
           "reason": "用十个正文带宽反求连续与离散阈值区间，计算连续模型的最小最大偏差。"
+        },
+        {
+          "catalog": "runs",
+          "id": "control-qnd-source",
+          "reason": "从两版 EPS 提取六条路径，用 GWINC 传播光场，并独立解出低于 SQL 的频带。"
+        },
+        {
+          "catalog": "runs",
+          "id": "control-cpf-conditional",
+          "reason": "在每个输入内先按存活概率归一，再对同一输入分布求平均，比较五个脉宽。"
+        },
+        {
+          "catalog": "runs",
+          "id": "control-cirac-branches",
+          "reason": "用已存演化求三类损耗返回基态的概率范围，比较 150 个顶点。"
+        },
+        {
+          "catalog": "runs",
+          "id": "control-bk-scale",
+          "reason": "保持物理归一化和观察方向，对两幅投影共用的纵轴比例及零点求界。"
         }
       ]
     },
@@ -14320,7 +14488,8 @@
         "boozer-branching-comparison",
         "cpf-inputs-comparison",
         "cpf-survival-comparison",
-        "cpf-ensemble-comparison"
+        "cpf-ensemble-comparison",
+        "cpf-conditional-comparison"
       ],
       "relations": [
         {
@@ -14477,6 +14646,11 @@
           "catalog": "runs",
           "id": "control-cpf-ensemble",
           "reason": "按存活事件合并计分，以前两阶矩检验共同输入分布。"
+        },
+        {
+          "catalog": "runs",
+          "id": "control-cpf-conditional",
+          "reason": "在每个输入内先按存活概率归一，再对同一输入分布求平均，比较五个脉宽。"
         }
       ]
     },
@@ -14564,7 +14738,10 @@
         "cpf-ensemble-comparison",
         "zhang-calibration-comparison",
         "neutral-binary-comparison",
-        "broadband-threshold-comparison"
+        "broadband-threshold-comparison",
+        "cpf-conditional-comparison",
+        "cirac-branches-comparison",
+        "bk-scale-comparison"
       ],
       "relations": [
         {
@@ -14946,6 +15123,21 @@
           "catalog": "runs",
           "id": "control-broadband-threshold",
           "reason": "用十个正文带宽反求连续与离散阈值区间，计算连续模型的最小最大偏差。"
+        },
+        {
+          "catalog": "runs",
+          "id": "control-cpf-conditional",
+          "reason": "在每个输入内先按存活概率归一，再对同一输入分布求平均，比较五个脉宽。"
+        },
+        {
+          "catalog": "runs",
+          "id": "control-cirac-branches",
+          "reason": "用已存演化求三类损耗返回基态的概率范围，比较 150 个顶点。"
+        },
+        {
+          "catalog": "runs",
+          "id": "control-bk-scale",
+          "reason": "保持物理归一化和观察方向，对两幅投影共用的纵轴比例及零点求界。"
         }
       ]
     },
@@ -15357,7 +15549,10 @@
         "broadband-cavity-comparison",
         "takeno-phase-comparison",
         "qnd-loss-comparison",
-        "broadband-threshold-comparison"
+        "broadband-threshold-comparison",
+        "qnd-source-comparison",
+        "takeno-joint-comparison",
+        "bk-scale-comparison"
       ],
       "relations": [
         {
@@ -15549,6 +15744,21 @@
           "catalog": "runs",
           "id": "control-broadband-threshold",
           "reason": "用十个正文带宽反求连续与离散阈值区间，计算连续模型的最小最大偏差。"
+        },
+        {
+          "catalog": "runs",
+          "id": "control-qnd-source",
+          "reason": "从两版 EPS 提取六条路径，用 GWINC 传播光场，并独立解出低于 SQL 的频带。"
+        },
+        {
+          "catalog": "runs",
+          "id": "control-takeno-joint",
+          "reason": "由 588 个曲线顶点求共同频率范围，用两支噪声和反推九档泵浦功率。"
+        },
+        {
+          "catalog": "runs",
+          "id": "control-bk-scale",
+          "reason": "保持物理归一化和观察方向，对两幅投影共用的纵轴比例及零点求界。"
         }
       ]
     },
@@ -20398,7 +20608,8 @@
         "cpf-joint-comparison",
         "cpf-inputs-comparison",
         "cpf-survival-comparison",
-        "cpf-ensemble-comparison"
+        "cpf-ensemble-comparison",
+        "cpf-conditional-comparison"
       ],
       "related_source_ids": [
         "kimble-author-feed"
@@ -21045,7 +21256,8 @@
         "qnd-minimax-comparison",
         "qnd-phase-comparison",
         "qnd-spectrum-comparison",
-        "qnd-loss-comparison"
+        "qnd-loss-comparison",
+        "qnd-source-comparison"
       ],
       "related_source_ids": [
         "kimble-author-feed"
@@ -22338,7 +22550,8 @@
         "kimble-reading-index",
         "braunstein-kimble-comparison",
         "bk-noise-comparison",
-        "bk-projection-comparison"
+        "bk-projection-comparison",
+        "bk-scale-comparison"
       ],
       "related_source_ids": [
         "kimble-author-feed",
@@ -22544,7 +22757,8 @@
         "cirac-transfer-comparison",
         "cirac-loss-comparison",
         "cirac-inputs-comparison",
-        "cirac-channel-comparison"
+        "cirac-channel-comparison",
+        "cirac-branches-comparison"
       ],
       "related_source_ids": [
         "kimble-author-feed"
@@ -27839,7 +28053,8 @@
         "fujii-size-comparison",
         "fujii-noise-comparison",
         "fujii-esn-comparison",
-        "fujii-order-comparison"
+        "fujii-order-comparison",
+        "fujii-background-comparison"
       ],
       "reading_file": {
         "role": "main",
@@ -28595,7 +28810,8 @@
         "cat-bezier-comparison",
         "cat-flatten-comparison",
         "cat-caps-comparison",
-        "cat-network-comparison"
+        "cat-network-comparison",
+        "cat-registration-comparison"
       ],
       "version": "arXiv:quant-ph/9706061v3，1998-11-03",
       "reading_level": "selected-sections",
@@ -28625,7 +28841,8 @@
         "takeno-frequency-comparison",
         "takeno-squares-comparison",
         "takeno-gain-comparison",
-        "takeno-phase-comparison"
+        "takeno-phase-comparison",
+        "takeno-joint-comparison"
       ],
       "version": "arXiv:quant-ph/0702139v1，2007-02-14",
       "reading_level": "selected-sections",

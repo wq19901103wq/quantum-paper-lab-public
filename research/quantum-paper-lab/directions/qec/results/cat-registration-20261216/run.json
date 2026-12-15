@@ -1,0 +1,54 @@
+{
+  "experiment": {
+    "id": "qec-cat-registration",
+    "direction": "qec",
+    "script": "scripts/cat_registration.py"
+  },
+  "status": "passed",
+  "result_kind": "registration_diagnostic",
+  "status_scope": "execution",
+  "exit_code": 0,
+  "paper_reproduced": false,
+  "scope": "将所有绘图点平移同一偏移，保持码率公式、半宽和短划反推规则不变。",
+  "command": [
+    "python3.11",
+    "-B",
+    "scripts/cat_registration.py",
+    "--output",
+    "replay/cat-registration/metrics.json"
+  ],
+  "test_command": [
+    "python3.11",
+    "-B",
+    "-m",
+    "unittest",
+    "discover",
+    "-s",
+    "tests",
+    "-p",
+    "test_cat_registration.py"
+  ],
+  "summary": "方端帽假设下，统一偏移把符合线宽的点从 1,258 增至 1,259 个。",
+  "limitations": "连续理论曲线仍为 1,014/1,259，原工作簿与取整方式未确认。",
+  "sha256": {
+    "results/cat-capacity-20261214/sampling.csv": "5f168d8f7ef1240ec8686b470927a3e1b2eefd3df82c324d38398f1572f5e75c",
+    "results/cat-capacity-20261214/vertices.csv": "d39ae677ba512ad744148b2fe4d99de1a5025bf94d7041a732b250c11370b6cd",
+    "results/cat-registration-20261216/comparison.csv": "61d9daa9bde0099178a7bcad514f1c811f406db7f24dbdf1cc45c9086735e8b7",
+    "results/cat-registration-20261216/metrics.json": "242fac4f5e39c14e2de5b3879620c8c5c025a9776f827cc6920a830b971a17c3",
+    "results/cat-registration-20261216/protocol.md": "b25b3bf7f8b3a9d70f0e49c9d697a432dec22129ce2fa3262eaaaa440804bf11",
+    "scripts/cat_bezier.py": "1f7aba55aedd409003941db19e3222e251f8d034f32fcae8aa8adc7d2bdbfea8",
+    "scripts/cat_capacity.py": "f665914bb3917154cf1b4eea489ec523841da300f108898fd67bd086f43da01a",
+    "scripts/cat_caps.py": "278f92ee66e93b0d0f20780b07763f4fadf7e3d8ef999429bf74f38e4d015379",
+    "scripts/cat_interpolation.py": "5660e710b337c300511d6d44c8923cde21a7eb4188d005565b89fce1f3ba0483",
+    "scripts/cat_registration.py": "e7e995d586d4ce1e813a259ce13ea71e221b9ddfb41bbd2ea48c3aa2eb45ee8c",
+    "scripts/cat_strokes.py": "7d80b20b06d88ee40ff6cfd077d72595507af0b7cedac9dea2dfe9c25f2c948f",
+    "tests/test_cat_registration.py": "5d4f2f5cb66f6d9ee82ff2012903f0460f521467cb957658a3589db1ce1c9555"
+  },
+  "environment": {
+    "python": "3.11.15",
+    "packages": {}
+  },
+  "paper_id": "arxiv:quant-ph/9706061",
+  "paper": "https://arxiv.org/pdf/quant-ph/9706061v3#page=30",
+  "script_sha256": "e7e995d586d4ce1e813a259ce13ea71e221b9ddfb41bbd2ea48c3aa2eb45ee8c"
+}

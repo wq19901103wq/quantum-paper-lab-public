@@ -1,0 +1,49 @@
+{
+  "experiment": {
+    "id": "control-fujii-background",
+    "direction": "control",
+    "script": "scripts/fujii_background.py"
+  },
+  "status": "passed",
+  "result_kind": "background_diagnostic",
+  "status_scope": "execution",
+  "exit_code": 0,
+  "paper_reproduced": false,
+  "scope": "复用 800 个网络的试次，对照 640 个方标，保留均值和标准差。",
+  "command": [
+    "python3.11",
+    "-B",
+    "scripts/fujii_background.py",
+    "--output",
+    "replay/fujii-background/metrics.json"
+  ],
+  "test_command": [
+    "python3.11",
+    "-B",
+    "-m",
+    "unittest",
+    "discover",
+    "-s",
+    "tests",
+    "-p",
+    "test_fujii_background.py"
+  ],
+  "summary": "正文完整求和仍为 0/640。去掉 PC 的零延迟项后为 604/640，调整背景扣除次数最多达到 607/640。",
+  "limitations": "仍有至少 33 个方标不能同时符合两个坐标的要求。",
+  "sha256": {
+    "results/fujii-background-20261216/comparison.csv": "563edbc0c5e4fc376fb34a3d7ba344df26f32d130f0a382ce4f703729c389517",
+    "results/fujii-background-20261216/metrics.json": "0ba056b1788935ec717c14e8fe94679959166a9cf0ffcaecb57ab33c9dff5d0d",
+    "results/fujii-background-20261216/protocol.md": "0dff90697f44d0a0f8d3d2ee17103602300eaa682b60e29467d4fa807628057a",
+    "results/fujii-esn-20261215/comparison.csv": "dff456857265c2578b769ed7b213e8a4054830fa0c403a5012979019a3be30e6",
+    "results/fujii-esn-20261215/trials.npz": "f340dfa55bce1d0fc68cb6d74091effe94271ead999e2dd34c781cae30f7d569",
+    "scripts/fujii_background.py": "4d1bfded945b50b69fca00062cfba1096c5d3aff61417b6e2d0f55446fa04017",
+    "tests/test_fujii_background.py": "5a06c36e060bd4cef69035b650a1812a7b6b835a8b43ab3b8ca1cf8590e74195"
+  },
+  "environment": {
+    "python": "3.11.15",
+    "packages": {}
+  },
+  "paper_id": "arxiv:1602.08159",
+  "paper": "https://arxiv.org/pdf/1602.08159v2#page=17",
+  "script_sha256": "4d1bfded945b50b69fca00062cfba1096c5d3aff61417b6e2d0f55446fa04017"
+}

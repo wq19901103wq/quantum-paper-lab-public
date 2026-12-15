@@ -14,7 +14,7 @@
 
 五个方向共登记 [64 篇论文](research/quantum-paper-lab/PAPERS.md)，**35 篇有仿真复现成果，其中 4 篇整篇达标、31 篇部分复现**。整篇达标要求模型、方法、基线、训练预算和结果选取规则与原文一致。部分复现按论文去重，下表的 30 篇加上单列的 [Sivak 等的图 5c](#图-5c-的规模效应)，每篇只算一次。公开实验数据的离线重算另列。
 
-按运行进度统计，58 篇已有运行记录，包含整篇达标的 4 篇、运行了参考实现的 33 篇、跑通部分作者工程的 16 篇和跑通配套基线的 5 篇。其余 4 篇还缺实现条件，2 篇是背景或综述。可查阅 [398 条运行记录](research/quantum-paper-lab/catalog/runs.json)、[复算示例](research/quantum-paper-lab/docs/REPRODUCTION_DIAGNOSIS.md)和[外部依赖说明](SYNC_SCOPE.md)。
+按运行进度统计，58 篇已有运行记录，包含整篇达标的 4 篇、运行了参考实现的 33 篇、跑通部分作者工程的 16 篇和跑通配套基线的 5 篇。其余 4 篇还缺实现条件，2 篇是背景或综述。可查阅 [405 条运行记录](research/quantum-paper-lab/catalog/runs.json)、[复算示例](research/quantum-paper-lab/docs/REPRODUCTION_DIAGNOSIS.md)和[外部依赖说明](SYNC_SCOPE.md)。
 
 ### 整篇仿真达标
 
@@ -78,6 +78,20 @@
 - **[144 比特 gross 码](research/quantum-paper-lab/directions/qec/LAHIRI_GROSS_COMPARISON.md)** 按附录给出的物理态制备，电路深度为 15，共 828 个双比特门。一至六阶均未出现未报警且超过纠错容限的故障。作者的逻辑位编号仍待确认。
 
 </details>
+
+### Kimble 干涉仪与另外六篇论文的对照
+
+[图 4 虚线与光学仿真叠图](research/quantum-paper-lab/directions/control/results/qnd-source-20261216/comparison.png)显示，两种压缩方案在中心频率都能把振幅降到标准量子极限的约 32%。离开中心后，固定角方案的降噪频带比图上窄。下表的附加假设仅用于解释差距，整篇达标数未变。
+
+| 原文与复跑 | 本次结果 | 仍未解决的问题 |
+|---|---|---|
+| [Kimble 等图 4 的标准量子极限与降噪频带](research/quantum-paper-lab/directions/control/QND_SOURCE_COMPARISON.md) | 中心振幅比 0.31623 符合正文约 0.32。五条参照线通过 197/197 点，固定角虚线通过 16/117 点。 | 固定角带宽从图上读为 0.50583，计算为 0.39317。任意常系数二次式的最大振幅误差至少为 3.228%。 |
+| [DiVincenzo 等猫码图 8 的全图取整](research/quantum-paper-lab/directions/qec/CAT_REGISTRATION_COMPARISON.md) | 方端帽假设下，统一偏移把符合线宽的点从 1,258 增至 1,259 个。 | 连续理论曲线仍为 1,014/1,259，原工作簿与取整方式未确认。 |
+| [Takeno 等图 3 的泵浦功率](research/quantum-paper-lab/directions/control/TAKENO_JOINT_COMPARISON.md) | 在同一频率约定下，七档方块可由逐档损耗解释，65 和 100 mW 两档仍超差。 | 若只放开实际功率和模型内的不确定量，两档各需至少增加约 4.021 和 2.316 mW。缺少实测标定。 |
+| [Fujii 与 Nakajima 图 14 的经典基线](research/quantum-paper-lab/directions/control/FUJII_BACKGROUND_COMPARISON.md) | 正文完整求和仍为 0/640。去掉 PC 的零延迟项后为 604/640，调整背景扣除次数最多达到 607/640。 | 仍有至少 33 个方标不能同时符合两个坐标的要求。 |
+| [Duan 与 Kimble 图 2b 的条件保真度](research/quantum-paper-lab/directions/control/CPF_CONDITIONAL_COMPARISON.md) | 三种衰减与两种指标共六种组合，均无法用同一输入分布解释五个点。 | 原文的波形重叠算法仍待确认。 |
+| [Cirac 等图 3 的三类损耗](research/quantum-paper-lab/directions/control/CIRAC_BRANCHES_COMPARISON.md) | 即使每点可独立改变返回率，最大保真度误差也至少为 0.02845，约为半线宽的 14.14 倍。 | 结论限于当前演化和无相干的分支返回模型。 |
+| [Braunstein 与 Kimble 图 2 的纵轴标尺](research/quantum-paper-lab/directions/control/BK_SCALE_COMPARISON.md) | 量子输出谷底需至少达到第 880 行，模型至多到 850.93 行，仍差 29.07 像素。 | 仅排除共用纵轴标尺和零点的解释，投影及作图设置仍待确认。 |
 
 ### 原图读数和配置差异
 

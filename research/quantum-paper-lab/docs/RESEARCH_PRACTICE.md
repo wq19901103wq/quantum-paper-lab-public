@@ -85,6 +85,10 @@
 
 **把每种解释换成可检验的范围。** 先问候选设置能否同时解释全图，再决定是否需要重跑。对[宽带传态](../directions/control/BROADBAND_THRESHOLD_COMPARISON.md)，把每个印刷带宽允许的上下界代回保真度函数。连续阈值的十个区间没有交集。对[三态读出](../directions/qec/ALPHA_SIMPLEX_COMPARISON.md)，把后验分母乘回去，在整个概率单纯形内求交。遇到多输出，保留同一个配置对所有输出的约束。事后寻出的值只用于定位问题。
 
+**同一篇论文分两路找。** 一路找图，一路找能算这个物理量的程序。[Kimble 图 4](../directions/control/QND_SOURCE_COMPARISON.md)的期刊版是位图。打开 arXiv 两版源包，从 TeX 图注旁找到 Fig4.eps，核对散列，再沿线型命令找到三段相接的虚线。数起点和终点、去掉接头，最后和旧 PDF 抽样做一一对应。这样发现旧报告所说的 101 个点是抽样，原虚线有 117 个顶点。
+
+按 DOI 和题名查 GitHub README 没找到画图程序后，改查仪器与物理过程。用“quantum noise”和“pygwinc”寻找公开项目，沿 [LIGO 的量子噪声模块](https://git.ligo.org/gwinc/pygwinc/-/blob/master/gwinc/noise/quantum.py)查到臂腔半宽、SQL 功率、信号和两路噪声的传递函数，再固定 [PyPI 版本](https://pypi.org/project/gwinc/0.6.2/)。先让后续模型退回论文的无损、无信号回收极限，检查基准曲线、压缩轴和读出方向，最后核对有争议的曲线。两种算法相合只说明数值实现相容。能否重现原图还须单独判断。
+
 下一篇可以沿用这个记录格式。为了核对哪张图，缺哪个输入？用了哪些查词，在哪个提交的哪个文件找到它？哪个样本能区分不同解释？改动后原指标和其他指标各变了多少？哪些问题还不能回答？[查看实际检索式、版本链接、反例和排除理由](REPRODUCTION_DIAGNOSIS.md#怎样从公开实现找到能改变下一次仿真的材料)
 
 ## 怎样知道知识库帮在了哪一步？
