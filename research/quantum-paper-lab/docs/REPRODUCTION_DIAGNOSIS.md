@@ -499,6 +499,17 @@ NARMA 目标用原信号递推，只对注入的量子态另作缩放。按式 (
 
 查存档时把前缀限定在目标记录，覆盖其文件子路径。上例中，`/preview/` 和 `/files/` 下的地址都以 `.zip` 结尾，都返回 HTTP 200。前者是 HTML 预览页，后者才是压缩包。先看内容类型，确认压缩包能打开，再把解包前的字节数和摘要与发布页核对。这里存档索引的 `length` 是 1,081,497，下载的[原包](../directions/qec/THIRD_PARTY.md#表面码编码电路)是 2,293,864 字节。用前者比大小会误排除正确文件。
 
+### 怎样从公开实现找到能改变下一次仿真的材料
+
+一次检索应能回答一个具体问题。例如“能否拿到同一策略的初始权重和测试种子”或“换掉相位损失后，振幅还准吗”。记录首次找到它的查词、文件、版本和决定采用或排除的那一步。下面四种查法在 2026 年 12 月 15 日实际用过。
+
+1. **有作者仓库，就比较新旧版本的文件清单。** 先记下上次固定的提交，用 `git ls-remote <仓库地址> HEAD 'refs/heads/*'` 看远端分支，再读两版之间的差异。先查清单、数据、评估脚本和测试，别只看发布页。Peters 的[版本差异](https://github.com/math2peters/deep_RL_cavity_feedback_cooling/compare/ad938ca8c7643891f7e21e0e93caba17471b89c9...af8563734883c9922476a176fb42d72713aafc60)里同时出现了 `actors.npz`、`reward_noise.npz` 和 `evaluate_reward_noise.py`，正好有策略、参照和重新仿真的入口。比较归档内部数组，旧版策略的 170 项和评估的 270 项在新版均原样保留。新版图 4c 改为摩擦曲线，旧版同号面板是冷却曲线。把版本、坐标轴和控制器放在一起辨认，才能分清哪些旧结果能复用、哪些要新算。[散粒噪声和摩擦曲线](../directions/control/PETERS_UPDATE_COMPARISON.md)
+2. **搜不到题名，就换成方法和对象，再用编号交叉查。** Lin 的预印本用 Rapid，期刊改成 Parallel。GitHub 查 [`"atom" "rearrangement" neutral in:readme`](https://github.com/search?q=%22atom%22+%22rearrangement%22+neutral+in%3Areadme&type=repositories) 找到第三方实现，再查 [`"2412.14647" in:readme`](https://github.com/search?q=%222412.14647%22+in%3Areadme&type=repositories) 确认对应的论文。沿训练入口找到[实际损失函数](https://github.com/ahouharuka/ai-hologram-rearrangement/blob/b8344d0678df520e3eb45677b5177522d35ed7a0/AI/AI_10.py#L34-L55)。固定训练集、网络、初始化、批次和预算，只换这一个公式。五组相位误差都下降，三组振幅误差反而上升。单项变好时还要看代价，保留每个种子的结果。[配对训练](../directions/rearrangement/LIN_COMPLEX_COMPARISON.md)
+3. **看到同名参数，核对生成它的计算。** 搜 [DEJMPS](https://github.com/search?q=DEJMPS&type=repositories) 后在第三方目录找到逐次试验，能用成功和失败两组输入反查链接参数的含义。配置写 0.5，实际输入保真度约 0.625。只看端点 1，两种定义完全一样。先试能区分解释的一行，再检查全部输入值。[六档对照](../directions/qec/DEJMPS_NETQASM_COMPARISON.md) 同样，搜索 [AlphaQubit](https://github.com/search?q=AlphaQubit&type=repositories) 后追到生成训练标签的两个采样器。固定种子后，逐条核对逻辑标签和探测事件，再用不同种子做反例。终轮一致只支持已测版本和终轮。[轨迹对照](../directions/qec/ALPHA_TRAJECTORY_COMPARISON.md)
+4. **把引用和原始材料分开。** 用 [DataCite 反查 Lin 的正式 DOI](https://api.datacite.org/dois?query=relatedIdentifiers.relatedIdentifier:10.1103%2F2ym8-vs82)，四条 DinHot 记录标的是 `Cites`，不能当作作者训练集。用 `"atom" "assembly" "WGS" in:readme` 另找到[一份补充材料解读](https://github.com/gaorong77/ai-neutral-atom-rearrangement/blob/729a3ed5805c4b73eb2fe4f0550db42dc41a945d/evidence/supplement.md#L420-L495)。其中给出了通道数和损失项的线索，需回到期刊附件核实。此次附件请求返回 401，文件内容是 HTML。先检查状态码、文件头和实际页数，再把具体页码和待核公式留下。
+
+当材料只能支持一个局部试验时，先做该试验并保留原判据。若还缺配置，把问题缩成一个图号、一个参数和一个可选的示例文件，按下文处理。后续检索从上次的提交差异、尚未确认的文件和排除理由继续。
+
 ### 怎样判断材料够不够
 
 1. **先定判据。** 记录图表版本、原模型、基线、主指标、样本或训练预算、停止和选取规则。写清原值来自表、数组还是读图，约定误差。候选文件先比轴、单位、样本数和有效范围，再看结果。
@@ -509,6 +520,8 @@ NARMA 目标用原信号递推，只对注入的量子态另作缩放。按式 (
 在原对照报告里留一段即可。可套用“要核对【版本、图表行、原指标】。沿【引文或查词】找到【链接、版本、文件】。用【能区分候选的点】确认可用于【步骤】，排除【候选及理由】。还缺【具体输入或规则】，取得后可检验【结论】。”
 
 ### 找不到原始参数或读不懂关键步骤，怎样向作者求证？
+
+本项目只向近五年内发表的论文作者询问缺失的仿真配置。用发信当天往前推五年，未正式发表的预印本看首次公开时间。无法核实日期或超出时限时只查公开材料。对已授权的论文先查公开实现和同题发件记录，使用用户指定的邮箱。收件地址、草稿和回复不放进公开库。
 
 查过正文、补充材料、数据发布页和相关实现后，若仍缺决定结果的参数，或同一句话有几种会改变结果的读法，可以给通讯作者发邮件。公式、图注和示例代码互相矛盾时也适用。先把问题缩到一张图的一个点，让作者能用一条路径、一个数或一句说明回答。
 

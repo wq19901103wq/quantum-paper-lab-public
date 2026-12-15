@@ -1,0 +1,73 @@
+{
+  "experiment": {
+    "id": "control-peters-update",
+    "direction": "control",
+    "script": "scripts/peters_update.py"
+  },
+  "status": "outside_tolerance",
+  "exit_code": 1,
+  "paper_reproduced": false,
+  "scope": "复跑散粒噪声、四倍更新预算和图 4c 的冻结控制器，逐回合核对存活率、能量与穿越数据。",
+  "command": [
+    "python",
+    "scripts/peters_update.py",
+    "--source",
+    "inputs/peters-af85637",
+    "--outdir",
+    "replay/peters"
+  ],
+  "summary": "散粒噪声和四倍更新预算的 25,000 回合与作者归档一致。新版图 4c 的 12 条摩擦曲线有 10 条逐点吻合。",
+  "limitations": "大网络的两条摩擦曲线仍有偏差，旧版从头训练的三处超差未消除。",
+  "sha256": {
+    "results/peters-update-20261215/cases.csv": "c1b2ad01c315c679d726033f20574d0519292fdaefb0a09082551ec01371b374",
+    "results/peters-update-20261215/comparison.csv": "d801c5bb9a31f4f84a751bab7fd747b81513df30b2b7013b74f1393ee16e0ba1",
+    "results/peters-update-20261215/curves.csv": "f6aa8b80db609a6dbf894bfdfd0a05cd2193d92b02182d1cdd7b5ba326a39bb5",
+    "results/peters-update-20261215/metrics.json": "6d30c1964afa961f3e4d7609afd57663c4b943ce11b28a9f30b2cfc22d345259",
+    "results/peters-update-20261215/protocol.md": "e8bb80ad43e48a0155e5942ae8987fc329ad95ca61f4315a46ef27a0ab77cefa",
+    "scripts/peters_crossing_cases.py": "987f40244eaebe98f141928325053f41998a01bd4434f711730976a870eb58dc",
+    "scripts/peters_update.py": "1c02681b12d1d41d5d0b16c5d82134fd738d4a3b01bedf84292993892c5e82ac",
+    "tests/test_peters_update.py": "d0b93b990e1e5716efd63850f330054472e8d1111c6c3e85be7f72aaa4e455a1"
+  },
+  "simulation_exit_codes": [
+    0,
+    0,
+    0,
+    0
+  ],
+  "author_checkout_commands": [
+    [
+      "python",
+      "scripts/evaluate_reward_noise.py",
+      "--workers",
+      "4"
+    ],
+    [
+      "python",
+      "scripts/reproduce_reward_noise.py",
+      "--data",
+      "outputs/reward_noise/reward_noise.npz"
+    ],
+    [
+      "python",
+      "scripts/evaluate_fig4.py",
+      "--controller",
+      "mlp_4x",
+      "--workers",
+      "2"
+    ],
+    [
+      "python",
+      "scripts/evaluate_friction.py",
+      "--workers",
+      "5"
+    ]
+  ],
+  "additional_command": [
+    "python",
+    "scripts/peters_crossing_cases.py",
+    "--source",
+    "inputs/peters-af85637",
+    "--output",
+    "replay/peters/cases.csv"
+  ]
+}

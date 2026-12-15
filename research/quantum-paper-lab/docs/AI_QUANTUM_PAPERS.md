@@ -217,7 +217,7 @@ flowchart TD
 ### 神经解码
 
 - [Learning high-accuracy error decoding for quantum processors](https://www.nature.com/articles/s41586-024-08148-8)。AlphaQubit 用循环 Transformer 从表面码测量记录预测逻辑错误。Sycamore 处理器的数据与更大码距的模拟要分开比较。
-  材料范围：正文摘录 · `alphaqubit` · [实现登记](../directions/qec/PAPERS.md#learning-high-accuracy-error-decoding-for-quantum-processors) · [AlphaQubit 神经解码精读](NEURAL_DECODING_ALPHAQUBIT.md) · [AlphaQubit 仿真实现对照](../directions/qec/ALPHAQUBIT_COMPARISON.md) · [换一批数据，量子纠错模型还能解准吗？](QEC_ON_NEW_DATA.md) · [不同纠错论文的逻辑错误率可以直接比吗？](QEC_ERROR_RATE_COMPARISON.md)
+  材料范围：正文摘录 · `alphaqubit` · [实现登记](../directions/qec/PAPERS.md#learning-high-accuracy-error-decoding-for-quantum-processors) · [AlphaQubit 仿真实现对照](../directions/qec/ALPHAQUBIT_COMPARISON.md) · [AlphaQubit 神经解码精读](NEURAL_DECODING_ALPHAQUBIT.md) · [换一批数据，量子纠错模型还能解准吗？](QEC_ON_NEW_DATA.md) · [不同纠错论文的逻辑错误率可以直接比吗？](QEC_ERROR_RATE_COMPARISON.md)
 
 - [Rethink the Role of Neural Decoders in Quantum Error Correction](https://arxiv.org/abs/2605.12046)。用相同噪声和码距比较神经解码器与匹配算法，可用于选择训练和评估基线。
   材料范围：正文摘录 · `arxiv:2605.12046` · [实现登记](../directions/qec/PAPERS.md#rethink-the-role-of-neural-decoders-in-quantum-error-correction) · [神经解码器软件基准：作者实现与历史结果](../directions/qec/NEURAL_DECODERS_COMPARISON.md) · [换一批数据，量子纠错模型还能解准吗？](QEC_ON_NEW_DATA.md)

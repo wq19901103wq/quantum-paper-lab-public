@@ -14,7 +14,7 @@
 
 五个方向共登记 [64 篇论文](research/quantum-paper-lab/PAPERS.md)，**30 篇有仿真复现成果，其中 3 篇整篇达标、27 篇部分复现**。整篇达标要求模型、方法、基线、训练预算和结果选取规则与原文一致。部分复现按论文去重，下表的 26 篇加上单列的 [Sivak 等的图 5c](#图-5c-的规模效应)，每篇只算一次。公开实验数据的离线重算另列。
 
-按运行进度统计，58 篇已有运行记录，包含整篇达标的 3 篇、运行了参考实现的 34 篇、跑通部分作者工程的 16 篇和跑通配套基线的 5 篇。其余 4 篇还缺实现条件，2 篇是背景或综述。可查阅 [299 条运行记录](research/quantum-paper-lab/catalog/runs.json)、[复算示例](research/quantum-paper-lab/docs/REPRODUCTION_DIAGNOSIS.md)和[外部依赖说明](SYNC_SCOPE.md)。
+按运行进度统计，58 篇已有运行记录，包含整篇达标的 3 篇、运行了参考实现的 34 篇、跑通部分作者工程的 16 篇和跑通配套基线的 5 篇。其余 4 篇还缺实现条件，2 篇是背景或综述。可查阅 [303 条运行记录](research/quantum-paper-lab/catalog/runs.json)、[复算示例](research/quantum-paper-lab/docs/REPRODUCTION_DIAGNOSIS.md)和[外部依赖说明](SYNC_SCOPE.md)。
 
 ### 整篇仿真达标
 
@@ -70,6 +70,17 @@
 - **[144 比特 gross 码](research/quantum-paper-lab/directions/qec/LAHIRI_GROSS_COMPARISON.md)** 按附录给出的物理态制备，电路深度为 15，共 828 个双比特门。一至六阶均未出现未报警且超过纠错容限的故障。作者的逻辑位编号仍待确认。
 
 </details>
+
+### 从公开代码补到的四项对照
+
+[怎样找到有用的实现](research/quantum-paper-lab/docs/RESEARCH_PRACTICE.md#网上找到的实现怎样判断能不能用) · [具体查词、文件与排除理由](research/quantum-paper-lab/docs/REPRODUCTION_DIAGNOSIS.md#怎样从公开实现找到能改变下一次仿真的材料)
+
+| 论文与报告 | 这次算出了什么 | 还缺什么 |
+| --- | --- | --- |
+| [Peters 等的冷却反馈](research/quantum-paper-lab/directions/control/PETERS_UPDATE_COMPARISON.md) | 冻结策略的 25,000 回合与作者归档一致。新版图 4c 的 12 条摩擦曲线中，10 条的 655 个点全部吻合。 | 两条大网络曲线的 109 个点超差，旧版从头训练仍有三个时刻超差。 |
+| [Lin 等的光镊相位](research/quantum-paper-lab/directions/rearrangement/LIN_COMPLEX_COMPARISON.md) | 同一批输入只换损失函数，五组平均相位误差从 0.329 降至 0.172 rad，振幅相对误差从 0.098 升至 0.118。 | 这是小网格扩展。原文的训练设置和位置定标仍不完整。 |
+| [Deutsch 等的单轮提纯](research/quantum-paper-lab/directions/qec/DEJMPS_NETQASM_COMPARISON.md) | 第三方 600 次试验中，六档成功后保真度与原式的最大绝对差为 4.48×10⁻⁶。 | 单轮数据无法确定正文比较多轮效率时的停止条件。 |
+| [AlphaQubit 的终轮标签](research/quantum-paper-lab/directions/qec/ALPHA_TRAJECTORY_COMPARISON.md) | 在第三方简化电路上，36,864 条终轮标签与对应测量记录逐条吻合。 | 中间轮标签、原论文噪声模型和训练预算仍待核对。 |
 
 ### 新增仿真与差异排查
 

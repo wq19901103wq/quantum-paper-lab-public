@@ -1,0 +1,39 @@
+{
+  "experiment": {
+    "id": "rearrangement-lin-complex",
+    "direction": "rearrangement",
+    "script": "scripts/lin_complex.py"
+  },
+  "status": "passed",
+  "exit_code": 0,
+  "paper_reproduced": false,
+  "scope": "用第三方复振幅损失和本地 L1、L2 实现做五组配对训练，比较相位、振幅和强度。",
+  "command": [
+    "python",
+    "scripts/lin_complex.py",
+    "--output",
+    "replay/lin/metrics.json"
+  ],
+  "summary": "小网格五组训练的平均相位误差从 0.329 降至 0.172 rad，振幅相对误差从 0.098 增至 0.118。",
+  "limitations": "第三方损失属于扩展，原文规模和训练配置尚未对齐。",
+  "sha256": {
+    "results/hologram-ai-corrected-20261102/metrics.dataset.npz": "4ada320fa75ed02a0b6c7289dc7280111d9043f0654badfbfe3418c1d4dd0383",
+    "results/hologram-ai-corrected-20261102/metrics.samples.json": "5f89021a36443fbbd21eeb9177e0b9a989b57bedbd471d888af7dfa1f589247c",
+    "results/lin-complex-20261215/20261028/comparison.csv": "ebb0e4a3066dc6a73ccec12943d86332f46c4efb973717c52408ceae399a7f91",
+    "results/lin-complex-20261215/20261028/metrics.json": "17ee6dc568acf7a898e49218a72fd738fe314cf595674e412126ccf3e7937289",
+    "results/lin-complex-20261215/20261029/comparison.csv": "2bf517c03b5e766339fc50f0fae7b6eaf06fd479a5298882509c3cb1d3eed6f1",
+    "results/lin-complex-20261215/20261029/metrics.json": "b173bf4a45a5e2bde691d62e002fd7cc6e8a821e0d6307c9a4e3b8117b1cd62f",
+    "results/lin-complex-20261215/20261030/comparison.csv": "c171544d90bdf18dea504a403f245af1473f3737c76b8adcbfb59dde6cc78641",
+    "results/lin-complex-20261215/20261030/metrics.json": "623fa1dce0e223fe5028d47147cafd9421e7a3c520b9ae957aa30b5a4112bb2e",
+    "results/lin-complex-20261215/20261031/comparison.csv": "3a10085af010c5182aae24d9f32c6a399cf49daecbbb4fa729e2de416f855922",
+    "results/lin-complex-20261215/20261031/metrics.json": "1c5870ce03637f035645a2b1f60c37e51fdec09fda7cca22d4fcb9d65f0fc310",
+    "results/lin-complex-20261215/20261101/comparison.csv": "c75514ae2352879556b26792c24132ff21c3ed91034783e965465b5353952fc4",
+    "results/lin-complex-20261215/20261101/metrics.json": "abcafbb0a0126d5e6a6c421776fd7fcf993d055599c72238e19ff65d79e7fcb2",
+    "results/lin-complex-20261215/comparison.csv": "43b44cce0603344bb1ccfb4acb7c37a6c14289b0e9c28437a52675a87eaefce1",
+    "results/lin-complex-20261215/metrics.json": "45db982d95cd57682c35de6b8025ff725795bfca3d4309c45457bbdb1d329102",
+    "results/lin-complex-20261215/protocol.md": "793964ffc99a40ecda12e3ce8f89f54b7d5ef815e1ba3bd3029c5032883e186b",
+    "scripts/hologram_ai.py": "fa98a2cdf3f9eb5e13a4e78652e3cae721fbb4c977702708085a6bd0f6570ad8",
+    "scripts/lin_complex.py": "ddf50a05b68de8e0551534361d01a4be51b554d089a187c92adf15fec0ccf09e",
+    "tests/test_lin_complex.py": "22c90b15c1bc2263a844be45f74c424e035f420c74cbf35bc2e95162184a8a41"
+  }
+}

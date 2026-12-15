@@ -4084,6 +4084,48 @@
       "topic_ids": [
         "rearrangement"
       ]
+    },
+    {
+      "id": "peters-update-comparison",
+      "path": "directions/control/PETERS_UPDATE_COMPARISON.md",
+      "title": "Peters 等新版冷却反馈仿真",
+      "category": "implementation",
+      "summary": "复跑散粒噪声、四倍更新预算和图 4c 的冻结控制器，逐回合核对存活率、能量与穿越数据。",
+      "topic_ids": [
+        "quantum-control"
+      ]
+    },
+    {
+      "id": "lin-complex-comparison",
+      "path": "directions/rearrangement/LIN_COMPLEX_COMPARISON.md",
+      "title": "Lin 等图 3 的训练损失对照",
+      "category": "implementation",
+      "summary": "用第三方复振幅损失和本地 L1、L2 实现做五组配对训练，比较相位、振幅和强度。",
+      "topic_ids": [
+        "rearrangement",
+        "imaging-readout"
+      ]
+    },
+    {
+      "id": "dejmps-netqasm-comparison",
+      "path": "directions/qec/DEJMPS_NETQASM_COMPARISON.md",
+      "title": "Deutsch 等的单轮提纯公式",
+      "category": "implementation",
+      "summary": "用第三方 NetQASM 六档逐次数据核对单轮成功率和条件保真度。",
+      "topic_ids": [
+        "noise-qec",
+        "reproduction-methods"
+      ]
+    },
+    {
+      "id": "alpha-trajectory-comparison",
+      "path": "directions/qec/ALPHA_TRAJECTORY_COMPARISON.md",
+      "title": "AlphaQubit 第三方终轮标签",
+      "category": "implementation",
+      "summary": "对照简化电路同种子和异种子采样，核对终轮逻辑标签及探测事件。",
+      "topic_ids": [
+        "neural-decoding"
+      ]
     }
   ],
   "search_goal_groups": [
@@ -7471,7 +7513,8 @@
         "cmda-drift-comparison",
         "yan-bp-comparison",
         "graphqec-locked-comparison",
-        "graphqec-multichunk-comparison"
+        "graphqec-multichunk-comparison",
+        "alpha-trajectory-comparison"
       ],
       "relations": [
         {
@@ -7628,6 +7671,11 @@
           "catalog": "runs",
           "id": "qec-graphqec-multichunk",
           "reason": "用作者版本和公布的总样本数补齐五个低噪声点，穷举每点的均衡分配。"
+        },
+        {
+          "catalog": "runs",
+          "id": "qec-alpha-trajectory",
+          "reason": "对照简化电路同种子和异种子采样，核对终轮逻辑标签及探测事件。"
         }
       ]
     },
@@ -7704,7 +7752,8 @@
         "dejmps-convergence-comparison",
         "cmda-drift-comparison",
         "colmenarez-slice-comparison",
-        "sivak-allocation-comparison"
+        "sivak-allocation-comparison",
+        "dejmps-netqasm-comparison"
       ],
       "relations": [
         {
@@ -7996,6 +8045,11 @@
           "catalog": "runs",
           "id": "qec-sivak-allocation",
           "reason": "固定嵌入实验的十二个中心，量化共享参照和各时刻计数如何影响跨码距速度变化。"
+        },
+        {
+          "catalog": "runs",
+          "id": "qec-dejmps-netqasm",
+          "reason": "用第三方 NetQASM 六档逐次数据核对单轮成功率和条件保真度。"
         }
       ]
     },
@@ -8162,7 +8216,8 @@
         "fast-loading-comparison",
         "ppm-square-comparison",
         "ppm-budget-comparison",
-        "fast-imports-comparison"
+        "fast-imports-comparison",
+        "lin-complex-comparison"
       ],
       "relations": [
         {
@@ -8364,6 +8419,11 @@
           "catalog": "runs",
           "id": "rearrangement-fast-imports",
           "reason": "在同心同格距的条件下，计算一一分配的平均与最大距离下界以及 1024 例的下尾界。"
+        },
+        {
+          "catalog": "runs",
+          "id": "rearrangement-lin-complex",
+          "reason": "用第三方复振幅损失和本地 L1、L2 实现做五组配对训练，比较相位、振幅和强度。"
         }
       ]
     },
@@ -8395,7 +8455,8 @@
         "fisher-curves-comparison",
         "fisher-joint-comparison",
         "detection-fig11-comparison",
-        "detection-variance-comparison"
+        "detection-variance-comparison",
+        "lin-complex-comparison"
       ],
       "relations": [
         {
@@ -8507,6 +8568,11 @@
           "catalog": "runs",
           "id": "imaging-readout-detection-variance",
           "reason": "用两份全规模成像仿真档案对照不同曝光下的空位与占据方差，并检查固定增益能否解释差距。"
+        },
+        {
+          "catalog": "runs",
+          "id": "rearrangement-lin-complex",
+          "reason": "用第三方复振幅损失和本地 L1、L2 实现做五组配对训练，比较相位、振幅和强度。"
         }
       ]
     },
@@ -8617,7 +8683,8 @@
         "robust-ramsey-comparison",
         "moon-random-comparison",
         "snap-table-comparison",
-        "robust-lower-comparison"
+        "robust-lower-comparison",
+        "peters-update-comparison"
       ],
       "relations": [
         {
@@ -8784,6 +8851,11 @@
           "catalog": "runs",
           "id": "control-robust-lower",
           "reason": "从正式版图 16 下图单独读三条矩形复合脉冲曲线，以复矩阵传播计算双脉冲最大转移概率。"
+        },
+        {
+          "catalog": "runs",
+          "id": "control-peters-update",
+          "reason": "复跑散粒噪声、四倍更新预算和图 4c 的冻结控制器，逐回合核对存活率、能量与穿越数据。"
         }
       ]
     },
@@ -9021,7 +9093,8 @@
         "fujii-noise-comparison",
         "w-singleton-comparison",
         "sivak-allocation-comparison",
-        "birnbaum-signs-comparison"
+        "birnbaum-signs-comparison",
+        "dejmps-netqasm-comparison"
       ],
       "relations": [
         {
@@ -9638,6 +9711,11 @@
           "catalog": "runs",
           "id": "control-birnbaum-signs",
           "reason": "按式（3）比较四条原图曲线，检验双折射和光阱频移的符号能否同时解释两种偏振。"
+        },
+        {
+          "catalog": "runs",
+          "id": "qec-dejmps-netqasm",
+          "reason": "用第三方 NetQASM 六档逐次数据核对单轮成功率和条件保真度。"
         }
       ]
     },
@@ -24352,7 +24430,8 @@
         "dejmps-comparison",
         "dejmps-stopping-comparison",
         "dejmps-boundary-comparison",
-        "dejmps-convergence-comparison"
+        "dejmps-convergence-comparison",
+        "dejmps-netqasm-comparison"
       ],
       "version": "arXiv:quant-ph/9604039v1，1996-04-30",
       "reading_level": "selected-sections",

@@ -3152,6 +3152,47 @@
       "metrics_path": "directions/rearrangement/results/fast-imports-20261215/metrics.json",
       "run_path": "directions/rearrangement/results/fast-imports-20261215/run.json",
       "paper_reproduced": false
+    },
+    {
+      "id": "control-peters-update",
+      "direction": "control",
+      "title": "Peters 等新版冷却反馈仿真",
+      "summary": "散粒噪声和四倍更新预算的 25,000 回合与作者归档一致。新版图 4c 的 12 条摩擦曲线有 10 条逐点吻合。",
+      "limitations": "大网络的两条摩擦曲线仍有偏差，旧版从头训练的三处超差未消除。",
+      "metrics_path": "directions/control/results/peters-update-20261215/metrics.json",
+      "run_path": "directions/control/results/peters-update-20261215/run.json",
+      "paper_reproduced": false,
+      "run_format": "standalone"
+    },
+    {
+      "id": "rearrangement-lin-complex",
+      "direction": "rearrangement",
+      "title": "Lin 等图 3 的训练损失对照",
+      "summary": "小网格五组训练的平均相位误差从 0.329 降至 0.172 rad，振幅相对误差从 0.098 增至 0.118。",
+      "limitations": "第三方损失属于扩展，原文规模和训练配置尚未对齐。",
+      "metrics_path": "directions/rearrangement/results/lin-complex-20261215/metrics.json",
+      "run_path": "directions/rearrangement/results/lin-complex-20261215/run.json",
+      "paper_reproduced": false
+    },
+    {
+      "id": "qec-dejmps-netqasm",
+      "direction": "qec",
+      "title": "Deutsch 等的单轮提纯公式",
+      "summary": "第三方 600 次试验中，六档条件保真度与公式的最大绝对差为 4.48×10⁻⁶。",
+      "limitations": "单轮记录未给出多轮效率比较的停止条件。",
+      "metrics_path": "directions/qec/results/dejmps-netqasm-20261215/metrics.json",
+      "run_path": "directions/qec/results/dejmps-netqasm-20261215/run.json",
+      "paper_reproduced": false
+    },
+    {
+      "id": "qec-alpha-trajectory",
+      "direction": "qec",
+      "title": "AlphaQubit 第三方终轮标签",
+      "summary": "简化 d=3 电路的 36,864 条终轮标签与同一测量记录逐条吻合。",
+      "limitations": "该结论只适用于所测版本的终轮，未覆盖原论文训练。",
+      "metrics_path": "directions/qec/results/alpha-trajectory-20261215/metrics.json",
+      "run_path": "directions/qec/results/alpha-trajectory-20261215/run.json",
+      "paper_reproduced": false
     }
   ]
 }

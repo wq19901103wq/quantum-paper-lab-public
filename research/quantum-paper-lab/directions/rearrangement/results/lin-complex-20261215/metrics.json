@@ -1,0 +1,50 @@
+{
+  "seeds": [
+    20261028,
+    20261029,
+    20261030,
+    20261031,
+    20261101
+  ],
+  "exploratory_seed": 20261028,
+  "config": {
+    "image": 64,
+    "dataset": 128,
+    "epochs": 30,
+    "batch": 16,
+    "lr": 0.001,
+    "train_split": 102,
+    "test_split": 26,
+    "cnn_width": [
+      16,
+      32
+    ],
+    "losses": {
+      "l1l2": "L1 amplitude + L2 phase (paper-described, hologram_ai)",
+      "complex": "mean(w |A_pred exp(i phi_pred) - A_t exp(i phi_t)|^2), w=200 iff A_t>0.1 else 1 (independent third-party form)"
+    },
+    "selection": "last epoch, fixed first-102/last-26 split, no test selection"
+  },
+  "reference_phase_std_rad": 0.2,
+  "metrics": {
+    "phase_error_std_rad": {
+      "l1l2": 0.3288607018834519,
+      "complex": 0.17185104679766494,
+      "mean_delta": -0.15700965508578696,
+      "lower_complex_count": 5
+    },
+    "amplitude_relative_error": {
+      "l1l2": 0.09807085280603946,
+      "complex": 0.11771550176403094,
+      "mean_delta": 0.019644648957991468,
+      "lower_complex_count": 2
+    },
+    "relative_intensity_cv": {
+      "l1l2": 0.23624043001633427,
+      "complex": 0.26992080594254764,
+      "mean_delta": 0.03368037592621338,
+      "lower_complex_count": 2
+    }
+  },
+  "paper_reproduced": false
+}

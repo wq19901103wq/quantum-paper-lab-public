@@ -1503,6 +1503,34 @@
       "environment": "../control/.deps/bk98",
       "script": "scripts/fast_imports.py",
       "scope": "在同心同格距的条件下，计算一一分配的平均与最大距离下界以及 1024 例的下尾界。"
+    },
+    {
+      "id": "control-peters-update",
+      "direction": "control",
+      "environment": ".deps/bk98",
+      "script": "scripts/peters_update.py",
+      "scope": "复跑散粒噪声、四倍更新预算和图 4c 的冻结控制器，逐回合核对存活率、能量与穿越数据。"
+    },
+    {
+      "id": "rearrangement-lin-complex",
+      "direction": "rearrangement",
+      "environment": "../control/.deps/bk98",
+      "script": "scripts/lin_complex.py",
+      "scope": "用第三方复振幅损失和本地 L1、L2 实现做五组配对训练，比较相位、振幅和强度。"
+    },
+    {
+      "id": "qec-dejmps-netqasm",
+      "direction": "qec",
+      "environment": "../control/.deps/bk98",
+      "script": "scripts/dejmps_netqasm.py",
+      "scope": "用第三方 NetQASM 六档逐次数据核对单轮成功率和条件保真度。"
+    },
+    {
+      "id": "qec-alpha-trajectory",
+      "direction": "qec",
+      "environment": "../control/.deps/bk98",
+      "script": "scripts/alpha_trajectory.py",
+      "scope": "对照简化电路同种子和异种子采样，核对终轮逻辑标签及探测事件。"
     }
   ]
 }

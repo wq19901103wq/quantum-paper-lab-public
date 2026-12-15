@@ -33,7 +33,7 @@
       ],
       "author_code_status": "not_confirmed",
       "reusable_part": "公开Pauli+ TFRecord数据；按Methods与ED8重建循环Transformer；复用Google Lion优化器。",
-      "missing_conditions": "原网络源码及预训练权重未取得；SI1000预训练、原Pauli+预算、d5–11、相关MWPM与模拟读出基线尚缺；部分网络算子和辅助目标掩蔽为本地补全。 公开GCS清单仅含数据；已审阅第三方同名复现，其Pauli+实际为简化Stim噪声，不能补作原基线。",
+      "missing_conditions": "原网络源码及预训练权重未取得；SI1000预训练、原Pauli+预算、d5–11、相关MWPM与模拟读出基线尚缺；部分网络算子和辅助目标掩蔽为本地补全。 公开GCS清单仅含数据；已审阅第三方同名复现，其Pauli+实际为简化Stim噪声，不能补作原基线。该结论只适用于所测版本的终轮，未覆盖原论文训练。",
       "comparison_notes": "主指标为LEPR，保留shot错误率；短预算从零训练不代替原预训练/微调。公开数据可取得，不能继续记为数据未公开。",
       "sources": [
         {
@@ -103,9 +103,14 @@
       ],
       "experiments": [
         "qec-mwpm",
-        "qec-alphaqubit-diagnostic"
+        "qec-alphaqubit-diagnostic",
+        "qec-alpha-trajectory"
       ],
-      "implementation_summary": "作者d3、25轮Pauli+数据前缀及完整scaling尺寸网络；1024步短训练测试507/2048错，LEPR为1.34834%/轮。仅完成短预算重建训练，未复现原主结果。"
+      "implementation_summary": "作者d3、25轮Pauli+数据前缀及完整scaling尺寸网络；1024步短训练测试507/2048错，LEPR为1.34834%/轮。仅完成短预算重建训练，未复现原主结果。简化 d=3 电路的 36,864 条终轮标签与同一测量记录逐条吻合。",
+      "document_ids": [
+        "alphaqubit-comparison",
+        "alpha-trajectory-comparison"
+      ]
     },
     {
       "id": "arxiv:2605.12046",
@@ -907,7 +912,7 @@
       ],
       "author_code_status": "author_code_run",
       "reusable_part": "优先使用作者 deep_RL_cavity_feedback_cooling 的模拟反馈、源码与 source data。",
-      "missing_conditions": "图 4 的三种传统控制器已从头调参与测试，SAC 三种策略已完成两工况、全预算的独立训练。高温仿射曲线有三个时点超出预定同时容限。作者公开了图 4 的入选权重和测试归档，定位两次训练首次分开的步骤仍缺作者相应的中间权重和训练记录。三个超差时点未变，五个种子的重采样无法补足作者训练过程记录。",
+      "missing_conditions": "图 4 的三种传统控制器已从头调参与测试，SAC 三种策略已完成两工况、全预算的独立训练。高温仿射曲线有三个时点超出预定同时容限。作者公开了图 4 的入选权重和测试归档，定位两次训练首次分开的步骤仍缺作者相应的中间权重和训练记录。三个超差时点未变，五个种子的重采样无法补足作者训练过程记录。大网络的两条摩擦曲线仍有偏差，旧版从头训练的三处超差未消除。",
       "comparison_notes": "冷却、存活时间、光子反馈和仿真到实验偏差；不外推到大阵列。",
       "sources": [
         {
@@ -993,12 +998,14 @@
         "control-peters-kalman-search",
         "control-peters-particle-search",
         "control-peters-sac-training",
-        "control-peters-affine"
+        "control-peters-affine",
+        "control-peters-update"
       ],
-      "implementation_summary": "修订图 3a、b 的 86 组条件各跑 1,000 回合，图 3c、d 在 522 个实测回合的重叠窗口上另作离线重算。图 4 的 45 组冻结控制器评估已重放，微分控制器另跑 2,048 个验证回合，两个工况的最终选参与归档一致。初版图 6 的两条标定曲线已从模型重新生成，初态能量和末态温度按原图精度均一致。修订图 4 的微分控制器已从 Sobol 初值跑完八次搜索，24 项参数、八个验证均值与作图记录一致。重新测试所得能量、存活率和高温冷却曲线也与作者作图数据一致。同图的 Kalman 控制器也从头跑完八次搜索，48 个参数和八个验证奖励与作者归档一致。两工况共 2,000 个测试回合的能量、存活率及高温冷却曲线均与原图一致。修订图 4 粒子滤波控制器也已从头运行。两种工况共新跑 180,224 个调参回合。八次搜索的参数、入选编号及验证奖励达到预定标准，能量、存活率和高温冷却曲线与原图一致。 修订图 4 的 SAC 共从头训练并测试 30 个策略。两种工况的 12 项柱值均达标，高温 546 μs 的能量最低者均为大网络。小、大网络的高温曲线各通过 100/100 个时点，仿射策略通过 97/100 个时点，整项为部分复现。高温曲线的起点能量，作者权重复跑为 506.51 μK，重训为 494.48 μK，差 −12.02 μK。枚举全部配对抽法后仍为 97/100 个时点在容限内。",
+      "implementation_summary": "修订图 3a、b 的 86 组条件各跑 1,000 回合，图 3c、d 在 522 个实测回合的重叠窗口上另作离线重算。图 4 的 45 组冻结控制器评估已重放，微分控制器另跑 2,048 个验证回合，两个工况的最终选参与归档一致。初版图 6 的两条标定曲线已从模型重新生成，初态能量和末态温度按原图精度均一致。修订图 4 的微分控制器已从 Sobol 初值跑完八次搜索，24 项参数、八个验证均值与作图记录一致。重新测试所得能量、存活率和高温冷却曲线也与作者作图数据一致。同图的 Kalman 控制器也从头跑完八次搜索，48 个参数和八个验证奖励与作者归档一致。两工况共 2,000 个测试回合的能量、存活率及高温冷却曲线均与原图一致。修订图 4 粒子滤波控制器也已从头运行。两种工况共新跑 180,224 个调参回合。八次搜索的参数、入选编号及验证奖励达到预定标准，能量、存活率和高温冷却曲线与原图一致。 修订图 4 的 SAC 共从头训练并测试 30 个策略。两种工况的 12 项柱值均达标，高温 546 μs 的能量最低者均为大网络。小、大网络的高温曲线各通过 100/100 个时点，仿射策略通过 97/100 个时点，整项为部分复现。高温曲线的起点能量，作者权重复跑为 506.51 μK，重训为 494.48 μK，差 −12.02 μK。枚举全部配对抽法后仍为 97/100 个时点在容限内。散粒噪声和四倍更新预算的 25,000 回合与作者归档一致。新版图 4c 的 12 条摩擦曲线有 10 条逐点吻合。",
       "document_ids": [
         "cavity-comparison",
-        "peters-affine-comparison"
+        "peters-affine-comparison",
+        "peters-update-comparison"
       ]
     },
     {
@@ -1285,7 +1292,7 @@
       ],
       "author_code_status": "not_confirmed",
       "reusable_part": "Fig.3 参考流程已修正：slmsuite 0.4.1 WGS-Leonardo、8×扩展空间/中心裁剪、教师相位编码、CNN、相位型传播评估；修正后运行待完成。",
-      "missing_conditions": "作者 CNN/数据和网络宽度、训练预算、优化器未取得；当前缩小网格/静态样本与原文重排训练不同；局部位置误差的光学尺度与统计协议仍缺。归档重算仅刻画留出样本波动，无法推断完整网格的训练表现。",
+      "missing_conditions": "作者 CNN/数据和网络宽度、训练预算、优化器未取得；当前缩小网格/静态样本与原文重排训练不同；局部位置误差的光学尺度与统计协议仍缺。归档重算仅刻画留出样本波动，无法推断完整网格的训练表现。第三方损失属于扩展，原文规模和训练配置尚未对齐。",
       "comparison_notes": "旧全零输入计时、非 WGS 教师及未投影场的结果不可用于论文结论。修正后分列物理/未投影/教师指标，batch1计时与均摊时间分列；全局像素质心不代替原文局部 nm 误差。",
       "sources": [
         {
@@ -1350,12 +1357,14 @@
         "rearrangement-assignment",
         "rearrangement-hologram-ai",
         "rearrangement-hologram-ai-corrected",
-        "rearrangement-hologram-phase"
+        "rearrangement-hologram-phase",
+        "rearrangement-lin-complex"
       ],
-      "implementation_summary": "修正WGS、8倍网格裁剪、相位型传播及计时输入后，30epochs训练完成；测试相位误差std为0.3058 rad，原文约0.2 rad；同输入教师0.0367 rad，仍未达到原文效果。旧恒定开销结论已撤回。原图约 0.2 rad，相位型 CNN 为 0.3058 rad，高约 0.1058 rad。投影平均改变 −0.0028 rad，26 个样本的 CNN 误差都高于教师。",
+      "implementation_summary": "修正WGS、8倍网格裁剪、相位型传播及计时输入后，30epochs训练完成；测试相位误差std为0.3058 rad，原文约0.2 rad；同输入教师0.0367 rad，仍未达到原文效果。旧恒定开销结论已撤回。原图约 0.2 rad，相位型 CNN 为 0.3058 rad，高约 0.1058 rad。投影平均改变 −0.0028 rad，26 个样本的 CNN 误差都高于教师。小网格五组训练的平均相位误差从 0.329 降至 0.172 rad，振幅相对误差从 0.098 增至 0.118。",
       "document_ids": [
         "hologram-comparison",
-        "hologram-phase-comparison"
+        "hologram-phase-comparison",
+        "lin-complex-comparison"
       ]
     },
     {
@@ -4378,7 +4387,7 @@
       "code": [],
       "author_code_status": "not_confirmed",
       "reusable_part": "独立计算接受分支与存留比例，按各自坐标轴标定原图。",
-      "missing_conditions": "正文约千倍的比较缺少确切初值和停止条件。收敛性不能确定原文的效率倍率。",
+      "missing_conditions": "正文约千倍的比较缺少确切初值和停止条件。收敛性不能确定原文的效率倍率。单轮记录未给出多轮效率比较的停止条件。",
       "comparison_notes": "原图按固定轮数核对。另以 Bennett 等的标准递推比较不同停止条件，不用事后选择的保真度门槛判定倍率。有限网格不能证明连续区域上的结论，原文没有给出抽样与停止精度。",
       "sources": [
         {
@@ -4407,16 +4416,18 @@
         "dejmps-comparison",
         "dejmps-stopping-comparison",
         "dejmps-boundary-comparison",
-        "dejmps-convergence-comparison"
+        "dejmps-convergence-comparison",
+        "dejmps-netqasm-comparison"
       ],
       "experiments": [
         "qec-dejmps",
         "qec-dejmps-basin",
         "qec-dejmps-stopping",
         "qec-dejmps-boundary",
-        "qec-dejmps-convergence"
+        "qec-dejmps-convergence",
+        "qec-dejmps-netqasm"
       ],
-      "implementation_summary": "图 1 的 121 个点和图 2 的 11 个点均达标。最大绝对差分别为 0.00717 和 0.00353。A > 1/2 的 22,100 组百分比初值全部在 19 轮内收敛到指定精度。其中 8,006 组的 A 曾下降。双方固定十轮的留存率之比不超过 3.273340。初始保真度为 0.55、首次达到 0.90 时为 1049.24 倍。原文预期 A 大于 1/2 时收敛。104 个内点均在 10–536 轮达到误差 10⁻¹²，13 个边界对照均未达到。429 个内点全部收敛，其中 222 个曾短暂降低保真度。13 个 A=1/2 的输入均未越过分界面。近边界的 104 个输入与旧记录的轮数和留存率均一致。"
+      "implementation_summary": "图 1 的 121 个点和图 2 的 11 个点均达标。最大绝对差分别为 0.00717 和 0.00353。A > 1/2 的 22,100 组百分比初值全部在 19 轮内收敛到指定精度。其中 8,006 组的 A 曾下降。双方固定十轮的留存率之比不超过 3.273340。初始保真度为 0.55、首次达到 0.90 时为 1049.24 倍。原文预期 A 大于 1/2 时收敛。104 个内点均在 10–536 轮达到误差 10⁻¹²，13 个边界对照均未达到。429 个内点全部收敛，其中 222 个曾短暂降低保真度。13 个 A=1/2 的输入均未越过分界面。近边界的 104 个输入与旧记录的轮数和留存率均一致。第三方 600 次试验中，六档条件保真度与公式的最大绝对差为 4.48×10⁻⁶。"
     },
     {
       "id": "arxiv:quant-ph/9511027",

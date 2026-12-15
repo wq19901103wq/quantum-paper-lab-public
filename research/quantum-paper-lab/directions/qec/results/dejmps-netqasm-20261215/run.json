@@ -1,0 +1,26 @@
+{
+  "experiment": {
+    "id": "qec-dejmps-netqasm",
+    "direction": "qec",
+    "script": "scripts/dejmps_netqasm.py"
+  },
+  "status": "passed",
+  "exit_code": 0,
+  "paper_reproduced": false,
+  "scope": "用第三方 NetQASM 六档逐次数据核对单轮成功率和条件保真度。",
+  "command": [
+    "python",
+    "scripts/dejmps_netqasm.py",
+    "--outdir",
+    "replay/dejmps-netqasm"
+  ],
+  "summary": "第三方 600 次试验中，六档条件保真度与公式的最大绝对差为 4.48×10⁻⁶。",
+  "limitations": "单轮记录未给出多轮效率比较的停止条件。",
+  "sha256": {
+    "results/dejmps-netqasm-20261215/comparison.csv": "381af2d0e6de1998dd7db05ad05d6f0fe391686b67decc590854ae998f975980",
+    "results/dejmps-netqasm-20261215/metrics.json": "2fd9348692eb902d64bcbc355dc5befad1b2d9525a4b2b9a67c475bb0f0688a4",
+    "results/dejmps-netqasm-20261215/protocol.md": "2c7c72ae643948217025e75981a85cafc2935e2dfc58a67fc4d1afc212ede754",
+    "scripts/dejmps_netqasm.py": "e68d0ed09af6a4c5231a3d45b84f6c6e32708ce01529641fac6398008091a18e",
+    "tests/test_dejmps_netqasm.py": "6e58f694a73610a4116c32c4f81eae3f9ca5529fe25990817db7e6acf347c703"
+  }
+}

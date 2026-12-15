@@ -1,6 +1,6 @@
 # 逐篇实现清单
 
-共 64 篇，299 项运行记录（含本地模拟与分析）；完整复现 3 篇。
+共 64 篇，303 项运行记录（含本地模拟与分析）；完整复现 3 篇。
 
 查跨方向的论文、方法和原文，可打开 [AI × 量子计算逐篇书目](docs/AI_QUANTUM_PAPERS.md)。本表按实现登记统计。
 
@@ -10,10 +10,10 @@
 
 | 方向 | 篇数 | 当前状态 |
 | --- | ---: | --- |
-| [原子重排](directions/rearrangement/PAPERS.md) | 10 | 47 项运行记录；完整复现 0 篇 |
+| [原子重排](directions/rearrangement/PAPERS.md) | 10 | 48 项运行记录；完整复现 0 篇 |
 | [成像、光镊生成与读出](directions/imaging-readout/PAPERS.md) | 7 | 36 项运行记录；完整复现 0 篇 |
-| [实验控制与自动优化](directions/control/PAPERS.md) | 28 | 119 项运行记录；完整复现 1 篇 |
-| [纠错与神经解码](directions/qec/PAPERS.md) | 17 | 90 项运行记录；完整复现 2 篇 |
+| [实验控制与自动优化](directions/control/PAPERS.md) | 28 | 120 项运行记录；完整复现 1 篇 |
+| [纠错与神经解码](directions/qec/PAPERS.md) | 17 | 92 项运行记录；完整复现 2 篇 |
 | [编译与调度](directions/compilation/PAPERS.md) | 2 | 7 项运行记录；完整复现 0 篇 |
 
 状态分布：
@@ -326,3 +326,7 @@
 - [Sivak 等图 5c 的解码次数](directions/qec/results/sivak-allocation-20261215/metrics.json)：式（8）的变化为 −2.64%，原图 −5.54%。当前解码测量的一阶标准误约 6.09 个百分点，固定总数重分配且每处预期至少 25 次失败时约 4.78 个百分点。 限制：分配仅为估算，未增加训练或解码，未确定变化方向。
 - [Birnbaum 等补充图 2 的双偏振频谱](directions/control/results/birnbaum-signs-20261215/metrics.json)：按式（3），红线透射 88/88、关联 0/101，黑线透射 3/166、关联 30/121。另三组频移符号都不能使四条曲线同时吻合。 限制：变号仅作诊断，未确定作者计算中的偏差来源。
 - [快速原子组装图 3 的搬运下界](directions/rearrangement/results/fast-imports-20261215/metrics.json)：80% 独立装载时平均距离的期望下界为 3.467 格，图 3 的 Hungarian 和 GNN 分别为 0.5112、0.5120。 限制：此结论依赖距离单位和目标几何，不能直接归因于算法。
+- [Peters 等新版冷却反馈仿真](directions/control/results/peters-update-20261215/metrics.json)：散粒噪声和四倍更新预算的 25,000 回合与作者归档一致。新版图 4c 的 12 条摩擦曲线有 10 条逐点吻合。 限制：大网络的两条摩擦曲线仍有偏差，旧版从头训练的三处超差未消除。
+- [Lin 等图 3 的训练损失对照](directions/rearrangement/results/lin-complex-20261215/metrics.json)：小网格五组训练的平均相位误差从 0.329 降至 0.172 rad，振幅相对误差从 0.098 增至 0.118。 限制：第三方损失属于扩展，原文规模和训练配置尚未对齐。
+- [Deutsch 等的单轮提纯公式](directions/qec/results/dejmps-netqasm-20261215/metrics.json)：第三方 600 次试验中，六档条件保真度与公式的最大绝对差为 4.48×10⁻⁶。 限制：单轮记录未给出多轮效率比较的停止条件。
+- [AlphaQubit 第三方终轮标签](directions/qec/results/alpha-trajectory-20261215/metrics.json)：简化 d=3 电路的 36,864 条终轮标签与同一测量记录逐条吻合。 限制：该结论只适用于所测版本的终轮，未覆盖原论文训练。

@@ -1,0 +1,26 @@
+{
+  "experiment": {
+    "id": "qec-alpha-trajectory",
+    "direction": "qec",
+    "script": "scripts/alpha_trajectory.py"
+  },
+  "status": "passed",
+  "exit_code": 0,
+  "paper_reproduced": false,
+  "scope": "对照简化电路同种子和异种子采样，核对终轮逻辑标签及探测事件。",
+  "command": [
+    "python",
+    "scripts/alpha_trajectory.py",
+    "--outdir",
+    "replay/alpha-trajectory"
+  ],
+  "summary": "简化 d=3 电路的 36,864 条终轮标签与同一测量记录逐条吻合。",
+  "limitations": "该结论只适用于所测版本的终轮，未覆盖原论文训练。",
+  "sha256": {
+    "results/alpha-trajectory-20261215/comparison.csv": "bb3c11b92c66dd0adf5173dc385a7a7a9d430ff375323a64a8a17803e4fecf77",
+    "results/alpha-trajectory-20261215/metrics.json": "a8b28ae179ed8bfc1cf8520edc2d3b70d5ee2d510756f2ac08ec85cff5516aba",
+    "results/alpha-trajectory-20261215/protocol.md": "dc70dc03454365a3395685551982ae0f08bbaeed13c66acd382784bd2b39f9dd",
+    "scripts/alpha_trajectory.py": "bd1db89faed09706683370791fff430f20eee49c8d6c27f57e52e020dc4dac2d",
+    "tests/test_alpha_trajectory.py": "d12a6f5f4a05aa82ca9b30b4ae4eec834ec41aa7cebe9ecdfaf89dec52325fa0"
+  }
+}
