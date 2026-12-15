@@ -1,6 +1,6 @@
 # 逐篇实现清单
 
-共 64 篇，364 项运行记录（含本地模拟与分析）；完整复现 4 篇。
+共 64 篇，371 项运行记录（含本地模拟与分析）；完整复现 4 篇。
 
 查跨方向的论文、方法和原文，可打开 [AI × 量子计算逐篇书目](docs/AI_QUANTUM_PAPERS.md)。本表按实现登记统计。
 
@@ -12,8 +12,8 @@
 | --- | ---: | --- |
 | [原子重排](directions/rearrangement/PAPERS.md) | 10 | 59 项运行记录；完整复现 0 篇 |
 | [成像、光镊生成与读出](directions/imaging-readout/PAPERS.md) | 7 | 39 项运行记录；完整复现 0 篇 |
-| [实验控制与自动优化](directions/control/PAPERS.md) | 28 | 143 项运行记录；完整复现 1 篇 |
-| [纠错与神经解码](directions/qec/PAPERS.md) | 17 | 116 项运行记录；完整复现 3 篇 |
+| [实验控制与自动优化](directions/control/PAPERS.md) | 28 | 144 项运行记录；完整复现 1 篇 |
+| [纠错与神经解码](directions/qec/PAPERS.md) | 17 | 122 项运行记录；完整复现 3 篇 |
 | [编译与调度](directions/compilation/PAPERS.md) | 2 | 7 项运行记录；完整复现 0 篇 |
 
 状态分布：
@@ -391,3 +391,10 @@
 - [Zhang 图 19 的共同参数](directions/control/results/zhang-coupled-20261215/metrics.json)：在原光学参数与读图容差下，60 mW 的方块和三角要求的有效效率相差至少 0.005310。 限制：图 10 的输入误差和非单位增益未纳入。
 - [Lahiri 表 I 的逻辑位串](directions/qec/results/lahiri-incidence-20261215/metrics.json)：144 个物理置换给出 36 个不同读数，最近的仍差 3 位。 限制：作者有序逻辑基未取得，结论不涵盖只保持行空间的变换。
 - [Yan 表 1 的目标阵列几何](directions/rearrangement/results/mmh-center-20261215/metrics.json)：原布局全部 60 例与归档相同。半格平移及等宽展开都未能同时吻合论文的距离和步数。 限制：作者目标坐标和初态分布不明，结果只覆盖 MMH 第一阶段。
+- [Zen 图 10 的八种布局](directions/qec/results/zen-layouts-20261215/metrics.json)：8 种布局的双比特门数与报警位数全部吻合。22 份电路共注入 6,723 个单故障，按 CSS 判据漏报的有害故障为 0。 限制：只验证给定电路，未复跑全部布局搜索。
+- [Peters 图 7 的学习曲线](directions/control/results/peters-training-20261215/metrics.json)：106 点全部达标。按最后一箱计算，达到最终奖励九成需要 2,650 回合，比正文多 400 回合。 限制：取末十箱平均得到正文的 2,250 回合，作者未明示窗口。
+- [BDSW 图 18 的五对纠错](directions/qec/results/bdsw-recovery-20261215/metrics.json)：图 18 纠正全部 16 种无错和单错输入，代入式 (77)–(78) 只纠正 14 种。 限制：码字换列不影响纠错能力，原文的标签差异仍在。
+- [Hu 等表 1 的解码错误率](directions/qec/results/graphqec-statistics-20261215/metrics.json)：按原计数复算，19 项中心值均吻合。独立仿真在 p=0.005 得到 0.007097，原表为 0.00665。 限制：新版数据包尚未取得，旧版基线仍超差。
+- [MEK 第 IV 节的分块蒸馏](directions/qec/results/mek-blocks-20261215/metrics.json)：成本比为 9.39342，原文为 9.4。相关性不等式在整个 [0, 1/2] 上成立。 限制：有限批次分析不改变表 I 三行超差。
+- [Lahiri 表 I 的物理位编号](directions/qec/results/lahiri-rowspace-20261215/metrics.json)：已证明 144 个置换覆盖所有保持两类行空间的重编号，最近的读数仍差 3 位。 限制：固定逻辑基下无法命中，作者所用有序逻辑基未知。
+- [Yan 附录 D.4 的增量推理](directions/qec/results/yan-incremental-20261215/metrics.json)：资源总量一致。267 周期在 350 MHz 下耗时 0.762857 μs，比表 16 低 0.007143 μs。 限制：没有共同频率能解释全部时间。尚缺作者 HLS 实现。

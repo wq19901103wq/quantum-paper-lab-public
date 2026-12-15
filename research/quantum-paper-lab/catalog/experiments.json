@@ -1958,6 +1958,55 @@
       "environment": "../control/.deps/bk98",
       "script": "scripts/mmh_center.py",
       "scope": "在 60 个已有初态上比较三种布局的 MMH 最长距离与步数。"
+    },
+    {
+      "id": "qec-zen-layouts",
+      "direction": "qec",
+      "environment": ".deps/loss-env",
+      "script": "scripts/zen_layouts.py",
+      "scope": "按作者电路和附录逐门模拟 Steane 逻辑零态，核对布局、门数和单故障。"
+    },
+    {
+      "id": "control-peters-training",
+      "direction": "control",
+      "environment": ".deps/bk98",
+      "script": "scripts/peters_training.py",
+      "scope": "对照作者仿真日志和论文图 7 的 106 个仿真点及标准误。"
+    },
+    {
+      "id": "qec-bdsw-recovery",
+      "direction": "qec",
+      "environment": ".deps/loss-env",
+      "script": "scripts/bdsw_recovery.py",
+      "scope": "按表 3 的固定恢复操作，穷举 1,024 个输入并计算逻辑通道。"
+    },
+    {
+      "id": "qec-graphqec-statistics",
+      "direction": "qec",
+      "environment": ".deps/loss-env",
+      "script": "scripts/graphqec_statistics.py",
+      "scope": "按 v2 重算 19 个仿真项，再用新版作者函数对照 14 点的 BP+OSD 结果。"
+    },
+    {
+      "id": "qec-mek-blocks",
+      "direction": "qec",
+      "environment": ".deps/loss-env",
+      "script": "scripts/mek_blocks.py",
+      "scope": "按输出位置分块，计算有限输入的期望产量和原文的渐近成本。"
+    },
+    {
+      "id": "qec-lahiri-rowspace",
+      "direction": "qec",
+      "environment": ".deps/loss-env",
+      "script": "scripts/lahiri_rowspace.py",
+      "scope": "扩大到所有保持两类校验行空间的物理置换，检验逻辑读数。"
+    },
+    {
+      "id": "qec-yan-incremental",
+      "direction": "qec",
+      "environment": ".deps/loss-env",
+      "script": "scripts/yan_incremental.py",
+      "scope": "按表 14–16 重算资源、逐段时长和共同频率范围。"
     }
   ]
 }

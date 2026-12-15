@@ -3804,6 +3804,76 @@
       "metrics_path": "directions/rearrangement/results/mmh-center-20261215/metrics.json",
       "run_path": "directions/rearrangement/results/mmh-center-20261215/run.json",
       "paper_reproduced": false
+    },
+    {
+      "id": "qec-zen-layouts",
+      "direction": "qec",
+      "title": "Zen 图 10 的八种布局",
+      "summary": "8 种布局的双比特门数与报警位数全部吻合。22 份电路共注入 6,723 个单故障，按 CSS 判据漏报的有害故障为 0。",
+      "limitations": "只验证给定电路，未复跑全部布局搜索。",
+      "metrics_path": "directions/qec/results/zen-layouts-20261215/metrics.json",
+      "run_path": "directions/qec/results/zen-layouts-20261215/run.json",
+      "paper_reproduced": false
+    },
+    {
+      "id": "control-peters-training",
+      "direction": "control",
+      "title": "Peters 图 7 的学习曲线",
+      "summary": "106 点全部达标。按最后一箱计算，达到最终奖励九成需要 2,650 回合，比正文多 400 回合。",
+      "limitations": "取末十箱平均得到正文的 2,250 回合，作者未明示窗口。",
+      "metrics_path": "directions/control/results/peters-training-20261215/metrics.json",
+      "run_path": "directions/control/results/peters-training-20261215/run.json",
+      "paper_reproduced": false
+    },
+    {
+      "id": "qec-bdsw-recovery",
+      "direction": "qec",
+      "title": "BDSW 图 18 的五对纠错",
+      "summary": "图 18 纠正全部 16 种无错和单错输入，代入式 (77)–(78) 只纠正 14 种。",
+      "limitations": "码字换列不影响纠错能力，原文的标签差异仍在。",
+      "metrics_path": "directions/qec/results/bdsw-recovery-20261215/metrics.json",
+      "run_path": "directions/qec/results/bdsw-recovery-20261215/run.json",
+      "paper_reproduced": false
+    },
+    {
+      "id": "qec-graphqec-statistics",
+      "direction": "qec",
+      "title": "Hu 等表 1 的解码错误率",
+      "summary": "按原计数复算，19 项中心值均吻合。独立仿真在 p=0.005 得到 0.007097，原表为 0.00665。",
+      "limitations": "新版数据包尚未取得，旧版基线仍超差。",
+      "metrics_path": "directions/qec/results/graphqec-statistics-20261215/metrics.json",
+      "run_path": "directions/qec/results/graphqec-statistics-20261215/run.json",
+      "paper_reproduced": false
+    },
+    {
+      "id": "qec-mek-blocks",
+      "direction": "qec",
+      "title": "MEK 第 IV 节的分块蒸馏",
+      "summary": "成本比为 9.39342，原文为 9.4。相关性不等式在整个 [0, 1/2] 上成立。",
+      "limitations": "有限批次分析不改变表 I 三行超差。",
+      "metrics_path": "directions/qec/results/mek-blocks-20261215/metrics.json",
+      "run_path": "directions/qec/results/mek-blocks-20261215/run.json",
+      "paper_reproduced": false
+    },
+    {
+      "id": "qec-lahiri-rowspace",
+      "direction": "qec",
+      "title": "Lahiri 表 I 的物理位编号",
+      "summary": "已证明 144 个置换覆盖所有保持两类行空间的重编号，最近的读数仍差 3 位。",
+      "limitations": "固定逻辑基下无法命中，作者所用有序逻辑基未知。",
+      "metrics_path": "directions/qec/results/lahiri-rowspace-20261215/metrics.json",
+      "run_path": "directions/qec/results/lahiri-rowspace-20261215/run.json",
+      "paper_reproduced": false
+    },
+    {
+      "id": "qec-yan-incremental",
+      "direction": "qec",
+      "title": "Yan 附录 D.4 的增量推理",
+      "summary": "资源总量一致。267 周期在 350 MHz 下耗时 0.762857 μs，比表 16 低 0.007143 μs。",
+      "limitations": "没有共同频率能解释全部时间。尚缺作者 HLS 实现。",
+      "metrics_path": "directions/qec/results/yan-incremental-20261215/metrics.json",
+      "run_path": "directions/qec/results/yan-incremental-20261215/run.json",
+      "paper_reproduced": false
     }
   ]
 }

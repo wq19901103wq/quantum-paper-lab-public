@@ -1,0 +1,46 @@
+{
+  "experiment": {
+    "id": "qec-yan-incremental",
+    "direction": "qec",
+    "script": "scripts/yan_incremental.py"
+  },
+  "status": "passed",
+  "result_kind": "timing_analysis",
+  "status_scope": "execution",
+  "exit_code": 0,
+  "paper_reproduced": false,
+  "scope": "按表 14–16 重算资源、逐段时长和共同频率范围。",
+  "command": [
+    "python3.11",
+    "-B",
+    "scripts/yan_incremental.py",
+    "--output",
+    "replay/yan-incremental/metrics.json"
+  ],
+  "test_command": [
+    "python3.11",
+    "-B",
+    "-m",
+    "unittest",
+    "discover",
+    "-s",
+    "tests",
+    "-p",
+    "test_yan_incremental.py"
+  ],
+  "summary": "资源总量一致。267 周期在 350 MHz 下耗时 0.762857 μs，比表 16 低 0.007143 μs。",
+  "limitations": "没有共同频率能解释全部时间。尚缺作者 HLS 实现。",
+  "sha256": {
+    "results/yan-incremental-20261215/comparison.csv": "19110183ba625842fecbdf98442da5ca8094e347626c90385f2ef162ab1f0101",
+    "results/yan-incremental-20261215/metrics.json": "7878784f727961495d4daeeeb57c23d21348d2cd5bd6eaf2540c937f6088e7b7",
+    "results/yan-incremental-20261215/protocol.md": "d8b2c45c326bd32526f9e43dfbdeaeb1c6ef615227cdf648de024f86910b0833",
+    "scripts/yan_incremental.py": "6093043924a7621f2caa0fe610da6d32a7bf3c4d45e6d033c3a03b6af84764f0",
+    "tests/test_yan_incremental.py": "bb669347ca349fe72c81f7f39079f0a5b77e6e62201e3020def3c2b4743cea3f"
+  },
+  "environment": {
+    "python": "3.11.15",
+    "packages": {}
+  },
+  "paper_id": "arxiv:2605.12046",
+  "script_sha256": "6093043924a7621f2caa0fe610da6d32a7bf3c4d45e6d033c3a03b6af84764f0"
+}

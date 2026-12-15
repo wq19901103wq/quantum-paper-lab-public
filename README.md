@@ -14,7 +14,7 @@
 
 五个方向共登记 [64 篇论文](research/quantum-paper-lab/PAPERS.md)，**31 篇有仿真复现成果，其中 4 篇整篇达标、27 篇部分复现**。整篇达标要求模型、方法、基线、训练预算和结果选取规则与原文一致。部分复现按论文去重，下表的 26 篇加上单列的 [Sivak 等的图 5c](#图-5c-的规模效应)，每篇只算一次。公开实验数据的离线重算另列。
 
-按运行进度统计，58 篇已有运行记录，包含整篇达标的 4 篇、运行了参考实现的 33 篇、跑通部分作者工程的 16 篇和跑通配套基线的 5 篇。其余 4 篇还缺实现条件，2 篇是背景或综述。可查阅 [364 条运行记录](research/quantum-paper-lab/catalog/runs.json)、[复算示例](research/quantum-paper-lab/docs/REPRODUCTION_DIAGNOSIS.md)和[外部依赖说明](SYNC_SCOPE.md)。
+按运行进度统计，58 篇已有运行记录，包含整篇达标的 4 篇、运行了参考实现的 33 篇、跑通部分作者工程的 16 篇和跑通配套基线的 5 篇。其余 4 篇还缺实现条件，2 篇是背景或综述。可查阅 [371 条运行记录](research/quantum-paper-lab/catalog/runs.json)、[复算示例](research/quantum-paper-lab/docs/REPRODUCTION_DIAGNOSIS.md)和[外部依赖说明](SYNC_SCOPE.md)。
 
 ### 整篇仿真达标
 
@@ -74,6 +74,20 @@
 - **[144 比特 gross 码](research/quantum-paper-lab/directions/qec/LAHIRI_GROSS_COMPARISON.md)** 按附录给出的物理态制备，电路深度为 15，共 828 个双比特门。一至六阶均未出现未报警且超过纠错容限的故障。作者的逻辑位编号仍待确认。
 
 </details>
+
+### 从原始电路、训练日志和解码计数复核论文
+
+[公开实现的查找方法](research/quantum-paper-lab/docs/RESEARCH_PRACTICE.md#网上找到的实现怎样判断能不能用) · [七篇论文的发现与修正](research/quantum-paper-lab/docs/REPRODUCTION_DIAGNOSIS.md#怎样从公开程序复核原图和统计量)
+
+| 论文与报告 | 原文对照 | 范围与限制 |
+| --- | --- | --- |
+| [Zen 图 10 的八种布局](research/quantum-paper-lab/directions/qec/ZEN_LAYOUTS_COMPARISON.md) | 8 种布局的双比特门数与报警位数全部吻合。22 份电路共注入 6,723 个单故障，按 CSS 判据漏报的有害故障为 0。 | 只验证给定电路，未复跑全部布局搜索。 |
+| [Peters 图 7 的学习曲线](research/quantum-paper-lab/directions/control/PETERS_TRAINING_COMPARISON.md) | 106 点全部达标。按最后一箱计算，达到最终奖励九成需要 2,650 回合，比正文多 400 回合。 | 取末十箱平均得到正文的 2,250 回合，作者未明示窗口。 |
+| [BDSW 图 18 的五对纠错](research/quantum-paper-lab/directions/qec/BDSW_RECOVERY_COMPARISON.md) | 图 18 纠正全部 16 种无错和单错输入，代入式 (77)–(78) 只纠正 14 种。 | 码字换列不影响纠错能力，原文的标签差异仍在。 |
+| [Hu 等表 1 的解码错误率](research/quantum-paper-lab/directions/qec/GRAPHQEC_STATISTICS_COMPARISON.md) | 按原计数复算，19 项中心值均吻合。独立仿真在 p=0.005 得到 0.007097，原表为 0.00665。 | 新版数据包尚未取得，旧版基线仍超差。 |
+| [MEK 第 IV 节的分块蒸馏](research/quantum-paper-lab/directions/qec/MEK_BLOCKS_COMPARISON.md) | 成本比为 9.39342，原文为 9.4。相关性不等式在整个 [0, 1/2] 上成立。 | 有限批次分析不改变表 I 三行超差。 |
+| [Lahiri 表 I 的物理位编号](research/quantum-paper-lab/directions/qec/LAHIRI_ROWSPACE_COMPARISON.md) | 已证明 144 个置换覆盖所有保持两类行空间的重编号，最近的读数仍差 3 位。 | 固定逻辑基下无法命中，作者所用有序逻辑基未知。 |
+| [Yan 附录 D.4 的增量推理](research/quantum-paper-lab/directions/qec/YAN_INCREMENTAL_COMPARISON.md) | 资源总量一致。267 周期在 350 MHz 下耗时 0.762857 μs，比表 16 低 0.007143 μs。 | 没有共同频率能解释全部时间。尚缺作者 HLS 实现。 |
 
 ### 七篇论文的新结果与差距
 

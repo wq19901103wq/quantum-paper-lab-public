@@ -1,0 +1,651 @@
+{
+  "identity": "published_table_recalculation_plus_local_timing",
+  "source": "https://raw.githubusercontent.com/mlresearch/v306/main/assets/yan26g/yan26g.pdf#page=27",
+  "clock_MHz": 350,
+  "conditions": {
+    "distance": 9,
+    "network": "TCN Large",
+    "quantization": "W4A4 QAT",
+    "global_unstructured_magnitude_pruning": "80%",
+    "tool": "Vitis HLS 2025.2",
+    "device": "VP1902"
+  },
+  "table14_columns": [
+    "layer",
+    "LUT",
+    "FF",
+    "DSP",
+    "BRAM",
+    "full_latency_min_cc",
+    "full_latency_max_cc",
+    "II"
+  ],
+  "table14_layers": [
+    [
+      "ResBlock",
+      286406,
+      205355,
+      128,
+      0,
+      106,
+      110,
+      1
+    ],
+    [
+      "Conv2D-1",
+      272507,
+      185414,
+      128,
+      0,
+      105,
+      107,
+      1
+    ],
+    [
+      "Conv2D-2",
+      550879,
+      383449,
+      256,
+      0,
+      105,
+      109,
+      1
+    ],
+    [
+      "Conv2D-3",
+      1123717,
+      839443,
+      256,
+      0,
+      116,
+      121,
+      1
+    ],
+    [
+      "Conv1D-1",
+      443451,
+      227267,
+      0,
+      0,
+      739,
+      741,
+      1
+    ],
+    [
+      "Conv1D-2",
+      451141,
+      242764,
+      0,
+      0,
+      739,
+      742,
+      1
+    ],
+    [
+      "Embedding",
+      1126,
+      297,
+      0,
+      64,
+      724,
+      724,
+      1
+    ],
+    [
+      "Readout",
+      582310,
+      312644,
+      640,
+      0,
+      90,
+      90,
+      null
+    ]
+  ],
+  "table14_printed_totals": [
+    3711537,
+    2396633,
+    1408,
+    64
+  ],
+  "comparisons": [
+    {
+      "name": "table14_sum_LUT",
+      "unit": "count",
+      "original": 3711537.0,
+      "computed": 3711537.0,
+      "difference": 0.0,
+      "difference_exact": "0",
+      "tolerance": 0.0,
+      "relation": "equal",
+      "within_tolerance": true
+    },
+    {
+      "name": "table14_sum_FF",
+      "unit": "count",
+      "original": 2396633.0,
+      "computed": 2396633.0,
+      "difference": 0.0,
+      "difference_exact": "0",
+      "tolerance": 0.0,
+      "relation": "equal",
+      "within_tolerance": true
+    },
+    {
+      "name": "table14_sum_DSP",
+      "unit": "count",
+      "original": 1408.0,
+      "computed": 1408.0,
+      "difference": 0.0,
+      "difference_exact": "0",
+      "tolerance": 0.0,
+      "relation": "equal",
+      "within_tolerance": true
+    },
+    {
+      "name": "table14_sum_BRAM",
+      "unit": "count",
+      "original": 64.0,
+      "computed": 64.0,
+      "difference": 0.0,
+      "difference_exact": "0",
+      "tolerance": 0.0,
+      "relation": "equal",
+      "within_tolerance": true
+    },
+    {
+      "name": "table15_LUT",
+      "unit": "percent",
+      "original": 43.9,
+      "computed": 43.87159574468085,
+      "difference": -0.028404255319148936,
+      "difference_exact": "-267/9400",
+      "tolerance": 0.05,
+      "relation": "equal",
+      "within_tolerance": true
+    },
+    {
+      "name": "table15_FF",
+      "unit": "percent",
+      "original": 14.2,
+      "computed": 14.164497635933806,
+      "difference": -0.03550236406619385,
+      "difference_exact": "-6007/169200",
+      "tolerance": 0.05,
+      "relation": "equal",
+      "within_tolerance": true
+    },
+    {
+      "name": "table15_DSP58",
+      "unit": "percent",
+      "original": 20.5,
+      "computed": 20.512820512820515,
+      "difference": 0.01282051282051282,
+      "difference_exact": "1/78",
+      "tolerance": 0.05,
+      "relation": "equal",
+      "within_tolerance": true
+    },
+    {
+      "name": "table15_BRAM_capacity",
+      "unit": "Mb",
+      "original": 1.15,
+      "computed": 1.152,
+      "difference": 0.002,
+      "difference_exact": "1/500",
+      "tolerance": 0.005,
+      "relation": "equal",
+      "within_tolerance": true
+    },
+    {
+      "name": "table15_BRAM_utilization_bound",
+      "unit": "percent",
+      "original": 1.0,
+      "computed": 0.4820083682008368,
+      "difference": -0.5179916317991632,
+      "difference_exact": "-619/1195",
+      "tolerance": 0.0,
+      "relation": "less_than",
+      "within_tolerance": true
+    },
+    {
+      "name": "table16_cycle_sum",
+      "unit": "CC",
+      "original": 267.0,
+      "computed": 267.0,
+      "difference": 0.0,
+      "difference_exact": "0",
+      "tolerance": 0.0,
+      "relation": "equal",
+      "within_tolerance": true
+    },
+    {
+      "name": "body_minus_table16",
+      "unit": "CC",
+      "original": 271.0,
+      "computed": 267.0,
+      "difference": -4.0,
+      "difference_exact": "-4",
+      "tolerance": 0.0,
+      "relation": "equal",
+      "within_tolerance": false
+    },
+    {
+      "name": "time_encoder",
+      "unit": "us",
+      "original": 0.55,
+      "computed": 0.5514285714285714,
+      "difference": 0.0014285714285714286,
+      "difference_exact": "1/700",
+      "tolerance": 0.005,
+      "relation": "equal",
+      "within_tolerance": true
+    },
+    {
+      "name": "time_temporal",
+      "unit": "us",
+      "original": 0.08,
+      "computed": 0.08,
+      "difference": 0.0,
+      "difference_exact": "0",
+      "tolerance": 0.005,
+      "relation": "equal",
+      "within_tolerance": true
+    },
+    {
+      "name": "time_readout",
+      "unit": "us",
+      "original": 0.14,
+      "computed": 0.13142857142857142,
+      "difference": -0.008571428571428572,
+      "difference_exact": "-3/350",
+      "tolerance": 0.005,
+      "relation": "equal",
+      "within_tolerance": false
+    },
+    {
+      "name": "time_incremental_total",
+      "unit": "us",
+      "original": 0.77,
+      "computed": 0.7628571428571429,
+      "difference": -0.007142857142857143,
+      "difference_exact": "-1/140",
+      "tolerance": 0.005,
+      "relation": "equal",
+      "within_tolerance": false
+    },
+    {
+      "name": "time_body_4_3",
+      "unit": "us",
+      "original": 0.77,
+      "computed": 0.7742857142857142,
+      "difference": 0.004285714285714286,
+      "difference_exact": "3/700",
+      "tolerance": 0.005,
+      "relation": "equal",
+      "within_tolerance": true
+    }
+  ],
+  "frequency_table16": {
+    "intervals_MHz": [
+      {
+        "name": "encoder",
+        "lower_exact": "38600/111",
+        "upper_exact": "38600/109",
+        "lower": 347.7477477477477,
+        "upper": 354.1284403669725
+      },
+      {
+        "name": "temporal",
+        "lower_exact": "5600/17",
+        "upper_exact": "1120/3",
+        "lower": 329.4117647058824,
+        "upper": 373.3333333333333
+      },
+      {
+        "name": "readout",
+        "lower_exact": "9200/29",
+        "upper_exact": "9200/27",
+        "lower": 317.2413793103448,
+        "upper": 340.74074074074076
+      },
+      {
+        "name": "incremental_total",
+        "lower_exact": "10680/31",
+        "upper_exact": "17800/51",
+        "lower": 344.51612903225805,
+        "upper": 349.01960784313724
+      }
+    ],
+    "intersection_lower_exact": "38600/111",
+    "intersection_upper_exact": "9200/27",
+    "nonempty": false,
+    "lower_binding": [
+      "encoder"
+    ],
+    "upper_binding": [
+      "readout"
+    ],
+    "endpoint_rule": "closed conservative half printed unit"
+  },
+  "frequency_all_including_body": {
+    "intervals_MHz": [
+      {
+        "name": "encoder",
+        "lower_exact": "38600/111",
+        "upper_exact": "38600/109",
+        "lower": 347.7477477477477,
+        "upper": 354.1284403669725
+      },
+      {
+        "name": "temporal",
+        "lower_exact": "5600/17",
+        "upper_exact": "1120/3",
+        "lower": 329.4117647058824,
+        "upper": 373.3333333333333
+      },
+      {
+        "name": "readout",
+        "lower_exact": "9200/29",
+        "upper_exact": "9200/27",
+        "lower": 317.2413793103448,
+        "upper": 340.74074074074076
+      },
+      {
+        "name": "incremental_total",
+        "lower_exact": "10680/31",
+        "upper_exact": "17800/51",
+        "lower": 344.51612903225805,
+        "upper": 349.01960784313724
+      },
+      {
+        "name": "body_4_3",
+        "lower_exact": "10840/31",
+        "upper_exact": "54200/153",
+        "lower": 349.6774193548387,
+        "upper": 354.2483660130719
+      }
+    ],
+    "intersection_lower_exact": "10840/31",
+    "intersection_upper_exact": "9200/27",
+    "nonempty": false,
+    "lower_binding": [
+      "body_4_3"
+    ],
+    "upper_binding": [
+      "readout"
+    ],
+    "endpoint_rule": "closed conservative half printed unit"
+  },
+  "simulation": {
+    "identity": "local_serial_timing_only_not_HLS_or_numeric_inference",
+    "clock_MHz": 350,
+    "frames": [
+      {
+        "frame": 0,
+        "start_cc": 0,
+        "end_cc": 267,
+        "latency_cc": 267,
+        "stages": [
+          {
+            "module": "encoder",
+            "start_cc": 0,
+            "end_cc": 193,
+            "latency_cc": 193,
+            "start_us": 0.0,
+            "end_us": 0.5514285714285714
+          },
+          {
+            "module": "temporal",
+            "start_cc": 193,
+            "end_cc": 221,
+            "latency_cc": 28,
+            "start_us": 0.5514285714285714,
+            "end_us": 0.6314285714285715
+          },
+          {
+            "module": "readout",
+            "start_cc": 221,
+            "end_cc": 267,
+            "latency_cc": 46,
+            "start_us": 0.6314285714285715,
+            "end_us": 0.7628571428571429
+          }
+        ]
+      },
+      {
+        "frame": 1,
+        "start_cc": 267,
+        "end_cc": 534,
+        "latency_cc": 267,
+        "stages": [
+          {
+            "module": "encoder",
+            "start_cc": 267,
+            "end_cc": 460,
+            "latency_cc": 193,
+            "start_us": 0.7628571428571429,
+            "end_us": 1.3142857142857143
+          },
+          {
+            "module": "temporal",
+            "start_cc": 460,
+            "end_cc": 488,
+            "latency_cc": 28,
+            "start_us": 1.3142857142857143,
+            "end_us": 1.3942857142857144
+          },
+          {
+            "module": "readout",
+            "start_cc": 488,
+            "end_cc": 534,
+            "latency_cc": 46,
+            "start_us": 1.3942857142857144,
+            "end_us": 1.5257142857142858
+          }
+        ]
+      },
+      {
+        "frame": 2,
+        "start_cc": 534,
+        "end_cc": 801,
+        "latency_cc": 267,
+        "stages": [
+          {
+            "module": "encoder",
+            "start_cc": 534,
+            "end_cc": 727,
+            "latency_cc": 193,
+            "start_us": 1.5257142857142858,
+            "end_us": 2.077142857142857
+          },
+          {
+            "module": "temporal",
+            "start_cc": 727,
+            "end_cc": 755,
+            "latency_cc": 28,
+            "start_us": 2.077142857142857,
+            "end_us": 2.157142857142857
+          },
+          {
+            "module": "readout",
+            "start_cc": 755,
+            "end_cc": 801,
+            "latency_cc": 46,
+            "start_us": 2.157142857142857,
+            "end_us": 2.2885714285714287
+          }
+        ]
+      },
+      {
+        "frame": 3,
+        "start_cc": 801,
+        "end_cc": 1068,
+        "latency_cc": 267,
+        "stages": [
+          {
+            "module": "encoder",
+            "start_cc": 801,
+            "end_cc": 994,
+            "latency_cc": 193,
+            "start_us": 2.2885714285714287,
+            "end_us": 2.84
+          },
+          {
+            "module": "temporal",
+            "start_cc": 994,
+            "end_cc": 1022,
+            "latency_cc": 28,
+            "start_us": 2.84,
+            "end_us": 2.92
+          },
+          {
+            "module": "readout",
+            "start_cc": 1022,
+            "end_cc": 1068,
+            "latency_cc": 46,
+            "start_us": 2.92,
+            "end_us": 3.0514285714285716
+          }
+        ]
+      },
+      {
+        "frame": 4,
+        "start_cc": 1068,
+        "end_cc": 1335,
+        "latency_cc": 267,
+        "stages": [
+          {
+            "module": "encoder",
+            "start_cc": 1068,
+            "end_cc": 1261,
+            "latency_cc": 193,
+            "start_us": 3.0514285714285716,
+            "end_us": 3.6028571428571428
+          },
+          {
+            "module": "temporal",
+            "start_cc": 1261,
+            "end_cc": 1289,
+            "latency_cc": 28,
+            "start_us": 3.6028571428571428,
+            "end_us": 3.682857142857143
+          },
+          {
+            "module": "readout",
+            "start_cc": 1289,
+            "end_cc": 1335,
+            "latency_cc": 46,
+            "start_us": 3.682857142857143,
+            "end_us": 3.8142857142857145
+          }
+        ]
+      },
+      {
+        "frame": 5,
+        "start_cc": 1335,
+        "end_cc": 1602,
+        "latency_cc": 267,
+        "stages": [
+          {
+            "module": "encoder",
+            "start_cc": 1335,
+            "end_cc": 1528,
+            "latency_cc": 193,
+            "start_us": 3.8142857142857145,
+            "end_us": 4.365714285714286
+          },
+          {
+            "module": "temporal",
+            "start_cc": 1528,
+            "end_cc": 1556,
+            "latency_cc": 28,
+            "start_us": 4.365714285714286,
+            "end_us": 4.445714285714286
+          },
+          {
+            "module": "readout",
+            "start_cc": 1556,
+            "end_cc": 1602,
+            "latency_cc": 46,
+            "start_us": 4.445714285714286,
+            "end_us": 4.577142857142857
+          }
+        ]
+      },
+      {
+        "frame": 6,
+        "start_cc": 1602,
+        "end_cc": 1869,
+        "latency_cc": 267,
+        "stages": [
+          {
+            "module": "encoder",
+            "start_cc": 1602,
+            "end_cc": 1795,
+            "latency_cc": 193,
+            "start_us": 4.577142857142857,
+            "end_us": 5.128571428571429
+          },
+          {
+            "module": "temporal",
+            "start_cc": 1795,
+            "end_cc": 1823,
+            "latency_cc": 28,
+            "start_us": 5.128571428571429,
+            "end_us": 5.208571428571428
+          },
+          {
+            "module": "readout",
+            "start_cc": 1823,
+            "end_cc": 1869,
+            "latency_cc": 46,
+            "start_us": 5.208571428571428,
+            "end_us": 5.34
+          }
+        ]
+      },
+      {
+        "frame": 7,
+        "start_cc": 1869,
+        "end_cc": 2136,
+        "latency_cc": 267,
+        "stages": [
+          {
+            "module": "encoder",
+            "start_cc": 1869,
+            "end_cc": 2062,
+            "latency_cc": 193,
+            "start_us": 5.34,
+            "end_us": 5.8914285714285715
+          },
+          {
+            "module": "temporal",
+            "start_cc": 2062,
+            "end_cc": 2090,
+            "latency_cc": 28,
+            "start_us": 5.8914285714285715,
+            "end_us": 5.9714285714285715
+          },
+          {
+            "module": "readout",
+            "start_cc": 2090,
+            "end_cc": 2136,
+            "latency_cc": 46,
+            "start_us": 5.9714285714285715,
+            "end_us": 6.102857142857143
+          }
+        ]
+      }
+    ],
+    "total_cc": 2136,
+    "total_us": 6.102857142857143,
+    "cross_frame_pipeline_or_cold_start_modelled": false
+  },
+  "limitations": [
+    "No author HLS source, synthesis, trained model or cache configuration.",
+    "Full-layer ranges and II are transcribed, not summed into incremental latency.",
+    "64 BRAM blocks interpreted as 18 decimal Kb each.",
+    "Serial frames are a local scheduling assumption, not published throughput."
+  ]
+}

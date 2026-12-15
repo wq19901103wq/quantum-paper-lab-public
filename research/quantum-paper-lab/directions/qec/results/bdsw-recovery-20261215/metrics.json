@@ -1,0 +1,294 @@
+{
+  "source": "quant-ph/9604024v2 Fig.18 Table3 Eqs.(77)-(78),(89)-(92)",
+  "tolerance": 0,
+  "inputs_per_implementation": 1024,
+  "training_steps": 0,
+  "selection": "fixed table3; no optimization",
+  "polynomial_basis": "sum c[w]*F**(5-w)*((1-F)/3)**w",
+  "channels": {
+    "figure18": {
+      "counts": {
+        "I": [
+          1,
+          15,
+          0,
+          60,
+          135,
+          45
+        ],
+        "X": [
+          0,
+          0,
+          30,
+          70,
+          90,
+          66
+        ],
+        "Z": [
+          0,
+          0,
+          30,
+          70,
+          90,
+          66
+        ],
+        "Y": [
+          0,
+          0,
+          30,
+          70,
+          90,
+          66
+        ]
+      },
+      "polynomial": {
+        "I": {
+          "numerator_ascending_F": [
+            45,
+            180,
+            -630,
+            360,
+            1440,
+            -1152
+          ],
+          "denominator": 243
+        },
+        "X": {
+          "numerator_ascending_F": [
+            66,
+            -60,
+            210,
+            -120,
+            -480,
+            384
+          ],
+          "denominator": 243
+        },
+        "Z": {
+          "numerator_ascending_F": [
+            66,
+            -60,
+            210,
+            -120,
+            -480,
+            384
+          ],
+          "denominator": 243
+        },
+        "Y": {
+          "numerator_ascending_F": [
+            66,
+            -60,
+            210,
+            -120,
+            -480,
+            384
+          ],
+          "denominator": 243
+        }
+      },
+      "own_table_syndromes": 16,
+      "ambiguous_syndromes": 0,
+      "missing_syndromes": 0,
+      "physical_channel": true
+    },
+    "eq77_78": {
+      "counts": {
+        "I": [
+          1,
+          13,
+          4,
+          68,
+          115,
+          55
+        ],
+        "X": [
+          0,
+          2,
+          34,
+          54,
+          102,
+          64
+        ],
+        "Z": [
+          0,
+          0,
+          26,
+          74,
+          94,
+          62
+        ],
+        "Y": [
+          0,
+          0,
+          26,
+          74,
+          94,
+          62
+        ]
+      },
+      "polynomial": {
+        "I": {
+          "numerator_ascending_F": [
+            55,
+            70,
+            -218,
+            -208,
+            1568,
+            -1024
+          ],
+          "denominator": 243
+        },
+        "X": {
+          "numerator_ascending_F": [
+            64,
+            -14,
+            -98,
+            656,
+            -1120,
+            512
+          ],
+          "denominator": 243
+        },
+        "Z": {
+          "numerator_ascending_F": [
+            62,
+            -28,
+            158,
+            -224,
+            -224,
+            256
+          ],
+          "denominator": 243
+        },
+        "Y": {
+          "numerator_ascending_F": [
+            62,
+            -28,
+            158,
+            -224,
+            -224,
+            256
+          ],
+          "denominator": 243
+        }
+      },
+      "own_table_syndromes": 14,
+      "ambiguous_syndromes": 2,
+      "missing_syndromes": 2,
+      "physical_channel": false
+    }
+  },
+  "codewords": {
+    "figure18_stabilizers": [
+      "XZIZX",
+      "IXYYX",
+      "ZIZXX",
+      "IZXXZ"
+    ],
+    "figure18_stabilizer_signs": [
+      1,
+      -1,
+      1,
+      1
+    ],
+    "amplitude_max_difference": "1/4",
+    "swapped_columns_exact": true,
+    "projector_max_difference": "0",
+    "stabilizer_eigenvalues": {
+      "paper": [
+        null,
+        null,
+        null,
+        null
+      ],
+      "figure18": [
+        null,
+        null,
+        null,
+        null
+      ]
+    },
+    "correction": {
+      "paper": {
+        "ordered_pairs": 256,
+        "eq89_max": "0",
+        "eq90_max": "0"
+      },
+      "figure18": {
+        "ordered_pairs": 256,
+        "eq89_max": "0",
+        "eq90_max": "0"
+      },
+      "swapped": {
+        "ordered_pairs": 256,
+        "eq89_max": "0",
+        "eq90_max": "0"
+      }
+    },
+    "full_recovery_success_set_difference": 0,
+    "swapped_full_recovery_counts": [
+      1,
+      15,
+      0,
+      60,
+      135,
+      45
+    ]
+  },
+  "independent": {
+    "generators": [
+      "XZZXI",
+      "IXZZX",
+      "XIXZZ",
+      "ZXIXZ"
+    ],
+    "group_size": 16,
+    "commuting": true,
+    "unique_single_error_syndromes": 16,
+    "counts": {
+      "I": [
+        1,
+        15,
+        0,
+        60,
+        135,
+        45
+      ],
+      "X": [
+        0,
+        0,
+        30,
+        70,
+        90,
+        66
+      ],
+      "Z": [
+        0,
+        0,
+        30,
+        70,
+        90,
+        66
+      ],
+      "Y": [
+        0,
+        0,
+        30,
+        70,
+        90,
+        66
+      ]
+    }
+  },
+  "independent_success_set_difference": 360,
+  "paper_single_error_target": [
+    1,
+    15
+  ],
+  "figure18_single_error_difference": [
+    0,
+    0
+  ],
+  "higher_weight_paper_values": null
+}

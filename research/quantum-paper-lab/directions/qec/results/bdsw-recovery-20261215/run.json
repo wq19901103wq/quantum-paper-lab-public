@@ -1,0 +1,49 @@
+{
+  "experiment": {
+    "id": "qec-bdsw-recovery",
+    "direction": "qec",
+    "script": "scripts/bdsw_recovery.py"
+  },
+  "status": "passed",
+  "result_kind": "exact_channel",
+  "status_scope": "execution",
+  "exit_code": 0,
+  "paper_reproduced": false,
+  "scope": "按表 3 的固定恢复操作，穷举 1,024 个输入并计算逻辑通道。",
+  "command": [
+    "python3.11",
+    "-B",
+    "scripts/bdsw_recovery.py",
+    "--output",
+    "replay/bdsw-recovery/metrics.json"
+  ],
+  "test_command": [
+    "python3.11",
+    "-B",
+    "-m",
+    "unittest",
+    "discover",
+    "-s",
+    "tests",
+    "-p",
+    "test_bdsw_recovery.py"
+  ],
+  "summary": "图 18 纠正全部 16 种无错和单错输入，代入式 (77)–(78) 只纠正 14 种。",
+  "limitations": "码字换列不影响纠错能力，原文的标签差异仍在。",
+  "sha256": {
+    "results/bdsw-five-20261214/reference.csv": "34ad3b2589cf6a612ef9a1055fdb58d7e93efd522053f169689fbbc0ad9bcba9",
+    "results/bdsw-recovery-20261215/comparison.csv": "1a04c43786601a19bed5e8c5e5204a40fae4361d36fa9411b15d0d6ac4a54cb7",
+    "results/bdsw-recovery-20261215/metrics.json": "793b9d54e5389e8c92153b504b43178ad6277ee4d7d4ff8024c26b66b7240ef9",
+    "results/bdsw-recovery-20261215/protocol.md": "2a1f167c90d50a510113edf7b7ede9f406ae25fd8f0b5e38af6448b97d375268",
+    "scripts/bdsw_codewords.py": "fc88f8ae7de9f9113deb9defd3005d744d1aa6a6bbc9e17b8c075b8d51676c01",
+    "scripts/bdsw_five.py": "6e557c83573f5f502c8e167c244a70b0b6f0e4cc31723b5dc84dcc6024072630",
+    "scripts/bdsw_recovery.py": "95cf6e955fada190a32b547ddfadd9b0d6b2aa5878bec25b1a985af575afa416",
+    "tests/test_bdsw_recovery.py": "89e4af81c02ef47ce13b5cf68f07dda12d26e26239c71efc475fd873f6a99e25"
+  },
+  "environment": {
+    "python": "3.11.15",
+    "packages": {}
+  },
+  "paper_id": "arxiv:quant-ph/9604024",
+  "script_sha256": "95cf6e955fada190a32b547ddfadd9b0d6b2aa5878bec25b1a985af575afa416"
+}

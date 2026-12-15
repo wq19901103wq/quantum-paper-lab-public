@@ -1,0 +1,69 @@
+{
+  "experiment": {
+    "id": "qec-graphqec-statistics",
+    "direction": "qec",
+    "script": "scripts/graphqec_statistics.py"
+  },
+  "status": "passed",
+  "result_kind": "archived_simulation_statistics",
+  "status_scope": "execution",
+  "exit_code": 0,
+  "paper_reproduced": false,
+  "scope": "按 v2 重算 19 个仿真项，再用新版作者函数对照 14 点的 BP+OSD 结果。",
+  "command": [
+    "python3.11",
+    "-B",
+    "scripts/graphqec_statistics.py",
+    "--output",
+    "replay/graphqec-statistics/metrics.json"
+  ],
+  "test_command": [
+    "python3.11",
+    "-B",
+    "-m",
+    "unittest",
+    "discover",
+    "-s",
+    "tests",
+    "-p",
+    "test_graphqec_statistics.py"
+  ],
+  "summary": "按原计数复算，19 项中心值均吻合。独立仿真在 p=0.005 得到 0.007097，原表为 0.00665。",
+  "limitations": "新版数据包尚未取得，旧版基线仍超差。",
+  "sha256": {
+    "references/graphqec-table1.csv": "b2caed917ceb109f2de2d7c283041f48968eaa75f8df5935180617bb01c8e89a",
+    "results/graphqec-band-20261215/locked/metrics.json": "d3295afe8531a6bf7978228e21685ad35d55ac8f2ef1122b5509b327545ce9a6",
+    "results/graphqec-locked-20261215/raw/metrics.json": "673ff50911047bbdfe2b10b040c46413cd6f90bcbcb455b763856c6f468d5e92",
+    "results/graphqec-multichunk-20261215/chunks.json": "6f81d89542d8416cb8f8732d176b8696e99b5f71afd999b0340308f62cd8620a",
+    "results/graphqec-multichunk-20261215/metrics.json": "3d329199e51d1e784d200a35725cefe81f90d0a6f5ac440b91a28b51f9e9b448",
+    "results/graphqec-neighbor-20261215/raw/metrics.json": "90387ac9b2f41bd71051a5a90c7fdfb04d00906125ea9da7050a39cd59460930",
+    "results/graphqec-statistics-20261215/comparison.csv": "a1d0e6fda1dde248e03db81e09f6c4a8fa9abd5453fa89ac400662b78d63fb2c",
+    "results/graphqec-statistics-20261215/metrics.json": "a46e51b8999783bab0f2759000055ef4cb2adea96998d90f374e1d4efb77665a",
+    "results/graphqec-statistics-20261215/protocol.md": "90498fc218d5f6d73f82ad8b24f4e0c9a2aba54f66420577f86b64a7438d358f",
+    "results/graphqec-statistics-20261215/table1.csv": "40a9fac3b9d4e0217ac7cd1ada4d26fdf647999e3829c94f19fbe900c28c4d67",
+    "results/graphqec-tail-20261215/raw/metrics.json": "f05566ac21d5e43e03417b7ecf8ff000b6ee93e3d2894ea576bbbb8f531504b1",
+    "scripts/graphqec_statistics.py": "e4e01078a3ebd01280bda3a96927758f20f3370eb271864bfcd2600e34fefc64",
+    "tests/test_graphqec_statistics.py": "1f2eb67e84f9bf9b0824ea1312428500b0eaf97e1bf4b563e08625cc098e7804"
+  },
+  "environment": {
+    "python": "3.11.15",
+    "packages": {
+      "numpy": "1.26.4"
+    }
+  },
+  "paper_id": "arxiv:2502.19971",
+  "source": "https://github.com/Fadelis98/graphqec-paper/tree/121405599013db25a669f3c9b7f48da10484ddff",
+  "author_check": [
+    "python3.11",
+    "-B",
+    "scripts/graphqec_statistics.py",
+    "--output",
+    "replay/graphqec-statistics/metrics.json",
+    "--author-stats",
+    "paper_stats.py"
+  ],
+  "author_script_sha256": "a234b2f6790124537e3271e2c4d9b25a0d15e4fb572b7f19974b88ffce44aa71",
+  "checked": 243,
+  "max_difference": 6.938893903907228e-17,
+  "script_sha256": "e4e01078a3ebd01280bda3a96927758f20f3370eb271864bfcd2600e34fefc64"
+}

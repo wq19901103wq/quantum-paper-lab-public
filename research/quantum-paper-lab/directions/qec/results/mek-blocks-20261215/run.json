@@ -1,0 +1,48 @@
+{
+  "experiment": {
+    "id": "qec-mek-blocks",
+    "direction": "qec",
+    "script": "scripts/mek_blocks.py"
+  },
+  "status": "passed",
+  "result_kind": "finite_yield",
+  "status_scope": "execution",
+  "exit_code": 0,
+  "paper_reproduced": false,
+  "scope": "按输出位置分块，计算有限输入的期望产量和原文的渐近成本。",
+  "command": [
+    "python3.11",
+    "-B",
+    "scripts/mek_blocks.py",
+    "--output",
+    "replay/mek-blocks/metrics.json"
+  ],
+  "test_command": [
+    "python3.11",
+    "-B",
+    "-m",
+    "unittest",
+    "discover",
+    "-s",
+    "tests",
+    "-p",
+    "test_mek_blocks.py"
+  ],
+  "summary": "成本比为 9.39342，原文为 9.4。相关性不等式在整个 [0, 1/2] 上成立。",
+  "limitations": "有限批次分析不改变表 I 三行超差。",
+  "sha256": {
+    "results/mek-20261214/table1.csv": "453de93fdae167935a7efa8f83458a1551a805087d6b7942a0792b6d3c2e999e",
+    "results/mek-blocks-20261215/comparison.csv": "678c74ca25f023ddc01b02e37e1b66b40a58240f7af1d215ef259e173820b941",
+    "results/mek-blocks-20261215/metrics.json": "5af0b7f550006fb2dc886488c06833314fbe0597b322054246cac3e2afa9f058",
+    "results/mek-blocks-20261215/protocol.md": "aaed13514beefb153dbb5ec4c620f167c1bedb00d4aa08076c4326e5c7b58983",
+    "scripts/mek_blocks.py": "e5bedcf8030109c6c0be0098c9d73b58c396bdb51478eee0bee14577b018a4cb",
+    "scripts/mek_precision.py": "af212e05b15e98ab057ba5257a1cffbd4328dfb3ed4b9ad07d6815134400ba4f",
+    "tests/test_mek_blocks.py": "494c73ee17b0c045ae2a3ab7690c9876a30070252cbed15333f39f86c67fcca0"
+  },
+  "environment": {
+    "python": "3.11.15",
+    "packages": {}
+  },
+  "paper_id": "arxiv:1204.4221",
+  "script_sha256": "e5bedcf8030109c6c0be0098c9d73b58c396bdb51478eee0bee14577b018a4cb"
+}

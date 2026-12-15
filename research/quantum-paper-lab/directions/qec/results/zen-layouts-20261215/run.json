@@ -1,0 +1,53 @@
+{
+  "experiment": {
+    "id": "qec-zen-layouts",
+    "direction": "qec",
+    "script": "scripts/zen_layouts.py"
+  },
+  "status": "passed",
+  "result_kind": "circuit_simulation",
+  "status_scope": "execution",
+  "exit_code": 0,
+  "paper_reproduced": false,
+  "scope": "按作者电路和附录逐门模拟 Steane 逻辑零态，核对布局、门数和单故障。",
+  "command": [
+    "python3.11",
+    "-B",
+    "scripts/zen_layouts.py",
+    "--output",
+    "replay/zen-layouts/metrics.json"
+  ],
+  "test_command": [
+    "python3.11",
+    "-B",
+    "-m",
+    "unittest",
+    "discover",
+    "-s",
+    "tests",
+    "-p",
+    "test_zen_layouts.py"
+  ],
+  "summary": "8 种布局的双比特门数与报警位数全部吻合。22 份电路共注入 6,723 个单故障，按 CSS 判据漏报的有害故障为 0。",
+  "limitations": "只验证给定电路，未复跑全部布局搜索。",
+  "sha256": {
+    "references/zen-layouts.json": "48b2be9c6c0a98f677fbabbc995d900e2449a3758ebd4d0f1e4b581ece0b7d67",
+    "references/zen-table1.json": "07361cf6ccf159132617f935af13ab938db1875a7c5b11bd0788723132586407",
+    "results/zen-layouts-20261215/comparison.csv": "2291805ecf2c0246fd620e0fc4d0f4d47fd56e7e5ce386cc38ff5c733cde4185",
+    "results/zen-layouts-20261215/metrics.json": "c4cb5437405dbf023d9869d4cc2d33dc6ad50896eb2b468b66202a40cc81f867",
+    "results/zen-layouts-20261215/protocol.md": "6144afa658b5784be0d3f06d1798999636eaf2686f5a248c8f345dc63ec02a9d",
+    "scripts/zen_layouts.py": "ecfe4935147e4ade6205abe64ff891ad0990a38f4220b7f4b4eda8181951d689",
+    "scripts/zen_shor.py": "d82612bdc8f4ed649a4c45490e86826703f15cde9600e9ed8b94e1cae4752f1c",
+    "scripts/zen_table1.py": "dfdfec08c07791a038f8c90d4cf424ea6488f7aa952f37d776d945cf1be08277",
+    "tests/test_zen_layouts.py": "3ee0873807c9e00551e964157fc7bc87894d89de4e621d1ce27c699f6eb6c6bb"
+  },
+  "environment": {
+    "python": "3.11.15",
+    "packages": {
+      "stim": "1.16.0"
+    }
+  },
+  "paper_id": "arxiv:2402.17761",
+  "source": "https://github.com/remmyzen/rlftqc/tree/849341f5d7cf9051a721f5beb3bb4a6618e43e2a",
+  "script_sha256": "ecfe4935147e4ade6205abe64ff891ad0990a38f4220b7f4b4eda8181951d689"
+}

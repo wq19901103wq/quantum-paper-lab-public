@@ -4813,6 +4813,82 @@
       "topic_ids": [
         "rearrangement"
       ]
+    },
+    {
+      "id": "zen-layouts-comparison",
+      "path": "directions/qec/ZEN_LAYOUTS_COMPARISON.md",
+      "title": "Zen 图 10 的八种布局",
+      "category": "implementation",
+      "summary": "按作者电路和附录逐门模拟 Steane 逻辑零态，核对布局、门数和单故障。",
+      "topic_ids": [
+        "noise-qec",
+        "compilation",
+        "reproduction-methods"
+      ]
+    },
+    {
+      "id": "peters-training-comparison",
+      "path": "directions/control/PETERS_TRAINING_COMPARISON.md",
+      "title": "Peters 图 7 的学习曲线",
+      "category": "implementation",
+      "summary": "对照作者仿真日志和论文图 7 的 106 个仿真点及标准误。",
+      "topic_ids": [
+        "quantum-control"
+      ]
+    },
+    {
+      "id": "bdsw-recovery-comparison",
+      "path": "directions/qec/BDSW_RECOVERY_COMPARISON.md",
+      "title": "BDSW 图 18 的五对纠错",
+      "category": "implementation",
+      "summary": "按表 3 的固定恢复操作，穷举 1,024 个输入并计算逻辑通道。",
+      "topic_ids": [
+        "noise-qec",
+        "reproduction-methods"
+      ]
+    },
+    {
+      "id": "graphqec-statistics-comparison",
+      "path": "directions/qec/GRAPHQEC_STATISTICS_COMPARISON.md",
+      "title": "Hu 等表 1 的解码错误率",
+      "category": "implementation",
+      "summary": "按 v2 重算 19 个仿真项，再用新版作者函数对照 14 点的 BP+OSD 结果。",
+      "topic_ids": [
+        "neural-decoding"
+      ]
+    },
+    {
+      "id": "mek-blocks-comparison",
+      "path": "directions/qec/MEK_BLOCKS_COMPARISON.md",
+      "title": "MEK 第 IV 节的分块蒸馏",
+      "category": "implementation",
+      "summary": "按输出位置分块，计算有限输入的期望产量和原文的渐近成本。",
+      "topic_ids": [
+        "noise-qec",
+        "reproduction-methods"
+      ]
+    },
+    {
+      "id": "lahiri-rowspace-comparison",
+      "path": "directions/qec/LAHIRI_ROWSPACE_COMPARISON.md",
+      "title": "Lahiri 表 I 的物理位编号",
+      "category": "implementation",
+      "summary": "扩大到所有保持两类校验行空间的物理置换，检验逻辑读数。",
+      "topic_ids": [
+        "noise-qec",
+        "compilation",
+        "reproduction-methods"
+      ]
+    },
+    {
+      "id": "yan-incremental-comparison",
+      "path": "directions/qec/YAN_INCREMENTAL_COMPARISON.md",
+      "title": "Yan 附录 D.4 的增量推理",
+      "category": "implementation",
+      "summary": "按表 14–16 重算资源、逐段时长和共同频率范围。",
+      "topic_ids": [
+        "neural-decoding"
+      ]
     }
   ],
   "search_goal_groups": [
@@ -8252,7 +8328,9 @@
         "alpha-trajectory-comparison",
         "yan-resources-comparison",
         "cmda-online-comparison",
-        "cmda-peeling-comparison"
+        "cmda-peeling-comparison",
+        "graphqec-statistics-comparison",
+        "yan-incremental-comparison"
       ],
       "relations": [
         {
@@ -8429,6 +8507,16 @@
           "catalog": "runs",
           "id": "qec-cmda-peeling",
           "reason": "180 万个同窗样本比较剥离与矩阵求解，另用 150 万个窗口检验漂移输入。"
+        },
+        {
+          "catalog": "runs",
+          "id": "qec-graphqec-statistics",
+          "reason": "按 v2 重算 19 个仿真项，再用新版作者函数对照 14 点的 BP+OSD 结果。"
+        },
+        {
+          "catalog": "runs",
+          "id": "qec-yan-incremental",
+          "reason": "按表 14–16 重算资源、逐段时长和共同频率范围。"
         }
       ]
     },
@@ -8529,7 +8617,11 @@
         "cat-caps-comparison",
         "zen-shor-comparison",
         "colmenarez-mirror-comparison",
-        "lahiri-incidence-comparison"
+        "lahiri-incidence-comparison",
+        "zen-layouts-comparison",
+        "bdsw-recovery-comparison",
+        "mek-blocks-comparison",
+        "lahiri-rowspace-comparison"
       ],
       "relations": [
         {
@@ -8941,6 +9033,26 @@
           "catalog": "runs",
           "id": "qec-lahiri-incidence",
           "reason": "穷尽分别保持 X、Z 校验行集合的物理位排列，核对固定逻辑基下的目标串。"
+        },
+        {
+          "catalog": "runs",
+          "id": "qec-zen-layouts",
+          "reason": "按作者电路和附录逐门模拟 Steane 逻辑零态，核对布局、门数和单故障。"
+        },
+        {
+          "catalog": "runs",
+          "id": "qec-bdsw-recovery",
+          "reason": "按表 3 的固定恢复操作，穷举 1,024 个输入并计算逻辑通道。"
+        },
+        {
+          "catalog": "runs",
+          "id": "qec-mek-blocks",
+          "reason": "按输出位置分块，计算有限输入的期望产量和原文的渐近成本。"
+        },
+        {
+          "catalog": "runs",
+          "id": "qec-lahiri-rowspace",
+          "reason": "扩大到所有保持两类校验行空间的物理置换，检验逻辑读数。"
         }
       ]
     },
@@ -9576,7 +9688,9 @@
         "lahiri-automorphisms-comparison",
         "zen-grid-comparison",
         "zen-shor-comparison",
-        "lahiri-incidence-comparison"
+        "lahiri-incidence-comparison",
+        "zen-layouts-comparison",
+        "lahiri-rowspace-comparison"
       ],
       "relations": [
         {
@@ -9648,6 +9762,16 @@
           "catalog": "runs",
           "id": "qec-lahiri-incidence",
           "reason": "穷尽分别保持 X、Z 校验行集合的物理位排列，核对固定逻辑基下的目标串。"
+        },
+        {
+          "catalog": "runs",
+          "id": "qec-zen-layouts",
+          "reason": "按作者电路和附录逐门模拟 Steane 逻辑零态，核对布局、门数和单故障。"
+        },
+        {
+          "catalog": "runs",
+          "id": "qec-lahiri-rowspace",
+          "reason": "扩大到所有保持两类校验行空间的物理置换，检验逻辑读数。"
         }
       ]
     },
@@ -9695,7 +9819,8 @@
         "peters-kernels-comparison",
         "mot-response-comparison",
         "robust-joint-comparison",
-        "ghz-feedback-comparison"
+        "ghz-feedback-comparison",
+        "peters-training-comparison"
       ],
       "relations": [
         {
@@ -9897,6 +10022,11 @@
           "catalog": "runs",
           "id": "control-ghz-feedback",
           "reason": "按八次历史读数选择恢复动作，和独立轨迹回放相同动作进行比较。"
+        },
+        {
+          "catalog": "runs",
+          "id": "control-peters-training",
+          "reason": "对照作者仿真日志和论文图 7 的 106 个仿真点及标准误。"
         }
       ]
     },
@@ -10182,7 +10312,11 @@
         "zen-shor-comparison",
         "colmenarez-mirror-comparison",
         "zhang-coupled-comparison",
-        "lahiri-incidence-comparison"
+        "lahiri-incidence-comparison",
+        "zen-layouts-comparison",
+        "bdsw-recovery-comparison",
+        "mek-blocks-comparison",
+        "lahiri-rowspace-comparison"
       ],
       "relations": [
         {
@@ -11009,6 +11143,26 @@
           "catalog": "runs",
           "id": "qec-lahiri-incidence",
           "reason": "穷尽分别保持 X、Z 校验行集合的物理位排列，核对固定逻辑基下的目标串。"
+        },
+        {
+          "catalog": "runs",
+          "id": "qec-zen-layouts",
+          "reason": "按作者电路和附录逐门模拟 Steane 逻辑零态，核对布局、门数和单故障。"
+        },
+        {
+          "catalog": "runs",
+          "id": "qec-bdsw-recovery",
+          "reason": "按表 3 的固定恢复操作，穷举 1,024 个输入并计算逻辑通道。"
+        },
+        {
+          "catalog": "runs",
+          "id": "qec-mek-blocks",
+          "reason": "按输出位置分块，计算有限输入的期望产量和原文的渐近成本。"
+        },
+        {
+          "catalog": "runs",
+          "id": "qec-lahiri-rowspace",
+          "reason": "扩大到所有保持两类校验行空间的物理置换，检验逻辑读数。"
         }
       ]
     },
@@ -26094,7 +26248,8 @@
         "lahiri-search-comparison",
         "lahiri-gross-basis-comparison",
         "lahiri-automorphisms-comparison",
-        "lahiri-incidence-comparison"
+        "lahiri-incidence-comparison",
+        "lahiri-rowspace-comparison"
       ],
       "version": "arXiv:2611.18504v2",
       "reading_level": "selected-sections",
@@ -27271,7 +27426,8 @@
         "zen-fault-orders-comparison",
         "zen-channels-comparison",
         "zen-grid-comparison",
-        "zen-shor-comparison"
+        "zen-shor-comparison",
+        "zen-layouts-comparison"
       ],
       "title": "Quantum Circuit Discovery for Fault-Tolerant Logical State Preparation with Reinforcement Learning",
       "authors": [
@@ -27726,7 +27882,8 @@
         "mek-leading-comparison",
         "mek-switches-comparison",
         "mek-truncation-comparison",
-        "mek-rounds-comparison"
+        "mek-rounds-comparison",
+        "mek-blocks-comparison"
       ],
       "version": "arXiv:1204.4221v1，2012-04-18",
       "reading_level": "selected-sections",
@@ -27756,7 +27913,8 @@
         "bdsw-five-comparison",
         "bdsw-symplectic-comparison",
         "bdsw-formation-comparison",
-        "bdsw-random-comparison"
+        "bdsw-random-comparison",
+        "bdsw-recovery-comparison"
       ],
       "version": "arXiv:quant-ph/9604024v2，1996-08-08",
       "reading_level": "selected-sections",

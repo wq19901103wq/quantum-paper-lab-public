@@ -1,0 +1,50 @@
+{
+  "experiment": {
+    "id": "qec-lahiri-rowspace",
+    "direction": "qec",
+    "script": "scripts/lahiri_rowspace.py"
+  },
+  "status": "passed",
+  "result_kind": "diagnostic",
+  "status_scope": "execution",
+  "exit_code": 0,
+  "paper_reproduced": false,
+  "scope": "扩大到所有保持两类校验行空间的物理置换，检验逻辑读数。",
+  "command": [
+    "python3.11",
+    "-B",
+    "scripts/lahiri_rowspace.py",
+    "--output",
+    "replay/lahiri-rowspace/metrics.json"
+  ],
+  "test_command": [
+    "python3.11",
+    "-B",
+    "-m",
+    "unittest",
+    "discover",
+    "-s",
+    "tests",
+    "-p",
+    "test_lahiri_rowspace.py"
+  ],
+  "summary": "已证明 144 个置换覆盖所有保持两类行空间的重编号，最近的读数仍差 3 位。",
+  "limitations": "固定逻辑基下无法命中，作者所用有序逻辑基未知。",
+  "sha256": {
+    "results/lahiri-rowspace-20261215/comparison.csv": "05fabd6b79bd00f456459071cfc2e0be072bbe7f741f4568e70e543a7ef3b381",
+    "results/lahiri-rowspace-20261215/metrics.json": "6ef5ffc9e560e540893c61df27ca87b37b64a5a47f63748be96a8a1c9981466d",
+    "results/lahiri-rowspace-20261215/protocol.md": "efb9a1e91366d7e2f9f8698e81bb9696a271542c498b41b2011e9a44086b9e64",
+    "scripts/lahiri_automorphisms.py": "fea7b85e797401813b0ae637f96312f60a0dc86aaabd56eaf52650b307ead79d",
+    "scripts/lahiri_gross.py": "f96e7ecc55d7ff8572261b273378fb8ce1b3321bc1f4cb5c57a709cbf8c4d045",
+    "scripts/lahiri_gross_basis.py": "ec559489e629277a51b793fe9b53151d71e76203cff4e36769979f51933e2e0e",
+    "scripts/lahiri_incidence.py": "1a033132fa9c92baed589e2ed0367bea159a0575ba36166a5a277d759f43ba03",
+    "scripts/lahiri_rowspace.py": "f8be3a265cdc8a7ab6fdba2f01f0a0ac4ea90778ff3bb124e592f458d5954512",
+    "tests/test_lahiri_rowspace.py": "07fbe42b1cfaf19289e210f3d1bf02a9225850465c650b60f561cba76d7c8954"
+  },
+  "environment": {
+    "python": "3.11.15",
+    "packages": {}
+  },
+  "paper_id": "arxiv:2611.18504",
+  "script_sha256": "f8be3a265cdc8a7ab6fdba2f01f0a0ac4ea90778ff3bb124e592f458d5954512"
+}

@@ -1,0 +1,62 @@
+{
+  "experiment": {
+    "id": "control-peters-training",
+    "direction": "control",
+    "script": "scripts/peters_training.py"
+  },
+  "status": "passed",
+  "result_kind": "author_simulation_log",
+  "status_scope": "execution",
+  "exit_code": 0,
+  "paper_reproduced": false,
+  "scope": "对照作者仿真日志和论文图 7 的 106 个仿真点及标准误。",
+  "command": [
+    "python3.11",
+    "-B",
+    "scripts/peters_training.py",
+    "--output",
+    "replay/peters-training/metrics.json"
+  ],
+  "test_command": [
+    "python3.11",
+    "-B",
+    "-m",
+    "unittest",
+    "discover",
+    "-s",
+    "tests",
+    "-p",
+    "test_peters_training.py"
+  ],
+  "summary": "106 点全部达标。按最后一箱计算，达到最终奖励九成需要 2,650 回合，比正文多 400 回合。",
+  "limitations": "取末十箱平均得到正文的 2,250 回合，作者未明示窗口。",
+  "sha256": {
+    "references/peters/LICENSE.txt": "792067cfd1ce9356328e11850590a79e36461fad1dbbd63a21ba984731b177ca",
+    "references/peters/fig7.csv": "86f25f0fc181546e24b83c028a49c52e182ffb5a5216f2e62f7a7c0e2fdfb56f",
+    "references/peters/mlp_sim_training_log.csv": "bacbe8cc94475cc70a6f50616c34ad6091db1a4cefd8e087a102aa95c05df2c6",
+    "results/peters-training-20261215/comparison.csv": "e1b5923d3350813d08fff6a0b6b9b177fe27db9ccde66732f4b3116be6a8824d",
+    "results/peters-training-20261215/metrics.json": "cff64609842f4c7a6b53eef57910ace7396f1393e0ef6cb53fc52d8184f523b4",
+    "results/peters-training-20261215/protocol.md": "e834219696a3f9a5860f7bbaa4915b61f33d7732f95821d35976ecd415de0dd1",
+    "scripts/peters_training.py": "97e3218d6c94215d358be21606b4ba31d68a0a4ce8b1da63f5685a612021b4cc",
+    "tests/test_peters_training.py": "274df2e0054833e7396a31fb7e4f3451c4c6e3ef3f846600e35b690faa5cd717"
+  },
+  "environment": {
+    "python": "3.11.15",
+    "packages": {
+      "pdftocairo": "26.06.0"
+    }
+  },
+  "paper_id": "arxiv:2606.30765",
+  "source": "https://github.com/math2peters/deep_RL_cavity_feedback_cooling/tree/af8563734883c9922476a176fb42d72713aafc60",
+  "paper_sha256": "ee1705e9cf88b36bdbb062cd2b19dad87ef11cef74883ac02b509b6b8af8daf5",
+  "digitize_command": [
+    "python3.11",
+    "-B",
+    "scripts/peters_training.py",
+    "--output",
+    "replay/peters-training/metrics.json",
+    "--pdf",
+    "2606.30765v1.pdf"
+  ],
+  "script_sha256": "97e3218d6c94215d358be21606b4ba31d68a0a4ce8b1da63f5685a612021b4cc"
+}
