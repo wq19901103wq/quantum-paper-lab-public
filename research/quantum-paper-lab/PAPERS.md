@@ -1,6 +1,6 @@
 # 逐篇实现清单
 
-共 64 篇，328 项运行记录（含本地模拟与分析）；完整复现 4 篇。
+共 64 篇，329 项运行记录（含本地模拟与分析）；完整复现 4 篇。
 
 查跨方向的论文、方法和原文，可打开 [AI × 量子计算逐篇书目](docs/AI_QUANTUM_PAPERS.md)。本表按实现登记统计。
 
@@ -11,7 +11,7 @@
 | 方向 | 篇数 | 当前状态 |
 | --- | ---: | --- |
 | [原子重排](directions/rearrangement/PAPERS.md) | 10 | 54 项运行记录；完整复现 0 篇 |
-| [成像、光镊生成与读出](directions/imaging-readout/PAPERS.md) | 7 | 37 项运行记录；完整复现 0 篇 |
+| [成像、光镊生成与读出](directions/imaging-readout/PAPERS.md) | 7 | 38 项运行记录；完整复现 0 篇 |
 | [实验控制与自动优化](directions/control/PAPERS.md) | 28 | 129 项运行记录；完整复现 1 篇 |
 | [纠错与神经解码](directions/qec/PAPERS.md) | 17 | 101 项运行记录；完整复现 3 篇 |
 | [编译与调度](directions/compilation/PAPERS.md) | 2 | 7 项运行记录；完整复现 0 篇 |
@@ -355,3 +355,4 @@
 - [DiVincenzo 等猫码图 8](directions/qec/results/cat-flatten-20261215/metrics.json)：423 个实线点全部吻合。取整折线有 17 个虚线点超差，按实测统一节距断线后仅 478/836 个虚线点吻合。 限制：仅改变这组折线的断线方式无法全过。作者作图规则仍未知。
 - [Lougovski 等图 12 的混态](directions/control/results/w-direction-20261215/metrics.json)：九点都有可行上界。前三点下界提高了 0.007821、0.005973 和 0.001621。 限制：输出端损耗假设下，九个最小值的范围仍无法确定是否符合原图容差。
 - [Cirac 等图 3 的接收态](directions/control/results/cirac-channel-20261215/metrics.json)：等权输入和 Haar 平均各通过 1/150 点。相同输入分布下最大绝对误差至少约 0.04413，原容差 0.00201。 限制：假设全部丢失分支进入接收原子编码基态，自发辐射去向仍不明确。
+- [Winklmann 等的全尺寸成像仿真](directions/imaging-readout/results/detection-replay-20261215/metrics.json)：1,440 帧全部按原种子重建。81² 窗口的光电子率 2886.71 e⁻/s，原文约 2881。图 10 方差通过 7/24，补齐 ROI 半径 2 和三档 Wiener 仿真。 限制：新增十条方差曲线均未全部吻合。参数 15 比 10 少错 38 次，尚不能判定优劣。

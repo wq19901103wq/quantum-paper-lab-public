@@ -1706,6 +1706,13 @@
       "environment": ".deps/bk98",
       "script": "scripts/cirac_channel.py",
       "scope": "对接收端振幅阻尼通道做 Kraus 演化，求共同输入分布的误差下界。"
+    },
+    {
+      "id": "imaging-readout-detection-replay",
+      "direction": "imaging-readout",
+      "environment": ".venv",
+      "script": "scripts/detection_replay.py",
+      "scope": "按每档 100 张测试图，比较图 6、7、10、11 与表 I 的六档 Wiener 参数。"
     }
   ]
 }

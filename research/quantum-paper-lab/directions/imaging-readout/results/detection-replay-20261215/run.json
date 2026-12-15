@@ -1,0 +1,90 @@
+{
+  "experiment": {
+    "id": "imaging-readout-detection-replay",
+    "direction": "imaging-readout",
+    "script": "scripts/detection_replay.py"
+  },
+  "status": "passed",
+  "result_kind": "diagnostic",
+  "status_scope": "execution",
+  "exit_code": 0,
+  "paper_reproduced": false,
+  "scope": "按每档 100 张测试图，比较图 6、7、10、11 与表 I 的六档 Wiener 参数。",
+  "command": [
+    "python3.11",
+    "-B",
+    "scripts/detection_replay.py",
+    "--output",
+    "replay/detection-replay/metrics.json"
+  ],
+  "test_command": [
+    "python3.11",
+    "-B",
+    "-m",
+    "unittest",
+    "discover",
+    "-s",
+    "tests",
+    "-p",
+    "test_detection_replay.py"
+  ],
+  "summary": "1,440 帧全部按原种子重建。81² 窗口的光电子率 2886.71 e⁻/s，原文约 2881。图 10 方差通过 7/24，补齐 ROI 半径 2 和三档 Wiener 仿真。",
+  "limitations": "新增十条方差曲线均未全部吻合。参数 15 比 10 少错 38 次，尚不能判定优劣。",
+  "sha256": {
+    "results/author-detection-full-20261102/metrics.json": "6d585a4eef36f363d91f7e95c6d04b5700cead8e26244af0d3804631b48a141a",
+    "results/author-detection-full-20261102/run.json": "95a0602ac3c92f45f27206a58dc6e9e30197e00644c9c0b85e558f5d75944de8",
+    "results/detection-fig11-20261215/reference.csv": "4a7012e1d9caf5419cc60e8efc44a5a9235c58588f44f138c22c263320fb551c",
+    "results/detection-replay-20261215/balance.json": "96d9ab3a5a5fe8a488f878accec18ace52bc975f86426dde4628d9297beb878d",
+    "results/detection-replay-20261215/balance_scores.json": "8aefa38f809867b117e6fb080ac71c2660b581919a2c4fede1d3f3a81a613d9d",
+    "results/detection-replay-20261215/comparison.csv": "592f46e09c3604091d9268b4618cb69ff1a773244f54ad83e6355dd8b5b16417",
+    "results/detection-replay-20261215/comparison.png": "ac26b88121c9cdc202be606f0243de9c808456cceed11a213aac627b4e2fe7c2",
+    "results/detection-replay-20261215/frames.json": "e2f014a182ea5eac069a1e8b19ee427f2c0a121c29dc672936e935b040b17266",
+    "results/detection-replay-20261215/metrics.json": "6f002a85b668bb8867f8d0db76c514c70b2571e12dee7c87313c3866581aeb62",
+    "results/detection-replay-20261215/protocol.md": "8747279f340be88fd4230b9e3a9df72f08d049e0b026adc12fb521e5a284b4d7",
+    "results/detection-replay-20261215/rates.csv": "74f9f015e3b9bf4d0090812f73b675c0e33df9acad9f2dd6e2778f1e364e4cc3",
+    "results/detection-replay-20261215/reference.csv": "19d320925fdfc627e779d1b8b2e621b22293b354783ed79e20e1f8822eebf1fd",
+    "results/detection-replay-20261215/scores.json": "d41290f13842baa3a3d93755ce19809ce2cae1ea38fe6ccf7940332d831607b7",
+    "results/detection-threshold-20261215/frames.npz": "f0b5b8cdd6414b8215bca3433b11d7174ae7a8c21a08aa556a233dbbad44f3ce",
+    "results/detection-variance-20261215/reference.csv": "d1b9e14b0fe645074cdb2622b8e3de65f0f00d1b232199697b89e064b3755657",
+    "scripts/atom_detection.py": "1bd0a9260bc5e8897a833a6245fd3a825899dc65e0cfcdab8642308da7925d80",
+    "scripts/author_detection.py": "02576fca75771a0b7e97892c8fe886994ec3e2626bfd3552096bc790e7c2cb61",
+    "scripts/detection_fig11.py": "f27e67feff1a7b9f69e73bd75ffd5511316e5eac133022f82ab8f47da13fbd78",
+    "scripts/detection_protocol.py": "9d6ec8e349017406eb9a39219e3b000b13cd0ff5f04b689d29494fd31ee8d0f0",
+    "scripts/detection_replay.py": "36d8070b2ef29ddfc0a3211b452e695aa4bf622d505333c2df4b0516fa38b52b",
+    "scripts/detection_threshold.py": "7be030e1e40251a98c65c2d63b6ef7489307f530b04a2c2565926a17640efc9a",
+    "scripts/detection_variance.py": "583722b7ae668a9a6c7c4edc3c9433a4e60c7c31fcc8e847a5b8f7ee6b64cb66",
+    "scripts/detection_window.py": "892af5aa5f7ef7321b6098eaa592e45d21882d68697985de3d973556f945abc2",
+    "scripts/plot_detection_replay.py": "d4cb32938aadfa7494e1c7e8e254ae678b368e27255990b2d59f727909aeb298",
+    "scripts/read_detection_replay.py": "e1392b2c31784a5ed5b54c0e084a55e0d0a486fb0e96a7b10254fa39ae691a03",
+    "scripts/read_detection_variance.py": "d327edba32b5242436c9d7d891efa846f0fcf3d3e33cfedcd39fb28b12f31657",
+    "scripts/replay_detection_frames.py": "e510622d45bc03aa0042e6547ae413dd55a453e10d54a878293d5fcda0478382",
+    "scripts/replay_unsupervised.py": "b0df00b1633f0b554750e6730234276949e730ea84a8c02c515e3dbc4be88c22",
+    "scripts/replay_wiener.py": "ffda9bd856739a97a10be22a3a17c7f3decb01ed88a5b71f3b26d6159a44cd6a",
+    "tests/test_detection_replay.py": "52c4bc228a1f9eb853ef633ae4294eaf8f1bf27b72507500719d00c99318b60c"
+  },
+  "environment": {
+    "python": "3.11",
+    "packages": {
+      "numpy": "1.26.4",
+      "scipy": "1.12.0",
+      "matplotlib": "3.7.2",
+      "scikit-image": "0.23.2"
+    }
+  },
+  "figure_source_sha256": "39abc67000f6d112c5fb316d865dbe782f2e89efc5de73102e20d7e23f3fbac9",
+  "image_hashes_matched": 1440,
+  "original_config_sha256": "1891e3d4cf5c6f3012e75450de289475cfd9951969d8684c303230a2b30e9c17",
+  "imaging_simulator": "c7e2ab25dd763fb16c3881ffe38c124363991f1c",
+  "integration": "eab153f2ad5d163ac333f1d7833b5add50adb38a",
+  "calibration_frames": 240,
+  "test_frames": 1200,
+  "full_commands": "DETECTION_REPLAY_COMPARISON.md",
+  "balance_command": [
+    "python3.11",
+    "-B",
+    "scripts/replay_wiener.py",
+    "--output",
+    "replay/detection-replay/balance.json"
+  ],
+  "script_sha256": "36d8070b2ef29ddfc0a3211b452e695aa4bf622d505333c2df4b0516fa38b52b"
+}

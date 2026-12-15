@@ -4406,6 +4406,16 @@
         "quantum-networks",
         "reproduction-methods"
       ]
+    },
+    {
+      "id": "detection-replay-comparison",
+      "path": "directions/imaging-readout/DETECTION_REPLAY_COMPARISON.md",
+      "title": "Winklmann 等的全尺寸成像仿真",
+      "category": "implementation",
+      "summary": "按每档 100 张测试图，比较图 6、7、10、11 与表 I 的六档 Wiener 参数。",
+      "topic_ids": [
+        "imaging-readout"
+      ]
     }
   ],
   "search_goal_groups": [
@@ -8845,7 +8855,8 @@
         "detection-fig11-comparison",
         "detection-variance-comparison",
         "lin-complex-comparison",
-        "detection-threshold-comparison"
+        "detection-threshold-comparison",
+        "detection-replay-comparison"
       ],
       "relations": [
         {
@@ -8967,6 +8978,11 @@
           "catalog": "runs",
           "id": "imaging-readout-detection-threshold",
           "reason": "在同一批模拟图上测量阈值和点扩散函数窗口的影响。"
+        },
+        {
+          "catalog": "runs",
+          "id": "imaging-readout-detection-replay",
+          "reason": "按每档 100 张测试图，比较图 6、7、10、11 与表 I 的六档 Wiener 参数。"
         }
       ]
     },

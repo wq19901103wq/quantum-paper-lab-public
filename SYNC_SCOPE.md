@@ -6,9 +6,10 @@
 
 ## 2026 年 12 月 15 日的收录范围
 
-[五个方向的 64 篇实现登记](research/quantum-paper-lab/PAPERS.md)对应 [328 份指标](research/quantum-paper-lab/catalog/runs.json)。其中 298 项另有运行说明。完成整篇仿真的有 [Bennett 等的纠缠纯化](research/quantum-paper-lab/directions/qec/BBPSSW_DOMAIN_COMPARISON.md)、[Braunstein 等的连续变量传态与贝尔不等式](research/quantum-paper-lab/directions/control/DOMAINS_COMPARISON.md)，以及两篇魔态蒸馏论文 [Bravyi–Kitaev](research/quantum-paper-lab/directions/qec/BRAVYI_KITAEV_COMPARISON.md) 和 [Bravyi–Haah](research/quantum-paper-lab/directions/qec/BRAVYI_HAAH_COMPARISON.md)。其他论文的达标范围见各篇报告，部分图表、基线和作者实验数据的离线分析分别记录。
+[五个方向的 64 篇实现登记](research/quantum-paper-lab/PAPERS.md)对应 [329 份指标](research/quantum-paper-lab/catalog/runs.json)。其中 299 项另有运行说明。完成整篇仿真的有 [Bennett 等的纠缠纯化](research/quantum-paper-lab/directions/qec/BBPSSW_DOMAIN_COMPARISON.md)、[Braunstein 等的连续变量传态与贝尔不等式](research/quantum-paper-lab/directions/control/DOMAINS_COMPARISON.md)，以及两篇魔态蒸馏论文 [Bravyi–Kitaev](research/quantum-paper-lab/directions/qec/BRAVYI_KITAEV_COMPARISON.md) 和 [Bravyi–Haah](research/quantum-paper-lab/directions/qec/BRAVYI_HAAH_COMPARISON.md)。其他论文的达标范围见各篇报告，部分图表、基线和作者实验数据的离线分析分别记录。
 
-- [234 个实验入口](research/quantum-paper-lab/catalog/experiments.json)中有 232 个入口的脚本随库提供。两个 Auctopus 入口从指定上游版本运行。各方向的依赖、许可和来源见相应目录的 README 和 THIRD_PARTY。
+- [235 个实验入口](research/quantum-paper-lab/catalog/experiments.json)中有 233 个入口的脚本随库提供。两个 Auctopus 入口从指定上游版本运行。各方向的依赖、许可和来源见相应目录的 README 和 THIRD_PARTY。
+- [全尺寸重算](research/quantum-paper-lab/directions/imaging-readout/DETECTION_REPLAY_COMPARISON.md)附 1,440 帧种子和哈希、逐曝光统计、六种参数的逐帧错分数。离线复核用 NumPy 和 SciPy。重新生成图像需要固定版本的上游模拟器、相机配置、FFTW3 和 scikit-image，平台变化可能导致哈希不同。
 - [成像阈值和窗口](research/quantum-paper-lab/directions/imaging-readout/DETECTION_THRESHOLD_COMPARISON.md)随库提供模拟测试图、标签、点扩散函数和重算误报与漏报所需的排序数据。复算环境为 Python 3.11、NumPy 1.26.4 和 SciPy 1.12.0。同批光谱、猫码虚线、W 态和接收态通道对照只需标准库。
 - [纠缠纯化图 1](research/quantum-paper-lab/directions/qec/BBPSSW_DOMAIN_COMPARISON.md)的门仿真用 Python 3.11、NumPy 1.26.4 和 Matplotlib 3.9.4，随库附顶点，可选从 v2 源包重读。[矩形阵列千例比较](research/quantum-paper-lab/directions/rearrangement/PPM_COLUMNS_COMPARISON.md)需要 NumPy，百例版只需标准库。同批的 Deutsch、Meier 与 Kimble 相位对照只需标准库。
 - [AtomFlow 图 8](research/quantum-paper-lab/directions/rearrangement/ATOMFLOW_TIMELINE_COMPARISON.md)和同批十项对照可用 Python 3.11 标准库从归档输入复算。重新提取图 8 需要指定版本的笔记本、论文原图及 Pillow，绘图另需 Matplotlib。未收录上游笔记本或论文源包。
