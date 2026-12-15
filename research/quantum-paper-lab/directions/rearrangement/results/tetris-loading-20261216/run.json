@@ -1,0 +1,49 @@
+{
+  "experiment": {
+    "id": "rearrangement-tetris-loading",
+    "direction": "rearrangement",
+    "script": "scripts/tetris_loading.py"
+  },
+  "status": "passed",
+  "result_kind": "loading_diagnostic",
+  "status_scope": "execution",
+  "exit_code": 0,
+  "paper_reproduced": false,
+  "scope": "从 27 组独立初态的不足次数反推共同装载率，比较正文 0.18% 所需装载率。",
+  "command": [
+    "python3.11",
+    "-B",
+    "scripts/tetris_loading.py",
+    "--output",
+    "replay/tetris-loading/metrics.json"
+  ],
+  "test_command": [
+    "python3.11",
+    "-B",
+    "-m",
+    "unittest",
+    "discover",
+    "-s",
+    "tests",
+    "-p",
+    "test_tetris_loading.py"
+  ],
+  "summary": "50% 装载下，28 点预期不足率为 1.366704%，比正文高 1.186704 个百分点。",
+  "limitations": "使期望落入正文窗口要超过 51.606% 的装载率，超出当前计数支持的范围。作者分母和重抽规则未知。",
+  "sha256": {
+    "results/tetris-fig3-20261211/metrics.json": "79d9c862f1ad378ee68e57cb3563315668b6768bf3495a53cd3c2cc033198fb3",
+    "results/tetris-loading-20261216/comparison.csv": "da0056f0e1b5830947cd6a1cea7e6cbfae0565b72840604630033586825f8b9c",
+    "results/tetris-loading-20261216/metrics.json": "5a618dcca0a29bb516d89af6f57c9b345f90795779aa8474193c5424a83c1762",
+    "results/tetris-loading-20261216/protocol.md": "fc2b7c02562502b77e0f5b87003cf42e85d3e9e7225648901d00aa0af671db1a",
+    "results/tetris-supply-20261215/comparison.csv": "5679c77ec6e9859ba275e1a2f277dc208e8521aed4fb44c9343bd23a78142cc3",
+    "scripts/tetris_loading.py": "99e36e7690eeb42cf6ed39f9ff6f40b73b712ad16de973618a2cff20b8ba2a8d",
+    "tests/test_tetris_loading.py": "0bde6ad561a6da5679dcced2c5bacb11084703cfea9bae6185e2b63b061bc607"
+  },
+  "environment": {
+    "python": "3.11.15",
+    "packages": {}
+  },
+  "paper_id": "https://doi.org/10.1103/PhysRevApplied.19.054032",
+  "paper": "https://arxiv.org/pdf/2210.10364v2#page=6",
+  "script_sha256": "99e36e7690eeb42cf6ed39f9ff6f40b73b712ad16de973618a2cff20b8ba2a8d"
+}

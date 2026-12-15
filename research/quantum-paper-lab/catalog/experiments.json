@@ -2147,6 +2147,55 @@
       "environment": ".deps/bk98",
       "script": "scripts/neutral_binary.py",
       "scope": "共享四个等权相位，原子独立选同相或反相，求解两组亮态并检查整个概率区间。"
+    },
+    {
+      "id": "control-qnd-loss",
+      "direction": "control",
+      "environment": ".deps/bk98",
+      "script": "scripts/qnd_loss.py",
+      "scope": "把振幅与功率分别反解为损失区间，与图 13、14 的 808 个读数对照。"
+    },
+    {
+      "id": "rearrangement-tetris-loading",
+      "direction": "rearrangement",
+      "environment": ".venv-rl",
+      "script": "scripts/tetris_loading.py",
+      "scope": "从 27 组独立初态的不足次数反推共同装载率，比较正文 0.18% 所需装载率。"
+    },
+    {
+      "id": "imaging-readout-detection-mixture",
+      "direction": "imaging-readout",
+      "environment": "../control/.deps/bk98",
+      "script": "scripts/detection_mixture.py",
+      "scope": "对每组固定分数求误报与漏报的联合凸包，检查同时满足原图的阈值分布。"
+    },
+    {
+      "id": "qec-ed8a-correlated",
+      "direction": "qec",
+      "environment": "../control/.deps/bk98",
+      "script": "scripts/ed8a_correlated.py",
+      "scope": "从正式 PDF 读取全部 60 个抑制比，对同一批样本做三种解码，另测首轮等待。"
+    },
+    {
+      "id": "rearrangement-atommovr-transport",
+      "direction": "rearrangement",
+      "environment": ".venv-rl",
+      "script": "scripts/atommovr_transport.py",
+      "scope": "对六个规模的同一批初态逐物种做一一匹配，求自由直达时的最小瓶颈距离。"
+    },
+    {
+      "id": "qec-alpha-simplex",
+      "direction": "qec",
+      "environment": "../control/.deps/bk98",
+      "script": "scripts/alpha_simplex.py",
+      "scope": "解除前两种状态等权的限制，用全部 1,035 个后验读数求先验可行域。"
+    },
+    {
+      "id": "control-broadband-threshold",
+      "direction": "control",
+      "environment": ".deps/bk98",
+      "script": "scripts/broadband_threshold.py",
+      "scope": "用十个正文带宽反求连续与离散阈值区间，计算连续模型的最小最大偏差。"
     }
   ]
 }

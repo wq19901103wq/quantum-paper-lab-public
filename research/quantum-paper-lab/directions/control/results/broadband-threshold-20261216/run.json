@@ -1,0 +1,47 @@
+{
+  "experiment": {
+    "id": "control-broadband-threshold",
+    "direction": "control",
+    "script": "scripts/broadband_threshold.py"
+  },
+  "status": "passed",
+  "result_kind": "bandwidth_diagnostic",
+  "status_scope": "execution",
+  "exit_code": 0,
+  "paper_reproduced": false,
+  "scope": "用十个正文带宽反求连续与离散阈值区间，计算连续模型的最小最大偏差。",
+  "command": [
+    "python3.11",
+    "-B",
+    "scripts/broadband_threshold.py",
+    "--output",
+    "replay/broadband-threshold/metrics.json"
+  ],
+  "test_command": [
+    "python3.11",
+    "-B",
+    "-m",
+    "unittest",
+    "discover",
+    "-s",
+    "tests",
+    "-p",
+    "test_broadband_threshold.py"
+  ],
+  "summary": "连续模型的共同阈值即使取最优，最大误差仍为 0.11287，大于 0.05。步长 0.1、阈值 0.51 时十项全部吻合。",
+  "limitations": "作者未说明带宽搜索步长，不能用离散诊断代替连续模型。",
+  "sha256": {
+    "results/broadband-threshold-20261216/comparison.csv": "80d4a5f5705b79962796923c3e995ea06a8035779ad7ed5bd92c7f2e90534294",
+    "results/broadband-threshold-20261216/metrics.json": "0a95e5c6217b439cfdd00f7d9816defd7e64e111c967ba514cdb63b3ed9679ae",
+    "results/broadband-threshold-20261216/protocol.md": "a20f4c5a46e0c8ecb2c2108b0529fac94451dacb393315316283fcd7e8359462",
+    "scripts/broadband_threshold.py": "be09b74b6bca8aa2aff19a8ffb8ed8b568143e65bca66d910132940a9ae15600",
+    "tests/test_broadband_threshold.py": "4ccb26a92be24294b41e5bd25383f934567fc87a856e5af7d8f36757f6765a4f"
+  },
+  "environment": {
+    "python": "3.11.15",
+    "packages": {}
+  },
+  "paper_id": "doi:10.1103/PhysRevA.62.022309",
+  "paper": "https://arxiv.org/pdf/quant-ph/9902030v2",
+  "script_sha256": "be09b74b6bca8aa2aff19a8ffb8ed8b568143e65bca66d910132940a9ae15600"
+}

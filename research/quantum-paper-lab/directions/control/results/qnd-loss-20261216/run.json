@@ -1,0 +1,49 @@
+{
+  "experiment": {
+    "id": "control-qnd-loss",
+    "direction": "control",
+    "script": "scripts/qnd_loss.py"
+  },
+  "status": "passed",
+  "result_kind": "loss_diagnostic",
+  "status_scope": "execution",
+  "exit_code": 0,
+  "paper_reproduced": false,
+  "scope": "把振幅与功率分别反解为损失区间，与图 13、14 的 808 个读数对照。",
+  "command": [
+    "python3.11",
+    "-B",
+    "scripts/qnd_loss.py",
+    "--output",
+    "replay/qnd-loss/metrics.json"
+  ],
+  "test_command": [
+    "python3.11",
+    "-B",
+    "-m",
+    "unittest",
+    "discover",
+    "-s",
+    "tests",
+    "-p",
+    "test_qnd_loss.py"
+  ],
+  "summary": "表 II 要求有效损失为 0.009901 至 0.010078，三种解释中只有 0.01 满足全部八项。图 13、14 的 808 点均吻合。",
+  "limitations": "图 14 的标称振幅无法单独区分 0.0096 与 0.01。图 4 的偏差仍未解决。",
+  "sha256": {
+    "results/qnd-loss-20261216/comparison.csv": "25dfe80f45e277d9933d618f9120af1658ee7c9ee7797cede58313cd20be6bda",
+    "results/qnd-loss-20261216/metrics.json": "be8edb9b9c50b57f9cf14b241f107e72e29046818d05edab70c608a773a154a5",
+    "results/qnd-loss-20261216/protocol.md": "6ec293ed50ce76300097603df9e7158b7beb7e36b4680292317d5e15a493cd5d",
+    "results/qnd-optics-20261215/reference.csv": "4e6f21a7773bbd626054ca89f7172cf90084cf1b5a3c1152362d999757b6cb2a",
+    "scripts/qnd_loss.py": "68339218efa33920d0b21b314a80581b2226fcd6cfa555c689f673f6e9be4290",
+    "scripts/qnd_optics.py": "597df4364a4ae2e6f40182c2ac037f0b8fc3160a01ee0ba42a3edd13365df3e8",
+    "tests/test_qnd_loss.py": "bdc71b77f8bcec80cbecff90f1aa7962242dc977a0dccbdc10616bd809bb4505"
+  },
+  "environment": {
+    "python": "3.11.15",
+    "packages": {}
+  },
+  "paper_id": "doi:10.1103/PhysRevD.65.022002",
+  "paper": "https://arxiv.org/pdf/gr-qc/0008026v2",
+  "script_sha256": "68339218efa33920d0b21b314a80581b2226fcd6cfa555c689f673f6e9be4290"
+}

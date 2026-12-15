@@ -14,7 +14,7 @@
 
 五个方向共登记 [64 篇论文](research/quantum-paper-lab/PAPERS.md)，**35 篇有仿真复现成果，其中 4 篇整篇达标、31 篇部分复现**。整篇达标要求模型、方法、基线、训练预算和结果选取规则与原文一致。部分复现按论文去重，下表的 30 篇加上单列的 [Sivak 等的图 5c](#图-5c-的规模效应)，每篇只算一次。公开实验数据的离线重算另列。
 
-按运行进度统计，58 篇已有运行记录，包含整篇达标的 4 篇、运行了参考实现的 33 篇、跑通部分作者工程的 16 篇和跑通配套基线的 5 篇。其余 4 篇还缺实现条件，2 篇是背景或综述。可查阅 [391 条运行记录](research/quantum-paper-lab/catalog/runs.json)、[复算示例](research/quantum-paper-lab/docs/REPRODUCTION_DIAGNOSIS.md)和[外部依赖说明](SYNC_SCOPE.md)。
+按运行进度统计，58 篇已有运行记录，包含整篇达标的 4 篇、运行了参考实现的 33 篇、跑通部分作者工程的 16 篇和跑通配套基线的 5 篇。其余 4 篇还缺实现条件，2 篇是背景或综述。可查阅 [398 条运行记录](research/quantum-paper-lab/catalog/runs.json)、[复算示例](research/quantum-paper-lab/docs/REPRODUCTION_DIAGNOSIS.md)和[外部依赖说明](SYNC_SCOPE.md)。
 
 ### 整篇仿真达标
 
@@ -78,6 +78,20 @@
 - **[144 比特 gross 码](research/quantum-paper-lab/directions/qec/LAHIRI_GROSS_COMPARISON.md)** 按附录给出的物理态制备，电路深度为 15，共 828 个双比特门。一至六阶均未出现未报警且超过纠错容限的故障。作者的逻辑位编号仍待确认。
 
 </details>
+
+### 原图读数和配置差异
+
+[中性原子纠错的完整曲线对照](research/quantum-paper-lab/directions/qec/results/ed8a-correlated-20261216/comparison.png)覆盖三个码距比各 20 轮。下列七项沿用原有判定，论文数按篇去重。
+
+| 原文与复跑 | 本次比较 | 剩余差距 |
+|---|---|---|
+| [Bluvstein 等扩展数据图 8a 的三条曲线](research/quantum-paper-lab/directions/qec/ED8A_CORRELATED_COMPARISON.md) | 1,600 万次配对中普通匹配通过 2/6 个端点，关联匹配通过 0/6。7/9 的原图降幅为 19.38%，正文概括为约 17%。 | 首轮多等待一次仅通过 1/6 个端点，作者匹配图与时序仍未知。 |
+| [AtomMovr 图 5c 的搬移距离与规模](research/quantum-paper-lab/directions/rearrangement/ATOMMOVR_TRANSPORT_COMPARISON.md) | 251 次相邻规模恢复中，最小瓶颈距离上升 179 次、不变 72 次。六个规模均有距离相同而成败相反的初态。 | 直达分配不含路径阻挡，无法单靠这一距离解释作者和本地的成功率差异。 |
+| [Kimble 等表 II 的有效损失](research/quantum-paper-lab/directions/control/QND_LOSS_COMPARISON.md) | 表 II 要求有效损失为 0.009901 至 0.010078，三种解释中只有 0.01 满足全部八项。图 13、14 的 808 点均吻合。 | 图 14 的标称振幅无法单独区分 0.0096 与 0.01。图 4 的偏差仍未解决。 |
+| [AlphaQubit 扩展数据图 2a 的三态先验](research/quantum-paper-lab/directions/qec/ALPHA_SIMPLEX_COMPARISON.md) | 同时满足全部读数要求泄漏先验为 0.09832% 至 0.10175%。图注 0.5% 只通过 833/1,035 项。 | 图形约束无法确认作图参数，公开样本的等效先验 0.1348% 也不在区间内。 |
+| [van Loock 等图 5、6 的带宽阈值](research/quantum-paper-lab/directions/control/BROADBAND_THRESHOLD_COMPARISON.md) | 连续模型的共同阈值即使取最优，最大误差仍为 0.11287，大于 0.05。步长 0.1、阈值 0.51 时十项全部吻合。 | 作者未说明带宽搜索步长，不能用离散诊断代替连续模型。 |
+| [Wang 等图 3 的装载概率](research/quantum-paper-lab/directions/rearrangement/TETRIS_LOADING_COMPARISON.md) | 50% 装载下，28 点预期不足率为 1.366704%，比正文高 1.186704 个百分点。 | 使期望落入正文窗口要超过 51.606% 的装载率，超出当前计数支持的范围。作者分母和重抽规则未知。 |
+| [Winklmann 等图 11 的阈值波动](research/quantum-paper-lab/directions/imaging-readout/DETECTION_MIXTURE_COMPARISON.md) | 72 组中，固定校准阈值通过 2 组，事后挑选单个阈值可解释 16 组，允许随机阈值也只能解释 29 组。 | 其余 43 组的期望误差无法由同一组内与类别及位置无关的阈值波动解释。 |
 
 ### 哪些条件还不能解释原图差异
 

@@ -1,0 +1,56 @@
+{
+  "experiment": {
+    "id": "rearrangement-atommovr-transport",
+    "direction": "rearrangement",
+    "script": "scripts/atommovr_transport.py"
+  },
+  "status": "passed",
+  "result_kind": "geometry_diagnostic",
+  "status_scope": "execution",
+  "exit_code": 0,
+  "paper_reproduced": false,
+  "scope": "对六个规模的同一批初态逐物种做一一匹配，求自由直达时的最小瓶颈距离。",
+  "command": [
+    "python3.11",
+    "-B",
+    "scripts/atommovr_transport.py",
+    "--output",
+    "replay/atommovr-transport/metrics.json"
+  ],
+  "test_command": [
+    "python3.11",
+    "-B",
+    "-m",
+    "unittest",
+    "discover",
+    "-s",
+    "tests",
+    "-p",
+    "test_atommovr_transport.py"
+  ],
+  "summary": "251 次相邻规模恢复中，最小瓶颈距离上升 179 次、不变 72 次。六个规模均有距离相同而成败相反的初态。",
+  "limitations": "直达分配不含路径阻挡，无法单靠这一距离解释作者和本地的成功率差异。",
+  "sha256": {
+    "results/atommovr-fig5c-20261210/arrays.npz": "d054206adb5bfc1af46f5af96553e8a06e3a4c821427126dcf0e9752e2764835",
+    "results/atommovr-fig5c-20261210/batches.zip": "72de46e3d84116688f0f3467e0f73c7b578c3823d69197e3248a14450fd8540c",
+    "results/atommovr-fig5c-20261210/initial-pool.npy": "7c1b3dcd2b4dee33d8a068cd1f11ae6594429c6ce3a9a5e4c4b5ec0bee3fe34e",
+    "results/atommovr-fig5c-20261210/metrics.json": "6f38c41b0f585da562c563f906d8cf9fd392f8e6b5ccca813fcb65a3632800f7",
+    "results/atommovr-fig5c-author-20261106/metrics.json": "b2b21cbf6b112e35558762279df6773010f9c0543ac419d81d98399c47443b6f",
+    "results/atommovr-pairs-20261215/endpoints.csv": "4b641c15e1a23fa2515fccb96e93bafd04d7e432b92e9a02105a59a5d77ad706",
+    "results/atommovr-transport-20261216/comparison.csv": "47f7a9f48f54653c626c5c7a82ab894aa60dc076a2672f7e369c4b5a33750e6f",
+    "results/atommovr-transport-20261216/metrics.json": "2bdaa36d3224a241899469b15b8e3d1ecb4ca6d186a0548b597871aaf02c5c34",
+    "results/atommovr-transport-20261216/protocol.md": "fac69efab149180345610922ce890bb35cd3a9793da5c0b8408b269873e59723",
+    "scripts/atommovr_pairs.py": "d58d21d15410660b7f62eb88ea925c011b5ba10e2373f0173d7181141ec62d51",
+    "scripts/atommovr_regions.py": "f9167a440543b82e521391f6ca7162e90be90294fa5735f0cc2df6bd04ab9988",
+    "scripts/atommovr_transport.py": "691a999215795c4f2b76ae8ec37aea0a1cffdb58542fa74e7c9bb2c992765932",
+    "scripts/run_atommovr_fig5c.py": "bc5813053c665fa7e55b29bcd0b1476c09682dd89863440f065af24137c00339",
+    "tests/test_atommovr_transport.py": "f14be6a98017f89228d1b0685634c2a315b838ffb13ffeab10441b87bb1a22b5"
+  },
+  "environment": {
+    "python": "3.11.15",
+    "packages": {}
+  },
+  "paper_id": "arxiv:2508.02670",
+  "paper": "https://arxiv.org/html/2508.02670v2",
+  "script_sha256": "691a999215795c4f2b76ae8ec37aea0a1cffdb58542fa74e7c9bb2c992765932"
+}

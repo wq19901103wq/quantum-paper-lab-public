@@ -1,0 +1,50 @@
+{
+  "experiment": {
+    "id": "imaging-readout-detection-mixture",
+    "direction": "imaging-readout",
+    "script": "scripts/detection_mixture.py"
+  },
+  "status": "passed",
+  "result_kind": "threshold_diagnostic",
+  "status_scope": "execution",
+  "exit_code": 0,
+  "paper_reproduced": false,
+  "scope": "对每组固定分数求误报与漏报的联合凸包，检查同时满足原图的阈值分布。",
+  "command": [
+    "python3.11",
+    "-B",
+    "scripts/detection_mixture.py",
+    "--output",
+    "replay/detection-mixture/metrics.json"
+  ],
+  "test_command": [
+    "python3.11",
+    "-B",
+    "-m",
+    "unittest",
+    "discover",
+    "-s",
+    "tests",
+    "-p",
+    "test_detection_mixture.py"
+  ],
+  "summary": "72 组中，固定校准阈值通过 2 组，事后挑选单个阈值可解释 16 组，允许随机阈值也只能解释 29 组。",
+  "limitations": "其余 43 组的期望误差无法由同一组内与类别及位置无关的阈值波动解释。",
+  "sha256": {
+    "results/detection-fig11-20261215/reference.csv": "4a7012e1d9caf5419cc60e8efc44a5a9235c58588f44f138c22c263320fb551c",
+    "results/detection-mixture-20261216/comparison.csv": "416554bfa0048043497cab309ad30a11ecf1e04717aa35eba12014ac59f9b906",
+    "results/detection-mixture-20261216/metrics.json": "4048d34cb98d7aa3954b6a57cb57461a9310a9eddd2badbadf9385333757f0ff",
+    "results/detection-mixture-20261216/protocol.md": "4795a386620612801181bf33f65c068a0eaa0ff5f6fb6c94efbd3742a283cf3c",
+    "results/detection-threshold-20261215/comparison.csv": "1f20fba8a5ffb18b399733711bdaf6e207eab4aeed830b6ab9d86b65dad11fd6",
+    "results/detection-threshold-20261215/ranks.npz": "4bec44f5b9ef19ea441a4fd901b17a5794cd8a500d4b763540fce6b53013a37b",
+    "scripts/detection_mixture.py": "b3430fa13795240ee0f5f205a7c9cb66c45c10cc1b6804da1c92eb4737708c51",
+    "tests/test_detection_mixture.py": "117d696fea9a6a9811aba5f79900c47d2cb89fe380c7cf3a3e599fc70b232f45"
+  },
+  "environment": {
+    "python": "3.11.15",
+    "packages": {}
+  },
+  "paper_id": "arxiv:2409.16856",
+  "paper": "https://arxiv.org/pdf/2409.16856v1#page=8",
+  "script_sha256": "b3430fa13795240ee0f5f205a7c9cb66c45c10cc1b6804da1c92eb4737708c51"
+}

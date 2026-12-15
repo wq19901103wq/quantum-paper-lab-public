@@ -1,6 +1,6 @@
 # 逐篇实现清单
 
-共 64 篇，391 项运行记录（含本地模拟与分析）；完整复现 4 篇。
+共 64 篇，398 项运行记录（含本地模拟与分析）；完整复现 4 篇。
 
 查跨方向的论文、方法和原文，可打开 [AI × 量子计算逐篇书目](docs/AI_QUANTUM_PAPERS.md)。本表按实现登记统计。
 
@@ -10,10 +10,10 @@
 
 | 方向 | 篇数 | 当前状态 |
 | --- | ---: | --- |
-| [原子重排](directions/rearrangement/PAPERS.md) | 10 | 60 项运行记录；完整复现 0 篇 |
-| [成像、光镊生成与读出](directions/imaging-readout/PAPERS.md) | 7 | 39 项运行记录；完整复现 0 篇 |
-| [实验控制与自动优化](directions/control/PAPERS.md) | 28 | 152 项运行记录；完整复现 1 篇 |
-| [纠错与神经解码](directions/qec/PAPERS.md) | 17 | 130 项运行记录；完整复现 3 篇 |
+| [原子重排](directions/rearrangement/PAPERS.md) | 10 | 62 项运行记录；完整复现 0 篇 |
+| [成像、光镊生成与读出](directions/imaging-readout/PAPERS.md) | 7 | 40 项运行记录；完整复现 0 篇 |
+| [实验控制与自动优化](directions/control/PAPERS.md) | 28 | 154 项运行记录；完整复现 1 篇 |
+| [纠错与神经解码](directions/qec/PAPERS.md) | 17 | 132 项运行记录；完整复现 3 篇 |
 | [编译与调度](directions/compilation/PAPERS.md) | 2 | 10 项运行记录；完整复现 0 篇 |
 
 状态分布：
@@ -418,3 +418,10 @@
 - [Fujii 图 14 的谱半径顺序](directions/control/results/fujii-order-20261216/metrics.json)：原顺序下两轴同时通过 0/640 点，任意重排后最多 62/640。 限制：仅靠重排不能解释差异，求和窗口和逐点权重仍待确认。
 - [Zhang 图 19 的统一校准偏差](directions/control/results/zhang-calibration-20261216/metrics.json)：在 Victor 参考面，即使允许探测效率变化，60 mW 的两个标记仍要求互不相容的参数。 限制：逐点调整输入能得到的解不能由共同校准偏差解释。
 - [Duan、Wang 与 Kimble 图 3D 的相关运动](directions/control/results/neutral-binary-20261216/metrics.json)：两个原子取等概率时，原文损失为 0.075154，正文衰减得到 0.141452，半衰减得到 0.075682。 限制：两种衰减下都无法用这一类相关相位解释原图，实际运动分布未知。
+- [Kimble 等表 II 的有效损失](directions/control/results/qnd-loss-20261216/metrics.json)：表 II 要求有效损失为 0.009901 至 0.010078，三种解释中只有 0.01 满足全部八项。图 13、14 的 808 点均吻合。 限制：图 14 的标称振幅无法单独区分 0.0096 与 0.01。图 4 的偏差仍未解决。
+- [Wang 等图 3 的装载概率](directions/rearrangement/results/tetris-loading-20261216/metrics.json)：50% 装载下，28 点预期不足率为 1.366704%，比正文高 1.186704 个百分点。 限制：使期望落入正文窗口要超过 51.606% 的装载率，超出当前计数支持的范围。作者分母和重抽规则未知。
+- [Winklmann 等图 11 的阈值波动](directions/imaging-readout/results/detection-mixture-20261216/metrics.json)：72 组中，固定校准阈值通过 2 组，事后挑选单个阈值可解释 16 组，允许随机阈值也只能解释 29 组。 限制：其余 43 组的期望误差无法由同一组内与类别及位置无关的阈值波动解释。
+- [Bluvstein 等扩展数据图 8a 的三条曲线](directions/qec/results/ed8a-correlated-20261216/metrics.json)：1,600 万次配对中普通匹配通过 2/6 个端点，关联匹配通过 0/6。7/9 的原图降幅为 19.38%，正文概括为约 17%。 限制：首轮多等待一次仅通过 1/6 个端点，作者匹配图与时序仍未知。
+- [AtomMovr 图 5c 的搬移距离与规模](directions/rearrangement/results/atommovr-transport-20261216/metrics.json)：251 次相邻规模恢复中，最小瓶颈距离上升 179 次、不变 72 次。六个规模均有距离相同而成败相反的初态。 限制：直达分配不含路径阻挡，无法单靠这一距离解释作者和本地的成功率差异。
+- [AlphaQubit 扩展数据图 2a 的三态先验](directions/qec/results/alpha-simplex-20261216/metrics.json)：同时满足全部读数要求泄漏先验为 0.09832% 至 0.10175%。图注 0.5% 只通过 833/1,035 项。 限制：图形约束无法确认作图参数，公开样本的等效先验 0.1348% 也不在区间内。
+- [van Loock 等图 5、6 的带宽阈值](directions/control/results/broadband-threshold-20261216/metrics.json)：连续模型的共同阈值即使取最优，最大误差仍为 0.11287，大于 0.05。步长 0.1、阈值 0.51 时十项全部吻合。 限制：作者未说明带宽搜索步长，不能用离散诊断代替连续模型。

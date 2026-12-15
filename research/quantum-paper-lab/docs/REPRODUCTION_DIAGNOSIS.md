@@ -8,6 +8,13 @@
 
 ![论文与本地指标差得很远时，先查哪里？ 物理模型与可见信息，逐项比较动力学、噪声和策略输入 → 方法及预算，核对原训练、基线、初值和停止规则 → 同口径计分，按原文主指标与选模规则重读结果 → 回到具体运行，用配置、轨迹和失败例定位仍未解释的差异。](assets/guide-reproduction-diagnosis.svg)
 
+## 从原图和已有样本找出配置差异
+
+- [中性原子图 8a](../directions/qec/ED8A_CORRELATED_COMPARISON.md)在同样的 1,600 万个样本上比较普通与关联匹配。关联匹配降低了大码距的错误数，抑制比却偏高。直接用原文约 17% 代替各曲线的降幅会错过 3/5 的上升。现按矢量标记给出三条线全部 60 点，保留正文和原有窗口。未知量仍包括初始时序和解码图。
+- [AtomMovr 图 5c](../directions/rearrangement/ATOMMOVR_TRANSPORT_COMPARISON.md)的目标按物种嵌套。扩大目标后瓶颈距离不会下降，这是集合关系。每个规模都能找到瓶颈距离相同却成败相反的试次，足以排除单一距离判定。[Tetris 图 3](../directions/rearrangement/TETRIS_LOADING_COMPARISON.md)要先去掉共用的 L=10 初态，再反解 27 组不足率的共同装载区间。用超过 51.6% 的装载率追平印刷期望会与已有计数冲突。
+- [Kimble 表 II](../directions/control/QND_LOSS_COMPARISON.md)同时约束功率和最小振幅，才把三个候选损失缩到 0.01。只看图 14 的标称振幅无法区分 0.0096 与 0.01。[宽带传态](../directions/control/BROADBAND_THRESHOLD_COMPARISON.md)的连续阈值无共同解，步长 0.1 时才可解释十个印刷数，步长仍未获原文确认。
+- [AlphaQubit 图 2a](../directions/qec/ALPHA_SIMPLEX_COMPARISON.md)同时约束堆叠后验的两条边界和中间宽度，即使允许前两态不等权，也排除图注 0.5%。[单原子成像图 11](../directions/imaging-readout/DETECTION_MIXTURE_COMPARISON.md)用同一排序下误报和漏报的联合凸包，避免给两类错误各挑一个阈值。任意与类别无关的阈值混合也只能解释 29/72 组。
+
 ## 找回发布数据后怎样复现原图
 
 - [GraphQEC 图 S1](../directions/qec/GRAPHQEC_COLOR_COMPARISON.md)从仓库历次发布附件找回颜色码权重与新版 414 行表。首发计数与原图 28 个标记的最大位置差为 0.00193 PDF 点以内。用 41,903 种综合征复用 292 万次神经网络预测，保留每次抽样的真值。两条曲线共 28 点达标。BP-OSD 在 Z 检查全部 4,096 种输入上穷举后，本地与 GitHub v2 的计数均在预期范围，首发仅 4/14 点满足。改 ZX 的单点比原配置偏差更大。初次多进程穷举遇到共享内存限制，重复安装 CPU 适配也报错，改为单进程只装一次后，14 点预测摘要与抽样一致。

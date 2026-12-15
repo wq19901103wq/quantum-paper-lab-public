@@ -5113,6 +5113,81 @@
         "quantum-networks",
         "reproduction-methods"
       ]
+    },
+    {
+      "id": "qnd-loss-comparison",
+      "path": "directions/control/QND_LOSS_COMPARISON.md",
+      "title": "Kimble 等表 II 的有效损失",
+      "category": "implementation",
+      "summary": "把振幅与功率分别反解为损失区间，与图 13、14 的 808 个读数对照。",
+      "topic_ids": [
+        "kimble-lab",
+        "quantum-squeezing",
+        "reproduction-methods"
+      ]
+    },
+    {
+      "id": "tetris-loading-comparison",
+      "path": "directions/rearrangement/TETRIS_LOADING_COMPARISON.md",
+      "title": "Wang 等图 3 的装载概率",
+      "category": "implementation",
+      "summary": "从 27 组独立初态的不足次数反推共同装载率，比较正文 0.18% 所需装载率。",
+      "topic_ids": [
+        "rearrangement"
+      ]
+    },
+    {
+      "id": "detection-mixture-comparison",
+      "path": "directions/imaging-readout/DETECTION_MIXTURE_COMPARISON.md",
+      "title": "Winklmann 等图 11 的阈值波动",
+      "category": "implementation",
+      "summary": "对每组固定分数求误报与漏报的联合凸包，检查同时满足原图的阈值分布。",
+      "topic_ids": [
+        "imaging-readout"
+      ]
+    },
+    {
+      "id": "ed8a-correlated-comparison",
+      "path": "directions/qec/ED8A_CORRELATED_COMPARISON.md",
+      "title": "Bluvstein 等扩展数据图 8a 的三条曲线",
+      "category": "implementation",
+      "summary": "从正式 PDF 读取全部 60 个抑制比，对同一批样本做三种解码，另测首轮等待。",
+      "topic_ids": [
+        "neutral-atom-decoding"
+      ]
+    },
+    {
+      "id": "atommovr-transport-comparison",
+      "path": "directions/rearrangement/ATOMMOVR_TRANSPORT_COMPARISON.md",
+      "title": "AtomMovr 图 5c 的搬移距离与规模",
+      "category": "implementation",
+      "summary": "对六个规模的同一批初态逐物种做一一匹配，求自由直达时的最小瓶颈距离。",
+      "topic_ids": [
+        "rearrangement"
+      ]
+    },
+    {
+      "id": "alpha-simplex-comparison",
+      "path": "directions/qec/ALPHA_SIMPLEX_COMPARISON.md",
+      "title": "AlphaQubit 扩展数据图 2a 的三态先验",
+      "category": "implementation",
+      "summary": "解除前两种状态等权的限制，用全部 1,035 个后验读数求先验可行域。",
+      "topic_ids": [
+        "neural-decoding"
+      ]
+    },
+    {
+      "id": "broadband-threshold-comparison",
+      "path": "directions/control/BROADBAND_THRESHOLD_COMPARISON.md",
+      "title": "van Loock 等图 5、6 的带宽阈值",
+      "category": "implementation",
+      "summary": "用十个正文带宽反求连续与离散阈值区间，计算连续模型的最小最大偏差。",
+      "topic_ids": [
+        "kimble-lab",
+        "quantum-networks",
+        "quantum-squeezing",
+        "reproduction-methods"
+      ]
     }
   ],
   "search_goal_groups": [
@@ -8338,7 +8413,8 @@
         "waiting-stability-comparison",
         "method-selection",
         "qec-error-rate-comparability",
-        "ed8a-rounds-comparison"
+        "ed8a-rounds-comparison",
+        "ed8a-correlated-comparison"
       ],
       "relations": [
         {
@@ -8515,6 +8591,11 @@
           "catalog": "runs",
           "id": "qec-ed8a-rounds",
           "reason": "固定 20 个电路，把同一组检测事件交给分解和未分解两种匹配图。"
+        },
+        {
+          "catalog": "runs",
+          "id": "qec-ed8a-correlated",
+          "reason": "从正式 PDF 读取全部 60 个抑制比，对同一批样本做三种解码，另测首轮等待。"
         }
       ]
     },
@@ -8568,7 +8649,8 @@
         "graphqec-statistics-comparison",
         "yan-incremental-comparison",
         "alpha-readout-comparison",
-        "graphqec-color-comparison"
+        "graphqec-color-comparison",
+        "alpha-simplex-comparison"
       ],
       "relations": [
         {
@@ -8765,6 +8847,11 @@
           "catalog": "runs",
           "id": "qec-graphqec-color",
           "reason": "用作者权重和两种基线模拟码距 3 的颜色码，按 14 个噪声率比较原始计数，并穷举 Z 检查的逻辑错误率。"
+        },
+        {
+          "catalog": "runs",
+          "id": "qec-alpha-simplex",
+          "reason": "解除前两种状态等权的限制，用全部 1,035 个后验读数求先验可行域。"
         }
       ]
     },
@@ -9516,7 +9603,9 @@
         "atommovr-pairs-comparison",
         "atommovr-regions-comparison",
         "mmh-center-comparison",
-        "ppo-loading-comparison"
+        "ppo-loading-comparison",
+        "tetris-loading-comparison",
+        "atommovr-transport-comparison"
       ],
       "relations": [
         {
@@ -9783,6 +9872,16 @@
           "catalog": "runs",
           "id": "rearrangement-ppo-loading",
           "reason": "按左右两半的装载数计算最短合法移动的均值和标准差，比较独立装载与固定总数。"
+        },
+        {
+          "catalog": "runs",
+          "id": "rearrangement-tetris-loading",
+          "reason": "从 27 组独立初态的不足次数反推共同装载率，比较正文 0.18% 所需装载率。"
+        },
+        {
+          "catalog": "runs",
+          "id": "rearrangement-atommovr-transport",
+          "reason": "对六个规模的同一批初态逐物种做一一匹配，求自由直达时的最小瓶颈距离。"
         }
       ]
     },
@@ -9818,7 +9917,8 @@
         "lin-complex-comparison",
         "detection-threshold-comparison",
         "detection-replay-comparison",
-        "detection-joint-comparison"
+        "detection-joint-comparison",
+        "detection-mixture-comparison"
       ],
       "relations": [
         {
@@ -9950,6 +10050,11 @@
           "catalog": "runs",
           "id": "imaging-readout-detection-joint",
           "reason": "在相同阈值下联立误报、漏报和两类方差，并与仿真计数比较。"
+        },
+        {
+          "catalog": "runs",
+          "id": "imaging-readout-detection-mixture",
+          "reason": "对每组固定分数求误报与漏报的联合凸包，检查同时满足原图的阈值分布。"
         }
       ]
     },
@@ -10661,7 +10766,9 @@
         "lahiri-logical-comparison",
         "fujii-order-comparison",
         "zhang-calibration-comparison",
-        "neutral-binary-comparison"
+        "neutral-binary-comparison",
+        "qnd-loss-comparison",
+        "broadband-threshold-comparison"
       ],
       "relations": [
         {
@@ -11573,6 +11680,16 @@
           "catalog": "runs",
           "id": "control-neutral-binary",
           "reason": "共享四个等权相位，原子独立选同相或反相，求解两组亮态并检查整个概率区间。"
+        },
+        {
+          "catalog": "runs",
+          "id": "control-qnd-loss",
+          "reason": "把振幅与功率分别反解为损失区间，与图 13、14 的 808 个读数对照。"
+        },
+        {
+          "catalog": "runs",
+          "id": "control-broadband-threshold",
+          "reason": "用十个正文带宽反求连续与离散阈值区间，计算连续模型的最小最大偏差。"
         }
       ]
     },
@@ -12170,7 +12287,9 @@
         "broadband-cavity-comparison",
         "cpf-ensemble-comparison",
         "zhang-calibration-comparison",
-        "neutral-binary-comparison"
+        "neutral-binary-comparison",
+        "qnd-loss-comparison",
+        "broadband-threshold-comparison"
       ],
       "relations": [
         {
@@ -14144,6 +14263,16 @@
           "catalog": "runs",
           "id": "control-neutral-binary",
           "reason": "共享四个等权相位，原子独立选同相或反相，求解两组亮态并检查整个概率区间。"
+        },
+        {
+          "catalog": "runs",
+          "id": "control-qnd-loss",
+          "reason": "把振幅与功率分别反解为损失区间，与图 13、14 的 808 个读数对照。"
+        },
+        {
+          "catalog": "runs",
+          "id": "control-broadband-threshold",
+          "reason": "用十个正文带宽反求连续与离散阈值区间，计算连续模型的最小最大偏差。"
         }
       ]
     },
@@ -14434,7 +14563,8 @@
         "broadband-cavity-comparison",
         "cpf-ensemble-comparison",
         "zhang-calibration-comparison",
-        "neutral-binary-comparison"
+        "neutral-binary-comparison",
+        "broadband-threshold-comparison"
       ],
       "relations": [
         {
@@ -14811,6 +14941,11 @@
           "catalog": "runs",
           "id": "control-neutral-binary",
           "reason": "共享四个等权相位，原子独立选同相或反相，求解两组亮态并检查整个概率区间。"
+        },
+        {
+          "catalog": "runs",
+          "id": "control-broadband-threshold",
+          "reason": "用十个正文带宽反求连续与离散阈值区间，计算连续模型的最小最大偏差。"
         }
       ]
     },
@@ -15220,7 +15355,9 @@
         "bk-projection-comparison",
         "qnd-spectrum-comparison",
         "broadband-cavity-comparison",
-        "takeno-phase-comparison"
+        "takeno-phase-comparison",
+        "qnd-loss-comparison",
+        "broadband-threshold-comparison"
       ],
       "relations": [
         {
@@ -15402,6 +15539,16 @@
           "catalog": "runs",
           "id": "control-takeno-phase",
           "reason": "利用压缩与反压缩的线性噪声和排除逐档相位、损耗和阈值变化。"
+        },
+        {
+          "catalog": "runs",
+          "id": "control-qnd-loss",
+          "reason": "把振幅与功率分别反解为损失区间，与图 13、14 的 808 个读数对照。"
+        },
+        {
+          "catalog": "runs",
+          "id": "control-broadband-threshold",
+          "reason": "用十个正文带宽反求连续与离散阈值区间，计算连续模型的最小最大偏差。"
         }
       ]
     },
@@ -15940,7 +16087,8 @@
         "atommovr-supply-comparison",
         "atommovr-time-comparison",
         "atommovr-pairs-comparison",
-        "atommovr-regions-comparison"
+        "atommovr-regions-comparison",
+        "atommovr-transport-comparison"
       ]
     },
     {
@@ -15966,7 +16114,8 @@
         "atommovr-supply-comparison",
         "atommovr-time-comparison",
         "atommovr-pairs-comparison",
-        "atommovr-regions-comparison"
+        "atommovr-regions-comparison",
+        "atommovr-transport-comparison"
       ]
     },
     {
@@ -20895,7 +21044,8 @@
         "qnd-fixed-comparison",
         "qnd-minimax-comparison",
         "qnd-phase-comparison",
-        "qnd-spectrum-comparison"
+        "qnd-spectrum-comparison",
+        "qnd-loss-comparison"
       ],
       "related_source_ids": [
         "kimble-author-feed"
@@ -21148,7 +21298,8 @@
         "kimble-lab",
         "broadband-comparison",
         "broadband-grid-comparison",
-        "broadband-cavity-comparison"
+        "broadband-cavity-comparison",
+        "broadband-threshold-comparison"
       ],
       "related_source_ids": [
         "kimble-author-feed"

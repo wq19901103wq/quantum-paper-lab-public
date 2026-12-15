@@ -1,0 +1,49 @@
+{
+  "experiment": {
+    "id": "qec-alpha-simplex",
+    "direction": "qec",
+    "script": "scripts/alpha_simplex.py"
+  },
+  "status": "passed",
+  "result_kind": "prior_diagnostic",
+  "status_scope": "execution",
+  "exit_code": 0,
+  "paper_reproduced": false,
+  "scope": "解除前两种状态等权的限制，用全部 1,035 个后验读数求先验可行域。",
+  "command": [
+    "python3.11",
+    "-B",
+    "scripts/alpha_simplex.py",
+    "--output",
+    "replay/alpha-simplex/metrics.json"
+  ],
+  "test_command": [
+    "python3.11",
+    "-B",
+    "-m",
+    "unittest",
+    "discover",
+    "-s",
+    "tests",
+    "-p",
+    "test_alpha_simplex.py"
+  ],
+  "summary": "同时满足全部读数要求泄漏先验为 0.09832% 至 0.10175%。图注 0.5% 只通过 833/1,035 项。",
+  "limitations": "图形约束无法确认作图参数，公开样本的等效先验 0.1348% 也不在区间内。",
+  "sha256": {
+    "results/alpha-readout-20261215/reference.csv": "fd3ca6333e71ba3e216c0ab9498b568cb249a9beb41df44fe0a90038976d7962",
+    "results/alpha-simplex-20261216/comparison.csv": "ecbe86c76343fe6da18308b03c907166a58a47e3c354e6469f4f9661f5a1d4da",
+    "results/alpha-simplex-20261216/metrics.json": "ddf33da6748a05165adca9605cd90d029820b5bdd211dcdd27b3ac1e1cb7108e",
+    "results/alpha-simplex-20261216/protocol.md": "7ece2d19eb4bb9cf6f5497e11a7fa0044021b21d486f91c83dd2ab8cf2e5c18a",
+    "scripts/alpha_readout.py": "56ce7534e8e86ac7cf7226fc3cdfc66181feee2e8002fc64b43efcbdce7e6195",
+    "scripts/alpha_simplex.py": "2385cf8f09d6bafca511da37e2894458687c3111050157a8ec47092bb7715a09",
+    "tests/test_alpha_simplex.py": "dbd47d3cf1551c6c22b64220477475f30d66746acf27ff533aa33ce7a7f8b527"
+  },
+  "environment": {
+    "python": "3.11.15",
+    "packages": {}
+  },
+  "paper_id": "alphaqubit",
+  "paper": "https://doi.org/10.1038/s41586-024-08148-8",
+  "script_sha256": "2385cf8f09d6bafca511da37e2894458687c3111050157a8ec47092bb7715a09"
+}

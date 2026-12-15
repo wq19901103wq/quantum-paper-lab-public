@@ -1,0 +1,370 @@
+{
+  "experiment": {
+    "id": "control-qnd-loss",
+    "direction": "control",
+    "script": "scripts/qnd_loss.py"
+  },
+  "status": "passed",
+  "scope": "Table II loss interpretations, printed-value inversion, Fig. 13/14 recheck",
+  "paper_reproduced": false,
+  "parameters": {
+    "s": 0.1,
+    "mu_tolerance": 0.005,
+    "p_tolerance": 0.05,
+    "figure_relative_tolerance": 0.03,
+    "loss_hypotheses": [
+      0.001,
+      0.0096,
+      0.01
+    ],
+    "printed_table2": {
+      "conv": {
+        "mu": 1.0,
+        "p": 1.0
+      },
+      "si": {
+        "mu": 0.32,
+        "p": 1.0
+      },
+      "vo": {
+        "mu": 0.32,
+        "p": 10.0
+      },
+      "sv": {
+        "mu": 0.18,
+        "p": 3.2
+      }
+    }
+  },
+  "table_minima": {
+    "0.0010": {
+      "conv": {
+        "mu": 1.0,
+        "p": 0.9999999764388696,
+        "analytic_mu": 1.0,
+        "analytic_p": 1.0,
+        "mu_minus_analytic": 0.0,
+        "p_minus_analytic": -2.356113038004537e-08
+      },
+      "si": {
+        "mu": 0.31622776601683794,
+        "p": 0.9999999824680663,
+        "analytic_mu": 0.31622776601683794,
+        "analytic_p": 1.0,
+        "mu_minus_analytic": 0.0,
+        "p_minus_analytic": -1.753193368259076e-08
+      },
+      "vo": {
+        "mu": 0.17782794100389226,
+        "p": 31.622776239205287,
+        "analytic_mu": 0.1778279410038923,
+        "analytic_p": 31.622776601683793,
+        "mu_minus_analytic": -2.7755575615628914e-17,
+        "p_minus_analytic": -3.624785058775615e-07
+      },
+      "sv": {
+        "mu": 0.1,
+        "p": 9.99999975601771,
+        "analytic_mu": 0.1,
+        "analytic_p": 10.0,
+        "mu_minus_analytic": 0.0,
+        "p_minus_analytic": -2.4398229037103647e-07
+      }
+    },
+    "0.0096": {
+      "conv": {
+        "mu": 1.0,
+        "p": 0.9999999764388696,
+        "analytic_mu": 1.0,
+        "analytic_p": 1.0,
+        "mu_minus_analytic": 0.0,
+        "p_minus_analytic": -2.356113038004537e-08
+      },
+      "si": {
+        "mu": 0.31622776601683794,
+        "p": 0.9999999824680663,
+        "analytic_mu": 0.31622776601683794,
+        "analytic_p": 1.0,
+        "mu_minus_analytic": 0.0,
+        "p_minus_analytic": -1.753193368259076e-08
+      },
+      "vo": {
+        "mu": 0.3130169160146574,
+        "p": 10.206207164366441,
+        "analytic_mu": 0.3130169160146575,
+        "analytic_p": 10.206207261596576,
+        "mu_minus_analytic": -5.551115123125783e-17,
+        "p_minus_analytic": -9.723013505436029e-08
+      },
+      "sv": {
+        "mu": 0.1760223473586787,
+        "p": 3.227486077504508,
+        "analytic_mu": 0.17602234735867867,
+        "analytic_p": 3.2274861218395143,
+        "mu_minus_analytic": 2.7755575615628914e-17,
+        "p_minus_analytic": -4.433500633282961e-08
+      }
+    },
+    "0.0100": {
+      "conv": {
+        "mu": 1.0,
+        "p": 0.9999999764388696,
+        "analytic_mu": 1.0,
+        "analytic_p": 1.0,
+        "mu_minus_analytic": 0.0,
+        "p_minus_analytic": -2.356113038004537e-08
+      },
+      "si": {
+        "mu": 0.31622776601683794,
+        "p": 0.9999999824680663,
+        "analytic_mu": 0.31622776601683794,
+        "analytic_p": 1.0,
+        "mu_minus_analytic": 0.0,
+        "p_minus_analytic": -1.753193368259076e-08
+      },
+      "vo": {
+        "mu": 0.316227766016838,
+        "p": 9.999999791559338,
+        "analytic_mu": 0.31622776601683794,
+        "analytic_p": 10.0,
+        "mu_minus_analytic": 5.551115123125783e-17,
+        "p_minus_analytic": -2.0844066206393563e-07
+      },
+      "sv": {
+        "mu": 0.17782794100389226,
+        "p": 3.1622776221420956,
+        "analytic_mu": 0.1778279410038923,
+        "analytic_p": 3.1622776601683795,
+        "mu_minus_analytic": -2.7755575615628914e-17,
+        "p_minus_analytic": -3.8026283899483815e-08
+      }
+    }
+  },
+  "table2_inversion": {
+    "s": 0.1,
+    "mu_tolerance": 0.005,
+    "p_tolerance": 0.05,
+    "constraints": [
+      {
+        "scheme": "conv",
+        "quantity": "mu",
+        "printed": 1.0,
+        "tolerance": 0.005,
+        "contains_loss": false,
+        "model_value": 1.0,
+        "delta": 0.0,
+        "within_tolerance": true
+      },
+      {
+        "scheme": "conv",
+        "quantity": "p",
+        "printed": 1.0,
+        "tolerance": 0.05,
+        "contains_loss": false,
+        "model_value": 1.0,
+        "delta": 0.0,
+        "within_tolerance": true
+      },
+      {
+        "scheme": "si",
+        "quantity": "mu",
+        "printed": 0.32,
+        "tolerance": 0.005,
+        "contains_loss": false,
+        "model_value": 0.31622776601683794,
+        "delta": -0.0037722339831620655,
+        "within_tolerance": true
+      },
+      {
+        "scheme": "si",
+        "quantity": "p",
+        "printed": 1.0,
+        "tolerance": 0.05,
+        "contains_loss": false,
+        "model_value": 1.0,
+        "delta": 0.0,
+        "within_tolerance": true
+      },
+      {
+        "scheme": "vo",
+        "quantity": "mu",
+        "printed": 0.32,
+        "tolerance": 0.005,
+        "contains_loss": true,
+        "monotone": "increasing",
+        "interval": [
+          0.009845600625000001,
+          0.011156640625000002
+        ]
+      },
+      {
+        "scheme": "vo",
+        "quantity": "p",
+        "printed": 10.0,
+        "tolerance": 0.05,
+        "contains_loss": true,
+        "monotone": "decreasing",
+        "interval": [
+          0.009900745031063586,
+          0.010100755031438601
+        ]
+      },
+      {
+        "scheme": "sv",
+        "quantity": "mu",
+        "printed": 0.18,
+        "tolerance": 0.005,
+        "contains_loss": true,
+        "monotone": "increasing",
+        "interval": [
+          0.009378906249999997,
+          0.011713506249999998
+        ]
+      },
+      {
+        "scheme": "sv",
+        "quantity": "p",
+        "printed": 3.2,
+        "tolerance": 0.05,
+        "contains_loss": true,
+        "monotone": "decreasing",
+        "interval": [
+          0.009467455621301775,
+          0.010078105316200552
+        ]
+      }
+    ],
+    "intersection": [
+      0.009900745031063586,
+      0.010078105316200552
+    ],
+    "intersection_nonempty": true,
+    "compatible_hypotheses": [
+      0.01
+    ],
+    "hypothesis_checks": {
+      "0.0010": {
+        "failures": [
+          "vo.mu",
+          "vo.p",
+          "sv.mu",
+          "sv.p"
+        ],
+        "passed": 4,
+        "compatible_with_all_printed": false
+      },
+      "0.0096": {
+        "failures": [
+          "vo.mu",
+          "vo.p"
+        ],
+        "passed": 6,
+        "compatible_with_all_printed": false
+      },
+      "0.0100": {
+        "failures": [],
+        "passed": 8,
+        "compatible_with_all_printed": true
+      }
+    }
+  },
+  "figures": {
+    "13": {
+      "nominal_sigma": [
+        0.32,
+        1.0,
+        3.2
+      ],
+      "loss_constraint": null,
+      "reason": "normalized to unit minimum; sigma are nominal shape parameters",
+      "count": 303,
+      "passed": 303,
+      "max_relative_error": 0.011956513440580522,
+      "curves": {
+        "1": {
+          "count": 101,
+          "passed": 101,
+          "max_relative_error": 0.00021207211645786015
+        },
+        "3.2": {
+          "count": 101,
+          "passed": 101,
+          "max_relative_error": 0.011956513440580522
+        },
+        "0.32": {
+          "count": 101,
+          "passed": 101,
+          "max_relative_error": 0.011886122724581935
+        }
+      }
+    },
+    "14": {
+      "nominal_sigma": [
+        0.32,
+        0.56,
+        1.0,
+        3.2
+      ],
+      "nominal_scale": 0.18,
+      "weighting": "0.18/sqrt(x)",
+      "sql": "1/sqrt(x)",
+      "loss_constraint": {
+        "quantity": "mu_sv=(s*eps*)^(1/4)",
+        "tolerance": 0.005,
+        "interval": [
+          0.009378906249999997,
+          0.011713506249999998
+        ],
+        "compatible_hypotheses": [
+          0.0096,
+          0.01
+        ],
+        "exact_scale_loss": 0.010497599999999998
+      },
+      "reason": "only the 0.18 prefactor is mu_sv; sigma, SQL and the thermal-noise dashed background are not inverted",
+      "count": 505,
+      "passed": 505,
+      "max_relative_error": 0.012137746816152352,
+      "curves": {
+        "1": {
+          "count": 101,
+          "passed": 101,
+          "max_relative_error": 0.00026828661386580916
+        },
+        "3.2": {
+          "count": 101,
+          "passed": 101,
+          "max_relative_error": 0.012137746816152352
+        },
+        "0.56": {
+          "count": 101,
+          "passed": 101,
+          "max_relative_error": 0.004403140000466446
+        },
+        "0.32": {
+          "count": 101,
+          "passed": 101,
+          "max_relative_error": 0.01189453462921353
+        },
+        "SQL": {
+          "count": 101,
+          "passed": 101,
+          "max_relative_error": 0.0001742324540046379
+        }
+      }
+    }
+  },
+  "monotonicity": {
+    "vo_mu": "d/dloss loss^(1/4) = (1/4) loss^(-3/4) > 0",
+    "sv_mu": "d/dloss (s loss)^(1/4) = (1/4) s^(1/4) loss^(-3/4) > 0",
+    "vo_p": "d/dloss loss^(-1/2) = -(1/2) loss^(-3/2) < 0",
+    "sv_p": "d/dloss sqrt(s) loss^(-1/2) = -(1/2) sqrt(s) loss^(-3/2) < 0"
+  },
+  "limitations": [
+    "Table II printed numbers are rounded; inversion uses original absolute tolerances 0.005 and 0.05.",
+    "Fig. 14 scale 0.18 alone admits both 0.0096 and 0.01; exact use gives 0.0104976.",
+    "Fig. 13 curves are normalized and give no constraint on effective loss.",
+    "Other loss measures and the thermal-noise dashed curve are not the effective quantum loss.",
+    "Overall paper reproduction remains partial because of the Fig. 4 fixed-angle curve; not revisited here."
+  ]
+}

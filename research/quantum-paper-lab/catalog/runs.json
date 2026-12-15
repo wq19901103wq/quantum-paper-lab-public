@@ -4074,6 +4074,76 @@
       "metrics_path": "directions/control/results/neutral-binary-20261216/metrics.json",
       "run_path": "directions/control/results/neutral-binary-20261216/run.json",
       "paper_reproduced": false
+    },
+    {
+      "id": "control-qnd-loss",
+      "direction": "control",
+      "title": "Kimble 等表 II 的有效损失",
+      "summary": "表 II 要求有效损失为 0.009901 至 0.010078，三种解释中只有 0.01 满足全部八项。图 13、14 的 808 点均吻合。",
+      "limitations": "图 14 的标称振幅无法单独区分 0.0096 与 0.01。图 4 的偏差仍未解决。",
+      "metrics_path": "directions/control/results/qnd-loss-20261216/metrics.json",
+      "run_path": "directions/control/results/qnd-loss-20261216/run.json",
+      "paper_reproduced": false
+    },
+    {
+      "id": "rearrangement-tetris-loading",
+      "direction": "rearrangement",
+      "title": "Wang 等图 3 的装载概率",
+      "summary": "50% 装载下，28 点预期不足率为 1.366704%，比正文高 1.186704 个百分点。",
+      "limitations": "使期望落入正文窗口要超过 51.606% 的装载率，超出当前计数支持的范围。作者分母和重抽规则未知。",
+      "metrics_path": "directions/rearrangement/results/tetris-loading-20261216/metrics.json",
+      "run_path": "directions/rearrangement/results/tetris-loading-20261216/run.json",
+      "paper_reproduced": false
+    },
+    {
+      "id": "imaging-readout-detection-mixture",
+      "direction": "imaging-readout",
+      "title": "Winklmann 等图 11 的阈值波动",
+      "summary": "72 组中，固定校准阈值通过 2 组，事后挑选单个阈值可解释 16 组，允许随机阈值也只能解释 29 组。",
+      "limitations": "其余 43 组的期望误差无法由同一组内与类别及位置无关的阈值波动解释。",
+      "metrics_path": "directions/imaging-readout/results/detection-mixture-20261216/metrics.json",
+      "run_path": "directions/imaging-readout/results/detection-mixture-20261216/run.json",
+      "paper_reproduced": false
+    },
+    {
+      "id": "qec-ed8a-correlated",
+      "direction": "qec",
+      "title": "Bluvstein 等扩展数据图 8a 的三条曲线",
+      "summary": "1,600 万次配对中普通匹配通过 2/6 个端点，关联匹配通过 0/6。7/9 的原图降幅为 19.38%，正文概括为约 17%。",
+      "limitations": "首轮多等待一次仅通过 1/6 个端点，作者匹配图与时序仍未知。",
+      "metrics_path": "directions/qec/results/ed8a-correlated-20261216/metrics.json",
+      "run_path": "directions/qec/results/ed8a-correlated-20261216/run.json",
+      "paper_reproduced": false
+    },
+    {
+      "id": "rearrangement-atommovr-transport",
+      "direction": "rearrangement",
+      "title": "AtomMovr 图 5c 的搬移距离与规模",
+      "summary": "251 次相邻规模恢复中，最小瓶颈距离上升 179 次、不变 72 次。六个规模均有距离相同而成败相反的初态。",
+      "limitations": "直达分配不含路径阻挡，无法单靠这一距离解释作者和本地的成功率差异。",
+      "metrics_path": "directions/rearrangement/results/atommovr-transport-20261216/metrics.json",
+      "run_path": "directions/rearrangement/results/atommovr-transport-20261216/run.json",
+      "paper_reproduced": false
+    },
+    {
+      "id": "qec-alpha-simplex",
+      "direction": "qec",
+      "title": "AlphaQubit 扩展数据图 2a 的三态先验",
+      "summary": "同时满足全部读数要求泄漏先验为 0.09832% 至 0.10175%。图注 0.5% 只通过 833/1,035 项。",
+      "limitations": "图形约束无法确认作图参数，公开样本的等效先验 0.1348% 也不在区间内。",
+      "metrics_path": "directions/qec/results/alpha-simplex-20261216/metrics.json",
+      "run_path": "directions/qec/results/alpha-simplex-20261216/run.json",
+      "paper_reproduced": false
+    },
+    {
+      "id": "control-broadband-threshold",
+      "direction": "control",
+      "title": "van Loock 等图 5、6 的带宽阈值",
+      "summary": "连续模型的共同阈值即使取最优，最大误差仍为 0.11287，大于 0.05。步长 0.1、阈值 0.51 时十项全部吻合。",
+      "limitations": "作者未说明带宽搜索步长，不能用离散诊断代替连续模型。",
+      "metrics_path": "directions/control/results/broadband-threshold-20261216/metrics.json",
+      "run_path": "directions/control/results/broadband-threshold-20261216/run.json",
+      "paper_reproduced": false
     }
   ]
 }
