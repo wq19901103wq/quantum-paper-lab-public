@@ -3534,6 +3534,66 @@
       "metrics_path": "directions/qec/results/mek-truncation-20261215/metrics.json",
       "run_path": "directions/qec/results/mek-truncation-20261215/run.json",
       "paper_reproduced": false
+    },
+    {
+      "id": "rearrangement-atommovr-pairs",
+      "direction": "rearrangement",
+      "title": "AtomMovr 图 5c 的规模效应",
+      "summary": "144 位点的基线成功率为 9.5%，原图 6.3%，差 +3.2 个百分点。905 次失败中 886 次两类错误并存。",
+      "limitations": "作者没有提供逐次初态，无法配对两批样本。",
+      "metrics_path": "directions/rearrangement/results/atommovr-pairs-20261215/metrics.json",
+      "run_path": "directions/rearrangement/results/atommovr-pairs-20261215/run.json",
+      "paper_reproduced": false
+    },
+    {
+      "id": "control-fujii-esn",
+      "direction": "control",
+      "title": "Fujii 与 Nakajima 图 14 的经典基线",
+      "summary": "正文条件下 STM 通过 606/640，PC 通过 1/640，两轴同时通过 0 点。去掉 PC 零延迟项后同时通过 604 点。",
+      "limitations": "图 14 的逐点谱半径、权重和实际求和范围未确认。",
+      "metrics_path": "directions/control/results/fujii-esn-20261215/metrics.json",
+      "run_path": "directions/control/results/fujii-esn-20261215/run.json",
+      "paper_reproduced": false
+    },
+    {
+      "id": "control-cpf-survival",
+      "direction": "control",
+      "title": "Duan 与 Kimble 图 2 的光子门",
+      "summary": "主条件下 T=240 的最大投影保真度为 0.996921，原图为 0.998696，差 −0.001775。三种衰减约定均没有一组权重通过图 2b 五点。",
+      "limitations": "作者的保真度和衰减约定仍待确认。",
+      "metrics_path": "directions/control/results/cpf-survival-20261215/metrics.json",
+      "run_path": "directions/control/results/cpf-survival-20261215/run.json",
+      "paper_reproduced": false
+    },
+    {
+      "id": "control-bk-projection",
+      "direction": "control",
+      "title": "Braunstein 与 Kimble 图 2 的相空间轮廓",
+      "summary": "连续投影下输入轮廓的最大偏差为 9.76 像素，归一化输出为 68.99 像素，超过 12 像素容差。",
+      "limitations": "原始离散输入轮廓有两处超差，纵幅差异仍待解释。",
+      "metrics_path": "directions/control/results/bk-projection-20261215/metrics.json",
+      "run_path": "directions/control/results/bk-projection-20261215/run.json",
+      "paper_reproduced": false
+    },
+    {
+      "id": "qec-colmenarez-counts",
+      "direction": "qec",
+      "title": "Colmenarez 等图 5 加态的采样次数",
+      "summary": "原仿真仍通过 360/362 点。假设坐标相对误差至多万分之一，362 点同时兼容千万次一倍标准误和四千万次两倍标准误。",
+      "limitations": "作者采样次数与区间倍数无法分别确认。",
+      "metrics_path": "directions/qec/results/colmenarez-counts-20261215/metrics.json",
+      "run_path": "directions/qec/results/colmenarez-counts-20261215/run.json",
+      "paper_reproduced": false
+    },
+    {
+      "id": "qec-lahiri-automorphisms",
+      "direction": "qec",
+      "title": "Lahiri 与 Marquardt 表 I 的逻辑字",
+      "summary": "表 I 为 010101000000，固定基为 010010000011，相差 5 位。144 个合法映射中最少仍差 3 位。",
+      "limitations": "未取得完整的有序逻辑算符，未排除其他基或更一般的置换。",
+      "metrics_path": "directions/qec/results/lahiri-automorphisms-20261215/metrics.json",
+      "run_path": "directions/qec/results/lahiri-automorphisms-20261215/run.json",
+      "paper_reproduced": false
     }
   ]
 }

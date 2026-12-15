@@ -1,0 +1,46 @@
+{
+  "experiment": {
+    "id": "control-bk-projection",
+    "direction": "control",
+    "script": "scripts/bk_projection.py"
+  },
+  "status": "passed",
+  "result_kind": "diagnostic",
+  "status_scope": "execution",
+  "exit_code": 0,
+  "paper_reproduced": false,
+  "scope": "用解析 Wigner 函数求连续包络，将投影列间距加密到 1/32 像素。",
+  "command": [
+    "python3.11",
+    "-B",
+    "scripts/bk_projection.py",
+    "--output",
+    "replay/bk-projection/metrics.json"
+  ],
+  "test_command": [
+    "python3.11",
+    "-B",
+    "-m",
+    "unittest",
+    "discover",
+    "-s",
+    "tests",
+    "-p",
+    "test_bk_projection.py"
+  ],
+  "summary": "连续投影下输入轮廓的最大偏差为 9.76 像素，归一化输出为 68.99 像素，超过 12 像素容差。",
+  "limitations": "原始离散输入轮廓有两处超差，纵幅差异仍待解释。",
+  "sha256": {
+    "results/bk-projection-20261215/comparison.csv": "5b2eaaed8d1ab937516a2565625adc88e07a0a39a93ee3516c91e36274bc3067",
+    "results/bk-projection-20261215/metrics.json": "535fe280020f497242018084c505fbbc307ffa9873cca942349de04cfcc7efe7",
+    "results/bk-projection-20261215/protocol.md": "a679134663145f4b3e219c11d43098f623d9ed8d38e1b9114ba653e3eb537870",
+    "results/braunstein-kimble-1998-20261213/outlines.csv": "fb1d93eb0d0c08da499e8ba83b2fb4523e15a19321e6cf8f8da701c0cf2af546",
+    "scripts/bk_projection.py": "8c4054f079104b0f593a175374227d71d926aadbdbe81665106e2377ad7ec787",
+    "tests/test_bk_projection.py": "a58635f63986552606ef89beeeaf0bf5ea41b7d73b48afffaf9ac6d96f875aac"
+  },
+  "environment": {
+    "python": "3.11",
+    "packages": {}
+  },
+  "script_sha256": "8c4054f079104b0f593a175374227d71d926aadbdbe81665106e2377ad7ec787"
+}

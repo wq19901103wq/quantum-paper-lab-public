@@ -14,7 +14,7 @@
 
 五个方向共登记 [64 篇论文](research/quantum-paper-lab/PAPERS.md)，**31 篇有仿真复现成果，其中 4 篇整篇达标、27 篇部分复现**。整篇达标要求模型、方法、基线、训练预算和结果选取规则与原文一致。部分复现按论文去重，下表的 26 篇加上单列的 [Sivak 等的图 5c](#图-5c-的规模效应)，每篇只算一次。公开实验数据的离线重算另列。
 
-按运行进度统计，58 篇已有运行记录，包含整篇达标的 4 篇、运行了参考实现的 33 篇、跑通部分作者工程的 16 篇和跑通配套基线的 5 篇。其余 4 篇还缺实现条件，2 篇是背景或综述。可查阅 [337 条运行记录](research/quantum-paper-lab/catalog/runs.json)、[复算示例](research/quantum-paper-lab/docs/REPRODUCTION_DIAGNOSIS.md)和[外部依赖说明](SYNC_SCOPE.md)。
+按运行进度统计，58 篇已有运行记录，包含整篇达标的 4 篇、运行了参考实现的 33 篇、跑通部分作者工程的 16 篇和跑通配套基线的 5 篇。其余 4 篇还缺实现条件，2 篇是背景或综述。可查阅 [343 条运行记录](research/quantum-paper-lab/catalog/runs.json)、[复算示例](research/quantum-paper-lab/docs/REPRODUCTION_DIAGNOSIS.md)和[外部依赖说明](SYNC_SCOPE.md)。
 
 ### 整篇仿真达标
 
@@ -74,6 +74,19 @@
 - **[144 比特 gross 码](research/quantum-paper-lab/directions/qec/LAHIRI_GROSS_COMPARISON.md)** 按附录给出的物理态制备，电路深度为 15，共 828 个双比特门。一至六阶均未出现未报警且超过纠错容限的故障。作者的逻辑位编号仍待确认。
 
 </details>
+
+### 双物种重排、储备池基线与四篇图表对照
+
+这六篇沿用原有整篇判定。[复现经验](research/quantum-paper-lab/docs/REPRODUCTION_DIAGNOSIS.md#从原始初态和误差棒定位差异)记录了如何找到原始实现、辨认误差来源和验证新解释。
+
+| 论文与报告 | 与原文对照 | 仍缺的条件 |
+| --- | --- | --- |
+| [AtomMovr 图 5c 的规模效应](research/quantum-paper-lab/directions/rearrangement/ATOMMOVR_PAIRS_COMPARISON.md) | 144 位点的基线成功率为 9.5%，原图 6.3%，差 +3.2 个百分点。905 次失败中 886 次两类错误并存。 | 作者没有提供逐次初态，无法配对两批样本。 |
+| [Fujii 与 Nakajima 图 14 的经典基线](research/quantum-paper-lab/directions/control/FUJII_ESN_COMPARISON.md) | 正文条件下 STM 通过 606/640，PC 通过 1/640，两轴同时通过 0 点。去掉 PC 零延迟项后同时通过 604 点。 | 图 14 的逐点谱半径、权重和实际求和范围未确认。 |
+| [Duan 与 Kimble 图 2 的光子门](research/quantum-paper-lab/directions/control/CPF_SURVIVAL_COMPARISON.md) | 主条件下 T=240 的最大投影保真度为 0.996921，原图为 0.998696，差 −0.001775。三种衰减约定均没有一组权重通过图 2b 五点。 | 作者的保真度和衰减约定仍待确认。 |
+| [Braunstein 与 Kimble 图 2 的相空间轮廓](research/quantum-paper-lab/directions/control/BK_PROJECTION_COMPARISON.md) | 连续投影下输入轮廓的最大偏差为 9.76 像素，归一化输出为 68.99 像素，超过 12 像素容差。 | 原始离散输入轮廓有两处超差，纵幅差异仍待解释。 |
+| [Colmenarez 等图 5 加态的采样次数](research/quantum-paper-lab/directions/qec/COLMENAREZ_COUNTS_COMPARISON.md) | 原仿真仍通过 360/362 点。假设坐标相对误差至多万分之一，362 点同时兼容千万次一倍标准误和四千万次两倍标准误。 | 作者采样次数与区间倍数无法分别确认。 |
+| [Lahiri 与 Marquardt 表 I 的逻辑字](research/quantum-paper-lab/directions/qec/LAHIRI_AUTOMORPHISMS_COMPARISON.md) | 表 I 为 010101000000，固定基为 010010000011，相差 5 位。144 个合法映射中最少仍差 3 位。 | 未取得完整的有序逻辑算符，未排除其他基或更一般的置换。 |
 
 ### 单原子冷却、五对纠错与全尺寸原子分配
 
@@ -325,6 +338,8 @@
 | [RLIonS 离子搬运编译](research/quantum-paper-lab/directions/compilation/RLIONS_COMPARISON.md) | 用 778,389 行归档记录重算 100 个问题的搬运步数差距和达到最优解的比例。未重新训练或编译。 |
 
 ### 图 5c 的规模效应
+
+[同一初态的六种规模](research/quantum-paper-lab/directions/rearrangement/ATOMMOVR_PAIRS_COMPARISON.md)中，249 个初态在小目标失败后又能完成更大目标。144 位点时，基线的 905 次失败中有 886 次同时出现空位和物种错放。
 
 **[Sivak 等，强化学习控制量子纠错](research/quantum-paper-lab/directions/qec/SIVAK_EMBEDDED_COMPARISON.md)仍为部分复现。** 码距从 13 增至 15 时，按论文式（8）从图 5b 重算，整码学习速度约下降 5.54%。本次仿真下降 2.64%，相差 2.90 个百分点。去掉第四组训练后，结果转为上升 1.00%。
 

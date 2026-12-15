@@ -1,0 +1,48 @@
+{
+  "experiment": {
+    "id": "control-cpf-survival",
+    "direction": "control",
+    "script": "scripts/cpf_survival.py"
+  },
+  "status": "passed",
+  "result_kind": "diagnostic",
+  "status_scope": "execution",
+  "exit_code": 0,
+  "paper_reproduced": false,
+  "scope": "对存活部分共同归一，求投影和时间偏迹两种定义下原子输入权重的允许范围。",
+  "command": [
+    "python3.11",
+    "-B",
+    "scripts/cpf_survival.py",
+    "--output",
+    "replay/cpf-survival/metrics.json"
+  ],
+  "test_command": [
+    "python3.11",
+    "-B",
+    "-m",
+    "unittest",
+    "discover",
+    "-s",
+    "tests",
+    "-p",
+    "test_cpf_survival.py"
+  ],
+  "summary": "主条件下 T=240 的最大投影保真度为 0.996921，原图为 0.998696，差 −0.001775。三种衰减约定均没有一组权重通过图 2b 五点。",
+  "limitations": "作者的保真度和衰减约定仍待确认。",
+  "sha256": {
+    "results/cpf-survival-20261215/comparison.csv": "17be12331b79832c86119cab5b2b3ecf15fefb17aa3ecd09f7821b7ca1b37251",
+    "results/cpf-survival-20261215/metrics.json": "09fefba8ce89af7a54f828f3abcf8a05613c0df192061105ac9def3475a670aa",
+    "results/cpf-survival-20261215/protocol.md": "897b737e980ab3ad1d90902d04f919b682a065f07b41a827ab30166b4fae35b6",
+    "results/kimble-crosscheck-20261214/original.csv": "655f975a0bf1bd9621cfd7c5c1b855ab8a0999155b39ea0b663a9f02f6af9200",
+    "scripts/cpf_inputs.py": "d5a1f7641965018c92b1fc40703eb9e5545179daf0bac689762f4281b74a8a57",
+    "scripts/cpf_modes.py": "b95572ed9815ead45d7aaf8d98b1547b064e485e972e7bf56edac4159950b736",
+    "scripts/cpf_survival.py": "48cca9aade1850089c679e9bbe34173d8a395e64a7a2a36034e125de431e7dad",
+    "tests/test_cpf_survival.py": "b802d56989d3378863fd89040b3d6e52bda2d08e6d97bc7357ed22e9e3d35b06"
+  },
+  "environment": {
+    "python": "3.11",
+    "packages": {}
+  },
+  "script_sha256": "48cca9aade1850089c679e9bbe34173d8a395e64a7a2a36034e125de431e7dad"
+}

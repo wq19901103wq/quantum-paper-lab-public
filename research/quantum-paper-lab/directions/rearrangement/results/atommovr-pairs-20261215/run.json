@@ -1,0 +1,76 @@
+{
+  "experiment": {
+    "id": "rearrangement-atommovr-pairs",
+    "direction": "rearrangement",
+    "script": "scripts/atommovr_pairs.py"
+  },
+  "status": "passed",
+  "result_kind": "paired_baseline_replay",
+  "status_scope": "execution",
+  "exit_code": 0,
+  "paper_reproduced": false,
+  "scope": "用原初态回放 6,000 次基线，核对 240 批的列顺序，分开统计空位与物种错放。",
+  "command": [
+    "python3.11",
+    "-B",
+    "scripts/atommovr_pairs.py",
+    "--output",
+    "replay/atommovr-pairs/metrics.json"
+  ],
+  "test_command": [
+    "python3.11",
+    "-B",
+    "-m",
+    "unittest",
+    "discover",
+    "-s",
+    "tests",
+    "-p",
+    "test_atommovr_pairs.py"
+  ],
+  "summary": "144 位点的基线成功率为 9.5%，原图 6.3%，差 +3.2 个百分点。905 次失败中 886 次两类错误并存。",
+  "limitations": "作者没有提供逐次初态，无法配对两批样本。",
+  "sha256": {
+    "results/atommovr-fig5c-20261210/arrays.npz": "d054206adb5bfc1af46f5af96553e8a06e3a4c821427126dcf0e9752e2764835",
+    "results/atommovr-fig5c-20261210/batches.zip": "72de46e3d84116688f0f3467e0f73c7b578c3823d69197e3248a14450fd8540c",
+    "results/atommovr-fig5c-20261210/config.json": "bdc1c4bcb6f29858a3c8a7c1aefab1f065486b9f27ef6a5676ddc9344388fbe8",
+    "results/atommovr-fig5c-20261210/initial-pool.npy": "7c1b3dcd2b4dee33d8a068cd1f11ae6594429c6ce3a9a5e4c4b5ec0bee3fe34e",
+    "results/atommovr-fig5c-20261210/metrics.json": "6f38c41b0f585da562c563f906d8cf9fd392f8e6b5ccca813fcb65a3632800f7",
+    "results/atommovr-fig5c-author-20261106/metrics.json": "b2b21cbf6b112e35558762279df6773010f9c0543ac419d81d98399c47443b6f",
+    "results/atommovr-pairs-20261215/comparison.csv": "dc896b69b79c9226e681486d24cc7ba3ab4bbfef1a1ec2b5768dce3fb7bb475f",
+    "results/atommovr-pairs-20261215/endpoints.csv": "4b641c15e1a23fa2515fccb96e93bafd04d7e432b92e9a02105a59a5d77ad706",
+    "results/atommovr-pairs-20261215/metrics.json": "909389e68276e55d6befbc701fff455e75ec07d86732b2becf5c6c1928e273d6",
+    "results/atommovr-pairs-20261215/protocol.md": "fc26420ad4153dc89485a21885ef372e7cfa7611339dfe012c74253f1dd409ff",
+    "scripts/atommovr_pairs.py": "d58d21d15410660b7f62eb88ea925c011b5ba10e2373f0173d7181141ec62d51",
+    "scripts/replay_atommovr_pairs.py": "d8e5b07680b56f1d75d99f9416762392c916fbe03a8763b2286ef5519aa29497",
+    "scripts/run_atommovr_fig4.py": "cf6d7814ba973bd1b4000af8a89f32f102aee7225fa6d3d94dc382413341bb0e",
+    "scripts/run_atommovr_fig5c.py": "bc5813053c665fa7e55b29bcd0b1476c09682dd89863440f065af24137c00339",
+    "tests/test_atommovr_pairs.py": "51ba85ad73395c09b19e86513b34f437f514e92a80ea4149144307c461b15ca4"
+  },
+  "environment": {
+    "python": "3.11",
+    "packages": {},
+    "replay": {
+      "numpy": "2.4.6",
+      "scipy": "1.17.1",
+      "workers": 5
+    }
+  },
+  "author_commit": "cca2553985bb9d81b19cae9b83074df4816502f9",
+  "source": "https://github.com/bernienlab/atommovr",
+  "preparation": "../../ATOMMOVR_PAIRS_COMPARISON.md",
+  "replay_command": [
+    "python3.11",
+    "-B",
+    "scripts/replay_atommovr_pairs.py",
+    "--output",
+    "replay/pairs/endpoints.csv",
+    "--workers",
+    "5"
+  ],
+  "external_inputs": {
+    "atommovr/utils/core.py": "f896d9463ae46fc973bf93a9923d28b30d4738f0bebdcaabecde9a58386762ff",
+    "atommovr/utils/benchmarking.py": "d34ff390396f7bd432b238b936e4ed1a83421145f1c7497eaa96b83a008ecf61"
+  },
+  "script_sha256": "d58d21d15410660b7f62eb88ea925c011b5ba10e2373f0173d7181141ec62d51"
+}

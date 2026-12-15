@@ -1,0 +1,47 @@
+{
+  "experiment": {
+    "id": "qec-lahiri-automorphisms",
+    "direction": "qec",
+    "script": "scripts/lahiri_automorphisms.py"
+  },
+  "status": "passed",
+  "result_kind": "diagnostic",
+  "status_scope": "execution",
+  "exit_code": 0,
+  "paper_reproduced": false,
+  "scope": "固定逻辑基，枚举两块共用线性变换的环面仿射置换，分别用商空间和物理支撑检查。",
+  "command": [
+    "python3.11",
+    "-B",
+    "scripts/lahiri_automorphisms.py",
+    "--output",
+    "replay/lahiri-automorphisms/metrics.json"
+  ],
+  "test_command": [
+    "python3.11",
+    "-B",
+    "-m",
+    "unittest",
+    "discover",
+    "-s",
+    "tests",
+    "-p",
+    "test_lahiri_automorphisms.py"
+  ],
+  "summary": "表 I 为 010101000000，固定基为 010010000011，相差 5 位。144 个合法映射中最少仍差 3 位。",
+  "limitations": "未取得完整的有序逻辑算符，未排除其他基或更一般的置换。",
+  "sha256": {
+    "results/lahiri-automorphisms-20261215/comparison.csv": "a1f780e3cc775798044f7093ba29d97e05ba673da2e0ce2f63922fe04c5d6f7b",
+    "results/lahiri-automorphisms-20261215/metrics.json": "4f37c5654d020bbe7100b011410d3b382f3300a7f9680f2a5735bd7faf6e7181",
+    "results/lahiri-automorphisms-20261215/protocol.md": "49184a482ed33176b61f7e5616f103d7acd844862b2dff6e64d6080dfa67bbf4",
+    "scripts/lahiri_automorphisms.py": "fea7b85e797401813b0ae637f96312f60a0dc86aaabd56eaf52650b307ead79d",
+    "scripts/lahiri_gross.py": "f96e7ecc55d7ff8572261b273378fb8ce1b3321bc1f4cb5c57a709cbf8c4d045",
+    "scripts/lahiri_gross_basis.py": "ec559489e629277a51b793fe9b53151d71e76203cff4e36769979f51933e2e0e",
+    "tests/test_lahiri_automorphisms.py": "795389468718868d5ca644c946f5b3771b6f24284f02ac6616c4b5f501f039f7"
+  },
+  "environment": {
+    "python": "3.11",
+    "packages": {}
+  },
+  "script_sha256": "fea7b85e797401813b0ae637f96312f60a0dc86aaabd56eaf52650b307ead79d"
+}

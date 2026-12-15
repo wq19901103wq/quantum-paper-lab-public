@@ -1,0 +1,47 @@
+{
+  "experiment": {
+    "id": "qec-colmenarez-counts",
+    "direction": "qec",
+    "script": "scripts/colmenarez_counts.py"
+  },
+  "status": "passed",
+  "result_kind": "diagnostic",
+  "status_scope": "execution",
+  "exit_code": 0,
+  "paper_reproduced": false,
+  "scope": "逐点联合检验整数错误数和误差棒宽度，保留原仿真判定。",
+  "command": [
+    "python3.11",
+    "-B",
+    "scripts/colmenarez_counts.py",
+    "--output",
+    "replay/colmenarez-counts/metrics.json"
+  ],
+  "test_command": [
+    "python3.11",
+    "-B",
+    "-m",
+    "unittest",
+    "discover",
+    "-s",
+    "tests",
+    "-p",
+    "test_colmenarez_counts.py"
+  ],
+  "summary": "原仿真仍通过 360/362 点。假设坐标相对误差至多万分之一，362 点同时兼容千万次一倍标准误和四千万次两倍标准误。",
+  "limitations": "作者采样次数与区间倍数无法分别确认。",
+  "sha256": {
+    "results/colmenarez-counts-20261215/comparison.csv": "c7151e0f57ac38090737a54eb6725cf6947706b7a46d4805a370346ecece0c00",
+    "results/colmenarez-counts-20261215/metrics.json": "48739a329bffaae0983a5fe2ed86a391a5d6ea7870a7405c3f350e53b4be285f",
+    "results/colmenarez-counts-20261215/protocol.md": "5fa7405899b1b5f6b5df346bffd4905472981eaffdb5e40cc8809c7fe4182e87",
+    "results/colmenarez-plus-20261215/reference.csv": "bff07c673ca9925f5fdc01c3244b40438428ab2b3589266e04eab5a640323f07",
+    "results/colmenarez-slice-20261215/full/comparison.csv": "bd05ca6c1b7da9eb97fc8ed8975a9eadecd3d58c7c0c51a4ba3894356fa83867",
+    "scripts/colmenarez_counts.py": "9d2fffbf05eac65e24e1bae4c5ce441927265d9f16f933ae1075e5fd9adcca88",
+    "tests/test_colmenarez_counts.py": "310a0a625c905c3d7fba7700a9050c956cd24221cf19b0819764ec0cc057ba5f"
+  },
+  "environment": {
+    "python": "3.11",
+    "packages": {}
+  },
+  "script_sha256": "9d2fffbf05eac65e24e1bae4c5ce441927265d9f16f933ae1075e5fd9adcca88"
+}

@@ -1,0 +1,91 @@
+{
+  "experiment": {
+    "id": "control-fujii-esn",
+    "direction": "control",
+    "script": "scripts/fujii_esn.py"
+  },
+  "status": "passed",
+  "result_kind": "classical_baseline_simulation",
+  "status_scope": "execution",
+  "exit_code": 0,
+  "paper_reproduced": false,
+  "scope": "按两种输入和 8 种网络规模比较 640 对容量均值与标准差，每点 100 份网络。",
+  "command": [
+    "python3.11",
+    "-B",
+    "scripts/fujii_esn.py",
+    "--output",
+    "replay/fujii-esn/metrics.json"
+  ],
+  "test_command": [
+    "python3.11",
+    "-B",
+    "-m",
+    "unittest",
+    "discover",
+    "-s",
+    "tests",
+    "-p",
+    "test_fujii_esn.py"
+  ],
+  "summary": "正文条件下 STM 通过 606/640，PC 通过 1/640，两轴同时通过 0 点。去掉 PC 零延迟项后同时通过 604 点。",
+  "limitations": "图 14 的逐点谱半径、权重和实际求和范围未确认。",
+  "sha256": {
+    "results/fujii-esn-20261215/comparison.csv": "dff456857265c2578b769ed7b213e8a4054830fa0c403a5012979019a3be30e6",
+    "results/fujii-esn-20261215/comparison.png": "4b3493bf37e2d40161b85241c2a5b221b08b863385b0f9378851dad88b2c92ec",
+    "results/fujii-esn-20261215/metrics.json": "f8fdd07e72ab7e13e5207430cd2e925266ecf2d8afe421c98f77e9404fa75ab7",
+    "results/fujii-esn-20261215/protocol.md": "f4b47eeda8418c45f2ec3160961e992fa24646bed49e171ff6104fbfd091d05f",
+    "results/fujii-esn-20261215/reference.csv": "f7454f88d9a35d90373eb5c887b1605391d4c83ba4cd0d42fd63e3b92a8bd084",
+    "results/fujii-esn-20261215/trials.npz": "f340dfa55bce1d0fc68cb6d74091effe94271ead999e2dd34c781cae30f7d569",
+    "results/fujii-esn-20261215/window.npz": "adcbad9eb09c6420a188298ddcd9e6e12970734dac3494b321ee518a4a7e543f",
+    "scripts/fujii_esn.py": "e97ddcd3012edde9f0a5f2c386a877b56b844e72d2baa1ef04034f8a5c171fe5",
+    "scripts/fujii_esn_window.py": "8a3a2592f5b8bf24d6641b7f572fde23c52afdfd9febceef9fb649c421157e29",
+    "scripts/fujii_reservoir_capacity.py": "52e3859d127248945877411b55595242a85b4f080a5271975b6d9a9caa4e939e",
+    "scripts/plot_fujii_esn.py": "fa4c78e364dae4b3961be291c4078b3a338da00c3ac2032b01c99424dff8d198",
+    "scripts/read_fujii_chain.py": "1f20d9c08dde4952c727d0923ef46d465dc26fab55e5df04a9c91e0f27448bb1",
+    "scripts/read_fujii_esn.py": "c2b331213f42447e26f03765f1fe3c861a42c1a2336cd0a7934a9f1f4ab632a6",
+    "scripts/read_fujii_size.py": "07c04adde8248171f699cad7461c4dc9cfeb841f4899a31c34ac8eddbee0c673",
+    "scripts/simulate_fujii_esn.py": "a82927382ee6ba756bae981a19043ace5136562b388505ecb62afe805e6e9ba5",
+    "tests/test_fujii_esn.py": "c9af60023d9419763c6c04d44b71e8215a8486510fabf11b6e85b44d55ff722f"
+  },
+  "environment": {
+    "python": "3.11",
+    "packages": {
+      "numpy": "1.26.4",
+      "scipy": "1.12.0",
+      "matplotlib": "3.7.2"
+    },
+    "simulation": {
+      "numpy": "2.4.6",
+      "scipy": "1.17.1",
+      "workers": 7,
+      "threads": 1,
+      "blas": "Accelerate"
+    }
+  },
+  "figure_passed": false,
+  "preparation": "protocol.md",
+  "source": "https://arxiv.org/pdf/1602.08159v2",
+  "source_sha256": "55965c4e2fcfaad29aa2183e31e0e9f0c975105be699d4c39b00c30ac9e40671",
+  "simulation_commands": [
+    [
+      "python3.11",
+      "-B",
+      "scripts/simulate_fujii_esn.py",
+      "--outdir",
+      "replay/full",
+      "--workers",
+      "7"
+    ],
+    [
+      "python3.11",
+      "-B",
+      "scripts/fujii_esn_window.py",
+      "--outdir",
+      "replay/short",
+      "--workers",
+      "7"
+    ]
+  ],
+  "script_sha256": "e97ddcd3012edde9f0a5f2c386a877b56b844e72d2baa1ef04034f8a5c171fe5"
+}

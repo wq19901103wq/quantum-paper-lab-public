@@ -1,6 +1,6 @@
 # 逐篇实现清单
 
-共 64 篇，337 项运行记录（含本地模拟与分析）；完整复现 4 篇。
+共 64 篇，343 项运行记录（含本地模拟与分析）；完整复现 4 篇。
 
 查跨方向的论文、方法和原文，可打开 [AI × 量子计算逐篇书目](docs/AI_QUANTUM_PAPERS.md)。本表按实现登记统计。
 
@@ -10,10 +10,10 @@
 
 | 方向 | 篇数 | 当前状态 |
 | --- | ---: | --- |
-| [原子重排](directions/rearrangement/PAPERS.md) | 10 | 56 项运行记录；完整复现 0 篇 |
+| [原子重排](directions/rearrangement/PAPERS.md) | 10 | 57 项运行记录；完整复现 0 篇 |
 | [成像、光镊生成与读出](directions/imaging-readout/PAPERS.md) | 7 | 38 项运行记录；完整复现 0 篇 |
-| [实验控制与自动优化](directions/control/PAPERS.md) | 28 | 132 项运行记录；完整复现 1 篇 |
-| [纠错与神经解码](directions/qec/PAPERS.md) | 17 | 104 项运行记录；完整复现 3 篇 |
+| [实验控制与自动优化](directions/control/PAPERS.md) | 28 | 135 项运行记录；完整复现 1 篇 |
+| [纠错与神经解码](directions/qec/PAPERS.md) | 17 | 106 项运行记录；完整复现 3 篇 |
 | [编译与调度](directions/compilation/PAPERS.md) | 2 | 7 项运行记录；完整复现 0 篇 |
 
 状态分布：
@@ -364,3 +364,9 @@
 - [Zen 等图 9b 的门噪声](directions/qec/results/zen-channels-20261215/metrics.json)：原模型的 flag 电路通过 13/20，稳定子测量通过 20/20，低噪声倍率 4.3023，原图约 5。 限制：没有一组同时满足点、斜率和倍率要求。
 - [Lougovski 等图 12 的可分态](directions/control/results/w-dual-20261215/metrics.json)：9 点的可行上界全部收紧，R=0.1 时降低 0.002218。 限制：九个最小值的上下界仍未全部落入各自的 ±0.02 容差带。
 - [Meier 等表 I 的蒸馏成本](directions/qec/results/mek-truncation-20261215/metrics.json)：270 种方案至多通过 7/10 行。AAAA 成本离 696.6 最近仍差 0.0516，容差 0.05。 限制：两种截断方式均未解释整张表。
+- [AtomMovr 图 5c 的规模效应](directions/rearrangement/results/atommovr-pairs-20261215/metrics.json)：144 位点的基线成功率为 9.5%，原图 6.3%，差 +3.2 个百分点。905 次失败中 886 次两类错误并存。 限制：作者没有提供逐次初态，无法配对两批样本。
+- [Fujii 与 Nakajima 图 14 的经典基线](directions/control/results/fujii-esn-20261215/metrics.json)：正文条件下 STM 通过 606/640，PC 通过 1/640，两轴同时通过 0 点。去掉 PC 零延迟项后同时通过 604 点。 限制：图 14 的逐点谱半径、权重和实际求和范围未确认。
+- [Duan 与 Kimble 图 2 的光子门](directions/control/results/cpf-survival-20261215/metrics.json)：主条件下 T=240 的最大投影保真度为 0.996921，原图为 0.998696，差 −0.001775。三种衰减约定均没有一组权重通过图 2b 五点。 限制：作者的保真度和衰减约定仍待确认。
+- [Braunstein 与 Kimble 图 2 的相空间轮廓](directions/control/results/bk-projection-20261215/metrics.json)：连续投影下输入轮廓的最大偏差为 9.76 像素，归一化输出为 68.99 像素，超过 12 像素容差。 限制：原始离散输入轮廓有两处超差，纵幅差异仍待解释。
+- [Colmenarez 等图 5 加态的采样次数](directions/qec/results/colmenarez-counts-20261215/metrics.json)：原仿真仍通过 360/362 点。假设坐标相对误差至多万分之一，362 点同时兼容千万次一倍标准误和四千万次两倍标准误。 限制：作者采样次数与区间倍数无法分别确认。
+- [Lahiri 与 Marquardt 表 I 的逻辑字](directions/qec/results/lahiri-automorphisms-20261215/metrics.json)：表 I 为 010101000000，固定基为 010010000011，相差 5 位。144 个合法映射中最少仍差 3 位。 限制：未取得完整的有序逻辑算符，未排除其他基或更一般的置换。
