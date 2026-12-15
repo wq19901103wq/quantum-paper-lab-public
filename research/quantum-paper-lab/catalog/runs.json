@@ -3934,6 +3934,46 @@
       "metrics_path": "directions/qec/results/zen-concatenation-20261215/metrics.json",
       "run_path": "directions/qec/results/zen-concatenation-20261215/run.json",
       "paper_reproduced": false
+    },
+    {
+      "id": "control-robust-waveforms",
+      "direction": "control",
+      "title": "Kuzmanović 等附录 A 的失谐鲁棒门族",
+      "summary": "图 5 训练区的四个平方系数全部吻合，共 748/748 点。平均不保真度为 1.335×10⁻⁵，正文约为 10⁻⁵。",
+      "limitations": "图 6 训练区的不保真度仅 59/179 个可读点吻合，另缺 8 点。只复现给定脉冲的演化，未还原训练。",
+      "metrics_path": "directions/control/results/robust-waveforms-20261215/metrics.json",
+      "run_path": "directions/control/results/robust-waveforms-20261215/run.json",
+      "paper_reproduced": false
+    },
+    {
+      "id": "qec-sivak-fields",
+      "direction": "qec",
+      "title": "Sivak 图 5c 的两组灵敏度场",
+      "summary": "图 5c 的速度变化为 −2.73%，原图为 −3.99%。两组相差 9.08 个百分点，计数标准误为 9.55 个百分点。",
+      "limitations": "共享理想参照只占两组差值方差的 0.13%。仍不能确定变化方向，未增加训练或解码次数。",
+      "metrics_path": "directions/qec/results/sivak-fields-20261216/metrics.json",
+      "run_path": "directions/qec/results/sivak-fields-20261216/run.json",
+      "paper_reproduced": false
+    },
+    {
+      "id": "control-zhang-intervals",
+      "direction": "control",
+      "title": "Zhang 图 10 读图误差对图 19 的影响",
+      "summary": "图 10 每支输入允许 ±0.05330 dB 后，图 19 四组基线的 48 个非零点中有 25 个与原图线宽相交。另有共同参数可同时容纳 12 个非零点。",
+      "limitations": "逐点输入偏移只用于诊断。原四组固定参数均未同时复现方块与三角。",
+      "metrics_path": "directions/control/results/zhang-intervals-20261216/metrics.json",
+      "run_path": "directions/control/results/zhang-intervals-20261216/run.json",
+      "paper_reproduced": false
+    },
+    {
+      "id": "rearrangement-ppo-loading",
+      "direction": "rearrangement",
+      "title": "一维原子重排表 3 的装载分布",
+      "summary": "300 位点时，原表 A* 为 2452±405 步。失败计零时，独立装载为 2436.94±404.27 步，固定 60% 装载为 2423.49±283.56 步。",
+      "limitations": "固定装载是本地诊断。原 A* 的具体实现和初态未知，PPO 训练尚未达标。",
+      "metrics_path": "directions/rearrangement/results/ppo-loading-20261216/metrics.json",
+      "run_path": "directions/rearrangement/results/ppo-loading-20261216/run.json",
+      "paper_reproduced": false
     }
   ]
 }

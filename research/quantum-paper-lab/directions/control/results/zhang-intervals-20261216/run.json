@@ -1,0 +1,50 @@
+{
+  "experiment": {
+    "id": "control-zhang-intervals",
+    "direction": "control",
+    "script": "scripts/zhang_intervals.py"
+  },
+  "status": "passed",
+  "result_kind": "sensitivity_analysis",
+  "status_scope": "execution",
+  "exit_code": 0,
+  "paper_reproduced": false,
+  "scope": "对图 10 的压缩与反压缩输入传播读图误差，检验图 19 的共同光学参数。",
+  "command": [
+    "python3.11",
+    "-B",
+    "scripts/zhang_intervals.py",
+    "--output",
+    "replay/zhang-intervals/metrics.json"
+  ],
+  "test_command": [
+    "python3.11",
+    "-B",
+    "-m",
+    "unittest",
+    "discover",
+    "-s",
+    "tests",
+    "-p",
+    "test_zhang_intervals.py"
+  ],
+  "summary": "图 10 每支输入允许 ±0.05330 dB 后，图 19 四组基线的 48 个非零点中有 25 个与原图线宽相交。另有共同参数可同时容纳 12 个非零点。",
+  "limitations": "逐点输入偏移只用于诊断。原四组固定参数均未同时复现方块与三角。",
+  "sha256": {
+    "results/zhang-intervals-20261216/comparison.csv": "6abd1d2ef9cadedbd65dc1c10fe0024144a14a17ba3a91d0d2a5b9a01c26d39f",
+    "results/zhang-intervals-20261216/metrics.json": "d5966ec753ff5c4e8ad304b076a9e57033eb1d1b95326e81992df694af919bd0",
+    "results/zhang-intervals-20261216/protocol.md": "e8e189b49104dc1d7d6e72858d4e206aae234e7e2c8fe41a0ebef0cc8b071a99",
+    "results/zhang-pump-20261214/vertices.csv": "574b16c18784cfd0ef5325ece025e61a0d9f993134275256213a13a99800f3df",
+    "scripts/zhang_intervals.py": "b3967121b718703d7efc83179b861ad461da0c1150c0c356141aeb6afb28901e",
+    "scripts/zhang_joint.py": "c691bbf63d8e8656bc7458bae89aee365c30dd03a9a2648010e3f9f4c4b53069",
+    "scripts/zhang_teleport.py": "0cceade1a18d72a356044d47e617698ba315ec5976f1d5bdc46255753fb80b4b",
+    "tests/test_zhang_intervals.py": "781b7edfc95d6eb85b5c2f794f7e7d316fdb6231162dc1fb805f0403d76cd1b7"
+  },
+  "environment": {
+    "python": "3.11.15",
+    "packages": {}
+  },
+  "paper_id": "doi:10.1103/PhysRevA.67.033802",
+  "paper": "https://arxiv.org/pdf/quant-ph/0207076v1",
+  "script_sha256": "b3967121b718703d7efc83179b861ad461da0c1150c0c356141aeb6afb28901e"
+}

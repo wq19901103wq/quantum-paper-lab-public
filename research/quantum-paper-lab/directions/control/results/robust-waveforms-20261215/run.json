@@ -1,0 +1,78 @@
+{
+  "experiment": {
+    "id": "control-robust-waveforms",
+    "direction": "control",
+    "script": "scripts/robust_waveforms.py"
+  },
+  "status": "passed",
+  "result_kind": "fixed_waveform_simulation",
+  "status_scope": "execution",
+  "exit_code": 0,
+  "paper_reproduced": false,
+  "scope": "从图 6 上方的振幅和相位演化两能级量子门，逐点对照图 5 与图 6 下方的输出。",
+  "command": [
+    "python3.11",
+    "-B",
+    "scripts/robust_waveforms.py",
+    "--output",
+    "replay/robust-waveforms/metrics.json"
+  ],
+  "test_command": [
+    "python3.11",
+    "-B",
+    "-m",
+    "unittest",
+    "discover",
+    "-s",
+    "tests",
+    "-p",
+    "test_robust_waveforms.py"
+  ],
+  "summary": "图 5 训练区的四个平方系数全部吻合，共 748/748 点。平均不保真度为 1.335×10⁻⁵，正文约为 10⁻⁵。",
+  "limitations": "图 6 训练区的不保真度仅 59/179 个可读点吻合，另缺 8 点。只复现给定脉冲的演化，未还原训练。",
+  "sha256": {
+    "results/robust-waveforms-20261215/comparison.csv": "e042282a81794ebd96058449f3fe7abfa12672a8d7907d6adc3b70ccd37676a2",
+    "results/robust-waveforms-20261215/comparison.png": "27d63921f7b41e5ba0b7b747ba3ec20bba72c462514e7409b46bf255bc5808ac",
+    "results/robust-waveforms-20261215/local.npz": "6a5a00f503878983524588e03c5d7a36d4d4a4b041f6bb85827dcc6f01937128",
+    "results/robust-waveforms-20261215/metrics.json": "613d1af9c012444d741dabf249a2f4e03e3b5113b491e89fd5b0f35c0f75d53e",
+    "results/robust-waveforms-20261215/protocol.md": "d89022f96189b294a9ccf6ff20ba566faa4abc978124ca775e3dae98a38d6054",
+    "results/robust-waveforms-20261215/pulse.csv": "ee730c1587812f6ad3a8a7ad88f3fd698ccb19f45185db79b638695e9e825c19",
+    "results/robust-waveforms-20261215/reference.csv": "be894d6640c2dcb1df5afae1ff44ed1a3cd5d557457512a278eb02a2b547a83d",
+    "scripts/robust_waveforms.py": "c0a7d3b9912bcbb77dc0822e56a944a90d8e67bee6669b199e85ddb11dcec25a",
+    "scripts/robust_waveforms_inputs.py": "c3c443199b7c3fde3dd5e29435a59cad25130dc6cda57b7ae6348080c7683961",
+    "scripts/robust_waveforms_plot.py": "b5b488a5efd9e0ee28735e8866a279a2d14d09e1d178f8bb099299fcd4a53478",
+    "tests/test_robust_waveforms.py": "dcb68c2e255bd34d7d4f4a06111d14a19256e03ab408a98701be020f28f9e7a6"
+  },
+  "environment": {
+    "python": "3.11.15",
+    "packages": {
+      "numpy": "1.26.4",
+      "matplotlib": "3.11.2"
+    }
+  },
+  "paper_id": "doi:10.1103/4zzl-qbsf",
+  "paper": "https://journals.aps.org/prapplied/pdf/10.1103/4zzl-qbsf#page=8",
+  "paper_sha256": "c3e3bc681d994f445df1d45a91de917e28617e7e184ed99f2b4f5e7b135eac58",
+  "input_extraction": "Poppler 26.06.0",
+  "input_command": [
+    "python3.11",
+    "-B",
+    "scripts/robust_waveforms_inputs.py",
+    "article.pdf",
+    "replay/inputs"
+  ],
+  "figure_command": [
+    "python3.11",
+    "-B",
+    "scripts/robust_waveforms_plot.py",
+    "replay/robust-waveforms"
+  ],
+  "local_pulses": {
+    "input": "results/robust-gateset-full-20261102/curves.npz",
+    "sha256": "bd5f6ecb4d824d164e5c959dff0e7a3fa1fac0c46529c4ef131d094d3c123b5b",
+    "optional_flag": "--source",
+    "extracted": "local.npz",
+    "original_archive_in_public_repo": false
+  },
+  "script_sha256": "c0a7d3b9912bcbb77dc0822e56a944a90d8e67bee6669b199e85ddb11dcec25a"
+}

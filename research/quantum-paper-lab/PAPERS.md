@@ -1,6 +1,6 @@
 # 逐篇实现清单
 
-共 64 篇，377 项运行记录（含本地模拟与分析）；完整复现 4 篇。
+共 64 篇，381 项运行记录（含本地模拟与分析）；完整复现 4 篇。
 
 查跨方向的论文、方法和原文，可打开 [AI × 量子计算逐篇书目](docs/AI_QUANTUM_PAPERS.md)。本表按实现登记统计。
 
@@ -10,10 +10,10 @@
 
 | 方向 | 篇数 | 当前状态 |
 | --- | ---: | --- |
-| [原子重排](directions/rearrangement/PAPERS.md) | 10 | 59 项运行记录；完整复现 0 篇 |
+| [原子重排](directions/rearrangement/PAPERS.md) | 10 | 60 项运行记录；完整复现 0 篇 |
 | [成像、光镊生成与读出](directions/imaging-readout/PAPERS.md) | 7 | 39 项运行记录；完整复现 0 篇 |
-| [实验控制与自动优化](directions/control/PAPERS.md) | 28 | 144 项运行记录；完整复现 1 篇 |
-| [纠错与神经解码](directions/qec/PAPERS.md) | 17 | 125 项运行记录；完整复现 3 篇 |
+| [实验控制与自动优化](directions/control/PAPERS.md) | 28 | 146 项运行记录；完整复现 1 篇 |
+| [纠错与神经解码](directions/qec/PAPERS.md) | 17 | 126 项运行记录；完整复现 3 篇 |
 | [编译与调度](directions/compilation/PAPERS.md) | 2 | 10 项运行记录；完整复现 0 篇 |
 
 状态分布：
@@ -404,3 +404,7 @@
 - [BDSW 图 19 的非对称噪声恢复](directions/qec/results/bdsw-coherent-20261215/metrics.json)：单错空间的 1024 项交叉通道残差均为 0，90 种单位置噪声与参照的最大通道误差为 6.67×10⁻¹⁶ 以内。 限制：单错空间的恒等恢复不能推广到任意双位置错误。
 - [RLIonS 图 4–6 的置信区间](directions/compilation/results/rlions-bands-20261215/metrics.json)：84 个均值与 167 个可读端点中的 164 个在容差内。 限制：图 4 的 3 个端点超差，图 6 缺 1 个下界顶点，绘图随机种子未知。
 - [Zen 图 24 的级联 Steane 电路](directions/qec/results/zen-concatenation-20261215/metrics.json)：得到原文的 49 个数据位、1 个逻辑位和码距 9，49 个状态稳定子全部符合。 限制：四故障内的零态恢复用到了额外三位报警块校验，假定末端测量理想。
+- [Kuzmanović 等附录 A 的失谐鲁棒门族](directions/control/results/robust-waveforms-20261215/metrics.json)：图 5 训练区的四个平方系数全部吻合，共 748/748 点。平均不保真度为 1.335×10⁻⁵，正文约为 10⁻⁵。 限制：图 6 训练区的不保真度仅 59/179 个可读点吻合，另缺 8 点。只复现给定脉冲的演化，未还原训练。
+- [Sivak 图 5c 的两组灵敏度场](directions/qec/results/sivak-fields-20261216/metrics.json)：图 5c 的速度变化为 −2.73%，原图为 −3.99%。两组相差 9.08 个百分点，计数标准误为 9.55 个百分点。 限制：共享理想参照只占两组差值方差的 0.13%。仍不能确定变化方向，未增加训练或解码次数。
+- [Zhang 图 10 读图误差对图 19 的影响](directions/control/results/zhang-intervals-20261216/metrics.json)：图 10 每支输入允许 ±0.05330 dB 后，图 19 四组基线的 48 个非零点中有 25 个与原图线宽相交。另有共同参数可同时容纳 12 个非零点。 限制：逐点输入偏移只用于诊断。原四组固定参数均未同时复现方块与三角。
+- [一维原子重排表 3 的装载分布](directions/rearrangement/results/ppo-loading-20261216/metrics.json)：300 位点时，原表 A* 为 2452±405 步。失败计零时，独立装载为 2436.94±404.27 步，固定 60% 装载为 2423.49±283.56 步。 限制：固定装载是本地诊断。原 A* 的具体实现和初态未知，PPO 训练尚未达标。

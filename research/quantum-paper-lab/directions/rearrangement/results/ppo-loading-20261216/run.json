@@ -1,0 +1,49 @@
+{
+  "experiment": {
+    "id": "rearrangement-ppo-loading",
+    "direction": "rearrangement",
+    "script": "scripts/ppo_loading.py"
+  },
+  "status": "passed",
+  "result_kind": "finite_population_baseline",
+  "status_scope": "execution",
+  "exit_code": 0,
+  "paper_reproduced": false,
+  "scope": "按左右两半的装载数计算最短合法移动的均值和标准差，比较独立装载与固定总数。",
+  "command": [
+    "python3.11",
+    "-B",
+    "scripts/ppo_loading.py",
+    "--output",
+    "replay/ppo-loading/metrics.json"
+  ],
+  "test_command": [
+    "python3.11",
+    "-B",
+    "-m",
+    "unittest",
+    "discover",
+    "-s",
+    "tests",
+    "-p",
+    "test_ppo_loading.py"
+  ],
+  "summary": "300 位点时，原表 A* 为 2452±405 步。失败计零时，独立装载为 2436.94±404.27 步，固定 60% 装载为 2423.49±283.56 步。",
+  "limitations": "固定装载是本地诊断。原 A* 的具体实现和初态未知，PPO 训练尚未达标。",
+  "sha256": {
+    "configs/ppo-paper-v1.json": "2855f22a7dd7368c7be7dfd3c33d94a1eba0305e0dc7d85d34a3632060c64c49",
+    "results/ppo-loading-20261216/comparison.csv": "f173922f72c1d38e4662f131724d2d7d3cc578502c2185d10df47458b0a88b65",
+    "results/ppo-loading-20261216/metrics.json": "a57549ef7bd27081864d026787c319fb278510b025363690c8b0668208b290ca",
+    "results/ppo-loading-20261216/protocol.md": "efe4e0e633f084391b7e2b9b7c73b8ac48c9684300ff866fd7f65712c8fb73d0",
+    "scripts/ppo_exact.py": "80eed26664fbd589cfbe949c9a160de538f74bb366acf2049d1427a8b5525130",
+    "scripts/ppo_loading.py": "0504cdcdf7a9878a4dd38277e4e66f87614c46ff47bcad88b5ea83697890a847",
+    "tests/test_ppo_loading.py": "d4814194f418c2ad005fd4c123eaacbb86bada54641b178db2f04824dbe18621"
+  },
+  "environment": {
+    "python": "3.11.15",
+    "packages": {}
+  },
+  "paper_id": "arxiv:2401.04893",
+  "paper": "https://arxiv.org/html/2401.04893v1",
+  "script_sha256": "0504cdcdf7a9878a4dd38277e4e66f87614c46ff47bcad88b5ea83697890a847"
+}

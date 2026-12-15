@@ -4952,6 +4952,49 @@
         "compilation",
         "reproduction-methods"
       ]
+    },
+    {
+      "id": "robust-waveforms-comparison",
+      "path": "directions/control/ROBUST_WAVEFORMS_COMPARISON.md",
+      "title": "Kuzmanović 等附录 A 的失谐鲁棒门族",
+      "category": "implementation",
+      "summary": "从图 6 上方的振幅和相位演化两能级量子门，逐点对照图 5 与图 6 下方的输出。",
+      "topic_ids": [
+        "quantum-control"
+      ]
+    },
+    {
+      "id": "sivak-fields-comparison",
+      "path": "directions/qec/SIVAK_FIELDS_COMPARISON.md",
+      "title": "Sivak 图 5c 的两组灵敏度场",
+      "category": "implementation",
+      "summary": "固定训练轨迹与十二个中心，重算两组灵敏度场的规模效应和共用计数的影响。",
+      "topic_ids": [
+        "noise-qec",
+        "reproduction-methods"
+      ]
+    },
+    {
+      "id": "zhang-intervals-comparison",
+      "path": "directions/control/ZHANG_INTERVALS_COMPARISON.md",
+      "title": "Zhang 图 10 读图误差对图 19 的影响",
+      "category": "implementation",
+      "summary": "对图 10 的压缩与反压缩输入传播读图误差，检验图 19 的共同光学参数。",
+      "topic_ids": [
+        "kimble-lab",
+        "quantum-networks",
+        "reproduction-methods"
+      ]
+    },
+    {
+      "id": "ppo-loading-comparison",
+      "path": "directions/rearrangement/PPO_LOADING_COMPARISON.md",
+      "title": "一维原子重排表 3 的装载分布",
+      "category": "implementation",
+      "summary": "按左右两半的装载数计算最短合法移动的均值和标准差，比较独立装载与固定总数。",
+      "topic_ids": [
+        "rearrangement"
+      ]
     }
   ],
   "search_goal_groups": [
@@ -8692,7 +8735,8 @@
         "mek-blocks-comparison",
         "lahiri-rowspace-comparison",
         "bdsw-coherent-comparison",
-        "zen-concatenation-comparison"
+        "zen-concatenation-comparison",
+        "sivak-fields-comparison"
       ],
       "relations": [
         {
@@ -9134,6 +9178,11 @@
           "catalog": "runs",
           "id": "qec-zen-concatenation",
           "reason": "逐门仿真 8 个输入块和外层横向门，分别检查理想零态、故障恢复和观测歧义。"
+        },
+        {
+          "catalog": "runs",
+          "id": "qec-sivak-fields",
+          "reason": "固定训练轨迹与十二个中心，重算两组灵敏度场的规模效应和共用计数的影响。"
         }
       ]
     },
@@ -9312,7 +9361,8 @@
         "fast-matching-comparison",
         "atommovr-pairs-comparison",
         "atommovr-regions-comparison",
-        "mmh-center-comparison"
+        "mmh-center-comparison",
+        "ppo-loading-comparison"
       ],
       "relations": [
         {
@@ -9574,6 +9624,11 @@
           "catalog": "runs",
           "id": "rearrangement-mmh-center",
           "reason": "在 60 个已有初态上比较三种布局的 MMH 最长距离与步数。"
+        },
+        {
+          "catalog": "runs",
+          "id": "rearrangement-ppo-loading",
+          "reason": "按左右两半的装载数计算最短合法移动的均值和标准差，比较独立装载与固定总数。"
         }
       ]
     },
@@ -9925,7 +9980,8 @@
         "mot-response-comparison",
         "robust-joint-comparison",
         "ghz-feedback-comparison",
-        "peters-training-comparison"
+        "peters-training-comparison",
+        "robust-waveforms-comparison"
       ],
       "relations": [
         {
@@ -10132,6 +10188,11 @@
           "catalog": "runs",
           "id": "control-peters-training",
           "reason": "对照作者仿真日志和论文图 7 的 106 个仿真点及标准误。"
+        },
+        {
+          "catalog": "runs",
+          "id": "control-robust-waveforms",
+          "reason": "从图 6 上方的振幅和相位演化两能级量子门，逐点对照图 5 与图 6 下方的输出。"
         }
       ]
     },
@@ -10423,7 +10484,9 @@
         "mek-blocks-comparison",
         "lahiri-rowspace-comparison",
         "bdsw-coherent-comparison",
-        "zen-concatenation-comparison"
+        "zen-concatenation-comparison",
+        "sivak-fields-comparison",
+        "zhang-intervals-comparison"
       ],
       "relations": [
         {
@@ -11280,6 +11343,16 @@
           "catalog": "runs",
           "id": "qec-zen-concatenation",
           "reason": "逐门仿真 8 个输入块和外层横向门，分别检查理想零态、故障恢复和观测歧义。"
+        },
+        {
+          "catalog": "runs",
+          "id": "qec-sivak-fields",
+          "reason": "固定训练轨迹与十二个中心，重算两组灵敏度场的规模效应和共用计数的影响。"
+        },
+        {
+          "catalog": "runs",
+          "id": "control-zhang-intervals",
+          "reason": "对图 10 的压缩与反压缩输入传播读图误差，检验图 19 的共同光学参数。"
         }
       ]
     },
@@ -11872,7 +11945,8 @@
         "w-envelope-comparison",
         "neutral-motion-grid-comparison",
         "w-tangent-comparison",
-        "zhang-coupled-comparison"
+        "zhang-coupled-comparison",
+        "zhang-intervals-comparison"
       ],
       "relations": [
         {
@@ -13821,6 +13895,11 @@
           "catalog": "runs",
           "id": "control-zhang-coupled",
           "reason": "联立可见度与探测效率，对照方块、三角和原有四种传播条件。"
+        },
+        {
+          "catalog": "runs",
+          "id": "control-zhang-intervals",
+          "reason": "对图 10 的压缩与反压缩输入传播读图误差，检验图 19 的共同光学参数。"
         }
       ]
     },
@@ -14100,7 +14179,8 @@
         "w-envelope-comparison",
         "neutral-motion-grid-comparison",
         "w-tangent-comparison",
-        "zhang-coupled-comparison"
+        "zhang-coupled-comparison",
+        "zhang-intervals-comparison"
       ],
       "relations": [
         {
@@ -14452,6 +14532,11 @@
           "catalog": "runs",
           "id": "control-zhang-coupled",
           "reason": "联立可见度与探测效率，对照方块、三角和原有四种传播条件。"
+        },
+        {
+          "catalog": "runs",
+          "id": "control-zhang-intervals",
+          "reason": "对图 10 的压缩与反压缩输入传播读图误差，检验图 19 的共同光学参数。"
         }
       ]
     },
@@ -20228,7 +20313,8 @@
         "zhang-loss-comparison",
         "zhang-continuous-comparison",
         "zhang-joint-comparison",
-        "zhang-coupled-comparison"
+        "zhang-coupled-comparison",
+        "zhang-intervals-comparison"
       ],
       "related_source_ids": [
         "kimble-author-feed"

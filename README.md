@@ -12,9 +12,9 @@
 
 ## 仿真复现进展
 
-五个方向共登记 [64 篇论文](research/quantum-paper-lab/PAPERS.md)，**33 篇有仿真复现成果，其中 4 篇整篇达标、29 篇部分复现**。整篇达标要求模型、方法、基线、训练预算和结果选取规则与原文一致。部分复现按论文去重，下表的 28 篇加上单列的 [Sivak 等的图 5c](#图-5c-的规模效应)，每篇只算一次。公开实验数据的离线重算另列。
+五个方向共登记 [64 篇论文](research/quantum-paper-lab/PAPERS.md)，**34 篇有仿真复现成果，其中 4 篇整篇达标、30 篇部分复现**。整篇达标要求模型、方法、基线、训练预算和结果选取规则与原文一致。部分复现按论文去重，下表的 29 篇加上单列的 [Sivak 等的图 5c](#图-5c-的规模效应)，每篇只算一次。公开实验数据的离线重算另列。
 
-按运行进度统计，58 篇已有运行记录，包含整篇达标的 4 篇、运行了参考实现的 33 篇、跑通部分作者工程的 16 篇和跑通配套基线的 5 篇。其余 4 篇还缺实现条件，2 篇是背景或综述。可查阅 [377 条运行记录](research/quantum-paper-lab/catalog/runs.json)、[复算示例](research/quantum-paper-lab/docs/REPRODUCTION_DIAGNOSIS.md)和[外部依赖说明](SYNC_SCOPE.md)。
+按运行进度统计，58 篇已有运行记录，包含整篇达标的 4 篇、运行了参考实现的 33 篇、跑通部分作者工程的 16 篇和跑通配套基线的 5 篇。其余 4 篇还缺实现条件，2 篇是背景或综述。可查阅 [381 条运行记录](research/quantum-paper-lab/catalog/runs.json)、[复算示例](research/quantum-paper-lab/docs/REPRODUCTION_DIAGNOSIS.md)和[外部依赖说明](SYNC_SCOPE.md)。
 
 ### 整篇仿真达标
 
@@ -38,6 +38,7 @@
 
 | 论文与对照报告 | 复现到哪一步 |
 | --- | --- |
+| [Kuzmanović 等，失谐鲁棒量子门](research/quantum-paper-lab/directions/control/ROBUST_WAVEFORMS_COMPARISON.md) | 按图 6 脉冲演化，图 5 训练区四个平方系数 [748/748 点吻合](research/quantum-paper-lab/directions/control/results/robust-waveforms-20261215/comparison.png)。图 6 不保真度仅 59/179 个可读点吻合，未还原训练。 |
 | [Bausch 等，AlphaQubit](research/quantum-paper-lab/directions/qec/ALPHA_READOUT_COMPARISON.md) | 扩展数据图 2a 的三态密度 183/183 个折点吻合。按图注先验计算的后验有 833/1035 项吻合。未完成解码器训练。 |
 | [Schier 等，RLIonS 离子搬运](research/quantum-paper-lab/directions/compilation/RLIONS_QV_COMPARISON.md) | 按给定动作逐步仿真。6 至 50 比特的步数降幅从 16.197% 增至 36.286%，图 4–6 的 84 个均值和表 III 的 5 项上限均吻合。[表 I](research/quantum-paper-lab/directions/compilation/RLIONS_MQT_COMPARISON.md)的 30 行全部相同。图 3 一项均值超差，未重训。 |
 | [AtomFlow，原子搬运图 8](research/quantum-paper-lab/directions/rearrangement/ATOMFLOW_TIMELINE_COMPARISON.md) | 用作者保存的 22 次搬运轨迹计算，慢速 0 次等待、快速 21 次等待，与原图相同。88 个执行边界最大偏差为 0.714 像素。单次结果不代表表 I 的十次平均。 |
@@ -76,6 +77,14 @@
 - **[144 比特 gross 码](research/quantum-paper-lab/directions/qec/LAHIRI_GROSS_COMPARISON.md)** 按附录给出的物理态制备，电路深度为 15，共 828 个双比特门。一至六阶均未出现未报警且超过纠错容限的故障。作者的逻辑位编号仍待确认。
 
 </details>
+
+### 相同输入条件下的补充比较
+
+| 原文和复跑说明 | 对照结果 | 仍有差异或限制 |
+|---|---|---|
+| [Sivak 图 5c 的两组灵敏度场](research/quantum-paper-lab/directions/qec/SIVAK_FIELDS_COMPARISON.md) | 图 5c 的速度变化为 −2.73%，原图为 −3.99%。两组相差 9.08 个百分点，计数标准误为 9.55 个百分点。 | 共享理想参照只占两组差值方差的 0.13%。仍不能确定变化方向，未增加训练或解码次数。 |
+| [Zhang 图 10 读图误差对图 19 的影响](research/quantum-paper-lab/directions/control/ZHANG_INTERVALS_COMPARISON.md) | 图 10 每支输入允许 ±0.05330 dB 后，图 19 四组基线的 48 个非零点中有 25 个与原图线宽相交。另有共同参数可同时容纳 12 个非零点。 | 逐点输入偏移只用于诊断。原四组固定参数均未同时复现方块与三角。 |
+| [一维原子重排表 3 的装载分布](research/quantum-paper-lab/directions/rearrangement/PPO_LOADING_COMPARISON.md) | 300 位点时，原表 A* 为 2452±405 步。失败计零时，独立装载为 2436.94±404.27 步，固定 60% 装载为 2423.49±283.56 步。 | 固定装载是本地诊断。原 A* 的具体实现和初态未知，PPO 训练尚未达标。 |
 
 ### 从论文图形和归档样本复核仿真
 
@@ -416,6 +425,8 @@
 [同一初态的六种规模](research/quantum-paper-lab/directions/rearrangement/ATOMMOVR_PAIRS_COMPARISON.md)中，249 个初态在小目标失败后又能完成更大目标。144 位点时，基线的 905 次失败中有 886 次同时出现空位和物种错放。
 
 **[Sivak 等，强化学习控制量子纠错](research/quantum-paper-lab/directions/qec/SIVAK_EMBEDDED_COMPARISON.md)仍为部分复现。** 码距从 13 增至 15 时，按论文式（8）从图 5b 重算，整码学习速度约下降 5.54%。本次仿真下降 2.64%，相差 2.90 个百分点。去掉第四组训练后，结果转为上升 1.00%。
+
+[两组灵敏度场的比较](research/quantum-paper-lab/directions/qec/SIVAK_FIELDS_COMPARISON.md)显示，按式（8）计算，A 组下降 6.86%，B 组上升 1.58%。两组差 8.44 个百分点，测量标准误约 9.33 个百分点。共享的理想参照只占差值方差的 0.18%，现有计数仍不足以判断两组趋势是否确实相反。
 
 在直接更新条件一致的 467 对门上，局部超额错误率的衰减速度仅相差约 0.35%。局部结果接近，仍无法据此判断整码学习速度是否与规模无关。[从保存的计数和门率复算](SYNC_SCOPE.md#图-5c-的局部条件对照)无需重新训练。
 

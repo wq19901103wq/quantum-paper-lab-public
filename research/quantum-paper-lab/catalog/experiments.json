@@ -2049,6 +2049,34 @@
       "environment": ".deps/loss-env",
       "script": "scripts/zen_concatenation.py",
       "scope": "逐门仿真 8 个输入块和外层横向门，分别检查理想零态、故障恢复和观测歧义。"
+    },
+    {
+      "id": "control-robust-waveforms",
+      "direction": "control",
+      "environment": ".deps/bk98",
+      "script": "scripts/robust_waveforms.py",
+      "scope": "从图 6 上方的振幅和相位演化两能级量子门，逐点对照图 5 与图 6 下方的输出。"
+    },
+    {
+      "id": "qec-sivak-fields",
+      "direction": "qec",
+      "environment": "../control/.deps/bk98",
+      "script": "scripts/sivak_fields.py",
+      "scope": "固定训练轨迹与十二个中心，重算两组灵敏度场的规模效应和共用计数的影响。"
+    },
+    {
+      "id": "control-zhang-intervals",
+      "direction": "control",
+      "environment": ".deps/bk98",
+      "script": "scripts/zhang_intervals.py",
+      "scope": "对图 10 的压缩与反压缩输入传播读图误差，检验图 19 的共同光学参数。"
+    },
+    {
+      "id": "rearrangement-ppo-loading",
+      "direction": "rearrangement",
+      "environment": ".venv-rl",
+      "script": "scripts/ppo_loading.py",
+      "scope": "按左右两半的装载数计算最短合法移动的均值和标准差，比较独立装载与固定总数。"
     }
   ]
 }
