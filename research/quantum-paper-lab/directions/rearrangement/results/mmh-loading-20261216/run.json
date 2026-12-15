@@ -1,0 +1,47 @@
+{
+  "experiment": {
+    "id": "rearrangement-mmh-loading",
+    "direction": "rearrangement",
+    "script": "scripts/mmh_loading.py"
+  },
+  "status": "passed",
+  "result_kind": "probability_bound",
+  "status_scope": "execution",
+  "exit_code": 0,
+  "paper_reproduced": false,
+  "scope": "根据目标邻域的原子数，反求 20 次均值同时低于两项打印上端的概率可能达到 5% 所需的装载率。",
+  "command": [
+    "python3.11",
+    "-B",
+    "scripts/mmh_loading.py",
+    "--output",
+    "replay/mmh-loading/metrics.json"
+  ],
+  "test_command": [
+    "python3.11",
+    "-B",
+    "-m",
+    "unittest",
+    "discover",
+    "-s",
+    "tests",
+    "-p",
+    "test_mmh_loading.py"
+  ],
+  "summary": "在独立装载模型下，中、大规模分别要求超过 86.72% 和 84.36%，均高于本地的 75%。",
+  "limitations": "必要下界不能确定作者的装载率、初态和实际匹配代价。",
+  "sha256": {
+    "results/mmh-loading-20261216/comparison.csv": "8395dc5dd3370bb2e74b42749568d8bcafb1911fd7503704249cd0adeb00eb35",
+    "results/mmh-loading-20261216/metrics.json": "5761a677fdfd03389625496a49a25778745cba39657bcdde9f2feec84c2264f6",
+    "results/mmh-loading-20261216/protocol.md": "caef7abf3066f983d8e4a4f0dd49db61dd44d36f6d3674443e9ed2d6fc31a493",
+    "scripts/mmh_loading.py": "572363a40952e6df69ac6855f6c5e54c037fbdf8101f274aabe5b69435a6410e",
+    "tests/test_mmh_loading.py": "9b5c9bd76533edda654e94c3f794464a6756e65f0ff26541804bc007650b7a91"
+  },
+  "environment": {
+    "python": "3.11.15",
+    "packages": {}
+  },
+  "paper_id": "https://ojs.aaai.org/index.php/AAAI/article/view/39967",
+  "paper": "https://ojs.aaai.org/index.php/AAAI/article/view/39967",
+  "script_sha256": "572363a40952e6df69ac6855f6c5e54c037fbdf8101f274aabe5b69435a6410e"
+}

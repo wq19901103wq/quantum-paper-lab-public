@@ -1,0 +1,107 @@
+{
+  "experiment": {
+    "id": "rearrangement-atomflow-grid",
+    "direction": "rearrangement",
+    "script": "scripts/atomflow_grid.py"
+  },
+  "status": "passed",
+  "result_kind": "functional_simulation",
+  "status_scope": "execution",
+  "exit_code": 0,
+  "paper_reproduced": false,
+  "scope": "从源图读取初态和目标，运行两版作者的 C++ 排序器，逐条回放并核对完整终态。",
+  "command": [
+    "python3.11",
+    "-B",
+    "scripts/atomflow_grid.py",
+    "--output",
+    "replay/atomflow-grid/metrics.json"
+  ],
+  "test_command": [
+    "python3.11",
+    "-B",
+    "-m",
+    "unittest",
+    "discover",
+    "-s",
+    "tests",
+    "-p",
+    "test_atomflow_grid.py"
+  ],
+  "summary": "两个版本均用 38 条指令完成中心 320 格，120 个占据位和 200 个空位都正确。",
+  "limitations": "外围有 27 格不同，表 I 的十次时延与图 9 的资源曲线仍未复现。",
+  "sha256": {
+    "results/atomflow-grid-20261216/comparison.csv": "8331d61e4ec54344818477b280aa5cb00e78df6814d996e7de2655f8765ae5b4",
+    "results/atomflow-grid-20261216/comparison.png": "125143196ad842a8d9eb0302ba42aad5d82e1c2b15e9d830bb5bb8790e0b8244",
+    "results/atomflow-grid-20261216/metrics.json": "70f8d0156f3836bd2cca9c3d41a62644a0d8c57f40b122e3ee2804ddafb06c4a",
+    "results/atomflow-grid-20261216/protocol.md": "99411baac8388b3ec1223d3b0270fc41670dceca3e82a3a57de0bf0e0271ccfd",
+    "results/atomflow-grid-20261216/reference.json": "958509da61bd6723f3149454f4859954ee7c899c8a034b0e79c950cc2e8385fd",
+    "scripts/atomflow_cpu/hls_stream.h": "14a442674c33cb2bfd6412e5bbcc2c3f50fd0f0f81cd853901ce3ff9f8916b55",
+    "scripts/atomflow_grid.cpp": "3543a16520910f6c1ce19ba1b8c38125d8fdd40857191e86362273aa9f4809b5",
+    "scripts/atomflow_grid.py": "59ff3c4e1be5773a93d65ae020579a4a4b1430a1766187acbfc1fa17e6489f3c",
+    "scripts/plot_atomflow_grid.py": "fa9489c65f1c0bdee72f7a72e63c16cc7eee42af3e04687cf5c351673085ce8a",
+    "tests/test_atomflow_grid.py": "7c01187a2f4ab91d71bbd2b682be527855c2ca8554685e37ad74302eaac266e7"
+  },
+  "environment": {
+    "python": "3.11.15",
+    "packages": {}
+  },
+  "paper_id": "arxiv:2607.11490",
+  "paper": "https://arxiv.org/pdf/2607.11490v1#page=7",
+  "script_sha256": "59ff3c4e1be5773a93d65ae020579a4a4b1430a1766187acbfc1fa17e6489f3c",
+  "figure_command": [
+    "python3.11",
+    "-B",
+    "scripts/plot_atomflow_grid.py",
+    "replay/atomflow-grid"
+  ],
+  "figure_environment": {
+    "matplotlib": "3.7.2"
+  },
+  "simulator_environment": {
+    "Pillow": "13.0.0",
+    "C++": "Apple clang 21.0.0",
+    "standard": "C++14"
+  },
+  "upstream": "https://github.com/caps-tum/ATOMFLOW",
+  "ap_types": "https://github.com/Xilinx/HLS_arbitrary_Precision_Types/tree/200a9aecaadf471592558540dc5a88256cbf880f",
+  "images": "https://arxiv.org/src/2607.11490v1",
+  "simulations": [
+    {
+      "commit": "88131bebec39e611aa83d9d8ffd1dfc5eb86986a",
+      "command": [
+        "python3.11",
+        "-B",
+        "scripts/atomflow_grid.py",
+        "--src",
+        "inputs/main/sorting-organized-main/src",
+        "--images",
+        "inputs/images",
+        "--ap",
+        "inputs/ap",
+        "--version",
+        "88131be",
+        "--output",
+        "replay/main/metrics.json"
+      ]
+    },
+    {
+      "commit": "aa637b6530bb1b37d54be2f67764eab9a1da2ae9",
+      "command": [
+        "python3.11",
+        "-B",
+        "scripts/atomflow_grid.py",
+        "--src",
+        "inputs/early/sorting-organized-main/src",
+        "--images",
+        "inputs/images",
+        "--ap",
+        "inputs/ap",
+        "--version",
+        "aa637b6",
+        "--output",
+        "replay/early/metrics.json"
+      ]
+    }
+  ]
+}

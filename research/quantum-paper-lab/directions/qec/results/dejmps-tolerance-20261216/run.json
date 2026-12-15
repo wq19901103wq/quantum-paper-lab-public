@@ -1,0 +1,50 @@
+{
+  "experiment": {
+    "id": "qec-dejmps-tolerance",
+    "direction": "qec",
+    "script": "scripts/dejmps_tolerance.py"
+  },
+  "status": "passed",
+  "result_kind": "stopping_diagnostic",
+  "status_scope": "execution",
+  "exit_code": 0,
+  "paper_reproduced": false,
+  "scope": "固定两种共同目标保真度，在初始保真度 0.501 至 0.55 之间求两协议首次达标的轮数切换点。",
+  "command": [
+    "python3.11",
+    "-B",
+    "scripts/dejmps_tolerance.py",
+    "--output",
+    "replay/dejmps-tolerance/metrics.json"
+  ],
+  "test_command": [
+    "python3.11",
+    "-B",
+    "-m",
+    "unittest",
+    "discover",
+    "-s",
+    "tests",
+    "-p",
+    "test_dejmps_tolerance.py"
+  ],
+  "summary": "目标为 0.90、0.94 时，留存率之比在 900 至 1,100 的区间长度分别占 4.31% 和 5.72%。",
+  "limitations": "停止规则为本地设定，作者所指的约千倍条件仍未知。",
+  "sha256": {
+    "results/dejmps-20261214/sensitivity.csv": "d91a6f7a018be28b52e9b843966254d6c5040db80492cfbb6c5c14477a394219",
+    "results/dejmps-stopping-20261215/metrics.json": "b19e9386985369e8ae71f3ae959a2ef0d5c095cbb540abeb430c8dc279ce2dea",
+    "results/dejmps-tolerance-20261216/comparison.csv": "af5daddccefffbba3c5aa64af3e1d67af11e04b45d25b76814690e5f7522d8f9",
+    "results/dejmps-tolerance-20261216/metrics.json": "84f34311b28dd2662a742fdc50a92c97e7470ab0017d78c28bfa4585f4f20fc8",
+    "results/dejmps-tolerance-20261216/protocol.md": "d9ea0ce9bf128f5d4427cc936dfe4fef9fec66738764c225347bb8df17d215cb",
+    "scripts/dejmps_stopping.py": "38278f16e2ea66046e9c7aead3efcbe86b024eb6436aef4158e1a1a7406c413a",
+    "scripts/dejmps_tolerance.py": "6cc2321f39639d7743b861cb97eef7696b0ff655a3ae1d178e320b9b507f27b0",
+    "tests/test_dejmps_tolerance.py": "50dd4349261befed18fc68391ae3d6c6d2adf4186bb6d7e7a439ab757ce96e18"
+  },
+  "environment": {
+    "python": "3.11.15",
+    "packages": {}
+  },
+  "paper_id": "arxiv:quant-ph/9604039",
+  "paper": "https://arxiv.org/pdf/quant-ph/9604039v1#page=9",
+  "script_sha256": "6cc2321f39639d7743b861cb97eef7696b0ff655a3ae1d178e320b9b507f27b0"
+}

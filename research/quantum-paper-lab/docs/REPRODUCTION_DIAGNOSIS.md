@@ -41,6 +41,16 @@
 - [猫码注 36](../directions/qec/CAT_FLAGS_LOSS_COMPARISON.md)先对同组概率求和再算条件熵，不能直接平均熵。[光子门图 2](../directions/control/CPF_DELAY_COMPARISON.md)只在损失允许的共同衰减区间比较，加入旁路延迟仍然超差。[Fujii 图 14](../directions/control/FUJII_JOINT_COMPARISON.md)即使同时允许两处配置变化，仍有 22 个点无法覆盖。
 - [GHZ 中途重试](../directions/control/GHZ_RETRY_COMPARISON.md)只给控制器历史读数，按全部轨迹报告。均值从旧反馈的 56.11% 降至 54.26%，没有保留表现好的子集。[单原子激光](../directions/control/BOOZER_DARK_COMPARISON.md)的源文件也重复了式（15）的坐标标签，式（16）连接两组基态。按正文同 F 跃迁另算，并用自旋二阶矩核对角度依赖。原文作图时的实现仍未知。
 
+## 哪些差异有了解释
+
+- [AtomFlow 图 7](../directions/rearrangement/ATOMFLOW_GRID_COMPARISON.md)从论文原图恢复了 24×24 输入，避开了另一个测试用例。排序器两版的 38 条指令和终态一致。中心 320 格零差，外围仍错 27 格，换用这两版代码不能解决。先前的 16×16 时序仍单列。
+- [BDSW 五对码](../directions/qec/BDSW_FRAMES_COMPARISON.md)先前固定坐标时有 360 项纠正结果不同。在五个位置分别交换 X 和 Z 并保留 Y 的负号后，1,024 项全对。第 5、6 号单元提供了独立的带符号码字检查。表 3 与印刷矩阵的两处冲突仍在。
+- [Takeno 图 3](../directions/control/TAKENO_THRESHOLD_COMPARISON.md)中，逐档没有共同阈值，整体拟合却能得到原文范围。最先找到的增益又不能满足损耗直线。用损耗总和与一阶矩约束筛查后，另一组解同时满足三项。反推八档数据没有恢复作者的原始读数。
+- [QRM 图 7a](../directions/rearrangement/QRM_CYCLES_COMPARISON.md)由 TeX 中实际启用的折线图读取坐标，先在对数轴上扩展半线宽再相除。90×90 的加速比区间下限为 138.60 倍，正文约 134 倍。按两种候选单行时延计算，三个规模仅移位所需时间就已超出图示总时延。
+- [MMH 表 1](../directions/rearrangement/MMH_LOADING_COMPARISON.md)在拒绝原子不足的样本后，利用截断二项分布的单调性反求装载率。中、大规模均排除了 75% 的本地设置。[Deutsch 协议](../directions/qec/DEJMPS_TOLERANCE_COMPARISON.md)在首达轮数改变处分别算左右极限，避免把跨越跳变的数值误作连续区间。
+- [扩展数据图 8a](../directions/qec/ED8A_ENVELOPE_COMPARISON.md)先对原始失败率混合再求抑制比。五种机制的计数中心无法同时达到六个窗口，考虑抽样区间仍未决。[Zhang 图 19](../directions/control/ZHANG_GAIN_COMPARISON.md)用二次式区间排除了中心读数的共同解，允许输入读数浮动时又有解。这两例都必须保留输入精度。
+- [W 态图 11、12](../directions/control/W_PATHS_COMPARISON.md)先检查单个矩阵元衰减能否由被动网络实现。未改动的单位列与另一列不再正交，需要额外整体衰减。即使把整体衰减归一掉，两个归一方案的 16 个位置也都能构造出低于原图下限的态，继续增加最小化预算无法补回差距。
+
 ## 先判断差距能否通过增加预算解决
 
 - [AtomMovr 图 5c](../directions/rearrangement/ATOMMOVR_ROUNDS_COMPARISON.md)的 2,076 次失败中，只有 19 次多给 30 轮就成功。遇到其他迭代规划器，也可以存每轮的整张阵列，分开统计配对、路径和实际移动。只看填充率不变，无法排除阵列还在变化。

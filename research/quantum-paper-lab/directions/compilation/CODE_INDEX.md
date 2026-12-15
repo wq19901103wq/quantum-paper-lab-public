@@ -92,6 +92,137 @@ Map 8 node features to hidden dimensions; use PyG's edge-aware GIN.
 
 Strip padding before batching, preserving gradients on node features.
 
+## [adaptive_replay.py](scripts/adaptive_replay.py)
+
+Offline replay and validation-only strategy-selection simulation.
+
+Python 3.11 standard library only. Reads the archived experiment
+``results/adaptive-20261028-r2/{metrics.json,circuits.json}`` exactly once.
+``metrics.json`` holds 715 records produced by scripts/run_adaptive_compilation.py
+(pytket rebase plus local SB3/GINE training), see ADAPTIVE_COMPILATION_COMPARISON.md.
+
+What this script does
+---------------------
+1. Recompute the per-circuit removal fraction ``(gates_before - gates_after) /
+   gates_before`` for every archived record and compare each split/method mean
+   and median with the values already summarized in the archive.
+2. Report each trained seed (7/19/43) separately on test(32)/ood(16) together
+   with the equal-weight seed average, next to the paper values of
+   arXiv:2601.21629 (0.577/0.567 same-distribution, 0.557/0.520 extrapolation;
+   default-pass 0.418/0.5, 0.415/0.5) -- the author aggregation over seeds is
+   not stated, so the three seeds are always listed side by side.
+3. Offline decision simulation between the two archived trained policies that
+   locally collapsed to a single pass: KAK (ppo_trained_7, identical to
+   _43) and GreedyPauli (ppo_trained_19). A single-layer threshold rule over
+   pre-inference native-gate features (width, native two-qubit count and native
+   gate statistics) is frozen using only the 16 validation circuits, then
+   evaluated on the same validation, the 32 test and the 16 ood circuits.
+   Baselines are each reference group's fixed single strategy and the post-hoc
+   per-circuit oracle upper bound. Zero-denominator inputs are reported
+   separately and excluded from means/medians.
+
+This is an offline decision simulation over archived outputs; it does not
+retrain or replace the paper's GINE/PPO pipeline (paper_reproduced=false).
+
+Usage (run from directions/compilation/)
+    python3 scripts/adaptive_replay.py --output results/adaptive-replay-20261215/metrics.json
+
+### `default_archive_dir() -> Path`
+
+Return the archived results directory relative to this script.
+
+### `fraction(before: int, after: int) -> float | None`
+
+Removal fraction with an explicit null for a zero initial count.
+
+### `circuit_features(circuit_record: dict) -> dict`
+
+Pre-inference features of a rebased native input circuit.
+
+Only gate statistics of the input are used; ``n_qubits`` is read from the
+archive record (kept consistent with the circuit via a max-qubit check).
+
+### `count_zz_in_output(output_circuit: dict) -> int`
+
+Count native two-qubit gates (ZZPhase) in an archived output circuit.
+
+### `verify_archive(metrics: dict, circuits: list) -> dict`
+
+Strictly verify every archived record; raise RuntimeError on any breach.
+
+Covers the removal-fraction formula, final-state gate source (gates_after
+equals the output ZZPhase count and the output stays in the native set),
+the de-phased unitary error bound, action-to-stop consistency, the trained
+strategies' collapse, the identity of the two KAK policies, and the lack of
+overlap between split circuit sets/seeds.
+
+### `verify_archive.guard(cond: bool, message: str) -> None`
+
+
+
+### `recomputed_groups(records: list) -> dict`
+
+Per split/method mean/median over per-circuit fractions (null excluded).
+
+### `compare_with_archive(metrics: dict) -> dict`
+
+Compare recomputed group stats against metrics['summary'].
+
+### `paper_comparison(metrics: dict) -> dict`
+
+Per-seed trained stats, equal-weight seed average and default level 2.
+
+### `_feature_value(item: dict, feature: str) -> float`
+
+
+
+### `_decide(rule: dict, features: dict) -> str`
+
+Map a frozen single-layer rule to KAK or Pauli.
+
+### `fit_rule(validation_items: list) -> dict`
+
+Freeze the best single-feature threshold rule on the validation items.
+
+All items must belong to the validation split (no test/ood information may
+enter the fit). Ties in the validation mean are resolved by the first rule
+in the fixed iteration order, making the fit deterministic.
+
+### `selection_items(metrics: dict, circuits: list) -> list`
+
+Pair each non-train circuit with both strategies' archived fractions.
+
+### `evaluate_split(items: list, rule: dict) -> dict`
+
+Mean/median, win-lost-tie, oracle upper bound and recoverable space.
+
+Circuits with a null fraction (zero initial two-qubit gates) are reported
+in ``zero_denominator`` and excluded from every aggregate here.
+
+### `evaluate_split.tally(chosen, base)`
+
+
+
+### `_fmt(value)`
+
+
+
+### `build_csv_rows(compare: dict, paper: dict, selection: dict, verification: dict) -> list`
+
+Tidy comparison rows: table,split,method,metric,archive,replay,difference.
+
+### `analyze(metrics: dict, circuits: list) -> dict`
+
+Run all three parts and return the metrics document and csv rows.
+
+### `write_outputs(results: dict, output_path: Path) -> Path`
+
+Write metrics.json and same-directory comparison.csv, overwriting safely.
+
+### `main(argv=None) -> int`
+
+
+
 ## [circuit_tasks.py](scripts/circuit_tasks.py)
 
 Small circuit tasks and shared numerical metrics for compiler comparisons.
@@ -128,6 +259,18 @@ counts maps train/validation/test/ood to counts divisible by four. Seeds
 occupy disjoint ranges; OOD changes both width (5–6) and blocks (6 vs 4).
 Each input is compared with its rebased version before it enters the set.
 
+## [read_rlions_source.py](scripts/read_rlions_source.py)
+
+Read the three Matplotlib confidence polygons before conversion to SVG.
+
+### `extract(pdf, fig)`
+
+
+
+### `main()`
+
+
+
 ## [rlions_author_table.py](scripts/rlions_author_table.py)
 
 Recompute the author's QV6 optimality-gap table from released data.
@@ -140,6 +283,390 @@ ordering repeatable; these are archived compiler outcomes, not new policy runs.
 
 
 ### `main.capture(frame, *a, **kw)`
+
+
+
+## [rlions_bands.py](scripts/rlions_bands.py)
+
+Offline fixed-denominator percentile bands for archived RLIonS QV durations.
+
+### `positive(value)`
+
+
+
+### `load_samples(path)`
+
+
+
+### `percentile(sorted_values, p)`
+
+Linear interpolation at (n - 1) * p, including endpoints.
+
+### `bootstrap(values, seed, resamples=RESAMPLES)`
+
+
+
+### `analyze(path=INPUT, reference_path=REFERENCE)`
+
+
+
+### `main()`
+
+
+
+## [rlions_bands_inputs.py](scripts/rlions_bands_inputs.py)
+
+Extract plotted confidence envelopes from arXiv:2605.22463v1 with Poppler 26.06.0.
+
+### `extract(svg, page)`
+
+
+
+### `main()`
+
+
+
+## [rlions_gaps.py](scripts/rlions_gaps.py)
+
+Python 3.11 standard-library archive comparison.
+
+### `number(x)`
+
+
+
+### `compare(data)`
+
+
+
+### `main()`
+
+
+
+## [rlions_mqt.py](scripts/rlions_mqt.py)
+
+Offline RLIonS trajectory replay; Python standard library only.
+
+Sources: Schier et al., arXiv:2605.22463v1, Table I, Fig. 3 and
+supplementary Table I; m-schier/rlions commit
+61cc190395ff237ec31de9d72a8d596ee711270a (Env, TestSets,
+QVLSXChip, eval_table_mqt). Independently implemented from the supplied
+protocol, without copying upstream code. Four LIFO zones have capacities
+1/50/50/2; allow_bad_compute=True; at most one gate executes after a move.
+This replays archived policies and uses archived timing: no PPO training,
+SAT solving, heuristic rerun or local timing is claimed.
+
+### `preprocess(circuit)`
+
+Suppress a pair only while both endpoints still name each other.
+
+### `replay(case, trace=True)`
+
+
+
+### `standard_name(case)`
+
+
+
+### `select_families(cases, solved_only=False)`
+
+Filter SAT before taking the first maximal-ion member of each family.
+
+### `select_supplement(cases)`
+
+
+
+### `compare(table, actual, paper, methods)`
+
+
+
+### `figure_comparison(selected, paper)`
+
+
+
+### `analyze(data, trace=False)`
+
+
+
+### `analyze.row(c, sat=False)`
+
+
+
+### `analyze.percent(selected, denominator, excess=False)`
+
+
+
+### `analyze.timing(field)`
+
+
+
+### `main()`
+
+
+
+## [rlions_mqt_inputs.py](scripts/rlions_mqt_inputs.py)
+
+Rebuild compact inputs from Schier et al. (CC BY 4.0) and arXiv:2605.22463v1.
+
+### `stacks(data)`
+
+
+
+### `read_cases(data)`
+
+
+
+### `read_table(lines, columns)`
+
+
+
+### `figure(svg)`
+
+Read marker translations against the page's own horizontal grid lines.
+
+### `extract(pdf, checkout)`
+
+
+
+## [rlions_qv.py](scripts/rlions_qv.py)
+
+Simulate archived X and Q transfers from Schier et al., arXiv:2605.22463v1.
+Q-chip conventions follow EnvQ and TestSets at 61cc190395ff237ec31de9d72a8d596ee711270a.
+
+### `q_transfer(spam, drum, compute, capacity, action)`
+
+Ends 1 and 2 share a circular register. Return quarter-step ticks.
+
+### `q_duration(case, capacity, moves)`
+
+
+
+### `durations(case)`
+
+
+
+### `analyze(path)`
+
+
+
+### `main()`
+
+
+
+## [rlions_qv_inputs.py](scripts/rlions_qv_inputs.py)
+
+Extract Schier et al. QV action records and independent PDF markers.
+
+### `curves(svg, page)`
+
+
+
+### `cases(root, n)`
+
+
+
+### `build(pdf, checkout, output)`
+
+
+
+## [rlions_qv_plot.py](scripts/rlions_qv_plot.py)
+
+Optional graphic for the published QV means and the simulated sequences.
+
+### `plot(folder)`
+
+
+
+## [rlions_short.py](scripts/rlions_short.py)
+
+RLIonS Table II shortest budget (0.1 s) reorder distribution.
+
+Archive analysis of the *0.1 s row only* of Schier et al. RLIonS Table II
+(arXiv:2605.22463v1, author commit 0ff54cb1252b3fda1a7024ac42c8ca355c486d01).
+The inputs are the released compiler logs
+``Data/qv6_long/rlions/long-qv6-qvls_x_50_b_fd_l4.csv`` and the per-problem
+SAT optima in ``Data/qv6_long/sat/{problem_name}.json``.  Times are author
+recorded compile times, not a local benchmark.
+
+Selection rule used by the author table (one shuffled resample)
+------------------------------------------------------------------------
+For one problem, the rows are shuffled without replacement.  The first row is
+always taken; a following row is taken only while the cumulative time stays
+strictly below the budget; among the taken rows the one with the fewest steps
+is the outcome of that resample.  The gap is ``outcome steps - SAT optimal``.
+Each problem contributes 50 independent resamples, and the table aggregates
+100 problems (5000 events).
+
+The released minimum recorded time is ~0.0378 s, so *at most two* rows can
+fall strictly under 0.1 s.  The per-problem gap distribution therefore equals
+the exact counting over ordered (first, second) row pairs, which this script
+evaluates in O(n log n) (sort by time + a Fenwick tree over the steps/tie
+order) instead of O(n^2).  The four categories are gap 0 / 1 / 2 / >2 and the
+per-problem integer pair histogram is the full step-difference distribution.
+
+Aggregates
+----------
+Mean and variance of each category count and of the average gap follow from
+the per-problem probabilities exactly.  Marginal 95% intervals of the four
+category proportions come from an exact Poisson-binomial convolution
+(50 resamples per problem, 100 independent problems).  The 95% interval of
+the average gap uses the exact total-gap-sum convolution when feasible
+(numpy is used when importable, otherwise a small pure-stdlib exact path is
+attempted); otherwise it falls back to a normal approximation on the exact
+mean/std and the approximation is checked against the exact category-count
+distributions.  Intervals describe only the reshuffle randomness of the
+archived rows.
+
+Replay
+------
+``--replay existing.json`` reuses the per-problem integer distributions stored
+in an existing metrics file and recomputes the whole aggregate without reading
+the upstream data.
+
+This is an archived-data reanalysis; it is neither a new policy run, a new
+compilation, nor a full-paper reproduction (``paper_reproduced=false``).
+
+### `class Fenwick()`
+
+1-indexed Fenwick sum over the steps/tie positions.
+
+### `Fenwick.__init__(self, n)`
+
+
+
+### `Fenwick.add(self, i, delta)`
+
+
+
+### `Fenwick.prefix(self, i)`
+
+
+
+### `pair_count_histogram(times, steps, opt, budget=BUDGET)`
+
+Exact integer gap histogram over ordered (first-row, second-row) pairs.
+
+Valid because the 0.1 s budget can include at most two rows (guarded by the
+three-smallest-times check).  Returns ``(hist, denominator)`` with
+``hist[gap]`` counting the ordered pairs ``(a, b)``, ``a != b``, whose
+selected result has this gap and ``denominator == n * (n - 1)`` for n >= 2.
+
+### `problem_distribution(times, steps, opt, budget=BUDGET)`
+
+Full per-problem distribution structure used by the aggregate/replay.
+
+### `aggregate_stats(per_problem, resamples=RESAMPLES)`
+
+Exact expectation/variance of the category counts and average gap.
+
+Returns a dict of floats plus exact ``*_frac`` strings.  ``dist_by_cat``
+(float per-problem category probabilities) is returned separately for the
+exact Poisson-binomial marginal convolution.
+
+### `_comb_row(resamples)`
+
+
+
+### `poly_convolve(a, b)`
+
+Float polynomial product, skipping explicit zero coefficients.
+
+### `_factor_binomial(p, resamples, comb)`
+
+
+
+### `exact_count_distributions(dist_by_cat, resamples=RESAMPLES)`
+
+Exact marginal Poisson-binomial polynomial for each category count.
+
+### `poly_mean_std(poly)`
+
+
+
+### `poly_quantiles(poly, quantiles=(0.025, 0.975))`
+
+First index whose cumulative probability reaches each quantile.
+
+### `category_intervals(polys, n_events)`
+
+
+
+### `poly_power(base, exp)`
+
+Binary-exponentiate a polynomial (float coefficients).
+
+### `_per_problem_gap_lists(per_problem)`
+
+Per-problem [(gap_int, Fraction prob), ...] helper.
+
+### `total_gap_distribution_stdlib(per_problem, resamples, max_degree)`
+
+Exact total-gap-sum polynomial in pure stdlib (gaps capped at `cap`).
+
+### `total_gap_distribution_numpy(per_problem, resamples, max_degree)`
+
+Exact total-gap-sum polynomial via numpy.convolve (same capping).
+
+### `avg_gap_distribution(per_problem, resamples, max_degree, use_numpy=None)`
+
+Return (poly_or_None, clipped_events, method).
+
+Exact total-gap-sum polynomial when feasible with the available backend;
+otherwise ``(None, 0.0, 'normal')`` so the caller falls back to the normal
+approximation on the exact mean/std.
+
+### `avg_gap_ci(aggregate, poly, poly_method=None)`
+
+95% interval of the average gap: exact poly when present else normal.
+
+### `build_cells(expected_percent_frac, expected_avg_frac)`
+
+Five comparison cells for the 0.1 s row (original tolerances).
+
+### `_finite(value)`
+
+
+
+### `build_metrics(per_problem, args, extra)`
+
+
+
+### `read_upstream(upstream, budget, allow_sha_mismatch=False)`
+
+Load the author CSV and SAT optima, return (per_problem, extra).
+
+### `replay_per_problem(source)`
+
+Validate and rebuild per-problem distributions from a metrics dict.
+
+### `_round(value)`
+
+
+
+### `write_outputs(metrics, output_path)`
+
+
+
+### `main(argv=None)`
+
+
+
+## [rlions_source.py](scripts/rlions_source.py)
+
+Compare native QV polygons with a finite bootstrap and the empirical law.
+
+### `empirical(values, denominator)`
+
+Lattice law of the mean of n independent empirical draws, using FFT.
+
+### `finite(values, rng, verify=False)`
+
+
+
+### `analyze(verify=False)`
+
+
+
+### `main()`
 
 
 

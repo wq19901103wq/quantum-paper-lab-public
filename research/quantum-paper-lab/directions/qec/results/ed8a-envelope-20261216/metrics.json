@@ -1,0 +1,337 @@
+{
+  "paper_reproduced": false,
+  "model": "fixed shotwise mixture of logical P",
+  "interval": "pointwise Wilson95 outer boxes, not simultaneous confidence",
+  "endpoints": [
+    [
+      3,
+      4,
+      1.95,
+      2.05
+    ],
+    [
+      3,
+      20,
+      2.02,
+      2.1
+    ],
+    [
+      5,
+      4,
+      1.95,
+      2.05
+    ],
+    [
+      5,
+      20,
+      1.67,
+      1.75
+    ],
+    [
+      7,
+      4,
+      1.95,
+      2.05
+    ],
+    [
+      7,
+      20,
+      1.59,
+      1.67
+    ]
+  ],
+  "mixtures": {
+    "3": {
+      "modes": [
+        "standard",
+        "correlated",
+        "undecomposed"
+      ],
+      "endpoints": {
+        "status": "excluded",
+        "boxes": 1
+      },
+      "witness": {
+        "indices": [
+          5
+        ],
+        "minimal_cardinality": true,
+        "status": "excluded",
+        "boxes": 1,
+        "targets": [
+          [
+            7,
+            20,
+            1.59,
+            1.67
+          ]
+        ]
+      },
+      "wilson_outer": {
+        "status": "unresolved",
+        "boxes": 1613
+      }
+    },
+    "4": {
+      "modes": [
+        "standard",
+        "correlated",
+        "undecomposed",
+        "november"
+      ],
+      "endpoints": {
+        "status": "excluded",
+        "boxes": 111
+      },
+      "witness": {
+        "indices": [
+          1,
+          2
+        ],
+        "minimal_cardinality": true,
+        "status": "excluded",
+        "boxes": 555,
+        "targets": [
+          [
+            3,
+            20,
+            2.02,
+            2.1
+          ],
+          [
+            5,
+            4,
+            1.95,
+            2.05
+          ]
+        ]
+      },
+      "wilson_outer": {
+        "status": "unresolved",
+        "boxes": 722
+      }
+    },
+    "5": {
+      "modes": [
+        "standard",
+        "correlated",
+        "undecomposed",
+        "november",
+        "initial_idle"
+      ],
+      "endpoints": {
+        "status": "excluded",
+        "boxes": 441
+      },
+      "witness": {
+        "indices": [
+          1,
+          2,
+          3
+        ],
+        "minimal_cardinality": true,
+        "status": "excluded",
+        "boxes": 2527,
+        "targets": [
+          [
+            3,
+            20,
+            2.02,
+            2.1
+          ],
+          [
+            5,
+            4,
+            1.95,
+            2.05
+          ],
+          [
+            5,
+            20,
+            1.67,
+            1.75
+          ]
+        ]
+      },
+      "wilson_outer": {
+        "status": "unresolved",
+        "boxes": 60000
+      },
+      "necessary_raw_rate_change": {
+        "absolute_P_greater_than": 0.000117431640625,
+        "interpretation": "at least one mechanism at d=3,5,7,9 and n=4,20 must change; necessary not sufficient",
+        "relaxed_box_limit": 3000
+      }
+    }
+  },
+  "raw_rate_requirements": [
+    {
+      "distance": 3,
+      "rounds": 4,
+      "window": [
+        1.95,
+        2.05
+      ],
+      "raw_a": [
+        0.02458,
+        0.02986
+      ],
+      "raw_b": [
+        0.010165,
+        0.015485
+      ],
+      "independent_ratio": [
+        1.5985658019682971,
+        2.9826942149875806
+      ]
+    },
+    {
+      "distance": 3,
+      "rounds": 20,
+      "window": [
+        2.02,
+        2.1
+      ],
+      "raw_a": [
+        0.120963,
+        0.169935
+      ],
+      "raw_b": [
+        0.05498,
+        0.08813
+      ],
+      "independent_ratio": [
+        1.4254785347419672,
+        3.5388284729455086
+      ]
+    },
+    {
+      "distance": 5,
+      "rounds": 4,
+      "window": [
+        1.95,
+        2.05
+      ],
+      "raw_a": [
+        0.010165,
+        0.015485
+      ],
+      "raw_b": [
+        0.00455,
+        0.007855
+      ],
+      "independent_ratio": [
+        1.2963566932521289,
+        3.4317778595366235
+      ]
+    },
+    {
+      "distance": 5,
+      "rounds": 20,
+      "window": [
+        1.67,
+        1.75
+      ],
+      "raw_a": [
+        0.05498,
+        0.08813
+      ],
+      "raw_b": [
+        0.02702,
+        0.05551
+      ],
+      "independent_ratio": [
+        0.9899031701521341,
+        3.4782031527120725
+      ]
+    },
+    {
+      "distance": 7,
+      "rounds": 4,
+      "window": [
+        1.95,
+        2.05
+      ],
+      "raw_a": [
+        0.00455,
+        0.007855
+      ],
+      "raw_b": [
+        0.001895,
+        0.003715
+      ],
+      "independent_ratio": [
+        1.225536775568721,
+        4.163833931913655
+      ]
+    },
+    {
+      "distance": 7,
+      "rounds": 20,
+      "window": [
+        1.59,
+        1.67
+      ],
+      "raw_a": [
+        0.02702,
+        0.05551
+      ],
+      "raw_b": [
+        0.012495,
+        0.033825
+      ],
+      "independent_ratio": [
+        0.7933975209627037,
+        4.639297200639779
+      ]
+    }
+  ],
+  "shape": {
+    "3": {
+      "outside_pointwise_outer_box": [
+        {
+          "distance": 3,
+          "rounds": 1,
+          "paper": 2.91792,
+          "lower": 3.6889763779527556,
+          "upper": 3.846774193548387
+        },
+        {
+          "distance": 3,
+          "rounds": 2,
+          "paper": 2.143205,
+          "lower": 2.1784205315384857,
+          "upper": 2.582792103645133
+        },
+        {
+          "distance": 7,
+          "rounds": 1,
+          "paper": 3.672584,
+          "lower": 4.277777777777778,
+          "upper": 5.2666666666666675
+        }
+      ],
+      "interpretation": "descriptive exact-center exclusion; no shape tolerance agreed"
+    },
+    "4": {
+      "outside_pointwise_outer_box": [
+        {
+          "distance": 3,
+          "rounds": 1,
+          "paper": 2.91792,
+          "lower": 3.5466970387243735,
+          "upper": 3.846774193548387
+        },
+        {
+          "distance": 7,
+          "rounds": 1,
+          "paper": 3.672584,
+          "lower": 4.277777777777778,
+          "upper": 5.640000000000001
+        }
+      ],
+      "interpretation": "descriptive exact-center exclusion; no shape tolerance agreed"
+    }
+  },
+  "budget_boxes_per_solve": 60000
+}

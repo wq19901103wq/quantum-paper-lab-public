@@ -46,7 +46,7 @@ Project onto n = n_z + n_y + excited <= cutoff, retaining both polarizations.
 
 
 
-### `stationary(ops, x, g, kappa, gamma, split=0.0, trap=0.0)`
+### `stationary(ops, x, g, kappa, gamma, split=0.0, trap=0.0, *, refine=False, drive_mode='y', full_space=False)`
 
 Solve the trace-constrained master equation in the probe frame (MHz).
 
@@ -79,6 +79,760 @@ Solve the trace-constrained master equation in the probe frame (MHz).
 
 
 ### `run(pdf, output)`
+
+
+
+## [birnbaum_delay.py](scripts/birnbaum_delay.py)
+
+Finite-delay regression, Birnbaum et al., quant-ph/0507065v1 Fig. 6.
+
+### `system()`
+
+
+
+### `simulate()`
+
+
+
+### `crossing(g)`
+
+
+
+### `run(output)`
+
+
+
+## [birnbaum_fort.py](scripts/birnbaum_fort.py)
+
+Birnbaum 2005 SI Fig. 2 black dashed zz, fixed corrected parameters.
+
+H=g*V-x*g*N-split*n_y+trap*e*beta[abs(m)]
+  +i*kappa*sqrt(.05)*(a_z.dag()-a_z); beta from SI Eq. (3).
+Jumps: sqrt(2*kappa)*a_z,y and sqrt(2*gamma)*D_q.
+No fitting, interpolation, training or model selection. N4 is predefined.
+
+### `read_reference(path)`
+
+Retain every vertex in input order, including seams at repeated x.
+
+### `operators(label)`
+
+
+
+### `physical(r)`
+
+
+
+### `solve(x)`
+
+
+
+### `relative_change(a, b)`
+
+
+
+### `compare(points, states)`
+
+
+
+### `write_outputs(output, points, states, reference_hash)`
+
+
+
+### `run(reference, output, workers=4)`
+
+
+
+### `main()`
+
+
+
+## [birnbaum_ideal.py](scripts/birnbaum_ideal.py)
+
+Full red yz spectra, Birnbaum et al., Nature (2005), Supplement Fig. 1.
+
+### `write_csv(path, rows)`
+
+
+
+### `data(pdf=None)`
+
+
+
+### `solve(x)`
+
+
+
+### `check(row)`
+
+
+
+### `refine_invalid(states)`
+
+Keep first-pass states intact. Re-solve only the failed linear systems.
+
+### `compare(points, states)`
+
+
+
+### `main()`
+
+
+
+## [birnbaum_signs.py](scripts/birnbaum_signs.py)
+
+SI Eq. (3) remains primary; three other sign pairs are diagnostics only.
+
+Offline replay: --states states.csv --output DIR/metrics.json.
+Numerical run: --simulate --workers 4 --output DIR/metrics.json.
+Only missing states are solved; archived standard values are never rerun.
+No fitting, translation, interpolation or choice of signs by agreement.
+
+### `key(r)`
+
+
+
+### `state(r, mode, split=4.4, trap=-43.0)`
+
+
+
+### `archives(red=RED, black=BLACK)`
+
+
+
+### `required(points)`
+
+
+
+### `read_states(path, expected)`
+
+
+
+### `operators(model)`
+
+
+
+### `solve(k)`
+
+
+
+### `comparison(points, states)`
+
+
+
+### `write_csv(path, fields, rows)`
+
+
+
+### `run(output, states_path=None, simulate=False, workers=4)`
+
+
+
+### `main()`
+
+
+
+## [birnbaum_wings.py](scripts/birnbaum_wings.py)
+
+Outer-wing Poisson-background diagnostic for the Birnbaum red yz spectrum.
+
+The archived ideal comparison (results/birnbaum-ideal-20261215) leaves eight
+log10 g2 vertices outside the original half-linewidth on the two outer wings.
+This script asks whether one non-negative independent Poisson background b,
+added to the transmitted signal, can bring the paper g2 and transmission into
+those limits simultaneously.  It only reads the archived steady states and
+paper vertices and applies the analytic relations
+
+    g'(b) = 1 + (g - 1) * (n / (n + b))^2
+    T'(b) = (n + b) / 0.05
+
+with n = <n_z> from the cutoff-4 steady state, g = the computed g2.  No master
+equation is re-solved and the original pass/fail verdict is not changed.
+
+### `read_csv(path)`
+
+
+
+### `paper_interpolant(rows)`
+
+Linear interpolant of the paper T curve from the ideal comparison rows.
+
+### `paper_interpolant.interp(x)`
+
+
+
+### `b_from_g2(n, g, target)`
+
+b >= 0 such that g'(b) == target, or None when unreachable.
+
+### `g2_feasible_b(n, g, paper_log, limit)`
+
+Feasible b interval from the g2 band alone.
+
+Returns (interval, (band_lo, band_hi)); interval is None when no b >= 0
+brings g'(b) inside the band.  Monotonic direction follows the sign of
+g - 1: for g < 1 (sub-Poisson computed wings) g' increases toward 1.
+
+### `t_feasible_b(n, paper_t, limit)`
+
+Feasible b interval from the transmission band alone, b >= 0.
+
+### `direction_allowed(g, band)`
+
+Whether a non-negative background can reach the g2 band from the
+computed g.  For the sub-Poisson wings a background only raises g2.
+
+### `interval(a, b)`
+
+
+
+### `fin(v)`
+
+
+
+### `analyze(comparisons, states)`
+
+
+
+### `summarize(records)`
+
+
+
+### `write_csv(path, records)`
+
+
+
+### `main(argv=None)`
+
+
+
+## [birnbaum_zz.py](scripts/birnbaum_zz.py)
+
+Black dashed zz spectra, Birnbaum et al., Nature (2005), Supplement Fig. 1.
+
+### `stationary(*args, **kwargs)`
+
+
+
+### `valid(row)`
+
+
+
+### `models(n)`
+
+
+
+### `validate_groups(groups)`
+
+
+
+### `extract_svg(svg)`
+
+Preserve every seam; never interpolate across dashed paths.
+
+### `curves(pdf, page)`
+
+
+
+### `write_csv(path, rows)`
+
+
+
+### `data(pdf=None)`
+
+
+
+### `solve(x)`
+
+
+
+### `check(row)`
+
+
+
+### `refine_invalid(states)`
+
+Keep first-pass states intact. Re-solve only the failed linear systems.
+
+### `compare(points, states)`
+
+
+
+### `main()`
+
+
+
+## [bk_noise.py](scripts/bk_noise.py)
+
+Braunstein--Kimble (1998) 噪声强度与效率的误差界反演与交叉验证。
+
+独立重算奇猫态 (α = 1.5i, φ = π) 经高斯传态通道卷积后的输出 Wigner 函数
+与纠缠保真度 F_e，再对正文两项 F_e 与图 2(b) 中心读数的不确定度做误差界
+反演：判断是否存在共用效率 η² 的量子与经典分支能同时解释
+图 2(b) 中心、量子 F_e 与经典 F_e 三项。
+
+只依赖 Python 标准库。输出确定性的 metrics.json 与 comparison.csv，
+写入 --output 所在目录（自动建父目录）。本文件不读取论文目标值来调整分布
+或参数；论文值与原图读数只在最后一步进入对照。
+
+### `width(r, eta2=ETA2_PAPER)`
+
+式 (5)–(8)：复位移噪声强度 s̄ = exp(−2r) + (1 − η²)/η²。
+
+每个实正交分量的附加方差为其一半 s̄/2。η 是振幅效率，η² 才是量子效率。
+
+### `fe_closed(s)`
+
+式 (12) 闭式：奇猫态在带噪声传态通道下的纠缠保真度 F_e(s)。
+
+### `center(s)`
+
+式 (8) 高斯卷积后，输出 Wigner 函数在原点的值 W(0, 0; s)。
+
+### `wigner_input(x, p)`
+
+奇猫态 |α⟩ − |−α⟩ 的输入 Wigner 函数（真空单轴方差 1/4，g=2 约定）。
+
+### `w_out_analytic(x, p, s)`
+
+高斯卷积闭式：式 (8) 对奇猫态的直接积分结果。
+
+### `gaussian_convolution(extent, step, s)`
+
+用可分离的一维高斯核逐轴卷积，直接离散化式 (1)/(8) 的线性卷积。
+
+核 G(x, p) = exp(−(x²+p²)/s)/(πs) 可分离成两个一维核
+g(u) = exp(−u²/s)/√(πs)。对每个轴做一维求和，等效于二维卷积，
+返回网格与卷积后的数组（不解更多闭式、不重新归一化）。
+
+### `hermgauss(order)`
+
+Gauss–Hermite 求积节点与权重（权重函数 exp(−x²)），Golub–Welsch。
+
+用 Jacobi 旋转求对称三对角矩阵的特征系统：零对角、次对角 √(k/2)。
+节点为特征值，权重为 √π 乘首个特征分量平方。纯 Python 实现。
+
+### `fe_displacement(s, order=48)`
+
+式 (11)：F_e = ∫d²ξ G_{s̄}(ξ) |χ_Win(ξ)|²，用 Gauss–Hermite 求积。
+
+### `invert_decreasing(f, target, lo, hi)`
+
+对递减函数 f 反演 target，返回 s 使 f(s) == target（f(lo)>target>f(hi)）。
+
+### `invert_increasing(f, target, lo, hi)`
+
+对递增函数 f 反演 target，返回 s 使 f(s) == target（f(lo)<target<f(hi)）。
+
+### `_convolution_check(s_values)`
+
+可分离高斯卷积对照闭式：返回最大绝对误差、重叠积分与输出积分。
+
+### `_identify()`
+
+误差界反演：给各可观测量赋不确定度并反演 s/(η, r)，再做交叉验证。
+
+### `build_metrics()`
+
+重算论文条件下的量，执行反演与交叉验证，返回 metrics 字典。
+
+### `run(output)`
+
+
+
+## [bk_projection.py](scripts/bk_projection.py)
+
+BK98 图2：解析曲面的连续投影与归档轮廓比较；仅Python标准库。
+
+### `wigner(x, p, s)`
+
+式(8)分别卷积两相干峰及干涉项；积分为1，不读取图像。
+
+### `golden(f, left, right, sign=1)`
+
+sign=1求极小，−1求极大。
+
+### `envelope(u, s, factor=1, coarse=128)`
+
+
+
+### `envelope.f(p)`
+
+
+
+### `read_archive(path=ARCHIVE)`
+
+
+
+### `distances(source, target, segments=False)`
+
+x有序；横向距离大于已有最近距离即可停止，精确遍历所有可能候选。
+
+### `percentile(values, q=0.95)`
+
+
+
+### `stats(ds, points)`
+
+
+
+### `interpolate(points, subdivisions)`
+
+
+
+### `compare(paper, calc, segments)`
+
+
+
+### `run(output, archive=ARCHIVE, levels=(1, 2, 4, 8, 16, 32))`
+
+
+
+## [bk_scale.py](scripts/bk_scale.py)
+
+BK98图2共同显示标尺：固定点包含与解析区间必要条件。
+
+### `feasible(lower, upper)`
+
+z>=a*k+b、z<=c*k+d；消去z，k>=0。
+
+### `square_bounds(lo, hi)`
+
+
+
+### `cos_bounds(lo, hi)`
+
+
+
+### `w_bounds(xl, xh, pl, ph, s)`
+
+矩形上闭式各项的解析界，外扩1e-12吸收浮点舍入。
+
+### `fixed_constraints(data)`
+
+
+
+### `reverse_valley(scale_range, upper, target, nu=24, np=560)`
+
+原图u=0谷底必须由±12列内某一点达到target−12。
+每个矩形用v上界，全部矩形都不可行才严格排除。
+x约束被放宽到外接矩形，只会增加可行性。
+
+### `build()`
+
+
+
+### `run(output)`
+
+
+
+## [bk_view.py](scripts/bk_view.py)
+
+BK98图2：单特征显示标定与留出轮廓；不改变归一Wigner。
+
+### `calibrate(s, target)`
+
+只读取中心下缘；factor是像素/W系数比，不乘物理态。
+
+### `calibrate.bottom(k)`
+
+
+
+### `necessary_interval(data, case, s)`
+
+矩形外包：包含条件及中心反向可达条件，均只作必要条件。
+
+### `score(paper, calc, omit_anchor=False)`
+
+
+
+### `build()`
+
+
+
+### `run(output)`
+
+
+
+## [boozer_branching.py](scripts/boozer_branching.py)
+
+Offline Fig.12a,b four-state solid lines, quant-ph/0309133v2 Eqs.1--6.
+
+Continues scripts/boozer_recycling.py.  The prior main model suppressed only
+one radiative branch.  This study adds two separate assumptions, listed
+explicitly and never replacing multilevel treatments:
+
+  * fixed_total: the suppressed amount is transferred to the other decay
+    branch of the same excited level, so the total radiation width of that
+    level stays gamma;
+  * scale: a common intensity calibration factor applied to both I4 and I3
+    (I4=13*s, I3=9*x*13*s/7).  The paper quotes an intensity uncertainty of
+    about a factor of two, so only s in {0.5,1,2} are evaluated; no fitting.
+
+Both panels use the same four-state prediction; no experimental scatter.
+Resonant f=1; gamma/(2pi)=2.6 MHz; couplings sqrt(I3), sqrt(I4),
+(16/2.6)*sqrt(n+1); D[L]=2LrhoLdagger-{Ldagger L,rho}.  Fig.12c-f and
+Figs.13/14 require multilevel models and are not covered.
+
+### `rates(channel, branch, suppression=0.07)`
+
+Return RATES with the selected radiative branch suppressed.
+
+suppress_only scales only that branch (previous model).  fixed_total
+also adds the removed amount back to the other branch of the same
+excited level, keeping that level's total radiation width at gamma.
+
+### `quantum(i3, *, i4=13.0, channel='body_e4_g3', branch='suppress_only', suppression=0.07, kappa_mhz=4.2, nmax=8)`
+
+Return n itself and diagnostics; nmax is the inclusive cutoff.
+
+### `quantum.couple(i, j, v)`
+
+
+
+### `read_reference(path)`
+
+
+
+### `physical(a)`
+
+
+
+### `compare(reference)`
+
+
+
+### `main(argv=None)`
+
+
+
+## [boozer_curves.py](scripts/boozer_curves.py)
+
+Digitize Boozer Figs. 2, 4–6, 9, 11 from the v2 PDF (pdftocairo 26.06).
+
+### `populations(start, step)`
+
+
+
+### `triplet(start)`
+
+
+
+### `pair(start, names)`
+
+
+
+### `display(panel, y)`
+
+
+
+### `full_scale(panel)`
+
+
+
+### `extract(pdf)`
+
+
+
+## [boozer_dark.py](scripts/boozer_dark.py)
+
+Boozer quant-ph/0309133v2 Sec. V local spin dark-state check (stdlib only).
+
+### `_fact(n)`
+
+
+
+### `_cg(j1, m1, j2, m2, J, M)`
+
+Condon-Shortley CG(j1 m1; j2 m2 | J M) by the Racah sum.
+
+### `_cg_same(F, m, q)`
+
+
+
+### `_zero(n, k=None)`
+
+
+
+### `_dag(a)`
+
+
+
+### `_matvec(a, v)`
+
+
+
+### `_matmul(a, b)`
+
+
+
+### `_norm(v)`
+
+
+
+### `_maxabs(a)`
+
+
+
+### `_cartesian(aq)`
+
+
+
+### `_same_f_operators(F)`
+
+
+
+### `_printed_eq16_operators()`
+
+Literal printed Eq. (16): CG(3 m; 1 q | 4 m') |g3,m><g4,m'|.
+
+### `_nullspace(a, tol=1e-11)`
+
+RREF nullspace with partial pivoting; returns (orthonormal basis, rank).
+
+### `_expm(a)`
+
+Matrix exponential by scaling and squaring with a Taylor series.
+
+### `_combine(ops, v, prefix)`
+
+
+
+### `_cg_orthogonality_error()`
+
+
+
+### `_selection_violations(ops)`
+
+
+
+### `compute()`
+
+
+
+### `write_outputs(metrics, rows, output)`
+
+
+
+### `main()`
+
+
+
+## [boozer_laser.py](scripts/boozer_laser.py)
+
+Boozer quant-ph/0309133v2 Eqs.1–6, Fig.7–8, 10 (pure standard library).
+
+Amplitude-rate convention D[L]=2LrhoL†-{L†L,rho}; I4=3, gamma=1.
+Eq.1 H3 repeated indices are read as g4/e4 per Fig.1. No fitting/training.
+
+### `_solve(a, b)`
+
+Complex Gaussian elimination with partial pivoting.
+
+### `_stationary(h, jumps, charges)`
+
+Equal-charge density blocks. Jump columns must be orthogonal.
+
+Each jump maps source -> (destination, complex amplitude).
+H preserves charge and each jump changes it by a definite amount.
+
+### `_minimum_eigenvalue(block)`
+
+Hermitian eigenvalue bisection using positive-definite LDL.
+
+### `_validate(i3, f)`
+
+
+
+### `quantum(i3, f=1.0, nmax=8, *, kappa_mhz=4.2, pump_mhz=0.0, cavity_mhz=0.0)`
+
+Return n, normalized=n/n0, g2, Q, R, populations and diagnostics.
+
+Largest retained photon number is nmax (inclusive); fixed default 8.
+convergence() compares nmax with nmax+2. At zero output g2/R are NaN.
+pump_mhz and cavity_mhz set the e3 and photon diagonal terms (MHz).
+Conserved charge is n + projector onto (g3,e3).
+
+### `quantum.couple(i, j, value)`
+
+
+
+### `convergence(i3, f=1.0, nmax=8)`
+
+Absolute changes of every requested observable, nmax to nmax+2.
+
+### `semiclassical_state(i3, f=1.0, *, kappa_mhz=4.2, i4=3.0)`
+
+Solve the 4x4 atomic steady state and real-alpha field balance.
+
+Nonzero lasing branch when small-signal gain exceeds loss, else zero.
+Bisection variable x=g*alpha is invariant under cavity-length scaling.
+
+### `semiclassical_state.atom(x)`
+
+
+
+### `semiclassical_state.gain(x)`
+
+
+
+### `semiclassical(i3)`
+
+Return |alpha|²/n0 for I4=3 (independent of f).
+
+## [boozer_recycling.py](scripts/boozer_recycling.py)
+
+Offline Fig.12a,b four-state solid lines, quant-ph/0309133v2 Eqs.1--6.
+
+Resonant f=1; gamma/(2pi)=2.6 MHz; H/gamma couplings sqrt(I3),
+sqrt(I4), (16/2.6)*sqrt(n+1). D[L]=2LrhoL†-{L†L,rho}.
+Both panels use the same four-state prediction; no experimental scatter.
+Fig.12c-f and Figs.13/14 require multilevel models and are not covered.
+
+### `rates(channel, suppression=0.07)`
+
+
+
+### `quantum(i3, *, i4=13.0, channel='body_e4_g3', suppression=0.07, kappa_mhz=4.2, nmax=8)`
+
+Return n itself and diagnostics; nmax is the inclusive cutoff.
+
+### `quantum.couple(i, j, v)`
+
+
+
+### `read_reference(path)`
+
+
+
+### `physical(a)`
+
+
+
+### `compare(reference)`
+
+
+
+### `main(argv=None)`
+
+
+
+## [boozer_scaling.py](scripts/boozer_scaling.py)
+
+Four-level one-atom laser, quant-ph/0309133v2. Frequencies in MHz.
+
+### `sector(i3, i4, f, rate, nmax, delta=0)`
+
+Restrict L to |i><j| with charge(i)-charge(j)=delta.
+
+Within each charge q order states as g4,e4 (n=q), g3,e3 (n=q-1).
+Missing end states are removed. Every jump changes both charges equally.
+
+### `sector.add(mask, u, v, value)`
+
+
+
+### `solve(i3, i4, f, rate, nmax, frequencies=None)`
 
 
 
@@ -149,6 +903,490 @@ Braunstein 与 Kimble (1998) 图 2。用光子数基和高斯传态通道独立�
 ### `run(pdf, output)`
 
 对照原文保真度和图 2，诊断方案独立保存。
+
+## [broadband.py](scripts/broadband.py)
+
+Broadband teleportation, PRA 62, 022309, Figs. 5–7 and Eqs. (62)–(78).
+
+### `extract(path)`
+
+Read only the three named EPS members, without executing PostScript.
+
+### `archived()`
+
+
+
+### `simulate(fig, e, w)`
+
+Return F and the closed-form errors for fidelity, variance and swap gain.
+
+### `compare_figures(points)`
+
+
+
+### `compare_text()`
+
+
+
+### `grid_diagnostic()`
+
+Post hoc check only. The article does not specify a frequency step.
+
+### `evaluate(points)`
+
+
+
+### `plot(curves, path)`
+
+
+
+### `main()`
+
+
+
+## [broadband_cavity.py](scripts/broadband_cavity.py)
+
+Independent cavity simulation for broadband teleportation Figs. 5 and 7.
+
+### `_check(epsilon, omega, beta, eta2=1.0)`
+
+
+
+### `_linear_solve(epsilon, omega, rhs1, rhs2)`
+
+
+
+### `scattering(epsilon, omega, beta=1.0)`
+
+Return rows of the two-output/four-input Bogoliubov matrix S.
+
+### `scattering.output(r1, r2, subtract)`
+
+
+
+### `squeezed_coefficients(epsilon, omega, beta=1.0)`
+
+Coefficients of the squeezed output combination; only this channel at criticality.
+
+### `lossless_eq29(epsilon, omega)`
+
+Eq. (29) with gamma=2, kappa=epsilon, Omega=omega.
+
+### `commutation_error(epsilon, omega, beta)`
+
+Max absolute error of S diag(1,1,-1,-1) Sdagger = diag(1,-1).
+
+### `variance_fidelity(epsilon, omega, beta=1.0, eta2=1.0)`
+
+
+
+### `fidelity(epsilon, omega, beta=1.0, eta2=1.0)`
+
+
+
+### `load_reference()`
+
+
+
+### `compare_figures()`
+
+
+
+### `evaluate()`
+
+
+
+### `write_csv(path, rows)`
+
+
+
+### `main()`
+
+
+
+## [broadband_direct.py](scripts/broadband_direct.py)
+
+Broadband teleportation variances. P. van Loock et al., PRA 62 022309, Fig.5/7, Eq.74-78.
+
+### `direct(epsilon, omega, beta=1.0, eta2=1.0)`
+
+Return (Vx, Vp, F). epsilon in [0,1]; beta, eta2 in (0,1]; omega real.
+
+## [broadband_grid.py](scripts/broadband_grid.py)
+
+Offline standard-library diagnostics for archived broadband teleportation.
+
+### `fidelity(fig, e, w)`
+
+
+
+### `root(fig, e)`
+
+
+
+### `numerical_root(fig, e)`
+
+
+
+### `curves()`
+
+
+
+### `plot_width(points)`
+
+
+
+### `intersect(a, b)`
+
+
+
+### `feasible_steps(rows)`
+
+
+
+### `rounding()`
+
+
+
+### `evaluate()`
+
+
+
+### `main()`
+
+
+
+## [broadband_network.py](scripts/broadband_network.py)
+
+Independent four-mode cavity-noise simulation for Fig. 6, van Loock et al.
+
+### `_check(epsilon, omega)`
+
+
+
+### `scatter(epsilon, omega)`
+
+Solve lossless coupled-cavity equations; return complex (G, h).
+
+### `network(epsilon, omega)`
+
+Propagate four vacuum modes, Bell relay, unit-gain output.
+Returns (optimal_gain, variance_x, variance_p, fidelity); common
+scattering phase rotates outputs, so X/P use |G|, |h|.
+
+### `network.vectors(k)`
+
+
+
+### `fidelity(epsilon, omega)`
+
+
+
+### `scattering_check()`
+
+
+
+### `symmetry_check()`
+
+
+
+### `critical_check()`
+
+
+
+### `load_reference()`
+
+
+
+### `compare_vertices()`
+
+
+
+### `compare_peaks()`
+
+
+
+### `continuous_width(epsilon)`
+
+
+
+### `discrete_width(epsilon)`
+
+
+
+### `compare_bandwidths()`
+
+
+
+### `evaluate()`
+
+
+
+### `write_csv(path, rows)`
+
+
+
+### `main()`
+
+
+
+## [broadband_swap.py](scripts/broadband_swap.py)
+
+Lossless identical-NOPA swapping, van Loock et al., PRA 62 022309.
+
+Equation (68) supplies four independent vacuum amplitudes per quadrature.
+No training is involved. Numerical gain minimization includes both endpoints;
+equations (69)--(71) are used only by the tests as an independent reference.
+
+### `_real(value, name)`
+
+
+
+### `_ratio(epsilon, omega)`
+
+
+
+### `_noise(r, gain, scaled=False)`
+
+Euclidean norm of the four X amplitudes (P has the same norm).
+
+Multiplying every amplitude by r preserves the gain minimizer and
+avoids overflow during optimization arbitrarily close to threshold.
+
+### `fidelity(epsilon, omega, gain)`
+
+Unit-gain coherent-state fidelity at a real swapping gain.
+
+At epsilon=1, omega=0 take the fixed-gain threshold limit: unity
+for gain=1 and zero otherwise. Vx=Vp=sum(abs(amplitude)**2).
+
+### `optimum(epsilon, omega)`
+
+Return (gain, fidelity) from bounded numerical amplitude minimization.
+
+## [broadband_threshold.py](scripts/broadband_threshold.py)
+
+Fixed-model threshold diagnostics for quant-ph/9902030v2 Figs. 5, 6.
+
+### `fidelity(fig, epsilon, omega)`
+
+
+
+### `width(fig, epsilon, threshold)`
+
+
+
+### `numerical_width(fig, epsilon, threshold)`
+
+
+
+### `grid_width(fig, epsilon, threshold)`
+
+
+
+### `interval(case, error=TOL, discrete=False)`
+
+
+
+### `intersection(intervals)`
+
+
+
+### `bounds(cases, error=TOL, discrete=False)`
+
+
+
+### `minimax(cases)`
+
+
+
+### `evaluate()`
+
+
+
+### `main()`
+
+
+
+## [cirac_branches.py](scripts/cirac_branches.py)
+
+固定 Cirac 图 3 演化，检验三类跳跃分支的公共基态返回率。
+
+### `clip(vertices, a, b, c)`
+
+
+
+### `edge_points(vertices)`
+
+
+
+### `pmax(vertices)`
+
+
+
+### `ppoint(vertices)`
+
+
+
+### `polygon(rows, lo, hi, tol, physical=False)`
+
+
+
+### `fidelity(row, r, m, n)`
+
+
+
+### `evaluate(rows, r, m, n)`
+
+
+
+### `fixed(rows, r)`
+
+
+
+### `worst(row, r)`
+
+
+
+### `bisect(rows, lo, hi, physical)`
+
+
+
+### `grid(rows)`
+
+
+
+### `branch(rows)`
+
+
+
+### `paircert(rows, tol)`
+
+
+
+### `summ(rows, vals)`
+
+
+
+### `load()`
+
+
+
+### `analyze()`
+
+
+
+### `main()`
+
+
+
+## [cirac_channel.py](scripts/cirac_channel.py)
+
+固定归档演化，计算接收原子 CPTP 振幅阻尼通道（仅标准库）。
+
+### `kraus(p, r)`
+
+基序(g,e)；Im z取正根，其符号不影响本次保真度。
+
+### `evolve(p, r, rho)`
+
+
+
+### `fidelity(p, r, w, phase=0.0)`
+
+
+
+### `coefficients(p, r)`
+
+
+
+### `average(p, r, m, n)`
+
+
+
+### `worst(p, r)`
+
+
+
+### `analyze()`
+
+
+
+### `main()`
+
+
+
+## [cirac_flux.py](scripts/cirac_flux.py)
+
+Independent standard-library generator and probability-flux audit of Cirac Fig. 3.
+
+### `pulse(t)`
+
+
+
+### `coefficients(gamma, mode)`
+
+
+
+### `node(a, b, u, c, f, r)`
+
+
+
+### `channel_flux(a, b, u, c, mode)`
+
+
+
+### `rhs(t, y, x, gamma, mode)`
+
+
+
+### `integrate(x, gamma, mode, h=0.005, window=40)`
+
+
+
+### `overlap(y)`
+
+
+
+### `run()`
+
+
+
+### `main()`
+
+
+
+## [cirac_inputs.py](scripts/cirac_inputs.py)
+
+固定 Cirac 正文演化，检验任意同一输入的未归一无跳跃投影。
+
+### `projection(p, r, m, n)`
+
+
+
+### `physical(m, n)`
+
+
+
+### `clip(vertices, a, b, c)`
+
+将凸多边形裁至 a*m+b*n<=c，不另加判定容差。
+
+### `feasible(rows, tolerance)`
+
+
+
+### `load()`
+
+
+
+### `analyze()`
+
+
+
+### `main()`
+
+
 
 ## [cirac_loss.py](scripts/cirac_loss.py)
 
@@ -251,6 +1489,58 @@ Cirac 等 (1997) 图 2。由暗态设计脉冲，在两腔完整单激发空间�
 
 
 ### `run(source, output)`
+
+
+
+## [compare_boozer_scaling.py](scripts/compare_boozer_scaling.py)
+
+Reproduce the additional four-level curves in quant-ph/0309133v2.
+
+### `grid(panel)`
+
+
+
+### `reference(path)`
+
+
+
+### `interpolate(curves, panel, name, x)`
+
+
+
+### `conditions(panel, name, x)`
+
+
+
+### `compare(curves, rate)`
+
+
+
+### `compare.quantum(i3, i4, f, spectrum=None)`
+
+
+
+### `compare.semiclassical(i3, i4)`
+
+
+
+### `summary(rows, convergence)`
+
+
+
+### `summary.count(group)`
+
+
+
+### `plot(curves, rows, path)`
+
+
+
+### `cutoff_diagnostic(rows, rate, cutoff)`
+
+Repeat Fig. 5 on a deliberately limited photon basis, post hoc only.
+
+### `main()`
 
 
 
@@ -391,6 +1681,820 @@ Compare the published Fig. 5a drift input and sample its plotted reward traces.
 
 
 
+## [compare_optics.py](scripts/compare_optics.py)
+
+Pointwise tests against the original curves, shared by the two models.
+
+### `read_curves(path)`
+
+
+
+### `qnd_value(model, fig, name, x)`
+
+
+
+### `qnd_checks(model, curves, out)`
+
+
+
+### `converged_state(model, i, f, kappa, pump=0.0, cavity=0.0)`
+
+
+
+### `laser_grid(model, out)`
+
+
+
+### `sensitivity(states, rows, out)`
+
+Post hoc checks, each changing just one assumption of Figs. 7 and 8.
+
+### `detuning_scan(model, group, out)`
+
+Fig. 10 tests both linewidths with each detuning convention separately.
+
+### `compare(paper, model, curves, out)`
+
+
+
+### `plot(paper, curves, stats, rows, out)`
+
+
+
+### `main(paper, model)`
+
+
+
+## [cpf_bins.py](scripts/cpf_bins.py)
+
+Duan & Kimble quant-ph/0309187v1 Fig. 2 -- independent recalculation on a
+discrete field-time grid (cpf = cavity phase flip).
+
+Single-excitation model (kappa = 1, Delta = 0), amplitudes as in the paper:
+
+    c'(t) = -c(t)/2 - i g e(t) - f(t)     cavity amplitude
+    e'(t) = -a gamma_s e(t) - i g c(t)    atomic excited amplitude
+    out(t) = f(t) + c(t)                  reflected field
+
+Input pulse: f(t) = N exp(-((t - T/2)/(T/5))^2) on [0, T], zero outside,
+normalised so int_0^T |f|^2 dt = 1, with c(0) = e(0) = 0.  The cavity still
+emits after the pulse, so the grid is continued to T + tail and that trailing
+wave is included in every norm and overlap (stored energy at the end ~ 0).
+
+Numerics: second-order symmetric operator split (Strang, no RK4).  One bin of
+length dt advances the pair (c, e) as
+
+    half atom-cavity rotation (unitary beam splitter, angle g dt / 2)
+    exact cavity decay + resonant input drive
+    excited-state decay (spontaneous loss accumulated on the spot)
+    half atom-cavity rotation
+
+so the energy balance up to splitting and quadrature errors is: input = output + spontaneous loss + stored.
+
+Reported per row (a, T, g, gamma): F and Ps
+
+    F  = |(2 - <f|empty_norm> + <f|coupled_norm>)/4|^2
+    Ps = 1 - ||coupled output||^2        (total loss, tail included)
+with <f|g_norm> = <f|g>/||g|| and the output of the empty (g = 0) and coupled
+(g > 0) branches taken over the full horizon [0, T + tail].
+
+Output: fine-grid values in a JSON array on stdout with one object per line.  22 rows
+(a in {1, 0.5}); Fig. 2b: T = 100, 120, 150, 180, 240, g = 3, gamma = 1;
+Fig. 2c: T = 120, gamma = 1, g = 2..6;  experimental row:
+T = 120, gamma = 5.2/8, g = 25/8 (Pe = Ps/4 by the paper's circuit average).
+Two resolutions (BASE_N, FINE_N) are run; the per-row convergence fields dF,
+dPs = |value(fine) - value(base)| are added.  Standard library only.
+
+### `gauss_env(t, T)`
+
+
+
+### `pulse(T, N)`
+
+Normalised input samples on the integer grid t_k = k dt, k = 0..N.
+
+Trapezoid rule over [0, T] so sum |f|^2 dt = 1.  Returns (dt, f, n_inv)
+where n_inv is the multiplicative normalisation factor of the unnormalised
+envelope (used to evaluate f at mid-bin times for the drive).
+
+### `branch(T, g, gamma_s, a, N, tail=TAIL)`
+
+One reflection branch (empty g = 0, or coupled g > 0).
+
+Returns the integrated output energy, the accumulated spontaneous-emission
+loss, the residual stored energy and the complex overlap <f | out>.
+
+### `branch.f_amp(t)`
+
+
+
+### `branch.integ(seq)`
+
+
+
+### `metrics(T, g, gamma_s, a, N, cache)`
+
+Fidelity F and coupled-branch loss Ps for one (a, T, g, gamma) row.
+
+cache: {T: empty-branch result}; the empty branch is independent of g and a
+(e stays zero when g = 0), so it is reused for all rows with the same T.
+
+### `rows_config()`
+
+The 22 (a, T, g, gamma) configurations (11 per value of a).
+
+### `compute()`
+
+Base and fine resolution over all 22 rows; returns rows, max dF, max dPs.
+
+### `main()`
+
+
+
+## [cpf_conditional.py](scripts/cpf_conditional.py)
+
+Per-input survival-normalised CPF expectation; Python 3.11 stdlib.
+
+### `curvature(N, D, lo=0.0, hi=1.0)`
+
+Exact formula, analytic supremum of |F''| on an interval.
+
+### `sample(row, metric, segments=SEGMENTS)`
+
+
+
+### `hull(points)`
+
+Counterclockwise planar convex hull, collinear interior removed.
+
+### `hull.cross(a, b, c)`
+
+
+
+### `certificate(rows, metric, papers, tolerance, segments=SEGMENTS)`
+
+Sufficient exclusions for every probability measure on [0,1].
+
+### `run(output)`
+
+
+
+## [cpf_delay.py](scripts/cpf_delay.py)
+
+Coherent common-bypass-delay diagnostic; Python 3.11 standard library.
+
+### `kernel(a, T, samples=4096, padding=8, cutoff=32.0)`
+
+Positive-frequency pairing, with actual quadrature weights.
+
+### `evaluate(data, d, matrices=False)`
+
+
+
+### `derivative_bounds(a_lo, a_hi, T=100, **kw)`
+
+Uniform bounds for a derivative and delay second derivative of F.
+
+D modulus >= g²+a_lo/2-w² on the low band. Else use
+|D|²=(g²-w²)²+w²/4+g²a+(w²+1/4)a², increasing in a.
+|d_a R|=g²/|D|². Normalizing a mode costs at most 2||u'||/||u||.
+F=||-u0+2v+u1||²/16; normalized sum norm <=4.
+For physical conditional F=N/p: |N'|<=||u1'||/2,
+|p'|<=||u1'||/2, p >=(3+min P1)/4.
+
+### `cover(a_lo, a_hi, **kw)`
+
+Every rectangular cell bounded by center, exact d derivative and F''.
+
+### `run(output)`
+
+
+
+## [cpf_ensemble.py](scripts/cpf_ensemble.py)
+
+Common emitted atomic pure-state ensembles; Python 3.11 standard library.
+
+### `mean_value(N, D, mu, v)`
+
+
+
+### `band(N, D, target, tol)`
+
+Each returned (c,b,a) means c+b*mu+a*v >= 0.
+
+### `real_roots(c, b, a)`
+
+
+
+### `replay(mu, v)`
+
+Two emitted atoms: p=0 or p=v/mu; phase may be fixed.
+
+### `feasible(planes)`
+
+Vertical decomposition of a closed convex moment region.
+
+Boundary order changes only at line-line or line-parabola intersections.
+Check every critical abscissa as well as open-cell midpoints, including
+isolated feasible points and vertical constraints.
+
+### `feasible.section(x)`
+
+
+
+### `compare_regions(fine, coarse)`
+
+
+
+### `run(output)`
+
+
+
+### `run.record(fig, x, a, metric, ensemble, mu, v, paper, value, tol)`
+
+
+
+## [cpf_gate.py](scripts/cpf_gate.py)
+
+Duan & Kimble, quant-ph/0309187v1, Eq. (1) and Fig. 2. Units kappa=1.
+
+### `basis(j, k)`
+
+Track the two signed atomic amplitudes, without discarding global signs.
+
+### `basis.reflect(p, x, y)`
+
+
+
+### `basis.rotate(theta, x, y)`
+
+
+
+### `evolution(g, decay, h)`
+
+RK4 step as a 2 x 5 linear map of c, B, f_start, f_mid, f_end.
+
+### `evolution.rhs(state, f)`
+
+
+
+### `branch(T, g, decay, h=DT)`
+
+Integrate through T and then for 80/kappa with zero drive.
+
+Store T twice for the left and right limits of the reflected field.
+The two one-sided endpoint weights are both h/2.
+
+### `solve(a, T, g, gamma=1.0, h=DT)`
+
+
+
+### `shape_scan(a)`
+
+
+
+### `peaks(wave)`
+
+
+
+### `cases()`
+
+
+
+### `key(row)`
+
+
+
+### `check_rows(rows, reference)`
+
+
+
+### `independent(name)`
+
+
+
+### `compare(table, peak)`
+
+First access to figure data. Use a=1 throughout for scoring.
+
+### `plot(path, comparisons, wave, atom)`
+
+
+
+### `write_csv(path, rows)`
+
+
+
+### `main(output)`
+
+
+
+## [cpf_inputs.py](scripts/cpf_inputs.py)
+
+Common atomic input weight for Duan--Kimble Fig.2b (stdlib only).
+
+### `evaluate(coeff, p)`
+
+
+
+### `coefficients(modes, weights)`
+
+F(p)=||B+p(A-B)||^2, projected onto f or traced over time.
+
+### `solve(a, T, g=3, gamma=1.0, h=0.0125)`
+
+
+
+### `value_range(coeff)`
+
+
+
+### `roots(coeff, target)`
+
+
+
+### `windows(coeff, paper, tolerance)`
+
+Closed feasible subsets of [0,1], including singleton solutions.
+
+### `intersect(groups)`
+
+
+
+### `endpoint_difference(left, right)`
+
+
+
+### `run(outdir)`
+
+
+
+### `run.compare(fig, x, a, condition, p, paper, value, tolerance)`
+
+
+
+## [cpf_joint.py](scripts/cpf_joint.py)
+
+Duan--Kimble photonic CPF: can one attenuation reproduce all three panels?
+
+Run (from research/quantum-paper-lab/directions/control):
+    python3 -B scripts/cpf_joint.py --output results/cpf-joint-20261215/metrics.json
+
+Python 3 standard library only; deterministic (no randomness, no selection).
+
+Question and primary metric
+---------------------------
+Paper: Duan & Kimble, PRL 92, 127902 (quant-ph/0309187v1), Eq. (1)-(5), Fig. 2.
+The three panel targets that must be reproduced with ONE common attenuation a>0:
+
+  Fig. 2b  shape fidelity F(T) at T in (100,120,150,180,240), g=3, gamma_s=1,
+           tolerance 6e-4; F = ((2 - m_T + n_T)/4)^2.
+  Fig. 2c  spontaneous-emission loss P_s(T=120, g) at g in 2..6, tolerance 4e-3,
+           P_s = int 2 a gamma_s |B|^2 dt.
+  Text    average single-atom-photon leakage P_e = P_s/4 at (g,gamma_s) =
+           (25/8, 5.2/8), paper approximately 0.8 %, tolerance 1e-3.
+
+Baseline: the digitized Fig. 2b/2c points in
+results/kimble-crosscheck-20261214/original.csv (see the README there) and the
+Pe=0.008 text value.  Model and tolerances are carried over unchanged from
+PHOTONIC_CPF_COMPARISON.md and CPF_MODES_COMPARISON.md.
+
+Model (kappa=1, Delta=0), field/atomic amplitudes
+    c' = -c/2 - g B - f,     B' = g c - a gamma_s B,     r = f + c,
+with f(t) proportional to exp[-(t-T/2)^2/(T/5)^2] on [0,T], unit norm.
+m_T is the empty-cavity branch overlap (g=0, independent of a), n_T the
+coupled-branch overlap (g, a gamma_s).  In the frequency domain the resonant
+transfer is
+    D(w) = (1/2 + iw)(a gamma_s + iw) + g^2,
+    R = 1 - (a gamma_s + iw)/D,   E = i g / D,   with |R|^2 + 2 a gamma_s |E|^2=1.
+
+The diagnostic searches a>0. First exclude large a with two loss windows,
+then use monotonicity on [0, 0.3]. Bound F on an outward-rounded interval
+that contains every remaining a, using spectral weights of the stated DFT.
+
+### `empty_and_coupled(a, T, g, gamma, samples=4096, padding=8, cutoff=32.0)`
+
+Return dict of spectral sums for the empty and coupled branches.
+
+### `overlaps(a, T, g, gamma, **kw)`
+
+m (empty), n (coupled), Ps, and F for one parameter row.
+
+### `solve_eval(a, T, g, gamma, **kw)`
+
+
+
+### `loss_kernel(T, g, samples=4096, padding=8, cutoff=32.0)`
+
+
+
+### `loss_ps(a, T, g, gamma, **kw)`
+
+
+
+### `monotone_proof(a_max)`
+
+Check d/da P_s >= 0 for all a in [0, a_max], all w in R, g>=2.
+
+With x = a gamma, Q(w) = g^2 x / |D|^2 and
+    sign(dQ/da) = sign( u^2 - B u + C ),   u = w^2,
+    B = 2 g^2 - 1/4 + x^2,   C = g^4 - x^2/4.
+The quadratic is >=0 for all u>=0 iff it is >=0 at u=B/2 and at u=0.
+
+### `_mono_row(g, gamma, a_max)`
+
+
+
+### `bisect(target, lo, hi, f, iters=BISECT_ITERS)`
+
+
+
+### `loss_intervals(**kw)`
+
+Return a_lo/a_hi for Fig.2c and for P_e, and the joint interval.
+
+### `band_tail(Omega, T, samples=4096, padding=8, cutoff=32.0)`
+
+Band and tail spectral mass for |w| <= Omega.
+
+### `exclude_large_decay(**kw)`
+
+Bound losses on the rest of the positive axis, outside monotonicity.
+
+### `min_re_on_band(g, gamma, a_lo, a_hi, Omega)`
+
+Conservative lower bound, with x=a*gamma and u=w^2.
+Re R = 1 - (g^2*x + (x^2+u)/2) / |D|^2. Bound numerator
+above and |D|^2 below independently throughout the whole box.
+
+### `fidelity_lower_bound(a_lo, a_hi, Omega=0.2, T=100, g=3.0, gamma=1.0, **kw)`
+
+Strict lower bound on F(a,T) for all a in [a_lo,a_hi].
+
+n = s / sqrt(mass - P_s) with s = sum w Re R.  Lower bound uses
+  s >= min(Re R on band)*M_band - M_tail   and
+  sqrt(1 - P_s) <= sqrt(1 - P_s(a_lo))     (P_s increasing in a).
+
+### `fidelity_upper_bounds(**kw)`
+
+Cauchy upper bound F(a,T) <= ((3 - m_T)/4)^2 (n <= 1).
+
+### `reference_values()`
+
+
+
+### `comparison_rows(refs, a_lo, a_hi, **kw)`
+
+
+
+### `main(output)`
+
+
+
+## [cpf_modes.py](scripts/cpf_modes.py)
+
+Time-mode trace of Duan--Kimble CPF; Python standard library only.
+
+### `inner(x, y, weights)`
+
+<x|y>, including complex waveforms.
+
+### `density(modes, weights, branch_normalize=False)`
+
+Return unnormalized survival block, or shape-only normalized block.
+
+### `fidelity(rho)`
+
+
+
+### `rk4(c, b, g, decay, h, f0, fm, f1)`
+
+
+
+### `rk4.rhs(x, y, f)`
+
+
+
+### `waves(T, g, decay, h)`
+
+
+
+### `solve(a, T, g, gamma=1.0, h=0.0125)`
+
+
+
+### `run(output)`
+
+
+
+## [cpf_spectrum.py](scripts/cpf_spectrum.py)
+
+Independent frequency-domain Fig. 2 calculation, Python standard library only.
+
+Run: python3 research/quantum-paper-lab/directions/control/scripts/cpf_spectrum.py
+Fourier convention exp(-i*w*t): D=(1/2+iw)(a*gamma+iw)+g*g,
+C/F=-(a*gamma+iw)/D, E/F=ig/D, R=1+C/F.
+Parseval integrates the entire causal output, including its post-T tail.
+The DFT samples the continuous spectrum with spacing 2*pi/(padding*T).
+Zero padding controls periodic-image error; midpoint sampling controls aliasing.
+No original.csv values or empirical loss formula enter this calculation.
+
+### `fft(values)`
+
+Unnormalised radix-two forward FFT.
+
+### `spectrum(T, samples=4096, padding=8)`
+
+Unit-input-energy spectral quadrature (angular frequency, weight).
+
+### `transfer(w, g, gamma, a)`
+
+
+
+### `solve(a, T, g, gamma=1.0, samples=4096, padding=8, cutoff=32.0)`
+
+
+
+### `cases()`
+
+
+
+### `main()`
+
+
+
+## [cpf_survival.py](scripts/cpf_survival.py)
+
+Physical survival-block fidelity for Duan--Kimble CPF Fig. 2b (stdlib).
+
+For an atomic input weight p, |Phi_ai(p)> = sqrt(p)|0> + sqrt(1-p)|1>,
+the surviving output modes u = (r0, f, r1, f) are NOT branch normalised.
+Each basis component carries amplitude a_i(p) with |a_i|^2 = w_i(p):
+  w_0h = w_0v = p/2,  w_1h = w_1v = (1-p)/2.
+The unnormalised joint output rho_un(p) = sum_ij a_i a_j* |i><j| otimes |u_i><u_j|.
+Tracing the time mode gives the reduced atomic x polarisation state; its
+overlap with the ideal reduced state defines F_trace(p).  Projecting the
+(conditional, pure) output onto the ideal state defines F_proj(p).  Both are
+divided by the physical survival probability D(p) = sum_i w_i <u_i|u_i>,
+so they are ratios of a quadratic by a linear function of p.
+
+Projection and trace numerators are computed analytically from the Gram matrix
+of the four output modes together with the input-shape overlaps <f|u_i>; the
+feasible p sets are closed intervals on [0,1] solved from the quadratic
+N(p) - target*D(p) = 0 with the same cut-and-check algorithm as cpf_inputs.
+
+Per-branch normalisation is deliberately not recomputed: it is reported in
+CPF_INPUTS_COMPARISON and CPF_MODES_COMPARISON.  This script only adds the
+physical survival-block joint normalisation for the same model.
+
+### `quadratic(coeff, p)`
+
+
+
+### `evaluate(N, D, p)`
+
+
+
+### `rationals(modes, weights)`
+
+Coefficients of F_proj, F_trace and the survival denominator in p.
+
+Returns numerator quadratics 'projection' and 'trace', the linear
+denominator 'survival', the Gram matrix and the input-shape overlaps.
+
+### `solve(a, T, g=3.0, gamma=1.0, h=0.0125)`
+
+
+
+### `value_range(N, D)`
+
+Min/max of F(p)=N(p)/D(p) on [0,1] (D>0, no poles).
+
+### `windows_rational(N, D, paper, tolerance)`
+
+Closed subsets of [0,1] where |N(p)/D(p)-paper| <= tolerance.
+
+### `run(output)`
+
+
+
+### `run.compare(fig, x, a, condition, p, paper, value, tolerance)`
+
+
+
+## [dense_baselines.py](scripts/dense_baselines.py)
+
+Braunstein--Kimble single-mode baselines, in nat/use (no training).
+
+Source: quant-ph/9910010v1, Eqs. (12), (15), (16), catalog source
+kimble-publication-ar1s5-xbt97. Vacuum variance is 1/4 per quadrature.
+Gaussian channel entropies are integrated by deterministic Gauss--Hermite
+quadrature; no Monte Carlo noise or closed-form capacities enter the model.
+
+### `_energy(n: float) -> float`
+
+
+
+### `_normal_entropy(variance: float) -> float`
+
+Integrate -p(x) log p(x) for the modeled Gaussian distribution.
+
+### `thermal(n: float) -> float`
+
+Ideal photon-counting entropy, summing the unnormalized geometric law.
+
+Retain k=0,...,511 with p_k=(1-q)q**k, q=n/(1+n).
+Omitted entropy is exactly q**512 * [log(1+n)-(512+n)log(q)].
+It increases with n on this domain and is <3.4e-20 nat at n=10.
+Renormalizing the retained probabilities would change the model.
+
+### `coherent(n: float) -> float`
+
+Two independent displacement axes with heterodyne vacuum noise.
+
+### `squeezed(n: float) -> tuple[float, float]`
+
+Optimize one-axis Gaussian displacement with ideal homodyne detection.
+
+Squeezing costs sinh(r)**2 photons; the remaining energy is displacement
+variance. Compare both endpoints with the bounded optimizer result.
+
+### `squeezed.capacity(r: float) -> float`
+
+
+
+## [dense_bounds.py](scripts/dense_bounds.py)
+
+Certified dense coding bounds; Python 3.9 standard library only.
+
+### `add(a, b)`
+
+
+
+### `mul(a, c)`
+
+
+
+### `sub(a, b)`
+
+
+
+### `series(x)`
+
+Outward fixed-point 2 atanh(z), including geometric remainder.
+
+### `log_bounds(x)`
+
+
+
+### `gap(n)`
+
+
+
+### `coordinate(n, key)`
+
+
+
+### `bisect(function, target, lo=Q(1), hi=Q(3))`
+
+
+
+### `text(x)`
+
+
+
+### `interval(a)`
+
+
+
+### `evaluate()`
+
+
+
+### `main()`
+
+
+
+## [dense_coding.py](scripts/dense_coding.py)
+
+Braunstein & Kimble (2000), PRA 61, 042302. Capacities in nats per use.
+
+### `optimum(n)`
+
+Spend only the photons in the displaced arm, including its squeezed vacuum.
+
+### `optimum.rate(r)`
+
+
+
+### `integral(r, sigma2)`
+
+Eq. (9) independently of the optics module, in four standard normals.
+
+### `photon_entropy(n)`
+
+Sum entropy by binary digits of the geometric photon number at large n.
+
+### `grid_point(n)`
+
+
+
+### `intersection(name)`
+
+
+
+### `intersection.gap(n)`
+
+
+
+### `large_squeezing()`
+
+
+
+### `evaluate()`
+
+
+
+### `plot(grid, roots, path)`
+
+
+
+### `main()`
+
+
+
+## [dense_optics.py](scripts/dense_optics.py)
+
+Dense coding for continuous variables (Braunstein & Kimble, PRA 61 042302).
+
+Simulation of the Gaussian dense-coding channel in the phase-space picture.
+
+The shared two-mode squeezed state (paper Eq. (3)) is passed through the
+balanced beam splitter *before* homodyne detection, so it is most naturally
+represented in the beam-splitter-output basis ``(X+, X-, P+, P-)`` where::
+
+    X+ = (x1 + x2)/sqrt(2)   (sum beam x)
+    X- = (x1 - x2)/sqrt(2)   (difference beam x)
+    P+ = (p1 + p2)/sqrt(2)   (sum beam p)
+    P- = (p1 - p2)/sqrt(2)   (difference beam p)
+
+In that basis the EPR-state covariance is exactly diagonal::
+
+    V_out = 1/4 diag( e^{-2r}, e^{2r}, e^{2r}, e^{-2r} )
+
+Quadratures are normalized so the vacuum variance is ``1/4`` per axis.  Alice
+encodes a displacement ``alpha = x + i p`` on beam 1, each quadrature being an
+independent Gaussian of variance ``sigma2/2`` (so the alphabet mean photon
+number is ``sigma2``).  Bob measures the sum-beam x and the difference-beam p.
+
+The mutual information is computed from the propagated covariances.
+
+### `_epr_output_covariance(r, flip=False)`
+
+Propagate Eq. (3) in its independent sum and difference coordinates.
+
+### `channel(r, sigma2, *, flip=False, swap=False)`
+
+Simulate the dense-coding Gaussian channel.
+
+Parameters
+----------
+r : float
+    Squeezing parameter of the shared two-mode squeezed state.
+sigma2 : float
+    Mean squared complex displacement. Each quadrature has variance sigma2/2.
+flip : bool
+    Apply a pi phase flip to the second beam (mode 2) before the beam
+    splitter.
+swap : bool
+    Measure difference-beam x and sum-beam p instead of sum-beam x and
+    difference-beam p.
+
+Returns
+-------
+gain : ndarray, shape (2, 2)
+    Conditional mean ``E[m | s] = gain @ s`` of the measured vector ``m``
+    given the encoded displacement ``s = (x_s, p_s)``.
+noise : ndarray, shape (2, 2)
+    Conditional covariance of ``m`` given ``s`` (state / measurement
+    quantum noise).
+marginal : ndarray, shape (2, 2)
+    Total covariance of the measured vector, including the encoded
+    displacement variance.
+
+### `information(r, sigma2, *, flip=False, swap=False)`
+
+Mutual information (in nats/symbol) of the dense-coding channel.
+
+Computed from the simulated covariance matrices of the Gaussian channel
+``m = gain @ s + quantum_noise``:
+
+    I = 1/2 ln( det(marginal) / det(noise) ).
+
+Returns
+-------
+float
+
 ## [diagnose_ghz_exact_measurement.py](scripts/diagnose_ghz_exact_measurement.py)
 
 Bounded GHZ recovery after replacing S4/S5 by the finite-step S3 instrument.
@@ -502,6 +2606,517 @@ mean-action mode is a local sensitivity check, not a confirmed author setting.
 
 
 
+## [domains.py](scripts/domains.py)
+
+PRA 64, 022321 (2001). Compare the original CHSH and teleportation protocols.
+
+### `axes(panel)`
+
+
+
+### `eps_curves(text)`
+
+Read only MATLAB's solid polylines, undo reverse-stack relative moves.
+
+### `raster_points(ink, panel)`
+
+
+
+### `check_hash(path, digest)`
+
+
+
+### `extract(source, pdf)`
+
+
+
+### `references(source, pdf, out)`
+
+
+
+### `conditions(panel, i)`
+
+
+
+### `simulation(panel, i, n, errors)`
+
+Sample uniformly in J (Fig. 2) or r. Check analytic values on the full grid.
+
+### `simulation.compare(key, actual, expected)`
+
+
+
+### `project(points, model)`
+
+Nearest point on a densely sampled, smooth, non-self-intersecting curve.
+
+### `compare_curves(groups, n)`
+
+
+
+### `landmarks()`
+
+
+
+### `evaluate(errors, curves, checks)`
+
+
+
+### `draw(plots, checks, path)`
+
+
+
+### `main()`
+
+
+
+## [domains_bell.py](scripts/domains_bell.py)
+
+BFKvL PRA 64 022321 (2001) 图 2-4 原协议 CHSH 数值复现（仅 Python 3.11 标准库）。
+
+模型：两模压缩真空 |r>，经对称损耗后（两路透射率同为 eta，热噪声为零）。
+在 x,p 协方差下的位移宇称为式 47：
+    s± = sigma²± = 1 - eta + eta*exp(±2r)
+    Π(x1,p1,x2,p2) = exp(-[(x1+x2)^2+(p1-p2)^2]/s+
+                          -[(x1-x2)^2+(p1+p2)^2]/s-) / (s+ * s-)
+式 48（J>=0，均取 p1=p2=0）：
+    B(J) = Π(0,0,0,0) + Π(√J,0,0,0) + Π(0,0,-√J,0) - Π(√J,0,-√J,0)
+闭式（对照用）：
+    B(J) = (1 + 2*e^{-A J} - e^{-4J/s-}) / (s+ * s-)，A = 1/s+ + 1/s-
+驻点 B'(J)=0 唯一解 J* = ln(2/(A*s-)) / (4/s- - A)；r=0 时驻点落在边界 J=0。
+
+### `_s(r, eta)`
+
+式 47 的 s± = 1 - eta + eta*exp(±2r)，返回 (s+, s-)。
+
+### `parity(r, eta, x1, p1, x2, p2)`
+
+式 47：经对称损耗两模压缩真空的位移宇称 Π（标量 float）。
+
+### `chsh(r, eta, j)`
+
+式 48：原协议 CHSH 关联 B(J)，要求 J>=0。
+
+### `optimize(r, eta)`
+
+二分求 B'(J)=0，返回原文四个位移设置下的 (J_max, B_max)。
+
+## [domains_gain.py](scripts/domains_gain.py)
+
+PRA 64 022321：零热噪声、对称纯损耗的高斯传态，无训练。
+
+### `_validate(r: float, eta: float, lam: float=1.0) -> None`
+
+
+
+### `_q(r: float, eta: float, g: float) -> float`
+
+
+
+### `fidelity(r: float, eta: float) -> float`
+
+单位增益保真度（式 45），与输入振幅无关。
+
+### `mean_fidelity(r: float, eta: float, lam: float, g: float) -> float`
+
+对 lam/pi * exp(-lam*|beta|²) 先验精确平均。
+
+### `optimize(r: float, eta: float, lam: float) -> tuple[float, float]`
+
+数值搜索严格凸二次分母的极小点，返回 (g, Fbar)。
+
+### `optimize.denominator(g: float) -> float`
+
+
+
+## [duan.py](scripts/duan.py)
+
+Duan & Kimble (2003), PRL 90 253601. Exact counts in the equal-path model.
+
+### `distinct_counts(n, m)`
+
+Count assignments of labelled photons to distinct h and v paths.
+
+### `probabilities(n, m, eta)`
+
+Printed model and direct counts; probabilities include losses unless noted.
+
+### `examples()`
+
+
+
+### `pair_rows()`
+
+
+
+### `plot(paths, filename)`
+
+
+
+### `packet(scale)`
+
+Page 2, kappa=1, illustrative slow envelope shared by both modes.
+
+### `summarize(pairs, states, rows, paths)`
+
+
+
+### `main()`
+
+
+
+## [duan_clicks.py](scripts/duan_clicks.py)
+
+Conditional h/v click probabilities, Duan & Kimble (2003) Eqs. (5)-(6).
+
+N distinct pulses each emit one photon; uniform lossless collective coupling.
+A click record applies collective raising operators on the symmetric subspace,
+and Born normalization is taken over all 2^N records.  Stdlib only.
+
+### `forward(n, factors)`
+
+Unnormalized symmetric state; index k = number of |0> atoms.
+
+### `channel(theta, phi, mu, printed=False)`
+
+Row mu of physical R (or conjugate printed P).
+
+### `ghz_factors(n)`
+
+
+
+### `ghz_settings(n)`
+
+
+
+### `norm2(v)`
+
+
+
+### `fidelity(v, target)`
+
+
+
+### `evaluate(n, settings, target, printed=False)`
+
+
+
+### `full_amplitudes(n, factors)`
+
+
+
+### `full_space_check()`
+
+
+
+### `build()`
+
+
+
+### `main()`
+
+
+
+## [duan_dicke.py](scripts/duan_dicke.py)
+
+Collective excitation and phase conventions, Duan & Kimble (2003), Eqs. 5–6.
+
+### `unit(x)`
+
+
+
+### `c(n, k)`
+
+
+
+### `forward(n, factors)`
+
+
+
+### `design(t)`
+
+Factor the homogeneous target polynomial in the two raising operators.
+
+### `channel(theta, phi, mu, printed=False)`
+
+
+
+### `angles(a, b, mu)`
+
+Invert the printed P operator up to a common phase.
+
+### `fidelity(x, y)`
+
+
+
+### `full(n, factors)`
+
+
+
+### `state_rows()`
+
+
+
+## [duan_pair.py](scripts/duan_pair.py)
+
+Duan & Kimble PRL 90, 253601 (2003) two-cavity entanglement preparation.
+
+Each cavity emits (g0|0,h> + g1|1,v>)/sqrt(|g0|^2+|g1|^2)  (Eq. (3)).
+The two photons are recombined on a polarising beam splitter with an h<->v
+swap convention on the right photon (no relative minus sign); the PBS
+transmits h and reflects v.  Conditioning on one photon leaving each PBS
+output port yields in the original (pre-swap) labels the entangled state
+(Eq. (4)):
+
+    (|01,hv> + |10,vh>)/sqrt(2).
+
+Reading each output port in the 45-degree +/- basis projects the two cavities
+onto (|01> +/- |10>)/sqrt(2); a known local phase correction recovers the
+Bell state (|01> + |10>)/sqrt(2)  (Eq. (1)).
+
+Only the Python standard library is used.
+
+### `_idx(c1, c2, p1, p2)`
+
+
+
+### `_single_amp(g0, g1, norm, c, p)`
+
+Amplitude of one cavity after Eq. (3) normalisation.
+
+### `_build_joint(g0, g1)`
+
+Tensor product of the two single-cavity states of Eq. (3).
+
+### `_swap_photon2(st)`
+
+Swap h<->v of the right (second) photon, convention: no relative sign.
+
+### `_norm2(st)`
+
+Squared norm <st|st>.
+
+### `_fidelity(a, b)`
+
+Fidelity |<a|b>|^2 / (<a|a><b|b>) for two state vectors.
+
+### `_project_coin(st)`
+
+PBS coincidence: one photon at each output port.
+
+Given the h<->v swap convention this selects the two photons to have
+equal polarisations, i.e. (p1, p2) in {(h,h), (v,v)}.
+
+### `_eq4_original()`
+
+Ideal Eq. (4): (|01,hv> + |10,vh>)/sqrt(2) in original labels.
+
+### `_target_eq1()`
+
+Ideal Eq. (1): (|01> + |10>)/sqrt(2) over the two cavity qubits.
+
+### `_project_photons_plusminus(phi, s1, s2)`
+
+Project both photon ports onto the +/- basis.
+
+s = +1 for '+', -1 for '-'.  |+> = (|h>+|v>)/sqrt2,
+|-> = (|h>-|v>)/sqrt2, so <r|h>=1/sqrt2 and <r|v>=s/sqrt2.
+Returns the unnormalised two-cavity state (index c1*2 + c2).
+
+### `_fidelity_to_eq1(cav)`
+
+Fidelity of a two-cavity state to Eq. (1).
+
+### `_phase_correct_fidelity(cav, s1, s2)`
+
+Fidelity to Eq. (1) after the local phase correction.
+
+For outcomes with opposite signs (+-, -+) the measured state is
+(|01>-|10>)/sqrt2; a sigma_z on cavity two maps it back onto
+(|01>+|10>)/sqrt2.
+
+### `_check_inputs(g0, g1, eta)`
+
+
+
+### `pair(g0, g1, eta)`
+
+Two-cavity entanglement probabilities and fidelities.
+
+Returns a JSON-serialisable dict with keys:
+  four_fidelity : fidelity of the conditional Eq. (4) GHZ state
+  single        : probability that both ports register '+'  (++ outcome)
+  total         : total probability of collecting all four readouts
+  outcomes      : list over ++, +-, -+, --, each with
+                  signs, probability, fidelity (phase-corrected to Eq. (1))
+                  and raw_fidelity (fidelity to Eq. (1) before correction)
+
+Raises ValueError for inputs with no valid conditional state.
+
+## [duan_paths.py](scripts/duan_paths.py)
+
+Duan & Kimble (2003), PRL 90 253601.
+
+Non-uniform 2M-path model: N photons each choose i.i.d. one of 2M paths with
+arbitrary probabilities p_i.  Threshold detectors register a path at most once,
+so a run succeeds only when all N photons are detected (efficiency eta) and
+occupy N distinct paths.  Let the M horizontal paths have probabilities
+a_1..a_M and the M vertical paths b_1..b_M, with A=sum(a), B=sum(b), A+B=1.
+
+Exact joint probability of success with exactly k horizontal clicks
+
+    P_k = eta^N * N! * e_k(a) * e_{N-k}(b),
+
+where e_k is the degree-k elementary symmetric polynomial, and
+
+    p_succ = eta^N N! e_N((a,b)),   p_en = p_succ - eta^N N!(e_N(a)+e_N(b)).
+
+This module states and re-checks, with exact Fractions:
+
+  1. Global upper bounds (grouped Maclaurin / symmetric polynomials)
+      p_succ <= eta^N (2M)_N/(2M)^N
+      p_en   <= eta^N N! [C(2M,N)-2C(M,N)]/(2^N M^N)
+     for the two paper examples both attained if and only if all 2M paths are equal (uniform; no pulse
+     intensity spread, no polarisation bias).  Hence any non-uniformity only
+     lowers the no-collision probability and the entanglement probability.
+
+  2. Binomial joint distribution is unreachable for N>=2.  The endpoint ratios are  P_0/P_1 = 1/N  and  P_N/P_{N-1} = 1/N  for a binomial,
+     which require A/B >= M/(M-N+1) and A/B <= (M-N+1)/M simultaneously; the
+     lower bound exceeds the upper bound, so the horizontal-click histogram can
+     never be binomial, whatever pulse intensities or polarisation bias.
+
+  3. Cross-validation: full enumeration over a probability grid of the simplex
+     for small (N,M) shows the bounds are attained at the uniform point and
+     that no grid point reproduces the binomial vector exactly.
+
+Stdlib only (math + fractions + itertools).  Writes metrics.json and
+comparison.csv next to --output, creating the parent directory.
+
+### `elementary(vals, k)`
+
+Exact elementary symmetric polynomial e_k over a non-negative Fraction vector.
+
+### `uniform_counts(n, m)`
+
+Number of labelled-photon assignments to distinct paths with k horizontal.
+
+### `uniform_model(n, m, eta)`
+
+Uniform 2M-path model: paper (binomial) and direct-count quantities.
+
+### `global_bounds(n, m, eta)`
+
+Analytic global upper bounds for p_succ and p_en (uniform is the argmax).
+
+### `joint_error_floor(n, m, target_success)`
+
+Lower bound max_k |P_k - target_success * C(n,k)/2^n| for arbitrary paths.
+
+If A >= B, Newton gives P_0 <= q P_1/n, including zero endpoints.
+Otherwise use the reflected pair. Compare both to the binomial target.
+
+### `binomial_ratio_interval(n, m)`
+
+Necessary A/B interval for a binomial joint vector, from Newton's inequality.
+
+Binomial requires P_0/P_1 = 1/N and P_N/P_{N-1} = 1/N, i.e.
+    e_N(b)/e_{N-1}(b) = A/N  ;  e_N(a)/e_{N-1}(a) = B/N.
+Newton gives e_N/e_{N-1} <= (group sum / M)(M-N+1)/N on each group, so
+    A/B >= M/(M-N+1)  and  A/B <= (M-N+1)/M.
+Returns (lo, hi, empty, note).
+
+### `newton_ratio_ub(vals, k)`
+
+Newton/Maclaurin upper bound for e_k/e_{k-1} of a non-negative vector.
+
+### `composition_points(npaths, denom)`
+
+All grid points (Fraction, step 1/denom) of the npaths-simplex.
+
+### `composition_points.rec(rem, cur, idx)`
+
+
+
+### `enumeration_case(n, m, denom)`
+
+Exhaustive grid check of the bounds and of reachability of the binomial.
+
+### `example_rows(n, m, eta)`
+
+
+
+### `build_metrics()`
+
+
+
+### `write_output(output, metrics, csv_rows)`
+
+
+
+### `main()`
+
+
+
+## [fujii_background.py](scripts/fujii_background.py)
+
+Fig.14 background coefficient diagnosis; Python 3.11 standard library.
+
+### `npy(data)`
+
+Decode numeric C-order NPY only; never evaluate code or unpickle.
+
+### `load(path)`
+
+
+
+### `polynomial(samples, original, ref, sd, margin)`
+
+
+
+### `observe(p, c)`
+
+
+
+### `roots(a, b, c)`
+
+
+
+### `intervals(p)`
+
+
+
+### `contains(interval, c)`
+
+
+
+### `candidates(groups)`
+
+
+
+### `sweep(groups)`
+
+
+
+### `intersect(a, b)`
+
+
+
+### `optimize(pairs)`
+
+
+
+### `summary(polys, cs)`
+
+
+
+### `run(output, source=ROOT)`
+
+
+
+### `intersect_all(groups)`
+
+
+
 ## [fujii_capacity_sweep.py](scripts/fujii_capacity_sweep.py)
 
 Fig. 5 right: total capacity vs input interval for V=10 at five coupling strengths.
@@ -519,6 +3134,200 @@ Fig. 5 right: total capacity vs input interval for V=10 at five coupling strengt
 
 
 ### `plot(result, output)`
+
+
+
+## [fujii_chain.py](scripts/fujii_chain.py)
+
+Fujii & Nakajima, arXiv:1602.08159v2, Fig. 6 (p. 9): the five-qubit 1D
+open-chain nearest-neighbour Ising reservoir (STM and PC capacities).
+
+Compare six V at fixed tau. Clipped points cannot pass a complete curve.
+The PC sensitivity without d=0 does not enter the paper comparison.
+
+### `mean(values)`
+
+
+
+### `sample_std(values)`
+
+Sample standard deviation (ddof=1), matching the existing comparisons.
+
+### `expected_combinations()`
+
+Set of (task, tau, v) keys the reference CSV must contain exactly.
+
+### `load_reference(path)`
+
+Read the 84-line reference CSV into a dict keyed by (task, tau, v).
+
+Returns {key: {"task", "tau", "v", "paper", "paper_sd"}}.  Parsing and
+finite-value checks happen here; completeness is checked separately by
+validate_reference.
+
+### `validate_reference(reference)`
+
+Require exactly the 84 expected combinations, no more and no less.
+
+### `evaluate_point(local_mean, local_sd, paper, paper_sd, task, n_instances=N_INSTANCES)`
+
+Per-point tolerance: delta and the 3-combined-mean-SE limit + allowance.
+
+### `line_rmse(deltas)`
+
+
+
+### `aggregate_local(trials)`
+
+Per-(task, tau, v) mean, sample SD and per-instance totals.
+
+``trials`` is the list of per-instance dicts produced by simulate().
+
+### `build_comparison_rows(local, reference)`
+
+One comparison row per reference point, in a fixed output order.
+
+### `summarize_curves(rows)`
+
+Compare visible points. Only complete curves can pass.
+
+### `pc_sensitivity(trials, reference)`
+
+Same fitted model, remove the background-adjusted zero-delay term.
+
+### `_require_numpy()`
+
+
+
+### `_spawn_rngs(index)`
+
+
+
+### `chain_hamiltonian(rng, coupling_scale=COUPLING_SCALE, h_delta=H_DELTA)`
+
+Five-qubit 1D open-chain nearest-neighbour Ising Hamiltonian.
+
+Diagonal: h_delta * sum_i Z_i (Z-eigenvalue +1 for |0>, -1 for |1>), which
+is the same transverse-field convention as
+fujii_reservoir_capacity.hamiltonian.  Off-diagonal: exactly one
+uniform[-0.5, 0.5] coupling per nearest-neighbour edge, acting as a
+bit-flip on the two spins (XX-style hopping), with coupling_scale = 1.
+
+### `simulate_instance(index)`
+
+One random instance across all 7 tau and 6 V values.
+
+Returns a JSON-safe dict: couplings, per-tau rows with trace errors, the
+direct full-state verification on instance 0, and the per-V scores
+(rank + STM/PC totals) = the per-seed per-point capacities.
+
+### `simulate(n_instances=N_INSTANCES, workers=1)`
+
+Run n_instances random reservoirs, optionally in parallel by instance.
+
+Instance order is fixed (index 0..n-1) regardless of ``workers``.
+
+### `collect_physical(trials)`
+
+Trace-drift maximum and the instance-0 full-state verification.
+
+### `build_metrics(trials, local, rows, summaries, physical, reference, reference_path)`
+
+
+
+### `write_outputs(metrics, rows, output_path)`
+
+
+
+### `main(argv=None)`
+
+
+
+## [fujii_delay.py](scripts/fujii_delay.py)
+
+Offline paired zero-delay sensitivity, Python 3.9 standard library.
+
+### `roots(a, b, c)`
+
+Real roots of a*x*x+b*x+c, using stable quadratic evaluation.
+
+### `value(poly, x)`
+
+
+
+### `intersect(left, right)`
+
+
+
+### `feasible(cuts, predicate)`
+
+Partition at every analytic boundary; also test singleton roots.
+
+### `moments(totals, zeros, reference)`
+
+
+
+### `point_constraint(m, allowance)`
+
+
+
+### `rmse_constraint(ms, limit)`
+
+
+
+### `common(constraints)`
+
+
+
+### `conflict(constraints)`
+
+An inclusion-minimal conflicting set; not a minimum-cardinality claim.
+
+### `analyse(archive=ARCHIVE)`
+
+
+
+### `main()`
+
+
+
+## [fujii_esn.py](scripts/fujii_esn.py)
+
+Compare all Fig. 14 points, in PDF drawing order, against paired ESNs.
+
+### `load_trials(path)`
+
+
+
+### `references(path)`
+
+
+
+### `with_window(x, path)`
+
+
+
+### `compare(x, paper)`
+
+
+
+### `summary(rows)`
+
+
+
+### `run(reference, trials, window, output)`
+
+
+
+## [fujii_esn_window.py](scripts/fujii_esn_window.py)
+
+Evaluate the shorter Fig. 5 plotting windows on the Fig. 14 ESNs.
+
+### `draw(job)`
+
+
+
+### `simulate(folder, workers)`
 
 
 
@@ -555,6 +3364,46 @@ Replay parity targets and inspect Fig. 5b left using the archived 20 trials.
 
 
 ### `diagnose(folder)`
+
+
+
+## [fujii_joint.py](scripts/fujii_joint.py)
+
+Joint Fig.14 reordering/background diagnosis; Python 3.11 standard library.
+
+### `possible(intervals, lo, hi)`
+
+Conservative closed envelope, including numerical boundary padding.
+
+### `solve(graphs)`
+
+
+
+### `total(certs)`
+
+
+
+### `graph(edges, lo, hi, polys=None)`
+
+
+
+### `bound(edges, lo, hi)`
+
+
+
+### `search(edges, polys, bins=32, budget=128)`
+
+
+
+### `search.probe(c)`
+
+
+
+### `prepare(values, groups, rule)`
+
+
+
+### `run(output, source=bg.ROOT)`
 
 
 
@@ -610,6 +3459,236 @@ Interpolate n+1 knots onto 10 subcell centres per interval.
 
 
 
+## [fujii_narma.py](scripts/fujii_narma.py)
+
+Independent simulation of Fujii & Nakajima, arXiv:1602.08159v2, Appendix A2 Table I.
+
+The 25 entries are test-set NMSE for the 6-qubit NARMA tasks (NARMA2 and NARMA5/10/
+15/20) with a linear-regression baseline (LR) on the raw current input and four quantum
+reservoir readouts at V = 1, 2, 5, 10 virtual nodes per input interval.
+
+This module follows the Hamiltonian / sampling / washout conventions of
+scripts/fujii_reservoir_capacity.py generalized from five to six qubits:
+
+* pairwise coupling drawn once for every unordered pair from uniform[-J/2, J/2]
+  (J/Delta = 1), longitudinal field h/Delta = 0.5, tau*Delta = 1;
+* state = density matrix of the six-qubit chain; each input step replaces the first
+  qubit with the *pure* state sqrt(1-u)|0> + sqrt(u)|1> (u = s/0.2) tensored with the
+  partial trace of the remaining five qubits (never a classical mixture);
+* the interval is split into ten shared substeps; at the end of the substeps selected
+  for each V the expectation of (1+Z_i)/2 is read for all six qubits;
+* washout 1000, train 3000, test 1000; linear readout with intercept, pseudoinverse
+  with rcond = 1e-15; NMSE = test residual SS / test target SS.
+
+### `readout_V(ro)`
+
+Return the V value for a readout key, or 0 for the LR baseline.
+
+### `substep_indices(v)`
+
+Substep end indices (0-based rows of the 10-substep readout grid) for V.
+
+The step is sampled at substeps step, 2*step, ..., SUBSTEPS, i.e. symmetric
+segment ends.  V=1 samples at the single end of the whole interval.
+
+### `signal_at(k)`
+
+s_k for the deterministic driving signal, k >= 1 (1-indexed).
+
+### `generate_signal(length)`
+
+Return [s_1, ..., s_length].
+
+### `input_amplitudes(u)`
+
+Amplitudes (a, b) of the pure input state a|0> + b|1>, u = |b|^2.
+
+A tiny floating-point tolerance clamps u that is within 1e-12 of the [0, 1]
+range; genuinely out-of-range values still raise ValueError.
+
+### `input_pure_density(u)`
+
+2x2 density matrix (list of rows) of the injected pure input qubit.
+
+### `has_expected_coherence(dm, u)`
+
+Check that the injected qubit carries coherence (|0>/|1> off-diagonal term).
+
+### `narma_targets(s, order, equation)`
+
+Return y[0..L+1] (y[t] = y_t of the scalar task) for a signal list s.
+
+Negative-time values are zero: s_0 = 0 and y_t = 0 for t <= 0.  The returned
+list has length len(s) + 2, indices 0 .. L+1, with y[0] = y_0 = 0.
+
+equation == 17 uses the NARMA2 recurrence
+    y_{k+1} = .4 y_k + .4 y_k y_{k-1} + .6 s_k^3 + .1
+equation == 18 uses the generalised recurrence of order ``order``
+    y_{k+1} = .3 y_k + .05 y_k * sum_{j=0}^{order-1} y_{k-j}
+              + 1.5 s_{k-order+1} s_k + .1
+
+### `aligned_targets(y, washout=WASHOUT)`
+
+Targets for the 4000 readout rows kept after the washout.
+
+Row i corresponds to the input at 1-indexed step k = washout+1+i and its
+target is y_{k+1}, so the result is [y[washout+2] .. y[L+1]].
+
+### `nmse(residuals, targets)`
+
+Test-set NMSE = sum(residual^2) / sum(target^2), uncentred.
+
+### `two_digit_limit(value)`
+
+Half of the last digit place when ``value`` is quoted with 2 significant figures.
+
+E.g. 1.7e-5 -> 0.5e-6 = 5e-7; 4.9e-8 -> 5e-10, 3e-3 -> 5e-5.
+
+### `monotone_decreasing(order_sequence)`
+
+True when the values strictly decrease from LR toward increasing V.
+
+### `hamiltonian(rng, n_qubits=N_QUBITS, j_delta=J_DELTA, h_delta=H_DELTA)`
+
+Disordered-ensemble Hamiltonian on n_qubits (6), conventions of
+fujii_reservoir_capacity.hamiltonian generalised to six qubits.
+
+Diagonal:  h/Delta * sum_i Z_i  (Z-eigenvalue +1 for |0>, -1 for |1>).
+Off-diagonal: one uniform[-0.5, 0.5] coupling per unordered pair (i < j),
+acting as a bit-flip on the two spins (XX-style hopping), J/Delta prefactor 1.
+
+### `_rest_pzero()`
+
+(32, 5) projector masks, column i <-> original qubit i+2 of the six.
+
+### `_full_pzero(n_qubits=N_QUBITS)`
+
+(64, 6) projector masks for all six qubits, MSB-first bit order.
+
+### `substep_propagators(matrix, tau=TAU_DELTA, substeps=SUBSTEPS)`
+
+List of ten (2,2,32,32) blocks of U(tau * m / substeps).
+
+### `step_features(blocks, sigma, u)`
+
+One input step.
+
+Injects the pure first-qubit state sqrt(1-u)|0> + sqrt(u)|1> tensored with the
+five-qubit residual marginal ``sigma``, evolves over the shared substep grid, and
+returns (readouts, sigma_new, trace_err).  readouts has shape (SUBSTEPS, 6): row m is the
+(1+Z_i)/2 expectation of all six qubits at the end of substep m+1.  sigma_new is
+the residual (first qubit traced out) after the full interval.
+
+### `_evolve_direct(matrix, substep_step)`
+
+Reusable dense propagator exp(-i H dt) for the 64-dim verification.
+
+### `direct_verify(matrix, blocks, short_u, tau=TAU_DELTA, substeps=SUBSTEPS)`
+
+Independent full-64-dim verification of the Kraus step_features.
+
+Propagates the full six-qubit density matrix substep by substep and compares
+every substep-end readout and the propagated residual marginal with the Kraus
+implementation on the same short input sequence.
+
+### `coherence_check()`
+
+Verify the injected qubit is a pure coherent state, not a classical mixture.
+
+### `fit_nmse(features, targets_local, train=TRAIN, test=TEST, rcond=RCOND)`
+
+Linear fit with intercept and NMSE on the test slice (uncentred).
+
+### `simulate()`
+
+Full run: couplings, shared-substep reservoir state, NMSE table, checks.
+
+### `build_comparison(result)`
+
+Rows for comparison.csv and the per-item comparison section.
+
+### `ordering_section(result)`
+
+
+
+### `write_outputs(result, output_path)`
+
+
+
+## [fujii_noise.py](scripts/fujii_noise.py)
+
+Fig. 10 readout noise: simulate or reanalyse clouds, without assigning paper parameters.
+
+Run from control/: python3 scripts/fujii_noise.py --reference reference.csv
+--ideal results/fujii-middle-20261214/trials.json --simulate --workers 4
+--output results/noise/metrics.json
+Offline: replace --simulate with --trials results/noise/trials.json.
+NumPy/SciPy are needed only for simulation; comparison uses the standard library.
+
+### `read_reference(path)`
+
+Accept 1..24 anonymous points per color; never infer tau or V.
+
+### `maximum_matching(paper, local)`
+
+Maximum cardinality matching with a separate tolerance on each axis.
+
+### `maximum_matching.augment(i, seen)`
+
+
+
+### `_finite(value)`
+
+
+
+### `clouds(trials, model=None, sigma=0.0, omit_zero=False)`
+
+Validate all 20 instances and summarize the predeclared 4 x 6 grid.
+
+### `compare(reference, ideal, noisy)`
+
+
+
+### `simulate_trial(index)`
+
+
+
+### `simulate(workers)`
+
+
+
+### `main(argv=None)`
+
+
+
+## [fujii_order.py](scripts/fujii_order.py)
+
+Offline order diagnostics for Fujii Fig.14; Python 3.11 standard library.
+
+### `certificate(adj, n=None)`
+
+Maximum matching and Konig cover via augmenting/alternating paths.
+
+### `certificate.augment(u, seen)`
+
+
+
+### `compare(paper, sim, mode)`
+
+
+
+### `load(path)`
+
+
+
+### `analyze(path=SOURCE)`
+
+
+
+### `main()`
+
+
+
 ## [fujii_reservoir_capacity.py](scripts/fujii_reservoir_capacity.py)
 
 Independent simulation of Fujii & Nakajima, arXiv:1602.08159v2, Fig. 5 left.
@@ -639,6 +3718,408 @@ Propagate the four retained spins and evaluate five nonprojective readouts.
 
 
 ### `simulate(number, left_endpoints, count_both_orders)`
+
+
+
+## [fujii_size.py](scripts/fujii_size.py)
+
+Fig. 8, arXiv:1602.08159v2 p.11: STM/PC versus reservoir size.
+
+Offline comparison needs only Python's standard library. Simulation additionally
+needs NumPy/SciPy. N=5 is always copied from the Fig.5 middle archive, never run.
+No parameter search, seed selection or change to the d=0..500 capacity.
+
+### `expected_keys()`
+
+
+
+### `load_reference(path)`
+
+
+
+### `middle_trials(path=MIDDLE)`
+
+
+
+### `validate_trials(trials, sizes=SIZES)`
+
+
+
+### `hamiltonian(n, rng)`
+
+
+
+### `features(matrix, bits, discard, tau, nodes=50, chunk=128)`
+
+Retained-state channel; bounded readout blocks avoid history[bit_mask].
+
+At N=7 the largest array is 4000*64*64 complex128 (262 MB).
+Operators use 23 MB; construction is one time/spin at a time. Together
+with readouts, targets and least squares this stays well below 1 GB,
+with single-thread BLAS and one instance per process.
+
+### `direct_check(matrix, tau, nodes=50)`
+
+
+
+### `simulate_instance(job)`
+
+
+
+### `save_json(path, data)`
+
+
+
+### `simulate(output_dir, workers)`
+
+
+
+### `compare(data, reference)`
+
+
+
+### `main(argv=None)`
+
+
+
+## [fujii_timer.py](scripts/fujii_timer.py)
+
+Independent simulation of Fujii & Nakajima, arXiv:1602.08159v2, Appendix A1
+Fig. 11(a)(b), the six-qubit "timer" delayed-spike task.
+
+Model / reuse
+-------------
+The quantum reservoir is the same six-qubit disordered-ensemble dynamics used by
+scripts/fujii_narma.py (itself the six-qubit generalisation of
+scripts/fujii_reservoir_capacity.py): J/Delta = 1, h/Delta = 0.5, tau*Delta = 1,
+one uniform[-J/2, J/2] coupling per unordered pair, ten shared substeps per input
+interval, and the (1+Z_i)/2 expectations read at the substep ends selected for
+each V = 1, 2, 5, 10.  Hamiltonian, substep propagators, single-step Kraus
+evolution, pure-input injection and the substep sampling table are imported from
+fujii_narma.
+
+Timer task layout
+-----------------
+Each trajectory has 800 input steps k = 1..800.  The input is a step function
+u_k = 0 for k < 500 and u_k = 1 for k >= 500, injected as the pure qubit state
+sqrt(1-u)|0> + sqrt(u)|1> (u in {0, 1} -> |0> and |1> respectively).  The first
+400 steps are washed out; the kept rows are k = 401..800 (400 rows).  The
+original appendix writes "400 to 800"; we take rows 401..800 and document the
+convention.
+
+For a delay d in 0..300 the target of the timer task is a single spike: it is 1
+at k = 500 + d and 0 elsewhere.  All delays and all V share the same trajectories:
+only the readout feature selection and the target column change.
+
+Per-instance protocol
+---------------------
+10 random coupling instances are drawn from the fixed base seed 160208159
+(SeedSequence([SEED, index]).spawn(2) -> coupling stream, then Haar stream).
+Every instance uses 5 independent Haar pure initial states for training and
+another 5 Haar pure states for evaluation.  The full six-qubit Haar pure state
+is drawn once per trial and its partial trace over the input qubit becomes the
+initial residual sigma (the model replaces the input qubit every step, so only
+the residual marginal matters).
+
+A shared linear readout with an intercept is trained on the 5 training
+trajectories (2000 kept rows) for all 301 delays at once (matrix pseudoinverse,
+rcond = 1e-15), so each V needs only one lstsq call.  For every evaluation
+trajectory and every delay the squared Pearson correlation between prediction
+and the single-spike target is computed over that trajectory's 400 kept rows;
+the 5 evaluation trials are averaged, then the 10 systems are averaged and the
+population standard deviation of the 10 system means is reported.  The capacity
+for each V is the sum over d = 0..300 of the system-mean squared correlation.
+Fig. 11(a) displays d = 0..100; Fig. 11(b) shows the total capacity.
+
+Outputs
+-------
+--output writes metrics.json and a comparison.csv next to it (UTF-8, LF, no NaN,
+paper_reproduced = false).  --reference (default results/fujii-timer-20261215/
+reference.csv) gives the independently extracted paper values with header
+V,delay,paper, where delay is an integer or "total" for the total capacity.
+Per-point tolerance 0.02, total-capacity tolerance 1.0.
+
+The pure-standard-library helpers (input/target layout, correlation, layered
+averaging, capacity, comparison limits) run without NumPy; the quantum
+propagation parts require NumPy and are exercised by the integration run.
+
+### `timer_u(k)`
+
+Input amplitude u_k for step k (1-indexed): 0 for k<500, 1 for k>=500.
+
+### `generate_uu(length=STEP_TOTAL)`
+
+u_1 .. u_length as floats.
+
+### `spike_row(d, onset=ONSET, washout=WASHOUT, n_kept=N_KEPT)`
+
+0-based row inside the kept window (k = washout+1 .. STEP_TOTAL) of the
+single-spike target for delay d.  The spike is at k = onset + d.
+
+### `validate_layout(step_total=STEP_TOTAL, onset=ONSET, washout=WASHOUT, delays=DELAYS, n_kept=N_KEPT)`
+
+Boundary-timing sanity checks for the whole timer layout.
+
+### `single_spike_target(n, row)`
+
+Length-n list with a single 1 at ``row`` and zeros elsewhere.
+
+### `target_row(d)`
+
+Row of the spike inside a 400-row trajectory for delay d.
+
+### `mean(values)`
+
+
+
+### `population_std(values)`
+
+Population (ddof=0) standard deviation.
+
+### `corr_squared(pred, target)`
+
+Squared Pearson correlation coefficient between two equal-length lists.
+
+### `total_capacity(curve)`
+
+Sum of the delay-resolved values (capacity over d = 0..300).
+
+### `system_curve(trial_r2_lists, delays=DELAYS)`
+
+Mean over evaluation trials of each delay's squared correlation.
+
+``trial_r2_lists`` is a list (one per evaluation trial) of lists aligned to
+``delays``.  Returns a delay-aligned list.
+
+### `aggregate_systems(system_curves, delays=DELAYS)`
+
+Mean curve and population std curve over the instances.
+
+``system_curves`` is a list (one per instance) of delay-aligned lists.
+
+### `parse_delay(token)`
+
+
+
+### `load_reference(path)`
+
+Read a reference.csv into a list of (V, delay, paper).  delay is an int
+or the string "total".  Returns None when the file is absent.
+
+### `compare_point(local, paper, tolerance)`
+
+Absolute tolerance check; returns (delta, within).
+
+### `capacity_ordering(capacities)`
+
+V list sorted by descending total capacity.
+
+### `_require_numpy()`
+
+
+
+### `haar_full_state(rng)`
+
+Independent Haar pure state on six qubits.
+
+Returns (rho_full, sigma_residual): rho_full is the 64x64 density matrix of
+the Haar state; sigma_residual is its 32x32 partial trace over the input
+qubit (qubit 1), which is the state that feeds the step-wise evolution.
+
+### `_spawn_rngs(index)`
+
+
+
+### `_unitary_step(matrix, dt)`
+
+
+
+### `evolve_readouts(matrix, blocks, sigma0)`
+
+Run the full 800-step timer trajectory from initial residual sigma0.
+
+Returns (grid, max_trace_err): grid has shape (400, 10, 6) and holds the
+kept rows k = 401..800; row i holds the 10-substep by six-qubit readouts.
+
+### `direct_verify(matrix, blocks, rho_full, sigma0, u_list=VERIFY_US, tau=fn.TAU_DELTA, substeps=SUBSTEPS)`
+
+Independent full-64-dim verification of the Kraus step_features from a
+Haar initial state on a short binary input sequence.
+
+### `_columnwise_corr_squared(P, Y)`
+
+Squared Pearson correlation per column of (n, m) arrays P and Y.
+
+### `_feature_slice(grid, idxs, n_feat)`
+
+
+
+### `simulate_instance(index, n_train=N_TRAIN_TRIALS, n_eval=N_EVAL_TRIALS)`
+
+One coupling instance.
+
+Returns (per_v_trial_r2, meta) where per_v_trial_r2[v] is a list of
+``n_eval`` trial results (each a delay-aligned list of squared correlations)
+and meta carries the couplings, max trace error, matrix/blocks and the first
+Haar full state for a direct check.
+
+### `simulate(n_instances=N_INSTANCES)`
+
+Full timer-task simulation: ten instances, layered averaging.
+
+### `build_comparison_rows(result, reference_rows)`
+
+
+
+### `ordering_section(result, reference_rows)`
+
+
+
+### `write_outputs(result, output_path, reference_path)`
+
+
+
+### `main(argv=None)`
+
+
+
+## [ghz_conditional.py](scripts/ghz_conditional.py)
+
+Fixed-action GHZ4 control under the finite-time Born measurement law.
+
+### `calc(alpha, theta=0.2, n=9, N=4096)`
+
+Integrate over the sufficient statistic (mean readout) by Simpson's rule.
+
+### `run()`
+
+
+
+### `main()`
+
+
+
+## [ghz_feedback.py](scripts/ghz_feedback.py)
+
+History-only GHZ4 feedback; exact finite-time Born trajectories, stdlib.
+
+### `eigenvalues(alpha)`
+
+
+
+### `validate(v)`
+
+
+
+### `rotate(psi, beta)`
+
+
+
+### `posterior(psi, c, record)`
+
+
+
+### `measure(psi, alpha, rng)`
+
+The auxiliary mixture index is never returned or used to collapse psi.
+
+### `fidelity(psi)`
+
+
+
+### `history_mask(records)`
+
+Bayesian filter from known ++++ preparation and observed records only.
+
+### `trajectory(rng, forced_mask=None)`
+
+
+
+### `summary(traces)`
+
+
+
+### `run(n=20000)`
+
+
+
+### `main()`
+
+
+
+## [ghz_open_loop.py](scripts/ghz_open_loop.py)
+
+Exact Born nonselective GHZ4 diagnostic; Python standard library only.
+
+### `validate(v)`
+
+
+
+### `initial()`
+
+
+
+### `rotate(rho, beta)`
+
+
+
+### `measure(rho, alpha)`
+
+
+
+### `score(rho)`
+
+
+
+### `simulate(schedule)`
+
+
+
+### `schedules()`
+
+
+
+### `run()`
+
+
+
+### `main()`
+
+
+
+## [ghz_retry.py](scripts/ghz_retry.py)
+
+History-only adaptive GHZ retry; Python 3.11 standard library.
+
+### `class Controller()`
+
+Known-model filter driven only by recorded observations and own actions.
+
+### `Controller.__init__(self)`
+
+
+
+### `Controller.action(self, step)`
+
+
+
+### `Controller.observe(self, alpha, record)`
+
+
+
+### `trajectory(rng)`
+
+
+
+### `run(n=20000)`
+
+
+
+### `write_outputs(data, output)`
+
+
+
+### `main()`
 
 
 
@@ -1015,6 +4496,110 @@ Count final-stage entries and the two-dimensional maps saved there.
 
 
 
+## [moon_random.py](scripts/moon_random.py)
+
+Uniform random-search baseline on the Moon AutoDot mock device.
+
+Local baseline for the author AutoDot v1.0.1 Playground mock device, matching
+the paper's random-search baseline: uniform draws over the whole gate-voltage
+range with the peak filter retained.  Pure standard-library module, so the
+fully runnable part can be executed and checked in an isolated snapshot; the
+author's full strategy (Brownian sampling, conditional GPR/GPC, pruning and
+the staged investigation) needs the upstream checkout and scientific stack,
+which the maintainer provides at integration time.
+
+Rulings fixed from upstream commit
+34e0fcc6ddc2da39b65a2fe16065ffa5b278c6f7 (mock_device_demo_config.json and
+Investigation/Investigation_factory.py:61-99 with
+Investigation/condition_functions.py:15-45):
+
+  * one candidate draws 3 gate voltages (x0, x1, x2); every coordinate uses
+    random.Random(seed).uniform(-2000.0, 0.0);
+  * coordinates 1 and 2 are the two plunger gates used by the investigation;
+  * stage-1 peak check (mock_peak_check): x1 and x2 are both strictly inside
+    (-1000, 0); otherwise the candidate ends at stage 1 (no peak);
+  * on a peak the score is score = 100 / ||(x1, x2) - (-500, -250)|| and a
+    zero distance is an error;
+  * the decision to enter the high-resolution stage follows the author's
+    staged investigation:
+      - the first investigation, if it passes, has no history (the default
+        False branch), so it ends at stage 2;
+      - otherwise the history of peak-passing scores is used: with at most 10
+        history scores the cutoff is 0.001; with more than 10 it is
+        max(0.001, linear_quantile(history, 0.85));
+      - a current score >= cutoff is recorded as stage 3 (high-resolution
+        stage), otherwise stage 2;
+  * each round resets the history.
+
+The output is a per-round and total side-by-side stage comparison with the
+stored full-strategy simulation
+(results/moon-autodot-sim-20261209/run-*/metrics.json).  Stage-3 entries count
+entries to the mock device's high-resolution investigation stage; they are NOT
+the paper's success-image counts.  The paper's device-1 / device-2 reader
+counts are listed separately under "paper_reference" and kept distinct, and
+paper_reproduced is false.
+
+### `_paper_means()`
+
+Attach exact reader means to a full copy of the paper-reference block.
+
+### `mock_peak_check(x1, x2, low=PEAK_LOW, high=PEAK_HIGH)`
+
+Author stage-1 condition: both plunger coordinates strictly in (low, high).
+
+### `score_at(x1, x2, target=TARGET, scale=SCORE_SCALE)`
+
+Author stage-2 score: scale / distance to the target point.
+
+### `linear_quantile(values, p)`
+
+NumPy-default ('linear') quantile for a 1-D sample (pure standard library).
+
+### `decide_stage(score, history, *, first=False)`
+
+Return (stage, threshold) for a peak-passing score.
+
+Only the first investigation lacks prior trials (the author's default
+False branch) and ends at stage 2.  Otherwise the cutoff is 0.001 until
+there are more than 10 peak-passing scores in history, when the linear
+0.85-quantile of the previous scores is used (bounded below by 0.001).
+
+### `run_round(round_num, seed, iterations=500)`
+
+One fixed-seed round of 500 uniform candidates on the demo device.
+
+### `_aggregate(rounds)`
+
+
+
+### `load_strategy_metrics(seeds=DEFAULT_SEEDS, results_dir=STRATEGY_RESULTS_DIR)`
+
+Read the five stored full-strategy metrics.json files (best effort).
+
+### `build_comparison(rounds, totals, strat)`
+
+Rows shared by comparison.csv and metrics.json.
+
+### `run(iterations=500, seeds=DEFAULT_SEEDS, results_dir=STRATEGY_RESULTS_DIR)`
+
+Run the five fixed-seed rounds and assemble the full metric document.
+
+### `write_comparison_csv(path, rows)`
+
+
+
+### `write_trials_csv(path, trials)`
+
+
+
+### `write_outputs(data, trials, metrics_path)`
+
+
+
+### `main(argv=None)`
+
+
+
 ## [mot.py](scripts/mot.py)
 
 PyTorch compatibility port of MPI-IS/RL-coach-for-MOT.
@@ -1116,6 +4701,52 @@ can safely overwrite a partially written tail after interruption.
 
 
 
+## [mot_mixture.py](scripts/mot_mixture.py)
+
+Common seed-weight feasibility for MOT Fig. 4b paired trajectories.
+
+Stdlib only; reuses mot_trajectories.py readers, checks and detuning units.
+
+### `sha256(path)`
+
+
+
+### `range_bound(vals, p)`
+
+Minimum possible |mean-p| over the coordinate range [min,max].
+
+### `convex_hull(points)`
+
+
+
+### `convex_hull.cross(o, a, b)`
+
+
+
+### `pair_bound(v1, v2, p1, p2)`
+
+Valid lower bound on min_w max(|mu1-p1|, |mu2-p2|).
+
+### `analyze_constraints(labels, coords, paper, tol=TOL)`
+
+
+
+### `pre_jump_check(red, paper, n)`
+
+
+
+### `run(trajectories, paper_curves, output, tol=TOL)`
+
+
+
+### `run.scope(name, keep)`
+
+
+
+### `main(argv=None)`
+
+
+
 ## [mot_replay_storage.py](scripts/mot_replay_storage.py)
 
 Lossless episode storage for MOT replay; sampling remains in mot.Replay.
@@ -1151,6 +4782,580 @@ keeps a byte-identical gzip archive of the original NPY before reclaiming it.
 ### `migrate(path, completed)`
 
 Explicit, one-time conversion while the learner is stopped.
+
+## [mot_response.py](scripts/mot_response.py)
+
+Offline paired Fig.4b response; Python standard library only.
+
+### `summary(values)`
+
+
+
+### `timing_comparison(local, paper, lag)`
+
+All available pairs, no endpoint padding; lag delays local labels.
+
+### `timing_comparison.aggregate(selected)`
+
+
+
+### `analyze(stored, paper)`
+
+
+
+### `main(argv=None)`
+
+
+
+## [mot_trajectories.py](scripts/mot_trajectories.py)
+
+Fig. 4b trajectory statistics for the paired MOT evaluation.
+
+Recomputes the 25-step commanded-red-detuning trajectories and terminal
+rewards from the archived episodes produced by run_mot_fig4b.py, builds
+seed-grouped bootstrap error bands (one whole 25-step trajectory is one
+block, both conditions always share the same drawn seed set), and compares
+the result with the digitized paper curve step by step.
+
+Inputs (all already archived under results/mot-fig4b-20261211/):
+  trajectories.npz : 2 x 200 x 25 x 8 float64, [condition, seed, step, col]
+      0 step, 1 raw_action, 2 set_MHz, 3 offset_MHz, 4 actual_MHz,
+      5 N, 6 T, 7 reward
+  paper-curves.csv : 25 digitized readings for no_shift / with_shift and the
+      two loading-optimum reference lines
+  comparison.csv   : previous per-step table (optional consistency check)
+
+Output:
+  --output <dir>/metrics.json and a regenerated comparison.csv in <dir>.
+
+Stdlib only (zipfile + struct parse the NPZ). No numpy, scipy or torch is
+required. No machine paths or timestamps are written, and the bootstrap RNG
+is fixed so two runs on the same inputs produce identical files.
+
+### `parse_npy(raw)`
+
+Return (dtype, shape, payload) of one .npy buffer.
+
+### `reshape(vals, shape)`
+
+
+
+### `read_array(payload, dtype, shape)`
+
+Decode a typed .npy payload into (possibly nested) Python lists.
+
+### `load_npz(path)`
+
+
+
+### `load_paper_curves(path)`
+
+
+
+### `quantile(values, q)`
+
+Linear-interpolated quantile (the same rule as numpy's default).
+
+### `first_step_at_or_above(values, threshold)`
+
+
+
+### `mean(values)`
+
+
+
+### `sample_sd(values)`
+
+
+
+### `pearson(xs, ys)`
+
+
+
+### `commanded_red_detuning(traces, gamma=GAMMA_MHZ)`
+
+Per condition: 200 episodes x 25 steps of -set_MHz/Gamma.
+
+### `actual_red_detuning(traces, gamma=GAMMA_MHZ)`
+
+Local diagnostic: 200 x 25 of -(set_MHz + offset_MHz)/Gamma.
+
+### `verify_pairing(traces, seeds, conditions, columns)`
+
+Structural checks that both conditions share the same seeds.
+
+### `paired_bootstrap(red, resamples=BOOTSTRAP_RESAMPLES, seed=BOOTSTRAP_SEED, alpha=ALPHA)`
+
+Block bootstrap grouped by common seed.
+
+One block is one whole 25-step trajectory; with_shift and no_shift are
+always drawn from the same seed set to keep episodes paired. Confidence
+bands are constant-width simultaneous bands derived from the alpha
+quantile of the per-resample maximum absolute deviation, plus pointwise
+equal-tailed intervals.
+
+### `terminal_quantities(traces)`
+
+
+
+### `summarize(values)`
+
+
+
+### `transition_counts(red)`
+
+
+
+### `check_existing_comparison(recomputed_means, existing_path, tolerance=CONSISTENCY_TOLERANCE)`
+
+Cross-check our recomputed means against the previous comparison.csv.
+
+### `main(argv=None)`
+
+
+
+## [neutral_binary.py](scripts/neutral_binary.py)
+
+Correlated binary phase diagnostic; Python 3.11 standard library only.
+
+### `group_run(a, dt, m, j, phase)`
+
+Two bright groups, RK4 evaluated at each stage.
+
+### `group_run.rhs(t, v)`
+
+
+
+### `coefficients(groups, n)`
+
+Elevate each degree-m conditional mean to degree n.
+
+### `value(b, u)`
+
+
+
+### `split(b)`
+
+
+
+### `search(polys, paper, tol, guard=GUARD, max_depth=40, budget=100000)`
+
+Convex hull exclusion; no conclusion from a failed point search.
+
+### `evaluate(dt=grid.DEFAULT_DT)`
+
+
+
+### `run(output, dt=grid.DEFAULT_DT)`
+
+
+
+## [neutral_exchangeable.py](scripts/neutral_exchangeable.py)
+
+Exchangeable 5-atom phase hull on K=6 grid for Fig.3D; stdlib only.
+
+### `multisets(k, m)`
+
+
+
+### `load_source()`
+
+
+
+### `loss_table(d, model, step)`
+
+
+
+### `vertex(r, t)`
+
+
+
+### `build_vertices(t)`
+
+
+
+### `solve(a, b)`
+
+
+
+### `lp_certificate(P, lo, hi)`
+
+
+
+### `verify(P, normal, lo, hi)`
+
+
+
+### `simplify(normal, P, lo, hi)`
+
+
+
+### `find_certificate(P, lo, hi)`
+
+
+
+### `evaluate()`
+
+
+
+### `run(output)`
+
+
+
+## [neutral_figure.py](scripts/neutral_figure.py)
+
+Read only the plotting coordinates in d77p3n.eps, never execute PostScript.
+
+### `decode(values)`
+
+MATLAB MP takes its start point and subsequent increments off a stack.
+
+### `extract(archive)`
+
+
+
+### `save_csv(path, rows)`
+
+
+
+### `reference(archive=None)`
+
+
+
+### `calibrate(panel, points)`
+
+
+
+## [neutral_gates.py](scripts/neutral_gates.py)
+
+Compare the input-output calculation to Fig. 3 of PRA 72, 032333.
+
+### `shape_estimate(ref)`
+
+Use Fig. 3A alone, without the cavity solver or Fig. 3B values.
+
+### `shape_estimate.inner(u, v)`
+
+
+
+### `wave(panel, key, coords, a, dt)`
+
+Return shape comparisons without adjusting time or fitting a scale.
+
+### `compute(ref, a, dt)`
+
+Keep empirical, static, and moving-ensemble observables separate.
+
+### `compare(ref, model, a)`
+
+
+
+### `draw(path, results)`
+
+
+
+### `main()`
+
+
+
+## [neutral_modes.py](scripts/neutral_modes.py)
+
+Fig. 3B: temporal trace, survival conditioning and optimal common mode.
+
+Only standard library and the archived neutral_static/neutral_figure solvers.
+No fitting, stochastic sampling, or change of the original figure tolerance.
+
+### `inner(u, v, h)`
+
+
+
+### `observables(branches, N)`
+
+rho_nm=sqrt(w_n w_m)<r_m,r_n>/P, in symmetric sectors.
+
+The target atomic amplitudes are eta_n sqrt(w_n). Cauchy-Schwarz
+gives max_{||q||=1}|<q,sum w eta r>|²/P = ||sum w eta r||²/P.
+Normalising each r first is an artificial loss-removal diagnostic.
+
+### `provenance()`
+
+
+
+### `compute()`
+
+
+
+### `main()`
+
+
+
+## [neutral_motion.py](scripts/neutral_motion.py)
+
+Duan, Wang & Kimble, PRA 72, 032333 (2005), Fig. 3D.
+
+Input: supplied p3 Eqs. (1,2), kappa=gamma_s=1. No training.
+The unpublished phases are a seeded diagnostic ensemble, not author data.
+Only spontaneous loss is averaged; output plus final excitation is used solely
+for energy balance. RK4 integrates both amplitudes and energy quadratures.
+Run from directions/control: python3 -B -m scripts.neutral_motion --a 1
+
+### `_evolve(a, dt, phases, T=210.0)`
+
+Return loss and energy residual arrays [static + samples, 32 subsets].
+
+Subset bit i activates atom i. Row zero is static, all other rows move.
+All time intervals end exactly at T; dt is the maximum step size.
+
+### `_evolve.rhs(t, state)`
+
+
+
+### `simulate(a, dt, samples=32, seed=505054)`
+
+Return JSON-compatible N=2..5 loss summaries at T=210.
+
+balance is the maximum absolute final energy residual across static and
+moving branches, including the cavity and atomic excitation at T.
+Each moving entry averages all 2**N branches with equal weight.
+a=1 is the supplied paper convention; a=0.5 is diagnostic only.
+
+## [neutral_motion_grid.py](scripts/neutral_motion_grid.py)
+
+Fig. 3D phase-grid comparison for Duan, Wang & Kimble PRA 72, 032333 (2005).
+
+In-phase (common-phase) branches are permutation-symmetric, so the m active
+atomic amplitudes collapse to a single bright amplitude coupled to the cavity
+by sqrt(m)*g(t); the equal-weight N-atom average follows from binomial weights.
+Equal-spaced atomic phases break that symmetry and are integrated over all 2**N
+branches.  Only the Python 3 standard library is used.  Deterministic phase
+grids are swept and every point reported; nothing is fitted to the author data.
+The reference table and tolerance are the archived panel-D values of the
+existing neutral-gates comparison.  Run from directions/control:
+
+    python3 -B scripts/neutral_motion_grid.py --output results/neutral-motion-grid-20261215/metrics.json
+
+### `load_references()`
+
+Read panel-D paper values and tolerance from the archived curves.csv.
+
+### `cited_motion_mean()`
+
+Equal-weight mean of the archived 32 nested random-phase draws.
+
+### `_norm_width()`
+
+
+
+### `bright_run(a, dt, m, phase, static=False)`
+
+Reduced bright-state RK4 for m active atoms; returns (loss, balance).
+
+### `common_loss(a, dt, phase, static=False)`
+
+Binomial-weighted N=2..5 moving/static loss for one common phase.
+
+### `branch_system(a, dt, phases, ns)`
+
+Full ns-branch RK4; returns 8-slot state per subset.
+
+### `equal_spaced(a, dt, offset, n)`
+
+Full-branch equal-weighted moving loss for equal-spaced phases.
+
+### `entry(value, paper, tol)`
+
+
+
+### `evaluate(dt=DEFAULT_DT, skip_equal=False, step_halving=True)`
+
+
+
+### `render_rows(result)`
+
+
+
+### `run(output, dt=DEFAULT_DT, skip_equal=False, step_halving=True)`
+
+
+
+## [neutral_phases.py](scripts/neutral_phases.py)
+
+Fig. 3D: joint diagnostics on archived nested phase draws, stdlib only.
+
+### `dot(a, b)`
+
+
+
+### `solve(matrix, rhs)`
+
+Small dense linear system with partial pivoting.
+
+### `mixture(points, target, tolerance, budget=100000)`
+
+Pairwise convex descent; return checked witness/separator, else unknown.
+
+### `bootstrap(points, target, tolerance, repetitions=20000, seed=505054)`
+
+Resample whole draws, never independently resample the four coordinates.
+
+### `load()`
+
+
+
+### `run(output)`
+
+
+
+## [neutral_quadrature.py](scripts/neutral_quadrature.py)
+
+Independent uniform-phase product quadrature; Python 3.11 standard library.
+
+### `multisets(k, m)`
+
+Yield occupied node counts and integer ordered-tuple multiplicity.
+
+### `stages(k, dt)`
+
+
+
+### `integrate(a, counts, prepared)`
+
+One bright amplitude per occupied phase, with integrated loss/output.
+
+### `integrate.rhs(v, stage)`
+
+
+
+### `mix(means, n)`
+
+
+
+### `quadrature(a, k, prepared)`
+
+
+
+### `evaluate()`
+
+
+
+### `run(output)`
+
+
+
+## [neutral_static.py](scripts/neutral_static.py)
+
+Numerical reproduction of Duan, Wang & Kimble (2005), PRA 72, 032333
+(quant-ph/0505054), fixed-coupling reflection gate, Fig. 3A-C.
+
+Model (formally from page 3, Eqs. 1-2 with kappa = 1 and gamma_s = 1 in the
+text's -i*gamma_s convention, i.e. a = 1).  A single temporal mode f(t),
+L2-normalised on [0, T], is reflected off a one-sided standing-wave cavity
+containing N atoms prepared in |+>^N.  The linearised amplitude equations for
+one Fock branch with n atoms in |1> are real:
+
+    dc/dt   = -c/2 - sum_i g_i b_i - f          (cavity amplitude)
+    db_i/dt =  g_i c - a b_i                     (atomic amplitudes)
+
+All atoms in a branch are symmetric (identical amplitude b, identical g_i = g),
+so the branch closes on two real amplitudes using the normalised collective
+amplitude B = sqrt(n) b and the collective coupling gn = sqrt(n) g:
+
+    dc/dt = -c/2 - gn B - f
+    dB/dt =  gn c - a B
+
+The reflected field (output) is r = f + c (signed, not re-normalised).  The
+spontaneous-loss rate is 2 a sum_i b_i^2 = 2 a B^2, so the integrated loss is
+
+    loss = int_0^T 2 a B(t)^2 dt.
+
+The linear energy balance follows exactly from the equations above:
+
+    int f^2 dt = int (f+c)^2 dt + int 2aB^2 dt + (c^2 + B^2)(T)
+
+and "balance" is the residual of that conservation law with the final cavity /
+atomic residual included (target < 1e-6 with a fine grid).
+
+The gate builds on the branch dynamics: |+>^N decomposes into binomial(N,n)
+branches of weight binomial(N,n)/2^N; the ideal CPHASE-like transformation
+maps the all-zero branch to -1 and every other branch to +1.  The fidelity is
+therefore ( sum_n w_n eta_n O_n )^2 with O_n the *normalised* (per-branch)
+signed overlap of the reflected field with the input and eta_0 = -1, eta_n = +1.
+The empirical comparator is the paper's original form
+sum_{n>=1} binomial(N,n)/2^N * 1/(1 + n g^2)  (n = 0 excluded).
+
+Only the Python standard library is used (RK4 integration, trapezoid
+quadrature).
+
+### `_raw_pulse(t, T)`
+
+Unnormalised Gaussian pulse f = exp(-((t-T/2)/(T/5))^2).
+
+### `_trap(y, h)`
+
+Composite trapezoid integral of samples y on a uniform grid step h.
+
+### `branch(n, g, T, a, dt)`
+
+Solve one Fock branch and return observables.
+
+Parameters
+----------
+n : int
+    Number of atoms in |1> for this branch (collective coupling sqrt(n) g).
+g : float
+    Per-atom coupling strength in units of kappa = 1.
+T : float
+    Pulse/dynamics horizon, t in [0, T].
+a : float
+    Atomic decay parameter (a = 1 matches the non-Hermitian -i*gamma_s
+    text value; a = 0.5 is the diagnostic variant).
+dt : float
+    RK4 step size (the grid is adjusted so T/dt is integral).
+
+Returns
+-------
+dict with keys
+    t         : time grid [0..T], both endpoints included
+    incident  : L2-normalised input f on the grid
+    reflected : signed output f + c on the grid (not re-normalised)
+    overlap   : <f, r> / ||r||  (normalised signed inner product)
+    loss      : int 2 a B^2 dt  (spontaneous loss)
+    balance   : energy-conservation residual incl. final residual
+
+### `gate(N, g, T, a, dt)`
+
+Full |+>^N reflection gate: binomial-weight the Fock branches.
+
+Returns a dict with keys
+    fidelity  : ( sum_n w_n eta_n O_n )^2, w_n = binom(N,n)/2^N,
+                eta_0 = -1, eta_{n>0} = +1
+    loss      : sum_n w_n loss_n
+    empirical : sum_{n>=1} w_n/(1 + n g^2)  (paper's original form, n=0 out)
+    balance   : sum_n w_n balance_n (energy residual, diagnostic)
+
+## [opo_spectrum.py](scripts/opo_spectrum.py)
+
+Below-threshold OPO spectrum and comparisons with digitized vector plots.
+
+### `quadratures(x, efficiency, bandwidth_ratio)`
+
+Takeno Eq. (2), with total power efficiency and bandwidth_ratio = 2 Omega.
+
+### `checked(path, digest)`
+
+
+
+### `write_table(path, rows)`
+
+
+
+### `comparison(series, model, x, paper, value, tolerance, **extra)`
+
+
+
+### `save(output, rows, **metadata)`
+
+
 
 ## [optimization.py](scripts/optimization.py)
 
@@ -1234,6 +5439,76 @@ N(x)/scale = 0.15 + Σ strength[k] exp(-Σ ((x-c[k])/width[k])²)。
 返回推荐点、两条逐调用曲线和最终得分；除以 scale 后为无量纲。
 真值曲线可以下降，不能把它处理成 oracle 的 best-so-far 曲线。
 
+## [peters_affine.py](scripts/peters_affine.py)
+
+Post-hoc offline re-pooling of the Peters revised Fig. 4c SAC affine cooling
+curve (hot condition, +12.5 MHz / 800 microK, all 100 time points).
+
+Pure standard-library only (Python 3.9+). Reads the saved numpy evaluation
+archives with zipfile + struct + ast.literal_eval (curve_n is a <i8 scalar,
+curve_mean is <f8 length 100), pools the frozen-author and the retrained
+five training seeds by survivor count, enumerates all 5^5 with-replacement
+paired-seed draws (3125) and compares that full bootstrap distribution with a
+finite 2000-draw sample (stdlib MT19937, seed 4026). Leave-one-out over the
+five seeds locates which trained policy drives the start-time gap.
+
+This is a LOCAL diagnostic and an offline recomputation. It does not re-run
+the official 97/100 acceptance from results/peters-sac-20261212/metrics.json
+and it does not repeat the survivor-group diagnosis of CAVITY_COMPARISON.md.
+
+Run from directions/control:
+    python3 -B scripts/peters_affine.py --output results/peters-affine-20261215/metrics.json
+The parent directory is created automatically and comparison.csv is written
+beside the JSON output (LF endings).
+
+### `read_npy(raw)`
+
+Parse one .npy member -> (header dict, descr, shape, payload bytes).
+
+### `load_curve(path)`
+
+Return (curve_n int, curve_mean list of N_TIMES floats) from an npz.
+
+### `sha256_bytes(path)`
+
+
+
+### `pooled(records)`
+
+Weighted mean of per-seed curves by survivor count.
+
+### `draw_delta(indices, author, trained)`
+
+Pool author and trained curves over the same seed indices (paired).
+
+### `quantile(sorted_vals, q)`
+
+numpy-style linear interpolation quantile.
+
+### `col_stats(deltas, center, spacings)`
+
+Per-column population SD (ddof=0) and per-draw max standardized deviation.
+
+### `bands(sd, critical, spacings, delta)`
+
+
+
+### `build_records(root, seed_dir, paths_by_seed)`
+
+
+
+### `main()`
+
+
+
+## [peters_crossing_cases.py](scripts/peters_crossing_cases.py)
+
+Replay only the three differing crossing counts from the pinned Peters release.
+
+### `replay(source, output)`
+
+
+
 ## [peters_differentiator_search_compare.py](scripts/peters_differentiator_search_compare.py)
 
 Compare from-scratch classical controller searches and held-out tests to revised Fig. 4.
@@ -1282,6 +5557,38 @@ Re-encode the same seven observed windows with each panel's calibration.
 
 
 
+## [peters_energy.py](scripts/peters_energy.py)
+
+Recompute Peters Fig. 4 paired statistics from episode arrays using count matrices.
+
+### `counts(rng, samples, draws)`
+
+One column per shared test seed. Each row is a resampled cohort.
+
+### `estimate(x, rng, draws=DRAWS)`
+
+Rows of x are metric-policy pairs. Missing values depend on each pair.
+
+### `aggregate(point, boot)`
+
+
+
+### `compare(mean, replicas, terms, episodes)`
+
+
+
+### `input_data(z, scenario, side, root)`
+
+
+
+### `calculate(side, path, root=OLD)`
+
+
+
+### `run(out, path=DATA)`
+
+
+
 ## [peters_fig3_compare.py](scripts/peters_fig3_compare.py)
 
 Compare the revised Fig. 3 sweeps and archived-policy outputs to the authors' source data.
@@ -1318,6 +5625,42 @@ Replay frozen policies on recorded histories. Pass author checkout and a fresh o
 
 
 
+## [peters_kernels.py](scripts/peters_kernels.py)
+
+Replay Peters Fig. 4c with the second 64x64 linear map evaluated in row blocks.
+
+### `blocked(layer)`
+
+
+
+### `blocked.apply(x)`
+
+
+
+### `actor(policy)`
+
+
+
+### `assignments()`
+
+
+
+### `worker(task)`
+
+
+
+### `check_cases(root, policies, ref, out)`
+
+
+
+### `merge(baseline, folder)`
+
+
+
+### `evaluate(root, out, jobs)`
+
+
+
 ## [peters_particle_search.py](scripts/peters_particle_search.py)
 
 Run the author's particle search, journaling its eight-episode tasks between stage writes.
@@ -1335,6 +5678,22 @@ Run the author's particle search, journaling its eight-episode tasks between sta
 
 
 ### `main()`
+
+
+
+## [peters_probe.py](scripts/peters_probe.py)
+
+Localize the Fig. 4c discrepancy without changing the weights, noise or seeds.
+
+### `implementation(mode, layer)`
+
+
+
+### `alternatives(layer)`
+
+
+
+### `probe(src, dest)`
 
 
 
@@ -1401,6 +5760,34 @@ Compare newly trained SAC policies with the Peters revised Fig. 4 source data.
 
 
 
+## [peters_training.py](scripts/peters_training.py)
+
+Peters et al. Fig. 7. Compare the authors' simulation log with arXiv v1.
+
+### `extract(pdf)`
+
+Read local plot coordinates. The ticks and bars share one transform.
+
+### `save(path, columns, rows)`
+
+
+
+### `load_points(path)`
+
+
+
+### `bin_log(path)`
+
+
+
+### `compare(points, groups, steps, output)`
+
+
+
+### `compare.crossing(final)`
+
+
+
 ## [peters_transmission_calibration.py](scripts/peters_transmission_calibration.py)
 
 Recalculate Peters et al., arXiv:2606.30765v1 Fig. 6, at the plotted transverse slice.
@@ -1441,6 +5828,97 @@ Use the labelled major grid lines in v1 p.10, in the blue paths' coordinates.
 
 
 
+## [peters_update.py](scripts/peters_update.py)
+
+Compare new, frozen-controller simulations with Peters et al. af85637.
+
+Read only the author's numeric files. Run the unmodified simulation drivers first
+as described in PETERS_UPDATE_COMPARISON.md. No model fitting or selection.
+
+### `same(a, b)`
+
+
+
+### `compare_bundle(reference, run)`
+
+
+
+### `seed_mean(series)`
+
+Each training seed has the same weight, regardless of survivor count.
+
+### `reward_summary(data)`
+
+
+
+### `kernel(speed, force, grid=GRID)`
+
+Average opposing acceleration in m/s², omitting low-support bins.
+
+### `summarize_curve(v, f, curve)`
+
+
+
+### `grouped(bundle, policies)`
+
+
+
+### `save_csv(path, header, rows)`
+
+
+
+### `evaluate(root, out)`
+
+
+
+### `evaluate.add(family, scenario, metric, ref, value)`
+
+
+
+## [plot_birnbaum_delay.py](scripts/plot_birnbaum_delay.py)
+
+Plot the comparison from the archived or recomputed CSV.
+
+## [plot_birnbaum_ideal.py](scripts/plot_birnbaum_ideal.py)
+
+Overlay the yz or zz curves and show deviations in units of half a line width.
+
+### `plot(source, output, *, zz=False)`
+
+
+
+## [plot_chain_fort.py](scripts/plot_chain_fort.py)
+
+Plot only the archived measurements and calculations. Never bridge missing points.
+
+### `draw(source, output)`
+
+
+
+## [plot_fujii_esn.py](scripts/plot_fujii_esn.py)
+
+Plot paper and simulated Fig. 14 capacities in the same coordinates.
+
+### `plot(table, output)`
+
+
+
+## [plot_fujii_noise.py](scripts/plot_fujii_noise.py)
+
+Fig. 10 clouds including all unpaired and negative observations.
+
+### `plot(source, destination)`
+
+
+
+## [plot_fujii_size.py](scripts/plot_fujii_size.py)
+
+Fig. 8 capacity differences, in units of the fixed per-point tolerance.
+
+### `draw(rows, output)`
+
+
+
 ## [plot_measurement_feedback.py](scripts/plot_measurement_feedback.py)
 
 Plot saved final-policy and local-reference energies; no new sampling.
@@ -1460,6 +5938,979 @@ Plot all preset scales; bands describe trajectories, not uncertainty of means.
 ### `main()`
 
 读取 metrics.json，输出同名 PNG/PDF；曲线为重复均值而非最优 oracle。
+
+## [plot_peters_energy.py](scripts/plot_peters_energy.py)
+
+Paired differences for the three definitions in the author's Fig. 4 analysis.
+
+## [plot_qnd_layer.py](scripts/plot_qnd_layer.py)
+
+Show the fixed-angle discrepancy and the separate EPS hypothesis.
+
+### `data(model, field)`
+
+
+
+## [plot_robust_lower.py](scripts/plot_robust_lower.py)
+
+Plot only digitized Fig. 16 lower-panel strokes, with all local simulations.
+
+### `plot(data, output)`
+
+
+
+## [plot_timer_recycling.py](scripts/plot_timer_recycling.py)
+
+Plot either archived comparison, with original axis units.
+
+### `plot(source, output)`
+
+
+
+## [qnd_fixed.py](scripts/qnd_fixed.py)
+
+qnd_fixed: independent analysis of the Fig. 4 fixed-angle dashed curve.
+
+Paper: Kimble, Levin, Matsko, Thorne & Vyatchanin, "Conversion of conventional
+gravitational-wave interferometers into quantum nondemolition interferometers
+by modifying their input and/or output optics", Phys. Rev. D 65, 022002 (2002);
+arXiv:gr-qc/0008026v2.
+
+Object of study
+---------------
+The dashed curve in Fig. 4 of the paper, captioned as a squeezed-input
+interferometer with *fixed* input squeeze angle, p = I0/ISQL = 1,
+s = e^{-2R} = 0.1, drawn using the paper's Eq. (52) area.  The curve plotted
+by the authors was digitized into ``reference.csv`` (curve name "fixed",
+101 vertices).  The present script asks, independently of the earlier
+Eq. (52) implementation:
+
+  1. Is there ANY frequency-independent input covariance (or, equivalently,
+     any fixed squeezing angle and squeeze factor) that reproduces the whole
+     dashed curve within the 3 % amplitude tolerance used for the other
+     Fig. 4 curves ?
+  2. What interval boundaries / counterexample follow from the physics ?
+  3. Does any residual deviate because of the Eq. (52) angle or a numerical
+     factor, and by how much ?
+
+Model
+-----
+For a Gaussian input carrying a fixed (frequency-independent) covariance
+matrix V = [[a, g], [g, b]] (in vacuum units, vacuum = [[1, 0], [0, 1]]),
+the output strain-noise power is
+
+    W(K) = (a K^2 - 2 g K + b) / (2 K),
+
+where K = 2p/[x^2(1+x^2)] is the optomechanical coupling, x = Omega/gamma,
+and p = I0/ISQL.  The Fig. 4 plotted amplitude is sqrt(W(K))/x.  Therefore
+    amplitude^2 * 2 K x^2 = a K^2 - 2 g K + b          (quadratic in K).
+
+A physical (i.e. realisable Gaussian) input satisfies
+    a > 0, b > 0,  a b - g^2 >= 1      (Heisenberg-Robertson bound).
+
+A pure squeezed vacuum has a b - g^2 = 1 and is parametrised by (R, lambda):
+    a = cosh 2R - sinh 2R cos 2lambda
+    b = cosh 2R + sinh 2R cos 2lambda
+    g = sinh 2R sin 2lambda
+The paper's Eq. (52) / fixed-angle case is s = e^{-2R} = 0.1 with lambda
+such that the multiplier at K=1 equals s (the implemented curve).  Model
+evaluations are closed-form, fits are numerical; there is no training, sampling or selection.
+
+Outputs
+-------
+--output <dir>/metrics.json   : summary machine-readable metrics.
+<dir>/comparison.csv          : per-point original value, this value, delta,
+                                condition, plus K and best-fit context.
+
+Pure Python 3 standard library only.  Run with ``python3 -B``.
+
+### `Kc(x, p=P_FIG4)`
+
+K = 2p / (x^2 (1+x^2)), Eq. (19).
+
+### `arccot(K)`
+
+Principal arccot, in (0, pi/2).
+
+### `squeeze_R_from_s(s)`
+
+R = -ln(s)/2.
+
+### `eq52_multiplier(K, s=S_DEFAULT)`
+
+Multiplier M of the implemented fixed-angle formula (Eq. 52 area).
+
+M = (cosh R cos Phi - sinh R sin Phi)^2
+  + (cosh R sin Phi - sinh R cos Phi)^2
+  = cosh 2R - sinh 2R sin(2 Phi),  Phi = arccot K.
+
+### `W_eq52(K, s=S_DEFAULT)`
+
+Noise power of the implemented fixed-angle model, W = M (1/K+K)/2.
+
+### `cov_of_eq52(s=S_DEFAULT)`
+
+Exact covariance (a, g, b) that reproduces the Eq. (52) model.
+
+Because W = (a K^2 - 2 g K + b)/(2K) with W = M(1/K+K)/2 and
+M = cosh 2R - sinh 2R sin 2Phi, comparison gives
+a = b = cosh 2R, g = + sinh 2R (lambda = +pi/4 in the vacuum-unit
+convention; the opposite sign is the same physics).  This is a pure
+squeezed state: a b - g^2 = 1.
+
+### `W_cov(K, a, b, g)`
+
+W(K) for a general fixed input covariance (vacuum units).
+
+### `cov_from_squeeze(R, lam)`
+
+Covariance (a, b, g) of a pure squeezed vacuum, vacuum-unit basis.
+
+### `det_cov(a, b, g)`
+
+Determinant a b - g^2 (>= 1 physical, = 1 pure squeezed).
+
+### `amplitude_from_cov(x, a, b, g, p=P_FIG4)`
+
+Fig. 4 amplitude sqrt(W)/x for a fixed covariance model.
+
+### `amplitude_eq52(x, s=S_DEFAULT, p=P_FIG4)`
+
+Fig. 4 amplitude of the implemented Eq. (52) fixed-angle model.
+
+### `load_fixed(path)`
+
+Load the Fig. 4 'fixed' curve points as (x, y), sorted by x.
+
+### `max_rel_err(points, a, b, g, p=P_FIG4)`
+
+Max over the points of |model - y|/y for a covariance model.
+
+Invalid (negative-power) points return a huge error.
+
+### `all_rel_errs(points, a, b, g, p=P_FIG4)`
+
+List of (rel_err, x, y, model) sorted by rel_err descending.
+
+### `refine_1d(f, lo, hi, steps=2000)`
+
+Grid search then golden-section on the best bracket (1-D).
+
+### `grid_2d(f, x0, x1, n1, y0, y1, n2)`
+
+Coarse 2-D grid returning all candidate minima (param, value).
+
+### `refine_nm(f, x0, steps, iters=600, tol=1e-12)`
+
+Deterministic Nelder-Mead simplex refinement from a starting point.
+
+### `pair_bound(points, tol=TOL, p=P_FIG4)`
+
+Necessary determinant bound for all pairs, exact for decimal inputs.
+
+Rows of M are (K_i,-1). Each diagonal of M V M^T is bounded by
+(1+tol)^2 R_i. Its determinant is at most their product.
+
+### `fit_pure_squeeze(points, tol=TOL, p=P_FIG4)`
+
+Candidate (R, lambda) pure squeezed vacuum; returns params and max error.
+
+### `fit_pure_squeeze.obj(R, lam)`
+
+
+
+### `fit_physical_cov(points, tol=TOL, p=P_FIG4)`
+
+Candidate physical (a, g, b) with a b - g^2 >= 1; returns params/error.
+
+### `fit_physical_cov.obj(a, g, b)`
+
+
+
+### `fit_angle_fixed_s(points, s=S_DEFAULT, tol=TOL, p=P_FIG4)`
+
+Candidate fixed lambda for the paper's s = 0.1 (the 'angle hypothesis').
+
+### `fit_angle_fixed_s.obj(lam)`
+
+
+
+### `fit_scale_factor(points, tol=TOL, p=P_FIG4)`
+
+Candidate constant factor f multiplying the Eq. (52) amplitude curve.
+
+### `fit_scale_factor.obj(f)`
+
+
+
+### `best_quadratic_fit(points, p=P_FIG4)`
+
+Least-squares quadratic Q(K) = a K^2 - 2gK + b fitted to the targets
+R_i = 2 K_i y_i^2 x_i^2.  Unconstrained (may be unphysical).  Used to
+decide whether the plotted dashed curve is itself a fixed-covariance
+model (residuals ~ reading precision) or a different function.
+
+### `implied_quadratic(points, anchor_idx, p=P_FIG4)`
+
+Exact quadratic Q(K)=aK^2-2gK+b through the targets R_i of three
+chosen anchor points (the 'counterexample' covariance the dashed curve
+would imply when interpreted as a fixed input covariance).
+
+Returns the parameters, determinant (must be >= 1 to be physical), and
+the residuals of that quadratic at all points.
+
+### `reading_baseline(comparison_path)`
+
+Per-curve max relative amplitude errors of the *other* Fig. 4 curves
+already written by the earlier qnd-optics run.  These quantify how well
+the extraction machinery reproduces curves drawn from the same PDF, i.e.
+the figure-reading + model noise floor.
+
+### `_solve3(A, r)`
+
+Solve the 3x3 system by Cramer's rule (determinants explicit).
+
+### `_solve3.det3(M)`
+
+
+
+### `main(argv=None)`
+
+
+
+## [qnd_gwinc.py](scripts/qnd_gwinc.py)
+
+Recover Fig. 4 paths and simulate them with pygwinc 0.6.2.
+
+### `vertices(path)`
+
+
+
+### `simulate(x, mode)`
+
+
+
+### `simulate.projected_power(field)`
+
+
+
+## [qnd_layer.py](scripts/qnd_layer.py)
+
+Kimble et al. Fig. 4. Separate physical predictions from an EPS layer fit.
+
+### `fixed(log_x, params)`
+
+log x_plot=a+b log x, log y_plot=c+d log y. Unit power, Eq. (52).
+
+### `fit(u, v, axes='xy', r=None)`
+
+
+
+### `fit.residual(z)`
+
+
+
+### `other(x, mode, params)`
+
+
+
+### `bandwidth(r)`
+
+
+
+### `bandwidth.crossing(t)`
+
+
+
+### `slope_bounds(x, y, lines, r)`
+
+Eliminate the vertical offset from all pairs of log-error bands.
+
+### `score(errors)`
+
+
+
+### `analyze()`
+
+
+
+## [qnd_loss.py](scripts/qnd_loss.py)
+
+Effective-loss discrimination for Kimble et al. Table II and Figs. 13-14.
+
+Kimble, Levin, Matsko, Thorne and Vyatchanin, Phys. Rev. D 65, 022002
+(2002), arXiv:gr-qc/0008026v2.  Pure Python 3.11 standard library.
+
+### `analytic_minimum(mode, loss, s=S)`
+
+Closed-form (mu, p) for the four Table II schemes.
+
+### `loss_interval(mode, quantity, printed, tol)`
+
+Monotone inversion of a printed mu or p for the admissible loss.
+
+### `table_analysis()`
+
+Three loss hypotheses and interval inversion of all printed Table II values.
+
+### `check_figures()`
+
+Re-evaluate every archived Fig. 13/14 point with the original model.
+
+### `figure_loss_constraints()`
+
+Respect caption parameters; invert only the loss-bearing amplitude scale.
+
+### `build()`
+
+
+
+### `write_outputs(metrics, rows, output)`
+
+
+
+### `main()`
+
+
+
+## [qnd_minimax.py](scripts/qnd_minimax.py)
+
+Exact rational certificate after deterministic two/three support discovery.
+
+### `det(v)`
+
+
+
+### `inverse(v)`
+
+
+
+### `quad(v, k)`
+
+
+
+### `root(value, power=4)`
+
+
+
+### `load_points(path=REFERENCE)`
+
+
+
+### `solve(points)`
+
+
+
+### `solve.distance(i, j)`
+
+
+
+### `solve.feasible(e)`
+
+
+
+### `main(argv=None)`
+
+
+
+## [qnd_optics.py](scripts/qnd_optics.py)
+
+Theory models for Kimble, Levin, Matsko, Thorne and Vyatchanin.
+
+"Conversion of conventional gravitational-wave interferometers into quantum
+nondemolition interferometers by modifying their input and/or output optics",
+Phys. Rev. D 65, 022002 (2002); arXiv:gr-qc/0008026v2.
+
+Pure Python 3 standard library (``math`` only).  The routines implement the
+analytic input/output relations of the paper and are meant to be called
+directly and checked against the published curves (Figs. 4, 10, 12-14 and
+Table II).  There is no training and no fitting: every function is a direct
+evaluation of the closed forms.
+
+Conventions (all dimensionless, same as the paper)
+---------------------------------------------------
+x     = Omega / gamma                  (signal frequency in arm half-bandwidths)
+p     = I_o / I_SQL                    (power reaching the beam splitter)
+K     = 2p / (x^2 (1 + x^2))           (optomechanical coupling, Eq. 19)
+s     = e^{-2R}                        (squeezed-noise power factor, default 0.1)
+loss  = epsilon*                       (effective loss parameter, default 0.01)
+
+``noise(...)`` returns sqrt(Sh(Omega))/h_SQL(Omega), i.e. the *amplitude*
+noise ratio (not the power spectral density ratio).
+
+### `Kc(x, p)`
+
+Dimensionless optomechanical coupling K = 2p/(x^2(1+x^2)), Eq. (19).
+
+Parameters
+----------
+x : float, > 0
+    Omega/gamma.
+p : float, > 0
+    I_o/I_SQL.
+
+Returns
+-------
+float
+
+### `arccot(K)`
+
+Principal arccotangent for K>0 (in (0, pi/2)).
+
+### `_squeeze_multiplier(K, s)`
+
+Eq. (52) multiplier for a fixed squeeze angle lambda = -pi/4.
+
+M = (cosh R cos Phi - sinh R sin Phi)^2
+  + (cosh R sin Phi - sinh R cos Phi)^2,
+with Phi = arccot K and R = -ln(s)/2.
+
+### `noise(x, p, mode, s=S_DEFAULT, loss=LOSS_DEFAULT, fig4=False)`
+
+Amplitude noise ratio sqrt(Sh(Omega))/h_SQL(Omega).
+
+Parameters
+----------
+x : float, > 0
+    Omega/gamma.
+p : float, > 0
+    I_o/I_SQL.
+mode : str
+    One of ``'conv'`` (conventional), ``'si'`` (squeezed input),
+    ``'vo'`` (variational output), ``'sv'`` (squeezed + variational) or
+    ``'fixed'`` (fixed input angle lambda = -pi/4, Eq. 52).
+s : float, optional
+    Squeezed-noise power factor, e^{-2R}.  Default 0.1.
+loss : float, optional
+    Effective loss epsilon*.  Default 0.01; use ``loss=0`` for the
+    lossless Fig. 4 curves.  Not used by ``'conv'``, ``'si'`` and
+    ``'fixed'`` whose approximate loss forms keep the (1/K+K)/2
+    dependence (Table II of the note).
+fig4 : bool, optional
+    If True, additionally divide by ``x`` (the Fig. 4 plotting
+    normalization).  The Fig. 4 powers themselves are chosen separately:
+    p = 10 for ``'vo'``/``'sv'`` and p = 1 for the other modes.
+
+Returns
+-------
+float
+    The square root of Sh(Omega)/h_SQL^2(Omega), i.e. the amplitude.
+
+### `fig4_curve(x, mode, p=None, s=S_DEFAULT)`
+
+Fig. 4 curve value: lossless noise divided by x.
+
+Per the drawing convention of Fig. 4 the lossless (``loss=0``) amplitude
+is additionally divided by ``x``, and the power is p = 1 except for
+``'vo'`` and ``'sv'`` which use p = 10.
+
+Parameters
+----------
+x : float, > 0
+    Omega/gamma.
+mode : str
+    One of the five schemes.
+p : float, optional
+    Power I_o/I_SQL.  Default: 10 for ``'vo'``/``'sv'``, 1 otherwise.
+s : float, optional
+    Squeezed-noise power factor.
+
+Returns
+-------
+float
+
+### `filters(z)`
+
+Two filter-cavity parameters for realizing a frequency-dependent angle.
+
+Input
+-----
+z : float in [0.3, 30]
+    z = (Lambda/gamma)^4 = 2 p, the dimensionless power parameter of the
+    variational/squeezed designs (Fig. 10 and Eq. 89).
+
+Returns
+-------
+(xi1, xi2, d1, d2) : tuple of floats
+    ``xi1``, ``d1``: detuning (in units of its own half bandwidth) and half bandwidth
+    (in units of gamma) of cavity 1; ``xi2``, ``d2`` the same for cavity 2.
+    ``xi1 > 0 > xi2`` and ``d1, d2 > 0``.
+
+Notes
+-----
+Eq. (89): P = 4z, Q = (1+sqrt(1+P^2))/2, A+- = (Q +- sqrt(Q))/P,
+xi1 = 1/(2A+) + sqrt(1 + 1/(2A+)^2),
+xi2 = 1/(2A-) - sqrt(1 + 1/(2A-)^2),
+d1  = sqrt(P/(8 xi1 sqrt(Q))),
+d2  = sqrt(P/(-8 xi2 sqrt(Q))).
+
+### `sideband_phase(x, xi, d)`
+
+Phase (rad) of one sideband pair through a single filter cavity.
+
+Upper sideband (theta_+): atan(xi + x/d).
+Lower sideband (theta_-): atan(xi - x/d).
+
+### `filter_phase_sum(z, x)`
+
+Sum of the four sideband phases of the two-cavity filter, Eq. (81).
+
+Returns theta_+(1) + theta_-(1) + theta_+(2) + theta_-(2).
+
+### `restored_angle(z, x, theta=THETA)`
+
+Frequency-dependent angle restored by the two-cavity filter.
+
+theta - (alpha_+ + alpha_-)/2  (Eq. 81) with each per-cavity sideband
+phase equal to atan(xi +- x/d).  For the cavities of ``filters(z)`` this
+equals arccot K(x) to machine precision (checked mod pi in the tests).
+
+### `modpi_error(a, b)`
+
+Circular (mod pi) absolute difference between two angles in radians.
+
+### `_minimize_noise_over_x(p, mode, s, loss, a=0.001, b=1000.0, tol=1e-12)`
+
+Golden-section search for argmin_x noise(x, p, mode, s, loss).
+
+### `_power_for_min_at_one(mode, s, loss)`
+
+Bisection on p such that the noise minimum is placed at x = 1.
+
+g(p) = x*(p) - 1 is monotone increasing, so a log scan brackets the root
+and bisection refines it.  Purely numerical (Table II requirement).
+
+### `_power_for_min_at_one.g(p)`
+
+
+
+### `minimum(mode, s=S_DEFAULT, loss=LOSS_DEFAULT)`
+
+Table II optimized-amplitude minimum and its power.
+
+For the four Table II schemes ('conv', 'si', 'vo', 'sv'), numerically
+optimize the frequency (via golden-section) to get mu = min_x sqrt(Sh)/h_SQL
+and solve for the power p that places that minimum at x = Omega/gamma = 1.
+
+Parameters
+----------
+mode : str
+    One of ``'conv'``, ``'si'``, ``'vo'``, ``'sv'``.
+s : float
+    Squeezed-noise power factor (default 0.1).
+loss : float
+    Effective loss epsilon* (default 0.01).  Must be > 0.
+
+Returns
+-------
+(mu, p) : tuple of floats
+    mu = min over frequency of the amplitude noise ratio; p = I_o/I_SQL
+    placing the minimum at x = 1.
+
+Notes
+-----
+Analytic closure (used only as an independent check in the tests):
+conv -> (1, 1); si -> (sqrt(s), 1); vo -> (loss^{1/4}, 1/sqrt(loss));
+sv -> ((s loss)^{1/4}, sqrt(s/loss)).  The fixed-x=1 values are reported
+separately (see ``noise`` with x=1).
+
+### `scaled(x)`
+
+Eq. (130) frequency variable Omega* = x sqrt((1+x^2)/2).
+
+### `universal(u)`
+
+Fig. 12 normalized amplitude sqrt(((Omega*/sigma)^2+(sigma/Omega*)^2)/2).
+
+``u = Omega*/sigma``.  At u = 1 the curve is minimal (value 1).
+
+### `fig13_curve(x, sigma=1.0)`
+
+Fig. 13 curve: universal(scaled(x)/sigma), sigma in {.32, 1, 3.2}.
+
+### `fig14_curve(x, sigma=1.0)`
+
+Fig. 14 curve: Fig. 13 curve times 0.18/sqrt(x) (sigma adds 0.56).
+
+## [qnd_phase.py](scripts/qnd_phase.py)
+
+qnd_phase: compare readings of the Fig. 4 fixed-angle squeezed-input curve.
+
+Paper: Kimble, Levin, Matsko, Thorne & Vyatchanin, "Conversion of conventional
+gravitational-wave interferometers into quantum nondemolition interferometers
+by modifying their input and/or output optics", Phys. Rev. D 65, 022002 (2002);
+arXiv:gr-qc/0008026v2.
+
+Scope
+-----
+The earlier qnd-optics / qnd-fixed / qnd-minimax runs fixed the *covariance*
+of the dashed "fixed-angle" curve of Fig. 4 (Eq. (52) region) and searched for
+a frequency-independent Gaussian input that reproduces all 101 archived
+vertices.  The present script does NOT repeat that covariance search.  It only
+varies the *writing of the angle* (rotation/phase convention) inside the
+Eq. (52) model and a small set of paper-based alternatives, and compares each
+candidate against the same archived vertices with the same 3 % amplitude
+tolerance.
+
+All candidates are deterministic closed forms: no training, no sampling, no
+point-by-point fitting and no parameter search.  Every angle and squeeze
+factor comes either from the paper's text/equations or is explicitly marked
+"local".  Pure Python 3 standard library only.
+
+Conventions (identical to qnd_fixed)
+-------------------------------------
+x     = Omega / gamma,  p = I0/ISQL = 1,  s = e^{-2R} = 0.1,
+K     = 2p / (x^2 (1+x^2)),  A = sqrt(W) / x  (Fig. 4 amplitude),
+W     = Sh / h_SQL^2 in power units; for a fixed input covariance
+        W = (a K^2 - 2 g K + b) / (2 K).
+
+A pure squeezed vacuum has, in vacuum units,
+    a = cosh 2R - sinh 2R cos 2lambda,   b = cosh 2R + sinh 2R cos 2lambda,
+    g = sinh 2R sin 2lambda.
+The physical law derived in qnd-fixed relates the paper's printed angle to the
+local basis by lambda_local = -lambda_paper (cross-correlation g has the
+opposite sign).  The paper's fixed angle is printed lambda = -pi/4, hence the
+local value is +pi/4; this sign convention is printed in the report.
+
+Outputs
+-------
+--outdir DIR/metrics.json   : per-scheme pass / max / mean / worst point,
+                              the Eq. (52) three-writings consistency check,
+                              and the qnd-optics reading baseline.
+DIR/comparison.csv          : long table, 101 points x 15 candidates.
+
+Run (in the directions/control directory, relative paths kept):
+    python3 -B scripts/qnd_phase.py --outdir results/qnd-phase-20261215
+    python3 -B -m unittest discover -s tests -p 'test_qnd_phase.py'
+
+### `Kc(x)`
+
+K = 2p/[x^2(1+x^2)], Eq. (19), with the fixed Fig. 4 power p=1.
+
+### `arccot(K)`
+
+Principal arccot, in (0, pi/2), for K>0.
+
+### `squeeze_R_from_s(s)`
+
+R = -ln(s)/2.
+
+### `cov_from_squeeze(lam, s=S_DEFAULT)`
+
+(a, b, g) in vacuum units for a pure squeezed vacuum at angle lam.
+
+### `_eq52_hyper(s=S_DEFAULT)`
+
+
+
+### `W_eq52_direct(K, s=S_DEFAULT)`
+
+W = [s(K+1)^2 + (K-1)^2/s] / (4K), the direct Eq. (52) writing.
+
+### `W_eq52_rotated(K, lam=math.pi / 4.0, s=S_DEFAULT)`
+
+W = (1+K^2)/(2K) [cosh2R - sinh2R cos2(lam - Phi)], Phi = arccot K.
+
+This is the rotation/phase-writing form of Eq. (52): the fixed input
+squeeze angle lam written relative to the frequency-dependent phase
+Phi = arccot K acquired by the interferometer.
+
+### `W_eq52_multiplier(K, s=S_DEFAULT)`
+
+W = [cosh2R - sinh2R sin2Phi] (1/K + K)/2, the multiplier writing.
+
+### `amplitude_general(x, cov_fn, theta_fn)`
+
+Fig. 4 amplitude for an input covariance cov_fn(x) -> (a,b,g) and a
+homodyne readout angle theta_fn(x).  theta must not be 0 (mod pi).
+
+### `_const_vacuum(x)`
+
+
+
+### `_schemes()`
+
+
+
+### `_schemes.amp_eq52_direct(x)`
+
+
+
+### `_schemes.amp_eq52_rotated(x)`
+
+
+
+### `_schemes.amp_eq52_multiplier(x)`
+
+
+
+### `_schemes.amp_si(x)`
+
+Eq. (48): squeezed input, frequency-optimal angle, phase readout.
+
+### `_schemes.amp_vo(x)`
+
+Eq. (58): vacuum input, variational output zeta = Phi (no loss).
+
+### `_schemes.amp_sv(x)`
+
+Eq. (73): fixed input lam = +pi/2 local, variational output.
+
+### `_schemes.amp_rot_lambda_minus(x)`
+
+Rotated writing with lam = -pi/4 (the other sign reading).
+
+### `_schemes.amp_angle_beta(x)`
+
+Rotated writing with Phi replaced by beta = arctan x.
+
+### `_schemes.amp_angle_beta_comp(x)`
+
+Rotated writing with Phi replaced by pi/2 - beta = arccot x.
+
+### `_schemes.amp_angle_one_over_K(x)`
+
+Rotated writing with Phi replaced by its low-frequency leading
+term 1/K (arccot K ~ 1/K for large K).
+
+### `_schemes.amp_conf_readout_pi4_vac(x)`
+
+Vacuum input, fixed homodyne readout theta = pi/4.
+
+### `_schemes.amp_conf_sq_readout_pi4(x)`
+
+Squeezed input at the frequency-optimal angle, readout theta=pi/4.
+
+### `_schemes.amp_conf_sq_readout_pi4.cov(x)`
+
+
+
+### `_schemes.amp_conf_input_pi4_varread(x)`
+
+Fixed input lam = +pi/4, variational readout zeta = Phi.
+
+### `_schemes.amp_conf_input_pi4_varread.cov(x)`
+
+
+
+### `_schemes.amp_lf_input_lambda0(x)`
+
+Input lam fixed at the low-frequency optimal lam = 0, phase readout.
+
+### `_schemes.amp_lf_input_lambda0.cov(x)`
+
+
+
+### `_schemes.amp_lf_eq52_angle0(x)`
+
+Rotated writing with the frequency-dependent phase fixed to 0.
+
+### `load_fixed(path)`
+
+Load all 101 Fig. 4 'fixed' vertices as (x, paper), sorted by x.
+
+### `sha256_of(path)`
+
+
+
+### `reading_baseline(comparison_path)`
+
+Per-curve max relative amplitude error of the *other* Fig. 4 curves
+already reproduced by qnd-optics.  This is the figure-reading + model
+noise floor of the same extraction machinery.
+
+### `evaluate(points, amp)`
+
+Return dict(pass_3pct, max_rel_error, mean_rel_error, worst_point).
+
+### `eq52_consistency(points)`
+
+Max relative spread of the three Eq. (52) writings across the points.
+
+### `max_pair_difference(points, amp_a, amp_b)`
+
+Max relative difference between two candidate curves (checks identity).
+
+### `main(argv=None)`
+
+
+
+## [qnd_source.py](scripts/qnd_source.py)
+
+Kimble et al. Fig. 4. Archive comparison and quadratic lower bound.
+
+### `k(x)`
+
+
+
+### `bounds(points, radius)`
+
+Enclose absolute divided-difference sums of D for each sign.
+
+K and D=4*y^2/(1+x^2) decrease with x. Keep the axis calibration fixed.
+Rational arithmetic after mapping log coordinates to floats.
+
+### `certificate(rows, lines)`
+
+
+
+### `band(group, mode)`
+
+Fig. 4 log-linear paths vs SQL, and exact roots of K+1/K=target.
+
+### `band.read(x)`
+
+
+
+### `run(output)`
+
+
+
+## [qnd_source_plot.py](scripts/qnd_source_plot.py)
+
+Plot re-digitized EPS vertices, independent propagation and amplitude errors.
+
+## [qnd_spectrum.py](scripts/qnd_spectrum.py)
+
+qnd_spectrum: reverse-infer K / SQL normalisation from the Fig. 4 fixed-angle
+spectrum.
+
+Paper: Kimble, Levin, Matsko, Thorne & Vyatchanin, "Conversion of conventional
+gravitational-wave interferometers into quantum nondemolition interferometers
+by modifying their input and/or output optics", Phys. Rev. D 65, 022002 (2002);
+arXiv:gr-qc/0008026v2.
+
+Scope
+-----
+The dashed "fixed" curve of Fig. 4 (Eq. 52 region) is the only Fig. 4 curve
+that the project reproduces at > 3 % (27.48 % max, 14/101 points).  Earlier
+runs excluded a frequency-independent input covariance (qnd-fixed, qnd-minimax
+global bound 13.4957 %) and every writing/reading of the Eq. (52) angle
+(qnd-phase).  This script does NOT repeat those searches.  It uses the two-part
+power law (low/high frequency) and the minimum of the fixed-angle spectrum to
+decide whether the plotted curve was drawn with a different optomechanical
+coupling K (frequency power, arm-cavity pole, power p) or a different
+normalisation to the SQL, then evaluates new physically-readable closed-form
+candidates.  The tracking fractions are exploratory. Test the full interval separately.
+
+Cross-constraints from the same figures: the Fig. 4 SQL curve is exactly 1/x,
+and the conventional/si/vo/sv curves are reproduced with the standard K and the
+/x normalisation at 0.02-2.90 %, pinning the figure-wide plotting convention.
+
+Conventions (identical to qnd_fixed / qnd_phase)
+------------------------------------------------
+x = Omega/gamma, p = I0/ISQL = 1, s = e^{-2R} = 0.1,
+K = 2p/[x^2(1+x^2)], A = sqrt(W)/x, W = Sh/h_SQL^2 (power units).
+
+Outputs
+-------
+--output DIR/metrics.json   : diagnostics + per-candidate pass/max/mean/worst.
+DIR/comparison.csv          : long table, 101 points x candidates.
+
+Pure Python 3 standard library.  Run with ``python3 -B``.
+
+### `Kc(x, p=P_FIG4)`
+
+K = 2p/[x^2(1+x^2)], Eq. (19).
+
+### `arccot(K)`
+
+Principal arccot, in (0, pi/2), for K > 0.
+
+### `W_eq52(K, s=S_DEFAULT)`
+
+Eq. (52) fixed-angle noise power, direct writing.
+
+### `A_eq52(x, s=S_DEFAULT, p=P_FIG4)`
+
+Fig. 4 amplitude of the paper's Eq. (52) model at x.
+
+### `amp_builder(Kfn, Wfn=W_eq52, norm='x', s=S_DEFAULT)`
+
+Build a Fig. 4 amplitude A=sqrt(W)/norm(x) for a custom K(x).
+
+### `amp_builder.amp(x)`
+
+
+
+### `K_power(x, a, b, p=P_FIG4)`
+
+K = 2p/[x^a (1+x^2)^b]: altered frequency power (a) and pole power (b).
+
+### `K_pole(x, c, p=P_FIG4)`
+
+K = 2p/[x^2 (1+(x/c)^2)]: arm-cavity pole at x = c (gamma*c).
+
+### `angle_track(x, t)`
+
+Partial-tracking input angle lambda=(1-t)pi/4 + t*Phi, phase readout.
+
+t=0 is the fixed Eq.-52 angle, t=1 is the frequency-optimal SI angle.
+W = (1+K^2)/(2K) [cosh2R - sinh2R cos2(lambda-Phi)], Phi=arccot K.
+
+### `_candidates()`
+
+(key, basis, model, amplitude(x)).  basis: paper/local/diagnostic.
+
+### `_candidates.add(key, basis, model, amp)`
+
+
+
+### `load_fixed(path)`
+
+Load the Fig. 4 'fixed' vertices as (x, paper), sorted by x.
+
+### `sha256_of(path)`
+
+
+
+### `interp(curve, x)`
+
+Linear interpolation on a sorted curve (x, y).
+
+### `reading_baseline(comparison_path)`
+
+Per-curve max relative amplitude error of the *other* Fig. 4 curves.
+
+### `logslope(pts, lo, hi)`
+
+Log-log least-squares slope over the points in [lo, hi].
+
+### `spectrum_minimum()`
+
+
+
+### `tracking_interval(x, y)`
+
+
+
+### `tracking_interval.invert(amplitude)`
+
+
+
+### `common_tracking(points)`
+
+
+
+### `analyze(points)`
+
+Two-part power law, minimum, and fixed/vs-conventional asymptote.
+
+### `load_all(curve)`
+
+Cache a reference curve by name (for cross-constraints).
+
+### `sql_check()`
+
+Max |x*A - 1| over the archived Fig. 4 SQL curve (should be ~0).
+
+### `evaluate(points, amp)`
+
+
+
+### `main(argv=None)`
+
+
 
 ## [qudit_snap.py](scripts/qudit_snap.py)
 
@@ -1713,6 +7164,14 @@ Choose configurations using development MSE only, never test physics.
 
 
 
+## [read_birnbaum_delay.py](scripts/read_birnbaum_delay.py)
+
+Read both stroked and filled segments of g2_of_tau.eps, without running EPS.
+
+### `read_eps(raw)`
+
+
+
 ## [read_birnbaum_figures.py](scripts/read_birnbaum_figures.py)
 
 Read the solid red yz curves from the 2005 Nature supplement with Poppler.
@@ -1722,6 +7181,104 @@ Read the solid red yz curves from the 2005 Nature supplement with Poppler.
 
 
 ### `interpolate(series, x)`
+
+
+
+## [read_birnbaum_fort.py](scripts/read_birnbaum_fort.py)
+
+Extract the dashed zz curves from Supplement Fig. 2, keeping the seam.
+
+### `read(svg)`
+
+
+
+## [read_bk_ticks.py](scripts/read_bk_ticks.py)
+
+Read the six vertical-axis ticks per panel in the original page-3 bitmap.
+
+### `ticks(buf, x)`
+
+
+
+### `read(path)`
+
+
+
+## [read_boozer_recycling.py](scripts/read_boozer_recycling.py)
+
+Read only the two solid lines on page 15 of quant-ph/0309133v2.
+
+Convert the page with pdftocairo -svg -f 15 -l 15 paper.pdf page.svg.
+All tick marks and paths use the same local, upward-pointing y axis.
+
+### `extract(svg)`
+
+
+
+## [read_fujii_chain.py](scripts/read_fujii_chain.py)
+
+Recover Fig. 6 means and upper half-bars in the v2 PDF (Poppler 26.06.0).
+
+### `read(svg)`
+
+
+
+## [read_fujii_esn.py](scripts/read_fujii_esn.py)
+
+Recover Fig. 14 squares and SDs from 1602.08159v2 (Poppler 26.06.0).
+
+### `read(svg)`
+
+
+
+### `extract(pdf, output)`
+
+
+
+## [read_fujii_noise.py](scripts/read_fujii_noise.py)
+
+Extract visible QR markers and their standard deviations from Fig. 10.
+
+### `read(svg)`
+
+
+
+### `main(pdf, output)`
+
+
+
+## [read_fujii_size.py](scripts/read_fujii_size.py)
+
+Read square centres and upper SD bars in Fig. 8, arXiv:1602.08159v2.
+
+### `points(d)`
+
+
+
+### `read(svg)`
+
+
+
+### `main(pdf, output)`
+
+
+
+## [read_fujii_timer.py](scripts/read_fujii_timer.py)
+
+Digitize mean curves, not individual trials, from arXiv:1602.08159v2, p. 15.
+
+Use pdftocairo -svg -f 15 -l 15 paper.pdf page.svg. Coordinates below are
+in the EPS plot's local space, before the common y-flipping PDF transform.
+
+### `points(data)`
+
+
+
+### `curve(vertices)`
+
+
+
+### `extract(svg)`
 
 
 
@@ -1746,6 +7303,65 @@ Expand the colored stroke outlines (absolute moveto, lineto, cubic).
 
 
 ### `extract(pdf, output)`
+
+
+
+## [read_optics_curves.py](scripts/read_optics_curves.py)
+
+Recover plotted vertices from the two arXiv v2 PDFs with pdftocairo 26.06.
+
+Path numbers include definitions. Tick anchors are in page points after the
+SVG affine transform. Fail closed on a changed PDF or incompatible SVG.
+
+### `full_scale(panel)`
+
+
+
+### `calibrate(v, ticks, log=False)`
+
+
+
+### `numbers(s)`
+
+
+
+### `join(paths, indices)`
+
+
+
+### `panels(paper)`
+
+
+
+### `extract(paper, pdf)`
+
+
+
+### `write_csv(path, columns, rows)`
+
+
+
+## [read_robust_lower.py](scripts/read_robust_lower.py)
+
+Read the filled solid 3/4/5 pulse contours on p.14, Fig. 16 (bottom).
+
+### `outline(d)`
+
+Split a closed contour at path vertices and orient each piece left to right.
+
+### `split(pts)`
+
+Subdivide cubic segments whose x control polygon changes direction.
+
+### `interval(parts, mhz)`
+
+
+
+### `extract(svg)`
+
+
+
+### `main()`
 
 
 
@@ -1804,6 +7420,74 @@ Inert container; never import the author's device pipeline classes.
 
 
 ### `main()`
+
+
+
+## [replay_peters_energy.py](scripts/replay_peters_energy.py)
+
+Rebuild the missing per-episode time averages with the published simulator.
+
+### `selected(info)`
+
+
+
+### `episode_job(args)`
+
+
+
+### `main()`
+
+
+
+## [robust_compatibility.py](scripts/robust_compatibility.py)
+
+Signed SU(2) compatibility of APS Appendix A figures 5 and 6; stdlib only.
+
+### `intervals(row, physical=False)`
+
+
+
+### `contains(value, ranges, eps=0.0)`
+
+
+
+### `merge(ranges)`
+
+
+
+### `signed(interval)`
+
+
+
+### `candidates(rect, radii, weights)`
+
+Extrema of a linear form on a rectangle intersected with a closed annulus.
+
+### `line_witness(rect, radii, weights, target)`
+
+Intersect F=target with each edge and each annulus circle, without convexifying.
+
+### `log_error(f)`
+
+
+
+### `solve(squares, log_strokes, k)`
+
+
+
+### `load_reference(path)`
+
+
+
+### `clean(value)`
+
+
+
+### `evaluate(source=SOURCE)`
+
+
+
+### `write(output, source=SOURCE)`
 
 
 
@@ -2002,6 +7686,364 @@ are essential: without them a zero drive would incorrectly implement Z.
 
 
 ### `main.checkpoint(iteration)`
+
+
+
+## [robust_joint.py](scripts/robust_joint.py)
+
+Joint Fig.16 feasibility: upper c0/cz strokes plus lower max-transfer strokes.
+
+Paper: "Neural-network-based design and implementation of fast and robust quantum
+gates" (Phys. Rev. Applied 26, 034070 (2026), DOI 10.1103/4zzl-qbsf), Fig. 16.
+Reuses the equal-segment two-level propagator and maximum-transfer formula of
+scripts/robust_lower.py.  All nine saved local composite searches are propagated;
+the training-selected seeds (3->17, 4->17, 5->29) stay fixed and frequency-wise
+seed mixing is disallowed.  For every seed three metrics are judged together on
+every readable frequency:
+
+  * c0  inside the upper-panel stroke centre +/- half linewidth,
+  * cz  inside the upper-panel stroke centre +/- half linewidth,
+  * P   = max transfer of U Z(beta) U inside the lower-panel filled stroke.
+
+Step 1 derives the pulse-independent allowed interval of P = 4 s (1-s),
+s = c0^2+cz^2, from the upper half linewidth and counts how many readable lower
+strokes intersect it (internal consistency of the published figure).  Step 2
+propagates each candidate and reports the joint pass rate plus, per length,
+whether any single candidate can pass the whole curve.
+
+Python 3 standard library only.  Runs from directions/control:
+    python3 -B scripts/robust_joint.py --output results/robust-joint-20261215/metrics.json
+Writes metrics.json at --output and comparison.csv in the same directory.
+
+### `mul(a, b)`
+
+Complex 2x2 matrix product a @ b.
+
+### `propagate_delta(parameters, delta)`
+
+Exact equal-segment propagation at dimensionless detuning delta.
+
+### `propagate(parameters, mhz)`
+
+Propagation at a physical frequency in MHz (identical to robust_lower.propagate).
+
+### `coefficients(parameters, mhz)`
+
+(c0, cz) from U = c0 I - i(cx sx + cy sy + cz sz).
+
+### `maximum_transfer(u)`
+
+Max 0->1 transfer of U Z(beta) U over beta.
+
+### `transfer_from_components(c0, cz)`
+
+
+
+### `inferred_interval(c0, cz, tolerance)`
+
+Pulse-independent P interval from the upper stroke box c0,cz +/- tolerance.
+
+### `training_loss(parameters)`
+
+Mean L = cz^2+(c0-1/sqrt2)^2 over the 65-point uniform grid on [-0.8,1.1].
+
+### `read_upper(path)`
+
+
+
+### `read_lower(path)`
+
+
+
+### `read_figure16(path)`
+
+Archived per-point computed c0/cz for the three selected seeds (verification).
+
+### `load_searches(composite)`
+
+
+
+### `_tiny_summary(seed, counts, abs_err, upper_readable)`
+
+
+
+### `calculate(output, composite=DEFAULT_COMPOSITE, upper=DEFAULT_UPPER, lower=DEFAULT_LOWER, figure16=DEFAULT_FIG16)`
+
+
+
+### `_write_output(output, points, metrics)`
+
+
+
+### `main()`
+
+
+
+## [robust_lower.py](scripts/robust_lower.py)
+
+Fig.16 lower solid composite curves; Python 3.11 standard library.
+
+### `mul(a, b)`
+
+
+
+### `propagate(parameters, mhz)`
+
+
+
+### `maximum_transfer(u)`
+
+
+
+### `read_reference(path)`
+
+
+
+### `inferred(c0, cz, tolerance)`
+
+
+
+### `calculate(output, reference=DEFAULT_REFERENCE)`
+
+
+
+### `main()`
+
+
+
+## [robust_ramsey.py](scripts/robust_ramsey.py)
+
+Fig16 fixed 0.995 Ramsey comparison, standard library only.
+
+### `read_npy(data, shape)`
+
+
+
+### `transfer(t)`
+
+
+
+### `inferred(c0, cz, tol=TOL)`
+
+
+
+### `zero_region(x, y)`
+
+
+
+### `zero_region.cross(a, b)`
+
+
+
+### `calculate(output)`
+
+
+
+### `main()`
+
+
+
+## [robust_response.py](scripts/robust_response.py)
+
+Dense two-level re-evaluation of the local composite-pulse search.
+
+Paper: "Neural-network-based design and implementation of fast and robust quantum
+gates" (Phys. Rev. Applied 26, 034070 (2026), DOI 10.1103/4zzl-qbsf).
+Appendix E3 describes a 3--5 segment composite-pulse search using the same
+training loss as the neural pulse; the final pulses, amplitude/phase bounds and
+search budget are *not* published, so the existing local search
+(scripts/robust_composite.py and results/robust-composite-20261102/) is a local
+bounded configuration, not a reproduction of Fig. 16.
+
+This script performs a LOCAL, cross-scheme diagnostic using the Python
+standard library for propagation and NumPy to read archived neural coefficients:
+  * reads the nine saved searches (search-n<L>-seed<S>.json, real amplitudes
+    followed by phases) and re-builds the exact equal-segment two-level
+    propagator U = c0*I - i(cx*sx + cy*sy + cz*sz) from those saved parameters;
+  * re-checks the training loss  L = cz^2 + (c0-1/sqrt(2))^2  on the original
+    65-point uniform grid on [-0.8, 1.1] and the per-length selection rule;
+  * evaluates c0, cz, the best-xy process fidelity and the dual-pulse maximum
+    0->1 transfer  Pmax = 4*(cx^2+cy^2)*(c0^2+cz^2)  on a dense detuning grid
+    delta in [-3, 3] for the best 3/4/5-segment pulses and the rectangular
+    analytic reference;
+  * splits the Pmax>threshold connected regions from isolated discrete points
+    and tabulates them against the paper's Fig. 4 body-text intervals
+    (neural pulse [-16.5, 22] MHz, 20 ns DRAG [-13.5, 5] MHz),
+    explicitly reporting which local scheme would cover those intervals.
+
+paper_reproduced is deliberately false: the composite searches use local bounds,
+solver and budget, and neither the three-level refinement nor the DRAG
+calibration is part of this file.
+
+Run from directions/control:
+    python3 scripts/robust_response.py --output results/robust-response-20261215/metrics.json
+Outputs metrics.json at --output and comparison.csv in the same directory.
+
+### `quaternion_product(b, a)`
+
+Quaternion of U_b @ U_a, coefficient order (c0, cx, cy, cz).
+
+### `segment_quaternion(amplitude, phase, delta, dt)`
+
+Exactly propagated quaternion of one constant rectangular segment.
+
+Rotating-frame Hamiltonian H_rot = (A cos(p) sx + A sin(p) sy - delta sz)/2,
+duration dt.  Returns (c0, cx, cy, cz).
+
+### `coefficients(parameters, delta, n=None)`
+
+Exact equal-segment propagation for one detuning value delta.
+
+parameters: 2*n floats (n amplitudes followed by n phases).  The two
+laboratory-frame Rz(delta*pi/2) rotations are included as in the paper.
+Returns (c0, cx, cy, cz) = quaternion of U = c0 I - i(cx sx + cy sy + cz sz).
+
+### `linspace(start, stop, num)`
+
+Deterministic equivalent of numpy.linspace (pure Python).
+
+### `training_grid(train_points=65, train_min=-0.8, train_max=1.1)`
+
+
+
+### `point_loss(c)`
+
+
+
+### `objective(parameters, delta_list)`
+
+Mean training loss over a detuning list (the composite search objective).
+
+### `quantities(c0, cx, cy, cz)`
+
+
+
+### `evaluate_scheme(parameters, delta_list)`
+
+Return per-point (c0, cx, cy, cz) and the derived quantities.
+
+### `threshold_regions(values, delta_list, threshold, delta_per_mhz)`
+
+Split indices with value>threshold into connected runs (len>=2) and
+isolated discrete points (len==1).
+
+### `mhz_to_delta(mhz_list, delta_per_mhz)`
+
+
+
+### `widest_region(continuous)`
+
+
+
+### `covers_interval(continuous, mhz_start, mhz_end)`
+
+True if any connected region contains the whole [start, end] interval.
+
+### `rectangular_analytic_test(delta_list)`
+
+Exact single-segment rectangle (amplitude 0.25, phase 0).
+
+### `save_json_atomic(path, data)`
+
+
+
+### `parse_search_files(composite_dir, lengths, seeds)`
+
+Read search-n<L>-seed<S>.json for the requested lengths/seeds.
+
+### `write_comparison_csv(path, verification_rows, curve_points, summary_rows, paper_rows, analytic_rows)`
+
+Human-readable summary + dense curve table in one CSV.
+
+### `build_parser()`
+
+
+
+### `parse_interval(text)`
+
+
+
+### `main(argv=None)`
+
+
+
+## [robust_response_reference.py](scripts/robust_response_reference.py)
+
+Read the eight solid pulse traces in PRApplied 26, 034070, Fig. 16 (top).
+
+### `segments(path)`
+
+
+
+### `ordinate(pts, x)`
+
+Invert a monotone segment in x. Bezier control points are not data.
+
+### `ordinate.cubic(t, axis)`
+
+
+
+### `extract(svg)`
+
+
+
+### `compare(reference, schemes, selected, propagate, output)`
+
+
+
+### `main()`
+
+
+
+## [robust_waveforms.py](scripts/robust_waveforms.py)
+
+Replay digitized gateset controls without fitting them to measured outputs.
+
+### `controls(source, n)`
+
+
+
+### `controls.read(k, v)`
+
+
+
+### `propagate(pulses, delta=DELTA)`
+
+Left multiply the first SU(2) column by each exact midpoint propagator.
+
+### `observables(q)`
+
+
+
+### `run(source, dest)`
+
+
+
+## [robust_waveforms_inputs.py](scripts/robust_waveforms_inputs.py)
+
+Extract numeric traces from the APS version, p.8. Poppler 26.06.0 and NumPy.
+
+### `points(path)`
+
+
+
+### `points.pair()`
+
+
+
+### `cross(v, x)`
+
+
+
+### `extract(pdf, source, dest)`
+
+
+
+## [robust_waveforms_plot.py](scripts/robust_waveforms_plot.py)
+
+Compare the simulated gates with the independent digitized traces.
+
+### `plot(folder)`
 
 
 
@@ -2767,6 +8809,58 @@ IU/TU 共用动力学、24 维观测、终端奖励和布居惩罚，仅动作�
 
 叠加态不改变控制序列，奖励和占据惩罚始终只使用四个计算基输入。
 
+## [rydberg_cutoff.py](scripts/rydberg_cutoff.py)
+
+Offline full Lindblad replay; local extensions, not original IU training.
+
+### `number(x)`
+
+
+
+### `unique_object(pairs)`
+
+
+
+### `load_json(path)`
+
+
+
+### `load_json.reject(x)`
+
+
+
+### `score(row)`
+
+
+
+### `validate_reference(reference)`
+
+
+
+### `validate_pulses(pulses, params)`
+
+
+
+### `summarize(name, result, history, archived, dt)`
+
+
+
+### `simulate(job)`
+
+
+
+### `digest(path)`
+
+
+
+### `write_outputs(output, payload)`
+
+
+
+### `main(argv=None)`
+
+
+
 ## [rydberg_fidelity_guard.py](scripts/rydberg_fidelity_guard.py)
 
 给现有 TRPO 增加确定性门效果接受条件，不重写策略梯度或价值学习。
@@ -2793,6 +8887,477 @@ IU/TU 共用动力学、24 维观测、终端奖励和布居惩罚，仅动作�
 ### `FidelityGuardTRPO.train(self)`
 
 候选更新仅一次，无额外重试；critic 保留本批训练，下一批来自接受的策略。
+
+## [simulate_fujii_esn.py](scripts/simulate_fujii_esn.py)
+
+Paired ESNs for Fujii & Nakajima Fig. 14. One restartable job per size and draw.
+
+### `inputs(index)`
+
+
+
+### `network(size, index)`
+
+
+
+### `evolve(w, win, bits, radii=RADII, discard=1000)`
+
+
+
+### `scores(x, labels, split=SPLIT)`
+
+
+
+### `draw(job)`
+
+
+
+### `simulate(out, workers)`
+
+
+
+## [snap_matched.py](scripts/snap_matched.py)
+
+Pair archived KD predictions with a matched physically fine-tuned SNAP MLP.
+
+### `check_angles(x, y)`
+
+
+
+### `refit(dest)`
+
+
+
+### `refit.split(i)`
+
+
+
+### `compare(data, output)`
+
+
+
+## [snap_table.py](scripts/snap_table.py)
+
+Local equal-parameter SNAP Table 1 comparison; never an original-model reproduction.
+
+### `parameter_count(a, b)`
+
+
+
+### `candidates(total)`
+
+
+
+### `widths(total)`
+
+
+
+### `finite(value)`
+
+
+
+### `summarize(rows)`
+
+
+
+### `dump(path, obj)`
+
+
+
+### `write_csv(path, fields, rows)`
+
+
+
+### `compare(predictions, output, archive)`
+
+
+
+### `traced_train(train, *args)`
+
+Observe the existing trainer at its epoch comparison without replacing it.
+
+### `traced_train.trace(frame, event, arg)`
+
+
+
+### `refit(data, dest)`
+
+
+
+### `refit.split(i)`
+
+
+
+### `main()`
+
+
+
+## [takeno_frequency.py](scripts/takeno_frequency.py)
+
+Offline Figure 3 frequency diagnostic; Python 3.9 standard library only.
+
+### `load_points()`
+
+
+
+### `spectrum(r, k, noise)`
+
+
+
+### `roots(a, b, c)`
+
+All real roots, including linear and repeated-root cases.
+
+### `point_intervals(r, noise)`
+
+Invert both band edges in z=(2kf/gamma)^2; retain every component.
+
+### `intersect(left, right)`
+
+
+
+### `comparisons(points, k, noise, condition)`
+
+
+
+### `summarize(rows)`
+
+
+
+### `solve(points, noise)`
+
+
+
+### `run()`
+
+
+
+### `main()`
+
+
+
+## [takeno_gain.py](scripts/takeno_gain.py)
+
+Joint x,L inversion of Takeno Figure 3, standard library only.
+
+### `enclosure(x0, x1, l0, l1, k)`
+
+Outward padded natural interval enclosure of the linear mixed spectra.
+
+All denominators positive (k>0). Amplitudes, denominators and phase
+coefficients are bounded separately; dependency only enlarges the box.
+
+### `bands(paper)`
+
+
+
+### `possible(box, k, limits)`
+
+
+
+### `endpoint(paper, k, upper, maximize=False, xtol=XTOL, budget=BUDGET)`
+
+Global branch/bound; return outer/inner x bounds and feasible witness.
+
+A heap retains every unexcluded box that can improve the feasible bound.
+No grid or local optimizer is used to establish an outer bound.
+
+### `endpoint.push(box)`
+
+
+
+### `project(paper, k, upper)`
+
+
+
+### `project.gain(x)`
+
+
+
+### `threshold(projection, power)`
+
+
+
+### `run()`
+
+
+
+### `main()`
+
+
+
+## [takeno_joint.py](scripts/takeno_joint.py)
+
+Takeno Fig.3 joint frequency-interval squares and power-offset diagnostic; stdlib only.
+
+### `common_k()`
+
+
+
+### `enc_k(x0, x1, t0, t1, k0, k1)`
+
+
+
+### `split(b, sp)`
+
+
+
+### `sum_empty(paper, kr, x0, x1, budget=BUDGET)`
+
+
+
+### `q_witness(x, t, k, paper)`
+
+
+
+### `nominal_witness(paper, power, kr)`
+
+
+
+### `corner_power_offset(paper, power, kr)`
+
+
+
+### `corner_power_offset.vals(x)`
+
+
+
+### `corner_power_offset.bis(fun, target, high)`
+
+
+
+### `run()`
+
+
+
+### `main()`
+
+
+
+## [takeno_opo.py](scripts/takeno_opo.py)
+
+Takeno et al. quant-ph/0702139v1: phase mixing and optimum OPO pump.
+
+### `extract(folder)`
+
+
+
+### `extract.add(name, line, x, y)`
+
+
+
+### `efficiency(loss)`
+
+
+
+### `fitted_loss(x)`
+
+
+
+### `frequency(loss, angular)`
+
+
+
+### `db(value)`
+
+
+
+### `spectrum(x, theta, loss, angular=False, noise=CIRCUIT)`
+
+Squeezed, antisqueezed in dB, theta in degrees.
+
+### `optimal_x(theta, loss, angular=False)`
+
+At fixed loss, the minimum is at D_anti/D_squeezed = tan(|theta|) or x=1.
+
+### `ridge(theta, angular)`
+
+
+
+### `pump_optimum(theta, angular)`
+
+
+
+### `pump_optimum.objective(x)`
+
+
+
+### `offline()`
+
+
+
+### `compare(vertices)`
+
+
+
+### `details()`
+
+
+
+### `diagnostics(rows)`
+
+
+
+### `intersection(*ranges)`
+
+
+
+### `figure3_angles(points)`
+
+Invert both noise bands in sin²(theta) at the original pump coordinates.
+
+### `lossless_diagnostic(limit, rows)`
+
+Post-hoc alternatives only. Keep the printed-angle calculation unchanged.
+
+### `plot(rows, path)`
+
+
+
+### `main()`
+
+
+
+## [takeno_phase.py](scripts/takeno_phase.py)
+
+Takeno Fig.3 nine squares with free common phase mixing; stdlib only.
+
+### `bands(paper)`
+
+
+
+### `unmixed(x, t, k)`
+
+Unmixed linear variances (s,a), denominators strictly positive.
+
+### `mixed_db(x, t, k, q)`
+
+
+
+### `enc(x0, x1, t0, t1, k)`
+
+Outward natural interval enclosure of s and a on a positive box.
+
+### `children(box, xspan)`
+
+
+
+### `sum_empty(paper, k, x0, x1)`
+
+Branch-and-bound proof using only the Q-invariant sum s+a.
+
+### `feasible(paper, k, x0, x1, xspan)`
+
+Certified outer exclusion or exact witness over x,t with free Q.
+
+### `run()`
+
+
+
+### `main()`
+
+
+
+## [takeno_squares.py](scripts/takeno_squares.py)
+
+Offline Takeno Figure 3 squares; Python standard library only.
+
+### `add(a, b)`
+
+
+
+### `mul(a, b)`
+
+
+
+### `scale(a, s)`
+
+
+
+### `value(a, x)`
+
+
+
+### `roots(a, lo, hi)`
+
+All roots on a compact domain, isolated by derivative critical points.
+
+### `spectrum(x, loss, k)`
+
+
+
+### `intersect(a, b)`
+
+
+
+### `merge(parts)`
+
+
+
+### `allowed(x, loss, k, paper, variable='loss', upper=1.0)`
+
+Invert both branches through rational polynomial band boundaries.
+
+### `gain_diagnostic(x, loss, k, paper, power)`
+
+
+
+### `run()`
+
+
+
+### `main()`
+
+
+
+## [takeno_threshold.py](scripts/takeno_threshold.py)
+
+Takeno Fig.3: gain constraints and three fixed threshold estimators.
+
+### `estimate(xs)`
+
+
+
+### `estimate.score(z)`
+
+
+
+### `certify(xs, threshold, budget=100000)`
+
+Prove one global minimum in z=1/sqrt(t), 0<z<1/sqrt(150).
+
+Outside individual zero crossings every score term has the same sign.
+Inside: interval score excludes zeros, or positive interval curvature
+makes the score strictly increasing. The retained intervals must form
+one connected region containing the reported stationary point.
+
+### `select(bounds)`
+
+
+
+### `select.candidate(v)`
+
+
+
+### `loss_fit(points, xs, use_gain)`
+
+OLS normal equations with box constraints on nine intracavity losses.
+
+### `loss_fit.extreme(reverse)`
+
+
+
+### `loss_diagnostic(points)`
+
+
+
+### `run()`
+
+
+
+### `main()`
+
+
 
 ## [test_compare_measurement_fixed.py](scripts/test_compare_measurement_fixed.py)
 
@@ -3035,6 +9600,1456 @@ Independent matrix ODE check of rotating-frame endpoints and IQ gradients.
 
 
 ### `test_iq_gradient_including_zero_drive()`
+
+
+
+## [w_asymmetric.py](scripts/w_asymmetric.py)
+
+Fig.12 1+3 bounds and explicit 16-amplitude feasible states (stdlib).
+
+### `cap(t, a)`
+
+Concave nondecreasing envelope, including either singleton mass root.
+
+### `lower(R, matrix)`
+
+
+
+### `candidate(R, cut, target, matrix)`
+
+Singleton small root; triple parallel to the actual target row.
+
+### `run(outdir)`
+
+
+
+## [w_direction.py](scripts/w_direction.py)
+
+Fig12 fully separable mixed-state directional bounds; Python standard library.
+
+### `direction(face, x, y)`
+
+
+
+### `support_data(m, u)`
+
+
+
+### `joint_support(m, R, u)`
+
+
+
+### `global_bound(m, R, budget=BUDGET, gap=GAP)`
+
+Cover all directions, with conservative bounds on each parameter box.
+
+Normalization of (±1,x,y) is 1-Lipschitz. B restricted to the
+centered subspace has norm .1; centered columns have norm d.
+For fixed T, h_b(T) is increasing in b up to its plateau.
+
+### `global_bound.add(face, x, y, h)`
+
+
+
+### `construct(m, R, w, row)`
+
+Product odds s*w; vacuum dilution fixes q, r/q fixes R.
+
+### `feasible(m, R)`
+
+
+
+### `classify(lower, upper, paper)`
+
+
+
+### `run(output)`
+
+
+
+## [w_dual.py](scripts/w_dual.py)
+
+Fig12: vacuum plus two product states; standard library, archived lower bounds.
+
+### `target_r(R)`
+
+
+
+### `sector(log_odds, phases, m)`
+
+
+
+### `evaluate(x, m, R)`
+
+Solve lambda1*q1+lambda2*q2=q and the analogous r equation.
+
+### `amplitude_check(candidate, m)`
+
+Independent full tensor product, sector classification, output summation.
+
+### `improve(x, m, R, sweeps=SWEEPS, phases=False)`
+
+
+
+### `search(m, R)`
+
+
+
+### `pure_edge(m, R)`
+
+Exact q,r surface: sum odds=q/p and product(1+odds)=1/p.
+
+### `pure_edge.candidate(c, d, row)`
+
+
+
+### `run(output)`
+
+
+
+## [w_envelope.py](scripts/w_envelope.py)
+
+Fig12: fully separable mixture lower bound retaining triple excitations.
+
+### `triple(t)`
+
+Convex minorant of e3**(1/3), as a function of sqrt(e2).
+
+### `sector(R, q=0.1)`
+
+
+
+### `cost(t, p, q)`
+
+
+
+### `effective_t(R, steps=80)`
+
+
+
+### `lower(R, steps=80)`
+
+
+
+### `run(output)`
+
+
+
+## [w_hull.py](scripts/w_hull.py)
+
+Directional quadratic hull supports for Fig12; Python standard library.
+
+### `eigen_upper(a, vector=False)`
+
+Jacobi similarities, then Gershgorin: no eigenvector optimality needed.
+
+### `support(m, u, k)`
+
+For all real unit a: u.(Ma)^2 <= b+k*sqrt(e2(a^2)).
+
+### `cover(m, t, scalar_cap, budget=BUDGET)`
+
+
+
+### `cover.add(face, x, y, h)`
+
+
+
+### `run(output)`
+
+
+
+## [w_loss_bounds.py](scripts/w_loss_bounds.py)
+
+Standard-library feasible ket bounds for Lougovski Figs. 11 and 12.
+
+### `dot(a, b)`
+
+
+
+### `mm(a, b)`
+
+
+
+### `network(fig, stage, arm, mode)`
+
+
+
+### `observe(a, m, mode)`
+
+
+
+### `scale(w)`
+
+
+
+### `products(R, count)`
+
+
+
+### `ket(z, blocks)`
+
+
+
+### `describe(z, blocks, m, mode, R)`
+
+
+
+### `block_search(R, size, m, mode, steps)`
+
+
+
+### `solve(row, candidates, steps)`
+
+
+
+### `run(output, samples=160, steps=100)`
+
+
+
+## [w_mixture.py](scripts/w_mixture.py)
+
+Fully separable mixtures, Lougovski 0903.0851v1 Figs 11/12.
+
+Offline extension of w_separable/w_output/w_loss_bounds; no optimisation.
+Proof (not inferred from tests):
+For a product component, q_j^2 e2(w_j)<=p_j r_j, including zero
+vacuum amplitudes by continuity. For the normalized real Hadamard H,
+||F_j-1/4||^2<=2 e2. With alpha_j=lambda_j q_j/q, triangle and
+Cauchy-Schwarz give ||F-1/4||<=sqrt(2pr)/q, hence
+Delta>=3/4-2pr/q^2=3(1-R)/4 for arbitrary fully separable mixtures.
+q_j=0 components contribute zero to the single-excitation block.
+
+For any real orthogonal 4x4 M, let D columns be M_ij^2-1/4,
+d=max_j ||D_j||, and V_ab,i=M_ia M_ib (a<b). Write
+F-1/4=D w+2 V Re(a_a conjugate(a_b)). The real Gram G=V^T V
+has spectral norm <=g=max row sum |G_ab|, so
+||F-1/4||<=d+2 sqrt(g e2). The SAME conditional triangle argument
+gives Delta>=3/4-(d+2 sqrt(g pr)/q)^2 for mixtures.
+This separate proof applies to Fig12; no Hadamard assumption there.
+Bounds require output eq30 row normalization and orthogonality.
+Binary64 guard is conservative, not directed-rounding certification.
+Existing local W_SEPARABLE_COMPARISON contains only the weaker mixed
+sqrt(R) bound. Archived author-code search found none; no new web search.
+Original values use the archived digitization of pp. 9-10.
+
+### `constants(m)`
+
+
+
+### `norm_bound(m, R)`
+
+
+
+### `product(local)`
+
+
+
+### `observe(components, m)`
+
+
+
+### `simulate(count=1000, seed=SEED)`
+
+
+
+### `grid_checks()`
+
+Match q and R by fixing r_j/q_j for each component, then adding vacuum.
+
+### `run(output, count=1000, source=None)`
+
+
+
+## [w_orthogonal.py](scripts/w_orthogonal.py)
+
+Lougovski Fig12: analytic lower bound for fully separable mixtures.
+Only output-stage loss with eq30 row normalization. Standard library only.
+The derivation and fixed budget are in W_ORTHOGONAL_COMPARISON.md.
+
+### `support(t, b)`
+
+Nondecreasing concave envelope, including the plateau.
+
+### `lower(R, s=S)`
+
+
+
+### `geometry(m)`
+
+
+
+### `direct(components, m)`
+
+Independent sector sums and output amplitudes; no lower-bound formula.
+
+### `diagnostics(m)`
+
+
+
+### `run(outdir)`
+
+
+
+## [w_output.py](scripts/w_output.py)
+
+Global lower bounds for Lougovski Figs. 11/12 output-stage eq30 points.
+
+The output-stage per-projection (eq30) matrix is orthogonal and arm
+independent: the single-arm amplitude loss rescales every row of the lossless
+interferometer by a positive scalar that cancels when the row is normalised.
+For 2+2 and 1+3 block-product pure states with q = 0.1 the single-excitation
+weight u on the left block satisfies u(1-u) <= 3R/8, i.e. u in [0, v] or
+[1-v, 1] with v = (1-sqrt(1-1.5R))/2.  For each row of the orthogonal matrix
+the per-row squared norm on the left block is w_i, and Cauchy-Schwarz gives
+F_i <= (sqrt(u w_i) + sqrt((1-u)(1-w_i)))^2.  Orthogonality gives sum F = 1,
+so sum F^2 is bounded by the square sum obtained by saturating the row with
+the largest cap x (x >= 1/2, otherwise fill several bins with x).  The lower
+bound for the class is the minimum over partitions and the two roots.
+
+For mixtures, bound each row by a concave envelope in sqrt(u*(1-u))
+and condition the mixture weights on single excitation. The bound is
+attained on both 2+2 curves by an explicit block product.
+
+Only Python 3 standard library.  Writes a concise metrics.json and a
+rectangular LF comparison.csv into the directory of --output.
+
+### `root(R)`
+
+Small root v of u(1-u)=3R/8; feasible u in [0,v] u [1-v,1] (R<=2/3).
+
+### `row_weights(m, left)`
+
+
+
+### `caps_at(weights, u)`
+
+
+
+### `xonly_sq(x)`
+
+max sum F^2 over F>=0, sum F = 1, each F_i <= x (fill largest bins).
+
+### `max_sq_vertices(caps)`
+
+Exact max sum F_i^2 over F>=0, sum F = 1, F_i <= caps[i].
+
+The feasible polytope is the intersection of the box [0, caps] and the
+simplex sum F = 1.  Sum F^2 is convex, so the maximum is attained at a
+vertex: a subset of coordinates saturate their cap and at most one
+coordinate is left free with the remainder.
+
+### `partition_lb(m, left, u)`
+
+
+
+### `parts_for(cut)`
+
+
+
+### `class_lb(m, cut, R)`
+
+Lower bound over all partitions and both roots, plus monotonicity flag.
+
+A valid global class bound only needs feasible u inside [0,v] u [1-v,1]
+and every row cap monotone there; the monotonicity prerequisites are
+v <= min w_i and max w_i <= 1-v for the row weights w_i of each partition.
+
+### `mixture_bound(m, cut, R)`
+
+Bound for mixtures across partitions. Separable states also obey 2+2.
+
+### `saturating_state(fig, R, m)`
+
+Reconstruct a normalized product ket and evaluate it without the bound.
+
+### `output_matrix(fig, arm)`
+
+Output-stage eq30 matrix; positive arm scalars cancel under row norm.
+
+### `orthogonality_error(m)`
+
+max |dot(row_i,row_j) - delta_ij|; orthogonal real rows => unitary.
+
+### `_key(r)`
+
+
+
+### `run(output)`
+
+
+
+## [w_paths.py](scripts/w_paths.py)
+
+Single matrix-element attenuation: feasible witnesses, never minima.
+
+### `network(fig, output, input_, mode)`
+
+
+
+### `physical(fig, output, input_)`
+
+
+
+### `solve(row, output, input_, mode, candidates)`
+
+
+
+### `source_rows()`
+
+
+
+### `run(output)`
+
+
+
+## [w_scatter_biseparable.py](scripts/w_scatter_biseparable.py)
+
+Finite local scatter for 0903.0851v1 §III, Eqs. (17),(18),(21).
+
+Run: python3 -B /path/to/scripts/w_scatter_biseparable.py
+Stdlib only; JSON stdout; no files written. This is not the authors' sampling
+distribution (distribution, seed and sample count were not published).
+
+### `direction(rng, n)`
+
+Complex Haar direction inside one block's single-excitation sector.
+
+### `tensor(a, b, modes)`
+
+Full 16-dimensional product, blocks ordered as vacuum then singles.
+
+Each block has at most one excitation; the tensor has up to two.
+Bit i denotes excitation in mode i. No cross-block coherence is dropped.
+
+### `observe(state)`
+
+
+
+### `delta(projections, q)`
+
+
+
+### `pure(rng, q, cut)`
+
+
+
+### `mix(left, right, weight)`
+
+Mix density operators via unconditional probabilities, then condition.
+
+### `mixed(rng, q, cut)`
+
+
+
+### `applicable_interval(q)`
+
+
+
+### `interpolate(rows, r)`
+
+
+
+### `paper_rows()`
+
+
+
+### `span(values)`
+
+
+
+### `summarize(samples, q, cut, readings)`
+
+
+
+### `run(count=1000, seed=SEED)`
+
+
+
+## [w_scatter_product.py](scripts/w_scatter_product.py)
+
+Random pure/mixed scatter for Lougovski et al., arXiv:0903.0851v1 (Figs 3-8).
+
+Independent, stdlib-only, fixed-seed reproduction of the random scatter clouds
+the paper reports for fully separable (Fig 3), 2+2 (Fig 4) and 1+3 (Figs 5-8)
+four-mode models at fixed single-excitation probability q.  The published
+extremal families and their fixed-q lower convex hull are reused read-only from
+w_state_verification (the sibling script in this directory).
+
+Conventions (paper Eqs 11, 13, 15, 16 and the reported extremal families):
+
+  * Fully separable state:  prod_i (|0> + eps_i |1>)/sqrt(1+|eps_i|^2), with
+        p = 1/prod(1+|eps_i|^2),  q = p*sum|eps_i|^2,   r = 1-p-q.    (Eqs 15/16)
+    At a fixed target q, complex eps_i are drawn and a single scale lambda solves
+    q(lambda) = target on the small (near-vacuum) branch.  The single-photon
+    amplitudes are a_i = eps_i*sqrt(p/q).
+
+  * 2+2 / 1+3 states use two excitation blocks.  With gA,gB in [0,1]:
+        q = gA + gB - 2 gA gB,  r = gA gB,  p = (1-gA)(1-gB).
+    2+2 draws a random two-mode partition and two random 2-dim intra-group
+    superpositions; 1+3 draws a random singleton mode and a random 3-dim
+    superposition over the remaining triple.
+
+  * Mixtures are binary (two-component) mixtures of pure states with different
+    component q_i.  Weights solve  w1 q1 + w2 q2 = q_fig.  The mixed W-projection
+    probabilities are the q_i weighted convex combination (Eq 13),
+        F_i = (w1 q1 F1_i + w2 q2 F2_i) / q_fig,
+    and  Delta = 1 - sum_i F_i^2.  A naive weighted average of the component
+    variances is NOT used (it drops the convexity gap of Eq 13).
+
+  * Beyond random mixing, boundary (extremal-family) pure states at different
+    q_i are mixed so that the total q equals q_fig, searching for mixtures below
+    the fixed-q pure boundary ('below_pure_boundary').  All constructions and
+    deviations are reported separately.
+
+Sampling is a local finite draw:  the authors did not publish their sampling
+distribution, seed, or sample count, so these numbers are a documented local
+check, not a claim to reproduce the exact clouds.  Script prints one JSON
+document to stdout and writes no files.
+
+Usage:
+    python3 w_scatter_product.py                -> full JSON
+    python3 w_scatter_product.py --quiet        -> JSON without representative scatter
+    python3 w_scatter_product.py --seed N       -> override seed
+
+### `gauss_pair(rng)`
+
+Two independent standard normal draws (Box-Muller, random refs only).
+
+### `rand_complex(rng)`
+
+
+
+### `rand_unit_complex(rng, n)`
+
+
+
+### `F_of(a)`
+
+W-projection probabilities F_i = |<W_i|a>|^2 for a single-photon vector a.
+
+### `delta_of(a)`
+
+
+
+### `r_max_for(q, cut)`
+
+Largest r (multi-excitation probability) reachable by a pure state of the
+model at fixed q on the near-vacuum (small excitation-) branch.
+
+### `_logq(l, s, S)`
+
+
+
+### `_find_peak(s, S)`
+
+
+
+### `_q(l, s, S)`
+
+
+
+### `_bisect_small(q_t, s, S, lpeak)`
+
+
+
+### `_bisect_large(q_t, s, S, lpeak, l_hi)`
+
+
+
+### `_solve_separable_lambda(q_t, s)`
+
+Return (small_branch_lambda, large_branch_lambda_or_None, qpeak).
+
+### `_state_from_lambda(lam, q_t, z, s)`
+
+
+
+### `sample_pure_at_q(rng, q_t, cut)`
+
+Random pure state of the model at fixed q_t.
+
+Returns (state_on_figure_branch, large_branch_diagnostic_or_None).
+figure branch keeps r within [0, r_max(q_t,cut)] (local family range, not the digitized interval).
+
+### `mix_pair(A, B, q_fig)`
+
+Binary mixture of two component states with different q so total=q_fig.
+
+Returns a dictionary with the q_i-weighted projection probabilities; or None
+if the two q values do not straddle q_fig.
+
+### `boundary_separable_amplitudes(q, r)`
+
+
+
+### `boundary_separable_amplitudes.f(b)`
+
+
+
+### `boundary_separable_amplitudes.root(lo, hi)`
+
+
+
+### `boundary_block_amplitudes(q, r, cut)`
+
+
+
+### `boundary_catalog(cut, q_fig)`
+
+
+
+### `_interp(x, pts)`
+
+
+
+### `boundary_mixing_search(q_fig, cut)`
+
+
+
+### `_summary_stats(rows)`
+
+
+
+### `sample_figure(rng, fig)`
+
+
+
+### `main()`
+
+
+
+## [w_separable.py](scripts/w_separable.py)
+
+Offline pure-state refinements, Lougovski arXiv:0903.0851v1 eq30.
+
+Fixed output loss, q=.1, tolerance=.02, no training or new digitisation.
+Reuse W_OUTPUT_COMPARISON.md, W_LOSS_BOUNDS_COMPARISON.md and w_output.py.
+Author code was not found in the archived search; see the W output comparison for sources.
+
+Fully separable pure ket: z_i are excitation/vacuum ratios, s=sum|z_i|^2,
+w_i=|z_i|^2/s. Then pr/q^2=e2(w)+s*e3(w)+s^2*e4(w)>=e2(w).
+For Fig11's real normalized Hadamard matrix, expanding fourth powers gives
+sum|Ha|^4 <= 1/4+e2(w)+6 sqrt(prod w), also for complex a by the triangle
+inequality. AM-GM on complementary pair products gives 6 sqrt(prod w)<=e2.
+Thus Delta>=3/4-3R/4 for pure products. Vacuum-zero cases follow by limits.
+For mixtures use e2<=3/8, so Delta_j>=3/4-sqrt(3/2)*sqrt(e2_j).
+Conditional weights alpha_j=lambda_j*q_j/q obey
+E_alpha sqrt(e2_j)<=sum lambda_j sqrt(p_j*r_j)/q<=sqrt(pr)/q.
+Concavity of Delta in the output probabilities then gives the distinct
+mixed bound Delta>=3/4*(1-sqrt(R)). Fig12 is not Hadamard.
+
+For a pure 1+3 block product the singleton single-excitation mass u obeys
+u(1-u)<=3R/8. With v=(1-sqrt(1-1.5R))/2, u<=v or u>=1-v.
+In output coordinates F_i=|y_i|^2, singleton amplitude has magnitude between
+max(0,2 max b_i-sum b_i) and sum b_i, b_i=|M_ij|sqrt(F_i).
+Use both necessary triangle constraints on every singleton j. A box covering
+the output probability simplex is discarded only if both branches fail.
+Collision purity is convex, hence its maximum over a box/simplex is at a
+vertex. Branch the box with largest purity bound; stopping at any budget
+retains an upper bound over ALL unsearched boxes, not a local optimum.
+Binary64 with conservative guard, not a formal directed-rounding proof.
+1+3 mixtures retain the archived separate bound; no new upper search.
+
+### `simplex_box(lo, hi)`
+
+
+
+### `purity_cap(lo, hi)`
+
+Three coordinates at endpoints; fourth determined by sum F=1.
+
+### `triangle_possible(lo, hi, coeff, v)`
+
+
+
+### `triangle_bound(m, R, nodes=20000)`
+
+
+
+### `triangle_bound.push(lo, hi, j)`
+
+
+
+### `separable_pure_bound(fig, R)`
+
+
+
+### `separable_mixed_bound(fig, R)`
+
+
+
+### `run(output, nodes=20000)`
+
+
+
+## [w_singleton.py](scripts/w_singleton.py)
+
+Exact Fig. 11 output/eq30 1+3 minimum, including mixtures.
+
+For a normalized single-excitation vector, let u be its singleton mass.
+In the real Hadamard basis, the three within-triple column products are
+orthogonal, each of norm 1/2. Their interference vector has norm <=
+(1-u)/sqrt(3). The three cross-block products are likewise orthogonal,
+giving norm <= t=sqrt(u(1-u)). The two groups are NOT mutually
+orthogonal: combine them with the triangle inequality. Taking the larger
+root for 1-u gives H(t)=t+(1+sqrt(1-4t*t))/(2sqrt(3)), capped at sqrt(3)/2
+for t>=sqrt(3)/4. This envelope is concave and nondecreasing.
+
+A block product obeys q_j*t_j<=sqrt(p_j*r_j), even with higher excitations.
+Conditional mixture weights are lambda_j*q_j/q; q_j=0 contributes nothing.
+Triangle, Jensen and Cauchy give ||F-uniform||<=H(sqrt(3R/8)).
+Thus Delta>=3/4-H^2. A singleton small root and equal triple amplitudes
+aligned with any target row attain equality at the four requested R.
+
+Reuses w_output's network and archived paper readings/search record:
+W_OUTPUT_COMPARISON.md, W_SEPARABLE_COMPARISON.md, W_MIXTURE_COMPARISON.md,
+results/kimble-crosscheck-20261214/README.md (no author code found).
+No training or selection; all cuts, arms and target rows are checked.
+This is not a Fig. 12 bound or a directed-rounding proof.
+Run: python3 -B scripts/w_singleton.py --output /tmp/replay/metrics.json
+
+### `envelope(t)`
+
+
+
+### `minimum(R)`
+
+
+
+### `populations(R)`
+
+
+
+### `block_ket(singleton, x, triple)`
+
+Product (|0>+x|1>) times (|000>+sum triple_i|i>).
+
+### `attaining_ket(R, singleton, target, matrix)`
+
+
+
+### `observe(components, matrix)`
+
+Incoherent mixture, directly from all 16 computational amplitudes.
+
+### `check_network(matrix)`
+
+
+
+### `random_checks(per_point=128)`
+
+Targeted complex mixtures, different cuts, plus an explicit q_j=0 vacuum.
+
+Each active component has r_j/q_j=r_target/Q. Mixing then diluting
+with vacuum fixes q=Q and hence the target R, without sample rejection.
+A second ensemble uses arbitrary complex 1+3 block states, including
+triple double/triple excitations, at unrestricted R.
+
+### `run(output)`
+
+
+
+## [w_state_loss.py](scripts/w_state_loss.py)
+
+Lougovski et al., arXiv:0903.0851v1. Compare fixed loss sites across Figs. 11–12.
+
+### `matrix(fig, stage, arm, mode='click')`
+
+Four rows in detector order. Indices are zero-based before each stage.
+
+### `witness(paper)`
+
+An explicit product of two two-mode blocks, independent of the search.
+
+### `rows(path)`
+
+
+
+### `baseline()`
+
+Re-run all original comparisons in isolation and check the archived grid.
+
+### `scan(data)`
+
+
+
+### `summarize(data)`
+
+
+
+### `plot(data, path)`
+
+
+
+### `product13(q, r)`
+
+Eq. (21) on |0>, |1> per mode, retaining the two-excitation sector.
+
+### `observe13(rho)`
+
+Read the sectors and W projections directly from a 16 by 16 density matrix.
+
+### `branch_check(q, search, readings)`
+
+Distinguish the rising continuation of Eq. (22) from a mixed-state bound.
+
+### `scatter(out, base)`
+
+
+
+### `main()`
+
+
+
+## [w_state_verification.py](scripts/w_state_verification.py)
+
+Portable stdlib reproduction of Lougovski 0903.0851v1; JSON stdout.
+
+### `variance(a)`
+
+
+
+### `root(f, a, b)`
+
+
+
+### `value(q, r, cut)`
+
+
+
+### `curve(q, cut, n=160)`
+
+
+
+### `hull(points)`
+
+
+
+### `network(R=0.5, T=1)`
+
+
+
+### `detected(a, M)`
+
+
+
+### `tests()`
+
+
+
+### `main()`
+
+
+
+## [w_tangent.py](scripts/w_tangent.py)
+
+Fig12 scalar affine supports, conservative quadratic box bounds; stdlib.
+
+### `polynomial(m, axis)`
+
+H=|| (Mx)^2-S/4 ||^2, x_axis=1; sparse exact algebra.
+
+### `derivatives(poly)`
+
+
+
+### `derivatives.diff(p, j)`
+
+
+
+### `value(poly, x)`
+
+
+
+### `class Cover()`
+
+
+
+### `Cover.__init__(self, m, k)`
+
+
+
+### `Cover.bound(self, axis, c, r)`
+
+Upper bound of (||D||-k||P||)/S on a whole closed box.
+
+### `Cover.certify(self, budget=SPLITS, gap=GAP)`
+
+
+
+### `Cover.certify.add(axis, c, r)`
+
+
+
+### `classify(lo, hi, paper)`
+
+
+
+### `run(output)`
+
+
+
+## [zhang_calibration.py](scripts/zhang_calibration.py)
+
+Fig.19: common Fig.10 y-calibration factor; exact (q,c) LP + analytic t bound.
+
+### `points()`
+
+
+
+### `ncoeff(p, bc)`
+
+N(t,c)=alpha0+alpha2*t^2+c*(beta0+beta1*t+beta2*t^2).
+
+### `eval_n(co, c, t)`
+
+
+
+### `one_constraints(ps, bc)`
+
+a*q+b*c+d >= 0 for c band, 0<=q<=QMAX and all 12 fidelity bands.
+
+### `solve_halfplanes(ineq)`
+
+Eliminate q then c from linear half-planes; no grid or sampling.
+
+### `witness(ps, c, q, t, bob)`
+
+
+
+### `fixed_case(ps, bc, bob)`
+
+
+
+### `quad_extreme(c0, c1, c2, fn=max)`
+
+
+
+### `victor_open(ps)`
+
+Analytic exclusion for all 0<t<=1 and c in [CLO,CHI].
+
+### `calculate()`
+
+
+
+### `main()`
+
+
+
+## [zhang_continuous.py](scripts/zhang_continuous.py)
+
+Continuous interval exclusion with rational arithmetic; standard library.
+
+### `class I()`
+
+
+
+### `I.__init__(self, a, b=None)`
+
+
+
+### `I.__add__(self, o)`
+
+
+
+### `I.__neg__(self)`
+
+
+
+### `I.__sub__(self, o)`
+
+
+
+### `I.__rsub__(self, o)`
+
+
+
+### `I.__mul__(self, o)`
+
+
+
+### `I.__truediv__(self, o)`
+
+
+
+### `I.sqrt(self)`
+
+
+
+### `I.square(self)`
+
+
+
+### `I.values(self)`
+
+
+
+### `box(x)`
+
+
+
+### `db(x)`
+
+
+
+### `inputs()`
+
+
+
+### `b_bounds(row, e, x)`
+
+
+
+### `solve(rows, budget=200000)`
+
+
+
+### `run(budget=200000)`
+
+
+
+### `main()`
+
+
+
+## [zhang_coupled.py](scripts/zhang_coupled.py)
+
+Zhang Fig 19 joint (q=0.988 xi^2, t=sqrt(alpha_v)) feasibility.
+
+Each point's fidelity band is translated to quadratic lower/upper bounds on q
+as functions of t.  The intersection over all fourteen square/triangle points
+and the physical domain is empty; repelling pairs are proved globally
+infeasible with exact Fraction interval arithmetic.  Baselines (the original
+four reference comparisons and the measured circles) reuse zhang_joint
+unchanged.  Python 3 standard library only.
+
+### `load_records()`
+
+Same fixed Fig.19 rows as zhang_joint; zero power is vacuum.
+
+### `point(series, power, paper, pr)`
+
+Quadratic q-bounds for one point; N(t)=c0+c1*t+c2*t^2.
+
+### `point.quad(den)`
+
+
+
+### `n_at(p, t)`
+
+
+
+### `q_interval(p, t)`
+
+Feasible q interval at fixed t, or None when N(t)>=0 (empty).
+
+### `alive_domain(points)`
+
+Largest t interval on which every point has a non-empty q interval.
+
+### `full_gap(points, qpmax, t)`
+
+
+
+### `full_set_supremum(points, qpmax)`
+
+
+
+### `pair_gap(p1, p2, t)`
+
+
+
+### `pair_maxgap(p1, p2, pts=40000)`
+
+
+
+### `refine(p1, p2, t0, pts=40000, radius=0.002)`
+
+
+
+### `quad_range(c2, c1, c0, ta, tb)`
+
+Exact range of c2*t^2+c1*t+c0 over [ta,tb] using Fractions.
+
+### `pair_prove(p1, p2, budget=100000)`
+
+Prove that no (q,t) in [0,.988]x[0,1] satisfies both points.
+
+A subinterval is discarded when (i) either N is non-negative throughout
+(that point has no feasible q there) or (ii) a conservative lower bound of
+max(q_lo) exceeds an upper bound of min(q_hi), so the two feasible q sets
+cannot touch.  All arithmetic is exact rational interval arithmetic.
+
+### `analytic_bound(p1, p2)`
+
+max_t (min hi - max lo) <= max_t (hi_1 - lo_2) for this pair.
+
+### `report_pair(p1, p2, best, bt, proof)`
+
+
+
+### `calculate()`
+
+
+
+### `main()`
+
+
+
+## [zhang_curves.py](scripts/zhang_curves.py)
+
+Compare Zhang et al. PRA 67, 033802, Figs. 2–5 against arXiv v1 EPS vertices.
+
+### `read_vertices(path=REFERENCE)`
+
+
+
+### `extract_eps(directory)`
+
+Read numeric coordinates only. Never execute PostScript.
+
+### `rescale(position, axis)`
+
+
+
+### `phase_noise(angle, rms_degrees)`
+
+Eqs. (13)–(14), ideal optics and only the EPR lock fluctuating.
+
+### `predict(fig, label, x, ideal=IDEAL)`
+
+
+
+### `backpropagation()`
+
+Two interpretations of IV D. Neither supplies inputs for Figs. 2–5.
+
+### `compare(rows)`
+
+
+
+### `summarize(groups)`
+
+
+
+### `draw(groups, path)`
+
+
+
+### `main()`
+
+
+
+## [zhang_gain.py](scripts/zhang_gain.py)
+
+Zhang Fig.19 common normalized gain and coherent intensity (stdlib).
+
+### `opt(b)`
+
+
+
+### `qat(c, g)`
+
+
+
+### `F(s, a, o, g, I=0.0)`
+
+
+
+### `qpoly(s, a, o)`
+
+
+
+### `roots(a, b, c)`
+
+
+
+### `merge(xs, tol=1e-11)`
+
+
+
+### `q_intervals(c, lo=-math.inf, hi=math.inf)`
+
+
+
+### `inter(xs, ys)`
+
+
+
+### `all_inter(xs)`
+
+
+
+### `load()`
+
+
+
+### `comps(pair, xi, o, err)`
+
+
+
+### `allowed(clo, chi, y, err)`
+
+
+
+### `has(iv, g)`
+
+
+
+### `jiv(iv)`
+
+
+
+### `best_g(pts)`
+
+
+
+### `k_bounds(qlo, qhi, y)`
+
+
+
+### `kiv(clo, chi, y, g)`
+
+
+
+### `exclude_joint(pts, limit=50000)`
+
+
+
+### `max_overlap(ivs)`
+
+
+
+### `joint(pts)`
+
+
+
+### `joint.at(g)`
+
+
+
+### `calculate()`
+
+
+
+### `main()`
+
+
+
+## [zhang_intervals.py](scripts/zhang_intervals.py)
+
+Fig.19: propagate Fig.10 reading intervals; test joint (q,t). Stdlib only.
+
+### `load_fig10()`
+
+
+
+### `make_points(data, pairs)`
+
+
+
+### `coef(pr, bc)`
+
+
+
+### `prepare(points, bc)`
+
+
+
+### `ev(c, t)`
+
+
+
+### `qspan(points, t, qphys)`
+
+
+
+### `model_fidelity(pr, q, bob, t, optics=None)`
+
+
+
+### `witness(points, q, bob, t)`
+
+
+
+### `bob_case(points, qphys)`
+
+
+
+### `victor_case(points, qphys, n=20000)`
+
+
+
+### `victor_case.at(t)`
+
+
+
+### `calculate()`
+
+
+
+### `main()`
+
+
+
+## [zhang_joint.py](scripts/zhang_joint.py)
+
+图19双支传播和共同参数连续区间；仅标准库。
+
+### `load()`
+
+
+
+### `input_pair(pair, xi)`
+
+
+
+### `physical_lower(pair)`
+
+Necessary and sufficient q lower bound for positive physical two-axis covariance.
+
+### `propagate(pair, xi, bob=False, alpha=None)`
+
+
+
+### `intersect(left, right)`
+
+
+
+### `polynomial_band(a, b, c, lo, hi, domain)`
+
+All closed intervals where lo <= a*t²+b*t+c <= hi, without grid search.
+
+### `polynomial_band.inside(x)`
+
+
+
+### `constraints(records, kind, bob=False, xi=0.972)`
+
+
+
+### `calculate()`
+
+
+
+### `main()`
+
+
+
+## [zhang_loss.py](scripts/zhang_loss.py)
+
+Offline loss constraints for quant-ph/0207076v1; standard library only.
+
+### `scale(value, axis)`
+
+
+
+### `tolerance(fig)`
+
+
+
+### `load(path=REFERENCE)`
+
+
+
+### `interp(points, x, extrapolate=False)`
+
+
+
+### `loss_from_gain(power, gain, e)`
+
+
+
+### `spectrum(power, loss, e, bandwidth=B)`
+
+
+
+### `pair_loss(s_db, a_db)`
+
+
+
+### `loss_interval(s_db, a_db, tol)`
+
+
+
+### `pair_diagnostics(power, s_db, a_db)`
+
+
+
+### `propagated(pair, xi, bob)`
+
+
+
+### `common_bandwidth_scan(gains, diagnostics, data)`
+
+Feasibility only; central gain, exact branch tolerance intervals.
+
+Enumerate E=.019..026 by .00001. An empty scan is not an exclusion
+over continuous E or the full gain tolerance rectangle.
+
+### `run(data)`
+
+
+
+### `run.add(fig, name, model, power, paper, value, condition, tol=None, status='ok')`
+
+
+
+### `run.prediction(power, e, mode)`
+
+
+
+### `main()`
+
+
+
+## [zhang_pump.py](scripts/zhang_pump.py)
+
+Pump, classical gain and fidelity in Zhang et al., quant-ph/0207076v1.
+
+### `extract(folder)`
+
+
+
+### `coordinates(rows)`
+
+
+
+### `interpolate(points, x)`
+
+
+
+### `normalized(power_mw, loss, nonlinearity)`
+
+
+
+### `pump_db(power_mw, loss, variable)`
+
+
+
+### `signal_db(gain_db, input_db, before_detection=False)`
+
+
+
+### `predict_fidelity(pair, xi, bob)`
+
+
+
+### `by_power(points)`
+
+
+
+### `compare(data)`
+
+
+
+### `plot(rows, path)`
+
+
+
+### `main()`
 
 
 

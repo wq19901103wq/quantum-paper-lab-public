@@ -1,0 +1,50 @@
+{
+  "experiment": {
+    "id": "control-zhang-gain",
+    "direction": "control",
+    "script": "scripts/zhang_gain.py"
+  },
+  "status": "passed",
+  "result_kind": "gain_diagnostic",
+  "status_scope": "execution",
+  "exit_code": 0,
+  "paper_reproduced": false,
+  "scope": "用式（2）和（4）对照图 19 的两组共 14 个标记，核算四种参考设置。",
+  "command": [
+    "python3.11",
+    "-B",
+    "scripts/zhang_gain.py",
+    "--output",
+    "replay/zhang-gain/metrics.json"
+  ],
+  "test_command": [
+    "python3.11",
+    "-B",
+    "-m",
+    "unittest",
+    "discover",
+    "-s",
+    "tests",
+    "-p",
+    "test_zhang_gain.py"
+  ],
+  "summary": "图 10 中心值下，即使允许增益和输入强度共同变化，也找不到能同时覆盖 14 点的解。",
+  "limitations": "允许逐点改变图 10 的读数后存在相容解，原增益条件仍未通过。",
+  "sha256": {
+    "results/zhang-gain-20261216/comparison.csv": "d4e5f3ba29e09db4ef5a5c5738e00adab59a1d934e39419647e5c69facbb7133",
+    "results/zhang-gain-20261216/metrics.json": "99114b6cf86867dbd668cef6e1b8b4d5c1d15cf4066162b88b2b8ab0f2f04af4",
+    "results/zhang-gain-20261216/protocol.md": "0f2c57c15d0fd9b7ffc109b4c507c8f1092d9e40eff07ca54e671da2c24ef6aa",
+    "results/zhang-pump-20261214/vertices.csv": "574b16c18784cfd0ef5325ece025e61a0d9f993134275256213a13a99800f3df",
+    "scripts/zhang_gain.py": "008ac828a18a216ccc3d565a5717b47e15751b2aaad522731c9409d37833ffb5",
+    "scripts/zhang_joint.py": "c691bbf63d8e8656bc7458bae89aee365c30dd03a9a2648010e3f9f4c4b53069",
+    "scripts/zhang_teleport.py": "0cceade1a18d72a356044d47e617698ba315ec5976f1d5bdc46255753fb80b4b",
+    "tests/test_zhang_gain.py": "997cbe3962d0f495c454421a75b50b93f4e6ee711dc919e350a2836b3f9b3a80"
+  },
+  "environment": {
+    "python": "3.11.15",
+    "packages": {}
+  },
+  "paper_id": "doi:10.1103/PhysRevA.67.033802",
+  "paper": "https://arxiv.org/pdf/quant-ph/0207076v1",
+  "script_sha256": "008ac828a18a216ccc3d565a5717b47e15751b2aaad522731c9409d37833ffb5"
+}

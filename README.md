@@ -14,7 +14,7 @@
 
 五个方向共登记 [64 篇论文](research/quantum-paper-lab/PAPERS.md)，**35 篇有仿真复现成果，其中 4 篇整篇达标、31 篇部分复现**。整篇达标要求模型、方法、基线、训练预算和结果选取规则与原文一致。部分复现按论文去重，下表的 30 篇加上单列的 [Sivak 等的图 5c](#图-5c-的规模效应)，每篇只算一次。公开实验数据的离线重算另列。
 
-按运行进度统计，58 篇已有运行记录，包含整篇达标的 4 篇、运行了参考实现的 33 篇、跑通部分作者工程的 16 篇和跑通配套基线的 5 篇。其余 4 篇还缺实现条件，2 篇是背景或综述。可查阅 [431 条运行记录](research/quantum-paper-lab/catalog/runs.json)、[复算示例](research/quantum-paper-lab/docs/REPRODUCTION_DIAGNOSIS.md)和[外部依赖说明](SYNC_SCOPE.md)。
+按运行进度统计，58 篇已有运行记录，包含整篇达标的 4 篇、运行了参考实现的 33 篇、跑通部分作者工程的 16 篇和跑通配套基线的 5 篇。其余 4 篇还缺实现条件，2 篇是背景或综述。可查阅 [440 条运行记录](research/quantum-paper-lab/catalog/runs.json)、[复算示例](research/quantum-paper-lab/docs/REPRODUCTION_DIAGNOSIS.md)和[外部依赖说明](SYNC_SCOPE.md)。
 
 ### 整篇仿真达标
 
@@ -78,6 +78,22 @@
 - **[144 比特 gross 码](research/quantum-paper-lab/directions/qec/LAHIRI_GROSS_COMPARISON.md)** 按附录给出的物理态制备，电路深度为 15，共 828 个双比特门。一至六阶均未出现未报警且超过纠错容限的故障。作者的逻辑位编号仍待确认。
 
 </details>
+
+### 从初态逐格对照到五比特码的逐项比较
+
+[AtomFlow 的逐格对照图](research/quantum-paper-lab/directions/rearrangement/results/atomflow-grid-20261216/comparison.png)标出外围暂存区的 27 处差异。下表区分已对齐的仿真结果和还需确认的条件。
+
+| 论文与复跑 | 本次结果 | 未解决的问题 |
+|---|---|---|
+| [AtomFlow 图 7 的 24×24 重排](research/quantum-paper-lab/directions/rearrangement/ATOMFLOW_GRID_COMPARISON.md) | 两个版本均用 38 条指令完成中心 320 格，120 个占据位和 200 个空位都正确。 | 外围有 27 格不同，表 I 的十次时延与图 9 的资源曲线仍未复现。 |
+| [BDSW 五对码的坐标和逻辑基](research/quantum-paper-lab/directions/qec/BDSW_FRAMES_COMPARISON.md) | 五个位置各做一次 Hadamard 变换，原有的 360 个成功判定差异降为零，综合征和逻辑轴也全部吻合。 | 印刷矩阵的两处差异和原文码字换列仍在。 |
+| [QRM 图 7a 的时延和加速比](research/quantum-paper-lab/directions/rearrangement/QRM_CYCLES_COMPARISON.md) | 90×90 的原图比值为 148.91 倍，正文约 134 倍。即使考虑线宽，区间下端仍有 138.60 倍。 | 两种移位时序均与原图有冲突。完整流水线的延迟还未复现。 |
+| [MMH 表 1 的装载率下界](research/quantum-paper-lab/directions/rearrangement/MMH_LOADING_COMPARISON.md) | 在独立装载模型下，中、大规模分别要求超过 86.72% 和 84.36%，均高于本地的 75%。 | 必要下界不能确定作者的装载率、初态和实际匹配代价。 |
+| [Deutsch 协议的千倍留存率](research/quantum-paper-lab/directions/qec/DEJMPS_TOLERANCE_COMPARISON.md) | 目标为 0.90、0.94 时，留存率之比在 900 至 1,100 的区间长度分别占 4.31% 和 5.72%。 | 停止规则为本地设定，作者所指的约千倍条件仍未知。 |
+| [Bluvstein 扩展数据图 8a 的共同解码条件](research/quantum-paper-lab/directions/qec/ED8A_ENVELOPE_COMPARISON.md) | 五组已有计数的固定比例混合不能同时满足六个原图窗口，其中三个窗口已构成冲突。 | 考虑抽样区间后未决。尚不能排除真实概率的混合，原文时序和解码配置未确定。 |
+| [Zhang 图 19 的增益和输入强度](research/quantum-paper-lab/directions/control/ZHANG_GAIN_COMPARISON.md) | 图 10 中心值下，即使允许增益和输入强度共同变化，也找不到能同时覆盖 14 点的解。 | 允许逐点改变图 10 的读数后存在相容解，原增益条件仍未通过。 |
+| [Takeno 图 3 的阈值与损耗拟合](research/quantum-paper-lab/directions/control/TAKENO_THRESHOLD_COMPARISON.md) | 一组反推参数同时满足 18 支光谱和损耗直线。三种估计为 179.39、180.11、180.17 mW，论文为 180±2 mW。 | 缺少八档实测增益与损耗，不能把拟合相容当作独立预测。 |
+| [W 态图 11 和 12 的损耗路径](research/quantum-paper-lab/directions/control/W_PATHS_COMPARISON.md) | 32 组均有反例。图 11 一例 Δ 为 0.14436，原图为 0.17027，低了 0.02591。 | 单元素衰减不能直接用作被动网络，原图的实际损耗位置仍未确认。 |
 
 ### 九篇论文的补跑和原文对照
 

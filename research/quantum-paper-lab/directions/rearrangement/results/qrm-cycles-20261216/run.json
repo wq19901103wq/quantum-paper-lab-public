@@ -1,0 +1,47 @@
+{
+  "experiment": {
+    "id": "rearrangement-qrm-cycles",
+    "direction": "rearrangement",
+    "script": "scripts/qrm_cycles.py"
+  },
+  "status": "passed",
+  "result_kind": "timing_model",
+  "status_scope": "execution",
+  "exit_code": 0,
+  "paper_reproduced": false,
+  "scope": "读取五档矢量图点，在 250 MHz 下按四轮移位模拟两种单行时延。",
+  "command": [
+    "python3.11",
+    "-B",
+    "scripts/qrm_cycles.py",
+    "--output",
+    "replay/qrm-cycles/metrics.json"
+  ],
+  "test_command": [
+    "python3.11",
+    "-B",
+    "-m",
+    "unittest",
+    "discover",
+    "-s",
+    "tests",
+    "-p",
+    "test_qrm_cycles.py"
+  ],
+  "summary": "90×90 的原图比值为 148.91 倍，正文约 134 倍。即使考虑线宽，区间下端仍有 138.60 倍。",
+  "limitations": "两种移位时序均与原图有冲突。完整流水线的延迟还未复现。",
+  "sha256": {
+    "results/qrm-cycles-20261216/comparison.csv": "bef093f8b38f1b9caf6d73f5f6d21c3572977bf57ccc2fd150b8c6f68635dcad",
+    "results/qrm-cycles-20261216/metrics.json": "8e90f69bd6d392abcecc8400f64d6e8c68cedf52d3cbb862412788e6084d1945",
+    "results/qrm-cycles-20261216/protocol.md": "9ba78bfd1bcdf1a2d373a3cfac229f43675427afb0cb9b7b790ab5a1153a302b",
+    "scripts/qrm_cycles.py": "9f3ad6179020c1318a836980862b3b7c0629044c373b536baf63c4e43411c75c",
+    "tests/test_qrm_cycles.py": "611cfb6ed9b8616325e5e5e27b89c7f20ffbf4e56047a9f122375e75bf862f57"
+  },
+  "environment": {
+    "python": "3.11.15",
+    "packages": {}
+  },
+  "paper_id": "arxiv:2411.12401",
+  "paper": "https://arxiv.org/pdf/2411.12401v1",
+  "script_sha256": "9f3ad6179020c1318a836980862b3b7c0629044c373b536baf63c4e43411c75c"
+}

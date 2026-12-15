@@ -1,0 +1,51 @@
+{
+  "experiment": {
+    "id": "qec-bdsw-frames",
+    "direction": "qec",
+    "script": "scripts/bdsw_frames.py"
+  },
+  "status": "passed",
+  "result_kind": "channel_comparison",
+  "status_scope": "execution",
+  "exit_code": 0,
+  "paper_reproduced": false,
+  "scope": "将公开实现的四个稳定子和两列码字换到图 18 的坐标，比较表 3 和全部 1,024 个错误。",
+  "command": [
+    "python3.11",
+    "-B",
+    "scripts/bdsw_frames.py",
+    "--output",
+    "replay/bdsw-frames/metrics.json"
+  ],
+  "test_command": [
+    "python3.11",
+    "-B",
+    "-m",
+    "unittest",
+    "discover",
+    "-s",
+    "tests",
+    "-p",
+    "test_bdsw_frames.py"
+  ],
+  "summary": "五个位置各做一次 Hadamard 变换，原有的 360 个成功判定差异降为零，综合征和逻辑轴也全部吻合。",
+  "limitations": "印刷矩阵的两处差异和原文码字换列仍在。",
+  "sha256": {
+    "results/bdsw-five-20261214/reference.csv": "34ad3b2589cf6a612ef9a1055fdb58d7e93efd522053f169689fbbc0ad9bcba9",
+    "results/bdsw-frames-20261216/comparison.csv": "1efb287bd14ade3914ace19df5218308797f489b402d05fb757346999cdd6790",
+    "results/bdsw-frames-20261216/metrics.json": "5f1cbf849bfaae1fc20dc2ef374158fb9da1fede8186034182617213b28e9de2",
+    "results/bdsw-frames-20261216/protocol.md": "0d0fdd933ca2caa49ec9f8bb4010cece186cae6b84adca7c3ff34ff2c2209805",
+    "scripts/bdsw_codewords.py": "fc88f8ae7de9f9113deb9defd3005d744d1aa6a6bbc9e17b8c075b8d51676c01",
+    "scripts/bdsw_five.py": "6e557c83573f5f502c8e167c244a70b0b6f0e4cc31723b5dc84dcc6024072630",
+    "scripts/bdsw_frames.py": "e2928c6d5868c2f2c9bf8d8999a0efe749cdb63788fb9f2b283f038041584d98",
+    "scripts/bdsw_recovery.py": "95cf6e955fada190a32b547ddfadd9b0d6b2aa5878bec25b1a985af575afa416",
+    "tests/test_bdsw_frames.py": "f28ce74aee4423e0c09c74f76a9954d8d37ddbc8e49cdc858dbafd25f6952c91"
+  },
+  "environment": {
+    "python": "3.11.15",
+    "packages": {}
+  },
+  "paper_id": "arxiv:quant-ph/9604024",
+  "paper": "https://arxiv.org/pdf/quant-ph/9604024v2#page=58",
+  "script_sha256": "e2928c6d5868c2f2c9bf8d8999a0efe749cdb63788fb9f2b283f038041584d98"
+}

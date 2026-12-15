@@ -2427,6 +2427,69 @@
       "environment": ".deps/bk98",
       "script": "scripts/boozer_dark.py",
       "scope": "按同 F 跃迁计算两组暗态随 y 向进动的耦合，另查式（16）的能级下标。"
+    },
+    {
+      "id": "rearrangement-atomflow-grid",
+      "direction": "rearrangement",
+      "environment": ".venv-rl",
+      "script": "scripts/atomflow_grid.py",
+      "scope": "从源图读取初态和目标，运行两版作者的 C++ 排序器，逐条回放并核对完整终态。"
+    },
+    {
+      "id": "qec-bdsw-frames",
+      "direction": "qec",
+      "environment": "../control/.deps/bk98",
+      "script": "scripts/bdsw_frames.py",
+      "scope": "将公开实现的四个稳定子和两列码字换到图 18 的坐标，比较表 3 和全部 1,024 个错误。"
+    },
+    {
+      "id": "rearrangement-qrm-cycles",
+      "direction": "rearrangement",
+      "environment": ".venv-rl",
+      "script": "scripts/qrm_cycles.py",
+      "scope": "读取五档矢量图点，在 250 MHz 下按四轮移位模拟两种单行时延。"
+    },
+    {
+      "id": "rearrangement-mmh-loading",
+      "direction": "rearrangement",
+      "environment": ".venv-rl",
+      "script": "scripts/mmh_loading.py",
+      "scope": "根据目标邻域的原子数，反求 20 次均值同时低于两项打印上端的概率可能达到 5% 所需的装载率。"
+    },
+    {
+      "id": "qec-dejmps-tolerance",
+      "direction": "qec",
+      "environment": "../control/.deps/bk98",
+      "script": "scripts/dejmps_tolerance.py",
+      "scope": "固定两种共同目标保真度，在初始保真度 0.501 至 0.55 之间求两协议首次达标的轮数切换点。"
+    },
+    {
+      "id": "qec-ed8a-envelope",
+      "direction": "qec",
+      "environment": "../control/.deps/bk98",
+      "script": "scripts/ed8a_envelope.py",
+      "scope": "先混合各码距累计失败率，再按原式换算每轮逻辑错误率和相邻码距抑制比。"
+    },
+    {
+      "id": "control-zhang-gain",
+      "direction": "control",
+      "environment": ".deps/bk98",
+      "script": "scripts/zhang_gain.py",
+      "scope": "用式（2）和（4）对照图 19 的两组共 14 个标记，核算四种参考设置。"
+    },
+    {
+      "id": "control-takeno-threshold",
+      "direction": "control",
+      "environment": ".deps/bk98",
+      "script": "scripts/takeno_threshold.py",
+      "scope": "将九档黑方块的两支光谱、实测增益、整体阈值与式（3）联立。"
+    },
+    {
+      "id": "control-w-paths",
+      "direction": "control",
+      "environment": ".deps/bk98",
+      "script": "scripts/w_paths.py",
+      "scope": "将单个输入到输出的振幅乘以 √0.6，在两种归一方式下比较 16 个位置的 37 个原图读数。"
     }
   ]
 }

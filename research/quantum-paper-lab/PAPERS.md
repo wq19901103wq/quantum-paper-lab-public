@@ -1,6 +1,6 @@
 # 逐篇实现清单
 
-共 64 篇，431 项运行记录（含本地模拟与分析）；完整复现 4 篇。
+共 64 篇，440 项运行记录（含本地模拟与分析）；完整复现 4 篇。
 
 查跨方向的论文、方法和原文，可打开 [AI × 量子计算逐篇书目](docs/AI_QUANTUM_PAPERS.md)。本表按实现登记统计。
 
@@ -10,10 +10,10 @@
 
 | 方向 | 篇数 | 当前状态 |
 | --- | ---: | --- |
-| [原子重排](directions/rearrangement/PAPERS.md) | 10 | 67 项运行记录；完整复现 0 篇 |
+| [原子重排](directions/rearrangement/PAPERS.md) | 10 | 70 项运行记录；完整复现 0 篇 |
 | [成像、光镊生成与读出](directions/imaging-readout/PAPERS.md) | 7 | 40 项运行记录；完整复现 0 篇 |
-| [实验控制与自动优化](directions/control/PAPERS.md) | 28 | 176 项运行记录；完整复现 1 篇 |
-| [纠错与神经解码](directions/qec/PAPERS.md) | 17 | 137 项运行记录；完整复现 3 篇 |
+| [实验控制与自动优化](directions/control/PAPERS.md) | 28 | 179 项运行记录；完整复现 1 篇 |
+| [纠错与神经解码](directions/qec/PAPERS.md) | 17 | 140 项运行记录；完整复现 3 篇 |
 | [编译与调度](directions/compilation/PAPERS.md) | 2 | 11 项运行记录；完整复现 0 篇 |
 
 状态分布：
@@ -458,3 +458,12 @@
 - [Sivak 图 5c 的规模效应](directions/qec/results/sivak-nonlinear-20261216/metrics.json)：按式（8）从码距 13 到 15，原图降幅约 5.54%，本地为 2.64%，测量区间跨零。 限制：结论限于固定训练及中心，不能确定规模变化方向。
 - [鲁棒门图 5 与图 6 的相容性](directions/control/results/robust-compatibility-20261216/metrics.json)：两图在训练区的 179 个可读点均可相容。按读出的脉冲传播仍只通过 59 点。 限制：逐点相容不能确定共用脉冲，图 6 还缺 8 个读数。
 - [单原子激光的多能级暗态](directions/control/results/boozer-dark-20261216/metrics.json)：θ=0 时亮态耦合低于 10⁻¹⁰。θ=π/2 时两组峰值均为 0.353553。 限制：局部自旋结果未覆盖图 12c、d 的双模跳跃动力学。
+- [AtomFlow 图 7 的 24×24 重排](directions/rearrangement/results/atomflow-grid-20261216/metrics.json)：两个版本均用 38 条指令完成中心 320 格，120 个占据位和 200 个空位都正确。 限制：外围有 27 格不同，表 I 的十次时延与图 9 的资源曲线仍未复现。
+- [BDSW 五对码的坐标和逻辑基](directions/qec/results/bdsw-frames-20261216/metrics.json)：五个位置各做一次 Hadamard 变换，原有的 360 个成功判定差异降为零，综合征和逻辑轴也全部吻合。 限制：印刷矩阵的两处差异和原文码字换列仍在。
+- [QRM 图 7a 的时延和加速比](directions/rearrangement/results/qrm-cycles-20261216/metrics.json)：90×90 的原图比值为 148.91 倍，正文约 134 倍。即使考虑线宽，区间下端仍有 138.60 倍。 限制：两种移位时序均与原图有冲突。完整流水线的延迟还未复现。
+- [MMH 表 1 的装载率下界](directions/rearrangement/results/mmh-loading-20261216/metrics.json)：在独立装载模型下，中、大规模分别要求超过 86.72% 和 84.36%，均高于本地的 75%。 限制：必要下界不能确定作者的装载率、初态和实际匹配代价。
+- [Deutsch 协议的千倍留存率](directions/qec/results/dejmps-tolerance-20261216/metrics.json)：目标为 0.90、0.94 时，留存率之比在 900 至 1,100 的区间长度分别占 4.31% 和 5.72%。 限制：停止规则为本地设定，作者所指的约千倍条件仍未知。
+- [Bluvstein 扩展数据图 8a 的共同解码条件](directions/qec/results/ed8a-envelope-20261216/metrics.json)：五组已有计数的固定比例混合不能同时满足六个原图窗口，其中三个窗口已构成冲突。 限制：考虑抽样区间后未决。尚不能排除真实概率的混合，原文时序和解码配置未确定。
+- [Zhang 图 19 的增益和输入强度](directions/control/results/zhang-gain-20261216/metrics.json)：图 10 中心值下，即使允许增益和输入强度共同变化，也找不到能同时覆盖 14 点的解。 限制：允许逐点改变图 10 的读数后存在相容解，原增益条件仍未通过。
+- [Takeno 图 3 的阈值与损耗拟合](directions/control/results/takeno-threshold-20261216/metrics.json)：一组反推参数同时满足 18 支光谱和损耗直线。三种估计为 179.39、180.11、180.17 mW，论文为 180±2 mW。 限制：缺少八档实测增益与损耗，不能把拟合相容当作独立预测。
+- [W 态图 11 和 12 的损耗路径](directions/control/results/w-paths-20261216/metrics.json)：32 组均有反例。图 11 一例 Δ 为 0.14436，原图为 0.17027，低了 0.02591。 限制：单元素衰减不能直接用作被动网络，原图的实际损耗位置仍未确认。

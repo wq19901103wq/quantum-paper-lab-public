@@ -1,0 +1,49 @@
+{
+  "experiment": {
+    "id": "control-takeno-threshold",
+    "direction": "control",
+    "script": "scripts/takeno_threshold.py"
+  },
+  "status": "passed",
+  "result_kind": "fit_diagnostic",
+  "status_scope": "execution",
+  "exit_code": 0,
+  "paper_reproduced": false,
+  "scope": "将九档黑方块的两支光谱、实测增益、整体阈值与式（3）联立。",
+  "command": [
+    "python3.11",
+    "-B",
+    "scripts/takeno_threshold.py",
+    "--output",
+    "replay/takeno-threshold/metrics.json"
+  ],
+  "test_command": [
+    "python3.11",
+    "-B",
+    "-m",
+    "unittest",
+    "discover",
+    "-s",
+    "tests",
+    "-p",
+    "test_takeno_threshold.py"
+  ],
+  "summary": "一组反推参数同时满足 18 支光谱和损耗直线。三种估计为 179.39、180.11、180.17 mW，论文为 180±2 mW。",
+  "limitations": "缺少八档实测增益与损耗，不能把拟合相容当作独立预测。",
+  "sha256": {
+    "results/takeno-threshold-20261216/comparison.csv": "64f9f3fd3dd8f7e56e213948ed6e1a6d2645e02e2f45d0e04e7e772110981274",
+    "results/takeno-threshold-20261216/metrics.json": "f2a2c2b866b5ad1c1c306991de7a8b4c94e8f1b3ece04786b53d1abb77421ada",
+    "results/takeno-threshold-20261216/protocol.md": "10870771e8586e90f4cbfc8c7fb6cb62a9e0382b3c74c5864509dbaf518b28f7",
+    "scripts/takeno_gain.py": "39faedd50187a42636d407ce3a1435ba5762e21e6f9d0d6bce385bd5646e474f",
+    "scripts/takeno_squares.py": "86983e91a5c4070a29eb2b580263a75c52aa3891233f71513cd3fafcc3b02cbe",
+    "scripts/takeno_threshold.py": "927fd40a83fd6798ee62d05776ae8ccb859e1506171cde3f83deef456745c787",
+    "tests/test_takeno_threshold.py": "07654c7c05dd7d2a2db323aeeca69d52c7c6afbdff33cf039755e84e605e6f3a"
+  },
+  "environment": {
+    "python": "3.11.15",
+    "packages": {}
+  },
+  "paper_id": "arxiv:quant-ph/0702139",
+  "paper": "https://arxiv.org/pdf/quant-ph/0702139v1#page=3",
+  "script_sha256": "927fd40a83fd6798ee62d05776ae8ccb859e1506171cde3f83deef456745c787"
+}

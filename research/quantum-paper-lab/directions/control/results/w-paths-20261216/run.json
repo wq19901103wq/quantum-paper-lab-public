@@ -1,0 +1,49 @@
+{
+  "experiment": {
+    "id": "control-w-paths",
+    "direction": "control",
+    "script": "scripts/w_paths.py"
+  },
+  "status": "passed",
+  "result_kind": "optical_simulation",
+  "status_scope": "execution",
+  "exit_code": 0,
+  "paper_reproduced": false,
+  "scope": "将单个输入到输出的振幅乘以 √0.6，在两种归一方式下比较 16 个位置的 37 个原图读数。",
+  "command": [
+    "python3.11",
+    "-B",
+    "scripts/w_paths.py",
+    "--output",
+    "replay/w-paths/metrics.json"
+  ],
+  "test_command": [
+    "python3.11",
+    "-B",
+    "-m",
+    "unittest",
+    "discover",
+    "-s",
+    "tests",
+    "-p",
+    "test_w_paths.py"
+  ],
+  "summary": "32 组均有反例。图 11 一例 Δ 为 0.14436，原图为 0.17027，低了 0.02591。",
+  "limitations": "单元素衰减不能直接用作被动网络，原图的实际损耗位置仍未确认。",
+  "sha256": {
+    "results/w-paths-20261216/comparison.csv": "f0cbc32397a03b8f7a73dbfa879319a5fc1cca1a388bb44df250a653596d9a1c",
+    "results/w-paths-20261216/metrics.json": "cb7c3b1321fbbd9d265da59cfa7cbc22c214548b6f2606f882e2e149122d08ad",
+    "results/w-paths-20261216/protocol.md": "1ac283b5c2d615e4cb936d6f190f9b588716bcfd6528b748815f8424f191ca76",
+    "results/w-state-20261214/loss.csv": "68337ce0c46060d2fefc6e03e3f68ed7af623a419a03c28285dfb8ca545ac0dd",
+    "scripts/w_loss_bounds.py": "5d040345012dc46f612816dda364f5c1a36f97da24fe7f1ba0c97773812efe31",
+    "scripts/w_paths.py": "f9eb7ebc87c7032f3d35764a09949d29a4d864097618bd2172e40bb332935bd7",
+    "tests/test_w_paths.py": "6b9c80c3956fb42d4d6bb655a5d23b28c9b38a34abc08db112817f9dec0ad82b"
+  },
+  "environment": {
+    "python": "3.11.15",
+    "packages": {}
+  },
+  "paper_id": "doi:10.1088/1367-2630/11/6/063029",
+  "paper": "https://arxiv.org/pdf/0903.0851v1",
+  "script_sha256": "f9eb7ebc87c7032f3d35764a09949d29a4d864097618bd2172e40bb332935bd7"
+}

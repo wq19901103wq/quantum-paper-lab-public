@@ -42,6 +42,254 @@ method 为 cityblock、euclidean、sqeuclidean 或 mmh。前三者最小化对�
 不足原子返回 insufficient_atoms；空目标返回零费用。这里没有碰撞规避、
 多余原子清除、运动学或损耗模型，assigned 只表示找到一一分配。
 
+## [atomflow_grid.py](scripts/atomflow_grid.py)
+
+Replay the streamed AtomFlow sorter on Fig. 7a and 7c, then compare to 7b.
+
+### `check(path, sha)`
+
+
+
+### `grid(images, name)`
+
+
+
+### `simulate(src, ap, images, version)`
+
+
+
+### `occupied(bits, rows=24, cols=24)`
+
+
+
+### `apply_move(state, flags, steps)`
+
+Pair tones in order. All pickup sites are cleared before any placement.
+
+### `compare(data)`
+
+
+
+### `main()`
+
+
+
+## [atomflow_timeline.py](scripts/atomflow_timeline.py)
+
+Replay AtomFlow Fig. 8 from saved author outputs, without running notebook code.
+
+### `check(path, expected)`
+
+
+
+### `distance(steps)`
+
+Each leg is axial. Parallel traps finish when the last one arrives.
+
+### `read_moves(path)`
+
+
+
+### `read_chart(path)`
+
+
+
+### `replay(moves, overhead, speed)`
+
+
+
+### `compare(source)`
+
+
+
+### `plot(rows, dest)`
+
+
+
+### `main()`
+
+
+
+## [atommovr_pairs.py](scripts/atommovr_pairs.py)
+
+Offline Fig.5c analysis; Python standard library, no pickle or simulation.
+
+### `require(condition, message)`
+
+
+
+### `read_npy(raw)`
+
+Read only primitive C-order NPY v1/v2/v3 with exact payload length.
+
+### `transition_bounds(small, large, shots)`
+
+Sharp Frechet bounds from success marginal counts.
+
+### `transitions(left, right)`
+
+
+
+### `read_endpoints(path, wrong, shots)`
+
+
+
+### `analyze(local=LOCAL, author_path=AUTHOR)`
+
+
+
+### `main()`
+
+
+
+## [atommovr_regions.py](scripts/atommovr_regions.py)
+
+Fig.5c central-square supply, offline and standard-library only.
+
+### `region(pool, shot, side)`
+
+SEPARATE: channel order [Rb, Cs], Cs left of column 10.
+
+### `summarize(records)`
+
+
+
+### `mixed_strata(records, match_wrong=False)`
+
+
+
+### `adjacent(left, right)`
+
+
+
+### `analyze()`
+
+
+
+### `check_author(metrics)`
+
+Optional independent reconstruction with upstream SEPARATE arrays.
+
+### `main()`
+
+
+
+## [atommovr_rounds.py](scripts/atommovr_rounds.py)
+
+AtomMovr Fig. 5c. Diagnose stalling while keeping the 30-round data intact.
+
+### `classify(record, endpoint)`
+
+
+
+### `analyze()`
+
+
+
+## [atommovr_supply.py](scripts/atommovr_supply.py)
+
+
+
+### `pmf(n, p)`
+
+
+
+### `joint(p, n=400, t=50)`
+
+
+
+### `direct(p, n=400, t=50)`
+
+
+
+### `interval(q, alpha=0.05)`
+
+
+
+### `interval.quantile(x)`
+
+
+
+### `split(a, b, u, v)`
+
+
+
+### `calculate()`
+
+
+
+### `main()`
+
+
+
+## [atommovr_time.py](scripts/atommovr_time.py)
+
+Offline Fig. 5e conditional mean curve comparison (standard library).
+
+### `visible(a, l, p)`
+
+
+
+### `validate(d)`
+
+
+
+### `crossings(points)`
+
+
+
+### `stats(points)`
+
+
+
+### `optimum(d, a, l, indices)`
+
+
+
+### `analyze(author, fresh)`
+
+
+
+### `main()`
+
+
+
+## [atommovr_transport.py](scripts/atommovr_transport.py)
+
+Archived Fig.5c transport relaxation; Python 3.11 standard library.
+
+### `transport(sources, targets)`
+
+Nearest-source bound and exact injective bottleneck, in lattice steps.
+
+Incremental integer thresholds retain the matching. Breadth-first
+augmenting paths avoid recursion limits and revisit all unmatched targets
+whenever an augmentation can change the alternating graph.
+
+### `transport.augment(root)`
+
+
+
+### `targets(side, species)`
+
+
+
+### `summarize(records, key)`
+
+
+
+### `threshold_check(records, key)`
+
+Success must be exactly equivalent to distance <= T.
+
+### `analyze()`
+
+
+
+### `main()`
+
+
+
 ## [build_hipars.py](scripts/build_hipars.py)
 
 Build the pinned upstream sources; only a standard-library portability patch is applied.
@@ -134,6 +382,83 @@ MSE + Adam 训练；返回每轮末损失列表。数据已在 CPU 上。
 ### `summarize(per_sample)`
 
 论文 Table 1 口径：≥98%、≥99%、100% 正确各自占的样本比例（%）。
+
+## [cnn_label_ties.py](scripts/cnn_label_ties.py)
+
+CNN 分配标签歧义诊断（仅标准库）。
+
+对 Applied Sciences 14, 7877 (2024)（DOI 10.3390/app14177877）CNN 分配论文的
+Table 1 三组规模 (n, m) = (10,7)、(13,9)、(21,13)，各固定生成 ≥20 个随机初态：
+
+- 代价与 scripts/cnn_assignment.py 一致：整数平方欧氏距离（α=2），原子行 ×
+  目标列子矩阵，目标是居中的 m×m 方块。
+- 用纯 Python 整数 Hungarian 求一组最优解 L1（首解）。
+- 再用 (m²+1)*cost + [目标格 == 该位置原标签] 做二级最小化：因为罚项至多 m²
+  而系数是 m²+1，找出的解 L2 仍是最优代价，且在所有最优解中与原标签一致数
+  最少，即与首解差异最大的最优标签。验证 L2 原代价不变、标签一一对应。
+- 报告与首解的最小一致率、位置差异数与非唯一比例。
+- 输出 --output 指定 metrics.json，并在同目录写 comparison.csv（LF）。
+
+本脚本只作标签歧义诊断，不代替训练，也不宣称作者选了哪一个解。
+仅使用 Python 3.11 标准库。
+
+### `target_block_coords(n, m)`
+
+居中 m×m 目标方块的格序号（行优先），与 target_block().ravel() 一致。
+
+### `make_atoms(n, m, rng)`
+
+无放回均匀抽取 m² 个格子并升序排序（确定性顺序），不按效果挑选。
+
+### `squared_euclidean_cost(n, atoms, targets)`
+
+返回 len(atoms) × len(targets) 的整数平方欧氏距离代价矩阵。
+
+### `hungarian(cost)`
+
+纯 Python 整数 Hungarian，求最小和指派。
+
+返回 (rows_to_cols, min_cost)。cost 为 n×m 整数矩阵，n ≤ m。
+O(n²m)，算术全为整数，无浮点容差。
+
+### `second_level_matrix(cost, targets, original_labels)`
+
+(m²+1)*cost + [目标格 == 该位置原标签]，整数。
+
+original_labels[i] 是原子 i 在原（首个）最优解中获得的目标格序号。
+该矩阵的最小化先保证最优代价不变，再在最优解中最小化与首解的一致数。
+
+### `analyze_sample(n, m, atoms, sample_index)`
+
+对一个初态做两次整数 Hungarian，返回该样本的标签歧义记录。
+
+### `summarize(n, m, records)`
+
+把一组的样本记录汇总成按规模的聚合指标。
+
+### `read_existing_metrics(path=None)`
+
+读旧训练的 metrics.json；找不到则返回 found=False，不中断。
+
+### `build_differences(paper_rows, existing)`
+
+论文 Table 1 与旧训练对应规模相减（百分点），旧数据缺失时为 None。
+
+### `run_diagnosis(seed=19100, samples_per_size=20, existing_path=None)`
+
+生成初态并逐样本分析，返回 (aggregates, per_sample, existing, diffs)。
+
+### `write_outputs(output_path, payload)`
+
+写 metrics.json 与同目录 comparison.csv（LF 行尾）。
+
+### `build_payload(args, aggregates, per_sample, existing, diffs)`
+
+
+
+### `main(argv=None)`
+
+
 
 ## [compare_atommovr_fig2a.py](scripts/compare_atommovr_fig2a.py)
 
@@ -266,6 +591,306 @@ Compare AtomMovr Fig. 5d/e on the author notebook's exact display slices.
 ## [diagnose_qrm.py](scripts/diagnose_qrm.py)
 
 Inspect saved QRM failures without replacing the four-pass experiment.
+
+### `main()`
+
+
+
+## [fast_imports.py](scripts/fast_imports.py)
+
+Lower bound on assignment distances for arXiv:2604.08669v1 Fig. 3.
+
+The distance h to the complement of the target is 1-Lipschitz. The sum
+of h at distinct starting sites cannot exceed the sum at all occupied
+sites. Subtracting this from the total at the endpoints leaves at least
+the sum over vacant targets. Both mean and maximum displacement are
+therefore bounded below by this sum divided by the target count.
+
+### `flat_potential(init_side, target_side)`
+
+全阵列一维势；目标区 min(i+1,j+1,side-i,side-j)，区外 0。
+
+### `potential_site(init_side, target_side, x, y)`
+
+单个格点势：目标内到外沿最短欧氏步数，目标外 0。
+
+### `log_binom(k, n, p)`
+
+ln C(n,k) p^k (1-p)^(n-k)。
+
+### `feasible_dist(p, n, s_min=N_TARGET)`
+
+S >= s_min 的二项分布；logpmf 减最大值归一。返回 (S, 权重, P(S>=s_min))。
+
+### `cond_moments(S, n, n_target, s1, s2)`
+
+固定已装载总数 S 时 L 的期望与方差（不放回抽样，有限总体修正）。
+
+### `marginal_moments(p, n, n_target, s1, s2, s_min=N_TARGET)`
+
+对 S 的条件二项（截断到 >= s_min）用全方差公式求 E[L]、Var[L]。
+
+### `cantelli_upper_bound(mu, var, a)`
+
+下尾 Cantelli：若均值 mu>a，Pr[W(1024 平均)<=a]<=vw/(vw+(mu-a)^2)。
+
+### `simulate(p, seed, n=N_INSTANCES, h=H, n_sites=N_SITES, n_target=N_TARGET)`
+
+固定种子：先按条件二项抽装载总数，再不放回抽空格，计算 L。
+
+### `half_last_digit(decimals)`
+
+
+
+### `level_entries(p)`
+
+
+
+### `monte_carlo_runs()`
+
+
+
+### `build()`
+
+
+
+### `csv_rows(levels)`
+
+
+
+### `main(argv=None)`
+
+
+
+## [fast_loading.py](scripts/fast_loading.py)
+
+arXiv:2604.08669 Fig. 3. Supply and local geometry for i.i.d. loading.
+
+Supply counts all draws. Displacement bounds condition on adequate supply.
+Only the local nearest-source distance is floored and capped. Its expected
+value cannot be used as a simulation of either assignment algorithm.
+
+### `_betacf(a, b, x)`
+
+Numerical Recipes Lentz 续分式；返回 I_x(a,b) 的比值部分。
+
+### `_betai_log(a, b, x)`
+
+I_x(a,b)。返回 (log 自然值, 双精度值)；极小时值可下溢为 0.0，log 仍准。
+
+### `binom_le(k, n, p)`
+
+P[Bin(n,p) <= k]。
+
+### `binom_le_log10(k, n, p)`
+
+P[Bin(n,p) <= k]，返回 (log10, 值)。尾极小时值可下溢、log10 仍准。
+
+### `binom_ge(k, n, p)`
+
+P[Bin(n,p) >= k]。
+
+### `binom_ge_log10(k, n, p)`
+
+P[Bin(n,p) >= k]，返回 (log10, 值)。
+
+### `circle_counts(r_max)`
+
+C_r = #格点 (dx,dy)，欧氏距离严格小于 r（r 为正整数阈值）。
+
+### `disjoint_subsets(r, target_side=TARGET_SIDE)`
+
+间距 2r 的互不相交目标子集大小（空球半径 <r 互不相交）。
+
+目标边长 target_side，取 0,2r,4r,... < target_side，两轴各
+floor((target_side-1)/(2r)) + 1 个位置；Chebyshev 间距 2r 保证欧氏
+距离 >=2r，开球（半径 <r）两两不相交，对应事件在独立装载下独立。
+
+### `_ball_offset_list(m)`
+
+返回半径 < m 的格点偏移表 [(dx,dy), ...]。
+
+### `second_moment_pmf(m)`
+
+m 的空球事件的 N_m 的二阶矩所需几何量。
+
+对偏移 δ=(i,j)，返回 overlap(δ)=|B∩(B+δ)| 的字典 {δ: overlap}；
+由三角形不等式，|δ|>=2m 时 overlap=0，不进表；这里枚举行 |i|,|j| < 2m。
+
+### `_site_pairs_offset_sum(target_side, i, j)`
+
+矩形 target_side×target_side 中偏移 (i,j) 的点对数（有序对）。
+
+### `supply_prob(p)`
+
+q(p)=P[Bin(16129,p)<=10200]（即 <10201），附对数与生存尾。
+
+### `avg_distance_lb(p, C)`
+
+不筛样时的局部统计，最近原子距离取整后截到 13。
+
+每个空目标格点 v 的指派原子至少位移 d_v（最近原子距），总位移 >=
+sum_v d_v；E[d_v] >= sum_{m>=1} P(B_m(v) 全空) = sum (1-p)^{C_m}。
+
+### `max_distance_lb_disjoint(p, C, K)`
+
+不筛样时，局部最近距离最大值的期望下界。
+
+M 为各目标到最近原子的最大距离，下取整后截到 13。
+P(M>=1)=1-p^10201（至少一个目标空位）；对 m>=2，互不相交子集上
+出现一个半径<m 空球（概率 (1-p)^{C_m}）则 P(M>=m) 至少为
+1-(1-(1-p)^{C_m})^{K_m}。累计求和得 E[floor(M)] 的下界。
+
+### `max_distance_lb_second_moment(p, C, m, target_side=TARGET_SIDE, n_target=N_TARGET, empty=None)`
+
+P(M>=m) 的二阶矩下界：P(N_m>=1) >= E[N_m]^2 / E[N_m^2]。
+
+其中 N_m 为目标内出现半径<m 空球的目标格点数。E[N_m^2] 用平移不变
+的重叠表精确计算（目标矩形距阵列边界足够远，空球不越界）。
+target_side/n_target 供测试传入小目标以独立核对。
+
+### `max_distance_lb_combined(p, C, K)`
+
+组合下界：m=1 用精确 P(M>=1)，m=2,3 用二阶矩，其余用互不相交子集。
+
+### `max_distance_upper_tails(p, C)`
+
+最近原子距离最大值的联合界 P(M>=m) <= min(1, 10201 (1-p)^{C_m})。
+
+### `conditional_empty(count, p, n=N_SITES, k=N_TARGET)`
+
+Probability a fixed set is empty given at least k atoms in n sites.
+
+### `conditional_bounds(p, C)`
+
+
+
+### `solve_bisect(f, target, lo, hi, iters=60)`
+
+二分求 f(p)=target 的根；f 单调不减，域 (lo, hi)。
+
+### `thresholds()`
+
+反解装载率：整批可行概率到 0.5/0.9/0.99 及 q=1e-4 的 p。
+
+### `thresholds.batch(p)`
+
+
+
+### `coarse_loading_grid()`
+
+metrics.json 用的装载率表（覆盖论文 50-80% 范围并含 P0）。
+
+### `fine_loading_grid()`
+
+comparison.csv 用的细装载率表（0.01 步长覆盖 50-80%，外加 P0）。
+
+### `_supply_row(p)`
+
+
+
+### `_distance_row(p, C, K)`
+
+
+
+### `_merged_row(p, C, K)`
+
+
+
+### `build()`
+
+
+
+### `_csv_rows()`
+
+
+
+### `write_output(result, out)`
+
+
+
+### `main(argv=None)`
+
+
+
+## [fast_matching.py](scripts/fast_matching.py)
+
+FAST Fig. 3 conditional Hungarian baseline, no GNN or optical transport.
+
+### `build(folder)`
+
+
+
+### `build.array(dtype)`
+
+
+
+### `grid(side, pitch)`
+
+
+
+### `assignment(solve, n, sites, radius=200)`
+
+
+
+### `run(solve, i, p=0.8)`
+
+
+
+### `summarize(rows)`
+
+
+
+### `evaluate(out, workers)`
+
+
+
+## [fast_spacing.py](scripts/fast_spacing.py)
+
+Geometry-only lower bounds for FAST Fig.3; Python standard library.
+
+### `layer_expectation(distances, p=P, k=K)`
+
+E[min(nearest occupied distance,d[k-1])]; exact truncated layers.
+
+Ties can be processed separately: their geometric masses telescope.
+If all sites are empty this finite surrogate equals the truncation radius.
+
+### `local_distances(x, y, side=127)`
+
+A 17x17 patch contains the global nearest 32, including boundaries.
+
+From the nearest lattice site, choose six inward coordinates per axis.
+These 36 sites are within sqrt(2)*5.5 < 8.5 of the target. Every
+omitted site is >=8.5 away in at least one coordinate. Targets must
+lie inside the initial square, as they do throughout this scan.
+
+### `nearest_bound(spacing)`
+
+
+
+### `potential(spacing, a)`
+
+
+
+### `potential_bound(spacing)`
+
+
+
+### `merge_intervals(intervals)`
+
+
+
+### `excluded_intervals(rows, threshold, field='lower_bound')`
+
+Every returned point has a Lipschitz-certified bound > threshold.
+
+Endpoints themselves can be equality; intervals are open there except
+physical endpoints whose sampled lower bounds strictly exceed threshold.
+
+### `build(step=0.001)`
+
+
 
 ### `main()`
 
@@ -435,6 +1060,356 @@ The global centroid distance is relative to the image centre, not a local
 tweezer position error. Off-grid fields use the continuous DFT. Phase std is a reduced-grid
 comparison; the image centroid is not calibrated in nm.
 
+## [hologram_phase.py](scripts/hologram_phase.py)
+
+Archived Fig.3 phase diagnostics; standard library only.
+
+### `quantile(xs, p)`
+
+
+
+### `analyze(data, repeats=10000)`
+
+
+
+### `main()`
+
+
+
+## [lin_complex.py](scripts/lin_complex.py)
+
+Fig. 3 paired loss comparison: L1 amplitude + L2 phase vs third-party complex loss.
+
+Paper: PRL 135, 060602 (2025) / arXiv:2412.14647v1, Fig. 3 AI hologram
+generation.  The local reconstruction is fixed exactly as in
+HOLOGRAM_AI_COMPARISON.md (network, initialization order, data order, seed,
+30 epochs, batch 16, fixed first-102 / last-26 split).  This script reruns that
+fixed condition twice on the archived dataset, changing only the training loss:
+
+  * paper-described : amplitude L1 + phase L2 (hologram_ai.hologram_loss)
+  * third-party     : loss = mean( w |A_pred exp(i phi_pred) - A_t exp(i phi_t)|^2 )
+                      with w = 200 where A_t > 0.1, else 1.
+
+The complex loss is an independent implementation of the formula reported in
+ahouharuka/ai-hologram-rearrangement (AI/AI_10.py L34-55, commit
+b8344d0678df520e3eb45677b5177522d35ed7a0).  Only the loss form is reused; that
+repo's U-Net, 90/10 split, batch 32 and 50 epochs are deliberately NOT used so
+the two losses stay paired under the identical local configuration.
+
+Output (`--outdir`) is `metrics.json` and `comparison.csv`.  Per-sample phase
+error std uses the phase-only-SLM projected evaluation
+(hologram_ai.evaluate_prediction), compared column-by-column with the ~0.2 rad
+Fig. 3 reference.  No hyper-parameter tuning and no model selection.
+
+Run example (research/quantum-paper-lab):
+  python directions/rearrangement/scripts/lin_complex.py \
+      --data directions/rearrangement/results/hologram-ai-corrected-20261102/metrics.dataset.npz \
+      --outdir replay/lin-single
+
+### `compute_split(n)`
+
+Fixed first-80% / last-20% split; 128 samples -> 102/26 (archived run).
+
+### `compute_loss_weights(target_amp, threshold=THRESHOLD, value=WEIGHT_HIGH)`
+
+w = value where A_t > threshold and 1 otherwise (strict >, per L34-55).
+
+### `complex_loss(pred, target, threshold=THRESHOLD, value=WEIGHT_HIGH)`
+
+mean( w |A_pred exp(i phi_pred) - A_t exp(i phi_t)|^2 ).
+
+Expanded in real/imag parts (same value as the complex modulus squared but
+avoids complex autograd): |z|^2 = (A_p cos phi_p - A_t cos phi_t)^2
+                                   + (A_p sin phi_p - A_t sin phi_t)^2.
+The exp(i phi) form makes the phase naturally 2*pi-periodic.
+
+### `train_model(model, inputs, targets, loss_fn, epochs=30, batch=16, lr=0.001, seed=DEFAULT_SEED, verbose=True)`
+
+Adam training with the same seed/order semantics as run_hologram_ai.train.
+
+`torch.manual_seed(seed)` followed by a separately seeded generator for
+randperm give the two arms the same initialization and batch order.
+
+### `sibling_samples_path(data_path)`
+
+
+
+### `load_dataset(data_path)`
+
+
+
+### `evaluate_model(model, inputs, samples, split)`
+
+Projected phase-only-SLM per-sample physics metrics (Fig. 3 reference).
+
+### `aggregate(metrics)`
+
+
+
+### `threshold_diagnostics(targets, threshold=THRESHOLD, value=WEIGHT_HIGH)`
+
+Coverage of the A_t > 0.1 mask on the raw local teacher amplitudes.
+
+### `quantile(xs, p)`
+
+
+
+### `paired_bootstrap(deltas, seed=19100, repeats=10000)`
+
+Resample the fixed held-out rows (with replacement); percentiles only
+describe this 26-sample held-out set, not training seeds or the paper.
+
+### `reference_summary(values, reference=REFERENCE_PHASE_STD_RAD)`
+
+
+
+### `_clean(value, path, nonfinite)`
+
+Recursively replace non-finite floats with None and record their paths.
+
+Keeps the JSON dump alive when a loss diverges (NaN), so a failed training
+attempt is still reported instead of crashing the whole run.
+
+### `_write_csv(path, split, phase_l1l2, phase_complex, reference=REFERENCE_PHASE_STD_RAD)`
+
+
+
+### `summarize_seeds(folder)`
+
+
+
+### `main(argv=None)`
+
+
+
+## [mmh_center.py](scripts/mmh_center.py)
+
+Exact rational target geometry; MMH bottleneck only, standard library.
+
+### `geometry(width, target, layout)`
+
+Return denominator and scaled integer targets (source lattice units).
+
+### `adjacency(atoms, targets, scale, q)`
+
+Enumerate nearby source lattice points, never the dense distance matrix.
+
+### `matching(adj)`
+
+
+
+### `bottleneck(atoms, targets, scale)`
+
+
+
+### `bottleneck.match(q)`
+
+
+
+### `frames(q, scale)`
+
+
+
+### `run()`
+
+
+
+### `main()`
+
+
+
+## [mmh_cost.py](scripts/mmh_cost.py)
+
+Exact sparse integer assignment, with rectangular primal/dual certificates.
+
+### `allowed_edges(atoms, targets, q)`
+
+
+
+### `certify(adj, n, chosen, u, v)`
+
+
+
+### `solve(adj, n)`
+
+
+
+### `run()`
+
+
+
+### `main()`
+
+
+
+## [mmh_lattice.py](scripts/mmh_lattice.py)
+
+Independent integer-lattice bottleneck and printed Table 1 consistency.
+
+### `frames(q)`
+
+
+
+### `matching(atoms, targets, q)`
+
+
+
+### `bottleneck(atoms, targets)`
+
+
+
+### `feasibility(distance, time, n=20)`
+
+
+
+### `feasibility.search(c, s, acc)`
+
+
+
+### `run()`
+
+
+
+### `main()`
+
+
+
+## [mmh_loading.py](scripts/mmh_loading.py)
+
+Exact conservative inversion of full-target supply bounds; Python 3.11.
+
+### `binomial_tail(n, k, a, b=GRID)`
+
+Exact numerator over b**n for p=a/b.
+
+### `neighborhoods(w, h)`
+
+
+
+### `conditional_cdf(w, h, ns, a)`
+
+E_q implies acceptance; ratio is exact before outward quantization.
+
+### `frames(q)`
+
+
+
+### `distribution(cdf, cost)`
+
+
+
+### `convolution(pmf, cap, trials=20)`
+
+
+
+### `budgets(d, t)`
+
+
+
+### `bounds(w, h, d, t, a, ns=None)`
+
+
+
+### `fraction(num, den)`
+
+
+
+### `invert(w, h, d, t)`
+
+
+
+### `invert.evaluate(a)`
+
+
+
+### `invert.excluded(a)`
+
+
+
+### `run()`
+
+
+
+### `main()`
+
+
+
+## [mmh_supply.py](scripts/mmh_supply.py)
+
+Hall supply bounds for the archived centered Bernoulli lattice (stdlib).
+
+### `tail(n, k)`
+
+Exact P(Bin(n,3/4)>=k), as integer numerator / 4**n.
+
+### `frames(q)`
+
+
+
+### `subsets(w, h)`
+
+One nested square per inward layer, including the full target.
+
+### `square_distance(x, y, lo, hi)`
+
+
+
+### `neighborhoods(w, h)`
+
+
+
+### `cdf_bounds(w, h, groups)`
+
+Upper CDF conditional on acceptance; never multiply subset tails.
+
+### `distribution(cdf, cost)`
+
+
+
+### `convolve(pmf, cap, n=20)`
+
+Exact integer convolution truncated above a nonnegative total budget.
+
+### `probability(num, den)`
+
+
+
+### `archived_bound(x, groups)`
+
+
+
+### `run()`
+
+
+
+### `main()`
+
+
+
+## [mmh_ties.py](scripts/mmh_ties.py)
+
+Minimize the bottleneck among archived unconstrained squared-cost optima.
+
+### `tie_optimum(atoms, targets, cost, lower, upper)`
+
+Integer lattice costs; no atom or reassignment is removed.
+
+### `tie_optimum.evaluate(q)`
+
+
+
+### `run()`
+
+
+
+### `write_results(result, outdir)`
+
+
+
+### `main()`
+
+
+
 ## [paper_1d.py](scripts/paper_1d.py)
 
 Evaluation helpers for arXiv:2401.04893v1; reuse SciPy assignment and SB3.
@@ -489,6 +1464,18 @@ rewards and final state. This does not mask actions or rescue the policy.
 ### `sha256(path)`
 
 计算 Path 指向文件的 SHA256，用于关联配置和权重；文件不存在时抛错。
+
+## [plot_atomflow_grid.py](scripts/plot_atomflow_grid.py)
+
+Draw new binary grids and the signed occupancy residual from the cell table.
+
+### `plot(folder)`
+
+
+
+## [plot_ppm_markers.py](scripts/plot_ppm_markers.py)
+
+Plot Li Fig.5 marker means and standard deviations against replayed counts.
 
 ## [ppm.py](scripts/ppm.py)
 
@@ -608,6 +1595,342 @@ reduced 匹配保持目标区内已填原子不动，只用区外原子填补未
 数），方形阵列即边长。任何时刻每格点至多一个原子由 feasible_batch
 与守恒检查保证。
 
+## [ppm_budget.py](scripts/ppm_budget.py)
+
+Li Fig.5 local scheduler budget; replay requires only the standard library.
+
+### `packed(x)`
+
+
+
+### `digest(x)`
+
+
+
+### `key(r)`
+
+
+
+### `generated_case(dataset, size, trial)`
+
+
+
+### `validate(records, trials=1000, datasets=DATASETS, sizes=SIZES)`
+
+
+
+### `evaluate(task)`
+
+
+
+### `load_reused(root=ROOT, generator=generated_case)`
+
+
+
+### `mean_sd(values)`
+
+
+
+### `summarize(records)`
+
+
+
+### `write_outputs(output, records, provenance)`
+
+
+
+### `main(argv=None)`
+
+
+
+## [ppm_columns.py](scripts/ppm_columns.py)
+
+Local column deficit filling; standard library only, not author PPM.
+
+### `class ColumnsScheduler(RectScheduler)`
+
+
+
+### `ColumnsScheduler.__init__(self, *args)`
+
+
+
+### `ColumnsScheduler.run_batch(self, kind, line, moves)`
+
+
+
+### `ColumnsScheduler.row_counts(self)`
+
+
+
+### `ColumnsScheduler.column_plan(self, col, counts)`
+
+DP includes stationary atoms, so order also constrains blockers.
+
+State: last destination -> (negative filled deficits, distance, endpoints).
+For a fixed endpoint the lexicographically best prefix dominates every
+other prefix: future options depend only on that endpoint.
+
+### `ColumnsScheduler.build(self)`
+
+
+
+### `evaluate(case, scheduler)`
+
+
+
+### `digest(value)`
+
+
+
+### `evaluate_pair(case)`
+
+
+
+### `summarize(records)`
+
+
+
+### `replay_full(old)`
+
+
+
+### `full_budget(workers)`
+
+
+
+### `write_outputs(outdir, records, archive, full=False)`
+
+
+
+### `main(argv=None)`
+
+
+
+## [ppm_markers.py](scripts/ppm_markers.py)
+
+Compare Li et al. Fig. 5 means and error bars at the actual marker positions.
+
+### `samples(old=OLD, fresh=SOURCE / 'new.jsonl.gz')`
+
+
+
+### `compare(rows, reference)`
+
+
+
+### `run(output)`
+
+
+
+## [ppm_rectangular.py](scripts/ppm_rectangular.py)
+
+矩形源 PPM 高密度调度仿真（可回放、可复跑）。
+
+按 Optics Express 33, 50034 (2025)（DOI 10.1364/OE.578094）Fig.5 矩形源条件
+做一个**本地约定**的搬运仿真：
+
+- 几何：L 行 × M=ceil(2.5L) 列；目标为居中 L×L 块（列 [c0, c0+L-1]）。
+- 装载：50% 独立 Bernoulli；目标约占源格数的 40%。
+- 位置匹配含义：还原到"同排优先"，代价形式取论文 §3.3 的
+  C' = |Δr| + 0.01|Δc|；本实现用逐行保序压实 + 少量按列转运的自洽构造，
+  不是论文未公开的全局匹配求解器，也不声称与作者调度一致。
+- 调度阶段（本地扩展，未公开部分）：
+  0. 走廊清空：把第 0 列（左走廊）沿途做清理，作为竖直转运通道；
+  1. 行缺额重平衡：满行把*最左端*原子捐到缺额行（列 0 走廊竖直移动，
+     缺额行左缘逐格停靠，列中其他原子保持次序联动）；
+  2. 逐行保序压实：每一行一次批，把该行原子保序填进目标块，剩余留在外侧。
+- 每批限一行或一列；行/列内保序、不穿透；同时执行性用回放逐批验证。
+
+指标定义（口径与 PPM_COMPARISON.md 一致，不与"总路程"混淆）：
+- steps            = 线移动批次数（每批限一行或一列）；
+- parallel_displacement = 各批最大位移之和（并行口径）；
+- total_displacement    = 各原子移动路程之和（格点）；
+- longest_path          = 单原子最大总路程。
+
+输出：--output 指定 metrics.json 路径，并在同目录生成 comparison.csv。
+结果确定性可复跑，不含机器路径或时间戳。
+
+### `mix64(x)`
+
+
+
+### `derive_seed(parts)`
+
+把 (数据集号, L, trial, ...) 稳定派生为一个 64 位整型种子（可复跑）。
+
+### `source_shape(L)`
+
+矩形源：(行数=L, 列数=ceil(2.5L))，返回 (M, c0)。
+
+### `target_block(L, M, c0)`
+
+
+
+### `make_board(L, seed)`
+
+50% 独立装载的矩形源；返回 (source_sites, target_sites)。
+
+### `budget_cases(n_seeds)`
+
+按论文预算 L=30、32 各 n_seeds 个独立种子（种子方案 [20261215,0,L,trial]）。
+
+### `load_archived_cases(path)`
+
+读取 cases.jsonl.gz（run_ppm.py 格式），取 paper-rect 的初态/目标。
+
+### `check_archive(cases)`
+
+
+
+### `class LocalInfeasible(Exception)`
+
+本地构造无法继续（守护性失败，正常样本不应触发）。
+
+### `class RectScheduler()`
+
+矩形源搬运调度：Clear-corridor → transfer → row-compact。
+
+### `RectScheduler.__init__(self, L, source_sites, target_sites)`
+
+
+
+### `RectScheduler._first_empty_ge(self, r, lo)`
+
+
+
+### `RectScheduler._atom_disp(self, s, t)`
+
+
+
+### `RectScheduler.verify_batch(self, kind, line, raw_moves)`
+
+
+
+### `RectScheduler.run_batch(self, kind, line, raw_moves)`
+
+
+
+### `RectScheduler._clear_col0(self, r)`
+
+若 (r,0) 有原子，靠最左连续块右移一格把它清成空位。
+
+### `RectScheduler.transfer_left(self, s, d)`
+
+把满行 s 的最左端原子经第 0 列转运到缺额行 d 的左缘。
+
+### `RectScheduler._nearest_supplier(self, d, supply)`
+
+
+
+### `RectScheduler.compact_row(self, r)`
+
+
+
+### `RectScheduler.build(self)`
+
+
+
+### `RectScheduler.metrics(self)`
+
+
+
+### `evaluate_case(case)`
+
+
+
+### `mean_std(values)`
+
+
+
+### `summarize(records)`
+
+
+
+### `fit_scaling(records, dataset, field)`
+
+
+
+### `linreg(xs, ys)`
+
+
+
+### `load_old_summary(path)`
+
+
+
+### `write_outputs(records, out_path, old_metrics, archive_name, n_budget)`
+
+
+
+### `main(argv=None)`
+
+
+
+## [ppm_square.py](scripts/ppm_square.py)
+
+归档方形源的确定性保序调度；本地补充分析，非作者 PPM。
+
+### `load_cases()`
+
+
+
+### `class SquareScheduler(RectScheduler)`
+
+列均衡→行分配→目标列压实；复用逐批碰撞回放。
+
+### `SquareScheduler.__init__(self, case)`
+
+
+
+### `SquareScheduler.line(self, kind, i)`
+
+
+
+### `SquareScheduler.place(self, kind, i, destinations)`
+
+
+
+### `SquareScheduler.build(self)`
+
+
+
+### `calculate()`
+
+
+
+### `main(argv=None)`
+
+
+
+## [ppo_astar.py](scripts/ppo_astar.py)
+
+Local lazy A* shortest paths, not the author's implementation; stdlib only.
+
+### `successors(state)`
+
+
+
+### `replay(initial, actions)`
+
+
+
+### `astar(initial, max_expansions=100000)`
+
+
+
+### `stats(values)`
+
+
+
+### `run(sizes, episodes, budget)`
+
+
+
+### `main()`
+
+
+
 ## [ppo_environment.py](scripts/ppo_environment.py)
 
 Gymnasium adapter for the 1D task in arXiv:2401.04893v1, Algorithm 1.
@@ -658,6 +1981,186 @@ Paper's 2→4→8→12 channels, kernels 7/5/3, BN/ReLU; separate actor/critic.
 ### `PaperCNN.forward(self, observations)`
 
 将 (batch, 2, sites) 张量编码为展平特征，训练/推理模式由 SB3 控制。
+
+## [ppo_exact.py](scripts/ppo_exact.py)
+
+Exact shortest-move statistics for arXiv:2401.04893v1 Table 3 (1D rearrangement).
+
+Model (shared with configs/ppo-paper-v1.json, scripts/paper_1d.py):
+  * N sites; each site independently occupied with probability p=0.6.
+  * Left half atoms move right (+1), right half atoms move left (-1). The two
+    central sites can exchange (one step across the centre), but no atom passes
+    beyond the opposite central site.
+  * Goal: fill the central 40%, positions [3N/10, 7N/10).
+
+This module computes EXACTLY (combinatorial counting, no sampling)
+  * the reachable rate,
+  * the mean and population std of the shortest legal move count, reported
+    both success-conditionally and over all episodes with failures counted as 0.
+
+Every half has distinct distances from its centre (each site is one distance
+level), so the k-th nearest atom always has distance >= k-1.  Consequences used
+below (and cross-checked against exhaustive BFS in --verify for N=10 and N=20):
+
+  * balanced feasible  <=>  c >= m atoms in the half,
+  * lender feasible    <=>  c >= m+1 atoms,
+  * exactly-(m-1)-atom short side is feasible iff the centre site is empty.
+
+Half quantities (m = N/5 targets per half, C = m(m-1)/2 = target-distance sum):
+  B   = sum of the m nearest distances - C            (balanced cost)
+  V   = 0 if the centre site is occupied else the m-th nearest distance
+        (B - short-cost; the wasted atom when the half skips its centre target)
+  U   = (m+1)-th nearest distance + 1, or infinity if c < m+1
+        (extra cost when this half supplies the crossing target)
+
+For two halves with cL,cR >= m the true minimum equals
+  B_L + B_R - max(0, V_L - U_R, V_R - U_L)
+(the best of the three target splits: balanced, left-short+right-lender, or
+right-short+left-lender).  When exactly one half has c = m-1 (centre empty) and
+the other has c >= m+1 the minimum is S_short + Lend.  All other configurations
+are unreachable.  Only the per-half joint distribution of (V, U) is needed for
+the correction term; it has a closed form in terms of binomial coefficients.
+
+The combinatorial identities for the order statistics of non-centre distances
+b_1 < ... < b_k of the N = H-1 non-centre sites are
+  P(b_k = v)            = C(v-1, k-1) p^k q^(v-k)
+  P(b_k=x, b_{k+1}=y)   = C(x-1, k-1) p^(k+1) q^(y-k-1)
+  E[sum b_1..b_k | b_k=v]            = v(k+1)/2
+  E[(sum b_1..b_k)^2 | b_k=v]        = v^2 + 2v E[w] + Var(w) + E[w]^2,
+with w a uniformly random (k-1)-subset of {1..v-1},
+E[w]=(k-1)v/2, Var(w)=(k-1)v(v-k)/12.
+
+CLI:  python3 scripts/ppo_exact.py --output <dir>/metrics.json [--verify]
+Writes metrics.json and a sibling comparison.csv.  Stdlib only; rerunnable;
+no machine paths or timestamps.
+
+### `plan_cost(initial)`
+
+Minimize over the three ways of filling the central pair, or return None.
+
+### `archive()`
+
+
+
+### `half_distrib(n, p)`
+
+Closed-form per-half joint distribution of (V, U) for balanced halves.
+
+Returns (mass, bsum): dicts keyed by (V, U) with U=None meaning infinity.
+mass[k] = P(state k), bsum[k] = P(state k) * E[B | state k].
+Only balanced-feasible halves (c >= m) appear.
+
+### `half_distrib.add(key, mm, bs)`
+
+
+
+### `partA_correction(mass, bsum)`
+
+Expectations of M, M^2 and B*M over both-halves-balanced episodes.
+
+M = max(0, V_L - U_R, V_R - U_L) with U=infinity for states that cannot
+lend.  Returns (EM, EM2, EBM) where EBM = E[B_L * M * 1[both balanced]].
+
+### `balanced_moments(n, p)`
+
+Single-half balanced moments.
+
+Returns (Pb, EB, EB2) with Pb = P(c>=m), EB = E[B*1[balanced]],
+EB2 = E[B^2*1[balanced]].
+
+### `balanced_moments.pbin(k)`
+
+
+
+### `short_moments(n, p)`
+
+Exactly-(m-1)-atom short side (centre empty, always feasible).
+
+Returns (Pc, ES, ES2): probability and E[S], E[S^2] for the short side with
+S = sum b_1..b_{m-1} - C.
+
+### `lender_moments(n, p)`
+
+Lender side (c >= m+1): Lend = sum first m+1 distances - C + 1.
+
+Returns (Pl, EL, EL2).
+
+### `lender_moments.pbin(k)`
+
+
+
+### `exact_stats(n, p=LOADING_PROBABILITY)`
+
+Exact reachable rate and move mean/std for one Table-3 size.
+
+Returns a dict with 'reachable_rate', 'succ' and 'all' mean/std (population
+std, ddof=0) where 'all' counts unreachable episodes as 0 moves.
+
+### `brute_bfs(n)`
+
+Reverse multi-source BFS over all 2^N states; shortest move counts.
+
+Only for small N (exhaustive cross-check).  Returns dict state_bits -> cost.
+Correctly handles the two central targets (a left atom can move into H, a
+right atom into H-1): a predecessor of state with occupied site i is either
+i-1 (when i-1 is in the left half and empty) or i+1 (when i+1 is in the
+right half and empty).
+
+### `verify()`
+
+Exhaustive BFS cross-check for N=10 and N=20. Returns list of reports.
+
+### `build_series()`
+
+Compute exact statistics for all eight Table-3 sizes.
+
+### `main(argv)`
+
+
+
+## [ppo_loading.py](scripts/ppo_loading.py)
+
+Finite-population shortest legal moves; stdlib only, no sampling.
+
+### `choose(n, k)`
+
+
+
+### `order(h, c, k)`
+
+(last position, probability, mean sum, variance sum), positions 1..h.
+
+### `half(n, c)`
+
+
+
+### `half.moments(name, z, k, shift)`
+
+
+
+### `correction(a, b)`
+
+E[M], E[M²], E[(B_left+B_right)M] for V_a > U_b.
+
+### `pair(a, b)`
+
+
+
+### `finish(r, e, q)`
+
+
+
+### `statistics(n, fixed=True)`
+
+
+
+### `build()`
+
+
+
+### `main()`
+
+
 
 ## [ppo_method.py](scripts/ppo_method.py)
 
@@ -710,6 +2213,49 @@ Stable digest of weights AND Adam tensors, independent of zip timestamps.
 ### `mode_diagnostic(model)`
 
 Compare a real rollout batch before any optimizer step; restore BN state.
+
+## [ppo_sampling.py](scripts/ppo_sampling.py)
+
+Table 3: deterministic Chernoff bounds; Python 3.11 standard library only.
+
+### `half_mgf(n, t, p=0.6)`
+
+Positive order-statistic DP, returning B mass, V/U marginals, short/lender.
+
+dp[k] sums exp(t*sum first min(k,m) distances) over prefixes with k
+atoms; k=m is retained until the next atom arrives. After that arrival
+the suffix integrates to one, so no occupied-site tail is enumerated.
+B=sum first m distances-C; short=sum all m-1 distances-C;
+lender=sum first m+1 distances-C+1.
+
+### `reachable_mgf(n, t, p=0.6)`
+
+Unnormalised E[exp(t*D) 1[reachable]].
+
+In balanced halves, correction=max(0,Vl-Ur,Vr-Ul).
+U>V within each half, hence the two strictly positive events are disjoint.
+Independent V and U marginals suffice; their positive correction terms
+replace the corresponding uncorrected terms in Bmass**2.
+
+### `mgf(n, t, conditional=False, p=0.6)`
+
+
+
+### `chernoff(n, threshold, conditional=False, episodes=1000)`
+
+Any evaluated t>=0 is valid; golden search affects tightness only.
+
+### `chernoff.objective(t)`
+
+
+
+### `build()`
+
+
+
+### `main()`
+
+
 
 ## [ppo_training.py](scripts/ppo_training.py)
 
@@ -777,6 +2323,350 @@ Fails on stale atom identities, collisions, repeated sources/destinations,
 non-unit or inconsistent motion. All positions update simultaneously.
 
 ### `plan(occupancy, target_side, iterations=4)`
+
+
+
+## [qrm_cycles.py](scripts/qrm_cycles.py)
+
+Fixed clock-count hypotheses for QRM; not an HLS implementation.
+
+### `decode(y)`
+
+
+
+### `graph_interval(y)`
+
+
+
+### `integer_cycles(interval)`
+
+
+
+### `intersect(intervals)`
+
+
+
+### `conflicts(constraints)`
+
+All minimum-cardinality infeasible subsets, deterministic order.
+
+### `schedule(width, latency)`
+
+
+
+### `constraint(label, interval, kernel)`
+
+
+
+### `evaluate()`
+
+
+
+### `write(output)`
+
+
+
+## [qrm_inverse.py](scripts/qrm_inverse.py)
+
+Inverse two-move search for QRM Fig.4 under Fig.6 slot/enable semantics.
+
+### `load_schedule()`
+
+
+
+### `pack(q)`
+
+
+
+### `bit(x, r, c)`
+
+
+
+### `encode(x)`
+
+
+
+### `stage(x, axis, slot, mask)`
+
+
+
+### `stages(order, slots)`
+
+
+
+### `sweep_map(start, order, slots)`
+
+
+
+### `replay_step(x, axis, slot, mask)`
+
+
+
+### `replay(start, order, slots, masks)`
+
+
+
+### `solve_quadrant(flip, move1, move2, order1, order2, slots)`
+
+
+
+### `solve_quadrant.finish(i, st)`
+
+
+
+### `compute()`
+
+
+
+### `write_outputs(output, data)`
+
+
+
+### `main()`
+
+
+
+## [qrm_parallel.py](scripts/qrm_parallel.py)
+
+QRM 4x4 single-quadrant parallel-stage enumeration (arXiv:2411.12401v1).
+
+Extension of scripts/qrm_reachable.py: the fixed four-round sweep (H then V,
+slots from the target outward) is re-expressed in *parallel stages*, where one
+stage is one (axis, slot) command applied to all four lines at once.  That is
+the row/column concurrency the paper's AOD batches use in scripts/qrm.py, and
+moving a whole line either does nothing or strictly increases the occupancy
+bitmask, so the state DAG is exact and the shortest-stage values below are
+exact (backward DP over integer-ordered states).  The serial line-action model
+(24 actions, one line-slot move at a time) is kept as the no-parallelism
+extreme and reproduces the existing arbitrarily-serial upper bound.
+
+Local conventions (the paper does not define these):
+  * 4x4 quadrant, target = bottom-right 2x2 (Fig.4 normalisation).
+  * Parallel stage = (axis, slot) with slot >= n-t = 2; the fixed rule never
+    applies slot-1 moves, so slot-1 stages are excluded from the primary
+    parallel model (a slot-1 sensitivity is reported separately).
+  * One round = H3,H2 then V3,V2 (4 stages); four rounds = 16 stages.
+  * "alternating" = the pass order inside each round alternates H-led /
+    V-led rounds. This is a local baseline, not the author's schedule.
+  * No training, no sampling, no latency or resource extrapolation.
+Deterministic, Python 3 standard library only.
+
+### `build_actions(n)`
+
+All serial line-slot prefix actions for an n x n quadrant.
+
+Returns tuples (axis, slot, line, prefix_mask, hole_bit, step).
+axis 0 = horizontal (move right, step 1), axis 1 = vertical (step n).
+
+### `stage_map(n)`
+
+Group line actions by (axis, slot).
+
+### `stage_types(n, t)`
+
+Stages of the fixed rule for an n x n quadrant with target side t.
+
+### `line_move(s, act)`
+
+
+
+### `stage_move(s, stage, table)`
+
+
+
+### `target_of(n, t)`
+
+
+
+### `shortest_dist(n, t, successors)`
+
+Backward DP over the integer-ordered DAG.
+
+Every non-trivial move increases the bitmask, so all successors y > s and
+are already resolved when scanning s downward.  Returns a list of minimum
+stage/action counts, or None when the target is unreachable.
+
+### `apply_rounds(s, rounds, order, table)`
+
+
+
+### `fixed_point(s, order, table)`
+
+
+
+### `alternating_order(round_index)`
+
+H-led / V-led pass order alternating by round (local baseline).
+
+### `histogram(dist)`
+
+
+
+### `compute()`
+
+
+
+### `main()`
+
+
+
+## [qrm_pipeline.py](scripts/qrm_pipeline.py)
+
+Exact finite diagnosis of the visible two-stage Fig.6 projection.
+
+### `observations()`
+
+
+
+### `simulate(row, initial, enables, mode, command)`
+
+Boundary k completes row-index + stage == k; snapshot t follows k<t-1.
+
+### `solve(mode, command, choices=(0, 1))`
+
+
+
+### `forward_frame()`
+
+Advance the first snapshot without guessing any invisible original row.
+
+### `run()`
+
+
+
+### `main()`
+
+
+
+## [qrm_reachable.py](scripts/qrm_reachable.py)
+
+
+
+### `model(n=4, t=2)`
+
+
+
+### `move(s, a)`
+
+
+
+### `sweep(s, actions, n=4, t=2)`
+
+
+
+### `reachable(n=4, t=2)`
+
+
+
+### `compute()`
+
+
+
+### `main()`
+
+
+
+## [qrm_schedule.py](scripts/qrm_schedule.py)
+
+Fixed Fig.4 transcription and conservative schedule diagnostics (stdlib).
+
+### `parse(text, n=4)`
+
+
+
+### `encode(q, n=4)`
+
+
+
+### `split(board)`
+
+
+
+### `reflect(q, index)`
+
+
+
+### `restore(parts)`
+
+
+
+### `distance(a, b)`
+
+
+
+### `target(q)`
+
+
+
+### `sweep(q, order='HV')`
+
+
+
+### `line_stage(q, axis, shifts)`
+
+Translate every atom in each complete line, retaining all atoms.
+
+### `successors(q, axis)`
+
+
+
+### `explain(a, b)`
+
+
+
+### `compute()`
+
+
+
+### `write_outputs(output, data)`
+
+
+
+### `main()`
+
+
+
+## [read_ppm_markers.py](scripts/read_ppm_markers.py)
+
+Read Li et al. Optics Express 33 p.50040, Fig.5 paths (pdftocairo 26.06.0).
+
+### `read(svg)`
+
+
+
+## [read_qrm_schedule.py](scripts/read_qrm_schedule.py)
+
+Cross-check 320 disk centres from the Fig. 4 crop documented in the report.
+
+### `read(crop)`
+
+
+
+### `read.disk(x, y)`
+
+
+
+### `read.panel(x, y, n=4, dx=22.1, dy=22.1)`
+
+
+
+## [replay_atommovr_pairs.py](scripts/replay_atommovr_pairs.py)
+
+Observe the final target after the fixed Fig. 5c baseline moves, without new draws.
+
+### `replay(task)`
+
+
+
+### `main(output, workers)`
+
+
+
+## [replay_atommovr_rounds.py](scripts/replay_atommovr_rounds.py)
+
+Trace failed NaiveParHung inputs through the original 30 rounds and 30 more.
+
+### `batch(job)`
 
 
 
@@ -1302,6 +3192,18 @@ Tetris 位移是并行批次最大值之和，SciPy 是顺序欧氏距离和；�
 --minimum-clearance 单位为格点；--site-time-us 只换算运动段时间，绝不是
 重排总时间。固定归档中每行计划与 case 对应，结果通过 archive_line 引用。
 
+## [sample_ppm_markers.py](scripts/sample_ppm_markers.py)
+
+Extend the previous fixed Li Fig. 5 simulation to all plotted target sizes.
+
+### `init()`
+
+
+
+### `sample(output, workers)`
+
+
+
 ## [tetris.py](scripts/tetris.py)
 
 调用 aod_vs_ripa 的 Tetris 核心，仅适配输入、选中原子回放和结果记录。
@@ -1458,6 +3360,213 @@ Test Lee et al.'s squared-distance assignment on Wang Fig. 3 sequential inputs.
 Change only row displacement on compact rows where all atoms fit in the target band.
 
 ### `compare(row, seed)`
+
+
+
+## [tetris_fit.py](scripts/tetris_fit.py)
+
+
+
+### `fit(x, y)`
+
+
+
+### `fit.at(b)`
+
+
+
+### `value(x, p)`
+
+
+
+### `changes(s)`
+
+
+
+### `diagnose(x, r, b, tol=0)`
+
+
+
+### `moments(x, r, b, w)`
+
+
+
+### `run(out, root=None)`
+
+
+
+## [tetris_loading.py](scripts/tetris_loading.py)
+
+Fixed-configuration loading diagnosis; Python 3.11 standard library only.
+
+### `logcdf(n, k, p)`
+
+Log P(Bin(n,p)<=k), lower-side sum; no tail subtraction.
+
+### `q(row, p)`
+
+
+
+### `decreasing_root(fun, target)`
+
+
+
+### `cp(k, n)`
+
+
+
+### `load_rows()`
+
+
+
+### `calculate()`
+
+
+
+### `main()`
+
+
+
+## [tetris_paired.py](scripts/tetris_paired.py)
+
+Offline shared-stream diagnosis for Wang Fig.3; Python 3 standard library.
+
+### `audit_source(source)`
+
+Fail closed if the audited generator or stopping rule changes.
+
+### `batches(rows)`
+
+
+
+### `logsum(values)`
+
+
+
+### `weighted_logpmf(specs, cap)`
+
+specs=(trials, p, weight); truncate only nonnegative counts above cap.
+
+### `decimal_events(specs, intervals, precision=60)`
+
+Independent polynomial recurrence: exact rational p, Decimal arithmetic.
+
+### `event_bounds(draws)`
+
+
+
+### `summarize(items, mode)`
+
+
+
+### `build(base=BASE)`
+
+
+
+### `write_output(result, outdir)`
+
+
+
+### `main()`
+
+
+
+## [tetris_supply.py](scripts/tetris_supply.py)
+
+tetris_supply.py — 图3 原子不足（initial atom supply）精确统计对照。
+
+只读归档结果 results/tetris-fig3-20261211/{metrics,fit-loading}.json，
+不重复采样、不调用规划器。主指标：独立 Bernoulli(0.5) 装载下，给定实际阵列
+边长 side 与目标原子数 N，初态原子不足概率 P[Bin(side^2, 0.5) < N] 的精确值、
+每点 10,000 次对应的期望不足数、归档实际不足数，以及相对论文 0.18% 的
+精确二项尾概率（样本波动能解释观测差异的程度）。另附“重抽一次”诊断
+（每点多至两次独立装载，两次均不足才判失败，概率 p^2）。
+
+环境：Python 3 标准库（math/json/csv/hashlib/argparse），无第三方依赖。
+输出：确定性 JSON（paper_reproduced=false）与同目录 comparison.csv（LF 换行）。
+
+### `_betacf(a, b, x)`
+
+Numerical Recipes 的续分式（Lentz）。返回 I_x(a,b) 的比值部分。
+
+### `_betai_log(a, b, x)`
+
+精确到双精度的 I_x(a,b)，返回 (log 自然值, 值)。
+
+尾部极小（如 1e-3000）时会下溢为 0.0，但 log 仍准确，供 log10 报告使用。
+
+### `binom_le(k, n, p)`
+
+P[Bin(n,p) <= k]。
+
+### `binom_ge(k, n, p)`
+
+P[Bin(n,p) >= k]。
+
+### `binom_ge_log10(k, n, p)`
+
+P[Bin(n,p) >= k]，返回 (log10, 值)。尾极小时值下溢、log10 仍准确。
+
+### `chernoff_ge_log10(n, p, k)`
+
+严格上界（Chernoff/Sanov 大偏差）：log10(P[Bin(n,p) >= k]) <= 该值。
+
+仅当 k > n p 时给出非平凡上界；返回的是“真对数概率的一个上界”，
+即 log10(真概率) <= 返回值。
+
+### `hoeffding_le_log10(total_draws, mean, c)`
+
+严格上界（Hoeffding）：P[Z <= c] <= exp(-2 (mean-c)^2 / total_draws)，c<=mean。
+
+其中 Z 是 total_draws 个独立 Bernoulli 的和。
+
+### `forecast_geometry(group, L)`
+
+按图 3 的口径重建阵列边长与目标原子数（用于与归档互证）。
+
+### `log_cdf_le(specs, c)`
+
+Log P[sum Bin(n_i, p_i) <= c]. Nonnegative counts permit truncation at c.
+
+### `logsumexp(terms)`
+
+
+
+### `poisson_binomial_cdf_le(specs, c)`
+
+
+
+### `load_archived(base)`
+
+读归档的 28 点结果与 fit-loading；校验 metrics 哈希与记录一致。
+
+### `compute_points(metrics, fit)`
+
+逐规模计算精确不足概率、期望、二项尾值与重抽一次诊断。
+
+### `compute_aggregates(points)`
+
+逐组及全体：观测/期望/标准差/z、相对论文 0.18% 的精确尾概率与重抽一次期望。
+
+### `redraw_diagnostic(points)`
+
+重抽一次口径：每点多至两次独立装载，两次均不足才计为失败。
+
+组内不同点的不足概率不同。按尝试计数时需按各点期望尝试数 1+p 加权。
+
+### `build(base)`
+
+
+
+### `_csv_rows(result)`
+
+
+
+### `write_output(result, out)`
+
+
+
+### `main(argv=None)`
 
 
 

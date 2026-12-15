@@ -5567,6 +5567,105 @@
         "cavity-qed",
         "reproduction-methods"
       ]
+    },
+    {
+      "id": "atomflow-grid-comparison",
+      "path": "directions/rearrangement/ATOMFLOW_GRID_COMPARISON.md",
+      "title": "AtomFlow 图 7 的 24×24 重排",
+      "category": "implementation",
+      "summary": "从源图读取初态和目标，运行两版作者的 C++ 排序器，逐条回放并核对完整终态。",
+      "topic_ids": [
+        "rearrangement"
+      ]
+    },
+    {
+      "id": "bdsw-frames-comparison",
+      "path": "directions/qec/BDSW_FRAMES_COMPARISON.md",
+      "title": "BDSW 五对码的坐标和逻辑基",
+      "category": "implementation",
+      "summary": "将公开实现的四个稳定子和两列码字换到图 18 的坐标，比较表 3 和全部 1,024 个错误。",
+      "topic_ids": [
+        "noise-qec",
+        "reproduction-methods"
+      ]
+    },
+    {
+      "id": "qrm-cycles-comparison",
+      "path": "directions/rearrangement/QRM_CYCLES_COMPARISON.md",
+      "title": "QRM 图 7a 的时延和加速比",
+      "category": "implementation",
+      "summary": "读取五档矢量图点，在 250 MHz 下按四轮移位模拟两种单行时延。",
+      "topic_ids": [
+        "rearrangement"
+      ]
+    },
+    {
+      "id": "mmh-loading-comparison",
+      "path": "directions/rearrangement/MMH_LOADING_COMPARISON.md",
+      "title": "MMH 表 1 的装载率下界",
+      "category": "implementation",
+      "summary": "根据目标邻域的原子数，反求 20 次均值同时低于两项打印上端的概率可能达到 5% 所需的装载率。",
+      "topic_ids": [
+        "rearrangement"
+      ]
+    },
+    {
+      "id": "dejmps-tolerance-comparison",
+      "path": "directions/qec/DEJMPS_TOLERANCE_COMPARISON.md",
+      "title": "Deutsch 协议的千倍留存率",
+      "category": "implementation",
+      "summary": "固定两种共同目标保真度，在初始保真度 0.501 至 0.55 之间求两协议首次达标的轮数切换点。",
+      "topic_ids": [
+        "noise-qec",
+        "reproduction-methods"
+      ]
+    },
+    {
+      "id": "ed8a-envelope-comparison",
+      "path": "directions/qec/ED8A_ENVELOPE_COMPARISON.md",
+      "title": "Bluvstein 扩展数据图 8a 的共同解码条件",
+      "category": "implementation",
+      "summary": "先混合各码距累计失败率，再按原式换算每轮逻辑错误率和相邻码距抑制比。",
+      "topic_ids": [
+        "neutral-atom-decoding"
+      ]
+    },
+    {
+      "id": "zhang-gain-comparison",
+      "path": "directions/control/ZHANG_GAIN_COMPARISON.md",
+      "title": "Zhang 图 19 的增益和输入强度",
+      "category": "implementation",
+      "summary": "用式（2）和（4）对照图 19 的两组共 14 个标记，核算四种参考设置。",
+      "topic_ids": [
+        "kimble-lab",
+        "quantum-networks",
+        "reproduction-methods"
+      ]
+    },
+    {
+      "id": "takeno-threshold-comparison",
+      "path": "directions/control/TAKENO_THRESHOLD_COMPARISON.md",
+      "title": "Takeno 图 3 的阈值与损耗拟合",
+      "category": "implementation",
+      "summary": "将九档黑方块的两支光谱、实测增益、整体阈值与式（3）联立。",
+      "topic_ids": [
+        "quantum-squeezing",
+        "quantum-control",
+        "reproduction-methods"
+      ]
+    },
+    {
+      "id": "w-paths-comparison",
+      "path": "directions/control/W_PATHS_COMPARISON.md",
+      "title": "W 态图 11 和 12 的损耗路径",
+      "category": "implementation",
+      "summary": "将单个输入到输出的振幅乘以 √0.6，在两种归一方式下比较 16 个位置的 37 个原图读数。",
+      "topic_ids": [
+        "kimble-lab",
+        "quantum-characterization",
+        "quantum-networks",
+        "reproduction-methods"
+      ]
     }
   ],
   "search_goal_groups": [
@@ -8495,7 +8594,8 @@
         "w-dual-comparison",
         "w-envelope-comparison",
         "w-tangent-comparison",
-        "w-hull-comparison"
+        "w-hull-comparison",
+        "w-paths-comparison"
       ],
       "relations": [
         {
@@ -8562,6 +8662,11 @@
           "catalog": "runs",
           "id": "control-w-hull",
           "reason": "固定输出损耗模型，加入两条标量支撑线并计算方向相关的矩阵界。"
+        },
+        {
+          "catalog": "runs",
+          "id": "control-w-paths",
+          "reason": "将单个输入到输出的振幅乘以 √0.6，在两种归一方式下比较 16 个位置的 37 个原图读数。"
         }
       ]
     },
@@ -8823,7 +8928,8 @@
         "method-selection",
         "qec-error-rate-comparability",
         "ed8a-rounds-comparison",
-        "ed8a-correlated-comparison"
+        "ed8a-correlated-comparison",
+        "ed8a-envelope-comparison"
       ],
       "relations": [
         {
@@ -9005,6 +9111,11 @@
           "catalog": "runs",
           "id": "qec-ed8a-correlated",
           "reason": "从正式 PDF 读取全部 60 个抑制比，对同一批样本做三种解码，另测首轮等待。"
+        },
+        {
+          "catalog": "runs",
+          "id": "qec-ed8a-envelope",
+          "reason": "先混合各码距累计失败率，再按原式换算每轮逻辑错误率和相邻码距抑制比。"
         }
       ]
     },
@@ -9376,7 +9487,9 @@
         "dejmps-matched-comparison",
         "lahiri-standard-comparison",
         "cat-flags-loss-comparison",
-        "sivak-nonlinear-comparison"
+        "sivak-nonlinear-comparison",
+        "bdsw-frames-comparison",
+        "dejmps-tolerance-comparison"
       ],
       "relations": [
         {
@@ -9863,6 +9976,16 @@
           "catalog": "runs",
           "id": "qec-sivak-nonlinear",
           "reason": "对 226 份计数进行 10,000 次联合二项重抽，每次重算两个场和两种学习速度。"
+        },
+        {
+          "catalog": "runs",
+          "id": "qec-bdsw-frames",
+          "reason": "将公开实现的四个稳定子和两列码字换到图 18 的坐标，比较表 3 和全部 1,024 个错误。"
+        },
+        {
+          "catalog": "runs",
+          "id": "qec-dejmps-tolerance",
+          "reason": "固定两种共同目标保真度，在初始保真度 0.501 至 0.55 之间求两协议首次达标的轮数切换点。"
         }
       ]
     },
@@ -10049,7 +10172,10 @@
         "qrm-schedule-comparison",
         "atommovr-rounds-comparison",
         "mmh-supply-comparison",
-        "qrm-inverse-comparison"
+        "qrm-inverse-comparison",
+        "atomflow-grid-comparison",
+        "qrm-cycles-comparison",
+        "mmh-loading-comparison"
       ],
       "relations": [
         {
@@ -10351,6 +10477,21 @@
           "catalog": "runs",
           "id": "rearrangement-qrm-inverse",
           "reason": "从翻转后的阵列出发，按图 6 的移位规则，逐象限搜索同时最接近两帧的命令并回放。"
+        },
+        {
+          "catalog": "runs",
+          "id": "rearrangement-atomflow-grid",
+          "reason": "从源图读取初态和目标，运行两版作者的 C++ 排序器，逐条回放并核对完整终态。"
+        },
+        {
+          "catalog": "runs",
+          "id": "rearrangement-qrm-cycles",
+          "reason": "读取五档矢量图点，在 250 MHz 下按四轮移位模拟两种单行时延。"
+        },
+        {
+          "catalog": "runs",
+          "id": "rearrangement-mmh-loading",
+          "reason": "根据目标邻域的原子数，反求 20 次均值同时低于两项打印上端的概率可能达到 5% 所需的装载率。"
         }
       ]
     },
@@ -10733,7 +10874,8 @@
         "mot-mixture-comparison",
         "peters-energy-comparison",
         "ghz-retry-comparison",
-        "robust-compatibility-comparison"
+        "robust-compatibility-comparison",
+        "takeno-threshold-comparison"
       ],
       "relations": [
         {
@@ -10975,6 +11117,11 @@
           "catalog": "runs",
           "id": "control-robust-compatibility",
           "reason": "用带符号的保真度、单位范数和两图的笔画范围逐点求解可行向量。"
+        },
+        {
+          "catalog": "runs",
+          "id": "control-takeno-threshold",
+          "reason": "将九档黑方块的两支光谱、实测增益、整体阈值与式（3）联立。"
         }
       ]
     },
@@ -11309,7 +11456,12 @@
         "cpf-delay-comparison",
         "ghz-retry-comparison",
         "sivak-nonlinear-comparison",
-        "boozer-dark-comparison"
+        "boozer-dark-comparison",
+        "bdsw-frames-comparison",
+        "dejmps-tolerance-comparison",
+        "zhang-gain-comparison",
+        "takeno-threshold-comparison",
+        "w-paths-comparison"
       ],
       "relations": [
         {
@@ -12351,6 +12503,31 @@
           "catalog": "runs",
           "id": "control-boozer-dark",
           "reason": "按同 F 跃迁计算两组暗态随 y 向进动的耦合，另查式（16）的能级下标。"
+        },
+        {
+          "catalog": "runs",
+          "id": "qec-bdsw-frames",
+          "reason": "将公开实现的四个稳定子和两列码字换到图 18 的坐标，比较表 3 和全部 1,024 个错误。"
+        },
+        {
+          "catalog": "runs",
+          "id": "qec-dejmps-tolerance",
+          "reason": "固定两种共同目标保真度，在初始保真度 0.501 至 0.55 之间求两协议首次达标的轮数切换点。"
+        },
+        {
+          "catalog": "runs",
+          "id": "control-zhang-gain",
+          "reason": "用式（2）和（4）对照图 19 的两组共 14 个标记，核算四种参考设置。"
+        },
+        {
+          "catalog": "runs",
+          "id": "control-takeno-threshold",
+          "reason": "将九档黑方块的两支光谱、实测增益、整体阈值与式（3）联立。"
+        },
+        {
+          "catalog": "runs",
+          "id": "control-w-paths",
+          "reason": "将单个输入到输出的振幅乘以 √0.6，在两种归一方式下比较 16 个位置的 37 个原图读数。"
         }
       ]
     },
@@ -12965,7 +13142,9 @@
         "w-hull-comparison",
         "neutral-exchangeable-comparison",
         "cpf-delay-comparison",
-        "boozer-dark-comparison"
+        "boozer-dark-comparison",
+        "zhang-gain-comparison",
+        "w-paths-comparison"
       ],
       "relations": [
         {
@@ -15024,6 +15203,16 @@
           "catalog": "runs",
           "id": "control-boozer-dark",
           "reason": "按同 F 跃迁计算两组暗态随 y 向进动的耦合，另查式（16）的能级下标。"
+        },
+        {
+          "catalog": "runs",
+          "id": "control-zhang-gain",
+          "reason": "用式（2）和（4）对照图 19 的两组共 14 个标记，核算四种参考设置。"
+        },
+        {
+          "catalog": "runs",
+          "id": "control-w-paths",
+          "reason": "将单个输入到输出的振幅乘以 √0.6，在两种归一方式下比较 16 个位置的 37 个原图读数。"
         }
       ]
     },
@@ -15344,7 +15533,9 @@
         "duan-clicks-comparison",
         "w-hull-comparison",
         "neutral-exchangeable-comparison",
-        "cpf-delay-comparison"
+        "cpf-delay-comparison",
+        "zhang-gain-comparison",
+        "w-paths-comparison"
       ],
       "relations": [
         {
@@ -15781,6 +15972,16 @@
           "catalog": "runs",
           "id": "control-cpf-delay",
           "reason": "用图 2c 及正文限制衰减，检验共用旁路延迟对图 2b 的影响。"
+        },
+        {
+          "catalog": "runs",
+          "id": "control-zhang-gain",
+          "reason": "用式（2）和（4）对照图 19 的两组共 14 个标记，核算四种参考设置。"
+        },
+        {
+          "catalog": "runs",
+          "id": "control-w-paths",
+          "reason": "将单个输入到输出的振幅乘以 √0.6，在两种归一方式下比较 16 个位置的 37 个原图读数。"
         }
       ]
     },
@@ -16198,7 +16399,8 @@
         "bk-scale-comparison",
         "broadband-network-comparison",
         "qnd-layer-comparison",
-        "bk-view-comparison"
+        "bk-view-comparison",
+        "takeno-threshold-comparison"
       ],
       "relations": [
         {
@@ -16420,6 +16622,11 @@
           "catalog": "runs",
           "id": "control-bk-view",
           "reason": "分别提取两根纵轴的六个刻度，比较按刻度和按谷底预测的 Wigner 轮廓。"
+        },
+        {
+          "catalog": "runs",
+          "id": "control-takeno-threshold",
+          "reason": "将九档黑方块的两支光谱、实测增益、整体阈值与式（3）联立。"
         }
       ]
     },
@@ -19558,7 +19765,8 @@
         "w-dual-comparison",
         "w-envelope-comparison",
         "w-tangent-comparison",
-        "w-hull-comparison"
+        "w-hull-comparison",
+        "w-paths-comparison"
       ],
       "related_source_ids": [
         "kimble-author-feed"
@@ -21636,7 +21844,8 @@
         "zhang-joint-comparison",
         "zhang-coupled-comparison",
         "zhang-intervals-comparison",
-        "zhang-calibration-comparison"
+        "zhang-calibration-comparison",
+        "zhang-gain-comparison"
       ],
       "related_source_ids": [
         "kimble-author-feed"
@@ -27661,7 +27870,8 @@
         "dejmps-netqasm-comparison",
         "dejmps-breeding-comparison",
         "dejmps-units-comparison",
-        "dejmps-matched-comparison"
+        "dejmps-matched-comparison",
+        "dejmps-tolerance-comparison"
       ],
       "version": "arXiv:quant-ph/9604039v1，1996-04-30",
       "reading_level": "selected-sections",
@@ -29459,7 +29669,8 @@
         "bdsw-random-comparison",
         "bdsw-recovery-comparison",
         "bdsw-coherent-comparison",
-        "bdsw-sharing-comparison"
+        "bdsw-sharing-comparison",
+        "bdsw-frames-comparison"
       ],
       "version": "arXiv:quant-ph/9604024v2，1996-08-08",
       "reading_level": "selected-sections",
@@ -29524,7 +29735,8 @@
         "takeno-squares-comparison",
         "takeno-gain-comparison",
         "takeno-phase-comparison",
-        "takeno-joint-comparison"
+        "takeno-joint-comparison",
+        "takeno-threshold-comparison"
       ],
       "version": "arXiv:quant-ph/0702139v1，2007-02-14",
       "reading_level": "selected-sections",

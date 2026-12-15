@@ -187,6 +187,229 @@ Compile the pinned CAPS projection kernel unchanged; retain build provenance.
 
 构建固定提交的 CAPS C++17 扩展，检查 OpenMP 架构、导入和产物哈希。
 
+## [detection_fig11.py](scripts/detection_fig11.py)
+
+Local archived detection FP/FN vs arXiv:2409.16856v1 Fig. 11ab paper markers.
+
+This script does NOT run any simulation and does not modify the archived runs.
+It reads the two tracked result files
+
+  results/author-detection-full-20261102/metrics.json         (8 methods)
+  results/author-phase-detection-full-20261102/metrics.json   (sr_phase, and a
+      re-evaluation of sr_npr on the identical saved frames)
+
+and compares the conditional false-positive (FP = fp/empty_sites) and
+false-negative (FN = fn/occupied_sites) rates with every visible Fig. 11ab
+marker that the integrator supplies through ``--reference``.
+
+Reference CSV columns
+  kind,method,exposure_ms,x_pt,y_pt,pt_per_decade
+    kind   : FP | FN
+    method : GNS | ROI | RL | SR | Wiener
+    y_pt   : positive downward distance from the y=1 origin, in pt
+    error  = 10**(-y_pt/pt_per_decade)
+
+Method-variant split (10 local variants, all kept separate; the paper has 5
+curves per kind):
+  GNS    : gn_paper  (first run), gn_camera (first run)
+  ROI    : roi       (first run)
+  RL     : rl2, rl3, rl4 (first run)
+  SR     : sr_npr (first run), sr_phase (second run)
+           + sr_npr_2nd (second run, review duplicate of sr_npr)
+  Wiener : wiener10  (first run)
+
+Conventions
+  * Each local point is placed at its recorded exposure_ms.  The paper figure
+    x-axis is used as-is (approximately 4.6647 pt/ms); the paper photoelectron
+    slope 2881 pe/s is only recorded as the nominal calibration, and no
+    exposure is shifted to make a point match.
+  * Vertical difference: offset_pt = pt_per_decade*log10(local_rate/paper_error).
+    within_half_width = |offset_pt| <= 0.19925 pt (half line width).
+    The ~2 pt point radius is descriptive only and never used as a pass test.
+  * Zero local rates get no pseudo values: offset_pt is left empty, the row is
+    marked local_zero and is not counted as within the half width.
+  * Exposures 50..80 ms are outside the figure: they are archived as
+    local-only rows and never mixed into a lowest-value curve.
+
+Agreed scope
+  metrics : archived record verification (conditional-rate recomputation and
+            160000 sites per algorithm per exposure), per-variant/per-kind
+            FP/FN comparison with Fig. 11ab, local-only statistics for the
+            outside-figure exposures, and the review of the second run's
+            sr_npr against the first run's sr_npr;
+  baseline: integrator-provided marker read (--reference) and the two archived
+            metrics.json inputs;
+  tolerance: half line width 0.19925 pt; zero rates not counted;
+  budget  : a single deterministic standard-library pass over the archives and
+            reference rows; no resampling, no training.
+
+Usage (run from the direction directory):
+  python3 -B scripts/detection_fig11.py \
+      --output    results/detection-fig11-replay/metrics.json \
+      --reference results/detection-fig11-20261215/reference.csv
+
+### `canonical_exposure(exposure) -> float`
+
+
+
+### `paper_error_from_reference(row: dict) -> float`
+
+
+
+### `load_reference(path: Path) -> list`
+
+Read and validate the integrator reference CSV (Fig. 11ab markers).
+
+### `verify_svg(path, reference)`
+
+Compare the archived points to pdftocairo's SVG of v1 p. 8.
+
+### `recompute_rates(record: dict) -> tuple`
+
+(fp_rate, fn_rate) recomputed from raw counts in an archived record.
+
+### `verify_records(records: list) -> dict`
+
+Recompute conditional rates and site totals; return mismatch report.
+
+### `build_variants(detection_records: list, phase_records: list) -> dict`
+
+Group local records into the 10 named variants, keyed by exposure.
+
+### `compare_point(local_rate: float, paper_error: float, pt_per_decade: float, half_width_pt: float=HALF_WIDTH_PT) -> dict`
+
+Vertical Fig. 11 distance of one local point below/above the paper point.
+
+local_rate == 0 has no finite log-distance: offset is None, the point is not
+within the half width, and no pseudo count is fabricated.
+
+### `sr_npr_review(detection_records: list, phase_records: list) -> dict`
+
+Compare the second run's sr_npr with the first run's (identical frames).
+
+### `_exposure_union(variants: dict, reference: list) -> list`
+
+
+
+### `build(detection_records: list, phase_records: list, reference: list) -> tuple`
+
+Return (rows, summary) for all variants and exposures.
+
+Rows with a matching paper marker expose the point-by-point comparison;
+rows for the outside-figure exposures (50..80 ms) are archived local-only.
+
+### `summarize(rows: list) -> dict`
+
+Per-group/per-variant hit tables, zero observations, local-only rows.
+
+### `_to_csv_value(value)`
+
+
+
+### `_display_path(path: Path) -> str`
+
+Repo-relative display path; falls back to an OS relative path.
+
+### `_assert_no_nonfinite(obj, path='')`
+
+
+
+### `main(argv=None) -> None`
+
+
+
+### `main.resolve(path)`
+
+
+
+### `main.sha256(path)`
+
+
+
+## [detection_joint.py](scripts/detection_joint.py)
+
+Gaussian compatibility diagnostics, never an empirical ROC (stdlib only).
+
+### `read_csv(path)`
+
+
+
+### `intersect(intervals)`
+
+Preserve reversed endpoints for an empty intersection.
+
+### `interval_record(interval)`
+
+
+
+### `probability_band(probability, scale)`
+
+
+
+### `threshold_band(mean, sd, band, kind)`
+
+
+
+### `tails(mu0, sd0, mu1, sd1, threshold)`
+
+
+
+### `signal_band(fp_band, fn_band, variance0, variance1)`
+
+Exact extrema over rectangular probability and variance bands.
+
+### `load_inputs()`
+
+
+
+### `evaluate()`
+
+
+
+### `main()`
+
+
+
+## [detection_mixture.py](scripts/detection_mixture.py)
+
+Fixed-score joint FP/FN convex-hull diagnosis; Python 3.11 standard library.
+
+### `npy(blob)`
+
+Read only fixed one-dimensional numeric NPY; never deserialize objects.
+
+### `cross(a, b, c)`
+
+
+
+### `append_chain(chain, p, sign)`
+
+
+
+### `hull(points)`
+
+Input lexicographically sorted by (-FP,FN); preserve cut indices.
+
+### `projection(polygon, box)`
+
+Separating-axis certificate, or None for intersecting closed polygons.
+
+### `intersection(polygon, box)`
+
+Clip carrying convex weights; return replayable mixture or separation.
+
+### `read_csv(path)`
+
+
+
+### `analyse(z, old, refs)`
+
+
+
+### `main()`
+
+
+
 ## [detection_protocol.py](scripts/detection_protocol.py)
 
 成像占据检测的共同数据与校准协议，仅依赖 NumPy。
@@ -215,6 +438,185 @@ values、labels 均为 (frames, sites)，判据为 value > threshold。
 输入为同形状 (frames, sites) 二值数组。FP 表示空位误报占据，FN 表示
 占据漏报；error_rate=(FP+FN)/全部位点数，不是后选择保真度。
 拒绝空数组和 NumPy 隐式广播，避免漏帧或维度错误造成虚假的好结果。
+
+## [detection_replay.py](scripts/detection_replay.py)
+
+Compare full 100-frame runs with Fig. 6, 7, 10 and 11, arXiv:2409.16856v1.
+
+### `write(path, data)`
+
+
+
+### `table(path, rows)`
+
+
+
+### `stats(scores, y)`
+
+
+
+### `reduce_frames(cache)`
+
+
+
+### `references()`
+
+
+
+### `evaluate(rows)`
+
+
+
+### `main()`
+
+
+
+## [detection_scale_bounds.py](scripts/detection_scale_bounds.py)
+
+Can a single nonnegative variance multiplier meet every original stroke?
+
+### `intersect(values)`
+
+
+
+### `compare(reference)`
+
+
+
+## [detection_threshold.py](scripts/detection_threshold.py)
+
+Joint FP/FN test for Winklmann et al. Fig. 11, at fixed simulated scores.
+
+### `crossing(mu0, sd0, mu1, sd1)`
+
+Equal-prior log density ratio is strictly decreasing between means.
+
+### `crossing.ratio(x)`
+
+
+
+### `pack(scores, labels, old)`
+
+Retain class order, tie barriers and enough information to verify both cuts.
+
+### `records()`
+
+
+
+### `archive(directory, dest, old)`
+
+Optional rebuild from the two full runs, with no resampling.
+
+### `rates(y, ties)`
+
+As threshold increases, empty sites remove FPs and occupied sites add FNs.
+
+### `distance(counts, totals, target, scale)`
+
+
+
+### `compare(data, ref, old, v, ms)`
+
+
+
+### `main()`
+
+
+
+## [detection_variance.py](scripts/detection_variance.py)
+
+Compare archived estimator variances to arXiv:2409.16856v1 Figs. 6–10.
+
+Use read_detection_variance.py to extract the 192 reference values. Both
+Gauss–Newton variants use the same Fig. 10. Keep the two SR settings separate.
+For each method fit the slope b of the two class means' difference against
+seconds through the origin. Multiply both class variances by (2881/b)^2.
+The paper gives the photoelectron rate but not the full scaling procedure.
+Report per-exposure normalization and the GN camera gain as sensitivities.
+
+### `canonical_exposure(value) -> float`
+
+
+
+### `_valid_float(value, name)`
+
+
+
+### `load_reference(path: Path) -> list`
+
+Read and validate the Fig. 6-10 reference CSV (192 rows).
+
+### `load_reference._float(name, minimum)`
+
+
+
+### `review_sr_npr(detection_records: list, phase_records: list) -> dict`
+
+Compare the second run's sr_npr with the first run's on identical frames.
+
+### `gather_variants(detection_records: list, phase_records: list) -> dict`
+
+Index both archives by (algorithm, exposure) and select the 9 variants.
+
+### `compute_variant_model(variant_info: dict) -> dict`
+
+Origin-slope calibration (main scale) plus per-exposure sensitivities.
+
+### `within_half_width(main_var: float, paper: float, tolerance: float) -> bool`
+
+True when the main variance estimate lies inside the line half width.
+
+### `build_rows(reference: list, models: dict) -> tuple`
+
+Return (rows, curves).  One row per reference point per archive variant.
+
+### `verify_gn_direct_variance(variants: dict) -> dict`
+
+For GN variants, check stored ADU^2*0.11^2 equals the archived e^-2.
+
+### `_to_csv_value(value)`
+
+
+
+### `_display_path(path: Path) -> str`
+
+
+
+### `_assert_no_nonfinite(obj, path='')`
+
+
+
+### `main(argv=None) -> None`
+
+
+
+### `main.resolve(path)`
+
+
+
+### `main.sha256(path)`
+
+
+
+## [detection_window.py](scripts/detection_window.py)
+
+Paired Gauss-Newton window diagnostic on retained simulated test images.
+
+### `load_frames(directory)`
+
+
+
+### `slopes(ms, delta_adu)`
+
+
+
+### `run(data, width, reference)`
+
+
+
+### `main()`
+
+
 
 ## [diagnose_author_psf.py](scripts/diagnose_author_psf.py)
 
@@ -424,6 +826,38 @@ Hash large inputs without importing the inference framework.
 ### `notebook_functions(path, names, namespace)`
 
 Import only named function definitions, not notebook downloads or jobs.
+
+### `main()`
+
+
+
+## [ensemble_edges.py](scripts/ensemble_edges.py)
+
+
+
+### `npy(data)`
+
+
+
+### `load(path)`
+
+
+
+### `masks()`
+
+
+
+### `component(x)`
+
+
+
+### `compare(n, b, lo, hi, ids, h)`
+
+
+
+### `analyze(a)`
+
+
 
 ### `main()`
 
@@ -843,6 +1277,348 @@ Compare the two original Fig. 10 panels to the 40 x 40 simulation grid.
 
 
 ### `main(*, replay=False)`
+
+
+
+## [fisher_curves.py](scripts/fisher_curves.py)
+
+Independent comparison of the two paper fits for arXiv:2409.16856v1 (p. 5, Fig. 5 and text before Eq. 10).
+
+Input: ``results/author-fisher-refined-20261102/metrics.json``, produced offline
+by ``scripts/atom_fisher.py`` with the public camera configuration (gain = 0.11
+e-/ADU, readout sigma = 4 ADU, background = 0.216 e-/px/s).  That file stores,
+for every dose k = 1..240 e- and neighbourhood NN/SN/AN, the empty- and
+occupied-site amplitude variance lower bounds of two kinds:
+
+  * crb    -> ``crb_variance_e2``                     (25 unknown amplitudes)
+  * known  -> ``known_other_amplitudes_variance_e2``  (only the centre unknown)
+
+This script does not rebuild the Fisher matrices.  It starts from those stored
+variances and, for every dose, independently:
+
+  1. solves the equal-prior Gaussian intersection N(0, v0) vs N(k, v1) for both
+     variance kinds and keeps the threshold minimising (FP + FN) / 2, where
+     FP = Q(t / sqrt(v0)) and FN = Phi((t - k) / sqrt(v1));
+  2. verifies the CRB-kind result against the ``gaussian_classification`` values
+     already stored by the original script (neighbourhoods NN, SN, AN); the two
+     calculations must agree to 1e-9 absolute;
+  3. compares the SN occupied variance and the SN intersection threshold with
+     the two paper fits
+        V_paper(k) = 4.183*k**0.896 + 31.618,
+        T_paper(k) = 0.391*k**0.951 + 2.160,
+     and records how the difference evolves with dose;
+  4. evaluates the change in conditional FP/FN when the paper threshold fit, or
+     the threshold implied by the paper variance fit, is used instead of the
+     local optimum.
+
+The Gaussian classification is an additional modelling assumption; it is NOT a
+CR bound that holds for every detector.  ``paper_reproduced`` is false: the
+public camera configuration is not confirmed to be the configuration behind the
+paper figures.  Only the Python standard library is used, the output is
+deterministic, and no network access is made.
+
+Agreed scope of this comparison
+  metrics : local SN occupied variance (crb and known) and Gaussian intersection
+            threshold, conditional FP/FN, versus the two paper fit curves;
+  baseline: the two paper fit formulas and the stored ``gaussian_classification``
+            of the input file;
+  tolerance: 1e-9 absolute for the original-implementation verification; the
+            paper-fit curves are reported as a comparison and are not judged
+            reproduced;
+  budget  : all 240 doses, one deterministic pass, no resampling, no training;
+  selection: every dose is included; the intersection search also considers the
+            always-empty / always-occupied limits.
+
+Usage (run from the direction directory):
+  python3 scripts/fisher_curves.py --output results/fisher-curves-20261215/metrics.json
+
+### `paper_variance_fit(k: float) -> float`
+
+
+
+### `paper_threshold_fit(k: float) -> float`
+
+
+
+### `tail_probability(t: float, variance: float) -> float`
+
+Q(t/sqrt(v)) = 0.5*erfc(t/sqrt(2v)) for N(0, v).
+
+### `intersection(mean: float, v0: float, v1: float) -> dict`
+
+Equal-prior Gaussian intersection N(0, v0) vs N(mean, v1).
+
+A finite threshold is a root of the density-equality equation
+(1/sqrt(v0))*exp(-t^2/(2 v0)) = (1/sqrt(v1))*exp(-(t-mean)^2/(2 v1)),
+equivalently the quadratic a*t^2 + b*t + c = 0 with
+    a = 1/v0 - 1/v1, b = 2*mean/v1, c = -mean^2/v1 - log(v1/v0).
+The threshold minimising (FP + FN) / 2 is kept; the always-empty and
+always-occupied limits are also candidates, as in the original
+``atom_fisher.normal_threshold``.  This is an independent stdlib
+reimplementation (quadratic formula instead of numpy roots).
+
+### `_verify_one(record, neighbours, kind, key)`
+
+Independent CRB/known intersection vs the stored gaussian_classification.
+
+### `build(records)`
+
+Return (verification, paper_field, summary, impact_stat, sn_rows).
+
+### `build.worst(values)`
+
+
+
+### `build.worst_rel(values)`
+
+
+
+### `main(argv=None) -> None`
+
+
+
+### `main.resolve(p: Path) -> Path`
+
+
+
+## [fisher_joint.py](scripts/fisher_joint.py)
+
+Joint diagnostic of the two SN paper fits for arXiv:2409.16856v1 (p. 5, Fig. 5).
+
+The earlier ``fisher_curves.py`` comparison showed, for every dose k = 1..240 e-,
+that the local SN occupied variance bounds (crb and "known" variants) are below
+the paper variance fit ``V_p(k) = 4.183*k**0.896 + 31.618`` and that the local
+Gaussian intersection thresholds are below the paper threshold fit
+``T_p(k) = 0.391*k**0.951 + 2.160``.  That left the Fig. 5 gap unexplained.
+
+This script treats the two paper fits as one joint statement of an equal-prior
+Gaussian classification model ``N(0, v0)`` (empty) vs ``N(k, V_p)`` (occupied)
+whose single threshold is ``t = T_p``, and back-calculates the empty-site
+variance ``v0`` that makes ``t`` a density-equality point:
+
+  (1/sqrt(v0)) exp(-t^2/(2 v0)) = (1/sqrt(V_p)) exp(-(t-k)^2/(2 V_p))
+  <=>  log(y) + 1/y = log(V_p/t^2) + (t-k)^2/V_p,   y = v0/t^2.
+
+The right-hand side ``C`` determines the case:
+
+  * C  <  1        -> no positive empty variance realises t in this model;
+  * C  ~  1        -> double root  v0 = t^2;
+  * C  >  1        -> two positive branches  v0_low < t^2 < v0_high.
+
+For every dose and branch the script then checks whether ``t = T_p`` is the
+optimal *single* threshold of that model (the candidate that minimises
+(FP + FN) / 2 over all density-equality roots and the always-empty /
+always-occupied limits), records the other density-equality root, compares the
+back-calculated branches point-by-point with the archived SN empty-site CRB and
+known variances, and separately evaluates the "replace only the occupied
+variance" prediction ``t_pred`` obtained from the archived empty variance plus
+the paper occupied variance fit.
+
+None of this changes the threshold, tunes parameters, or asserts that the two
+paper fits should be mutually consistent: at doses where no solution exists that
+inconsistency is reported as such.  The diagnostic is a Gaussian-classifier
+interpretation. A separate comparison uses all visible colored markers of Fig. 5.
+
+Agreed scope
+  metrics : back-calculated empty variance branches from the two paper fits,
+            optimal-single-threshold check, branch-vs-archived-empty comparison,
+            and the replace-occupied-variance prediction, for all 240 doses;
+  baseline: paper fits ``V_p`` and ``T_p`` and the archived ``author-fisher-
+            refined`` variances (crb + known);
+  tolerance: solution cases use |C - 1| <= 1e-12; the optimality check uses a
+            relative threshold tolerance 1e-6 (abs 1e-9); otherwise all values
+            are reported numerically, not judged reproduced;
+  budget  : 240 doses, one deterministic pass, no resampling, no training,
+            Python standard library only;
+  selection: every dose; each dose contributes its two branches (or the
+            no-solution / double-root case).
+
+Usage (run from the direction directory):
+  python3 -B scripts/fisher_joint.py --output results/fisher-joint-20261215/metrics.json
+
+### `paper_variance_fit(k: float) -> float`
+
+
+
+### `paper_threshold_fit(k: float) -> float`
+
+
+
+### `tail_probability(x: float, variance: float) -> float`
+
+Q(x/sqrt(v)) = 0.5*erfc(x/sqrt(2v)) for N(0, v).
+
+### `log_tail(x: float) -> float`
+
+log Q(x) for a standard normal, underflow-safe for large positive x.
+
+### `_logsumexp(a: float, b: float) -> float`
+
+
+
+### `_H(y: float) -> float`
+
+
+
+### `_solve_left(c: float) -> float`
+
+Solve log(y) + 1/y = c for y in (0, 1]; H strictly decreasing there.
+
+### `_solve_right(c: float) -> float`
+
+Solve log(y) + 1/y = c for y in [1, inf); H strictly increasing there.
+
+### `back_calculate_empty_variance(mean: float, occupied_variance: float, threshold: float) -> dict`
+
+Return the empty variances that make *threshold* a density-equality point.
+
+Cases: ``no_solution`` (no positive v0), ``double_root`` (v0 = t^2),
+``two_roots`` (v0_low < t^2 < v0_high).  ``branches`` holds the positive
+v0 values in increasing order ([] / [t^2] / [v0_low, v0_high]).
+
+### `_density_roots(mean: float, v0: float, v1: float) -> list`
+
+Real thresholds where the N(0,v0) and N(mean,v1) densities are equal.
+
+### `optimal_single_threshold(mean: float, v0: float, v1: float) -> dict`
+
+Best single threshold for equal-prior N(0,v0) vs N(mean,v1).
+
+Candidates are all real density-equality roots plus the always-empty
+(threshold +inf) and always-occupied (threshold -inf) limits.  The
+minimiser of (FP + FN) / 2 is kept; exact double ties are broken by a
+log-space error estimate so that exponentially small tails are handled
+without underflowing to zero.
+
+### `_paper_single_row(k: float, v0_crb: float, v0_known: float, v1_crb: float, v1_known: float) -> dict`
+
+Evaluate the joint diagnostic for one dose.
+
+### `_paper_single_row.analyse(v0)`
+
+
+
+### `_paper_single_row.ratio(v0, archived)`
+
+
+
+### `build(records) -> tuple`
+
+Return (rows, summary) for the 240 doses of the SN neighbourhood.
+
+### `build.track(values, arr)`
+
+
+
+### `build.unbounded()`
+
+
+
+### `figure5(records)`
+
+Forward estimates use only archived variances and the read-off dose.
+
+### `main(argv=None) -> None`
+
+
+
+### `main.resolve(p: Path) -> Path`
+
+
+
+## [plot_detection_replay.py](scripts/plot_detection_replay.py)
+
+Plot Fig. 6, 7, 10 paper markers against the full-budget replay.
+
+### `plot(source, output)`
+
+
+
+## [plot_detection_variance.py](scripts/plot_detection_variance.py)
+
+Winklmann et al., Figs. 6–10. Each trace covers twelve exposure settings.
+
+### `draw(data, output)`
+
+
+
+## [projection_rounding.py](scripts/projection_rounding.py)
+
+
+
+### `solve(e, f, a)`
+
+
+
+### `analyze(data)`
+
+
+
+### `main()`
+
+
+
+## [read_detection_replay.py](scripts/read_detection_replay.py)
+
+Additional vector paths in Fig. 6 and 7. Retain off-axis data separately.
+
+### `extract(svg)`
+
+
+
+### `extract.pairs(p)`
+
+
+
+### `main()`
+
+
+
+## [read_detection_variance.py](scripts/read_detection_variance.py)
+
+Read the matching curves in Figs. 6–10 of arXiv:2409.16856v1, pages 6–7.
+
+### `curves(svg)`
+
+
+
+### `read(pdf, output)`
+
+
+
+## [replay_detection_frames.py](scripts/replay_detection_frames.py)
+
+Regenerate the original 20 calibration and 100 held-out images per exposure, checking every hash.
+
+### `block(args)`
+
+
+
+### `main()`
+
+
+
+## [replay_unsupervised.py](scripts/replay_unsupervised.py)
+
+Run the Fig. 7 unsupervised Wiener variant on the same regenerated frames.
+
+### `run(task)`
+
+
+
+## [replay_wiener.py](scripts/replay_wiener.py)
+
+Paired comparison across the six fixed Wiener balances in Table I.
+
+### `one(args)`
+
+
+
+### `paired(rows)`
+
+
+
+### `compare(rows)`
 
 
 

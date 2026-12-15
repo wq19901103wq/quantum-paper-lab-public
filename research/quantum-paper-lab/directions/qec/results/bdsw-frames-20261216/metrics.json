@@ -1,0 +1,340 @@
+{
+  "tolerance": 0,
+  "inputs": 1024,
+  "training_steps": 0,
+  "source": "quant-ph/9604024v2 Fig18 Table3 Eqs91/92",
+  "external_commit": "5e54a4fe0a48e7c46b443b4ce4b48904a0b5b17d",
+  "external_sha256": "c1554036e7c1d195998c4d6c28ffe95e14650b544b0b733da94d3353c64f9732",
+  "selection": "first fixed-position axis mapping; first Pauli sign correction",
+  "mapping": {
+    "words": [
+      "H",
+      "H",
+      "H",
+      "H",
+      "H"
+    ],
+    "source_to_target": [
+      0,
+      1,
+      2,
+      3,
+      4
+    ],
+    "output_pauli": "IIIII",
+    "candidates_checked": 1556,
+    "generator_images": [
+      [
+        1,
+        "ZXXZI"
+      ],
+      [
+        1,
+        "IZXXZ"
+      ],
+      [
+        1,
+        "ZIZXX"
+      ],
+      [
+        1,
+        "XZIZX"
+      ]
+    ],
+    "external_generator_target_masks": [
+      6,
+      8,
+      4,
+      1
+    ],
+    "syndrome_rule": "s_external[j]=parity(mask[j] & s_target); first bit low",
+    "figure18_syndrome_offset": "0001"
+  },
+  "mismatches": {
+    "syndrome": 0,
+    "measurement": 0,
+    "success": 0,
+    "logical": 0,
+    "signed_stabilizer": 0
+  },
+  "table3": [
+    {
+      "external_error": "IIIII",
+      "paper_input": "0000000000",
+      "final": "0000000001",
+      "paper_final": "0000000001",
+      "difference": 0
+    },
+    {
+      "external_error": "ZIIII",
+      "paper_input": "0100000000",
+      "final": "0100000101",
+      "paper_final": "0100000101",
+      "difference": 0
+    },
+    {
+      "external_error": "XIIII",
+      "paper_input": "1000000000",
+      "final": "1001000001",
+      "paper_final": "1001000001",
+      "difference": 0
+    },
+    {
+      "external_error": "YIIII",
+      "paper_input": "1100000000",
+      "final": "1101000101",
+      "paper_final": "1101000101",
+      "difference": 0
+    },
+    {
+      "external_error": "IZIII",
+      "paper_input": "0001000000",
+      "final": "0001000000",
+      "paper_final": "0001000000",
+      "difference": 0
+    },
+    {
+      "external_error": "IXIII",
+      "paper_input": "0010000000",
+      "final": "0110010001",
+      "paper_final": "0110010001",
+      "difference": 0
+    },
+    {
+      "external_error": "IYIII",
+      "paper_input": "0011000000",
+      "final": "0111010000",
+      "paper_final": "0111010000",
+      "difference": 0
+    },
+    {
+      "external_error": "IIZII",
+      "paper_input": "0000010000",
+      "final": "1000111101",
+      "paper_final": "1000111101",
+      "difference": 0
+    },
+    {
+      "external_error": "IIXII",
+      "paper_input": "0000100000",
+      "final": "0000010000",
+      "paper_final": "0000010000",
+      "difference": 0
+    },
+    {
+      "external_error": "IIYII",
+      "paper_input": "0000110000",
+      "final": "1000101100",
+      "paper_final": "1000101100",
+      "difference": 0
+    },
+    {
+      "external_error": "IIIZI",
+      "paper_input": "0000000100",
+      "final": "1001011001",
+      "paper_final": "1001011001",
+      "difference": 0
+    },
+    {
+      "external_error": "IIIXI",
+      "paper_input": "0000001000",
+      "final": "0000010100",
+      "paper_final": "0000010100",
+      "difference": 0
+    },
+    {
+      "external_error": "IIIYI",
+      "paper_input": "0000001100",
+      "final": "1001001100",
+      "paper_final": "1001001100",
+      "difference": 0
+    },
+    {
+      "external_error": "IIIIZ",
+      "paper_input": "0000000001",
+      "final": "0000000000",
+      "paper_final": "0000000000",
+      "difference": 0
+    },
+    {
+      "external_error": "IIIIX",
+      "paper_input": "0000000010",
+      "final": "0111110111",
+      "paper_final": "0111110111",
+      "difference": 0
+    },
+    {
+      "external_error": "IIIIY",
+      "paper_input": "0000000011",
+      "final": "0111110110",
+      "paper_final": "0111110110",
+      "difference": 0
+    }
+  ],
+  "external_basis": "project +EXT from |00000>, logical1=XXXXX logical0; Z=ZZZZZ",
+  "basis_overlap": {
+    "numerators": [
+      [
+        [
+          "128",
+          "0"
+        ],
+        [
+          "128",
+          "0"
+        ]
+      ],
+      [
+        [
+          "128",
+          "0"
+        ],
+        [
+          "-128",
+          "0"
+        ]
+      ]
+    ],
+    "common_denominator_squared": 32768
+  },
+  "mapped_external_logical_axes": {
+    "XXXXX": {
+      "sign": 1,
+      "word": "ZZZZZ",
+      "paper_matrix": [
+        [
+          [
+            "1",
+            "0"
+          ],
+          [
+            "0",
+            "0"
+          ]
+        ],
+        [
+          [
+            "0",
+            "0"
+          ],
+          [
+            "-1",
+            "0"
+          ]
+        ]
+      ]
+    },
+    "ZZZZZ": {
+      "sign": 1,
+      "word": "XXXXX",
+      "paper_matrix": [
+        [
+          [
+            "0",
+            "0"
+          ],
+          [
+            "1",
+            "0"
+          ]
+        ],
+        [
+          [
+            "1",
+            "0"
+          ],
+          [
+            "0",
+            "0"
+          ]
+        ]
+      ]
+    }
+  },
+  "external_logical_matrices": {
+    "XXXXX": [
+      [
+        [
+          "0",
+          "0"
+        ],
+        [
+          "1",
+          "0"
+        ]
+      ],
+      [
+        [
+          "1",
+          "0"
+        ],
+        [
+          "0",
+          "0"
+        ]
+      ]
+    ],
+    "ZZZZZ": [
+      [
+        [
+          "1",
+          "0"
+        ],
+        [
+          "0",
+          "0"
+        ]
+      ],
+      [
+        [
+          "0",
+          "0"
+        ],
+        [
+          "-1",
+          "0"
+        ]
+      ]
+    ]
+  },
+  "figure18_paper_overlap": [
+    [
+      [
+        "0",
+        "0"
+      ],
+      [
+        "1",
+        "0"
+      ]
+    ],
+    [
+      [
+        "1",
+        "0"
+      ],
+      [
+        "0",
+        "0"
+      ]
+    ]
+  ],
+  "original_fixed_basis_amplitude_difference": "1/4",
+  "original_projector_difference": "0",
+  "author_matrix_differences": [
+    {
+      "row": 8,
+      "column": 2,
+      "paper": 0,
+      "circuit": 1
+    },
+    {
+      "row": 9,
+      "column": 2,
+      "paper": 1,
+      "circuit": 0
+    }
+  ],
+  "author_matrix_fixed_table_single_errors": 14,
+  "passed": true
+}

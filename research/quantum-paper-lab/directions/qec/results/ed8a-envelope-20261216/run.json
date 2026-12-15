@@ -1,0 +1,56 @@
+{
+  "experiment": {
+    "id": "qec-ed8a-envelope",
+    "direction": "qec",
+    "script": "scripts/ed8a_envelope.py"
+  },
+  "status": "passed",
+  "result_kind": "mixture_bound",
+  "status_scope": "execution",
+  "exit_code": 0,
+  "paper_reproduced": false,
+  "scope": "先混合各码距累计失败率，再按原式换算每轮逻辑错误率和相邻码距抑制比。",
+  "command": [
+    "python3.11",
+    "-B",
+    "scripts/ed8a_envelope.py",
+    "--output",
+    "replay/ed8a-envelope/metrics.json"
+  ],
+  "test_command": [
+    "python3.11",
+    "-B",
+    "-m",
+    "unittest",
+    "discover",
+    "-s",
+    "tests",
+    "-p",
+    "test_ed8a_envelope.py"
+  ],
+  "summary": "五组已有计数的固定比例混合不能同时满足六个原图窗口，其中三个窗口已构成冲突。",
+  "limitations": "考虑抽样区间后未决。尚不能排除真实概率的混合，原文时序和解码配置未确定。",
+  "sha256": {
+    "results/ed8a-correlated-20261216/comparison.csv": "8bd669958fd1f0985b1b0852bfe11483b4558c768d25a8e76f6baf6f3dc05600",
+    "results/ed8a-correlated-20261216/counts.json": "ba9607ac659c6f1265cdf413e3ee06cd72b58952619e813ab92ccaa09c9fbfff",
+    "results/ed8a-correlated-20261216/extended.json": "237834a4ba0cf93f46d42119359534892c5f0b83d118a5974be8af95063034f8",
+    "results/ed8a-correlated-20261216/idle.json": "f62e732a1a1d4a136f478b3f8f96987ca34f68d2eba7f34b4514ac7066fad4e8",
+    "results/ed8a-envelope-20261216/comparison.csv": "2df0458caa25f82059d28d23ca48e7a6de15beebe00a762a557e698340da2458",
+    "results/ed8a-envelope-20261216/metrics.json": "0b2b6afdebc163741338007980064d07bba28e662316653fd8a88860d323e610",
+    "results/ed8a-envelope-20261216/protocol.md": "15fefdd4aec37607a300604b48744bea0a4a140375ca3c23e63530a192eeb5dc",
+    "results/ed8a-rounds-20261215/metrics.json": "ea1a5d12b32b72992ff6327c1a909135be6076efba1d4abea721a91b98bca67a",
+    "results/neutral-atom-rounds-20261101/records.jsonl": "faa63388b3fb07be28e169493e7d6688c605ccd89750609b42216e485332e165",
+    "scripts/ed8a_correlated.py": "a93493dd0c8e56b64b1df9e081e36c0c72ad6df35268d6c308190970c81637d3",
+    "scripts/ed8a_envelope.py": "6e9232acbbcc36be7e06d8500ee18ac8103564bb213c43e1a446c7bb8b4f391f",
+    "scripts/ed8a_rounds.py": "9dfe4222dfc945fb6a3c316a5d30e7f83f847606bf6c7ce0bf248089d76056bb",
+    "scripts/sample_ed8a_correlated.py": "a8fcb751b7b4b97397aaed10f28d435a71c2c97b4e301b0092ae8789ba70f0ba",
+    "tests/test_ed8a_envelope.py": "25b80c306a532b0e7e98b2238fdd8eb85c027fda250c457d5dc75a20a3b05c1d"
+  },
+  "environment": {
+    "python": "3.11.15",
+    "packages": {}
+  },
+  "paper_id": "doi:10.1038/s41586-025-09848-5",
+  "paper": "https://doi.org/10.1038/s41586-025-09848-5",
+  "script_sha256": "6e9232acbbcc36be7e06d8500ee18ac8103564bb213c43e1a446c7bb8b4f391f"
+}
