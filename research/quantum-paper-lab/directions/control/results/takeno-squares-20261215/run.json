@@ -1,0 +1,40 @@
+{
+  "experiment": {
+    "id": "control-takeno-squares",
+    "direction": "control",
+    "script": "scripts/takeno_squares.py"
+  },
+  "status": "passed",
+  "result_kind": "diagnostic",
+  "status_scope": "execution",
+  "exit_code": 0,
+  "paper_reproduced": false,
+  "scope": "在图注泵浦下求压缩和反压缩同时允许的损耗区间。",
+  "command": [
+    "python3.11",
+    "-B",
+    "scripts/takeno_squares.py",
+    "--outdir",
+    "replay/takeno-squares"
+  ],
+  "test_command": [
+    "python3.11",
+    "-B",
+    "-m",
+    "unittest",
+    "discover",
+    "-s",
+    "tests",
+    "-p",
+    "test_takeno_squares.py"
+  ],
+  "summary": "允许各档有独立损耗时，印刷频率式 4/9 档、角频率 7/9 档可同时解释双支。",
+  "limitations": "65 和 100 mW 仅改损耗仍有差距，反演值不代表实测值。",
+  "sha256": {
+    "results/takeno-squares-20261215/comparison.csv": "d161d54ad1ac764b673159fb41628f064160d9ae5f45da61f6a7663a786687d0",
+    "results/takeno-squares-20261215/metrics.json": "ab954c862258826923923e1d3f4f832ec56dc4e7f6d5df848122e926709c1890",
+    "results/takeno-squares-20261215/protocol.md": "a4d52e063136fc2131c0f24a3f680c34653ddb7ffceac78795c6f75b377668fa",
+    "scripts/takeno_squares.py": "86983e91a5c4070a29eb2b580263a75c52aa3891233f71513cd3fafcc3b02cbe",
+    "tests/test_takeno_squares.py": "89c40a141bf5dedeb72a1a02308bd7bde3a4e58f8867dabd1bc7d1985be66a9c"
+  }
+}

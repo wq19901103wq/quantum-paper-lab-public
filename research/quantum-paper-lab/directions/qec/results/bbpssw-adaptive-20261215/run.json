@@ -1,0 +1,46 @@
+{
+  "experiment": {
+    "id": "qec-bbpssw-adaptive",
+    "direction": "qec",
+    "script": "scripts/bbpssw_adaptive.py"
+  },
+  "status": "passed",
+  "result_kind": "diagnostic",
+  "status_scope": "execution",
+  "exit_code": 0,
+  "paper_reproduced": false,
+  "scope": "四条曲线用相同的弦误差规则，分别比较半线宽和印刷舍入。",
+  "command": [
+    "python3.11",
+    "-B",
+    "scripts/bbpssw_adaptive.py",
+    "--outdir",
+    "replay/bbpssw-adaptive"
+  ],
+  "test_command": [
+    "python3.11",
+    "-B",
+    "-m",
+    "unittest",
+    "discover",
+    "-s",
+    "tests",
+    "-p",
+    "test_bbpssw_adaptive.py"
+  ],
+  "summary": "半线宽内 113/114，严格舍入 83/114。",
+  "limitations": "D₀ 底边仍超差，未取得作者绘图程序。",
+  "sha256": {
+    "results/bbpssw-20261214/figure1.csv": "e88c1b6de7187fe9411d5160befc07f1fd59ca22a397b3e230a8569ff7da380a",
+    "results/bbpssw-20261214/protocol.md": "23edaf89e53afeb931fd01d66d7c53709caa2cc29763f487973fc7af15f6ca31",
+    "results/bbpssw-20261214/vertices.csv": "8d8cdcf0fb828db5bc881ef66947398694ce3e23c7435ddac62bbae272fe6856",
+    "results/bbpssw-adaptive-20261215/comparison.csv": "74dfc7903ece52c325a151959cc0e20914c08fc66b7abc9a284d7ecef9d84693",
+    "results/bbpssw-adaptive-20261215/metrics.json": "04e37d3e8c4b7e33d3a316603fe9783e6fe48dfd78be742afcb4d974c4657e34",
+    "results/bbpssw-adaptive-20261215/protocol.md": "d6711c889d96101f85bd81f5fe6e8ec68178e99763d785d67ddeda19c2542194",
+    "results/bbpssw-grid-20261215/metrics.json": "a475ad728be44a61c988fee2d8abffe5e95d873c0f3719c38bef698eafbb7b24",
+    "scripts/bbpssw_adaptive.py": "69753dd1447f09884010dde177c98e385242ddf908abe89040f544c453cf7051",
+    "scripts/bbpssw_grid.py": "962b07b093e9e81b17bffb6eb3af053c8ea86b08ebb2b8d8759205903a4a2a42",
+    "scripts/bbpssw_segments.py": "b5065b503680ed592b1974f17c09b3e4afb70b2148eda9ec5d232049c538fbcf",
+    "tests/test_bbpssw_adaptive.py": "a40bf95bf047295cb79ac45859aa1d76e96d36f57ca167902d8e9361c8551407"
+  }
+}

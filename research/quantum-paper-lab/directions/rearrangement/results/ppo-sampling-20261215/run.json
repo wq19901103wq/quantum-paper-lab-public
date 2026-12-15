@@ -1,0 +1,42 @@
+{
+  "experiment": {
+    "id": "rearrangement-ppo-sampling",
+    "direction": "rearrangement",
+    "script": "scripts/ppo_sampling.py"
+  },
+  "status": "passed",
+  "result_kind": "diagnostic",
+  "status_scope": "execution",
+  "exit_code": 0,
+  "paper_reproduced": false,
+  "scope": "对 1,000 回合最短路均值求单侧概率上界，分开失败记零和仅可达两种统计。",
+  "command": [
+    "python3.11",
+    "-B",
+    "scripts/ppo_sampling.py",
+    "--outdir",
+    "replay/ppo-sampling"
+  ],
+  "test_command": [
+    "python3.11",
+    "-B",
+    "-m",
+    "unittest",
+    "discover",
+    "-s",
+    "tests",
+    "-p",
+    "test_ppo_sampling.py"
+  ],
+  "summary": "N=50 时表 3 的 A* 均值为 75。两种模型均值为 70.397 和 71.486，达到印刷下限的概率上界均小于 0.00301。",
+  "limitations": "原 A* 规则不明，此检验不适用于学习策略。",
+  "sha256": {
+    "configs/ppo-paper-v1.json": "2855f22a7dd7368c7be7dfd3c33d94a1eba0305e0dc7d85d34a3632060c64c49",
+    "results/ppo-sampling-20261215/comparison.csv": "86cd0706da18bcf539e4678a0072bc1cd38fe28847b41069125d722234a74e71",
+    "results/ppo-sampling-20261215/metrics.json": "32cef5f9367636ae604e7bed51e78a6b1e5b61f4b3b6d5d625b635e0669be256",
+    "results/ppo-sampling-20261215/protocol.md": "3eb2a06985cadf44f03dce75ca47d941833810196b8a47be00b69bf6ec32c126",
+    "scripts/ppo_exact.py": "80eed26664fbd589cfbe949c9a160de538f74bb366acf2049d1427a8b5525130",
+    "scripts/ppo_sampling.py": "168ac19f1c5a4c21853e6424165c6d27f7d7b5a35d75201773ddf0d66b56cc98",
+    "tests/test_ppo_sampling.py": "403fc71f3e73c46e048dce718f40225bcf5d4bbf7345ba0ce2f64b5e6c4ad49d"
+  }
+}

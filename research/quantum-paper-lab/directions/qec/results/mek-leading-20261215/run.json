@@ -1,0 +1,43 @@
+{
+  "experiment": {
+    "id": "qec-mek-leading",
+    "direction": "qec",
+    "script": "scripts/mek_leading.py"
+  },
+  "status": "passed",
+  "result_kind": "diagnostic",
+  "status_scope": "execution",
+  "exit_code": 0,
+  "paper_reproduced": false,
+  "scope": "用同一组首项近似检验表 I 全部十行，再与图 5、6 交叉比较。",
+  "command": [
+    "python3.11",
+    "-B",
+    "scripts/mek_leading.py",
+    "--outdir",
+    "replay/mek-leading"
+  ],
+  "test_command": [
+    "python3.11",
+    "-B",
+    "-m",
+    "unittest",
+    "discover",
+    "-s",
+    "tests",
+    "-p",
+    "test_mek_leading.py"
+  ],
+  "summary": "精确模型图 5、6 共 1,638 点通过。首项解释表 I 误差列 10/10、整行 9/10。",
+  "limitations": "AAAA 成本仍超差，首项不能解释原图，精确模型表 I 仍为 7/10。",
+  "sha256": {
+    "results/mek-20261214/figure5.csv": "e4715f043a9ab9bf61aad13e769b2345b609c011bf76bd3a0cd7b57fbcc88e89",
+    "results/mek-20261214/figure6.csv": "9b43cdd0e4dd4605a1ba47fa5eca61e20742b5045d8de7d7af4d7a13a9929075",
+    "results/mek-20261214/table1.csv": "453de93fdae167935a7efa8f83458a1551a805087d6b7942a0792b6d3c2e999e",
+    "results/mek-leading-20261215/comparison.csv": "f790c137f355a83c73a104c9cf82e60a205763fab37ba41ca6f31fb4fbe0fcfb",
+    "results/mek-leading-20261215/metrics.json": "24cc3e99197bb8a65d15ae094fc4ba2589b894a76ffe77fd67509781623423c8",
+    "results/mek-leading-20261215/protocol.md": "13436db1695827b906294f5c958474602839bf9cdaa2abdd6abbde2e58295cf1",
+    "scripts/mek_leading.py": "4a7637aab62a247610ef89e38723eabda12857cb349270f041229adf41b28493",
+    "tests/test_mek_leading.py": "f5675a01cb6a297fc5227e6d1ac0a634c548010250d1c0cdca25fe907d8d5aa5"
+  }
+}

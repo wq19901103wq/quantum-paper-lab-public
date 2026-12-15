@@ -1,0 +1,181 @@
+{
+  "protocol": {
+    "source": "Meier, Eastin & Knill, arXiv:1204.4221v1 Sections III-V, Table I",
+    "model": "independent Y errors p=0.01; ideal Clifford and measurement; A=10->2 (u=9p^2-56p^3+..., e=u/a), B=15->1 (u=35p^3+...); per-round conditional single-output error; large-batch grouping; cost=(inputs/outputs)/accept per round with exact acceptance (5/acc for A, 15/acc for B).",
+    "p": "0.01",
+    "rows": 10,
+    "baseline": "shortest pure-B prefix with error <= row error (same error model), cost of that prefix / cost of the row",
+    "selection": "fixed ten rows of Table I; no per-row rule choice",
+    "tolerances": {
+      "cost": "0.05",
+      "error_display": "round half up to one significant figure",
+      "factor": "half of last printed digit"
+    }
+  },
+  "leading_terms": {
+    "A_u_over_p2_at_1e-30": "8.999999999999999999999999999944000000000000000000000000000160000000000",
+    "A_expected": 9,
+    "B_p3_coeff": 35,
+    "B_wrong_series_p_through_p3": [
+      0,
+      0,
+      0,
+      35
+    ]
+  },
+  "variants": {
+    "exact": {
+      "passed": 7,
+      "failed": [
+        "AA",
+        "AAA",
+        "AAAA"
+      ],
+      "error_column_passed": 7,
+      "error_column_failed": [
+        "AA",
+        "AAA",
+        "AAAA"
+      ]
+    },
+    "lead": {
+      "passed": 9,
+      "failed": [
+        "AAAA"
+      ],
+      "error_column_passed": 10,
+      "error_column_failed": []
+    },
+    "a_lead": {
+      "passed": 9,
+      "failed": [
+        "AAAA"
+      ],
+      "error_column_passed": 10,
+      "error_column_failed": []
+    },
+    "b_lead": {
+      "passed": 7,
+      "failed": [
+        "AA",
+        "AAA",
+        "AAAA"
+      ],
+      "error_column_passed": 7,
+      "error_column_failed": [
+        "AA",
+        "AAA",
+        "AAAA"
+      ]
+    },
+    "err_col_lead": {
+      "passed": 9,
+      "failed": [
+        "AAAA"
+      ],
+      "error_column_passed": 10,
+      "error_column_failed": []
+    }
+  },
+  "figure_crosscheck": {
+    "figure5": {
+      "total": 1085,
+      "checked": 1085,
+      "skipped": 0,
+      "exact_pass": 1085,
+      "lead_pass": 313,
+      "by_sequence": {
+        "none": [
+          77,
+          77,
+          77
+        ],
+        "A": [
+          436,
+          436,
+          81
+        ],
+        "B": [
+          572,
+          572,
+          155
+        ]
+      }
+    },
+    "figure6": {
+      "total": 553,
+      "checked": 553,
+      "skipped": 0,
+      "exact_pass": 553,
+      "lead_pass": 376,
+      "by_sequence": {
+        "none": [
+          77,
+          77,
+          77
+        ],
+        "A": [
+          77,
+          77,
+          63
+        ],
+        "B": [
+          77,
+          77,
+          64
+        ],
+        "AA": [
+          77,
+          77,
+          59
+        ],
+        "BA": [
+          77,
+          77,
+          61
+        ],
+        "AAA": [
+          45,
+          45,
+          24
+        ],
+        "BB": [
+          38,
+          38,
+          19
+        ],
+        "BAA": [
+          29,
+          29,
+          9
+        ],
+        "AAAA": [
+          23,
+          23,
+          0
+        ],
+        "BBA": [
+          19,
+          19,
+          0
+        ],
+        "BAAA": [
+          14,
+          14,
+          0
+        ]
+      }
+    }
+  },
+  "findings": {
+    "exact_passed": 7,
+    "unified_lead_passed": 9,
+    "unified_lead_error_column": 10,
+    "a_lead_passed": 9,
+    "b_lead_passed": 7,
+    "err_col_lead_passed": 9,
+    "aaaa_cost_fails_in_all_variants": true,
+    "a_lead_error_column_matches_all_rows": true,
+    "figures_need_exact_polynomials": true
+  }
+}

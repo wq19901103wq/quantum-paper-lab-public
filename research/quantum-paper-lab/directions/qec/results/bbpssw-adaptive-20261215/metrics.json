@@ -1,0 +1,670 @@
+{
+  "scope": "BBPSSW Fig. 1: unified adaptive sampling and frame clipping (std lib only).\n\nCoarse domain F in [0.51,1] with 25 equally spaced samples, step 49/2400,\nusing the previously inferred coarse step from E.  One fixed adaptive rule\n(midpoint-to-chord error recursion in plot coordinates; a sign-changing\ninterval is bisected to its first positive midpoint) is applied to all four\ncurves.  Every finite chord is clipped to the log frame [0,1]x[0,H] and the\nclipped chords are kept, including those crossing the frame.  No target\nvertex and no per-line parameter is used to build the grid.\n",
+  "step": "49/2400",
+  "coarse": {
+    "samples": 25,
+    "F_min": 0.51,
+    "F_max": 1.0
+  },
+  "delta": {
+    "primary": 0.001,
+    "max_depth": 12,
+    "max_nodes": 20000
+  },
+  "rule": "unified: onset intervals bisect to the first positive midpoint; midpoint-to-chord error recursion when the plot-space gap exceeds delta; every finite chord clipped to [0,1]x[0,H] and kept; same delta and depth for all curves; no per-vertex or per-line parameters",
+  "tolerances": {
+    "half_last_digit": 5e-06,
+    "half_line_width": 0.002
+  },
+  "points": 114,
+  "coarse_only": {
+    "visual": 101,
+    "per_curve": {
+      "DM": 36,
+      "D0": 14,
+      "DR": 30,
+      "E": 21
+    }
+  },
+  "primary_delta": {
+    "visual": 113,
+    "rounded": 83
+  },
+  "sweep": {
+    "0.002": {
+      "nodes_total": 105,
+      "nodes": {
+        "DM": 26,
+        "D0": 24,
+        "DR": 30,
+        "E": 25
+      },
+      "visual": 113,
+      "rounded": 80
+    },
+    "0.001": {
+      "nodes_total": 127,
+      "nodes": {
+        "DM": 33,
+        "D0": 32,
+        "DR": 37,
+        "E": 25
+      },
+      "visual": 113,
+      "rounded": 83
+    },
+    "0.0005": {
+      "nodes_total": 159,
+      "nodes": {
+        "DM": 40,
+        "D0": 41,
+        "DR": 53,
+        "E": 25
+      },
+      "visual": 113,
+      "rounded": 87
+    },
+    "0.0001": {
+      "nodes_total": 300,
+      "nodes": {
+        "DM": 80,
+        "D0": 91,
+        "DR": 104,
+        "E": 25
+      },
+      "visual": 113,
+      "rounded": 101
+    },
+    "2e-05": {
+      "nodes_total": 602,
+      "nodes": {
+        "DM": 161,
+        "D0": 202,
+        "DR": 211,
+        "E": 28
+      },
+      "visual": 113,
+      "rounded": 107
+    },
+    "5e-06": {
+      "nodes_total": 1161,
+      "nodes": {
+        "DM": 310,
+        "D0": 402,
+        "DR": 405,
+        "E": 44
+      },
+      "visual": 113,
+      "rounded": 113
+    },
+    "1e-06": {
+      "nodes_total": 2564,
+      "nodes": {
+        "DM": 677,
+        "D0": 901,
+        "DR": 895,
+        "E": 91
+      },
+      "visual": 113,
+      "rounded": 113
+    }
+  },
+  "tight_failures_rounded": [
+    {
+      "vertex": 36,
+      "method": "D0",
+      "x": 0.704381,
+      "y": 0.0
+    }
+  ],
+  "curves": {
+    "DM": {
+      "points": 36,
+      "nodes": 33,
+      "coarse_nodes": 25,
+      "visual": 36,
+      "rounded": 23,
+      "coarse_visual": 36,
+      "clipped_ends": [
+        [
+          [
+            0.0,
+            0.06600673148545014
+          ],
+          [
+            0.0708772021452666,
+            0.10094822350739398
+          ]
+        ],
+        [
+          [
+            0.9740962812345109,
+            0.6006995769152674
+          ],
+          [
+            1.0,
+            0.618034
+          ]
+        ]
+      ]
+    },
+    "D0": {
+      "points": 26,
+      "nodes": 32,
+      "coarse_nodes": 10,
+      "visual": 25,
+      "rounded": 20,
+      "coarse_visual": 14,
+      "clipped_ends": [
+        [
+          [
+            0.7052720238443525,
+            0.04232604664919546
+          ],
+          [
+            0.7054312634168256,
+            0.057381913258607864
+          ]
+        ],
+        [
+          [
+            0.9740962812345109,
+            0.6006995769152674
+          ],
+          [
+            1.0,
+            0.618034
+          ]
+        ]
+      ]
+    },
+    "DR": {
+      "points": 31,
+      "nodes": 37,
+      "coarse_nodes": 25,
+      "visual": 31,
+      "rounded": 19,
+      "coarse_visual": 30,
+      "clipped_ends": [
+        [
+          [
+            0.3381773615461787,
+            0.0
+          ],
+          [
+            0.34176300475449006,
+            0.003487689770958119
+          ]
+        ],
+        [
+          [
+            0.9740962812345109,
+            0.6006995769152674
+          ],
+          [
+            1.0,
+            0.618034
+          ]
+        ]
+      ]
+    },
+    "E": {
+      "points": 21,
+      "nodes": 25,
+      "coarse_nodes": 25,
+      "visual": 21,
+      "rounded": 21,
+      "coarse_visual": 21,
+      "clipped_ends": [
+        [
+          [
+            0.0,
+            0.3936410420429252
+          ],
+          [
+            0.0708772021452666,
+            0.41054086637669945
+          ]
+        ],
+        [
+          [
+            0.9740962812345109,
+            0.6126404566458068
+          ],
+          [
+            1.0,
+            0.618034
+          ]
+        ]
+      ]
+    }
+  },
+  "midpoint_shapes": {
+    "DM": {
+      "segments": 35,
+      "visual": 34,
+      "rounded": 13,
+      "fail_visual": [
+        [
+          0.219375,
+          0.17712
+        ]
+      ],
+      "fail_rounded": [
+        [
+          0.122865,
+          0.126595
+        ],
+        [
+          0.219375,
+          0.17712
+        ],
+        [
+          0.30283,
+          0.223185
+        ],
+        [
+          0.4269,
+          0.28107
+        ],
+        [
+          0.458025,
+          0.29295
+        ],
+        [
+          0.487665,
+          0.30568
+        ],
+        [
+          0.6517,
+          0.38926
+        ],
+        [
+          0.76353,
+          0.452005
+        ],
+        [
+          0.77735,
+          0.458895
+        ],
+        [
+          0.784135,
+          0.462185
+        ]
+      ]
+    },
+    "D0": {
+      "segments": 25,
+      "visual": 24,
+      "rounded": 11,
+      "fail_visual": [
+        [
+          0.704825,
+          0.021165
+        ]
+      ],
+      "fail_rounded": [
+        [
+          0.704825,
+          0.021165
+        ],
+        [
+          0.705905,
+          0.082725
+        ],
+        [
+          0.707175,
+          0.144025
+        ],
+        [
+          0.708445,
+          0.17914
+        ],
+        [
+          0.71161,
+          0.230905
+        ],
+        [
+          0.71788,
+          0.287555
+        ],
+        [
+          0.730225,
+          0.3473
+        ],
+        [
+          0.76353,
+          0.42648
+        ],
+        [
+          0.808105,
+          0.48305
+        ],
+        [
+          0.98064,
+          0.604735
+        ]
+      ]
+    },
+    "DR": {
+      "segments": 30,
+      "visual": 27,
+      "rounded": 10,
+      "fail_visual": [
+        [
+          0.376355,
+          0.03433
+        ],
+        [
+          0.442075,
+          0.094445
+        ],
+        [
+          0.50149,
+          0.152375
+        ]
+      ],
+      "fail_rounded": [
+        [
+          0.376355,
+          0.03433
+        ],
+        [
+          0.442075,
+          0.094445
+        ],
+        [
+          0.50149,
+          0.152375
+        ],
+        [
+          0.555705,
+          0.20403
+        ],
+        [
+          0.6517,
+          0.30129
+        ],
+        [
+          0.73994,
+          0.398755
+        ],
+        [
+          0.74714,
+          0.40525
+        ],
+        [
+          0.750705,
+          0.40834
+        ],
+        [
+          0.75248,
+          0.40985
+        ],
+        [
+          0.75366,
+          0.410845
+        ]
+      ]
+    },
+    "E": {
+      "segments": 20,
+      "visual": 20,
+      "rounded": 20,
+      "fail_visual": [],
+      "fail_rounded": []
+    }
+  },
+  "key": {
+    "d0_threshold": {
+      "F": 0.8107103750847684,
+      "x": 0.7044018372547921
+    },
+    "d0_first_finite": {
+      "vertex": 37,
+      "paper_x": 0.70527,
+      "paper_y": 0.04233,
+      "node_x": 0.7052720238443525,
+      "node_y": 0.04232604664919546,
+      "poly_y": 0.04232604664919546,
+      "delta": -3.95335080453918e-06,
+      "visual": true,
+      "rounded": true
+    },
+    "d0_bottom": {
+      "paper_x": 0.704381,
+      "paper_y": 0.0,
+      "threshold_x": 0.7044018372547921,
+      "residual": 2.0837254792072102e-05,
+      "rate001_F": 0.8109817580328127,
+      "rate001_x": 0.704944291334526,
+      "poly_y": null,
+      "visual": false,
+      "rounded": false
+    },
+    "dm_left": {
+      "paper_y": 0.06601,
+      "poly_y": 0.06600673148545014,
+      "delta": -3.2685145498617674e-06,
+      "visual": true,
+      "rounded": true
+    },
+    "dr_bottom": {
+      "paper_x": 0.33818,
+      "poly_y": 2.5663759244688594e-06,
+      "delta": 2.5663759244688594e-06,
+      "visual": true,
+      "rounded": true
+    },
+    "e_left": {
+      "paper_y": 0.39364,
+      "poly_y": 0.3936410420429252,
+      "delta": 1.0420429252255836e-06,
+      "visual": true,
+      "rounded": true
+    }
+  },
+  "failures_visual": [
+    {
+      "vertex": 36,
+      "method": "D0",
+      "x": 0.704381,
+      "y": 0.0
+    }
+  ],
+  "failures_rounded": [
+    {
+      "vertex": 6,
+      "method": "DM",
+      "x": 0.44285,
+      "y": 0.28734
+    },
+    {
+      "vertex": 15,
+      "method": "DM",
+      "x": 0.77281,
+      "y": 0.45668
+    },
+    {
+      "vertex": 16,
+      "method": "DM",
+      "x": 0.78189,
+      "y": 0.46111
+    },
+    {
+      "vertex": 17,
+      "method": "DM",
+      "x": 0.78638,
+      "y": 0.46326
+    },
+    {
+      "vertex": 19,
+      "method": "DM",
+      "x": 0.78972,
+      "y": 0.46486
+    },
+    {
+      "vertex": 21,
+      "method": "DM",
+      "x": 0.79305,
+      "y": 0.46802
+    },
+    {
+      "vertex": 22,
+      "method": "DM",
+      "x": 0.79526,
+      "y": 0.47054
+    },
+    {
+      "vertex": 23,
+      "method": "DM",
+      "x": 0.79965,
+      "y": 0.47541
+    },
+    {
+      "vertex": 31,
+      "method": "DM",
+      "x": 0.98718,
+      "y": 0.60877
+    },
+    {
+      "vertex": 32,
+      "method": "DM",
+      "x": 0.99362,
+      "y": 0.61304
+    },
+    {
+      "vertex": 33,
+      "method": "DM",
+      "x": 0.99682,
+      "y": 0.61534
+    },
+    {
+      "vertex": 34,
+      "method": "DM",
+      "x": 0.99841,
+      "y": 0.61658
+    },
+    {
+      "vertex": 35,
+      "method": "DM",
+      "x": 0.99921,
+      "y": 0.61725
+    },
+    {
+      "vertex": 36,
+      "method": "D0",
+      "x": 0.704381,
+      "y": 0.0
+    },
+    {
+      "vertex": 57,
+      "method": "D0",
+      "x": 0.98718,
+      "y": 0.60877
+    },
+    {
+      "vertex": 58,
+      "method": "D0",
+      "x": 0.99362,
+      "y": 0.61304
+    },
+    {
+      "vertex": 59,
+      "method": "D0",
+      "x": 0.99682,
+      "y": 0.61534
+    },
+    {
+      "vertex": 60,
+      "method": "D0",
+      "x": 0.99841,
+      "y": 0.61658
+    },
+    {
+      "vertex": 61,
+      "method": "D0",
+      "x": 0.99921,
+      "y": 0.61725
+    },
+    {
+      "vertex": 72,
+      "method": "DR",
+      "x": 0.74476,
+      "y": 0.40317
+    },
+    {
+      "vertex": 73,
+      "method": "DR",
+      "x": 0.74952,
+      "y": 0.40733
+    },
+    {
+      "vertex": 74,
+      "method": "DR",
+      "x": 0.75189,
+      "y": 0.40935
+    },
+    {
+      "vertex": 75,
+      "method": "DR",
+      "x": 0.75307,
+      "y": 0.41035
+    },
+    {
+      "vertex": 77,
+      "method": "DR",
+      "x": 0.7566,
+      "y": 0.41548
+    },
+    {
+      "vertex": 78,
+      "method": "DR",
+      "x": 0.75895,
+      "y": 0.41973
+    },
+    {
+      "vertex": 79,
+      "method": "DR",
+      "x": 0.7636,
+      "y": 0.4277
+    },
+    {
+      "vertex": 88,
+      "method": "DR",
+      "x": 0.98718,
+      "y": 0.60877
+    },
+    {
+      "vertex": 89,
+      "method": "DR",
+      "x": 0.99362,
+      "y": 0.61304
+    },
+    {
+      "vertex": 90,
+      "method": "DR",
+      "x": 0.99682,
+      "y": 0.61534
+    },
+    {
+      "vertex": 91,
+      "method": "DR",
+      "x": 0.99841,
+      "y": 0.61658
+    },
+    {
+      "vertex": 92,
+      "method": "DR",
+      "x": 0.99921,
+      "y": 0.61725
+    }
+  ],
+  "max_bell_matrix_delta": 8.881784197001252e-16,
+  "round_mismatches": [],
+  "sources": {
+    "vertices.csv": "8d8cdcf0fb828db5bc881ef66947398694ce3e23c7435ddac62bbae272fe6856",
+    "figure1.csv": "e88c1b6de7187fe9411d5160befc07f1fd59ca22a397b3e230a8569ff7da380a",
+    "protocol.md": "23edaf89e53afeb931fd01d66d7c53709caa2cc29763f487973fc7af15f6ca31"
+  }
+}

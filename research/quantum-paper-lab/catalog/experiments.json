@@ -1559,6 +1559,83 @@
       "environment": ".venv",
       "script": "scripts/yan_resources.py",
       "scope": "读取作者实现的层形状，按全局剪枝掩码核算 TCN 乘加数与时钟周期范围。"
+    },
+    {
+      "id": "rearrangement-atomflow-timeline",
+      "direction": "rearrangement",
+      "environment": ".venv-rl",
+      "script": "scripts/atomflow_timeline.py",
+      "scope": "从作者保存的 22 次搬运输入，按式 (1)–(3) 仿真快慢执行时刻。"
+    },
+    {
+      "id": "rearrangement-qrm-pipeline",
+      "direction": "rearrangement",
+      "environment": ".venv-rl",
+      "script": "scripts/qrm_pipeline.py",
+      "scope": "区分物理移位和读取槽位，用图 6a 推算图 6b。"
+    },
+    {
+      "id": "qec-bbpssw-adaptive",
+      "direction": "qec",
+      "environment": ".venv",
+      "script": "scripts/bbpssw_adaptive.py",
+      "scope": "四条曲线用相同的弦误差规则，分别比较半线宽和印刷舍入。"
+    },
+    {
+      "id": "qec-cat-bezier",
+      "direction": "qec",
+      "environment": ".venv",
+      "script": "scripts/cat_bezier.py",
+      "scope": "固定相邻弦长限制，用三次 Bézier 曲线比较实线与虚线。"
+    },
+    {
+      "id": "control-w-orthogonal",
+      "direction": "control",
+      "environment": ".deps/bk98",
+      "script": "scripts/w_orthogonal.py",
+      "scope": "用分束器正交关系约束完全可分混态，逐点比较最小方差下界。"
+    },
+    {
+      "id": "qec-mek-leading",
+      "direction": "qec",
+      "environment": ".venv",
+      "script": "scripts/mek_leading.py",
+      "scope": "用同一组首项近似检验表 I 全部十行，再与图 5、6 交叉比较。"
+    },
+    {
+      "id": "control-takeno-squares",
+      "direction": "control",
+      "environment": ".deps/bk98",
+      "script": "scripts/takeno_squares.py",
+      "scope": "在图注泵浦下求压缩和反压缩同时允许的损耗区间。"
+    },
+    {
+      "id": "rearrangement-tetris-paired",
+      "direction": "rearrangement",
+      "environment": ".venv-rl",
+      "script": "scripts/tetris_paired.py",
+      "scope": "按生成种子检查 28 点的初态复用，修正不足率尾概率。"
+    },
+    {
+      "id": "control-boozer-branching",
+      "direction": "control",
+      "environment": ".deps/bk98",
+      "script": "scripts/boozer_branching.py",
+      "scope": "对四能级理论曲线检验总线宽守恒与共同强度标定。"
+    },
+    {
+      "id": "control-cpf-inputs",
+      "direction": "control",
+      "environment": ".deps/bk98",
+      "script": "scripts/cpf_inputs.py",
+      "scope": "保持光子等权，检验图 2b 五点是否允许同一原子输入权重。"
+    },
+    {
+      "id": "rearrangement-ppo-sampling",
+      "direction": "rearrangement",
+      "environment": ".venv-rl",
+      "script": "scripts/ppo_sampling.py",
+      "scope": "对 1,000 回合最短路均值求单侧概率上界，分开失败记零和仅可达两种统计。"
     }
   ]
 }

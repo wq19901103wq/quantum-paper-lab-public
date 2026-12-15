@@ -1,0 +1,45 @@
+{
+  "experiment": {
+    "id": "qec-cat-bezier",
+    "direction": "qec",
+    "script": "scripts/cat_bezier.py"
+  },
+  "status": "passed",
+  "result_kind": "diagnostic",
+  "status_scope": "execution",
+  "exit_code": 0,
+  "paper_reproduced": false,
+  "scope": "固定相邻弦长限制，用三次 Bézier 曲线比较实线与虚线。",
+  "command": [
+    "python3.11",
+    "-B",
+    "scripts/cat_bezier.py",
+    "--outdir",
+    "replay/cat-bezier"
+  ],
+  "test_command": [
+    "python3.11",
+    "-B",
+    "-m",
+    "unittest",
+    "discover",
+    "-s",
+    "tests",
+    "-p",
+    "test_cat_bezier.py"
+  ],
+  "summary": "绘图假设有 1,248/1,259 点吻合，其中实线 423 点全过。",
+  "limitations": "虚线仍有 11 点超差，原连续模型维持 1,014/1,259。",
+  "sha256": {
+    "results/cat-bezier-20261215/comparison.csv": "54fde0d0993225187c9b4010211e8a45eab76c39e6c0b70bcb806d913efea491",
+    "results/cat-bezier-20261215/metrics.json": "7803c3c3312d5a5b5f9aed680bb4c27428c4551d5ce2bf15717d5df3cad2dc5c",
+    "results/cat-bezier-20261215/protocol.md": "041bf712c77e98767ad6538e5724a27bb3f3c39766180e36a0795ab2dcb37528",
+    "results/cat-capacity-20261214/sampling.csv": "5f168d8f7ef1240ec8686b470927a3e1b2eefd3df82c324d38398f1572f5e75c",
+    "results/cat-capacity-20261214/vertices.csv": "d39ae677ba512ad744148b2fe4d99de1a5025bf94d7041a732b250c11370b6cd",
+    "scripts/cat_bezier.py": "1f7aba55aedd409003941db19e3222e251f8d034f32fcae8aa8adc7d2bdbfea8",
+    "scripts/cat_capacity.py": "f665914bb3917154cf1b4eea489ec523841da300f108898fd67bd086f43da01a",
+    "scripts/cat_interpolation.py": "5660e710b337c300511d6d44c8923cde21a7eb4188d005565b89fce1f3ba0483",
+    "scripts/cat_strokes.py": "7d80b20b06d88ee40ff6cfd077d72595507af0b7cedac9dea2dfe9c25f2c948f",
+    "tests/test_cat_bezier.py": "b8da8493ffdd419dea65581cb1327dd83896d2e99338e574d4231184d3bfd765"
+  }
+}

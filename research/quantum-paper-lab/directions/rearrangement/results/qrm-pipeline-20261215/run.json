@@ -1,0 +1,40 @@
+{
+  "experiment": {
+    "id": "rearrangement-qrm-pipeline",
+    "direction": "rearrangement",
+    "script": "scripts/qrm_pipeline.py"
+  },
+  "status": "passed",
+  "result_kind": "diagnostic",
+  "status_scope": "execution",
+  "exit_code": 0,
+  "paper_reproduced": false,
+  "scope": "区分物理移位和读取槽位，用图 6a 推算图 6b。",
+  "command": [
+    "python3.11",
+    "-B",
+    "scripts/qrm_pipeline.py",
+    "--outdir",
+    "replay/qrm-pipeline"
+  ],
+  "test_command": [
+    "python3.11",
+    "-B",
+    "-m",
+    "unittest",
+    "discover",
+    "-s",
+    "tests",
+    "-p",
+    "test_qrm_pipeline.py"
+  ],
+  "summary": "25 个可见位全部吻合，其中 19 位新计算。图注的原最低位解释仍有两处冲突。",
+  "limitations": "限于两级功能示意，图 7 延迟和图 8 资源未对齐。",
+  "sha256": {
+    "results/qrm-pipeline-20261215/comparison.csv": "824906fc0bc1cdd1d10c4f3bc323b646509042bf370896dbd7035bf6bf235f86",
+    "results/qrm-pipeline-20261215/metrics.json": "59f57509fa8674fa008afff1d7c46db9038078380c1fab9edd6558d1cae3a56e",
+    "results/qrm-pipeline-20261215/protocol.md": "f4df0c51cae594d304e479b726fc59627ac83be6aa48117761ab29113832382e",
+    "scripts/qrm_pipeline.py": "e43357a1f9d0c11495d866c40c162e32c345236c0befdc9f8a4bc919216c1e4d",
+    "tests/test_qrm_pipeline.py": "08601658d572c22e393b094b18032720a30eb43556cf32a6b43db01941032643"
+  }
+}

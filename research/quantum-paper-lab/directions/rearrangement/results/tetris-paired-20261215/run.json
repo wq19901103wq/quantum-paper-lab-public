@@ -1,0 +1,43 @@
+{
+  "experiment": {
+    "id": "rearrangement-tetris-paired",
+    "direction": "rearrangement",
+    "script": "scripts/tetris_paired.py"
+  },
+  "status": "passed",
+  "result_kind": "diagnostic",
+  "status_scope": "execution",
+  "exit_code": 0,
+  "paper_reproduced": false,
+  "scope": "按生成种子检查 28 点的初态复用，修正不足率尾概率。",
+  "command": [
+    "python3.11",
+    "-B",
+    "scripts/tetris_paired.py",
+    "--outdir",
+    "replay/tetris-paired"
+  ],
+  "test_command": [
+    "python3.11",
+    "-B",
+    "-m",
+    "unittest",
+    "discover",
+    "-s",
+    "tests",
+    "-p",
+    "test_tetris_paired.py"
+  ],
+  "summary": "按试次为 1.364643%，按随机流去重为 1.414444%，正文为 0.18%。",
+  "limitations": "未确定正文全部仿真的分母。",
+  "sha256": {
+    "results/tetris-fig3-20261211/metrics.json": "79d9c862f1ad378ee68e57cb3563315668b6768bf3495a53cd3c2cc033198fb3",
+    "results/tetris-paired-20261215/comparison.csv": "ee379d8719acde9d8cc56ff4cab4b595f0f60cb1646a4f65f7ef49e3af1e62e2",
+    "results/tetris-paired-20261215/metrics.json": "78af75c3d4f770bf93686290d261f9a415ac70691390fbee76974edd282c42b2",
+    "results/tetris-paired-20261215/protocol.md": "75e5effee5ad0bb2d30d718d0a2fc3c6e01a088bd03072b6f1c09549dc62a903",
+    "results/tetris-supply-20261215/metrics.json": "a34aa0a63ca40f29eda3972561b17ec41b12427ebfb8323d671eb51ff453af3c",
+    "scripts/tetris_fig3.py": "8188493da9bb21ca1c275042d8e04a733f6dd3a03e0a8d6d9d858095ea65b9ee",
+    "scripts/tetris_paired.py": "52d93b37d29abcfd9296aa4e7ba01baa887d39e8b2dc59f2b5c9cee8daa1cd1d",
+    "tests/test_tetris_paired.py": "f1e3988958a3eec5a32c2e7db5a4749134dfbe8b4fd0c7bd31ab7ef9ce6ad2a8"
+  }
+}

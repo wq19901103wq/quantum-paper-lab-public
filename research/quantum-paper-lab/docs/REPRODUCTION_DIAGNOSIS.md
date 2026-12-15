@@ -517,6 +517,16 @@ NARMA 目标用原信号递推，只对注入的量子态另作缩放。按式 (
 - **固定最优费用后，直接优化要比较的量。** 最小平方和相同的匹配，最长边可能不同。保留原地原子与多余源，在整数平方半径上二分，查前一档是否仍可达到原费用。原子在 (0,0)、(0,1)、(0,2)，目标在 (0,0)、(1,0) 时，固定已占据目标会把最长边平方从 1 提到 2，而平方和都为 2。60 个初态中有 39 个可以缩短最长边，仍不足以解释中、大尺度的差距。[逐例结果](../directions/rearrangement/MMH_TIES_COMPARISON.md)
 - **用可直接代入的状态检查解析界。** 图 11 的等幅结论若照搬到图 12，R=0.1 会给出 0.189793。按实际不等幅矩阵构造的态只有 0.133592，已构成反例。重新按实际行向量构造 16 个振幅，再从概率重算方差。下界和可达上界都落入容差时，可以判断最小值在带内，仍应保留区间。[图 12 的三个例子](../directions/control/W_ASYMMETRIC_COMPARISON.md)
 
+### 从残差定位缺失的输入或规则
+
+- **先判断哪些量独立算出。** [AtomFlow](../directions/rearrangement/ATOMFLOW_TIMELINE_COMPARISON.md)从保存的输出恢复了论文所用规模的单次输入。22 个生成时刻用于核对输入，另算 88 个执行边界。保留文件版本、两个源文件摘要和衍生输入。检索过程见[研究方法](RESEARCH_PRACTICE.md#网上找到的实现怎样判断能不能用)。
+- **放大冲突所在的接线，再从上一帧前推。** [QRM 图 6](../directions/rearrangement/QRM_PIPELINE_COMPARISON.md)初次把物理移位与消费一个槽位合并，九种解释最少都错七位。沿反相器和列缓存的两根输入线分别追到低两位，分开更新后 19 个新增位全部吻合。两帧无法确定全阵列的使能时序。
+- **绘图规则要跨曲线验证。** [猫码](../directions/qec/CAT_BEZIER_COMPARISON.md)从源文件标题发现表格绘图的线索。[Bennett 图 1](../directions/qec/BBPSSW_ADAPTIVE_COMPARISON.md)从 Mathematica 文件头追查自适应连线，收紧弦误差后仍有一处端点超差。分别保留物理曲线、绘图假设、主预算与敏感性结果。
+- **把解释表格的近似放回原图。** 从 [MEK 第 III 节](../directions/qec/MEK_LEADING_COMPARISON.md)的低阶展开看到 9p²。统一保留首项可解释十个印刷误差，却只通过图 5 的 313/1,085 点。初稿沿用对数图过滤条件，在这张线性图上漏了 27 个零值。按轴类型补回，精确模型 1,085 点全过。表 I 的 9.0 也须按一位小数判断。
+- **同一配置要同时解释所有观测。** [Takeno 图 3](../directions/control/TAKENO_SQUARES_COMPARISON.md)从 EPS 的矩形中心读取双支，逐档求损耗区间交集。角频率下 65 和 100 mW 仍为空。[光子门图 2b](../directions/control/CPF_INPUTS_COMPARISON.md)用保真度关于原子概率的二次式求五点交集，首末两点已互斥。[单原子激光图 12](../directions/control/BOOZER_BRANCHING_COMPARISON.md)将分支与强度分开改变，24 组均只通过两个零泵浦点。
+- **先核对哪些样本独立。** [Tetris](../directions/rearrangement/TETRIS_PAIRED_COMPARISON.md)在种子生成函数中查到两个布局共用初态。原计数不变，但独立假设给出的方差和尾概率需修正。[一维重排](../directions/rearrangement/PPO_SAMPLING_COMPARISON.md)分别对失败记零和固定可达样本数求概率上界。上界大时只能说未排除抽样波动。
+- **下界提高不等于越过原图容差。** [W 态图 12](../directions/control/W_ORTHOGONAL_COMPARISON.md)改用同一网络的正交关系联合限制对角项和相干项。九点下界都更紧，仍无一点能排除整个读图区间。
+
 ### 怎样判断材料够不够
 
 1. **先定判据。** 记录图表版本、原模型、基线、主指标、样本或训练预算、停止和选取规则。写清原值来自表、数组还是读图，约定误差。候选文件先比轴、单位、样本数和有效范围，再看结果。

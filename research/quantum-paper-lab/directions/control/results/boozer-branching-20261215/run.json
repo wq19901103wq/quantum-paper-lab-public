@@ -1,0 +1,43 @@
+{
+  "experiment": {
+    "id": "control-boozer-branching",
+    "direction": "control",
+    "script": "scripts/boozer_branching.py"
+  },
+  "status": "passed",
+  "result_kind": "diagnostic",
+  "status_scope": "execution",
+  "exit_code": 0,
+  "paper_reproduced": false,
+  "scope": "对四能级理论曲线检验总线宽守恒与共同强度标定。",
+  "command": [
+    "python3.11",
+    "-B",
+    "scripts/boozer_branching.py",
+    "--outdir",
+    "replay/boozer-branching"
+  ],
+  "test_command": [
+    "python3.11",
+    "-B",
+    "-m",
+    "unittest",
+    "discover",
+    "-s",
+    "tests",
+    "-p",
+    "test_boozer_branching.py"
+  ],
+  "summary": "24 组参数各有 2/90 个顶点吻合，仅限零泵浦。",
+  "limitations": "仅比较图 12a、12b，未解决多能级仿真。",
+  "sha256": {
+    "results/boozer-branching-20261215/comparison.csv": "72bfb91dae2778539fc4a1a443560b0283408a9ba9c8595c3dcf7c95d99909a8",
+    "results/boozer-branching-20261215/metrics.json": "1f66609c725bd13ff8ed72b8cef1394344098b1f9539f6810ef5c35a504ab9b2",
+    "results/boozer-branching-20261215/protocol.md": "74873800493635ea0ca2129f59b1d57570aa69903951e170d4b9980a9180f8c1",
+    "results/boozer-recycling-20261215/reference.csv": "3e906538769ac60e31ee3b7040513b3dd27d04e97477dea851e88f4e80fdfde0",
+    "scripts/boozer_branching.py": "defd24bf8b3c930d67ac4810ce41922862f21bc03f8b3e3f8247f37da22cf248",
+    "scripts/boozer_laser.py": "9b845b5a37aed3285bb329638c9a3c02b5e3a05b435d400d9d4a368905a6ad01",
+    "scripts/boozer_recycling.py": "d449f22ac2ef3cf2277bfcdf44124d7ad1aa76cc5d97d3bcbf2c79619211eb02",
+    "tests/test_boozer_branching.py": "35210133343664aca4051c757dafe9b2d1c4b59f2efb489f58d29a5b49e0dc8c"
+  }
+}

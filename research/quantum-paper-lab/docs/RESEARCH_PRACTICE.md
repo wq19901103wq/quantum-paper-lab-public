@@ -12,6 +12,10 @@
 
 **拿总数反推缺失的输入。** [Yan 等的解码器表 2](../directions/qec/YAN_RESOURCES_COMPARISON.md)只给出乘加总数。先到代码里找每个权重实际用了多少次。七层共享同一个位置数，最后一层只用一次。这时可以从总数扣掉末层，再除以共享权重数。把印刷舍入也算进去，码距 9 只允许 720 个位置。按表 6 得到 900 个，按程序得到 1,000 个。这样就能向作者问清哪些位置或零值没有计入，避免笼统地索取整个工程。
 
+**论文编号查不到时，沿脚注找代码，再查程序留下的输出。** [AtomFlow 图 8](../directions/rearrangement/ATOMFLOW_TIMELINE_COMPARISON.md)需要的是某一次搬运的生成时刻和轨迹。在 GitHub 查 `"2607.11490" in:readme` 没有命中。沿论文的工程链接找到[作者仓库](https://github.com/caps-tum/ATOMFLOW/tree/88131bebec39e611aa83d9d8ffd1dfc5eb86986a)，README 的 26 次搬运与论文的 22 次对不上。先在文件树找同名笔记本，再分别检索单元的 `source` 和 `outputs`。根目录笔记本第 28 号单元保留了 `After cleaning: 22 moves (was 29)`。重新执行已修改的代码会错过这段记录。只取旧输出里的时刻和坐标，先比 22 个输入时刻、5 次移除的位置，再由距离分别算两个速度下的执行边界。88 个边界全在一像素内。这条查找路径解决了图 8 的输入问题，不能恢复十次平均。
+
+**题名搜到的实现要能回答同一个问题。** 以 `"Quantum Channel Capacity of Very Noisy Channels" in:readme` 找到的[第三方工程](https://github.com/radiatus-generis/physics-commons-problem-12)计算其他信道的证书，无法解释猫码图 8 的线形。转查源包里的 `sschart.ps`，文件头写着 `ss.xls` 和 Windows NT 3.5。由此提出平滑插值假设，沿用原模型锚点和容差，先分开统计实线、虚线。实线 423 点全过，虚线仍错 11 点。文件头只提示查找方向，不能确定绘图软件和参数。[插值对照](../directions/qec/CAT_BEZIER_COMPARISON.md)
+
 下一篇可以沿用这个记录格式。为了核对哪张图，缺哪个输入？用了哪些查词，在哪个提交的哪个文件找到它？哪个样本能区分不同解释？改动后原指标和其他指标各变了多少？哪些问题还不能回答？[查看实际检索式、版本链接、反例和排除理由](REPRODUCTION_DIAGNOSIS.md#怎样从公开实现找到能改变下一次仿真的材料)
 
 ## 怎样知道知识库帮在了哪一步？

@@ -1,6 +1,6 @@
 # 逐篇实现清单
 
-共 64 篇，307 项运行记录（含本地模拟与分析）；完整复现 3 篇。
+共 64 篇，318 项运行记录（含本地模拟与分析）；完整复现 3 篇。
 
 查跨方向的论文、方法和原文，可打开 [AI × 量子计算逐篇书目](docs/AI_QUANTUM_PAPERS.md)。本表按实现登记统计。
 
@@ -10,10 +10,10 @@
 
 | 方向 | 篇数 | 当前状态 |
 | --- | ---: | --- |
-| [原子重排](directions/rearrangement/PAPERS.md) | 10 | 49 项运行记录；完整复现 0 篇 |
+| [原子重排](directions/rearrangement/PAPERS.md) | 10 | 53 项运行记录；完整复现 0 篇 |
 | [成像、光镊生成与读出](directions/imaging-readout/PAPERS.md) | 7 | 36 项运行记录；完整复现 0 篇 |
-| [实验控制与自动优化](directions/control/PAPERS.md) | 28 | 121 项运行记录；完整复现 1 篇 |
-| [纠错与神经解码](directions/qec/PAPERS.md) | 17 | 94 项运行记录；完整复现 2 篇 |
+| [实验控制与自动优化](directions/control/PAPERS.md) | 28 | 125 项运行记录；完整复现 1 篇 |
+| [纠错与神经解码](directions/qec/PAPERS.md) | 17 | 97 项运行记录；完整复现 2 篇 |
 | [编译与调度](directions/compilation/PAPERS.md) | 2 | 7 项运行记录；完整复现 0 篇 |
 
 状态分布：
@@ -334,3 +334,14 @@
 - [Yan 等原子重排表 1 的同费用分配](directions/rearrangement/results/mmh-ties-20261215/metrics.json)：39 个初态可在同费用下缩短最长边。中、大规模最优均值仍比 TDH 长 6.03 和 7.77 μm。 限制：仍缺作者初态和 TDH 实际费用定义。
 - [Bennett 等的单轮提纯](directions/qec/results/bbpssw-netqasm-20261215/metrics.json)：600 次第三方记录的六档成功后保真度均值与式 (7) 的最大绝对差为 7.382×10⁻⁶。 限制：单轮记录不能解决图 1 的端点差异。
 - [Yan 等表 2 的时间卷积解码器](directions/qec/results/yan-resources-20261215/metrics.json)：表 2 的四个 TCN 乘加数按实际输入形状均超差。改用表 6 的测量轮数，前三个吻合，码距 9 仍多 14,728,128 次。 限制：缺逐层掩码、计算位置和跳零规则。
+- [AtomFlow 图 8 的搬运队列](directions/rearrangement/results/atomflow-timeline-20261215/metrics.json)：图 8 的 88 个执行边界与 22 个输入时刻均在 1 像素内。慢速无等待，快速等待 21 次。 限制：给定单次历史轨迹，未独立生成表 I 的十次平均或图 9 的资源曲线。
+- [QRM 图 6 的两帧流水线](directions/rearrangement/results/qrm-pipeline-20261215/metrics.json)：25 个可见位全部吻合，其中 19 位新计算。图注的原最低位解释仍有两处冲突。 限制：限于两级功能示意，图 7 延迟和图 8 资源未对齐。
+- [Bennett 等图 1 的自适应采样](directions/qec/results/bbpssw-adaptive-20261215/metrics.json)：半线宽内 113/114，严格舍入 83/114。 限制：D₀ 底边仍超差，未取得作者绘图程序。
+- [猫码图 8 的绘图插值](directions/qec/results/cat-bezier-20261215/metrics.json)：绘图假设有 1,248/1,259 点吻合，其中实线 423 点全过。 限制：虚线仍有 11 点超差，原连续模型维持 1,014/1,259。
+- [Lougovski 等图 12 的混态下界](directions/control/results/w-orthogonal-20261215/metrics.json)：图 12 九点下界都提高。R=0.9 时下界比原图中心高 0.003686。 限制：仍不能排除原图 ±0.02 容差带，未求得精确最小值。
+- [Meier 等表 I 的误差首项](directions/qec/results/mek-leading-20261215/metrics.json)：精确模型图 5、6 共 1,638 点通过。首项解释表 I 误差列 10/10、整行 9/10。 限制：AAAA 成本仍超差，首项不能解释原图，精确模型表 I 仍为 7/10。
+- [Takeno 等图 3 的九对光谱标记](directions/control/results/takeno-squares-20261215/metrics.json)：允许各档有独立损耗时，印刷频率式 4/9 档、角频率 7/9 档可同时解释双支。 限制：65 和 100 mW 仅改损耗仍有差距，反演值不代表实测值。
+- [Tetris 图 3 的共享初态](directions/rearrangement/results/tetris-paired-20261215/metrics.json)：按试次为 1.364643%，按随机流去重为 1.414444%，正文为 0.18%。 限制：未确定正文全部仿真的分母。
+- [Boozer 等图 12 的衰减分支](directions/control/results/boozer-branching-20261215/metrics.json)：24 组参数各有 2/90 个顶点吻合，仅限零泵浦。 限制：仅比较图 12a、12b，未解决多能级仿真。
+- [Duan 与 Kimble 图 2 的输入权重](directions/control/results/cpf-inputs-20261215/metrics.json)：等权输入时投影与偏迹各通过 1/5。三种衰减约定下都没有能解释全部五点的共同权重。 限制：结论限于逐支归一模型，原图保真度计算仍待确认。
+- [一维重排表 3 的抽样波动](directions/rearrangement/results/ppo-sampling-20261215/metrics.json)：N=50 时表 3 的 A* 均值为 75。两种模型均值为 70.397 和 71.486，达到印刷下限的概率上界均小于 0.00301。 限制：原 A* 规则不明，此检验不适用于学习策略。

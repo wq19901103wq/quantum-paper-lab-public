@@ -1,0 +1,42 @@
+{
+  "experiment": {
+    "id": "rearrangement-atomflow-timeline",
+    "direction": "rearrangement",
+    "script": "scripts/atomflow_timeline.py"
+  },
+  "status": "passed",
+  "result_kind": "figure_reproduction",
+  "status_scope": "execution",
+  "exit_code": 0,
+  "paper_reproduced": false,
+  "scope": "从作者保存的 22 次搬运输入，按式 (1)–(3) 仿真快慢执行时刻。",
+  "command": [
+    "python3.11",
+    "-B",
+    "scripts/atomflow_timeline.py",
+    "--outdir",
+    "replay/atomflow-timeline"
+  ],
+  "test_command": [
+    "python3.11",
+    "-B",
+    "-m",
+    "unittest",
+    "discover",
+    "-s",
+    "tests",
+    "-p",
+    "test_atomflow_timeline.py"
+  ],
+  "summary": "图 8 的 88 个执行边界与 22 个输入时刻均在 1 像素内。慢速无等待，快速等待 21 次。",
+  "limitations": "给定单次历史轨迹，未独立生成表 I 的十次平均或图 9 的资源曲线。",
+  "sha256": {
+    "results/atomflow-timeline-20261215/comparison.csv": "655cfbf53c8f1767a575bdafb87ae4848aa66323d1decf747a8b546080700ba0",
+    "results/atomflow-timeline-20261215/inputs.json": "17ad40f902792636bfed919f1eabb6d8c25b4e1ed8f3a4c8ac5086a7ca98314a",
+    "results/atomflow-timeline-20261215/metrics.json": "838e7ef09a17768441ea2e89bb8000380d55770fedc92733b5517b00a186ee0c",
+    "results/atomflow-timeline-20261215/protocol.md": "092454928567e3da1ce7f4b848452bbcaf5383e6f684e16828bb654d5729bb3a",
+    "results/atomflow-timeline-20261215/timeline.png": "c34d4704bd776085fb0d379ec360800ad42b761a8259af0f3c331067475d5610",
+    "scripts/atomflow_timeline.py": "502a8ac75b33a821e7d9ceeec7781256ce1b3cd1a12f62114a1172a834bdf8ca",
+    "tests/test_atomflow_timeline.py": "49103eeaaf0fedcd790d819adeb2e6a785b63b8bb09f4a3f7a856516e9c581c0"
+  }
+}

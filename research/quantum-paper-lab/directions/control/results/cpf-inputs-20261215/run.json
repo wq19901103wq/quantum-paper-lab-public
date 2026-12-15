@@ -1,0 +1,42 @@
+{
+  "experiment": {
+    "id": "control-cpf-inputs",
+    "direction": "control",
+    "script": "scripts/cpf_inputs.py"
+  },
+  "status": "passed",
+  "result_kind": "diagnostic",
+  "status_scope": "execution",
+  "exit_code": 0,
+  "paper_reproduced": false,
+  "scope": "保持光子等权，检验图 2b 五点是否允许同一原子输入权重。",
+  "command": [
+    "python3.11",
+    "-B",
+    "scripts/cpf_inputs.py",
+    "--outdir",
+    "replay/cpf-inputs"
+  ],
+  "test_command": [
+    "python3.11",
+    "-B",
+    "-m",
+    "unittest",
+    "discover",
+    "-s",
+    "tests",
+    "-p",
+    "test_cpf_inputs.py"
+  ],
+  "summary": "等权输入时投影与偏迹各通过 1/5。三种衰减约定下都没有能解释全部五点的共同权重。",
+  "limitations": "结论限于逐支归一模型，原图保真度计算仍待确认。",
+  "sha256": {
+    "results/cpf-inputs-20261215/comparison.csv": "a9f7973f983c3987a27c0bff42d75ee14736a59b690d3a2fa1c6e03ee945f7e2",
+    "results/cpf-inputs-20261215/metrics.json": "9328224b96cec0b3db1a0516890f0b39cacdeca1bb381eb3675e3012e017d627",
+    "results/cpf-inputs-20261215/protocol.md": "953c4367d6fff39cd8e8d07294fcbbe5d0dccc7e9c0cf34bda2b8bad16fba995",
+    "results/kimble-crosscheck-20261214/original.csv": "655f975a0bf1bd9621cfd7c5c1b855ab8a0999155b39ea0b663a9f02f6af9200",
+    "scripts/cpf_inputs.py": "d5a1f7641965018c92b1fc40703eb9e5545179daf0bac689762f4281b74a8a57",
+    "scripts/cpf_modes.py": "b95572ed9815ead45d7aaf8d98b1547b064e485e972e7bf56edac4159950b736",
+    "tests/test_cpf_inputs.py": "5ebed62b0b1e6fd7fbf5297a06e946910ab0a5603cf4de5f1c3a6c7b322c5e75"
+  }
+}

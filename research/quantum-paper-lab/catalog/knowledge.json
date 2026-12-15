@@ -4170,6 +4170,129 @@
       "topic_ids": [
         "neural-decoding"
       ]
+    },
+    {
+      "id": "atomflow-timeline-comparison",
+      "path": "directions/rearrangement/ATOMFLOW_TIMELINE_COMPARISON.md",
+      "title": "AtomFlow 图 8 的搬运队列",
+      "category": "implementation",
+      "summary": "从作者保存的 22 次搬运输入，按式 (1)–(3) 仿真快慢执行时刻。",
+      "topic_ids": [
+        "rearrangement"
+      ]
+    },
+    {
+      "id": "qrm-pipeline-comparison",
+      "path": "directions/rearrangement/QRM_PIPELINE_COMPARISON.md",
+      "title": "QRM 图 6 的两帧流水线",
+      "category": "implementation",
+      "summary": "区分物理移位和读取槽位，用图 6a 推算图 6b。",
+      "topic_ids": [
+        "rearrangement"
+      ]
+    },
+    {
+      "id": "bbpssw-adaptive-comparison",
+      "path": "directions/qec/BBPSSW_ADAPTIVE_COMPARISON.md",
+      "title": "Bennett 等图 1 的自适应采样",
+      "category": "implementation",
+      "summary": "四条曲线用相同的弦误差规则，分别比较半线宽和印刷舍入。",
+      "topic_ids": [
+        "noise-qec",
+        "reproduction-methods"
+      ]
+    },
+    {
+      "id": "cat-bezier-comparison",
+      "path": "directions/qec/CAT_BEZIER_COMPARISON.md",
+      "title": "猫码图 8 的绘图插值",
+      "category": "implementation",
+      "summary": "固定相邻弦长限制，用三次 Bézier 曲线比较实线与虚线。",
+      "topic_ids": [
+        "noise-qec",
+        "reproduction-methods"
+      ]
+    },
+    {
+      "id": "w-orthogonal-comparison",
+      "path": "directions/control/W_ORTHOGONAL_COMPARISON.md",
+      "title": "Lougovski 等图 12 的混态下界",
+      "category": "implementation",
+      "summary": "用分束器正交关系约束完全可分混态，逐点比较最小方差下界。",
+      "topic_ids": [
+        "kimble-lab",
+        "quantum-characterization",
+        "quantum-networks",
+        "reproduction-methods"
+      ]
+    },
+    {
+      "id": "mek-leading-comparison",
+      "path": "directions/qec/MEK_LEADING_COMPARISON.md",
+      "title": "Meier 等表 I 的误差首项",
+      "category": "implementation",
+      "summary": "用同一组首项近似检验表 I 全部十行，再与图 5、6 交叉比较。",
+      "topic_ids": [
+        "noise-qec",
+        "reproduction-methods"
+      ]
+    },
+    {
+      "id": "takeno-squares-comparison",
+      "path": "directions/control/TAKENO_SQUARES_COMPARISON.md",
+      "title": "Takeno 等图 3 的九对光谱标记",
+      "category": "implementation",
+      "summary": "在图注泵浦下求压缩和反压缩同时允许的损耗区间。",
+      "topic_ids": [
+        "quantum-squeezing",
+        "quantum-control",
+        "reproduction-methods"
+      ]
+    },
+    {
+      "id": "tetris-paired-comparison",
+      "path": "directions/rearrangement/TETRIS_PAIRED_COMPARISON.md",
+      "title": "Tetris 图 3 的共享初态",
+      "category": "implementation",
+      "summary": "按生成种子检查 28 点的初态复用，修正不足率尾概率。",
+      "topic_ids": [
+        "rearrangement"
+      ]
+    },
+    {
+      "id": "boozer-branching-comparison",
+      "path": "directions/control/BOOZER_BRANCHING_COMPARISON.md",
+      "title": "Boozer 等图 12 的衰减分支",
+      "category": "implementation",
+      "summary": "对四能级理论曲线检验总线宽守恒与共同强度标定。",
+      "topic_ids": [
+        "kimble-lab",
+        "cavity-qed",
+        "reproduction-methods"
+      ]
+    },
+    {
+      "id": "cpf-inputs-comparison",
+      "path": "directions/control/CPF_INPUTS_COMPARISON.md",
+      "title": "Duan 与 Kimble 图 2 的输入权重",
+      "category": "implementation",
+      "summary": "保持光子等权，检验图 2b 五点是否允许同一原子输入权重。",
+      "topic_ids": [
+        "kimble-lab",
+        "cavity-qed",
+        "quantum-networks",
+        "reproduction-methods"
+      ]
+    },
+    {
+      "id": "ppo-sampling-comparison",
+      "path": "directions/rearrangement/PPO_SAMPLING_COMPARISON.md",
+      "title": "一维重排表 3 的抽样波动",
+      "category": "implementation",
+      "summary": "对 1,000 回合最短路均值求单侧概率上界，分开失败记零和仅可达两种统计。",
+      "topic_ids": [
+        "rearrangement"
+      ]
     }
   ],
   "search_goal_groups": [
@@ -7092,7 +7215,8 @@
         "w-separable-comparison",
         "w-mixture-comparison",
         "w-singleton-comparison",
-        "w-asymmetric-comparison"
+        "w-asymmetric-comparison",
+        "w-orthogonal-comparison"
       ],
       "relations": [
         {
@@ -7129,6 +7253,11 @@
           "catalog": "runs",
           "id": "control-w-asymmetric",
           "reason": "按实际分束器矩阵构造 1+3 乘积态，用混态下界和显式可达上界夹住图 12 最小方差。"
+        },
+        {
+          "catalog": "runs",
+          "id": "control-w-orthogonal",
+          "reason": "用分束器正交关系约束完全可分混态，逐点比较最小方差下界。"
         }
       ]
     },
@@ -7810,7 +7939,10 @@
         "colmenarez-slice-comparison",
         "sivak-allocation-comparison",
         "dejmps-netqasm-comparison",
-        "bbpssw-netqasm-comparison"
+        "bbpssw-netqasm-comparison",
+        "bbpssw-adaptive-comparison",
+        "cat-bezier-comparison",
+        "mek-leading-comparison"
       ],
       "relations": [
         {
@@ -8112,6 +8244,21 @@
           "catalog": "runs",
           "id": "qec-bbpssw-netqasm",
           "reason": "用第三方 NetQASM 六档记录对照单轮成功率、条件保真度及轮次。"
+        },
+        {
+          "catalog": "runs",
+          "id": "qec-bbpssw-adaptive",
+          "reason": "四条曲线用相同的弦误差规则，分别比较半线宽和印刷舍入。"
+        },
+        {
+          "catalog": "runs",
+          "id": "qec-cat-bezier",
+          "reason": "固定相邻弦长限制，用三次 Bézier 曲线比较实线与虚线。"
+        },
+        {
+          "catalog": "runs",
+          "id": "qec-mek-leading",
+          "reason": "用同一组首项近似检验表 I 全部十行，再与图 5、6 交叉比较。"
         }
       ]
     },
@@ -8280,7 +8427,11 @@
         "ppm-budget-comparison",
         "fast-imports-comparison",
         "lin-complex-comparison",
-        "mmh-ties-comparison"
+        "mmh-ties-comparison",
+        "atomflow-timeline-comparison",
+        "qrm-pipeline-comparison",
+        "tetris-paired-comparison",
+        "ppo-sampling-comparison"
       ],
       "relations": [
         {
@@ -8492,6 +8643,26 @@
           "catalog": "runs",
           "id": "rearrangement-mmh-ties",
           "reason": "在 60 个本地初态保持最小平方距离和，计算最长边最小值及对应帧数。"
+        },
+        {
+          "catalog": "runs",
+          "id": "rearrangement-atomflow-timeline",
+          "reason": "从作者保存的 22 次搬运输入，按式 (1)–(3) 仿真快慢执行时刻。"
+        },
+        {
+          "catalog": "runs",
+          "id": "rearrangement-qrm-pipeline",
+          "reason": "区分物理移位和读取槽位，用图 6a 推算图 6b。"
+        },
+        {
+          "catalog": "runs",
+          "id": "rearrangement-tetris-paired",
+          "reason": "按生成种子检查 28 点的初态复用，修正不足率尾概率。"
+        },
+        {
+          "catalog": "runs",
+          "id": "rearrangement-ppo-sampling",
+          "reason": "对 1,000 回合最短路均值求单侧概率上界，分开失败记零和仅可达两种统计。"
         }
       ]
     },
@@ -8752,7 +8923,8 @@
         "moon-random-comparison",
         "snap-table-comparison",
         "robust-lower-comparison",
-        "peters-update-comparison"
+        "peters-update-comparison",
+        "takeno-squares-comparison"
       ],
       "relations": [
         {
@@ -8924,6 +9096,11 @@
           "catalog": "runs",
           "id": "control-peters-update",
           "reason": "复跑散粒噪声、四倍更新预算和图 4c 的冻结控制器，逐回合核对存活率、能量与穿越数据。"
+        },
+        {
+          "catalog": "runs",
+          "id": "control-takeno-squares",
+          "reason": "在图注泵浦下求压缩和反压缩同时允许的损耗区间。"
         }
       ]
     },
@@ -9164,7 +9341,14 @@
         "birnbaum-signs-comparison",
         "dejmps-netqasm-comparison",
         "w-asymmetric-comparison",
-        "bbpssw-netqasm-comparison"
+        "bbpssw-netqasm-comparison",
+        "bbpssw-adaptive-comparison",
+        "cat-bezier-comparison",
+        "w-orthogonal-comparison",
+        "mek-leading-comparison",
+        "takeno-squares-comparison",
+        "boozer-branching-comparison",
+        "cpf-inputs-comparison"
       ],
       "relations": [
         {
@@ -9796,6 +9980,41 @@
           "catalog": "runs",
           "id": "qec-bbpssw-netqasm",
           "reason": "用第三方 NetQASM 六档记录对照单轮成功率、条件保真度及轮次。"
+        },
+        {
+          "catalog": "runs",
+          "id": "qec-bbpssw-adaptive",
+          "reason": "四条曲线用相同的弦误差规则，分别比较半线宽和印刷舍入。"
+        },
+        {
+          "catalog": "runs",
+          "id": "qec-cat-bezier",
+          "reason": "固定相邻弦长限制，用三次 Bézier 曲线比较实线与虚线。"
+        },
+        {
+          "catalog": "runs",
+          "id": "control-w-orthogonal",
+          "reason": "用分束器正交关系约束完全可分混态，逐点比较最小方差下界。"
+        },
+        {
+          "catalog": "runs",
+          "id": "qec-mek-leading",
+          "reason": "用同一组首项近似检验表 I 全部十行，再与图 5、6 交叉比较。"
+        },
+        {
+          "catalog": "runs",
+          "id": "control-takeno-squares",
+          "reason": "在图注泵浦下求压缩和反压缩同时允许的损耗区间。"
+        },
+        {
+          "catalog": "runs",
+          "id": "control-boozer-branching",
+          "reason": "对四能级理论曲线检验总线宽守恒与共同强度标定。"
+        },
+        {
+          "catalog": "runs",
+          "id": "control-cpf-inputs",
+          "reason": "保持光子等权，检验图 2b 五点是否允许同一原子输入权重。"
         }
       ]
     },
@@ -10373,7 +10592,10 @@
         "birnbaum-fort-comparison",
         "w-singleton-comparison",
         "birnbaum-signs-comparison",
-        "w-asymmetric-comparison"
+        "w-asymmetric-comparison",
+        "w-orthogonal-comparison",
+        "boozer-branching-comparison",
+        "cpf-inputs-comparison"
       ],
       "relations": [
         {
@@ -12247,6 +12469,21 @@
           "catalog": "runs",
           "id": "control-w-asymmetric",
           "reason": "按实际分束器矩阵构造 1+3 乘积态，用混态下界和显式可达上界夹住图 12 最小方差。"
+        },
+        {
+          "catalog": "runs",
+          "id": "control-w-orthogonal",
+          "reason": "用分束器正交关系约束完全可分混态，逐点比较最小方差下界。"
+        },
+        {
+          "catalog": "runs",
+          "id": "control-boozer-branching",
+          "reason": "对四能级理论曲线检验总线宽守恒与共同强度标定。"
+        },
+        {
+          "catalog": "runs",
+          "id": "control-cpf-inputs",
+          "reason": "保持光子等权，检验图 2b 五点是否允许同一原子输入权重。"
         }
       ]
     },
@@ -12290,7 +12527,9 @@
         "cpf-modes-comparison",
         "boozer-scaling-comparison",
         "cpf-joint-comparison",
-        "boozer-recycling-comparison"
+        "boozer-recycling-comparison",
+        "boozer-branching-comparison",
+        "cpf-inputs-comparison"
       ],
       "relations": [
         {
@@ -12427,6 +12666,16 @@
           "catalog": "runs",
           "id": "control-boozer-recycling",
           "reason": "按正文与图注分别改变衰减通道，对照图 12a、12b 的腔内平均光子数。"
+        },
+        {
+          "catalog": "runs",
+          "id": "control-boozer-branching",
+          "reason": "对四能级理论曲线检验总线宽守恒与共同强度标定。"
+        },
+        {
+          "catalog": "runs",
+          "id": "control-cpf-inputs",
+          "reason": "保持光子等权，检验图 2b 五点是否允许同一原子输入权重。"
         }
       ]
     },
@@ -12496,7 +12745,9 @@
         "w-separable-comparison",
         "w-mixture-comparison",
         "w-singleton-comparison",
-        "w-asymmetric-comparison"
+        "w-asymmetric-comparison",
+        "w-orthogonal-comparison",
+        "cpf-inputs-comparison"
       ],
       "relations": [
         {
@@ -12788,6 +13039,16 @@
           "catalog": "runs",
           "id": "control-w-asymmetric",
           "reason": "按实际分束器矩阵构造 1+3 乘积态，用混态下界和显式可达上界夹住图 12 最小方差。"
+        },
+        {
+          "catalog": "runs",
+          "id": "control-w-orthogonal",
+          "reason": "用分束器正交关系约束完全可分混态，逐点比较最小方差下界。"
+        },
+        {
+          "catalog": "runs",
+          "id": "control-cpf-inputs",
+          "reason": "保持光子等权，检验图 2b 五点是否允许同一原子输入权重。"
         }
       ]
     },
@@ -13190,7 +13451,8 @@
         "broadband-grid-comparison",
         "takeno-frequency-comparison",
         "dense-bounds-comparison",
-        "qnd-minimax-comparison"
+        "qnd-minimax-comparison",
+        "takeno-squares-comparison"
       ],
       "relations": [
         {
@@ -13337,6 +13599,11 @@
           "catalog": "runs",
           "id": "control-qnd-minimax",
           "reason": "允许任意固定物理协方差，求 101 个原图读数上最大相对偏差的最小值。"
+        },
+        {
+          "catalog": "runs",
+          "id": "control-takeno-squares",
+          "reason": "在图注泵浦下求压缩和反压缩同时允许的损耗区间。"
         }
       ]
     },
@@ -16455,7 +16722,8 @@
         "w-separable-comparison",
         "w-mixture-comparison",
         "w-singleton-comparison",
-        "w-asymmetric-comparison"
+        "w-asymmetric-comparison",
+        "w-orthogonal-comparison"
       ],
       "related_source_ids": [
         "kimble-author-feed"
@@ -17968,7 +18236,8 @@
         "kimble-reading-index",
         "boozer-laser-comparison",
         "boozer-scaling-comparison",
-        "boozer-recycling-comparison"
+        "boozer-recycling-comparison",
+        "boozer-branching-comparison"
       ],
       "related_source_ids": [
         "kimble-author-feed",
@@ -18166,7 +18435,8 @@
         "kimble-reading-index",
         "photonic-cpf-comparison",
         "cpf-modes-comparison",
-        "cpf-joint-comparison"
+        "cpf-joint-comparison",
+        "cpf-inputs-comparison"
       ],
       "related_source_ids": [
         "kimble-author-feed"
@@ -24555,7 +24825,8 @@
         "bbpssw-comparison",
         "bbpssw-grid-comparison",
         "bbpssw-segments-comparison",
-        "bbpssw-netqasm-comparison"
+        "bbpssw-netqasm-comparison",
+        "bbpssw-adaptive-comparison"
       ],
       "version": "arXiv:quant-ph/9511027v2，1995-11-22",
       "reading_level": "selected-sections",
@@ -26263,7 +26534,8 @@
         "mek-comparison",
         "mek-precision-comparison",
         "mek-envelope-comparison",
-        "mek-continuum-comparison"
+        "mek-continuum-comparison",
+        "mek-leading-comparison"
       ],
       "version": "arXiv:1204.4221v1，2012-04-18",
       "reading_level": "selected-sections",
@@ -26320,7 +26592,8 @@
         "cat-capacity-comparison",
         "cat-axes-comparison",
         "cat-interpolation-comparison",
-        "cat-strokes-comparison"
+        "cat-strokes-comparison",
+        "cat-bezier-comparison"
       ],
       "version": "arXiv:quant-ph/9706061v3，1998-11-03",
       "reading_level": "selected-sections",
@@ -26347,7 +26620,8 @@
       "paper_id": "arxiv:quant-ph/0702139",
       "document_ids": [
         "takeno-opo-comparison",
-        "takeno-frequency-comparison"
+        "takeno-frequency-comparison",
+        "takeno-squares-comparison"
       ],
       "version": "arXiv:quant-ph/0702139v1，2007-02-14",
       "reading_level": "selected-sections",
