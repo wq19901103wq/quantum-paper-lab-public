@@ -4348,6 +4348,64 @@
         "quantum-squeezing",
         "reproduction-methods"
       ]
+    },
+    {
+      "id": "detection-threshold-comparison",
+      "path": "directions/imaging-readout/DETECTION_THRESHOLD_COMPARISON.md",
+      "title": "Winklmann 等图 10 和图 11",
+      "category": "implementation",
+      "summary": "在同一批模拟图上测量阈值和点扩散函数窗口的影响。",
+      "topic_ids": [
+        "imaging-readout"
+      ]
+    },
+    {
+      "id": "takeno-gain-comparison",
+      "path": "directions/control/TAKENO_GAIN_COMPARISON.md",
+      "title": "Takeno 等图 3 的增益",
+      "category": "implementation",
+      "summary": "用两支光谱共同约束泵浦比和损耗。",
+      "topic_ids": [
+        "quantum-squeezing",
+        "quantum-control",
+        "reproduction-methods"
+      ]
+    },
+    {
+      "id": "cat-flatten-comparison",
+      "path": "directions/qec/CAT_FLATTEN_COMPARISON.md",
+      "title": "DiVincenzo 等猫码图 8",
+      "category": "implementation",
+      "summary": "用实线确定统一细分方式，按短划几何重新比较虚线端点。",
+      "topic_ids": [
+        "noise-qec",
+        "reproduction-methods"
+      ]
+    },
+    {
+      "id": "w-direction-comparison",
+      "path": "directions/control/W_DIRECTION_COMPARISON.md",
+      "title": "Lougovski 等图 12 的混态",
+      "category": "implementation",
+      "summary": "按方向合并两种完全可分混态约束，独立构造可行态。",
+      "topic_ids": [
+        "kimble-lab",
+        "quantum-characterization",
+        "quantum-networks",
+        "reproduction-methods"
+      ]
+    },
+    {
+      "id": "cirac-channel-comparison",
+      "path": "directions/control/CIRAC_CHANNEL_COMPARISON.md",
+      "title": "Cirac 等图 3 的接收态",
+      "category": "implementation",
+      "summary": "对接收端振幅阻尼通道做 Kraus 演化，求共同输入分布的误差下界。",
+      "topic_ids": [
+        "kimble-lab",
+        "quantum-networks",
+        "reproduction-methods"
+      ]
     }
   ],
   "search_goal_groups": [
@@ -7271,7 +7329,8 @@
         "w-mixture-comparison",
         "w-singleton-comparison",
         "w-asymmetric-comparison",
-        "w-orthogonal-comparison"
+        "w-orthogonal-comparison",
+        "w-direction-comparison"
       ],
       "relations": [
         {
@@ -7313,6 +7372,11 @@
           "catalog": "runs",
           "id": "control-w-orthogonal",
           "reason": "用分束器正交关系约束完全可分混态，逐点比较最小方差下界。"
+        },
+        {
+          "catalog": "runs",
+          "id": "control-w-direction",
+          "reason": "按方向合并两种完全可分混态约束，独立构造可行态。"
         }
       ]
     },
@@ -8000,7 +8064,8 @@
         "mek-leading-comparison",
         "bbpssw-domain-comparison",
         "dejmps-breeding-comparison",
-        "mek-switches-comparison"
+        "mek-switches-comparison",
+        "cat-flatten-comparison"
       ],
       "relations": [
         {
@@ -8332,6 +8397,11 @@
           "catalog": "runs",
           "id": "qec-mek-switches",
           "reason": "从图 7 的原始坐标反演成本和切换点，与表 I 的舍入区间逐项比较。"
+        },
+        {
+          "catalog": "runs",
+          "id": "qec-cat-flatten",
+          "reason": "用实线确定统一细分方式，按短划几何重新比较虚线端点。"
         }
       ]
     },
@@ -8774,7 +8844,8 @@
         "fisher-joint-comparison",
         "detection-fig11-comparison",
         "detection-variance-comparison",
-        "lin-complex-comparison"
+        "lin-complex-comparison",
+        "detection-threshold-comparison"
       ],
       "relations": [
         {
@@ -8891,6 +8962,11 @@
           "catalog": "runs",
           "id": "rearrangement-lin-complex",
           "reason": "用第三方复振幅损失和本地 L1、L2 实现做五组配对训练，比较相位、振幅和强度。"
+        },
+        {
+          "catalog": "runs",
+          "id": "imaging-readout-detection-threshold",
+          "reason": "在同一批模拟图上测量阈值和点扩散函数窗口的影响。"
         }
       ]
     },
@@ -9003,7 +9079,8 @@
         "snap-table-comparison",
         "robust-lower-comparison",
         "peters-update-comparison",
-        "takeno-squares-comparison"
+        "takeno-squares-comparison",
+        "takeno-gain-comparison"
       ],
       "relations": [
         {
@@ -9180,6 +9257,11 @@
           "catalog": "runs",
           "id": "control-takeno-squares",
           "reason": "在图注泵浦下求压缩和反压缩同时允许的损耗区间。"
+        },
+        {
+          "catalog": "runs",
+          "id": "control-takeno-gain",
+          "reason": "用两支光谱共同约束泵浦比和损耗。"
         }
       ]
     },
@@ -9431,7 +9513,11 @@
         "bbpssw-domain-comparison",
         "dejmps-breeding-comparison",
         "mek-switches-comparison",
-        "qnd-phase-comparison"
+        "qnd-phase-comparison",
+        "takeno-gain-comparison",
+        "cat-flatten-comparison",
+        "w-direction-comparison",
+        "cirac-channel-comparison"
       ],
       "relations": [
         {
@@ -10118,6 +10204,26 @@
           "catalog": "runs",
           "id": "control-qnd-phase",
           "reason": "仿真式 (52) 的三种等价写法，逐点区分输入角、读出角和臂腔相位。"
+        },
+        {
+          "catalog": "runs",
+          "id": "control-takeno-gain",
+          "reason": "用两支光谱共同约束泵浦比和损耗。"
+        },
+        {
+          "catalog": "runs",
+          "id": "qec-cat-flatten",
+          "reason": "用实线确定统一细分方式，按短划几何重新比较虚线端点。"
+        },
+        {
+          "catalog": "runs",
+          "id": "control-w-direction",
+          "reason": "按方向合并两种完全可分混态约束，独立构造可行态。"
+        },
+        {
+          "catalog": "runs",
+          "id": "control-cirac-channel",
+          "reason": "对接收端振幅阻尼通道做 Kraus 演化，求共同输入分布的误差下界。"
         }
       ]
     },
@@ -10699,7 +10805,9 @@
         "w-orthogonal-comparison",
         "boozer-branching-comparison",
         "cpf-inputs-comparison",
-        "qnd-phase-comparison"
+        "qnd-phase-comparison",
+        "w-direction-comparison",
+        "cirac-channel-comparison"
       ],
       "relations": [
         {
@@ -12593,6 +12701,16 @@
           "catalog": "runs",
           "id": "control-qnd-phase",
           "reason": "仿真式 (52) 的三种等价写法，逐点区分输入角、读出角和臂腔相位。"
+        },
+        {
+          "catalog": "runs",
+          "id": "control-w-direction",
+          "reason": "按方向合并两种完全可分混态约束，独立构造可行态。"
+        },
+        {
+          "catalog": "runs",
+          "id": "control-cirac-channel",
+          "reason": "对接收端振幅阻尼通道做 Kraus 演化，求共同输入分布的误差下界。"
         }
       ]
     },
@@ -12856,7 +12974,9 @@
         "w-singleton-comparison",
         "w-asymmetric-comparison",
         "w-orthogonal-comparison",
-        "cpf-inputs-comparison"
+        "cpf-inputs-comparison",
+        "w-direction-comparison",
+        "cirac-channel-comparison"
       ],
       "relations": [
         {
@@ -13158,6 +13278,16 @@
           "catalog": "runs",
           "id": "control-cpf-inputs",
           "reason": "保持光子等权，检验图 2b 五点是否允许同一原子输入权重。"
+        },
+        {
+          "catalog": "runs",
+          "id": "control-w-direction",
+          "reason": "按方向合并两种完全可分混态约束，独立构造可行态。"
+        },
+        {
+          "catalog": "runs",
+          "id": "control-cirac-channel",
+          "reason": "对接收端振幅阻尼通道做 Kraus 演化，求共同输入分布的误差下界。"
         }
       ]
     },
@@ -13562,7 +13692,8 @@
         "dense-bounds-comparison",
         "qnd-minimax-comparison",
         "takeno-squares-comparison",
-        "qnd-phase-comparison"
+        "qnd-phase-comparison",
+        "takeno-gain-comparison"
       ],
       "relations": [
         {
@@ -13719,6 +13850,11 @@
           "catalog": "runs",
           "id": "control-qnd-phase",
           "reason": "仿真式 (52) 的三种等价写法，逐点区分输入角、读出角和臂腔相位。"
+        },
+        {
+          "catalog": "runs",
+          "id": "control-takeno-gain",
+          "reason": "用两支光谱共同约束泵浦比和损耗。"
         }
       ]
     },
@@ -16838,7 +16974,8 @@
         "w-mixture-comparison",
         "w-singleton-comparison",
         "w-asymmetric-comparison",
-        "w-orthogonal-comparison"
+        "w-orthogonal-comparison",
+        "w-direction-comparison"
       ],
       "related_source_ids": [
         "kimble-author-feed"
@@ -20687,7 +20824,8 @@
         "kimble-reading-index",
         "cirac-transfer-comparison",
         "cirac-loss-comparison",
-        "cirac-inputs-comparison"
+        "cirac-inputs-comparison",
+        "cirac-channel-comparison"
       ],
       "related_source_ids": [
         "kimble-author-feed"
@@ -26712,7 +26850,8 @@
         "cat-axes-comparison",
         "cat-interpolation-comparison",
         "cat-strokes-comparison",
-        "cat-bezier-comparison"
+        "cat-bezier-comparison",
+        "cat-flatten-comparison"
       ],
       "version": "arXiv:quant-ph/9706061v3，1998-11-03",
       "reading_level": "selected-sections",
@@ -26740,7 +26879,8 @@
       "document_ids": [
         "takeno-opo-comparison",
         "takeno-frequency-comparison",
-        "takeno-squares-comparison"
+        "takeno-squares-comparison",
+        "takeno-gain-comparison"
       ],
       "version": "arXiv:quant-ph/0702139v1，2007-02-14",
       "reading_level": "selected-sections",

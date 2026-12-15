@@ -1,0 +1,51 @@
+{
+  "experiment": {
+    "id": "qec-cat-flatten",
+    "direction": "qec",
+    "script": "scripts/cat_flatten.py"
+  },
+  "status": "passed",
+  "result_kind": "diagnostic",
+  "status_scope": "execution",
+  "exit_code": 0,
+  "paper_reproduced": false,
+  "scope": "用实线确定统一细分方式，按短划几何重新比较虚线端点。",
+  "command": [
+    "python3.11",
+    "-B",
+    "scripts/cat_flatten.py",
+    "--output",
+    "replay/cat-flatten/metrics.json"
+  ],
+  "test_command": [
+    "python3.11",
+    "-B",
+    "-m",
+    "unittest",
+    "discover",
+    "-s",
+    "tests",
+    "-p",
+    "test_cat_flatten.py"
+  ],
+  "summary": "423 个实线点全部吻合。取整折线有 17 个虚线点超差，按实测统一节距断线后仅 478/836 个虚线点吻合。",
+  "limitations": "仅改变这组折线的断线方式无法全过。作者作图规则仍未知。",
+  "sha256": {
+    "results/cat-capacity-20261214/sampling.csv": "5f168d8f7ef1240ec8686b470927a3e1b2eefd3df82c324d38398f1572f5e75c",
+    "results/cat-capacity-20261214/vertices.csv": "d39ae677ba512ad744148b2fe4d99de1a5025bf94d7041a732b250c11370b6cd",
+    "results/cat-flatten-20261215/comparison.csv": "cd692c4b26e3a127d3b860d8a0be04525806326c1eb3e68b3856a5de28000098",
+    "results/cat-flatten-20261215/metrics.json": "736edfc43d70484589f1e7a414d6f56c6cea535d9a0ee83eeafe58cf66607640",
+    "results/cat-flatten-20261215/protocol.md": "88bf0d2f822a98566f19eefdfddcd1be0e30a0779b0e41ee2fbd0ccb0268e735",
+    "scripts/cat_bezier.py": "1f7aba55aedd409003941db19e3222e251f8d034f32fcae8aa8adc7d2bdbfea8",
+    "scripts/cat_capacity.py": "f665914bb3917154cf1b4eea489ec523841da300f108898fd67bd086f43da01a",
+    "scripts/cat_flatten.py": "69cb1616c7142b39f0112acd72d810aa26ef1fb48075e7e6407282d71d663495",
+    "scripts/cat_interpolation.py": "5660e710b337c300511d6d44c8923cde21a7eb4188d005565b89fce1f3ba0483",
+    "scripts/cat_strokes.py": "7d80b20b06d88ee40ff6cfd077d72595507af0b7cedac9dea2dfe9c25f2c948f",
+    "tests/test_cat_flatten.py": "22dc1fb42143d87d3420dcd7eca7f1b05ca84cbf0ddceef26b728eaa6ccd7b54"
+  },
+  "environment": {
+    "python": "3.11",
+    "packages": {}
+  },
+  "script_sha256": "69cb1616c7142b39f0112acd72d810aa26ef1fb48075e7e6407282d71d663495"
+}

@@ -1,0 +1,2289 @@
+{
+  "source_url": "https://arxiv.org/pdf/quant-ph/0702139v1#page=3",
+  "source_sha256": "7dd6572c429b8444dc5a0676785eb83248ebd61d0c28c38c2b4f31ee54318b5a",
+  "source_coordinates": {
+    "power": [
+      10,
+      20,
+      50,
+      65,
+      90,
+      100,
+      120,
+      130,
+      150
+    ],
+    "x": [
+      1136,
+      1361,
+      1808,
+      1979,
+      2224,
+      2312,
+      2476,
+      2553,
+      2699
+    ],
+    "ys": [
+      1604,
+      1699,
+      1831,
+      1879,
+      1907,
+      1921,
+      1904,
+      1886,
+      1857
+    ],
+    "ya": [
+      1235,
+      1119,
+      914,
+      790,
+      695,
+      599,
+      509,
+      478,
+      377
+    ]
+  },
+  "tolerance_db": 0.264619019492026,
+  "numerical_x_tolerance": 2e-08,
+  "interval_padding_relative": 2e-13,
+  "endpoint_box_budget": 300000,
+  "diagnostic_only": true,
+  "training_steps": 0,
+  "baseline_summary": {
+    "printed": {
+      "baseline_branches_pass": 7,
+      "baseline_pairs_pass": 3,
+      "common_loss_low_domain_pairs": 4,
+      "common_loss_broad_domain_pairs": 4
+    },
+    "angular": {
+      "baseline_branches_pass": 15,
+      "baseline_pairs_pass": 6,
+      "common_loss_low_domain_pairs": 7,
+      "common_loss_broad_domain_pairs": 7
+    }
+  },
+  "points": [
+    {
+      "power_mw": 10,
+      "paper_db": [
+        -3.3845245126993504,
+        3.5900767867690497
+      ],
+      "caption_x": 0.23570226039551584,
+      "eps_center_x": 0.23570190641247835,
+      "models": {
+        "printed": {
+          "low_loss": {
+            "minimum": {
+              "outer_x": 0.19499026238918304,
+              "inner_x": 0.19499027729034424,
+              "witness": {
+                "x": 0.19499027729034424,
+                "loss": 3.747162094502876e-09
+              },
+              "boxes": 172,
+              "converged": true,
+              "proven_empty": false,
+              "bracket_width": 1.4901161193847656e-08
+            },
+            "maximum": {
+              "outer_x": 0.23592978715896606,
+              "inner_x": 0.23592977225780487,
+              "witness": {
+                "x": 0.23592977225780487,
+                "loss": 0.009999995512985776
+              },
+              "boxes": 204,
+              "converged": true,
+              "proven_empty": false,
+              "bracket_width": 1.4901161193847656e-08
+            },
+            "converged": true,
+            "x_outer_hull": [
+              0.19499026238918304,
+              0.23592978715896606
+            ],
+            "x_inner_extrema": [
+              0.19499027729034424,
+              0.23592977225780487
+            ],
+            "gain_outer_hull": [
+              1.5431130089380145,
+              1.7129057284713984
+            ],
+            "threshold_outer_hull_mw": [
+              179.65298939280595,
+              263.0111454077333
+            ],
+            "intersects_178_182_outer": true,
+            "threshold_minus_180_mw": [
+              -0.34701060719405064,
+              83.0111454077333
+            ],
+            "threshold_distance_from_178_182_mw": 0,
+            "threshold_178_182_witness": {
+              "threshold_mw": 180.82649469640296,
+              "x": 0.2351629871630798,
+              "loss_intervals": [
+                [
+                  0.009300722177426057,
+                  0.010000000000000009
+                ]
+              ]
+            }
+          },
+          "broad_loss": {
+            "minimum": {
+              "outer_x": 0.19499026238918304,
+              "inner_x": 0.19499027729034424,
+              "witness": {
+                "x": 0.19499027729034424,
+                "loss": 3.747162094502876e-09
+              },
+              "boxes": 51,
+              "converged": true,
+              "proven_empty": false,
+              "bracket_width": 1.4901161193847656e-08
+            },
+            "maximum": {
+              "outer_x": 0.25068946555256844,
+              "inner_x": 0.25068944692611694,
+              "witness": {
+                "x": 0.25068944692611694,
+                "loss": 0.023968450708536954
+              },
+              "boxes": 195,
+              "converged": true,
+              "proven_empty": false,
+              "bracket_width": 1.862645149230957e-08
+            },
+            "converged": true,
+            "x_outer_hull": [
+              0.19499026238918304,
+              0.25068946555256844
+            ],
+            "x_inner_extrema": [
+              0.19499027729034424,
+              0.25068944692611694
+            ],
+            "gain_outer_hull": [
+              1.5431130089380145,
+              1.7810508678861052
+            ],
+            "threshold_outer_hull_mw": [
+              159.12112150025837,
+              263.0111454077333
+            ],
+            "intersects_178_182_outer": true,
+            "threshold_minus_180_mw": [
+              -20.87887849974163,
+              83.0111454077333
+            ],
+            "threshold_distance_from_178_182_mw": 0,
+            "threshold_178_182_witness": {
+              "threshold_mw": 180.0,
+              "x": 0.23570226039551584,
+              "loss_intervals": [
+                [
+                  0.00979224737392309,
+                  0.01856617555620571
+                ]
+              ]
+            }
+          }
+        },
+        "angular": {
+          "low_loss": {
+            "minimum": {
+              "outer_x": 0.20072859525680542,
+              "inner_x": 0.2007286101579666,
+              "witness": {
+                "x": 0.2007286101579666,
+                "loss": 1.0959585877712286e-09
+              },
+              "boxes": 193,
+              "converged": true,
+              "proven_empty": false,
+              "bracket_width": 1.4901161193847656e-08
+            },
+            "maximum": {
+              "outer_x": 0.24198174476623535,
+              "inner_x": 0.24198172986507416,
+              "witness": {
+                "x": 0.24198172986507416,
+                "loss": 0.009999996144266943
+              },
+              "boxes": 218,
+              "converged": true,
+              "proven_empty": false,
+              "bracket_width": 1.4901161193847656e-08
+            },
+            "converged": true,
+            "x_outer_hull": [
+              0.20072859525680542,
+              0.24198174476623535
+            ],
+            "x_inner_extrema": [
+              0.2007286101579666,
+              0.24198172986507416
+            ],
+            "gain_outer_hull": [
+              1.5653499680178593,
+              1.7403663210647926
+            ],
+            "threshold_outer_hull_mw": [
+              170.7791282654022,
+              248.18841718739657
+            ],
+            "intersects_178_182_outer": true,
+            "threshold_minus_180_mw": [
+              -9.220871734597807,
+              68.18841718739657
+            ],
+            "threshold_distance_from_178_182_mw": 0,
+            "threshold_178_182_witness": {
+              "threshold_mw": 180.0,
+              "x": 0.23570226039551584,
+              "loss_intervals": [
+                [
+                  0.004014472209218745,
+                  0.010000000000000009
+                ]
+              ]
+            }
+          },
+          "broad_loss": {
+            "minimum": {
+              "outer_x": 0.20072859525680542,
+              "inner_x": 0.2007286101579666,
+              "witness": {
+                "x": 0.2007286101579666,
+                "loss": 1.0959585877712286e-09
+              },
+              "boxes": 53,
+              "converged": true,
+              "proven_empty": false,
+              "bracket_width": 1.4901161193847656e-08
+            },
+            "maximum": {
+              "outer_x": 0.2559962272644043,
+              "inner_x": 0.2559962123632431,
+              "witness": {
+                "x": 0.2559962123632431,
+                "loss": 0.023968447769403045
+              },
+              "boxes": 198,
+              "converged": true,
+              "proven_empty": false,
+              "bracket_width": 1.4901161193847656e-08
+            },
+            "converged": true,
+            "x_outer_hull": [
+              0.20072859525680542,
+              0.2559962272644043
+            ],
+            "x_inner_extrema": [
+              0.2007286101579666,
+              0.2559962123632431
+            ],
+            "gain_outer_hull": [
+              1.5653499680178593,
+              1.8065489115699556
+            ],
+            "threshold_outer_hull_mw": [
+              152.5923881757223,
+              248.18841718739657
+            ],
+            "intersects_178_182_outer": true,
+            "threshold_minus_180_mw": [
+              -27.407611824277694,
+              68.18841718739657
+            ],
+            "threshold_distance_from_178_182_mw": 0,
+            "threshold_178_182_witness": {
+              "threshold_mw": 180.0,
+              "x": 0.23570226039551584,
+              "loss_intervals": [
+                [
+                  0.004014472209218745,
+                  0.01656212079149255
+                ]
+              ]
+            }
+          }
+        }
+      }
+    },
+    {
+      "power_mw": 20,
+      "paper_db": [
+        -5.180153573538098,
+        5.782634376845836
+      ],
+      "caption_x": 0.3333333333333333,
+      "eps_center_x": 0.3331889081455806,
+      "models": {
+        "printed": {
+          "low_loss": {
+            "minimum": {
+              "outer_x": 0.31479011476039886,
+              "inner_x": 0.31479012966156006,
+              "witness": {
+                "x": 0.31479012966156006,
+                "loss": 3.6562025629294226e-09
+              },
+              "boxes": 182,
+              "converged": true,
+              "proven_empty": false,
+              "bracket_width": 1.4901161193847656e-08
+            },
+            "maximum": {
+              "outer_x": 0.3554350286722183,
+              "inner_x": 0.35543501377105713,
+              "witness": {
+                "x": 0.35543501377105713,
+                "loss": 0.009999998972886809
+              },
+              "boxes": 202,
+              "converged": true,
+              "proven_empty": false,
+              "bracket_width": 1.4901161193847656e-08
+            },
+            "converged": true,
+            "x_outer_hull": [
+              0.31479011476039886,
+              0.3554350286722183
+            ],
+            "x_inner_extrema": [
+              0.31479012966156006,
+              0.35543501377105713
+            ],
+            "gain_outer_hull": [
+              2.129868352947765,
+              2.406947399903717
+            ],
+            "threshold_outer_hull_mw": [
+              158.31043554035284,
+              201.8309776279297
+            ],
+            "intersects_178_182_outer": true,
+            "threshold_minus_180_mw": [
+              -21.68956445964716,
+              21.830977627929713
+            ],
+            "threshold_distance_from_178_182_mw": 0,
+            "threshold_178_182_witness": {
+              "threshold_mw": 180.0,
+              "x": 0.3333333333333333,
+              "loss_intervals": [
+                [
+                  0.00020152017908298125,
+                  0.006933351874487903
+                ]
+              ]
+            }
+          },
+          "broad_loss": {
+            "minimum": {
+              "outer_x": 0.31479011476039886,
+              "inner_x": 0.31479012966156006,
+              "witness": {
+                "x": 0.31479012966156006,
+                "loss": 3.6562025629294226e-09
+              },
+              "boxes": 51,
+              "converged": true,
+              "proven_empty": false,
+              "bracket_width": 1.4901161193847656e-08
+            },
+            "maximum": {
+              "outer_x": 0.35711364448070526,
+              "inner_x": 0.35711362957954407,
+              "witness": {
+                "x": 0.35711362957954407,
+                "loss": 0.011329972675058114
+              },
+              "boxes": 172,
+              "converged": true,
+              "proven_empty": false,
+              "bracket_width": 1.4901161193847656e-08
+            },
+            "converged": true,
+            "x_outer_hull": [
+              0.31479011476039886,
+              0.35711364448070526
+            ],
+            "x_inner_extrema": [
+              0.31479012966156006,
+              0.35711362957954407
+            ],
+            "gain_outer_hull": [
+              2.129868352947765,
+              2.4195331849619466
+            ],
+            "threshold_outer_hull_mw": [
+              156.82565420193507,
+              201.8309776279297
+            ],
+            "intersects_178_182_outer": true,
+            "threshold_minus_180_mw": [
+              -23.174345798064934,
+              21.830977627929713
+            ],
+            "threshold_distance_from_178_182_mw": 0,
+            "threshold_178_182_witness": {
+              "threshold_mw": 180.0,
+              "x": 0.3333333333333333,
+              "loss_intervals": [
+                [
+                  0.00020152017908298125,
+                  0.006933351874487903
+                ]
+              ]
+            }
+          }
+        },
+        "angular": {
+          "low_loss": {
+            "minimum": {
+              "outer_x": 0.3247043192386627,
+              "inner_x": 0.3247043341398239,
+              "witness": {
+                "x": 0.3247043341398239,
+                "loss": 1.995028128809473e-09
+              },
+              "boxes": 152,
+              "converged": true,
+              "proven_empty": false,
+              "bracket_width": 1.4901161193847656e-08
+            },
+            "maximum": {
+              "outer_x": 0.365314245223999,
+              "inner_x": 0.36531423032283783,
+              "witness": {
+                "x": 0.36531423032283783,
+                "loss": 0.00999999876192606
+              },
+              "boxes": 204,
+              "converged": true,
+              "proven_empty": false,
+              "bracket_width": 1.4901161193847656e-08
+            },
+            "converged": true,
+            "x_outer_hull": [
+              0.3247043192386627,
+              0.365314245223999
+            ],
+            "x_inner_extrema": [
+              0.3247043341398239,
+              0.36531423032283783
+            ],
+            "gain_outer_hull": [
+              2.192865808880188,
+              2.482461365054267
+            ],
+            "threshold_outer_hull_mw": [
+              149.863813772922,
+              189.6941178827825
+            ],
+            "intersects_178_182_outer": true,
+            "threshold_minus_180_mw": [
+              -30.136186227078014,
+              9.694117882782507
+            ],
+            "threshold_distance_from_178_182_mw": 0,
+            "threshold_178_182_witness": {
+              "threshold_mw": 180.0,
+              "x": 0.3333333333333333,
+              "loss_intervals": [
+                [
+                  0.0,
+                  0.005067045191802733
+                ]
+              ]
+            }
+          },
+          "broad_loss": {
+            "minimum": {
+              "outer_x": 0.3247043192386627,
+              "inner_x": 0.3247043341398239,
+              "witness": {
+                "x": 0.3247043341398239,
+                "loss": 1.995028128809473e-09
+              },
+              "boxes": 55,
+              "converged": true,
+              "proven_empty": false,
+              "bracket_width": 1.4901161193847656e-08
+            },
+            "maximum": {
+              "outer_x": 0.3668571002781391,
+              "inner_x": 0.3668570816516876,
+              "witness": {
+                "x": 0.3668570816516876,
+                "loss": 0.011329966591581336
+              },
+              "boxes": 191,
+              "converged": true,
+              "proven_empty": false,
+              "bracket_width": 1.862645149230957e-08
+            },
+            "converged": true,
+            "x_outer_hull": [
+              0.3247043192386627,
+              0.3668571002781391
+            ],
+            "x_inner_extrema": [
+              0.3247043341398239,
+              0.3668570816516876
+            ],
+            "gain_outer_hull": [
+              2.192865808880188,
+              2.4945747273621883
+            ],
+            "threshold_outer_hull_mw": [
+              148.60592923660155,
+              189.6941178827825
+            ],
+            "intersects_178_182_outer": true,
+            "threshold_minus_180_mw": [
+              -31.394070763398446,
+              9.694117882782507
+            ],
+            "threshold_distance_from_178_182_mw": 0,
+            "threshold_178_182_witness": {
+              "threshold_mw": 180.0,
+              "x": 0.3333333333333333,
+              "loss_intervals": [
+                [
+                  0.0,
+                  0.005067045191802733
+                ]
+              ]
+            }
+          }
+        }
+      }
+    },
+    {
+      "power_mw": 50,
+      "paper_db": [
+        -7.6751329001772,
+        9.657412876550502
+      ],
+      "caption_x": 0.5270462766947299,
+      "eps_center_x": 0.5268630849220104,
+      "models": {
+        "printed": {
+          "low_loss": {
+            "minimum": {
+              "outer_x": 0.5028012096881866,
+              "inner_x": 0.5028012245893478,
+              "witness": {
+                "x": 0.5028012245893478,
+                "loss": 0.0011187980937639591
+              },
+              "boxes": 292,
+              "converged": true,
+              "proven_empty": false,
+              "bracket_width": 1.4901161193847656e-08
+            },
+            "maximum": {
+              "outer_x": 0.5322329550981522,
+              "inner_x": 0.532232940196991,
+              "witness": {
+                "x": 0.532232940196991,
+                "loss": 0.006464021139771042
+              },
+              "boxes": 244,
+              "converged": true,
+              "proven_empty": false,
+              "bracket_width": 1.4901161193847656e-08
+            },
+            "converged": true,
+            "x_outer_hull": [
+              0.5028012096881866,
+              0.5322329550981522
+            ],
+            "x_inner_extrema": [
+              0.5028012245893478,
+              0.532232940196991
+            ],
+            "gain_outer_hull": [
+              4.0451988335811615,
+              4.57025841194569
+            ],
+            "threshold_outer_hull_mw": [
+              176.50884798636247,
+              197.7777248147715
+            ],
+            "intersects_178_182_outer": true,
+            "threshold_minus_180_mw": [
+              -3.4911520136375316,
+              17.77772481477149
+            ],
+            "threshold_distance_from_178_182_mw": 0,
+            "threshold_178_182_witness": {
+              "threshold_mw": 180.0,
+              "x": 0.5270462766947299,
+              "loss_intervals": [
+                [
+                  0.0028960394398780953,
+                  0.006101366128162311
+                ]
+              ]
+            }
+          },
+          "broad_loss": {
+            "minimum": {
+              "outer_x": 0.5028012096881866,
+              "inner_x": 0.5028012245893478,
+              "witness": {
+                "x": 0.5028012245893478,
+                "loss": 0.0011187980937639591
+              },
+              "boxes": 122,
+              "converged": true,
+              "proven_empty": false,
+              "bracket_width": 1.4901161193847656e-08
+            },
+            "maximum": {
+              "outer_x": 0.5322329588234425,
+              "inner_x": 0.532232940196991,
+              "witness": {
+                "x": 0.532232940196991,
+                "loss": 0.006464021139771042
+              },
+              "boxes": 128,
+              "converged": true,
+              "proven_empty": false,
+              "bracket_width": 1.862645149230957e-08
+            },
+            "converged": true,
+            "x_outer_hull": [
+              0.5028012096881866,
+              0.5322329588234425
+            ],
+            "x_inner_extrema": [
+              0.5028012245893478,
+              0.532232940196991
+            ],
+            "gain_outer_hull": [
+              4.0451988335811615,
+              4.570258484740641
+            ],
+            "threshold_outer_hull_mw": [
+              176.5088455154644,
+              197.7777248147715
+            ],
+            "intersects_178_182_outer": true,
+            "threshold_minus_180_mw": [
+              -3.491154484535599,
+              17.77772481477149
+            ],
+            "threshold_distance_from_178_182_mw": 0,
+            "threshold_178_182_witness": {
+              "threshold_mw": 180.0,
+              "x": 0.5270462766947299,
+              "loss_intervals": [
+                [
+                  0.0028960394398780953,
+                  0.006101366128162311
+                ]
+              ]
+            }
+          }
+        },
+        "angular": {
+          "low_loss": {
+            "minimum": {
+              "outer_x": 0.5217249095439911,
+              "inner_x": 0.5217249244451523,
+              "witness": {
+                "x": 0.5217249244451523,
+                "loss": 0.0011187931730658046
+              },
+              "boxes": 297,
+              "converged": true,
+              "proven_empty": false,
+              "bracket_width": 1.4901161193847656e-08
+            },
+            "maximum": {
+              "outer_x": 0.5514577627182007,
+              "inner_x": 0.5514577478170395,
+              "witness": {
+                "x": 0.5514577478170395,
+                "loss": 0.006464026050102267
+              },
+              "boxes": 326,
+              "converged": true,
+              "proven_empty": false,
+              "bracket_width": 1.4901161193847656e-08
+            },
+            "converged": true,
+            "x_outer_hull": [
+              0.5217249095439911,
+              0.5514577627182007
+            ],
+            "x_inner_extrema": [
+              0.5217249244451523,
+              0.5514577478170395
+            ],
+            "gain_outer_hull": [
+              4.371640844686252,
+              4.9704225407395395
+            ],
+            "threshold_outer_hull_mw": [
+              164.41653645023632,
+              183.69056901925225
+            ],
+            "intersects_178_182_outer": true,
+            "threshold_minus_180_mw": [
+              -15.583463549763678,
+              3.6905690192522513
+            ],
+            "threshold_distance_from_178_182_mw": 0,
+            "threshold_178_182_witness": {
+              "threshold_mw": 180.0,
+              "x": 0.5270462766947299,
+              "loss_intervals": [
+                [
+                  0.0015106419550646177,
+                  0.004751591130636779
+                ]
+              ]
+            }
+          },
+          "broad_loss": {
+            "minimum": {
+              "outer_x": 0.5217249095439911,
+              "inner_x": 0.5217249244451523,
+              "witness": {
+                "x": 0.5217249244451523,
+                "loss": 0.0011187931730658046
+              },
+              "boxes": 139,
+              "converged": true,
+              "proven_empty": false,
+              "bracket_width": 1.4901161193847656e-08
+            },
+            "maximum": {
+              "outer_x": 0.5514577627182007,
+              "inner_x": 0.5514577478170395,
+              "witness": {
+                "x": 0.5514577478170395,
+                "loss": 0.006464026050102267
+              },
+              "boxes": 166,
+              "converged": true,
+              "proven_empty": false,
+              "bracket_width": 1.4901161193847656e-08
+            },
+            "converged": true,
+            "x_outer_hull": [
+              0.5217249095439911,
+              0.5514577627182007
+            ],
+            "x_inner_extrema": [
+              0.5217249244451523,
+              0.5514577478170395
+            ],
+            "gain_outer_hull": [
+              4.371640844686252,
+              4.9704225407395395
+            ],
+            "threshold_outer_hull_mw": [
+              164.41653645023632,
+              183.69056901925225
+            ],
+            "intersects_178_182_outer": true,
+            "threshold_minus_180_mw": [
+              -15.583463549763678,
+              3.6905690192522513
+            ],
+            "threshold_distance_from_178_182_mw": 0,
+            "threshold_178_182_witness": {
+              "threshold_mw": 180.0,
+              "x": 0.5270462766947299,
+              "loss_intervals": [
+                [
+                  0.0015106419550646177,
+                  0.004751591130636779
+                ]
+              ]
+            }
+          }
+        }
+      }
+    },
+    {
+      "power_mw": 65,
+      "paper_db": [
+        -8.582398109864146,
+        12.001181334908445
+      ],
+      "caption_x": 0.6009252125773316,
+      "eps_center_x": 0.6009532062391681,
+      "models": {
+        "printed": {
+          "low_loss": {
+            "minimum": {
+              "outer_x": 0.598947137594223,
+              "inner_x": 0.5989471524953842,
+              "witness": {
+                "x": 0.5989471524953842,
+                "loss": 0.00247715785225322
+              },
+              "boxes": 312,
+              "converged": true,
+              "proven_empty": false,
+              "bracket_width": 1.4901161193847656e-08
+            },
+            "maximum": {
+              "outer_x": 0.6221885569393635,
+              "inner_x": 0.622188538312912,
+              "witness": {
+                "x": 0.622188538312912,
+                "loss": 0.005924725914683793
+              },
+              "boxes": 416,
+              "converged": true,
+              "proven_empty": false,
+              "bracket_width": 1.862645149230957e-08
+            },
+            "converged": true,
+            "x_outer_hull": [
+              0.598947137594223,
+              0.6221885569393635
+            ],
+            "x_inner_extrema": [
+              0.5989471524953842,
+              0.622188538312912
+            ],
+            "gain_outer_hull": [
+              6.217227500008284,
+              7.005671752949224
+            ],
+            "threshold_outer_hull_mw": [
+              167.9071993315215,
+              181.19089456609876
+            ],
+            "intersects_178_182_outer": true,
+            "threshold_minus_180_mw": [
+              -12.092800668478503,
+              1.1908945660987627
+            ],
+            "threshold_distance_from_178_182_mw": 0,
+            "threshold_178_182_witness": {
+              "threshold_mw": 179.5954472830494,
+              "x": 0.6016016472568594,
+              "loss_intervals": [
+                [
+                  0.002593008744450953,
+                  0.004730788198261615
+                ]
+              ]
+            }
+          },
+          "broad_loss": {
+            "minimum": {
+              "outer_x": 0.598947137594223,
+              "inner_x": 0.5989471524953842,
+              "witness": {
+                "x": 0.5989471524953842,
+                "loss": 0.00247715785225322
+              },
+              "boxes": 120,
+              "converged": true,
+              "proven_empty": false,
+              "bracket_width": 1.4901161193847656e-08
+            },
+            "maximum": {
+              "outer_x": 0.6221885569393635,
+              "inner_x": 0.622188538312912,
+              "witness": {
+                "x": 0.622188538312912,
+                "loss": 0.005924725914683793
+              },
+              "boxes": 151,
+              "converged": true,
+              "proven_empty": false,
+              "bracket_width": 1.862645149230957e-08
+            },
+            "converged": true,
+            "x_outer_hull": [
+              0.598947137594223,
+              0.6221885569393635
+            ],
+            "x_inner_extrema": [
+              0.5989471524953842,
+              0.622188538312912
+            ],
+            "gain_outer_hull": [
+              6.217227500008284,
+              7.005671752949224
+            ],
+            "threshold_outer_hull_mw": [
+              167.9071993315215,
+              181.19089456609876
+            ],
+            "intersects_178_182_outer": true,
+            "threshold_minus_180_mw": [
+              -12.092800668478503,
+              1.1908945660987627
+            ],
+            "threshold_distance_from_178_182_mw": 0,
+            "threshold_178_182_witness": {
+              "threshold_mw": 179.5954472830494,
+              "x": 0.6016016472568594,
+              "loss_intervals": [
+                [
+                  0.002593008744450953,
+                  0.004730788198261615
+                ]
+              ]
+            }
+          }
+        },
+        "angular": {
+          "low_loss": {
+            "minimum": {
+              "outer_x": 0.6249478906393051,
+              "inner_x": 0.6249479055404663,
+              "witness": {
+                "x": 0.6249479055404663,
+                "loss": 0.0024771552038368727
+              },
+              "boxes": 285,
+              "converged": true,
+              "proven_empty": false,
+              "bracket_width": 1.4901161193847656e-08
+            },
+            "maximum": {
+              "outer_x": 0.6490398049354553,
+              "inner_x": 0.6490397900342941,
+              "witness": {
+                "x": 0.6490397900342941,
+                "loss": 0.005924732530927124
+              },
+              "boxes": 391,
+              "converged": true,
+              "proven_empty": false,
+              "bracket_width": 1.4901161193847656e-08
+            },
+            "converged": true,
+            "x_outer_hull": [
+              0.6249478906393051,
+              0.6490398049354553
+            ],
+            "x_inner_extrema": [
+              0.6249479055404663,
+              0.6490397900342941
+            ],
+            "gain_outer_hull": [
+              7.109135227215074,
+              8.118658511996852
+            ],
+            "threshold_outer_hull_mw": [
+              154.30169320546938,
+              166.4277506629009
+            ],
+            "intersects_178_182_outer": false,
+            "threshold_minus_180_mw": [
+              -25.698306794530623,
+              -13.572249337099095
+            ],
+            "threshold_distance_from_178_182_mw": 11.572249337099095,
+            "threshold_178_182_witness": null
+          },
+          "broad_loss": {
+            "minimum": {
+              "outer_x": 0.6249478906393051,
+              "inner_x": 0.6249479055404663,
+              "witness": {
+                "x": 0.6249479055404663,
+                "loss": 0.0024771552038368727
+              },
+              "boxes": 149,
+              "converged": true,
+              "proven_empty": false,
+              "bracket_width": 1.4901161193847656e-08
+            },
+            "maximum": {
+              "outer_x": 0.6490398049354553,
+              "inner_x": 0.6490397900342941,
+              "witness": {
+                "x": 0.6490397900342941,
+                "loss": 0.005924732530927124
+              },
+              "boxes": 178,
+              "converged": true,
+              "proven_empty": false,
+              "bracket_width": 1.4901161193847656e-08
+            },
+            "converged": true,
+            "x_outer_hull": [
+              0.6249478906393051,
+              0.6490398049354553
+            ],
+            "x_inner_extrema": [
+              0.6249479055404663,
+              0.6490397900342941
+            ],
+            "gain_outer_hull": [
+              7.109135227215074,
+              8.118658511996852
+            ],
+            "threshold_outer_hull_mw": [
+              154.30169320546938,
+              166.4277506629009
+            ],
+            "intersects_178_182_outer": false,
+            "threshold_minus_180_mw": [
+              -25.698306794530623,
+              -13.572249337099095
+            ],
+            "threshold_distance_from_178_182_mw": 11.572249337099095,
+            "threshold_178_182_witness": null
+          }
+        }
+      }
+    },
+    {
+      "power_mw": 90,
+      "paper_db": [
+        -9.111636148848199,
+        13.796810395747194
+      ],
+      "caption_x": 0.7071067811865476,
+      "eps_center_x": 0.707105719237435,
+      "models": {
+        "printed": {
+          "low_loss": {
+            "minimum": {
+              "outer_x": 0.6615944653749466,
+              "inner_x": 0.6615944802761078,
+              "witness": {
+                "x": 0.6615944802761078,
+                "loss": 0.002467091770409796
+              },
+              "boxes": 325,
+              "converged": true,
+              "proven_empty": false,
+              "bracket_width": 1.4901161193847656e-08
+            },
+            "maximum": {
+              "outer_x": 0.6811158657073975,
+              "inner_x": 0.6811158508062363,
+              "witness": {
+                "x": 0.6811158508062363,
+                "loss": 0.00503337495764325
+              },
+              "boxes": 370,
+              "converged": true,
+              "proven_empty": false,
+              "bracket_width": 1.4901161193847656e-08
+            },
+            "converged": true,
+            "x_outer_hull": [
+              0.6615944653749466,
+              0.6811158657073975
+            ],
+            "x_inner_extrema": [
+              0.6615944802761078,
+              0.6811158508062363
+            ],
+            "gain_outer_hull": [
+              8.732228375610111,
+              9.834089943449685
+            ],
+            "threshold_outer_hull_mw": [
+              193.9994577315141,
+              205.61688834770524
+            ],
+            "intersects_178_182_outer": false,
+            "threshold_minus_180_mw": [
+              13.999457731514099,
+              25.616888347705242
+            ],
+            "threshold_distance_from_178_182_mw": 11.999457731514099,
+            "threshold_178_182_witness": null
+          },
+          "broad_loss": {
+            "minimum": {
+              "outer_x": 0.6615944616496563,
+              "inner_x": 0.6615944802761078,
+              "witness": {
+                "x": 0.6615944802761078,
+                "loss": 0.002467091770409796
+              },
+              "boxes": 114,
+              "converged": true,
+              "proven_empty": false,
+              "bracket_width": 1.862645149230957e-08
+            },
+            "maximum": {
+              "outer_x": 0.6811158657073975,
+              "inner_x": 0.6811158508062363,
+              "witness": {
+                "x": 0.6811158508062363,
+                "loss": 0.00503337495764325
+              },
+              "boxes": 124,
+              "converged": true,
+              "proven_empty": false,
+              "bracket_width": 1.4901161193847656e-08
+            },
+            "converged": true,
+            "x_outer_hull": [
+              0.6615944616496563,
+              0.6811158657073975
+            ],
+            "x_inner_extrema": [
+              0.6615944802761078,
+              0.6811158508062363
+            ],
+            "gain_outer_hull": [
+              8.732228183355069,
+              9.834089943449685
+            ],
+            "threshold_outer_hull_mw": [
+              193.9994577315141,
+              205.6168906632706
+            ],
+            "intersects_178_182_outer": false,
+            "threshold_minus_180_mw": [
+              13.999457731514099,
+              25.616890663270595
+            ],
+            "threshold_distance_from_178_182_mw": 11.999457731514099,
+            "threshold_178_182_witness": null
+          }
+        },
+        "angular": {
+          "low_loss": {
+            "minimum": {
+              "outer_x": 0.6948538720607758,
+              "inner_x": 0.694853886961937,
+              "witness": {
+                "x": 0.694853886961937,
+                "loss": 0.0024670925535147936
+              },
+              "boxes": 381,
+              "converged": true,
+              "proven_empty": false,
+              "bracket_width": 1.4901161193847656e-08
+            },
+            "maximum": {
+              "outer_x": 0.7157821655273438,
+              "inner_x": 0.7157821506261826,
+              "witness": {
+                "x": 0.7157821506261826,
+                "loss": 0.005033365989000033
+              },
+              "boxes": 687,
+              "converged": true,
+              "proven_empty": false,
+              "bracket_width": 1.4901161193847656e-08
+            },
+            "converged": true,
+            "x_outer_hull": [
+              0.6948538720607758,
+              0.7157821655273438
+            ],
+            "x_inner_extrema": [
+              0.694853886961937,
+              0.7157821506261826
+            ],
+            "gain_outer_hull": [
+              10.739505210415087,
+              12.379335915325544
+            ],
+            "threshold_outer_hull_mw": [
+              175.6631890737965,
+              186.40413648232953
+            ],
+            "intersects_178_182_outer": true,
+            "threshold_minus_180_mw": [
+              -4.336810926203498,
+              6.404136482329534
+            ],
+            "threshold_distance_from_178_182_mw": 0,
+            "threshold_178_182_witness": {
+              "threshold_mw": 180.0,
+              "x": 0.7071067811865476,
+              "loss_intervals": [
+                [
+                  0.002705338827352466,
+                  0.00489045774525132
+                ]
+              ]
+            }
+          },
+          "broad_loss": {
+            "minimum": {
+              "outer_x": 0.6948538720607758,
+              "inner_x": 0.694853886961937,
+              "witness": {
+                "x": 0.694853886961937,
+                "loss": 0.0024670925535147936
+              },
+              "boxes": 184,
+              "converged": true,
+              "proven_empty": false,
+              "bracket_width": 1.4901161193847656e-08
+            },
+            "maximum": {
+              "outer_x": 0.7157821655273438,
+              "inner_x": 0.7157821506261826,
+              "witness": {
+                "x": 0.7157821506261826,
+                "loss": 0.005033365989000033
+              },
+              "boxes": 258,
+              "converged": true,
+              "proven_empty": false,
+              "bracket_width": 1.4901161193847656e-08
+            },
+            "converged": true,
+            "x_outer_hull": [
+              0.6948538720607758,
+              0.7157821655273438
+            ],
+            "x_inner_extrema": [
+              0.694853886961937,
+              0.7157821506261826
+            ],
+            "gain_outer_hull": [
+              10.739505210415087,
+              12.379335915325544
+            ],
+            "threshold_outer_hull_mw": [
+              175.6631890737965,
+              186.40413648232953
+            ],
+            "intersects_178_182_outer": true,
+            "threshold_minus_180_mw": [
+              -4.336810926203498,
+              6.404136482329534
+            ],
+            "threshold_distance_from_178_182_mw": 0,
+            "threshold_178_182_witness": {
+              "threshold_mw": 180.0,
+              "x": 0.7071067811865476,
+              "loss_intervals": [
+                [
+                  0.002705338827352466,
+                  0.00489045774525132
+                ]
+              ]
+            }
+          }
+        }
+      }
+    },
+    {
+      "power_mw": 100,
+      "paper_db": [
+        -9.376255168340224,
+        15.611340815121086
+      ],
+      "caption_x": 0.7453559924999299,
+      "eps_center_x": 0.7452339688041595,
+      "models": {
+        "printed": {
+          "low_loss": {
+            "minimum": {
+              "outer_x": 0.7165872007608414,
+              "inner_x": 0.7165872156620026,
+              "witness": {
+                "x": 0.7165872156620026,
+                "loss": 0.002262723219742191
+              },
+              "boxes": 366,
+              "converged": true,
+              "proven_empty": false,
+              "bracket_width": 1.4901161193847656e-08
+            },
+            "maximum": {
+              "outer_x": 0.7329903393983841,
+              "inner_x": 0.7329903244972229,
+              "witness": {
+                "x": 0.7329903244972229,
+                "loss": 0.004253293650232193
+              },
+              "boxes": 260,
+              "converged": true,
+              "proven_empty": false,
+              "bracket_width": 1.4901161193847656e-08
+            },
+            "converged": true,
+            "x_outer_hull": [
+              0.7165872007608414,
+              0.7329903393983841
+            ],
+            "x_inner_extrema": [
+              0.7165872156620026,
+              0.7329903244972229
+            ],
+            "gain_outer_hull": [
+              12.449762907729012,
+              14.0263945331002
+            ],
+            "threshold_outer_hull_mw": [
+              186.12448041888527,
+              194.7430226042262
+            ],
+            "intersects_178_182_outer": false,
+            "threshold_minus_180_mw": [
+              6.12448041888527,
+              14.743022604226212
+            ],
+            "threshold_distance_from_178_182_mw": 4.12448041888527,
+            "threshold_178_182_witness": null
+          },
+          "broad_loss": {
+            "minimum": {
+              "outer_x": 0.7165871970355511,
+              "inner_x": 0.7165872156620026,
+              "witness": {
+                "x": 0.7165872156620026,
+                "loss": 0.002262723219742191
+              },
+              "boxes": 119,
+              "converged": true,
+              "proven_empty": false,
+              "bracket_width": 1.862645149230957e-08
+            },
+            "maximum": {
+              "outer_x": 0.7329903393983841,
+              "inner_x": 0.7329903244972229,
+              "witness": {
+                "x": 0.7329903244972229,
+                "loss": 0.004253293650232193
+              },
+              "boxes": 110,
+              "converged": true,
+              "proven_empty": false,
+              "bracket_width": 1.4901161193847656e-08
+            },
+            "converged": true,
+            "x_outer_hull": [
+              0.7165871970355511,
+              0.7329903393983841
+            ],
+            "x_inner_extrema": [
+              0.7165872156620026,
+              0.7329903244972229
+            ],
+            "gain_outer_hull": [
+              12.449762580439769,
+              14.0263945331002
+            ],
+            "threshold_outer_hull_mw": [
+              186.12448041888527,
+              194.74302462903017
+            ],
+            "intersects_178_182_outer": false,
+            "threshold_minus_180_mw": [
+              6.12448041888527,
+              14.743024629030174
+            ],
+            "threshold_distance_from_178_182_mw": 4.12448041888527,
+            "threshold_178_182_witness": null
+          }
+        },
+        "angular": {
+          "low_loss": {
+            "minimum": {
+              "outer_x": 0.7594164460897446,
+              "inner_x": 0.7594164609909058,
+              "witness": {
+                "x": 0.7594164609909058,
+                "loss": 0.0022627299132174095
+              },
+              "boxes": 559,
+              "converged": true,
+              "proven_empty": false,
+              "bracket_width": 1.4901161193847656e-08
+            },
+            "maximum": {
+              "outer_x": 0.7780153900384903,
+              "inner_x": 0.7780153751373291,
+              "witness": {
+                "x": 0.7780153751373291,
+                "loss": 0.004253278747984951
+              },
+              "boxes": 483,
+              "converged": true,
+              "proven_empty": false,
+              "bracket_width": 1.4901161193847656e-08
+            },
+            "converged": true,
+            "x_outer_hull": [
+              0.7594164460897446,
+              0.7780153900384903
+            ],
+            "x_inner_extrema": [
+              0.7594164609909058,
+              0.7780153751373291
+            ],
+            "gain_outer_hull": [
+              17.276991833828397,
+              20.29337438954628
+            ],
+            "threshold_outer_hull_mw": [
+              165.20516618528578,
+              173.3963709669266
+            ],
+            "intersects_178_182_outer": false,
+            "threshold_minus_180_mw": [
+              -14.794833814714224,
+              -6.603629033073389
+            ],
+            "threshold_distance_from_178_182_mw": 4.603629033073389,
+            "threshold_178_182_witness": null
+          },
+          "broad_loss": {
+            "minimum": {
+              "outer_x": 0.7594164423644543,
+              "inner_x": 0.7594164609909058,
+              "witness": {
+                "x": 0.7594164609909058,
+                "loss": 0.0022627299132174095
+              },
+              "boxes": 250,
+              "converged": true,
+              "proven_empty": false,
+              "bracket_width": 1.862645149230957e-08
+            },
+            "maximum": {
+              "outer_x": 0.7780153937637806,
+              "inner_x": 0.7780153751373291,
+              "witness": {
+                "x": 0.7780153751373291,
+                "loss": 0.004253278747984951
+              },
+              "boxes": 262,
+              "converged": true,
+              "proven_empty": false,
+              "bracket_width": 1.862645149230957e-08
+            },
+            "converged": true,
+            "x_outer_hull": [
+              0.7594164423644543,
+              0.7780153937637806
+            ],
+            "x_inner_extrema": [
+              0.7594164609909058,
+              0.7780153751373291
+            ],
+            "gain_outer_hull": [
+              17.276991298780946,
+              20.29337507066298
+            ],
+            "threshold_outer_hull_mw": [
+              165.2051646032163,
+              173.39637266810607
+            ],
+            "intersects_178_182_outer": false,
+            "threshold_minus_180_mw": [
+              -14.794835396783697,
+              -6.603627331893932
+            ],
+            "threshold_distance_from_178_182_mw": 4.603627331893932,
+            "threshold_178_182_witness": null
+          }
+        }
+      }
+    },
+    {
+      "power_mw": 120,
+      "paper_db": [
+        -9.054932073242764,
+        17.31246308328411
+      ],
+      "caption_x": 0.816496580927726,
+      "eps_center_x": 0.8162911611785095,
+      "models": {
+        "printed": {
+          "low_loss": {
+            "minimum": {
+              "outer_x": 0.7620243281126022,
+              "inner_x": 0.7620243430137634,
+              "witness": {
+                "x": 0.7620243430137634,
+                "loss": 0.0030233802409743438
+              },
+              "boxes": 427,
+              "converged": true,
+              "proven_empty": false,
+              "bracket_width": 1.4901161193847656e-08
+            },
+            "maximum": {
+              "outer_x": 0.7760207653045654,
+              "inner_x": 0.7760207504034042,
+              "witness": {
+                "x": 0.7760207504034042,
+                "loss": 0.004809375907744551
+              },
+              "boxes": 367,
+              "converged": true,
+              "proven_empty": false,
+              "bracket_width": 1.4901161193847656e-08
+            },
+            "converged": true,
+            "x_outer_hull": [
+              0.7620243281126022,
+              0.7760207653045654
+            ],
+            "x_inner_extrema": [
+              0.7620243430137634,
+              0.7760207504034042
+            ],
+            "gain_outer_hull": [
+              17.657730196869,
+              19.933542536060234
+            ],
+            "threshold_outer_hull_mw": [
+              199.26662304480863,
+              206.6538842548386
+            ],
+            "intersects_178_182_outer": false,
+            "threshold_minus_180_mw": [
+              19.266623044808625,
+              26.6538842548386
+            ],
+            "threshold_distance_from_178_182_mw": 17.266623044808625,
+            "threshold_178_182_witness": null
+          },
+          "broad_loss": {
+            "minimum": {
+              "outer_x": 0.7620243281126022,
+              "inner_x": 0.7620243430137634,
+              "witness": {
+                "x": 0.7620243430137634,
+                "loss": 0.0030233802409743438
+              },
+              "boxes": 117,
+              "converged": true,
+              "proven_empty": false,
+              "bracket_width": 1.4901161193847656e-08
+            },
+            "maximum": {
+              "outer_x": 0.7760207653045654,
+              "inner_x": 0.7760207504034042,
+              "witness": {
+                "x": 0.7760207504034042,
+                "loss": 0.004809375907744551
+              },
+              "boxes": 113,
+              "converged": true,
+              "proven_empty": false,
+              "bracket_width": 1.4901161193847656e-08
+            },
+            "converged": true,
+            "x_outer_hull": [
+              0.7620243281126022,
+              0.7760207653045654
+            ],
+            "x_inner_extrema": [
+              0.7620243430137634,
+              0.7760207504034042
+            ],
+            "gain_outer_hull": [
+              17.657730196869,
+              19.933542536060234
+            ],
+            "threshold_outer_hull_mw": [
+              199.26662304480863,
+              206.6538842548386
+            ],
+            "intersects_178_182_outer": false,
+            "threshold_minus_180_mw": [
+              19.266623044808625,
+              26.6538842548386
+            ],
+            "threshold_distance_from_178_182_mw": 17.266623044808625,
+            "threshold_178_182_witness": null
+          }
+        },
+        "angular": {
+          "low_loss": {
+            "minimum": {
+              "outer_x": 0.8162702172994614,
+              "inner_x": 0.8162702322006226,
+              "witness": {
+                "x": 0.8162702322006226,
+                "loss": 0.0030233972943114473
+              },
+              "boxes": 1520,
+              "converged": true,
+              "proven_empty": false,
+              "bracket_width": 1.4901161193847656e-08
+            },
+            "maximum": {
+              "outer_x": 0.8334956914186478,
+              "inner_x": 0.8334956765174866,
+              "witness": {
+                "x": 0.8334956765174866,
+                "loss": 0.004808971620864688
+              },
+              "boxes": 13516,
+              "converged": true,
+              "proven_empty": false,
+              "bracket_width": 1.4901161193847656e-08
+            },
+            "converged": true,
+            "x_outer_hull": [
+              0.8162702172994614,
+              0.8334956914186478
+            ],
+            "x_inner_extrema": [
+              0.8162702322006226,
+              0.8334956765174866
+            ],
+            "gain_outer_hull": [
+              29.62380751906275,
+              36.0702413143914
+            ],
+            "threshold_outer_hull_mw": [
+              172.73268652749283,
+              180.09984708954948
+            ],
+            "intersects_178_182_outer": true,
+            "threshold_minus_180_mw": [
+              -7.267313472507169,
+              0.09984708954948474
+            ],
+            "threshold_distance_from_178_182_mw": 0,
+            "threshold_178_182_witness": {
+              "threshold_mw": 179.04992354477474,
+              "x": 0.8186599659520444,
+              "loss_intervals": [
+                [
+                  0.0029809727296871147,
+                  0.005140235257609205
+                ]
+              ]
+            }
+          },
+          "broad_loss": {
+            "minimum": {
+              "outer_x": 0.8162702172994614,
+              "inner_x": 0.8162702322006226,
+              "witness": {
+                "x": 0.8162702322006226,
+                "loss": 0.0030233972943114473
+              },
+              "boxes": 650,
+              "converged": true,
+              "proven_empty": false,
+              "bracket_width": 1.4901161193847656e-08
+            },
+            "maximum": {
+              "outer_x": 0.8334956951439381,
+              "inner_x": 0.8334956765174866,
+              "witness": {
+                "x": 0.8334956765174866,
+                "loss": 0.004808971620864605
+              },
+              "boxes": 4433,
+              "converged": true,
+              "proven_empty": false,
+              "bracket_width": 1.862645149230957e-08
+            },
+            "converged": true,
+            "x_outer_hull": [
+              0.8162702172994614,
+              0.8334956951439381
+            ],
+            "x_inner_extrema": [
+              0.8162702322006226,
+              0.8334956765174866
+            ],
+            "gain_outer_hull": [
+              29.62380751906275,
+              36.07024292842921
+            ],
+            "threshold_outer_hull_mw": [
+              172.7326849834431,
+              180.09984708954948
+            ],
+            "intersects_178_182_outer": true,
+            "threshold_minus_180_mw": [
+              -7.267315016556893,
+              0.09984708954948474
+            ],
+            "threshold_distance_from_178_182_mw": 0,
+            "threshold_178_182_witness": {
+              "threshold_mw": 179.04992354477474,
+              "x": 0.8186599659520444,
+              "loss_intervals": [
+                [
+                  0.0029809727296871147,
+                  0.005140235257609205
+                ]
+              ]
+            }
+          }
+        }
+      }
+    },
+    {
+      "power_mw": 130,
+      "paper_db": [
+        -8.71470761961016,
+        17.898405197873597
+      ],
+      "caption_x": 0.8498365855987975,
+      "eps_center_x": 0.8496533795493935,
+      "models": {
+        "printed": {
+          "low_loss": {
+            "minimum": {
+              "outer_x": 0.7766953110694885,
+              "inner_x": 0.7766953259706497,
+              "witness": {
+                "x": 0.7766953259706497,
+                "loss": 0.003962639658587591
+              },
+              "boxes": 420,
+              "converged": true,
+              "proven_empty": false,
+              "bracket_width": 1.4901161193847656e-08
+            },
+            "maximum": {
+              "outer_x": 0.7899844497442245,
+              "inner_x": 0.7899844348430634,
+              "witness": {
+                "x": 0.7899844348430634,
+                "loss": 0.0058122910466046895
+              },
+              "boxes": 431,
+              "converged": true,
+              "proven_empty": false,
+              "bracket_width": 1.4901161193847656e-08
+            },
+            "converged": true,
+            "x_outer_hull": [
+              0.7766953110694885,
+              0.7899844497442245
+            ],
+            "x_inner_extrema": [
+              0.7766953259706497,
+              0.7899844348430634
+            ],
+            "gain_outer_hull": [
+              20.05415258987397,
+              22.67237911052188
+            ],
+            "threshold_outer_hull_mw": [
+              208.3081524704527,
+              215.49737566608889
+            ],
+            "intersects_178_182_outer": false,
+            "threshold_minus_180_mw": [
+              28.30815247045271,
+              35.497375666088885
+            ],
+            "threshold_distance_from_178_182_mw": 26.30815247045271,
+            "threshold_178_182_witness": null
+          },
+          "broad_loss": {
+            "minimum": {
+              "outer_x": 0.7766953110694885,
+              "inner_x": 0.7766953259706497,
+              "witness": {
+                "x": 0.7766953259706497,
+                "loss": 0.003962639658587591
+              },
+              "boxes": 125,
+              "converged": true,
+              "proven_empty": false,
+              "bracket_width": 1.4901161193847656e-08
+            },
+            "maximum": {
+              "outer_x": 0.7899844497442245,
+              "inner_x": 0.7899844348430634,
+              "witness": {
+                "x": 0.7899844348430634,
+                "loss": 0.0058122910466046895
+              },
+              "boxes": 119,
+              "converged": true,
+              "proven_empty": false,
+              "bracket_width": 1.4901161193847656e-08
+            },
+            "converged": true,
+            "x_outer_hull": [
+              0.7766953110694885,
+              0.7899844497442245
+            ],
+            "x_inner_extrema": [
+              0.7766953259706497,
+              0.7899844348430634
+            ],
+            "gain_outer_hull": [
+              20.05415258987397,
+              22.67237911052188
+            ],
+            "threshold_outer_hull_mw": [
+              208.3081524704527,
+              215.49737566608889
+            ],
+            "intersects_178_182_outer": false,
+            "threshold_minus_180_mw": [
+              28.30815247045271,
+              35.497375666088885
+            ],
+            "threshold_distance_from_178_182_mw": 26.30815247045271,
+            "threshold_178_182_witness": null
+          }
+        },
+        "angular": {
+          "low_loss": {
+            "minimum": {
+              "outer_x": 0.8353154957294464,
+              "inner_x": 0.8353155106306076,
+              "witness": {
+                "x": 0.8353155106306076,
+                "loss": 0.0042656465865868465
+              },
+              "boxes": 212057,
+              "converged": true,
+              "proven_empty": false,
+              "bracket_width": 1.4901161193847656e-08
+            },
+            "maximum": {
+              "outer_x": 0.8525087833404541,
+              "inner_x": 0.8525087684392929,
+              "witness": {
+                "x": 0.8525087684392929,
+                "loss": 0.0034788008711899854
+              },
+              "boxes": 1485,
+              "converged": true,
+              "proven_empty": false,
+              "bracket_width": 1.4901161193847656e-08
+            },
+            "converged": true,
+            "x_outer_hull": [
+              0.8353154957294464,
+              0.8525087833404541
+            ],
+            "x_inner_extrema": [
+              0.8353155106306076,
+              0.8525087684392929
+            ],
+            "gain_outer_hull": [
+              36.87181586835302,
+              45.96927810539562
+            ],
+            "threshold_outer_hull_mw": [
+              178.87334474433268,
+              186.3126214035897
+            ],
+            "intersects_178_182_outer": true,
+            "threshold_minus_180_mw": [
+              -1.1266552556673162,
+              6.312621403589702
+            ],
+            "threshold_distance_from_178_182_mw": 0,
+            "threshold_178_182_witness": {
+              "threshold_mw": 180.43667237216636,
+              "x": 0.8488076236127727,
+              "loss_intervals": [
+                [
+                  0.0035916228470037614,
+                  0.005924560630838238
+                ]
+              ]
+            }
+          },
+          "broad_loss": {
+            "minimum": {
+              "outer_x": 0.8353154957294464,
+              "inner_x": 0.8353155106306076,
+              "witness": {
+                "x": 0.8353155106306076,
+                "loss": 0.004265646586585736
+              },
+              "boxes": 136794,
+              "converged": true,
+              "proven_empty": false,
+              "bracket_width": 1.4901161193847656e-08
+            },
+            "maximum": {
+              "outer_x": 0.8525087833404541,
+              "inner_x": 0.8525087684392929,
+              "witness": {
+                "x": 0.8525087684392929,
+                "loss": 0.0034788008711899854
+              },
+              "boxes": 713,
+              "converged": true,
+              "proven_empty": false,
+              "bracket_width": 1.4901161193847656e-08
+            },
+            "converged": true,
+            "x_outer_hull": [
+              0.8353154957294464,
+              0.8525087833404541
+            ],
+            "x_inner_extrema": [
+              0.8353155106306076,
+              0.8525087684392929
+            ],
+            "gain_outer_hull": [
+              36.87181586835302,
+              45.96927810539562
+            ],
+            "threshold_outer_hull_mw": [
+              178.87334474433268,
+              186.3126214035897
+            ],
+            "intersects_178_182_outer": true,
+            "threshold_minus_180_mw": [
+              -1.1266552556673162,
+              6.312621403589702
+            ],
+            "threshold_distance_from_178_182_mw": 0,
+            "threshold_178_182_witness": {
+              "threshold_mw": 180.43667237216636,
+              "x": 0.8488076236127727,
+              "loss_intervals": [
+                [
+                  0.0035916228470037614,
+                  0.005924560630838238
+                ]
+              ]
+            }
+          }
+        }
+      }
+    },
+    {
+      "power_mw": 150,
+      "paper_db": [
+        -8.166568222090962,
+        19.807442409923212
+      ],
+      "caption_x": 0.9128709291752769,
+      "eps_center_x": 0.9129116117850953,
+      "models": {
+        "printed": {
+          "low_loss": {
+            "minimum": {
+              "outer_x": 0.817345067858696,
+              "inner_x": 0.8173450827598572,
+              "witness": {
+                "x": 0.8173450827598572,
+                "loss": 0.004011581261603475
+              },
+              "boxes": 381,
+              "converged": true,
+              "proven_empty": false,
+              "bracket_width": 1.4901161193847656e-08
+            },
+            "maximum": {
+              "outer_x": 0.8283910304307938,
+              "inner_x": 0.8283910155296326,
+              "witness": {
+                "x": 0.8283910155296326,
+                "loss": 0.005664789279523019
+              },
+              "boxes": 426,
+              "converged": true,
+              "proven_empty": false,
+              "bracket_width": 1.4901161193847656e-08
+            },
+            "converged": true,
+            "x_outer_hull": [
+              0.817345067858696,
+              0.8283910304307938
+            ],
+            "x_inner_extrema": [
+              0.8173450827598572,
+              0.8283910155296326
+            ],
+            "gain_outer_hull": [
+              29.973481649512493,
+              33.95627427320259
+            ],
+            "threshold_outer_hull_mw": [
+              218.58506413126162,
+              224.53309691280666
+            ],
+            "intersects_178_182_outer": false,
+            "threshold_minus_180_mw": [
+              38.58506413126162,
+              44.533096912806656
+            ],
+            "threshold_distance_from_178_182_mw": 36.58506413126162,
+            "threshold_178_182_witness": null
+          },
+          "broad_loss": {
+            "minimum": {
+              "outer_x": 0.817345067858696,
+              "inner_x": 0.8173450827598572,
+              "witness": {
+                "x": 0.8173450827598572,
+                "loss": 0.004011581261603475
+              },
+              "boxes": 105,
+              "converged": true,
+              "proven_empty": false,
+              "bracket_width": 1.4901161193847656e-08
+            },
+            "maximum": {
+              "outer_x": 0.8283910341560841,
+              "inner_x": 0.8283910155296326,
+              "witness": {
+                "x": 0.8283910155296326,
+                "loss": 0.005664789279523019
+              },
+              "boxes": 106,
+              "converged": true,
+              "proven_empty": false,
+              "bracket_width": 1.862645149230957e-08
+            },
+            "converged": true,
+            "x_outer_hull": [
+              0.817345067858696,
+              0.8283910341560841
+            ],
+            "x_inner_extrema": [
+              0.8173450827598572,
+              0.8283910155296326
+            ],
+            "gain_outer_hull": [
+              29.973481649512493,
+              33.95627574744934
+            ],
+            "threshold_outer_hull_mw": [
+              218.5850621652992,
+              224.53309691280666
+            ],
+            "intersects_178_182_outer": false,
+            "threshold_minus_180_mw": [
+              38.585062165299206,
+              44.533096912806656
+            ],
+            "threshold_distance_from_178_182_mw": 36.585062165299206,
+            "threshold_178_182_witness": null
+          }
+        },
+        "angular": {
+          "low_loss": {
+            "minimum": {
+              "outer_x": 0.8975212126970291,
+              "inner_x": 0.8975212275981903,
+              "witness": {
+                "x": 0.8975212275981903,
+                "loss": 0.006666774298880351
+              },
+              "boxes": 507,
+              "converged": true,
+              "proven_empty": false,
+              "bracket_width": 1.4901161193847656e-08
+            },
+            "maximum": {
+              "outer_x": 0.919485405087471,
+              "inner_x": 0.9194853901863098,
+              "witness": {
+                "x": 0.9194853901863098,
+                "loss": 0.0030557607483975013
+              },
+              "boxes": 406,
+              "converged": true,
+              "proven_empty": false,
+              "bracket_width": 1.4901161193847656e-08
+            },
+            "converged": true,
+            "x_outer_hull": [
+              0.8975212126970291,
+              0.919485405087471
+            ],
+            "x_inner_extrema": [
+              0.8975212275981903,
+              0.9194853901863098
+            ],
+            "gain_outer_hull": [
+              95.22084804833005,
+              154.25909371803945
+            ],
+            "threshold_outer_hull_mw": [
+              177.41959307969321,
+              186.20949205082835
+            ],
+            "intersects_178_182_outer": true,
+            "threshold_minus_180_mw": [
+              -2.5804069203067854,
+              6.209492050828345
+            ],
+            "threshold_distance_from_178_182_mw": 0,
+            "threshold_178_182_witness": {
+              "threshold_mw": 180.0,
+              "x": 0.9128709291752769,
+              "loss_intervals": [
+                [
+                  0.003363753607573794,
+                  0.005893994333978192
+                ]
+              ]
+            }
+          },
+          "broad_loss": {
+            "minimum": {
+              "outer_x": 0.8975212089717388,
+              "inner_x": 0.8975212275981903,
+              "witness": {
+                "x": 0.8975212275981903,
+                "loss": 0.006666774298880351
+              },
+              "boxes": 341,
+              "converged": true,
+              "proven_empty": false,
+              "bracket_width": 1.862645149230957e-08
+            },
+            "maximum": {
+              "outer_x": 0.9194854088127613,
+              "inner_x": 0.9194853901863098,
+              "witness": {
+                "x": 0.9194853901863098,
+                "loss": 0.0030557607483975013
+              },
+              "boxes": 365,
+              "converged": true,
+              "proven_empty": false,
+              "bracket_width": 1.862645149230957e-08
+            },
+            "converged": true,
+            "x_outer_hull": [
+              0.8975212089717388,
+              0.9194854088127613
+            ],
+            "x_inner_extrema": [
+              0.8975212275981903,
+              0.9194853901863098
+            ],
+            "gain_outer_hull": [
+              95.22084112542842,
+              154.25910799271713
+            ],
+            "threshold_outer_hull_mw": [
+              177.41959164206412,
+              186.20949359660668
+            ],
+            "intersects_178_182_outer": true,
+            "threshold_minus_180_mw": [
+              -2.5804083579358803,
+              6.209493596606677
+            ],
+            "threshold_distance_from_178_182_mw": 0,
+            "threshold_178_182_witness": {
+              "threshold_mw": 180.0,
+              "x": 0.9128709291752769,
+              "loss_intervals": [
+                [
+                  0.003363753607573794,
+                  0.005893994333978192
+                ]
+              ]
+            }
+          }
+        }
+      }
+    }
+  ],
+  "common_threshold": {
+    "printed": {
+      "low_loss": {
+        "outer_intersection_mw": [],
+        "all_converged": true,
+        "empty_proved_by_outer_hulls": true,
+        "lower_limiting_power_mw": 150,
+        "upper_limiting_power_mw": 65
+      },
+      "broad_loss": {
+        "outer_intersection_mw": [],
+        "all_converged": true,
+        "empty_proved_by_outer_hulls": true,
+        "lower_limiting_power_mw": 150,
+        "upper_limiting_power_mw": 65
+      }
+    },
+    "angular": {
+      "low_loss": {
+        "outer_intersection_mw": [],
+        "all_converged": true,
+        "empty_proved_by_outer_hulls": true,
+        "lower_limiting_power_mw": 130,
+        "upper_limiting_power_mw": 65
+      },
+      "broad_loss": {
+        "outer_intersection_mw": [],
+        "all_converged": true,
+        "empty_proved_by_outer_hulls": true,
+        "lower_limiting_power_mw": 130,
+        "upper_limiting_power_mw": 65
+      }
+    }
+  },
+  "measured_100mw": {
+    "printed": {
+      "fixed_loss": 0.0038,
+      "x_intervals": [
+        [
+          0.718012820160288,
+          0.7325915762872022
+        ]
+      ],
+      "gain_intervals": [
+        [
+          12.575963599960344,
+          13.984593019817398
+        ]
+      ],
+      "threshold_mw_intervals": [
+        [
+          186.32715754164914,
+          193.97046310230547
+        ]
+      ],
+      "threshold_180_pm2_sufficient": false,
+      "gain_18_7_included": false
+    },
+    "angular": {
+      "fixed_loss": 0.0038,
+      "x_intervals": [
+        [
+          0.7600351376071908,
+          0.7778701077807642
+        ]
+      ],
+      "gain_intervals": [
+        [
+          17.366195793586353,
+          20.266837635995582
+        ]
+      ],
+      "threshold_mw_intervals": [
+        [
+          165.2668824555262,
+          173.1141861192735
+        ]
+      ],
+      "threshold_180_pm2_sufficient": false,
+      "gain_18_7_included": true
+    }
+  },
+  "measured_equivalent_threshold_mw": 169.21085172271336,
+  "range_meaning": "Outer hulls and feasible endpoint brackets; hull interiors are not asserted feasible."
+}

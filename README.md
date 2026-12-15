@@ -14,7 +14,7 @@
 
 五个方向共登记 [64 篇论文](research/quantum-paper-lab/PAPERS.md)，**31 篇有仿真复现成果，其中 4 篇整篇达标、27 篇部分复现**。整篇达标要求模型、方法、基线、训练预算和结果选取规则与原文一致。部分复现按论文去重，下表的 26 篇加上单列的 [Sivak 等的图 5c](#图-5c-的规模效应)，每篇只算一次。公开实验数据的离线重算另列。
 
-按运行进度统计，58 篇已有运行记录，包含整篇达标的 4 篇、运行了参考实现的 33 篇、跑通部分作者工程的 16 篇和跑通配套基线的 5 篇。其余 4 篇还缺实现条件，2 篇是背景或综述。可查阅 [323 条运行记录](research/quantum-paper-lab/catalog/runs.json)、[复算示例](research/quantum-paper-lab/docs/REPRODUCTION_DIAGNOSIS.md)和[外部依赖说明](SYNC_SCOPE.md)。
+按运行进度统计，58 篇已有运行记录，包含整篇达标的 4 篇、运行了参考实现的 33 篇、跑通部分作者工程的 16 篇和跑通配套基线的 5 篇。其余 4 篇还缺实现条件，2 篇是背景或综述。可查阅 [328 条运行记录](research/quantum-paper-lab/catalog/runs.json)、[复算示例](research/quantum-paper-lab/docs/REPRODUCTION_DIAGNOSIS.md)和[外部依赖说明](SYNC_SCOPE.md)。
 
 ### 整篇仿真达标
 
@@ -74,6 +74,18 @@
 - **[144 比特 gross 码](research/quantum-paper-lab/directions/qec/LAHIRI_GROSS_COMPARISON.md)** 按附录给出的物理态制备，电路深度为 15，共 828 个双比特门。一至六阶均未出现未报警且超过纠错容限的故障。作者的逻辑位编号仍待确认。
 
 </details>
+
+### 成像阈值、压缩光谱和三项量子态仿真
+
+[从作者工程、作图坐标和原文条件定位差距](research/quantum-paper-lab/docs/REPRODUCTION_DIAGNOSIS.md#先判断一项改动最多能解释多少偏差)
+
+| 论文与报告 | 与原文对照 | 仍缺的条件 |
+| --- | --- | --- |
+| [Winklmann 等图 10 和图 11](research/quantum-paper-lab/directions/imaging-readout/DETECTION_THRESHOLD_COMPARISON.md) | 图 11 的 72 组误报与漏报仅 16 组存在共同可行阈值。图 10 的 12 张留存测试图上，窗口扩大后光电子率从 2731 变为 2898，原文约 2881。 | 大窗口只试了每档一帧。穷举阈值的结果只用于判断可行性。 |
+| [Takeno 等图 3 的增益](research/quantum-paper-lab/directions/control/TAKENO_GAIN_COMPARISON.md) | 角频率下，65 和 130 mW 两档反推的阈值范围至少相隔 12.4455 mW。100 mW 实测增益 18.7 落在允许范围内。 | 没有共同阈值，反推区间不能替代各档实际增益。 |
+| [DiVincenzo 等猫码图 8](research/quantum-paper-lab/directions/qec/CAT_FLATTEN_COMPARISON.md) | 423 个实线点全部吻合。取整折线有 17 个虚线点超差，按实测统一节距断线后仅 478/836 个虚线点吻合。 | 仅改变这组折线的断线方式无法全过。作者作图规则仍未知。 |
+| [Lougovski 等图 12 的混态](research/quantum-paper-lab/directions/control/W_DIRECTION_COMPARISON.md) | 九点都有可行上界。前三点下界提高了 0.007821、0.005973 和 0.001621。 | 输出端损耗假设下，九个最小值的范围仍无法确定是否符合原图容差。 |
+| [Cirac 等图 3 的接收态](research/quantum-paper-lab/directions/control/CIRAC_CHANNEL_COMPARISON.md) | 等权输入和 Haar 平均各通过 1/150 点。相同输入分布下最大绝对误差至少约 0.04413，原容差 0.00201。 | 假设全部丢失分支进入接收原子编码基态，自发辐射去向仍不明确。 |
 
 ### 纠缠提纯、魔态蒸馏、阵列调度和干涉仪的进一步对照
 

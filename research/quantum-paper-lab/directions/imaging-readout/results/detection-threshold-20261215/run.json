@@ -1,0 +1,68 @@
+{
+  "experiment": {
+    "id": "imaging-readout-detection-threshold",
+    "direction": "imaging-readout",
+    "script": "scripts/detection_threshold.py"
+  },
+  "status": "passed",
+  "result_kind": "diagnostic",
+  "status_scope": "execution",
+  "exit_code": 0,
+  "paper_reproduced": false,
+  "scope": "在同一批模拟图上测量阈值和点扩散函数窗口的影响。",
+  "command": [
+    "python3.11",
+    "-B",
+    "scripts/detection_threshold.py",
+    "--output",
+    "replay/detection-threshold/metrics.json"
+  ],
+  "test_command": [
+    "python3.11",
+    "-B",
+    "-m",
+    "unittest",
+    "discover",
+    "-s",
+    "tests",
+    "-p",
+    "test_detection_threshold.py"
+  ],
+  "summary": "图 11 的 72 组误报与漏报仅 16 组存在共同可行阈值。图 10 的 12 张留存测试图上，窗口扩大后光电子率从 2731 变为 2898，原文约 2881。",
+  "limitations": "大窗口只试了每档一帧。穷举阈值的结果只用于判断可行性。",
+  "sha256": {
+    "results/author-detection-full-20261102/metrics.json": "6d585a4eef36f363d91f7e95c6d04b5700cead8e26244af0d3804631b48a141a",
+    "results/author-phase-detection-full-20261102/metrics.json": "bd12da1ebb1e0ae4345368e3295e4dce2c2f2504609f915d5bd4c7801b7d7cea",
+    "results/detection-fig11-20261215/reference.csv": "4a7012e1d9caf5419cc60e8efc44a5a9235c58588f44f138c22c263320fb551c",
+    "results/detection-threshold-20261215/comparison.csv": "1f20fba8a5ffb18b399733711bdaf6e207eab4aeed830b6ab9d86b65dad11fd6",
+    "results/detection-threshold-20261215/frames.npz": "f0b5b8cdd6414b8215bca3433b11d7174ae7a8c21a08aa556a233dbbad44f3ce",
+    "results/detection-threshold-20261215/metrics.json": "64d512dee78e4fd2e883fc95bbd7f90aab545ce32c4e8f60c8377f8459a81e71",
+    "results/detection-threshold-20261215/protocol.md": "b027273b0f2eaa8f2483fc09f0151566b805fe6753dfcc095cc30f070e2f4f69",
+    "results/detection-threshold-20261215/ranks.npz": "4bec44f5b9ef19ea441a4fd901b17a5794cd8a500d4b763540fce6b53013a37b",
+    "results/detection-threshold-20261215/window.csv": "395156a91a44eb55e08b2e71d77a827d38b4dcb441904c9bdbf513f1b6f4be36",
+    "results/detection-threshold-20261215/window.json": "94f259c9591f23be463bdb66424172cdd0a435bfc2b1c0f38c3103631855ddae",
+    "results/detection-variance-20261215/reference.csv": "d1b9e14b0fe645074cdb2622b8e3de65f0f00d1b232199697b89e064b3755657",
+    "scripts/author_detection.py": "02576fca75771a0b7e97892c8fe886994ec3e2626bfd3552096bc790e7c2cb61",
+    "scripts/detection_fig11.py": "f27e67feff1a7b9f69e73bd75ffd5511316e5eac133022f82ab8f47da13fbd78",
+    "scripts/detection_threshold.py": "7be030e1e40251a98c65c2d63b6ef7489307f530b04a2c2565926a17640efc9a",
+    "scripts/detection_variance.py": "583722b7ae668a9a6c7c4edc3c9433a4e60c7c31fcc8e847a5b8f7ee6b64cb66",
+    "scripts/detection_window.py": "892af5aa5f7ef7321b6098eaa592e45d21882d68697985de3d973556f945abc2",
+    "tests/test_detection_threshold.py": "2a51d03ab807505f50cfe8829c2abab47ffd11a73007c632fecb6e917e1cc0d7"
+  },
+  "environment": {
+    "python": "3.11",
+    "packages": {
+      "numpy": "1.26.4",
+      "scipy": "1.12.0"
+    }
+  },
+  "window_command": [
+    "python3.11",
+    "-B",
+    "scripts/detection_window.py",
+    "--output",
+    "replay/detection-threshold/window.json"
+  ],
+  "figure_source_sha256": "39abc67000f6d112c5fb316d865dbe782f2e89efc5de73102e20d7e23f3fbac9",
+  "script_sha256": "7be030e1e40251a98c65c2d63b6ef7489307f530b04a2c2565926a17640efc9a"
+}

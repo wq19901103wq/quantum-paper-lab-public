@@ -3394,6 +3394,56 @@
       "metrics_path": "directions/control/results/qnd-phase-20261215/metrics.json",
       "run_path": "directions/control/results/qnd-phase-20261215/run.json",
       "paper_reproduced": false
+    },
+    {
+      "id": "imaging-readout-detection-threshold",
+      "direction": "imaging-readout",
+      "title": "Winklmann 等图 10 和图 11",
+      "summary": "图 11 的 72 组误报与漏报仅 16 组存在共同可行阈值。图 10 的 12 张留存测试图上，窗口扩大后光电子率从 2731 变为 2898，原文约 2881。",
+      "limitations": "大窗口只试了每档一帧。穷举阈值的结果只用于判断可行性。",
+      "metrics_path": "directions/imaging-readout/results/detection-threshold-20261215/metrics.json",
+      "run_path": "directions/imaging-readout/results/detection-threshold-20261215/run.json",
+      "paper_reproduced": false
+    },
+    {
+      "id": "control-takeno-gain",
+      "direction": "control",
+      "title": "Takeno 等图 3 的增益",
+      "summary": "角频率下，65 和 130 mW 两档反推的阈值范围至少相隔 12.4455 mW。100 mW 实测增益 18.7 落在允许范围内。",
+      "limitations": "没有共同阈值，反推区间不能替代各档实际增益。",
+      "metrics_path": "directions/control/results/takeno-gain-20261215/metrics.json",
+      "run_path": "directions/control/results/takeno-gain-20261215/run.json",
+      "paper_reproduced": false
+    },
+    {
+      "id": "qec-cat-flatten",
+      "direction": "qec",
+      "title": "DiVincenzo 等猫码图 8",
+      "summary": "423 个实线点全部吻合。取整折线有 17 个虚线点超差，按实测统一节距断线后仅 478/836 个虚线点吻合。",
+      "limitations": "仅改变这组折线的断线方式无法全过。作者作图规则仍未知。",
+      "metrics_path": "directions/qec/results/cat-flatten-20261215/metrics.json",
+      "run_path": "directions/qec/results/cat-flatten-20261215/run.json",
+      "paper_reproduced": false
+    },
+    {
+      "id": "control-w-direction",
+      "direction": "control",
+      "title": "Lougovski 等图 12 的混态",
+      "summary": "九点都有可行上界。前三点下界提高了 0.007821、0.005973 和 0.001621。",
+      "limitations": "输出端损耗假设下，九个最小值的范围仍无法确定是否符合原图容差。",
+      "metrics_path": "directions/control/results/w-direction-20261215/metrics.json",
+      "run_path": "directions/control/results/w-direction-20261215/run.json",
+      "paper_reproduced": false
+    },
+    {
+      "id": "control-cirac-channel",
+      "direction": "control",
+      "title": "Cirac 等图 3 的接收态",
+      "summary": "等权输入和 Haar 平均各通过 1/150 点。相同输入分布下最大绝对误差至少约 0.04413，原容差 0.00201。",
+      "limitations": "假设全部丢失分支进入接收原子编码基态，自发辐射去向仍不明确。",
+      "metrics_path": "directions/control/results/cirac-channel-20261215/metrics.json",
+      "run_path": "directions/control/results/cirac-channel-20261215/run.json",
+      "paper_reproduced": false
     }
   ]
 }

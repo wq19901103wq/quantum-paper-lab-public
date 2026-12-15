@@ -1,6 +1,6 @@
 # 逐篇实现清单
 
-共 64 篇，323 项运行记录（含本地模拟与分析）；完整复现 4 篇。
+共 64 篇，328 项运行记录（含本地模拟与分析）；完整复现 4 篇。
 
 查跨方向的论文、方法和原文，可打开 [AI × 量子计算逐篇书目](docs/AI_QUANTUM_PAPERS.md)。本表按实现登记统计。
 
@@ -11,9 +11,9 @@
 | 方向 | 篇数 | 当前状态 |
 | --- | ---: | --- |
 | [原子重排](directions/rearrangement/PAPERS.md) | 10 | 54 项运行记录；完整复现 0 篇 |
-| [成像、光镊生成与读出](directions/imaging-readout/PAPERS.md) | 7 | 36 项运行记录；完整复现 0 篇 |
-| [实验控制与自动优化](directions/control/PAPERS.md) | 28 | 126 项运行记录；完整复现 1 篇 |
-| [纠错与神经解码](directions/qec/PAPERS.md) | 17 | 100 项运行记录；完整复现 3 篇 |
+| [成像、光镊生成与读出](directions/imaging-readout/PAPERS.md) | 7 | 37 项运行记录；完整复现 0 篇 |
+| [实验控制与自动优化](directions/control/PAPERS.md) | 28 | 129 项运行记录；完整复现 1 篇 |
+| [纠错与神经解码](directions/qec/PAPERS.md) | 17 | 101 项运行记录；完整复现 3 篇 |
 | [编译与调度](directions/compilation/PAPERS.md) | 2 | 7 项运行记录；完整复现 0 篇 |
 
 状态分布：
@@ -350,3 +350,8 @@
 - [Meier 等的图 7 和表 I](directions/qec/results/mek-switches-20261215/metrics.json)：精确递推符合 15 个成本和 13 个切换点的定标区间。表 I 中 AA、AAA、AAAA 的误差与图 7 的细坐标不相容。 限制：取决于定标误差假设。AAAA 的成本区间仍与表值相交，BAAA 的切换点在图外。
 - [Li 等的矩形阵列调度](directions/rearrangement/results/ppm-columns-20261215/metrics.json)：两种调度都完成 4,928 例。1,024 位点下，平均步数由 38.528 降至 33.499，正文为 35。 限制：改进的是本地调度。原文约简匹配和轨迹修正规则未完全恢复。
 - [Kimble 等图 4 的固定压缩角](directions/control/results/qnd-phase-20261215/metrics.json)：三种写法都只通过 14/101 点，最大相对偏差 27.477%。 限制：改用臂腔相位可通过 26 点，最大偏差增至 45.329%。15 项比较均未覆盖整条虚线。
+- [Winklmann 等图 10 和图 11](directions/imaging-readout/results/detection-threshold-20261215/metrics.json)：图 11 的 72 组误报与漏报仅 16 组存在共同可行阈值。图 10 的 12 张留存测试图上，窗口扩大后光电子率从 2731 变为 2898，原文约 2881。 限制：大窗口只试了每档一帧。穷举阈值的结果只用于判断可行性。
+- [Takeno 等图 3 的增益](directions/control/results/takeno-gain-20261215/metrics.json)：角频率下，65 和 130 mW 两档反推的阈值范围至少相隔 12.4455 mW。100 mW 实测增益 18.7 落在允许范围内。 限制：没有共同阈值，反推区间不能替代各档实际增益。
+- [DiVincenzo 等猫码图 8](directions/qec/results/cat-flatten-20261215/metrics.json)：423 个实线点全部吻合。取整折线有 17 个虚线点超差，按实测统一节距断线后仅 478/836 个虚线点吻合。 限制：仅改变这组折线的断线方式无法全过。作者作图规则仍未知。
+- [Lougovski 等图 12 的混态](directions/control/results/w-direction-20261215/metrics.json)：九点都有可行上界。前三点下界提高了 0.007821、0.005973 和 0.001621。 限制：输出端损耗假设下，九个最小值的范围仍无法确定是否符合原图容差。
+- [Cirac 等图 3 的接收态](directions/control/results/cirac-channel-20261215/metrics.json)：等权输入和 Haar 平均各通过 1/150 点。相同输入分布下最大绝对误差至少约 0.04413，原容差 0.00201。 限制：假设全部丢失分支进入接收原子编码基态，自发辐射去向仍不明确。

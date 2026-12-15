@@ -1,0 +1,48 @@
+{
+  "experiment": {
+    "id": "control-cirac-channel",
+    "direction": "control",
+    "script": "scripts/cirac_channel.py"
+  },
+  "status": "passed",
+  "result_kind": "diagnostic",
+  "status_scope": "execution",
+  "exit_code": 0,
+  "paper_reproduced": false,
+  "scope": "对接收端振幅阻尼通道做 Kraus 演化，求共同输入分布的误差下界。",
+  "command": [
+    "python3.11",
+    "-B",
+    "scripts/cirac_channel.py",
+    "--output",
+    "replay/cirac-channel/metrics.json"
+  ],
+  "test_command": [
+    "python3.11",
+    "-B",
+    "-m",
+    "unittest",
+    "discover",
+    "-s",
+    "tests",
+    "-p",
+    "test_cirac_channel.py"
+  ],
+  "summary": "等权输入和 Haar 平均各通过 1/150 点。相同输入分布下最大绝对误差至少约 0.04413，原容差 0.00201。",
+  "limitations": "假设全部丢失分支进入接收原子编码基态，自发辐射去向仍不明确。",
+  "sha256": {
+    "results/cirac-channel-20261215/comparison.csv": "8bc0ae390135c81d59521baeb35b6da67e553a1373936a09aa8c6619173c7c3d",
+    "results/cirac-channel-20261215/metrics.json": "97292a8c91d26a9ae35f9b14c426e011fadf56140a47871050b3e50e390db87f",
+    "results/cirac-channel-20261215/protocol.md": "d496b9ed485a0cde34f07c7df3701cb4612304f1a59daefbe88395aa6b50601c",
+    "results/cirac-loss-1997-20261214/comparison.csv": "9bc4ee09ecba4994e1f36a2a52b9e931bffd57eeaab96001d61a6acbb0392fe6",
+    "results/cirac-loss-1997-20261214/paper.json": "58d863486eff263079a0bad2141b4b0ff7ab035a4ecedc580248e112384122e8",
+    "scripts/cirac_channel.py": "bbb0b085ed92724bbeb13381f9172f25d861a76f6b28f6995dc3252d887dce2b",
+    "scripts/cirac_inputs.py": "b83938f7d4e4ac34068892b6da0509d8fc4ea84cff521281e551771d41394b0f",
+    "tests/test_cirac_channel.py": "e2290628684f84c0ef9e02e6ad87f2412e8f52e7528b606bbeacc0e5b04d3e34"
+  },
+  "environment": {
+    "python": "3.11",
+    "packages": {}
+  },
+  "script_sha256": "bbb0b085ed92724bbeb13381f9172f25d861a76f6b28f6995dc3252d887dce2b"
+}

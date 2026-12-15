@@ -1,0 +1,50 @@
+{
+  "experiment": {
+    "id": "control-w-direction",
+    "direction": "control",
+    "script": "scripts/w_direction.py"
+  },
+  "status": "passed",
+  "result_kind": "diagnostic",
+  "status_scope": "execution",
+  "exit_code": 0,
+  "paper_reproduced": false,
+  "scope": "按方向合并两种完全可分混态约束，独立构造可行态。",
+  "command": [
+    "python3.11",
+    "-B",
+    "scripts/w_direction.py",
+    "--output",
+    "replay/w-direction/metrics.json"
+  ],
+  "test_command": [
+    "python3.11",
+    "-B",
+    "-m",
+    "unittest",
+    "discover",
+    "-s",
+    "tests",
+    "-p",
+    "test_w_direction.py"
+  ],
+  "summary": "九点都有可行上界。前三点下界提高了 0.007821、0.005973 和 0.001621。",
+  "limitations": "输出端损耗假设下，九个最小值的范围仍无法确定是否符合原图容差。",
+  "sha256": {
+    "results/w-direction-20261215/comparison.csv": "3eb0bceee3f609dc89ebf4f845cb06b68382fea038cd87e4704a2368d396f49f",
+    "results/w-direction-20261215/metrics.json": "6f80135fab2b879e1a0393be405d56e19608a162c677dd093a41d03d5ff25ac5",
+    "results/w-direction-20261215/protocol.md": "9087220f5747921294d411c30300c1dc354a4946bbaadb6bd540a5e17fa4c21f",
+    "results/w-output-20261215/comparison.csv": "797ea65dfc6aedd6ff18ebfa70014e0ac8c49c6b27930e5a49f8ff8e678570d2",
+    "scripts/w_direction.py": "627db0152afd79fc578e9af27ad1835fef6f49b7b6803c20f6b547e1f480f54d",
+    "scripts/w_loss_bounds.py": "5d040345012dc46f612816dda364f5c1a36f97da24fe7f1ba0c97773812efe31",
+    "scripts/w_mixture.py": "a1dba78c1b995d6c343f540db56805c66a4fcd42f1ad2334e9c4bff11dbcd0fc",
+    "scripts/w_orthogonal.py": "13be9ae21ac66e4daee9724d9796c408d120411e36459595a4f67f6af1184a92",
+    "scripts/w_output.py": "29a1fbfdac3626f75817adf796808302a7f65049eeb0dbc0b6ec80566d2b35b0",
+    "tests/test_w_direction.py": "7bc51651048cd4223dc14914fca75aaf0c2854c26c0112e6969187862e712ffb"
+  },
+  "environment": {
+    "python": "3.11",
+    "packages": {}
+  },
+  "script_sha256": "627db0152afd79fc578e9af27ad1835fef6f49b7b6803c20f6b547e1f480f54d"
+}

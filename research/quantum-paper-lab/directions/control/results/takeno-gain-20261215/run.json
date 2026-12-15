@@ -1,0 +1,46 @@
+{
+  "experiment": {
+    "id": "control-takeno-gain",
+    "direction": "control",
+    "script": "scripts/takeno_gain.py"
+  },
+  "status": "passed",
+  "result_kind": "diagnostic",
+  "status_scope": "execution",
+  "exit_code": 0,
+  "paper_reproduced": false,
+  "scope": "用两支光谱共同约束泵浦比和损耗。",
+  "command": [
+    "python3.11",
+    "-B",
+    "scripts/takeno_gain.py",
+    "--output",
+    "replay/takeno-gain/metrics.json"
+  ],
+  "test_command": [
+    "python3.11",
+    "-B",
+    "-m",
+    "unittest",
+    "discover",
+    "-s",
+    "tests",
+    "-p",
+    "test_takeno_gain.py"
+  ],
+  "summary": "角频率下，65 和 130 mW 两档反推的阈值范围至少相隔 12.4455 mW。100 mW 实测增益 18.7 落在允许范围内。",
+  "limitations": "没有共同阈值，反推区间不能替代各档实际增益。",
+  "sha256": {
+    "results/takeno-gain-20261215/comparison.csv": "4c54d2650b08d334ce68c0b25067c486f0342d41ccd12c89df9d43efa36eed5a",
+    "results/takeno-gain-20261215/metrics.json": "717c851b1565aeb9370cb647388e316d7abf8d90fee587c24a06e76224b51151",
+    "results/takeno-gain-20261215/protocol.md": "dd2b69b4f57ea505922311501f87cd8d7a05f4aa7b167f159d46e9ed44cf3e64",
+    "scripts/takeno_gain.py": "39faedd50187a42636d407ce3a1435ba5762e21e6f9d0d6bce385bd5646e474f",
+    "scripts/takeno_squares.py": "86983e91a5c4070a29eb2b580263a75c52aa3891233f71513cd3fafcc3b02cbe",
+    "tests/test_takeno_gain.py": "e52985c994ef3d43d43a340b898c936d6670cdd020be0e24676eafaf91bae496"
+  },
+  "environment": {
+    "python": "3.11",
+    "packages": {}
+  },
+  "script_sha256": "39faedd50187a42636d407ce3a1435ba5762e21e6f9d0d6bce385bd5646e474f"
+}

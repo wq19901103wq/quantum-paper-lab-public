@@ -1671,6 +1671,41 @@
       "environment": ".deps/bk98",
       "script": "scripts/qnd_phase.py",
       "scope": "仿真式 (52) 的三种等价写法，逐点区分输入角、读出角和臂腔相位。"
+    },
+    {
+      "id": "imaging-readout-detection-threshold",
+      "direction": "imaging-readout",
+      "environment": ".venv",
+      "script": "scripts/detection_threshold.py",
+      "scope": "在同一批模拟图上测量阈值和点扩散函数窗口的影响。"
+    },
+    {
+      "id": "control-takeno-gain",
+      "direction": "control",
+      "environment": ".deps/bk98",
+      "script": "scripts/takeno_gain.py",
+      "scope": "用两支光谱共同约束泵浦比和损耗。"
+    },
+    {
+      "id": "qec-cat-flatten",
+      "direction": "qec",
+      "environment": ".venv",
+      "script": "scripts/cat_flatten.py",
+      "scope": "用实线确定统一细分方式，按短划几何重新比较虚线端点。"
+    },
+    {
+      "id": "control-w-direction",
+      "direction": "control",
+      "environment": ".deps/bk98",
+      "script": "scripts/w_direction.py",
+      "scope": "按方向合并两种完全可分混态约束，独立构造可行态。"
+    },
+    {
+      "id": "control-cirac-channel",
+      "direction": "control",
+      "environment": ".deps/bk98",
+      "script": "scripts/cirac_channel.py",
+      "scope": "对接收端振幅阻尼通道做 Kraus 演化，求共同输入分布的误差下界。"
     }
   ]
 }
