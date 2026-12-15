@@ -1,0 +1,56 @@
+{
+  "experiment": {
+    "id": "rearrangement-atommovr-regions",
+    "direction": "rearrangement",
+    "script": "scripts/atommovr_regions.py"
+  },
+  "status": "passed",
+  "result_kind": "diagnostic",
+  "status_scope": "execution",
+  "exit_code": 0,
+  "paper_reproduced": false,
+  "scope": "用作者的目标排列核对 6,000 组初态，比较同一初态在不同规模下的重排结果。",
+  "command": [
+    "python3.11",
+    "-B",
+    "scripts/atommovr_regions.py",
+    "--output",
+    "replay/atommovr-regions/metrics.json"
+  ],
+  "test_command": [
+    "python3.11",
+    "-B",
+    "-m",
+    "unittest",
+    "discover",
+    "-s",
+    "tests",
+    "-p",
+    "test_atommovr_regions.py"
+  ],
+  "summary": "基线从失败变成功共 251 次，均伴随空位和最低外补数量增加。144 位点的成功率为 9.5%，作者为 6.3%。",
+  "limitations": "作者逐次初态未取得，不能从分组推断失败原因。",
+  "sha256": {
+    "results/atommovr-fig5c-20261210/arrays.npz": "d054206adb5bfc1af46f5af96553e8a06e3a4c821427126dcf0e9752e2764835",
+    "results/atommovr-fig5c-20261210/batches.zip": "72de46e3d84116688f0f3467e0f73c7b578c3823d69197e3248a14450fd8540c",
+    "results/atommovr-fig5c-20261210/initial-pool.npy": "7c1b3dcd2b4dee33d8a068cd1f11ae6594429c6ce3a9a5e4c4b5ec0bee3fe34e",
+    "results/atommovr-fig5c-20261210/metrics.json": "6f38c41b0f585da562c563f906d8cf9fd392f8e6b5ccca813fcb65a3632800f7",
+    "results/atommovr-fig5c-author-20261106/metrics.json": "b2b21cbf6b112e35558762279df6773010f9c0543ac419d81d98399c47443b6f",
+    "results/atommovr-pairs-20261215/endpoints.csv": "4b641c15e1a23fa2515fccb96e93bafd04d7e432b92e9a02105a59a5d77ad706",
+    "results/atommovr-regions-20261215/comparison.csv": "14a3b7dd581b5b0bee9065d011ea0783e26c73f1644df0b02de481c4f872d184",
+    "results/atommovr-regions-20261215/metrics.json": "48bb9832db434a657fa75e0547ed2a33be46cb7cc9689e237cc8ded247f83605",
+    "results/atommovr-regions-20261215/protocol.md": "cbe71bac3c34dc172616e462d5aa3830a646be6795a46c7fc2b41997f113b54d",
+    "scripts/atommovr_pairs.py": "d58d21d15410660b7f62eb88ea925c011b5ba10e2373f0173d7181141ec62d51",
+    "scripts/atommovr_regions.py": "f9167a440543b82e521391f6ca7162e90be90294fa5735f0cc2df6bd04ab9988",
+    "scripts/run_atommovr_fig5c.py": "bc5813053c665fa7e55b29bcd0b1476c09682dd89863440f065af24137c00339",
+    "tests/test_atommovr_regions.py": "074901006e465527d096131e5a6b2912b0040cd0502d3a8a1e1b9307954c2fbf"
+  },
+  "environment": {
+    "python": "3.11.15",
+    "packages": {}
+  },
+  "paper_id": "arxiv:2508.02670",
+  "source": "https://github.com/bernienlab/atommovr/blob/cca2553985bb9d81b19cae9b83074df4816502f9/atommovr/utils/AtomArray.py#L889-L903",
+  "author_source_sha256": "f70f20118d433762b99bc916b426a570af3ec5c2a225a565226d260280a991d6",
+  "script_sha256": "f9167a440543b82e521391f6ca7162e90be90294fa5735f0cc2df6bd04ab9988"
+}

@@ -14,7 +14,7 @@
 
 五个方向共登记 [64 篇论文](research/quantum-paper-lab/PAPERS.md)，**31 篇有仿真复现成果，其中 4 篇整篇达标、27 篇部分复现**。整篇达标要求模型、方法、基线、训练预算和结果选取规则与原文一致。部分复现按论文去重，下表的 26 篇加上单列的 [Sivak 等的图 5c](#图-5c-的规模效应)，每篇只算一次。公开实验数据的离线重算另列。
 
-按运行进度统计，58 篇已有运行记录，包含整篇达标的 4 篇、运行了参考实现的 33 篇、跑通部分作者工程的 16 篇和跑通配套基线的 5 篇。其余 4 篇还缺实现条件，2 篇是背景或综述。可查阅 [357 条运行记录](research/quantum-paper-lab/catalog/runs.json)、[复算示例](research/quantum-paper-lab/docs/REPRODUCTION_DIAGNOSIS.md)和[外部依赖说明](SYNC_SCOPE.md)。
+按运行进度统计，58 篇已有运行记录，包含整篇达标的 4 篇、运行了参考实现的 33 篇、跑通部分作者工程的 16 篇和跑通配套基线的 5 篇。其余 4 篇还缺实现条件，2 篇是背景或综述。可查阅 [364 条运行记录](research/quantum-paper-lab/catalog/runs.json)、[复算示例](research/quantum-paper-lab/docs/REPRODUCTION_DIAGNOSIS.md)和[外部依赖说明](SYNC_SCOPE.md)。
 
 ### 整篇仿真达标
 
@@ -74,6 +74,20 @@
 - **[144 比特 gross 码](research/quantum-paper-lab/directions/qec/LAHIRI_GROSS_COMPARISON.md)** 按附录给出的物理态制备，电路深度为 15，共 828 个双比特门。一至六阶均未出现未报警且超过纠错容限的故障。作者的逻辑位编号仍待确认。
 
 </details>
+
+### 七篇论文的新结果与差距
+
+[怎样找到补图、目标阵列与作者的状态标签](research/quantum-paper-lab/docs/RESEARCH_PRACTICE.md#网上找到的实现怎样判断能不能用) · [仿真中的发现与修正](research/quantum-paper-lab/docs/REPRODUCTION_DIAGNOSIS.md#如何区分原图差异与仿真假设)
+
+| 论文与报告 | 原文对照 | 尚未解决 |
+| --- | --- | --- |
+| [Lougovski 图 12 的完全可分混态](research/quantum-paper-lab/directions/control/W_TANGENT_COMPARISON.md) | 在输出端损耗模型中，R=0.2 的范围完全落入原图容差，R=0.6 至 0.9 的四点在范围外。 | 另四点未决，损耗位置仍待确认。 |
+| [Zen 表 I 的 Shor 码](research/quantum-paper-lab/directions/qec/ZEN_SHOR_COMPARISON.md) | 8 份带标签电路均支持第 IV 节的逻辑轴，门数和报警辅助位数均与表 I 相同。 | 其余 10 份没有状态标签，论文两处轴定义仍冲突。 |
+| [Colmenarez 图 5a 与补图 S4](research/quantum-paper-lab/directions/qec/COLMENAREZ_MIRROR_COMPARISON.md) | 正式补图与预印本标记中心最大相对差 0.0317%。添加额外 Z 翻转后，X 基旋转 UEA 由首批 64/64 通过降至 1/64。 | 两基不能用同一比例追加共轭轴翻转，作者作图电路未确认。 |
+| [AtomMovr 图 5c 的双物种供需](research/quantum-paper-lab/directions/rearrangement/ATOMMOVR_REGIONS_COMPARISON.md) | 基线从失败变成功共 251 次，均伴随空位和最低外补数量增加。144 位点的成功率为 9.5%，作者为 6.3%。 | 作者逐次初态未取得，不能从分组推断失败原因。 |
+| [Zhang 图 19 的共同参数](research/quantum-paper-lab/directions/control/ZHANG_COUPLED_COMPARISON.md) | 在原光学参数与读图容差下，60 mW 的方块和三角要求的有效效率相差至少 0.005310。 | 图 10 的输入误差和非单位增益未纳入。 |
+| [Lahiri 表 I 的逻辑位串](research/quantum-paper-lab/directions/qec/LAHIRI_INCIDENCE_COMPARISON.md) | 144 个物理置换给出 36 个不同读数，最近的仍差 3 位。 | 作者有序逻辑基未取得，结论不涵盖只保持行空间的变换。 |
+| [Yan 表 1 的目标阵列几何](research/quantum-paper-lab/directions/rearrangement/MMH_CENTER_COMPARISON.md) | 原布局全部 60 例与归档相同。半格平移及等宽展开都未能同时吻合论文的距离和步数。 | 作者目标坐标和初态分布不明，结果只覆盖 MMH 第一阶段。 |
 
 ### 作者电路与原图的逐项对照
 

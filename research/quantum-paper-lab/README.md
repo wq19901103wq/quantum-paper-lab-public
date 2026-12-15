@@ -18,6 +18,8 @@ Agent 先读[阅读与数据指南](docs/AGENT_GUIDE.md)，用[机器可读知�
 
 ## 当前内容
 
+[W 态图 12](directions/control/W_TANGENT_COMPARISON.md)的 9 个待定点中，1 点在原容差内，4 点与输出端损耗模型不相容，另 4 点未决。[Zen 表 I](directions/qec/ZEN_SHOR_COMPARISON.md)中的 8 份带标签电路均支持第 IV 节逻辑轴。[Colmenarez 补图 S4](directions/qec/COLMENAREZ_MIRROR_COMPARISON.md)已核对全部 487 个标记。[七篇论文对照](docs/REPRODUCTION_DIAGNOSIS.md#如何区分原图差异与仿真假设)
+
 [Zen 等图 9b](directions/qec/ZEN_GRID_COMPARISON.md)的 7 份二维网格电路中，有 2 份通过了全部 20 个点和低噪声倍率要求。[原图与复算](directions/qec/results/zen-grid-20261215/comparison.png)显示了它们与印刷门序的差异。另见[猫码图 8 的虚线端点](directions/qec/CAT_CAPS_COMPARISON.md)和[中性原子门的相位网格](directions/control/NEUTRAL_MOTION_GRID_COMPARISON.md)。
 
 [解码器的求解分支](directions/qec/CMDA_PEELING_COMPARISON.md)解释了为什么同一个参数名会跑出不同算法。[GHZ4 测量反馈](directions/control/GHZ_FEEDBACK_COMPARISON.md)在两万条评估轨迹上得到 56.11%，原文为 99.79%。[本批复现经验](docs/REPRODUCTION_DIAGNOSIS.md#怎样查出算法读图和初值的差异)列出逐篇对照。
@@ -32,7 +34,7 @@ Agent 先读[阅读与数据指南](docs/AGENT_GUIDE.md)，用[机器可读知�
 
 [五篇论文的新对照](docs/REPRODUCTION_DIAGNOSIS.md#先判断一项改动最多能解释多少偏差)包括成像窗口、压缩光谱、猫码、W 态和原子传态。成像算法的误报和漏报需要同一个阈值，72 组中有 56 组无法只靠阈值对齐。
 
-五个方向共登记 64 篇论文，357 项运行。按论文去重，31 篇有仿真复现成果，其中 4 篇整篇达标、27 篇部分复现。[Braunstein 等](directions/control/DOMAINS_COMPARISON.md)的图 1–5 说明，在原文的贝尔检验中，传态保真度高于 2/3 也可能不违反不等式。两篇研究魔态蒸馏。[Bravyi–Kitaev](directions/qec/BRAVYI_KITAEV_COMPARISON.md) 给出两套协议的输入错误率阈值，[Bravyi–Haah](directions/qec/BRAVYI_HAAH_COMPARISON.md) 比较 28 个精度目标下的平均成本。[Bennett 等的纠缠纯化](directions/qec/BBPSSW_DOMAIN_COMPARISON.md)按首次约定达标，图 1 的 114 个顶点和 101 个公式采样点均吻合。[Deutsch 等](directions/qec/DEJMPS_BREEDING_COMPARISON.md)两幅图达标，正文约千倍的比较条件仍不明确，保留为部分复现。
+五个方向共登记 64 篇论文，364 项运行。按论文去重，31 篇有仿真复现成果，其中 4 篇整篇达标、27 篇部分复现。[Braunstein 等](directions/control/DOMAINS_COMPARISON.md)的图 1–5 说明，在原文的贝尔检验中，传态保真度高于 2/3 也可能不违反不等式。两篇研究魔态蒸馏。[Bravyi–Kitaev](directions/qec/BRAVYI_KITAEV_COMPARISON.md) 给出两套协议的输入错误率阈值，[Bravyi–Haah](directions/qec/BRAVYI_HAAH_COMPARISON.md) 比较 28 个精度目标下的平均成本。[Bennett 等的纠缠纯化](directions/qec/BBPSSW_DOMAIN_COMPARISON.md)按首次约定达标，图 1 的 114 个顶点和 101 个公式采样点均吻合。[Deutsch 等](directions/qec/DEJMPS_BREEDING_COMPARISON.md)两幅图达标，正文约千倍的比较条件仍不明确，保留为部分复现。
 
 [AtomFlow 图 8](directions/rearrangement/ATOMFLOW_TIMELINE_COMPARISON.md)按作者保存的 22 次搬运轨迹重算快慢两套执行时间。两种速度的 88 个起止边界均与原图相差不到 1 像素。[怎么找到这份输入](docs/RESEARCH_PRACTICE.md#网上找到的实现怎样判断能不能用)
 

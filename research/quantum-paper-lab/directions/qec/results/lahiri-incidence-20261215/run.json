@@ -1,0 +1,49 @@
+{
+  "experiment": {
+    "id": "qec-lahiri-incidence",
+    "direction": "qec",
+    "script": "scripts/lahiri_incidence.py"
+  },
+  "status": "passed",
+  "result_kind": "diagnostic",
+  "status_scope": "execution",
+  "exit_code": 0,
+  "paper_reproduced": false,
+  "scope": "穷尽分别保持 X、Z 校验行集合的物理位排列，核对固定逻辑基下的目标串。",
+  "command": [
+    "python3.11",
+    "-B",
+    "scripts/lahiri_incidence.py",
+    "--output",
+    "replay/lahiri-incidence/metrics.json"
+  ],
+  "test_command": [
+    "python3.11",
+    "-B",
+    "-m",
+    "unittest",
+    "discover",
+    "-s",
+    "tests",
+    "-p",
+    "test_lahiri_incidence.py"
+  ],
+  "summary": "144 个物理置换给出 36 个不同读数，最近的仍差 3 位。",
+  "limitations": "作者有序逻辑基未取得，结论不涵盖只保持行空间的变换。",
+  "sha256": {
+    "results/lahiri-incidence-20261215/comparison.csv": "7664da01ed6e7f55c603f7243e025d6b3a084b6845274ef6c93e0b56374f9d53",
+    "results/lahiri-incidence-20261215/metrics.json": "a7ad1b1ef402d44a86db4af9c4437638ab0ea29af4c20da756f447cda5f21400",
+    "results/lahiri-incidence-20261215/protocol.md": "d9617050a57b602c526b659cba150037390874b4dc1f95a785076f21c595984e",
+    "scripts/lahiri_automorphisms.py": "fea7b85e797401813b0ae637f96312f60a0dc86aaabd56eaf52650b307ead79d",
+    "scripts/lahiri_gross.py": "f96e7ecc55d7ff8572261b273378fb8ce1b3321bc1f4cb5c57a709cbf8c4d045",
+    "scripts/lahiri_gross_basis.py": "ec559489e629277a51b793fe9b53151d71e76203cff4e36769979f51933e2e0e",
+    "scripts/lahiri_incidence.py": "1a033132fa9c92baed589e2ed0367bea159a0575ba36166a5a277d759f43ba03",
+    "tests/test_lahiri_incidence.py": "a34879bf76831d75176c222f91fc928ad05036592e10c936892e5d25a6c33b2d"
+  },
+  "environment": {
+    "python": "3.11.15",
+    "packages": {}
+  },
+  "paper_id": "arxiv:2611.18504",
+  "script_sha256": "1a033132fa9c92baed589e2ed0367bea159a0575ba36166a5a277d759f43ba03"
+}

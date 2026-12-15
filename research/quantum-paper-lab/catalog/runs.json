@@ -3734,6 +3734,76 @@
       "metrics_path": "directions/control/results/neutral-motion-grid-20261215/metrics.json",
       "run_path": "directions/control/results/neutral-motion-grid-20261215/run.json",
       "paper_reproduced": false
+    },
+    {
+      "id": "control-w-tangent",
+      "direction": "control",
+      "title": "Lougovski 图 12 的完全可分混态",
+      "summary": "在输出端损耗模型中，R=0.2 的范围完全落入原图容差，R=0.6 至 0.9 的四点在范围外。",
+      "limitations": "另四点未决，损耗位置仍待确认。",
+      "metrics_path": "directions/control/results/w-tangent-20261215/metrics.json",
+      "run_path": "directions/control/results/w-tangent-20261215/run.json",
+      "paper_reproduced": false
+    },
+    {
+      "id": "qec-zen-shor",
+      "direction": "qec",
+      "title": "Zen 表 I 的 Shor 码",
+      "summary": "8 份带标签电路均支持第 IV 节的逻辑轴，门数和报警辅助位数均与表 I 相同。",
+      "limitations": "其余 10 份没有状态标签，论文两处轴定义仍冲突。",
+      "metrics_path": "directions/qec/results/zen-shor-20261215/metrics.json",
+      "run_path": "directions/qec/results/zen-shor-20261215/run.json",
+      "paper_reproduced": false
+    },
+    {
+      "id": "qec-colmenarez-mirror",
+      "direction": "qec",
+      "title": "Colmenarez 图 5a 与补图 S4",
+      "summary": "正式补图与预印本标记中心最大相对差 0.0317%。添加额外 Z 翻转后，X 基旋转 UEA 由首批 64/64 通过降至 1/64。",
+      "limitations": "两基不能用同一比例追加共轭轴翻转，作者作图电路未确认。",
+      "metrics_path": "directions/qec/results/colmenarez-mirror-20261215/metrics.json",
+      "run_path": "directions/qec/results/colmenarez-mirror-20261215/run.json",
+      "paper_reproduced": false
+    },
+    {
+      "id": "rearrangement-atommovr-regions",
+      "direction": "rearrangement",
+      "title": "AtomMovr 图 5c 的双物种供需",
+      "summary": "基线从失败变成功共 251 次，均伴随空位和最低外补数量增加。144 位点的成功率为 9.5%，作者为 6.3%。",
+      "limitations": "作者逐次初态未取得，不能从分组推断失败原因。",
+      "metrics_path": "directions/rearrangement/results/atommovr-regions-20261215/metrics.json",
+      "run_path": "directions/rearrangement/results/atommovr-regions-20261215/run.json",
+      "paper_reproduced": false
+    },
+    {
+      "id": "control-zhang-coupled",
+      "direction": "control",
+      "title": "Zhang 图 19 的共同参数",
+      "summary": "在原光学参数与读图容差下，60 mW 的方块和三角要求的有效效率相差至少 0.005310。",
+      "limitations": "图 10 的输入误差和非单位增益未纳入。",
+      "metrics_path": "directions/control/results/zhang-coupled-20261215/metrics.json",
+      "run_path": "directions/control/results/zhang-coupled-20261215/run.json",
+      "paper_reproduced": false
+    },
+    {
+      "id": "qec-lahiri-incidence",
+      "direction": "qec",
+      "title": "Lahiri 表 I 的逻辑位串",
+      "summary": "144 个物理置换给出 36 个不同读数，最近的仍差 3 位。",
+      "limitations": "作者有序逻辑基未取得，结论不涵盖只保持行空间的变换。",
+      "metrics_path": "directions/qec/results/lahiri-incidence-20261215/metrics.json",
+      "run_path": "directions/qec/results/lahiri-incidence-20261215/run.json",
+      "paper_reproduced": false
+    },
+    {
+      "id": "rearrangement-mmh-center",
+      "direction": "rearrangement",
+      "title": "Yan 表 1 的目标阵列几何",
+      "summary": "原布局全部 60 例与归档相同。半格平移及等宽展开都未能同时吻合论文的距离和步数。",
+      "limitations": "作者目标坐标和初态分布不明，结果只覆盖 MMH 第一阶段。",
+      "metrics_path": "directions/rearrangement/results/mmh-center-20261215/metrics.json",
+      "run_path": "directions/rearrangement/results/mmh-center-20261215/run.json",
+      "paper_reproduced": false
     }
   ]
 }

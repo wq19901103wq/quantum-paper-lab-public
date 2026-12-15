@@ -1,0 +1,48 @@
+{
+  "experiment": {
+    "id": "rearrangement-mmh-center",
+    "direction": "rearrangement",
+    "script": "scripts/mmh_center.py"
+  },
+  "status": "passed",
+  "result_kind": "diagnostic",
+  "status_scope": "execution",
+  "exit_code": 0,
+  "paper_reproduced": false,
+  "scope": "在 60 个已有初态上比较三种布局的 MMH 最长距离与步数。",
+  "command": [
+    "python3.11",
+    "-B",
+    "scripts/mmh_center.py",
+    "--output",
+    "replay/mmh-center/metrics.json"
+  ],
+  "test_command": [
+    "python3.11",
+    "-B",
+    "-m",
+    "unittest",
+    "discover",
+    "-s",
+    "tests",
+    "-p",
+    "test_mmh_center.py"
+  ],
+  "summary": "原布局全部 60 例与归档相同。半格平移及等宽展开都未能同时吻合论文的距离和步数。",
+  "limitations": "作者目标坐标和初态分布不明，结果只覆盖 MMH 第一阶段。",
+  "sha256": {
+    "results/minimax-20261027/metrics.json": "12a5bb2c96a350fdedc850fea25d00f82878c675f85a20a2246b4a8e4aa75deb",
+    "results/mmh-center-20261215/comparison.csv": "2ecc94b02671702979eb523a34629b97947d8c99001fc928583a7a04c7bc8d26",
+    "results/mmh-center-20261215/metrics.json": "660ed754e7cdb351a76a87828c7e81996505c80f16d76d67f68ac8fb1f28b5bb",
+    "results/mmh-center-20261215/protocol.md": "bd010b9aa208e3055d1ba6e3b92c9d5dab0248dfcb605f82a7bb4cd05ca62e2c",
+    "results/mmh-lattice-20261215/metrics.json": "b37b16463c3d356f45105ef22d5c4ee646df3160e77a3db236686dcfc38fdc0b",
+    "scripts/mmh_center.py": "bd71f84cb44d7df8ce391245fde561aaba9e382edfc559c9e449d814df90e513",
+    "tests/test_mmh_center.py": "a1e9e9bebdcec9605c2a1e0791ace413c685a6caf22dcc490a917fa3dad35dc1"
+  },
+  "environment": {
+    "python": "3.11.15",
+    "packages": {}
+  },
+  "paper_id": "https://ojs.aaai.org/index.php/AAAI/article/view/39967",
+  "script_sha256": "bd71f84cb44d7df8ce391245fde561aaba9e382edfc559c9e449d814df90e513"
+}

@@ -1,6 +1,6 @@
 # 逐篇实现清单
 
-共 64 篇，357 项运行记录（含本地模拟与分析）；完整复现 4 篇。
+共 64 篇，364 项运行记录（含本地模拟与分析）；完整复现 4 篇。
 
 查跨方向的论文、方法和原文，可打开 [AI × 量子计算逐篇书目](docs/AI_QUANTUM_PAPERS.md)。本表按实现登记统计。
 
@@ -10,10 +10,10 @@
 
 | 方向 | 篇数 | 当前状态 |
 | --- | ---: | --- |
-| [原子重排](directions/rearrangement/PAPERS.md) | 10 | 57 项运行记录；完整复现 0 篇 |
+| [原子重排](directions/rearrangement/PAPERS.md) | 10 | 59 项运行记录；完整复现 0 篇 |
 | [成像、光镊生成与读出](directions/imaging-readout/PAPERS.md) | 7 | 39 项运行记录；完整复现 0 篇 |
-| [实验控制与自动优化](directions/control/PAPERS.md) | 28 | 141 项运行记录；完整复现 1 篇 |
-| [纠错与神经解码](directions/qec/PAPERS.md) | 17 | 113 项运行记录；完整复现 3 篇 |
+| [实验控制与自动优化](directions/control/PAPERS.md) | 28 | 143 项运行记录；完整复现 1 篇 |
+| [纠错与神经解码](directions/qec/PAPERS.md) | 17 | 116 项运行记录；完整复现 3 篇 |
 | [编译与调度](directions/compilation/PAPERS.md) | 2 | 7 项运行记录；完整复现 0 篇 |
 
 状态分布：
@@ -384,3 +384,10 @@
 - [Zen 等图 9b 的二维网格电路](directions/qec/results/zen-grid-20261215/metrics.json)：作者文件 9_0 和 9_5 各通过 20/20 点，低噪声改善 5.286 倍，原文约 5 倍。只交换图 8e 两道门就得到相同曲线。 限制：图 8e 印刷门序仍为 13/20 点，改善 4.302 倍。尚不能确定作者作图所用文件。
 - [猫码图 8 的虚线端点](directions/qec/results/cat-caps-20261215/metrics.json)：连续公式通过 1,014 点。贝塞尔曲线的 11 个超差点中，方端帽假设能解释 10 个，仍有 1 点超出半线宽 0.009985。 限制：端帽与取整规则未知，图 8 与两层猫码阈值仍有差异。
 - [Duan、Wang 与 Kimble 图 3D](directions/control/results/neutral-motion-grid-20261215/metrics.json)：两类相位网格的时变损失均值均为 0/4 点达标。N=5 时等间隔相位、半衰减得到 0.052584，原图 0.052969，差 −0.000385。 限制：半衰减只在静态对照中通过 4/4 点，原文实际相位分布未知。
+- [Lougovski 图 12 的完全可分混态](directions/control/results/w-tangent-20261215/metrics.json)：在输出端损耗模型中，R=0.2 的范围完全落入原图容差，R=0.6 至 0.9 的四点在范围外。 限制：另四点未决，损耗位置仍待确认。
+- [Zen 表 I 的 Shor 码](directions/qec/results/zen-shor-20261215/metrics.json)：8 份带标签电路均支持第 IV 节的逻辑轴，门数和报警辅助位数均与表 I 相同。 限制：其余 10 份没有状态标签，论文两处轴定义仍冲突。
+- [Colmenarez 图 5a 与补图 S4](directions/qec/results/colmenarez-mirror-20261215/metrics.json)：正式补图与预印本标记中心最大相对差 0.0317%。添加额外 Z 翻转后，X 基旋转 UEA 由首批 64/64 通过降至 1/64。 限制：两基不能用同一比例追加共轭轴翻转，作者作图电路未确认。
+- [AtomMovr 图 5c 的双物种供需](directions/rearrangement/results/atommovr-regions-20261215/metrics.json)：基线从失败变成功共 251 次，均伴随空位和最低外补数量增加。144 位点的成功率为 9.5%，作者为 6.3%。 限制：作者逐次初态未取得，不能从分组推断失败原因。
+- [Zhang 图 19 的共同参数](directions/control/results/zhang-coupled-20261215/metrics.json)：在原光学参数与读图容差下，60 mW 的方块和三角要求的有效效率相差至少 0.005310。 限制：图 10 的输入误差和非单位增益未纳入。
+- [Lahiri 表 I 的逻辑位串](directions/qec/results/lahiri-incidence-20261215/metrics.json)：144 个物理置换给出 36 个不同读数，最近的仍差 3 位。 限制：作者有序逻辑基未取得，结论不涵盖只保持行空间的变换。
+- [Yan 表 1 的目标阵列几何](directions/rearrangement/results/mmh-center-20261215/metrics.json)：原布局全部 60 例与归档相同。半格平移及等宽展开都未能同时吻合论文的距离和步数。 限制：作者目标坐标和初态分布不明，结果只覆盖 MMH 第一阶段。

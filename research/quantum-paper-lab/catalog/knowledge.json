@@ -4733,6 +4733,86 @@
         "quantum-networks",
         "reproduction-methods"
       ]
+    },
+    {
+      "id": "w-tangent-comparison",
+      "path": "directions/control/W_TANGENT_COMPARISON.md",
+      "title": "Lougovski 图 12 的完全可分混态",
+      "category": "implementation",
+      "summary": "对所有复振幅混合态建立上界，再用 19 条支撑线约束图 12 的九个最小值。",
+      "topic_ids": [
+        "kimble-lab",
+        "quantum-characterization",
+        "quantum-networks",
+        "reproduction-methods"
+      ]
+    },
+    {
+      "id": "zen-shor-comparison",
+      "path": "directions/qec/ZEN_SHOR_COMPARISON.md",
+      "title": "Zen 表 I 的 Shor 码",
+      "category": "implementation",
+      "summary": "按两套逻辑轴对照作者公开的 18 份全连接及分步 Shor 电路。",
+      "topic_ids": [
+        "noise-qec",
+        "compilation",
+        "reproduction-methods"
+      ]
+    },
+    {
+      "id": "colmenarez-mirror-comparison",
+      "path": "directions/qec/COLMENAREZ_MIRROR_COMPARISON.md",
+      "title": "Colmenarez 图 5a 与补图 S4",
+      "category": "implementation",
+      "summary": "对照期刊补图的 487 个标记，按原单批预算对 75 组逻辑加态电路追加桥接翻转。",
+      "topic_ids": [
+        "noise-qec",
+        "reproduction-methods"
+      ]
+    },
+    {
+      "id": "atommovr-regions-comparison",
+      "path": "directions/rearrangement/ATOMMOVR_REGIONS_COMPARISON.md",
+      "title": "AtomMovr 图 5c 的双物种供需",
+      "category": "implementation",
+      "summary": "用作者的目标排列核对 6,000 组初态，比较同一初态在不同规模下的重排结果。",
+      "topic_ids": [
+        "rearrangement"
+      ]
+    },
+    {
+      "id": "zhang-coupled-comparison",
+      "path": "directions/control/ZHANG_COUPLED_COMPARISON.md",
+      "title": "Zhang 图 19 的共同参数",
+      "category": "implementation",
+      "summary": "联立可见度与探测效率，对照方块、三角和原有四种传播条件。",
+      "topic_ids": [
+        "kimble-lab",
+        "quantum-networks",
+        "reproduction-methods"
+      ]
+    },
+    {
+      "id": "lahiri-incidence-comparison",
+      "path": "directions/qec/LAHIRI_INCIDENCE_COMPARISON.md",
+      "title": "Lahiri 表 I 的逻辑位串",
+      "category": "implementation",
+      "summary": "穷尽分别保持 X、Z 校验行集合的物理位排列，核对固定逻辑基下的目标串。",
+      "topic_ids": [
+        "noise-qec",
+        "compilation",
+        "reproduction-methods"
+      ]
+    },
+    {
+      "id": "mmh-center-comparison",
+      "path": "directions/rearrangement/MMH_CENTER_COMPARISON.md",
+      "title": "Yan 表 1 的目标阵列几何",
+      "category": "implementation",
+      "summary": "在 60 个已有初态上比较三种布局的 MMH 最长距离与步数。",
+      "topic_ids": [
+        "rearrangement"
+      ]
     }
   ],
   "search_goal_groups": [
@@ -7659,7 +7739,8 @@
         "w-orthogonal-comparison",
         "w-direction-comparison",
         "w-dual-comparison",
-        "w-envelope-comparison"
+        "w-envelope-comparison",
+        "w-tangent-comparison"
       ],
       "relations": [
         {
@@ -7716,6 +7797,11 @@
           "catalog": "runs",
           "id": "control-w-envelope",
           "reason": "在可分混态的优化约束中保留三激发概率，复用已有可行上界。"
+        },
+        {
+          "catalog": "runs",
+          "id": "control-w-tangent",
+          "reason": "对所有复振幅混合态建立上界，再用 19 条支撑线约束图 12 的九个最小值。"
         }
       ]
     },
@@ -8440,7 +8526,10 @@
         "colmenarez-basis-comparison",
         "dejmps-units-comparison",
         "zen-grid-comparison",
-        "cat-caps-comparison"
+        "cat-caps-comparison",
+        "zen-shor-comparison",
+        "colmenarez-mirror-comparison",
+        "lahiri-incidence-comparison"
       ],
       "relations": [
         {
@@ -8837,6 +8926,21 @@
           "catalog": "runs",
           "id": "qec-cat-caps",
           "reason": "逐条检查相邻短划的重叠及端点投影，保留全部 1,259 个点。"
+        },
+        {
+          "catalog": "runs",
+          "id": "qec-zen-shor",
+          "reason": "按两套逻辑轴对照作者公开的 18 份全连接及分步 Shor 电路。"
+        },
+        {
+          "catalog": "runs",
+          "id": "qec-colmenarez-mirror",
+          "reason": "对照期刊补图的 487 个标记，按原单批预算对 75 组逻辑加态电路追加桥接翻转。"
+        },
+        {
+          "catalog": "runs",
+          "id": "qec-lahiri-incidence",
+          "reason": "穷尽分别保持 X、Z 校验行集合的物理位排列，核对固定逻辑基下的目标串。"
         }
       ]
     },
@@ -9013,7 +9117,9 @@
         "ppm-columns-comparison",
         "fast-spacing-comparison",
         "fast-matching-comparison",
-        "atommovr-pairs-comparison"
+        "atommovr-pairs-comparison",
+        "atommovr-regions-comparison",
+        "mmh-center-comparison"
       ],
       "relations": [
         {
@@ -9265,6 +9371,16 @@
           "catalog": "runs",
           "id": "rearrangement-atommovr-pairs",
           "reason": "用原初态回放 6,000 次基线，核对 240 批的列顺序，分开统计空位与物种错放。"
+        },
+        {
+          "catalog": "runs",
+          "id": "rearrangement-atommovr-regions",
+          "reason": "用作者的目标排列核对 6,000 组初态，比较同一初态在不同规模下的重排结果。"
+        },
+        {
+          "catalog": "runs",
+          "id": "rearrangement-mmh-center",
+          "reason": "在 60 个已有初态上比较三种布局的 MMH 最长距离与步数。"
         }
       ]
     },
@@ -9458,7 +9574,9 @@
         "rlions-short-comparison",
         "zen-channels-comparison",
         "lahiri-automorphisms-comparison",
-        "zen-grid-comparison"
+        "zen-grid-comparison",
+        "zen-shor-comparison",
+        "lahiri-incidence-comparison"
       ],
       "relations": [
         {
@@ -9520,6 +9638,16 @@
           "catalog": "runs",
           "id": "qec-zen-grid",
           "reason": "按门后噪声精确传播作者的七条二维网格电路，另做 14 亿次独立抽样。"
+        },
+        {
+          "catalog": "runs",
+          "id": "qec-zen-shor",
+          "reason": "按两套逻辑轴对照作者公开的 18 份全连接及分步 Shor 电路。"
+        },
+        {
+          "catalog": "runs",
+          "id": "qec-lahiri-incidence",
+          "reason": "穷尽分别保持 X、Z 校验行集合的物理位排列，核对固定逻辑基下的目标串。"
         }
       ]
     },
@@ -10049,7 +10177,12 @@
         "dejmps-units-comparison",
         "zen-grid-comparison",
         "cat-caps-comparison",
-        "neutral-motion-grid-comparison"
+        "neutral-motion-grid-comparison",
+        "w-tangent-comparison",
+        "zen-shor-comparison",
+        "colmenarez-mirror-comparison",
+        "zhang-coupled-comparison",
+        "lahiri-incidence-comparison"
       ],
       "relations": [
         {
@@ -10851,6 +10984,31 @@
           "catalog": "runs",
           "id": "control-neutral-motion-grid",
           "reason": "同相时按活跃原子数合并分支，等间隔相位时求解所有分支，对全部网格减半步长复算。"
+        },
+        {
+          "catalog": "runs",
+          "id": "control-w-tangent",
+          "reason": "对所有复振幅混合态建立上界，再用 19 条支撑线约束图 12 的九个最小值。"
+        },
+        {
+          "catalog": "runs",
+          "id": "qec-zen-shor",
+          "reason": "按两套逻辑轴对照作者公开的 18 份全连接及分步 Shor 电路。"
+        },
+        {
+          "catalog": "runs",
+          "id": "qec-colmenarez-mirror",
+          "reason": "对照期刊补图的 487 个标记，按原单批预算对 75 组逻辑加态电路追加桥接翻转。"
+        },
+        {
+          "catalog": "runs",
+          "id": "control-zhang-coupled",
+          "reason": "联立可见度与探测效率，对照方块、三角和原有四种传播条件。"
+        },
+        {
+          "catalog": "runs",
+          "id": "qec-lahiri-incidence",
+          "reason": "穷尽分别保持 X、Z 校验行集合的物理位排列，核对固定逻辑基下的目标串。"
         }
       ]
     },
@@ -11441,7 +11599,9 @@
         "bk-projection-comparison",
         "qnd-spectrum-comparison",
         "w-envelope-comparison",
-        "neutral-motion-grid-comparison"
+        "neutral-motion-grid-comparison",
+        "w-tangent-comparison",
+        "zhang-coupled-comparison"
       ],
       "relations": [
         {
@@ -13380,6 +13540,16 @@
           "catalog": "runs",
           "id": "control-neutral-motion-grid",
           "reason": "同相时按活跃原子数合并分支，等间隔相位时求解所有分支，对全部网格减半步长复算。"
+        },
+        {
+          "catalog": "runs",
+          "id": "control-w-tangent",
+          "reason": "对所有复振幅混合态建立上界，再用 19 条支撑线约束图 12 的九个最小值。"
+        },
+        {
+          "catalog": "runs",
+          "id": "control-zhang-coupled",
+          "reason": "联立可见度与探测效率，对照方块、三角和原有四种传播条件。"
         }
       ]
     },
@@ -13657,7 +13827,9 @@
         "cpf-survival-comparison",
         "bk-projection-comparison",
         "w-envelope-comparison",
-        "neutral-motion-grid-comparison"
+        "neutral-motion-grid-comparison",
+        "w-tangent-comparison",
+        "zhang-coupled-comparison"
       ],
       "relations": [
         {
@@ -13999,6 +14171,16 @@
           "catalog": "runs",
           "id": "control-neutral-motion-grid",
           "reason": "同相时按活跃原子数合并分支，等间隔相位时求解所有分支，对全部网格减半步长复算。"
+        },
+        {
+          "catalog": "runs",
+          "id": "control-w-tangent",
+          "reason": "对所有复振幅混合态建立上界，再用 19 条支撑线约束图 12 的九个最小值。"
+        },
+        {
+          "catalog": "runs",
+          "id": "control-zhang-coupled",
+          "reason": "联立可见度与探测效率，对照方块、三角和原有四种传播条件。"
         }
       ]
     },
@@ -15115,7 +15297,8 @@
         "atommovr-fig3-comparison",
         "atommovr-supply-comparison",
         "atommovr-time-comparison",
-        "atommovr-pairs-comparison"
+        "atommovr-pairs-comparison",
+        "atommovr-regions-comparison"
       ]
     },
     {
@@ -15140,7 +15323,8 @@
         "atommovr-fig3-comparison",
         "atommovr-supply-comparison",
         "atommovr-time-comparison",
-        "atommovr-pairs-comparison"
+        "atommovr-pairs-comparison",
+        "atommovr-regions-comparison"
       ]
     },
     {
@@ -17705,7 +17889,8 @@
         "w-orthogonal-comparison",
         "w-direction-comparison",
         "w-dual-comparison",
-        "w-envelope-comparison"
+        "w-envelope-comparison",
+        "w-tangent-comparison"
       ],
       "related_source_ids": [
         "kimble-author-feed"
@@ -19771,7 +19956,8 @@
         "zhang-teleport-comparison",
         "zhang-loss-comparison",
         "zhang-continuous-comparison",
-        "zhang-joint-comparison"
+        "zhang-joint-comparison",
+        "zhang-coupled-comparison"
       ],
       "related_source_ids": [
         "kimble-author-feed"
@@ -25874,7 +26060,8 @@
         "colmenarez-plus-comparison",
         "colmenarez-slice-comparison",
         "colmenarez-counts-comparison",
-        "colmenarez-basis-comparison"
+        "colmenarez-basis-comparison",
+        "colmenarez-mirror-comparison"
       ],
       "version": "npj Quantum Information 12, 159 (2026)",
       "reading_level": "selected-sections",
@@ -25906,7 +26093,8 @@
         "lahiri-gross-comparison",
         "lahiri-search-comparison",
         "lahiri-gross-basis-comparison",
-        "lahiri-automorphisms-comparison"
+        "lahiri-automorphisms-comparison",
+        "lahiri-incidence-comparison"
       ],
       "version": "arXiv:2611.18504v2",
       "reading_level": "selected-sections",
@@ -27082,7 +27270,8 @@
         "zen-table1-comparison",
         "zen-fault-orders-comparison",
         "zen-channels-comparison",
-        "zen-grid-comparison"
+        "zen-grid-comparison",
+        "zen-shor-comparison"
       ],
       "title": "Quantum Circuit Discovery for Fault-Tolerant Logical State Preparation with Reinforcement Learning",
       "authors": [

@@ -1909,6 +1909,55 @@
       "environment": ".deps/bk98",
       "script": "scripts/neutral_motion_grid.py",
       "scope": "同相时按活跃原子数合并分支，等间隔相位时求解所有分支，对全部网格减半步长复算。"
+    },
+    {
+      "id": "control-w-tangent",
+      "direction": "control",
+      "environment": ".deps/bk98",
+      "script": "scripts/w_tangent.py",
+      "scope": "对所有复振幅混合态建立上界，再用 19 条支撑线约束图 12 的九个最小值。"
+    },
+    {
+      "id": "qec-zen-shor",
+      "direction": "qec",
+      "environment": ".deps/loss-env",
+      "script": "scripts/zen_shor.py",
+      "scope": "按两套逻辑轴对照作者公开的 18 份全连接及分步 Shor 电路。"
+    },
+    {
+      "id": "qec-colmenarez-mirror",
+      "direction": "qec",
+      "environment": ".deps/loss-env",
+      "script": "scripts/colmenarez_mirror.py",
+      "scope": "对照期刊补图的 487 个标记，按原单批预算对 75 组逻辑加态电路追加桥接翻转。"
+    },
+    {
+      "id": "rearrangement-atommovr-regions",
+      "direction": "rearrangement",
+      "environment": "../control/.deps/bk98",
+      "script": "scripts/atommovr_regions.py",
+      "scope": "用作者的目标排列核对 6,000 组初态，比较同一初态在不同规模下的重排结果。"
+    },
+    {
+      "id": "control-zhang-coupled",
+      "direction": "control",
+      "environment": ".deps/bk98",
+      "script": "scripts/zhang_coupled.py",
+      "scope": "联立可见度与探测效率，对照方块、三角和原有四种传播条件。"
+    },
+    {
+      "id": "qec-lahiri-incidence",
+      "direction": "qec",
+      "environment": ".deps/loss-env",
+      "script": "scripts/lahiri_incidence.py",
+      "scope": "穷尽分别保持 X、Z 校验行集合的物理位排列，核对固定逻辑基下的目标串。"
+    },
+    {
+      "id": "rearrangement-mmh-center",
+      "direction": "rearrangement",
+      "environment": "../control/.deps/bk98",
+      "script": "scripts/mmh_center.py",
+      "scope": "在 60 个已有初态上比较三种布局的 MMH 最长距离与步数。"
     }
   ]
 }

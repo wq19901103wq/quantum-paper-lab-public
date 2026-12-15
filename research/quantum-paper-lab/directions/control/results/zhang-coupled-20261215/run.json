@@ -1,0 +1,49 @@
+{
+  "experiment": {
+    "id": "control-zhang-coupled",
+    "direction": "control",
+    "script": "scripts/zhang_coupled.py"
+  },
+  "status": "passed",
+  "result_kind": "diagnostic",
+  "status_scope": "execution",
+  "exit_code": 0,
+  "paper_reproduced": false,
+  "scope": "联立可见度与探测效率，对照方块、三角和原有四种传播条件。",
+  "command": [
+    "python3.11",
+    "-B",
+    "scripts/zhang_coupled.py",
+    "--output",
+    "replay/zhang-coupled/metrics.json"
+  ],
+  "test_command": [
+    "python3.11",
+    "-B",
+    "-m",
+    "unittest",
+    "discover",
+    "-s",
+    "tests",
+    "-p",
+    "test_zhang_coupled.py"
+  ],
+  "summary": "在原光学参数与读图容差下，60 mW 的方块和三角要求的有效效率相差至少 0.005310。",
+  "limitations": "图 10 的输入误差和非单位增益未纳入。",
+  "sha256": {
+    "results/zhang-coupled-20261215/comparison.csv": "d4e5f3ba29e09db4ef5a5c5738e00adab59a1d934e39419647e5c69facbb7133",
+    "results/zhang-coupled-20261215/metrics.json": "4af9be9db912a8f4f4d9c4d8dedb17f3380ec6d0e443a77cc3920c4fe8f69131",
+    "results/zhang-coupled-20261215/protocol.md": "e4254147a26360f705736d295b3811379625fa347982dc356a4c513e32728a14",
+    "results/zhang-pump-20261214/vertices.csv": "574b16c18784cfd0ef5325ece025e61a0d9f993134275256213a13a99800f3df",
+    "scripts/zhang_coupled.py": "b0d2ae386d4698c2ebaae586cf65f2ff45dbde50a95ce0f98fdf12b0aec03671",
+    "scripts/zhang_joint.py": "c691bbf63d8e8656bc7458bae89aee365c30dd03a9a2648010e3f9f4c4b53069",
+    "scripts/zhang_teleport.py": "0cceade1a18d72a356044d47e617698ba315ec5976f1d5bdc46255753fb80b4b",
+    "tests/test_zhang_coupled.py": "23a2ea20777f1bae99f2e82224b1eca21c24679e7ffcc1043e049978928e57b0"
+  },
+  "environment": {
+    "python": "3.11.15",
+    "packages": {}
+  },
+  "paper_id": "doi:10.1103/PhysRevA.67.033802",
+  "script_sha256": "b0d2ae386d4698c2ebaae586cf65f2ff45dbde50a95ce0f98fdf12b0aec03671"
+}

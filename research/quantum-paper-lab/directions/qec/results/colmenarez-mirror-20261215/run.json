@@ -1,0 +1,85 @@
+{
+  "experiment": {
+    "id": "qec-colmenarez-mirror",
+    "direction": "qec",
+    "script": "scripts/colmenarez_mirror.py"
+  },
+  "status": "passed",
+  "result_kind": "diagnostic",
+  "status_scope": "execution",
+  "exit_code": 0,
+  "paper_reproduced": false,
+  "scope": "对照期刊补图的 487 个标记，按原单批预算对 75 组逻辑加态电路追加桥接翻转。",
+  "command": [
+    "python3.11",
+    "-B",
+    "scripts/colmenarez_mirror.py",
+    "--output",
+    "replay/colmenarez-mirror/metrics.json"
+  ],
+  "test_command": [
+    "python3.11",
+    "-B",
+    "-m",
+    "unittest",
+    "discover",
+    "-s",
+    "tests",
+    "-p",
+    "test_colmenarez_mirror.py"
+  ],
+  "summary": "正式补图与预印本标记中心最大相对差 0.0317%。添加额外 Z 翻转后，X 基旋转 UEA 由首批 64/64 通过降至 1/64。",
+  "limitations": "两基不能用同一比例追加共轭轴翻转，作者作图电路未确认。",
+  "sha256": {
+    "results/colmenarez-basis-20261215/comparison.csv": "891903d056deb1fd374315b7dfff5f7d780a6d836a005581bcc0126931ffad62",
+    "results/colmenarez-bridge-20261215/comparison.csv": "7e9d989ebf95a2dbff36c615b2460344d0e4ca480c1dcae9da29e02507cb207f",
+    "results/colmenarez-mirror-20261215/comparison.csv": "140129cf436e9c27ed60b5b89716bfa0c92ce3c2ab89638471b776ebede459c7",
+    "results/colmenarez-mirror-20261215/metrics.json": "9845fb111ecf5fbff871fc5b5b675ffc9fc9833d236a4799480e5c2a2aa80b80",
+    "results/colmenarez-mirror-20261215/protocol.md": "0df999f97a533cd8e250fcf51f0be4a358264ba72b9a98e7211cca2a9ef489a4",
+    "results/colmenarez-mirror-20261215/s4.csv": "582cdbbed75a4849129c8f8c8a3174a09bba25b309432f8e7472bed285eabc66",
+    "results/colmenarez-mirror-20261215/sampled.json": "514e8a4f81aa2fa9b6a15f4d47e639802631a67e79cb41e21ff4dcc28b18958f",
+    "results/colmenarez-plus-20261215/reference.csv": "bff07c673ca9925f5fdc01c3244b40438428ab2b3589266e04eab5a640323f07",
+    "results/colmenarez-plus-20261215/sampled.json": "c634643e3476bfc8b2b600dddcd11a05fbe4d0c2ab04343bb218c9d6f699b9ba",
+    "scripts/colmenarez_bridge.py": "04d5b9e093d56765ba72da572b564deb36759ef529b35cd5954f57d7e2da8cdf",
+    "scripts/colmenarez_compare.py": "105dba85e33245e24bf4f83d896538f44aebbc0021479519aabb0f29968ef443",
+    "scripts/colmenarez_fig5.py": "0219bb0ab6fd9bfcd1b325c6ee94b43b40612cf15588723de904cfe4f4d44413",
+    "scripts/colmenarez_mirror.py": "5f60cf2f7574c78d7754db463fb419d259e27a6f78080f3e1c9e4327ee5f9221",
+    "scripts/colmenarez_plus.py": "834bd6815964af76012604102aea3e0b85dc1c42994d8260e72b3ebbf69beec0",
+    "scripts/colmenarez_s4.py": "2545947a9e75494b3b8747eb3363c325656c515394460b6b8f0b573136f0e63a",
+    "scripts/decoder_metrics.py": "b688ac11226f4d8e7b63b5743a3d9d56060d8ed2366e526236a50a94a4f78cda",
+    "tests/test_colmenarez_mirror.py": "58e5f357678f6893c9f17fef069db31fac8e35cffd95641ff1e80a576fc4d560"
+  },
+  "environment": {
+    "python": "3.11.15",
+    "packages": {
+      "numpy": "1.26.4",
+      "stim": "1.16.0",
+      "pymatching": "2.4.0",
+      "pdftocairo": "26.06.0"
+    }
+  },
+  "paper_id": "arxiv:2601.05113",
+  "sample_command": [
+    "python3.11",
+    "-B",
+    "scripts/colmenarez_mirror.py",
+    "--output",
+    "replay/colmenarez-mirror/metrics.json",
+    "--sample",
+    "--workers",
+    "6",
+    "--archive",
+    "surface_code_encodings.zip"
+  ],
+  "source": "https://doi.org/10.5281/zenodo.18014961",
+  "supplement_command": [
+    "python3.11",
+    "-B",
+    "scripts/colmenarez_s4.py",
+    "s4.pdf",
+    "--output",
+    "replay/colmenarez-mirror/s4.csv"
+  ],
+  "supplement_sha256": "0889b370af12157e7325c7b0001c45f6aaecc1b218e53fa96b0faa2cb580c6a2",
+  "script_sha256": "5f60cf2f7574c78d7754db463fb419d259e27a6f78080f3e1c9e4327ee5f9221"
+}

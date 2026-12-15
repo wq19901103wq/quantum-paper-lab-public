@@ -1,0 +1,52 @@
+{
+  "experiment": {
+    "id": "qec-zen-shor",
+    "direction": "qec",
+    "script": "scripts/zen_shor.py"
+  },
+  "status": "passed",
+  "result_kind": "author_circuit_simulation",
+  "status_scope": "execution",
+  "exit_code": 0,
+  "paper_reproduced": false,
+  "scope": "按两套逻辑轴对照作者公开的 18 份全连接及分步 Shor 电路。",
+  "command": [
+    "python3.11",
+    "-B",
+    "scripts/zen_shor.py",
+    "--output",
+    "replay/zen-shor/metrics.json"
+  ],
+  "test_command": [
+    "python3.11",
+    "-B",
+    "-m",
+    "unittest",
+    "discover",
+    "-s",
+    "tests",
+    "-p",
+    "test_zen_shor.py"
+  ],
+  "summary": "8 份带标签电路均支持第 IV 节的逻辑轴，门数和报警辅助位数均与表 I 相同。",
+  "limitations": "其余 10 份没有状态标签，论文两处轴定义仍冲突。",
+  "sha256": {
+    "references/zen-shor.json": "a1516776fc8da43f3bfb55efada8e20f3035ca26b16aab82e617581436df9576",
+    "references/zen-table1.json": "07361cf6ccf159132617f935af13ab938db1875a7c5b11bd0788723132586407",
+    "results/zen-shor-20261215/comparison.csv": "2982db079e641d36e51ba7b29d7268ed43e256767b2151381c1f97f1510be149",
+    "results/zen-shor-20261215/metrics.json": "92b4b684c05e87a347387b6b8ee837b52d1c3f869c5654f79ca32d0f28705c0f",
+    "results/zen-shor-20261215/protocol.md": "d2cd57a5097e53670de9d953967389d43989346f1c565988064803349f075980",
+    "scripts/zen_shor.py": "d82612bdc8f4ed649a4c45490e86826703f15cde9600e9ed8b94e1cae4752f1c",
+    "scripts/zen_table1.py": "dfdfec08c07791a038f8c90d4cf424ea6488f7aa952f37d776d945cf1be08277",
+    "tests/test_zen_shor.py": "322a23d432fa9afdb0f6ce21b62f12b898af2f32e281866fb9ae386c28570caf"
+  },
+  "environment": {
+    "python": "3.11.15",
+    "packages": {
+      "stim": "1.16.0"
+    }
+  },
+  "paper_id": "arxiv:2402.17761",
+  "source": "https://github.com/remmyzen/rlftqc/tree/849341f5d7cf9051a721f5beb3bb4a6618e43e2a",
+  "script_sha256": "d82612bdc8f4ed649a4c45490e86826703f15cde9600e9ed8b94e1cae4752f1c"
+}
