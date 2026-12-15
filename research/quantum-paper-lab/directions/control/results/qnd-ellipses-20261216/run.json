@@ -1,0 +1,45 @@
+{
+  "experiment": {
+    "id": "control-qnd-ellipses",
+    "direction": "control",
+    "script": "scripts/qnd_ellipses.py",
+    "environment": ".deps/bk98"
+  },
+  "date": "2026-12-16",
+  "status": "passed",
+  "status_scope": "execution",
+  "paper_reproduced": false,
+  "exit_code": 0,
+  "scope": "按 117 个频率点传播协方差和 64 个单位圆边界样本，比较五种无损读出。",
+  "result": "五组投影谱均与原式吻合。图 7 和图 8 在同一频率的噪声椭圆不同，读出谱相同。",
+  "limitations": "图 5–9 是示意图，比较对象为原文方程。图 4 固定角虚线仍只通过 16/117 点。",
+  "python": "Python 3.11.15",
+  "dependencies": "Python standard library",
+  "command": [
+    "python3",
+    "-B",
+    "scripts/qnd_ellipses.py",
+    "--output",
+    "replay/qnd-ellipses/metrics.json"
+  ],
+  "test_command": [
+    "python3",
+    "-B",
+    "-m",
+    "unittest",
+    "discover",
+    "-s",
+    "tests",
+    "-p",
+    "test_qnd_ellipses.py"
+  ],
+  "sha256": {
+    "scripts/qnd_ellipses.py": "5ecfaa9de949487609958c50e4a40c7d2e3e4ed94511c9490d4d1e3e4db9dd1f",
+    "tests/test_qnd_ellipses.py": "2bd5d716cddf8508aed81d8d24ecae2032d1d54a8aae6be21beb64a8a0143c08",
+    "results/qnd-ellipses-20261216/comparison.csv": "ec8c66442586cf042df1bff9ad695caab5bbf66a4d3c282dd26ebbc9841adafc",
+    "results/qnd-ellipses-20261216/metrics.json": "dc4c54b101875d93797c2c7f03caa94202ca25b5f1c8a00cdbaabbef2859b5e2",
+    "results/qnd-ellipses-20261216/protocol.md": "7e65f0d20e60ced9a17fe3253a0c4d778691929996c09892af23444c4fd69518",
+    "results/qnd-source-20261216/source.csv": "0aa03016d2fb2c41ef09cb15c75cf51e64d7be27e74e11456959fa81de30d57f"
+  },
+  "source_pdf_sha256": "8ff2fb965ba65fa55ee3113a953a6a4cb86f6b4a6b025e1e40b03de3d5137f34"
+}

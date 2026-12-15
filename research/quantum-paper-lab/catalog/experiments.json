@@ -2560,6 +2560,34 @@
       "environment": "../control/.deps/bk98",
       "script": "scripts/qrm_supply.py",
       "scope": "穷举 65,536 个小象限初态，再用相同的 100 块整板比较单向配对上界和固定使能调度。"
+    },
+    {
+      "id": "imaging-readout-detection-half",
+      "direction": "imaging-readout",
+      "environment": "../control/.deps/bk98",
+      "script": "scripts/detection_half.py",
+      "scope": "按 v1 作图表的方差求最优单阈值，再以 50% 装载生成 1,440 张图像，与 55% 的原批次对照。"
+    },
+    {
+      "id": "control-qnd-ellipses",
+      "direction": "control",
+      "environment": ".deps/bk98",
+      "script": "scripts/qnd_ellipses.py",
+      "scope": "按 117 个频率点传播协方差和 64 个单位圆边界样本，比较五种无损读出。"
+    },
+    {
+      "id": "qec-cat-concatenated",
+      "direction": "qec",
+      "environment": "../control/.deps/bk98",
+      "script": "scripts/cat_concatenated.py",
+      "scope": "对 15 个物理位逐门传播 Pauli 错误，再用整数逆 Walsh 变换计算 65,536 项联合分布。"
+    },
+    {
+      "id": "control-neutral-sampling",
+      "direction": "control",
+      "environment": ".deps/bk98",
+      "script": "scripts/neutral_sampling.py",
+      "scope": "沿用六节点相位模型，按原子数枚举单次损失，并计算有限次抽样的均值分布。"
     }
   ]
 }

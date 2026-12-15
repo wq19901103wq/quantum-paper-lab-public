@@ -381,6 +381,74 @@ Repo-relative display path; falls back to an OS relative path.
 
 
 
+## [detection_half.py](scripts/detection_half.py)
+
+Winklmann Figs. 5-11. Compare two loading probabilities with the plotting tables.
+
+### `archive(cache, dest)`
+
+Keep labels by score rank, adjacent threshold values, ties and frame counts.
+
+### `denominators(path)`
+
+
+
+### `frame_counts(z, key, n)`
+
+
+
+### `paired(z)`
+
+
+
+### `summarize(z, data, refs)`
+
+
+
+### `read_table(path=HERE / 'source.csv')`
+
+
+
+### `possible_count(rate, n)`
+
+At least one integer count in the closed half-last-place interval.
+
+### `candidates(table, ms, occupied, columns)`
+
+
+
+### `check_totals(table, half, prior)`
+
+
+
+### `source_summary(rows, table, refs)`
+
+
+
+### `variance_comparison(z, table)`
+
+Figs. 6-10. Apply the same per-method conversion to all 12 exposure bins.
+
+### `variance_comparison.add(fill, v, k, ms, value, ref)`
+
+
+
+### `conditional_rates(k, v0, v1)`
+
+
+
+### `theoretical_curves()`
+
+
+
+### `run(inputs)`
+
+
+
+### `main()`
+
+
+
 ## [detection_joint.py](scripts/detection_joint.py)
 
 Gaussian compatibility diagnostics, never an empirical ROC (stdlib only).
@@ -1581,6 +1649,18 @@ Forward estimates use only archived variances and the read-off dose.
 
 
 
+## [plot_detection_half.py](scripts/plot_detection_half.py)
+
+Plot the exact five series used in Fig. 11 and the two simulated loadings.
+
+### `plot(folder)`
+
+
+
+### `plot_theory(folder)`
+
+
+
 ## [plot_detection_replay.py](scripts/plot_detection_replay.py)
 
 Plot Fig. 6, 7, 10 paper markers against the full-budget replay.
@@ -1610,6 +1690,14 @@ Winklmann et al., Figs. 6–10. Each trace covers twelve exposure settings.
 
 
 ### `main()`
+
+
+
+## [read_detection_half.py](scripts/read_detection_half.py)
+
+Extract Figs. 5-11 data and validate plot selections from arXiv:2409.16856v1.
+
+### `extract(src, dest)`
 
 
 
@@ -1806,6 +1894,18 @@ Wei state_reconstruction path are not exercised by this separated-site fixture.
 ### `main.score(images)`
 
 对每帧减去已知背景 1.5 后调用 C++ solver，返回按同一位点顺序的分数。
+
+## [sample_detection_half.py](scripts/sample_detection_half.py)
+
+Recreate twelve exposure settings with the public optical simulator and 50% loading.
+
+### `batch(args)`
+
+
+
+### `main()`
+
+
 
 ## [summarize_author_detection.py](scripts/summarize_author_detection.py)
 

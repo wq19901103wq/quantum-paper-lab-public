@@ -2333,6 +2333,93 @@ Closed oriented rectangles intersect, including touching boundaries.
 
 
 
+## [cat_concatenated.py](scripts/cat_concatenated.py)
+
+Two-layer Fig.7 Pauli propagation and exact integer Walsh probabilities.
+
+Standard library only. No inner conditional channel generates the main result.
+Index = (syndrome << 2) | (2*logical_x + logical_z).
+
+### `gates(inner, outer)`
+
+Decode each contiguous inner block, H roots, decode outer roots.
+Indices are zero based. Fig.7 descending targets are retained explicitly.
+
+### `propagate(x, z, circuit)`
+
+
+
+### `outcome(x, z, inner, outer)`
+
+
+
+### `columns(inner, outer)`
+
+
+
+### `fwht(values)`
+
+Unnormalized Walsh-Hadamard transform, in place, exact for integers.
+
+### `class Physical()`
+
+
+
+### `Physical.__init__(self, inner, outer)`
+
+
+
+### `Physical.joint(self, numerator, denominator)`
+
+Return exact integer joint numerators over (3*denominator)**N.
+
+F=numerator/denominator, including arbitrary rationals. The inverse
+Walsh division is exact. No clipping, renormalizing or float subtraction.
+
+### `Physical.entropy(self, a, d)`
+
+
+
+### `Physical.root(self, bits=36)`
+
+All bisection points are dyadic; final bracket width 2**(-bits).
+
+### `conditional_entropy(values, total)`
+
+
+
+### `summary(values, total)`
+
+
+
+### `rank(vectors)`
+
+
+
+### `map_checks(model)`
+
+Independent encoded observables: inverse circuit stabilizer commutators.
+
+### `ordered_reference(inner, outer, f)`
+
+Existing cat_capacity masses expanded to *ordered* flags, comparison only.
+
+### `compare_existing(model, a, d)`
+
+
+
+### `single_network_check()`
+
+
+
+### `calculate()`
+
+
+
+### `main()`
+
+
+
 ## [cat_flags_loss.py](scripts/cat_flags_loss.py)
 
 Fixed-coordinate inner flag loss; Python 3.11 standard library only.

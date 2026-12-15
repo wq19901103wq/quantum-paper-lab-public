@@ -1,0 +1,47 @@
+{
+  "experiment": {
+    "id": "qec-cat-concatenated",
+    "direction": "qec",
+    "script": "scripts/cat_concatenated.py",
+    "environment": "../control/.deps/bk98"
+  },
+  "date": "2026-12-16",
+  "status": "passed",
+  "status_scope": "execution",
+  "paper_reproduced": false,
+  "exit_code": 0,
+  "scope": "对 15 个物理位逐门传播 Pauli 错误，再用整数逆 Walsh 变换计算 65,536 项联合分布。",
+  "result": "内 5 外 3 阈值为 0.809522，原文 0.80952。内 3 外 5 为 0.809748，原文 0.81112，差 −0.001372。",
+  "limitations": "两种层序的结果都与分层计算一致。内 3 外 5 和图 8 的偏差仍未解释。",
+  "python": "Python 3.11.15",
+  "dependencies": "Python standard library",
+  "command": [
+    "python3",
+    "-B",
+    "scripts/cat_concatenated.py",
+    "--output",
+    "replay/cat-concatenated/metrics.json"
+  ],
+  "test_command": [
+    "python3",
+    "-B",
+    "-m",
+    "unittest",
+    "discover",
+    "-s",
+    "tests",
+    "-p",
+    "test_cat_concatenated.py"
+  ],
+  "sha256": {
+    "scripts/cat_concatenated.py": "88b927cfa3d25149a075cd77acdfe3df6e6d9b0ccdaf7a428426db30738776a0",
+    "tests/test_cat_concatenated.py": "8a06cfa52851fea2f2b656da048a4e840b43011dad68cc7bd9cc4f079290964b",
+    "results/cat-concatenated-20261216/comparison.csv": "2b7c65ed0aa26f41c98a89a0b2359db2398026f639810e70ac94153849685a88",
+    "results/cat-concatenated-20261216/metrics.json": "2ea59e44483d30dd65c78d79e563c3327f1691c5d26ca75b36373a7dccc0a8bc",
+    "results/cat-concatenated-20261216/protocol.md": "164db2c341cdbf6099f8d85f636cb1097bc3debbda2e676e0bc1f5c190e6dc55",
+    "scripts/cat_axes.py": "5208e5b9fb25f5949b26eb902801c8171680f288b89c63b3adfb7a60c358a867",
+    "scripts/cat_capacity.py": "f665914bb3917154cf1b4eea489ec523841da300f108898fd67bd086f43da01a",
+    "scripts/cat_network.py": "3772ec53f0d0886d7d766036f55bb8cf5c7b7a5269f3f662f3586a69f2f9fc25"
+  },
+  "source_pdf_sha256": "ef2c0745231cbc8001cd9472a70c7a50c31c70951ca7578d96a4a2813ebc0b19"
+}

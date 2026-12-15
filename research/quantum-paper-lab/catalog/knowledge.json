@@ -5772,6 +5772,52 @@
       "topic_ids": [
         "rearrangement"
       ]
+    },
+    {
+      "id": "detection-half-comparison",
+      "path": "directions/imaging-readout/DETECTION_HALF_COMPARISON.md",
+      "title": "Winklmann 图 5–11 的理论界与图像分类",
+      "category": "implementation",
+      "summary": "按 v1 作图表的方差求最优单阈值，再以 50% 装载生成 1,440 张图像，与 55% 的原批次对照。",
+      "topic_ids": [
+        "imaging-readout"
+      ]
+    },
+    {
+      "id": "qnd-ellipses-comparison",
+      "path": "directions/control/QND_ELLIPSES_COMPARISON.md",
+      "title": "Kimble 干涉仪图 5–9 的投影谱",
+      "category": "implementation",
+      "summary": "按 117 个频率点传播协方差和 64 个单位圆边界样本，比较五种无损读出。",
+      "topic_ids": [
+        "kimble-lab",
+        "quantum-squeezing",
+        "reproduction-methods"
+      ]
+    },
+    {
+      "id": "cat-concatenated-comparison",
+      "path": "directions/qec/CAT_CONCATENATED_COMPARISON.md",
+      "title": "DiVincenzo 等图 7 与注 [36] 的两层猫码",
+      "category": "implementation",
+      "summary": "对 15 个物理位逐门传播 Pauli 错误，再用整数逆 Walsh 变换计算 65,536 项联合分布。",
+      "topic_ids": [
+        "noise-qec",
+        "reproduction-methods"
+      ]
+    },
+    {
+      "id": "neutral-sampling-comparison",
+      "path": "directions/control/NEUTRAL_SAMPLING_COMPARISON.md",
+      "title": "Duan 等中性原子门图 3D 的抽样次数",
+      "category": "implementation",
+      "summary": "沿用六节点相位模型，按原子数枚举单次损失，并计算有限次抽样的均值分布。",
+      "topic_ids": [
+        "kimble-lab",
+        "neutral-atom-foundations",
+        "quantum-networks",
+        "reproduction-methods"
+      ]
     }
   ],
   "search_goal_groups": [
@@ -8894,7 +8940,8 @@
         "neutral-motion-grid-comparison",
         "neutral-binary-comparison",
         "neutral-quadrature-comparison",
-        "neutral-exchangeable-comparison"
+        "neutral-exchangeable-comparison",
+        "neutral-sampling-comparison"
       ],
       "relations": [
         {
@@ -8956,6 +9003,11 @@
           "catalog": "runs",
           "id": "control-neutral-exchangeable",
           "reason": "对六个相位节点上的五原子交换对称联合分布，计算四个原子数下的损失。"
+        },
+        {
+          "catalog": "runs",
+          "id": "control-neutral-sampling",
+          "reason": "沿用六节点相位模型，按原子数枚举单次损失，并计算有限次抽样的均值分布。"
         }
       ]
     },
@@ -9610,7 +9662,8 @@
         "dejmps-tolerance-comparison",
         "zen-surface-layouts-comparison",
         "mek-identities-comparison",
-        "dejmps-chsh-comparison"
+        "dejmps-chsh-comparison",
+        "cat-concatenated-comparison"
       ],
       "relations": [
         {
@@ -10122,6 +10175,11 @@
           "catalog": "runs",
           "id": "qec-dejmps-chsh",
           "reason": "计算最大纠缠分数与最大 CHSH 值，比较同一态在局域旋转校正前后的十轮纯化。"
+        },
+        {
+          "catalog": "runs",
+          "id": "qec-cat-concatenated",
+          "reason": "对 15 个物理位逐门传播 Pauli 错误，再用整数逆 Walsh 变换计算 65,536 项联合分布。"
         }
       ]
     },
@@ -10677,7 +10735,8 @@
         "detection-replay-comparison",
         "detection-joint-comparison",
         "detection-mixture-comparison",
-        "detection-counts-comparison"
+        "detection-counts-comparison",
+        "detection-half-comparison"
       ],
       "relations": [
         {
@@ -10819,6 +10878,11 @@
           "catalog": "runs",
           "id": "imaging-readout-detection-counts",
           "reason": "在每档 16 万个位点下枚举空位与占据数，检查五种算法的 80 个折点能否由整数错分数得到。"
+        },
+        {
+          "catalog": "runs",
+          "id": "imaging-readout-detection-half",
+          "reason": "按 v1 作图表的方差求最优单阈值，再以 50% 装载生成 1,440 张图像，与 55% 的原批次对照。"
         }
       ]
     },
@@ -11631,7 +11695,10 @@
         "zen-surface-layouts-comparison",
         "mek-identities-comparison",
         "dejmps-chsh-comparison",
-        "boozer-modes-comparison"
+        "boozer-modes-comparison",
+        "qnd-ellipses-comparison",
+        "cat-concatenated-comparison",
+        "neutral-sampling-comparison"
       ],
       "relations": [
         {
@@ -12718,6 +12785,21 @@
           "catalog": "runs",
           "id": "control-boozer-modes",
           "reason": "对双偏振和 32 个铯原子态求稳态，另做 32 条量子跳跃轨迹，计算 5 ns 平滑后的零延迟关联。"
+        },
+        {
+          "catalog": "runs",
+          "id": "control-qnd-ellipses",
+          "reason": "按 117 个频率点传播协方差和 64 个单位圆边界样本，比较五种无损读出。"
+        },
+        {
+          "catalog": "runs",
+          "id": "qec-cat-concatenated",
+          "reason": "对 15 个物理位逐门传播 Pauli 错误，再用整数逆 Walsh 变换计算 65,536 项联合分布。"
+        },
+        {
+          "catalog": "runs",
+          "id": "control-neutral-sampling",
+          "reason": "沿用六节点相位模型，按原子数枚举单次损失，并计算有限次抽样的均值分布。"
         }
       ]
     },
@@ -13335,7 +13417,9 @@
         "boozer-dark-comparison",
         "zhang-gain-comparison",
         "w-paths-comparison",
-        "boozer-modes-comparison"
+        "boozer-modes-comparison",
+        "qnd-ellipses-comparison",
+        "neutral-sampling-comparison"
       ],
       "relations": [
         {
@@ -15409,6 +15493,16 @@
           "catalog": "runs",
           "id": "control-boozer-modes",
           "reason": "对双偏振和 32 个铯原子态求稳态，另做 32 条量子跳跃轨迹，计算 5 ns 平滑后的零延迟关联。"
+        },
+        {
+          "catalog": "runs",
+          "id": "control-qnd-ellipses",
+          "reason": "按 117 个频率点传播协方差和 64 个单位圆边界样本，比较五种无损读出。"
+        },
+        {
+          "catalog": "runs",
+          "id": "control-neutral-sampling",
+          "reason": "沿用六节点相位模型，按原子数枚举单次损失，并计算有限次抽样的均值分布。"
         }
       ]
     },
@@ -15737,7 +15831,8 @@
         "neutral-exchangeable-comparison",
         "cpf-delay-comparison",
         "zhang-gain-comparison",
-        "w-paths-comparison"
+        "w-paths-comparison",
+        "neutral-sampling-comparison"
       ],
       "relations": [
         {
@@ -16184,6 +16279,11 @@
           "catalog": "runs",
           "id": "control-w-paths",
           "reason": "将单个输入到输出的振幅乘以 √0.6，在两种归一方式下比较 16 个位置的 37 个原图读数。"
+        },
+        {
+          "catalog": "runs",
+          "id": "control-neutral-sampling",
+          "reason": "沿用六节点相位模型，按原子数枚举单次损失，并计算有限次抽样的均值分布。"
         }
       ]
     },
@@ -16602,7 +16702,8 @@
         "broadband-network-comparison",
         "qnd-layer-comparison",
         "bk-view-comparison",
-        "takeno-threshold-comparison"
+        "takeno-threshold-comparison",
+        "qnd-ellipses-comparison"
       ],
       "relations": [
         {
@@ -16829,6 +16930,11 @@
           "catalog": "runs",
           "id": "control-takeno-threshold",
           "reason": "将九档黑方块的两支光谱、实测增益、整体阈值与式（3）联立。"
+        },
+        {
+          "catalog": "runs",
+          "id": "control-qnd-ellipses",
+          "reason": "按 117 个频率点传播协方差和 64 个单位圆边界样本，比较五种无损读出。"
         }
       ]
     },
@@ -21075,7 +21181,8 @@
         "neutral-motion-grid-comparison",
         "neutral-binary-comparison",
         "neutral-quadrature-comparison",
-        "neutral-exchangeable-comparison"
+        "neutral-exchangeable-comparison",
+        "neutral-sampling-comparison"
       ],
       "related_source_ids": [
         "kimble-author-feed"
@@ -22351,7 +22458,8 @@
         "qnd-spectrum-comparison",
         "qnd-loss-comparison",
         "qnd-source-comparison",
-        "qnd-layer-comparison"
+        "qnd-layer-comparison",
+        "qnd-ellipses-comparison"
       ],
       "related_source_ids": [
         "kimble-author-feed"
@@ -29918,7 +30026,8 @@
         "cat-caps-comparison",
         "cat-network-comparison",
         "cat-registration-comparison",
-        "cat-flags-loss-comparison"
+        "cat-flags-loss-comparison",
+        "cat-concatenated-comparison"
       ],
       "version": "arXiv:quant-ph/9706061v3，1998-11-03",
       "reading_level": "selected-sections",

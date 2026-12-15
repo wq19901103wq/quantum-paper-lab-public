@@ -1,0 +1,47 @@
+{
+  "experiment": {
+    "id": "control-neutral-sampling",
+    "direction": "control",
+    "script": "scripts/neutral_sampling.py",
+    "environment": ".deps/bk98"
+  },
+  "date": "2026-12-16",
+  "status": "passed",
+  "status_scope": "execution",
+  "paper_reproduced": false,
+  "exit_code": 0,
+  "scope": "沿用六节点相位模型，按原子数枚举单次损失，并计算有限次抽样的均值分布。",
+  "result": "正文衰减下，N=2 原图为 0.075154，计算均值为 0.141338，最低也有 0.138667。四种原子数均超差。",
+  "limitations": "限于六节点均匀相位模型。作者未说明运动相位分布和重复次数。",
+  "python": "Python 3.11.15",
+  "dependencies": "Python standard library",
+  "command": [
+    "python3",
+    "-B",
+    "scripts/neutral_sampling.py",
+    "--output",
+    "replay/neutral-sampling/metrics.json"
+  ],
+  "test_command": [
+    "python3",
+    "-B",
+    "-m",
+    "unittest",
+    "discover",
+    "-s",
+    "tests",
+    "-p",
+    "test_neutral_sampling.py"
+  ],
+  "sha256": {
+    "scripts/neutral_sampling.py": "8aa661475867e284b234e7e71ec71e1bf5b4dd41ff3d15456fd78dbeb10eda3f",
+    "tests/test_neutral_sampling.py": "30bab8153f14cb30a0bc5db179d3f2195754afbec6494085de68b19cc5921372",
+    "results/neutral-sampling-20261216/comparison.csv": "899562dd19374fae9d7b13efc7435a44770f05b8a4e8f2f4d28e9c46c584543f",
+    "results/neutral-sampling-20261216/metrics.json": "3b88875321394c85c0b11ad940fa5138e8866d5af92a9ba00d047bd0f107d30d",
+    "results/neutral-sampling-20261216/protocol.md": "7faa846736239dc4325ecccdeef8765c1ac26b142520b6a365cf84d8730e79ca",
+    "scripts/neutral_exchangeable.py": "3919547349938d692131145cb494eed23f83993b941ac9479ea9979e1f5d2d8f",
+    "results/neutral-quadrature-20261216/metrics.json": "8bca6b34e8cc27e649f0f1fa21eaccc21737272383cfcca33bd216f2fc6dad04",
+    "results/neutral-exchangeable-20261216/metrics.json": "d5d0d743a985cc145352450a6abb1fc9273fb071d22f6753381ef858e1c51ef8"
+  },
+  "source_pdf_sha256": "2b32440ed910e58ab43af20d5b76d29d5e54a6c1c4b8a935a5a2a4e51ff91a8e"
+}

@@ -12,9 +12,9 @@
 
 ## 仿真复现进展
 
-五个方向共登记 [64 篇论文](research/quantum-paper-lab/PAPERS.md)，**35 篇有仿真复现成果，其中 4 篇整篇达标、31 篇部分复现**。整篇达标要求模型、方法、基线、训练预算和结果选取规则与原文一致。部分复现按论文去重，下表的 30 篇加上单列的 [Sivak 等的图 5c](#图-5c-的规模效应)，每篇只算一次。公开实验数据的离线重算另列。
+五个方向共登记 [64 篇论文](research/quantum-paper-lab/PAPERS.md)，**36 篇有仿真复现成果，其中 4 篇整篇达标、32 篇部分复现**。整篇达标要求模型、方法、基线、训练预算和结果选取规则与原文一致。部分复现按论文去重，下表的 31 篇加上单列的 [Sivak 等的图 5c](#图-5c-的规模效应)，每篇只算一次。公开实验数据的离线重算另列。
 
-按运行进度统计，58 篇已有运行记录，包含整篇达标的 4 篇、运行了参考实现的 33 篇、跑通部分作者工程的 16 篇和跑通配套基线的 5 篇。其余 4 篇还缺实现条件，2 篇是背景或综述。可查阅 [450 条运行记录](research/quantum-paper-lab/catalog/runs.json)、[复算示例](research/quantum-paper-lab/docs/REPRODUCTION_DIAGNOSIS.md)和[外部依赖说明](SYNC_SCOPE.md)。
+按运行进度统计，58 篇已有运行记录，包含整篇达标的 4 篇、运行了参考实现的 33 篇、跑通部分作者工程的 16 篇和跑通配套基线的 5 篇。其余 4 篇还缺实现条件，2 篇是背景或综述。可查阅 [454 条运行记录](research/quantum-paper-lab/catalog/runs.json)、[复算示例](research/quantum-paper-lab/docs/REPRODUCTION_DIAGNOSIS.md)和[外部依赖说明](SYNC_SCOPE.md)。
 
 ### 整篇仿真达标
 
@@ -38,6 +38,7 @@
 
 | 论文与对照报告 | 复现到哪一步 |
 | --- | --- |
+| [Winklmann 等，原子检测图 5](research/quantum-paper-lab/directions/imaging-readout/DETECTION_HALF_COMPARISON.md) | 给定作者的方差，独立求阈值与两类错误率，[六条理论曲线](research/quantum-paper-lab/directions/imaging-readout/results/detection-half-20261216/theory.png)的 48 个源表点全部通过。用本地相机模型的方差时为 0/48。仅计给定方差后的分类计算。 |
 | [Hu 等，GraphQEC 图 S1](research/quantum-paper-lab/directions/qec/GRAPHQEC_COLOR_COMPARISON.md) | 码距 3 的神经网络和 Concat-Matching 基线[两条曲线](research/quantum-paper-lab/directions/qec/results/graphqec-color-20261216/comparison.png)共 28/28 点通过。表 1 的 BP-OSD 得 0.036635，原文 0.0384，仍超差。 |
 | [Kuzmanović 等，失谐鲁棒量子门](research/quantum-paper-lab/directions/control/ROBUST_WAVEFORMS_COMPARISON.md) | 按图 6 脉冲演化，图 5 训练区四个平方系数 [748/748 点吻合](research/quantum-paper-lab/directions/control/results/robust-waveforms-20261215/comparison.png)。图 6 不保真度仅 59/179 个可读点吻合，未还原训练。 |
 | [Bausch 等，AlphaQubit](research/quantum-paper-lab/directions/qec/ALPHA_READOUT_COMPARISON.md) | 扩展数据图 2a 的三态密度 183/183 个折点吻合。按图注先验计算的后验有 833/1035 项吻合。未完成解码器训练。 |
@@ -78,6 +79,17 @@
 - **[144 比特 gross 码](research/quantum-paper-lab/directions/qec/LAHIRI_GROSS_COMPARISON.md)** 按附录给出的物理态制备，电路深度为 15，共 828 个双比特门。一至六阶均未出现未报警且超过纠错容限的故障。作者的逻辑位编号仍待确认。
 
 </details>
+
+### 已知方差能否算出原图的误报和漏报率
+
+Winklmann 图 5 给定约半数邻位占据、57.627 个光电子时，源表漏报率为 0.00367。用表中的方差求分类阈值，得到 0.00367424，差 +0.00000424。换为本地相机方差，漏报率降至 0.00215999。另用 50% 装载概率生成 1,440 张图像，对照[图 11 的五种方法](research/quantum-paper-lab/directions/imaging-readout/results/detection-half-20261216/comparison.png)。
+
+| 论文与复跑 | 本次结果 | 范围与缺口 |
+|---|---|---|
+| [Winklmann 图 5–11 的理论界与图像分类](research/quantum-paper-lab/directions/imaging-readout/DETECTION_HALF_COMPARISON.md) | 给定原表方差，图 5 六条理论曲线 48/48 点通过。用本地相机模型计算方差，0/48 点通过。 | 图 6–10 的七种配置在 50% 装载下通过 60/168 点。图 11 两率同时通过 1/40 组，相机配置和实际阈值程序仍缺。 |
+| [Kimble 干涉仪图 5–9 的投影谱](research/quantum-paper-lab/directions/control/QND_ELLIPSES_COMPARISON.md) | 五组投影谱均与原式吻合。图 7 和图 8 在同一频率的噪声椭圆不同，读出谱相同。 | 图 5–9 是示意图，比较对象为原文方程。图 4 固定角虚线仍只通过 16/117 点。 |
+| [DiVincenzo 等图 7 与注 [36] 的两层猫码](research/quantum-paper-lab/directions/qec/CAT_CONCATENATED_COMPARISON.md) | 内 5 外 3 阈值为 0.809522，原文 0.80952。内 3 外 5 为 0.809748，原文 0.81112，差 −0.001372。 | 两种层序的结果都与分层计算一致。内 3 外 5 和图 8 的偏差仍未解释。 |
+| [Duan 等中性原子门图 3D 的抽样次数](research/quantum-paper-lab/directions/control/NEUTRAL_SAMPLING_COMPARISON.md) | 正文衰减下，N=2 原图为 0.075154，计算均值为 0.141338，最低也有 0.138667。四种原子数均超差。 | 限于六节点均匀相位模型。作者未说明运动相位分布和重复次数。 |
 
 ### 电路等式、光子关联和同批初态的对照
 

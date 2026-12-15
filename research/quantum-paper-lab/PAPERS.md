@@ -1,6 +1,6 @@
 # 逐篇实现清单
 
-共 64 篇，450 项运行记录（含本地模拟与分析）；完整复现 4 篇。
+共 64 篇，454 项运行记录（含本地模拟与分析）；完整复现 4 篇。
 
 查跨方向的论文、方法和原文，可打开 [AI × 量子计算逐篇书目](docs/AI_QUANTUM_PAPERS.md)。本表按实现登记统计。
 
@@ -11,9 +11,9 @@
 | 方向 | 篇数 | 当前状态 |
 | --- | ---: | --- |
 | [原子重排](directions/rearrangement/PAPERS.md) | 10 | 72 项运行记录；完整复现 0 篇 |
-| [成像、光镊生成与读出](directions/imaging-readout/PAPERS.md) | 7 | 41 项运行记录；完整复现 0 篇 |
-| [实验控制与自动优化](directions/control/PAPERS.md) | 28 | 180 项运行记录；完整复现 1 篇 |
-| [纠错与神经解码](directions/qec/PAPERS.md) | 17 | 145 项运行记录；完整复现 3 篇 |
+| [成像、光镊生成与读出](directions/imaging-readout/PAPERS.md) | 7 | 42 项运行记录；完整复现 0 篇 |
+| [实验控制与自动优化](directions/control/PAPERS.md) | 28 | 182 项运行记录；完整复现 1 篇 |
+| [纠错与神经解码](directions/qec/PAPERS.md) | 17 | 146 项运行记录；完整复现 3 篇 |
 | [编译与调度](directions/compilation/PAPERS.md) | 2 | 12 项运行记录；完整复现 0 篇 |
 
 状态分布：
@@ -477,3 +477,7 @@
 - [Deutsch 式（11）和 CHSH 不等式](directions/qec/results/dejmps-chsh-20261216/metrics.json)：A=0.75 时完全纠缠分数为 0.75，最大 CHSH 值为 1.88562。旋转后固定 Bell 态布居均为 0.25，先校正再纯化，十轮后分数接近 1。 限制：见证满足原文存在性主张。正文所说约千倍的初值和停止条件仍未知。
 - [Boozer 图 12c、d 及图 13、14 的零延迟关联](directions/control/results/boozer-modes-20261216/metrics.json)：图 12c、d 仅两个原点吻合。图 13、14 的零延迟关联为 0.162 和 0.241，分别比正文约值低 0.138 和 0.359。 限制：实际赝场、失谐、偶极归一化及轨迹预算未确认。尚缺运动模型和完整时延曲线。
 - [QRM 的几何配对与四轮调度](directions/rearrangement/results/qrm-supply-20261216/metrics.json)：原来 100 块板均能给全部 900 个目标分配不同原子。固定调度四轮后没有一块填满，共缺 1,167 个位置。 限制：匹配放宽了移动和碰撞限制。原文四轮调度的使能时序仍缺。
+- [Winklmann 图 5–11 的理论界与图像分类](directions/imaging-readout/results/detection-half-20261216/metrics.json)：给定原表方差，图 5 六条理论曲线 48/48 点通过。用本地相机模型计算方差，0/48 点通过。 限制：图 6–10 的七种配置在 50% 装载下通过 60/168 点。图 11 两率同时通过 1/40 组，相机配置和实际阈值程序仍缺。
+- [Kimble 干涉仪图 5–9 的投影谱](directions/control/results/qnd-ellipses-20261216/metrics.json)：五组投影谱均与原式吻合。图 7 和图 8 在同一频率的噪声椭圆不同，读出谱相同。 限制：图 5–9 是示意图，比较对象为原文方程。图 4 固定角虚线仍只通过 16/117 点。
+- [DiVincenzo 等图 7 与注 [36] 的两层猫码](directions/qec/results/cat-concatenated-20261216/metrics.json)：内 5 外 3 阈值为 0.809522，原文 0.80952。内 3 外 5 为 0.809748，原文 0.81112，差 −0.001372。 限制：两种层序的结果都与分层计算一致。内 3 外 5 和图 8 的偏差仍未解释。
+- [Duan 等中性原子门图 3D 的抽样次数](directions/control/results/neutral-sampling-20261216/metrics.json)：正文衰减下，N=2 原图为 0.075154，计算均值为 0.141338，最低也有 0.138667。四种原子数均超差。 限制：限于六节点均匀相位模型。作者未说明运动相位分布和重复次数。

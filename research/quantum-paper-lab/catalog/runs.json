@@ -4664,6 +4664,46 @@
       "metrics_path": "directions/rearrangement/results/qrm-supply-20261216/metrics.json",
       "run_path": "directions/rearrangement/results/qrm-supply-20261216/run.json",
       "paper_reproduced": false
+    },
+    {
+      "id": "imaging-readout-detection-half",
+      "direction": "imaging-readout",
+      "title": "Winklmann 图 5–11 的理论界与图像分类",
+      "summary": "给定原表方差，图 5 六条理论曲线 48/48 点通过。用本地相机模型计算方差，0/48 点通过。",
+      "limitations": "图 6–10 的七种配置在 50% 装载下通过 60/168 点。图 11 两率同时通过 1/40 组，相机配置和实际阈值程序仍缺。",
+      "metrics_path": "directions/imaging-readout/results/detection-half-20261216/metrics.json",
+      "run_path": "directions/imaging-readout/results/detection-half-20261216/run.json",
+      "paper_reproduced": false
+    },
+    {
+      "id": "control-qnd-ellipses",
+      "direction": "control",
+      "title": "Kimble 干涉仪图 5–9 的投影谱",
+      "summary": "五组投影谱均与原式吻合。图 7 和图 8 在同一频率的噪声椭圆不同，读出谱相同。",
+      "limitations": "图 5–9 是示意图，比较对象为原文方程。图 4 固定角虚线仍只通过 16/117 点。",
+      "metrics_path": "directions/control/results/qnd-ellipses-20261216/metrics.json",
+      "run_path": "directions/control/results/qnd-ellipses-20261216/run.json",
+      "paper_reproduced": false
+    },
+    {
+      "id": "qec-cat-concatenated",
+      "direction": "qec",
+      "title": "DiVincenzo 等图 7 与注 [36] 的两层猫码",
+      "summary": "内 5 外 3 阈值为 0.809522，原文 0.80952。内 3 外 5 为 0.809748，原文 0.81112，差 −0.001372。",
+      "limitations": "两种层序的结果都与分层计算一致。内 3 外 5 和图 8 的偏差仍未解释。",
+      "metrics_path": "directions/qec/results/cat-concatenated-20261216/metrics.json",
+      "run_path": "directions/qec/results/cat-concatenated-20261216/run.json",
+      "paper_reproduced": false
+    },
+    {
+      "id": "control-neutral-sampling",
+      "direction": "control",
+      "title": "Duan 等中性原子门图 3D 的抽样次数",
+      "summary": "正文衰减下，N=2 原图为 0.075154，计算均值为 0.141338，最低也有 0.138667。四种原子数均超差。",
+      "limitations": "限于六节点均匀相位模型。作者未说明运动相位分布和重复次数。",
+      "metrics_path": "directions/control/results/neutral-sampling-20261216/metrics.json",
+      "run_path": "directions/control/results/neutral-sampling-20261216/run.json",
+      "paper_reproduced": false
     }
   ]
 }

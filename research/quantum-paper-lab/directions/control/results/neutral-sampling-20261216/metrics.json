@@ -1,0 +1,622 @@
+{
+  "K": 6,
+  "dt": 0.05,
+  "exchange_sha256": "d5d0d743a985cc145352450a6abb1fc9273fb071d22f6753381ef858e1c51ef8",
+  "interval_method": "binomial Chernoff KL inversion; union bound over 40 cells; independent-N product",
+  "models": {
+    "half": {
+      "a": 0.5,
+      "distributions": {
+        "2": {
+          "configurations": 36,
+          "difference": 0.0004634492465316331,
+          "exchangeable_uniform_error": 1.3877787807814457e-17,
+          "maximum": 0.07729614480763364,
+          "mean": 0.07561703286427907,
+          "minimum": 0.07417121162448004,
+          "multisets": 21,
+          "paper": 0.07515358361774743,
+          "passed": false,
+          "phase_weight_sum": 36,
+          "quadrature_error": 0.0,
+          "single_success_weight": 0,
+          "tolerance": 0.00022184300341296929,
+          "variance": 1.1418557016920375e-06
+        },
+        "3": {
+          "configurations": 216,
+          "difference": -0.0005688646225010668,
+          "exchangeable_uniform_error": 0.0,
+          "maximum": 0.07531827434816951,
+          "mean": 0.07212738111128733,
+          "minimum": 0.07063174416490935,
+          "multisets": 56,
+          "paper": 0.0726962457337884,
+          "passed": false,
+          "phase_weight_sum": 216,
+          "quadrature_error": 0.0,
+          "single_success_weight": 36,
+          "tolerance": 0.00022184300341296929,
+          "variance": 1.4509857709574636e-06
+        },
+        "4": {
+          "configurations": 1296,
+          "difference": -0.0004685434362677876,
+          "exchangeable_uniform_error": 0.0,
+          "maximum": 0.067400364979301,
+          "mean": 0.06318333369683801,
+          "minimum": 0.061893423393864805,
+          "multisets": 126,
+          "paper": 0.0636518771331058,
+          "passed": false,
+          "phase_weight_sum": 1296,
+          "quadrature_error": 0.0,
+          "single_success_weight": 0,
+          "tolerance": 0.00022184300341296929,
+          "variance": 1.280439453533489e-06
+        },
+        "5": {
+          "configurations": 7776,
+          "difference": 0.0007281192047593407,
+          "exchangeable_uniform_error": 0.0,
+          "maximum": 0.058470257866014765,
+          "mean": 0.053697402481209855,
+          "minimum": 0.052602750665476275,
+          "multisets": 252,
+          "paper": 0.052969283276450514,
+          "passed": false,
+          "phase_weight_sum": 7776,
+          "quadrature_error": 0.0,
+          "single_success_weight": 2040,
+          "tolerance": 0.00022184300341296929,
+          "variance": 9.816834435591703e-07
+        }
+      },
+      "independent": {
+        "1": {
+          "per_N": {
+            "2": {
+              "interval": [
+                0.0,
+                0.0
+              ],
+              "method": "exact enumeration",
+              "probability": 0.0
+            },
+            "3": {
+              "interval": [
+                0.16666666666666666,
+                0.16666666666666666
+              ],
+              "method": "exact enumeration",
+              "probability": 0.16666666666666666
+            },
+            "4": {
+              "interval": [
+                0.0,
+                0.0
+              ],
+              "method": "exact enumeration",
+              "probability": 0.0
+            },
+            "5": {
+              "interval": [
+                0.2623456790123457,
+                0.2623456790123457
+              ],
+              "method": "exact enumeration",
+              "probability": 0.2623456790123457
+            }
+          },
+          "simultaneous_interval": [
+            0.0,
+            0.0
+          ],
+          "simultaneous_probability": 0.0
+        },
+        "100": {
+          "per_N": {
+            "2": {
+              "hits": 2307,
+              "interval": [
+                0.010641708698361006,
+                0.012476337301544016
+              ],
+              "method": "fixed-seed Monte Carlo; Chernoff interval",
+              "probability": 0.011535,
+              "trials": 200000
+            },
+            "3": {
+              "hits": 567,
+              "interval": [
+                0.0024024357561542196,
+                0.0033164553263093635
+              ],
+              "method": "fixed-seed Monte Carlo; Chernoff interval",
+              "probability": 0.002835,
+              "trials": 200000
+            },
+            "4": {
+              "hits": 3503,
+              "interval": [
+                0.016411868303002446,
+                0.018665590648122843
+              ],
+              "method": "fixed-seed Monte Carlo; Chernoff interval",
+              "probability": 0.017515,
+              "trials": 200000
+            },
+            "5": {
+              "hits": 0,
+              "interval": [
+                0.0,
+                3.688811415786166e-05
+              ],
+              "method": "fixed-seed Monte Carlo; Chernoff interval",
+              "probability": 0.0,
+              "trials": 200000
+            }
+          },
+          "simultaneous_interval": [
+            0.0,
+            2.8489803216040456e-11
+          ],
+          "simultaneous_probability": 0.0
+        },
+        "16": {
+          "per_N": {
+            "2": {
+              "hits": 36070,
+              "interval": [
+                0.1770633269477024,
+                0.1836681162935522
+              ],
+              "method": "fixed-seed Monte Carlo; Chernoff interval",
+              "probability": 0.18035,
+              "trials": 200000
+            },
+            "3": {
+              "hits": 24221,
+              "interval": [
+                0.11832137465596858,
+                0.12392589630040601
+              ],
+              "method": "fixed-seed Monte Carlo; Chernoff interval",
+              "probability": 0.121105,
+              "trials": 200000
+            },
+            "4": {
+              "hits": 35348,
+              "interval": [
+                0.1734795309218817,
+                0.1800322674240228
+              ],
+              "method": "fixed-seed Monte Carlo; Chernoff interval",
+              "probability": 0.17674,
+              "trials": 200000
+            },
+            "5": {
+              "hits": 2030,
+              "interval": [
+                0.009312984201059088,
+                0.011035197561983954
+              ],
+              "method": "fixed-seed Monte Carlo; Chernoff interval",
+              "probability": 0.01015,
+              "trials": 200000
+            }
+          },
+          "simultaneous_interval": [
+            3.384768200477483e-05,
+            4.521955711225679e-05
+          ],
+          "simultaneous_probability": 3.918132455497925e-05
+        },
+        "32": {
+          "per_N": {
+            "2": {
+              "hits": 20087,
+              "interval": [
+                0.09787287151442017,
+                0.10303643264440648
+              ],
+              "method": "fixed-seed Monte Carlo; Chernoff interval",
+              "probability": 0.100435,
+              "trials": 200000
+            },
+            "3": {
+              "hits": 11397,
+              "interval": [
+                0.05501562604495749,
+                0.05899795190679307
+              ],
+              "method": "fixed-seed Monte Carlo; Chernoff interval",
+              "probability": 0.056985,
+              "trials": 200000
+            },
+            "4": {
+              "hits": 22345,
+              "interval": [
+                0.10903821683508409,
+                0.11444997678717633
+              ],
+              "method": "fixed-seed Monte Carlo; Chernoff interval",
+              "probability": 0.111725,
+              "trials": 200000
+            },
+            "5": {
+              "hits": 89,
+              "interval": [
+                0.0002875410598018793,
+                0.0006515089758594717
+              ],
+              "method": "fixed-seed Monte Carlo; Chernoff interval",
+              "probability": 0.000445,
+              "trials": 200000
+            }
+          },
+          "simultaneous_interval": [
+            1.6882120640074786e-07,
+            4.532771868455693e-07
+          ],
+          "simultaneous_probability": 2.845483101668719e-07
+        },
+        "4": {
+          "per_N": {
+            "2": {
+              "hits": 40737,
+              "interval": [
+                0.20024035443794205,
+                0.2071587934069207
+              ],
+              "method": "fixed-seed Monte Carlo; Chernoff interval",
+              "probability": 0.203685,
+              "trials": 200000
+            },
+            "3": {
+              "hits": 35105,
+              "interval": [
+                0.17227346307110097,
+                0.17880845479059296
+              ],
+              "method": "fixed-seed Monte Carlo; Chernoff interval",
+              "probability": 0.175525,
+              "trials": 200000
+            },
+            "4": {
+              "hits": 37560,
+              "interval": [
+                0.18446079352943576,
+                0.1911699168775745
+              ],
+              "method": "fixed-seed Monte Carlo; Chernoff interval",
+              "probability": 0.1878,
+              "trials": 200000
+            },
+            "5": {
+              "hits": 29297,
+              "interval": [
+                0.14346528132036032,
+                0.14953949310851958
+              ],
+              "method": "fixed-seed Monte Carlo; Chernoff interval",
+              "probability": 0.146485,
+              "trials": 200000
+            }
+          },
+          "simultaneous_interval": [
+            0.0009128951005688195,
+            0.0010589290886331283
+          ],
+          "simultaneous_probability": 0.000983528099822024
+        }
+      },
+      "nested_single": {
+        "configurations": 7776,
+        "probability": 0.0,
+        "success_weight": 0
+      }
+    },
+    "printed": {
+      "a": 1.0,
+      "distributions": {
+        "2": {
+          "configurations": 36,
+          "difference": 0.06618429121257974,
+          "exchangeable_uniform_error": 0.0,
+          "maximum": 0.14442065674505605,
+          "mean": 0.14133787483032717,
+          "minimum": 0.13866739226755448,
+          "multisets": 21,
+          "paper": 0.07515358361774743,
+          "passed": false,
+          "phase_weight_sum": 36,
+          "quadrature_error": 0.0,
+          "single_success_weight": 0,
+          "tolerance": 0.00022184300341296929,
+          "variance": 3.880834965295409e-06
+        },
+        "3": {
+          "configurations": 216,
+          "difference": 0.06319196048653707,
+          "exchangeable_uniform_error": 0.0,
+          "maximum": 0.141801119070448,
+          "mean": 0.13588820622032546,
+          "minimum": 0.1331138819442891,
+          "multisets": 56,
+          "paper": 0.0726962457337884,
+          "passed": false,
+          "phase_weight_sum": 216,
+          "quadrature_error": 2.7755575615628914e-17,
+          "single_success_weight": 0,
+          "tolerance": 0.00022184300341296929,
+          "variance": 5.006635478088293e-06
+        },
+        "4": {
+          "configurations": 1296,
+          "difference": 0.0563062234872459,
+          "exchangeable_uniform_error": 1.3877787807814457e-17,
+          "maximum": 0.12783639401228344,
+          "mean": 0.1199581006203517,
+          "minimum": 0.1175449933730888,
+          "multisets": 126,
+          "paper": 0.0636518771331058,
+          "passed": false,
+          "phase_weight_sum": 1296,
+          "quadrature_error": 0.0,
+          "single_success_weight": 0,
+          "tolerance": 0.00022184300341296929,
+          "variance": 4.483097472514796e-06
+        },
+        "5": {
+          "configurations": 7776,
+          "difference": 0.04971750301669802,
+          "exchangeable_uniform_error": 0.0,
+          "maximum": 0.11167129042165587,
+          "mean": 0.10268678629314854,
+          "minimum": 0.10062484971701083,
+          "multisets": 252,
+          "paper": 0.052969283276450514,
+          "passed": false,
+          "phase_weight_sum": 7776,
+          "quadrature_error": 0.0,
+          "single_success_weight": 0,
+          "tolerance": 0.00022184300341296929,
+          "variance": 3.485273029408421e-06
+        }
+      },
+      "independent": {
+        "1": {
+          "per_N": {
+            "2": {
+              "interval": [
+                0.0,
+                0.0
+              ],
+              "method": "exact support exclusion",
+              "probability": 0.0
+            },
+            "3": {
+              "interval": [
+                0.0,
+                0.0
+              ],
+              "method": "exact support exclusion",
+              "probability": 0.0
+            },
+            "4": {
+              "interval": [
+                0.0,
+                0.0
+              ],
+              "method": "exact support exclusion",
+              "probability": 0.0
+            },
+            "5": {
+              "interval": [
+                0.0,
+                0.0
+              ],
+              "method": "exact support exclusion",
+              "probability": 0.0
+            }
+          },
+          "simultaneous_interval": [
+            0.0,
+            0.0
+          ],
+          "simultaneous_probability": 0.0
+        },
+        "100": {
+          "per_N": {
+            "2": {
+              "interval": [
+                0.0,
+                0.0
+              ],
+              "method": "exact support exclusion",
+              "probability": 0.0
+            },
+            "3": {
+              "interval": [
+                0.0,
+                0.0
+              ],
+              "method": "exact support exclusion",
+              "probability": 0.0
+            },
+            "4": {
+              "interval": [
+                0.0,
+                0.0
+              ],
+              "method": "exact support exclusion",
+              "probability": 0.0
+            },
+            "5": {
+              "interval": [
+                0.0,
+                0.0
+              ],
+              "method": "exact support exclusion",
+              "probability": 0.0
+            }
+          },
+          "simultaneous_interval": [
+            0.0,
+            0.0
+          ],
+          "simultaneous_probability": 0.0
+        },
+        "16": {
+          "per_N": {
+            "2": {
+              "interval": [
+                0.0,
+                0.0
+              ],
+              "method": "exact support exclusion",
+              "probability": 0.0
+            },
+            "3": {
+              "interval": [
+                0.0,
+                0.0
+              ],
+              "method": "exact support exclusion",
+              "probability": 0.0
+            },
+            "4": {
+              "interval": [
+                0.0,
+                0.0
+              ],
+              "method": "exact support exclusion",
+              "probability": 0.0
+            },
+            "5": {
+              "interval": [
+                0.0,
+                0.0
+              ],
+              "method": "exact support exclusion",
+              "probability": 0.0
+            }
+          },
+          "simultaneous_interval": [
+            0.0,
+            0.0
+          ],
+          "simultaneous_probability": 0.0
+        },
+        "32": {
+          "per_N": {
+            "2": {
+              "interval": [
+                0.0,
+                0.0
+              ],
+              "method": "exact support exclusion",
+              "probability": 0.0
+            },
+            "3": {
+              "interval": [
+                0.0,
+                0.0
+              ],
+              "method": "exact support exclusion",
+              "probability": 0.0
+            },
+            "4": {
+              "interval": [
+                0.0,
+                0.0
+              ],
+              "method": "exact support exclusion",
+              "probability": 0.0
+            },
+            "5": {
+              "interval": [
+                0.0,
+                0.0
+              ],
+              "method": "exact support exclusion",
+              "probability": 0.0
+            }
+          },
+          "simultaneous_interval": [
+            0.0,
+            0.0
+          ],
+          "simultaneous_probability": 0.0
+        },
+        "4": {
+          "per_N": {
+            "2": {
+              "interval": [
+                0.0,
+                0.0
+              ],
+              "method": "exact support exclusion",
+              "probability": 0.0
+            },
+            "3": {
+              "interval": [
+                0.0,
+                0.0
+              ],
+              "method": "exact support exclusion",
+              "probability": 0.0
+            },
+            "4": {
+              "interval": [
+                0.0,
+                0.0
+              ],
+              "method": "exact support exclusion",
+              "probability": 0.0
+            },
+            "5": {
+              "interval": [
+                0.0,
+                0.0
+              ],
+              "method": "exact support exclusion",
+              "probability": 0.0
+            }
+          },
+          "simultaneous_interval": [
+            0.0,
+            0.0
+          ],
+          "simultaneous_probability": 0.0
+        }
+      },
+      "nested_single": {
+        "configurations": 7776,
+        "probability": 0.0,
+        "success_weight": 0
+      }
+    }
+  },
+  "paper_reproduced": false,
+  "reference": {
+    "2": 0.07515358361774743,
+    "3": 0.0726962457337884,
+    "4": 0.0636518771331058,
+    "5": 0.052969283276450514
+  },
+  "repeats": [
+    1,
+    4,
+    16,
+    32,
+    100
+  ],
+  "scope": "Fig.3D finite K=6 iid uniform phase diagnostic",
+  "seed": 50505420261216,
+  "simultaneous_confidence_at_least": 0.95,
+  "source_sha256": "8bca6b34e8cc27e649f0f1fa21eaccc21737272383cfcca33bd216f2fc6dad04",
+  "tolerance": 0.00022184300341296929,
+  "trials_per_N": 200000
+}

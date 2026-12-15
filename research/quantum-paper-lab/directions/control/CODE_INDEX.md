@@ -5310,6 +5310,46 @@ One bright amplitude per occupied phase, with integrated loss/output.
 
 
 
+## [neutral_sampling.py](scripts/neutral_sampling.py)
+
+Finite iid phase-sampling diagnostic; Python 3.11 standard library only.
+
+### `configuration_loss(counts, table)`
+
+All 2**N computational branches, including repeated-phase subsets.
+
+### `distribution(k, n, table)`
+
+Exact enumeration modulo permutation, with integer ordered multiplicity.
+
+### `summarize(rows, denominator, reference, tolerance)`
+
+
+
+### `kl_interval(hits, trials, alpha=ALPHA)`
+
+Conservative binomial Chernoff inversion, coverage >=1-alpha.
+
+### `kl_interval.kl(q)`
+
+
+
+### `mean_probabilities(rows, k, n, reference, tolerance, rng, trials=TRIALS)`
+
+
+
+### `nested_single(k, table, references, tolerance)`
+
+One ordered five-phase draw; four prefixes share their phases.
+
+### `evaluate()`
+
+
+
+### `run(output)`
+
+
+
 ## [neutral_static.py](scripts/neutral_static.py)
 
 Numerical reproduction of Duan, Wang & Kimble (2005), PRA 72, 032333
@@ -6040,6 +6080,86 @@ Plot only digitized Fig. 16 lower-panel strokes, with all local simulations.
 Plot either archived comparison, with original axis units.
 
 ### `plot(source, output)`
+
+
+
+## [qnd_ellipses.py](scripts/qnd_ellipses.py)
+
+Kimble et al. gr-qc/0008026v2 Figs. 5-9: lossless noise ellipses.
+
+Pure Python 3.11 standard library.  Uses the archived 117-vertex fixed-angle
+x-grid, p=1, s=e^{-2R}=0.1, K=2p/[x^2(1+x^2)] and the lossless shear
+b1=a1, b2=a2-K a1.  Outputs summaries only; no pixel data are used.
+
+### `k_of_x(x)`
+
+
+
+### `arccot(k)`
+
+
+
+### `minor_axis_angle(k)`
+
+phi=arccot(K/2)/2 = atan2(2,K)/2, stable for all K>0.
+
+### `target_spectrum(name, k)`
+
+
+
+### `readout(name, k)`
+
+Return (zeta, cos zeta, sin zeta).
+
+### `input_factor(name, k)`
+
+L with V_in=L L^T in the paper's lambda convention.
+
+### `stable_g(name, k)`
+
+G=M L written without subtracting nearly equal terms.
+
+### `covariance_from_g(g)`
+
+
+
+### `principal(v, det=None)`
+
+Eigenvalues and major-axis line angle in [0, pi).
+
+### `boundary_stats(name, k, g, w0, w1)`
+
+Unit-circle boundary samples through L then M, returning V and projection.
+
+### `evaluate(name, x)`
+
+
+
+### `relerr(a, b)`
+
+
+
+### `line_diff(a, b)`
+
+
+
+### `frob(v)`
+
+
+
+### `dec_atan(z, eps)`
+
+
+
+### `dec_cov(name, kd)`
+
+
+
+### `dec_spectrum(name, kd)`
+
+
+
+### `main(output)`
 
 
 
