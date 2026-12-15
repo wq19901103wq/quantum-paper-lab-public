@@ -1,0 +1,107 @@
+{
+  "experiment": {
+    "id": "qec-colmenarez-slice",
+    "direction": "qec",
+    "script": "scripts/colmenarez_slice.py"
+  },
+  "status": "passed",
+  "paper_reproduced": false,
+  "exit_code": 0,
+  "elapsed_seconds": 0.034157,
+  "command": [
+    "python3",
+    "-B",
+    "scripts/colmenarez_slice.py",
+    "--output",
+    "replay/colmenarez-slice/metrics.json"
+  ],
+  "additional_commands": [
+    {
+      "command": [
+        "python3",
+        "-B",
+        "scripts/colmenarez_slice.py",
+        "--sample",
+        "--workers",
+        "4",
+        "--output",
+        "replay/new/metrics.json"
+      ],
+      "timestamp_utc": "2026-12-15T00:00:13Z",
+      "end_utc": "2026-12-15T00:00:26Z",
+      "packages": {
+        "numpy": "1.26.4",
+        "stim": "1.16.0",
+        "pymatching": "2.4.0"
+      }
+    },
+    {
+      "command": [
+        "python3",
+        "-B",
+        "scripts/colmenarez_slice.py",
+        "--sample",
+        "--full",
+        "--reuse",
+        "replay/new/sampled.json",
+        "--workers",
+        "4",
+        "--output",
+        "replay/new/full/metrics.json"
+      ],
+      "timestamp_utc": "2026-12-15T00:01:25Z",
+      "end_utc": "2026-12-15T00:05:32Z",
+      "packages": {
+        "numpy": "1.26.4",
+        "stim": "1.16.0",
+        "pymatching": "2.4.0"
+      }
+    },
+    {
+      "command": [
+        "python3",
+        "-B",
+        "scripts/colmenarez_slice.py",
+        "--full",
+        "--output",
+        "replay/colmenarez-slice/full/metrics.json"
+      ],
+      "elapsed_seconds": 0.061559
+    },
+    {
+      "command": [
+        "python3",
+        "-B",
+        "scripts/plot_qec_comparison.py",
+        "surface",
+        "results/colmenarez-slice-20261215/full/comparison.csv",
+        "replay/colmenarez-slice/full/comparison.png"
+      ],
+      "matplotlib": "3.9.4"
+    }
+  ],
+  "timestamp_utc": "2026-12-15T00:09:08.943543+00:00",
+  "environment": {
+    "python": "3.11.15",
+    "machine": "arm64",
+    "packages": {}
+  },
+  "sha256": {
+    "results/colmenarez-plus-20261215/reference.csv": "bff07c673ca9925f5fdc01c3244b40438428ab2b3589266e04eab5a640323f07",
+    "results/colmenarez-plus-20261215/sampled.json": "c634643e3476bfc8b2b600dddcd11a05fbe4d0c2ab04343bb218c9d6f699b9ba",
+    "results/colmenarez-slice-20261215/comparison.csv": "607d4255581298c3ed463d78e8386c2ac65ad8ae0cf027de39ee1af4b8c7d8fb",
+    "results/colmenarez-slice-20261215/full/comparison.csv": "bd05ca6c1b7da9eb97fc8ed8975a9eadecd3d58c7c0c51a4ba3894356fa83867",
+    "results/colmenarez-slice-20261215/full/comparison.png": "dc1f54422b51fe769f5ee3c96803f81fd79561ae6bb60d9a4409c03ff64549ed",
+    "results/colmenarez-slice-20261215/full/metrics.json": "137f02dc703b4f0aee398a2b62834f25ae9e98631657b7788fd0170ad1ee96f8",
+    "results/colmenarez-slice-20261215/full/sampled.json": "23a580e985c01f14884b1cafc569ed63f32647a0eac4845b4cfba71373b4e7e3",
+    "results/colmenarez-slice-20261215/metrics.json": "db262405350cc52c66fe42f641570a8374fcf6ab0a360e02e178b6509c28fe94",
+    "results/colmenarez-slice-20261215/protocol.md": "d42fa238a92922138a23beb75a78f6fc6c0e95860c1cf66ef2e831e4e11592c1",
+    "results/colmenarez-slice-20261215/sampled.json": "910dcce814e412ce9e3949b1d3e684c4561072ec35a91e944c71c1d21b35c274",
+    "scripts/colmenarez_fig5.py": "0219bb0ab6fd9bfcd1b325c6ee94b43b40612cf15588723de904cfe4f4d44413",
+    "scripts/colmenarez_plus.py": "834bd6815964af76012604102aea3e0b85dc1c42994d8260e72b3ebbf69beec0",
+    "scripts/colmenarez_slice.py": "a22db652a3b27852de82f50e457abede4b86d98a451968e38681b9faaaaaa544",
+    "scripts/decoder_metrics.py": "b688ac11226f4d8e7b63b5743a3d9d56060d8ed2366e526236a50a94a4f78cda",
+    "scripts/plot_qec_comparison.py": "1c4c29f5d3d60f0cc4d717dbcc22e06139ff1f387f95b82fdaf878ed9a336ab2",
+    "tests/test_colmenarez_slice.py": "3c7356e2631ff8ed807711b149ff58e8cb4a3f97ce14c4bad219de832fc8bc71"
+  }
+}

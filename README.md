@@ -14,7 +14,7 @@
 
 五个方向共登记 [64 篇论文](research/quantum-paper-lab/PAPERS.md)，**30 篇有仿真复现成果，其中 3 篇整篇达标、27 篇部分复现**。整篇达标要求模型、方法、基线、训练预算和结果选取规则与原文一致。部分复现按论文去重，下表的 26 篇加上单列的 [Sivak 等的图 5c](#图-5c-的规模效应)，每篇只算一次。公开实验数据的离线重算另列。
 
-按运行进度统计，58 篇已有运行记录，包含整篇达标的 3 篇、运行了参考实现的 34 篇、跑通部分作者工程的 16 篇和跑通配套基线的 5 篇。其余 4 篇还缺实现条件，2 篇是背景或综述。可查阅 [288 条运行记录](research/quantum-paper-lab/catalog/runs.json)、[复算示例](research/quantum-paper-lab/docs/REPRODUCTION_DIAGNOSIS.md)和[外部依赖说明](SYNC_SCOPE.md)。
+按运行进度统计，58 篇已有运行记录，包含整篇达标的 3 篇、运行了参考实现的 34 篇、跑通部分作者工程的 16 篇和跑通配套基线的 5 篇。其余 4 篇还缺实现条件，2 篇是背景或综述。可查阅 [291 条运行记录](research/quantum-paper-lab/catalog/runs.json)、[复算示例](research/quantum-paper-lab/docs/REPRODUCTION_DIAGNOSIS.md)和[外部依赖说明](SYNC_SCOPE.md)。
 
 ### 整篇仿真达标
 
@@ -70,6 +70,16 @@
 - **[144 比特 gross 码](research/quantum-paper-lab/directions/qec/LAHIRI_GROSS_COMPARISON.md)** 按附录给出的物理态制备，电路深度为 15，共 828 个双比特门。一至六阶均未出现未报警且超过纠错容限的故障。作者的逻辑位编号仍待确认。
 
 </details>
+
+### 表面码、矩形脉冲和 BB72 的原文对照
+
+表面码两批样本的达标点数相同，超差位置却不同。合并两批计数后，编码方案的优劣排序全部与原图一致，仍有两个错误率超差。这三篇均未整篇达标。
+
+| 论文与报告 | 本次结果 |
+| --- | --- |
+| [Colmenarez 等的逻辑加态图 5](research/quantum-paper-lab/directions/qec/COLMENAREZ_SLICE_COMPARISON.md) | 新增 14.1 亿次采样。新旧两批各有 360/362 个可读点达标，超差点不同。234 组编码排序中，新批 233 组与原图同向，合并后 234 组同向。 |
+| [鲁棒门图 16 下半图的转移概率](research/quantum-paper-lab/directions/control/ROBUST_LOWER_COMPARISON.md) | 三、四、五段脉冲在原图笔画内的点数分别为 2/41、13/42、27/50。五段脉冲在 30 MHz 处的原图值为 0.953200，仿真为 0.846762，低 0.106438。 |
+| [Hu 等的 BB72 解码基线](research/quantum-paper-lab/directions/qec/GRAPHQEC_LOCKED_COMPARISON.md) | 按作者指定的软件版本新增 32 万次采样。九点中 4 个在范围内，4 个超差，1 个无法判定。物理错误率为 0.50% 时，每逻辑位每轮错误率为 0.709657%，比表 1 高 0.044657 个百分点。 |
 
 ### 开链储备池、解码、光谱、混态下界与脉冲微调
 

@@ -1,0 +1,65 @@
+{
+  "experiment": {
+    "id": "control-robust-lower",
+    "direction": "control",
+    "script": "scripts/robust_lower.py"
+  },
+  "status": "passed",
+  "paper_reproduced": false,
+  "exit_code": 0,
+  "elapsed_seconds": 0.027127,
+  "command": [
+    "python3",
+    "-B",
+    "scripts/robust_lower.py",
+    "--output",
+    "replay/robust-lower/metrics.json"
+  ],
+  "additional_commands": [
+    {
+      "command": [
+        "python3",
+        "-B",
+        "scripts/read_robust_lower.py",
+        "<PDF>",
+        "--output",
+        "replay/robust-lower/reference.csv"
+      ],
+      "pdftocairo": "26.06.0",
+      "pdf_sha256": "c3e3bc681d994f445df1d45a91de917e28617e7e184ed99f2b4f5e7b135eac58"
+    },
+    {
+      "command": [
+        "python3",
+        "-B",
+        "scripts/plot_robust_lower.py",
+        "results/robust-lower-20261215/comparison.csv",
+        "replay/robust-lower/comparison.png"
+      ],
+      "matplotlib": "3.9.4"
+    }
+  ],
+  "timestamp_utc": "2026-12-15T00:09:09.617863+00:00",
+  "environment": {
+    "python": "3.11.15",
+    "machine": "arm64",
+    "packages": {}
+  },
+  "sha256": {
+    "results/robust-composite-20261102/search-n3-seed17.json": "bff70800d6573eaf103fa4e36a0b78793e315e2d4421440510eb01ec1f7cae43",
+    "results/robust-composite-20261102/search-n4-seed17.json": "9f47aa05d73fb9586c311c864aa6feea6fa3763940e8b004c6c8ddcf3471c468",
+    "results/robust-composite-20261102/search-n5-seed29.json": "589740255d808fe5fb473639a34d5faf25ef11074aa97f46ffd63d727d8a5f0c",
+    "results/robust-lower-20261215/comparison.csv": "6425f8413e536cdd50dc171430c66341d175e33e9e2798832f6cfbccf3171ad4",
+    "results/robust-lower-20261215/comparison.png": "707f891f9a34b55194dc5f12374b769d32a004d83cad319829f6d58f5812b990",
+    "results/robust-lower-20261215/metrics.json": "5d54945ffa9ea68d0dbc1f17a384cd82feea01c350944d6bb58794e3914aed8c",
+    "results/robust-lower-20261215/protocol.md": "acde8e4da0c4056127bb865cdb738ea4ed55298c74705ea140c6e85e6a94abdf",
+    "results/robust-lower-20261215/reference.csv": "1f5a0b31230e4c08b397e4669c6a9fdbda391a12dae2d37e09b428e641453d55",
+    "results/robust-response-20261215/figure16.csv": "d61e30aaa0714eb85cf2e594c469adf56e25db7b0697ad3955e02a0ddee3f963",
+    "scripts/plot_robust_lower.py": "e1b8c982b383d2ebe34c257ddfc7daab8e9ea95a701de94eb505a854acc6085d",
+    "scripts/read_robust_lower.py": "2c146ae8fc7fa4017c2b9b5e16adc3eedbcb53c7ad82ad663a341cdbbd8571a9",
+    "scripts/robust_lower.py": "b4cddd201abda26f40c8f7e3002092f6f3bb22ba736e823edf15c13e7f2d18ae",
+    "scripts/robust_response_reference.py": "0578226fcfeb93429ffee63d68fb31f685bebc0a7e478c770bfd87f0925894f9",
+    "tests/test_read_robust_lower.py": "6cc92e4e1d5634e31cb8d88b39d58b2868fd4d0446759b4333a8b85c69a6ec48",
+    "tests/test_robust_lower.py": "99a6db36d318649cb9be121f3e50daf51b39ae05937f04ac91721cc5719aff5f"
+  }
+}

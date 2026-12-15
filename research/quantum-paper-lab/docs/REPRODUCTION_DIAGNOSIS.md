@@ -80,6 +80,18 @@ NARMA 目标用原信号递推，只对注入的量子态另作缩放。按式 (
 
 本地 ldpc 接口要求先验为列表，数组直接传入时报错。改用列表后以非零综合征和紧随其后的零综合征测试，避免复用上次的收敛状态。单独记录不收敛、纠错后综合征非零和逻辑判断错误，保留全部样本。[原文对照](../directions/qec/YAN_BP_COMPARISON.md) · [逐项结果](../directions/qec/results/yan-bp-20261215/comparison.csv)
 
+## Colmenarez 等的逻辑加态图 5
+
+先复算原本超差的整个噪声档，再按相同种子规则扩到其余档。原两处超差消失，另有两处出现。保留全部原判定，先加计数再重算合并容差。逻辑错误次数很少时还要核对排序，不能只看达标点数。[原文对照](../directions/qec/COLMENAREZ_SLICE_COMPARISON.md) · [逐项结果](../directions/qec/results/colmenarez-slice-20261215/full/comparison.csv)
+
+## 鲁棒门图 16 下半图的转移概率
+
+同页上下两图的频率刻度不同。下图沿填充轮廓求垂直截面，首次把四段 9 MHz、五段 19 MHz 两处重描的边判成多条线。检查交点坐标后只合并完全重合的交点，恢复两处读数。上下图相容，独立仿真仍有 91 个读数超差。[原文对照](../directions/control/ROBUST_LOWER_COMPARISON.md) · [逐项结果](../directions/control/results/robust-lower-20261215/comparison.csv)
+
+## Hu 等的 BB72 解码基线
+
+切换模拟器版本后，逐流比较综合征和逻辑观测的有序数组。五个物理错误率上都能看到相同的四个流逆序对应，其余流未找到完全相同的输入。逐种子差异不能单独归因于解码器。[原文对照](../directions/qec/GRAPHQEC_LOCKED_COMPARISON.md) · [逐项结果](../directions/qec/results/graphqec-locked-20261215/comparison.csv)
+
 ## 表 I 高精度复算
 
 相邻有效数字的间隔在十进制整次幂处改变。初稿把一位有效数字 1 的舍入下界写成 0.5，检查前一个可表示数 0.9 后改为 0.95。用有理数核算 AA 的成本和误差，在输入错误率 0.0099 处两项分别偏低和偏高。利用单调性，可排除不作中间舍入时同一个输入错误率同时满足两项的可能。[原文对照](../directions/qec/MEK_PRECISION_COMPARISON.md) · [逐项结果](../directions/qec/results/mek-precision-20261215/comparison.csv)

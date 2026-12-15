@@ -3966,6 +3966,37 @@
       "topic_ids": [
         "neural-decoding"
       ]
+    },
+    {
+      "id": "colmenarez-slice-comparison",
+      "path": "directions/qec/COLMENAREZ_SLICE_COMPARISON.md",
+      "title": "Colmenarez 等的逻辑加态图 5",
+      "category": "implementation",
+      "summary": "在作者的 450 组逻辑加态电路上独立重采样，比较两组种子及合并计数。",
+      "topic_ids": [
+        "noise-qec",
+        "reproduction-methods"
+      ]
+    },
+    {
+      "id": "robust-lower-comparison",
+      "path": "directions/control/ROBUST_LOWER_COMPARISON.md",
+      "title": "鲁棒门图 16 下半图的转移概率",
+      "category": "implementation",
+      "summary": "从正式版图 16 下图单独读三条矩形复合脉冲曲线，以复矩阵传播计算双脉冲最大转移概率。",
+      "topic_ids": [
+        "quantum-control"
+      ]
+    },
+    {
+      "id": "graphqec-locked-comparison",
+      "path": "directions/qec/GRAPHQEC_LOCKED_COMPARISON.md",
+      "title": "Hu 等的 BB72 解码基线",
+      "category": "implementation",
+      "summary": "在作者指定的 Stim 和 ldpc 版本下补算四个噪声点，合成九点对照，另重建五个噪声点的跨版本输入。",
+      "topic_ids": [
+        "neural-decoding"
+      ]
     }
   ],
   "search_goal_groups": [
@@ -7333,7 +7364,8 @@
         "graphqec-neighbor-comparison",
         "graphqec-tail-comparison",
         "cmda-drift-comparison",
-        "yan-bp-comparison"
+        "yan-bp-comparison",
+        "graphqec-locked-comparison"
       ],
       "relations": [
         {
@@ -7480,6 +7512,11 @@
           "catalog": "runs",
           "id": "qec-yan-bp",
           "reason": "用固定版本的作者电路对同一批综合征进行 BP 与 BP+OSD 解码。"
+        },
+        {
+          "catalog": "runs",
+          "id": "qec-graphqec-locked",
+          "reason": "在作者指定的 Stim 和 ldpc 版本下补算四个噪声点，合成九点对照，另重建五个噪声点的跨版本输入。"
         }
       ]
     },
@@ -7554,7 +7591,8 @@
         "bbpssw-segments-comparison",
         "mek-continuum-comparison",
         "dejmps-convergence-comparison",
-        "cmda-drift-comparison"
+        "cmda-drift-comparison",
+        "colmenarez-slice-comparison"
       ],
       "relations": [
         {
@@ -7836,6 +7874,11 @@
           "catalog": "runs",
           "id": "qec-cmda-drift",
           "reason": "在固定的三轮量子纠错电路上，配对比较名义权重和已知每块真实噪声的 MWPM。"
+        },
+        {
+          "catalog": "runs",
+          "id": "qec-colmenarez-slice",
+          "reason": "在作者的 450 组逻辑加态电路上独立重采样，比较两组种子及合并计数。"
         }
       ]
     },
@@ -8444,7 +8487,8 @@
         "ghz-open-loop-comparison",
         "robust-ramsey-comparison",
         "moon-random-comparison",
-        "snap-table-comparison"
+        "snap-table-comparison",
+        "robust-lower-comparison"
       ],
       "relations": [
         {
@@ -8606,6 +8650,11 @@
           "catalog": "runs",
           "id": "control-snap-table",
           "reason": "固定两层隐藏层，穷举与表 1 参数量相同的层宽，训练 50 轮并做 10 轮物理微调。"
+        },
+        {
+          "catalog": "runs",
+          "id": "control-robust-lower",
+          "reason": "从正式版图 16 下图单独读三条矩形复合脉冲曲线，以复矩阵传播计算双脉冲最大转移概率。"
         }
       ]
     },
@@ -8837,7 +8886,8 @@
         "moon-random-comparison",
         "fujii-chain-comparison",
         "w-mixture-comparison",
-        "birnbaum-fort-comparison"
+        "birnbaum-fort-comparison",
+        "colmenarez-slice-comparison"
       ],
       "relations": [
         {
@@ -9424,6 +9474,11 @@
           "catalog": "runs",
           "id": "control-birnbaum-fort",
           "reason": "同时计入双折射和光阱位移，按原图黑虚线顶点核对关联与透射。"
+        },
+        {
+          "catalog": "runs",
+          "id": "qec-colmenarez-slice",
+          "reason": "在作者的 450 组逻辑加态电路上独立重采样，比较两组种子及合并计数。"
         }
       ]
     },
@@ -24201,7 +24256,8 @@
       "document_ids": [
         "colmenarez-comparison",
         "colmenarez-bridge-comparison",
-        "colmenarez-plus-comparison"
+        "colmenarez-plus-comparison",
+        "colmenarez-slice-comparison"
       ],
       "version": "npj Quantum Information 12, 159 (2026)",
       "reading_level": "selected-sections",

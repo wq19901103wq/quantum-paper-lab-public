@@ -1,0 +1,138 @@
+{
+  "experiment": {
+    "id": "qec-graphqec-locked",
+    "direction": "qec",
+    "script": "scripts/graphqec_locked.py"
+  },
+  "status": "passed",
+  "paper_reproduced": false,
+  "exit_code": 0,
+  "elapsed_seconds": 0.024072,
+  "command": [
+    "python3",
+    "-B",
+    "scripts/graphqec_locked.py",
+    "--output",
+    "replay/graphqec-locked/metrics.json"
+  ],
+  "additional_commands": [
+    {
+      "command": [
+        "python3",
+        "-B",
+        "scripts/graphqec_bposd_budget.py",
+        "--upstream",
+        "<G>",
+        "--author-csv",
+        "<CSV>",
+        "--output",
+        "replay/bb72/raw",
+        "--rates",
+        ".0035",
+        ".004",
+        ".0045",
+        ".0075",
+        "--workers",
+        "6"
+      ],
+      "timestamp_utc": "2026-12-14T23:55:24Z",
+      "end_utc": "2026-12-15T00:14:06Z",
+      "packages": {
+        "stim": "1.15.0",
+        "ldpc": "2.3.6",
+        "numpy": "1.26.4"
+      }
+    },
+    {
+      "command": [
+        "python3",
+        "-B",
+        "scripts/graphqec_streams.py",
+        "--upstream",
+        "<G>",
+        "--output",
+        "replay/bb72/stim115.json"
+      ],
+      "packages": {
+        "stim": "1.15.0",
+        "numpy": "1.26.4"
+      }
+    },
+    {
+      "command": [
+        "python3",
+        "-B",
+        "scripts/graphqec_streams.py",
+        "--upstream",
+        "<G>",
+        "--output",
+        "replay/bb72/stim116.json"
+      ],
+      "packages": {
+        "stim": "1.16.0",
+        "numpy": "1.26.4"
+      }
+    },
+    {
+      "command": [
+        "python3",
+        "-B",
+        "scripts/graphqec_streams.py",
+        "--folder",
+        "results/graphqec-locked-20261215",
+        "--output",
+        "replay/bb72/matches.json"
+      ]
+    },
+    {
+      "command": [
+        "python3",
+        "-B",
+        "scripts/plot_qec_comparison.py",
+        "bb72",
+        "results/graphqec-locked-20261215/comparison.csv",
+        "replay/graphqec-locked/comparison.png"
+      ],
+      "matplotlib": "3.9.4"
+    }
+  ],
+  "timestamp_utc": "2026-12-15T00:14:23.487360+00:00",
+  "environment": {
+    "python": "3.11.15",
+    "machine": "arm64",
+    "packages": {}
+  },
+  "sha256": {
+    "results/graphqec-band-20261215/locked/metrics.json": "d3295afe8531a6bf7978228e21685ad35d55ac8f2ef1122b5509b327545ce9a6",
+    "results/graphqec-band-20261215/locked/run.json": "6c6114abd9085316421b22f60044e829cddee5fea7bc54a8d0f311d0f5425511",
+    "results/graphqec-band-20261215/raw/metrics.json": "06b59a2494be2387c3156f608ed26d4b0c69eb34b660adb5190453332da367af",
+    "results/graphqec-band-20261215/raw/run.json": "0b149c79619607b6ce3c9f36e7d559ac32127bf4b8200daed6e2a75c0f25dec5",
+    "results/graphqec-band-20261215/table1/metrics.json": "cf66509458605ed035f5e2ca36708d1c7c49f0e15b3d571f06a8c89a1aad2375",
+    "results/graphqec-band-20261215/table1/run.json": "67d905f38ce402b2e6bda5cd078c5630ae8260b0fcee8fed42bf8bc9703e5e16",
+    "results/graphqec-band-20261215/versions.txt": "58b92a14759eae95603c659d5c6768630f1734b4a54094770096c93c225c0b35",
+    "results/graphqec-bposd-budget-20261211/metrics.json": "a59d1c1862b7f44764de4bb582631bf79fd19eeb3f98d6e3bbce3d44eb4ca29f",
+    "results/graphqec-bposd-budget-20261211/run.json": "6e16e8f97115b95c518fb438de32af7e823670441001356330c487320ad9da1c",
+    "results/graphqec-locked-20261215/comparison.csv": "f8865818d6832b00f16cfabdae022521f7011422eb05759c2246c0e9ab176488",
+    "results/graphqec-locked-20261215/comparison.png": "1c1af075fc7f5ba65ccae8432e053cbf5bf5aed3d837388cb36651110c873b8e",
+    "results/graphqec-locked-20261215/matches.json": "14a35a0dac5399d17181938957105278785f5fd46346ad49b425063147184cdc",
+    "results/graphqec-locked-20261215/metrics.json": "25de312e1b9d418f55d0aa0dfbeed72782fcb8c406ef9add43c8d22371ba1a56",
+    "results/graphqec-locked-20261215/protocol.md": "ecdafb6eeb0481ba7ac9a600ef755181bab8aaad129f61a53077d060e26f30b7",
+    "results/graphqec-locked-20261215/raw/metrics.json": "673ff50911047bbdfe2b10b040c46413cd6f90bcbcb455b763856c6f468d5e92",
+    "results/graphqec-locked-20261215/raw/run.json": "9ef0f8ec65f63920991e91ee6cc9850a312a134b4b6040be67da06454ab2bb3e",
+    "results/graphqec-locked-20261215/stim115.json": "0b38b0855451d43b3e075e5c448e1147c53213a138cbe30d5a6de374494316ca",
+    "results/graphqec-locked-20261215/stim116.json": "de2f3b0e6775d184b4c84fe29f55cdd91e1ad4bdd0d88923f8e8fa95a17486f7",
+    "results/graphqec-neighbor-20261215/raw/metrics.json": "90387ac9b2f41bd71051a5a90c7fdfb04d00906125ea9da7050a39cd59460930",
+    "results/graphqec-neighbor-20261215/raw/run.json": "73cb7e64b1cb4cd725964e9058cbbe452d58ac0913ef05b584197cc9cdf8a7b2",
+    "results/graphqec-tail-20261215/raw/metrics.json": "f05566ac21d5e43e03417b7ecf8ff000b6ee93e3d2894ea576bbbb8f531504b1",
+    "results/graphqec-tail-20261215/raw/run.json": "d3e83c1a662c934c7ba0f90d6d385a8ae7643868478a84f52429ede7868094e6",
+    "scripts/graphqec_band.py": "dc45f02c5493b16ab54aac23e3dcb1138c5a61aa07ddf5527cd5603d1d6c2994",
+    "scripts/graphqec_bposd_budget.py": "d31c2c4fe4b4d08690090f8e95ad1a326f7eb50bd1423d7bd03fdcdc6ba398dd",
+    "scripts/graphqec_locked.py": "944707c4ee286114345a0ec8e3a7f568ee6253b43aac0115cb997152a49d1d36",
+    "scripts/graphqec_neighbor.py": "eb7bb1288111a6ff91d90a3974ec7b732ae76d5d97070d63fe127017beba39de",
+    "scripts/graphqec_streams.py": "3485553afec60d1b855629b9d838422cefc32dd16f8ed61505f4b6f2baa4a6f5",
+    "scripts/graphqec_tail.py": "d95247e0aa017d811361220492cf4924ed7f3f5c91c88aa77697959b51abd65f",
+    "scripts/plot_qec_comparison.py": "1c4c29f5d3d60f0cc4d717dbcc22e06139ff1f387f95b82fdaf878ed9a336ab2",
+    "tests/test_graphqec_locked.py": "44634f9d2db72c2d6ef0ec99f737d792e839867ee4940659c4235eaa499d9a41",
+    "tests/test_graphqec_streams.py": "4bb26177f79c72c90195574ef80cda9264c8d1f7e278ff4b2d29cc584ae7b2b5"
+  }
+}

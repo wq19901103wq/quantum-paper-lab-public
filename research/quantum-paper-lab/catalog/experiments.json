@@ -1426,6 +1426,27 @@
       "environment": ".venv",
       "script": "scripts/yan_bp.py",
       "scope": "用固定版本的作者电路对同一批综合征进行 BP 与 BP+OSD 解码。"
+    },
+    {
+      "id": "qec-colmenarez-slice",
+      "direction": "qec",
+      "environment": ".venv",
+      "script": "scripts/colmenarez_slice.py",
+      "scope": "在作者的 450 组逻辑加态电路上独立重采样，比较两组种子及合并计数。"
+    },
+    {
+      "id": "control-robust-lower",
+      "direction": "control",
+      "environment": ".deps/bk98",
+      "script": "scripts/robust_lower.py",
+      "scope": "从正式版图 16 下图单独读三条矩形复合脉冲曲线，以复矩阵传播计算双脉冲最大转移概率。"
+    },
+    {
+      "id": "qec-graphqec-locked",
+      "direction": "qec",
+      "environment": ".venv",
+      "script": "scripts/graphqec_locked.py",
+      "scope": "在作者指定的 Stim 和 ldpc 版本下补算四个噪声点，合成九点对照，另重建五个噪声点的跨版本输入。"
     }
   ]
 }
