@@ -1,0 +1,48 @@
+{
+  "experiment": {
+    "id": "control-ghz-retry",
+    "direction": "control",
+    "script": "scripts/ghz_retry.py"
+  },
+  "status": "passed",
+  "result_kind": "feedback_simulation",
+  "status_scope": "execution",
+  "exit_code": 0,
+  "paper_reproduced": false,
+  "scope": "在相同的本地十步模型下，模拟 20,000 条只使用历史读数的自适应反馈轨迹。",
+  "command": [
+    "python3.11",
+    "-B",
+    "scripts/ghz_retry.py",
+    "--output",
+    "replay/ghz-retry/metrics.json"
+  ],
+  "test_command": [
+    "python3.11",
+    "-B",
+    "-m",
+    "unittest",
+    "discover",
+    "-s",
+    "tests",
+    "-p",
+    "test_ghz_retry.py"
+  ],
+  "summary": "平均保真度 54.2581%，比本地固定反馈低 1.8519 个百分点。",
+  "limitations": "这条重试策略没有复现原文 PPO 的 99.79%。",
+  "sha256": {
+    "results/ghz-retry-20261216/comparison.csv": "eaa8c3613f7604789ff37d35bd56181c0c7c6520cef3585de6526ab1839207f0",
+    "results/ghz-retry-20261216/metrics.json": "58b3b4f1797475eab2ad44a0ababd054b5a2807ada0872a5f3316cff713a7676",
+    "results/ghz-retry-20261216/protocol.md": "faa64b5cf5bc635ace58c46bff6616cdab72fddc1acc340b98a367efa8d38801",
+    "scripts/ghz_feedback.py": "d4009ca9c684a5af236341ab0376d1b3927e8c432c88c2c331a1c66310a6abe5",
+    "scripts/ghz_retry.py": "9b498be467077e3fffbcf848267648ce8aac6d0c9167a5a0181856785e74a952",
+    "tests/test_ghz_retry.py": "1ea96defd0bdb8438be869bba2bc704e68247b6d70b378e3fe930de66af740e9"
+  },
+  "environment": {
+    "python": "3.11.15",
+    "packages": {}
+  },
+  "paper_id": "doi:10.1088/0256-307x/43/11/110602",
+  "paper": "https://doi.org/10.1088/0256-307X/43/11/110602",
+  "script_sha256": "9b498be467077e3fffbcf848267648ce8aac6d0c9167a5a0181856785e74a952"
+}

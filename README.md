@@ -14,7 +14,7 @@
 
 五个方向共登记 [64 篇论文](research/quantum-paper-lab/PAPERS.md)，**35 篇有仿真复现成果，其中 4 篇整篇达标、31 篇部分复现**。整篇达标要求模型、方法、基线、训练预算和结果选取规则与原文一致。部分复现按论文去重，下表的 30 篇加上单列的 [Sivak 等的图 5c](#图-5c-的规模效应)，每篇只算一次。公开实验数据的离线重算另列。
 
-按运行进度统计，58 篇已有运行记录，包含整篇达标的 4 篇、运行了参考实现的 33 篇、跑通部分作者工程的 16 篇和跑通配套基线的 5 篇。其余 4 篇还缺实现条件，2 篇是背景或综述。可查阅 [422 条运行记录](research/quantum-paper-lab/catalog/runs.json)、[复算示例](research/quantum-paper-lab/docs/REPRODUCTION_DIAGNOSIS.md)和[外部依赖说明](SYNC_SCOPE.md)。
+按运行进度统计，58 篇已有运行记录，包含整篇达标的 4 篇、运行了参考实现的 33 篇、跑通部分作者工程的 16 篇和跑通配套基线的 5 篇。其余 4 篇还缺实现条件，2 篇是背景或综述。可查阅 [431 条运行记录](research/quantum-paper-lab/catalog/runs.json)、[复算示例](research/quantum-paper-lab/docs/REPRODUCTION_DIAGNOSIS.md)和[外部依赖说明](SYNC_SCOPE.md)。
 
 ### 整篇仿真达标
 
@@ -78,6 +78,22 @@
 - **[144 比特 gross 码](research/quantum-paper-lab/directions/qec/LAHIRI_GROSS_COMPARISON.md)** 按附录给出的物理态制备，电路深度为 15，共 828 个双比特门。一至六阶均未出现未报警且超过纠错容限的故障。作者的逻辑位编号仍待确认。
 
 </details>
+
+### 九篇论文的补跑和原文对照
+
+[冷却能量差与配对区间](research/quantum-paper-lab/directions/control/results/peters-energy-20261216/comparison.png)展示同一组策略在不同幸存条件下的差距。下表列出本次能确认的范围，整篇达标数仍为 4。
+
+| 论文与复跑 | 本次结果 | 未解决的问题 |
+|---|---|---|
+| [Peters 冷却图 4 的三种能量比较](research/quantum-paper-lab/directions/control/PETERS_ENERGY_COMPARISON.md) | 高温下大网络比普通小网络低 29.030 μK，作者差距为 31.976 μK。三种统计下大网络都排在原六种反馈控制器首位。 | 冻结策略与重训策略分开报告，高温仿射曲线的三个超差点仍保留。 |
+| [Fujii 图 14 的背景和点序](research/quantum-paper-lab/directions/control/FUJII_JOINT_COMPARISON.md) | 正文求和最多通过 63 点。去掉 PC 当步后最多通过 618 点。 | 即使同时放开背景和点序，仍有至少 22 点超差。 |
+| [猫码注 36 的综合征分组](research/quantum-paper-lab/directions/qec/CAT_FLAGS_LOSS_COMPARISON.md) | 内 3 外 5 的五种分组都未达到原注释。另两组各有一种通过，均需保留全部重量。 | 该类信息丢失也无法解释 3×5 的差异。 |
+| [中性原子门图 3D 的相位分布](research/quantum-paper-lab/directions/control/NEUTRAL_EXCHANGEABLE_COMPARISON.md) | 两种衰减下各 252 个顶点的任意混合均不能同时吻合四点。 | 结论限于共同五元分布的六节点网格。 |
+| [光子门图 2 的旁路延迟](research/quantum-paper-lab/directions/control/CPF_DELAY_COMPARISON.md) | 两种保真度在 T=100 时均比允许上限至少高 0.00272。 | 只覆盖既有频域模型和旁路延迟范围。 |
+| [GHZ 四比特反馈的中途重试](research/quantum-paper-lab/directions/control/GHZ_RETRY_COMPARISON.md) | 平均保真度 54.2581%，比本地固定反馈低 1.8519 个百分点。 | 这条重试策略没有复现原文 PPO 的 99.79%。 |
+| [Sivak 图 5c 的规模效应](research/quantum-paper-lab/directions/qec/SIVAK_NONLINEAR_COMPARISON.md) | 按式（8）从码距 13 到 15，原图降幅约 5.54%，本地为 2.64%，测量区间跨零。 | 结论限于固定训练及中心，不能确定规模变化方向。 |
+| [鲁棒门图 5 与图 6 的相容性](research/quantum-paper-lab/directions/control/ROBUST_COMPATIBILITY_COMPARISON.md) | 两图在训练区的 179 个可读点均可相容。按读出的脉冲传播仍只通过 59 点。 | 逐点相容不能确定共用脉冲，图 6 还缺 8 个读数。 |
+| [单原子激光的多能级暗态](research/quantum-paper-lab/directions/control/BOOZER_DARK_COMPARISON.md) | θ=0 时亮态耦合低于 10⁻¹⁰。θ=π/2 时两组峰值均为 0.353553。 | 局部自旋结果未覆盖图 12c、d 的双模跳跃动力学。 |
 
 ### 从原始绘图文件找回的区间和曲线
 

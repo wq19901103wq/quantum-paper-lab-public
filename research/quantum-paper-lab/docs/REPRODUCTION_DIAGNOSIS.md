@@ -33,6 +33,14 @@
 - [多原子 GHZ 制备](../directions/control/DUAN_CLICKS_COMPARISON.md)先保留集体激发的未归一权重，再对全部偏振记录一起归一。单条记录和汇总成功概率相差最多 32 倍。若逐次硬乘二分之一，就丢失了集体增强的权重。这里以给定脉冲各发一个光子为条件。
 - [W 态图 12](../directions/control/W_HULL_COMPARISON.md)保留已有支撑线，在切换点附近增加两条。实际下界改善来自这两条新增标量支撑，方向矩阵界加上覆盖余量后没有进一步改进。四处未决的分类没有改变。
 
+## 分清配对数据、图上读数和可达范围
+
+- [Peters 图 4](../directions/control/PETERS_ENERGY_COMPARISON.md)补跑 30,000 回合时，先核对原来已有的 180 个数组。按每回合从起点到终点作梯形积分，再用 100 个曲线均值独立核对。两个算法对同一批输入的 678 项吻合，仅说明统计实现一致。重训高温仿射曲线仍有三个时点超出原容限。
+- [Sivak 图 5c](../directions/qec/SIVAK_NONLINEAR_COMPARISON.md)让两种估计和两组场共用同一批随机计数，避免把共用的参照误差重复计算。10,000 次重拟合中场间差值仍跨零。测量重抽不能覆盖训练种子和物理模型的不确定性。
+- [鲁棒门图 5、6](../directions/control/ROBUST_COMPATIBILITY_COMPARISON.md)分别保留正负号和分离的笔画区间。每个可读点都存在满足两图的向量，但直接传播原图输入仍只有 59/179 点通过。[中性原子门图 3D](../directions/control/NEUTRAL_EXCHANGEABLE_COMPARISON.md)用共同相位分布的边际同时比较四点，不能把六节点上的排除结论外推到连续相位。
+- [猫码注 36](../directions/qec/CAT_FLAGS_LOSS_COMPARISON.md)先对同组概率求和再算条件熵，不能直接平均熵。[光子门图 2](../directions/control/CPF_DELAY_COMPARISON.md)只在损失允许的共同衰减区间比较，加入旁路延迟仍然超差。[Fujii 图 14](../directions/control/FUJII_JOINT_COMPARISON.md)即使同时允许两处配置变化，仍有 22 个点无法覆盖。
+- [GHZ 中途重试](../directions/control/GHZ_RETRY_COMPARISON.md)只给控制器历史读数，按全部轨迹报告。均值从旧反馈的 56.11% 降至 54.26%，没有保留表现好的子集。[单原子激光](../directions/control/BOOZER_DARK_COMPARISON.md)的源文件也重复了式（15）的坐标标签，式（16）连接两组基态。按正文同 F 跃迁另算，并用自旋二阶矩核对角度依赖。原文作图时的实现仍未知。
+
 ## 先判断差距能否通过增加预算解决
 
 - [AtomMovr 图 5c](../directions/rearrangement/ATOMMOVR_ROUNDS_COMPARISON.md)的 2,076 次失败中，只有 19 次多给 30 轮就成功。遇到其他迭代规划器，也可以存每轮的整张阵列，分开统计配对、路径和实际移动。只看填充率不变，无法排除阵列还在变化。

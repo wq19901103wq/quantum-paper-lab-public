@@ -5464,6 +5464,109 @@
         "quantum-networks",
         "reproduction-methods"
       ]
+    },
+    {
+      "id": "peters-energy-comparison",
+      "path": "directions/control/PETERS_ENERGY_COMPARISON.md",
+      "title": "Peters 冷却图 4 的三种能量比较",
+      "category": "implementation",
+      "summary": "用原验证规则入选的 30 份重训权重补跑 30,000 个测试回合，按新版作者程序对照三种能量。",
+      "topic_ids": [
+        "quantum-control"
+      ]
+    },
+    {
+      "id": "fujii-joint-comparison",
+      "path": "directions/control/FUJII_JOINT_COMPARISON.md",
+      "title": "Fujii 图 14 的背景和点序",
+      "category": "implementation",
+      "summary": "将同一个背景扣除系数用于全部 640 个方标，同时允许各系列内重排。",
+      "topic_ids": [
+        "quantum-machine-learning",
+        "reproduction-methods"
+      ]
+    },
+    {
+      "id": "cat-flags-loss-comparison",
+      "path": "directions/qec/CAT_FLAGS_LOSS_COMPARISON.md",
+      "title": "猫码注 36 的综合征分组",
+      "category": "implementation",
+      "summary": "枚举三种两层猫码的 109 种内层综合征重量划分，重算传输率阈值。",
+      "topic_ids": [
+        "noise-qec",
+        "reproduction-methods"
+      ]
+    },
+    {
+      "id": "neutral-exchangeable-comparison",
+      "path": "directions/control/NEUTRAL_EXCHANGEABLE_COMPARISON.md",
+      "title": "中性原子门图 3D 的相位分布",
+      "category": "implementation",
+      "summary": "对六个相位节点上的五原子交换对称联合分布，计算四个原子数下的损失。",
+      "topic_ids": [
+        "kimble-lab",
+        "neutral-atom-foundations",
+        "quantum-networks",
+        "reproduction-methods"
+      ]
+    },
+    {
+      "id": "cpf-delay-comparison",
+      "path": "directions/control/CPF_DELAY_COMPARISON.md",
+      "title": "光子门图 2 的旁路延迟",
+      "category": "implementation",
+      "summary": "用图 2c 及正文限制衰减，检验共用旁路延迟对图 2b 的影响。",
+      "topic_ids": [
+        "kimble-lab",
+        "cavity-qed",
+        "quantum-networks",
+        "reproduction-methods"
+      ]
+    },
+    {
+      "id": "ghz-retry-comparison",
+      "path": "directions/control/GHZ_RETRY_COMPARISON.md",
+      "title": "GHZ 四比特反馈的中途重试",
+      "category": "implementation",
+      "summary": "在相同的本地十步模型下，模拟 20,000 条只使用历史读数的自适应反馈轨迹。",
+      "topic_ids": [
+        "quantum-control",
+        "measurement-feedback",
+        "reproduction-methods"
+      ]
+    },
+    {
+      "id": "sivak-nonlinear-comparison",
+      "path": "directions/qec/SIVAK_NONLINEAR_COMPARISON.md",
+      "title": "Sivak 图 5c 的规模效应",
+      "category": "implementation",
+      "summary": "对 226 份计数进行 10,000 次联合二项重抽，每次重算两个场和两种学习速度。",
+      "topic_ids": [
+        "noise-qec",
+        "reproduction-methods"
+      ]
+    },
+    {
+      "id": "robust-compatibility-comparison",
+      "path": "directions/control/ROBUST_COMPATIBILITY_COMPARISON.md",
+      "title": "鲁棒门图 5 与图 6 的相容性",
+      "category": "implementation",
+      "summary": "用带符号的保真度、单位范数和两图的笔画范围逐点求解可行向量。",
+      "topic_ids": [
+        "quantum-control"
+      ]
+    },
+    {
+      "id": "boozer-dark-comparison",
+      "path": "directions/control/BOOZER_DARK_COMPARISON.md",
+      "title": "单原子激光的多能级暗态",
+      "category": "implementation",
+      "summary": "按同 F 跃迁计算两组暗态随 y 向进动的耦合，另查式（16）的能级下标。",
+      "topic_ids": [
+        "kimble-lab",
+        "cavity-qed",
+        "reproduction-methods"
+      ]
     }
   ],
   "search_goal_groups": [
@@ -8484,7 +8587,8 @@
         "fujii-noise-comparison",
         "fujii-esn-comparison",
         "fujii-order-comparison",
-        "fujii-background-comparison"
+        "fujii-background-comparison",
+        "fujii-joint-comparison"
       ],
       "relations": [
         {
@@ -8546,6 +8650,11 @@
           "catalog": "runs",
           "id": "control-fujii-background",
           "reason": "复用 800 个网络的试次，对照 640 个方标，保留均值和标准差。"
+        },
+        {
+          "catalog": "runs",
+          "id": "control-fujii-joint",
+          "reason": "将同一个背景扣除系数用于全部 640 个方标，同时允许各系列内重排。"
         }
       ]
     },
@@ -8573,7 +8682,8 @@
         "neutral-phases-comparison",
         "neutral-motion-grid-comparison",
         "neutral-binary-comparison",
-        "neutral-quadrature-comparison"
+        "neutral-quadrature-comparison",
+        "neutral-exchangeable-comparison"
       ],
       "relations": [
         {
@@ -8630,6 +8740,11 @@
           "catalog": "runs",
           "id": "control-neutral-quadrature",
           "reason": "对独立均匀相位做周期求积，按活跃原子数分组，复算四个时变损失。"
+        },
+        {
+          "catalog": "runs",
+          "id": "control-neutral-exchangeable",
+          "reason": "对六个相位节点上的五原子交换对称联合分布，计算四个原子数下的损失。"
         }
       ]
     },
@@ -9259,7 +9374,9 @@
         "lahiri-logical-comparison",
         "cat-registration-comparison",
         "dejmps-matched-comparison",
-        "lahiri-standard-comparison"
+        "lahiri-standard-comparison",
+        "cat-flags-loss-comparison",
+        "sivak-nonlinear-comparison"
       ],
       "relations": [
         {
@@ -9736,6 +9853,16 @@
           "catalog": "runs",
           "id": "qec-lahiri-standard",
           "reason": "按公开 qLDPC 的 CSS 标准形计算 12 个逻辑位，逐位核对上游库和论文。"
+        },
+        {
+          "catalog": "runs",
+          "id": "qec-cat-flags-loss",
+          "reason": "枚举三种两层猫码的 109 种内层综合征重量划分，重算传输率阈值。"
+        },
+        {
+          "catalog": "runs",
+          "id": "qec-sivak-nonlinear",
+          "reason": "对 226 份计数进行 10,000 次联合二项重抽，每次重算两个场和两种学习速度。"
         }
       ]
     },
@@ -10603,7 +10730,10 @@
         "robust-waveforms-comparison",
         "takeno-phase-comparison",
         "takeno-joint-comparison",
-        "mot-mixture-comparison"
+        "mot-mixture-comparison",
+        "peters-energy-comparison",
+        "ghz-retry-comparison",
+        "robust-compatibility-comparison"
       ],
       "relations": [
         {
@@ -10830,6 +10960,21 @@
           "catalog": "runs",
           "id": "control-mot-mixture",
           "reason": "复算 200 对轨迹的两组 25 步均值，检验能否用一组共同种子权重同时对齐。"
+        },
+        {
+          "catalog": "runs",
+          "id": "control-peters-energy",
+          "reason": "用原验证规则入选的 30 份重训权重补跑 30,000 个测试回合，按新版作者程序对照三种能量。"
+        },
+        {
+          "catalog": "runs",
+          "id": "control-ghz-retry",
+          "reason": "在相同的本地十步模型下，模拟 20,000 条只使用历史读数的自适应反馈轨迹。"
+        },
+        {
+          "catalog": "runs",
+          "id": "control-robust-compatibility",
+          "reason": "用带符号的保真度、单位范数和两图的笔画范围逐点求解可行向量。"
         }
       ]
     },
@@ -10859,7 +11004,8 @@
         "kimble-lab",
         "ghz-conditional-comparison",
         "ghz-open-loop-comparison",
-        "ghz-feedback-comparison"
+        "ghz-feedback-comparison",
+        "ghz-retry-comparison"
       ],
       "relations": [
         {
@@ -10936,6 +11082,11 @@
           "catalog": "runs",
           "id": "control-ghz-feedback",
           "reason": "按八次历史读数选择恢复动作，和独立轨迹回放相同动作进行比较。"
+        },
+        {
+          "catalog": "runs",
+          "id": "control-ghz-retry",
+          "reason": "在相同的本地十步模型下，模拟 20,000 条只使用历史读数的自适应反馈轨迹。"
         }
       ]
     },
@@ -11151,7 +11302,14 @@
         "bk-view-comparison",
         "cirac-flux-comparison",
         "duan-clicks-comparison",
-        "w-hull-comparison"
+        "w-hull-comparison",
+        "fujii-joint-comparison",
+        "cat-flags-loss-comparison",
+        "neutral-exchangeable-comparison",
+        "cpf-delay-comparison",
+        "ghz-retry-comparison",
+        "sivak-nonlinear-comparison",
+        "boozer-dark-comparison"
       ],
       "relations": [
         {
@@ -12158,6 +12316,41 @@
           "catalog": "runs",
           "id": "control-w-hull",
           "reason": "固定输出损耗模型，加入两条标量支撑线并计算方向相关的矩阵界。"
+        },
+        {
+          "catalog": "runs",
+          "id": "control-fujii-joint",
+          "reason": "将同一个背景扣除系数用于全部 640 个方标，同时允许各系列内重排。"
+        },
+        {
+          "catalog": "runs",
+          "id": "qec-cat-flags-loss",
+          "reason": "枚举三种两层猫码的 109 种内层综合征重量划分，重算传输率阈值。"
+        },
+        {
+          "catalog": "runs",
+          "id": "control-neutral-exchangeable",
+          "reason": "对六个相位节点上的五原子交换对称联合分布，计算四个原子数下的损失。"
+        },
+        {
+          "catalog": "runs",
+          "id": "control-cpf-delay",
+          "reason": "用图 2c 及正文限制衰减，检验共用旁路延迟对图 2b 的影响。"
+        },
+        {
+          "catalog": "runs",
+          "id": "control-ghz-retry",
+          "reason": "在相同的本地十步模型下，模拟 20,000 条只使用历史读数的自适应反馈轨迹。"
+        },
+        {
+          "catalog": "runs",
+          "id": "qec-sivak-nonlinear",
+          "reason": "对 226 份计数进行 10,000 次联合二项重抽，每次重算两个场和两种学习速度。"
+        },
+        {
+          "catalog": "runs",
+          "id": "control-boozer-dark",
+          "reason": "按同 F 跃迁计算两组暗态随 y 向进动的耦合，另查式（16）的能级下标。"
         }
       ]
     },
@@ -12769,7 +12962,10 @@
         "bk-view-comparison",
         "cirac-flux-comparison",
         "duan-clicks-comparison",
-        "w-hull-comparison"
+        "w-hull-comparison",
+        "neutral-exchangeable-comparison",
+        "cpf-delay-comparison",
+        "boozer-dark-comparison"
       ],
       "relations": [
         {
@@ -14813,6 +15009,21 @@
           "catalog": "runs",
           "id": "control-w-hull",
           "reason": "固定输出损耗模型，加入两条标量支撑线并计算方向相关的矩阵界。"
+        },
+        {
+          "catalog": "runs",
+          "id": "control-neutral-exchangeable",
+          "reason": "对六个相位节点上的五原子交换对称联合分布，计算四个原子数下的损失。"
+        },
+        {
+          "catalog": "runs",
+          "id": "control-cpf-delay",
+          "reason": "用图 2c 及正文限制衰减，检验共用旁路延迟对图 2b 的影响。"
+        },
+        {
+          "catalog": "runs",
+          "id": "control-boozer-dark",
+          "reason": "按同 F 跃迁计算两组暗态随 y 向进动的耦合，另查式（16）的能级下标。"
         }
       ]
     },
@@ -14861,7 +15072,9 @@
         "cpf-inputs-comparison",
         "cpf-survival-comparison",
         "cpf-ensemble-comparison",
-        "cpf-conditional-comparison"
+        "cpf-conditional-comparison",
+        "cpf-delay-comparison",
+        "boozer-dark-comparison"
       ],
       "relations": [
         {
@@ -15023,6 +15236,16 @@
           "catalog": "runs",
           "id": "control-cpf-conditional",
           "reason": "在每个输入内先按存活概率归一，再对同一输入分布求平均，比较五个脉宽。"
+        },
+        {
+          "catalog": "runs",
+          "id": "control-cpf-delay",
+          "reason": "用图 2c 及正文限制衰减，检验共用旁路延迟对图 2b 的影响。"
+        },
+        {
+          "catalog": "runs",
+          "id": "control-boozer-dark",
+          "reason": "按同 F 跃迁计算两组暗态随 y 向进动的耦合，另查式（16）的能级下标。"
         }
       ]
     },
@@ -15119,7 +15342,9 @@
         "bk-view-comparison",
         "cirac-flux-comparison",
         "duan-clicks-comparison",
-        "w-hull-comparison"
+        "w-hull-comparison",
+        "neutral-exchangeable-comparison",
+        "cpf-delay-comparison"
       ],
       "relations": [
         {
@@ -15546,6 +15771,16 @@
           "catalog": "runs",
           "id": "control-w-hull",
           "reason": "固定输出损耗模型，加入两条标量支撑线并计算方向相关的矩阵界。"
+        },
+        {
+          "catalog": "runs",
+          "id": "control-neutral-exchangeable",
+          "reason": "对六个相位节点上的五原子交换对称联合分布，计算四个原子数下的损失。"
+        },
+        {
+          "catalog": "runs",
+          "id": "control-cpf-delay",
+          "reason": "用图 2c 及正文限制衰减，检验共用旁路延迟对图 2b 的影响。"
         }
       ]
     },
@@ -16591,7 +16826,8 @@
         "reproduction-diagnosis",
         "ghz-conditional-comparison",
         "ghz-open-loop-comparison",
-        "ghz-feedback-comparison"
+        "ghz-feedback-comparison",
+        "ghz-retry-comparison"
       ]
     },
     {
@@ -16612,7 +16848,8 @@
         "reproduction-diagnosis",
         "ghz-conditional-comparison",
         "ghz-open-loop-comparison",
-        "ghz-feedback-comparison"
+        "ghz-feedback-comparison",
+        "ghz-retry-comparison"
       ]
     },
     {
@@ -16631,7 +16868,8 @@
         "reproduction-diagnosis",
         "ghz-conditional-comparison",
         "ghz-open-loop-comparison",
-        "ghz-feedback-comparison"
+        "ghz-feedback-comparison",
+        "ghz-retry-comparison"
       ]
     },
     {
@@ -20418,7 +20656,8 @@
         "neutral-phases-comparison",
         "neutral-motion-grid-comparison",
         "neutral-binary-comparison",
-        "neutral-quadrature-comparison"
+        "neutral-quadrature-comparison",
+        "neutral-exchangeable-comparison"
       ],
       "related_source_ids": [
         "kimble-author-feed"
@@ -20838,7 +21077,8 @@
         "boozer-laser-comparison",
         "boozer-scaling-comparison",
         "boozer-recycling-comparison",
-        "boozer-branching-comparison"
+        "boozer-branching-comparison",
+        "boozer-dark-comparison"
       ],
       "related_source_ids": [
         "kimble-author-feed",
@@ -21040,7 +21280,8 @@
         "cpf-inputs-comparison",
         "cpf-survival-comparison",
         "cpf-ensemble-comparison",
-        "cpf-conditional-comparison"
+        "cpf-conditional-comparison",
+        "cpf-delay-comparison"
       ],
       "related_source_ids": [
         "kimble-author-feed"
@@ -28007,7 +28248,8 @@
         "measurement-feedback-comparison",
         "ghz-conditional-comparison",
         "ghz-open-loop-comparison",
-        "ghz-feedback-comparison"
+        "ghz-feedback-comparison",
+        "ghz-retry-comparison"
       ]
     },
     {
@@ -28492,7 +28734,8 @@
         "fujii-noise-comparison",
         "fujii-esn-comparison",
         "fujii-order-comparison",
-        "fujii-background-comparison"
+        "fujii-background-comparison",
+        "fujii-joint-comparison"
       ],
       "reading_file": {
         "role": "main",
@@ -29249,7 +29492,8 @@
         "cat-flatten-comparison",
         "cat-caps-comparison",
         "cat-network-comparison",
-        "cat-registration-comparison"
+        "cat-registration-comparison",
+        "cat-flags-loss-comparison"
       ],
       "version": "arXiv:quant-ph/9706061v3，1998-11-03",
       "reading_level": "selected-sections",

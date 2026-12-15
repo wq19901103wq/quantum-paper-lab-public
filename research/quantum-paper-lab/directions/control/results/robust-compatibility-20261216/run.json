@@ -1,0 +1,49 @@
+{
+  "experiment": {
+    "id": "control-robust-compatibility",
+    "direction": "control",
+    "script": "scripts/robust_compatibility.py"
+  },
+  "status": "passed",
+  "result_kind": "figure_comparison",
+  "status_scope": "execution",
+  "exit_code": 0,
+  "paper_reproduced": false,
+  "scope": "用带符号的保真度、单位范数和两图的笔画范围逐点求解可行向量。",
+  "command": [
+    "python3.11",
+    "-B",
+    "scripts/robust_compatibility.py",
+    "--output",
+    "replay/robust-compatibility/metrics.json"
+  ],
+  "test_command": [
+    "python3.11",
+    "-B",
+    "-m",
+    "unittest",
+    "discover",
+    "-s",
+    "tests",
+    "-p",
+    "test_robust_compatibility.py"
+  ],
+  "summary": "两图在训练区的 179 个可读点均可相容。按读出的脉冲传播仍只通过 59 点。",
+  "limitations": "逐点相容不能确定共用脉冲，图 6 还缺 8 个读数。",
+  "sha256": {
+    "results/robust-compatibility-20261216/comparison.csv": "14e5cbaa8b8534a1d6d2516880bc569e31669627b1115b3886902e99c1af8851",
+    "results/robust-compatibility-20261216/metrics.json": "3aa4e511b83a735b00112a76cfac89e4e77fb840a13c2a96748d43f8bb1a822d",
+    "results/robust-compatibility-20261216/protocol.md": "1d7d666a62a10c38174cc7049174c5a048405602ab7f336aee5212298b4a02b8",
+    "results/robust-waveforms-20261215/comparison.csv": "e042282a81794ebd96058449f3fe7abfa12672a8d7907d6adc3b70ccd37676a2",
+    "results/robust-waveforms-20261215/reference.csv": "be894d6640c2dcb1df5afae1ff44ed1a3cd5d557457512a278eb02a2b547a83d",
+    "scripts/robust_compatibility.py": "d1ad7a9a0ac60725bd90dcbad94952a4de82c28e165f292833aeb023203d1322",
+    "tests/test_robust_compatibility.py": "e0072a911fc98dbf72c78255fef91a76ead0a40561a9e5eb89d3c4c35b368ad2"
+  },
+  "environment": {
+    "python": "3.11.15",
+    "packages": {}
+  },
+  "paper_id": "doi:10.1103/4zzl-qbsf",
+  "paper": "https://doi.org/10.1103/4zzl-qbsf",
+  "script_sha256": "d1ad7a9a0ac60725bd90dcbad94952a4de82c28e165f292833aeb023203d1322"
+}

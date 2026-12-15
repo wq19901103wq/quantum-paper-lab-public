@@ -1,0 +1,66 @@
+{
+  "paper_reproduced": false,
+  "units": "microkelvin",
+  "draws": 10000,
+  "seed": 4026,
+  "episode_evaluations": 30000,
+  "means": 45,
+  "paired_differences": 147,
+  "scalars_checked_per_side": 678,
+  "max_allowed_error": 1e-08,
+  "hot_six_feedback_rankings": {
+    "author": {
+      "546us": [
+        "mlp_large",
+        "mlp",
+        "particle",
+        "differentiator",
+        "kalman",
+        "affine"
+      ],
+      "trapped_546us": [
+        "mlp_large",
+        "mlp",
+        "particle",
+        "differentiator",
+        "kalman",
+        "affine"
+      ],
+      "full_trajectory": [
+        "mlp_large",
+        "mlp",
+        "kalman",
+        "differentiator",
+        "particle",
+        "affine"
+      ]
+    },
+    "retrained": {
+      "546us": [
+        "mlp_large",
+        "mlp",
+        "particle",
+        "differentiator",
+        "affine",
+        "kalman"
+      ],
+      "trapped_546us": [
+        "mlp_large",
+        "mlp",
+        "particle",
+        "differentiator",
+        "kalman",
+        "affine"
+      ],
+      "full_trajectory": [
+        "mlp_large",
+        "mlp",
+        "kalman",
+        "differentiator",
+        "particle",
+        "affine"
+      ]
+    }
+  },
+  "same_input_recalculation_passed": true
+}

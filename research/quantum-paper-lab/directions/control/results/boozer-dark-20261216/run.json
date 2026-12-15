@@ -1,0 +1,47 @@
+{
+  "experiment": {
+    "id": "control-boozer-dark",
+    "direction": "control",
+    "script": "scripts/boozer_dark.py"
+  },
+  "status": "passed",
+  "result_kind": "spin_simulation",
+  "status_scope": "execution",
+  "exit_code": 0,
+  "paper_reproduced": false,
+  "scope": "按同 F 跃迁计算两组暗态随 y 向进动的耦合，另查式（16）的能级下标。",
+  "command": [
+    "python3.11",
+    "-B",
+    "scripts/boozer_dark.py",
+    "--output",
+    "replay/boozer-dark/metrics.json"
+  ],
+  "test_command": [
+    "python3.11",
+    "-B",
+    "-m",
+    "unittest",
+    "discover",
+    "-s",
+    "tests",
+    "-p",
+    "test_boozer_dark.py"
+  ],
+  "summary": "θ=0 时亮态耦合低于 10⁻¹⁰。θ=π/2 时两组峰值均为 0.353553。",
+  "limitations": "局部自旋结果未覆盖图 12c、d 的双模跳跃动力学。",
+  "sha256": {
+    "results/boozer-dark-20261216/comparison.csv": "390dd36c8b0153dc6d1ba29779a68365366d950594563bcb10fc97a162892702",
+    "results/boozer-dark-20261216/metrics.json": "5b221891f0f78aef74fe617cf90afbdcd981d238839f5b0dc302749819d344d1",
+    "results/boozer-dark-20261216/protocol.md": "60a02e352e26428a56fcbc710d888e07a9bb49ecd76061a8dc771e52072ccb6e",
+    "scripts/boozer_dark.py": "d3e69554b81e84f5bd9f7f6f40651a9c151a95112caec39f084c599e826b9c39",
+    "tests/test_boozer_dark.py": "5e26ee11ea05fcf56dd9c57d30c3878f0cb7fe118b4dd369b55ba4c94a2586ad"
+  },
+  "environment": {
+    "python": "3.11.15",
+    "packages": {}
+  },
+  "paper_id": "doi:10.1103/PhysRevA.70.023814",
+  "paper": "https://arxiv.org/pdf/quant-ph/0309133v2#page=13",
+  "script_sha256": "d3e69554b81e84f5bd9f7f6f40651a9c151a95112caec39f084c599e826b9c39"
+}

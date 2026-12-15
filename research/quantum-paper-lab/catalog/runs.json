@@ -4384,6 +4384,96 @@
       "metrics_path": "directions/control/results/w-hull-20261216/metrics.json",
       "run_path": "directions/control/results/w-hull-20261216/run.json",
       "paper_reproduced": false
+    },
+    {
+      "id": "control-peters-energy",
+      "direction": "control",
+      "title": "Peters 冷却图 4 的三种能量比较",
+      "summary": "高温下大网络比普通小网络低 29.030 μK，作者差距为 31.976 μK。三种统计下大网络都排在原六种反馈控制器首位。",
+      "limitations": "冻结策略与重训策略分开报告，高温仿射曲线的三个超差点仍保留。",
+      "metrics_path": "directions/control/results/peters-energy-20261216/metrics.json",
+      "run_path": "directions/control/results/peters-energy-20261216/run.json",
+      "paper_reproduced": false
+    },
+    {
+      "id": "control-fujii-joint",
+      "direction": "control",
+      "title": "Fujii 图 14 的背景和点序",
+      "summary": "正文求和最多通过 63 点。去掉 PC 当步后最多通过 618 点。",
+      "limitations": "即使同时放开背景和点序，仍有至少 22 点超差。",
+      "metrics_path": "directions/control/results/fujii-joint-20261216/metrics.json",
+      "run_path": "directions/control/results/fujii-joint-20261216/run.json",
+      "paper_reproduced": false
+    },
+    {
+      "id": "qec-cat-flags-loss",
+      "direction": "qec",
+      "title": "猫码注 36 的综合征分组",
+      "summary": "内 3 外 5 的五种分组都未达到原注释。另两组各有一种通过，均需保留全部重量。",
+      "limitations": "该类信息丢失也无法解释 3×5 的差异。",
+      "metrics_path": "directions/qec/results/cat-flags-loss-20261216/metrics.json",
+      "run_path": "directions/qec/results/cat-flags-loss-20261216/run.json",
+      "paper_reproduced": false
+    },
+    {
+      "id": "control-neutral-exchangeable",
+      "direction": "control",
+      "title": "中性原子门图 3D 的相位分布",
+      "summary": "两种衰减下各 252 个顶点的任意混合均不能同时吻合四点。",
+      "limitations": "结论限于共同五元分布的六节点网格。",
+      "metrics_path": "directions/control/results/neutral-exchangeable-20261216/metrics.json",
+      "run_path": "directions/control/results/neutral-exchangeable-20261216/run.json",
+      "paper_reproduced": false
+    },
+    {
+      "id": "control-cpf-delay",
+      "direction": "control",
+      "title": "光子门图 2 的旁路延迟",
+      "summary": "两种保真度在 T=100 时均比允许上限至少高 0.00272。",
+      "limitations": "只覆盖既有频域模型和旁路延迟范围。",
+      "metrics_path": "directions/control/results/cpf-delay-20261216/metrics.json",
+      "run_path": "directions/control/results/cpf-delay-20261216/run.json",
+      "paper_reproduced": false
+    },
+    {
+      "id": "control-ghz-retry",
+      "direction": "control",
+      "title": "GHZ 四比特反馈的中途重试",
+      "summary": "平均保真度 54.2581%，比本地固定反馈低 1.8519 个百分点。",
+      "limitations": "这条重试策略没有复现原文 PPO 的 99.79%。",
+      "metrics_path": "directions/control/results/ghz-retry-20261216/metrics.json",
+      "run_path": "directions/control/results/ghz-retry-20261216/run.json",
+      "paper_reproduced": false
+    },
+    {
+      "id": "qec-sivak-nonlinear",
+      "direction": "qec",
+      "title": "Sivak 图 5c 的规模效应",
+      "summary": "按式（8）从码距 13 到 15，原图降幅约 5.54%，本地为 2.64%，测量区间跨零。",
+      "limitations": "结论限于固定训练及中心，不能确定规模变化方向。",
+      "metrics_path": "directions/qec/results/sivak-nonlinear-20261216/metrics.json",
+      "run_path": "directions/qec/results/sivak-nonlinear-20261216/run.json",
+      "paper_reproduced": false
+    },
+    {
+      "id": "control-robust-compatibility",
+      "direction": "control",
+      "title": "鲁棒门图 5 与图 6 的相容性",
+      "summary": "两图在训练区的 179 个可读点均可相容。按读出的脉冲传播仍只通过 59 点。",
+      "limitations": "逐点相容不能确定共用脉冲，图 6 还缺 8 个读数。",
+      "metrics_path": "directions/control/results/robust-compatibility-20261216/metrics.json",
+      "run_path": "directions/control/results/robust-compatibility-20261216/run.json",
+      "paper_reproduced": false
+    },
+    {
+      "id": "control-boozer-dark",
+      "direction": "control",
+      "title": "单原子激光的多能级暗态",
+      "summary": "θ=0 时亮态耦合低于 10⁻¹⁰。θ=π/2 时两组峰值均为 0.353553。",
+      "limitations": "局部自旋结果未覆盖图 12c、d 的双模跳跃动力学。",
+      "metrics_path": "directions/control/results/boozer-dark-20261216/metrics.json",
+      "run_path": "directions/control/results/boozer-dark-20261216/run.json",
+      "paper_reproduced": false
     }
   ]
 }

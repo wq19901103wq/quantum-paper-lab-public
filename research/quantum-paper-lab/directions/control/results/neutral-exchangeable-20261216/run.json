@@ -1,0 +1,48 @@
+{
+  "experiment": {
+    "id": "control-neutral-exchangeable",
+    "direction": "control",
+    "script": "scripts/neutral_exchangeable.py"
+  },
+  "status": "passed",
+  "result_kind": "phase_distribution",
+  "status_scope": "execution",
+  "exit_code": 0,
+  "paper_reproduced": false,
+  "scope": "对六个相位节点上的五原子交换对称联合分布，计算四个原子数下的损失。",
+  "command": [
+    "python3.11",
+    "-B",
+    "scripts/neutral_exchangeable.py",
+    "--output",
+    "replay/neutral-exchangeable/metrics.json"
+  ],
+  "test_command": [
+    "python3.11",
+    "-B",
+    "-m",
+    "unittest",
+    "discover",
+    "-s",
+    "tests",
+    "-p",
+    "test_neutral_exchangeable.py"
+  ],
+  "summary": "两种衰减下各 252 个顶点的任意混合均不能同时吻合四点。",
+  "limitations": "结论限于共同五元分布的六节点网格。",
+  "sha256": {
+    "results/neutral-exchangeable-20261216/comparison.csv": "14beb6a0587feaff7abfaa0f3b1dee2aa08b784a8d9fc1d8d1482750a9f3644d",
+    "results/neutral-exchangeable-20261216/metrics.json": "d5d0d743a985cc145352450a6abb1fc9273fb071d22f6753381ef858e1c51ef8",
+    "results/neutral-exchangeable-20261216/protocol.md": "b4d54a755b0c8d590d870809d7a59d3f01a8ae6cc8d375ad8b30f883a6e3a7f9",
+    "results/neutral-quadrature-20261216/metrics.json": "8bca6b34e8cc27e649f0f1fa21eaccc21737272383cfcca33bd216f2fc6dad04",
+    "scripts/neutral_exchangeable.py": "3919547349938d692131145cb494eed23f83993b941ac9479ea9979e1f5d2d8f",
+    "tests/test_neutral_exchangeable.py": "6304695b91aaeb8745947f64e1e3f8987bbfe89561e047b182e06e8865f6485b"
+  },
+  "environment": {
+    "python": "3.11.15",
+    "packages": {}
+  },
+  "paper_id": "doi:10.1103/PhysRevA.72.032333",
+  "paper": "https://arxiv.org/pdf/quant-ph/0505054v1",
+  "script_sha256": "3919547349938d692131145cb494eed23f83993b941ac9479ea9979e1f5d2d8f"
+}

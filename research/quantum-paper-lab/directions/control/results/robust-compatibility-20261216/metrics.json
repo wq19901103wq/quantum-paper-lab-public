@@ -1,0 +1,69 @@
+{
+  "schema_version": 1,
+  "paper_reproduced": false,
+  "model": "signed SU2",
+  "geometric_epsilon": 3e-14,
+  "results": {
+    "training": {
+      "total": 187,
+      "compatible": 179,
+      "incompatible": 0,
+      "missing_figure5": 0,
+      "missing_figure6": 8,
+      "figure5_feasible": 187
+    },
+    "outside": {
+      "total": 682,
+      "compatible": 638,
+      "incompatible": 0,
+      "missing_figure5": 44,
+      "missing_figure6": 0,
+      "figure5_feasible": 638
+    }
+  },
+  "archived_propagation": {
+    "training": {
+      "paper_pulse": {
+        "figure5_joint_hits": 187,
+        "figure6_hits": 59,
+        "joint_hits": 59
+      },
+      "archived_model": {
+        "figure5_joint_hits": 76,
+        "figure6_hits": 1,
+        "joint_hits": 1
+      },
+      "rectangular": {
+        "figure5_joint_hits": 34,
+        "figure6_hits": 0,
+        "joint_hits": 0
+      }
+    },
+    "outside": {
+      "paper_pulse": {
+        "figure5_joint_hits": 636,
+        "figure6_hits": 666,
+        "joint_hits": 620
+      },
+      "archived_model": {
+        "figure5_joint_hits": 4,
+        "figure6_hits": 14,
+        "joint_hits": 0
+      },
+      "rectangular": {
+        "figure5_joint_hits": 25,
+        "figure6_hits": 0,
+        "joint_hits": 0
+      }
+    }
+  },
+  "input_sha256": {
+    "reference.csv": "be894d6640c2dcb1df5afae1ff44ed1a3cd5d557457512a278eb02a2b547a83d",
+    "comparison.csv": "e042282a81794ebd96058449f3fe7abfa12672a8d7907d6adc3b70ccd37676a2"
+  },
+  "nonfinite_encoding": "null lower log bound means minus infinity",
+  "limitations": [
+    "Pointwise existence only; no common control waveform is constructed.",
+    "No author training, new propagation, tolerance change or parameter fitting."
+  ]
+}

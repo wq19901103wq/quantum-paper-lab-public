@@ -1,0 +1,50 @@
+{
+  "experiment": {
+    "id": "qec-cat-flags-loss",
+    "direction": "qec",
+    "script": "scripts/cat_flags_loss.py"
+  },
+  "status": "passed",
+  "result_kind": "channel_simulation",
+  "status_scope": "execution",
+  "exit_code": 0,
+  "paper_reproduced": false,
+  "scope": "枚举三种两层猫码的 109 种内层综合征重量划分，重算传输率阈值。",
+  "command": [
+    "python3.11",
+    "-B",
+    "scripts/cat_flags_loss.py",
+    "--output",
+    "replay/cat-flags-loss/metrics.json"
+  ],
+  "test_command": [
+    "python3.11",
+    "-B",
+    "-m",
+    "unittest",
+    "discover",
+    "-s",
+    "tests",
+    "-p",
+    "test_cat_flags_loss.py"
+  ],
+  "summary": "内 3 外 5 的五种分组都未达到原注释。另两组各有一种通过，均需保留全部重量。",
+  "limitations": "该类信息丢失也无法解释 3×5 的差异。",
+  "sha256": {
+    "results/cat-capacity-20261214/reference.csv": "fdb3a789f22cb5c16f0df75bc87d3683b157bd49e263f4ebd7873c17c16ab53c",
+    "results/cat-flags-loss-20261216/comparison.csv": "97bbb4b5de80bf31bb30f053126459450edc3203ac0e8242973a32a517df4e8f",
+    "results/cat-flags-loss-20261216/metrics.json": "c9baf9fa6985560423b1b6a28c905a3ea1b8e38ef3f76aa5d09e3b905c4e4166",
+    "results/cat-flags-loss-20261216/protocol.md": "d0759ba45f4afeb6933f62e7aa5db550d770d313b356aa428dfec1613a633531",
+    "scripts/cat_axes.py": "5208e5b9fb25f5949b26eb902801c8171680f288b89c63b3adfb7a60c358a867",
+    "scripts/cat_capacity.py": "f665914bb3917154cf1b4eea489ec523841da300f108898fd67bd086f43da01a",
+    "scripts/cat_flags_loss.py": "585fc462eaa98f881e83485fa3d9f517a1613a2ef2d6bde5afac22a4054da50a",
+    "tests/test_cat_flags_loss.py": "f77a16914e37d8a20fbc4ddab7e435e6e012da68fd7ba2e86b40fe22a649be27"
+  },
+  "environment": {
+    "python": "3.11.15",
+    "packages": {}
+  },
+  "paper_id": "arxiv:quant-ph/9706061",
+  "paper": "https://arxiv.org/pdf/quant-ph/9706061v3#page=24",
+  "script_sha256": "585fc462eaa98f881e83485fa3d9f517a1613a2ef2d6bde5afac22a4054da50a"
+}

@@ -2364,6 +2364,69 @@
       "environment": ".deps/bk98",
       "script": "scripts/w_hull.py",
       "scope": "固定输出损耗模型，加入两条标量支撑线并计算方向相关的矩阵界。"
+    },
+    {
+      "id": "control-peters-energy",
+      "direction": "control",
+      "environment": ".deps/bk98",
+      "script": "scripts/peters_energy.py",
+      "scope": "用原验证规则入选的 30 份重训权重补跑 30,000 个测试回合，按新版作者程序对照三种能量。"
+    },
+    {
+      "id": "control-fujii-joint",
+      "direction": "control",
+      "environment": ".deps/bk98",
+      "script": "scripts/fujii_joint.py",
+      "scope": "将同一个背景扣除系数用于全部 640 个方标，同时允许各系列内重排。"
+    },
+    {
+      "id": "qec-cat-flags-loss",
+      "direction": "qec",
+      "environment": "../control/.deps/bk98",
+      "script": "scripts/cat_flags_loss.py",
+      "scope": "枚举三种两层猫码的 109 种内层综合征重量划分，重算传输率阈值。"
+    },
+    {
+      "id": "control-neutral-exchangeable",
+      "direction": "control",
+      "environment": ".deps/bk98",
+      "script": "scripts/neutral_exchangeable.py",
+      "scope": "对六个相位节点上的五原子交换对称联合分布，计算四个原子数下的损失。"
+    },
+    {
+      "id": "control-cpf-delay",
+      "direction": "control",
+      "environment": ".deps/bk98",
+      "script": "scripts/cpf_delay.py",
+      "scope": "用图 2c 及正文限制衰减，检验共用旁路延迟对图 2b 的影响。"
+    },
+    {
+      "id": "control-ghz-retry",
+      "direction": "control",
+      "environment": ".deps/bk98",
+      "script": "scripts/ghz_retry.py",
+      "scope": "在相同的本地十步模型下，模拟 20,000 条只使用历史读数的自适应反馈轨迹。"
+    },
+    {
+      "id": "qec-sivak-nonlinear",
+      "direction": "qec",
+      "environment": "../control/.deps/bk98",
+      "script": "scripts/sivak_nonlinear.py",
+      "scope": "对 226 份计数进行 10,000 次联合二项重抽，每次重算两个场和两种学习速度。"
+    },
+    {
+      "id": "control-robust-compatibility",
+      "direction": "control",
+      "environment": ".deps/bk98",
+      "script": "scripts/robust_compatibility.py",
+      "scope": "用带符号的保真度、单位范数和两图的笔画范围逐点求解可行向量。"
+    },
+    {
+      "id": "control-boozer-dark",
+      "direction": "control",
+      "environment": ".deps/bk98",
+      "script": "scripts/boozer_dark.py",
+      "scope": "按同 F 跃迁计算两组暗态随 y 向进动的耦合，另查式（16）的能级下标。"
     }
   ]
 }

@@ -1,0 +1,51 @@
+{
+  "experiment": {
+    "id": "control-fujii-joint",
+    "direction": "control",
+    "script": "scripts/fujii_joint.py"
+  },
+  "status": "passed",
+  "result_kind": "matching_bound",
+  "status_scope": "execution",
+  "exit_code": 0,
+  "paper_reproduced": false,
+  "scope": "将同一个背景扣除系数用于全部 640 个方标，同时允许各系列内重排。",
+  "command": [
+    "python3.11",
+    "-B",
+    "scripts/fujii_joint.py",
+    "--output",
+    "replay/fujii-joint/metrics.json"
+  ],
+  "test_command": [
+    "python3.11",
+    "-B",
+    "-m",
+    "unittest",
+    "discover",
+    "-s",
+    "tests",
+    "-p",
+    "test_fujii_joint.py"
+  ],
+  "summary": "正文求和最多通过 63 点。去掉 PC 当步后最多通过 618 点。",
+  "limitations": "即使同时放开背景和点序，仍有至少 22 点超差。",
+  "sha256": {
+    "results/fujii-esn-20261215/comparison.csv": "dff456857265c2578b769ed7b213e8a4054830fa0c403a5012979019a3be30e6",
+    "results/fujii-esn-20261215/trials.npz": "f340dfa55bce1d0fc68cb6d74091effe94271ead999e2dd34c781cae30f7d569",
+    "results/fujii-joint-20261216/comparison.csv": "1d21bf4b0c770645f9399015c1fb6ecb3834ca12710571aebfb4f10045ae616c",
+    "results/fujii-joint-20261216/metrics.json": "c6dba9768551c2c4704fc1be4922539750d01b8201d0e9dcd1f0ba60b535362d",
+    "results/fujii-joint-20261216/protocol.md": "7af4e4e3799c99f60e00ebaa30ae39913d6122d5845c535d70d1f3497d350256",
+    "scripts/fujii_background.py": "4d1bfded945b50b69fca00062cfba1096c5d3aff61417b6e2d0f55446fa04017",
+    "scripts/fujii_joint.py": "3c66d81ffd5f2d5fefe7a6454e4772b3e14bf7d4a6cebac4968ff6045ec5fe8f",
+    "scripts/fujii_order.py": "d4639707fb1190887bcccaf51587b207177a867cd49e59523ec45cff97c9ce68",
+    "tests/test_fujii_joint.py": "f24c3e14506adb408450b34b4dd434e87d712b03e24b28d42d469ea8089073c2"
+  },
+  "environment": {
+    "python": "3.11.15",
+    "packages": {}
+  },
+  "paper_id": "arxiv:1602.08159",
+  "paper": "https://arxiv.org/pdf/1602.08159v2#page=17",
+  "script_sha256": "3c66d81ffd5f2d5fefe7a6454e4772b3e14bf7d4a6cebac4968ff6045ec5fe8f"
+}

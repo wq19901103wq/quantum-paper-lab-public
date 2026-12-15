@@ -1,6 +1,6 @@
 # 逐篇实现清单
 
-共 64 篇，422 项运行记录（含本地模拟与分析）；完整复现 4 篇。
+共 64 篇，431 项运行记录（含本地模拟与分析）；完整复现 4 篇。
 
 查跨方向的论文、方法和原文，可打开 [AI × 量子计算逐篇书目](docs/AI_QUANTUM_PAPERS.md)。本表按实现登记统计。
 
@@ -12,8 +12,8 @@
 | --- | ---: | --- |
 | [原子重排](directions/rearrangement/PAPERS.md) | 10 | 67 项运行记录；完整复现 0 篇 |
 | [成像、光镊生成与读出](directions/imaging-readout/PAPERS.md) | 7 | 40 项运行记录；完整复现 0 篇 |
-| [实验控制与自动优化](directions/control/PAPERS.md) | 28 | 169 项运行记录；完整复现 1 篇 |
-| [纠错与神经解码](directions/qec/PAPERS.md) | 17 | 135 项运行记录；完整复现 3 篇 |
+| [实验控制与自动优化](directions/control/PAPERS.md) | 28 | 176 项运行记录；完整复现 1 篇 |
+| [纠错与神经解码](directions/qec/PAPERS.md) | 17 | 137 项运行记录；完整复现 3 篇 |
 | [编译与调度](directions/compilation/PAPERS.md) | 2 | 11 项运行记录；完整复现 0 篇 |
 
 状态分布：
@@ -449,3 +449,12 @@
 - [双腔传输图 3 的自发损耗](directions/control/results/cirac-flux-20261216/metrics.json)：按正文取等权投影仅通过 50/150 点。两种全线吻合的改法都需要秩二自发损耗。 限制：原文的单虚激发态只给出秩一损耗，不能把吻合归因于相位约定。
 - [单腔制备 GHZ 态的条件点击概率](directions/control/results/duan-clicks-20261216/metrics.json)：十原子时固定全水平记录的概率为 1/5632，合计 32 条无需修正的成功记录为 1/176。 限制：计算以发射记录为条件，未解决正文绝对成功率的差异。
 - [W 态图 12 的混态下界](directions/control/results/w-hull-20261216/metrics.json)：四个未决点的下界提高约 0.00017 至 0.00046。 限制：九点仍有一项相容、四项排除、四项未决。原图损耗位置未确认。
+- [Peters 冷却图 4 的三种能量比较](directions/control/results/peters-energy-20261216/metrics.json)：高温下大网络比普通小网络低 29.030 μK，作者差距为 31.976 μK。三种统计下大网络都排在原六种反馈控制器首位。 限制：冻结策略与重训策略分开报告，高温仿射曲线的三个超差点仍保留。
+- [Fujii 图 14 的背景和点序](directions/control/results/fujii-joint-20261216/metrics.json)：正文求和最多通过 63 点。去掉 PC 当步后最多通过 618 点。 限制：即使同时放开背景和点序，仍有至少 22 点超差。
+- [猫码注 36 的综合征分组](directions/qec/results/cat-flags-loss-20261216/metrics.json)：内 3 外 5 的五种分组都未达到原注释。另两组各有一种通过，均需保留全部重量。 限制：该类信息丢失也无法解释 3×5 的差异。
+- [中性原子门图 3D 的相位分布](directions/control/results/neutral-exchangeable-20261216/metrics.json)：两种衰减下各 252 个顶点的任意混合均不能同时吻合四点。 限制：结论限于共同五元分布的六节点网格。
+- [光子门图 2 的旁路延迟](directions/control/results/cpf-delay-20261216/metrics.json)：两种保真度在 T=100 时均比允许上限至少高 0.00272。 限制：只覆盖既有频域模型和旁路延迟范围。
+- [GHZ 四比特反馈的中途重试](directions/control/results/ghz-retry-20261216/metrics.json)：平均保真度 54.2581%，比本地固定反馈低 1.8519 个百分点。 限制：这条重试策略没有复现原文 PPO 的 99.79%。
+- [Sivak 图 5c 的规模效应](directions/qec/results/sivak-nonlinear-20261216/metrics.json)：按式（8）从码距 13 到 15，原图降幅约 5.54%，本地为 2.64%，测量区间跨零。 限制：结论限于固定训练及中心，不能确定规模变化方向。
+- [鲁棒门图 5 与图 6 的相容性](directions/control/results/robust-compatibility-20261216/metrics.json)：两图在训练区的 179 个可读点均可相容。按读出的脉冲传播仍只通过 59 点。 限制：逐点相容不能确定共用脉冲，图 6 还缺 8 个读数。
+- [单原子激光的多能级暗态](directions/control/results/boozer-dark-20261216/metrics.json)：θ=0 时亮态耦合低于 10⁻¹⁰。θ=π/2 时两组峰值均为 0.353553。 限制：局部自旋结果未覆盖图 12c、d 的双模跳跃动力学。

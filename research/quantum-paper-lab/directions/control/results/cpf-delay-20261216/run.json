@@ -1,0 +1,51 @@
+{
+  "experiment": {
+    "id": "control-cpf-delay",
+    "direction": "control",
+    "script": "scripts/cpf_delay.py"
+  },
+  "status": "passed",
+  "result_kind": "spectral_simulation",
+  "status_scope": "execution",
+  "exit_code": 0,
+  "paper_reproduced": false,
+  "scope": "用图 2c 及正文限制衰减，检验共用旁路延迟对图 2b 的影响。",
+  "command": [
+    "python3.11",
+    "-B",
+    "scripts/cpf_delay.py",
+    "--output",
+    "replay/cpf-delay/metrics.json"
+  ],
+  "test_command": [
+    "python3.11",
+    "-B",
+    "-m",
+    "unittest",
+    "discover",
+    "-s",
+    "tests",
+    "-p",
+    "test_cpf_delay.py"
+  ],
+  "summary": "两种保真度在 T=100 时均比允许上限至少高 0.00272。",
+  "limitations": "只覆盖既有频域模型和旁路延迟范围。",
+  "sha256": {
+    "results/cpf-delay-20261216/comparison.csv": "73aa2ecf157ffe9d0c39c49f139e307d4896c82400a5116aba24e006b76166ba",
+    "results/cpf-delay-20261216/metrics.json": "37c4451c431e76800b1963436b2f899872a16ae56000ab0b17344f8c637a431f",
+    "results/cpf-delay-20261216/protocol.md": "31dc142060d2c0c11dd3a4dbdaf54250e90feb1f4121151e76011ae8798480be",
+    "results/kimble-crosscheck-20261214/original.csv": "655f975a0bf1bd9621cfd7c5c1b855ab8a0999155b39ea0b663a9f02f6af9200",
+    "scripts/cpf_delay.py": "8ad640b3fca9ee4e863e3c84376257cc6629ff3d53799ebb0b8b9a466765118e",
+    "scripts/cpf_joint.py": "5b096b615e61e7b6e0011265d08c2e93550e5828c6843e2eda4fc551d0ce36e8",
+    "scripts/cpf_modes.py": "b95572ed9815ead45d7aaf8d98b1547b064e485e972e7bf56edac4159950b736",
+    "scripts/cpf_spectrum.py": "a0721064988b86e0664bac320dd655e4309f28096ea769e27e06f65a024841fa",
+    "tests/test_cpf_delay.py": "799b32152b70cc2fbbc05550520818be448006248dfad2c9f4c61f436b9e0256"
+  },
+  "environment": {
+    "python": "3.11.15",
+    "packages": {}
+  },
+  "paper_id": "doi:10.1103/PhysRevLett.92.127902",
+  "paper": "https://arxiv.org/pdf/quant-ph/0309187v1#page=3",
+  "script_sha256": "8ad640b3fca9ee4e863e3c84376257cc6629ff3d53799ebb0b8b9a466765118e"
+}
