@@ -3072,6 +3072,26 @@
       "metrics_path": "directions/qec/results/graphqec-locked-20261215/metrics.json",
       "run_path": "directions/qec/results/graphqec-locked-20261215/run.json",
       "paper_reproduced": false
+    },
+    {
+      "id": "imaging-readout-detection-variance",
+      "direction": "imaging-readout",
+      "title": "Winklmann 等图 6–10 的原子检测方差",
+      "summary": "图 6–10 有 192 个原图读数。两种 GN 权重分别比较，216 项中 47 项落在原图半线宽内。18 条曲线各自调整固定增益，也都无法同时覆盖 12 档曝光。",
+      "limitations": "作者未说明每种算法的方差换算细节。ROI 半径 2 和另三种 Wiener 配置没有本地全规模数据。",
+      "metrics_path": "directions/imaging-readout/results/detection-variance-20261215/metrics.json",
+      "run_path": "directions/imaging-readout/results/detection-variance-20261215/run.json",
+      "paper_reproduced": false
+    },
+    {
+      "id": "control-fujii-size",
+      "direction": "control",
+      "title": "Fujii 与 Nakajima 图 8 的储备池规模效应",
+      "summary": "图 8 短时记忆 265/288 点、29/48 条曲线达标。奇偶校验的 260 个可读点全部偏高，其中 24 个仍在容差内，整线 0/48。",
+      "limitations": "28 个奇偶校验点没有完整读数。关于当前输入项的作图约定仍未确认。",
+      "metrics_path": "directions/control/results/fujii-size-20261215/metrics.json",
+      "run_path": "directions/control/results/fujii-size-20261215/run.json",
+      "paper_reproduced": false
     }
   ]
 }

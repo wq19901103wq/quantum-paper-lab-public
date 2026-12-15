@@ -14,7 +14,7 @@
 
 五个方向共登记 [64 篇论文](research/quantum-paper-lab/PAPERS.md)，**30 篇有仿真复现成果，其中 3 篇整篇达标、27 篇部分复现**。整篇达标要求模型、方法、基线、训练预算和结果选取规则与原文一致。部分复现按论文去重，下表的 26 篇加上单列的 [Sivak 等的图 5c](#图-5c-的规模效应)，每篇只算一次。公开实验数据的离线重算另列。
 
-按运行进度统计，58 篇已有运行记录，包含整篇达标的 3 篇、运行了参考实现的 34 篇、跑通部分作者工程的 16 篇和跑通配套基线的 5 篇。其余 4 篇还缺实现条件，2 篇是背景或综述。可查阅 [291 条运行记录](research/quantum-paper-lab/catalog/runs.json)、[复算示例](research/quantum-paper-lab/docs/REPRODUCTION_DIAGNOSIS.md)和[外部依赖说明](SYNC_SCOPE.md)。
+按运行进度统计，58 篇已有运行记录，包含整篇达标的 3 篇、运行了参考实现的 34 篇、跑通部分作者工程的 16 篇和跑通配套基线的 5 篇。其余 4 篇还缺实现条件，2 篇是背景或综述。可查阅 [293 条运行记录](research/quantum-paper-lab/catalog/runs.json)、[复算示例](research/quantum-paper-lab/docs/REPRODUCTION_DIAGNOSIS.md)和[外部依赖说明](SYNC_SCOPE.md)。
 
 ### 整篇仿真达标
 
@@ -70,6 +70,15 @@
 - **[144 比特 gross 码](research/quantum-paper-lab/directions/qec/LAHIRI_GROSS_COMPARISON.md)** 按附录给出的物理态制备，电路深度为 15，共 828 个双比特门。一至六阶均未出现未报警且超过纠错容限的故障。作者的逻辑位编号仍待确认。
 
 </details>
+
+### 储备池规模与原子检测方差
+
+新增两篇的图表对照。储备池图 8 的短时记忆有 29 条曲线达标。原子检测仍列入已运行待达标。
+
+| 论文与报告 | 对照结果 |
+| --- | --- |
+| [Winklmann 等图 6–10 的原子检测方差](research/quantum-paper-lab/directions/imaging-readout/DETECTION_VARIANCE_COMPARISON.md) | 图 6–10 有 192 个原图读数。两种 GN 权重分别比较，216 项中 47 项落在原图半线宽内。18 条曲线各自调整固定增益，也都无法同时覆盖 12 档曝光。 |
+| [Fujii 与 Nakajima 图 8 的储备池规模效应](research/quantum-paper-lab/directions/control/FUJII_SIZE_COMPARISON.md) | 图 8 短时记忆 265/288 点、29/48 条曲线达标。奇偶校验的 260 个可读点全部偏高，其中 24 个仍在容差内，整线 0/48。 |
 
 ### 表面码、矩形脉冲和 BB72 的原文对照
 

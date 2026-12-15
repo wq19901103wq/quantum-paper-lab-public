@@ -3997,6 +3997,27 @@
       "topic_ids": [
         "neural-decoding"
       ]
+    },
+    {
+      "id": "detection-variance-comparison",
+      "path": "directions/imaging-readout/DETECTION_VARIANCE_COMPARISON.md",
+      "title": "Winklmann 等图 6–10 的原子检测方差",
+      "category": "implementation",
+      "summary": "用两份全规模成像仿真档案对照不同曝光下的空位与占据方差，并检查固定增益能否解释差距。",
+      "topic_ids": [
+        "imaging-readout"
+      ]
+    },
+    {
+      "id": "fujii-size-comparison",
+      "path": "directions/control/FUJII_SIZE_COMPARISON.md",
+      "title": "Fujii 与 Nakajima 图 8 的储备池规模效应",
+      "category": "implementation",
+      "summary": "在全连接模型上比较 2 至 7 个自旋的短时记忆与奇偶校验容量。五自旋复用图 5 的同条件样本。",
+      "topic_ids": [
+        "quantum-machine-learning",
+        "reproduction-methods"
+      ]
     }
   ],
   "search_goal_groups": [
@@ -6964,7 +6985,8 @@
         "fujii-delay-comparison",
         "fujii-narma-comparison",
         "fujii-timer-comparison",
-        "fujii-chain-comparison"
+        "fujii-chain-comparison",
+        "fujii-size-comparison"
       ],
       "relations": [
         {
@@ -7001,6 +7023,11 @@
           "catalog": "runs",
           "id": "control-fujii-chain",
           "reason": "以 20 个随机系统比较五自旋开链上两项容量随虚节点数的变化。"
+        },
+        {
+          "catalog": "runs",
+          "id": "control-fujii-size",
+          "reason": "在全连接模型上比较 2 至 7 个自旋的短时记忆与奇偶校验容量。五自旋复用图 5 的同条件样本。"
         }
       ]
     },
@@ -8271,7 +8298,8 @@
         "hologram-phase-comparison",
         "fisher-curves-comparison",
         "fisher-joint-comparison",
-        "detection-fig11-comparison"
+        "detection-fig11-comparison",
+        "detection-variance-comparison"
       ],
       "relations": [
         {
@@ -8378,6 +8406,11 @@
           "catalog": "runs",
           "id": "imaging-readout-detection-fig11",
           "reason": "用两份全规模归档对照五种算法的 80 个原图折点。"
+        },
+        {
+          "catalog": "runs",
+          "id": "imaging-readout-detection-variance",
+          "reason": "用两份全规模成像仿真档案对照不同曝光下的空位与占据方差，并检查固定增益能否解释差距。"
         }
       ]
     },
@@ -8887,7 +8920,8 @@
         "fujii-chain-comparison",
         "w-mixture-comparison",
         "birnbaum-fort-comparison",
-        "colmenarez-slice-comparison"
+        "colmenarez-slice-comparison",
+        "fujii-size-comparison"
       ],
       "relations": [
         {
@@ -9479,6 +9513,11 @@
           "catalog": "runs",
           "id": "qec-colmenarez-slice",
           "reason": "在作者的 450 组逻辑加态电路上独立重采样，比较两组种子及合并计数。"
+        },
+        {
+          "catalog": "runs",
+          "id": "control-fujii-size",
+          "reason": "在全连接模型上比较 2 至 7 个自旋的短时记忆与奇偶校验容量。五自旋复用图 5 的同条件样本。"
         }
       ]
     },
@@ -25228,7 +25267,8 @@
         "fujii-delay-comparison",
         "fujii-narma-comparison",
         "fujii-timer-comparison",
-        "fujii-chain-comparison"
+        "fujii-chain-comparison",
+        "fujii-size-comparison"
       ],
       "reading_file": {
         "role": "main",

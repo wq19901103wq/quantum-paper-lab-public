@@ -92,6 +92,14 @@ NARMA 目标用原信号递推，只对注入的量子态另作缩放。按式 (
 
 切换模拟器版本后，逐流比较综合征和逻辑观测的有序数组。五个物理错误率上都能看到相同的四个流逆序对应，其余流未找到完全相同的输入。逐种子差异不能单独归因于解码器。[原文对照](../directions/qec/GRAPHQEC_LOCKED_COMPARISON.md) · [逐项结果](../directions/qec/results/graphqec-locked-20261215/comparison.csv)
 
+## Winklmann 等图 6–10 的原子检测方差
+
+先按原图图例区分空位、占据与算法分支，核对折线顶点和独立标记中心。不要给每个曝光点挑选最接近的增益。把各点允许的比例区间求交，即使改成每条线各用一个任意固定倍数，18 条曲线也都不满足原线宽要求。[原文对照](../directions/imaging-readout/DETECTION_VARIANCE_COMPARISON.md) · [逐项结果](../directions/imaging-readout/results/detection-variance-20261215/comparison.csv)
+
+## Fujii 与 Nakajima 图 8 的储备池规模效应
+
+原图折线会省去共线顶点，用方形标记的中心配对竖直误差棒，跳过图例的重复路径。共享模型、样本和时间间隔时可直接复用旧读出。与开链模型一样，去掉当前输入项能减小奇偶校验的偏差，仍不能替代正文定义。[原文对照](../directions/control/FUJII_SIZE_COMPARISON.md) · [逐项结果](../directions/control/results/fujii-size-20261215/comparison.csv)
+
 ## 表 I 高精度复算
 
 相邻有效数字的间隔在十进制整次幂处改变。初稿把一位有效数字 1 的舍入下界写成 0.5，检查前一个可表示数 0.9 后改为 0.95。用有理数核算 AA 的成本和误差，在输入错误率 0.0099 处两项分别偏低和偏高。利用单调性，可排除不作中间舍入时同一个输入错误率同时满足两项的可能。[原文对照](../directions/qec/MEK_PRECISION_COMPARISON.md) · [逐项结果](../directions/qec/results/mek-precision-20261215/comparison.csv)

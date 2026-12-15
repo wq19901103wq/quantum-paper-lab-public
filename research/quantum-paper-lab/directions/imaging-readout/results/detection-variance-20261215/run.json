@@ -1,0 +1,75 @@
+{
+  "experiment": {
+    "id": "imaging-readout-detection-variance",
+    "direction": "imaging-readout",
+    "script": "scripts/detection_variance.py"
+  },
+  "status": "passed",
+  "paper_reproduced": false,
+  "exit_code": 0,
+  "elapsed_seconds": 0.627078,
+  "command": [
+    "python3",
+    "-B",
+    "scripts/detection_variance.py",
+    "--reference",
+    "results/detection-variance-20261215/reference.csv",
+    "--output",
+    "replay/detection-variance/metrics.json"
+  ],
+  "additional_commands": [
+    {
+      "command": [
+        "python3",
+        "-B",
+        "scripts/read_detection_variance.py",
+        "<PDF>",
+        "replay/detection-variance/reference.csv"
+      ],
+      "pdf_sha256": "39abc67000f6d112c5fb316d865dbe782f2e89efc5de73102e20d7e23f3fbac9",
+      "poppler": "26.06.0"
+    },
+    {
+      "command": [
+        "python3",
+        "-B",
+        "scripts/detection_scale_bounds.py",
+        "results/detection-variance-20261215/reference.csv",
+        "replay/detection-variance/bounds.csv"
+      ]
+    },
+    {
+      "command": [
+        "python3",
+        "-B",
+        "scripts/plot_detection_variance.py",
+        "replay/detection-variance/comparison.csv",
+        "replay/detection-variance/comparison.png"
+      ],
+      "matplotlib": "3.9.4",
+      "numpy": "1.26.4"
+    }
+  ],
+  "timestamp_utc": "2026-12-15T00:27:17.128064+00:00",
+  "environment": {
+    "python": "3.11.15",
+    "machine": "arm64",
+    "packages": {}
+  },
+  "sha256": {
+    "results/author-detection-full-20261102/metrics.json": "6d585a4eef36f363d91f7e95c6d04b5700cead8e26244af0d3804631b48a141a",
+    "results/author-phase-detection-full-20261102/metrics.json": "bd12da1ebb1e0ae4345368e3295e4dce2c2f2504609f915d5bd4c7801b7d7cea",
+    "results/detection-variance-20261215/bounds.csv": "193a5279cb939a2db275f25fa1c2ccdbebd110fde5adeade455af4ccca364173",
+    "results/detection-variance-20261215/comparison.csv": "e128740596b9eec1041bab9af26a5d862fb2259361e3f1807504de21a8e301d2",
+    "results/detection-variance-20261215/comparison.png": "c97d60a923bbe649bf2d6c3cde06474974acdf3188dff4db53c96b0a3e2a72f7",
+    "results/detection-variance-20261215/metrics.json": "5e4c53315e0ffcc2b10fcbffd3ed6e308fd4d56daf6813ac3ac6f9853f03704f",
+    "results/detection-variance-20261215/protocol.md": "22d9ad539bfaee728446006cf39c8a09d6a8c1b5ed31408400518199a8c67a8f",
+    "results/detection-variance-20261215/reference.csv": "d1b9e14b0fe645074cdb2622b8e3de65f0f00d1b232199697b89e064b3755657",
+    "scripts/detection_scale_bounds.py": "ca37f1dcd4347749e40a00fc49de3c8e4439ad033ae72ff5c65cf96e93d57389",
+    "scripts/detection_variance.py": "583722b7ae668a9a6c7c4edc3c9433a4e60c7c31fcc8e847a5b8f7ee6b64cb66",
+    "scripts/plot_detection_variance.py": "80734091e947869b765a5e6d3a8c14c134b26d2ec38636da4986f9a9d958e998",
+    "scripts/read_detection_variance.py": "d327edba32b5242436c9d7d891efa846f0fcf3d3e33cfedcd39fb28b12f31657",
+    "tests/test_detection_scale_bounds.py": "074b28b132fd4e1445e5e486abef976296bba8e5c98e92595dadbe78fcb2d0d4",
+    "tests/test_detection_variance.py": "3669308f2c20ec9e74a871d9faefbb76a0d63a1cff210733a2ac30edc534d782"
+  }
+}

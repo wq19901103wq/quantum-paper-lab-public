@@ -1,6 +1,6 @@
 # 逐篇实现清单
 
-共 64 篇，291 项运行记录（含本地模拟与分析）；完整复现 3 篇。
+共 64 篇，293 项运行记录（含本地模拟与分析）；完整复现 3 篇。
 
 查跨方向的论文、方法和原文，可打开 [AI × 量子计算逐篇书目](docs/AI_QUANTUM_PAPERS.md)。本表按实现登记统计。
 
@@ -11,8 +11,8 @@
 | 方向 | 篇数 | 当前状态 |
 | --- | ---: | --- |
 | [原子重排](directions/rearrangement/PAPERS.md) | 10 | 46 项运行记录；完整复现 0 篇 |
-| [成像、光镊生成与读出](directions/imaging-readout/PAPERS.md) | 7 | 35 项运行记录；完整复现 0 篇 |
-| [实验控制与自动优化](directions/control/PAPERS.md) | 28 | 115 项运行记录；完整复现 1 篇 |
+| [成像、光镊生成与读出](directions/imaging-readout/PAPERS.md) | 7 | 36 项运行记录；完整复现 0 篇 |
+| [实验控制与自动优化](directions/control/PAPERS.md) | 28 | 116 项运行记录；完整复现 1 篇 |
 | [纠错与神经解码](directions/qec/PAPERS.md) | 17 | 88 项运行记录；完整复现 2 篇 |
 | [编译与调度](directions/compilation/PAPERS.md) | 2 | 7 项运行记录；完整复现 0 篇 |
 
@@ -318,3 +318,5 @@
 - [Colmenarez 等的逻辑加态图 5](directions/qec/results/colmenarez-slice-20261215/metrics.json)：新增 14.1 亿次采样。新旧两批各有 360/362 个可读点达标，超差点不同。234 组编码排序中，新批 233 组与原图同向，合并后 234 组同向。 限制：合并后码距 7 仍有两点超差。原论文未给逐点试次和误差棒的统计含义。
 - [鲁棒门图 16 下半图的转移概率](directions/control/results/robust-lower-20261215/metrics.json)：三、四、五段脉冲在原图笔画内的点数分别为 2/41、13/42、27/50。原图上半图推得的区间与下半图 133 个读数都相交。 限制：作者的最终脉冲与完整搜索参数未公开。未覆盖 DRAG、三能级续训。
 - [Hu 等的 BB72 解码基线](directions/qec/results/graphqec-locked-20261215/metrics.json)：同一套版本下的 9 个噪声点中，4 个在范围内，4 个超差，1 个无法判定。两版共有 20 对输入完全相同，其中 20 对的错误位数直方图一致。 限制：五个更低噪声点仍需多批分布式采样。尚未复现作者的停止规则与神经网络训练。
+- [Winklmann 等图 6–10 的原子检测方差](directions/imaging-readout/results/detection-variance-20261215/metrics.json)：图 6–10 有 192 个原图读数。两种 GN 权重分别比较，216 项中 47 项落在原图半线宽内。18 条曲线各自调整固定增益，也都无法同时覆盖 12 档曝光。 限制：作者未说明每种算法的方差换算细节。ROI 半径 2 和另三种 Wiener 配置没有本地全规模数据。
+- [Fujii 与 Nakajima 图 8 的储备池规模效应](directions/control/results/fujii-size-20261215/metrics.json)：图 8 短时记忆 265/288 点、29/48 条曲线达标。奇偶校验的 260 个可读点全部偏高，其中 24 个仍在容差内，整线 0/48。 限制：28 个奇偶校验点没有完整读数。关于当前输入项的作图约定仍未确认。
