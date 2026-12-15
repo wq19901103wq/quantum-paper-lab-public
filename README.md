@@ -14,7 +14,7 @@
 
 五个方向共登记 [64 篇论文](research/quantum-paper-lab/PAPERS.md)，**36 篇有仿真复现成果，其中 4 篇整篇达标、32 篇部分复现**。整篇达标要求模型、方法、基线、训练预算和结果选取规则与原文一致。部分复现按论文去重，下表的 31 篇加上单列的 [Sivak 等的图 5c](#图-5c-的规模效应)，每篇只算一次。公开实验数据的离线重算另列。
 
-按运行进度统计，58 篇已有运行记录，包含整篇达标的 4 篇、运行了参考实现的 33 篇、跑通部分作者工程的 16 篇和跑通配套基线的 5 篇。其余 4 篇还缺实现条件，2 篇是背景或综述。可查阅 [454 条运行记录](research/quantum-paper-lab/catalog/runs.json)、[复算示例](research/quantum-paper-lab/docs/REPRODUCTION_DIAGNOSIS.md)和[外部依赖说明](SYNC_SCOPE.md)。
+按运行进度统计，58 篇已有运行记录，包含整篇达标的 4 篇、运行了参考实现的 33 篇、跑通部分作者工程的 16 篇和跑通配套基线的 5 篇。其余 4 篇还缺实现条件，2 篇是背景或综述。可查阅 [455 条运行记录](research/quantum-paper-lab/catalog/runs.json)、[复算示例](research/quantum-paper-lab/docs/REPRODUCTION_DIAGNOSIS.md)和[外部依赖说明](SYNC_SCOPE.md)。
 
 ### 整篇仿真达标
 
@@ -38,7 +38,7 @@
 
 | 论文与对照报告 | 复现到哪一步 |
 | --- | --- |
-| [Winklmann 等，原子检测图 5](research/quantum-paper-lab/directions/imaging-readout/DETECTION_HALF_COMPARISON.md) | 给定作者的方差，独立求阈值与两类错误率，[六条理论曲线](research/quantum-paper-lab/directions/imaging-readout/results/detection-half-20261216/theory.png)的 48 个源表点全部通过。用本地相机模型的方差时为 0/48。仅计给定方差后的分类计算。 |
+| [Winklmann 等，原子检测图 4、5](research/quantum-paper-lab/directions/imaging-readout/DETECTION_BACKGROUND_COMPARISON.md) | 按推断的固定背景与剂量换算时间，从点扩散函数计算[六种条件的方差及误差率](research/quantum-paper-lab/directions/imaging-readout/results/detection-background-20261216/comparison.png)，72 个方差和 48 个误差率均通过。作者的背景约定尚未确认，[图 6–11](research/quantum-paper-lab/directions/imaging-readout/DETECTION_HALF_COMPARISON.md)仍有差异。 |
 | [Hu 等，GraphQEC 图 S1](research/quantum-paper-lab/directions/qec/GRAPHQEC_COLOR_COMPARISON.md) | 码距 3 的神经网络和 Concat-Matching 基线[两条曲线](research/quantum-paper-lab/directions/qec/results/graphqec-color-20261216/comparison.png)共 28/28 点通过。表 1 的 BP-OSD 得 0.036635，原文 0.0384，仍超差。 |
 | [Kuzmanović 等，失谐鲁棒量子门](research/quantum-paper-lab/directions/control/ROBUST_WAVEFORMS_COMPARISON.md) | 按图 6 脉冲演化，图 5 训练区四个平方系数 [748/748 点吻合](research/quantum-paper-lab/directions/control/results/robust-waveforms-20261215/comparison.png)。图 6 不保真度仅 59/179 个可读点吻合，未还原训练。 |
 | [Bausch 等，AlphaQubit](research/quantum-paper-lab/directions/qec/ALPHA_READOUT_COMPARISON.md) | 扩展数据图 2a 的三态密度 183/183 个折点吻合。按图注先验计算的后验有 833/1035 项吻合。未完成解码器训练。 |
@@ -80,9 +80,9 @@
 
 </details>
 
-### 已知方差能否算出原图的误报和漏报率
+### 原子检测的背景项怎样影响误报和漏报率
 
-Winklmann 图 5 给定约半数邻位占据、57.627 个光电子时，源表漏报率为 0.00367。用表中的方差求分类阈值，得到 0.00367424，差 +0.00000424。换为本地相机方差，漏报率降至 0.00215999。另用 50% 装载概率生成 1,440 张图像，对照[图 11 的五种方法](research/quantum-paper-lab/directions/imaging-readout/results/detection-half-20261216/comparison.png)。
+Winklmann 图 5 约半数邻位占据、57.627 个光电子时，原表漏报率为 0.00367。用成像器的平均背景速率计算为 0.00216004。改用每帧固定项加杂散光，按理论光子收集速率换算曝光，得到 0.00367363，差 +0.00000363。[四种组合](research/quantum-paper-lab/directions/imaging-readout/DETECTION_BACKGROUND_COMPARISON.md)仅用于理论界，保留成像器原规则。另用 50% 装载概率生成 1,440 张图像，对照[图 11 的五种方法](research/quantum-paper-lab/directions/imaging-readout/results/detection-half-20261216/comparison.png)。
 
 | 论文与复跑 | 本次结果 | 范围与缺口 |
 |---|---|---|

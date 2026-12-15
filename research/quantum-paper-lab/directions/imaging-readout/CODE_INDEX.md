@@ -187,6 +187,38 @@ Compile the pinned CAPS projection kernel unchanged; retain build provenance.
 
 构建固定提交的 CAPS C++17 扩展，检查 OpenMP 架构、导入和产物哈希。
 
+## [detection_background.py](scripts/detection_background.py)
+
+Predict Winklmann Figs. 4 and 5 from a PSF and two background conventions.
+
+### `background(ms, mode, k)`
+
+
+
+### `estimate(design, spatial, info, b, k)`
+
+
+
+### `predict(settings, epsilon)`
+
+
+
+### `predict.integrate(xs)`
+
+
+
+### `compare(predictions, targets)`
+
+
+
+### `summarize(rows)`
+
+
+
+### `run(path)`
+
+
+
 ## [detection_counts.py](scripts/detection_counts.py)
 
 Integer-count feasibility of Winklmann et al. Fig. 11 paper markers.
@@ -1646,6 +1678,14 @@ Forward estimates use only archived variances and the read-off dose.
 
 
 ### `main.resolve(p: Path) -> Path`
+
+
+
+## [plot_detection_background.py](scripts/plot_detection_background.py)
+
+Compare Fisher predictions across all neighbours and both signal classes.
+
+### `plot(folder)`
 
 
 

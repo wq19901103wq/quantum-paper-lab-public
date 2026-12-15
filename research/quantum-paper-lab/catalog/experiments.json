@@ -2588,6 +2588,13 @@
       "environment": ".deps/bk98",
       "script": "scripts/neutral_sampling.py",
       "scope": "沿用六节点相位模型，按原子数枚举单次损失，并计算有限次抽样的均值分布。"
+    },
+    {
+      "id": "imaging-readout-detection-background",
+      "direction": "imaging-readout",
+      "environment": ".deps/fisher-source",
+      "script": "scripts/detection_background.py",
+      "scope": "按作者模拟器的点扩散函数和图 3 三种邻域，比较背景按速率或固定项处理、时间按标称值或剂量换算的四种组合。"
     }
   ]
 }

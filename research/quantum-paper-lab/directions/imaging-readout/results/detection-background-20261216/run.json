@@ -1,0 +1,76 @@
+{
+  "experiment": {
+    "id": "imaging-readout-detection-background",
+    "direction": "imaging-readout",
+    "script": "scripts/detection_background.py",
+    "environment": ".deps/fisher-source"
+  },
+  "date": "2026-12-16",
+  "status": "passed",
+  "status_scope": "execution",
+  "paper_reproduced": false,
+  "exit_code": 0,
+  "scope": "按作者模拟器的点扩散函数和图 3 三种邻域，比较背景按速率或固定项处理、时间按标称值或剂量换算的四种组合。",
+  "result": "固定背景加杂散光，按理论收集速率换算曝光，图 4 方差 72/72 与原表相差不超过 0.005，图 5 错误率 48/48 通过。",
+  "limitations": "背景处理和时间换算是根据残差提出的假设，尚未确认作者实现。公开成像器的规则保持原样，图 6–11 仍有差异。",
+  "python": "Python 3.11.15",
+  "dependencies": {
+    "numpy": "1.26.4",
+    "scipy": "1.12.0",
+    "threadpoolctl": "3.6.0"
+  },
+  "command": [
+    "python3",
+    "-B",
+    "scripts/detection_background.py",
+    "--output",
+    "replay/detection-background/metrics.json"
+  ],
+  "test_command": [
+    "python3",
+    "-B",
+    "-m",
+    "unittest",
+    "discover",
+    "-s",
+    "tests",
+    "-p",
+    "test_detection_background.py"
+  ],
+  "sha256": {
+    "scripts/detection_background.py": "9b5106c0953c8f58ec4d7cf78e3ac0506542ca104f200090fbc41478624dc409",
+    "tests/test_detection_background.py": "1add948bc2c077fbead2f4fe2d451e2880f6bab1c024b428c0660fe0c7cecaba",
+    "results/detection-background-20261216/comparison.csv": "a554e50c1c7e7d6fe2afe6f5252a7cd383b607516f5374dc7d934ad0b09e0b4e",
+    "results/detection-background-20261216/comparison.png": "a9f6fcf7fc2cde0b5a765058033c76779a69b24c474dc5c0abfba74411653b7b",
+    "results/detection-background-20261216/metrics.json": "71bf561c7d78a9c35f651de50efab1025e041433b2ea054573ba85e3ae25684b",
+    "results/detection-background-20261216/protocol.md": "35b7201d1f6954bedcc90c7e60bf55a06a607d74acf9baffafab7422785685b9",
+    "scripts/plot_detection_background.py": "ccb5671612c88dd022717646d3edb3f1024089bbef0e3b12cad3ccd2212935ca",
+    "scripts/atom_fisher.py": "5efa8b8ea2529fae2113d36c1919301c6dc1de9947252ed8c491fee69796d129",
+    "scripts/fisher_joint.py": "9329278a904e129826e2619a301813b9dc6150e8fde27bdc98c92e23325b274c",
+    "results/detection-half-20261216/bounds.csv": "19f50dd6bac81f85a1e745a0a9b76e42d05f43950a486b5641ae151f825cc7df",
+    "results/detection-threshold-20261215/frames.npz": "f0b5b8cdd6414b8215bca3433b11d7174ae7a8c21a08aa556a233dbbad44f3ce"
+  },
+  "source_pdf_sha256": "39abc67000f6d112c5fb316d865dbe782f2e89efc5de73102e20d7e23f3fbac9",
+  "source_archive_sha256": "0f812d35501a162b7bf6afc811d29f2ca6c0b98400e93bda59a596ddd678b371",
+  "plot": "Matplotlib 3.11.2",
+  "source": "https://arxiv.org/src/2409.16856v1",
+  "config": {
+    "gain": 0.11,
+    "sigma": 4.0,
+    "stray_rate": 0.2,
+    "dark": 0.016,
+    "step": 0.1,
+    "PSF": 81,
+    "grid": 5,
+    "pixels": 101,
+    "spacing": 20,
+    "table_knots": 1536,
+    "epsilon": [
+      1e-08,
+      1e-12
+    ]
+  },
+  "auxiliary_commands": [
+    "python3 -B scripts/plot_detection_background.py replay/detection-background"
+  ]
+}

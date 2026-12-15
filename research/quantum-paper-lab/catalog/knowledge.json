@@ -5818,6 +5818,16 @@
         "quantum-networks",
         "reproduction-methods"
       ]
+    },
+    {
+      "id": "detection-background-comparison",
+      "path": "directions/imaging-readout/DETECTION_BACKGROUND_COMPARISON.md",
+      "title": "Winklmann 图 4、5 的背景光与剂量换算",
+      "category": "implementation",
+      "summary": "按作者模拟器的点扩散函数和图 3 三种邻域，比较背景按速率或固定项处理、时间按标称值或剂量换算的四种组合。",
+      "topic_ids": [
+        "imaging-readout"
+      ]
     }
   ],
   "search_goal_groups": [
@@ -10736,7 +10746,8 @@
         "detection-joint-comparison",
         "detection-mixture-comparison",
         "detection-counts-comparison",
-        "detection-half-comparison"
+        "detection-half-comparison",
+        "detection-background-comparison"
       ],
       "relations": [
         {
@@ -10883,6 +10894,11 @@
           "catalog": "runs",
           "id": "imaging-readout-detection-half",
           "reason": "按 v1 作图表的方差求最优单阈值，再以 50% 装载生成 1,440 张图像，与 55% 的原批次对照。"
+        },
+        {
+          "catalog": "runs",
+          "id": "imaging-readout-detection-background",
+          "reason": "按作者模拟器的点扩散函数和图 3 三种邻域，比较背景按速率或固定项处理、时间按标称值或剂量换算的四种组合。"
         }
       ]
     },

@@ -1,6 +1,6 @@
 # 逐篇实现清单
 
-共 64 篇，454 项运行记录（含本地模拟与分析）；完整复现 4 篇。
+共 64 篇，455 项运行记录（含本地模拟与分析）；完整复现 4 篇。
 
 查跨方向的论文、方法和原文，可打开 [AI × 量子计算逐篇书目](docs/AI_QUANTUM_PAPERS.md)。本表按实现登记统计。
 
@@ -11,7 +11,7 @@
 | 方向 | 篇数 | 当前状态 |
 | --- | ---: | --- |
 | [原子重排](directions/rearrangement/PAPERS.md) | 10 | 72 项运行记录；完整复现 0 篇 |
-| [成像、光镊生成与读出](directions/imaging-readout/PAPERS.md) | 7 | 42 项运行记录；完整复现 0 篇 |
+| [成像、光镊生成与读出](directions/imaging-readout/PAPERS.md) | 7 | 43 项运行记录；完整复现 0 篇 |
 | [实验控制与自动优化](directions/control/PAPERS.md) | 28 | 182 项运行记录；完整复现 1 篇 |
 | [纠错与神经解码](directions/qec/PAPERS.md) | 17 | 146 项运行记录；完整复现 3 篇 |
 | [编译与调度](directions/compilation/PAPERS.md) | 2 | 12 项运行记录；完整复现 0 篇 |
@@ -481,3 +481,4 @@
 - [Kimble 干涉仪图 5–9 的投影谱](directions/control/results/qnd-ellipses-20261216/metrics.json)：五组投影谱均与原式吻合。图 7 和图 8 在同一频率的噪声椭圆不同，读出谱相同。 限制：图 5–9 是示意图，比较对象为原文方程。图 4 固定角虚线仍只通过 16/117 点。
 - [DiVincenzo 等图 7 与注 [36] 的两层猫码](directions/qec/results/cat-concatenated-20261216/metrics.json)：内 5 外 3 阈值为 0.809522，原文 0.80952。内 3 外 5 为 0.809748，原文 0.81112，差 −0.001372。 限制：两种层序的结果都与分层计算一致。内 3 外 5 和图 8 的偏差仍未解释。
 - [Duan 等中性原子门图 3D 的抽样次数](directions/control/results/neutral-sampling-20261216/metrics.json)：正文衰减下，N=2 原图为 0.075154，计算均值为 0.141338，最低也有 0.138667。四种原子数均超差。 限制：限于六节点均匀相位模型。作者未说明运动相位分布和重复次数。
+- [Winklmann 图 4、5 的背景光与剂量换算](directions/imaging-readout/results/detection-background-20261216/metrics.json)：固定背景加杂散光，按理论收集速率换算曝光，图 4 方差 72/72 与原表相差不超过 0.005，图 5 错误率 48/48 通过。 限制：背景处理和时间换算是根据残差提出的假设，尚未确认作者实现。公开成像器的规则保持原样，图 6–11 仍有差异。
