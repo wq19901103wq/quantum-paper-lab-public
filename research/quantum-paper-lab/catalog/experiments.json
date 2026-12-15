@@ -1811,6 +1811,34 @@
       "environment": "../control/.deps/bk98",
       "script": "scripts/lahiri_automorphisms.py",
       "scope": "固定逻辑基，枚举两块共用线性变换的环面仿射置换，分别用商空间和物理支撑检查。"
+    },
+    {
+      "id": "qec-cmda-online",
+      "direction": "qec",
+      "environment": "../control/.deps/bk98",
+      "script": "scripts/cmda_online.py",
+      "scope": "六种条件共用 180 万个评分窗口，因果估计边概率后按块更新匹配图。"
+    },
+    {
+      "id": "control-mot-response",
+      "direction": "control",
+      "environment": ".deps/bk98",
+      "script": "scripts/mot_response.py",
+      "scope": "对比同种子轨迹和论文两条曲线受 5 MHz 扰动后的响应。"
+    },
+    {
+      "id": "imaging-readout-detection-joint",
+      "direction": "imaging-readout",
+      "environment": "../control/.deps/bk98",
+      "script": "scripts/detection_joint.py",
+      "scope": "在相同阈值下联立误报、漏报和两类方差，并与仿真计数比较。"
+    },
+    {
+      "id": "control-robust-joint",
+      "direction": "control",
+      "environment": ".deps/bk98",
+      "script": "scripts/robust_joint.py",
+      "scope": "重算九组矩形脉冲参数，按同一频率核对两个演化系数和最大转移概率。"
     }
   ]
 }

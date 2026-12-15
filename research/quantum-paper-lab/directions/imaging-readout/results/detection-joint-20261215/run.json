@@ -1,0 +1,50 @@
+{
+  "experiment": {
+    "id": "imaging-readout-detection-joint",
+    "direction": "imaging-readout",
+    "script": "scripts/detection_joint.py"
+  },
+  "status": "passed",
+  "result_kind": "diagnostic",
+  "status_scope": "execution",
+  "exit_code": 0,
+  "paper_reproduced": false,
+  "scope": "在相同阈值下联立误报、漏报和两类方差，并与仿真计数比较。",
+  "command": [
+    "python3.11",
+    "-B",
+    "scripts/detection_joint.py",
+    "--output",
+    "replay/detection-joint/metrics.json"
+  ],
+  "test_command": [
+    "python3.11",
+    "-B",
+    "-m",
+    "unittest",
+    "discover",
+    "-s",
+    "tests",
+    "-p",
+    "test_detection_joint.py"
+  ],
+  "summary": "20 ms 的 GN 81² 漏报率为 1.3218%，原图 1.3000%，差 +0.0218 个百分点。高斯模型只在 6/64 组中有可行阈值。",
+  "limitations": "原阈值规则仍缺失，高斯近似无法解释全部曝光。",
+  "sha256": {
+    "results/author-detection-full-20261102/metrics.json": "6d585a4eef36f363d91f7e95c6d04b5700cead8e26244af0d3804631b48a141a",
+    "results/detection-fig11-20261215/reference.csv": "4a7012e1d9caf5419cc60e8efc44a5a9235c58588f44f138c22c263320fb551c",
+    "results/detection-joint-20261215/comparison.csv": "f96e2a57f7ff8cb95a5749c347c30c8b7b0bef382ebce91f54f37212a935b66f",
+    "results/detection-joint-20261215/metrics.json": "4c0dee4b1732c59418783748cc40b5667ee421aea102411d1df3191a44b4ba14",
+    "results/detection-joint-20261215/protocol.md": "0878ad1fc65d0bed0b902151eba02085f757dd986a996458b5d41702bba16c18",
+    "results/detection-replay-20261215/comparison.csv": "592f46e09c3604091d9268b4618cb69ff1a773244f54ad83e6355dd8b5b16417",
+    "results/detection-replay-20261215/rates.csv": "74f9f015e3b9bf4d0090812f73b675c0e33df9acad9f2dd6e2778f1e364e4cc3",
+    "results/detection-replay-20261215/scores.json": "d41290f13842baa3a3d93755ce19809ce2cae1ea38fe6ccf7940332d831607b7",
+    "scripts/detection_joint.py": "53d987c1f904e203d8ae703f7b1bc2d23b96ee147ac7ca171f3e95d0103af50f",
+    "tests/test_detection_joint.py": "12fa0070de8ccdd8963b14632d179eac310d0c9ef1487c5f10c00206edfecfb5"
+  },
+  "environment": {
+    "python": "3.11.15",
+    "packages": {}
+  },
+  "script_sha256": "53d987c1f904e203d8ae703f7b1bc2d23b96ee147ac7ca171f3e95d0103af50f"
+}

@@ -4575,6 +4575,47 @@
         "compilation",
         "reproduction-methods"
       ]
+    },
+    {
+      "id": "cmda-online-comparison",
+      "path": "directions/qec/CMDA_ONLINE_COMPARISON.md",
+      "title": "Varma 与 Sundari 表 1、2 的在线解码",
+      "category": "implementation",
+      "summary": "六种条件共用 180 万个评分窗口，因果估计边概率后按块更新匹配图。",
+      "topic_ids": [
+        "neural-decoding",
+        "noise-qec"
+      ]
+    },
+    {
+      "id": "mot-response-comparison",
+      "path": "directions/control/MOT_RESPONSE_COMPARISON.md",
+      "title": "磁光阱图 4b 的阶跃补偿",
+      "category": "implementation",
+      "summary": "对比同种子轨迹和论文两条曲线受 5 MHz 扰动后的响应。",
+      "topic_ids": [
+        "quantum-control"
+      ]
+    },
+    {
+      "id": "detection-joint-comparison",
+      "path": "directions/imaging-readout/DETECTION_JOINT_COMPARISON.md",
+      "title": "Winklmann 等图 11 的误报与漏报",
+      "category": "implementation",
+      "summary": "在相同阈值下联立误报、漏报和两类方差，并与仿真计数比较。",
+      "topic_ids": [
+        "imaging-readout"
+      ]
+    },
+    {
+      "id": "robust-joint-comparison",
+      "path": "directions/control/ROBUST_JOINT_COMPARISON.md",
+      "title": "图 16 复合脉冲的三项指标",
+      "category": "implementation",
+      "summary": "重算九组矩形脉冲参数，按同一频率核对两个演化系数和最大转移概率。",
+      "topic_ids": [
+        "quantum-control"
+      ]
     }
   ],
   "search_goal_groups": [
@@ -7994,7 +8035,8 @@
         "graphqec-locked-comparison",
         "graphqec-multichunk-comparison",
         "alpha-trajectory-comparison",
-        "yan-resources-comparison"
+        "yan-resources-comparison",
+        "cmda-online-comparison"
       ],
       "relations": [
         {
@@ -8161,6 +8203,11 @@
           "catalog": "runs",
           "id": "qec-yan-resources",
           "reason": "读取作者实现的层形状，按全局剪枝掩码核算 TCN 乘加数与时钟周期范围。"
+        },
+        {
+          "catalog": "runs",
+          "id": "qec-cmda-online",
+          "reason": "六种条件共用 180 万个评分窗口，因果估计边概率后按块更新匹配图。"
         }
       ]
     },
@@ -8251,7 +8298,8 @@
         "zen-channels-comparison",
         "mek-truncation-comparison",
         "colmenarez-counts-comparison",
-        "lahiri-automorphisms-comparison"
+        "lahiri-automorphisms-comparison",
+        "cmda-online-comparison"
       ],
       "relations": [
         {
@@ -8613,6 +8661,11 @@
           "catalog": "runs",
           "id": "qec-lahiri-automorphisms",
           "reason": "固定逻辑基，枚举两块共用线性变换的环面仿射置换，分别用商空间和物理支撑检查。"
+        },
+        {
+          "catalog": "runs",
+          "id": "qec-cmda-online",
+          "reason": "六种条件共用 180 万个评分窗口，因果估计边概率后按块更新匹配图。"
         }
       ]
     },
@@ -9075,7 +9128,8 @@
         "detection-variance-comparison",
         "lin-complex-comparison",
         "detection-threshold-comparison",
-        "detection-replay-comparison"
+        "detection-replay-comparison",
+        "detection-joint-comparison"
       ],
       "relations": [
         {
@@ -9202,6 +9256,11 @@
           "catalog": "runs",
           "id": "imaging-readout-detection-replay",
           "reason": "按每档 100 张测试图，比较图 6、7、10、11 与表 I 的六档 Wiener 参数。"
+        },
+        {
+          "catalog": "runs",
+          "id": "imaging-readout-detection-joint",
+          "reason": "在相同阈值下联立误报、漏报和两类方差，并与仿真计数比较。"
         }
       ]
     },
@@ -9328,7 +9387,9 @@
         "peters-update-comparison",
         "takeno-squares-comparison",
         "takeno-gain-comparison",
-        "peters-kernels-comparison"
+        "peters-kernels-comparison",
+        "mot-response-comparison",
+        "robust-joint-comparison"
       ],
       "relations": [
         {
@@ -9515,6 +9576,16 @@
           "catalog": "runs",
           "id": "control-peters-kernels",
           "reason": "对 64×64 策略的第二层按 16 行分块，重跑 16,000 回合，合并另五类控制器的 80,000 回合。"
+        },
+        {
+          "catalog": "runs",
+          "id": "control-mot-response",
+          "reason": "对比同种子轨迹和论文两条曲线受 5 MHz 扰动后的响应。"
+        },
+        {
+          "catalog": "runs",
+          "id": "control-robust-joint",
+          "reason": "重算九组矩形脉冲参数，按同一频率核对两个演化系数和最大转移概率。"
         }
       ]
     },

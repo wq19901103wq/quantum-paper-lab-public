@@ -14,7 +14,7 @@
 
 五个方向共登记 [64 篇论文](research/quantum-paper-lab/PAPERS.md)，**31 篇有仿真复现成果，其中 4 篇整篇达标、27 篇部分复现**。整篇达标要求模型、方法、基线、训练预算和结果选取规则与原文一致。部分复现按论文去重，下表的 26 篇加上单列的 [Sivak 等的图 5c](#图-5c-的规模效应)，每篇只算一次。公开实验数据的离线重算另列。
 
-按运行进度统计，58 篇已有运行记录，包含整篇达标的 4 篇、运行了参考实现的 33 篇、跑通部分作者工程的 16 篇和跑通配套基线的 5 篇。其余 4 篇还缺实现条件，2 篇是背景或综述。可查阅 [343 条运行记录](research/quantum-paper-lab/catalog/runs.json)、[复算示例](research/quantum-paper-lab/docs/REPRODUCTION_DIAGNOSIS.md)和[外部依赖说明](SYNC_SCOPE.md)。
+按运行进度统计，58 篇已有运行记录，包含整篇达标的 4 篇、运行了参考实现的 33 篇、跑通部分作者工程的 16 篇和跑通配套基线的 5 篇。其余 4 篇还缺实现条件，2 篇是背景或综述。可查阅 [347 条运行记录](research/quantum-paper-lab/catalog/runs.json)、[复算示例](research/quantum-paper-lab/docs/REPRODUCTION_DIAGNOSIS.md)和[外部依赖说明](SYNC_SCOPE.md)。
 
 ### 整篇仿真达标
 
@@ -74,6 +74,17 @@
 - **[144 比特 gross 码](research/quantum-paper-lab/directions/qec/LAHIRI_GROSS_COMPARISON.md)** 按附录给出的物理态制备，电路深度为 15，共 828 个双比特门。一至六阶均未出现未报警且超过纠错容限的故障。作者的逻辑位编号仍待确认。
 
 </details>
+
+### 已运行、仍待达标的四篇论文
+
+[在线解码与三组图表的复现经验](research/quantum-paper-lab/docs/REPRODUCTION_DIAGNOSIS.md#绝对结果与相对改善分别比较)记录了如何追查原算法、判别模型差异和检查同一条件下的多项指标。
+
+| 论文与报告 | 与原文对照 | 仍缺的条件 |
+| --- | --- | --- |
+| [Varma 与 Sundari 表 1、2 的在线解码](research/quantum-paper-lab/directions/qec/CMDA_ONLINE_COMPARISON.md) | 在线匹配在六种条件中有四种数值相容。严重突变错误率为 4.1377%，论文 3.27%，差 +0.8677 个百分点。 | 未确认逐门噪声和热点规则，尚未完成 CMDA 训练。 |
+| [磁光阱图 4b 的阶跃补偿](research/quantum-paper-lab/directions/control/MOT_RESPONSE_COMPARISON.md) | 第 16 步补偿 82.90%，原图 93.98%，相差 −11.08 个百分点。 | 统一平移一步不能解释两组第 24 步的偏差。 |
+| [Winklmann 等图 11 的误报与漏报](research/quantum-paper-lab/directions/imaging-readout/DETECTION_JOINT_COMPARISON.md) | 20 ms 的 GN 81² 漏报率为 1.3218%，原图 1.3000%，差 +0.0218 个百分点。高斯模型只在 6/64 组中有可行阈值。 | 原阈值规则仍缺失，高斯近似无法解释全部曝光。 |
+| [图 16 复合脉冲的三项指标](research/quantum-paper-lab/directions/control/ROBUST_JOINT_COMPARISON.md) | 原图上下两部分在 133 个频点均相容，按训练损失选择的波形同时符合三项指标的有 26 点。 | 仍缺作者的最终脉冲参数、完整搜索预算和三能级续训。 |
 
 ### 双物种重排、储备池基线与四篇图表对照
 

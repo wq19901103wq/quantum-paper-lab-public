@@ -388,7 +388,7 @@
       ],
       "author_code_status": "compatibility_port_run",
       "reusable_part": "从作者 1.0 发布版本的模拟 MOT 环境与已有训练/评估入口开始。",
-      "missing_conditions": "正文与发布版的预热、噪声和插值设定有差异。图 4b 只有一个独立训练种子，第 24 步进入最大红失谐过早。图 5a 七档漂移输入已与原图对照，部署时如何叠加随机偏移、奖励取样及归一化方式仍未确认。图 5b 的三输入生成器未在 1.0 版中找到。原图只有均值曲线，无法由此确定各回合转冷步，也无法估计提早转冷对末端奖励的影响。",
+      "missing_conditions": "正文与发布版的预热、噪声和插值设定有差异。图 4b 只有一个独立训练种子，第 24 步进入最大红失谐过早。图 5a 七档漂移输入已与原图对照，部署时如何叠加随机偏移、奖励取样及归一化方式仍未确认。图 5b 的三输入生成器未在 1.0 版中找到。原图只有均值曲线，无法由此确定各回合转冷步，也无法估计提早转冷对末端奖励的影响。统一平移一步不能解释两组第 24 步的偏差。",
       "comparison_notes": "原子数、温度、扰动恢复和训练成本；仿真与真机分别报告。",
       "sources": [
         {
@@ -476,12 +476,14 @@
         "control-mot-smoke",
         "control-mot-full",
         "control-mot-fig4b",
-        "control-mot-trajectories"
+        "control-mot-trajectories",
+        "control-mot-response"
       ],
-      "implementation_summary": "用作者的磁光阱查表模型和荧光图像生成器，按发布版预算完成 DDPG 训练。图 4b 两种偏移各评估 200 回合，重现了突变后下一步的补偿和末步设定。第 24 步本地提前接近最大红失谐，两组分别比原图高 3.841Γ 和 5.324Γ。第 16 步论文补偿约 93.98%，本地为 82.90%，低 11.08 个百分点。按设定值 6Γ 判断，两组均值曲线本地第 24 步转冷，原图第 25 步转冷。",
+      "implementation_summary": "用作者的磁光阱查表模型和荧光图像生成器，按发布版预算完成 DDPG 训练。图 4b 两种偏移各评估 200 回合，重现了突变后下一步的补偿和末步设定。第 24 步本地提前接近最大红失谐，两组分别比原图高 3.841Γ 和 5.324Γ。第 16 步论文补偿约 93.98%，本地为 82.90%，低 11.08 个百分点。按设定值 6Γ 判断，两组均值曲线本地第 24 步转冷，原图第 25 步转冷。第 16 步补偿 82.90%，原图 93.98%，相差 −11.08 个百分点。",
       "document_ids": [
         "cold-atom-comparison",
-        "mot-trajectories-comparison"
+        "mot-trajectories-comparison",
+        "mot-response-comparison"
       ]
     },
     {
@@ -2022,7 +2024,7 @@
       ],
       "author_code_status": "partial_public",
       "reusable_part": "复用CAPS模拟器、公开integration配置与Wei State Reconstruction NPR；GN仍为本地全局加权拟合。历史阈值与统计工具继续复用。",
-      "missing_conditions": "原始相机、阈值、算法设置和逐点数据尚未取得。SR 相位搜索范围与参考点使用本地配置。图 5 的高斯近似无法唯一确定空位方差。作者未说明每种算法的方差换算细节。穷举阈值的结果只用于判断可行性。新增十条方差曲线均未全部吻合。参数 15 比 10 少错 38 次，尚不能判定优劣。",
+      "missing_conditions": "原始相机、阈值、算法设置和逐点数据尚未取得。SR 相位搜索范围与参考点使用本地配置。图 5 的高斯近似无法唯一确定空位方差。作者未说明每种算法的方差换算细节。穷举阈值的结果只用于判断可行性。新增十条方差曲线均未全部吻合。参数 15 比 10 少错 38 次，尚不能判定优劣。原阈值规则仍缺失，高斯近似无法解释全部曝光。",
       "comparison_notes": "旧总错误率不是条件FP/FN，旧计时为均值而非中位数，未保存Wilson区间；旧CR参照公式与原文不一致。新入口保留类别分母及逐帧中间量。见ATOM_DETECTION_COMPARISON.md。",
       "sources": [
         {
@@ -2073,9 +2075,10 @@
         "imaging-readout-detection-fig11",
         "imaging-readout-detection-variance",
         "imaging-readout-detection-threshold",
-        "imaging-readout-detection-replay"
+        "imaging-readout-detection-replay",
+        "imaging-readout-detection-joint"
       ],
-      "implementation_summary": "作者光学/qCMOS模拟器、Wei NPR及本地全局GN完成12档曝光、1200测试帧比较；另用同一批帧补跑Wei相位估计分支，50ms起与已知相位一致，低曝光时少数帧偏半格。Fisher矩阵另行重建。曝光增加时误差下降，但完整算法排序尚未重现。在 60 个电子的剂量下，SN 占据方差的论文拟合为 195.568，本次为 185.170，低 10.398 平方电子。低剂量的相对差距更大。用本地方差预测的误差率在图 5 的 47 个可见点全部偏低。把原文拟合代入高斯尾概率公式，部分邻位占据时的漏报率 8/8 在半线宽内。联合求解时，9 和 10 e⁻ 无正解。9 种配置各比较 8 档曝光。误报和漏报各有 4/72 项落在线条半宽内，没有一条完整曲线达标。图 6–10 有 192 个原图读数。两种 GN 权重分别比较，216 项中 47 项落在原图半线宽内。18 条曲线各自调整固定增益，也都无法同时覆盖 12 档曝光。图 11 的 72 组误报与漏报仅 16 组存在共同可行阈值。图 10 的 12 张留存测试图上，窗口扩大后光电子率从 2731 变为 2898，原文约 2881。1,440 帧全部按原种子重建。81² 窗口的光电子率 2886.71 e⁻/s，原文约 2881。图 10 方差通过 7/24，补齐 ROI 半径 2 和三档 Wiener 仿真。",
+      "implementation_summary": "作者光学/qCMOS模拟器、Wei NPR及本地全局GN完成12档曝光、1200测试帧比较；另用同一批帧补跑Wei相位估计分支，50ms起与已知相位一致，低曝光时少数帧偏半格。Fisher矩阵另行重建。曝光增加时误差下降，但完整算法排序尚未重现。在 60 个电子的剂量下，SN 占据方差的论文拟合为 195.568，本次为 185.170，低 10.398 平方电子。低剂量的相对差距更大。用本地方差预测的误差率在图 5 的 47 个可见点全部偏低。把原文拟合代入高斯尾概率公式，部分邻位占据时的漏报率 8/8 在半线宽内。联合求解时，9 和 10 e⁻ 无正解。9 种配置各比较 8 档曝光。误报和漏报各有 4/72 项落在线条半宽内，没有一条完整曲线达标。图 6–10 有 192 个原图读数。两种 GN 权重分别比较，216 项中 47 项落在原图半线宽内。18 条曲线各自调整固定增益，也都无法同时覆盖 12 档曝光。图 11 的 72 组误报与漏报仅 16 组存在共同可行阈值。图 10 的 12 张留存测试图上，窗口扩大后光电子率从 2731 变为 2898，原文约 2881。1,440 帧全部按原种子重建。81² 窗口的光电子率 2886.71 e⁻/s，原文约 2881。图 10 方差通过 7/24，补齐 ROI 半径 2 和三档 Wiener 仿真。20 ms 的 GN 81² 漏报率为 1.3218%，原图 1.3000%，差 +0.0218 个百分点。高斯模型只在 6/64 组中有可行阈值。",
       "document_ids": [
         "atom-detection-comparison",
         "fisher-curves-comparison",
@@ -2083,7 +2086,8 @@
         "detection-fig11-comparison",
         "detection-variance-comparison",
         "detection-threshold-comparison",
-        "detection-replay-comparison"
+        "detection-replay-comparison",
+        "detection-joint-comparison"
       ]
     },
     {
@@ -2642,7 +2646,7 @@
       ],
       "author_code_status": "not_confirmed",
       "reusable_part": "复用 Stim 与传统匹配对照，先核对已执行 d=3 试验的数据和噪声漂移协议。",
-      "missing_conditions": "种子 0–9 与已执行 d3 预算已确认；仍缺精确噪声电路、CMDA 代码、NRSM 分组、热点与 PPO/Reptile 细节。d5/7 属原文计划。已知本地模型的最优解码不代表论文 CMDA 的训练结果或漂移表现。作者噪声生成器仍未取得，尚未复现 CMDA 策略训练。",
+      "missing_conditions": "种子 0–9 与已执行 d3 预算已确认；仍缺精确噪声电路、CMDA 代码、NRSM 分组、热点与 PPO/Reptile 细节。d5/7 属原文计划。已知本地模型的最优解码不代表论文 CMDA 的训练结果或漂移表现。作者噪声生成器仍未取得，尚未复现 CMDA 策略训练。未确认逐门噪声和热点规则，尚未完成 CMDA 训练。",
       "comparison_notes": "突变与平稳噪声分开；保留弱于匹配解码的条件，不仅摘取最好结果。",
       "sources": [
         {
@@ -2682,13 +2686,15 @@
         "qec-mwpm",
         "qec-adaptive-rl-stationary",
         "qec-cmda-faults",
-        "qec-cmda-drift"
+        "qec-cmda-drift",
+        "qec-cmda-online"
       ],
-      "implementation_summary": "d3 三轮平稳 MWPM 用十个种子评估了 30 万窗。论文逻辑错误率为 1.14%，本地为 1.16%。同批窗口按已知本地分布解码为 0.9643%，少错 587 次。理论最小错误率为 0.9398%。另按本地漂移模型测试 150 万个评分窗口。固定权重的两档渐变和中度突变与原文相容。严重突变时，已知真实噪声仍比论文高 0.809 个百分点。",
+      "implementation_summary": "d3 三轮平稳 MWPM 用十个种子评估了 30 万窗。论文逻辑错误率为 1.14%，本地为 1.16%。同批窗口按已知本地分布解码为 0.9643%，少错 587 次。理论最小错误率为 0.9398%。另按本地漂移模型测试 150 万个评分窗口。固定权重的两档渐变和中度突变与原文相容。严重突变时，已知真实噪声仍比论文高 0.809 个百分点。在线匹配在六种条件中有四种数值相容。严重突变错误率为 4.1377%，论文 3.27%，差 +0.8677 个百分点。",
       "document_ids": [
         "adaptive-rl-comparison",
         "cmda-faults-comparison",
-        "cmda-drift-comparison"
+        "cmda-drift-comparison",
+        "cmda-online-comparison"
       ]
     },
     {
@@ -2705,7 +2711,7 @@
       "code": [],
       "author_code_status": "not_confirmed",
       "reusable_part": "本地SU(2)传播、原损失网络、解析矩形基线及复合脉冲搜索。",
-      "missing_conditions": "尚未确认作者代码和最终脉冲。三种复合脉冲的搜索边界与预算未对齐。两能级 GRAPE 和神经网络各完成一条轨迹，未按原文分档多次重复，平均误差分布不明。上半图分量反推的 404 个概率只作补充。未覆盖 DRAG 和三能级续训。",
+      "missing_conditions": "尚未确认作者代码和最终脉冲。三种复合脉冲的搜索边界与预算未对齐。两能级 GRAPE 和神经网络各完成一条轨迹，未按原文分档多次重复，平均误差分布不明。上半图分量反推的 404 个概率只作补充。未覆盖 DRAG 和三能级续训。仍缺作者的最终脉冲参数、完整搜索预算和三能级续训。",
       "comparison_notes": "量子过程层析/门误差和预测时间；与中性原子里德堡模型分开。",
       "sources": [
         {
@@ -2788,14 +2794,16 @@
         "control-robust-grape",
         "control-robust-response",
         "control-robust-ramsey",
-        "control-robust-lower"
+        "control-robust-lower",
+        "control-robust-joint"
       ],
-      "implementation_summary": "轴自由和固定Rx连续门族各10000次两能级训练完成；新增3/4/5段复合脉冲九次搜索及矩形对照，并完成GRAPE五档与一条神经脉冲的50000次联合训练。复合脉冲与GRAPE均采用本地边界和预算；训练区间内神经损失更低，但单轨迹不能作方法排名。−50 至 50 MHz 内，复合脉冲 159/606 点、神经脉冲 50/202 点在原图半线宽内。零失谐时有 7/8 条曲线吻合。原图为 [−18.250, 26.500] MHz，本地为 [−13.292, 18.663] MHz。两端分别向内缩了 4.959 和 7.837 MHz，均超过灰线半宽 0.193 MHz。三、四、五段脉冲在原图笔画内的点数分别为 2/41、13/42、27/50。原图上半图推得的区间与下半图 133 个读数都相交。",
+      "implementation_summary": "轴自由和固定Rx连续门族各10000次两能级训练完成；新增3/4/5段复合脉冲九次搜索及矩形对照，并完成GRAPE五档与一条神经脉冲的50000次联合训练。复合脉冲与GRAPE均采用本地边界和预算；训练区间内神经损失更低，但单轨迹不能作方法排名。−50 至 50 MHz 内，复合脉冲 159/606 点、神经脉冲 50/202 点在原图半线宽内。零失谐时有 7/8 条曲线吻合。原图为 [−18.250, 26.500] MHz，本地为 [−13.292, 18.663] MHz。两端分别向内缩了 4.959 和 7.837 MHz，均超过灰线半宽 0.193 MHz。三、四、五段脉冲在原图笔画内的点数分别为 2/41、13/42、27/50。原图上半图推得的区间与下半图 133 个读数都相交。原图上下两部分在 133 个频点均相容，按训练损失选择的波形同时符合三项指标的有 26 点。",
       "document_ids": [
         "robust-gate-comparison",
         "robust-response-comparison",
         "robust-ramsey-comparison",
-        "robust-lower-comparison"
+        "robust-lower-comparison",
+        "robust-joint-comparison"
       ]
     },
     {

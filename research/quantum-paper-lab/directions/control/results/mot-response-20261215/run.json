@@ -1,0 +1,49 @@
+{
+  "experiment": {
+    "id": "control-mot-response",
+    "direction": "control",
+    "script": "scripts/mot_response.py"
+  },
+  "status": "passed",
+  "result_kind": "diagnostic",
+  "status_scope": "execution",
+  "exit_code": 0,
+  "paper_reproduced": false,
+  "scope": "对比同种子轨迹和论文两条曲线受 5 MHz 扰动后的响应。",
+  "command": [
+    "python3.11",
+    "-B",
+    "scripts/mot_response.py",
+    "--output",
+    "replay/mot-response/metrics.json"
+  ],
+  "test_command": [
+    "python3.11",
+    "-B",
+    "-m",
+    "unittest",
+    "discover",
+    "-s",
+    "tests",
+    "-p",
+    "test_mot_response.py"
+  ],
+  "summary": "第 16 步补偿 82.90%，原图 93.98%，相差 −11.08 个百分点。",
+  "limitations": "统一平移一步不能解释两组第 24 步的偏差。",
+  "sha256": {
+    "results/mot-fig4b-20261211/paper-curves.csv": "bf10c270d69778ff4d219ac960c28e2f28f0b9362f7624e5a420aa7335d8baf8",
+    "results/mot-fig4b-20261211/trajectories.npz": "94787bcf9a7dc86cccd036b0f8fa027850c064ce9326145a4dfebc3ed5cdf58d",
+    "results/mot-response-20261215/comparison.csv": "36c46335f4a50763900ce5457fc92cf87959e308cca7407149212bf875f61013",
+    "results/mot-response-20261215/metrics.json": "69ae791bee75a58f4adbd2f5b988df6e97fd57f461e9d81cea6f3d9805e1176f",
+    "results/mot-response-20261215/protocol.md": "55562b3a4b4c379620965cbf73960b96bf44cad073658fe1f7b085ec4b1af616",
+    "scripts/mot_response.py": "7b6fa685a36b197156ca8cddf070c8d97e1441187137fab856d1ad4540917690",
+    "scripts/mot_trajectories.py": "89ba62692fef50cfac8c62f3ac6e47a0ce948adc94d00ec8824b6b0f3882e9b4",
+    "tests/test_mot_response.py": "031793fe6d86b2c5ffbb8abdf6fbaba9060aee3523613828882d82f7ee5c5801",
+    "tests/test_mot_trajectories.py": "0705261617cb704779da06606938eb310bb4fa603d0d8954cb99717caccea8ed"
+  },
+  "environment": {
+    "python": "3.11.15",
+    "packages": {}
+  },
+  "script_sha256": "7b6fa685a36b197156ca8cddf070c8d97e1441187137fab856d1ad4540917690"
+}

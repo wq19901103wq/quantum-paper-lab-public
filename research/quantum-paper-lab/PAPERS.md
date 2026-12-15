@@ -1,6 +1,6 @@
 # 逐篇实现清单
 
-共 64 篇，343 项运行记录（含本地模拟与分析）；完整复现 4 篇。
+共 64 篇，347 项运行记录（含本地模拟与分析）；完整复现 4 篇。
 
 查跨方向的论文、方法和原文，可打开 [AI × 量子计算逐篇书目](docs/AI_QUANTUM_PAPERS.md)。本表按实现登记统计。
 
@@ -11,9 +11,9 @@
 | 方向 | 篇数 | 当前状态 |
 | --- | ---: | --- |
 | [原子重排](directions/rearrangement/PAPERS.md) | 10 | 57 项运行记录；完整复现 0 篇 |
-| [成像、光镊生成与读出](directions/imaging-readout/PAPERS.md) | 7 | 38 项运行记录；完整复现 0 篇 |
-| [实验控制与自动优化](directions/control/PAPERS.md) | 28 | 135 项运行记录；完整复现 1 篇 |
-| [纠错与神经解码](directions/qec/PAPERS.md) | 17 | 106 项运行记录；完整复现 3 篇 |
+| [成像、光镊生成与读出](directions/imaging-readout/PAPERS.md) | 7 | 39 项运行记录；完整复现 0 篇 |
+| [实验控制与自动优化](directions/control/PAPERS.md) | 28 | 137 项运行记录；完整复现 1 篇 |
+| [纠错与神经解码](directions/qec/PAPERS.md) | 17 | 107 项运行记录；完整复现 3 篇 |
 | [编译与调度](directions/compilation/PAPERS.md) | 2 | 7 项运行记录；完整复现 0 篇 |
 
 状态分布：
@@ -370,3 +370,7 @@
 - [Braunstein 与 Kimble 图 2 的相空间轮廓](directions/control/results/bk-projection-20261215/metrics.json)：连续投影下输入轮廓的最大偏差为 9.76 像素，归一化输出为 68.99 像素，超过 12 像素容差。 限制：原始离散输入轮廓有两处超差，纵幅差异仍待解释。
 - [Colmenarez 等图 5 加态的采样次数](directions/qec/results/colmenarez-counts-20261215/metrics.json)：原仿真仍通过 360/362 点。假设坐标相对误差至多万分之一，362 点同时兼容千万次一倍标准误和四千万次两倍标准误。 限制：作者采样次数与区间倍数无法分别确认。
 - [Lahiri 与 Marquardt 表 I 的逻辑字](directions/qec/results/lahiri-automorphisms-20261215/metrics.json)：表 I 为 010101000000，固定基为 010010000011，相差 5 位。144 个合法映射中最少仍差 3 位。 限制：未取得完整的有序逻辑算符，未排除其他基或更一般的置换。
+- [Varma 与 Sundari 表 1、2 的在线解码](directions/qec/results/cmda-online-20261215/metrics.json)：在线匹配在六种条件中有四种数值相容。严重突变错误率为 4.1377%，论文 3.27%，差 +0.8677 个百分点。 限制：未确认逐门噪声和热点规则，尚未完成 CMDA 训练。
+- [磁光阱图 4b 的阶跃补偿](directions/control/results/mot-response-20261215/metrics.json)：第 16 步补偿 82.90%，原图 93.98%，相差 −11.08 个百分点。 限制：统一平移一步不能解释两组第 24 步的偏差。
+- [Winklmann 等图 11 的误报与漏报](directions/imaging-readout/results/detection-joint-20261215/metrics.json)：20 ms 的 GN 81² 漏报率为 1.3218%，原图 1.3000%，差 +0.0218 个百分点。高斯模型只在 6/64 组中有可行阈值。 限制：原阈值规则仍缺失，高斯近似无法解释全部曝光。
+- [图 16 复合脉冲的三项指标](directions/control/results/robust-joint-20261215/metrics.json)：原图上下两部分在 133 个频点均相容，按训练损失选择的波形同时符合三项指标的有 26 点。 限制：仍缺作者的最终脉冲参数、完整搜索预算和三能级续训。

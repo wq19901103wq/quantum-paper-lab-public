@@ -3594,6 +3594,46 @@
       "metrics_path": "directions/qec/results/lahiri-automorphisms-20261215/metrics.json",
       "run_path": "directions/qec/results/lahiri-automorphisms-20261215/run.json",
       "paper_reproduced": false
+    },
+    {
+      "id": "qec-cmda-online",
+      "direction": "qec",
+      "title": "Varma 与 Sundari 表 1、2 的在线解码",
+      "summary": "在线匹配在六种条件中有四种数值相容。严重突变错误率为 4.1377%，论文 3.27%，差 +0.8677 个百分点。",
+      "limitations": "未确认逐门噪声和热点规则，尚未完成 CMDA 训练。",
+      "metrics_path": "directions/qec/results/cmda-online-20261215/metrics.json",
+      "run_path": "directions/qec/results/cmda-online-20261215/run.json",
+      "paper_reproduced": false
+    },
+    {
+      "id": "control-mot-response",
+      "direction": "control",
+      "title": "磁光阱图 4b 的阶跃补偿",
+      "summary": "第 16 步补偿 82.90%，原图 93.98%，相差 −11.08 个百分点。",
+      "limitations": "统一平移一步不能解释两组第 24 步的偏差。",
+      "metrics_path": "directions/control/results/mot-response-20261215/metrics.json",
+      "run_path": "directions/control/results/mot-response-20261215/run.json",
+      "paper_reproduced": false
+    },
+    {
+      "id": "imaging-readout-detection-joint",
+      "direction": "imaging-readout",
+      "title": "Winklmann 等图 11 的误报与漏报",
+      "summary": "20 ms 的 GN 81² 漏报率为 1.3218%，原图 1.3000%，差 +0.0218 个百分点。高斯模型只在 6/64 组中有可行阈值。",
+      "limitations": "原阈值规则仍缺失，高斯近似无法解释全部曝光。",
+      "metrics_path": "directions/imaging-readout/results/detection-joint-20261215/metrics.json",
+      "run_path": "directions/imaging-readout/results/detection-joint-20261215/run.json",
+      "paper_reproduced": false
+    },
+    {
+      "id": "control-robust-joint",
+      "direction": "control",
+      "title": "图 16 复合脉冲的三项指标",
+      "summary": "原图上下两部分在 133 个频点均相容，按训练损失选择的波形同时符合三项指标的有 26 点。",
+      "limitations": "仍缺作者的最终脉冲参数、完整搜索预算和三能级续训。",
+      "metrics_path": "directions/control/results/robust-joint-20261215/metrics.json",
+      "run_path": "directions/control/results/robust-joint-20261215/run.json",
+      "paper_reproduced": false
     }
   ]
 }

@@ -1,0 +1,57 @@
+{
+  "experiment": {
+    "id": "control-robust-joint",
+    "direction": "control",
+    "script": "scripts/robust_joint.py"
+  },
+  "status": "passed",
+  "result_kind": "two_level_pulse_simulation",
+  "status_scope": "execution",
+  "exit_code": 0,
+  "paper_reproduced": false,
+  "scope": "重算九组矩形脉冲参数，按同一频率核对两个演化系数和最大转移概率。",
+  "command": [
+    "python3.11",
+    "-B",
+    "scripts/robust_joint.py",
+    "--output",
+    "replay/robust-joint/metrics.json"
+  ],
+  "test_command": [
+    "python3.11",
+    "-B",
+    "-m",
+    "unittest",
+    "discover",
+    "-s",
+    "tests",
+    "-p",
+    "test_robust_joint.py"
+  ],
+  "summary": "原图上下两部分在 133 个频点均相容，按训练损失选择的波形同时符合三项指标的有 26 点。",
+  "limitations": "仍缺作者的最终脉冲参数、完整搜索预算和三能级续训。",
+  "sha256": {
+    "results/robust-composite-20261102/search-n3-seed17.json": "bff70800d6573eaf103fa4e36a0b78793e315e2d4421440510eb01ec1f7cae43",
+    "results/robust-composite-20261102/search-n3-seed29.json": "3f362725f82dfc732133adddb7abb541195bf596044fd1b718c8b39b5982896b",
+    "results/robust-composite-20261102/search-n3-seed43.json": "126735385ca95957e2277f932d86b9429490d2e3ea3a1732ee95082de5d70c7c",
+    "results/robust-composite-20261102/search-n4-seed17.json": "9f47aa05d73fb9586c311c864aa6feea6fa3763940e8b004c6c8ddcf3471c468",
+    "results/robust-composite-20261102/search-n4-seed29.json": "0e103b852f85315cf911d755e07c7a49dffe552c0b24ba8812a3634523b5c5b9",
+    "results/robust-composite-20261102/search-n4-seed43.json": "1c914d0515aca22df02e73197d470a12b69347af041602ff1be7f6b6e90b9cd6",
+    "results/robust-composite-20261102/search-n5-seed17.json": "e6f3714bf0a1d353dab5f1809add9dcf594c57405e39902d06e9d53f769d31f2",
+    "results/robust-composite-20261102/search-n5-seed29.json": "589740255d808fe5fb473639a34d5faf25ef11074aa97f46ffd63d727d8a5f0c",
+    "results/robust-composite-20261102/search-n5-seed43.json": "777f946581fd008a05c6e1538cbb52b97d4c597a1f2519760d8dc7b168435666",
+    "results/robust-joint-20261215/comparison.csv": "b09c0087ca8bd183cbe16108e2c645e67074ee8351e8da77e5494a03269c52ef",
+    "results/robust-joint-20261215/metrics.json": "7e74fb9509ea58b7186e903d05a5dc16a2d7f8da06896673cafe50261dac81f6",
+    "results/robust-joint-20261215/protocol.md": "56c98b2a6ba9d441bd4c96d335b105dd6c0edac0dd1e66a4bcf26ba4a8c55e70",
+    "results/robust-lower-20261215/reference.csv": "1f5a0b31230e4c08b397e4669c6a9fdbda391a12dae2d37e09b428e641453d55",
+    "results/robust-response-20261215/figure16.csv": "d61e30aaa0714eb85cf2e594c469adf56e25db7b0697ad3955e02a0ddee3f963",
+    "results/robust-response-20261215/reference.csv": "2c8c1c5e2480eed81f730245cc6b5fcba333c909bf3bfcc53d596f7f36fb4481",
+    "scripts/robust_joint.py": "6185ee2421b2c338125fb4c56bb67f1ddc7f7b8c80b491dcb0e75f7cbb2cd028",
+    "tests/test_robust_joint.py": "3cb63c77a2d9992c29a34c4e337606ed9aa3e4a75490d4da1a09e10edef356b8"
+  },
+  "environment": {
+    "python": "3.11.15",
+    "packages": {}
+  },
+  "script_sha256": "6185ee2421b2c338125fb4c56bb67f1ddc7f7b8c80b491dcb0e75f7cbb2cd028"
+}

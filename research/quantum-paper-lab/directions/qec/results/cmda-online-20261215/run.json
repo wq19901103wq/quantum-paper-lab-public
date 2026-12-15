@@ -1,0 +1,54 @@
+{
+  "experiment": {
+    "id": "qec-cmda-online",
+    "direction": "qec",
+    "script": "scripts/cmda_online.py"
+  },
+  "status": "passed",
+  "result_kind": "online_matching_baseline",
+  "status_scope": "execution",
+  "exit_code": 0,
+  "paper_reproduced": false,
+  "scope": "六种条件共用 180 万个评分窗口，因果估计边概率后按块更新匹配图。",
+  "command": [
+    "python3.11",
+    "-B",
+    "scripts/cmda_online.py",
+    "--output",
+    "replay/cmda-online/metrics.json"
+  ],
+  "test_command": [
+    "python3.11",
+    "-B",
+    "-m",
+    "unittest",
+    "discover",
+    "-s",
+    "tests",
+    "-p",
+    "test_cmda_online.py"
+  ],
+  "summary": "在线匹配在六种条件中有四种数值相容。严重突变错误率为 4.1377%，论文 3.27%，差 +0.8677 个百分点。",
+  "limitations": "未确认逐门噪声和热点规则，尚未完成 CMDA 训练。",
+  "sha256": {
+    "results/adaptive-rl-stationary-20261102/circuit.stim": "2f70df1551a07f9b76e514dfa478b40d44ee5a2e85311fe0292c7321af2fca4a",
+    "results/cmda-drift-20261215/metrics.json": "0ea70b8a43d237c59b8f6c354c731614f0419ccc48b60cb287ab289c9837391c",
+    "results/cmda-online-20261215/comparison.csv": "bd363afcb4f9bdbbd110a9c6ae59569bed0a4f6672b5ee46c894f1024dfc649e",
+    "results/cmda-online-20261215/metrics.json": "53820d922989dbba403470afb222dbd8fc933d267d14c83a03d81dc69278c067",
+    "results/cmda-online-20261215/protocol.md": "2df266f327f8d5bca17f97d1089accb4913e10ddc4f22c2ed3732a348dedaf6e",
+    "scripts/cmda_drift.py": "5536755861072feab5fac15a505931c0411e6d577deb17f215957c7df429b242",
+    "scripts/cmda_online.py": "60814afad28588f4a7c91ad0589cc14fc8a8bf3969f1eeb4333f441c5c09f04f",
+    "tests/test_cmda_online.py": "4985c9ce6baa1b2c341c66747a7d6daeb78bbade72084e2319be9f7f8e596a93"
+  },
+  "environment": {
+    "python": "3.11.15",
+    "packages": {
+      "numpy": "1.26.4",
+      "stim": "1.16.0",
+      "pymatching": "2.4.0"
+    }
+  },
+  "source": "https://iaeme.com/MasterAdmin/Journal_uploads/IJCET/VOLUME_17_ISSUE_5/IJCET_17_05_007.pdf",
+  "source_sha256": "4e98c0f49cc8211381b89612828dd320f97c96e634820dbc06faaf9ffbc99a70",
+  "script_sha256": "60814afad28588f4a7c91ad0589cc14fc8a8bf3969f1eeb4333f441c5c09f04f"
+}
