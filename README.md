@@ -14,7 +14,7 @@
 
 五个方向共登记 [64 篇论文](research/quantum-paper-lab/PAPERS.md)，**31 篇有仿真复现成果，其中 4 篇整篇达标、27 篇部分复现**。整篇达标要求模型、方法、基线、训练预算和结果选取规则与原文一致。部分复现按论文去重，下表的 26 篇加上单列的 [Sivak 等的图 5c](#图-5c-的规模效应)，每篇只算一次。公开实验数据的离线重算另列。
 
-按运行进度统计，58 篇已有运行记录，包含整篇达标的 4 篇、运行了参考实现的 33 篇、跑通部分作者工程的 16 篇和跑通配套基线的 5 篇。其余 4 篇还缺实现条件，2 篇是背景或综述。可查阅 [347 条运行记录](research/quantum-paper-lab/catalog/runs.json)、[复算示例](research/quantum-paper-lab/docs/REPRODUCTION_DIAGNOSIS.md)和[外部依赖说明](SYNC_SCOPE.md)。
+按运行进度统计，58 篇已有运行记录，包含整篇达标的 4 篇、运行了参考实现的 33 篇、跑通部分作者工程的 16 篇和跑通配套基线的 5 篇。其余 4 篇还缺实现条件，2 篇是背景或综述。可查阅 [354 条运行记录](research/quantum-paper-lab/catalog/runs.json)、[复算示例](research/quantum-paper-lab/docs/REPRODUCTION_DIAGNOSIS.md)和[外部依赖说明](SYNC_SCOPE.md)。
 
 ### 整篇仿真达标
 
@@ -74,6 +74,20 @@
 - **[144 比特 gross 码](research/quantum-paper-lab/directions/qec/LAHIRI_GROSS_COMPARISON.md)** 按附录给出的物理态制备，电路深度为 15，共 828 个双比特门。一至六阶均未出现未报警且超过纠错容限的故障。作者的逻辑位编号仍待确认。
 
 </details>
+
+### 解码、反馈和原图偏差的最新对照
+
+本批推进了 7 篇已运行论文。下表将原文条件和追加的诊断实验分开，整篇达标数未变。[逐篇排查方法](research/quantum-paper-lab/docs/REPRODUCTION_DIAGNOSIS.md#怎样查出算法读图和初值的差异)
+
+| 论文与报告 | 与原文对照 | 尚未解决的问题 |
+| --- | --- | --- |
+| [Varma 与 Sundari 表 1 的 Union-Find 解码](research/quantum-paper-lab/directions/qec/CMDA_PEELING_COMPARISON.md) | 异质噪声倍率的均值改成 1 后，在线匹配错误率为 1.125%，论文为 1.12%，差 +0.005 个百分点。冗余边界下剥离法 0/6 组相容。 | 尚未确认作者的解码分支、边界处理和热区规则，CMDA 训练仍缺。 |
+| [Nie 等图 3a 的 GHZ4 测量反馈](research/quantum-paper-lab/directions/control/GHZ_FEEDBACK_COMPARISON.md) | 本地反馈保真度 56.11%，超过开环上限 6.11 个百分点，低于原文 99.79% 共 43.68 个百分点。 | 仅为本地反馈对照，论文 PPO 训练仍未达标。 |
+| [MEK 表 I 和图 7 的相邻轮次](research/quantum-paper-lab/directions/qec/MEK_ROUNDS_COMPARISON.md) | 固定初始错误率 0.01 时有 7/10 行吻合。AAAA 成本 696.6651，表中 696.6，差 +0.0651。 | 放开首轮输入约束的构造能解释相邻递推，仍解释不了固定输入下的三行差异。 |
+| [Kimble 等图 4 的固定角噪声谱](research/quantum-paper-lab/directions/control/QND_SPECTRUM_COMPARISON.md) | 原式通过 14/101 点。角度跟踪的一个探索值通过 99 点，另两点要求的比例区间互不相交。 | 固定比例跟踪无法解释虚线，作者作图条件待查。 |
+| [Colmenarez 等图 5 与补图 S4](research/quantum-paper-lab/directions/qec/COLMENAREZ_BASIS_COMPARISON.md) | Z 基有 64/370 点超差，X 基有 2/362 点超差。旋转布局加桥接噪声后 Z 基 67/67 点相容。 | 额外噪声是本地诊断，X 基未做相同改动。 |
+| [Lougovski 图 12 的混态下界](research/quantum-paper-lab/directions/control/W_ENVELOPE_COMPARISON.md) | 九个点中三点的下界提高。R=0.9 时下界为 0.03970，比原图中心高 0.00716。 | 输出损耗假设下的九个最小值都未确定到原图容差。 |
+| [Deutsch 等图 2 的十轮留存率](research/quantum-paper-lab/directions/qec/DEJMPS_UNITS_COMPARISON.md) | 初始保真度趋近 0.5 时，同单位倍率为 0.652571。直接用图 2 纵坐标除以另一协议的留存率会多出 1024 倍。 | 正文“约千倍”的比较条件仍不清楚，不能据此推测作者混用了单位。 |
 
 ### 已运行、仍待达标的四篇论文
 

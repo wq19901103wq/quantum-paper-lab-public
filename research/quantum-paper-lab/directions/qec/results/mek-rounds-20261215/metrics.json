@@ -1,0 +1,1613 @@
+{
+  "source": "https://arxiv.org/pdf/1204.4221v1",
+  "input_sha256": {
+    "table1.csv": "453de93fdae167935a7efa8f83458a1551a805087d6b7942a0792b6d3c2e999e",
+    "reference.json": "f01bef2160461d66e99a0b36e9d166615302914d7dc578222bd4e39e0d322450"
+  },
+  "arithmetic": "Fraction exact for table and recurrence; floats for plot inversion",
+  "tolerance": {
+    "cost": 0.05,
+    "error": "one significant digit half-up, closed hull",
+    "factor": "half last printed digit of Table I",
+    "figure6_pt": 0.2,
+    "figure7_half_width_pt": 2.6705
+  },
+  "edges": [
+    {
+      "parent": "A",
+      "child": "AA",
+      "letter": "A",
+      "error_image": [
+        6.5233684453556334e-06,
+        8.151632271715148e-06
+      ],
+      "cost_image": [
+        27.482452428250276,
+        28.014677611558934
+      ],
+      "factor_image": [
+        9.343033730862544,
+        9.523970925352353
+      ],
+      "boxes_overlap": true,
+      "baseline": "BB",
+      "witness_recurrence": true,
+      "baseline_scope": "fixed p=0.01 exact pure B; witness certifies selection"
+    },
+    {
+      "parent": "B",
+      "child": "BA",
+      "letter": "A",
+      "error_image": [
+        1.1026457716948429e-08,
+        1.8228098159653367e-08
+      ],
+      "cost_image": [
+        86.78036696340644,
+        87.2892699208667
+      ],
+      "factor_image": [
+        2.9985595952551867,
+        3.016143939497355
+      ],
+      "boxes_overlap": true,
+      "baseline": "BB",
+      "witness_recurrence": true,
+      "baseline_scope": "fixed p=0.01 exact pure B; witness certifies selection"
+    },
+    {
+      "parent": "AA",
+      "child": "AAA",
+      "letter": "A",
+      "error_image": [
+        3.802593372107203e-10,
+        5.062643436803735e-10
+      ],
+      "cost_image": [
+        139.25905149710036,
+        139.76048158016127
+      ],
+      "factor_image": [
+        1.872790326168915,
+        1.8795336825160325
+      ],
+      "boxes_overlap": true,
+      "baseline": "BB",
+      "witness_recurrence": true,
+      "baseline_scope": "fixed p=0.01 exact pure B; witness certifies selection"
+    },
+    {
+      "parent": "B",
+      "child": "BB",
+      "letter": "B",
+      "error_image": [
+        1.5007825854782038e-12,
+        3.1898056353763378e-12
+      ],
+      "cost_image": [
+        260.38666951394794,
+        261.92674487063704
+      ],
+      "factor_image": [
+        0.9992949670462503,
+        1.0052053677425843
+      ],
+      "boxes_overlap": true,
+      "baseline": "BB",
+      "witness_recurrence": true,
+      "baseline_scope": "fixed p=0.01 exact pure B; witness certifies selection"
+    },
+    {
+      "parent": "BA",
+      "child": "BAA",
+      "letter": "A",
+      "error_image": [
+        8.1225002915074985e-16,
+        2.025000114749999e-15
+      ],
+      "cost_image": [
+        435.7500413962517,
+        436.25006543750413
+      ],
+      "factor_image": [
+        8.999726256590904,
+        9.010053460413001
+      ],
+      "boxes_overlap": true,
+      "baseline": "BBB",
+      "witness_recurrence": true,
+      "baseline_scope": "fixed p=0.01 exact pure B; witness certifies selection"
+    },
+    {
+      "parent": "AAA",
+      "child": "AAAA",
+      "letter": "A",
+      "error_image": [
+        1.82250000309825e-18,
+        2.72250000565675e-18
+      ],
+      "cost_image": [
+        696.250003133125,
+        696.750003832125
+      ],
+      "factor_image": [
+        5.634920913905539,
+        5.638967541385731
+      ],
+      "boxes_overlap": true,
+      "baseline": "BBB",
+      "witness_recurrence": true,
+      "baseline_scope": "fixed p=0.01 exact pure B; witness certifies selection"
+    },
+    {
+      "parent": "BB",
+      "child": "BBA",
+      "letter": "A",
+      "error_image": [
+        2.025000000011475e-23,
+        5.625000000053125e-23
+      ],
+      "cost_image": [
+        1308.2500000196237,
+        1308.7500000327188
+      ],
+      "factor_image": [
+        2.999909202108311,
+        3.001055737281493
+      ],
+      "boxes_overlap": true,
+      "baseline": "BBB",
+      "witness_recurrence": true,
+      "baseline_scope": "fixed p=0.01 exact pure B; witness certifies selection"
+    },
+    {
+      "parent": "BAA",
+      "child": "BAAA",
+      "letter": "A",
+      "error_image": [
+        8.122500000000029e-30,
+        2.0250000000000115e-29
+      ],
+      "cost_image": [
+        2180.750000000021,
+        2181.2500000000327
+      ],
+      "factor_image": [
+        1.7999455213099584,
+        1.8003582108711995
+      ],
+      "boxes_overlap": true,
+      "baseline": "BBB",
+      "witness_recurrence": true,
+      "baseline_scope": "fixed p=0.01 exact pure B; witness certifies selection"
+    }
+  ],
+  "free_prefix_witness": {
+    "B": [
+      3.608768396532329e-05,
+      17.440028579309455
+    ],
+    "BA": [
+      1.172248629184627e-08,
+      87.23161617829216
+    ],
+    "BB": [
+      1.64509922735908e-12,
+      261.7420778840348
+    ],
+    "BAA": [
+      1.23675021853213e-15,
+      436.15813202003454
+    ],
+    "BBA": [
+      2.4357163210868354e-23,
+      1308.7103894417037
+    ],
+    "BAAA": [
+      1.3765959927353507e-29,
+      2180.7906601001996
+    ],
+    "A": [
+      0.0009,
+      5.522501834213795
+    ],
+    "AA": [
+      7.31477113918312e-06,
+      27.861961764465384
+    ],
+    "AAA": [
+      4.815661983349185e-10,
+      139.31999932908198
+    ],
+    "AAAA": [
+      2.0871540342057693e-18,
+      696.6
+    ]
+  },
+  "free_prefix_all_metrics_pass": true,
+  "table_only_contradiction": false,
+  "witness_factor_within_point05": true,
+  "minimal_conflicts": [
+    {
+      "constraints": [
+        "table:AA:error",
+        "figure7:AA:error"
+      ],
+      "gap": 3.72370519058277e-07,
+      "deletion_checks": [
+        true,
+        true
+      ],
+      "reason": "two nonempty disjoint intervals; dropping either leaves the other"
+    },
+    {
+      "constraints": [
+        "table:AAA:error",
+        "figure7:AAA:error"
+      ],
+      "gap": 7.8503866382759e-12,
+      "deletion_checks": [
+        true,
+        true
+      ],
+      "reason": "two nonempty disjoint intervals; dropping either leaves the other"
+    },
+    {
+      "constraints": [
+        "table:AAAA:error",
+        "figure7:AAAA:error"
+      ],
+      "gap": 3.014893039232554e-19,
+      "deletion_checks": [
+        true,
+        true
+      ],
+      "reason": "two nonempty disjoint intervals; dropping either leaves the other"
+    },
+    {
+      "constraints": [
+        "table:AA:error",
+        "recurrence:AA->AAA",
+        "figure7:AAA:error"
+      ],
+      "predicted": [
+        3.802593372107203e-10,
+        5.062643436803735e-10
+      ],
+      "observed": [
+        5.578503866382759e-10,
+        5.581305898071725e-10
+      ],
+      "gap": 5.158604295790236e-11,
+      "deletion_checks": [
+        true,
+        true,
+        true
+      ],
+      "deletion_witnesses": [
+        {
+          "parent_error": 7.873908720042764e-06,
+          "child_error": 5.580025444810603e-10
+        },
+        {
+          "parent_error": 7.31477113918312e-06,
+          "child_error": 5.579904882227242e-10
+        },
+        {
+          "parent_error": 7.31477113918312e-06,
+          "child_error": 4.815661983349185e-10
+        }
+      ]
+    },
+    {
+      "constraints": [
+        "table:AAA:error",
+        "recurrence:AAA->AAAA",
+        "figure7:AAAA:error"
+      ],
+      "predicted": [
+        1.82250000309825e-18,
+        2.72250000565675e-18
+      ],
+      "observed": [
+        2.8014893039232554e-18,
+        2.803124385258597e-18
+      ],
+      "gap": 7.89892982665054e-20,
+      "deletion_checks": [
+        true,
+        true,
+        true
+      ],
+      "deletion_witnesses": [
+        {
+          "parent_error": 5.580025444810603e-10,
+          "child_error": 2.802301562733318e-18
+        },
+        {
+          "parent_error": 4.815661983349185e-10,
+          "child_error": 2.8023068445909263e-18
+        },
+        {
+          "parent_error": 4.815661983349185e-10,
+          "child_error": 2.0871540342057693e-18
+        }
+      ]
+    }
+  ],
+  "pure_B": {
+    "B": {
+      "error": 3.608768396532329e-05,
+      "cost": 17.440028579309455
+    },
+    "BB": {
+      "error": 1.64509922735908e-12,
+      "cost": 261.7420778840348
+    },
+    "BBB": {
+      "error": 1.5582758480647271e-34,
+      "cost": 3926.1311683574054
+    }
+  },
+  "output_convention": {
+    "single_error": 0.0009337052612719046,
+    "either_error": 0.00134963275979166,
+    "pair_cost": 11.042257164687198,
+    "per_output_cost": 5.521128582343599,
+    "scope": "two equal marginals; separate groups before next round"
+  },
+  "figure6": {
+    "count": 553,
+    "passed": 553,
+    "max_abs_pt": 0.005362452273053217
+  },
+  "figure7": {
+    "cost_count": 15,
+    "error_count": 13,
+    "calibrated_passed": 28,
+    "missing_errors": [
+      "BBB",
+      "BAAA"
+    ],
+    "scope": "calibration corner envelope reused; conditional, not confidence"
+  },
+  "status": "partial reproduction; free-prefix table feasible, fixed p and fine plot differ",
+  "comparisons": [
+    {
+      "kind": "free_prefix_witness",
+      "sequence": "B",
+      "axis": "error",
+      "paper": 4e-05,
+      "value": 3.608768396532329e-05,
+      "delta": -3.91231603467671e-06,
+      "lower": 3.5e-05,
+      "upper": 4.5e-05,
+      "compatible": true,
+      "baseline": "B"
+    },
+    {
+      "kind": "free_prefix_witness",
+      "sequence": "B",
+      "axis": "cost",
+      "paper": 17.4,
+      "value": 17.440028579309455,
+      "delta": 0.040028579309455255,
+      "lower": 17.35,
+      "upper": 17.45,
+      "compatible": true,
+      "baseline": "B"
+    },
+    {
+      "kind": "free_prefix_witness",
+      "sequence": "B",
+      "axis": "factor",
+      "paper": 1.0,
+      "value": 1.0,
+      "delta": 0.0,
+      "lower": 0.5,
+      "upper": 1.5,
+      "compatible": true,
+      "baseline": "B"
+    },
+    {
+      "kind": "free_prefix_witness",
+      "sequence": "BA",
+      "axis": "error",
+      "paper": 1e-08,
+      "value": 1.172248629184627e-08,
+      "delta": 1.7224862918462704e-09,
+      "lower": 9.5e-09,
+      "upper": 1.5e-08,
+      "compatible": true,
+      "baseline": "BB"
+    },
+    {
+      "kind": "free_prefix_witness",
+      "sequence": "BA",
+      "axis": "cost",
+      "paper": 87.2,
+      "value": 87.23161617829216,
+      "delta": 0.03161617829215182,
+      "lower": 87.15,
+      "upper": 87.25,
+      "compatible": true,
+      "baseline": "BB"
+    },
+    {
+      "kind": "free_prefix_witness",
+      "sequence": "BA",
+      "axis": "factor",
+      "paper": 3.0,
+      "value": 3.0005414246717823,
+      "delta": 0.0005414246717822784,
+      "lower": 2.95,
+      "upper": 3.05,
+      "compatible": true,
+      "baseline": "BB"
+    },
+    {
+      "kind": "free_prefix_witness",
+      "sequence": "BB",
+      "axis": "error",
+      "paper": 2e-12,
+      "value": 1.64509922735908e-12,
+      "delta": -3.5490077264092e-13,
+      "lower": 1.5e-12,
+      "upper": 2.5e-12,
+      "compatible": true,
+      "baseline": "BB"
+    },
+    {
+      "kind": "free_prefix_witness",
+      "sequence": "BB",
+      "axis": "cost",
+      "paper": 261.7,
+      "value": 261.7420778840348,
+      "delta": 0.042077884034824965,
+      "lower": 261.65,
+      "upper": 261.75,
+      "compatible": true,
+      "baseline": "BB"
+    },
+    {
+      "kind": "free_prefix_witness",
+      "sequence": "BB",
+      "axis": "factor",
+      "paper": 1.0,
+      "value": 1.0,
+      "delta": 0.0,
+      "lower": 0.5,
+      "upper": 1.5,
+      "compatible": true,
+      "baseline": "BB"
+    },
+    {
+      "kind": "free_prefix_witness",
+      "sequence": "BAA",
+      "axis": "error",
+      "paper": 1e-15,
+      "value": 1.23675021853213e-15,
+      "delta": 2.3675021853213004e-16,
+      "lower": 9.5e-16,
+      "upper": 1.5e-15,
+      "compatible": true,
+      "baseline": "BBB"
+    },
+    {
+      "kind": "free_prefix_witness",
+      "sequence": "BAA",
+      "axis": "cost",
+      "paper": 436.2,
+      "value": 436.15813202003454,
+      "delta": -0.041867979965480355,
+      "lower": 436.15,
+      "upper": 436.25,
+      "compatible": true,
+      "baseline": "BBB"
+    },
+    {
+      "kind": "free_prefix_witness",
+      "sequence": "BAA",
+      "axis": "factor",
+      "paper": 9.0,
+      "value": 9.001623219023376,
+      "delta": 0.0016232190233754658,
+      "lower": 8.95,
+      "upper": 9.05,
+      "compatible": true,
+      "baseline": "BBB"
+    },
+    {
+      "kind": "free_prefix_witness",
+      "sequence": "BBA",
+      "axis": "error",
+      "paper": 2e-23,
+      "value": 2.4357163210868354e-23,
+      "delta": 4.357163210868354e-24,
+      "lower": 1.5e-23,
+      "upper": 2.5e-23,
+      "compatible": true,
+      "baseline": "BBB"
+    },
+    {
+      "kind": "free_prefix_witness",
+      "sequence": "BBA",
+      "axis": "cost",
+      "paper": 1308.7,
+      "value": 1308.7103894417037,
+      "delta": 0.01038944170370932,
+      "lower": 1308.65,
+      "upper": 1308.75,
+      "compatible": true,
+      "baseline": "BBB"
+    },
+    {
+      "kind": "free_prefix_witness",
+      "sequence": "BBA",
+      "axis": "factor",
+      "paper": 3.0,
+      "value": 3.0000000000246767,
+      "delta": 2.4676488410613533e-11,
+      "lower": 2.95,
+      "upper": 3.05,
+      "compatible": true,
+      "baseline": "BBB"
+    },
+    {
+      "kind": "free_prefix_witness",
+      "sequence": "BAAA",
+      "axis": "error",
+      "paper": 1e-29,
+      "value": 1.3765959927353507e-29,
+      "delta": 3.765959927353506e-30,
+      "lower": 9.5e-30,
+      "upper": 1.5e-29,
+      "compatible": true,
+      "baseline": "BBB"
+    },
+    {
+      "kind": "free_prefix_witness",
+      "sequence": "BAAA",
+      "axis": "cost",
+      "paper": 2180.8,
+      "value": 2180.7906601001996,
+      "delta": -0.009339899800430842,
+      "lower": 2180.75,
+      "upper": 2180.85,
+      "compatible": true,
+      "baseline": "BBB"
+    },
+    {
+      "kind": "free_prefix_witness",
+      "sequence": "BAAA",
+      "axis": "factor",
+      "paper": 1.8,
+      "value": 1.8003246438046527,
+      "delta": 0.00032464380465282766,
+      "lower": 1.75,
+      "upper": 1.85,
+      "compatible": true,
+      "baseline": "BBB"
+    },
+    {
+      "kind": "free_prefix_witness",
+      "sequence": "A",
+      "axis": "error",
+      "paper": 0.0009,
+      "value": 0.0009,
+      "delta": 0.0,
+      "lower": 0.00085,
+      "upper": 0.00095,
+      "compatible": true,
+      "baseline": "B"
+    },
+    {
+      "kind": "free_prefix_witness",
+      "sequence": "A",
+      "axis": "cost",
+      "paper": 5.5,
+      "value": 5.522501834213795,
+      "delta": 0.02250183421379514,
+      "lower": 5.45,
+      "upper": 5.55,
+      "compatible": true,
+      "baseline": "B"
+    },
+    {
+      "kind": "free_prefix_witness",
+      "sequence": "A",
+      "axis": "factor",
+      "paper": 3.2,
+      "value": 3.157994166930374,
+      "delta": -0.0420058330696262,
+      "lower": 3.15,
+      "upper": 3.25,
+      "compatible": true,
+      "baseline": "B"
+    },
+    {
+      "kind": "free_prefix_witness",
+      "sequence": "AA",
+      "axis": "error",
+      "paper": 7e-06,
+      "value": 7.31477113918312e-06,
+      "delta": 3.1477113918312e-07,
+      "lower": 6.5e-06,
+      "upper": 7.5e-06,
+      "compatible": true,
+      "baseline": "BB"
+    },
+    {
+      "kind": "free_prefix_witness",
+      "sequence": "AA",
+      "axis": "cost",
+      "paper": 27.9,
+      "value": 27.861961764465384,
+      "delta": -0.038038235534616535,
+      "lower": 27.85,
+      "upper": 27.95,
+      "compatible": true,
+      "baseline": "BB"
+    },
+    {
+      "kind": "free_prefix_witness",
+      "sequence": "AA",
+      "axis": "factor",
+      "paper": 9.4,
+      "value": 9.394244385829849,
+      "delta": -0.005755614170151621,
+      "lower": 9.35,
+      "upper": 9.45,
+      "compatible": true,
+      "baseline": "BB"
+    },
+    {
+      "kind": "free_prefix_witness",
+      "sequence": "AAA",
+      "axis": "error",
+      "paper": 5e-10,
+      "value": 4.815661983349185e-10,
+      "delta": -1.8433801665081535e-11,
+      "lower": 4.5e-10,
+      "upper": 5.5e-10,
+      "compatible": true,
+      "baseline": "BB"
+    },
+    {
+      "kind": "free_prefix_witness",
+      "sequence": "AAA",
+      "axis": "cost",
+      "paper": 139.3,
+      "value": 139.31999932908198,
+      "delta": 0.019999329081974354,
+      "lower": 139.25,
+      "upper": 139.35,
+      "compatible": true,
+      "baseline": "BB"
+    },
+    {
+      "kind": "free_prefix_witness",
+      "sequence": "AAA",
+      "axis": "factor",
+      "paper": 1.9,
+      "value": 1.8787114495011212,
+      "delta": -0.02128855049887883,
+      "lower": 1.85,
+      "upper": 1.95,
+      "compatible": true,
+      "baseline": "BB"
+    },
+    {
+      "kind": "free_prefix_witness",
+      "sequence": "AAAA",
+      "axis": "error",
+      "paper": 2e-18,
+      "value": 2.0871540342057693e-18,
+      "delta": 8.715403420576938e-20,
+      "lower": 1.5e-18,
+      "upper": 2.5e-18,
+      "compatible": true,
+      "baseline": "BBB"
+    },
+    {
+      "kind": "free_prefix_witness",
+      "sequence": "AAAA",
+      "axis": "cost",
+      "paper": 696.6,
+      "value": 696.6,
+      "delta": 0.0,
+      "lower": 696.55,
+      "upper": 696.65,
+      "compatible": true,
+      "baseline": "BBB"
+    },
+    {
+      "kind": "free_prefix_witness",
+      "sequence": "AAAA",
+      "axis": "factor",
+      "paper": 5.6,
+      "value": 5.636134321500726,
+      "delta": 0.03613432150072567,
+      "lower": 5.55,
+      "upper": 5.65,
+      "compatible": true,
+      "baseline": "BBB"
+    },
+    {
+      "kind": "one_round_image",
+      "sequence": "AA",
+      "parent": "A",
+      "axis": "error",
+      "paper": 7e-06,
+      "value": 7.33750035853539e-06,
+      "delta": 3.375003585353905e-07,
+      "lower": 6.5233684453556334e-06,
+      "upper": 8.151632271715148e-06,
+      "compatible": true
+    },
+    {
+      "kind": "one_round_image",
+      "sequence": "AA",
+      "parent": "A",
+      "axis": "cost",
+      "paper": 27.9,
+      "value": 27.748565019904603,
+      "delta": -0.15143498009539544,
+      "lower": 27.482452428250276,
+      "upper": 28.014677611558934,
+      "compatible": true
+    },
+    {
+      "kind": "one_round_image",
+      "sequence": "AA",
+      "parent": "A",
+      "axis": "factor",
+      "paper": 9.4,
+      "value": 9.43350232810745,
+      "delta": 0.03350232810744861,
+      "lower": 9.343033730862544,
+      "upper": 9.523970925352353,
+      "compatible": true
+    },
+    {
+      "kind": "one_round_image",
+      "sequence": "BA",
+      "parent": "B",
+      "axis": "error",
+      "paper": 1e-08,
+      "value": 1.4627277938300898e-08,
+      "delta": 4.627277938300898e-09,
+      "lower": 1.1026457716948429e-08,
+      "upper": 1.8228098159653367e-08,
+      "compatible": true
+    },
+    {
+      "kind": "one_round_image",
+      "sequence": "BA",
+      "parent": "B",
+      "axis": "cost",
+      "paper": 87.2,
+      "value": 87.03481844213657,
+      "delta": -0.16518155786342445,
+      "lower": 86.78036696340644,
+      "upper": 87.2892699208667,
+      "compatible": true
+    },
+    {
+      "kind": "one_round_image",
+      "sequence": "BA",
+      "parent": "B",
+      "axis": "factor",
+      "paper": 3.0,
+      "value": 3.007351767376271,
+      "delta": 0.007351767376270871,
+      "lower": 2.9985595952551867,
+      "upper": 3.016143939497355,
+      "compatible": true
+    },
+    {
+      "kind": "one_round_image",
+      "sequence": "AAA",
+      "parent": "AA",
+      "axis": "error",
+      "paper": 5e-10,
+      "value": 4.432618404455469e-10,
+      "delta": -5.6738159554453096e-11,
+      "lower": 3.802593372107203e-10,
+      "upper": 5.062643436803735e-10,
+      "compatible": true
+    },
+    {
+      "kind": "one_round_image",
+      "sequence": "AAA",
+      "parent": "AA",
+      "axis": "cost",
+      "paper": 139.3,
+      "value": 139.5097665386308,
+      "delta": 0.20976653863080497,
+      "lower": 139.25905149710036,
+      "upper": 139.76048158016127,
+      "compatible": true
+    },
+    {
+      "kind": "one_round_image",
+      "sequence": "AAA",
+      "parent": "AA",
+      "axis": "factor",
+      "paper": 1.9,
+      "value": 1.8761620043424736,
+      "delta": -0.02383799565752633,
+      "lower": 1.872790326168915,
+      "upper": 1.8795336825160325,
+      "compatible": true
+    },
+    {
+      "kind": "one_round_image",
+      "sequence": "BB",
+      "parent": "B",
+      "axis": "error",
+      "paper": 2e-12,
+      "value": 2.3452941104272707e-12,
+      "delta": 3.4529411042727086e-13,
+      "lower": 1.5007825854782038e-12,
+      "upper": 3.1898056353763378e-12,
+      "compatible": true
+    },
+    {
+      "kind": "one_round_image",
+      "sequence": "BB",
+      "parent": "B",
+      "axis": "cost",
+      "paper": 261.7,
+      "value": 261.1567071922925,
+      "delta": -0.5432928077075126,
+      "lower": 260.38666951394794,
+      "upper": 261.92674487063704,
+      "compatible": true
+    },
+    {
+      "kind": "one_round_image",
+      "sequence": "BB",
+      "parent": "B",
+      "axis": "factor",
+      "paper": 1.0,
+      "value": 1.0022501673944173,
+      "delta": 0.002250167394417302,
+      "lower": 0.9992949670462503,
+      "upper": 1.0052053677425843,
+      "compatible": true
+    },
+    {
+      "kind": "one_round_image",
+      "sequence": "BAA",
+      "parent": "BA",
+      "axis": "error",
+      "paper": 1e-15,
+      "value": 1.4186250719503744e-15,
+      "delta": 4.1862507195037434e-16,
+      "lower": 8.1225002915074985e-16,
+      "upper": 2.025000114749999e-15,
+      "compatible": true
+    },
+    {
+      "kind": "one_round_image",
+      "sequence": "BAA",
+      "parent": "BA",
+      "axis": "cost",
+      "paper": 436.2,
+      "value": 436.0000534168779,
+      "delta": -0.19994658312211286,
+      "lower": 435.7500413962517,
+      "upper": 436.25006543750413,
+      "compatible": true
+    },
+    {
+      "kind": "one_round_image",
+      "sequence": "BAA",
+      "parent": "BA",
+      "axis": "factor",
+      "paper": 9.0,
+      "value": 9.004889858501953,
+      "delta": 0.00488985850195192,
+      "lower": 8.999726256590904,
+      "upper": 9.010053460413001,
+      "compatible": true
+    },
+    {
+      "kind": "one_round_image",
+      "sequence": "AAAA",
+      "parent": "AAA",
+      "axis": "error",
+      "paper": 2e-18,
+      "value": 2.2725000043775e-18,
+      "delta": 2.725000043775e-19,
+      "lower": 1.82250000309825e-18,
+      "upper": 2.72250000565675e-18,
+      "compatible": true
+    },
+    {
+      "kind": "one_round_image",
+      "sequence": "AAAA",
+      "parent": "AAA",
+      "axis": "cost",
+      "paper": 696.6,
+      "value": 696.5000034826251,
+      "delta": -0.09999651737499261,
+      "lower": 696.250003133125,
+      "upper": 696.750003832125,
+      "compatible": true
+    },
+    {
+      "kind": "one_round_image",
+      "sequence": "AAAA",
+      "parent": "AAA",
+      "axis": "factor",
+      "paper": 5.6,
+      "value": 5.6369442276456345,
+      "delta": 0.03694422764563495,
+      "lower": 5.634920913905539,
+      "upper": 5.638967541385731,
+      "compatible": true
+    },
+    {
+      "kind": "one_round_image",
+      "sequence": "BBA",
+      "parent": "BB",
+      "axis": "error",
+      "paper": 2e-23,
+      "value": 3.8250000000323e-23,
+      "delta": 1.8250000000323e-23,
+      "lower": 2.025000000011475e-23,
+      "upper": 5.625000000053125e-23,
+      "compatible": true
+    },
+    {
+      "kind": "one_round_image",
+      "sequence": "BBA",
+      "parent": "BB",
+      "axis": "cost",
+      "paper": 1308.7,
+      "value": 1308.5000000261712,
+      "delta": -0.19999997382875,
+      "lower": 1308.2500000196237,
+      "upper": 1308.7500000327188,
+      "compatible": true
+    },
+    {
+      "kind": "one_round_image",
+      "sequence": "BBA",
+      "parent": "BB",
+      "axis": "factor",
+      "paper": 3.0,
+      "value": 3.0004824696949024,
+      "delta": 0.0004824696949022003,
+      "lower": 2.999909202108311,
+      "upper": 3.001055737281493,
+      "compatible": true
+    },
+    {
+      "kind": "one_round_image",
+      "sequence": "BAAA",
+      "parent": "BAA",
+      "axis": "error",
+      "paper": 1e-29,
+      "value": 1.4186250000000073e-29,
+      "delta": 4.186250000000072e-30,
+      "lower": 8.122500000000029e-30,
+      "upper": 2.0250000000000115e-29,
+      "compatible": true
+    },
+    {
+      "kind": "one_round_image",
+      "sequence": "BAAA",
+      "parent": "BAA",
+      "axis": "cost",
+      "paper": 2180.8,
+      "value": 2181.000000000027,
+      "delta": 0.20000000002671794,
+      "lower": 2180.750000000021,
+      "upper": 2181.2500000000327,
+      "compatible": true
+    },
+    {
+      "kind": "one_round_image",
+      "sequence": "BAAA",
+      "parent": "BAA",
+      "axis": "factor",
+      "paper": 1.8,
+      "value": 1.8001518660905789,
+      "delta": 0.0001518660905788926,
+      "lower": 1.7999455213099584,
+      "upper": 1.8003582108711995,
+      "compatible": true
+    },
+    {
+      "kind": "fixed_p",
+      "sequence": "A",
+      "axis": "error",
+      "paper": 0.0009,
+      "value": 0.0009337052612719046,
+      "delta": 3.370526127190452e-05,
+      "lower": 0.00085,
+      "upper": 0.00095,
+      "compatible": true,
+      "baseline": "B"
+    },
+    {
+      "kind": "fixed_p",
+      "sequence": "A",
+      "axis": "cost",
+      "paper": 5.5,
+      "value": 5.521128582343599,
+      "delta": 0.021128582343599593,
+      "lower": 5.45,
+      "upper": 5.55,
+      "compatible": true,
+      "baseline": "B"
+    },
+    {
+      "kind": "fixed_p",
+      "sequence": "A",
+      "axis": "factor",
+      "paper": 3.2,
+      "value": 3.1587796442709437,
+      "delta": -0.041220355729056295,
+      "lower": 3.15,
+      "upper": 3.25,
+      "compatible": true,
+      "baseline": "B"
+    },
+    {
+      "kind": "fixed_p",
+      "sequence": "B",
+      "axis": "error",
+      "paper": 4e-05,
+      "value": 3.608768396532329e-05,
+      "delta": -3.91231603467671e-06,
+      "lower": 3.5e-05,
+      "upper": 4.5e-05,
+      "compatible": true,
+      "baseline": "B"
+    },
+    {
+      "kind": "fixed_p",
+      "sequence": "B",
+      "axis": "cost",
+      "paper": 17.4,
+      "value": 17.440028579309455,
+      "delta": 0.040028579309455255,
+      "lower": 17.35,
+      "upper": 17.45,
+      "compatible": true,
+      "baseline": "B"
+    },
+    {
+      "kind": "fixed_p",
+      "sequence": "B",
+      "axis": "factor",
+      "paper": 1.0,
+      "value": 1.0,
+      "delta": 0.0,
+      "lower": 0.5,
+      "upper": 1.5,
+      "compatible": true,
+      "baseline": "B"
+    },
+    {
+      "kind": "fixed_p",
+      "sequence": "AA",
+      "axis": "error",
+      "paper": 7e-06,
+      "value": 7.873908720042764e-06,
+      "delta": 8.739087200427636e-07,
+      "lower": 6.5e-06,
+      "upper": 7.5e-06,
+      "compatible": false,
+      "baseline": "BB"
+    },
+    {
+      "kind": "fixed_p",
+      "sequence": "AA",
+      "axis": "cost",
+      "paper": 27.9,
+      "value": 27.864409762077646,
+      "delta": -0.03559023792235554,
+      "lower": 27.85,
+      "upper": 27.95,
+      "compatible": true,
+      "baseline": "BB"
+    },
+    {
+      "kind": "fixed_p",
+      "sequence": "AA",
+      "axis": "factor",
+      "paper": 9.4,
+      "value": 9.393419064639776,
+      "delta": -0.006580935360224193,
+      "lower": 9.35,
+      "upper": 9.45,
+      "compatible": true,
+      "baseline": "BB"
+    },
+    {
+      "kind": "fixed_p",
+      "sequence": "BA",
+      "axis": "error",
+      "paper": 1e-08,
+      "value": 1.172248629184627e-08,
+      "delta": 1.7224862918462704e-09,
+      "lower": 9.5e-09,
+      "upper": 1.5e-08,
+      "compatible": true,
+      "baseline": "BB"
+    },
+    {
+      "kind": "fixed_p",
+      "sequence": "BA",
+      "axis": "cost",
+      "paper": 87.2,
+      "value": 87.23161617829216,
+      "delta": 0.03161617829215182,
+      "lower": 87.15,
+      "upper": 87.25,
+      "compatible": true,
+      "baseline": "BB"
+    },
+    {
+      "kind": "fixed_p",
+      "sequence": "BA",
+      "axis": "factor",
+      "paper": 3.0,
+      "value": 3.0005414246717823,
+      "delta": 0.0005414246717822784,
+      "lower": 2.95,
+      "upper": 3.05,
+      "compatible": true,
+      "baseline": "BB"
+    },
+    {
+      "kind": "fixed_p",
+      "sequence": "AAA",
+      "axis": "error",
+      "paper": 5e-10,
+      "value": 5.580025444810603e-10,
+      "delta": 5.800254448106032e-11,
+      "lower": 4.5e-10,
+      "upper": 5.5e-10,
+      "compatible": false,
+      "baseline": "BB"
+    },
+    {
+      "kind": "fixed_p",
+      "sequence": "AAA",
+      "axis": "cost",
+      "paper": 139.3,
+      "value": 139.3330192641261,
+      "delta": 0.033019264126099915,
+      "lower": 139.25,
+      "upper": 139.35,
+      "compatible": true,
+      "baseline": "BB"
+    },
+    {
+      "kind": "fixed_p",
+      "sequence": "AAA",
+      "axis": "factor",
+      "paper": 1.9,
+      "value": 1.8785358938347878,
+      "delta": -0.02146410616521224,
+      "lower": 1.85,
+      "upper": 1.95,
+      "compatible": true,
+      "baseline": "BB"
+    },
+    {
+      "kind": "fixed_p",
+      "sequence": "BB",
+      "axis": "error",
+      "paper": 2e-12,
+      "value": 1.64509922735908e-12,
+      "delta": -3.5490077264092e-13,
+      "lower": 1.5e-12,
+      "upper": 2.5e-12,
+      "compatible": true,
+      "baseline": "BB"
+    },
+    {
+      "kind": "fixed_p",
+      "sequence": "BB",
+      "axis": "cost",
+      "paper": 261.7,
+      "value": 261.7420778840348,
+      "delta": 0.042077884034824965,
+      "lower": 261.65,
+      "upper": 261.75,
+      "compatible": true,
+      "baseline": "BB"
+    },
+    {
+      "kind": "fixed_p",
+      "sequence": "BB",
+      "axis": "factor",
+      "paper": 1.0,
+      "value": 1.0,
+      "delta": 0.0,
+      "lower": 0.5,
+      "upper": 1.5,
+      "compatible": true,
+      "baseline": "BB"
+    },
+    {
+      "kind": "fixed_p",
+      "sequence": "BAA",
+      "axis": "error",
+      "paper": 1e-15,
+      "value": 1.23675021853213e-15,
+      "delta": 2.3675021853213004e-16,
+      "lower": 9.5e-16,
+      "upper": 1.5e-15,
+      "compatible": true,
+      "baseline": "BBB"
+    },
+    {
+      "kind": "fixed_p",
+      "sequence": "BAA",
+      "axis": "cost",
+      "paper": 436.2,
+      "value": 436.15813202003454,
+      "delta": -0.041867979965480355,
+      "lower": 436.15,
+      "upper": 436.25,
+      "compatible": true,
+      "baseline": "BBB"
+    },
+    {
+      "kind": "fixed_p",
+      "sequence": "BAA",
+      "axis": "factor",
+      "paper": 9.0,
+      "value": 9.001623219023376,
+      "delta": 0.0016232190233754658,
+      "lower": 8.95,
+      "upper": 9.05,
+      "compatible": true,
+      "baseline": "BBB"
+    },
+    {
+      "kind": "fixed_p",
+      "sequence": "AAAA",
+      "axis": "error",
+      "paper": 2e-18,
+      "value": 2.802301562733318e-18,
+      "delta": 8.02301562733318e-19,
+      "lower": 1.5e-18,
+      "upper": 2.5e-18,
+      "compatible": false,
+      "baseline": "BBB"
+    },
+    {
+      "kind": "fixed_p",
+      "sequence": "AAAA",
+      "axis": "cost",
+      "paper": 696.6,
+      "value": 696.6651002080395,
+      "delta": 0.06510020803947267,
+      "lower": 696.55,
+      "upper": 696.65,
+      "compatible": false,
+      "baseline": "BBB"
+    },
+    {
+      "kind": "fixed_p",
+      "sequence": "AAAA",
+      "axis": "factor",
+      "paper": 5.6,
+      "value": 5.635607650196596,
+      "delta": 0.035607650196596126,
+      "lower": 5.55,
+      "upper": 5.65,
+      "compatible": true,
+      "baseline": "BBB"
+    },
+    {
+      "kind": "fixed_p",
+      "sequence": "BBA",
+      "axis": "error",
+      "paper": 2e-23,
+      "value": 2.4357163210868354e-23,
+      "delta": 4.357163210868354e-24,
+      "lower": 1.5e-23,
+      "upper": 2.5e-23,
+      "compatible": true,
+      "baseline": "BBB"
+    },
+    {
+      "kind": "fixed_p",
+      "sequence": "BBA",
+      "axis": "cost",
+      "paper": 1308.7,
+      "value": 1308.7103894417037,
+      "delta": 0.01038944170370932,
+      "lower": 1308.65,
+      "upper": 1308.75,
+      "compatible": true,
+      "baseline": "BBB"
+    },
+    {
+      "kind": "fixed_p",
+      "sequence": "BBA",
+      "axis": "factor",
+      "paper": 3.0,
+      "value": 3.0000000000246767,
+      "delta": 2.4676488410613533e-11,
+      "lower": 2.95,
+      "upper": 3.05,
+      "compatible": true,
+      "baseline": "BBB"
+    },
+    {
+      "kind": "fixed_p",
+      "sequence": "BAAA",
+      "axis": "error",
+      "paper": 1e-29,
+      "value": 1.3765959927353507e-29,
+      "delta": 3.765959927353506e-30,
+      "lower": 9.5e-30,
+      "upper": 1.5e-29,
+      "compatible": true,
+      "baseline": "BBB"
+    },
+    {
+      "kind": "fixed_p",
+      "sequence": "BAAA",
+      "axis": "cost",
+      "paper": 2180.8,
+      "value": 2180.7906601001996,
+      "delta": -0.009339899800430842,
+      "lower": 2180.75,
+      "upper": 2180.85,
+      "compatible": true,
+      "baseline": "BBB"
+    },
+    {
+      "kind": "fixed_p",
+      "sequence": "BAAA",
+      "axis": "factor",
+      "paper": 1.8,
+      "value": 1.8003246438046527,
+      "delta": 0.00032464380465282766,
+      "lower": 1.75,
+      "upper": 1.85,
+      "compatible": true,
+      "baseline": "BBB"
+    },
+    {
+      "kind": "figure7",
+      "sequence": "A",
+      "axis": "cost",
+      "paper": 5.5,
+      "value": 5.521157218468786,
+      "delta": 0.02115721846878582,
+      "lower": 5.520977383410677,
+      "upper": 5.521337060744415,
+      "compatible": true,
+      "linewidth_compatible": true
+    },
+    {
+      "kind": "figure7",
+      "sequence": "A",
+      "axis": "error",
+      "paper": 0.0009,
+      "value": 0.0009336831492021166,
+      "delta": 3.3683149202116654e-05,
+      "lower": 0.000933527510552233,
+      "upper": 0.0009338388131378153,
+      "compatible": true,
+      "linewidth_compatible": true
+    },
+    {
+      "kind": "figure7",
+      "sequence": "B",
+      "axis": "cost",
+      "paper": 17.4,
+      "value": 17.43991409669285,
+      "delta": 0.03991409669285062,
+      "lower": 17.439270217522132,
+      "upper": 17.440558004504823,
+      "compatible": true,
+      "linewidth_compatible": true
+    },
+    {
+      "kind": "figure7",
+      "sequence": "B",
+      "axis": "error",
+      "paper": 4e-05,
+      "value": 3.608605288251304e-05,
+      "delta": -3.913947117486965e-06,
+      "lower": 3.607784366429896e-05,
+      "upper": 3.6094263933724855e-05,
+      "compatible": true,
+      "linewidth_compatible": true
+    },
+    {
+      "kind": "figure7",
+      "sequence": "AA",
+      "axis": "cost",
+      "paper": 27.9,
+      "value": 27.86423969994152,
+      "delta": -0.03576030005847741,
+      "lower": 27.86316159952809,
+      "upper": 27.86531785022121,
+      "compatible": true,
+      "linewidth_compatible": true
+    },
+    {
+      "kind": "figure7",
+      "sequence": "AA",
+      "axis": "error",
+      "paper": 7e-06,
+      "value": 7.873763008115248e-06,
+      "delta": 8.737630081152478e-07,
+      "lower": 7.872370519058277e-06,
+      "upper": 7.875155737553231e-06,
+      "compatible": false,
+      "linewidth_compatible": true
+    },
+    {
+      "kind": "figure7",
+      "sequence": "BA",
+      "axis": "cost",
+      "paper": 87.2,
+      "value": 87.23112281853517,
+      "delta": 0.03112281853516663,
+      "lower": 87.22737142919411,
+      "upper": 87.23487439757726,
+      "compatible": true,
+      "linewidth_compatible": true
+    },
+    {
+      "kind": "figure7",
+      "sequence": "BA",
+      "axis": "error",
+      "paper": 1e-08,
+      "value": 1.1722252608889176e-08,
+      "delta": 1.7222526088891756e-09,
+      "lower": 1.1720017185300942e-08,
+      "upper": 1.1724488449337477e-08,
+      "compatible": true,
+      "linewidth_compatible": true
+    },
+    {
+      "kind": "figure7",
+      "sequence": "AAA",
+      "axis": "cost",
+      "paper": 139.3,
+      "value": 139.33158184261157,
+      "delta": 0.031581842611558386,
+      "lower": 139.32534321547817,
+      "upper": 139.33782079626587,
+      "compatible": true,
+      "linewidth_compatible": true
+    },
+    {
+      "kind": "figure7",
+      "sequence": "AAA",
+      "axis": "error",
+      "paper": 5e-10,
+      "value": 5.579904709322766e-10,
+      "delta": 5.7990470932276544e-11,
+      "lower": 5.578503866382759e-10,
+      "upper": 5.581305898071725e-10,
+      "compatible": false,
+      "linewidth_compatible": true
+    },
+    {
+      "kind": "figure7",
+      "sequence": "BB",
+      "axis": "cost",
+      "paper": 261.7,
+      "value": 261.74473113630967,
+      "delta": 0.04473113630967873,
+      "lower": 261.7323875611709,
+      "upper": 261.7570753869168,
+      "compatible": true,
+      "linewidth_compatible": true
+    },
+    {
+      "kind": "figure7",
+      "sequence": "BB",
+      "axis": "error",
+      "paper": 2e-12,
+      "value": 1.6451483301903127e-12,
+      "delta": -3.5485166980968723e-13,
+      "lower": 1.6447149250862784e-12,
+      "upper": 1.6455818476576862e-12,
+      "compatible": true,
+      "linewidth_compatible": true
+    },
+    {
+      "kind": "figure7",
+      "sequence": "BAA",
+      "axis": "cost",
+      "paper": 436.2,
+      "value": 436.15394993510296,
+      "delta": -0.04605006489703101,
+      "lower": 436.13253954610167,
+      "upper": 436.17536153706095,
+      "compatible": true,
+      "linewidth_compatible": true
+    },
+    {
+      "kind": "figure7",
+      "sequence": "BAA",
+      "axis": "error",
+      "paper": 1e-15,
+      "value": 1.236756656794384e-15,
+      "delta": 2.3675665679438397e-16,
+      "lower": 1.2364119184391566e-15,
+      "upper": 1.2371014898026194e-15,
+      "compatible": true,
+      "linewidth_compatible": true
+    },
+    {
+      "kind": "figure7",
+      "sequence": "AAAA",
+      "axis": "cost",
+      "paper": 696.6,
+      "value": 696.673443527528,
+      "delta": 0.07344352752795658,
+      "lower": 696.6380111485114,
+      "upper": 696.7088779766184,
+      "compatible": true,
+      "linewidth_compatible": true
+    },
+    {
+      "kind": "figure7",
+      "sequence": "AAAA",
+      "axis": "error",
+      "paper": 2e-18,
+      "value": 2.8023067270762385e-18,
+      "delta": 8.023067270762384e-19,
+      "lower": 2.8014893039232554e-18,
+      "upper": 2.803124385258597e-18,
+      "compatible": false,
+      "linewidth_compatible": true
+    },
+    {
+      "kind": "figure7",
+      "sequence": "BBA",
+      "axis": "cost",
+      "paper": 1308.7,
+      "value": 1308.7186622289546,
+      "delta": 0.01866222895455394,
+      "lower": 1308.6489825178096,
+      "upper": 1308.7883461771012,
+      "compatible": true,
+      "linewidth_compatible": true
+    },
+    {
+      "kind": "figure7",
+      "sequence": "BBA",
+      "axis": "error",
+      "paper": 2e-23,
+      "value": 2.4357091114136796e-23,
+      "delta": 4.3570911141367966e-24,
+      "lower": 2.4349382543740953e-23,
+      "upper": 2.4364802092109297e-23,
+      "compatible": true,
+      "linewidth_compatible": true
+    },
+    {
+      "kind": "figure7",
+      "sequence": "BAAA",
+      "axis": "cost",
+      "paper": 2180.8,
+      "value": 2180.7614289193984,
+      "delta": -0.038571080601741414,
+      "lower": 2180.6411099448787,
+      "upper": 2180.881755442403,
+      "compatible": true,
+      "linewidth_compatible": true
+    }
+  ]
+}

@@ -1,6 +1,6 @@
 # 逐篇实现清单
 
-共 64 篇，347 项运行记录（含本地模拟与分析）；完整复现 4 篇。
+共 64 篇，354 项运行记录（含本地模拟与分析）；完整复现 4 篇。
 
 查跨方向的论文、方法和原文，可打开 [AI × 量子计算逐篇书目](docs/AI_QUANTUM_PAPERS.md)。本表按实现登记统计。
 
@@ -12,8 +12,8 @@
 | --- | ---: | --- |
 | [原子重排](directions/rearrangement/PAPERS.md) | 10 | 57 项运行记录；完整复现 0 篇 |
 | [成像、光镊生成与读出](directions/imaging-readout/PAPERS.md) | 7 | 39 项运行记录；完整复现 0 篇 |
-| [实验控制与自动优化](directions/control/PAPERS.md) | 28 | 137 项运行记录；完整复现 1 篇 |
-| [纠错与神经解码](directions/qec/PAPERS.md) | 17 | 107 项运行记录；完整复现 3 篇 |
+| [实验控制与自动优化](directions/control/PAPERS.md) | 28 | 140 项运行记录；完整复现 1 篇 |
+| [纠错与神经解码](directions/qec/PAPERS.md) | 17 | 111 项运行记录；完整复现 3 篇 |
 | [编译与调度](directions/compilation/PAPERS.md) | 2 | 7 项运行记录；完整复现 0 篇 |
 
 状态分布：
@@ -374,3 +374,10 @@
 - [磁光阱图 4b 的阶跃补偿](directions/control/results/mot-response-20261215/metrics.json)：第 16 步补偿 82.90%，原图 93.98%，相差 −11.08 个百分点。 限制：统一平移一步不能解释两组第 24 步的偏差。
 - [Winklmann 等图 11 的误报与漏报](directions/imaging-readout/results/detection-joint-20261215/metrics.json)：20 ms 的 GN 81² 漏报率为 1.3218%，原图 1.3000%，差 +0.0218 个百分点。高斯模型只在 6/64 组中有可行阈值。 限制：原阈值规则仍缺失，高斯近似无法解释全部曝光。
 - [图 16 复合脉冲的三项指标](directions/control/results/robust-joint-20261215/metrics.json)：原图上下两部分在 133 个频点均相容，按训练损失选择的波形同时符合三项指标的有 26 点。 限制：仍缺作者的最终脉冲参数、完整搜索预算和三能级续训。
+- [Varma 与 Sundari 表 1 的 Union-Find 解码](directions/qec/results/cmda-peeling-20261215/metrics.json)：异质噪声倍率的均值改成 1 后，在线匹配错误率为 1.125%，论文为 1.12%，差 +0.005 个百分点。冗余边界下剥离法 0/6 组相容。 限制：尚未确认作者的解码分支、边界处理和热区规则，CMDA 训练仍缺。
+- [Nie 等图 3a 的 GHZ4 测量反馈](directions/control/results/ghz-feedback-20261215/metrics.json)：本地反馈保真度 56.11%，超过开环上限 6.11 个百分点，低于原文 99.79% 共 43.68 个百分点。 限制：仅为本地反馈对照，论文 PPO 训练仍未达标。
+- [MEK 表 I 和图 7 的相邻轮次](directions/qec/results/mek-rounds-20261215/metrics.json)：固定初始错误率 0.01 时有 7/10 行吻合。AAAA 成本 696.6651，表中 696.6，差 +0.0651。 限制：放开首轮输入约束的构造能解释相邻递推，仍解释不了固定输入下的三行差异。
+- [Kimble 等图 4 的固定角噪声谱](directions/control/results/qnd-spectrum-20261215/metrics.json)：原式通过 14/101 点。角度跟踪的一个探索值通过 99 点，另两点要求的比例区间互不相交。 限制：固定比例跟踪无法解释虚线，作者作图条件待查。
+- [Colmenarez 等图 5 与补图 S4](directions/qec/results/colmenarez-basis-20261215/metrics.json)：Z 基有 64/370 点超差，X 基有 2/362 点超差。旋转布局加桥接噪声后 Z 基 67/67 点相容。 限制：额外噪声是本地诊断，X 基未做相同改动。
+- [Lougovski 图 12 的混态下界](directions/control/results/w-envelope-20261215/metrics.json)：九个点中三点的下界提高。R=0.9 时下界为 0.03970，比原图中心高 0.00716。 限制：输出损耗假设下的九个最小值都未确定到原图容差。
+- [Deutsch 等图 2 的十轮留存率](directions/qec/results/dejmps-units-20261215/metrics.json)：初始保真度趋近 0.5 时，同单位倍率为 0.652571。直接用图 2 纵坐标除以另一协议的留存率会多出 1024 倍。 限制：正文“约千倍”的比较条件仍不清楚，不能据此推测作者混用了单位。

@@ -1,0 +1,50 @@
+{
+  "experiment": {
+    "id": "qec-mek-rounds",
+    "direction": "qec",
+    "script": "scripts/mek_rounds.py"
+  },
+  "status": "passed",
+  "result_kind": "diagnostic",
+  "status_scope": "execution",
+  "exit_code": 0,
+  "paper_reproduced": false,
+  "scope": "逐项检查十行的成本、条件错误率、改善倍数和八条相邻递推。",
+  "command": [
+    "python3.11",
+    "-B",
+    "scripts/mek_rounds.py",
+    "--output",
+    "replay/mek-rounds/metrics.json"
+  ],
+  "test_command": [
+    "python3.11",
+    "-B",
+    "-m",
+    "unittest",
+    "discover",
+    "-s",
+    "tests",
+    "-p",
+    "test_mek_rounds.py"
+  ],
+  "summary": "固定初始错误率 0.01 时有 7/10 行吻合。AAAA 成本 696.6651，表中 696.6，差 +0.0651。",
+  "limitations": "放开首轮输入约束的构造能解释相邻递推，仍解释不了固定输入下的三行差异。",
+  "sha256": {
+    "results/mek-20261214/figure7.csv": "87f6661b817ebc239035317160d8060b74fad00c1166bdb1136b06005c4d85ba",
+    "results/mek-20261214/reference.json": "f01bef2160461d66e99a0b36e9d166615302914d7dc578222bd4e39e0d322450",
+    "results/mek-20261214/table1.csv": "453de93fdae167935a7efa8f83458a1551a805087d6b7942a0792b6d3c2e999e",
+    "results/mek-rounds-20261215/comparison.csv": "501bee402add243525d8f92ba55d4c4b7dd4da6a6f962921021b3aa5aec645a2",
+    "results/mek-rounds-20261215/metrics.json": "f00addb9c741f288aad33aeaf6b93ae2adaa72d6585c439f85e111886a864038",
+    "results/mek-rounds-20261215/protocol.md": "a38f5adb4bbc20a91432987d70dcb28b8491813c7142491a99b4c78a94d53f51",
+    "scripts/mek_leading.py": "4a7637aab62a247610ef89e38723eabda12857cb349270f041229adf41b28493",
+    "scripts/mek_rounds.py": "27f762c7df2ae5d4c4681e04b8c877d389e8bd0b4a3d890ba662e7a0e4b1ec69",
+    "scripts/mek_switches.py": "d626d5182db2df2b67e54d8f14c9dca15a4a49951b0e6afeca7b171920bee1a6",
+    "tests/test_mek_rounds.py": "02ef4b9c0a1e190598441651a8ae46920e6efca03ca42749bb5581af6bf40b14"
+  },
+  "environment": {
+    "python": "3.11.15",
+    "packages": {}
+  },
+  "script_sha256": "27f762c7df2ae5d4c4681e04b8c877d389e8bd0b4a3d890ba662e7a0e4b1ec69"
+}

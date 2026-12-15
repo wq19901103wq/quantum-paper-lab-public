@@ -3634,6 +3634,76 @@
       "metrics_path": "directions/control/results/robust-joint-20261215/metrics.json",
       "run_path": "directions/control/results/robust-joint-20261215/run.json",
       "paper_reproduced": false
+    },
+    {
+      "id": "qec-cmda-peeling",
+      "direction": "qec",
+      "title": "Varma 与 Sundari 表 1 的 Union-Find 解码",
+      "summary": "异质噪声倍率的均值改成 1 后，在线匹配错误率为 1.125%，论文为 1.12%，差 +0.005 个百分点。冗余边界下剥离法 0/6 组相容。",
+      "limitations": "尚未确认作者的解码分支、边界处理和热区规则，CMDA 训练仍缺。",
+      "metrics_path": "directions/qec/results/cmda-peeling-20261215/metrics.json",
+      "run_path": "directions/qec/results/cmda-peeling-20261215/run.json",
+      "paper_reproduced": false
+    },
+    {
+      "id": "control-ghz-feedback",
+      "direction": "control",
+      "title": "Nie 等图 3a 的 GHZ4 测量反馈",
+      "summary": "本地反馈保真度 56.11%，超过开环上限 6.11 个百分点，低于原文 99.79% 共 43.68 个百分点。",
+      "limitations": "仅为本地反馈对照，论文 PPO 训练仍未达标。",
+      "metrics_path": "directions/control/results/ghz-feedback-20261215/metrics.json",
+      "run_path": "directions/control/results/ghz-feedback-20261215/run.json",
+      "paper_reproduced": false
+    },
+    {
+      "id": "qec-mek-rounds",
+      "direction": "qec",
+      "title": "MEK 表 I 和图 7 的相邻轮次",
+      "summary": "固定初始错误率 0.01 时有 7/10 行吻合。AAAA 成本 696.6651，表中 696.6，差 +0.0651。",
+      "limitations": "放开首轮输入约束的构造能解释相邻递推，仍解释不了固定输入下的三行差异。",
+      "metrics_path": "directions/qec/results/mek-rounds-20261215/metrics.json",
+      "run_path": "directions/qec/results/mek-rounds-20261215/run.json",
+      "paper_reproduced": false
+    },
+    {
+      "id": "control-qnd-spectrum",
+      "direction": "control",
+      "title": "Kimble 等图 4 的固定角噪声谱",
+      "summary": "原式通过 14/101 点。角度跟踪的一个探索值通过 99 点，另两点要求的比例区间互不相交。",
+      "limitations": "固定比例跟踪无法解释虚线，作者作图条件待查。",
+      "metrics_path": "directions/control/results/qnd-spectrum-20261215/metrics.json",
+      "run_path": "directions/control/results/qnd-spectrum-20261215/run.json",
+      "paper_reproduced": false
+    },
+    {
+      "id": "qec-colmenarez-basis",
+      "direction": "qec",
+      "title": "Colmenarez 等图 5 与补图 S4",
+      "summary": "Z 基有 64/370 点超差，X 基有 2/362 点超差。旋转布局加桥接噪声后 Z 基 67/67 点相容。",
+      "limitations": "额外噪声是本地诊断，X 基未做相同改动。",
+      "metrics_path": "directions/qec/results/colmenarez-basis-20261215/metrics.json",
+      "run_path": "directions/qec/results/colmenarez-basis-20261215/run.json",
+      "paper_reproduced": false
+    },
+    {
+      "id": "control-w-envelope",
+      "direction": "control",
+      "title": "Lougovski 图 12 的混态下界",
+      "summary": "九个点中三点的下界提高。R=0.9 时下界为 0.03970，比原图中心高 0.00716。",
+      "limitations": "输出损耗假设下的九个最小值都未确定到原图容差。",
+      "metrics_path": "directions/control/results/w-envelope-20261215/metrics.json",
+      "run_path": "directions/control/results/w-envelope-20261215/run.json",
+      "paper_reproduced": false
+    },
+    {
+      "id": "qec-dejmps-units",
+      "direction": "qec",
+      "title": "Deutsch 等图 2 的十轮留存率",
+      "summary": "初始保真度趋近 0.5 时，同单位倍率为 0.652571。直接用图 2 纵坐标除以另一协议的留存率会多出 1024 倍。",
+      "limitations": "正文“约千倍”的比较条件仍不清楚，不能据此推测作者混用了单位。",
+      "metrics_path": "directions/qec/results/dejmps-units-20261215/metrics.json",
+      "run_path": "directions/qec/results/dejmps-units-20261215/run.json",
+      "paper_reproduced": false
     }
   ]
 }

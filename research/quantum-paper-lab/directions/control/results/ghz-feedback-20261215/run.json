@@ -1,0 +1,46 @@
+{
+  "experiment": {
+    "id": "control-ghz-feedback",
+    "direction": "control",
+    "script": "scripts/ghz_feedback.py"
+  },
+  "status": "passed",
+  "result_kind": "local_feedback_simulation",
+  "status_scope": "execution",
+  "exit_code": 0,
+  "paper_reproduced": false,
+  "scope": "按八次历史读数选择恢复动作，和独立轨迹回放相同动作进行比较。",
+  "command": [
+    "python3.11",
+    "-B",
+    "scripts/ghz_feedback.py",
+    "--output",
+    "replay/ghz-feedback/metrics.json"
+  ],
+  "test_command": [
+    "python3.11",
+    "-B",
+    "-m",
+    "unittest",
+    "discover",
+    "-s",
+    "tests",
+    "-p",
+    "test_ghz_feedback.py"
+  ],
+  "summary": "本地反馈保真度 56.11%，超过开环上限 6.11 个百分点，低于原文 99.79% 共 43.68 个百分点。",
+  "limitations": "仅为本地反馈对照，论文 PPO 训练仍未达标。",
+  "sha256": {
+    "results/ghz-feedback-20261215/comparison.csv": "85a7521bfd50a39529c75410c748de64b2cc4ce81305209f45aaf3c11069ae7e",
+    "results/ghz-feedback-20261215/metrics.json": "98f618f7bda8d1de5055f3d934e81fac077cbc213a3397c76fe673f59a28f3f6",
+    "results/ghz-feedback-20261215/protocol.md": "b556fdcd96377322ab48e59995a0f535007550fd4895fe94d1f58c260e8a1a80",
+    "scripts/ghz_feedback.py": "d4009ca9c684a5af236341ab0376d1b3927e8c432c88c2c331a1c66310a6abe5",
+    "scripts/ghz_open_loop.py": "38058da5d8d0f7a6cda86c0065319778559b8b1c20b45b0e4741020bb987d650",
+    "tests/test_ghz_feedback.py": "944ae4a2fc54210efb0edfc790ce06890e850044ca958304c1eddceb2041fe0b"
+  },
+  "environment": {
+    "python": "3.11.15",
+    "packages": {}
+  },
+  "script_sha256": "d4009ca9c684a5af236341ab0376d1b3927e8c432c88c2c331a1c66310a6abe5"
+}

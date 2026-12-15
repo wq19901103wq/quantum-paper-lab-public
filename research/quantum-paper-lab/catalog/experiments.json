@@ -1839,6 +1839,55 @@
       "environment": ".deps/bk98",
       "script": "scripts/robust_joint.py",
       "scope": "重算九组矩形脉冲参数，按同一频率核对两个演化系数和最大转移概率。"
+    },
+    {
+      "id": "qec-cmda-peeling",
+      "direction": "qec",
+      "environment": ".deps/cmda",
+      "script": "scripts/cmda_peeling.py",
+      "scope": "180 万个同窗样本比较剥离与矩阵求解，另用 150 万个窗口检验漂移输入。"
+    },
+    {
+      "id": "control-ghz-feedback",
+      "direction": "control",
+      "environment": ".deps/bk98",
+      "script": "scripts/ghz_feedback.py",
+      "scope": "按八次历史读数选择恢复动作，和独立轨迹回放相同动作进行比较。"
+    },
+    {
+      "id": "qec-mek-rounds",
+      "direction": "qec",
+      "environment": "../control/.deps/bk98",
+      "script": "scripts/mek_rounds.py",
+      "scope": "逐项检查十行的成本、条件错误率、改善倍数和八条相邻递推。"
+    },
+    {
+      "id": "control-qnd-spectrum",
+      "direction": "control",
+      "environment": ".deps/bk98",
+      "script": "scripts/qnd_spectrum.py",
+      "scope": "核对 101 个原图顶点、纵轴归一化和整个跟踪比例区间。"
+    },
+    {
+      "id": "qec-colmenarez-basis",
+      "direction": "qec",
+      "environment": "../control/.deps/bk98",
+      "script": "scripts/colmenarez_basis.py",
+      "scope": "将两个逻辑基的 450 组既有仿真按相同布局、码距、方案和物理错误率配对。"
+    },
+    {
+      "id": "control-w-envelope",
+      "direction": "control",
+      "environment": ".deps/bk98",
+      "script": "scripts/w_envelope.py",
+      "scope": "在可分混态的优化约束中保留三激发概率，复用已有可行上界。"
+    },
+    {
+      "id": "qec-dejmps-units",
+      "direction": "qec",
+      "environment": "../control/.deps/bk98",
+      "script": "scripts/dejmps_units.py",
+      "scope": "统一两种协议每个输入对的留存单位，检查整个初始保真度区间。"
     }
   ]
 }

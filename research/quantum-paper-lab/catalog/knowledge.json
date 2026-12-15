@@ -4616,6 +4616,87 @@
       "topic_ids": [
         "quantum-control"
       ]
+    },
+    {
+      "id": "cmda-peeling-comparison",
+      "path": "directions/qec/CMDA_PEELING_COMPARISON.md",
+      "title": "Varma 与 Sundari 表 1 的 Union-Find 解码",
+      "category": "implementation",
+      "summary": "180 万个同窗样本比较剥离与矩阵求解，另用 150 万个窗口检验漂移输入。",
+      "topic_ids": [
+        "neural-decoding",
+        "noise-qec"
+      ]
+    },
+    {
+      "id": "ghz-feedback-comparison",
+      "path": "directions/control/GHZ_FEEDBACK_COMPARISON.md",
+      "title": "Nie 等图 3a 的 GHZ4 测量反馈",
+      "category": "implementation",
+      "summary": "按八次历史读数选择恢复动作，和独立轨迹回放相同动作进行比较。",
+      "topic_ids": [
+        "quantum-control",
+        "measurement-feedback",
+        "reproduction-methods"
+      ]
+    },
+    {
+      "id": "mek-rounds-comparison",
+      "path": "directions/qec/MEK_ROUNDS_COMPARISON.md",
+      "title": "MEK 表 I 和图 7 的相邻轮次",
+      "category": "implementation",
+      "summary": "逐项检查十行的成本、条件错误率、改善倍数和八条相邻递推。",
+      "topic_ids": [
+        "noise-qec",
+        "reproduction-methods"
+      ]
+    },
+    {
+      "id": "qnd-spectrum-comparison",
+      "path": "directions/control/QND_SPECTRUM_COMPARISON.md",
+      "title": "Kimble 等图 4 的固定角噪声谱",
+      "category": "implementation",
+      "summary": "核对 101 个原图顶点、纵轴归一化和整个跟踪比例区间。",
+      "topic_ids": [
+        "kimble-lab",
+        "quantum-squeezing",
+        "reproduction-methods"
+      ]
+    },
+    {
+      "id": "colmenarez-basis-comparison",
+      "path": "directions/qec/COLMENAREZ_BASIS_COMPARISON.md",
+      "title": "Colmenarez 等图 5 与补图 S4",
+      "category": "implementation",
+      "summary": "将两个逻辑基的 450 组既有仿真按相同布局、码距、方案和物理错误率配对。",
+      "topic_ids": [
+        "noise-qec",
+        "reproduction-methods"
+      ]
+    },
+    {
+      "id": "w-envelope-comparison",
+      "path": "directions/control/W_ENVELOPE_COMPARISON.md",
+      "title": "Lougovski 图 12 的混态下界",
+      "category": "implementation",
+      "summary": "在可分混态的优化约束中保留三激发概率，复用已有可行上界。",
+      "topic_ids": [
+        "kimble-lab",
+        "quantum-characterization",
+        "quantum-networks",
+        "reproduction-methods"
+      ]
+    },
+    {
+      "id": "dejmps-units-comparison",
+      "path": "directions/qec/DEJMPS_UNITS_COMPARISON.md",
+      "title": "Deutsch 等图 2 的十轮留存率",
+      "category": "implementation",
+      "summary": "统一两种协议每个输入对的留存单位，检查整个初始保真度区间。",
+      "topic_ids": [
+        "noise-qec",
+        "reproduction-methods"
+      ]
     }
   ],
   "search_goal_groups": [
@@ -7541,7 +7622,8 @@
         "w-asymmetric-comparison",
         "w-orthogonal-comparison",
         "w-direction-comparison",
-        "w-dual-comparison"
+        "w-dual-comparison",
+        "w-envelope-comparison"
       ],
       "relations": [
         {
@@ -7593,6 +7675,11 @@
           "catalog": "runs",
           "id": "control-w-dual",
           "reason": "对两个非真空乘积态解混合权重，另在固定概率的纯态上搜索。"
+        },
+        {
+          "catalog": "runs",
+          "id": "control-w-envelope",
+          "reason": "在可分混态的优化约束中保留三激发概率，复用已有可行上界。"
         }
       ]
     },
@@ -8036,7 +8123,8 @@
         "graphqec-multichunk-comparison",
         "alpha-trajectory-comparison",
         "yan-resources-comparison",
-        "cmda-online-comparison"
+        "cmda-online-comparison",
+        "cmda-peeling-comparison"
       ],
       "relations": [
         {
@@ -8208,6 +8296,11 @@
           "catalog": "runs",
           "id": "qec-cmda-online",
           "reason": "六种条件共用 180 万个评分窗口，因果估计边概率后按块更新匹配图。"
+        },
+        {
+          "catalog": "runs",
+          "id": "qec-cmda-peeling",
+          "reason": "180 万个同窗样本比较剥离与矩阵求解，另用 150 万个窗口检验漂移输入。"
         }
       ]
     },
@@ -8299,7 +8392,11 @@
         "mek-truncation-comparison",
         "colmenarez-counts-comparison",
         "lahiri-automorphisms-comparison",
-        "cmda-online-comparison"
+        "cmda-online-comparison",
+        "cmda-peeling-comparison",
+        "mek-rounds-comparison",
+        "colmenarez-basis-comparison",
+        "dejmps-units-comparison"
       ],
       "relations": [
         {
@@ -8666,6 +8763,26 @@
           "catalog": "runs",
           "id": "qec-cmda-online",
           "reason": "六种条件共用 180 万个评分窗口，因果估计边概率后按块更新匹配图。"
+        },
+        {
+          "catalog": "runs",
+          "id": "qec-cmda-peeling",
+          "reason": "180 万个同窗样本比较剥离与矩阵求解，另用 150 万个窗口检验漂移输入。"
+        },
+        {
+          "catalog": "runs",
+          "id": "qec-mek-rounds",
+          "reason": "逐项检查十行的成本、条件错误率、改善倍数和八条相邻递推。"
+        },
+        {
+          "catalog": "runs",
+          "id": "qec-colmenarez-basis",
+          "reason": "将两个逻辑基的 450 组既有仿真按相同布局、码距、方案和物理错误率配对。"
+        },
+        {
+          "catalog": "runs",
+          "id": "qec-dejmps-units",
+          "reason": "统一两种协议每个输入对的留存单位，检查整个初始保真度区间。"
         }
       ]
     },
@@ -9389,7 +9506,8 @@
         "takeno-gain-comparison",
         "peters-kernels-comparison",
         "mot-response-comparison",
-        "robust-joint-comparison"
+        "robust-joint-comparison",
+        "ghz-feedback-comparison"
       ],
       "relations": [
         {
@@ -9586,6 +9704,11 @@
           "catalog": "runs",
           "id": "control-robust-joint",
           "reason": "重算九组矩形脉冲参数，按同一频率核对两个演化系数和最大转移概率。"
+        },
+        {
+          "catalog": "runs",
+          "id": "control-ghz-feedback",
+          "reason": "按八次历史读数选择恢复动作，和独立轨迹回放相同动作进行比较。"
         }
       ]
     },
@@ -9614,7 +9737,8 @@
         "transformer-feedback-reading",
         "kimble-lab",
         "ghz-conditional-comparison",
-        "ghz-open-loop-comparison"
+        "ghz-open-loop-comparison",
+        "ghz-feedback-comparison"
       ],
       "relations": [
         {
@@ -9686,6 +9810,11 @@
           "catalog": "runs",
           "id": "control-ghz-open-loop",
           "reason": "六组预定局域控制均传播十步密度矩阵，求非选择性测量下的保真度上界。"
+        },
+        {
+          "catalog": "runs",
+          "id": "control-ghz-feedback",
+          "reason": "按八次历史读数选择恢复动作，和独立轨迹回放相同动作进行比较。"
         }
       ]
     },
@@ -9851,7 +9980,13 @@
         "cpf-survival-comparison",
         "bk-projection-comparison",
         "colmenarez-counts-comparison",
-        "lahiri-automorphisms-comparison"
+        "lahiri-automorphisms-comparison",
+        "ghz-feedback-comparison",
+        "mek-rounds-comparison",
+        "qnd-spectrum-comparison",
+        "colmenarez-basis-comparison",
+        "w-envelope-comparison",
+        "dejmps-units-comparison"
       ],
       "relations": [
         {
@@ -10608,6 +10743,36 @@
           "catalog": "runs",
           "id": "qec-lahiri-automorphisms",
           "reason": "固定逻辑基，枚举两块共用线性变换的环面仿射置换，分别用商空间和物理支撑检查。"
+        },
+        {
+          "catalog": "runs",
+          "id": "control-ghz-feedback",
+          "reason": "按八次历史读数选择恢复动作，和独立轨迹回放相同动作进行比较。"
+        },
+        {
+          "catalog": "runs",
+          "id": "qec-mek-rounds",
+          "reason": "逐项检查十行的成本、条件错误率、改善倍数和八条相邻递推。"
+        },
+        {
+          "catalog": "runs",
+          "id": "control-qnd-spectrum",
+          "reason": "核对 101 个原图顶点、纵轴归一化和整个跟踪比例区间。"
+        },
+        {
+          "catalog": "runs",
+          "id": "qec-colmenarez-basis",
+          "reason": "将两个逻辑基的 450 组既有仿真按相同布局、码距、方案和物理错误率配对。"
+        },
+        {
+          "catalog": "runs",
+          "id": "control-w-envelope",
+          "reason": "在可分混态的优化约束中保留三激发概率，复用已有可行上界。"
+        },
+        {
+          "catalog": "runs",
+          "id": "qec-dejmps-units",
+          "reason": "统一两种协议每个输入对的留存单位，检查整个初始保真度区间。"
         }
       ]
     },
@@ -11195,7 +11360,9 @@
         "zhang-joint-comparison",
         "w-dual-comparison",
         "cpf-survival-comparison",
-        "bk-projection-comparison"
+        "bk-projection-comparison",
+        "qnd-spectrum-comparison",
+        "w-envelope-comparison"
       ],
       "relations": [
         {
@@ -13119,6 +13286,16 @@
           "catalog": "runs",
           "id": "control-bk-projection",
           "reason": "用解析 Wigner 函数求连续包络，将投影列间距加密到 1/32 像素。"
+        },
+        {
+          "catalog": "runs",
+          "id": "control-qnd-spectrum",
+          "reason": "核对 101 个原图顶点、纵轴归一化和整个跟踪比例区间。"
+        },
+        {
+          "catalog": "runs",
+          "id": "control-w-envelope",
+          "reason": "在可分混态的优化约束中保留三激发概率，复用已有可行上界。"
         }
       ]
     },
@@ -13394,7 +13571,8 @@
         "zhang-joint-comparison",
         "w-dual-comparison",
         "cpf-survival-comparison",
-        "bk-projection-comparison"
+        "bk-projection-comparison",
+        "w-envelope-comparison"
       ],
       "relations": [
         {
@@ -13726,6 +13904,11 @@
           "catalog": "runs",
           "id": "control-bk-projection",
           "reason": "用解析 Wigner 函数求连续包络，将投影列间距加密到 1/32 像素。"
+        },
+        {
+          "catalog": "runs",
+          "id": "control-w-envelope",
+          "reason": "在可分混态的优化约束中保留三激发概率，复用已有可行上界。"
         }
       ]
     },
@@ -14132,7 +14315,8 @@
         "takeno-squares-comparison",
         "qnd-phase-comparison",
         "takeno-gain-comparison",
-        "bk-projection-comparison"
+        "bk-projection-comparison",
+        "qnd-spectrum-comparison"
       ],
       "relations": [
         {
@@ -14299,6 +14483,11 @@
           "catalog": "runs",
           "id": "control-bk-projection",
           "reason": "用解析 Wigner 函数求连续包络，将投影列间距加密到 1/32 像素。"
+        },
+        {
+          "catalog": "runs",
+          "id": "control-qnd-spectrum",
+          "reason": "核对 101 个原图顶点、纵轴归一化和整个跟踪比例区间。"
         }
       ]
     },
@@ -14704,7 +14893,8 @@
         "measurement-feedback-comparison",
         "reproduction-diagnosis",
         "ghz-conditional-comparison",
-        "ghz-open-loop-comparison"
+        "ghz-open-loop-comparison",
+        "ghz-feedback-comparison"
       ]
     },
     {
@@ -14724,7 +14914,8 @@
         "measurement-feedback-comparison",
         "reproduction-diagnosis",
         "ghz-conditional-comparison",
-        "ghz-open-loop-comparison"
+        "ghz-open-loop-comparison",
+        "ghz-feedback-comparison"
       ]
     },
     {
@@ -14742,7 +14933,8 @@
         "measurement-feedback-comparison",
         "reproduction-diagnosis",
         "ghz-conditional-comparison",
-        "ghz-open-loop-comparison"
+        "ghz-open-loop-comparison",
+        "ghz-feedback-comparison"
       ]
     },
     {
@@ -17422,7 +17614,8 @@
         "w-asymmetric-comparison",
         "w-orthogonal-comparison",
         "w-direction-comparison",
-        "w-dual-comparison"
+        "w-dual-comparison",
+        "w-envelope-comparison"
       ],
       "related_source_ids": [
         "kimble-author-feed"
@@ -19778,7 +19971,8 @@
         "qnd-optics-comparison",
         "qnd-fixed-comparison",
         "qnd-minimax-comparison",
-        "qnd-phase-comparison"
+        "qnd-phase-comparison",
+        "qnd-spectrum-comparison"
       ],
       "related_source_ids": [
         "kimble-author-feed"
@@ -25499,7 +25693,8 @@
         "dejmps-boundary-comparison",
         "dejmps-convergence-comparison",
         "dejmps-netqasm-comparison",
-        "dejmps-breeding-comparison"
+        "dejmps-breeding-comparison",
+        "dejmps-units-comparison"
       ],
       "version": "arXiv:quant-ph/9604039v1，1996-04-30",
       "reading_level": "selected-sections",
@@ -25587,7 +25782,8 @@
         "colmenarez-bridge-comparison",
         "colmenarez-plus-comparison",
         "colmenarez-slice-comparison",
-        "colmenarez-counts-comparison"
+        "colmenarez-counts-comparison",
+        "colmenarez-basis-comparison"
       ],
       "version": "npj Quantum Information 12, 159 (2026)",
       "reading_level": "selected-sections",
@@ -26079,7 +26275,8 @@
       "document_ids": [
         "measurement-feedback-comparison",
         "ghz-conditional-comparison",
-        "ghz-open-loop-comparison"
+        "ghz-open-loop-comparison",
+        "ghz-feedback-comparison"
       ]
     },
     {
@@ -27247,7 +27444,8 @@
         "mek-continuum-comparison",
         "mek-leading-comparison",
         "mek-switches-comparison",
-        "mek-truncation-comparison"
+        "mek-truncation-comparison",
+        "mek-rounds-comparison"
       ],
       "version": "arXiv:1204.4221v1，2012-04-18",
       "reading_level": "selected-sections",

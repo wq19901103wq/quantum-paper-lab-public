@@ -1,0 +1,325 @@
+{
+  "subject": "Fig. 4 fixed-angle (dashed) curve, gr-qc/0008026v2: reverse-inference of K / SQL normalisation from the two-part power law and the minimum",
+  "protocol": {
+    "p": 1.0,
+    "s": 0.1,
+    "tolerance_amplitude": 0.03,
+    "unit": "amplitude sqrt(Sh)/h_SQL after the Fig. 4 /x division",
+    "selection": "all 101 archived PDF-polyline vertices (curve 'fixed')",
+    "reference_sha256": "4e6f21a7773bbd626054ca89f7172cf90084cf1b5a3c1152362d999757b6cb2a",
+    "verification_sha256_on_load": "4e6f21a7773bbd626054ca89f7172cf90084cf1b5a3c1152362d999757b6cb2a",
+    "no_fitting": "closed-form evaluation only; no point-by-point fitting. Two exploratory tracking fractions and an interval test. No covariance search (qnd-fixed/minimax), no phase scan (qnd-phase)"
+  },
+  "point_count": 101,
+  "power_law": {
+    "window_low": [
+      0.4,
+      0.7
+    ],
+    "window_high": [
+      3.0,
+      10.1
+    ],
+    "paper_slope_low": -2.711050380606257,
+    "paper_low_n": 3,
+    "paper_slope_high": 1.0097230641999448,
+    "paper_high_n": 61,
+    "eq52_slope_low": -2.6403624167290363,
+    "eq52_slope_high": 0.9784152428749336,
+    "asymptotic_low_power": -2.0,
+    "asymptotic_high_power": 1.0,
+    "paper_minimum": {
+      "x": 1.0100883166916452,
+      "amp": 0.318606859185949
+    },
+    "eq52_minimum_analytic": {
+      "x": 1.0044197980220728,
+      "amp": 0.3155322582060527
+    },
+    "tracking_interval": {
+      "feasible": false,
+      "lower": 0.21637155566261979,
+      "upper": 0.2117738484002163,
+      "lower_x": 1.2103955227432668,
+      "upper_x": 0.4043694847288479
+    },
+    "x_of_min_shift_pct": 0.5643575207034957,
+    "fixed_conv_ratio_paper_highfreq": 1.8879304922988052,
+    "fixed_conv_ratio_eq52_highfreq": 2.2467962306503426,
+    "inferred_effective_s_highfreq": 0.14315557075260932
+  },
+  "cross_constraints": {
+    "sql_curve_max_abs(x*A-1)": 0.00015743433289894249,
+    "other_curves_max_rel_amplitude": {
+      "SQL": 0.0001574095512314096,
+      "conv": 0.029001384100703936,
+      "si": 0.023808917421027115,
+      "vo": 0.0002176343781251293,
+      "sv": 0.00019154896622902774
+    },
+    "statement": "SQL curve = 1/x to reading precision and conv/si/vo/sv match standard K + /x normalisation, pinning the figure-wide plotting convention"
+  },
+  "candidates": {
+    "eq52": {
+      "pass_3pct": 14,
+      "max_rel_error": 0.27476780850271076,
+      "mean_rel_error": 0.1875352497495571,
+      "worst_point": {
+        "x": 1.405444196756429,
+        "paper": 1.0183809458639552,
+        "model": 1.298199246579912,
+        "rel_error": 0.27476780850271076
+      },
+      "basis": "paper",
+      "model": "Eq. (52) fixed angle, K=2/[x^2(1+x^2)], A=sqrtW/x"
+    },
+    "kp_omega1": {
+      "pass_3pct": 15,
+      "max_rel_error": 0.6230251222658411,
+      "mean_rel_error": 0.357479200120921,
+      "worst_point": {
+        "x": 10.07002096446341,
+        "paper": 9.486871041672371,
+        "model": 3.576312051014176,
+        "rel_error": 0.6230251222658411
+      },
+      "basis": "local",
+      "model": "K=2/[x(1+x^2)] (one power of Omega)"
+    },
+    "kp_nopole": {
+      "pass_3pct": 0,
+      "max_rel_error": 2.723211636386224,
+      "mean_rel_error": 1.0849985634486679,
+      "worst_point": {
+        "x": 0.9790686570034309,
+        "paper": 0.33915070947064613,
+        "model": 1.2627298679897532,
+        "rel_error": 2.723211636386224
+      },
+      "basis": "local",
+      "model": "K=2/x^2 (arm-cavity pole dropped)"
+    },
+    "kp_polehalf": {
+      "pass_3pct": 0,
+      "max_rel_error": 1.1969297807297585,
+      "mean_rel_error": 0.5469388897395634,
+      "worst_point": {
+        "x": 0.9526593735651018,
+        "paper": 0.38855438918157803,
+        "model": 0.8536267090262695,
+        "rel_error": 1.1969297807297585
+      },
+      "basis": "local",
+      "model": "K=2/[x^2 sqrt(1+x^2)] (half pole)"
+    },
+    "kp_pole2": {
+      "pass_3pct": 1,
+      "max_rel_error": 11.128704750092433,
+      "mean_rel_error": 5.131756635707772,
+      "worst_point": {
+        "x": 10.07002096446341,
+        "paper": 9.486871041672371,
+        "model": 115.06345786664605,
+        "rel_error": 11.128704750092433
+      },
+      "basis": "local",
+      "model": "K=2/[x^2(1+x^2)^2] (double pole)"
+    },
+    "pole_halfg": {
+      "pass_3pct": 0,
+      "max_rel_error": 4.1501878552542895,
+      "mean_rel_error": 1.827271208049377,
+      "worst_point": {
+        "x": 1.0355025065695953,
+        "paper": 0.330169897533214,
+        "model": 1.700436996446112,
+        "rel_error": 4.1501878552542895
+      },
+      "basis": "local",
+      "model": "K=2/[x^2(1+4x^2)] (pole at 0.5 gamma)"
+    },
+    "pole_2g": {
+      "pass_3pct": 0,
+      "max_rel_error": 1.7129910917958373,
+      "mean_rel_error": 0.5683559358255829,
+      "worst_point": {
+        "x": 0.9654223685047875,
+        "paper": 0.36123620897250364,
+        "model": 0.9800306169765018,
+        "rel_error": 1.7129910917958373
+      },
+      "basis": "local",
+      "model": "K=2/[x^2(1+x^2/4)] (pole at 2 gamma)"
+    },
+    "p_0p5": {
+      "pass_3pct": 0,
+      "max_rel_error": 2.9208434555572103,
+      "mean_rel_error": 1.09492583867267,
+      "worst_point": {
+        "x": 1.0355025065695953,
+        "paper": 0.330169897533214,
+        "model": 1.2945444819650969,
+        "rel_error": 2.9208434555572103
+      },
+      "basis": "local",
+      "model": "p=0.5 (half power, K scaled)"
+    },
+    "p_1p5": {
+      "pass_3pct": 70,
+      "max_rel_error": 1.5380470141168947,
+      "mean_rel_error": 0.2627548655889695,
+      "worst_point": {
+        "x": 0.9526593735651018,
+        "paper": 0.38855438918157803,
+        "model": 0.986169307284318,
+        "rel_error": 1.5380470141168947
+      },
+      "basis": "local",
+      "model": "p=1.5 (50% more power, K scaled)"
+    },
+    "norm_local": {
+      "pass_3pct": 14,
+      "max_rel_error": 11.067084136429505,
+      "mean_rel_error": 4.479480989252437,
+      "worst_point": {
+        "x": 10.07002096446341,
+        "paper": 9.486871041672371,
+        "model": 114.47887105131713,
+        "rel_error": 11.067084136429505
+      },
+      "basis": "local",
+      "model": "A=sqrtW (local-SQL normalisation, no /x)"
+    },
+    "norm_x2": {
+      "pass_3pct": 15,
+      "max_rel_error": 1.9324551522129307,
+      "mean_rel_error": 0.5911464220198133,
+      "worst_point": {
+        "x": 0.4043694847288479,
+        "paper": 9.744919364187895,
+        "model": 28.576538997412353,
+        "rel_error": 1.9324551522129307
+      },
+      "basis": "local",
+      "model": "A=sqrtW/x^2 (SQL folded as 1/x^2)"
+    },
+    "norm_sqrt1x2": {
+      "pass_3pct": 1,
+      "max_rel_error": 0.8815839141034314,
+      "mean_rel_error": 0.6048265633741707,
+      "worst_point": {
+        "x": 10.07002096446341,
+        "paper": 9.486871041672371,
+        "model": 1.1233981361603451,
+        "rel_error": 0.8815839141034314
+      },
+      "basis": "local",
+      "model": "A=sqrtW/[x sqrt(1+x^2)] (pole folded into norm)"
+    },
+    "norm_pole": {
+      "pass_3pct": 1,
+      "max_rel_error": 0.9882982871235867,
+      "mean_rel_error": 0.7958675143381801,
+      "worst_point": {
+        "x": 10.07002096446341,
+        "paper": 9.486871041672371,
+        "model": 0.1110126410252101,
+        "rel_error": 0.9882982871235867
+      },
+      "basis": "local",
+      "model": "A=sqrtW/[x(1+x^2)] (pole folded into norm)"
+    },
+    "tt_noconst": {
+      "pass_3pct": 0,
+      "max_rel_error": 6.008509629076166,
+      "mean_rel_error": 1.354960070003919,
+      "worst_point": {
+        "x": 1.003598029168547,
+        "paper": 0.3195014508030209,
+        "model": 2.239228994456777,
+        "rel_error": 6.008509629076166
+      },
+      "basis": "local",
+      "model": "W=(s+1/s)(K+1/K)/4 (constant (s-1/s)/2 dropped)"
+    },
+    "tt_swap": {
+      "pass_3pct": 0,
+      "max_rel_error": 8.862198481428289,
+      "mean_rel_error": 1.9355141085138565,
+      "worst_point": {
+        "x": 1.003598029168547,
+        "paper": 0.3195014508030209,
+        "model": 3.1509867229236876,
+        "rel_error": 8.862198481428289
+      },
+      "basis": "local",
+      "model": "W=[s(K-1)^2+(K+1)^2/s]/(4K) (s swapped to the other term)"
+    },
+    "tt_sboth": {
+      "pass_3pct": 8,
+      "max_rel_error": 0.8313414821401776,
+      "mean_rel_error": 0.6686111753614731,
+      "worst_point": {
+        "x": 10.07002096446341,
+        "paper": 9.486871041672371,
+        "model": 1.6000416090157323,
+        "rel_error": 0.8313414821401776
+      },
+      "basis": "local",
+      "model": "W=s(1/K+K)/2 (s on both terms; equals Eq. (48) SI optimum)"
+    },
+    "tt_asym_s": {
+      "pass_3pct": 69,
+      "max_rel_error": 0.08102902149293802,
+      "mean_rel_error": 0.02506532006318815,
+      "worst_point": {
+        "x": 1.2103955227432668,
+        "paper": 0.6565248498010602,
+        "model": 0.7097224159662382,
+        "rel_error": 0.08102902149293802
+      },
+      "basis": "diagnostic",
+      "model": "W=[0.1(K+1)^2+(K-1)^2/0.1429]/(4K); asym squeeze, det V=0.70<1 (unphysical)"
+    },
+    "angle_track_0p225": {
+      "pass_3pct": 99,
+      "max_rel_error": 0.04413967324863556,
+      "mean_rel_error": 0.013834283637574154,
+      "worst_point": {
+        "x": 0.4043694847288479,
+        "paper": 9.744919364187895,
+        "model": 9.31478180761834,
+        "rel_error": 0.04413967324863556
+      },
+      "basis": "diagnostic",
+      "model": "partial-tracking angle t=0.225 (lambda=(1-t)pi/4+t arccotK); exploratory"
+    },
+    "angle_track_0p200": {
+      "pass_3pct": 77,
+      "max_rel_error": 0.047466623178183794,
+      "mean_rel_error": 0.018975443317365108,
+      "worst_point": {
+        "x": 1.2103955227432668,
+        "paper": 0.6565248498010602,
+        "model": 0.6876878674536808,
+        "rel_error": 0.047466623178183794
+      },
+      "basis": "diagnostic",
+      "model": "partial-tracking angle t=0.200"
+    }
+  },
+  "conclusion": {
+    "none_within_tolerance": true,
+    "scope": "19 candidates. See tracking_interval for the continuous tracking test."
+  },
+  "sources": {
+    "paper": "Phys. Rev. D 65, 022002 (2002)",
+    "arxiv": "https://arxiv.org/abs/gr-qc/0008026v2",
+    "doi": "https://doi.org/10.1103/PhysRevD.65.022002",
+    "reference_csv": "results/qnd-optics-20261215/reference.csv"
+  },
+  "rerun": [
+    "python3 -B scripts/qnd_spectrum.py --output results/qnd-spectrum-20261215/metrics.json",
+    "python3 -B -m unittest discover -s tests -p test_qnd_spectrum.py"
+  ]
+}

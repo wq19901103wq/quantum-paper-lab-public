@@ -1,0 +1,58 @@
+{
+  "experiment": {
+    "id": "qec-cmda-peeling",
+    "direction": "qec",
+    "script": "scripts/cmda_peeling.py"
+  },
+  "status": "passed",
+  "result_kind": "union_find_baseline",
+  "status_scope": "execution",
+  "exit_code": 0,
+  "paper_reproduced": false,
+  "scope": "180 万个同窗样本比较剥离与矩阵求解，另用 150 万个窗口检验漂移输入。",
+  "command": [
+    "python3.11",
+    "-B",
+    "scripts/cmda_peeling.py",
+    "--output",
+    "replay/cmda-peeling/metrics.json"
+  ],
+  "test_command": [
+    "python3.11",
+    "-B",
+    "-m",
+    "unittest",
+    "discover",
+    "-s",
+    "tests",
+    "-p",
+    "test_cmda_peeling.py"
+  ],
+  "summary": "异质噪声倍率的均值改成 1 后，在线匹配错误率为 1.125%，论文为 1.12%，差 +0.005 个百分点。冗余边界下剥离法 0/6 组相容。",
+  "limitations": "尚未确认作者的解码分支、边界处理和热区规则，CMDA 训练仍缺。",
+  "sha256": {
+    "results/adaptive-rl-stationary-20261102/circuit.stim": "2f70df1551a07f9b76e514dfa478b40d44ee5a2e85311fe0292c7321af2fca4a",
+    "results/cmda-online-20261215/metrics.json": "53820d922989dbba403470afb222dbd8fc933d267d14c83a03d81dc69278c067",
+    "results/cmda-peeling-20261215/comparison.csv": "7d93a6433a3e2b43bf0b9d614895b38a87d9d77a9c1373dbf1aea5cd9a314200",
+    "results/cmda-peeling-20261215/metrics.json": "4f6fd02235cdb77e8110da4cf5990c98c10bf09ff42b3e6d5482a32b4a02bb3a",
+    "results/cmda-peeling-20261215/noise.csv": "bbcf309d3763e8cbbee1fb0f53b793848832ff60a7f75ca94e5e5fac726b2a77",
+    "results/cmda-peeling-20261215/protocol.md": "8c87448b72fdc39052cab2b98b3fa604438bc5d62eac43a3b12fe7f7181cad45",
+    "scripts/cmda_drift.py": "5536755861072feab5fac15a505931c0411e6d577deb17f215957c7df429b242",
+    "scripts/cmda_online.py": "60814afad28588f4a7c91ad0589cc14fc8a8bf3969f1eeb4333f441c5c09f04f",
+    "scripts/cmda_peeling.py": "fb519294cb98d1a46c9979e895cbd7953000f2c7f874967c9dd522c91e8f09a8",
+    "tests/test_cmda_peeling.py": "87da3370cd1ba9ab3685b18a0121d21a2cf92e9894f046f526ec4ffb6b09ae91"
+  },
+  "environment": {
+    "python": "3.11.15",
+    "packages": {
+      "numpy": "1.26.4",
+      "stim": "1.16.0",
+      "pymatching": "2.4.0",
+      "scipy": "1.12.0",
+      "ldpc": "2.4.1"
+    }
+  },
+  "source": "https://iaeme.com/MasterAdmin/Journal_uploads/IJCET/VOLUME_17_ISSUE_5/IJCET_17_05_007.pdf",
+  "source_sha256": "4e98c0f49cc8211381b89612828dd320f97c96e634820dbc06faaf9ffbc99a70",
+  "script_sha256": "fb519294cb98d1a46c9979e895cbd7953000f2c7f874967c9dd522c91e8f09a8"
+}

@@ -1,0 +1,47 @@
+{
+  "experiment": {
+    "id": "qec-dejmps-units",
+    "direction": "qec",
+    "script": "scripts/dejmps_units.py"
+  },
+  "status": "passed",
+  "result_kind": "diagnostic",
+  "status_scope": "execution",
+  "exit_code": 0,
+  "paper_reproduced": false,
+  "scope": "统一两种协议每个输入对的留存单位，检查整个初始保真度区间。",
+  "command": [
+    "python3.11",
+    "-B",
+    "scripts/dejmps_units.py",
+    "--output",
+    "replay/dejmps-units/metrics.json"
+  ],
+  "test_command": [
+    "python3.11",
+    "-B",
+    "-m",
+    "unittest",
+    "discover",
+    "-s",
+    "tests",
+    "-p",
+    "test_dejmps_units.py"
+  ],
+  "summary": "初始保真度趋近 0.5 时，同单位倍率为 0.652571。直接用图 2 纵坐标除以另一协议的留存率会多出 1024 倍。",
+  "limitations": "正文“约千倍”的比较条件仍不清楚，不能据此推测作者混用了单位。",
+  "sha256": {
+    "results/dejmps-20261214/figure2.csv": "24be0de6eebf52f02a84aec5cc42c79b731ceb2c5ddb06c385ec112530d2f7c2",
+    "results/dejmps-units-20261215/comparison.csv": "7989cc9680f5a0081d10374735362d090a715d6d684e7c301a1f2c9f6ab31810",
+    "results/dejmps-units-20261215/metrics.json": "5b9f636d6707b26c595c3864b7a4ef1cc2c11b5876fca11ae3d49a2279744f1b",
+    "results/dejmps-units-20261215/protocol.md": "3378582edab0d8aa7b765316df65320009a76db6986f367b15fb50d0d24ced6e",
+    "scripts/dejmps_stopping.py": "38278f16e2ea66046e9c7aead3efcbe86b024eb6436aef4158e1a1a7406c413a",
+    "scripts/dejmps_units.py": "4f6e3ec4f64040e6a6af19cd9af3521ccfd54ca08635d916034510e4c21c0816",
+    "tests/test_dejmps_units.py": "bde5e11e9033ce3cd8d52a6a063705db879ce2125371e2cfb0841026680eb40a"
+  },
+  "environment": {
+    "python": "3.11.15",
+    "packages": {}
+  },
+  "script_sha256": "4f6e3ec4f64040e6a6af19cd9af3521ccfd54ca08635d916034510e4c21c0816"
+}

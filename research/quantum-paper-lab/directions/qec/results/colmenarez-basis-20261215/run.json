@@ -1,0 +1,48 @@
+{
+  "experiment": {
+    "id": "qec-colmenarez-basis",
+    "direction": "qec",
+    "script": "scripts/colmenarez_basis.py"
+  },
+  "status": "passed",
+  "result_kind": "diagnostic",
+  "status_scope": "execution",
+  "exit_code": 0,
+  "paper_reproduced": false,
+  "scope": "将两个逻辑基的 450 组既有仿真按相同布局、码距、方案和物理错误率配对。",
+  "command": [
+    "python3.11",
+    "-B",
+    "scripts/colmenarez_basis.py",
+    "--output",
+    "replay/colmenarez-basis/metrics.json"
+  ],
+  "test_command": [
+    "python3.11",
+    "-B",
+    "-m",
+    "unittest",
+    "discover",
+    "-s",
+    "tests",
+    "-p",
+    "test_colmenarez_basis.py"
+  ],
+  "summary": "Z 基有 64/370 点超差，X 基有 2/362 点超差。旋转布局加桥接噪声后 Z 基 67/67 点相容。",
+  "limitations": "额外噪声是本地诊断，X 基未做相同改动。",
+  "sha256": {
+    "results/colmenarez-basis-20261215/comparison.csv": "891903d056deb1fd374315b7dfff5f7d780a6d836a005581bcc0126931ffad62",
+    "results/colmenarez-basis-20261215/metrics.json": "037c51db128d30282536b6d2b0438d7110f50af2a8f5bcb9ef400c3056c1e5d3",
+    "results/colmenarez-basis-20261215/protocol.md": "5cce2b705313fedf7241365db13e9746f8ade9bdffeb1b2627721c654a9b0461",
+    "results/colmenarez-bridge-20261215/comparison.csv": "7e9d989ebf95a2dbff36c615b2460344d0e4ca480c1dcae9da29e02507cb207f",
+    "results/colmenarez-fig5-20261213/comparison.csv": "ab5e14ccb8334450d988a24b25b75a104506c3077b45a9b40ede42e2e280fc08",
+    "results/colmenarez-slice-20261215/full/comparison.csv": "bd05ca6c1b7da9eb97fc8ed8975a9eadecd3d58c7c0c51a4ba3894356fa83867",
+    "scripts/colmenarez_basis.py": "e2ee729394ea456e167d736062df4e6f91196e2f04a26a43c63a17f9c2e30c0d",
+    "tests/test_colmenarez_basis.py": "13da120b5079575b4b402e1ce73248eb77e5c50a05c3ab61ece3177cab8b6376"
+  },
+  "environment": {
+    "python": "3.11.15",
+    "packages": {}
+  },
+  "script_sha256": "e2ee729394ea456e167d736062df4e6f91196e2f04a26a43c63a17f9c2e30c0d"
+}

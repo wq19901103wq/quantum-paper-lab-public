@@ -1,0 +1,47 @@
+{
+  "experiment": {
+    "id": "control-qnd-spectrum",
+    "direction": "control",
+    "script": "scripts/qnd_spectrum.py"
+  },
+  "status": "passed",
+  "result_kind": "diagnostic",
+  "status_scope": "execution",
+  "exit_code": 0,
+  "paper_reproduced": false,
+  "scope": "核对 101 个原图顶点、纵轴归一化和整个跟踪比例区间。",
+  "command": [
+    "python3.11",
+    "-B",
+    "scripts/qnd_spectrum.py",
+    "--output",
+    "replay/qnd-spectrum/metrics.json"
+  ],
+  "test_command": [
+    "python3.11",
+    "-B",
+    "-m",
+    "unittest",
+    "discover",
+    "-s",
+    "tests",
+    "-p",
+    "test_qnd_spectrum.py"
+  ],
+  "summary": "原式通过 14/101 点。角度跟踪的一个探索值通过 99 点，另两点要求的比例区间互不相交。",
+  "limitations": "固定比例跟踪无法解释虚线，作者作图条件待查。",
+  "sha256": {
+    "results/qnd-optics-20261215/comparison.csv": "91eca2f6819bfc0e80cc83f3f1f6036ee7beada5c136aedf63eed22ebef7284e",
+    "results/qnd-optics-20261215/reference.csv": "4e6f21a7773bbd626054ca89f7172cf90084cf1b5a3c1152362d999757b6cb2a",
+    "results/qnd-spectrum-20261215/comparison.csv": "d977afcb0ed9aa5f58709dc29299883f8af0aa2e35abc7f9d55c1f711b801794",
+    "results/qnd-spectrum-20261215/metrics.json": "d8359e94a04e8658c979821cddb7f61ffe7816e03209c317bcf095c3d253493c",
+    "results/qnd-spectrum-20261215/protocol.md": "787dc948171e4d4f97163ef784e7949457dcc6be51802eb344894b25348b410d",
+    "scripts/qnd_spectrum.py": "3bd7e00d2c1f84fd20d7f582106d5bfba37288302bcc25a7ee01350f03054147",
+    "tests/test_qnd_spectrum.py": "734e9df927804c6f4ba861fa91875eae35024a3405734d5c4c8fe65f5110c245"
+  },
+  "environment": {
+    "python": "3.11.15",
+    "packages": {}
+  },
+  "script_sha256": "3bd7e00d2c1f84fd20d7f582106d5bfba37288302bcc25a7ee01350f03054147"
+}
