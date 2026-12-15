@@ -3679,6 +3679,55 @@ Independent polynomial recurrence: exact rational p, Decimal arithmetic.
 
 
 
+## [tetris_reservoir.py](scripts/tetris_reservoir.py)
+
+Finite half-filled reservoir diagnosis; Python 3.11 standard library.
+
+### `shortage(m, n, h=None)`
+
+P(X<n), iid Bin(m,1/2) or Hypergeom(h,h/2,m).
+Normalize a mode-centered recurrence over the entire support.
+
+### `even_population(m, r)`
+
+
+
+### `read_points()`
+
+
+
+### `weighted(rows, qs)`
+
+
+
+### `reservoir_probs(rows, r)`
+
+
+
+### `crossing(rows, target)`
+
+
+
+### `scenario(rows, name, qs, ms=None, hs=None)`
+
+
+
+### `build()`
+
+
+
+### `build.add(name, qs, ms=None, hs=None)`
+
+
+
+### `render()`
+
+
+
+### `main()`
+
+
+
 ## [tetris_supply.py](scripts/tetris_supply.py)
 
 tetris_supply.py — 图3 原子不足（initial atom supply）精确统计对照。

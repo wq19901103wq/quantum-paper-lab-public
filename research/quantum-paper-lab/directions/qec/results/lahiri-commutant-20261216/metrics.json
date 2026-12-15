@@ -1,0 +1,142 @@
+{
+  "schema": 1,
+  "status": "diagnostic-only",
+  "paper_reproduced": false,
+  "source": "010010000011",
+  "target": "010101000000",
+  "hamming_distance": 5,
+  "convention": "q=72*b+6*i+j; x:+i mod12; y:+j mod6; bit0 printed first; column syndromes",
+  "flip_weight": 30,
+  "gf2_verification": {
+    "rank_x_checks": 66,
+    "rank_z_checks": 66,
+    "x_z_checks_commute": true,
+    "logical_x_commutes_z_checks": true,
+    "logical_z_commutes_x_checks": true,
+    "logical_symplectic_dual": true,
+    "flip_commutes_z_checks": true,
+    "flip_syndrome": "010010000011",
+    "rank_x_ok": true,
+    "rank_z_ok": true
+  },
+  "translation_rows": {
+    "x": [
+      14,
+      43,
+      1,
+      19,
+      53,
+      34,
+      896,
+      2752,
+      64,
+      1216,
+      3392,
+      2176
+    ],
+    "y": [
+      8,
+      55,
+      38,
+      2,
+      20,
+      14,
+      512,
+      3520,
+      2432,
+      128,
+      1280,
+      896
+    ]
+  },
+  "group_relations": {
+    "x12": true,
+    "y6": true,
+    "xy": true
+  },
+  "physical_checks": {
+    "x": {
+      "checks_preserved": true,
+      "x_quotient": true,
+      "z_dual_quotient": true,
+      "flip_action": true
+    },
+    "y": {
+      "checks_preserved": true,
+      "x_quotient": true,
+      "z_dual_quotient": true,
+      "flip_action": true
+    }
+  },
+  "commutant": {
+    "variables": 144,
+    "equations": 288,
+    "rank": 120,
+    "dimension": 24,
+    "basis_sha256": "cdbe34f09475761bac8f2a72f5546abdf1e91d2731e48c79d68f143f04403418"
+  },
+  "mapping": {
+    "equations": 300,
+    "coefficient_rank": 132,
+    "augmented_rank": 132,
+    "consistent": true,
+    "affine_dimension": 12,
+    "affine_solution_count": 4096,
+    "solution_rank_histogram": {
+      "4": 16,
+      "6": 288,
+      "10": 2304,
+      "8": 1488
+    },
+    "invertible_mapping_exists": false,
+    "invertible_witness": null,
+    "contradiction": null
+  },
+  "cyclic_modules": {
+    "source_dimension": 6,
+    "target_dimension": 4,
+    "obstruction": null,
+    "invertibility_obstruction": {
+      "terms": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          2
+        ]
+      ],
+      "source_image": "101101000000",
+      "target_image": "000000000000",
+      "implication": "M p(T)s = p(T)t = 0 with p(T)s nonzero, so M is singular"
+    }
+  },
+  "comparisons": [
+    {
+      "metric": "logical_bitstring_fixed_Bravyi_basis",
+      "paper": "010101000000",
+      "calculated": "010010000011",
+      "delta": 5,
+      "tolerance": 0,
+      "source": "2611.18504v2 Table I p6; flip p21; 2308.07915v2 Eq16 Table7"
+    },
+    {
+      "metric": "translation_preserving_mapping_exists_local",
+      "paper": "NA",
+      "calculated": false,
+      "delta": "NA",
+      "tolerance": 0,
+      "source": "local exact GF2 commutant diagnostic"
+    }
+  ],
+  "input_sha256": {
+    "lahiri_commutant.py": "f2a737ee125dfd1166a3fe8c6f34d65014362e4ddab8b2aaa26226c7798dbd26",
+    "lahiri_gross_basis.py": "ec559489e629277a51b793fe9b53151d71e76203cff4e36769979f51933e2e0e",
+    "lahiri_gross.py": "f96e7ecc55d7ff8572261b273378fb8ce1b3321bc1f4cb5c57a709cbf8c4d045"
+  }
+}

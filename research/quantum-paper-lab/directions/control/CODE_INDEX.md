@@ -3161,6 +3161,81 @@ Exhaustive grid check of the bounds and of reachability of the binomial.
 
 
 
+## [duan_split.py](scripts/duan_split.py)
+
+Exact Fock-state split/loss/threshold clicks and polarization-prior inversion.
+
+Duan & Kimble, PRL 90, 253601 (2003), Fig. 2 and page-3 examples.  For k
+photons in one polarization, uniformly split into M paths, independently lost
+with probability 1-eta and detected by threshold paths, the click count c obeys
+the exact recursion below.  A diagonal prior p_k over horizontal photon number
+gives P(i,j)=sum_k p_k F_k(i)F_{N-k}(j).  The N-click weight is
+q_k=(M)_k(M)_{N-k}eta^N/M^N.  Exact Fractions; summaries only in JSON.
+
+### `frac(x)`
+
+
+
+### `falling(m, k)`
+
+
+
+### `binomial_prior(n)`
+
+
+
+### `uniform_prior(n)`
+
+
+
+### `sector(k, m, eta)`
+
+Distribution of threshold clicks from k photons in M equal paths.
+
+### `sectors(n, m, eta)`
+
+
+
+### `q_weights(n, m, eta)`
+
+
+
+### `paper_total(n, m, eta)`
+
+
+
+### `joint(n, m, eta, prior, fs=None)`
+
+
+
+### `summarize(n, m, eta, prior, fs=None)`
+
+
+
+### `invert(n, m, eta)`
+
+Unique normalized prior giving binomial conditional counts at N clicks.
+
+### `paper_cmp(value, target, tol)`
+
+
+
+### `build_metrics()`
+
+
+
+### `csv_rows(m)`
+
+
+
+### `write_output(output, metrics)`
+
+
+
+### `main()`
+
+
+
 ## [fujii_background.py](scripts/fujii_background.py)
 
 Fig.14 background coefficient diagnosis; Python 3.11 standard library.

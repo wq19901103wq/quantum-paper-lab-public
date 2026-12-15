@@ -2637,6 +2637,34 @@
       "environment": "../control/.deps/bk98",
       "script": "scripts/detection_aperture.py",
       "scope": "按 50% 装载重建 1,440 张图像，比较两种拟合窗口，补算半径 2 与两档 Wiener。"
+    },
+    {
+      "id": "control-duan-split",
+      "direction": "control",
+      "environment": ".deps/bk98",
+      "script": "scripts/duan_split.py",
+      "scope": "递推两个偏振所有点击数的联合概率，反演兼顾总成功与条件二项分布所需的光子数先验。"
+    },
+    {
+      "id": "rearrangement-tetris-reservoir",
+      "direction": "rearrangement",
+      "environment": "../control/.deps/bk98",
+      "script": "scripts/tetris_reservoir.py",
+      "scope": "比较 28 个原阵列尺寸的超几何和二项装载，保留每格 50% 的原子概率。"
+    },
+    {
+      "id": "qec-lahiri-commutant",
+      "direction": "qec",
+      "environment": "../control/.deps/bk98",
+      "script": "scripts/lahiri_commutant.py",
+      "scope": "按原文 30 位翻转和标准逻辑基求解保持平移作用的全部换基。"
+    },
+    {
+      "id": "qec-graphqec-versions",
+      "direction": "qec",
+      "environment": "../control/.deps/bk98",
+      "script": "scripts/graphqec_versions.py",
+      "scope": "比较三个 ldpc 版本和两个迭代上限，逐层补齐空闲噪声，按表 1 重算并对照首发计数。"
     }
   ]
 }

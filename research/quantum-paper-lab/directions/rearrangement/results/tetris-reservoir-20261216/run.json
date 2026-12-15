@@ -1,0 +1,46 @@
+{
+  "experiment": {
+    "id": "rearrangement-tetris-reservoir",
+    "direction": "rearrangement",
+    "script": "scripts/tetris_reservoir.py",
+    "environment": "../control/.deps/bk98"
+  },
+  "date": "2026-12-16",
+  "status": "passed",
+  "status_scope": "execution",
+  "paper_reproduced": false,
+  "exit_code": 0,
+  "scope": "比较 28 个原阵列尺寸的超几何和二项装载，保留每格 50% 的原子概率。",
+  "result": "总体大小约为采样规模的 2.149 倍时，固定半装载的期望不足率为 0.180042%，正文为 0.18%。",
+  "limitations": "这是事后求出的条件，也不符合旧样本。原文没有给出这种装载规则。",
+  "python": "Python 3.11.15",
+  "dependencies": "Python standard library",
+  "command": [
+    "python3",
+    "-B",
+    "scripts/tetris_reservoir.py",
+    "--output",
+    "replay/tetris-reservoir/metrics.json"
+  ],
+  "test_command": [
+    "python3",
+    "-B",
+    "-m",
+    "unittest",
+    "discover",
+    "-s",
+    "tests",
+    "-p",
+    "test_tetris_reservoir.py"
+  ],
+  "sha256": {
+    "scripts/tetris_reservoir.py": "8b920e034a6c8372c2e164e5af673f9d5ac90d376720a99493c37ba794b3f94a",
+    "tests/test_tetris_reservoir.py": "f0384ace408e6f06311ee0872ec8136017cd099d50e1ece71db9d2fbcc8a0d3e",
+    "results/tetris-reservoir-20261216/comparison.csv": "76602b8ac0656e33add710ca6af7f2e31e126d2e6885b37e8e213412f655fb24",
+    "results/tetris-reservoir-20261216/metrics.json": "08fa4de753e4b03eeb3f27d58bf93455614a907fead409ff656f99303032e91a",
+    "results/tetris-reservoir-20261216/protocol.md": "ff31c5f5f9644dbcc78e00e43611130d866fde2333c1b33d5cc890733c9fdfaf",
+    "results/tetris-supply-20261215/comparison.csv": "5679c77ec6e9859ba275e1a2f277dc208e8521aed4fb44c9343bd23a78142cc3"
+  },
+  "source_pdf_sha256": "c0833573bf552242850ab3f5e8b9810e0c8da8eeddd85defdd892f09e6740543",
+  "paper_id": "https://doi.org/10.1103/PhysRevApplied.19.054032"
+}

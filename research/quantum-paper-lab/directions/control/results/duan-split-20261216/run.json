@@ -1,0 +1,45 @@
+{
+  "experiment": {
+    "id": "control-duan-split",
+    "direction": "control",
+    "script": "scripts/duan_split.py",
+    "environment": ".deps/bk98"
+  },
+  "date": "2026-12-16",
+  "status": "passed",
+  "status_scope": "execution",
+  "paper_reproduced": false,
+  "exit_code": 0,
+  "scope": "递推两个偏振所有点击数的联合概率，反演兼顾总成功与条件二项分布所需的光子数先验。",
+  "result": "五原子与十原子所需先验之和分别为 1.041419、1.005478，均不归一。",
+  "limitations": "在等分光路和独立损耗下，改变发射偏振数分布仍不能同时满足两条公式。",
+  "python": "Python 3.11.15",
+  "dependencies": "Python standard library",
+  "command": [
+    "python3",
+    "-B",
+    "scripts/duan_split.py",
+    "--output",
+    "replay/duan-split/metrics.json"
+  ],
+  "test_command": [
+    "python3",
+    "-B",
+    "-m",
+    "unittest",
+    "discover",
+    "-s",
+    "tests",
+    "-p",
+    "test_duan_split.py"
+  ],
+  "sha256": {
+    "scripts/duan_split.py": "602424cedcc1d50e3fa7b28af51bac9b4ee0beb31c95455941e0b884fce06787",
+    "tests/test_duan_split.py": "563a5f77050041142edddf4c08dbcd55e2e74bbd9238aa06309d9a31a796c469",
+    "results/duan-split-20261216/comparison.csv": "7957f638f3633e08e3d19cf3487686171dac7ae86d355de47d978ef5ef221270",
+    "results/duan-split-20261216/metrics.json": "e8295c3dd7b338896becb44a66ab290da5aff32d7565162203eb0bb04b821842",
+    "results/duan-split-20261216/protocol.md": "f9ed15e4616a88e7679902a97e568a56cdd03897bd66e5d723ab1f49600e79bd"
+  },
+  "source_pdf_sha256": "15423268a711d352507ec0e4ae50f5492c9c16df87472b18689a2dc7f2d38bf1",
+  "paper_id": "doi:10.1103/PhysRevLett.90.253601"
+}

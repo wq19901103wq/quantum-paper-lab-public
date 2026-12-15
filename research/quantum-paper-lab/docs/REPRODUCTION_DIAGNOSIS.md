@@ -82,6 +82,16 @@
 
 [Sivak 图 5c](../directions/qec/SIVAK_CUTOFF_COMPARISON.md)以前为不同控制量分别举出可行的筛点例子。把全部不同的横坐标排序，逐个检验同一上限后发现，原定精度下有 76 种共同选法。每门 10 个控制量时，码距从 13 到 15 的速度变化可正可负。每门 30 个时均下降，不能由此推断新训练一定下降。
 
+## 保持物理条件，检查汇总数字掩盖的差异
+
+[GraphQEC 表 1](../directions/qec/GRAPHQEC_VERSIONS_COMPARISON.md)先前把选择 Z 检查视为单纯减少解码器输入。查每层门的实际编号后发现它还会漏掉三个物理位的空闲噪声。补齐三轮共 33 次噪声，逐层对照完整电路后，BP-OSD 与首发数据相容的点从 7/14 增到 14/14。旧结果仍解释后来公开的 12 个点。保留两版代码路径和各自对照。
+
+[Duan–Kimble 图 2](../directions/control/DUAN_SPLIT_COMPARISON.md)的等分光路有不同的偏振碰撞概率。逐光子递推全部点击数后，从条件分布反推先验。五原子和十原子的权重之和都大于 1。总成功率吻合仍不足以推出选中样本的偏振比例。
+
+[Tetris 图 3](../directions/rearrangement/TETRIS_RESERVOIR_COMPARISON.md)保持每格一半的装载概率，改变格子间的相关性就能接近正文的不足率。给每个尺寸增加 22 格也可以。两种假设与此前同一批 28 点的计数均不相容，不能根据单个均值确定装载程序。
+
+[Lahiri 表 I](../directions/qec/LAHIRI_COMMUTANT_COMPARISON.md)的标签映射有 4,096 个线性解，但没有可逆解。用同一个平移多项式作用于两个标签，只有原文标签变为零。这一步可在枚举前排除保持这组平移作用的可逆换基。
+
 ## 哪些差异有了解释
 
 - [AtomFlow 图 7](../directions/rearrangement/ATOMFLOW_GRID_COMPARISON.md)从论文原图恢复了 24×24 输入，避开了另一个测试用例。排序器两版的 38 条指令和终态一致。中心 320 格零差，外围仍错 27 格，换用这两版代码不能解决。先前的 16×16 时序仍单列。

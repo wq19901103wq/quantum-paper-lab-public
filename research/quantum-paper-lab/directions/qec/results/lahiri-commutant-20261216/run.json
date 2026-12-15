@@ -1,0 +1,47 @@
+{
+  "experiment": {
+    "id": "qec-lahiri-commutant",
+    "direction": "qec",
+    "script": "scripts/lahiri_commutant.py",
+    "environment": "../control/.deps/bk98"
+  },
+  "date": "2026-12-16",
+  "status": "passed",
+  "status_scope": "execution",
+  "paper_reproduced": false,
+  "exit_code": 0,
+  "scope": "按原文 30 位翻转和标准逻辑基求解保持平移作用的全部换基。",
+  "result": "4,096 个把本地标签映至表 I 标签的矩阵全部奇异，最大秩 10，缺两维。",
+  "limitations": "只排除保持两种标准平移作用的换基，作者有序逻辑基仍不明。",
+  "python": "Python 3.11.15",
+  "dependencies": "Python standard library",
+  "command": [
+    "python3",
+    "-B",
+    "scripts/lahiri_commutant.py",
+    "--output",
+    "replay/lahiri-commutant/metrics.json"
+  ],
+  "test_command": [
+    "python3",
+    "-B",
+    "-m",
+    "unittest",
+    "discover",
+    "-s",
+    "tests",
+    "-p",
+    "test_lahiri_commutant.py"
+  ],
+  "sha256": {
+    "scripts/lahiri_commutant.py": "f2a737ee125dfd1166a3fe8c6f34d65014362e4ddab8b2aaa26226c7798dbd26",
+    "tests/test_lahiri_commutant.py": "595b70666104b6d76628d3332a71b41e2079beefe6f52fb56090f61bf57eba30",
+    "results/lahiri-commutant-20261216/comparison.csv": "a1a64753eea66b78c3eeaf1b4284dc20d3b7776972cfca3b01b40f37e4829949",
+    "results/lahiri-commutant-20261216/metrics.json": "7081c981bf408f23d0074dc9a8e460e893b887621396e2f23cc9f9b953e2276d",
+    "results/lahiri-commutant-20261216/protocol.md": "1283c721c48465a41e6f1c50d598e5d27251990fb589d735cdfc8d498e5ec983",
+    "scripts/lahiri_gross_basis.py": "ec559489e629277a51b793fe9b53151d71e76203cff4e36769979f51933e2e0e",
+    "scripts/lahiri_gross.py": "f96e7ecc55d7ff8572261b273378fb8ce1b3321bc1f4cb5c57a709cbf8c4d045"
+  },
+  "source_pdf_sha256": "34962208931a2ebbb19dffdf721f6fa481af91072aebebbbb192ab97fbead417",
+  "paper_id": "arxiv:2611.18504"
+}

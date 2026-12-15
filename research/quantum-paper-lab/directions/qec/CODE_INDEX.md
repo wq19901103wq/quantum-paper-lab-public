@@ -5223,6 +5223,46 @@ Stable logical source, independent of the location of a replay.
 
 
 
+## [graphqec_versions.py](scripts/graphqec_versions.py)
+
+Compare TCd3 decoding releases and full-circuit Z readout with Table 1.
+
+### `grid(rows)`
+
+
+
+### `probability(row)`
+
+Propagate independent faults over 12 detector bits and 1 logical bit.
+
+### `decode(row)`
+
+
+
+### `failure(probs, pred)`
+
+
+
+### `changed(probs, a, b)`
+
+
+
+### `score(row, value)`
+
+
+
+### `analyze(folder=HERE)`
+
+
+
+### `analyze.read(f)`
+
+
+
+### `main()`
+
+
+
 ## [inspect_neutral_atom_rounds.py](scripts/inspect_neutral_atom_rounds.py)
 
 Inspect ED8a intermediates; keep diagnostic shots separate from the old run.
@@ -5363,6 +5403,62 @@ Pack operations in wire order. Timing controls leave the circuit intact.
 
 
 ### `main()`
+
+
+
+## [lahiri_commutant.py](scripts/lahiri_commutant.py)
+
+Exact translation-commutant diagnostic for the gross code (standard library).
+
+### `act(rows, vector)`
+
+
+
+### `transpose(rows)`
+
+
+
+### `multiply(a, b)`
+
+
+
+### `combine(rows, mask)`
+
+
+
+### `power(a, n)`
+
+
+
+### `move(mask, dx, dy)`
+
+
+
+### `translation(dx, dy, lx, lz)`
+
+
+
+### `equations(tx, ty, source=None, target=None)`
+
+Unknown bit 12*i+j is M[i,j]; RHS occupies bit 144.
+
+### `eliminate(eqs, n)`
+
+RREF with row-combination provenance; exact 0=1 certificate if inconsistent.
+
+### `cyclic(tx, ty, source, target)`
+
+Find a polynomial annihilating source but not target by orbit elimination.
+
+### `digest(value)`
+
+
+
+### `evaluate()`
+
+
+
+### `main(argv=None)`
 
 
 
@@ -6836,6 +6932,14 @@ Independent distances; relative changes share the four-round reference.
 
 
 
+## [plot_graphqec_versions.py](scripts/plot_graphqec_versions.py)
+
+Compare both public count tables against both physical circuits.
+
+### `plot(folder)`
+
+
+
 ## [plot_neutral_atom_decoding.py](scripts/plot_neutral_atom_decoding.py)
 
 从已有逐记录输出重画作者归档 Fig. 2d；不重新推理或训练。
@@ -7103,6 +7207,30 @@ Memoize predictions only. Never collapse the sampled logical truth.
 
 
 
+## [sample_graphqec_idle.py](scripts/sample_graphqec_idle.py)
+
+Keep the full physical TCd3 circuit when reading only Z detectors.
+
+### `fill_idles(circuit)`
+
+Only change idle lists within CX layers. Keep SPAM and readout unchanged.
+
+### `project_z(circuit)`
+
+
+
+### `point(row)`
+
+
+
+### `point.circuit(b)`
+
+
+
+### `main()`
+
+
+
 ## [sample_graphqec_multichunk.py](scripts/sample_graphqec_multichunk.py)
 
 Collect the five BB72 multi-chunk histograms with the locked author decoder.
@@ -7120,6 +7248,18 @@ Run upstream jobs in rank order without a second layer of process pools.
 
 
 ### `collect(job)`
+
+
+
+### `main()`
+
+
+
+## [sample_graphqec_versions.py](scripts/sample_graphqec_versions.py)
+
+Replay the published BP worker on the full TCd3 syndrome space.
+
+### `evaluate(row, limit, override=None)`
 
 
 

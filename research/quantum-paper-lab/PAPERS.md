@@ -1,6 +1,6 @@
 # 逐篇实现清单
 
-共 64 篇，461 项运行记录（含本地模拟与分析）；完整复现 4 篇。
+共 64 篇，465 项运行记录（含本地模拟与分析）；完整复现 4 篇。
 
 查跨方向的论文、方法和原文，可打开 [AI × 量子计算逐篇书目](docs/AI_QUANTUM_PAPERS.md)。本表按实现登记统计。
 
@@ -10,10 +10,10 @@
 
 | 方向 | 篇数 | 当前状态 |
 | --- | ---: | --- |
-| [原子重排](directions/rearrangement/PAPERS.md) | 10 | 74 项运行记录；完整复现 0 篇 |
+| [原子重排](directions/rearrangement/PAPERS.md) | 10 | 75 项运行记录；完整复现 0 篇 |
 | [成像、光镊生成与读出](directions/imaging-readout/PAPERS.md) | 7 | 44 项运行记录；完整复现 0 篇 |
-| [实验控制与自动优化](directions/control/PAPERS.md) | 28 | 183 项运行记录；完整复现 1 篇 |
-| [纠错与神经解码](directions/qec/PAPERS.md) | 17 | 148 项运行记录；完整复现 3 篇 |
+| [实验控制与自动优化](directions/control/PAPERS.md) | 28 | 184 项运行记录；完整复现 1 篇 |
+| [纠错与神经解码](directions/qec/PAPERS.md) | 17 | 150 项运行记录；完整复现 3 篇 |
 | [编译与调度](directions/compilation/PAPERS.md) | 2 | 12 项运行记录；完整复现 0 篇 |
 
 状态分布：
@@ -488,3 +488,7 @@
 - [AtomFlow 图 8 的队列等待与生成速度](directions/rearrangement/results/atomflow-queue-20261216/metrics.json)：图 8 执行边界 88/88 在一像素内。快速模型要把首条之后的生成速率提到 6.4604 倍才无等待。 限制：加速倍数为条件推算。五次公开计时不能代替表 I 十次。
 - [Sivak 图 5c 的共同筛点规则与规模效应](directions/qec/results/sivak-cutoff-20261216/metrics.json)：与三条红线相差不超过 10% 时，码距从 13 增到 15，每门 30 个控制量的速度下降 1.15% 至 4.87%，每门 10 个时方向随选点改变。 限制：这是既有数据的敏感性分析，不能确定作者采用的筛点规则。
 - [Winklmann 图 10、11 的拟合窗口与分类误差](directions/imaging-readout/results/detection-aperture-20261216/metrics.json)：81×81 窗口的空位方差通过 11/12 点，原为 1/12。图 11 共少错 1,026 次。 限制：占据方差仍为 0/12，15 ms 至 80 ms 的两类方差不能用同一档的共同倍数对齐。
+- [Duan–Kimble 图 2 的分路、损耗和联合点击](directions/control/results/duan-split-20261216/metrics.json)：五原子与十原子所需先验之和分别为 1.041419、1.005478，均不归一。 限制：在等分光路和独立损耗下，改变发射偏振数分布仍不能同时满足两条公式。
+- [Tetris 图 3 的固定半装载与独立装载](directions/rearrangement/results/tetris-reservoir-20261216/metrics.json)：总体大小约为采样规模的 2.149 倍时，固定半装载的期望不足率为 0.180042%，正文为 0.18%。 限制：这是事后求出的条件，也不符合旧样本。原文没有给出这种装载规则。
+- [Lahiri 表 I 的逻辑标签与平移约束](directions/qec/results/lahiri-commutant-20261216/metrics.json)：4,096 个把本地标签映至表 I 标签的矩阵全部奇异，最大秩 10，缺两维。 限制：只排除保持两种标准平移作用的换基，作者有序逻辑基仍不明。
+- [GraphQEC 表 1 码距 3 的完整空闲噪声](directions/qec/results/graphqec-versions-20261216/metrics.json)：完整电路只读 Z 后，BP-OSD 每轮错误率为 0.038677，原文 0.0384，首发 14/14 点与表 1 该行三项均通过。 限制：码距 3 的首发差异已由完整空闲噪声解释。GitHub v2 计数与直接运行的代码吻合，训练和速度尚未对齐。

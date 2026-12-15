@@ -5893,6 +5893,50 @@
       "topic_ids": [
         "imaging-readout"
       ]
+    },
+    {
+      "id": "duan-split-comparison",
+      "path": "directions/control/DUAN_SPLIT_COMPARISON.md",
+      "title": "Duan–Kimble 图 2 的分路、损耗和联合点击",
+      "category": "implementation",
+      "summary": "递推两个偏振所有点击数的联合概率，反演兼顾总成功与条件二项分布所需的光子数先验。",
+      "topic_ids": [
+        "kimble-lab",
+        "quantum-networks",
+        "reproduction-methods"
+      ]
+    },
+    {
+      "id": "tetris-reservoir-comparison",
+      "path": "directions/rearrangement/TETRIS_RESERVOIR_COMPARISON.md",
+      "title": "Tetris 图 3 的固定半装载与独立装载",
+      "category": "implementation",
+      "summary": "比较 28 个原阵列尺寸的超几何和二项装载，保留每格 50% 的原子概率。",
+      "topic_ids": [
+        "rearrangement"
+      ]
+    },
+    {
+      "id": "lahiri-commutant-comparison",
+      "path": "directions/qec/LAHIRI_COMMUTANT_COMPARISON.md",
+      "title": "Lahiri 表 I 的逻辑标签与平移约束",
+      "category": "implementation",
+      "summary": "按原文 30 位翻转和标准逻辑基求解保持平移作用的全部换基。",
+      "topic_ids": [
+        "noise-qec",
+        "compilation",
+        "reproduction-methods"
+      ]
+    },
+    {
+      "id": "graphqec-versions-comparison",
+      "path": "directions/qec/GRAPHQEC_VERSIONS_COMPARISON.md",
+      "title": "GraphQEC 表 1 码距 3 的完整空闲噪声",
+      "category": "implementation",
+      "summary": "比较三个 ldpc 版本和两个迭代上限，逐层补齐空闲噪声，按表 1 重算并对照首发计数。",
+      "topic_ids": [
+        "neural-decoding"
+      ]
     }
   ],
   "search_goal_groups": [
@@ -9410,7 +9454,8 @@
         "alpha-readout-comparison",
         "graphqec-color-comparison",
         "alpha-simplex-comparison",
-        "yan-cnn-comparison"
+        "yan-cnn-comparison",
+        "graphqec-versions-comparison"
       ],
       "relations": [
         {
@@ -9617,6 +9662,11 @@
           "catalog": "runs",
           "id": "qec-yan-cnn",
           "reason": "按表 5 逐层计数，联合比较表 2 的乘加次数、容量和时钟周期，以及表 9 的参数量。"
+        },
+        {
+          "catalog": "runs",
+          "id": "qec-graphqec-versions",
+          "reason": "比较三个 ldpc 版本和两个迭代上限，逐层补齐空闲噪声，按表 1 重算并对照首发计数。"
         }
       ]
     },
@@ -9740,7 +9790,8 @@
         "dejmps-chsh-comparison",
         "cat-concatenated-comparison",
         "dejmps-finite-comparison",
-        "sivak-cutoff-comparison"
+        "sivak-cutoff-comparison",
+        "lahiri-commutant-comparison"
       ],
       "relations": [
         {
@@ -10267,6 +10318,11 @@
           "catalog": "runs",
           "id": "qec-sivak-cutoff",
           "reason": "枚举三组每门控制量共用的横坐标上限，按原图斜率和图 5b 轨迹重算。"
+        },
+        {
+          "catalog": "runs",
+          "id": "qec-lahiri-commutant",
+          "reason": "按原文 30 位翻转和标准逻辑基求解保持平移作用的全部换基。"
         }
       ]
     },
@@ -10460,7 +10516,8 @@
         "atommovr-axis-comparison",
         "qrm-supply-comparison",
         "ppm-shortage-comparison",
-        "atomflow-queue-comparison"
+        "atomflow-queue-comparison",
+        "tetris-reservoir-comparison"
       ],
       "relations": [
         {
@@ -10797,6 +10854,11 @@
           "catalog": "runs",
           "id": "rearrangement-atomflow-queue",
           "reason": "以原图同一次的 22 条记录计算队列及各前缀余量，另对照笔记本五次清洗后的时延。"
+        },
+        {
+          "catalog": "runs",
+          "id": "rearrangement-tetris-reservoir",
+          "reason": "比较 28 个原阵列尺寸的超几何和二项装载，保留每格 50% 的原子概率。"
         }
       ]
     },
@@ -11033,7 +11095,8 @@
         "lahiri-standard-comparison",
         "rlions-source-comparison",
         "zen-surface-layouts-comparison",
-        "rlions-ranks-comparison"
+        "rlions-ranks-comparison",
+        "lahiri-commutant-comparison"
       ],
       "relations": [
         {
@@ -11160,6 +11223,11 @@
           "catalog": "runs",
           "id": "compilation-rlions-ranks",
           "reason": "由 100 道题的经验分布计算 1,000 次重抽后五个超差端点落入原读数容差的概率。"
+        },
+        {
+          "catalog": "runs",
+          "id": "qec-lahiri-commutant",
+          "reason": "按原文 30 位翻转和标准逻辑基求解保持平移作用的全部换基。"
         }
       ]
     },
@@ -11812,7 +11880,9 @@
         "neutral-sampling-comparison",
         "broadband-modes-comparison",
         "dejmps-finite-comparison",
-        "sivak-cutoff-comparison"
+        "sivak-cutoff-comparison",
+        "duan-split-comparison",
+        "lahiri-commutant-comparison"
       ],
       "relations": [
         {
@@ -12929,6 +12999,16 @@
           "catalog": "runs",
           "id": "qec-sivak-cutoff",
           "reason": "枚举三组每门控制量共用的横坐标上限，按原图斜率和图 5b 轨迹重算。"
+        },
+        {
+          "catalog": "runs",
+          "id": "control-duan-split",
+          "reason": "递推两个偏振所有点击数的联合概率，反演兼顾总成功与条件二项分布所需的光子数先验。"
+        },
+        {
+          "catalog": "runs",
+          "id": "qec-lahiri-commutant",
+          "reason": "按原文 30 位翻转和标准逻辑基求解保持平移作用的全部换基。"
         }
       ]
     },
@@ -13549,7 +13629,8 @@
         "boozer-modes-comparison",
         "qnd-ellipses-comparison",
         "neutral-sampling-comparison",
-        "broadband-modes-comparison"
+        "broadband-modes-comparison",
+        "duan-split-comparison"
       ],
       "relations": [
         {
@@ -15638,6 +15719,11 @@
           "catalog": "runs",
           "id": "control-broadband-modes",
           "reason": "按两种频率起点枚举 165,568 个候选区间，比较十条带宽及作者绘图横坐标。"
+        },
+        {
+          "catalog": "runs",
+          "id": "control-duan-split",
+          "reason": "递推两个偏振所有点击数的联合概率，反演兼顾总成功与条件二项分布所需的光子数先验。"
         }
       ]
     },
@@ -15968,7 +16054,8 @@
         "zhang-gain-comparison",
         "w-paths-comparison",
         "neutral-sampling-comparison",
-        "broadband-modes-comparison"
+        "broadband-modes-comparison",
+        "duan-split-comparison"
       ],
       "relations": [
         {
@@ -16425,6 +16512,11 @@
           "catalog": "runs",
           "id": "control-broadband-modes",
           "reason": "按两种频率起点枚举 165,568 个候选区间，比较十条带宽及作者绘图横坐标。"
+        },
+        {
+          "catalog": "runs",
+          "id": "control-duan-split",
+          "reason": "递推两个偏振所有点击数的联合概率，反演兼顾总成功与条件二项分布所需的光子数先验。"
         }
       ]
     },
@@ -22171,7 +22263,8 @@
         "kimble-lab",
         "duan-comparison",
         "duan-paths-comparison",
-        "duan-clicks-comparison"
+        "duan-clicks-comparison",
+        "duan-split-comparison"
       ],
       "related_source_ids": [
         "kimble-author-feed"
@@ -28466,7 +28559,8 @@
         "lahiri-incidence-comparison",
         "lahiri-rowspace-comparison",
         "lahiri-logical-comparison",
-        "lahiri-standard-comparison"
+        "lahiri-standard-comparison",
+        "lahiri-commutant-comparison"
       ],
       "version": "arXiv:2611.18504v2",
       "reading_level": "selected-sections",

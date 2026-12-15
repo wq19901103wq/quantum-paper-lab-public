@@ -4774,6 +4774,46 @@
       "metrics_path": "directions/imaging-readout/results/detection-aperture-20261216/metrics.json",
       "run_path": "directions/imaging-readout/results/detection-aperture-20261216/run.json",
       "paper_reproduced": false
+    },
+    {
+      "id": "control-duan-split",
+      "direction": "control",
+      "title": "Duan–Kimble 图 2 的分路、损耗和联合点击",
+      "summary": "五原子与十原子所需先验之和分别为 1.041419、1.005478，均不归一。",
+      "limitations": "在等分光路和独立损耗下，改变发射偏振数分布仍不能同时满足两条公式。",
+      "metrics_path": "directions/control/results/duan-split-20261216/metrics.json",
+      "run_path": "directions/control/results/duan-split-20261216/run.json",
+      "paper_reproduced": false
+    },
+    {
+      "id": "rearrangement-tetris-reservoir",
+      "direction": "rearrangement",
+      "title": "Tetris 图 3 的固定半装载与独立装载",
+      "summary": "总体大小约为采样规模的 2.149 倍时，固定半装载的期望不足率为 0.180042%，正文为 0.18%。",
+      "limitations": "这是事后求出的条件，也不符合旧样本。原文没有给出这种装载规则。",
+      "metrics_path": "directions/rearrangement/results/tetris-reservoir-20261216/metrics.json",
+      "run_path": "directions/rearrangement/results/tetris-reservoir-20261216/run.json",
+      "paper_reproduced": false
+    },
+    {
+      "id": "qec-lahiri-commutant",
+      "direction": "qec",
+      "title": "Lahiri 表 I 的逻辑标签与平移约束",
+      "summary": "4,096 个把本地标签映至表 I 标签的矩阵全部奇异，最大秩 10，缺两维。",
+      "limitations": "只排除保持两种标准平移作用的换基，作者有序逻辑基仍不明。",
+      "metrics_path": "directions/qec/results/lahiri-commutant-20261216/metrics.json",
+      "run_path": "directions/qec/results/lahiri-commutant-20261216/run.json",
+      "paper_reproduced": false
+    },
+    {
+      "id": "qec-graphqec-versions",
+      "direction": "qec",
+      "title": "GraphQEC 表 1 码距 3 的完整空闲噪声",
+      "summary": "完整电路只读 Z 后，BP-OSD 每轮错误率为 0.038677，原文 0.0384，首发 14/14 点与表 1 该行三项均通过。",
+      "limitations": "码距 3 的首发差异已由完整空闲噪声解释。GitHub v2 计数与直接运行的代码吻合，训练和速度尚未对齐。",
+      "metrics_path": "directions/qec/results/graphqec-versions-20261216/metrics.json",
+      "run_path": "directions/qec/results/graphqec-versions-20261216/run.json",
+      "paper_reproduced": false
     }
   ]
 }

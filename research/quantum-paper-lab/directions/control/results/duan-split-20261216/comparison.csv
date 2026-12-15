@@ -1,0 +1,33 @@
+section,n,m,eta,prior,item,paper_value,formula_value,this_run,delta,tolerance,within_tol,note
+paper_text,10,50,0.70,original_formula,p_en,0.018,0.01770921065521973,0.01770921065521973,-0.00029078934478026994,0.0005,True,
+paper_text,10,50,0.70,original_formula,mean_trials,56,56.46779065814847,56.46779065814847,0.4677906581484734,0.5,True,
+paper_text,10,50,0.70,normalised_inversion,p_en,0.018,0.01770921065521973,0.017612719568012764,-0.00038728043198723444,0.0005,True,
+paper_text,10,50,0.70,normalised_inversion,mean_trials,56,56.46779065814847,56.77714881784322,0.7771488178432193,0.5,False,
+inversion,10,50,0.70,normalised_inversion,required_p_sum,,1.0,1.0054784888179453,0.005478488817945326,1e-10,False,sum of target_joint/q_k before normalization
+inversion,10,50,0.70,normalised_inversion,p_succ_unique,,0.017743866644760277,0.017647186729594002,-9.667991516627492e-05,1e-10,False,"strictly lower for N>=2, M>=N"
+inversion,10,50,0.70,normalised_inversion,conditional_error,,0.0,0.0,0.0,1e-10,True,max |conditional - binomial|
+prior,10,50,0.70,binomial,n_click_total,,0.017743866644760277,0.017743866644760277,0.0,1e-10,True,
+prior,10,50,0.70,binomial,conditional_max_delta_binomial,,0.0,0.013239796225535094,0.013239796225535094,1e-10,False,
+prior,10,50,0.70,binomial,en_probability_n_clicks,,,0.017722807525690797,,,,excludes k=0 and k=N in the N-click sector
+prior,10,50,0.70,binomial,mean_trials_n_clicks,,,56.424468784102665,,,,1/en_probability_n_clicks
+prior,10,50,0.70,uniform,n_click_total,,,0.015279574634746204,,,,
+prior,10,50,0.70,uniform,conditional_max_delta_binomial,,0.0,0.1348431325127614,0.1348431325127614,1e-10,False,
+prior,10,50,0.70,uniform,en_probability_n_clicks,,,0.013319162095914565,,,,excludes k=0 and k=N in the N-click sector
+prior,10,50,0.70,uniform,mean_trials_n_clicks,,,75.07979802323554,,,,1/en_probability_n_clicks
+paper_text,5,10,0.20,original_formula,p_en,0.00019,0.00017442,0.00017442,-1.558000000000001e-05,5e-06,False,
+paper_text,5,10,0.20,original_formula,mean_trials,5400,5733.287467033597,5733.287467033597,333.28746703359684,50,False,
+paper_text,5,10,0.20,normalised_inversion,p_en,0.00019,0.00017442,0.0001674830769230769,-2.2516923076923098e-05,5e-06,False,
+paper_text,5,10,0.20,normalised_inversion,mean_trials,5400,5733.287467033597,5970.752498530276,570.7524985302762,50,False,
+inversion,5,10,0.20,normalised_inversion,required_p_sum,,1.0,1.0414186507936507,0.0414186507936507,1e-10,False,sum of target_joint/q_k before normalization
+inversion,5,10,0.20,normalised_inversion,p_succ_unique,,0.000186048,0.0001786486153846154,-7.3993846153846e-06,1e-10,False,"strictly lower for N>=2, M>=N"
+inversion,5,10,0.20,normalised_inversion,conditional_error,,0.0,0.0,0.0,1e-10,True,max |conditional - binomial|
+prior,5,10,0.20,binomial,n_click_total,,0.000186048,0.000186048,0.0,1e-10,True,
+prior,5,10,0.20,binomial,conditional_max_delta_binomial,,0.0,0.03579721362229102,0.03579721362229102,1e-10,False,
+prior,5,10,0.20,binomial,en_probability_n_clicks,,,0.00018,,,,excludes k=0 and k=N in the N-click sector
+prior,5,10,0.20,binomial,mean_trials_n_clicks,,,5555.555555555556,,,,1/en_probability_n_clicks
+prior,5,10,0.20,uniform,n_click_total,,,0.000155136,,,,
+prior,5,10,0.20,uniform,conditional_max_delta_binomial,,0.0,0.08972772277227722,0.08972772277227722,1e-10,False,
+prior,5,10,0.20,uniform,en_probability_n_clicks,,,0.00012288,,,,excludes k=0 and k=N in the N-click sector
+prior,5,10,0.20,uniform,mean_trials_n_clicks,,,8138.020833333333,,,,1/en_probability_n_clicks
+small_case,2,2,0.50,binomial,normalization_error,,0.0,0.0,0.0,1e-10,True,full 0..N joint matrix in metrics.json
+small_case,2,2,0.50,uniform,normalization_error,,0.0,0.0,0.0,1e-10,True,full 0..N joint matrix in metrics.json
