@@ -1,0 +1,51 @@
+{
+  "experiment": {
+    "id": "qec-bdsw-random",
+    "direction": "qec",
+    "script": "scripts/bdsw_random.py"
+  },
+  "status": "passed",
+  "result_kind": "diagnostic",
+  "status_scope": "execution",
+  "exit_code": 0,
+  "paper_reproduced": false,
+  "scope": "固定 6 个 BXOR，从随机拓扑搜索读出门，逐一恢复 16 个输入。",
+  "command": [
+    "python3.11",
+    "-B",
+    "scripts/bdsw_random.py",
+    "--output",
+    "replay/bdsw-random/metrics.json"
+  ],
+  "test_command": [
+    "python3.11",
+    "-B",
+    "-m",
+    "unittest",
+    "discover",
+    "-s",
+    "tests",
+    "-p",
+    "test_bdsw_random.py"
+  ],
+  "summary": "20,000 次搜索得到 9 个可行电路。最佳电路含 6 个 BXOR，表 1 恢复 16/16。论文报 11 步，按复合门计为 9 步，拆开为 11 步。",
+  "limitations": "原文的计数方式和随机搜索过程未确认。",
+  "sha256": {
+    "results/bdsw-random-20261215/comparison.csv": "0be6e6416c08138c91add69bb549227df07494a8aec7185bf1151c20dd9106d1",
+    "results/bdsw-random-20261215/metrics.json": "b7111e55bd7bee0d8fe3fd2dee92f7c972a23b10837c2d3ff6b64388fb9aa2f2",
+    "results/bdsw-random-20261215/protocol.md": "2daf07734ed2d1c8d01df832f92ce7fe5b0c9909dd9e100a4dbf95bcefc82008",
+    "results/bdsw-search-20261214/metrics.json": "b495f1206033c583fb119c19fd6faa467dcd100a3e81f7204edb9e0bbba021e8",
+    "scripts/bdsw_codewords.py": "fc88f8ae7de9f9113deb9defd3005d744d1aa6a6bbc9e17b8c075b8d51676c01",
+    "scripts/bdsw_five.py": "6e557c83573f5f502c8e167c244a70b0b6f0e4cc31723b5dc84dcc6024072630",
+    "scripts/bdsw_random.py": "fb4a32747fc94e6e4cd818cf94f45ec2573a121e5d4c07767924148ee12625bf",
+    "scripts/bdsw_search.py": "dcd0b10d7c720f27b8a05a8e7d042a4524bd2a1c616f9d40700e626c1489a3d8",
+    "tests/test_bdsw_random.py": "1a2351565b16236474277d57aca6d426845e4a308aee8d74efd20d65d61d9ba9"
+  },
+  "environment": {
+    "python": "3.11",
+    "packages": {
+      "numpy": "1.26.4"
+    }
+  },
+  "script_sha256": "fb4a32747fc94e6e4cd818cf94f45ec2573a121e5d4c07767924148ee12625bf"
+}

@@ -1,0 +1,45 @@
+{
+  "experiment": {
+    "id": "rearrangement-fast-spacing",
+    "direction": "rearrangement",
+    "script": "scripts/fast_spacing.py"
+  },
+  "status": "passed",
+  "result_kind": "diagnostic",
+  "status_scope": "execution",
+  "exit_code": 0,
+  "paper_reproduced": false,
+  "scope": "按 80% 独立装载计算 261 种同心目标间距的平均距离下界。",
+  "command": [
+    "python3.11",
+    "-B",
+    "scripts/fast_spacing.py",
+    "--output",
+    "replay/fast-spacing/metrics.json"
+  ],
+  "test_command": [
+    "python3.11",
+    "-B",
+    "-m",
+    "unittest",
+    "discover",
+    "-s",
+    "tests",
+    "-p",
+    "test_fast_spacing.py"
+  ],
+  "summary": "按原图 0.5112 和半末位容差，期望下界排除了间距从 1 到约 1.10277 的范围。",
+  "limitations": "仅限假设下的期望，不能排除个别初态。",
+  "sha256": {
+    "results/fast-spacing-20261215/comparison.csv": "7959a0bbd9b5c202cf3fa5ef14d687bfdbdf82af6e92ada773b8478d9fd6855f",
+    "results/fast-spacing-20261215/metrics.json": "dd28bceac5526ce3ee3b9fa76590830e1a1f93c4a6f8a92851140a6d8aaaae97",
+    "results/fast-spacing-20261215/protocol.md": "4a791773aa69a6d1cf26907a92e1f3e8432a1cb3b3b7cd7d58bfecf4e1233f8a",
+    "scripts/fast_spacing.py": "4d98e397c70d495dde7e68eec6d15a70a9b40fb14eb754a96d179aca8c600c81",
+    "tests/test_fast_spacing.py": "d6ceedad4f0c850a974a57281f6562bbf760865b67af45cd4db7d2339c47ab3c"
+  },
+  "environment": {
+    "python": "3.11",
+    "packages": {}
+  },
+  "script_sha256": "4d98e397c70d495dde7e68eec6d15a70a9b40fb14eb754a96d179aca8c600c81"
+}

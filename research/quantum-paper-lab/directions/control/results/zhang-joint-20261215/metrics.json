@@ -1,0 +1,696 @@
+{
+  "source": "https://arxiv.org/pdf/quant-ph/0207076v1",
+  "input_sha256": "574b16c18784cfd0ef5325ece025e61a0d9f993134275256213a13a99800f3df",
+  "tolerance": 0.00407654852225116,
+  "baseline": [
+    {
+      "series": "square",
+      "model": "Bob-0.972",
+      "passed": 1,
+      "total": 7,
+      "max_abs_delta": 0.009034548534714193
+    },
+    {
+      "series": "square",
+      "model": "Bob-0.990",
+      "passed": 7,
+      "total": 7,
+      "max_abs_delta": 0.00025345144675836817
+    },
+    {
+      "series": "square",
+      "model": "Victor-0.972",
+      "passed": 7,
+      "total": 7,
+      "max_abs_delta": 0.0009040404187564688
+    },
+    {
+      "series": "square",
+      "model": "Victor-0.990",
+      "passed": 2,
+      "total": 7,
+      "max_abs_delta": 0.008116000075987007
+    },
+    {
+      "series": "triangle",
+      "model": "Bob-0.972",
+      "passed": 1,
+      "total": 7,
+      "max_abs_delta": 0.02334353195200478
+    },
+    {
+      "series": "triangle",
+      "model": "Bob-0.990",
+      "passed": 1,
+      "total": 7,
+      "max_abs_delta": 0.011221555005880401
+    },
+    {
+      "series": "triangle",
+      "model": "Victor-0.972",
+      "passed": 1,
+      "total": 7,
+      "max_abs_delta": 0.011742807558992374
+    },
+    {
+      "series": "triangle",
+      "model": "Victor-0.990",
+      "passed": 7,
+      "total": 7,
+      "max_abs_delta": 0.0005625707346031961
+    },
+    {
+      "series": "circle",
+      "model": "offline",
+      "passed": 4,
+      "total": 6,
+      "max_abs_delta": 0.007848543943576813
+    }
+  ],
+  "continuous": [
+    {
+      "parameter": "xi",
+      "bob": true,
+      "fixed_xi": null,
+      "feasible": [],
+      "constraints": [
+        {
+          "series": "square",
+          "power_mw": 0.0,
+          "paper": 0.4918899331898992,
+          "allowed": [
+            [
+              0.0,
+              1.0
+            ]
+          ]
+        },
+        {
+          "series": "square",
+          "power_mw": 6.993900668022073,
+          "paper": 0.58836824821651,
+          "allowed": [
+            [
+              0.97254699156802,
+              1.0
+            ]
+          ]
+        },
+        {
+          "series": "square",
+          "power_mw": 12.00503436925162,
+          "paper": 0.6089140527686558,
+          "allowed": [
+            [
+              0.9756139304544833,
+              1.0
+            ]
+          ]
+        },
+        {
+          "series": "square",
+          "power_mw": 19.992254816535965,
+          "paper": 0.6434016532669007,
+          "allowed": [
+            [
+              0.9802925239700987,
+              1.0
+            ]
+          ]
+        },
+        {
+          "series": "square",
+          "power_mw": 30.012585923129052,
+          "paper": 0.65291359981882,
+          "allowed": [
+            [
+              0.9801615508624031,
+              0.9990513515941989
+            ]
+          ]
+        },
+        {
+          "series": "square",
+          "power_mw": 44.993707038435474,
+          "paper": 0.6622488959347752,
+          "allowed": [
+            [
+              0.9811737337078065,
+              0.998782535128149
+            ]
+          ]
+        },
+        {
+          "series": "square",
+          "power_mw": 60.0,
+          "paper": 0.6668418072698449,
+          "allowed": [
+            [
+              0.9817515043021903,
+              0.9987845735830356
+            ]
+          ]
+        },
+        {
+          "series": "triangle",
+          "power_mw": 0.0,
+          "paper": 0.4918899331898992,
+          "allowed": [
+            [
+              0.0,
+              1.0
+            ]
+          ]
+        },
+        {
+          "series": "triangle",
+          "power_mw": 6.993900668022073,
+          "paper": 0.6197984373230665,
+          "allowed": [
+            [
+              0.9945912195028536,
+              1.0
+            ]
+          ]
+        },
+        {
+          "series": "triangle",
+          "power_mw": 12.00503436925162,
+          "paper": 0.6422058657003736,
+          "allowed": [
+            [
+              0.996682695884093,
+              1.0
+            ]
+          ]
+        },
+        {
+          "series": "triangle",
+          "power_mw": 19.992254816535965,
+          "paper": 0.6663254444570264,
+          "allowed": [
+            [
+              0.9981756989492158,
+              1.0
+            ]
+          ]
+        },
+        {
+          "series": "triangle",
+          "power_mw": 30.012585923129052,
+          "paper": 0.6807700147208696,
+          "allowed": [
+            [
+              0.999832771583769,
+              1.0
+            ]
+          ]
+        },
+        {
+          "series": "triangle",
+          "power_mw": 44.993707038435474,
+          "paper": 0.6943585097950402,
+          "allowed": []
+        },
+        {
+          "series": "triangle",
+          "power_mw": 60.0,
+          "paper": 0.7009896953912353,
+          "allowed": []
+        }
+      ],
+      "method": "analytic inequality intersection; floating roots, tolerance 1e-12"
+    },
+    {
+      "parameter": "xi",
+      "bob": false,
+      "fixed_xi": null,
+      "feasible": [],
+      "constraints": [
+        {
+          "series": "square",
+          "power_mw": 0.0,
+          "paper": 0.4918899331898992,
+          "allowed": [
+            [
+              0.0,
+              1.0
+            ]
+          ]
+        },
+        {
+          "series": "square",
+          "power_mw": 6.993900668022073,
+          "paper": 0.58836824821651,
+          "allowed": [
+            [
+              0.9570940074818002,
+              0.991561771856984
+            ]
+          ]
+        },
+        {
+          "series": "square",
+          "power_mw": 12.00503436925162,
+          "paper": 0.6089140527686558,
+          "allowed": [
+            [
+              0.9600016349238375,
+              0.9874337745412967
+            ]
+          ]
+        },
+        {
+          "series": "square",
+          "power_mw": 19.992254816535965,
+          "paper": 0.6434016532669007,
+          "allowed": [
+            [
+              0.9644004642563163,
+              0.984461635038915
+            ]
+          ]
+        },
+        {
+          "series": "square",
+          "power_mw": 30.012585923129052,
+          "paper": 0.65291359981882,
+          "allowed": [
+            [
+              0.9640394571836085,
+              0.9826185508317569
+            ]
+          ]
+        },
+        {
+          "series": "square",
+          "power_mw": 44.993707038435474,
+          "paper": 0.6622488959347752,
+          "allowed": [
+            [
+              0.9645932932137886,
+              0.9819045309366015
+            ]
+          ]
+        },
+        {
+          "series": "square",
+          "power_mw": 60.0,
+          "paper": 0.6668418072698449,
+          "allowed": [
+            [
+              0.964484914618407,
+              0.9812184141842695
+            ]
+          ]
+        },
+        {
+          "series": "triangle",
+          "power_mw": 0.0,
+          "paper": 0.4918899331898992,
+          "allowed": [
+            [
+              0.0,
+              1.0
+            ]
+          ]
+        },
+        {
+          "series": "triangle",
+          "power_mw": 6.993900668022073,
+          "paper": 0.6197984373230665,
+          "allowed": [
+            [
+              0.9788718660966402,
+              1.0
+            ]
+          ]
+        },
+        {
+          "series": "triangle",
+          "power_mw": 12.00503436925162,
+          "paper": 0.6422058657003736,
+          "allowed": [
+            [
+              0.9808133306644963,
+              1.0
+            ]
+          ]
+        },
+        {
+          "series": "triangle",
+          "power_mw": 19.992254816535965,
+          "paper": 0.6663254444570264,
+          "allowed": [
+            [
+              0.982087779858288,
+              0.9991909580462642
+            ]
+          ]
+        },
+        {
+          "series": "triangle",
+          "power_mw": 30.012585923129052,
+          "paper": 0.6807700147208696,
+          "allowed": [
+            [
+              0.983467191347667,
+              0.9989351507898844
+            ]
+          ]
+        },
+        {
+          "series": "triangle",
+          "power_mw": 44.993707038435474,
+          "paper": 0.6943585097950402,
+          "allowed": [
+            [
+              0.9838963694426548,
+              0.9980398584128768
+            ]
+          ]
+        },
+        {
+          "series": "triangle",
+          "power_mw": 60.0,
+          "paper": 0.7009896953912353,
+          "allowed": [
+            [
+              0.9839935569769237,
+              0.9975560518739252
+            ]
+          ]
+        }
+      ],
+      "method": "analytic inequality intersection; floating roots, tolerance 1e-12"
+    },
+    {
+      "parameter": "alpha_v",
+      "bob": false,
+      "fixed_xi": 0.972,
+      "feasible": [],
+      "constraints": [
+        {
+          "series": "square",
+          "power_mw": 0.0,
+          "paper": 0.4918899331898992,
+          "allowed": [
+            [
+              0.0,
+              1.0
+            ]
+          ]
+        },
+        {
+          "series": "square",
+          "power_mw": 6.993900668022073,
+          "paper": 0.58836824821651,
+          "allowed": [
+            [
+              0.9158373965701102,
+              1.0
+            ]
+          ]
+        },
+        {
+          "series": "square",
+          "power_mw": 12.00503436925162,
+          "paper": 0.6089140527686558,
+          "allowed": [
+            [
+              0.931156334073359,
+              1.0
+            ]
+          ]
+        },
+        {
+          "series": "square",
+          "power_mw": 19.992254816535965,
+          "paper": 0.6434016532669007,
+          "allowed": [
+            [
+              0.9427917831555654,
+              1.0
+            ]
+          ]
+        },
+        {
+          "series": "square",
+          "power_mw": 30.012585923129052,
+          "paper": 0.65291359981882,
+          "allowed": [
+            [
+              0.95023989518305,
+              1.0
+            ]
+          ]
+        },
+        {
+          "series": "square",
+          "power_mw": 44.993707038435474,
+          "paper": 0.6622488959347752,
+          "allowed": [
+            [
+              0.9543388774218126,
+              1.0
+            ]
+          ]
+        },
+        {
+          "series": "square",
+          "power_mw": 60.0,
+          "paper": 0.6668418072698449,
+          "allowed": [
+            [
+              0.9586401321528624,
+              1.0
+            ]
+          ]
+        },
+        {
+          "series": "triangle",
+          "power_mw": 0.0,
+          "paper": 0.4918899331898992,
+          "allowed": [
+            [
+              0.0,
+              1.0
+            ]
+          ]
+        },
+        {
+          "series": "triangle",
+          "power_mw": 6.993900668022073,
+          "paper": 0.6197984373230665,
+          "allowed": [
+            [
+              0.8729394803599008,
+              0.9613451273155437
+            ]
+          ]
+        },
+        {
+          "series": "triangle",
+          "power_mw": 12.00503436925162,
+          "paper": 0.6422058657003736,
+          "allowed": [
+            [
+              0.8832628685481606,
+              0.954487727548053
+            ]
+          ]
+        },
+        {
+          "series": "triangle",
+          "power_mw": 19.992254816535965,
+          "paper": 0.6663254444570264,
+          "allowed": [
+            [
+              0.8932439698394987,
+              0.9506722491083227
+            ]
+          ]
+        },
+        {
+          "series": "triangle",
+          "power_mw": 30.012585923129052,
+          "paper": 0.6807700147208696,
+          "allowed": [
+            [
+              0.8972404234519362,
+              0.9469931358642805
+            ]
+          ]
+        },
+        {
+          "series": "triangle",
+          "power_mw": 44.993707038435474,
+          "paper": 0.6943585097950402,
+          "allowed": [
+            [
+              0.9049147227578932,
+              0.9476277861808586
+            ]
+          ]
+        },
+        {
+          "series": "triangle",
+          "power_mw": 60.0,
+          "paper": 0.7009896953912353,
+          "allowed": [
+            [
+              0.9113425045034316,
+              0.9495845894757783
+            ]
+          ]
+        }
+      ],
+      "method": "analytic inequality intersection; floating roots, tolerance 1e-12"
+    },
+    {
+      "parameter": "alpha_v",
+      "bob": false,
+      "fixed_xi": 0.99,
+      "feasible": [],
+      "constraints": [
+        {
+          "series": "square",
+          "power_mw": 0.0,
+          "paper": 0.4918899331898992,
+          "allowed": [
+            [
+              0.0,
+              1.0
+            ]
+          ]
+        },
+        {
+          "series": "square",
+          "power_mw": 6.993900668022073,
+          "paper": 0.58836824821651,
+          "allowed": [
+            [
+              0.9820059890675763,
+              1.0
+            ]
+          ]
+        },
+        {
+          "series": "square",
+          "power_mw": 12.00503436925162,
+          "paper": 0.6089140527686558,
+          "allowed": [
+            [
+              0.9978753353660812,
+              1.0
+            ]
+          ]
+        },
+        {
+          "series": "square",
+          "power_mw": 19.992254816535965,
+          "paper": 0.6434016532669007,
+          "allowed": []
+        },
+        {
+          "series": "square",
+          "power_mw": 30.012585923129052,
+          "paper": 0.65291359981882,
+          "allowed": []
+        },
+        {
+          "series": "square",
+          "power_mw": 44.993707038435474,
+          "paper": 0.6622488959347752,
+          "allowed": []
+        },
+        {
+          "series": "square",
+          "power_mw": 60.0,
+          "paper": 0.6668418072698449,
+          "allowed": []
+        },
+        {
+          "series": "triangle",
+          "power_mw": 0.0,
+          "paper": 0.4918899331898992,
+          "allowed": [
+            [
+              0.0,
+              1.0
+            ]
+          ]
+        },
+        {
+          "series": "triangle",
+          "power_mw": 6.993900668022073,
+          "paper": 0.6197984373230665,
+          "allowed": [
+            [
+              0.9358826439150247,
+              1.0
+            ]
+          ]
+        },
+        {
+          "series": "triangle",
+          "power_mw": 12.00503436925162,
+          "paper": 0.6422058657003736,
+          "allowed": [
+            [
+              0.9457039757979978,
+              1.0
+            ]
+          ]
+        },
+        {
+          "series": "triangle",
+          "power_mw": 19.992254816535965,
+          "paper": 0.6663254444570264,
+          "allowed": [
+            [
+              0.9544800783083378,
+              1.0
+            ]
+          ]
+        },
+        {
+          "series": "triangle",
+          "power_mw": 30.012585923129052,
+          "paper": 0.6807700147208696,
+          "allowed": [
+            [
+              0.9562883199626476,
+              1.0
+            ]
+          ]
+        },
+        {
+          "series": "triangle",
+          "power_mw": 44.993707038435474,
+          "paper": 0.6943585097950402,
+          "allowed": [
+            [
+              0.9607135416806191,
+              1.0
+            ]
+          ]
+        },
+        {
+          "series": "triangle",
+          "power_mw": 60.0,
+          "paper": 0.7009896953912353,
+          "allowed": [
+            [
+              0.9636690245215974,
+              1.0
+            ]
+          ]
+        }
+      ],
+      "method": "analytic inequality intersection; floating roots, tolerance 1e-12"
+    }
+  ],
+  "paper_reproduced": false,
+  "scope": "Fig19 only; fixed Fig10 input coordinates; unity normalized gains; independent one-parameter scans"
+}

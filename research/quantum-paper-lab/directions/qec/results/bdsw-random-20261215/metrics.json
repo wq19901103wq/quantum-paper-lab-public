@@ -1,0 +1,1482 @@
+{
+  "scope": "quant-ph/9604024v2 pp.57-61: five-pair purification, fixed exactly 6 BXOR, random topology search (local extension)",
+  "paper_reproduced": false,
+  "training_steps": 0,
+  "inputs": 16,
+  "model": "GF(2) Bell labels; Eq.(74) min distance one-pair error recovery; gate library of p.58; Z constant and excluded",
+  "seed": 20261215,
+  "budget": {
+    "greedy_trials": 20000,
+    "max_suffix": 4,
+    "probe_trials": 1000,
+    "probe_lengths": [
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16
+    ]
+  },
+  "gate_library": {
+    "kinds": [
+      "BXOR",
+      "Ry",
+      "XRx",
+      "Z"
+    ],
+    "composite": "each sampled gate counts 1 (XRx=1)",
+    "split": "+1 per XRx (sigma_x and B_x)"
+  },
+  "symmetry_counts": {
+    "group": "S5 pair relabelings (symplectic)",
+    "topologies_tested": 20000,
+    "distinct_orbits": 19630,
+    "repeats": 370
+  },
+  "readout_enumeration": {
+    "per_pair_choices": 3,
+    "choices": [
+      "phase row",
+      "amplitude row",
+      "phase^amplitude"
+    ],
+    "realization": "appended Ry, nothing, appended XRx",
+    "hits_by_suffix_length": {
+      "3": 8,
+      "4": 1
+    }
+  },
+  "greedy": {
+    "hits": [
+      {
+        "trial": 316,
+        "operations": 9,
+        "split": 11,
+        "bxor": 6,
+        "suffix": 3,
+        "eq75": true,
+        "topology": [
+          [
+            "BXOR",
+            3,
+            2
+          ],
+          [
+            "BXOR",
+            2,
+            5
+          ],
+          [
+            "BXOR",
+            4,
+            3
+          ],
+          [
+            "BXOR",
+            5,
+            4
+          ],
+          [
+            "BXOR",
+            2,
+            1
+          ],
+          [
+            "BXOR",
+            1,
+            3
+          ]
+        ],
+        "combo": [
+          2,
+          2,
+          1,
+          0
+        ],
+        "gates": [
+          [
+            "BXOR",
+            3,
+            2
+          ],
+          [
+            "BXOR",
+            2,
+            5
+          ],
+          [
+            "BXOR",
+            4,
+            3
+          ],
+          [
+            "BXOR",
+            5,
+            4
+          ],
+          [
+            "BXOR",
+            2,
+            1
+          ],
+          [
+            "BXOR",
+            1,
+            3
+          ],
+          [
+            "XRx",
+            2
+          ],
+          [
+            "XRx",
+            3
+          ],
+          [
+            "Ry",
+            5
+          ]
+        ]
+      },
+      {
+        "trial": 1575,
+        "operations": 9,
+        "split": 11,
+        "bxor": 6,
+        "suffix": 3,
+        "eq75": true,
+        "topology": [
+          [
+            "BXOR",
+            3,
+            1
+          ],
+          [
+            "BXOR",
+            2,
+            5
+          ],
+          [
+            "BXOR",
+            1,
+            2
+          ],
+          [
+            "BXOR",
+            4,
+            3
+          ],
+          [
+            "BXOR",
+            3,
+            5
+          ],
+          [
+            "BXOR",
+            4,
+            1
+          ]
+        ],
+        "combo": [
+          2,
+          2,
+          0,
+          1
+        ],
+        "gates": [
+          [
+            "BXOR",
+            3,
+            1
+          ],
+          [
+            "BXOR",
+            2,
+            5
+          ],
+          [
+            "BXOR",
+            1,
+            2
+          ],
+          [
+            "BXOR",
+            4,
+            3
+          ],
+          [
+            "BXOR",
+            3,
+            5
+          ],
+          [
+            "BXOR",
+            4,
+            1
+          ],
+          [
+            "XRx",
+            2
+          ],
+          [
+            "XRx",
+            3
+          ],
+          [
+            "Ry",
+            4
+          ]
+        ]
+      },
+      {
+        "trial": 3171,
+        "operations": 9,
+        "split": 11,
+        "bxor": 6,
+        "suffix": 3,
+        "eq75": true,
+        "topology": [
+          [
+            "BXOR",
+            1,
+            4
+          ],
+          [
+            "BXOR",
+            3,
+            2
+          ],
+          [
+            "BXOR",
+            4,
+            5
+          ],
+          [
+            "BXOR",
+            2,
+            1
+          ],
+          [
+            "BXOR",
+            3,
+            4
+          ],
+          [
+            "BXOR",
+            1,
+            5
+          ]
+        ],
+        "combo": [
+          2,
+          0,
+          2,
+          1
+        ],
+        "gates": [
+          [
+            "BXOR",
+            1,
+            4
+          ],
+          [
+            "BXOR",
+            3,
+            2
+          ],
+          [
+            "BXOR",
+            4,
+            5
+          ],
+          [
+            "BXOR",
+            2,
+            1
+          ],
+          [
+            "BXOR",
+            3,
+            4
+          ],
+          [
+            "BXOR",
+            1,
+            5
+          ],
+          [
+            "XRx",
+            2
+          ],
+          [
+            "Ry",
+            3
+          ],
+          [
+            "XRx",
+            4
+          ]
+        ]
+      },
+      {
+        "trial": 4418,
+        "operations": 9,
+        "split": 11,
+        "bxor": 6,
+        "suffix": 3,
+        "eq75": true,
+        "topology": [
+          [
+            "BXOR",
+            5,
+            3
+          ],
+          [
+            "BXOR",
+            1,
+            5
+          ],
+          [
+            "BXOR",
+            4,
+            2
+          ],
+          [
+            "BXOR",
+            5,
+            4
+          ],
+          [
+            "BXOR",
+            3,
+            1
+          ],
+          [
+            "BXOR",
+            3,
+            2
+          ]
+        ],
+        "combo": [
+          1,
+          2,
+          2,
+          0
+        ],
+        "gates": [
+          [
+            "BXOR",
+            5,
+            3
+          ],
+          [
+            "BXOR",
+            1,
+            5
+          ],
+          [
+            "BXOR",
+            4,
+            2
+          ],
+          [
+            "BXOR",
+            5,
+            4
+          ],
+          [
+            "BXOR",
+            3,
+            1
+          ],
+          [
+            "BXOR",
+            3,
+            2
+          ],
+          [
+            "XRx",
+            3
+          ],
+          [
+            "XRx",
+            4
+          ],
+          [
+            "Ry",
+            5
+          ]
+        ]
+      },
+      {
+        "trial": 8587,
+        "operations": 9,
+        "split": 11,
+        "bxor": 6,
+        "suffix": 3,
+        "eq75": true,
+        "topology": [
+          [
+            "BXOR",
+            3,
+            5
+          ],
+          [
+            "BXOR",
+            2,
+            3
+          ],
+          [
+            "BXOR",
+            2,
+            4
+          ],
+          [
+            "BXOR",
+            4,
+            1
+          ],
+          [
+            "BXOR",
+            1,
+            3
+          ],
+          [
+            "BXOR",
+            5,
+            4
+          ]
+        ],
+        "combo": [
+          0,
+          2,
+          1,
+          2
+        ],
+        "gates": [
+          [
+            "BXOR",
+            3,
+            5
+          ],
+          [
+            "BXOR",
+            2,
+            3
+          ],
+          [
+            "BXOR",
+            2,
+            4
+          ],
+          [
+            "BXOR",
+            4,
+            1
+          ],
+          [
+            "BXOR",
+            1,
+            3
+          ],
+          [
+            "BXOR",
+            5,
+            4
+          ],
+          [
+            "Ry",
+            2
+          ],
+          [
+            "XRx",
+            3
+          ],
+          [
+            "XRx",
+            5
+          ]
+        ]
+      },
+      {
+        "trial": 9571,
+        "operations": 9,
+        "split": 12,
+        "bxor": 6,
+        "suffix": 3,
+        "eq75": true,
+        "topology": [
+          [
+            "BXOR",
+            1,
+            5
+          ],
+          [
+            "BXOR",
+            5,
+            4
+          ],
+          [
+            "BXOR",
+            5,
+            3
+          ],
+          [
+            "BXOR",
+            4,
+            2
+          ],
+          [
+            "BXOR",
+            2,
+            1
+          ],
+          [
+            "BXOR",
+            1,
+            3
+          ]
+        ],
+        "combo": [
+          2,
+          1,
+          2,
+          2
+        ],
+        "gates": [
+          [
+            "BXOR",
+            1,
+            5
+          ],
+          [
+            "BXOR",
+            5,
+            4
+          ],
+          [
+            "BXOR",
+            5,
+            3
+          ],
+          [
+            "BXOR",
+            4,
+            2
+          ],
+          [
+            "BXOR",
+            2,
+            1
+          ],
+          [
+            "BXOR",
+            1,
+            3
+          ],
+          [
+            "XRx",
+            2
+          ],
+          [
+            "XRx",
+            4
+          ],
+          [
+            "XRx",
+            5
+          ]
+        ]
+      },
+      {
+        "trial": 18580,
+        "operations": 9,
+        "split": 11,
+        "bxor": 6,
+        "suffix": 3,
+        "eq75": true,
+        "topology": [
+          [
+            "BXOR",
+            5,
+            3
+          ],
+          [
+            "BXOR",
+            2,
+            1
+          ],
+          [
+            "BXOR",
+            1,
+            5
+          ],
+          [
+            "BXOR",
+            4,
+            1
+          ],
+          [
+            "BXOR",
+            4,
+            2
+          ],
+          [
+            "BXOR",
+            2,
+            3
+          ]
+        ],
+        "combo": [
+          2,
+          1,
+          0,
+          2
+        ],
+        "gates": [
+          [
+            "BXOR",
+            5,
+            3
+          ],
+          [
+            "BXOR",
+            2,
+            1
+          ],
+          [
+            "BXOR",
+            1,
+            5
+          ],
+          [
+            "BXOR",
+            4,
+            1
+          ],
+          [
+            "BXOR",
+            4,
+            2
+          ],
+          [
+            "BXOR",
+            2,
+            3
+          ],
+          [
+            "XRx",
+            2
+          ],
+          [
+            "Ry",
+            4
+          ],
+          [
+            "XRx",
+            5
+          ]
+        ]
+      },
+      {
+        "trial": 19725,
+        "operations": 9,
+        "split": 11,
+        "bxor": 6,
+        "suffix": 3,
+        "eq75": true,
+        "topology": [
+          [
+            "BXOR",
+            3,
+            5
+          ],
+          [
+            "BXOR",
+            2,
+            4
+          ],
+          [
+            "BXOR",
+            2,
+            3
+          ],
+          [
+            "BXOR",
+            5,
+            4
+          ],
+          [
+            "BXOR",
+            1,
+            5
+          ],
+          [
+            "BXOR",
+            3,
+            1
+          ]
+        ],
+        "combo": [
+          0,
+          2,
+          1,
+          2
+        ],
+        "gates": [
+          [
+            "BXOR",
+            3,
+            5
+          ],
+          [
+            "BXOR",
+            2,
+            4
+          ],
+          [
+            "BXOR",
+            2,
+            3
+          ],
+          [
+            "BXOR",
+            5,
+            4
+          ],
+          [
+            "BXOR",
+            1,
+            5
+          ],
+          [
+            "BXOR",
+            3,
+            1
+          ],
+          [
+            "Ry",
+            2
+          ],
+          [
+            "XRx",
+            3
+          ],
+          [
+            "XRx",
+            5
+          ]
+        ]
+      },
+      {
+        "trial": 474,
+        "operations": 10,
+        "split": 14,
+        "bxor": 6,
+        "suffix": 4,
+        "eq75": true,
+        "topology": [
+          [
+            "BXOR",
+            4,
+            5
+          ],
+          [
+            "BXOR",
+            5,
+            2
+          ],
+          [
+            "BXOR",
+            2,
+            1
+          ],
+          [
+            "BXOR",
+            5,
+            3
+          ],
+          [
+            "BXOR",
+            1,
+            4
+          ],
+          [
+            "BXOR",
+            3,
+            1
+          ]
+        ],
+        "combo": [
+          2,
+          2,
+          2,
+          2
+        ],
+        "gates": [
+          [
+            "BXOR",
+            4,
+            5
+          ],
+          [
+            "BXOR",
+            5,
+            2
+          ],
+          [
+            "BXOR",
+            2,
+            1
+          ],
+          [
+            "BXOR",
+            5,
+            3
+          ],
+          [
+            "BXOR",
+            1,
+            4
+          ],
+          [
+            "BXOR",
+            3,
+            1
+          ],
+          [
+            "XRx",
+            2
+          ],
+          [
+            "XRx",
+            3
+          ],
+          [
+            "XRx",
+            4
+          ],
+          [
+            "XRx",
+            5
+          ]
+        ]
+      }
+    ],
+    "hit_count": 9,
+    "best": {
+      "trial": 316,
+      "operations": 9,
+      "split": 11,
+      "bxor": 6,
+      "suffix": 3,
+      "eq75": true,
+      "topology": [
+        [
+          "BXOR",
+          3,
+          2
+        ],
+        [
+          "BXOR",
+          2,
+          5
+        ],
+        [
+          "BXOR",
+          4,
+          3
+        ],
+        [
+          "BXOR",
+          5,
+          4
+        ],
+        [
+          "BXOR",
+          2,
+          1
+        ],
+        [
+          "BXOR",
+          1,
+          3
+        ]
+      ],
+      "combo": [
+        2,
+        2,
+        1,
+        0
+      ],
+      "gates": [
+        [
+          "BXOR",
+          3,
+          2
+        ],
+        [
+          "BXOR",
+          2,
+          5
+        ],
+        [
+          "BXOR",
+          4,
+          3
+        ],
+        [
+          "BXOR",
+          5,
+          4
+        ],
+        [
+          "BXOR",
+          2,
+          1
+        ],
+        [
+          "BXOR",
+          1,
+          3
+        ],
+        [
+          "XRx",
+          2
+        ],
+        [
+          "XRx",
+          3
+        ],
+        [
+          "Ry",
+          5
+        ]
+      ]
+    },
+    "matched_paper_claim": false,
+    "split_matches_counts": true,
+    "best_vs_exact": {
+      "same_canonical_under_s5": false,
+      "best_canonical": [
+        [
+          "BXOR",
+          1,
+          2
+        ],
+        [
+          "BXOR",
+          2,
+          3
+        ],
+        [
+          "BXOR",
+          4,
+          1
+        ],
+        [
+          "BXOR",
+          3,
+          4
+        ],
+        [
+          "BXOR",
+          2,
+          5
+        ],
+        [
+          "BXOR",
+          5,
+          1
+        ],
+        [
+          "XRx",
+          2
+        ],
+        [
+          "XRx",
+          1
+        ],
+        [
+          "Ry",
+          3
+        ]
+      ],
+      "exact_canonical": [
+        [
+          "BXOR",
+          1,
+          2
+        ],
+        [
+          "BXOR",
+          3,
+          4
+        ],
+        [
+          "BXOR",
+          4,
+          1
+        ],
+        [
+          "BXOR",
+          2,
+          3
+        ],
+        [
+          "BXOR",
+          1,
+          5
+        ],
+        [
+          "BXOR",
+          2,
+          1
+        ],
+        [
+          "Ry",
+          2
+        ],
+        [
+          "XRx",
+          4
+        ],
+        [
+          "XRx",
+          3
+        ]
+      ]
+    }
+  },
+  "probe": [
+    {
+      "operations": 9,
+      "bxor": 6,
+      "trials": 1000,
+      "hits": 0,
+      "hit_rate": 0.0,
+      "examples": []
+    },
+    {
+      "operations": 10,
+      "bxor": 6,
+      "trials": 1000,
+      "hits": 0,
+      "hit_rate": 0.0,
+      "examples": []
+    },
+    {
+      "operations": 11,
+      "bxor": 6,
+      "trials": 1000,
+      "hits": 0,
+      "hit_rate": 0.0,
+      "examples": []
+    },
+    {
+      "operations": 12,
+      "bxor": 6,
+      "trials": 1000,
+      "hits": 0,
+      "hit_rate": 0.0,
+      "examples": []
+    },
+    {
+      "operations": 13,
+      "bxor": 6,
+      "trials": 1000,
+      "hits": 0,
+      "hit_rate": 0.0,
+      "examples": []
+    },
+    {
+      "operations": 14,
+      "bxor": 6,
+      "trials": 1000,
+      "hits": 0,
+      "hit_rate": 0.0,
+      "examples": []
+    },
+    {
+      "operations": 15,
+      "bxor": 6,
+      "trials": 1000,
+      "hits": 0,
+      "hit_rate": 0.0,
+      "examples": []
+    },
+    {
+      "operations": 16,
+      "bxor": 6,
+      "trials": 1000,
+      "hits": 0,
+      "hit_rate": 0.0,
+      "examples": []
+    }
+  ],
+  "reference": {
+    "paper_claim": {
+      "operations": 11,
+      "bxor": 6,
+      "source": "quant-ph/9604024v2 p.61"
+    },
+    "unconstrained_random_shortest": {
+      "operations": 31,
+      "bxor": 8,
+      "trial": 2901,
+      "source": "results/bdsw-search-20261214/metrics.json"
+    },
+    "exact_shortest": {
+      "operations": 9,
+      "bxor": 6,
+      "split": 11,
+      "gates": [
+        [
+          "BXOR",
+          1,
+          4
+        ],
+        [
+          "BXOR",
+          2,
+          3
+        ],
+        [
+          "BXOR",
+          3,
+          1
+        ],
+        [
+          "BXOR",
+          4,
+          2
+        ],
+        [
+          "BXOR",
+          1,
+          5
+        ],
+        [
+          "BXOR",
+          4,
+          1
+        ],
+        [
+          "Ry",
+          4
+        ],
+        [
+          "XRx",
+          3
+        ],
+        [
+          "XRx",
+          2
+        ]
+      ],
+      "source": "results/bdsw-search-20261214/metrics.json"
+    },
+    "figure18": {
+      "layers": 12,
+      "elementary_gates": 14,
+      "bxor": 7
+    }
+  },
+  "replay": {
+    "random_best": [
+      {
+        "i": 1,
+        "implementation": "random_best",
+        "initial": "0000000000",
+        "final": "0000000000",
+        "measurement": "0000",
+        "required_xor": "00",
+        "syndrome_unique": true
+      },
+      {
+        "i": 2,
+        "implementation": "random_best",
+        "initial": "0100000000",
+        "final": "0100010000",
+        "measurement": "0100",
+        "required_xor": "01",
+        "syndrome_unique": true
+      },
+      {
+        "i": 3,
+        "implementation": "random_best",
+        "initial": "1000000000",
+        "final": "1011000000",
+        "measurement": "1000",
+        "required_xor": "10",
+        "syndrome_unique": true
+      },
+      {
+        "i": 4,
+        "implementation": "random_best",
+        "initial": "1100000000",
+        "final": "1111010000",
+        "measurement": "1100",
+        "required_xor": "11",
+        "syndrome_unique": true
+      },
+      {
+        "i": 5,
+        "implementation": "random_best",
+        "initial": "0001000000",
+        "final": "0101010110",
+        "measurement": "1110",
+        "required_xor": "01",
+        "syndrome_unique": true
+      },
+      {
+        "i": 6,
+        "implementation": "random_best",
+        "initial": "0010000000",
+        "final": "1011111001",
+        "measurement": "1101",
+        "required_xor": "10",
+        "syndrome_unique": true
+      },
+      {
+        "i": 7,
+        "implementation": "random_best",
+        "initial": "0011000000",
+        "final": "1110101111",
+        "measurement": "0011",
+        "required_xor": "11",
+        "syndrome_unique": true
+      },
+      {
+        "i": 8,
+        "implementation": "random_best",
+        "initial": "0000010000",
+        "final": "0101000110",
+        "measurement": "1010",
+        "required_xor": "01",
+        "syndrome_unique": true
+      },
+      {
+        "i": 9,
+        "implementation": "random_best",
+        "initial": "0000100000",
+        "final": "1000111001",
+        "measurement": "0101",
+        "required_xor": "10",
+        "syndrome_unique": true
+      },
+      {
+        "i": 10,
+        "implementation": "random_best",
+        "initial": "0000110000",
+        "final": "1101111111",
+        "measurement": "1111",
+        "required_xor": "11",
+        "syndrome_unique": true
+      },
+      {
+        "i": 11,
+        "implementation": "random_best",
+        "initial": "0000000100",
+        "final": "0000010100",
+        "measurement": "0110",
+        "required_xor": "00",
+        "syndrome_unique": true
+      },
+      {
+        "i": 12,
+        "implementation": "random_best",
+        "initial": "0000001000",
+        "final": "0000001001",
+        "measurement": "0001",
+        "required_xor": "00",
+        "syndrome_unique": true
+      },
+      {
+        "i": 13,
+        "implementation": "random_best",
+        "initial": "0000001100",
+        "final": "0000011101",
+        "measurement": "0111",
+        "required_xor": "00",
+        "syndrome_unique": true
+      },
+      {
+        "i": 14,
+        "implementation": "random_best",
+        "initial": "0000000001",
+        "final": "0000000110",
+        "measurement": "0010",
+        "required_xor": "00",
+        "syndrome_unique": true
+      },
+      {
+        "i": 15,
+        "implementation": "random_best",
+        "initial": "0000000010",
+        "final": "0011000001",
+        "measurement": "1001",
+        "required_xor": "00",
+        "syndrome_unique": true
+      },
+      {
+        "i": 16,
+        "implementation": "random_best",
+        "initial": "0000000011",
+        "final": "0011000111",
+        "measurement": "1011",
+        "required_xor": "00",
+        "syndrome_unique": true
+      }
+    ],
+    "exact_reference": [
+      {
+        "i": 1,
+        "implementation": "exact_reference",
+        "initial": "0000000000",
+        "final": "0000000000",
+        "measurement": "0000",
+        "required_xor": "00",
+        "syndrome_unique": true
+      },
+      {
+        "i": 2,
+        "implementation": "exact_reference",
+        "initial": "0100000000",
+        "final": "0001001001",
+        "measurement": "1001",
+        "required_xor": "00",
+        "syndrome_unique": true
+      },
+      {
+        "i": 3,
+        "implementation": "exact_reference",
+        "initial": "1000000000",
+        "final": "1000110100",
+        "measurement": "0110",
+        "required_xor": "10",
+        "syndrome_unique": true
+      },
+      {
+        "i": 4,
+        "implementation": "exact_reference",
+        "initial": "1100000000",
+        "final": "1001111101",
+        "measurement": "1111",
+        "required_xor": "10",
+        "syndrome_unique": true
+      },
+      {
+        "i": 5,
+        "implementation": "exact_reference",
+        "initial": "0001000000",
+        "final": "0101010001",
+        "measurement": "1101",
+        "required_xor": "01",
+        "syndrome_unique": true
+      },
+      {
+        "i": 6,
+        "implementation": "exact_reference",
+        "initial": "0010000000",
+        "final": "0011000100",
+        "measurement": "1010",
+        "required_xor": "00",
+        "syndrome_unique": true
+      },
+      {
+        "i": 7,
+        "implementation": "exact_reference",
+        "initial": "0011000000",
+        "final": "0110010101",
+        "measurement": "0111",
+        "required_xor": "01",
+        "syndrome_unique": true
+      },
+      {
+        "i": 8,
+        "implementation": "exact_reference",
+        "initial": "0000010000",
+        "final": "0100010001",
+        "measurement": "0101",
+        "required_xor": "01",
+        "syndrome_unique": true
+      },
+      {
+        "i": 9,
+        "implementation": "exact_reference",
+        "initial": "0000100000",
+        "final": "0011110100",
+        "measurement": "1110",
+        "required_xor": "00",
+        "syndrome_unique": true
+      },
+      {
+        "i": 10,
+        "implementation": "exact_reference",
+        "initial": "0000110000",
+        "final": "0111100101",
+        "measurement": "1011",
+        "required_xor": "01",
+        "syndrome_unique": true
+      },
+      {
+        "i": 11,
+        "implementation": "exact_reference",
+        "initial": "0000000100",
+        "final": "0101001000",
+        "measurement": "1000",
+        "required_xor": "01",
+        "syndrome_unique": true
+      },
+      {
+        "i": 12,
+        "implementation": "exact_reference",
+        "initial": "0000001000",
+        "final": "1000110000",
+        "measurement": "0100",
+        "required_xor": "10",
+        "syndrome_unique": true
+      },
+      {
+        "i": 13,
+        "implementation": "exact_reference",
+        "initial": "0000001100",
+        "final": "1101111000",
+        "measurement": "1100",
+        "required_xor": "11",
+        "syndrome_unique": true
+      },
+      {
+        "i": 14,
+        "implementation": "exact_reference",
+        "initial": "0000000001",
+        "final": "0000000001",
+        "measurement": "0001",
+        "required_xor": "00",
+        "syndrome_unique": true
+      },
+      {
+        "i": 15,
+        "implementation": "exact_reference",
+        "initial": "0000000010",
+        "final": "1000000110",
+        "measurement": "0010",
+        "required_xor": "10",
+        "syndrome_unique": true
+      },
+      {
+        "i": 16,
+        "implementation": "exact_reference",
+        "initial": "0000000011",
+        "final": "1000000111",
+        "measurement": "0011",
+        "required_xor": "10",
+        "syndrome_unique": true
+      }
+    ]
+  }
+}

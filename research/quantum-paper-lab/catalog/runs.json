@@ -3454,6 +3454,86 @@
       "metrics_path": "directions/imaging-readout/results/detection-replay-20261215/metrics.json",
       "run_path": "directions/imaging-readout/results/detection-replay-20261215/run.json",
       "paper_reproduced": false
+    },
+    {
+      "id": "control-peters-kernels",
+      "direction": "control",
+      "title": "Peters 等新版图 4c",
+      "summary": "新版图 4c 的 12 条摩擦曲线全部达标，764 个点和 48 项汇总值的最大绝对差均为 0。",
+      "limitations": "仅覆盖指定种子和冻结权重。仿射策略从头训练仍有 3 个时点超差。",
+      "metrics_path": "directions/control/results/peters-kernels-20261215/metrics.json",
+      "run_path": "directions/control/results/peters-kernels-20261215/run.json",
+      "paper_reproduced": false
+    },
+    {
+      "id": "qec-bdsw-random",
+      "direction": "qec",
+      "title": "Bennett 等五对纠错协议",
+      "summary": "20,000 次搜索得到 9 个可行电路。最佳电路含 6 个 BXOR，表 1 恢复 16/16。论文报 11 步，按复合门计为 9 步，拆开为 11 步。",
+      "limitations": "原文的计数方式和随机搜索过程未确认。",
+      "metrics_path": "directions/qec/results/bdsw-random-20261215/metrics.json",
+      "run_path": "directions/qec/results/bdsw-random-20261215/run.json",
+      "paper_reproduced": false
+    },
+    {
+      "id": "rearrangement-fast-spacing",
+      "direction": "rearrangement",
+      "title": "FAST 图 3 的目标间距",
+      "summary": "按原图 0.5112 和半末位容差，期望下界排除了间距从 1 到约 1.10277 的范围。",
+      "limitations": "仅限假设下的期望，不能排除个别初态。",
+      "metrics_path": "directions/rearrangement/results/fast-spacing-20261215/metrics.json",
+      "run_path": "directions/rearrangement/results/fast-spacing-20261215/run.json",
+      "paper_reproduced": false
+    },
+    {
+      "id": "rearrangement-fast-matching",
+      "direction": "rearrangement",
+      "title": "FAST 图 3 的全尺寸分配",
+      "summary": "80% 时平均与最大搬运距离的均值为 0.47838 和 1.75589，图例为 0.5112 和 1.8242。三档均未同时吻合。",
+      "limitations": "装载率、目标间距和总平方距离代价是假设。尚未复现 GNN 训练。",
+      "metrics_path": "directions/rearrangement/results/fast-matching-20261215/metrics.json",
+      "run_path": "directions/rearrangement/results/fast-matching-20261215/run.json",
+      "paper_reproduced": false
+    },
+    {
+      "id": "control-zhang-joint",
+      "direction": "control",
+      "title": "Zhang 等图 19 的传态保真度",
+      "summary": "四组单参数约束都无共同解。Victor 下方块允许的可见度上限 0.981218，三角下限 0.983994。",
+      "limitations": "固定输入坐标和归一化增益，未排除多参数变化。",
+      "metrics_path": "directions/control/results/zhang-joint-20261215/metrics.json",
+      "run_path": "directions/control/results/zhang-joint-20261215/run.json",
+      "paper_reproduced": false
+    },
+    {
+      "id": "qec-zen-channels",
+      "direction": "qec",
+      "title": "Zen 等图 9b 的门噪声",
+      "summary": "原模型的 flag 电路通过 13/20，稳定子测量通过 20/20，低噪声倍率 4.3023，原图约 5。",
+      "limitations": "没有一组同时满足点、斜率和倍率要求。",
+      "metrics_path": "directions/qec/results/zen-channels-20261215/metrics.json",
+      "run_path": "directions/qec/results/zen-channels-20261215/run.json",
+      "paper_reproduced": false
+    },
+    {
+      "id": "control-w-dual",
+      "direction": "control",
+      "title": "Lougovski 等图 12 的可分态",
+      "summary": "9 点的可行上界全部收紧，R=0.1 时降低 0.002218。",
+      "limitations": "九个最小值的上下界仍未全部落入各自的 ±0.02 容差带。",
+      "metrics_path": "directions/control/results/w-dual-20261215/metrics.json",
+      "run_path": "directions/control/results/w-dual-20261215/run.json",
+      "paper_reproduced": false
+    },
+    {
+      "id": "qec-mek-truncation",
+      "direction": "qec",
+      "title": "Meier 等表 I 的蒸馏成本",
+      "summary": "270 种方案至多通过 7/10 行。AAAA 成本离 696.6 最近仍差 0.0516，容差 0.05。",
+      "limitations": "两种截断方式均未解释整张表。",
+      "metrics_path": "directions/qec/results/mek-truncation-20261215/metrics.json",
+      "run_path": "directions/qec/results/mek-truncation-20261215/run.json",
+      "paper_reproduced": false
     }
   ]
 }

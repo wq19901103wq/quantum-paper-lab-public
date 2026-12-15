@@ -543,6 +543,16 @@ NARMA 目标用原信号递推，只对注入的量子态另作缩放。按式 (
 - [Lougovski 图 12](../directions/control/W_DIRECTION_COMPARISON.md)。同一方向上的对角项和相干项要一起约束。初始构造中单激发概率太低，加真空只会继续降低它。更换起点后逐态还原 16 个振幅检查概率，得到九个可行上界。下界和可达值之间的差距仍须保留。
 - [Cirac 图 3](../directions/control/CIRAC_CHANNEL_COMPARISON.md)。从单激发概率与等权投影还原接收振幅实部，把接收端约化态与无跳跃投影分开算。假设丢失后接收原子都在基态时，任意相同输入分布也不够。换用其他自发辐射分支前必须确定其物理去向。
 
+### 从局部偏差追到整张图
+
+- [Peters 的摩擦曲线](../directions/control/PETERS_KERNELS_COMPARISON.md)。从作者入口追到共同的 FrozenActor。换 Python 和 Torch 版本仍有三例穿越对数不同，大网络的第二层按 16 行分块便恢复了三个回合。固定分块重跑 40 组，原有 83 个不同数组全部吻合。只改计算顺序适用于权重、输入和仿真环境相同的对照。仿射策略的从头训练没有这项前提。
+- [五对纠错](../directions/qec/BDSW_RANDOM_COMPARISON.md)。每个随机拓扑穷举 81 种读出，再用复振幅独立回放全部单错。初版把“不超过 11 步”写成步数相同，和事先约定不符。已改为精确相等，分开报告复合 9 步、拆分 11 步。表 1 恢复 16/16，反序约定 10/16。固定保留第一对时不能只按五对任意置换去掉候选，重标记仅用于统计。
+- [FAST 间距](../directions/rearrangement/FAST_SPACING_COMPARISON.md)和[实际分配](../directions/rearrangement/FAST_MATCHING_COMPARISON.md)。图 3b 的图例与图注颜色不一致，按名称和数值配对。期望下界没有排除满宽间距，但三档各 1,024 例的实际均值仍偏离图示值。复跑时临时动态库与 Python 架构不同，已在 macOS 上按运行中的 Python 选择编译目标，两份副本重算结果一致。
+- [Zhang 的保真度](../directions/control/ZHANG_JOINT_COMPARISON.md)。将分母分别写成关于逆读出效率的一次式和关于探测效率平方根的二次式，保留每个点的完整区间。方块和三角各自通过的设置不同。真空测试曾多乘 1/2，已按归一化定义改正。
+- [Zen 的门噪声](../directions/qec/ZEN_CHANNELS_COMPARISON.md)。先追踪单个故障的测量与逻辑结果。准备和末端 H 故障在当前指标下无影响。把两比特通道改为两条腿独立会改变总故障概率，仍不能解释原图。
+- [Lougovski 的完全可分态](../directions/control/W_DUAL_COMPARISON.md)。线性解出混合权重，另在纯态等值面上移动。逐项重建振幅能检查可行性。九个上界都收紧了，仍不能证明最小值在容差带内。
+- [MEK 蒸馏成本](../directions/qec/MEK_TRUNCATION_COMPARISON.md)。先算每种组合误差的最低非零阶。低于该阶的截断会给出零，无法在对数图中比较。分别对整条协议和每轮做截断，同一设置用完十行。270 种方案的最佳结果仍为 7/10。
+
 ### 怎样判断材料够不够
 
 1. **先定判据。** 记录图表版本、原模型、基线、主指标、样本或训练预算、停止和选取规则。写清原值来自表、数组还是读图，约定误差。候选文件先比轴、单位、样本数和有效范围，再看结果。

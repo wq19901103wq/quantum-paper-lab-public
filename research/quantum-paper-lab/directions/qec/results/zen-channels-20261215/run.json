@@ -1,0 +1,49 @@
+{
+  "experiment": {
+    "id": "qec-zen-channels",
+    "direction": "qec",
+    "script": "scripts/zen_channels.py"
+  },
+  "status": "passed",
+  "result_kind": "diagnostic",
+  "status_scope": "execution",
+  "exit_code": 0,
+  "paper_reproduced": false,
+  "scope": "保持原电路和解码表，按 32 种噪声位置与通道约定逐项传播。",
+  "command": [
+    "python3.11",
+    "-B",
+    "scripts/zen_channels.py",
+    "--output",
+    "replay/zen-channels/metrics.json"
+  ],
+  "test_command": [
+    "python3.11",
+    "-B",
+    "-m",
+    "unittest",
+    "discover",
+    "-s",
+    "tests",
+    "-p",
+    "test_zen_channels.py"
+  ],
+  "summary": "原模型的 flag 电路通过 13/20，稳定子测量通过 20/20，低噪声倍率 4.3023，原图约 5。",
+  "limitations": "没有一组同时满足点、斜率和倍率要求。",
+  "sha256": {
+    "references/zen-fig9.json": "5ef5db814cdfa6e0353d73afe1614f402215a995cff0ee889cfab07636387d11",
+    "references/zen-table1.json": "07361cf6ccf159132617f935af13ab938db1875a7c5b11bd0788723132586407",
+    "results/zen-channels-20261215/comparison.csv": "30d2505cc3ab280b7db0587a5efdaafc1705a16199ffbdf6172daa6935be2110",
+    "results/zen-channels-20261215/metrics.json": "589c4965dc9f718e1d4b06078ac091828ab230f0698c6c559e8e5bf04509d521",
+    "results/zen-channels-20261215/protocol.md": "049d2274392378f330163751142d798a492a993b4cb5b5905ac3d4a367ae2162",
+    "results/zen-surface17-20261211/metrics.json": "111e87cc484e6cf7789719a8862501ffbc5716303feb53800f9da0e1e5e4abec",
+    "scripts/zen_channels.py": "d78d74b4feda66ed409aac8c893a4c8ff70bf37cf9af70ea2a04b23471bbaf00",
+    "scripts/zen_fault_orders.py": "51a9f57de763d5344a166ae2faa88ce63006758e3c04c615ff31e7c530d541fe",
+    "tests/test_zen_channels.py": "f50fe06f3730e04c842daab526da6f6d962e92d0129b3da17a7fe5d7148ca923"
+  },
+  "environment": {
+    "python": "3.11",
+    "packages": {}
+  },
+  "script_sha256": "d78d74b4feda66ed409aac8c893a4c8ff70bf37cf9af70ea2a04b23471bbaf00"
+}

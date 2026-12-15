@@ -1,0 +1,85 @@
+{
+  "experiment": {
+    "id": "control-peters-kernels",
+    "direction": "control",
+    "script": "scripts/peters_kernels.py"
+  },
+  "status": "passed",
+  "result_kind": "frozen_controller_simulation",
+  "status_scope": "execution",
+  "exit_code": 0,
+  "paper_reproduced": false,
+  "scope": "对 64×64 策略的第二层按 16 行分块，重跑 16,000 回合，合并另五类控制器的 80,000 回合。",
+  "command": [
+    "python3.10",
+    "-B",
+    "scripts/peters_kernels.py",
+    "--output",
+    "replay/peters-kernels/metrics.json",
+    "--source",
+    "inputs/peters-af85637",
+    "--workers",
+    "7"
+  ],
+  "test_command": [
+    "python3.10",
+    "-B",
+    "-m",
+    "unittest",
+    "discover",
+    "-s",
+    "tests",
+    "-p",
+    "test_peters_kernels.py"
+  ],
+  "summary": "新版图 4c 的 12 条摩擦曲线全部达标，764 个点和 48 项汇总值的最大绝对差均为 0。",
+  "limitations": "仅覆盖指定种子和冻结权重。仿射策略从头训练仍有 3 个时点超差。",
+  "sha256": {
+    "results/peters-kernels-20261215/cases.csv": "1c07312d8f38712b43925706679d49d36af6389c0d4a21881d6b58b20618990f",
+    "results/peters-kernels-20261215/comparison.csv": "5446ad7e256122ebf8696e720815c7c68ba398dff7e2927bd9f2dd97bc1a66c4",
+    "results/peters-kernels-20261215/curves.csv": "7ceaa2c141b6bafd4acd39288981166290ab5fdd5a12e6f074d8b017ebbe676e",
+    "results/peters-kernels-20261215/metrics.json": "dbe8e1e1f61e48f3a7ad5416313b8f94a83eb4f7a0f6e89874b5aed04a7f3f57",
+    "results/peters-kernels-20261215/probe.csv": "8b0d771ea3a8a2f4be7a18e88d6d229e22d8b017a2bf7dc8e0606fb448b7cb94",
+    "results/peters-kernels-20261215/protocol.md": "c9e4b69846c85b154f4d206fdf46c462d8a4bc3098ccbe1f83b276fb84ebb28d",
+    "results/peters-update-20261215/metrics.json": "6d30c1964afa961f3e4d7609afd57663c4b943ce11b28a9f30b2cfc22d345259",
+    "scripts/peters_crossing_cases.py": "987f40244eaebe98f141928325053f41998a01bd4434f711730976a870eb58dc",
+    "scripts/peters_kernels.py": "bdfe0e5ea6e397a55c708be0b3a77b7e09eccfbd958603113af3421f716bdc70",
+    "scripts/peters_probe.py": "10c858484de23ac2b8542d1732858a91a40793ede21daf356cb4445264e9e15e",
+    "scripts/peters_update.py": "1c02681b12d1d41d5d0b16c5d82134fd738d4a3b01bedf84292993892c5e82ac",
+    "tests/test_peters_kernels.py": "b65e00dbadb7d6315e0062970dbef93035d8da52b0f3353d1209256480d2f762"
+  },
+  "environment": {
+    "python": "3.10.20",
+    "architecture": "arm64",
+    "packages": {
+      "numpy": "1.24.3",
+      "torch": "2.12.1",
+      "numba": "0.59.1"
+    },
+    "blas": "Accelerate",
+    "threads": 1
+  },
+  "probe_command": [
+    "python3.10",
+    "-B",
+    "scripts/peters_probe.py",
+    "--source",
+    "inputs/peters-af85637",
+    "--output",
+    "replay/peters-kernels/probe.csv"
+  ],
+  "figure_passed": true,
+  "author_commit": "af8563734883c9922476a176fb42d72713aafc60",
+  "source": "https://github.com/math2peters/deep_RL_cavity_feedback_cooling",
+  "preparation": "protocol.md",
+  "external_inputs": {
+    "scripts/evaluate_friction.py": "fae6727eb761553e993a0cb66a6645c6b83b6f06c847d3c2bd0802685237fe94",
+    "src/evaluation/fig4.py": "c929d9f6e20dc7bcceeb83ceb7fa99cd55d523201ae3fa84484385ea6fc24009",
+    "src/evaluation/friction.py": "bfeaa10eb9cf8b8bf53d969fc7992840a7eeec0e61b8428b736b26e089c07f03",
+    "data/source_data_fig4/actors.npz": "4b20580eafb858064566f43a1af8215b325a823b57aaf25abb8f5a994df03381",
+    "data/source_data_fig4/friction_crossings.npz": "94d7cd957cc494a161332d7b52d9ca59804f1174c292a06fb1eafbaddcdf814c",
+    "outputs/friction_evaluations/friction_crossings.npz": "004e8bea6a5537c3cc8ea9417a2c56d21bf5e06b7a99a95433c6cf865d578f18",
+    "outputs/Fig4.json": "5e33923d0c36d4c531e18257336a2cf14ac4b939bd707319882984e659b5d528"
+  },
+  "script_sha256": "bdfe0e5ea6e397a55c708be0b3a77b7e09eccfbd958603113af3421f716bdc70"
+}

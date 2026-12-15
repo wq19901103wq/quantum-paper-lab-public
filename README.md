@@ -14,7 +14,7 @@
 
 五个方向共登记 [64 篇论文](research/quantum-paper-lab/PAPERS.md)，**31 篇有仿真复现成果，其中 4 篇整篇达标、27 篇部分复现**。整篇达标要求模型、方法、基线、训练预算和结果选取规则与原文一致。部分复现按论文去重，下表的 26 篇加上单列的 [Sivak 等的图 5c](#图-5c-的规模效应)，每篇只算一次。公开实验数据的离线重算另列。
 
-按运行进度统计，58 篇已有运行记录，包含整篇达标的 4 篇、运行了参考实现的 33 篇、跑通部分作者工程的 16 篇和跑通配套基线的 5 篇。其余 4 篇还缺实现条件，2 篇是背景或综述。可查阅 [329 条运行记录](research/quantum-paper-lab/catalog/runs.json)、[复算示例](research/quantum-paper-lab/docs/REPRODUCTION_DIAGNOSIS.md)和[外部依赖说明](SYNC_SCOPE.md)。
+按运行进度统计，58 篇已有运行记录，包含整篇达标的 4 篇、运行了参考实现的 33 篇、跑通部分作者工程的 16 篇和跑通配套基线的 5 篇。其余 4 篇还缺实现条件，2 篇是背景或综述。可查阅 [337 条运行记录](research/quantum-paper-lab/catalog/runs.json)、[复算示例](research/quantum-paper-lab/docs/REPRODUCTION_DIAGNOSIS.md)和[外部依赖说明](SYNC_SCOPE.md)。
 
 ### 整篇仿真达标
 
@@ -74,6 +74,21 @@
 - **[144 比特 gross 码](research/quantum-paper-lab/directions/qec/LAHIRI_GROSS_COMPARISON.md)** 按附录给出的物理态制备，电路深度为 15，共 828 个双比特门。一至六阶均未出现未报警且超过纠错容限的故障。作者的逻辑位编号仍待确认。
 
 </details>
+
+### 单原子冷却、五对纠错与全尺寸原子分配
+
+[七篇论文的新增对照与排查方法](research/quantum-paper-lab/docs/REPRODUCTION_DIAGNOSIS.md#从局部偏差追到整张图)中，Peters 新版图 4c 的两条大网络曲线补齐。FAST 的间距与分配属于同一篇论文。
+
+| 论文与报告 | 与原文对照 | 仍缺的条件 |
+| --- | --- | --- |
+| [Peters 等新版图 4c](research/quantum-paper-lab/directions/control/PETERS_KERNELS_COMPARISON.md) | 新版图 4c 的 12 条摩擦曲线全部达标，764 个点和 48 项汇总值的最大绝对差均为 0。 | 仅覆盖指定种子和冻结权重。仿射策略从头训练仍有 3 个时点超差。 |
+| [Bennett 等五对纠错协议](research/quantum-paper-lab/directions/qec/BDSW_RANDOM_COMPARISON.md) | 20,000 次搜索得到 9 个可行电路。最佳电路含 6 个 BXOR，表 1 恢复 16/16。论文报 11 步，按复合门计为 9 步，拆开为 11 步。 | 原文的计数方式和随机搜索过程未确认。 |
+| [FAST 图 3 的目标间距](research/quantum-paper-lab/directions/rearrangement/FAST_SPACING_COMPARISON.md) | 按原图 0.5112 和半末位容差，期望下界排除了间距从 1 到约 1.10277 的范围。 | 仅限假设下的期望，不能排除个别初态。 |
+| [FAST 图 3 的全尺寸分配](research/quantum-paper-lab/directions/rearrangement/FAST_MATCHING_COMPARISON.md) | 80% 时平均与最大搬运距离的均值为 0.47838 和 1.75589，图例为 0.5112 和 1.8242。三档均未同时吻合。 | 装载率、目标间距和总平方距离代价是假设。尚未复现 GNN 训练。 |
+| [Zhang 等图 19 的传态保真度](research/quantum-paper-lab/directions/control/ZHANG_JOINT_COMPARISON.md) | 四组单参数约束都无共同解。Victor 下方块允许的可见度上限 0.981218，三角下限 0.983994。 | 固定输入坐标和归一化增益，未排除多参数变化。 |
+| [Zen 等图 9b 的门噪声](research/quantum-paper-lab/directions/qec/ZEN_CHANNELS_COMPARISON.md) | 原模型的 flag 电路通过 13/20，稳定子测量通过 20/20，低噪声倍率 4.3023，原图约 5。 | 没有一组同时满足点、斜率和倍率要求。 |
+| [Lougovski 等图 12 的可分态](research/quantum-paper-lab/directions/control/W_DUAL_COMPARISON.md) | 9 点的可行上界全部收紧，R=0.1 时降低 0.002218。 | 九个最小值的上下界仍未全部落入各自的 ±0.02 容差带。 |
+| [Meier 等表 I 的蒸馏成本](research/quantum-paper-lab/directions/qec/MEK_TRUNCATION_COMPARISON.md) | 270 种方案至多通过 7/10 行。AAAA 成本离 696.6 最近仍差 0.0516，容差 0.05。 | 两种截断方式均未解释整张表。 |
 
 ### 成像阈值、压缩光谱和三项量子态仿真
 
@@ -135,7 +150,7 @@
 
 | 论文与报告 | 这次算出了什么 | 还缺什么 |
 | --- | --- | --- |
-| [Peters 等的冷却反馈](research/quantum-paper-lab/directions/control/PETERS_UPDATE_COMPARISON.md) | 冻结策略的 25,000 回合与作者归档一致。新版图 4c 的 12 条摩擦曲线中，10 条的 655 个点全部吻合。 | 两条大网络曲线的 109 个点超差，旧版从头训练仍有三个时刻超差。 |
+| [Peters 等的冷却反馈](research/quantum-paper-lab/directions/control/PETERS_UPDATE_COMPARISON.md) | 冻结策略的 25,000 回合与作者归档一致。新版图 4c 的 12 条摩擦曲线中，10 条的 655 个点全部吻合。 | 两条大网络曲线已在[后续分块计算](research/quantum-paper-lab/directions/control/PETERS_KERNELS_COMPARISON.md)中对齐。仿射策略重训仍有三个时刻超差。 |
 | [Lin 等的光镊相位](research/quantum-paper-lab/directions/rearrangement/LIN_COMPLEX_COMPARISON.md) | 同一批输入只换损失函数，五组平均相位误差从 0.329 降至 0.172 rad，振幅相对误差从 0.098 升至 0.118。 | 这是小网格扩展。原文的训练设置和位置定标仍不完整。 |
 | [Deutsch 等的单轮提纯](research/quantum-paper-lab/directions/qec/DEJMPS_NETQASM_COMPARISON.md) | 第三方 600 次试验中，六档成功后保真度与原式的最大绝对差为 4.48×10⁻⁶。 | 单轮数据无法确定正文比较多轮效率时的停止条件。 |
 | [AlphaQubit 的终轮标签](research/quantum-paper-lab/directions/qec/ALPHA_TRAJECTORY_COMPARISON.md) | 在第三方简化电路上，36,864 条终轮标签与对应测量记录逐条吻合。 | 中间轮标签、原论文噪声模型和训练预算仍待核对。 |

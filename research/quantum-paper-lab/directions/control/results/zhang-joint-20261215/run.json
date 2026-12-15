@@ -1,0 +1,47 @@
+{
+  "experiment": {
+    "id": "control-zhang-joint",
+    "direction": "control",
+    "script": "scripts/zhang_joint.py"
+  },
+  "status": "passed",
+  "result_kind": "diagnostic",
+  "status_scope": "execution",
+  "exit_code": 0,
+  "paper_reproduced": false,
+  "scope": "将图 10 的压缩和反压缩两支传播至图 19，核对共同可见度或效率。",
+  "command": [
+    "python3.11",
+    "-B",
+    "scripts/zhang_joint.py",
+    "--output",
+    "replay/zhang-joint/metrics.json"
+  ],
+  "test_command": [
+    "python3.11",
+    "-B",
+    "-m",
+    "unittest",
+    "discover",
+    "-s",
+    "tests",
+    "-p",
+    "test_zhang_joint.py"
+  ],
+  "summary": "四组单参数约束都无共同解。Victor 下方块允许的可见度上限 0.981218，三角下限 0.983994。",
+  "limitations": "固定输入坐标和归一化增益，未排除多参数变化。",
+  "sha256": {
+    "results/zhang-joint-20261215/comparison.csv": "d4e5f3ba29e09db4ef5a5c5738e00adab59a1d934e39419647e5c69facbb7133",
+    "results/zhang-joint-20261215/metrics.json": "4f4acebd17210bfa86f5b7589ec29c73b6155e99e6a8dc8a036d86cc9f57e2de",
+    "results/zhang-joint-20261215/protocol.md": "e4e9d1cb606f5d6f7c2d5bc76fb3c6e8691be1e60b7f206869e467c8b9dbf18f",
+    "results/zhang-pump-20261214/vertices.csv": "574b16c18784cfd0ef5325ece025e61a0d9f993134275256213a13a99800f3df",
+    "scripts/zhang_joint.py": "c691bbf63d8e8656bc7458bae89aee365c30dd03a9a2648010e3f9f4c4b53069",
+    "scripts/zhang_teleport.py": "0cceade1a18d72a356044d47e617698ba315ec5976f1d5bdc46255753fb80b4b",
+    "tests/test_zhang_joint.py": "f86c4c2b302d5cc667fa47bb4f2ffbfd4addb4731e290bbe7d6dffa1d5c31ba4"
+  },
+  "environment": {
+    "python": "3.11",
+    "packages": {}
+  },
+  "script_sha256": "c691bbf63d8e8656bc7458bae89aee365c30dd03a9a2648010e3f9f4c4b53069"
+}

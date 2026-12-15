@@ -1,0 +1,51 @@
+{
+  "experiment": {
+    "id": "rearrangement-fast-matching",
+    "direction": "rearrangement",
+    "script": "scripts/fast_matching.py"
+  },
+  "status": "passed",
+  "result_kind": "diagnostic",
+  "status_scope": "execution",
+  "exit_code": 0,
+  "paper_reproduced": false,
+  "scope": "用整数匈牙利算法，对 127² 到 101² 的全宽阵列在三个装载率下各求解 1,024 例。",
+  "command": [
+    "python3.11",
+    "-B",
+    "scripts/fast_matching.py",
+    "--output",
+    "replay/fast-matching/metrics.json"
+  ],
+  "test_command": [
+    "python3.11",
+    "-B",
+    "-m",
+    "unittest",
+    "discover",
+    "-s",
+    "tests",
+    "-p",
+    "test_fast_matching.py"
+  ],
+  "summary": "80% 时平均与最大搬运距离的均值为 0.47838 和 1.75589，图例为 0.5112 和 1.8242。三档均未同时吻合。",
+  "limitations": "装载率、目标间距和总平方距离代价是假设。尚未复现 GNN 训练。",
+  "sha256": {
+    "results/fast-matching-20261215/comparison.csv": "fb918e9b5cdc1e935d3eceaeafe42fd895141428027c07187961f9afeccba34c",
+    "results/fast-matching-20261215/metrics.json": "046cae09d7a89b5c5e775fcd1435d6bd377658766c1b28a39ec295ee1f26c189",
+    "results/fast-matching-20261215/protocol.md": "0ee0ee23b1e3781931b68b986f6d304b3552b86aaecf7b61d7ca7988b4c1033d",
+    "results/fast-matching-20261215/sensitivity.csv": "e59c6fd41978649c628f8055c22a64ab7c0edd7c8f5b05d440c6001fe4efc13b",
+    "scripts/fast_hungarian.cpp": "e7aadd756bf97a30f6c9537dcd4f79f9b6fbb37d239353b7014b2d11f91731ab",
+    "scripts/fast_matching.py": "5b68ac8e75cd83f2d920836d9976ce3ef95197f684d22f6c5678a4eb745fa9b9",
+    "tests/test_fast_matching.py": "287c866ecfe414d07db4f6c1cefc261996d4704de6501f5e115bfd870c81a979"
+  },
+  "environment": {
+    "python": "3.11",
+    "packages": {
+      "numpy": "1.26.4",
+      "scipy": "1.12.0"
+    },
+    "compiler": "C++17, Apple clang 21.0.0"
+  },
+  "script_sha256": "5b68ac8e75cd83f2d920836d9976ce3ef95197f684d22f6c5678a4eb745fa9b9"
+}

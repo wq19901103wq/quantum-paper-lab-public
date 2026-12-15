@@ -1,6 +1,6 @@
 # 逐篇实现清单
 
-共 64 篇，329 项运行记录（含本地模拟与分析）；完整复现 4 篇。
+共 64 篇，337 项运行记录（含本地模拟与分析）；完整复现 4 篇。
 
 查跨方向的论文、方法和原文，可打开 [AI × 量子计算逐篇书目](docs/AI_QUANTUM_PAPERS.md)。本表按实现登记统计。
 
@@ -10,10 +10,10 @@
 
 | 方向 | 篇数 | 当前状态 |
 | --- | ---: | --- |
-| [原子重排](directions/rearrangement/PAPERS.md) | 10 | 54 项运行记录；完整复现 0 篇 |
+| [原子重排](directions/rearrangement/PAPERS.md) | 10 | 56 项运行记录；完整复现 0 篇 |
 | [成像、光镊生成与读出](directions/imaging-readout/PAPERS.md) | 7 | 38 项运行记录；完整复现 0 篇 |
-| [实验控制与自动优化](directions/control/PAPERS.md) | 28 | 129 项运行记录；完整复现 1 篇 |
-| [纠错与神经解码](directions/qec/PAPERS.md) | 17 | 101 项运行记录；完整复现 3 篇 |
+| [实验控制与自动优化](directions/control/PAPERS.md) | 28 | 132 项运行记录；完整复现 1 篇 |
+| [纠错与神经解码](directions/qec/PAPERS.md) | 17 | 104 项运行记录；完整复现 3 篇 |
 | [编译与调度](directions/compilation/PAPERS.md) | 2 | 7 项运行记录；完整复现 0 篇 |
 
 状态分布：
@@ -356,3 +356,11 @@
 - [Lougovski 等图 12 的混态](directions/control/results/w-direction-20261215/metrics.json)：九点都有可行上界。前三点下界提高了 0.007821、0.005973 和 0.001621。 限制：输出端损耗假设下，九个最小值的范围仍无法确定是否符合原图容差。
 - [Cirac 等图 3 的接收态](directions/control/results/cirac-channel-20261215/metrics.json)：等权输入和 Haar 平均各通过 1/150 点。相同输入分布下最大绝对误差至少约 0.04413，原容差 0.00201。 限制：假设全部丢失分支进入接收原子编码基态，自发辐射去向仍不明确。
 - [Winklmann 等的全尺寸成像仿真](directions/imaging-readout/results/detection-replay-20261215/metrics.json)：1,440 帧全部按原种子重建。81² 窗口的光电子率 2886.71 e⁻/s，原文约 2881。图 10 方差通过 7/24，补齐 ROI 半径 2 和三档 Wiener 仿真。 限制：新增十条方差曲线均未全部吻合。参数 15 比 10 少错 38 次，尚不能判定优劣。
+- [Peters 等新版图 4c](directions/control/results/peters-kernels-20261215/metrics.json)：新版图 4c 的 12 条摩擦曲线全部达标，764 个点和 48 项汇总值的最大绝对差均为 0。 限制：仅覆盖指定种子和冻结权重。仿射策略从头训练仍有 3 个时点超差。
+- [Bennett 等五对纠错协议](directions/qec/results/bdsw-random-20261215/metrics.json)：20,000 次搜索得到 9 个可行电路。最佳电路含 6 个 BXOR，表 1 恢复 16/16。论文报 11 步，按复合门计为 9 步，拆开为 11 步。 限制：原文的计数方式和随机搜索过程未确认。
+- [FAST 图 3 的目标间距](directions/rearrangement/results/fast-spacing-20261215/metrics.json)：按原图 0.5112 和半末位容差，期望下界排除了间距从 1 到约 1.10277 的范围。 限制：仅限假设下的期望，不能排除个别初态。
+- [FAST 图 3 的全尺寸分配](directions/rearrangement/results/fast-matching-20261215/metrics.json)：80% 时平均与最大搬运距离的均值为 0.47838 和 1.75589，图例为 0.5112 和 1.8242。三档均未同时吻合。 限制：装载率、目标间距和总平方距离代价是假设。尚未复现 GNN 训练。
+- [Zhang 等图 19 的传态保真度](directions/control/results/zhang-joint-20261215/metrics.json)：四组单参数约束都无共同解。Victor 下方块允许的可见度上限 0.981218，三角下限 0.983994。 限制：固定输入坐标和归一化增益，未排除多参数变化。
+- [Zen 等图 9b 的门噪声](directions/qec/results/zen-channels-20261215/metrics.json)：原模型的 flag 电路通过 13/20，稳定子测量通过 20/20，低噪声倍率 4.3023，原图约 5。 限制：没有一组同时满足点、斜率和倍率要求。
+- [Lougovski 等图 12 的可分态](directions/control/results/w-dual-20261215/metrics.json)：9 点的可行上界全部收紧，R=0.1 时降低 0.002218。 限制：九个最小值的上下界仍未全部落入各自的 ±0.02 容差带。
+- [Meier 等表 I 的蒸馏成本](directions/qec/results/mek-truncation-20261215/metrics.json)：270 种方案至多通过 7/10 行。AAAA 成本离 696.6 最近仍差 0.0516，容差 0.05。 限制：两种截断方式均未解释整张表。

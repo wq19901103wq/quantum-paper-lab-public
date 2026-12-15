@@ -1,0 +1,47 @@
+{
+  "experiment": {
+    "id": "qec-mek-truncation",
+    "direction": "qec",
+    "script": "scripts/mek_truncation.py"
+  },
+  "status": "passed",
+  "result_kind": "diagnostic",
+  "status_scope": "execution",
+  "exit_code": 0,
+  "paper_reproduced": false,
+  "scope": "按统一阶数比较逐轮递推与整条协议的泰勒截断。",
+  "command": [
+    "python3.11",
+    "-B",
+    "scripts/mek_truncation.py",
+    "--output",
+    "replay/mek-truncation/metrics.json"
+  ],
+  "test_command": [
+    "python3.11",
+    "-B",
+    "-m",
+    "unittest",
+    "discover",
+    "-s",
+    "tests",
+    "-p",
+    "test_mek_truncation.py"
+  ],
+  "summary": "270 种方案至多通过 7/10 行。AAAA 成本离 696.6 最近仍差 0.0516，容差 0.05。",
+  "limitations": "两种截断方式均未解释整张表。",
+  "sha256": {
+    "results/mek-20261214/reference.json": "f01bef2160461d66e99a0b36e9d166615302914d7dc578222bd4e39e0d322450",
+    "results/mek-20261214/table1.csv": "453de93fdae167935a7efa8f83458a1551a805087d6b7942a0792b6d3c2e999e",
+    "results/mek-truncation-20261215/comparison.csv": "e4bcb20a86cfa71dcd5fb0954cb2004e01d84157d73276e40e78f1585b55fd2d",
+    "results/mek-truncation-20261215/metrics.json": "3ace8be0250e2d54f9c371415b477b6f230ba2e3c8e1cf91a86e167f1c266b70",
+    "results/mek-truncation-20261215/protocol.md": "3932ee7acb9859fc004186e459e64479a18093517e2ec5664b60af4f0c59f3c2",
+    "scripts/mek_truncation.py": "94fa797041c952582b79c851e934371f782c6c8760fada52654d180b61c23ed2",
+    "tests/test_mek_truncation.py": "262d2daa008aeb312705dd07b57c34048ec277d3978bd6df6c926b5de6685aa9"
+  },
+  "environment": {
+    "python": "3.11",
+    "packages": {}
+  },
+  "script_sha256": "94fa797041c952582b79c851e934371f782c6c8760fada52654d180b61c23ed2"
+}

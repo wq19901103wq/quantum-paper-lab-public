@@ -4416,6 +4416,95 @@
       "topic_ids": [
         "imaging-readout"
       ]
+    },
+    {
+      "id": "peters-kernels-comparison",
+      "path": "directions/control/PETERS_KERNELS_COMPARISON.md",
+      "title": "Peters 等新版图 4c",
+      "category": "implementation",
+      "summary": "对 64×64 策略的第二层按 16 行分块，重跑 16,000 回合，合并另五类控制器的 80,000 回合。",
+      "topic_ids": [
+        "quantum-control"
+      ]
+    },
+    {
+      "id": "bdsw-random-comparison",
+      "path": "directions/qec/BDSW_RANDOM_COMPARISON.md",
+      "title": "Bennett 等五对纠错协议",
+      "category": "implementation",
+      "summary": "固定 6 个 BXOR，从随机拓扑搜索读出门，逐一恢复 16 个输入。",
+      "topic_ids": [
+        "noise-qec",
+        "reproduction-methods"
+      ]
+    },
+    {
+      "id": "fast-spacing-comparison",
+      "path": "directions/rearrangement/FAST_SPACING_COMPARISON.md",
+      "title": "FAST 图 3 的目标间距",
+      "category": "implementation",
+      "summary": "按 80% 独立装载计算 261 种同心目标间距的平均距离下界。",
+      "topic_ids": [
+        "rearrangement"
+      ]
+    },
+    {
+      "id": "fast-matching-comparison",
+      "path": "directions/rearrangement/FAST_MATCHING_COMPARISON.md",
+      "title": "FAST 图 3 的全尺寸分配",
+      "category": "implementation",
+      "summary": "用整数匈牙利算法，对 127² 到 101² 的全宽阵列在三个装载率下各求解 1,024 例。",
+      "topic_ids": [
+        "rearrangement"
+      ]
+    },
+    {
+      "id": "zhang-joint-comparison",
+      "path": "directions/control/ZHANG_JOINT_COMPARISON.md",
+      "title": "Zhang 等图 19 的传态保真度",
+      "category": "implementation",
+      "summary": "将图 10 的压缩和反压缩两支传播至图 19，核对共同可见度或效率。",
+      "topic_ids": [
+        "kimble-lab",
+        "quantum-networks",
+        "reproduction-methods"
+      ]
+    },
+    {
+      "id": "zen-channels-comparison",
+      "path": "directions/qec/ZEN_CHANNELS_COMPARISON.md",
+      "title": "Zen 等图 9b 的门噪声",
+      "category": "implementation",
+      "summary": "保持原电路和解码表，按 32 种噪声位置与通道约定逐项传播。",
+      "topic_ids": [
+        "noise-qec",
+        "compilation",
+        "reproduction-methods"
+      ]
+    },
+    {
+      "id": "w-dual-comparison",
+      "path": "directions/control/W_DUAL_COMPARISON.md",
+      "title": "Lougovski 等图 12 的可分态",
+      "category": "implementation",
+      "summary": "对两个非真空乘积态解混合权重，另在固定概率的纯态上搜索。",
+      "topic_ids": [
+        "kimble-lab",
+        "quantum-characterization",
+        "quantum-networks",
+        "reproduction-methods"
+      ]
+    },
+    {
+      "id": "mek-truncation-comparison",
+      "path": "directions/qec/MEK_TRUNCATION_COMPARISON.md",
+      "title": "Meier 等表 I 的蒸馏成本",
+      "category": "implementation",
+      "summary": "按统一阶数比较逐轮递推与整条协议的泰勒截断。",
+      "topic_ids": [
+        "noise-qec",
+        "reproduction-methods"
+      ]
     }
   ],
   "search_goal_groups": [
@@ -7340,7 +7429,8 @@
         "w-singleton-comparison",
         "w-asymmetric-comparison",
         "w-orthogonal-comparison",
-        "w-direction-comparison"
+        "w-direction-comparison",
+        "w-dual-comparison"
       ],
       "relations": [
         {
@@ -7387,6 +7477,11 @@
           "catalog": "runs",
           "id": "control-w-direction",
           "reason": "按方向合并两种完全可分混态约束，独立构造可行态。"
+        },
+        {
+          "catalog": "runs",
+          "id": "control-w-dual",
+          "reason": "对两个非真空乘积态解混合权重，另在固定概率的纯态上搜索。"
         }
       ]
     },
@@ -8075,7 +8170,10 @@
         "bbpssw-domain-comparison",
         "dejmps-breeding-comparison",
         "mek-switches-comparison",
-        "cat-flatten-comparison"
+        "cat-flatten-comparison",
+        "bdsw-random-comparison",
+        "zen-channels-comparison",
+        "mek-truncation-comparison"
       ],
       "relations": [
         {
@@ -8412,6 +8510,21 @@
           "catalog": "runs",
           "id": "qec-cat-flatten",
           "reason": "用实线确定统一细分方式，按短划几何重新比较虚线端点。"
+        },
+        {
+          "catalog": "runs",
+          "id": "qec-bdsw-random",
+          "reason": "固定 6 个 BXOR，从随机拓扑搜索读出门，逐一恢复 16 个输入。"
+        },
+        {
+          "catalog": "runs",
+          "id": "qec-zen-channels",
+          "reason": "保持原电路和解码表，按 32 种噪声位置与通道约定逐项传播。"
+        },
+        {
+          "catalog": "runs",
+          "id": "qec-mek-truncation",
+          "reason": "按统一阶数比较逐轮递推与整条协议的泰勒截断。"
         }
       ]
     },
@@ -8585,7 +8698,9 @@
         "qrm-pipeline-comparison",
         "tetris-paired-comparison",
         "ppo-sampling-comparison",
-        "ppm-columns-comparison"
+        "ppm-columns-comparison",
+        "fast-spacing-comparison",
+        "fast-matching-comparison"
       ],
       "relations": [
         {
@@ -8822,6 +8937,16 @@
           "catalog": "runs",
           "id": "rearrangement-ppm-columns",
           "reason": "在已有 5,000 个相同输入上比较走廊调度和同列并行补足。"
+        },
+        {
+          "catalog": "runs",
+          "id": "rearrangement-fast-spacing",
+          "reason": "按 80% 独立装载计算 261 种同心目标间距的平均距离下界。"
+        },
+        {
+          "catalog": "runs",
+          "id": "rearrangement-fast-matching",
+          "reason": "用整数匈牙利算法，对 127² 到 101² 的全宽阵列在三个装载率下各求解 1,024 例。"
         }
       ]
     },
@@ -9006,7 +9131,8 @@
         "lahiri-gross-basis-comparison",
         "adaptive-replay-comparison",
         "rlions-gaps-comparison",
-        "rlions-short-comparison"
+        "rlions-short-comparison",
+        "zen-channels-comparison"
       ],
       "relations": [
         {
@@ -9053,6 +9179,11 @@
           "catalog": "runs",
           "id": "compilation-rlions-short",
           "reason": "用公开的 QV6 编译日志与 SAT 步数计算表 II 最短预算的重排分布。"
+        },
+        {
+          "catalog": "runs",
+          "id": "qec-zen-channels",
+          "reason": "保持原电路和解码表，按 32 种噪声位置与通道约定逐项传播。"
         }
       ]
     },
@@ -9096,7 +9227,8 @@
         "robust-lower-comparison",
         "peters-update-comparison",
         "takeno-squares-comparison",
-        "takeno-gain-comparison"
+        "takeno-gain-comparison",
+        "peters-kernels-comparison"
       ],
       "relations": [
         {
@@ -9278,6 +9410,11 @@
           "catalog": "runs",
           "id": "control-takeno-gain",
           "reason": "用两支光谱共同约束泵浦比和损耗。"
+        },
+        {
+          "catalog": "runs",
+          "id": "control-peters-kernels",
+          "reason": "对 64×64 策略的第二层按 16 行分块，重跑 16,000 回合，合并另五类控制器的 80,000 回合。"
         }
       ]
     },
@@ -9533,7 +9670,12 @@
         "takeno-gain-comparison",
         "cat-flatten-comparison",
         "w-direction-comparison",
-        "cirac-channel-comparison"
+        "cirac-channel-comparison",
+        "bdsw-random-comparison",
+        "zhang-joint-comparison",
+        "zen-channels-comparison",
+        "w-dual-comparison",
+        "mek-truncation-comparison"
       ],
       "relations": [
         {
@@ -10240,6 +10382,31 @@
           "catalog": "runs",
           "id": "control-cirac-channel",
           "reason": "对接收端振幅阻尼通道做 Kraus 演化，求共同输入分布的误差下界。"
+        },
+        {
+          "catalog": "runs",
+          "id": "qec-bdsw-random",
+          "reason": "固定 6 个 BXOR，从随机拓扑搜索读出门，逐一恢复 16 个输入。"
+        },
+        {
+          "catalog": "runs",
+          "id": "control-zhang-joint",
+          "reason": "将图 10 的压缩和反压缩两支传播至图 19，核对共同可见度或效率。"
+        },
+        {
+          "catalog": "runs",
+          "id": "qec-zen-channels",
+          "reason": "保持原电路和解码表，按 32 种噪声位置与通道约定逐项传播。"
+        },
+        {
+          "catalog": "runs",
+          "id": "control-w-dual",
+          "reason": "对两个非真空乘积态解混合权重，另在固定概率的纯态上搜索。"
+        },
+        {
+          "catalog": "runs",
+          "id": "qec-mek-truncation",
+          "reason": "按统一阶数比较逐轮递推与整条协议的泰勒截断。"
         }
       ]
     },
@@ -10823,7 +10990,9 @@
         "cpf-inputs-comparison",
         "qnd-phase-comparison",
         "w-direction-comparison",
-        "cirac-channel-comparison"
+        "cirac-channel-comparison",
+        "zhang-joint-comparison",
+        "w-dual-comparison"
       ],
       "relations": [
         {
@@ -12727,6 +12896,16 @@
           "catalog": "runs",
           "id": "control-cirac-channel",
           "reason": "对接收端振幅阻尼通道做 Kraus 演化，求共同输入分布的误差下界。"
+        },
+        {
+          "catalog": "runs",
+          "id": "control-zhang-joint",
+          "reason": "将图 10 的压缩和反压缩两支传播至图 19，核对共同可见度或效率。"
+        },
+        {
+          "catalog": "runs",
+          "id": "control-w-dual",
+          "reason": "对两个非真空乘积态解混合权重，另在固定概率的纯态上搜索。"
         }
       ]
     },
@@ -12992,7 +13171,9 @@
         "w-orthogonal-comparison",
         "cpf-inputs-comparison",
         "w-direction-comparison",
-        "cirac-channel-comparison"
+        "cirac-channel-comparison",
+        "zhang-joint-comparison",
+        "w-dual-comparison"
       ],
       "relations": [
         {
@@ -13304,6 +13485,16 @@
           "catalog": "runs",
           "id": "control-cirac-channel",
           "reason": "对接收端振幅阻尼通道做 Kraus 演化，求共同输入分布的误差下界。"
+        },
+        {
+          "catalog": "runs",
+          "id": "control-zhang-joint",
+          "reason": "将图 10 的压缩和反压缩两支传播至图 19，核对共同可见度或效率。"
+        },
+        {
+          "catalog": "runs",
+          "id": "control-w-dual",
+          "reason": "对两个非真空乘积态解混合权重，另在固定概率的纯态上搜索。"
         }
       ]
     },
@@ -16991,7 +17182,8 @@
         "w-singleton-comparison",
         "w-asymmetric-comparison",
         "w-orthogonal-comparison",
-        "w-direction-comparison"
+        "w-direction-comparison",
+        "w-dual-comparison"
       ],
       "related_source_ids": [
         "kimble-author-feed"
@@ -19054,7 +19246,8 @@
         "kimble-lab",
         "zhang-teleport-comparison",
         "zhang-loss-comparison",
-        "zhang-continuous-comparison"
+        "zhang-continuous-comparison",
+        "zhang-joint-comparison"
       ],
       "related_source_ids": [
         "kimble-author-feed"
@@ -26355,7 +26548,8 @@
         "zen-surface17-comparison",
         "zen-distance5-comparison",
         "zen-table1-comparison",
-        "zen-fault-orders-comparison"
+        "zen-fault-orders-comparison",
+        "zen-channels-comparison"
       ],
       "title": "Quantum Circuit Discovery for Fault-Tolerant Logical State Preparation with Reinforcement Learning",
       "authors": [
@@ -26808,7 +27002,8 @@
         "mek-envelope-comparison",
         "mek-continuum-comparison",
         "mek-leading-comparison",
-        "mek-switches-comparison"
+        "mek-switches-comparison",
+        "mek-truncation-comparison"
       ],
       "version": "arXiv:1204.4221v1，2012-04-18",
       "reading_level": "selected-sections",
@@ -26837,7 +27032,8 @@
         "bdsw-hashing-comparison",
         "bdsw-five-comparison",
         "bdsw-symplectic-comparison",
-        "bdsw-formation-comparison"
+        "bdsw-formation-comparison",
+        "bdsw-random-comparison"
       ],
       "version": "arXiv:quant-ph/9604024v2，1996-08-08",
       "reading_level": "selected-sections",

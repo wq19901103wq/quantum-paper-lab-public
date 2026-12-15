@@ -1713,6 +1713,62 @@
       "environment": ".venv",
       "script": "scripts/detection_replay.py",
       "scope": "按每档 100 张测试图，比较图 6、7、10、11 与表 I 的六档 Wiener 参数。"
+    },
+    {
+      "id": "control-peters-kernels",
+      "direction": "control",
+      "environment": ".venv-peters",
+      "script": "scripts/peters_kernels.py",
+      "scope": "对 64×64 策略的第二层按 16 行分块，重跑 16,000 回合，合并另五类控制器的 80,000 回合。"
+    },
+    {
+      "id": "qec-bdsw-random",
+      "direction": "qec",
+      "environment": "../control/.deps/bk98",
+      "script": "scripts/bdsw_random.py",
+      "scope": "固定 6 个 BXOR，从随机拓扑搜索读出门，逐一恢复 16 个输入。"
+    },
+    {
+      "id": "rearrangement-fast-spacing",
+      "direction": "rearrangement",
+      "environment": "../control/.deps/bk98",
+      "script": "scripts/fast_spacing.py",
+      "scope": "按 80% 独立装载计算 261 种同心目标间距的平均距离下界。"
+    },
+    {
+      "id": "rearrangement-fast-matching",
+      "direction": "rearrangement",
+      "environment": "../control/.deps/bk98",
+      "script": "scripts/fast_matching.py",
+      "scope": "用整数匈牙利算法，对 127² 到 101² 的全宽阵列在三个装载率下各求解 1,024 例。"
+    },
+    {
+      "id": "control-zhang-joint",
+      "direction": "control",
+      "environment": ".deps/bk98",
+      "script": "scripts/zhang_joint.py",
+      "scope": "将图 10 的压缩和反压缩两支传播至图 19，核对共同可见度或效率。"
+    },
+    {
+      "id": "qec-zen-channels",
+      "direction": "qec",
+      "environment": "../control/.deps/bk98",
+      "script": "scripts/zen_channels.py",
+      "scope": "保持原电路和解码表，按 32 种噪声位置与通道约定逐项传播。"
+    },
+    {
+      "id": "control-w-dual",
+      "direction": "control",
+      "environment": ".deps/bk98",
+      "script": "scripts/w_dual.py",
+      "scope": "对两个非真空乘积态解混合权重，另在固定概率的纯态上搜索。"
+    },
+    {
+      "id": "qec-mek-truncation",
+      "direction": "qec",
+      "environment": "../control/.deps/bk98",
+      "script": "scripts/mek_truncation.py",
+      "scope": "按统一阶数比较逐轮递推与整条协议的泰勒截断。"
     }
   ]
 }
