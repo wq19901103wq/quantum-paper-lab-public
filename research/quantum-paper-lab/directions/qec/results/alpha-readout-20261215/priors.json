@@ -1,0 +1,81 @@
+[
+  {
+    "split": "train",
+    "total": 819200,
+    "n": 33326,
+    "source": "https://storage.googleapis.com/gdm-qec/pauliplus--d=3--split=train.tfrecord-00000",
+    "payload_sha256": "e3dd934e30acd427ce632e2d6268365b6a4befd7e26ea8c60b78663f8a869ffc",
+    "invalid_post2": 0,
+    "median_prior": 0.0013481663081707654,
+    "min_prior": 0.0013479814776484922,
+    "max_prior": 0.0013482595766241164,
+    "candidates": {
+      "0.005": {
+        "within_1pct": 0,
+        "median_relative_error": 2.7223316531756305,
+        "max_relative_error": 2.722860174270873
+      },
+      "0.001": {
+        "within_1pct": 0,
+        "median_relative_error": 0.2585098245378266,
+        "max_relative_error": 0.2585615606374103
+      }
+    }
+  },
+  {
+    "split": "eval",
+    "total": 204800,
+    "n": 8363,
+    "source": "https://storage.googleapis.com/gdm-qec/pauliplus--d=3--split=eval.tfrecord-00000",
+    "payload_sha256": "36cb1f000959e29cb0502e6c451821a1aabb2f598ad7a285a5ea4201e7de83e1",
+    "invalid_post2": 0,
+    "median_prior": 0.0013482719282047779,
+    "min_prior": 0.0013480871891371705,
+    "max_prior": 0.0013483646473264191,
+    "candidates": {
+      "0.005": {
+        "within_1pct": 0,
+        "median_relative_error": 2.7220391084554754,
+        "max_relative_error": 2.7225676936182093
+      },
+      "0.001": {
+        "within_1pct": 0,
+        "median_relative_error": 0.2585680205435271,
+        "max_relative_error": 0.25861941486304774
+      },
+      "0.0013481663081707654": {
+        "within_1pct": 8363,
+        "median_relative_error": 7.844279084578965e-05,
+        "max_relative_error": 0.00014729461072116035
+      }
+    }
+  },
+  {
+    "split": "test",
+    "total": 409600,
+    "n": 16707,
+    "source": "https://storage.googleapis.com/gdm-qec/pauliplus--d=3--split=test.tfrecord-00000",
+    "payload_sha256": "826e46ed1faf0eb2beb61d3ddae4aea868f516f668cc27c4e80ea775c71ef152",
+    "invalid_post2": 0,
+    "median_prior": 0.001348000690013263,
+    "min_prior": 0.0013478147874337629,
+    "max_prior": 0.0013480927634685065,
+    "candidates": {
+      "0.005": {
+        "within_1pct": 0,
+        "median_relative_error": 2.722790600403295,
+        "max_relative_error": 2.723321633996171
+      },
+      "0.001": {
+        "within_1pct": 0,
+        "median_relative_error": 0.25841863809387666,
+        "max_relative_error": 0.2584696910586266
+      },
+      "0.0013481663081707654": {
+        "within_1pct": 16707,
+        "median_relative_error": 0.000123027612338511,
+        "max_relative_error": 0.00026115989120922833
+      }
+    }
+  }
+]

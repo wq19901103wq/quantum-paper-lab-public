@@ -3894,6 +3894,46 @@
       "metrics_path": "directions/compilation/results/rlions-qv-20261215/metrics.json",
       "run_path": "directions/compilation/results/rlions-qv-20261215/run.json",
       "paper_reproduced": false
+    },
+    {
+      "id": "qec-alpha-readout",
+      "direction": "qec",
+      "title": "AlphaQubit 扩展数据图 2a 的三态读出",
+      "summary": "三态读出密度的 183 个折点全部吻合，图注先验下的后验有 833/1035 项吻合。",
+      "limitations": "泄漏先验改为 0.1% 时后验吻合，仅作诊断。图注为 0.5%，未确认作图配置。距离 3 的归档读数对应约 0.1348% 的等效先验。",
+      "metrics_path": "directions/qec/results/alpha-readout-20261215/metrics.json",
+      "run_path": "directions/qec/results/alpha-readout-20261215/run.json",
+      "paper_reproduced": false
+    },
+    {
+      "id": "qec-bdsw-coherent",
+      "direction": "qec",
+      "title": "BDSW 图 19 的非对称噪声恢复",
+      "summary": "单错空间的 1024 项交叉通道残差均为 0，90 种单位置噪声与参照的最大通道误差为 6.67×10⁻¹⁶ 以内。",
+      "limitations": "单错空间的恒等恢复不能推广到任意双位置错误。",
+      "metrics_path": "directions/qec/results/bdsw-coherent-20261215/metrics.json",
+      "run_path": "directions/qec/results/bdsw-coherent-20261215/run.json",
+      "paper_reproduced": false
+    },
+    {
+      "id": "compilation-rlions-bands",
+      "direction": "compilation",
+      "title": "RLIonS 图 4–6 的置信区间",
+      "summary": "84 个均值与 167 个可读端点中的 164 个在容差内。",
+      "limitations": "图 4 的 3 个端点超差，图 6 缺 1 个下界顶点，绘图随机种子未知。",
+      "metrics_path": "directions/compilation/results/rlions-bands-20261215/metrics.json",
+      "run_path": "directions/compilation/results/rlions-bands-20261215/run.json",
+      "paper_reproduced": false
+    },
+    {
+      "id": "qec-zen-concatenation",
+      "direction": "qec",
+      "title": "Zen 图 24 的级联 Steane 电路",
+      "summary": "得到原文的 49 个数据位、1 个逻辑位和码距 9，49 个状态稳定子全部符合。",
+      "limitations": "四故障内的零态恢复用到了额外三位报警块校验，假定末端测量理想。",
+      "metrics_path": "directions/qec/results/zen-concatenation-20261215/metrics.json",
+      "run_path": "directions/qec/results/zen-concatenation-20261215/run.json",
+      "paper_reproduced": false
     }
   ]
 }

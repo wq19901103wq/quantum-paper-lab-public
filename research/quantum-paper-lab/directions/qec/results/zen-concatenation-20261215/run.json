@@ -1,0 +1,73 @@
+{
+  "experiment": {
+    "id": "qec-zen-concatenation",
+    "direction": "qec",
+    "script": "scripts/zen_concatenation.py"
+  },
+  "status": "passed",
+  "result_kind": "circuit_simulation",
+  "status_scope": "execution",
+  "exit_code": 0,
+  "paper_reproduced": false,
+  "scope": "逐门仿真 8 个输入块和外层横向门，分别检查理想零态、故障恢复和观测歧义。",
+  "command": [
+    "python3.11",
+    "-B",
+    "scripts/zen_concatenation.py",
+    "--output",
+    "replay/zen-concatenation/metrics.json"
+  ],
+  "test_command": [
+    "python3.11",
+    "-B",
+    "-m",
+    "unittest",
+    "discover",
+    "-s",
+    "tests",
+    "-p",
+    "test_zen_concatenation.py"
+  ],
+  "summary": "得到原文的 49 个数据位、1 个逻辑位和码距 9，49 个状态稳定子全部符合。",
+  "limitations": "四故障内的零态恢复用到了额外三位报警块校验，假定末端测量理想。",
+  "sha256": {
+    "references/zen-fig21-steane.json": "a3b0dfc62f6d6c0b6f774e057223d95d87c4b007d6ded882e8b572e41991c0b6",
+    "results/zen-concatenation-20261215/comparison.csv": "241e1e883c9cc90262aa93b8dde9f7ed4cf1f98a4d7659108e495e4cbcd4173c",
+    "results/zen-concatenation-20261215/metrics.json": "4f423004d8d6ccbeea61f4323b99f3520acbe0afab7363e0d31bdb554ba1619c",
+    "results/zen-concatenation-20261215/protocol.md": "73e83cb1cf11317e287bc99161997274baf7da95adc5719981df3d1f6815726e",
+    "results/zen-concatenation-20261215/syndromes.json": "69bb3e2b8710eb1034e5d88656ddd79f75f1b89cc04195bb976be1d20eeea946",
+    "scripts/zen_concatenation.py": "ad1dceef7cd1f2b7f34eef3102a14fdb0196f28e397c21c63528e3a0454ff046",
+    "scripts/zen_syndromes.py": "c012b5077547ab92bc170c12323294ac0983ede44fc7b843dd3d4644c381aa7e",
+    "tests/test_zen_concatenation.py": "b7321315938bb9f00d117571842827d2a0acec8eeacb32bf68e9ad3726731bd2",
+    "tests/test_zen_syndromes.py": "e39c982b6187ce2d372a5a54ea7c416ca5745539befe0a95183b102fc14f0c8d"
+  },
+  "environment": {
+    "python": "3.11.15",
+    "packages": {}
+  },
+  "paper_id": "arxiv:2402.17761",
+  "paper": "https://harvest.aps.org/v2/journals/articles/10.1103/gqpr-dgz7/fulltext",
+  "paper_sha256": "1e2299a9aa673cc1c28c8c7d20f21d0031aad909f9a2547299651880e4ca4196",
+  "syndrome_command": [
+    "python3.11",
+    "-B",
+    "scripts/zen_syndromes.py",
+    "--output",
+    "replay/zen-concatenation/syndromes.json"
+  ],
+  "syndrome_tests": [
+    "python3.11",
+    "-B",
+    "-m",
+    "unittest",
+    "discover",
+    "-s",
+    "tests",
+    "-p",
+    "test_zen_syndromes.py"
+  ],
+  "syndrome_dependencies": {
+    "numpy": "1.26.4"
+  },
+  "script_sha256": "ad1dceef7cd1f2b7f34eef3102a14fdb0196f28e397c21c63528e3a0454ff046"
+}

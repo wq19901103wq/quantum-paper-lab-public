@@ -1,6 +1,6 @@
 # 逐篇实现清单
 
-共 64 篇，373 项运行记录（含本地模拟与分析）；完整复现 4 篇。
+共 64 篇，377 项运行记录（含本地模拟与分析）；完整复现 4 篇。
 
 查跨方向的论文、方法和原文，可打开 [AI × 量子计算逐篇书目](docs/AI_QUANTUM_PAPERS.md)。本表按实现登记统计。
 
@@ -13,8 +13,8 @@
 | [原子重排](directions/rearrangement/PAPERS.md) | 10 | 59 项运行记录；完整复现 0 篇 |
 | [成像、光镊生成与读出](directions/imaging-readout/PAPERS.md) | 7 | 39 项运行记录；完整复现 0 篇 |
 | [实验控制与自动优化](directions/control/PAPERS.md) | 28 | 144 项运行记录；完整复现 1 篇 |
-| [纠错与神经解码](directions/qec/PAPERS.md) | 17 | 122 项运行记录；完整复现 3 篇 |
-| [编译与调度](directions/compilation/PAPERS.md) | 2 | 9 项运行记录；完整复现 0 篇 |
+| [纠错与神经解码](directions/qec/PAPERS.md) | 17 | 125 项运行记录；完整复现 3 篇 |
+| [编译与调度](directions/compilation/PAPERS.md) | 2 | 10 项运行记录；完整复现 0 篇 |
 
 状态分布：
 
@@ -400,3 +400,7 @@
 - [Yan 附录 D.4 的增量推理](directions/qec/results/yan-incremental-20261215/metrics.json)：资源总量一致。267 周期在 350 MHz 下耗时 0.762857 μs，比表 16 低 0.007143 μs。 限制：没有共同频率能解释全部时间。尚缺作者 HLS 实现。
 - [RLIonS 表 I 和图 3 的 MQT 搬运步数](directions/compilation/results/rlions-mqt-20261215/metrics.json)：422 条动作序列全部完成，正文表 I 的 30 行和补表 393 行全部吻合。相对启发式减少 19.754%，原文为 19.8%。 限制：图 3 降幅 13.942% 对原文 14.0%，超差。两题 SAT 初态不同。
 - [RLIonS 图 4–6 和表 III 的规模效应](directions/compilation/results/rlions-qv-20261215/metrics.json)：图 4–6 的 84 个均值和表 III 的 5 项规模上限吻合。6 至 50 比特的步数降幅从 16.197% 增至 36.286%。 限制：没有重训策略或按原文时限重新搜索，图中置信区间未复现。
+- [AlphaQubit 扩展数据图 2a 的三态读出](directions/qec/results/alpha-readout-20261215/metrics.json)：三态读出密度的 183 个折点全部吻合，图注先验下的后验有 833/1035 项吻合。 限制：泄漏先验改为 0.1% 时后验吻合，仅作诊断。图注为 0.5%，未确认作图配置。距离 3 的归档读数对应约 0.1348% 的等效先验。
+- [BDSW 图 19 的非对称噪声恢复](directions/qec/results/bdsw-coherent-20261215/metrics.json)：单错空间的 1024 项交叉通道残差均为 0，90 种单位置噪声与参照的最大通道误差为 6.67×10⁻¹⁶ 以内。 限制：单错空间的恒等恢复不能推广到任意双位置错误。
+- [RLIonS 图 4–6 的置信区间](directions/compilation/results/rlions-bands-20261215/metrics.json)：84 个均值与 167 个可读端点中的 164 个在容差内。 限制：图 4 的 3 个端点超差，图 6 缺 1 个下界顶点，绘图随机种子未知。
+- [Zen 图 24 的级联 Steane 电路](directions/qec/results/zen-concatenation-20261215/metrics.json)：得到原文的 49 个数据位、1 个逻辑位和码距 9，49 个状态稳定子全部符合。 限制：四故障内的零态恢复用到了额外三位报警块校验，假定末端测量理想。

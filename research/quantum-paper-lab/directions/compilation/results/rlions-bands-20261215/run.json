@@ -1,0 +1,60 @@
+{
+  "experiment": {
+    "id": "compilation-rlions-bands",
+    "direction": "compilation",
+    "script": "scripts/rlions_bands.py"
+  },
+  "status": "passed",
+  "result_kind": "archived_simulation_statistics",
+  "status_scope": "execution",
+  "exit_code": 0,
+  "paper_reproduced": false,
+  "scope": "对已仿真的 1200 道量子体积题固定分母，逐规模重算 95% 置信区间。",
+  "command": [
+    "python3.11",
+    "-B",
+    "scripts/rlions_bands.py",
+    "--output",
+    "replay/rlions-bands/metrics.json"
+  ],
+  "test_command": [
+    "python3.11",
+    "-B",
+    "-m",
+    "unittest",
+    "discover",
+    "-s",
+    "tests",
+    "-p",
+    "test_rlions_bands.py"
+  ],
+  "summary": "84 个均值与 167 个可读端点中的 164 个在容差内。",
+  "limitations": "图 4 的 3 个端点超差，图 6 缺 1 个下界顶点，绘图随机种子未知。",
+  "sha256": {
+    "references/rlions-qv.jsonl.gz": "7bbf4c437cbdcd5e4e7cb24799ff6745802a817fa0955546d96be6b0e668a6a0",
+    "results/rlions-bands-20261215/comparison.csv": "3298c86884ba72d8c3699839d7b7316ef3d4f5f2d0254d9c90ea80b92aa6b961",
+    "results/rlions-bands-20261215/metrics.json": "52b65676313de9c7c4cf11487af8779dc3d388eb81bc286b84cbd3326adae3bc",
+    "results/rlions-bands-20261215/protocol.md": "d5abd43bad783f40583efbdbcbaf965c4c0e4a037b402164e789808e3a92bd82",
+    "results/rlions-bands-20261215/reference.json": "6293225fdf26fea4f137428eab1a614e53ed7cd5d9aa1563f828d3b30cfd1fda",
+    "scripts/rlions_bands.py": "4401d276b0a8bbdb20eb68772977ac2f31e1ca3ea9a95fd54a83633dcfb297c6",
+    "scripts/rlions_bands_inputs.py": "dfeec7bdf3abef2578e3cb445184478ffa65259f089b5240199be69e5f5ce1d6",
+    "tests/test_rlions_bands.py": "7f016c9a22a20fb97f751a1052be4f4c4cef1c9394b809fc9bdd7fd6e5ff67f8"
+  },
+  "environment": {
+    "python": "3.11.15",
+    "packages": {}
+  },
+  "paper_id": "doi:10.1103/b7ck-8wh4",
+  "paper": "https://arxiv.org/pdf/2605.22463v1",
+  "paper_sha256": "fd6d8aa0a0396743b2abfd062d4c4fb64eb58d55e905eab03a95742afda00201",
+  "source": "https://github.com/m-schier/rlions/tree/61cc190395ff237ec31de9d72a8d596ee711270a",
+  "input_extraction": "Poppler 26.06.0",
+  "input_command": [
+    "python3.11",
+    "-B",
+    "scripts/rlions_bands_inputs.py",
+    "2605.22463v1.pdf"
+  ],
+  "input_stdout": "reference.json",
+  "script_sha256": "4401d276b0a8bbdb20eb68772977ac2f31e1ca3ea9a95fd54a83633dcfb297c6"
+}

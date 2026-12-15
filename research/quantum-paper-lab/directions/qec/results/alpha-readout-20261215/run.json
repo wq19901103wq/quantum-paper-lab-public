@@ -1,0 +1,92 @@
+{
+  "experiment": {
+    "id": "qec-alpha-readout",
+    "direction": "qec",
+    "script": "scripts/alpha_readout.py"
+  },
+  "status": "passed",
+  "result_kind": "readout_simulation",
+  "status_scope": "execution",
+  "exit_code": 0,
+  "paper_reproduced": false,
+  "scope": "按测量期间的跃迁时刻积分并抽样，核对三态密度和后验曲线。",
+  "command": [
+    "python3.11",
+    "-B",
+    "scripts/alpha_readout.py",
+    "--output",
+    "replay/alpha-readout/metrics.json"
+  ],
+  "test_command": [
+    "python3.11",
+    "-B",
+    "-m",
+    "unittest",
+    "discover",
+    "-s",
+    "tests",
+    "-p",
+    "test_alpha_readout.py"
+  ],
+  "summary": "三态读出密度的 183 个折点全部吻合，图注先验下的后验有 833/1035 项吻合。",
+  "limitations": "泄漏先验改为 0.1% 时后验吻合，仅作诊断。图注为 0.5%，未确认作图配置。距离 3 的归档读数对应约 0.1348% 的等效先验。",
+  "sha256": {
+    "results/alpha-readout-20261215/comparison.csv": "261f79adc72ff0452c1b6a404d48d49f1b6d332c50a43938d6de3695bf80860d",
+    "results/alpha-readout-20261215/comparison.png": "567f20e4395d8f7026b5091d88afabc41f468edf4d70bb53050eda7ae51e7b51",
+    "results/alpha-readout-20261215/metrics.json": "75c4ee75143b9b2899809b67c372b1cf8780dab1b90c954dcb20ec5e9e85c593",
+    "results/alpha-readout-20261215/prior.gz": "40bd6aa908470dd41b2237d46cdb5f917da4c472f82d8c64ad6ed42e753cf517",
+    "results/alpha-readout-20261215/priors.json": "9c68a61cf51639375307d849f96baa8d16c60bcc4c113f835e2f37b9102ea299",
+    "results/alpha-readout-20261215/protocol.md": "7e1068444f06f31f1d5c23e91c2800f7bfe234e9b43952d5aa8e918002a5627a",
+    "results/alpha-readout-20261215/reference.csv": "fd3ca6333e71ba3e216c0ab9498b568cb249a9beb41df44fe0a90038976d7962",
+    "scripts/alpha_prior.py": "165cfbd171f74bb5febdd0e4514fc9d598846e18118a8c59f1687e81375130ee",
+    "scripts/alpha_prior_inputs.py": "a52168cef085dd3c8331b76615b8d47b757b3e29817657790ef3878cebaab708",
+    "scripts/alpha_readout.py": "56ce7534e8e86ac7cf7226fc3cdfc66181feee2e8002fc64b43efcbdce7e6195",
+    "scripts/alpha_readout_inputs.py": "5440beb4961ba417117bdda98b072dd79de995a58d9a82d27e68f31808d3ff54",
+    "scripts/alpha_readout_plot.py": "b444f13561d960515e2a4c354cce807ad560c7eb726b08908a5468c777f22999",
+    "scripts/alphaqubit_data.py": "bf92e291c5f1ff8b7022bef009ab9e1d179baf2a248451fb4e129b557922c576",
+    "tests/test_alpha_readout.py": "fe8aab8b94bc89322bb7a7e684f8662b7e78ec461944c7803b969df305af5266"
+  },
+  "environment": {
+    "python": "3.11.15",
+    "packages": {}
+  },
+  "paper_id": "alphaqubit",
+  "paper": "https://pmc-oa-opendata.s3.amazonaws.com/PMC11602728.1/PMC11602728.1.pdf",
+  "paper_sha256": "565794ee61a72c7d62a6e094dbd60ed826ddced241bcb7c7d810ae18cc830e28",
+  "prior_command": [
+    "python3.11",
+    "-B",
+    "scripts/alpha_prior.py",
+    "--output",
+    "replay/alpha-readout/priors.json"
+  ],
+  "pairs_command": [
+    "python3.11",
+    "-B",
+    "scripts/alpha_prior_inputs.py",
+    "replay/source",
+    "replay/prior.gz"
+  ],
+  "pairs_dependencies": {
+    "numpy": "1.26.4"
+  },
+  "data": "https://storage.googleapis.com/gdm-qec/README",
+  "input_extraction": "Poppler 26.06.0",
+  "input_command": [
+    "python3.11",
+    "-B",
+    "scripts/alpha_readout_inputs.py",
+    "PMC11602728.1.pdf",
+    "reference.csv"
+  ],
+  "figure_command": [
+    "python3.11",
+    "-B",
+    "scripts/alpha_readout_plot.py",
+    "replay/alpha-readout"
+  ],
+  "plot_dependencies": {
+    "matplotlib": "3.11.2"
+  },
+  "script_sha256": "56ce7534e8e86ac7cf7226fc3cdfc66181feee2e8002fc64b43efcbdce7e6195"
+}

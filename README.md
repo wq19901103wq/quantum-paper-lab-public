@@ -12,9 +12,9 @@
 
 ## 仿真复现进展
 
-五个方向共登记 [64 篇论文](research/quantum-paper-lab/PAPERS.md)，**32 篇有仿真复现成果，其中 4 篇整篇达标、28 篇部分复现**。整篇达标要求模型、方法、基线、训练预算和结果选取规则与原文一致。部分复现按论文去重，下表的 27 篇加上单列的 [Sivak 等的图 5c](#图-5c-的规模效应)，每篇只算一次。公开实验数据的离线重算另列。
+五个方向共登记 [64 篇论文](research/quantum-paper-lab/PAPERS.md)，**33 篇有仿真复现成果，其中 4 篇整篇达标、29 篇部分复现**。整篇达标要求模型、方法、基线、训练预算和结果选取规则与原文一致。部分复现按论文去重，下表的 28 篇加上单列的 [Sivak 等的图 5c](#图-5c-的规模效应)，每篇只算一次。公开实验数据的离线重算另列。
 
-按运行进度统计，58 篇已有运行记录，包含整篇达标的 4 篇、运行了参考实现的 33 篇、跑通部分作者工程的 16 篇和跑通配套基线的 5 篇。其余 4 篇还缺实现条件，2 篇是背景或综述。可查阅 [373 条运行记录](research/quantum-paper-lab/catalog/runs.json)、[复算示例](research/quantum-paper-lab/docs/REPRODUCTION_DIAGNOSIS.md)和[外部依赖说明](SYNC_SCOPE.md)。
+按运行进度统计，58 篇已有运行记录，包含整篇达标的 4 篇、运行了参考实现的 33 篇、跑通部分作者工程的 16 篇和跑通配套基线的 5 篇。其余 4 篇还缺实现条件，2 篇是背景或综述。可查阅 [377 条运行记录](research/quantum-paper-lab/catalog/runs.json)、[复算示例](research/quantum-paper-lab/docs/REPRODUCTION_DIAGNOSIS.md)和[外部依赖说明](SYNC_SCOPE.md)。
 
 ### 整篇仿真达标
 
@@ -38,6 +38,7 @@
 
 | 论文与对照报告 | 复现到哪一步 |
 | --- | --- |
+| [Bausch 等，AlphaQubit](research/quantum-paper-lab/directions/qec/ALPHA_READOUT_COMPARISON.md) | 扩展数据图 2a 的三态密度 183/183 个折点吻合。按图注先验计算的后验有 833/1035 项吻合。未完成解码器训练。 |
 | [Schier 等，RLIonS 离子搬运](research/quantum-paper-lab/directions/compilation/RLIONS_QV_COMPARISON.md) | 按给定动作逐步仿真。6 至 50 比特的步数降幅从 16.197% 增至 36.286%，图 4–6 的 84 个均值和表 III 的 5 项上限均吻合。[表 I](research/quantum-paper-lab/directions/compilation/RLIONS_MQT_COMPARISON.md)的 30 行全部相同。图 3 一项均值超差，未重训。 |
 | [AtomFlow，原子搬运图 8](research/quantum-paper-lab/directions/rearrangement/ATOMFLOW_TIMELINE_COMPARISON.md) | 用作者保存的 22 次搬运轨迹计算，慢速 0 次等待、快速 21 次等待，与原图相同。88 个执行边界最大偏差为 0.714 像素。单次结果不代表表 I 的十次平均。 |
 | [Meier、Eastin 与 Knill，四比特码蒸馏](research/quantum-paper-lab/directions/qec/MEK_COMPARISON.md) | 图 5、6 的 1,638 个点和图 7 所列方案的成本、切换点均吻合。表 I 有 3 行超差。枚举 63 种顺序后，发现 6 段目标错误率可用更低成本达到。[表 I 高精度复算](research/quantum-paper-lab/directions/qec/MEK_PRECISION_COMPARISON.md)中，100 位精度和 506 种统一舍入规则均未超过 7/10 行。 |
@@ -75,6 +76,15 @@
 - **[144 比特 gross 码](research/quantum-paper-lab/directions/qec/LAHIRI_GROSS_COMPARISON.md)** 按附录给出的物理态制备，电路深度为 15，共 828 个双比特门。一至六阶均未出现未报警且超过纠错容限的故障。作者的逻辑位编号仍待确认。
 
 </details>
+
+### 从论文图形和归档样本复核仿真
+
+| 原文和复跑说明 | 对照结果 | 仍有差异或限制 |
+|---|---|---|
+| [AlphaQubit 扩展数据图 2a 的三态读出](research/quantum-paper-lab/directions/qec/ALPHA_READOUT_COMPARISON.md) | 三态读出密度的 183 个折点全部吻合，图注先验下的后验有 833/1035 项吻合。 | 泄漏先验改为 0.1% 时后验吻合，仅作诊断。图注为 0.5%，未确认作图配置。距离 3 的归档读数对应约 0.1348% 的等效先验。 |
+| [BDSW 图 19 的非对称噪声恢复](research/quantum-paper-lab/directions/qec/BDSW_COHERENT_COMPARISON.md) | 单错空间的 1024 项交叉通道残差均为 0，90 种单位置噪声与参照的最大通道误差为 6.67×10⁻¹⁶ 以内。 | 单错空间的恒等恢复不能推广到任意双位置错误。 |
+| [RLIonS 图 4–6 的置信区间](research/quantum-paper-lab/directions/compilation/RLIONS_BANDS_COMPARISON.md) | 84 个均值与 167 个可读端点中的 164 个在容差内。 | 图 4 的 3 个端点超差，图 6 缺 1 个下界顶点，绘图随机种子未知。 |
+| [Zen 图 24 的级联 Steane 电路](research/quantum-paper-lab/directions/qec/ZEN_CONCATENATION_COMPARISON.md) | 得到原文的 49 个数据位、1 个逻辑位和码距 9，49 个状态稳定子全部符合。 | 四故障内的零态恢复用到了额外三位报警块校验，假定末端测量理想。 |
 
 ### 从原始电路、训练日志和解码计数复核论文
 

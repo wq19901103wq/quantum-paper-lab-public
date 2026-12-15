@@ -1,0 +1,51 @@
+{
+  "experiment": {
+    "id": "qec-bdsw-coherent",
+    "direction": "qec",
+    "script": "scripts/bdsw_coherent.py"
+  },
+  "status": "passed",
+  "result_kind": "channel_simulation",
+  "status_scope": "execution",
+  "exit_code": 0,
+  "paper_reproduced": false,
+  "scope": "从式（91）和（92）的码字固定恢复操作，逐项计算完整逻辑通道。",
+  "command": [
+    "python3.11",
+    "-B",
+    "scripts/bdsw_coherent.py",
+    "--output",
+    "replay/bdsw-coherent/metrics.json"
+  ],
+  "test_command": [
+    "python3.11",
+    "-B",
+    "-m",
+    "unittest",
+    "discover",
+    "-s",
+    "tests",
+    "-p",
+    "test_bdsw_coherent.py"
+  ],
+  "summary": "单错空间的 1024 项交叉通道残差均为 0，90 种单位置噪声与参照的最大通道误差为 6.67×10⁻¹⁶ 以内。",
+  "limitations": "单错空间的恒等恢复不能推广到任意双位置错误。",
+  "sha256": {
+    "results/bdsw-coherent-20261215/comparison.csv": "1eb09ef8fe60b76c3a24c07e60b6207caf8c0f58c7dea6b1be7bb42b621b35e6",
+    "results/bdsw-coherent-20261215/metrics.json": "7f0aca87478f45ca6ee4e46a0108ccf2ae666ee7d9f14277414fe6ff742e7b46",
+    "results/bdsw-coherent-20261215/protocol.md": "4a7f6c5f1cb3cd14fbebb6013066f0534021b3ce2be77b879020ab3099914d5a",
+    "scripts/bdsw_codewords.py": "fc88f8ae7de9f9113deb9defd3005d744d1aa6a6bbc9e17b8c075b8d51676c01",
+    "scripts/bdsw_coherent.py": "c30116cf9a41d6afec84e28e8817cc09511f3aeabbad0074969a6041fc917307",
+    "scripts/bdsw_five.py": "6e557c83573f5f502c8e167c244a70b0b6f0e4cc31723b5dc84dcc6024072630",
+    "scripts/bdsw_recovery.py": "95cf6e955fada190a32b547ddfadd9b0d6b2aa5878bec25b1a985af575afa416",
+    "tests/test_bdsw_coherent.py": "dcf5da802f302d2f9c2e8d1f672653703e6c99990aee38c794e1142a168a7bf9"
+  },
+  "environment": {
+    "python": "3.11.15",
+    "packages": {}
+  },
+  "paper_id": "arxiv:quant-ph/9604024",
+  "paper": "https://arxiv.org/pdf/quant-ph/9604024v2",
+  "paper_sha256": "425cdf3207761ede8d8e87d1b64194e9cbfa99dbf7007200d520f725096c9e3a",
+  "script_sha256": "c30116cf9a41d6afec84e28e8817cc09511f3aeabbad0074969a6041fc917307"
+}

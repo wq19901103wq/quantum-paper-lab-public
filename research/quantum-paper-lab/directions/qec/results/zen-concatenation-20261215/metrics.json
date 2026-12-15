@@ -1,0 +1,118 @@
+{
+  "source": {
+    "paper": "Zen et al., PRX 15, 041012 (2025), Fig. 24 / Appendix Q.2",
+    "figure8a_gates": "references/zen-fig21-steane.json:circuits.all.gates",
+    "base_gate_count": {
+      "H": 3,
+      "CX": 11
+    }
+  },
+  "counts": {
+    "fig8a_H": 3,
+    "fig8a_CX": 11,
+    "inner_H": 24,
+    "inner_CX": 88,
+    "outer_H": 21,
+    "outer_CX": 77,
+    "total_H": 45,
+    "total_CX": 165,
+    "total_gates": 210,
+    "inner_blocks": 8,
+    "data_blocks": 7,
+    "alarm_blocks": 1,
+    "data_qubits": 49,
+    "alarm_qubits": 7,
+    "inner_prep_flags": 8,
+    "total_physical_qubits": 64
+  },
+  "code": {
+    "inner": {
+      "n": 7,
+      "k": 1,
+      "d": 3,
+      "weight3_logicals_per_axis": 7
+    },
+    "outer": {
+      "n": 7,
+      "k": 1,
+      "d": 3,
+      "weight3_logicals_per_axis": 7
+    },
+    "concatenated": {
+      "n": 49,
+      "k": 1,
+      "d": 9,
+      "stabilizer_generators": 48,
+      "stabilizer_rank": 48,
+      "min_weight_logicals_per_axis": 9,
+      "minimal_logical_count_X": 2401,
+      "minimal_logical_count_Z": 2401,
+      "proof": "outer logical >=3 blocks, inner logical >=3 qubits: 3*3=9"
+    }
+  },
+  "ideal": {
+    "checked_state_stabilizers": 49,
+    "state_stabilizers_plus1": 49,
+    "logical_Z_expectation": 1,
+    "logical_X_expectation": 0,
+    "inner_prep_flags_all_Z_plus1": true,
+    "alarm_block": {
+      "inner_stabilizers_plus1": 6,
+      "logical_Z_expectation": 1,
+      "logical_X_expectation": 0,
+      "physical_Z_plus1_count": 0,
+      "all_physical_zero_required": false
+    },
+    "note": "alarm is block logical Z parity; physical Z readings are not all zero"
+  },
+  "single_fault": {
+    "assumptions": [
+      "one nonidentity physical Pauli after one elementary H or CX among all 210 gates",
+      "ideal state initialization and measurement; no multi-fault or 4-fault enumeration",
+      "alarm = inner Fig.8(a) flag Z flip or odd X/Y parity in outer block 7",
+      "state_weight minimises modulo <code stabilizers, Z_L>; code_weight modulo code stabilizers",
+      "distance-9 guarantee: code_weight <= 4; larger weights may still be decodable"
+    ],
+    "cases": 2610,
+    "alarmed": 1128,
+    "alarm_inner_flags": 512,
+    "alarm_outer_block": 712,
+    "unflagged": 1482,
+    "two_level_css_decoder": {
+      "X": 0,
+      "Z": 128
+    },
+    "unflagged_state_weight_le1": 452,
+    "unflagged_state_weight_le4": 1347,
+    "unflagged_code_weight_le4": 1219,
+    "unflagged_state_weight_lt_code": 128,
+    "unflagged_state_le4_code_gt4": 128,
+    "unflagged_inner_single_error_decodable": 1156,
+    "unflagged_state_weight_counts": {
+      "0": 119,
+      "1": 333,
+      "2": 176,
+      "3": 337,
+      "4": 382,
+      "5": 116,
+      "6": 19
+    },
+    "unflagged_code_weight_counts": {
+      "0": 95,
+      "1": 321,
+      "2": 176,
+      "3": 263,
+      "4": 364,
+      "5": 116,
+      "6": 101,
+      "7": 10,
+      "9": 36
+    }
+  },
+  "invisible_flip": {
+    "single_signatures": 1165,
+    "through_two": 623214,
+    "min_through_four": null,
+    "witness": []
+  }
+}

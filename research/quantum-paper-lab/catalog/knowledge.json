@@ -4909,6 +4909,49 @@
       "topic_ids": [
         "compilation"
       ]
+    },
+    {
+      "id": "alpha-readout-comparison",
+      "path": "directions/qec/ALPHA_READOUT_COMPARISON.md",
+      "title": "AlphaQubit 扩展数据图 2a 的三态读出",
+      "category": "implementation",
+      "summary": "按测量期间的跃迁时刻积分并抽样，核对三态密度和后验曲线。",
+      "topic_ids": [
+        "neural-decoding"
+      ]
+    },
+    {
+      "id": "bdsw-coherent-comparison",
+      "path": "directions/qec/BDSW_COHERENT_COMPARISON.md",
+      "title": "BDSW 图 19 的非对称噪声恢复",
+      "category": "implementation",
+      "summary": "从式（91）和（92）的码字固定恢复操作，逐项计算完整逻辑通道。",
+      "topic_ids": [
+        "noise-qec",
+        "reproduction-methods"
+      ]
+    },
+    {
+      "id": "rlions-bands-comparison",
+      "path": "directions/compilation/RLIONS_BANDS_COMPARISON.md",
+      "title": "RLIonS 图 4–6 的置信区间",
+      "category": "implementation",
+      "summary": "对已仿真的 1200 道量子体积题固定分母，逐规模重算 95% 置信区间。",
+      "topic_ids": [
+        "compilation"
+      ]
+    },
+    {
+      "id": "zen-concatenation-comparison",
+      "path": "directions/qec/ZEN_CONCATENATION_COMPARISON.md",
+      "title": "Zen 图 24 的级联 Steane 电路",
+      "category": "implementation",
+      "summary": "逐门仿真 8 个输入块和外层横向门，分别检查理想零态、故障恢复和观测歧义。",
+      "topic_ids": [
+        "noise-qec",
+        "compilation",
+        "reproduction-methods"
+      ]
     }
   ],
   "search_goal_groups": [
@@ -8350,7 +8393,8 @@
         "cmda-online-comparison",
         "cmda-peeling-comparison",
         "graphqec-statistics-comparison",
-        "yan-incremental-comparison"
+        "yan-incremental-comparison",
+        "alpha-readout-comparison"
       ],
       "relations": [
         {
@@ -8537,6 +8581,11 @@
           "catalog": "runs",
           "id": "qec-yan-incremental",
           "reason": "按表 14–16 重算资源、逐段时长和共同频率范围。"
+        },
+        {
+          "catalog": "runs",
+          "id": "qec-alpha-readout",
+          "reason": "按测量期间的跃迁时刻积分并抽样，核对三态密度和后验曲线。"
         }
       ]
     },
@@ -8641,7 +8690,9 @@
         "zen-layouts-comparison",
         "bdsw-recovery-comparison",
         "mek-blocks-comparison",
-        "lahiri-rowspace-comparison"
+        "lahiri-rowspace-comparison",
+        "bdsw-coherent-comparison",
+        "zen-concatenation-comparison"
       ],
       "relations": [
         {
@@ -9073,6 +9124,16 @@
           "catalog": "runs",
           "id": "qec-lahiri-rowspace",
           "reason": "扩大到所有保持两类校验行空间的物理置换，检验逻辑读数。"
+        },
+        {
+          "catalog": "runs",
+          "id": "qec-bdsw-coherent",
+          "reason": "从式（91）和（92）的码字固定恢复操作，逐项计算完整逻辑通道。"
+        },
+        {
+          "catalog": "runs",
+          "id": "qec-zen-concatenation",
+          "reason": "逐门仿真 8 个输入块和外层横向门，分别检查理想零态、故障恢复和观测歧义。"
         }
       ]
     },
@@ -9712,7 +9773,9 @@
         "zen-layouts-comparison",
         "lahiri-rowspace-comparison",
         "rlions-mqt-comparison",
-        "rlions-qv-comparison"
+        "rlions-qv-comparison",
+        "rlions-bands-comparison",
+        "zen-concatenation-comparison"
       ],
       "relations": [
         {
@@ -9804,6 +9867,16 @@
           "catalog": "runs",
           "id": "compilation-rlions-qv",
           "reason": "模拟 X、Q 两类芯片上已归档的量子体积电路，比较每档平均用时和最大可解规模。"
+        },
+        {
+          "catalog": "runs",
+          "id": "compilation-rlions-bands",
+          "reason": "对已仿真的 1200 道量子体积题固定分母，逐规模重算 95% 置信区间。"
+        },
+        {
+          "catalog": "runs",
+          "id": "qec-zen-concatenation",
+          "reason": "逐门仿真 8 个输入块和外层横向门，分别检查理想零态、故障恢复和观测歧义。"
         }
       ]
     },
@@ -10348,7 +10421,9 @@
         "zen-layouts-comparison",
         "bdsw-recovery-comparison",
         "mek-blocks-comparison",
-        "lahiri-rowspace-comparison"
+        "lahiri-rowspace-comparison",
+        "bdsw-coherent-comparison",
+        "zen-concatenation-comparison"
       ],
       "relations": [
         {
@@ -11195,6 +11270,16 @@
           "catalog": "runs",
           "id": "qec-lahiri-rowspace",
           "reason": "扩大到所有保持两类校验行空间的物理置换，检验逻辑读数。"
+        },
+        {
+          "catalog": "runs",
+          "id": "qec-bdsw-coherent",
+          "reason": "从式（91）和（92）的码字固定恢复操作，逐项计算完整逻辑通道。"
+        },
+        {
+          "catalog": "runs",
+          "id": "qec-zen-concatenation",
+          "reason": "逐门仿真 8 个输入块和外层横向门，分别检查理想零态、故障恢复和观测歧义。"
         }
       ]
     },
@@ -27459,7 +27544,8 @@
         "zen-channels-comparison",
         "zen-grid-comparison",
         "zen-shor-comparison",
-        "zen-layouts-comparison"
+        "zen-layouts-comparison",
+        "zen-concatenation-comparison"
       ],
       "title": "Quantum Circuit Discovery for Fault-Tolerant Logical State Preparation with Reinforcement Learning",
       "authors": [
@@ -27946,7 +28032,8 @@
         "bdsw-symplectic-comparison",
         "bdsw-formation-comparison",
         "bdsw-random-comparison",
-        "bdsw-recovery-comparison"
+        "bdsw-recovery-comparison",
+        "bdsw-coherent-comparison"
       ],
       "version": "arXiv:quant-ph/9604024v2，1996-08-08",
       "reading_level": "selected-sections",

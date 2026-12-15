@@ -18,6 +18,8 @@ Agent 先读[阅读与数据指南](docs/AGENT_GUIDE.md)，用[机器可读知�
 
 ## 当前内容
 
+[AlphaQubit 的三态读出仿真](directions/qec/ALPHA_READOUT_COMPARISON.md)与扩展数据图 2a 上图的 183 个密度折点吻合。下图按图注先验计算尚有 202 个后验读数超差。解码器训练未完成。
+
 RLIonS 在[表 I 的 30 类电路](directions/compilation/RLIONS_MQT_COMPARISON.md)上平均少用 19.754% 的搬运步数。按已给定的动作仿真，[图 4–6 的 84 个均值和表 III](directions/compilation/RLIONS_QV_COMPARISON.md)吻合，未重训策略。
 
 [Zen 图 10](directions/qec/ZEN_LAYOUTS_COMPARISON.md)的八种布局全部复现。[Peters 图 7](directions/control/PETERS_TRAINING_COMPARISON.md)的 106 个蓝点和标准误均吻合，九成奖励的时间取决于统计窗口。[Hu 等表 1](directions/qec/GRAPHQEC_STATISTICS_COMPARISON.md)的 19 项仿真计数重算与独立基线分列。[七篇论文的发现与修正](docs/REPRODUCTION_DIAGNOSIS.md#怎样从公开程序复核原图和统计量)
@@ -38,7 +40,7 @@ RLIonS 在[表 I 的 30 类电路](directions/compilation/RLIONS_MQT_COMPARISON.
 
 [五篇论文的新对照](docs/REPRODUCTION_DIAGNOSIS.md#先判断一项改动最多能解释多少偏差)包括成像窗口、压缩光谱、猫码、W 态和原子传态。成像算法的误报和漏报需要同一个阈值，72 组中有 56 组无法只靠阈值对齐。
 
-五个方向共登记 64 篇论文，373 项运行。按论文去重，32 篇有仿真复现成果，其中 4 篇整篇达标、28 篇部分复现。[Braunstein 等](directions/control/DOMAINS_COMPARISON.md)的图 1–5 说明，在原文的贝尔检验中，传态保真度高于 2/3 也可能不违反不等式。两篇研究魔态蒸馏。[Bravyi–Kitaev](directions/qec/BRAVYI_KITAEV_COMPARISON.md) 给出两套协议的输入错误率阈值，[Bravyi–Haah](directions/qec/BRAVYI_HAAH_COMPARISON.md) 比较 28 个精度目标下的平均成本。[Bennett 等的纠缠纯化](directions/qec/BBPSSW_DOMAIN_COMPARISON.md)按首次约定达标，图 1 的 114 个顶点和 101 个公式采样点均吻合。[Deutsch 等](directions/qec/DEJMPS_BREEDING_COMPARISON.md)两幅图达标，正文约千倍的比较条件仍不明确，保留为部分复现。
+五个方向共登记 64 篇论文，377 项运行。按论文去重，33 篇有仿真复现成果，其中 4 篇整篇达标、29 篇部分复现。[Braunstein 等](directions/control/DOMAINS_COMPARISON.md)的图 1–5 说明，在原文的贝尔检验中，传态保真度高于 2/3 也可能不违反不等式。两篇研究魔态蒸馏。[Bravyi–Kitaev](directions/qec/BRAVYI_KITAEV_COMPARISON.md) 给出两套协议的输入错误率阈值，[Bravyi–Haah](directions/qec/BRAVYI_HAAH_COMPARISON.md) 比较 28 个精度目标下的平均成本。[Bennett 等的纠缠纯化](directions/qec/BBPSSW_DOMAIN_COMPARISON.md)按首次约定达标，图 1 的 114 个顶点和 101 个公式采样点均吻合。[Deutsch 等](directions/qec/DEJMPS_BREEDING_COMPARISON.md)两幅图达标，正文约千倍的比较条件仍不明确，保留为部分复现。
 
 [AtomFlow 图 8](directions/rearrangement/ATOMFLOW_TIMELINE_COMPARISON.md)按作者保存的 22 次搬运轨迹重算快慢两套执行时间。两种速度的 88 个起止边界均与原图相差不到 1 像素。[怎么找到这份输入](docs/RESEARCH_PRACTICE.md#网上找到的实现怎样判断能不能用)
 

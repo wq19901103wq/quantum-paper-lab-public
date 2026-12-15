@@ -2021,6 +2021,34 @@
       "environment": "../control/.deps/bk98",
       "script": "scripts/rlions_qv.py",
       "scope": "模拟 X、Q 两类芯片上已归档的量子体积电路，比较每档平均用时和最大可解规模。"
+    },
+    {
+      "id": "qec-alpha-readout",
+      "direction": "qec",
+      "environment": ".deps/loss-env",
+      "script": "scripts/alpha_readout.py",
+      "scope": "按测量期间的跃迁时刻积分并抽样，核对三态密度和后验曲线。"
+    },
+    {
+      "id": "qec-bdsw-coherent",
+      "direction": "qec",
+      "environment": ".deps/loss-env",
+      "script": "scripts/bdsw_coherent.py",
+      "scope": "从式（91）和（92）的码字固定恢复操作，逐项计算完整逻辑通道。"
+    },
+    {
+      "id": "compilation-rlions-bands",
+      "direction": "compilation",
+      "environment": "../control/.deps/bk98",
+      "script": "scripts/rlions_bands.py",
+      "scope": "对已仿真的 1200 道量子体积题固定分母，逐规模重算 95% 置信区间。"
+    },
+    {
+      "id": "qec-zen-concatenation",
+      "direction": "qec",
+      "environment": ".deps/loss-env",
+      "script": "scripts/zen_concatenation.py",
+      "scope": "逐门仿真 8 个输入块和外层横向门，分别检查理想零态、故障恢复和观测歧义。"
     }
   ]
 }
