@@ -1,6 +1,6 @@
 # 逐篇实现清单
 
-共 64 篇，381 项运行记录（含本地模拟与分析）；完整复现 4 篇。
+共 64 篇，384 项运行记录（含本地模拟与分析）；完整复现 4 篇。
 
 查跨方向的论文、方法和原文，可打开 [AI × 量子计算逐篇书目](docs/AI_QUANTUM_PAPERS.md)。本表按实现登记统计。
 
@@ -12,8 +12,8 @@
 | --- | ---: | --- |
 | [原子重排](directions/rearrangement/PAPERS.md) | 10 | 60 项运行记录；完整复现 0 篇 |
 | [成像、光镊生成与读出](directions/imaging-readout/PAPERS.md) | 7 | 39 项运行记录；完整复现 0 篇 |
-| [实验控制与自动优化](directions/control/PAPERS.md) | 28 | 146 项运行记录；完整复现 1 篇 |
-| [纠错与神经解码](directions/qec/PAPERS.md) | 17 | 126 项运行记录；完整复现 3 篇 |
+| [实验控制与自动优化](directions/control/PAPERS.md) | 28 | 147 项运行记录；完整复现 1 篇 |
+| [纠错与神经解码](directions/qec/PAPERS.md) | 17 | 128 项运行记录；完整复现 3 篇 |
 | [编译与调度](directions/compilation/PAPERS.md) | 2 | 10 项运行记录；完整复现 0 篇 |
 
 状态分布：
@@ -408,3 +408,6 @@
 - [Sivak 图 5c 的两组灵敏度场](directions/qec/results/sivak-fields-20261216/metrics.json)：图 5c 的速度变化为 −2.73%，原图为 −3.99%。两组相差 9.08 个百分点，计数标准误为 9.55 个百分点。 限制：共享理想参照只占两组差值方差的 0.13%。仍不能确定变化方向，未增加训练或解码次数。
 - [Zhang 图 10 读图误差对图 19 的影响](directions/control/results/zhang-intervals-20261216/metrics.json)：图 10 每支输入允许 ±0.05330 dB 后，图 19 四组基线的 48 个非零点中有 25 个与原图线宽相交。另有共同参数可同时容纳 12 个非零点。 限制：逐点输入偏移只用于诊断。原四组固定参数均未同时复现方块与三角。
 - [一维原子重排表 3 的装载分布](directions/rearrangement/results/ppo-loading-20261216/metrics.json)：300 位点时，原表 A* 为 2452±405 步。失败计零时，独立装载为 2436.94±404.27 步，固定 60% 装载为 2423.49±283.56 步。 限制：固定装载是本地诊断。原 A* 的具体实现和初态未知，PPO 训练尚未达标。
+- [宽带传态图 4 的耦合腔](directions/control/results/broadband-cavity-20261215/metrics.json)：图 5 和图 7 的量子曲线 576 点及经典线 50 点全部在半线宽内。按正文频率计算保真度为 0.815239，原文为 0.815。 限制：用正文的 MHz 数值换算得到 0.501266，与采用的 0.56 仍相差 −0.058734。
+- [猫码图 7 的逐门仿真](directions/qec/results/cat-network-20261215/metrics.json)：五比特猫码的 1024 种错误均得到预期的综合征、相位与 Bell 标签。临界保真度为 0.809643912，表 I 为 0.80964。 限制：图 8 的曲线与注 [36] 中的两层阈值差异仍未解决。
+- [BDSW 图 12 的三方共享](directions/qec/results/bdsw-sharing-20261215/metrics.json)：两份边缘的单态保真度均为 5/8。按标签保留的比例为 1/2，保真度为 1，与正文一致。 限制：保留操作需要位置标签。式（48）的单向零产率依赖不可克隆定理，有限次模拟不能证明渐近上界。

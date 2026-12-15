@@ -2077,6 +2077,27 @@
       "environment": ".venv-rl",
       "script": "scripts/ppo_loading.py",
       "scope": "按左右两半的装载数计算最短合法移动的均值和标准差，比较独立装载与固定总数。"
+    },
+    {
+      "id": "control-broadband-cavity",
+      "direction": "control",
+      "environment": ".deps/bk98",
+      "script": "scripts/broadband_cavity.py",
+      "scope": "从耦合腔场推到图 5、7 的保真度，比较无损系数、有损对易关系和频率换算。"
+    },
+    {
+      "id": "qec-cat-network",
+      "direction": "qec",
+      "environment": "../control/.deps/bk98",
+      "script": "scripts/cat_network.py",
+      "scope": "穷举物理错误，按复振幅解码和投影，核对联合分布和表 I 的单层阈值。"
+    },
+    {
+      "id": "qec-bdsw-sharing",
+      "direction": "qec",
+      "environment": "../control/.deps/bk98",
+      "script": "scripts/bdsw_sharing.py",
+      "scope": "用三比特密度矩阵求两体边缘，分别枚举固定一半和独立分配下的联合测量。"
     }
   ]
 }

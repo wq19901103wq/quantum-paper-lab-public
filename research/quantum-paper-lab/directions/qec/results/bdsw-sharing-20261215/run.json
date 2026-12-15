@@ -1,0 +1,48 @@
+{
+  "experiment": {
+    "id": "qec-bdsw-sharing",
+    "direction": "qec",
+    "script": "scripts/bdsw_sharing.py"
+  },
+  "status": "passed",
+  "result_kind": "density_matrix_simulation",
+  "status_scope": "execution",
+  "exit_code": 0,
+  "paper_reproduced": false,
+  "scope": "用三比特密度矩阵求两体边缘，分别枚举固定一半和独立分配下的联合测量。",
+  "command": [
+    "python3.11",
+    "-B",
+    "scripts/bdsw_sharing.py",
+    "--output",
+    "replay/bdsw-sharing/metrics.json"
+  ],
+  "test_command": [
+    "python3.11",
+    "-B",
+    "-m",
+    "unittest",
+    "discover",
+    "-s",
+    "tests",
+    "-p",
+    "test_bdsw_sharing.py"
+  ],
+  "summary": "两份边缘的单态保真度均为 5/8。按标签保留的比例为 1/2，保真度为 1，与正文一致。",
+  "limitations": "保留操作需要位置标签。式（48）的单向零产率依赖不可克隆定理，有限次模拟不能证明渐近上界。",
+  "sha256": {
+    "results/bdsw-hashing-20261214/metrics.json": "4d2d20ade256f95b6002fc15c7ef8e500d03df6db596108179e1fc1537188f5b",
+    "results/bdsw-sharing-20261215/comparison.csv": "ab41455519bd939597cdd6c311e0f469c19d14d6123fd63873c6b0dc7d6657ad",
+    "results/bdsw-sharing-20261215/metrics.json": "faf0f21abd0954ab72a115ceae55eaf0e75e9a04eb428c895678568edf05e3f9",
+    "results/bdsw-sharing-20261215/protocol.md": "b5c73acca1bffd7b296e296be0acfe31f74de268ac7cee21adab763d9b644869",
+    "scripts/bdsw_sharing.py": "6b3b76eb06b8d5ddfc7d62c7c42fa1bb8af8aba2131cee56927f305a704f3c05",
+    "tests/test_bdsw_sharing.py": "af04d338b4031a9276f1cb917c7505d151a07dd623443db6c9c22a0fd0f60d56"
+  },
+  "environment": {
+    "python": "3.11.15",
+    "packages": {}
+  },
+  "paper_id": "arxiv:quant-ph/9604024",
+  "paper": "https://arxiv.org/pdf/quant-ph/9604024v2#page=41",
+  "script_sha256": "6b3b76eb06b8d5ddfc7d62c7c42fa1bb8af8aba2131cee56927f305a704f3c05"
+}

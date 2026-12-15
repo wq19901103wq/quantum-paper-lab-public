@@ -1,0 +1,48 @@
+{
+  "experiment": {
+    "id": "qec-cat-network",
+    "direction": "qec",
+    "script": "scripts/cat_network.py"
+  },
+  "status": "passed",
+  "result_kind": "circuit_simulation",
+  "status_scope": "execution",
+  "exit_code": 0,
+  "paper_reproduced": false,
+  "scope": "穷举物理错误，按复振幅解码和投影，核对联合分布和表 I 的单层阈值。",
+  "command": [
+    "python3.11",
+    "-B",
+    "scripts/cat_network.py",
+    "--output",
+    "replay/cat-network/metrics.json"
+  ],
+  "test_command": [
+    "python3.11",
+    "-B",
+    "-m",
+    "unittest",
+    "discover",
+    "-s",
+    "tests",
+    "-p",
+    "test_cat_network.py"
+  ],
+  "summary": "五比特猫码的 1024 种错误均得到预期的综合征、相位与 Bell 标签。临界保真度为 0.809643912，表 I 为 0.80964。",
+  "limitations": "图 8 的曲线与注 [36] 中的两层阈值差异仍未解决。",
+  "sha256": {
+    "results/cat-network-20261215/comparison.csv": "d6fbf351abb837b0debf871a1b9b15536cfe5934ee85b8dd90670784be2486bf",
+    "results/cat-network-20261215/metrics.json": "6049d2592f1473e014e29cc0db01057a45a769eea94e33cc473254d290b8f721",
+    "results/cat-network-20261215/protocol.md": "e0f9931d23596a5330288f3b9b223af2157d26baeb943fc21518c2f971b789cb",
+    "scripts/cat_capacity.py": "f665914bb3917154cf1b4eea489ec523841da300f108898fd67bd086f43da01a",
+    "scripts/cat_network.py": "3772ec53f0d0886d7d766036f55bb8cf5c7b7a5269f3f662f3586a69f2f9fc25",
+    "tests/test_cat_network.py": "81420bf584c8caa172a2b1550bd2fd4d88b210059ec55b1bdf87574c25bfcbf3"
+  },
+  "environment": {
+    "python": "3.11.15",
+    "packages": {}
+  },
+  "paper_id": "arxiv:quant-ph/9706061",
+  "paper": "https://arxiv.org/pdf/quant-ph/9706061v3#page=29",
+  "script_sha256": "3772ec53f0d0886d7d766036f55bb8cf5c7b7a5269f3f662f3586a69f2f9fc25"
+}

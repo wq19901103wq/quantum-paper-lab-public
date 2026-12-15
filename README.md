@@ -14,7 +14,7 @@
 
 五个方向共登记 [64 篇论文](research/quantum-paper-lab/PAPERS.md)，**34 篇有仿真复现成果，其中 4 篇整篇达标、30 篇部分复现**。整篇达标要求模型、方法、基线、训练预算和结果选取规则与原文一致。部分复现按论文去重，下表的 29 篇加上单列的 [Sivak 等的图 5c](#图-5c-的规模效应)，每篇只算一次。公开实验数据的离线重算另列。
 
-按运行进度统计，58 篇已有运行记录，包含整篇达标的 4 篇、运行了参考实现的 33 篇、跑通部分作者工程的 16 篇和跑通配套基线的 5 篇。其余 4 篇还缺实现条件，2 篇是背景或综述。可查阅 [381 条运行记录](research/quantum-paper-lab/catalog/runs.json)、[复算示例](research/quantum-paper-lab/docs/REPRODUCTION_DIAGNOSIS.md)和[外部依赖说明](SYNC_SCOPE.md)。
+按运行进度统计，58 篇已有运行记录，包含整篇达标的 4 篇、运行了参考实现的 33 篇、跑通部分作者工程的 16 篇和跑通配套基线的 5 篇。其余 4 篇还缺实现条件，2 篇是背景或综述。可查阅 [384 条运行记录](research/quantum-paper-lab/catalog/runs.json)、[复算示例](research/quantum-paper-lab/docs/REPRODUCTION_DIAGNOSIS.md)和[外部依赖说明](SYNC_SCOPE.md)。
 
 ### 整篇仿真达标
 
@@ -78,7 +78,15 @@
 
 </details>
 
-### 相同输入条件下的补充比较
+### 从量子态与光路直接计算
+
+| 原文和复跑说明 | 对照结果 | 仍有差异或限制 |
+|---|---|---|
+| [宽带传态图 4 的耦合腔](research/quantum-paper-lab/directions/control/BROADBAND_CAVITY_COMPARISON.md) | 图 5 和图 7 的量子曲线 576 点及经典线 50 点全部在半线宽内。按正文频率计算保真度为 0.815239，原文为 0.815。 | 用正文的 MHz 数值换算得到 0.501266，与采用的 0.56 仍相差 −0.058734。 |
+| [猫码图 7 的逐门仿真](research/quantum-paper-lab/directions/qec/CAT_NETWORK_COMPARISON.md) | 五比特猫码的 1024 种错误均得到预期的综合征、相位与 Bell 标签。临界保真度为 0.809643912，表 I 为 0.80964。 | 图 8 的曲线与注 [36] 中的两层阈值差异仍未解决。 |
+| [BDSW 图 12 的三方共享](research/quantum-paper-lab/directions/qec/BDSW_SHARING_COMPARISON.md) | 两份边缘的单态保真度均为 5/8。按标签保留的比例为 1/2，保真度为 1，与正文一致。 | 保留操作需要位置标签。式（48）的单向零产率依赖不可克隆定理，有限次模拟不能证明渐近上界。 |
+
+### 输入条件与测量误差的影响
 
 | 原文和复跑说明 | 对照结果 | 仍有差异或限制 |
 |---|---|---|

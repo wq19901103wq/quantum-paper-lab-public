@@ -1,0 +1,48 @@
+{
+  "experiment": {
+    "id": "control-broadband-cavity",
+    "direction": "control",
+    "script": "scripts/broadband_cavity.py"
+  },
+  "status": "passed",
+  "result_kind": "coupled_cavity_simulation",
+  "status_scope": "execution",
+  "exit_code": 0,
+  "paper_reproduced": false,
+  "scope": "从耦合腔场推到图 5、7 的保真度，比较无损系数、有损对易关系和频率换算。",
+  "command": [
+    "python3.11",
+    "-B",
+    "scripts/broadband_cavity.py",
+    "--output",
+    "replay/broadband-cavity/metrics.json"
+  ],
+  "test_command": [
+    "python3.11",
+    "-B",
+    "-m",
+    "unittest",
+    "discover",
+    "-s",
+    "tests",
+    "-p",
+    "test_broadband_cavity.py"
+  ],
+  "summary": "图 5 和图 7 的量子曲线 576 点及经典线 50 点全部在半线宽内。按正文频率计算保真度为 0.815239，原文为 0.815。",
+  "limitations": "用正文的 MHz 数值换算得到 0.501266，与采用的 0.56 仍相差 −0.058734。",
+  "sha256": {
+    "results/broadband-20261214/reference.csv": "e2daa4957a05e408cd9924de1883e600b6f32f380169210b83367c1ab3167ac6",
+    "results/broadband-cavity-20261215/comparison.csv": "33bd80253992944cc0a50d8c2fb3011fbb064b1374bad69d66263521e8ad41f1",
+    "results/broadband-cavity-20261215/metrics.json": "8d3d1ad2a81352d3451fcd2cfd4da086184265c38826fbf0da69b1b0c9ce4649",
+    "results/broadband-cavity-20261215/protocol.md": "7c54f8ceede19848642890bf3c8d674b630971528ed14175cb3aace5c4f580df",
+    "scripts/broadband_cavity.py": "5d7898978006a54b8ebb1c70dac6f1ca76a1ad6bbfdc86a24684a07744fa8b50",
+    "tests/test_broadband_cavity.py": "714d90f3298701fda82546953f3bc397962ba4eef9a8027acbcc4a490adafdba"
+  },
+  "environment": {
+    "python": "3.11.15",
+    "packages": {}
+  },
+  "paper_id": "doi:10.1103/PhysRevA.62.022309",
+  "paper": "https://arxiv.org/pdf/quant-ph/9902030v2#page=9",
+  "script_sha256": "5d7898978006a54b8ebb1c70dac6f1ca76a1ad6bbfdc86a24684a07744fa8b50"
+}

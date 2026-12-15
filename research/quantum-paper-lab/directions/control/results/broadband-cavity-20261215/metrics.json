@@ -1,0 +1,82 @@
+{
+  "experiment": "broadband-cavity",
+  "paper_reproduced": false,
+  "scope": "Fig. 4 cavity to Figs. 5/7; Eqs. (27)-(35), (62), (74)-(78)",
+  "reference_sha256": "e2daa4957a05e408cd9924de1883e600b6f32f380169210b83367c1ab3167ac6",
+  "lossless_eq29": {
+    "max_abs_error": 8.881784197001252e-16,
+    "tolerance": 1e-12,
+    "samples": 62,
+    "passed": true
+  },
+  "lossy_commutation": {
+    "max_abs_error": 1.7763568394002505e-15,
+    "tolerance": 1e-12,
+    "samples": 186,
+    "passed": true,
+    "expected": "diag(1,-1); exact critical point excluded"
+  },
+  "figures": {
+    "fig5_classical": {
+      "points": 25,
+      "within": 25,
+      "max_abs_delta": 1.6334193237987904e-06
+    },
+    "fig5_quantum": {
+      "points": 291,
+      "within": 291,
+      "max_abs_delta": 1.817731753117613e-05
+    },
+    "fig7_classical": {
+      "points": 25,
+      "within": 25,
+      "max_abs_delta": 1.6334193237987904e-06
+    },
+    "fig7_quantum": {
+      "points": 285,
+      "within": 285,
+      "max_abs_delta": 1.4100043350562252e-05
+    }
+  },
+  "critical": {
+    "fig5_variance": 0.0,
+    "fig5_fidelity": 1.0,
+    "fig7_variance": 0.26185567010309285,
+    "fig7_fidelity": 0.8842297174111212,
+    "fig7_expected": 0.8842297174111212,
+    "passed": true
+  },
+  "eq62": {
+    "pump": 0.77,
+    "beta": 0.9,
+    "eta2": 0.97,
+    "text_omega": 0.56,
+    "mhz_omega": 0.5012658227848102,
+    "omega_delta": -0.05873417721518981,
+    "omega_tolerance": 0.005,
+    "omega_within": false,
+    "text_variance": 0.453267247065228,
+    "text_fidelity": 0.8152393516819423,
+    "mhz_variance": 0.423638849359046,
+    "mhz_fidelity": 0.8252054552306416,
+    "frequency_sets_fidelity_delta": 0.009966103548699312,
+    "printed_variance": 0.453,
+    "printed_fidelity": 0.815,
+    "printed_tolerance": 0.0005
+  },
+  "bandwidth_reassessment": "not performed; retain prior continuous-root judgment",
+  "checks": {
+    "lossless_eq29": true,
+    "lossy_commutation": true,
+    "figures_5_7": true,
+    "critical": true,
+    "eq62_conversion": false,
+    "eq62_printed_values": true
+  },
+  "limitations": [
+    "Only Figs. 5 and 7; entanglement-swapping Fig. 6 is outside this scope.",
+    "Linear cavity noise with independent vacuum and detection inefficiency only.",
+    "Digitized EPS coordinates are compared within half the printed linewidth.",
+    "Discrete scan diagnostics do not override the continuous bandwidth judgment."
+  ]
+}

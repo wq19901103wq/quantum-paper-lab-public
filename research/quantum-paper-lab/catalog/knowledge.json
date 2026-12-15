@@ -4995,6 +4995,41 @@
       "topic_ids": [
         "rearrangement"
       ]
+    },
+    {
+      "id": "broadband-cavity-comparison",
+      "path": "directions/control/BROADBAND_CAVITY_COMPARISON.md",
+      "title": "宽带传态图 4 的耦合腔",
+      "category": "implementation",
+      "summary": "从耦合腔场推到图 5、7 的保真度，比较无损系数、有损对易关系和频率换算。",
+      "topic_ids": [
+        "kimble-lab",
+        "quantum-networks",
+        "quantum-squeezing",
+        "reproduction-methods"
+      ]
+    },
+    {
+      "id": "cat-network-comparison",
+      "path": "directions/qec/CAT_NETWORK_COMPARISON.md",
+      "title": "猫码图 7 的逐门仿真",
+      "category": "implementation",
+      "summary": "穷举物理错误，按复振幅解码和投影，核对联合分布和表 I 的单层阈值。",
+      "topic_ids": [
+        "noise-qec",
+        "reproduction-methods"
+      ]
+    },
+    {
+      "id": "bdsw-sharing-comparison",
+      "path": "directions/qec/BDSW_SHARING_COMPARISON.md",
+      "title": "BDSW 图 12 的三方共享",
+      "category": "implementation",
+      "summary": "用三比特密度矩阵求两体边缘，分别枚举固定一半和独立分配下的联合测量。",
+      "topic_ids": [
+        "noise-qec",
+        "reproduction-methods"
+      ]
     }
   ],
   "search_goal_groups": [
@@ -8736,7 +8771,9 @@
         "lahiri-rowspace-comparison",
         "bdsw-coherent-comparison",
         "zen-concatenation-comparison",
-        "sivak-fields-comparison"
+        "sivak-fields-comparison",
+        "cat-network-comparison",
+        "bdsw-sharing-comparison"
       ],
       "relations": [
         {
@@ -9183,6 +9220,16 @@
           "catalog": "runs",
           "id": "qec-sivak-fields",
           "reason": "固定训练轨迹与十二个中心，重算两组灵敏度场的规模效应和共用计数的影响。"
+        },
+        {
+          "catalog": "runs",
+          "id": "qec-cat-network",
+          "reason": "穷举物理错误，按复振幅解码和投影，核对联合分布和表 I 的单层阈值。"
+        },
+        {
+          "catalog": "runs",
+          "id": "qec-bdsw-sharing",
+          "reason": "用三比特密度矩阵求两体边缘，分别枚举固定一半和独立分配下的联合测量。"
         }
       ]
     },
@@ -10486,7 +10533,10 @@
         "bdsw-coherent-comparison",
         "zen-concatenation-comparison",
         "sivak-fields-comparison",
-        "zhang-intervals-comparison"
+        "zhang-intervals-comparison",
+        "broadband-cavity-comparison",
+        "cat-network-comparison",
+        "bdsw-sharing-comparison"
       ],
       "relations": [
         {
@@ -11353,6 +11403,21 @@
           "catalog": "runs",
           "id": "control-zhang-intervals",
           "reason": "对图 10 的压缩与反压缩输入传播读图误差，检验图 19 的共同光学参数。"
+        },
+        {
+          "catalog": "runs",
+          "id": "control-broadband-cavity",
+          "reason": "从耦合腔场推到图 5、7 的保真度，比较无损系数、有损对易关系和频率换算。"
+        },
+        {
+          "catalog": "runs",
+          "id": "qec-cat-network",
+          "reason": "穷举物理错误，按复振幅解码和投影，核对联合分布和表 I 的单层阈值。"
+        },
+        {
+          "catalog": "runs",
+          "id": "qec-bdsw-sharing",
+          "reason": "用三比特密度矩阵求两体边缘，分别枚举固定一半和独立分配下的联合测量。"
         }
       ]
     },
@@ -11946,7 +12011,8 @@
         "neutral-motion-grid-comparison",
         "w-tangent-comparison",
         "zhang-coupled-comparison",
-        "zhang-intervals-comparison"
+        "zhang-intervals-comparison",
+        "broadband-cavity-comparison"
       ],
       "relations": [
         {
@@ -13900,6 +13966,11 @@
           "catalog": "runs",
           "id": "control-zhang-intervals",
           "reason": "对图 10 的压缩与反压缩输入传播读图误差，检验图 19 的共同光学参数。"
+        },
+        {
+          "catalog": "runs",
+          "id": "control-broadband-cavity",
+          "reason": "从耦合腔场推到图 5、7 的保真度，比较无损系数、有损对易关系和频率换算。"
         }
       ]
     },
@@ -14180,7 +14251,8 @@
         "neutral-motion-grid-comparison",
         "w-tangent-comparison",
         "zhang-coupled-comparison",
-        "zhang-intervals-comparison"
+        "zhang-intervals-comparison",
+        "broadband-cavity-comparison"
       ],
       "relations": [
         {
@@ -14537,6 +14609,11 @@
           "catalog": "runs",
           "id": "control-zhang-intervals",
           "reason": "对图 10 的压缩与反压缩输入传播读图误差，检验图 19 的共同光学参数。"
+        },
+        {
+          "catalog": "runs",
+          "id": "control-broadband-cavity",
+          "reason": "从耦合腔场推到图 5、7 的保真度，比较无损系数、有损对易关系和频率换算。"
         }
       ]
     },
@@ -14944,7 +15021,8 @@
         "qnd-phase-comparison",
         "takeno-gain-comparison",
         "bk-projection-comparison",
-        "qnd-spectrum-comparison"
+        "qnd-spectrum-comparison",
+        "broadband-cavity-comparison"
       ],
       "relations": [
         {
@@ -15116,6 +15194,11 @@
           "catalog": "runs",
           "id": "control-qnd-spectrum",
           "reason": "核对 101 个原图顶点、纵轴归一化和整个跟踪比例区间。"
+        },
+        {
+          "catalog": "runs",
+          "id": "control-broadband-cavity",
+          "reason": "从耦合腔场推到图 5、7 的保真度，比较无损系数、有损对易关系和频率换算。"
         }
       ]
     },
@@ -20858,7 +20941,8 @@
         "kimble-bibliography",
         "kimble-lab",
         "broadband-comparison",
-        "broadband-grid-comparison"
+        "broadband-grid-comparison",
+        "broadband-cavity-comparison"
       ],
       "related_source_ids": [
         "kimble-author-feed"
@@ -28119,7 +28203,8 @@
         "bdsw-formation-comparison",
         "bdsw-random-comparison",
         "bdsw-recovery-comparison",
-        "bdsw-coherent-comparison"
+        "bdsw-coherent-comparison",
+        "bdsw-sharing-comparison"
       ],
       "version": "arXiv:quant-ph/9604024v2，1996-08-08",
       "reading_level": "selected-sections",
@@ -28150,7 +28235,8 @@
         "cat-strokes-comparison",
         "cat-bezier-comparison",
         "cat-flatten-comparison",
-        "cat-caps-comparison"
+        "cat-caps-comparison",
+        "cat-network-comparison"
       ],
       "version": "arXiv:quant-ph/9706061v3，1998-11-03",
       "reading_level": "selected-sections",
