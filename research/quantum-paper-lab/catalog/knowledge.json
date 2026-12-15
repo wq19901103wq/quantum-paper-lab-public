@@ -4293,6 +4293,61 @@
       "topic_ids": [
         "rearrangement"
       ]
+    },
+    {
+      "id": "bbpssw-domain-comparison",
+      "path": "directions/qec/BBPSSW_DOMAIN_COMPARISON.md",
+      "title": "Bennett 等的纠缠纯化",
+      "category": "implementation",
+      "summary": "按原半线宽与公式容差，独立用四比特密度矩阵重算图 1 和式 (7)–(10)。",
+      "topic_ids": [
+        "noise-qec",
+        "reproduction-methods"
+      ]
+    },
+    {
+      "id": "dejmps-breeding-comparison",
+      "path": "directions/qec/DEJMPS_BREEDING_COMPARISON.md",
+      "title": "Deutsch 等的存留率和净产率",
+      "category": "implementation",
+      "summary": "区分图 2 十轮存留与另接渐近 breeding 的净产率。",
+      "topic_ids": [
+        "noise-qec",
+        "reproduction-methods"
+      ]
+    },
+    {
+      "id": "mek-switches-comparison",
+      "path": "directions/qec/MEK_SWITCHES_COMPARISON.md",
+      "title": "Meier 等的图 7 和表 I",
+      "category": "implementation",
+      "summary": "从图 7 的原始坐标反演成本和切换点，与表 I 的舍入区间逐项比较。",
+      "topic_ids": [
+        "noise-qec",
+        "reproduction-methods"
+      ]
+    },
+    {
+      "id": "ppm-columns-comparison",
+      "path": "directions/rearrangement/PPM_COLUMNS_COMPARISON.md",
+      "title": "Li 等的矩形阵列调度",
+      "category": "implementation",
+      "summary": "在已有 5,000 个相同输入上比较走廊调度和同列并行补足。",
+      "topic_ids": [
+        "rearrangement"
+      ]
+    },
+    {
+      "id": "qnd-phase-comparison",
+      "path": "directions/control/QND_PHASE_COMPARISON.md",
+      "title": "Kimble 等图 4 的固定压缩角",
+      "category": "implementation",
+      "summary": "仿真式 (52) 的三种等价写法，逐点区分输入角、读出角和臂腔相位。",
+      "topic_ids": [
+        "kimble-lab",
+        "quantum-squeezing",
+        "reproduction-methods"
+      ]
     }
   ],
   "search_goal_groups": [
@@ -7942,7 +7997,10 @@
         "bbpssw-netqasm-comparison",
         "bbpssw-adaptive-comparison",
         "cat-bezier-comparison",
-        "mek-leading-comparison"
+        "mek-leading-comparison",
+        "bbpssw-domain-comparison",
+        "dejmps-breeding-comparison",
+        "mek-switches-comparison"
       ],
       "relations": [
         {
@@ -8259,6 +8317,21 @@
           "catalog": "runs",
           "id": "qec-mek-leading",
           "reason": "用同一组首项近似检验表 I 全部十行，再与图 5、6 交叉比较。"
+        },
+        {
+          "catalog": "runs",
+          "id": "qec-bbpssw-domain",
+          "reason": "按原半线宽与公式容差，独立用四比特密度矩阵重算图 1 和式 (7)–(10)。"
+        },
+        {
+          "catalog": "runs",
+          "id": "qec-dejmps-breeding",
+          "reason": "区分图 2 十轮存留与另接渐近 breeding 的净产率。"
+        },
+        {
+          "catalog": "runs",
+          "id": "qec-mek-switches",
+          "reason": "从图 7 的原始坐标反演成本和切换点，与表 I 的舍入区间逐项比较。"
         }
       ]
     },
@@ -8431,7 +8504,8 @@
         "atomflow-timeline-comparison",
         "qrm-pipeline-comparison",
         "tetris-paired-comparison",
-        "ppo-sampling-comparison"
+        "ppo-sampling-comparison",
+        "ppm-columns-comparison"
       ],
       "relations": [
         {
@@ -8663,6 +8737,11 @@
           "catalog": "runs",
           "id": "rearrangement-ppo-sampling",
           "reason": "对 1,000 回合最短路均值求单侧概率上界，分开失败记零和仅可达两种统计。"
+        },
+        {
+          "catalog": "runs",
+          "id": "rearrangement-ppm-columns",
+          "reason": "在已有 5,000 个相同输入上比较走廊调度和同列并行补足。"
         }
       ]
     },
@@ -9348,7 +9427,11 @@
         "mek-leading-comparison",
         "takeno-squares-comparison",
         "boozer-branching-comparison",
-        "cpf-inputs-comparison"
+        "cpf-inputs-comparison",
+        "bbpssw-domain-comparison",
+        "dejmps-breeding-comparison",
+        "mek-switches-comparison",
+        "qnd-phase-comparison"
       ],
       "relations": [
         {
@@ -10015,6 +10098,26 @@
           "catalog": "runs",
           "id": "control-cpf-inputs",
           "reason": "保持光子等权，检验图 2b 五点是否允许同一原子输入权重。"
+        },
+        {
+          "catalog": "runs",
+          "id": "qec-bbpssw-domain",
+          "reason": "按原半线宽与公式容差，独立用四比特密度矩阵重算图 1 和式 (7)–(10)。"
+        },
+        {
+          "catalog": "runs",
+          "id": "qec-dejmps-breeding",
+          "reason": "区分图 2 十轮存留与另接渐近 breeding 的净产率。"
+        },
+        {
+          "catalog": "runs",
+          "id": "qec-mek-switches",
+          "reason": "从图 7 的原始坐标反演成本和切换点，与表 I 的舍入区间逐项比较。"
+        },
+        {
+          "catalog": "runs",
+          "id": "control-qnd-phase",
+          "reason": "仿真式 (52) 的三种等价写法，逐点区分输入角、读出角和臂腔相位。"
         }
       ]
     },
@@ -10595,7 +10698,8 @@
         "w-asymmetric-comparison",
         "w-orthogonal-comparison",
         "boozer-branching-comparison",
-        "cpf-inputs-comparison"
+        "cpf-inputs-comparison",
+        "qnd-phase-comparison"
       ],
       "relations": [
         {
@@ -12484,6 +12588,11 @@
           "catalog": "runs",
           "id": "control-cpf-inputs",
           "reason": "保持光子等权，检验图 2b 五点是否允许同一原子输入权重。"
+        },
+        {
+          "catalog": "runs",
+          "id": "control-qnd-phase",
+          "reason": "仿真式 (52) 的三种等价写法，逐点区分输入角、读出角和臂腔相位。"
         }
       ]
     },
@@ -13452,7 +13561,8 @@
         "takeno-frequency-comparison",
         "dense-bounds-comparison",
         "qnd-minimax-comparison",
-        "takeno-squares-comparison"
+        "takeno-squares-comparison",
+        "qnd-phase-comparison"
       ],
       "relations": [
         {
@@ -13604,6 +13714,11 @@
           "catalog": "runs",
           "id": "control-takeno-squares",
           "reason": "在图注泵浦下求压缩和反压缩同时允许的损耗区间。"
+        },
+        {
+          "catalog": "runs",
+          "id": "control-qnd-phase",
+          "reason": "仿真式 (52) 的三种等价写法，逐点区分输入角、读出角和臂腔相位。"
         }
       ]
     },
@@ -19076,7 +19191,8 @@
         "kimble-resources",
         "qnd-optics-comparison",
         "qnd-fixed-comparison",
-        "qnd-minimax-comparison"
+        "qnd-minimax-comparison",
+        "qnd-phase-comparison"
       ],
       "related_source_ids": [
         "kimble-author-feed"
@@ -24794,7 +24910,8 @@
         "dejmps-stopping-comparison",
         "dejmps-boundary-comparison",
         "dejmps-convergence-comparison",
-        "dejmps-netqasm-comparison"
+        "dejmps-netqasm-comparison",
+        "dejmps-breeding-comparison"
       ],
       "version": "arXiv:quant-ph/9604039v1，1996-04-30",
       "reading_level": "selected-sections",
@@ -24826,7 +24943,8 @@
         "bbpssw-grid-comparison",
         "bbpssw-segments-comparison",
         "bbpssw-netqasm-comparison",
-        "bbpssw-adaptive-comparison"
+        "bbpssw-adaptive-comparison",
+        "bbpssw-domain-comparison"
       ],
       "version": "arXiv:quant-ph/9511027v2，1995-11-22",
       "reading_level": "selected-sections",
@@ -26535,7 +26653,8 @@
         "mek-precision-comparison",
         "mek-envelope-comparison",
         "mek-continuum-comparison",
-        "mek-leading-comparison"
+        "mek-leading-comparison",
+        "mek-switches-comparison"
       ],
       "version": "arXiv:1204.4221v1，2012-04-18",
       "reading_level": "selected-sections",

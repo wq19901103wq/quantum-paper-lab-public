@@ -18,7 +18,7 @@ Agent 先读[阅读与数据指南](docs/AGENT_GUIDE.md)，用[机器可读知�
 
 ## 当前内容
 
-五个方向共登记 64 篇论文，318 项运行。按论文去重，31 篇有仿真复现成果，其中 3 篇整篇达标、28 篇部分复现。[Braunstein 等](directions/control/DOMAINS_COMPARISON.md)的图 1–5 说明，在原文的贝尔检验中，传态保真度高于 2/3 也可能不违反不等式。另两篇研究魔态蒸馏。[Bravyi–Kitaev](directions/qec/BRAVYI_KITAEV_COMPARISON.md) 给出两套协议的输入错误率阈值，[Bravyi–Haah](directions/qec/BRAVYI_HAAH_COMPARISON.md) 比较 28 个精度目标下的平均成本。纠缠提纯方面，[Deutsch 等的图 1、2](directions/qec/DEJMPS_COMPARISON.md)和[Bennett 等的式 (7)–(10)](directions/qec/BBPSSW_COMPARISON.md)达标，两篇都保留为部分复现。
+五个方向共登记 64 篇论文，323 项运行。按论文去重，31 篇有仿真复现成果，其中 4 篇整篇达标、27 篇部分复现。[Braunstein 等](directions/control/DOMAINS_COMPARISON.md)的图 1–5 说明，在原文的贝尔检验中，传态保真度高于 2/3 也可能不违反不等式。两篇研究魔态蒸馏。[Bravyi–Kitaev](directions/qec/BRAVYI_KITAEV_COMPARISON.md) 给出两套协议的输入错误率阈值，[Bravyi–Haah](directions/qec/BRAVYI_HAAH_COMPARISON.md) 比较 28 个精度目标下的平均成本。[Bennett 等的纠缠纯化](directions/qec/BBPSSW_DOMAIN_COMPARISON.md)按首次约定达标，图 1 的 114 个顶点和 101 个公式采样点均吻合。[Deutsch 等](directions/qec/DEJMPS_BREEDING_COMPARISON.md)两幅图达标，正文约千倍的比较条件仍不明确，保留为部分复现。
 
 [AtomFlow 图 8](directions/rearrangement/ATOMFLOW_TIMELINE_COMPARISON.md)按作者保存的 22 次搬运轨迹重算快慢两套执行时间。两种速度的 88 个起止边界均与原图相差不到 1 像素。[怎么找到这份输入](docs/RESEARCH_PRACTICE.md#网上找到的实现怎样判断能不能用)
 

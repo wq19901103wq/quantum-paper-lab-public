@@ -1,0 +1,69 @@
+{
+  "experiment": {
+    "id": "qec-bbpssw-domain",
+    "direction": "qec",
+    "script": "scripts/bbpssw_domain.py"
+  },
+  "status": "passed",
+  "result_kind": "paper_reproduction",
+  "status_scope": "execution",
+  "exit_code": 0,
+  "paper_reproduced": true,
+  "scope": "按原半线宽与公式容差，独立用四比特密度矩阵重算图 1 和式 (7)–(10)。",
+  "command": [
+    "python3.11",
+    "-B",
+    "scripts/bbpssw_domain.py",
+    "--output",
+    "replay/bbpssw-domain/metrics.json"
+  ],
+  "test_command": [
+    "python3.11",
+    "-B",
+    "-m",
+    "unittest",
+    "discover",
+    "-s",
+    "tests",
+    "-p",
+    "test_bbpssw*.py"
+  ],
+  "summary": "图 1 的 114 个顶点全部在半线宽内，101 个公式采样点最大误差 1.14×10⁻¹⁵。阈值 0.810710375，勘误下界 5/9。",
+  "limitations": "沿用从 E 横坐标推断的步长，原绘图程序未知。连续解直接比较 113/114，折线严格舍入 78/114，另查中点 106/110。",
+  "sha256": {
+    "results/bbpssw-20261214/examples.csv": "cba41393cc94486d6e91aaca05088f8ad5775435e0b5b0d9ec3133708a105a74",
+    "results/bbpssw-20261214/figure1.csv": "e88c1b6de7187fe9411d5160befc07f1fd59ca22a397b3e230a8569ff7da380a",
+    "results/bbpssw-20261214/formulas.csv": "91cb77f2a6989cc9b9758517c6be9c686fabf9f7c2398bc3e5190c5cd3d27aca",
+    "results/bbpssw-20261214/protocol.md": "23edaf89e53afeb931fd01d66d7c53709caa2cc29763f487973fc7af15f6ca31",
+    "results/bbpssw-20261214/vertices.csv": "8d8cdcf0fb828db5bc881ef66947398694ce3e23c7435ddac62bbae272fe6856",
+    "results/bbpssw-adaptive-20261215/metrics.json": "04e37d3e8c4b7e33d3a316603fe9783e6fe48dfd78be742afcb4d974c4657e34",
+    "results/bbpssw-domain-20261215/comparison.csv": "728e60c2830a11a9fc3205c4f290f50b30a5557240ebb6a8dd5056eff553d35c",
+    "results/bbpssw-domain-20261215/gate-protocol.md": "8131a3fac3ef41ac911a84c961252cab00ca6055044b6b83470509dc5d14304d",
+    "results/bbpssw-domain-20261215/gate_examples.csv": "cba41393cc94486d6e91aaca05088f8ad5775435e0b5b0d9ec3133708a105a74",
+    "results/bbpssw-domain-20261215/gate_formulas.csv": "91cb77f2a6989cc9b9758517c6be9c686fabf9f7c2398bc3e5190c5cd3d27aca",
+    "results/bbpssw-domain-20261215/gate_nodes.csv": "a2de567133193b421687b65c4794e8730ad136504b7755b62032ae99032242fd",
+    "results/bbpssw-domain-20261215/gate_points.csv": "b2459429115c5a9175655fdcf6f96b6c60f5aa980aaed17bd4acf7bf01acb63d",
+    "results/bbpssw-domain-20261215/gates.json": "9c3ab0c82e64a2076f07feb564c922dc5894562f78142eb9ac0cbd683e37e904",
+    "results/bbpssw-domain-20261215/gates.png": "44666268676afe96d71d013ff8f98be929982f0b47fe18f37fd6e847e5d8f8ab",
+    "results/bbpssw-domain-20261215/metrics.json": "41a315ccf6719d9b2c0e194d59f2da892aadcfff333ccb9e7c5c39dcfa080a2d",
+    "results/bbpssw-domain-20261215/protocol.md": "9f15bead0a1cd692037eabbc412d9007dfc7109c42c2e241cf5f337ea0cce069",
+    "scripts/bbpssw.py": "1d8c908128e370ea972c72efc90529e0e1be5c369401285280e2ebd1ea6e8ac7",
+    "scripts/bbpssw_adaptive.py": "69753dd1447f09884010dde177c98e385242ddf908abe89040f544c453cf7051",
+    "scripts/bbpssw_compare.py": "01d2dcef46f5ee1a1b1c2ecaa6e79a89a37f84b541166d6e9162805bf02ef116",
+    "scripts/bbpssw_domain.py": "fa966b57d97f97fe17315581db8b218bef06d12d5ad495c2f8b2b4a9376db109",
+    "scripts/bbpssw_domain_check.py": "1fa2c1919ce4e00529b1923fcc356840590ddb92cfc57a19bd9d41b0e6ecd19a",
+    "scripts/bbpssw_grid.py": "962b07b093e9e81b17bffb6eb3af053c8ea86b08ebb2b8d8759205903a4a2a42",
+    "scripts/bbpssw_segments.py": "b5065b503680ed592b1974f17c09b3e4afb70b2148eda9ec5d232049c538fbcf",
+    "tests/test_bbpssw_domain.py": "d87d498d4f3d12bbb59562c9f6c78e5dd4c015a256e28c312bb19b1c26fc3eed",
+    "tests/test_bbpssw_domain_check.py": "4c45bb4e9c8aa7f239345563b5c1732f75c4fb32b6f1a36cf25befccec0a3c0b"
+  },
+  "environment": {
+    "python": "3.11",
+    "packages": {
+      "numpy": "1.26.4",
+      "matplotlib": "3.9.4"
+    }
+  },
+  "source_figure_sha256": "471f884ef935b5a4465d66f31c12729750ca044144b06680219b60057fdbe859",
+  "script_sha256": "fa966b57d97f97fe17315581db8b218bef06d12d5ad495c2f8b2b4a9376db109"
+}

@@ -1,0 +1,47 @@
+{
+  "experiment": {
+    "id": "control-qnd-phase",
+    "direction": "control",
+    "script": "scripts/qnd_phase.py"
+  },
+  "status": "passed",
+  "result_kind": "diagnostic",
+  "status_scope": "execution",
+  "exit_code": 0,
+  "paper_reproduced": false,
+  "scope": "仿真式 (52) 的三种等价写法，逐点区分输入角、读出角和臂腔相位。",
+  "command": [
+    "python3.11",
+    "-B",
+    "scripts/qnd_phase.py",
+    "--output",
+    "replay/qnd-phase/metrics.json"
+  ],
+  "test_command": [
+    "python3.11",
+    "-B",
+    "-m",
+    "unittest",
+    "discover",
+    "-s",
+    "tests",
+    "-p",
+    "test_qnd_phase.py"
+  ],
+  "summary": "三种写法都只通过 14/101 点，最大相对偏差 27.477%。",
+  "limitations": "改用臂腔相位可通过 26 点，最大偏差增至 45.329%。15 项比较均未覆盖整条虚线。",
+  "sha256": {
+    "results/qnd-optics-20261215/comparison.csv": "91eca2f6819bfc0e80cc83f3f1f6036ee7beada5c136aedf63eed22ebef7284e",
+    "results/qnd-optics-20261215/reference.csv": "4e6f21a7773bbd626054ca89f7172cf90084cf1b5a3c1152362d999757b6cb2a",
+    "results/qnd-phase-20261215/comparison.csv": "900c61b3fd2e757032197f4102140469278d6aa532de8e10580bee8799648a67",
+    "results/qnd-phase-20261215/metrics.json": "702efddf06f1434599d4e657d70e6e7d913876a5849a269fb131bbc05c6e9faa",
+    "results/qnd-phase-20261215/protocol.md": "bb9896406cdd40fb155057b5710f4d8275f01dcd292a7deb66a7d5af044c4449",
+    "scripts/qnd_phase.py": "ec6d5433f3fb5a5db57113f0e1b3e8b8323ef66d166459435f11430a59faec53",
+    "tests/test_qnd_phase.py": "b00f23e3ec923e220f76398a0457e96024a6fec805eb14521ffafa0a5cad9025"
+  },
+  "environment": {
+    "python": "3.11",
+    "packages": {}
+  },
+  "script_sha256": "ec6d5433f3fb5a5db57113f0e1b3e8b8323ef66d166459435f11430a59faec53"
+}

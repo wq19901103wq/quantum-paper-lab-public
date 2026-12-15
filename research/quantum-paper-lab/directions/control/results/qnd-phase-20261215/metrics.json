@@ -1,0 +1,247 @@
+{
+  "subject": "Fig. 4 fixed-angle (dashed) curve, gr-qc/0008026v2: which writing of the Eq. (52) angle reproduces the curve",
+  "protocol": {
+    "p": 1.0,
+    "s": 0.1,
+    "tolerance_amplitude": 0.03,
+    "tolerance_unit": "relative amplitude |A/paper - 1|",
+    "unit": "amplitude sqrt(Sh)/h_SQL after the Fig. 4 /x division",
+    "selection": "all 101 archived PDF-polyline vertices (curve 'fixed')",
+    "reference_sha256": "4e6f21a7773bbd626054ca89f7172cf90084cf1b5a3c1152362d999757b6cb2a",
+    "verification_sha256_on_load": "4e6f21a7773bbd626054ca89f7172cf90084cf1b5a3c1152362d999757b6cb2a",
+    "sign_convention": "local lambda = -paper lambda; paper fixed lambda=-pi/4 ~ local +pi/4; paper SI optimum lambda=-Phi ~ local +Phi",
+    "no_fitting": "closed-form evaluation only; no point-by-point fitting, no parameter search, no covariance search (see qnd-fixed / qnd-minimax)"
+  },
+  "point_count": 101,
+  "eq52_writings": {
+    "direct": "W=[s(K+1)^2+(K-1)^2/s]/(4K)",
+    "rotated": "W=(1+K^2)/(2K)[cosh2R - sinh2R cos2(lam-Phi)], lam=+pi/4 local",
+    "multiplier": "W=[cosh2R - sinh2R sin2Phi](1/K+K)/2",
+    "max_relative_spread_across_writings": 3.870136985366219e-15
+  },
+  "schemes": {
+    "eq52_direct": {
+      "pass_3pct": 14,
+      "max_rel_error": 0.27476780850271076,
+      "mean_rel_error": 0.1875352497495571,
+      "worst_point": {
+        "x": 1.405444196756429,
+        "paper": 1.0183809458639552,
+        "model": 1.298199246579912,
+        "rel_error": 0.27476780850271076
+      },
+      "basis": "paper",
+      "model": "Eq. (52) fixed lam=-pi/4 (paper) / +pi/4 (local), phase readout; direct writing W=[s(K+1)^2+(K-1)^2/s]/4K"
+    },
+    "eq52_rotated": {
+      "pass_3pct": 14,
+      "max_rel_error": 0.27476780850271076,
+      "mean_rel_error": 0.18753524974955704,
+      "worst_point": {
+        "x": 1.405444196756429,
+        "paper": 1.0183809458639552,
+        "model": 1.298199246579912,
+        "rel_error": 0.27476780850271076
+      },
+      "basis": "paper",
+      "model": "same curve, rotated/phase writing W=(1+K^2)/2K [cosh2R - sinh2R cos2(lam-Phi)], lam=+pi/4 local"
+    },
+    "eq52_multiplier": {
+      "pass_3pct": 14,
+      "max_rel_error": 0.27476780850271076,
+      "mean_rel_error": 0.18753524974955693,
+      "worst_point": {
+        "x": 1.405444196756429,
+        "paper": 1.0183809458639552,
+        "model": 1.298199246579912,
+        "rel_error": 0.27476780850271076
+      },
+      "basis": "paper",
+      "model": "same curve, multiplier writing W=[cosh2R - sinh2R sin2Phi] (1/K+K)/2"
+    },
+    "si_p1": {
+      "pass_3pct": 8,
+      "max_rel_error": 0.8313414821401776,
+      "mean_rel_error": 0.6686111753614731,
+      "worst_point": {
+        "x": 10.07002096446341,
+        "paper": 9.486871041672371,
+        "model": 1.6000416090157323,
+        "rel_error": 0.8313414821401776
+      },
+      "basis": "paper",
+      "model": "Eq. (48) squeezed input & frequency-optimal angle (paper lam=-Phi, local +Phi), phase readout, p=1"
+    },
+    "vo_p1": {
+      "pass_3pct": 0,
+      "max_rel_error": 1.2328231044152187,
+      "mean_rel_error": 0.5741967421094797,
+      "worst_point": {
+        "x": 1.0160922180962177,
+        "paper": 0.3192455971943707,
+        "model": 0.7128189453984252,
+        "rel_error": 1.2328231044152187
+      },
+      "basis": "paper",
+      "model": "Eq. (58) vacuum input & variational output zeta=Phi, lossless, p=1"
+    },
+    "sv_p1": {
+      "pass_3pct": 0,
+      "max_rel_error": 0.982498402647453,
+      "mean_rel_error": 0.7297933940874116,
+      "worst_point": {
+        "x": 0.4043694847288479,
+        "paper": 9.744919364187895,
+        "model": 0.17055165494505425,
+        "rel_error": 0.982498402647453
+      },
+      "basis": "paper",
+      "model": "Eq. (73) fixed input lam=pi/2 & variational output zeta=Phi, p=1"
+    },
+    "rot_lambda_minus": {
+      "pass_3pct": 0,
+      "max_rel_error": 8.862198481428289,
+      "mean_rel_error": 1.9355141085138565,
+      "worst_point": {
+        "x": 1.003598029168547,
+        "paper": 0.3195014508030209,
+        "model": 3.1509867229236876,
+        "rel_error": 8.862198481428289
+      },
+      "basis": "local",
+      "model": "rotated writing with the opposite sign reading lam=-pi/4"
+    },
+    "rot_angle_beta": {
+      "pass_3pct": 26,
+      "max_rel_error": 0.45328908894754943,
+      "mean_rel_error": 0.1132144809644271,
+      "worst_point": {
+        "x": 1.405444196756429,
+        "paper": 1.0183809458639552,
+        "model": 0.5567599747117393,
+        "rel_error": 0.45328908894754943
+      },
+      "basis": "local",
+      "model": "rotated writing with Phi replaced by the arm-cavity phase beta = arctan x"
+    },
+    "rot_angle_beta_comp": {
+      "pass_3pct": 26,
+      "max_rel_error": 0.45328908894754877,
+      "mean_rel_error": 0.11321448096442707,
+      "worst_point": {
+        "x": 1.405444196756429,
+        "paper": 1.0183809458639552,
+        "model": 0.55675997471174,
+        "rel_error": 0.45328908894754877
+      },
+      "basis": "local",
+      "model": "rotated writing with Phi replaced by pi/2-beta = arccot x (complement angle); sin2Phi is invariant under the exchange, so this must coincide with rot_angle_beta"
+    },
+    "rot_angle_one_over_K": {
+      "pass_3pct": 2,
+      "max_rel_error": 2.6907664706337533,
+      "mean_rel_error": 0.7099349796860337,
+      "worst_point": {
+        "x": 1.2103955227432668,
+        "paper": 0.6565248498010602,
+        "model": 2.423079902783614,
+        "rel_error": 2.6907664706337533
+      },
+      "basis": "local",
+      "model": "rotated writing with Phi replaced by the low-frequency leading term 1/K"
+    },
+    "conf_readout_pi4_vac": {
+      "pass_3pct": 1,
+      "max_rel_error": 1.2352758609636492,
+      "mean_rel_error": 0.3982854654440617,
+      "worst_point": {
+        "x": 1.0160922180962177,
+        "paper": 0.3192455971943707,
+        "model": 0.7136019771275013,
+        "rel_error": 1.2352758609636492
+      },
+      "basis": "local",
+      "model": "fixed readout confusion: vacuum input, homodyne readout theta=pi/4"
+    },
+    "conf_sq_readout_pi4": {
+      "pass_3pct": 0,
+      "max_rel_error": 4.163376835694099,
+      "mean_rel_error": 1.378131883198057,
+      "worst_point": {
+        "x": 1.029490943547392,
+        "paper": 0.3254430114078996,
+        "model": 1.6803849064420793,
+        "rel_error": 4.163376835694099
+      },
+      "basis": "local",
+      "model": "fixed readout confusion: squeezed input at frequency-optimal angle, readout theta=pi/4"
+    },
+    "conf_input_pi4_varread": {
+      "pass_3pct": 0,
+      "max_rel_error": 4.017645865227298,
+      "mean_rel_error": 0.9708907622739795,
+      "worst_point": {
+        "x": 1.0160922180962177,
+        "paper": 0.3192455971943707,
+        "model": 1.6018613507543533,
+        "rel_error": 4.017645865227298
+      },
+      "basis": "local",
+      "model": "fixed input confusion: lam=+pi/4 input, variational readout zeta=Phi"
+    },
+    "lf_input_lambda0": {
+      "pass_3pct": 1,
+      "max_rel_error": 6.092805291900316,
+      "mean_rel_error": 1.7458844709701897,
+      "worst_point": {
+        "x": 1.0160922180962177,
+        "paper": 0.3192455971943707,
+        "model": 2.264346861196109,
+        "rel_error": 6.092805291900316
+      },
+      "basis": "local",
+      "model": "low-frequency phase: input lam fixed at the low-frequency optimum lam=0, phase readout"
+    },
+    "lf_eq52_angle0": {
+      "pass_3pct": 0,
+      "max_rel_error": 6.0085096290761655,
+      "mean_rel_error": 1.3549600700039188,
+      "worst_point": {
+        "x": 1.003598029168547,
+        "paper": 0.3195014508030209,
+        "model": 2.2392289944567767,
+        "rel_error": 6.0085096290761655
+      },
+      "basis": "local",
+      "model": "low-frequency phase: rotated writing with the frequency-dependent phase fixed to 0"
+    }
+  },
+  "angle_pair_identity": {
+    "rot_angle_beta_vs_beta_comp_max_relative_difference": 1.3312196553115995e-15,
+    "statement": "sin2Phi = sin(2(pi/2-Phi)), so replacing Phi by beta = arctan x or by pi/2-beta = arccot x in the rotated writing gives the identical curve"
+  },
+  "reading_baseline": {
+    "SQL": 0.0001574095512314096,
+    "conv": 0.029001384100703936,
+    "si": 0.023808917421027115,
+    "vo": 0.0002176343781251293,
+    "sv": 0.00019154896622902774
+  },
+  "conclusion": {
+    "best_paper_writing_max_rel_error": 0.27476780850271076,
+    "best_paper_passed": 14,
+    "best_local_max_rel_error": 0.45328908894754877,
+    "none_within_tolerance": true,
+    "criterion": "3 % relative amplitude over all 101 points; the qnd-minimax global bound 13.4957 % already excludes any fixed covariance model"
+  },
+  "sources": {
+    "paper": "Phys. Rev. D 65, 022002 (2002)",
+    "arxiv": "https://arxiv.org/abs/gr-qc/0008026v2",
+    "doi": "https://doi.org/10.1103/PhysRevD.65.022002",
+    "reference_csv": "results/qnd-optics-20261215/reference.csv"
+  },
+  "rerun": [
+    "python3 -B scripts/qnd_phase.py --outdir results/qnd-phase-20261215",
+    "python3 -B -m unittest discover -s tests -p 'test_qnd_phase.py'"
+  ]
+}

@@ -1,0 +1,49 @@
+{
+  "experiment": {
+    "id": "qec-mek-switches",
+    "direction": "qec",
+    "script": "scripts/mek_switches.py"
+  },
+  "status": "passed",
+  "result_kind": "diagnostic",
+  "status_scope": "execution",
+  "exit_code": 0,
+  "paper_reproduced": false,
+  "scope": "从图 7 的原始坐标反演成本和切换点，与表 I 的舍入区间逐项比较。",
+  "command": [
+    "python3.11",
+    "-B",
+    "scripts/mek_switches.py",
+    "--output",
+    "replay/mek-switches/metrics.json"
+  ],
+  "test_command": [
+    "python3.11",
+    "-B",
+    "-m",
+    "unittest",
+    "discover",
+    "-s",
+    "tests",
+    "-p",
+    "test_mek_switches.py"
+  ],
+  "summary": "精确递推符合 15 个成本和 13 个切换点的定标区间。表 I 中 AA、AAA、AAAA 的误差与图 7 的细坐标不相容。",
+  "limitations": "取决于定标误差假设。AAAA 的成本区间仍与表值相交，BAAA 的切换点在图外。",
+  "sha256": {
+    "results/mek-20261214/figure7.csv": "87f6661b817ebc239035317160d8060b74fad00c1166bdb1136b06005c4d85ba",
+    "results/mek-20261214/reference.json": "f01bef2160461d66e99a0b36e9d166615302914d7dc578222bd4e39e0d322450",
+    "results/mek-20261214/table1.csv": "453de93fdae167935a7efa8f83458a1551a805087d6b7942a0792b6d3c2e999e",
+    "results/mek-switches-20261215/comparison.csv": "bef4230d0905b104d3fe5aba091dd46b05311e6336129f08ba12072bba9fd1b8",
+    "results/mek-switches-20261215/metrics.json": "120d4496e70f076a79e851f5d31576e59370611b5853d60970e8d00aaeedfb27",
+    "results/mek-switches-20261215/protocol.md": "60bfe642d5485221e6b3168b1af6da683148d4b1ad78fc22dffc41d9d019b377",
+    "scripts/mek_leading.py": "4a7637aab62a247610ef89e38723eabda12857cb349270f041229adf41b28493",
+    "scripts/mek_switches.py": "d626d5182db2df2b67e54d8f14c9dca15a4a49951b0e6afeca7b171920bee1a6",
+    "tests/test_mek_switches.py": "97418af3233f91a39bf05c28645d92226b0f742ea276fd794dd3929f56b12003"
+  },
+  "environment": {
+    "python": "3.11",
+    "packages": {}
+  },
+  "script_sha256": "d626d5182db2df2b67e54d8f14c9dca15a4a49951b0e6afeca7b171920bee1a6"
+}

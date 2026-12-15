@@ -1,0 +1,52 @@
+{
+  "experiment": {
+    "id": "rearrangement-ppm-columns",
+    "direction": "rearrangement",
+    "script": "scripts/ppm_columns.py"
+  },
+  "status": "passed",
+  "result_kind": "local_extension",
+  "status_scope": "execution",
+  "exit_code": 0,
+  "paper_reproduced": false,
+  "scope": "在已有 5,000 个相同输入上比较走廊调度和同列并行补足。",
+  "command": [
+    "python3.11",
+    "-B",
+    "scripts/ppm_columns.py",
+    "--output",
+    "replay/ppm-columns/metrics.json"
+  ],
+  "test_command": [
+    "python3.11",
+    "-B",
+    "-m",
+    "unittest",
+    "discover",
+    "-s",
+    "tests",
+    "-p",
+    "test_ppm_columns.py"
+  ],
+  "summary": "两种调度都完成 4,928 例。1,024 位点下，平均步数由 38.528 降至 33.499，正文为 35。",
+  "limitations": "改进的是本地调度。原文约简匹配和轨迹修正规则未完全恢复。",
+  "sha256": {
+    "results/ppm-20261028/cases.jsonl.gz": "a078c785a011c33b1ece8eb314149e703832e23463b3f79149530b75fc04e632",
+    "results/ppm-budget-20261215/counts.jsonl.gz": "c0090325bd8886e602093a4f5018c019d29520dae1ef54ee1cf022778048888a",
+    "results/ppm-columns-20261215/comparison.csv": "18a489737d93c6fd6e07fe3aa7552011ee19b5f4a98e22f0ee47bbc49ceb2dec",
+    "results/ppm-columns-20261215/metrics.json": "e3a20093a9c48b201b512d4be8a486f503859fc14f30523d3a470b36ee2f5440",
+    "results/ppm-columns-20261215/pairs.jsonl.gz": "4718328bbe400807f2e2c4bcb8568c94a7ccf8032aa96cbffa00335c4ed92cf9",
+    "results/ppm-columns-20261215/protocol.md": "2780ad2bb9e59b2571b6e20f00d99de76119962b27b5ef17abea6d92c6c03a34",
+    "scripts/ppm_budget.py": "e0a1e622874e87c7b0ec0a34c5108927f228ae21c078cc9ae3cea0f03eee07b1",
+    "scripts/ppm_columns.py": "b347b3ba67119a4070b38b21a58ea9bfe527fd8964079d52387ebf91ae404f94",
+    "scripts/ppm_rectangular.py": "f76ccdf6c46b3c60ac4f83a01e51cd96ad3be7127acede96c07ceb741b901521",
+    "tests/test_ppm_columns.py": "462fd58fa73931cbb866103cfc7438c1c9a33eb869d67c0c6d7d64990c44f4cd"
+  },
+  "environment": {
+    "python": "3.11",
+    "packages": {
+      "numpy": "1.26.4"
+    }
+  },
+  "script_sha256": "b347b3ba67119a4070b38b21a58ea9bfe527fd8964079d52387ebf91ae404f94"
+}

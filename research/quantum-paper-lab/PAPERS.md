@@ -1,6 +1,6 @@
 # 逐篇实现清单
 
-共 64 篇，318 项运行记录（含本地模拟与分析）；完整复现 3 篇。
+共 64 篇，323 项运行记录（含本地模拟与分析）；完整复现 4 篇。
 
 查跨方向的论文、方法和原文，可打开 [AI × 量子计算逐篇书目](docs/AI_QUANTUM_PAPERS.md)。本表按实现登记统计。
 
@@ -10,20 +10,20 @@
 
 | 方向 | 篇数 | 当前状态 |
 | --- | ---: | --- |
-| [原子重排](directions/rearrangement/PAPERS.md) | 10 | 53 项运行记录；完整复现 0 篇 |
+| [原子重排](directions/rearrangement/PAPERS.md) | 10 | 54 项运行记录；完整复现 0 篇 |
 | [成像、光镊生成与读出](directions/imaging-readout/PAPERS.md) | 7 | 36 项运行记录；完整复现 0 篇 |
-| [实验控制与自动优化](directions/control/PAPERS.md) | 28 | 125 项运行记录；完整复现 1 篇 |
-| [纠错与神经解码](directions/qec/PAPERS.md) | 17 | 97 项运行记录；完整复现 2 篇 |
+| [实验控制与自动优化](directions/control/PAPERS.md) | 28 | 126 项运行记录；完整复现 1 篇 |
+| [纠错与神经解码](directions/qec/PAPERS.md) | 17 | 100 项运行记录；完整复现 3 篇 |
 | [编译与调度](directions/compilation/PAPERS.md) | 2 | 7 项运行记录；完整复现 0 篇 |
 
 状态分布：
 
 - 配套基线已运行：5 篇。
 - 作者工程部分已运行：16 篇。
-- 参考实现已运行：34 篇。
+- 参考实现已运行：33 篇。
 - 尚缺实现条件：4 篇。
 - 背景与综述：2 篇。
-- 论文复现已核对：3 篇。
+- 论文复现已核对：4 篇。
 
 ## 运行与分析记录
 
@@ -345,3 +345,8 @@
 - [Boozer 等图 12 的衰减分支](directions/control/results/boozer-branching-20261215/metrics.json)：24 组参数各有 2/90 个顶点吻合，仅限零泵浦。 限制：仅比较图 12a、12b，未解决多能级仿真。
 - [Duan 与 Kimble 图 2 的输入权重](directions/control/results/cpf-inputs-20261215/metrics.json)：等权输入时投影与偏迹各通过 1/5。三种衰减约定下都没有能解释全部五点的共同权重。 限制：结论限于逐支归一模型，原图保真度计算仍待确认。
 - [一维重排表 3 的抽样波动](directions/rearrangement/results/ppo-sampling-20261215/metrics.json)：N=50 时表 3 的 A* 均值为 75。两种模型均值为 70.397 和 71.486，达到印刷下限的概率上界均小于 0.00301。 限制：原 A* 规则不明，此检验不适用于学习策略。
+- [Bennett 等的纠缠纯化](directions/qec/results/bbpssw-domain-20261215/metrics.json)：图 1 的 114 个顶点全部在半线宽内，101 个公式采样点最大误差 1.14×10⁻¹⁵。阈值 0.810710375，勘误下界 5/9。 限制：沿用从 E 横坐标推断的步长，原绘图程序未知。连续解直接比较 113/114，折线严格舍入 78/114，另查中点 106/110。
+- [Deutsch 等的存留率和净产率](directions/qec/results/dejmps-breeding-20261215/metrics.json)：图 2 十轮重算 11/11 点通过。固定标签置换后，补充终段下的 15 组最优净率和轮数与 Dᴹ 一致。 限制：新增终段仅供比较。原文约千倍的初值和停止条件仍不明确。
+- [Meier 等的图 7 和表 I](directions/qec/results/mek-switches-20261215/metrics.json)：精确递推符合 15 个成本和 13 个切换点的定标区间。表 I 中 AA、AAA、AAAA 的误差与图 7 的细坐标不相容。 限制：取决于定标误差假设。AAAA 的成本区间仍与表值相交，BAAA 的切换点在图外。
+- [Li 等的矩形阵列调度](directions/rearrangement/results/ppm-columns-20261215/metrics.json)：两种调度都完成 4,928 例。1,024 位点下，平均步数由 38.528 降至 33.499，正文为 35。 限制：改进的是本地调度。原文约简匹配和轨迹修正规则未完全恢复。
+- [Kimble 等图 4 的固定压缩角](directions/control/results/qnd-phase-20261215/metrics.json)：三种写法都只通过 14/101 点，最大相对偏差 27.477%。 限制：改用臂腔相位可通过 26 点，最大偏差增至 45.329%。15 项比较均未覆盖整条虚线。

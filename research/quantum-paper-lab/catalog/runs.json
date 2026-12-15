@@ -3344,6 +3344,56 @@
       "metrics_path": "directions/rearrangement/results/ppo-sampling-20261215/metrics.json",
       "run_path": "directions/rearrangement/results/ppo-sampling-20261215/run.json",
       "paper_reproduced": false
+    },
+    {
+      "id": "qec-bbpssw-domain",
+      "direction": "qec",
+      "title": "Bennett 等的纠缠纯化",
+      "summary": "图 1 的 114 个顶点全部在半线宽内，101 个公式采样点最大误差 1.14×10⁻¹⁵。阈值 0.810710375，勘误下界 5/9。",
+      "limitations": "沿用从 E 横坐标推断的步长，原绘图程序未知。连续解直接比较 113/114，折线严格舍入 78/114，另查中点 106/110。",
+      "metrics_path": "directions/qec/results/bbpssw-domain-20261215/metrics.json",
+      "run_path": "directions/qec/results/bbpssw-domain-20261215/run.json",
+      "paper_reproduced": true
+    },
+    {
+      "id": "qec-dejmps-breeding",
+      "direction": "qec",
+      "title": "Deutsch 等的存留率和净产率",
+      "summary": "图 2 十轮重算 11/11 点通过。固定标签置换后，补充终段下的 15 组最优净率和轮数与 Dᴹ 一致。",
+      "limitations": "新增终段仅供比较。原文约千倍的初值和停止条件仍不明确。",
+      "metrics_path": "directions/qec/results/dejmps-breeding-20261215/metrics.json",
+      "run_path": "directions/qec/results/dejmps-breeding-20261215/run.json",
+      "paper_reproduced": false
+    },
+    {
+      "id": "qec-mek-switches",
+      "direction": "qec",
+      "title": "Meier 等的图 7 和表 I",
+      "summary": "精确递推符合 15 个成本和 13 个切换点的定标区间。表 I 中 AA、AAA、AAAA 的误差与图 7 的细坐标不相容。",
+      "limitations": "取决于定标误差假设。AAAA 的成本区间仍与表值相交，BAAA 的切换点在图外。",
+      "metrics_path": "directions/qec/results/mek-switches-20261215/metrics.json",
+      "run_path": "directions/qec/results/mek-switches-20261215/run.json",
+      "paper_reproduced": false
+    },
+    {
+      "id": "rearrangement-ppm-columns",
+      "direction": "rearrangement",
+      "title": "Li 等的矩形阵列调度",
+      "summary": "两种调度都完成 4,928 例。1,024 位点下，平均步数由 38.528 降至 33.499，正文为 35。",
+      "limitations": "改进的是本地调度。原文约简匹配和轨迹修正规则未完全恢复。",
+      "metrics_path": "directions/rearrangement/results/ppm-columns-20261215/metrics.json",
+      "run_path": "directions/rearrangement/results/ppm-columns-20261215/run.json",
+      "paper_reproduced": false
+    },
+    {
+      "id": "control-qnd-phase",
+      "direction": "control",
+      "title": "Kimble 等图 4 的固定压缩角",
+      "summary": "三种写法都只通过 14/101 点，最大相对偏差 27.477%。",
+      "limitations": "改用臂腔相位可通过 26 点，最大偏差增至 45.329%。15 项比较均未覆盖整条虚线。",
+      "metrics_path": "directions/control/results/qnd-phase-20261215/metrics.json",
+      "run_path": "directions/control/results/qnd-phase-20261215/run.json",
+      "paper_reproduced": false
     }
   ]
 }

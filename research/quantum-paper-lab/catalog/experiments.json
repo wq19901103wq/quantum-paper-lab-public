@@ -1636,6 +1636,41 @@
       "environment": ".venv-rl",
       "script": "scripts/ppo_sampling.py",
       "scope": "对 1,000 回合最短路均值求单侧概率上界，分开失败记零和仅可达两种统计。"
+    },
+    {
+      "id": "qec-bbpssw-domain",
+      "direction": "qec",
+      "environment": ".venv",
+      "script": "scripts/bbpssw_domain.py",
+      "scope": "按原半线宽与公式容差，独立用四比特密度矩阵重算图 1 和式 (7)–(10)。"
+    },
+    {
+      "id": "qec-dejmps-breeding",
+      "direction": "qec",
+      "environment": ".venv",
+      "script": "scripts/dejmps_breeding.py",
+      "scope": "区分图 2 十轮存留与另接渐近 breeding 的净产率。"
+    },
+    {
+      "id": "qec-mek-switches",
+      "direction": "qec",
+      "environment": ".venv",
+      "script": "scripts/mek_switches.py",
+      "scope": "从图 7 的原始坐标反演成本和切换点，与表 I 的舍入区间逐项比较。"
+    },
+    {
+      "id": "rearrangement-ppm-columns",
+      "direction": "rearrangement",
+      "environment": ".venv-rl",
+      "script": "scripts/ppm_columns.py",
+      "scope": "在已有 5,000 个相同输入上比较走廊调度和同列并行补足。"
+    },
+    {
+      "id": "control-qnd-phase",
+      "direction": "control",
+      "environment": ".deps/bk98",
+      "script": "scripts/qnd_phase.py",
+      "scope": "仿真式 (52) 的三种等价写法，逐点区分输入角、读出角和臂腔相位。"
     }
   ]
 }

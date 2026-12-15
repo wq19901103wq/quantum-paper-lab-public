@@ -2376,7 +2376,7 @@
       ],
       "author_code_status": "not_confirmed",
       "reusable_part": "已按论文 §2 完成纯软件参考实现（SciPy 匹配复用公共依赖）；同输入 Tetris/SciPy 对照与失败口径见 PPM_COMPARISON.md。",
-      "missing_conditions": "作者 PPM 源码、原始输入与 Fig.2/4/5 原始点未公开；论文轨迹修正与并行调度细则未给出，旧调度在高密度下成功率不足，连续波形、损耗与多余原子物理清除未覆盖。新调度替换了匹配和轨迹修正规则，未确认作者的计分与调度细则。本地三阶段构造已从每点 100 次补到原文的 1,000 次。匹配、轨迹修正和位移计分仍与原实现有差异。",
+      "missing_conditions": "作者 PPM 源码、原始输入与 Fig.2/4/5 原始点未公开；论文轨迹修正与并行调度细则未给出，旧调度在高密度下成功率不足，连续波形、损耗与多余原子物理清除未覆盖。新调度替换了匹配和轨迹修正规则，未确认作者的计分与调度细则。本地三阶段构造已从每点 100 次补到原文的 1,000 次。匹配、轨迹修正和位移计分仍与原实现有差异。改进的是本地调度。原文约简匹配和轨迹修正规则未完全恢复。",
       "comparison_notes": "步数/总位移/并行位移/最长路径/装配成功率按组记录；成功子集与原文 a·N^b 拟合并列；失败（deadlock/unreachable_target/insufficient_atoms）保留在分母；调度口径与作者未公开实现不同，不能直接当复现。详见 PPM_COMPARISON.md。",
       "sources": [
         {
@@ -2426,14 +2426,16 @@
         "rearrangement-ppm",
         "rearrangement-ppm-rectangular",
         "rearrangement-ppm-square",
-        "rearrangement-ppm-budget"
+        "rearrangement-ppm-budget",
+        "rearrangement-ppm-columns"
       ],
-      "implementation_summary": "PPM 参考实现已运行：reduced 位置匹配（Manhattan 代价+对角罚 L，rect 模式 0.01 沿行系数）、单转角路径规划、轨迹修正级联激活与最远优先同批并行调度；论文条件与归档 Tetris 同输入共 2,985 条。交错小阵列装配率 96/100（L=4）随密度下降，L≥24 为 0；成功子集步数/位移与原文拟合同量级。旧调度成功 34/500，新调度成功 493/500，其余 7 例供给不足。另做 1,000 次 32×32 重排，正文 35 步，本次平均 39.04 步，多 4.04 步。方形源完成数从 35/500 增至 499/500，余下 1 例原子不足。N=1024 时平均 132.31 批，原拟合 63.36，多 68.95 批。10,000 例中 9,924 例完成，76 例原子不足。矩形源 N=1,024 时为 38.528 步，较正文 35 步多 3.528 步。",
+      "implementation_summary": "PPM 参考实现已运行：reduced 位置匹配（Manhattan 代价+对角罚 L，rect 模式 0.01 沿行系数）、单转角路径规划、轨迹修正级联激活与最远优先同批并行调度；论文条件与归档 Tetris 同输入共 2,985 条。交错小阵列装配率 96/100（L=4）随密度下降，L≥24 为 0；成功子集步数/位移与原文拟合同量级。旧调度成功 34/500，新调度成功 493/500，其余 7 例供给不足。另做 1,000 次 32×32 重排，正文 35 步，本次平均 39.04 步，多 4.04 步。方形源完成数从 35/500 增至 499/500，余下 1 例原子不足。N=1024 时平均 132.31 批，原拟合 63.36，多 68.95 批。10,000 例中 9,924 例完成，76 例原子不足。矩形源 N=1,024 时为 38.528 步，较正文 35 步多 3.528 步。两种调度都完成 4,928 例。1,024 位点下，平均步数由 38.528 降至 33.499，正文为 35。",
       "document_ids": [
         "ppm-comparison",
         "ppm-rectangular-comparison",
         "ppm-square-comparison",
-        "ppm-budget-comparison"
+        "ppm-budget-comparison",
+        "ppm-columns-comparison"
       ]
     },
     {
@@ -4402,7 +4404,7 @@
       "code": [],
       "author_code_status": "not_confirmed",
       "reusable_part": "独立计算接受分支与存留比例，按各自坐标轴标定原图。",
-      "missing_conditions": "正文约千倍的比较缺少确切初值和停止条件。收敛性不能确定原文的效率倍率。单轮记录未给出多轮效率比较的停止条件。",
+      "missing_conditions": "正文约千倍的比较缺少确切初值和停止条件。收敛性不能确定原文的效率倍率。单轮记录未给出多轮效率比较的停止条件。新增终段仅供比较。原文约千倍的初值和停止条件仍不明确。",
       "comparison_notes": "原图按固定轮数核对。另以 Bennett 等的标准递推比较不同停止条件，不用事后选择的保真度门槛判定倍率。有限网格不能证明连续区域上的结论，原文没有给出抽样与停止精度。",
       "sources": [
         {
@@ -4432,7 +4434,8 @@
         "dejmps-stopping-comparison",
         "dejmps-boundary-comparison",
         "dejmps-convergence-comparison",
-        "dejmps-netqasm-comparison"
+        "dejmps-netqasm-comparison",
+        "dejmps-breeding-comparison"
       ],
       "experiments": [
         "qec-dejmps",
@@ -4440,9 +4443,10 @@
         "qec-dejmps-stopping",
         "qec-dejmps-boundary",
         "qec-dejmps-convergence",
-        "qec-dejmps-netqasm"
+        "qec-dejmps-netqasm",
+        "qec-dejmps-breeding"
       ],
-      "implementation_summary": "图 1 的 121 个点和图 2 的 11 个点均达标。最大绝对差分别为 0.00717 和 0.00353。A > 1/2 的 22,100 组百分比初值全部在 19 轮内收敛到指定精度。其中 8,006 组的 A 曾下降。双方固定十轮的留存率之比不超过 3.273340。初始保真度为 0.55、首次达到 0.90 时为 1049.24 倍。原文预期 A 大于 1/2 时收敛。104 个内点均在 10–536 轮达到误差 10⁻¹²，13 个边界对照均未达到。429 个内点全部收敛，其中 222 个曾短暂降低保真度。13 个 A=1/2 的输入均未越过分界面。近边界的 104 个输入与旧记录的轮数和留存率均一致。第三方 600 次试验中，六档条件保真度与公式的最大绝对差为 4.48×10⁻⁶。"
+      "implementation_summary": "图 1 的 121 个点和图 2 的 11 个点均达标。最大绝对差分别为 0.00717 和 0.00353。A > 1/2 的 22,100 组百分比初值全部在 19 轮内收敛到指定精度。其中 8,006 组的 A 曾下降。双方固定十轮的留存率之比不超过 3.273340。初始保真度为 0.55、首次达到 0.90 时为 1049.24 倍。原文预期 A 大于 1/2 时收敛。104 个内点均在 10–536 轮达到误差 10⁻¹²，13 个边界对照均未达到。429 个内点全部收敛，其中 222 个曾短暂降低保真度。13 个 A=1/2 的输入均未越过分界面。近边界的 104 个输入与旧记录的轮数和留存率均一致。第三方 600 次试验中，六档条件保真度与公式的最大绝对差为 4.48×10⁻⁶。图 2 十轮重算 11/11 点通过。固定标签置换后，补充终段下的 15 组最优净率和轮数与 Dᴹ 一致。"
     },
     {
       "id": "arxiv:quant-ph/9511027",
@@ -4463,13 +4467,13 @@
       "role": "method",
       "collection_status": "reference",
       "reading_scope": "fulltext-excerpts",
-      "implementation_status": "reference_run",
-      "paper_reproduced": false,
+      "implementation_status": "reproduced",
+      "paper_reproduced": true,
       "code": [],
       "author_code_status": "not_confirmed",
       "reusable_part": "模拟双边门与测量，按勘误处理随机旋转，枚举切换至 breeding 的轮数。",
-      "missing_conditions": "改进递推最左端超差。对数折线裁切可解释差异，未确认作者的采样与绘图程序。作者处理非正净率的方式未知，连续与折线两种判定分别保留。连线使用了原图内部横坐标，不能确认作者作图算法。连续模型仍为 113/114。单轮记录不能解决图 1 的端点差异。D₀ 底边仍超差，未取得作者绘图程序。",
-      "comparison_notes": "区分直接净产率、标准递推、改进递推和上界。原图端点保留直接比较结果。",
+      "missing_conditions": "沿用从 E 横坐标推断的步长，原绘图程序未知。连续解直接比较 113/114，折线严格舍入 78/114，另查中点 106/110。",
+      "comparison_notes": "按最初顶点半线宽和解析式标准计入主仿真。原直接连续曲线、各次绘图诊断和额外中点判据单列。",
       "sources": [
         {
           "id": "arxiv:quant-ph/9511027",
@@ -4498,16 +4502,26 @@
         "bbpssw-grid-comparison",
         "bbpssw-segments-comparison",
         "bbpssw-netqasm-comparison",
-        "bbpssw-adaptive-comparison"
+        "bbpssw-adaptive-comparison",
+        "bbpssw-domain-comparison"
       ],
       "experiments": [
         "qec-bbpssw",
         "qec-bbpssw-grid",
         "qec-bbpssw-segments",
         "qec-bbpssw-netqasm",
-        "qec-bbpssw-adaptive"
+        "qec-bbpssw-adaptive",
+        "qec-bbpssw-domain"
       ],
-      "implementation_summary": "101 个采样点上的公式均达标。图 1 有 113/114 个顶点在半线宽内。旧折线解释了 DM 左端，D₀ 底边起点仍未匹配。按推断的内点网格连线，114/114 个顶点与 110/110 个中点在半线宽内。按末位舍入有 113/114 个顶点达标。仅用 E 的步长独立细分时为 110/114。600 次第三方记录的六档成功后保真度均值与式 (7) 的最大绝对差为 7.382×10⁻⁶。半线宽内 113/114，严格舍入 83/114。"
+      "implementation_summary": "图 1 的 114 个顶点全部在半线宽内，101 个公式采样点最大误差 1.14×10⁻¹⁵。阈值 0.810710375，勘误下界 5/9。",
+      "reproduction_validation": {
+        "paper_version": "arXiv:quant-ph/9511027v2，1995-11-22，含 Phys. Rev. Lett. 78, 2031 勘误。",
+        "data_split": "独立同分布 Werner 对，理想局部门、测量和经典通信。无限分组，确定性计算，无训练集。",
+        "protocol": "四比特模拟标准与改进递推，从零轮枚举到未来净率上界不再改善。与直接 breeding 和形成纠缠界比较。见 directions/qec/results/bbpssw-domain-20261215/gate-protocol.md。",
+        "reported_metrics": "图 1 全部 114 个顶点，半线宽 0.002。式 (7)–(10) 误差限 10⁻¹²，起效阈值 0.8107，成功率下界 5/9。",
+        "observed_metrics": "图 1 的 114 个顶点全部在半线宽内，101 个公式采样点最大误差 1.14×10⁻¹⁵。阈值 0.810710375，勘误下界 5/9。",
+        "remaining_differences": "沿用从 E 横坐标推断的步长，原绘图程序未知。连续解直接比较 113/114，折线严格舍入 78/114，另查中点 106/110。"
+      }
     },
     {
       "id": "arxiv:1204.4221",
@@ -4530,7 +4544,7 @@
       "code": [],
       "author_code_status": "not_confirmed",
       "reusable_part": "枚举两种电路的错误模式，对照表 I 和图 5–7，再搜索所有不超过五轮的排列。",
-      "missing_conditions": "表 I 的三行超差。放开操作顺序后有六段目标能进一步降低成本。无中间舍入时，改变初始错误率无法同时修正成本和错误率。只比较固定方案库，不保证全局最优，表 I 仍有三行超差。AAAA 成本仍超差，首项不能解释原图，精确模型表 I 仍为 7/10。",
+      "missing_conditions": "表 I 的三行超差。放开操作顺序后有六段目标能进一步降低成本。无中间舍入时，改变初始错误率无法同时修正成本和错误率。只比较固定方案库，不保证全局最优，表 I 仍有三行超差。AAAA 成本仍超差，首项不能解释原图，精确模型表 I 仍为 7/10。取决于定标误差假设。AAAA 的成本区间仍与表值相交，BAAA 的切换点在图外。",
       "comparison_notes": "以不蒸馏和纯十五进一分别作阈值与成本基线，区分原图列出的序列和放开顺序的搜索。",
       "sources": [
         {
@@ -4553,16 +4567,18 @@
         "mek-precision-comparison",
         "mek-envelope-comparison",
         "mek-continuum-comparison",
-        "mek-leading-comparison"
+        "mek-leading-comparison",
+        "mek-switches-comparison"
       ],
       "experiments": [
         "qec-mek",
         "qec-mek-precision",
         "qec-mek-envelope",
         "qec-mek-continuum",
-        "qec-mek-leading"
+        "qec-mek-leading",
+        "qec-mek-switches"
       ],
-      "implementation_summary": "图 5、6 的 1,638 个顶点和图 7 的成本与切换点均符合原图。表 I 有 7/10 行完全符合。表 I 仍为 7/10 行达标，506 种规则最多通过 7 行。1,014 个目标区间中，648 段同成本，253 段有更省方案，113 段原图方案库没有可行解。图 7 的 16 段最优次序均与前次一致。84 个闭区间覆盖全部输入，每个输入至少有一个目标能用 AB 或 AAB 降低成本。输入为 1% 且目标取 AB 输出时，原库最低成本为 87.2316，AB 为 83.9855，节省 3.72%。精确模型图 5、6 共 1,638 点通过。首项解释表 I 误差列 10/10、整行 9/10。"
+      "implementation_summary": "图 5、6 的 1,638 个顶点和图 7 的成本与切换点均符合原图。表 I 有 7/10 行完全符合。表 I 仍为 7/10 行达标，506 种规则最多通过 7 行。1,014 个目标区间中，648 段同成本，253 段有更省方案，113 段原图方案库没有可行解。图 7 的 16 段最优次序均与前次一致。84 个闭区间覆盖全部输入，每个输入至少有一个目标能用 AB 或 AAB 降低成本。输入为 1% 且目标取 AB 输出时，原库最低成本为 87.2316，AB 为 83.9855，节省 3.72%。精确模型图 5、6 共 1,638 点通过。首项解释表 I 误差列 10/10、整行 9/10。精确递推符合 15 个成本和 13 个切换点的定标区间。表 I 中 AA、AAA、AAAA 的误差与图 7 的细坐标不相容。"
     },
     {
       "id": "doi:10.1103/PhysRevA.67.033802",
@@ -5187,7 +5203,7 @@
       "code": [],
       "author_code_status": "not_confirmed",
       "reusable_part": "比较四种方案的功率与最低幅度，对照原图量子噪声谱、两腔失谐和半宽，用上下边带相位还原滤波角。",
-      "missing_conditions": "图 4 只有 14/101 个虚线顶点满足 3% 的要求，尚未确定原图的作图条件。结论限于归档的 101 个顶点和固定协方差，尚未确定原图作图条件。",
+      "missing_conditions": "图 4 只有 14/101 个虚线顶点满足 3% 的要求，尚未确定原图的作图条件。结论限于归档的 101 个顶点和固定协方差，尚未确定原图作图条件。改用臂腔相位可通过 26 点，最大偏差增至 45.329%。15 项比较均未覆盖整条虚线。",
       "comparison_notes": "按表 II 取有效损失 0.01，图 4 用无损条件。区分当地 SQL 和固定频率的 SQL。无训练和择优。",
       "sources": [
         {
@@ -5201,14 +5217,16 @@
       "document_ids": [
         "qnd-optics-comparison",
         "qnd-fixed-comparison",
-        "qnd-minimax-comparison"
+        "qnd-minimax-comparison",
+        "qnd-phase-comparison"
       ],
       "experiments": [
         "control-qnd-optics",
         "control-qnd-fixed",
-        "control-qnd-minimax"
+        "control-qnd-minimax",
+        "control-qnd-phase"
       ],
-      "implementation_summary": "表 II 四行达标，五幅图共 1,173/1,260 点达标。图 10 和图 12–14 所比曲线全部达标。固定功率与归一化时，任意固定物理协方差的最大振幅相对偏差至少为 13.1834%。原文公式最大偏差 27.477%。放开压缩量、固定角和混合度后，最小仍有 13.496%，高于 3% 容差 10.496 个百分点。"
+      "implementation_summary": "表 II 四行达标，五幅图共 1,173/1,260 点达标。图 10 和图 12–14 所比曲线全部达标。固定功率与归一化时，任意固定物理协方差的最大振幅相对偏差至少为 13.1834%。原文公式最大偏差 27.477%。放开压缩量、固定角和混合度后，最小仍有 13.496%，高于 3% 容差 10.496 个百分点。三种写法都只通过 14/101 点，最大相对偏差 27.477%。"
     },
     {
       "id": "doi:10.1103/PhysRevA.70.023814",

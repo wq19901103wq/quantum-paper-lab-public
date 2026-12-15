@@ -1,0 +1,47 @@
+{
+  "experiment": {
+    "id": "qec-dejmps-breeding",
+    "direction": "qec",
+    "script": "scripts/dejmps_breeding.py"
+  },
+  "status": "passed",
+  "result_kind": "diagnostic",
+  "status_scope": "execution",
+  "exit_code": 0,
+  "paper_reproduced": false,
+  "scope": "区分图 2 十轮存留与另接渐近 breeding 的净产率。",
+  "command": [
+    "python3.11",
+    "-B",
+    "scripts/dejmps_breeding.py",
+    "--output",
+    "replay/dejmps-breeding/metrics.json"
+  ],
+  "test_command": [
+    "python3.11",
+    "-B",
+    "-m",
+    "unittest",
+    "discover",
+    "-s",
+    "tests",
+    "-p",
+    "test_dejmps_breeding.py"
+  ],
+  "summary": "图 2 十轮重算 11/11 点通过。固定标签置换后，补充终段下的 15 组最优净率和轮数与 Dᴹ 一致。",
+  "limitations": "新增终段仅供比较。原文约千倍的初值和停止条件仍不明确。",
+  "sha256": {
+    "results/bbpssw-20261214/examples.csv": "cba41393cc94486d6e91aaca05088f8ad5775435e0b5b0d9ec3133708a105a74",
+    "results/dejmps-20261214/figure2.csv": "24be0de6eebf52f02a84aec5cc42c79b731ceb2c5ddb06c385ec112530d2f7c2",
+    "results/dejmps-breeding-20261215/comparison.csv": "0dbd9e12f72a2e9c007c57ff8ec7ffdd5038af70143a3a4ef11f3bbcc00ee824",
+    "results/dejmps-breeding-20261215/metrics.json": "d2e6708f0f79b023312e89bf1f5d65a62a508b84030d9a101cd9ff96c1f2ebc5",
+    "results/dejmps-breeding-20261215/protocol.md": "bb91f9b6f50394b01eef3eb5001e83e06849023f9fe6fb6c31ea2614aefeb342",
+    "scripts/dejmps_breeding.py": "42108ae63a24f74adf4f520aa46b71376b388b79462622d704c3baf5b09b6c68",
+    "tests/test_dejmps_breeding.py": "eb5f64e9c948a940550d7bf73dd289c7ce22ed65cedf86d7daf92b2ca63f9fc4"
+  },
+  "environment": {
+    "python": "3.11",
+    "packages": {}
+  },
+  "script_sha256": "42108ae63a24f74adf4f520aa46b71376b388b79462622d704c3baf5b09b6c68"
+}
