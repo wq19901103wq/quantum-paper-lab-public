@@ -1,0 +1,29 @@
+{
+  "experiment": {
+    "id": "qec-bbpssw-netqasm",
+    "direction": "qec",
+    "script": "scripts/bbpssw_netqasm.py"
+  },
+  "status": "passed",
+  "exit_code": 0,
+  "paper_reproduced": false,
+  "scope": "用第三方 NetQASM 六档记录对照单轮成功率、条件保真度及轮次。",
+  "command": [
+    "python3",
+    "-B",
+    "scripts/bbpssw_netqasm.py",
+    "--source",
+    "inputs/bbpssw/total_combined.json",
+    "--outdir",
+    "replay/bbpssw-netqasm"
+  ],
+  "summary": "600 次第三方记录的六档成功后保真度均值与式 (7) 的最大绝对差为 7.382×10⁻⁶。",
+  "limitations": "单轮记录不能解决图 1 的端点差异。",
+  "sha256": {
+    "results/bbpssw-netqasm-20261215/comparison.csv": "c839f38b470f50b9ad98b27a42470bbfc7068581ef4eba3dcfee84888b66efc2",
+    "results/bbpssw-netqasm-20261215/metrics.json": "7651a205019a108870d518a4140a3a67dc652249e49667e79f6979dbb86ab071",
+    "results/bbpssw-netqasm-20261215/protocol.md": "58c259ad01e75d3c2045087a40331e7c6e83ebe5636cd2b111d75b71f4936d45",
+    "scripts/bbpssw_netqasm.py": "e7faaf259b94daba3a3b57347251e888450c1477661c29f0d90106bea949b302",
+    "tests/test_bbpssw_netqasm.py": "ea5e757b13efa35c31614ef13d0bb02c405eecb3f7da03b29d43be2d91c6b4a0"
+  }
+}

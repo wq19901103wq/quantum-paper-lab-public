@@ -1531,6 +1531,34 @@
       "environment": "../control/.deps/bk98",
       "script": "scripts/alpha_trajectory.py",
       "scope": "对照简化电路同种子和异种子采样，核对终轮逻辑标签及探测事件。"
+    },
+    {
+      "id": "control-w-asymmetric",
+      "direction": "control",
+      "environment": ".deps/bk98",
+      "script": "scripts/w_asymmetric.py",
+      "scope": "按实际分束器矩阵构造 1+3 乘积态，用混态下界和显式可达上界夹住图 12 最小方差。"
+    },
+    {
+      "id": "rearrangement-mmh-ties",
+      "direction": "rearrangement",
+      "environment": ".venv-rl",
+      "script": "scripts/mmh_ties.py",
+      "scope": "在 60 个本地初态保持最小平方距离和，计算最长边最小值及对应帧数。"
+    },
+    {
+      "id": "qec-bbpssw-netqasm",
+      "direction": "qec",
+      "environment": ".venv",
+      "script": "scripts/bbpssw_netqasm.py",
+      "scope": "用第三方 NetQASM 六档记录对照单轮成功率、条件保真度及轮次。"
+    },
+    {
+      "id": "qec-yan-resources",
+      "direction": "qec",
+      "environment": ".venv",
+      "script": "scripts/yan_resources.py",
+      "scope": "读取作者实现的层形状，按全局剪枝掩码核算 TCN 乘加数与时钟周期范围。"
     }
   ]
 }

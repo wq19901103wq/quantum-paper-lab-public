@@ -1,0 +1,31 @@
+{
+  "experiment": {
+    "id": "control-w-asymmetric",
+    "direction": "control",
+    "script": "scripts/w_asymmetric.py"
+  },
+  "status": "passed",
+  "exit_code": 0,
+  "paper_reproduced": false,
+  "scope": "按实际分束器矩阵构造 1+3 乘积态，用混态下界和显式可达上界夹住图 12 最小方差。",
+  "command": [
+    "python3",
+    "-B",
+    "scripts/w_asymmetric.py",
+    "--outdir",
+    "replay/w-asymmetric"
+  ],
+  "summary": "图 12 的三个 1+3 点均有可达态，与原图相差 +0.00703 至 +0.01421，在 ±0.02 内。",
+  "limitations": "结论限于输出端损耗，完全可分混态和损耗位置待查。",
+  "sha256": {
+    "results/w-asymmetric-20261215/comparison.csv": "3e17a70bdb50fb720a63655c340c14aa86950910dd2363169b4942d21a36c5e8",
+    "results/w-asymmetric-20261215/metrics.json": "bc9ac40ab8f94fc05951a183e9d3a78339a5eb37be672c6b26b76ea7a3cb32bf",
+    "results/w-asymmetric-20261215/protocol.md": "7ece4063845f2ca65bcf043b8dbb7f17a58e32734ceee3232c07a5744ca962d5",
+    "results/w-separable-20261215/comparison.csv": "7d058c56d1154dca232365b82808d8647de8c0281380b4730a9a57c41462a43c",
+    "scripts/w_asymmetric.py": "17bce11f0c812e6b5e4c7ed2922805b2103dddc87b2a08365c9f3f778fcce9b5",
+    "scripts/w_loss_bounds.py": "5d040345012dc46f612816dda364f5c1a36f97da24fe7f1ba0c97773812efe31",
+    "scripts/w_output.py": "29a1fbfdac3626f75817adf796808302a7f65049eeb0dbc0b6ec80566d2b35b0",
+    "scripts/w_singleton.py": "50c1a222f4dba95b0b018d635d9fdbe4d4e5b6ef5f1193677eb3ef8a3cd5b3ca",
+    "tests/test_w_asymmetric.py": "88d4009e66200f40700bf93a596ec826f5b544465ccb2ccc4d6a88922791e320"
+  }
+}

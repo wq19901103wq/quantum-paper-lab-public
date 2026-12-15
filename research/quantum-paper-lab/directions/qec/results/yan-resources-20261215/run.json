@@ -1,0 +1,31 @@
+{
+  "experiment": {
+    "id": "qec-yan-resources",
+    "direction": "qec",
+    "script": "scripts/yan_resources.py"
+  },
+  "status": "outside_tolerance",
+  "exit_code": 1,
+  "paper_reproduced": false,
+  "scope": "读取作者实现的层形状，按全局剪枝掩码核算 TCN 乘加数与时钟周期范围。",
+  "command": [
+    "python3",
+    "-B",
+    "scripts/yan_resources.py",
+    "--source",
+    "inputs/yan",
+    "--outdir",
+    "replay/yan-resources"
+  ],
+  "summary": "表 2 的四个 TCN 乘加数按实际输入形状均超差。改用表 6 的测量轮数，前三个吻合，码距 9 仍多 14,728,128 次。",
+  "limitations": "缺逐层掩码、计算位置和跳零规则。",
+  "sha256": {
+    "results/yan-resources-20261215/comparison.csv": "8f27530ddb582ce5c699d875c0119783c168ed25bee6a89ee6f206f5239ee9e2",
+    "results/yan-resources-20261215/layers.json": "fbb2c7bc464f0d7aa777f7b2f7b268f099ef17fd1d2642d162e52cc9fcdc4f70",
+    "results/yan-resources-20261215/metrics.json": "1b78f762993a8217cc702b2af273fb6dbfdc0e6b743a571ebc19aea0b396d656",
+    "results/yan-resources-20261215/protocol.md": "29eb19012e1845f5a6e972e783af3accb092c16a97d4f54a2a1693402831d35e",
+    "results/yan-tables-20261211/run.json": "f8e2dc8746680f9f4a521691dd9e427efb1dcc2de530ca04b59d89d14399240b",
+    "scripts/yan_resources.py": "758a363066a9633f00842c875af646adaf87d4d3d15158319d39bcc9ae37bbef",
+    "tests/test_yan_resources.py": "3d807e774e544bbd75d86288b6172bc2fb9314e7bf1de4baa76e167753eb2fa8"
+  }
+}

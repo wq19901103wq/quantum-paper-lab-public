@@ -1,0 +1,446 @@
+{
+  "commit": "aeca633b4c30022193dfe1b18a41e860d3496b87",
+  "seed": 17,
+  "rows": [
+    {
+      "d": 3,
+      "num_parameters": 103297,
+      "grid": {
+        "T": 4,
+        "H": 4,
+        "W": 4
+      },
+      "layers": [
+        {
+          "name": "res_block.conv",
+          "weights": 9216,
+          "uses": 64,
+          "shape": [
+            4,
+            32,
+            4,
+            4
+          ],
+          "retained": 2164,
+          "protected": false
+        },
+        {
+          "name": "spatial.0.block.0",
+          "weights": 9216,
+          "uses": 64,
+          "shape": [
+            4,
+            32,
+            4,
+            4
+          ],
+          "retained": 2177,
+          "protected": false
+        },
+        {
+          "name": "spatial.1.block.0",
+          "weights": 18432,
+          "uses": 64,
+          "shape": [
+            4,
+            64,
+            4,
+            4
+          ],
+          "retained": 4309,
+          "protected": false
+        },
+        {
+          "name": "spatial.2.block.0",
+          "weights": 36864,
+          "uses": 64,
+          "shape": [
+            4,
+            64,
+            4,
+            4
+          ],
+          "retained": 0,
+          "protected": false
+        },
+        {
+          "name": "temporal.0.block.0",
+          "weights": 12288,
+          "uses": 64,
+          "shape": [
+            1,
+            64,
+            64
+          ],
+          "retained": 4541,
+          "protected": false
+        },
+        {
+          "name": "temporal.1.block.0",
+          "weights": 12288,
+          "uses": 64,
+          "shape": [
+            1,
+            64,
+            64
+          ],
+          "retained": 4654,
+          "protected": false
+        },
+        {
+          "name": "position_fc",
+          "weights": 4096,
+          "uses": 64,
+          "shape": [
+            1,
+            64,
+            64
+          ],
+          "retained": 2635,
+          "protected": false
+        },
+        {
+          "name": "classifier_fc",
+          "weights": 64,
+          "uses": 1,
+          "shape": [
+            1,
+            1
+          ],
+          "retained": 64,
+          "protected": true
+        }
+      ]
+    },
+    {
+      "d": 5,
+      "num_parameters": 103297,
+      "grid": {
+        "T": 6,
+        "H": 6,
+        "W": 6
+      },
+      "layers": [
+        {
+          "name": "res_block.conv",
+          "weights": 9216,
+          "uses": 216,
+          "shape": [
+            6,
+            32,
+            6,
+            6
+          ],
+          "retained": 3312,
+          "protected": false
+        },
+        {
+          "name": "spatial.0.block.0",
+          "weights": 9216,
+          "uses": 216,
+          "shape": [
+            6,
+            32,
+            6,
+            6
+          ],
+          "retained": 3345,
+          "protected": false
+        },
+        {
+          "name": "spatial.1.block.0",
+          "weights": 18432,
+          "uses": 216,
+          "shape": [
+            6,
+            64,
+            6,
+            6
+          ],
+          "retained": 6457,
+          "protected": false
+        },
+        {
+          "name": "spatial.2.block.0",
+          "weights": 36864,
+          "uses": 216,
+          "shape": [
+            6,
+            64,
+            6,
+            6
+          ],
+          "retained": 3145,
+          "protected": false
+        },
+        {
+          "name": "temporal.0.block.0",
+          "weights": 12288,
+          "uses": 216,
+          "shape": [
+            1,
+            64,
+            216
+          ],
+          "retained": 5754,
+          "protected": false
+        },
+        {
+          "name": "temporal.1.block.0",
+          "weights": 12288,
+          "uses": 216,
+          "shape": [
+            1,
+            64,
+            216
+          ],
+          "retained": 5846,
+          "protected": false
+        },
+        {
+          "name": "position_fc",
+          "weights": 4096,
+          "uses": 216,
+          "shape": [
+            1,
+            216,
+            64
+          ],
+          "retained": 2861,
+          "protected": false
+        },
+        {
+          "name": "classifier_fc",
+          "weights": 64,
+          "uses": 1,
+          "shape": [
+            1,
+            1
+          ],
+          "retained": 64,
+          "protected": true
+        }
+      ]
+    },
+    {
+      "d": 7,
+      "num_parameters": 411393,
+      "grid": {
+        "T": 8,
+        "H": 8,
+        "W": 8
+      },
+      "layers": [
+        {
+          "name": "res_block.conv",
+          "weights": 36864,
+          "uses": 512,
+          "shape": [
+            8,
+            64,
+            8,
+            8
+          ],
+          "retained": 8714,
+          "protected": false
+        },
+        {
+          "name": "spatial.0.block.0",
+          "weights": 36864,
+          "uses": 512,
+          "shape": [
+            8,
+            64,
+            8,
+            8
+          ],
+          "retained": 8721,
+          "protected": false
+        },
+        {
+          "name": "spatial.1.block.0",
+          "weights": 73728,
+          "uses": 512,
+          "shape": [
+            8,
+            128,
+            8,
+            8
+          ],
+          "retained": 17189,
+          "protected": false
+        },
+        {
+          "name": "spatial.2.block.0",
+          "weights": 147456,
+          "uses": 512,
+          "shape": [
+            8,
+            128,
+            8,
+            8
+          ],
+          "retained": 0,
+          "protected": false
+        },
+        {
+          "name": "temporal.0.block.0",
+          "weights": 49152,
+          "uses": 512,
+          "shape": [
+            1,
+            128,
+            512
+          ],
+          "retained": 18497,
+          "protected": false
+        },
+        {
+          "name": "temporal.1.block.0",
+          "weights": 49152,
+          "uses": 512,
+          "shape": [
+            1,
+            128,
+            512
+          ],
+          "retained": 18411,
+          "protected": false
+        },
+        {
+          "name": "position_fc",
+          "weights": 16384,
+          "uses": 512,
+          "shape": [
+            1,
+            512,
+            128
+          ],
+          "retained": 10388,
+          "protected": false
+        },
+        {
+          "name": "classifier_fc",
+          "weights": 128,
+          "uses": 1,
+          "shape": [
+            1,
+            1
+          ],
+          "retained": 128,
+          "protected": true
+        }
+      ]
+    },
+    {
+      "d": 9,
+      "num_parameters": 411393,
+      "grid": {
+        "T": 10,
+        "H": 10,
+        "W": 10
+      },
+      "layers": [
+        {
+          "name": "res_block.conv",
+          "weights": 36864,
+          "uses": 1000,
+          "shape": [
+            10,
+            64,
+            10,
+            10
+          ],
+          "retained": 8714,
+          "protected": false
+        },
+        {
+          "name": "spatial.0.block.0",
+          "weights": 36864,
+          "uses": 1000,
+          "shape": [
+            10,
+            64,
+            10,
+            10
+          ],
+          "retained": 8721,
+          "protected": false
+        },
+        {
+          "name": "spatial.1.block.0",
+          "weights": 73728,
+          "uses": 1000,
+          "shape": [
+            10,
+            128,
+            10,
+            10
+          ],
+          "retained": 17189,
+          "protected": false
+        },
+        {
+          "name": "spatial.2.block.0",
+          "weights": 147456,
+          "uses": 1000,
+          "shape": [
+            10,
+            128,
+            10,
+            10
+          ],
+          "retained": 0,
+          "protected": false
+        },
+        {
+          "name": "temporal.0.block.0",
+          "weights": 49152,
+          "uses": 1000,
+          "shape": [
+            1,
+            128,
+            1000
+          ],
+          "retained": 18497,
+          "protected": false
+        },
+        {
+          "name": "temporal.1.block.0",
+          "weights": 49152,
+          "uses": 1000,
+          "shape": [
+            1,
+            128,
+            1000
+          ],
+          "retained": 18411,
+          "protected": false
+        },
+        {
+          "name": "position_fc",
+          "weights": 16384,
+          "uses": 1000,
+          "shape": [
+            1,
+            1000,
+            128
+          ],
+          "retained": 10388,
+          "protected": false
+        },
+        {
+          "name": "classifier_fc",
+          "weights": 128,
+          "uses": 1,
+          "shape": [
+            1,
+            1
+          ],
+          "retained": 128,
+          "protected": true
+        }
+      ]
+    }
+  ]
+}

@@ -1,6 +1,6 @@
 # 逐篇实现清单
 
-共 64 篇，303 项运行记录（含本地模拟与分析）；完整复现 3 篇。
+共 64 篇，307 项运行记录（含本地模拟与分析）；完整复现 3 篇。
 
 查跨方向的论文、方法和原文，可打开 [AI × 量子计算逐篇书目](docs/AI_QUANTUM_PAPERS.md)。本表按实现登记统计。
 
@@ -10,10 +10,10 @@
 
 | 方向 | 篇数 | 当前状态 |
 | --- | ---: | --- |
-| [原子重排](directions/rearrangement/PAPERS.md) | 10 | 48 项运行记录；完整复现 0 篇 |
+| [原子重排](directions/rearrangement/PAPERS.md) | 10 | 49 项运行记录；完整复现 0 篇 |
 | [成像、光镊生成与读出](directions/imaging-readout/PAPERS.md) | 7 | 36 项运行记录；完整复现 0 篇 |
-| [实验控制与自动优化](directions/control/PAPERS.md) | 28 | 120 项运行记录；完整复现 1 篇 |
-| [纠错与神经解码](directions/qec/PAPERS.md) | 17 | 92 项运行记录；完整复现 2 篇 |
+| [实验控制与自动优化](directions/control/PAPERS.md) | 28 | 121 项运行记录；完整复现 1 篇 |
+| [纠错与神经解码](directions/qec/PAPERS.md) | 17 | 94 项运行记录；完整复现 2 篇 |
 | [编译与调度](directions/compilation/PAPERS.md) | 2 | 7 项运行记录；完整复现 0 篇 |
 
 状态分布：
@@ -330,3 +330,7 @@
 - [Lin 等图 3 的训练损失对照](directions/rearrangement/results/lin-complex-20261215/metrics.json)：小网格五组训练的平均相位误差从 0.329 降至 0.172 rad，振幅相对误差从 0.098 增至 0.118。 限制：第三方损失属于扩展，原文规模和训练配置尚未对齐。
 - [Deutsch 等的单轮提纯公式](directions/qec/results/dejmps-netqasm-20261215/metrics.json)：第三方 600 次试验中，六档条件保真度与公式的最大绝对差为 4.48×10⁻⁶。 限制：单轮记录未给出多轮效率比较的停止条件。
 - [AlphaQubit 第三方终轮标签](directions/qec/results/alpha-trajectory-20261215/metrics.json)：简化 d=3 电路的 36,864 条终轮标签与同一测量记录逐条吻合。 限制：该结论只适用于所测版本的终轮，未覆盖原论文训练。
+- [Lougovski 等图 12 的非等幅网络](directions/control/results/w-asymmetric-20261215/metrics.json)：图 12 的三个 1+3 点均有可达态，与原图相差 +0.00703 至 +0.01421，在 ±0.02 内。 限制：结论限于输出端损耗，完全可分混态和损耗位置待查。
+- [Yan 等原子重排表 1 的同费用分配](directions/rearrangement/results/mmh-ties-20261215/metrics.json)：39 个初态可在同费用下缩短最长边。中、大规模最优均值仍比 TDH 长 6.03 和 7.77 μm。 限制：仍缺作者初态和 TDH 实际费用定义。
+- [Bennett 等的单轮提纯](directions/qec/results/bbpssw-netqasm-20261215/metrics.json)：600 次第三方记录的六档成功后保真度均值与式 (7) 的最大绝对差为 7.382×10⁻⁶。 限制：单轮记录不能解决图 1 的端点差异。
+- [Yan 等表 2 的时间卷积解码器](directions/qec/results/yan-resources-20261215/metrics.json)：表 2 的四个 TCN 乘加数按实际输入形状均超差。改用表 6 的测量轮数，前三个吻合，码距 9 仍多 14,728,128 次。 限制：缺逐层掩码、计算位置和跳零规则。

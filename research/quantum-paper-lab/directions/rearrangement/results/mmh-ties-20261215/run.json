@@ -1,0 +1,31 @@
+{
+  "experiment": {
+    "id": "rearrangement-mmh-ties",
+    "direction": "rearrangement",
+    "script": "scripts/mmh_ties.py"
+  },
+  "status": "passed",
+  "exit_code": 0,
+  "paper_reproduced": false,
+  "scope": "在 60 个本地初态保持最小平方距离和，计算最长边最小值及对应帧数。",
+  "command": [
+    "python3",
+    "-B",
+    "scripts/mmh_ties.py",
+    "--outdir",
+    "replay/mmh-ties"
+  ],
+  "summary": "39 个初态可在同费用下缩短最长边。中、大规模最优均值仍比 TDH 长 6.03 和 7.77 μm。",
+  "limitations": "仍缺作者初态和 TDH 实际费用定义。",
+  "sha256": {
+    "results/minimax-20261027/metrics.json": "12a5bb2c96a350fdedc850fea25d00f82878c675f85a20a2246b4a8e4aa75deb",
+    "results/mmh-lattice-20261215/metrics.json": "b37b16463c3d356f45105ef22d5c4ee646df3160e77a3db236686dcfc38fdc0b",
+    "results/mmh-ties-20261215/comparison.csv": "0dd32f727e5e9bbdc4374f7f74f55c5afce9b7c497ece684e8ef3cce60f1bb95",
+    "results/mmh-ties-20261215/metrics.json": "be629c8d97984f693bfbee0e33b2d6b8fcf0e98a2fb96f19595a5e170c78c1dc",
+    "results/mmh-ties-20261215/protocol.md": "cfd00e104b03831083c8c2fb6d1b9f6a59f18be30973bdf8ecb92099875e5ba5",
+    "scripts/mmh_cost.py": "5108a1414d639d4f68fdded8f265e35cd28a3ce7c2d68d325c4b2a09e83124a0",
+    "scripts/mmh_lattice.py": "da856b3f3bebb8f7781ad76879c392333c67a1023ddc5acff0354172cc24fdab",
+    "scripts/mmh_ties.py": "62037a3ad96f57d6fd0526a52c9eba0acc871dde4991d4e231be8905cdd6fa41",
+    "tests/test_mmh_ties.py": "54c5d6e70da5a1ae0b189b695f9d37f6e3e52abb51db60e2ed45eb7d90160a8d"
+  }
+}

@@ -1,0 +1,555 @@
+{
+  "paper_reproduced": false,
+  "scope": "第三方归档 BBPSSW 单轮 NetQASM 仿真离线对照；不是新仿真或整篇复现，也不把单轮当作图 1 已经解决。",
+  "source_url": "https://github.com/zizzkata/bbpssw-vs-dejmps/blob/72cab77f372ae628f0554dee33f6fdc7a0fd8747/bbpssw/total_combined.json",
+  "expected_sha256": "2c0ed06792b73080cb53a47c3db9da1e315351c8dda039af165822d7942bd871",
+  "theory_source": "Bennett et al., quant-ph/9511027v2（PRL 76, 722）第 3–4 页式 (7) 和 A1–A3；单轮接受概率 p=F²+2F(1−F)/3+5(1−F)²/9，成功后保真度 F′= (F²+(1−F)²/9)/p，Werner 输入。",
+  "selection": "两端节点 gate_fidelity 均为 1；固定六档链路去极化 λ；无按结果的选取。",
+  "model": "两个独立相同的 Werner 输入，F=(1+3λ)/4；理想局部门；BBPSSW 单轮（两端 q1.cnot(q2)、测量 q2、结果一致即保留）。",
+  "training": "无；所有选中的试验全部保留，无调参或候选搜索。",
+  "confidence_interval": "成功率按档位分开报告双侧 95% Wilson 区间；独立 Bernoulli 假设。",
+  "fidelity_absolute_tolerance": 0.001,
+  "single_round_models_identical": true,
+  "discrimination": "单轮理想 Werner 输入不能区分 BBPSSW 和 DEJMPS。第二轮对照假定再次随机化。",
+  "limitations": [
+    "门保真度为 1 时仍有有限相干时间。",
+    "归档标量不能证明输入独立性或多轮净产率。"
+  ],
+  "data_source": "json_recomputed",
+  "data_sha256": "2c0ed06792b73080cb53a47c3db9da1e315351c8dda039af165822d7942bd871",
+  "expected_sha256_matches": true,
+  "archive_record_count": 216,
+  "sufficient_statistics_matches": true,
+  "sufficient_max_abs_scaled_difference": 0,
+  "sufficient_crosscheck": [
+    {
+      "lambda_depolarizing": 1.0,
+      "successes_matches": true,
+      "or1_difference": 0,
+      "or2_difference": 0,
+      "ok_difference": 0,
+      "input_per_value_max_abs_difference": 5.000000000032756e-06
+    },
+    {
+      "lambda_depolarizing": 0.9,
+      "successes_matches": true,
+      "or1_difference": 0,
+      "or2_difference": 0,
+      "ok_difference": 0,
+      "input_per_value_max_abs_difference": 3.3000000000393825e-06
+    },
+    {
+      "lambda_depolarizing": 0.8,
+      "successes_matches": true,
+      "or1_difference": 0,
+      "or2_difference": 0,
+      "ok_difference": 0,
+      "input_per_value_max_abs_difference": 5.000000000143778e-06
+    },
+    {
+      "lambda_depolarizing": 0.7,
+      "successes_matches": true,
+      "or1_difference": 0,
+      "or2_difference": 0,
+      "ok_difference": 0,
+      "input_per_value_max_abs_difference": 3.099999999922609e-06
+    },
+    {
+      "lambda_depolarizing": 0.6,
+      "successes_matches": true,
+      "or1_difference": 0,
+      "or2_difference": 0,
+      "ok_difference": 0,
+      "input_per_value_max_abs_difference": 1.8999999999991246e-06
+    },
+    {
+      "lambda_depolarizing": 0.5,
+      "successes_matches": true,
+      "or1_difference": 0,
+      "or2_difference": 0,
+      "ok_difference": 0,
+      "input_per_value_max_abs_difference": 2.1000000000048757e-06
+    }
+  ],
+  "source_input_per_value_max_abs_difference": 5.000000000143778e-06,
+  "expected_layout_matches": true,
+  "selected_configurations": [
+    {
+      "archive_index": 0,
+      "conf": {
+        "nodes": [
+          {
+            "name": "the_hague",
+            "gate_fidelity": 1.0,
+            "qubits": [
+              {
+                "id": 0,
+                "t1": 30000000000.0,
+                "t2": 1460000000.0
+              },
+              {
+                "id": 1,
+                "t1": 10000000000.0,
+                "t2": 1000000000.0
+              }
+            ]
+          },
+          {
+            "name": "delft",
+            "gate_fidelity": 1.0,
+            "qubits": [
+              {
+                "id": 0,
+                "t1": 30000000000.0,
+                "t2": 1460000000.0
+              },
+              {
+                "id": 1,
+                "t1": 10000000000.0,
+                "t2": 1000000000.0
+              }
+            ]
+          }
+        ],
+        "links": [
+          {
+            "name": "ch1",
+            "node_name1": "delft",
+            "node_name2": "the_hague",
+            "noise_type": "Depolarise",
+            "fidelity": 1.0
+          }
+        ]
+      }
+    },
+    {
+      "archive_index": 1,
+      "conf": {
+        "nodes": [
+          {
+            "name": "the_hague",
+            "gate_fidelity": 1.0,
+            "qubits": [
+              {
+                "id": 0,
+                "t1": 30000000000.0,
+                "t2": 1460000000.0
+              },
+              {
+                "id": 1,
+                "t1": 10000000000.0,
+                "t2": 1000000000.0
+              }
+            ]
+          },
+          {
+            "name": "delft",
+            "gate_fidelity": 1.0,
+            "qubits": [
+              {
+                "id": 0,
+                "t1": 30000000000.0,
+                "t2": 1460000000.0
+              },
+              {
+                "id": 1,
+                "t1": 10000000000.0,
+                "t2": 1000000000.0
+              }
+            ]
+          }
+        ],
+        "links": [
+          {
+            "name": "ch1",
+            "node_name1": "delft",
+            "node_name2": "the_hague",
+            "noise_type": "Depolarise",
+            "fidelity": 0.9
+          }
+        ]
+      }
+    },
+    {
+      "archive_index": 2,
+      "conf": {
+        "nodes": [
+          {
+            "name": "the_hague",
+            "gate_fidelity": 1.0,
+            "qubits": [
+              {
+                "id": 0,
+                "t1": 30000000000.0,
+                "t2": 1460000000.0
+              },
+              {
+                "id": 1,
+                "t1": 10000000000.0,
+                "t2": 1000000000.0
+              }
+            ]
+          },
+          {
+            "name": "delft",
+            "gate_fidelity": 1.0,
+            "qubits": [
+              {
+                "id": 0,
+                "t1": 30000000000.0,
+                "t2": 1460000000.0
+              },
+              {
+                "id": 1,
+                "t1": 10000000000.0,
+                "t2": 1000000000.0
+              }
+            ]
+          }
+        ],
+        "links": [
+          {
+            "name": "ch1",
+            "node_name1": "delft",
+            "node_name2": "the_hague",
+            "noise_type": "Depolarise",
+            "fidelity": 0.8
+          }
+        ]
+      }
+    },
+    {
+      "archive_index": 3,
+      "conf": {
+        "nodes": [
+          {
+            "name": "the_hague",
+            "gate_fidelity": 1.0,
+            "qubits": [
+              {
+                "id": 0,
+                "t1": 30000000000.0,
+                "t2": 1460000000.0
+              },
+              {
+                "id": 1,
+                "t1": 10000000000.0,
+                "t2": 1000000000.0
+              }
+            ]
+          },
+          {
+            "name": "delft",
+            "gate_fidelity": 1.0,
+            "qubits": [
+              {
+                "id": 0,
+                "t1": 30000000000.0,
+                "t2": 1460000000.0
+              },
+              {
+                "id": 1,
+                "t1": 10000000000.0,
+                "t2": 1000000000.0
+              }
+            ]
+          }
+        ],
+        "links": [
+          {
+            "name": "ch1",
+            "node_name1": "delft",
+            "node_name2": "the_hague",
+            "noise_type": "Depolarise",
+            "fidelity": 0.7
+          }
+        ]
+      }
+    },
+    {
+      "archive_index": 4,
+      "conf": {
+        "nodes": [
+          {
+            "name": "the_hague",
+            "gate_fidelity": 1.0,
+            "qubits": [
+              {
+                "id": 0,
+                "t1": 30000000000.0,
+                "t2": 1460000000.0
+              },
+              {
+                "id": 1,
+                "t1": 10000000000.0,
+                "t2": 1000000000.0
+              }
+            ]
+          },
+          {
+            "name": "delft",
+            "gate_fidelity": 1.0,
+            "qubits": [
+              {
+                "id": 0,
+                "t1": 30000000000.0,
+                "t2": 1460000000.0
+              },
+              {
+                "id": 1,
+                "t1": 10000000000.0,
+                "t2": 1000000000.0
+              }
+            ]
+          }
+        ],
+        "links": [
+          {
+            "name": "ch1",
+            "node_name1": "delft",
+            "node_name2": "the_hague",
+            "noise_type": "Depolarise",
+            "fidelity": 0.6
+          }
+        ]
+      }
+    },
+    {
+      "archive_index": 5,
+      "conf": {
+        "nodes": [
+          {
+            "name": "the_hague",
+            "gate_fidelity": 1.0,
+            "qubits": [
+              {
+                "id": 0,
+                "t1": 30000000000.0,
+                "t2": 1460000000.0
+              },
+              {
+                "id": 1,
+                "t1": 10000000000.0,
+                "t2": 1000000000.0
+              }
+            ]
+          },
+          {
+            "name": "delft",
+            "gate_fidelity": 1.0,
+            "qubits": [
+              {
+                "id": 0,
+                "t1": 30000000000.0,
+                "t2": 1460000000.0
+              },
+              {
+                "id": 1,
+                "t1": 10000000000.0,
+                "t2": 1000000000.0
+              }
+            ]
+          }
+        ],
+        "links": [
+          {
+            "name": "ch1",
+            "node_name1": "delft",
+            "node_name2": "the_hague",
+            "noise_type": "Depolarise",
+            "fidelity": 0.5
+          }
+        ]
+      }
+    }
+  ],
+  "comparison": [
+    {
+      "lambda_depolarizing": 1.0,
+      "input_fidelity_theory": 1.0,
+      "trials": 100,
+      "successes": 100,
+      "failures": 0,
+      "success_probability": 1.0,
+      "success_wilson95_low": 0.9630065017930143,
+      "success_wilson95_high": 1.0,
+      "success_probability_theory": 1.0,
+      "success_probability_difference": 0.0,
+      "theory_probability_in_wilson95": true,
+      "second_round_conditional_success_probability": 1.0,
+      "two_round_output_fidelity_theory": 1.0,
+      "successful_output_fidelity": 0.999992618,
+      "output_fidelity_theory": 1.0,
+      "output_fidelity_difference": -7.3819999999447106e-06,
+      "wrong_model_input_fidelity": 1.0,
+      "wrong_model_success_probability": 1.0,
+      "wrong_model_output_fidelity": 1.0,
+      "successful_fidelity_valid_count": 100,
+      "successful_fidelity_missing_or_invalid": 0,
+      "input_values_checked": 200,
+      "input_values_missing_or_invalid": 0,
+      "input_mean_or_fidelity1": 0.999999387,
+      "input_mean_or_fidelity2": 0.999998794,
+      "input_max_abs_difference": 1.2059999999758375e-06,
+      "input_fidelity_within_tolerance": true,
+      "output_fidelity_within_tolerance": true,
+      "third_party_fidelity_check_passed": true
+    },
+    {
+      "lambda_depolarizing": 0.9,
+      "input_fidelity_theory": 0.925,
+      "trials": 100,
+      "successes": 87,
+      "failures": 13,
+      "success_probability": 0.87,
+      "success_wilson95_low": 0.7901964855992357,
+      "success_wilson95_high": 0.9224283257275948,
+      "success_probability_theory": 0.9050000000000001,
+      "success_probability_difference": -0.03500000000000014,
+      "theory_probability_in_wilson95": true,
+      "second_round_conditional_success_probability": 0.930756081926681,
+      "two_round_output_fidelity_theory": 0.9621095351315896,
+      "successful_output_fidelity": 0.946125651724138,
+      "output_fidelity_theory": 0.9461325966850828,
+      "output_fidelity_difference": -6.944960944776923e-06,
+      "wrong_model_input_fidelity": 0.9,
+      "wrong_model_success_probability": 0.8755555555555555,
+      "wrong_model_output_fidelity": 0.9263959390862945,
+      "successful_fidelity_valid_count": 87,
+      "successful_fidelity_missing_or_invalid": 0,
+      "input_values_checked": 200,
+      "input_values_missing_or_invalid": 0,
+      "input_mean_or_fidelity1": 0.924999453,
+      "input_mean_or_fidelity2": 0.924998821,
+      "input_max_abs_difference": 1.1790000000733158e-06,
+      "input_fidelity_within_tolerance": true,
+      "output_fidelity_within_tolerance": true,
+      "third_party_fidelity_check_passed": true
+    },
+    {
+      "lambda_depolarizing": 0.8,
+      "input_fidelity_theory": 0.8500000000000001,
+      "trials": 100,
+      "successes": 84,
+      "failures": 16,
+      "success_probability": 0.84,
+      "success_wilson95_low": 0.7557973061072976,
+      "success_wilson95_high": 0.8990471151119521,
+      "success_probability_theory": 0.8200000000000001,
+      "success_probability_difference": 0.019999999999999907,
+      "theory_probability_in_wilson95": true,
+      "second_round_conditional_success_probability": 0.857459184347941,
+      "two_round_output_fidelity_theory": 0.9134033532472539,
+      "successful_output_fidelity": 0.8841406511904762,
+      "output_fidelity_theory": 0.8841463414634146,
+      "output_fidelity_difference": -5.690272938396745e-06,
+      "wrong_model_input_fidelity": 0.8,
+      "wrong_model_success_probability": 0.7688888888888891,
+      "wrong_model_output_fidelity": 0.838150289017341,
+      "successful_fidelity_valid_count": 84,
+      "successful_fidelity_missing_or_invalid": 0,
+      "input_values_checked": 200,
+      "input_values_missing_or_invalid": 0,
+      "input_mean_or_fidelity1": 0.849999506,
+      "input_mean_or_fidelity2": 0.849998962,
+      "input_max_abs_difference": 1.0380000000642653e-06,
+      "input_fidelity_within_tolerance": true,
+      "output_fidelity_within_tolerance": true,
+      "third_party_fidelity_check_passed": true
+    },
+    {
+      "lambda_depolarizing": 0.7,
+      "input_fidelity_theory": 0.7749999999999999,
+      "trials": 100,
+      "successes": 78,
+      "failures": 22,
+      "success_probability": 0.78,
+      "success_wilson95_low": 0.6892964648501421,
+      "success_wilson95_high": 0.8499871761539459,
+      "success_probability_theory": 0.745,
+      "success_probability_difference": 0.03500000000000003,
+      "theory_probability_in_wilson95": true,
+      "second_round_conditional_success_probability": 0.7825097968559972,
+      "two_round_output_fidelity_theory": 0.8511800259030075,
+      "successful_output_fidelity": 0.8137534397435897,
+      "output_fidelity_theory": 0.8137583892617447,
+      "output_fidelity_difference": -4.949518154995225e-06,
+      "wrong_model_input_fidelity": 0.7,
+      "wrong_model_success_probability": 0.6799999999999999,
+      "wrong_model_output_fidelity": 0.7352941176470588,
+      "successful_fidelity_valid_count": 78,
+      "successful_fidelity_missing_or_invalid": 0,
+      "input_values_checked": 200,
+      "input_values_missing_or_invalid": 0,
+      "input_mean_or_fidelity1": 0.774999592,
+      "input_mean_or_fidelity2": 0.774999126,
+      "input_max_abs_difference": 8.73999999928543e-07,
+      "input_fidelity_within_tolerance": true,
+      "output_fidelity_within_tolerance": true,
+      "third_party_fidelity_check_passed": true
+    },
+    {
+      "lambda_depolarizing": 0.6,
+      "input_fidelity_theory": 0.7,
+      "trials": 100,
+      "successes": 71,
+      "failures": 29,
+      "success_probability": 0.71,
+      "success_wilson95_low": 0.6146110882442888,
+      "success_wilson95_high": 0.7898516425087772,
+      "success_probability_theory": 0.6799999999999999,
+      "success_probability_difference": 0.030000000000000027,
+      "theory_probability_in_wilson95": true,
+      "second_round_conditional_success_probability": 0.7093425605536331,
+      "two_round_output_fidelity_theory": 0.773170731707317,
+      "successful_output_fidelity": 0.7352903802816901,
+      "output_fidelity_theory": 0.7352941176470588,
+      "output_fidelity_difference": -3.7373653686278985e-06,
+      "wrong_model_input_fidelity": 0.6,
+      "wrong_model_success_probability": 0.6088888888888889,
+      "wrong_model_output_fidelity": 0.6204379562043795,
+      "successful_fidelity_valid_count": 71,
+      "successful_fidelity_missing_or_invalid": 0,
+      "input_values_checked": 200,
+      "input_values_missing_or_invalid": 0,
+      "input_mean_or_fidelity1": 0.699999633,
+      "input_mean_or_fidelity2": 0.699999292,
+      "input_max_abs_difference": 7.07999999960407e-07,
+      "input_fidelity_within_tolerance": true,
+      "output_fidelity_within_tolerance": true,
+      "third_party_fidelity_check_passed": true
+    },
+    {
+      "lambda_depolarizing": 0.5,
+      "input_fidelity_theory": 0.625,
+      "trials": 100,
+      "successes": 64,
+      "failures": 36,
+      "success_probability": 0.64,
+      "success_wilson95_low": 0.5423540245160874,
+      "success_wilson95_high": 0.7272877959859567,
+      "success_probability_theory": 0.625,
+      "success_probability_difference": 0.015000000000000013,
+      "theory_probability_in_wilson95": true,
+      "second_round_conditional_success_probability": 0.6422222222222222,
+      "two_round_output_fidelity_theory": 0.6790657439446367,
+      "successful_output_fidelity": 0.6499969921875,
+      "output_fidelity_theory": 0.65,
+      "output_fidelity_difference": -3.0078125000665423e-06,
+      "wrong_model_input_fidelity": 0.5,
+      "wrong_model_success_probability": 0.5555555555555555,
+      "wrong_model_output_fidelity": 0.5000000000000001,
+      "successful_fidelity_valid_count": 64,
+      "successful_fidelity_missing_or_invalid": 0,
+      "input_values_checked": 200,
+      "input_values_missing_or_invalid": 0,
+      "input_mean_or_fidelity1": 0.624999707,
+      "input_mean_or_fidelity2": 0.624999345,
+      "input_max_abs_difference": 6.550000000160594e-07,
+      "input_fidelity_within_tolerance": true,
+      "output_fidelity_within_tolerance": true,
+      "third_party_fidelity_check_passed": true
+    }
+  ],
+  "checks_passed": true
+}

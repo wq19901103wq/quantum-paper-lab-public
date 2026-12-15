@@ -3193,6 +3193,47 @@
       "metrics_path": "directions/qec/results/alpha-trajectory-20261215/metrics.json",
       "run_path": "directions/qec/results/alpha-trajectory-20261215/run.json",
       "paper_reproduced": false
+    },
+    {
+      "id": "control-w-asymmetric",
+      "direction": "control",
+      "title": "Lougovski 等图 12 的非等幅网络",
+      "summary": "图 12 的三个 1+3 点均有可达态，与原图相差 +0.00703 至 +0.01421，在 ±0.02 内。",
+      "limitations": "结论限于输出端损耗，完全可分混态和损耗位置待查。",
+      "metrics_path": "directions/control/results/w-asymmetric-20261215/metrics.json",
+      "run_path": "directions/control/results/w-asymmetric-20261215/run.json",
+      "paper_reproduced": false
+    },
+    {
+      "id": "rearrangement-mmh-ties",
+      "direction": "rearrangement",
+      "title": "Yan 等原子重排表 1 的同费用分配",
+      "summary": "39 个初态可在同费用下缩短最长边。中、大规模最优均值仍比 TDH 长 6.03 和 7.77 μm。",
+      "limitations": "仍缺作者初态和 TDH 实际费用定义。",
+      "metrics_path": "directions/rearrangement/results/mmh-ties-20261215/metrics.json",
+      "run_path": "directions/rearrangement/results/mmh-ties-20261215/run.json",
+      "paper_reproduced": false
+    },
+    {
+      "id": "qec-bbpssw-netqasm",
+      "direction": "qec",
+      "title": "Bennett 等的单轮提纯",
+      "summary": "600 次第三方记录的六档成功后保真度均值与式 (7) 的最大绝对差为 7.382×10⁻⁶。",
+      "limitations": "单轮记录不能解决图 1 的端点差异。",
+      "metrics_path": "directions/qec/results/bbpssw-netqasm-20261215/metrics.json",
+      "run_path": "directions/qec/results/bbpssw-netqasm-20261215/run.json",
+      "paper_reproduced": false
+    },
+    {
+      "id": "qec-yan-resources",
+      "direction": "qec",
+      "title": "Yan 等表 2 的时间卷积解码器",
+      "summary": "表 2 的四个 TCN 乘加数按实际输入形状均超差。改用表 6 的测量轮数，前三个吻合，码距 9 仍多 14,728,128 次。",
+      "limitations": "缺逐层掩码、计算位置和跳零规则。",
+      "metrics_path": "directions/qec/results/yan-resources-20261215/metrics.json",
+      "run_path": "directions/qec/results/yan-resources-20261215/run.json",
+      "paper_reproduced": false,
+      "run_format": "standalone"
     }
   ]
 }
