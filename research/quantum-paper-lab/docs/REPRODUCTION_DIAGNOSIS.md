@@ -23,6 +23,16 @@
 - [Fujii 图 14](../directions/control/FUJII_BACKGROUND_COMPARISON.md)逐个样本还原扣背景前的和，随扣除次数同步更新均值与方差。去除 PC 零延迟项后，任何共同扣除次数都至少剩 33 个方标超差。若只移动均值，误差棒和判据都会不一致。
 - [光子相位门图 2b](../directions/control/CPF_CONDITIONAL_COMPARISON.md)先对每个输入按存活率归一，再对共同分布取平均。分子、分母各自平均后相除会改变存活率低的输入所占的权重。两种顺序分别算过，均未补齐五点。[量子态传输图 3](../directions/control/CIRAC_BRANCHES_COMPARISON.md)先核对三类损耗的总概率，再用两个点对同一输入分布的必要条件排除分支返回率的解释。
 
+## 曲线吻合后还需核对什么
+
+- [Kimble 干涉仪图 4](../directions/control/QND_LAYER_COMPARISON.md)的固定角曲线与坐标轴分组不同。允许单独缩放后，各子集反推的 R 都接近 1。取此值并用五点定纵坐标，其余 112 点吻合。但把两轴变换用于另外五条线，197 个原先吻合的点只剩 3 个。不能把虚线的拟合当成全图坐标修正。
+- [RLIonS 图 6](../directions/compilation/RLIONS_SOURCE_COMPARISON.md)先在源包搜索作者脚本输出的文件名，再读取原始 PDF 绘图指令。此前把 SVG 中缺少顶点当成原文件缺点，这一判断已修正。作图入口传入 1,000 次重抽，不能套用底层函数默认的 10,000 次。
+- [QRM 图 4](../directions/rearrangement/QRM_INVERSE_COMPARISON.md)先用守恒给出两帧至少错两格，再按中间阵列合并相同状态并回放求得的命令。达到该下限仍有很多解。使能不同时也可能产生相同移动，不能据命令数推断不同路径数。
+- [连续变量传态图 2](../directions/control/BK_VIEW_COMPARISON.md)单看谷底会推断输出面板放大了 23%。重新读取两边各六条刻度，标尺比只有 0.999575。按离散列判定时还应将物理点限制到实际比较的整数列。修正后标尺比上限从 1.291535 变为 1.291501，不能解释图形的结论不变。
+- [双腔传输图 3](../directions/control/CIRAC_FLUX_COMPARISON.md)有两组改法与 150 点都吻合。原来的附加计算没有复核这两组的概率流。由每个生成元重建相应损耗后能守恒，但两组都需要秩二自发损耗，无法用原有单通道换相解释。
+- [多原子 GHZ 制备](../directions/control/DUAN_CLICKS_COMPARISON.md)先保留集体激发的未归一权重，再对全部偏振记录一起归一。单条记录和汇总成功概率相差最多 32 倍。若逐次硬乘二分之一，就丢失了集体增强的权重。这里以给定脉冲各发一个光子为条件。
+- [W 态图 12](../directions/control/W_HULL_COMPARISON.md)保留已有支撑线，在切换点附近增加两条。实际下界改善来自这两条新增标量支撑，方向矩阵界加上覆盖余量后没有进一步改进。四处未决的分类没有改变。
+
 ## 先判断差距能否通过增加预算解决
 
 - [AtomMovr 图 5c](../directions/rearrangement/ATOMMOVR_ROUNDS_COMPARISON.md)的 2,076 次失败中，只有 19 次多给 30 轮就成功。遇到其他迭代规划器，也可以存每轮的整张阵列，分开统计配对、路径和实际移动。只看填充率不变，无法排除阵列还在变化。

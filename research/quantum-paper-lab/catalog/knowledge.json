@@ -5382,6 +5382,88 @@
         "quantum-networks",
         "reproduction-methods"
       ]
+    },
+    {
+      "id": "qnd-layer-comparison",
+      "path": "directions/control/QND_LAYER_COMPARISON.md",
+      "title": "Kimble 干涉仪图 4 的固定角虚线",
+      "category": "implementation",
+      "summary": "核对源图 117 个顶点。单列压缩参数和图层缩放对曲线的影响。",
+      "topic_ids": [
+        "kimble-lab",
+        "quantum-squeezing",
+        "reproduction-methods"
+      ]
+    },
+    {
+      "id": "rlions-source-comparison",
+      "path": "directions/compilation/RLIONS_SOURCE_COMPARISON.md",
+      "title": "RLIonS 图 6 的置信区间",
+      "category": "implementation",
+      "summary": "从源包重读 168 个端点，按作者绘图库复算 1,200 题的置信区间。",
+      "topic_ids": [
+        "compilation"
+      ]
+    },
+    {
+      "id": "qrm-inverse-comparison",
+      "path": "directions/rearrangement/QRM_INVERSE_COMPARISON.md",
+      "title": "QRM 图 4 的两步调度",
+      "category": "implementation",
+      "summary": "从翻转后的阵列出发，按图 6 的移位规则，逐象限搜索同时最接近两帧的命令并回放。",
+      "topic_ids": [
+        "rearrangement"
+      ]
+    },
+    {
+      "id": "bk-view-comparison",
+      "path": "directions/control/BK_VIEW_COMPARISON.md",
+      "title": "连续变量传态图 2 的纵轴刻度",
+      "category": "implementation",
+      "summary": "分别提取两根纵轴的六个刻度，比较按刻度和按谷底预测的 Wigner 轮廓。",
+      "topic_ids": [
+        "kimble-lab",
+        "quantum-networks",
+        "quantum-squeezing",
+        "reproduction-methods"
+      ]
+    },
+    {
+      "id": "cirac-flux-comparison",
+      "path": "directions/control/CIRAC_FLUX_COMPARISON.md",
+      "title": "双腔传输图 3 的自发损耗",
+      "category": "implementation",
+      "summary": "在三组模型上积分概率流，比较图 3 的六个端点和已存的 150 点。",
+      "topic_ids": [
+        "kimble-lab",
+        "quantum-networks",
+        "reproduction-methods"
+      ]
+    },
+    {
+      "id": "duan-clicks-comparison",
+      "path": "directions/control/DUAN_CLICKS_COMPARISON.md",
+      "title": "单腔制备 GHZ 态的条件点击概率",
+      "category": "implementation",
+      "summary": "在每个给定脉冲恰发一个光子的条件下，枚举 2 至 10 个原子的全部偏振读出。",
+      "topic_ids": [
+        "kimble-lab",
+        "quantum-networks",
+        "reproduction-methods"
+      ]
+    },
+    {
+      "id": "w-hull-comparison",
+      "path": "directions/control/W_HULL_COMPARISON.md",
+      "title": "W 态图 12 的混态下界",
+      "category": "implementation",
+      "summary": "固定输出损耗模型，加入两条标量支撑线并计算方向相关的矩阵界。",
+      "topic_ids": [
+        "kimble-lab",
+        "quantum-characterization",
+        "quantum-networks",
+        "reproduction-methods"
+      ]
     }
   ],
   "search_goal_groups": [
@@ -8309,7 +8391,8 @@
         "w-direction-comparison",
         "w-dual-comparison",
         "w-envelope-comparison",
-        "w-tangent-comparison"
+        "w-tangent-comparison",
+        "w-hull-comparison"
       ],
       "relations": [
         {
@@ -8371,6 +8454,11 @@
           "catalog": "runs",
           "id": "control-w-tangent",
           "reason": "对所有复振幅混合态建立上界，再用 19 条支撑线约束图 12 的九个最小值。"
+        },
+        {
+          "catalog": "runs",
+          "id": "control-w-hull",
+          "reason": "固定输出损耗模型，加入两条标量支撑线并计算方向相关的矩阵界。"
         }
       ]
     },
@@ -9833,7 +9921,8 @@
         "ppm-markers-comparison",
         "qrm-schedule-comparison",
         "atommovr-rounds-comparison",
-        "mmh-supply-comparison"
+        "mmh-supply-comparison",
+        "qrm-inverse-comparison"
       ],
       "relations": [
         {
@@ -10130,6 +10219,11 @@
           "catalog": "runs",
           "id": "rearrangement-mmh-supply",
           "reason": "按局部供给必要条件计算独立抽取 20 个初态时，距离和帧数同时低于原表舍入上端的概率上界。"
+        },
+        {
+          "catalog": "runs",
+          "id": "rearrangement-qrm-inverse",
+          "reason": "从翻转后的阵列出发，按图 6 的移位规则，逐象限搜索同时最接近两帧的命令并回放。"
         }
       ]
     },
@@ -10339,7 +10433,8 @@
         "rlions-bands-comparison",
         "zen-concatenation-comparison",
         "lahiri-logical-comparison",
-        "lahiri-standard-comparison"
+        "lahiri-standard-comparison",
+        "rlions-source-comparison"
       ],
       "relations": [
         {
@@ -10451,6 +10546,11 @@
           "catalog": "runs",
           "id": "qec-lahiri-standard",
           "reason": "按公开 qLDPC 的 CSS 标准形计算 12 个逻辑位，逐位核对上游库和论文。"
+        },
+        {
+          "catalog": "runs",
+          "id": "compilation-rlions-source",
+          "reason": "从源包重读 168 个端点，按作者绘图库复算 1,200 题的置信区间。"
         }
       ]
     },
@@ -11046,7 +11146,12 @@
         "broadband-network-comparison",
         "dejmps-matched-comparison",
         "lahiri-standard-comparison",
-        "neutral-quadrature-comparison"
+        "neutral-quadrature-comparison",
+        "qnd-layer-comparison",
+        "bk-view-comparison",
+        "cirac-flux-comparison",
+        "duan-clicks-comparison",
+        "w-hull-comparison"
       ],
       "relations": [
         {
@@ -12028,6 +12133,31 @@
           "catalog": "runs",
           "id": "control-neutral-quadrature",
           "reason": "对独立均匀相位做周期求积，按活跃原子数分组，复算四个时变损失。"
+        },
+        {
+          "catalog": "runs",
+          "id": "control-qnd-layer",
+          "reason": "核对源图 117 个顶点。单列压缩参数和图层缩放对曲线的影响。"
+        },
+        {
+          "catalog": "runs",
+          "id": "control-bk-view",
+          "reason": "分别提取两根纵轴的六个刻度，比较按刻度和按谷底预测的 Wigner 轮廓。"
+        },
+        {
+          "catalog": "runs",
+          "id": "control-cirac-flux",
+          "reason": "在三组模型上积分概率流，比较图 3 的六个端点和已存的 150 点。"
+        },
+        {
+          "catalog": "runs",
+          "id": "control-duan-clicks",
+          "reason": "在每个给定脉冲恰发一个光子的条件下，枚举 2 至 10 个原子的全部偏振读出。"
+        },
+        {
+          "catalog": "runs",
+          "id": "control-w-hull",
+          "reason": "固定输出损耗模型，加入两条标量支撑线并计算方向相关的矩阵界。"
         }
       ]
     },
@@ -12634,7 +12764,12 @@
         "bk-scale-comparison",
         "birnbaum-delay-comparison",
         "broadband-network-comparison",
-        "neutral-quadrature-comparison"
+        "neutral-quadrature-comparison",
+        "qnd-layer-comparison",
+        "bk-view-comparison",
+        "cirac-flux-comparison",
+        "duan-clicks-comparison",
+        "w-hull-comparison"
       ],
       "relations": [
         {
@@ -14653,6 +14788,31 @@
           "catalog": "runs",
           "id": "control-neutral-quadrature",
           "reason": "对独立均匀相位做周期求积，按活跃原子数分组，复算四个时变损失。"
+        },
+        {
+          "catalog": "runs",
+          "id": "control-qnd-layer",
+          "reason": "核对源图 117 个顶点。单列压缩参数和图层缩放对曲线的影响。"
+        },
+        {
+          "catalog": "runs",
+          "id": "control-bk-view",
+          "reason": "分别提取两根纵轴的六个刻度，比较按刻度和按谷底预测的 Wigner 轮廓。"
+        },
+        {
+          "catalog": "runs",
+          "id": "control-cirac-flux",
+          "reason": "在三组模型上积分概率流，比较图 3 的六个端点和已存的 150 点。"
+        },
+        {
+          "catalog": "runs",
+          "id": "control-duan-clicks",
+          "reason": "在每个给定脉冲恰发一个光子的条件下，枚举 2 至 10 个原子的全部偏振读出。"
+        },
+        {
+          "catalog": "runs",
+          "id": "control-w-hull",
+          "reason": "固定输出损耗模型，加入两条标量支撑线并计算方向相关的矩阵界。"
         }
       ]
     },
@@ -14955,7 +15115,11 @@
         "cirac-branches-comparison",
         "bk-scale-comparison",
         "broadband-network-comparison",
-        "neutral-quadrature-comparison"
+        "neutral-quadrature-comparison",
+        "bk-view-comparison",
+        "cirac-flux-comparison",
+        "duan-clicks-comparison",
+        "w-hull-comparison"
       ],
       "relations": [
         {
@@ -15362,6 +15526,26 @@
           "catalog": "runs",
           "id": "control-neutral-quadrature",
           "reason": "对独立均匀相位做周期求积，按活跃原子数分组，复算四个时变损失。"
+        },
+        {
+          "catalog": "runs",
+          "id": "control-bk-view",
+          "reason": "分别提取两根纵轴的六个刻度，比较按刻度和按谷底预测的 Wigner 轮廓。"
+        },
+        {
+          "catalog": "runs",
+          "id": "control-cirac-flux",
+          "reason": "在三组模型上积分概率流，比较图 3 的六个端点和已存的 150 点。"
+        },
+        {
+          "catalog": "runs",
+          "id": "control-duan-clicks",
+          "reason": "在每个给定脉冲恰发一个光子的条件下，枚举 2 至 10 个原子的全部偏振读出。"
+        },
+        {
+          "catalog": "runs",
+          "id": "control-w-hull",
+          "reason": "固定输出损耗模型，加入两条标量支撑线并计算方向相关的矩阵界。"
         }
       ]
     },
@@ -15777,7 +15961,9 @@
         "qnd-source-comparison",
         "takeno-joint-comparison",
         "bk-scale-comparison",
-        "broadband-network-comparison"
+        "broadband-network-comparison",
+        "qnd-layer-comparison",
+        "bk-view-comparison"
       ],
       "relations": [
         {
@@ -15989,6 +16175,16 @@
           "catalog": "runs",
           "id": "control-broadband-network",
           "reason": "从两台独立双模腔传播四路真空噪声，逐频率求最优增益，对照图 6 和正文。"
+        },
+        {
+          "catalog": "runs",
+          "id": "control-qnd-layer",
+          "reason": "核对源图 117 个顶点。单列压缩参数和图层缩放对曲线的影响。"
+        },
+        {
+          "catalog": "runs",
+          "id": "control-bk-view",
+          "reason": "分别提取两根纵轴的六个刻度，比较按刻度和按谷底预测的 Wigner 轮廓。"
         }
       ]
     },
@@ -19123,7 +19319,8 @@
         "w-direction-comparison",
         "w-dual-comparison",
         "w-envelope-comparison",
-        "w-tangent-comparison"
+        "w-tangent-comparison",
+        "w-hull-comparison"
       ],
       "related_source_ids": [
         "kimble-author-feed"
@@ -21059,7 +21256,8 @@
         "kimble-bibliography",
         "kimble-lab",
         "duan-comparison",
-        "duan-paths-comparison"
+        "duan-paths-comparison",
+        "duan-clicks-comparison"
       ],
       "related_source_ids": [
         "kimble-author-feed"
@@ -21491,7 +21689,8 @@
         "qnd-phase-comparison",
         "qnd-spectrum-comparison",
         "qnd-loss-comparison",
-        "qnd-source-comparison"
+        "qnd-source-comparison",
+        "qnd-layer-comparison"
       ],
       "related_source_ids": [
         "kimble-author-feed"
@@ -22786,7 +22985,8 @@
         "braunstein-kimble-comparison",
         "bk-noise-comparison",
         "bk-projection-comparison",
-        "bk-scale-comparison"
+        "bk-scale-comparison",
+        "bk-view-comparison"
       ],
       "related_source_ids": [
         "kimble-author-feed",
@@ -22993,7 +23193,8 @@
         "cirac-loss-comparison",
         "cirac-inputs-comparison",
         "cirac-channel-comparison",
-        "cirac-branches-comparison"
+        "cirac-branches-comparison",
+        "cirac-flux-comparison"
       ],
       "related_source_ids": [
         "kimble-author-feed"

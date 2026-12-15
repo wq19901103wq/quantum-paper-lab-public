@@ -2315,6 +2315,55 @@
       "environment": ".deps/bk98",
       "script": "scripts/neutral_quadrature.py",
       "scope": "对独立均匀相位做周期求积，按活跃原子数分组，复算四个时变损失。"
+    },
+    {
+      "id": "control-qnd-layer",
+      "direction": "control",
+      "environment": ".deps/bk98",
+      "script": "scripts/qnd_layer.py",
+      "scope": "核对源图 117 个顶点。单列压缩参数和图层缩放对曲线的影响。"
+    },
+    {
+      "id": "compilation-rlions-source",
+      "direction": "compilation",
+      "environment": "../control/.deps/bk98",
+      "script": "scripts/rlions_source.py",
+      "scope": "从源包重读 168 个端点，按作者绘图库复算 1,200 题的置信区间。"
+    },
+    {
+      "id": "rearrangement-qrm-inverse",
+      "direction": "rearrangement",
+      "environment": ".venv-rl",
+      "script": "scripts/qrm_inverse.py",
+      "scope": "从翻转后的阵列出发，按图 6 的移位规则，逐象限搜索同时最接近两帧的命令并回放。"
+    },
+    {
+      "id": "control-bk-view",
+      "direction": "control",
+      "environment": ".deps/bk98",
+      "script": "scripts/bk_view.py",
+      "scope": "分别提取两根纵轴的六个刻度，比较按刻度和按谷底预测的 Wigner 轮廓。"
+    },
+    {
+      "id": "control-cirac-flux",
+      "direction": "control",
+      "environment": ".deps/bk98",
+      "script": "scripts/cirac_flux.py",
+      "scope": "在三组模型上积分概率流，比较图 3 的六个端点和已存的 150 点。"
+    },
+    {
+      "id": "control-duan-clicks",
+      "direction": "control",
+      "environment": ".deps/bk98",
+      "script": "scripts/duan_clicks.py",
+      "scope": "在每个给定脉冲恰发一个光子的条件下，枚举 2 至 10 个原子的全部偏振读出。"
+    },
+    {
+      "id": "control-w-hull",
+      "direction": "control",
+      "environment": ".deps/bk98",
+      "script": "scripts/w_hull.py",
+      "scope": "固定输出损耗模型，加入两条标量支撑线并计算方向相关的矩阵界。"
     }
   ]
 }

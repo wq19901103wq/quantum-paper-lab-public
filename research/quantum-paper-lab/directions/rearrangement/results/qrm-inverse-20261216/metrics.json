@@ -1,0 +1,1607 @@
+{
+  "author_schedule_identified": false,
+  "conservation_lower_bound_total": [
+    2,
+    0,
+    0,
+    0
+  ],
+  "flip_mismatch": 0,
+  "frames": {
+    "Flip": {
+      "counts": [
+        10,
+        8,
+        9,
+        8
+      ],
+      "quadrants": [
+        "1110/1001/1110/0110",
+        "0101/1010/0101/1001",
+        "1101/0110/1001/1001",
+        "0110/1011/0110/0001"
+      ],
+      "total": 35
+    },
+    "Move1": {
+      "counts": [
+        11,
+        8,
+        9,
+        8
+      ],
+      "quadrants": [
+        "1111/0101/0111/0011",
+        "0011/0101/0011/0101",
+        "0111/0011/0101/0101",
+        "0011/0111/0011/0001"
+      ],
+      "total": 36
+    },
+    "Move2": {
+      "counts": [
+        11,
+        8,
+        9,
+        8
+      ],
+      "quadrants": [
+        "1111/0101/0111/0011",
+        "0011/0101/0011/0011",
+        "0111/0011/0011/0011",
+        "0001/0011/0111/0011"
+      ],
+      "total": 36
+    },
+    "Split": {
+      "counts": [
+        10,
+        8,
+        9,
+        8
+      ],
+      "quadrants": [
+        "1110/1001/1110/0110",
+        "1010/0101/1010/1001",
+        "1001/1001/0110/1101",
+        "1000/0110/1101/0110"
+      ],
+      "total": 35
+    }
+  },
+  "models": {
+    "extended": {
+      "commands_per_step": 4294967296,
+      "slots": [
+        3,
+        2,
+        1,
+        0
+      ],
+      "stages_per_step": 8
+    },
+    "target": {
+      "commands_per_step": 65536,
+      "slots": [
+        3,
+        2
+      ],
+      "stages_per_step": 4
+    }
+  },
+  "other_three_exact": {
+    "all_exact_without_TL": true,
+    "quadrants": {
+      "BL": {
+        "exact_hit": true,
+        "model_order_hits": [
+          "target:HV-HV",
+          "target:HV-VH",
+          "target:VH-HV",
+          "target:VH-VH",
+          "extended:HV-HV",
+          "extended:HV-VH",
+          "extended:VH-HV",
+          "extended:VH-VH"
+        ]
+      },
+      "BR": {
+        "exact_hit": true,
+        "model_order_hits": [
+          "extended:HV-HV",
+          "extended:HV-VH",
+          "extended:VH-HV",
+          "extended:VH-VH"
+        ]
+      },
+      "TR": {
+        "exact_hit": true,
+        "model_order_hits": [
+          "target:HV-HV",
+          "target:HV-VH",
+          "target:VH-HV",
+          "target:VH-VH",
+          "extended:HV-HV",
+          "extended:HV-VH",
+          "extended:VH-HV",
+          "extended:VH-VH"
+        ]
+      }
+    }
+  },
+  "paper": "arXiv:2411.12401v1 Fig.4 p.3",
+  "paper_reproduced": false,
+  "quadrant_order": [
+    "TL",
+    "TR",
+    "BL",
+    "BR"
+  ],
+  "results": {
+    "BL": {
+      "extended": {
+        "HV-HV": {
+          "minimum_total_mismatch": 0,
+          "move1_mismatch": 0,
+          "move2_mismatch": 0,
+          "optimal_command_pairs": 10133099161583616,
+          "witness": {
+            "endpoint": "0111/0011/0011/0011",
+            "midpoint": "0111/0011/0101/0101",
+            "mismatch_cells": [],
+            "replay_ok": true,
+            "step1_masks": [
+              2,
+              1,
+              12,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "step2_masks": [
+              0,
+              12,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "unit_moves": [
+              6,
+              2
+            ]
+          }
+        },
+        "HV-VH": {
+          "minimum_total_mismatch": 0,
+          "move1_mismatch": 0,
+          "move2_mismatch": 0,
+          "optimal_command_pairs": 10133099161583616,
+          "witness": {
+            "endpoint": "0111/0011/0011/0011",
+            "midpoint": "0111/0011/0101/0101",
+            "mismatch_cells": [],
+            "replay_ok": true,
+            "step1_masks": [
+              2,
+              1,
+              12,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "step2_masks": [
+              0,
+              0,
+              0,
+              0,
+              0,
+              12,
+              0,
+              0
+            ],
+            "unit_moves": [
+              6,
+              2
+            ]
+          }
+        },
+        "VH-HV": {
+          "minimum_total_mismatch": 0,
+          "move1_mismatch": 0,
+          "move2_mismatch": 0,
+          "optimal_command_pairs": 1266637395197952,
+          "witness": {
+            "endpoint": "0111/0011/0011/0011",
+            "midpoint": "0111/0011/0101/0101",
+            "mismatch_cells": [],
+            "replay_ok": true,
+            "step1_masks": [
+              0,
+              0,
+              0,
+              0,
+              2,
+              1,
+              12,
+              0
+            ],
+            "step2_masks": [
+              0,
+              12,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "unit_moves": [
+              6,
+              2
+            ]
+          }
+        },
+        "VH-VH": {
+          "minimum_total_mismatch": 0,
+          "move1_mismatch": 0,
+          "move2_mismatch": 0,
+          "optimal_command_pairs": 1266637395197952,
+          "witness": {
+            "endpoint": "0111/0011/0011/0011",
+            "midpoint": "0111/0011/0101/0101",
+            "mismatch_cells": [],
+            "replay_ok": true,
+            "step1_masks": [
+              0,
+              0,
+              0,
+              0,
+              2,
+              1,
+              12,
+              0
+            ],
+            "step2_masks": [
+              0,
+              0,
+              0,
+              0,
+              0,
+              12,
+              0,
+              0
+            ],
+            "unit_moves": [
+              6,
+              2
+            ]
+          }
+        }
+      },
+      "target": {
+        "HV-HV": {
+          "minimum_total_mismatch": 0,
+          "move1_mismatch": 0,
+          "move2_mismatch": 0,
+          "optimal_command_pairs": 4194304,
+          "witness": {
+            "endpoint": "0111/0011/0011/0011",
+            "midpoint": "0111/0011/0101/0101",
+            "mismatch_cells": [],
+            "replay_ok": true,
+            "step1_masks": [
+              2,
+              13,
+              0,
+              0
+            ],
+            "step2_masks": [
+              0,
+              12,
+              0,
+              0
+            ],
+            "unit_moves": [
+              6,
+              2
+            ]
+          }
+        },
+        "HV-VH": {
+          "minimum_total_mismatch": 0,
+          "move1_mismatch": 0,
+          "move2_mismatch": 0,
+          "optimal_command_pairs": 4194304,
+          "witness": {
+            "endpoint": "0111/0011/0011/0011",
+            "midpoint": "0111/0011/0101/0101",
+            "mismatch_cells": [],
+            "replay_ok": true,
+            "step1_masks": [
+              2,
+              13,
+              0,
+              0
+            ],
+            "step2_masks": [
+              0,
+              0,
+              0,
+              12
+            ],
+            "unit_moves": [
+              6,
+              2
+            ]
+          }
+        },
+        "VH-HV": {
+          "minimum_total_mismatch": 0,
+          "move1_mismatch": 0,
+          "move2_mismatch": 0,
+          "optimal_command_pairs": 1048576,
+          "witness": {
+            "endpoint": "0111/0011/0011/0011",
+            "midpoint": "0111/0011/0101/0101",
+            "mismatch_cells": [],
+            "replay_ok": true,
+            "step1_masks": [
+              0,
+              0,
+              2,
+              13
+            ],
+            "step2_masks": [
+              0,
+              12,
+              0,
+              0
+            ],
+            "unit_moves": [
+              6,
+              2
+            ]
+          }
+        },
+        "VH-VH": {
+          "minimum_total_mismatch": 0,
+          "move1_mismatch": 0,
+          "move2_mismatch": 0,
+          "optimal_command_pairs": 1048576,
+          "witness": {
+            "endpoint": "0111/0011/0011/0011",
+            "midpoint": "0111/0011/0101/0101",
+            "mismatch_cells": [],
+            "replay_ok": true,
+            "step1_masks": [
+              0,
+              0,
+              2,
+              13
+            ],
+            "step2_masks": [
+              0,
+              0,
+              0,
+              12
+            ],
+            "unit_moves": [
+              6,
+              2
+            ]
+          }
+        }
+      }
+    },
+    "BR": {
+      "extended": {
+        "HV-HV": {
+          "minimum_total_mismatch": 0,
+          "move1_mismatch": 0,
+          "move2_mismatch": 0,
+          "optimal_command_pairs": 108086391056891904,
+          "witness": {
+            "endpoint": "0001/0011/0111/0011",
+            "midpoint": "0011/0111/0011/0001",
+            "mismatch_cells": [],
+            "replay_ok": true,
+            "step1_masks": [
+              5,
+              0,
+              2,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "step2_masks": [
+              0,
+              0,
+              0,
+              0,
+              4,
+              2,
+              0,
+              0
+            ],
+            "unit_moves": [
+              5,
+              4
+            ]
+          }
+        },
+        "HV-VH": {
+          "minimum_total_mismatch": 0,
+          "move1_mismatch": 0,
+          "move2_mismatch": 0,
+          "optimal_command_pairs": 108086391056891904,
+          "witness": {
+            "endpoint": "0001/0011/0111/0011",
+            "midpoint": "0011/0111/0011/0001",
+            "mismatch_cells": [],
+            "replay_ok": true,
+            "step1_masks": [
+              5,
+              0,
+              2,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "step2_masks": [
+              4,
+              2,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "unit_moves": [
+              5,
+              4
+            ]
+          }
+        },
+        "VH-HV": {
+          "minimum_total_mismatch": 0,
+          "move1_mismatch": 0,
+          "move2_mismatch": 0,
+          "optimal_command_pairs": 13510798882111488,
+          "witness": {
+            "endpoint": "0001/0011/0111/0011",
+            "midpoint": "0011/0111/0011/0001",
+            "mismatch_cells": [],
+            "replay_ok": true,
+            "step1_masks": [
+              0,
+              0,
+              0,
+              0,
+              5,
+              0,
+              2,
+              0
+            ],
+            "step2_masks": [
+              0,
+              0,
+              0,
+              0,
+              4,
+              2,
+              0,
+              0
+            ],
+            "unit_moves": [
+              5,
+              4
+            ]
+          }
+        },
+        "VH-VH": {
+          "minimum_total_mismatch": 0,
+          "move1_mismatch": 0,
+          "move2_mismatch": 0,
+          "optimal_command_pairs": 13510798882111488,
+          "witness": {
+            "endpoint": "0001/0011/0111/0011",
+            "midpoint": "0011/0111/0011/0001",
+            "mismatch_cells": [],
+            "replay_ok": true,
+            "step1_masks": [
+              0,
+              0,
+              0,
+              0,
+              5,
+              0,
+              2,
+              0
+            ],
+            "step2_masks": [
+              4,
+              2,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "unit_moves": [
+              5,
+              4
+            ]
+          }
+        }
+      },
+      "target": {
+        "HV-HV": {
+          "minimum_total_mismatch": 4,
+          "move1_mismatch": 2,
+          "move2_mismatch": 2,
+          "optimal_command_pairs": 439091200,
+          "witness": {
+            "endpoint": "0000/1011/0111/0011",
+            "midpoint": "0010/1111/0011/0001",
+            "mismatch_cells": [
+              {
+                "cell": [
+                  0,
+                  3
+                ],
+                "frame": "Move1",
+                "local": 0,
+                "paper": 1
+              },
+              {
+                "cell": [
+                  1,
+                  0
+                ],
+                "frame": "Move1",
+                "local": 1,
+                "paper": 0
+              },
+              {
+                "cell": [
+                  0,
+                  3
+                ],
+                "frame": "Move2",
+                "local": 0,
+                "paper": 1
+              },
+              {
+                "cell": [
+                  1,
+                  0
+                ],
+                "frame": "Move2",
+                "local": 1,
+                "paper": 0
+              }
+            ],
+            "replay_ok": true,
+            "step1_masks": [
+              4,
+              0,
+              0,
+              2
+            ],
+            "step2_masks": [
+              0,
+              0,
+              4,
+              2
+            ],
+            "unit_moves": [
+              3,
+              4
+            ]
+          }
+        },
+        "HV-VH": {
+          "minimum_total_mismatch": 4,
+          "move1_mismatch": 2,
+          "move2_mismatch": 2,
+          "optimal_command_pairs": 424837120,
+          "witness": {
+            "endpoint": "0001/1011/0111/0001",
+            "midpoint": "0010/1111/0011/0001",
+            "mismatch_cells": [
+              {
+                "cell": [
+                  0,
+                  3
+                ],
+                "frame": "Move1",
+                "local": 0,
+                "paper": 1
+              },
+              {
+                "cell": [
+                  1,
+                  0
+                ],
+                "frame": "Move1",
+                "local": 1,
+                "paper": 0
+              },
+              {
+                "cell": [
+                  1,
+                  0
+                ],
+                "frame": "Move2",
+                "local": 1,
+                "paper": 0
+              },
+              {
+                "cell": [
+                  3,
+                  2
+                ],
+                "frame": "Move2",
+                "local": 0,
+                "paper": 1
+              }
+            ],
+            "replay_ok": true,
+            "step1_masks": [
+              4,
+              0,
+              0,
+              2
+            ],
+            "step2_masks": [
+              0,
+              2,
+              1,
+              0
+            ],
+            "unit_moves": [
+              3,
+              2
+            ]
+          }
+        },
+        "VH-HV": {
+          "minimum_total_mismatch": 2,
+          "move1_mismatch": 2,
+          "move2_mismatch": 0,
+          "optimal_command_pairs": 66846720,
+          "witness": {
+            "endpoint": "0001/0011/0111/0011",
+            "midpoint": "0011/0011/0111/0001",
+            "mismatch_cells": [
+              {
+                "cell": [
+                  1,
+                  1
+                ],
+                "frame": "Move1",
+                "local": 0,
+                "paper": 1
+              },
+              {
+                "cell": [
+                  2,
+                  1
+                ],
+                "frame": "Move1",
+                "local": 1,
+                "paper": 0
+              }
+            ],
+            "replay_ok": true,
+            "step1_masks": [
+              0,
+              1,
+              5,
+              0
+            ],
+            "step2_masks": [
+              0,
+              0,
+              4,
+              0
+            ],
+            "unit_moves": [
+              6,
+              3
+            ]
+          }
+        },
+        "VH-VH": {
+          "minimum_total_mismatch": 2,
+          "move1_mismatch": 2,
+          "move2_mismatch": 0,
+          "optimal_command_pairs": 57933824,
+          "witness": {
+            "endpoint": "0001/0011/0111/0011",
+            "midpoint": "0011/0011/0111/0001",
+            "mismatch_cells": [
+              {
+                "cell": [
+                  1,
+                  1
+                ],
+                "frame": "Move1",
+                "local": 0,
+                "paper": 1
+              },
+              {
+                "cell": [
+                  2,
+                  1
+                ],
+                "frame": "Move1",
+                "local": 1,
+                "paper": 0
+              }
+            ],
+            "replay_ok": true,
+            "step1_masks": [
+              0,
+              1,
+              5,
+              0
+            ],
+            "step2_masks": [
+              4,
+              0,
+              0,
+              0
+            ],
+            "unit_moves": [
+              6,
+              3
+            ]
+          }
+        }
+      }
+    },
+    "TL": {
+      "extended": {
+        "HV-HV": {
+          "minimum_total_mismatch": 2,
+          "move1_mismatch": 1,
+          "move2_mismatch": 1,
+          "optimal_command_pairs": 57843107714039808,
+          "witness": {
+            "endpoint": "1110/0101/0111/0011",
+            "midpoint": "1110/0101/0111/0011",
+            "mismatch_cells": [
+              {
+                "cell": [
+                  0,
+                  3
+                ],
+                "frame": "Move1",
+                "local": 0,
+                "paper": 1
+              },
+              {
+                "cell": [
+                  0,
+                  3
+                ],
+                "frame": "Move2",
+                "local": 0,
+                "paper": 1
+              }
+            ],
+            "replay_ok": true,
+            "step1_masks": [
+              12,
+              0,
+              2,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "step2_masks": [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "unit_moves": [
+              6,
+              0
+            ]
+          }
+        },
+        "HV-VH": {
+          "minimum_total_mismatch": 2,
+          "move1_mismatch": 1,
+          "move2_mismatch": 1,
+          "optimal_command_pairs": 54887620458577920,
+          "witness": {
+            "endpoint": "1110/0101/0111/0011",
+            "midpoint": "1110/0101/0111/0011",
+            "mismatch_cells": [
+              {
+                "cell": [
+                  0,
+                  3
+                ],
+                "frame": "Move1",
+                "local": 0,
+                "paper": 1
+              },
+              {
+                "cell": [
+                  0,
+                  3
+                ],
+                "frame": "Move2",
+                "local": 0,
+                "paper": 1
+              }
+            ],
+            "replay_ok": true,
+            "step1_masks": [
+              12,
+              0,
+              2,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "step2_masks": [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "unit_moves": [
+              6,
+              0
+            ]
+          }
+        },
+        "VH-HV": {
+          "minimum_total_mismatch": 2,
+          "move1_mismatch": 1,
+          "move2_mismatch": 1,
+          "optimal_command_pairs": 10555311626649600,
+          "witness": {
+            "endpoint": "1110/0101/0111/0011",
+            "midpoint": "1110/0101/0111/0011",
+            "mismatch_cells": [
+              {
+                "cell": [
+                  0,
+                  3
+                ],
+                "frame": "Move1",
+                "local": 0,
+                "paper": 1
+              },
+              {
+                "cell": [
+                  0,
+                  3
+                ],
+                "frame": "Move2",
+                "local": 0,
+                "paper": 1
+              }
+            ],
+            "replay_ok": true,
+            "step1_masks": [
+              0,
+              0,
+              0,
+              0,
+              12,
+              0,
+              2,
+              0
+            ],
+            "step2_masks": [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "unit_moves": [
+              6,
+              0
+            ]
+          }
+        },
+        "VH-VH": {
+          "minimum_total_mismatch": 2,
+          "move1_mismatch": 1,
+          "move2_mismatch": 1,
+          "optimal_command_pairs": 7599824371187712,
+          "witness": {
+            "endpoint": "1110/0101/0111/0011",
+            "midpoint": "1110/0101/0111/0011",
+            "mismatch_cells": [
+              {
+                "cell": [
+                  0,
+                  3
+                ],
+                "frame": "Move1",
+                "local": 0,
+                "paper": 1
+              },
+              {
+                "cell": [
+                  0,
+                  3
+                ],
+                "frame": "Move2",
+                "local": 0,
+                "paper": 1
+              }
+            ],
+            "replay_ok": true,
+            "step1_masks": [
+              0,
+              0,
+              0,
+              0,
+              12,
+              0,
+              2,
+              0
+            ],
+            "step2_masks": [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "unit_moves": [
+              6,
+              0
+            ]
+          }
+        }
+      },
+      "target": {
+        "HV-HV": {
+          "minimum_total_mismatch": 2,
+          "move1_mismatch": 1,
+          "move2_mismatch": 1,
+          "optimal_command_pairs": 38797312,
+          "witness": {
+            "endpoint": "1110/0101/0111/0011",
+            "midpoint": "1110/0101/0111/0011",
+            "mismatch_cells": [
+              {
+                "cell": [
+                  0,
+                  3
+                ],
+                "frame": "Move1",
+                "local": 0,
+                "paper": 1
+              },
+              {
+                "cell": [
+                  0,
+                  3
+                ],
+                "frame": "Move2",
+                "local": 0,
+                "paper": 1
+              }
+            ],
+            "replay_ok": true,
+            "step1_masks": [
+              12,
+              2,
+              0,
+              0
+            ],
+            "step2_masks": [
+              0,
+              0,
+              0,
+              0
+            ],
+            "unit_moves": [
+              6,
+              0
+            ]
+          }
+        },
+        "HV-VH": {
+          "minimum_total_mismatch": 2,
+          "move1_mismatch": 1,
+          "move2_mismatch": 1,
+          "optimal_command_pairs": 35651584,
+          "witness": {
+            "endpoint": "1110/0101/0111/0011",
+            "midpoint": "1110/0101/0111/0011",
+            "mismatch_cells": [
+              {
+                "cell": [
+                  0,
+                  3
+                ],
+                "frame": "Move1",
+                "local": 0,
+                "paper": 1
+              },
+              {
+                "cell": [
+                  0,
+                  3
+                ],
+                "frame": "Move2",
+                "local": 0,
+                "paper": 1
+              }
+            ],
+            "replay_ok": true,
+            "step1_masks": [
+              12,
+              2,
+              0,
+              0
+            ],
+            "step2_masks": [
+              0,
+              0,
+              0,
+              0
+            ],
+            "unit_moves": [
+              6,
+              0
+            ]
+          }
+        },
+        "VH-HV": {
+          "minimum_total_mismatch": 2,
+          "move1_mismatch": 1,
+          "move2_mismatch": 1,
+          "optimal_command_pairs": 13631488,
+          "witness": {
+            "endpoint": "1110/0101/0111/0011",
+            "midpoint": "1110/0101/0111/0011",
+            "mismatch_cells": [
+              {
+                "cell": [
+                  0,
+                  3
+                ],
+                "frame": "Move1",
+                "local": 0,
+                "paper": 1
+              },
+              {
+                "cell": [
+                  0,
+                  3
+                ],
+                "frame": "Move2",
+                "local": 0,
+                "paper": 1
+              }
+            ],
+            "replay_ok": true,
+            "step1_masks": [
+              0,
+              0,
+              12,
+              2
+            ],
+            "step2_masks": [
+              0,
+              0,
+              0,
+              0
+            ],
+            "unit_moves": [
+              6,
+              0
+            ]
+          }
+        },
+        "VH-VH": {
+          "minimum_total_mismatch": 2,
+          "move1_mismatch": 1,
+          "move2_mismatch": 1,
+          "optimal_command_pairs": 10485760,
+          "witness": {
+            "endpoint": "1110/0101/0111/0011",
+            "midpoint": "1110/0101/0111/0011",
+            "mismatch_cells": [
+              {
+                "cell": [
+                  0,
+                  3
+                ],
+                "frame": "Move1",
+                "local": 0,
+                "paper": 1
+              },
+              {
+                "cell": [
+                  0,
+                  3
+                ],
+                "frame": "Move2",
+                "local": 0,
+                "paper": 1
+              }
+            ],
+            "replay_ok": true,
+            "step1_masks": [
+              0,
+              0,
+              12,
+              2
+            ],
+            "step2_masks": [
+              0,
+              0,
+              0,
+              0
+            ],
+            "unit_moves": [
+              6,
+              0
+            ]
+          }
+        }
+      }
+    },
+    "TR": {
+      "extended": {
+        "HV-HV": {
+          "minimum_total_mismatch": 0,
+          "move1_mismatch": 0,
+          "move2_mismatch": 0,
+          "optimal_command_pairs": 3377699720527872,
+          "witness": {
+            "endpoint": "0011/0101/0011/0011",
+            "midpoint": "0011/0101/0011/0101",
+            "mismatch_cells": [],
+            "replay_ok": true,
+            "step1_masks": [
+              2,
+              5,
+              8,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "step2_masks": [
+              0,
+              8,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "unit_moves": [
+              5,
+              1
+            ]
+          }
+        },
+        "HV-VH": {
+          "minimum_total_mismatch": 0,
+          "move1_mismatch": 0,
+          "move2_mismatch": 0,
+          "optimal_command_pairs": 3377699720527872,
+          "witness": {
+            "endpoint": "0011/0101/0011/0011",
+            "midpoint": "0011/0101/0011/0101",
+            "mismatch_cells": [],
+            "replay_ok": true,
+            "step1_masks": [
+              2,
+              5,
+              8,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "step2_masks": [
+              0,
+              0,
+              0,
+              0,
+              0,
+              8,
+              0,
+              0
+            ],
+            "unit_moves": [
+              5,
+              1
+            ]
+          }
+        },
+        "VH-HV": {
+          "minimum_total_mismatch": 0,
+          "move1_mismatch": 0,
+          "move2_mismatch": 0,
+          "optimal_command_pairs": 422212465065984,
+          "witness": {
+            "endpoint": "0011/0101/0011/0011",
+            "midpoint": "0011/0101/0011/0101",
+            "mismatch_cells": [],
+            "replay_ok": true,
+            "step1_masks": [
+              0,
+              0,
+              0,
+              0,
+              2,
+              5,
+              8,
+              0
+            ],
+            "step2_masks": [
+              0,
+              8,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "unit_moves": [
+              5,
+              1
+            ]
+          }
+        },
+        "VH-VH": {
+          "minimum_total_mismatch": 0,
+          "move1_mismatch": 0,
+          "move2_mismatch": 0,
+          "optimal_command_pairs": 422212465065984,
+          "witness": {
+            "endpoint": "0011/0101/0011/0011",
+            "midpoint": "0011/0101/0011/0101",
+            "mismatch_cells": [],
+            "replay_ok": true,
+            "step1_masks": [
+              0,
+              0,
+              0,
+              0,
+              2,
+              5,
+              8,
+              0
+            ],
+            "step2_masks": [
+              0,
+              0,
+              0,
+              0,
+              0,
+              8,
+              0,
+              0
+            ],
+            "unit_moves": [
+              5,
+              1
+            ]
+          }
+        }
+      },
+      "target": {
+        "HV-HV": {
+          "minimum_total_mismatch": 0,
+          "move1_mismatch": 0,
+          "move2_mismatch": 0,
+          "optimal_command_pairs": 2097152,
+          "witness": {
+            "endpoint": "0011/0101/0011/0011",
+            "midpoint": "0011/0101/0011/0101",
+            "mismatch_cells": [],
+            "replay_ok": true,
+            "step1_masks": [
+              2,
+              13,
+              0,
+              0
+            ],
+            "step2_masks": [
+              0,
+              8,
+              0,
+              0
+            ],
+            "unit_moves": [
+              5,
+              1
+            ]
+          }
+        },
+        "HV-VH": {
+          "minimum_total_mismatch": 0,
+          "move1_mismatch": 0,
+          "move2_mismatch": 0,
+          "optimal_command_pairs": 2097152,
+          "witness": {
+            "endpoint": "0011/0101/0011/0011",
+            "midpoint": "0011/0101/0011/0101",
+            "mismatch_cells": [],
+            "replay_ok": true,
+            "step1_masks": [
+              2,
+              13,
+              0,
+              0
+            ],
+            "step2_masks": [
+              0,
+              0,
+              0,
+              8
+            ],
+            "unit_moves": [
+              5,
+              1
+            ]
+          }
+        },
+        "VH-HV": {
+          "minimum_total_mismatch": 0,
+          "move1_mismatch": 0,
+          "move2_mismatch": 0,
+          "optimal_command_pairs": 524288,
+          "witness": {
+            "endpoint": "0011/0101/0011/0011",
+            "midpoint": "0011/0101/0011/0101",
+            "mismatch_cells": [],
+            "replay_ok": true,
+            "step1_masks": [
+              0,
+              0,
+              2,
+              13
+            ],
+            "step2_masks": [
+              0,
+              8,
+              0,
+              0
+            ],
+            "unit_moves": [
+              5,
+              1
+            ]
+          }
+        },
+        "VH-VH": {
+          "minimum_total_mismatch": 0,
+          "move1_mismatch": 0,
+          "move2_mismatch": 0,
+          "optimal_command_pairs": 524288,
+          "witness": {
+            "endpoint": "0011/0101/0011/0011",
+            "midpoint": "0011/0101/0011/0101",
+            "mismatch_cells": [],
+            "replay_ok": true,
+            "step1_masks": [
+              0,
+              0,
+              2,
+              13
+            ],
+            "step2_masks": [
+              0,
+              0,
+              0,
+              8
+            ],
+            "unit_moves": [
+              5,
+              1
+            ]
+          }
+        }
+      }
+    }
+  },
+  "selected": {
+    "BL": {
+      "minimum_total_mismatch": 0,
+      "model": "target",
+      "move1_mismatch": 0,
+      "move2_mismatch": 0,
+      "order_pair": "HV-HV",
+      "witness": {
+        "endpoint": "0111/0011/0011/0011",
+        "midpoint": "0111/0011/0101/0101",
+        "mismatch_cells": [],
+        "replay_ok": true,
+        "step1_masks": [
+          2,
+          13,
+          0,
+          0
+        ],
+        "step2_masks": [
+          0,
+          12,
+          0,
+          0
+        ],
+        "unit_moves": [
+          6,
+          2
+        ]
+      }
+    },
+    "BR": {
+      "minimum_total_mismatch": 0,
+      "model": "extended",
+      "move1_mismatch": 0,
+      "move2_mismatch": 0,
+      "order_pair": "HV-HV",
+      "witness": {
+        "endpoint": "0001/0011/0111/0011",
+        "midpoint": "0011/0111/0011/0001",
+        "mismatch_cells": [],
+        "replay_ok": true,
+        "step1_masks": [
+          5,
+          0,
+          2,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "step2_masks": [
+          0,
+          0,
+          0,
+          0,
+          4,
+          2,
+          0,
+          0
+        ],
+        "unit_moves": [
+          5,
+          4
+        ]
+      }
+    },
+    "TL": {
+      "minimum_total_mismatch": 2,
+      "model": "target",
+      "move1_mismatch": 1,
+      "move2_mismatch": 1,
+      "order_pair": "HV-HV",
+      "witness": {
+        "endpoint": "1110/0101/0111/0011",
+        "midpoint": "1110/0101/0111/0011",
+        "mismatch_cells": [
+          {
+            "cell": [
+              0,
+              3
+            ],
+            "frame": "Move1",
+            "local": 0,
+            "paper": 1
+          },
+          {
+            "cell": [
+              0,
+              3
+            ],
+            "frame": "Move2",
+            "local": 0,
+            "paper": 1
+          }
+        ],
+        "replay_ok": true,
+        "step1_masks": [
+          12,
+          2,
+          0,
+          0
+        ],
+        "step2_masks": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "unit_moves": [
+          6,
+          0
+        ]
+      }
+    },
+    "TR": {
+      "minimum_total_mismatch": 0,
+      "model": "target",
+      "move1_mismatch": 0,
+      "move2_mismatch": 0,
+      "order_pair": "HV-HV",
+      "witness": {
+        "endpoint": "0011/0101/0011/0011",
+        "midpoint": "0011/0101/0011/0101",
+        "mismatch_cells": [],
+        "replay_ok": true,
+        "step1_masks": [
+          2,
+          13,
+          0,
+          0
+        ],
+        "step2_masks": [
+          0,
+          8,
+          0,
+          0
+        ],
+        "unit_moves": [
+          5,
+          1
+        ]
+      }
+    }
+  },
+  "split_mismatch": 0,
+  "summary": {
+    "TL_conservation_lower_bound": 2,
+    "TL_selected_reaches_lower_bound": true,
+    "all_quadrants_selected_total": 2,
+    "without_TL_selected_total": 0
+  },
+  "tolerance_cells": 0
+}

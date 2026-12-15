@@ -1,0 +1,48 @@
+{
+  "experiment": {
+    "id": "control-cirac-flux",
+    "direction": "control",
+    "script": "scripts/cirac_flux.py"
+  },
+  "status": "passed",
+  "result_kind": "flux_simulation",
+  "status_scope": "execution",
+  "exit_code": 0,
+  "paper_reproduced": false,
+  "scope": "在三组模型上积分概率流，比较图 3 的六个端点和已存的 150 点。",
+  "command": [
+    "python3.11",
+    "-B",
+    "scripts/cirac_flux.py",
+    "--output",
+    "replay/cirac-flux/metrics.json"
+  ],
+  "test_command": [
+    "python3.11",
+    "-B",
+    "-m",
+    "unittest",
+    "discover",
+    "-s",
+    "tests",
+    "-p",
+    "test_cirac_flux.py"
+  ],
+  "summary": "按正文取等权投影仅通过 50/150 点。两种全线吻合的改法都需要秩二自发损耗。",
+  "limitations": "原文的单虚激发态只给出秩一损耗，不能把吻合归因于相位约定。",
+  "sha256": {
+    "results/cirac-flux-20261216/comparison.csv": "e567444ab3d04c559670356e917f36f58b124bbafeae4e045023b56301cbadf1",
+    "results/cirac-flux-20261216/metrics.json": "6d3ab4d0c67986f41f22559a40cc553ebbe66f87d86cca184db604f2cbc59e08",
+    "results/cirac-flux-20261216/protocol.md": "59a118873fc974c9029c464064b2190100de44269cfff0b0262e1e35472200e2",
+    "results/cirac-loss-1997-20261214/comparison.csv": "9bc4ee09ecba4994e1f36a2a52b9e931bffd57eeaab96001d61a6acbb0392fe6",
+    "scripts/cirac_flux.py": "03f68e85d2c85478472d8585eb68e81ef13b1e022eaab77371eb511beb01b9a2",
+    "tests/test_cirac_flux.py": "e12a06cf47f1233e79962ae696662c535a933d94c58b6c3558d976ebc60be9ce"
+  },
+  "environment": {
+    "python": "3.11.15",
+    "packages": {}
+  },
+  "paper_id": "doi:10.1103/PhysRevLett.78.3221",
+  "paper": "https://arxiv.org/pdf/quant-ph/9611017v1",
+  "script_sha256": "03f68e85d2c85478472d8585eb68e81ef13b1e022eaab77371eb511beb01b9a2"
+}

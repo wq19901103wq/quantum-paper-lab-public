@@ -14,7 +14,7 @@
 
 五个方向共登记 [64 篇论文](research/quantum-paper-lab/PAPERS.md)，**35 篇有仿真复现成果，其中 4 篇整篇达标、31 篇部分复现**。整篇达标要求模型、方法、基线、训练预算和结果选取规则与原文一致。部分复现按论文去重，下表的 30 篇加上单列的 [Sivak 等的图 5c](#图-5c-的规模效应)，每篇只算一次。公开实验数据的离线重算另列。
 
-按运行进度统计，58 篇已有运行记录，包含整篇达标的 4 篇、运行了参考实现的 33 篇、跑通部分作者工程的 16 篇和跑通配套基线的 5 篇。其余 4 篇还缺实现条件，2 篇是背景或综述。可查阅 [415 条运行记录](research/quantum-paper-lab/catalog/runs.json)、[复算示例](research/quantum-paper-lab/docs/REPRODUCTION_DIAGNOSIS.md)和[外部依赖说明](SYNC_SCOPE.md)。
+按运行进度统计，58 篇已有运行记录，包含整篇达标的 4 篇、运行了参考实现的 33 篇、跑通部分作者工程的 16 篇和跑通配套基线的 5 篇。其余 4 篇还缺实现条件，2 篇是背景或综述。可查阅 [422 条运行记录](research/quantum-paper-lab/catalog/runs.json)、[复算示例](research/quantum-paper-lab/docs/REPRODUCTION_DIAGNOSIS.md)和[外部依赖说明](SYNC_SCOPE.md)。
 
 ### 整篇仿真达标
 
@@ -46,7 +46,7 @@
 | [Meier、Eastin 与 Knill，四比特码蒸馏](research/quantum-paper-lab/directions/qec/MEK_COMPARISON.md) | 图 5、6 的 1,638 个点和图 7 所列方案的成本、切换点均吻合。表 I 有 3 行超差。枚举 63 种顺序后，发现 6 段目标错误率可用更低成本达到。[表 I 高精度复算](research/quantum-paper-lab/directions/qec/MEK_PRECISION_COMPARISON.md)中，100 位精度和 506 种统一舍入规则均未超过 7/10 行。 |
 | Bennett 等，纠缠提纯与量子纠错 | [图 7–9、表 1、2、4](research/quantum-paper-lab/directions/qec/BDSW_HASHING_COMPARISON.md) 的 731 个图点、80 项表格对照和附录 40 项全部达标。直接 hashing 阈值为 0.810710，原文为 0.8107。F = 5/8 时双向产率为 0.004570055，高于原文下界 0.00457。四态优化得到 0.117619，与解析式吻合，逐态与正文 0.117 的差值均超出预设容差。[图 18 的电路](research/quantum-paper-lab/directions/qec/BDSW_FIVE_COMPARISON.md)重现了表 3 全部 16 行，按式 (77)、(78) 计算则只吻合 14 行。式 (89)、(90) 的 256 个错误对全部通过，但两个逻辑码字的标签互换。随机搜索最短 31 步，原文 11 步。另用精确搜索找到 [9 步电路](research/quantum-paper-lab/directions/qec/results/bdsw-search-20261214/metrics.json)，按表 1 可恢复全部 16 种输入。[五对纠错的交换关系](research/quantum-paper-lab/directions/qec/BDSW_SYMPLECTIC_COMPARISON.md)中，原矩阵有六对列违反交换关系。只有同时翻转第 2 列第 8、9 行才能在两格内恢复辛条件、吻合表 3 和图 18 的全部 1,024 个输入。 |
 | [DiVincenzo、Shor 与 Smolin，猫码](research/quantum-paper-lab/directions/qec/CAT_CAPACITY_COMPARISON.md) | 表 I 的 15 行和图 9 的 41 个标记、两条参考线全部吻合。内外码长均为 5 时，临界保真度为 0.809439，原文为 0.80944。图 8 的 245 个超差点中，[196 个（80%）集中在低传输率区](research/quantum-paper-lab/directions/qec/results/cat-capacity-20261214/sampling.png)。[穷举用一至五个物理比特编码一个逻辑比特的稳定子码](research/quantum-paper-lab/directions/qec/results/cat-search-20261214/profiles.csv)，五比特猫码的阈值最低，为 0.809644。本地随机搜索漏了这一组。注 [36] 内 3 外 5 的阈值仍有差异。[两层猫码的逻辑轴](research/quantum-paper-lab/directions/qec/CAT_AXES_COMPARISON.md)中，注 [36] 内长 3、外长 5 的最近阈值为 0.810919，原文为 0.81112。 |
-| [Kimble 等，量子无损干涉仪](research/quantum-paper-lab/directions/control/QND_OPTICS_COMPARISON.md) | 表 II 的四种方案、图 10 的两个滤波腔的参数和图 12–14 的量子噪声曲线均达标。图 4 的 87 个超差点集中在固定压缩角虚线。[固定压缩角的物理约束](research/quantum-paper-lab/directions/control/QND_FIXED_COMPARISON.md)中，固定协方差的最大相对偏差至少为 13.18%，超过 3% 容差。 |
+| [Kimble 等，量子无损干涉仪](research/quantum-paper-lab/directions/control/QND_OPTICS_COMPARISON.md) | 表 II 的四种方案、图 10 的两个滤波腔的参数和图 12–14 的量子噪声曲线均达标。图 4 固定角虚线原抽样 101 点中有 87 点超差，[完整 117 点](research/quantum-paper-lab/directions/control/QND_LAYER_COMPARISON.md)中有 101 点超差。[固定压缩角的物理约束](research/quantum-paper-lab/directions/control/QND_FIXED_COMPARISON.md)中，固定协方差的最大相对偏差至少为 13.18%，超过 3% 容差。 |
 | [Boozer 等，单原子激光](research/quantum-paper-lab/directions/control/BOOZER_LASER_COMPARISON.md) | 正文参数下图 7、8 有 192/244 点达标，四能级布居全部吻合。图 10 按式 (1) 有 12/57 点达标，另列衰减率和失谐写法对双峰的影响。[腔长效应和发射谱](research/quantum-paper-lab/directions/control/BOOZER_SCALING_COMPARISON.md)中，图 2、4–6、9、11 按正文参数有 1,145/1,351 点达标。 |
 | [Duan 与 Kimble，腔辅助光子门](research/quantum-paper-lab/directions/control/PHOTONIC_CPF_COMPARISON.md) | 式 (1) 四组输入的相位与原子复位均正确，图 2a 三项时间读数达标。图 2b 保真度有 1/5 个点达标，图 2c 损失概率为 0/5。[反射波包的时间模式](research/quantum-paper-lab/directions/control/CPF_MODES_COMPARISON.md)中，条件存活时图 2b 有 2/5 点达标，图 2c 仍为 0/5。 |
 | [Lougovski 等，W 态纠缠边界](research/quantum-paper-lab/directions/control/W_STATE_COMPARISON.md) | 图 2 三个极值吻合，图 3–12 的 311 个边界点有 288 个达标。23 个超差点均为有损曲线，改变损耗位置可对齐图 11，仍无法同时对齐图 12。[有损测量的可行态](research/quantum-paper-lab/directions/control/W_LOSS_BOUNDS_COMPARISON.md)中，图 11、12 的可行态排除了 24 组测量设置中的 20 组。 |
@@ -78,6 +78,20 @@
 - **[144 比特 gross 码](research/quantum-paper-lab/directions/qec/LAHIRI_GROSS_COMPARISON.md)** 按附录给出的物理态制备，电路深度为 15，共 828 个双比特门。一至六阶均未出现未报警且超过纠错容限的故障。作者的逻辑位编号仍待确认。
 
 </details>
+
+### 从原始绘图文件找回的区间和曲线
+
+[干涉仪图 4 逐点对照](research/quantum-paper-lab/directions/control/results/qnd-layer-20261216/comparison.png)展示了正文计算与单独调整虚线坐标的差异。下列七篇沿用原登记，整篇达标数不变。
+
+| 论文与复跑 | 本次结果 | 仍未解决的问题 |
+|---|---|---|
+| [Kimble 干涉仪图 4 的固定角虚线](research/quantum-paper-lab/directions/control/QND_LAYER_COMPARISON.md) | 正文参数通过 16/117 点。取 R=1 并用五点标定虚线纵坐标，其余 112 点全部吻合。 | 该解释改变了原文功率因子，作者的绘图参数未确认。 |
+| [RLIonS 图 6 的置信区间](research/quantum-paper-lab/directions/compilation/RLIONS_SOURCE_COMPARISON.md) | 图 6 的 24 个均值与 48 个区间端点全部吻合。42 比特 X 型下界比原图低 0.000069 步/门。 | 本次固定随机流在图 4、5 分别有 4、1 个端点超差。训练和等时搜索差异仍在。 |
+| [QRM 图 4 的两步调度](research/quantum-paper-lab/directions/rearrangement/QRM_INVERSE_COMPARISON.md) | 允许扩展槽时，两帧 128 格中 126 格吻合。左上象限每帧都多画出一个占据点。 | 图示计数不守恒，命令也不唯一。不能由逆推得到作者调度。 |
+| [连续变量传态图 2 的纵轴刻度](research/quantum-paper-lab/directions/control/BK_VIEW_COMPARISON.md) | 原图输出与输入标尺比为 0.999575，按谷底得到 1.231119。 | 按原刻度计算的输出轮廓最大差 68.74 像素，超过 12 像素。 |
+| [双腔传输图 3 的自发损耗](research/quantum-paper-lab/directions/control/CIRAC_FLUX_COMPARISON.md) | 按正文取等权投影仅通过 50/150 点。两种全线吻合的改法都需要秩二自发损耗。 | 原文的单虚激发态只给出秩一损耗，不能把吻合归因于相位约定。 |
+| [单腔制备 GHZ 态的条件点击概率](research/quantum-paper-lab/directions/control/DUAN_CLICKS_COMPARISON.md) | 十原子时固定全水平记录的概率为 1/5632，合计 32 条无需修正的成功记录为 1/176。 | 计算以发射记录为条件，未解决正文绝对成功率的差异。 |
+| [W 态图 12 的混态下界](research/quantum-paper-lab/directions/control/W_HULL_COMPARISON.md) | 四个未决点的下界提高约 0.00017 至 0.00046。 | 九点仍有一项相容、四项排除、四项未决。原图损耗位置未确认。 |
 
 ### 七篇论文的新增仿真与原文对照
 
@@ -164,7 +178,7 @@
 |---|---|---|
 | [AlphaQubit 扩展数据图 2a 的三态读出](research/quantum-paper-lab/directions/qec/ALPHA_READOUT_COMPARISON.md) | 三态读出密度的 183 个折点全部吻合，图注先验下的后验有 833/1035 项吻合。 | 泄漏先验改为 0.1% 时后验吻合，仅作诊断。图注为 0.5%，未确认作图配置。距离 3 的归档读数对应约 0.1348% 的等效先验。 |
 | [BDSW 图 19 的非对称噪声恢复](research/quantum-paper-lab/directions/qec/BDSW_COHERENT_COMPARISON.md) | 单错空间的 1024 项交叉通道残差均为 0，90 种单位置噪声与参照的最大通道误差为 6.67×10⁻¹⁶ 以内。 | 单错空间的恒等恢复不能推广到任意双位置错误。 |
-| [RLIonS 图 4–6 的置信区间](research/quantum-paper-lab/directions/compilation/RLIONS_BANDS_COMPARISON.md) | 84 个均值与 167 个可读端点中的 164 个在容差内。 | 图 4 的 3 个端点超差，图 6 缺 1 个下界顶点，绘图随机种子未知。 |
+| [RLIonS 图 4–6 的置信区间](research/quantum-paper-lab/directions/compilation/RLIONS_BANDS_COMPARISON.md) | 84 个均值与 167 个可读端点中的 164 个在容差内。 | 前次图 4 有 3 个端点超差。图 6 的缺失下界已从[原始绘图文件](research/quantum-paper-lab/directions/compilation/RLIONS_SOURCE_COMPARISON.md)找回。 |
 | [Zen 图 24 的级联 Steane 电路](research/quantum-paper-lab/directions/qec/ZEN_CONCATENATION_COMPARISON.md) | 得到原文的 49 个数据位、1 个逻辑位和码距 9，49 个状态稳定子全部符合。 | 四故障内的零态恢复用到了额外三位报警块校验，假定末端测量理想。 |
 
 ### 从原始电路、训练日志和解码计数复核论文

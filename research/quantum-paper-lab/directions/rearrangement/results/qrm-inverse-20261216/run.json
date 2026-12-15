@@ -1,0 +1,48 @@
+{
+  "experiment": {
+    "id": "rearrangement-qrm-inverse",
+    "direction": "rearrangement",
+    "script": "scripts/qrm_inverse.py"
+  },
+  "status": "passed",
+  "result_kind": "schedule_reconstruction",
+  "status_scope": "execution",
+  "exit_code": 0,
+  "paper_reproduced": false,
+  "scope": "从翻转后的阵列出发，按图 6 的移位规则，逐象限搜索同时最接近两帧的命令并回放。",
+  "command": [
+    "python3.11",
+    "-B",
+    "scripts/qrm_inverse.py",
+    "--output",
+    "replay/qrm-inverse/metrics.json"
+  ],
+  "test_command": [
+    "python3.11",
+    "-B",
+    "-m",
+    "unittest",
+    "discover",
+    "-s",
+    "tests",
+    "-p",
+    "test_qrm_inverse.py"
+  ],
+  "summary": "允许扩展槽时，两帧 128 格中 126 格吻合。左上象限每帧都多画出一个占据点。",
+  "limitations": "图示计数不守恒，命令也不唯一。不能由逆推得到作者调度。",
+  "sha256": {
+    "results/qrm-inverse-20261216/comparison.csv": "d283b3dded590ea8dc117380e4c26f09afb6f37ce10bc50ea09258458c298799",
+    "results/qrm-inverse-20261216/metrics.json": "0e2ebe1516958ac07263c1578d97bdad17c80b499deb654fb424f07071bc8afa",
+    "results/qrm-inverse-20261216/protocol.md": "17f20ec5a865b9ef5efb2f5baf8f3140a8a71804bd70cdb376d14bf9e8e9904b",
+    "scripts/qrm_inverse.py": "fef8779d22328a71cddefcd7a93cda35719842deb22f9af361218ce51691f463",
+    "scripts/qrm_schedule.py": "d8dae3c81b21315a24fc3b585acaf354a3ccd5a51b3109b9a4b1388616db8da0",
+    "tests/test_qrm_inverse.py": "10036c626bfc2e1a4b70d5c43f6544bc826ea51da864459102654b5f922fdf68"
+  },
+  "environment": {
+    "python": "3.11.15",
+    "packages": {}
+  },
+  "paper_id": "arxiv:2411.12401",
+  "paper": "https://arxiv.org/pdf/2411.12401v1#page=3",
+  "script_sha256": "fef8779d22328a71cddefcd7a93cda35719842deb22f9af361218ce51691f463"
+}

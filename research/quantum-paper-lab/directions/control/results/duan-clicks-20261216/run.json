@@ -1,0 +1,47 @@
+{
+  "experiment": {
+    "id": "control-duan-clicks",
+    "direction": "control",
+    "script": "scripts/duan_clicks.py"
+  },
+  "status": "passed",
+  "result_kind": "conditional_simulation",
+  "status_scope": "execution",
+  "exit_code": 0,
+  "paper_reproduced": false,
+  "scope": "在每个给定脉冲恰发一个光子的条件下，枚举 2 至 10 个原子的全部偏振读出。",
+  "command": [
+    "python3.11",
+    "-B",
+    "scripts/duan_clicks.py",
+    "--output",
+    "replay/duan-clicks/metrics.json"
+  ],
+  "test_command": [
+    "python3.11",
+    "-B",
+    "-m",
+    "unittest",
+    "discover",
+    "-s",
+    "tests",
+    "-p",
+    "test_duan_clicks.py"
+  ],
+  "summary": "十原子时固定全水平记录的概率为 1/5632，合计 32 条无需修正的成功记录为 1/176。",
+  "limitations": "计算以发射记录为条件，未解决正文绝对成功率的差异。",
+  "sha256": {
+    "results/duan-clicks-20261216/comparison.csv": "d02b093f009539991f84f13185db83d378dc8a425ab14e655124aeb4fb6f5766",
+    "results/duan-clicks-20261216/metrics.json": "ec97464cb7b91b04cf9878f3feabd0eb017a057e851fc52e33bf54296565baa1",
+    "results/duan-clicks-20261216/protocol.md": "1df96f905974ff520c8148387b772b35dfb04d30d01d85a355f9d40713893b63",
+    "scripts/duan_clicks.py": "82908b7d2da6eba5d52bd7dfaf8315bf1a83686412d1e82b7a9aeb7902412c7a",
+    "tests/test_duan_clicks.py": "be470f2cdc15fb33f42fa3649127a0f0620c17dc5cdd7571b9399be0c11d350c"
+  },
+  "environment": {
+    "python": "3.11.15",
+    "packages": {}
+  },
+  "paper_id": "doi:10.1103/PhysRevLett.90.253601",
+  "paper": "https://arxiv.org/pdf/quant-ph/0301164v1",
+  "script_sha256": "82908b7d2da6eba5d52bd7dfaf8315bf1a83686412d1e82b7a9aeb7902412c7a"
+}

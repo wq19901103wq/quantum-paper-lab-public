@@ -1,0 +1,71 @@
+{
+  "experiment": {
+    "id": "control-bk-view",
+    "direction": "control",
+    "script": "scripts/bk_view.py"
+  },
+  "status": "passed",
+  "result_kind": "figure_comparison",
+  "status_scope": "execution",
+  "exit_code": 0,
+  "paper_reproduced": false,
+  "scope": "分别提取两根纵轴的六个刻度，比较按刻度和按谷底预测的 Wigner 轮廓。",
+  "command": [
+    "python3.11",
+    "-B",
+    "scripts/bk_view.py",
+    "--output",
+    "replay/bk-view/metrics.json"
+  ],
+  "test_command": [
+    "python3.11",
+    "-B",
+    "-m",
+    "unittest",
+    "discover",
+    "-s",
+    "tests",
+    "-p",
+    "test_bk_view.py"
+  ],
+  "summary": "原图输出与输入标尺比为 0.999575，按谷底得到 1.231119。",
+  "limitations": "按原刻度计算的输出轮廓最大差 68.74 像素，超过 12 像素。",
+  "sha256": {
+    "results/bk-view-20261216/comparison.csv": "068b88faef2fed3be7f4c896e77e60411780d85cb5617694239178816d4f30fa",
+    "results/bk-view-20261216/metrics.json": "219a5058a56b9de8a4f002b2634db25afb4db4a2b82d63b404349e580bdcf20f",
+    "results/bk-view-20261216/protocol.md": "84a7c0401aa02a4a3b09a5e9277834e3965d3c8cc48c23d9433b16fa2a40eebb",
+    "results/bk-view-20261216/ticks.json": "545dc13ed837e4ed5cbbf11695771505b2b24d21a308c376abda5e8f3b77e494",
+    "results/braunstein-kimble-1998-20261213/outlines.csv": "fb1d93eb0d0c08da499e8ba83b2fb4523e15a19321e6cf8f8da701c0cf2af546",
+    "scripts/bk_projection.py": "8c4054f079104b0f593a175374227d71d926aadbdbe81665106e2377ad7ec787",
+    "scripts/bk_scale.py": "e51808ce578531a07d11e48910315e31f75f5fd63941f6414130641924942498",
+    "scripts/bk_view.py": "16243e6f2344f77ed613e020c46f399ab24f69edb81a60ae285b341086d80cc1",
+    "scripts/read_bk_ticks.py": "63ea14bfe6cfbf9befaa51ae00ee6ec7c68e31ea3f4c9f5cc19b4faa1e976872",
+    "tests/test_bk_view.py": "f005478f278ce7ebf71e3919978eaa39e6b2a5d01d3fb8acfe2bb5acb6b8be06"
+  },
+  "environment": {
+    "python": "3.11.15",
+    "packages": {}
+  },
+  "paper_id": "doi:10.1103/PhysRevLett.80.869",
+  "paper": "https://www-users.york.ac.uk/~sb54/papers/bk98.pdf#page=3",
+  "script_sha256": "16243e6f2344f77ed613e020c46f399ab24f69edb81a60ae285b341086d80cc1",
+  "figure_pdf_sha256": "c66b79c153aa6a9531d32749cade4d145dd928b93a1924e0f107835aa31eb39a",
+  "source_commands": [
+    [
+      "pdfimages",
+      "-f",
+      "3",
+      "-l",
+      "3",
+      "bk.pdf",
+      "tick"
+    ],
+    [
+      "python3.11",
+      "-B",
+      "scripts/read_bk_ticks.py",
+      "tick-000.ppm",
+      "ticks.json"
+    ]
+  ]
+}

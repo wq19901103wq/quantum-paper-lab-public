@@ -4314,6 +4314,76 @@
       "metrics_path": "directions/control/results/neutral-quadrature-20261216/metrics.json",
       "run_path": "directions/control/results/neutral-quadrature-20261216/run.json",
       "paper_reproduced": false
+    },
+    {
+      "id": "control-qnd-layer",
+      "direction": "control",
+      "title": "Kimble 干涉仪图 4 的固定角虚线",
+      "summary": "正文参数通过 16/117 点。取 R=1 并用五点标定虚线纵坐标，其余 112 点全部吻合。",
+      "limitations": "该解释改变了原文功率因子，作者的绘图参数未确认。",
+      "metrics_path": "directions/control/results/qnd-layer-20261216/metrics.json",
+      "run_path": "directions/control/results/qnd-layer-20261216/run.json",
+      "paper_reproduced": false
+    },
+    {
+      "id": "compilation-rlions-source",
+      "direction": "compilation",
+      "title": "RLIonS 图 6 的置信区间",
+      "summary": "图 6 的 24 个均值与 48 个区间端点全部吻合。42 比特 X 型下界比原图低 0.000069 步/门。",
+      "limitations": "本次固定随机流在图 4、5 分别有 4、1 个端点超差。训练和等时搜索差异仍在。",
+      "metrics_path": "directions/compilation/results/rlions-source-20261216/metrics.json",
+      "run_path": "directions/compilation/results/rlions-source-20261216/run.json",
+      "paper_reproduced": false
+    },
+    {
+      "id": "rearrangement-qrm-inverse",
+      "direction": "rearrangement",
+      "title": "QRM 图 4 的两步调度",
+      "summary": "允许扩展槽时，两帧 128 格中 126 格吻合。左上象限每帧都多画出一个占据点。",
+      "limitations": "图示计数不守恒，命令也不唯一。不能由逆推得到作者调度。",
+      "metrics_path": "directions/rearrangement/results/qrm-inverse-20261216/metrics.json",
+      "run_path": "directions/rearrangement/results/qrm-inverse-20261216/run.json",
+      "paper_reproduced": false
+    },
+    {
+      "id": "control-bk-view",
+      "direction": "control",
+      "title": "连续变量传态图 2 的纵轴刻度",
+      "summary": "原图输出与输入标尺比为 0.999575，按谷底得到 1.231119。",
+      "limitations": "按原刻度计算的输出轮廓最大差 68.74 像素，超过 12 像素。",
+      "metrics_path": "directions/control/results/bk-view-20261216/metrics.json",
+      "run_path": "directions/control/results/bk-view-20261216/run.json",
+      "paper_reproduced": false
+    },
+    {
+      "id": "control-cirac-flux",
+      "direction": "control",
+      "title": "双腔传输图 3 的自发损耗",
+      "summary": "按正文取等权投影仅通过 50/150 点。两种全线吻合的改法都需要秩二自发损耗。",
+      "limitations": "原文的单虚激发态只给出秩一损耗，不能把吻合归因于相位约定。",
+      "metrics_path": "directions/control/results/cirac-flux-20261216/metrics.json",
+      "run_path": "directions/control/results/cirac-flux-20261216/run.json",
+      "paper_reproduced": false
+    },
+    {
+      "id": "control-duan-clicks",
+      "direction": "control",
+      "title": "单腔制备 GHZ 态的条件点击概率",
+      "summary": "十原子时固定全水平记录的概率为 1/5632，合计 32 条无需修正的成功记录为 1/176。",
+      "limitations": "计算以发射记录为条件，未解决正文绝对成功率的差异。",
+      "metrics_path": "directions/control/results/duan-clicks-20261216/metrics.json",
+      "run_path": "directions/control/results/duan-clicks-20261216/run.json",
+      "paper_reproduced": false
+    },
+    {
+      "id": "control-w-hull",
+      "direction": "control",
+      "title": "W 态图 12 的混态下界",
+      "summary": "四个未决点的下界提高约 0.00017 至 0.00046。",
+      "limitations": "九点仍有一项相容、四项排除、四项未决。原图损耗位置未确认。",
+      "metrics_path": "directions/control/results/w-hull-20261216/metrics.json",
+      "run_path": "directions/control/results/w-hull-20261216/run.json",
+      "paper_reproduced": false
     }
   ]
 }

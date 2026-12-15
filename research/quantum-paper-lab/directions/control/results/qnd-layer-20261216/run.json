@@ -1,0 +1,63 @@
+{
+  "experiment": {
+    "id": "control-qnd-layer",
+    "direction": "control",
+    "script": "scripts/qnd_layer.py"
+  },
+  "status": "passed",
+  "result_kind": "figure_comparison",
+  "status_scope": "execution",
+  "exit_code": 0,
+  "paper_reproduced": false,
+  "scope": "核对源图 117 个顶点。单列压缩参数和图层缩放对曲线的影响。",
+  "command": [
+    "python3.11",
+    "-B",
+    "scripts/qnd_layer.py",
+    "--output",
+    "replay/qnd-layer/metrics.json"
+  ],
+  "test_command": [
+    "python3.11",
+    "-B",
+    "-m",
+    "unittest",
+    "discover",
+    "-s",
+    "tests",
+    "-p",
+    "test_qnd_layer.py"
+  ],
+  "summary": "正文参数通过 16/117 点。取 R=1 并用五点标定虚线纵坐标，其余 112 点全部吻合。",
+  "limitations": "该解释改变了原文功率因子，作者的绘图参数未确认。",
+  "sha256": {
+    "results/qnd-layer-20261216/comparison.csv": "c2aa137055de5b5e9882a36367767116b50d87009bdc6fcb33eb0a10b10a6aca",
+    "results/qnd-layer-20261216/comparison.png": "aeca64e397424f5cb97fd7554cff18253c3b1a3458a541c4add33d094c2c04db",
+    "results/qnd-layer-20261216/metrics.json": "21dfaebdd6e92b63fe22863e18f11b7cba58cdb186b181223bd96e7a3ca27981",
+    "results/qnd-layer-20261216/protocol.md": "6c76fa623ebf59aa34f0385e1cc501f22c63c5f74216ad9eb076bf458491eb19",
+    "results/qnd-source-20261216/source.csv": "0aa03016d2fb2c41ef09cb15c75cf51e64d7be27e74e11456959fa81de30d57f",
+    "scripts/plot_qnd_layer.py": "2df9eb5a76814007f0828ed8a42322510c11ac000a3546608fcd0ba199c979e0",
+    "scripts/qnd_layer.py": "9bf2bedcf9cadc9762b749e094d903e0ad5de6a0e10bc320e54be8337ef98cb2",
+    "scripts/qnd_optics.py": "597df4364a4ae2e6f40182c2ac037f0b8fc3160a01ee0ba42a3edd13365df3e8",
+    "tests/test_qnd_layer.py": "06670ee332c39f89e79b97a529946ce4c082771f936c45f943b05f9d48b17806"
+  },
+  "environment": {
+    "python": "3.11.15",
+    "packages": {
+      "numpy": "1.26.4",
+      "scipy": "1.12.0",
+      "matplotlib": "3.7.2"
+    }
+  },
+  "paper_id": "doi:10.1103/PhysRevD.65.022002",
+  "paper": "https://arxiv.org/pdf/gr-qc/0008026v2#page=9",
+  "script_sha256": "9bf2bedcf9cadc9762b749e094d903e0ad5de6a0e10bc320e54be8337ef98cb2",
+  "source_archive": "https://arxiv.org/src/gr-qc/0008026v2",
+  "eps_sha256": "c97de759dd67d80d5fb69ddd3074eb5c9f542397e746f78c07b0d0c0ccbcd680",
+  "figure_command": [
+    "python3.11",
+    "-B",
+    "scripts/plot_qnd_layer.py",
+    "replay/qnd-layer"
+  ]
+}

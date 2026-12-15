@@ -1,0 +1,78 @@
+{
+  "experiment": {
+    "id": "compilation-rlions-source",
+    "direction": "compilation",
+    "script": "scripts/rlions_source.py"
+  },
+  "status": "passed",
+  "result_kind": "bootstrap_comparison",
+  "status_scope": "execution",
+  "exit_code": 0,
+  "paper_reproduced": false,
+  "scope": "从源包重读 168 个端点，按作者绘图库复算 1,200 题的置信区间。",
+  "command": [
+    "python3.11",
+    "-B",
+    "scripts/rlions_source.py",
+    "--output",
+    "replay/rlions-source/metrics.json"
+  ],
+  "test_command": [
+    "python3.11",
+    "-B",
+    "-m",
+    "unittest",
+    "discover",
+    "-s",
+    "tests",
+    "-p",
+    "test_rlions_source.py"
+  ],
+  "summary": "图 6 的 24 个均值与 48 个区间端点全部吻合。42 比特 X 型下界比原图低 0.000069 步/门。",
+  "limitations": "本次固定随机流在图 4、5 分别有 4、1 个端点超差。训练和等时搜索差异仍在。",
+  "sha256": {
+    "references/rlions-qv.jsonl.gz": "7bbf4c437cbdcd5e4e7cb24799ff6745802a817fa0955546d96be6b0e668a6a0",
+    "results/rlions-bands-20261215/reference.json": "6293225fdf26fea4f137428eab1a614e53ed7cd5d9aa1563f828d3b30cfd1fda",
+    "results/rlions-source-20261216/comparison.csv": "1b40f06b2b675c5f29df2c4ccbc31dda86ce79f6beea0dab488550bc891600a9",
+    "results/rlions-source-20261216/metrics.json": "d172046e75225cc721f8e4902d59bda5b822b5304933536fd9be1da4adaa1607",
+    "results/rlions-source-20261216/protocol.md": "4ed041ec0eebce39c2473c9f0eb191e1f03ecd14b4a15366c26b7a6aec8ba508",
+    "results/rlions-source-20261216/reference.json": "d65096833162330dc83fefeb1d52c69b33de96b4386e51e96e0d9b1f60f5cbb1",
+    "scripts/read_rlions_source.py": "20eb3daf625f296db56b4bd369ca55df25094bc539a015fe2001d57aa6816956",
+    "scripts/rlions_bands.py": "4401d276b0a8bbdb20eb68772977ac2f31e1ca3ea9a95fd54a83633dcfb297c6",
+    "scripts/rlions_source.py": "aa179b44e6ff1676d270f609520c263fcbf19fba691384f79d4f4a1da260c69b",
+    "tests/test_rlions_source.py": "7950d837d182bf0f45fb31ef43ab2679fe22c32de4a6fc6b87c05e9df5d1d289"
+  },
+  "environment": {
+    "python": "3.11.15",
+    "packages": {
+      "numpy": "1.26.4"
+    }
+  },
+  "paper_id": "doi:10.1103/b7ck-8wh4",
+  "paper": "https://arxiv.org/pdf/2605.22463v1#page=12",
+  "script_sha256": "aa179b44e6ff1676d270f609520c263fcbf19fba691384f79d4f4a1da260c69b",
+  "source_archive": "https://arxiv.org/src/2605.22463v1",
+  "archive_sha256": "7c5ceb6de8e0c46eb9cd07000f9e25f50af278de844c9d405964de8e006c9379",
+  "upstream_commit": "61cc190395ff237ec31de9d72a8d596ee711270a",
+  "plot_source_sha256": "c8d1f1f8b1aa051047d0c32644b2c8b033dc3973a6a49a4d84ad8a0488250ee7",
+  "check_command": [
+    "python3.11",
+    "-B",
+    "scripts/rlions_source.py",
+    "--output",
+    "replay/rlions-source/metrics.json",
+    "--check-seaborn"
+  ],
+  "check_packages": {
+    "seaborn": "0.13.2",
+    "pandas": "2.2.3",
+    "matplotlib": "3.11.2"
+  },
+  "read_command": [
+    "python3.11",
+    "-B",
+    "scripts/read_rlions_source.py",
+    "source.tar.gz",
+    "reference.json"
+  ]
+}

@@ -1,6 +1,6 @@
 # 逐篇实现清单
 
-共 64 篇，415 项运行记录（含本地模拟与分析）；完整复现 4 篇。
+共 64 篇，422 项运行记录（含本地模拟与分析）；完整复现 4 篇。
 
 查跨方向的论文、方法和原文，可打开 [AI × 量子计算逐篇书目](docs/AI_QUANTUM_PAPERS.md)。本表按实现登记统计。
 
@@ -10,11 +10,11 @@
 
 | 方向 | 篇数 | 当前状态 |
 | --- | ---: | --- |
-| [原子重排](directions/rearrangement/PAPERS.md) | 10 | 66 项运行记录；完整复现 0 篇 |
+| [原子重排](directions/rearrangement/PAPERS.md) | 10 | 67 项运行记录；完整复现 0 篇 |
 | [成像、光镊生成与读出](directions/imaging-readout/PAPERS.md) | 7 | 40 项运行记录；完整复现 0 篇 |
-| [实验控制与自动优化](directions/control/PAPERS.md) | 28 | 164 项运行记录；完整复现 1 篇 |
+| [实验控制与自动优化](directions/control/PAPERS.md) | 28 | 169 项运行记录；完整复现 1 篇 |
 | [纠错与神经解码](directions/qec/PAPERS.md) | 17 | 135 项运行记录；完整复现 3 篇 |
-| [编译与调度](directions/compilation/PAPERS.md) | 2 | 10 项运行记录；完整复现 0 篇 |
+| [编译与调度](directions/compilation/PAPERS.md) | 2 | 11 项运行记录；完整复现 0 篇 |
 
 状态分布：
 
@@ -442,3 +442,10 @@
 - [MMH 表 1 的原子供给约束](directions/rearrangement/results/mmh-supply-20261216/metrics.json)：本地 75% 装载假设下，40² 和 60² 两组概率分别不超过 2.331×10⁻¹²⁴ 和 7.572×10⁻²⁵⁵。 限制：小规模尚不能排除，作者装载与坐标规则未知。
 - [Lahiri 表 I 与 qLDPC 标准形](directions/qec/results/lahiri-standard-20261216/metrics.json)：本地和公开库的 24 个算符全部相同，读数 110001110001 与论文 010101000000 相差 5 位。 限制：作者选取的有序逻辑基仍未知。
 - [中性原子门图 3D 的随机相位](directions/control/results/neutral-quadrature-20261216/metrics.json)：相位从 4 节点加密到 6 节点，最大变化 2.80×10⁻⁷。正文和半衰减各通过 0/4 点。 限制：独立均匀相位为本地假设，原图分布和样本数仍缺。
+- [Kimble 干涉仪图 4 的固定角虚线](directions/control/results/qnd-layer-20261216/metrics.json)：正文参数通过 16/117 点。取 R=1 并用五点标定虚线纵坐标，其余 112 点全部吻合。 限制：该解释改变了原文功率因子，作者的绘图参数未确认。
+- [RLIonS 图 6 的置信区间](directions/compilation/results/rlions-source-20261216/metrics.json)：图 6 的 24 个均值与 48 个区间端点全部吻合。42 比特 X 型下界比原图低 0.000069 步/门。 限制：本次固定随机流在图 4、5 分别有 4、1 个端点超差。训练和等时搜索差异仍在。
+- [QRM 图 4 的两步调度](directions/rearrangement/results/qrm-inverse-20261216/metrics.json)：允许扩展槽时，两帧 128 格中 126 格吻合。左上象限每帧都多画出一个占据点。 限制：图示计数不守恒，命令也不唯一。不能由逆推得到作者调度。
+- [连续变量传态图 2 的纵轴刻度](directions/control/results/bk-view-20261216/metrics.json)：原图输出与输入标尺比为 0.999575，按谷底得到 1.231119。 限制：按原刻度计算的输出轮廓最大差 68.74 像素，超过 12 像素。
+- [双腔传输图 3 的自发损耗](directions/control/results/cirac-flux-20261216/metrics.json)：按正文取等权投影仅通过 50/150 点。两种全线吻合的改法都需要秩二自发损耗。 限制：原文的单虚激发态只给出秩一损耗，不能把吻合归因于相位约定。
+- [单腔制备 GHZ 态的条件点击概率](directions/control/results/duan-clicks-20261216/metrics.json)：十原子时固定全水平记录的概率为 1/5632，合计 32 条无需修正的成功记录为 1/176。 限制：计算以发射记录为条件，未解决正文绝对成功率的差异。
+- [W 态图 12 的混态下界](directions/control/results/w-hull-20261216/metrics.json)：四个未决点的下界提高约 0.00017 至 0.00046。 限制：九点仍有一项相容、四项排除、四项未决。原图损耗位置未确认。
