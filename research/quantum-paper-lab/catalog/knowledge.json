@@ -4697,6 +4697,42 @@
         "noise-qec",
         "reproduction-methods"
       ]
+    },
+    {
+      "id": "zen-grid-comparison",
+      "path": "directions/qec/ZEN_GRID_COMPARISON.md",
+      "title": "Zen 等图 9b 的二维网格电路",
+      "category": "implementation",
+      "summary": "按门后噪声精确传播作者的七条二维网格电路，另做 14 亿次独立抽样。",
+      "topic_ids": [
+        "noise-qec",
+        "compilation",
+        "reproduction-methods"
+      ]
+    },
+    {
+      "id": "cat-caps-comparison",
+      "path": "directions/qec/CAT_CAPS_COMPARISON.md",
+      "title": "猫码图 8 的虚线端点",
+      "category": "implementation",
+      "summary": "逐条检查相邻短划的重叠及端点投影，保留全部 1,259 个点。",
+      "topic_ids": [
+        "noise-qec",
+        "reproduction-methods"
+      ]
+    },
+    {
+      "id": "neutral-motion-grid-comparison",
+      "path": "directions/control/NEUTRAL_MOTION_GRID_COMPARISON.md",
+      "title": "Duan、Wang 与 Kimble 图 3D",
+      "category": "implementation",
+      "summary": "同相时按活跃原子数合并分支，等间隔相位时求解所有分支，对全部网格减半步长复算。",
+      "topic_ids": [
+        "kimble-lab",
+        "neutral-atom-foundations",
+        "quantum-networks",
+        "reproduction-methods"
+      ]
     }
   ],
   "search_goal_groups": [
@@ -7779,7 +7815,8 @@
         "kimble-lab",
         "neutral-gates-comparison",
         "neutral-modes-comparison",
-        "neutral-phases-comparison"
+        "neutral-phases-comparison",
+        "neutral-motion-grid-comparison"
       ],
       "relations": [
         {
@@ -7821,6 +7858,11 @@
           "catalog": "runs",
           "id": "control-neutral-phases",
           "reason": "保持同一次抽样中两到五个原子的相位关系，比较等权均值、单次抽样与共同加权。"
+        },
+        {
+          "catalog": "runs",
+          "id": "control-neutral-motion-grid",
+          "reason": "同相时按活跃原子数合并分支，等间隔相位时求解所有分支，对全部网格减半步长复算。"
         }
       ]
     },
@@ -8396,7 +8438,9 @@
         "cmda-peeling-comparison",
         "mek-rounds-comparison",
         "colmenarez-basis-comparison",
-        "dejmps-units-comparison"
+        "dejmps-units-comparison",
+        "zen-grid-comparison",
+        "cat-caps-comparison"
       ],
       "relations": [
         {
@@ -8783,6 +8827,16 @@
           "catalog": "runs",
           "id": "qec-dejmps-units",
           "reason": "统一两种协议每个输入对的留存单位，检查整个初始保真度区间。"
+        },
+        {
+          "catalog": "runs",
+          "id": "qec-zen-grid",
+          "reason": "按门后噪声精确传播作者的七条二维网格电路，另做 14 亿次独立抽样。"
+        },
+        {
+          "catalog": "runs",
+          "id": "qec-cat-caps",
+          "reason": "逐条检查相邻短划的重叠及端点投影，保留全部 1,259 个点。"
         }
       ]
     },
@@ -9403,7 +9457,8 @@
         "rlions-gaps-comparison",
         "rlions-short-comparison",
         "zen-channels-comparison",
-        "lahiri-automorphisms-comparison"
+        "lahiri-automorphisms-comparison",
+        "zen-grid-comparison"
       ],
       "relations": [
         {
@@ -9460,6 +9515,11 @@
           "catalog": "runs",
           "id": "qec-lahiri-automorphisms",
           "reason": "固定逻辑基，枚举两块共用线性变换的环面仿射置换，分别用商空间和物理支撑检查。"
+        },
+        {
+          "catalog": "runs",
+          "id": "qec-zen-grid",
+          "reason": "按门后噪声精确传播作者的七条二维网格电路，另做 14 亿次独立抽样。"
         }
       ]
     },
@@ -9986,7 +10046,10 @@
         "qnd-spectrum-comparison",
         "colmenarez-basis-comparison",
         "w-envelope-comparison",
-        "dejmps-units-comparison"
+        "dejmps-units-comparison",
+        "zen-grid-comparison",
+        "cat-caps-comparison",
+        "neutral-motion-grid-comparison"
       ],
       "relations": [
         {
@@ -10773,6 +10836,21 @@
           "catalog": "runs",
           "id": "qec-dejmps-units",
           "reason": "统一两种协议每个输入对的留存单位，检查整个初始保真度区间。"
+        },
+        {
+          "catalog": "runs",
+          "id": "qec-zen-grid",
+          "reason": "按门后噪声精确传播作者的七条二维网格电路，另做 14 亿次独立抽样。"
+        },
+        {
+          "catalog": "runs",
+          "id": "qec-cat-caps",
+          "reason": "逐条检查相邻短划的重叠及端点投影，保留全部 1,259 个点。"
+        },
+        {
+          "catalog": "runs",
+          "id": "control-neutral-motion-grid",
+          "reason": "同相时按活跃原子数合并分支，等间隔相位时求解所有分支，对全部网格减半步长复算。"
         }
       ]
     },
@@ -11362,7 +11440,8 @@
         "cpf-survival-comparison",
         "bk-projection-comparison",
         "qnd-spectrum-comparison",
-        "w-envelope-comparison"
+        "w-envelope-comparison",
+        "neutral-motion-grid-comparison"
       ],
       "relations": [
         {
@@ -13296,6 +13375,11 @@
           "catalog": "runs",
           "id": "control-w-envelope",
           "reason": "在可分混态的优化约束中保留三激发概率，复用已有可行上界。"
+        },
+        {
+          "catalog": "runs",
+          "id": "control-neutral-motion-grid",
+          "reason": "同相时按活跃原子数合并分支，等间隔相位时求解所有分支，对全部网格减半步长复算。"
         }
       ]
     },
@@ -13572,7 +13656,8 @@
         "w-dual-comparison",
         "cpf-survival-comparison",
         "bk-projection-comparison",
-        "w-envelope-comparison"
+        "w-envelope-comparison",
+        "neutral-motion-grid-comparison"
       ],
       "relations": [
         {
@@ -13909,6 +13994,11 @@
           "catalog": "runs",
           "id": "control-w-envelope",
           "reason": "在可分混态的优化约束中保留三激发概率，复用已有可行上界。"
+        },
+        {
+          "catalog": "runs",
+          "id": "control-neutral-motion-grid",
+          "reason": "同相时按活跃原子数合并分支，等间隔相位时求解所有分支，对全部网格减半步长复算。"
         }
       ]
     },
@@ -18710,7 +18800,8 @@
         "kimble-lab",
         "neutral-gates-comparison",
         "neutral-modes-comparison",
-        "neutral-phases-comparison"
+        "neutral-phases-comparison",
+        "neutral-motion-grid-comparison"
       ],
       "related_source_ids": [
         "kimble-author-feed"
@@ -26990,7 +27081,8 @@
         "zen-distance5-comparison",
         "zen-table1-comparison",
         "zen-fault-orders-comparison",
-        "zen-channels-comparison"
+        "zen-channels-comparison",
+        "zen-grid-comparison"
       ],
       "title": "Quantum Circuit Discovery for Fault-Tolerant Logical State Preparation with Reinforcement Learning",
       "authors": [
@@ -27505,7 +27597,8 @@
         "cat-interpolation-comparison",
         "cat-strokes-comparison",
         "cat-bezier-comparison",
-        "cat-flatten-comparison"
+        "cat-flatten-comparison",
+        "cat-caps-comparison"
       ],
       "version": "arXiv:quant-ph/9706061v3，1998-11-03",
       "reading_level": "selected-sections",

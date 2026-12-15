@@ -1,0 +1,48 @@
+{
+  "experiment": {
+    "id": "control-neutral-motion-grid",
+    "direction": "control",
+    "script": "scripts/neutral_motion_grid.py"
+  },
+  "status": "passed",
+  "result_kind": "diagnostic",
+  "status_scope": "execution",
+  "exit_code": 0,
+  "paper_reproduced": false,
+  "scope": "同相时按活跃原子数合并分支，等间隔相位时求解所有分支，对全部网格减半步长复算。",
+  "command": [
+    "python3.11",
+    "-B",
+    "scripts/neutral_motion_grid.py",
+    "--output",
+    "replay/neutral-motion-grid/metrics.json"
+  ],
+  "test_command": [
+    "python3.11",
+    "-B",
+    "-m",
+    "unittest",
+    "discover",
+    "-s",
+    "tests",
+    "-p",
+    "test_neutral_motion_grid.py"
+  ],
+  "summary": "两类相位网格的时变损失均值均为 0/4 点达标。N=5 时等间隔相位、半衰减得到 0.052584，原图 0.052969，差 −0.000385。",
+  "limitations": "半衰减只在静态对照中通过 4/4 点，原文实际相位分布未知。",
+  "sha256": {
+    "results/neutral-gates-20261214/curves.csv": "e159e6f48e8d1cb48c55ba07ccd963970bfe81585098f6a9a834c4b01938ce86",
+    "results/neutral-gates-20261214/motion.csv": "9632a9bf7f26283fc12590b36790a5aa4b727c667178a79f5df0ed8d2dace076",
+    "results/neutral-motion-grid-20261215/comparison.csv": "232cf9184268c84aa9f1c6b89a263c98db1d84521a957ea6e8fb2c6f4c24cd10",
+    "results/neutral-motion-grid-20261215/metrics.json": "f953c4d11bdfae1876add2104e66c591db1a9ad514a8326e5b9dec01d91f717b",
+    "results/neutral-motion-grid-20261215/protocol.md": "fe594fa9a71d1f92c220ae11fe2845f0c77cae667fbd2aa1b5bb34610303f285",
+    "scripts/neutral_motion.py": "0c67a086f05eac011003ca8fa9e5c9947e8a3a21d94656f5f58ecf6c558d0572",
+    "scripts/neutral_motion_grid.py": "84c2a7056f1fadb4024ab2f944df3f0eb0d84485716861a27fdac03e448fff7e",
+    "tests/test_neutral_motion_grid.py": "2847aaa066b0cd99b920c60653206c4eb00925d8485752048b74eaca43ac18c9"
+  },
+  "environment": {
+    "python": "3.11.15",
+    "packages": {}
+  },
+  "script_sha256": "84c2a7056f1fadb4024ab2f944df3f0eb0d84485716861a27fdac03e448fff7e"
+}

@@ -1888,6 +1888,27 @@
       "environment": "../control/.deps/bk98",
       "script": "scripts/dejmps_units.py",
       "scope": "统一两种协议每个输入对的留存单位，检查整个初始保真度区间。"
+    },
+    {
+      "id": "qec-zen-grid",
+      "direction": "qec",
+      "environment": ".deps/loss-env",
+      "script": "scripts/zen_grid.py",
+      "scope": "按门后噪声精确传播作者的七条二维网格电路，另做 14 亿次独立抽样。"
+    },
+    {
+      "id": "qec-cat-caps",
+      "direction": "qec",
+      "environment": "../control/.deps/bk98",
+      "script": "scripts/cat_caps.py",
+      "scope": "逐条检查相邻短划的重叠及端点投影，保留全部 1,259 个点。"
+    },
+    {
+      "id": "control-neutral-motion-grid",
+      "direction": "control",
+      "environment": ".deps/bk98",
+      "script": "scripts/neutral_motion_grid.py",
+      "scope": "同相时按活跃原子数合并分支，等间隔相位时求解所有分支，对全部网格减半步长复算。"
     }
   ]
 }

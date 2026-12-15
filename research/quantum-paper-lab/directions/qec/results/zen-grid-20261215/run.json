@@ -1,0 +1,66 @@
+{
+  "experiment": {
+    "id": "qec-zen-grid",
+    "direction": "qec",
+    "script": "scripts/zen_grid.py"
+  },
+  "status": "passed",
+  "result_kind": "author_circuit_simulation",
+  "status_scope": "execution",
+  "exit_code": 0,
+  "paper_reproduced": false,
+  "scope": "按门后噪声精确传播作者的七条二维网格电路，另做 14 亿次独立抽样。",
+  "command": [
+    "python3.11",
+    "-B",
+    "scripts/zen_grid.py",
+    "--output",
+    "replay/zen-grid/metrics.json"
+  ],
+  "test_command": [
+    "python3.11",
+    "-B",
+    "-m",
+    "unittest",
+    "discover",
+    "-s",
+    "tests",
+    "-p",
+    "test_zen_grid.py"
+  ],
+  "summary": "作者文件 9_0 和 9_5 各通过 20/20 点，低噪声改善 5.286 倍，原文约 5 倍。只交换图 8e 两道门就得到相同曲线。",
+  "limitations": "图 8e 印刷门序仍为 13/20 点，改善 4.302 倍。尚不能确定作者作图所用文件。",
+  "sha256": {
+    "references/zen-fig9.json": "5ef5db814cdfa6e0353d73afe1614f402215a995cff0ee889cfab07636387d11",
+    "references/zen-grid.json": "c288f51a91a4455ec17578a8c8db1196e32a317919c0d204ffcb07dcd56a1538",
+    "references/zen-table1.json": "07361cf6ccf159132617f935af13ab938db1875a7c5b11bd0788723132586407",
+    "results/zen-grid-20261215/comparison.csv": "6d2bb9750e2467912c7528464a46cee1a99b023ac320c1f7bf7a170973a6f7cd",
+    "results/zen-grid-20261215/comparison.png": "d663ada5c57a2b76f75498f1051ae35aa1addaf6fd92dd57870d2334194fc6c3",
+    "results/zen-grid-20261215/metrics.json": "5ff8b66c68a8fe622263c8ae31095a86ec70ce152d45e176536c48fbff98689a",
+    "results/zen-grid-20261215/protocol.md": "b9d793b8fa1711d3ede2becf40f77df6010cd4becef02104c34514360f759cfb",
+    "results/zen-surface17-20261211/metrics.json": "111e87cc484e6cf7789719a8862501ffbc5716303feb53800f9da0e1e5e4abec",
+    "scripts/zen_fault_orders.py": "51a9f57de763d5344a166ae2faa88ce63006758e3c04c615ff31e7c530d541fe",
+    "scripts/zen_grid.py": "da5f64c97c51a7b11f2ddb2a8c080cc2ddef568db72146af7ff64b83260f0b45",
+    "scripts/zen_grid_plot.py": "48551952c3af1d5aa9ec99a3110d7341acaf3390363a50e4deab35cb26fd2052",
+    "scripts/zen_surface17.py": "345baa81bceca9e6c4d3bc5fc326a67dd55719e9b114b37e0c931ab0d51f4dc1",
+    "scripts/zen_table1.py": "dfdfec08c07791a038f8c90d4cf424ea6488f7aa952f37d776d945cf1be08277",
+    "tests/test_zen_grid.py": "9f811890a5ddbbc7e6885ff1dae709275936d31b4af3f9f731af25ed79d21ac4"
+  },
+  "environment": {
+    "python": "3.11.15",
+    "packages": {
+      "numpy": "1.26.4",
+      "stim": "1.16.0",
+      "matplotlib": "3.11.2"
+    }
+  },
+  "source": "https://journals.aps.org/prx/pdf/10.1103/gqpr-dgz7",
+  "source_sha256": "1e2299a9aa673cc1c28c8c7d20f21d0031aad909f9a2547299651880e4ca4196",
+  "plot_command": [
+    "python3.11",
+    "-B",
+    "scripts/zen_grid_plot.py",
+    "replay/zen-grid/comparison.csv"
+  ],
+  "script_sha256": "da5f64c97c51a7b11f2ddb2a8c080cc2ddef568db72146af7ff64b83260f0b45"
+}

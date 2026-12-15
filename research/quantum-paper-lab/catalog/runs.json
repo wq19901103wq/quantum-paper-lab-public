@@ -3704,6 +3704,36 @@
       "metrics_path": "directions/qec/results/dejmps-units-20261215/metrics.json",
       "run_path": "directions/qec/results/dejmps-units-20261215/run.json",
       "paper_reproduced": false
+    },
+    {
+      "id": "qec-zen-grid",
+      "direction": "qec",
+      "title": "Zen 等图 9b 的二维网格电路",
+      "summary": "作者文件 9_0 和 9_5 各通过 20/20 点，低噪声改善 5.286 倍，原文约 5 倍。只交换图 8e 两道门就得到相同曲线。",
+      "limitations": "图 8e 印刷门序仍为 13/20 点，改善 4.302 倍。尚不能确定作者作图所用文件。",
+      "metrics_path": "directions/qec/results/zen-grid-20261215/metrics.json",
+      "run_path": "directions/qec/results/zen-grid-20261215/run.json",
+      "paper_reproduced": false
+    },
+    {
+      "id": "qec-cat-caps",
+      "direction": "qec",
+      "title": "猫码图 8 的虚线端点",
+      "summary": "连续公式通过 1,014 点。贝塞尔曲线的 11 个超差点中，方端帽假设能解释 10 个，仍有 1 点超出半线宽 0.009985。",
+      "limitations": "端帽与取整规则未知，图 8 与两层猫码阈值仍有差异。",
+      "metrics_path": "directions/qec/results/cat-caps-20261215/metrics.json",
+      "run_path": "directions/qec/results/cat-caps-20261215/run.json",
+      "paper_reproduced": false
+    },
+    {
+      "id": "control-neutral-motion-grid",
+      "direction": "control",
+      "title": "Duan、Wang 与 Kimble 图 3D",
+      "summary": "两类相位网格的时变损失均值均为 0/4 点达标。N=5 时等间隔相位、半衰减得到 0.052584，原图 0.052969，差 −0.000385。",
+      "limitations": "半衰减只在静态对照中通过 4/4 点，原文实际相位分布未知。",
+      "metrics_path": "directions/control/results/neutral-motion-grid-20261215/metrics.json",
+      "run_path": "directions/control/results/neutral-motion-grid-20261215/run.json",
+      "paper_reproduced": false
     }
   ]
 }

@@ -1,0 +1,51 @@
+{
+  "experiment": {
+    "id": "qec-cat-caps",
+    "direction": "qec",
+    "script": "scripts/cat_caps.py"
+  },
+  "status": "passed",
+  "result_kind": "diagnostic",
+  "status_scope": "execution",
+  "exit_code": 0,
+  "paper_reproduced": false,
+  "scope": "逐条检查相邻短划的重叠及端点投影，保留全部 1,259 个点。",
+  "command": [
+    "python3.11",
+    "-B",
+    "scripts/cat_caps.py",
+    "--output",
+    "replay/cat-caps/metrics.json"
+  ],
+  "test_command": [
+    "python3.11",
+    "-B",
+    "-m",
+    "unittest",
+    "discover",
+    "-s",
+    "tests",
+    "-p",
+    "test_cat_caps.py"
+  ],
+  "summary": "连续公式通过 1,014 点。贝塞尔曲线的 11 个超差点中，方端帽假设能解释 10 个，仍有 1 点超出半线宽 0.009985。",
+  "limitations": "端帽与取整规则未知，图 8 与两层猫码阈值仍有差异。",
+  "sha256": {
+    "results/cat-capacity-20261214/sampling.csv": "5f168d8f7ef1240ec8686b470927a3e1b2eefd3df82c324d38398f1572f5e75c",
+    "results/cat-capacity-20261214/vertices.csv": "d39ae677ba512ad744148b2fe4d99de1a5025bf94d7041a732b250c11370b6cd",
+    "results/cat-caps-20261215/comparison.csv": "c4c9622364ed78b4ebba32745a7a18041e8f43067d57b4439ea0f000d7968952",
+    "results/cat-caps-20261215/metrics.json": "05893a1ffafe313108d26f6dc53435c4643ceb870554c11ef767ff8e21965a45",
+    "results/cat-caps-20261215/protocol.md": "ec51c7f196b69bbe4361bd896eeb916823e7104ea13fab89070783308c3097c3",
+    "scripts/cat_bezier.py": "1f7aba55aedd409003941db19e3222e251f8d034f32fcae8aa8adc7d2bdbfea8",
+    "scripts/cat_capacity.py": "f665914bb3917154cf1b4eea489ec523841da300f108898fd67bd086f43da01a",
+    "scripts/cat_caps.py": "278f92ee66e93b0d0f20780b07763f4fadf7e3d8ef999429bf74f38e4d015379",
+    "scripts/cat_interpolation.py": "5660e710b337c300511d6d44c8923cde21a7eb4188d005565b89fce1f3ba0483",
+    "scripts/cat_strokes.py": "7d80b20b06d88ee40ff6cfd077d72595507af0b7cedac9dea2dfe9c25f2c948f",
+    "tests/test_cat_caps.py": "d827b06e8dfc7d604f3b4f6f35caeca6addb3207f21fabc24f50ed0dfc9a6630"
+  },
+  "environment": {
+    "python": "3.11.15",
+    "packages": {}
+  },
+  "script_sha256": "278f92ee66e93b0d0f20780b07763f4fadf7e3d8ef999429bf74f38e4d015379"
+}

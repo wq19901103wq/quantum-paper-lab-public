@@ -6,10 +6,11 @@
 
 ## 2026 年 12 月 15 日的收录范围
 
-[五个方向的 64 篇实现登记](research/quantum-paper-lab/PAPERS.md)对应 [354 份指标](research/quantum-paper-lab/catalog/runs.json)。其中 324 项另有运行说明。完成整篇仿真的有 [Bennett 等的纠缠纯化](research/quantum-paper-lab/directions/qec/BBPSSW_DOMAIN_COMPARISON.md)、[Braunstein 等的连续变量传态与贝尔不等式](research/quantum-paper-lab/directions/control/DOMAINS_COMPARISON.md)，以及两篇魔态蒸馏论文 [Bravyi–Kitaev](research/quantum-paper-lab/directions/qec/BRAVYI_KITAEV_COMPARISON.md) 和 [Bravyi–Haah](research/quantum-paper-lab/directions/qec/BRAVYI_HAAH_COMPARISON.md)。其他论文的达标范围见各篇报告，部分图表、基线和作者实验数据的离线分析分别记录。
+[五个方向的 64 篇实现登记](research/quantum-paper-lab/PAPERS.md)对应 [357 份指标](research/quantum-paper-lab/catalog/runs.json)。其中 327 项另有运行说明。完成整篇仿真的有 [Bennett 等的纠缠纯化](research/quantum-paper-lab/directions/qec/BBPSSW_DOMAIN_COMPARISON.md)、[Braunstein 等的连续变量传态与贝尔不等式](research/quantum-paper-lab/directions/control/DOMAINS_COMPARISON.md)，以及两篇魔态蒸馏论文 [Bravyi–Kitaev](research/quantum-paper-lab/directions/qec/BRAVYI_KITAEV_COMPARISON.md) 和 [Bravyi–Haah](research/quantum-paper-lab/directions/qec/BRAVYI_HAAH_COMPARISON.md)。其他论文的达标范围见各篇报告，部分图表、基线和作者实验数据的离线分析分别记录。
 
-- [260 个实验入口](research/quantum-paper-lab/catalog/experiments.json)中有 258 个入口的脚本随库提供。两个 Auctopus 入口从指定上游版本运行。各方向的依赖、许可和来源见相应目录的 README 和 THIRD_PARTY。
+- [263 个实验入口](research/quantum-paper-lab/catalog/experiments.json)中有 261 个入口的脚本随库提供。两个 Auctopus 入口从指定上游版本运行。各方向的依赖、许可和来源见相应目录的 README 和 THIRD_PARTY。
 - [全尺寸重算](research/quantum-paper-lab/directions/imaging-readout/DETECTION_REPLAY_COMPARISON.md)附 1,440 帧种子和哈希、逐曝光统计、六种参数的逐帧错分数。离线复核用 NumPy 和 SciPy。重新生成图像需要固定版本的上游模拟器、相机配置、FFTW3 和 scikit-image，平台变化可能导致哈希不同。
+- [Zen 图 9b 二维网格](research/quantum-paper-lab/directions/qec/ZEN_GRID_COMPARISON.md)提供[七份作者电路及 MIT 许可](research/quantum-paper-lab/directions/qec/references/zen-grid.json)。使用 NumPy 1.26.4、Stim 1.16.0，另用 Matplotlib 3.11.2 绘图。抽样结果可能受 CPU 指令集影响。
 - [Union-Find 的两个求解分支](research/quantum-paper-lab/directions/qec/CMDA_PEELING_COMPARISON.md)按 Python 3.11、ldpc 2.4.1、SciPy 1.12.0 和下列在线解码依赖复跑。冗余边界和噪声均值的变化属于本地诊断。
 - [在线解码与固定权重的同窗对照](research/quantum-paper-lab/directions/qec/CMDA_ONLINE_COMPARISON.md)使用 Stim 1.16.0、PyMatching 2.4.0、NumPy 1.26.4 和随库电路。表 1 中的匹配解码不含 CMDA 策略训练。
 - [AtomMovr 图 5c 的失败分类](research/quantum-paper-lab/directions/rearrangement/ATOMMOVR_PAIRS_COMPARISON.md)随库提供逐次终态计数，重新生成需固定版本的上游工程。[Fujii 图 14](research/quantum-paper-lab/directions/control/FUJII_ESN_COMPARISON.md)随库包含两组逐网络数据，重算表格用 NumPy，从头仿真另需 SciPy，读图用 Poppler。

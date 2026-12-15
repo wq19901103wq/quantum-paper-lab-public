@@ -6,7 +6,7 @@
 
 [arXiv:2402.17761](https://arxiv.org/abs/2402.17761)；门序与数值对应[PRX正式版图8e，第13页](https://journals.aps.org/prx/pdf/10.1103/gqpr-dgz7#page=13)和[图9，第14页](https://journals.aps.org/prx/pdf/10.1103/gqpr-dgz7#page=14)。两版本图号不可混用。本轮先读AGENTS、研究指南及knowledge索引，沿稳定ID `arxiv:2402.17761`、`zen-surface17-comparison`、`zen-fault-orders-comparison`定位材料。原文条件采用[已有原文阅读及代码检索记录](ZEN_SURFACE17_COMPARISON.md)、[门序与图形坐标转录](references/zen-fig9.json)、[码生成元](references/zen-table1.json)；本轮未重新取得在线原文全文，不能宣称做了新的全文核对。
 
-已记录的[作者代码固定版本](https://github.com/remmyzen/rlftqc/tree/849341f5d7cf9051a721f5beb3bb4a6618e43e2a)公开Surface-17候选是全连接，不替代正式版二维门序。本次复用 `zen_fault_orders.py` 的Pauli共轭、签名检查与最低重量恢复表；独立实现不同通道的正概率XOR卷积，不依赖Stim或NumPy。沿用 `zen_surface17.py` 的四辅助位全零接受规则和固定解码基线。未训练或搜索电路，也未更改门序、逐点换解码器、缩放失败质量或重做查表下界。
+已记录的[作者代码固定版本](https://github.com/remmyzen/rlftqc/tree/849341f5d7cf9051a721f5beb3bb4a6618e43e2a)还包含[7 条 Surface-17 二维网格电路](ZEN_GRID_COMPARISON.md)，此前漏查了该子目录。下文仍以正式版图 8e 的门序为准。本次复用 `zen_fault_orders.py` 的Pauli共轭、签名检查与最低重量恢复表；独立实现不同通道的正概率XOR卷积，不依赖Stim或NumPy。沿用 `zen_surface17.py` 的四辅助位全零接受规则和固定解码基线。未训练或搜索电路，也未更改门序、逐点换解码器、缩放失败质量或重做查表下界。
 
 [运行前协议](results/zen-channels-20261215/protocol.md)约定40点均过、两斜率各2±0.05、低噪声倍率4.5–5.5。容差沿用10^0.06读图带加4σ，σ按每点10^7次、条件接受率计算。确定性扫描32组×两线路×22噪声点，共1408次分布计算；CSV含1280个图形比较行。
 

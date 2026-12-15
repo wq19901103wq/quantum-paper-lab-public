@@ -1,6 +1,6 @@
 # 逐篇实现清单
 
-共 64 篇，354 项运行记录（含本地模拟与分析）；完整复现 4 篇。
+共 64 篇，357 项运行记录（含本地模拟与分析）；完整复现 4 篇。
 
 查跨方向的论文、方法和原文，可打开 [AI × 量子计算逐篇书目](docs/AI_QUANTUM_PAPERS.md)。本表按实现登记统计。
 
@@ -12,8 +12,8 @@
 | --- | ---: | --- |
 | [原子重排](directions/rearrangement/PAPERS.md) | 10 | 57 项运行记录；完整复现 0 篇 |
 | [成像、光镊生成与读出](directions/imaging-readout/PAPERS.md) | 7 | 39 项运行记录；完整复现 0 篇 |
-| [实验控制与自动优化](directions/control/PAPERS.md) | 28 | 140 项运行记录；完整复现 1 篇 |
-| [纠错与神经解码](directions/qec/PAPERS.md) | 17 | 111 项运行记录；完整复现 3 篇 |
+| [实验控制与自动优化](directions/control/PAPERS.md) | 28 | 141 项运行记录；完整复现 1 篇 |
+| [纠错与神经解码](directions/qec/PAPERS.md) | 17 | 113 项运行记录；完整复现 3 篇 |
 | [编译与调度](directions/compilation/PAPERS.md) | 2 | 7 项运行记录；完整复现 0 篇 |
 
 状态分布：
@@ -381,3 +381,6 @@
 - [Colmenarez 等图 5 与补图 S4](directions/qec/results/colmenarez-basis-20261215/metrics.json)：Z 基有 64/370 点超差，X 基有 2/362 点超差。旋转布局加桥接噪声后 Z 基 67/67 点相容。 限制：额外噪声是本地诊断，X 基未做相同改动。
 - [Lougovski 图 12 的混态下界](directions/control/results/w-envelope-20261215/metrics.json)：九个点中三点的下界提高。R=0.9 时下界为 0.03970，比原图中心高 0.00716。 限制：输出损耗假设下的九个最小值都未确定到原图容差。
 - [Deutsch 等图 2 的十轮留存率](directions/qec/results/dejmps-units-20261215/metrics.json)：初始保真度趋近 0.5 时，同单位倍率为 0.652571。直接用图 2 纵坐标除以另一协议的留存率会多出 1024 倍。 限制：正文“约千倍”的比较条件仍不清楚，不能据此推测作者混用了单位。
+- [Zen 等图 9b 的二维网格电路](directions/qec/results/zen-grid-20261215/metrics.json)：作者文件 9_0 和 9_5 各通过 20/20 点，低噪声改善 5.286 倍，原文约 5 倍。只交换图 8e 两道门就得到相同曲线。 限制：图 8e 印刷门序仍为 13/20 点，改善 4.302 倍。尚不能确定作者作图所用文件。
+- [猫码图 8 的虚线端点](directions/qec/results/cat-caps-20261215/metrics.json)：连续公式通过 1,014 点。贝塞尔曲线的 11 个超差点中，方端帽假设能解释 10 个，仍有 1 点超出半线宽 0.009985。 限制：端帽与取整规则未知，图 8 与两层猫码阈值仍有差异。
+- [Duan、Wang 与 Kimble 图 3D](directions/control/results/neutral-motion-grid-20261215/metrics.json)：两类相位网格的时变损失均值均为 0/4 点达标。N=5 时等间隔相位、半衰减得到 0.052584，原图 0.052969，差 −0.000385。 限制：半衰减只在静态对照中通过 4/4 点，原文实际相位分布未知。

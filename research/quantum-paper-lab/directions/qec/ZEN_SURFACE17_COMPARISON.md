@@ -70,7 +70,7 @@ p 为每个门后的错误概率。原图值按对数坐标估读，仿真列为
 
 ## 电路来源与复跑
 
-论文比较的是已选定的两条二维网格电路。作者仓库公开的 Surface-17 联合搜索候选为全连接布局，这里按正式版图 8e、9a 逐门转录，用表 III 的码生成元确认无故障输出。两条电路都使用 9 个数据位和 4 个辅助位。使用 Stim 1.16.0 施加 H 后的单比特退极化和 CX 后的双比特退极化，独立精确传播各门后 Pauli 故障。图 9b 的结果只覆盖已发表电路的噪声性能，强化学习搜索的训练和结果选取另见表 I 对照。整篇仍为部分复现。[作者仓库固定提交](https://github.com/remmyzen/rlftqc/tree/849341f5d7cf9051a721f5beb3bb4a6618e43e2a) · [门序与坐标](references/zen-fig9.json) · [码生成元](references/zen-table1.json) · [表 I 对照](ZEN_TABLE1_COMPARISON.md)
+论文比较的是已选定的两条二维网格电路。最初只查到了全连接目录，后来找到了[作者的 7 条二维网格电路](ZEN_GRID_COMPARISON.md)。这里按正式版图 8e、9a 逐门转录，用表 III 的码生成元确认无故障输出。两条电路都使用 9 个数据位和 4 个辅助位。使用 Stim 1.16.0 施加 H 后的单比特退极化和 CX 后的双比特退极化，独立精确传播各门后 Pauli 故障。图 9b 的结果只覆盖已发表电路的噪声性能，强化学习搜索的训练和结果选取另见表 I 对照。整篇仍为部分复现。[作者仓库固定提交](https://github.com/remmyzen/rlftqc/tree/849341f5d7cf9051a721f5beb3bb4a6618e43e2a) · [门序与坐标](references/zen-fig9.json) · [码生成元](references/zen-table1.json) · [表 I 对照](ZEN_TABLE1_COMPARISON.md)
 
 从项目根目录复跑主实验，再进入量子纠错目录重新计算解码下界。改用新的输出目录可保留两次记录。相同种子的复跑未计入独立样本量。
 
