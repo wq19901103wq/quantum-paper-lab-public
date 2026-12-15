@@ -1,0 +1,50 @@
+{
+  "experiment": {
+    "id": "control-robust-dopri",
+    "direction": "control",
+    "script": "scripts/robust_dopri.py",
+    "environment": ".deps/bk98"
+  },
+  "date": "2026-12-16",
+  "status": "passed",
+  "status_scope": "execution",
+  "paper_reproduced": false,
+  "exit_code": 0,
+  "scope": "对图 6 反读的 11 组脉冲独立运行自适应 Dormand–Prince 积分，逐点核对训练区。",
+  "result": "图 5 的四个系数各命中 187/187 点，图 6 不保真度仍为 59/179。等权平均为 1.33493×10⁻⁵，原文约 10⁻⁵。",
+  "limitations": "更换积分方法没有改变任何逐点判定，原始控制值及训练条件仍不全。",
+  "python": "Python 3.11.15",
+  "dependencies": "Python standard library",
+  "command": [
+    "python3",
+    "-B",
+    "scripts/robust_dopri.py",
+    "--output",
+    "replay/robust-dopri/metrics.json"
+  ],
+  "test_command": [
+    "python3",
+    "-B",
+    "-m",
+    "unittest",
+    "discover",
+    "-s",
+    "tests",
+    "-p",
+    "test_robust_dopri.py"
+  ],
+  "sha256": {
+    "scripts/robust_dopri.py": "a8912dcbbea10c169c047f2c3348ac88060b2198541d977bd8d1215523cfc904",
+    "tests/test_robust_dopri.py": "c0ba6249fa375bfd916364b06a7767d49ebebd67da4430a05680c31a9ed55eed",
+    "results/robust-dopri-20261216/comparison.csv": "ba7346d0561097eb995f8fa888592e1c789fd5a604a2a01a99f1669d1a85b539",
+    "results/robust-dopri-20261216/metrics.json": "dae0353db8c20ce84626156af01cd4ad3795221029917291d4c16847a92f7321",
+    "results/robust-dopri-20261216/protocol.md": "1b36ebe676a67ac5a91b3210ff920e45d58c91e108511e772a25782baa767e30",
+    "results/robust-waveforms-20261215/pulse.csv": "ee730c1587812f6ad3a8a7ad88f3fd698ccb19f45185db79b638695e9e825c19",
+    "results/robust-waveforms-20261215/comparison.csv": "e042282a81794ebd96058449f3fe7abfa12672a8d7907d6adc3b70ccd37676a2",
+    "results/robust-waveforms-20261215/reference.csv": "be894d6640c2dcb1df5afae1ff44ed1a3cd5d557457512a278eb02a2b547a83d",
+    "results/robust-waveforms-20261215/metrics.json": "613d1af9c012444d741dabf249a2f4e03e3b5113b491e89fd5b0f35c0f75d53e"
+  },
+  "source_pdf_sha256": "c3e3bc681d994f445df1d45a91de917e28617e7e184ed99f2b4f5e7b135eac58",
+  "paper_id": "doi:10.1103/4zzl-qbsf",
+  "reproduction_guide": "ROBUST_DOPRI_COMPARISON.md"
+}

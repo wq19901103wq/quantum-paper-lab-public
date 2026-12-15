@@ -14,7 +14,7 @@
 
 五个方向共登记 [64 篇论文](research/quantum-paper-lab/PAPERS.md)，**36 篇有仿真复现成果，其中 4 篇整篇达标、32 篇部分复现**。整篇达标要求模型、方法、基线、训练预算和结果选取规则与原文一致。部分复现按论文去重，下表的 31 篇加上单列的 [Sivak 等的图 5c](#图-5c-的规模效应)，每篇只算一次。公开实验数据的离线重算另列。
 
-按运行进度统计，58 篇已有运行记录，包含整篇达标的 4 篇、运行了参考实现的 33 篇、跑通部分作者工程的 16 篇和跑通配套基线的 5 篇。其余 4 篇还缺实现条件，2 篇是背景或综述。可查阅 [465 条运行记录](research/quantum-paper-lab/catalog/runs.json)、[复算示例](research/quantum-paper-lab/docs/REPRODUCTION_DIAGNOSIS.md)和[外部依赖说明](SYNC_SCOPE.md)。
+按运行进度统计，58 篇已有运行记录，包含整篇达标的 4 篇、运行了参考实现的 33 篇、跑通部分作者工程的 16 篇和跑通配套基线的 5 篇。其余 4 篇还缺实现条件，2 篇是背景或综述。可查阅 [471 条运行记录](research/quantum-paper-lab/catalog/runs.json)、[复算示例](research/quantum-paper-lab/docs/REPRODUCTION_DIAGNOSIS.md)和[外部依赖说明](SYNC_SCOPE.md)。
 
 ### 整篇仿真达标
 
@@ -39,7 +39,7 @@
 | 论文与对照报告 | 复现到哪一步 |
 | --- | --- |
 | [Winklmann 等，原子检测图 4、5](research/quantum-paper-lab/directions/imaging-readout/DETECTION_BACKGROUND_COMPARISON.md) | 按推断的固定背景与剂量换算时间，从点扩散函数计算[六种条件的方差及误差率](research/quantum-paper-lab/directions/imaging-readout/results/detection-background-20261216/comparison.png)，72 个方差和 48 个误差率均通过。作者的背景约定尚未确认，[图 6–11](research/quantum-paper-lab/directions/imaging-readout/DETECTION_HALF_COMPARISON.md)仍有差异。 |
-| [Hu 等，GraphQEC 图 S1](research/quantum-paper-lab/directions/qec/GRAPHQEC_COLOR_COMPARISON.md) | 码距 3 的神经网络和 Concat-Matching 基线[两条曲线](research/quantum-paper-lab/directions/qec/results/graphqec-color-20261216/comparison.png)共 28/28 点通过。表 1 的 BP-OSD 得 0.036635，原文 0.0384，仍超差。 |
+| [Hu 等，GraphQEC 图 S1](research/quantum-paper-lab/directions/qec/GRAPHQEC_COLOR_COMPARISON.md) | 码距 3 的神经网络和 Concat-Matching 基线[两条曲线](research/quantum-paper-lab/directions/qec/results/graphqec-color-20261216/comparison.png)共 28/28 点通过。表 1 的 BP-OSD 补回空闲噪声后为 0.03868，原文 0.0384。[码距 3 与 5 共六项通过](research/quantum-paper-lab/directions/qec/GRAPHQEC_D5_COMPARISON.md)。 |
 | [Kuzmanović 等，失谐鲁棒量子门](research/quantum-paper-lab/directions/control/ROBUST_WAVEFORMS_COMPARISON.md) | 按图 6 脉冲演化，图 5 训练区四个平方系数 [748/748 点吻合](research/quantum-paper-lab/directions/control/results/robust-waveforms-20261215/comparison.png)。图 6 不保真度仅 59/179 个可读点吻合，未还原训练。 |
 | [Bausch 等，AlphaQubit](research/quantum-paper-lab/directions/qec/ALPHA_READOUT_COMPARISON.md) | 扩展数据图 2a 的三态密度 183/183 个折点吻合。按图注先验计算的后验有 833/1035 项吻合。未完成解码器训练。 |
 | [Schier 等，RLIonS 离子搬运](research/quantum-paper-lab/directions/compilation/RLIONS_QV_COMPARISON.md) | 按给定动作逐步仿真。6 至 50 比特的步数降幅从 16.197% 增至 36.286%，图 4–6 的 84 个均值和表 III 的 5 项上限均吻合。[表 I](research/quantum-paper-lab/directions/compilation/RLIONS_MQT_COMPARISON.md)的 30 行全部相同。图 3 一项均值超差，未重训。 |
@@ -79,6 +79,14 @@
 - **[144 比特 gross 码](research/quantum-paper-lab/directions/qec/LAHIRI_GROSS_COMPARISON.md)** 按附录给出的物理态制备，电路深度为 15，共 828 个双比特门。一至六阶均未出现未报警且超过纠错容限的故障。作者的逻辑位编号仍待确认。
 
 </details>
+
+### GraphQEC 表 1 的码距 5 和图 S1 匹配基线
+
+[表 1 逐项对照](research/quantum-paper-lab/directions/qec/GRAPHQEC_D5_COMPARISON.md)中，三种方法各采样 8 万次。GraphQEC、Concat-Matching、BP-OSD 每轮逻辑错误率分别为 0.01407、0.02257、0.02324，论文为 0.0143、0.0226、0.0236，三项和排序均通过。[图 S1 的匹配曲线](research/quantum-paper-lab/directions/qec/results/graphqec-d5-20261216/comparison.png)通过 69/70 点，码距 7 有一点超差。首发计数可重算两个颜色码阈值，独立仿真的匹配阈值仍有差距。网络沿用发布权重。
+
+以下五篇继续核对尚未解释的差异。
+
+[Duan–Kimble 受控相位门图 2 的线宽约定](research/quantum-paper-lab/directions/control/CPF_LINEWIDTH_COMPARISON.md) · [Kimble 图 4 的输入压缩角与单腔旋转](research/quantum-paper-lab/directions/control/QND_ROTATION_COMPARISON.md) · [宽带传态图 5、6 的有限时间投影](research/quantum-paper-lab/directions/control/BROADBAND_WINDOW_COMPARISON.md) · [光子阻塞图 6 的时间校准与曲线差异](research/quantum-paper-lab/directions/control/BIRNBAUM_TIMING_COMPARISON.md) · [鲁棒量子门图 5、6 的自适应积分](research/quantum-paper-lab/directions/control/ROBUST_DOPRI_COMPARISON.md)
 
 ### GraphQEC 表 1 的码距 3 颜色码
 

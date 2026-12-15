@@ -1,0 +1,49 @@
+{
+  "experiment": {
+    "id": "control-cpf-linewidth",
+    "direction": "control",
+    "script": "scripts/cpf_linewidth.py",
+    "environment": ".deps/bk98"
+  },
+  "date": "2026-12-16",
+  "status": "passed",
+  "status_scope": "execution",
+  "paper_reproduced": false,
+  "exit_code": 0,
+  "scope": "连同输入输出耦合检验三种腔线宽，并与整体单位变换比较。",
+  "result": "正文线宽下，满足损失约束时 T=100 的形状保真度下界为 0.988254，原图上限为 0.987697。",
+  "limitations": "在当前频谱求积与保真度定义下，三种线宽均无法同时还原图 2 各项。",
+  "python": "Python 3.11.15",
+  "dependencies": "Python standard library",
+  "command": [
+    "python3",
+    "-B",
+    "scripts/cpf_linewidth.py",
+    "--output",
+    "replay/cpf-linewidth/metrics.json"
+  ],
+  "test_command": [
+    "python3",
+    "-B",
+    "-m",
+    "unittest",
+    "discover",
+    "-s",
+    "tests",
+    "-p",
+    "test_cpf_linewidth.py"
+  ],
+  "sha256": {
+    "scripts/cpf_linewidth.py": "4bcd367e722f45187024393ce3115ac5fcab333184f385d0478fe8adfa933246",
+    "tests/test_cpf_linewidth.py": "802562d700293c3a0dbd20ad49dad5d7983d1611220dc99212a22469eea19e7e",
+    "results/cpf-linewidth-20261216/comparison.csv": "06a2595e2015ff87f9cfe5c84c3b0fd59cdab158db20dd4fb2730c7be10f0793",
+    "results/cpf-linewidth-20261216/metrics.json": "dd4771a4d24a30d51ee169b457072a441b38bd876d432fd94f7142b90d5923ab",
+    "results/cpf-linewidth-20261216/protocol.md": "7559211b963ef092e4f064261e997cf9c56fbccc24dfc01dd6d76f1716a33fb3",
+    "scripts/cpf_spectrum.py": "a0721064988b86e0664bac320dd655e4309f28096ea769e27e06f65a024841fa",
+    "scripts/cpf_joint.py": "5b096b615e61e7b6e0011265d08c2e93550e5828c6843e2eda4fc551d0ce36e8",
+    "results/kimble-crosscheck-20261214/original.csv": "655f975a0bf1bd9621cfd7c5c1b855ab8a0999155b39ea0b663a9f02f6af9200"
+  },
+  "source_pdf_sha256": "144ea8b3784772babbad0649851ef84c2054def5d7dd92d433ea09babd9d1d12",
+  "paper_id": "doi:10.1103/PhysRevLett.92.127902",
+  "reproduction_guide": "CPF_LINEWIDTH_COMPARISON.md"
+}

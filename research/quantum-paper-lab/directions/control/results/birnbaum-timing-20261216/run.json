@@ -1,0 +1,50 @@
+{
+  "experiment": {
+    "id": "control-birnbaum-timing",
+    "direction": "control",
+    "script": "scripts/birnbaum_timing.py",
+    "environment": ".deps/bk98"
+  },
+  "date": "2026-12-16",
+  "status": "passed",
+  "status_scope": "execution",
+  "paper_reproduced": false,
+  "exit_code": 0,
+  "scope": "在 501 点计算折线上保留不相连的时间区间，检查公共平移和正时间尺度。",
+  "result": "首次上穿 1 仍为 79.993 ns。即使允许横向半笔宽，最小所需纵向容差约 0.007176，原定为 0.003009。",
+  "limitations": "时间校准不能解释全部差异，结论限于离散仿真的线性插值。",
+  "python": "Python 3.11.15",
+  "dependencies": "Python standard library",
+  "command": [
+    "python3",
+    "-B",
+    "scripts/birnbaum_timing.py",
+    "--output",
+    "replay/birnbaum-timing/metrics.json"
+  ],
+  "test_command": [
+    "python3",
+    "-B",
+    "-m",
+    "unittest",
+    "discover",
+    "-s",
+    "tests",
+    "-p",
+    "test_birnbaum_timing.py"
+  ],
+  "sha256": {
+    "scripts/birnbaum_timing.py": "bb3f5f9f6325b504d1c0e009d55c8d40e886d9c4bebc6bd772479d9b78be18b7",
+    "tests/test_birnbaum_timing.py": "3beb9c2380c087b851bac1d0759bcf906f544758e62f5d843b7ff3d79bdc02a6",
+    "results/birnbaum-timing-20261216/comparison.csv": "eb86434f302deb9949dd3cd869c422b89a6a714393a89ebe7eaa5db7ebe444f9",
+    "results/birnbaum-timing-20261216/metrics.json": "d7e3b7e5e89b04934e484bf96898f760fc7574d0ef3d41414245c5bb4b0fe23a",
+    "results/birnbaum-timing-20261216/protocol.md": "3a9841ab4a36c3cb6edb54733ee5cfd7bb79aa83a73303024703d82ca16506d7",
+    "results/birnbaum-delay-20261216/reference.csv": "5385a41552d30b4c7f6387b2f7b79896954cea9b8cc9c756c5b942362aeeb8ca",
+    "results/birnbaum-delay-20261216/comparison.csv": "57af97c06827cd4108fb5ca1344ab484f8cf90837595f59249bc1003e0f59125"
+  },
+  "source_sha256": "d4a4ae465395ccaa665af1f9d38cba4bad1ddcbb3dd08c6ab8668c1d1df5739f",
+  "eps_sha256": "87dbd5c4b920f17a168196a6b44b87df3d1558537bfc6b52659e567cf417eb74",
+  "source_archive": "https://arxiv.org/src/quant-ph/0507065v1",
+  "paper_id": "doi:10.1038/nature03804",
+  "reproduction_guide": "BIRNBAUM_TIMING_COMPARISON.md"
+}

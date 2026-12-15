@@ -4765,6 +4765,14 @@ Read ED8a markers and vertical intervals from the publisher PDF (page 28).
 
 
 
+## [fit_graphqec_matching.py](scripts/fit_graphqec_matching.py)
+
+Run the authors' archived S15 fit on both sets of Concat-Matching counts.
+
+### `run(parent, data)`
+
+
+
 ## [graphqec_author_inference.py](scripts/graphqec_author_inference.py)
 
 Run the released BB72 network or author BP+OSD settings on author DEMs.
@@ -4947,6 +4955,38 @@ Copyright (c) 2023-2025 Songlin Yang. MIT; see FLA_LICENSE.txt.
 ### `install()`
 
 Explicit opt-in before importing GraphQEC; never override a loaded FLA.
+
+## [graphqec_d5.py](scripts/graphqec_d5.py)
+
+Compare the TCd5 row of Table 1 and the entire Concat-Matching panel of S1.
+
+### `estimate(k, n, d)`
+
+
+
+### `fit(rows, field, pmax)`
+
+
+
+### `fit.solution(beta)`
+
+
+
+### `read(path)`
+
+
+
+### `measured(folder)`
+
+
+
+### `check_thresholds(folder)`
+
+S15 has two free slopes for two code sizes. Check the crossing directly.
+
+### `analyze(folder=HERE)`
+
+
 
 ## [graphqec_locked.py](scripts/graphqec_locked.py)
 
@@ -5216,6 +5256,18 @@ Stable logical source, independent of the location of a replay.
 
 
 ### `calculate(raw=band.ROOT / 'graphqec-tail-20261215/raw', low=band.BAND / 'raw', locked=band.BAND / 'locked', neighbor=band.ROOT / 'graphqec-neighbor-20261215/raw', high=band.HIGH)`
+
+
+
+### `main()`
+
+
+
+## [graphqec_threshold_counts.py](scripts/graphqec_threshold_counts.py)
+
+Recompute the four printed thresholds from the original logical failure counts.
+
+### `extract(path)`
 
 
 
@@ -6932,6 +6984,14 @@ Independent distances; relative changes share the four-round reference.
 
 
 
+## [plot_graphqec_d5.py](scripts/plot_graphqec_d5.py)
+
+Plot the five Concat-Matching series and signed deviations in S1.
+
+### `plot(folder)`
+
+
+
 ## [plot_graphqec_versions.py](scripts/plot_graphqec_versions.py)
 
 Compare both public count tables against both physical circuits.
@@ -7001,6 +7061,14 @@ Plot paper markers and simulations without filling unreadable points.
 ### `main()`
 
 确认官方 ZIP 身份后展开需要的文件；默认存入忽略跟踪的上游目录。
+
+## [read_graphqec_matching.py](scripts/read_graphqec_matching.py)
+
+Read the d=5 through d=11 closed markers on the lower left of S1 (Poppler 26.06).
+
+### `extract(svg)`
+
+
 
 ## [read_sivak_fig5.py](scripts/read_sivak_fig5.py)
 
@@ -7207,6 +7275,26 @@ Memoize predictions only. Never collapse the sampled logical truth.
 
 
 
+## [sample_graphqec_d5.py](scripts/sample_graphqec_d5.py)
+
+Independent distance-five check of Table 1 with full idle noise.
+
+### `network(zx, folder)`
+
+
+
+### `run(method, folder)`
+
+
+
+### `run.build(b)`
+
+
+
+### `main()`
+
+
+
 ## [sample_graphqec_idle.py](scripts/sample_graphqec_idle.py)
 
 Keep the full physical TCd3 circuit when reading only Z detectors.
@@ -7224,6 +7312,26 @@ Only change idle lists within CX layers. Keep SPAM and readout unchanged.
 
 
 ### `point.circuit(b)`
+
+
+
+### `main()`
+
+
+
+## [sample_graphqec_matching.py](scripts/sample_graphqec_matching.py)
+
+Run Concat-Matching on the S1 grids and the Table 1 subset.
+
+### `simulate(d, p, shots, start=0)`
+
+
+
+### `initialize(root)`
+
+
+
+### `extend(a, root)`
 
 
 

@@ -2665,6 +2665,48 @@
       "environment": "../control/.deps/bk98",
       "script": "scripts/graphqec_versions.py",
       "scope": "比较三个 ldpc 版本和两个迭代上限，逐层补齐空闲噪声，按表 1 重算并对照首发计数。"
+    },
+    {
+      "id": "control-cpf-linewidth",
+      "direction": "control",
+      "environment": ".deps/bk98",
+      "script": "scripts/cpf_linewidth.py",
+      "scope": "连同输入输出耦合检验三种腔线宽，并与整体单位变换比较。"
+    },
+    {
+      "id": "control-qnd-rotation",
+      "direction": "control",
+      "environment": ".deps/bk98",
+      "script": "scripts/qnd_rotation.py",
+      "scope": "从虚线全部 117 个顶点反演允许的角度集合，检查一个无损滤波腔能否产生所需变化。"
+    },
+    {
+      "id": "control-broadband-window",
+      "direction": "control",
+      "environment": ".deps/bk98",
+      "script": "scripts/broadband_window.py",
+      "scope": "计算矩形窗下噪声谱的投影和模式间相关，与无限窗结果和十项正文带宽比较。"
+    },
+    {
+      "id": "control-birnbaum-timing",
+      "direction": "control",
+      "environment": ".deps/bk98",
+      "script": "scripts/birnbaum_timing.py",
+      "scope": "在 501 点计算折线上保留不相连的时间区间，检查公共平移和正时间尺度。"
+    },
+    {
+      "id": "control-robust-dopri",
+      "direction": "control",
+      "environment": ".deps/bk98",
+      "script": "scripts/robust_dopri.py",
+      "scope": "对图 6 反读的 11 组脉冲独立运行自适应 Dormand–Prince 积分，逐点核对训练区。"
+    },
+    {
+      "id": "qec-graphqec-d5",
+      "direction": "qec",
+      "environment": "../control/.deps/bk98",
+      "script": "scripts/graphqec_d5.py",
+      "scope": "固定完整空闲噪声和首发权重，复现码距 5 的三种解码结果，检查图 S1 的匹配基线与式 S15。"
     }
   ]
 }

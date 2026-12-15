@@ -1,0 +1,147 @@
+{
+  "paper": "https://arxiv.org/pdf/gr-qc/0008026v2#page=9",
+  "protocol": {
+    "p": 1,
+    "s": 0.1,
+    "tolerance_relative_amplitude": 0.03,
+    "input_angle": -0.7853981633974483,
+    "source_sha256": "0aa03016d2fb2c41ef09cb15c75cf51e64d7be27e74e11456959fa81de30d57f",
+    "selection": "All 117 fixed EPS vertices; sorted x; no removal; 116 inside frame",
+    "training_budget": 0,
+    "fitting_budget": 0
+  },
+  "baselines": {
+    "fixed": {
+      "points": 117,
+      "pass_3pct": 16,
+      "max_relative_amplitude_error": 0.27472192123092753,
+      "worst": {
+        "x": 1.4053803437358103,
+        "paper": 1.0183121514908444,
+        "computed": 1.2980648221612086,
+        "delta": 0.27975267067036413
+      },
+      "max_relative_to_archived_gwinc": 3.856914787547794e-13
+    },
+    "si": {
+      "points": 49,
+      "pass_3pct": 49,
+      "max_relative_amplitude_error": 0.023782892390325827,
+      "worst": {
+        "x": 0.17444875770781537,
+        "paper": 10.0,
+        "computed": 10.237828923903258,
+        "delta": 0.23782892390325827
+      },
+      "max_relative_to_archived_gwinc": 4.0589753780295723e-13
+    }
+  },
+  "inversion": {
+    "points": 117,
+    "empty": 0,
+    "minimum_angle_range": {
+      "width_rad": 0.264648144093115,
+      "width_deg": 15.163221712505557,
+      "start_mod_pi": 2.198624762887795,
+      "end_unwrapped": 2.46327290698091
+    },
+    "adjacent_max_lower_bound_rad": 0.018602401648836864,
+    "adjacent_sum_lower_bounds_rad": 0.0571440095218434,
+    "adjacent_nonzero": 6,
+    "note": "Sum of pairwise bounds is a lower bound, not asserted jointly attainable."
+  },
+  "single_lossless_cavity": {
+    "excluded": true,
+    "indices": [
+      0,
+      2,
+      23
+    ],
+    "eps_lines": [
+      4740,
+      4742,
+      4763
+    ],
+    "x_squared": [
+      0.163500970907727,
+      0.36239906172696407,
+      1.0598792953287153
+    ],
+    "cot_bands": [
+      [
+        [
+          0.30576937210936295,
+          0.34926430308679407
+        ],
+        [
+          6.783784396213395,
+          9.303230063914885
+        ]
+      ],
+      [
+        [
+          0.6540309786478853,
+          0.6967894278791776
+        ],
+        [
+          7.989668893783491,
+          10.47799650784291
+        ]
+      ],
+      [
+        [
+          -14.96474967970696,
+          -11.442854950365724
+        ],
+        [
+          -2674.6447077123216,
+          -48.02680585751864
+        ]
+      ]
+    ],
+    "residual_intervals": [
+      [
+        -3.7794075284220225,
+        -2.921329283474991
+      ],
+      [
+        -593.937883509626,
+        -11.038970899538857
+      ],
+      [
+        -13.560614608385755,
+        -10.256967198610596
+      ],
+      [
+        -603.7190905895898,
+        -18.374608814674463
+      ],
+      [
+        1.26119565127479,
+        4.045833978263325
+      ],
+      [
+        -588.8972803299291,
+        -4.071807637800541
+      ],
+      [
+        -8.520011428688942,
+        -3.289803936872281
+      ],
+      [
+        -598.6784874098929,
+        -11.407445552936146
+      ]
+    ],
+    "margin": 1.26119565127479,
+    "identity": "(1-w)*cot1+w*cot3-cot2=0",
+    "w": 0.2218907858439286
+  },
+  "paper_reproduced": false,
+  "limitations": [
+    "Pointwise admissibility does not identify a physical frequency response.",
+    "Single-cavity result fixes the paper angle; no fitted input angle.",
+    "Nominal EPS coordinates, no new coordinate uncertainty allowance.",
+    "Original source/author/GWINC search reused; no new online search."
+  ]
+}

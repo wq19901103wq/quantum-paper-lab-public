@@ -1,6 +1,6 @@
 # 逐篇实现清单
 
-共 64 篇，465 项运行记录（含本地模拟与分析）；完整复现 4 篇。
+共 64 篇，471 项运行记录（含本地模拟与分析）；完整复现 4 篇。
 
 查跨方向的论文、方法和原文，可打开 [AI × 量子计算逐篇书目](docs/AI_QUANTUM_PAPERS.md)。本表按实现登记统计。
 
@@ -12,8 +12,8 @@
 | --- | ---: | --- |
 | [原子重排](directions/rearrangement/PAPERS.md) | 10 | 75 项运行记录；完整复现 0 篇 |
 | [成像、光镊生成与读出](directions/imaging-readout/PAPERS.md) | 7 | 44 项运行记录；完整复现 0 篇 |
-| [实验控制与自动优化](directions/control/PAPERS.md) | 28 | 184 项运行记录；完整复现 1 篇 |
-| [纠错与神经解码](directions/qec/PAPERS.md) | 17 | 150 项运行记录；完整复现 3 篇 |
+| [实验控制与自动优化](directions/control/PAPERS.md) | 28 | 189 项运行记录；完整复现 1 篇 |
+| [纠错与神经解码](directions/qec/PAPERS.md) | 17 | 151 项运行记录；完整复现 3 篇 |
 | [编译与调度](directions/compilation/PAPERS.md) | 2 | 12 项运行记录；完整复现 0 篇 |
 
 状态分布：
@@ -492,3 +492,9 @@
 - [Tetris 图 3 的固定半装载与独立装载](directions/rearrangement/results/tetris-reservoir-20261216/metrics.json)：总体大小约为采样规模的 2.149 倍时，固定半装载的期望不足率为 0.180042%，正文为 0.18%。 限制：这是事后求出的条件，也不符合旧样本。原文没有给出这种装载规则。
 - [Lahiri 表 I 的逻辑标签与平移约束](directions/qec/results/lahiri-commutant-20261216/metrics.json)：4,096 个把本地标签映至表 I 标签的矩阵全部奇异，最大秩 10，缺两维。 限制：只排除保持两种标准平移作用的换基，作者有序逻辑基仍不明。
 - [GraphQEC 表 1 码距 3 的完整空闲噪声](directions/qec/results/graphqec-versions-20261216/metrics.json)：完整电路只读 Z 后，BP-OSD 每轮错误率为 0.038677，原文 0.0384，首发 14/14 点与表 1 该行三项均通过。 限制：码距 3 的首发差异已由完整空闲噪声解释。GitHub v2 计数与直接运行的代码吻合，训练和速度尚未对齐。
+- [Duan–Kimble 受控相位门图 2 的线宽约定](directions/control/results/cpf-linewidth-20261216/metrics.json)：正文线宽下，满足损失约束时 T=100 的形状保真度下界为 0.988254，原图上限为 0.987697。 限制：在当前频谱求积与保真度定义下，三种线宽均无法同时还原图 2 各项。
+- [Kimble 图 4 的输入压缩角与单腔旋转](directions/control/results/qnd-rotation-20261216/metrics.json)：虚线要求至少 15.163° 的角度跨度。式 (52) 固定角通过 16/117 点，逐频最优曲线通过 49/49 点。 限制：可排除正文固定角加单个无损滤波腔对虚线的解释，仍缺实际作图参数。
+- [宽带传态图 5、6 的有限时间投影](directions/control/results/broadband-window-20261216/metrics.json)：频率间隔为 0.1 时，有限窗连续截止通过 0/10 项，整数模式跨度为 6/10，无限窗下分别为 1/10 和 10/10。 限制：作者没有指定矩形时间窗，不能确定带宽的取整方式。
+- [光子阻塞图 6 的时间校准与曲线差异](directions/control/results/birnbaum-timing-20261216/metrics.json)：首次上穿 1 仍为 79.993 ns。即使允许横向半笔宽，最小所需纵向容差约 0.007176，原定为 0.003009。 限制：时间校准不能解释全部差异，结论限于离散仿真的线性插值。
+- [鲁棒量子门图 5、6 的自适应积分](directions/control/results/robust-dopri-20261216/metrics.json)：图 5 的四个系数各命中 187/187 点，图 6 不保真度仍为 59/179。等权平均为 1.33493×10⁻⁵，原文约 10⁻⁵。 限制：更换积分方法没有改变任何逐点判定，原始控制值及训练条件仍不全。
+- [GraphQEC 表 1 的码距 5、图 S1 的匹配基线与四项阈值](directions/qec/results/graphqec-d5-20261216/metrics.json)：码距 5 三项均与表 1 相容，图 S1 的匹配基线 69/70 点通过。用作者旧版拟合重算首发计数，两个颜色码阈值达到印刷精度。 限制：匹配基线在码距 7 有一点超差，独立仿真阈值未达印刷精度。BB 两项阈值从首发计数也未能还原，未重训模型。

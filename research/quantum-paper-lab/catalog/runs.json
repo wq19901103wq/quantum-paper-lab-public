@@ -4814,6 +4814,66 @@
       "metrics_path": "directions/qec/results/graphqec-versions-20261216/metrics.json",
       "run_path": "directions/qec/results/graphqec-versions-20261216/run.json",
       "paper_reproduced": false
+    },
+    {
+      "id": "control-cpf-linewidth",
+      "direction": "control",
+      "title": "Duan–Kimble 受控相位门图 2 的线宽约定",
+      "summary": "正文线宽下，满足损失约束时 T=100 的形状保真度下界为 0.988254，原图上限为 0.987697。",
+      "limitations": "在当前频谱求积与保真度定义下，三种线宽均无法同时还原图 2 各项。",
+      "metrics_path": "directions/control/results/cpf-linewidth-20261216/metrics.json",
+      "run_path": "directions/control/results/cpf-linewidth-20261216/run.json",
+      "paper_reproduced": false
+    },
+    {
+      "id": "control-qnd-rotation",
+      "direction": "control",
+      "title": "Kimble 图 4 的输入压缩角与单腔旋转",
+      "summary": "虚线要求至少 15.163° 的角度跨度。式 (52) 固定角通过 16/117 点，逐频最优曲线通过 49/49 点。",
+      "limitations": "可排除正文固定角加单个无损滤波腔对虚线的解释，仍缺实际作图参数。",
+      "metrics_path": "directions/control/results/qnd-rotation-20261216/metrics.json",
+      "run_path": "directions/control/results/qnd-rotation-20261216/run.json",
+      "paper_reproduced": false
+    },
+    {
+      "id": "control-broadband-window",
+      "direction": "control",
+      "title": "宽带传态图 5、6 的有限时间投影",
+      "summary": "频率间隔为 0.1 时，有限窗连续截止通过 0/10 项，整数模式跨度为 6/10，无限窗下分别为 1/10 和 10/10。",
+      "limitations": "作者没有指定矩形时间窗，不能确定带宽的取整方式。",
+      "metrics_path": "directions/control/results/broadband-window-20261216/metrics.json",
+      "run_path": "directions/control/results/broadband-window-20261216/run.json",
+      "paper_reproduced": false
+    },
+    {
+      "id": "control-birnbaum-timing",
+      "direction": "control",
+      "title": "光子阻塞图 6 的时间校准与曲线差异",
+      "summary": "首次上穿 1 仍为 79.993 ns。即使允许横向半笔宽，最小所需纵向容差约 0.007176，原定为 0.003009。",
+      "limitations": "时间校准不能解释全部差异，结论限于离散仿真的线性插值。",
+      "metrics_path": "directions/control/results/birnbaum-timing-20261216/metrics.json",
+      "run_path": "directions/control/results/birnbaum-timing-20261216/run.json",
+      "paper_reproduced": false
+    },
+    {
+      "id": "control-robust-dopri",
+      "direction": "control",
+      "title": "鲁棒量子门图 5、6 的自适应积分",
+      "summary": "图 5 的四个系数各命中 187/187 点，图 6 不保真度仍为 59/179。等权平均为 1.33493×10⁻⁵，原文约 10⁻⁵。",
+      "limitations": "更换积分方法没有改变任何逐点判定，原始控制值及训练条件仍不全。",
+      "metrics_path": "directions/control/results/robust-dopri-20261216/metrics.json",
+      "run_path": "directions/control/results/robust-dopri-20261216/run.json",
+      "paper_reproduced": false
+    },
+    {
+      "id": "qec-graphqec-d5",
+      "direction": "qec",
+      "title": "GraphQEC 表 1 的码距 5、图 S1 的匹配基线与四项阈值",
+      "summary": "码距 5 三项均与表 1 相容，图 S1 的匹配基线 69/70 点通过。用作者旧版拟合重算首发计数，两个颜色码阈值达到印刷精度。",
+      "limitations": "匹配基线在码距 7 有一点超差，独立仿真阈值未达印刷精度。BB 两项阈值从首发计数也未能还原，未重训模型。",
+      "metrics_path": "directions/qec/results/graphqec-d5-20261216/metrics.json",
+      "run_path": "directions/qec/results/graphqec-d5-20261216/run.json",
+      "paper_reproduced": false
     }
   ]
 }

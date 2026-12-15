@@ -1,0 +1,109 @@
+{
+  "paper_reproduced": false,
+  "scope": "archived_piecewise_linear_curve",
+  "points": 501,
+  "halfwidth": 0.003009027081243731,
+  "transform": "computed_time = scale * reference_time + shift_ns; scale > 0",
+  "no_extrapolation": true,
+  "nominal": {
+    "affine": {
+      "feasible": false,
+      "first_empty_index": 9
+    },
+    "affine_local_2ns": {
+      "feasible": false,
+      "first_empty_index": 9
+    },
+    "local_shift_intersection": [],
+    "local_first_empty_index": 6,
+    "local_empty_indices": [
+      14,
+      66,
+      492,
+      493
+    ],
+    "global_shift_intersection": [],
+    "minimum_vertical_tolerance_bracket": [
+      0.02420670441889561,
+      0.02420670443386086
+    ],
+    "minimum_extra_over_halfwidth": 0.021197677352617128,
+    "minimax_witness": {
+      "feasible": true,
+      "scale": 0.9910125925273138,
+      "shift_ns": 0.0,
+      "polygon_count": 1
+    }
+  },
+  "exact_eps": {
+    "affine": {
+      "feasible": false,
+      "first_empty_index": 6
+    },
+    "affine_local_2ns": {
+      "feasible": false,
+      "first_empty_index": 6
+    },
+    "local_shift_intersection": [],
+    "local_first_empty_index": 6,
+    "local_empty_indices": [
+      492,
+      493
+    ],
+    "global_shift_intersection": [],
+    "minimum_vertical_tolerance_bracket": [
+      0.025881233525168357,
+      0.0258812335401336
+    ],
+    "minimum_extra_over_halfwidth": 0.02287220645888987,
+    "minimax_witness": {
+      "feasible": true,
+      "scale": 0.9903657138514014,
+      "shift_ns": 0.0,
+      "polygon_count": 1
+    }
+  },
+  "horizontal_ink_only": {
+    "affine": {
+      "feasible": false,
+      "first_empty_index": 17
+    },
+    "affine_local_2ns": {
+      "feasible": false,
+      "first_empty_index": 17
+    },
+    "local_shift_intersection": [],
+    "local_first_empty_index": 6,
+    "local_empty_indices": [
+      492,
+      493
+    ],
+    "global_shift_intersection": [],
+    "minimum_vertical_tolerance_bracket": [
+      0.007175581974056912,
+      0.007175581989022158
+    ],
+    "minimum_extra_over_halfwidth": 0.0041665549077784265,
+    "minimax_witness": {
+      "feasible": true,
+      "scale": 0.9960248158343552,
+      "shift_ns": 0.0,
+      "polygon_count": 1
+    }
+  },
+  "ink_halfwidth_ns": 1.3888888888888888,
+  "eps_rounding_max_ns": 0.22227777777789015,
+  "original_within_halfwidth": 450,
+  "original_inside_ink": 490,
+  "crossing": {
+    "text_ns": 80,
+    "reference_nominal_ns": 79.9791542318097,
+    "reference_exact_ns": 79.97684628182007,
+    "computed_ns": 79.99335645848994
+  },
+  "input_sha256": {
+    "reference.csv": "5385a41552d30b4c7f6387b2f7b79896954cea9b8cc9c756c5b942362aeeb8ca",
+    "comparison.csv": "57af97c06827cd4108fb5ca1344ab484f8cf90837595f59249bc1003e0f59125"
+  },
+  "limitations": "No rigorous physical interpolation error bound; conclusions concern archived polylines only. Binary64 clipping and 36-step tolerance bracket."
+}

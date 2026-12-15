@@ -5937,6 +5937,75 @@
       "topic_ids": [
         "neural-decoding"
       ]
+    },
+    {
+      "id": "cpf-linewidth-comparison",
+      "path": "directions/control/CPF_LINEWIDTH_COMPARISON.md",
+      "title": "Duan–Kimble 受控相位门图 2 的线宽约定",
+      "category": "implementation",
+      "summary": "连同输入输出耦合检验三种腔线宽，并与整体单位变换比较。",
+      "topic_ids": [
+        "kimble-lab",
+        "cavity-qed",
+        "quantum-networks",
+        "reproduction-methods"
+      ]
+    },
+    {
+      "id": "qnd-rotation-comparison",
+      "path": "directions/control/QND_ROTATION_COMPARISON.md",
+      "title": "Kimble 图 4 的输入压缩角与单腔旋转",
+      "category": "implementation",
+      "summary": "从虚线全部 117 个顶点反演允许的角度集合，检查一个无损滤波腔能否产生所需变化。",
+      "topic_ids": [
+        "kimble-lab",
+        "quantum-squeezing",
+        "reproduction-methods"
+      ]
+    },
+    {
+      "id": "broadband-window-comparison",
+      "path": "directions/control/BROADBAND_WINDOW_COMPARISON.md",
+      "title": "宽带传态图 5、6 的有限时间投影",
+      "category": "implementation",
+      "summary": "计算矩形窗下噪声谱的投影和模式间相关，与无限窗结果和十项正文带宽比较。",
+      "topic_ids": [
+        "kimble-lab",
+        "quantum-networks",
+        "quantum-squeezing",
+        "reproduction-methods"
+      ]
+    },
+    {
+      "id": "birnbaum-timing-comparison",
+      "path": "directions/control/BIRNBAUM_TIMING_COMPARISON.md",
+      "title": "光子阻塞图 6 的时间校准与曲线差异",
+      "category": "implementation",
+      "summary": "在 501 点计算折线上保留不相连的时间区间，检查公共平移和正时间尺度。",
+      "topic_ids": [
+        "kimble-lab",
+        "reproduction-methods"
+      ]
+    },
+    {
+      "id": "robust-dopri-comparison",
+      "path": "directions/control/ROBUST_DOPRI_COMPARISON.md",
+      "title": "鲁棒量子门图 5、6 的自适应积分",
+      "category": "implementation",
+      "summary": "对图 6 反读的 11 组脉冲独立运行自适应 Dormand–Prince 积分，逐点核对训练区。",
+      "topic_ids": [
+        "quantum-control"
+      ]
+    },
+    {
+      "id": "graphqec-d5-comparison",
+      "path": "directions/qec/GRAPHQEC_D5_COMPARISON.md",
+      "title": "GraphQEC 表 1 的码距 5、图 S1 的匹配基线与四项阈值",
+      "category": "implementation",
+      "summary": "固定完整空闲噪声和首发权重，复现码距 5 的三种解码结果，检查图 S1 的匹配基线与式 S15。",
+      "topic_ids": [
+        "neural-decoding"
+      ]
     }
   ],
   "search_goal_groups": [
@@ -9455,7 +9524,8 @@
         "graphqec-color-comparison",
         "alpha-simplex-comparison",
         "yan-cnn-comparison",
-        "graphqec-versions-comparison"
+        "graphqec-versions-comparison",
+        "graphqec-d5-comparison"
       ],
       "relations": [
         {
@@ -9667,6 +9737,11 @@
           "catalog": "runs",
           "id": "qec-graphqec-versions",
           "reason": "比较三个 ldpc 版本和两个迭代上限，逐层补齐空闲噪声，按表 1 重算并对照首发计数。"
+        },
+        {
+          "catalog": "runs",
+          "id": "qec-graphqec-d5",
+          "reason": "固定完整空闲噪声和首发权重，复现码距 5 的三种解码结果，检查图 S1 的匹配基线与式 S15。"
         }
       ]
     },
@@ -11284,7 +11359,8 @@
         "peters-energy-comparison",
         "ghz-retry-comparison",
         "robust-compatibility-comparison",
-        "takeno-threshold-comparison"
+        "takeno-threshold-comparison",
+        "robust-dopri-comparison"
       ],
       "relations": [
         {
@@ -11531,6 +11607,11 @@
           "catalog": "runs",
           "id": "control-takeno-threshold",
           "reason": "将九档黑方块的两支光谱、实测增益、整体阈值与式（3）联立。"
+        },
+        {
+          "catalog": "runs",
+          "id": "control-robust-dopri",
+          "reason": "对图 6 反读的 11 组脉冲独立运行自适应 Dormand–Prince 积分，逐点核对训练区。"
         }
       ]
     },
@@ -11882,7 +11963,11 @@
         "dejmps-finite-comparison",
         "sivak-cutoff-comparison",
         "duan-split-comparison",
-        "lahiri-commutant-comparison"
+        "lahiri-commutant-comparison",
+        "cpf-linewidth-comparison",
+        "qnd-rotation-comparison",
+        "broadband-window-comparison",
+        "birnbaum-timing-comparison"
       ],
       "relations": [
         {
@@ -13009,6 +13094,26 @@
           "catalog": "runs",
           "id": "qec-lahiri-commutant",
           "reason": "按原文 30 位翻转和标准逻辑基求解保持平移作用的全部换基。"
+        },
+        {
+          "catalog": "runs",
+          "id": "control-cpf-linewidth",
+          "reason": "连同输入输出耦合检验三种腔线宽，并与整体单位变换比较。"
+        },
+        {
+          "catalog": "runs",
+          "id": "control-qnd-rotation",
+          "reason": "从虚线全部 117 个顶点反演允许的角度集合，检查一个无损滤波腔能否产生所需变化。"
+        },
+        {
+          "catalog": "runs",
+          "id": "control-broadband-window",
+          "reason": "计算矩形窗下噪声谱的投影和模式间相关，与无限窗结果和十项正文带宽比较。"
+        },
+        {
+          "catalog": "runs",
+          "id": "control-birnbaum-timing",
+          "reason": "在 501 点计算折线上保留不相连的时间区间，检查公共平移和正时间尺度。"
         }
       ]
     },
@@ -13630,7 +13735,11 @@
         "qnd-ellipses-comparison",
         "neutral-sampling-comparison",
         "broadband-modes-comparison",
-        "duan-split-comparison"
+        "duan-split-comparison",
+        "cpf-linewidth-comparison",
+        "qnd-rotation-comparison",
+        "broadband-window-comparison",
+        "birnbaum-timing-comparison"
       ],
       "relations": [
         {
@@ -15724,6 +15833,26 @@
           "catalog": "runs",
           "id": "control-duan-split",
           "reason": "递推两个偏振所有点击数的联合概率，反演兼顾总成功与条件二项分布所需的光子数先验。"
+        },
+        {
+          "catalog": "runs",
+          "id": "control-cpf-linewidth",
+          "reason": "连同输入输出耦合检验三种腔线宽，并与整体单位变换比较。"
+        },
+        {
+          "catalog": "runs",
+          "id": "control-qnd-rotation",
+          "reason": "从虚线全部 117 个顶点反演允许的角度集合，检查一个无损滤波腔能否产生所需变化。"
+        },
+        {
+          "catalog": "runs",
+          "id": "control-broadband-window",
+          "reason": "计算矩形窗下噪声谱的投影和模式间相关，与无限窗结果和十项正文带宽比较。"
+        },
+        {
+          "catalog": "runs",
+          "id": "control-birnbaum-timing",
+          "reason": "在 501 点计算折线上保留不相连的时间区间，检查公共平移和正时间尺度。"
         }
       ]
     },
@@ -15775,7 +15904,8 @@
         "cpf-conditional-comparison",
         "cpf-delay-comparison",
         "boozer-dark-comparison",
-        "boozer-modes-comparison"
+        "boozer-modes-comparison",
+        "cpf-linewidth-comparison"
       ],
       "relations": [
         {
@@ -15952,6 +16082,11 @@
           "catalog": "runs",
           "id": "control-boozer-modes",
           "reason": "对双偏振和 32 个铯原子态求稳态，另做 32 条量子跳跃轨迹，计算 5 ns 平滑后的零延迟关联。"
+        },
+        {
+          "catalog": "runs",
+          "id": "control-cpf-linewidth",
+          "reason": "连同输入输出耦合检验三种腔线宽，并与整体单位变换比较。"
         }
       ]
     },
@@ -16055,7 +16190,9 @@
         "w-paths-comparison",
         "neutral-sampling-comparison",
         "broadband-modes-comparison",
-        "duan-split-comparison"
+        "duan-split-comparison",
+        "cpf-linewidth-comparison",
+        "broadband-window-comparison"
       ],
       "relations": [
         {
@@ -16517,6 +16654,16 @@
           "catalog": "runs",
           "id": "control-duan-split",
           "reason": "递推两个偏振所有点击数的联合概率，反演兼顾总成功与条件二项分布所需的光子数先验。"
+        },
+        {
+          "catalog": "runs",
+          "id": "control-cpf-linewidth",
+          "reason": "连同输入输出耦合检验三种腔线宽，并与整体单位变换比较。"
+        },
+        {
+          "catalog": "runs",
+          "id": "control-broadband-window",
+          "reason": "计算矩形窗下噪声谱的投影和模式间相关，与无限窗结果和十项正文带宽比较。"
         }
       ]
     },
@@ -16937,7 +17084,9 @@
         "bk-view-comparison",
         "takeno-threshold-comparison",
         "qnd-ellipses-comparison",
-        "broadband-modes-comparison"
+        "broadband-modes-comparison",
+        "qnd-rotation-comparison",
+        "broadband-window-comparison"
       ],
       "relations": [
         {
@@ -17174,6 +17323,16 @@
           "catalog": "runs",
           "id": "control-broadband-modes",
           "reason": "按两种频率起点枚举 165,568 个候选区间，比较十条带宽及作者绘图横坐标。"
+        },
+        {
+          "catalog": "runs",
+          "id": "control-qnd-rotation",
+          "reason": "从虚线全部 117 个顶点反演允许的角度集合，检查一个无损滤波腔能否产生所需变化。"
+        },
+        {
+          "catalog": "runs",
+          "id": "control-broadband-window",
+          "reason": "计算矩形窗下噪声谱的投影和模式间相关，与无限窗结果和十项正文带宽比较。"
         }
       ]
     },
@@ -21521,7 +21680,8 @@
         "birnbaum-zz-comparison",
         "birnbaum-fort-comparison",
         "birnbaum-signs-comparison",
-        "birnbaum-delay-comparison"
+        "birnbaum-delay-comparison",
+        "birnbaum-timing-comparison"
       ],
       "related_source_ids": [
         "kimble-author-feed",
@@ -22046,7 +22206,8 @@
         "cpf-survival-comparison",
         "cpf-ensemble-comparison",
         "cpf-conditional-comparison",
-        "cpf-delay-comparison"
+        "cpf-delay-comparison",
+        "cpf-linewidth-comparison"
       ],
       "related_source_ids": [
         "kimble-author-feed"
@@ -22699,7 +22860,8 @@
         "qnd-loss-comparison",
         "qnd-source-comparison",
         "qnd-layer-comparison",
-        "qnd-ellipses-comparison"
+        "qnd-ellipses-comparison",
+        "qnd-rotation-comparison"
       ],
       "related_source_ids": [
         "kimble-author-feed"
@@ -22955,7 +23117,8 @@
         "broadband-cavity-comparison",
         "broadband-threshold-comparison",
         "broadband-network-comparison",
-        "broadband-modes-comparison"
+        "broadband-modes-comparison",
+        "broadband-window-comparison"
       ],
       "related_source_ids": [
         "kimble-author-feed"

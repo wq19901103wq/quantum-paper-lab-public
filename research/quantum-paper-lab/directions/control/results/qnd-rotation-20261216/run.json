@@ -1,0 +1,47 @@
+{
+  "experiment": {
+    "id": "control-qnd-rotation",
+    "direction": "control",
+    "script": "scripts/qnd_rotation.py",
+    "environment": ".deps/bk98"
+  },
+  "date": "2026-12-16",
+  "status": "passed",
+  "status_scope": "execution",
+  "paper_reproduced": false,
+  "exit_code": 0,
+  "scope": "从虚线全部 117 个顶点反演允许的角度集合，检查一个无损滤波腔能否产生所需变化。",
+  "result": "虚线要求至少 15.163° 的角度跨度。式 (52) 固定角通过 16/117 点，逐频最优曲线通过 49/49 点。",
+  "limitations": "可排除正文固定角加单个无损滤波腔对虚线的解释，仍缺实际作图参数。",
+  "python": "Python 3.11.15",
+  "dependencies": "Python standard library",
+  "command": [
+    "python3",
+    "-B",
+    "scripts/qnd_rotation.py",
+    "--output",
+    "replay/qnd-rotation/metrics.json"
+  ],
+  "test_command": [
+    "python3",
+    "-B",
+    "-m",
+    "unittest",
+    "discover",
+    "-s",
+    "tests",
+    "-p",
+    "test_qnd_rotation.py"
+  ],
+  "sha256": {
+    "scripts/qnd_rotation.py": "3f697bb13c96bb216ca76dde0faa074dcb834af598e41df14774461d923732f4",
+    "tests/test_qnd_rotation.py": "31287db612fcc21cceeca1e73b605d9f67ecd67ac2e4cd4276e9cf6aec5c7442",
+    "results/qnd-rotation-20261216/comparison.csv": "63ec26cc7b493e4aa460637099ccf84af2cd82f196c639fb5c2213afaa1938a9",
+    "results/qnd-rotation-20261216/metrics.json": "493d199152d4d07e4fa37f84a696344ca8d5689bba4cfa606e28ab1086fa6223",
+    "results/qnd-rotation-20261216/protocol.md": "fab60edb42b0e43cd581d7afe3b50ff348795c6ded641dfec74232f11debd8de",
+    "results/qnd-source-20261216/source.csv": "0aa03016d2fb2c41ef09cb15c75cf51e64d7be27e74e11456959fa81de30d57f"
+  },
+  "source_pdf_sha256": "8ff2fb965ba65fa55ee3113a953a6a4cb86f6b4a6b025e1e40b03de3d5137f34",
+  "paper_id": "doi:10.1103/PhysRevD.65.022002",
+  "reproduction_guide": "QND_ROTATION_COMPARISON.md"
+}

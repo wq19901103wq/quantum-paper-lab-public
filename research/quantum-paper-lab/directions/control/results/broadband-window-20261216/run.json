@@ -1,0 +1,46 @@
+{
+  "experiment": {
+    "id": "control-broadband-window",
+    "direction": "control",
+    "script": "scripts/broadband_window.py",
+    "environment": ".deps/bk98"
+  },
+  "date": "2026-12-16",
+  "status": "passed",
+  "status_scope": "execution",
+  "paper_reproduced": false,
+  "exit_code": 0,
+  "scope": "计算矩形窗下噪声谱的投影和模式间相关，与无限窗结果和十项正文带宽比较。",
+  "result": "频率间隔为 0.1 时，有限窗连续截止通过 0/10 项，整数模式跨度为 6/10，无限窗下分别为 1/10 和 10/10。",
+  "limitations": "作者没有指定矩形时间窗，不能确定带宽的取整方式。",
+  "python": "Python 3.11.15",
+  "dependencies": "Python standard library",
+  "command": [
+    "python3",
+    "-B",
+    "scripts/broadband_window.py",
+    "--output",
+    "replay/broadband-window/metrics.json"
+  ],
+  "test_command": [
+    "python3",
+    "-B",
+    "-m",
+    "unittest",
+    "discover",
+    "-s",
+    "tests",
+    "-p",
+    "test_broadband_window.py"
+  ],
+  "sha256": {
+    "scripts/broadband_window.py": "b17cc772166bff9d30b20c0f9de399c9b6d42ef52c1c873114e5392afd7d0f56",
+    "tests/test_broadband_window.py": "0cd157e6885c26b908038069002e740d1bb1e74352cd9c977bcbb1cc19db5d8c",
+    "results/broadband-window-20261216/comparison.csv": "9021186d16fbcf0800dffaa9a0f3e0b392d3c33f1bb8687c740a354e68acffdc",
+    "results/broadband-window-20261216/metrics.json": "98bae7ccd2e4bc65389b2b4df939b9037bc0abfb05fc6e644d793dd1b8355c6e",
+    "results/broadband-window-20261216/protocol.md": "feac12c090f72294396f9f5592293e4e96a0b5ede4b1444e41ad8e8b518f38fe"
+  },
+  "source_pdf_sha256": "555672662499d8e6c5922e5707bec7ebd905312fbe44a82b04f6fa6f1b113f4b",
+  "paper_id": "doi:10.1103/PhysRevA.62.022309",
+  "reproduction_guide": "BROADBAND_WINDOW_COMPARISON.md"
+}

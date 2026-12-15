@@ -232,6 +232,50 @@ No fitting, translation, interpolation or choice of signs by agreement.
 
 
 
+## [birnbaum_timing.py](scripts/birnbaum_timing.py)
+
+Affine timing diagnosis of the archived Fig. 6 polyline; stdlib only.
+
+### `merge(intervals)`
+
+
+
+### `inverse(times, values, target, tolerance, window=None)`
+
+All closed preimages, including flat segments; never extrapolate.
+
+### `intersect(a, b)`
+
+
+
+### `interpolate(times, values, t)`
+
+
+
+### `clip(poly, c, d, e)`
+
+Clip (scale, shift) polygon to c*scale+d*shift <= e.
+
+### `affine(xs, bands, width=0)`
+
+
+
+### `crossing(xs, ys)`
+
+
+
+### `load()`
+
+
+
+### `diagnose(times, values, ys, xs, width=0)`
+
+
+
+### `run(output)`
+
+
+
 ## [birnbaum_wings.py](scripts/birnbaum_wings.py)
 
 Outer-wing Poisson-background diagnostic for the Birnbaum red yz spectrum.
@@ -1312,6 +1356,64 @@ Fixed-model threshold diagnostics for quant-ph/9902030v2 Figs. 5, 6.
 
 
 
+## [broadband_window.py](scripts/broadband_window.py)
+
+Rectangular projection of stationary spectra; Python 3.11 standard library.
+
+### `terms(e, figure)`
+
+N=V/2=1+sum C/(omega**2+a**2), simplified before e=1.
+
+### `noise(e, w, figure)`
+
+
+
+### `triangle(z, duration)`
+
+
+
+### `projected_noise(e, w, figure, duration=T)`
+
+
+
+### `fidelity(e, w, figure, duration=None)`
+
+
+
+### `covariance(e, m, n, figure, h=H)`
+
+Hermitian excess-noise covariance in [0,T] complex Fourier modes.
+
+### `covariance.integral(z)`
+
+
+
+### `numerical_covariance(e, wm, wn, figure, duration=T, limit=160, step=0.0025)`
+
+Independent frequency-domain Simpson integral of N-1 times window kernels.
+
+Vacuum overlap is analytic, so omitted tails decay as omega^-4.
+
+### `numerical_covariance.kernel(x)`
+
+
+
+### `cutoff(e, figure, duration=None)`
+
+
+
+### `span(e, figure, offset=0.0, duration=T)`
+
+
+
+### `build()`
+
+
+
+### `main()`
+
+
+
 ## [cirac_branches.py](scripts/cirac_branches.py)
 
 固定 Cirac 图 3 演化，检验三类跳跃分支的公共基态返回率。
@@ -2252,6 +2354,100 @@ Cauchy upper bound F(a,T) <= ((3 - m_T)/4)^2 (n <= 1).
 
 
 ### `main(output)`
+
+
+
+## [cpf_linewidth.py](scripts/cpf_linewidth.py)
+
+Joint test of cavity-linewidth conventions for Duan--Kimble Fig. 2.
+
+Run from the control directory:
+    python3 -B scripts/cpf_linewidth.py --output replay/cpf-linewidth/metrics.json
+
+Python 3.11 standard library only.  Keeps T,g,gamma at k=1 values while
+changing total intensity decay k in c'=-k/2 c-g B-sqrt(k) f, B'=g c-a gamma B.
+
+### `spectral(T, samples, padding, cutoff)`
+
+
+
+### `loss_kernel(k, g, T, samples, padding, cutoff)`
+
+
+
+### `loss_ps(a, k, g, gamma=1.0, grid=COARSE)`
+
+
+
+### `loss_interval(a1, a2, k, g, gamma, grid)`
+
+
+
+### `bisect(target, lo, hi, f)`
+
+
+
+### `derivative_margin(k, g, gamma, xmax, grid=COARSE)`
+
+
+
+### `constraints()`
+
+
+
+### `exclude_high(k, start, end, cons, grid)`
+
+
+
+### `loss_analysis(k, grid=COARSE)`
+
+
+
+### `empty_stats(k, T, grid)`
+
+
+
+### `band_masses(T, grid, omega)`
+
+
+
+### `fidelity_bounds(k, info, grid)`
+
+
+
+### `fidelity_row(a, k, T, g=3.0, gamma=1.0, grid=COARSE)`
+
+
+
+### `rk4(c, b, g, x, k, h, f0, fm, f1)`
+
+
+
+### `rk4.rhs(c, b, f)`
+
+
+
+### `peak(ts, ys, h)`
+
+
+
+### `time_domain(k, a, T, g, gamma=1.0, h=H_FINE, tail=TAIL)`
+
+
+
+### `time_domain.half(t)`
+
+
+
+### `unit_invariance()`
+
+
+
+### `fmt(v)`
+
+
+
+### `run(output)`
 
 
 
@@ -7042,6 +7238,66 @@ Max relative difference between two candidate curves (checks identity).
 
 
 
+## [qnd_rotation.py](scripts/qnd_rotation.py)
+
+Offline Fig.4 inversion; Python 3.11 standard library, no fitting.
+
+### `coupling(x)`
+
+
+
+### `amplitude(x, lam)`
+
+
+
+### `modulo_interval(a, b)`
+
+Closed circular interval returned as ordinary intervals in [0,pi].
+
+### `allowed(x, y, tol=TOL)`
+
+Invert the general SI noise underlying Eq.52, both cosine branches.
+
+### `contains(intervals, a)`
+
+
+
+### `distance(a, b)`
+
+Minimum geodesic distance between unions of closed arcs.
+
+### `minimum_range(sets)`
+
+Exact shortest circular arc meeting every allowed set, via endpoints.
+
+### `cot_intervals(arcs)`
+
+cot(lambda-theta), theta=-pi/4. Include both inverse branches.
+
+### `triple_bounds(ts, bands)`
+
+Affine f(t): f2=(1-w)f1+w*f3. All branch choices retained.
+
+### `certificate(rows, sets)`
+
+A triple rejecting even arbitrary affine cot; stronger than physical cavity.
+
+### `load_source(path)`
+
+
+
+### `baseline(rows, curve)`
+
+
+
+### `build(source=None)`
+
+
+
+### `main(argv=None)`
+
+
+
 ## [qnd_source.py](scripts/qnd_source.py)
 
 Kimble et al. Fig. 4. Archive comparison and quadratic lower bound.
@@ -7847,6 +8103,46 @@ H_rot=(I sigma_x + Q sigma_y - delta sigma_z)/2, T=2*pi.
 
 
 ### `main()`
+
+
+
+## [robust_dopri.py](scripts/robust_dopri.py)
+
+Standard-library DP5(4) replay of signed, digitized Appendix A controls.
+
+### `interpolate(curve, t)`
+
+
+
+### `load_controls(source=SOURCE)`
+
+
+
+### `rhs(curves, k, delta)`
+
+
+
+### `rhs.f(t, y)`
+
+
+
+### `integrate(f, rtol=1e-10, atol=1e-12, hmax=1 / 64)`
+
+Integrate first SU(2) column on t/T in [-.5,.5]; no projections.
+
+### `observables(q, k)`
+
+
+
+### `bands(row)`
+
+
+
+### `inside(value, intervals)`
+
+
+
+### `run(source, output)`
 
 
 
