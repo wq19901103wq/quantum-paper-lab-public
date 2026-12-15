@@ -1,0 +1,76 @@
+{
+  "experiment": {
+    "id": "compilation-rlions-qv",
+    "direction": "compilation",
+    "script": "scripts/rlions_qv.py"
+  },
+  "status": "passed",
+  "result_kind": "fixed_trajectory_simulation",
+  "status_scope": "execution",
+  "exit_code": 0,
+  "paper_reproduced": false,
+  "scope": "模拟 X、Q 两类芯片上已归档的量子体积电路，比较每档平均用时和最大可解规模。",
+  "command": [
+    "python3.11",
+    "-B",
+    "scripts/rlions_qv.py",
+    "--output",
+    "replay/rlions-qv/metrics.json"
+  ],
+  "test_command": [
+    "python3.11",
+    "-B",
+    "-m",
+    "unittest",
+    "discover",
+    "-s",
+    "tests",
+    "-p",
+    "test_rlions_qv.py"
+  ],
+  "summary": "图 4–6 的 84 个均值和表 III 的 5 项规模上限吻合。6 至 50 比特的步数降幅从 16.197% 增至 36.286%。",
+  "limitations": "没有重训策略或按原文时限重新搜索，图中置信区间未复现。",
+  "sha256": {
+    "references/rlions-qv.jsonl.gz": "7bbf4c437cbdcd5e4e7cb24799ff6745802a817fa0955546d96be6b0e668a6a0",
+    "results/rlions-qv-20261215/comparison.csv": "9c4ac40364fb3014b0cd9e74a1045cfe358baef8942c6c147209001f30a89f39",
+    "results/rlions-qv-20261215/curves.png": "b32d83e19699e3ac3bb4b2c303695ed220ca7998c86e8960af8ae7e6f47a6125",
+    "results/rlions-qv-20261215/metrics.json": "25349463bc9d735336b232b6389a38b9727769e1d81f84bd32c70aaf007f44b8",
+    "results/rlions-qv-20261215/protocol.md": "99513cb2eec9464fdd6b51ff867a92048f7547cb97c806f2ff4278ebc125fa96",
+    "scripts/rlions_mqt.py": "9f5ea999fafe7ab18905778b910d44d499d728da3bc9898921c3a2f67774520d",
+    "scripts/rlions_mqt_inputs.py": "222be977323933cb8a2c4c30c0d4a75d815894fff7811e59a0ccaa64e24a1e19",
+    "scripts/rlions_qv.py": "85c798ede38c6f87588c024fde067c6cd7db351d74b61f281b869e2cc8dac1a5",
+    "scripts/rlions_qv_inputs.py": "7cc103b9b575651c00f3163e2de551b77d6f898896c5907a7549be81f13fcd2f",
+    "scripts/rlions_qv_plot.py": "72d290fd57a87fdc59c8c0835cf1c3e8ca8f56ba81252db7b9e375674156e5af",
+    "tests/test_rlions_qv.py": "8bb886a022df45d924e75dbb5770761f3bb66a7cc7299e2db737aa393f4f308e"
+  },
+  "environment": {
+    "python": "3.11.15",
+    "packages": {}
+  },
+  "paper_id": "doi:10.1103/b7ck-8wh4",
+  "source": "https://github.com/m-schier/rlions/tree/61cc190395ff237ec31de9d72a8d596ee711270a",
+  "paper": "https://arxiv.org/pdf/2605.22463v1",
+  "paper_sha256": "fd6d8aa0a0396743b2abfd062d4c4fb64eb58d55e905eab03a95742afda00201",
+  "input_extraction": "Poppler 26.06.0",
+  "input_command": [
+    "python3.11",
+    "-B",
+    "scripts/rlions_qv_inputs.py",
+    "--checkout",
+    "/path/to/rlions",
+    "--pdf",
+    "2605.22463v1.pdf",
+    "--output",
+    "replay/rlions-qv.jsonl.gz"
+  ],
+  "figure_command": [
+    "python3.11",
+    "-B",
+    "scripts/rlions_qv_plot.py",
+    "replay/rlions-qv"
+  ],
+  "plot_dependencies": {
+    "matplotlib": "3.11.2"
+  },
+  "script_sha256": "85c798ede38c6f87588c024fde067c6cd7db351d74b61f281b869e2cc8dac1a5"
+}

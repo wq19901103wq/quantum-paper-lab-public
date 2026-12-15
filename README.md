@@ -12,9 +12,9 @@
 
 ## 仿真复现进展
 
-五个方向共登记 [64 篇论文](research/quantum-paper-lab/PAPERS.md)，**31 篇有仿真复现成果，其中 4 篇整篇达标、27 篇部分复现**。整篇达标要求模型、方法、基线、训练预算和结果选取规则与原文一致。部分复现按论文去重，下表的 26 篇加上单列的 [Sivak 等的图 5c](#图-5c-的规模效应)，每篇只算一次。公开实验数据的离线重算另列。
+五个方向共登记 [64 篇论文](research/quantum-paper-lab/PAPERS.md)，**32 篇有仿真复现成果，其中 4 篇整篇达标、28 篇部分复现**。整篇达标要求模型、方法、基线、训练预算和结果选取规则与原文一致。部分复现按论文去重，下表的 27 篇加上单列的 [Sivak 等的图 5c](#图-5c-的规模效应)，每篇只算一次。公开实验数据的离线重算另列。
 
-按运行进度统计，58 篇已有运行记录，包含整篇达标的 4 篇、运行了参考实现的 33 篇、跑通部分作者工程的 16 篇和跑通配套基线的 5 篇。其余 4 篇还缺实现条件，2 篇是背景或综述。可查阅 [371 条运行记录](research/quantum-paper-lab/catalog/runs.json)、[复算示例](research/quantum-paper-lab/docs/REPRODUCTION_DIAGNOSIS.md)和[外部依赖说明](SYNC_SCOPE.md)。
+按运行进度统计，58 篇已有运行记录，包含整篇达标的 4 篇、运行了参考实现的 33 篇、跑通部分作者工程的 16 篇和跑通配套基线的 5 篇。其余 4 篇还缺实现条件，2 篇是背景或综述。可查阅 [373 条运行记录](research/quantum-paper-lab/catalog/runs.json)、[复算示例](research/quantum-paper-lab/docs/REPRODUCTION_DIAGNOSIS.md)和[外部依赖说明](SYNC_SCOPE.md)。
 
 ### 整篇仿真达标
 
@@ -38,6 +38,7 @@
 
 | 论文与对照报告 | 复现到哪一步 |
 | --- | --- |
+| [Schier 等，RLIonS 离子搬运](research/quantum-paper-lab/directions/compilation/RLIONS_QV_COMPARISON.md) | 按给定动作逐步仿真。6 至 50 比特的步数降幅从 16.197% 增至 36.286%，图 4–6 的 84 个均值和表 III 的 5 项上限均吻合。[表 I](research/quantum-paper-lab/directions/compilation/RLIONS_MQT_COMPARISON.md)的 30 行全部相同。图 3 一项均值超差，未重训。 |
 | [AtomFlow，原子搬运图 8](research/quantum-paper-lab/directions/rearrangement/ATOMFLOW_TIMELINE_COMPARISON.md) | 用作者保存的 22 次搬运轨迹计算，慢速 0 次等待、快速 21 次等待，与原图相同。88 个执行边界最大偏差为 0.714 像素。单次结果不代表表 I 的十次平均。 |
 | [Meier、Eastin 与 Knill，四比特码蒸馏](research/quantum-paper-lab/directions/qec/MEK_COMPARISON.md) | 图 5、6 的 1,638 个点和图 7 所列方案的成本、切换点均吻合。表 I 有 3 行超差。枚举 63 种顺序后，发现 6 段目标错误率可用更低成本达到。[表 I 高精度复算](research/quantum-paper-lab/directions/qec/MEK_PRECISION_COMPARISON.md)中，100 位精度和 506 种统一舍入规则均未超过 7/10 行。 |
 | Bennett 等，纠缠提纯与量子纠错 | [图 7–9、表 1、2、4](research/quantum-paper-lab/directions/qec/BDSW_HASHING_COMPARISON.md) 的 731 个图点、80 项表格对照和附录 40 项全部达标。直接 hashing 阈值为 0.810710，原文为 0.8107。F = 5/8 时双向产率为 0.004570055，高于原文下界 0.00457。四态优化得到 0.117619，与解析式吻合，逐态与正文 0.117 的差值均超出预设容差。[图 18 的电路](research/quantum-paper-lab/directions/qec/BDSW_FIVE_COMPARISON.md)重现了表 3 全部 16 行，按式 (77)、(78) 计算则只吻合 14 行。式 (89)、(90) 的 256 个错误对全部通过，但两个逻辑码字的标签互换。随机搜索最短 31 步，原文 11 步。另用精确搜索找到 [9 步电路](research/quantum-paper-lab/directions/qec/results/bdsw-search-20261214/metrics.json)，按表 1 可恢复全部 16 种输入。[五对纠错的交换关系](research/quantum-paper-lab/directions/qec/BDSW_SYMPLECTIC_COMPARISON.md)中，原矩阵有六对列违反交换关系。只有同时翻转第 2 列第 8、9 行才能在两格内恢复辛条件、吻合表 3 和图 18 的全部 1,024 个输入。 |

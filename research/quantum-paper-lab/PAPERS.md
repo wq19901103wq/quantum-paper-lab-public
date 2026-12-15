@@ -1,6 +1,6 @@
 # 逐篇实现清单
 
-共 64 篇，371 项运行记录（含本地模拟与分析）；完整复现 4 篇。
+共 64 篇，373 项运行记录（含本地模拟与分析）；完整复现 4 篇。
 
 查跨方向的论文、方法和原文，可打开 [AI × 量子计算逐篇书目](docs/AI_QUANTUM_PAPERS.md)。本表按实现登记统计。
 
@@ -14,7 +14,7 @@
 | [成像、光镊生成与读出](directions/imaging-readout/PAPERS.md) | 7 | 39 项运行记录；完整复现 0 篇 |
 | [实验控制与自动优化](directions/control/PAPERS.md) | 28 | 144 项运行记录；完整复现 1 篇 |
 | [纠错与神经解码](directions/qec/PAPERS.md) | 17 | 122 项运行记录；完整复现 3 篇 |
-| [编译与调度](directions/compilation/PAPERS.md) | 2 | 7 项运行记录；完整复现 0 篇 |
+| [编译与调度](directions/compilation/PAPERS.md) | 2 | 9 项运行记录；完整复现 0 篇 |
 
 状态分布：
 
@@ -398,3 +398,5 @@
 - [MEK 第 IV 节的分块蒸馏](directions/qec/results/mek-blocks-20261215/metrics.json)：成本比为 9.39342，原文为 9.4。相关性不等式在整个 [0, 1/2] 上成立。 限制：有限批次分析不改变表 I 三行超差。
 - [Lahiri 表 I 的物理位编号](directions/qec/results/lahiri-rowspace-20261215/metrics.json)：已证明 144 个置换覆盖所有保持两类行空间的重编号，最近的读数仍差 3 位。 限制：固定逻辑基下无法命中，作者所用有序逻辑基未知。
 - [Yan 附录 D.4 的增量推理](directions/qec/results/yan-incremental-20261215/metrics.json)：资源总量一致。267 周期在 350 MHz 下耗时 0.762857 μs，比表 16 低 0.007143 μs。 限制：没有共同频率能解释全部时间。尚缺作者 HLS 实现。
+- [RLIonS 表 I 和图 3 的 MQT 搬运步数](directions/compilation/results/rlions-mqt-20261215/metrics.json)：422 条动作序列全部完成，正文表 I 的 30 行和补表 393 行全部吻合。相对启发式减少 19.754%，原文为 19.8%。 限制：图 3 降幅 13.942% 对原文 14.0%，超差。两题 SAT 初态不同。
+- [RLIonS 图 4–6 和表 III 的规模效应](directions/compilation/results/rlions-qv-20261215/metrics.json)：图 4–6 的 84 个均值和表 III 的 5 项规模上限吻合。6 至 50 比特的步数降幅从 16.197% 增至 36.286%。 限制：没有重训策略或按原文时限重新搜索，图中置信区间未复现。

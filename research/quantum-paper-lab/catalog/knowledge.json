@@ -4889,6 +4889,26 @@
       "topic_ids": [
         "neural-decoding"
       ]
+    },
+    {
+      "id": "rlions-mqt-comparison",
+      "path": "directions/compilation/RLIONS_MQT_COMPARISON.md",
+      "title": "RLIonS 表 I 和图 3 的 MQT 搬运步数",
+      "category": "implementation",
+      "summary": "从论文的初态、电路和策略动作逐步仿真 X 型芯片，比较正文和补表。",
+      "topic_ids": [
+        "compilation"
+      ]
+    },
+    {
+      "id": "rlions-qv-comparison",
+      "path": "directions/compilation/RLIONS_QV_COMPARISON.md",
+      "title": "RLIonS 图 4–6 和表 III 的规模效应",
+      "category": "implementation",
+      "summary": "模拟 X、Q 两类芯片上已归档的量子体积电路，比较每档平均用时和最大可解规模。",
+      "topic_ids": [
+        "compilation"
+      ]
     }
   ],
   "search_goal_groups": [
@@ -9690,7 +9710,9 @@
         "zen-shor-comparison",
         "lahiri-incidence-comparison",
         "zen-layouts-comparison",
-        "lahiri-rowspace-comparison"
+        "lahiri-rowspace-comparison",
+        "rlions-mqt-comparison",
+        "rlions-qv-comparison"
       ],
       "relations": [
         {
@@ -9772,6 +9794,16 @@
           "catalog": "runs",
           "id": "qec-lahiri-rowspace",
           "reason": "扩大到所有保持两类校验行空间的物理置换，检验逻辑读数。"
+        },
+        {
+          "catalog": "runs",
+          "id": "compilation-rlions-mqt",
+          "reason": "从论文的初态、电路和策略动作逐步仿真 X 型芯片，比较正文和补表。"
+        },
+        {
+          "catalog": "runs",
+          "id": "compilation-rlions-qv",
+          "reason": "模拟 X、Q 两类芯片上已归档的量子体积电路，比较每档平均用时和最大可解规模。"
         }
       ]
     },

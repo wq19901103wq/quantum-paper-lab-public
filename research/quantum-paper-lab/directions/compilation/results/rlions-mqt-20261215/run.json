@@ -1,0 +1,63 @@
+{
+  "experiment": {
+    "id": "compilation-rlions-mqt",
+    "direction": "compilation",
+    "script": "scripts/rlions_mqt.py"
+  },
+  "status": "passed",
+  "result_kind": "fixed_trajectory_simulation",
+  "status_scope": "execution",
+  "exit_code": 0,
+  "paper_reproduced": false,
+  "scope": "从论文的初态、电路和策略动作逐步仿真 X 型芯片，比较正文和补表。",
+  "command": [
+    "python3.11",
+    "-B",
+    "scripts/rlions_mqt.py",
+    "--output",
+    "replay/rlions-mqt/metrics.json"
+  ],
+  "test_command": [
+    "python3.11",
+    "-B",
+    "-m",
+    "unittest",
+    "discover",
+    "-s",
+    "tests",
+    "-p",
+    "test_rlions_mqt.py"
+  ],
+  "summary": "422 条动作序列全部完成，正文表 I 的 30 行和补表 393 行全部吻合。相对启发式减少 19.754%，原文为 19.8%。",
+  "limitations": "图 3 降幅 13.942% 对原文 14.0%，超差。两题 SAT 初态不同。",
+  "sha256": {
+    "references/rlions-mqt.json.gz": "55ddda33f44320d9adc681477a8d93e0edc7348a17eab635c9af47a81d428cc1",
+    "results/rlions-mqt-20261215/comparison.csv": "b37579d5c49b72db47e1ba2174c864d1242aff6e748c13eb469c64e256d024df",
+    "results/rlions-mqt-20261215/metrics.json": "6c3d8c97d1f1dfb0b32d3ccd196198346092d75096a15f5050ee421d26c91cc0",
+    "results/rlions-mqt-20261215/protocol.md": "585b5003269e611e6a8a6aac56a6404ba0448c09d0b15d4816fc3b34f9478051",
+    "scripts/rlions_mqt.py": "9f5ea999fafe7ab18905778b910d44d499d728da3bc9898921c3a2f67774520d",
+    "scripts/rlions_mqt_inputs.py": "222be977323933cb8a2c4c30c0d4a75d815894fff7811e59a0ccaa64e24a1e19",
+    "tests/test_rlions_mqt.py": "4b3d867f9a2de8f1dc9487a987b2c475a903046a63aee1d02ddd70872bfaf724"
+  },
+  "environment": {
+    "python": "3.11.15",
+    "packages": {}
+  },
+  "paper_id": "doi:10.1103/b7ck-8wh4",
+  "source": "https://github.com/m-schier/rlions/tree/61cc190395ff237ec31de9d72a8d596ee711270a",
+  "paper": "https://arxiv.org/pdf/2605.22463v1",
+  "paper_sha256": "fd6d8aa0a0396743b2abfd062d4c4fb64eb58d55e905eab03a95742afda00201",
+  "input_extraction": "Poppler 26.06.0",
+  "input_command": [
+    "python3.11",
+    "-B",
+    "scripts/rlions_mqt_inputs.py",
+    "--checkout",
+    "/path/to/rlions",
+    "--pdf",
+    "2605.22463v1.pdf",
+    "--output",
+    "replay/rlions-mqt.json.gz"
+  ],
+  "script_sha256": "9f5ea999fafe7ab18905778b910d44d499d728da3bc9898921c3a2f67774520d"
+}
