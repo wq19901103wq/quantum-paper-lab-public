@@ -5666,6 +5666,68 @@
         "quantum-networks",
         "reproduction-methods"
       ]
+    },
+    {
+      "id": "zen-surface-layouts-comparison",
+      "path": "directions/qec/ZEN_SURFACE_LAYOUTS_COMPARISON.md",
+      "title": "Zen 图 21 的九比特逻辑零态",
+      "category": "implementation",
+      "summary": "用附录 M 和图 8e 的两条电路逐点计算接受率及条件错误率，按原预算抽样并与图 21 比较。",
+      "topic_ids": [
+        "noise-qec",
+        "compilation",
+        "reproduction-methods"
+      ]
+    },
+    {
+      "id": "atommovr-axis-comparison",
+      "path": "directions/rearrangement/ATOMMOVR_AXIS_COMPARISON.md",
+      "title": "AtomMovr 图 3 的目标规模",
+      "category": "implementation",
+      "summary": "从 1,200 个初态还原两种配对下界，按原 100 次预算比较两种规模设置的抽样波动。",
+      "topic_ids": [
+        "rearrangement"
+      ]
+    },
+    {
+      "id": "rlions-ranks-comparison",
+      "path": "directions/compilation/RLIONS_RANKS_COMPARISON.md",
+      "title": "RLIonS 图 4、5 的区间端点",
+      "category": "implementation",
+      "summary": "由 100 道题的经验分布计算 1,000 次重抽后五个超差端点落入原读数容差的概率。",
+      "topic_ids": [
+        "compilation"
+      ]
+    },
+    {
+      "id": "ed8a-shape-comparison",
+      "path": "directions/qec/ED8A_SHAPE_COMPARISON.md",
+      "title": "Bluvstein 扩展数据图 8a 的整条曲线",
+      "category": "implementation",
+      "summary": "复用 1,600 万次样本，检验三种解码器的固定权重能否同时解释 60 个抑制比。",
+      "topic_ids": [
+        "neutral-atom-decoding"
+      ]
+    },
+    {
+      "id": "yan-cnn-comparison",
+      "path": "directions/qec/YAN_CNN_COMPARISON.md",
+      "title": "Yan 表 2 的三维卷积解码器",
+      "category": "implementation",
+      "summary": "按表 5 逐层计数，联合比较表 2 的乘加次数、容量和时钟周期，以及表 9 的参数量。",
+      "topic_ids": [
+        "neural-decoding"
+      ]
+    },
+    {
+      "id": "detection-counts-comparison",
+      "path": "directions/imaging-readout/DETECTION_COUNTS_COMPARISON.md",
+      "title": "Winklmann 图 11 的误报和漏报",
+      "category": "implementation",
+      "summary": "在每档 16 万个位点下枚举空位与占据数，检查五种算法的 80 个折点能否由整数错分数得到。",
+      "topic_ids": [
+        "imaging-readout"
+      ]
     }
   ],
   "search_goal_groups": [
@@ -8929,7 +8991,8 @@
         "qec-error-rate-comparability",
         "ed8a-rounds-comparison",
         "ed8a-correlated-comparison",
-        "ed8a-envelope-comparison"
+        "ed8a-envelope-comparison",
+        "ed8a-shape-comparison"
       ],
       "relations": [
         {
@@ -9116,6 +9179,11 @@
           "catalog": "runs",
           "id": "qec-ed8a-envelope",
           "reason": "先混合各码距累计失败率，再按原式换算每轮逻辑错误率和相邻码距抑制比。"
+        },
+        {
+          "catalog": "runs",
+          "id": "qec-ed8a-shape",
+          "reason": "复用 1,600 万次样本，检验三种解码器的固定权重能否同时解释 60 个抑制比。"
         }
       ]
     },
@@ -9170,7 +9238,8 @@
         "yan-incremental-comparison",
         "alpha-readout-comparison",
         "graphqec-color-comparison",
-        "alpha-simplex-comparison"
+        "alpha-simplex-comparison",
+        "yan-cnn-comparison"
       ],
       "relations": [
         {
@@ -9372,6 +9441,11 @@
           "catalog": "runs",
           "id": "qec-alpha-simplex",
           "reason": "解除前两种状态等权的限制，用全部 1,035 个后验读数求先验可行域。"
+        },
+        {
+          "catalog": "runs",
+          "id": "qec-yan-cnn",
+          "reason": "按表 5 逐层计数，联合比较表 2 的乘加次数、容量和时钟周期，以及表 9 的参数量。"
         }
       ]
     },
@@ -9489,7 +9563,8 @@
         "cat-flags-loss-comparison",
         "sivak-nonlinear-comparison",
         "bdsw-frames-comparison",
-        "dejmps-tolerance-comparison"
+        "dejmps-tolerance-comparison",
+        "zen-surface-layouts-comparison"
       ],
       "relations": [
         {
@@ -9986,6 +10061,11 @@
           "catalog": "runs",
           "id": "qec-dejmps-tolerance",
           "reason": "固定两种共同目标保真度，在初始保真度 0.501 至 0.55 之间求两协议首次达标的轮数切换点。"
+        },
+        {
+          "catalog": "runs",
+          "id": "qec-zen-surface-layouts",
+          "reason": "用附录 M 和图 8e 的两条电路逐点计算接受率及条件错误率，按原预算抽样并与图 21 比较。"
         }
       ]
     },
@@ -10175,7 +10255,8 @@
         "qrm-inverse-comparison",
         "atomflow-grid-comparison",
         "qrm-cycles-comparison",
-        "mmh-loading-comparison"
+        "mmh-loading-comparison",
+        "atommovr-axis-comparison"
       ],
       "relations": [
         {
@@ -10492,6 +10573,11 @@
           "catalog": "runs",
           "id": "rearrangement-mmh-loading",
           "reason": "根据目标邻域的原子数，反求 20 次均值同时低于两项打印上端的概率可能达到 5% 所需的装载率。"
+        },
+        {
+          "catalog": "runs",
+          "id": "rearrangement-atommovr-axis",
+          "reason": "从 1,200 个初态还原两种配对下界，按原 100 次预算比较两种规模设置的抽样波动。"
         }
       ]
     },
@@ -10528,7 +10614,8 @@
         "detection-threshold-comparison",
         "detection-replay-comparison",
         "detection-joint-comparison",
-        "detection-mixture-comparison"
+        "detection-mixture-comparison",
+        "detection-counts-comparison"
       ],
       "relations": [
         {
@@ -10665,6 +10752,11 @@
           "catalog": "runs",
           "id": "imaging-readout-detection-mixture",
           "reason": "对每组固定分数求误报与漏报的联合凸包，检查同时满足原图的阈值分布。"
+        },
+        {
+          "catalog": "runs",
+          "id": "imaging-readout-detection-counts",
+          "reason": "在每档 16 万个位点下枚举空位与占据数，检查五种算法的 80 个折点能否由整数错分数得到。"
         }
       ]
     },
@@ -10702,7 +10794,9 @@
         "zen-concatenation-comparison",
         "lahiri-logical-comparison",
         "lahiri-standard-comparison",
-        "rlions-source-comparison"
+        "rlions-source-comparison",
+        "zen-surface-layouts-comparison",
+        "rlions-ranks-comparison"
       ],
       "relations": [
         {
@@ -10819,6 +10913,16 @@
           "catalog": "runs",
           "id": "compilation-rlions-source",
           "reason": "从源包重读 168 个端点，按作者绘图库复算 1,200 题的置信区间。"
+        },
+        {
+          "catalog": "runs",
+          "id": "qec-zen-surface-layouts",
+          "reason": "用附录 M 和图 8e 的两条电路逐点计算接受率及条件错误率，按原预算抽样并与图 21 比较。"
+        },
+        {
+          "catalog": "runs",
+          "id": "compilation-rlions-ranks",
+          "reason": "由 100 道题的经验分布计算 1,000 次重抽后五个超差端点落入原读数容差的概率。"
         }
       ]
     },
@@ -11461,7 +11565,8 @@
         "dejmps-tolerance-comparison",
         "zhang-gain-comparison",
         "takeno-threshold-comparison",
-        "w-paths-comparison"
+        "w-paths-comparison",
+        "zen-surface-layouts-comparison"
       ],
       "relations": [
         {
@@ -12528,6 +12633,11 @@
           "catalog": "runs",
           "id": "control-w-paths",
           "reason": "将单个输入到输出的振幅乘以 √0.6，在两种归一方式下比较 16 个位置的 37 个原图读数。"
+        },
+        {
+          "catalog": "runs",
+          "id": "qec-zen-surface-layouts",
+          "reason": "用附录 M 和图 8e 的两条电路逐点计算接受率及条件错误率，按原预算抽样并与图 21 比较。"
         }
       ]
     },
@@ -16805,7 +16915,10 @@
         "architecture-correction",
         "surface-code-archive"
       ],
-      "paper_id": "doi:10.1038/s41586-025-09848-5"
+      "paper_id": "doi:10.1038/s41586-025-09848-5",
+      "document_ids": [
+        "ed8a-shape-comparison"
+      ]
     },
     {
       "id": "architecture-correction",
@@ -16829,7 +16942,10 @@
       "version": "published 2025-06-24; updated 2025-06-25; record has no explicit version string",
       "license": "CC-BY-4.0",
       "read_scope": "完整 ZIP 已取得；展开125个原始文件，执行十配置全部100模型推理，以及原Notebook cells 16/19/21汇总。未重新训练，MLE使用作者缓存。 实时条件研究读取两份 memory_dataset.py、simulator.py、dense.py 及本地包装，确认末端测量输入依赖；未改作者源码。",
-      "project_id": "surface-code-15685795"
+      "project_id": "surface-code-15685795",
+      "document_ids": [
+        "ed8a-shape-comparison"
+      ]
     },
     {
       "id": "loss-detection-algorithms",
@@ -17170,7 +17286,8 @@
         "atommovr-pairs-comparison",
         "atommovr-regions-comparison",
         "atommovr-transport-comparison",
-        "atommovr-rounds-comparison"
+        "atommovr-rounds-comparison",
+        "atommovr-axis-comparison"
       ]
     },
     {
@@ -17198,7 +17315,8 @@
         "atommovr-pairs-comparison",
         "atommovr-regions-comparison",
         "atommovr-transport-comparison",
-        "atommovr-rounds-comparison"
+        "atommovr-rounds-comparison",
+        "atommovr-axis-comparison"
       ]
     },
     {
@@ -29180,7 +29298,8 @@
         "zen-grid-comparison",
         "zen-shor-comparison",
         "zen-layouts-comparison",
-        "zen-concatenation-comparison"
+        "zen-concatenation-comparison",
+        "zen-surface-layouts-comparison"
       ],
       "title": "Quantum Circuit Discovery for Fault-Tolerant Logical State Preparation with Reinforcement Learning",
       "authors": [

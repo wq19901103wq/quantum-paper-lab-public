@@ -1,0 +1,48 @@
+{
+  "experiment": {
+    "id": "qec-ed8a-shape",
+    "direction": "qec",
+    "script": "scripts/ed8a_shape.py",
+    "environment": "../control/.deps/bk98"
+  },
+  "date": "2026-12-16",
+  "status": "passed",
+  "status_scope": "execution",
+  "paper_reproduced": false,
+  "exit_code": 0,
+  "scope": "复用 1,600 万次样本，检验三种解码器的固定权重能否同时解释 60 个抑制比。",
+  "result": "按计数中心，所有固定权重中最小的最大偏差在原图误差棒半长的 17.0405 至 17.0582 倍之间。",
+  "limitations": "图上半长的统计含义未知。考虑抽样误差的保守区间仍允许全部点相容。",
+  "python": "Python 3.11.15",
+  "dependencies": "Python standard library",
+  "command": [
+    "python3",
+    "-B",
+    "scripts/ed8a_shape.py",
+    "--output",
+    "replay/ed8a-shape/metrics.json"
+  ],
+  "test_command": [
+    "python3",
+    "-B",
+    "-m",
+    "unittest",
+    "discover",
+    "-s",
+    "tests",
+    "-p",
+    "test_ed8a_shape.py"
+  ],
+  "sha256": {
+    "scripts/ed8a_shape.py": "68fe72ac9bc94793e8ed813c791a33cc4a857ab0f842ed914363e73e1e9e50da",
+    "tests/test_ed8a_shape.py": "9dcb8f2864cedf1860375557b36fb8ffad1bd623b364ead08a697ac5a2640de8",
+    "results/ed8a-shape-20261216/comparison.csv": "5ee87069ff0f4cff74635217556a993019a95b21be3810919dec3dd6097719fd",
+    "results/ed8a-shape-20261216/metrics.json": "121f54487e44b0916def13ea038a6a739fa4b009e4232984bf3b9b59294d08c9",
+    "results/ed8a-shape-20261216/protocol.md": "14503d0e8e2d0df094051c9538359ffe1c264165587b884647544c023b74b1a6",
+    "results/ed8a-correlated-20261216/counts.json": "ba9607ac659c6f1265cdf413e3ee06cd72b58952619e813ab92ccaa09c9fbfff",
+    "results/ed8a-correlated-20261216/extended.json": "237834a4ba0cf93f46d42119359534892c5f0b83d118a5974be8af95063034f8",
+    "results/ed8a-correlated-20261216/reference.csv": "ccee6860e4376c1db53f363de6dbb1371a2a3c07b97cce338fc7d29dcdbe02c2",
+    "results/ed8a-correlated-20261216/comparison.csv": "8bd669958fd1f0985b1b0852bfe11483b4558c768d25a8e76f6baf6f3dc05600",
+    "results/ed8a-rounds-20261215/metrics.json": "ea1a5d12b32b72992ff6327c1a909135be6076efba1d4abea721a91b98bca67a"
+  }
+}

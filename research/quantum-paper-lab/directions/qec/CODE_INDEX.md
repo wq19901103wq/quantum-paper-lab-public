@@ -4398,6 +4398,62 @@ Verify every circuit against records.jsonl, then sample and decode it.
 
 
 
+## [ed8a_shape.py](scripts/ed8a_shape.py)
+
+Offline whole-curve fixed P mixture; standard library only.
+
+### `lepr(p, n)`
+
+
+
+### `kl(q, p)`
+
+
+
+### `interval(k, n, cells=240, alpha=0.05)`
+
+Chernoff inversion + union bound: joint coverage >=1-alpha.
+
+### `interval.root(a, b, lower)`
+
+
+
+### `load()`
+
+
+
+### `mix(w, a, i=0)`
+
+
+
+### `ratio(w, p)`
+
+
+
+### `score(w, points)`
+
+
+
+### `lower(vertices, points, uncertain=False)`
+
+
+
+### `solve(points, limit=5000, tolerance=0.02)`
+
+
+
+### `outer_witness(w, values, points, k=1)`
+
+Construct shared rate at every distance, avoiding independent ratios.
+
+### `analyze()`
+
+
+
+### `main()`
+
+
+
 ## [ed8a_vector.py](scripts/ed8a_vector.py)
 
 Read ED8a markers and vertical intervals from the publisher PDF (page 28).
@@ -6483,6 +6539,22 @@ Compare the archived BB72 version and surface-code seed studies to their sources
 
 
 
+## [plot_zen_surface_layouts.py](scripts/plot_zen_surface_layouts.py)
+
+Plot paper markers and simulations without filling unreadable points.
+
+### `plot(folder)`
+
+
+
+### `plot.rate(name)`
+
+
+
+### `plot.rate.poly(key)`
+
+
+
 ## [prepare_neutral_atom_archive.py](scripts/prepare_neutral_atom_archive.py)
 
 展开固定 Zenodo 作者归档并记录源码、数据和权重的 SHA-256。
@@ -6531,6 +6603,18 @@ Read S8a and S8b from the PNG in https://arxiv.org/src/2511.08493v4.
 
 
 ### `extract(src, output)`
+
+
+
+## [read_zen_surface_layouts.py](scripts/read_zen_surface_layouts.py)
+
+Read only the cyan circles and magenta triangles in Zen et al. Fig. 21.
+
+### `center(image, x, x0, acceptance, circle)`
+
+Match a marker on its visible area only. Pixel indices denote centers.
+
+### `read(paths)`
 
 
 
@@ -8754,6 +8838,38 @@ Requires the author's dependencies plus stim==1.16.0 and ldpc==2.4.1.
 
 
 
+## [yan_cnn.py](scripts/yan_cnn.py)
+
+Offline dimension/resource audit; no weights, training or author masks.
+
+### `ceildiv(a, b)`
+
+
+
+### `model(d, divisor=4)`
+
+
+
+### `clocks(counts, layers)`
+
+
+
+### `audit(d, divisor)`
+
+
+
+### `audit.mac(counts)`
+
+
+
+### `generate()`
+
+
+
+### `main()`
+
+
+
 ## [yan_decoder_tables.py](scripts/yan_decoder_tables.py)
 
 Reproduce the FP32 parameter counts (Table 9) and uniform MWPM column (Table 19).
@@ -9663,6 +9779,54 @@ Map every Z-basis data readout to failure after minimum-weight X recovery.
 ### `diagnose(metrics)`
 
 Condition on the published acceptance rule. Bound what each decoder can change.
+
+## [zen_surface_layouts.py](scripts/zen_surface_layouts.py)
+
+Surface-17 logical zero on the two layouts in Zen et al. Fig. 21.
+
+### `load(name)`
+
+
+
+### `all_to_all(ref)`
+
+Check the published temporal order on each wire, allowing disjoint swaps.
+
+### `all_to_all.order(p)`
+
+
+
+### `archived_grid()`
+
+
+
+### `scores(a, q, mc)`
+
+
+
+### `sensitivity(visible, label)`
+
+Inclusive lower/upper counts if each y-center can move by one pixel.
+
+### `compare_layouts(grid, full, numerator, denominator)`
+
+Sign of grid - full on 0 < p < 1/3, by exact integer coefficients.
+
+### `compare_layouts.product(a, b)`
+
+
+
+### `compare_layouts.value(i)`
+
+
+
+### `run()`
+
+
+
+### `main(out)`
+
+
 
 ## [zen_syndromes.py](scripts/zen_syndromes.py)
 

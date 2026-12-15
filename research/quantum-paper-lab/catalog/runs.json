@@ -4564,6 +4564,66 @@
       "metrics_path": "directions/control/results/w-paths-20261216/metrics.json",
       "run_path": "directions/control/results/w-paths-20261216/run.json",
       "paper_reproduced": false
+    },
+    {
+      "id": "qec-zen-surface-layouts",
+      "direction": "qec",
+      "title": "Zen 图 21 的九比特逻辑零态",
+      "summary": "全连接电路新增两亿次抽样，40 点全部吻合。网格按图 8e 通过 24/28，作者另两份电路各通过 28/28。按图 8e，门错误率超过约 28.49% 时网格条件错误率才高于全连接。",
+      "limitations": "另有 12 个网格标记难以辨认，四个超差点对一像素偏移敏感。原作图门序未确认。",
+      "metrics_path": "directions/qec/results/zen-surface-layouts-20261216/metrics.json",
+      "run_path": "directions/qec/results/zen-surface-layouts-20261216/run.json",
+      "paper_reproduced": false
+    },
+    {
+      "id": "rearrangement-atommovr-axis",
+      "direction": "rearrangement",
+      "title": "AtomMovr 图 3 的目标规模",
+      "summary": "按公开 Notebook 的规模计算，原图 12 个读数均在同时 95% 区间内。按横轴目标数计算，12 个均在区间外。",
+      "limitations": "仍缺作图批次的初态和逐次下界，无法确定作者实际用的目标数。",
+      "metrics_path": "directions/rearrangement/results/atommovr-axis-20261216/metrics.json",
+      "run_path": "directions/rearrangement/results/atommovr-axis-20261216/run.json",
+      "paper_reproduced": false
+    },
+    {
+      "id": "compilation-rlions-ranks",
+      "direction": "compilation",
+      "title": "RLIonS 图 4、5 的区间端点",
+      "summary": "图 4 的 X 型六比特下界有 13.50% 的概率落入原容差。启发式十八比特下界落在容差外的概率为 0.79%。",
+      "limitations": "原随机种子和策略权重仍未知，没有重训或重新搜索。",
+      "metrics_path": "directions/compilation/results/rlions-ranks-20261216/metrics.json",
+      "run_path": "directions/compilation/results/rlions-ranks-20261216/run.json",
+      "paper_reproduced": false
+    },
+    {
+      "id": "qec-ed8a-shape",
+      "direction": "qec",
+      "title": "Bluvstein 扩展数据图 8a 的整条曲线",
+      "summary": "按计数中心，所有固定权重中最小的最大偏差在原图误差棒半长的 17.0405 至 17.0582 倍之间。",
+      "limitations": "图上半长的统计含义未知。考虑抽样误差的保守区间仍允许全部点相容。",
+      "metrics_path": "directions/qec/results/ed8a-shape-20261216/metrics.json",
+      "run_path": "directions/qec/results/ed8a-shape-20261216/run.json",
+      "paper_reproduced": false
+    },
+    {
+      "id": "qec-yan-cnn",
+      "direction": "qec",
+      "title": "Yan 表 2 的三维卷积解码器",
+      "summary": "按公开网络的层宽，四行乘加次数与周期均有可行分配。计入容量后只有码距 3 仍可能吻合。",
+      "limitations": "首个全连接层加倍能解释表 9，但与公开代码不同。还缺剪枝掩码和原训练结果。",
+      "metrics_path": "directions/qec/results/yan-cnn-20261216/metrics.json",
+      "run_path": "directions/qec/results/yan-cnn-20261216/run.json",
+      "paper_reproduced": false
+    },
+    {
+      "id": "imaging-readout-detection-counts",
+      "direction": "imaging-readout",
+      "title": "Winklmann 图 11 的误报和漏报",
+      "summary": "空位和占据各 8 万时，80 个读数都可表示。按本地分母只能表示 69 个，余下 11 个集中在 35 和 40 ms。",
+      "limitations": "这是分母的必要条件，作者真实占据数未知。算法仿真仍未达标。",
+      "metrics_path": "directions/imaging-readout/results/detection-counts-20261216/metrics.json",
+      "run_path": "directions/imaging-readout/results/detection-counts-20261216/run.json",
+      "paper_reproduced": false
     }
   ]
 }

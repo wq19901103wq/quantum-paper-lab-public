@@ -6,11 +6,12 @@
 
 ## 2026 年 12 月 16 日的收录范围
 
-[五个方向的 64 篇实现登记](research/quantum-paper-lab/PAPERS.md)对应 [440 份指标](research/quantum-paper-lab/catalog/runs.json)。其中 410 项另有运行说明。完成整篇仿真的有 [Bennett 等的纠缠纯化](research/quantum-paper-lab/directions/qec/BBPSSW_DOMAIN_COMPARISON.md)、[Braunstein 等的连续变量传态与贝尔不等式](research/quantum-paper-lab/directions/control/DOMAINS_COMPARISON.md)，以及两篇魔态蒸馏论文 [Bravyi–Kitaev](research/quantum-paper-lab/directions/qec/BRAVYI_KITAEV_COMPARISON.md) 和 [Bravyi–Haah](research/quantum-paper-lab/directions/qec/BRAVYI_HAAH_COMPARISON.md)。其他论文的达标范围见各篇报告，部分图表、基线和作者实验数据的离线分析分别记录。
+[五个方向的 64 篇实现登记](research/quantum-paper-lab/PAPERS.md)对应 [446 份指标](research/quantum-paper-lab/catalog/runs.json)。其中 416 项另有运行说明。完成整篇仿真的有 [Bennett 等的纠缠纯化](research/quantum-paper-lab/directions/qec/BBPSSW_DOMAIN_COMPARISON.md)、[Braunstein 等的连续变量传态与贝尔不等式](research/quantum-paper-lab/directions/control/DOMAINS_COMPARISON.md)，以及两篇魔态蒸馏论文 [Bravyi–Kitaev](research/quantum-paper-lab/directions/qec/BRAVYI_KITAEV_COMPARISON.md) 和 [Bravyi–Haah](research/quantum-paper-lab/directions/qec/BRAVYI_HAAH_COMPARISON.md)。其他论文的达标范围见各篇报告，部分图表、基线和作者实验数据的离线分析分别记录。
 
-- [346 个实验入口](research/quantum-paper-lab/catalog/experiments.json)中有 344 个入口的脚本随库提供。两个 Auctopus 入口从指定上游版本运行。各方向的依赖、许可和来源见相应目录的 README 和 THIRD_PARTY。
+- [352 个实验入口](research/quantum-paper-lab/catalog/experiments.json)中有 350 个入口的脚本随库提供。两个 Auctopus 入口从指定上游版本运行。各方向的依赖、许可和来源见相应目录的 README 和 THIRD_PARTY。
 - [全尺寸重算](research/quantum-paper-lab/directions/imaging-readout/DETECTION_REPLAY_COMPARISON.md)附 1,440 帧种子和哈希、逐曝光统计、六种参数的逐帧错分数。离线复核用 NumPy 和 SciPy。重新生成图像需要固定版本的上游模拟器、相机配置、FFTW3 和 scikit-image，平台变化可能导致哈希不同。
 - [宽带传态](research/quantum-paper-lab/directions/control/BROADBAND_CAVITY_COMPARISON.md)、[猫码](research/quantum-paper-lab/directions/qec/CAT_NETWORK_COMPARISON.md)和 [BDSW 三方共享](research/quantum-paper-lab/directions/qec/BDSW_SHARING_COMPARISON.md)可用 Python 3.11 标准库复跑。随库提供原图坐标、已有概率算法和双向提纯产率，分别用于曲线比较、独立核算和式（48）下界对照。
+- [Zen 图 21](research/quantum-paper-lab/directions/qec/ZEN_SURFACE_LAYOUTS_COMPARISON.md)附门序、读图坐标和逐点计数。仿真使用 Stim 1.16.0 及 NumPy 1.26.4，绘图另需 Matplotlib。从论文源图重新读取坐标时还需 Poppler 和 Pillow。
 - [AtomFlow 图 7](research/quantum-paper-lab/directions/rearrangement/ATOMFLOW_GRID_COMPARISON.md)附二值输入、指令、终态和 C++ 调用程序。回放用 Python 3.11 标准库。重新生成指令需另取指定的作者源码、Xilinx 类型库和论文源图。
 - [Peters 能量比较](research/quantum-paper-lab/directions/control/PETERS_ENERGY_COMPARISON.md)附本地重训的策略权重、作者 [MIT 许可](research/quantum-paper-lab/directions/control/references/peters/LICENSE.txt)下的仿真统计输入和分析结果。离线复算不需要作者工程。重放 30,000 个测试回合时按报告使用固定版本。
 - [干涉仪图 4](research/quantum-paper-lab/directions/control/QND_LAYER_COMPARISON.md)附逐点对照、原式与图层变换的差值。[离子搬运的置信区间](research/quantum-paper-lab/directions/compilation/RLIONS_SOURCE_COMPARISON.md)附源图读数和重抽程序。两项均可离线复算，重新取图或调用原绘图库时所需的版本见各自报告。

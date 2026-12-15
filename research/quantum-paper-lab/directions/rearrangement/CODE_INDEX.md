@@ -110,6 +110,69 @@ Each leg is axial. Parallel traps finish when the last one arrives.
 
 
 
+## [atommovr_axis.py](scripts/atommovr_axis.py)
+
+Offline 100-shot compatibility check for AtomMovr Fig. 3 lower-bound sizes.
+
+Uses only the Python 3 standard library.  The primary input is the archived
+paired shots (Euclidean and grid bottleneck distances from each initial state).
+
+### `sha256_file(path)`
+
+
+
+### `mean_and_sd(values, ddof=1)`
+
+
+
+### `read_paper(path)`
+
+
+
+### `read_metrics_rows(path)`
+
+
+
+### `read_paired_zip(path)`
+
+
+
+### `load_inputs(base=BASE, zip_path=None, metrics_path=None, author_path=None)`
+
+
+
+### `check_original_means(paired, metrics_rows)`
+
+
+
+### `quantile(sorted_values, probability)`
+
+
+
+### `bootstrap_critical(paired, two_batch_se, resamples, seed)`
+
+Two independent 100-shot resamples per stratum, preserving distance pairs.
+
+### `analyze_mapping(mapping, label, paired, metrics_rows, paper, resamples, seed)`
+
+
+
+### `analyze(paper, metrics_rows, paired, resamples=RESAMPLES, seed=SEED)`
+
+
+
+### `compact_for_json(metrics, source)`
+
+Keep detailed per-cell values in CSV; JSON keeps concise evidence.
+
+### `format_csv_rows(rows)`
+
+
+
+### `main()`
+
+
+
 ## [atommovr_pairs.py](scripts/atommovr_pairs.py)
 
 Offline Fig.5c analysis; Python standard library, no pickle or simulation.

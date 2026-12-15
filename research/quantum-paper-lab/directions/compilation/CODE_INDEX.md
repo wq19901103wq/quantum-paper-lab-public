@@ -476,6 +476,46 @@ Optional graphic for the published QV means and the simulated sequences.
 
 
 
+## [rlions_ranks.py](scripts/rlions_ranks.py)
+
+Standard-library finite-bootstrap rank diagnostics; no seed search.
+
+### `convolution(values)`
+
+Exact integer coefficients via carry-free Kronecker substitution.
+
+### `binomial_tail(n, p, k)`
+
+
+
+### `log_power_difference(hi, lo, exponent)`
+
+
+
+### `rank_cdf(cdf, threshold, k, weight, draws=1000)`
+
+CDF of (1-w)Y_(k)+wY_(k+1), ranks are one-based.
+
+Start with Y_(k+1)<=t. Crossing pairs a<=t<b require exactly k
+draws <=a, at least one equal a, and the next draw <=bmax.
+Multinomial sums telescope over b; ties are already in the first term.
+
+### `rank_cdf.f(i)`
+
+
+
+### `distribution(values, denominator)`
+
+
+
+### `analyze()`
+
+
+
+### `main()`
+
+
+
 ## [rlions_short.py](scripts/rlions_short.py)
 
 RLIonS Table II shortest budget (0.1 s) reorder distribution.

@@ -1,0 +1,44 @@
+{
+  "experiment": {
+    "id": "qec-yan-cnn",
+    "direction": "qec",
+    "script": "scripts/yan_cnn.py",
+    "environment": "../control/.deps/bk98"
+  },
+  "date": "2026-12-16",
+  "status": "passed",
+  "status_scope": "execution",
+  "paper_reproduced": false,
+  "exit_code": 0,
+  "scope": "按表 5 逐层计数，联合比较表 2 的乘加次数、容量和时钟周期，以及表 9 的参数量。",
+  "result": "按公开网络的层宽，四行乘加次数与周期均有可行分配。计入容量后只有码距 3 仍可能吻合。",
+  "limitations": "首个全连接层加倍能解释表 9，但与公开代码不同。还缺剪枝掩码和原训练结果。",
+  "python": "Python 3.11.15",
+  "dependencies": "Python standard library",
+  "command": [
+    "python3",
+    "-B",
+    "scripts/yan_cnn.py",
+    "--output",
+    "replay/yan-cnn/metrics.json"
+  ],
+  "test_command": [
+    "python3",
+    "-B",
+    "-m",
+    "unittest",
+    "discover",
+    "-s",
+    "tests",
+    "-p",
+    "test_yan_cnn.py"
+  ],
+  "sha256": {
+    "scripts/yan_cnn.py": "f84935519cec26b6d0fc191eb1f51561fe65647096bc85c9194ff9b0659d0c71",
+    "tests/test_yan_cnn.py": "e7bfa39a699aba6234d4141abca3f06229469de73cf45bdcc110c7075d30e834",
+    "results/yan-cnn-20261216/comparison.csv": "1c335ffcde297885845380943969d58000463c1a0891922090f1591932504be9",
+    "results/yan-cnn-20261216/metrics.json": "be750b4a6848ec143a387bb969da81b6adf80a51a5abccde00ad5b6c284647c8",
+    "results/yan-cnn-20261216/protocol.md": "55728a63a93400c011cdfdbf08a83b8b519038e79cec6c1581335ee751505786",
+    "results/yan-tables-20261211/table9.json": "0a97bea96ccbe47707c71ef15a53b0080e0fc455e6f8775235249fdfcf4aa4d5"
+  }
+}

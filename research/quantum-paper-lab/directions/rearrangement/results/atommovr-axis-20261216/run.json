@@ -1,0 +1,46 @@
+{
+  "experiment": {
+    "id": "rearrangement-atommovr-axis",
+    "direction": "rearrangement",
+    "script": "scripts/atommovr_axis.py",
+    "environment": ".venv-rl"
+  },
+  "date": "2026-12-16",
+  "status": "passed",
+  "status_scope": "execution",
+  "paper_reproduced": false,
+  "exit_code": 0,
+  "scope": "从 1,200 个初态还原两种配对下界，按原 100 次预算比较两种规模设置的抽样波动。",
+  "result": "按公开 Notebook 的规模计算，原图 12 个读数均在同时 95% 区间内。按横轴目标数计算，12 个均在区间外。",
+  "limitations": "仍缺作图批次的初态和逐次下界，无法确定作者实际用的目标数。",
+  "python": "Python 3.11.15",
+  "dependencies": "Python standard library",
+  "command": [
+    "python3",
+    "-B",
+    "scripts/atommovr_axis.py",
+    "--output",
+    "replay/atommovr-axis/metrics.json"
+  ],
+  "test_command": [
+    "python3",
+    "-B",
+    "-m",
+    "unittest",
+    "discover",
+    "-s",
+    "tests",
+    "-p",
+    "test_atommovr_axis.py"
+  ],
+  "sha256": {
+    "scripts/atommovr_axis.py": "8411672ad6f12e2f7f48d941f5af0eb1dab61f87742f925c16d25799ab5d5acc",
+    "tests/test_atommovr_axis.py": "b288bd04ca0c7619ddb55908673dfac4835ac2dc3f05fbc2f181f5ec14974ee0",
+    "results/atommovr-axis-20261216/comparison.csv": "04aad00fc5194e4fa369b82db41a06f91b04c245d37800c13474939a4b0262ea",
+    "results/atommovr-axis-20261216/metrics.json": "e29221d8095efa5ac17b7ab9f299033e8cd460267e69685176c5e40083d5f2d7",
+    "results/atommovr-axis-20261216/protocol.md": "6e9093a72a23befa8092e7f86c5cce7bc37f8a9eb63576d1e7913fa5f4feeb17",
+    "results/atommovr-fig3-20261210/shots.zip": "efb79639ef319297d2c4c7219d4f374819e9836f01b37f6976a827bcf8b85a40",
+    "results/atommovr-fig3-20261210/metrics.json": "b4e53d9a8b9ced638224ca56adcda0c3ff6ededa6b9c4abf470f1f375de707c8",
+    "results/atommovr-fig3-author-20261210/metrics.json": "311535aaa5e0b92f4b23d55959871218b0a74d40fb218cd2eccb89f880c6cc1d"
+  }
+}

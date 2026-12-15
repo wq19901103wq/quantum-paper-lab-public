@@ -41,6 +41,15 @@
 - [猫码注 36](../directions/qec/CAT_FLAGS_LOSS_COMPARISON.md)先对同组概率求和再算条件熵，不能直接平均熵。[光子门图 2](../directions/control/CPF_DELAY_COMPARISON.md)只在损失允许的共同衰减区间比较，加入旁路延迟仍然超差。[Fujii 图 14](../directions/control/FUJII_JOINT_COMPARISON.md)即使同时允许两处配置变化，仍有 22 个点无法覆盖。
 - [GHZ 中途重试](../directions/control/GHZ_RETRY_COMPARISON.md)只给控制器历史读数，按全部轨迹报告。均值从旧反馈的 56.11% 降至 54.26%，没有保留表现好的子集。[单原子激光](../directions/control/BOOZER_DARK_COMPARISON.md)的源文件也重复了式（15）的坐标标签，式（16）连接两组基态。按正文同 F 跃迁另算，并用自旋二阶矩核对角度依赖。原文作图时的实现仍未知。
 
+## 同一组参数能否解释整张图表
+
+- [Zen 图 21](../directions/qec/ZEN_SURFACE_LAYOUTS_COMPARISON.md)按附录 M 的小标题和各量子线门序确认全连接电路，40 点全部吻合。图 8e 的网格在图 21b 有 4 点超差，移动一个像素就可能改变判断。保留中心读数和遮挡位置，另列图 9 选出的两条电路各自的 28 个可辨点。按出错门数累计整数路径后可判定，图 8e 的网格与全连接的条件错误率只在 p 约为 0.28494 处相交。
+- [AtomMovr 图 3](../directions/rearrangement/ATOMMOVR_AXIS_COMPARISON.md)的下界代码将储备边长用作目标边长。在横轴 441 处，实际比较了 900 和 441 个目标。12 个读数只有前一套全部落在同时区间内。初版检查缺少逐次数据时仍可用汇总量继续，无法检验配对，已改成检查归档和逐次记录，损坏时停止。
+- [RLIonS 图 4、5](../directions/compilation/RLIONS_RANKS_COMPARISON.md)固定已有的 100 道题。用无限重抽分位点代替有限重抽端点会漏掉波动。六比特 X 型下界的前者超差，按作者流程重抽 1,000 次仍有 13.50% 的概率吻合。五项都因先前超差才入选，不将各项概率相乘。
+- [Bluvstein 扩展数据图 8a](../directions/qec/ED8A_SHAPE_COMPARISON.md)按三个解码器的累计失败概率混合，固定一组权重比较全部 60 个抑制比。计数中心至少有一项差 17.04 个误差棒半长。图形半长不能当标准误，保守的同时区间仍无法排除共同解。
+- [Yan 表 2、5、9](../directions/qec/YAN_CNN_COMPARISON.md)先按公开模型计算每层权重，再让同一组保留数同时满足乘加次数、容量和周期。四行均有办法对齐乘加次数和周期，加入容量只剩码距 3 有解。改层宽并用名义剪枝率估算容量可以对齐显示值，但混合了单位，还把受保护的输出层也按比例削减了。
+- [Winklmann 图 11](../directions/imaging-readout/DETECTION_COUNTS_COMPARISON.md)先由原文的帧数和每帧位点数确定分母总和，再按对数轴半线宽求可行整数。按原有仿真的空位和占据数，35 和 40 ms 的 11 个点即使更换阈值也不可达。若八档共用空位数，共同区间为 79,169 至 81,169。取得作图帧后应先核实分母，再重算误报与漏报。
+
 ## 哪些差异有了解释
 
 - [AtomFlow 图 7](../directions/rearrangement/ATOMFLOW_GRID_COMPARISON.md)从论文原图恢复了 24×24 输入，避开了另一个测试用例。排序器两版的 38 条指令和终态一致。中心 320 格零差，外围仍错 27 格，换用这两版代码不能解决。先前的 16×16 时序仍单列。

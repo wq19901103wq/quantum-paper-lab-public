@@ -1,0 +1,50 @@
+{
+  "experiment": {
+    "id": "imaging-readout-detection-counts",
+    "direction": "imaging-readout",
+    "script": "scripts/detection_counts.py",
+    "environment": "../control/.deps/bk98"
+  },
+  "date": "2026-12-16",
+  "status": "passed",
+  "status_scope": "execution",
+  "paper_reproduced": false,
+  "exit_code": 0,
+  "scope": "在每档 16 万个位点下枚举空位与占据数，检查五种算法的 80 个折点能否由整数错分数得到。",
+  "result": "空位和占据各 8 万时，80 个读数都可表示。按本地分母只能表示 69 个，余下 11 个集中在 35 和 40 ms。",
+  "limitations": "这是分母的必要条件，作者真实占据数未知。算法仿真仍未达标。",
+  "python": "Python 3.11.15",
+  "dependencies": "Python standard library",
+  "command": [
+    "python3",
+    "-B",
+    "scripts/detection_counts.py",
+    "--output",
+    "replay/detection-counts/metrics.json"
+  ],
+  "test_command": [
+    "python3",
+    "-B",
+    "-m",
+    "unittest",
+    "discover",
+    "-s",
+    "tests",
+    "-p",
+    "test_detection_counts.py"
+  ],
+  "sha256": {
+    "scripts/detection_counts.py": "a858e673c8b612684b5f4dcd311484bbb9bcf7d5dfe94c06c783f607815a4497",
+    "tests/test_detection_counts.py": "53a0842643c87b4acb2c151c7074d47f9e9f5e02d41d71769b9e66e8ac283a20",
+    "results/detection-counts-20261216/comparison.csv": "09b371e7789dd6cc92b425a7a9021e0b5c7d396abd978cca2b0929434195eca8",
+    "results/detection-counts-20261216/metrics.json": "eef917991ae4e5b08c5782dff81f0ef3950841bb500b474a09cfde35e492644d",
+    "results/detection-counts-20261216/protocol.md": "d0e19716109c8fe24349cfa1774ad1fbbe338fa7fa17d6dd7d93349ef19e1b71",
+    "results/detection-fig11-20261215/reference.csv": "4a7012e1d9caf5419cc60e8efc44a5a9235c58588f44f138c22c263320fb551c",
+    "results/author-detection-full-20261102/metrics.json": "6d585a4eef36f363d91f7e95c6d04b5700cead8e26244af0d3804631b48a141a",
+    "results/author-phase-detection-full-20261102/metrics.json": "bd12da1ebb1e0ae4345368e3295e4dce2c2f2504609f915d5bd4c7801b7d7cea"
+  },
+  "result_kind": "diagnostic",
+  "sites_per_exposure": 160000,
+  "exposure_count": 8,
+  "half_width_pt": 0.19925
+}

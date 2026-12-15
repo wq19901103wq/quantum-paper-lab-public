@@ -1,0 +1,1510 @@
+{
+  "scope": "dimension audit only; no original mask or accuracy claim",
+  "source_commit": "aeca633b4c30022193dfe1b18a41e860d3496b87",
+  "rows": [
+    {
+      "d": 3,
+      "divisor": 4,
+      "parameters": 129161,
+      "layers": [
+        {
+          "name": "conv0",
+          "weights": 864,
+          "uses": 64,
+          "bn": 32
+        },
+        {
+          "name": "conv1",
+          "weights": 6912,
+          "uses": 64,
+          "bn": 32
+        },
+        {
+          "name": "conv2",
+          "weights": 6912,
+          "uses": 64,
+          "bn": 32
+        },
+        {
+          "name": "conv3",
+          "weights": 13824,
+          "uses": 64,
+          "bn": 64
+        },
+        {
+          "name": "conv4",
+          "weights": 27648,
+          "uses": 64,
+          "bn": 64
+        },
+        {
+          "name": "conv5",
+          "weights": 512,
+          "uses": 64,
+          "bn": 64
+        },
+        {
+          "name": "conv6",
+          "weights": 27648,
+          "uses": 64,
+          "bn": 64
+        },
+        {
+          "name": "conv7",
+          "weights": 27648,
+          "uses": 64,
+          "bn": 64
+        },
+        {
+          "name": "conv8",
+          "weights": 128,
+          "uses": 64,
+          "bn": 8
+        },
+        {
+          "name": "fc1",
+          "weights": 16384,
+          "uses": 1,
+          "bn": 128
+        },
+        {
+          "name": "fc2",
+          "weights": 64,
+          "uses": 1,
+          "bn": 0
+        }
+      ],
+      "extra_parameters": 617,
+      "retained_prunable": 12848,
+      "protected": 64,
+      "paper_macs": 721000,
+      "reference_macs": 719079,
+      "reference_delta": -1921,
+      "reference_retained": [
+        86,
+        691,
+        691,
+        1382,
+        2765,
+        51,
+        2765,
+        2765,
+        13,
+        1639,
+        64
+      ],
+      "reference_cycles": [
+        19.8,
+        12.100000000000001
+      ],
+      "possible_macs": [
+        12912,
+        822336
+      ],
+      "matching_conv_retained": [
+        11232,
+        11247
+      ],
+      "cycle_bounds": [
+        [
+          9.9,
+          20.900000000000002
+        ],
+        [
+          4.4,
+          15.400000000000002
+        ]
+      ],
+      "paper_cycles": [
+        20,
+        13
+      ],
+      "storage": {
+        "decimal_weights_only": {
+          "bytes": 6456.0,
+          "paper_bytes": 7000,
+          "delta": -544.0,
+          "within": false
+        },
+        "decimal_all_INT4": {
+          "bytes": 6764.5,
+          "paper_bytes": 7000,
+          "delta": -235.5,
+          "within": true
+        },
+        "decimal_BN_bias_FP32": {
+          "bytes": 8924.0,
+          "paper_bytes": 7000,
+          "delta": 1924.0,
+          "within": false
+        },
+        "binary_weights_only": {
+          "bytes": 6456.0,
+          "paper_bytes": 7168.0,
+          "delta": -712.0,
+          "within": false
+        },
+        "binary_all_INT4": {
+          "bytes": 6764.5,
+          "paper_bytes": 7168.0,
+          "delta": -403.5,
+          "within": true
+        },
+        "binary_BN_bias_FP32": {
+          "bytes": 8924.0,
+          "paper_bytes": 7168.0,
+          "delta": 1756.0,
+          "within": false
+        }
+      },
+      "nominal_diagnostic": {
+        "bytes": 6427.2,
+        "unit": "KiB",
+        "reported": 7.0,
+        "estimate": 6.2765625,
+        "delta": -0.7234375000000002,
+        "within": false
+      },
+      "witness": {
+        "retained": [
+          61,
+          1782,
+          4308,
+          6,
+          1978,
+          17,
+          53,
+          3025,
+          2,
+          1616,
+          64
+        ],
+        "macs": 720528,
+        "cycles": [
+          19.8,
+          13.200000000000001
+        ]
+      },
+      "status": "feasible_witness",
+      "paper_parameters": 145801,
+      "parameter_delta": -16640,
+      "archived_parameter_delta": 0
+    },
+    {
+      "d": 5,
+      "divisor": 4,
+      "parameters": 300009,
+      "layers": [
+        {
+          "name": "conv0",
+          "weights": 864,
+          "uses": 216,
+          "bn": 32
+        },
+        {
+          "name": "conv1",
+          "weights": 6912,
+          "uses": 216,
+          "bn": 32
+        },
+        {
+          "name": "conv2",
+          "weights": 6912,
+          "uses": 216,
+          "bn": 32
+        },
+        {
+          "name": "conv3",
+          "weights": 13824,
+          "uses": 216,
+          "bn": 64
+        },
+        {
+          "name": "conv4",
+          "weights": 27648,
+          "uses": 216,
+          "bn": 64
+        },
+        {
+          "name": "conv5",
+          "weights": 512,
+          "uses": 216,
+          "bn": 64
+        },
+        {
+          "name": "conv6",
+          "weights": 27648,
+          "uses": 216,
+          "bn": 64
+        },
+        {
+          "name": "conv7",
+          "weights": 27648,
+          "uses": 216,
+          "bn": 64
+        },
+        {
+          "name": "conv8",
+          "weights": 128,
+          "uses": 216,
+          "bn": 8
+        },
+        {
+          "name": "fc1",
+          "weights": 186624,
+          "uses": 1,
+          "bn": 432
+        },
+        {
+          "name": "fc2",
+          "weights": 216,
+          "uses": 1,
+          "bn": 0
+        }
+      ],
+      "extra_parameters": 1073,
+      "retained_prunable": 59744,
+      "protected": 216,
+      "paper_macs": 4900000,
+      "reference_macs": 4880260,
+      "reference_delta": -19740,
+      "reference_retained": [
+        173,
+        1382,
+        1382,
+        2765,
+        5530,
+        102,
+        5530,
+        5530,
+        26,
+        37324,
+        216
+      ],
+      "reference_cycles": [
+        72.60000000000001,
+        33.0
+      ],
+      "possible_macs": [
+        59960,
+        12904920
+      ],
+      "matching_conv_retained": [
+        22280,
+        22744
+      ],
+      "cycle_bounds": [
+        [
+          63.800000000000004,
+          75.9
+        ],
+        [
+          25.3,
+          37.400000000000006
+        ]
+      ],
+      "paper_cycles": [
+        73,
+        33
+      ],
+      "storage": {
+        "decimal_weights_only": {
+          "bytes": 29980.0,
+          "paper_bytes": 47000,
+          "delta": -17020.0,
+          "within": false
+        },
+        "decimal_all_INT4": {
+          "bytes": 30516.5,
+          "paper_bytes": 47000,
+          "delta": -16483.5,
+          "within": false
+        },
+        "decimal_BN_bias_FP32": {
+          "bytes": 34272.0,
+          "paper_bytes": 47000,
+          "delta": -12728.0,
+          "within": false
+        },
+        "binary_weights_only": {
+          "bytes": 29980.0,
+          "paper_bytes": 48128.0,
+          "delta": -18148.0,
+          "within": false
+        },
+        "binary_all_INT4": {
+          "bytes": 30516.5,
+          "paper_bytes": 48128.0,
+          "delta": -17611.5,
+          "within": false
+        },
+        "binary_BN_bias_FP32": {
+          "bytes": 34272.0,
+          "paper_bytes": 48128.0,
+          "delta": -13856.0,
+          "within": false
+        }
+      },
+      "nominal_diagnostic": {
+        "bytes": 29893.6,
+        "unit": "KiB",
+        "reported": 47.0,
+        "estimate": 29.19296875,
+        "delta": -17.80703125,
+        "within": false
+      },
+      "witness": {
+        "retained": [
+          188,
+          4845,
+          1173,
+          1655,
+          407,
+          463,
+          3972,
+          9451,
+          126,
+          37464,
+          216
+        ],
+        "macs": 4850160,
+        "cycles": [
+          72.60000000000001,
+          33.0
+        ]
+      },
+      "status": "excluded_storage",
+      "paper_parameters": 487497,
+      "parameter_delta": -187488,
+      "archived_parameter_delta": 0
+    },
+    {
+      "d": 7,
+      "divisor": 4,
+      "parameters": 4645905,
+      "layers": [
+        {
+          "name": "conv0",
+          "weights": 1728,
+          "uses": 512,
+          "bn": 64
+        },
+        {
+          "name": "conv1",
+          "weights": 27648,
+          "uses": 512,
+          "bn": 64
+        },
+        {
+          "name": "conv2",
+          "weights": 27648,
+          "uses": 512,
+          "bn": 64
+        },
+        {
+          "name": "conv3",
+          "weights": 55296,
+          "uses": 512,
+          "bn": 128
+        },
+        {
+          "name": "conv4",
+          "weights": 110592,
+          "uses": 512,
+          "bn": 128
+        },
+        {
+          "name": "conv5",
+          "weights": 2048,
+          "uses": 512,
+          "bn": 128
+        },
+        {
+          "name": "conv6",
+          "weights": 110592,
+          "uses": 512,
+          "bn": 128
+        },
+        {
+          "name": "conv7",
+          "weights": 110592,
+          "uses": 512,
+          "bn": 128
+        },
+        {
+          "name": "conv8",
+          "weights": 512,
+          "uses": 512,
+          "bn": 16
+        },
+        {
+          "name": "fc1",
+          "weights": 4194304,
+          "uses": 1,
+          "bn": 2048
+        },
+        {
+          "name": "fc2",
+          "weights": 1024,
+          "uses": 1,
+          "bn": 0
+        }
+      ],
+      "extra_parameters": 3921,
+      "retained_prunable": 464096,
+      "protected": 1024,
+      "paper_macs": 23700000,
+      "reference_macs": 23289446,
+      "reference_delta": -410554,
+      "reference_retained": [
+        173,
+        2765,
+        2765,
+        5530,
+        11059,
+        205,
+        11059,
+        11059,
+        51,
+        419430,
+        1024
+      ],
+      "reference_cycles": [
+        311.3,
+        126.50000000000001
+      ],
+      "possible_macs": [
+        465120,
+        228706336
+      ],
+      "matching_conv_retained": [
+        45372,
+        45567
+      ],
+      "cycle_bounds": [
+        [
+          310.20000000000005,
+          322.3
+        ],
+        [
+          123.20000000000002,
+          135.3
+        ]
+      ],
+      "paper_cycles": [
+        317,
+        129
+      ],
+      "storage": {
+        "decimal_weights_only": {
+          "bytes": 232560.0,
+          "paper_bytes": 432000,
+          "delta": -199440.0,
+          "within": false
+        },
+        "decimal_all_INT4": {
+          "bytes": 234520.5,
+          "paper_bytes": 432000,
+          "delta": -197479.5,
+          "within": false
+        },
+        "decimal_BN_bias_FP32": {
+          "bytes": 248244.0,
+          "paper_bytes": 432000,
+          "delta": -183756.0,
+          "within": false
+        },
+        "binary_weights_only": {
+          "bytes": 232560.0,
+          "paper_bytes": 442368.0,
+          "delta": -209808.0,
+          "within": false
+        },
+        "binary_all_INT4": {
+          "bytes": 234520.5,
+          "paper_bytes": 442368.0,
+          "delta": -207847.5,
+          "within": false
+        },
+        "binary_BN_bias_FP32": {
+          "bytes": 248244.0,
+          "paper_bytes": 442368.0,
+          "delta": -194124.0,
+          "within": false
+        }
+      },
+      "nominal_diagnostic": {
+        "bytes": 232099.2,
+        "unit": "KiB",
+        "reported": 432.0,
+        "estimate": 226.659375,
+        "delta": -205.340625,
+        "within": false
+      },
+      "witness": {
+        "retained": [
+          120,
+          371,
+          332,
+          20870,
+          1549,
+          44,
+          21115,
+          756,
+          215,
+          418724,
+          1024
+        ],
+        "macs": 23650212,
+        "cycles": [
+          316.8,
+          128.70000000000002
+        ]
+      },
+      "status": "excluded_storage",
+      "paper_parameters": 8844305,
+      "parameter_delta": -4198400,
+      "archived_parameter_delta": 0
+    },
+    {
+      "d": 9,
+      "divisor": 4,
+      "parameters": 16455505,
+      "layers": [
+        {
+          "name": "conv0",
+          "weights": 1728,
+          "uses": 1000,
+          "bn": 64
+        },
+        {
+          "name": "conv1",
+          "weights": 27648,
+          "uses": 1000,
+          "bn": 64
+        },
+        {
+          "name": "conv2",
+          "weights": 27648,
+          "uses": 1000,
+          "bn": 64
+        },
+        {
+          "name": "conv3",
+          "weights": 55296,
+          "uses": 1000,
+          "bn": 128
+        },
+        {
+          "name": "conv4",
+          "weights": 110592,
+          "uses": 1000,
+          "bn": 128
+        },
+        {
+          "name": "conv5",
+          "weights": 2048,
+          "uses": 1000,
+          "bn": 128
+        },
+        {
+          "name": "conv6",
+          "weights": 110592,
+          "uses": 1000,
+          "bn": 128
+        },
+        {
+          "name": "conv7",
+          "weights": 110592,
+          "uses": 1000,
+          "bn": 128
+        },
+        {
+          "name": "conv8",
+          "weights": 512,
+          "uses": 1000,
+          "bn": 16
+        },
+        {
+          "name": "fc1",
+          "weights": 16000000,
+          "uses": 1,
+          "bn": 4000
+        },
+        {
+          "name": "fc2",
+          "weights": 2000,
+          "uses": 1,
+          "bn": 0
+        }
+      ],
+      "extra_parameters": 6849,
+      "retained_prunable": 3289331,
+      "protected": 2000,
+      "paper_macs": 95700000,
+      "reference_macs": 92533000,
+      "reference_delta": -3167000,
+      "reference_retained": [
+        346,
+        5530,
+        5530,
+        11059,
+        22118,
+        410,
+        22118,
+        22118,
+        102,
+        3200000,
+        2000
+      ],
+      "reference_cycles": [
+        1218.8000000000002,
+        488.40000000000003
+      ],
+      "possible_macs": [
+        3291331,
+        449500675
+      ],
+      "matching_conv_retained": [
+        92452,
+        92551
+      ],
+      "cycle_bounds": [
+        [
+          1252.9,
+          1265.0
+        ],
+        [
+          498.30000000000007,
+          509.30000000000007
+        ]
+      ],
+      "paper_cycles": [
+        1261,
+        505
+      ],
+      "storage": {
+        "decimal_weights_only": {
+          "bytes": 1645665.5,
+          "paper_bytes": 3200000,
+          "delta": -1554334.5,
+          "within": false
+        },
+        "decimal_all_INT4": {
+          "bytes": 1649090.0,
+          "paper_bytes": 3200000,
+          "delta": -1550910.0,
+          "within": false
+        },
+        "decimal_BN_bias_FP32": {
+          "bytes": 1673061.5,
+          "paper_bytes": 3200000,
+          "delta": -1526938.5,
+          "within": false
+        },
+        "binary_weights_only": {
+          "bytes": 1645665.5,
+          "paper_bytes": 3355443.1999999997,
+          "delta": -1709777.6999999997,
+          "within": false
+        },
+        "binary_all_INT4": {
+          "bytes": 1649090.0,
+          "paper_bytes": 3355443.1999999997,
+          "delta": -1706353.1999999997,
+          "within": false
+        },
+        "binary_BN_bias_FP32": {
+          "bytes": 1673061.5,
+          "paper_bytes": 3355443.1999999997,
+          "delta": -1682381.6999999997,
+          "within": false
+        }
+      },
+      "nominal_diagnostic": {
+        "bytes": 1644865.6,
+        "unit": "MB",
+        "reported": 3.2,
+        "estimate": 1.6448656000000001,
+        "delta": -1.5551344,
+        "within": false
+      },
+      "witness": {
+        "retained": [
+          27,
+          1360,
+          103,
+          25282,
+          19346,
+          377,
+          278,
+          45677,
+          2,
+          3196879,
+          2000
+        ],
+        "macs": 95650879,
+        "cycles": [
+          1260.6000000000001,
+          504.90000000000003
+        ]
+      },
+      "status": "excluded_storage",
+      "paper_parameters": 32463505,
+      "parameter_delta": -16008000,
+      "archived_parameter_delta": 0
+    },
+    {
+      "d": 3,
+      "divisor": 2,
+      "parameters": 145801,
+      "layers": [
+        {
+          "name": "conv0",
+          "weights": 864,
+          "uses": 64,
+          "bn": 32
+        },
+        {
+          "name": "conv1",
+          "weights": 6912,
+          "uses": 64,
+          "bn": 32
+        },
+        {
+          "name": "conv2",
+          "weights": 6912,
+          "uses": 64,
+          "bn": 32
+        },
+        {
+          "name": "conv3",
+          "weights": 13824,
+          "uses": 64,
+          "bn": 64
+        },
+        {
+          "name": "conv4",
+          "weights": 27648,
+          "uses": 64,
+          "bn": 64
+        },
+        {
+          "name": "conv5",
+          "weights": 512,
+          "uses": 64,
+          "bn": 64
+        },
+        {
+          "name": "conv6",
+          "weights": 27648,
+          "uses": 64,
+          "bn": 64
+        },
+        {
+          "name": "conv7",
+          "weights": 27648,
+          "uses": 64,
+          "bn": 64
+        },
+        {
+          "name": "conv8",
+          "weights": 128,
+          "uses": 64,
+          "bn": 8
+        },
+        {
+          "name": "fc1",
+          "weights": 32768,
+          "uses": 1,
+          "bn": 256
+        },
+        {
+          "name": "fc2",
+          "weights": 128,
+          "uses": 1,
+          "bn": 0
+        }
+      ],
+      "extra_parameters": 809,
+      "retained_prunable": 14486,
+      "protected": 128,
+      "paper_macs": 721000,
+      "reference_macs": 720781,
+      "reference_delta": -219,
+      "reference_retained": [
+        86,
+        691,
+        691,
+        1382,
+        2765,
+        51,
+        2765,
+        2765,
+        13,
+        3277,
+        128
+      ],
+      "reference_cycles": [
+        19.8,
+        12.100000000000001
+      ],
+      "possible_macs": [
+        14614,
+        927232
+      ],
+      "matching_conv_retained": [
+        11205,
+        11220
+      ],
+      "cycle_bounds": [
+        [
+          9.9,
+          20.900000000000002
+        ],
+        [
+          4.4,
+          15.400000000000002
+        ]
+      ],
+      "paper_cycles": [
+        20,
+        13
+      ],
+      "storage": {
+        "decimal_weights_only": {
+          "bytes": 7307.0,
+          "paper_bytes": 7000,
+          "delta": 307.0,
+          "within": true
+        },
+        "decimal_all_INT4": {
+          "bytes": 7711.5,
+          "paper_bytes": 7000,
+          "delta": 711.5,
+          "within": false
+        },
+        "decimal_BN_bias_FP32": {
+          "bytes": 10543.0,
+          "paper_bytes": 7000,
+          "delta": 3543.0,
+          "within": false
+        },
+        "binary_weights_only": {
+          "bytes": 7307.0,
+          "paper_bytes": 7168.0,
+          "delta": 139.0,
+          "within": true
+        },
+        "binary_all_INT4": {
+          "bytes": 7711.5,
+          "paper_bytes": 7168.0,
+          "delta": 543.5,
+          "within": false
+        },
+        "binary_BN_bias_FP32": {
+          "bytes": 10543.0,
+          "paper_bytes": 7168.0,
+          "delta": 3375.0,
+          "within": false
+        }
+      },
+      "nominal_diagnostic": {
+        "bytes": 7249.6,
+        "unit": "KiB",
+        "reported": 7.0,
+        "estimate": 7.0796875,
+        "delta": 0.07968750000000036,
+        "within": true
+      },
+      "witness": {
+        "retained": [
+          19,
+          4,
+          5955,
+          1668,
+          2805,
+          344,
+          278,
+          24,
+          108,
+          3281,
+          128
+        ],
+        "macs": 720529,
+        "cycles": [
+          19.8,
+          13.200000000000001
+        ]
+      },
+      "status": "feasible_witness",
+      "paper_parameters": 145801,
+      "parameter_delta": 0,
+      "archived_parameter_delta": 16640
+    },
+    {
+      "d": 5,
+      "divisor": 2,
+      "parameters": 487497,
+      "layers": [
+        {
+          "name": "conv0",
+          "weights": 864,
+          "uses": 216,
+          "bn": 32
+        },
+        {
+          "name": "conv1",
+          "weights": 6912,
+          "uses": 216,
+          "bn": 32
+        },
+        {
+          "name": "conv2",
+          "weights": 6912,
+          "uses": 216,
+          "bn": 32
+        },
+        {
+          "name": "conv3",
+          "weights": 13824,
+          "uses": 216,
+          "bn": 64
+        },
+        {
+          "name": "conv4",
+          "weights": 27648,
+          "uses": 216,
+          "bn": 64
+        },
+        {
+          "name": "conv5",
+          "weights": 512,
+          "uses": 216,
+          "bn": 64
+        },
+        {
+          "name": "conv6",
+          "weights": 27648,
+          "uses": 216,
+          "bn": 64
+        },
+        {
+          "name": "conv7",
+          "weights": 27648,
+          "uses": 216,
+          "bn": 64
+        },
+        {
+          "name": "conv8",
+          "weights": 128,
+          "uses": 216,
+          "bn": 8
+        },
+        {
+          "name": "fc1",
+          "weights": 373248,
+          "uses": 1,
+          "bn": 864
+        },
+        {
+          "name": "fc2",
+          "weights": 432,
+          "uses": 1,
+          "bn": 0
+        }
+      ],
+      "extra_parameters": 1721,
+      "retained_prunable": 97069,
+      "protected": 432,
+      "paper_macs": 4900000,
+      "reference_macs": 4917801,
+      "reference_delta": 17801,
+      "reference_retained": [
+        173,
+        1382,
+        1382,
+        2765,
+        5530,
+        102,
+        5530,
+        5530,
+        26,
+        74649,
+        432
+      ],
+      "reference_cycles": [
+        72.60000000000001,
+        33.0
+      ],
+      "possible_macs": [
+        97501,
+        20967336
+      ],
+      "matching_conv_retained": [
+        22105,
+        22569
+      ],
+      "cycle_bounds": [
+        [
+          63.800000000000004,
+          75.9
+        ],
+        [
+          25.3,
+          37.400000000000006
+        ]
+      ],
+      "paper_cycles": [
+        73,
+        33
+      ],
+      "storage": {
+        "decimal_weights_only": {
+          "bytes": 48750.5,
+          "paper_bytes": 47000,
+          "delta": 1750.5,
+          "within": false
+        },
+        "decimal_all_INT4": {
+          "bytes": 49611.0,
+          "paper_bytes": 47000,
+          "delta": 2611.0,
+          "within": false
+        },
+        "decimal_BN_bias_FP32": {
+          "bytes": 55634.5,
+          "paper_bytes": 47000,
+          "delta": 8634.5,
+          "within": false
+        },
+        "binary_weights_only": {
+          "bytes": 48750.5,
+          "paper_bytes": 48128.0,
+          "delta": 622.5,
+          "within": false
+        },
+        "binary_all_INT4": {
+          "bytes": 49611.0,
+          "paper_bytes": 48128.0,
+          "delta": 1483.0,
+          "within": false
+        },
+        "binary_BN_bias_FP32": {
+          "bytes": 55634.5,
+          "paper_bytes": 48128.0,
+          "delta": 7506.5,
+          "within": false
+        }
+      },
+      "nominal_diagnostic": {
+        "bytes": 48577.6,
+        "unit": "KiB",
+        "reported": 47.0,
+        "estimate": 47.4390625,
+        "delta": 0.4390624999999986,
+        "within": true
+      },
+      "witness": {
+        "retained": [
+          91,
+          799,
+          4456,
+          4707,
+          1178,
+          81,
+          6683,
+          3991,
+          119,
+          74964,
+          432
+        ],
+        "macs": 4850076,
+        "cycles": [
+          72.60000000000001,
+          33.0
+        ]
+      },
+      "status": "excluded_storage",
+      "paper_parameters": 487497,
+      "parameter_delta": 0,
+      "archived_parameter_delta": 187488
+    },
+    {
+      "d": 7,
+      "divisor": 2,
+      "parameters": 8844305,
+      "layers": [
+        {
+          "name": "conv0",
+          "weights": 1728,
+          "uses": 512,
+          "bn": 64
+        },
+        {
+          "name": "conv1",
+          "weights": 27648,
+          "uses": 512,
+          "bn": 64
+        },
+        {
+          "name": "conv2",
+          "weights": 27648,
+          "uses": 512,
+          "bn": 64
+        },
+        {
+          "name": "conv3",
+          "weights": 55296,
+          "uses": 512,
+          "bn": 128
+        },
+        {
+          "name": "conv4",
+          "weights": 110592,
+          "uses": 512,
+          "bn": 128
+        },
+        {
+          "name": "conv5",
+          "weights": 2048,
+          "uses": 512,
+          "bn": 128
+        },
+        {
+          "name": "conv6",
+          "weights": 110592,
+          "uses": 512,
+          "bn": 128
+        },
+        {
+          "name": "conv7",
+          "weights": 110592,
+          "uses": 512,
+          "bn": 128
+        },
+        {
+          "name": "conv8",
+          "weights": 512,
+          "uses": 512,
+          "bn": 16
+        },
+        {
+          "name": "fc1",
+          "weights": 8388608,
+          "uses": 1,
+          "bn": 4096
+        },
+        {
+          "name": "fc2",
+          "weights": 2048,
+          "uses": 1,
+          "bn": 0
+        }
+      ],
+      "extra_parameters": 6993,
+      "retained_prunable": 883526,
+      "protected": 2048,
+      "paper_macs": 23700000,
+      "reference_macs": 23709900,
+      "reference_delta": 9900,
+      "reference_retained": [
+        173,
+        2765,
+        2765,
+        5530,
+        11059,
+        205,
+        11059,
+        11059,
+        51,
+        838860,
+        2048
+      ],
+      "reference_cycles": [
+        316.8,
+        128.70000000000002
+      ],
+      "possible_macs": [
+        885574,
+        229126790
+      ],
+      "matching_conv_retained": [
+        44549,
+        44744
+      ],
+      "cycle_bounds": [
+        [
+          310.20000000000005,
+          322.3
+        ],
+        [
+          123.20000000000002,
+          135.3
+        ]
+      ],
+      "paper_cycles": [
+        317,
+        129
+      ],
+      "storage": {
+        "decimal_weights_only": {
+          "bytes": 442787.0,
+          "paper_bytes": 432000,
+          "delta": 10787.0,
+          "within": false
+        },
+        "decimal_all_INT4": {
+          "bytes": 446283.5,
+          "paper_bytes": 432000,
+          "delta": 14283.5,
+          "within": false
+        },
+        "decimal_BN_bias_FP32": {
+          "bytes": 470759.0,
+          "paper_bytes": 432000,
+          "delta": 38759.0,
+          "within": false
+        },
+        "binary_weights_only": {
+          "bytes": 442787.0,
+          "paper_bytes": 442368.0,
+          "delta": 419.0,
+          "within": true
+        },
+        "binary_all_INT4": {
+          "bytes": 446283.5,
+          "paper_bytes": 442368.0,
+          "delta": 3915.5,
+          "within": false
+        },
+        "binary_BN_bias_FP32": {
+          "bytes": 470759.0,
+          "paper_bytes": 442368.0,
+          "delta": 28391.0,
+          "within": false
+        }
+      },
+      "nominal_diagnostic": {
+        "bytes": 441865.6,
+        "unit": "KiB",
+        "reported": 432.0,
+        "estimate": 431.509375,
+        "delta": -0.49062500000002274,
+        "within": true
+      },
+      "witness": {
+        "retained": [
+          1276,
+          6180,
+          352,
+          2675,
+          16301,
+          111,
+          2137,
+          15150,
+          367,
+          838977,
+          2048
+        ],
+        "macs": 23650113,
+        "cycles": [
+          316.8,
+          128.70000000000002
+        ]
+      },
+      "status": "feasible_witness",
+      "paper_parameters": 8844305,
+      "parameter_delta": 0,
+      "archived_parameter_delta": 4198400
+    },
+    {
+      "d": 9,
+      "divisor": 2,
+      "parameters": 32463505,
+      "layers": [
+        {
+          "name": "conv0",
+          "weights": 1728,
+          "uses": 1000,
+          "bn": 64
+        },
+        {
+          "name": "conv1",
+          "weights": 27648,
+          "uses": 1000,
+          "bn": 64
+        },
+        {
+          "name": "conv2",
+          "weights": 27648,
+          "uses": 1000,
+          "bn": 64
+        },
+        {
+          "name": "conv3",
+          "weights": 55296,
+          "uses": 1000,
+          "bn": 128
+        },
+        {
+          "name": "conv4",
+          "weights": 110592,
+          "uses": 1000,
+          "bn": 128
+        },
+        {
+          "name": "conv5",
+          "weights": 2048,
+          "uses": 1000,
+          "bn": 128
+        },
+        {
+          "name": "conv6",
+          "weights": 110592,
+          "uses": 1000,
+          "bn": 128
+        },
+        {
+          "name": "conv7",
+          "weights": 110592,
+          "uses": 1000,
+          "bn": 128
+        },
+        {
+          "name": "conv8",
+          "weights": 512,
+          "uses": 1000,
+          "bn": 16
+        },
+        {
+          "name": "fc1",
+          "weights": 32000000,
+          "uses": 1,
+          "bn": 8000
+        },
+        {
+          "name": "fc2",
+          "weights": 4000,
+          "uses": 1,
+          "bn": 0
+        }
+      ],
+      "extra_parameters": 12849,
+      "retained_prunable": 6489331,
+      "protected": 4000,
+      "paper_macs": 95700000,
+      "reference_macs": 95735000,
+      "reference_delta": 35000,
+      "reference_retained": [
+        346,
+        5530,
+        5530,
+        11059,
+        22118,
+        410,
+        22118,
+        22118,
+        102,
+        6400000,
+        4000
+      ],
+      "reference_cycles": [
+        1260.6000000000001,
+        504.90000000000003
+      ],
+      "possible_macs": [
+        6493331,
+        452702675
+      ],
+      "matching_conv_retained": [
+        89246,
+        89346
+      ],
+      "cycle_bounds": [
+        [
+          1252.9,
+          1265.0
+        ],
+        [
+          498.30000000000007,
+          509.30000000000007
+        ]
+      ],
+      "paper_cycles": [
+        1261,
+        505
+      ],
+      "storage": {
+        "decimal_weights_only": {
+          "bytes": 3246665.5,
+          "paper_bytes": 3200000,
+          "delta": 46665.5,
+          "within": true
+        },
+        "decimal_all_INT4": {
+          "bytes": 3253090.0,
+          "paper_bytes": 3200000,
+          "delta": 53090.0,
+          "within": false
+        },
+        "decimal_BN_bias_FP32": {
+          "bytes": 3298061.5,
+          "paper_bytes": 3200000,
+          "delta": 98061.5,
+          "within": false
+        },
+        "binary_weights_only": {
+          "bytes": 3246665.5,
+          "paper_bytes": 3355443.1999999997,
+          "delta": -108777.69999999972,
+          "within": false
+        },
+        "binary_all_INT4": {
+          "bytes": 3253090.0,
+          "paper_bytes": 3355443.1999999997,
+          "delta": -102353.19999999972,
+          "within": false
+        },
+        "binary_BN_bias_FP32": {
+          "bytes": 3298061.5,
+          "paper_bytes": 3355443.1999999997,
+          "delta": -57381.69999999972,
+          "within": false
+        }
+      },
+      "nominal_diagnostic": {
+        "bytes": 3245065.6,
+        "unit": "MB",
+        "reported": 3.2,
+        "estimate": 3.2450656,
+        "delta": 0.04506560000000004,
+        "within": true
+      },
+      "witness": {
+        "retained": [
+          430,
+          10926,
+          24592,
+          45243,
+          1364,
+          1946,
+          419,
+          4232,
+          94,
+          6400085,
+          4000
+        ],
+        "macs": 95650085,
+        "cycles": [
+          1260.6000000000001,
+          504.90000000000003
+        ]
+      },
+      "status": "feasible_witness",
+      "paper_parameters": 32463505,
+      "parameter_delta": 0,
+      "archived_parameter_delta": 16008000
+    }
+  ]
+}

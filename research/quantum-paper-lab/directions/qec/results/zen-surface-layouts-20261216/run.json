@@ -1,0 +1,66 @@
+{
+  "experiment": {
+    "id": "qec-zen-surface-layouts",
+    "direction": "qec",
+    "script": "scripts/zen_surface_layouts.py",
+    "environment": ".deps/loss-env"
+  },
+  "date": "2026-12-16",
+  "status": "passed",
+  "status_scope": "execution",
+  "paper_reproduced": false,
+  "exit_code": 0,
+  "scope": "用附录 M 和图 8e 的两条电路逐点计算接受率及条件错误率，按原预算抽样并与图 21 比较。",
+  "result": "全连接电路新增两亿次抽样，40 点全部吻合。网格按图 8e 通过 24/28，作者另两份电路各通过 28/28。按图 8e，门错误率超过约 28.49% 时网格条件错误率才高于全连接。",
+  "limitations": "另有 12 个网格标记难以辨认，四个超差点对一像素偏移敏感。原作图门序未确认。",
+  "python": "Python 3.12.13",
+  "dependencies": {
+    "stim": "1.16.0",
+    "numpy": "1.26.4"
+  },
+  "command": [
+    "python3",
+    "-B",
+    "scripts/zen_surface_layouts.py",
+    "--output",
+    "replay/zen-surface-layouts/metrics.json"
+  ],
+  "test_command": [
+    "python3",
+    "-B",
+    "-m",
+    "unittest",
+    "discover",
+    "-s",
+    "tests",
+    "-p",
+    "test_zen_surface_layouts.py"
+  ],
+  "sha256": {
+    "scripts/zen_surface_layouts.py": "61be08cb507094da0e0e8f5ca0a963e8c8446bfe903471f56f67e4b51634966d",
+    "tests/test_zen_surface_layouts.py": "cd6671062df17290e84a973ac31caf17170ddd89fb8a9073b0341dbe6ec94d1a",
+    "results/zen-surface-layouts-20261216/comparison.csv": "4d6146daeae8537fd7b9fcc4258685fdaac3597b208da7e0ade8f47738ddaa85",
+    "results/zen-surface-layouts-20261216/comparison.png": "d43ada2665a4decf2fe949d3b8bc9dddbb4b692545eda39a5c6fc363756f4c68",
+    "results/zen-surface-layouts-20261216/metrics.json": "db442e63e27893c9fbe953df4f584e015b5609208d818689659990bb9af1eacc",
+    "results/zen-surface-layouts-20261216/protocol.md": "0e30726e3907c62ad070f0d1f0db1304f4b2949079c5f9568cb52a79083f7141",
+    "references/zen-fig21-surface.json": "2eb7b5641f1b4fd2cbf5854c431868f9e7d6cde1bf0b1a996570384fd6e2d931",
+    "scripts/read_zen_surface_layouts.py": "0c0cfc725f185e2eeae119d5e84951b5a7410f93b53f4edd719583156daf8be3",
+    "scripts/plot_zen_surface_layouts.py": "d7f6de80c33f803354a82e7a20a8443a82f8c3d6b0e19f8af81bab1ff11152df",
+    "references/zen-grid.json": "c288f51a91a4455ec17578a8c8db1196e32a317919c0d204ffcb07dcd56a1538",
+    "references/zen-table1.json": "07361cf6ccf159132617f935af13ab938db1875a7c5b11bd0788723132586407",
+    "references/zen-fig9.json": "5ef5db814cdfa6e0353d73afe1614f402215a995cff0ee889cfab07636387d11",
+    "references/zen-fig21-steane.json": "a3b0dfc62f6d6c0b6f774e057223d95d87c4b007d6ded882e8b572e41991c0b6",
+    "results/zen-surface17-20261211/metrics.json": "111e87cc484e6cf7789719a8862501ffbc5716303feb53800f9da0e1e5e4abec",
+    "results/zen-grid-20261215/comparison.csv": "6d2bb9750e2467912c7528464a46cee1a99b023ac320c1f7bf7a170973a6f7cd",
+    "scripts/zen_surface17.py": "345baa81bceca9e6c4d3bc5fc326a67dd55719e9b114b37e0c931ab0d51f4dc1",
+    "scripts/zen_grid.py": "da5f64c97c51a7b11f2ddb2a8c080cc2ddef568db72146af7ff64b83260f0b45",
+    "scripts/zen_steane_verification.py": "be7950a69c8512f0b83921fd8e5f85a89ee0fd1d1d63079a35c273397623a529",
+    "scripts/zen_table1.py": "dfdfec08c07791a038f8c90d4cf424ea6488f7aa952f37d776d945cf1be08277",
+    "scripts/zen_fault_orders.py": "51a9f57de763d5344a166ae2faa88ce63006758e3c04c615ff31e7c530d541fe"
+  },
+  "new_shots": 200000000,
+  "reused_grid_shots": 200000000,
+  "secondary_grid_shots": 400000000,
+  "plot": "Matplotlib 3.11.2",
+  "digitization": "Poppler pdfimages + Pillow 13.0.0"
+}

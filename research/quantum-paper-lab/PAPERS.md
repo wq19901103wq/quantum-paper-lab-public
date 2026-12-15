@@ -1,6 +1,6 @@
 # 逐篇实现清单
 
-共 64 篇，440 项运行记录（含本地模拟与分析）；完整复现 4 篇。
+共 64 篇，446 项运行记录（含本地模拟与分析）；完整复现 4 篇。
 
 查跨方向的论文、方法和原文，可打开 [AI × 量子计算逐篇书目](docs/AI_QUANTUM_PAPERS.md)。本表按实现登记统计。
 
@@ -10,11 +10,11 @@
 
 | 方向 | 篇数 | 当前状态 |
 | --- | ---: | --- |
-| [原子重排](directions/rearrangement/PAPERS.md) | 10 | 70 项运行记录；完整复现 0 篇 |
-| [成像、光镊生成与读出](directions/imaging-readout/PAPERS.md) | 7 | 40 项运行记录；完整复现 0 篇 |
+| [原子重排](directions/rearrangement/PAPERS.md) | 10 | 71 项运行记录；完整复现 0 篇 |
+| [成像、光镊生成与读出](directions/imaging-readout/PAPERS.md) | 7 | 41 项运行记录；完整复现 0 篇 |
 | [实验控制与自动优化](directions/control/PAPERS.md) | 28 | 179 项运行记录；完整复现 1 篇 |
-| [纠错与神经解码](directions/qec/PAPERS.md) | 17 | 140 项运行记录；完整复现 3 篇 |
-| [编译与调度](directions/compilation/PAPERS.md) | 2 | 11 项运行记录；完整复现 0 篇 |
+| [纠错与神经解码](directions/qec/PAPERS.md) | 17 | 143 项运行记录；完整复现 3 篇 |
+| [编译与调度](directions/compilation/PAPERS.md) | 2 | 12 项运行记录；完整复现 0 篇 |
 
 状态分布：
 
@@ -467,3 +467,9 @@
 - [Zhang 图 19 的增益和输入强度](directions/control/results/zhang-gain-20261216/metrics.json)：图 10 中心值下，即使允许增益和输入强度共同变化，也找不到能同时覆盖 14 点的解。 限制：允许逐点改变图 10 的读数后存在相容解，原增益条件仍未通过。
 - [Takeno 图 3 的阈值与损耗拟合](directions/control/results/takeno-threshold-20261216/metrics.json)：一组反推参数同时满足 18 支光谱和损耗直线。三种估计为 179.39、180.11、180.17 mW，论文为 180±2 mW。 限制：缺少八档实测增益与损耗，不能把拟合相容当作独立预测。
 - [W 态图 11 和 12 的损耗路径](directions/control/results/w-paths-20261216/metrics.json)：32 组均有反例。图 11 一例 Δ 为 0.14436，原图为 0.17027，低了 0.02591。 限制：单元素衰减不能直接用作被动网络，原图的实际损耗位置仍未确认。
+- [Zen 图 21 的九比特逻辑零态](directions/qec/results/zen-surface-layouts-20261216/metrics.json)：全连接电路新增两亿次抽样，40 点全部吻合。网格按图 8e 通过 24/28，作者另两份电路各通过 28/28。按图 8e，门错误率超过约 28.49% 时网格条件错误率才高于全连接。 限制：另有 12 个网格标记难以辨认，四个超差点对一像素偏移敏感。原作图门序未确认。
+- [AtomMovr 图 3 的目标规模](directions/rearrangement/results/atommovr-axis-20261216/metrics.json)：按公开 Notebook 的规模计算，原图 12 个读数均在同时 95% 区间内。按横轴目标数计算，12 个均在区间外。 限制：仍缺作图批次的初态和逐次下界，无法确定作者实际用的目标数。
+- [RLIonS 图 4、5 的区间端点](directions/compilation/results/rlions-ranks-20261216/metrics.json)：图 4 的 X 型六比特下界有 13.50% 的概率落入原容差。启发式十八比特下界落在容差外的概率为 0.79%。 限制：原随机种子和策略权重仍未知，没有重训或重新搜索。
+- [Bluvstein 扩展数据图 8a 的整条曲线](directions/qec/results/ed8a-shape-20261216/metrics.json)：按计数中心，所有固定权重中最小的最大偏差在原图误差棒半长的 17.0405 至 17.0582 倍之间。 限制：图上半长的统计含义未知。考虑抽样误差的保守区间仍允许全部点相容。
+- [Yan 表 2 的三维卷积解码器](directions/qec/results/yan-cnn-20261216/metrics.json)：按公开网络的层宽，四行乘加次数与周期均有可行分配。计入容量后只有码距 3 仍可能吻合。 限制：首个全连接层加倍能解释表 9，但与公开代码不同。还缺剪枝掩码和原训练结果。
+- [Winklmann 图 11 的误报和漏报](directions/imaging-readout/results/detection-counts-20261216/metrics.json)：空位和占据各 8 万时，80 个读数都可表示。按本地分母只能表示 69 个，余下 11 个集中在 35 和 40 ms。 限制：这是分母的必要条件，作者真实占据数未知。算法仿真仍未达标。

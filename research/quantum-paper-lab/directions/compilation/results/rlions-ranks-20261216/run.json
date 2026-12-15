@@ -1,0 +1,47 @@
+{
+  "experiment": {
+    "id": "compilation-rlions-ranks",
+    "direction": "compilation",
+    "script": "scripts/rlions_ranks.py",
+    "environment": "../control/.deps/bk98"
+  },
+  "date": "2026-12-16",
+  "status": "passed",
+  "status_scope": "execution",
+  "paper_reproduced": false,
+  "exit_code": 0,
+  "scope": "由 100 道题的经验分布计算 1,000 次重抽后五个超差端点落入原读数容差的概率。",
+  "result": "图 4 的 X 型六比特下界有 13.50% 的概率落入原容差。启发式十八比特下界落在容差外的概率为 0.79%。",
+  "limitations": "原随机种子和策略权重仍未知，没有重训或重新搜索。",
+  "python": "Python 3.11.15",
+  "dependencies": "Python standard library",
+  "command": [
+    "python3",
+    "-B",
+    "scripts/rlions_ranks.py",
+    "--output",
+    "replay/rlions-ranks/metrics.json"
+  ],
+  "test_command": [
+    "python3",
+    "-B",
+    "-m",
+    "unittest",
+    "discover",
+    "-s",
+    "tests",
+    "-p",
+    "test_rlions_ranks.py"
+  ],
+  "sha256": {
+    "scripts/rlions_ranks.py": "db7a293193f1335d482e38dcdf1b16ce418241321945bb38ea572ddd69cb52e6",
+    "tests/test_rlions_ranks.py": "5c4917c1b7a27b87bce548777fdf73aaf6d10cfbce78f651affd0d205633ba75",
+    "results/rlions-ranks-20261216/comparison.csv": "b98b6d3a0db990c4e77b284be4d6a8ef41599c92bcf232bd1322d13638524945",
+    "results/rlions-ranks-20261216/metrics.json": "5ae622431b37c49e56ea440a07941fc23d3b9e4cae11ade4c565f9f43fab5c91",
+    "results/rlions-ranks-20261216/protocol.md": "e2755d73d8f8f0b2193dd1694eb64c5c5ac8a34431ab423126da5bd150d7bb92",
+    "references/rlions-qv.jsonl.gz": "7bbf4c437cbdcd5e4e7cb24799ff6745802a817fa0955546d96be6b0e668a6a0",
+    "scripts/rlions_bands.py": "4401d276b0a8bbdb20eb68772977ac2f31e1ca3ea9a95fd54a83633dcfb297c6",
+    "results/rlions-source-20261216/reference.json": "d65096833162330dc83fefeb1d52c69b33de96b4386e51e96e0d9b1f60f5cbb1",
+    "results/rlions-source-20261216/comparison.csv": "1b40f06b2b675c5f29df2c4ccbc31dda86ce79f6beea0dab488550bc891600a9"
+  }
+}

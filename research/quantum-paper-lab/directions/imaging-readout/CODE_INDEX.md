@@ -187,6 +187,61 @@ Compile the pinned CAPS projection kernel unchanged; retain build provenance.
 
 构建固定提交的 CAPS C++17 扩展，检查 OpenMP 架构、导入和产物哈希。
 
+## [detection_counts.py](scripts/detection_counts.py)
+
+Integer-count feasibility of Winklmann et al. Fig. 11 paper markers.
+
+Offline, standard-library only. Reads the Fig. 11 reference CSV and the two
+archived author-simulator metrics files. No simulation is run.
+
+### `load_reference(path=REFERENCE)`
+
+Return {(exposure_ms, method, kind): (p, low, high, pt_per_decade)}.
+
+### `_denominators(records)`
+
+
+
+### `load_denominators(detection=DETECTION, phase=PHASE)`
+
+Per-exposure local (empty, occupied); check both archives and duplicates.
+
+### `has_integer(low, high, denominator)`
+
+Return the inclusive integer range [lo, hi] with low <= lo/D <= hi/D.
+
+### `point_stats(record, denominator)`
+
+(number of feasible counts, nearest count, signed offset in PDF pt).
+
+### `_add_interval(intervals, value)`
+
+
+
+### `feasible_envelopes(reference)`
+
+Enumerate E=1..SITES-1 shared by five methods and FP/FN per exposure.
+
+### `summarize(intervals, total=None)`
+
+
+
+### `failures_at(reference, e)`
+
+
+
+### `analyse(reference, local_denominators)`
+
+
+
+### `write_csv(path, half_rows, local_rows)`
+
+
+
+### `main()`
+
+
+
 ## [detection_fig11.py](scripts/detection_fig11.py)
 
 Local archived detection FP/FN vs arXiv:2409.16856v1 Fig. 11ab paper markers.

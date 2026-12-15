@@ -1,0 +1,200 @@
+{
+  "paper_reproduced": false,
+  "analysis": "offline_paired_stratified_bootstrap_axis_compatibility",
+  "scope": "Supplemental diagnosis of two lower-bound size mappings at the original 100-shot budget; no new simulation.",
+  "time_unit": "ms",
+  "physical_time": {
+    "grid_spacing_m": 5e-06,
+    "speed_m_per_s": 0.1,
+    "ms_per_grid_spacing": 0.05,
+    "definition": "Lower-bound time = bottleneck distance in grid-spacing units * spacing / speed * 1000; physical reconfiguration time, not CPU time."
+  },
+  "budget": {
+    "shots_per_mapping_scale": 100,
+    "paired_initial_states_per_mapping": 600,
+    "paired_bound_values_per_mapping": 1200,
+    "bootstrap_resamples": 10000,
+    "seed": 20261216,
+    "confidence": 0.95,
+    "cells_in_simultaneous_test": 12
+  },
+  "decision_rule": {
+    "null": "Each published 12-point batch and the local batch are independent 100-shot batches from the same mapping distribution.",
+    "statistic": "max over 12 cells of |local mean - published mean| / two-batch standard error",
+    "critical_value": "95th percentile of the stratified two-batch bootstrap max statistic",
+    "compatible": "max statistic <= critical value (equivalently all 12 simultaneous intervals contain the published value)",
+    "factor": "Two-batch SE includes both the local 100-shot batch and the published 100-shot batch; within-shot distance pairing is preserved."
+  },
+  "assumptions": [
+    "Local and published lower-bound points use the same physical model, target geometry and initial-state sampling distribution for a given mapping.",
+    "Within a mapping and scale, the 100 initial states are independent and identically distributed; the Euclidean and grid bounds from one initial state are paired and resampled together.",
+    "Different scales and the two mappings are independent strata.",
+    "Published points are treated as means of an independent 100-shot batch; their plotted +/-10% bars are not used as standard deviations.",
+    "A non-rejection is compatibility with the published points, not proof that the authors used that mapping."
+  ],
+  "observed_check": {
+    "kind": "shots_zip",
+    "cells_checked": 24,
+    "tolerance_ms": 1e-09,
+    "max_abs_mean_difference_ms": 1.1102230246251565e-16,
+    "max_abs_sd_difference_ms": 3.469446951953614e-18,
+    "all_within_tolerance": true
+  },
+  "mappings": {
+    "notebook": {
+      "mapping": "notebook",
+      "label": "Notebook 目标规模",
+      "target_sites": [
+        49,
+        81,
+        144,
+        225,
+        324,
+        441
+      ],
+      "actual_n": [
+        100,
+        196,
+        324,
+        484,
+        676,
+        900
+      ],
+      "reservoir_side": [
+        15,
+        20,
+        26,
+        32,
+        37,
+        43
+      ],
+      "method": "paired_stratified_two_batch_bootstrap",
+      "cells": 12,
+      "shots_per_stratum": 100,
+      "resamples": 10000,
+      "seed": 20261216,
+      "alpha": 0.05,
+      "critical_value": 2.722849340418658,
+      "max_standardized_delta": 0.9509859347880771,
+      "p_value": 0.9502049795020497,
+      "simultaneous_compatible": true,
+      "cells_outside_simultaneous_band": 0,
+      "max_abs_delta_ms": 0.0032974235781663697,
+      "max_abs_delta_cell": {
+        "target_sites": 49,
+        "distance": "Z* (grid)",
+        "delta_ms": 0.0032974235781663697,
+        "two_batch_se_ms": 0.00346737365668945
+      },
+      "max_abs_relative_delta_percent": 2.24763830863884,
+      "max_abs_relative_delta_cell": {
+        "target_sites": 49,
+        "distance": "Z* (grid)",
+        "delta_percent": 2.24763830863884
+      },
+      "largest_scale_441": [
+        {
+          "distance": "Z*",
+          "paper_ms": 0.37880440266178944,
+          "local_mean_ms": 0.3758709956985713,
+          "delta_ms": -0.0029334069632181436,
+          "delta_percent": -0.7743856572430595,
+          "simultaneous_low_ms": 0.3647820269208328,
+          "simultaneous_high_ms": 0.3869599644763098,
+          "paper_inside": true
+        },
+        {
+          "distance": "Z* (grid)",
+          "paper_ms": 0.3919473191733216,
+          "local_mean_ms": 0.3896503243191939,
+          "delta_ms": -0.0022969948541277097,
+          "delta_percent": -0.5860468337868548,
+          "simultaneous_low_ms": 0.3777041060757662,
+          "simultaneous_high_ms": 0.40159654256262156,
+          "paper_inside": true
+        }
+      ]
+    },
+    "same_target": {
+      "mapping": "same_target",
+      "label": "图上目标数",
+      "target_sites": [
+        49,
+        81,
+        144,
+        225,
+        324,
+        441
+      ],
+      "actual_n": [
+        49,
+        81,
+        144,
+        225,
+        324,
+        441
+      ],
+      "reservoir_side": [
+        10,
+        13,
+        17,
+        22,
+        26,
+        30
+      ],
+      "method": "paired_stratified_two_batch_bootstrap",
+      "cells": 12,
+      "shots_per_stratum": 100,
+      "resamples": 10000,
+      "seed": 20261217,
+      "alpha": 0.05,
+      "critical_value": 2.7299419192366945,
+      "max_standardized_delta": 32.30043862467369,
+      "p_value": 9.999000099990002e-05,
+      "simultaneous_compatible": false,
+      "cells_outside_simultaneous_band": 12,
+      "max_abs_delta_ms": 0.11650028380363814,
+      "max_abs_delta_cell": {
+        "target_sites": 324,
+        "distance": "Z* (grid)",
+        "delta_ms": -0.11650028380363814,
+        "two_batch_se_ms": 0.003615960317783242
+      },
+      "max_abs_relative_delta_percent": 33.410245567266365,
+      "max_abs_relative_delta_cell": {
+        "target_sites": 324,
+        "distance": "Z*",
+        "delta_percent": -33.410245567266365
+      },
+      "largest_scale_441": [
+        {
+          "distance": "Z*",
+          "paper_ms": 0.37880440266178944,
+          "local_mean_ms": 0.27496898024066657,
+          "delta_ms": -0.10383542242112287,
+          "delta_percent": -27.411355752860924,
+          "simultaneous_low_ms": 0.2638778001384656,
+          "simultaneous_high_ms": 0.2860601603428675,
+          "paper_inside": false
+        },
+        {
+          "distance": "Z* (grid)",
+          "paper_ms": 0.3919473191733216,
+          "local_mean_ms": 0.2855046173579947,
+          "delta_ms": -0.10644270181532689,
+          "delta_percent": -27.157400142404665,
+          "simultaneous_low_ms": 0.2738985482028996,
+          "simultaneous_high_ms": 0.2971106865130898,
+          "paper_inside": false
+        }
+      ]
+    }
+  },
+  "detailed_cells_file": "comparison.csv",
+  "data_source": {
+    "kind": "shots_zip",
+    "path": "results/atommovr-fig3-20261210/shots.zip",
+    "sha256": "efb79639ef319297d2c4c7219d4f374819e9836f01b37f6976a827bcf8b85a40",
+    "paired_distances": true
+  }
+}

@@ -2490,6 +2490,48 @@
       "environment": ".deps/bk98",
       "script": "scripts/w_paths.py",
       "scope": "将单个输入到输出的振幅乘以 √0.6，在两种归一方式下比较 16 个位置的 37 个原图读数。"
+    },
+    {
+      "id": "qec-zen-surface-layouts",
+      "direction": "qec",
+      "environment": ".deps/loss-env",
+      "script": "scripts/zen_surface_layouts.py",
+      "scope": "用附录 M 和图 8e 的两条电路逐点计算接受率及条件错误率，按原预算抽样并与图 21 比较。"
+    },
+    {
+      "id": "rearrangement-atommovr-axis",
+      "direction": "rearrangement",
+      "environment": ".venv-rl",
+      "script": "scripts/atommovr_axis.py",
+      "scope": "从 1,200 个初态还原两种配对下界，按原 100 次预算比较两种规模设置的抽样波动。"
+    },
+    {
+      "id": "compilation-rlions-ranks",
+      "direction": "compilation",
+      "environment": "../control/.deps/bk98",
+      "script": "scripts/rlions_ranks.py",
+      "scope": "由 100 道题的经验分布计算 1,000 次重抽后五个超差端点落入原读数容差的概率。"
+    },
+    {
+      "id": "qec-ed8a-shape",
+      "direction": "qec",
+      "environment": "../control/.deps/bk98",
+      "script": "scripts/ed8a_shape.py",
+      "scope": "复用 1,600 万次样本，检验三种解码器的固定权重能否同时解释 60 个抑制比。"
+    },
+    {
+      "id": "qec-yan-cnn",
+      "direction": "qec",
+      "environment": "../control/.deps/bk98",
+      "script": "scripts/yan_cnn.py",
+      "scope": "按表 5 逐层计数，联合比较表 2 的乘加次数、容量和时钟周期，以及表 9 的参数量。"
+    },
+    {
+      "id": "imaging-readout-detection-counts",
+      "direction": "imaging-readout",
+      "environment": "../control/.deps/bk98",
+      "script": "scripts/detection_counts.py",
+      "scope": "在每档 16 万个位点下枚举空位与占据数，检查五种算法的 80 个折点能否由整数错分数得到。"
     }
   ]
 }
