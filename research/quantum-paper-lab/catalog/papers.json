@@ -5809,29 +5809,46 @@
       "role": "method",
       "collection_status": "reference",
       "reading_scope": "fulltext-excerpts",
-      "implementation_status": "reference_run",
-      "paper_reproduced": false,
+      "implementation_status": "reproduced",
+      "paper_reproduced": true,
       "code": [],
       "author_code_status": "not_confirmed",
-      "reusable_part": "解码映射的不动点给出四种码的存储时间和总错误概率阈值，再比较最低阶估计。",
-      "missing_conditions": "未核对全部有限层曲线。二阶系数来自原文。",
-      "comparison_notes": "第 8–11 页，式 (40)–(46)、表 I 和最低阶估计。判据与预算见随运行保存的 protocol.md。",
+      "reusable_part": "解码映射的不动点给出四种码的存储时间和总错误概率阈值，再比较最低阶估计。 对照三位位翻转码、Shor 码和未编码信道，检查四层级联与单层映射的交点。",
+      "missing_conditions": "未找到作者计算脚本。复算直接采用论文映射，原图折点有整数取整误差。",
+      "comparison_notes": "式 (38)–(46) 给出有限层信道和临界点。分别比较未编码基线、四种级联码和二阶近似。判据见两份运行协议。",
       "sources": [
         {
           "id": "arxiv:quant-ph/0206061",
           "type": "preprint",
           "url": "https://arxiv.org/pdf/quant-ph/0206061v1",
           "version": "arXiv:quant-ph/0206061v1，2002-06-11",
-          "location": "第 8–11 页，式 (40)–(46)、表 I 和最低阶估计"
+          "location": "第 7–11 页，式 (38)–(46)、图 3 至 6、表 I 和最低阶估计"
+        },
+        {
+          "id": "arxiv-source:quant-ph/0206061",
+          "type": "preprint-source",
+          "url": "https://arxiv.org/src/quant-ph/0206061v1",
+          "version": "arXiv v1 源包",
+          "location": "图 3 至 6 的四份 MATLAB EPS"
         }
       ],
       "document_ids": [
-        "rahn-comparison"
+        "rahn-comparison",
+        "rahn-curves-comparison"
       ],
       "experiments": [
-        "qec-rahn"
+        "qec-rahn",
+        "qec-rahn-curves"
       ],
-      "implementation_summary": "四种级联码的存储时间和阈值通过表 I 全部 10 项，正文的最低阶估计和低估比例通过 8 项。"
+      "implementation_summary": "四种级联码的存储时间和阈值通过表 I 全部 10 项，正文的最低阶估计和低估比例通过 8 项。 图 3 至 6 的 14 条曲线共 16,414 点全部通过，最大绝对差为 0.00024845。独立枚举得到四个二阶系数，与原文完全相同。",
+      "reproduction_validation": {
+        "paper_version": "arXiv:quant-ph/0206061v1，2002-06-11",
+        "data_split": "独立对称退极化信道，三个轴的本征值均为 exp(−γt)。无训练、随机抽样或择优。",
+        "protocol": "对照图 3 至 6 的全部折点，允许原图半线宽。求不动点并枚举二阶错误。表 I 与正文数值取末位半单位，分数精确比较。见 qec-rahn 和 qec-rahn-curves 的 protocol.md。",
+        "reported_metrics": "图 3 至 6 的曲线，表 I 的 10 项阈值和正文的 8 项低阶对照。五比特码阈值 0.1376，Shor′ 低估 44%。",
+        "observed_metrics": "四种级联码的存储时间和阈值通过表 I 全部 10 项，正文的最低阶估计和低估比例通过 8 项。 图 3 至 6 的 14 条曲线共 16,414 点全部通过，最大绝对差为 0.00024845。独立枚举得到四个二阶系数，与原文完全相同。五比特码阈值 0.137628，Shor′ 低估 44.231%。",
+        "remaining_differences": "未找到作者计算脚本。复算直接采用论文映射，原图折点有整数取整误差。"
+      }
     },
     {
       "id": "arxiv:quant-ph/9604006",

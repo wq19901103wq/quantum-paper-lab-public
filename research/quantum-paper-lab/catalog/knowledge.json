@@ -6438,6 +6438,17 @@
         "noise-qec",
         "reproduction-methods"
       ]
+    },
+    {
+      "id": "rahn-curves-comparison",
+      "path": "directions/qec/RAHN_CURVES_COMPARISON.md",
+      "title": "Rahn 等，有限层级联码与不动点",
+      "category": "implementation",
+      "summary": "对照三位位翻转码、Shor 码和未编码信道，检查四层级联与单层映射的交点。",
+      "topic_ids": [
+        "noise-qec",
+        "reproduction-methods"
+      ]
     }
   ],
   "search_goal_groups": [
@@ -10356,7 +10367,8 @@
         "rahn-comparison",
         "shor-smolin-comparison",
         "fern-adaptive-comparison",
-        "fern-depolarizing-comparison"
+        "fern-depolarizing-comparison",
+        "rahn-curves-comparison"
       ],
       "relations": [
         {
@@ -10973,6 +10985,11 @@
           "catalog": "runs",
           "id": "qec-fern-depolarizing",
           "reason": "保留全部综合征，对照五位内码、不同外码长度的阈值和直接散列基线。"
+        },
+        {
+          "catalog": "runs",
+          "id": "qec-rahn-curves",
+          "reason": "对照三位位翻转码、Shor 码和未编码信道，检查四层级联与单层映射的交点。"
         }
       ]
     },
@@ -12648,7 +12665,8 @@
         "rahn-comparison",
         "shor-smolin-comparison",
         "fern-adaptive-comparison",
-        "fern-depolarizing-comparison"
+        "fern-depolarizing-comparison",
+        "rahn-curves-comparison"
       ],
       "relations": [
         {
@@ -13905,6 +13923,11 @@
           "catalog": "runs",
           "id": "qec-fern-depolarizing",
           "reason": "保留全部综合征，对照五位内码、不同外码长度的阈值和直接散列基线。"
+        },
+        {
+          "catalog": "runs",
+          "id": "qec-rahn-curves",
+          "reason": "对照三位位翻转码、Shor 码和未编码信道，检查四层级联与单层映射的交点。"
         }
       ]
     },
@@ -31541,10 +31564,11 @@
         "Hideo Mabuchi"
       ],
       "url": "https://arxiv.org/abs/quant-ph/0206061",
-      "read_scope": "选读第 8–11 页，式 (40)–(46)、表 I 和最低阶估计。",
+      "read_scope": "选读第 7–11 页，式 (38)–(46)、图 3 至 6、表 I 和最低阶估计。",
       "paper_id": "arxiv:quant-ph/0206061",
       "document_ids": [
-        "rahn-comparison"
+        "rahn-comparison",
+        "rahn-curves-comparison"
       ],
       "version": "arXiv:quant-ph/0206061v1，2002-06-11",
       "reading_level": "selected-sections",
