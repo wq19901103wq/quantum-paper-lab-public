@@ -5174,6 +5174,36 @@
       "metrics_path": "directions/rearrangement/results/atommovr-scale-20261216/metrics.json",
       "run_path": "directions/rearrangement/results/atommovr-scale-20261216/run.json",
       "paper_reproduced": false
+    },
+    {
+      "id": "control-robust-ensemble",
+      "direction": "control",
+      "title": "鲁棒量子门两能级神经脉冲五种子重复",
+      "summary": "补跑 4 个同预算种子后共 5 粒两能级神经脉冲轨迹，训练区间平均过程保真度 0.999844–0.999939。图 4 的 max(p₁)>0.99 区间均值为 [-14.567, 19.633] MHz，原文 [-16.5, 22.0] MHz，差值 +1.933 / -2.367 MHz。",
+      "limitations": "本地 batch=128 未做原文 50 个初始网络筛选；三能级 DRAG 与 GRAPE 多档多种子集成仍缺。",
+      "metrics_path": "directions/control/results/robust-ensemble-20261216/metrics.json",
+      "run_path": "directions/control/results/robust-ensemble-20261216/run.json",
+      "paper_reproduced": false
+    },
+    {
+      "id": "rearrangement-ppo-long",
+      "direction": "rearrangement",
+      "title": "一维原子重排 PPO 续训至 139,264 步",
+      "summary": "四组 PPO 从 73,728 续训至 139,264 步，确定性成功均为 0/1,000。按字面 argmax 采集的两组续训 6 回合全部超时、0 条成功轨迹；随机评估 95/100，成功子集搬运 118.8–119.6 次，原文 PPO 为 72±26 次。",
+      "limitations": "确定性策略仍陷于无效动作循环；原文奖励聚合、权重和完整回合预算未确认。",
+      "metrics_path": "directions/rearrangement/results/ppo-long-20261216/summary.json",
+      "run_path": "directions/rearrangement/results/ppo-long-20261216/run.json",
+      "paper_reproduced": false
+    },
+    {
+      "id": "control-qudit-snap-search100",
+      "direction": "control",
+      "title": "SNAP 100 配置架构搜索与开发集 Pareto 前沿",
+      "summary": "补齐 100 个随机 MLP 配置的监督训练（820.0 秒），按参数量与开发集 MSE 得到 20 点 Pareto 前沿（304–12,656 参数），等距选出 11 点进入 10 轮物理微调。",
+      "limitations": "架构随机分布与平滑标签为本地设定；监督 MSE 尺度不能与原文直接比较。",
+      "metrics_path": "directions/control/results/qudit-snap-search100-20261216/summary.json",
+      "run_path": "directions/control/results/qudit-snap-search100-20261216/run.json",
+      "paper_reproduced": false
     }
   ]
 }

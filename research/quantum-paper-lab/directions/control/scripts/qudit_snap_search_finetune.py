@@ -32,6 +32,26 @@ def select_records(records, count):
     return sorted(records, key=lambda r: (r['dev_mse'], r['index']))[:count]
 
 
+def pareto_frontier(records):
+    """Return the (parameters, development MSE) Pareto frontier in parameter order."""
+    frontier = []
+    for record in sorted(records, key=lambda r: (r['parameters'], r['dev_mse'], r['index'])):
+        if not frontier or record['dev_mse'] < frontier[-1]['dev_mse']:
+            frontier.append(record)
+    return frontier
+
+
+def select_pareto_records(records, count):
+    """Pick up to `count` evenly spaced configurations along the development Pareto frontier."""
+    frontier = pareto_frontier(records)
+    if count < 1:
+        raise ValueError('count must be positive')
+    if count >= len(frontier):
+        return frontier
+    positions = sorted({round(i * (len(frontier) - 1) / (count - 1)) for i in range(count)})
+    return [frontier[i] for i in positions]
+
+
 def fine_tune(model, params, center, scale, config, seed, rounds, batches, pool_size):
     loss, _ = physical_functions(config)
 
@@ -78,6 +98,8 @@ def main():
     parser.add_argument('--search', type=Path, required=True)
     parser.add_argument('--output', type=Path, required=True)
     parser.add_argument('--count', type=int, default=3)
+    parser.add_argument('--pareto', action='store_true',
+                        help='select evenly spaced points on the (parameters, dev MSE) Pareto frontier')
     parser.add_argument('--epochs', type=int, default=50)
     parser.add_argument('--batch', type=int, default=32)
     parser.add_argument('--rounds', type=int, default=10)
@@ -104,7 +126,7 @@ def main():
         raise ValueError('Retraining seed, epochs, and batch must match the search')
     if args.final_count < 1:
         parser.error('final-count must be positive')
-    selected = select_records(search['records'], args.count)
+    selected = select_pareto_records(search['records'], args.count) if args.pareto else select_records(search['records'], args.count)
     final_angles = np.random.default_rng(args.final_seed).uniform(-np.pi, np.pi, args.final_count)
     pool_angles = np.random.default_rng(args.seed + 2).uniform(-np.pi, np.pi, args.pool_size)
     if np.intersect1d(final_angles, np.concatenate((angles, pool_angles))).size:
@@ -113,7 +135,8 @@ def main():
     protocol = dict(status='running', paper_reproduced=False, command=sys.argv,
                     scope='Development-selected reduced SNAP search with fresh final angles',
                     physical_config=run['physical_config'], dataset_sha256=dataset_hash,
-                    selection='lowest development MSE; fixed final fine-tuning round',
+                    selection=('evenly spaced development Pareto frontier; fixed final fine-tuning round'
+                               if args.pareto else 'lowest development MSE; fixed final fine-tuning round'),
                     selected_indices=[r['index'] for r in selected],
                     historical_test_count=len(test_idx), final_count=args.final_count,
                     final_seed=args.final_seed, final_distribution='uniform(-pi, pi)',

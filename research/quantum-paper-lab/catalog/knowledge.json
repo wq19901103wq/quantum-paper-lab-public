@@ -793,7 +793,7 @@
     {
       "id": "source-navigation",
       "path": "../../references/README.md",
-      "title": "参考论文与收录范围",
+      "title": "飞书参考论文与订阅范围",
       "category": "sources",
       "summary": "外层论文收藏和资料入口。",
       "topic_ids": [
@@ -843,9 +843,9 @@
     {
       "id": "project-services",
       "path": "../../README.md",
-      "title": "公开研究知识库",
+      "title": "AI × 量子计算论文订阅",
       "category": "sources",
-      "summary": "从研究任务进入书目、源码与运行结果。",
+      "summary": "外层订阅、看板和服务配置。",
       "topic_ids": [
         "agent-navigation"
       ]
@@ -1369,7 +1369,7 @@
       "path": "directions/control/K_AGENTS_SYNTHETIC_COMPARISON.md",
       "title": "k-agents 合成结果判断：输入、论文对照与待评估条件",
       "category": "implementation",
-      "summary": "直接复用作者四类合成模型；说明输入与评分、GPT-4o 替代选型、JSON 修复分工和费用假设，原文 accuracy 与本地结果分别读取。",
+      "summary": "直接复用作者四类合成模型；说明输入与评分、GPT-4o 替代选型、JSON 修复分工、费用假设和账户访问限制，原文 accuracy 与本地结果分别读取。",
       "topic_ids": [
         "autonomous-experiments",
         "quantum-control",
@@ -6330,6 +6330,36 @@
       "summary": "对作者 NetCDF 和本地仿真按算法与规模重算整阵成功率。比较两批各 1,000 个初态的六档结果及首末变化。",
       "topic_ids": [
         "rearrangement"
+      ]
+    },
+    {
+      "id": "robust-ensemble-comparison",
+      "path": "directions/control/ROBUST_ENSEMBLE_COMPARISON.md",
+      "title": "鲁棒量子门两能级神经脉冲五种子重复",
+      "category": "implementation",
+      "summary": "补跑 4 个同预算种子后共 5 粒两能级神经脉冲轨迹，训练区间平均过程保真度 0.999844–0.999939。图 4 的 max(p₁)>0.99 区间均值为 [-14.567, 19.633] MHz，原文 [-16.5, 22.0] MHz，差值 +1.933 / -2.367 MHz。",
+      "topic_ids": [
+        "quantum-control"
+      ]
+    },
+    {
+      "id": "ppo-long-comparison",
+      "path": "directions/rearrangement/PPO_LONG_COMPARISON.md",
+      "title": "一维原子重排 PPO 续训至 139,264 步",
+      "category": "implementation",
+      "summary": "四组 PPO 从 73,728 续训至 139,264 步，确定性成功均为 0/1,000。按字面 argmax 采集的两组续训 6 回合全部超时、0 条成功轨迹；随机评估 95/100，成功子集搬运 118.8–119.6 次，原文 PPO 为 72±26 次。",
+      "topic_ids": [
+        "rearrangement"
+      ]
+    },
+    {
+      "id": "snap-search100-comparison",
+      "path": "directions/control/SNAP_SEARCH100_COMPARISON.md",
+      "title": "SNAP 100 配置架构搜索与开发集 Pareto 前沿",
+      "category": "implementation",
+      "summary": "补齐 100 个随机 MLP 配置的监督训练（820.0 秒），按参数量与开发集 MSE 得到 20 点 Pareto 前沿（304–12,656 参数），等距选出 11 点进入 10 轮物理微调。",
+      "topic_ids": [
+        "quantum-control"
       ]
     }
   ],
@@ -18162,6 +18192,7 @@
       "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12727508/",
       "version": "Nature 649, 39–46 (2026); online 2025-11-10; earlier arXiv:2506.20661 has a different title",
       "read_scope": "Fig. 2、相关正文与 Methods 的 Decoding、Loss detection、Benchmarking surface code；实时条件研究补读 Surface code、Processor clock speed 和 Feedforward in universal processing；未声称逐节精读整篇。 补读 Extended Data Fig. 8a/b 的图注与 Methods：Pauli模型、轮数抑制比及两子图的不同电路/解码器。",
+      "workspace_cache_path": "../../tmp/deep-reading/neutral-atom-decoding/architecture.xml",
       "related_source_ids": [
         "architecture-correction",
         "surface-code-archive"
@@ -18193,6 +18224,7 @@
       "version": "published 2025-06-24; updated 2025-06-25; record has no explicit version string",
       "license": "CC-BY-4.0",
       "read_scope": "完整 ZIP 已取得；展开125个原始文件，执行十配置全部100模型推理，以及原Notebook cells 16/19/21汇总。未重新训练，MLE使用作者缓存。 实时条件研究读取两份 memory_dataset.py、simulator.py、dense.py 及本地包装，确认末端测量输入依赖；未改作者源码。",
+      "workspace_cache_path": "../../tmp/deep-reading/neutral-atom-decoding/zenodo.json",
       "project_id": "surface-code-15685795",
       "document_ids": [
         "ed8a-shape-comparison"
@@ -18280,6 +18312,7 @@
       "commit": "daf81a10ed5d201c0bcaf6a1d5cdc6563a06b96c",
       "license": "MIT",
       "read_scope": "README、许可、pyproject、Snowflake 核心、Frugal/Forward 推进和收尾、相关集成测试。已安装 3.4.4，三文件 22 测试通过，完成小网格及仅 syndrome 重放；floor_bits 是 drop 时图边修正，pairs 混入真值。未接入原子丢失或硬件。 适配研究复读固定图构造、decode/drop/_load、FloorContact；所读入口没有逐轮 loss/herald、条件检查关系重建或已移出区域修订接口，不能推广为所有 UF 不支持擦除。",
+      "workspace_cache_path": "directions/qec/.upstream/localuf",
       "related_source_ids": [
         "snowflake-paper"
       ],
@@ -18299,7 +18332,8 @@
       "doi": "10.1038/s41467-023-42482-1",
       "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10624853/",
       "version": "Nature Communications 14, 7040, 2023-11-03; preprint arXiv:2209.08552",
-      "read_scope": "Europe PMC全文XML中的Sliding window decoding、Parallel window decoding、Fig.3–4和Data availability。已取得正文，未读取全部补充材料；作者列出的Stim电路和数据归档10.5281/zenodo.8422904未取得，未取得完整解码实现或重跑。"
+      "read_scope": "Europe PMC全文XML中的Sliding window decoding、Parallel window decoding、Fig.3–4和Data availability。已取得正文，未读取全部补充材料；作者列出的Stim电路和数据归档10.5281/zenodo.8422904未取得，未取得完整解码实现或重跑。",
+      "workspace_cache_path": "../../tmp/deep-reading/streaming-decoding/parallel-window.xml"
     },
     {
       "id": "cudaq-qec-streaming",
@@ -18309,7 +18343,8 @@
       "version": "commit 2026-10-30; accessed 2026-11-01",
       "commit": "9f128cbc1c2a6a19a05136dfb2b784ba995d0523",
       "license": "Apache-2.0 for the inspected public sliding_window source; no nv_fusion core source obtained",
-      "read_scope": "README、许可、sliding_window API、C++实现和头文件、decoder.cpp入队与结果处理、部分Python滑窗测试；nv_fusion仅API、性能文档和benchmark README。公开滑窗逐层输入但整段完成后才对外返回累计结果；未构建或运行。"
+      "read_scope": "README、许可、sliding_window API、C++实现和头文件、decoder.cpp入队与结果处理、部分Python滑窗测试；nv_fusion仅API、性能文档和benchmark README。公开滑窗逐层输入但整段完成后才对外返回累计结果；未构建或运行。",
+      "workspace_cache_path": "../../tmp/deep-reading/streaming-decoding/cudaq-qec"
     },
     {
       "id": "neutral-atom-ancilla-reuse",
@@ -18369,7 +18404,8 @@
       "title": "Stim 固定版表面码电路生成器",
       "url": "https://github.com/quantumlib/Stim/blob/v1.16.0/src/stim/gen/gen_surface_code.cc",
       "version": "v1.16.0; Apache-2.0; accessed 2026-11-01",
-      "read_scope": "无噪声surface_code:rotated_memory_z的门序、detector、observable；核对邻接次序和最后一轮边界。调用已安装库，不复制生成器。"
+      "read_scope": "无噪声surface_code:rotated_memory_z的门序、detector、observable；核对邻接次序和最后一轮边界。调用已安装库，不复制生成器。",
+      "workspace_cache_path": "../../tmp/deep-reading/neutral-atom-decoding/stim-v1.16.0-gen_surface_code.cc"
     },
     {
       "id": "surface-code-scaling-google-2023",
@@ -18379,6 +18415,7 @@
       "url": "https://arxiv.org/html/2207.06431v1",
       "version": "arXiv:2207.06431v1; Nature 614, 676–681 (2023)",
       "read_scope": "Nature 正式版图 3a–b、图注及相邻结果段，核对张量网络解码下两个码距的每轮逻辑错误率、拟合轮次和四区域平均。另读预印本 Fig. S11 的四层邻接次序和末端测量，用于中性原子 ED8a 所引 ref. 131 的 Stim 次序对照。",
+      "workspace_cache_path": "../../tmp/deep-reading/neutral-atom-decoding/ref131.html",
       "reading_url": "https://www.nature.com/articles/s41586-022-05434-1",
       "reading_version": "Nature 614, 676–681 (2023)，正式版"
     },
@@ -18433,6 +18470,7 @@
       "url": "https://github.com/luchris429/purejaxrl/tree/31756b197773a52db763fdbe6d635e4b46522a73",
       "version": "commit 31756b197773a52db763fdbe6d635e4b46522a73",
       "read_scope": "ppo_rnn.py的PPO/GRU训练结构由本地measurement_ppo.py适配；物理环境、连续动作及奖励由本地实现。通用框架不等于测量反馈论文作者的完整控制代码；本次仅整理已有复用关系。",
+      "workspace_cache_path": "../../tmp/research-all/purejaxrl/purejaxrl/ppo_rnn.py",
       "related_source_ids": [
         "measurement-feedback-cpl-supplement"
       ],
@@ -18690,7 +18728,8 @@
       ],
       "document_ids": [
         "cross-device-dot-tuning"
-      ]
+      ],
+      "workspace_cache_path": "references/ai-quantum/fulltext/moon-2020-published.pdf"
     },
     {
       "id": "moon-dot-tuning-supplement",
@@ -18709,7 +18748,8 @@
       ],
       "document_ids": [
         "cross-device-dot-tuning"
-      ]
+      ],
+      "workspace_cache_path": "references/ai-quantum/fulltext/moon-2020-supplement.pdf"
     },
     {
       "id": "moon-tuning-original-code",
@@ -20428,7 +20468,8 @@
       "reading_level": "full-main-text",
       "reading_date": "2026-11-14",
       "reading_version": "PDF 页边 arXiv:1212.4941v1 [quant-ph] 20 Dec 2012；首页署期 September 20, 2018，两者分别保留。",
-      "reading_url": "https://arxiv.org/pdf/1212.4941"
+      "reading_url": "https://arxiv.org/pdf/1212.4941",
+      "workspace_cache_path": "../../tmp/kimble-reading/nanofiber-trap-2012/corrections-complete.pdf"
     },
     {
       "id": "kimble-publication-g628m-22g28",
@@ -20535,7 +20576,8 @@
       "reading_level": "full-main-text",
       "reading_date": "2026-11-14",
       "reading_version": "arXiv:1203.5108v1（2012-03-22）；正式发表 PRL 109, 033603（2012-07-19）。另合读 1212.4941v1 corrections，版本日期差异见独立来源。",
-      "reading_url": "https://arxiv.org/pdf/1203.5108v1"
+      "reading_url": "https://arxiv.org/pdf/1203.5108v1",
+      "workspace_cache_path": "../../tmp/kimble-reading/nanofiber-trap-2012/arxiv-v1.pdf"
     },
     {
       "id": "kimble-publication-w5qs2-afz80",
@@ -20861,7 +20903,8 @@
       "reading_version": "arXiv:1011.0740v1，2010-11-02；附同版本 anc/Supplemental.pdf。正式卷期 Nature Physics 7, 159–165（2011-02）。",
       "reading_url": "https://arxiv.org/pdf/1011.0740v1",
       "reading_level": "full-main-text",
-      "reading_date": "2026-11-11"
+      "reading_date": "2026-11-11",
+      "workspace_cache_path": "../../tmp/kimble-reading/dielectric-boundary-2011/1011.0740v1.pdf"
     },
     {
       "id": "kimble-publication-1n2as-xw772",
@@ -20917,7 +20960,8 @@
       "reading_version": "arXiv:1007.1664v1；2010-07-09",
       "reading_url": "https://arxiv.org/pdf/1007.1664v1",
       "reading_level": "full-main-text",
-      "reading_date": "2026-11-11"
+      "reading_date": "2026-11-11",
+      "workspace_cache_path": "../../tmp/kimble-reading/four-memories-2010.pdf"
     },
     {
       "id": "kimble-publication-z73kc-ekz59",
@@ -21180,6 +21224,7 @@
       "reading_url": "https://arxiv.org/pdf/0903.0851v1",
       "reading_level": "full-main-text",
       "reading_date": "2026-11-11",
+      "workspace_cache_path": "../../tmp/kimble-reading/w-state-verification-2009.pdf",
       "paper_id": "doi:10.1088/1367-2630/11/6/063029"
     },
     {
@@ -21221,7 +21266,8 @@
       "reading_version": "Science 324(5928), 764–768（2009-05-08）；共同作者网站正式版 PDF，共 6 张物理页，含出版信息封面；封面下载日期 2009-06-07。",
       "reading_url": "https://pages.uoregon.edu/svanenk/papers/4photons.pdf",
       "reading_level": "full-main-text",
-      "reading_date": "2026-11-11"
+      "reading_date": "2026-11-11",
+      "workspace_cache_path": "../../tmp/kimble-reading/four-optical-modes-2009.pdf"
     },
     {
       "id": "kimble-publication-2x3yp-90t12",
@@ -21335,6 +21381,7 @@
       "abstract": "I thank Rodger Walser and his colleagues for organizing this conference to celebrate George\nSudarshan's birthday and landmark achievements in science. It is an honor for me to be here and\nalso a great pleasure to be back in Austin to join the chorus of the FOGS.\nI would like begin with a brief historical introduction and then turn to topics that we\nhaven't heard so much about thus far in the symposium, namely experiments in Quantum Optics.\nLet me remind you that blackbody radiation has had a profound impact on physics since the time\nof Planck. However, even in more modern times after the development of quantum mechanics\nand quantum electrodynamics, one really did not know how to describe the underlying field\nfluctuations as required for diverse interference phenomena. Emil Wolf laid critical foundations\nfor this enterprise with his theory of classical coherence developed in collaboration with Max\nBorn in their classic book Principles of Optics.\nA great challenge to the physics community was the experiment by R. H. Brown and R.\nQ. Twiss in 1956 [1], which led to a confusing and controversial time for photons and fields. In\n1958 Leonard Mandel helped to resolve the controversy by explaining how light fluctuations are\nconverted to photocurrents in the detection process, albeit in with a classical description of the\nfield [2]. The confusion arose from the effort to understand, on the one hand, interference\nphenomena that are expressed in terms of the complex amplitude of the electromagnetic field, for\nwhich only a classical description was available. On the other hand, quantum electrodynamics\nhad been developed based upon energy eigenstates (i.e., Fock states) with photons as quanta. It\nwas really difficult to understand how the electric and magnetic fields behave in terms of these\nquantum states. For example, the expectation value of any electromagnetic field is zero in a Fock\nstate. The confusion was compounded by the historic invention of the maser and laser and by the\npressing need for quantum theories of the dynamical processes of these and other laboratory\nadvances.",
       "abstract_scope": "官方元数据原摘要，用于检索；保存不表示逐篇精读。",
       "reading_level": "full-main-text",
+      "workspace_cache_path": "references/kimble/fulltext/7w4yz-vpp20/neoclassical-light-2009.pdf",
       "reading_version": "IOP 正式版，J. Phys.: Conf. Ser. 196, 012015 (2009)，9 页 PDF 含封面与 8 页正文。",
       "reading_url": "https://iopscience.iop.org/article/10.1088/1742-6596/196/1/012015/pdf",
       "reading_date": "2026-12-04"
@@ -21521,7 +21568,8 @@
       "reading_version": "arXiv:0712.3571v2；2007-12-23",
       "reading_url": "https://arxiv.org/pdf/0712.3571v2",
       "reading_level": "full-main-text",
-      "reading_date": "2026-11-11"
+      "reading_date": "2026-11-11",
+      "workspace_cache_path": "../../tmp/kimble-reading/entanglement-memory-2008.pdf"
     },
     {
       "id": "kimble-publication-24m7f-m9p88",
@@ -22161,7 +22209,8 @@
       "reading_version": "quant-ph/0510055v1；2005-10-07",
       "reading_url": "https://arxiv.org/pdf/quant-ph/0510055v1",
       "reading_level": "full-main-text",
-      "reading_date": "2026-11-11"
+      "reading_date": "2026-11-11",
+      "workspace_cache_path": "../../tmp/kimble-reading/remote-entanglement-2005.pdf"
     },
     {
       "id": "kimble-publication-38r5w-enf37",
@@ -22645,7 +22694,8 @@
       "reading_url": "https://page-one.springer.com/pdf/preview/10.1007/s11128-004-3104-2",
       "reading_version": "Springer 两页预览",
       "reading_date": "2026-12-07",
-      "reading_level": "publisher-preview"
+      "reading_level": "publisher-preview",
+      "workspace_cache_path": "references/kimble/fulltext/dn0ef-kxm68/publisher-preview.pdf"
     },
     {
       "id": "kimble-publication-bdsa7-fyz36",
@@ -22690,6 +22740,7 @@
       "reading_url": "https://arxiv.org/pdf/quant-ph/0309133v2",
       "reading_level": "full-main-text",
       "reading_date": "2026-11-11",
+      "workspace_cache_path": "../../tmp/kimble-reading/one-atom-laser-theory-2004-v2.pdf",
       "paper_id": "doi:10.1103/PhysRevA.70.023814"
     },
     {
@@ -23071,7 +23122,8 @@
       "reading_version": "quant-ph/0309199v1；2003-09-26",
       "reading_url": "https://arxiv.org/pdf/quant-ph/0309199v1",
       "reading_level": "full-main-text",
-      "reading_date": "2026-11-11"
+      "reading_date": "2026-11-11",
+      "workspace_cache_path": "../../tmp/kimble-reading/one-atom-laser-2003.pdf"
     },
     {
       "id": "kimble-publication-pvnjv-fzc80",
@@ -23174,7 +23226,8 @@
       "reading_version": "quant-ph/0305162v1；2003-05-27",
       "reading_url": "https://arxiv.org/pdf/quant-ph/0305162v1",
       "reading_level": "full-main-text",
-      "reading_date": "2026-11-11"
+      "reading_date": "2026-11-11",
+      "workspace_cache_path": "../../tmp/kimble-reading/photon-pairs-2003.pdf"
     },
     {
       "id": "kimble-publication-406vq-aq589",
@@ -23347,7 +23400,8 @@
       "reading_url": "https://page-one.springer.com/pdf/preview/10.1007/978-94-015-1258-9_8",
       "reading_version": "Springer 两页预览",
       "reading_date": "2026-12-07",
-      "reading_level": "publisher-preview"
+      "reading_level": "publisher-preview",
+      "workspace_cache_path": "references/kimble/fulltext/9yb58-0v867/publisher-preview.pdf"
     },
     {
       "id": "kimble-publication-9mt9p-85x62",
@@ -23378,7 +23432,8 @@
       "reading_url": "https://page-one.springer.com/pdf/preview/10.1007/978-1-4419-8907-9_208",
       "reading_version": "Springer 两页预览",
       "reading_date": "2026-12-07",
-      "reading_level": "publisher-preview"
+      "reading_level": "publisher-preview",
+      "workspace_cache_path": "references/kimble/fulltext/9mt9p-85x62/publisher-preview.pdf"
     },
     {
       "id": "kimble-publication-s4q6m-rak30",
@@ -23409,7 +23464,8 @@
       "reading_url": "https://page-one.springer.com/pdf/preview/10.1007/978-94-015-1258-9_9",
       "reading_version": "Springer 两页预览",
       "reading_date": "2026-12-07",
-      "reading_level": "publisher-preview"
+      "reading_level": "publisher-preview",
+      "workspace_cache_path": "references/kimble/fulltext/s4q6m-rak30/publisher-preview.pdf"
     },
     {
       "id": "kimble-publication-anvka-het62",
@@ -23469,7 +23525,8 @@
       "reading_url": "https://page-one.springer.com/pdf/preview/10.1007/978-1-4419-8907-9_3",
       "reading_version": "Springer 两页预览",
       "reading_date": "2026-12-07",
-      "reading_level": "publisher-preview"
+      "reading_level": "publisher-preview",
+      "workspace_cache_path": "references/kimble/fulltext/gj63n-xy918/publisher-preview.pdf"
     },
     {
       "id": "kimble-publication-2v25r-ty056",
@@ -23499,7 +23556,8 @@
       "reading_url": "https://page-one.springer.com/pdf/preview/10.1007/978-1-4419-8907-9_209",
       "reading_version": "Springer 两页预览",
       "reading_date": "2026-12-07",
-      "reading_level": "publisher-preview"
+      "reading_level": "publisher-preview",
+      "workspace_cache_path": "references/kimble/fulltext/2v25r-ty056/publisher-preview.pdf"
     },
     {
       "id": "kimble-publication-e57k4-bb344",
@@ -24071,7 +24129,8 @@
       "reading_url": "https://page-one.springer.com/pdf/preview/10.1007/978-3-662-07313-1_23",
       "reading_version": "Springer 两页预览",
       "reading_date": "2026-12-07",
-      "reading_level": "publisher-preview"
+      "reading_level": "publisher-preview",
+      "workspace_cache_path": "references/kimble/fulltext/9qv73-2zx70/publisher-preview.pdf"
     },
     {
       "id": "kimble-publication-q2b1f-3vk31",
@@ -24101,7 +24160,8 @@
       "reading_url": "https://page-one.springer.com/pdf/preview/10.1007/0-306-47097-7_35",
       "reading_version": "Springer 两页预览",
       "reading_date": "2026-12-07",
-      "reading_level": "publisher-preview"
+      "reading_level": "publisher-preview",
+      "workspace_cache_path": "references/kimble/fulltext/q2b1f-3vk31/publisher-preview.pdf"
     },
     {
       "id": "kimble-publication-wg0at-dgk67",
@@ -24140,7 +24200,8 @@
       "reading_url": "https://page-one.springer.com/pdf/preview/10.1007/978-94-015-1258-9_10",
       "reading_version": "Springer 两页预览",
       "reading_date": "2026-12-07",
-      "reading_level": "publisher-preview"
+      "reading_level": "publisher-preview",
+      "workspace_cache_path": "references/kimble/fulltext/wg0at-dgk67/publisher-preview.pdf"
     },
     {
       "id": "kimble-publication-ywdqa-h7q69",
@@ -24372,7 +24433,8 @@
       "reading_url": "https://page-one.springer.com/pdf/preview/10.1007/978-94-017-1454-9_10",
       "reading_version": "Springer 两页预览",
       "reading_date": "2026-12-07",
-      "reading_level": "publisher-preview"
+      "reading_level": "publisher-preview",
+      "workspace_cache_path": "references/kimble/fulltext/hpxsa-btx06/publisher-preview.pdf"
     },
     {
       "id": "kimble-publication-qw0qz-05a96",
@@ -24408,7 +24470,8 @@
       "reading_url": "https://page-one.springer.com/pdf/preview/10.1007/3-540-49208-9_34",
       "reading_version": "Springer 两页预览",
       "reading_date": "2026-12-07",
-      "reading_level": "publisher-preview"
+      "reading_level": "publisher-preview",
+      "workspace_cache_path": "references/kimble/fulltext/qw0qz-05a96/publisher-preview.pdf"
     },
     {
       "id": "kimble-publication-gt8tz-31r10",
@@ -24443,7 +24506,8 @@
       "reading_url": "https://page-one.springer.com/pdf/preview/10.1007/bfb0104385",
       "reading_version": "Springer 两页预览",
       "reading_date": "2026-12-07",
-      "reading_level": "publisher-preview"
+      "reading_level": "publisher-preview",
+      "workspace_cache_path": "references/kimble/fulltext/gt8tz-31r10/publisher-preview.pdf"
     },
     {
       "id": "kimble-publication-kda4a-teb03",
@@ -24847,6 +24911,7 @@
       "reading_url": "https://www-users.york.ac.uk/~sb54/papers/bk98.pdf",
       "reading_level": "full-main-text",
       "reading_date": "2026-11-11",
+      "workspace_cache_path": "../../tmp/kimble-reading/teleportation-theory-1998/bk98.pdf",
       "paper_id": "doi:10.1103/PhysRevLett.80.869"
     },
     {
@@ -25230,7 +25295,8 @@
       "reading_url": "https://page-one.springer.com/pdf/preview/10.1007/978-94-009-0313-5_41",
       "reading_version": "Springer 两页预览",
       "reading_date": "2026-12-07",
-      "reading_level": "publisher-preview"
+      "reading_level": "publisher-preview",
+      "workspace_cache_path": "references/kimble/fulltext/tvsy1-17t42/publisher-preview.pdf"
     },
     {
       "id": "kimble-publication-dk8kv-5pk32",
@@ -25325,7 +25391,8 @@
       "reading_url": "https://page-one.springer.com/pdf/preview/10.1007/978-1-4757-9742-8_25",
       "reading_version": "Springer 两页预览",
       "reading_date": "2026-12-07",
-      "reading_level": "publisher-preview"
+      "reading_level": "publisher-preview",
+      "workspace_cache_path": "references/kimble/fulltext/cd46p-ery14/publisher-preview.pdf"
     },
     {
       "id": "kimble-publication-mr0b3-e4b26",
@@ -25835,7 +25902,8 @@
       "reading_url": "https://page-one.springer.com/pdf/preview/10.1007/bfb0113566",
       "reading_version": "Springer 两页预览",
       "reading_date": "2026-12-07",
-      "reading_level": "publisher-preview"
+      "reading_level": "publisher-preview",
+      "workspace_cache_path": "references/kimble/fulltext/gkbpw-xhz03/publisher-preview.pdf"
     },
     {
       "id": "kimble-publication-ypf73-kdv61",
@@ -25868,7 +25936,8 @@
       "reading_url": "https://page-one.springer.com/pdf/preview/10.1007/bfb0113567",
       "reading_version": "Springer 两页预览",
       "reading_date": "2026-12-07",
-      "reading_level": "publisher-preview"
+      "reading_level": "publisher-preview",
+      "workspace_cache_path": "references/kimble/fulltext/ypf73-kdv61/publisher-preview.pdf"
     },
     {
       "id": "kimble-publication-0ejft-zsy08",
@@ -25904,7 +25973,8 @@
       "reading_url": "https://page-one.springer.com/pdf/preview/10.1007/bf00325015",
       "reading_version": "Springer 两页预览",
       "reading_date": "2026-12-07",
-      "reading_level": "publisher-preview"
+      "reading_level": "publisher-preview",
+      "workspace_cache_path": "references/kimble/fulltext/0ejft-zsy08/publisher-preview.pdf"
     },
     {
       "id": "kimble-publication-q9v2b-s9z44",
@@ -25939,7 +26009,8 @@
       "reading_url": "https://page-one.springer.com/pdf/preview/10.1007/bf00325016",
       "reading_version": "Springer 两页预览",
       "reading_date": "2026-12-07",
-      "reading_level": "publisher-preview"
+      "reading_level": "publisher-preview",
+      "workspace_cache_path": "references/kimble/fulltext/q9v2b-s9z44/publisher-preview.pdf"
     },
     {
       "id": "kimble-publication-x6hzp-11v78",
@@ -26385,7 +26456,8 @@
       "reading_url": "https://page-one.springer.com/pdf/preview/10.1007/978-1-4613-0847-8_185",
       "reading_version": "Springer 两页预览",
       "reading_date": "2026-12-07",
-      "reading_level": "publisher-preview"
+      "reading_level": "publisher-preview",
+      "workspace_cache_path": "references/kimble/fulltext/wv63d-m6d28/publisher-preview.pdf"
     },
     {
       "id": "kimble-publication-1ktnf-9xk68",
@@ -26686,7 +26758,8 @@
       "reading_url": "https://page-one.springer.com/pdf/preview/10.1007/978-1-4899-2548-0_16",
       "reading_version": "Springer 两页预览",
       "reading_date": "2026-12-07",
-      "reading_level": "publisher-preview"
+      "reading_level": "publisher-preview",
+      "workspace_cache_path": "references/kimble/fulltext/axr1p-yq436/publisher-preview.pdf"
     },
     {
       "id": "kimble-publication-2xhbf-kzw17",
@@ -26931,7 +27004,8 @@
       "reading_url": "https://page-one.springer.com/pdf/preview/10.1007/3-540-18035-4_59",
       "reading_version": "Springer 两页预览",
       "reading_date": "2026-12-07",
-      "reading_level": "publisher-preview"
+      "reading_level": "publisher-preview",
+      "workspace_cache_path": "references/kimble/fulltext/7kmtj-gz876/publisher-preview.pdf"
     },
     {
       "id": "kimble-publication-5b4xc-4w644",
@@ -26966,7 +27040,8 @@
       "reading_url": "https://page-one.springer.com/pdf/preview/10.1007/978-3-540-47973-4_36",
       "reading_version": "Springer 两页预览",
       "reading_date": "2026-12-07",
-      "reading_level": "publisher-preview"
+      "reading_level": "publisher-preview",
+      "workspace_cache_path": "references/kimble/fulltext/5b4xc-4w644/publisher-preview.pdf"
     },
     {
       "id": "kimble-publication-hqdv9-6nc92",
@@ -27066,7 +27141,8 @@
       "reading_url": "https://page-one.springer.com/pdf/preview/10.1007/978-3-642-46580-2_82",
       "reading_version": "Springer 两页预览",
       "reading_date": "2026-12-07",
-      "reading_level": "publisher-preview"
+      "reading_level": "publisher-preview",
+      "workspace_cache_path": "references/kimble/fulltext/s8bpe-dbt33/publisher-preview.pdf"
     },
     {
       "id": "kimble-publication-zy0mz-ys353",
@@ -27097,7 +27173,8 @@
       "reading_url": "https://page-one.springer.com/pdf/preview/10.1007/978-3-642-71407-8_6",
       "reading_version": "Springer 两页预览",
       "reading_date": "2026-12-07",
-      "reading_level": "publisher-preview"
+      "reading_level": "publisher-preview",
+      "workspace_cache_path": "references/kimble/fulltext/zy0mz-ys353/publisher-preview.pdf"
     },
     {
       "id": "kimble-publication-7ybj8-6vp14",
@@ -27332,7 +27409,8 @@
       "reading_url": "https://page-one.springer.com/pdf/preview/10.1007/978-3-642-46508-6_7",
       "reading_version": "Springer 两页预览",
       "reading_date": "2026-12-07",
-      "reading_level": "publisher-preview"
+      "reading_level": "publisher-preview",
+      "workspace_cache_path": "references/kimble/fulltext/w78bq-t9c92/publisher-preview.pdf"
     },
     {
       "id": "kimble-publication-a5m57-23b84",
@@ -27364,7 +27442,8 @@
       "reading_url": "https://page-one.springer.com/pdf/preview/10.1007/978-1-4684-4718-7_1",
       "reading_version": "Springer 两页预览",
       "reading_date": "2026-12-07",
-      "reading_level": "publisher-preview"
+      "reading_level": "publisher-preview",
+      "workspace_cache_path": "references/kimble/fulltext/a5m57-23b84/publisher-preview.pdf"
     },
     {
       "id": "kimble-publication-s0ht9-3sw13",
@@ -27427,7 +27506,8 @@
       "reading_url": "https://page-one.springer.com/pdf/preview/10.1007/3-540-12305-9_2",
       "reading_version": "Springer 两页预览",
       "reading_date": "2026-12-07",
-      "reading_level": "publisher-preview"
+      "reading_level": "publisher-preview",
+      "workspace_cache_path": "references/kimble/fulltext/sx58r-f9693/publisher-preview.pdf"
     },
     {
       "id": "kimble-publication-9zsaw-5h828",
@@ -27572,7 +27652,8 @@
       "reading_url": "https://page-one.springer.com/pdf/preview/10.1007/978-1-4757-0665-9_11",
       "reading_version": "Springer 两页预览",
       "reading_date": "2026-12-07",
-      "reading_level": "publisher-preview"
+      "reading_level": "publisher-preview",
+      "workspace_cache_path": "references/kimble/fulltext/y50kk-0sn75/publisher-preview.pdf"
     },
     {
       "id": "kimble-publication-ym6p1-qry54",
@@ -27608,7 +27689,8 @@
       "reading_version": "PRL 正式版扫描；1977-09-12",
       "reading_url": "https://authors.library.caltech.edu/records/ym6p1-qry54/files/KIMprl77.pdf",
       "reading_level": "full-main-text",
-      "reading_date": "2026-11-11"
+      "reading_date": "2026-11-11",
+      "workspace_cache_path": "../../tmp/kimble-reading/antibunching-1977.pdf"
     },
     {
       "id": "kimble-publication-6twrh-9cv50",
@@ -28281,7 +28363,8 @@
         "kimble-resources",
         "kimble-visual-guide"
       ],
-      "reading_date": "2026-11-20"
+      "reading_date": "2026-11-20",
+      "workspace_cache_path": "../../tmp/kimble-eight/scaling.html"
     },
     {
       "id": "related-optomechanical-organization-2025",
@@ -28318,6 +28401,7 @@
         "kimble-visual-guide"
       ],
       "reading_date": "2026-11-20",
+      "workspace_cache_path": "../../tmp/kimble-eight/organization.html",
       "supplementary_url": "https://static-content.springer.com/esm/art%3A10.1038%2Fs41567-025-02916-7/MediaObjects/41567_2025_2916_MOESM1_ESM.pdf",
       "data_urls": [
         "https://static-content.springer.com/esm/art%3A10.1038%2Fs41567-025-02916-7/MediaObjects/41567_2025_2916_MOESM2_ESM.xlsx",
@@ -28361,7 +28445,8 @@
         "kimble-resources",
         "kimble-visual-guide"
       ],
-      "reading_date": "2026-11-20"
+      "reading_date": "2026-11-20",
+      "workspace_cache_path": "../../tmp/kimble-eight/cooling.html"
     },
     {
       "id": "related-decay-ground-selection-2025",
@@ -28395,7 +28480,8 @@
         "kimble-resources",
         "kimble-visual-guide"
       ],
-      "reading_date": "2026-11-20"
+      "reading_date": "2026-11-20",
+      "workspace_cache_path": "../../tmp/kimble-eight/selection.html"
     },
     {
       "id": "related-steady-spin-order-2026",
@@ -28429,7 +28515,8 @@
         "kimble-resources",
         "kimble-visual-guide"
       ],
-      "reading_date": "2026-11-20"
+      "reading_date": "2026-11-20",
+      "workspace_cache_path": "../../tmp/kimble-eight/spin.html"
     },
     {
       "id": "related-polaron-polaritons-2026",
@@ -28465,7 +28552,8 @@
         "kimble-resources",
         "kimble-visual-guide"
       ],
-      "reading_date": "2026-11-20"
+      "reading_date": "2026-11-20",
+      "workspace_cache_path": "../../tmp/kimble-eight/polaron.html"
     },
     {
       "id": "related-constrained-cavity-2026",
@@ -28502,7 +28590,8 @@
         "kimble-resources",
         "kimble-visual-guide"
       ],
-      "reading_date": "2026-11-20"
+      "reading_date": "2026-11-20",
+      "workspace_cache_path": "../../tmp/kimble-eight/constrained.pdf"
     },
     {
       "id": "related-atomic-metalens-2025",
@@ -28540,7 +28629,8 @@
         "kimble-resources",
         "kimble-visual-guide"
       ],
-      "reading_date": "2026-11-20"
+      "reading_date": "2026-11-20",
+      "workspace_cache_path": "../../tmp/kimble-eight/metalens.html"
     },
     {
       "id": "related-markov-interferometry-2026",
@@ -28575,7 +28665,8 @@
         "kimble-lab",
         "kimble-resources",
         "kimble-visual-guide"
-      ]
+      ],
+      "workspace_cache_path": "../../tmp/kimble-reading/interferometry-formal.pdf"
     },
     {
       "id": "related-frequency-beamsplitter-2025",
@@ -28612,7 +28703,8 @@
         "kimble-lab",
         "kimble-resources",
         "kimble-visual-guide"
-      ]
+      ],
+      "workspace_cache_path": "../../tmp/kimble-reading/frequency-formal.pdf"
     },
     {
       "id": "related-moire-excitons-2025",
@@ -28648,7 +28740,8 @@
         "kimble-lab",
         "kimble-resources",
         "kimble-visual-guide"
-      ]
+      ],
+      "workspace_cache_path": "../../tmp/kimble-reading/moire-formal-combined.pdf"
     },
     {
       "id": "related-neural-radiance-2026",
@@ -28666,6 +28759,7 @@
       "reading_url": "https://arxiv.org/html/2605.04640v1",
       "url": "https://arxiv.org/abs/2605.04640",
       "publication_date": "2026-05-06",
+      "workspace_cache_path": "../../tmp/kimble-reading/neural-radiance-v1.html",
       "related_source_ids": [
         "kimble-publication-8ht4g-c2498",
         "kimble-publication-py97c-77k59",
@@ -28699,6 +28793,7 @@
       "reading_url": "https://arxiv.org/html/2504.17014v2",
       "url": "https://arxiv.org/abs/2504.17014",
       "publication_date": "2025-04-23",
+      "workspace_cache_path": "../../tmp/kimble-reading/laughlin-v2.html",
       "related_source_ids": [
         "kimble-publication-8ht4g-c2498",
         "kimble-publication-py97c-77k59",
@@ -28728,6 +28823,7 @@
       "license": "MIT",
       "version": "2026-11-20 阅读公开库说明与 LICENSE；未固定论文对应 commit",
       "read_scope": "论文所用通用库；读取许可与方法入口，尚未确认论文专用完整工程、逐图配置及结果数组。没有安装、运行或训练。",
+      "workspace_cache_path": "../../tmp/kimble-reading/jvmc-LICENSE.txt",
       "related_source_ids": [
         "related-neural-radiance-2026"
       ],
@@ -28749,6 +28845,7 @@
       "license": "CC-BY-4.0（归档元数据）",
       "version": "v1.1.0；2025-09-26；阅读于 2026-11-20",
       "read_scope": "clean2.zip 为 7315605 字节，MD5 0a5dfe6bdb68e6e34d906abbcb8f7694 与归档一致；193 项，含 Figure 1–18（9/11 合并）、TXT/JSON 数据与 other_lattices。只读目录、README 和部分计算/绘图脚本。Fig. 17 包内 Vquad0=10 与论文图注 Vharm0=3 不一致；完整锁定环境未确认，未运行或重算。",
+      "workspace_cache_path": "../../tmp/kimble-reading/laughlin-clean2-v1.1.0.zip",
       "related_source_ids": [
         "related-laughlin-arrays-2025"
       ],
@@ -28772,6 +28869,7 @@
       "reading_version": "arXiv:2309.08991v5 (2025-07-04); APS/CHORUS accepted manuscript, selected comparisons",
       "reading_url": "https://arxiv.org/html/2309.08991v5",
       "url": "https://doi.org/10.1103/PhysRevB.111.064424",
+      "workspace_cache_path": "../../tmp/kimble-reading/solid-bath-2025.html",
       "related_source_ids": [
         "kimble-publication-8ht4g-c2498",
         "related-moire-excitons-2025",
@@ -28805,6 +28903,7 @@
       "reading_version": "arXiv:2411.06791v1 (2024-11-11)",
       "reading_url": "https://arxiv.org/html/2411.06791v1",
       "url": "https://doi.org/10.1103/PhysRevA.111.043702",
+      "workspace_cache_path": "../../tmp/kimble-reading/lambda-relaxation-2025.html",
       "related_source_ids": [
         "kimble-publication-jd2vg-e0825",
         "related-decay-ground-selection-2025",
@@ -28843,6 +28942,7 @@
       "reading_version": "Science Advances 正式正文 (2026-01-23)；关键段落与 arXiv:2502.14658v1 (2025-02-20) 比较",
       "reading_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12829563/",
       "url": "https://doi.org/10.1126/sciadv.aea8571",
+      "workspace_cache_path": "../../tmp/kimble-reading/randomness-2026-final.html",
       "related_source_ids": [
         "kimble-publication-p0cr2-d6f76",
         "kimble-publication-5wrby-7j269",
@@ -28873,6 +28973,7 @@
       "license": "CC-BY-4.0（Zenodo 记录）；MIT（两处 GitHub LICENSE）",
       "version": "v1.0；2025-10-21；阅读于 2026-11-30。GitHub 分支未固定提交。",
       "read_scope": "只取得 Zenodo 元数据：QuantumNPA-scalar_extension.zip 40990 字节、Bilocality_randomness-main.zip 634155 字节，下载返回 403。已读 GiorgioMinati/Bilocality_randomness 根目录和 MIT 许可，以及 GiorgioMinati/QuantumNPA 的 scalar_extension 分支 README、目录和 MIT 许可；exp_data 内部、完整源码、逐图设置与锁定环境未读，归档和当前分支等价性未确认。未运行程序。",
+      "workspace_cache_path": "../../tmp/kimble-reading/randomness-2026-zenodo.json",
       "related_source_ids": [
         "related-network-randomness-2026"
       ],
@@ -28972,7 +29073,8 @@
       ],
       "document_ids": [
         "autonomous-experiments-feasibility"
-      ]
+      ],
+      "workspace_cache_path": null
     },
     {
       "id": "arxiv:2611.02269",
@@ -29047,7 +29149,8 @@
         "role": "main",
         "pages": 20,
         "sha256": "ce72e3af53daeea7a16df1251b8f8cbbf9111053e77c1328e6598e7a9e67ab25"
-      }
+      },
+      "workspace_cache_path": "references/ai-quantum/fulltext/2611.06605.pdf"
     },
     {
       "id": "doi:10.1088/2058-9565/aebdc4",
@@ -29329,7 +29432,8 @@
         "role": "main",
         "pages": 15,
         "sha256": "10f50c4d23b916068cb5e0de5e77db100bbaf33b8355da61dfaddcd4d61f2a59"
-      }
+      },
+      "workspace_cache_path": "references/ai-quantum/fulltext/quant-ph-0403025v2.pdf"
     },
     {
       "id": "arxiv:2601.05113",
@@ -29362,7 +29466,8 @@
         "role": "main",
         "pages": 9,
         "sha256": "ec39199d784f56c8abb2fd7908bd3f943097e815aca257e2cabc583caed286d7"
-      }
+      },
+      "workspace_cache_path": "references/ai-quantum/fulltext/s41534-026-01362-4.pdf"
     },
     {
       "id": "arxiv:2611.18504",
@@ -29400,7 +29505,8 @@
         "role": "main",
         "pages": 24,
         "sha256": "34962208931a2ebbb19dffdf721f6fa481af91072aebebbbb192ab97fbead417"
-      }
+      },
+      "workspace_cache_path": "references/ai-quantum/fulltext/2611.18504v2.pdf"
     },
     {
       "id": "doi:10.1088/2058-9565/aebd16",
@@ -29895,7 +30001,8 @@
       "document_ids": [
         "kimble-reading-index"
       ],
-      "pages": "734-737"
+      "pages": "734-737",
+      "workspace_cache_path": "references/kimble/fulltext/cited-riebe-ion-teleportation-2004/cited-riebe-ion-teleportation-2004.pdf"
     },
     {
       "id": "cited-barrett-ion-teleportation-2004",
@@ -29937,7 +30044,8 @@
       "document_ids": [
         "kimble-reading-index"
       ],
-      "pages": "737-739"
+      "pages": "737-739",
+      "workspace_cache_path": "references/kimble/fulltext/cited-barrett-ion-teleportation-2004/cited-barrett-ion-teleportation-2004.pdf"
     },
     {
       "id": "cited-li-dense-coding-2002",
@@ -29977,6 +30085,7 @@
         "kimble-reading-index"
       ],
       "article_number": "047904",
+      "workspace_cache_path": "references/kimble/fulltext/cited-li-dense-coding-2002/cited-li-dense-coding-2002.pdf",
       "citations": [
         {
           "source_id": "kimble-publication-ar1s5-xbt97",
@@ -30029,6 +30138,7 @@
         "kimble-reading-index"
       ],
       "article_number": "043601",
+      "workspace_cache_path": "references/kimble/fulltext/cited-bowen-cv-entanglement-2003/cited-bowen-cv-entanglement-2003.pdf",
       "citations": [
         {
           "source_id": "cited-duan-cv-inseparability-2000",
@@ -30081,7 +30191,8 @@
       "document_ids": [
         "kimble-reading-index"
       ],
-      "pages": "2722-2725"
+      "pages": "2722-2725",
+      "workspace_cache_path": "references/kimble/fulltext/cited-duan-cv-inseparability-2000/cited-duan-cv-inseparability-2000.pdf"
     },
     {
       "id": "arxiv:1805.00654",
@@ -30110,7 +30221,8 @@
         "role": "main",
         "pages": 8,
         "sha256": "8787c77374a03def396e1ec61dbc360764591d668b4ba86c8bbe037e7f589e46"
-      }
+      },
+      "workspace_cache_path": "references/ai-quantum/fulltext/1805.00654.pdf"
     },
     {
       "id": "arxiv:1507.04964",
@@ -30145,6 +30257,7 @@
         "pages": 6,
         "sha256": "1ca20a7a76be0a4efbf113df33347bd750379d197a530d0c9ea84c8132e251a3"
       },
+      "workspace_cache_path": "references/ai-quantum/fulltext/1507.04964.pdf",
       "document_ids": [
         "gpt-cross-paper-comparison"
       ]
@@ -30175,6 +30288,7 @@
         "pages": 19,
         "sha256": "017a24aad62c23d191ea8e12a4c42f2b0d4d54489d0188138e713e680393b6e0"
       },
+      "workspace_cache_path": "references/ai-quantum/fulltext/1908.08495.pdf",
       "document_ids": [
         "gpt-cross-paper-comparison"
       ]
@@ -30202,7 +30316,8 @@
         "role": "main",
         "pages": 12,
         "sha256": "734cbff8109f0dded7b55b1e720b43cb3b40f32d79f90eff665e3c355089d90f"
-      }
+      },
+      "workspace_cache_path": "references/ai-quantum/fulltext/2003.00346.pdf"
     },
     {
       "id": "arxiv:2312.07391",
@@ -30229,7 +30344,8 @@
       },
       "alternate_titles": [
         "Boosting the Gottesman-Kitaev-Preskill quantum error correction with non-Markovian feedback"
-      ]
+      ],
+      "workspace_cache_path": "references/ai-quantum/fulltext/2312.07391.pdf"
     },
     {
       "id": "arxiv:1802.05267",
@@ -30252,7 +30368,8 @@
         "role": "main",
         "pages": 15,
         "sha256": "6b48969b89e86418f7488395de3a69a63e9c5dedb740470a18dab23ac45da542"
-      }
+      },
+      "workspace_cache_path": "references/ai-quantum/fulltext/1802.05267.pdf"
     },
     {
       "id": "arxiv:1910.09200",
@@ -30274,7 +30391,8 @@
         "role": "main",
         "pages": 10,
         "sha256": "0b9945c51cfd08afd2ce57c11d65bc0c911ea060e772400755818bf304e1199d"
-      }
+      },
+      "workspace_cache_path": "references/ai-quantum/fulltext/1910.09200.pdf"
     },
     {
       "id": "arxiv:2210.16715",
@@ -30309,7 +30427,8 @@
       },
       "alternate_titles": [
         "Realizing a deep reinforcement learning agent discovering real-time feedback control strategies for a quantum system"
-      ]
+      ],
+      "workspace_cache_path": "references/ai-quantum/fulltext/2210.16715.pdf"
     },
     {
       "id": "arxiv:1602.08159",
@@ -30347,7 +30466,8 @@
       },
       "alternate_titles": [
         "Harnessing disordered quantum dynamics for machine learning"
-      ]
+      ],
+      "workspace_cache_path": "references/ai-quantum/fulltext/1602.08159.pdf"
     },
     {
       "id": "arxiv:1803.04574",
@@ -30371,7 +30491,8 @@
         "role": "main",
         "pages": 15,
         "sha256": "32e4d62d1f4e907d09e1b021a714d2083b5575c90f8943f869036b84e831b35f"
-      }
+      },
+      "workspace_cache_path": "references/ai-quantum/fulltext/1803.04574.pdf"
     },
     {
       "id": "arxiv:2111.10956",
@@ -30394,7 +30515,8 @@
         "role": "main",
         "pages": 19,
         "sha256": "2c206ecf103a4b007b17895cefd8599c30ef80b815ed21b14eddf6bfa4e758f2"
-      }
+      },
+      "workspace_cache_path": "references/ai-quantum/fulltext/2111.10956.pdf"
     },
     {
       "id": "arxiv:2509.11370",
@@ -30417,7 +30539,8 @@
         "role": "main",
         "pages": 12,
         "sha256": "acca7ffedcb4870a3ef9957d33ce4febeb08bbecdf9e22df74253ab69dacb776"
-      }
+      },
+      "workspace_cache_path": "references/ai-quantum/fulltext/2509.11370.pdf"
     },
     {
       "id": "arxiv:2407.09308",
@@ -30441,7 +30564,8 @@
       },
       "alternate_titles": [
         "A digital-analog quantum genetic algorithm using Rydberg atom arrays"
-      ]
+      ],
+      "workspace_cache_path": "references/ai-quantum/fulltext/2407.09308.pdf"
     },
     {
       "id": "arxiv:2401.02940",
@@ -30469,7 +30593,8 @@
         "role": "main",
         "pages": 22,
         "sha256": "c33775afe5d6462f61e0fba8e6561400f7ef2637c072773e7337e39d9c9196ba"
-      }
+      },
+      "workspace_cache_path": "references/ai-quantum/fulltext/2401.02940.pdf"
     },
     {
       "id": "arxiv:2005.01144",
@@ -30491,7 +30616,8 @@
         "role": "main",
         "pages": 10,
         "sha256": "a5952ca5ce100a8b1f98fc2e72a3ffc4a993756a1a9ff82935cdd1134a85f5e2"
-      }
+      },
+      "workspace_cache_path": "references/ai-quantum/fulltext/2005.01144.pdf"
     },
     {
       "id": "arxiv:2104.14539",
@@ -30519,7 +30645,8 @@
       },
       "related_source_ids": [
         "sivak-quantum-control-rl"
-      ]
+      ],
+      "workspace_cache_path": "references/ai-quantum/fulltext/2104.14539.pdf"
     },
     {
       "id": "arxiv:2211.09116",
@@ -30554,7 +30681,8 @@
       },
       "related_source_ids": [
         "sivak-quantum-control-rl"
-      ]
+      ],
+      "workspace_cache_path": "references/ai-quantum/fulltext/2211.09116.pdf"
     },
     {
       "id": "arxiv:2402.17761",
@@ -30601,7 +30729,8 @@
       },
       "related_source_ids": [
         "zen-rlftqc"
-      ]
+      ],
+      "workspace_cache_path": "references/ai-quantum/fulltext/2402.17761.pdf"
     },
     {
       "id": "arxiv:2511.12482",
@@ -30629,7 +30758,8 @@
       },
       "related_source_ids": [
         "yin-grlcode"
-      ]
+      ],
+      "workspace_cache_path": "references/ai-quantum/fulltext/2511.12482.pdf"
     },
     {
       "id": "sivak-quantum-control-rl",
@@ -30693,7 +30823,8 @@
       },
       "alternate_titles": [
         "Neural Network Decoders For Qubit Loss"
-      ]
+      ],
+      "workspace_cache_path": "references/ai-quantum/fulltext/2611.34891.pdf"
     },
     {
       "id": "arxiv:2611.15104",
@@ -30723,7 +30854,8 @@
         "role": "main",
         "pages": 14,
         "sha256": "748898beba55be55cb5532e50d6205fea8ea57bebddaec69806c497be7611055"
-      }
+      },
+      "workspace_cache_path": "references/ai-quantum/fulltext/2611.15104.pdf"
     },
     {
       "id": "arxiv:2611.31607",
@@ -30749,7 +30881,8 @@
       },
       "related_source_ids": [
         "guang-duet"
-      ]
+      ],
+      "workspace_cache_path": "references/ai-quantum/fulltext/2611.31607.pdf"
     },
     {
       "id": "guang-duet",
@@ -30791,7 +30924,8 @@
       ],
       "document_ids": [
         "noise-adapted-surface-codes"
-      ]
+      ],
+      "workspace_cache_path": "references/ai-quantum/fulltext/nautrup-2019-published.pdf"
     },
     {
       "id": "squab-bmark",
@@ -30832,7 +30966,8 @@
       ],
       "document_ids": [
         "neural-belief-propagation"
-      ]
+      ],
+      "workspace_cache_path": "references/ai-quantum/fulltext/liu-poulin-2019-v2.pdf"
     },
     {
       "id": "ogawa-quantum-neural-bp",
@@ -30877,7 +31012,8 @@
         "role": "main",
         "pages": 19,
         "sha256": "eb56e856ac51b2aee25abb1b009ecff55422affc572706a0fdd0e04064cad1af"
-      }
+      },
+      "workspace_cache_path": "references/ai-quantum/fulltext/stein-2026-published.pdf"
     },
     {
       "id": "arxiv:2607.28422",
@@ -30902,7 +31038,8 @@
         "role": "main",
         "pages": 16,
         "sha256": "9f9bd5fd62634ccf42c0f3f27cfeddc04e5a4746be65f3a2f06c9dce3fd11e92"
-      }
+      },
+      "workspace_cache_path": "references/ai-quantum/fulltext/2607.28422v3.pdf"
     },
     {
       "id": "doi:10.5281/zenodo.22673884",
@@ -30960,7 +31097,8 @@
         "role": "main",
         "pages": 10,
         "sha256": "ef83683d6026cd4375466d13a16f9bbfa0a5bf6ea25739b1ceba6b5aef272d81"
-      }
+      },
+      "workspace_cache_path": "references/ai-quantum/fulltext/2504.16999-journal.pdf"
     },
     {
       "id": "auctopus-engine-code",
@@ -30975,7 +31113,8 @@
       ],
       "document_ids": [
         "autonomous-experiments-feasibility"
-      ]
+      ],
+      "workspace_cache_path": null
     },
     {
       "id": "arxiv:1703.10793",
@@ -30995,7 +31134,8 @@
       "reading_date": "2026-12-11",
       "document_ids": [
         "schuld-interference-comparison"
-      ]
+      ],
+      "workspace_cache_path": "references/ai-quantum/fulltext/1703.10793v2.pdf"
     },
     {
       "id": "schuld-interference-qasm",
@@ -31009,7 +31149,8 @@
       "document_ids": [
         "schuld-interference-comparison"
       ],
-      "read_scope": "old_qasm_files 的两个原始输入，与表 I 对照。"
+      "read_scope": "old_qasm_files 的两个原始输入，与表 I 对照。",
+      "workspace_cache_path": null
     },
     {
       "id": "arxiv:1204.4221",
@@ -31949,7 +32090,7 @@
         "fit-anomalies.json": "作者拟合捕获异常并写入失败提示的分支；冲突在生成标签与输入提示之间，未证明标签错误。保留原标签，主统计不删除，异常子集另列。",
         "scoring-conflicts.json": "作者评分规则、异常提示进入各方法的路径及条件敏感度；上限只适用于固定标签、完整分母且仅列出输出改变的情形，不是实测下降。字段用例是评分语义测试，不是模型预测。",
         "paper-reference.json": "原图标注百分数、补充预算及作者 Notebook 缓存输出；不是本地 accuracy，作者实际分组分母尚不能恢复。",
-        "model-selection.json": "替代模型与官方服务的研究选型、参数、来源、退役期限和离线费用假设；不是执行配置或调用结果。图像费用估算不是总价。",
+        "model-selection.json": "替代模型与官方服务的研究选型、参数、来源、退役期限和离线费用假设；不是执行配置或调用结果。区分文档支持与账户访问，图像费用估算不是总价。",
         "input-check.json": "数组、图片和请求依赖等输入检查；通过不代表模型判断正确。"
       },
       "metrics": {
@@ -31959,7 +32100,7 @@
       },
       "selection": "按原文每类每标签 100 索引，np.random.seed(i)，任务/标签独立进程；保留全部索引、标签和异常，不按拟合或结果筛选。作者 zero/few-shot 依次生成；调用与重试随机消耗省去，不能保证历史逐位一致。",
       "missing_conditions": [
-        "尚无真实模型判断；论文别名已退役，替代型号与官方服务已记录于 model-selection.json，未执行模型判断。保留重建依赖的主判断/JSON 修复分工；固定快照不能恢复论文历史权重。",
+        "尚无真实模型判断；论文别名已退役，替代型号与官方服务已记录于 model-selection.json，账户访问尚未确认。保留重建依赖的主判断/JSON 修复分工；固定快照不能恢复论文历史权重。",
         "本地环境是依赖重建而非作者锁文件；共振拟合异常根因未确认。标签和评分规则、失败提示传播路径已查清，实际准确率影响待模型输出。",
         "原文预算与 CLI 默认值不同；作者缓存总行数不足以恢复各组真实分母，无法断言 Fig. 3 来自原文完整预算。",
         "实际评估还需记录依赖替换、空字段与整条缺失、JSON 修复、重试、费用与分子分母；待响应标记和认证失败不送入评分，不能计模型判断错误。"

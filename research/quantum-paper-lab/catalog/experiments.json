@@ -2917,6 +2917,27 @@
       "environment": "../control/.deps/bk98",
       "script": "scripts/atommovr_scale.py",
       "scope": "对作者 NetCDF 和本地仿真按算法与规模重算整阵成功率。比较两批各 1,000 个初态的六档结果及首末变化。"
+    },
+    {
+      "id": "control-robust-ensemble",
+      "direction": "control",
+      "environment": ".deps/bk98",
+      "script": "scripts/robust_ensemble.py",
+      "scope": "汇总五粒独立种子的两能级神经脉冲训练，对照正文图 4 的 0.99 转移率区间。"
+    },
+    {
+      "id": "rearrangement-ppo-long",
+      "direction": "rearrangement",
+      "environment": ".venv-rl",
+      "script": "scripts/ppo_long.py",
+      "scope": "汇总四组 PPO 续训至 139,264 步的确定性/随机成功率与搬运数，对照 Table 3。"
+    },
+    {
+      "id": "control-qudit-snap-search100",
+      "direction": "control",
+      "environment": "../compilation/.venv",
+      "script": "scripts/qudit_snap_pareto.py",
+      "scope": "汇总 100 配置 SNAP MLP 搜索的开发集 Pareto 前沿。"
     }
   ]
 }

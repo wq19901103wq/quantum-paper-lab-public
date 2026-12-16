@@ -1,0 +1,136 @@
+{
+  "scope": "Equal-budget 2x2 PPO continuation from 73,728 to 139,264 steps on 50-site 1D rearrangement",
+  "paper_reference": {
+    "table": "arXiv:2401.04893v1 Table 3, N=50",
+    "ppo_moves": [
+      72.0,
+      26.0
+    ],
+    "astar_moves": 75.0
+  },
+  "rows": [
+    {
+      "branch": "sb3_default",
+      "argmax_collection": false,
+      "one_step_critic": false,
+      "total_timesteps": 139264,
+      "continuation_episodes": 16,
+      "continuation_successes": 12,
+      "deterministic_successes": 0,
+      "deterministic_episodes": 1000,
+      "stochastic_successes": 21,
+      "stochastic_episodes": 100,
+      "stochastic_moves_mean": 93.04761904761905,
+      "stochastic_moves_std": 27.269903172685066,
+      "stochastic_moves_minus_paper_ppo": 21.04761904761905,
+      "valid_action_fraction": 0.012012789975211522
+    },
+    {
+      "branch": "one_step_critic",
+      "argmax_collection": false,
+      "one_step_critic": true,
+      "total_timesteps": 139264,
+      "continuation_episodes": 10,
+      "continuation_successes": 7,
+      "deterministic_successes": 0,
+      "deterministic_episodes": 1000,
+      "stochastic_successes": 67,
+      "stochastic_episodes": 100,
+      "stochastic_moves_mean": 120.77611940298507,
+      "stochastic_moves_std": 26.78920004886772,
+      "stochastic_moves_minus_paper_ppo": 48.776119402985074,
+      "valid_action_fraction": 0.023150335875535156
+    },
+    {
+      "branch": "argmax_collection",
+      "argmax_collection": true,
+      "one_step_critic": false,
+      "total_timesteps": 139264,
+      "continuation_episodes": 6,
+      "continuation_successes": 0,
+      "deterministic_successes": 0,
+      "deterministic_episodes": 1000,
+      "stochastic_successes": 95,
+      "stochastic_episodes": 100,
+      "stochastic_moves_mean": 119.58947368421053,
+      "stochastic_moves_std": 29.591723518306175,
+      "stochastic_moves_minus_paper_ppo": 47.58947368421053,
+      "valid_action_fraction": 0.05147567887587713
+    },
+    {
+      "branch": "argmax_one_step",
+      "argmax_collection": true,
+      "one_step_critic": true,
+      "total_timesteps": 139264,
+      "continuation_episodes": 6,
+      "continuation_successes": 0,
+      "deterministic_successes": 0,
+      "deterministic_episodes": 1000,
+      "stochastic_successes": 95,
+      "stochastic_episodes": 100,
+      "stochastic_moves_mean": 118.82105263157895,
+      "stochastic_moves_std": 31.845364052655086,
+      "stochastic_moves_minus_paper_ppo": 46.82105263157895,
+      "valid_action_fraction": 0.06949882623813772
+    }
+  ],
+  "source_metrics_sha256": "3ad43a1c0c40983c06baaeec7eb15cd57f2986a1eb68413960aa1f226081fbd6",
+  "source_config": {
+    "paper": "https://arxiv.org/html/2401.04893v1",
+    "version": "arXiv:2401.04893v1, 2024-01-10",
+    "source_html_sha256": "a7a205bb5fab482a910350e5266095966a41d7d0128e8a5ad5e874000d19727d",
+    "method_sources": {
+      "collection": "Section 3: choose argmax action",
+      "actor": "Equation 5: GAE, lambda=.95",
+      "critic": "Equations 3 and 7: one-step TD target / squared error",
+      "optimizer": "Algorithm 2 line 8: Adam"
+    },
+    "paper_50_site_results": {
+      "table_3_ppo_moves_mean": 72,
+      "table_3_ppo_moves_std": 26,
+      "table_3_astar_moves_mean": 75,
+      "table_3_astar_moves_std": 28,
+      "section_4_accuracy_approx": 0.9,
+      "accuracy_definition": "valid moves / attempted actions, not success rate"
+    },
+    "unchanged": {
+      "sites": 50,
+      "learning_rate": 0.0002,
+      "gamma": 0.98,
+      "gae_lambda": 0.95,
+      "n_steps": 32,
+      "batch_size": 32,
+      "n_epochs": 8,
+      "clip_range": 0.2,
+      "normalize_advantage": true,
+      "ent_coef": 0.0,
+      "vf_coef": 0.5,
+      "max_grad_norm": 0.5,
+      "optimizer": "SB3 Adam defaults (eps=1e-5, betas=(.9,.999))",
+      "reward": "existing additive interpretation; see reward_check"
+    },
+    "conventions": [
+      "Actor GAE is unchanged; only critic returns are replaced.",
+      "TD targets are detached values from rollout, fixed across 8 optimization epochs. Paper does not specify target detachment/recomputation.",
+      "True termination has zero bootstrap; timeout uses terminal observation value exactly once, following SB3.",
+      "Argmax collection is a literal interpretation of Section 3, not standard on-policy sampling from the categorical PPO distribution.",
+      "All four branches retain SB3 BatchNorm eval during collection and train during updates. Mode probes restore all weights and buffers."
+    ],
+    "unresolved": [
+      "Reward precedence and repeated occupancy payment lack author source confirmation.",
+      "Algorithm 2 line 10 mixes critic phi with actor theta-prime; different output dimensions preclude literal parameter interpolation. Table 2 calls tau a learning rate, Algorithm 2 uses it as a mixing coefficient. No target-network soft update is guessed.",
+      "Adam is confirmed; clipping epsilon, Adam betas/epsilon, normalization and target gradient semantics are unreported.",
+      "No author weights, original seeds or A* implementation; Table 3 failure denominator is unclear.",
+      "Only 50-site PPO and a small continuation budget; not 10000 training episodes, 2D hierarchy or hardware validation."
+    ]
+  },
+  "versions": {
+    "python": "3.11.15"
+  },
+  "paper_reproduced": false,
+  "limitations": [
+    "Deterministic policies remain 0/1,000 across all four branches because of invalid-action loops.",
+    "Stochastic evaluation uses 100 episodes with a larger denominator than the earlier 32-episode diagnostic; successful-subset moves are not the paper selection rule.",
+    "Author reward aggregation, network and full 10,000-episode budget remain unconfirmed."
+  ]
+}

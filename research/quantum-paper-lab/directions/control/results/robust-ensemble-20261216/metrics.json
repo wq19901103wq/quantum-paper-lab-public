@@ -1,0 +1,161 @@
+{
+  "scope": "Independent 10,000-update two-level neural-pulse seeds (Appendix E.2 setup, batch 128, lr 0.001)",
+  "seed_count": 5,
+  "seeds": [
+    42,
+    43,
+    44,
+    45,
+    46
+  ],
+  "training_budget": "10,000 Adam updates per seed; last iterate kept, no test-set selection",
+  "fig4_reference": {
+    "max_p1_gt_099_mhz": [
+      -16.5,
+      22.0
+    ],
+    "note": "Paper Fig. 4 main text; DRAG 20 ns band [-13.5, 5] MHz not simulated (three-level AC Stark calibration missing)."
+  },
+  "summary": {
+    "mean_loss": {
+      "mean": 8.67958414874796e-05,
+      "std": 2.898573137667665e-05,
+      "min": 4.366961207348577e-05,
+      "max": 0.00011667028026702663
+    },
+    "mean_process_fidelity_xy": {
+      "mean": 0.9998824006230445,
+      "std": 3.843112541340728e-05,
+      "min": 0.9998443063177359,
+      "max": 0.999939172577671
+    },
+    "min_process_fidelity_xy": {
+      "mean": 0.9988806468827496,
+      "std": 0.0005085790354354427,
+      "min": 0.9984045608150238,
+      "max": 0.9996705017714723
+    },
+    "mean_max_transfer": {
+      "mean": 0.99975136394574,
+      "std": 9.165220849560603e-05,
+      "min": 0.9996416633844161,
+      "max": 0.9998637667609857
+    },
+    "min_max_transfer": {
+      "mean": 0.9966338923686603,
+      "std": 0.0018461926591512468,
+      "min": 0.9947745188287846,
+      "max": 0.9993544506820041
+    },
+    "band_mhz_min_transfer": {
+      "mean": 0.9966338923686603,
+      "std": 0.0018461926591512468,
+      "min": 0.9947745188287846,
+      "max": 0.9993544506820041
+    },
+    "fig4_gt099_interval_mhz": {
+      "mean": [
+        -14.566666666666666,
+        19.633333333333333
+      ],
+      "std": [
+        0.7532337692317781,
+        0.6682273398909819
+      ],
+      "paper": [
+        -16.5,
+        22.0
+      ],
+      "mean_minus_paper": [
+        1.9333333333333336,
+        -2.366666666666667
+      ]
+    }
+  },
+  "per_seed": [
+    {
+      "seed": 42,
+      "mean_loss": 0.00011667028026702663,
+      "mean_process_fidelity_xy": 0.9998443063177359,
+      "min_process_fidelity_xy": 0.9984596684339959,
+      "mean_max_transfer": 0.9996832098241124,
+      "min_max_transfer": 0.9947745188287846,
+      "band_mhz_min_transfer": 0.9947745188287846,
+      "fig4_gt099_interval_mhz": [
+        -13.916666666666666,
+        19.333333333333332
+      ],
+      "config_sha256": "38cc30aff1a693552004ec1baa5912f8102cf4e1527e71961d4f6ba72512efa7",
+      "curves_sha256": "e8b6f76ce97099fc9430a77ca7369ac01e8b51aa39b54f19bb1d9d0fbfdf3eb7"
+    },
+    {
+      "seed": 43,
+      "mean_loss": 9.453846674110526e-05,
+      "mean_process_fidelity_xy": 0.9998827570934984,
+      "min_process_fidelity_xy": 0.9989106715613536,
+      "mean_max_transfer": 0.9998168385091111,
+      "min_max_transfer": 0.9970265021491811,
+      "band_mhz_min_transfer": 0.9970265021491811,
+      "fig4_gt099_interval_mhz": [
+        -14.5,
+        19.416666666666668
+      ],
+      "config_sha256": "7a13bf98c1ee52702a35e74f6a2251d3e02e45488ff208a746e92e0701005bdc",
+      "curves_sha256": "96d243b2f08c7ff8899a390415b653656f41fec0c0ccb84b6034fb0fcf5994a7"
+    },
+    {
+      "seed": 44,
+      "mean_loss": 7.322233426376677e-05,
+      "mean_process_fidelity_xy": 0.999895821509276,
+      "min_process_fidelity_xy": 0.9989578318319021,
+      "mean_max_transfer": 0.9997513412500747,
+      "min_max_transfer": 0.9969648204959427,
+      "band_mhz_min_transfer": 0.9969648204959427,
+      "fig4_gt099_interval_mhz": [
+        -14.5,
+        19.666666666666668
+      ],
+      "config_sha256": "066eb4eea951b9d6322d740b4a5d41dadd973a6d62bb3da0ef927367fb014b5d",
+      "curves_sha256": "02e1ca1354795aa53339d9b233c6e9c0e8ac4f33f71f0101cbeb02f22d3ba634"
+    },
+    {
+      "seed": 45,
+      "mean_loss": 0.00010587851409201361,
+      "mean_process_fidelity_xy": 0.999849945617041,
+      "min_process_fidelity_xy": 0.9984045608150238,
+      "mean_max_transfer": 0.9996416633844161,
+      "min_max_transfer": 0.9950491696873893,
+      "band_mhz_min_transfer": 0.9950491696873893,
+      "fig4_gt099_interval_mhz": [
+        -14.083333333333334,
+        19.0
+      ],
+      "config_sha256": "8e9e5699cd3ec5a36f6dcd5fd17073434e3575913ed361d094da6e3cc7c9b5b1",
+      "curves_sha256": "cb1cf989479026f6bbf3158495c6607ce712d2d14e7de4f12aa073b26bb543ca"
+    },
+    {
+      "seed": 46,
+      "mean_loss": 4.366961207348577e-05,
+      "mean_process_fidelity_xy": 0.999939172577671,
+      "min_process_fidelity_xy": 0.9996705017714723,
+      "mean_max_transfer": 0.9998637667609857,
+      "min_max_transfer": 0.9993544506820041,
+      "band_mhz_min_transfer": 0.9993544506820041,
+      "fig4_gt099_interval_mhz": [
+        -15.833333333333334,
+        20.75
+      ],
+      "config_sha256": "8aef93fd821a04bb77d42cdda28c40167ade3a9c70458849a5dd6f826c4d8e34",
+      "curves_sha256": "c5d55a5f19d863cf7a5b2a40032b4dfcaffbd4e66dbb5efa29b271b4848a3735"
+    }
+  ],
+  "paper_reproduced": false,
+  "missing_conditions": [
+    "Paper repeats 10 GRAPE and 20 neural runs per lambda; this run covers 5 two-level neural seeds at one local batch/lr setting.",
+    "Three-level continuation and DRAG calibration are not specified enough in the paper to reproduce without local assumptions."
+  ],
+  "versions": {
+    "python": "3.9.6",
+    "numpy": "2.0.2"
+  }
+}

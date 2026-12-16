@@ -1,6 +1,6 @@
 # 逐篇实现清单
 
-共 64 篇，501 项运行记录（含本地模拟与分析）；完整复现 4 篇。
+共 64 篇，504 项运行记录（含本地模拟与分析）；完整复现 4 篇。
 
 查跨方向的论文、方法和原文，可打开 [AI × 量子计算逐篇书目](docs/AI_QUANTUM_PAPERS.md)。本表按实现登记统计。
 
@@ -10,9 +10,9 @@
 
 | 方向 | 篇数 | 当前状态 |
 | --- | ---: | --- |
-| [原子重排](directions/rearrangement/PAPERS.md) | 10 | 78 项运行记录；完整复现 0 篇 |
+| [原子重排](directions/rearrangement/PAPERS.md) | 10 | 79 项运行记录；完整复现 0 篇 |
 | [成像、光镊生成与读出](directions/imaging-readout/PAPERS.md) | 7 | 48 项运行记录；完整复现 0 篇 |
-| [实验控制与自动优化](directions/control/PAPERS.md) | 28 | 197 项运行记录；完整复现 1 篇 |
+| [实验控制与自动优化](directions/control/PAPERS.md) | 28 | 199 项运行记录；完整复现 1 篇 |
 | [纠错与神经解码](directions/qec/PAPERS.md) | 17 | 165 项运行记录；完整复现 3 篇 |
 | [编译与调度](directions/compilation/PAPERS.md) | 2 | 13 项运行记录；完整复现 0 篇 |
 
@@ -528,3 +528,6 @@
 - [GraphQEC 表 1 的 BB144 网络首批解码](directions/qec/results/graphqec-bb144-20261216/metrics.json)：前 4,000 次有 12 次出错、51 个错位，每逻辑位每周期错误率为 0.000088628，论文为 0.0000955。 限制：首批只占 40 万次的 1%，不作达标判断。
 - [Lougovski 图 12 的完全可分混态](directions/control/results/w-cohorts-20261216/metrics.json)：四个未决点中，R=0.3 和 0.4 与原图相容，R=0.1 排除。按输出端单臂损耗模型，九点合计三处相容、五处排除、一处未决。 限制：R=0.5 的可行上界仍比容差上端高约 0.000455，损耗接法未确认。
 - [AtomMovr 图 5c 的规模效应](directions/rearrangement/results/atommovr-scale-20261216/metrics.json)：从 4 到 144 个位点，NaiveParHung 成功率本地下降 90.4 个百分点，原作下降 93.7 个百分点。两种算法的首末变化分别检验，基线的 Holm 校正 p=0.016。逐档 12 项校正后均未拒绝。 限制：找到作者逐次填充率，未获得逐列初态矩阵。两批独立，不把未拒绝视为等价。
+- [鲁棒量子门两能级神经脉冲五种子重复](directions/control/results/robust-ensemble-20261216/metrics.json)：补跑 4 个同预算种子后共 5 粒两能级神经脉冲轨迹，训练区间平均过程保真度 0.999844–0.999939。图 4 的 max(p₁)>0.99 区间均值为 [-14.567, 19.633] MHz，原文 [-16.5, 22.0] MHz，差值 +1.933 / -2.367 MHz。 限制：本地 batch=128 未做原文 50 个初始网络筛选；三能级 DRAG 与 GRAPE 多档多种子集成仍缺。
+- [一维原子重排 PPO 续训至 139,264 步](directions/rearrangement/results/ppo-long-20261216/summary.json)：四组 PPO 从 73,728 续训至 139,264 步，确定性成功均为 0/1,000。按字面 argmax 采集的两组续训 6 回合全部超时、0 条成功轨迹；随机评估 95/100，成功子集搬运 118.8–119.6 次，原文 PPO 为 72±26 次。 限制：确定性策略仍陷于无效动作循环；原文奖励聚合、权重和完整回合预算未确认。
+- [SNAP 100 配置架构搜索与开发集 Pareto 前沿](directions/control/results/qudit-snap-search100-20261216/summary.json)：补齐 100 个随机 MLP 配置的监督训练（820.0 秒），按参数量与开发集 MSE 得到 20 点 Pareto 前沿（304–12,656 参数），等距选出 11 点进入 10 轮物理微调。 限制：架构随机分布与平滑标签为本地设定；监督 MSE 尺度不能与原文直接比较。

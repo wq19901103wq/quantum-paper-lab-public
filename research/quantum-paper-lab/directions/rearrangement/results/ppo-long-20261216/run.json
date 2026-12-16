@@ -1,0 +1,55 @@
+{
+  "experiment": {
+    "id": "rearrangement-ppo-long",
+    "direction": "rearrangement",
+    "script": "scripts/ppo_long.py",
+    "environment": ".venv-rl"
+  },
+  "date": "2026-12-16",
+  "status": "passed",
+  "status_scope": "execution",
+  "paper_reproduced": false,
+  "exit_code": 0,
+  "scope": "Continue four PPO branches from 73,728 to 139,264 steps on 50-site 1D rearrangement",
+  "result": "Deterministic success 0/1000 in all branches; argmax branches had 0/6 successful training episodes during continuation",
+  "limitations": "Invalid-action loops persist; author reward/weights/full budget unconfirmed",
+  "python": "Python 3.9.6",
+  "dependencies": "Python standard library for summary; torch 2.5.1 + SB3 2.7.1 for training",
+  "command": [
+    "python3",
+    "-B",
+    "scripts/ppo_long.py",
+    "--metrics",
+    "results/ppo-long-20261216/metrics.json",
+    "--output",
+    "results/ppo-long-20261216/summary.json"
+  ],
+  "test_command": [
+    "python3",
+    "-B",
+    "-m",
+    "unittest",
+    "discover",
+    "-s",
+    "tests",
+    "-p",
+    "test_ppo_long.py"
+  ],
+  "sha256": {
+    "scripts/ppo_long.py": "ef3349c1d4481385d216427e4be5a96f41f9f7d104cd841675cf971c2f668447",
+    "tests/test_ppo_long.py": "dde3bc91766f353d4424cb9858eb0e916fa8e7477dd844fbf2c4f5ab0f31ff04",
+    "PPO_LONG_COMPARISON.md": "30fd6e6892a091b05c7e99e5e6551d203d7f1e4e921fc8b3253b445b7ab5db16",
+    "results/ppo-long-20261216/argmax_collection/training-progress.json": "bc6a18439bb4949d2f5a6adbc30d4bcf26cc372a481f7d11fb6be2ab34f32682",
+    "results/ppo-long-20261216/argmax_collection/training.monitor.csv": "ede1f0e84abe90d741fa910a0b41b9c32ec6c3eb1ed6c5315d2101786e47282f",
+    "results/ppo-long-20261216/argmax_one_step/training-progress.json": "f3eb6e5f3c855f3692f0cc58bb582b46509f9f0c19f9c6384641e770b344d485",
+    "results/ppo-long-20261216/argmax_one_step/training.monitor.csv": "91946f8156327dc4b9e27c82bddf0e0eeb7e4137a74e1b60dadf9a7e9ca3ca88",
+    "results/ppo-long-20261216/comparison.csv": "2a79738248c4b7a3f7595877a28cea608a4a3947ea3e0d5b9df70f6d9d58ca52",
+    "results/ppo-long-20261216/metrics.json": "3ad43a1c0c40983c06baaeec7eb15cd57f2986a1eb68413960aa1f226081fbd6",
+    "results/ppo-long-20261216/one_step_critic/training-progress.json": "e61120550949f6b81656d7627ced2f3cd8901751efb9a8236715e71b19c556e3",
+    "results/ppo-long-20261216/one_step_critic/training.monitor.csv": "1c1b48511a61f6c68ef16fb0f10a8ed813d9f14c21dad553f9f2f7103e5162d1",
+    "results/ppo-long-20261216/progress.json": "015b6fbcbb2944a9b1bd234092bce59fba28e66754fc6dfa765090d393b26281",
+    "results/ppo-long-20261216/sb3_default/training-progress.json": "77f26a66fe6f7d95dc9e7cf84817702c07538bef61f6950d7d507c5c08054eef",
+    "results/ppo-long-20261216/sb3_default/training.monitor.csv": "d26fdf6ef4664e4775073a13b6032931e9c216f4abbcbb36f2ed9fbca2254e69",
+    "results/ppo-long-20261216/summary.json": "52fc075ed8d116c1b9fc874fafbc5351e7c2c36c5be6f21fe087f6c6ff1f29e5"
+  }
+}

@@ -2443,6 +2443,21 @@ E[M], E[M²], E[(B_left+B_right)M] for V_a > U_b.
 
 
 
+## [ppo_long.py](scripts/ppo_long.py)
+
+Summarize the 139,264-step PPO 2x2 continuation against paper Table 3.
+
+Reads archived metrics.json from run_ppo_method_comparison.py (no retraining).
+Uses only the Python standard library.
+
+### `summarize_run(metrics_path)`
+
+
+
+### `main()`
+
+
+
 ## [ppo_method.py](scripts/ppo_method.py)
 
 Small SB3 extensions for explicit statements in arXiv:2401.04893v1.
