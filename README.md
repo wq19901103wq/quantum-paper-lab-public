@@ -14,7 +14,7 @@
 
 五个方向共登记 [64 篇论文](research/quantum-paper-lab/PAPERS.md)，**36 篇有仿真复现成果，其中 4 篇整篇达标、32 篇部分复现**。整篇达标要求模型、方法、基线、训练预算和结果选取规则与原文一致。部分复现按论文去重，下表的 31 篇加上单列的 [Sivak 等的图 5c](#图-5c-的规模效应)，每篇只算一次。公开实验数据的离线重算另列。
 
-按运行进度统计，59 篇已有运行记录，包含整篇达标的 4 篇、运行了参考实现的 34 篇、跑通部分作者工程的 16 篇和跑通配套基线的 5 篇。其余 3 篇还缺实现条件，2 篇是背景或综述。可查阅 [487 条运行记录](research/quantum-paper-lab/catalog/runs.json)、[复算示例](research/quantum-paper-lab/docs/REPRODUCTION_DIAGNOSIS.md)和[外部依赖说明](SYNC_SCOPE.md)。
+按运行进度统计，59 篇已有运行记录，包含整篇达标的 4 篇、运行了参考实现的 34 篇、跑通部分作者工程的 16 篇和跑通配套基线的 5 篇。其余 3 篇还缺实现条件，2 篇是背景或综述。可查阅 [488 条运行记录](research/quantum-paper-lab/catalog/runs.json)、[复算示例](research/quantum-paper-lab/docs/REPRODUCTION_DIAGNOSIS.md)和[外部依赖说明](SYNC_SCOPE.md)。
 
 ### 整篇仿真达标
 
@@ -97,6 +97,12 @@
 - [Peters 修订图 4d 的控制器运算量](research/quantum-paper-lab/directions/control/PETERS_OPERATIONS_COMPARISON.md)按作者分项重建的粒子滤波核心为 39,893,504 次，与表相同。计入逐步更新的噪声后，Kalman 为 336 次，比图中估算少 70 次。
 
 ![六个时点的平均保真度与贝叶斯迭代后验对照](research/quantum-paper-lab/directions/imaging-readout/results/zhou-em-20261216/comparison.png)
+
+### GraphQEC 表 1 的全部颜色码
+
+[逐项对照与复跑方法](research/quantum-paper-lab/directions/qec/GRAPHQEC_NETWORKS_COMPARISON.md)覆盖三个解码器和五个码距。网络列通过 5/5 个码距，三种解码器共通过 15/15 项。网络错误率在 5 个码距上低于两个基线。本次新增 44 万次发布模型推理，未重训。
+
+![颜色码每轮逻辑错误率与相对首发计数的偏差](research/quantum-paper-lab/directions/qec/results/graphqec-networks-20261216/comparison.png)
 
 ### GraphQEC 表 1 的两列颜色码基线
 

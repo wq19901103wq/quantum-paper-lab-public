@@ -5362,6 +5362,26 @@ integer CDF counts at nearby actual differences, without Monte Carlo.
 
 
 
+## [graphqec_networks.py](scripts/graphqec_networks.py)
+
+Combine complete neural prediction blocks with the classical Table 1 columns.
+
+### `manifest()`
+
+
+
+### `aggregate(folder, d)`
+
+
+
+### `check(d, record)`
+
+
+
+### `analyze(data=HERE, cache=None)`
+
+
+
 ## [graphqec_statistics.py](scripts/graphqec_statistics.py)
 
 GraphQEC v3 event statistics from fixed archived BB72 histograms (stdlib).
@@ -7251,6 +7271,14 @@ Plot the five Concat-Matching series and signed deviations in S1.
 
 
 
+## [plot_graphqec_networks.py](scripts/plot_graphqec_networks.py)
+
+Render the Table 1 comparison, showing both the estimates and the sampling test.
+
+### `plot(folder)`
+
+
+
 ## [plot_graphqec_versions.py](scripts/plot_graphqec_versions.py)
 
 Compare both public count tables against both physical circuits.
@@ -7587,6 +7615,22 @@ Only change idle lists within CX layers. Keep SPAM and readout unchanged.
 
 
 ### `point.circuit(b)`
+
+
+
+### `main()`
+
+
+
+## [sample_graphqec_large.py](scripts/sample_graphqec_large.py)
+
+Frozen Table 1 color-code network inference in restartable contiguous blocks.
+
+### `network(code, path, d)`
+
+
+
+### `run(d, folder, out, workers, rank)`
 
 
 

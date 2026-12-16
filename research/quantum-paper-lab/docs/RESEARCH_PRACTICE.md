@@ -149,6 +149,8 @@
 
 **在数据仓库按题名找作图表。** 论文页面或源码库没有原始输入时，用题名中有辨识度的连续词组查询 DataCite。[Zhou 图 3](../directions/imaging-readout/ZHOU_EM_COMPARISON.md)用 [Bayesian Qubit Readout](https://api.datacite.org/dois?query=%22Bayesian%20Qubit%20Readout%22) 找到 Harvard Dataverse，按完整题名、版本和文件摘要确认数据。逐列数非空记录，保留零值。对照图注的时间窗，再算均值。[自适应编译](../directions/compilation/ADAPTIVE_COMPILATION_COMPARISON.md)用同一方法找到训练电路目录，又用记录号反查到作者 README。仅取得目录时要标明哪些文件还没读到。
 
+**从同一份发布包配对网络和图结构。** [GraphQEC 颜色码](../directions/qec/GRAPHQEC_NETWORKS_COMPARISON.md)在评测目录中缺少首发网络配置。按 git ls-remote 列出发布标签，用 git ls-tree 对照具体模块的目录对象。从发布标签取权重包，按码距在相邻路径找 pretrain.json，再核对模型名、Tanner 图和参数形状。样本量大时，先生成固定输入，再按连续区间计算预测。每块同时绑定全输入、模型、源文件和运行环境，核齐序号后才能合并。
+
 下一篇可以沿用这个记录格式。为了核对哪张图，缺哪个输入？用了哪些查词，在哪个提交的哪个文件找到它？哪个样本能区分不同解释？改动后原指标和其他指标各变了多少？哪些问题还不能回答？[查看实际检索式、版本链接、反例和排除理由](REPRODUCTION_DIAGNOSIS.md#怎样从公开实现找到能改变下一次仿真的材料)
 
 ## 怎样知道知识库帮在了哪一步？

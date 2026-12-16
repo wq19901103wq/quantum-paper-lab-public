@@ -1,6 +1,6 @@
 # 逐篇实现清单
 
-共 64 篇，487 项运行记录（含本地模拟与分析）；完整复现 4 篇。
+共 64 篇，488 项运行记录（含本地模拟与分析）；完整复现 4 篇。
 
 查跨方向的论文、方法和原文，可打开 [AI × 量子计算逐篇书目](docs/AI_QUANTUM_PAPERS.md)。本表按实现登记统计。
 
@@ -13,7 +13,7 @@
 | [原子重排](directions/rearrangement/PAPERS.md) | 10 | 77 项运行记录；完整复现 0 篇 |
 | [成像、光镊生成与读出](directions/imaging-readout/PAPERS.md) | 7 | 46 项运行记录；完整复现 0 篇 |
 | [实验控制与自动优化](directions/control/PAPERS.md) | 28 | 192 项运行记录；完整复现 1 篇 |
-| [纠错与神经解码](directions/qec/PAPERS.md) | 17 | 159 项运行记录；完整复现 3 篇 |
+| [纠错与神经解码](directions/qec/PAPERS.md) | 17 | 160 项运行记录；完整复现 3 篇 |
 | [编译与调度](directions/compilation/PAPERS.md) | 2 | 13 项运行记录；完整复现 0 篇 |
 
 状态分布：
@@ -514,3 +514,4 @@
 - [Duan、Wang 与 Kimble 图 3D 的相位与损失](directions/control/results/neutral-continuum-20261216/metrics.json)：原图 8 点都在解析下界之下。时变双原子的原图值为 0.075154，损失至少为 0.097476。改变初相位分布无法消除差异。 限制：结论限于等权活跃子集、指定脉冲和振幅衰减 a=1，不能确定作者实际使用的衰减约定。
 - [Zhou 等图 3 的单光子贝叶斯读出](directions/imaging-readout/results/zhou-em-20261216/metrics.json)：按图注取六个时点，25、12.5 和 6 ms 的平均保真度分别为 99.7766%、99.1400% 和 98.8748%，均达到印刷精度。11 列后验最大总变差为 4.56×10⁻⁹。 限制：按图 3c–e 的计数推得的末轮布居比图 3a 低 0.004299。只重算公开数据，未训练神经网络。
 - [Peters 修订图 4d 的控制器运算量](directions/control/results/peters-operations-20261216/metrics.json)：按作者分项重建的粒子滤波核心为 39,893,504 次，与表相同。计入逐步更新的噪声后，Kalman 为 336 次，比图中估算少 70 次。 限制：运算量为估算，高温仿射曲线仍有三个时点超差。
+- [GraphQEC 表 1 的五个颜色码与三个解码器](directions/qec/results/graphqec-networks-20261216/metrics.json)：网络列通过 5/5 个码距，三种解码器共通过 15/15 项。网络错误率在 5 个码距上低于两个基线。 限制：沿用发布权重，未重训，网络速度和其他码族另计。
