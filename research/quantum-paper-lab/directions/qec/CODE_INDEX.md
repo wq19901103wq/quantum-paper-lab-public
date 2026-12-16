@@ -5439,6 +5439,58 @@ Screen all 256 lengths at p*, then root every possible improver.
 
 
 
+## [fern_unoptimized.py](scripts/fern_unoptimized.py)
+
+Fern Tables III/IV: exact nonadaptive (Unoptimized) thresholds.
+
+Only the four Unoptimized cells are in scope.  The threshold is the basin
+boundary between infinite concatenation converging to identity and not doing
+so, not the adaptive entropy=1 criterion.  Python's standard library suffices.
+
+### `physical_axes(table, p)`
+
+Return Bloch x,y,z, reusing Fern's I,X,Y,Z channel definition.
+
+### `steane_s(x)`
+
+
+
+### `steane_t(x, y, z)`
+
+
+
+### `five_u(x, y, z)`
+
+
+
+### `channel_map(code, state)`
+
+Rahn eqs. (43)-(46), retaining all three axes.
+
+### `iterate(code, table, p, limit=ITERATION_LIMIT)`
+
+
+
+### `_axis_distance(code, table, root, target)`
+
+Closest approach of the critical trajectory to Rahn's unstable axis.
+
+### `threshold(code, table)`
+
+High-precision bisection on the infinite-iteration basin boundary.
+
+### `calculate()`
+
+
+
+### `write_results(output, result)`
+
+
+
+### `main()`
+
+
+
 ## [fern_whaley.py](scripts/fern_whaley.py)
 
 Exact syndrome-entropy thresholds for Fern & Whaley Table III.

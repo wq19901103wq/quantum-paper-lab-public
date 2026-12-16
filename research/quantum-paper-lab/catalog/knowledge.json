@@ -6460,6 +6460,17 @@
         "noise-qec",
         "reproduction-methods"
       ]
+    },
+    {
+      "id": "fern-unoptimized-comparison",
+      "path": "directions/qec/FERN_UNOPTIMIZED_COMPARISON.md",
+      "title": "Fern，非自适应级联的四项基线",
+      "category": "implementation",
+      "summary": "按完整三轴映射复算五比特码与七比特码的非自适应级联边界。",
+      "topic_ids": [
+        "noise-qec",
+        "reproduction-methods"
+      ]
     }
   ],
   "search_goal_groups": [
@@ -10380,7 +10391,8 @@
         "fern-adaptive-comparison",
         "fern-depolarizing-comparison",
         "rahn-curves-comparison",
-        "fern-independent-comparison"
+        "fern-independent-comparison",
+        "fern-unoptimized-comparison"
       ],
       "relations": [
         {
@@ -11007,6 +11019,11 @@
           "catalog": "runs",
           "id": "qec-fern-independent",
           "reason": "依次比较 1 至 8 位内码的最优相位翻转外码和直接散列基线。"
+        },
+        {
+          "catalog": "runs",
+          "id": "qec-fern-unoptimized",
+          "reason": "按完整三轴映射复算五比特码与七比特码的非自适应级联边界。"
         }
       ]
     },
@@ -12684,7 +12701,8 @@
         "fern-adaptive-comparison",
         "fern-depolarizing-comparison",
         "rahn-curves-comparison",
-        "fern-independent-comparison"
+        "fern-independent-comparison",
+        "fern-unoptimized-comparison"
       ],
       "relations": [
         {
@@ -13951,6 +13969,11 @@
           "catalog": "runs",
           "id": "qec-fern-independent",
           "reason": "依次比较 1 至 8 位内码的最优相位翻转外码和直接散列基线。"
+        },
+        {
+          "catalog": "runs",
+          "id": "qec-fern-unoptimized",
+          "reason": "按完整三轴映射复算五比特码与七比特码的非自适应级联边界。"
         }
       ]
     },
@@ -31636,10 +31659,11 @@
         "Jesse Fern"
       ],
       "url": "https://arxiv.org/abs/quant-ph/0703258",
-      "read_scope": "选读第 3–5 页，表 III、IV 与第 IX 节。",
+      "read_scope": "选读第 3–5 页，表 III、IV 与第 IX 节。、第 4 页表 III、IV 的 Unoptimized 行及第 5 页说明",
       "paper_id": "arxiv:quant-ph/0703258",
       "document_ids": [
-        "fern-adaptive-comparison"
+        "fern-adaptive-comparison",
+        "fern-unoptimized-comparison"
       ],
       "version": "arXiv:quant-ph/0703258v3，2008-02-27",
       "reading_level": "selected-sections",
