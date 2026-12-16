@@ -1,0 +1,55 @@
+{
+  "experiment": {
+    "id": "qec-fern-outer",
+    "direction": "qec",
+    "environment": ".venv",
+    "script": "scripts/fern_outer.py",
+    "scope": "退极化信道下对表 IV 的八种位翻转内码计算带界的相干信息，检查全部正整数相位翻转外码长。"
+  },
+  "date": "2026-12-17",
+  "status": "passed",
+  "status_scope": "execution",
+  "exit_code": 0,
+  "paper_id": "arxiv:0708.1597",
+  "paper_reproduced": false,
+  "scope": "退极化信道下对表 IV 的八种位翻转内码计算带界的相干信息，检查全部正整数相位翻转外码长。",
+  "result": "表 IV 八个阈值和八个最优长度均吻合。最优长度依次为 5、1、19、1、51、11、133、38，超过 160 的长度均不能改善结果。",
+  "limitations": "结论限于表 IV 的八种内码及两层级联。表注直接散列仍差 −1.996159×10⁻⁶ 个百分点。其他噪声与更多级联需另算。",
+  "python": "Python 3.11.15",
+  "dependencies": "Python standard library",
+  "command": [
+    "python3",
+    "-B",
+    "scripts/fern_outer.py",
+    "--output",
+    "replay/fern-outer/metrics.json"
+  ],
+  "test_command": [
+    "python3",
+    "-B",
+    "-m",
+    "unittest",
+    "discover",
+    "-s",
+    "tests",
+    "-p",
+    "test_fern_outer.py"
+  ],
+  "source_pdf_sha256": "931f38c6798ddbb80e069b4bb427a050d74e464dee62a3318f36a9031f438a26",
+  "sha256": {
+    "scripts/fern_outer.py": "db9c691c343c2448f590fc33be46b9a7da1c9e7b1949355a970837ba1a697466",
+    "tests/test_fern_outer.py": "7bc2fe96e60e86304c1314f5a93726d0a6e2bd4ad9a4c70528fe8748d11fbe25",
+    "results/fern-outer-20261217/metrics.json": "a052a0111151b23e17c6cb7b2574fb26b9b936c7e1ab20e2c5b01fde1bd40852",
+    "results/fern-outer-20261217/comparison.csv": "1ccb1387f739b71b111a0ea802b5a4d777a1c5c1a9f0f2fb77ff8bb15496329a",
+    "results/fern-outer-20261217/protocol.md": "35fb47aecdf1c1a20ee42df5b5f756194e5ab3757ae289d2ab3916b991fe16ec",
+    "scripts/smith_outer.py": "8718eb907b615840e2b7d985ed0f4a5c2b8aeddb0915f2fd88bc684953d97fab",
+    "scripts/fern_optimal.py": "69813573883daa6c8fa6d0fddca00f78905caa46e468bef23810181cd6c0d78f",
+    "scripts/fern_depolarizing.py": "48c77ae38147cbc456a8d567bdaafc18f4c54b074ccc8a0300e3c13fd1d16d30",
+    "scripts/fern_whaley.py": "2699a842a4e6cc4c15e2f303c89471091bb265a9f96723e2f581baabc3eb3cec",
+    "scripts/smith_smolin.py": "1040d33b6ac68ed0cd1e764aec4bb589d5d24833c7c28061c3093227c76d9fb1",
+    "scripts/cat_capacity.py": "f665914bb3917154cf1b4eea489ec523841da300f108898fd67bd086f43da01a",
+    "results/fern-optimal-20261217/comparison.csv": "c45a156fd9771a4f02217f72383c2351cfdbd5cefabf2aac634933e1e2f2a3d9",
+    "results/smith-outer-20261217/metrics.json": "0bbbed156dba50ba15b488f16c8c6d0d2f09f99721791586d6b1bc396bffab40"
+  },
+  "reproduction_guide": "FERN_OUTER_COMPARISON.md"
+}

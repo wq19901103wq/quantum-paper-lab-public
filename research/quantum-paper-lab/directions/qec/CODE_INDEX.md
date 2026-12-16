@@ -5697,6 +5697,42 @@ Post-hoc audit of the 3 in 19 citation, outside the Table IV score.
 
 
 
+## [fern_outer.py](scripts/fern_outer.py)
+
+Fern & Whaley Table IV: exclude arbitrary longer phase-flip codes, including odd lengths.
+
+### `floor_sqrt(x)`
+
+Integer lower bound in units of 1/SCALE.
+
+### `exclude_tail(ch, first)`
+
+Use both middle weights for an odd number of informative positions.
+
+### `interval(ch, m, terms)`
+
+Per-block coherent information at a single length, in 1e-90 nats.
+
+### `finite(ch, first, winner, terms)`
+
+Keep one conservative upper bound for every competitor, refining only unresolved ones.
+
+### `check_new(n, m, paper)`
+
+
+
+### `reuse(n, m, paper, reported)`
+
+Verify the recorded signs and that the earlier total-probability bracket implies this row.
+
+### `calculate()`
+
+Use archived Table IV threshold estimates, with independent sign checks on the selection.
+
+### `main()`
+
+
+
 ## [fern_recovery.py](scripts/fern_recovery.py)
 
 Exact recovery maps for Fern arXiv:quant-ph/0703258v3, Section VIII.
