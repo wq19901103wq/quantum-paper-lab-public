@@ -1,11 +1,11 @@
 # 纠错与神经解码：逐篇实现状态
 
-180 项运行记录；完整复现 3 篇。共享基线运行不代表论文方法已实现。
+181 项运行记录；完整复现 3 篇。共享基线运行不代表论文方法已实现。
 
 ![纠错与神经解码的论文任务与评测路径](figures/papers.svg)
 
 由总仓库 scripts/render_catalog.py 生成；修改 catalog/papers.json 后重新生成。
-清单 SHA256：`0a35b33dc1f11d0c99a71a09eadf82dc4234826eeb3e8073ec103a91725693db`
+清单 SHA256：`2c9708e3efd69a792efeb11828b4c36b3563a11296e4e10cf0bd1d46021ada6a`
 
 ## Learning high-accuracy error decoding for quantum processors
 
@@ -793,3 +793,29 @@
 来源与版本：
 
 - [arXiv:quant-ph/9604006v2，1996-04-12](https://arxiv.org/pdf/quant-ph/9604006v2)：第 4–5、7、11 和 13 页，表 I、表 II 和图 3
+
+## Correctable noise of quantum error correcting codes under adaptive concatenation
+
+[论文](https://doi.org/10.1103/PhysRevA.77.010301) · `arxiv:quant-ph/0703258`
+
+平台：五比特完美码与七比特 Steane 码。材料：正文摘录。收录：参考库。角色：method。
+
+当前状态：**参考实现已运行**。表 III、IV 的前三级通过 10/12 格，第一和第二层全部 8 格通过。表 III 第 0 层两码共享的物理熵阈值为 6.309654164%，低于原文 6.30965616%。
+
+运行记录：
+
+- [Fern，自适应级联的临界噪声](results/fern-adaptive-20261217/metrics.json)：表 III、IV 的前三级通过 10/12 格，第一和第二层全部 8 格通过。表 III 第 0 层两码共享的物理熵阈值为 6.309654164%，低于原文 6.30965616%。 限制：未复算高层蒙特卡洛、无穷级联和未优化基线。表 III 物理熵基线超差。
+
+可复用源码：
+
+- 现有材料中尚未确认对应源码；下列工具建议仍需选定版本和验证，不表示作者提供了实现。
+
+可实现部分：比较两种 Pauli 信道下物理熵和按综合征加权的逻辑熵达到一比特的临界噪声。
+
+缺少的条件：未复算高层蒙特卡洛、无穷级联和未优化基线。表 III 物理熵基线超差。
+
+比较方式与限制：第 3–5 页，表 III、IV 与第 IX 节。判据与预算见随运行保存的 protocol.md。
+
+来源与版本：
+
+- [arXiv:quant-ph/0703258v3，2008-02-27](https://arxiv.org/pdf/quant-ph/0703258v3)：第 3–5 页，表 III、IV 与第 IX 节

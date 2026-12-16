@@ -6416,6 +6416,17 @@
         "noise-qec",
         "reproduction-methods"
       ]
+    },
+    {
+      "id": "fern-adaptive-comparison",
+      "path": "directions/qec/FERN_ADAPTIVE_COMPARISON.md",
+      "title": "Fern，自适应级联的临界噪声",
+      "category": "implementation",
+      "summary": "比较两种 Pauli 信道下物理熵和按综合征加权的逻辑熵达到一比特的临界噪声。",
+      "topic_ids": [
+        "noise-qec",
+        "reproduction-methods"
+      ]
     }
   ],
   "search_goal_groups": [
@@ -10332,7 +10343,8 @@
         "fern-css-comparison",
         "smith-smolin-comparison",
         "rahn-comparison",
-        "shor-smolin-comparison"
+        "shor-smolin-comparison",
+        "fern-adaptive-comparison"
       ],
       "relations": [
         {
@@ -10939,6 +10951,11 @@
           "catalog": "runs",
           "id": "qec-shor-smolin",
           "reason": "按双边异或的测量分支平均条件熵，比较直接散列与长度 2 至 14 的分块方案。"
+        },
+        {
+          "catalog": "runs",
+          "id": "qec-fern-adaptive",
+          "reason": "比较两种 Pauli 信道下物理熵和按综合征加权的逻辑熵达到一比特的临界噪声。"
         }
       ]
     },
@@ -12612,7 +12629,8 @@
         "fern-css-comparison",
         "smith-smolin-comparison",
         "rahn-comparison",
-        "shor-smolin-comparison"
+        "shor-smolin-comparison",
+        "fern-adaptive-comparison"
       ],
       "relations": [
         {
@@ -13859,6 +13877,11 @@
           "catalog": "runs",
           "id": "qec-shor-smolin",
           "reason": "按双边异或的测量分支平均条件熵，比较直接散列与长度 2 至 14 的分块方案。"
+        },
+        {
+          "catalog": "runs",
+          "id": "qec-fern-adaptive",
+          "reason": "比较两种 Pauli 信道下物理熵和按综合征加权的逻辑熵达到一比特的临界噪声。"
         }
       ]
     },
@@ -31531,6 +31554,29 @@
         "role": "main",
         "pages": 13,
         "sha256": "7e4931962241af7ad0efa30807d2903a964d8e0a058a44b98571e68f7d828a0e"
+      }
+    },
+    {
+      "id": "arxiv:quant-ph/0703258",
+      "kind": "research-paper",
+      "title": "Correctable noise of quantum error correcting codes under adaptive concatenation",
+      "authors": [
+        "Jesse Fern"
+      ],
+      "url": "https://arxiv.org/abs/quant-ph/0703258",
+      "read_scope": "选读第 3–5 页，表 III、IV 与第 IX 节。",
+      "paper_id": "arxiv:quant-ph/0703258",
+      "document_ids": [
+        "fern-adaptive-comparison"
+      ],
+      "version": "arXiv:quant-ph/0703258v3，2008-02-27",
+      "reading_level": "selected-sections",
+      "reading_url": "https://arxiv.org/pdf/quant-ph/0703258v3",
+      "reading_date": "2026-12-17",
+      "reading_file": {
+        "role": "main",
+        "pages": 5,
+        "sha256": "130d10b0f7868fdf5469e84bccae78abd52acf45024139aab4b2da0d8baddda0"
       }
     }
   ],

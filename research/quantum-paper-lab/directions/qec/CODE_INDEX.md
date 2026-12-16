@@ -5156,6 +5156,78 @@ Read ED8a markers and vertical intervals from the publisher PDF (page 28).
 
 
 
+## [fern_adaptive.py](scripts/fern_adaptive.py)
+
+Exact syndrome-entropy thresholds for Fern's adaptive concatenation tables.
+
+Jesse Fern, arXiv:quant-ph/0703258v3, Tables III/IV and Section IX.
+Only Python's standard library is used; no training or sampling is performed.
+Probability vectors are ordered I,X,Y,Z throughout the public interface.
+
+### `channel_probs(table, p)`
+
+Physical probabilities in the order I,X,Y,Z.
+
+### `increments(code)`
+
+State increments for physical X,Z; state = syndrome << 2 | I/X/Z/Y.
+
+### `permutations(code)`
+
+
+
+### `enumerate_joint(code, probabilities)`
+
+Enumerate 4^n errors into unnormalized P(syndrome, logical).
+
+### `canonical(row)`
+
+Canonical posterior and its recovery shift under logical Paulis.
+
+### `layout(code, table)`
+
+Posterior classes and their position-automorphism orbits.
+
+### `class_posteriors(code, table, p)`
+
+Merge inner syndromes only after canonical Pauli recovery.
+
+### `shannon(probabilities)`
+
+
+
+### `row_entropy(dp)`
+
+H(L|S) of an unnormalized outer joint distribution.
+
+### `outer_orbit_entropy(code, posteriors, item)`
+
+Exact XOR convolution for one ordered inner-posterior combination.
+
+### `entropy(code, table, level, p)`
+
+Average syndrome-conditioned logical Shannon entropy, in bits.
+
+### `threshold(code, table, level)`
+
+Bracketed Illinois secant root of H-1, with a residual check.
+
+### `threshold.residual(p)`
+
+
+
+### `calculate()`
+
+
+
+### `write_results(output, result)`
+
+
+
+### `main()`
+
+
+
 ## [fern_css.py](scripts/fern_css.py)
 
 Fern et al. [[7,1,3]] CSS concatenation map: bisection and iteration.

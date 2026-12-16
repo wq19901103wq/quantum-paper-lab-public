@@ -1,0 +1,47 @@
+{
+  "experiment": {
+    "id": "qec-fern-adaptive",
+    "direction": "qec",
+    "environment": ".venv",
+    "script": "scripts/fern_adaptive.py",
+    "scope": "比较两种 Pauli 信道下物理熵和按综合征加权的逻辑熵达到一比特的临界噪声。"
+  },
+  "date": "2026-12-17",
+  "status": "passed",
+  "status_scope": "execution",
+  "exit_code": 0,
+  "paper_id": "arxiv:quant-ph/0703258",
+  "paper_reproduced": false,
+  "scope": "比较两种 Pauli 信道下物理熵和按综合征加权的逻辑熵达到一比特的临界噪声。",
+  "result": "表 III、IV 的前三级通过 10/12 格，第一和第二层全部 8 格通过。表 III 第 0 层两码共享的物理熵阈值为 6.309654164%，低于原文 6.30965616%。",
+  "limitations": "未复算高层蒙特卡洛、无穷级联和未优化基线。表 III 物理熵基线超差。",
+  "python": "Python 3.11.15",
+  "dependencies": "Python standard library",
+  "command": [
+    "python3",
+    "-B",
+    "scripts/fern_adaptive.py",
+    "--output",
+    "results/fern-adaptive-20261217/metrics.json"
+  ],
+  "test_command": [
+    "python3",
+    "-B",
+    "-m",
+    "unittest",
+    "discover",
+    "-s",
+    "tests",
+    "-p",
+    "test_fern_adaptive.py"
+  ],
+  "source_pdf_sha256": "130d10b0f7868fdf5469e84bccae78abd52acf45024139aab4b2da0d8baddda0",
+  "sha256": {
+    "scripts/fern_adaptive.py": "1417ac53ce95de84920fee8df856f511c64b16f16fbe3a39d91e783a3a6d8f16",
+    "tests/test_fern_adaptive.py": "45a878e6b55a9b5912868f0e9f102a62bc8d1ce8f832c5143b4fce6dc1a570a3",
+    "results/fern-adaptive-20261217/metrics.json": "cf7ca7c37f0cd3e16ddd1061f3aa17e1c0b03667603695a78f8a0f57f7814cb5",
+    "results/fern-adaptive-20261217/comparison.csv": "7d5451d7f592e123d74c0eec986f13ec5a0ffc8c8fe88a07ef0ceaeb0afcf55d",
+    "results/fern-adaptive-20261217/protocol.md": "517e699c2e58b31e8d6504e10fd9aa06c97885ed701d7f6d92bfe70081340e71"
+  },
+  "reproduction_guide": "FERN_ADAPTIVE_COMPARISON.md"
+}

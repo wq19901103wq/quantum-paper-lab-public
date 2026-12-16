@@ -5869,6 +5869,44 @@
         "qec-shor-smolin"
       ],
       "implementation_summary": "表 II 通过 9/14 项。块长 5 的阈值最低，为 0.809643912。图 3 的七条曲线共通过 609/832 点。"
+    },
+    {
+      "id": "arxiv:quant-ph/0703258",
+      "title": "Correctable noise of quantum error correcting codes under adaptive concatenation",
+      "authors": [
+        "Jesse Fern"
+      ],
+      "paper_url": "https://doi.org/10.1103/PhysRevA.77.010301",
+      "reading_url": "https://arxiv.org/pdf/quant-ph/0703258v3",
+      "reading_version": "arXiv:quant-ph/0703258v3，2008-02-27",
+      "direction": "qec",
+      "platform": "五比特完美码与七比特 Steane 码",
+      "role": "method",
+      "collection_status": "reference",
+      "reading_scope": "fulltext-excerpts",
+      "implementation_status": "reference_run",
+      "paper_reproduced": false,
+      "code": [],
+      "author_code_status": "not_confirmed",
+      "reusable_part": "比较两种 Pauli 信道下物理熵和按综合征加权的逻辑熵达到一比特的临界噪声。",
+      "missing_conditions": "未复算高层蒙特卡洛、无穷级联和未优化基线。表 III 物理熵基线超差。",
+      "comparison_notes": "第 3–5 页，表 III、IV 与第 IX 节。判据与预算见随运行保存的 protocol.md。",
+      "sources": [
+        {
+          "id": "arxiv:quant-ph/0703258",
+          "type": "preprint",
+          "url": "https://arxiv.org/pdf/quant-ph/0703258v3",
+          "version": "arXiv:quant-ph/0703258v3，2008-02-27",
+          "location": "第 3–5 页，表 III、IV 与第 IX 节"
+        }
+      ],
+      "document_ids": [
+        "fern-adaptive-comparison"
+      ],
+      "experiments": [
+        "qec-fern-adaptive"
+      ],
+      "implementation_summary": "表 III、IV 的前三级通过 10/12 格，第一和第二层全部 8 格通过。表 III 第 0 层两码共享的物理熵阈值为 6.309654164%，低于原文 6.30965616%。"
     }
   ]
 }

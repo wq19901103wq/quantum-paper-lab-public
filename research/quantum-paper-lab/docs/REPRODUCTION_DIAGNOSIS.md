@@ -1347,3 +1347,5 @@ AtomFlow 原文表 I 的重排与出包耗时为 22.3 ms（100 MHz 下 2,230,000
 **图中的两列要用对应的标记。** 码距 5 的网络在右下，匹配基线在左下。把首发计数换算成每轮错误率后，网络列 14 点均能对回原图。后发布的表多了两个高噪声点，旧读取器误把整张表判为网格错误。已单独排除新增两行，保留原图 14 点的缺失和重复检查，并在冻结预测后重算两版差值。 [原文对照](../directions/qec/GRAPHQEC_D5_COMPARISON.md) · [逐项差值](../directions/qec/results/graphqec-d5-nn-grid-20261217/comparison.csv)
 
 **图外节点可能影响对数图的可见部分。** Shor 与 Smolin 图 3 在同一横坐标画出多个高度，直接散列的首个可见点相差约 238 倍。保留图外起点做三次插值，取整后重现四条实线起段的 42 个可见顶点。未确认作者作图设置，保留同横坐标下的超差。表 II 的五个偏差都能用上侧网格解释，但四个反例排除了全表统一向上取整。 [原文对照](../directions/qec/SHOR_SMOLIN_COMPARISON.md) · [逐项差值](../directions/qec/results/shor-smolin-20261217/comparison.csv)
+
+**按后验合并前检查 Pauli 方向。** 保留内码综合征，把七比特码表 III 的 78,125 个有序组合按位置对称性压缩为 930 组，八个编码阈值均通过。初版把外码 Y、Z 概率多交换一次，表中结果未暴露错误。用各位置不同的非对称噪声独立穷举，条件熵相差 0.012135 比特。去掉额外交换后与枚举一致。 [原文对照](../directions/qec/FERN_ADAPTIVE_COMPARISON.md) · [逐项差值](../directions/qec/results/fern-adaptive-20261217/comparison.csv)
