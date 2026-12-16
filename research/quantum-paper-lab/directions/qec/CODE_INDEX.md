@@ -5495,6 +5495,125 @@ Key by level and noise, never by closeness to the printed threshold.
 
 
 
+## [fern_recovery.py](scripts/fern_recovery.py)
+
+Exact recovery maps for Fern arXiv:quant-ph/0703258v3, Section VIII.
+
+Only Python's standard library is used.  Polynomial coefficients are exact
+Fractions; no sampling, fitting, or selection from the printed answers occurs.
+
+### `poly(*coefficients)`
+
+
+
+### `padd(a, b)`
+
+
+
+### `pscale(a, scale)`
+
+
+
+### `psub(a, b)`
+
+
+
+### `pmul(a, b)`
+
+
+
+### `pstr(a)`
+
+Canonical ascending polynomial with a common positive denominator.
+
+### `signed_delta(a)`
+
+
+
+### `commute(a, b)`
+
+Symplectic sign of two Pauli strings, without their overall phase.
+
+### `apply_pauli(word, basis_state)`
+
+Return ((real,imag), output_basis_state) for a computational basis ket.
+
+### `summed_action(terms, basis_state)`
+
+
+
+### `table_one_checks()`
+
+
+
+### `error_logical(recovery, error)`
+
+Logical Pauli of Pi*recovery*error*Pi, including its code action.
+
+### `basis_coefficients(recovery, pauli)`
+
+Table II row from 16 physical errors and an inverse Pauli transform.
+
+### `basis_enumeration()`
+
+
+
+### `quasi(recovery, lambdas)`
+
+
+
+### `formula_coefficients(recovery, logical)`
+
+Sparse printed Table II formula, used only as the comparison target.
+
+### `bit_flip_lambdas()`
+
+
+
+### `product_lambdas(probabilities)`
+
+
+
+### `flip_mass(bits)`
+
+
+
+### `recovery_word(bits, levels)`
+
+
+
+### `enumeration(levels)`
+
+Retain every ordered I/X string and select by exact posterior mass.
+
+### `total_map(records, optimized=False)`
+
+
+
+### `comparison(item, source, paper, calculated, expected)`
+
+
+
+### `vector_comparisons(rows, prefix, source, paper_expressions, calculated, expected)`
+
+
+
+### `sparse_formula(recovery, logical)`
+
+
+
+### `calculate()`
+
+
+
+### `write_results(output, result)`
+
+
+
+### `main()`
+
+
+
 ## [fern_row.py](scripts/fern_row.py)
 
 Fern et al. [[7,1,3]] CSS four-component off-diagonal iteration.

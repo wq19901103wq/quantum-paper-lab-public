@@ -6515,6 +6515,17 @@
         "noise-qec",
         "reproduction-methods"
       ]
+    },
+    {
+      "id": "fern-recovery-comparison",
+      "path": "directions/qec/FERN_RECOVERY_COMPARISON.md",
+      "title": "Jesse Fern 的双比特码与两层恢复",
+      "category": "implementation",
+      "summary": "枚举有序 Pauli 错误和综合征，核对表 I、II 及两层恢复的各分支与总映射。",
+      "topic_ids": [
+        "noise-qec",
+        "reproduction-methods"
+      ]
     }
   ],
   "search_goal_groups": [
@@ -10440,7 +10451,8 @@
         "fern-two-pauli-comparison",
         "fern-row-comparison",
         "fern-bounds-comparison",
-        "fern-levels-comparison"
+        "fern-levels-comparison",
+        "fern-recovery-comparison"
       ],
       "relations": [
         {
@@ -11092,6 +11104,11 @@
           "catalog": "runs",
           "id": "qec-fern-levels",
           "reason": "固定五位内码，逐级加倍相位外码长度，对照表 II 第 0 至 7 级。"
+        },
+        {
+          "catalog": "runs",
+          "id": "qec-fern-recovery",
+          "reason": "枚举有序 Pauli 错误和综合征，核对表 I、II 及两层恢复的各分支与总映射。"
         }
       ]
     },
@@ -12774,7 +12791,8 @@
         "fern-two-pauli-comparison",
         "fern-row-comparison",
         "fern-bounds-comparison",
-        "fern-levels-comparison"
+        "fern-levels-comparison",
+        "fern-recovery-comparison"
       ],
       "relations": [
         {
@@ -14066,6 +14084,11 @@
           "catalog": "runs",
           "id": "qec-fern-levels",
           "reason": "固定五位内码，逐级加倍相位外码长度，对照表 II 第 0 至 7 级。"
+        },
+        {
+          "catalog": "runs",
+          "id": "qec-fern-recovery",
+          "reason": "枚举有序 Pauli 错误和综合征，核对表 I、II 及两层恢复的各分支与总映射。"
         }
       ]
     },
@@ -31755,11 +31778,12 @@
         "Jesse Fern"
       ],
       "url": "https://arxiv.org/abs/quant-ph/0703258",
-      "read_scope": "选读第 3–5 页，表 III、IV 与第 IX 节。、第 4 页表 III、IV 的 Unoptimized 行及第 5 页说明",
+      "read_scope": "选读第 3–5 页，表 III、IV 与第 IX 节。、第 4 页表 III、IV 的 Unoptimized 行及第 5 页说明、第 3–4 页第 VIII 节表 I、II 与恢复优化例子",
       "paper_id": "arxiv:quant-ph/0703258",
       "document_ids": [
         "fern-adaptive-comparison",
-        "fern-unoptimized-comparison"
+        "fern-unoptimized-comparison",
+        "fern-recovery-comparison"
       ],
       "version": "arXiv:quant-ph/0703258v3，2008-02-27",
       "reading_level": "selected-sections",

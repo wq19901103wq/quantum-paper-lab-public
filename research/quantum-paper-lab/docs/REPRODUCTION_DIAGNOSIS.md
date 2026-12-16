@@ -1371,3 +1371,5 @@ AtomFlow 原文表 I 的重排与出包耗时为 22.3 ms（100 MHz 下 2,230,000
 **阈值与派生指标要共用未舍入的值。** Fern 与 Whaley 的表 VII 与 VIII 共九对印数。用独立翻转的两倍二元熵换算 5 in 77 阈值允许区间，最高仍比表 VIII 允许的最低熵小 9.31×10⁻¹⁰ 比特。该处与退极化直接散列一项均不能用普通舍入解释。单层五位退极化的印数在表 III 与表 VII 相差一位末位单位，同一个根分别达标和超差。保留每张表的判定。 [原文对照](../directions/qec/FERN_BOUNDS_COMPARISON.md) · [逐项差值](../directions/qec/results/fern-bounds-20261217/comparison.csv)
 
 **按层级固定码长时，逐行检查能否择优。** Fern 与 Whaley 表 II 第 1 级指定五位内码，独立 X/Z 的阈值为 11.210421752137%。表 VII 同列可在单层码中选最优，七位码的阈值更高。两表直接共享最优值会造成假偏差。按固定码长配对后，第 2 至 7 级的 18 格都与原文吻合。 [原文对照](../directions/qec/FERN_LEVELS_COMPARISON.md) · [逐项差值](../directions/qec/results/fern-levels-20261217/comparison.csv)
+
+**总映射相同也要逐串检查恢复算符。** Fern 的两层例子中，初稿误用 XXII 翻转逻辑类，导致优化标签成了 IIXI。改为全局 XXXX 后得到原文的 IIIX，并在全部 16 个错误串上检查恢复作用。表 II 初稿直接共轭投影还漏了 XI 行 YY 项的负号，物理错误枚举修正了该项。原文 Δ 左式的 II 与同一综合征要求的 IX 在指定输入下相等，用恒等信道即可区分。 [原文对照](../directions/qec/FERN_RECOVERY_COMPARISON.md) · [逐项差值](../directions/qec/results/fern-recovery-20261217/comparison.csv)

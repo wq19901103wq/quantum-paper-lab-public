@@ -14,7 +14,7 @@
 
 五个方向共登记 [70 篇论文](research/quantum-paper-lab/PAPERS.md)，**42 篇有仿真复现成果，其中 5 篇整篇达标、37 篇部分复现**。整篇达标要求模型、方法、基线、训练预算和结果选取规则与原文一致。部分复现按论文去重，下表的 36 篇加上单列的 [Sivak 等的图 5c](#图-5c-的规模效应)，每篇只算一次。公开实验数据的离线重算另列。
 
-按运行进度统计，65 篇已有运行记录，包含整篇达标的 5 篇、运行了参考实现的 39 篇、跑通部分作者工程的 16 篇和跑通配套基线的 5 篇。其余 3 篇还缺实现条件，2 篇是背景或综述。可查阅 [533 条运行记录](research/quantum-paper-lab/catalog/runs.json)、[复算示例](research/quantum-paper-lab/docs/REPRODUCTION_DIAGNOSIS.md)和[外部依赖说明](SYNC_SCOPE.md)。
+按运行进度统计，65 篇已有运行记录，包含整篇达标的 5 篇、运行了参考实现的 39 篇、跑通部分作者工程的 16 篇和跑通配套基线的 5 篇。其余 3 篇还缺实现条件，2 篇是背景或综述。可查阅 [534 条运行记录](research/quantum-paper-lab/catalog/runs.json)、[复算示例](research/quantum-paper-lab/docs/REPRODUCTION_DIAGNOSIS.md)和[外部依赖说明](SYNC_SCOPE.md)。
 
 ### 整篇仿真达标
 
@@ -42,7 +42,7 @@
 
 | 论文与对照报告 | 复现到哪一步 |
 | --- | --- |
-| [Fern，自适应级联的临界噪声](research/quantum-paper-lab/directions/qec/FERN_ADAPTIVE_COMPARISON.md) | 表 III、IV 前三级通过 10/12 格，两个编码层均通过。两处超差来自同一个未编码基线。 [逐项结果](research/quantum-paper-lab/directions/qec/results/fern-adaptive-20261217/comparison.csv) [未优化基线通过 3/4 格。](research/quantum-paper-lab/directions/qec/FERN_UNOPTIMIZED_COMPARISON.md) |
+| [Fern，自适应级联的临界噪声](research/quantum-paper-lab/directions/qec/FERN_ADAPTIVE_COMPARISON.md) | 表 III、IV 前三级通过 10/12 格，两个编码层均通过。两处超差来自同一个未编码基线。 [逐项结果](research/quantum-paper-lab/directions/qec/results/fern-adaptive-20261217/comparison.csv) [未优化基线通过 3/4 格。](research/quantum-paper-lab/directions/qec/FERN_UNOPTIMIZED_COMPARISON.md) [双比特码及两层恢复的 40 项正文对照均相符。](research/quantum-paper-lab/directions/qec/FERN_RECOVERY_COMPARISON.md) |
 | [Shor 与 Smolin，分块纯化的保真度阈值](research/quantum-paper-lab/directions/qec/SHOR_SMOLIN_COMPARISON.md) | 表 II 通过 9/14 项，块长 5 的保真度阈值为 0.809643912，原文 0.8096。图 3 通过 609/832 点。 [逐项结果](research/quantum-paper-lab/directions/qec/results/shor-smolin-20261217/comparison.csv) |
 | [Smith 与 Smolin 图 2 的零速率阈值](research/quantum-paper-lab/directions/qec/SMITH_SMOLIN_COMPARISON.md) | 图 2 的 44 个折点、两项正文约数和 2/3 条基线达标。单层五比特码的水平线和等价折点相差 4.46×10⁻⁶。[曲线与差值](research/quantum-paper-lab/directions/qec/results/smith-smolin-20261217/comparison.png) [逐项结果](research/quantum-paper-lab/directions/qec/results/smith-smolin-20261217/comparison.csv) |
 | [Fern 等的七比特码收敛边界](research/quantum-paper-lab/directions/qec/FERN_CSS_COMPARISON.md) | 单位圆临界角为 0.383571771 弧度，原文约 0.383572。对应的边界坐标也达标。轴上临界值、导数与一阶系数超差。 [逐项结果](research/quantum-paper-lab/directions/qec/results/fern-css-20261217/comparison.csv) [四分量例子第 14 级收敛，原文端点超出物理范围。](research/quantum-paper-lab/directions/qec/FERN_ROW_COMPARISON.md) |

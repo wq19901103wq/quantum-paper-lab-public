@@ -1,0 +1,1504 @@
+{
+  "paper": "Jesse Fern, Correctable noise of quantum error correcting codes under adaptive concatenation",
+  "paper_version": "arXiv:quant-ph/0703258v3",
+  "source_url": "https://arxiv.org/pdf/quant-ph/0703258v3#page=3",
+  "source_pages": "Section VIII, Tables I/II pp.3-4",
+  "model": "diagonal Pauli transfer channel; exact Fraction polynomials; iid X flips for concatenation",
+  "baseline": "per layer syndrome 0->II, 1->XI; ties retain default",
+  "metric": "all signed Pauli-transfer components and every polynomial coefficient",
+  "tolerance": 0,
+  "training_steps": 0,
+  "sampling": "none; exhaustive enumeration",
+  "basis_order": [
+    "II",
+    "IX",
+    "IY",
+    "IZ",
+    "XI",
+    "XX",
+    "XY",
+    "XZ",
+    "YI",
+    "YX",
+    "YY",
+    "YZ",
+    "ZI",
+    "ZX",
+    "ZY",
+    "ZZ"
+  ],
+  "cells_total": 48,
+  "cells_passed": 48,
+  "comparisons_by_source": {
+    "paper": {
+      "total": 40,
+      "passed": 40
+    },
+    "local_baseline": {
+      "total": 4,
+      "passed": 4
+    },
+    "source_comment": {
+      "total": 4,
+      "passed": 4
+    }
+  },
+  "table_I_reproduced": true,
+  "table_II_reproduced": true,
+  "total_maps_reproduced": true,
+  "delta_special_case_reproduced": true,
+  "delta_general_labels_consistent": false,
+  "paper_reproduced": false,
+  "table_I_checks": [
+    {
+      "logical": "I",
+      "object": "projection",
+      "state": 0,
+      "passed": true
+    },
+    {
+      "logical": "I",
+      "object": "representative",
+      "state": 0,
+      "passed": true
+    },
+    {
+      "logical": "I",
+      "object": "projection",
+      "state": 1,
+      "passed": true
+    },
+    {
+      "logical": "I",
+      "object": "projection",
+      "state": 2,
+      "passed": true
+    },
+    {
+      "logical": "I",
+      "object": "projection",
+      "state": 3,
+      "passed": true
+    },
+    {
+      "logical": "I",
+      "object": "representative",
+      "state": 3,
+      "passed": true
+    },
+    {
+      "logical": "X",
+      "object": "projection",
+      "state": 0,
+      "passed": true
+    },
+    {
+      "logical": "X",
+      "object": "representative",
+      "state": 0,
+      "passed": true
+    },
+    {
+      "logical": "X",
+      "object": "projection",
+      "state": 1,
+      "passed": true
+    },
+    {
+      "logical": "X",
+      "object": "projection",
+      "state": 2,
+      "passed": true
+    },
+    {
+      "logical": "X",
+      "object": "projection",
+      "state": 3,
+      "passed": true
+    },
+    {
+      "logical": "X",
+      "object": "representative",
+      "state": 3,
+      "passed": true
+    },
+    {
+      "logical": "Y",
+      "object": "projection",
+      "state": 0,
+      "passed": true
+    },
+    {
+      "logical": "Y",
+      "object": "representative",
+      "state": 0,
+      "passed": true
+    },
+    {
+      "logical": "Y",
+      "object": "projection",
+      "state": 1,
+      "passed": true
+    },
+    {
+      "logical": "Y",
+      "object": "projection",
+      "state": 2,
+      "passed": true
+    },
+    {
+      "logical": "Y",
+      "object": "projection",
+      "state": 3,
+      "passed": true
+    },
+    {
+      "logical": "Y",
+      "object": "representative",
+      "state": 3,
+      "passed": true
+    },
+    {
+      "logical": "Z",
+      "object": "projection",
+      "state": 0,
+      "passed": true
+    },
+    {
+      "logical": "Z",
+      "object": "representative",
+      "state": 0,
+      "passed": true
+    },
+    {
+      "logical": "Z",
+      "object": "projection",
+      "state": 1,
+      "passed": true
+    },
+    {
+      "logical": "Z",
+      "object": "projection",
+      "state": 2,
+      "passed": true
+    },
+    {
+      "logical": "Z",
+      "object": "projection",
+      "state": 3,
+      "passed": true
+    },
+    {
+      "logical": "Z",
+      "object": "representative",
+      "state": 3,
+      "passed": true
+    }
+  ],
+  "table_II_basis_enumeration": [
+    {
+      "recovery": "II",
+      "pauli": "II",
+      "coefficients": [
+        "1/2",
+        "0",
+        "0",
+        "0"
+      ]
+    },
+    {
+      "recovery": "II",
+      "pauli": "IX",
+      "coefficients": [
+        "0",
+        "0",
+        "0",
+        "0"
+      ]
+    },
+    {
+      "recovery": "II",
+      "pauli": "IY",
+      "coefficients": [
+        "0",
+        "0",
+        "0",
+        "0"
+      ]
+    },
+    {
+      "recovery": "II",
+      "pauli": "IZ",
+      "coefficients": [
+        "0",
+        "0",
+        "0",
+        "1/2"
+      ]
+    },
+    {
+      "recovery": "II",
+      "pauli": "XI",
+      "coefficients": [
+        "0",
+        "0",
+        "0",
+        "0"
+      ]
+    },
+    {
+      "recovery": "II",
+      "pauli": "XX",
+      "coefficients": [
+        "0",
+        "1/2",
+        "0",
+        "0"
+      ]
+    },
+    {
+      "recovery": "II",
+      "pauli": "XY",
+      "coefficients": [
+        "0",
+        "0",
+        "1/2",
+        "0"
+      ]
+    },
+    {
+      "recovery": "II",
+      "pauli": "XZ",
+      "coefficients": [
+        "0",
+        "0",
+        "0",
+        "0"
+      ]
+    },
+    {
+      "recovery": "II",
+      "pauli": "YI",
+      "coefficients": [
+        "0",
+        "0",
+        "0",
+        "0"
+      ]
+    },
+    {
+      "recovery": "II",
+      "pauli": "YX",
+      "coefficients": [
+        "0",
+        "0",
+        "1/2",
+        "0"
+      ]
+    },
+    {
+      "recovery": "II",
+      "pauli": "YY",
+      "coefficients": [
+        "0",
+        "1/2",
+        "0",
+        "0"
+      ]
+    },
+    {
+      "recovery": "II",
+      "pauli": "YZ",
+      "coefficients": [
+        "0",
+        "0",
+        "0",
+        "0"
+      ]
+    },
+    {
+      "recovery": "II",
+      "pauli": "ZI",
+      "coefficients": [
+        "0",
+        "0",
+        "0",
+        "1/2"
+      ]
+    },
+    {
+      "recovery": "II",
+      "pauli": "ZX",
+      "coefficients": [
+        "0",
+        "0",
+        "0",
+        "0"
+      ]
+    },
+    {
+      "recovery": "II",
+      "pauli": "ZY",
+      "coefficients": [
+        "0",
+        "0",
+        "0",
+        "0"
+      ]
+    },
+    {
+      "recovery": "II",
+      "pauli": "ZZ",
+      "coefficients": [
+        "1/2",
+        "0",
+        "0",
+        "0"
+      ]
+    },
+    {
+      "recovery": "XI",
+      "pauli": "II",
+      "coefficients": [
+        "1/2",
+        "0",
+        "0",
+        "0"
+      ]
+    },
+    {
+      "recovery": "XI",
+      "pauli": "IX",
+      "coefficients": [
+        "0",
+        "0",
+        "0",
+        "0"
+      ]
+    },
+    {
+      "recovery": "XI",
+      "pauli": "IY",
+      "coefficients": [
+        "0",
+        "0",
+        "0",
+        "0"
+      ]
+    },
+    {
+      "recovery": "XI",
+      "pauli": "IZ",
+      "coefficients": [
+        "0",
+        "0",
+        "0",
+        "1/2"
+      ]
+    },
+    {
+      "recovery": "XI",
+      "pauli": "XI",
+      "coefficients": [
+        "0",
+        "0",
+        "0",
+        "0"
+      ]
+    },
+    {
+      "recovery": "XI",
+      "pauli": "XX",
+      "coefficients": [
+        "0",
+        "1/2",
+        "0",
+        "0"
+      ]
+    },
+    {
+      "recovery": "XI",
+      "pauli": "XY",
+      "coefficients": [
+        "0",
+        "0",
+        "1/2",
+        "0"
+      ]
+    },
+    {
+      "recovery": "XI",
+      "pauli": "XZ",
+      "coefficients": [
+        "0",
+        "0",
+        "0",
+        "0"
+      ]
+    },
+    {
+      "recovery": "XI",
+      "pauli": "YI",
+      "coefficients": [
+        "0",
+        "0",
+        "0",
+        "0"
+      ]
+    },
+    {
+      "recovery": "XI",
+      "pauli": "YX",
+      "coefficients": [
+        "0",
+        "0",
+        "-1/2",
+        "0"
+      ]
+    },
+    {
+      "recovery": "XI",
+      "pauli": "YY",
+      "coefficients": [
+        "0",
+        "-1/2",
+        "0",
+        "0"
+      ]
+    },
+    {
+      "recovery": "XI",
+      "pauli": "YZ",
+      "coefficients": [
+        "0",
+        "0",
+        "0",
+        "0"
+      ]
+    },
+    {
+      "recovery": "XI",
+      "pauli": "ZI",
+      "coefficients": [
+        "0",
+        "0",
+        "0",
+        "-1/2"
+      ]
+    },
+    {
+      "recovery": "XI",
+      "pauli": "ZX",
+      "coefficients": [
+        "0",
+        "0",
+        "0",
+        "0"
+      ]
+    },
+    {
+      "recovery": "XI",
+      "pauli": "ZY",
+      "coefficients": [
+        "0",
+        "0",
+        "0",
+        "0"
+      ]
+    },
+    {
+      "recovery": "XI",
+      "pauli": "ZZ",
+      "coefficients": [
+        "-1/2",
+        "0",
+        "0",
+        "0"
+      ]
+    },
+    {
+      "recovery": "IX",
+      "pauli": "II",
+      "coefficients": [
+        "1/2",
+        "0",
+        "0",
+        "0"
+      ]
+    },
+    {
+      "recovery": "IX",
+      "pauli": "IX",
+      "coefficients": [
+        "0",
+        "0",
+        "0",
+        "0"
+      ]
+    },
+    {
+      "recovery": "IX",
+      "pauli": "IY",
+      "coefficients": [
+        "0",
+        "0",
+        "0",
+        "0"
+      ]
+    },
+    {
+      "recovery": "IX",
+      "pauli": "IZ",
+      "coefficients": [
+        "0",
+        "0",
+        "0",
+        "-1/2"
+      ]
+    },
+    {
+      "recovery": "IX",
+      "pauli": "XI",
+      "coefficients": [
+        "0",
+        "0",
+        "0",
+        "0"
+      ]
+    },
+    {
+      "recovery": "IX",
+      "pauli": "XX",
+      "coefficients": [
+        "0",
+        "1/2",
+        "0",
+        "0"
+      ]
+    },
+    {
+      "recovery": "IX",
+      "pauli": "XY",
+      "coefficients": [
+        "0",
+        "0",
+        "-1/2",
+        "0"
+      ]
+    },
+    {
+      "recovery": "IX",
+      "pauli": "XZ",
+      "coefficients": [
+        "0",
+        "0",
+        "0",
+        "0"
+      ]
+    },
+    {
+      "recovery": "IX",
+      "pauli": "YI",
+      "coefficients": [
+        "0",
+        "0",
+        "0",
+        "0"
+      ]
+    },
+    {
+      "recovery": "IX",
+      "pauli": "YX",
+      "coefficients": [
+        "0",
+        "0",
+        "1/2",
+        "0"
+      ]
+    },
+    {
+      "recovery": "IX",
+      "pauli": "YY",
+      "coefficients": [
+        "0",
+        "-1/2",
+        "0",
+        "0"
+      ]
+    },
+    {
+      "recovery": "IX",
+      "pauli": "YZ",
+      "coefficients": [
+        "0",
+        "0",
+        "0",
+        "0"
+      ]
+    },
+    {
+      "recovery": "IX",
+      "pauli": "ZI",
+      "coefficients": [
+        "0",
+        "0",
+        "0",
+        "1/2"
+      ]
+    },
+    {
+      "recovery": "IX",
+      "pauli": "ZX",
+      "coefficients": [
+        "0",
+        "0",
+        "0",
+        "0"
+      ]
+    },
+    {
+      "recovery": "IX",
+      "pauli": "ZY",
+      "coefficients": [
+        "0",
+        "0",
+        "0",
+        "0"
+      ]
+    },
+    {
+      "recovery": "IX",
+      "pauli": "ZZ",
+      "coefficients": [
+        "-1/2",
+        "0",
+        "0",
+        "0"
+      ]
+    }
+  ],
+  "table_II_bit_flip": {
+    "II": [
+      "(1+x^2)/2",
+      "(1+x^2)/2",
+      "x",
+      "x"
+    ],
+    "XI": [
+      "(1-x^2)/2",
+      "(1-x^2)/2",
+      "0",
+      "0"
+    ],
+    "IX": [
+      "(1-x^2)/2",
+      "(1-x^2)/2",
+      "0",
+      "0"
+    ]
+  },
+  "total_maps": {
+    "level_1_default": [
+      "1",
+      "1",
+      "x",
+      "x"
+    ],
+    "level_1_optimized": [
+      "1",
+      "1",
+      "x",
+      "x"
+    ],
+    "level_2_default": [
+      "1",
+      "1",
+      "x",
+      "x"
+    ],
+    "level_2_optimized": [
+      "1",
+      "1",
+      "(3x-x^3)/2",
+      "(3x-x^3)/2"
+    ]
+  },
+  "designated_branch": {
+    "II": [
+      "(1-x^4)/8",
+      "(1-x^4)/8",
+      "(x-x^3)/4",
+      "(x-x^3)/4"
+    ],
+    "XI": [
+      "(1-x^4)/8",
+      "(1-x^4)/8",
+      "(-x+x^3)/4",
+      "(-x+x^3)/4"
+    ],
+    "IX": [
+      "(1-x^4)/8",
+      "(1-x^4)/8",
+      "(x-x^3)/4",
+      "(x-x^3)/4"
+    ]
+  },
+  "delta": {
+    "printed_left": "G^II-G^XI",
+    "commented_left": "G^IX-G^XI",
+    "printed_special": [
+      "0",
+      "0",
+      "(x-x^3)/2",
+      "(x-x^3)/2"
+    ],
+    "commented_special": [
+      "0",
+      "0",
+      "(x-x^3)/2",
+      "(x-x^3)/2"
+    ],
+    "general_counterexample": {
+      "probabilities": [
+        [
+          "1/2",
+          "1/4",
+          "1/8",
+          "1/8"
+        ],
+        [
+          "2/5",
+          "1/5",
+          "3/10",
+          "1/10"
+        ]
+      ],
+      "II_minus_XI": [
+        "0",
+        "1/10",
+        "1/20",
+        "1/4"
+      ],
+      "IX_minus_XI": [
+        "0",
+        "0",
+        "-3/20",
+        "1/4"
+      ],
+      "difference_of_differences": [
+        "0",
+        "1/10",
+        "1/5",
+        "0"
+      ]
+    }
+  },
+  "error_enumeration": [
+    {
+      "levels": 1,
+      "bits": "00",
+      "syndrome": [
+        0
+      ],
+      "probability": "(1+2x+x^2)/4",
+      "default_recovery": "II",
+      "default_logical": "I",
+      "optimized_recovery": "II",
+      "optimized_logical": "I"
+    },
+    {
+      "levels": 1,
+      "bits": "01",
+      "syndrome": [
+        1
+      ],
+      "probability": "(1-x^2)/4",
+      "default_recovery": "XI",
+      "default_logical": "X",
+      "optimized_recovery": "XI",
+      "optimized_logical": "X"
+    },
+    {
+      "levels": 1,
+      "bits": "10",
+      "syndrome": [
+        1
+      ],
+      "probability": "(1-x^2)/4",
+      "default_recovery": "XI",
+      "default_logical": "I",
+      "optimized_recovery": "XI",
+      "optimized_logical": "I"
+    },
+    {
+      "levels": 1,
+      "bits": "11",
+      "syndrome": [
+        0
+      ],
+      "probability": "(1-2x+x^2)/4",
+      "default_recovery": "II",
+      "default_logical": "X",
+      "optimized_recovery": "II",
+      "optimized_logical": "X"
+    },
+    {
+      "levels": 2,
+      "bits": "0000",
+      "syndrome": [
+        0,
+        0,
+        0
+      ],
+      "probability": "(1+4x+6x^2+4x^3+x^4)/16",
+      "default_recovery": "IIII",
+      "default_logical": "I",
+      "optimized_recovery": "IIII",
+      "optimized_logical": "I"
+    },
+    {
+      "levels": 2,
+      "bits": "0001",
+      "syndrome": [
+        0,
+        1,
+        1
+      ],
+      "probability": "(1+2x-2x^3-x^4)/16",
+      "default_recovery": "XXXI",
+      "default_logical": "X",
+      "optimized_recovery": "IIIX",
+      "optimized_logical": "I"
+    },
+    {
+      "levels": 2,
+      "bits": "0010",
+      "syndrome": [
+        0,
+        1,
+        0
+      ],
+      "probability": "(1+2x-2x^3-x^4)/16",
+      "default_recovery": "IIXI",
+      "default_logical": "I",
+      "optimized_recovery": "IIXI",
+      "optimized_logical": "I"
+    },
+    {
+      "levels": 2,
+      "bits": "0011",
+      "syndrome": [
+        0,
+        0,
+        1
+      ],
+      "probability": "(1-2x^2+x^4)/16",
+      "default_recovery": "XXII",
+      "default_logical": "X",
+      "optimized_recovery": "XXII",
+      "optimized_logical": "X"
+    },
+    {
+      "levels": 2,
+      "bits": "0100",
+      "syndrome": [
+        1,
+        0,
+        1
+      ],
+      "probability": "(1+2x-2x^3-x^4)/16",
+      "default_recovery": "IXII",
+      "default_logical": "I",
+      "optimized_recovery": "IXII",
+      "optimized_logical": "I"
+    },
+    {
+      "levels": 2,
+      "bits": "0101",
+      "syndrome": [
+        1,
+        1,
+        0
+      ],
+      "probability": "(1-2x^2+x^4)/16",
+      "default_recovery": "XIXI",
+      "default_logical": "X",
+      "optimized_recovery": "XIXI",
+      "optimized_logical": "X"
+    },
+    {
+      "levels": 2,
+      "bits": "0110",
+      "syndrome": [
+        1,
+        1,
+        1
+      ],
+      "probability": "(1-2x^2+x^4)/16",
+      "default_recovery": "IXXI",
+      "default_logical": "I",
+      "optimized_recovery": "IXXI",
+      "optimized_logical": "I"
+    },
+    {
+      "levels": 2,
+      "bits": "0111",
+      "syndrome": [
+        1,
+        0,
+        0
+      ],
+      "probability": "(1-2x+2x^3-x^4)/16",
+      "default_recovery": "XIII",
+      "default_logical": "X",
+      "optimized_recovery": "XIII",
+      "optimized_logical": "X"
+    },
+    {
+      "levels": 2,
+      "bits": "1000",
+      "syndrome": [
+        1,
+        0,
+        0
+      ],
+      "probability": "(1+2x-2x^3-x^4)/16",
+      "default_recovery": "XIII",
+      "default_logical": "I",
+      "optimized_recovery": "XIII",
+      "optimized_logical": "I"
+    },
+    {
+      "levels": 2,
+      "bits": "1001",
+      "syndrome": [
+        1,
+        1,
+        1
+      ],
+      "probability": "(1-2x^2+x^4)/16",
+      "default_recovery": "IXXI",
+      "default_logical": "X",
+      "optimized_recovery": "IXXI",
+      "optimized_logical": "X"
+    },
+    {
+      "levels": 2,
+      "bits": "1010",
+      "syndrome": [
+        1,
+        1,
+        0
+      ],
+      "probability": "(1-2x^2+x^4)/16",
+      "default_recovery": "XIXI",
+      "default_logical": "I",
+      "optimized_recovery": "XIXI",
+      "optimized_logical": "I"
+    },
+    {
+      "levels": 2,
+      "bits": "1011",
+      "syndrome": [
+        1,
+        0,
+        1
+      ],
+      "probability": "(1-2x+2x^3-x^4)/16",
+      "default_recovery": "IXII",
+      "default_logical": "X",
+      "optimized_recovery": "IXII",
+      "optimized_logical": "X"
+    },
+    {
+      "levels": 2,
+      "bits": "1100",
+      "syndrome": [
+        0,
+        0,
+        1
+      ],
+      "probability": "(1-2x^2+x^4)/16",
+      "default_recovery": "XXII",
+      "default_logical": "I",
+      "optimized_recovery": "XXII",
+      "optimized_logical": "I"
+    },
+    {
+      "levels": 2,
+      "bits": "1101",
+      "syndrome": [
+        0,
+        1,
+        0
+      ],
+      "probability": "(1-2x+2x^3-x^4)/16",
+      "default_recovery": "IIXI",
+      "default_logical": "X",
+      "optimized_recovery": "IIXI",
+      "optimized_logical": "X"
+    },
+    {
+      "levels": 2,
+      "bits": "1110",
+      "syndrome": [
+        0,
+        1,
+        1
+      ],
+      "probability": "(1-2x+2x^3-x^4)/16",
+      "default_recovery": "XXXI",
+      "default_logical": "I",
+      "optimized_recovery": "IIIX",
+      "optimized_logical": "X"
+    },
+    {
+      "levels": 2,
+      "bits": "1111",
+      "syndrome": [
+        0,
+        0,
+        0
+      ],
+      "probability": "(1-4x+6x^2-4x^3+x^4)/16",
+      "default_recovery": "IIII",
+      "default_logical": "X",
+      "optimized_recovery": "IIII",
+      "optimized_logical": "X"
+    }
+  ],
+  "comparisons": [
+    {
+      "item": "table_I.I",
+      "source": "p.3 Table I",
+      "paper": "II, E=II+ZZ",
+      "calculated": "matching logical actions for the representative and E/2",
+      "delta": "+0",
+      "tolerance": 0,
+      "passed": true
+    },
+    {
+      "item": "table_I.X",
+      "source": "p.3 Table I",
+      "paper": "XX, E=XX-YY",
+      "calculated": "matching logical actions for the representative and E/2",
+      "delta": "+0",
+      "tolerance": 0,
+      "passed": true
+    },
+    {
+      "item": "table_I.Y",
+      "source": "p.3 Table I",
+      "paper": "XY, E=XY+YX",
+      "calculated": "matching logical actions for the representative and E/2",
+      "delta": "+0",
+      "tolerance": 0,
+      "passed": true
+    },
+    {
+      "item": "table_I.Z",
+      "source": "p.3 Table I",
+      "paper": "IZ, E=IZ+ZI",
+      "calculated": "matching logical actions for the representative and E/2",
+      "delta": "+0",
+      "tolerance": 0,
+      "passed": true
+    },
+    {
+      "item": "table_II.II.I",
+      "source": "p.3 Table II",
+      "paper": "II:1/2,ZZ:1/2",
+      "calculated": "II:1/2,ZZ:1/2",
+      "delta": "+0",
+      "tolerance": 0,
+      "passed": true
+    },
+    {
+      "item": "table_II.II.X",
+      "source": "p.3 Table II",
+      "paper": "XX:1/2,YY:1/2",
+      "calculated": "XX:1/2,YY:1/2",
+      "delta": "+0",
+      "tolerance": 0,
+      "passed": true
+    },
+    {
+      "item": "table_II.II.Y",
+      "source": "p.3 Table II",
+      "paper": "XY:1/2,YX:1/2",
+      "calculated": "XY:1/2,YX:1/2",
+      "delta": "+0",
+      "tolerance": 0,
+      "passed": true
+    },
+    {
+      "item": "table_II.II.Z",
+      "source": "p.3 Table II",
+      "paper": "IZ:1/2,ZI:1/2",
+      "calculated": "IZ:1/2,ZI:1/2",
+      "delta": "+0",
+      "tolerance": 0,
+      "passed": true
+    },
+    {
+      "item": "table_II.XI.I",
+      "source": "p.3 Table II",
+      "paper": "II:1/2,ZZ:-1/2",
+      "calculated": "II:1/2,ZZ:-1/2",
+      "delta": "+0",
+      "tolerance": 0,
+      "passed": true
+    },
+    {
+      "item": "table_II.XI.X",
+      "source": "p.3 Table II",
+      "paper": "XX:1/2,YY:-1/2",
+      "calculated": "XX:1/2,YY:-1/2",
+      "delta": "+0",
+      "tolerance": 0,
+      "passed": true
+    },
+    {
+      "item": "table_II.XI.Y",
+      "source": "p.3 Table II",
+      "paper": "XY:1/2,YX:-1/2",
+      "calculated": "XY:1/2,YX:-1/2",
+      "delta": "+0",
+      "tolerance": 0,
+      "passed": true
+    },
+    {
+      "item": "table_II.XI.Z",
+      "source": "p.3 Table II",
+      "paper": "IZ:1/2,ZI:-1/2",
+      "calculated": "IZ:1/2,ZI:-1/2",
+      "delta": "+0",
+      "tolerance": 0,
+      "passed": true
+    },
+    {
+      "item": "table_II.IX.I",
+      "source": "p.3 Table II",
+      "paper": "II:1/2,ZZ:-1/2",
+      "calculated": "II:1/2,ZZ:-1/2",
+      "delta": "+0",
+      "tolerance": 0,
+      "passed": true
+    },
+    {
+      "item": "table_II.IX.X",
+      "source": "p.3 Table II",
+      "paper": "XX:1/2,YY:-1/2",
+      "calculated": "XX:1/2,YY:-1/2",
+      "delta": "+0",
+      "tolerance": 0,
+      "passed": true
+    },
+    {
+      "item": "table_II.IX.Y",
+      "source": "p.3 Table II",
+      "paper": "XY:-1/2,YX:1/2",
+      "calculated": "XY:-1/2,YX:1/2",
+      "delta": "+0",
+      "tolerance": 0,
+      "passed": true
+    },
+    {
+      "item": "table_II.IX.Z",
+      "source": "p.3 Table II",
+      "paper": "IZ:-1/2,ZI:1/2",
+      "calculated": "IZ:-1/2,ZI:1/2",
+      "delta": "+0",
+      "tolerance": 0,
+      "passed": true
+    },
+    {
+      "item": "default.level1.I",
+      "source": "p.3 Section VIII",
+      "paper": "1",
+      "calculated": "1",
+      "delta": "+0",
+      "tolerance": 0,
+      "passed": true
+    },
+    {
+      "item": "default.level1.X",
+      "source": "p.3 Section VIII",
+      "paper": "1",
+      "calculated": "1",
+      "delta": "+0",
+      "tolerance": 0,
+      "passed": true
+    },
+    {
+      "item": "default.level1.Y",
+      "source": "p.3 Section VIII",
+      "paper": "x",
+      "calculated": "x",
+      "delta": "+0",
+      "tolerance": 0,
+      "passed": true
+    },
+    {
+      "item": "default.level1.Z",
+      "source": "p.3 Section VIII",
+      "paper": "x",
+      "calculated": "x",
+      "delta": "+0",
+      "tolerance": 0,
+      "passed": true
+    },
+    {
+      "item": "optimized.level1.I",
+      "source": "local same-syndrome ML baseline",
+      "paper": "1",
+      "calculated": "1",
+      "delta": "+0",
+      "tolerance": 0,
+      "passed": true
+    },
+    {
+      "item": "optimized.level1.X",
+      "source": "local same-syndrome ML baseline",
+      "paper": "1",
+      "calculated": "1",
+      "delta": "+0",
+      "tolerance": 0,
+      "passed": true
+    },
+    {
+      "item": "optimized.level1.Y",
+      "source": "local same-syndrome ML baseline",
+      "paper": "x",
+      "calculated": "x",
+      "delta": "+0",
+      "tolerance": 0,
+      "passed": true
+    },
+    {
+      "item": "optimized.level1.Z",
+      "source": "local same-syndrome ML baseline",
+      "paper": "x",
+      "calculated": "x",
+      "delta": "+0",
+      "tolerance": 0,
+      "passed": true
+    },
+    {
+      "item": "default.level2.I",
+      "source": "p.4 Section VIII",
+      "paper": "1",
+      "calculated": "1",
+      "delta": "+0",
+      "tolerance": 0,
+      "passed": true
+    },
+    {
+      "item": "default.level2.X",
+      "source": "p.4 Section VIII",
+      "paper": "1",
+      "calculated": "1",
+      "delta": "+0",
+      "tolerance": 0,
+      "passed": true
+    },
+    {
+      "item": "default.level2.Y",
+      "source": "p.4 Section VIII",
+      "paper": "x",
+      "calculated": "x",
+      "delta": "+0",
+      "tolerance": 0,
+      "passed": true
+    },
+    {
+      "item": "default.level2.Z",
+      "source": "p.4 Section VIII",
+      "paper": "x",
+      "calculated": "x",
+      "delta": "+0",
+      "tolerance": 0,
+      "passed": true
+    },
+    {
+      "item": "optimized.level2.I",
+      "source": "p.4 Section VIII",
+      "paper": "1",
+      "calculated": "1",
+      "delta": "+0",
+      "tolerance": 0,
+      "passed": true
+    },
+    {
+      "item": "optimized.level2.X",
+      "source": "p.4 Section VIII",
+      "paper": "1",
+      "calculated": "1",
+      "delta": "+0",
+      "tolerance": 0,
+      "passed": true
+    },
+    {
+      "item": "optimized.level2.Y",
+      "source": "p.4 Section VIII",
+      "paper": "(3x-x^3)/2",
+      "calculated": "(3x-x^3)/2",
+      "delta": "+0",
+      "tolerance": 0,
+      "passed": true
+    },
+    {
+      "item": "optimized.level2.Z",
+      "source": "p.4 Section VIII",
+      "paper": "(3x-x^3)/2",
+      "calculated": "(3x-x^3)/2",
+      "delta": "+0",
+      "tolerance": 0,
+      "passed": true
+    },
+    {
+      "item": "branch.XXXI.I",
+      "source": "p.4 inner (0,1), top 1",
+      "paper": "(1-x^4)/8",
+      "calculated": "(1-x^4)/8",
+      "delta": "+0",
+      "tolerance": 0,
+      "passed": true
+    },
+    {
+      "item": "branch.XXXI.X",
+      "source": "p.4 inner (0,1), top 1",
+      "paper": "(1-x^4)/8",
+      "calculated": "(1-x^4)/8",
+      "delta": "+0",
+      "tolerance": 0,
+      "passed": true
+    },
+    {
+      "item": "branch.XXXI.Y",
+      "source": "p.4 inner (0,1), top 1",
+      "paper": "-x(1-x^2)/4",
+      "calculated": "(-x+x^3)/4",
+      "delta": "+0",
+      "tolerance": 0,
+      "passed": true
+    },
+    {
+      "item": "branch.XXXI.Z",
+      "source": "p.4 inner (0,1), top 1",
+      "paper": "-x(1-x^2)/4",
+      "calculated": "(-x+x^3)/4",
+      "delta": "+0",
+      "tolerance": 0,
+      "passed": true
+    },
+    {
+      "item": "branch.IIIX.I",
+      "source": "p.4 adjusted recovery",
+      "paper": "(1-x^4)/8",
+      "calculated": "(1-x^4)/8",
+      "delta": "+0",
+      "tolerance": 0,
+      "passed": true
+    },
+    {
+      "item": "branch.IIIX.X",
+      "source": "p.4 adjusted recovery",
+      "paper": "(1-x^4)/8",
+      "calculated": "(1-x^4)/8",
+      "delta": "+0",
+      "tolerance": 0,
+      "passed": true
+    },
+    {
+      "item": "branch.IIIX.Y",
+      "source": "p.4 adjusted recovery",
+      "paper": "x(1-x^2)/4",
+      "calculated": "(x-x^3)/4",
+      "delta": "+0",
+      "tolerance": 0,
+      "passed": true
+    },
+    {
+      "item": "branch.IIIX.Z",
+      "source": "p.4 adjusted recovery",
+      "paper": "x(1-x^2)/4",
+      "calculated": "(x-x^3)/4",
+      "delta": "+0",
+      "tolerance": 0,
+      "passed": true
+    },
+    {
+      "item": "delta.printed_II_minus_XI.I",
+      "source": "p.4 printed Delta",
+      "paper": "0",
+      "calculated": "0",
+      "delta": "+0",
+      "tolerance": 0,
+      "passed": true
+    },
+    {
+      "item": "delta.printed_II_minus_XI.X",
+      "source": "p.4 printed Delta",
+      "paper": "0",
+      "calculated": "0",
+      "delta": "+0",
+      "tolerance": 0,
+      "passed": true
+    },
+    {
+      "item": "delta.printed_II_minus_XI.Y",
+      "source": "p.4 printed Delta",
+      "paper": "x(1-x^2)/2",
+      "calculated": "(x-x^3)/2",
+      "delta": "+0",
+      "tolerance": 0,
+      "passed": true
+    },
+    {
+      "item": "delta.printed_II_minus_XI.Z",
+      "source": "p.4 printed Delta",
+      "paper": "x(1-x^2)/2",
+      "calculated": "(x-x^3)/2",
+      "delta": "+0",
+      "tolerance": 0,
+      "passed": true
+    },
+    {
+      "item": "delta.commented_IX_minus_XI.I",
+      "source": "fern.tex commented formula",
+      "paper": "0",
+      "calculated": "0",
+      "delta": "+0",
+      "tolerance": 0,
+      "passed": true
+    },
+    {
+      "item": "delta.commented_IX_minus_XI.X",
+      "source": "fern.tex commented formula",
+      "paper": "0",
+      "calculated": "0",
+      "delta": "+0",
+      "tolerance": 0,
+      "passed": true
+    },
+    {
+      "item": "delta.commented_IX_minus_XI.Y",
+      "source": "fern.tex commented formula",
+      "paper": "x(1-x^2)/2",
+      "calculated": "(x-x^3)/2",
+      "delta": "+0",
+      "tolerance": 0,
+      "passed": true
+    },
+    {
+      "item": "delta.commented_IX_minus_XI.Z",
+      "source": "fern.tex commented formula",
+      "paper": "x(1-x^2)/2",
+      "calculated": "(x-x^3)/2",
+      "delta": "+0",
+      "tolerance": 0,
+      "passed": true
+    }
+  ]
+}
