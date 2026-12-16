@@ -21,6 +21,12 @@ class QuditSnapParetoTests(unittest.TestCase):
             d = json.loads(metrics.read_text())
             self.assertEqual(d['configuration_count'], 100)
             self.assertGreaterEqual(d['pareto_count'], 11)
+        ft = metrics.with_name('finetune-summary.json')
+        if ft.exists():
+            import json
+            d = json.loads(ft.read_text())
+            self.assertEqual(d['selected_count'], 11)
+            self.assertLess(d['best_holdout_mean']['holdout_mean_infidelity'], 0.002)
 
 
 if __name__ == '__main__':
