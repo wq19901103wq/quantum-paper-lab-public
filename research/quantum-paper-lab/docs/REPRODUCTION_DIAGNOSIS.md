@@ -1369,3 +1369,5 @@ AtomFlow 原文表 I 的重排与出包耗时为 22.3 ms（100 MHz 下 2,230,000
 **估计收敛边界与迭代到终点需要的级数不同。** Fern 等在第 10 页用 bₙ ≥ x_c 近似七比特码的收敛区。单位圆上两级就能把临界角估到印数精度，但要让两个分量达到终点容差，已有扫描中最早达标的深度是 40 级。一级近似把 θ=0.3837 的点也收了进来，第二级已落到临界值之下，第 19 级收敛到原点。原有五项判定不变。[公式和适用坐标](../directions/qec/FERN_CSS_COMPARISON.md#估计临界角只要几级) · [逐级对照](../directions/qec/results/fern-css-20261217/region.csv)
 
 **阈值与派生指标要共用未舍入的值。** Fern 与 Whaley 的表 VII 与 VIII 共九对印数。用独立翻转的两倍二元熵换算 5 in 77 阈值允许区间，最高仍比表 VIII 允许的最低熵小 9.31×10⁻¹⁰ 比特。该处与退极化直接散列一项均不能用普通舍入解释。单层五位退极化的印数在表 III 与表 VII 相差一位末位单位，同一个根分别达标和超差。保留每张表的判定。 [原文对照](../directions/qec/FERN_BOUNDS_COMPARISON.md) · [逐项差值](../directions/qec/results/fern-bounds-20261217/comparison.csv)
+
+**按层级固定码长时，逐行检查能否择优。** Fern 与 Whaley 表 II 第 1 级指定五位内码，独立 X/Z 的阈值为 11.210421752137%。表 VII 同列可在单层码中选最优，七位码的阈值更高。两表直接共享最优值会造成假偏差。按固定码长配对后，第 2 至 7 级的 18 格都与原文吻合。 [原文对照](../directions/qec/FERN_LEVELS_COMPARISON.md) · [逐项差值](../directions/qec/results/fern-levels-20261217/comparison.csv)

@@ -6504,6 +6504,17 @@
         "noise-qec",
         "reproduction-methods"
       ]
+    },
+    {
+      "id": "fern-levels-comparison",
+      "path": "directions/qec/FERN_LEVELS_COMPARISON.md",
+      "title": "Fern 与 Whaley 的五位码逐级阈值",
+      "category": "implementation",
+      "summary": "固定五位内码，逐级加倍相位外码长度，对照表 II 第 0 至 7 级。",
+      "topic_ids": [
+        "noise-qec",
+        "reproduction-methods"
+      ]
     }
   ],
   "search_goal_groups": [
@@ -10428,7 +10439,8 @@
         "fern-unoptimized-comparison",
         "fern-two-pauli-comparison",
         "fern-row-comparison",
-        "fern-bounds-comparison"
+        "fern-bounds-comparison",
+        "fern-levels-comparison"
       ],
       "relations": [
         {
@@ -11075,6 +11087,11 @@
           "catalog": "runs",
           "id": "qec-fern-bounds",
           "reason": "从四份已有仿真中按信道选取阈值，计算同一阈值下的物理熵，比较表 VII、VIII 各前三行。"
+        },
+        {
+          "catalog": "runs",
+          "id": "qec-fern-levels",
+          "reason": "固定五位内码，逐级加倍相位外码长度，对照表 II 第 0 至 7 级。"
         }
       ]
     },
@@ -12756,7 +12773,8 @@
         "fern-unoptimized-comparison",
         "fern-two-pauli-comparison",
         "fern-row-comparison",
-        "fern-bounds-comparison"
+        "fern-bounds-comparison",
+        "fern-levels-comparison"
       ],
       "relations": [
         {
@@ -14043,6 +14061,11 @@
           "catalog": "runs",
           "id": "qec-fern-bounds",
           "reason": "从四份已有仿真中按信道选取阈值，计算同一阈值下的物理熵，比较表 VII、VIII 各前三行。"
+        },
+        {
+          "catalog": "runs",
+          "id": "qec-fern-levels",
+          "reason": "固定五位内码，逐级加倍相位外码长度，对照表 II 第 0 至 7 级。"
         }
       ]
     },
@@ -31603,14 +31626,15 @@
         "K. Birgitta Whaley"
       ],
       "url": "https://arxiv.org/abs/0708.1597",
-      "read_scope": "选读第 5 页表 III、第 7 页命题 3。、第 5 页图 2、第 6 页表 V 前五行、第 6 页表 VI 及独立噪声段、第 7 页表 VII 双 Pauli 列及第 8 页图 4、第 7 页表 VII 与表 VIII 的前三行",
+      "read_scope": "选读第 5 页表 III、第 7 页命题 3。、第 5 页图 2、第 6 页表 V 前五行、第 6 页表 VI 及独立噪声段、第 7 页表 VII 双 Pauli 列及第 8 页图 4、第 7 页表 VII 与表 VIII 的前三行、第 4 页表 II 第 0 至 7 级",
       "paper_id": "arxiv:0708.1597",
       "document_ids": [
         "fern-whaley-comparison",
         "fern-depolarizing-comparison",
         "fern-independent-comparison",
         "fern-two-pauli-comparison",
-        "fern-bounds-comparison"
+        "fern-bounds-comparison",
+        "fern-levels-comparison"
       ],
       "version": "arXiv:0708.1597v3，2008-10-08",
       "reading_level": "selected-sections",

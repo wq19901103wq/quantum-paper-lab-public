@@ -1,0 +1,57 @@
+{
+  "experiment": {
+    "id": "qec-fern-levels",
+    "direction": "qec",
+    "environment": ".venv",
+    "script": "scripts/fern_levels.py",
+    "scope": "固定五位内码，逐级加倍相位外码长度，对照表 II 第 0 至 7 级。"
+  },
+  "date": "2026-12-17",
+  "status": "passed",
+  "status_scope": "execution",
+  "exit_code": 0,
+  "paper_id": "arxiv:0708.1597",
+  "paper_reproduced": false,
+  "scope": "固定五位内码，逐级加倍相位外码长度，对照表 II 第 0 至 7 级。",
+  "result": "表 II 第 0 至 7 级通过 22/24 格。沿用 10 个阈值，补算 14 个。第 2 至 7 级的 18 格均达标。",
+  "limitations": "表 II 第 8 级起的蒙特卡洛与无穷层结果未纳入。",
+  "python": "Python 3.11.15",
+  "dependencies": "Python standard library",
+  "command": [
+    "python3",
+    "-B",
+    "scripts/fern_levels.py",
+    "--output",
+    "replay/fern-levels/metrics.json"
+  ],
+  "test_command": [
+    "python3",
+    "-B",
+    "-m",
+    "unittest",
+    "discover",
+    "-s",
+    "tests",
+    "-p",
+    "test_fern_levels.py"
+  ],
+  "source_pdf_sha256": "931f38c6798ddbb80e069b4bb427a050d74e464dee62a3318f36a9031f438a26",
+  "sha256": {
+    "scripts/fern_levels.py": "95aed8ee44f226b230467b22f1210e6e6d8c6c2f6f4428175dc87e0ecf0dc8ec",
+    "tests/test_fern_levels.py": "e6d77f0bda36c569ffd57472ba40d82be132faa723a288a4e4333c41921eeb1d",
+    "results/fern-levels-20261217/metrics.json": "16047555eb6325393a3f445e8f0e3e9d09b4c74b92d5a234cc61009fafe9bef1",
+    "results/fern-levels-20261217/comparison.csv": "9d067caecf5d82f2daf2b0629a91c392251cac9a06f57239e1b9bb019c696713",
+    "results/fern-levels-20261217/protocol.md": "f697aef6db6dfd7bfc36bdf9024a8496d37a5458fd32ba90f0948cc10e2528bc",
+    "scripts/fern_bounds.py": "67730c343decde0e768cf1b0673d20113e0344f8f409d3a4e0e6133203270ddc",
+    "scripts/fern_whaley.py": "2699a842a4e6cc4c15e2f303c89471091bb265a9f96723e2f581baabc3eb3cec",
+    "scripts/fern_depolarizing.py": "48c77ae38147cbc456a8d567bdaafc18f4c54b074ccc8a0300e3c13fd1d16d30",
+    "scripts/fern_independent.py": "5d71b3ab916c59cb11cf8f4ce6dc35cdbe9052eb952ec4b6ab4e4f82ebf6c076",
+    "scripts/fern_two_pauli.py": "947669a0552456e411fe449d1cc3cce0880510b77145bed82fd924eb9bd89aa3",
+    "scripts/cat_capacity.py": "f665914bb3917154cf1b4eea489ec523841da300f108898fd67bd086f43da01a",
+    "scripts/smith_smolin.py": "1040d33b6ac68ed0cd1e764aec4bb589d5d24833c7c28061c3093227c76d9fb1",
+    "results/fern-whaley-20261217/comparison.csv": "30856c15160edddf3d342affac61895ed56a772251a07c258f0aa583f44f0ce0",
+    "results/fern-depolarizing-20261217/comparison.csv": "aec110b154e66d383bb494d24b28798cdad8534695c98947373d713372eb9674",
+    "results/fern-two-pauli-20261217/comparison.csv": "3c3568cb35f03110b85d8a331d1e013f69459d36038563716b2c146724bc1acc"
+  },
+  "reproduction_guide": "FERN_LEVELS_COMPARISON.md"
+}

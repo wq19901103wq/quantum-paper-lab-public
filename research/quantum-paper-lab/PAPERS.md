@@ -1,6 +1,6 @@
 # 逐篇实现清单
 
-共 70 篇，532 项运行记录（含本地模拟与分析）；完整复现 5 篇。
+共 70 篇，533 项运行记录（含本地模拟与分析）；完整复现 5 篇。
 
 查跨方向的论文、方法和原文，可打开 [AI × 量子计算逐篇书目](docs/AI_QUANTUM_PAPERS.md)。本表按实现登记统计。
 
@@ -13,7 +13,7 @@
 | [原子重排](directions/rearrangement/PAPERS.md) | 10 | 81 项运行记录；完整复现 0 篇 |
 | [成像、光镊生成与读出](directions/imaging-readout/PAPERS.md) | 7 | 48 项运行记录；完整复现 0 篇 |
 | [实验控制与自动优化](directions/control/PAPERS.md) | 28 | 202 项运行记录；完整复现 1 篇 |
-| [纠错与神经解码](directions/qec/PAPERS.md) | 23 | 188 项运行记录；完整复现 4 篇 |
+| [纠错与神经解码](directions/qec/PAPERS.md) | 23 | 189 项运行记录；完整复现 4 篇 |
 | [编译与调度](directions/compilation/PAPERS.md) | 2 | 13 项运行记录；完整复现 0 篇 |
 
 状态分布：
@@ -370,6 +370,7 @@
 - [Fern 等的七比特码收敛边界](directions/qec/results/fern-css-20261217/metrics.json)：单位圆临界角 0.383571771 弧度与对应 b=0.927333872 达标。五项中通过两项。 限制：轴上临界值、导数和一阶系数超差。原文中间精度未确认，未覆盖四分量迭代或其他码。
 - [Fern 与 Whaley，五位内码的退极化阈值](directions/qec/results/fern-depolarizing-20261217/metrics.json)：表 V 前五行中四行达标。外码长 51 时阈值为 6.37338273005%，图 2 的 81 点中 10 点达标。 限制：图 2 与表 V 在外码长 51 处不相容。未覆盖追加五比特完美码的蒙特卡洛。
 - [Fern 与 Whaley，独立位相噪声下的级联码](directions/qec/results/fern-independent-20261217/metrics.json)：表 VI 的八行阈值和散列基线均达标。扫描外码长 1 至 256，八组最优长度与原表一致。最高阈值为 11.274584341976%。 限制：表 VI 未列搜索上限。本地最优性限于外码长度 1 至 256。
+- [Fern 与 Whaley 的五位码逐级阈值](directions/qec/results/fern-levels-20261217/metrics.json)：表 II 第 0 至 7 级通过 22/24 格。沿用 10 个阈值，补算 14 个。第 2 至 7 级的 18 格均达标。 限制：表 II 第 8 级起的蒙特卡洛与无穷层结果未纳入。
 - [Fern 等，七比特 CSS 码的四分量收敛](directions/qec/results/fern-row-20261217/metrics.json)：ε=0.3 时第 14 级达到目标，但初始行平方和为 1.13027，违反式 (21)。300 个网格点均收敛，74 个初始 X 行可实现。 限制：四分量例子仅复现数学收敛，有限网格没有证明全区间收敛。
 - [Fern 与 Whaley，双 Pauli 噪声下的级联码](directions/qec/results/fern-two-pauli-20261217/metrics.json)：表 VII 双 Pauli 列前三行均达标。5 in 74 的阈值为 11.394252141218%，图 4 通过 2/50 点。 限制：图 4 峰位一致，峰高与表 VII 相差约 18.83 个线宽。搜索范围限于外码长 51 至 100。
 - [Fern，非自适应级联的四项基线](directions/qec/results/fern-unoptimized-20261217/metrics.json)：表 III、IV 的四个未优化基线中三个达标。表 IV 五比特码算得 7.14780026554%，比原表高约 1.55439×10⁻⁸ 个百分点。 限制：表 IV 五比特码的原文取整区间整体仍收敛到恒等信道，差异原因未确认。

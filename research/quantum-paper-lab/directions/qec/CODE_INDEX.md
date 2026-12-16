@@ -5483,6 +5483,18 @@ Screen all 256 lengths at p*, then root every possible improver.
 
 
 
+## [fern_levels.py](scripts/fern_levels.py)
+
+Fern & Whaley Table II, fixed levels 0..7 including the 5 in 64 code.
+
+### `archived()`
+
+Key by level and noise, never by closeness to the printed threshold.
+
+### `calculate()`
+
+
+
 ## [fern_row.py](scripts/fern_row.py)
 
 Fern et al. [[7,1,3]] CSS four-component off-diagonal iteration.
