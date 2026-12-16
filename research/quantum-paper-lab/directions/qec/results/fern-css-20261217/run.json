@@ -1,0 +1,47 @@
+{
+  "experiment": {
+    "id": "qec-fern-css",
+    "direction": "qec",
+    "environment": ".venv",
+    "script": "scripts/fern_css.py",
+    "scope": "按原文二分量映射迭代，比较对角输入与单位圆边界的临界值。"
+  },
+  "date": "2026-12-17",
+  "status": "passed",
+  "status_scope": "execution",
+  "exit_code": 0,
+  "paper_id": "arxiv:quant-ph/0409084",
+  "paper_reproduced": false,
+  "scope": "按原文二分量映射迭代，比较对角输入与单位圆边界的临界值。",
+  "result": "单位圆临界角 0.383571771 弧度与对应 b=0.927333872 达标。五项中通过两项。",
+  "limitations": "轴上临界值、导数和一阶系数超差。原文中间精度未确认，未覆盖四分量迭代或其他码。",
+  "python": "Python 3.11.15",
+  "dependencies": "Python standard library",
+  "command": [
+    "python3",
+    "-B",
+    "scripts/fern_css.py",
+    "--output",
+    "results/fern-css-20261217/metrics.json"
+  ],
+  "test_command": [
+    "python3",
+    "-B",
+    "-m",
+    "unittest",
+    "discover",
+    "-s",
+    "tests",
+    "-p",
+    "test_fern_css.py"
+  ],
+  "source_pdf_sha256": "9119765ac810815f76be536b0ab3cfd20a2a3f9a315c376466c124522af65817",
+  "sha256": {
+    "scripts/fern_css.py": "ea76dd16cd16fa321b2af9a3adc97878a02b621fc6e87bc0988a3f8c6f6f7fc6",
+    "tests/test_fern_css.py": "cb15ba5a84fda04bd186dcaca21758033b163ba3af4949d9a8231985282f037d",
+    "results/fern-css-20261217/metrics.json": "f9bd485c22ab79f8c2e485584267f01c7ff7f56ae04043d655ef3b8900968130",
+    "results/fern-css-20261217/comparison.csv": "368abaf18732e287decdf358f23e678bf7efe33fbcbda154d8e3a0906928f702",
+    "results/fern-css-20261217/protocol.md": "13d04d023b4ee4a76988236cda4f9beeed7deacc85a8925bdcf6a1fef0468130"
+  },
+  "reproduction_guide": "FERN_CSS_COMPARISON.md"
+}

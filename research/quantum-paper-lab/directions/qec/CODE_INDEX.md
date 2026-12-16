@@ -5156,6 +5156,70 @@ Read ED8a markers and vertical intervals from the publisher PDF (page 28).
 
 
 
+## [fern_css.py](scripts/fern_css.py)
+
+Fern et al. [[7,1,3]] CSS concatenation map: bisection and iteration.
+
+### `g(a, b)`
+
+
+
+### `step(a, b)`
+
+Apply one concatenation level to the two Pauli transfer components.
+
+### `axis_residual(a)`
+
+
+
+### `fixed_root()`
+
+
+
+### `bisect_predicate(predicate, lo, hi)`
+
+
+
+### `boundary_critical(depth=DEFAULT_DEPTH)`
+
+Largest angle reaching the identity target within the given depth.
+
+### `boundary_critical.reaches_identity(x)`
+
+
+
+### `axis_critical_by_iteration(depth=DEFAULT_DEPTH)`
+
+
+
+### `outcome(a, b, max_steps=OUTCOME_STEPS, eps=CONVERGENCE_EPS)`
+
+
+
+### `critical_sides(xc, theta_c)`
+
+
+
+### `depth_sensitivity(xc)`
+
+
+
+### `interior_supplement()`
+
+
+
+### `comparison_rows(computed)`
+
+
+
+### `evaluate()`
+
+
+
+### `run(output)`
+
+
+
 ## [fern_whaley.py](scripts/fern_whaley.py)
 
 Exact syndrome-entropy thresholds for Fern & Whaley Table III.

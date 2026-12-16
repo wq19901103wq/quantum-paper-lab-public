@@ -1,0 +1,317 @@
+{
+  "source": {
+    "citation": "Fern, Kempe, Simic, Sastry, Generalized Performance of Concatenated Quantum Codes - a dynamical systems approach",
+    "url": "https://arxiv.org/pdf/quant-ph/0409084v2",
+    "scope": "p.9 analysis and p.10 VI.A.1 [[7,1,3]] CSS two-component map",
+    "tolerance_rule": "half unit in the last displayed digit"
+  },
+  "model": {
+    "map": "h([a,b])=[g(a,b),g(b,a)]",
+    "g": "g(a,b)=a^3(7-3a^4-21b^4)/4",
+    "domain": "a^2+b^2 <= 1",
+    "state_role": "one row of the Pauli transfer matrix iterated under concatenated error correction",
+    "reference_points": {
+      "unital_axis": "a = 0",
+      "origin_fixed_point": [
+        0.0,
+        0.0
+      ],
+      "convergence_target_used_for_bisection": [
+        0.0,
+        1.0
+      ]
+    }
+  },
+  "budget": {
+    "training": false,
+    "sampling": false,
+    "randomness": null,
+    "boundary_bisection_steps": 60,
+    "fixed_point_bisection_steps": 80,
+    "default_iteration_depth": 120,
+    "convergence_eps": 1e-12
+  },
+  "paper_reproduced": false,
+  "computed": {
+    "xc": 0.8708075213339581,
+    "fixed_point_residual": 1.1102230246251565e-16,
+    "theta_c": 0.38357177127126707,
+    "bc": 0.9273338715804232,
+    "k": 1.6918598255174575,
+    "first_order_estimate": 6.14727574747295
+  },
+  "precision_check": {
+    "xc_closed_form": 0.870807521333958,
+    "k_closed_form": 1.6918598255174586,
+    "estimate_using_printed_x": 6.147264706749483,
+    "estimate_using_printed_x_and_k": 6.147267706215946
+  },
+  "comparisons": [
+    {
+      "metric": "x_c",
+      "paper_value": 0.870807,
+      "actual": 0.8708075213339581,
+      "signed_difference": 5.213339581144893e-07,
+      "tolerance": 5e-07,
+      "passed": false
+    },
+    {
+      "metric": "b_c",
+      "paper_value": 0.927334,
+      "actual": 0.9273338715804232,
+      "signed_difference": -1.2841957675036042e-07,
+      "tolerance": 5e-07,
+      "passed": true
+    },
+    {
+      "metric": "theta_c",
+      "paper_value": 0.383572,
+      "actual": 0.38357177127126707,
+      "signed_difference": -2.2872873295387564e-07,
+      "tolerance": 5e-07,
+      "passed": true
+    },
+    {
+      "metric": "k",
+      "paper_value": 1.691859,
+      "actual": 1.6918598255174575,
+      "signed_difference": 8.255174575033664e-07,
+      "tolerance": 5e-07,
+      "passed": false
+    },
+    {
+      "metric": "first_order_estimate",
+      "paper_value": 6.14726,
+      "actual": 6.14727574747295,
+      "signed_difference": 1.57474729496343e-05,
+      "tolerance": 5e-06,
+      "passed": false
+    }
+  ],
+  "inconsistencies": {
+    "xc_rounds_at_6_decimals_to": 0.870808,
+    "k_rounds_at_6_decimals_to": 1.69186,
+    "estimate_rounds_at_5_decimals_to": 6.14728,
+    "failed_metrics": [
+      "x_c",
+      "k",
+      "first_order_estimate"
+    ]
+  },
+  "lemma_5_10_context": {
+    "stated_bound": 512.0,
+    "role": "stated upper bound, not a simulated quantity or the true value",
+    "first_order_estimate_below_bound": true,
+    "estimate_to_bound_ratio": 0.012006397944283105
+  },
+  "critical_sides": {
+    "deltas": [
+      0.001,
+      0.0001,
+      1e-05
+    ],
+    "rows": [
+      {
+        "delta": 0.001,
+        "axis_minus": {
+          "outcome": "[0,0]",
+          "steps": 15
+        },
+        "axis_plus": {
+          "outcome": "[0,1]",
+          "steps": 15
+        },
+        "boundary_minus": {
+          "theta": 0.38257177127126707,
+          "outcome": "[0,1]",
+          "steps": 15
+        },
+        "boundary_plus": {
+          "theta": 0.38457177127126707,
+          "outcome": "[0,0]",
+          "steps": 15
+        },
+        "expected_sides": true
+      },
+      {
+        "delta": 0.0001,
+        "axis_minus": {
+          "outcome": "[0,0]",
+          "steps": 19
+        },
+        "axis_plus": {
+          "outcome": "[0,1]",
+          "steps": 19
+        },
+        "boundary_minus": {
+          "theta": 0.3834717712712671,
+          "outcome": "[0,1]",
+          "steps": 20
+        },
+        "boundary_plus": {
+          "theta": 0.38367177127126706,
+          "outcome": "[0,0]",
+          "steps": 20
+        },
+        "expected_sides": true
+      },
+      {
+        "delta": 1e-05,
+        "axis_minus": {
+          "outcome": "[0,0]",
+          "steps": 23
+        },
+        "axis_plus": {
+          "outcome": "[0,1]",
+          "steps": 23
+        },
+        "boundary_minus": {
+          "theta": 0.38356177127126706,
+          "outcome": "[0,1]",
+          "steps": 24
+        },
+        "boundary_plus": {
+          "theta": 0.3835817712712671,
+          "outcome": "[0,0]",
+          "steps": 24
+        },
+        "expected_sides": true
+      }
+    ],
+    "all_expected": true
+  },
+  "depth_sensitivity": {
+    "convergence_eps": 1e-12,
+    "rows": [
+      {
+        "depth": 15,
+        "theta_c": 0.3826701868319067,
+        "bc": 0.9276708991603735,
+        "theta_difference_from_paper": -0.0009018131680933461,
+        "bc_difference_from_paper": 0.0003368991603734939,
+        "theta_passed": false,
+        "bc_passed": false,
+        "axis_xc_by_iteration": 0.8714237711587842,
+        "axis_xc_error_from_fixed_root": 0.0006162498248261095,
+        "theta_difference_from_depth_240": -0.0009015844393603922
+      },
+      {
+        "depth": 20,
+        "theta_c": 0.38350670135774567,
+        "bc": 0.9273582210610993,
+        "theta_difference_from_paper": -6.529864225435222e-05,
+        "bc_difference_from_paper": 2.4221061099338748e-05,
+        "theta_passed": false,
+        "bc_passed": false,
+        "axis_xc_by_iteration": 0.8708520498192696,
+        "axis_xc_error_from_fixed_root": 4.452848531144582e-05,
+        "theta_difference_from_depth_240": -6.506991352139835e-05
+      },
+      {
+        "depth": 25,
+        "theta_c": 0.3835670769562286,
+        "bc": 0.9273356283475414,
+        "theta_difference_from_paper": -4.923043771420943e-06,
+        "bc_difference_from_paper": 1.62834754136032e-06,
+        "theta_passed": false,
+        "bc_passed": false,
+        "axis_xc_by_iteration": 0.8708107340058,
+        "axis_xc_error_from_fixed_root": 3.2126718418901135e-06,
+        "theta_difference_from_depth_240": -4.694315038467067e-06
+      },
+      {
+        "depth": 30,
+        "theta_c": 0.38357143262099613,
+        "bc": 0.9273339983151793,
+        "theta_difference_from_paper": -5.673790038907001e-07,
+        "bc_difference_from_paper": -1.6848207273767457e-09,
+        "theta_passed": false,
+        "bc_passed": true,
+        "axis_xc_by_iteration": 0.8708077530990965,
+        "axis_xc_error_from_fixed_root": 2.3176513841427493e-07,
+        "theta_difference_from_depth_240": -3.3865027093682443e-07
+      },
+      {
+        "depth": 40,
+        "theta_c": 0.38357176950885463,
+        "bc": 0.9273338722399798,
+        "theta_difference_from_paper": -2.304911453920866e-07,
+        "bc_difference_from_paper": -1.277600202298501e-07,
+        "theta_passed": true,
+        "bc_passed": true,
+        "axis_xc_by_iteration": 0.8708075225401171,
+        "axis_xc_error_from_fixed_root": 1.2061589504952508e-09,
+        "theta_difference_from_depth_240": -1.7624124382109585e-09
+      },
+      {
+        "depth": 60,
+        "theta_c": 0.38357177127121944,
+        "bc": 0.927333871580441,
+        "theta_difference_from_paper": -2.287287805824434e-07,
+        "bc_difference_from_paper": -1.2841955898679203e-07,
+        "theta_passed": true,
+        "bc_passed": true,
+        "axis_xc_by_iteration": 0.8708075213339908,
+        "axis_xc_error_from_fixed_root": 3.26405569239796e-14,
+        "theta_difference_from_depth_240": -4.7628567756419216e-14
+      },
+      {
+        "depth": 120,
+        "theta_c": 0.38357177127126707,
+        "bc": 0.9273338715804232,
+        "theta_difference_from_paper": -2.2872873295387564e-07,
+        "bc_difference_from_paper": -1.2841957675036042e-07,
+        "theta_passed": true,
+        "bc_passed": true,
+        "axis_xc_by_iteration": 0.8708075213339581,
+        "axis_xc_error_from_fixed_root": 0.0,
+        "theta_difference_from_depth_240": 0.0
+      },
+      {
+        "depth": 240,
+        "theta_c": 0.38357177127126707,
+        "bc": 0.9273338715804232,
+        "theta_difference_from_paper": -2.2872873295387564e-07,
+        "bc_difference_from_paper": -1.2841957675036042e-07,
+        "theta_passed": true,
+        "bc_passed": true,
+        "axis_xc_by_iteration": 0.8708075213339581,
+        "axis_xc_error_from_fixed_root": 0.0,
+        "theta_difference_from_depth_240": 0.0
+      }
+    ],
+    "shallowest_passing_depth": 40
+  },
+  "interior_supplement": {
+    "points": 20,
+    "radii": [
+      0.25,
+      0.5,
+      0.75,
+      0.9
+    ],
+    "angles_rad": [
+      0.0,
+      0.39269908169872414,
+      0.7853981633974483,
+      1.1780972450961724,
+      1.5707963267948966
+    ],
+    "outcomes": {
+      "[0,0]": 18,
+      "[0,1]": 1,
+      "[1,0]": 1
+    },
+    "max_steps": 8,
+    "max_one_step_radius": 0.9170273250000001,
+    "max_iterate_radius": 1.0,
+    "all_converged": true,
+    "all_within_unit_disk": true,
+    "note": "Deterministic spot check inside the radius; not a global proof."
+  },
+  "limitations": [
+    "Finite-depth iterations and finite bisection do not constitute a proof over the full disk.",
+    "Only the two-component [[7,1,3]] CSS map is covered; four-component maps, other codes, and other theorems are outside scope.",
+    "The 6.14726 quantity is the paper's first-order estimate, not the true critical value; 512 is Lemma 5.10's bound."
+  ]
+}
