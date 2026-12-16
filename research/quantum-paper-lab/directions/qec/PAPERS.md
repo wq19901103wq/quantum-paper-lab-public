@@ -1,11 +1,11 @@
 # 纠错与神经解码：逐篇实现状态
 
-167 项运行记录；完整复现 3 篇。共享基线运行不代表论文方法已实现。
+168 项运行记录；完整复现 3 篇。共享基线运行不代表论文方法已实现。
 
 ![纠错与神经解码的论文任务与评测路径](figures/papers.svg)
 
 由总仓库 scripts/render_catalog.py 生成；修改 catalog/papers.json 后重新生成。
-清单 SHA256：`613b737fb8ff9ace2b5f0b088cad96402625322bf6361b253dccb81978630400`
+清单 SHA256：`02e1e57ad780c14c3108ab386ffd5f0fea232ae716f1db6bb06d4fe802318ac8`
 
 ## Learning high-accuracy error decoding for quantum processors
 
@@ -121,6 +121,7 @@
 - [GraphQEC 表 1 的 BB72 网络和两种 BB 码基线](results/graphqec-bb72-20261216/metrics.json)：BB72 网络的每位每周期错误率为 0.0015098，论文为 0.00153，按首发计数判为相容。BB144 基线的每位每周期错误率为 0.0018612，论文为 0.00174，按首发计数判为相容。BB72 基线仍超差。 限制：固定样本量，没有重训或恢复原始多进程分配。BB144 网络的 40 万次推理尚未完成。
 - [GraphQEC 表 1 的 BB144 网络首批解码](results/graphqec-bb144-20261216/metrics.json)：前 4,000 次有 12 次出错、51 个错位，每逻辑位每周期错误率为 0.000088628，论文为 0.0000955。 限制：首批只占 40 万次的 1%，不作达标判断。
 - [GraphQEC 图 S1 码距 7 Concat-Matching 追加采样](results/graphqec-figs1-d7-20261216/metrics.json)：码距 7、p=0.0045 追加 32 万次后与旧 8 万合并，40 万次错误率 0.01428227 进入首发容限。 限制：仅覆盖图 S1 一个此前超差的网格点；未重训模型。
+- [GraphQEC 表 1 BB72 BP-OSD 追加 32 万次对照](results/graphqec-bb72-bposd-400k-20261216/metrics.json)：合并 40 万次得每轮错误率 0.00691448，比首发高 0.00026796，进入三倍合并标准误范围。 限制：比论文印数 0.00665 高 0.00026448；固定样本量，未重训或恢复原始多进程分配。整篇保留部分复现。
 
 可复用源码：
 

@@ -1,0 +1,48 @@
+{
+  "experiment": {
+    "id": "qec-graphqec-bb72-bposd-400k",
+    "direction": "qec",
+    "script": "scripts/graphqec_bb72_bposd_extra.py",
+    "environment": ".venv"
+  },
+  "date": "2026-12-16",
+  "status": "passed",
+  "status_scope": "execution",
+  "paper_reproduced": false,
+  "exit_code": 0,
+  "scope": "GraphQEC 表 1 BB72 BP-OSD 首批 8 万次超差后，按事前约定追加 32 万次独立采样。",
+  "result": "合并 40 万次每逻辑位每周期错误率为 0.00691448，比首发 0.00664652 高 0.00026796，落在三倍合并标准误 0.00028125 内，按整次统计相容。",
+  "limitations": "比论文印数 0.00665 高 0.00026448；固定样本量，未重训或恢复原始多进程分配。整篇保留部分复现。",
+  "python": "Python 3.11.15",
+  "dependencies": "NumPy 1.26.4, Stim 1.16.0, ldpc 2.4.1",
+  "command": [
+    "directions/qec/.venv/bin/python",
+    "-B",
+    "directions/qec/scripts/graphqec_bb72_bposd_extra.py",
+    "--upstream",
+    "tmp/research-all/graphqec-paper",
+    "--output",
+    "directions/qec/results/graphqec-bb72-bposd-400k-20261216",
+    "--workers",
+    "2"
+  ],
+  "test_command": [
+    "directions/qec/.venv/bin/python",
+    "-B",
+    "-m",
+    "unittest",
+    "discover",
+    "-s",
+    "directions/qec/tests",
+    "-p",
+    "test_graphqec_bb72_bposd_extra.py"
+  ],
+  "sha256": {
+    "scripts/graphqec_bb72_bposd_extra.py": "bdba4a1e9c0f04276d2398597e8f3f6a88ab25282bda1018c89565b4beb36f9a",
+    "tests/test_graphqec_bb72_bposd_extra.py": "5997e2880f7dfa4690dcc1228f9887c82857e5f187d37b17cea435bc18419475",
+    "results/graphqec-bb72-bposd-400k-20261216/protocol.md": "391191d9f426948c08ac79e4d372487d3f5237db03f9e43139e6b873cf6543da",
+    "results/graphqec-bb72-bposd-400k-20261216/metrics.json": "8d49af89d8645c0410e862c46a12c06eba7b3ed0c7828d2c500502d9e59c0960",
+    "results/graphqec-bb72-bposd-400k-20261216/comparison.csv": "d16057cb5ffcc65272600a4879d1a087edf43e6bb0638333c4a5ca6047c4f480",
+    "scripts/graphqec_band.py": "dc45f02c5493b16ab54aac23e3dcb1138c5a61aa07ddf5527cd5603d1d6c2994"
+  }
+}

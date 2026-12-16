@@ -1,6 +1,6 @@
 # 逐篇实现清单
 
-共 64 篇，507 项运行记录（含本地模拟与分析）；完整复现 4 篇。
+共 64 篇，508 项运行记录（含本地模拟与分析）；完整复现 4 篇。
 
 查跨方向的论文、方法和原文，可打开 [AI × 量子计算逐篇书目](docs/AI_QUANTUM_PAPERS.md)。本表按实现登记统计。
 
@@ -13,7 +13,7 @@
 | [原子重排](directions/rearrangement/PAPERS.md) | 10 | 79 项运行记录；完整复现 0 篇 |
 | [成像、光镊生成与读出](directions/imaging-readout/PAPERS.md) | 7 | 48 项运行记录；完整复现 0 篇 |
 | [实验控制与自动优化](directions/control/PAPERS.md) | 28 | 200 项运行记录；完整复现 1 篇 |
-| [纠错与神经解码](directions/qec/PAPERS.md) | 17 | 167 项运行记录；完整复现 3 篇 |
+| [纠错与神经解码](directions/qec/PAPERS.md) | 17 | 168 项运行记录；完整复现 3 篇 |
 | [编译与调度](directions/compilation/PAPERS.md) | 2 | 13 项运行记录；完整复现 0 篇 |
 
 状态分布：
@@ -363,6 +363,7 @@
 - [Hu 等表 1 的 BB72 解码](directions/qec/results/graphqec-band-20261215/metrics.json)：新增 48 万次采样。三个低噪声点均在预定范围内。表 1 的每逻辑位每轮错误率为 0.665%，本次为 0.708296%，按作者锁定版本为 0.709657%。 限制：五个 BP+OSD 噪声点分别达到发布表的 8 万次样本量。没有复原按失败数和分布式时间同步停止的过程。其余基线点和全部神经网络点仍为小样本，其他码族、原预算训练和 CUDA 对照未完成。
 - [GraphQEC 表 1 的 BB144 网络首批解码](directions/qec/results/graphqec-bb144-20261216/metrics.json)：前 4,000 次有 12 次出错、51 个错位，每逻辑位每周期错误率为 0.000088628，论文为 0.0000955。 限制：首批只占 40 万次的 1%，不作达标判断。
 - [GraphQEC 表 1 的 BB72 网络和两种 BB 码基线](directions/qec/results/graphqec-bb72-20261216/metrics.json)：BB72 网络的每位每周期错误率为 0.0015098，论文为 0.00153，按首发计数判为相容。BB144 基线的每位每周期错误率为 0.0018612，论文为 0.00174，按首发计数判为相容。BB72 基线仍超差。 限制：固定样本量，没有重训或恢复原始多进程分配。BB144 网络的 40 万次推理尚未完成。
+- [GraphQEC 表 1 BB72 BP-OSD 追加 32 万次对照](directions/qec/results/graphqec-bb72-bposd-400k-20261216/metrics.json)：合并 40 万次得每轮错误率 0.00691448，比首发高 0.00026796，进入三倍合并标准误范围。 限制：比论文印数 0.00665 高 0.00026448；固定样本量，未重训或恢复原始多进程分配。整篇保留部分复现。
 - [GraphQEC 表 1 的两列颜色码基线](directions/qec/results/graphqec-bp-20261216/metrics.json)：两列经典基线共通过 10/10 项。新增的三个 BP-OSD 错误率依次为 0.019011、0.017303、0.016022。 限制：该比较只覆盖表 1 颜色码的基线，图 S1 的一个超差点仍保留。
 - [GraphQEC 的 BB72 高噪声点按发布样本量重跑 BP+OSD](directions/qec/results/graphqec-bposd-budget-20261211/metrics.json)：BB72、5 轮、p=0.0075 共 80,000 个 shots，每逻辑位每轮错误率作者为 3.59431607%，本次为 3.63777879%，差 +0.04346272 个百分点。 限制：用作者种子固定样本量，未重建跨进程计时停止；两版 Stim、ldpc 不同。作者仅发布聚合计数，无法进行配对比较。
 - [Hu 等图 S1 的三角颜色码](directions/qec/results/graphqec-color-20261216/metrics.json)：图 S1 码距 3 的 GraphQEC 和 Concat-Matching 共 28/28 点在三倍合并标准误内。表 1 的神经网络错误率为 0.025967，原文为 0.0252。 限制：表 1 的 BP-OSD 为 0.036635，原文为 0.0384，超差。未重训或覆盖全部码族。

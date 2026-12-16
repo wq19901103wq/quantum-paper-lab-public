@@ -1893,6 +1893,13 @@
       "scope": "BB72 网络与 BB144 基线各新增 8 万次，沿用 BB72 基线 8 万次。另跑 1 万次排查首发停止条件。"
     },
     {
+      "id": "qec-graphqec-bb72-bposd-400k",
+      "direction": "qec",
+      "environment": ".venv",
+      "script": "scripts/graphqec_bb72_bposd_extra.py",
+      "scope": "沿用锁定版 BB72 Z 检查 BP-OSD 配置，追加 32 万次独立采样并与旧 8 万合并为 40 万次对照。"
+    },
+    {
       "id": "qec-graphqec-bp",
       "direction": "qec",
       "environment": "../control/.deps/bk98",
