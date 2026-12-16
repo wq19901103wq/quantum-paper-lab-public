@@ -1,0 +1,48 @@
+{
+  "experiment": {
+    "id": "qec-fern-row",
+    "direction": "qec",
+    "environment": ".venv",
+    "script": "scripts/fern_row.py",
+    "scope": "对照原文的四分量迭代，区分数学收敛与初始信道能否实现。"
+  },
+  "date": "2026-12-17",
+  "status": "passed",
+  "status_scope": "execution",
+  "exit_code": 0,
+  "paper_id": "arxiv:quant-ph/0409084",
+  "paper_reproduced": false,
+  "scope": "对照原文的四分量迭代，区分数学收敛与初始信道能否实现。",
+  "result": "ε=0.3 时第 14 级达到目标，但初始行平方和为 1.13027，违反式 (21)。300 个网格点均收敛，74 个初始 X 行可实现。",
+  "limitations": "四分量例子仅复现数学收敛，有限网格没有证明全区间收敛。",
+  "python": "Python 3.11.15",
+  "dependencies": "Python standard library",
+  "command": [
+    "python3",
+    "-B",
+    "scripts/fern_row.py",
+    "--output",
+    "replay/fern-row/metrics.json"
+  ],
+  "test_command": [
+    "python3",
+    "-B",
+    "-m",
+    "unittest",
+    "discover",
+    "-s",
+    "tests",
+    "-p",
+    "test_fern_row.py"
+  ],
+  "source_pdf_sha256": "9119765ac810815f76be536b0ab3cfd20a2a3f9a315c376466c124522af65817",
+  "sha256": {
+    "scripts/fern_row.py": "36b1666f4c1576de0122cef6a13b0e0bc7f963f0ba69aa44d77ab880651d4d20",
+    "tests/test_fern_row.py": "a1764d426a5ce02ac23a9945ce0d4ed98bb140c95458a59f607be494661dc06a",
+    "results/fern-row-20261217/metrics.json": "02313fefeda9801f69c42700937a6ef80169290981389d9cb327c505446eb3ec",
+    "results/fern-row-20261217/comparison.csv": "731a459f7f12468d9fb0a7413111974a1c699f7b414e5d5d85065a17343254b2",
+    "results/fern-row-20261217/protocol.md": "5b19df0c591e79df32fea80f4f79f2764f48c5f9ef0fa829067153df58ae29fb",
+    "scripts/fern_css.py": "ea76dd16cd16fa321b2af9a3adc97878a02b621fc6e87bc0988a3f8c6f6f7fc6"
+  },
+  "reproduction_guide": "FERN_ROW_COMPARISON.md"
+}
