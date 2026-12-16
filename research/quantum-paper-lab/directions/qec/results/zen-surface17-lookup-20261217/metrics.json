@@ -1,0 +1,1069 @@
+{
+  "author_repository": {
+    "url": "https://github.com/remmyzen/rlftqc",
+    "commit": "849341f5d7cf9051a721f5beb3bb4a6618e43e2a",
+    "requested_path": "tmp/recover-1214/v61/rlftqc",
+    "default_local_check": {
+      "path": "tmp/recover-1214/v61/rlftqc",
+      "exists": false,
+      "files_scanned": 0,
+      "matches": [],
+      "decoder_rule_found": false
+    },
+    "supplied_upstream_check": null,
+    "search_terms": [
+      "surface-17",
+      "surface17",
+      "2d-grid",
+      "syndrome",
+      "decode",
+      "decoder",
+      "lookup",
+      "lut",
+      "recover",
+      "recovery",
+      "recovery_map",
+      "table",
+      "plot"
+    ],
+    "cached_fixed_commit_archive": {
+      "source_url": "https://github.com/remmyzen/rlftqc/tree/849341f5d7cf9051a721f5beb3bb4a6618e43e2a/circuits/integrated-ft-logical-state-preparation/2d-grid/9-1-3-surface/26-16-8-4-24-14-6-33/",
+      "repository_url": "https://github.com/remmyzen/rlftqc",
+      "files": [
+        {
+          "file": "9_0.stim",
+          "bytes": 93,
+          "sha1_git_blob": "99faf9d02c8ca7d2a2b69f2fb164c8d65fb857bc",
+          "matches_recorded_blob": true,
+          "search_hits": []
+        },
+        {
+          "file": "9_1.stim",
+          "bytes": 93,
+          "sha1_git_blob": "da5fbf7d6fc870be5939fee6c97cc80797b3bbbb",
+          "matches_recorded_blob": true,
+          "search_hits": []
+        },
+        {
+          "file": "9_2.stim",
+          "bytes": 93,
+          "sha1_git_blob": "bada9057eabcb9d4e6b472ecb07c99445002527b",
+          "matches_recorded_blob": true,
+          "search_hits": []
+        },
+        {
+          "file": "9_4.stim",
+          "bytes": 93,
+          "sha1_git_blob": "39b7ff43f84354e3e7519e3ab7bd4be0d98e64ee",
+          "matches_recorded_blob": true,
+          "search_hits": []
+        },
+        {
+          "file": "9_5.stim",
+          "bytes": 93,
+          "sha1_git_blob": "4b6fd90d4e1d3e01aef32a7413202090858f34eb",
+          "matches_recorded_blob": true,
+          "search_hits": []
+        },
+        {
+          "file": "9_7.stim",
+          "bytes": 93,
+          "sha1_git_blob": "ed2af365442eb31995b370781d438a4d9f60ad0f",
+          "matches_recorded_blob": true,
+          "search_hits": []
+        },
+        {
+          "file": "9_8.stim",
+          "bytes": 93,
+          "sha1_git_blob": "ec6683d21a82151a37aa5b44b6bd2ce14855739f",
+          "matches_recorded_blob": true,
+          "search_hits": []
+        },
+        {
+          "file": "qubit_place.txt",
+          "bytes": 44,
+          "sha1_git_blob": "acedad9a51887f7581f567e2dcd2034f0732a931",
+          "matches_recorded_blob": true,
+          "search_hits": []
+        }
+      ],
+      "all_recorded_blobs_match": true,
+      "decoder_or_recovery_map_present": false,
+      "note": "Cached fixed-commit 2d-grid directory contains only seven Stim circuits and one qubit placement text file; no decoder, LUT, recovery map or plotting script."
+    },
+    "clone_attempt_note": "Offline private snapshot: the requested local checkout is absent and network retrieval to GitHub was unavailable (DNS/SSL sandbox); no repository files were fabricated. Cached fixed-commit 2d-grid files and existing fixed-commit review records are reported.",
+    "published_fig9_decoder_table": false,
+    "conclusion": "No author lookup/recovery table or generator for Fig. 9 is present in the inspected fixed-commit material; proceed with symmetric tie-break diagnostics without changing the primary rule."
+  },
+  "rule": {
+    "model": "Uniform non-trivial Pauli after each H (3 labels) and CX (15 labels), total probability p; ideal final measurement.",
+    "acceptance": "flag: all four ancilla bits zero; msmt: accept all.",
+    "primary_decoder": "Minimum-weight X recovery on the four Z checks; ties ordered by ascending 9-bit integer pattern (qubit 0 least significant).",
+    "check_generators": [
+      "ZIIZIIIII",
+      "IIIZZIZZI",
+      "IZZIZZIII",
+      "IIIIIZIIZ"
+    ],
+    "primary_lut": [
+      0,
+      1,
+      1,
+      1,
+      1,
+      0,
+      1,
+      0,
+      1,
+      0,
+      0,
+      0,
+      1,
+      0,
+      0,
+      0
+    ],
+    "shots_for_tolerance": 10000000
+  },
+  "diagnostics": {
+    "label": "Diagnostic only; does not replace the original judgment. Figures below use the same fixed circuits and noise.",
+    "min_weight_patterns_by_syndrome": {
+      "0": {
+        "min_weight": 0,
+        "patterns": [
+          0
+        ],
+        "parities": [
+          0
+        ],
+        "unique_parity": true
+      },
+      "1": {
+        "min_weight": 1,
+        "patterns": [
+          1
+        ],
+        "parities": [
+          1
+        ],
+        "unique_parity": true
+      },
+      "2": {
+        "min_weight": 1,
+        "patterns": [
+          64,
+          128
+        ],
+        "parities": [
+          1,
+          1
+        ],
+        "unique_parity": true
+      },
+      "3": {
+        "min_weight": 1,
+        "patterns": [
+          8
+        ],
+        "parities": [
+          1
+        ],
+        "unique_parity": true
+      },
+      "4": {
+        "min_weight": 1,
+        "patterns": [
+          2,
+          4
+        ],
+        "parities": [
+          1,
+          1
+        ],
+        "unique_parity": true
+      },
+      "5": {
+        "min_weight": 2,
+        "patterns": [
+          3,
+          5,
+          24
+        ],
+        "parities": [
+          0,
+          0,
+          0
+        ],
+        "unique_parity": true
+      },
+      "6": {
+        "min_weight": 1,
+        "patterns": [
+          16
+        ],
+        "parities": [
+          1
+        ],
+        "unique_parity": true
+      },
+      "7": {
+        "min_weight": 2,
+        "patterns": [
+          10,
+          12,
+          17
+        ],
+        "parities": [
+          0,
+          0,
+          0
+        ],
+        "unique_parity": true
+      },
+      "8": {
+        "min_weight": 1,
+        "patterns": [
+          256
+        ],
+        "parities": [
+          1
+        ],
+        "unique_parity": true
+      },
+      "9": {
+        "min_weight": 2,
+        "patterns": [
+          257
+        ],
+        "parities": [
+          0
+        ],
+        "unique_parity": true
+      },
+      "10": {
+        "min_weight": 2,
+        "patterns": [
+          48,
+          320,
+          384
+        ],
+        "parities": [
+          0,
+          0,
+          0
+        ],
+        "unique_parity": true
+      },
+      "11": {
+        "min_weight": 2,
+        "patterns": [
+          264
+        ],
+        "parities": [
+          0
+        ],
+        "unique_parity": true
+      },
+      "12": {
+        "min_weight": 1,
+        "patterns": [
+          32
+        ],
+        "parities": [
+          1
+        ],
+        "unique_parity": true
+      },
+      "13": {
+        "min_weight": 2,
+        "patterns": [
+          33
+        ],
+        "parities": [
+          0
+        ],
+        "unique_parity": true
+      },
+      "14": {
+        "min_weight": 2,
+        "patterns": [
+          96,
+          160,
+          272
+        ],
+        "parities": [
+          0,
+          0,
+          0
+        ],
+        "unique_parity": true
+      },
+      "15": {
+        "min_weight": 2,
+        "patterns": [
+          40
+        ],
+        "parities": [
+          0
+        ],
+        "unique_parity": true
+      }
+    },
+    "all_min_weight_parities_unique": true,
+    "odd_fraction_by_syndrome": [
+      0.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      0.0,
+      1.0,
+      0.0,
+      1.0,
+      0.0,
+      0.0,
+      0.0,
+      1.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    "luts": {
+      "primary_lexicographic": [
+        0,
+        1,
+        1,
+        1,
+        1,
+        0,
+        1,
+        0,
+        1,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0
+      ],
+      "reverse_lexicographic": [
+        0,
+        1,
+        1,
+        1,
+        1,
+        0,
+        1,
+        0,
+        1,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0
+      ],
+      "column_major_3x3": [
+        0,
+        1,
+        1,
+        1,
+        1,
+        0,
+        1,
+        0,
+        1,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0
+      ],
+      "random_tiebreak_expected": "exact average over uniform minimum-weight patterns per syndrome"
+    },
+    "variants": {
+      "primary_lexicographic": {
+        "flag_within_count": 13,
+        "flag_out_of_tolerance_indices": [
+          9,
+          10,
+          11,
+          12,
+          13,
+          14,
+          16
+        ],
+        "msmt_within_count": 20,
+        "stabilizer_to_flag_ratio": 4.302300114177723,
+        "within_ratio": false,
+        "identical_to_primary": true
+      },
+      "reverse_lexicographic": {
+        "flag_within_count": 13,
+        "flag_out_of_tolerance_indices": [
+          9,
+          10,
+          11,
+          12,
+          13,
+          14,
+          16
+        ],
+        "msmt_within_count": 20,
+        "stabilizer_to_flag_ratio": 4.302300114177723,
+        "within_ratio": false,
+        "identical_to_primary": true
+      },
+      "column_major_3x3": {
+        "flag_within_count": 13,
+        "flag_out_of_tolerance_indices": [
+          9,
+          10,
+          11,
+          12,
+          13,
+          14,
+          16
+        ],
+        "msmt_within_count": 20,
+        "stabilizer_to_flag_ratio": 4.302300114177723,
+        "within_ratio": false,
+        "identical_to_primary": true
+      },
+      "random_tiebreak_expected": {
+        "flag_within_count": 13,
+        "flag_out_of_tolerance_indices": [
+          9,
+          10,
+          11,
+          12,
+          13,
+          14,
+          16
+        ],
+        "msmt_within_count": 20,
+        "stabilizer_to_flag_ratio": 4.302300114177723,
+        "within_ratio": false,
+        "identical_to_primary": true
+      }
+    },
+    "unrestricted_z_lut_floor_note": "Per-point choice of the better logical correction for each 4-bit Z syndrome; looser than any fixed 4-bit lookup table.",
+    "unrestricted_z_lut_floor": {
+      "flag": {
+        "paper_below_floor_indices": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14,
+          15,
+          16,
+          17,
+          18,
+          19
+        ],
+        "paper_below_floor_count": 19,
+        "max_paper_minus_floor": 3.595117243533888e-07,
+        "min_paper_minus_floor": -0.02277782707946857
+      },
+      "msmt": {
+        "paper_below_floor_indices": [
+          3,
+          6,
+          15,
+          17,
+          18,
+          19
+        ],
+        "paper_below_floor_count": 6,
+        "max_paper_minus_floor": 0.002340334526355292,
+        "min_paper_minus_floor": -0.011355324962400548
+      }
+    }
+  },
+  "flag": {
+    "cx": 16,
+    "gates": 20,
+    "total_labels": 532041076812744140625,
+    "primary_lut": [
+      0,
+      1,
+      1,
+      1,
+      1,
+      0,
+      1,
+      0,
+      1,
+      0,
+      0,
+      0,
+      1,
+      0,
+      0,
+      0
+    ],
+    "points": [
+      {
+        "index": 0,
+        "p": 0.001,
+        "paper": 3.4222093170972845e-06,
+        "exact": 3.0626975927438957e-06,
+        "delta": -3.595117243533888e-07,
+        "acceptance": 0.9915080557386349,
+        "within_tolerance": true,
+        "unrestricted_z_lut_floor": 3.0626975927438957e-06,
+        "paper_below_unrestricted_z_lut_floor": false
+      },
+      {
+        "index": 1,
+        "p": 0.0013538761800225446,
+        "paper": 4.920064575846033e-06,
+        "exact": 5.617047525827986e-06,
+        "delta": 6.969829499819527e-07,
+        "acceptance": 0.9885226982552923,
+        "within_tolerance": true,
+        "unrestricted_z_lut_floor": 5.617047525827986e-06,
+        "paper_below_unrestricted_z_lut_floor": true
+      },
+      {
+        "index": 2,
+        "p": 0.0018329807108324356,
+        "paper": 8.481392332572233e-06,
+        "exact": 1.0303821786978547e-05,
+        "delta": 1.8224294544063141e-06,
+        "acceptance": 0.9844972348873601,
+        "within_tolerance": true,
+        "unrestricted_z_lut_floor": 1.0303821786978547e-05,
+        "paper_below_unrestricted_z_lut_floor": true
+      },
+      {
+        "index": 3,
+        "p": 0.0024816289228368265,
+        "paper": 1.5222351702955612e-05,
+        "exact": 1.890621849673205e-05,
+        "delta": 3.6838667937764392e-06,
+        "acceptance": 0.9790770593300775,
+        "within_tolerance": true,
+        "unrestricted_z_lut_floor": 1.890621849673205e-05,
+        "paper_below_unrestricted_z_lut_floor": true
+      },
+      {
+        "index": 4,
+        "p": 0.003359818286283781,
+        "paper": 2.961643953036869e-05,
+        "exact": 3.47029916156333e-05,
+        "delta": 5.086552085264612e-06,
+        "acceptance": 0.9717930733983452,
+        "within_tolerance": true,
+        "unrestricted_z_lut_floor": 3.47029916156333e-05,
+        "paper_below_unrestricted_z_lut_floor": true
+      },
+      {
+        "index": 5,
+        "p": 0.004548777947003778,
+        "paper": 5.1053932174815996e-05,
+        "exact": 6.37291176003901e-05,
+        "delta": 1.2675185425574109e-05,
+        "acceptance": 0.9620300101935975,
+        "within_tolerance": true,
+        "unrestricted_z_lut_floor": 6.37291176003901e-05,
+        "paper_below_unrestricted_z_lut_floor": true
+      },
+      {
+        "index": 6,
+        "p": 0.006158482110660267,
+        "paper": 9.349812888309095e-05,
+        "exact": 0.00011710817510514764,
+        "delta": 2.36100462220567e-05,
+        "acceptance": 0.9489904492978553,
+        "within_tolerance": true,
+        "unrestricted_z_lut_floor": 0.00011710817510514764,
+        "paper_below_unrestricted_z_lut_floor": true
+      },
+      {
+        "index": 7,
+        "p": 0.008337822234717891,
+        "paper": 0.00017122873268028777,
+        "exact": 0.00021538001057398495,
+        "delta": 4.415127789369718e-05,
+        "acceptance": 0.9316580931734919,
+        "within_tolerance": true,
+        "unrestricted_z_lut_floor": 0.00021538001057398495,
+        "paper_below_unrestricted_z_lut_floor": true
+      },
+      {
+        "index": 8,
+        "p": 0.011288378916846888,
+        "paper": 0.0003264890446860009,
+        "exact": 0.00039655944679685586,
+        "delta": 7.007040211085496e-05,
+        "acceptance": 0.9087684724939307,
+        "within_tolerance": true,
+        "unrestricted_z_lut_floor": 0.00039655944679685586,
+        "paper_below_unrestricted_z_lut_floor": true
+      },
+      {
+        "index": 9,
+        "p": 0.015283067326587688,
+        "paper": 0.0005979189746725719,
+        "exact": 0.0007312067996119899,
+        "delta": 0.00013328782493941794,
+        "acceptance": 0.8788030500263926,
+        "within_tolerance": false,
+        "unrestricted_z_lut_floor": 0.0007312067996119899,
+        "paper_below_unrestricted_z_lut_floor": true
+      },
+      {
+        "index": 10,
+        "p": 0.02069138081114789,
+        "paper": 0.0010950048894208082,
+        "exact": 0.0013507438677758368,
+        "delta": 0.00025573897835502865,
+        "acceptance": 0.840034671882588,
+        "within_tolerance": false,
+        "unrestricted_z_lut_floor": 0.0013507438677758368,
+        "paper_below_unrestricted_z_lut_floor": true
+      },
+      {
+        "index": 11,
+        "p": 0.02801356761198867,
+        "paper": 0.0020053481468991384,
+        "exact": 0.002500892782913226,
+        "delta": 0.0004955446360140874,
+        "acceptance": 0.7906681178471227,
+        "within_tolerance": false,
+        "unrestricted_z_lut_floor": 0.002500892782913226,
+        "paper_below_unrestricted_z_lut_floor": true
+      },
+      {
+        "index": 12,
+        "p": 0.0379269019073225,
+        "paper": 0.0037473359348429674,
+        "exact": 0.004642775703646542,
+        "delta": 0.0008954397688035747,
+        "acceptance": 0.7291345433797877,
+        "within_tolerance": false,
+        "unrestricted_z_lut_floor": 0.004642775703646542,
+        "paper_below_unrestricted_z_lut_floor": true
+      },
+      {
+        "index": 13,
+        "p": 0.05134832907437552,
+        "paper": 0.007290775451778957,
+        "exact": 0.008643562585912366,
+        "delta": 0.0013527871341334086,
+        "acceptance": 0.6545986473363162,
+        "within_tolerance": false,
+        "unrestricted_z_lut_floor": 0.008643562585912366,
+        "paper_below_unrestricted_z_lut_floor": true
+      },
+      {
+        "index": 14,
+        "p": 0.06951927961775606,
+        "paper": 0.01335203448216204,
+        "exact": 0.016129851745062002,
+        "delta": 0.0027778172628999624,
+        "acceptance": 0.5676918809962171,
+        "within_tolerance": false,
+        "unrestricted_z_lut_floor": 0.016129851745062002,
+        "paper_below_unrestricted_z_lut_floor": true
+      },
+      {
+        "index": 15,
+        "p": 0.09412049672680665,
+        "paper": 0.025977570980150844,
+        "exact": 0.030110313992922952,
+        "delta": 0.0041327430127721075,
+        "acceptance": 0.4713482084385905,
+        "within_tolerance": true,
+        "unrestricted_z_lut_floor": 0.030110313992922952,
+        "paper_below_unrestricted_z_lut_floor": true
+      },
+      {
+        "index": 16,
+        "p": 0.12742749857031335,
+        "paper": 0.04757428421487782,
+        "exact": 0.0559290792838227,
+        "delta": 0.008354795068944883,
+        "acceptance": 0.371364606402737,
+        "within_tolerance": false,
+        "unrestricted_z_lut_floor": 0.0559290792838227,
+        "paper_below_unrestricted_z_lut_floor": true
+      },
+      {
+        "index": 17,
+        "p": 0.1725210549942041,
+        "paper": 0.08890068544382822,
+        "exact": 0.10214363442617111,
+        "delta": 0.013242948982342892,
+        "acceptance": 0.2760340204699982,
+        "within_tolerance": true,
+        "unrestricted_z_lut_floor": 0.10214363442617111,
+        "paper_below_unrestricted_z_lut_floor": true
+      },
+      {
+        "index": 18,
+        "p": 0.23357214690901212,
+        "paper": 0.1595584129816287,
+        "exact": 0.17907653945774168,
+        "delta": 0.01951812647611298,
+        "acceptance": 0.1942639703611352,
+        "within_tolerance": true,
+        "unrestricted_z_lut_floor": 0.17835007205597286,
+        "paper_below_unrestricted_z_lut_floor": true
+      },
+      {
+        "index": 19,
+        "p": 0.31622776601683794,
+        "paper": 0.2641787069924947,
+        "exact": 0.2891062791819554,
+        "delta": 0.024927572189460734,
+        "acceptance": 0.13250106468238224,
+        "within_tolerance": true,
+        "unrestricted_z_lut_floor": 0.28695653407196325,
+        "paper_below_unrestricted_z_lut_floor": true
+      }
+    ],
+    "low_p": [
+      {
+        "p": 1e-06,
+        "exact": 3.057782708137628e-12,
+        "acceptance": 0.9999914667081955,
+        "unrestricted_z_lut_floor": 3.057782708137628e-12
+      },
+      {
+        "p": 1e-05,
+        "exact": 3.057827080429632e-10,
+        "acceptance": 0.9999146708194164,
+        "unrestricted_z_lut_floor": 3.057827080429632e-10
+      }
+    ],
+    "order": 2.0000063021161365,
+    "delta_order": 6.302116136502889e-06,
+    "within_order": true,
+    "paper_fit": [
+      2.98,
+      2
+    ],
+    "coefficient_at_1e_minus_6": 3.057782708137628,
+    "max_rel_diff_saved": 4.962637678116982e-15
+  },
+  "msmt": {
+    "cx": 12,
+    "gates": 20,
+    "total_labels": 851265722900390625,
+    "primary_lut": [
+      0,
+      1,
+      1,
+      1,
+      1,
+      0,
+      1,
+      0,
+      1,
+      0,
+      0,
+      0,
+      1,
+      0,
+      0,
+      0
+    ],
+    "points": [
+      {
+        "index": 0,
+        "p": 0.001,
+        "paper": 1.269549489079137e-05,
+        "exact": 1.309902299378836e-05,
+        "delta": 4.0352810299699093e-07,
+        "acceptance": 0.9999999999999994,
+        "within_tolerance": true,
+        "unrestricted_z_lut_floor": 1.2533463183781636e-05,
+        "paper_below_unrestricted_z_lut_floor": false
+      },
+      {
+        "index": 1,
+        "p": 0.0013538761800225446,
+        "paper": 2.4207035430495005e-05,
+        "exact": 2.3973699585428906e-05,
+        "delta": -2.333358450660985e-07,
+        "acceptance": 0.9999999999999974,
+        "within_tolerance": true,
+        "unrestricted_z_lut_floor": 2.2939191398987095e-05,
+        "paper_below_unrestricted_z_lut_floor": false
+      },
+      {
+        "index": 2,
+        "p": 0.0018329807108324356,
+        "paper": 4.433179624261003e-05,
+        "exact": 4.3852780089491884e-05,
+        "delta": -4.790161531181497e-07,
+        "acceptance": 0.999999999999999,
+        "within_tolerance": true,
+        "unrestricted_z_lut_floor": 4.196187587772579e-05,
+        "paper_below_unrestricted_z_lut_floor": false
+      },
+      {
+        "index": 3,
+        "p": 0.0024816289228368265,
+        "paper": 7.489495337478144e-05,
+        "exact": 8.015716745023511e-05,
+        "delta": 5.262214075453671e-06,
+        "acceptance": 0.9999999999999984,
+        "within_tolerance": true,
+        "unrestricted_z_lut_floor": 7.670436434191971e-05,
+        "paper_below_unrestricted_z_lut_floor": true
+      },
+      {
+        "index": 4,
+        "p": 0.003359818286283781,
+        "paper": 0.00014868349928602177,
+        "exact": 0.00014637225721958052,
+        "delta": -2.3112420664412583e-06,
+        "acceptance": 1.0,
+        "within_tolerance": true,
+        "unrestricted_z_lut_floor": 0.00014007593705861145,
+        "paper_below_unrestricted_z_lut_floor": false
+      },
+      {
+        "index": 5,
+        "p": 0.004548777947003778,
+        "paper": 0.0002563062072427435,
+        "exact": 0.0002669284508211475,
+        "delta": 1.0622243578403982e-05,
+        "acceptance": 0.9999999999999993,
+        "within_tolerance": true,
+        "unrestricted_z_lut_floor": 0.00025546790017307806,
+        "paper_below_unrestricted_z_lut_floor": false
+      },
+      {
+        "index": 6,
+        "p": 0.006158482110660267,
+        "paper": 0.000460016831825583,
+        "exact": 0.00048589873687808705,
+        "delta": 2.588190505250403e-05,
+        "acceptance": 0.999999999999999,
+        "within_tolerance": true,
+        "unrestricted_z_lut_floor": 0.00046509008761701773,
+        "paper_below_unrestricted_z_lut_floor": true
+      },
+      {
+        "index": 7,
+        "p": 0.008337822234717891,
+        "paper": 0.0008596201149402334,
+        "exact": 0.000882337033186682,
+        "delta": 2.2716918246448595e-05,
+        "acceptance": 0.9999999999999987,
+        "within_tolerance": true,
+        "unrestricted_z_lut_floor": 0.0008446826329789518,
+        "paper_below_unrestricted_z_lut_floor": false
+      },
+      {
+        "index": 8,
+        "p": 0.011288378916846888,
+        "paper": 0.0016063471831614055,
+        "exact": 0.0015969335420488327,
+        "delta": -9.413641112572752e-06,
+        "acceptance": 0.9999999999999998,
+        "within_tolerance": true,
+        "unrestricted_z_lut_floor": 0.0015291077829929969,
+        "paper_below_unrestricted_z_lut_floor": false
+      },
+      {
+        "index": 9,
+        "p": 0.015283067326587688,
+        "paper": 0.002883062216710244,
+        "exact": 0.002877381936197135,
+        "delta": -5.68028051310893e-06,
+        "acceptance": 1.0,
+        "within_tolerance": true,
+        "unrestricted_z_lut_floor": 0.002755969879731112,
+        "paper_below_unrestricted_z_lut_floor": false
+      },
+      {
+        "index": 10,
+        "p": 0.02069138081114789,
+        "paper": 0.005071185407287402,
+        "exact": 0.005153296022767238,
+        "delta": 8.211061547983532e-05,
+        "acceptance": 1.0000000000000018,
+        "within_tolerance": true,
+        "unrestricted_z_lut_floor": 0.004937803428091085,
+        "paper_below_unrestricted_z_lut_floor": false
+      },
+      {
+        "index": 11,
+        "p": 0.02801356761198867,
+        "paper": 0.008920002241376995,
+        "exact": 0.009154444339687125,
+        "delta": 0.0002344420983101305,
+        "acceptance": 0.9999999999999981,
+        "within_tolerance": true,
+        "unrestricted_z_lut_floor": 0.008776392564871836,
+        "paper_below_unrestricted_z_lut_floor": false
+      },
+      {
+        "index": 12,
+        "p": 0.0379269019073225,
+        "paper": 0.015689909477936238,
+        "exact": 0.016084419806630907,
+        "delta": 0.0003945103286946694,
+        "acceptance": 0.9999999999999992,
+        "within_tolerance": true,
+        "unrestricted_z_lut_floor": 0.015431674909905458,
+        "paper_below_unrestricted_z_lut_floor": false
+      },
+      {
+        "index": 13,
+        "p": 0.05134832907437552,
+        "paper": 0.027046855969779272,
+        "exact": 0.027845470369881997,
+        "delta": 0.0007986144001027248,
+        "acceptance": 1.0000000000000009,
+        "within_tolerance": true,
+        "unrestricted_z_lut_floor": 0.026742933180866568,
+        "paper_below_unrestricted_z_lut_floor": false
+      },
+      {
+        "index": 14,
+        "p": 0.06951927961775606,
+        "paper": 0.04569345680705913,
+        "exact": 0.04725854022732351,
+        "delta": 0.0015650834202643807,
+        "acceptance": 0.9999999999999981,
+        "within_tolerance": true,
+        "unrestricted_z_lut_floor": 0.045452150952677926,
+        "paper_below_unrestricted_z_lut_floor": false
+      },
+      {
+        "index": 15,
+        "p": 0.09412049672680665,
+        "paper": 0.07266309105547142,
+        "exact": 0.07810453954873771,
+        "delta": 0.00544144849326629,
+        "acceptance": 0.999999999999999,
+        "within_tolerance": true,
+        "unrestricted_z_lut_floor": 0.07526848814255299,
+        "paper_below_unrestricted_z_lut_floor": true
+      },
+      {
+        "index": 16,
+        "p": 0.12742749857031335,
+        "paper": 0.1227583648288154,
+        "exact": 0.12460952558832611,
+        "delta": 0.0018511607595107088,
+        "acceptance": 0.9999999999999993,
+        "within_tolerance": true,
+        "unrestricted_z_lut_floor": 0.12041803030246011,
+        "paper_below_unrestricted_z_lut_floor": false
+      },
+      {
+        "index": 17,
+        "p": 0.1725210549942041,
+        "paper": 0.18375263546067738,
+        "exact": 0.1897877507813562,
+        "delta": 0.006035115320678824,
+        "acceptance": 1.0000000000000007,
+        "within_tolerance": true,
+        "unrestricted_z_lut_floor": 0.18411096026697918,
+        "paper_below_unrestricted_z_lut_floor": true
+      },
+      {
+        "index": 18,
+        "p": 0.23357214690901212,
+        "paper": 0.25890395582956743,
+        "exact": 0.272207090422845,
+        "delta": 0.013303134593277588,
+        "acceptance": 0.9999999999999978,
+        "within_tolerance": true,
+        "unrestricted_z_lut_floor": 0.2654227914990981,
+        "paper_below_unrestricted_z_lut_floor": true
+      },
+      {
+        "index": 19,
+        "p": 0.31622776601683794,
+        "paper": 0.34337322177630303,
+        "exact": 0.3620320428474612,
+        "delta": 0.018658821071158183,
+        "acceptance": 0.9999999999999994,
+        "within_tolerance": true,
+        "unrestricted_z_lut_floor": 0.3547285467387036,
+        "paper_below_unrestricted_z_lut_floor": true
+      }
+    ],
+    "low_p": [
+      {
+        "p": 1e-06,
+        "exact": 1.3155498894351184e-11,
+        "acceptance": 1.0,
+        "unrestricted_z_lut_floor": 1.2586613342935362e-11
+      },
+      {
+        "p": 1e-05,
+        "exact": 1.315498895511887e-09,
+        "acceptance": 1.0000000000000004,
+        "unrestricted_z_lut_floor": 1.2586133440203356e-09
+      }
+    ],
+    "order": 1.9999831653600653,
+    "delta_order": -1.683463993473744e-05,
+    "within_order": true,
+    "paper_fit": [
+      15.1,
+      2
+    ],
+    "coefficient_at_1e_minus_6": 13.155498894351185,
+    "max_rel_diff_saved": 2.220446049250314e-15
+  },
+  "comparison": {
+    "stabilizer_to_flag_ratio": 4.302300114177723,
+    "delta_from_approx_five": -0.6976998858222769,
+    "within_ratio": false,
+    "paper_fit_ratio": 5.067114093959732,
+    "flag_within_count": 13,
+    "msmt_within_count": 20,
+    "flag_out_of_tolerance_indices": [
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      16
+    ],
+    "msmt_out_of_tolerance_indices": [],
+    "passed": false
+  },
+  "conclusion": {
+    "primary_passed": false,
+    "flag_within_count": 13,
+    "flag_out_of_tolerance_indices": [
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      16
+    ],
+    "stabilizer_to_flag_ratio": 4.302300114177723,
+    "tie_break_variants_identical": true,
+    "all_min_weight_parities_unique": true,
+    "note": "All symmetric tie-break variants have identical logical parity for every syndrome, so they cannot explain the seven flag points; the original primary judgment is unchanged."
+  }
+}

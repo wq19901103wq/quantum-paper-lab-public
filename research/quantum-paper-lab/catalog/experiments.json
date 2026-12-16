@@ -824,6 +824,13 @@
       "scope": "核对 101 个原图顶点、纵轴归一化和整个跟踪比例区间。"
     },
     {
+      "id": "control-qudit-snap-quantize",
+      "direction": "control",
+      "environment": ".deps/qkeras-venv",
+      "script": "scripts/qudit_snap_quantize.py",
+      "scope": "对微调后的 48-12-24 Pareto MLP 做 QKeras 1–8 bit PTQ 与 50 轮 QAT，并对照原文 §2.3.1 的 1e-2 分界。"
+    },
+    {
       "id": "control-qudit-snap-search100",
       "direction": "control",
       "environment": "../compilation/.venv",
@@ -878,6 +885,13 @@
       "environment": ".deps/bk98",
       "script": "scripts/robust_lower.py",
       "scope": "从正式版图 16 下图单独读三条矩形复合脉冲曲线，以复矩阵传播计算双脉冲最大转移概率。"
+    },
+    {
+      "id": "control-robust-qutrit",
+      "direction": "control",
+      "environment": ".venv",
+      "script": "scripts/robust_qutrit.py",
+      "scope": "在 α_s=-222.34 MHz、λ=1.37 的三能级 transmon 上续训两能级神经脉冲，并评估 20 ns DRAG 与矩形基线。"
     },
     {
       "id": "control-robust-ramsey",
@@ -1425,6 +1439,13 @@
       "environment": "../control/.deps/bk98",
       "script": "scripts/alpha_trajectory.py",
       "scope": "对照简化电路同种子和异种子采样，核对终轮逻辑标签及探测事件。"
+    },
+    {
+      "id": "qec-author-neural-d5-100k",
+      "direction": "qec",
+      "environment": ".venv",
+      "script": "scripts/run_author_neural.py",
+      "scope": "用作者模型训练 d5 MLP（ratio=.5、10万样本、seeds 17/29/43）并对照同批 MWPM 与原文图 3a。"
     },
     {
       "id": "qec-bbpssw",
@@ -2388,6 +2409,13 @@
       "scope": "按表 14–16 重算资源、逐段时长和共同频率范围。"
     },
     {
+      "id": "qec-yan-mlp-ptq",
+      "direction": "qec",
+      "environment": ".venv",
+      "script": "scripts/yan_mlp_ptq.py",
+      "scope": "在已训 Yan d3/10 万 MLP 三种子权重上做 W8/W4 逐通道权重量化与 80% 幅值剪枝诊断，对照同批 MWPM。"
+    },
+    {
       "id": "qec-yan-resources",
       "direction": "qec",
       "environment": ".venv",
@@ -2515,6 +2543,13 @@
       "environment": ".deps/loss-env",
       "script": "scripts/zen_surface17.py",
       "scope": "按正式版图 8e、9a 的两条二维电路在相同门后噪声下模拟逻辑零态制备，逐点对照图 9b。"
+    },
+    {
+      "id": "qec-zen-surface17-lookup",
+      "direction": "qec",
+      "environment": ".venv",
+      "script": "scripts/zen_surface17_lookup.py",
+      "scope": "复核 Zen 图 9b Surface-17 存档并检验对称 tie-break 与任意 4 位 Z 查表下界能否解释 7 个超差点。"
     },
     {
       "id": "qec-zen-table1",
@@ -2966,27 +3001,6 @@
       "environment": ".venv-rl",
       "script": "scripts/run_tetris_transport.py",
       "scope": "复用已归档 Tetris 计划，分析连续间距、多余原子阻挡与运动段时间"
-    },
-    {
-      "id": "control-qudit-snap-quantize",
-      "direction": "control",
-      "environment": ".deps/qkeras-venv",
-      "script": "scripts/qudit_snap_quantize.py",
-      "scope": "对微调后的 48-12-24 Pareto MLP 做 QKeras 1–8 bit PTQ 与 50 轮 QAT，并对照原文 §2.3.1 的 1e-2 分界。"
-    },
-    {
-      "id": "control-robust-qutrit",
-      "direction": "control",
-      "environment": ".venv",
-      "script": "scripts/robust_qutrit.py",
-      "scope": "在 α_s=-222.34 MHz、λ=1.37 的三能级 transmon 上续训两能级神经脉冲，并评估 20 ns DRAG 与矩形基线。"
-    },
-    {
-      "id": "qec-author-neural-d5-100k",
-      "direction": "qec",
-      "environment": ".venv",
-      "script": "scripts/run_author_neural.py",
-      "scope": "用作者模型训练 d5 MLP（ratio=.5、10万样本、seeds 17/29/43）并对照同批 MWPM 与原文图 3a。"
     }
   ]
 }

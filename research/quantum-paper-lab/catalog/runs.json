@@ -1526,6 +1526,16 @@
       "run_format": "standalone"
     },
     {
+      "id": "control-qudit-snap-quantize",
+      "direction": "control",
+      "title": "SNAP qudit 1–8 bit QKeras 量化对照",
+      "summary": "用 QKeras 0.9.0 对 1,796 参数微调 MLP 做 1–8 bit PTQ 与 50 轮 QAT。1–3 位平均不保真度 >0.01 与原文一致；QAT 在 5 位最低至 0.04059（留出集 0.03939），4–8 位均未进入原文 <0.01 区间，而全精度留出集为 0.003230。",
+      "limitations": "本地标签、样条结点与归一化未与作者对齐；全精度隐藏激活峰值约 7.5–8.5，固定 [-1,1) 激活量化造成饱和，未复现原文图 15–17 的 <0.01 数值水平。",
+      "metrics_path": "directions/control/results/qudit-snap-quantize-20261216/metrics.json",
+      "run_path": "directions/control/results/qudit-snap-quantize-20261216/run.json",
+      "paper_reproduced": false
+    },
+    {
       "id": "control-qudit-snap-search",
       "direction": "control",
       "title": "SNAP 缩减版 MLP 架构搜索",
@@ -1670,6 +1680,16 @@
       "run_path": "directions/control/results/robust-qubit-20261102/run.json",
       "paper_reproduced": false,
       "run_format": "standalone"
+    },
+    {
+      "id": "control-robust-qutrit",
+      "direction": "control",
+      "title": "鲁棒量子门三能级 qutrit 续训与 20 ns DRAG 对照",
+      "summary": "按原文 α_s=-222.34 MHz、λ=1.37 建立三能级模型，从两能级权重续训 5,000 次 Adam 后，max(p1)>0.99 区间为 [-23.8, 21.6] MHz（原文 [-16.5, 22] MHz，右端差 -0.4 MHz、左端超宽 7.3 MHz）；60 ns 矩形为 [-2.8, 2.9] MHz；20 ns Gaussian DRAG（η=+2）为 [-14.2, 10.0] MHz（原文 [-13.5, 5] MHz）。",
+      "limitations": "闭系统三能级模型未含 T1/T2 退相干与 AWG 失真；原文实验 DRAG 波形和系数未公开，Hann 脉冲未呈现左偏。",
+      "metrics_path": "directions/control/results/robust-qutrit-20261216/metrics.json",
+      "run_path": "directions/control/results/robust-qutrit-20261216/run.json",
+      "paper_reproduced": false
     },
     {
       "id": "control-robust-ramsey",
@@ -2809,6 +2829,17 @@
       "limitations": "仅d3、MLP、ratio=.5一个原网格点；三种子共用50,000条final数据。相比10万点同时增加数据与计算量，不能单独归因于数据规模。完整网格、QAT/PTQ/剪枝与Sycamore仍缺。",
       "metrics_path": "directions/qec/results/author-neural-d3-500k-20261102/metrics.json",
       "run_path": "directions/qec/results/author-neural-d3-500k-20261102/run.json",
+      "paper_reproduced": false,
+      "run_format": "standalone"
+    },
+    {
+      "id": "qec-author-neural-d5-100k",
+      "direction": "qec",
+      "title": "Yan 神经解码 d5/10万 MLP 三种子训练",
+      "summary": "补齐 d5 MLP（ratio=.5、10万样本）三种子 100 轮训练，最终集 LER 平均 9.790%（9.680%–9.952%），比同批 MWPM 1.468% 高 8.322 个百分点；原文图 3a d=5 在 10⁵ 样本处 MLP 约 7.1%，差值约 +2.7 个百分点。",
+      "limitations": "CPU 2 线程、Torch 2.5.1 与作者 GPU/Torch 2.9.1 环境不同；仅覆盖五模型×四码距×四数据规模网格中的一个点。",
+      "metrics_path": "directions/qec/results/author-neural-d5-100k-20261216/metrics.json",
+      "run_path": "directions/qec/results/author-neural-d5-100k-20261216/run.json",
       "paper_reproduced": false,
       "run_format": "standalone"
     },
@@ -4243,6 +4274,16 @@
       "paper_reproduced": false
     },
     {
+      "id": "qec-yan-mlp-ptq",
+      "direction": "qec",
+      "title": "Yan d3 MLP 权重量化与剪枝后处理诊断",
+      "summary": "出版版图 4 无 MLP 行；本地 d3/10 万 MLP 三种子上 W8/W4 权重量化 LER 均值为 1.7860%/1.8053%（FP32 为 1.7853%），80% 剪枝升至 8.2180%。",
+      "limitations": "本地权重量化与剪枝诊断，非原论文 W4A4 QAT 训练；80% 剪枝比例沿用表 2 TCN 默认值。",
+      "metrics_path": "directions/qec/results/yan-mlp-ptq-20261217/metrics.json",
+      "run_path": "directions/qec/results/yan-mlp-ptq-20261217/run.json",
+      "paper_reproduced": false
+    },
+    {
       "id": "qec-yan-resources",
       "direction": "qec",
       "title": "Yan 等表 2 的时间卷积解码器",
@@ -4413,6 +4454,16 @@
       "limitations": "图 9 实际使用的逐项解码表缺失。七个 flag 超差点均偏高，按接受数与最佳解码下界排查后原因仍未确定。本项评估已发表电路。",
       "metrics_path": "directions/qec/results/zen-surface17-20261211/metrics.json",
       "run_path": "directions/qec/results/zen-surface17-20261211/run.json",
+      "paper_reproduced": false
+    },
+    {
+      "id": "qec-zen-surface17-lookup",
+      "direction": "qec",
+      "title": "Zen 图 9b Surface-17 查表规则核查与下界诊断",
+      "summary": "复核存档一致（flag 13/20、msmt 20/20、低噪声倍率 4.3023）；16 个综合征最低重量 X 代表奇偶唯一，任意 tie-break 及任意 4 位 Z 查表下界均无法解释 7 个超差点。",
+      "limitations": "纯标准库精确传播诊断；作者固定提交未公开图 9 逐项解码表，原未通过判定不变。",
+      "metrics_path": "directions/qec/results/zen-surface17-lookup-20261217/metrics.json",
+      "run_path": "directions/qec/results/zen-surface17-lookup-20261217/run.json",
       "paper_reproduced": false
     },
     {
@@ -5244,37 +5295,6 @@
       "metrics_path": "directions/rearrangement/results/tetris-transport-20261027/metrics.json",
       "run_path": "directions/rearrangement/results/tetris-transport-20261027/run.json",
       "paper_reproduced": false
-    },
-    {
-      "id": "control-qudit-snap-quantize",
-      "direction": "control",
-      "title": "SNAP qudit 1–8 bit QKeras 量化对照",
-      "summary": "用 QKeras 0.9.0 对 1,796 参数微调 MLP 做 1–8 bit PTQ 与 50 轮 QAT。1–3 位平均不保真度 >0.01 与原文一致；QAT 在 5 位最低至 0.04059（留出集 0.03939），4–8 位均未进入原文 <0.01 区间，而全精度留出集为 0.003230。",
-      "limitations": "本地标签、样条结点与归一化未与作者对齐；全精度隐藏激活峰值约 7.5–8.5，固定 [-1,1) 激活量化造成饱和，未复现原文图 15–17 的 <0.01 数值水平。",
-      "metrics_path": "directions/control/results/qudit-snap-quantize-20261216/metrics.json",
-      "run_path": "directions/control/results/qudit-snap-quantize-20261216/run.json",
-      "paper_reproduced": false
-    },
-    {
-      "id": "control-robust-qutrit",
-      "direction": "control",
-      "title": "鲁棒量子门三能级 qutrit 续训与 20 ns DRAG 对照",
-      "summary": "按原文 α_s=-222.34 MHz、λ=1.37 建立三能级模型，从两能级权重续训 5,000 次 Adam 后，max(p1)>0.99 区间为 [-23.8, 21.6] MHz（原文 [-16.5, 22] MHz，右端差 -0.4 MHz、左端超宽 7.3 MHz）；60 ns 矩形为 [-2.8, 2.9] MHz；20 ns Gaussian DRAG（η=+2）为 [-14.2, 10.0] MHz（原文 [-13.5, 5] MHz）。",
-      "limitations": "闭系统三能级模型未含 T1/T2 退相干与 AWG 失真；原文实验 DRAG 波形和系数未公开，Hann 脉冲未呈现左偏。",
-      "metrics_path": "directions/control/results/robust-qutrit-20261216/metrics.json",
-      "run_path": "directions/control/results/robust-qutrit-20261216/run.json",
-      "paper_reproduced": false
-    },
-    {
-      "id": "qec-author-neural-d5-100k",
-      "direction": "qec",
-      "title": "Yan 神经解码 d5/10万 MLP 三种子训练",
-      "summary": "补齐 d5 MLP（ratio=.5、10万样本）三种子 100 轮训练，最终集 LER 平均 9.790%（9.680%–9.952%），比同批 MWPM 1.468% 高 8.322 个百分点；原文图 3a d=5 在 10⁵ 样本处 MLP 约 7.1%，差值约 +2.7 个百分点。",
-      "limitations": "CPU 2 线程、Torch 2.5.1 与作者 GPU/Torch 2.9.1 环境不同；仅覆盖五模型×四码距×四数据规模网格中的一个点。",
-      "metrics_path": "directions/qec/results/author-neural-d5-100k-20261216/metrics.json",
-      "run_path": "directions/qec/results/author-neural-d5-100k-20261216/run.json",
-      "paper_reproduced": false,
-      "run_format": "standalone"
     }
   ]
 }
