@@ -6482,6 +6482,17 @@
         "noise-qec",
         "reproduction-methods"
       ]
+    },
+    {
+      "id": "fern-row-comparison",
+      "path": "directions/qec/FERN_ROW_COMPARISON.md",
+      "title": "Fern 等，七比特 CSS 码的四分量收敛",
+      "category": "implementation",
+      "summary": "对照原文的四分量迭代，区分数学收敛与初始信道能否实现。",
+      "topic_ids": [
+        "noise-qec",
+        "reproduction-methods"
+      ]
     }
   ],
   "search_goal_groups": [
@@ -10404,7 +10415,8 @@
         "rahn-curves-comparison",
         "fern-independent-comparison",
         "fern-unoptimized-comparison",
-        "fern-two-pauli-comparison"
+        "fern-two-pauli-comparison",
+        "fern-row-comparison"
       ],
       "relations": [
         {
@@ -11041,6 +11053,11 @@
           "catalog": "runs",
           "id": "qec-fern-two-pauli",
           "reason": "五位内码接相位翻转外码，比较图 4 的 50 个整数点和表 VII 双 Pauli 列前三行。"
+        },
+        {
+          "catalog": "runs",
+          "id": "qec-fern-row",
+          "reason": "对照原文的四分量迭代，区分数学收敛与初始信道能否实现。"
         }
       ]
     },
@@ -12720,7 +12737,8 @@
         "rahn-curves-comparison",
         "fern-independent-comparison",
         "fern-unoptimized-comparison",
-        "fern-two-pauli-comparison"
+        "fern-two-pauli-comparison",
+        "fern-row-comparison"
       ],
       "relations": [
         {
@@ -13997,6 +14015,11 @@
           "catalog": "runs",
           "id": "qec-fern-two-pauli",
           "reason": "五位内码接相位翻转外码，比较图 4 的 50 个整数点和表 VII 双 Pauli 列前三行。"
+        },
+        {
+          "catalog": "runs",
+          "id": "qec-fern-row",
+          "reason": "对照原文的四分量迭代，区分数学收敛与初始信道能否实现。"
         }
       ]
     },
@@ -31586,10 +31609,11 @@
         "Shankar Sastry"
       ],
       "url": "https://arxiv.org/abs/quant-ph/0409084",
-      "read_scope": "选读第 9–10 页，定理 5.12 附近的数值与第 VI.A.1 节。",
+      "read_scope": "选读第 9–10 页，定理 5.12 附近的数值与第 VI.A.1 节。、第 9–10 页 V.D.2 节四分量映射与式 (21)",
       "paper_id": "arxiv:quant-ph/0409084",
       "document_ids": [
-        "fern-css-comparison"
+        "fern-css-comparison",
+        "fern-row-comparison"
       ],
       "version": "arXiv:quant-ph/0409084v2，2006-03-15",
       "reading_level": "selected-sections",

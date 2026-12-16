@@ -1363,3 +1363,5 @@ AtomFlow 原文表 I 的重排与出包耗时为 22.3 ms（100 MHz 下 2,230,000
 **临界输入不一定是不动点。** Fern 表 IV 五比特码在边界处的初始三轴不同，首次迭代最大变化约 0.06547。独立枚举 1,024 种 Pauli 错误后，56 个五次插值节点与原文映射完全一致。初次用同一变量的两个端点分别估计多项式正负项，四层下界低到 0.81649657828，无法判断。改用单调性和凹性，向外取整后下界仍高于 0.81649658293，超过对称不动点。整个印数区间都收敛到恒等信道，保留超差。 [原文对照](../directions/qec/FERN_UNOPTIMIZED_COMPARISON.md) · [逐项差值](../directions/qec/results/fern-unoptimized-20261217/comparison.csv)
 
 **峰位吻合时再单独核对峰高。** Fern 与 Whaley 图 4 的双 Pauli 阈值与表 VII 同在外码长 74 取最大，但原图低了约 18.83 个线宽。最初读取 v3 后又核对 v2，50 个点的差异都在两版合计取整区间内。按内综合征与相位把 74 个块分为六类，逐项求和，无须依赖积分或级数。表值的取整两端熵差异号，图示峰值处仍为负。保留两版差异和 48 个超差点。 [原文对照](../directions/qec/FERN_TWO_PAULI_COMPARISON.md) · [逐项差值](../directions/qec/results/fern-two-pauli-20261217/comparison.csv)
+
+**四分量收敛不保证初态可实现。** Fern 等第 10 页取 ε=0.3，原式第 14 级达到目标，但该行平方和已超过 1。按输出期望的最大绝对值检查，300 个收敛初态中只有 74 行可由单比特信道实现。初稿漏了 XY 输出前的负号，终点绝对误差不变。对照第 9 页后已修正两套映射并增加单步符号测试。另将初稿误标的整篇通过改为只认定此数学例子。 [原文对照](../directions/qec/FERN_ROW_COMPARISON.md) · [逐项差值](../directions/qec/results/fern-row-20261217/comparison.csv)

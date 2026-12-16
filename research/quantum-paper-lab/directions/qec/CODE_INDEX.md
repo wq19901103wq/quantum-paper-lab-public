@@ -5439,6 +5439,78 @@ Screen all 256 lengths at p*, then root every possible improver.
 
 
 
+## [fern_row.py](scripts/fern_row.py)
+
+Fern et al. [[7,1,3]] CSS four-component off-diagonal iteration.
+
+### `g(a, b, c, d)`
+
+
+
+### `step(row)`
+
+The XY entry in the X row carries the extra minus sign on p. 9.
+
+### `necessary_conditions(row)`
+
+Two necessary row conditions, evaluated without normalization.
+
+### `initial_row(epsilon, xc)`
+
+
+
+### `component_errors(row)`
+
+
+
+### `iterate(epsilon, max_levels, xc, *, continue_after_hit=False)`
+
+
+
+### `grid_row(epsilon, xc)`
+
+
+
+### `condition_at(epsilon, xc, condition)`
+
+
+
+### `condition_boundary(xc, condition)`
+
+
+
+### `decimal_g(a, b, c, d)`
+
+
+
+### `decimal_step(row)`
+
+
+
+### `decimal_fixed_root()`
+
+
+
+### `decimal_fixed_root.residual(a)`
+
+
+
+### `decimal_cross_checks(grid)`
+
+Independent 70-digit root, conditions and iteration at selected cases.
+
+### `comparison_rows(main, xc)`
+
+
+
+### `evaluate()`
+
+
+
+### `run(output)`
+
+
+
 ## [fern_two_pauli.py](scripts/fern_two_pauli.py)
 
 Fern--Whaley Fig. 4 and Table VII two-Pauli thresholds, without sampling.
