@@ -1,0 +1,53 @@
+{
+  "experiment": {
+    "id": "qec-fern-bounds",
+    "direction": "qec",
+    "environment": ".venv",
+    "script": "scripts/fern_bounds.py",
+    "scope": "从四份已有仿真中按信道选取阈值，计算同一阈值下的物理熵，比较表 VII、VIII 各前三行。"
+  },
+  "date": "2026-12-17",
+  "status": "passed",
+  "status_scope": "execution",
+  "exit_code": 0,
+  "paper_id": "arxiv:0708.1597",
+  "paper_reproduced": false,
+  "scope": "从四份已有仿真中按信道选取阈值，计算同一阈值下的物理熵，比较表 VII、VIII 各前三行。",
+  "result": "表 VII 阈值通过 7/9 格，表 VIII 物理熵通过 8/9 格。三个级联阈值都达标，独立翻转 5 in 77 的熵低了 6.11×10⁻⁹ 比特。",
+  "limitations": "两表各限前三行。重新计算物理熵，沿用原有搜索范围。",
+  "python": "Python 3.11.15",
+  "dependencies": "Python standard library",
+  "command": [
+    "python3",
+    "-B",
+    "scripts/fern_bounds.py",
+    "--output",
+    "replay/fern-bounds/metrics.json"
+  ],
+  "test_command": [
+    "python3",
+    "-B",
+    "-m",
+    "unittest",
+    "discover",
+    "-s",
+    "tests",
+    "-p",
+    "test_fern_bounds.py"
+  ],
+  "source_pdf_sha256": "931f38c6798ddbb80e069b4bb427a050d74e464dee62a3318f36a9031f438a26",
+  "sha256": {
+    "scripts/fern_bounds.py": "67730c343decde0e768cf1b0673d20113e0344f8f409d3a4e0e6133203270ddc",
+    "tests/test_fern_bounds.py": "3aec5dd15a27399a2f99e9875162e818444920bb245c21f043173c077b8e2c74",
+    "results/fern-bounds-20261217/metrics.json": "44720b76886edf9a5af40878675c34c3b9615007c1d0efae591101e54e0e1a29",
+    "results/fern-bounds-20261217/comparison.csv": "8a688ab30dace2476c9ad790455074c5e52d5a97822ae139e50d774f38284891",
+    "results/fern-bounds-20261217/protocol.md": "26beab9c2c290c3b5536db90d0b28bbbd32b4ed52b7e8d28d4c2128fc084c3eb",
+    "scripts/fern_whaley.py": "2699a842a4e6cc4c15e2f303c89471091bb265a9f96723e2f581baabc3eb3cec",
+    "scripts/cat_capacity.py": "f665914bb3917154cf1b4eea489ec523841da300f108898fd67bd086f43da01a",
+    "results/fern-whaley-20261217/comparison.csv": "30856c15160edddf3d342affac61895ed56a772251a07c258f0aa583f44f0ce0",
+    "results/fern-depolarizing-20261217/comparison.csv": "aec110b154e66d383bb494d24b28798cdad8534695c98947373d713372eb9674",
+    "results/fern-independent-20261217/comparison.csv": "3c2a2adccce8c5beeee729ea9f838faf54cc004ebba6ff55b8fd792fc3370eef",
+    "results/fern-two-pauli-20261217/comparison.csv": "3c3568cb35f03110b85d8a331d1e013f69459d36038563716b2c146724bc1acc"
+  },
+  "reproduction_guide": "FERN_BOUNDS_COMPARISON.md"
+}
