@@ -4908,6 +4908,50 @@ Replay only the detector sampler, not decoding. Hash complete ordered bit matric
 
 
 
+## [graphqec_bp.py](scripts/graphqec_bp.py)
+
+Reconstruct the two classical color-code columns in Hu et al., Table 1.
+
+### `read_rows(path)`
+
+
+
+### `one(rows)`
+
+
+
+### `reference(d, method)`
+
+
+
+### `compare(d, method, shots, errors)`
+
+
+
+### `validate_geometry(d, row)`
+
+
+
+### `combine(d, streams)`
+
+
+
+### `bp(d, folder)`
+
+
+
+### `archived(d, method)`
+
+
+
+### `analyze(folder=HERE)`
+
+
+
+### `save(result, output)`
+
+
+
 ## [graphqec_bposd_budget.py](scripts/graphqec_bposd_budget.py)
 
 Re-evaluate archived BB72 BP+OSD points using their published shot counts and rank seeds.
@@ -7404,6 +7448,22 @@ Replay fixed ED8a detector batches and decode each shot twice.
 
 
 ### `main()`
+
+
+
+## [sample_graphqec_bp.py](scripts/sample_graphqec_bp.py)
+
+Replay the last three Table 1 color-code BP-OSD cells, one fixed stream per rank.
+
+### `corrected(d)`
+
+
+
+### `corrected.build(basis)`
+
+
+
+### `run(d, rank)`
 
 
 

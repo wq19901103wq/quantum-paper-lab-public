@@ -6095,6 +6095,16 @@
       "topic_ids": [
         "rearrangement"
       ]
+    },
+    {
+      "id": "graphqec-bp-comparison",
+      "path": "directions/qec/GRAPHQEC_BP_COMPARISON.md",
+      "title": "GraphQEC 表 1 的两列颜色码基线",
+      "category": "implementation",
+      "summary": "补齐三个大码距的 BP-OSD 解码，按首发预算比较两种经典解码器。",
+      "topic_ids": [
+        "neural-decoding"
+      ]
     }
   ],
   "search_goal_groups": [
@@ -9614,7 +9624,8 @@
         "alpha-simplex-comparison",
         "yan-cnn-comparison",
         "graphqec-versions-comparison",
-        "graphqec-d5-comparison"
+        "graphqec-d5-comparison",
+        "graphqec-bp-comparison"
       ],
       "relations": [
         {
@@ -9831,6 +9842,11 @@
           "catalog": "runs",
           "id": "qec-graphqec-d5",
           "reason": "固定完整空闲噪声和首发权重，复现码距 5 的三种解码结果，检查图 S1 的匹配基线与式 S15。"
+        },
+        {
+          "catalog": "runs",
+          "id": "qec-graphqec-bp",
+          "reason": "补齐三个大码距的 BP-OSD 解码，按首发预算比较两种经典解码器。"
         }
       ]
     },

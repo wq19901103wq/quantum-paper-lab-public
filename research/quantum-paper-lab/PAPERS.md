@@ -1,6 +1,6 @@
 # 逐篇实现清单
 
-共 64 篇，479 项运行记录（含本地模拟与分析）；完整复现 4 篇。
+共 64 篇，480 项运行记录（含本地模拟与分析）；完整复现 4 篇。
 
 查跨方向的论文、方法和原文，可打开 [AI × 量子计算逐篇书目](docs/AI_QUANTUM_PAPERS.md)。本表按实现登记统计。
 
@@ -13,7 +13,7 @@
 | [原子重排](directions/rearrangement/PAPERS.md) | 10 | 76 项运行记录；完整复现 0 篇 |
 | [成像、光镊生成与读出](directions/imaging-readout/PAPERS.md) | 7 | 44 项运行记录；完整复现 0 篇 |
 | [实验控制与自动优化](directions/control/PAPERS.md) | 28 | 190 项运行记录；完整复现 1 篇 |
-| [纠错与神经解码](directions/qec/PAPERS.md) | 17 | 156 项运行记录；完整复现 3 篇 |
+| [纠错与神经解码](directions/qec/PAPERS.md) | 17 | 157 项运行记录；完整复现 3 篇 |
 | [编译与调度](directions/compilation/PAPERS.md) | 2 | 13 项运行记录；完整复现 0 篇 |
 
 状态分布：
@@ -506,3 +506,4 @@
 - [BDSW 图 18 的逻辑列与相干恢复](directions/qec/results/bdsw-logical-20261216/metrics.json)：16 个非零分支保留相同的逻辑 X，纠缠保真度为 0。补一次固定 X 后，信道与相干检查误差小于 10⁻¹²。 限制：补充纠正不能消除固定标签下的 0.25 振幅差，原矩阵的两处偏差仍在。
 - [Deutsch 图 2 与十轮提纯效率的全域界](directions/qec/results/dejmps-bell-20261216/metrics.json)：图 2 的 11 点仍通过。联立两轮后，十轮留存之比不超过 178.523362，网格及边界细化最高约 10.489。 限制：任意调整 Bell 对角误差分配仍不能解释约千倍，正文的停止规则未确认。
 - [CNN 原子分配表 1 的四项准确率](directions/rearrangement/results/cnn-consistency-20261216/metrics.json)：只统计原子时两组无法同时满足四项。全网格计分三组均有解，但即使空格全对，旧模型的准确率仍至少低 20.40 个百分点。 限制：原训练通道和选模条件未知，完整计分公式仍待确认。
+- [GraphQEC 表 1 的两列颜色码基线](directions/qec/results/graphqec-bp-20261216/metrics.json)：两列经典基线共通过 10/10 项。新增的三个 BP-OSD 错误率依次为 0.019011、0.017303、0.016022。 限制：该比较只覆盖表 1 颜色码的基线，图 S1 的一个超差点仍保留。
