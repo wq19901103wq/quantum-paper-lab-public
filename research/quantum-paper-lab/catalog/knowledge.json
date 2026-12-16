@@ -6559,6 +6559,17 @@
         "noise-qec",
         "reproduction-methods"
       ]
+    },
+    {
+      "id": "fern-hashing-comparison",
+      "path": "directions/qec/FERN_HASHING_COMPARISON.md",
+      "title": "Fern 与 Whaley，图 3 两个版本的散列边界",
+      "category": "implementation",
+      "summary": "按独立位与相位噪声的零散列率方程对照原图顶点，再用两版刻度检验绘图假设。",
+      "topic_ids": [
+        "noise-qec",
+        "reproduction-methods"
+      ]
     }
   ],
   "search_goal_groups": [
@@ -10488,7 +10499,8 @@
         "fern-recovery-comparison",
         "fern-optimal-comparison",
         "fern-geometry-comparison",
-        "fern-smoothing-comparison"
+        "fern-smoothing-comparison",
+        "fern-hashing-comparison"
       ],
       "relations": [
         {
@@ -11160,6 +11172,11 @@
           "catalog": "runs",
           "id": "qec-fern-smoothing",
           "reason": "用两种噪声下各 100 个整数码阈值预测两版图的 Bézier 曲线。"
+        },
+        {
+          "catalog": "runs",
+          "id": "qec-fern-hashing",
+          "reason": "按独立位与相位噪声的零散列率方程对照原图顶点，再用两版刻度检验绘图假设。"
         }
       ]
     },
@@ -12846,7 +12863,8 @@
         "fern-recovery-comparison",
         "fern-optimal-comparison",
         "fern-geometry-comparison",
-        "fern-smoothing-comparison"
+        "fern-smoothing-comparison",
+        "fern-hashing-comparison"
       ],
       "relations": [
         {
@@ -14158,6 +14176,11 @@
           "catalog": "runs",
           "id": "qec-fern-smoothing",
           "reason": "用两种噪声下各 100 个整数码阈值预测两版图的 Bézier 曲线。"
+        },
+        {
+          "catalog": "runs",
+          "id": "qec-fern-hashing",
+          "reason": "按独立位与相位噪声的零散列率方程对照原图顶点，再用两版刻度检验绘图假设。"
         }
       ]
     },
@@ -31718,7 +31741,7 @@
         "K. Birgitta Whaley"
       ],
       "url": "https://arxiv.org/abs/0708.1597",
-      "read_scope": "选读第 5 页表 III、第 7 页命题 3。、第 5 页图 2、第 6 页表 V 前五行、第 6 页表 VI 及独立噪声段、第 7 页表 VII 双 Pauli 列及第 8 页图 4、第 7 页表 VII 与表 VIII 的前三行、第 4 页表 II 第 0 至 7 级、第 5 页表 IV 及其正文引数、第 8 页图 3 的交点及邻近端点、v2、v3 第 5、8 页图 2 与图 4 的曲线及图框",
+      "read_scope": "选读第 5 页表 III、第 7 页命题 3。、第 5 页图 2、第 6 页表 V 前五行、第 6 页表 VI 及独立噪声段、第 7 页表 VII 双 Pauli 列及第 8 页图 4、第 7 页表 VII 与表 VIII 的前三行、第 4 页表 II 第 0 至 7 级、第 5 页表 IV 及其正文引数、第 8 页图 3 的交点及邻近端点、v2、v3 第 5、8 页图 2 与图 4 的曲线及图框、v2、v3 第 8 页图 3 的散列边界",
       "paper_id": "arxiv:0708.1597",
       "document_ids": [
         "fern-whaley-comparison",
@@ -31729,7 +31752,8 @@
         "fern-levels-comparison",
         "fern-optimal-comparison",
         "fern-geometry-comparison",
-        "fern-smoothing-comparison"
+        "fern-smoothing-comparison",
+        "fern-hashing-comparison"
       ],
       "version": "arXiv:0708.1597v3，2008-10-08",
       "reading_level": "selected-sections",

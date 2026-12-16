@@ -2,6 +2,8 @@
 
 **同一组阈值在概览图中都落在线宽内，在放大图中只有位翻转接相位翻转这一条仍相容。** 本次沿用[表 VI 的三个未舍入计算值](results/fern-independent-20261217/comparison.csv)，比较原图两个面板的十条线段，另外重算右图交点附近的十个端点。两面板并非独立的十次试验。
 
+后续[散列线逐点对照](FERN_HASHING_COMPARISON.md)检查了两个版本。放大图四个内部折点都超差。平滑可以解释红线偏移，但未能用同一网格复原全部辅助坐标。
+
 独立位与相位噪声在 qX=qZ 时对称。图注指定的单层七位码可用 1 in 7 交换两轴得到，指定级联码是 5 in 77。三个根来自[先前的独立噪声仿真](FERN_INDEPENDENT_COMPARISON.md)。原图注明单层最多 1,500 位，级联内码长小于 9，外码长不超过 219。**本次没有完成对称线上按图注范围重新选优的计算。** 表 VI 的历史扫描上限为 256，其中 7 in 221 超出图注范围。端点处的搜索只用于解释作图差异。这项结果不覆盖完整曲线。
 
 [读图约定](results/fern-geometry-20261217/protocol.md) · [逐条差值](results/fern-geometry-20261217/comparison.csv) · [原始线段及端点](results/fern-geometry-20261217/metrics.json) · [运行记录](results/fern-geometry-20261217/run.json)
