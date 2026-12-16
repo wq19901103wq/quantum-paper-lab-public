@@ -1,0 +1,237 @@
+{
+  "status": "passed",
+  "exit_code": 0,
+  "paper_reproduced": false,
+  "date": "2026-12-17",
+  "run_id": "zen-surface17-lookup-20261217",
+  "figure": "Zen et al., Quantum Circuit Discovery for Fault-Tolerant Logical State Preparation with Reinforcement Learning (PRX / arXiv:2402.17761), Fig. 9b, Surface-17 logical |0> preparation",
+  "protocol": "results/zen-surface17-lookup-20261217/protocol.md",
+  "environment": {
+    "private_snapshot": true,
+    "python_requested": "research/quantum-paper-lab/directions/qec/.venv/bin/python",
+    "python_requested_available": false,
+    "python_used": "python3",
+    "python_version": "3.13.12",
+    "python_flags": [
+      "-B"
+    ],
+    "stdlib_only": true,
+    "OMP_NUM_THREADS": "1",
+    "OPENBLAS_NUM_THREADS": "1",
+    "max_threads": 2,
+    "network": "unavailable in offline snapshot (GitHub retrieval failed at DNS/SSL sandbox boundary)",
+    "git_commit_performed": false
+  },
+  "author_repository_audit": {
+    "repository": "https://github.com/remmyzen/rlftqc",
+    "commit": "849341f5d7cf9051a721f5beb3bb4a6618e43e2a",
+    "requested_checkout_path": "tmp/recover-1214/v61/rlftqc",
+    "requested_checkout_exists": false,
+    "clone_attempt_note": "The requested local checkout was absent; network retrieval was unavailable in the offline snapshot, so no repository files were fabricated.",
+    "search_terms": [
+      "surface-17",
+      "surface17",
+      "2d-grid",
+      "syndrome",
+      "decode",
+      "decoder",
+      "lookup",
+      "lut",
+      "recover",
+      "recovery",
+      "recovery_map",
+      "table",
+      "plot"
+    ],
+    "cached_fixed_commit_archive": {
+      "metadata": "references/zen-grid.json",
+      "files_checked": 8,
+      "all_recorded_git_blob_sha1_match": true,
+      "files": [
+        "9_0.stim",
+        "9_1.stim",
+        "9_2.stim",
+        "9_4.stim",
+        "9_5.stim",
+        "9_7.stim",
+        "9_8.stim",
+        "qubit_place.txt"
+      ],
+      "search_hits": [],
+      "decoder_or_recovery_map_present": false
+    },
+    "published_fig9_decoder_table_found": false,
+    "conclusion": "No author lookup/recovery table or generator for Fig. 9 was found in the inspected fixed-commit material; the primary rule remains minimum-weight X recovery with local lexicographic tie-break, and symmetric tie-break diagnostics are reported separately."
+  },
+  "inputs": {
+    "references/zen-fig9.json": {
+      "sha256": "5ef5db814cdfa6e0353d73afe1614f402215a995cff0ee889cfab07636387d11"
+    },
+    "references/zen-table1.json": {
+      "sha256": "07361cf6ccf159132617f935af13ab938db1875a7c5b11bd0788723132586407"
+    },
+    "references/zen-grid.json": {
+      "sha256": "c288f51a91a4455ec17578a8c8db1196e32a317919c0d204ffcb07dcd56a1538"
+    },
+    "results/zen-surface17-20261211/metrics.json": {
+      "sha256": "111e87cc484e6cf7789719a8862501ffbc5716303feb53800f9da0e1e5e4abec"
+    },
+    "scripts/zen_fault_orders.py": {
+      "sha256": "51a9f57de763d5344a166ae2faa88ce63006758e3c04c615ff31e7c530d541fe"
+    },
+    "scripts/zen_surface17.py": {
+      "sha256": "345baa81bceca9e6c4d3bc5fc326a67dd55719e9b114b37e0c931ab0d51f4dc1"
+    }
+  },
+  "commands": {
+    "run": "cd research/quantum-paper-lab/directions/qec && OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 python3 -B scripts/zen_surface17_lookup.py --output results/zen-surface17-lookup-20261217/metrics.json",
+    "tests": "cd research/quantum-paper-lab/directions/qec && OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 python3 -B -m unittest discover -s tests -p 'test_zen_surface17_lookup.py' -v",
+    "comparison_regeneration_check": "cd research/quantum-paper-lab/directions/qec && OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 python3 -B scripts/zen_surface17_lookup.py --output \"$TMPDIR/metrics.json\" && cmp \"$TMPDIR/metrics.json\" results/zen-surface17-lookup-20261217/metrics.json && cmp \"$TMPDIR/comparison.csv\" results/zen-surface17-lookup-20261217/comparison.csv"
+  },
+  "timing": {
+    "script_wall_seconds": 0.126,
+    "tests_wall_seconds": 0.049
+  },
+  "outputs": {
+    "scripts/zen_surface17_lookup.py": {
+      "sha256": "06c32646ce72079885a513763eceaa1f34e20d853c6d139173b3ff5683ce26f1",
+      "bytes": 23545
+    },
+    "tests/test_zen_surface17_lookup.py": {
+      "sha256": "cd5115a4cf24cdae244141667f9825da81a8330c833f1bdf9a28a7a19094f3b0",
+      "bytes": 6140
+    },
+    "results/zen-surface17-lookup-20261217/protocol.md": {
+      "sha256": "8822c7efa1c32871bef0a270c9557c1a4941c77654f9b8e0e61d925c28d6abd0",
+      "bytes": 5649
+    },
+    "results/zen-surface17-lookup-20261217/metrics.json": {
+      "sha256": "b8d165888369c56196dbffaa20a45ef3fa94d4d44d8454ee53ead88181238931",
+      "bytes": 28743
+    },
+    "results/zen-surface17-lookup-20261217/comparison.csv": {
+      "sha256": "f2dc387eed4a6e3ca246e88fcebbe91c34f428123577ea25c4a5a826f6a4cfed",
+      "bytes": 12652,
+      "rows": 40
+    },
+    "ZEN_SURFACE17_COMPARISON.md": {
+      "sha256": "f2fa747fc31cabd7b6ffa1d2119ab184bb54d300a6f324524c9a3dd99840db89",
+      "bytes": 14125
+    },
+    "results/zen-surface17-lookup-20261217/run.json": {
+      "note": "self; hash not recorded"
+    }
+  },
+  "checks": {
+    "metrics_json_parses": true,
+    "comparison_csv_header_and_40_rows": true,
+    "regenerated_metrics_byte_identical": true,
+    "regenerated_csv_byte_identical": true,
+    "unittest": {
+      "tests_run": 6,
+      "result": "OK",
+      "all_passed": true
+    },
+    "primary_vs_archived_exact_max_rel_diff": {
+      "flag": 4.962637678116982e-15,
+      "msmt": 2.220446049250314e-15
+    },
+    "flag_within_count": 13,
+    "msmt_within_count": 20,
+    "flag_out_of_tolerance_indices": [
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      16
+    ],
+    "stabilizer_to_flag_ratio": 4.302300114177722,
+    "primary_passed": false
+  },
+  "diagnostics_summary": {
+    "all_min_weight_parities_unique": true,
+    "primary_lut": [
+      0,
+      1,
+      1,
+      1,
+      1,
+      0,
+      1,
+      0,
+      1,
+      0,
+      0,
+      0,
+      1,
+      0,
+      0,
+      0
+    ],
+    "tie_break_variants_identical_to_primary": true,
+    "variants_checked": [
+      "reverse_lexicographic",
+      "column_major_3x3",
+      "random_tiebreak_expected"
+    ],
+    "tie_break_variants_cannot_explain_seven_flag_points": true,
+    "unrestricted_z_lut_floor_flag_paper_below_floor_count": 19,
+    "unrestricted_z_lut_floor_flag_paper_below_floor_indices": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16,
+      17,
+      18,
+      19
+    ],
+    "unrestricted_z_lut_floor_msmt_paper_below_floor_count": 6
+  },
+  "not_modified": [
+    "catalog/*.json",
+    "PAPERS.md",
+    "docs/REPRODUCTION_DIAGNOSIS.md",
+    "README.md"
+  ],
+  "conclusion": "Author repository inspection did not locate a Fig. 9 decoder table. Exact recomputation confirms the archived primary result: flag 13/20 points within tolerance, msmt 20/20, low-noise ratio 4.3023 below 4.5, primary panel judgment unchanged (not passed). All minimum-weight pattern groups have unique logical parity, so reverse lexicographic, column-major and uniform random tie-break variants produce identical LUTs and identical rates; they cannot explain the seven flag over-tolerance points. The per-p unrestricted 4-Z lookup floor lies above the paper center at all seven flag over-tolerance points.",
+  "experiment": {
+    "id": "qec-zen-surface17-lookup",
+    "direction": "qec",
+    "script": "scripts/zen_surface17_lookup.py",
+    "environment": ".venv"
+  },
+  "result": "复核存档一致（flag 13/20、msmt 20/20、低噪声倍率 4.3023）；16 个综合征最低重量 X 代表奇偶唯一，任意 tie-break 及任意 4 位 Z 查表下界均无法解释 7 个超差点。",
+  "limitations": "纯标准库精确传播诊断；作者固定提交未公开图 9 逐项解码表，原未通过判定不变。",
+  "command": [
+    "python3",
+    "-B",
+    "directions/qec/scripts/zen_surface17_lookup.py",
+    "--output",
+    "directions/qec/results/zen-surface17-lookup-20261217/metrics.json"
+  ],
+  "test_command": [
+    "python3",
+    "-B",
+    "-m",
+    "unittest",
+    "discover",
+    "-s",
+    "directions/qec/tests",
+    "-p",
+    "test_zen_surface17_lookup.py"
+  ]
+}

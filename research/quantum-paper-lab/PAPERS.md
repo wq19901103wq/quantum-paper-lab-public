@@ -1,6 +1,6 @@
 # 逐篇实现清单
 
-共 64 篇，511 项运行记录（含本地模拟与分析）；完整复现 4 篇。
+共 64 篇，513 项运行记录（含本地模拟与分析）；完整复现 4 篇。
 
 查跨方向的论文、方法和原文，可打开 [AI × 量子计算逐篇书目](docs/AI_QUANTUM_PAPERS.md)。本表按实现登记统计。
 
@@ -13,7 +13,7 @@
 | [原子重排](directions/rearrangement/PAPERS.md) | 10 | 79 项运行记录；完整复现 0 篇 |
 | [成像、光镊生成与读出](directions/imaging-readout/PAPERS.md) | 7 | 48 项运行记录；完整复现 0 篇 |
 | [实验控制与自动优化](directions/control/PAPERS.md) | 28 | 202 项运行记录；完整复现 1 篇 |
-| [纠错与神经解码](directions/qec/PAPERS.md) | 17 | 169 项运行记录；完整复现 3 篇 |
+| [纠错与神经解码](directions/qec/PAPERS.md) | 17 | 171 项运行记录；完整复现 3 篇 |
 | [编译与调度](directions/compilation/PAPERS.md) | 2 | 13 项运行记录；完整复现 0 篇 |
 
 状态分布：
@@ -171,6 +171,7 @@
 - [SNAP MoE→MLP 知识蒸馏](directions/control/results/qudit-snap-distill-20261102/metrics.json)：10,000线性角度教师标签；848与6,368参数学生同预算对照，KD平均平方误差0.01774/0.00397，同宽基线0.02343/0.00697。 限制：两臂均无物理微调；无同宽已微调对照、100架构搜索与Table 1层宽；教师为本地MoE。
 - [SNAP 10,000 标签与三种网络](directions/control/results/qudit-snap-learning-10000-20261102/metrics.json)：10,000标签、50点平滑、三网络50 epochs与10轮物理微调；微调后MoE平均平方误差0.00311最低，MLP最大0.0704最低。 限制：每架构一条轨迹，无100架构搜索或量化；蒸馏另列；原文投影保真度公式与选中层宽未取得，不能与Table 1直接排名。
 - [SNAP标签到MLP训练小规模运行](directions/control/results/qudit-snap-learning-profile-20261102/metrics.json)：24个原模型数值标签，19/2/3划分；50epochs和一批物理微调，测试网络误差仍高。 限制：仅MLP848；未达原10000标签、架构搜索及微调预算；单位、网络宽度、划分等本地约定单列。
+- [SNAP qudit 1–8 bit QKeras 量化对照](directions/control/results/qudit-snap-quantize-20261216/metrics.json)：用 QKeras 0.9.0 对 1,796 参数微调 MLP 做 1–8 bit PTQ 与 50 轮 QAT。1–3 位平均不保真度 >0.01 与原文一致；QAT 在 5 位最低至 0.04059（留出集 0.03939），4–8 位均未进入原文 <0.01 区间，而全精度留出集为 0.003230。 限制：本地标签、样条结点与归一化未与作者对齐；全精度隐藏激活峰值约 7.5–8.5，固定 [-1,1) 激活量化造成饱和，未复现原文图 15–17 的 <0.01 数值水平。
 - [SNAP 缩减版 MLP 架构搜索](directions/control/results/qudit-snap-search-20261102/metrics.json)：12个生成配置、50 epochs监督；3,304参数（64/8/64）平均平方误差0.00572最低，但最大0.231；单层网络明显更差。 限制：仅12配置，搜索阶段无微调；测试物理误差Pareto仅作事后探索，后续微调与新角度评估另列。非原文100配置/11 Pareto，不能与Table 1直接排名。
 - [SNAP 三配置微调：历史测试选模](directions/control/results/qudit-snap-search-finetune-20261102/metrics.json)：按旧测试物理误差选出三配置，各50 epochs监督和10轮物理微调；旧测试平均平方误差0.003088/0.002997/0.003337。 限制：架构选择与报分共用旧1000测试角度，不是独立泛化评估。历史文件保留；物理微调直接最小化门误差，原文件称其使用平滑标签的说明有误。
 - [SNAP 100 配置架构搜索与开发集 Pareto 前沿](directions/control/results/qudit-snap-search100-20261216/summary.json)：补齐 100 个随机 MLP 配置的监督训练（820.0 秒），按参数量与开发集 MSE 得到 20 点 Pareto 前沿（304–12,656 参数），等距选出 11 点进入 10 轮物理微调。 限制：架构随机分布与平滑标签为本地设定；监督 MSE 尺度不能与原文直接比较。
@@ -185,6 +186,7 @@
 - [图 16 复合脉冲的三项指标](directions/control/results/robust-joint-20261215/metrics.json)：原图上下两部分在 133 个频点均相容，按训练损失选择的波形同时符合三项指标的有 26 点。 限制：仍缺作者的最终脉冲参数、完整搜索预算和三能级续训。
 - [鲁棒门图 16 下半图的转移概率](directions/control/results/robust-lower-20261215/metrics.json)：三、四、五段脉冲在原图笔画内的点数分别为 2/41、13/42、27/50。原图上半图推得的区间与下半图 133 个读数都相交。 限制：作者的最终脉冲与完整搜索参数未公开。未覆盖 DRAG、三能级续训。
 - [鲁棒门两能级原损失训练](directions/control/results/robust-qubit-20261102/metrics.json)：原两能级模型、10000次Adam与矩形基线。 限制：正文重建；积分器、学习率和种子本地确定，未三能级/DRAG。
+- [鲁棒量子门三能级 qutrit 续训与 20 ns DRAG 对照](directions/control/results/robust-qutrit-20261216/metrics.json)：按原文 α_s=-222.34 MHz、λ=1.37 建立三能级模型，从两能级权重续训 5,000 次 Adam 后，max(p1)>0.99 区间为 [-23.8, 21.6] MHz（原文 [-16.5, 22] MHz，右端差 -0.4 MHz、左端超宽 7.3 MHz）；60 ns 矩形为 [-2.8, 2.9] MHz；20 ns Gaussian DRAG（η=+2）为 [-14.2, 10.0] MHz（原文 [-13.5, 5] MHz）。 限制：闭系统三能级模型未含 T1/T2 退相干与 AWG 失真；原文实验 DRAG 波形和系数未公开，Hann 脉冲未呈现左偏。
 - [鲁棒量子门图 16 的 Ramsey 频带](directions/control/results/robust-ramsey-20261215/metrics.json)：原图为 [−18.250, 26.500] MHz，本地为 [−13.292, 18.663] MHz。两端分别向内缩了 4.959 和 7.837 MHz，均超过灰线半宽 0.193 MHz。 限制：三能级和 DRAG 比较仍缺。上半图分量反推的 404 个概率只作补充。
 - [鲁棒量子门图 16 的脉冲响应](directions/control/results/robust-response-20261215/metrics.json)：−50 至 50 MHz 内，复合脉冲 159/606 点、神经脉冲 50/202 点在原图半线宽内。零失谐时有 7/8 条曲线吻合。 限制：三种复合脉冲的搜索边界与作者配置未对齐，图 16 下半图仍待对照。
 - [Kuzmanović 等附录 A 的失谐鲁棒门族](directions/control/results/robust-waveforms-20261215/metrics.json)：图 5 训练区的四个平方系数全部吻合，共 748/748 点。平均不保真度为 1.335×10⁻⁵，正文约为 10⁻⁵。 限制：图 6 训练区的不保真度仅 59/179 个可读点吻合，另缺 8 点。只复现给定脉冲的演化，未还原训练。
@@ -295,6 +297,7 @@
 - [AlphaQubit公开Pauli+短预算训练](directions/qec/results/alphaqubit-diagnostic-20261102/metrics.json)：原d3、25轮数据前缀，完整尺寸循环Transformer训练1024步；测试507/2048错。 限制：无原SI1000预训练和完整Pauli+微调；全零预测仅本地参照，原MWPM-Corr基线尚缺。
 - [作者神经解码器 d3/10万 MLP 三种子](directions/qec/results/author-neural-d3-100k-20261102/metrics.json)：d3、10万训练样本、MLP三种子各100轮；seeds 17/29/43最终LER为1.784/1.794/1.778%，同批MWPM 1.590%，三种子均较差。 限制：仅MLP一个网格点；其余四模型、更大码距/数据量、QAT与Sycamore未做；MWPM为本地同数据参照。
 - [作者神经解码器 d3/50万 MLP 三种子](directions/qec/results/author-neural-d3-500k-20261102/metrics.json)：三种子各100轮；seeds 17/29/43最终LER为1.522/1.504/1.522%，平均1.516%，同批MWPM 1.590%；三个配对比较的Holm调整p均>0.05，尚不能确认稳定优势。 限制：仅d3、MLP、ratio=.5一个原网格点；三种子共用50,000条final数据。相比10万点同时增加数据与计算量，不能单独归因于数据规模。完整网格、QAT/PTQ/剪枝与Sycamore仍缺。
+- [Yan 神经解码 d5/10万 MLP 三种子训练](directions/qec/results/author-neural-d5-100k-20261216/metrics.json)：补齐 d5 MLP（ratio=.5、10万样本）三种子 100 轮训练，最终集 LER 平均 9.790%（9.680%–9.952%），比同批 MWPM 1.468% 高 8.322 个百分点；原文图 3a d=5 在 10⁵ 样本处 MLP 约 7.1%，差值约 +2.7 个百分点。 限制：CPU 2 线程、Torch 2.5.1 与作者 GPU/Torch 2.9.1 环境不同；仅覆盖五模型×四码距×四数据规模网格中的一个点。
 - [Bennett 等的纠缠纯化净产率](directions/qec/results/bbpssw-20261214/metrics.json)：101 个采样点上的公式均达标。图 1 有 113/114 个顶点在半线宽内。 限制：改进递推最左端超差。对数折线裁切可解释差异，未确认作者的采样与绘图程序。
 - [Bennett 等图 1 的自适应采样](directions/qec/results/bbpssw-adaptive-20261215/metrics.json)：半线宽内 113/114，严格舍入 83/114。 限制：D₀ 底边仍超差，未取得作者绘图程序。
 - [Bennett 等的纠缠纯化](directions/qec/results/bbpssw-domain-20261215/metrics.json)：图 1 的 114 个顶点全部在半线宽内，101 个公式采样点最大误差 1.14×10⁻¹⁵。阈值 0.810710375，勘误下界 5/9。 限制：沿用从 E 横坐标推断的步长，原绘图程序未知。连续解直接比较 113/114，折线严格舍入 78/114，另查中点 106/110。
@@ -437,6 +440,7 @@
 - [Yan 表 2 的三维卷积解码器](directions/qec/results/yan-cnn-20261216/metrics.json)：按公开网络的层宽，四行乘加次数与周期均有可行分配。计入容量后只有码距 3 仍可能吻合。 限制：首个全连接层加倍能解释表 9，但与公开代码不同。还缺剪枝掩码和原训练结果。
 - [Yan 等表 19 匹配解码错误率与表 9 网络参数量](directions/qec/results/yan-tables-20261211/metrics.json)：表 19 的 10 组 MWPM 仿真共 3480 万次，五档噪声下降时逻辑错误率均下降，最大绝对差 0.05533 个百分点。表 9 的 TCN 和 Transformer 共 8 项与原表相等，3D-CNN 的 4 项差额均可由第一全连接层宽度加倍解释。 限制：表 19 的高两档噪声按 D.1 通用预算每次测试 5 万条，差值参照原表两位小数。TCN 零样本及微调后的错误率尚未复现，CNN 在原训练中的实际宽度也未确认。
 - [Yan 附录 D.4 的增量推理](directions/qec/results/yan-incremental-20261215/metrics.json)：资源总量一致。267 周期在 350 MHz 下耗时 0.762857 μs，比表 16 低 0.007143 μs。 限制：没有共同频率能解释全部时间。尚缺作者 HLS 实现。
+- [Yan d3 MLP 权重量化与剪枝后处理诊断](directions/qec/results/yan-mlp-ptq-20261217/metrics.json)：出版版图 4 无 MLP 行；本地 d3/10 万 MLP 三种子上 W8/W4 权重量化 LER 均值为 1.7860%/1.8053%（FP32 为 1.7853%），80% 剪枝升至 8.2180%。 限制：本地权重量化与剪枝诊断，非原论文 W4A4 QAT 训练；80% 剪枝比例沿用表 2 TCN 默认值。
 - [Yan 等表 2 的时间卷积解码器](directions/qec/results/yan-resources-20261215/metrics.json)：表 2 的四个 TCN 乘加数按实际输入形状均超差。改用表 6 的测量轮数，前三个吻合，码距 9 仍多 14,728,128 次。 限制：缺逐层掩码、计算位置和跳零规则。
 - [Yan 等表 20 的匹配解码](directions/qec/results/yan-si1000-20261215/metrics.json)：表 20 的匹配解码共模拟 3,450 万次，8 个均值都落在预定范围内。最大差出现在码距 7、p=0.004，论文为 2.17%，本次为 2.13533%，差 −0.03467 个百分点。 限制：空闲噪声按每轮开始前的数据错误处理，作者入口只给出统一噪声。表 20 的 TCN 迁移与微调尚未重训。
 - [Zen 等图 9b 的门噪声](directions/qec/results/zen-channels-20261215/metrics.json)：原模型的 flag 电路通过 13/20，稳定子测量通过 20/20，低噪声倍率 4.3023，原图约 5。 限制：没有一组同时满足点、斜率和倍率要求。
@@ -454,6 +458,7 @@
 - [Zen 等人图 6 的七比特 Steane 制备与验证](directions/qec/results/zen-steane-verification-20261211/metrics.json)：图 6c 接受率 40/40 点、图 6d 条件逻辑错误率 60/60 点达标。使用同样的 11 个 CX 和一个报警位，强化学习电路较 Goto 接受率略高且条件错误率略低。两种验证电路均为二阶，无验证为一阶。 限制：图面读数有重叠，作者未公开逐项解码表。使用七比特码的最小重量恢复。范围为已选电路的性能，图中的五比特码与独立电路搜索另计。
 - [Zen 图 21 的九比特逻辑零态](directions/qec/results/zen-surface-layouts-20261216/metrics.json)：全连接电路新增两亿次抽样，40 点全部吻合。网格按图 8e 通过 24/28，作者另两份电路各通过 28/28。按图 8e，门错误率超过约 28.49% 时网格条件错误率才高于全连接。 限制：另有 12 个网格标记难以辨认，四个超差点对一像素偏移敏感。原作图门序未确认。
 - [Zen 等人图 9b 的二维 Surface-17 容错制备](directions/qec/results/zen-surface17-20261211/metrics.json)：两法的误差均随门错误率的平方下降，flag 法在全部 20 点优于稳定子测量。稳定子法 20/20 点、flag 法 13/20 点达到原图精度。低噪声错误率比为 4.302，原文约 5，差 −0.698。 限制：图 9 实际使用的逐项解码表缺失。七个 flag 超差点均偏高，按接受数与最佳解码下界排查后原因仍未确定。本项评估已发表电路。
+- [Zen 图 9b Surface-17 查表规则核查与下界诊断](directions/qec/results/zen-surface17-lookup-20261217/metrics.json)：复核存档一致（flag 13/20、msmt 20/20、低噪声倍率 4.3023）；16 个综合征最低重量 X 代表奇偶唯一，任意 tie-break 及任意 4 位 Z 查表下界均无法解释 7 个超差点。 限制：纯标准库精确传播诊断；作者固定提交未公开图 9 逐项解码表，原未通过判定不变。
 - [Zen 等人表 I 的距离 3 逻辑态制备](directions/qec/results/zen-table1-20261211/metrics.json)：附录 M 的两种方法、十个目标态均重现表 I 的双比特门数和报警辅助比特数。按表 I 同页定义，16/20 项同时通过理想态和单故障检查。采用第 IV 节的 Shor 例外，20/20 项通过，4,557 个故障中有害的 864 个均触发报警。 限制：Shor 的四项依赖原文两处不同的逻辑轴定义。此项重放作者选定的电路；Steane 联合搜索的独立重训另见 qec-zen-steane-search。
 - [Zen 图 21 两个面板的拟合权重](directions/qec/results/zen-weights-20261216/metrics.json)：仅两条五比特电路各自存在可行正权。每种码的全连接与网格电路均无法共用一组权重匹配两个面板。 限制：可行权重不能确认原作的拟合步骤和电路。
 - [SciPy 最小费用匹配](directions/rearrangement/results/assignment-20261027/metrics.json)：7 个输入 × 2 种距离，保留原子不足输入；穷举小例核对最优费用。 限制：没有碰撞调度、连续波形或 CNN。
@@ -535,6 +540,3 @@
 - [Wang 等 Tetris 图 3 的初始装载](directions/rearrangement/results/tetris-supply-20261215/metrics.json)：论文全部仿真中有 0.18% 原子不足。图 3 归档为 3,821/280,000（1.3646%），高 1.1846 个百分点，独立装载模型预计 1.3667%。 限制：作者全部仿真的分母和重抽规则不明，不能据此认定论文统计有误。
 - [Tetris 时间对照](directions/rearrangement/results/tetris-timing-20261027/metrics.json)：复用已归档 985 份计划按原文 §III 常数换算：顺序串行与 Tetris 同价总时间，紧凑 L=32 加速比 5.72、交错 L=32 为 1.89；五点总时间标度 0.622/0.473，原文 Fig.6 为 0.88(6)/0.65(1)。 限制：软件换算非 FPGA 实测；起始开销为求和上限未建模流水线重叠；每移动批次一次 35 μs 转移是本地约定；不含原子损耗与硬件成功率。
 - [Tetris 连续搬运后处理](directions/rearrangement/results/tetris-transport-20261027/metrics.json)：复用已归档的 985 份计划逐批插值：选中原子彼此最小间距均为 1 格；多余原子保留时 770 份发生零间距、215 份满足本地间距；运动段时间按原文 30 μs/格只换算移动段。 限制：后处理不重新规划；清除全部多余原子仅为软件假设；零间距是几何相交，未模拟碰撞响应或损耗；时间不含斜坡、清除与流水线。
-- [SNAP qudit 1–8 bit QKeras 量化对照](directions/control/results/qudit-snap-quantize-20261216/metrics.json)：用 QKeras 0.9.0 对 1,796 参数微调 MLP 做 1–8 bit PTQ 与 50 轮 QAT。1–3 位平均不保真度 >0.01 与原文一致；QAT 在 5 位最低至 0.04059（留出集 0.03939），4–8 位均未进入原文 <0.01 区间，而全精度留出集为 0.003230。 限制：本地标签、样条结点与归一化未与作者对齐；全精度隐藏激活峰值约 7.5–8.5，固定 [-1,1) 激活量化造成饱和，未复现原文图 15–17 的 <0.01 数值水平。
-- [鲁棒量子门三能级 qutrit 续训与 20 ns DRAG 对照](directions/control/results/robust-qutrit-20261216/metrics.json)：按原文 α_s=-222.34 MHz、λ=1.37 建立三能级模型，从两能级权重续训 5,000 次 Adam 后，max(p1)>0.99 区间为 [-23.8, 21.6] MHz（原文 [-16.5, 22] MHz，右端差 -0.4 MHz、左端超宽 7.3 MHz）；60 ns 矩形为 [-2.8, 2.9] MHz；20 ns Gaussian DRAG（η=+2）为 [-14.2, 10.0] MHz（原文 [-13.5, 5] MHz）。 限制：闭系统三能级模型未含 T1/T2 退相干与 AWG 失真；原文实验 DRAG 波形和系数未公开，Hann 脉冲未呈现左偏。
-- [Yan 神经解码 d5/10万 MLP 三种子训练](directions/qec/results/author-neural-d5-100k-20261216/metrics.json)：补齐 d5 MLP（ratio=.5、10万样本）三种子 100 轮训练，最终集 LER 平均 9.790%（9.680%–9.952%），比同批 MWPM 1.468% 高 8.322 个百分点；原文图 3a d=5 在 10⁵ 样本处 MLP 约 7.1%，差值约 +2.7 个百分点。 限制：CPU 2 线程、Torch 2.5.1 与作者 GPU/Torch 2.9.1 环境不同；仅覆盖五模型×四码距×四数据规模网格中的一个点。

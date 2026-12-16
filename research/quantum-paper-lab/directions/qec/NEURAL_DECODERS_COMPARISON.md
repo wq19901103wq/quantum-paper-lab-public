@@ -187,6 +187,28 @@ directions/qec/.venv/bin/python directions/qec/scripts/run_author_neural.py \
 
 三种子最终集平均 LER 为 **9.790%**（9.680%–9.952%），比同批 MWPM 的 1.468% 高 **8.322 个百分点**。原文图 3a（出版版第 7 页）d=5 面板在 10⁵ 样本处的 MLP 读数约为 **7.1%**（虚线 MWPM 约 1.33%），本地比原图读数高约 **+2.7 个百分点**；两种条件下 MLP 在 10⁵ 样本时都明显差于 MWPM，趋势一致。每种子 CPU 训练耗时 1,850–2,291 秒（2 线程），峰值 RSS 447 MB。
 
+## MLP PTQ／幅值剪枝后处理诊断（2026-12-17）
+
+[协议](results/yan-mlp-ptq-20261217/protocol.md) · [指标](results/yan-mlp-ptq-20261217/metrics.json) · [对照 CSV](results/yan-mlp-ptq-20261217/comparison.csv) · [运行记录](results/yan-mlp-ptq-20261217/run.json) · [脚本](scripts/yan_mlp_ptq.py) · [测试](tests/test_yan_mlp_ptq.py)
+
+**原文图 4 不含 MLP，本项为本地已训 MLP 上的后处理诊断。** 已核对[出版版第 7–8 页图 4 与第 4.2 节](https://raw.githubusercontent.com/mlresearch/v306/main/assets/yan26g/yan26g.pdf#page=8)：PTQ W8A8、PTQ W4A4、QAT W4A4 和剪枝曲线只覆盖 **3D-CNN、TCN、Transformer** 三种架构，表 2 的剪枝比例也对应这三种网络，没有 MLP 的量化／剪枝行，因此不填原文差值。
+
+在主工作区用作者源码与 [.venv 单线程](scripts/yan_mlp_ptq.py)加载 d3／10 万样本的三种子 `best.pt`（不重训），在各自归档的 50,000 条 `final.npz` 上评估。三个种子的 FP32 前向与归档 `final-predictions.npz` 逐条一致（各错 892／897／889 条）：
+
+| 条件（d=3 MLP，50,000 shots/种子） | seed 17 错例（%） | seed 29 错例（%） | seed 43 错例（%） | 三种子均值（%） | 相对 FP32（百分点） |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| 同批 MWPM | 795（1.5900） | 795（1.5900） | 795（1.5900） | 1.5900 | — |
+| FP32 | 892（1.7840） | 897（1.7940） | 889（1.7780） | 1.7853 | 0 |
+| W8 权重量化 | 893（1.7860） | 896（1.7920） | 890（1.7800） | 1.7860 | +0.0007 |
+| W4 权重量化 | 917（1.8340） | 905（1.8100） | 886（1.7720） | 1.8053 | +0.0200 |
+| 80% 幅值剪枝（本地默认） | 4,691（9.3820） | 4,158（8.3160） | 3,478（6.9560） | 8.2180 | +6.4327 |
+| 80% 剪枝 + W8 | 4,706（9.4120） | 4,158（8.3160） | 3,480（6.9600） | 8.2293 | +6.4440 |
+| 80% 剪枝 + W4 | 4,784（9.5680） | 3,933（7.8660） | 3,877（7.7540） | 8.3960 | +6.6107 |
+
+W8／W4 仅做逐输出通道对称权重量化（偏置与 BN 保持 FP32），对 d3 MLP 的最终 LER 影响很小；而 80% 全局非结构化剪枝（保护输出层，比例沿用表 2 的 TCN 默认值）使 LER 升至 8.22%，明显差于 MWPM，说明该 MLP 对非结构化剪枝敏感。指标与逐条件计数见 [metrics.json](results/yan-mlp-ptq-20261217/metrics.json) 和 [comparison.csv](results/yan-mlp-ptq-20261217/comparison.csv)，11 项纯标准库测试通过。
+
+**方法归属**：这是在本地已训 FP32 MLP 上的权重量化与剪枝诊断，不是原论文 W4A4 激活量化或训练期 QAT，也不能据此推断图 4 中 3D-CNN／TCN／Transformer 的结论。
+
 ## 历史参考运行：保留数字，修正归属
 
 [旧指标](results/local-neural-decoders/metrics.json)及run.json不覆盖。该运行只有`after_clifford_depolarization=.005`，与原文四处噪声不同；四类网络均为本地简化结构，CNN含全局均值池化，不能再写“作者同构、无池化”。测试8000条，训练至多10万条、12–20轮；Stim未传seed，OS熵样本未保存，无检查点或配对预测。

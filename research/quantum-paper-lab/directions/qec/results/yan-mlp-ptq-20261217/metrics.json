@@ -1,0 +1,818 @@
+{
+  "paper_reproduced": false,
+  "status": "passed",
+  "primary_metric": "per-shot LER",
+  "scope": "Post-hoc weight-only W8/W4 PTQ plus global magnitude pruning on locally trained Yan d=3/100k MLP weights; not paper W4A4 QAT and not a paper-table reproduction.",
+  "paper_reference": {
+    "url": "https://raw.githubusercontent.com/mlresearch/v306/main/assets/yan26g/yan26g.pdf",
+    "sections": [
+      "3.2 Model Compression Pipeline (Quantization scheme; Layer mapping)",
+      "4.2 Model Compression and Optimization",
+      "D.2 Quantization and Pruning (PTQ implementation; QAT implementation)"
+    ],
+    "supplied_json": null,
+    "values_by_distance_and_condition": {},
+    "note": "Paper table transcription must be checked against the published PDF; this script only evaluates local post-processing."
+  },
+  "method": {
+    "model": "author MLPDecoder, best.pt loaded without training",
+    "quantization": "per-output-channel symmetric weight fake-quant; bias and BatchNorm parameters remain FP32; activations remain FP32",
+    "pruning": "global unstructured magnitude pruning over hidden Conv/Linear weights; output layer protected",
+    "prune_order": "prune first, then fake-quantize remaining weights",
+    "prune_ratio": 0.8,
+    "ratio": 0.5,
+    "distance": 3,
+    "seeds": [
+      17,
+      29,
+      43
+    ],
+    "eval_batch": 1024,
+    "threads": 1
+  },
+  "environment": {
+    "python": "3.11.15",
+    "platform": "macOS-27.2.1-arm64-arm-64bit",
+    "versions": {
+      "torch": "2.5.1",
+      "numpy": "1.26.4",
+      "scipy": "1.12.0",
+      "stim": "1.16.0",
+      "pymatching": "2.4.0",
+      "brevitas": "0.12.1"
+    }
+  },
+  "source": {
+    "path": "/Users/yihanwang/multi-agent-coding-system/projects/proj_20261023_032942_e559358a34e7c712/tmp/research-all/neural-benchmark",
+    "commit": "aeca633b4c30022193dfe1b18a41e860d3496b87",
+    "source_hashes": {
+      "__init__.py": "f24bf9648ccc3342c76cc347929c8adacdb041a8bebab3eac404ca152ad32b6f",
+      "compression.py": "811bdf50d69226c6a7ad4d4096152c763b49493ab7b0ea042c503328abcd7dab",
+      "data.py": "01aa1dc2c827221a45be028789afa88beb139ab3ddf515d503fb9493608248ac",
+      "models.py": "c7f4977309cabc2b8b35acd382f67a624664b8686ff8cccf047e0479b781adb8",
+      "train.py": "bdb3ec8214a8de5fd23985f69544802719ba7f4edf913c3427a7e64b70107624"
+    }
+  },
+  "inputs": {
+    "final_npz": "/Users/yihanwang/multi-agent-coding-system/projects/proj_20261023_032942_e559358a34e7c712/research/quantum-paper-lab/directions/qec/results/author-neural-d3-100k-20261102/final.npz",
+    "final_npz_sha256": "b19100a19ba5cfbcd3c076636c2c24c47f64844c4d59f034e40a7cfffe02e140",
+    "archive": "/Users/yihanwang/multi-agent-coding-system/projects/proj_20261023_032942_e559358a34e7c712/research/quantum-paper-lab/directions/qec/results/author-neural-d3-100k-20261102"
+  },
+  "records": [
+    {
+      "model": "mlp",
+      "distance": 3,
+      "seed": 17,
+      "parameters": 3178497,
+      "checkpoint": "/Users/yihanwang/multi-agent-coding-system/projects/proj_20261023_032942_e559358a34e7c712/research/quantum-paper-lab/directions/qec/results/author-neural-d3-100k-20261102/mlp-seed17/best.pt",
+      "checkpoint_sha256": "1773f03da7d0eb65b456c706ebeca9e5ba400fe7678f6b6203a40b49c173343c",
+      "baseline_source": "/Users/yihanwang/multi-agent-coding-system/projects/proj_20261023_032942_e559358a34e7c712/research/quantum-paper-lab/directions/qec/results/author-neural-d3-100k-20261102/mlp-seed17/final-predictions.npz",
+      "baseline_labels_match": true,
+      "pruning": {
+        "protected_output": true,
+        "modules": [
+          "input_layer.0",
+          "res_blocks.0.block.0",
+          "res_blocks.0.block.4",
+          "res_blocks.1.block.0",
+          "res_blocks.1.block.4",
+          "res_blocks.2.block.0",
+          "res_blocks.2.block.4",
+          "res_blocks.3.block.0",
+          "res_blocks.3.block.4",
+          "res_blocks.4.block.0",
+          "res_blocks.4.block.4",
+          "res_blocks.5.block.0",
+          "res_blocks.5.block.4"
+        ],
+        "pooled_weights": 3158016,
+        "removed_weights": 2526413,
+        "retained_weights": 631603,
+        "actual_removed_fraction": 0.8000000633309015
+      },
+      "conditions": {
+        "fp32": {
+          "bits": null,
+          "prune_ratio": 0.0,
+          "shots": 50000,
+          "errors": 892,
+          "ler": 0.01784,
+          "ler_pct": 1.784,
+          "wilson95": [
+            0.01671624437953948,
+            0.01903783784018403
+          ],
+          "paired_vs_mwpm": {
+            "neural_only_wrong": 277,
+            "mwpm_only_wrong": 180,
+            "both_wrong": 615
+          },
+          "delta_vs_mwpm_pp": 0.194,
+          "seconds": 2.7079097910027485,
+          "archive_fp32_match": true,
+          "archive_fp32_errors": 892
+        },
+        "w8": {
+          "bits": 8,
+          "prune_ratio": 0.0,
+          "shots": 50000,
+          "errors": 893,
+          "ler": 0.01786,
+          "ler_pct": 1.786,
+          "wilson95": [
+            0.016735604879162615,
+            0.019058474267629927
+          ],
+          "paired_vs_mwpm": {
+            "neural_only_wrong": 280,
+            "mwpm_only_wrong": 182,
+            "both_wrong": 613
+          },
+          "delta_vs_mwpm_pp": 0.196,
+          "seconds": 1.8027324170107022,
+          "quantized_modules": [
+            "input_layer.0",
+            "res_blocks.0.block.0",
+            "res_blocks.0.block.4",
+            "res_blocks.1.block.0",
+            "res_blocks.1.block.4",
+            "res_blocks.2.block.0",
+            "res_blocks.2.block.4",
+            "res_blocks.3.block.0",
+            "res_blocks.3.block.4",
+            "res_blocks.4.block.0",
+            "res_blocks.4.block.4",
+            "res_blocks.5.block.0",
+            "res_blocks.5.block.4",
+            "output_layer"
+          ]
+        },
+        "w4": {
+          "bits": 4,
+          "prune_ratio": 0.0,
+          "shots": 50000,
+          "errors": 917,
+          "ler": 0.01834,
+          "ler_pct": 1.834,
+          "wilson95": [
+            0.01720036846915168,
+            0.01955363692729768
+          ],
+          "paired_vs_mwpm": {
+            "neural_only_wrong": 303,
+            "mwpm_only_wrong": 181,
+            "both_wrong": 614
+          },
+          "delta_vs_mwpm_pp": 0.244,
+          "seconds": 2.5181117499887478,
+          "quantized_modules": [
+            "input_layer.0",
+            "res_blocks.0.block.0",
+            "res_blocks.0.block.4",
+            "res_blocks.1.block.0",
+            "res_blocks.1.block.4",
+            "res_blocks.2.block.0",
+            "res_blocks.2.block.4",
+            "res_blocks.3.block.0",
+            "res_blocks.3.block.4",
+            "res_blocks.4.block.0",
+            "res_blocks.4.block.4",
+            "res_blocks.5.block.0",
+            "res_blocks.5.block.4",
+            "output_layer"
+          ]
+        },
+        "prune80": {
+          "bits": null,
+          "prune_ratio": 0.8,
+          "shots": 50000,
+          "errors": 4691,
+          "ler": 0.09382,
+          "ler_pct": 9.382,
+          "wilson95": [
+            0.0912953637000598,
+            0.09640704445492462
+          ],
+          "paired_vs_mwpm": {
+            "neural_only_wrong": 4230,
+            "mwpm_only_wrong": 334,
+            "both_wrong": 461
+          },
+          "delta_vs_mwpm_pp": 7.792,
+          "seconds": 2.1115856249816716
+        },
+        "prune80_w8": {
+          "bits": 8,
+          "prune_ratio": 0.8,
+          "shots": 50000,
+          "errors": 4706,
+          "ler": 0.09412,
+          "ler_pct": 9.412,
+          "wilson95": [
+            0.09159168222614884,
+            0.0967106798348711
+          ],
+          "paired_vs_mwpm": {
+            "neural_only_wrong": 4245,
+            "mwpm_only_wrong": 334,
+            "both_wrong": 461
+          },
+          "delta_vs_mwpm_pp": 7.822,
+          "seconds": 2.7187449999910314,
+          "quantized_modules": [
+            "input_layer.0",
+            "res_blocks.0.block.0",
+            "res_blocks.0.block.4",
+            "res_blocks.1.block.0",
+            "res_blocks.1.block.4",
+            "res_blocks.2.block.0",
+            "res_blocks.2.block.4",
+            "res_blocks.3.block.0",
+            "res_blocks.3.block.4",
+            "res_blocks.4.block.0",
+            "res_blocks.4.block.4",
+            "res_blocks.5.block.0",
+            "res_blocks.5.block.4",
+            "output_layer"
+          ]
+        },
+        "prune80_w4": {
+          "bits": 4,
+          "prune_ratio": 0.8,
+          "shots": 50000,
+          "errors": 4784,
+          "ler": 0.09568,
+          "ler_pct": 9.568,
+          "wilson95": [
+            0.09313266545857983,
+            0.09828945691382478
+          ],
+          "paired_vs_mwpm": {
+            "neural_only_wrong": 4322,
+            "mwpm_only_wrong": 333,
+            "both_wrong": 462
+          },
+          "delta_vs_mwpm_pp": 7.978,
+          "seconds": 1.7542667080124374,
+          "quantized_modules": [
+            "input_layer.0",
+            "res_blocks.0.block.0",
+            "res_blocks.0.block.4",
+            "res_blocks.1.block.0",
+            "res_blocks.1.block.4",
+            "res_blocks.2.block.0",
+            "res_blocks.2.block.4",
+            "res_blocks.3.block.0",
+            "res_blocks.3.block.4",
+            "res_blocks.4.block.0",
+            "res_blocks.4.block.4",
+            "res_blocks.5.block.0",
+            "res_blocks.5.block.4",
+            "output_layer"
+          ]
+        },
+        "mwpm": {
+          "bits": null,
+          "prune_ratio": 0.0,
+          "shots": 50000,
+          "errors": 795,
+          "ler": 0.0159,
+          "ler_pct": 1.59,
+          "wilson95": [
+            0.01484017078802133,
+            0.017034209506005864
+          ],
+          "paired_vs_mwpm": {
+            "neural_only_wrong": 0,
+            "mwpm_only_wrong": 0,
+            "both_wrong": 795
+          },
+          "delta_vs_mwpm_pp": 0.0
+        }
+      }
+    },
+    {
+      "model": "mlp",
+      "distance": 3,
+      "seed": 29,
+      "parameters": 3178497,
+      "checkpoint": "/Users/yihanwang/multi-agent-coding-system/projects/proj_20261023_032942_e559358a34e7c712/research/quantum-paper-lab/directions/qec/results/author-neural-d3-100k-20261102/mlp-seed29/best.pt",
+      "checkpoint_sha256": "7b62f5dae39a9876e74b309ec5edb9b15538986f34341dd6fe945b5cfab7bc30",
+      "baseline_source": "/Users/yihanwang/multi-agent-coding-system/projects/proj_20261023_032942_e559358a34e7c712/research/quantum-paper-lab/directions/qec/results/author-neural-d3-100k-20261102/mlp-seed29/final-predictions.npz",
+      "baseline_labels_match": true,
+      "pruning": {
+        "protected_output": true,
+        "modules": [
+          "input_layer.0",
+          "res_blocks.0.block.0",
+          "res_blocks.0.block.4",
+          "res_blocks.1.block.0",
+          "res_blocks.1.block.4",
+          "res_blocks.2.block.0",
+          "res_blocks.2.block.4",
+          "res_blocks.3.block.0",
+          "res_blocks.3.block.4",
+          "res_blocks.4.block.0",
+          "res_blocks.4.block.4",
+          "res_blocks.5.block.0",
+          "res_blocks.5.block.4"
+        ],
+        "pooled_weights": 3158016,
+        "removed_weights": 2526413,
+        "retained_weights": 631603,
+        "actual_removed_fraction": 0.8000000633309015
+      },
+      "conditions": {
+        "fp32": {
+          "bits": null,
+          "prune_ratio": 0.0,
+          "shots": 50000,
+          "errors": 897,
+          "ler": 0.01794,
+          "ler_pct": 1.794,
+          "wilson95": [
+            0.016813050638227887,
+            0.019141016216840796
+          ],
+          "paired_vs_mwpm": {
+            "neural_only_wrong": 292,
+            "mwpm_only_wrong": 190,
+            "both_wrong": 605
+          },
+          "delta_vs_mwpm_pp": 0.204,
+          "seconds": 2.96285741700558,
+          "archive_fp32_match": true,
+          "archive_fp32_errors": 897
+        },
+        "w8": {
+          "bits": 8,
+          "prune_ratio": 0.0,
+          "shots": 50000,
+          "errors": 896,
+          "ler": 0.01792,
+          "ler_pct": 1.792,
+          "wilson95": [
+            0.016793688635611547,
+            0.019120381292388095
+          ],
+          "paired_vs_mwpm": {
+            "neural_only_wrong": 291,
+            "mwpm_only_wrong": 190,
+            "both_wrong": 605
+          },
+          "delta_vs_mwpm_pp": 0.202,
+          "seconds": 2.363674833002733,
+          "quantized_modules": [
+            "input_layer.0",
+            "res_blocks.0.block.0",
+            "res_blocks.0.block.4",
+            "res_blocks.1.block.0",
+            "res_blocks.1.block.4",
+            "res_blocks.2.block.0",
+            "res_blocks.2.block.4",
+            "res_blocks.3.block.0",
+            "res_blocks.3.block.4",
+            "res_blocks.4.block.0",
+            "res_blocks.4.block.4",
+            "res_blocks.5.block.0",
+            "res_blocks.5.block.4",
+            "output_layer"
+          ]
+        },
+        "w4": {
+          "bits": 4,
+          "prune_ratio": 0.0,
+          "shots": 50000,
+          "errors": 905,
+          "ler": 0.0181,
+          "ler_pct": 1.81,
+          "wilson95": [
+            0.01696796007937306,
+            0.019306082192247893
+          ],
+          "paired_vs_mwpm": {
+            "neural_only_wrong": 301,
+            "mwpm_only_wrong": 191,
+            "both_wrong": 604
+          },
+          "delta_vs_mwpm_pp": 0.22,
+          "seconds": 2.1060427500051446,
+          "quantized_modules": [
+            "input_layer.0",
+            "res_blocks.0.block.0",
+            "res_blocks.0.block.4",
+            "res_blocks.1.block.0",
+            "res_blocks.1.block.4",
+            "res_blocks.2.block.0",
+            "res_blocks.2.block.4",
+            "res_blocks.3.block.0",
+            "res_blocks.3.block.4",
+            "res_blocks.4.block.0",
+            "res_blocks.4.block.4",
+            "res_blocks.5.block.0",
+            "res_blocks.5.block.4",
+            "output_layer"
+          ]
+        },
+        "prune80": {
+          "bits": null,
+          "prune_ratio": 0.8,
+          "shots": 50000,
+          "errors": 4158,
+          "ler": 0.08316,
+          "ler_pct": 8.316,
+          "wilson95": [
+            0.08077161581172218,
+            0.08561243021546702
+          ],
+          "paired_vs_mwpm": {
+            "neural_only_wrong": 3692,
+            "mwpm_only_wrong": 329,
+            "both_wrong": 466
+          },
+          "delta_vs_mwpm_pp": 6.726,
+          "seconds": 3.0999582079821266
+        },
+        "prune80_w8": {
+          "bits": 8,
+          "prune_ratio": 0.8,
+          "shots": 50000,
+          "errors": 4158,
+          "ler": 0.08316,
+          "ler_pct": 8.316,
+          "wilson95": [
+            0.08077161581172218,
+            0.08561243021546702
+          ],
+          "paired_vs_mwpm": {
+            "neural_only_wrong": 3692,
+            "mwpm_only_wrong": 329,
+            "both_wrong": 466
+          },
+          "delta_vs_mwpm_pp": 6.726,
+          "seconds": 2.938338082982227,
+          "quantized_modules": [
+            "input_layer.0",
+            "res_blocks.0.block.0",
+            "res_blocks.0.block.4",
+            "res_blocks.1.block.0",
+            "res_blocks.1.block.4",
+            "res_blocks.2.block.0",
+            "res_blocks.2.block.4",
+            "res_blocks.3.block.0",
+            "res_blocks.3.block.4",
+            "res_blocks.4.block.0",
+            "res_blocks.4.block.4",
+            "res_blocks.5.block.0",
+            "res_blocks.5.block.4",
+            "output_layer"
+          ]
+        },
+        "prune80_w4": {
+          "bits": 4,
+          "prune_ratio": 0.8,
+          "shots": 50000,
+          "errors": 3933,
+          "ler": 0.07866,
+          "ler_pct": 7.866,
+          "wilson95": [
+            0.07633257413198188,
+            0.0810521633046746
+          ],
+          "paired_vs_mwpm": {
+            "neural_only_wrong": 3461,
+            "mwpm_only_wrong": 323,
+            "both_wrong": 472
+          },
+          "delta_vs_mwpm_pp": 6.276,
+          "seconds": 2.176667207997525,
+          "quantized_modules": [
+            "input_layer.0",
+            "res_blocks.0.block.0",
+            "res_blocks.0.block.4",
+            "res_blocks.1.block.0",
+            "res_blocks.1.block.4",
+            "res_blocks.2.block.0",
+            "res_blocks.2.block.4",
+            "res_blocks.3.block.0",
+            "res_blocks.3.block.4",
+            "res_blocks.4.block.0",
+            "res_blocks.4.block.4",
+            "res_blocks.5.block.0",
+            "res_blocks.5.block.4",
+            "output_layer"
+          ]
+        },
+        "mwpm": {
+          "bits": null,
+          "prune_ratio": 0.0,
+          "shots": 50000,
+          "errors": 795,
+          "ler": 0.0159,
+          "ler_pct": 1.59,
+          "wilson95": [
+            0.01484017078802133,
+            0.017034209506005864
+          ],
+          "paired_vs_mwpm": {
+            "neural_only_wrong": 0,
+            "mwpm_only_wrong": 0,
+            "both_wrong": 795
+          },
+          "delta_vs_mwpm_pp": 0.0
+        }
+      }
+    },
+    {
+      "model": "mlp",
+      "distance": 3,
+      "seed": 43,
+      "parameters": 3178497,
+      "checkpoint": "/Users/yihanwang/multi-agent-coding-system/projects/proj_20261023_032942_e559358a34e7c712/research/quantum-paper-lab/directions/qec/results/author-neural-d3-100k-20261102/mlp-seed43/best.pt",
+      "checkpoint_sha256": "c875b45e69a8e96d3fd516e0750ef023aac77ea30ff6db140ce2b29bd97172e9",
+      "baseline_source": "/Users/yihanwang/multi-agent-coding-system/projects/proj_20261023_032942_e559358a34e7c712/research/quantum-paper-lab/directions/qec/results/author-neural-d3-100k-20261102/mlp-seed43/final-predictions.npz",
+      "baseline_labels_match": true,
+      "pruning": {
+        "protected_output": true,
+        "modules": [
+          "input_layer.0",
+          "res_blocks.0.block.0",
+          "res_blocks.0.block.4",
+          "res_blocks.1.block.0",
+          "res_blocks.1.block.4",
+          "res_blocks.2.block.0",
+          "res_blocks.2.block.4",
+          "res_blocks.3.block.0",
+          "res_blocks.3.block.4",
+          "res_blocks.4.block.0",
+          "res_blocks.4.block.4",
+          "res_blocks.5.block.0",
+          "res_blocks.5.block.4"
+        ],
+        "pooled_weights": 3158016,
+        "removed_weights": 2526413,
+        "retained_weights": 631603,
+        "actual_removed_fraction": 0.8000000633309015
+      },
+      "conditions": {
+        "fp32": {
+          "bits": null,
+          "prune_ratio": 0.0,
+          "shots": 50000,
+          "errors": 889,
+          "ler": 0.01778,
+          "ler_pct": 1.778,
+          "wilson95": [
+            0.0166581651469492,
+            0.018975926291567205
+          ],
+          "paired_vs_mwpm": {
+            "neural_only_wrong": 292,
+            "mwpm_only_wrong": 198,
+            "both_wrong": 597
+          },
+          "delta_vs_mwpm_pp": 0.188,
+          "seconds": 2.3333720000227913,
+          "archive_fp32_match": true,
+          "archive_fp32_errors": 889
+        },
+        "w8": {
+          "bits": 8,
+          "prune_ratio": 0.0,
+          "shots": 50000,
+          "errors": 890,
+          "ler": 0.0178,
+          "ler_pct": 1.78,
+          "wilson95": [
+            0.016677524512808767,
+            0.01899656385277667
+          ],
+          "paired_vs_mwpm": {
+            "neural_only_wrong": 293,
+            "mwpm_only_wrong": 198,
+            "both_wrong": 597
+          },
+          "delta_vs_mwpm_pp": 0.19,
+          "seconds": 3.652990249975119,
+          "quantized_modules": [
+            "input_layer.0",
+            "res_blocks.0.block.0",
+            "res_blocks.0.block.4",
+            "res_blocks.1.block.0",
+            "res_blocks.1.block.4",
+            "res_blocks.2.block.0",
+            "res_blocks.2.block.4",
+            "res_blocks.3.block.0",
+            "res_blocks.3.block.4",
+            "res_blocks.4.block.0",
+            "res_blocks.4.block.4",
+            "res_blocks.5.block.0",
+            "res_blocks.5.block.4",
+            "output_layer"
+          ]
+        },
+        "w4": {
+          "bits": 4,
+          "prune_ratio": 0.0,
+          "shots": 50000,
+          "errors": 886,
+          "ler": 0.01772,
+          "ler_pct": 1.772,
+          "wilson95": [
+            0.016600089326918404,
+            0.018914011330390893
+          ],
+          "paired_vs_mwpm": {
+            "neural_only_wrong": 289,
+            "mwpm_only_wrong": 198,
+            "both_wrong": 597
+          },
+          "delta_vs_mwpm_pp": 0.182,
+          "seconds": 2.4331822500098497,
+          "quantized_modules": [
+            "input_layer.0",
+            "res_blocks.0.block.0",
+            "res_blocks.0.block.4",
+            "res_blocks.1.block.0",
+            "res_blocks.1.block.4",
+            "res_blocks.2.block.0",
+            "res_blocks.2.block.4",
+            "res_blocks.3.block.0",
+            "res_blocks.3.block.4",
+            "res_blocks.4.block.0",
+            "res_blocks.4.block.4",
+            "res_blocks.5.block.0",
+            "res_blocks.5.block.4",
+            "output_layer"
+          ]
+        },
+        "prune80": {
+          "bits": null,
+          "prune_ratio": 0.8,
+          "shots": 50000,
+          "errors": 3478,
+          "ler": 0.06956,
+          "ler_pct": 6.956,
+          "wilson95": [
+            0.0673629996885214,
+            0.07182313593172453
+          ],
+          "paired_vs_mwpm": {
+            "neural_only_wrong": 2997,
+            "mwpm_only_wrong": 314,
+            "both_wrong": 481
+          },
+          "delta_vs_mwpm_pp": 5.366,
+          "seconds": 2.5409207079792395
+        },
+        "prune80_w8": {
+          "bits": 8,
+          "prune_ratio": 0.8,
+          "shots": 50000,
+          "errors": 3480,
+          "ler": 0.0696,
+          "ler_pct": 6.96,
+          "wilson95": [
+            0.06740240364109171,
+            0.07186372583329229
+          ],
+          "paired_vs_mwpm": {
+            "neural_only_wrong": 2999,
+            "mwpm_only_wrong": 314,
+            "both_wrong": 481
+          },
+          "delta_vs_mwpm_pp": 5.37,
+          "seconds": 2.407162249990506,
+          "quantized_modules": [
+            "input_layer.0",
+            "res_blocks.0.block.0",
+            "res_blocks.0.block.4",
+            "res_blocks.1.block.0",
+            "res_blocks.1.block.4",
+            "res_blocks.2.block.0",
+            "res_blocks.2.block.4",
+            "res_blocks.3.block.0",
+            "res_blocks.3.block.4",
+            "res_blocks.4.block.0",
+            "res_blocks.4.block.4",
+            "res_blocks.5.block.0",
+            "res_blocks.5.block.4",
+            "output_layer"
+          ]
+        },
+        "prune80_w4": {
+          "bits": 4,
+          "prune_ratio": 0.8,
+          "shots": 50000,
+          "errors": 3877,
+          "ler": 0.07754,
+          "ler_pct": 7.754,
+          "wilson95": [
+            0.0752280926358238,
+            0.07991681688496677
+          ],
+          "paired_vs_mwpm": {
+            "neural_only_wrong": 3398,
+            "mwpm_only_wrong": 316,
+            "both_wrong": 479
+          },
+          "delta_vs_mwpm_pp": 6.164,
+          "seconds": 3.1182304590183776,
+          "quantized_modules": [
+            "input_layer.0",
+            "res_blocks.0.block.0",
+            "res_blocks.0.block.4",
+            "res_blocks.1.block.0",
+            "res_blocks.1.block.4",
+            "res_blocks.2.block.0",
+            "res_blocks.2.block.4",
+            "res_blocks.3.block.0",
+            "res_blocks.3.block.4",
+            "res_blocks.4.block.0",
+            "res_blocks.4.block.4",
+            "res_blocks.5.block.0",
+            "res_blocks.5.block.4",
+            "output_layer"
+          ]
+        },
+        "mwpm": {
+          "bits": null,
+          "prune_ratio": 0.0,
+          "shots": 50000,
+          "errors": 795,
+          "ler": 0.0159,
+          "ler_pct": 1.59,
+          "wilson95": [
+            0.01484017078802133,
+            0.017034209506005864
+          ],
+          "paired_vs_mwpm": {
+            "neural_only_wrong": 0,
+            "mwpm_only_wrong": 0,
+            "both_wrong": 795
+          },
+          "delta_vs_mwpm_pp": 0.0
+        }
+      }
+    }
+  ],
+  "summary": {
+    "fp32": {
+      "seeds": 3,
+      "mean_ler_pct": 1.7853333333333334,
+      "sample_sd_pp": 0.008082903768654767,
+      "min_ler_pct": 1.778,
+      "max_ler_pct": 1.794,
+      "mean_delta_vs_fp32_pp": 0.0
+    },
+    "w8": {
+      "seeds": 3,
+      "mean_ler_pct": 1.786,
+      "sample_sd_pp": 0.006000000000000005,
+      "min_ler_pct": 1.78,
+      "max_ler_pct": 1.792,
+      "mean_delta_vs_fp32_pp": 0.0006666666666666673
+    },
+    "w4": {
+      "seeds": 3,
+      "mean_ler_pct": 1.8053333333333335,
+      "sample_sd_pp": 0.03126233090051564,
+      "min_ler_pct": 1.772,
+      "max_ler_pct": 1.834,
+      "mean_delta_vs_fp32_pp": 0.020000000000000018
+    },
+    "prune80": {
+      "seeds": 3,
+      "mean_ler_pct": 8.218,
+      "sample_sd_pp": 1.215965460035769,
+      "min_ler_pct": 6.956,
+      "max_ler_pct": 9.382,
+      "mean_delta_vs_fp32_pp": 6.432666666666667
+    },
+    "prune80_w8": {
+      "seeds": 3,
+      "mean_ler_pct": 8.229333333333333,
+      "sample_sd_pp": 1.2282952956570885,
+      "min_ler_pct": 6.96,
+      "max_ler_pct": 9.412,
+      "mean_delta_vs_fp32_pp": 6.444000000000001
+    },
+    "prune80_w4": {
+      "seeds": 3,
+      "mean_ler_pct": 8.395999999999999,
+      "sample_sd_pp": 1.0165254546739102,
+      "min_ler_pct": 7.754,
+      "max_ler_pct": 9.568,
+      "mean_delta_vs_fp32_pp": 6.610666666666666
+    },
+    "mwpm": {
+      "seeds": 3,
+      "mean_ler_pct": 1.59,
+      "sample_sd_pp": 0.0,
+      "min_ler_pct": 1.59,
+      "max_ler_pct": 1.59,
+      "mean_delta_vs_fp32_pp": -0.19533333333333328
+    }
+  },
+  "selection_caveat": "Final split only; no selection used for post-processing; three seeds share the same 50,000-shot final split and are not independent data replicates."
+}

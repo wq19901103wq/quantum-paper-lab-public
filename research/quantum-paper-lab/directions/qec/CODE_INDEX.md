@@ -5337,6 +5337,166 @@ S15 has two free slopes for two code sizes. Check the crossing directly.
 
 
 
+## [graphqec_d5_nn_grid.py](scripts/graphqec_d5_nn_grid.py)
+
+Run the 14-point Fig. S1 grid for the [[19,1,5]] GraphQEC network.
+
+This is a fixed-weight CPU inference comparison, not a retraining run.  The
+module keeps the standard-library comparison helpers importable without the
+simulation environment; NumPy, PyTorch, Stim and the author checkout are loaded
+only when the full simulation can actually start.
+
+### `digest(data)`
+
+
+
+### `utc_stamp()`
+
+
+
+### `display_path(path)`
+
+
+
+### `estimate(errors, shots, rounds=ROUNDS)`
+
+Per-round logical error rate and its propagated standard error (Eq. S11).
+
+### `choose_shots(elapsed_seconds, limit=SPEED_LIMIT, default_shots=DEFAULT_SHOTS, fallback_shots=FALLBACK_SHOTS)`
+
+
+
+### `verdict(local_errors, local_shots, ref_errors, ref_shots, rounds=ROUNDS)`
+
+Compare local and reference rates with the 3x combined standard error.
+
+### `parse_reference(file, updated=False, expected_sha=None)`
+
+Read the 14 [[19,1,5]] GraphQEC rows from an accuracy CSV.
+
+### `parse_archived_initial(file=DEFAULT_PARTIAL)`
+
+Read the explicitly partial archived first-release inputs, if present.
+
+### `parse_figure(file)`
+
+Read optional GraphQEC d=5 Fig. S1 marker readings from CSV.
+
+Concat-Matching marker files deliberately lack the method/distance columns
+required here and are rejected instead of being reused as network points.
+
+### `verify_partial_against_initial(partial, initial)`
+
+
+
+### `make_row(p, local, initial, v2, figure, initial_source, table1_printed=TABLE1_PRINT)`
+
+
+
+### `build_comparison(rows_by_key, initial, partial, updated, figure, initial_source=None)`
+
+
+
+### `summarize_statuses(comparison)`
+
+
+
+### `version_or_none(name)`
+
+
+
+### `environment_versions()`
+
+
+
+### `require_packages()`
+
+
+
+### `resolve_updated(args)`
+
+
+
+### `checkpoint_paths(folder)`
+
+
+
+### `inspect_inputs(args)`
+
+
+
+### `json_default(value)`
+
+
+
+### `write_json(path, data)`
+
+
+
+### `write_outputs(output, metrics, comparison_rows, run_record)`
+
+
+
+### `build_reference_state(args, info)`
+
+
+
+### `run_provenance(args, info, refs, env, upstream=None, checkpoint=None, recovered=None)`
+
+
+
+### `make_metrics(args, refs, provenance, rows_by_key, status, summary, notes)`
+
+
+
+### `make_run_record(args, status, exit_code, result_text, limitations, env, info, refs, digest_inputs, point_times=None)`
+
+
+
+### `report_blocked(args, info, started_at)`
+
+
+
+### `validate_upstream(root)`
+
+
+
+### `materialize_checkpoint(folder, recover)`
+
+
+
+### `load_model(code, config_path, weights_path)`
+
+
+
+### `build_dem(code, p)`
+
+
+
+### `run_point(model, code, p, shots, seed=SEED, batch=BATCH, direct_check=DIRECT_CHECK, prefix_shots=None, weights_sha=MODEL_SHA, config_sha=None, parameters=PARAMETERS)`
+
+
+
+### `run_point.summarize(n, distinct, timing_record)`
+
+
+
+### `load_existing(output, seed)`
+
+
+
+### `run_full(args, info, started_at, run_start)`
+
+
+
+### `build_parser()`
+
+
+
+### `main(argv=None)`
+
+
+
 ## [graphqec_figs1_d7_extra.py](scripts/graphqec_figs1_d7_extra.py)
 
 Add 320,000 Concat-Matching shots for GraphQEC Fig. S1 d=7, p=0.0045.
@@ -10246,6 +10406,139 @@ Local serial service trace; published incremental latency is fixed.
 
 
 
+## [yan_mlp_ptq.py](scripts/yan_mlp_ptq.py)
+
+Post-hoc W8/W4 weight PTQ and magnitude-pruning diagnostic for Yan MLP.
+
+The script loads already-trained author MLP weights (``best.pt``), never trains,
+and evaluates the saved ``final.npz`` test split on CPU with one thread.  It is
+a post-processing diagnostic on locally trained FP32 weights, not the paper's
+W4A4 QAT training and not a reproduction of paper compression tables.
+
+All torch/numpy imports are lazy so pure helpers and unit tests run with only
+the Python standard library in an offline Git snapshot.
+
+### `display_path(path: Path) -> str`
+
+Prefer repository-relative paths in reported artifacts.
+
+### `save_json(path: Path, value) -> None`
+
+
+
+### `sha256_file(path: Path) -> str`
+
+
+
+### `wilson(errors: int, shots: int, z: float=1.959963984540054)`
+
+Wilson score interval for a binomial proportion (same convention as archives).
+
+### `symmetric_quantize_rows(rows, bits: int)`
+
+Symmetric per-output-channel fake quant in pure Python.
+
+Each row is one output channel.  ``scale = max|row|/(2**(bits-1)-1)`` and
+values are rounded to nearest, clamped to ``[-qmax, qmax]``.  This mirrors
+the torch implementation used by the script.
+
+### `global_magnitude_prune_rows(rows, ratio: float, protect_last: bool=True)`
+
+Global unstructured magnitude pruning in pure Python.
+
+Rows (or the flattened weights of all rows) are pooled; the smallest
+``round(total * ratio)`` absolute values are zeroed.  ``protect_last``
+leaves the final row (output layer) untouched.  Returns
+``(pruned_rows, removed_count, pooled_count)``.
+
+### `per_shot_bad(pred, labels)`
+
+Boolean array marking shots where any logical observable differs.
+
+### `make_csv_row(distance, seed, condition, *, bits=None, prune_ratio=None, shots=None, errors=None, mwpm_errors=None, paper_value_pct=None, status='passed', source='recomputed')`
+
+
+
+### `condition_specs(prune_ratio: float)`
+
+
+
+### `missing_inputs(args)`
+
+Report every expected input absent from the current snapshot.
+
+### `archived_rows_for_blocked(archive: Path, seeds)`
+
+Read archived FP32/MWPM final counts without pretending to re-evaluate.
+
+### `write_blocked_outputs(args, missing, started)`
+
+Write explicit blocked artifacts; never invent numerical PTQ results.
+
+### `verify_author_source(source: Path, archive: Path)`
+
+
+
+### `import_runtime()`
+
+
+
+### `make_model_and_loader(args, q, torch, nn, DataLoader)`
+
+
+
+### `iter_weight_modules(model, nn)`
+
+
+
+### `fake_quantize_weight_(weight, bits: int, torch)`
+
+
+
+### `quantize_model_weights_(model, bits: int, torch, nn)`
+
+
+
+### `apply_global_magnitude_pruning_(model, ratio: float, protect_last: bool, torch, nn)`
+
+
+
+### `predict_bad(model, loader, labels, np, torch)`
+
+
+
+### `load_archive_baseline(args, seed, circuit, dataset, np, pymatching=None)`
+
+Load same-batch archive predictions, or fall back to PyMatching.
+
+### `paired_stats(neural_bad, mwpm_bad)`
+
+
+
+### `evaluate_seed(args, seed, runtime, q, circuit, template, dataset, loader, state, baseline_bad, baseline_errors, archive_neural_bad)`
+
+
+
+### `summarize(records, condition_names)`
+
+
+
+### `load_paper_reference(path)`
+
+
+
+### `csv_rows(records, distance, paper_reference)`
+
+
+
+### `write_outputs(args, result, rows)`
+
+
+
+### `main(argv=None)`
+
+
+
 ## [yan_resources.py](scripts/yan_resources.py)
 
 Yan et al., PMLR 306, Table 2. Count retained TCN MACs, bound layerwise clocks.
@@ -11147,6 +11440,70 @@ Map every Z-basis data readout to failure after minimum-weight X recovery.
 ### `diagnose(metrics)`
 
 Condition on the published acceptance rule. Bound what each decoder can change.
+
+## [zen_surface17_lookup.py](scripts/zen_surface17_lookup.py)
+
+Audit Zen et al. Fig. 9b lookup/recovery rules and diagnostic tie-breaks.
+
+Pure Python standard library.  Exact integer-path propagation of every gate
+Pauli fault reproduces scripts/zen_surface17.py without Stim or NumPy.  The
+primary result keeps the original minimum-weight X recovery (ascending
+lexicographic tie-break on the nine-bit X pattern).  Diagnostic variants test
+reverse-lexicographic, 3x3 column-major, random-tie-break expectation, and an
+unrestricted per-syndrome four-Z-check lookup floor.  None of the diagnostics
+replace the original pass/fail judgment.
+
+### `tolerance_band(q, acceptance)`
+
+
+
+### `column_major_key(bits)`
+
+3x3 row-major data qubit q=3r+c mapped to column-major bit order.
+
+### `data_masks(zs)`
+
+
+
+### `recovery_analysis(zs)`
+
+Enumerate minimum-weight X patterns and build all fixed lookup variants.
+
+### `signature_mass(gates, mode, zs)`
+
+Integer path counts by faulty-gate order k and final check signature.
+
+### `weighted_syndrome(mass, mode, p, total_labels)`
+
+Acceptance and weighted (syndrome, logical-bit) masses at one p.
+
+### `evaluate_luts(mode, mass, total_labels, p, luts, odd_fraction)`
+
+
+
+### `scan_upstream(path)`
+
+
+
+### `cached_archive_audit()`
+
+
+
+### `compute(upstream=None)`
+
+
+
+### `metrics_view(result)`
+
+Compact metrics view; full bounds and saved values stay in CSV.
+
+### `write_outputs(result, output_path)`
+
+
+
+### `main()`
+
+
 
 ## [zen_surface_layouts.py](scripts/zen_surface_layouts.py)
 
