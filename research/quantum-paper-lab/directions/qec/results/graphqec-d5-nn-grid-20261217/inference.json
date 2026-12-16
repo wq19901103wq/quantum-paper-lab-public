@@ -1,0 +1,954 @@
+{
+  "paper_reproduced": false,
+  "status": "complete",
+  "scope": "Fig. S1 GraphQEC network column for distance-5 [[19,1,5]] color code on the 14-point grid, plus the Table 1 p=0.005 same-point check",
+  "protocol": {
+    "d": 5,
+    "profile": "[[19,1,5]]",
+    "basis": "ZX",
+    "rmax": 4,
+    "rounds": 5,
+    "detectors": 90,
+    "grid": [
+      0.001,
+      0.0015,
+      0.002,
+      0.0025,
+      0.003,
+      0.0035,
+      0.004,
+      0.0045,
+      0.005,
+      0.0055,
+      0.006,
+      0.0065,
+      0.007,
+      0.0075
+    ],
+    "seed": 424242,
+    "batch_size": 50,
+    "default_shots_per_point": 20000,
+    "fallback_shots_per_point": 10000,
+    "speed_probe_p": 0.0075,
+    "speed_limit_seconds": 80.0,
+    "time_limit_seconds": 7200.0,
+    "direct_check_first": 1000,
+    "formula": "[1-(1-2q)^(1/5)]/2",
+    "standard_error": "sqrt(q*(1-q)/(N-1))*(1-2*q)^(1/5-1)/5",
+    "combined_limit": "3*sqrt(SE_local^2+SE_ref^2)",
+    "no_retraining": true,
+    "source_commit": "51c40743d9cb83a468c4512e34752ea807f1ce21",
+    "cpu_backend": "scripts/graphqec_cpu.py",
+    "OMP_NUM_THREADS": "1",
+    "workers": 1
+  },
+  "references": {
+    "initial": {
+      "path": "tmp/research-all/graphqec-benchmark/full_acc_results.csv",
+      "expected_sha256": "b1cab7acaafb7eb2b128b566cd14d606c5185910c4380b2f17e97974e40028b5",
+      "sha256": "b1cab7acaafb7eb2b128b566cd14d606c5185910c4380b2f17e97974e40028b5",
+      "present": true,
+      "complete": true,
+      "points": 14,
+      "source": "full_acc_results"
+    },
+    "archived_partial": {
+      "path": "research/quantum-paper-lab/directions/qec/results/graphqec-d5-20261216/threshold-inputs.csv",
+      "sha256": "674e07b5e9e4b12f397aeb8c158c7b2a62fa72274e1391a3f0330d13a206c040",
+      "present": true,
+      "complete": false,
+      "points": 10,
+      "rows": [
+        {
+          "p": 0.001,
+          "line": 261,
+          "shots": 4320000,
+          "errors": 5086,
+          "source": "threshold-inputs.csv"
+        },
+        {
+          "p": 0.0015,
+          "line": 262,
+          "shots": 1600000,
+          "errors": 5185,
+          "source": "threshold-inputs.csv"
+        },
+        {
+          "p": 0.002,
+          "line": 263,
+          "shots": 800000,
+          "errors": 5414,
+          "source": "threshold-inputs.csv"
+        },
+        {
+          "p": 0.0025,
+          "line": 264,
+          "shots": 480000,
+          "errors": 5752,
+          "source": "threshold-inputs.csv"
+        },
+        {
+          "p": 0.003,
+          "line": 265,
+          "shots": 320000,
+          "errors": 6088,
+          "source": "threshold-inputs.csv"
+        },
+        {
+          "p": 0.0035,
+          "line": 266,
+          "shots": 240000,
+          "errors": 6594,
+          "source": "threshold-inputs.csv"
+        },
+        {
+          "p": 0.004,
+          "line": 267,
+          "shots": 160000,
+          "errors": 6279,
+          "source": "threshold-inputs.csv"
+        },
+        {
+          "p": 0.0045,
+          "line": 268,
+          "shots": 160000,
+          "errors": 8290,
+          "source": "threshold-inputs.csv"
+        },
+        {
+          "p": 0.005,
+          "line": 269,
+          "shots": 80000,
+          "errors": 5401,
+          "source": "threshold-inputs.csv"
+        },
+        {
+          "p": 0.0055,
+          "line": 270,
+          "shots": 80000,
+          "errors": 6783,
+          "source": "threshold-inputs.csv"
+        }
+      ],
+      "note": "explicitly partial archived first-release GraphQEC [[19,1,5]] counts; missing p=0.0060..0.0075"
+    },
+    "updated": {
+      "path": "tmp/research-all/graphqec-benchmark/v2/full_acc_results.csv",
+      "expected_sha256": "a6868e63985e56ca97005e77799d8d8005ed8c8b7a2ae07ca65bcbdb21790d0b",
+      "sha256": null,
+      "present": false,
+      "complete": false,
+      "points": 0
+    },
+    "figure": {
+      "path": null,
+      "sha256": null,
+      "present": false,
+      "points": 0,
+      "note": "no GraphQEC d=5 marker CSV supplied; Concat-Matching readings are not substituted"
+    },
+    "table1_printed": 0.0143
+  },
+  "provenance": {
+    "upstream": {
+      "path": "tmp/research-all/graphqec-paper",
+      "expected_commit": "51c40743d9cb83a468c4512e34752ea807f1ce21",
+      "head": "51c40743d9cb83a468c4512e34752ea807f1ce21",
+      "clean": true
+    },
+    "checkpoint": {
+      "folder": "tmp/recover-1214/v48/TCd5",
+      "config_path": "tmp/recover-1214/v48/TCd5/pretrain.json",
+      "config_sha256": "3d71fa785a2469c62749ebdf5a44eb01102b97dafa965df12834d55816d078cb",
+      "weights_path": "tmp/recover-1214/v48/TCd5/pretrain_latest/model.safetensors",
+      "weights_sha256": "ffb268bd14b9c5c16ab182b5342ed5ea0ba6c2f5ac8573d6d663948e77e49b9f",
+      "expected_weights_sha256": "ffb268bd14b9c5c16ab182b5342ed5ea0ba6c2f5ac8573d6d663948e77e49b9f",
+      "parameters": 11080821,
+      "expected_parameters": 11080821,
+      "verified": true,
+      "recovered_from": null
+    },
+    "cpu_backend": "scripts/graphqec_cpu.py",
+    "cpu_backend_sha256": "0eec706467a0fd0f82b031a03dfc8c5b93ab4bba71564ca3c730c0166ef242fb",
+    "environment": {
+      "python": "3.11.15",
+      "executable": "research/quantum-paper-lab/directions/qec/.venv/bin/python",
+      "platform": "macOS-27.2.1-arm64-arm-64bit",
+      "OMP_NUM_THREADS": "1",
+      "torch": "2.5.1",
+      "numpy": "1.26.4",
+      "stim": "1.16.0",
+      "scipy": "1.12.0",
+      "einops": "0.8.1",
+      "safetensors": "0.8.0",
+      "ldpc": "2.4.1",
+      "pymatching": "2.4.0"
+    },
+    "paths": {
+      "upstream": {
+        "path": "tmp/research-all/graphqec-paper",
+        "exists": true,
+        "has_graphqec": true
+      },
+      "checkpoint": {
+        "folder": "tmp/recover-1214/v48/TCd5",
+        "config_path": "tmp/recover-1214/v48/TCd5/pretrain.json",
+        "weights_path": "tmp/recover-1214/v48/TCd5/pretrain_latest/model.safetensors",
+        "config_exists": true,
+        "weights_exists": true,
+        "recover_requested": null,
+        "recover_exists": false
+      },
+      "initial": {
+        "path": "tmp/research-all/graphqec-benchmark/full_acc_results.csv",
+        "exists": true,
+        "expected_sha256": "b1cab7acaafb7eb2b128b566cd14d606c5185910c4380b2f17e97974e40028b5"
+      },
+      "updated": {
+        "path": "tmp/research-all/graphqec-benchmark/v2/full_acc_results.csv",
+        "exists": false,
+        "expected_sha256": "a6868e63985e56ca97005e77799d8d8005ed8c8b7a2ae07ca65bcbdb21790d0b",
+        "explicit": false
+      },
+      "figure": {
+        "path": null,
+        "exists": false
+      },
+      "archived_partial": {
+        "path": "research/quantum-paper-lab/directions/qec/results/graphqec-d5-20261216/threshold-inputs.csv",
+        "exists": true
+      },
+      "resolved_updated": "tmp/research-all/graphqec-benchmark/v2/full_acc_results.csv",
+      "missing_required": [],
+      "missing_optional": [
+        {
+          "name": "updated_reference",
+          "path": "tmp/research-all/graphqec-benchmark/v2/full_acc_results.csv",
+          "reason": "missing v2 full_acc_results.csv"
+        },
+        {
+          "name": "figure_markers",
+          "path": null,
+          "reason": "no archived GraphQEC d=5 Fig. S1 marker CSV was supplied; Concat-Matching marker readings are not reused"
+        }
+      ]
+    },
+    "missing_required": [],
+    "missing_optional": [
+      {
+        "name": "updated_reference",
+        "path": "tmp/research-all/graphqec-benchmark/v2/full_acc_results.csv",
+        "reason": "missing v2 full_acc_results.csv"
+      },
+      {
+        "name": "figure_markers",
+        "path": null,
+        "reason": "no archived GraphQEC d=5 Fig. S1 marker CSV was supplied; Concat-Matching marker readings are not reused"
+      }
+    ],
+    "script_sha256_before_reference_update": "a5d82cdd95c2b695b198bbd536ff1405e7da3a11b1f9d744440372f6d684a767"
+  },
+  "summary": {
+    "shots_per_point": 10000,
+    "speed_probe": {
+      "p": 0.0075,
+      "probe_shots": 20000,
+      "elapsed_seconds": 776.2322379999969,
+      "limit_seconds": 80.0,
+      "shots_per_point": 10000,
+      "reduced": true,
+      "reason": "speed probe 776.232s exceeds 80.0s; reduce to 10000 shots per point and keep the first 10000 shots"
+    },
+    "speed_reduced": true,
+    "blocked_reason": null,
+    "completed_points": 14,
+    "requested_points": 14,
+    "shots_added": 140000,
+    "status_counts": {
+      "within": 14,
+      "outside": 0,
+      "tie": 0,
+      "not_run": 0,
+      "no_initial_reference": 0
+    },
+    "initial_reference_points": 14,
+    "v2_reference_points": 0,
+    "figure_reference_points": 0
+  },
+  "rows": [
+    {
+      "d": 5,
+      "p": 0.001,
+      "method": "GraphQEC",
+      "basis": "ZX",
+      "rmax": 4,
+      "rounds": 5,
+      "seed": 424242,
+      "shots": 10000,
+      "batch_size": 50,
+      "errors": 8,
+      "per_round": 0.00016010249841424962,
+      "se": 5.6621224829460264e-05,
+      "histogram": [
+        9992,
+        8
+      ],
+      "block_size": 1000,
+      "block_errors": [
+        1,
+        2,
+        1,
+        0,
+        0,
+        1,
+        0,
+        2,
+        1,
+        0
+      ],
+      "distinct_inputs": 3910,
+      "checked_direct": 1000,
+      "detectors": 90,
+      "input_sha256": "5e7e5f84d4c08baac8f111455f3b57589f761bc7111172a0d1467976c058750a",
+      "dem_sha256": "853b21a3ee609ea5c45d83442f9c1fefdaa540f857543479740bb96f4d24ab56",
+      "predictions_sha256": "2e299c6a77a40674046021be1b765ba767b067686f38528e668556c5eb29fde1",
+      "parameters": 11080821,
+      "weights_sha256": "ffb268bd14b9c5c16ab182b5342ed5ea0ba6c2f5ac8573d6d663948e77e49b9f",
+      "config_sha256": "3d71fa785a2469c62749ebdf5a44eb01102b97dafa965df12834d55816d078cb",
+      "timings": {
+        "sample_seconds": 0.008503832999849692,
+        "decode_seconds": 124.372336542001,
+        "direct_check_seconds": 33.94245050000609,
+        "total_seconds": 158.3232920410228
+      },
+      "speed_probe": null
+    },
+    {
+      "d": 5,
+      "p": 0.0015,
+      "method": "GraphQEC",
+      "basis": "ZX",
+      "rmax": 4,
+      "rounds": 5,
+      "seed": 424242,
+      "shots": 10000,
+      "batch_size": 50,
+      "errors": 23,
+      "per_round": 0.0004608487436125186,
+      "se": 9.616510418773803e-05,
+      "histogram": [
+        9977,
+        23
+      ],
+      "block_size": 1000,
+      "block_errors": [
+        2,
+        1,
+        3,
+        1,
+        5,
+        2,
+        1,
+        4,
+        2,
+        2
+      ],
+      "distinct_inputs": 5705,
+      "checked_direct": 1000,
+      "detectors": 90,
+      "input_sha256": "8e900f3e388d21aaee9c4ce591c8c403c502b4c3cac3c77814576298962923aa",
+      "dem_sha256": "44ab9b946ddd98138831433827edfce850ac62431cb54b8795537ea449b0eb67",
+      "predictions_sha256": "ab1b4f198b0ea4c155c6cb57758490bdbe1cee467343a6b3100e8b45c395bb6e",
+      "parameters": 11080821,
+      "weights_sha256": "ffb268bd14b9c5c16ab182b5342ed5ea0ba6c2f5ac8573d6d663948e77e49b9f",
+      "config_sha256": "3d71fa785a2469c62749ebdf5a44eb01102b97dafa965df12834d55816d078cb",
+      "timings": {
+        "sample_seconds": 0.005598832998657599,
+        "decode_seconds": 187.32570766599383,
+        "direct_check_seconds": 31.32144316699123,
+        "total_seconds": 218.65275208299863
+      },
+      "speed_probe": null
+    },
+    {
+      "d": 5,
+      "p": 0.002,
+      "method": "GraphQEC",
+      "basis": "ZX",
+      "rmax": 4,
+      "rounds": 5,
+      "seed": 424242,
+      "shots": 10000,
+      "batch_size": 50,
+      "errors": 69,
+      "per_round": 0.0013876812894818569,
+      "se": 0.00016741746021402642,
+      "histogram": [
+        9931,
+        69
+      ],
+      "block_size": 1000,
+      "block_errors": [
+        9,
+        9,
+        5,
+        7,
+        8,
+        12,
+        5,
+        3,
+        7,
+        4
+      ],
+      "distinct_inputs": 7224,
+      "checked_direct": 1000,
+      "detectors": 90,
+      "input_sha256": "8da5fe0a7d173d901c35634bd7b71a43381fb5bd3155739c468a338c223385e0",
+      "dem_sha256": "e95db35484f75a3ef9d7c43d2c3d9dec7f6d9155007d60f97dfd61294a2f90a8",
+      "predictions_sha256": "867cd99e86583c2d4f115e6b0221c2a1ec20b599a626358959fa5bf24f083309",
+      "parameters": 11080821,
+      "weights_sha256": "ffb268bd14b9c5c16ab182b5342ed5ea0ba6c2f5ac8573d6d663948e77e49b9f",
+      "config_sha256": "3d71fa785a2469c62749ebdf5a44eb01102b97dafa965df12834d55816d078cb",
+      "timings": {
+        "sample_seconds": 0.0066180840076413006,
+        "decode_seconds": 230.73455091699725,
+        "direct_check_seconds": 30.93882416698034,
+        "total_seconds": 261.67999425000744
+      },
+      "speed_probe": null
+    },
+    {
+      "d": 5,
+      "p": 0.0025,
+      "method": "GraphQEC",
+      "basis": "ZX",
+      "rmax": 4,
+      "rounds": 5,
+      "seed": 424242,
+      "shots": 10000,
+      "batch_size": 50,
+      "errors": 117,
+      "per_round": 0.002362215037993054,
+      "se": 0.000219187439862915,
+      "histogram": [
+        9883,
+        117
+      ],
+      "block_size": 1000,
+      "block_errors": [
+        14,
+        10,
+        6,
+        15,
+        14,
+        15,
+        14,
+        8,
+        9,
+        12
+      ],
+      "distinct_inputs": 8226,
+      "checked_direct": 1000,
+      "detectors": 90,
+      "input_sha256": "be484562f997faee2bd117aab47a1758e3e7d925862e9d6a96c881e3680e9762",
+      "dem_sha256": "437a31f595d3753ba58f64c410a9f8bddb94a56d76e47934981b5fd2787bc857",
+      "predictions_sha256": "3b8732cf1240c07daf5e8f8e2da234823cc44ec095dd5e405b53ded0ae30c290",
+      "parameters": 11080821,
+      "weights_sha256": "ffb268bd14b9c5c16ab182b5342ed5ea0ba6c2f5ac8573d6d663948e77e49b9f",
+      "config_sha256": "3d71fa785a2469c62749ebdf5a44eb01102b97dafa965df12834d55816d078cb",
+      "timings": {
+        "sample_seconds": 0.020159042003797367,
+        "decode_seconds": 280.4180501670053,
+        "direct_check_seconds": 33.12596266702167,
+        "total_seconds": 313.5641723340086
+      },
+      "speed_probe": null
+    },
+    {
+      "d": 5,
+      "p": 0.003,
+      "method": "GraphQEC",
+      "basis": "ZX",
+      "rmax": 4,
+      "rounds": 5,
+      "seed": 424242,
+      "shots": 10000,
+      "batch_size": 50,
+      "errors": 211,
+      "per_round": 0.004293092282679045,
+      "se": 0.0002975378614581623,
+      "histogram": [
+        9789,
+        211
+      ],
+      "block_size": 1000,
+      "block_errors": [
+        20,
+        20,
+        13,
+        23,
+        31,
+        14,
+        19,
+        22,
+        27,
+        22
+      ],
+      "distinct_inputs": 8912,
+      "checked_direct": 1000,
+      "detectors": 90,
+      "input_sha256": "402d0b0f465bb3c179aa6beeefe75f92db89e29d41e5327f602200f589f2b6ab",
+      "dem_sha256": "794d2f68dcf10a125bc005dc6e49b30a9673c8a602abd319ec66fe26d24a9eef",
+      "predictions_sha256": "4093a73cfc189c33f8aa11316971b23b07f17a8ef7b01344351dbf5fbc742887",
+      "parameters": 11080821,
+      "weights_sha256": "ffb268bd14b9c5c16ab182b5342ed5ea0ba6c2f5ac8573d6d663948e77e49b9f",
+      "config_sha256": "3d71fa785a2469c62749ebdf5a44eb01102b97dafa965df12834d55816d078cb",
+      "timings": {
+        "sample_seconds": 0.014856416004477069,
+        "decode_seconds": 306.65203862500493,
+        "direct_check_seconds": 33.792038082989166,
+        "total_seconds": 340.45893345799414
+      },
+      "speed_probe": null
+    },
+    {
+      "d": 5,
+      "p": 0.0035,
+      "method": "GraphQEC",
+      "basis": "ZX",
+      "rmax": 4,
+      "rounds": 5,
+      "seed": 424242,
+      "shots": 10000,
+      "batch_size": 50,
+      "errors": 274,
+      "per_round": 0.005604229304544406,
+      "se": 0.00034156640999304566,
+      "histogram": [
+        9726,
+        274
+      ],
+      "block_size": 1000,
+      "block_errors": [
+        28,
+        25,
+        32,
+        31,
+        29,
+        18,
+        28,
+        31,
+        33,
+        19
+      ],
+      "distinct_inputs": 9406,
+      "checked_direct": 1000,
+      "detectors": 90,
+      "input_sha256": "4fbe08ee4bc8484c08861b5068dfcf8e8239da4727610279b96c8c318f25db94",
+      "dem_sha256": "0b17e3c7b80071ed5223e4e4957482126f08802e87a61dbb9293d41f3fabe634",
+      "predictions_sha256": "7f91ea403083a1953c7a184bfffe9fa709b10a8ddb76533ded1ba77f1502ca56",
+      "parameters": 11080821,
+      "weights_sha256": "ffb268bd14b9c5c16ab182b5342ed5ea0ba6c2f5ac8573d6d663948e77e49b9f",
+      "config_sha256": "3d71fa785a2469c62749ebdf5a44eb01102b97dafa965df12834d55816d078cb",
+      "timings": {
+        "sample_seconds": 0.015122833981877193,
+        "decode_seconds": 313.97168266700464,
+        "direct_check_seconds": 38.820136958005605,
+        "total_seconds": 352.80694370900164
+      },
+      "speed_probe": null
+    },
+    {
+      "d": 5,
+      "p": 0.004,
+      "method": "GraphQEC",
+      "basis": "ZX",
+      "rmax": 4,
+      "rounds": 5,
+      "seed": 424242,
+      "shots": 10000,
+      "batch_size": 50,
+      "errors": 408,
+      "per_round": 0.00844017680307535,
+      "se": 0.0004235560387977416,
+      "histogram": [
+        9592,
+        408
+      ],
+      "block_size": 1000,
+      "block_errors": [
+        42,
+        38,
+        42,
+        39,
+        38,
+        41,
+        40,
+        50,
+        36,
+        42
+      ],
+      "distinct_inputs": 9659,
+      "checked_direct": 1000,
+      "detectors": 90,
+      "input_sha256": "83fdf783df371e3854a0322dd5706346d2c8a8354a92da9d88bb2e24b4832028",
+      "dem_sha256": "07e8c5d7ce8aa251ab7c810a1634233856f6e2cad8029a8d11dc089eecf8fb95",
+      "predictions_sha256": "0fb4658ee7ac2d5bf1a62a7b8cca7051ec00db18a36a42cead184f02d6057063",
+      "parameters": 11080821,
+      "weights_sha256": "ffb268bd14b9c5c16ab182b5342ed5ea0ba6c2f5ac8573d6d663948e77e49b9f",
+      "config_sha256": "3d71fa785a2469c62749ebdf5a44eb01102b97dafa965df12834d55816d078cb",
+      "timings": {
+        "sample_seconds": 0.010397666977951303,
+        "decode_seconds": 356.73998874999234,
+        "direct_check_seconds": 34.7935066659993,
+        "total_seconds": 391.5438942500041
+      },
+      "speed_probe": null
+    },
+    {
+      "d": 5,
+      "p": 0.0045,
+      "method": "GraphQEC",
+      "basis": "ZX",
+      "rmax": 4,
+      "rounds": 5,
+      "seed": 424242,
+      "shots": 10000,
+      "batch_size": 50,
+      "errors": 535,
+      "per_round": 0.011189759071451755,
+      "se": 0.0004927285696783013,
+      "histogram": [
+        9465,
+        535
+      ],
+      "block_size": 1000,
+      "block_errors": [
+        51,
+        55,
+        52,
+        47,
+        59,
+        54,
+        60,
+        45,
+        56,
+        56
+      ],
+      "distinct_inputs": 9813,
+      "checked_direct": 1000,
+      "detectors": 90,
+      "input_sha256": "c33e2c25b56d25b2e67275445bbf80ad4efb7b0336469c4d929f2c9eb62e9b89",
+      "dem_sha256": "33be583ce7415dbb6cb656e6179451792b7e9ddf535dee5355214b80457a2909",
+      "predictions_sha256": "648e2ecaba1fd647bd89722718029c02b94316f54e575045c7a13896612ac0f7",
+      "parameters": 11080821,
+      "weights_sha256": "ffb268bd14b9c5c16ab182b5342ed5ea0ba6c2f5ac8573d6d663948e77e49b9f",
+      "config_sha256": "3d71fa785a2469c62749ebdf5a44eb01102b97dafa965df12834d55816d078cb",
+      "timings": {
+        "sample_seconds": 0.010681417013984174,
+        "decode_seconds": 324.7942713750235,
+        "direct_check_seconds": 33.99219783398439,
+        "total_seconds": 358.7971519170096
+      },
+      "speed_probe": null
+    },
+    {
+      "d": 5,
+      "p": 0.005,
+      "method": "GraphQEC",
+      "basis": "ZX",
+      "rmax": 4,
+      "rounds": 5,
+      "seed": 424242,
+      "shots": 10000,
+      "batch_size": 50,
+      "errors": 658,
+      "per_round": 0.013913043747236509,
+      "se": 0.0005551479468047699,
+      "histogram": [
+        9342,
+        658
+      ],
+      "block_size": 1000,
+      "block_errors": [
+        65,
+        70,
+        71,
+        69,
+        69,
+        69,
+        51,
+        70,
+        68,
+        56
+      ],
+      "distinct_inputs": 9890,
+      "checked_direct": 1000,
+      "detectors": 90,
+      "input_sha256": "85e302fbdc8bccb144b99f816ef6e29d9f3a40b51fa1d8363b3e96d0cad36608",
+      "dem_sha256": "dbb0c7ece3ea82fa355e61a93d0f70cff018060abdd67f35c2203012d1d2c2e4",
+      "predictions_sha256": "55e6a1c2b6b7b4d7e8ffebf6e98907b4db10c89d10efc1fead0f9777f02bb741",
+      "parameters": 11080821,
+      "weights_sha256": "ffb268bd14b9c5c16ab182b5342ed5ea0ba6c2f5ac8573d6d663948e77e49b9f",
+      "config_sha256": "3d71fa785a2469c62749ebdf5a44eb01102b97dafa965df12834d55816d078cb",
+      "timings": {
+        "sample_seconds": 0.025578832981409505,
+        "decode_seconds": 324.67361954099033,
+        "direct_check_seconds": 35.17727975000162,
+        "total_seconds": 359.87647916699643
+      },
+      "speed_probe": null
+    },
+    {
+      "d": 5,
+      "p": 0.0055,
+      "method": "GraphQEC",
+      "basis": "ZX",
+      "rmax": 4,
+      "rounds": 5,
+      "seed": 424242,
+      "shots": 10000,
+      "batch_size": 50,
+      "errors": 808,
+      "per_round": 0.017318939486331064,
+      "se": 0.000627626661368458,
+      "histogram": [
+        9192,
+        808
+      ],
+      "block_size": 1000,
+      "block_errors": [
+        83,
+        91,
+        95,
+        70,
+        70,
+        79,
+        86,
+        84,
+        71,
+        79
+      ],
+      "distinct_inputs": 9952,
+      "checked_direct": 1000,
+      "detectors": 90,
+      "input_sha256": "55ccf5c13d1fb7c2dae76577d48b127c38f7cad2012c9e2a1c9d06abbeb59696",
+      "dem_sha256": "ae68ce418ecaa5106e13fcb0a7424fbfb659e377cbd45565beb4ae3b145ff139",
+      "predictions_sha256": "8de47af23de8852a1fc023eb9463fb159d7efb7b33101d4c5c24daa544227ffe",
+      "parameters": 11080821,
+      "weights_sha256": "ffb268bd14b9c5c16ab182b5342ed5ea0ba6c2f5ac8573d6d663948e77e49b9f",
+      "config_sha256": "3d71fa785a2469c62749ebdf5a44eb01102b97dafa965df12834d55816d078cb",
+      "timings": {
+        "sample_seconds": 0.010074416000861675,
+        "decode_seconds": 336.582981250016,
+        "direct_check_seconds": 31.642099958000472,
+        "total_seconds": 368.23548283299897
+      },
+      "speed_probe": null
+    },
+    {
+      "d": 5,
+      "p": 0.006,
+      "method": "GraphQEC",
+      "basis": "ZX",
+      "rmax": 4,
+      "rounds": 5,
+      "seed": 424242,
+      "shots": 10000,
+      "batch_size": 50,
+      "errors": 1018,
+      "per_round": 0.022254885473565744,
+      "se": 0.000725616458302372,
+      "histogram": [
+        8982,
+        1018
+      ],
+      "block_size": 1000,
+      "block_errors": [
+        111,
+        108,
+        111,
+        100,
+        82,
+        95,
+        102,
+        109,
+        110,
+        90
+      ],
+      "distinct_inputs": 9987,
+      "checked_direct": 1000,
+      "detectors": 90,
+      "input_sha256": "5b22a29a3db5202bdfc9d12fcb8504754b0b795b097a9cc2b84fa3612a4c345a",
+      "dem_sha256": "ed12488f0b139477d20936831e31e0dde7e84b2f0501eaf9fa2b9a9f59ead18c",
+      "predictions_sha256": "e10eb29bcd5a34e81e3d3ecd42bd16fc093a1f2efd7f000b379ce6dd570f59d4",
+      "parameters": 11080821,
+      "weights_sha256": "ffb268bd14b9c5c16ab182b5342ed5ea0ba6c2f5ac8573d6d663948e77e49b9f",
+      "config_sha256": "3d71fa785a2469c62749ebdf5a44eb01102b97dafa965df12834d55816d078cb",
+      "timings": {
+        "sample_seconds": 0.014827958017122,
+        "decode_seconds": 334.96701875000144,
+        "direct_check_seconds": 36.38777362499968,
+        "total_seconds": 371.3696214580268
+      },
+      "speed_probe": null
+    },
+    {
+      "d": 5,
+      "p": 0.0065,
+      "method": "GraphQEC",
+      "basis": "ZX",
+      "rmax": 4,
+      "rounds": 5,
+      "seed": 424242,
+      "shots": 10000,
+      "batch_size": 50,
+      "errors": 1217,
+      "per_round": 0.027128356401707576,
+      "se": 0.0008173825697968429,
+      "histogram": [
+        8783,
+        1217
+      ],
+      "block_size": 1000,
+      "block_errors": [
+        130,
+        130,
+        113,
+        133,
+        110,
+        120,
+        125,
+        114,
+        125,
+        117
+      ],
+      "distinct_inputs": 9986,
+      "checked_direct": 1000,
+      "detectors": 90,
+      "input_sha256": "e69d5dd8b66209f3004c67bfe52ba9e736544c591b93139b96473bc7576eadbb",
+      "dem_sha256": "63c2ab67a8307a441343e4c8939296bba4dbae05a9ad20bcd9a53aa6b011dece",
+      "predictions_sha256": "721477fece2c0298f3b5c2dfec9df69c6718ec8773acb5e65216db8f93fec283",
+      "parameters": 11080821,
+      "weights_sha256": "ffb268bd14b9c5c16ab182b5342ed5ea0ba6c2f5ac8573d6d663948e77e49b9f",
+      "config_sha256": "3d71fa785a2469c62749ebdf5a44eb01102b97dafa965df12834d55816d078cb",
+      "timings": {
+        "sample_seconds": 0.012119582999730483,
+        "decode_seconds": 399.79660445899935,
+        "direct_check_seconds": 35.856573417026084,
+        "total_seconds": 435.6652986249828
+      },
+      "speed_probe": null
+    },
+    {
+      "d": 5,
+      "p": 0.007,
+      "method": "GraphQEC",
+      "basis": "ZX",
+      "rmax": 4,
+      "rounds": 5,
+      "seed": 424242,
+      "shots": 10000,
+      "batch_size": 50,
+      "errors": 1432,
+      "per_round": 0.03262984871862662,
+      "se": 0.000917696501952915,
+      "histogram": [
+        8568,
+        1432
+      ],
+      "block_size": 1000,
+      "block_errors": [
+        140,
+        143,
+        161,
+        136,
+        156,
+        139,
+        158,
+        129,
+        136,
+        134
+      ],
+      "distinct_inputs": 9996,
+      "checked_direct": 1000,
+      "detectors": 90,
+      "input_sha256": "d1abb899193bb75028a43d3dee2484eb1dd08e9f12cd7dabcaf7ba30bfdd6996",
+      "dem_sha256": "a3084c2d818fe04c74c07e323e3fda5f44d863cb5f88bcf3a4cc92d7ce55ff46",
+      "predictions_sha256": "94cf3c0dd891bd00fe7d5231b8984d53aeff6bbbf8636b5ff88de869b71a4f54",
+      "parameters": 11080821,
+      "weights_sha256": "ffb268bd14b9c5c16ab182b5342ed5ea0ba6c2f5ac8573d6d663948e77e49b9f",
+      "config_sha256": "3d71fa785a2469c62749ebdf5a44eb01102b97dafa965df12834d55816d078cb",
+      "timings": {
+        "sample_seconds": 0.012176624994026497,
+        "decode_seconds": 319.247070042009,
+        "direct_check_seconds": 33.027476249990286,
+        "total_seconds": 352.2867236250022
+      },
+      "speed_probe": null
+    },
+    {
+      "d": 5,
+      "p": 0.0075,
+      "method": "GraphQEC",
+      "basis": "ZX",
+      "rmax": 4,
+      "rounds": 5,
+      "seed": 424242,
+      "shots": 10000,
+      "batch_size": 50,
+      "errors": 1666,
+      "per_round": 0.03892760357610209,
+      "se": 0.0010306696441287088,
+      "histogram": [
+        8334,
+        1666
+      ],
+      "block_size": 1000,
+      "block_errors": [
+        161,
+        154,
+        174,
+        169,
+        161,
+        158,
+        171,
+        178,
+        174,
+        166
+      ],
+      "distinct_inputs": 9996,
+      "checked_direct": 1000,
+      "detectors": 90,
+      "input_sha256": "7fd02150a21a469eb04ad2c524b32467dc7e56ea82979458a90f204b32a184a8",
+      "dem_sha256": "33f6744333cac0b89312971b11c39932fd7569710951bed60a36333240226761",
+      "predictions_sha256": "bc605bdd2d63905739ef0fa22266743c3040ac3c201a8993354ae4e6816f87ec",
+      "parameters": 11080821,
+      "weights_sha256": "ffb268bd14b9c5c16ab182b5342ed5ea0ba6c2f5ac8573d6d663948e77e49b9f",
+      "config_sha256": "3d71fa785a2469c62749ebdf5a44eb01102b97dafa965df12834d55816d078cb",
+      "timings": {
+        "sample_seconds": 0.02778808298171498,
+        "decode_seconds": 743.0703317080042,
+        "direct_check_seconds": 33.13411620800616,
+        "total_seconds": 776.2322379999969,
+        "prefix_of_shots": 20000,
+        "speed_probe_full_seconds": 776.2322379999969
+      },
+      "speed_probe_trimmed": true,
+      "speed_probe_full_shots": 20000,
+      "speed_probe_full_seconds": 776.2322379999969,
+      "speed_probe": {
+        "probe_shots": 20000,
+        "probe_seconds": 776.2322379999969,
+        "limit_seconds": 80.0,
+        "kept_prefix_shots": 10000,
+        "reduced": true
+      }
+    }
+  ],
+  "notes": [
+    "Only fixed released TCd5 weights were evaluated; no retraining.",
+    "The final speed decision is recorded in summary.speed_probe.",
+    "Unfinished points, if any, remain not_run and are never extrapolated."
+  ]
+}

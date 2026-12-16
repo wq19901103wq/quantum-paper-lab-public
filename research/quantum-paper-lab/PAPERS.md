@@ -1,6 +1,6 @@
 # 逐篇实现清单
 
-共 68 篇，522 项运行记录（含本地模拟与分析）；完整复现 4 篇。
+共 68 篇，523 项运行记录（含本地模拟与分析）；完整复现 4 篇。
 
 查跨方向的论文、方法和原文，可打开 [AI × 量子计算逐篇书目](docs/AI_QUANTUM_PAPERS.md)。本表按实现登记统计。
 
@@ -13,7 +13,7 @@
 | [原子重排](directions/rearrangement/PAPERS.md) | 10 | 81 项运行记录；完整复现 0 篇 |
 | [成像、光镊生成与读出](directions/imaging-readout/PAPERS.md) | 7 | 48 项运行记录；完整复现 0 篇 |
 | [实验控制与自动优化](directions/control/PAPERS.md) | 28 | 202 项运行记录；完整复现 1 篇 |
-| [纠错与神经解码](directions/qec/PAPERS.md) | 21 | 178 项运行记录；完整复现 3 篇 |
+| [纠错与神经解码](directions/qec/PAPERS.md) | 21 | 179 项运行记录；完整复现 3 篇 |
 | [编译与调度](directions/compilation/PAPERS.md) | 2 | 13 项运行记录；完整复现 0 篇 |
 
 状态分布：
@@ -377,6 +377,7 @@
 - [Hu 等图 S1 的三角颜色码](directions/qec/results/graphqec-color-20261216/metrics.json)：图 S1 码距 3 的 GraphQEC 和 Concat-Matching 共 28/28 点在三倍合并标准误内。表 1 的神经网络错误率为 0.025967，原文为 0.0252。 限制：表 1 的 BP-OSD 为 0.036635，原文为 0.0384，超差。未重训或覆盖全部码族。
 - [GraphQEC 作者神经网络与 BP+OSD 对照](directions/qec/results/graphqec-comparison-20261102/metrics.json)：BB72、5 轮，三点各 1024 shots；按作者每逻辑位每轮错误率公式从整数计数重算，三点神经方法均优于 BP+OSD。 限制：CPU 递推移植，未与 CUDA 对照；样本未达作者停止预算，ZX/Z 非配对。不是整篇复现。
 - [GraphQEC 表 1 的码距 5、图 S1 的匹配基线与四项阈值](directions/qec/results/graphqec-d5-20261216/metrics.json)：码距 5 三项均与表 1 相容，图 S1 的匹配基线 69/70 点通过。用作者旧版拟合重算首发计数，两个颜色码阈值达到印刷精度。 限制：匹配基线在码距 7 有一点超差，独立仿真阈值未达印刷精度。BB 两项阈值从首发计数也未能还原，未重训模型。
+- [GraphQEC 图 S1 码距 5 网络曲线](directions/qec/results/graphqec-d5-nn-grid-20261217/metrics.json)：固定发布权重完成 14 万次计分，首发 14/14 点、后续 v2 14/14 点在三倍合并标准误内。 限制：每点 1 万次，低于首发样本量。未重训，未复刻作者分布式停止过程。
 - [GraphQEC 图 S1 码距 7 Concat-Matching 追加采样](directions/qec/results/graphqec-figs1-d7-20261216/metrics.json)：码距 7、p=0.0045 追加 32 万次后与旧 8 万合并，40 万次错误率 0.01428227 进入首发容限。 限制：仅覆盖图 S1 一个此前超差的网格点；未重训模型。
 - [Hu 等的 BB72 解码基线](directions/qec/results/graphqec-locked-20261215/metrics.json)：同一套版本下的 9 个噪声点中，4 个在范围内，4 个超差，1 个无法判定。两版共有 20 对输入完全相同，其中 20 对的错误位数直方图一致。 限制：五个更低噪声点仍需多批分布式采样。尚未复现作者的停止规则与神经网络训练。
 - [Hu 等的 BB72 解码基线](directions/qec/results/graphqec-multichunk-20261215/metrics.json)：BP+OSD 新增五点均在三倍合并标准误内。14 点共 9 点在范围内、4 点超差、1 点未定。表 1 的 p=0.005 仍超差。 限制：多批采样时作者各随机流的实际分配未知。
