@@ -1355,3 +1355,5 @@ AtomFlow 原文表 I 的重排与出包耗时为 22.3 ms（100 MHz 下 2,230,000
 **先读每个子图对应的网络规模，再复用训练命令。** Yan 图 3a 的全部码距都使用 Large，表 9 的码距 3 却使用 Small。初次沿用宽度比例 0.5 的程序跑出了 129,161 个参数。核对图注后暂停，保留 76 轮历史。重新按表 5 和作者模型构造得到 513,553 个参数，并从头初始化。表 11 的统一 dropout 还需要和残差块、分类头的实际值分开核对。当前已核对同批 MWPM，网络选模结果需等三个种子全数完成。[图 3a 条件和基线](../directions/qec/YAN_CNN_COMPARISON.md) · [小网络记录](../directions/qec/results/yan-large-d3-100k-20261217/small-history.json)
 
 **先拼接原图线段，再逐点识别重描的路径。** Rahn 等的 MATLAB 图把相对位移按栈顺序保存。初稿在走完一段后用当前横坐标判断整条线是否结束，拼接时同一横坐标出现了冲突的纵坐标。改为检查已收集的点是否到达左边界，段间共享顶点只计一次。图 5 的第四层曲线有两次完整描画，1,201 个坐标逐一相等，故只计一次。最后用全网格对照仿真，单独枚举二阶错误确认近似系数。 [原文对照](../directions/qec/RAHN_CURVES_COMPARISON.md) · [逐项差值](../directions/qec/results/rahn-curves-20261217/comparison.csv)
+
+**陡峭曲线上，横轴取整和线宽的方向都会影响差值。** Shor 与 Smolin 图 3 在已分析的实线首段之外还有 182 个超差点。把横轴半单位的误差换到对数纵轴，连同纵轴取整和竖直半线宽只能覆盖 51 个。改算二维距离并保留取整范围，仍有 86 个点无法解释，其中 81 个为虚线中点。不能把图面相交当作原函数值达标。[原文对照](../directions/qec/SHOR_SMOLIN_COMPARISON.md) · [逐点诊断](../directions/qec/results/shor-smolin-20261217/geometry.csv)

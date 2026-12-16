@@ -47,7 +47,10 @@
     "tests/test_shor_smolin_figure.py": "f7fb1f9f74dd429b88bd667692a01b490d60311e869eb10ca45b501dca24584d",
     "results/shor-smolin-20261217/figure.csv": "571b428d0a9f61b6394224cf0db7bdc523ef4b2b85e4f6a3a6bfcc2434e4ceb1",
     "results/shor-smolin-20261217/figure-points.csv": "8c4022165dbbf7042d246d76923c84a5e1cd2d03aa218fecf6c35c27f19f4f56",
-    "results/shor-smolin-20261217/spline.csv": "8eedde7e09a18546a0ed8e81ffe6fe79e7ed9cb91593c307f3a4d6ff1795c67a"
+    "results/shor-smolin-20261217/spline.csv": "8eedde7e09a18546a0ed8e81ffe6fe79e7ed9cb91593c307f3a4d6ff1795c67a",
+    "results/shor-smolin-20261217/geometry.csv": "32e25a9b1aba7f97de18a33e9a22f1f623fc302e2822f91e419d3e1b9ad2f24c",
+    "scripts/shor_smolin_geometry.py": "f0e26ff12a4d1c63c6fa0dd5711533ef844949af14633849b940370dbc6190f4",
+    "tests/test_shor_smolin_geometry.py": "9d6b411c180bf07aac3e9e7f670607955b06a92de914a6fc9f6008189b632dda"
   },
   "reproduction_guide": "SHOR_SMOLIN_COMPARISON.md",
   "figure_command": [
@@ -57,5 +60,13 @@
     "--output",
     "results/shor-smolin-20261217"
   ],
-  "source_eps_sha256": "81ac05098245a339bef2178e09d9db6e49dad4f1f071c6a8300af762a9c75e0f"
+  "source_eps_sha256": "81ac05098245a339bef2178e09d9db6e49dad4f1f071c6a8300af762a9c75e0f",
+  "geometry_command": [
+    "python3",
+    "-B",
+    "scripts/shor_smolin_geometry.py",
+    "--output",
+    "replay/figure/geometry.csv"
+  ],
+  "geometry_scope": "事后分析实线首段外的 182 个超差点。考虑双轴取整和二维半线宽后仍有 86 点超差。保留原判定。"
 }

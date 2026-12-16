@@ -8822,6 +8822,30 @@ Post-hoc geometry diagnostic. A,B,C are knots read from the EPS, not yields.
 
 
 
+## [shor_smolin_geometry.py](scripts/shor_smolin_geometry.py)
+
+Post-hoc coordinate sensitivity of Shor & Smolin Fig. 3. Keep the primary test fixed.
+
+### `ordinate(k, x)`
+
+
+
+### `vertical_gap(k, x, y, rounding=0.5)`
+
+
+
+### `intersects(k, x, y, w)`
+
+Does the curve enter radius 2 of the point's +/-w rounding box?
+
+### `diagnose(points)`
+
+
+
+### `main()`
+
+
+
 ## [sivak_allocation.py](scripts/sivak_allocation.py)
 
 Frozen embedded Fig.5c binomial allocation diagnostic; standard library only.
