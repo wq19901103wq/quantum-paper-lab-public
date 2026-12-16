@@ -1,11 +1,11 @@
 # 纠错与神经解码：逐篇实现状态
 
-177 项运行记录；完整复现 3 篇。共享基线运行不代表论文方法已实现。
+178 项运行记录；完整复现 3 篇。共享基线运行不代表论文方法已实现。
 
 ![纠错与神经解码的论文任务与评测路径](figures/papers.svg)
 
 由总仓库 scripts/render_catalog.py 生成；修改 catalog/papers.json 后重新生成。
-清单 SHA256：`97e02c15c7325ea6371d4b0cce0c3a02cb6e0c35fb8c87905c854ed6d70023ca`
+清单 SHA256：`a51acfa508311684310e15e9456796f8ab6cffabfcb6cfa0fa91f5333970e62d`
 
 ## Learning high-accuracy error decoding for quantum processors
 
@@ -740,3 +740,29 @@
 来源与版本：
 
 - [arXiv:quant-ph/0604107v2，2006-12-23](https://arxiv.org/pdf/quant-ph/0604107v2)：第 2 页式 (5)–(6)、第 3 页图 2 及相邻正文
+
+## Exact Performance of Concatenated Quantum Codes
+
+[论文](https://doi.org/10.1103/PhysRevA.66.032304) · `arxiv:quant-ph/0206061`
+
+平台：对称退极化信道与四种级联码。材料：正文摘录。收录：参考库。角色：method。
+
+当前状态：**参考实现已运行**。四种级联码的存储时间和阈值通过表 I 全部 10 项，正文的最低阶估计和低估比例通过 8 项。
+
+运行记录：
+
+- [Rahn 等，级联码的存储阈值](results/rahn-20261217/metrics.json)：四种级联码的存储时间和阈值通过表 I 全部 10 项，正文的最低阶估计和低估比例通过 8 项。 限制：未核对全部有限层曲线。二阶系数来自原文。
+
+可复用源码：
+
+- 现有材料中尚未确认对应源码；下列工具建议仍需选定版本和验证，不表示作者提供了实现。
+
+可实现部分：解码映射的不动点给出四种码的存储时间和总错误概率阈值，再比较最低阶估计。
+
+缺少的条件：未核对全部有限层曲线。二阶系数来自原文。
+
+比较方式与限制：第 8–11 页，式 (40)–(46)、表 I 和最低阶估计。判据与预算见随运行保存的 protocol.md。
+
+来源与版本：
+
+- [arXiv:quant-ph/0206061v1，2002-06-11](https://arxiv.org/pdf/quant-ph/0206061v1)：第 8–11 页，式 (40)–(46)、表 I 和最低阶估计

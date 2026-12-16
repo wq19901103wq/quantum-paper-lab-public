@@ -7822,6 +7822,90 @@ Plot paper markers and simulations without filling unreadable points.
 
 确认官方 ZIP 身份后展开需要的文件；默认存入忽略跟踪的上游目录。
 
+## [rahn.py](scripts/rahn.py)
+
+Exact concatenated-code thresholds from Rahn, Doherty, and Mabuchi (2002).
+
+Scope: the ten Table I entries and the in-text lowest-order estimates on
+pp. 8-11 of quant-ph/0206061v1.  The channel is the independent symmetric
+depolarizing channel with Bloch eigenvalues
+
+    x = y = z = exp(-gamma*t) = 1 - 4*p/3,
+
+where p is the total error probability, so p = 3*(1 - exp(-gamma*t))/4.
+
+Only the Python standard library is used.  The command line writes metrics.json
+at --output and comparison.csv in the same directory.  No training, sampling,
+or author code is involved.
+
+### `_probability(x, name='x')`
+
+Validate a probability or channel eigenvalue in [0, 1].
+
+### `shor_p(x)`
+
+Shor single-level X recursion P(x) = 3*x**3/2 - x**9/2.
+
+### `shor_r(z)`
+
+Shor single-level Z recursion R(z) = (3*z/2 - z**3/2)**3.
+
+### `shor_prime_xy(x)`
+
+Even-level Shor' X recursion, R(P(x)), after single-level swap.
+
+### `shor_prime_z(z)`
+
+Even-level Shor' Z recursion, P(R(z)), after single-level swap.
+
+### `steane_s(x)`
+
+Steane recursion S(x) = 7*x**3/4 - 3*x**7/4.
+
+### `five_qubit_u(x)`
+
+Five-qubit symmetric-axis recursion U(x) = 5*x**3/2 - 3*x**5/2.
+
+### `interior_fixed_point(fn, samples=4096)`
+
+Find the interior unstable fixed point of an increasing recursion.
+
+The recursion maps the channel eigenvalue x in [0, 1] to the next-level
+eigenvalue.  The fixed points x=0 and x=1 are excluded; the required
+interior root is where fn(x)-x changes from negative to positive.  A
+bracketed bisection then refines it to floating-point resolution.
+
+### `fixed_point_and_gamma(fn)`
+
+Return (x_star, gamma*t*) with x_star = exp(-gamma*t*).
+
+### `p_threshold_from_gamma(gamma_t)`
+
+Convert gamma*t to total error p = 3*(1 - exp(-gamma*t))/4.
+
+### `x_to_p(x)`
+
+Convert a channel eigenvalue x to total depolarizing error p.
+
+### `_comparison(condition, paper, calculated, tolerance, group, source, metric, units)`
+
+
+
+### `calculate()`
+
+Compute all selected comparisons without using reference values.
+
+### `write_results(output, result)`
+
+Write metrics.json at output and comparison.csv beside it.
+
+If output has no .json suffix it is treated as a directory containing
+metrics.json.  The metrics payload never records the output path.
+
+### `main(argv=None)`
+
+
+
 ## [read_graphqec_matching.py](scripts/read_graphqec_matching.py)
 
 Read the d=5 through d=11 closed markers on the lower left of S1 (Poppler 26.06).

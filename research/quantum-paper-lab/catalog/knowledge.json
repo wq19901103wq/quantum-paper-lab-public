@@ -6394,6 +6394,17 @@
         "noise-qec",
         "reproduction-methods"
       ]
+    },
+    {
+      "id": "rahn-comparison",
+      "path": "directions/qec/RAHN_COMPARISON.md",
+      "title": "Rahn 等，级联码的存储阈值",
+      "category": "implementation",
+      "summary": "解码映射的不动点给出四种码的存储时间和总错误概率阈值，再比较最低阶估计。",
+      "topic_ids": [
+        "noise-qec",
+        "reproduction-methods"
+      ]
     }
   ],
   "search_goal_groups": [
@@ -10303,7 +10314,8 @@
         "zen-weights-comparison",
         "fern-whaley-comparison",
         "fern-css-comparison",
-        "smith-smolin-comparison"
+        "smith-smolin-comparison",
+        "rahn-comparison"
       ],
       "relations": [
         {
@@ -10900,6 +10912,11 @@
           "catalog": "runs",
           "id": "qec-smith-smolin",
           "reason": "在相同物理信道下比较两组级联重复码与散列、单层和双层三条基线。"
+        },
+        {
+          "catalog": "runs",
+          "id": "qec-rahn",
+          "reason": "解码映射的不动点给出四种码的存储时间和总错误概率阈值，再比较最低阶估计。"
         }
       ]
     },
@@ -12571,7 +12588,8 @@
         "w-cohorts-comparison",
         "fern-whaley-comparison",
         "fern-css-comparison",
-        "smith-smolin-comparison"
+        "smith-smolin-comparison",
+        "rahn-comparison"
       ],
       "relations": [
         {
@@ -13808,6 +13826,11 @@
           "catalog": "runs",
           "id": "qec-smith-smolin",
           "reason": "在相同物理信道下比较两组级联重复码与散列、单层和双层三条基线。"
+        },
+        {
+          "catalog": "runs",
+          "id": "qec-rahn",
+          "reason": "解码映射的不动点给出四种码的存储时间和总错误概率阈值，再比较最低阶估计。"
         }
       ]
     },
@@ -31431,6 +31454,31 @@
         "role": "main",
         "pages": 4,
         "sha256": "7a15907271d31a6351c085bebc61c8902e4c574ddae186a211aa5d6ff40ac496"
+      }
+    },
+    {
+      "id": "arxiv:quant-ph/0206061",
+      "kind": "research-paper",
+      "title": "Exact Performance of Concatenated Quantum Codes",
+      "authors": [
+        "Benjamin Rahn",
+        "Andrew C. Doherty",
+        "Hideo Mabuchi"
+      ],
+      "url": "https://arxiv.org/abs/quant-ph/0206061",
+      "read_scope": "选读第 8–11 页，式 (40)–(46)、表 I 和最低阶估计。",
+      "paper_id": "arxiv:quant-ph/0206061",
+      "document_ids": [
+        "rahn-comparison"
+      ],
+      "version": "arXiv:quant-ph/0206061v1，2002-06-11",
+      "reading_level": "selected-sections",
+      "reading_url": "https://arxiv.org/pdf/quant-ph/0206061v1",
+      "reading_date": "2026-12-17",
+      "reading_file": {
+        "role": "main",
+        "pages": 13,
+        "sha256": "c28facdffec79c0b00b0d50d0b3ccecdcb118236e23dfb6e90d2a6c45b8c3428"
       }
     }
   ],
