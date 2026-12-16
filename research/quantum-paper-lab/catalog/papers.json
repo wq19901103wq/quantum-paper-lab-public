@@ -5709,6 +5709,47 @@
         "qec-fern-whaley"
       ],
       "implementation_summary": "表 III 有 27/30 格达标。三类信道在 n=1…9 的最高阈值分别来自 n=5、7、1。"
+    },
+    {
+      "id": "arxiv:quant-ph/0409084",
+      "title": "Generalized Performance of Concatenated Quantum Codes — A Dynamical Systems Approach",
+      "authors": [
+        "Jesse Fern",
+        "Julia Kempe",
+        "Slobodan N. Simić",
+        "Shankar Sastry"
+      ],
+      "paper_url": "https://doi.org/10.1109/TAC.2006.871942",
+      "reading_url": "https://arxiv.org/pdf/quant-ph/0409084v2",
+      "reading_version": "arXiv:quant-ph/0409084v2，2006-03-15",
+      "direction": "qec",
+      "platform": "七比特 CSS 码的级联量子信道",
+      "role": "method",
+      "collection_status": "reference",
+      "reading_scope": "fulltext-excerpts",
+      "implementation_status": "reference_run",
+      "paper_reproduced": false,
+      "code": [],
+      "author_code_status": "not_confirmed",
+      "reusable_part": "按原文二分量映射迭代，比较对角输入与单位圆边界的临界值。",
+      "missing_conditions": "轴上临界值、导数和一阶系数超差。原文中间精度未确认，未覆盖四分量迭代或其他码。",
+      "comparison_notes": "第 9–10 页，定理 5.12 附近的数值与第 VI.A.1 节。判据与预算见随运行保存的 protocol.md。",
+      "sources": [
+        {
+          "id": "arxiv:quant-ph/0409084",
+          "type": "preprint",
+          "url": "https://arxiv.org/pdf/quant-ph/0409084v2",
+          "version": "arXiv:quant-ph/0409084v2，2006-03-15",
+          "location": "第 9–10 页，定理 5.12 附近的数值与第 VI.A.1 节"
+        }
+      ],
+      "document_ids": [
+        "fern-css-comparison"
+      ],
+      "experiments": [
+        "qec-fern-css"
+      ],
+      "implementation_summary": "单位圆临界角 0.383571771 弧度与对应 b=0.927333872 达标。五项中通过两项。"
     }
   ]
 }

@@ -1,6 +1,6 @@
 # 逐篇实现清单
 
-共 65 篇，519 项运行记录（含本地模拟与分析）；完整复现 4 篇。
+共 66 篇，520 项运行记录（含本地模拟与分析）；完整复现 4 篇。
 
 查跨方向的论文、方法和原文，可打开 [AI × 量子计算逐篇书目](docs/AI_QUANTUM_PAPERS.md)。本表按实现登记统计。
 
@@ -13,14 +13,14 @@
 | [原子重排](directions/rearrangement/PAPERS.md) | 10 | 81 项运行记录；完整复现 0 篇 |
 | [成像、光镊生成与读出](directions/imaging-readout/PAPERS.md) | 7 | 48 项运行记录；完整复现 0 篇 |
 | [实验控制与自动优化](directions/control/PAPERS.md) | 28 | 202 项运行记录；完整复现 1 篇 |
-| [纠错与神经解码](directions/qec/PAPERS.md) | 18 | 175 项运行记录；完整复现 3 篇 |
+| [纠错与神经解码](directions/qec/PAPERS.md) | 19 | 176 项运行记录；完整复现 3 篇 |
 | [编译与调度](directions/compilation/PAPERS.md) | 2 | 13 项运行记录；完整复现 0 篇 |
 
 状态分布：
 
 - 配套基线已运行：5 篇。
 - 作者工程部分已运行：16 篇。
-- 参考实现已运行：35 篇。
+- 参考实现已运行：36 篇。
 - 尚缺实现条件：3 篇。
 - 背景与综述：2 篇。
 - 论文复现已核对：4 篇。
@@ -365,6 +365,7 @@
 - [Bluvstein 扩展数据图 8a 的共同解码条件](directions/qec/results/ed8a-envelope-20261216/metrics.json)：五组已有计数的固定比例混合不能同时满足六个原图窗口，其中三个窗口已构成冲突。 限制：考虑抽样区间后未决。尚不能排除真实概率的混合，原文时序和解码配置未确定。
 - [Bluvstein 等 ED8a 的解码设置](directions/qec/results/ed8a-rounds-20261215/metrics.json)：新增 400 万次采样。4 到 20 轮的 d3/d5 抑制比原图约 2.00→2.06，主方案 1.841→1.570。未分解图为 2.058→2.130，仅作诊断。 限制：更换匹配图能改变 d3/d5 的趋势，无法由此确定原文参数。
 - [Bluvstein 扩展数据图 8a 的整条曲线](directions/qec/results/ed8a-shape-20261216/metrics.json)：按计数中心，所有固定权重中最小的最大偏差在原图误差棒半长的 17.0405 至 17.0582 倍之间。 限制：图上半长的统计含义未知。考虑抽样误差的保守区间仍允许全部点相容。
+- [Fern 等的七比特码收敛边界](directions/qec/results/fern-css-20261217/metrics.json)：单位圆临界角 0.383571771 弧度与对应 b=0.927333872 达标。五项中通过两项。 限制：轴上临界值、导数和一阶系数超差。原文中间精度未确认，未覆盖四分量迭代或其他码。
 - [Fern 与 Whaley 表 III 的位翻转码阈值](directions/qec/results/fern-whaley-20261217/metrics.json)：表 III 有 27/30 格达标。三类信道在 n=1…9 的最高阈值分别来自 n=5、7、1。 限制：直接散列的退极化阈值和两个无限长阈值超差。尚未覆盖多层级联与蒙特卡洛结果。
 - [作者 BB72 + BP/OSD](directions/qec/results/graphqec-20261027-r2/metrics.json)：3 个噪声点各 128 shots；p=0.005 时逻辑块错误 19/128。 限制：历史小样本 BP+OSD 运行；后续神经与传统解码对照见 qec-graphqec-comparison，历史数值保持原样。
 - [Hu 等表 1 的 BB72 解码](directions/qec/results/graphqec-band-20261215/metrics.json)：新增 48 万次采样。三个低噪声点均在预定范围内。表 1 的每逻辑位每轮错误率为 0.665%，本次为 0.708296%，按作者锁定版本为 0.709657%。 限制：五个 BP+OSD 噪声点分别达到发布表的 8 万次样本量。没有复原按失败数和分布式时间同步停止的过程。其余基线点和全部神经网络点仍为小样本，其他码族、原预算训练和 CUDA 对照未完成。
