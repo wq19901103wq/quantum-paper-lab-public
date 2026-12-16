@@ -1,0 +1,74 @@
+{
+  "experiment": {
+    "id": "qec-fern-two-pauli",
+    "direction": "qec",
+    "environment": ".venv",
+    "script": "scripts/fern_two_pauli.py",
+    "scope": "五位内码接相位翻转外码，比较图 4 的 50 个整数点和表 VII 双 Pauli 列前三行。"
+  },
+  "date": "2026-12-17",
+  "status": "passed",
+  "status_scope": "execution",
+  "exit_code": 0,
+  "paper_id": "arxiv:0708.1597",
+  "paper_reproduced": false,
+  "scope": "五位内码接相位翻转外码，比较图 4 的 50 个整数点和表 VII 双 Pauli 列前三行。",
+  "result": "表 VII 双 Pauli 列前三行均达标。5 in 74 的阈值为 11.394252141218%，图 4 通过 2/50 点。",
+  "limitations": "图 4 峰位一致，峰高与表 VII 相差约 18.83 个线宽。搜索范围限于外码长 51 至 100。",
+  "python": "Python 3.11.15",
+  "dependencies": "Python standard library; Matplotlib 3.9.4 for the optional plot; NumPy 1.26.4 for the independent peak test",
+  "command": [
+    "python3",
+    "-B",
+    "scripts/fern_two_pauli.py",
+    "--output",
+    "replay/fern-two-pauli/metrics.json"
+  ],
+  "test_command": [
+    "python3",
+    "-B",
+    "-m",
+    "unittest",
+    "discover",
+    "-s",
+    "tests",
+    "-p",
+    "test_fern_two_pauli.py"
+  ],
+  "source_pdf_sha256": "931f38c6798ddbb80e069b4bb427a050d74e464dee62a3318f36a9031f438a26",
+  "sha256": {
+    "scripts/fern_two_pauli.py": "947669a0552456e411fe449d1cc3cce0880510b77145bed82fd924eb9bd89aa3",
+    "tests/test_fern_two_pauli.py": "ac1d914614a705487ef533d05aaa5067d462e1e067a0d2a206786a31850e40fc",
+    "results/fern-two-pauli-20261217/metrics.json": "7e472c6137f02704a38f0fc62843cb5b62017011ba0e849da9271bf83fb1655d",
+    "results/fern-two-pauli-20261217/comparison.csv": "3c3568cb35f03110b85d8a331d1e013f69459d36038563716b2c146724bc1acc",
+    "results/fern-two-pauli-20261217/protocol.md": "b43919709e458c5d1377e4b758c75237b7a3cb475311a9ecc4a2918d61c29a2b",
+    "scripts/fern_whaley.py": "2699a842a4e6cc4c15e2f303c89471091bb265a9f96723e2f581baabc3eb3cec",
+    "scripts/cat_capacity.py": "f665914bb3917154cf1b4eea489ec523841da300f108898fd67bd086f43da01a",
+    "tests/test_fern_two_peak.py": "ecdb5bf01da2e3f95eb7e823bf0481a5afb878d02a2843f425efcf4e4cfb201a",
+    "results/fern-two-pauli-20261217/comparison.png": "4dc630522eb07150b8f9fbc54dc99e6806b22bbf5e1992805f85fe3a92034425"
+  },
+  "reproduction_guide": "FERN_TWO_PAULI_COMPARISON.md",
+  "plot_command": [
+    "python3",
+    "-B",
+    "scripts/fern_two_pauli.py",
+    "--output",
+    "replay/fern-two-pauli/metrics.json",
+    "--plot"
+  ],
+  "two_eps_sha256": {
+    "v2": "37c0d467b4b9d99f829bb94e57d4d6475b3c180860e26388a0bf0296c345932f",
+    "v3": "1e49397eaea11fa450e534e3d03ef93154013f47b7d2e8f5c7ea2264cffcd38a"
+  },
+  "peak_check_command": [
+    "python3",
+    "-B",
+    "-m",
+    "unittest",
+    "discover",
+    "-s",
+    "tests",
+    "-p",
+    "test_fern_two_peak.py"
+  ]
+}

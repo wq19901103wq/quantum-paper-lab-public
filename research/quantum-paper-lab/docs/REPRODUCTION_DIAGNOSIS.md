@@ -1361,3 +1361,5 @@ AtomFlow 原文表 I 的重排与出包耗时为 22.3 ms（100 MHz 下 2,230,000
 **长码的逻辑熵可能在浮点数中提前等于 1。** Fern 与 Whaley 表 VI 的独立噪声下，将熵减一写成相位条件熵减逻辑奇偶信息。在内码长 1、外码长 7 的阈值处，外码长 256 的熵显示为 1，稳定计算的残差下界仍为正，约 6.96×10⁻⁵³。以级数余项检查符号，再用 3,081 项有限求和核对 5 位内码配 77 位外码的最优点。初版把一张表通过写成了整篇通过，已将表格、搜索范围与整篇状态分开。 [原文对照](../directions/qec/FERN_INDEPENDENT_COMPARISON.md) · [逐项差值](../directions/qec/results/fern-independent-20261217/comparison.csv)
 
 **临界输入不一定是不动点。** Fern 表 IV 五比特码在边界处的初始三轴不同，首次迭代最大变化约 0.06547。独立枚举 1,024 种 Pauli 错误后，56 个五次插值节点与原文映射完全一致。初次用同一变量的两个端点分别估计多项式正负项，四层下界低到 0.81649657828，无法判断。改用单调性和凹性，向外取整后下界仍高于 0.81649658293，超过对称不动点。整个印数区间都收敛到恒等信道，保留超差。 [原文对照](../directions/qec/FERN_UNOPTIMIZED_COMPARISON.md) · [逐项差值](../directions/qec/results/fern-unoptimized-20261217/comparison.csv)
+
+**峰位吻合时再单独核对峰高。** Fern 与 Whaley 图 4 的双 Pauli 阈值与表 VII 同在外码长 74 取最大，但原图低了约 18.83 个线宽。最初读取 v3 后又核对 v2，50 个点的差异都在两版合计取整区间内。按内综合征与相位把 74 个块分为六类，逐项求和，无须依赖积分或级数。表值的取整两端熵差异号，图示峰值处仍为负。保留两版差异和 48 个超差点。 [原文对照](../directions/qec/FERN_TWO_PAULI_COMPARISON.md) · [逐项差值](../directions/qec/results/fern-two-pauli-20261217/comparison.csv)

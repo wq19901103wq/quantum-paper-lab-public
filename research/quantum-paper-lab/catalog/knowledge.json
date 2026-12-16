@@ -6471,6 +6471,17 @@
         "noise-qec",
         "reproduction-methods"
       ]
+    },
+    {
+      "id": "fern-two-pauli-comparison",
+      "path": "directions/qec/FERN_TWO_PAULI_COMPARISON.md",
+      "title": "Fern 与 Whaley，双 Pauli 噪声下的级联码",
+      "category": "implementation",
+      "summary": "五位内码接相位翻转外码，比较图 4 的 50 个整数点和表 VII 双 Pauli 列前三行。",
+      "topic_ids": [
+        "noise-qec",
+        "reproduction-methods"
+      ]
     }
   ],
   "search_goal_groups": [
@@ -10392,7 +10403,8 @@
         "fern-depolarizing-comparison",
         "rahn-curves-comparison",
         "fern-independent-comparison",
-        "fern-unoptimized-comparison"
+        "fern-unoptimized-comparison",
+        "fern-two-pauli-comparison"
       ],
       "relations": [
         {
@@ -11024,6 +11036,11 @@
           "catalog": "runs",
           "id": "qec-fern-unoptimized",
           "reason": "按完整三轴映射复算五比特码与七比特码的非自适应级联边界。"
+        },
+        {
+          "catalog": "runs",
+          "id": "qec-fern-two-pauli",
+          "reason": "五位内码接相位翻转外码，比较图 4 的 50 个整数点和表 VII 双 Pauli 列前三行。"
         }
       ]
     },
@@ -12702,7 +12719,8 @@
         "fern-depolarizing-comparison",
         "rahn-curves-comparison",
         "fern-independent-comparison",
-        "fern-unoptimized-comparison"
+        "fern-unoptimized-comparison",
+        "fern-two-pauli-comparison"
       ],
       "relations": [
         {
@@ -13974,6 +13992,11 @@
           "catalog": "runs",
           "id": "qec-fern-unoptimized",
           "reason": "按完整三轴映射复算五比特码与七比特码的非自适应级联边界。"
+        },
+        {
+          "catalog": "runs",
+          "id": "qec-fern-two-pauli",
+          "reason": "五位内码接相位翻转外码，比较图 4 的 50 个整数点和表 VII 双 Pauli 列前三行。"
         }
       ]
     },
@@ -31534,12 +31557,13 @@
         "K. Birgitta Whaley"
       ],
       "url": "https://arxiv.org/abs/0708.1597",
-      "read_scope": "选读第 5 页表 III、第 7 页命题 3。、第 5 页图 2、第 6 页表 V 前五行、第 6 页表 VI 及独立噪声段",
+      "read_scope": "选读第 5 页表 III、第 7 页命题 3。、第 5 页图 2、第 6 页表 V 前五行、第 6 页表 VI 及独立噪声段、第 7 页表 VII 双 Pauli 列及第 8 页图 4",
       "paper_id": "arxiv:0708.1597",
       "document_ids": [
         "fern-whaley-comparison",
         "fern-depolarizing-comparison",
-        "fern-independent-comparison"
+        "fern-independent-comparison",
+        "fern-two-pauli-comparison"
       ],
       "version": "arXiv:0708.1597v3，2008-10-08",
       "reading_level": "selected-sections",
