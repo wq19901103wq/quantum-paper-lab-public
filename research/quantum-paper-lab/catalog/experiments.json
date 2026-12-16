@@ -1903,6 +1903,13 @@
       "scope": "复用 1,600 万次样本，检验三种解码器的固定权重能否同时解释 60 个抑制比。"
     },
     {
+      "id": "qec-fern-adaptive",
+      "direction": "qec",
+      "environment": ".venv",
+      "script": "scripts/fern_adaptive.py",
+      "scope": "比较两种 Pauli 信道下物理熵和按综合征加权的逻辑熵达到一比特的临界噪声。"
+    },
+    {
       "id": "qec-fern-css",
       "direction": "qec",
       "environment": ".venv",

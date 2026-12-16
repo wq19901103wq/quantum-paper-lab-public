@@ -1,6 +1,6 @@
 # 逐篇实现清单
 
-共 69 篇，524 项运行记录（含本地模拟与分析）；完整复现 4 篇。
+共 70 篇，525 项运行记录（含本地模拟与分析）；完整复现 4 篇。
 
 查跨方向的论文、方法和原文，可打开 [AI × 量子计算逐篇书目](docs/AI_QUANTUM_PAPERS.md)。本表按实现登记统计。
 
@@ -13,14 +13,14 @@
 | [原子重排](directions/rearrangement/PAPERS.md) | 10 | 81 项运行记录；完整复现 0 篇 |
 | [成像、光镊生成与读出](directions/imaging-readout/PAPERS.md) | 7 | 48 项运行记录；完整复现 0 篇 |
 | [实验控制与自动优化](directions/control/PAPERS.md) | 28 | 202 项运行记录；完整复现 1 篇 |
-| [纠错与神经解码](directions/qec/PAPERS.md) | 22 | 180 项运行记录；完整复现 3 篇 |
+| [纠错与神经解码](directions/qec/PAPERS.md) | 23 | 181 项运行记录；完整复现 3 篇 |
 | [编译与调度](directions/compilation/PAPERS.md) | 2 | 13 项运行记录；完整复现 0 篇 |
 
 状态分布：
 
 - 配套基线已运行：5 篇。
 - 作者工程部分已运行：16 篇。
-- 参考实现已运行：39 篇。
+- 参考实现已运行：40 篇。
 - 尚缺实现条件：3 篇。
 - 背景与综述：2 篇。
 - 论文复现已核对：4 篇。
@@ -365,6 +365,7 @@
 - [Bluvstein 扩展数据图 8a 的共同解码条件](directions/qec/results/ed8a-envelope-20261216/metrics.json)：五组已有计数的固定比例混合不能同时满足六个原图窗口，其中三个窗口已构成冲突。 限制：考虑抽样区间后未决。尚不能排除真实概率的混合，原文时序和解码配置未确定。
 - [Bluvstein 等 ED8a 的解码设置](directions/qec/results/ed8a-rounds-20261215/metrics.json)：新增 400 万次采样。4 到 20 轮的 d3/d5 抑制比原图约 2.00→2.06，主方案 1.841→1.570。未分解图为 2.058→2.130，仅作诊断。 限制：更换匹配图能改变 d3/d5 的趋势，无法由此确定原文参数。
 - [Bluvstein 扩展数据图 8a 的整条曲线](directions/qec/results/ed8a-shape-20261216/metrics.json)：按计数中心，所有固定权重中最小的最大偏差在原图误差棒半长的 17.0405 至 17.0582 倍之间。 限制：图上半长的统计含义未知。考虑抽样误差的保守区间仍允许全部点相容。
+- [Fern，自适应级联的临界噪声](directions/qec/results/fern-adaptive-20261217/metrics.json)：表 III、IV 的前三级通过 10/12 格，第一和第二层全部 8 格通过。表 III 第 0 层两码共享的物理熵阈值为 6.309654164%，低于原文 6.30965616%。 限制：未复算高层蒙特卡洛、无穷级联和未优化基线。表 III 物理熵基线超差。
 - [Fern 等的七比特码收敛边界](directions/qec/results/fern-css-20261217/metrics.json)：单位圆临界角 0.383571771 弧度与对应 b=0.927333872 达标。五项中通过两项。 限制：轴上临界值、导数和一阶系数超差。原文中间精度未确认，未覆盖四分量迭代或其他码。
 - [Fern 与 Whaley 表 III 的位翻转码阈值](directions/qec/results/fern-whaley-20261217/metrics.json)：表 III 有 27/30 格达标。三类信道在 n=1…9 的最高阈值分别来自 n=5、7、1。 限制：直接散列的退极化阈值和两个无限长阈值超差。尚未覆盖多层级联与蒙特卡洛结果。
 - [作者 BB72 + BP/OSD](directions/qec/results/graphqec-20261027-r2/metrics.json)：3 个噪声点各 128 shots；p=0.005 时逻辑块错误 19/128。 限制：历史小样本 BP+OSD 运行；后续神经与传统解码对照见 qec-graphqec-comparison，历史数值保持原样。
