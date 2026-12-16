@@ -6548,6 +6548,17 @@
         "noise-qec",
         "reproduction-methods"
       ]
+    },
+    {
+      "id": "fern-smoothing-comparison",
+      "path": "directions/qec/FERN_SMOOTHING_COMPARISON.md",
+      "title": "Fern 与 Whaley，图 2 和图 4 的整数阈值与绘图曲线",
+      "category": "implementation",
+      "summary": "用两种噪声下各 100 个整数码阈值预测两版图的 Bézier 曲线。",
+      "topic_ids": [
+        "noise-qec",
+        "reproduction-methods"
+      ]
     }
   ],
   "search_goal_groups": [
@@ -10476,7 +10487,8 @@
         "fern-levels-comparison",
         "fern-recovery-comparison",
         "fern-optimal-comparison",
-        "fern-geometry-comparison"
+        "fern-geometry-comparison",
+        "fern-smoothing-comparison"
       ],
       "relations": [
         {
@@ -11143,6 +11155,11 @@
           "catalog": "runs",
           "id": "qec-fern-geometry",
           "reason": "读取两幅图的对称线交点，重算放大图各交点两侧的理论端点。"
+        },
+        {
+          "catalog": "runs",
+          "id": "qec-fern-smoothing",
+          "reason": "用两种噪声下各 100 个整数码阈值预测两版图的 Bézier 曲线。"
         }
       ]
     },
@@ -12828,7 +12845,8 @@
         "fern-levels-comparison",
         "fern-recovery-comparison",
         "fern-optimal-comparison",
-        "fern-geometry-comparison"
+        "fern-geometry-comparison",
+        "fern-smoothing-comparison"
       ],
       "relations": [
         {
@@ -14135,6 +14153,11 @@
           "catalog": "runs",
           "id": "qec-fern-geometry",
           "reason": "读取两幅图的对称线交点，重算放大图各交点两侧的理论端点。"
+        },
+        {
+          "catalog": "runs",
+          "id": "qec-fern-smoothing",
+          "reason": "用两种噪声下各 100 个整数码阈值预测两版图的 Bézier 曲线。"
         }
       ]
     },
@@ -31695,7 +31718,7 @@
         "K. Birgitta Whaley"
       ],
       "url": "https://arxiv.org/abs/0708.1597",
-      "read_scope": "选读第 5 页表 III、第 7 页命题 3。、第 5 页图 2、第 6 页表 V 前五行、第 6 页表 VI 及独立噪声段、第 7 页表 VII 双 Pauli 列及第 8 页图 4、第 7 页表 VII 与表 VIII 的前三行、第 4 页表 II 第 0 至 7 级、第 5 页表 IV 及其正文引数、第 8 页图 3 的交点及邻近端点",
+      "read_scope": "选读第 5 页表 III、第 7 页命题 3。、第 5 页图 2、第 6 页表 V 前五行、第 6 页表 VI 及独立噪声段、第 7 页表 VII 双 Pauli 列及第 8 页图 4、第 7 页表 VII 与表 VIII 的前三行、第 4 页表 II 第 0 至 7 级、第 5 页表 IV 及其正文引数、第 8 页图 3 的交点及邻近端点、v2、v3 第 5、8 页图 2 与图 4 的曲线及图框",
       "paper_id": "arxiv:0708.1597",
       "document_ids": [
         "fern-whaley-comparison",
@@ -31705,7 +31728,8 @@
         "fern-bounds-comparison",
         "fern-levels-comparison",
         "fern-optimal-comparison",
-        "fern-geometry-comparison"
+        "fern-geometry-comparison",
+        "fern-smoothing-comparison"
       ],
       "version": "arXiv:0708.1597v3，2008-10-08",
       "reading_level": "selected-sections",

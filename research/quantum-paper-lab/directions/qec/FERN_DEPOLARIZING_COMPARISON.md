@@ -2,6 +2,8 @@
 
 **外码长 51 时，本次算得阈值 6.37338273005%，与表 V 的 6.37338273% 一致。** 表 V 前五行有四行达到原表精度，图 2 的 81 个点却只有末尾 10 个点在半线宽内。图表在同一横坐标上给出了不同读数。
 
+后续[绘图诊断](FERN_SMOOTHING_COMPARISON.md)用同一组整数阈值做 Bézier 平滑，两版各 81 个纵坐标均在取整范围内。下文保留整数码阈值的直接比较。
+
 ![上图比较图 2、表 V 和本次精算结果，下图显示各点的差值与原图半线宽。](results/fern-depolarizing-20261217/comparison.png)
 
 [原文第 5 页图 2](https://arxiv.org/pdf/0708.1597v3#page=5) · [第 6 页表 V](https://arxiv.org/pdf/0708.1597v3#page=6) · [计算约定](results/fern-depolarizing-20261217/protocol.md) · [全部差值](results/fern-depolarizing-20261217/comparison.csv) · [指标和有限求和](results/fern-depolarizing-20261217/metrics.json) · [运行说明](results/fern-depolarizing-20261217/run.json)

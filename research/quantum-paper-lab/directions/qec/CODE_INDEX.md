@@ -5785,6 +5785,34 @@ Independent 70-digit root, conditions and iteration at selected cases.
 
 
 
+## [fern_smoothing.py](scripts/fern_smoothing.py)
+
+Post-hoc rendering check for Fern and Whaley Figures 2 and 4.
+
+### `previous(name)`
+
+
+
+### `bezier(values, t)`
+
+Evaluate a Bernstein polynomial. Control ordinates stay unchanged.
+
+### `clipped_start(values)`
+
+The first visible point in Fig. 4 lies between two output samples.
+
+### `controls(fig)`
+
+
+
+### `calculate()`
+
+
+
+### `main()`
+
+
+
 ## [fern_two_pauli.py](scripts/fern_two_pauli.py)
 
 Fern--Whaley Fig. 4 and Table VII two-Pauli thresholds, without sampling.

@@ -2,6 +2,8 @@
 
 **表 VII 前三行 3/3 达标，图 4 的 50 个整数点只有 2 个达标。** 按未舍入阈值在 `n2=51..100` 内选出的最佳长度是 **74**，最佳阈值为 **0.11394252141218231（11.394252141218%）**。图上的峰位也在 74，但峰高与表 VII 不相容。
 
+后续[绘图诊断](FERN_SMOOTHING_COMPARISON.md)用同一组整数阈值做 Bézier 平滑，两版各 50 个纵坐标均在取整范围内。下文保留整数码阈值的直接比较。
+
 [原文第 8 页图 4](https://arxiv.org/pdf/0708.1597v3#page=8) · [第 7 页表 VII](https://arxiv.org/pdf/0708.1597v3#page=7) · [事前计算约定](results/fern-two-pauli-20261217/protocol.md) · [脚本](scripts/fern_two_pauli.py) · [测试](tests/test_fern_two_pauli.py)
 
 ## 表 VII 双 Pauli 列

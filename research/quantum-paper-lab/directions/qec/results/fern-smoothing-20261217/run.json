@@ -1,0 +1,61 @@
+{
+  "experiment": {
+    "id": "qec-fern-smoothing",
+    "direction": "qec",
+    "environment": ".venv",
+    "script": "scripts/fern_smoothing.py",
+    "scope": "用两种噪声下各 100 个整数码阈值预测两版图的 Bézier 曲线。"
+  },
+  "date": "2026-12-17",
+  "status": "passed",
+  "status_scope": "execution",
+  "exit_code": 0,
+  "paper_id": "arxiv:0708.1597",
+  "paper_reproduced": false,
+  "scope": "用两种噪声下各 100 个整数码阈值预测两版图的 Bézier 曲线。",
+  "result": "图 2、图 4 直接比较阈值仍为 10/81 和 2/50。平滑后两版各 131 个纵坐标全部吻合，图 2 峰位由 51 移至 52。",
+  "limitations": "平滑仅解释绘图差异，作者命令和数据文件未取得。",
+  "python": "Python 3.11.15",
+  "dependencies": "Python standard library",
+  "command": [
+    "python3",
+    "-B",
+    "scripts/fern_smoothing.py",
+    "--output",
+    "replay/fern-smoothing/metrics.json"
+  ],
+  "test_command": [
+    "python3",
+    "-B",
+    "-m",
+    "unittest",
+    "discover",
+    "-s",
+    "tests",
+    "-p",
+    "test_fern_smoothing.py"
+  ],
+  "source_pdf_sha256": "931f38c6798ddbb80e069b4bb427a050d74e464dee62a3318f36a9031f438a26",
+  "sha256": {
+    "scripts/fern_smoothing.py": "6d5d000cfeb7b51be19b380bb73f88c465c0b84c06c1eba2dc25c44323ccc918",
+    "tests/test_fern_smoothing.py": "fc024ff7e6077f33a0576231c744599ce9a9167f91c2254a21a3cd293003f747",
+    "results/fern-smoothing-20261217/metrics.json": "459fa05fe3a88230f115a8504c5dd0728e74824925eb40c44f7981f86d8dcae5",
+    "results/fern-smoothing-20261217/comparison.csv": "b8acd2015bc4f3df6b61bf7c62f08088eb87b19223a0bd19e45ac913fc59e982",
+    "results/fern-smoothing-20261217/protocol.md": "cef95945c285871c45f7a0879cf8d81a21f8e3c8a22128f599f90ac5020a0eef",
+    "scripts/fern_depolarizing.py": "48c77ae38147cbc456a8d567bdaafc18f4c54b074ccc8a0300e3c13fd1d16d30",
+    "scripts/fern_two_pauli.py": "947669a0552456e411fe449d1cc3cce0880510b77145bed82fd924eb9bd89aa3",
+    "scripts/fern_whaley.py": "2699a842a4e6cc4c15e2f303c89471091bb265a9f96723e2f581baabc3eb3cec",
+    "scripts/smith_smolin.py": "1040d33b6ac68ed0cd1e764aec4bb589d5d24833c7c28061c3093227c76d9fb1",
+    "scripts/cat_capacity.py": "f665914bb3917154cf1b4eea489ec523841da300f108898fd67bd086f43da01a",
+    "results/fern-levels-20261217/comparison.csv": "9d067caecf5d82f2daf2b0629a91c392251cac9a06f57239e1b9bb019c696713",
+    "results/fern-depolarizing-20261217/comparison.csv": "aec110b154e66d383bb494d24b28798cdad8534695c98947373d713372eb9674",
+    "results/fern-two-pauli-20261217/comparison.csv": "3c3568cb35f03110b85d8a331d1e013f69459d36038563716b2c146724bc1acc"
+  },
+  "reproduction_guide": "FERN_SMOOTHING_COMPARISON.md",
+  "source_eps_sha256": {
+    "v2_depol": "4372227d57c834b0ea0f28fb9e09e64693364d6fb1891dbc86eea704b708f88d",
+    "v2_two": "37c0d467b4b9d99f829bb94e57d4d6475b3c180860e26388a0bf0296c345932f",
+    "v3_depol": "299803fbc72a859af3f377b8943bec0c029fa16d90e4b6e03abb9dd3f6880f03",
+    "v3_two": "1e49397eaea11fa450e534e3d03ef93154013f47b7d2e8f5c7ea2264cffcd38a"
+  }
+}
