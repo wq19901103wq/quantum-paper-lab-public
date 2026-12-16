@@ -10951,6 +10951,38 @@ optimizer, EMA, minibatch permutation and RNG state, allowing exact resumption.
 
 
 
+## [train_yan_large.py](scripts/train_yan_large.py)
+
+Yan et al. Fig. 3a, d=3, Large CNN. Retain one atomic epoch checkpoint per seed.
+
+### `sha(path)`
+
+
+
+### `large(q, circuit)`
+
+
+
+### `save_state(path, model, opt, step, best, history, device)`
+
+
+
+### `restore(path, model, opt, device)`
+
+
+
+### `train(q, circuit, config, sets, mwpm, seed, device, job)`
+
+
+
+### `train.to_device(batch)`
+
+
+
+### `main()`
+
+
+
 ## [waiting_cost.py](scripts/waiting_cost.py)
 
 复用延迟丢失样本，解析扫描假设下游存储代价；不是新增量子电路。
@@ -11118,6 +11150,46 @@ Local serial service trace; published incremental latency is fixed.
 
 
 ### `compute.compare(name, original, computed, tolerance, unit, relation='equal')`
+
+
+
+### `main()`
+
+
+
+## [yan_large_compare.py](scripts/yan_large_compare.py)
+
+Compare Yan Fig. 3a only after all three Large training runs have stopped.
+
+### `read(path)`
+
+
+
+### `percentage(y)`
+
+
+
+### `compare(metric, local)`
+
+
+
+### `check_signature(sig)`
+
+
+
+### `evaluate_history(rows, seed, complete=True)`
+
+
+
+### `validate_counts(row, baseline)`
+
+
+
+### `check_raw(folder, records)`
+
+Audit the actual archived binary predictions before exporting small JSON totals.
+
+### `summarize(folder, raw=False)`
 
 
 
