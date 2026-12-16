@@ -1,6 +1,6 @@
 # 逐篇实现清单
 
-共 64 篇，485 项运行记录（含本地模拟与分析）；完整复现 4 篇。
+共 64 篇，487 项运行记录（含本地模拟与分析）；完整复现 4 篇。
 
 查跨方向的论文、方法和原文，可打开 [AI × 量子计算逐篇书目](docs/AI_QUANTUM_PAPERS.md)。本表按实现登记统计。
 
@@ -11,8 +11,8 @@
 | 方向 | 篇数 | 当前状态 |
 | --- | ---: | --- |
 | [原子重排](directions/rearrangement/PAPERS.md) | 10 | 77 项运行记录；完整复现 0 篇 |
-| [成像、光镊生成与读出](directions/imaging-readout/PAPERS.md) | 7 | 45 项运行记录；完整复现 0 篇 |
-| [实验控制与自动优化](directions/control/PAPERS.md) | 28 | 191 项运行记录；完整复现 1 篇 |
+| [成像、光镊生成与读出](directions/imaging-readout/PAPERS.md) | 7 | 46 项运行记录；完整复现 0 篇 |
+| [实验控制与自动优化](directions/control/PAPERS.md) | 28 | 192 项运行记录；完整复现 1 篇 |
 | [纠错与神经解码](directions/qec/PAPERS.md) | 17 | 159 项运行记录；完整复现 3 篇 |
 | [编译与调度](directions/compilation/PAPERS.md) | 2 | 13 项运行记录；完整复现 0 篇 |
 
@@ -20,8 +20,8 @@
 
 - 配套基线已运行：5 篇。
 - 作者工程部分已运行：16 篇。
-- 参考实现已运行：33 篇。
-- 尚缺实现条件：4 篇。
+- 参考实现已运行：34 篇。
+- 尚缺实现条件：3 篇。
 - 背景与综述：2 篇。
 - 论文复现已核对：4 篇。
 
@@ -512,3 +512,5 @@
 - [Winklmann 图 6、7、10 的成像方差](directions/imaging-readout/results/detection-excess-20261216/metrics.json)：81×81 窗口下的空位方差可以用同一常数校正，但要同时解释占据方差，最小偏差仍达原图半线宽的 2.213 倍。 限制：三类残差模型均未解释全部曝光档，未确认原相机和拟合配置。
 - [Deutsch 图 2 与近边界的提纯倍率](directions/qec/results/dejmps-pools-20261216/metrics.json)：图 2 的 11 点均达标。初始保真度从 0.50 到 0.55 时，全部整数池的倍率至多 793.425，比正文约千倍的中心值至少低 206.575。 限制：连续区间上界只适用于双方固定十轮，原文的倍率比较条件仍不明确。
 - [Duan、Wang 与 Kimble 图 3D 的相位与损失](directions/control/results/neutral-continuum-20261216/metrics.json)：原图 8 点都在解析下界之下。时变双原子的原图值为 0.075154，损失至少为 0.097476。改变初相位分布无法消除差异。 限制：结论限于等权活跃子集、指定脉冲和振幅衰减 a=1，不能确定作者实际使用的衰减约定。
+- [Zhou 等图 3 的单光子贝叶斯读出](directions/imaging-readout/results/zhou-em-20261216/metrics.json)：按图注取六个时点，25、12.5 和 6 ms 的平均保真度分别为 99.7766%、99.1400% 和 98.8748%，均达到印刷精度。11 列后验最大总变差为 4.56×10⁻⁹。 限制：按图 3c–e 的计数推得的末轮布居比图 3a 低 0.004299。只重算公开数据，未训练神经网络。
+- [Peters 修订图 4d 的控制器运算量](directions/control/results/peters-operations-20261216/metrics.json)：按作者分项重建的粒子滤波核心为 39,893,504 次，与表相同。计入逐步更新的噪声后，Kalman 为 336 次，比图中估算少 70 次。 限制：运算量为估算，高温仿射曲线仍有三个时点超差。

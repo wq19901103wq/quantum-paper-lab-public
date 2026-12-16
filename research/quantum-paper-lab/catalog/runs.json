@@ -5014,6 +5014,26 @@
       "metrics_path": "directions/control/results/neutral-continuum-20261216/metrics.json",
       "run_path": "directions/control/results/neutral-continuum-20261216/run.json",
       "paper_reproduced": false
+    },
+    {
+      "id": "imaging-readout-zhou-em",
+      "direction": "imaging-readout",
+      "title": "Zhou 等图 3 的单光子贝叶斯读出",
+      "summary": "按图注取六个时点，25、12.5 和 6 ms 的平均保真度分别为 99.7766%、99.1400% 和 98.8748%，均达到印刷精度。11 列后验最大总变差为 4.56×10⁻⁹。",
+      "limitations": "按图 3c–e 的计数推得的末轮布居比图 3a 低 0.004299。只重算公开数据，未训练神经网络。",
+      "metrics_path": "directions/imaging-readout/results/zhou-em-20261216/metrics.json",
+      "run_path": "directions/imaging-readout/results/zhou-em-20261216/run.json",
+      "paper_reproduced": false
+    },
+    {
+      "id": "control-peters-operations",
+      "direction": "control",
+      "title": "Peters 修订图 4d 的控制器运算量",
+      "summary": "按作者分项重建的粒子滤波核心为 39,893,504 次，与表相同。计入逐步更新的噪声后，Kalman 为 336 次，比图中估算少 70 次。",
+      "limitations": "运算量为估算，高温仿射曲线仍有三个时点超差。",
+      "metrics_path": "directions/control/results/peters-operations-20261216/metrics.json",
+      "run_path": "directions/control/results/peters-operations-20261216/run.json",
+      "paper_reproduced": false
     }
   ]
 }

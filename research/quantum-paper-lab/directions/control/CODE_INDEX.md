@@ -6119,6 +6119,110 @@ Replay Peters Fig. 4c with the second 64x64 linear map evaluated in row blocks.
 
 
 
+## [peters_operations.py](scripts/peters_operations.py)
+
+Structural operation counts for the six Peters revised Fig. 4d controllers.
+
+Pure standard library. Counts one forward control update and compares it with
+the supplied author operations.json; the energy/retention Pareto view is only
+a local diagnostic using archived AuthorFig4.json. Not a latency measurement.
+
+### `class Counter()`
+
+
+
+### `Counter.__init__(self)`
+
+
+
+### `Counter.add(self, label, ops)`
+
+
+
+### `Counter.total(self)`
+
+
+
+### `mm(rows, inner, cols)`
+
+Dense m x k times k x n: m*n*k multiplications and m*n*(k-1) additions.
+
+### `add_depth(c)`
+
+
+
+### `add_preprocessing(c)`
+
+
+
+### `count_differentiator()`
+
+
+
+### `count_affine()`
+
+
+
+### `count_mlp(hidden)`
+
+
+
+### `count_kalman()`
+
+
+
+### `source_update()`
+
+Cross-check the estimation assumptions against the pinned controller loops.
+
+### `source_update.calls(duration, size)`
+
+
+
+### `count_particle(basis=None)`
+
+
+
+### `compute_counts()`
+
+
+
+### `sha256_file(path)`
+
+
+
+### `max_numeric_diff(a, b, prefix='')`
+
+
+
+### `read_fig4(data)`
+
+
+
+### `dominates(a, b, objectives)`
+
+
+
+### `nondominated(records, objectives)`
+
+
+
+### `pareto_diagnostics(records)`
+
+
+
+### `build_metrics(root)`
+
+
+
+### `write_csv(path, metrics)`
+
+
+
+### `main()`
+
+
+
 ## [peters_particle_search.py](scripts/peters_particle_search.py)
 
 Run the author's particle search, journaling its eight-episode tasks between stage writes.

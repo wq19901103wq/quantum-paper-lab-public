@@ -6160,6 +6160,26 @@
         "quantum-networks",
         "reproduction-methods"
       ]
+    },
+    {
+      "id": "zhou-em-comparison",
+      "path": "directions/imaging-readout/ZHOU_EM_COMPARISON.md",
+      "title": "Zhou 等图 3 的单光子贝叶斯读出",
+      "category": "implementation",
+      "summary": "从公开计数重算十轮 EM，再比较图 3b 的保真度和图 3f 的计时斜率。",
+      "topic_ids": [
+        "imaging-readout"
+      ]
+    },
+    {
+      "id": "peters-operations-comparison",
+      "path": "directions/control/PETERS_OPERATIONS_COMPARISON.md",
+      "title": "Peters 修订图 4d 的控制器运算量",
+      "category": "implementation",
+      "summary": "按六种控制器结构计算单次更新成本，对照作者估算表和同版源码。",
+      "topic_ids": [
+        "quantum-control"
+      ]
     }
   ],
   "search_goal_groups": [
@@ -11195,7 +11215,8 @@
         "detection-half-comparison",
         "detection-background-comparison",
         "detection-aperture-comparison",
-        "detection-excess-comparison"
+        "detection-excess-comparison",
+        "zhou-em-comparison"
       ],
       "relations": [
         {
@@ -11357,6 +11378,11 @@
           "catalog": "runs",
           "id": "imaging-readout-detection-excess",
           "reason": "对七种算法或参数设置检验共享读出偏差与占据位点额外的线性、二次曝光项。"
+        },
+        {
+          "catalog": "runs",
+          "id": "imaging-readout-zhou-em",
+          "reason": "从公开计数重算十轮 EM，再比较图 3b 的保真度和图 3f 的计时斜率。"
         }
       ]
     },
@@ -11604,7 +11630,8 @@
         "ghz-retry-comparison",
         "robust-compatibility-comparison",
         "takeno-threshold-comparison",
-        "robust-dopri-comparison"
+        "robust-dopri-comparison",
+        "peters-operations-comparison"
       ],
       "relations": [
         {
@@ -11856,6 +11883,11 @@
           "catalog": "runs",
           "id": "control-robust-dopri",
           "reason": "对图 6 反读的 11 组脉冲独立运行自适应 Dormand–Prince 积分，逐点核对训练区。"
+        },
+        {
+          "catalog": "runs",
+          "id": "control-peters-operations",
+          "reason": "按六种控制器结构计算单次更新成本，对照作者估算表和同版源码。"
         }
       ]
     },

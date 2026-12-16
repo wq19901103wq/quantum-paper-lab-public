@@ -1,0 +1,57 @@
+{
+  "experiment": {
+    "id": "imaging-readout-zhou-em",
+    "direction": "imaging-readout",
+    "script": "scripts/zhou_em.py",
+    "environment": "../control/.deps/bk98"
+  },
+  "date": "2026-12-16",
+  "status": "passed",
+  "status_scope": "execution",
+  "paper_reproduced": false,
+  "exit_code": 0,
+  "scope": "从公开计数重算十轮 EM，再比较图 3b 的保真度和图 3f 的计时斜率。",
+  "result": "按图注取六个时点，25、12.5 和 6 ms 的平均保真度分别为 99.7766%、99.1400% 和 98.8748%，均达到印刷精度。11 列后验最大总变差为 4.56×10⁻⁹。",
+  "limitations": "按图 3c–e 的计数推得的末轮布居比图 3a 低 0.004299。只重算公开数据，未训练神经网络。",
+  "python": "Python 3.11.15",
+  "dependencies": "Python standard library",
+  "command": [
+    "python3",
+    "-B",
+    "scripts/zhou_em.py",
+    "--output",
+    "replay/zhou-em/metrics.json"
+  ],
+  "test_command": [
+    "python3",
+    "-B",
+    "-m",
+    "unittest",
+    "discover",
+    "-s",
+    "tests",
+    "-p",
+    "test_zhou_em.py"
+  ],
+  "sha256": {
+    "scripts/zhou_em.py": "2da2e420d064a03766f4d68a955b96f1260c550b3f198e4831e1371d125aacb3",
+    "tests/test_zhou_em.py": "47709cd713b5183774431f3b4cb4991e9a9800464d740262cd1523b5e351141d",
+    "results/zhou-em-20261216/comparison.csv": "b0572b2d683e1d4b16b4fc4c77e238e06784d76fa0ef92ca7635c3a8efc61ea6",
+    "results/zhou-em-20261216/comparison.png": "46a575a41d154c2b24d267685303e47913a70ec379ee91e72ad2a3bb9588c430",
+    "results/zhou-em-20261216/metrics.json": "4ad5f45d91274ef10aa4a3d40d274f9135c778dc6894e72ffd1220eee4be5e8a",
+    "results/zhou-em-20261216/protocol.md": "87211726790c71a50c7c1145816916b0fa7d860c3111846303d347945d5a28f3",
+    "scripts/plot_zhou_em.py": "816228da3d4133a41cbb78e300255c81af36245abaf35020263435bbc3090256",
+    "references/zhou-readout/fig3a.csv": "ce6c9f96caa68ed46938b0e3aeb0cdc9a32064bbac495862727d690b61635e3e",
+    "references/zhou-readout/fig3c.csv": "238ba70b22815e93e5768436105999b6271b538aac6923d1957b67c2e9e00045",
+    "references/zhou-readout/fig3d.csv": "f6f58eef7ad3ae440ca7a1bb04b68b8a8b3899c2db43af420266964e4c2d7fb2",
+    "references/zhou-readout/fig3e.csv": "667b97d465e7bd923b8e4fd868dadefab7805230c10b50ce3722cc0d37714331",
+    "references/zhou-readout/fig3f.csv": "105561a10397ab106942c2fdfd217684a20e1746a8cc4b6a5266d243dd0a492c"
+  },
+  "source_pdf_sha256": "978922ec9f69839563e5488d243e989be30a676d67e39f95c3cb6bfe9ccf7dc5",
+  "plot": "matplotlib 3.11.2",
+  "offline_experimental_data": true,
+  "training": false,
+  "source": "https://doi.org/10.7910/DVN/L9YIYC",
+  "paper_id": "https://journals.aps.org/prl/abstract/10.1103/y222-kfxl",
+  "reproduction_guide": "ZHOU_EM_COMPARISON.md"
+}

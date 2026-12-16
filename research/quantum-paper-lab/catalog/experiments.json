@@ -2805,6 +2805,20 @@
       "environment": ".deps/bk98",
       "script": "scripts/neutral_continuum.py",
       "scope": "检验正文振幅衰减下的损失，逐点比较 2 至 5 个原子的静态和时变结果。"
+    },
+    {
+      "id": "imaging-readout-zhou-em",
+      "direction": "imaging-readout",
+      "environment": "../control/.deps/bk98",
+      "script": "scripts/zhou_em.py",
+      "scope": "从公开计数重算十轮 EM，再比较图 3b 的保真度和图 3f 的计时斜率。"
+    },
+    {
+      "id": "control-peters-operations",
+      "direction": "control",
+      "environment": ".deps/bk98",
+      "script": "scripts/peters_operations.py",
+      "scope": "按六种控制器结构计算单次更新成本，对照作者估算表和同版源码。"
     }
   ]
 }

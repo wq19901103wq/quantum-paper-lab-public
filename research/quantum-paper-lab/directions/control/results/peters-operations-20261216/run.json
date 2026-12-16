@@ -1,0 +1,48 @@
+{
+  "experiment": {
+    "id": "control-peters-operations",
+    "direction": "control",
+    "script": "scripts/peters_operations.py",
+    "environment": ".deps/bk98"
+  },
+  "date": "2026-12-16",
+  "status": "passed",
+  "status_scope": "execution",
+  "paper_reproduced": false,
+  "exit_code": 0,
+  "scope": "按六种控制器结构计算单次更新成本，对照作者估算表和同版源码。",
+  "result": "按作者分项重建的粒子滤波核心为 39,893,504 次，与表相同。计入逐步更新的噪声后，Kalman 为 336 次，比图中估算少 70 次。",
+  "limitations": "运算量为估算，高温仿射曲线仍有三个时点超差。",
+  "python": "Python 3.11.15",
+  "dependencies": "Python standard library",
+  "command": [
+    "python3",
+    "-B",
+    "scripts/peters_operations.py",
+    "--output",
+    "replay/peters-operations/metrics.json"
+  ],
+  "test_command": [
+    "python3",
+    "-B",
+    "-m",
+    "unittest",
+    "discover",
+    "-s",
+    "tests",
+    "-p",
+    "test_peters_operations.py"
+  ],
+  "sha256": {
+    "scripts/peters_operations.py": "6f4c7db2bfb76977f92d192edec9b0020a2f90f2dd9f7d66defd504b02a5ca8a",
+    "tests/test_peters_operations.py": "939c2febfb9d1976aced98f34264a326ffbc199d348ab8ec1a344541d0b4da19",
+    "results/peters-operations-20261216/comparison.csv": "0bccecb55584d424af676f961f11827d7aff2729d087a5fb3f8b30b7a39d7dd2",
+    "results/peters-operations-20261216/metrics.json": "7e0c90626a3cdba87cd8d2ec9116cad6c14ac35485234a2462ef146a0728a03a",
+    "results/peters-operations-20261216/protocol.md": "1bcd9428d8212bfb861c76dfb8286c693f1ddca14b5902bf6bc893c1ad02ac5f",
+    "results/cavity-full-20261102/AuthorFig4.json": "58b9904a32fb80fc6beb71db15517472191e7da1f71512048dbe6d784e5366b0",
+    "results/cavity-full-20261102/Fig4.json": "58b9904a32fb80fc6beb71db15517472191e7da1f71512048dbe6d784e5366b0",
+    "results/peters-sac-20261212/protocol.json": "a03f7bacec52726add2380df6c32323c24b0443ac917a982f6d8d99fca36448a"
+  },
+  "paper_id": "arxiv:2606.30765",
+  "reproduction_guide": "PETERS_OPERATIONS_COMPARISON.md"
+}

@@ -147,6 +147,8 @@
 
 **先判断缺失的参数有没有可能解释差异。** [Duan、Wang 与 Kimble 图 3D](../directions/control/NEUTRAL_CONTINUUM_COMPARISON.md)未给运动相位分布。先分出权重已知的单活跃分支，再由耗散方程约束所有分支，得到与相位无关的损失下界。[Deutsch 的倍率](../directions/qec/DEJMPS_POOLS_COMPARISON.md)未给输入池大小。从一个幸存对倒推各轮的成功次数，给出全部池大小共用的上界。若界限已经越过原图容差，停止调这个参数，保留其余未确认条件。
 
+**在数据仓库按题名找作图表。** 论文页面或源码库没有原始输入时，用题名中有辨识度的连续词组查询 DataCite。[Zhou 图 3](../directions/imaging-readout/ZHOU_EM_COMPARISON.md)用 [Bayesian Qubit Readout](https://api.datacite.org/dois?query=%22Bayesian%20Qubit%20Readout%22) 找到 Harvard Dataverse，按完整题名、版本和文件摘要确认数据。逐列数非空记录，保留零值。对照图注的时间窗，再算均值。[自适应编译](../directions/compilation/ADAPTIVE_COMPILATION_COMPARISON.md)用同一方法找到训练电路目录，又用记录号反查到作者 README。仅取得目录时要标明哪些文件还没读到。
+
 下一篇可以沿用这个记录格式。为了核对哪张图，缺哪个输入？用了哪些查词，在哪个提交的哪个文件找到它？哪个样本能区分不同解释？改动后原指标和其他指标各变了多少？哪些问题还不能回答？[查看实际检索式、版本链接、反例和排除理由](REPRODUCTION_DIAGNOSIS.md#怎样从公开实现找到能改变下一次仿真的材料)
 
 ## 怎样知道知识库帮在了哪一步？

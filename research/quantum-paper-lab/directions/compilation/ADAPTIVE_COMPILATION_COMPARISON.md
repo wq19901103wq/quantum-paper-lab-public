@@ -86,6 +86,8 @@ Quantinuum 默认流程有两处兼容适配：离线目录使用 `H2-1`（作�
 
 ## 5. 局限与失败记录
 
+2026-12-16 补查数据。以论文题名前九个词检索 DataCite，发现[训练和测试电路及逐条结果](https://doi.org/10.5281/zenodo.18786469)。再用记录号查 GitHub，回到[作者仓库 README](https://github.com/Quantinuum/rl-for-adaptive-circuit-optimisation/tree/6d6ad91fda4a95eebeae0b2ce748747042cdfcbc#plotting-scripts)，两个入口指向同一记录。[元数据](https://api.datacite.org/dois/10.5281/zenodo.18786469)区分了训练和测试电路 JSON、分种子的结果 CSV 与搜索轨迹。可先用 `beam_search_test_circuits.zip` 和 `beam_search.zip` 中相同电路编号重放优化顺序，检查前后双比特门数。Zenodo 本次返回 HTTP 403，尚未取得这些文件，原结果仍是本地短训练。
+
 作者只公开了 pass/奖励/搜索等支持代码，完整训练链和输入数据没有在该仓库提供。本地规模、生成规则、终止阈值、图细节、MLP head、软件版本和并行方式都有差异；短训练表现不能推断原文方法的性能上限。小测试集和人为构造的可消去结构也限制了结论范围。
 
 训练时的动作惩罚与最终去门比例不是同一个指标；同一策略可能通过更早停止提高训练回报，却不提高去门比例。应同时看训练前后变化、固定 pass 对照、动作分布和编译时间。只减少门数不涵盖门角度依赖噪声、连通性、调度、总深度和真实保真度。

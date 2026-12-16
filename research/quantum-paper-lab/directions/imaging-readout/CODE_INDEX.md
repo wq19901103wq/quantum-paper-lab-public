@@ -1813,6 +1813,14 @@ Winklmann et al., Figs. 6–10. Each trace covers twelve exposure settings.
 
 
 
+## [plot_zhou_em.py](scripts/plot_zhou_em.py)
+
+Plot the published and recomputed readout data for Zhou et al. Fig. 3.
+
+### `plot(folder)`
+
+
+
 ## [projection_rounding.py](scripts/projection_rounding.py)
 
 
@@ -2062,5 +2070,45 @@ Summarize saved author-simulator images; never resample or choose thresholds.
 The primary error rates retain separate empty/occupied denominators. Zero
 observed errors are plotted at zero, not replaced with a pseudocount. Site
 errors need not be independent, so no binomial confidence interval is implied.
+
+### `main()`
+
+
+
+## [zhou_em.py](scripts/zhou_em.py)
+
+Zhou Fig.3 public-data audit; standard library only, no fitted target inputs.
+
+### `rows(name, source=SOURCE)`
+
+
+
+### `logpmf(n, alpha, beta)`
+
+Gamma(shape alpha, rate beta) mixed Poisson.
+
+### `posterior(counts, grid, dark, bright)`
+
+
+
+### `update(counts, ell, dark, bright)`
+
+
+
+### `distance(p, q, grid)`
+
+
+
+### `fidelity(a, b)`
+
+
+
+### `slope(x, y)`
+
+
+
+### `calculate(source=SOURCE)`
+
+
 
 ### `main()`

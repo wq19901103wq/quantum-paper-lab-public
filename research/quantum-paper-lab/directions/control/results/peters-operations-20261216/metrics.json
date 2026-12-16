@@ -1,0 +1,309 @@
+{
+  "controllers": {
+    "affine": {
+      "author_basis": "28 MACs + bias, tanh, depth map",
+      "author_ops": 71,
+      "comment": "28 MACs (56) + bias + tanh + preprocessing 9 + depth_action 5 = 72; depth clip +2, preprocessing -1 versus author's about 10, net +1.",
+      "components": {
+        "depth_action": 5,
+        "linear_add": 28,
+        "linear_bias": 1,
+        "linear_mul": 28,
+        "preprocessing": 9,
+        "tanh": 1
+      },
+      "computed_ops": 72,
+      "delta_computed_minus_author": 1,
+      "ratio_computed_to_author": 1.0140845070422535
+    },
+    "differentiator": {
+      "author_basis": "low-pass update, difference, scale, offset, depth map",
+      "author_ops": 9,
+      "comment": "Low-pass 3 + change 1 + pre-depth 2 + strict depth_action 5 = 11; author is 2 lower, consistent with omitting the two clip min/max operations.",
+      "components": {
+        "change": 1,
+        "depth_action": 5,
+        "depth_input": 2,
+        "lowpass_update": 3
+      },
+      "computed_ops": 11,
+      "delta_computed_minus_author": 2,
+      "ratio_computed_to_author": 1.2222222222222223
+    },
+    "kalman": {
+      "author_basis": "3-state predict/update with scalar innovation (about 200 multiplications), control dot product, amplitude normalization, depth map",
+      "author_ops": 406,
+      "comment": "Dense 3-state Joseph predict/update (114 + 186 = 300) plus control readout/depth (18) = 318. Author 406 is 88 higher; the separate source check includes recomputing R and Q.",
+      "components": {
+        "control_readout": 13,
+        "depth_action": 5,
+        "predict": 114,
+        "update": 186
+      },
+      "computed_ops": 318,
+      "delta_computed_minus_author": -88,
+      "ratio_computed_to_author": 0.7832512315270936
+    },
+    "mlp": {
+      "author_basis": "720 MACs, 33 biases, 32 LeakyReLU, tanh, depth map",
+      "author_ops": 1519,
+      "comment": "720 MACs (1440), 33 biases, 32 LeakyReLU, tanh, preprocessing 9, depth_action 5 = 1520; net +1.",
+      "components": {
+        "depth_action": 5,
+        "layer1_add": 448,
+        "layer1_bias": 16,
+        "layer1_leaky_relu": 16,
+        "layer1_mul": 448,
+        "layer2_add": 256,
+        "layer2_bias": 16,
+        "layer2_leaky_relu": 16,
+        "layer2_mul": 256,
+        "layer3_add": 16,
+        "layer3_bias": 1,
+        "layer3_mul": 16,
+        "output_tanh": 1,
+        "preprocessing": 9
+      },
+      "computed_ops": 1520,
+      "delta_computed_minus_author": 1,
+      "ratio_computed_to_author": 1.000658327847268
+    },
+    "mlp_large": {
+      "author_basis": "5952 MACs, 129 biases, 128 LeakyReLU, tanh, depth map",
+      "author_ops": 12175,
+      "comment": "5952 MACs (11904), 129 biases, 128 LeakyReLU, tanh, preprocessing 9, depth_action 5 = 12176; net +1.",
+      "components": {
+        "depth_action": 5,
+        "layer1_add": 1792,
+        "layer1_bias": 64,
+        "layer1_leaky_relu": 64,
+        "layer1_mul": 1792,
+        "layer2_add": 4096,
+        "layer2_bias": 64,
+        "layer2_leaky_relu": 64,
+        "layer2_mul": 4096,
+        "layer3_add": 64,
+        "layer3_bias": 1,
+        "layer3_mul": 64,
+        "output_tanh": 1,
+        "preprocessing": 9
+      },
+      "computed_ops": 12176,
+      "delta_computed_minus_author": 1,
+      "ratio_computed_to_author": 1.000082135523614
+    },
+    "particle": {
+      "author_basis": "512 particles x (328 + 208) rate evaluations x ~107-128 ops, integrator and noise overhead, 164,352 Gaussian variates, likelihood",
+      "author_ops": 39893504,
+      "comment": "Documented particle_basis layers sum to 39893504 before the shared output depth_action; adding strict depth_action 5 gives 39893509 (+5). Internal 107/21 rate and 146/80 overhead constants are author-supplied approximations, not independently re-derived.",
+      "components": {
+        "depth_action": 5,
+        "forecast_rate_drift": 11395072,
+        "forecast_substep_overhead": 2048000,
+        "gaussian_variates": 164352,
+        "likelihood": 6144,
+        "prediction_rate_diffusion": 3526656,
+        "prediction_rate_drift": 17969152,
+        "prediction_substep_overhead": 4784128
+      },
+      "computed_ops": 39893509,
+      "delta_computed_minus_author": 5,
+      "ratio_computed_to_author": 1.0000001253336883
+    }
+  },
+  "counting": {
+    "activation_convention": "tanh 1; each LeakyReLU unit 1 as in the author basis",
+    "depth_action_detail": "min + max + multiply by 2 + sqrt + subtract 1",
+    "depth_action_ops": 5,
+    "mac_ops": 2,
+    "note": "Arithmetic work only, not execution time, memory traffic, vectorisation or FPGA resources.",
+    "rule": "Every scalar +, -, x, / and every elementary function (exp, sqrt, tanh, sin, cos, min/max) counts as one operation; this undercounts transcendental functions. Shared learned-policy preprocessing (normalized count, two moving averages and their difference, about 10 operations) is included for learned policies; other controllers read the same count.",
+    "shared_preprocessing_detail": "2 normalize + 3 fast moving average + 3 slow moving average + 1 difference; author says about 10",
+    "shared_preprocessing_ops": 9
+  },
+  "figure": "Peters et al. revised Fig. 4d operation counts; arXiv:2606.30765, release ad938ca8c7643891f7e21e0e93caba17471b89c9",
+  "figure4ab": {
+    "fig4_vs_author_max_numeric_diff": 0.0,
+    "metrics": "546 us final-survivor axial energy (uK); survival percent over all episodes; frozen author cohort",
+    "scenarios": {
+      "hot_delta12p5": {
+        "controllers": {
+          "affine": {
+            "energy_uK": 229.62967535116582,
+            "ops": 72,
+            "retention_pct": 81.8
+          },
+          "differentiator": {
+            "energy_uK": 219.66960213198342,
+            "ops": 11,
+            "retention_pct": 83.4
+          },
+          "kalman": {
+            "energy_uK": 228.7095797723044,
+            "ops": 318,
+            "retention_pct": 82.7
+          },
+          "mlp": {
+            "energy_uK": 199.2168686292462,
+            "ops": 1520,
+            "retention_pct": 82.74000000000001
+          },
+          "mlp_large": {
+            "energy_uK": 167.24087945008563,
+            "ops": 12176,
+            "retention_pct": 82.6
+          },
+          "particle": {
+            "energy_uK": 210.28126302508736,
+            "ops": 39893509,
+            "retention_pct": 86.04
+          }
+        },
+        "ops_energy_frontier": [
+          "differentiator",
+          "mlp",
+          "mlp_large"
+        ],
+        "ops_retention_frontier": [
+          "differentiator",
+          "particle"
+        ],
+        "three_objective_dominated_by": {
+          "affine": [
+            "differentiator"
+          ],
+          "differentiator": [],
+          "kalman": [
+            "differentiator"
+          ],
+          "mlp": [],
+          "mlp_large": [],
+          "particle": []
+        },
+        "three_objective_nondominated": [
+          "differentiator",
+          "mlp",
+          "mlp_large",
+          "particle"
+        ]
+      },
+      "nominal": {
+        "controllers": {
+          "affine": {
+            "energy_uK": 144.25906987478277,
+            "ops": 72,
+            "retention_pct": 93.22
+          },
+          "differentiator": {
+            "energy_uK": 135.67796662482598,
+            "ops": 11,
+            "retention_pct": 91.3
+          },
+          "kalman": {
+            "energy_uK": 131.9602520113028,
+            "ops": 318,
+            "retention_pct": 88.9
+          },
+          "mlp": {
+            "energy_uK": 119.22412486425512,
+            "ops": 1520,
+            "retention_pct": 92.60000000000001
+          },
+          "mlp_large": {
+            "energy_uK": 104.42540187990573,
+            "ops": 12176,
+            "retention_pct": 92.56
+          },
+          "particle": {
+            "energy_uK": 92.83444629750456,
+            "ops": 39893509,
+            "retention_pct": 92.54
+          }
+        },
+        "ops_energy_frontier": [
+          "differentiator",
+          "kalman",
+          "mlp",
+          "mlp_large",
+          "particle"
+        ],
+        "ops_retention_frontier": [
+          "affine",
+          "differentiator"
+        ],
+        "three_objective_dominated_by": {
+          "affine": [],
+          "differentiator": [],
+          "kalman": [],
+          "mlp": [],
+          "mlp_large": [],
+          "particle": []
+        },
+        "three_objective_nondominated": [
+          "affine",
+          "differentiator",
+          "kalman",
+          "mlp",
+          "mlp_large",
+          "particle"
+        ]
+      }
+    },
+    "source": "results/cavity-full-20261102/AuthorFig4.json"
+  },
+  "limitations": [
+    "Elementary functions including exp/sqrt/tanh count as one, favouring controllers with transcendental work.",
+    "With per-step R and Q the gap declines to 70. The author gives an approximate total only.",
+    "Particle internal per-rate/substep constants come from author's approximate operation basis, not local source formulas.",
+    "Pareto relations use the frozen archived cohort and are local diagnostics, not result selection or timing."
+  ],
+  "paper_reproduced": false,
+  "pareto_local_diagnostic": {
+    "controllers": [
+      "differentiator",
+      "affine",
+      "kalman",
+      "mlp",
+      "mlp_large",
+      "particle"
+    ],
+    "definition": "A dominates B if no worse on all objectives and strictly better on at least one.",
+    "excluded": "none (no feedback, not one of the six operation-count controllers)",
+    "note": "Frozen-cohort descriptive Pareto fronts only; no new simulation, latency or causal claim.",
+    "objectives": "minimize computed operations and energy (uK), maximize retention (percent)",
+    "only_local_diagnostic": true
+  },
+  "retained_exception_fig4c": {
+    "detail": "Hot affine cooling curve still has 3/100 points outside the original simultaneous tolerance: 0, 0.0273, 1.2285 ms; passing 97/100.",
+    "paper_reproduced": false,
+    "reference": "PETERS_AFFINE_COMPARISON.md"
+  },
+  "source_update": {
+    "Q_ops": 10,
+    "R_ops": 8,
+    "actor_preprocessing": 20,
+    "forecast_drift_calls": 208,
+    "forecast_steps": 50,
+    "gaussian_variates": 164352,
+    "kalman_with_noise_ops": 336,
+    "prediction_drift_calls": 264,
+    "prediction_noise_calls": 128
+  },
+  "sources": {
+    "inputs": {
+      "results/cavity-full-20261102/AuthorFig4.json": "58b9904a32fb80fc6beb71db15517472191e7da1f71512048dbe6d784e5366b0",
+      "results/cavity-full-20261102/Fig4.json": "58b9904a32fb80fc6beb71db15517472191e7da1f71512048dbe6d784e5366b0",
+      "results/peters-sac-20261212/protocol.json": "a03f7bacec52726add2380df6c32323c24b0443ac917a982f6d8d99fca36448a"
+    },
+    "operations_json": {
+      "commit": "ad938ca8c7643891f7e21e0e93caba17471b89c9",
+      "embedded": true,
+      "interpretation": "Approximate arithmetic-work estimates, not measured execution time or FPGA latency.",
+      "path": "data/source_data_fig4/operations.json",
+      "reader": "scripts/reproduce_fig4.py line 91",
+      "sha256": "4cf2053b682bdae27aa92971a8903e58168a0bb7f4e45d5ca2dc5969348882c1"
+    },
+    "sac_protocol_figure": "Peters et al., revised Fig. 4a–c; arXiv:2606.30765, author release ad938ca8c7643891f7e21e0e93caba17471b89c9"
+  },
+  "status_scope": "execution"
+}
