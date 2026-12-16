@@ -69,3 +69,5 @@ python3 research/quantum-paper-lab/directions/rearrangement/scripts/run_atomflow
 - [逐项对照](results/atomflow-100mhz-cycles-20261217/comparison.csv)
 - [运行记录](results/atomflow-100mhz-cycles-20261217/run.json)
 - [脚本](scripts/atomflow_100mhz_cycles.py) · [测试](tests/test_atomflow_100mhz_cycles.py)
+
+独立复核（Codex Astra）见 [ASTRA_ATOMFLOW_REVIEW.md](ASTRA_ATOMFLOW_REVIEW.md)：首包到末包排空占 213 万周期（95.5%），控制器初始化读取与除法至多 9.3 万周期可排除为长尾主因；满容量逐包扫描或 PS 取包等待可达百万周期量级，需插桩区分。

@@ -1,11 +1,11 @@
 # 原子重排：逐篇实现状态
 
-80 项运行记录；完整复现 0 篇。共享基线运行不代表论文方法已实现。
+81 项运行记录；完整复现 0 篇。共享基线运行不代表论文方法已实现。
 
 ![原子重排的论文任务与评测路径](figures/papers.svg)
 
 由总仓库 scripts/render_catalog.py 生成；修改 catalog/papers.json 后重新生成。
-清单 SHA256：`2723e5300ff52523ae85928030fce02f727c159a153e33ff94937068b485b901`
+清单 SHA256：`4a36e523359191df0664450d40cf97a61f7c1b24eec4a055dcc506f08985b98a`
 
 ## AI-Enabled Rapid Assembly of Thousands of Defect-Free Neutral Atom Arrays with Constant-time-overhead
 
@@ -216,6 +216,7 @@
 - [AtomFlow 图 7 的 24×24 重排](results/atomflow-grid-20261216/metrics.json)：两个版本均用 38 条指令完成中心 320 格，120 个占据位和 200 个空位都正确。 限制：外围有 27 格不同，表 I 的十次时延与图 9 的资源曲线仍未复现。
 - [AtomFlow 图 8 的队列等待与生成速度](results/atomflow-queue-20261216/metrics.json)：图 8 执行边界 88/88 在一像素内。快速模型要把首条之后的生成速率提到 6.4604 倍才无等待。 限制：加速倍数为条件推算。五次公开计时不能代替表 I 十次。
 - [AtomFlow 100 MHz 重排核源码趟数周期对照](results/atomflow-100mhz-cycles-20261217/metrics.json)：源码可见循环为 1,867–52,407 周期（0.019–0.524 ms），仅为论文 2.23M 周期的至多 2.35%；约 218 万周期缺口指向未公开的 sorter 外层循环或 PS 取包背压。 限制：缺 Vitis HLS csynth 报告与 sortLatticeByRowParallel_HLS 内部实现，不能反拟合 22.3 ms。
+- [AtomFlow 时序缺口 Astra 独立审查](results/astra-atomflow-review-20261217/metrics.json)：首包到末包排空占 213 万周期（95.5%），控制器初始化读取与除法至多 9.3 万周期可排除；满容量重复扫描或 PS 取包等待可达百万周期量级。 限制：缺 sortLatticeByRowParallel_HLS 源码与 HLS csynth 报告，未做插桩或时序仿真。
 
 可复用源码：
 

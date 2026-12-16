@@ -1441,6 +1441,20 @@
       "scope": "对照简化电路同种子和异种子采样，核对终轮逻辑标签及探测事件。"
     },
     {
+      "id": "qec-astra-colmenarez-review",
+      "direction": "qec",
+      "environment": ".venv",
+      "script": "scripts/astra_colmenarez_review.py",
+      "scope": "目标点入容限要求 RX 相位错误 ≤0.9472p，其余 28 个低噪声点共同要求 ≥0.9935p，无交集；14/10⁷ 的超几何条件尾概率约 0.00156。"
+    },
+    {
+      "id": "qec-astra-zen-review",
+      "direction": "qec",
+      "environment": ".venv",
+      "script": "scripts/astra_zen_review.py",
+      "scope": "独立复算与存档最大相对差 4.22e-15；八位最优查表使 flag 达 19/20，但两法同时最优倍率降至 3.8793；连续误码率下 p≈0.06952 仍至少超差 1.67e-5。"
+    },
+    {
       "id": "qec-author-neural-d5-100k",
       "direction": "qec",
       "environment": ".venv",
@@ -2583,6 +2597,13 @@
       "environment": ".venv-rl",
       "script": "scripts/run_assignment.py",
       "scope": "SciPy 矩形最小费用匹配，保留原子不足输入"
+    },
+    {
+      "id": "rearrangement-astra-atomflow-review",
+      "direction": "rearrangement",
+      "environment": ".venv",
+      "script": "scripts/astra_atomflow_review.py",
+      "scope": "首包到末包排空占 213 万周期（95.5%），控制器初始化读取与除法至多 9.3 万周期可排除；满容量重复扫描或 PS 取包等待可达百万周期量级。"
     },
     {
       "id": "rearrangement-atomflow-100mhz-cycles",

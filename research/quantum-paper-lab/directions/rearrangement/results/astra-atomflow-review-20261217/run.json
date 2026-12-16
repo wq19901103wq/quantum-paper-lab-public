@@ -1,0 +1,29 @@
+{
+  "status": "passed",
+  "exit_code": 0,
+  "command": "python3 -B scripts/astra_atomflow_review.py",
+  "sha256": {
+    "references/atomflow-hls/atomflow_controller.cpp": "eba592ea266d1b90d120fa886c68114fba16adeae8e9b4127cc5e3c6d6598690",
+    "references/atomflow-hls/paper-sec4.txt": "2d9adc270f0296415b9228cca3138bacc21460fe9c7f232f506b5096d180737e",
+    "references/atomflow-hls/hls_config_atomflow.cfg": "ecd9ae8967f25728e8a1bc0d339c79e01ed775221a90fc217370f1731074e0d3",
+    "results/atomflow-100mhz-cycles-20261217/metrics.json": "845da214450db3cac2d9aeefcbfcc31146f9078760d44f9ae86a41cab9b411ba",
+    "results/atomflow-cpu-compatible-20261102/metrics.json": "84ada69c30c4d8771386abf7f7cdb2f86f7792aecb68692ada7ffe41e8933e41",
+    "ATOMFLOW_COMPARISON.md": "ae8acbce8c05c62abdc7a14bfc2b67d1beea6da071f35ac1c360687812fb30a2",
+    "scripts/atomflow_cpu/hls_stream.h": "14a442674c33cb2bfd6412e5bbcc2c3f50fd0f0f81cd853901ce3ff9f8916b55",
+    "scripts/astra_atomflow_review.py": "1ab130c63e854d664c5ec8afa0717c11788ce1c40c24dad8d4d3c1b69d01b685",
+    "tests/test_astra_atomflow_review.py": "1df39fb3ca89f25ae8dc607db9288a464bf49adba3f6d473da6cbb8ab41bb3e8",
+    "results/astra-atomflow-review-20261217/protocol.md": "91c0ddfe86c17545f50567c478fd4890ca3224a907799da395debe6cc3932831",
+    "results/astra-atomflow-review-20261217/metrics.json": "84ffa780b33a3a59dfe3d4b345a25d803f9affb0ffd47ab74bfe0082c0ac964a",
+    "results/astra-atomflow-review-20261217/comparison.csv": "7c50aaf1918c977994f59dd2999aeca99c675d0549432ee1e374a67cd725fea6"
+  },
+  "experiment": {
+    "id": "rearrangement-astra-atomflow-review",
+    "direction": "rearrangement",
+    "script": "scripts/astra_atomflow_review.py",
+    "environment": ".venv"
+  },
+  "date": "2026-12-17",
+  "paper_reproduced": false,
+  "result": "首包到末包排空占 213 万周期（95.5%），控制器初始化读取与除法至多 9.3 万周期可排除；满容量重复扫描或 PS 取包等待可达百万周期量级。",
+  "limitations": "缺 sortLatticeByRowParallel_HLS 源码与 HLS csynth 报告，未做插桩或时序仿真。"
+}

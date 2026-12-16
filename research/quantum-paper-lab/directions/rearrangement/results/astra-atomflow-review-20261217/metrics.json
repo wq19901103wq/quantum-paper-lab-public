@@ -1,0 +1,253 @@
+{
+  "scope": "conditional sensitivity only, no measured II or FIFO timing",
+  "cycles_per_ms": 100000,
+  "sites": 256,
+  "atoms": 125,
+  "targets": 96,
+  "table_I_cycles": {
+    "total": 2530000,
+    "first_ps": 400000,
+    "first_budget": 100000,
+    "rearrangement": 2230000,
+    "uncertainty": 20000,
+    "tail": 2130000,
+    "mean_tail_interval": 101428.57142857143
+  },
+  "gap_above_prior_upper": 2177593,
+  "cases": {
+    "paper22": {
+      "moves": 22,
+      "grid": [
+        16,
+        16
+      ],
+      "beats": 110,
+      "scenario_cycles": {
+        "target_ideal_to_serial": [
+          256,
+          76800
+        ],
+        "target_serial_only": [
+          25600,
+          76800
+        ],
+        "divmod": [
+          256,
+          16384
+        ],
+        "target_plus_divmod": [
+          512,
+          93184
+        ],
+        "resize_clear": [
+          512,
+          131072
+        ],
+        "score_after_sort": [
+          256,
+          768
+        ],
+        "mask_extra": [
+          0,
+          3000
+        ],
+        "encoder_including_wire": [
+          110,
+          1518
+        ],
+        "wire_ready": [
+          110,
+          110
+        ],
+        "move_ddr_writeback": [
+          0,
+          0
+        ],
+        "active_per_move": [
+          5632,
+          11264
+        ],
+        "nested_per_move": [
+          180224,
+          360448
+        ],
+        "nested_serial32": [
+          5767168,
+          5767168
+        ],
+        "capacity_per_move": [
+          1441792,
+          2883584
+        ],
+        "capacity_before_first_if_one_pass": [
+          65536,
+          131072
+        ],
+        "consumer_tail_wait": [
+          0,
+          4200000
+        ],
+        "prior_loop_model": [
+          1867,
+          52407
+        ]
+      }
+    },
+    "fixed26": {
+      "moves": 26,
+      "grid": [
+        16,
+        16
+      ],
+      "beats": 130,
+      "scenario_cycles": {
+        "target_ideal_to_serial": [
+          256,
+          76800
+        ],
+        "target_serial_only": [
+          25600,
+          76800
+        ],
+        "divmod": [
+          256,
+          16384
+        ],
+        "target_plus_divmod": [
+          512,
+          93184
+        ],
+        "resize_clear": [
+          512,
+          131072
+        ],
+        "score_after_sort": [
+          256,
+          768
+        ],
+        "mask_extra": [
+          0,
+          3000
+        ],
+        "encoder_including_wire": [
+          130,
+          1794
+        ],
+        "wire_ready": [
+          130,
+          130
+        ],
+        "move_ddr_writeback": [
+          0,
+          0
+        ],
+        "active_per_move": [
+          6656,
+          13312
+        ],
+        "nested_per_move": [
+          212992,
+          425984
+        ],
+        "nested_serial32": [
+          6815744,
+          6815744
+        ],
+        "capacity_per_move": [
+          1703936,
+          3407872
+        ],
+        "capacity_before_first_if_one_pass": [
+          65536,
+          131072
+        ],
+        "consumer_tail_wait": [
+          0,
+          5000000
+        ],
+        "prior_loop_model": [
+          1887,
+          52811
+        ]
+      }
+    },
+    "revised26": {
+      "moves": 26,
+      "grid": [
+        16,
+        32
+      ],
+      "beats": 130,
+      "scenario_cycles": {
+        "target_ideal_to_serial": [
+          256,
+          76800
+        ],
+        "target_serial_only": [
+          25600,
+          76800
+        ],
+        "divmod": [
+          256,
+          16384
+        ],
+        "target_plus_divmod": [
+          512,
+          93184
+        ],
+        "resize_clear": [
+          768,
+          131072
+        ],
+        "score_after_sort": [
+          256,
+          768
+        ],
+        "mask_extra": [
+          0,
+          3000
+        ],
+        "encoder_including_wire": [
+          130,
+          1794
+        ],
+        "wire_ready": [
+          130,
+          130
+        ],
+        "move_ddr_writeback": [
+          0,
+          0
+        ],
+        "active_per_move": [
+          13312,
+          26624
+        ],
+        "nested_per_move": [
+          638976,
+          1277952
+        ],
+        "nested_serial32": [
+          20447232,
+          20447232
+        ],
+        "capacity_per_move": [
+          1703936,
+          3407872
+        ],
+        "capacity_before_first_if_one_pass": [
+          65536,
+          131072
+        ],
+        "consumer_tail_wait": [
+          0,
+          5000000
+        ],
+        "prior_loop_model": [
+          2911,
+          56651
+        ]
+      }
+    }
+  }
+}

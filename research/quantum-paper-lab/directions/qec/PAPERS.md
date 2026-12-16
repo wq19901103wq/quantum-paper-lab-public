@@ -1,11 +1,11 @@
 # 纠错与神经解码：逐篇实现状态
 
-172 项运行记录；完整复现 3 篇。共享基线运行不代表论文方法已实现。
+174 项运行记录；完整复现 3 篇。共享基线运行不代表论文方法已实现。
 
 ![纠错与神经解码的论文任务与评测路径](figures/papers.svg)
 
 由总仓库 scripts/render_catalog.py 生成；修改 catalog/papers.json 后重新生成。
-清单 SHA256：`2723e5300ff52523ae85928030fce02f727c159a153e33ff94937068b485b901`
+清单 SHA256：`4a36e523359191df0664450d40cf97a61f7c1b24eec4a055dcc506f08985b98a`
 
 ## Learning high-accuracy error decoding for quantum processors
 
@@ -296,6 +296,7 @@
 - [Colmenarez 图 5a 与补图 S4](results/colmenarez-mirror-20261215/metrics.json)：正式补图与预印本标记中心最大相对差 0.0317%。添加额外 Z 翻转后，X 基旋转 UEA 由首批 64/64 通过降至 1/64。 限制：两基不能用同一比例追加共轭轴翻转，作者作图电路未确认。
 - [Colmenarez 三处临界低计数点的 5500 万次对照](results/colmenarez-highcount-20261216/metrics.json)：各追加 5000 万次后，逻辑加态旋转 UE d=3 和零态非旋转 UEA d=9 进入容限；旋转 ME d=11 仍略超收紧后的容限。 限制：ME d=11 偏差约 1.6e-6 不能用泊松波动解释；整篇保留部分复现。
 - [Colmenarez 旋转 ME d=11 电路与误差棒一手核查](results/colmenarez-me-d11-20261217/metrics.json)：直接读取 Zenodo v1 确认电路与表 1 完全一致；作者示例误差棒多除了 √N，原图误差棒与 N=10⁷ 二项标准误一致；167/5500 万仍比原图高约 1.64e-6。 限制：无法区分原图 14/10⁷ 是偶发低计数还是作图电路版本差异。
+- [Colmenarez S4 旋转 ME d=11 噪声相容性 Astra 审查](results/astra-colmenarez-review-20261217/metrics.json)：目标点入容限要求 RX 相位错误 ≤0.9472p，其余 28 个低噪声点共同要求 ≥0.9935p，无交集；14/10⁷ 的超几何条件尾概率约 0.00156。 限制：低阶敏感性分析，未核对 v2 作图电路，保留原超差判定。
 
 可复用源码：
 
@@ -401,6 +402,7 @@
 - [Zen 图 21 的有限区间拟合](results/zen-fits-20261216/metrics.json)：两类拟合各检查 171 个公共区间，均不能同时还原图例系数。 限制：图 8e 仍有四点超差，作图电路、取点和权重未确定。
 - [Zen 图 21 两个面板的拟合权重](results/zen-weights-20261216/metrics.json)：仅两条五比特电路各自存在可行正权。每种码的全连接与网格电路均无法共用一组权重匹配两个面板。 限制：可行权重不能确认原作的拟合步骤和电路。
 - [Zen 图 9b Surface-17 查表规则核查与下界诊断](results/zen-surface17-lookup-20261217/metrics.json)：复核存档一致（flag 13/20、msmt 20/20、低噪声倍率 4.3023）；16 个综合征最低重量 X 代表奇偶唯一，任意 tie-break 及任意 4 位 Z 查表下界均无法解释 7 个超差点。 限制：纯标准库精确传播诊断；作者固定提交未公开图 9 逐项解码表，原未通过判定不变。
+- [Zen 图 9b 八位查表与读出误码 Astra 复核](results/astra-zen-review-20261217/metrics.json)：独立复算与存档最大相对差 4.22e-15；八位最优查表使 flag 达 19/20，但两法同时最优倍率降至 3.8793；连续误码率下 p≈0.06952 仍至少超差 1.67e-5。 限制：事后假设检验，未找到原文式 (1) 逐字文本，维持部分复现。
 
 可复用源码：
 
