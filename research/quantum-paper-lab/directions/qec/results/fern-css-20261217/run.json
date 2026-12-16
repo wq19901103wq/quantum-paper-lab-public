@@ -41,7 +41,28 @@
     "tests/test_fern_css.py": "cb15ba5a84fda04bd186dcaca21758033b163ba3af4949d9a8231985282f037d",
     "results/fern-css-20261217/metrics.json": "f9bd485c22ab79f8c2e485584267f01c7ff7f56ae04043d655ef3b8900968130",
     "results/fern-css-20261217/comparison.csv": "368abaf18732e287decdf358f23e678bf7efe33fbcbda154d8e3a0906928f702",
-    "results/fern-css-20261217/protocol.md": "13d04d023b4ee4a76988236cda4f9beeed7deacc85a8925bdcf6a1fef0468130"
+    "results/fern-css-20261217/protocol.md": "d8383289aaada492c513c73c1913a9f00454f0b2be19e5d723485774105319ce",
+    "results/fern-css-20261217/region.csv": "d3d957670525f5f8d816f1d042fe45945982db3b48a3cd24e5c447d3ce107484",
+    "tests/test_fern_css_region.py": "1384ed97afce2ea4a6203f677566991626b4a95ea6aeab89c0a99257996610dc"
   },
-  "reproduction_guide": "FERN_CSS_COMPARISON.md"
+  "reproduction_guide": "FERN_CSS_COMPARISON.md",
+  "region_command": [
+    "python3",
+    "-B",
+    "tests/test_fern_css_region.py",
+    "--output",
+    "replay/fern-css/region.csv"
+  ],
+  "region_tests": [
+    "python3",
+    "-B",
+    "-m",
+    "unittest",
+    "discover",
+    "-s",
+    "tests",
+    "-p",
+    "test_fern_css_region.py"
+  ],
+  "region_result": "第 10 页 VI.A.1 节的单位圆近似从第 2 级起达到临界角和 b 的印数精度。该补充对照不计入原五项。"
 }
