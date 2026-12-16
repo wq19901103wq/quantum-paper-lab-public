@@ -1,0 +1,48 @@
+{
+  "experiment": {
+    "id": "qec-fern-whaley",
+    "direction": "qec",
+    "environment": ".venv",
+    "script": "scripts/fern_whaley.py",
+    "scope": "对三类噪声逐码长求条件逻辑熵为一比特的根，另算无限码长临界值。"
+  },
+  "date": "2026-12-17",
+  "status": "passed",
+  "status_scope": "execution",
+  "exit_code": 0,
+  "paper_id": "arxiv:0708.1597",
+  "paper_reproduced": false,
+  "scope": "对三类噪声逐码长求条件逻辑熵为一比特的根，另算无限码长临界值。",
+  "result": "表 III 有 27/30 格达标。三类信道在 n=1…9 的最高阈值分别来自 n=5、7、1。",
+  "limitations": "直接散列的退极化阈值和两个无限长阈值超差。尚未覆盖多层级联与蒙特卡洛结果。",
+  "python": "Python 3.11.15",
+  "dependencies": "Python standard library",
+  "command": [
+    "python3",
+    "-B",
+    "scripts/fern_whaley.py",
+    "--output",
+    "results/fern-whaley-20261217/metrics.json"
+  ],
+  "test_command": [
+    "python3",
+    "-B",
+    "-m",
+    "unittest",
+    "discover",
+    "-s",
+    "tests",
+    "-p",
+    "test_fern_whaley.py"
+  ],
+  "source_pdf_sha256": "931f38c6798ddbb80e069b4bb427a050d74e464dee62a3318f36a9031f438a26",
+  "sha256": {
+    "scripts/fern_whaley.py": "2699a842a4e6cc4c15e2f303c89471091bb265a9f96723e2f581baabc3eb3cec",
+    "tests/test_fern_whaley.py": "83fdcce8a514824fa69b9b8d6e98d3d4407575221b0bfe5d64aa7667fdc35076",
+    "results/fern-whaley-20261217/metrics.json": "c67087ccc6e3cbefbcce5178c0b508e47d99e2de35877db0e70d802f19a255e2",
+    "results/fern-whaley-20261217/comparison.csv": "30856c15160edddf3d342affac61895ed56a772251a07c258f0aa583f44f0ce0",
+    "results/fern-whaley-20261217/protocol.md": "c24fd4d66e40d652a5fb8cdf5d8089ecaa073d5869c9dfdb590be35f04b7903c",
+    "scripts/cat_capacity.py": "f665914bb3917154cf1b4eea489ec523841da300f108898fd67bd086f43da01a"
+  },
+  "reproduction_guide": "FERN_WHALEY_COMPARISON.md"
+}

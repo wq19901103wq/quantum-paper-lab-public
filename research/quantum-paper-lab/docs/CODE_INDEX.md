@@ -8,14 +8,14 @@
 
 | 范围 | 脚本数 | 入口 |
 | --- | ---: | --- |
-| 总仓库 | 8 | 本页下方 |
+| 总仓库 | 6 | 本页下方 |
 | 原子重排 | 110 | [代码目录](../directions/rearrangement/CODE_INDEX.md) |
 | 成像、光镊生成与读出 | 71 | [代码目录](../directions/imaging-readout/CODE_INDEX.md) |
-| 实验控制与自动优化 | 282 | [代码目录](../directions/control/CODE_INDEX.md) |
+| 实验控制与自动优化 | 281 | [代码目录](../directions/control/CODE_INDEX.md) |
 | 纠错与神经解码 | 290 | [代码目录](../directions/qec/CODE_INDEX.md) |
 | 编译与调度 | 20 | [代码目录](../directions/compilation/CODE_INDEX.md) |
 
-共 781 个自有脚本。以下说明来自源码注释；生成目录不运行算法。
+共 778 个自有脚本。以下说明来自源码注释；生成目录不运行算法。
 
 ## [catalog_io.py](../scripts/catalog_io.py)
 
@@ -34,63 +34,6 @@ standalone 的 passed 只确认脚本内部完成；evaluation_pending 还要求
 outside_tolerance 表示完成对照后超差，指标文件也须明确记录 passed=false。
 论文复现必须提供版本、拆分、协议、报告值、观测值与剩余差异；
 本函数不会判断结论真伪。
-
-## [export_dashboard.py](../scripts/export_dashboard.py)
-
-Export reviewed implementation states to the existing dashboard, without fetching papers.
-
-### `exports(dashboard)`
-
-将研究清单转换为看板的源码、论文关联、实现状态与知识库四份 JSON。
-
-输入 dashboard 为现有站点目录，返回 {目标路径: 字典}；不写文件。
-沿用现有类别；知识库展示相对路径与自有源码，隐藏本机绝对路径。
-
-### `main()`
-
-写入四份看板数据，或用 --check 检查一致性；不联网抓取、计费或部署。
-
-## [export_knowledge.py](../scripts/export_knowledge.py)
-
-Build the dashboard's searchable research map from existing documents and catalogs.
-
-Only reads owned text files and explicitly linked result artifacts. Does not run
-experiments, fetch sources, or package datasets, checkpoints and dependencies.
-
-### `clean(value)`
-
-Keep repository-relative references, omit workstation-only absolute paths.
-
-### `thread_overview(knowledge)`
-
-从脉络文档和阅读脉络专题构建九条线：编号、线名、问题、分组与锚点条目。
-
-线名与问题取自文档标题行，分组取自总览图 subgraph，锚点来自
-reading-threads 专题关系，entry id 与看板条目对齐。
-
-### `build_knowledge()`
-
-
-
-### `build_knowledge.add(kind, key, title, summary='', **rest)`
-
-
-
-### `build_knowledge.connect(a, b, reason)`
-
-
-
-### `build_knowledge.relative(path)`
-
-
-
-### `build_knowledge.resolve(owner, href)`
-
-
-
-### `build_knowledge.read_file(path, kind='file', key=None, title=None, summary='', topics=None, category=None)`
-
-
 
 ## [find_papers.py](../scripts/find_papers.py)
 

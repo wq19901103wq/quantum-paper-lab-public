@@ -5156,6 +5156,58 @@ Read ED8a markers and vertical intervals from the publisher PDF (page 28).
 
 
 
+## [fern_whaley.py](scripts/fern_whaley.py)
+
+Exact syndrome-entropy thresholds for Fern & Whaley Table III.
+
+Reference: Fern & Whaley, New lower bounds on the non-zero capacity of
+Pauli Channels, arXiv:0708.1597v3, Table III (p. 5) and Proposition 3
+(p. 7).  The calculation is deterministic and uses no sampling.
+
+### `channel_probs(column, p)`
+
+Return (pI, pX, pY, pZ) for one of the three Table III columns.
+
+### `flags(n, column, p)`
+
+Return (multiplicity, joint P(s,L)) grouped by syndrome weight.
+
+Pauli errors are X^x Z^z.  For the n-bit bit-flip code the syndrome is
+s_i = x_i XOR x_0 (i=1..n-1), logical X is x_0, and logical Z is the
+parity of z.  L is indexed by 2*x_0 + parity(z).  All syndromes are kept.
+
+### `average_conditional_entropy(n, column, p)`
+
+Average over all syndromes of H(logical Pauli | syndrome), in bits.
+
+### `threshold_percent(residual, lo, hi)`
+
+Bisect the low-noise crossing. The two endpoints must bracket zero.
+
+### `finite_threshold(n, column)`
+
+Solve average syndrome-conditioned entropy = 1 for p, in percent.
+
+### `prop3_residual(p, column)`
+
+Left minus right side of the Proposition 3 equality, in probability.
+
+### `prop3_threshold(column)`
+
+Return the smallest positive equality root of Proposition 3, in percent.
+
+### `calculate()`
+
+
+
+### `write_results(output, result)`
+
+
+
+### `main()`
+
+
+
 ## [fit_graphqec_matching.py](scripts/fit_graphqec_matching.py)
 
 Run the authors' archived S15 fit on both sets of Concat-Matching counts.
@@ -5509,166 +5561,6 @@ Compare the TCd5 row of Table 1 and the entire Concat-Matching panel of S1.
 S15 has two free slopes for two code sizes. Check the crossing directly.
 
 ### `analyze(folder=HERE)`
-
-
-
-## [graphqec_d5_nn_grid.py](scripts/graphqec_d5_nn_grid.py)
-
-Run the 14-point Fig. S1 grid for the [[19,1,5]] GraphQEC network.
-
-This is a fixed-weight CPU inference comparison, not a retraining run.  The
-module keeps the standard-library comparison helpers importable without the
-simulation environment; NumPy, PyTorch, Stim and the author checkout are loaded
-only when the full simulation can actually start.
-
-### `digest(data)`
-
-
-
-### `utc_stamp()`
-
-
-
-### `display_path(path)`
-
-
-
-### `estimate(errors, shots, rounds=ROUNDS)`
-
-Per-round logical error rate and its propagated standard error (Eq. S11).
-
-### `choose_shots(elapsed_seconds, limit=SPEED_LIMIT, default_shots=DEFAULT_SHOTS, fallback_shots=FALLBACK_SHOTS)`
-
-
-
-### `verdict(local_errors, local_shots, ref_errors, ref_shots, rounds=ROUNDS)`
-
-Compare local and reference rates with the 3x combined standard error.
-
-### `parse_reference(file, updated=False, expected_sha=None)`
-
-Read the 14 [[19,1,5]] GraphQEC rows from an accuracy CSV.
-
-### `parse_archived_initial(file=DEFAULT_PARTIAL)`
-
-Read the explicitly partial archived first-release inputs, if present.
-
-### `parse_figure(file)`
-
-Read optional GraphQEC d=5 Fig. S1 marker readings from CSV.
-
-Concat-Matching marker files deliberately lack the method/distance columns
-required here and are rejected instead of being reused as network points.
-
-### `verify_partial_against_initial(partial, initial)`
-
-
-
-### `make_row(p, local, initial, v2, figure, initial_source, table1_printed=TABLE1_PRINT)`
-
-
-
-### `build_comparison(rows_by_key, initial, partial, updated, figure, initial_source=None)`
-
-
-
-### `summarize_statuses(comparison)`
-
-
-
-### `version_or_none(name)`
-
-
-
-### `environment_versions()`
-
-
-
-### `require_packages()`
-
-
-
-### `resolve_updated(args)`
-
-
-
-### `checkpoint_paths(folder)`
-
-
-
-### `inspect_inputs(args)`
-
-
-
-### `json_default(value)`
-
-
-
-### `write_json(path, data)`
-
-
-
-### `write_outputs(output, metrics, comparison_rows, run_record)`
-
-
-
-### `build_reference_state(args, info)`
-
-
-
-### `run_provenance(args, info, refs, env, upstream=None, checkpoint=None, recovered=None)`
-
-
-
-### `make_metrics(args, refs, provenance, rows_by_key, status, summary, notes)`
-
-
-
-### `make_run_record(args, status, exit_code, result_text, limitations, env, info, refs, digest_inputs, point_times=None)`
-
-
-
-### `report_blocked(args, info, started_at)`
-
-
-
-### `validate_upstream(root)`
-
-
-
-### `materialize_checkpoint(folder, recover)`
-
-
-
-### `load_model(code, config_path, weights_path)`
-
-
-
-### `build_dem(code, p)`
-
-
-
-### `run_point(model, code, p, shots, seed=SEED, batch=BATCH, direct_check=DIRECT_CHECK, prefix_shots=None, weights_sha=MODEL_SHA, config_sha=None, parameters=PARAMETERS)`
-
-
-
-### `run_point.summarize(n, distinct, timing_record)`
-
-
-
-### `load_existing(output, seed)`
-
-
-
-### `run_full(args, info, started_at, run_start)`
-
-
-
-### `build_parser()`
-
-
-
-### `main(argv=None)`
 
 
 
@@ -9713,6 +9605,10 @@ Condition on training. One ideal draw per d, including when taking B minus A.
 
 
 ### `supplemental(folder)`
+
+
+
+### `has_snapshots(root)`
 
 
 
