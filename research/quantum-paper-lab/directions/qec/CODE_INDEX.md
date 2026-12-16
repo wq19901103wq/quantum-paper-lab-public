@@ -5015,6 +5015,26 @@ Replay only the detector sampler, not decoding. Hash complete ordered bit matric
 
 
 
+## [graphqec_bb144.py](scripts/graphqec_bb144.py)
+
+Aggregate Hu et al. Table 1 BB144 network counts, keeping the pilot out of the budget.
+
+### `pack(folder, per_stream)`
+
+
+
+### `aggregate(data)`
+
+
+
+### `compare(h)`
+
+
+
+### `main()`
+
+
+
 ## [graphqec_bb72.py](scripts/graphqec_bb72.py)
 
 Recompute the BB rows of Hu et al. Table 1 from whole-shot histograms.
@@ -7651,6 +7671,26 @@ Generate BB144 Z-basis BP-OSD counts for the original Table 1 budget.
 
 
 ### `main()`
+
+
+
+## [sample_graphqec_bb144_nn.py](scripts/sample_graphqec_bb144_nn.py)
+
+Reproduce the v2 BB144 neural row in 16 fixed, independently resumable streams.
+
+### `load_model(root, weights)`
+
+
+
+### `predict(model, detectors, batch)`
+
+
+
+### `probe(model, detectors, device)`
+
+
+
+### `run(args)`
 
 
 
@@ -11163,3 +11203,59 @@ Replay PRX Table I and test every single gate fault in its Appendix M circuits.
 
 
 ### `main()`
+
+
+
+## [zen_weights.py](scripts/zen_weights.py)
+
+Replay all 160 Zen Fig. 21 points and certify shared log-fit weights.
+
+### `signature(x, z, checks)`
+
+
+
+### `masks(word)`
+
+
+
+### `pullback(gate, x, z)`
+
+Conjugate a Pauli by a self-inverse Clifford, ignoring its sign.
+
+### `five_points(gates, words, recovery)`
+
+Port the XOR convolution in zen_surface17 to the standard library.
+
+### `replay()`
+
+
+
+### `inequalities(block, panel)`
+
+Return nearest integer coefficients of SCALE * G, where G w <= 0.
+
+### `packing(rows)`
+
+Exact simplex: maximize sum(x), with (shift + rows) x <= shift.
+
+### `weighted_fit(points, weights)`
+
+
+
+### `certify(rows)`
+
+
+
+### `groups(blocks)`
+
+
+
+### `run()`
+
+
+
+### `run.compare(group, sample, key, panel, current)`
+
+
+
+### `main(output)`

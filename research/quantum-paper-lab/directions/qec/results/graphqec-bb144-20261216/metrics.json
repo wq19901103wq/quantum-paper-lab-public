@@ -1,0 +1,63 @@
+{
+  "status_scope": "execution",
+  "paper_reproduced": false,
+  "physical_error_rate": 0.005,
+  "cycles": 12,
+  "network_histogram": [
+    3988,
+    1,
+    0,
+    5,
+    1,
+    2,
+    0,
+    3,
+    0,
+    0,
+    0,
+    0,
+    0
+  ],
+  "network_shots": 4000,
+  "baseline_reused": true,
+  "comparisons": [
+    {
+      "method": "GraphQEC",
+      "shots": 4000,
+      "budget": 400000,
+      "local_failed": 12,
+      "local_bits": 51,
+      "local": 8.862801981968094e-05,
+      "local_se": 2.796293174123027e-05,
+      "printed": 9.55e-05,
+      "printed_se": 1.3e-06,
+      "vs_print": -6.871980180319067e-06,
+      "author": 9.553435881498595e-05,
+      "author_failed": 1273,
+      "author_bits": 5497,
+      "difference": -6.906338995305017e-06,
+      "narrow_3se": null,
+      "wide_3se": null,
+      "verdict": "incomplete"
+    },
+    {
+      "method": "BPOSD",
+      "shots": 80000,
+      "budget": 80000,
+      "local_failed": 3806,
+      "local_bits": 21007,
+      "local": 0.0018611584900871114,
+      "local_se": 3.216180263608578e-05,
+      "printed": 0.00174,
+      "printed_se": 1e-05,
+      "vs_print": 0.00012115849008711142,
+      "author": 0.001737875116670451,
+      "author_failed": 3524,
+      "author_bits": 19642,
+      "difference": 0.0001232833734166605,
+      "narrow_3se": 0.0001305190022744763,
+      "wide_3se": 0.00015669707523077606,
+      "verdict": "within"
+    }
+  ]
+}

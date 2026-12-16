@@ -1,0 +1,55 @@
+{
+  "experiment": {
+    "id": "qec-zen-weights",
+    "direction": "qec",
+    "script": "scripts/zen_weights.py",
+    "environment": "../control/.deps/bk98"
+  },
+  "date": "2026-12-16",
+  "status": "passed",
+  "status_scope": "execution",
+  "paper_reproduced": false,
+  "exit_code": 0,
+  "scope": "重算八条电路各 20 点，检验同一组非负权重能否还原两个面板的图例系数。",
+  "result": "仅两条五比特电路各自存在可行正权。每种码的全连接与网格电路均无法共用一组权重匹配两个面板。",
+  "limitations": "可行权重不能确认原作的拟合步骤和电路。",
+  "python": "Python 3.11.15",
+  "dependencies": "Python standard library",
+  "command": [
+    "python3",
+    "-B",
+    "scripts/zen_weights.py",
+    "--output",
+    "replay/zen-weights/metrics.json"
+  ],
+  "test_command": [
+    "python3",
+    "-B",
+    "-m",
+    "unittest",
+    "discover",
+    "-s",
+    "tests",
+    "-p",
+    "test_zen_weights.py"
+  ],
+  "sha256": {
+    "scripts/zen_weights.py": "68c61d5966631cadb3bdc3db70044fde3230e08583672d66023742a40b934725",
+    "tests/test_zen_weights.py": "da5ddfa43d171a6361401bfd9464f55faaa29f208922216b9962f35dadbf7407",
+    "results/zen-weights-20261216/comparison.csv": "3b93d0be6989fc4ec9a0bb2abdae20832b0b525431b7c584aaeb4b763ab43d93",
+    "results/zen-weights-20261216/metrics.json": "c9b0f623010f52130e2fa391c1ef708caf5d322e222ef6508de2502095f82011",
+    "results/zen-weights-20261216/protocol.md": "e3880710ad1d73a5f999ca0eae9418c1fd450504473dca9606c03b6fdce8dff3",
+    "scripts/zen_fits.py": "69155d2e5591ed81130e7a5b76df363ec90caae4d89f99e333f654aa75ddd1be",
+    "references/zen-fig21-five.json": "6ad6e462ced489a1be1bf91cf82755d551d8ca787308986fd7032bfd183d4f9f",
+    "references/zen-table1.json": "07361cf6ccf159132617f935af13ab938db1875a7c5b11bd0788723132586407",
+    "results/zen-surface-layouts-20261216/metrics.json": "db442e63e27893c9fbe953df4f584e015b5609208d818689659990bb9af1eacc",
+    "results/zen-surface-layouts-20261216/comparison.csv": "4d6146daeae8537fd7b9fcc4258685fdaac3597b208da7e0ade8f47738ddaa85",
+    "results/zen-five-connectivity-20261212/metrics.json": "e5e7357b570ba97ca593589356b5fbbfbb8f541f101ff7ba40cbb5d1d268c176",
+    "results/zen-steane-connectivity-20261213/metrics.json": "609ae4aaa00e5dff476a8b5db8227b40198883e53bf50e262cdc776e7250dbd7",
+    "results/zen-steane-connectivity-20261213/ordering.json": "7b9b2c46dbdc96c1b994df67d65b4835851e8e735521800d285772c4f7523ee9",
+    "references/zen-fig21-steane.json": "a3b0dfc62f6d6c0b6f774e057223d95d87c4b007d6ded882e8b572e41991c0b6"
+  },
+  "source_pdf_sha256": "43a71f37944258c6c3306295472367147dc339f86c97d42825ef13bae41b38b6",
+  "paper_id": "arxiv:2402.17761",
+  "reproduction_guide": "ZEN_WEIGHTS_COMPARISON.md"
+}

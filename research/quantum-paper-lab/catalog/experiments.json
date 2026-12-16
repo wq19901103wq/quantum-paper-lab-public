@@ -2875,6 +2875,34 @@
       "environment": "../control/.deps/bk98",
       "script": "scripts/graphqec_bb72.py",
       "scope": "BB72 网络与 BB144 基线各新增 8 万次，沿用 BB72 基线 8 万次。另跑 1 万次排查首发停止条件。"
+    },
+    {
+      "id": "control-peters-survival",
+      "direction": "control",
+      "environment": ".deps/bk98",
+      "script": "scripts/peters_survival.py",
+      "scope": "在原模拟器重放五对已入选的仿射控制器，每侧每策略 1,000 回合，核对全部 100 个时点。"
+    },
+    {
+      "id": "qec-zen-weights",
+      "direction": "qec",
+      "environment": "../control/.deps/bk98",
+      "script": "scripts/zen_weights.py",
+      "scope": "重算八条电路各 20 点，检验同一组非负权重能否还原两个面板的图例系数。"
+    },
+    {
+      "id": "imaging-readout-zhou-rabi",
+      "direction": "imaging-readout",
+      "environment": "../control/.deps/bk98",
+      "script": "scripts/zhou_rabi.py",
+      "scope": "离线拟合四组曝光的全部 32 个公开布居点，分别核对作者参数表与预印本。"
+    },
+    {
+      "id": "qec-graphqec-bb144",
+      "direction": "qec",
+      "environment": "../control/.deps/bk98",
+      "script": "scripts/graphqec_bb144.py",
+      "scope": "首发权重、16 条随机流各取首 250 份，沿用已完成的八万次 BP-OSD 基线。"
     }
   ]
 }

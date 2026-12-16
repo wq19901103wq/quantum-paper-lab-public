@@ -1,0 +1,886 @@
+{
+  "status_scope": "execution",
+  "paper_reproduced": false,
+  "identity": "offline_refit_fig3a",
+  "input": {
+    "path": "references/zhou-readout/fig3a.csv",
+    "sha256": "ce6c9f96caa68ed46938b0e3aeb0cdc9a32064bbac495862727d690b61635e3e",
+    "data_point_rows": 32,
+    "groups": 4
+  },
+  "model": {
+    "equation": "occupation_l = offset + a * sin^2(2*pi*nu_per_us*t_us + phi_rad)",
+    "linear_elimination": "c0 + u*cos(2*pi*f*t) + v*sin(2*pi*f*t)",
+    "frequency_mapping": "frequency_kHz = 2 * nu_per_us * 1000 = 1000 / period_us",
+    "phase_period_rad": 3.141592653589793
+  },
+  "protocol": {
+    "primary": "equal-weight all 0-49 us data_point rows",
+    "supplements": [
+      "inverse-variance weighting for groups with positive std",
+      "equal-weight 0-42 us window"
+    ],
+    "frequency_grid_oversampling": 16,
+    "refinement_max_steps": 200,
+    "refinement_frequency_tolerance_cycles_per_us": 1e-12,
+    "paper_benchmark_frequency_kHz": 25.1,
+    "paper_benchmark_amplitude_a": 0.87,
+    "frequency_tolerance_kHz": 0.05,
+    "amplitude_tolerance": 0.005
+  },
+  "groups": {
+    "200ms|Threshold": {
+      "tau": "200ms",
+      "method": "Threshold",
+      "n_points_full": 8,
+      "n_points_to42": 7,
+      "fits": {
+        "full_equal": {
+          "weighting": "equal",
+          "objective_kind": "unweighted_sse",
+          "objective": 0.0019840647488344864,
+          "unweighted_rmse": 0.015748272718120893,
+          "n_points": 8,
+          "time_window_us": [
+            0.0,
+            49.0
+          ],
+          "parameters": {
+            "frequency_kHz": 24.964189893395012,
+            "amplitude_a": 0.8707822443675646,
+            "nu_per_us": 0.012482094946697506,
+            "period_us": 40.05737835957491,
+            "phi_rad": 0.02043834677230533,
+            "offset": -0.0050277486957761575
+          },
+          "phase_identifiable": true,
+          "phase_period_rad": 3.141592653589793,
+          "search": {
+            "frequency_band_kHz": [
+              0.0,
+              71.42857142857143
+            ],
+            "coarse_intervals": 56,
+            "coarse_points": 57,
+            "refined_minima": 3,
+            "other_local_minima": [
+              {
+                "frequency_kHz": 52.56392913205281,
+                "objective": 0.6920194905540733,
+                "objective_difference": 0.6900354258052388
+              },
+              {
+                "frequency_kHz": 71.42853433009691,
+                "objective": 0.7122422861269332,
+                "objective_difference": 0.7102582213780987
+              }
+            ]
+          },
+          "alias": {
+            "frequency_kHz": 117.89295296374785,
+            "nu_per_us": 0.05894647648187392,
+            "objective_difference": 5.637851296924623e-18
+          },
+          "harmonics": {
+            "half_frequency_kHz": 12.482094946697506,
+            "half_objective_difference": 0.3918251016427482,
+            "double_frequency_kHz": 49.928379786790025,
+            "double_objective_difference": 0.6939491224174322
+          },
+          "differences_from_table": {
+            "frequency_kHz": -6.478743017623856e-07,
+            "amplitude_a": -1.63243540907132e-09,
+            "nu_per_us": -5.330249436275025e-11,
+            "period_us": 1.0395749114877617e-06,
+            "phi_rad": 5.6772305329078065e-08,
+            "offset": -1.6957761575162045e-09
+          },
+          "paper_benchmark": {
+            "frequency_kHz": 25.1,
+            "amplitude_a": 0.87,
+            "frequency_delta": -0.13581010660498904,
+            "amplitude_delta": 0.0007822443675645774,
+            "frequency_within_tolerance": false,
+            "amplitude_within_tolerance": true,
+            "frequency_tolerance_kHz": 0.05,
+            "amplitude_tolerance": 0.005,
+            "formal_check": true
+          }
+        },
+        "full_inverse_variance": null,
+        "to42_equal": {
+          "weighting": "equal",
+          "objective_kind": "unweighted_sse",
+          "objective": 0.0009914582301491337,
+          "unweighted_rmse": 0.011901129779197637,
+          "n_points": 7,
+          "time_window_us": [
+            0.0,
+            42.0
+          ],
+          "parameters": {
+            "frequency_kHz": 25.54986328773556,
+            "amplitude_a": 0.8759162547422767,
+            "nu_per_us": 0.012774931643867778,
+            "period_us": 39.139152673275554,
+            "phi_rad": -0.013285473675336501,
+            "offset": 0.0007039564049460822
+          },
+          "phase_identifiable": true,
+          "phase_period_rad": 3.141592653589793,
+          "search": {
+            "frequency_band_kHz": [
+              0.0,
+              71.42857142857143
+            ],
+            "coarse_intervals": 48,
+            "coarse_points": 49,
+            "refined_minima": 3,
+            "other_local_minima": [
+              {
+                "frequency_kHz": 53.19874396636372,
+                "objective": 0.6812422708618452,
+                "objective_difference": 0.6802508126316961
+              },
+              {
+                "frequency_kHz": 71.42854872204009,
+                "objective": 0.7119008475890626,
+                "objective_difference": 0.7109093893589135
+              }
+            ]
+          },
+          "alias": {
+            "frequency_kHz": 117.30727956940729,
+            "nu_per_us": 0.05865363978470364,
+            "objective_difference": -3.252606517456513e-17
+          },
+          "harmonics": {
+            "half_frequency_kHz": 12.77493164386778,
+            "half_objective_difference": 0.09710949926051284,
+            "double_frequency_kHz": 51.09972657547112,
+            "double_objective_difference": 0.6851562645391256
+          },
+          "differences_from_table": {
+            "frequency_kHz": 0.5856727464662441,
+            "amplitude_a": 0.005134008742276763,
+            "nu_per_us": 0.000292836643867778,
+            "period_us": -0.9182246467244468,
+            "phi_rad": -0.03372376367533647,
+            "offset": 0.005731703404946082
+          },
+          "paper_benchmark": {
+            "frequency_kHz": 25.1,
+            "amplitude_a": 0.87,
+            "frequency_delta": 0.44986328773555684,
+            "amplitude_delta": 0.00591625474227675,
+            "frequency_within_tolerance": false,
+            "amplitude_within_tolerance": false,
+            "frequency_tolerance_kHz": 0.05,
+            "amplitude_tolerance": 0.005,
+            "formal_check": false
+          }
+        }
+      },
+      "author_table": {
+        "a": 0.870782246,
+        "nu_per_us": 0.012482095,
+        "period_us": 40.05737732,
+        "phi_rad": 0.02043829,
+        "offset": -0.005027747
+      }
+    },
+    "25ms|Traditional": {
+      "tau": "25ms",
+      "method": "Traditional",
+      "n_points_full": 8,
+      "n_points_to42": 7,
+      "fits": {
+        "full_equal": {
+          "weighting": "equal",
+          "objective_kind": "unweighted_sse",
+          "objective": 0.0010337710908128411,
+          "unweighted_rmse": 0.01136755850442852,
+          "n_points": 8,
+          "time_window_us": [
+            0.0,
+            49.0
+          ],
+          "parameters": {
+            "frequency_kHz": 24.728029586222714,
+            "amplitude_a": 0.8382577848082491,
+            "nu_per_us": 0.012364014793111357,
+            "period_us": 40.439938674173725,
+            "phi_rad": 0.05645068986947707,
+            "offset": -0.010041742554822763
+          },
+          "phase_identifiable": true,
+          "phase_period_rad": 3.141592653589793,
+          "search": {
+            "frequency_band_kHz": [
+              0.0,
+              71.42857142857143
+            ],
+            "coarse_intervals": 56,
+            "coarse_points": 57,
+            "refined_minima": 3,
+            "other_local_minima": [
+              {
+                "frequency_kHz": 52.96365681047342,
+                "objective": 0.63454488199047,
+                "objective_difference": 0.6335111108996572
+              },
+              {
+                "frequency_kHz": 71.42853433009691,
+                "objective": 0.6558467967204235,
+                "objective_difference": 0.6548130256296106
+              }
+            ]
+          },
+          "alias": {
+            "frequency_kHz": 118.12911327092013,
+            "nu_per_us": 0.059064556635460064,
+            "objective_difference": -2.6020852139652106e-18
+          },
+          "harmonics": {
+            "half_frequency_kHz": 12.364014793111357,
+            "half_objective_difference": 0.37395317665740957,
+            "double_frequency_kHz": 49.45605917244543,
+            "double_objective_difference": 0.6408804221535296
+          },
+          "differences_from_table": {
+            "frequency_kHz": 1.4405298429664981e-06,
+            "amplitude_a": -1.9175094845280682e-10,
+            "nu_per_us": 7.931113578385496e-10,
+            "period_us": -2.355826275390882e-06,
+            "phi_rad": -1.3513052277147608e-07,
+            "offset": 5.445177236190757e-09
+          },
+          "paper_benchmark": {
+            "frequency_kHz": 25.1,
+            "amplitude_a": 0.87,
+            "frequency_delta": -0.37197041377728723,
+            "amplitude_delta": -0.03174221519175091,
+            "frequency_within_tolerance": false,
+            "amplitude_within_tolerance": false,
+            "frequency_tolerance_kHz": 0.05,
+            "amplitude_tolerance": 0.005,
+            "formal_check": false
+          }
+        },
+        "full_inverse_variance": {
+          "weighting": "inverse_variance",
+          "objective_kind": "inverse_variance_weighted_sse",
+          "objective": 5.613523956594151,
+          "unweighted_rmse": 0.0226977596261219,
+          "n_points": 8,
+          "time_window_us": [
+            0.0,
+            49.0
+          ],
+          "parameters": {
+            "frequency_kHz": 24.112335900414962,
+            "amplitude_a": 0.8337264853214115,
+            "nu_per_us": 0.012056167950207482,
+            "period_us": 41.472547667303786,
+            "phi_rad": 0.1252750645152835,
+            "offset": -0.00956642590271467
+          },
+          "phase_identifiable": true,
+          "phase_period_rad": 3.141592653589793,
+          "search": {
+            "frequency_band_kHz": [
+              0.0,
+              71.42857142857143
+            ],
+            "coarse_intervals": 56,
+            "coarse_points": 57,
+            "refined_minima": 3,
+            "other_local_minima": [
+              {
+                "frequency_kHz": 48.388407147508495,
+                "objective": 897.4103351557095,
+                "objective_difference": 891.7968111991154
+              },
+              {
+                "frequency_kHz": 71.42857028817645,
+                "objective": 1006.2185548193218,
+                "objective_difference": 1000.6050308627276
+              }
+            ]
+          },
+          "alias": {
+            "frequency_kHz": 118.74480695672788,
+            "nu_per_us": 0.05937240347836394,
+            "objective_difference": 1.5987211554602254e-14
+          },
+          "harmonics": {
+            "half_frequency_kHz": 12.056167950207481,
+            "half_objective_difference": 480.5152269351343,
+            "double_frequency_kHz": 48.224671800829924,
+            "double_objective_difference": 891.9244789576281
+          },
+          "differences_from_table": {
+            "frequency_kHz": -0.6156922452779092,
+            "amplitude_a": -0.004531299678588563,
+            "nu_per_us": -0.00030784604979251784,
+            "period_us": 1.032606637303786,
+            "phi_rad": 0.06882423951528349,
+            "offset": 0.00047532209728532934
+          },
+          "paper_benchmark": {
+            "frequency_kHz": 25.1,
+            "amplitude_a": 0.87,
+            "frequency_delta": -0.9876640995850394,
+            "amplitude_delta": -0.036273514678588525,
+            "frequency_within_tolerance": false,
+            "amplitude_within_tolerance": false,
+            "frequency_tolerance_kHz": 0.05,
+            "amplitude_tolerance": 0.005,
+            "formal_check": false
+          }
+        },
+        "to42_equal": {
+          "weighting": "equal",
+          "objective_kind": "unweighted_sse",
+          "objective": 0.0010161182767570028,
+          "unweighted_rmse": 0.01204822616912668,
+          "n_points": 7,
+          "time_window_us": [
+            0.0,
+            42.0
+          ],
+          "parameters": {
+            "frequency_kHz": 24.81289864018825,
+            "amplitude_a": 0.8387004896503086,
+            "nu_per_us": 0.012406449320094127,
+            "period_us": 40.30161951253645,
+            "phi_rad": 0.05135278577755245,
+            "offset": -0.009048068653392527
+          },
+          "phase_identifiable": true,
+          "phase_period_rad": 3.141592653589793,
+          "search": {
+            "frequency_band_kHz": [
+              0.0,
+              71.42857142857143
+            ],
+            "coarse_intervals": 48,
+            "coarse_points": 49,
+            "refined_minima": 3,
+            "other_local_minima": [
+              {
+                "frequency_kHz": 53.09858421761808,
+                "objective": 0.6247241656845399,
+                "objective_difference": 0.623708047407783
+              },
+              {
+                "frequency_kHz": 71.42854872204009,
+                "objective": 0.6558186809302242,
+                "objective_difference": 0.6548025626534673
+              }
+            ]
+          },
+          "alias": {
+            "frequency_kHz": 118.0442442169546,
+            "nu_per_us": 0.0590221221084773,
+            "objective_difference": 5.637851296924623e-18
+          },
+          "harmonics": {
+            "half_frequency_kHz": 12.406449320094126,
+            "half_objective_difference": 0.08139243816860285,
+            "double_frequency_kHz": 49.6257972803765,
+            "double_objective_difference": 0.6361180211543901
+          },
+          "differences_from_table": {
+            "frequency_kHz": 0.0848704944953802,
+            "amplitude_a": 0.00044270465030860073,
+            "nu_per_us": 4.243532009412694e-05,
+            "period_us": -0.13832151746355237,
+            "phi_rad": -0.005098039222447337,
+            "offset": 0.0009936793466074727
+          },
+          "paper_benchmark": {
+            "frequency_kHz": 25.1,
+            "amplitude_a": 0.87,
+            "frequency_delta": -0.28710135981175,
+            "amplitude_delta": -0.03129951034969136,
+            "frequency_within_tolerance": false,
+            "amplitude_within_tolerance": false,
+            "frequency_tolerance_kHz": 0.05,
+            "amplitude_tolerance": 0.005,
+            "formal_check": false
+          }
+        }
+      },
+      "author_table": {
+        "a": 0.838257785,
+        "nu_per_us": 0.012364014,
+        "period_us": 40.43994103,
+        "phi_rad": 0.056450825,
+        "offset": -0.010041748
+      }
+    },
+    "12.5ms|Traditional": {
+      "tau": "12.5ms",
+      "method": "Traditional",
+      "n_points_full": 8,
+      "n_points_to42": 7,
+      "fits": {
+        "full_equal": {
+          "weighting": "equal",
+          "objective_kind": "unweighted_sse",
+          "objective": 0.012113166521443758,
+          "unweighted_rmse": 0.03891202661363797,
+          "n_points": 8,
+          "time_window_us": [
+            0.0,
+            49.0
+          ],
+          "parameters": {
+            "frequency_kHz": 25.68526618296699,
+            "amplitude_a": 0.7698913450805068,
+            "nu_per_us": 0.012842633091483495,
+            "period_us": 38.93282603639682,
+            "phi_rad": -0.05406349687105649,
+            "offset": 0.018138810368464653
+          },
+          "phase_identifiable": true,
+          "phase_period_rad": 3.141592653589793,
+          "search": {
+            "frequency_band_kHz": [
+              0.0,
+              71.42857142857143
+            ],
+            "coarse_intervals": 56,
+            "coarse_points": 57,
+            "refined_minima": 3,
+            "other_local_minima": [
+              {
+                "frequency_kHz": 55.57755722987408,
+                "objective": 0.5586047758067015,
+                "objective_difference": 0.5464916092852578
+              },
+              {
+                "frequency_kHz": 71.42853493593175,
+                "objective": 0.5663373749777925,
+                "objective_difference": 0.5542242084563487
+              }
+            ]
+          },
+          "alias": {
+            "frequency_kHz": 117.17187667417586,
+            "nu_per_us": 0.05858593833708793,
+            "objective_difference": 1.9255430583342559e-16
+          },
+          "harmonics": {
+            "half_frequency_kHz": 12.842633091483496,
+            "half_objective_difference": 0.3185541277468068,
+            "double_frequency_kHz": 51.37053236593398,
+            "double_objective_difference": 0.5524337171167153
+          },
+          "differences_from_table": {
+            "frequency_kHz": 3.9821687281005325e-07,
+            "amplitude_a": 1.0805067951480396e-09,
+            "nu_per_us": 9.14834961257549e-11,
+            "period_us": -6.036031834355526e-07,
+            "phi_rad": -4.087105631711552e-08,
+            "offset": 3.684646546209258e-10
+          },
+          "paper_benchmark": {
+            "frequency_kHz": 25.1,
+            "amplitude_a": 0.87,
+            "frequency_delta": 0.5852661829669898,
+            "amplitude_delta": -0.10010865491949317,
+            "frequency_within_tolerance": false,
+            "amplitude_within_tolerance": false,
+            "frequency_tolerance_kHz": 0.05,
+            "amplitude_tolerance": 0.005,
+            "formal_check": false
+          }
+        },
+        "full_inverse_variance": {
+          "weighting": "inverse_variance",
+          "objective_kind": "inverse_variance_weighted_sse",
+          "objective": 8.801119378443941,
+          "unweighted_rmse": 0.04373203104953987,
+          "n_points": 8,
+          "time_window_us": [
+            0.0,
+            49.0
+          ],
+          "parameters": {
+            "frequency_kHz": 26.20677849543946,
+            "amplitude_a": 0.7808128292971639,
+            "nu_per_us": 0.013103389247719728,
+            "period_us": 38.15806663051018,
+            "phi_rad": -0.07463644708559958,
+            "offset": 0.01466253143846602
+          },
+          "phase_identifiable": true,
+          "phase_period_rad": 3.141592653589793,
+          "search": {
+            "frequency_band_kHz": [
+              0.0,
+              71.42857142857143
+            ],
+            "coarse_intervals": 56,
+            "coarse_points": 57,
+            "refined_minima": 3,
+            "other_local_minima": [
+              {
+                "frequency_kHz": 55.344640619444604,
+                "objective": 401.4333219545381,
+                "objective_difference": 392.63220257609413
+              },
+              {
+                "frequency_kHz": 71.42853493593175,
+                "objective": 411.123866333382,
+                "objective_difference": 402.32274695493805
+              }
+            ]
+          },
+          "alias": {
+            "frequency_kHz": 116.6503643617034,
+            "nu_per_us": 0.0583251821808517,
+            "objective_difference": 3.375077994860476e-14
+          },
+          "harmonics": {
+            "half_frequency_kHz": 13.10338924771973,
+            "half_objective_difference": 209.43227115231676,
+            "double_frequency_kHz": 52.41355699087892,
+            "double_objective_difference": 394.1689116075778
+          },
+          "differences_from_table": {
+            "frequency_kHz": 0.5215127106893398,
+            "amplitude_a": 0.010921485297163858,
+            "nu_per_us": 0.0002607562477197293,
+            "period_us": -0.7747600094898246,
+            "phi_rad": -0.0205729910855994,
+            "offset": -0.0034762785615339784
+          },
+          "paper_benchmark": {
+            "frequency_kHz": 25.1,
+            "amplitude_a": 0.87,
+            "frequency_delta": 1.1067784954394568,
+            "amplitude_delta": -0.0891871707028361,
+            "frequency_within_tolerance": false,
+            "amplitude_within_tolerance": false,
+            "frequency_tolerance_kHz": 0.05,
+            "amplitude_tolerance": 0.005,
+            "formal_check": false
+          }
+        },
+        "to42_equal": {
+          "weighting": "equal",
+          "objective_kind": "unweighted_sse",
+          "objective": 0.002421651776481235,
+          "unweighted_rmse": 0.01859973800307503,
+          "n_points": 7,
+          "time_window_us": [
+            0.0,
+            42.0
+          ],
+          "parameters": {
+            "frequency_kHz": 27.473577137459955,
+            "amplitude_a": 0.7991034458559779,
+            "nu_per_us": 0.013736788568729978,
+            "period_us": 36.39860928908707,
+            "phi_rad": -0.1590600440339891,
+            "offset": 0.02386654427386009
+          },
+          "phase_identifiable": true,
+          "phase_period_rad": 3.141592653589793,
+          "search": {
+            "frequency_band_kHz": [
+              0.0,
+              71.42857142857143
+            ],
+            "coarse_intervals": 48,
+            "coarse_points": 49,
+            "refined_minima": 3,
+            "other_local_minima": [
+              {
+                "frequency_kHz": 54.73697456043391,
+                "objective": 0.5557932090249663,
+                "objective_difference": 0.5533715572484851
+              },
+              {
+                "frequency_kHz": 71.42854872204009,
+                "objective": 0.565812206012647,
+                "objective_difference": 0.5633905542361658
+              }
+            ]
+          },
+          "alias": {
+            "frequency_kHz": 115.38356571968289,
+            "nu_per_us": 0.057691782859841445,
+            "objective_difference": -3.426078865054194e-17
+          },
+          "harmonics": {
+            "half_frequency_kHz": 13.736788568729978,
+            "half_objective_difference": 0.11861327875638797,
+            "double_frequency_kHz": 54.94715427491991,
+            "double_objective_difference": 0.5533985379936528
+          },
+          "differences_from_table": {
+            "frequency_kHz": 1.7883113527098367,
+            "amplitude_a": 0.02921210185597789,
+            "nu_per_us": 0.0008941555687299787,
+            "period_us": -2.5342173509129324,
+            "phi_rad": -0.10499658803398892,
+            "offset": 0.0057277342738600925
+          },
+          "paper_benchmark": {
+            "frequency_kHz": 25.1,
+            "amplitude_a": 0.87,
+            "frequency_delta": 2.3735771374599537,
+            "amplitude_delta": -0.07089655414402207,
+            "frequency_within_tolerance": false,
+            "amplitude_within_tolerance": false,
+            "frequency_tolerance_kHz": 0.05,
+            "amplitude_tolerance": 0.005,
+            "formal_check": false
+          }
+        }
+      },
+      "author_table": {
+        "a": 0.769891344,
+        "nu_per_us": 0.012842633,
+        "period_us": 38.93282664,
+        "phi_rad": -0.054063456,
+        "offset": 0.01813881
+      }
+    },
+    "6ms|Traditional": {
+      "tau": "6ms",
+      "method": "Traditional",
+      "n_points_full": 8,
+      "n_points_to42": 7,
+      "fits": {
+        "full_equal": {
+          "weighting": "equal",
+          "objective_kind": "unweighted_sse",
+          "objective": 0.007206758127257675,
+          "unweighted_rmse": 0.030014076129496463,
+          "n_points": 8,
+          "time_window_us": [
+            0.0,
+            49.0
+          ],
+          "parameters": {
+            "frequency_kHz": 23.8687591817306,
+            "amplitude_a": 0.740702120659693,
+            "nu_per_us": 0.0119343795908653,
+            "period_us": 41.89576812042289,
+            "phi_rad": 0.08633830327338549,
+            "offset": 0.025039517321409965
+          },
+          "phase_identifiable": true,
+          "phase_period_rad": 3.141592653589793,
+          "search": {
+            "frequency_band_kHz": [
+              0.0,
+              71.42857142857143
+            ],
+            "coarse_intervals": 56,
+            "coarse_points": 57,
+            "refined_minima": 3,
+            "other_local_minima": [
+              {
+                "frequency_kHz": 50.61735866629347,
+                "objective": 0.5056812070628082,
+                "objective_difference": 0.4984744489355505
+              },
+              {
+                "frequency_kHz": 71.42851791553655,
+                "objective": 0.5352555138052583,
+                "objective_difference": 0.5280487556780006
+              }
+            ]
+          },
+          "alias": {
+            "frequency_kHz": 118.98838367541225,
+            "nu_per_us": 0.05949419183770613,
+            "objective_difference": 8.673617379884035e-18
+          },
+          "harmonics": {
+            "half_frequency_kHz": 11.9343795908653,
+            "half_objective_difference": 0.2385459046936197,
+            "double_frequency_kHz": 47.7375183634612,
+            "double_objective_difference": 0.5042850815525944
+          },
+          "differences_from_table": {
+            "frequency_kHz": 1.6918204153171246e-06,
+            "amplitude_a": 2.659693021378473e-09,
+            "nu_per_us": 5.90865299396337e-10,
+            "period_us": -2.969577103328902e-06,
+            "phi_rad": -1.7572661459297478e-07,
+            "offset": 1.0321409966290718e-08
+          },
+          "paper_benchmark": {
+            "frequency_kHz": 25.1,
+            "amplitude_a": 0.87,
+            "frequency_delta": -1.2312408182694021,
+            "amplitude_delta": -0.129297879340307,
+            "frequency_within_tolerance": false,
+            "amplitude_within_tolerance": false,
+            "frequency_tolerance_kHz": 0.05,
+            "amplitude_tolerance": 0.005,
+            "formal_check": false
+          }
+        },
+        "full_inverse_variance": {
+          "weighting": "inverse_variance",
+          "objective_kind": "inverse_variance_weighted_sse",
+          "objective": 4.9767089535964635,
+          "unweighted_rmse": 0.03107681870332079,
+          "n_points": 8,
+          "time_window_us": [
+            0.0,
+            49.0
+          ],
+          "parameters": {
+            "frequency_kHz": 23.777339118057675,
+            "amplitude_a": 0.7557017391931814,
+            "nu_per_us": 0.011888669559028838,
+            "period_us": 42.05685064400461,
+            "phi_rad": 0.08980114697841252,
+            "offset": 0.01388137781884674
+          },
+          "phase_identifiable": true,
+          "phase_period_rad": 3.141592653589793,
+          "search": {
+            "frequency_band_kHz": [
+              0.0,
+              71.42857142857143
+            ],
+            "coarse_intervals": 56,
+            "coarse_points": 57,
+            "refined_minima": 3,
+            "other_local_minima": [
+              {
+                "frequency_kHz": 51.303958541675634,
+                "objective": 254.05151568169336,
+                "objective_difference": 249.0748067280969
+              },
+              {
+                "frequency_kHz": 71.42851296432164,
+                "objective": 314.25108936386204,
+                "objective_difference": 309.27438041026556
+              }
+            ]
+          },
+          "alias": {
+            "frequency_kHz": 119.07980373908516,
+            "nu_per_us": 0.05953990186954258,
+            "objective_difference": -8.881784197001252e-15
+          },
+          "harmonics": {
+            "half_frequency_kHz": 11.888669559028838,
+            "half_objective_difference": 176.5501876655362,
+            "double_frequency_kHz": 47.55467823611535,
+            "double_objective_difference": 267.30880648603284
+          },
+          "differences_from_table": {
+            "frequency_kHz": -0.09141837185250878,
+            "amplitude_a": 0.014999621193181434,
+            "nu_per_us": -4.5709440971162044e-05,
+            "period_us": 0.1610795540046155,
+            "phi_rad": 0.0034626679784125203,
+            "offset": -0.011158129181153258
+          },
+          "paper_benchmark": {
+            "frequency_kHz": 25.1,
+            "amplitude_a": 0.87,
+            "frequency_delta": -1.3226608819423262,
+            "amplitude_delta": -0.1142982608068186,
+            "frequency_within_tolerance": false,
+            "amplitude_within_tolerance": false,
+            "frequency_tolerance_kHz": 0.05,
+            "amplitude_tolerance": 0.005,
+            "formal_check": false
+          }
+        },
+        "to42_equal": {
+          "weighting": "equal",
+          "objective_kind": "unweighted_sse",
+          "objective": 0.007030656489748237,
+          "unweighted_rmse": 0.03169194690351892,
+          "n_points": 7,
+          "time_window_us": [
+            0.0,
+            42.0
+          ],
+          "parameters": {
+            "frequency_kHz": 24.218032532925935,
+            "amplitude_a": 0.7405166169346399,
+            "nu_per_us": 0.012109016266462968,
+            "period_us": 41.29154581985292,
+            "phi_rad": 0.06495685001295264,
+            "offset": 0.029818519752798367
+          },
+          "phase_identifiable": true,
+          "phase_period_rad": 3.141592653589793,
+          "search": {
+            "frequency_band_kHz": [
+              0.0,
+              71.42857142857143
+            ],
+            "coarse_intervals": 48,
+            "coarse_points": 49,
+            "refined_minima": 3,
+            "other_local_minima": [
+              {
+                "frequency_kHz": 53.368642926216125,
+                "objective": 0.4757245871890903,
+                "objective_difference": 0.46869393069934207
+              },
+              {
+                "frequency_kHz": 71.42844654264904,
+                "objective": 0.5262857753666174,
+                "objective_difference": 0.5192551188768691
+              }
+            ]
+          },
+          "alias": {
+            "frequency_kHz": 118.63911032421692,
+            "nu_per_us": 0.059319555162108455,
+            "objective_difference": 1.3010426069826053e-17
+          },
+          "harmonics": {
+            "half_frequency_kHz": 12.109016266462968,
+            "half_objective_difference": 0.050936689420355966,
+            "double_frequency_kHz": 48.43606506585187,
+            "double_objective_difference": 0.4920343985963681
+          },
+          "differences_from_table": {
+            "frequency_kHz": 0.3492750430157514,
+            "amplitude_a": -0.00018550106536008304,
+            "nu_per_us": 0.00017463726646296807,
+            "period_us": -0.6042252701470758,
+            "phi_rad": -0.021381628987047208,
+            "offset": 0.004779012752798368
+          },
+          "paper_benchmark": {
+            "frequency_kHz": 25.1,
+            "amplitude_a": 0.87,
+            "frequency_delta": -0.881967467074066,
+            "amplitude_delta": -0.1294833830653601,
+            "frequency_within_tolerance": false,
+            "amplitude_within_tolerance": false,
+            "frequency_tolerance_kHz": 0.05,
+            "amplitude_tolerance": 0.005,
+            "formal_check": false
+          }
+        }
+      },
+      "author_table": {
+        "a": 0.740702118,
+        "nu_per_us": 0.011934379,
+        "period_us": 41.89577109,
+        "phi_rad": 0.086338479,
+        "offset": 0.025039507
+      }
+    }
+  }
+}

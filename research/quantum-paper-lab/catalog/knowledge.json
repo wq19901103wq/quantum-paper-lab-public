@@ -6266,6 +6266,48 @@
       "topic_ids": [
         "neural-decoding"
       ]
+    },
+    {
+      "id": "peters-survival-comparison",
+      "path": "directions/control/PETERS_SURVIVAL_COMPARISON.md",
+      "title": "Peters 图 4c 的幸存者与测试误差",
+      "category": "implementation",
+      "summary": "在原模拟器重放五对已入选的仿射控制器，每侧每策略 1,000 回合，核对全部 100 个时点。",
+      "topic_ids": [
+        "quantum-control"
+      ]
+    },
+    {
+      "id": "zen-weights-comparison",
+      "path": "directions/qec/ZEN_WEIGHTS_COMPARISON.md",
+      "title": "Zen 图 21 两个面板的拟合权重",
+      "category": "implementation",
+      "summary": "重算八条电路各 20 点，检验同一组非负权重能否还原两个面板的图例系数。",
+      "topic_ids": [
+        "noise-qec",
+        "compilation",
+        "reproduction-methods"
+      ]
+    },
+    {
+      "id": "zhou-rabi-comparison",
+      "path": "directions/imaging-readout/ZHOU_RABI_COMPARISON.md",
+      "title": "Zhou 图 3a 的 Rabi 频率和振幅",
+      "category": "implementation",
+      "summary": "离线拟合四组曝光的全部 32 个公开布居点，分别核对作者参数表与预印本。",
+      "topic_ids": [
+        "imaging-readout"
+      ]
+    },
+    {
+      "id": "graphqec-bb144-comparison",
+      "path": "directions/qec/GRAPHQEC_BB144_COMPARISON.md",
+      "title": "GraphQEC 表 1 的 BB144 网络首批解码",
+      "category": "implementation",
+      "summary": "首发权重、16 条随机流各取首 250 份，沿用已完成的八万次 BP-OSD 基线。",
+      "topic_ids": [
+        "neural-decoding"
+      ]
     }
   ],
   "search_goal_groups": [
@@ -9794,7 +9836,8 @@
         "graphqec-d5-comparison",
         "graphqec-bp-comparison",
         "graphqec-networks-comparison",
-        "graphqec-bb72-comparison"
+        "graphqec-bb72-comparison",
+        "graphqec-bb144-comparison"
       ],
       "relations": [
         {
@@ -10026,6 +10069,11 @@
           "catalog": "runs",
           "id": "qec-graphqec-bb72",
           "reason": "BB72 网络与 BB144 基线各新增 8 万次，沿用 BB72 基线 8 万次。另跑 1 万次排查首发停止条件。"
+        },
+        {
+          "catalog": "runs",
+          "id": "qec-graphqec-bb144",
+          "reason": "首发权重、16 条随机流各取首 250 份，沿用已完成的八万次 BP-OSD 基线。"
         }
       ]
     },
@@ -10159,7 +10207,8 @@
         "sivak-transfer-comparison",
         "dejmps-pools-comparison",
         "cat-syndromes-comparison",
-        "sivak-distances-comparison"
+        "sivak-distances-comparison",
+        "zen-weights-comparison"
       ],
       "relations": [
         {
@@ -10736,6 +10785,11 @@
           "catalog": "runs",
           "id": "qec-sivak-distances",
           "reason": "从原图 780 个点重算三档参数量、七个码距的斜率，逐一去掉单个码距，并与本地三次训练的共同轮次对照。"
+        },
+        {
+          "catalog": "runs",
+          "id": "qec-zen-weights",
+          "reason": "重算八条电路各 20 点，检验同一组非负权重能否还原两个面板的图例系数。"
         }
       ]
     },
@@ -11327,7 +11381,8 @@
         "detection-aperture-comparison",
         "detection-excess-comparison",
         "zhou-em-comparison",
-        "zhou-ramsey-comparison"
+        "zhou-ramsey-comparison",
+        "zhou-rabi-comparison"
       ],
       "relations": [
         {
@@ -11499,6 +11554,11 @@
           "catalog": "runs",
           "id": "imaging-readout-zhou-ramsey",
           "reason": "按三种读出方式的公开布居各拟合 61 点，比较相干时间和失谐频率。"
+        },
+        {
+          "catalog": "runs",
+          "id": "imaging-readout-zhou-rabi",
+          "reason": "离线拟合四组曝光的全部 32 个公开布居点，分别核对作者参数表与预印本。"
         }
       ]
     },
@@ -11542,7 +11602,8 @@
         "lahiri-commutant-comparison",
         "lahiri-normalizer-comparison",
         "rlions-joint-comparison",
-        "zen-fits-comparison"
+        "zen-fits-comparison",
+        "zen-weights-comparison"
       ],
       "relations": [
         {
@@ -11689,6 +11750,11 @@
           "catalog": "runs",
           "id": "qec-zen-fits",
           "reason": "对五、七、九比特的八条电路比较前向概率和两个面板的拟合系数。"
+        },
+        {
+          "catalog": "runs",
+          "id": "qec-zen-weights",
+          "reason": "重算八条电路各 20 点，检验同一组非负权重能否还原两个面板的图例系数。"
         }
       ]
     },
@@ -11748,7 +11814,8 @@
         "takeno-threshold-comparison",
         "robust-dopri-comparison",
         "peters-operations-comparison",
-        "robust-area-comparison"
+        "robust-area-comparison",
+        "peters-survival-comparison"
       ],
       "relations": [
         {
@@ -12010,6 +12077,11 @@
           "catalog": "runs",
           "id": "control-robust-area",
           "reason": "对 11 条波形重算 187 个训练区点，求共同驱动相位与逐条相位各自的最大命中数。"
+        },
+        {
+          "catalog": "runs",
+          "id": "control-peters-survival",
+          "reason": "在原模拟器重放五对已入选的仿射控制器，每侧每策略 1,000 回合，核对全部 100 个时点。"
         }
       ]
     },
@@ -12378,7 +12450,8 @@
         "cat-syndromes-comparison",
         "duan-detector-comparison",
         "qnd-pair-comparison",
-        "sivak-distances-comparison"
+        "sivak-distances-comparison",
+        "zen-weights-comparison"
       ],
       "relations": [
         {
@@ -13590,6 +13663,11 @@
           "catalog": "runs",
           "id": "qec-sivak-distances",
           "reason": "从原图 780 个点重算三档参数量、七个码距的斜率，逐一去掉单个码距，并与本地三次训练的共同轮次对照。"
+        },
+        {
+          "catalog": "runs",
+          "id": "qec-zen-weights",
+          "reason": "重算八条电路各 20 点，检验同一组非负权重能否还原两个面板的图例系数。"
         }
       ]
     },
@@ -30441,7 +30519,8 @@
         "zen-layouts-comparison",
         "zen-concatenation-comparison",
         "zen-surface-layouts-comparison",
-        "zen-fits-comparison"
+        "zen-fits-comparison",
+        "zen-weights-comparison"
       ],
       "title": "Quantum Circuit Discovery for Fault-Tolerant Logical State Preparation with Reinforcement Learning",
       "authors": [

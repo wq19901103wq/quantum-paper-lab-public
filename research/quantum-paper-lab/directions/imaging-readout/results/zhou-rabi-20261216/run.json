@@ -1,0 +1,47 @@
+{
+  "experiment": {
+    "id": "imaging-readout-zhou-rabi",
+    "direction": "imaging-readout",
+    "script": "scripts/zhou_rabi.py",
+    "environment": "../control/.deps/bk98"
+  },
+  "date": "2026-12-16",
+  "status": "passed",
+  "status_scope": "execution",
+  "paper_reproduced": false,
+  "exit_code": 0,
+  "scope": "离线拟合四组曝光的全部 32 个公开布居点，分别核对作者参数表与预印本。",
+  "result": "200 ms 阈值组的频率为 24.964190 kHz，作者参数表为 24.964191 kHz，预印本为约 25.1 kHz。振幅 0.870782 符合正文约 0.87。",
+  "limitations": "公开实验数据离线重算，频率仍超出正文容差，未复现网络训练。",
+  "python": "Python 3.11.15",
+  "dependencies": "Python standard library",
+  "command": [
+    "python3",
+    "-B",
+    "scripts/zhou_rabi.py",
+    "--output",
+    "replay/zhou-rabi/metrics.json"
+  ],
+  "test_command": [
+    "python3",
+    "-B",
+    "-m",
+    "unittest",
+    "discover",
+    "-s",
+    "tests",
+    "-p",
+    "test_zhou_rabi.py"
+  ],
+  "sha256": {
+    "scripts/zhou_rabi.py": "aa3f1355230c927338ca7df732e74e836a8ad23f0dd87863ab1127d5c0a913fe",
+    "tests/test_zhou_rabi.py": "2613e8f5b7618062ddf89b7df4fb650827e1b83e4c656a7734b6e3297afcf68c",
+    "results/zhou-rabi-20261216/comparison.csv": "da53165b09cca864392b269544faa22efee96afc9f78d788fd894cff54f38336",
+    "results/zhou-rabi-20261216/metrics.json": "4a06989d7b635cf14486b7c5b8417c4d8f8569a48c002d19f954b3784ec17b6e",
+    "results/zhou-rabi-20261216/protocol.md": "65fe36099e9ae7fccfad766502b65eb358a824a0f0e6a997f8c859dc4dcba4f2",
+    "references/zhou-readout/fig3a.csv": "ce6c9f96caa68ed46938b0e3aeb0cdc9a32064bbac495862727d690b61635e3e"
+  },
+  "source_pdf_sha256": "978922ec9f69839563e5488d243e989be30a676d67e39f95c3cb6bfe9ccf7dc5",
+  "paper_id": "https://journals.aps.org/prl/abstract/10.1103/y222-kfxl",
+  "reproduction_guide": "ZHOU_RABI_COMPARISON.md"
+}

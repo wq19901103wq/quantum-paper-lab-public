@@ -2115,6 +2115,54 @@ Gamma(shape alpha, rate beta) mixed Poisson.
 
 
 
+## [zhou_rabi.py](scripts/zhou_rabi.py)
+
+Independent standard-library sin^2 Rabi fits for Zhou et al. Fig. 3a.
+
+### `normalize_phase(phase)`
+
+Map a sin^2 phase (period pi) into (-pi/2, pi/2].
+
+### `_solve_linear(matrix, rhs)`
+
+
+
+### `project(points, frequency, weighted=False)`
+
+Eliminate offset/cos/sin analytically at fixed population frequency.
+
+### `_parameters_from_coefficients(frequency, coefs, nyquist)`
+
+
+
+### `_refine(points, seed_frequency, seed_loss, step, nyquist, weighted)`
+
+
+
+### `fit(points, weighted=False)`
+
+Fit one exposure/method group on its uniform time grid.
+
+### `read_data_points(path)`
+
+Read only data_point rows, grouped in first-seen order.
+
+### `read_author_parameters(path)`
+
+Read fit_parameter rows; call only after independent fits finish.
+
+### `_comparison_rows(rows, exposure, method, window, weighting, fit_result, author, formal_baseline)`
+
+
+
+### `run(input_dir=None)`
+
+
+
+### `main()`
+
+
+
 ## [zhou_ramsey.py](scripts/zhou_ramsey.py)
 
 Independent standard-library variable-projection Ramsey fits (Fig. 4).

@@ -1,0 +1,79 @@
+{
+  "experiment": {
+    "id": "control-peters-survival",
+    "direction": "control",
+    "script": "scripts/peters_survival.py",
+    "environment": ".deps/bk98"
+  },
+  "date": "2026-12-16",
+  "status": "passed",
+  "status_scope": "execution",
+  "paper_reproduced": false,
+  "exit_code": 0,
+  "scope": "在原模拟器重放五对已入选的仿射控制器，每侧每策略 1,000 回合，核对全部 100 个时点。",
+  "result": "重训曲线仍有 97/100 点通过。三个超差点都以幸存者构成差异为主，初始时刻共同幸存者的能量差为零，全部幸存者相差 −12.022 μK。",
+  "limitations": "固定入选策略的测试误差不替代原训练种子容限。",
+  "python": "Python 3.11.15",
+  "dependencies": "Python standard library",
+  "command": [
+    "python3",
+    "-B",
+    "scripts/peters_survival.py",
+    "--output",
+    "replay/peters-survival/metrics.json"
+  ],
+  "test_command": [
+    "python3",
+    "-B",
+    "-m",
+    "unittest",
+    "discover",
+    "-s",
+    "tests",
+    "-p",
+    "test_peters_survival.py"
+  ],
+  "sha256": {
+    "scripts/peters_survival.py": "c58411451668e03680392a1312a5b0e8f51d4556a153012f5548571de244415c",
+    "tests/test_peters_survival.py": "0989a4af9d243df0672551af1fb31c9dce35073120b4500d22c00c20c445928f",
+    "results/peters-survival-20261216/comparison.csv": "92aec4613220e811c310e851317976c843c000fc3598ca81fa7badf0c989ce0b",
+    "results/peters-survival-20261216/metrics.json": "8652a936ca10f2d7f47f61eb2fe8dbdcf330d4d2b9f5bfe097ad98ea728dc4c5",
+    "results/peters-survival-20261216/paired.csv": "c97a9c12834890818a9b4f15f4e086198aed87fd3b4bdee44d107e7dcf01c4c0",
+    "results/peters-survival-20261216/protocol.md": "715e906f4926d87cc206e403c5a0a3e4470ac00c310212e9e670e9c1a4c9ec2e",
+    "scripts/peters_affine.py": "b39248937c689d31dd69ca2fdb7eb29b73bda02bda9fc92c62a36403754c90f6",
+    "scripts/replay_peters_survival.py": "9712bf10dc04c94e4c36272ca0dd637312e11b2b8b4bd1adda92906babf8f470",
+    "references/peters/retrained.npz": "d95effba39e2f621b58465728d30186fddc1df00b1cdaa3cb2b84e4b566a45bb",
+    "results/peters-sac-20261212/metrics.json": "460cfbf7f05d21abb5951c616263ed6eae4f4684bcee15562b6ad1d3a844cdc0",
+    "results/peters-sac-20261212/diagnostics/affine-hot-paired.json": "9edfef68d74f0f6c7eded08b9880439e91ae8ab7f39fdc4d64d3b577bf64dec7",
+    "results/cavity-full-20261102/evaluations/affine_11_hot_delta12p5.npz": "aec5ebbf5b6087a238022ebd2a643982c4abe47ac1d086061f97a0da3cc1b8a4",
+    "results/cavity-full-20261102/evaluations/affine_22_hot_delta12p5.npz": "50400c4a2aa44e3b47d9c0a094317e2a1dfe06fd6cd613459c259726de8ef2c2",
+    "results/cavity-full-20261102/evaluations/affine_33_hot_delta12p5.npz": "f3a0427161438e9fc8b959ea905af68b7115f51ea94e9f3f75af6fa70a9e3d36",
+    "results/cavity-full-20261102/evaluations/affine_44_hot_delta12p5.npz": "15f0dd315e560aff590424bcef7bf9e27066449ca636f56f1f3a825cb255b208",
+    "results/cavity-full-20261102/evaluations/affine_55_hot_delta12p5.npz": "282f321152149e360b264f40e1736c8382234849b9b421c772ffe4c63b853605",
+    "results/peters-sac-20261212/evaluations/affine_11_hot_delta12p5.npz": "9f39433b6126188d2d35771046d8b67a8143dd4ab53f6e70ca6974754bc1e695",
+    "results/peters-sac-20261212/evaluations/affine_22_hot_delta12p5.npz": "5cc56ab3a81003ebc097b21bebcab2ac48f3f42cbc4f906128ffdd0a9bd15440",
+    "results/peters-sac-20261212/evaluations/affine_33_hot_delta12p5.npz": "4a7f044614a6d71b739a36e6fdec2e7cd9f4c73357945c8233cadf6958ece492",
+    "results/peters-sac-20261212/evaluations/affine_44_hot_delta12p5.npz": "ffee9ee5766d7c8ab6d3961b9e6e0e846138915e6fbe5b9106561fb78be91c2a",
+    "results/peters-sac-20261212/evaluations/affine_55_hot_delta12p5.npz": "7e8a46c4587ba2d858824a0cad4fbf049e67d636eb6de82a47008976eb5ebb69"
+  },
+  "paper_id": "arxiv:2606.30765",
+  "reproduction_guide": "PETERS_SURVIVAL_COMPARISON.md",
+  "simulation": {
+    "python": "3.10.20",
+    "numpy": "1.24.3",
+    "torch": "2.12.1",
+    "gymnasium": "1.3.0",
+    "numba": "0.59.1",
+    "sdeint": "0.3.0",
+    "stable_baselines3": "2.9.0",
+    "episodes": 10000,
+    "paired_seeds": [
+      3000000,
+      3000999
+    ],
+    "retrain": false,
+    "revision": "ad938ca8c7643891f7e21e0e93caba17471b89c9",
+    "command": "python3.10 -B scripts/replay_peters_survival.py --source inputs/peters --output replay/paired.csv",
+    "aggregate": "python3 -B scripts/peters_survival.py --paired replay/paired.csv --output replay/peters-survival/metrics.json"
+  }
+}

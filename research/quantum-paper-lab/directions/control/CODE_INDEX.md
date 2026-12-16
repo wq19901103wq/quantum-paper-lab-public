@@ -6380,6 +6380,46 @@ Compare newly trained SAC policies with the Peters revised Fig. 4 source data.
 
 
 
+## [peters_survival.py](scripts/peters_survival.py)
+
+Rebuild Fig. 4c and bound fixed-policy test-seed sampling error.
+
+### `member(archive, name, dtype, shape, fmt)`
+
+
+
+### `load(path)`
+
+
+
+### `require_close(actual, expected)`
+
+
+
+### `cluster_se(scores)`
+
+
+
+### `score_bound(sides, t)`
+
+Upper bound the norm of centered cluster scores from margins.
+
+### `common_interval(records, common_masks, t)`
+
+
+
+### `point_energy(records, total, mean, common_masks)`
+
+
+
+### `analyze(root, paired=None)`
+
+
+
+### `main()`
+
+
+
 ## [peters_training.py](scripts/peters_training.py)
 
 Peters et al. Fig. 7. Compare the authors' simulation log with arXiv v1.
@@ -8270,6 +8310,22 @@ Rebuild the missing per-episode time averages with the published simulator.
 
 
 ### `episode_job(args)`
+
+
+
+### `main()`
+
+
+
+## [replay_peters_survival.py](scripts/replay_peters_survival.py)
+
+Recover paired Fig. 4c cluster errors using the ten selected affine policies.
+
+### `replay(job)`
+
+
+
+### `summarize(pairs)`
 
 
 

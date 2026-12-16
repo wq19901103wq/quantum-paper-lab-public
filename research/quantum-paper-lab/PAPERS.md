@@ -1,6 +1,6 @@
 # 逐篇实现清单
 
-共 64 篇，495 项运行记录（含本地模拟与分析）；完整复现 4 篇。
+共 64 篇，499 项运行记录（含本地模拟与分析）；完整复现 4 篇。
 
 查跨方向的论文、方法和原文，可打开 [AI × 量子计算逐篇书目](docs/AI_QUANTUM_PAPERS.md)。本表按实现登记统计。
 
@@ -11,9 +11,9 @@
 | 方向 | 篇数 | 当前状态 |
 | --- | ---: | --- |
 | [原子重排](directions/rearrangement/PAPERS.md) | 10 | 77 项运行记录；完整复现 0 篇 |
-| [成像、光镊生成与读出](directions/imaging-readout/PAPERS.md) | 7 | 47 项运行记录；完整复现 0 篇 |
-| [实验控制与自动优化](directions/control/PAPERS.md) | 28 | 195 项运行记录；完整复现 1 篇 |
-| [纠错与神经解码](directions/qec/PAPERS.md) | 17 | 163 项运行记录；完整复现 3 篇 |
+| [成像、光镊生成与读出](directions/imaging-readout/PAPERS.md) | 7 | 48 项运行记录；完整复现 0 篇 |
+| [实验控制与自动优化](directions/control/PAPERS.md) | 28 | 196 项运行记录；完整复现 1 篇 |
+| [纠错与神经解码](directions/qec/PAPERS.md) | 17 | 165 项运行记录；完整复现 3 篇 |
 | [编译与调度](directions/compilation/PAPERS.md) | 2 | 13 项运行记录；完整复现 0 篇 |
 
 状态分布：
@@ -522,3 +522,7 @@
 - [Kimble 图 4 虚线与两只滤波腔](directions/control/results/qnd-pair-20261216/metrics.json)：原设计的频变角对固定角虚线只通过 10/117 点。固定 −π/4 入射后，7 个框内点便能排除任意两个无损滤波腔。 限制：只排除了指定功率和压缩度下的两腔解释，作者的虚线作图条件仍不明确。
 - [Sivak 图 5c 的码距效应](directions/qec/results/sivak-distances-20261216/metrics.json)：三档的散点斜率均随码距增大而总体下降。P=10 时，从码距 13 到 15 的变化随筛点而变，在 −6.43% 至 +2.56% 之间。 限制：散点斜率不能直接当作图注的收敛系数。近优阶段三次本地训练的方向有分歧，作者的筛点和逐门配置仍缺。
 - [GraphQEC 表 1 的 BB72 网络和两种 BB 码基线](directions/qec/results/graphqec-bb72-20261216/metrics.json)：BB72 网络的每位每周期错误率为 0.0015098，论文为 0.00153，按首发计数判为相容。BB144 基线的每位每周期错误率为 0.0018612，论文为 0.00174，按首发计数判为相容。BB72 基线仍超差。 限制：固定样本量，没有重训或恢复原始多进程分配。BB144 网络的 40 万次推理尚未完成。
+- [Peters 图 4c 的幸存者与测试误差](directions/control/results/peters-survival-20261216/metrics.json)：重训曲线仍有 97/100 点通过。三个超差点都以幸存者构成差异为主，初始时刻共同幸存者的能量差为零，全部幸存者相差 −12.022 μK。 限制：固定入选策略的测试误差不替代原训练种子容限。
+- [Zen 图 21 两个面板的拟合权重](directions/qec/results/zen-weights-20261216/metrics.json)：仅两条五比特电路各自存在可行正权。每种码的全连接与网格电路均无法共用一组权重匹配两个面板。 限制：可行权重不能确认原作的拟合步骤和电路。
+- [Zhou 图 3a 的 Rabi 频率和振幅](directions/imaging-readout/results/zhou-rabi-20261216/metrics.json)：200 ms 阈值组的频率为 24.964190 kHz，作者参数表为 24.964191 kHz，预印本为约 25.1 kHz。振幅 0.870782 符合正文约 0.87。 限制：公开实验数据离线重算，频率仍超出正文容差，未复现网络训练。
+- [GraphQEC 表 1 的 BB144 网络首批解码](directions/qec/results/graphqec-bb144-20261216/metrics.json)：前 4,000 次有 12 次出错、51 个错位，每逻辑位每周期错误率为 0.000088628，论文为 0.0000955。 限制：首批只占 40 万次的 1%，不作达标判断。

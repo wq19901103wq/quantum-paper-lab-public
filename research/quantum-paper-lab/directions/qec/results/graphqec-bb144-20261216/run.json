@@ -1,0 +1,72 @@
+{
+  "experiment": {
+    "id": "qec-graphqec-bb144",
+    "direction": "qec",
+    "script": "scripts/graphqec_bb144.py",
+    "environment": "../control/.deps/bk98"
+  },
+  "date": "2026-12-16",
+  "status": "passed",
+  "status_scope": "execution",
+  "paper_reproduced": false,
+  "exit_code": 0,
+  "scope": "首发权重、16 条随机流各取首 250 份，沿用已完成的八万次 BP-OSD 基线。",
+  "result": "前 4,000 次有 12 次出错、51 个错位，每逻辑位每周期错误率为 0.000088628，论文为 0.0000955。",
+  "limitations": "首批只占 40 万次的 1%，不作达标判断。",
+  "python": "Python 3.11.15",
+  "dependencies": "Python standard library",
+  "command": [
+    "python3",
+    "-B",
+    "scripts/graphqec_bb144.py",
+    "--output",
+    "replay/graphqec-bb144/metrics.json"
+  ],
+  "test_command": [
+    "python3",
+    "-B",
+    "-m",
+    "unittest",
+    "discover",
+    "-s",
+    "tests",
+    "-p",
+    "test_graphqec_bb144.py"
+  ],
+  "sha256": {
+    "scripts/graphqec_bb144.py": "afdf6d1cbd8e4b1e1555019b8f96e30b600f21a62940394cfcdd02998d2e0fa2",
+    "tests/test_graphqec_bb144.py": "c1b57e65db983aa5c95b17fc727926727b524f855d77c53b502efdc9af4714a4",
+    "results/graphqec-bb144-20261216/comparison.csv": "4d5dd652466b527a13427a21e6a2c6aaa84b3c954f3eeda300a450d37a5cb4b4",
+    "results/graphqec-bb144-20261216/counts.json": "f9462e3ac5f3d00cbbfb4fbda9ef6a83710139d852772452ed696b87b683323f",
+    "results/graphqec-bb144-20261216/metrics.json": "122d05021d6a47e79ddae6da4e3595263e5c7678aa8f71ea70a546f1a4901ad4",
+    "results/graphqec-bb144-20261216/protocol.md": "6d6f2010967f038dc5fbef81791d1dc98a54609e738d189bfe61bde47f6839d0",
+    "scripts/sample_graphqec_bb144_nn.py": "fc8bff6af73f8e39767506617df69f9e43cf395482864fcda20cf5df0f968b22",
+    "scripts/graphqec_bb72.py": "18ec4e00237ddcbd3d171a7dc088c788644c4d3409d3075752eed09f454b501e",
+    "scripts/graphqec_band.py": "dc45f02c5493b16ab54aac23e3dcb1138c5a61aa07ddf5527cd5603d1d6c2994",
+    "scripts/graphqec_cpu.py": "0eec706467a0fd0f82b031a03dfc8c5b93ab4bba71564ca3c730c0166ef242fb",
+    "scripts/sample_graphqec_color.py": "41ecda5ae0e4f50c36f36487e5f26fa4a1cb69a7fd0b7b0fcaadc190c8323ab5",
+    "scripts/FLA_LICENSE.txt": "98d913740dd16462d79ca94c88269a166673058d95c941f8fc98cb3fb39a7b45",
+    "references/graphqec-table1.csv": "b2caed917ceb109f2de2d7c283041f48968eaa75f8df5935180617bb01c8e89a",
+    "results/graphqec-bb72-20261216/metrics.json": "4c8597796af20591cbb82d98c5014d3ffbcea3f0c39d6fab4c3c8fefc6880906"
+  },
+  "source_pdf_sha256": "e14d4f86d218d0c0047071be88591b00381c945cd0f8fe97e91aea6cd96af0ad",
+  "paper_id": "arxiv:2502.19971",
+  "reproduction_guide": "GRAPHQEC_BB144_COMPARISON.md",
+  "simulation": {
+    "numpy": "1.26.4",
+    "stim": "1.15.0",
+    "torch": "2.5.1",
+    "scipy": "1.12.0",
+    "einops": "0.8.1",
+    "safetensors": "0.8.0"
+  },
+  "upstream_commit": "51c40743d9cb83a468c4512e34752ea807f1ce21",
+  "checkpoint": "f8a9408eec3af187bf628fdf9e0555d42d16a760a2f6b46228bf19653e03c7e8",
+  "release_archive_sha256": "6aa237ef141a4e9096a456f8ce1cce6ab1928b236633f999e40b0679d2169078",
+  "sampling_commands": "See GRAPHQEC_BB144_COMPARISON.md",
+  "fixed_new_shots": 4000,
+  "target_shots": 400000,
+  "reused_baseline_shots": 80000,
+  "training": false,
+  "verdict": "incomplete"
+}
