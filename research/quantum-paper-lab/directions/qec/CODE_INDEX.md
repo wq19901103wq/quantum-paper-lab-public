@@ -5449,6 +5449,109 @@ Rebuild local chords at published sample positions, in probability units.
 
 
 
+## [fern_hashing.py](scripts/fern_hashing.py)
+
+Fern and Whaley Fig. 3: hashing curve in two versions and held-out EPS knots.
+
+### `extract(data, series=0)`
+
+Skip legend strokes and decode the requested polyline in EPS units.
+
+### `h(x)`
+
+
+
+### `increasing_root(f, lo, hi)`
+
+
+
+### `ordinate(x)`
+
+
+
+### `touches(x, z, sx, sz)`
+
+Does the H=1 curve enter the half-linewidth disk around this knot?
+
+H increases in each argument. Only the quadrant towards H=1 is needed.
+A box enclosing an arc can rule out the entire arc. A feasible point
+proves intersection by continuity along the radius.
+
+### `touches.reached(u, v)`
+
+
+
+### `touches.height(u)`
+
+
+
+### `measure(record)`
+
+
+
+### `overlap(a, b)`
+
+
+
+### `joint_box(a, b)`
+
+
+
+### `joint_box.axis(r, name, half)`
+
+
+
+### `allowed(box, model)`
+
+Admissible nonnegative correction interval, including coordinate rounding.
+
+### `allowed.error(x, y, t)`
+
+
+
+### `diagnose(rows)`
+
+
+
+### `weights(i)`
+
+Binomial(5000, i/99), normalized around the mode to avoid underflow.
+
+### `smooth_curve(k=1313)`
+
+Post-hoc example, using three copies of the same on-curve control point.
+
+### `transition_range(i, bounds)`
+
+All repeated grid locations k consistent with one common rounded coordinate.
+
+The expected abscissa increases with k. Use integer binomial masses so
+the test around the change of sign is independent of the float recursion.
+
+### `axis_check(records, points)`
+
+
+
+### `clipped_points(points)`
+
+Clip the two boundary-crossing chords against the lower frame limits.
+
+### `clipped_points.intercept(pair, axis)`
+
+
+
+### `rendering(records, rows)`
+
+
+
+### `calculate(originals=None)`
+
+
+
+### `main()`
+
+
+
 ## [fern_independent.py](scripts/fern_independent.py)
 
 Fern--Whaley Table VI: independent X/Z noise, exact and unsampled.

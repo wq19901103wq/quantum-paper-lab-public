@@ -1,0 +1,48 @@
+{
+  "experiment": {
+    "id": "qec-fern-hashing",
+    "direction": "qec",
+    "environment": ".venv",
+    "script": "scripts/fern_hashing.py",
+    "scope": "按独立位与相位噪声的零散列率方程对照原图顶点，再用两版刻度检验绘图假设。"
+  },
+  "date": "2026-12-17",
+  "status": "passed",
+  "status_scope": "execution",
+  "exit_code": 0,
+  "paper_id": "arxiv:0708.1597",
+  "paper_reproduced": false,
+  "scope": "按独立位与相位噪声的零散列率方程对照原图顶点，再用两版刻度检验绘图假设。",
+  "result": "图 3 两版散列线的概览图均为 100/100，放大图均为 0/4。一个平滑示例能复原红线，但在相位翻转曲线的采样轴上有一处反例。",
+  "limitations": "只判定散列基线。未取得作者网格，作图假设不能替代编码曲线择优。",
+  "python": "Python 3.11.15",
+  "dependencies": "Python standard library",
+  "command": [
+    "python3",
+    "-B",
+    "scripts/fern_hashing.py",
+    "--output",
+    "replay/fern-hashing/metrics.json"
+  ],
+  "test_command": [
+    "python3",
+    "-B",
+    "-m",
+    "unittest",
+    "discover",
+    "-s",
+    "tests",
+    "-p",
+    "test_fern_hashing.py"
+  ],
+  "source_pdf_sha256": "931f38c6798ddbb80e069b4bb427a050d74e464dee62a3318f36a9031f438a26",
+  "sha256": {
+    "scripts/fern_hashing.py": "7aa6ee85c974692e22e89d650d71398edf9306d0dd373c4d8235265d81d5f604",
+    "tests/test_fern_hashing.py": "450634d4bbf928e58bbd7929fe9ca92143804ba27f293551211267531e21974b",
+    "results/fern-hashing-20261217/metrics.json": "e88b87c39bab9f8fb249e05efd7d209b5fbb2df5b3e4fee1b9b3bb2346ab8202",
+    "results/fern-hashing-20261217/comparison.csv": "1c67920dbc057623427cbc45b1a9b40b2f1a213c58ea773eebe6ebbee69f29f8",
+    "results/fern-hashing-20261217/protocol.md": "e3154d5fe92841f370bb8a1fd769fde3a7d8f146330f890fdc904d2baab39318",
+    "results/fern-hashing-20261217/vertices.json": "bd0d153918222454a69747434a960f70fc37c0b25a9bc883b55c1db1b9e65059"
+  },
+  "reproduction_guide": "FERN_HASHING_COMPARISON.md"
+}
