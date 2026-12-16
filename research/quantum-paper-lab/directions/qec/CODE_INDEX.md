@@ -5228,6 +5228,50 @@ Bracketed Illinois secant root of H-1, with a residual check.
 
 
 
+## [fern_bounds.py](scripts/fern_bounds.py)
+
+Offline Table VII/VIII comparison from existing Fern--Whaley thresholds.
+
+No roots or old experiments are recomputed.  Table VIII is the physical Pauli
+channel entropy at each selected unrounded local threshold, not the entropy at
+the paper's printed threshold and not a concatenated logical entropy.
+
+### `read_comparison(run)`
+
+Read an archived CSV without executing its producing script.
+
+### `physical_shannon_entropy(channel, p)`
+
+Return H(pI,pX,pY,pZ) in bits at probability p (not percent).
+
+### `entropy_bits(probabilities)`
+
+
+
+### `selection(method, channel, threshold_percent, code, run, source_row, scope, table_iii_paper=None)`
+
+
+
+### `choose_thresholds()`
+
+Select exactly the archived candidates fixed in protocol.md.
+
+### `result_row(table, metric, selected, paper, calculated, tolerance)`
+
+
+
+### `calculate()`
+
+
+
+### `write_results(output, result)`
+
+
+
+### `main()`
+
+
+
 ## [fern_css.py](scripts/fern_css.py)
 
 Fern et al. [[7,1,3]] CSS concatenation map: bisection and iteration.

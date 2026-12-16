@@ -6493,6 +6493,17 @@
         "noise-qec",
         "reproduction-methods"
       ]
+    },
+    {
+      "id": "fern-bounds-comparison",
+      "path": "directions/qec/FERN_BOUNDS_COMPARISON.md",
+      "title": "Fern 与 Whaley 的阈值和物理信道熵",
+      "category": "implementation",
+      "summary": "从四份已有仿真中按信道选取阈值，计算同一阈值下的物理熵，比较表 VII、VIII 各前三行。",
+      "topic_ids": [
+        "noise-qec",
+        "reproduction-methods"
+      ]
     }
   ],
   "search_goal_groups": [
@@ -10416,7 +10427,8 @@
         "fern-independent-comparison",
         "fern-unoptimized-comparison",
         "fern-two-pauli-comparison",
-        "fern-row-comparison"
+        "fern-row-comparison",
+        "fern-bounds-comparison"
       ],
       "relations": [
         {
@@ -11058,6 +11070,11 @@
           "catalog": "runs",
           "id": "qec-fern-row",
           "reason": "对照原文的四分量迭代，区分数学收敛与初始信道能否实现。"
+        },
+        {
+          "catalog": "runs",
+          "id": "qec-fern-bounds",
+          "reason": "从四份已有仿真中按信道选取阈值，计算同一阈值下的物理熵，比较表 VII、VIII 各前三行。"
         }
       ]
     },
@@ -12738,7 +12755,8 @@
         "fern-independent-comparison",
         "fern-unoptimized-comparison",
         "fern-two-pauli-comparison",
-        "fern-row-comparison"
+        "fern-row-comparison",
+        "fern-bounds-comparison"
       ],
       "relations": [
         {
@@ -14020,6 +14038,11 @@
           "catalog": "runs",
           "id": "qec-fern-row",
           "reason": "对照原文的四分量迭代，区分数学收敛与初始信道能否实现。"
+        },
+        {
+          "catalog": "runs",
+          "id": "qec-fern-bounds",
+          "reason": "从四份已有仿真中按信道选取阈值，计算同一阈值下的物理熵，比较表 VII、VIII 各前三行。"
         }
       ]
     },
@@ -31580,13 +31603,14 @@
         "K. Birgitta Whaley"
       ],
       "url": "https://arxiv.org/abs/0708.1597",
-      "read_scope": "选读第 5 页表 III、第 7 页命题 3。、第 5 页图 2、第 6 页表 V 前五行、第 6 页表 VI 及独立噪声段、第 7 页表 VII 双 Pauli 列及第 8 页图 4",
+      "read_scope": "选读第 5 页表 III、第 7 页命题 3。、第 5 页图 2、第 6 页表 V 前五行、第 6 页表 VI 及独立噪声段、第 7 页表 VII 双 Pauli 列及第 8 页图 4、第 7 页表 VII 与表 VIII 的前三行",
       "paper_id": "arxiv:0708.1597",
       "document_ids": [
         "fern-whaley-comparison",
         "fern-depolarizing-comparison",
         "fern-independent-comparison",
-        "fern-two-pauli-comparison"
+        "fern-two-pauli-comparison",
+        "fern-bounds-comparison"
       ],
       "version": "arXiv:0708.1597v3，2008-10-08",
       "reading_level": "selected-sections",
