@@ -1,0 +1,48 @@
+{
+  "experiment": {
+    "id": "qec-fern-dominant",
+    "direction": "qec",
+    "environment": ".venv",
+    "script": "scripts/fern_dominant.py",
+    "scope": "按全部综合征计算五比特完美码的两级阈值及 5 in 5 首级阈值，给 625 位自级联定界，另查码序。"
+  },
+  "date": "2026-12-17",
+  "status": "passed",
+  "status_scope": "execution",
+  "exit_code": 0,
+  "paper_id": "arxiv:0708.1597",
+  "paper_reproduced": false,
+  "scope": "按全部综合征计算五比特完美码的两级阈值及 5 in 5 首级阈值，给 625 位自级联定界，另查码序。",
+  "result": "表 I 五比特完美码列 3/3 达标。5 in 5 列只有共同基线吻合，按完整级联首级为 48.77006531%，第二级介于 48.30% 和 48.42% 之间。",
+  "limitations": "表 I 未展开逐级码序，单层位翻转可解释第一级印数，两层仍超差。625 位报告上下界，未求精确根。",
+  "python": "Python 3.11.15",
+  "dependencies": "Python standard library",
+  "command": [
+    "python3",
+    "-B",
+    "scripts/fern_dominant.py",
+    "--output",
+    "replay/fern-dominant/metrics.json"
+  ],
+  "test_command": [
+    "python3",
+    "-B",
+    "-m",
+    "unittest",
+    "discover",
+    "-s",
+    "tests",
+    "-p",
+    "test_fern_dominant.py"
+  ],
+  "source_pdf_sha256": "931f38c6798ddbb80e069b4bb427a050d74e464dee62a3318f36a9031f438a26",
+  "sha256": {
+    "scripts/fern_dominant.py": "3e0c0aea69fc903c8ce861a3e08df27bb8d44afda2a859e5e53f7c247c13807c",
+    "tests/test_fern_dominant.py": "d604884b4d688f32fcc457cebf9f47648c0b7f2854b77b7408974b790dc09b87",
+    "results/fern-dominant-20261217/metrics.json": "56c5fa4bb40c586a19666499250bfcd1f229dcd7043a2ef311e3a5cf6f506216",
+    "results/fern-dominant-20261217/comparison.csv": "720d351b45c5ef3ef7cae818d123aedb5ad62552649b86271fb7c2f426d40701",
+    "results/fern-dominant-20261217/protocol.md": "b27ebed8167e9a7434fd3c22e666fbdba8f1b9c8f643154b382ca65da3e7d26d",
+    "scripts/fern_adaptive.py": "1417ac53ce95de84920fee8df856f511c64b16f16fbe3a39d91e783a3a6d8f16"
+  },
+  "reproduction_guide": "FERN_DOMINANT_COMPARISON.md"
+}

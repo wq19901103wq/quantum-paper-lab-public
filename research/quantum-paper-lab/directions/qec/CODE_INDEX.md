@@ -5413,6 +5413,70 @@ Compare the entropy decomposition with two independent exact routines.
 
 
 
+## [fern_dominant.py](scripts/fern_dominant.py)
+
+Fern & Whaley, Table I. Compare the named codes and separate order diagnostics.
+
+### `channel(p)`
+
+Use I, X, Y, Z order at each public interface.
+
+### `swap(row)`
+
+
+
+### `repeat(row, n)`
+
+One joint vector per weight, combining complementary bit patterns.
+
+### `repeat.parity(k)`
+
+
+
+### `inner_rows(p, code)`
+
+
+
+### `outer_rows(inner, code)`
+
+Group exactly identical rows, then exploit cyclic rotations of five positions.
+
+### `information(rows)`
+
+1-H in nats for normalized joint masses, retaining all syndrome labels.
+
+### `rate(code, p)`
+
+
+
+### `root(code)`
+
+Bracket the low branch then refine. Validate signs on both sides of the estimate.
+
+### `phase_bound(error, upper)`
+
+BPBP phase entropy for homogeneous Z noise. Enclose in bits, keeping Z syndromes.
+
+### `phase_bound.words(size)`
+
+
+
+### `bit_moment(p, reveal)`
+
+Bound the squared logical X bias, with or without every physical Z known.
+
+### `two_level_exclusion()`
+
+Cover the 625-bit code by two sign tests using rational inequalities.
+
+### `calculate()`
+
+
+
+### `main()`
+
+
+
 ## [fern_envelope.py](scripts/fern_envelope.py)
 
 Fern and Whaley Fig. 5. Exact syndrome averages for every length 2 through 150.
