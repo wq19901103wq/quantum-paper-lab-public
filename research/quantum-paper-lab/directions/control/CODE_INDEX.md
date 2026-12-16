@@ -8278,6 +8278,37 @@ Uses only the Python standard library; test physics never selects the frontier.
 
 
 
+## [qudit_snap_quantize.py](scripts/qudit_snap_quantize.py)
+
+QKeras 1--8 bit quantization of the SNAP qudit MLP (arXiv:2506.03323v1 Sec. 2.3.1).
+
+Evaluates both post-training quantization (PTQ) of the fine-tuned 48-12-24
+Pareto MLP (1,796 parameters, close to the paper's 1,608-parameter KD model)
+and pre-training quantization (QAT) with QKeras quantized_bits(k, 0) on
+weights, biases and ReLU activations. QKeras inference outputs are propagated
+through the exact 15-dimensional closed system (five 3x3 blocks) and compared
+with the paper's reported 1e-2 mean-infidelity boundary for bits 1--3 vs 4--8.
+
+### `snap_operators(duration=0.29, segments=512, chi_mhz=5.0, xi_mhz=200.0)`
+
+Same local open quadratic B-spline knots and 5x3 blocks as qudit_snap.py.
+
+### `evaluate_coefficients(coefficients, angles, operators, batch_size=250)`
+
+Exact midpoint exponentials; transmon leakage is kept, never renormalized.
+
+### `build_qat_model(widths, bits, weights=None, biases=None)`
+
+QKeras Sequential model with integer_bits=0 on all weights, biases and ReLUs.
+
+### `evaluate_model(model, split_angles, center, scale, operators)`
+
+
+
+### `main()`
+
+
+
 ## [qudit_snap_search.py](scripts/qudit_snap_search.py)
 
 Reduced SNAP MLP architecture search on the 10,000-label data set.
@@ -9114,6 +9145,53 @@ Fig.16 lower solid composite curves; Python 3.11 standard library.
 
 
 ### `main()`
+
+
+
+## [robust_qutrit.py](scripts/robust_qutrit.py)
+
+Three-level transmon refinement and 20 ns DRAG comparison (DOI 10.1103/4zzl-qbsf).
+
+Reconstructs Sec. II B and Appendix E.2 of Phys. Rev. Applied 26, 034070:
+the qutrit Hamiltonian uses Delta = 2*pi*alpha_s*T_p (alpha_s = -222.34 MHz)
+and dipole ratio lambda = 1.37 over dimensionless t in [-pi, pi]. Starting
+from the two-level 10,000-update neural pulse, we continue training on the
+qutrit with the published vertical-pi/2 loss plus an explicit |2>-population
+penalty, and compare the max_beta p1 > 0.99 detuning window with the paper's
+robust [-16.5, 22] MHz and DRAG [-13.5, 5] MHz intervals.
+
+### `qutrit_propagate(iq, delta, steps=128, lam=1.37, delta_anharmonicity=-2 * math.pi * 222.34 * 0.06)`
+
+Exact midpoint 3x3 exponentials in the drive frame.
+
+iq: complex tensor (batch, steps) with Omega(t) = I(t) + i Q(t); the drive
+phase e^{i delta t} is absorbed into H_11 = -delta and H_22 = Delta - 2*delta.
+
+### `neural_iq(model, steps)`
+
+
+
+### `drag_iq(kind, steps, scale, tp_us)`
+
+Standard 20 ns pi/2 DRAG baseline: I = 1/4 * envelope, Q = -scale * dI / Delta.
+
+### `rectangular_iq(steps)`
+
+
+
+### `max_transfer(unitary, betas)`
+
+Ramsey sequence U exp(i beta sigma_z/2) U; returns max over beta for each shot.
+
+### `window_mhz(detuning_mhz, transfer, threshold=0.99)`
+
+
+
+### `main()`
+
+
+
+### `main.evaluate(label, iq_fn, tp_us=0.06)`
 
 
 

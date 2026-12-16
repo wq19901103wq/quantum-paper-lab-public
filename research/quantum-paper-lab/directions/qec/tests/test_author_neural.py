@@ -22,7 +22,7 @@ sys.path.insert(0, source)
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / 'scripts'))
 import qec_decoder as q
 from qec_decoder.train import CosineWarmupSchedule, train_decoder, train_gnn_decoder
-from run_author_neural import train_epoch, save_checkpoint
+from run_author_neural import train_epoch, save_checkpoint, make_model
 
 torch.set_num_threads(1)
 
@@ -95,3 +95,16 @@ def test_checkpoint_replays_shuffle_and_dropout(tmp_path):
     assert step == expected_step
     for key, value in resumed.state_dict().items():
         torch.testing.assert_close(value, model.state_dict()[key], atol=0, rtol=0)
+
+
+def test_d5_circuit_dem_and_mlp_forward():
+    import pymatching
+    circuit = q.make_surface_code_circuit(5, 5, .005)
+    dem = circuit.detector_error_model(decompose_errors=True)
+    matcher = pymatching.Matching.from_detector_error_model(dem)
+    model = make_model(q, 'mlp', circuit, dem, 5, 5, .5)
+    x, y = circuit.compile_detector_sampler(seed=7).sample(16, separate_observables=True)
+    logits = model(torch.from_numpy(x.astype(np.float32)))
+    assert circuit.num_detectors == 120
+    assert logits.shape == (16, 1)
+    assert matcher.decode_batch(x.astype(np.uint8)).shape == y.shape

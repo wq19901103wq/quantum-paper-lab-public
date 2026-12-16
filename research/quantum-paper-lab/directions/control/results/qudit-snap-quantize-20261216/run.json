@@ -1,0 +1,28 @@
+{
+  "status": "passed",
+  "paper_reproduced": false,
+  "command": [
+    "scripts/qudit_snap_quantize.py",
+    "--data",
+    "results/qudit-snap-learning-10000-20261102/dataset.npz",
+    "--weights",
+    "tmp/recover-1214/kimi-round-2/snap-config000-weights.npz",
+    "--output",
+    "results/qudit-snap-quantize-20261216"
+  ],
+  "experiment": {
+    "id": "control-qudit-snap-quantize",
+    "direction": "control",
+    "script": "scripts/qudit_snap_quantize.py",
+    "environment": ".deps/qkeras-venv"
+  },
+  "versions": {
+    "python": "3.11.15",
+    "tensorflow": "2.22.0",
+    "numpy": "2.4.6",
+    "qkeras": "0.9.0"
+  },
+  "script_sha256": "77ce29ffd5b4d171bcaeec06503278ee6507178e634104f290d180224419e490",
+  "exit_code": 0,
+  "seconds": 222.8917285419884
+}

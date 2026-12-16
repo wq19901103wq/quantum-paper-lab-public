@@ -1311,3 +1311,11 @@ python -m unittest discover -s "$I/tests" -p test_ensemble_replay.py
 同一篇表 1 的 BB72 BP-OSD 在 8 万次时比首发高 +0.00045005，略超上界 0.00044407。追加 32 万次（新种子 424250–424281）后，合并 40 万次得 0.00691448，差值收窄到 +0.00026796，进入 ±0.00028125 的整次容限；不过仍比论文印数 0.00665 高 0.00026448，按 12 位独立的近似也偏严。只比较少量样本时，容易把抽样上沿当成实现差异。[BB72 对照](../directions/qec/GRAPHQEC_BB72_COMPARISON.md)
 
 Colmenarez 等的低计数点也做了同样检查：逻辑加态旋转 UE（d=3）和零态非旋转 UEA（d=9）各追加 5,000 万次后，合并 5,500 万次均进入原容限；但旋转 ME（d=11）在追加 5,000 万次中错 150 次（3.0×10⁻⁶），合并后仍比原图约 1.4×10⁻⁶ 高 1.64×10⁻⁶，略超收紧后的容限 1.22×10⁻⁶。新批次仍保持约两倍的差距，说明不是低计数波动，不再继续盲目加样。复核时保留旧批次，同时列出新增样本和合并样本，并按合并后的试次数重算容差。[Colmenarez 对照](../directions/qec/COLMENAREZ_PLUS_COMPARISON.md)
+
+## 量化复现与三能级模型扩展（2026-12-16）
+
+**用 QKeras 复现量化实验时，先检查框架默认缩放和全精度模型的激活量级。** [SNAP 1–8 bit 量化对照](../directions/control/QUANT_SNAP_COMPARISON.md)使用真实的 QKeras 0.9.0（`TF_USE_LEGACY_KERAS=1` 必须在导入 TensorFlow 前设置，否则 Keras 3 与 `tf_keras` 混用会导致层类型或权重赋值异常）。`QDense` 在 `build()` 时会把 `quantized_bits(k, 0)` 的权重缩放改为 `auto_po2`，而 `QActivation` 仍截断在 $[-1,1)$。本地微调后的全精度 MLP 隐藏激活峰值约 7.5–8.5，直接量化和 50 轮 QAT 都只能把平均不保真度降到 0.039–0.058，未达原文 4–8 位的 <0.01；1–3 位 >0.01 定性一致。评估时直接取 `model.predict` 的系数送入精确 15 维传播子，并用解析公式 $\frac{8}{25}(1-\cos\alpha)$ 校验零脉冲传播子，避免另写定点前向引入不一致。
+
+**三能级 transmon 复现要同时核对失谐项、脉冲面积和实验非理想因素。** [鲁棒量子门 qutrit 对照](../directions/control/ROBUST_QUTRIT_COMPARISON.md)中，旋转坐标系的对角项应为 $(0,-\delta,\Delta-2\delta)$（漏掉 $-\delta$ 会让 0.99 窗口虚假地覆盖全网格）；Hann 包络 $I=0.25(1-\cos t)$ 的积分是 $\pi/2$ 而非 $\pi$。从两能级权重续训 5,000 步后，右端点收敛到 21.6 MHz（原文 22 MHz），但闭系统模型缺少原文的 $T_1/T_2$ 退相干和 AWG 失真，左端扩展到 −23.8 MHz；Hann DRAG 窗口未左偏，Gaussian DRAG（$\eta=+2$）左端达到 −14.2 MHz（原文 −13.5 MHz），右端仍未在 5 MHz 截止。
+
+**扩大码距的神经解码网格可直接复用作者模型，但小样本下 MLP 远逊于 MWPM。** [Yan d5/10万对照](../directions/qec/NEURAL_DECODERS_COMPARISON.md)无需修改作者源码即支持 d=5（120 个探测器、322 万参数 MLP），三种子最终集平均 LER 9.790%（同批 MWPM 1.468%），与原文图 3a 的约 7.1% 相差 +2.7 个百分点。读原图小面板时用 300 DPI 裁剪放大核对图例（MLP 为卡其色菱形线），避免与 CNN/TCN 曲线混淆。

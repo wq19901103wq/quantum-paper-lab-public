@@ -1,0 +1,279 @@
+{
+  "scope": "QKeras PTQ and 50-epoch QAT (weights, biases, ReLU) of fine-tuned 48-12-24 MLP",
+  "paper_reference": "arXiv:2506.03323v1 Sec. 2.3.1, Figs. 15-17: bits 1-3 mean >1e-2, bits 4-8 mean <1e-2",
+  "local_differences": [
+    "Local regenerated labels and spline knots; original labels and random-3 KD weights unavailable.",
+    "QAT starts from the 10-round fine-tuned local Pareto MLP (1,796 params) rather than author's random 3 KD model.",
+    "Evaluation uses the exact 15D closed-system propagator without HLS4ML rounding."
+  ],
+  "epochs": 50,
+  "seed": 20261102,
+  "results": [
+    {
+      "bits": 1,
+      "best_epoch": 13,
+      "best_dev_mse": 1.9928134679794312,
+      "ptq": {
+        "test": {
+          "mean_infidelity": 0.6882608976110034,
+          "max_infidelity": 0.8146805305816428,
+          "mean_ancilla_leakage": 0.5348536263487854,
+          "paper_mean_below_1e-2": false
+        },
+        "holdout": {
+          "mean_infidelity": 0.6862051084296347,
+          "max_infidelity": 0.8146807009651631,
+          "mean_ancilla_leakage": 0.5348536263487854,
+          "paper_mean_below_1e-2": false
+        }
+      },
+      "qat": {
+        "test": {
+          "mean_infidelity": 0.5819425919473493,
+          "max_infidelity": 0.7087495118549663,
+          "mean_ancilla_leakage": 0.3657241908265147,
+          "paper_mean_below_1e-2": false
+        },
+        "holdout": {
+          "mean_infidelity": 0.584402905270882,
+          "max_infidelity": 0.7087511153495176,
+          "mean_ancilla_leakage": 0.3657241908265147,
+          "paper_mean_below_1e-2": false
+        }
+      }
+    },
+    {
+      "bits": 2,
+      "best_epoch": 19,
+      "best_dev_mse": 0.4550207257270813,
+      "ptq": {
+        "test": {
+          "mean_infidelity": 0.41370892632010814,
+          "max_infidelity": 0.6051464062957357,
+          "mean_ancilla_leakage": 0.2525737618543401,
+          "paper_mean_below_1e-2": false
+        },
+        "holdout": {
+          "mean_infidelity": 0.41083762568235943,
+          "max_infidelity": 0.6039056858433172,
+          "mean_ancilla_leakage": 0.24811660717248088,
+          "paper_mean_below_1e-2": false
+        }
+      },
+      "qat": {
+        "test": {
+          "mean_infidelity": 0.11478811375009601,
+          "max_infidelity": 0.26940694321808933,
+          "mean_ancilla_leakage": 0.07046992186983017,
+          "paper_mean_below_1e-2": false
+        },
+        "holdout": {
+          "mean_infidelity": 0.11637328503980898,
+          "max_infidelity": 0.2696163767628441,
+          "mean_ancilla_leakage": 0.07181466352484336,
+          "paper_mean_below_1e-2": false
+        }
+      }
+    },
+    {
+      "bits": 3,
+      "best_epoch": 7,
+      "best_dev_mse": 0.3302063047885895,
+      "ptq": {
+        "test": {
+          "mean_infidelity": 0.2939119784684172,
+          "max_infidelity": 0.5418004099940689,
+          "mean_ancilla_leakage": 0.1315793214356911,
+          "paper_mean_below_1e-2": false
+        },
+        "holdout": {
+          "mean_infidelity": 0.29321200834961414,
+          "max_infidelity": 0.5420042224783151,
+          "mean_ancilla_leakage": 0.12864353954791952,
+          "paper_mean_below_1e-2": false
+        }
+      },
+      "qat": {
+        "test": {
+          "mean_infidelity": 0.08494168515009644,
+          "max_infidelity": 0.21294946261286096,
+          "mean_ancilla_leakage": 0.054853221206727906,
+          "paper_mean_below_1e-2": false
+        },
+        "holdout": {
+          "mean_infidelity": 0.08390999032645359,
+          "max_infidelity": 0.211765979948896,
+          "mean_ancilla_leakage": 0.05510906571047514,
+          "paper_mean_below_1e-2": false
+        }
+      }
+    },
+    {
+      "bits": 4,
+      "best_epoch": 19,
+      "best_dev_mse": 0.2298388034105301,
+      "ptq": {
+        "test": {
+          "mean_infidelity": 0.3127470933160644,
+          "max_infidelity": 0.5982838814735078,
+          "mean_ancilla_leakage": 0.14746712021492522,
+          "paper_mean_below_1e-2": false
+        },
+        "holdout": {
+          "mean_infidelity": 0.31860995131544456,
+          "max_infidelity": 0.5984336426763942,
+          "mean_ancilla_leakage": 0.14472257771649352,
+          "paper_mean_below_1e-2": false
+        }
+      },
+      "qat": {
+        "test": {
+          "mean_infidelity": 0.05764531301345329,
+          "max_infidelity": 0.1888188299535295,
+          "mean_ancilla_leakage": 0.034661898402813904,
+          "paper_mean_below_1e-2": false
+        },
+        "holdout": {
+          "mean_infidelity": 0.05664404015860995,
+          "max_infidelity": 0.18886198066627446,
+          "mean_ancilla_leakage": 0.033778735766560146,
+          "paper_mean_below_1e-2": false
+        }
+      }
+    },
+    {
+      "bits": 5,
+      "best_epoch": 20,
+      "best_dev_mse": 0.1891777664422989,
+      "ptq": {
+        "test": {
+          "mean_infidelity": 0.3580929605137849,
+          "max_infidelity": 0.6393533047668427,
+          "mean_ancilla_leakage": 0.17751936038445165,
+          "paper_mean_below_1e-2": false
+        },
+        "holdout": {
+          "mean_infidelity": 0.3582226162632898,
+          "max_infidelity": 0.6392819375016556,
+          "mean_ancilla_leakage": 0.17019954815870564,
+          "paper_mean_below_1e-2": false
+        }
+      },
+      "qat": {
+        "test": {
+          "mean_infidelity": 0.040593222902470444,
+          "max_infidelity": 0.18772930884745243,
+          "mean_ancilla_leakage": 0.026341460290063377,
+          "paper_mean_below_1e-2": false
+        },
+        "holdout": {
+          "mean_infidelity": 0.03939145593662579,
+          "max_infidelity": 0.1874217210750334,
+          "mean_ancilla_leakage": 0.025848611147876156,
+          "paper_mean_below_1e-2": false
+        }
+      }
+    },
+    {
+      "bits": 6,
+      "best_epoch": 17,
+      "best_dev_mse": 0.20562942326068878,
+      "ptq": {
+        "test": {
+          "mean_infidelity": 0.37585600624991544,
+          "max_infidelity": 0.6690086243489978,
+          "mean_ancilla_leakage": 0.1950160958148461,
+          "paper_mean_below_1e-2": false
+        },
+        "holdout": {
+          "mean_infidelity": 0.378779715994442,
+          "max_infidelity": 0.6685258933079095,
+          "mean_ancilla_leakage": 0.18909739469607634,
+          "paper_mean_below_1e-2": false
+        }
+      },
+      "qat": {
+        "test": {
+          "mean_infidelity": 0.04181936291489122,
+          "max_infidelity": 0.18228094596650601,
+          "mean_ancilla_leakage": 0.02399048430470271,
+          "paper_mean_below_1e-2": false
+        },
+        "holdout": {
+          "mean_infidelity": 0.041784744431804174,
+          "max_infidelity": 0.18336057298513553,
+          "mean_ancilla_leakage": 0.02376934755760351,
+          "paper_mean_below_1e-2": false
+        }
+      }
+    },
+    {
+      "bits": 7,
+      "best_epoch": 3,
+      "best_dev_mse": 0.3762875199317932,
+      "ptq": {
+        "test": {
+          "mean_infidelity": 0.3849255147022326,
+          "max_infidelity": 0.6729953098797495,
+          "mean_ancilla_leakage": 0.2019709069231215,
+          "paper_mean_below_1e-2": false
+        },
+        "holdout": {
+          "mean_infidelity": 0.3880472340359126,
+          "max_infidelity": 0.6730841698348602,
+          "mean_ancilla_leakage": 0.19648107525830527,
+          "paper_mean_below_1e-2": false
+        }
+      },
+      "qat": {
+        "test": {
+          "mean_infidelity": 0.07706401051689245,
+          "max_infidelity": 0.3570388889762274,
+          "mean_ancilla_leakage": 0.04802765279827611,
+          "paper_mean_below_1e-2": false
+        },
+        "holdout": {
+          "mean_infidelity": 0.0751157730562508,
+          "max_infidelity": 0.3552596631150352,
+          "mean_ancilla_leakage": 0.047056284554870466,
+          "paper_mean_below_1e-2": false
+        }
+      }
+    },
+    {
+      "bits": 8,
+      "best_epoch": 3,
+      "best_dev_mse": 0.3785868287086487,
+      "ptq": {
+        "test": {
+          "mean_infidelity": 0.385407775796142,
+          "max_infidelity": 0.6961473384794123,
+          "mean_ancilla_leakage": 0.19488298998583167,
+          "paper_mean_below_1e-2": false
+        },
+        "holdout": {
+          "mean_infidelity": 0.3871013209140505,
+          "max_infidelity": 0.6929359178528811,
+          "mean_ancilla_leakage": 0.18813575150877035,
+          "paper_mean_below_1e-2": false
+        }
+      },
+      "qat": {
+        "test": {
+          "mean_infidelity": 0.07699464096010579,
+          "max_infidelity": 0.3076504184532389,
+          "mean_ancilla_leakage": 0.04864994277978649,
+          "paper_mean_below_1e-2": false
+        },
+        "holdout": {
+          "mean_infidelity": 0.0759890043778724,
+          "max_infidelity": 0.30586846672947887,
+          "mean_ancilla_leakage": 0.048074648349190285,
+          "paper_mean_below_1e-2": false
+        }
+      }
+    }
+  ],
+  "seconds": 222.8917285419884,
+  "peak_rss_bytes": 488325120
+}

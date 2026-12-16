@@ -127,6 +127,12 @@
 - [一维原子重排 PPO 续训至 139,264 步](research/quantum-paper-lab/directions/rearrangement/PPO_LONG_COMPARISON.md)四组分支的确定性成功仍为 0/1,000。按字面 argmax 采集的两组续训 6 回合全部超时、无成功轨迹；随机评估 95/100，成功子集搬运 118.8–119.6 次，原文 PPO 为 72±26 次。
 - [SNAP 100 配置架构搜索与 11 点 Pareto 微调](research/quantum-paper-lab/directions/control/SNAP_SEARCH100_COMPARISON.md)按开发集 MSE 与参数量选出 11 点做 10 轮物理微调。最优配置 44（11,520 参数）在新角度留出集平均失真度 0.001374、最大 0.029151；历史测试集平均 0.001277 优于原文 MLP4308 的 0.005083，最大 0.029092 仍高于原文 0.010809。
 
+### SNAP 量化、鲁棒门三能级与 Yan d5 解码
+
+- [SNAP 1–8 bit QKeras 量化](research/quantum-paper-lab/directions/control/QUANT_SNAP_COMPARISON.md)用真实 QKeras 0.9.0 对 1,796 参数微调 MLP 做 PTQ 与 50 轮 QAT。1–3 位平均不保真度 >0.01 与原文一致；QAT 最低至 5 位的 0.04059（留出集 0.03939），4–8 位均未进入原文 <0.01 区间。
+- [鲁棒量子门三能级续训与 20 ns DRAG](research/quantum-paper-lab/directions/control/ROBUST_QUTRIT_COMPARISON.md)按 α_s=−222.34 MHz、λ=1.37 续训 5,000 次更新，`max(p₁)>0.99` 区间为 `[−23.8, 21.6] MHz`（原文 `[−16.5, 22] MHz`，右端差 −0.4 MHz）；20 ns Gaussian DRAG（η=+2）为 `[−14.2, 10.0] MHz`（原文 `[−13.5, 5] MHz`）。
+- [Yan 神经解码 d5/10万 MLP 三种子](research/quantum-paper-lab/directions/qec/NEURAL_DECODERS_COMPARISON.md)直接运行作者模型（3,227,649 参数），最终集 LER 平均 9.790%，比同批 MWPM 1.468% 高 8.322 个百分点；原文图 3a d=5 在 10⁵ 样本处约 7.1%，趋势一致。
+
 ### 控制器回放、电路拟合与读出数据对照
 
 - [Peters 图 4c 的幸存者与测试误差](research/quantum-paper-lab/directions/control/PETERS_SURVIVAL_COMPARISON.md)重训曲线仍有 97/100 点通过。三个超差点都以幸存者构成差异为主，初始时刻共同幸存者的能量差为零，全部幸存者相差 −12.022 μK。

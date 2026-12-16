@@ -2966,6 +2966,27 @@
       "environment": ".venv-rl",
       "script": "scripts/run_tetris_transport.py",
       "scope": "复用已归档 Tetris 计划，分析连续间距、多余原子阻挡与运动段时间"
+    },
+    {
+      "id": "control-qudit-snap-quantize",
+      "direction": "control",
+      "environment": ".deps/qkeras-venv",
+      "script": "scripts/qudit_snap_quantize.py",
+      "scope": "对微调后的 48-12-24 Pareto MLP 做 QKeras 1–8 bit PTQ 与 50 轮 QAT，并对照原文 §2.3.1 的 1e-2 分界。"
+    },
+    {
+      "id": "control-robust-qutrit",
+      "direction": "control",
+      "environment": ".venv",
+      "script": "scripts/robust_qutrit.py",
+      "scope": "在 α_s=-222.34 MHz、λ=1.37 的三能级 transmon 上续训两能级神经脉冲，并评估 20 ns DRAG 与矩形基线。"
+    },
+    {
+      "id": "qec-author-neural-d5-100k",
+      "direction": "qec",
+      "environment": ".venv",
+      "script": "scripts/run_author_neural.py",
+      "scope": "用作者模型训练 d5 MLP（ratio=.5、10万样本、seeds 17/29/43）并对照同批 MWPM 与原文图 3a。"
     }
   ]
 }

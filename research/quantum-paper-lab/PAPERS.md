@@ -1,6 +1,6 @@
 # 逐篇实现清单
 
-共 64 篇，508 项运行记录（含本地模拟与分析）；完整复现 4 篇。
+共 64 篇，511 项运行记录（含本地模拟与分析）；完整复现 4 篇。
 
 查跨方向的论文、方法和原文，可打开 [AI × 量子计算逐篇书目](docs/AI_QUANTUM_PAPERS.md)。本表按实现登记统计。
 
@@ -12,8 +12,8 @@
 | --- | ---: | --- |
 | [原子重排](directions/rearrangement/PAPERS.md) | 10 | 79 项运行记录；完整复现 0 篇 |
 | [成像、光镊生成与读出](directions/imaging-readout/PAPERS.md) | 7 | 48 项运行记录；完整复现 0 篇 |
-| [实验控制与自动优化](directions/control/PAPERS.md) | 28 | 200 项运行记录；完整复现 1 篇 |
-| [纠错与神经解码](directions/qec/PAPERS.md) | 17 | 168 项运行记录；完整复现 3 篇 |
+| [实验控制与自动优化](directions/control/PAPERS.md) | 28 | 202 项运行记录；完整复现 1 篇 |
+| [纠错与神经解码](directions/qec/PAPERS.md) | 17 | 169 项运行记录；完整复现 3 篇 |
 | [编译与调度](directions/compilation/PAPERS.md) | 2 | 13 项运行记录；完整复现 0 篇 |
 
 状态分布：
@@ -535,3 +535,6 @@
 - [Wang 等 Tetris 图 3 的初始装载](directions/rearrangement/results/tetris-supply-20261215/metrics.json)：论文全部仿真中有 0.18% 原子不足。图 3 归档为 3,821/280,000（1.3646%），高 1.1846 个百分点，独立装载模型预计 1.3667%。 限制：作者全部仿真的分母和重抽规则不明，不能据此认定论文统计有误。
 - [Tetris 时间对照](directions/rearrangement/results/tetris-timing-20261027/metrics.json)：复用已归档 985 份计划按原文 §III 常数换算：顺序串行与 Tetris 同价总时间，紧凑 L=32 加速比 5.72、交错 L=32 为 1.89；五点总时间标度 0.622/0.473，原文 Fig.6 为 0.88(6)/0.65(1)。 限制：软件换算非 FPGA 实测；起始开销为求和上限未建模流水线重叠；每移动批次一次 35 μs 转移是本地约定；不含原子损耗与硬件成功率。
 - [Tetris 连续搬运后处理](directions/rearrangement/results/tetris-transport-20261027/metrics.json)：复用已归档的 985 份计划逐批插值：选中原子彼此最小间距均为 1 格；多余原子保留时 770 份发生零间距、215 份满足本地间距；运动段时间按原文 30 μs/格只换算移动段。 限制：后处理不重新规划；清除全部多余原子仅为软件假设；零间距是几何相交，未模拟碰撞响应或损耗；时间不含斜坡、清除与流水线。
+- [SNAP qudit 1–8 bit QKeras 量化对照](directions/control/results/qudit-snap-quantize-20261216/metrics.json)：用 QKeras 0.9.0 对 1,796 参数微调 MLP 做 1–8 bit PTQ 与 50 轮 QAT。1–3 位平均不保真度 >0.01 与原文一致；QAT 在 5 位最低至 0.04059（留出集 0.03939），4–8 位均未进入原文 <0.01 区间，而全精度留出集为 0.003230。 限制：本地标签、样条结点与归一化未与作者对齐；全精度隐藏激活峰值约 7.5–8.5，固定 [-1,1) 激活量化造成饱和，未复现原文图 15–17 的 <0.01 数值水平。
+- [鲁棒量子门三能级 qutrit 续训与 20 ns DRAG 对照](directions/control/results/robust-qutrit-20261216/metrics.json)：按原文 α_s=-222.34 MHz、λ=1.37 建立三能级模型，从两能级权重续训 5,000 次 Adam 后，max(p1)>0.99 区间为 [-23.8, 21.6] MHz（原文 [-16.5, 22] MHz，右端差 -0.4 MHz、左端超宽 7.3 MHz）；60 ns 矩形为 [-2.8, 2.9] MHz；20 ns Gaussian DRAG（η=+2）为 [-14.2, 10.0] MHz（原文 [-13.5, 5] MHz）。 限制：闭系统三能级模型未含 T1/T2 退相干与 AWG 失真；原文实验 DRAG 波形和系数未公开，Hann 脉冲未呈现左偏。
+- [Yan 神经解码 d5/10万 MLP 三种子训练](directions/qec/results/author-neural-d5-100k-20261216/metrics.json)：补齐 d5 MLP（ratio=.5、10万样本）三种子 100 轮训练，最终集 LER 平均 9.790%（9.680%–9.952%），比同批 MWPM 1.468% 高 8.322 个百分点；原文图 3a d=5 在 10⁵ 样本处 MLP 约 7.1%，差值约 +2.7 个百分点。 限制：CPU 2 线程、Torch 2.5.1 与作者 GPU/Torch 2.9.1 环境不同；仅覆盖五模型×四码距×四数据规模网格中的一个点。
