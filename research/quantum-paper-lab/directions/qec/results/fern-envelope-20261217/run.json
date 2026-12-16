@@ -1,0 +1,60 @@
+{
+  "experiment": {
+    "id": "qec-fern-envelope",
+    "direction": "qec",
+    "environment": ".venv",
+    "script": "scripts/fern_envelope.py",
+    "scope": "固定双 Pauli 信道的 Y 错误率，重算图 5 的散列基线和 2 至 150 位中最佳位翻转码的阈值，另查红叉两侧的最优长度。"
+  },
+  "date": "2026-12-17",
+  "status": "passed",
+  "status_scope": "execution",
+  "exit_code": 0,
+  "paper_id": "arxiv:0708.1597",
+  "paper_reproduced": false,
+  "scope": "固定双 Pauli 信道的 Y 错误率，重算图 5 的散列基线和 2 至 150 位中最佳位翻转码的阈值，另查红叉两侧的最优长度。",
+  "result": "图 5 的两条曲线各 100 个顶点均在半线宽内。红叉对应 149 位与 150 位追平，151 位追平 150 位的位置还要向右约 4.29 个图形坐标单位。",
+  "limitations": "图 5 仅核对原图顶点和局部交换。若把图注理解为红叉右侧立即需要超过 150 位，存在反例。未取得作者的采样数据。",
+  "python": "Python 3.11.15",
+  "dependencies": "NumPy 1.26.4, Matplotlib 3.9.4 for the optional plot",
+  "command": [
+    "python3",
+    "-B",
+    "scripts/fern_envelope.py",
+    "--output",
+    "replay/fern-envelope/metrics.json"
+  ],
+  "test_command": [
+    "python3",
+    "-B",
+    "-m",
+    "unittest",
+    "discover",
+    "-s",
+    "tests",
+    "-p",
+    "test_fern_envelope.py"
+  ],
+  "source_pdf_sha256": "931f38c6798ddbb80e069b4bb427a050d74e464dee62a3318f36a9031f438a26",
+  "sha256": {
+    "scripts/fern_envelope.py": "0ffccc605f138a9e7050127e4366460634001bdf165afeaf2e748f3c4346adac",
+    "tests/test_fern_envelope.py": "5d88d74860b48247d2ea61658070bd7ad199e4e1993c3b3c2a2043b5ff57f3eb",
+    "results/fern-envelope-20261217/metrics.json": "abd997cb868b88fef57f68bd793f3c8df63ef3df61f6f9a345fef51fb21b079b",
+    "results/fern-envelope-20261217/comparison.csv": "e19eda10cbedbaddcce18d799335ac2a646b216f982b96981ad6186834ac5b10",
+    "results/fern-envelope-20261217/protocol.md": "9af91e05c9c9f69551c6f7f16f72d12344cb143d3e2ff2f0ac81bd3a3ce6608f",
+    "scripts/fern_whaley.py": "2699a842a4e6cc4c15e2f303c89471091bb265a9f96723e2f581baabc3eb3cec",
+    "scripts/cat_capacity.py": "f665914bb3917154cf1b4eea489ec523841da300f108898fd67bd086f43da01a",
+    "results/fern-envelope-20261217/vertices.json": "9bf6dbc1256f180f046448f149e924218045cb8e7317b8cc0130193419332788",
+    "results/fern-envelope-20261217/comparison.png": "975c735de4590abd9ccae67bafd3a29eadbc73449288f831264a33c3508e64ce"
+  },
+  "reproduction_guide": "FERN_ENVELOPE_COMPARISON.md",
+  "plot_command": [
+    "python3",
+    "-B",
+    "scripts/fern_envelope.py",
+    "--output",
+    "replay/fern-envelope/metrics.json",
+    "--plot"
+  ],
+  "source_eps_sha256": "06e10e6d598c420a6350dd2f02889a613971ca34181fb02c0e9977ee6b80c84c"
+}
