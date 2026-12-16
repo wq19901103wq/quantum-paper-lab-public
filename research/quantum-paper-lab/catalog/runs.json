@@ -5074,6 +5074,36 @@
       "metrics_path": "directions/control/results/duan-detector-20261216/metrics.json",
       "run_path": "directions/control/results/duan-detector-20261216/run.json",
       "paper_reproduced": false
+    },
+    {
+      "id": "control-robust-area",
+      "direction": "control",
+      "title": "鲁棒量子门图 6 的驱动相位与波形误差",
+      "summary": "固定波形通过 59/179 点，共同调整相位至多 62 点，逐条独立调整至多 94 点。",
+      "limitations": "常量驱动相位不能解释全图。复包络改动的下界采用数值传播估算，原始脉冲和训练权重仍缺。",
+      "metrics_path": "directions/control/results/robust-area-20261216/metrics.json",
+      "run_path": "directions/control/results/robust-area-20261216/run.json",
+      "paper_reproduced": false
+    },
+    {
+      "id": "control-qnd-pair",
+      "direction": "control",
+      "title": "Kimble 图 4 虚线与两只滤波腔",
+      "summary": "原设计的频变角对固定角虚线只通过 10/117 点。固定 −π/4 入射后，7 个框内点便能排除任意两个无损滤波腔。",
+      "limitations": "只排除了指定功率和压缩度下的两腔解释，作者的虚线作图条件仍不明确。",
+      "metrics_path": "directions/control/results/qnd-pair-20261216/metrics.json",
+      "run_path": "directions/control/results/qnd-pair-20261216/run.json",
+      "paper_reproduced": false
+    },
+    {
+      "id": "qec-sivak-distances",
+      "direction": "qec",
+      "title": "Sivak 图 5c 的码距效应",
+      "summary": "三档的散点斜率均随码距增大而总体下降。P=10 时，从码距 13 到 15 的变化随筛点而变，在 −6.43% 至 +2.56% 之间。",
+      "limitations": "散点斜率不能直接当作图注的收敛系数。近优阶段三次本地训练的方向有分歧，作者的筛点和逐门配置仍缺。",
+      "metrics_path": "directions/qec/results/sivak-distances-20261216/metrics.json",
+      "run_path": "directions/qec/results/sivak-distances-20261216/run.json",
+      "paper_reproduced": false
     }
   ]
 }

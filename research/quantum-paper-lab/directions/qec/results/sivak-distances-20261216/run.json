@@ -1,0 +1,54 @@
+{
+  "experiment": {
+    "id": "qec-sivak-distances",
+    "direction": "qec",
+    "script": "scripts/sivak_distances.py",
+    "environment": "../control/.deps/bk98"
+  },
+  "date": "2026-12-16",
+  "status": "passed",
+  "status_scope": "execution",
+  "paper_reproduced": false,
+  "exit_code": 0,
+  "scope": "从原图 780 个点重算三档参数量、七个码距的斜率，逐一去掉单个码距，并与本地三次训练的共同轮次对照。",
+  "result": "三档的散点斜率均随码距增大而总体下降。P=10 时，从码距 13 到 15 的变化随筛点而变，在 −6.43% 至 +2.56% 之间。",
+  "limitations": "散点斜率不能直接当作图注的收敛系数。近优阶段三次本地训练的方向有分歧，作者的筛点和逐门配置仍缺。",
+  "python": "Python 3.11.15",
+  "dependencies": "Python standard library",
+  "command": [
+    "python3",
+    "-B",
+    "scripts/sivak_distances.py",
+    "--output",
+    "replay/sivak-distances/metrics.json"
+  ],
+  "test_command": [
+    "python3",
+    "-B",
+    "-m",
+    "unittest",
+    "discover",
+    "-s",
+    "tests",
+    "-p",
+    "test_sivak_distances.py"
+  ],
+  "sha256": {
+    "scripts/sivak_distances.py": "f16c3d1cbfe9a858e28ac380df9fb46b27155b87489708b1aa4a4db9c4bb5999",
+    "tests/test_sivak_distances.py": "b8fe9f2c0301e486b72b687d419cb8302384b6a87335d6a5ffb17b50603fe7b2",
+    "results/sivak-distances-20261216/comparison.csv": "e6c6aa9863224f2df01fcb856c771f75d602e4c2f852a9fa459eaefa334ec665",
+    "results/sivak-distances-20261216/metrics.json": "34cc1a206d3265a2ea3872439a2d745605f23eb0fddb94a455a1f9795045751f",
+    "results/sivak-distances-20261216/protocol.md": "db098a05c982806b13e6f2daf0304d64a1e1459b9043e645f56915f224a805bc",
+    "scripts/sivak_cutoff.py": "1d5bd3e176b1fee865fd5be34d4c120bef197411388e981c2ad0d4a46ef35afa",
+    "scripts/sivak_transfer.py": "f5a2dd32b3de124e4b7c13e251777fc933c546bf6cb7cb8baeb72dbf1e2c8608",
+    "results/rl-qec-scaling-20261213/fig5c.csv": "b1d6571252f8465bd80cfe927480be6d44abff6f48b53a3e0d13f448052ddd13",
+    "results/sivak-cutoff-20261216/metrics.json": "b2783ee747f1347f588e45f6621bf8c1746b3a25a48fb10bb1ead2f717e94f68",
+    "results/rl-qec-speed-20261214/centres.csv": "5347f182a094ae002a1ea91fd62511f2512651de7c15a59c59a735112d771990",
+    "results/rl-qec-speed-20261214/sampling.csv": "9fb4e0514df3db41618cd2b04f99eede3be3486f6e21871d670ee126382d2909",
+    "results/rl-qec-speed-20261214/extended/centres.csv": "2ad5d69b5b4c284a8cb529511ee4d6b0879643fbba380569a753e57296b187f4",
+    "results/rl-qec-speed-20261214/extended/sampling.csv": "80185eb3c94dacfd74d20b3309324f67e335d160265e89079516c6a6aced4650"
+  },
+  "source_pdf_sha256": "d6a52af4d650acd41a01e453e23f75b95749573aa64044ca80bd99fc3a6efc00",
+  "paper_id": "arxiv:2511.08493",
+  "reproduction_guide": "SIVAK_DISTANCES_COMPARISON.md"
+}

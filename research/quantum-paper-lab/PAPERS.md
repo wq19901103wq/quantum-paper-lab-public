@@ -1,6 +1,6 @@
 # 逐篇实现清单
 
-共 64 篇，491 项运行记录（含本地模拟与分析）；完整复现 4 篇。
+共 64 篇，494 项运行记录（含本地模拟与分析）；完整复现 4 篇。
 
 查跨方向的论文、方法和原文，可打开 [AI × 量子计算逐篇书目](docs/AI_QUANTUM_PAPERS.md)。本表按实现登记统计。
 
@@ -12,8 +12,8 @@
 | --- | ---: | --- |
 | [原子重排](directions/rearrangement/PAPERS.md) | 10 | 77 项运行记录；完整复现 0 篇 |
 | [成像、光镊生成与读出](directions/imaging-readout/PAPERS.md) | 7 | 47 项运行记录；完整复现 0 篇 |
-| [实验控制与自动优化](directions/control/PAPERS.md) | 28 | 193 项运行记录；完整复现 1 篇 |
-| [纠错与神经解码](directions/qec/PAPERS.md) | 17 | 161 项运行记录；完整复现 3 篇 |
+| [实验控制与自动优化](directions/control/PAPERS.md) | 28 | 195 项运行记录；完整复现 1 篇 |
+| [纠错与神经解码](directions/qec/PAPERS.md) | 17 | 162 项运行记录；完整复现 3 篇 |
 | [编译与调度](directions/compilation/PAPERS.md) | 2 | 13 项运行记录；完整复现 0 篇 |
 
 状态分布：
@@ -518,3 +518,6 @@
 - [Zhou 等图 4 的三组 Ramsey 干涉曲线](directions/imaging-readout/results/zhou-ramsey-20261216/metrics.json)：等权拟合的相干时间分别为 6.42956、7.00164、6.83399 ms。连同三个频率，6 项都与原文印刷精度相符。 限制：图 4 是公开作图数据离线重算，无法据此确认网络训练和原作者的加权方式。
 - [猫码两层之间的综合征信息](directions/qec/results/cat-syndromes-20261216/metrics.json)：完整信息下 5×3 和 5×5 均吻合。3×5 的阈值为 0.809748，比注 [36] 低 0.001372，逐块合并重量无法同时解释三项。 限制：重量分组只涵盖这两种帧下的确定性逐块规则，图 8 的曲线差异仍在。
 - [Duan 与 Kimble 图 2 的偏振选择和总成功率](directions/control/results/duan-detector-20261216/metrics.json)：原阈值探测给出正确的总成功率，但 17 项联合概率都超差。数分辨加随机筛选能同时还原两个印刷公式，五原子纠缠概率仍比正文低 0.00001558。 限制：额外筛选需要原阈值记录中没有的信息，只作为对照。
+- [鲁棒量子门图 6 的驱动相位与波形误差](directions/control/results/robust-area-20261216/metrics.json)：固定波形通过 59/179 点，共同调整相位至多 62 点，逐条独立调整至多 94 点。 限制：常量驱动相位不能解释全图。复包络改动的下界采用数值传播估算，原始脉冲和训练权重仍缺。
+- [Kimble 图 4 虚线与两只滤波腔](directions/control/results/qnd-pair-20261216/metrics.json)：原设计的频变角对固定角虚线只通过 10/117 点。固定 −π/4 入射后，7 个框内点便能排除任意两个无损滤波腔。 限制：只排除了指定功率和压缩度下的两腔解释，作者的虚线作图条件仍不明确。
+- [Sivak 图 5c 的码距效应](directions/qec/results/sivak-distances-20261216/metrics.json)：三档的散点斜率均随码距增大而总体下降。P=10 时，从码距 13 到 15 的变化随筛点而变，在 −6.43% 至 +2.56% 之间。 限制：散点斜率不能直接当作图注的收敛系数。近优阶段三次本地训练的方向有分歧，作者的筛点和逐门配置仍缺。

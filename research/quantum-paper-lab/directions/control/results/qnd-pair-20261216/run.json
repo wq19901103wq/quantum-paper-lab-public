@@ -1,0 +1,49 @@
+{
+  "experiment": {
+    "id": "control-qnd-pair",
+    "direction": "control",
+    "script": "scripts/qnd_pair.py",
+    "environment": ".deps/bk98"
+  },
+  "date": "2026-12-16",
+  "status": "passed",
+  "status_scope": "execution",
+  "paper_reproduced": false,
+  "exit_code": 0,
+  "scope": "把第五节的两个无损腔用于图 4 的 117 个点，检验固定入射角下的振幅。",
+  "result": "原设计的频变角对固定角虚线只通过 10/117 点。固定 −π/4 入射后，7 个框内点便能排除任意两个无损滤波腔。",
+  "limitations": "只排除了指定功率和压缩度下的两腔解释，作者的虚线作图条件仍不明确。",
+  "python": "Python 3.11.15",
+  "dependencies": "Python standard library",
+  "command": [
+    "python3",
+    "-B",
+    "scripts/qnd_pair.py",
+    "--output",
+    "replay/qnd-pair/metrics.json"
+  ],
+  "test_command": [
+    "python3",
+    "-B",
+    "-m",
+    "unittest",
+    "discover",
+    "-s",
+    "tests",
+    "-p",
+    "test_qnd_pair.py"
+  ],
+  "sha256": {
+    "scripts/qnd_pair.py": "c177afa8a6d333505fe57125c4a33ae60308fe04612c1c274cfc3446a1400feb",
+    "tests/test_qnd_pair.py": "7445321b4e71a3c062f91f430d77bdce70e242eaea5182093f871c5c5bd0fc85",
+    "results/qnd-pair-20261216/comparison.csv": "f02638a3fca9314af42fd3d33712165459e1a7feec09765583cf39d297eb01d9",
+    "results/qnd-pair-20261216/metrics.json": "e54c022c805e7d573f0a0019a111116d4826a4c9343fcff4a94e2513bdacb735",
+    "results/qnd-pair-20261216/protocol.md": "3accc63b75d3318327bdc8ce2085956bc999c143c015712c30ce7f6425251c00",
+    "scripts/qnd_optics.py": "597df4364a4ae2e6f40182c2ac037f0b8fc3160a01ee0ba42a3edd13365df3e8",
+    "scripts/qnd_rotation.py": "3f697bb13c96bb216ca76dde0faa074dcb834af598e41df14774461d923732f4",
+    "results/qnd-source-20261216/source.csv": "0aa03016d2fb2c41ef09cb15c75cf51e64d7be27e74e11456959fa81de30d57f"
+  },
+  "source_pdf_sha256": "8ff2fb965ba65fa55ee3113a953a6a4cb86f6b4a6b025e1e40b03de3d5137f34",
+  "paper_id": "doi:10.1103/PhysRevD.65.022002",
+  "reproduction_guide": "QND_PAIR_COMPARISON.md"
+}

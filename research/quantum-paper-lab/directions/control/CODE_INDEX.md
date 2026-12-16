@@ -7240,6 +7240,68 @@ Fig. 13 curve: universal(scaled(x)/sigma), sigma in {.32, 1, 3.2}.
 
 Fig. 14 curve: Fig. 13 curve times 0.18/sqrt(x) (sigma adds 0.56).
 
+## [qnd_pair.py](scripts/qnd_pair.py)
+
+Two lossless cavities and exact rational feasibility, standard library only.
+
+### `rotation(x, pair)`
+
+
+
+### `coefficients(pair)`
+
+
+
+### `phase_one(A, b, exact=True)`
+
+Exact phase-I tableau (unrestricted 4 variables split into 8).
+Return max(-artificial variable); negative proves infeasibility.
+Bland index tie breaking; all pivots replayable using Fractions.
+
+### `phase_one.pivot(r, s)`
+
+
+
+### `rational_band(lo, hi)`
+
+
+
+### `constraints(ts, bands, signs)`
+
+
+
+### `constraints.add(row, rhs)`
+
+
+
+### `verify_enclosure(row, ranges)`
+
+Bracket the two roots of each quadratic using exact nominal x,y values.
+
+### `verify_enclosure.residual(a, b, ratio)`
+
+
+
+### `cases(rows, ids)`
+
+
+
+### `prove(rows, ids, exact=True)`
+
+
+
+### `summary(rows, angles)`
+
+
+
+### `build()`
+
+
+
+### `main(argv=None)`
+
+
+
 ## [qnd_phase.py](scripts/qnd_phase.py)
 
 qnd_phase: compare readings of the Fig. 4 fixed-angle squeezed-input curve.
@@ -8212,6 +8274,54 @@ Rebuild the missing per-episode time averages with the published simulator.
 
 
 ### `main()`
+
+
+
+## [robust_area.py](scripts/robust_area.py)
+
+Fixed-waveform SU(2) area and common drive phase diagnostics; stdlib only.
+
+### `propagate(curves, k, deltas, n)`
+
+
+
+### `error(q, k)`
+
+
+
+### `angle(e)`
+
+
+
+### `lower_bounds(e, strokes)`
+
+
+
+### `merge(rs)`
+
+
+
+### `intersect(a, b)`
+
+
+
+### `allowed(a, b, d, strokes)`
+
+All beta in [0,2pi] with a+b cos(beta)+d sin(beta) in F bands.
+
+### `contains(x, rs)`
+
+
+
+### `phase_summary(sets)`
+
+
+
+### `evaluate(source=SOURCE, steps=8192, probes=0)`
+
+
+
+### `write(output)`
 
 
 

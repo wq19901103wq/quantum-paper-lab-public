@@ -1,0 +1,48 @@
+{
+  "experiment": {
+    "id": "control-robust-area",
+    "direction": "control",
+    "script": "scripts/robust_area.py",
+    "environment": ".deps/bk98"
+  },
+  "date": "2026-12-16",
+  "status": "passed",
+  "status_scope": "execution",
+  "paper_reproduced": false,
+  "exit_code": 0,
+  "scope": "对 11 条波形重算 187 个训练区点，求共同驱动相位与逐条相位各自的最大命中数。",
+  "result": "固定波形通过 59/179 点，共同调整相位至多 62 点，逐条独立调整至多 94 点。",
+  "limitations": "常量驱动相位不能解释全图。复包络改动的下界采用数值传播估算，原始脉冲和训练权重仍缺。",
+  "python": "Python 3.11.15",
+  "dependencies": "Python standard library",
+  "command": [
+    "python3",
+    "-B",
+    "scripts/robust_area.py",
+    "--output",
+    "replay/robust-area/metrics.json"
+  ],
+  "test_command": [
+    "python3",
+    "-B",
+    "-m",
+    "unittest",
+    "discover",
+    "-s",
+    "tests",
+    "-p",
+    "test_robust_area.py"
+  ],
+  "sha256": {
+    "scripts/robust_area.py": "3132e3b27102a7da374d387abd627cec4514876b814fc92dd0d7b3cd75158b0e",
+    "tests/test_robust_area.py": "d853f0f3496c5f77fb7155d80b9b1891252b408acafe7bc8329114661445f672",
+    "results/robust-area-20261216/comparison.csv": "b3f6699e6e8e7c0d91ce05b70d80928fbcbc152aba98fe6cdfdb354f0eabd820",
+    "results/robust-area-20261216/metrics.json": "ef9db1b0692df8d9eeff36c63141c2f678db3929eaa94e104c7727f1ae1784c5",
+    "results/robust-area-20261216/protocol.md": "5e2726c0844e6e7a433557499d41d3874df637b20a466ba0588ca3201f5e4bfa",
+    "scripts/robust_dopri.py": "a8912dcbbea10c169c047f2c3348ac88060b2198541d977bd8d1215523cfc904",
+    "results/robust-waveforms-20261215/pulse.csv": "ee730c1587812f6ad3a8a7ad88f3fd698ccb19f45185db79b638695e9e825c19",
+    "results/robust-waveforms-20261215/reference.csv": "be894d6640c2dcb1df5afae1ff44ed1a3cd5d557457512a278eb02a2b547a83d"
+  },
+  "paper_id": "doi:10.1103/4zzl-qbsf",
+  "reproduction_guide": "ROBUST_AREA_COMPARISON.md"
+}

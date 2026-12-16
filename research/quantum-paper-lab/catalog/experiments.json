@@ -2847,6 +2847,27 @@
       "environment": ".deps/bk98",
       "script": "scripts/duan_detector.py",
       "scope": "固定五原子、十原子的探测效率，计算三种探测规则及额外后选择下的 68 个联合概率。"
+    },
+    {
+      "id": "control-robust-area",
+      "direction": "control",
+      "environment": ".deps/bk98",
+      "script": "scripts/robust_area.py",
+      "scope": "对 11 条波形重算 187 个训练区点，求共同驱动相位与逐条相位各自的最大命中数。"
+    },
+    {
+      "id": "control-qnd-pair",
+      "direction": "control",
+      "environment": ".deps/bk98",
+      "script": "scripts/qnd_pair.py",
+      "scope": "把第五节的两个无损腔用于图 4 的 117 个点，检验固定入射角下的振幅。"
+    },
+    {
+      "id": "qec-sivak-distances",
+      "direction": "qec",
+      "environment": "../control/.deps/bk98",
+      "script": "scripts/sivak_distances.py",
+      "scope": "从原图 780 个点重算三档参数量、七个码距的斜率，逐一去掉单个码距，并与本地三次训练的共同轮次对照。"
     }
   ]
 }

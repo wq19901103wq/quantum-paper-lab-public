@@ -8075,6 +8075,94 @@ Show measurement and observed spread alongside all eight leave-one-out results.
 
 Recompute the paper comparison and its diagnostics from pooled counts.
 
+## [sivak_distances.py](scripts/sivak_distances.py)
+
+Cross-distance trends of fixed Sivak v4 figure 5c data (standard library only).
+
+### `ranks(v)`
+
+
+
+### `corr(a, b)`
+
+
+
+### `trend(v, ds=DS)`
+
+
+
+### `sgn(x)`
+
+
+
+### `cts(v)`
+
+
+
+### `change(a, b)`
+
+
+
+### `pick(v, base)`
+
+
+
+### `summarize(recs, bl, br, detail=True)`
+
+
+
+### `summarize.worst(k, base)`
+
+
+
+### `full_summary(rows)`
+
+
+
+### `paper_thresholds(rows, intervals, full, red)`
+
+
+
+### `load_intervals()`
+
+
+
+### `local_slopes(data, times)`
+
+
+
+### `metrics(v)`
+
+
+
+### `local_main(data, intervals)`
+
+
+
+### `ext_entity(v)`
+
+
+
+### `local_extended(data)`
+
+
+
+### `compact(obj, nd=7)`
+
+
+
+### `analyze()`
+
+
+
+### `comparison_rows(r)`
+
+
+
+### `main()`
+
+
+
 ## [sivak_embedded.py](scripts/sivak_embedded.py)
 
 Project a full d=15 policy's random draws onto translated d=13 channels.

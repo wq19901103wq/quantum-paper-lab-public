@@ -6223,6 +6223,39 @@
         "quantum-networks",
         "reproduction-methods"
       ]
+    },
+    {
+      "id": "robust-area-comparison",
+      "path": "directions/control/ROBUST_AREA_COMPARISON.md",
+      "title": "鲁棒量子门图 6 的驱动相位与波形误差",
+      "category": "implementation",
+      "summary": "对 11 条波形重算 187 个训练区点，求共同驱动相位与逐条相位各自的最大命中数。",
+      "topic_ids": [
+        "quantum-control"
+      ]
+    },
+    {
+      "id": "qnd-pair-comparison",
+      "path": "directions/control/QND_PAIR_COMPARISON.md",
+      "title": "Kimble 图 4 虚线与两只滤波腔",
+      "category": "implementation",
+      "summary": "把第五节的两个无损腔用于图 4 的 117 个点，检验固定入射角下的振幅。",
+      "topic_ids": [
+        "kimble-lab",
+        "quantum-squeezing",
+        "reproduction-methods"
+      ]
+    },
+    {
+      "id": "sivak-distances-comparison",
+      "path": "directions/qec/SIVAK_DISTANCES_COMPARISON.md",
+      "title": "Sivak 图 5c 的码距效应",
+      "category": "implementation",
+      "summary": "从原图 780 个点重算三档参数量、七个码距的斜率，逐一去掉单个码距，并与本地三次训练的共同轮次对照。",
+      "topic_ids": [
+        "noise-qec",
+        "reproduction-methods"
+      ]
     }
   ],
   "search_goal_groups": [
@@ -10109,7 +10142,8 @@
         "dejmps-bell-comparison",
         "sivak-transfer-comparison",
         "dejmps-pools-comparison",
-        "cat-syndromes-comparison"
+        "cat-syndromes-comparison",
+        "sivak-distances-comparison"
       ],
       "relations": [
         {
@@ -10681,6 +10715,11 @@
           "catalog": "runs",
           "id": "qec-cat-syndromes",
           "reason": "在两种 Pauli 帧下，逐一检查内层重量的 114 种分组，并复算单层和两层阈值。"
+        },
+        {
+          "catalog": "runs",
+          "id": "qec-sivak-distances",
+          "reason": "从原图 780 个点重算三档参数量、七个码距的斜率，逐一去掉单个码距，并与本地三次训练的共同轮次对照。"
         }
       ]
     },
@@ -11692,7 +11731,8 @@
         "robust-compatibility-comparison",
         "takeno-threshold-comparison",
         "robust-dopri-comparison",
-        "peters-operations-comparison"
+        "peters-operations-comparison",
+        "robust-area-comparison"
       ],
       "relations": [
         {
@@ -11949,6 +11989,11 @@
           "catalog": "runs",
           "id": "control-peters-operations",
           "reason": "按六种控制器结构计算单次更新成本，对照作者估算表和同版源码。"
+        },
+        {
+          "catalog": "runs",
+          "id": "control-robust-area",
+          "reason": "对 11 条波形重算 187 个训练区点，求共同驱动相位与逐条相位各自的最大命中数。"
         }
       ]
     },
@@ -12315,7 +12360,9 @@
         "dejmps-pools-comparison",
         "neutral-continuum-comparison",
         "cat-syndromes-comparison",
-        "duan-detector-comparison"
+        "duan-detector-comparison",
+        "qnd-pair-comparison",
+        "sivak-distances-comparison"
       ],
       "relations": [
         {
@@ -13517,6 +13564,16 @@
           "catalog": "runs",
           "id": "control-duan-detector",
           "reason": "固定五原子、十原子的探测效率，计算三种探测规则及额外后选择下的 68 个联合概率。"
+        },
+        {
+          "catalog": "runs",
+          "id": "control-qnd-pair",
+          "reason": "把第五节的两个无损腔用于图 4 的 117 个点，检验固定入射角下的振幅。"
+        },
+        {
+          "catalog": "runs",
+          "id": "qec-sivak-distances",
+          "reason": "从原图 780 个点重算三档参数量、七个码距的斜率，逐一去掉单个码距，并与本地三次训练的共同轮次对照。"
         }
       ]
     },
@@ -14145,7 +14202,8 @@
         "birnbaum-timing-comparison",
         "zhang-axes-comparison",
         "neutral-continuum-comparison",
-        "duan-detector-comparison"
+        "duan-detector-comparison",
+        "qnd-pair-comparison"
       ],
       "relations": [
         {
@@ -16274,6 +16332,11 @@
           "catalog": "runs",
           "id": "control-duan-detector",
           "reason": "固定五原子、十原子的探测效率，计算三种探测规则及额外后选择下的 68 个联合概率。"
+        },
+        {
+          "catalog": "runs",
+          "id": "control-qnd-pair",
+          "reason": "把第五节的两个无损腔用于图 4 的 117 个点，检验固定入射角下的振幅。"
         }
       ]
     },
@@ -17525,7 +17588,8 @@
         "qnd-ellipses-comparison",
         "broadband-modes-comparison",
         "qnd-rotation-comparison",
-        "broadband-window-comparison"
+        "broadband-window-comparison",
+        "qnd-pair-comparison"
       ],
       "relations": [
         {
@@ -17772,6 +17836,11 @@
           "catalog": "runs",
           "id": "control-broadband-window",
           "reason": "计算矩形窗下噪声谱的投影和模式间相关，与无限窗结果和十项正文带宽比较。"
+        },
+        {
+          "catalog": "runs",
+          "id": "control-qnd-pair",
+          "reason": "把第五节的两个无损腔用于图 4 的 117 个点，检验固定入射角下的振幅。"
         }
       ]
     },
@@ -23305,7 +23374,8 @@
         "qnd-source-comparison",
         "qnd-layer-comparison",
         "qnd-ellipses-comparison",
-        "qnd-rotation-comparison"
+        "qnd-rotation-comparison",
+        "qnd-pair-comparison"
       ],
       "related_source_ids": [
         "kimble-author-feed"

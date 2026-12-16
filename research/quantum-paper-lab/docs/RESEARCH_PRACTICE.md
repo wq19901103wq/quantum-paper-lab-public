@@ -153,6 +153,8 @@
 
 **拆开测量记录与拟合结果。** [Zhou 图 4](../directions/imaging-readout/ZHOU_RAMSEY_COMPARISON.md)沿用从 DataCite 找到的作者数据包。按图号打开相邻面板的 CSV，先按行类型分出测量值与作者答案。写测试替换答案行，检查拟合不变；再看图注里的误差条代表什么，用两种加权方式核对。对[猫码](../directions/qec/CAT_SYNDROMES_COMPARISON.md)和[多原子光子计数](../directions/control/DUAN_DETECTOR_COMPARISON.md)，分别在合并标签、筛选记录前后比较联合概率。总数相同也可能掩盖条件分布的改变。
 
+**先检验同一设置能否解释整条曲线。** [图 6 的驱动相位](../directions/control/ROBUST_AREA_COMPARISON.md)和[图 4 的两个滤波腔](../directions/control/QND_PAIR_COMPARISON.md)都能在单个频率反推候选角度。继续保留每个点的全部允许区间。对常量参数，按区间交叠计算最多能解释多少点。对随频率变化的参数，先由器件方程确定函数形式，再检验各点能否共用一组系数。 [图 5c 的三档参数量](../directions/qec/SIVAK_DISTANCES_COMPARISON.md)还可利用原图的总斜率找出所有容许的共同筛点范围。先沿用它们比较各规模，再逐一去掉一个规模，找出由单点或筛点规则左右的结论。
+
 下一篇可以沿用这个记录格式。为了核对哪张图，缺哪个输入？用了哪些查词，在哪个提交的哪个文件找到它？哪个样本能区分不同解释？改动后原指标和其他指标各变了多少？哪些问题还不能回答？[查看实际检索式、版本链接、反例和排除理由](REPRODUCTION_DIAGNOSIS.md#怎样从公开实现找到能改变下一次仿真的材料)
 
 ## 怎样知道知识库帮在了哪一步？
