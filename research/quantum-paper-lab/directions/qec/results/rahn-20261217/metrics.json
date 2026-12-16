@@ -1,0 +1,333 @@
+{
+  "paper": "quant-ph/0206061v1",
+  "source_url": "https://arxiv.org/pdf/quant-ph/0206061v1",
+  "scope": "Selected results from pp. 8-11 only: Table I ten entries and the in-text lowest-order estimates and underestimations. Not a full-paper reproduction.",
+  "full_paper_reproduced": false,
+  "model": "Independent symmetric depolarizing channel: x=y=z=exp(-gamma*t)=1-4*p/3, with p the total error probability",
+  "training_steps": 0,
+  "method": {
+    "recursions": {
+      "shor_P": "P(x) = 3*x^3/2 - x^9/2",
+      "shor_R": "R(z) = (3*z/2 - z^3/2)^3",
+      "shor_prime_xy": "R(P(x)) at even concatenation levels",
+      "shor_prime_z": "P(R(z)) at even concatenation levels",
+      "steane_S": "S(x) = 7*x^3/4 - 3*x^7/4",
+      "five_qubit_U": "U(x) = 5*x^3/2 - 3*x^5/2"
+    },
+    "fixed_point": "Interior unstable fixed point of f(x)=x in (0,1); gamma*t* = -ln(x*).",
+    "threshold": "Earliest failing axis minimizes gamma*t*: p_th = 3*(1 - exp(-min(gamma*t*)))/4.",
+    "Y_axis": "For Shor and Shor', complete positivity makes Y take the X threshold, so X and Y are reported together.",
+    "baseline": "Second-order uncorrectable probability p_L ~ c*p^2; setting p_L=p gives p_low=1/c. Underestimation (%) = 100*(p_th - p_low)/p_th.",
+    "second_order_coefficients": {
+      "shor": 16.0,
+      "shor_prime": 16.0,
+      "steane": "49/3",
+      "five_qubit": 10.0
+    },
+    "root_bracket_samples": 4096,
+    "root_bisection_iterations": 100
+  },
+  "tolerances": {
+    "four_decimal": 5e-05,
+    "integer_percent": 0.5
+  },
+  "summary": {
+    "comparisons": 18,
+    "passed": 18,
+    "failed": 0,
+    "table_i_total": 10,
+    "table_i_passed": 10,
+    "body_total": 8,
+    "body_passed": 8
+  },
+  "derived": [
+    {
+      "code": "Shor",
+      "axes": [
+        {
+          "axis": "X/Y",
+          "x_star": 0.9002975695658277,
+          "gamma_t_star": 0.10502993745390259
+        },
+        {
+          "axis": "Z",
+          "x_star": 0.7297233331499564,
+          "gamma_t_star": 0.31508981236170724
+        }
+      ],
+      "earliest_axis": "X/Y",
+      "p_threshold": 0.0747768228256292,
+      "baseline_second_order_coefficient": 16.0,
+      "baseline_threshold": 0.0625,
+      "underestimation_percent": 16.417951929112196
+    },
+    {
+      "code": "Shor′",
+      "axes": [
+        {
+          "axis": "X/Y",
+          "x_star": 0.8505752857468527,
+          "gamma_t_star": 0.161842351667179
+        },
+        {
+          "axis": "Z",
+          "x_star": 0.8065433584578658,
+          "gamma_t_star": 0.21499762159988042
+        }
+      ],
+      "earliest_axis": "X/Y",
+      "p_threshold": 0.11206853568986047,
+      "baseline_second_order_coefficient": 16.0,
+      "baseline_threshold": 0.0625,
+      "underestimation_percent": 44.230555333601316
+    },
+    {
+      "code": "Steane",
+      "axes": [
+        {
+          "axis": "XYZ",
+          "x_star": 0.8708075213339579,
+          "gamma_t_star": 0.13833431238991625
+        }
+      ],
+      "earliest_axis": "XYZ",
+      "p_threshold": 0.09689435899953158,
+      "baseline_second_order_coefficient": 16.333333333333332,
+      "baseline_threshold": 0.06122448979591837,
+      "underestimation_percent": 36.81315359523215
+    },
+    {
+      "code": "五比特",
+      "axes": [
+        {
+          "axis": "XYZ",
+          "x_star": 0.816496580927726,
+          "gamma_t_star": 0.2027325540540822
+        }
+      ],
+      "earliest_axis": "XYZ",
+      "p_threshold": 0.13762756430420547,
+      "baseline_second_order_coefficient": 10.0,
+      "baseline_threshold": 0.1,
+      "underestimation_percent": 27.340136762890953
+    }
+  ],
+  "comparisons": [
+    {
+      "condition": "表 I：Shor X/Y γt*",
+      "group": "Table I",
+      "source": "Table I",
+      "metric": "gamma_t_star",
+      "units": "dimensionless",
+      "paper": 0.105,
+      "calculated": 0.10502993745390259,
+      "signed_difference": 2.993745390258984e-05,
+      "tolerance": 5e-05,
+      "passed": true
+    },
+    {
+      "condition": "表 I：Shor Z γt*",
+      "group": "Table I",
+      "source": "Table I",
+      "metric": "gamma_t_star",
+      "units": "dimensionless",
+      "paper": 0.3151,
+      "calculated": 0.31508981236170724,
+      "signed_difference": -1.0187638292746826e-05,
+      "tolerance": 5e-05,
+      "passed": true
+    },
+    {
+      "condition": "表 I：Shor′ X/Y γt*",
+      "group": "Table I",
+      "source": "Table I",
+      "metric": "gamma_t_star",
+      "units": "dimensionless",
+      "paper": 0.1618,
+      "calculated": 0.161842351667179,
+      "signed_difference": 4.235166717900252e-05,
+      "tolerance": 5e-05,
+      "passed": true
+    },
+    {
+      "condition": "表 I：Shor′ Z γt*",
+      "group": "Table I",
+      "source": "Table I",
+      "metric": "gamma_t_star",
+      "units": "dimensionless",
+      "paper": 0.215,
+      "calculated": 0.21499762159988042,
+      "signed_difference": -2.378400119573687e-06,
+      "tolerance": 5e-05,
+      "passed": true
+    },
+    {
+      "condition": "表 I：Steane γt*",
+      "group": "Table I",
+      "source": "Table I",
+      "metric": "gamma_t_star",
+      "units": "dimensionless",
+      "paper": 0.1383,
+      "calculated": 0.13833431238991625,
+      "signed_difference": 3.4312389916246744e-05,
+      "tolerance": 5e-05,
+      "passed": true
+    },
+    {
+      "condition": "表 I：五比特 γt*",
+      "group": "Table I",
+      "source": "Table I",
+      "metric": "gamma_t_star",
+      "units": "dimensionless",
+      "paper": 0.2027,
+      "calculated": 0.2027325540540822,
+      "signed_difference": 3.2554054082201134e-05,
+      "tolerance": 5e-05,
+      "passed": true
+    },
+    {
+      "condition": "表 I：Shor p_th",
+      "group": "Table I",
+      "source": "Table I",
+      "metric": "threshold",
+      "units": "total_error_probability",
+      "paper": 0.0748,
+      "calculated": 0.0747768228256292,
+      "signed_difference": -2.3177174370808684e-05,
+      "tolerance": 5e-05,
+      "passed": true
+    },
+    {
+      "condition": "表 I：Shor′ p_th",
+      "group": "Table I",
+      "source": "Table I",
+      "metric": "threshold",
+      "units": "total_error_probability",
+      "paper": 0.1121,
+      "calculated": 0.11206853568986047,
+      "signed_difference": -3.146431013953399e-05,
+      "tolerance": 5e-05,
+      "passed": true
+    },
+    {
+      "condition": "表 I：Steane p_th",
+      "group": "Table I",
+      "source": "Table I",
+      "metric": "threshold",
+      "units": "total_error_probability",
+      "paper": 0.0969,
+      "calculated": 0.09689435899953158,
+      "signed_difference": -5.641000468417645e-06,
+      "tolerance": 5e-05,
+      "passed": true
+    },
+    {
+      "condition": "表 I：五比特 p_th",
+      "group": "Table I",
+      "source": "Table I",
+      "metric": "threshold",
+      "units": "total_error_probability",
+      "paper": 0.1376,
+      "calculated": 0.13762756430420547,
+      "signed_difference": 2.7564304205474066e-05,
+      "tolerance": 5e-05,
+      "passed": true
+    },
+    {
+      "condition": "正文：Shor 二阶最低阶阈值",
+      "group": "body",
+      "source": "in-text lowest-order estimate",
+      "metric": "low_order_threshold",
+      "units": "total_error_probability",
+      "paper": 0.0625,
+      "calculated": 0.0625,
+      "signed_difference": 0.0,
+      "tolerance": 5e-05,
+      "passed": true
+    },
+    {
+      "condition": "正文：Shor′ 二阶最低阶阈值",
+      "group": "body",
+      "source": "in-text lowest-order estimate",
+      "metric": "low_order_threshold",
+      "units": "total_error_probability",
+      "paper": 0.0625,
+      "calculated": 0.0625,
+      "signed_difference": 0.0,
+      "tolerance": 5e-05,
+      "passed": true
+    },
+    {
+      "condition": "正文：Steane 二阶最低阶阈值",
+      "group": "body",
+      "source": "in-text lowest-order estimate",
+      "metric": "low_order_threshold",
+      "units": "total_error_probability",
+      "paper": 0.0612,
+      "calculated": 0.06122448979591837,
+      "signed_difference": 2.4489795918375412e-05,
+      "tolerance": 5e-05,
+      "passed": true
+    },
+    {
+      "condition": "正文：五比特 二阶最低阶阈值",
+      "group": "body",
+      "source": "in-text lowest-order estimate",
+      "metric": "low_order_threshold",
+      "units": "total_error_probability",
+      "paper": 0.1,
+      "calculated": 0.1,
+      "signed_difference": 0.0,
+      "tolerance": 0.0,
+      "passed": true
+    },
+    {
+      "condition": "正文：Shor 相对精确阈值低估 (%)",
+      "group": "body",
+      "source": "in-text lowest-order estimate",
+      "metric": "underestimation_percent",
+      "units": "percent",
+      "paper": 16.0,
+      "calculated": 16.417951929112196,
+      "signed_difference": 0.4179519291121956,
+      "tolerance": 0.5,
+      "passed": true
+    },
+    {
+      "condition": "正文：Shor′ 相对精确阈值低估 (%)",
+      "group": "body",
+      "source": "in-text lowest-order estimate",
+      "metric": "underestimation_percent",
+      "units": "percent",
+      "paper": 44.0,
+      "calculated": 44.230555333601316,
+      "signed_difference": 0.2305553336013162,
+      "tolerance": 0.5,
+      "passed": true
+    },
+    {
+      "condition": "正文：Steane 相对精确阈值低估 (%)",
+      "group": "body",
+      "source": "in-text lowest-order estimate",
+      "metric": "underestimation_percent",
+      "units": "percent",
+      "paper": 37.0,
+      "calculated": 36.81315359523215,
+      "signed_difference": -0.18684640476784864,
+      "tolerance": 0.5,
+      "passed": true
+    },
+    {
+      "condition": "正文：五比特 相对精确阈值低估 (%)",
+      "group": "body",
+      "source": "in-text lowest-order estimate",
+      "metric": "underestimation_percent",
+      "units": "percent",
+      "paper": 27.0,
+      "calculated": 27.340136762890953,
+      "signed_difference": 0.3401367628909533,
+      "tolerance": 0.5,
+      "passed": true
+    }
+  ]
+}

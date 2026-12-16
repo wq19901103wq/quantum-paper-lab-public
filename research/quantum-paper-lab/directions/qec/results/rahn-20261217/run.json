@@ -1,0 +1,47 @@
+{
+  "experiment": {
+    "id": "qec-rahn",
+    "direction": "qec",
+    "environment": ".venv",
+    "script": "scripts/rahn.py",
+    "scope": "解码映射的不动点给出四种码的存储时间和总错误概率阈值，再比较最低阶估计。"
+  },
+  "date": "2026-12-17",
+  "status": "passed",
+  "status_scope": "execution",
+  "exit_code": 0,
+  "paper_id": "arxiv:quant-ph/0206061",
+  "paper_reproduced": false,
+  "scope": "解码映射的不动点给出四种码的存储时间和总错误概率阈值，再比较最低阶估计。",
+  "result": "四种级联码的存储时间和阈值通过表 I 全部 10 项，正文的最低阶估计和低估比例通过 8 项。",
+  "limitations": "未核对全部有限层曲线。二阶系数来自原文。",
+  "python": "Python 3.11.15",
+  "dependencies": "Python standard library",
+  "command": [
+    "python3",
+    "-B",
+    "scripts/rahn.py",
+    "--output",
+    "results/rahn-20261217/metrics.json"
+  ],
+  "test_command": [
+    "python3",
+    "-B",
+    "-m",
+    "unittest",
+    "discover",
+    "-s",
+    "tests",
+    "-p",
+    "test_rahn.py"
+  ],
+  "source_pdf_sha256": "c28facdffec79c0b00b0d50d0b3ccecdcb118236e23dfb6e90d2a6c45b8c3428",
+  "sha256": {
+    "scripts/rahn.py": "f7a95fb9dba2e1e861897c11daa2e6585bf3feda50f301982a7f163d3b94109b",
+    "tests/test_rahn.py": "44f2bb1f454e0364e2120610a50db02ec32871fbab40dc648b9074707907edae",
+    "results/rahn-20261217/metrics.json": "72564bd1aac607e1b482946f26501ef44cf163461ad9a74a2ddaaf1aeab8eaed",
+    "results/rahn-20261217/comparison.csv": "030a0431e95b2a02f2e2b68e5b2aae980c86ebb4e64670202211bf096d211441",
+    "results/rahn-20261217/protocol.md": "bc66f6345f4d6cc6a00f285565b47b07f7acdaab31a50fe7b76a1b7f19787f8f"
+  },
+  "reproduction_guide": "RAHN_COMPARISON.md"
+}
