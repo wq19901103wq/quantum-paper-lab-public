@@ -1,0 +1,47 @@
+{
+  "experiment": {
+    "id": "control-duan-detector",
+    "direction": "control",
+    "script": "scripts/duan_detector.py",
+    "environment": ".deps/bk98"
+  },
+  "date": "2026-12-16",
+  "status": "passed",
+  "status_scope": "execution",
+  "paper_reproduced": false,
+  "exit_code": 0,
+  "scope": "固定五原子、十原子的探测效率，计算三种探测规则及额外后选择下的 68 个联合概率。",
+  "result": "原阈值探测给出正确的总成功率，但 17 项联合概率都超差。数分辨加随机筛选能同时还原两个印刷公式，五原子纠缠概率仍比正文低 0.00001558。",
+  "limitations": "额外筛选需要原阈值记录中没有的信息，只作为对照。",
+  "python": "Python 3.11.15",
+  "dependencies": "Python standard library",
+  "command": [
+    "python3",
+    "-B",
+    "scripts/duan_detector.py",
+    "--output",
+    "replay/duan-detector/metrics.json"
+  ],
+  "test_command": [
+    "python3",
+    "-B",
+    "-m",
+    "unittest",
+    "discover",
+    "-s",
+    "tests",
+    "-p",
+    "test_duan_detector.py"
+  ],
+  "sha256": {
+    "scripts/duan_detector.py": "1ddf7dbc9a94fd764726db51f9d24cec256e74c45f7766816f6b18c43dd6eb55",
+    "tests/test_duan_detector.py": "804fd5ca604e5845c816eed10fa5e188046c78858108965810d8498216c2a897",
+    "results/duan-detector-20261216/comparison.csv": "d328b46b9b6198b816ba1119ef7b4538f74a07707eeac69f201dc748594a6920",
+    "results/duan-detector-20261216/metrics.json": "d69a52769de3da62419cbb53323751e22f5c009d3fefa0605788c75e21843af6",
+    "results/duan-detector-20261216/protocol.md": "e2615b1d2bab8795ed9b9416cdea297bee5fea96bcb8e1aa5e6232871a97fe9d",
+    "results/duan-20261214/metrics.json": "0d27d66f6160ea876b90dc5d190cea30627741114edf5c70b129c8e593b400a4"
+  },
+  "source_pdf_sha256": "15423268a711d352507ec0e4ae50f5492c9c16df87472b18689a2dc7f2d38bf1",
+  "paper_id": "doi:10.1103/PhysRevLett.90.253601",
+  "reproduction_guide": "DUAN_DETECTOR_COMPARISON.md"
+}

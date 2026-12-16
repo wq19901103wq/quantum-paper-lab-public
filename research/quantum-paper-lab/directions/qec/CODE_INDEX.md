@@ -2901,6 +2901,62 @@ Chord-length Hermite interpolation in both coordinates, without fitting.
 
 
 
+## [cat_syndromes.py](scripts/cat_syndromes.py)
+
+Syndrome loss diagnostic; standard library, original Hadamard only.
+
+### `channels(n, f, frame)`
+
+
+
+### `outer_values(ch, bits)`
+
+
+
+### `block_flags(base, m)`
+
+
+
+### `convolve(a, b)`
+
+
+
+### `total_flags(base, m)`
+
+
+
+### `grouped(base, labels)`
+
+
+
+### `rate(n, m, f, mode='full', frame='none', labels=None)`
+
+
+
+### `partitions(n)`
+
+
+
+### `partitions.grow(a)`
+
+
+
+### `partition_scan()`
+
+
+
+### `calculate()`
+
+
+
+### `calculate.asymptotic(f)`
+
+
+
+### `main()`
+
+
+
 ## [check_lahiri_qldpc.py](scripts/check_lahiri_qldpc.py)
 
 Optional comparison with the published qLDPC 0.5.0 library.

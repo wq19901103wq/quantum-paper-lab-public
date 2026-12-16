@@ -2826,6 +2826,27 @@
       "environment": "../control/.deps/bk98",
       "script": "scripts/graphqec_networks.py",
       "scope": "补齐其余三种颜色码的网络推理，与首发计数和两种经典解码器比较。"
+    },
+    {
+      "id": "imaging-readout-zhou-ramsey",
+      "direction": "imaging-readout",
+      "environment": "../control/.deps/bk98",
+      "script": "scripts/zhou_ramsey.py",
+      "scope": "按三种读出方式的公开布居各拟合 61 点，比较相干时间和失谐频率。"
+    },
+    {
+      "id": "qec-cat-syndromes",
+      "direction": "qec",
+      "environment": "../control/.deps/bk98",
+      "script": "scripts/cat_syndromes.py",
+      "scope": "在两种 Pauli 帧下，逐一检查内层重量的 114 种分组，并复算单层和两层阈值。"
+    },
+    {
+      "id": "control-duan-detector",
+      "direction": "control",
+      "environment": ".deps/bk98",
+      "script": "scripts/duan_detector.py",
+      "scope": "固定五原子、十原子的探测效率，计算三种探测规则及额外后选择下的 68 个联合概率。"
     }
   ]
 }

@@ -5044,6 +5044,36 @@
       "metrics_path": "directions/qec/results/graphqec-networks-20261216/metrics.json",
       "run_path": "directions/qec/results/graphqec-networks-20261216/run.json",
       "paper_reproduced": false
+    },
+    {
+      "id": "imaging-readout-zhou-ramsey",
+      "direction": "imaging-readout",
+      "title": "Zhou 等图 4 的三组 Ramsey 干涉曲线",
+      "summary": "等权拟合的相干时间分别为 6.42956、7.00164、6.83399 ms。连同三个频率，6 项都与原文印刷精度相符。",
+      "limitations": "图 4 是公开作图数据离线重算，无法据此确认网络训练和原作者的加权方式。",
+      "metrics_path": "directions/imaging-readout/results/zhou-ramsey-20261216/metrics.json",
+      "run_path": "directions/imaging-readout/results/zhou-ramsey-20261216/run.json",
+      "paper_reproduced": false
+    },
+    {
+      "id": "qec-cat-syndromes",
+      "direction": "qec",
+      "title": "猫码两层之间的综合征信息",
+      "summary": "完整信息下 5×3 和 5×5 均吻合。3×5 的阈值为 0.809748，比注 [36] 低 0.001372，逐块合并重量无法同时解释三项。",
+      "limitations": "重量分组只涵盖这两种帧下的确定性逐块规则，图 8 的曲线差异仍在。",
+      "metrics_path": "directions/qec/results/cat-syndromes-20261216/metrics.json",
+      "run_path": "directions/qec/results/cat-syndromes-20261216/run.json",
+      "paper_reproduced": false
+    },
+    {
+      "id": "control-duan-detector",
+      "direction": "control",
+      "title": "Duan 与 Kimble 图 2 的偏振选择和总成功率",
+      "summary": "原阈值探测给出正确的总成功率，但 17 项联合概率都超差。数分辨加随机筛选能同时还原两个印刷公式，五原子纠缠概率仍比正文低 0.00001558。",
+      "limitations": "额外筛选需要原阈值记录中没有的信息，只作为对照。",
+      "metrics_path": "directions/control/results/duan-detector-20261216/metrics.json",
+      "run_path": "directions/control/results/duan-detector-20261216/run.json",
+      "paper_reproduced": false
     }
   ]
 }

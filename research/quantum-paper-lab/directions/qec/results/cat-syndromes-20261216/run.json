@@ -1,0 +1,49 @@
+{
+  "experiment": {
+    "id": "qec-cat-syndromes",
+    "direction": "qec",
+    "script": "scripts/cat_syndromes.py",
+    "environment": "../control/.deps/bk98"
+  },
+  "date": "2026-12-16",
+  "status": "passed",
+  "status_scope": "execution",
+  "paper_reproduced": false,
+  "exit_code": 0,
+  "scope": "在两种 Pauli 帧下，逐一检查内层重量的 114 种分组，并复算单层和两层阈值。",
+  "result": "完整信息下 5×3 和 5×5 均吻合。3×5 的阈值为 0.809748，比注 [36] 低 0.001372，逐块合并重量无法同时解释三项。",
+  "limitations": "重量分组只涵盖这两种帧下的确定性逐块规则，图 8 的曲线差异仍在。",
+  "python": "Python 3.11.15",
+  "dependencies": "Python standard library",
+  "command": [
+    "python3",
+    "-B",
+    "scripts/cat_syndromes.py",
+    "--output",
+    "replay/cat-syndromes/metrics.json"
+  ],
+  "test_command": [
+    "python3",
+    "-B",
+    "-m",
+    "unittest",
+    "discover",
+    "-s",
+    "tests",
+    "-p",
+    "test_cat_syndromes.py"
+  ],
+  "sha256": {
+    "scripts/cat_syndromes.py": "91ec2bec1e96abd58fdbe3b2dfc71122f6113ea85993e1b7f2e43a96d722be00",
+    "tests/test_cat_syndromes.py": "8c6fa319872c58dc1a0285e89bb20818d0d411b0c37d68802b07084913f750ba",
+    "results/cat-syndromes-20261216/comparison.csv": "b6ffae833283ab2b1c44122052bd738fcc72ffcff251813161aa0f2283a9929a",
+    "results/cat-syndromes-20261216/metrics.json": "250f342b7f09e24076691d1fc2e872146521498a25700c497e19f538d7306048",
+    "results/cat-syndromes-20261216/protocol.md": "5465449e00dbaad758eb43502e1d02e8ac41440db6f7217f8d9fa2291dcf4e2e",
+    "scripts/cat_capacity.py": "f665914bb3917154cf1b4eea489ec523841da300f108898fd67bd086f43da01a",
+    "scripts/cat_axes.py": "5208e5b9fb25f5949b26eb902801c8171680f288b89c63b3adfb7a60c358a867",
+    "results/cat-capacity-20261214/reference.csv": "fdb3a789f22cb5c16f0df75bc87d3683b157bd49e263f4ebd7873c17c16ab53c"
+  },
+  "source_pdf_sha256": "ef2c0745231cbc8001cd9472a70c7a50c31c70951ca7578d96a4a2813ebc0b19",
+  "paper_id": "arxiv:quant-ph/9706061",
+  "reproduction_guide": "CAT_SYNDROMES_COMPARISON.md"
+}

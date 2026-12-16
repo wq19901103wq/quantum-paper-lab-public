@@ -14,7 +14,7 @@
 
 五个方向共登记 [64 篇论文](research/quantum-paper-lab/PAPERS.md)，**36 篇有仿真复现成果，其中 4 篇整篇达标、32 篇部分复现**。整篇达标要求模型、方法、基线、训练预算和结果选取规则与原文一致。部分复现按论文去重，下表的 31 篇加上单列的 [Sivak 等的图 5c](#图-5c-的规模效应)，每篇只算一次。公开实验数据的离线重算另列。
 
-按运行进度统计，59 篇已有运行记录，包含整篇达标的 4 篇、运行了参考实现的 34 篇、跑通部分作者工程的 16 篇和跑通配套基线的 5 篇。其余 3 篇还缺实现条件，2 篇是背景或综述。可查阅 [488 条运行记录](research/quantum-paper-lab/catalog/runs.json)、[复算示例](research/quantum-paper-lab/docs/REPRODUCTION_DIAGNOSIS.md)和[外部依赖说明](SYNC_SCOPE.md)。
+按运行进度统计，59 篇已有运行记录，包含整篇达标的 4 篇、运行了参考实现的 34 篇、跑通部分作者工程的 16 篇和跑通配套基线的 5 篇。其余 3 篇还缺实现条件，2 篇是背景或综述。可查阅 [491 条运行记录](research/quantum-paper-lab/catalog/runs.json)、[复算示例](research/quantum-paper-lab/docs/REPRODUCTION_DIAGNOSIS.md)和[外部依赖说明](SYNC_SCOPE.md)。
 
 ### 整篇仿真达标
 
@@ -103,6 +103,12 @@
 [逐项对照与复跑方法](research/quantum-paper-lab/directions/qec/GRAPHQEC_NETWORKS_COMPARISON.md)覆盖三个解码器和五个码距。网络列通过 5/5 个码距，三种解码器共通过 15/15 项。网络错误率在 5 个码距上低于两个基线。本次新增 44 万次发布模型推理，未重训。
 
 ![颜色码每轮逻辑错误率与相对首发计数的偏差](research/quantum-paper-lab/directions/qec/results/graphqec-networks-20261216/comparison.png)
+
+### Ramsey 曲线、猫码阈值和光子计数
+
+- [Zhou 等图 4 的三组 Ramsey 干涉曲线](research/quantum-paper-lab/directions/imaging-readout/ZHOU_RAMSEY_COMPARISON.md)等权拟合的相干时间分别为 6.42956、7.00164、6.83399 ms。连同三个频率，6 项都与原文印刷精度相符。
+- [猫码两层之间的综合征信息](research/quantum-paper-lab/directions/qec/CAT_SYNDROMES_COMPARISON.md)完整信息下 5×3 和 5×5 均吻合。3×5 的阈值为 0.809748，比注 [36] 低 0.001372，逐块合并重量无法同时解释三项。
+- [Duan 与 Kimble 图 2 的偏振选择和总成功率](research/quantum-paper-lab/directions/control/DUAN_DETECTOR_COMPARISON.md)原阈值探测给出正确的总成功率，但 17 项联合概率都超差。数分辨加随机筛选能同时还原两个印刷公式，五原子纠缠概率仍比正文低 0.00001558。
 
 ### GraphQEC 表 1 的两列颜色码基线
 

@@ -3117,6 +3117,64 @@ Row mu of physical R (or conjugate printed P).
 
 
 
+## [duan_detector.py](scripts/duan_detector.py)
+
+Duan & Kimble (2003), PRL 90 253601: detector recording rules and
+occupancy-only acceptance.  Exact Fractions; stdlib only.  Writes metrics.json
+and comparison.csv next to --output; default input is located from this script.
+
+### `frac(x)`
+
+
+
+### `falling(m, k)`
+
+
+
+### `binom_pmf(n)`
+
+
+
+### `rule_values(n, m, eta, rule)`
+
+
+
+### `g_occ(x)`
+
+
+
+### `load_examples(path)`
+
+
+
+### `summarize(n, m, eta, rule)`
+
+
+
+### `small_case(n, m)`
+
+
+
+### `build_metrics(input_path=DEFAULT_INPUT)`
+
+
+
+### `fmt(x)`
+
+
+
+### `csv_rows(metrics)`
+
+
+
+### `write_output(output, metrics)`
+
+
+
+### `main()`
+
+
+
 ## [duan_dicke.py](scripts/duan_dicke.py)
 
 Collective excitation and phase conventions, Duan & Kimble (2003), Eqs. 5–6.

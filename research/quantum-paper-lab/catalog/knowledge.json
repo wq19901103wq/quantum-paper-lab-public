@@ -6190,6 +6190,39 @@
       "topic_ids": [
         "neural-decoding"
       ]
+    },
+    {
+      "id": "zhou-ramsey-comparison",
+      "path": "directions/imaging-readout/ZHOU_RAMSEY_COMPARISON.md",
+      "title": "Zhou 等图 4 的三组 Ramsey 干涉曲线",
+      "category": "implementation",
+      "summary": "按三种读出方式的公开布居各拟合 61 点，比较相干时间和失谐频率。",
+      "topic_ids": [
+        "imaging-readout"
+      ]
+    },
+    {
+      "id": "cat-syndromes-comparison",
+      "path": "directions/qec/CAT_SYNDROMES_COMPARISON.md",
+      "title": "猫码两层之间的综合征信息",
+      "category": "implementation",
+      "summary": "在两种 Pauli 帧下，逐一检查内层重量的 114 种分组，并复算单层和两层阈值。",
+      "topic_ids": [
+        "noise-qec",
+        "reproduction-methods"
+      ]
+    },
+    {
+      "id": "duan-detector-comparison",
+      "path": "directions/control/DUAN_DETECTOR_COMPARISON.md",
+      "title": "Duan 与 Kimble 图 2 的偏振选择和总成功率",
+      "category": "implementation",
+      "summary": "固定五原子、十原子的探测效率，计算三种探测规则及额外后选择下的 68 个联合概率。",
+      "topic_ids": [
+        "kimble-lab",
+        "quantum-networks",
+        "reproduction-methods"
+      ]
     }
   ],
   "search_goal_groups": [
@@ -10075,7 +10108,8 @@
         "bdsw-logical-comparison",
         "dejmps-bell-comparison",
         "sivak-transfer-comparison",
-        "dejmps-pools-comparison"
+        "dejmps-pools-comparison",
+        "cat-syndromes-comparison"
       ],
       "relations": [
         {
@@ -10642,6 +10676,11 @@
           "catalog": "runs",
           "id": "qec-dejmps-pools",
           "reason": "对所有至少 1,024 对的输入池，比较 Werner 初态和双方均运行十轮时的期望留存率。"
+        },
+        {
+          "catalog": "runs",
+          "id": "qec-cat-syndromes",
+          "reason": "在两种 Pauli 帧下，逐一检查内层重量的 114 种分组，并复算单层和两层阈值。"
         }
       ]
     },
@@ -11232,7 +11271,8 @@
         "detection-background-comparison",
         "detection-aperture-comparison",
         "detection-excess-comparison",
-        "zhou-em-comparison"
+        "zhou-em-comparison",
+        "zhou-ramsey-comparison"
       ],
       "relations": [
         {
@@ -11399,6 +11439,11 @@
           "catalog": "runs",
           "id": "imaging-readout-zhou-em",
           "reason": "从公开计数重算十轮 EM，再比较图 3b 的保真度和图 3f 的计时斜率。"
+        },
+        {
+          "catalog": "runs",
+          "id": "imaging-readout-zhou-ramsey",
+          "reason": "按三种读出方式的公开布居各拟合 61 点，比较相干时间和失谐频率。"
         }
       ]
     },
@@ -12268,7 +12313,9 @@
         "dejmps-bell-comparison",
         "sivak-transfer-comparison",
         "dejmps-pools-comparison",
-        "neutral-continuum-comparison"
+        "neutral-continuum-comparison",
+        "cat-syndromes-comparison",
+        "duan-detector-comparison"
       ],
       "relations": [
         {
@@ -13460,6 +13507,16 @@
           "catalog": "runs",
           "id": "control-neutral-continuum",
           "reason": "检验正文振幅衰减下的损失，逐点比较 2 至 5 个原子的静态和时变结果。"
+        },
+        {
+          "catalog": "runs",
+          "id": "qec-cat-syndromes",
+          "reason": "在两种 Pauli 帧下，逐一检查内层重量的 114 种分组，并复算单层和两层阈值。"
+        },
+        {
+          "catalog": "runs",
+          "id": "control-duan-detector",
+          "reason": "固定五原子、十原子的探测效率，计算三种探测规则及额外后选择下的 68 个联合概率。"
         }
       ]
     },
@@ -14087,7 +14144,8 @@
         "broadband-window-comparison",
         "birnbaum-timing-comparison",
         "zhang-axes-comparison",
-        "neutral-continuum-comparison"
+        "neutral-continuum-comparison",
+        "duan-detector-comparison"
       ],
       "relations": [
         {
@@ -16211,6 +16269,11 @@
           "catalog": "runs",
           "id": "control-neutral-continuum",
           "reason": "检验正文振幅衰减下的损失，逐点比较 2 至 5 个原子的静态和时变结果。"
+        },
+        {
+          "catalog": "runs",
+          "id": "control-duan-detector",
+          "reason": "固定五原子、十原子的探测效率，计算三种探测规则及额外后选择下的 68 个联合概率。"
         }
       ]
     },
@@ -16552,7 +16615,8 @@
         "cpf-linewidth-comparison",
         "broadband-window-comparison",
         "zhang-axes-comparison",
-        "neutral-continuum-comparison"
+        "neutral-continuum-comparison",
+        "duan-detector-comparison"
       ],
       "relations": [
         {
@@ -17034,6 +17098,11 @@
           "catalog": "runs",
           "id": "control-neutral-continuum",
           "reason": "检验正文振幅衰减下的损失，逐点比较 2 至 5 个原子的静态和时变结果。"
+        },
+        {
+          "catalog": "runs",
+          "id": "control-duan-detector",
+          "reason": "固定五原子、十原子的探测效率，计算三种探测规则及额外后选择下的 68 个联合概率。"
         }
       ]
     },
@@ -22798,7 +22867,8 @@
         "duan-comparison",
         "duan-paths-comparison",
         "duan-clicks-comparison",
-        "duan-split-comparison"
+        "duan-split-comparison",
+        "duan-detector-comparison"
       ],
       "related_source_ids": [
         "kimble-author-feed"
@@ -30813,7 +30883,8 @@
         "cat-network-comparison",
         "cat-registration-comparison",
         "cat-flags-loss-comparison",
-        "cat-concatenated-comparison"
+        "cat-concatenated-comparison",
+        "cat-syndromes-comparison"
       ],
       "version": "arXiv:quant-ph/9706061v3，1998-11-03",
       "reading_level": "selected-sections",

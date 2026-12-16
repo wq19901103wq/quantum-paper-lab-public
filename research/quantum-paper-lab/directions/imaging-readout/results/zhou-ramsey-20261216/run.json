@@ -1,0 +1,49 @@
+{
+  "experiment": {
+    "id": "imaging-readout-zhou-ramsey",
+    "direction": "imaging-readout",
+    "script": "scripts/zhou_ramsey.py",
+    "environment": "../control/.deps/bk98"
+  },
+  "date": "2026-12-16",
+  "status": "passed",
+  "status_scope": "execution",
+  "paper_reproduced": false,
+  "exit_code": 0,
+  "scope": "按三种读出方式的公开布居各拟合 61 点，比较相干时间和失谐频率。",
+  "result": "等权拟合的相干时间分别为 6.42956、7.00164、6.83399 ms。连同三个频率，6 项都与原文印刷精度相符。",
+  "limitations": "图 4 是公开作图数据离线重算，无法据此确认网络训练和原作者的加权方式。",
+  "python": "Python 3.11.15",
+  "dependencies": "Python standard library",
+  "command": [
+    "python3",
+    "-B",
+    "scripts/zhou_ramsey.py",
+    "--output",
+    "replay/zhou-ramsey/metrics.json"
+  ],
+  "test_command": [
+    "python3",
+    "-B",
+    "-m",
+    "unittest",
+    "discover",
+    "-s",
+    "tests",
+    "-p",
+    "test_zhou_ramsey.py"
+  ],
+  "sha256": {
+    "scripts/zhou_ramsey.py": "4a3c069f42496e94cf70d242d375286fb267e3a83ebe7632ba6f7f904181adcd",
+    "tests/test_zhou_ramsey.py": "08364fe236eb238b65ecb705daee076d8b804017e1aca1b4af8d1290695f438a",
+    "results/zhou-ramsey-20261216/comparison.csv": "b89483058da686778c645a7f58ec1157e0e44180f07e8e0f144a3a8662a2b802",
+    "results/zhou-ramsey-20261216/metrics.json": "17158015f25e386685171ced8a52302ddd1d824b86ec3b5c62b06994d4e436be",
+    "results/zhou-ramsey-20261216/protocol.md": "9a1ddba638b71132be6c8f6fc1aefb3247e9fbcd1749096ffca119f4323eda8e",
+    "references/zhou-readout/fig4a.csv": "3fd28abec3a86222f3408d991b66ad2e650a4fd2acecc39d1bb710279ff561d4",
+    "references/zhou-readout/fig4b.csv": "5040c6b06471d48de859d99721f444fde9cb6379c39db0ca66b3513fbc19e8f3",
+    "references/zhou-readout/fig4c.csv": "e1d042fd3249a3b9f7475164f68fd3267136527fcca25b751cf0cc6d527bdda6"
+  },
+  "source_pdf_sha256": "978922ec9f69839563e5488d243e989be30a676d67e39f95c3cb6bfe9ccf7dc5",
+  "paper_id": "https://journals.aps.org/prl/abstract/10.1103/y222-kfxl",
+  "reproduction_guide": "ZHOU_RAMSEY_COMPARISON.md"
+}

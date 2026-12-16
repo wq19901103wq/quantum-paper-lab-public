@@ -2112,3 +2112,31 @@ Gamma(shape alpha, rate beta) mixed Poisson.
 
 
 ### `main()`
+
+
+
+## [zhou_ramsey.py](scripts/zhou_ramsey.py)
+
+Independent standard-library variable-projection Ramsey fits (Fig. 4).
+
+### `read_points(path)`
+
+
+
+### `solve(matrix, rhs)`
+
+
+
+### `project(points, f, g, weighted=False)`
+
+
+
+### `fit(points, weighted=False)`
+
+
+
+### `run(input_dir=None)`
+
+
+
+### `main()`
