@@ -1,0 +1,29 @@
+{
+  "status": "passed",
+  "exit_code": 0,
+  "scope": "offline sensitivity review",
+  "python": "3.13.12",
+  "command": "python3 -B scripts/astra_colmenarez_review.py --output DIR",
+  "sha256": {
+    "results/colmenarez-plus-20261215/sampled.json": "c634643e3476bfc8b2b600dddcd11a05fbe4d0c2ab04343bb218c9d6f699b9ba",
+    "results/colmenarez-plus-20261215/reference.csv": "bff07c673ca9925f5fdc01c3244b40438428ab2b3589266e04eab5a640323f07",
+    "results/colmenarez-highcount-20261216/metrics.json": "7da9c24108c5b14136e56d2cc72799796c68656ecab21d2b6538f0276b33f875",
+    "results/colmenarez-me-d11-20261217/metrics.json": "b8774c8ebd8dc0a4318ff34bbc0f3189a24900fdbb24c6677b8b8140a08e7af9",
+    "scripts/colmenarez_plus.py": "834bd6815964af76012604102aea3e0b85dc1c42994d8260e72b3ebbf69beec0",
+    "scripts/astra_colmenarez_review.py": "7c5510a7e0176d3239d320010310cb6dd9de07953c12e1e62cf67397ba8b44a3",
+    "results/astra-colmenarez-review-20261217/protocol.md": "842c11f48e88161524ddeaba94bff77719debc4584b1caeb13f1668ae9425562",
+    "tests/test_astra_colmenarez_review.py": "c34e9f21124e45158ba70c369b8353468977f659b0b8b32bc944308f202ce238",
+    "comparison.csv": "bd9c6fe7230238e8850c002966f091dafb9a3b2d2fc2850198cb963b92be77d0",
+    "metrics.json": "8b8ed4909be4ef59c22e028845fa0536ad3b0c85431a4b4cfbdaffcd6ce59480"
+  },
+  "experiment": {
+    "id": "qec-astra-colmenarez-review",
+    "direction": "qec",
+    "script": "scripts/astra_colmenarez_review.py",
+    "environment": ".venv"
+  },
+  "date": "2026-12-17",
+  "paper_reproduced": false,
+  "result": "目标点入容限要求 RX 相位错误 ≤0.9472p，其余 28 个低噪声点共同要求 ≥0.9935p，无交集；14/10⁷ 的超几何条件尾概率约 0.00156。",
+  "limitations": "低阶敏感性分析，未核对 v2 作图电路，保留原超差判定。"
+}

@@ -2811,6 +2811,26 @@
       "run_format": "standalone"
     },
     {
+      "id": "qec-astra-colmenarez-review",
+      "direction": "qec",
+      "title": "Colmenarez S4 旋转 ME d=11 噪声相容性 Astra 审查",
+      "summary": "目标点入容限要求 RX 相位错误 ≤0.9472p，其余 28 个低噪声点共同要求 ≥0.9935p，无交集；14/10⁷ 的超几何条件尾概率约 0.00156。",
+      "limitations": "低阶敏感性分析，未核对 v2 作图电路，保留原超差判定。",
+      "metrics_path": "directions/qec/results/astra-colmenarez-review-20261217/metrics.json",
+      "run_path": "directions/qec/results/astra-colmenarez-review-20261217/run.json",
+      "paper_reproduced": false
+    },
+    {
+      "id": "qec-astra-zen-review",
+      "direction": "qec",
+      "title": "Zen 图 9b 八位查表与读出误码 Astra 复核",
+      "summary": "独立复算与存档最大相对差 4.22e-15；八位最优查表使 flag 达 19/20，但两法同时最优倍率降至 3.8793；连续误码率下 p≈0.06952 仍至少超差 1.67e-5。",
+      "limitations": "事后假设检验，未找到原文式 (1) 逐字文本，维持部分复现。",
+      "metrics_path": "directions/qec/results/astra-zen-review-20261217/metrics.json",
+      "run_path": "directions/qec/results/astra-zen-review-20261217/run.json",
+      "paper_reproduced": false
+    },
+    {
       "id": "qec-author-neural-d3-100k",
       "direction": "qec",
       "title": "作者神经解码器 d3/10万 MLP 三种子",
@@ -4504,6 +4524,16 @@
       "limitations": "没有碰撞调度、连续波形或 CNN。",
       "metrics_path": "directions/rearrangement/results/assignment-20261027/metrics.json",
       "run_path": "directions/rearrangement/results/assignment-20261027/run.json",
+      "paper_reproduced": false
+    },
+    {
+      "id": "rearrangement-astra-atomflow-review",
+      "direction": "rearrangement",
+      "title": "AtomFlow 时序缺口 Astra 独立审查",
+      "summary": "首包到末包排空占 213 万周期（95.5%），控制器初始化读取与除法至多 9.3 万周期可排除；满容量重复扫描或 PS 取包等待可达百万周期量级。",
+      "limitations": "缺 sortLatticeByRowParallel_HLS 源码与 HLS csynth 报告，未做插桩或时序仿真。",
+      "metrics_path": "directions/rearrangement/results/astra-atomflow-review-20261217/metrics.json",
+      "run_path": "directions/rearrangement/results/astra-atomflow-review-20261217/run.json",
       "paper_reproduced": false
     },
     {

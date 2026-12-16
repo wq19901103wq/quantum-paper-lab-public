@@ -42,6 +42,34 @@ method 为 cityblock、euclidean、sqeuclidean 或 mmh。前三者最小化对�
 不足原子返回 insufficient_atoms；空目标返回零费用。这里没有碰撞规避、
 多余原子清除、运动学或损耗模型，assigned 只表示找到一一分配。
 
+## [astra_atomflow_review.py](scripts/astra_atomflow_review.py)
+
+Offline AtomFlow timing sensitivity review. All costs are scenario cycles.
+
+### `timing()`
+
+
+
+### `costs(moves, cols)`
+
+
+
+### `review()`
+
+
+
+### `dump(path, data)`
+
+
+
+### `digest(path)`
+
+
+
+### `main(out)`
+
+
+
 ## [atomflow_100mhz_cycles.py](scripts/atomflow_100mhz_cycles.py)
 
 Theoretical 100 MHz cycle interval for the AtomFlow 16x16 rearrangement kernel.

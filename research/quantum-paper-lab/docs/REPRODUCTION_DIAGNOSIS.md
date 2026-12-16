@@ -1329,3 +1329,7 @@ Colmenarez 等的低计数点也做了同样检查：逻辑加态旋转 UE（d=3
 ## 源码趟数与论文时延的量级对照（2026-12-17）
 
 AtomFlow 原文表 I 的重排与出包耗时为 22.3 ms（100 MHz 下 2,230,000 周期）。逐行核对作者控制器源码和论文 §IV-B 的 II=1/II=2 流水后，16×16 的显式循环只有 1,867–52,407 周期（至多占 2.35%）；110/130 个流 beat 和论文明确排除的中间 DDR 写回都无法解释约 218 万周期缺口。先把源码趟数与论文周期分开算清，就能把排查范围收敛到未公开的 `sortLatticeByRowParallel_HLS` 外层非流水循环、重复满容量扫描或 PS/AXI-Stream 取包背压，而不是用其他板卡的时钟凑数。[对照](../directions/rearrangement/ATOMFLOW_COMPARISON.md)
+
+## 跨模型独立复核的收敛判据（2026-12-17）
+
+让独立模型审查残留偏差时，要求同时检验整组曲线的相容性，而不是只凑单点：AtomFlow 用“首包到末包 213 万周期”直接排除只影响初始化的读取/除法开销；Colmenarez 用目标点与其余 28 个低噪声点所需 RX 相位系数区间无交集（≤0.9472p 对 ≥0.9935p），排除统一噪声改法；Zen 图 9b 用 Walsh 反变换独立复算四位下界，并证明即使八位最优查表与连续读出误码仍留下 1.67×10⁻⁵ 的超差。审查脚本与[AtomFlow](../directions/rearrangement/ASTRA_ATOMFLOW_REVIEW.md)、[Zen](../directions/qec/ASTRA_ZEN_REVIEW.md)、[Colmenarez](../directions/qec/ASTRA_COLMENAREZ_REVIEW.md)报告均保留事后假设边界，不改原判定。

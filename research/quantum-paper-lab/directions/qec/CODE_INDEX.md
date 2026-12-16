@@ -456,6 +456,94 @@ Compare matching graphs on saved ED8a diagnostic shots; no new sampling.
 
 
 
+## [astra_colmenarez_review.py](scripts/astra_colmenarez_review.py)
+
+Offline S4 sensitivity review. Run from directions/qec with --output DIR.
+
+### `geometry(d)`
+
+
+
+### `phase_classes(weight)`
+
+Count reduced data Z weights over all CX locations and Pauli faults.
+
+### `exposure(d, rx=1.0, internal_idle=0)`
+
+
+
+### `conditional_tail(local_errors, local_n, fig_errors, fig_n)`
+
+
+
+### `compare()`
+
+
+
+### `interval(row)`
+
+
+
+### `intersection(rows)`
+
+
+
+### `review()`
+
+
+
+### `main(out)`
+
+
+
+## [astra_zen_review.py](scripts/astra_zen_review.py)
+
+Independent Fig. 9b review via integer Walsh inversion (Python >=3.10).
+
+### `rate(name, p)`
+
+
+
+### `masks(words)`
+
+
+
+### `lookup(words)`
+
+
+
+### `spectrum(row, words, flag)`
+
+
+
+### `distribution(powers, p)`
+
+
+
+### `decode(v, lut)`
+
+
+
+### `readout(groups, f, lut)`
+
+
+
+### `band(q, a)`
+
+
+
+### `continuous(groups, lut)`
+
+
+
+### `compute()`
+
+
+
+### `main()`
+
+
+
 ## [bbpssw.py](scripts/bbpssw.py)
 
 Bennett et al., quant-ph/9511027v2. Basis |source A,B; target A,B>.

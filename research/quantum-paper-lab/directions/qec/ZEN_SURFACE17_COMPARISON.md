@@ -87,7 +87,7 @@ p 为每个门后的错误概率。原图值按对数坐标估读，仿真列为
 
 **更宽松的 4 位查表下界仍高于七个超差点。** 固定电路、噪声和接受规则，对每个 p 在每个 4 位 Z 综合征下任选“逻辑未翻转”或“逻辑翻转”中概率质量较小者，得到任何固定 4 位查表（甚至允许随 p 变化）都无法低于的下界。flag 的 20 个点中有 19 个原图中心低于该下界，且七个超差点全部低于下界；稳定子测量有 6 个点低于下界。该下界只作诊断，不改原判定。原文、上次与本次的主判定均为未通过：flag 13/20、稳定子测量 20/20、低噪声倍率 4.3023 < 4.5。
 
-脚本在离线快照中没有 `.venv`，按协议用 `python3` 3.13.12 标准库运行，`OMP_NUM_THREADS=1`；新增 6 项单元测试全部通过。未修改禁止文件，未执行 `git commit`。[完整指标](results/zen-surface17-lookup-20261217/metrics.json) · [逐点 CSV](results/zen-surface17-lookup-20261217/comparison.csv) · [运行记录](results/zen-surface17-lookup-20261217/run.json) · [测试](tests/test_zen_surface17_lookup.py)
+脚本在离线快照中没有 `.venv`，按协议用 `python3` 3.13.12 标准库运行，`OMP_NUM_THREADS=1`；新增 6 项单元测试全部通过。未修改禁止文件，未执行 `git commit`。Codex Astra 的独立复核见 [ASTRA_ZEN_REVIEW.md](ASTRA_ZEN_REVIEW.md)：用 Walsh 反变换独立复算四位下界（最大相对差 4.22×10⁻¹⁵）；扩展到八位最优查表或连续 flag 读出误码后，p≈0.06952 仍至少超差 1.67×10⁻⁵，原判定不变。[完整指标](results/zen-surface17-lookup-20261217/metrics.json) · [逐点 CSV](results/zen-surface17-lookup-20261217/comparison.csv) · [运行记录](results/zen-surface17-lookup-20261217/run.json) · [测试](tests/test_zen_surface17_lookup.py)
 
 ## 电路来源与复跑
 

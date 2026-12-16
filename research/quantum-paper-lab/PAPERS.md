@@ -1,6 +1,6 @@
 # 逐篇实现清单
 
-共 64 篇，515 项运行记录（含本地模拟与分析）；完整复现 4 篇。
+共 64 篇，518 项运行记录（含本地模拟与分析）；完整复现 4 篇。
 
 查跨方向的论文、方法和原文，可打开 [AI × 量子计算逐篇书目](docs/AI_QUANTUM_PAPERS.md)。本表按实现登记统计。
 
@@ -10,10 +10,10 @@
 
 | 方向 | 篇数 | 当前状态 |
 | --- | ---: | --- |
-| [原子重排](directions/rearrangement/PAPERS.md) | 10 | 80 项运行记录；完整复现 0 篇 |
+| [原子重排](directions/rearrangement/PAPERS.md) | 10 | 81 项运行记录；完整复现 0 篇 |
 | [成像、光镊生成与读出](directions/imaging-readout/PAPERS.md) | 7 | 48 项运行记录；完整复现 0 篇 |
 | [实验控制与自动优化](directions/control/PAPERS.md) | 28 | 202 项运行记录；完整复现 1 篇 |
-| [纠错与神经解码](directions/qec/PAPERS.md) | 17 | 172 项运行记录；完整复现 3 篇 |
+| [纠错与神经解码](directions/qec/PAPERS.md) | 17 | 174 项运行记录；完整复现 3 篇 |
 | [编译与调度](directions/compilation/PAPERS.md) | 2 | 13 项运行记录；完整复现 0 篇 |
 
 状态分布：
@@ -295,6 +295,8 @@
 - [AlphaQubit 扩展数据图 2a 的三态先验](directions/qec/results/alpha-simplex-20261216/metrics.json)：同时满足全部读数要求泄漏先验为 0.09832% 至 0.10175%。图注 0.5% 只通过 833/1,035 项。 限制：图形约束无法确认作图参数，公开样本的等效先验 0.1348% 也不在区间内。
 - [AlphaQubit 第三方终轮标签](directions/qec/results/alpha-trajectory-20261215/metrics.json)：简化 d=3 电路的 36,864 条终轮标签与同一测量记录逐条吻合。 限制：该结论只适用于所测版本的终轮，未覆盖原论文训练。
 - [AlphaQubit公开Pauli+短预算训练](directions/qec/results/alphaqubit-diagnostic-20261102/metrics.json)：原d3、25轮数据前缀，完整尺寸循环Transformer训练1024步；测试507/2048错。 限制：无原SI1000预训练和完整Pauli+微调；全零预测仅本地参照，原MWPM-Corr基线尚缺。
+- [Colmenarez S4 旋转 ME d=11 噪声相容性 Astra 审查](directions/qec/results/astra-colmenarez-review-20261217/metrics.json)：目标点入容限要求 RX 相位错误 ≤0.9472p，其余 28 个低噪声点共同要求 ≥0.9935p，无交集；14/10⁷ 的超几何条件尾概率约 0.00156。 限制：低阶敏感性分析，未核对 v2 作图电路，保留原超差判定。
+- [Zen 图 9b 八位查表与读出误码 Astra 复核](directions/qec/results/astra-zen-review-20261217/metrics.json)：独立复算与存档最大相对差 4.22e-15；八位最优查表使 flag 达 19/20，但两法同时最优倍率降至 3.8793；连续误码率下 p≈0.06952 仍至少超差 1.67e-5。 限制：事后假设检验，未找到原文式 (1) 逐字文本，维持部分复现。
 - [作者神经解码器 d3/10万 MLP 三种子](directions/qec/results/author-neural-d3-100k-20261102/metrics.json)：d3、10万训练样本、MLP三种子各100轮；seeds 17/29/43最终LER为1.784/1.794/1.778%，同批MWPM 1.590%，三种子均较差。 限制：仅MLP一个网格点；其余四模型、更大码距/数据量、QAT与Sycamore未做；MWPM为本地同数据参照。
 - [作者神经解码器 d3/50万 MLP 三种子](directions/qec/results/author-neural-d3-500k-20261102/metrics.json)：三种子各100轮；seeds 17/29/43最终LER为1.522/1.504/1.522%，平均1.516%，同批MWPM 1.590%；三个配对比较的Holm调整p均>0.05，尚不能确认稳定优势。 限制：仅d3、MLP、ratio=.5一个原网格点；三种子共用50,000条final数据。相比10万点同时增加数据与计算量，不能单独归因于数据规模。完整网格、QAT/PTQ/剪枝与Sycamore仍缺。
 - [Yan 神经解码 d5/10万 MLP 三种子训练](directions/qec/results/author-neural-d5-100k-20261216/metrics.json)：补齐 d5 MLP（ratio=.5、10万样本）三种子 100 轮训练，最终集 LER 平均 9.790%（9.680%–9.952%），比同批 MWPM 1.468% 高 8.322 个百分点；原文图 3a d=5 在 10⁵ 样本处 MLP 约 7.1%，差值约 +2.7 个百分点。 限制：CPU 2 线程、Torch 2.5.1 与作者 GPU/Torch 2.9.1 环境不同；仅覆盖五模型×四码距×四数据规模网格中的一个点。
@@ -463,6 +465,7 @@
 - [Zen 等人表 I 的距离 3 逻辑态制备](directions/qec/results/zen-table1-20261211/metrics.json)：附录 M 的两种方法、十个目标态均重现表 I 的双比特门数和报警辅助比特数。按表 I 同页定义，16/20 项同时通过理想态和单故障检查。采用第 IV 节的 Shor 例外，20/20 项通过，4,557 个故障中有害的 864 个均触发报警。 限制：Shor 的四项依赖原文两处不同的逻辑轴定义。此项重放作者选定的电路；Steane 联合搜索的独立重训另见 qec-zen-steane-search。
 - [Zen 图 21 两个面板的拟合权重](directions/qec/results/zen-weights-20261216/metrics.json)：仅两条五比特电路各自存在可行正权。每种码的全连接与网格电路均无法共用一组权重匹配两个面板。 限制：可行权重不能确认原作的拟合步骤和电路。
 - [SciPy 最小费用匹配](directions/rearrangement/results/assignment-20261027/metrics.json)：7 个输入 × 2 种距离，保留原子不足输入；穷举小例核对最优费用。 限制：没有碰撞调度、连续波形或 CNN。
+- [AtomFlow 时序缺口 Astra 独立审查](directions/rearrangement/results/astra-atomflow-review-20261217/metrics.json)：首包到末包排空占 213 万周期（95.5%），控制器初始化读取与除法至多 9.3 万周期可排除；满容量重复扫描或 PS 取包等待可达百万周期量级。 限制：缺 sortLatticeByRowParallel_HLS 源码与 HLS csynth 报告，未做插桩或时序仿真。
 - [AtomFlow 100 MHz 重排核源码趟数周期对照](directions/rearrangement/results/atomflow-100mhz-cycles-20261217/metrics.json)：源码可见循环为 1,867–52,407 周期（0.019–0.524 ms），仅为论文 2.23M 周期的至多 2.35%；约 218 万周期缺口指向未公开的 sorter 外层循环或 PS 取包背压。 限制：缺 Vitis HLS csynth 报告与 sortLatticeByRowParallel_HLS 内部实现，不能反拟合 22.3 ms。
 - [AtomFlow作者控制器功能仿真](directions/rearrangement/results/atomflow-cpu-compatible-20261102/metrics.json)：11项原C++测试通过；五组图像填满目标，保留无暂存区89/96的部分完成案例。 限制：本地FIFO/burst功能适配，无周期时序/背压/资源估计；CPU总时间不与FPGA延迟排名。
 - [AtomFlow 图 7 的 24×24 重排](directions/rearrangement/results/atomflow-grid-20261216/metrics.json)：两个版本均用 38 条指令完成中心 320 格，120 个占据位和 200 个空位都正确。 限制：外围有 27 格不同，表 I 的十次时延与图 9 的资源曲线仍未复现。
