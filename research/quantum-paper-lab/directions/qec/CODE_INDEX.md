@@ -10264,6 +10264,63 @@ Use one pooled ideal per distance and the individual shot budget at every epoch.
 
 
 
+## [smith_smolin.py](scripts/smith_smolin.py)
+
+Smith--Smolin Fig. 2 thresholds; exact, standard-library calculation.
+
+### `paper_probability(y)`
+
+Convert the supplied Fig. 2 SVG y coordinate to depolarizing p.
+
+### `compositions(total, parts)`
+
+Yield nonnegative ordered compositions, with the last part implied.
+
+### `layout(inner, outer)`
+
+Multiplicities and exponents for all distinct joint distributions.
+
+Complementary nonzero inner weights differ by a known logical Pauli.
+Relabeling that frame preserves entropy, so weights w and n-w
+combine with total multiplicity C(n,w). Complementing
+every outer bit only permutes logical labels, hence the final factor 1/2.
+
+### `fast_flags(inner, outer, fidelity)`
+
+Entropy representatives in the frame of the lower inner weight.
+
+### `concatenated_rate(inner, outer, p)`
+
+
+
+### `root_p(rate)`
+
+Bisect a sign change without using any paper value as an initializer.
+
+### `comparison(method, paper, calculated, tolerance, source, **extra)`
+
+
+
+### `small_scale_cross_check()`
+
+
+
+### `calculate()`
+
+
+
+### `write_results(output, result)`
+
+
+
+### `plot(rows, output)`
+
+Overlay the 44 vertices and show the two readings of the same code.
+
+### `main()`
+
+
+
 ## [snowflake_stream.py](scripts/snowflake_stream.py)
 
 复用 localuf 的逐轮 Snowflake 与 FM(UF)，保存主指标、成本和短流输出。

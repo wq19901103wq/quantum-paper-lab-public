@@ -1339,3 +1339,5 @@ AtomFlow 原文表 I 的重排与出包耗时为 22.3 ms（100 MHz 下 2,230,000
 **两表相符时仍要核对原方程。** Fern 与 Whaley 表 III 的散列阈值换算成保真度后与表 V 一致，代回熵方程却高出 2.21×10⁻⁷ 比特。按原始源包逐格比对，再分别用熵方程、闭式解和多项式核对三处超差，结果仍为 27/30。初稿把独立位相列的 (1−2p)² 多开了一次平方根。用第 II 节的解析根代回命题 3 发现并改正，已补测试。程序一直使用命题 3 原式，数值未受影响。 [原文对照](../directions/qec/FERN_WHALEY_COMPARISON.md) · [逐项差值](../directions/qec/results/fern-whaley-20261217/comparison.csv)
 
 **先用解析不动点检查迭代深度。** Fern 等的七比特码在 30 级时临界角仍超差，120 与 240 级一致。初稿将原点当成恒等目标并多计一项。对照原文的 a=0 轴，改为检查临界值两侧分别到达 (0,0) 和 (0,1)，原点只作辅助测试。五个原文数值中两项达标。另两项可由截断解释，系数还依赖中间值精度。 [原文对照](../directions/qec/FERN_CSS_COMPARISON.md) · [逐项差值](../directions/qec/results/fern-css-20261217/comparison.csv)
+
+**同一物理量的两处读数分开判。** Smith 与 Smolin 图 2 的单层五比特码和外码长为 1 的五比特码应等价。PDF 中两处允许区间不相交，回查原始 EPS 也相差 4.43×10⁻⁶，保留水平线超差。对照小码的四项联合概率发现，初版多按奇偶取反，交换了部分逻辑标签。已去掉取反并补逐标签测试，49 项阈值均未变。只比熵会漏掉这类排列错误。 [原文对照](../directions/qec/SMITH_SMOLIN_COMPARISON.md) · [逐项差值](../directions/qec/results/smith-smolin-20261217/comparison.csv)
