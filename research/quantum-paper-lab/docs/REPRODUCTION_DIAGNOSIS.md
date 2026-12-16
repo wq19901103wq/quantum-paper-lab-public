@@ -1401,3 +1401,7 @@ Fern 与 Whaley 图 5 用全部综合征重算 2 至 150 位重复码，直接�
 ### 列出每级码序再判断是否重现表值
 
 Fern 与 Whaley 表 I 保留全部综合征并用整数权重归并循环等价分支。完美码的四类分支若先用有限精度小数连乘会被拆成多达十五类，改用整数枚举后恢复四类。5 in 5 若只取五位位翻转码就能对上首级，但追加相位码后不符。将 625 位结果拆成逻辑比特熵亏损和相位条件熵，分别增减已知信息并保留取整方向，可以在原表阈值之前确定符号，避免两个接近一的量直接相减。第三列的实际码序仍未确认。 [原文对照](../directions/qec/FERN_DOMINANT_COMPARISON.md) · [逐项差值](../directions/qec/results/fern-dominant-20261217/comparison.csv)
+
+### 从同一个未舍入根比较阈值和物理熵
+
+Fern 与 Whaley 表 VII 的上界用式 (4) 二分求根，再用三种信道各自的闭式根独立核对。将未舍入根代入表 VIII，六项都符合原精度。各表的精度不同，应分别用末位半单位判断。对 Lower 行代入印数和标准误只能检查两表是否相容，不能计入独立求得的阈值。 [原文对照](../directions/qec/FERN_UPPER_COMPARISON.md) · [逐项差值](../directions/qec/results/fern-upper-20261217/comparison.csv)

@@ -1,6 +1,6 @@
 # Fern 与 Whaley 表 VII、VIII 的阈值与物理信道熵
 
-对照 [arXiv:0708.1597v3 第 7 页表 VII、VIII](https://arxiv.org/pdf/0708.1597v3#page=7)的前三行，**阈值通过 7/9 格，物理熵通过 8/9 格**。三个级联阈值全部吻合，但独立翻转的熵超差。两表的 Lower 和 Upper 两行未纳入，整篇仍属部分复现。
+对照 [arXiv:0708.1597v3 第 7 页表 VII、VIII](https://arxiv.org/pdf/0708.1597v3#page=7)的前三行，**阈值通过 7/9 格，物理熵通过 8/9 格**。三个级联阈值全部吻合，但独立翻转的熵超差。后续[上界对照](FERN_UPPER_COMPARISON.md)补齐 Upper 两行的六格。Lower 的多层抽样仍待复现。
 
 [逐格差值](results/fern-bounds-20261217/comparison.csv) · [物理概率及印数回代](results/fern-bounds-20261217/metrics.json) · [运行记录](results/fern-bounds-20261217/run.json) · [事前约定](results/fern-bounds-20261217/protocol.md) · [脚本](scripts/fern_bounds.py) · [独立测试](tests/test_fern_bounds.py)
 

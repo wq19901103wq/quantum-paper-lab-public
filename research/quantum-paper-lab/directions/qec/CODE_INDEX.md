@@ -6215,6 +6215,22 @@ High-precision bisection on the infinite-iteration basin boundary.
 
 
 
+## [fern_upper.py](scripts/fern_upper.py)
+
+Fern & Whaley Eq. (4) and the Upper rows of Tables VII and VIII.
+
+### `residual(column, p)`
+
+
+
+### `calculate()`
+
+
+
+### `main()`
+
+
+
 ## [fern_whaley.py](scripts/fern_whaley.py)
 
 Exact syndrome-entropy thresholds for Fern & Whaley Table III.
