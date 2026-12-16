@@ -5830,6 +5830,45 @@
         "qec-rahn"
       ],
       "implementation_summary": "四种级联码的存储时间和阈值通过表 I 全部 10 项，正文的最低阶估计和低估比例通过 8 项。"
+    },
+    {
+      "id": "arxiv:quant-ph/9604006",
+      "title": "Quantum Error-Correcting Codes Need Not Completely Reveal the Error Syndrome",
+      "authors": [
+        "P. W. Shor",
+        "J. A. Smolin"
+      ],
+      "paper_url": "https://doi.org/10.48550/arXiv.quant-ph/9604006",
+      "reading_url": "https://arxiv.org/pdf/quant-ph/9604006v2",
+      "reading_version": "arXiv:quant-ph/9604006v2，1996-04-12",
+      "direction": "qec",
+      "platform": "独立 Werner 态与双边异或",
+      "role": "method",
+      "collection_status": "reference",
+      "reading_scope": "fulltext-excerpts",
+      "implementation_status": "reference_run",
+      "paper_reproduced": false,
+      "code": [],
+      "author_code_status": "not_confirmed",
+      "reusable_part": "按双边异或的测量分支平均条件熵，比较直接散列与长度 2 至 14 的分块方案。",
+      "missing_conditions": "5 个阈值超差，统一向上取整也不能还原全表。原始工作簿未确认，图 3 仍有 223 点超差。",
+      "comparison_notes": "第 4–5、7、11 和 13 页，表 I、表 II 和图 3。判据与预算见随运行保存的 protocol.md。",
+      "sources": [
+        {
+          "id": "arxiv:quant-ph/9604006",
+          "type": "preprint",
+          "url": "https://arxiv.org/pdf/quant-ph/9604006v2",
+          "version": "arXiv:quant-ph/9604006v2，1996-04-12",
+          "location": "第 4–5、7、11 和 13 页，表 I、表 II 和图 3"
+        }
+      ],
+      "document_ids": [
+        "shor-smolin-comparison"
+      ],
+      "experiments": [
+        "qec-shor-smolin"
+      ],
+      "implementation_summary": "表 II 通过 9/14 项。块长 5 的阈值最低，为 0.809643912。图 3 的七条曲线共通过 609/832 点。"
     }
   ]
 }

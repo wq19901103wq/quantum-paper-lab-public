@@ -1345,3 +1345,5 @@ AtomFlow 原文表 I 的重排与出包耗时为 22.3 ms（100 MHz 下 2,230,000
 **交换轴时隔两层再求阈值。** Shor′ 码的单层输出交换 X 和 Z，偶数层对应 R(P(x)) 和 P(R(z))。从根两侧各迭代 80 次，在六个临界点两侧分别趋向 0 和 1。对调复合次序会把 0.161842 与 0.214998 归到错误的轴上，却不改变两者的最小值。故需逐轴比较。 [原文对照](../directions/qec/RAHN_COMPARISON.md) · [逐项差值](../directions/qec/results/rahn-20261217/comparison.csv)
 
 **图中的两列要用对应的标记。** 码距 5 的网络在右下，匹配基线在左下。把首发计数换算成每轮错误率后，网络列 14 点均能对回原图。后发布的表多了两个高噪声点，旧读取器误把整张表判为网格错误。已单独排除新增两行，保留原图 14 点的缺失和重复检查，并在冻结预测后重算两版差值。 [原文对照](../directions/qec/GRAPHQEC_D5_COMPARISON.md) · [逐项差值](../directions/qec/results/graphqec-d5-nn-grid-20261217/comparison.csv)
+
+**图外节点可能影响对数图的可见部分。** Shor 与 Smolin 图 3 在同一横坐标画出多个高度，直接散列的首个可见点相差约 238 倍。保留图外起点做三次插值，取整后重现四条实线起段的 42 个可见顶点。未确认作者作图设置，保留同横坐标下的超差。表 II 的五个偏差都能用上侧网格解释，但四个反例排除了全表统一向上取整。 [原文对照](../directions/qec/SHOR_SMOLIN_COMPARISON.md) · [逐项差值](../directions/qec/results/shor-smolin-20261217/comparison.csv)
