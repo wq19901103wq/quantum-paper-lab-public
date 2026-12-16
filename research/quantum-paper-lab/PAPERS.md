@@ -1,6 +1,6 @@
 # 逐篇实现清单
 
-共 70 篇，539 项运行记录（含本地模拟与分析）；完整复现 5 篇。
+共 70 篇，540 项运行记录（含本地模拟与分析）；完整复现 5 篇。
 
 查跨方向的论文、方法和原文，可打开 [AI × 量子计算逐篇书目](docs/AI_QUANTUM_PAPERS.md)。本表按实现登记统计。
 
@@ -13,7 +13,7 @@
 | [原子重排](directions/rearrangement/PAPERS.md) | 10 | 81 项运行记录；完整复现 0 篇 |
 | [成像、光镊生成与读出](directions/imaging-readout/PAPERS.md) | 7 | 48 项运行记录；完整复现 0 篇 |
 | [实验控制与自动优化](directions/control/PAPERS.md) | 28 | 202 项运行记录；完整复现 1 篇 |
-| [纠错与神经解码](directions/qec/PAPERS.md) | 23 | 195 项运行记录；完整复现 4 篇 |
+| [纠错与神经解码](directions/qec/PAPERS.md) | 23 | 196 项运行记录；完整复现 4 篇 |
 | [编译与调度](directions/compilation/PAPERS.md) | 2 | 13 项运行记录；完整复现 0 篇 |
 
 状态分布：
@@ -374,6 +374,7 @@
 - [Fern 与 Whaley，独立位相噪声下的级联码](directions/qec/results/fern-independent-20261217/metrics.json)：表 VI 的八行阈值和散列基线均达标。扫描外码长 1 至 256，八组最优长度与原表一致。最高阈值为 11.274584341976%。 限制：表 VI 未列搜索上限。本地最优性限于外码长度 1 至 256。
 - [Fern 与 Whaley 的五位码逐级阈值](directions/qec/results/fern-levels-20261217/metrics.json)：表 II 第 0 至 7 级通过 22/24 格。沿用 10 个阈值，补算 14 个。第 2 至 7 级的 18 格均达标。 限制：表 II 第 8 级起的蒙特卡洛与无穷层结果未纳入。
 - [Fern 与 Whaley 表 IV 的最优退极化级联码](directions/qec/results/fern-optimal-20261217/metrics.json)：表 IV 的 8 个阈值及 8 个最佳长度都达标。5 in 51 最高，为 6.373382730049%。 限制：表 IV 未给搜索上限，结论限于外码长度 1 至 160。表注的直接散列和正文引用的 3 in 19 超差。
+- [Fern 与 Whaley 表 IV 的全部正整数外码长](directions/qec/results/fern-outer-20261217/metrics.json)：表 IV 八个阈值和八个最优长度均吻合。最优长度依次为 5、1、19、1、51、11、133、38，超过 160 的长度均不能改善结果。 限制：结论限于表 IV 的八种内码及两层级联。表注直接散列仍差 −1.996159×10⁻⁶ 个百分点。其他噪声与更多级联需另算。
 - [Jesse Fern 的双比特码与两层恢复](directions/qec/results/fern-recovery-20261217/metrics.json)：第 VIII 节正文 40 项对照的差值均为零。两层优化将后两个分量从 x 提高到 (3x−x³)/2。 限制：第 4 页 Δ 左式中的恢复标签与指定综合征不符，在所用特例下数值相同。
 - [Fern 等，七比特 CSS 码的四分量收敛](directions/qec/results/fern-row-20261217/metrics.json)：ε=0.3 时第 14 级达到目标，但初始行平方和为 1.13027，违反式 (21)。300 个网格点均收敛，74 个初始 X 行可实现。 限制：四分量例子仅复现数学收敛，有限网格没有证明全区间收敛。
 - [Fern 与 Whaley，图 2 和图 4 的整数阈值与绘图曲线](directions/qec/results/fern-smoothing-20261217/metrics.json)：图 2、图 4 直接比较阈值仍为 10/81 和 2/50。平滑后两版各 131 个纵坐标全部吻合，图 2 峰位由 51 移至 52。 限制：平滑仅解释绘图差异，作者命令和数据文件未取得。
