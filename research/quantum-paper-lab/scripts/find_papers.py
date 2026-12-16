@@ -20,7 +20,15 @@ def normalize(value):
 # 保留 PPO 等英文方法名，中文按相邻两个字匹配。
 FILLER = re.compile(r"想了解|想找|请问|为什么|有没有|是不是|怎么|哪个|哪些|怎样|如何|可以|是否|哪里|哪篇|在哪|什么|多少|一个|一种|一篇|文章|论文|代码|脚本|的是|的|吗")
 SKIP = set("a an and are as at by can do does for from how in is it of on or paper the to using what which with".split())
-PAPER_ID = re.compile(r"10\.\d{4,9}/[a-z0-9._()/:-]+|(?<![a-z0-9])\d{4}\.\d{4,5}(?:v\d+)?(?![a-z0-9])")
+# 旧式 arXiv 编号中的学科名属于编号。限定档案名，以免把 records/数字 当成论文号。
+LEGACY_ARCHIVE = (r"astro-ph|cond-mat|cs|gr-qc|hep-[a-z]+|math(?:-ph)?|nlin|nucl-[a-z]+|"
+                  r"physics|q-bio|quant-ph|alg-geom|ao-sci|atom-ph|chao-dyn|chem-ph|cmp-lg|"
+                  r"comp-gas|dg-ga|funct-an|mtrl-th|patt-sol|plasm-ph|q-alg|solv-int|supr-con")
+PAPER_ID = re.compile(
+    r"10\.\d{4,9}/[a-z0-9._()/:-]+|"
+    r"(?<![a-z0-9])(?P<arxiv>\d{4}\.\d{4,5}|"
+    f"(?:{LEGACY_ARCHIVE})" r"/\d{7})(?:v\d+)?(?![a-z0-9])"
+)
 
 # 每组只放一个概念，原文与问句使用同一份词表。
 TERM_VARIANTS = (
@@ -198,11 +206,11 @@ def bibliography_records(knowledge, papers):
 
 def publication_ids(text):
     """取文中的 DOI 和 arXiv 编号，同一预印本的不同版本共享书目 ID。"""
-    for match in PAPER_ID.findall(text):
-        key = match.rstrip(".,")
+    for match in PAPER_ID.finditer(text):
+        key = (match["arxiv"] or match[0]).rstrip(".,")
         if key.endswith(")") and key.count(")") > key.count("("):
             key = key[:-1]
-        yield re.sub(r"^(\d{4}\.\d{4,5})v\d+$", r"\1", key)
+        yield key
 
 
 def identifiers(record):

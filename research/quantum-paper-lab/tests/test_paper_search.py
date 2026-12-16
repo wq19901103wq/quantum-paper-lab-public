@@ -6,7 +6,7 @@ from unittest.mock import patch
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "scripts"))
-from find_papers import ROOT, PaperSearch, anchor
+from find_papers import ROOT, PaperSearch, anchor, publication_ids
 
 
 class PaperSearchTests(unittest.TestCase):
@@ -48,6 +48,17 @@ class PaperSearchTests(unittest.TestCase):
                       "请找 arXiv:9999.99999 的解码方法",
                       "对于 DOI 10.99999/unknown，如何用 PPO 搬原子？"):
             self.assertEqual(self.search.find(query), [], query)
+
+    def test_legacy_arxiv_id_and_figure_link(self):
+        for query in ("quant-ph/0403025", "arXiv:quant-ph/0403025v2",
+                      "https://arxiv.org/pdf/quant-ph/0403025v2#page=9",
+                      "10.1103/PhysRevA.71.022316", "魔态蒸馏能容忍多大的输入错误？"):
+            with self.subTest(query=query):
+                row, = self.search.find(query, 1)
+                self.assertEqual(row["id"], "arxiv:quant-ph/0403025")
+                self.assertIn("qec-bravyi-kitaev", [run["id"] for run in row["related_runs"]])
+        self.assertEqual(self.search.find("魔态蒸馏 quant-ph/0403999v2"), [])
+        self.assertEqual(list(publication_ids("records/0403025 10.1234/datav2")), ["10.1234/datav2"])
 
     def test_paraphrases_find_same_paper(self):
         cases = json.loads(Path(__file__).with_name("paper_search_paraphrases.json").read_text())

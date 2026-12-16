@@ -4,7 +4,7 @@
 
 **论文**：Samuel L. Braunstein、H. J. Kimble，*Teleportation of Continuous Quantum Variables*，Physical Review Letters **80**(4), 869–872（1998-01-26；收稿 1997-09-08），[DOI](https://doi.org/10.1103/PhysRevLett.80.869)。稳定来源 ID：`kimble-publication-tc4c5-dgn21`。
 
-**本次阅读**：2026-11-11，通读[作者网站保存的正式版 PDF](https://www-users.york.ac.uk/~sb54/papers/bk98.pdf)全部四页、Eqs. 1–13、Figs. 1–2 及图注，并查看四页图像。[作者说明页](https://www-users.york.ac.uk/~sb54/abstracts/bk98.html)与 [Caltech 记录](https://authors.library.caltech.edu/records/tc4c5-dgn21)用于核对身份；本文不是同名会议条目或后来的传态判据文章。未确认作者代码或数值数组，没有运行仿真。
+**2026-11-11 阅读记录**　通读[作者网站保存的正式版 PDF](https://www-users.york.ac.uk/~sb54/papers/bk98.pdf)全部四页、Eqs. 1–13、Figs. 1–2 及图注，并查看四页图像。[作者说明页](https://www-users.york.ac.uk/~sb54/abstracts/bk98.html)与 [Caltech 记录](https://authors.library.caltech.edu/records/tc4c5-dgn21)用于核对身份；本文不是同名会议条目或后来的传态判据文章。当时未确认作者代码或数值数组，尚未运行仿真。2026-12-13 已完成[独立仿真与原图比较](../../directions/control/BRAUNSTEIN_KIMBLE_COMPARISON.md)。
 
 ## 1. 问题与背景
 
@@ -38,7 +38,7 @@ Eq. 9 将同一通道写为随机位移的平均 `ρ_out=∫d²ξ G_s̄(ξ)D(iξ
 
 原文经典对照令 `r=0`，其余探测效率保持相同。理想探测时，这个测量后重新制备的方案增加两份真空噪声：一份来自同时估计输入两个正交分量，另一份来自 Bob 按估计制备相干态；以复方差计为 `1/2+1/2=1`。[p. 870] 这是本文指定的对照，不应扩写成所有输入先验、所有经典策略的最优性证明；作者在结尾保留协议最优性的开放问题。
 
-没有训练数据划分、训练预算或随机种子；本篇以解析通道和指定参数图像为比较。若将来数值重算，需要记录积分网格、截断和收敛精度，不能以训练轮数代替这些条件。
+没有训练数据划分、训练预算或随机种子；本篇以解析通道和指定参数图像为比较。积分网格、光子数截断和收敛精度见[仿真约定](../../directions/control/results/braunstein-kimble-1998-20261213/protocol.md)。
 
 ## 4. 结果与适用条件
 
@@ -61,11 +61,11 @@ Eq. 9 将同一通道写为随机位移的平均 `ρ_out=∫d²ξ G_s̄(ξ)D(iξ
 
 “两份真空噪声”使用本文归一化；“保留负 Wigner 值”针对 Fig. 2 条件；“高保真”还依赖输入态。三句话均不能脱离各自参数推广。
 
-## 6. 仿真复现路径与资源
+## 6. 2026-12-13 独立仿真
 
-全文和解析目标已具备；作者网站、Caltech 条目及代码/数据检索中尚未确认对应程序或绘图数组。可对齐的仿真目标是 **Fig. 2 的输入输出 Wigner 函数，以及 Eq. 12 的两项 F_e**：固定猫态归一化、相空间约定、r 与 η²，用 Eq. 8 卷积或 Eq. 9 随机位移通道重算，并以 Eq. 11/12 交叉比较积分结果。
+按式 (8) 从奇猫态的 Wigner 函数求卷积。用式 (11) 的位移积分和式 (12) 的闭式复查。量子和经典两组保真度均与正文末位一致。[原图与仿真轮廓](../../directions/control/results/braunstein-kimble-1998-20261213/outlines.png)显示输入陡坡有两处偏差，量子输出的负谷与正峰都比原图浅。显示纵幅能解释这个差异，但放大后的分布不再归一，图 2 仍未通过原定标准。
 
-原方法是有限压缩资源的传态通道；原基线是相同探测效率下 r=0 的测量制备通道。若加入相干态输入、更多损耗或噪声扫描，应另标为补充分析。本轮只整理路径，没有建立求解器，也没有声称图像或数字已在本地重现。
+[完整对照与重跑命令](../../directions/control/BRAUNSTEIN_KIMBLE_COMPARISON.md) · [逐项数值](../../directions/control/results/braunstein-kimble-1998-20261213/metrics.json)
 
 ## 7. 与其他研究的联系
 

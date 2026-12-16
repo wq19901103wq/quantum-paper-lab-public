@@ -27,16 +27,24 @@ done
 python3.11 scripts/bravyi_haah_classification.py | cmp - results/bravyi-haah-20261214/classification.json
 ```
 
-## 纠错与神经解码的运行记录
+## 怎样从多轮有噪测量判断逻辑信息是否翻转？
 
 ![AlphaQubit 在一轮内整合各稳定子的读数，用循环隐状态连接各轮，在终止测量后预测逻辑翻转。](figures/alphaqubit-rounds.svg)
+
+稳定子测量提供错误的线索。同一轮里，Transformer 让不同位置交换信息。到了下一轮，它将新读数和上一轮留下的状态合并。这里的独立实现使用作者公开 Pauli+ 数据做短训练，论文的预训练和原条件基线仍见对照报告。
+
+[算法源码](scripts/alphaqubit_model.py) · [和原论文的对照](ALPHAQUBIT_COMPARISON.md) · [测试集逻辑错误率](results/alphaqubit-diagnostic-20261102/metrics.json)
+
+## 本方向的实现与运行
 
 [代码目录](CODE_INDEX.md)；总仓库 checkout 内可查看[体系文档](../../docs/README.md)。
 
 `scripts/decoder_metrics.py` 共用按 shot 计数的逻辑块错误与 Wilson 区间；码构造、噪声和各解码算法分别保留。Snowflake 的连续流另按每 d 轮逻辑翻转频率统计，不套用独立 shot 的区间。
 
-复用已有库和作者工程，分别保留基线、作者部分复现与本地参考实现。55 项运行记录，[15 篇逐篇状态](PAPERS.md) · [早期运行记录（节选）](RESULTS.md) · [第三方来源与许可](THIRD_PARTY.md)。
+复用已有库和作者工程，分别保留基线、作者部分复现与本地参考实现。[逐篇实现登记](PAPERS.md) · [早期运行记录（节选）](RESULTS.md) · [第三方来源与许可](THIRD_PARTY.md)。
 
+- **魔态蒸馏**。独立模拟 Bravyi 与 Kitaev 的五进一和十五进一，输入错误率阈值分别为 17.2673% 和 14.1480%。输入 15% 时两种方案的变化方向相反。见[原文与仿真对照](BRAVYI_KITAEV_COMPARISON.md)和[分界点及成功概率](results/bravyi-kitaev-20261213/curves.png)。
+- **表面码逻辑零态制备**。按 Colmenarez 等图 5 重采 450 条作者电路。无辅助位编码在原图可成对比较的 111 组中都优于测量编码。旋转布局带辅助位的曲线偏低，另查了桥接位噪声次数。见[表 1 和图 5 对照](COLMENAREZ_COMPARISON.md)及[逐点结果](results/colmenarez-fig5-20261213/comparison.csv)。
 - **中性原子作者归档解码**：复用 Zenodo 的全部 100 个模型，重算四轮、d=3/5 的六种方法，12 项 LEPR 和 6 项抑制比与归档一致，并重画 Fig. 2d/2e；2e 保留作者原图及只修正阴影引用的图。MLE 使用缓存，未重新训练或运行求解器；正式版与归档配置不同。见[结果与限制](NEUTRAL_ATOM_DECODING_COMPARISON.md)和[运行约定](NEUTRAL_ATOM_DECODING_PROTOCOL.md)。
 - **ED8a 轮数仿真**：按论文 Pauli 噪声模型描述，复用 Stim/PyMatching 完成 d=3/5/7/9、1–20 轮、2,560 万 shots。d3/d5 的绝对水平和四→二十轮变化与原图不符，另两组较接近；未分解匹配图的端点诊断能让三组 20 轮比值进入读图范围，但作者配置未确认，“最多约 17%”仍未完整重现。它不包含神经/MLE 比较；见[主报告](NEUTRAL_ATOM_DECODING_COMPARISON.md)与[原始指标](results/neutral-atom-rounds-20261101/metrics.json)。
 - **解码收益与成本扩展**：固定 K=1/2/5/10 前缀，比较原 LEPR、两遍 CPU 调用与存储。五模型减少存储和本次单条调用耗时，但 d=5 错误率退步；完整 MLE/Hybrid 在线成本仍未知。见[结果与限制](NEUTRAL_ATOM_DECODING_COST_COMPARISON.md)和[运行约定](NEUTRAL_ATOM_DECODING_COST_PROTOCOL.md)。
@@ -49,10 +57,9 @@ python3.11 scripts/bravyi_haah_classification.py | cmp - results/bravyi-haah-202
 - **Stim + PyMatching**：d=3/5、4 种噪声，共 16,384 shots，记录逻辑错误和 95% 区间。 通用表面码基线，不是 AlphaQubit、元 RL 或神经解码器复现。
 - **作者 BB72 神经解码 + BP/OSD**：已在 CPU 运行作者权重，三种噪声各 1,024 shots；本地三点网络均优于 BP+OSD，但原文统计预算、多码族和重训练尚未完成。逐逻辑位每轮和块错误率分开，见 [GraphQEC 对照](GRAPHQEC_COMPARISON.md)。
 - **AlphaQubit 公开数据诊断**：按正文重建循环 Transformer，在公开 Pauli+ 数据上训练 1,024 更新；测试每 shot LER 1.348%/轮，全零预测参照 2.409%/轮。未取得作者预训练权重、DEM 与同条件 MWPM 基线，不能与原文 Fig. 4 对齐。见[AlphaQubit 对照](ALPHAQUBIT_COMPARISON.md)。
-- **神经解码器软件基准**：历史 MLP/3D-CNN/TCN/Transformer 使用简化架构和单项噪声，不能据 MLP 0.61% 与 MWPM 0.76% 的点估计宣称原论文已验证。作者五模型沿原四项噪声与训练循环；d3/10万 MLP 三种子已完成，最终 LER 1.778%–1.794%，同批 MWPM 1.59%，其余网格未跑。版本与差异见 [神经解码对照](NEURAL_DECODERS_COMPARISON.md)。
+- **神经解码器软件基准**已用作者实现运行两个小型 MLP 训练配置，并对照表 19 的匹配解码错误率和表 9 的三类网络参数量。逐项结果、CNN 参数差异与尚缺的 TCN 训练见[神经解码对照](NEURAL_DECODERS_COMPARISON.md)。
 - **持续/元 RL 解码**：完成原规模和十种子预算的平稳 MWPM 对照；精确电路与 CMDA 仍缺。见 [平稳基线与原文条件](ADAPTIVE_RL_COMPARISON.md)。
-- **强化学习控制量子纠错**。在 [Stim 图 5c 对照](SIVAK_EMBEDDED_COMPARISON.md)中，码距从 13 增至 15 时，按式（8）从原图重算的整码学习速度下降约 5.54%，本地下降 2.64%。直接更新条件一致的 467 对门上，超额错误率衰减速度下降 0.35%。整码结果对训练种子敏感，仍为部分复现。
-- [早期 Qiskit 漂移对照](QEC_RL_STEERING_COMPARISON.md)使用外部项目 qec-rl-lab（版本 `1be3efa`，本仓库未附）。固定一个熵系数时，两个种子在漂移周期 1000 均有正收益，在 150 和 75 均为负。仅凭这组结果无法确定图 5a 的临界频率。另见[三个熵系数的 Stim 对照](SIVAK_STIM_COMPARISON.md)和[旧版实现审查](RL_QEC_LAB_REVIEW.md)。
+- **RL 控制量子纠错**。[Qiskit 旧对照](QEC_RL_STEERING_COMPARISON.md)只测一个熵系数，慢漂移下改进约 +0.13，快漂移下约 −0.89。[Stim 重建](SIVAK_STIM_COMPARISON.md)按图 S8 分开比较带探索和均值策略，核对图 5a 的仿真临界频率。图 5b、5c 的[原图复算](SIVAK_SCALING_COMPARISON.md)和[独立训练](SIVAK_STATIC_COMPARISON.md)分别报告阈值和学习速度。
 
 ## 环境与运行
 

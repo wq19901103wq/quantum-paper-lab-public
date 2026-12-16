@@ -134,7 +134,7 @@ Mujal 等的六自旋在线测量模拟提醒硬件外推要谨慎：测量强�
 | [低光读出](comparisons/low-light-readout/kb-1.md) | 新旧库对照 | 四份都答对核心数；排名式比较被一致拒绝 |
 | [答卷用到没有](comparisons/answer-coverage/README.md) | 材料修订后重答 | 修订后的带库答卷 2/2 用上预选论文并直达原图 |
 | [储备池读出](comparisons/reservoir-readouts/README.md) | 读准原图 | 四份都漏图上的反例点；补看整页后 2/2 找到，矢量读数进一步定位参数 |
-| [FPGA 重排计时](comparisons/fpga-rearrangement-timing/protocol.json) | 已封存 | 题面、流程与候选已固定，尚未开展答卷对照 |
+| [FPGA 重排计时](comparisons/fpga-rearrangement-timing/README.md) | 起点与终点 | 四份均找齐两篇并区分从占据图算计划和从图像处理启动到收齐搬运包，两组遗漏的数字不同 |
 
 方法本身的演进也值得记住：从“找齐论文”到“链接直达原图”，再到“读准图上的点”——先让模型自己选页补看整页图像，再用矢量原图加附录对照反推散点的实验条件。这些做法已写进 [Agent 指南的读图段落](AGENT_GUIDE.md)和[实践笔记](RESEARCH_PRACTICE.md)。
 

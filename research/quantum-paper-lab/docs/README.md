@@ -9,6 +9,7 @@
 | 阅读目的 | 从这里进入 |
 | --- | --- |
 | 看懂一次实验中各算法的分工 | [五个方向的关系图与算法例子](RESEARCH_MAP.md) |
+| 看全部深读怎样按问题连成脉络 | [九条深读脉络与三层架构图](DEEP_READING_THREADS.md) |
 | 学习光镊装载、里德堡门和测量 | [中性原子学习路线](NEUTRAL_ATOM_LEARNING.md) → [门保真度与泄漏](QUANTUM_GATE_METRICS.md) → [噪声与纠错](NEUTRAL_ATOM_NOISE_QEC.md) |
 | 判断论文做了什么、本地跑到了哪一步 | [逐篇实现登记](../PAPERS.md)列出各篇的实现范围。对照报告解释模型、基线和预算，运行文件给出指标。 |
 | 自动实验、纠错和解码还缺哪些答案？ | [对照双器件实验、三种纠错噪声和训练解码权重的收益](CORE_TOPIC_COVERAGE.md) |
@@ -50,6 +51,8 @@
 | [AI 自动实验总览](AUTONOMOUS_EXPERIMENTS.md) | 分开流程编排、多阶段调参与主动采集，连接已有控制、优化和成像研究 |
 | [自动实验仿真课题筛选](AUTONOMOUS_EXPERIMENTS_FEASIBILITY.md) | k-agents 评估暂缓、自旋拟合与归档计时已重算、DRL 原图回放暂缓；列清主指标、预算、资源与完成范围 |
 | [换一台器件，自动调参还有效吗？](CROSS_DEVICE_DOT_TUNING.md) | 两台同设计器件怎样重新搜索双量子点，对照图 5、三人判图与作者代码 |
+| [Moon 模拟器件流程运行对照](../directions/control/MOON_SIMULATION_COMPARISON.md) | 作者 AutoDot v1.0.1 Playground 5 次 × 500 迭代原样运行；分段结构与补表 1 一致，图 5 硬件耗时未复现 |
+| [Auctopus 引擎离线流程与论文机制对照](../directions/control/AUCTOPUS_COMPARISON.md) | 作者 v1.0.0 离线 dry-run 两场景原样运行：批次拒绝/重设计、设计先于采集、漂移后修订均有决策日志证据；NV 实验与 L²+1 定律未发布不复现 |
 | [自旋量子比特全自动调参](AUTONOMOUS_SPIN_TUNING.md) | 从零栅压到 Rabi 的候选搜索与回溯；成功和失败耗时、代理指标及作者代码范围 |
 | [自旋 Rabi 拟合与论文对照](../directions/control/SPIN_TUNING_COMPARISON.md) | 作者数据的共振定位、指定振荡拟合及归档计时；保留失败、正式表映射与计时差异，未代替全论文仿真 |
 | [k-agents 实验编排](K_AGENTS_LAB_AUTOMATION.md) | 专家知识、实验调用翻译、结果判断与状态机；AST 基准、设备演示和模型费用分别解释 |
@@ -61,9 +64,8 @@
 | 文档 | 内容摘要 |
 | --- | --- |
 | [跨专题研究方法选择](METHOD_SELECTION.md) | 按输出、可用信息、状态变化与成本比较匹配、黑箱搜索、监督学习、强化学习和解码；附案例与代码入口 |
-| [量子纠错图 5c 的规模对照](../directions/qec/SIVAK_EMBEDDED_COMPARISON.md) | 第 220–330 轮的整码学习速度与局部条件相同的 467 对门 |
-| [量子干涉分类器](comparisons/quantum-interference-classifier/README.md) | 理论概率、Iris 错误率和二阶映射的反例 |
-| [复现差距怎样定位](REPRODUCTION_DIAGNOSIS.md) | 从原文版本追到源码、运行设置与聚合；本项目的不足、已做的对照和跨方向可复用的方法 |
+| [论文复现经验与已知错误](REPRODUCTION_DIAGNOSIS.md) | [怎样上网找复现材料](REPRODUCTION_DIAGNOSIS.md#怎样上网找复现材料)，哪些结论复现了，哪些做法可沿用，已确认的错误怎样修正，以及修正后还差多少 |
+| [量子干涉分类器的两张结果表](comparisons/quantum-interference-classifier/README.md) | Schuld 等人的两条原始量子线路、Iris 与同心圆的分类错误率，以及二阶特征映射的适用范围 |
 | [门指标与比较方法](QUANTUM_GATE_METRICS.md) | 四基态得分、完整门保真度、泄漏与实验测量协议；原文主指标和补充指标分别报告 |
 | [中性原子解码运行约定](../directions/qec/NEUTRAL_ATOM_DECODING_PROTOCOL.md) | 作者版本、测试数据、传统基线、LEPR 聚合、预算与模型选取规则；实际结果见对应报告 |
 | [解码收益与成本运行约定](../directions/qec/NEUTRAL_ATOM_DECODING_COST_PROTOCOL.md) | 固定模型前缀、原 LEPR、CPU 计时区域与存储；区分批量摊销、单条调用和未测的 MLE 成本 |
@@ -112,6 +114,8 @@
 
 ## 5. 代码、运行与维护
 
+本地看板的「研究知识库」支持全文搜索，也能查看源码和运行文件。[看板使用与维护](../../../dashboard/README.md#研究知识库)
+
 | 文档 | 内容摘要 |
 | --- | --- |
 | [研究仓库说明](../README.md) | 当前覆盖范围、取得仓库、运行入口和子仓库关系 |
@@ -123,9 +127,9 @@
 
 论文、源码和运行状态以 `catalog/*.json` 为准；`PAPERS.md` 和 `CODE_INDEX.md` 由现有数据与源码生成。新结果更新对应报告与目录即可，无需在每个导航页重复维护数值。
 
-## 6. 文献来源与公开资料
+## 6. 文献来源与项目服务
 
-下表可查 Kimble 的来源书目、可取得的材料，以及整个知识库采用的论文筛选标准。
+本专题资料保存在研究仓库；其余来源与服务文档位于外层论文项目，适合查资料从哪里来、怎样筛选，以及看板和订阅怎样运行。
 
 | 文档 | 内容摘要 |
 | --- | --- |
@@ -137,6 +141,6 @@
 | [质量筛选说明](../../../references/quality-screening.md) | 收录标准、候选状态与筛选限制 |
 | [论文资源与演示](../../../references/paper-resources.md) | 论文对应的资源、代码和演示入口 |
 | [获取渠道研究](../../../references/acquisition-research.md) | 数据来源、获取方法及限制 |
-| [公开仓库首页](../../../README.md) | 按研究问题浏览论文、源码与运行记录 |
+| [论文订阅与看板说明](../../../README.md) | 数据获取、定时任务、看板和推送配置 |
 
-公开副本收录的文件与获取上游材料的方式见[同步范围](../../../SYNC_SCOPE.md)。
+这些外层链接在完整项目工作区中可用；单独克隆研究子仓库时，学习笔记中的公开原文链接仍可直接使用。

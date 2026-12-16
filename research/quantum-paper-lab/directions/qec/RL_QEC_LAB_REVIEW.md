@@ -1,52 +1,100 @@
-# RL 控制量子纠错（arXiv:2511.08493）独立实现 qec-rl-lab 的审查
+# qec-rl-lab 能复现《强化学习控制量子纠错》的哪一部分？
 
-[方向入口](README.md) · [逐篇状态](PAPERS.md) · [代码目录](CODE_INDEX.md)
+[方向入口](README.md) · [逐篇状态](PAPERS.md) · [图 5a 的 Stim 对照](SIVAK_STIM_COMPARISON.md) · [图 5b、5c](SIVAK_STATIC_COMPARISON.md)
 
-审查对象：`tmp/qec-rl-lab/`（仓库 README 自述为独立实现，非 Google 官方代码），对应论文 *Reinforcement learning control of quantum error correction*（Nature 655, 879–884 (2026)，arXiv:2511.08493）。论文方法部分已对照 `tmp/deep-reading/rl-qec-published.txt`（正式版全文归档）逐节核对。本次审查重新搭建了运行环境并执行了测试与端到端冒烟。
+**历史记录。** 审查后已按要求移除本地旧项目。下文的仓库链接用于标识当时的版本。新项目的 [Stim 图 5b、5c 仿真](SIVAK_STATIC_COMPARISON.md)独立运行，不读取旧仓库。
 
-## 论文 ↔ 代码映射
+**旧项目能复算图 S8 的一条训练轨迹。** 学到的平均动作能跟上漂移，但实际尝试不同动作时损失了大部分收益。公开包缺少完整频率扫描所需的历史文件。它的三周期小电路也不能直接给出正文图 5b、5c 的十周期结果。
+
+2026-12-13 核对了 [wq19901103wq/qec-rl-lab](https://github.com/wq19901103wq/qec-rl-lab/tree/1be3efa45ff45c39b1170677df039db5ab65b54a) 的 main，提交 `1be3efa` 的压缩包与本地 `third_party/qec-rl-lab` 对应的 1,721 个普通文件内容一致。该项目为独立实现。对照 [Nature 正文图 5](https://www.nature.com/articles/s41586-026-10759-2/figures/5)、[补充材料 VI、VII、VIII](https://arxiv.org/abs/2511.08493v4) 和[本次比较约定](results/rl-qec-github-20261213/protocol.md)。本次只读访问远端，未改第三方源码。
+
+## 先看公开版能运行什么
+
+- **完整频率扫描缺少输入。** [样例说明](https://github.com/wq19901103wq/qec-rl-lab/blob/1be3efa/examples/README.md)明确只附一组完整轨迹，周期 1000、熵系数 0.01、种子 17。另有三个首步样例，没有续训检查点。先前本地审查误把协议要复用的九组都写成已打包，现已更正。项目文档对此说明正确。
+- **有轨迹也不等于入口能直接用。** 逐一调用 [frequency.py 的历史分支](https://github.com/wq19901103wq/qec-rl-lab/blob/1be3efa/paper_aligned/frequency.py#L165-L194)，八组按设计拒绝隐式重训。仅有的一组也会因找不到 `reports/paper-cumulative-20261022/summary.json` 而失败。代码接着还要读 `source-manifest.json` 并用运行目录的路径字符串作键，换机器时也要检查路径。[九次调用结果](results/rl-qec-github-20261213/archive.json)可重查。
+- **建议先检查输入，再分配训练。** [main](https://github.com/wq19901103wq/qec-rl-lab/blob/1be3efa/paper_aligned/frequency.py#L225-L245) 先提交 36 项任务才获取结果。历史分支报错时，池里可能已有 27 个新训练任务排队或运行，退出时还会等未取消的任务。本次没有启动整个网格。要看单条轨迹，直接调用 [cumulative.summarize_run](https://github.com/wq19901103wq/qec-rl-lab/blob/1be3efa/paper_aligned/cumulative.py) 即可，无需补造历史汇总。
+- 本次访问 README 所列展示站首页和 `/api/runs` 均返回 HTTP 502。线上是否还有其余记录未能确认。公开包的范围不能代表全部历史工作。
+
+## 图 5a 的收益损失在哪里
+
+按图 S8a 中档做对照。每轮 50 个候选，每个候选四种输入态各采 3,000 次、每次三周期，共 36,000 周期。1,000 轮累计 18 亿纠错周期，符合补充 VI A 披露的预算。计入全部候选，排除终点评估。实际随机策略取记录中的探测事件，固定、理想和每轮更新前的均值策略取同一模型的精确期望。
+
+[论文取图](results/rl-qec-stim-20261213/s8_reference.csv) · [本次逐段对照](results/rl-qec-github-20261213/s8.csv) · [完整结果](results/rl-qec-github-20261213/archive.json)
+
+| 探测事件，百万次/轮 | 图 S8a 约 | 旧项目 | 旧项目减原图 |
+|---|---:|---:|---:|
+| 固定校准 | 1.72274 | 0.62972 | −1.09302 |
+| 理想跟踪 | 1.50402 | 0.20159 | −1.30242 |
+| 只用学到的均值 | 1.50799 | 0.20621 | −1.30179 |
+| 实际随机执行 | 1.54844 | 0.57334 | −0.97510 |
+
+按论文用全程累计事件数算 **r = (N固定 − N随机)/(N固定 − N理想)**。分子是实际减少的事件，分母是该电路最多能减少的事件。把随机替换成均值得到均值收益，两者之差是探索代价。均用各自模型的分母。
+
+| 指标 | 论文图读数推算 | 旧项目 | 差值 |
+|---|---:|---:|---:|
+| 在线收益 r | 0.7969 | 0.1317 | −0.6652 |
+| 均值收益 | 0.9818 | 0.9892 | +0.0074 |
+| 探索代价 | 0.1849 | 0.8575 | +0.6726 |
+| 相对固定校准直接减少的事件比例 | 10.12% | 8.95% | −1.17 个百分点 |
+| 末 100 轮平均熵 | 0.2419 | 1.0416 | +0.7997 |
+
+固定到理想的改善空间分别约为每轮 21.87 万和 42.81 万次。直接减少的比例看似接近，归一化后却差很多。给定保存的 50,000 个动作，用相同故障模型重算随机策略的期望收益 0.131749，实测 0.131682，差 0.000067。这次差距主要发生在探索阶段，单次观测的抽样误差解释不了。
+
+### 把尝试幅度缩小会怎样？
+
+按[图 S8b 末 100 轮](results/rl-qec-stim-20261213/s8b_entropy.csv)和旧项目同期的单参数高斯熵，标准差的几何平均约为 0.308 和 0.686。事后固定每轮学到的均值 μ，以 μ + k(a − μ) 替换原动作 a。由两边熵差取 k = exp(h图 − h旧) = 0.44946，未按收益拟合。对同样的 20 个时间段取每段 50 轮的平均事件数，再算与原图随机曲线的平均绝对差。
+
+| 冻结轨迹上的期望 | r | r 减原图 | 百万次/轮 | 曲线平均绝对差，百万次/轮 |
+|---|---:|---:|---:|---:|
+| 原幅度 | 0.13175 | −0.66514 | 0.57331 | 0.97513 |
+| 缩至 44.95% | 0.81167 | +0.01478 | 0.28222 | 1.26622 |
+| 只用均值 | 0.98923 | +0.19234 | 0.20621 | 1.34224 |
+
+k=0、1 的重算分别与原有均值和原动作期望相差不到 10⁻¹²。缩小幅度足以让这条轨迹的 r 接近论文，但事件数偏差变大，远超 0.05 的约定容差。实际换探索幅度会改变后续奖励和学习过程。这个计算无法证明重训后能得到同样的均值，也无法锁定熵权重、学习率或每批更新次数。只凭一个熵档和一个周期无法判断图 5a 的临界频率。
+
+### 三周期改成十周期，能补上理想事件数的差距吗？
+
+旧项目理想跟踪时每轮约 20.16 万次探测事件，图 S8a 约 150.40 万次。这时策略总能选到最优控制，探索幅度、学习率和控制灵敏度都不参与计算。为分开周期数与底噪的影响，在同一个 d=3 Stim XZZX 电路中保持每轮 180 万个纠错周期，逐个探测器算翻转概率，按每次存储的周期数换算成每轮事件数。原 Qiskit 电路的门序、加噪和边界不同，另列作参照。
+
+| Stim 底噪 | 每次存储周期数 | X 基，万次/轮 | X 基减原图，万次/轮 | Z 基，万次/轮 | Z 基减原图，万次/轮 |
+|---|---:|---:|---:|---:|---:|
+| 旧项目两档 | 3 | 30.45 | −119.96 | 30.45 | −119.96 |
+| 旧项目两档 | 10 | 34.64 | −115.76 | 34.64 | −115.76 |
+| 已按 S8 标定 | 3 | 132.70 | −17.70 | 133.43 | −16.97 |
+| 已按 S8 标定 | 10 | 150.14 | −0.26 | 150.36 | −0.04 |
+
+保留旧底噪，延长存储只增加约 4.19 万次/轮，仍低于图读数约 77%。十周期 X 基换用[第三方漂移模型的底噪](https://github.com/InfiniData-Lab/qec-sparse-exploration/blob/0610fa04fb09ba3eb5d1031c2cd58e8b59497eb2/qec_sparse_exploration/error_model.py#L39-L59)后，回到[本地主扫描](results/rl-qec-stim-20261213/metrics.json)的理想参照。该模型的均值 0.00625 已用 S8 标定，不能据此认定论文就用了这个值，也不将它套用到静态图 5b。[八组期望值](results/rl-qec-github-20261213/s8_floor.csv)可在[静态仿真环境](SIVAK_STATIC_COMPARISON.md#训练成本和复跑)用 `"$py" scripts/sivak_floor.py "$out" --s8-only` 重算。
+
+## 电路和训练实现
 
 ![独立实现和原实验怎样逐项对照？ 原论文，从探测事件构造代理目标与更新规则 → 逐项记录假设，标明原实验的环境和漂移定义。另一路从独立代码，找到采样器、因子图及学习环节 → 软件可执行范围，记录已测接口及相对原文的差异。](figures/rl-qec-lab-review.svg)
 
-| 论文组件 | 代码位置 | 核对结论 |
-| --- | --- | --- |
-| 代理目标 C = 平均探测事件率 | `paper_aligned/sampler.py`（reward=−counts/denominator，EDR 直出） | ✓ 一致 |
-| 因子图稀疏结构与梯度掩码（ref 46 附录 G） | `paper_benchmark/model.py detector_mask()` 由真实故障签名生成；`paper_aligned/frequency_policy.py losses()` 中 `weight = exp(log(clipped_ratio) @ mask.T)` | ✓ 结构同构，掩码来自电路而非手工 |
-| 因子化多元高斯策略（μ, diag σ²），PGPE + PPO 裁剪 + 基线 + 熵正则 | `paper_aligned/policy.py`（Adam 同时更新 μ/log σ/基线，σ 限幅，同批次后验损失与 KL 记录） | ✓ 一致；论文用 TRPO 式稳定化，此处为 PPO 裁剪（论文 Methods 允许 PPO） |
-| Algorithm 1（每 batch 一步优化器更新） | `paper_aligned/repair.py`：`paper1` 变体字面实现一步更新，`stable3` 隔离历史三步行语义 | ✓ 字面实现；作者优化器内部超参未公开，代码注释明示 |
-| 实机预算（Fig 5a：1.8×10⁹ 周期窗口、临界漂移频率 ~1/150 epoch） | `paper_aligned/run.py Config`：1000 epoch × 50 候选 × 36000 周期；`paper_aligned/frequency.py`：正弦漂移周期 {1000, 300, 150, 75}、熵 {.001, .01, .1}、3 seed、LER 在预注册时间点采样 | ✓ 预算与网格同构；预注册协议冻结 + 源码哈希钉住 |
-| 学习信号 = QEC 探测事件 | `paper_benchmark/model.py` + `src/qec_rl/circuit.py`（d=3 旋转表面码存储实验，9 数据 + 复用 ancilla，8 稳定子/轮） | ✓ 结构为 Qiskit 电路重建，**非 Willow 实机**（如实声明） |
-| 双独立采样器交叉验证 | `paper_aligned/sampler.py PackedMemory`（位打包故障签名）与 `paper_benchmark.model.FastMemory`（Aer stabilizer）一致性测试 | ✓ 20k shots 下 reward/LER 差异在统计容差内 |
+| 项目 | 对照结果 |
+|---|---|
+| 电路与噪声 | [model.py](https://github.com/wq19901103wq/qec-rl-lab/blob/1be3efa/paper_benchmark/model.py) 采用 Qiskit 的 d=3 旋转表面码、理想编码和串行辅助位复用。每周期只在 9 个数据位空闲、8 个辅助位首个 H 和 24 个 CZ 位置加噪。其余 H 不单独加噪。底噪固定为 0.001 和 0.002，种子 20261019 决定的是从 U(0.004,0.012) 抽取的灵敏度。这些常数是项目假设。 |
+| 采样与解码 | [PackedMemory](https://github.com/wq19901103wq/qec-rl-lab/blob/1be3efa/paper_aligned/sampler.py) 用故障签名采样，每个位置的非恒等 Pauli 互斥。实测 X、Z 两基各 1,233 种单故障，均无逻辑失败。理想控制下每态 65,536 次，采样探测事件率 0.013979，异或概率精算 0.014000。未发现这些测试能暴露的采样或解码错误。 |
+| 策略 | 稀疏掩码来自电路的故障签名。按探测器计算负事件率，用局部概率比、裁剪、基线和熵项更新对角高斯。默认学习率 0.01、初始标准差 0.1、每批三次 Adam 更新。[repair.py](https://github.com/wq19901103wq/qec-rl-lab/blob/1be3efa/paper_aligned/repair.py) 另有按算法 1 每批一步的 paper1。作者实际超参数仍缺失。 |
+| 与静态图的边界 | 旧采样器最多六周期。三周期每次存储的逻辑失败率和训练探测事件率都不能直接当作十周期电路的每周期逻辑错误率。图 5b、5c 见[移用两档底噪的检验](SIVAK_STATIC_COMPARISON.md#旧项目的底噪能解释图-5b-吗)。 |
 
-## 运行验证（本次审查重新执行）
+## 本地旧对照的另一处问题
 
-- 环境：`uv` 按 `uv.lock` 解析（numpy 2.x、torch 2.14、qiskit 2.x、qiskit-aer、pymatching）；`.venv` 独立隔离。
-- 测试：与论文对齐相关的 6 个测试文件（paper_aligned / paper_benchmark / paper_frequency / paper_repair / paper_cumulative / policy_optimizer / exact_memory / reference_sampler）共 **36 项全部通过**（约 40 秒）。streamlit 看板类测试未跑（未安装看板依赖，与论文方法无关）。
-- 端到端冒烟：`run_one` 以缩小预算（6 epoch × 50 候选 × 2400 shots）完整跑通，1.8 秒；逐 epoch 记录 EDR/动作/策略快照/独立 LER 评估，`complete.json` 汇总齐全。
-- 可复现性机制：历史策略版本以 SHA256 钉住（`frequency_policy.validate_archive`），协议 JSON 冻结（内容变更即报错），`reports/` 缺失时回退到随仓的 `examples/recordings/`（period-1000 的 9 个历史 run 可复用核对）。
+[本地六组对照](QEC_RL_STEERING_COMPARISON.md)曾混用一组历史损失与五组默认损失。上游 [FrequencyPolicy](https://github.com/wq19901103wq/qec-rl-lab/blob/1be3efa/paper_aligned/frequency_policy.py) 已专门固定历史计算顺序，本地适配遗漏了这个选项。历史实现直接求残差平方，默认实现先居中再求等价的均方误差，Adam 会放大浮点差异。
 
-## 评审意见
+同一首批数据的动作、候选事件率、事件数和平均奖励均一致。三步更新后，历史实现与归档的参数逐项相同。默认实现的基线、均值和标准差最大绝对差分别为 0.00637、0.0000643、0.0000000196。这个首步差异说明六组不能当成只改变漂移周期的严格对照，不能用来解释唯一历史轨迹与原图的全部差距。
 
-**优点**：数学组件与论文 Methods/补充材料的对应关系清晰且可核查；因子图掩码由真实故障签名生成；双采样器交叉验证、同批次后验损失、KL 记录等工程实践显著高于一般复现代码；限制条件写入每次运行的 metadata（`limitations` 字段明示 Qiskit 重建、非作者电路、噪声底未公开）。
+已修正[本地驱动](scripts/run_qec_rl_steering.py)，新运行统一使用历史损失，拒绝混入旧默认实现，输出与历史目录分开。已实测单条复算、首轮写入和混用拒绝。原六组未重训，历史数值保留。
 
-**风险与注意**：
-1. `uv.lock` 要求 numpy 2.x 与 torch 2.8+，与本项目其他方向的 venv（numpy 1.26/torch 2.5）不兼容，必须独立环境。
-2. `paper_benchmark/model.py` 的控制响应是二次型合成景观（base/sensitivity/cap 由 model_seed 固定），便于已知最优策略的仿真（对应论文 Fig 5 方法论），但与 Willow 器件无关，EDR/LER 绝对值不能对照实验。
-3. 作者优化器内部超参、噪声底与灵敏度未公开：`paper1` 是 Algorithm 1 的字面实现而非"恢复的作者配置"，审查认可其注释与变体设计对这一点的处理。
-4. 完整规模运行（1000 epoch 全文预算）单次成本可观；随仓录制数据支持周期-1000 情形的复核，其余周期需重跑。
+## 怎样复查
 
-## 与论文的差距（独立实现自述 + 审查确认）
-
-Google 代码专有不公开；Willow 实验数据（Zenodo 7.8 GB）未接入；d=5/7 表面码与色码、解码器引导（AlphaQubit2/Tesseract）、自然漂移傅里叶分析（~4 dB 抑制）未覆盖。论文主文宣称（20% LER 抑制、2.4×/3.5× 稳定性、40k 参数可扩展性）在该独立实现中均**不可定量对照**，仅方法论组件可核对。
-
-## 对本清单的建议
-
-qec-rl-lab 是 arXiv:2511.08493 目前最完整的公开独立实现，测试与冒烟本次全部复核通过；quantum-paper-lab 无需重复实现该论文的软件部分。建议：清单条目继续标注 `baseline_run`（独立示例非官方复现），把本审查作为证据引用；若未来要扩展，可复用其 `PackedMemory`（精确采样）与因子图掩码构造到本方向 qec 脚本，避免重造。
-
-复现命令（在 `tmp/qec-rl-lab/`）：
+在 `directions/qec` 下使用第三方仓库自己的 Python 环境。早期记录的 6 轮缩小预算试跑只用于检查程序。本轮运行下列八个测试文件，36 项通过，另有一条 PyTorch 张量转标量警告。未测试网页功能。实际依赖版本见[运行记录](results/rl-qec-github-20261213/archive.json)。
 
 ```sh
-uv sync --frozen --group dev
-uv run pytest tests/test_paper_aligned.py tests/test_paper_frequency.py \
-  tests/test_paper_repair.py tests/test_paper_cumulative.py -q
+lab=third_party/qec-rl-lab
+export OMP_NUM_THREADS=1 PYTHONDONTWRITEBYTECODE=1
+(cd "$lab" && uv run --frozen --group dev python -m pytest -p no:cacheprovider -q \
+  tests/test_paper*.py tests/test_exact*.py tests/test_ref*.py tests/test_policy*.py)
+out=$(mktemp -d)
+PYTHONPATH="$lab:$lab/src" "$lab/.venv/bin/python" scripts/sivak_archive.py "$out"
 ```
+
+[复算脚本](scripts/sivak_archive.py)使用公共发行包、原图取值和原六组的摘要。只在临时目录各重放一次首批更新，并检查历史入口和小电路。输出为 `archive.json` 和 `s8.csv`，全程不启动完整训练。

@@ -1,6 +1,6 @@
 # Quantum Paper Lab
 
-复用已有项目，逐篇接入量子计算与 AI 论文。五个方向的实现均可在本仓库直接浏览。各方向只补任务环境、构建适配和评测接口，算法优先复用现成工程。
+复用已有项目，逐篇接入量子计算与 AI 论文。总仓库管理论文、源码关系和方向版本；五个方向使用独立 Git 仓库，通过 submodule 固定提交。各方向只补任务环境、构建适配和评测接口，算法优先复用现成工程。
 
 ![三条阅读路线分别追踪测量记录怎样变成控制动作、经典样本怎样经过量子电路得到预测，以及原子态怎样借光子传到远端。](docs/assets/research-reading-map.svg)
 
@@ -10,7 +10,7 @@
 
 论文复现以**仿真**为范围。每篇按原文的物理模型、方法、基线、主指标、训练预算和结果选取规则报告进展。用作者实验数据做的离线重算单独列出。[实现问题记录](docs/IMPLEMENTATION_ISSUES.md)
 
-Kimble 专题可从一个具体问题读起：单个原子怎样改变量子光场的相位？[1995 年条件相移实验笔记](docs/kimble/conditional-phase-shifts-1995.md) · [论文全文与阅读范围](references/kimble/FULLTEXT_STATUS.md)
+Kimble 专题新增[2009 非经典光讲稿](docs/kimble/neoclassical-light-2009.md)，并补全[2005 光子阻塞实验](docs/kimble/blockade-experiment-2005.md)的三幅原图与四页补充材料。此前的[1995 条件相移](docs/kimble/conditional-phase-shifts-1995.md)可与阻塞实验连读。文件获取情况见[全文清单](references/kimble/FULLTEXT_STATUS.md)。
 
 Agent 先读[阅读与数据指南](docs/AGENT_GUIDE.md)，用[机器可读知识索引](catalog/knowledge.json)按主题找文档、论文、实现与运行。[中性原子解码研究](docs/NEUTRAL_ATOM_DECODING.md)整理丢失信息、神经集成、传统基线与作者数据的关系；[作者解码重算报告](directions/qec/NEUTRAL_ATOM_DECODING_COMPARISON.md)给出归档权重推理结果，并区分正式版配置与尚未重建的训练、MLE 求解过程。
 
@@ -124,15 +124,15 @@ RLIonS 在[表 I 的 30 类电路](directions/compilation/RLIONS_MQT_COMPARISON.
 
 [AI × 量子计算逐篇书目](docs/AI_QUANTUM_PAPERS.md)可按任务查原文与方法。[逐篇实现清单](PAPERS.md)统计进入实现登记的论文，五个方向的运行及后处理保存在[运行目录](catalog/runs.json)，可运行配置见[实验入口](catalog/experiments.json)。历史归档继续保留，部分导入记录没有独立的 `run.json`。
 
-[图 5c 的规模对照](directions/qec/SIVAK_EMBEDDED_COMPARISON.md) · [按归档数据复算](../../SYNC_SCOPE.md)
+复现状态按原文仿真任务判断，具体范围见各篇对照报告。例如，[Bravyi 与 Kitaev 的魔态蒸馏](directions/qec/BRAVYI_KITAEV_COMPARISON.md)已按预印本 v2 完成五进一和十五进一两套主协议的仿真，可逐点对照图 2、图 3 及单轮公式。[Colmenarez 等的表面码制备](directions/qec/COLMENAREZ_COMPARISON.md)仍为部分复现，旋转布局中带辅助位的方案与图 5 有系统偏差。
 
-| 研究方向 | 论文数 | 已运行内容 |
-| --- | ---: | --- |
-| [原子重排](directions/rearrangement/README.md) | 10 | HiPARS、SciPy 分配/相邻调度、MMH 两阶段匹配及搬运损耗预测、Tetris 第三方并行规划、PPM 参考实现、SB3 PPO 续训与原文对照 |
-| [成像与读出](directions/imaging-readout/README.md) | 7 | 传统检测、slmsuite GS/WGS、CAPS C++ 重建 |
-| [实验控制](directions/control/README.md) | 28 | 量子无损干涉仪、单原子激光、光子门、W 态、中性原子门、多原子纠缠、传态与贝尔不等式、密集编码、宽带传态、压缩光谱、连续变量传态、六类优化器及带噪推荐点对照、作者腔冷却控制器、Pulser 脉冲、四能级里德堡 IU/TU、同模型脉冲搜索、探索尺度对照、完整门分析、新旧目标训练、实际追加控制、缩时代价、Haar 训练取舍及好起点残差训练 |
-| [纠错](directions/qec/README.md) | 17 | 猫码信道编码、魔态蒸馏、纠缠提纯、Stim/PyMatching、作者 BB72 与 BP+OSD、中性原子作者归档权重推理及缓存 MLE 同数据对照 |
-| [编译](directions/compilation/README.md) | 2 | PPO/GINE 自适应编译、固定 pass/搜索同集对照、RLIonS 作者测试 |
+| 方向子仓库 | 论文与运行 | 已运行内容举例 |
+| --- | --- | --- |
+| [原子重排](directions/rearrangement/README.md) | [逐篇清单](directions/rearrangement/PAPERS.md) | HiPARS、SciPy 分配/相邻调度、MMH 两阶段匹配及搬运损耗预测、Tetris 第三方并行规划、PPM 参考实现、SB3 PPO 续训与原文对照 |
+| [成像与读出](directions/imaging-readout/README.md) | [逐篇清单](directions/imaging-readout/PAPERS.md) | 传统检测、slmsuite GS/WGS、CAPS C++ 重建 |
+| [实验控制](directions/control/README.md) | [逐篇清单](directions/control/PAPERS.md) | [连续变量传态的保真度与干涉图](directions/control/BRAUNSTEIN_KIMBLE_COMPARISON.md)、六类优化器及带噪推荐点对照、作者腔冷却控制器、Pulser 脉冲、四能级里德堡 IU/TU、同模型脉冲搜索、探索尺度对照、完整门分析、新旧目标训练、实际追加控制、缩时代价、Haar 训练取舍及好起点残差训练 |
+| [纠错](directions/qec/README.md) | [逐篇清单](directions/qec/PAPERS.md) | Stim/PyMatching、作者 BB72 与 BP+OSD、中性原子作者归档权重推理及缓存 MLE 同数据对照 |
+| [编译](directions/compilation/README.md) | [逐篇清单](directions/compilation/PAPERS.md) | PPO/GINE 自适应编译、固定 pass/搜索同集对照、RLIonS 作者测试 |
 
 [逐篇状态与原因](PAPERS.md) · [源码项目](catalog/projects.json) · [运行索引](catalog/runs.json)
 
@@ -165,7 +165,18 @@ PPO 四组方法各续训至 90,112 步，确定性评估均为 0/1,000；[方�
 
 ## 取得完整仓库
 
-本 GitHub 同步副本将五个方向展开为普通目录，无需初始化方向子模块。原工作区使用独立本地 Git 仓库；历史运行所需的上游项目、权重和数据并未全部打包，详见[同步范围](../../SYNC_SCOPE.md)。
+总仓库和五个方向的本地 Git 仓库位于外层项目的 `research/repos/`。以下命令可取得含子模块的开发版本。
+
+在外层论文项目目录执行，目标目录需尚不存在：
+
+```sh
+git -c protocol.file.allow=always clone --recurse-submodules \
+  research/repos/quantum-paper-lab.git /tmp/quantum-paper-lab
+cd /tmp/quantum-paper-lab
+git submodule status
+```
+
+只对这次命令开放本地 file 协议。以后迁移到同一组织下的远端仓库时，`.gitmodules` 的 `../quantum-*.git` 相对地址可以继续使用；应先推送各方向的提交，再推送引用这些提交的总仓库。
 
 ## 开始运行
 
@@ -193,8 +204,9 @@ python3 scripts/render_catalog.py
 python3 scripts/render_code_index.py
 ```
 
+向现有看板导出数据时使用 `scripts/export_dashboard.py --dashboard /path/to/dashboard`，加 `--check` 可核对是否一致，不会抓取论文或触发模型请求。该命令不负责发布。
 
-本同步副本直接维护各方向文件；获取上游源码时仍固定相应报告所用的提交。
+先提交推送子仓库，再在总仓库记录 gitlink。现有 checkout 使用 `git submodule update --init --recursive`，本地 origin 加单次 `-c protocol.file.allow=always`；不通过 `--remote` 追踪未经核对的新上游。
 
 ## 接入原则
 
@@ -212,5 +224,6 @@ docs/                        研究体系、公共接口、代码目录、运行
 scripts/catalog_io.py        文档与看板共用的清单读取
 scripts/render_catalog.py    生成逐篇状态
 scripts/render_code_index.py 从实际签名与注释生成代码目录
-directions/*/               五个研究方向目录：公共计算、论文适配、依赖与结果
+scripts/export_dashboard.py  导出看板数据
+directions/*/               五个独立 Git submodule：公共计算、论文适配、依赖与结果
 ```

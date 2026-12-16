@@ -25,7 +25,7 @@
 
 ## 公开数据存档
 
-目前取得的三个 CaltechDATA 记录都各含一份电影，许可字段为 CC0。下面保留文件身份，便于与论文和将来下载的文件对应；本轮阅读了记录说明，没有逐帧观看视频或重算轨迹。完整元数据在 data-records.json（公开版未附）。
+目前取得的三个 CaltechDATA 记录都各含一份电影，许可字段为 CC0。下面保留文件身份，便于与论文和将来下载的文件对应；本轮阅读了记录说明，没有逐帧观看视频或重算轨迹。完整元数据在 [data-records.json](../references/kimble/data-records.json)。
 
 | 记录 | 版本及文件 | 内容与用途 |
 | --- | --- | --- |
@@ -48,7 +48,7 @@
 | 1977 Photon Antibunching in Resonance Fluorescence | [Caltech 正式版扫描 PDF](https://authors.library.caltech.edu/records/ym6p1-qry54/files/KIMprl77.pdf) | 通读 pp. 691–695 的正文、公式、Figs. 1–3 与脚注；[笔记](kimble/antibunching-1977.md)区分经典判据、原始符合和背景修正。作者代码、点击流或符合数组未确认 |
 | 1986 Generation of squeezed states | [Caltech 正式版 PDF](https://authors.library.caltech.edu/records/hqdv9-6nc92/files/WULprl86.pdf?download=1) | 通读扫描版 pp. 2520–2523 正文、公式与图注；[笔记](kimble/squeezing-1986.md)区分直接观测和损耗推断。作者分析代码、原始光电流未确认 |
 | 1992 Realization of the EPR paradox | [Caltech 正式版 PDF](https://authors.library.caltech.edu/records/x6hzp-11v78/files/OUZprl92.pdf?download=1) | 通读扫描版 pp. 3663–3666 正文、公式与图注；[笔记](kimble/epr-1992.md)保留推断方差分母、增益与漂移条件。作者代码、原始光电流未确认；不与同年 Applied Physics B 长文合并 |
-| 1998 Teleportation of Continuous Quantum Variables | [作者保存的 PRL 正式版](https://www-users.york.ac.uk/~sb54/papers/bk98.pdf)、[作者说明](https://www-users.york.ac.uk/~sb54/abstracts/bk98.html)、[Caltech 记录](https://authors.library.caltech.edu/records/tc4c5-dgn21) | 通读四页、Eqs. 1–13、Figs. 1–2 与图注；[笔记](kimble/teleportation-theory-1998.md)说明高斯通道、探测效率约定与猫态理论示例。Caltech 另列 BRAprl98.pdf，本轮实际阅读 York 作者副本；作者代码及数值数组未确认 |
+| 1998 Teleportation of Continuous Quantum Variables | [作者保存的 PRL 正式版](https://www-users.york.ac.uk/~sb54/papers/bk98.pdf)、[作者说明](https://www-users.york.ac.uk/~sb54/abstracts/bk98.html)、[Caltech 记录](https://authors.library.caltech.edu/records/tc4c5-dgn21) | 通读四页、Eqs. 1–13、Figs. 1–2 与图注；[笔记](kimble/teleportation-theory-1998.md)说明高斯通道、探测效率约定与猫态理论示例。2026-12-13 确认 Caltech 馆藏 BRAprl98.pdf 与 York 副本字节相同。[独立仿真和原图对照](../directions/control/BRAUNSTEIN_KIMBLE_COMPARISON.md)使用此版本，作者代码及作图数组未确认 |
 | 2002 QND 干涉仪 | [gr-qc/0008026v2](https://arxiv.org/abs/gr-qc/0008026v2)、[33 页 PDF](https://arxiv.org/pdf/gr-qc/0008026v2)、[Caltech 记录](https://authors.library.caltech.edu/records/e57k4-bb344) | 通读正文 §§I–VIII、附录 A–C、公式与图注；[笔记](kimble/qnd-interferometers-2002.md)分开 SI/VO/SV、损耗、功率和频率优化。正式版 `KIMprd02.pdf` 已取得、尚未逐页阅读或比较，Eq. 121 数值不一致待核；arXiv 有 TeX 入口，作者程序与原数组未确认 |
 | 2003 Generation of nonclassical photon pairs | [quant-ph/0305162v1](https://arxiv.org/abs/quant-ph/0305162v1)、[Caltech 记录](https://authors.library.caltech.edu/records/yght9-6zs63) | 通读正文、公式与 Figs. 1–3 图注；[笔记](kimble/photon-pairs-2003.md)保留门控归一化、经典不等式和出口成对概率。正文所引补充未取得，作者代码及原始点击流未确认 |
 | 2003 Experimental realization of a one-atom laser | [quant-ph/0309199v1](https://arxiv.org/abs/quant-ph/0309199v1)、[补充 PDF](https://authors.library.caltech.edu/records/zgdqv-64d40/files/nature01974-s1.pdf)、[Caltech 记录](https://authors.library.caltech.edu/records/zgdqv-64d40) | 通读 5 页主文含 Methods 与 Figs. 1–4，6 页补充 §§I–III、Eqs. 1–2 与 Figs. A–C；[笔记](kimble/one-atom-laser-2003.md)区分四能级机制模型与实验参数。未逐页比较 Nature 主文及另一份 PS；作者完整程序、原始点击流未确认 |
@@ -72,7 +72,7 @@
 | 2019 Two-Dimensional Photonic Crystals | [正式版 PDF](https://authors.library.caltech.edu/records/ymgk2-0p350/files/12743.full.pdf?download=1)、[arXiv:1812.08936v1](https://arxiv.org/abs/1812.08936v1) | 正式版 9 页正文、公式、Figs. 1–6 与 Methods 已通读；[笔记](kimble/two-dimensional-2019.md)分开器件 T/R 实测和原子功能预测。未确认独立补充、完整作者工程和原数组；预印本未逐页比较 |
 | 2020 Advanced apparatus for the integration of nanophotonics and cold atoms | [正式版 PDF](https://authors.library.caltech.edu/records/xp9pz-9g610/files/optica-7-1-1.pdf?download=1)、[arXiv:1912.02198v1](https://arxiv.org/abs/1912.02198v1) | 正式版 2 页、Figs. 1–2 与图注已通读；[笔记](kimble/apparatus-2020.md)区分装载、条件存活与光学耦合，并与同平台 AQT 文比较。标题和首作者按正式版订正，原始快照保留；未确认独立补充、作者程序和原数组 |
 | 2020 Coupling of Light and Mechanics | [正式版 PDF](https://authors.library.caltech.edu/records/rs55z-as568/files/29422.full.pdf?download=1)、[出版 SI](https://authors.library.caltech.edu/records/rs55z-as568/files/pnas.2014851117.sapp.pdf?download=1)、[arXiv:2007.12900v1](https://arxiv.org/abs/2007.12900v1) | 正式版 9 页、Figs. 1–8 与 SI 12 页、Figs. S1–S8 已通读；[笔记](kimble/optomechanics-2020.md)分开热振动实测、单声子耦合预测和 SQL 条件。完整作者模型、时间序列和原数组未确认；预印本未逐页比较 |
-| 其余作者记录 | [书目](KIMBLE_BIBLIOGRAPHY.md)中的 Caltech 记录和文件链接、文件元数据清单（公开版未附） | 文件名含预印本、正式版及补充等，不仅是 107 篇正文；版本按记录说明判断，不能仅看扩展名 |
+| 其余作者记录 | [书目](KIMBLE_BIBLIOGRAPHY.md)中的 Caltech 记录和文件链接、[文件元数据清单](../references/kimble/author-files.json) | 文件名含预印本、正式版及补充等，不仅是 107 篇正文；版本按记录说明判断，不能仅看扩展名 |
 
 41 篇原书目相关笔记实际使用的预印本、正式版与补充材料统一见[阅读索引](KIMBLE_READING_INDEX.md)及各篇笔记。Caltech 文件列表是已取得的元数据；从其他公开入口读到全文，不表示列表中的每个 Caltech 文件都已下载或逐项比较。
 

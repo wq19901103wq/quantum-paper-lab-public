@@ -52,7 +52,7 @@ flowchart TD
 | 论文实验用的搜索代码 | 原实现的主脚本导入高斯过程、峰检测相关的测量工具与随机游走采样模块。[Tuning_old v1.0.1 主脚本](https://github.com/oxquantum-repo/Tuning_old/blob/v1.0.1/test_sampling_gpc.py) · [版本归档](https://doi.org/10.5281/zenodo.3966350) |
 | 怎样用模拟器件走通调参流程 | 重构版 AutoDot 提供模拟器件配置和 Playground 入口，真实设备另需接入电压与测量接口。[AutoDot v1.0.1](https://github.com/oxquantum-repo/AutoDot/tree/v1.0.1) · [Playground 用法](https://github.com/oxquantum-repo/AutoDot/blob/v1.0.1/Playground/README.md) · [版本归档](https://doi.org/10.5281/zenodo.3966318) |
 
-本库已核对上述两个版本的入口。两台器件的小时数引用自论文，本库尚无相应复现运行。补表公开了迭代次数、运行时间和判图计数，逐次实验采集的数据可按作者说明向通讯作者申请。[数据与代码可用性](https://www.nature.com/articles/s41467-020-17835-9#data-availability)
+本库用重构版 Playground 完成了五轮模拟，每轮 500 次迭代。演示配置只保存栅压坐标，五轮均缺少用于判定双量子点的二维电流图。论文两台器件的逐轮读图计数已与模拟记录并列。逐次实验数据可按作者说明向通讯作者申请。[仿真与论文逐轮对照](../directions/control/MOON_SIMULATION_COMPARISON.md) · [数据与代码可用性](https://www.nature.com/articles/s41467-020-17835-9#data-availability)
 
 ## 和从零栅压调到 Rabi 的工作怎样连起来
 
