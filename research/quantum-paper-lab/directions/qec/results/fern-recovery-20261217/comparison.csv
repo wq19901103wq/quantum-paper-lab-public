@@ -1,0 +1,49 @@
+item,source,paper,calculated,delta,tolerance,passed
+table_I.I,p.3 Table I,"II, E=II+ZZ",matching logical actions for the representative and E/2,+0,0,True
+table_I.X,p.3 Table I,"XX, E=XX-YY",matching logical actions for the representative and E/2,+0,0,True
+table_I.Y,p.3 Table I,"XY, E=XY+YX",matching logical actions for the representative and E/2,+0,0,True
+table_I.Z,p.3 Table I,"IZ, E=IZ+ZI",matching logical actions for the representative and E/2,+0,0,True
+table_II.II.I,p.3 Table II,"II:1/2,ZZ:1/2","II:1/2,ZZ:1/2",+0,0,True
+table_II.II.X,p.3 Table II,"XX:1/2,YY:1/2","XX:1/2,YY:1/2",+0,0,True
+table_II.II.Y,p.3 Table II,"XY:1/2,YX:1/2","XY:1/2,YX:1/2",+0,0,True
+table_II.II.Z,p.3 Table II,"IZ:1/2,ZI:1/2","IZ:1/2,ZI:1/2",+0,0,True
+table_II.XI.I,p.3 Table II,"II:1/2,ZZ:-1/2","II:1/2,ZZ:-1/2",+0,0,True
+table_II.XI.X,p.3 Table II,"XX:1/2,YY:-1/2","XX:1/2,YY:-1/2",+0,0,True
+table_II.XI.Y,p.3 Table II,"XY:1/2,YX:-1/2","XY:1/2,YX:-1/2",+0,0,True
+table_II.XI.Z,p.3 Table II,"IZ:1/2,ZI:-1/2","IZ:1/2,ZI:-1/2",+0,0,True
+table_II.IX.I,p.3 Table II,"II:1/2,ZZ:-1/2","II:1/2,ZZ:-1/2",+0,0,True
+table_II.IX.X,p.3 Table II,"XX:1/2,YY:-1/2","XX:1/2,YY:-1/2",+0,0,True
+table_II.IX.Y,p.3 Table II,"XY:-1/2,YX:1/2","XY:-1/2,YX:1/2",+0,0,True
+table_II.IX.Z,p.3 Table II,"IZ:-1/2,ZI:1/2","IZ:-1/2,ZI:1/2",+0,0,True
+default.level1.I,p.3 Section VIII,1,1,+0,0,True
+default.level1.X,p.3 Section VIII,1,1,+0,0,True
+default.level1.Y,p.3 Section VIII,x,x,+0,0,True
+default.level1.Z,p.3 Section VIII,x,x,+0,0,True
+optimized.level1.I,local same-syndrome ML baseline,1,1,+0,0,True
+optimized.level1.X,local same-syndrome ML baseline,1,1,+0,0,True
+optimized.level1.Y,local same-syndrome ML baseline,x,x,+0,0,True
+optimized.level1.Z,local same-syndrome ML baseline,x,x,+0,0,True
+default.level2.I,p.4 Section VIII,1,1,+0,0,True
+default.level2.X,p.4 Section VIII,1,1,+0,0,True
+default.level2.Y,p.4 Section VIII,x,x,+0,0,True
+default.level2.Z,p.4 Section VIII,x,x,+0,0,True
+optimized.level2.I,p.4 Section VIII,1,1,+0,0,True
+optimized.level2.X,p.4 Section VIII,1,1,+0,0,True
+optimized.level2.Y,p.4 Section VIII,(3x-x^3)/2,(3x-x^3)/2,+0,0,True
+optimized.level2.Z,p.4 Section VIII,(3x-x^3)/2,(3x-x^3)/2,+0,0,True
+branch.XXXI.I,"p.4 inner (0,1), top 1",(1-x^4)/8,(1-x^4)/8,+0,0,True
+branch.XXXI.X,"p.4 inner (0,1), top 1",(1-x^4)/8,(1-x^4)/8,+0,0,True
+branch.XXXI.Y,"p.4 inner (0,1), top 1",-x(1-x^2)/4,(-x+x^3)/4,+0,0,True
+branch.XXXI.Z,"p.4 inner (0,1), top 1",-x(1-x^2)/4,(-x+x^3)/4,+0,0,True
+branch.IIIX.I,p.4 adjusted recovery,(1-x^4)/8,(1-x^4)/8,+0,0,True
+branch.IIIX.X,p.4 adjusted recovery,(1-x^4)/8,(1-x^4)/8,+0,0,True
+branch.IIIX.Y,p.4 adjusted recovery,x(1-x^2)/4,(x-x^3)/4,+0,0,True
+branch.IIIX.Z,p.4 adjusted recovery,x(1-x^2)/4,(x-x^3)/4,+0,0,True
+delta.printed_II_minus_XI.I,p.4 printed Delta,0,0,+0,0,True
+delta.printed_II_minus_XI.X,p.4 printed Delta,0,0,+0,0,True
+delta.printed_II_minus_XI.Y,p.4 printed Delta,x(1-x^2)/2,(x-x^3)/2,+0,0,True
+delta.printed_II_minus_XI.Z,p.4 printed Delta,x(1-x^2)/2,(x-x^3)/2,+0,0,True
+delta.commented_IX_minus_XI.I,fern.tex commented formula,0,0,+0,0,True
+delta.commented_IX_minus_XI.X,fern.tex commented formula,0,0,+0,0,True
+delta.commented_IX_minus_XI.Y,fern.tex commented formula,x(1-x^2)/2,(x-x^3)/2,+0,0,True
+delta.commented_IX_minus_XI.Z,fern.tex commented formula,x(1-x^2)/2,(x-x^3)/2,+0,0,True
