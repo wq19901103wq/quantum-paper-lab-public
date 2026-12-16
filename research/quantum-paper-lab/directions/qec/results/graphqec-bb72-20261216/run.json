@@ -1,0 +1,87 @@
+{
+  "experiment": {
+    "id": "qec-graphqec-bb72",
+    "direction": "qec",
+    "script": "scripts/graphqec_bb72.py",
+    "environment": "../control/.deps/bk98"
+  },
+  "date": "2026-12-16",
+  "status": "passed",
+  "status_scope": "execution",
+  "paper_reproduced": false,
+  "exit_code": 0,
+  "scope": "BB72 网络与 BB144 基线各新增 8 万次，沿用 BB72 基线 8 万次。另跑 1 万次排查首发停止条件。",
+  "result": "BB72 网络的每位每周期错误率为 0.0015098，论文为 0.00153，按首发计数判为相容。BB144 基线的每位每周期错误率为 0.0018612，论文为 0.00174，按首发计数判为相容。BB72 基线仍超差。",
+  "limitations": "固定样本量，没有重训或恢复原始多进程分配。BB144 网络的 40 万次推理尚未完成。",
+  "python": "Python 3.11.15",
+  "dependencies": "Python standard library",
+  "command": [
+    "python3",
+    "-B",
+    "scripts/graphqec_bb72.py",
+    "--output",
+    "replay/graphqec-bb72/metrics.json"
+  ],
+  "test_command": [
+    "python3",
+    "-B",
+    "-m",
+    "unittest",
+    "discover",
+    "-s",
+    "tests",
+    "-p",
+    "test_graphqec_bb72.py"
+  ],
+  "sha256": {
+    "scripts/graphqec_bb72.py": "18ec4e00237ddcbd3d171a7dc088c788644c4d3409d3075752eed09f454b501e",
+    "tests/test_graphqec_bb72.py": "86849f86b0b60d754b9f85646a2336224bfeb8ece1c1043cf82d18f286e89e28",
+    "results/graphqec-bb72-20261216/bb144.json": "367cf83d601251625033c4417535ceaa2a4bcd36422e194c83db09b6f6ef7df0",
+    "results/graphqec-bb72-20261216/bb72.json": "a8ae58ba8812699f59b91298f6540df79a79bc866cb3a75cd48e08da52eb6137",
+    "results/graphqec-bb72-20261216/comparison.csv": "3294f66a50929d60e57da1b3d9029acfa0170da10ff5d17850dd3471f9384fa8",
+    "results/graphqec-bb72-20261216/comparison.png": "a44ccb45459e50c2e2d149f99ef57474d59b9b8e64555d9ccf2e0130b5883c14",
+    "results/graphqec-bb72-20261216/current.json": "954696d47a295ae96b599884a63c293b3c0163a4b7ad110bc22fb7c002f01935",
+    "results/graphqec-bb72-20261216/metrics.json": "4c8597796af20591cbb82d98c5014d3ffbcea3f0c39d6fab4c3c8fefc6880906",
+    "results/graphqec-bb72-20261216/protocol.md": "690333fce8b17b3ce187d90014bbf3b394430edcce0fc51a109c603c9bb4bc1d",
+    "results/graphqec-bb72-20261216/release.json": "58096265c0c79ed0a2e6985a2a9a3225427865d8992f1b31adce80def6113ecf",
+    "scripts/graphqec_band.py": "dc45f02c5493b16ab54aac23e3dcb1138c5a61aa07ddf5527cd5603d1d6c2994",
+    "scripts/graphqec_cpu.py": "0eec706467a0fd0f82b031a03dfc8c5b93ab4bba71564ca3c730c0166ef242fb",
+    "scripts/FLA_LICENSE.txt": "98d913740dd16462d79ca94c88269a166673058d95c941f8fc98cb3fb39a7b45",
+    "scripts/sample_graphqec_color.py": "41ecda5ae0e4f50c36f36487e5f26fa4a1cb69a7fd0b7b0fcaadc190c8323ab5",
+    "references/graphqec-table1.csv": "b2caed917ceb109f2de2d7c283041f48968eaa75f8df5935180617bb01c8e89a",
+    "results/graphqec-band-20261215/locked/metrics.json": "d3295afe8531a6bf7978228e21685ad35d55ac8f2ef1122b5509b327545ce9a6",
+    "results/graphqec-nn-20261102/metrics.json": "25e8d3304afc39b2f3388488b99cbb4a4466731203ed3c4c8b8680434215036e",
+    "scripts/sample_graphqec_bb72.py": "f5f4fe87ed64e5df9490dd7ef87db7f11f36b2167ecf71ae058df515fce0d774",
+    "scripts/sample_graphqec_bb144.py": "50ae524f75b034444ff3400813bcb973d5b9c5275f23cad2594855e864f65659",
+    "scripts/sample_graphqec_release.py": "96b71ee00eb3567e99184faf8b6365f8d367333c0a8b46028b5df8705991e31c",
+    "scripts/plot_graphqec_bb72.py": "123ffd65849b88ec81815d539ac28facc55d6e78f5851068643c08d6a62ab88c"
+  },
+  "source_pdf_sha256": "e14d4f86d218d0c0047071be88591b00381c945cd0f8fe97e91aea6cd96af0ad",
+  "paper_id": "arxiv:2502.19971",
+  "reproduction_guide": "GRAPHQEC_BB72_COMPARISON.md",
+  "simulation": {
+    "nn": {
+      "numpy": "1.26.4",
+      "stim": "1.15.0",
+      "torch": "2.5.1",
+      "scipy": "1.12.0",
+      "einops": "0.8.1",
+      "safetensors": "0.8.0"
+    },
+    "bp": {
+      "numpy": "1.26.4",
+      "scipy": "1.12.0",
+      "ldpc": "2.3.6",
+      "stim": "1.15.0"
+    }
+  },
+  "upstream_commit": "51c40743d9cb83a468c4512e34752ea807f1ce21",
+  "sampling_commands": "See GRAPHQEC_BB72_COMPARISON.md",
+  "release_csv_sha256": "b1cab7acaafb7eb2b128b566cd14d606c5185910c4380b2f17e97974e40028b5",
+  "fixed_new_shots": 160000,
+  "extra_stopping_check_shots": 10000,
+  "reused_shots": 80000,
+  "data_and_weights_release": "initial_submission",
+  "training": false,
+  "plot": "matplotlib 3.11.2"
+}

@@ -6256,6 +6256,16 @@
         "noise-qec",
         "reproduction-methods"
       ]
+    },
+    {
+      "id": "graphqec-bb72-comparison",
+      "path": "directions/qec/GRAPHQEC_BB72_COMPARISON.md",
+      "title": "GraphQEC 表 1 的 BB72 网络和两种 BB 码基线",
+      "category": "implementation",
+      "summary": "BB72 网络与 BB144 基线各新增 8 万次，沿用 BB72 基线 8 万次。另跑 1 万次排查首发停止条件。",
+      "topic_ids": [
+        "neural-decoding"
+      ]
     }
   ],
   "search_goal_groups": [
@@ -9783,7 +9793,8 @@
         "graphqec-versions-comparison",
         "graphqec-d5-comparison",
         "graphqec-bp-comparison",
-        "graphqec-networks-comparison"
+        "graphqec-networks-comparison",
+        "graphqec-bb72-comparison"
       ],
       "relations": [
         {
@@ -10010,6 +10021,11 @@
           "catalog": "runs",
           "id": "qec-graphqec-networks",
           "reason": "补齐其余三种颜色码的网络推理，与首发计数和两种经典解码器比较。"
+        },
+        {
+          "catalog": "runs",
+          "id": "qec-graphqec-bb72",
+          "reason": "BB72 网络与 BB144 基线各新增 8 万次，沿用 BB72 基线 8 万次。另跑 1 万次排查首发停止条件。"
         }
       ]
     },

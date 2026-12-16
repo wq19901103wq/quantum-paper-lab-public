@@ -5015,6 +5015,54 @@ Replay only the detector sampler, not decoding. Hash complete ordered bit matric
 
 
 
+## [graphqec_bb72.py](scripts/graphqec_bb72.py)
+
+Recompute the BB rows of Hu et al. Table 1 from whole-shot histograms.
+
+### `read(f)`
+
+
+
+### `write(f, obj)`
+
+
+
+### `sha(path)`
+
+
+
+### `check_hist(h, n)`
+
+
+
+### `pack(directory, n)`
+
+
+
+### `histogram(cache, n, dem)`
+
+
+
+### `moments(n, total, ss, r)`
+
+Delta method on K=wrong bits per shot. r is rmax+1.
+
+### `comparison(code, method, h)`
+
+
+
+### `audit(current, old)`
+
+
+
+### `calculate(cache, source=HERE)`
+
+
+
+### `main()`
+
+
+
 ## [graphqec_bp.py](scripts/graphqec_bp.py)
 
 Reconstruct the two classical color-code columns in Hu et al., Table 1.
@@ -7319,6 +7367,14 @@ Independent distances; relative changes share the four-round reference.
 
 
 
+## [plot_graphqec_bb72.py](scripts/plot_graphqec_bb72.py)
+
+Plot per-round comparisons beside the distribution of errors within a shot.
+
+### `plot(folder)`
+
+
+
 ## [plot_graphqec_d5.py](scripts/plot_graphqec_d5.py)
 
 Plot the five Concat-Matching series and signed deviations in S1.
@@ -7586,6 +7642,34 @@ Replay fixed ED8a detector batches and decode each shot twice.
 
 
 
+## [sample_graphqec_bb144.py](scripts/sample_graphqec_bb144.py)
+
+Generate BB144 Z-basis BP-OSD counts for the original Table 1 budget.
+
+### `run(rank, out)`
+
+
+
+### `main()`
+
+
+
+## [sample_graphqec_bb72.py](scripts/sample_graphqec_bb72.py)
+
+Decode one fixed BB72 release-sized sample. Only prediction is partitioned.
+
+### `network(code, config, checkpoint)`
+
+
+
+### `run(root, checkpoint, out, workers, rank)`
+
+
+
+### `main()`
+
+
+
 ## [sample_graphqec_bp.py](scripts/sample_graphqec_bp.py)
 
 Replay the last three Table 1 color-code BP-OSD cells, one fixed stream per rank.
@@ -7735,6 +7819,18 @@ Run upstream jobs in rank order without a second layer of process pools.
 
 
 ### `main()`
+
+
+
+## [sample_graphqec_release.py](scripts/sample_graphqec_release.py)
+
+Compare BB circuits at two revisions and replay the initial BB72 stopping rule.
+
+### `stopping(root, dem)`
+
+
+
+### `circuits(root, revision)`
 
 
 
