@@ -33,6 +33,12 @@ Colmenarez 等在 [Unitary fault-tolerant encoding of Pauli states in surface co
 
 [逐点表与 Wilson 区间](results/colmenarez-plus-20261215/comparison.csv) · [设计和面板统计](results/colmenarez-plus-20261215/metrics.json) · [采样计数](results/colmenarez-plus-20261215/sampled.json) · [原图读数](results/colmenarez-plus-20261215/reference.csv)
 
+**2026-12-17 旋转 ME d=11 持续偏差核查**：合并 5,500 万次仍错 167 次（3.036×10⁻⁶），比原图约 1.400×10⁻⁶ 高 +1.636×10⁻⁶，仍超容限 1.223×10⁻⁶（差值/容限 1.338）。[核查约定](results/colmenarez-me-d11-20261217/protocol.md) · [指标](results/colmenarez-me-d11-20261217/metrics.json) · [逐项对照](results/colmenarez-me-d11-20261217/comparison.csv) · [运行记录](results/colmenarez-me-d11-20261217/run.json)
+
+- 原图中心 q≈1.39998×10⁻⁶ 对应约 14/10⁷，半误差棒 3.741×10⁻⁷ 与 N=10⁷ 的二项/泊松 1σ 标准误一致（反推 N≈10.002×10⁶）。既有归档审计记录作者示例 `plot_main.py` 第 139、142 行写 `h=q(1−q)/√N`，在 N=10⁷ 时比图上棒小 845 倍，不能解释原图；全 362 点归档模型检查在 ε=10⁻⁴ 下二项 362/362、泊松 336/362、示例公式 0/362，且未报后选择。该低 q 点本身无法区分泊松与二项，但全图偏向二项标准误。
+- 归档运行元数据给出原电路 CX=220、4 层、末端数据 MX=121、ME 的 Z 基检查 60，均与表 1 及本地 `colmenarez_plus.py` 的“MX 为数据读出、ME 检查用 M/MR/MZ/MRZ”处理一致。合并结果约 10.26 个二项标准误高于原图（泊松上尾约 4.9×10⁻¹⁹），新旧两批一致，不能归为本地低计数波动。
+- 主工作区已用标准库 `zipfile` 直接核查 Zenodo v1 压缩包：`plot_main.py` 第 139、142 行确为 `(pler*(1-pler))/num_shots**0.5`，目标电路 `measurement_encoding_X_L11_noisy_p5_.stim` 的 CX=220、4 层、MX=121、Z 检查=60、噪声概率及单一可观测量全部与表 1 和本地采样一致，未新增采样。若原图为 14/10⁷，按本地速率出现 ≤14 次的概率约 7.5×10⁻⁴，故原图偶发低计数与作者作图电路/版本差异尚不能区分。
+
 ## 模型和比较条件
 
 沿用[零态检索与实现](THIRD_PARTY.md#表面码编码电路)。使用作者 [Zenodo 18014961 v1](https://doi.org/10.5281/zenodo.18014961) 的 X 态电路。按原文式 (1)–(3)，CX 后施加概率 p 的双比特退极化，制备零态和加态分别引入概率 p 的 X 和 Z 错误。ME 测一轮稳定子，末端无噪声读出。作者电路的操作顺序不变。加态的三种方案末端都含 MX，故用编码阶段 Z 基读数识别 ME。表 1 的 CX 数、层数和有无编码测量在 30 种设计中全部吻合。

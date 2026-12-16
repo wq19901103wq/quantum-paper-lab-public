@@ -1,11 +1,11 @@
 # 纠错与神经解码：逐篇实现状态
 
-171 项运行记录；完整复现 3 篇。共享基线运行不代表论文方法已实现。
+172 项运行记录；完整复现 3 篇。共享基线运行不代表论文方法已实现。
 
 ![纠错与神经解码的论文任务与评测路径](figures/papers.svg)
 
 由总仓库 scripts/render_catalog.py 生成；修改 catalog/papers.json 后重新生成。
-清单 SHA256：`3339a7ad598691e41acf1c546fbcda1d470f27a7d1041ff27ce62ba1d308d29b`
+清单 SHA256：`9d33dc63060e050f0a981631ec0eec887cb442fef7f8b6248a84ee24beda9634`
 
 ## Learning high-accuracy error decoding for quantum processors
 
@@ -295,6 +295,7 @@
 - [Colmenarez 等图 5 与补图 S4](results/colmenarez-basis-20261215/metrics.json)：Z 基有 64/370 点超差，X 基有 2/362 点超差。旋转布局加桥接噪声后 Z 基 67/67 点相容。 限制：额外噪声是本地诊断，X 基未做相同改动。
 - [Colmenarez 图 5a 与补图 S4](results/colmenarez-mirror-20261215/metrics.json)：正式补图与预印本标记中心最大相对差 0.0317%。添加额外 Z 翻转后，X 基旋转 UEA 由首批 64/64 通过降至 1/64。 限制：两基不能用同一比例追加共轭轴翻转，作者作图电路未确认。
 - [Colmenarez 三处临界低计数点的 5500 万次对照](results/colmenarez-highcount-20261216/metrics.json)：各追加 5000 万次后，逻辑加态旋转 UE d=3 和零态非旋转 UEA d=9 进入容限；旋转 ME d=11 仍略超收紧后的容限。 限制：ME d=11 偏差约 1.6e-6 不能用泊松波动解释；整篇保留部分复现。
+- [Colmenarez 旋转 ME d=11 电路与误差棒一手核查](results/colmenarez-me-d11-20261217/metrics.json)：直接读取 Zenodo v1 确认电路与表 1 完全一致；作者示例误差棒多除了 √N，原图误差棒与 N=10⁷ 二项标准误一致；167/5500 万仍比原图高约 1.64e-6。 限制：无法区分原图 14/10⁷ 是偶发低计数还是作图电路版本差异。
 
 可复用源码：
 

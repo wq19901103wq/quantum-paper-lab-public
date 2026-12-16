@@ -3605,6 +3605,93 @@ tolerance 3*sqrt(h^2 + q(1-q)/N) + 0.002*q with fresh seeds.
 
 
 
+## [colmenarez_me_d11_check.py](scripts/colmenarez_me_d11_check.py)
+
+Offline audit of the persistent Colmenarez S4 rotated-ME d=11 deviation.
+
+Uses only the Python standard library.  It reads the archived 55M-shot counts
+from results/colmenarez-highcount-20261216/metrics.json, checks the figure
+error-bar hypotheses and, when the author's Zenodo archive is present, directly
+inspects plot_main.py and the X/rotated/ME/d11/index=5 Stim circuit with
+zipfile.  No new sampling is performed.
+
+The archive is absent from some private Git snapshots because .upstream/ is
+git-ignored.  In that case the script records a transparent archive gap and
+uses previously archived circuit metadata; it never claims to have read the
+missing zip file.
+
+### `sha256_path(path: Path) -> str`
+
+
+
+### `read_json(path: Path)`
+
+
+
+### `write_json(path: Path, obj) -> None`
+
+
+
+### `poisson_tail_ge(k: int, lam: float) -> float`
+
+Stable P[X >= k] for X ~ Poisson(lam).
+
+### `poisson_cdf_le(k: int, lam: float) -> float`
+
+P[X <= k] = 1 - P[X >= k+1], accurate enough for the reported tail.
+
+### `parse_plot_main(text: str) -> dict`
+
+Extract error-bar formula, post-selection and sampling markers.
+
+### `_parse_gate_line(line: str)`
+
+
+
+### `parse_circuit(text: str, p_expected: float) -> dict`
+
+Pure-stdlib Stim subset audit: gates, layers, noise targets, readout.
+
+### `expected_table1(layout: str, scheme: str, d: int)`
+
+
+
+### `expected_noise_from_structure(d: int=11) -> dict`
+
+Inference from clean reference pattern and Table 1 (not a zip read).
+
+### `analyze_archive(path: Path, expected_sha: str | None=ARCHIVE_SHA) -> dict`
+
+Read plot_main.py and the target circuit directly from the author zip.
+
+### `load_evidence() -> dict`
+
+
+
+### `error_bar_diagnostics(point: dict, evidence: dict) -> dict`
+
+
+
+### `build_metrics(evidence: dict, archive_result: dict) -> dict`
+
+
+
+### `comparison_row(metrics: dict) -> dict`
+
+
+
+### `write_csv(path: Path, rows: list[dict]) -> None`
+
+
+
+### `build_run_record(metrics_path: Path, comparison_path: Path, archive_result: dict, command: list[str]) -> dict`
+
+
+
+### `main(argv=None, record_command: bool=True) -> int`
+
+
+
 ## [colmenarez_mirror.py](scripts/colmenarez_mirror.py)
 
 Cross-basis reset-noise test for the rotated UEA circuits.
