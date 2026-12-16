@@ -4994,6 +4994,26 @@
       "metrics_path": "directions/imaging-readout/results/detection-excess-20261216/metrics.json",
       "run_path": "directions/imaging-readout/results/detection-excess-20261216/run.json",
       "paper_reproduced": false
+    },
+    {
+      "id": "qec-dejmps-pools",
+      "direction": "qec",
+      "title": "Deutsch 图 2 与近边界的提纯倍率",
+      "summary": "图 2 的 11 点均达标。初始保真度从 0.50 到 0.55 时，全部整数池的倍率至多 793.425，比正文约千倍的中心值至少低 206.575。",
+      "limitations": "连续区间上界只适用于双方固定十轮，原文的倍率比较条件仍不明确。",
+      "metrics_path": "directions/qec/results/dejmps-pools-20261216/metrics.json",
+      "run_path": "directions/qec/results/dejmps-pools-20261216/run.json",
+      "paper_reproduced": false
+    },
+    {
+      "id": "control-neutral-continuum",
+      "direction": "control",
+      "title": "Duan、Wang 与 Kimble 图 3D 的相位与损失",
+      "summary": "原图 8 点都在解析下界之下。时变双原子的原图值为 0.075154，损失至少为 0.097476。改变初相位分布无法消除差异。",
+      "limitations": "结论限于等权活跃子集、指定脉冲和振幅衰减 a=1，不能确定作者实际使用的衰减约定。",
+      "metrics_path": "directions/control/results/neutral-continuum-20261216/metrics.json",
+      "run_path": "directions/control/results/neutral-continuum-20261216/run.json",
+      "paper_reproduced": false
     }
   ]
 }

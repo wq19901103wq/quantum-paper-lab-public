@@ -4300,6 +4300,57 @@ Two-sided 95% binomial Wilson score interval, without correction.
 
 
 
+## [dejmps_pools.py](scripts/dejmps_pools.py)
+
+Ten-round retention for all integer pools and a closed Werner interval; standard library only.
+
+### `ceil_div(n, d)`
+
+
+
+### `round_bounds(lo, hi, denominator, twirl)`
+
+Integer enclosures for each p_t, in units of 2^-72.
+
+Unnormalized Bell weights have one shared scale for both endpoints.
+The update has nonnegative coefficients, including after twirling.
+
+### `round_bounds.advance(w)`
+
+
+
+### `interval_cap(lo, hi, denominator)`
+
+
+
+### `continuous()`
+
+
+
+### `bin_expect(values, n, p)`
+
+Nonnegative sum, normalized mode-centered weights; no subtraction.
+
+### `backward(ps, maximum)`
+
+Return V_0(0..maximum); recursive support shrinks by two.
+
+### `linear_bound(ps)`
+
+
+
+### `certify(a)`
+
+
+
+### `regression()`
+
+
+
+### `run(output)`
+
+
+
 ## [dejmps_stopping.py](scripts/dejmps_stopping.py)
 
 Bound the ten-round DEJMPS/BBPSSW yield ratio and partition first hits.

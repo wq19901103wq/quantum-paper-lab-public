@@ -2791,6 +2791,20 @@
       "environment": "../control/.deps/bk98",
       "script": "scripts/detection_excess.py",
       "scope": "对七种算法或参数设置检验共享读出偏差与占据位点额外的线性、二次曝光项。"
+    },
+    {
+      "id": "qec-dejmps-pools",
+      "direction": "qec",
+      "environment": "../control/.deps/bk98",
+      "script": "scripts/dejmps_pools.py",
+      "scope": "对所有至少 1,024 对的输入池，比较 Werner 初态和双方均运行十轮时的期望留存率。"
+    },
+    {
+      "id": "control-neutral-continuum",
+      "direction": "control",
+      "environment": ".deps/bk98",
+      "script": "scripts/neutral_continuum.py",
+      "scope": "检验正文振幅衰减下的损失，逐点比较 2 至 5 个原子的静态和时变结果。"
     }
   ]
 }

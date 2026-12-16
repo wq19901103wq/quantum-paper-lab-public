@@ -1,0 +1,50 @@
+{
+  "experiment": {
+    "id": "qec-dejmps-pools",
+    "direction": "qec",
+    "script": "scripts/dejmps_pools.py",
+    "environment": "../control/.deps/bk98"
+  },
+  "date": "2026-12-16",
+  "status": "passed",
+  "status_scope": "execution",
+  "paper_reproduced": false,
+  "exit_code": 0,
+  "scope": "对所有至少 1,024 对的输入池，比较 Werner 初态和双方均运行十轮时的期望留存率。",
+  "result": "图 2 的 11 点均达标。初始保真度从 0.50 到 0.55 时，全部整数池的倍率至多 793.425，比正文约千倍的中心值至少低 206.575。",
+  "limitations": "连续区间上界只适用于双方固定十轮，原文的倍率比较条件仍不明确。",
+  "python": "Python 3.11.15",
+  "dependencies": "Python standard library",
+  "command": [
+    "python3",
+    "-B",
+    "scripts/dejmps_pools.py",
+    "--output",
+    "replay/dejmps-pools/metrics.json"
+  ],
+  "test_command": [
+    "python3",
+    "-B",
+    "-m",
+    "unittest",
+    "discover",
+    "-s",
+    "tests",
+    "-p",
+    "test_dejmps_pools.py"
+  ],
+  "sha256": {
+    "scripts/dejmps_pools.py": "4d72995a4f4b84651549f6f7fa90ef7e5d28d6a9c33fc402ad69f7c72aaac609",
+    "tests/test_dejmps_pools.py": "9b760903651aa2032e78c04f19fcf9cad858f145e3bc4ff619a8aeb30c895415",
+    "results/dejmps-pools-20261216/comparison.csv": "0519c44965184f7b5e7b245528f0ba2b2f5b3ac301f5801c8951555af9eef9cd",
+    "results/dejmps-pools-20261216/metrics.json": "6f303aa1983e2ab72c39229907ff2e23a643da397afc81834fe7a43d13314ca7",
+    "results/dejmps-pools-20261216/protocol.md": "0c8219b9dd06696ff4a4c00e7ca1431b995d047c5f63a1f20a2c5ad1dcc41366",
+    "scripts/dejmps_finite.py": "17f5b2f9a5d4842744ad0530cd34c0af7c7ae3380ca3c66044c24fd9cd3891e0",
+    "scripts/dejmps_stopping.py": "38278f16e2ea66046e9c7aead3efcbe86b024eb6436aef4158e1a1a7406c413a",
+    "results/dejmps-finite-20261216/metrics.json": "d9826eac2f634b5292a425765270cde0ed34a481c6184177feaa0e1fada97d50",
+    "results/dejmps-20261214/figure2.csv": "24be0de6eebf52f02a84aec5cc42c79b731ceb2c5ddb06c385ec112530d2f7c2"
+  },
+  "source_pdf_sha256": "9ccf117d76273260e1be51c9df3fcaa5adb91fae98a21a3e4000b360ceb0ff46",
+  "paper_id": "arxiv:quant-ph/9604039",
+  "reproduction_guide": "DEJMPS_POOLS_COMPARISON.md"
+}

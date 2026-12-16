@@ -6136,6 +6136,30 @@
       "topic_ids": [
         "imaging-readout"
       ]
+    },
+    {
+      "id": "dejmps-pools-comparison",
+      "path": "directions/qec/DEJMPS_POOLS_COMPARISON.md",
+      "title": "Deutsch 图 2 与近边界的提纯倍率",
+      "category": "implementation",
+      "summary": "对所有至少 1,024 对的输入池，比较 Werner 初态和双方均运行十轮时的期望留存率。",
+      "topic_ids": [
+        "noise-qec",
+        "reproduction-methods"
+      ]
+    },
+    {
+      "id": "neutral-continuum-comparison",
+      "path": "directions/control/NEUTRAL_CONTINUUM_COMPARISON.md",
+      "title": "Duan、Wang 与 Kimble 图 3D 的相位与损失",
+      "category": "implementation",
+      "summary": "检验正文振幅衰减下的损失，逐点比较 2 至 5 个原子的静态和时变结果。",
+      "topic_ids": [
+        "kimble-lab",
+        "neutral-atom-foundations",
+        "quantum-networks",
+        "reproduction-methods"
+      ]
     }
   ],
   "search_goal_groups": [
@@ -9259,7 +9283,8 @@
         "neutral-binary-comparison",
         "neutral-quadrature-comparison",
         "neutral-exchangeable-comparison",
-        "neutral-sampling-comparison"
+        "neutral-sampling-comparison",
+        "neutral-continuum-comparison"
       ],
       "relations": [
         {
@@ -9326,6 +9351,11 @@
           "catalog": "runs",
           "id": "control-neutral-sampling",
           "reason": "沿用六节点相位模型，按原子数枚举单次损失，并计算有限次抽样的均值分布。"
+        },
+        {
+          "catalog": "runs",
+          "id": "control-neutral-continuum",
+          "reason": "检验正文振幅衰减下的损失，逐点比较 2 至 5 个原子的静态和时变结果。"
         }
       ]
     },
@@ -10008,7 +10038,8 @@
         "mek-postselection-comparison",
         "bdsw-logical-comparison",
         "dejmps-bell-comparison",
-        "sivak-transfer-comparison"
+        "sivak-transfer-comparison",
+        "dejmps-pools-comparison"
       ],
       "relations": [
         {
@@ -10570,6 +10601,11 @@
           "catalog": "runs",
           "id": "qec-sivak-transfer",
           "reason": "把从原图得到的共同阈值用于三次本地训练，按相同轮次比较码距 13 和 15。"
+        },
+        {
+          "catalog": "runs",
+          "id": "qec-dejmps-pools",
+          "reason": "对所有至少 1,024 对的输入池，比较 Werner 初态和双方均运行十轮时的期望留存率。"
         }
       ]
     },
@@ -12182,7 +12218,9 @@
         "mek-postselection-comparison",
         "bdsw-logical-comparison",
         "dejmps-bell-comparison",
-        "sivak-transfer-comparison"
+        "sivak-transfer-comparison",
+        "dejmps-pools-comparison",
+        "neutral-continuum-comparison"
       ],
       "relations": [
         {
@@ -13364,6 +13402,16 @@
           "catalog": "runs",
           "id": "qec-sivak-transfer",
           "reason": "把从原图得到的共同阈值用于三次本地训练，按相同轮次比较码距 13 和 15。"
+        },
+        {
+          "catalog": "runs",
+          "id": "qec-dejmps-pools",
+          "reason": "对所有至少 1,024 对的输入池，比较 Werner 初态和双方均运行十轮时的期望留存率。"
+        },
+        {
+          "catalog": "runs",
+          "id": "control-neutral-continuum",
+          "reason": "检验正文振幅衰减下的损失，逐点比较 2 至 5 个原子的静态和时变结果。"
         }
       ]
     },
@@ -13990,7 +14038,8 @@
         "qnd-rotation-comparison",
         "broadband-window-comparison",
         "birnbaum-timing-comparison",
-        "zhang-axes-comparison"
+        "zhang-axes-comparison",
+        "neutral-continuum-comparison"
       ],
       "relations": [
         {
@@ -16109,6 +16158,11 @@
           "catalog": "runs",
           "id": "control-zhang-axes",
           "reason": "在真空输入及图 10 读数固定时，检验两个正交轴取不同增益能否解释全部 14 点。"
+        },
+        {
+          "catalog": "runs",
+          "id": "control-neutral-continuum",
+          "reason": "检验正文振幅衰减下的损失，逐点比较 2 至 5 个原子的静态和时变结果。"
         }
       ]
     },
@@ -16449,7 +16503,8 @@
         "duan-split-comparison",
         "cpf-linewidth-comparison",
         "broadband-window-comparison",
-        "zhang-axes-comparison"
+        "zhang-axes-comparison",
+        "neutral-continuum-comparison"
       ],
       "relations": [
         {
@@ -16926,6 +16981,11 @@
           "catalog": "runs",
           "id": "control-zhang-axes",
           "reason": "在真空输入及图 10 读数固定时，检验两个正交轴取不同增益能否解释全部 14 点。"
+        },
+        {
+          "catalog": "runs",
+          "id": "control-neutral-continuum",
+          "reason": "检验正文振幅衰减下的损失，逐点比较 2 至 5 个原子的静态和时变结果。"
         }
       ]
     },
@@ -21844,7 +21904,8 @@
         "neutral-binary-comparison",
         "neutral-quadrature-comparison",
         "neutral-exchangeable-comparison",
-        "neutral-sampling-comparison"
+        "neutral-sampling-comparison",
+        "neutral-continuum-comparison"
       ],
       "related_source_ids": [
         "kimble-author-feed"
@@ -28862,7 +28923,8 @@
         "dejmps-tolerance-comparison",
         "dejmps-chsh-comparison",
         "dejmps-finite-comparison",
-        "dejmps-bell-comparison"
+        "dejmps-bell-comparison",
+        "dejmps-pools-comparison"
       ],
       "version": "arXiv:quant-ph/9604039v1，1996-04-30",
       "reading_level": "selected-sections",

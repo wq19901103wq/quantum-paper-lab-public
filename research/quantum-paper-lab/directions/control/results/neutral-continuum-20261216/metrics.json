@@ -1,0 +1,271 @@
+{
+  "T": 210.0,
+  "analytic_printed": {
+    "a": 1,
+    "active_loss_lower": {
+      "1": "998001/6508832",
+      "2": "3992004/47955625",
+      "3": "36963/647522",
+      "4": "7984008/183846481",
+      "5": "4990005/142399688"
+    },
+    "comparison": [
+      {
+        "N": 2,
+        "curve": "static",
+        "difference_from_paper": 0.03133271952078968,
+        "excluded": true,
+        "gap_to_upper": 0.03111087651737671,
+        "lower": 0.09747606423068728,
+        "lower_fraction": "60851403395289/624270213160000",
+        "paper": 0.0661433447098976
+      },
+      {
+        "N": 2,
+        "curve": "moving",
+        "difference_from_paper": 0.02232248061293985,
+        "excluded": true,
+        "gap_to_upper": 0.02210063760952688,
+        "lower": 0.09747606423068728,
+        "lower_fraction": "60851403395289/624270213160000",
+        "paper": 0.07515358361774743
+      },
+      {
+        "N": 3,
+        "curve": "static",
+        "difference_from_paper": 0.031584503490069145,
+        "excluded": true,
+        "gap_to_upper": 0.03136266048665618,
+        "lower": 0.09585071509416472,
+        "lower_fraction": "77491219331506674699/808457393931579040000",
+        "paper": 0.06426621160409557
+      },
+      {
+        "N": 3,
+        "curve": "moving",
+        "difference_from_paper": 0.02315446936037632,
+        "excluded": true,
+        "gap_to_upper": 0.02293262635696335,
+        "lower": 0.09585071509416472,
+        "lower_fraction": "77491219331506674699/808457393931579040000",
+        "paper": 0.0726962457337884
+      },
+      {
+        "N": 4,
+        "curve": "static",
+        "difference_from_paper": 0.029162112752779128,
+        "excluded": true,
+        "gap_to_upper": 0.028940269749366157,
+        "lower": 0.08653412640465626,
+        "lower_fraction": "6430872167665421614040484297/74316023456375780638679120000",
+        "paper": 0.057372013651877135
+      },
+      {
+        "N": 4,
+        "curve": "moving",
+        "difference_from_paper": 0.022882249271550463,
+        "excluded": true,
+        "gap_to_upper": 0.022660406268137492,
+        "lower": 0.08653412640465626,
+        "lower_fraction": "6430872167665421614040484297/74316023456375780638679120000",
+        "paper": 0.0636518771331058
+      },
+      {
+        "N": 5,
+        "curve": "static",
+        "difference_from_paper": 0.026032120245955182,
+        "excluded": true,
+        "gap_to_upper": 0.02581027724254221,
+        "lower": 0.07569082331762754,
+        "lower_fraction": "160200816708917704932666084973652181/2116515710717718554740869484022912000",
+        "paper": 0.049658703071672354
+      },
+      {
+        "N": 5,
+        "curve": "moving",
+        "difference_from_paper": 0.022721540041177022,
+        "excluded": true,
+        "gap_to_upper": 0.02249969703776405,
+        "lower": 0.07569082331762754,
+        "lower_fraction": "160200816708917704932666084973652181/2116515710717718554740869484022912000",
+        "paper": 0.052969283276450514
+      }
+    ],
+    "single_only_n2": "998001/13017664",
+    "z_lower": "538588/10725"
+  },
+  "assumption": "independent activity 1/2 per atom; arbitrary joint phase law",
+  "baseline": {
+    "archived_32_mean": {
+      "half": {
+        "2": 0.07535061247813622,
+        "3": 0.07201085127868702,
+        "4": 0.0632922321823064,
+        "5": 0.053876092605952074
+      },
+      "printed": {
+        "2": 0.1408457772035633,
+        "3": 0.13567053277878824,
+        "4": 0.12016079887162054,
+        "5": 0.10302313251364917
+      }
+    },
+    "k6_discrete": {
+      "half": {
+        "2": 0.07561703286427907,
+        "3": 0.07212738111128733,
+        "4": 0.06318333369683801,
+        "5": 0.053697402481209855
+      },
+      "printed": {
+        "2": 0.14133787483032717,
+        "3": 0.13588820622032544,
+        "4": 0.1199581006203517,
+        "5": 0.10268678629314854
+      }
+    },
+    "k6_n2_difference_from_paper": {
+      "half": 0.0004634492465316331,
+      "printed": 0.06618429121257974
+    }
+  },
+  "inputs": {
+    "curves.csv": "results/neutral-gates-20261214/curves.csv",
+    "curves_sha256": "e159e6f48e8d1cb48c55ba07ccd963970bfe81585098f6a9a834c4b01938ce86",
+    "motion.csv": "results/neutral-gates-20261214/motion.csv",
+    "motion_sha256": "9632a9bf7f26283fc12590b36790a5aa4b727c667178a79f5df0ed8d2dace076",
+    "quadrature_metrics": "results/neutral-quadrature-20261216/metrics.json",
+    "quadrature_sha256": "8bca6b34e8cc27e649f0f1fa21eaccc21737272383cfcca33bd216f2fc6dad04"
+  },
+  "method": {
+    "energy_integral_bound": "integral E dt <= 4",
+    "hermite_residual": "midpoint defect + h^2 M2/32; L2 error <= 2*sqrt(T)*R",
+    "padding": 1e-09,
+    "phase_inequality": "|L(phi)-L(psi)| <= 8*sqrt(2a)*|phi-psi|"
+  },
+  "models": {
+    "half": {
+      "a": 0.5,
+      "n2_lower_by_grid": {
+        "1024": 0.048887057434130875,
+        "256": 0.012071520597710446,
+        "512": 0.036615212249575556
+      },
+      "role": "diagnostic",
+      "step_halving": {
+        "coarse_dt": 0.2,
+        "fine_dt": 0.1,
+        "max_n2_lower_change": 0.00010277593396920692,
+        "max_single_loss_change": 2.496934517481897e-08
+      },
+      "steps": {
+        "coarse": {
+          "K": 1024,
+          "continuous_single_lower": 0.09756856300032334,
+          "difference_from_paper": -0.026369302117585765,
+          "dt": 0.2,
+          "excluded": false,
+          "gap_to_upper": -0.02659114512099873,
+          "grid_min_single_lower": 0.1221122556064936,
+          "integrations": 1024,
+          "max_loss_error": 0.0003186669132427891,
+          "max_residual_bound": 1.5697108601866407e-05,
+          "n2_lower": 0.04878428150016167,
+          "phase_bound": 0.02454369260617026,
+          "phase_slope": 8.0,
+          "single_loss_max": 0.1227035183260881,
+          "single_loss_mean": 0.12253534064064686,
+          "single_loss_min": 0.12236716561894802
+        },
+        "fine": {
+          "K": 1024,
+          "continuous_single_lower": 0.09777411486826175,
+          "difference_from_paper": -0.026266526183616558,
+          "dt": 0.1,
+          "excluded": false,
+          "gap_to_upper": -0.02648836918702952,
+          "grid_min_single_lower": 0.12231780747443201,
+          "integrations": 1024,
+          "max_loss_error": 6.737860470548326e-05,
+          "max_residual_bound": 3.3206396935956707e-06,
+          "n2_lower": 0.048887057434130875,
+          "phase_bound": 0.02454369260617026,
+          "phase_slope": 8.0,
+          "single_loss_max": 0.12270354329540605,
+          "single_loss_mean": 0.12253536558093658,
+          "single_loss_min": 0.12236719052323422
+        }
+      }
+    },
+    "printed": {
+      "a": 1.0,
+      "n2_lower_by_grid": {
+        "1024": 0.09606444294746827,
+        "256": 0.04399940851592492,
+        "512": 0.07870943147028715
+      },
+      "role": "main",
+      "step_halving": {
+        "coarse_dt": 0.2,
+        "fine_dt": 0.1,
+        "max_n2_lower_change": 0.00021292527017746643,
+        "max_single_loss_change": 4.344257636956783e-08
+      },
+      "steps": {
+        "coarse": {
+          "K": 1024,
+          "continuous_single_lower": 0.1917030353545816,
+          "difference_from_paper": 0.02069793405954337,
+          "dt": 0.2,
+          "excluded": true,
+          "gap_to_upper": 0.020476091056130408,
+          "grid_min_single_lower": 0.22641305830894384,
+          "integrations": 1024,
+          "max_loss_error": 0.0006467682697697304,
+          "max_residual_bound": 1.6541746655078805e-05,
+          "n2_lower": 0.0958515176772908,
+          "phase_bound": 0.034710022954362235,
+          "phase_slope": 11.313708498984761,
+          "single_loss_max": 0.22752580166569353,
+          "single_loss_mean": 0.2272329809851006,
+          "single_loss_min": 0.22694016646567025
+        },
+        "fine": {
+          "K": 1024,
+          "continuous_single_lower": 0.19212888589493654,
+          "difference_from_paper": 0.020910859329720838,
+          "dt": 0.1,
+          "excluded": true,
+          "gap_to_upper": 0.020689016326307874,
+          "grid_min_single_lower": 0.22683890884929878,
+          "integrations": 1024,
+          "max_loss_error": 0.000133990964768641,
+          "max_residual_bound": 3.428916658336478e-06,
+          "n2_lower": 0.09606444294746827,
+          "phase_bound": 0.034710022954362235,
+          "phase_slope": 11.313708498984761,
+          "single_loss_max": 0.2275258451060252,
+          "single_loss_mean": 0.22723302433997383,
+          "single_loss_min": 0.2269402097288878
+        }
+      }
+    }
+  },
+  "paper_upper_n2": 0.0753754266211604,
+  "reference": {
+    "2": 0.07515358361774743,
+    "3": 0.0726962457337884,
+    "4": 0.0636518771331058,
+    "5": 0.052969283276450514
+  },
+  "scope": "Fig.3D N=2 phase grid and N=2..5 analytic bounds under NEUTRAL model",
+  "selected_excluded": true,
+  "selection": {
+    "K": 1024,
+    "criterion": "N=2 continuous lower > paper tolerance upper",
+    "dt": 0.1,
+    "model": "printed",
+    "tolerance_unchanged": true
+  },
+  "tolerance": 0.00022184300341296929
+}

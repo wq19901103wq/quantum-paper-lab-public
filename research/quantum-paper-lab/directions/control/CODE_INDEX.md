@@ -5325,6 +5325,49 @@ Convex hull exclusion; no conclusion from a failed point search.
 
 
 
+## [neutral_continuum.py](scripts/neutral_continuum.py)
+
+Continuous-phase lower bound for Fig. 3D of Duan, Wang & Kimble PRA 72, 032333.
+
+Single-active atoms are integrated over a K-node phase grid with RK4.  A
+piecewise cubic Hermite interpolant supplies both the integrated loss and an
+explicit continuous residual bound; a dissipative energy estimate turns the
+grid bound into a bound for every continuous phase.  For N=2 the two
+single-active subsets each carry weight 1/4 and the doubly-active loss is
+non-negative, so half of the minimum single-active loss is a universal lower
+bound.  Only the Python 3 standard library is used.  Run from
+directions/control:
+
+    python3 -B scripts/neutral_continuum.py --output replay/neutral-continuum/metrics.json
+
+### `load_quadrature_source()`
+
+
+
+### `hermite_b_integral(b0, A1, A2, A3)`
+
+Integral over s in [0,1] of (b0 + A1 s + A2 s^2 + A3 s^3)^2.
+
+### `integrate_single(a, dt, phase, dense=False)`
+
+RK4 plus Hermite residual bound for one active atom at one phase.
+
+### `_stats(values, a, k)`
+
+
+
+### `analytic_bounds(refs, tol)`
+
+Independent of the ODE grid. See the report for the norm inequalities.
+
+### `evaluate(k=K, dt=FINE_DT, coarse_dt=COARSE_DT, models=MODELS)`
+
+
+
+### `run(output)`
+
+
+
 ## [neutral_exchangeable.py](scripts/neutral_exchangeable.py)
 
 Exchangeable 5-atom phase hull on K=6 grid for Fig.3D; stdlib only.

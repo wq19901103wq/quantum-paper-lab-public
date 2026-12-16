@@ -1,0 +1,50 @@
+{
+  "experiment": {
+    "id": "control-neutral-continuum",
+    "direction": "control",
+    "script": "scripts/neutral_continuum.py",
+    "environment": ".deps/bk98"
+  },
+  "date": "2026-12-16",
+  "status": "passed",
+  "status_scope": "execution",
+  "paper_reproduced": false,
+  "exit_code": 0,
+  "scope": "检验正文振幅衰减下的损失，逐点比较 2 至 5 个原子的静态和时变结果。",
+  "result": "原图 8 点都在解析下界之下。时变双原子的原图值为 0.075154，损失至少为 0.097476。改变初相位分布无法消除差异。",
+  "limitations": "结论限于等权活跃子集、指定脉冲和振幅衰减 a=1，不能确定作者实际使用的衰减约定。",
+  "python": "Python 3.11.15",
+  "dependencies": "Python standard library",
+  "command": [
+    "python3",
+    "-B",
+    "scripts/neutral_continuum.py",
+    "--output",
+    "replay/neutral-continuum/metrics.json"
+  ],
+  "test_command": [
+    "python3",
+    "-B",
+    "-m",
+    "unittest",
+    "discover",
+    "-s",
+    "tests",
+    "-p",
+    "test_neutral_continuum.py"
+  ],
+  "sha256": {
+    "scripts/neutral_continuum.py": "39f85c26cec874d241ddc394966e3c0a816f7e01372c2866af02b650c41ac47b",
+    "tests/test_neutral_continuum.py": "9a19b30e53b45877b0b9d84a7ca6be975a57d7dfcb40bd3866234e71699dc60a",
+    "results/neutral-continuum-20261216/comparison.csv": "caf478975c3dc87384405b33e2dc37e3eaa8a85b040eaa5fada3d1f84875e480",
+    "results/neutral-continuum-20261216/metrics.json": "4cc541c7f51cbc8d1764467f6a94e99a2dedb139727116cefcafe3d9eef4fc6d",
+    "results/neutral-continuum-20261216/protocol.md": "c11ad2cb22f4da4a32c94fa389e48b3f4c51d9f888d31f2c9bddf3ecf3ef53ff",
+    "scripts/neutral_motion_grid.py": "84c2a7056f1fadb4024ab2f944df3f0eb0d84485716861a27fdac03e448fff7e",
+    "results/neutral-gates-20261214/curves.csv": "e159e6f48e8d1cb48c55ba07ccd963970bfe81585098f6a9a834c4b01938ce86",
+    "results/neutral-gates-20261214/motion.csv": "9632a9bf7f26283fc12590b36790a5aa4b727c667178a79f5df0ed8d2dace076",
+    "results/neutral-quadrature-20261216/metrics.json": "8bca6b34e8cc27e649f0f1fa21eaccc21737272383cfcca33bd216f2fc6dad04"
+  },
+  "source_pdf_sha256": "2b32440ed910e58ab43af20d5b76d29d5e54a6c1c4b8a935a5a2a4e51ff91a8e",
+  "paper_id": "doi:10.1103/PhysRevA.72.032333",
+  "reproduction_guide": "NEUTRAL_CONTINUUM_COMPARISON.md"
+}
