@@ -1,0 +1,58 @@
+{
+  "experiment": {
+    "id": "qec-smith-smolin",
+    "direction": "qec",
+    "environment": ".venv",
+    "script": "scripts/smith_smolin.py",
+    "scope": "在相同物理信道下比较两组级联重复码与散列、单层和双层三条基线。"
+  },
+  "date": "2026-12-17",
+  "status": "passed",
+  "status_scope": "execution",
+  "exit_code": 0,
+  "paper_id": "arxiv:quant-ph/0604107",
+  "paper_reproduced": false,
+  "scope": "在相同物理信道下比较两组级联重复码与散列、单层和双层三条基线。",
+  "result": "图 2 两族重复码的 44 个折点、正文两个约数和三条基线中的两条达标。扫描范围内最高阈值分别位于外码长 19 和 16。",
+  "limitations": "单层五比特码基线超差。该线与 5 in 1 的原图容差区间不相交。图 1 未复现。",
+  "python": "Python 3.11.15",
+  "dependencies": "Python standard library",
+  "command": [
+    "python3",
+    "-B",
+    "scripts/smith_smolin.py",
+    "--output",
+    "results/smith-smolin-20261217/metrics.json"
+  ],
+  "test_command": [
+    "python3",
+    "-B",
+    "-m",
+    "unittest",
+    "discover",
+    "-s",
+    "tests",
+    "-p",
+    "test_smith_smolin.py"
+  ],
+  "source_pdf_sha256": "7a15907271d31a6351c085bebc61c8902e4c574ddae186a211aa5d6ff40ac496",
+  "sha256": {
+    "scripts/smith_smolin.py": "1040d33b6ac68ed0cd1e764aec4bb589d5d24833c7c28061c3093227c76d9fb1",
+    "tests/test_smith_smolin.py": "249e2ac915003afc82242653db211cdba97c9d1e5ffae910b8fed5334efac614",
+    "results/smith-smolin-20261217/metrics.json": "e4016071ff7f975cc1ffaa87887c8654ff7f1d3b2c054349e23a59b8ce34131e",
+    "results/smith-smolin-20261217/comparison.csv": "0a98f3ba73b9e7ab022add837aeb2da299251d4a1b94359de0ed77ada185a5d2",
+    "results/smith-smolin-20261217/protocol.md": "3cc827a303b94e16377037a18ef7e5b965a335894ea424d5c7e649a5807e6438",
+    "scripts/cat_capacity.py": "f665914bb3917154cf1b4eea489ec523841da300f108898fd67bd086f43da01a",
+    "results/smith-smolin-20261217/comparison.png": "b4714439a67ea51e1986345dade2bcd7bb0886c9b7a79c26128e883b72c65225"
+  },
+  "reproduction_guide": "SMITH_SMOLIN_COMPARISON.md",
+  "plot_command": [
+    "python3",
+    "-B",
+    "scripts/smith_smolin.py",
+    "--output",
+    "results/smith-smolin-20261217/metrics.json",
+    "--plot"
+  ],
+  "plot_dependency": "matplotlib 3.9.4"
+}

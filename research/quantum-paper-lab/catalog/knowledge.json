@@ -6383,6 +6383,17 @@
         "noise-qec",
         "reproduction-methods"
       ]
+    },
+    {
+      "id": "smith-smolin-comparison",
+      "path": "directions/qec/SMITH_SMOLIN_COMPARISON.md",
+      "title": "Smith 与 Smolin 图 2 的零速率阈值",
+      "category": "implementation",
+      "summary": "在相同物理信道下比较两组级联重复码与散列、单层和双层三条基线。",
+      "topic_ids": [
+        "noise-qec",
+        "reproduction-methods"
+      ]
     }
   ],
   "search_goal_groups": [
@@ -10291,7 +10302,8 @@
         "sivak-distances-comparison",
         "zen-weights-comparison",
         "fern-whaley-comparison",
-        "fern-css-comparison"
+        "fern-css-comparison",
+        "smith-smolin-comparison"
       ],
       "relations": [
         {
@@ -10883,6 +10895,11 @@
           "catalog": "runs",
           "id": "qec-fern-css",
           "reason": "按原文二分量映射迭代，比较对角输入与单位圆边界的临界值。"
+        },
+        {
+          "catalog": "runs",
+          "id": "qec-smith-smolin",
+          "reason": "在相同物理信道下比较两组级联重复码与散列、单层和双层三条基线。"
         }
       ]
     },
@@ -12553,7 +12570,8 @@
         "zen-weights-comparison",
         "w-cohorts-comparison",
         "fern-whaley-comparison",
-        "fern-css-comparison"
+        "fern-css-comparison",
+        "smith-smolin-comparison"
       ],
       "relations": [
         {
@@ -13785,6 +13803,11 @@
           "catalog": "runs",
           "id": "qec-fern-css",
           "reason": "按原文二分量映射迭代，比较对角输入与单位圆边界的临界值。"
+        },
+        {
+          "catalog": "runs",
+          "id": "qec-smith-smolin",
+          "reason": "在相同物理信道下比较两组级联重复码与散列、单层和双层三条基线。"
         }
       ]
     },
@@ -31384,6 +31407,30 @@
         "role": "main",
         "pages": 12,
         "sha256": "9119765ac810815f76be536b0ab3cfd20a2a3f9a315c376466c124522af65817"
+      }
+    },
+    {
+      "id": "arxiv:quant-ph/0604107",
+      "kind": "research-paper",
+      "title": "Degenerate Quantum Codes for Pauli Channels",
+      "authors": [
+        "Graeme Smith",
+        "John A. Smolin"
+      ],
+      "url": "https://arxiv.org/abs/quant-ph/0604107",
+      "read_scope": "选读第 2 页式 (5)–(6)、第 3 页图 2 及相邻正文。",
+      "paper_id": "arxiv:quant-ph/0604107",
+      "document_ids": [
+        "smith-smolin-comparison"
+      ],
+      "version": "arXiv:quant-ph/0604107v2，2006-12-23",
+      "reading_level": "selected-sections",
+      "reading_url": "https://arxiv.org/pdf/quant-ph/0604107v2",
+      "reading_date": "2026-12-17",
+      "reading_file": {
+        "role": "main",
+        "pages": 4,
+        "sha256": "7a15907271d31a6351c085bebc61c8902e4c574ddae186a211aa5d6ff40ac496"
       }
     }
   ],
