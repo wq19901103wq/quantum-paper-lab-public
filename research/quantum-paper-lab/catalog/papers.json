@@ -5691,25 +5691,27 @@
       "paper_reproduced": false,
       "code": [],
       "author_code_status": "not_confirmed",
-      "reusable_part": "对三类噪声逐码长求条件逻辑熵为一比特的根，另算无限码长临界值。",
-      "missing_conditions": "直接散列的退极化阈值和两个无限长阈值超差。尚未覆盖多层级联与蒙特卡洛结果。",
-      "comparison_notes": "第 5 页表 III、第 7 页命题 3。判据与预算见随运行保存的 protocol.md。",
+      "reusable_part": "对三类噪声逐码长求条件逻辑熵为一比特的根，另算无限码长临界值。 保留全部综合征，对照五位内码、不同外码长度的阈值和直接散列基线。",
+      "missing_conditions": "直接散列的退极化阈值和两个无限长阈值超差。 图 2 与表 V 在外码长 51 处不相容。未覆盖追加五比特完美码的蒙特卡洛。",
+      "comparison_notes": "第 5 页表 III、第 7 页命题 3。判据与预算见随运行保存的 protocol.md。 第 5 页图 2、第 6 页表 V 前五行。",
       "sources": [
         {
           "id": "arxiv:0708.1597",
           "type": "preprint",
           "url": "https://arxiv.org/pdf/0708.1597v3",
           "version": "arXiv:0708.1597v3，2008-10-08",
-          "location": "第 5 页表 III、第 7 页命题 3"
+          "location": "第 5 页表 III、第 7 页命题 3、第 5 页图 2、第 6 页表 V 前五行"
         }
       ],
       "document_ids": [
-        "fern-whaley-comparison"
+        "fern-whaley-comparison",
+        "fern-depolarizing-comparison"
       ],
       "experiments": [
-        "qec-fern-whaley"
+        "qec-fern-whaley",
+        "qec-fern-depolarizing"
       ],
-      "implementation_summary": "表 III 有 27/30 格达标。三类信道在 n=1…9 的最高阈值分别来自 n=5、7、1。"
+      "implementation_summary": "表 III 有 27/30 格达标。三类信道在 n=1…9 的最高阈值分别来自 n=5、7、1。 表 V 前五行中四行达标。外码长 51 时阈值为 6.37338273005%，图 2 的 81 点中 10 点达标。"
     },
     {
       "id": "arxiv:quant-ph/0409084",

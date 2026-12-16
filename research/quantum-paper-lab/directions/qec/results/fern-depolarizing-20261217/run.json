@@ -1,0 +1,62 @@
+{
+  "experiment": {
+    "id": "qec-fern-depolarizing",
+    "direction": "qec",
+    "environment": ".venv",
+    "script": "scripts/fern_depolarizing.py",
+    "scope": "保留全部综合征，对照五位内码、不同外码长度的阈值和直接散列基线。"
+  },
+  "date": "2026-12-17",
+  "status": "passed",
+  "status_scope": "execution",
+  "exit_code": 0,
+  "paper_id": "arxiv:0708.1597",
+  "paper_reproduced": false,
+  "scope": "保留全部综合征，对照五位内码、不同外码长度的阈值和直接散列基线。",
+  "result": "表 V 前五行中四行达标。外码长 51 时阈值为 6.37338273005%，图 2 的 81 点中 10 点达标。",
+  "limitations": "图 2 与表 V 在外码长 51 处不相容。未覆盖追加五比特完美码的蒙特卡洛。",
+  "python": "Python 3.11.15",
+  "dependencies": "Python standard library; Matplotlib 3.9.4 for the optional plot",
+  "command": [
+    "python3",
+    "-B",
+    "scripts/fern_depolarizing.py",
+    "--output",
+    "replay/fern-depolarizing/metrics.json"
+  ],
+  "test_command": [
+    "python3",
+    "-B",
+    "-m",
+    "unittest",
+    "discover",
+    "-s",
+    "tests",
+    "-p",
+    "test_fern_depolarizing.py"
+  ],
+  "source_pdf_sha256": "931f38c6798ddbb80e069b4bb427a050d74e464dee62a3318f36a9031f438a26",
+  "sha256": {
+    "scripts/fern_depolarizing.py": "48c77ae38147cbc456a8d567bdaafc18f4c54b074ccc8a0300e3c13fd1d16d30",
+    "tests/test_fern_depolarizing.py": "ddbf544dfa8fccf35d4db42d820babd5d27509146c133cbc5446d1fef453c8ee",
+    "results/fern-depolarizing-20261217/metrics.json": "93d529667fd03bae81e02d0d95ac3f41579fc749d03999b1a56eff66beb7329c",
+    "results/fern-depolarizing-20261217/comparison.csv": "aec110b154e66d383bb494d24b28798cdad8534695c98947373d713372eb9674",
+    "results/fern-depolarizing-20261217/protocol.md": "2697bbf3162a8ed613b4eb75dfbfe17038465d114a9e9ea6e3a0175367120f89",
+    "scripts/cat_capacity.py": "f665914bb3917154cf1b4eea489ec523841da300f108898fd67bd086f43da01a",
+    "scripts/smith_smolin.py": "1040d33b6ac68ed0cd1e764aec4bb589d5d24833c7c28061c3093227c76d9fb1",
+    "results/fern-depolarizing-20261217/comparison.png": "f62cf15d1c437cadba3d38983c914dd999733b13dd52a17bd1cfb2d4cdd7d2f0"
+  },
+  "reproduction_guide": "FERN_DEPOLARIZING_COMPARISON.md",
+  "plot_command": [
+    "python3",
+    "-B",
+    "scripts/fern_depolarizing.py",
+    "--output",
+    "replay/fern-depolarizing/metrics.json",
+    "--plot"
+  ],
+  "depol_eps_sha256": {
+    "v2": "4372227d57c834b0ea0f28fb9e09e64693364d6fb1891dbc86eea704b708f88d",
+    "v3": "299803fbc72a859af3f377b8943bec0c029fa16d90e4b6e03abb9dd3f6880f03"
+  }
+}

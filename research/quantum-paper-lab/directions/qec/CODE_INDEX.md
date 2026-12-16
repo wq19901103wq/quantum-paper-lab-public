@@ -5292,6 +5292,83 @@ Largest angle reaching the identity target within the given depth.
 
 
 
+## [fern_depolarizing.py](scripts/fern_depolarizing.py)
+
+Fern--Whaley Fig. 2 and Table V depolarizing thresholds (exact, no sampling).
+
+The logical conditional entropy is evaluated with all syndromes retained.
+Only Python's standard library and the repository's exact small-code routines
+are used.  Paper numbers are comparison targets, never calculation inputs.
+
+### `figure_vertices()`
+
+Return the 81 supplied depol.eps vertices, keyed by outer length.
+
+### `paper_probability(y)`
+
+Map a depol.eps ordinate to probability p per nonidentity Pauli.
+
+### `binary_entropy_log_ratio(log_ratio)`
+
+H_2(sigmoid(log_ratio)), evaluated without an overflowing exponential.
+
+### `inner_channels(inner, p)`
+
+Return zero-syndrome parameters and nonzero-syndrome bias masses.
+
+For the zero inner syndrome, t,u are the two outer-bit masses and d0,d1
+are their corresponding Z contrasts.  Each nonzero entry is
+(probability of that syndrome class, conditional Z bias).
+
+### `x_conditional_entropy(outer, channels)`
+
+H(X|S), averaged over every inner and outer syndrome.
+
+### `z_conditional_entropy(outer, channels, tolerance=ENTROPY_TOLERANCE)`
+
+H(Z|X,S) using even posterior-bias moments and a rigorous tail bound.
+
+If b is the logical parity bias, 1-h2((1-b)/2) equals
+sum_k b**(2k)/(log(2)*2k*(2k-1)).  Independence conditioned on X,S turns
+the 2k-th moment into (a_2k+c_2k)**m.  Both a_e and c_e are nonincreasing
+for even e, which supplies the stopping bound below.
+
+### `logical_conditional_entropy(inner, outer, p, details=False)`
+
+Average H(X,Z|all syndromes), via H(X|S)+H(Z|X,S).
+
+### `decomposed_rate(inner, outer, p)`
+
+
+
+### `threshold(inner, outer, direct=False)`
+
+Bisect the zero-rate point in p=.06..07 without paper initializers.
+
+### `comparison_row(inner, outer, paper_p, tolerance, source, kind, calculated_p, tolerance_f=None, **extra)`
+
+
+
+### `small_scale_cross_check()`
+
+Compare the entropy decomposition with two independent exact routines.
+
+### `calculate()`
+
+
+
+### `write_results(output, result)`
+
+
+
+### `plot(result, path)`
+
+
+
+### `main()`
+
+
+
 ## [fern_whaley.py](scripts/fern_whaley.py)
 
 Exact syndrome-entropy thresholds for Fern & Whaley Table III.
