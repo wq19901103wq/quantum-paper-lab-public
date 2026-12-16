@@ -1353,3 +1353,5 @@ AtomFlow 原文表 I 的重排与出包耗时为 22.3 ms（100 MHz 下 2,230,000
 **先检查表格和曲线是否给同一个量留下了共同区间。** Fern 与 Whaley 的表 V 阈值换到图 2 后，外码长 51 的纵坐标相差 56.66 个单位，半线宽只有 2.5。外码长 30 和 84 的顺序也与精算相反。用条件熵链式法则把长码的奇偶分布化成单块偶矩的幂，再在最大偏差处和峰值附近改用有限求和，六个根的熵残差都低于 7×10⁻¹⁵ 比特。初稿把每种 Pauli 的 p 误标为总概率，并在输出里从 p 反推原表 F。核对独立印数后已改回逐列对照，计算和通过数不变。 [原文对照](../directions/qec/FERN_DEPOLARIZING_COMPARISON.md) · [逐项差值](../directions/qec/results/fern-depolarizing-20261217/comparison.csv)
 
 **先读每个子图对应的网络规模，再复用训练命令。** Yan 图 3a 的全部码距都使用 Large，表 9 的码距 3 却使用 Small。初次沿用宽度比例 0.5 的程序跑出了 129,161 个参数。核对图注后暂停，保留 76 轮历史。重新按表 5 和作者模型构造得到 513,553 个参数，并从头初始化。表 11 的统一 dropout 还需要和残差块、分类头的实际值分开核对。当前已核对同批 MWPM，网络选模结果需等三个种子全数完成。[图 3a 条件和基线](../directions/qec/YAN_CNN_COMPARISON.md) · [小网络记录](../directions/qec/results/yan-large-d3-100k-20261217/small-history.json)
+
+**先拼接原图线段，再逐点识别重描的路径。** Rahn 等的 MATLAB 图把相对位移按栈顺序保存。初稿在走完一段后用当前横坐标判断整条线是否结束，拼接时同一横坐标出现了冲突的纵坐标。改为检查已收集的点是否到达左边界，段间共享顶点只计一次。图 5 的第四层曲线有两次完整描画，1,201 个坐标逐一相等，故只计一次。最后用全网格对照仿真，单独枚举二阶错误确认近似系数。 [原文对照](../directions/qec/RAHN_CURVES_COMPARISON.md) · [逐项差值](../directions/qec/results/rahn-curves-20261217/comparison.csv)

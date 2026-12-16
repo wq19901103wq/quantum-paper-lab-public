@@ -8235,6 +8235,74 @@ metrics.json.  The metrics payload never records the output path.
 
 
 
+## [rahn_curves.py](scripts/rahn_curves.py)
+
+Recompute Rahn, Doherty and Mabuchi v1 figures 3--6 exactly.
+
+The input is the complete set of integer MATLAB EPS vertices extracted in
+references/rahn-v1/curves.csv.  Only plotting needs Matplotlib. There is no
+fitting, sampling, translation, point removal, or tolerance adjustment occurs.
+
+### `class ReferencePoint()`
+
+
+
+### `_eigenvalue(value)`
+
+Return a finite Pauli eigenvalue in its physical interval [-1, 1].
+
+### `_channel(values)`
+
+
+
+### `bit_flip(values)`
+
+Equation (38): the three-bit bit-flip code map bf([x,y,z]).
+
+### `phase_flip(values)`
+
+Equation (39): the three-bit phase-flip code map pf([x,y,z]).
+
+### `shor(values)`
+
+Equations (40)--(41): Shor encoding is pf after bf.
+
+### `z_map(z)`
+
+The symmetric Shor Z-axis map R(z) = (1.5*z - 0.5*z**3)**3.
+
+### `height(figure)`
+
+
+
+### `tolerance_units(figure, curve)`
+
+The protocol's original half-line-width tolerance, in EPS units.
+
+### `calculated_value(figure, curve, index)`
+
+Evaluate one named curve at its original, untranslated grid index.
+
+### `load_reference(path=DEFAULT_REFERENCE)`
+
+Read and validate every expected EPS vertex without dropping duplicates.
+
+### `compare(reference_path=DEFAULT_REFERENCE)`
+
+Return compact metrics and all full-precision per-point comparisons.
+
+### `write_results(output, metrics, rows)`
+
+Write compact JSON and a separate complete, round-trippable CSV.
+
+### `plot_results(path, rows)`
+
+Plot each calculation and a legible subset of the original vertices.
+
+### `main()`
+
+
+
 ## [read_graphqec_matching.py](scripts/read_graphqec_matching.py)
 
 Read the d=5 through d=11 closed markers on the lower left of S1 (Poppler 26.06).

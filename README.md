@@ -12,11 +12,15 @@
 
 ## 仿真复现进展
 
-五个方向共登记 [70 篇论文](research/quantum-paper-lab/PAPERS.md)，**42 篇有仿真复现成果，其中 4 篇整篇达标、38 篇部分复现**。整篇达标要求模型、方法、基线、训练预算和结果选取规则与原文一致。部分复现按论文去重，下表的 37 篇加上单列的 [Sivak 等的图 5c](#图-5c-的规模效应)，每篇只算一次。公开实验数据的离线重算另列。
+五个方向共登记 [70 篇论文](research/quantum-paper-lab/PAPERS.md)，**42 篇有仿真复现成果，其中 5 篇整篇达标、37 篇部分复现**。整篇达标要求模型、方法、基线、训练预算和结果选取规则与原文一致。部分复现按论文去重，下表的 36 篇加上单列的 [Sivak 等的图 5c](#图-5c-的规模效应)，每篇只算一次。公开实验数据的离线重算另列。
 
-按运行进度统计，65 篇已有运行记录，包含整篇达标的 4 篇、运行了参考实现的 40 篇、跑通部分作者工程的 16 篇和跑通配套基线的 5 篇。其余 3 篇还缺实现条件，2 篇是背景或综述。可查阅 [526 条运行记录](research/quantum-paper-lab/catalog/runs.json)、[复算示例](research/quantum-paper-lab/docs/REPRODUCTION_DIAGNOSIS.md)和[外部依赖说明](SYNC_SCOPE.md)。
+按运行进度统计，65 篇已有运行记录，包含整篇达标的 5 篇、运行了参考实现的 39 篇、跑通部分作者工程的 16 篇和跑通配套基线的 5 篇。其余 3 篇还缺实现条件，2 篇是背景或综述。可查阅 [527 条运行记录](research/quantum-paper-lab/catalog/runs.json)、[复算示例](research/quantum-paper-lab/docs/REPRODUCTION_DIAGNOSIS.md)和[外部依赖说明](SYNC_SCOPE.md)。
 
 ### 整篇仿真达标
+
+**[Rahn 等，级联码的存储阈值，图 3 至 6 和表 I](research/quantum-paper-lab/directions/qec/RAHN_CURVES_COMPARISON.md)**。四种码中，五比特码容许的总错误率最高，阈值为 **0.137628**，原文为 0.1376。Shor 和 Shor′ 的最低阶估计同为 0.0625，但精确阈值分别是 0.074777 和 0.112069。图中 16,414 个折点、表 I 的 10 项和正文的 8 项数值均通过。
+
+[四图对照](research/quantum-paper-lab/directions/qec/results/rahn-curves-20261217/comparison.png) · [逐点差值](research/quantum-paper-lab/directions/qec/results/rahn-curves-20261217/comparison.csv) · [表 I 和低阶估计](research/quantum-paper-lab/directions/qec/RAHN_COMPARISON.md) · [仿真代码](research/quantum-paper-lab/directions/qec/scripts/rahn_curves.py)
 
 **[Bravyi–Kitaev 魔态蒸馏，图 2、3](research/quantum-paper-lab/directions/qec/BRAVYI_KITAEV_COMPARISON.md)**。在理想 Clifford 操作和独立输入下，两套主协议的输入错误率阈值分别为 **17.2673%（五进一）** 和 **14.1480%（十五进一）**。同样从 15% 的错误率出发，蒸馏成功后，前者降至 13.17%，后者升至 16.75%。两套协议制备不同的目标态，各自与未经蒸馏的输入比较。
 
@@ -40,7 +44,6 @@
 | --- | --- |
 | [Fern，自适应级联的临界噪声](research/quantum-paper-lab/directions/qec/FERN_ADAPTIVE_COMPARISON.md) | 表 III、IV 前三级通过 10/12 格，两个编码层均通过。两处超差来自同一个未编码基线。 [逐项结果](research/quantum-paper-lab/directions/qec/results/fern-adaptive-20261217/comparison.csv) |
 | [Shor 与 Smolin，分块纯化的保真度阈值](research/quantum-paper-lab/directions/qec/SHOR_SMOLIN_COMPARISON.md) | 表 II 通过 9/14 项，块长 5 的保真度阈值为 0.809643912，原文 0.8096。图 3 通过 609/832 点。 [逐项结果](research/quantum-paper-lab/directions/qec/results/shor-smolin-20261217/comparison.csv) |
-| [Rahn 等，级联码的存储阈值](research/quantum-paper-lab/directions/qec/RAHN_COMPARISON.md) | 表 I 的 10 项和正文的 8 项均通过。五比特码阈值 0.137628，原文 0.1376。最低阶估计低了 27.34%。 [逐项结果](research/quantum-paper-lab/directions/qec/results/rahn-20261217/comparison.csv) |
 | [Smith 与 Smolin 图 2 的零速率阈值](research/quantum-paper-lab/directions/qec/SMITH_SMOLIN_COMPARISON.md) | 图 2 的 44 个折点、两项正文约数和 2/3 条基线达标。单层五比特码的水平线和等价折点相差 4.46×10⁻⁶。[曲线与差值](research/quantum-paper-lab/directions/qec/results/smith-smolin-20261217/comparison.png) [逐项结果](research/quantum-paper-lab/directions/qec/results/smith-smolin-20261217/comparison.csv) |
 | [Fern 等的七比特码收敛边界](research/quantum-paper-lab/directions/qec/FERN_CSS_COMPARISON.md) | 单位圆临界角为 0.383571771 弧度，原文约 0.383572。对应的边界坐标也达标。轴上临界值、导数与一阶系数超差。 [逐项结果](research/quantum-paper-lab/directions/qec/results/fern-css-20261217/comparison.csv) |
 | [Fern 与 Whaley 表 III 的位翻转码阈值](research/quantum-paper-lab/directions/qec/FERN_WHALEY_COMPARISON.md) | 30 格中 27 格达标。退极化信道以 5 位码最佳，阈值 6.345202934876%，原文 6.34520293%。直接散列和两个无限长阈值超差。 [逐项结果](research/quantum-paper-lab/directions/qec/results/fern-whaley-20261217/comparison.csv) [表 V 前五行通过四行，图 2 通过 10/81 点。](research/quantum-paper-lab/directions/qec/FERN_DEPOLARIZING_COMPARISON.md) |

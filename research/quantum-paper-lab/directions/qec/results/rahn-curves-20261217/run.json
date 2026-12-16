@@ -1,0 +1,71 @@
+{
+  "experiment": {
+    "id": "qec-rahn-curves",
+    "direction": "qec",
+    "environment": ".venv",
+    "script": "scripts/rahn_curves.py",
+    "scope": "对照三位位翻转码、Shor 码和未编码信道，检查四层级联与单层映射的交点。"
+  },
+  "date": "2026-12-17",
+  "status": "passed",
+  "status_scope": "execution",
+  "exit_code": 0,
+  "paper_id": "arxiv:quant-ph/0206061",
+  "paper_reproduced": false,
+  "scope": "对照三位位翻转码、Shor 码和未编码信道，检查四层级联与单层映射的交点。",
+  "result": "图 3 至 6 的 14 条曲线共 16,414 点全部通过，最大绝对差为 0.00024845。独立枚举得到四个二阶系数，与原文完全相同。",
+  "limitations": "整篇判断另计 qec-rahn 的表 I 和正文低阶估计。曲线的原值来自原图整数坐标。",
+  "python": "Python 3.11.15",
+  "dependencies": "Python standard library; Matplotlib 3.9.4 for the optional plot",
+  "command": [
+    "python3",
+    "-B",
+    "scripts/rahn_curves.py",
+    "--output",
+    "replay/rahn-curves/metrics.json"
+  ],
+  "test_command": [
+    "python3",
+    "-B",
+    "-m",
+    "unittest",
+    "discover",
+    "-s",
+    "tests",
+    "-p",
+    "test_rahn*.py"
+  ],
+  "source_pdf_sha256": "c28facdffec79c0b00b0d50d0b3ccecdcb118236e23dfb6e90d2a6c45b8c3428",
+  "sha256": {
+    "scripts/rahn_curves.py": "c41272806facf34a2bb205f3dc8e8b62e0c23443907640046b60b892ba827ac1",
+    "tests/test_rahn_curves.py": "ebabf6887befda7f972705767c7496f11c2423bf1c54020e2516f0a8ac9ee49a",
+    "results/rahn-curves-20261217/metrics.json": "409906aae04fbb078e3d4e29d60aa3d17d039c8687239baee700ff8aef7c3ae4",
+    "results/rahn-curves-20261217/comparison.csv": "df6aea100fd1cb55e32ffccef03f92b9d259ce84aed56f0799f27dc7a0acf446",
+    "results/rahn-curves-20261217/protocol.md": "29990ed457edb9abc15967347915733a13546f52ad08f479292e069674c56421",
+    "scripts/rahn.py": "f7a95fb9dba2e1e861897c11daa2e6585bf3feda50f301982a7f163d3b94109b",
+    "tests/test_rahn.py": "44f2bb1f454e0364e2120610a50db02ec32871fbab40dc648b9074707907edae",
+    "tests/test_rahn_paper.py": "6e52df559e0aec7e6dabe0aadfabcff5b200124f8079f8794d28ee2807a208b7",
+    "references/rahn-v1/extract.py": "750301edfa2a4b90107d3582fd916c39f57d18ddb34f52101dd1c2566b070e70",
+    "references/rahn-v1/curves.csv": "9f5602ea7148f182845499faddb950dd3a7043e2d73823e0687fc59c0b4b4ddf",
+    "results/rahn-curves-20261217/comparison.png": "a52db13c2efbade1bb844032793cab6d8ed91b2f1e33c6efc55bf04583d40fb5",
+    "results/rahn-20261217/protocol.md": "bc66f6345f4d6cc6a00f285565b47b07f7acdaab31a50fe7b76a1b7f19787f8f",
+    "results/rahn-20261217/metrics.json": "72564bd1aac607e1b482946f26501ef44cf163461ad9a74a2ddaaf1aeab8eaed",
+    "results/rahn-20261217/comparison.csv": "030a0431e95b2a02f2e2b68e5b2aae980c86ebb4e64670202211bf096d211441"
+  },
+  "reproduction_guide": "RAHN_CURVES_COMPARISON.md",
+  "plot_command": [
+    "python3",
+    "-B",
+    "scripts/rahn_curves.py",
+    "--output",
+    "replay/rahn-curves/metrics.json",
+    "--plot"
+  ],
+  "source_eps_sha256": {
+    "R_z_plot.eps": "6fae5f9a2b789ca130a9bdf1c62405ef1e4572e263ea702fe45b6c7b03538f6e",
+    "xyz_bf_plots.eps": "04aaafe0ce4cf0d978164f7f511e548c663f61358729e3c4fdd23bdbf1ebf9aa",
+    "xyz_shor_plots.eps": "3a5ca59557a817849bb571ad10d44c6a073e47d83c249ed96da3185644f887f4",
+    "z_shor_l_plots.eps": "a410b6771db5021a4089967050b7f80be0e27ab2627372a67fe2020d179d1daa"
+  },
+  "companion_run": "qec-rahn"
+}

@@ -2,7 +2,7 @@
 
 Rahn、Doherty 和 Mabuchi 的 [表 I](https://arxiv.org/pdf/quant-ph/0206061v1#page=10) 中，五比特码能容忍的总错误概率最高。按精确映射得到 **0.137628**，二阶估计只有 **0.100000**。Shor 与 Shor′ 码的二阶估计同为 0.0625，精确阈值却相差 0.037292。只看低阶项会漏掉这种差别。
 
-表 I 的十项和[正文第 10–11 页](https://arxiv.org/pdf/quant-ph/0206061v1#page=10)的八项均通过。本次沿用论文的二阶系数与完全正性论证，未独立枚举所有二阶错误，未对照有限层的全部曲线。
+表 I 的十项和[正文第 10–11 页](https://arxiv.org/pdf/quant-ph/0206061v1#page=10)的八项均通过。初次计算沿用论文的二阶系数与完全正性论证。后续[图 3 至 6 和二阶错误枚举](RAHN_CURVES_COMPARISON.md)补齐了其余数值目标，两次计算合并判断为整篇仿真达标。
 
 [判据](results/rahn-20261217/protocol.md) · [逐项差值](results/rahn-20261217/comparison.csv) · [不动点](results/rahn-20261217/metrics.json) · [运行记录](results/rahn-20261217/run.json)
 

@@ -1,0 +1,327 @@
+{
+  "source_url": "https://arxiv.org/pdf/quant-ph/0206061v1#page=7",
+  "scope": "figures 3-6 only; table I and previous implementation unchanged",
+  "model": "symmetric depolarizing x=y=z=exp(-gamma*t); exact equations (38)-(41)",
+  "algorithm": "direct evaluation at every extracted MATLAB EPS vertex",
+  "reference": "references/rahn-v1/curves.csv",
+  "reference_sha256": "9f5602ea7148f182845499faddb950dd3a7043e2d73823e0687fc59c0b4b4ddf",
+  "training_steps": 0,
+  "random_samples": 0,
+  "fitted_parameters": 0,
+  "removed_points": 0,
+  "grid": {
+    "figures_3_to_5": {
+      "points_per_curve": 1201,
+      "gamma_t": "index/1000, index=0..1200",
+      "paper": "(4615-raw_y)/4025",
+      "raw_x_grid": "899+5360*index/1200 (within one source unit)"
+    },
+    "figure_6": {
+      "points_per_curve": 1001,
+      "z": "index/1000, index=0..1000",
+      "paper": "(4615-raw_y)/4226",
+      "raw_x_grid": "899+5360*index/1000 (within one source unit)"
+    }
+  },
+  "tolerance_rule": "12 source y units for bare and figure-6 R; 3 for all other curves",
+  "point_count": 16414,
+  "passed_points": 16414,
+  "failed_points": 0,
+  "figures_reproduced": true,
+  "curves": [
+    {
+      "figure": 3,
+      "curve": "bare",
+      "points": 1201,
+      "passed_points": 1201,
+      "failed_points": 0,
+      "tolerance_units": 12,
+      "tolerance": 0.0029813664596273293,
+      "max_abs_delta": 0.0002261597948137184,
+      "max_abs_delta_units": 0.9102931741252165,
+      "worst": {
+        "index": 987,
+        "input_name": "gamma_t",
+        "input": 0.987,
+        "raw_x": 5307,
+        "raw_y": 3114,
+        "paper": 0.3729192546583851,
+        "calculated": 0.3726930948635714,
+        "delta": -0.0002261597948137184
+      }
+    },
+    {
+      "figure": 3,
+      "curve": "xy",
+      "points": 1201,
+      "passed_points": 1201,
+      "failed_points": 0,
+      "tolerance_units": 3,
+      "tolerance": 0.0007453416149068323,
+      "max_abs_delta": 0.00024613194854744905,
+      "max_abs_delta_units": 0.9906810929034824,
+      "worst": {
+        "index": 1188,
+        "input_name": "gamma_t",
+        "input": 1.188,
+        "raw_x": 6205,
+        "raw_y": 4500,
+        "paper": 0.02857142857142857,
+        "calculated": 0.02832529662288112,
+        "delta": -0.00024613194854744905
+      }
+    },
+    {
+      "figure": 3,
+      "curve": "z",
+      "points": 1201,
+      "passed_points": 1201,
+      "failed_points": 0,
+      "tolerance_units": 3,
+      "tolerance": 0.0007453416149068323,
+      "max_abs_delta": 0.00021837492403747882,
+      "max_abs_delta_units": 0.8789590692508522,
+      "worst": {
+        "index": 1078,
+        "input_name": "gamma_t",
+        "input": 1.078,
+        "raw_x": 5714,
+        "raw_y": 2639,
+        "paper": 0.49093167701863355,
+        "calculated": 0.49071330209459607,
+        "delta": -0.00021837492403747882
+      }
+    },
+    {
+      "figure": 4,
+      "curve": "bare",
+      "points": 1201,
+      "passed_points": 1201,
+      "failed_points": 0,
+      "tolerance_units": 12,
+      "tolerance": 0.0029813664596273293,
+      "max_abs_delta": 0.0002261597948137184,
+      "max_abs_delta_units": 0.9102931741252165,
+      "worst": {
+        "index": 987,
+        "input_name": "gamma_t",
+        "input": 0.987,
+        "raw_x": 5307,
+        "raw_y": 3114,
+        "paper": 0.3729192546583851,
+        "calculated": 0.3726930948635714,
+        "delta": -0.0002261597948137184
+      }
+    },
+    {
+      "figure": 4,
+      "curve": "x",
+      "points": 1201,
+      "passed_points": 1201,
+      "failed_points": 0,
+      "tolerance_units": 3,
+      "tolerance": 0.0007453416149068323,
+      "max_abs_delta": 0.00024492420227267137,
+      "max_abs_delta_units": 0.9858199141475023,
+      "worst": {
+        "index": 1134,
+        "input_name": "gamma_t",
+        "input": 1.134,
+        "raw_x": 5964,
+        "raw_y": 4413,
+        "paper": 0.05018633540372671,
+        "calculated": 0.04994141120145404,
+        "delta": -0.00024492420227267137
+      }
+    },
+    {
+      "figure": 4,
+      "curve": "y",
+      "points": 1201,
+      "passed_points": 1201,
+      "failed_points": 0,
+      "tolerance_units": 3,
+      "tolerance": 0.0007453416149068323,
+      "max_abs_delta": 0.00024661662558867273,
+      "max_abs_delta_units": 0.9926319179944078,
+      "worst": {
+        "index": 1033,
+        "input_name": "gamma_t",
+        "input": 1.033,
+        "raw_x": 5513,
+        "raw_y": 4543,
+        "paper": 0.017888198757763974,
+        "calculated": 0.0176415821321753,
+        "delta": -0.00024661662558867273
+      }
+    },
+    {
+      "figure": 4,
+      "curve": "z",
+      "points": 1201,
+      "passed_points": 1201,
+      "failed_points": 0,
+      "tolerance_units": 3,
+      "tolerance": 0.0007453416149068323,
+      "max_abs_delta": 0.00024111725317166322,
+      "max_abs_delta_units": 0.9704969440159444,
+      "worst": {
+        "index": 1098,
+        "input_name": "gamma_t",
+        "input": 1.098,
+        "raw_x": 5803,
+        "raw_y": 4164,
+        "paper": 0.11204968944099379,
+        "calculated": 0.11180857218782213,
+        "delta": -0.00024111725317166322
+      }
+    },
+    {
+      "figure": 5,
+      "curve": "bare",
+      "points": 1201,
+      "passed_points": 1201,
+      "failed_points": 0,
+      "tolerance_units": 12,
+      "tolerance": 0.0029813664596273293,
+      "max_abs_delta": 0.0002261597948137184,
+      "max_abs_delta_units": 0.9102931741252165,
+      "worst": {
+        "index": 987,
+        "input_name": "gamma_t",
+        "input": 0.987,
+        "raw_x": 5307,
+        "raw_y": 3114,
+        "paper": 0.3729192546583851,
+        "calculated": 0.3726930948635714,
+        "delta": -0.0002261597948137184
+      }
+    },
+    {
+      "figure": 5,
+      "curve": "z1",
+      "points": 1201,
+      "passed_points": 1201,
+      "failed_points": 0,
+      "tolerance_units": 3,
+      "tolerance": 0.0007453416149068323,
+      "max_abs_delta": 0.00024111725317166322,
+      "max_abs_delta_units": 0.9704969440159444,
+      "worst": {
+        "index": 1098,
+        "input_name": "gamma_t",
+        "input": 1.098,
+        "raw_x": 5803,
+        "raw_y": 4164,
+        "paper": 0.11204968944099379,
+        "calculated": 0.11180857218782213,
+        "delta": -0.00024111725317166322
+      }
+    },
+    {
+      "figure": 5,
+      "curve": "z2",
+      "points": 1201,
+      "passed_points": 1201,
+      "failed_points": 0,
+      "tolerance_units": 3,
+      "tolerance": 0.0007453416149068323,
+      "max_abs_delta": 0.0002479073436200039,
+      "max_abs_delta_units": 0.9978270580705156,
+      "worst": {
+        "index": 1125,
+        "input_name": "gamma_t",
+        "input": 1.125,
+        "raw_x": 5924,
+        "raw_y": 4599,
+        "paper": 0.003975155279503106,
+        "calculated": 0.003727247935883102,
+        "delta": -0.0002479073436200039
+      }
+    },
+    {
+      "figure": 5,
+      "curve": "z3",
+      "points": 1201,
+      "passed_points": 1201,
+      "failed_points": 0,
+      "tolerance_units": 3,
+      "tolerance": 0.0007453416149068323,
+      "max_abs_delta": 0.00024842046670521143,
+      "max_abs_delta_units": 0.999892378488476,
+      "worst": {
+        "index": 1200,
+        "input_name": "gamma_t",
+        "input": 1.2,
+        "raw_x": 6259,
+        "raw_y": 4614,
+        "paper": 0.0002484472049689441,
+        "calculated": 2.673826373265316e-08,
+        "delta": -0.00024842046670521143
+      }
+    },
+    {
+      "figure": 5,
+      "curve": "z4",
+      "points": 1201,
+      "passed_points": 1201,
+      "failed_points": 0,
+      "tolerance_units": 3,
+      "tolerance": 0.0007453416149068323,
+      "max_abs_delta": 0.00024844720496883016,
+      "max_abs_delta_units": 0.9999999999995414,
+      "worst": {
+        "index": 1006,
+        "input_name": "gamma_t",
+        "input": 1.006,
+        "raw_x": 5392,
+        "raw_y": 4614,
+        "paper": 0.0002484472049689441,
+        "calculated": 1.1392569500420677e-16,
+        "delta": -0.00024844720496883016
+      }
+    },
+    {
+      "figure": 6,
+      "curve": "identity",
+      "points": 1001,
+      "passed_points": 1001,
+      "failed_points": 0,
+      "tolerance_units": 3,
+      "tolerance": 0.000709891150023663,
+      "max_abs_delta": 0.00023615712257454846,
+      "max_abs_delta_units": 0.9980000000000417,
+      "worst": {
+        "index": 177,
+        "input_name": "z",
+        "input": 0.177,
+        "raw_x": 1847,
+        "raw_y": 3866,
+        "paper": 0.17723615712257454,
+        "calculated": 0.177,
+        "delta": -0.00023615712257454846
+      }
+    },
+    {
+      "figure": 6,
+      "curve": "R",
+      "points": 1001,
+      "passed_points": 1001,
+      "failed_points": 0,
+      "tolerance_units": 12,
+      "tolerance": 0.002839564600094652,
+      "max_abs_delta": 0.000236627008344596,
+      "max_abs_delta_units": 0.9999857372642628,
+      "worst": {
+        "index": 1,
+        "input_name": "z",
+        "input": 0.001,
+        "raw_x": 904,
+        "raw_y": 4614,
+        "paper": 0.000236630383341221,
+        "calculated": 3.3749966250011256e-09,
+        "delta": -0.000236627008344596
+      }
+    }
+  ]
+}
