@@ -140,7 +140,7 @@
 
 - [SNAP 1–8 bit QKeras 量化](research/quantum-paper-lab/directions/control/QUANT_SNAP_COMPARISON.md)用真实 QKeras 0.9.0 对 1,796 参数微调 MLP 做 PTQ 与 50 轮 QAT。1–3 位平均不保真度 >0.01 与原文一致；QAT 最低至 5 位的 0.04059（留出集 0.03939），4–8 位均未进入原文 <0.01 区间。
 - [鲁棒量子门三能级续训与 20 ns DRAG](research/quantum-paper-lab/directions/control/ROBUST_QUTRIT_COMPARISON.md)按 α_s=−222.34 MHz、λ=1.37 续训 5,000 次更新，`max(p₁)>0.99` 区间为 `[−23.8, 21.6] MHz`（原文 `[−16.5, 22] MHz`，右端差 −0.4 MHz）；20 ns Gaussian DRAG（η=+2）为 `[−14.2, 10.0] MHz`（原文 `[−13.5, 5] MHz`）。
-- [Yan 神经解码 d5/10万 MLP 三种子](research/quantum-paper-lab/directions/qec/NEURAL_DECODERS_COMPARISON.md)直接运行作者模型（3,227,649 参数），最终集 LER 平均 9.790%，比同批 MWPM 1.468% 高 8.322 个百分点；原文图 3a d=5 在 10⁵ 样本处约 7.1%，趋势一致。
+- [Yan 的三组 Small MLP 历史](research/quantum-paper-lab/directions/qec/NEURAL_DECODERS_COMPARISON.md#此前的-mlp-训练条件)另列。码距 5、10 万样本的选模集均值为 9.452%，独立最终集为 9.790%。图 3a 用 Large，约 7.52%，不计同规模复现。
 
 ### 控制器回放、电路拟合与读出数据对照
 
