@@ -1,0 +1,42 @@
+{
+  "experiment": {
+    "id": "qec-colmenarez-me-d11",
+    "direction": "qec",
+    "script": "scripts/colmenarez_me_d11_check.py"
+  },
+  "status": "passed",
+  "status_scope": "execution and direct archive audit",
+  "exit_code": 0,
+  "paper_reproduced": false,
+  "scope": "Audit persistent deviation of Colmenarez S4 rotated ME d=11 index=5 using archived 55M-shot counts and author circuit/script structure; no new sampling.",
+  "result": "Combined 167/55M=3.036e-6, delta=+1.636e-6 > limit 1.223e-6; bias persists. Figure bar matches N~1e7 all-shot binomial/Poisson SE; archived plot_main example formula q(1-q)/sqrt(N) does not match the figure bar; no post-selection reported. Direct zipfile audit completed.",
+  "limitations": "Original author counts and final plotting version remain unknown.",
+  "command": [
+    "scripts/colmenarez_me_d11_check.py",
+    "--output",
+    "results/colmenarez-me-d11-20261217"
+  ],
+  "archive": {
+    "path": ".upstream/zenodo-18014961/surface_code_encodings.zip",
+    "expected_sha256": "c9f3d465ee495d51e403725b28a0dcfb68d2a085a57734a0dfd2b657c5a7bd25",
+    "available": true,
+    "actual_sha256": "c9f3d465ee495d51e403725b28a0dcfb68d2a085a57734a0dfd2b657c5a7bd25"
+  },
+  "environment": {
+    "python": "3.9.6",
+    "standard_library_only": true
+  },
+  "sha256": {
+    "scripts/colmenarez_me_d11_check.py": "5f2618edb727f6e39923d79fdc17b8877b820cf4200d0b90550eff5b06adcf62",
+    "tests/test_colmenarez_me_d11_check.py": "4d9c8fa52671c52cca8eea857602d13dcdb6e2ed59e91aaa0e6ff910d83858d0",
+    "results/colmenarez-me-d11-20261217/protocol.md": "326c6ed3d184d6fc17a277e0dceff569b5ff0b826dca19607717977b4b285e6f",
+    "results/colmenarez-me-d11-20261217/metrics.json": "b8774c8ebd8dc0a4318ff34bbc0f3189a24900fdbb24c6677b8b8140a08e7af9",
+    "results/colmenarez-me-d11-20261217/comparison.csv": "1df55befdc2531125a395da7e57ad7dc25653847b1fcea832e08aa2477b739d4",
+    "results/colmenarez-highcount-20261216/metrics.json": "7da9c24108c5b14136e56d2cc72799796c68656ecab21d2b6538f0276b33f875",
+    "results/colmenarez-plus-20261215/metrics.json": "6b71ec62ae19524da7edb09355b541ca37b25b92026afa89e6f8d1e0a5330574",
+    "results/colmenarez-plus-20261215/reference.csv": "bff07c673ca9925f5fdc01c3244b40438428ab2b3589266e04eab5a640323f07",
+    "results/colmenarez-counts-20261215/metrics.json": "48739a329bffaae0983a5fe2ed86a391a5d6ea7870a7405c3f350e53b4be285f",
+    ".upstream/zenodo-18014961/surface_code_encodings.zip": "c9f3d465ee495d51e403725b28a0dcfb68d2a085a57734a0dfd2b657c5a7bd25"
+  },
+  "source": "https://doi.org/10.5281/zenodo.18014961"
+}

@@ -1,0 +1,333 @@
+{
+  "paper_reproduced": false,
+  "status": "passed",
+  "status_scope": "offline counts/statistics audit plus direct archive audit",
+  "target": {
+    "side": "X",
+    "layout": "rotated",
+    "scheme": "ME",
+    "d": 11,
+    "index": 5,
+    "p": 0.00517947
+  },
+  "tolerance_formula": "3*sqrt(h*h+q*(1-q)/N)+0.002*q",
+  "counts": {
+    "old_shots": 5000000,
+    "old_errors": 17,
+    "old_pL": 3.4e-06,
+    "new_shots": 50000000,
+    "new_errors": 150,
+    "new_pL": 3e-06,
+    "combined_shots": 55000000,
+    "combined_errors": 167,
+    "combined_pL": 3.0363636363636364e-06,
+    "combined_wilson95": [
+      2.609449416320695e-06,
+      3.5331221332112774e-06
+    ],
+    "figure": 1.3999772222885391e-06,
+    "half_bar": 3.741164513540635e-07,
+    "delta": 1.6363864140750973e-06,
+    "limit": 1.2229454103948147e-06,
+    "outside": 1,
+    "delta_over_limit": 1.33806987635434
+  },
+  "statistics": {
+    "expected_errors_at_figure_for_combined_shots": 76.99874722586965,
+    "observed_errors": 167,
+    "poisson_upper_tail_obs_ge_167": 4.897543098390217e-19,
+    "binomial_se_at_figure": 1.595433974789713e-07,
+    "z_delta_over_binomial_se": 10.256685265153527,
+    "delta_over_figure_half_bar": 4.374002822256064,
+    "combined_batches_consistent": {
+      "old_pL": 3.4e-06,
+      "new_pL": 3e-06,
+      "new_over_old_ratio": 0.8823529411764706
+    },
+    "original_point_reverse_check": {
+      "assumed_original_shots": 10000000,
+      "original_center_times_shots": 13.999772222885392,
+      "nearest_original_errors": 14,
+      "expected_original_errors_at_local_rate": 30.363636363636363,
+      "prob_original_le_14_at_local_rate": 0.000751034604005163
+    }
+  },
+  "error_bar_audit": {
+    "point_diagnostics": {
+      "figure_q": 1.3999772222885391e-06,
+      "figure_half_bar": 3.741164513540635e-07,
+      "wald_implied_N": 10002458.29484777,
+      "poisson_implied_N": 10002472.298081154,
+      "author_example_implied_N": 14.003194175497608,
+      "half_bar_at_N1e7": {
+        "wald_sqrt_q1mq_over_N": 3.7416243295557026e-07,
+        "poisson_sqrt_q_over_N": 3.74162694865287e-07,
+        "author_example_q1mq_over_sqrtN": 4.427110496925095e-10
+      },
+      "figure_bar_over_author_example_bar_at_1e7": 845.0578579728488,
+      "figure_bar_relative_residual_to_wald_1e7": -0.00012289208497917592,
+      "figure_q_times_1e7": 13.999772222885392,
+      "nearest_integer_10M": 14,
+      "distance_to_integer_10M": 0.00022777711460797434,
+      "poisson_vs_binomial_implied_N_relative_difference": 1.3999791823593455e-06,
+      "whole_figure_362_point_archived_check": {
+        "source": "results/colmenarez-counts-20261215/metrics.json",
+        "shots": 10000000,
+        "z": 1.0,
+        "joint_compatible_points_by_epsilon": {
+          "wald": {
+            "1e-05": 96,
+            "5e-05": 352,
+            "0.0001": 362
+          },
+          "poisson": {
+            "1e-05": 65,
+            "5e-05": 267,
+            "0.0001": 336
+          },
+          "author_example": {
+            "1e-05": 0,
+            "5e-05": 0,
+            "0.0001": 0
+          }
+        },
+        "reading": "At this q~1.4e-6 point binomial and Poisson bars are almost identical, but across all 362 readable points the archived fit strongly favors the binomial form and rejects the author-example q(1-q)/sqrt(N) form."
+      },
+      "archive_plot_main_reported_formula": "h = q*(1-q)/sqrt(N) (lines 139,142 in archived audit)",
+      "postselection": {
+        "reported_in_archived_plot_main_audit": false,
+        "local_sampling_denominator": "all shots",
+        "evidence_note": "Prior archive audit (COLMENAREZ_COMPARISON.md) reports lines 69-96 sample/decode every shot; no post-selection.  The figure bar agrees with an all-shot N~1e7 standard error."
+      }
+    },
+    "plot_main_audit": {
+      "source": "direct zipfile read of archive",
+      "sha256": "a097cc6b48c5edd3e96d66225bfedff16c7cc96066ef80e760294a3ec2d038e8",
+      "line_count": 148,
+      "formula_primary": "q*(1-q)/sqrt(N)",
+      "formula_hits": {
+        "q*(1-q)/sqrt(N)": [
+          {
+            "line": 139,
+            "text": "std_err = (pler_unit*(1-pler_unit))/num_shots**0.5"
+          },
+          {
+            "line": 142,
+            "text": "std_err = (pler_meas*(1-pler_meas))/num_shots**0.5"
+          }
+        ]
+      },
+      "postselection_detected": false,
+      "postselection_matches": [],
+      "all_shots_denominator_lines": [],
+      "marker_lines": {
+        "compile_detector_sampler": [
+          {
+            "line": 77,
+            "text": "sampler = circuit.compile_detector_sampler()"
+          }
+        ],
+        "from_detector_error_model": [
+          {
+            "line": 82,
+            "text": "matcher = pymatching.Matching.from_detector_error_model(detector_error_model)"
+          }
+        ],
+        "decompose_errors=False": [
+          {
+            "line": 80,
+            "text": "detector_error_model = circuit.detector_error_model(decompose_errors=False)"
+          }
+        ],
+        "separate_observables": [
+          {
+            "line": 78,
+            "text": "detection_events, observable_flips = sampler.sample(num_shots, separate_observables=True)"
+          }
+        ],
+        ".sample(": [
+          {
+            "line": 78,
+            "text": "detection_events, observable_flips = sampler.sample(num_shots, separate_observables=True)"
+          }
+        ],
+        "pymatching": [
+          {
+            "line": 5,
+            "text": "import pymatching"
+          },
+          {
+            "line": 82,
+            "text": "matcher = pymatching.Matching.from_detector_error_model(detector_error_model)"
+          }
+        ],
+        "observable": [
+          {
+            "line": 78,
+            "text": "detection_events, observable_flips = sampler.sample(num_shots, separate_observables=True)"
+          },
+          {
+            "line": 91,
+            "text": "actual_for_shot = observable_flips[shot]"
+          }
+        ]
+      },
+      "path_in_archive": "surface_code_encodings/plot_main.py"
+    },
+    "conclusion": "The figure half-bar is ~845x larger than the archived plot_main example h=q(1-q)/sqrt(N) at N=1e7 and matches a binomial/Poisson 1-sigma bar with N~1e7.  At this tiny q the two sqrt forms are indistinguishable; the whole 362-point archived check favors the binomial form (362/362 vs 336/362 at eps=1e-4).  No post-selection is reported in the archived plot_main audit."
+  },
+  "circuit_audit": {
+    "direct_zip_verification": true,
+    "archive": {
+      "path": ".upstream/zenodo-18014961/surface_code_encodings.zip",
+      "expected_sha256": "c9f3d465ee495d51e403725b28a0dcfb68d2a085a57734a0dfd2b657c5a7bd25",
+      "expected_size_bytes": 2293864,
+      "available_in_snapshot": true,
+      "actual_sha256": "c9f3d465ee495d51e403725b28a0dcfb68d2a085a57734a0dfd2b657c5a7bd25",
+      "actual_size_bytes": 2293864
+    },
+    "archive_gap": null,
+    "archived_metadata": {
+      "source": [
+        "results/colmenarez-plus-20261215/metrics.json",
+        "results/colmenarez-slice-20261215/full/metrics.json"
+      ],
+      "cx_pairs": 220,
+      "entangling_layers": 4,
+      "checks_mx": 121,
+      "checks_z": 60,
+      "late_reset": false,
+      "table1_expected": {
+        "cx_pairs": 220,
+        "entangling_layers": 4,
+        "encoding_measurement": true
+      },
+      "matches_table1": true
+    },
+    "local_colmenarez_plus_consistency": {
+      "uses_author_x_noisy_circuits": true,
+      "me_encoding_check_basis": "Z-basis readouts M/MR/MZ/MRZ",
+      "final_readout_basis": "X-basis MX on all data qubits",
+      "mx_121_is_final_data_readout_not_me_checks": true,
+      "checks_z_60_is_me_encoding_stabilizers": true,
+      "sampling_uses_author_circuit_unmodified": true,
+      "decoder": "Stim detector sampler + PyMatching on non-decomposed DEM",
+      "archived_metadata_matches_table1": true,
+      "archived_metadata_matches_readout_counts": true,
+      "status": "consistent_with_archived_circuit_metadata"
+    },
+    "expected_noise_from_structure": {
+      "verified_from_archive": false,
+      "basis": "clean rotated ME d=3/5/7/9 reference circuits + Table 1 + archived checks_mx/checks_z; not read from the missing d=11 noisy circuit text",
+      "assumption": "X-state ME swaps reset/measurement bases relative to the clean Z-state reference; late ancilla reset assumed to be R as in the clean reference template, so if the author swaps that final reset to RX the R/RX and X_ERROR/Z_ERROR split would differ.",
+      "data_qubits": 121,
+      "ancilla_qubits": 60,
+      "R_instructions": 2,
+      "R_targets": 120,
+      "RX_instructions": 1,
+      "RX_targets": 121,
+      "CX_instructions": 4,
+      "CX_pairs": 220,
+      "CX_targets": 440,
+      "cx_pairs_per_layer": 55,
+      "DEPOLARIZE2_after_CX_instructions": 4,
+      "DEPOLARIZE2_targets": 440,
+      "DEPOLARIZE2_pairs": 220,
+      "X_ERROR_after_R_instructions": 2,
+      "X_ERROR_targets": 120,
+      "Z_ERROR_after_RX_instructions": 1,
+      "Z_ERROR_targets": 121
+    },
+    "direct_zip_circuit": {
+      "path_in_archive": "surface_code_encodings/noisy_circuits/rotated_surface_code/measurement_encoding/X/L11/measurement_encoding_X_L11_noisy_p5_.stim",
+      "text_sha256": "c6bc6c3b5ecaa6a855b1d0f59688aa7557a5dd568f68aeb9878a422b6f8740c9",
+      "stats": {
+        "gate_instruction_counts": {
+          "CX": 4,
+          "DEPOLARIZE2": 4,
+          "M": 1,
+          "MX": 1,
+          "R": 2,
+          "RX": 1,
+          "X_ERROR": 2,
+          "Z_ERROR": 1
+        },
+        "gate_target_counts": {
+          "CX": 440,
+          "DEPOLARIZE2": 440,
+          "M": 60,
+          "MX": 121,
+          "R": 120,
+          "RX": 121,
+          "X_ERROR": 120,
+          "Z_ERROR": 121
+        },
+        "cx_instructions": 4,
+        "cx_pairs": 220,
+        "cx_targets": 440,
+        "entangling_layers": 4,
+        "noise_after": {
+          "R": {
+            "instructions": 2,
+            "followed_by": {
+              "X_ERROR": 1
+            }
+          },
+          "RX": {
+            "instructions": 1,
+            "followed_by": {}
+          },
+          "CX": {
+            "instructions": 4,
+            "followed_by": {
+              "DEPOLARIZE2": 4
+            }
+          }
+        },
+        "noise_probabilities": [
+          0.00517947
+        ],
+        "noise_probability_matches_index": true,
+        "measurement_targets": {
+          "MX": 121,
+          "M_MR_MZ_MRZ": 60,
+          "ME_encoding_checks": 60,
+          "final_X_readout": 121
+        },
+        "depolarize2_targets": 440,
+        "depolarize2_pairs": 220,
+        "detector_lines": 60,
+        "observable_include_lines": 1,
+        "num_observables": 1,
+        "path_in_archive": "surface_code_encodings/noisy_circuits/rotated_surface_code/measurement_encoding/X/L11/measurement_encoding_X_L11_noisy_p5_.stim",
+        "text_sha256": "c6bc6c3b5ecaa6a855b1d0f59688aa7557a5dd568f68aeb9878a422b6f8740c9"
+      },
+      "local_consistency": {
+        "table1_cx": 220,
+        "table1_depth": 4,
+        "table1_measurement": true,
+        "expected_checks_mx": 121,
+        "expected_checks_z": 60,
+        "cx_pairs_match": true,
+        "depth_match": true,
+        "checks_mx_match": true,
+        "checks_z_match": true,
+        "probability_match": true,
+        "observable_count_one": true,
+        "all_match": true
+      }
+    }
+  },
+  "conclusion": {
+    "bias_persists": true,
+    "summary": "Combined 167/55,000,000 = 3.0363636e-6 remains above the figure 1.3999772e-6 by 1.6363864e-6, exceeding tolerance 1.2229454e-6 (delta/T=1.338).  The 55M-shot result is ~10.26 binomial standard errors above the figure center (Poisson upper tail ~4.9e-19), and the two batches agree.  Archived circuit metadata (CX=220, layers=4, MX=121 final readout, Z-check=60) matches Table 1 and colmenarez_plus.py's ME-basis handling; no local circuit mismatch is indicated.  The figure bar is consistent with N~1e7 all-shot binomial 1-sigma, not the archived author-example h=q(1-q)/sqrt(N) formula, and no post-selection is reported.  However, if the original point were 14/1e7, its low tail under the local rate is ~7.5e-4, so a rare downward original draw or a different author plotting circuit/version cannot be distinguished without author raw counts/code. Direct zipfile audit of plot_main.py and the d=11 circuit passed.",
+    "archive_gap": null
+  },
+  "source_sha256": {
+    "results/colmenarez-highcount-20261216/metrics.json": "7da9c24108c5b14136e56d2cc72799796c68656ecab21d2b6538f0276b33f875",
+    "results/colmenarez-plus-20261215/metrics.json": "6b71ec62ae19524da7edb09355b541ca37b25b92026afa89e6f8d1e0a5330574",
+    "results/colmenarez-plus-20261215/reference.csv": "bff07c673ca9925f5fdc01c3244b40438428ab2b3589266e04eab5a640323f07",
+    "results/colmenarez-counts-20261215/metrics.json": "48739a329bffaae0983a5fe2ed86a391a5d6ea7870a7405c3f350e53b4be285f",
+    ".upstream/zenodo-18014961/surface_code_encodings.zip": "c9f3d465ee495d51e403725b28a0dcfb68d2a085a57734a0dfd2b657c5a7bd25"
+  }
+}

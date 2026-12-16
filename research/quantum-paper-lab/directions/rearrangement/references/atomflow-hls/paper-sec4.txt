@@ -1,0 +1,201 @@
+                                                                   the pipeline will be mainly hardware-focused, with parameters
+                                                                   and calibrations remaining on the PS side: fluorescence images
+                      IV. A RCHITECTURE                            will be directly streamed from the camera into the Image
+   In this section, we introduce the system architecture of        Processing Module, the output stream from the FIFO will
+AtomFlow and present the details of our newly proposed             directly feed the FPGA-based signal generators to drive the
+rearrangement accelerator. Specifically, to construct this end-    AODs, and during readout, the reconstructed emissions will
+to-end framework, we integrate our previously developed atom       be analyzed directly on the FPGA-based control processor for
+detection accelerator [20] as the Image Processing Module,         fast feedback purpose.
+with modified interfaces. Concurrently, we introduce a newly          Furthermore, the PS is responsible for three primary tasks.
+designed Atom Rearrangement Engine based on HiPARS [12],           First, it performs initial system calibration, which includes
+coupled with a dedicated Control Interface Module to orches-       detecting atom positions and grid orientation, calculating the
+trate module interconnection. AtomFlow is open-source and          inverse kernel, and determining the binarization threshold.
+available via GitHub1 .                                            Because this calibration is performed offline and remains
+                                                                   valid across multiple experimental runs, it only requires re-
+  1 https://github.com/caps-tum/ATOMFLOW                           execution when the physical optical setup changes. Second, the
+                                                                      rectangular sub-region of the lattice delimited by row and
+                                                                      column boundary indices, within which all rearrangement
+                                                                      decisions are made, as we described in Sec. II-B.
+                                                                            a) Input validation and data loading: Execution begins
+                                                                      with a validation stage that checks (i) the lattice dimensions
+                                                                      are within hardware limits and (ii) the computation zone
+                                                                      lies strictly inside the lattice. The state and target geome-
+                                                                      tries are then loaded into separate on-chip BRAM buffers
+                                                                      (stateArray and targetGeometry in the BRAM panel
+                                                                      of Fig. 6); although stored as flat byte streams in DDR, both
+                                                                      are reshaped on the fly into 2-D grids during the burst transfer.
+                                                                      The stateArray buffer is bound to a dual-port BRAM so
+                                                                      that the live occupancy data can be both read by the classifier
+                                                                      and written by the move executor in the same cycle, which is
+                                                                      what makes the downstream pipelines achievable at initiation
+                                                                      interval II = 1.
+                                                                            b) Rearrangement core overview: The rearrangement
+                                                                      core is driven by a four-state Finite State Machine (FSM)
+                                                                      clocked at 100 MHz. As annotated in the right column of
+                                                                      Fig. 6, the four FSM states (S0–S3) execute sequentially
+                                                                      and share a single physical datapath that features time-
+Fig. 6: High-level architecture of the FPGA-based Atom
+                                                                      multiplexing. Two HLS-level optimizations are central to the
+Rearrangement Engine and its associated data flow.
+                                                                      core’s throughput. First, vertical and horizontal traversals are
+                                                                      emitted as separate hardware instances, producing the two
+                                                                      specialized lanes shown in the datapath panel of Fig. 6 (yellow
+PS manages parameter and register configuration. To support
+                                                                      “Vertical Lane” and green “Horizontal Lane”). Both lanes
+the dynamic reconfigurability of both the Image Processing
+                                                                      feed the shared Channel Comparators and Move Encoder
+Module and the Atom Rearrangement Engine, the PS handles
+                                                                      downstream, eliminating axis-selection multiplexers from the
+the transmission of run-time variables, such as calibrated atom
+                                                                      steady-state critical path. Second, every inner scan, scat-
+locations, binarization thresholds, the PSF kernel, and the tar-
+                                                                      ter, and compaction loop is annotated with #pragma HLS
+get arrangement zone, while also configuring their respective
+                                                                      PIPELINE II=1, sustaining one element per cycle through
+control registers. Last, it needs to fetch the atom-array data
+                                                                      the comparator and move-encoder stages, as shown by the
+from memory and execute the final result analysis.
+                                                                      II=1 tags on states S0–S2 and the II=2 tag on S3 in the
+                                                                      figure. The bidirectional purple “R/W” arrow connecting to
+B. FPGA-based Rearrangement Engine
+                                                                      the rearrangement core indicates simultaneous read and write
+   Fig. 6 shows the detailed architecture of the FPGA-based           operations every clock cycle. Supporting one read and one
+rearrangement kernel and its data flow. The design is structured      write per cycle is critical, as it enables in-place compaction at
+as a hardware-accelerated load–compute–stream pipeline that           every stage.
+fuses memory transfer, on-chip processing, and result delivery           Atom Classification (S0): The classifier sweeps the lat-
+into a single accelerator. As illustrated at the top of the figure,   tice site by site and builds three per-index lists in dual-
+the PS (ARM CPU) uses the AXI-Lite control interface to               port BRAM. A site that lies within the target region and
+supply the kernel with computation-zone boundaries, array             that should be occupied after rearrangement is appended
+dimensions, and base addresses, subsequently triggering ex-           to targetSites. An occupied site is tested against a
+ecution via the standard ap_start/ap_done handshake.                  5 × 5 neighborhood mask: if spacing conditions are met,
+The initial site-occupation array and the target geometry are         i.e., if no other atoms are so close as to prohibit reli-
+loaded from external DDR memory through the AXI Memory-               able separation, it is appended to usableAtoms, other-
+Mapped Data Loader, while the generated moves are emitted             wise to unusableAtoms. The mask evaluates 25 sites
+on the fly as an AXI-Stream that drives the downstream AWG,           per cycle, and the lookup array backing the mask is parti-
+as indicated by the “Output to AWG” arrow on the right of             tioned with #pragma HLS ARRAY_PARTITION cyclic
+the figure. However, in this work, we stream the output back          factor=2 so that the mask reads do not serialize on a single
+to the PS for analysis.                                               BRAM port. The output of S0 is reused by every subsequent
+   The kernel operates on a two-dimensional binary array of           stage, which is the main reason classification is hoisted out as
+up to 256 × 256 sites, where each cell encodes the presence           the first FSM state.
+or absence of an atom. The state geometry captures the                   Corridor Clearing (S1): Before atoms can be relocated
+current occupancy pattern, while the target geometry encodes          between indices, a transit corridor must be opened near the
+the desired final arrangement; the computation zone is the            lattice boundary, which we call the sorting channel. Indices
+are processed sequentially; within each one, occupied corridor       to four steps, where each step carries up to 16 column and
+sites are gathered into a fixed-size selection buffer to match the   16 row selections as 16-bit signed integers together with their
+parallelism of the move encoder, and are then emitted as a sin-      per-axis counts. The number of active steps determines the
+gle two-step ParallelMove that ejects all selected atoms to an       move type: direct two-step ejection moves for initial corridor
+out-of-lattice destination. Each move is applied immediately         clearing, three-step single-elbow moves for in-channel removal
+to the live state buffer so that subsequent classifications see      moves transfers, and four-step double-elbow moves for cross-
+the up-to-date occupancy. Note that corridor clearing does not       channel routing. tlast is asserted on every fifth beat so that
+consume the S0 classification lists; it operates directly on the     one packet exactly delimits one move on the wire.
+state array and prepares the substrate that S2 and S3 depend            The AXI-Stream FIFO decouples the producer-side timing
+on. The emitted moves are forwarded straight onto the output         of the rearrangement core from the consumer-side AWG
+stream (the “Moves in Stream” path at the bottom of Fig. 6).         hardware, absorbing the burstiness of move generation into
+   Channel Sorting (S2): This is the main rearrange-                 a smooth output stream. Because moves leave the FPGA in
+ment phase. For each index, we consume atoms from its                execution order and without an intermediate DDR write-back,
+unusableAtoms and usableAtoms list and fill the ele-                 the AWG can begin acting on the earliest moves while the
+ments of the relevant targetSites. Notable, we increment             core is still resolving later ones, overlapping computation and
+the target index only once all current target sites are filled in    waveform delivery.
+order to avoid gaps in central indices. Per index, intermediate
+discard, scatter, park, and fill operations may take place that                            V. E VALUATION
+are resolved against the same lists in place:                           Having shown the architecture of our system, we can
+   • Discard: Surplus entries in usableAtoms beyond what
+                                                                     investigate its correctness and performance. We begin by
+      the channel will ultimately consume are dropped from the       validating the output, followed by an analysis of latency,
+      list and added to unusableAtoms for removal.                   resource utilization, and scalability.
+   • Scatter / Park: Atoms not needed in the immediate fill
+      are routed to parking sites outside the computation zone       A. Verification
+      for later use; concurrently, unusableAtoms entries are
+                                                                        In our previous work on atom detection, we have analyzed
+      evicted from the working region completely.
+                                                                     the algorithm’s precision by using a simulated image with
+   • Fill: The remaining usable atoms are matched to out-
+                                                                     known ground-truth occupancy information as the input image
+      standing target sites and transferred via corridor-routed
+                                                                     [11]. We can now extend this workflow to also include the
+      three- or four-step elbow moves.
+                                                                     rearrangement. In summary, we
+   The Move Encoder shown in the datapath panel of Fig. 6
+is unrolled with #pragma HLS UNROLL factor=2, dou-                      1) Generate a simulated image based on known occupancy
+bling the effective scatter/fill bandwidth at the cost of a                 (ground truth).
+second comparator and writeback port pair. As atoms reach               2) Conduct atom detection on the simulated image to
+their destinations, the corresponding entries are removed from              acquire reconstructed atom positions.
+usableAtoms and targetSites via in-place compaction;                    3) Use reconstructed positions and desired target geometry
+the dual-port BRAM allows the read pointer and write pointer                as input to rearrangement module.
+to advance in the same cycle. If targetSites is fully                   4) Apply returned moves to initial ground-truth array.
+drained at the end of S2, the deficiency-resolution stage S3            5) Compare resulting sorted array with target geometry.
+is skipped entirely, saving one full FSM traversal.                         In practice, one would perhaps acquire another fluores-
+   Deficiency Resolution (S3): This stage is invoked only when              cence image here to detect any errors that occurred due
+some target sites remain unfilled after channel sorting. For                to wrong detection or atoms lost in transit.
+each index with unfilled target sites, an index with surplus            Fig. 7 shows how applying the returned moves on the initial
+usableAtoms in parking spots is selected, and the missing            boolean array yields a central region that matches the provided
+atoms are routed using corridor-routed four-step double-elbow        target geometry. Fig. 7a shows the ground-truth data, Fig 7b
+moves that traverse the cleared boundary corridor before             shows the array after having applied the moves returned by
+descending to the destination channel. The control logic for         the rearrangement module, and Fig. 7c shows the provided
+these donor–recipient transfers reuses the same datapath as          target geometry, matching the center of the actual array after
+S2; only the address-generation logic differs, which is why          rearrangement. Along the border regions of Fig 7b, we can
+FUNCTION_INSTANTIATE on the vertical flag is suffi-                  see storage areas where additional atoms are stored. The
+cient to specialize the hardware.                                    algorithm may rely on having such parking spots to source
+      c) Streaming output to the AWG: Rather than accumu-            atoms from if there is a shortage at the end. Having performed
+lating an off-chip move list, the rearrangement core emits           this complete validation workflow, as well as standalone tests
+each ParallelMove directly onto an AXI-Stream as soon as             on the rearrangement module, we see that no mistakes are
+it is finalized (the “Moves in Stream” arrow at the bottom           introduced through the rearrangement procedure, as long as
+of Fig. 6, which feeds the AXI-Stream FIFO on the right              there is a sufficient number of atoms and, in some cases,
+edge). Each move is packed into a 320-byte packet of up              parking spots.
+ (a) Initial random array       (b) Sorted array     (c) Target geometry
+
+Fig. 7: Visualization of 24×24 rearrangement. (a) Initial
+random atom array. (b) Final array after rearrangement. (c)
+Target geometry of size 16×20. It describes for each site
+whether it will be occupied after sorting or not. The target
+geometry array is smaller than the total atom array and, in
+this case, centered within it.                                             Fig. 8: Timeline of active and idle time for move-generation
+                                                                           and move-execution modules (based on one fast and one slow
+B. Latency                                                                 model). Move execution can only begin once the next move
+                                                                           is generated. Red colors denote moves that remove unusable
+   To evaluate the end-to-end performance of the AtomFlow
+                                                                           atoms, green colors are used for all other moves. Color shades
+controller, we measured its latency on a Zynq UltraScale+
+                                                                           alternate to allow for differentiation of moves.
+RFSoC (ZCU216) [22] running a representative test case:
+a 16 × 16 atom array requiring 22 rearrangement moves
+to reach the target configuration. Each latency breakdown                  Rearrangement is the dominant stage at 22.3 ms (88.1%),
+was averaged over 10 independent runs to ensure statistical                averaging 1.01 ms per move after the first move is generated.
+reliability. The pipeline consists of three main stages: (i)               The overall end-to-end latency is 25.3 ms, and the first move
+image analysis, timed from AP_START to AP_DONE in                          becomes available to the PS only 4 ms after AP_START.
+MODE QUBIT READOUT, which computes per-site emis-                          We utilize the interleaved pipeline mechanism where the host
+sions from the camera image; (ii) control interface, which                 fetches move packets concurrently with FPGA rearrangement,
+covers the binary classification of atom occupancy (derived                rather than waiting for AP_DONE. This low first-move latency
+from emissions and an adaptive threshold), FPGA register                   is critical for hiding rearrangement time behind downstream
+configuration, and AXI-Lite handshake overhead between the                 optical control.
+PS and the controller IP; and (iii) rearrangement, timed                      In order to evaluate whether the average time per move
+from AP_START in MODE INITIALIZATION until the final                       is sufficiently fast, we require a model of the time required
+move packet is drained from the AXI-Stream FIFO, minus                     to execute a given move. With only minor simplification, we
+the image analysis and control interface contributions. Each               describe this time by a constant aspect for transferring between
+rearrangement move is serialized as a single 320-byte AXI-                 spatial light modulator (SLM) and movable AOD traps, which
+Stream packet, allowing the PS to decode moves incrementally               we call ttransf er , and a constant speed v by which the atom
+while sorting is still in progress. The first-move latency is              with the longest move distance is shifted. For a composite
+defined as the interval between AP_START and the arrival                   move, as we use them here, we add the longest traversed
+of the first move packet at the PS, capturing the minimum                  distances to yield the total move distance dmove . Therefore,
+time before the downstream hardware can begin applying                     we describe the total execution time as
+rearrangement pulses.
+                                                                                                                      dmove
+                                                                                             texec = 2 · ttransf er +                    (1)
+TABLE I: Latency breakdown of the AtomFlow (16×16 atom                                                                  v
+array, 22 moves)                                                           Using typical values for ttransf er and v, as we describe them
+                                                                           in Sec. II-B, we establish a faster and a slower model.
+           Stage                  Latency (ms)     % of Total
+           Image analysis             2.4 ± 0.0         9.5%                                                        dmove
+                                                                                           texec,f ast = 120µs +                        (2)
+           Control Interface                0.6         2.4%                                                       0.55 µm
+                                                                                                                        µs
+           Rearrangement             22.3 ± 0.2        88.1%
+             per move                      1.01            —                                                        dmove
+                                                                                          texec,slow = 800µs +                          (3)
+           Total                     25.3 ± 0.2       100.0%                                                       0.054 µm
+                                                                                                                         µs
+           First-move latency                 4            —
+                                                                              Fig. 8 shows, for a single exemplary rearrangement run on
+   Table I summarizes the measured latency breakdown. Image                16×16 atom sites with a separation of 4µm per site, the time
+analysis accounts for 2.4 ms (9.5% of total), and the con-                 stamps when each move was generated and the time stamp
+trol interface contributes a small 0.6 ms overhead (2.4%).                 of when physical execution starts and ends using our two

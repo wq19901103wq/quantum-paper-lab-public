@@ -26,6 +26,7 @@
 - [Zen 图 21 两个面板的拟合权重](research/quantum-paper-lab/directions/qec/ZEN_WEIGHTS_COMPARISON.md)仅两条五比特电路各自存在可行正权。每种码的全连接与网格电路均无法共用一组权重匹配两个面板。
 - [Zhou 图 3a 的 Rabi 频率和振幅](research/quantum-paper-lab/directions/imaging-readout/ZHOU_RABI_COMPARISON.md)200 ms 阈值组的频率为 24.964190 kHz，作者参数表为 24.964191 kHz，预印本为约 25.1 kHz。振幅 0.870782 符合正文约 0.87。
 - [GraphQEC 表 1 的 BB144 网络首批解码](research/quantum-paper-lab/directions/qec/GRAPHQEC_BB144_COMPARISON.md)前 4,000 次有 12 次出错、51 个错位，每逻辑位每周期错误率为 0.000088628，论文为 0.0000955。
+- [Colmenarez 旋转 ME d=11 一手核查](research/quantum-paper-lab/directions/qec/COLMENAREZ_PLUS_COMPARISON.md)直接读取作者压缩包，确认电路与表 1 一致、示例误差棒多除了 √N。
 - [Zen 图 9b 查表规则核查](research/quantum-paper-lab/directions/qec/ZEN_SURFACE17_COMPARISON.md)证明任意 4 位 Z 查表下界均高于原图 19/20 点；[Yan d3 MLP 量化与剪枝诊断](research/quantum-paper-lab/directions/qec/NEURAL_DECODERS_COMPARISON.md)补入 W8/W4 与 80% 剪枝结果。
 - [GraphQEC 图 S1 码距 7 追加采样](research/quantum-paper-lab/directions/qec/GRAPHQEC_D5_COMPARISON.md)合并 40 万次后进入首发容限；[Colmenarez 三处临界点各追加 5000 万次](research/quantum-paper-lab/directions/qec/COLMENAREZ_PLUS_COMPARISON.md)中两处进入容限，旋转 ME d=11 仍略超。
 - [GraphQEC BB72 和 BB144](research/quantum-paper-lab/directions/qec/GRAPHQEC_BB72_COMPARISON.md)附分块计数、推理与基线脚本、停止规则重放和比较图；BB72 BP-OSD 追加 32 万次后，合并 40 万次按整次统计进入容限。
