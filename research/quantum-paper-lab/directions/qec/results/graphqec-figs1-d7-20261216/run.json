@@ -1,0 +1,51 @@
+{
+  "experiment": {
+    "id": "qec-graphqec-figs1-d7",
+    "direction": "qec",
+    "script": "scripts/graphqec_figs1_d7_extra.py",
+    "environment": ".venv"
+  },
+  "date": "2026-12-16",
+  "status": "passed",
+  "status_scope": "execution",
+  "paper_reproduced": false,
+  "exit_code": 0,
+  "scope": "按原电路与解码器为 GraphQEC 图 S1 码距 7、p=0.0045 的 Concat-Matching 追加 32 万次独立采样，合并已有 8 万次。",
+  "result": "合并 40 万次每轮逻辑错误率为 0.01428227，比首发 0.01376672 高 0.00051554，落在三倍合并标准误 0.00056020 内，进入容限。",
+  "limitations": "固定样本量与已发表电路，未重训网络或恢复作者原始流分配。整篇仍为部分复现。",
+  "python": "Python 3.11.15",
+  "dependencies": "NumPy 1.26.4, Stim 1.16.0, PyMatching 2.4.0, ldpc 2.4.1",
+  "command": [
+    "directions/qec/.venv/bin/python",
+    "-B",
+    "directions/qec/scripts/graphqec_figs1_d7_extra.py",
+    "--upstream",
+    "tmp/research-all/graphqec-paper",
+    "--initial",
+    "tmp/research-all/graphqec-benchmark/full_acc_results.csv",
+    "--output",
+    "directions/qec/results/graphqec-figs1-d7-20261216"
+  ],
+  "test_command": [
+    "directions/qec/.venv/bin/python",
+    "-B",
+    "-m",
+    "unittest",
+    "discover",
+    "-s",
+    "directions/qec/tests",
+    "-p",
+    "test_graphqec_figs1_d7_extra.py"
+  ],
+  "sha256": {
+    "scripts/graphqec_figs1_d7_extra.py": "24f967f5e8bc3e7c022b5ed2759e75946fa39292c1c703afc6c500b4706bbafd",
+    "tests/test_graphqec_figs1_d7_extra.py": "3fd5906693549fc2a7ed8755ca7408044ae00fa4d0cb245a398f0bd74a3c6b4a",
+    "results/graphqec-figs1-d7-20261216/protocol.md": "9913711944f2bb54a946c69240834bec961ee1e641bf0973a3b72a28c4a252ec",
+    "results/graphqec-figs1-d7-20261216/metrics.json": "e8094123f514b2b46a3bcb042de7f9c6694d3f7795a415fab096f086ba9f9a33",
+    "results/graphqec-figs1-d7-20261216/comparison.csv": "d803fe130756610d2ff7ea293a985c7feb51fdb6c573e603af69155a97df41f6",
+    "scripts/graphqec_d5.py": "b0e9d1aa4a1a7b0f5da43a2587788d7e0c1676541e3bb5d77f10b967c9553a61",
+    "scripts/sample_graphqec_matching.py": "e3c377e094d10034cf1a319673ab1ad5a996995416331835990bee18b5892e61",
+    "scripts/sample_graphqec_color.py": "41ecda5ae0e4f50c36f36487e5f26fa4a1cb69a7fd0b7b0fcaadc190c8323ab5",
+    "scripts/graphqec_cpu.py": "0eec706467a0fd0f82b031a03dfc8c5b93ab4bba71564ca3c730c0166ef242fb"
+  }
+}

@@ -1,11 +1,11 @@
 # 纠错与神经解码：逐篇实现状态
 
-165 项运行记录；完整复现 3 篇。共享基线运行不代表论文方法已实现。
+167 项运行记录；完整复现 3 篇。共享基线运行不代表论文方法已实现。
 
 ![纠错与神经解码的论文任务与评测路径](figures/papers.svg)
 
 由总仓库 scripts/render_catalog.py 生成；修改 catalog/papers.json 后重新生成。
-清单 SHA256：`ea316c054dd2c45b3ad3f5e8961c3159445785152ad116640e5d9d8f8fd72802`
+清单 SHA256：`613b737fb8ff9ace2b5f0b088cad96402625322bf6361b253dccb81978630400`
 
 ## Learning high-accuracy error decoding for quantum processors
 
@@ -120,6 +120,7 @@
 - [GraphQEC 表 1 的五个颜色码与三个解码器](results/graphqec-networks-20261216/metrics.json)：网络列通过 5/5 个码距，三种解码器共通过 15/15 项。网络错误率在 5 个码距上低于两个基线。 限制：沿用发布权重，未重训，网络速度和其他码族另计。
 - [GraphQEC 表 1 的 BB72 网络和两种 BB 码基线](results/graphqec-bb72-20261216/metrics.json)：BB72 网络的每位每周期错误率为 0.0015098，论文为 0.00153，按首发计数判为相容。BB144 基线的每位每周期错误率为 0.0018612，论文为 0.00174，按首发计数判为相容。BB72 基线仍超差。 限制：固定样本量，没有重训或恢复原始多进程分配。BB144 网络的 40 万次推理尚未完成。
 - [GraphQEC 表 1 的 BB144 网络首批解码](results/graphqec-bb144-20261216/metrics.json)：前 4,000 次有 12 次出错、51 个错位，每逻辑位每周期错误率为 0.000088628，论文为 0.0000955。 限制：首批只占 40 万次的 1%，不作达标判断。
+- [GraphQEC 图 S1 码距 7 Concat-Matching 追加采样](results/graphqec-figs1-d7-20261216/metrics.json)：码距 7、p=0.0045 追加 32 万次后与旧 8 万合并，40 万次错误率 0.01428227 进入首发容限。 限制：仅覆盖图 S1 一个此前超差的网格点；未重训模型。
 
 可复用源码：
 
@@ -290,6 +291,7 @@
 - [Colmenarez 等图 5 加态的采样次数](results/colmenarez-counts-20261215/metrics.json)：原仿真仍通过 360/362 点。假设坐标相对误差至多万分之一，362 点同时兼容千万次一倍标准误和四千万次两倍标准误。 限制：作者采样次数与区间倍数无法分别确认。
 - [Colmenarez 等图 5 与补图 S4](results/colmenarez-basis-20261215/metrics.json)：Z 基有 64/370 点超差，X 基有 2/362 点超差。旋转布局加桥接噪声后 Z 基 67/67 点相容。 限制：额外噪声是本地诊断，X 基未做相同改动。
 - [Colmenarez 图 5a 与补图 S4](results/colmenarez-mirror-20261215/metrics.json)：正式补图与预印本标记中心最大相对差 0.0317%。添加额外 Z 翻转后，X 基旋转 UEA 由首批 64/64 通过降至 1/64。 限制：两基不能用同一比例追加共轭轴翻转，作者作图电路未确认。
+- [Colmenarez 三处临界低计数点的 5500 万次对照](results/colmenarez-highcount-20261216/metrics.json)：各追加 5000 万次后，逻辑加态旋转 UE d=3 和零态非旋转 UEA d=9 进入容限；旋转 ME d=11 仍略超收紧后的容限。 限制：ME d=11 偏差约 1.6e-6 不能用泊松波动解释；整篇保留部分复现。
 
 可复用源码：
 

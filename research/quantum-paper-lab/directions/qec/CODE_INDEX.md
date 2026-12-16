@@ -3588,6 +3588,23 @@ Count only entangling layers. Check whether moving late reset errors changes the
 
 
 
+## [colmenarez_highcount.py](scripts/colmenarez_highcount.py)
+
+High-count (50M fresh shots each) check of three marginal Colmenarez points.
+
+Covers rotated ME d=11 idx=5 and rotated UE d=3 idx=5 (logical |+>, Fig. S4)
+plus unrotated UEA d=9 idx=3 (logical |0>, Fig. 5b). Reuses the author's
+Zenodo 18014961 v1 circuits, non-decomposed MWPM, and the pre-agreed
+tolerance 3*sqrt(h^2 + q(1-q)/N) + 0.002*q with fresh seeds.
+
+### `sample_chunk(job)`
+
+
+
+### `main()`
+
+
+
 ## [colmenarez_mirror.py](scripts/colmenarez_mirror.py)
 
 Cross-basis reset-noise test for the rotated UEA circuits.
@@ -5083,6 +5100,27 @@ Delta method on K=wrong bits per shot. r is rmax+1.
 
 
 
+## [graphqec_bb72_bposd_extra.py](scripts/graphqec_bb72_bposd_extra.py)
+
+Add 320,000 independent BB72 BP-OSD shots to the locked 80,000-shot run.
+
+Keeps the locked configuration (commit 51c4074, Z checks, p=0.005, rmax=5,
+min-sum max_iter=3000, OSD-CS order 10) and uses new rank seeds 424250..424281.
+Compares the combined 400,000-shot estimate with the initial-submission CSV
+counts (80,000 shots, 6,116 failed blocks, 37,034 wrong logical bits).
+
+### `sha(data)`
+
+
+
+### `combine(old_ranks, new_ranks)`
+
+Aggregate whole-shot histograms from locked and fresh ranks.
+
+### `main()`
+
+
+
 ## [graphqec_bp.py](scripts/graphqec_bp.py)
 
 Reconstruct the two classical color-code columns in Hu et al., Table 1.
@@ -5296,6 +5334,18 @@ Compare the TCd5 row of Table 1 and the entire Concat-Matching panel of S1.
 S15 has two free slopes for two code sizes. Check the crossing directly.
 
 ### `analyze(folder=HERE)`
+
+
+
+## [graphqec_figs1_d7_extra.py](scripts/graphqec_figs1_d7_extra.py)
+
+Add 320,000 Concat-Matching shots for GraphQEC Fig. S1 d=7, p=0.0045.
+
+Reuses sample_graphqec_matching.simulate with fresh seeds (start=1000, i.e.
+425242..425273) and compares both the fresh 320k and the combined 400k shots
+with the initial-submission count (7,101 errors in 80,000 shots).
+
+### `main()`
 
 
 
@@ -9328,10 +9378,6 @@ Condition on training. One ideal draw per d, including when taking B minus A.
 
 
 ### `supplemental(folder)`
-
-
-
-### `has_snapshots(root)`
 
 
 

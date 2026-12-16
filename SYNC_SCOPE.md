@@ -6,9 +6,9 @@
 
 ## 2026 年 12 月 16 日的收录范围
 
-[五个方向的 64 篇实现登记](research/quantum-paper-lab/PAPERS.md)对应 [505 份指标](research/quantum-paper-lab/catalog/runs.json)。其中 475 项另有运行说明。完成整篇仿真的有 [Bennett 等的纠缠纯化](research/quantum-paper-lab/directions/qec/BBPSSW_DOMAIN_COMPARISON.md)、[Braunstein 等的连续变量传态与贝尔不等式](research/quantum-paper-lab/directions/control/DOMAINS_COMPARISON.md)，以及两篇魔态蒸馏论文 [Bravyi–Kitaev](research/quantum-paper-lab/directions/qec/BRAVYI_KITAEV_COMPARISON.md) 和 [Bravyi–Haah](research/quantum-paper-lab/directions/qec/BRAVYI_HAAH_COMPARISON.md)。其他论文的达标范围见各篇报告，部分图表、基线和作者实验数据的离线分析分别记录。
+[五个方向的 64 篇实现登记](research/quantum-paper-lab/PAPERS.md)对应 [507 份指标](research/quantum-paper-lab/catalog/runs.json)。其中 477 项另有运行说明。完成整篇仿真的有 [Bennett 等的纠缠纯化](research/quantum-paper-lab/directions/qec/BBPSSW_DOMAIN_COMPARISON.md)、[Braunstein 等的连续变量传态与贝尔不等式](research/quantum-paper-lab/directions/control/DOMAINS_COMPARISON.md)，以及两篇魔态蒸馏论文 [Bravyi–Kitaev](research/quantum-paper-lab/directions/qec/BRAVYI_KITAEV_COMPARISON.md) 和 [Bravyi–Haah](research/quantum-paper-lab/directions/qec/BRAVYI_HAAH_COMPARISON.md)。其他论文的达标范围见各篇报告，部分图表、基线和作者实验数据的离线分析分别记录。
 
-- [411 个实验入口](research/quantum-paper-lab/catalog/experiments.json)中有 409 个入口的脚本随库提供。两个 Auctopus 入口从指定上游版本运行。各方向的依赖、许可和来源见相应目录的 README 和 THIRD_PARTY。
+- [413 个实验入口](research/quantum-paper-lab/catalog/experiments.json)中有 411 个入口的脚本随库提供。两个 Auctopus 入口从指定上游版本运行。各方向的依赖、许可和来源见相应目录的 README 和 THIRD_PARTY。
 - [全尺寸重算](research/quantum-paper-lab/directions/imaging-readout/DETECTION_REPLAY_COMPARISON.md)附 1,440 帧种子和哈希、逐曝光统计、六种参数的逐帧错分数。离线复核用 NumPy 和 SciPy。重新生成图像需要固定版本的上游模拟器、相机配置、FFTW3 和 scikit-image，平台变化可能导致哈希不同。
 - [宽带传态](research/quantum-paper-lab/directions/control/BROADBAND_CAVITY_COMPARISON.md)、[猫码](research/quantum-paper-lab/directions/qec/CAT_NETWORK_COMPARISON.md)和 [BDSW 三方共享](research/quantum-paper-lab/directions/qec/BDSW_SHARING_COMPARISON.md)可用 Python 3.11 标准库复跑。随库提供原图坐标、已有概率算法和双向提纯产率，分别用于曲线比较、独立核算和式（48）下界对照。
 - [Sivak 图 5c](research/quantum-paper-lab/directions/qec/SIVAK_TRANSFER_COMPARISON.md)、[AtomMovr 表 1](research/quantum-paper-lab/directions/rearrangement/ATOMMOVR_ORDER_COMPARISON.md)和[成像方差](research/quantum-paper-lab/directions/imaging-readout/DETECTION_EXCESS_COMPARISON.md)附原文比较、复算脚本和测试。
@@ -25,6 +25,7 @@
 - [Zen 图 21 两个面板的拟合权重](research/quantum-paper-lab/directions/qec/ZEN_WEIGHTS_COMPARISON.md)仅两条五比特电路各自存在可行正权。每种码的全连接与网格电路均无法共用一组权重匹配两个面板。
 - [Zhou 图 3a 的 Rabi 频率和振幅](research/quantum-paper-lab/directions/imaging-readout/ZHOU_RABI_COMPARISON.md)200 ms 阈值组的频率为 24.964190 kHz，作者参数表为 24.964191 kHz，预印本为约 25.1 kHz。振幅 0.870782 符合正文约 0.87。
 - [GraphQEC 表 1 的 BB144 网络首批解码](research/quantum-paper-lab/directions/qec/GRAPHQEC_BB144_COMPARISON.md)前 4,000 次有 12 次出错、51 个错位，每逻辑位每周期错误率为 0.000088628，论文为 0.0000955。
+- [GraphQEC 图 S1 码距 7 追加采样](research/quantum-paper-lab/directions/qec/GRAPHQEC_D5_COMPARISON.md)合并 40 万次后进入首发容限；[Colmenarez 三处临界点各追加 5000 万次](research/quantum-paper-lab/directions/qec/COLMENAREZ_PLUS_COMPARISON.md)中两处进入容限，旋转 ME d=11 仍略超。
 - [GraphQEC BB72 和 BB144](research/quantum-paper-lab/directions/qec/GRAPHQEC_BB72_COMPARISON.md)附分块计数、推理与基线脚本、停止规则重放和比较图。
 - [GraphQEC 的两列颜色码基线](research/quantum-paper-lab/directions/qec/GRAPHQEC_BP_COMPARISON.md)包含 24 份新的分流计数、配置摘要、生成脚本和标准库复算入口。
 - [Deutsch 图 2](research/quantum-paper-lab/directions/qec/DEJMPS_BELL_COMPARISON.md)等 2 项比较附代码、结果与测试。原图与补充的全域约束分列。

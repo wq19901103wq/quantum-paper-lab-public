@@ -1,89 +1,23 @@
 {
   "experiments": [
     {
-      "id": "rearrangement-minimax",
-      "direction": "rearrangement",
-      "environment": ".venv-rl",
-      "script": "scripts/run_minimax.py",
-      "scope": "AAAI 2026 MMH 两阶段匹配，与欧氏距离和/平方和在相同自建初态上比较"
-    },
-    {
-      "id": "rearrangement-minimax-transport",
-      "direction": "rearrangement",
-      "environment": ".venv-rl",
-      "script": "scripts/run_minimax_transport.py",
-      "scope": "复用已存 MMH/距离和/平方和分配，补算同步直线间距和论文损耗预测，不重新匹配"
-    },
-    {
-      "id": "rearrangement-tetris",
-      "direction": "rearrangement",
-      "environment": ".venv-rl",
-      "script": "scripts/run_tetris.py",
-      "scope": "第三方 Tetris 行列并行规划，按论文位移定义与同输入 SciPy 顺序距离对照",
-      "upstream": {
-        "url": "https://github.com/tim4431/aod_vs_ripa.git",
-        "commit": "659a4de322a66cb072fe46df3c7ac2c5fb3f8e9a",
-        "license": "MIT"
-      }
-    },
-    {
-      "id": "rearrangement-tetris-transport",
-      "direction": "rearrangement",
-      "environment": ".venv-rl",
-      "script": "scripts/run_tetris_transport.py",
-      "scope": "复用已归档 Tetris 计划，分析连续间距、多余原子阻挡与运动段时间"
-    },
-    {
-      "id": "qec-mwpm",
-      "direction": "qec",
-      "script": "scripts/run_mwpm.py",
-      "scope": "Stim 表面码与 PyMatching 真实逻辑错误率对照"
-    },
-    {
-      "id": "imaging-detection",
-      "direction": "imaging-readout",
-      "script": "scripts/run_detection.py",
-      "scope": "五种传统原子检测方法，独立合成校准集和测试集"
-    },
-    {
-      "id": "control-cavity",
-      "direction": "control",
-      "script": "scripts/run_cavity.py",
-      "scope": "作者冻结腔冷却控制器与原始数据摘要，小样本仿真",
-      "upstream": {
-        "url": "https://github.com/math2peters/deep_RL_cavity_feedback_cooling.git",
-        "commit": "ad938ca8c7643891f7e21e0e93caba17471b89c9",
-        "license": "MIT"
-      }
-    },
-    {
-      "id": "compilation-tket",
+      "id": "compilation-adaptive",
       "direction": "compilation",
-      "script": "scripts/run_tket.py",
-      "scope": "三种 tket 优化 pass 的电路等价性和门数对照"
-    },
-    {
-      "id": "imaging-hologram",
-      "direction": "imaging-readout",
-      "script": "scripts/run_hologram.py",
-      "scope": "slmsuite 的 GS/WGS 光镊相位优化"
-    },
-    {
-      "id": "control-rydberg",
-      "direction": "control",
-      "script": "scripts/run_rydberg.py",
-      "scope": "Pulser 单/双原子仿真和 SciPy 脉冲优化"
-    },
-    {
-      "id": "qec-graphqec",
-      "direction": "qec",
-      "script": "scripts/run_graphqec.py",
-      "scope": "GraphQEC 作者 BB72 电路和 BP+OSD 对照",
+      "environment": ".venv-rl",
+      "script": "scripts/run_adaptive_compilation.py",
+      "scope": "作者 pass/奖励/搜索 + 本地 SB3 PPO/GINE 小规模训练和同集编译对照",
       "upstream": {
-        "url": "https://github.com/Fadelis98/graphqec-paper.git",
-        "commit": "51c40743d9cb83a468c4512e34752ea807f1ce21",
-        "license": "MIT"
+        "url": "https://github.com/Quantinuum/rl-for-adaptive-circuit-optimisation.git",
+        "commit": "6d6ad91fda4a95eebeae0b2ce748747042cdfcbc",
+        "license": "not declared"
       }
+    },
+    {
+      "id": "compilation-adaptive-replay",
+      "direction": "compilation",
+      "environment": "../control/.deps/bk98",
+      "script": "scripts/adaptive_replay.py",
+      "scope": "复算 715 条电路记录的双比特门去除比例，限定用 16 条验证电路选择规则。"
     },
     {
       "id": "compilation-rlions",
@@ -97,233 +31,66 @@
       }
     },
     {
-      "id": "rearrangement-ppo",
-      "direction": "rearrangement",
-      "environment": ".venv-rl",
-      "script": "scripts/run_ppo.py",
-      "scope": "SB3 PPO 论文参考环境、短程训练与留出初态评估"
-    },
-    {
-      "id": "rearrangement-ppo-comparison",
-      "direction": "rearrangement",
-      "environment": ".venv-rl",
-      "script": "scripts/run_ppo_comparison.py",
-      "scope": "复用已有 PPO 权重续训、按论文口径评估，并与 SciPy 定向匹配和相邻移动调度对照"
-    },
-    {
-      "id": "rearrangement-ppo-method-comparison",
-      "direction": "rearrangement",
-      "environment": ".venv-rl",
-      "script": "scripts/run_ppo_method_comparison.py",
-      "scope": "同一权重和Adam状态、相同预算，对照argmax采集与一步TD价值目标，并检查BatchNorm模式差异"
-    },
-    {
-      "id": "control-optimizers",
-      "direction": "control",
-      "script": "scripts/run_optimizers.py",
-      "scope": "六种现成优化器，统一调用预算的合成函数对照"
-    },
-    {
-      "id": "rearrangement-assignment",
-      "direction": "rearrangement",
-      "environment": ".venv-rl",
-      "script": "scripts/run_assignment.py",
-      "scope": "SciPy 矩形最小费用匹配，保留原子不足输入"
-    },
-    {
-      "id": "imaging-projection",
-      "direction": "imaging-readout",
-      "script": "scripts/run_projection.py",
-      "scope": "CAPS 现成投影构建与 C++ 图像重建，同一独立测试集",
-      "upstream": {
-        "url": "https://github.com/caps-tum/neutral-atom-image-analysis.git",
-        "commit": "149c7965b3ce81610ecca57af681e80b834c0df6",
-        "license": "LGPL-3.0 (LICENSE); setup.py incorrectly says MIT"
-      }
-    },
-    {
-      "id": "rearrangement-tetris-timing",
-      "direction": "rearrangement",
-      "environment": ".venv-rl",
-      "script": "scripts/run_tetris_timing.py",
-      "scope": "复用已归档 Tetris 计划与独立分配，按原文 §III 常数换算顺序串行与 Tetris 时间对照及规模标度"
-    },
-    {
-      "id": "rearrangement-ppm",
-      "direction": "rearrangement",
-      "environment": ".venv-rl",
-      "script": "scripts/run_ppm.py",
-      "scope": "PPM 参考实现：论文条件方形/矩形源蒙特卡洛与归档 Tetris 同输入对照"
-    },
-    {
-      "id": "rearrangement-cnn-assignment",
-      "direction": "rearrangement",
-      "environment": ".venv-rl",
-      "script": "scripts/run_cnn_assignment.py",
-      "scope": "CNN 分配参考实现：SciPy Hungarian 标签、数位拆分编码、小型 CNN 训练与论文口径评估"
-    },
-    {
-      "id": "rearrangement-hologram-ai",
-      "direction": "rearrangement",
-      "environment": ".venv-rl",
-      "script": "scripts/run_hologram_ai.py",
-      "scope": "修正的Fig.3参考流程：公开WGS-Leonardo、8×网格/中心裁剪、教师相位编码、CNN与相位型传播；配置差异另列"
-    },
-    {
-      "id": "qec-neural-decoders",
-      "direction": "qec",
-      "environment": ".venv",
-      "script": "scripts/run_neural_decoders.py",
-      "scope": "神经解码器软件基准：Stim 表面码数据上四类网络的数据规模扫描、MWPM 同集对照与 PTQ 探针"
-    },
-    {
-      "id": "imaging-atom-detection",
-      "direction": "imaging-readout",
-      "environment": ".venv",
-      "script": "scripts/run_atom_detection.py",
-      "scope": "原子检测算法对比的本地模拟：ROI/Wiener/RL/加权 Gauss-Newton 的 FP/FN、方差与运行时间对照"
-    },
-    {
-      "id": "qec-rl-steering",
-      "direction": "qec",
-      "environment": "third_party/qec-rl-lab/.venv（须 OMP_NUM_THREADS=1）",
-      "script": "scripts/run_qec_rl_steering.py",
-      "scope": "用 qec-rl-lab 比较固定熵系数下的漂移收益（每组 18 亿周期）。图 5a 与 S8 的多档 Stim 仿真见 qec-sivak-stim。"
-    },
-    {
-      "id": "control-optimizer-benchmark",
-      "direction": "control",
-      "script": "scripts/run_optimizer_benchmark.py",
-      "scope": "六类现成优化器：10/18 维 × 两档本地噪声 × 10 重复 × 400 次调用，区分最佳观测与推荐点真值"
-    },
-    {
-      "id": "compilation-adaptive",
+      "id": "compilation-rlions-bands",
       "direction": "compilation",
-      "environment": ".venv-rl",
-      "script": "scripts/run_adaptive_compilation.py",
-      "scope": "作者 pass/奖励/搜索 + 本地 SB3 PPO/GINE 小规模训练和同集编译对照",
-      "upstream": {
-        "url": "https://github.com/Quantinuum/rl-for-adaptive-circuit-optimisation.git",
-        "commit": "6d6ad91fda4a95eebeae0b2ce748747042cdfcbc",
-        "license": "not declared"
-      }
+      "environment": "../control/.deps/bk98",
+      "script": "scripts/rlions_bands.py",
+      "scope": "对已仿真的 1200 道量子体积题固定分母，逐规模重算 95% 置信区间。"
     },
     {
-      "id": "control-rydberg-iu",
-      "direction": "control",
-      "environment": ".venv",
-      "script": "scripts/run_rydberg_control.py",
-      "scope": "四能级里德堡 CNOT：SB3-Contrib TRPO 的 IU/TU 两种子短训练与完整主方程重算"
+      "id": "compilation-rlions-gaps",
+      "direction": "compilation",
+      "environment": "../control/.deps/bk98",
+      "script": "scripts/rlions_gaps.py",
+      "scope": "对照作者归档的六行五列，按每档 5,000 次还原四类差距的次数。"
     },
     {
-      "id": "control-rydberg-diagnostics",
-      "direction": "control",
-      "environment": ".venv",
-      "script": "scripts/run_rydberg_diagnostics.py",
-      "scope": "里德堡 IU 零驱动原因分析：动作边界、随机执行、中途峰值及初始幅度/惩罚单因素对照"
+      "id": "compilation-rlions-joint",
+      "direction": "compilation",
+      "environment": "../control/.deps/bk98",
+      "script": "scripts/rlions_joint.py",
+      "scope": "按作者归档中每题的离散分布重排，保留四档差距份额和平均步数之间的相关性。"
     },
     {
-      "id": "control-rydberg-pulse-search",
-      "direction": "control",
-      "environment": ".venv",
-      "script": "scripts/run_rydberg_pulse_search.py",
-      "scope": "同模型里德堡平滑脉冲搜索：复用 CMA-ES，对照原始回报与四基态目标，各两种子和 1024 次调用"
+      "id": "compilation-rlions-mqt",
+      "direction": "compilation",
+      "environment": "../control/.deps/bk98",
+      "script": "scripts/rlions_mqt.py",
+      "scope": "从论文的初态、电路和策略动作逐步仿真 X 型芯片，比较正文和补表。"
     },
     {
-      "id": "control-rydberg-exploration",
-      "direction": "control",
-      "environment": ".venv",
-      "script": "scripts/run_rydberg_exploration.py",
-      "scope": "里德堡 IU 首批回报/梯度拆解，复用原训练并对照初始探索标准差 0.3 的两种子短训练"
+      "id": "compilation-rlions-qv",
+      "direction": "compilation",
+      "environment": "../control/.deps/bk98",
+      "script": "scripts/rlions_qv.py",
+      "scope": "模拟 X、Q 两类芯片上已归档的量子体积电路，比较每档平均用时和最大可解规模。"
     },
     {
-      "id": "control-rydberg-gate-objective",
-      "direction": "control",
-      "environment": ".venv",
-      "script": "scripts/run_rydberg_gate_objective.py",
-      "scope": "复用14条里德堡旧脉冲与零驱动，计算保留泄漏的完整过程、Haar平均指标和假想相位修正"
+      "id": "compilation-rlions-ranks",
+      "direction": "compilation",
+      "environment": "../control/.deps/bk98",
+      "script": "scripts/rlions_ranks.py",
+      "scope": "由 100 道题的经验分布计算 1,000 次重抽后五个超差端点落入原读数容差的概率。"
     },
     {
-      "id": "control-rydberg-objective-training",
-      "direction": "control",
-      "environment": ".venv",
-      "script": "scripts/run_rydberg_objective_training.py",
-      "scope": "复用原 IU 训练，对照只替换末端 Haar 完整门目标的两种子等预算训练"
+      "id": "compilation-rlions-short",
+      "direction": "compilation",
+      "environment": "../control/.deps/bk98",
+      "script": "scripts/rlions_short.py",
+      "scope": "用公开的 QV6 编译日志与 SAT 步数计算表 II 最短预算的重排分布。"
     },
     {
-      "id": "control-rydberg-correction-cost",
-      "direction": "control",
-      "environment": ".venv",
-      "script": "scripts/run_rydberg_correction_cost.py",
-      "scope": "复用旧修正脉冲，三档缩时时长与两种目标各257次调用，比较完整门保真度、泄漏及占据代价"
+      "id": "compilation-rlions-source",
+      "direction": "compilation",
+      "environment": "../control/.deps/bk98",
+      "script": "scripts/rlions_source.py",
+      "scope": "从源包重读 168 个端点，按作者绘图库复算 1,200 题的置信区间。"
     },
     {
-      "id": "control-rydberg-phase-correction",
-      "direction": "control",
-      "environment": ".venv",
-      "script": "scripts/run_rydberg_phase_correction.py",
-      "scope": "复用两条旧里德堡脉冲，追加受限控制段；对照同等等待，计入完整主方程、额外时长和衰减"
-    },
-    {
-      "id": "control-rydberg-training-tradeoff",
-      "direction": "control",
-      "environment": ".venv",
-      "script": "scripts/run_rydberg_training_tradeoff.py",
-      "scope": "固定 Haar 目标与真实衰减，四档占据惩罚权重各两种子等预算训练；复用权重1归档"
-    },
-    {
-      "id": "control-rydberg-warm-start",
-      "direction": "control",
-      "environment": ".venv",
-      "script": "scripts/run_rydberg_warm_start.py",
-      "scope": "旧好脉冲与零脉冲各配两档探索、两个种子，零初始化残差 TRPO 等预算训练，比较起点与最终完整门效果"
-    },
-    {
-      "id": "control-rydberg-leakage",
-      "direction": "control",
-      "environment": ".venv",
-      "script": "scripts/run_rydberg_leakage.py",
-      "scope": "两个归档好脉冲、原目标与末端泄漏惩罚、两个学习种子的八组固定预算训练；比较完整门效果、泄漏及占据代价"
-    },
-    {
-      "id": "control-rydberg-leakage-stability",
-      "direction": "control",
-      "environment": ".venv",
-      "script": "scripts/run_rydberg_leakage_stability.py",
-      "scope": "固定两起点与λ0/10，新增学习种子2–5共16次训练；旧种子只读复用，按起点配对报告泄漏改善与门效果波动"
-    },
-    {
-      "id": "control-rydberg-fidelity-guard",
-      "direction": "control",
-      "environment": ".venv",
-      "script": "scripts/run_rydberg_fidelity_guard.py",
-      "scope": "复用已查看种子的原目标与泄漏惩罚基线，八次等训练步数的保真度保护对照；记录被拒绝的更新、最终门效果、泄漏及额外重放成本"
-    },
-    {
-      "id": "qec-neutral-atom-decoding",
-      "direction": "qec",
-      "environment": ".venv",
-      "script": "scripts/neutral_atom_decode.py",
-      "scope": "作者公开权重重算四轮中性原子存储解码；缓存 MLE 同数据对照"
-    },
-    {
-      "id": "qec-neutral-atom-decoding-cost",
-      "direction": "qec",
-      "environment": ".venv",
-      "script": "scripts/neutral_atom_decode_cost.py",
-      "scope": "固定作者模型前缀比较LEPR、CPU热推理与存储；MLE仅缓存，属于本地扩展"
-    },
-    {
-      "id": "qec-snowflake-stream",
-      "direction": "qec",
-      "environment": ".venv-snowflake",
-      "script": "scripts/snowflake_stream.py",
-      "scope": "Snowflake 作者逐轮解码与原 FM(UF) 基线；小码距连续流、底层输出和 Python 仿真成本",
-      "upstream": {
-        "url": "https://github.com/timchan0/localuf.git",
-        "commit": "daf81a10ed5d201c0bcaf6a1d5cdc6563a06b96c",
-        "license": "MIT"
-      }
+      "id": "compilation-tket",
+      "direction": "compilation",
+      "script": "scripts/run_tket.py",
+      "scope": "三种 tket 优化 pass 的电路等价性和门数对照"
     },
     {
       "id": "control-auctopus-dryrun-default",
@@ -350,6 +117,563 @@
       }
     },
     {
+      "id": "control-birnbaum-blockade",
+      "direction": "control",
+      "environment": ".deps/bk98",
+      "script": "scripts/birnbaum_blockade.py",
+      "scope": "按 BIRNBAUM_BLOCKADE_COMPARISON.md 准备 Nature 补充 PDF 与 pdftocairo，计算铯原子双偏振腔能谱与零延迟强度关联，对照表 I 和两幅补图。"
+    },
+    {
+      "id": "control-birnbaum-delay",
+      "direction": "control",
+      "environment": ".deps/bk98",
+      "script": "scripts/birnbaum_delay.py",
+      "scope": "按同组理论稿图 6 的双模截断，求光子探测后的条件演化，对照 501 个时间点。"
+    },
+    {
+      "id": "control-birnbaum-fort",
+      "direction": "control",
+      "environment": ".deps/bk98",
+      "script": "scripts/birnbaum_fort.py",
+      "scope": "同时计入双折射和光阱位移，按原图黑虚线顶点核对关联与透射。"
+    },
+    {
+      "id": "control-birnbaum-ideal",
+      "direction": "control",
+      "environment": ".deps/bk98",
+      "script": "scripts/birnbaum_ideal.py",
+      "scope": "在补充图 1 的 557 个不同失谐上求解双偏振稳态，比较两档截断和全部红线顶点。"
+    },
+    {
+      "id": "control-birnbaum-signs",
+      "direction": "control",
+      "environment": ".deps/bk98",
+      "script": "scripts/birnbaum_signs.py",
+      "scope": "按式（3）比较四条原图曲线，检验双折射和光阱频移的符号能否同时解释两种偏振。"
+    },
+    {
+      "id": "control-birnbaum-timing",
+      "direction": "control",
+      "environment": ".deps/bk98",
+      "script": "scripts/birnbaum_timing.py",
+      "scope": "在 501 点计算折线上保留不相连的时间区间，检查公共平移和正时间尺度。"
+    },
+    {
+      "id": "control-birnbaum-wings",
+      "direction": "control",
+      "environment": ".deps/bk98",
+      "script": "scripts/birnbaum_wings.py",
+      "scope": "在原有双偏振稳态谱上检验独立泊松背景能否同时解释透射和零延迟关联。"
+    },
+    {
+      "id": "control-birnbaum-zz",
+      "direction": "control",
+      "environment": ".deps/bk98",
+      "script": "scripts/birnbaum_zz.py",
+      "scope": "沿用双偏振腔的稳态模型，改用 z 驱动，按半线宽对照黑色虚线的零延迟关联和透射。"
+    },
+    {
+      "id": "control-bk-noise",
+      "direction": "control",
+      "environment": ".deps/bk98",
+      "script": "scripts/bk_noise.py",
+      "scope": "用两支保真度分别反演合成噪声，再与图 2b 的 Wigner 函数中心值比较。"
+    },
+    {
+      "id": "control-bk-projection",
+      "direction": "control",
+      "environment": ".deps/bk98",
+      "script": "scripts/bk_projection.py",
+      "scope": "用解析 Wigner 函数求连续包络，将投影列间距加密到 1/32 像素。"
+    },
+    {
+      "id": "control-bk-scale",
+      "direction": "control",
+      "environment": ".deps/bk98",
+      "script": "scripts/bk_scale.py",
+      "scope": "保持物理归一化和观察方向，对两幅投影共用的纵轴比例及零点求界。"
+    },
+    {
+      "id": "control-bk-view",
+      "direction": "control",
+      "environment": ".deps/bk98",
+      "script": "scripts/bk_view.py",
+      "scope": "分别提取两根纵轴的六个刻度，比较按刻度和按谷底预测的 Wigner 轮廓。"
+    },
+    {
+      "id": "control-boozer-branching",
+      "direction": "control",
+      "environment": ".deps/bk98",
+      "script": "scripts/boozer_branching.py",
+      "scope": "对四能级理论曲线检验总线宽守恒与共同强度标定。"
+    },
+    {
+      "id": "control-boozer-dark",
+      "direction": "control",
+      "environment": ".deps/bk98",
+      "script": "scripts/boozer_dark.py",
+      "scope": "按同 F 跃迁计算两组暗态随 y 向进动的耦合，另查式（16）的能级下标。"
+    },
+    {
+      "id": "control-boozer-laser",
+      "direction": "control",
+      "environment": ".deps/bk98",
+      "script": "scripts/boozer_laser.py",
+      "scope": "比较两种腔长的四能级稳态和半经典基线，扫描泵浦失谐，检验真空拉比分裂。"
+    },
+    {
+      "id": "control-boozer-modes",
+      "direction": "control",
+      "environment": ".deps/bk98",
+      "script": "scripts/boozer_modes.py",
+      "scope": "对双偏振和 32 个铯原子态求稳态，另做 32 条量子跳跃轨迹，计算 5 ns 平滑后的零延迟关联。"
+    },
+    {
+      "id": "control-boozer-recycling",
+      "direction": "control",
+      "environment": ".deps/bk98",
+      "script": "scripts/boozer_recycling.py",
+      "scope": "按正文与图注分别改变衰减通道，对照图 12a、12b 的腔内平均光子数。"
+    },
+    {
+      "id": "control-boozer-scaling",
+      "direction": "control",
+      "environment": ".deps/bk98",
+      "script": "scripts/compare_boozer_scaling.py",
+      "scope": "按腔长缩放耦合与衰减，计算稳态和量子回归谱，对照图 2、4–6、9、11 的 22 个子图。"
+    },
+    {
+      "id": "control-braunstein-kimble",
+      "direction": "control",
+      "environment": ".deps/bk98",
+      "script": "scripts/braunstein_kimble.py",
+      "scope": "按 BRAUNSTEIN_KIMBLE_COMPARISON.md 准备 .upstream/bk98.pdf 和 pdfimages，仿真奇猫态的量子与经典传态，比较式 (12) 下的保真度和图 2 的可见轮廓。"
+    },
+    {
+      "id": "control-broadband",
+      "direction": "control",
+      "environment": ".deps/bk98",
+      "script": "scripts/broadband.py",
+      "scope": "按独立真空模传播直接传态和纠缠交换噪声，逐频率优化交换增益，对照图 5–7 及峰值和带宽。"
+    },
+    {
+      "id": "control-broadband-cavity",
+      "direction": "control",
+      "environment": ".deps/bk98",
+      "script": "scripts/broadband_cavity.py",
+      "scope": "从耦合腔场推到图 5、7 的保真度，比较无损系数、有损对易关系和频率换算。"
+    },
+    {
+      "id": "control-broadband-grid",
+      "direction": "control",
+      "environment": ".deps/bk98",
+      "script": "scripts/broadband_grid.py",
+      "scope": "用原图折线、解析交点和固定步长分别计算 10 项带宽，检验式 (62) 的参数舍入。"
+    },
+    {
+      "id": "control-broadband-modes",
+      "direction": "control",
+      "environment": ".deps/bk98",
+      "script": "scripts/broadband_modes.py",
+      "scope": "按两种频率起点枚举 165,568 个候选区间，比较十条带宽及作者绘图横坐标。"
+    },
+    {
+      "id": "control-broadband-network",
+      "direction": "control",
+      "environment": ".deps/bk98",
+      "script": "scripts/broadband_network.py",
+      "scope": "从两台独立双模腔传播四路真空噪声，逐频率求最优增益，对照图 6 和正文。"
+    },
+    {
+      "id": "control-broadband-threshold",
+      "direction": "control",
+      "environment": ".deps/bk98",
+      "script": "scripts/broadband_threshold.py",
+      "scope": "用十个正文带宽反求连续与离散阈值区间，计算连续模型的最小最大偏差。"
+    },
+    {
+      "id": "control-broadband-window",
+      "direction": "control",
+      "environment": ".deps/bk98",
+      "script": "scripts/broadband_window.py",
+      "scope": "计算矩形窗下噪声谱的投影和模式间相关，与无限窗结果和十项正文带宽比较。"
+    },
+    {
+      "id": "control-cavity",
+      "direction": "control",
+      "script": "scripts/run_cavity.py",
+      "scope": "作者冻结腔冷却控制器与原始数据摘要，小样本仿真",
+      "upstream": {
+        "url": "https://github.com/math2peters/deep_RL_cavity_feedback_cooling.git",
+        "commit": "ad938ca8c7643891f7e21e0e93caba17471b89c9",
+        "license": "MIT"
+      }
+    },
+    {
+      "id": "control-cirac-branches",
+      "direction": "control",
+      "environment": ".deps/bk98",
+      "script": "scripts/cirac_branches.py",
+      "scope": "用已存演化求三类损耗返回基态的概率范围，比较 150 个顶点。"
+    },
+    {
+      "id": "control-cirac-channel",
+      "direction": "control",
+      "environment": ".deps/bk98",
+      "script": "scripts/cirac_channel.py",
+      "scope": "对接收端振幅阻尼通道做 Kraus 演化，求共同输入分布的误差下界。"
+    },
+    {
+      "id": "control-cirac-flux",
+      "direction": "control",
+      "environment": ".deps/bk98",
+      "script": "scripts/cirac_flux.py",
+      "scope": "在三组模型上积分概率流，比较图 3 的六个端点和已存的 150 点。"
+    },
+    {
+      "id": "control-cirac-inputs",
+      "direction": "control",
+      "environment": ".deps/bk98",
+      "script": "scripts/cirac_inputs.py",
+      "scope": "固定原文演化，从图 3 的 150 个点反推共同输入态的前两阶矩。"
+    },
+    {
+      "id": "control-cirac-loss",
+      "direction": "control",
+      "environment": ".deps/bk98",
+      "script": "scripts/cirac_loss.py",
+      "scope": "用图 2 的脉冲传播单激发振幅，逐点比较图 3 并检查各通道的概率守恒。"
+    },
+    {
+      "id": "control-cirac-transfer",
+      "direction": "control",
+      "environment": ".deps/bk98",
+      "script": "scripts/cirac_transfer.py",
+      "scope": "按 CIRAC_TRANSFER_COMPARISON.md 准备 .upstream/quant-ph-9611017v1.tar.gz，构造双腔脉冲，独立传播单激发振幅，对照式 (10) 和图 2。"
+    },
+    {
+      "id": "control-cpf-conditional",
+      "direction": "control",
+      "environment": ".deps/bk98",
+      "script": "scripts/cpf_conditional.py",
+      "scope": "在每个输入内先按存活概率归一，再对同一输入分布求平均，比较五个脉宽。"
+    },
+    {
+      "id": "control-cpf-delay",
+      "direction": "control",
+      "environment": ".deps/bk98",
+      "script": "scripts/cpf_delay.py",
+      "scope": "用图 2c 及正文限制衰减，检验共用旁路延迟对图 2b 的影响。"
+    },
+    {
+      "id": "control-cpf-ensemble",
+      "direction": "control",
+      "environment": ".deps/bk98",
+      "script": "scripts/cpf_ensemble.py",
+      "scope": "按存活事件合并计分，以前两阶矩检验共同输入分布。"
+    },
+    {
+      "id": "control-cpf-gate",
+      "direction": "control",
+      "environment": ".deps/bk98",
+      "script": "scripts/cpf_gate.py",
+      "scope": "核对三次反射的理想相位与原子复位，分别用时域方程、时间分箱和频域传递函数计算一次反射的时延、波包失配与损失。"
+    },
+    {
+      "id": "control-cpf-inputs",
+      "direction": "control",
+      "environment": ".deps/bk98",
+      "script": "scripts/cpf_inputs.py",
+      "scope": "保持光子等权，检验图 2b 五点是否允许同一原子输入权重。"
+    },
+    {
+      "id": "control-cpf-joint",
+      "direction": "control",
+      "environment": ".deps/bk98",
+      "script": "scripts/cpf_joint.py",
+      "scope": "同时检验波形保真度、自发损耗和正文泄漏率，覆盖同一频域模型的全部正衰减率。"
+    },
+    {
+      "id": "control-cpf-linewidth",
+      "direction": "control",
+      "environment": ".deps/bk98",
+      "script": "scripts/cpf_linewidth.py",
+      "scope": "连同输入输出耦合检验三种腔线宽，并与整体单位变换比较。"
+    },
+    {
+      "id": "control-cpf-modes",
+      "direction": "control",
+      "environment": ".deps/bk98",
+      "script": "scripts/cpf_modes.py",
+      "scope": "对输出波包的时间模式取偏迹，比较条件存活与逐支归一的图 2b 保真度，并复算图 2c 和平均泄漏。"
+    },
+    {
+      "id": "control-cpf-survival",
+      "direction": "control",
+      "environment": ".deps/bk98",
+      "script": "scripts/cpf_survival.py",
+      "scope": "对存活部分共同归一，求投影和时间偏迹两种定义下原子输入权重的允许范围。"
+    },
+    {
+      "id": "control-dense-bounds",
+      "direction": "control",
+      "environment": ".deps/bk98",
+      "script": "scripts/dense_bounds.py",
+      "scope": "以有理区间和有界对数余项判断全部正光子数上的容量排序，核对两处交点的六项印刷数字。"
+    },
+    {
+      "id": "control-dense-coding",
+      "direction": "control",
+      "environment": ".deps/bk98",
+      "script": "scripts/dense_coding.py",
+      "scope": "在相同信号路光子预算下优化密集编码和压缩零拍，另算相干态外差、热分布光子计数及两处非零交点。"
+    },
+    {
+      "id": "control-domains",
+      "direction": "control",
+      "environment": ".deps/bk98",
+      "script": "scripts/domains.py",
+      "scope": "传播放大和损耗噪声，计算相干态传态保真度与位移宇称，分别优化 CHSH 关联量和给定先验下的平均保真度。"
+    },
+    {
+      "id": "control-duan",
+      "direction": "control",
+      "environment": ".deps/bk98",
+      "script": "scripts/duan.py",
+      "scope": "从联合态计算两腔偏振读出，按单腔的等概率路径模型计数，逐次激发制备 Dicke 态和叠加态。"
+    },
+    {
+      "id": "control-duan-clicks",
+      "direction": "control",
+      "environment": ".deps/bk98",
+      "script": "scripts/duan_clicks.py",
+      "scope": "在每个给定脉冲恰发一个光子的条件下，枚举 2 至 10 个原子的全部偏振读出。"
+    },
+    {
+      "id": "control-duan-detector",
+      "direction": "control",
+      "environment": ".deps/bk98",
+      "script": "scripts/duan_detector.py",
+      "scope": "固定五原子、十原子的探测效率，计算三种探测规则及额外后选择下的 68 个联合概率。"
+    },
+    {
+      "id": "control-duan-paths",
+      "direction": "control",
+      "environment": ".deps/bk98",
+      "script": "scripts/duan_paths.py",
+      "scope": "允许脉冲与偏振概率任意变化，在独立同分布模型中计算总成功率、纠缠率及联合分布误差界。"
+    },
+    {
+      "id": "control-duan-split",
+      "direction": "control",
+      "environment": ".deps/bk98",
+      "script": "scripts/duan_split.py",
+      "scope": "递推两个偏振所有点击数的联合概率，反演兼顾总成功与条件二项分布所需的光子数先验。"
+    },
+    {
+      "id": "control-fujii-background",
+      "direction": "control",
+      "environment": ".deps/bk98",
+      "script": "scripts/fujii_background.py",
+      "scope": "复用 800 个网络的试次，对照 640 个方标，保留均值和标准差。"
+    },
+    {
+      "id": "control-fujii-capacity-sweep",
+      "direction": "control",
+      "environment": ".venv-spin",
+      "script": "scripts/fujii_capacity_sweep.py",
+      "scope": "独立仿真 Fujii 与 Nakajima 图 5 右侧五档耦合强度的总容量，每条曲线使用 20 个五自旋储备池。"
+    },
+    {
+      "id": "control-fujii-chain",
+      "direction": "control",
+      "environment": ".deps/bk98",
+      "script": "scripts/fujii_chain.py",
+      "scope": "以 20 个随机系统比较五自旋开链上两项容量随虚节点数的变化。"
+    },
+    {
+      "id": "control-fujii-delay-weight",
+      "direction": "control",
+      "environment": ".deps/bk98",
+      "script": "scripts/fujii_delay.py",
+      "scope": "用 20 个配对实例重算图 5 中栏的 132 项容量，求零延迟项权重与整线、逐点限制的共同区间。"
+    },
+    {
+      "id": "control-fujii-esn",
+      "direction": "control",
+      "environment": ".deps/bk98",
+      "script": "scripts/fujii_esn.py",
+      "scope": "按两种输入和 8 种网络规模比较 640 对容量均值与标准差，每点 100 份网络。"
+    },
+    {
+      "id": "control-fujii-joint",
+      "direction": "control",
+      "environment": ".deps/bk98",
+      "script": "scripts/fujii_joint.py",
+      "scope": "将同一个背景扣除系数用于全部 640 个方标，同时允许各系列内重排。"
+    },
+    {
+      "id": "control-fujii-middle",
+      "direction": "control",
+      "environment": ".venv-spin",
+      "script": "scripts/fujii_middle_compare.py",
+      "scope": "五自旋模型固定 J/Δ = 1，取 20 个实例平均，对照两张热图的 132 个结点。"
+    },
+    {
+      "id": "control-fujii-narma",
+      "direction": "control",
+      "environment": ".deps/bk98",
+      "script": "scripts/fujii_narma.py",
+      "scope": "沿用图 5 的模型约定，按附录 A2 的叠加正弦信号比较五个 NARMA 任务、线性回归和四种虚拟节点数。"
+    },
+    {
+      "id": "control-fujii-noise",
+      "direction": "control",
+      "environment": ".deps/bk98",
+      "script": "scripts/fujii_noise.py",
+      "scope": "在 20 个五自旋系统中比较观测噪声下短时记忆和奇偶校验的容量分布。"
+    },
+    {
+      "id": "control-fujii-order",
+      "direction": "control",
+      "environment": ".deps/bk98",
+      "script": "scripts/fujii_order.py",
+      "scope": "把两轴同时满足原容差的点匹配，检验未知的点序能否解释容量差异。"
+    },
+    {
+      "id": "control-fujii-size",
+      "direction": "control",
+      "environment": ".deps/bk98",
+      "script": "scripts/fujii_size.py",
+      "scope": "在全连接模型上比较 2 至 7 个自旋的短时记忆与奇偶校验容量。五自旋复用图 5 的同条件样本。"
+    },
+    {
+      "id": "control-fujii-timer",
+      "direction": "control",
+      "environment": ".deps/bk98",
+      "script": "scripts/fujii_timer.py",
+      "scope": "对照六比特储备池的四条计时曲线及四个总容量。"
+    },
+    {
+      "id": "control-ghz-conditional",
+      "direction": "control",
+      "environment": ".deps/bk98",
+      "script": "scripts/ghz_conditional.py",
+      "scope": "以九次条件测量的确定性积分检验固定动作，比较相干、分布和无条件解析解。"
+    },
+    {
+      "id": "control-ghz-feedback",
+      "direction": "control",
+      "environment": ".deps/bk98",
+      "script": "scripts/ghz_feedback.py",
+      "scope": "按八次历史读数选择恢复动作，和独立轨迹回放相同动作进行比较。"
+    },
+    {
+      "id": "control-ghz-open-loop",
+      "direction": "control",
+      "environment": ".deps/bk98",
+      "script": "scripts/ghz_open_loop.py",
+      "scope": "六组预定局域控制均传播十步密度矩阵，求非选择性测量下的保真度上界。"
+    },
+    {
+      "id": "control-ghz-retry",
+      "direction": "control",
+      "environment": ".deps/bk98",
+      "script": "scripts/ghz_retry.py",
+      "scope": "在相同的本地十步模型下，模拟 20,000 条只使用历史读数的自适应反馈轨迹。"
+    },
+    {
+      "id": "control-moon-random",
+      "direction": "control",
+      "environment": ".deps/bk98",
+      "script": "scripts/moon_random.py",
+      "scope": "在同一套 AutoDot 三维演示配置下比较随机搜索与完整策略。"
+    },
+    {
+      "id": "control-mot-mixture",
+      "direction": "control",
+      "environment": ".deps/bk98",
+      "script": "scripts/mot_mixture.py",
+      "scope": "复算 200 对轨迹的两组 25 步均值，检验能否用一组共同种子权重同时对齐。"
+    },
+    {
+      "id": "control-mot-response",
+      "direction": "control",
+      "environment": ".deps/bk98",
+      "script": "scripts/mot_response.py",
+      "scope": "对比同种子轨迹和论文两条曲线受 5 MHz 扰动后的响应。"
+    },
+    {
+      "id": "control-mot-trajectories",
+      "direction": "control",
+      "environment": ".deps/bk98",
+      "script": "scripts/mot_trajectories.py",
+      "scope": "复算归档的两组 200 条轨迹，按共同种子重采样，比较第 16 步的偏移补偿及转冷设定。"
+    },
+    {
+      "id": "control-neutral-binary",
+      "direction": "control",
+      "environment": ".deps/bk98",
+      "script": "scripts/neutral_binary.py",
+      "scope": "共享四个等权相位，原子独立选同相或反相，求解两组亮态并检查整个概率区间。"
+    },
+    {
+      "id": "control-neutral-continuum",
+      "direction": "control",
+      "environment": ".deps/bk98",
+      "script": "scripts/neutral_continuum.py",
+      "scope": "检验正文振幅衰减下的损失，逐点比较 2 至 5 个原子的静态和时变结果。"
+    },
+    {
+      "id": "control-neutral-exchangeable",
+      "direction": "control",
+      "environment": ".deps/bk98",
+      "script": "scripts/neutral_exchangeable.py",
+      "scope": "对六个相位节点上的五原子交换对称联合分布，计算四个原子数下的损失。"
+    },
+    {
+      "id": "control-neutral-gates",
+      "direction": "control",
+      "environment": ".deps/bk98",
+      "script": "scripts/neutral_gates.py",
+      "scope": "对单光子散射求解腔和原子的振幅方程，逐点比较反射波形、门保真度与静态和时变耦合下的光子损失。"
+    },
+    {
+      "id": "control-neutral-modes",
+      "direction": "control",
+      "environment": ".deps/bk98",
+      "script": "scripts/neutral_modes.py",
+      "scope": "对反射波包的时间模式取偏迹，比较条件存活、逐支归一和最佳共同目标波包。"
+    },
+    {
+      "id": "control-neutral-motion-grid",
+      "direction": "control",
+      "environment": ".deps/bk98",
+      "script": "scripts/neutral_motion_grid.py",
+      "scope": "同相时按活跃原子数合并分支，等间隔相位时求解所有分支，对全部网格减半步长复算。"
+    },
+    {
+      "id": "control-neutral-phases",
+      "direction": "control",
+      "environment": ".deps/bk98",
+      "script": "scripts/neutral_phases.py",
+      "scope": "保持同一次抽样中两到五个原子的相位关系，比较等权均值、单次抽样与共同加权。"
+    },
+    {
+      "id": "control-neutral-quadrature",
+      "direction": "control",
+      "environment": ".deps/bk98",
+      "script": "scripts/neutral_quadrature.py",
+      "scope": "对独立均匀相位做周期求积，按活跃原子数分组，复算四个时变损失。"
+    },
+    {
+      "id": "control-neutral-sampling",
+      "direction": "control",
+      "environment": ".deps/bk98",
+      "script": "scripts/neutral_sampling.py",
+      "scope": "沿用六节点相位模型，按原子数枚举单次损失，并计算有限次抽样的均值分布。"
+    },
+    {
       "id": "control-nv-sensing-benchmarks",
       "direction": "control",
       "environment": ".venv",
@@ -362,44 +686,1018 @@
       }
     },
     {
-      "id": "qec-lahiri-code-switch",
-      "direction": "qec",
-      "environment": ".deps/loss-env",
-      "script": "scripts/lahiri_code_switch.py",
-      "scope": "按 Lahiri 与 Marquardt 第一版表 III 枚举两条码转换电路的全部测量分支及单故障，并复算第一版图 6a 的错误门序。"
+      "id": "control-optimizer-benchmark",
+      "direction": "control",
+      "script": "scripts/run_optimizer_benchmark.py",
+      "scope": "六类现成优化器：10/18 维 × 两档本地噪声 × 10 重复 × 400 次调用，区分最佳观测与推荐点真值"
     },
     {
-      "id": "qec-lahiri-rm-hadamard",
-      "direction": "qec",
-      "environment": ".deps/loss-env",
-      "script": "scripts/lahiri_rm_hadamard.py",
-      "scope": "按 Lahiri 与 Marquardt 第二版图 6 和作者程序模拟两辅助比特逻辑 H，枚举全部测量分支与单故障，对照表 II。"
+      "id": "control-optimizers",
+      "direction": "control",
+      "script": "scripts/run_optimizers.py",
+      "scope": "六种现成优化器，统一调用预算的合成函数对照"
     },
     {
-      "id": "qec-lahiri-zen-v2",
-      "direction": "qec",
-      "environment": ".deps/loss-env",
-      "script": "scripts/lahiri_zen_v2.py",
-      "scope": "按 Lahiri 与 Marquardt 第二版表 I 复算 Zen 五比特逻辑一态与十九比特逻辑零态基线。",
+      "id": "control-peters-affine",
+      "direction": "control",
+      "environment": ".deps/bk98",
+      "script": "scripts/peters_affine.py",
+      "scope": "按幸存数合并高温冷却轨迹，枚举 3,125 次配对重采样，并逐个去掉训练种子。"
+    },
+    {
+      "id": "control-peters-energy",
+      "direction": "control",
+      "environment": ".deps/bk98",
+      "script": "scripts/peters_energy.py",
+      "scope": "用原验证规则入选的 30 份重训权重补跑 30,000 个测试回合，按新版作者程序对照三种能量。"
+    },
+    {
+      "id": "control-peters-kernels",
+      "direction": "control",
+      "environment": ".venv-peters",
+      "script": "scripts/peters_kernels.py",
+      "scope": "对 64×64 策略的第二层按 16 行分块，重跑 16,000 回合，合并另五类控制器的 80,000 回合。"
+    },
+    {
+      "id": "control-peters-operations",
+      "direction": "control",
+      "environment": ".deps/bk98",
+      "script": "scripts/peters_operations.py",
+      "scope": "按六种控制器结构计算单次更新成本，对照作者估算表和同版源码。"
+    },
+    {
+      "id": "control-peters-survival",
+      "direction": "control",
+      "environment": ".deps/bk98",
+      "script": "scripts/peters_survival.py",
+      "scope": "在原模拟器重放五对已入选的仿射控制器，每侧每策略 1,000 回合，核对全部 100 个时点。"
+    },
+    {
+      "id": "control-peters-training",
+      "direction": "control",
+      "environment": ".deps/bk98",
+      "script": "scripts/peters_training.py",
+      "scope": "对照作者仿真日志和论文图 7 的 106 个仿真点及标准误。"
+    },
+    {
+      "id": "control-peters-update",
+      "direction": "control",
+      "environment": ".deps/bk98",
+      "script": "scripts/peters_update.py",
+      "scope": "复跑散粒噪声、四倍更新预算和图 4c 的冻结控制器，逐回合核对存活率、能量与穿越数据。"
+    },
+    {
+      "id": "control-qnd-ellipses",
+      "direction": "control",
+      "environment": ".deps/bk98",
+      "script": "scripts/qnd_ellipses.py",
+      "scope": "按 117 个频率点传播协方差和 64 个单位圆边界样本，比较五种无损读出。"
+    },
+    {
+      "id": "control-qnd-fixed",
+      "direction": "control",
+      "environment": ".deps/bk98",
+      "script": "scripts/qnd_fixed.py",
+      "scope": "比较图 4 的固定角虚线与式 (52)，遍历全部两点组合检验协方差的行列式下限。"
+    },
+    {
+      "id": "control-qnd-layer",
+      "direction": "control",
+      "environment": ".deps/bk98",
+      "script": "scripts/qnd_layer.py",
+      "scope": "核对源图 117 个顶点。单列压缩参数和图层缩放对曲线的影响。"
+    },
+    {
+      "id": "control-qnd-loss",
+      "direction": "control",
+      "environment": ".deps/bk98",
+      "script": "scripts/qnd_loss.py",
+      "scope": "把振幅与功率分别反解为损失区间，与图 13、14 的 808 个读数对照。"
+    },
+    {
+      "id": "control-qnd-minimax",
+      "direction": "control",
+      "environment": ".deps/bk98",
+      "script": "scripts/qnd_minimax.py",
+      "scope": "允许任意固定物理协方差，求 101 个原图读数上最大相对偏差的最小值。"
+    },
+    {
+      "id": "control-qnd-optics",
+      "direction": "control",
+      "environment": ".deps/bk98",
+      "script": "scripts/qnd_optics.py",
+      "scope": "比较四种方案的功率与最低幅度，对照原图量子噪声谱、两腔失谐和半宽，用上下边带相位还原滤波角。"
+    },
+    {
+      "id": "control-qnd-pair",
+      "direction": "control",
+      "environment": ".deps/bk98",
+      "script": "scripts/qnd_pair.py",
+      "scope": "把第五节的两个无损腔用于图 4 的 117 个点，检验固定入射角下的振幅。"
+    },
+    {
+      "id": "control-qnd-phase",
+      "direction": "control",
+      "environment": ".deps/bk98",
+      "script": "scripts/qnd_phase.py",
+      "scope": "仿真式 (52) 的三种等价写法，逐点区分输入角、读出角和臂腔相位。"
+    },
+    {
+      "id": "control-qnd-rotation",
+      "direction": "control",
+      "environment": ".deps/bk98",
+      "script": "scripts/qnd_rotation.py",
+      "scope": "从虚线全部 117 个顶点反演允许的角度集合，检查一个无损滤波腔能否产生所需变化。"
+    },
+    {
+      "id": "control-qnd-source",
+      "direction": "control",
+      "environment": ".deps/bk98",
+      "script": "scripts/qnd_source.py",
+      "scope": "从两版 EPS 提取六条路径，用 GWINC 传播光场，并独立解出低于 SQL 的频带。"
+    },
+    {
+      "id": "control-qnd-spectrum",
+      "direction": "control",
+      "environment": ".deps/bk98",
+      "script": "scripts/qnd_spectrum.py",
+      "scope": "核对 101 个原图顶点、纵轴归一化和整个跟踪比例区间。"
+    },
+    {
+      "id": "control-qudit-snap-search100",
+      "direction": "control",
+      "environment": "../compilation/.venv",
+      "script": "scripts/qudit_snap_pareto.py",
+      "scope": "汇总 100 配置 SNAP MLP 搜索的开发集 Pareto 前沿。"
+    },
+    {
+      "id": "control-qudit-snap-search100-finetune",
+      "direction": "control",
+      "environment": "../compilation/.venv",
+      "script": "scripts/qudit_snap_search_finetune.py",
+      "scope": "对 100 配置搜索的 11 个开发集 Pareto 点做 10 轮物理微调并对照 Table 1。"
+    },
+    {
+      "id": "control-robust-area",
+      "direction": "control",
+      "environment": ".deps/bk98",
+      "script": "scripts/robust_area.py",
+      "scope": "对 11 条波形重算 187 个训练区点，求共同驱动相位与逐条相位各自的最大命中数。"
+    },
+    {
+      "id": "control-robust-compatibility",
+      "direction": "control",
+      "environment": ".deps/bk98",
+      "script": "scripts/robust_compatibility.py",
+      "scope": "用带符号的保真度、单位范数和两图的笔画范围逐点求解可行向量。"
+    },
+    {
+      "id": "control-robust-dopri",
+      "direction": "control",
+      "environment": ".deps/bk98",
+      "script": "scripts/robust_dopri.py",
+      "scope": "对图 6 反读的 11 组脉冲独立运行自适应 Dormand–Prince 积分，逐点核对训练区。"
+    },
+    {
+      "id": "control-robust-ensemble",
+      "direction": "control",
+      "environment": ".deps/bk98",
+      "script": "scripts/robust_ensemble.py",
+      "scope": "汇总五粒独立种子的两能级神经脉冲训练，对照正文图 4 的 0.99 转移率区间。"
+    },
+    {
+      "id": "control-robust-joint",
+      "direction": "control",
+      "environment": ".deps/bk98",
+      "script": "scripts/robust_joint.py",
+      "scope": "重算九组矩形脉冲参数，按同一频率核对两个演化系数和最大转移概率。"
+    },
+    {
+      "id": "control-robust-lower",
+      "direction": "control",
+      "environment": ".deps/bk98",
+      "script": "scripts/robust_lower.py",
+      "scope": "从正式版图 16 下图单独读三条矩形复合脉冲曲线，以复矩阵传播计算双脉冲最大转移概率。"
+    },
+    {
+      "id": "control-robust-ramsey",
+      "direction": "control",
+      "environment": ".deps/bk98",
+      "script": "scripts/robust_ramsey.py",
+      "scope": "在 1,201 个失谐频点重算双脉冲转移概率，与原图下半部分标出的 0.995 频带比较。"
+    },
+    {
+      "id": "control-robust-response",
+      "direction": "control",
+      "environment": ".deps/bk98",
+      "script": "scripts/robust_response.py",
+      "scope": "按训练损失从九次搜索中选三种复合脉冲，与本地神经脉冲一起对照正式版图 16 上半图。"
+    },
+    {
+      "id": "control-robust-waveforms",
+      "direction": "control",
+      "environment": ".deps/bk98",
+      "script": "scripts/robust_waveforms.py",
+      "scope": "从图 6 上方的振幅和相位演化两能级量子门，逐点对照图 5 与图 6 下方的输出。"
+    },
+    {
+      "id": "control-rydberg",
+      "direction": "control",
+      "script": "scripts/run_rydberg.py",
+      "scope": "Pulser 单/双原子仿真和 SciPy 脉冲优化"
+    },
+    {
+      "id": "control-rydberg-correction-cost",
+      "direction": "control",
+      "environment": ".venv",
+      "script": "scripts/run_rydberg_correction_cost.py",
+      "scope": "复用旧修正脉冲，三档缩时时长与两种目标各257次调用，比较完整门保真度、泄漏及占据代价"
+    },
+    {
+      "id": "control-rydberg-cutoff",
+      "direction": "control",
+      "environment": ".venv",
+      "script": "scripts/rydberg_cutoff.py",
+      "scope": "从八条保存的脉冲重算完整 Lindblad 轨迹，对照原文四基态平均保真度与截断时刻。"
+    },
+    {
+      "id": "control-rydberg-diagnostics",
+      "direction": "control",
+      "environment": ".venv",
+      "script": "scripts/run_rydberg_diagnostics.py",
+      "scope": "里德堡 IU 零驱动原因分析：动作边界、随机执行、中途峰值及初始幅度/惩罚单因素对照"
+    },
+    {
+      "id": "control-rydberg-exploration",
+      "direction": "control",
+      "environment": ".venv",
+      "script": "scripts/run_rydberg_exploration.py",
+      "scope": "里德堡 IU 首批回报/梯度拆解，复用原训练并对照初始探索标准差 0.3 的两种子短训练"
+    },
+    {
+      "id": "control-rydberg-fidelity-guard",
+      "direction": "control",
+      "environment": ".venv",
+      "script": "scripts/run_rydberg_fidelity_guard.py",
+      "scope": "复用已查看种子的原目标与泄漏惩罚基线，八次等训练步数的保真度保护对照；记录被拒绝的更新、最终门效果、泄漏及额外重放成本"
+    },
+    {
+      "id": "control-rydberg-gate-objective",
+      "direction": "control",
+      "environment": ".venv",
+      "script": "scripts/run_rydberg_gate_objective.py",
+      "scope": "复用14条里德堡旧脉冲与零驱动，计算保留泄漏的完整过程、Haar平均指标和假想相位修正"
+    },
+    {
+      "id": "control-rydberg-iu",
+      "direction": "control",
+      "environment": ".venv",
+      "script": "scripts/run_rydberg_control.py",
+      "scope": "四能级里德堡 CNOT：SB3-Contrib TRPO 的 IU/TU 两种子短训练与完整主方程重算"
+    },
+    {
+      "id": "control-rydberg-leakage",
+      "direction": "control",
+      "environment": ".venv",
+      "script": "scripts/run_rydberg_leakage.py",
+      "scope": "两个归档好脉冲、原目标与末端泄漏惩罚、两个学习种子的八组固定预算训练；比较完整门效果、泄漏及占据代价"
+    },
+    {
+      "id": "control-rydberg-leakage-stability",
+      "direction": "control",
+      "environment": ".venv",
+      "script": "scripts/run_rydberg_leakage_stability.py",
+      "scope": "固定两起点与λ0/10，新增学习种子2–5共16次训练；旧种子只读复用，按起点配对报告泄漏改善与门效果波动"
+    },
+    {
+      "id": "control-rydberg-objective-training",
+      "direction": "control",
+      "environment": ".venv",
+      "script": "scripts/run_rydberg_objective_training.py",
+      "scope": "复用原 IU 训练，对照只替换末端 Haar 完整门目标的两种子等预算训练"
+    },
+    {
+      "id": "control-rydberg-phase-correction",
+      "direction": "control",
+      "environment": ".venv",
+      "script": "scripts/run_rydberg_phase_correction.py",
+      "scope": "复用两条旧里德堡脉冲，追加受限控制段；对照同等等待，计入完整主方程、额外时长和衰减"
+    },
+    {
+      "id": "control-rydberg-pulse-search",
+      "direction": "control",
+      "environment": ".venv",
+      "script": "scripts/run_rydberg_pulse_search.py",
+      "scope": "同模型里德堡平滑脉冲搜索：复用 CMA-ES，对照原始回报与四基态目标，各两种子和 1024 次调用"
+    },
+    {
+      "id": "control-rydberg-training-tradeoff",
+      "direction": "control",
+      "environment": ".venv",
+      "script": "scripts/run_rydberg_training_tradeoff.py",
+      "scope": "固定 Haar 目标与真实衰减，四档占据惩罚权重各两种子等预算训练；复用权重1归档"
+    },
+    {
+      "id": "control-rydberg-warm-start",
+      "direction": "control",
+      "environment": ".venv",
+      "script": "scripts/run_rydberg_warm_start.py",
+      "scope": "旧好脉冲与零脉冲各配两档探索、两个种子，零初始化残差 TRPO 等预算训练，比较起点与最终完整门效果"
+    },
+    {
+      "id": "control-snap-matched",
+      "direction": "control",
+      "environment": ".deps/bk98",
+      "script": "scripts/snap_matched.py",
+      "scope": "固定 6,368 参数和 1,000 个测试角，重建同宽 MLP 并做 10 轮物理微调。"
+    },
+    {
+      "id": "control-snap-table",
+      "direction": "control",
+      "environment": "../compilation/.venv",
+      "script": "scripts/snap_table.py",
+      "scope": "固定两层隐藏层，穷举与表 1 参数量相同的层宽，训练 50 轮并做 10 轮物理微调。"
+    },
+    {
+      "id": "control-takeno-frequency",
+      "direction": "control",
+      "environment": ".deps/bk98",
+      "script": "scripts/takeno_frequency.py",
+      "scope": "按图 3 的半线宽反解所有非负频率换算系数，对 588 个顶点的可行区间求交。"
+    },
+    {
+      "id": "control-takeno-gain",
+      "direction": "control",
+      "environment": ".deps/bk98",
+      "script": "scripts/takeno_gain.py",
+      "scope": "用两支光谱共同约束泵浦比和损耗。"
+    },
+    {
+      "id": "control-takeno-joint",
+      "direction": "control",
+      "environment": ".deps/bk98",
+      "script": "scripts/takeno_joint.py",
+      "scope": "由 588 个曲线顶点求共同频率范围，用两支噪声和反推九档泵浦功率。"
+    },
+    {
+      "id": "control-takeno-opo",
+      "direction": "control",
+      "environment": ".deps/bk98",
+      "script": "scripts/takeno_opo.py",
+      "scope": "计算两个相位涨落下的光谱，比较图 3、4 的曲线、色带和最优损耗。"
+    },
+    {
+      "id": "control-takeno-phase",
+      "direction": "control",
+      "environment": ".deps/bk98",
+      "script": "scripts/takeno_phase.py",
+      "scope": "利用压缩与反压缩的线性噪声和排除逐档相位、损耗和阈值变化。"
+    },
+    {
+      "id": "control-takeno-squares",
+      "direction": "control",
+      "environment": ".deps/bk98",
+      "script": "scripts/takeno_squares.py",
+      "scope": "在图注泵浦下求压缩和反压缩同时允许的损耗区间。"
+    },
+    {
+      "id": "control-takeno-threshold",
+      "direction": "control",
+      "environment": ".deps/bk98",
+      "script": "scripts/takeno_threshold.py",
+      "scope": "将九档黑方块的两支光谱、实测增益、整体阈值与式（3）联立。"
+    },
+    {
+      "id": "control-w-asymmetric",
+      "direction": "control",
+      "environment": ".deps/bk98",
+      "script": "scripts/w_asymmetric.py",
+      "scope": "按实际分束器矩阵构造 1+3 乘积态，用混态下界和显式可达上界夹住图 12 最小方差。"
+    },
+    {
+      "id": "control-w-cohorts",
+      "direction": "control",
+      "environment": ".deps/bk98",
+      "script": "scripts/w_cohorts.py",
+      "scope": "按式 (30) 逐行归一，搜索两项可分乘积态的混合，逐态展开全部 16 个振幅核对约束。"
+    },
+    {
+      "id": "control-w-direction",
+      "direction": "control",
+      "environment": ".deps/bk98",
+      "script": "scripts/w_direction.py",
+      "scope": "按方向合并两种完全可分混态约束，独立构造可行态。"
+    },
+    {
+      "id": "control-w-dual",
+      "direction": "control",
+      "environment": ".deps/bk98",
+      "script": "scripts/w_dual.py",
+      "scope": "对两个非真空乘积态解混合权重，另在固定概率的纯态上搜索。"
+    },
+    {
+      "id": "control-w-envelope",
+      "direction": "control",
+      "environment": ".deps/bk98",
+      "script": "scripts/w_envelope.py",
+      "scope": "在可分混态的优化约束中保留三激发概率，复用已有可行上界。"
+    },
+    {
+      "id": "control-w-hull",
+      "direction": "control",
+      "environment": ".deps/bk98",
+      "script": "scripts/w_hull.py",
+      "scope": "固定输出损耗模型，加入两条标量支撑线并计算方向相关的矩阵界。"
+    },
+    {
+      "id": "control-w-loss-bounds",
+      "direction": "control",
+      "environment": ".deps/bk98",
+      "script": "scripts/w_loss_bounds.py",
+      "scope": "针对图 11、12 的 24 组损耗设置，展开完全可分和二分纯态，在 37 个点上逐一比较上界。"
+    },
+    {
+      "id": "control-w-mixture",
+      "direction": "control",
+      "environment": ".deps/bk98",
+      "script": "scripts/w_mixture.py",
+      "scope": "在输出端损耗和逐投影归一条件下，推导完全可分混态的方差下界并在原图横坐标上仿真。"
+    },
+    {
+      "id": "control-w-orthogonal",
+      "direction": "control",
+      "environment": ".deps/bk98",
+      "script": "scripts/w_orthogonal.py",
+      "scope": "用分束器正交关系约束完全可分混态，逐点比较最小方差下界。"
+    },
+    {
+      "id": "control-w-output",
+      "direction": "control",
+      "environment": ".deps/bk98",
+      "script": "scripts/w_output.py",
+      "scope": "对逐投影归一的四种输出端损耗位置求混合态下界，用显式乘积态检验 2+2 分割的可达性。"
+    },
+    {
+      "id": "control-w-paths",
+      "direction": "control",
+      "environment": ".deps/bk98",
+      "script": "scripts/w_paths.py",
+      "scope": "将单个输入到输出的振幅乘以 √0.6，在两种归一方式下比较 16 个位置的 37 个原图读数。"
+    },
+    {
+      "id": "control-w-separable",
+      "direction": "control",
+      "environment": ".deps/bk98",
+      "script": "scripts/w_separable.py",
+      "scope": "在输出端单路损耗的假设下，分别计算完全可分及 1+3 分割的纯态与混态下界。"
+    },
+    {
+      "id": "control-w-singleton",
+      "direction": "control",
+      "environment": ".deps/bk98",
+      "script": "scripts/w_singleton.py",
+      "scope": "在等幅网络、输出端单臂衰减和逐行归一的条件下，对混态下界构造可达态。"
+    },
+    {
+      "id": "control-w-state-loss",
+      "direction": "control",
+      "environment": ".deps/bk98",
+      "script": "scripts/w_state_loss.py",
+      "scope": "计算四模单激发投影方差，比较完全可分、二分和有损测量边界，另以两组随机态和显式分块态检查适用区间。"
+    },
+    {
+      "id": "control-w-tangent",
+      "direction": "control",
+      "environment": ".deps/bk98",
+      "script": "scripts/w_tangent.py",
+      "scope": "对所有复振幅混合态建立上界，再用 19 条支撑线约束图 12 的九个最小值。"
+    },
+    {
+      "id": "control-zhang-axes",
+      "direction": "control",
+      "environment": ".deps/bk98",
+      "script": "scripts/zhang_axes.py",
+      "scope": "在真空输入及图 10 读数固定时，检验两个正交轴取不同增益能否解释全部 14 点。"
+    },
+    {
+      "id": "control-zhang-calibration",
+      "direction": "control",
+      "environment": ".deps/bk98",
+      "script": "scripts/zhang_calibration.py",
+      "scope": "把图 10 两支输入的共同偏差传到图 19 的 12 个非零点。"
+    },
+    {
+      "id": "control-zhang-continuous",
+      "direction": "control",
+      "environment": ".deps/bk98",
+      "script": "scripts/zhang_continuous.py",
+      "scope": "给六个功率点各自留出原图半线宽，检验连续的共同转换系数和带宽参数。"
+    },
+    {
+      "id": "control-zhang-coupled",
+      "direction": "control",
+      "environment": ".deps/bk98",
+      "script": "scripts/zhang_coupled.py",
+      "scope": "联立可见度与探测效率，对照方块、三角和原有四种传播条件。"
+    },
+    {
+      "id": "control-zhang-curves",
+      "direction": "control",
+      "environment": ".deps/bk98",
+      "script": "scripts/zhang_curves.py",
+      "scope": "对照图 2–5 的压缩量、光学可见度及相位涨落曲线，比较第 IV D 节两种压缩量回推方法。"
+    },
+    {
+      "id": "control-zhang-gain",
+      "direction": "control",
+      "environment": ".deps/bk98",
+      "script": "scripts/zhang_gain.py",
+      "scope": "用式（2）和（4）对照图 19 的两组共 14 个标记，核算四种参考设置。"
+    },
+    {
+      "id": "control-zhang-intervals",
+      "direction": "control",
+      "environment": ".deps/bk98",
+      "script": "scripts/zhang_intervals.py",
+      "scope": "对图 10 的压缩与反压缩输入传播读图误差，检验图 19 的共同光学参数。"
+    },
+    {
+      "id": "control-zhang-joint",
+      "direction": "control",
+      "environment": ".deps/bk98",
+      "script": "scripts/zhang_joint.py",
+      "scope": "将图 10 的压缩和反压缩两支传播至图 19，核对共同可见度或效率。"
+    },
+    {
+      "id": "control-zhang-loss",
+      "direction": "control",
+      "environment": ".deps/bk98",
+      "script": "scripts/zhang_loss.py",
+      "scope": "用图 8 的增益和图 10 的两支谱分别反演损耗，检验共同带宽并前推图 19。"
+    },
+    {
+      "id": "control-zhang-pump",
+      "direction": "control",
+      "environment": ".deps/bk98",
+      "script": "scripts/zhang_pump.py",
+      "scope": "用图 7 的损耗估算图 8、10，按式 (4) 对照图 15，并由图 10 和图 18 回推图 19。"
+    },
+    {
+      "id": "control-zhang-teleport",
+      "direction": "control",
+      "environment": ".deps/bk98",
+      "script": "scripts/zhang_teleport.py",
+      "scope": "从光学参数计算单位增益下的方差和保真度，分别比较 Bob 输出与 Victor 探测结果。"
+    },
+    {
+      "id": "imaging-atom-detection",
+      "direction": "imaging-readout",
+      "environment": ".venv",
+      "script": "scripts/run_atom_detection.py",
+      "scope": "原子检测算法对比的本地模拟：ROI/Wiener/RL/加权 Gauss-Newton 的 FP/FN、方差与运行时间对照"
+    },
+    {
+      "id": "imaging-detection",
+      "direction": "imaging-readout",
+      "script": "scripts/run_detection.py",
+      "scope": "五种传统原子检测方法，独立合成校准集和测试集"
+    },
+    {
+      "id": "imaging-hologram",
+      "direction": "imaging-readout",
+      "script": "scripts/run_hologram.py",
+      "scope": "slmsuite 的 GS/WGS 光镊相位优化"
+    },
+    {
+      "id": "imaging-projection",
+      "direction": "imaging-readout",
+      "script": "scripts/run_projection.py",
+      "scope": "CAPS 现成投影构建与 C++ 图像重建，同一独立测试集",
       "upstream": {
-        "url": "https://github.com/remmyzen/rlftqc.git",
-        "commit": "849341f5d7cf9051a721f5beb3bb4a6618e43e2a",
-        "license": "MIT"
+        "url": "https://github.com/caps-tum/neutral-atom-image-analysis.git",
+        "commit": "149c7965b3ce81610ecca57af681e80b834c0df6",
+        "license": "LGPL-3.0 (LICENSE); setup.py incorrectly says MIT"
       }
     },
     {
-      "id": "qec-lahiri-gross",
-      "direction": "qec",
-      "environment": ".deps/loss-env",
-      "script": "scripts/lahiri_gross.py",
-      "scope": "按 Lahiri 与 Marquardt v2 表 I 和附录程序模拟 144 比特 gross 码制备，检查逻辑态、复用辅助比特的读出和一至六阶静默故障。"
+      "id": "imaging-readout-detection-aperture",
+      "direction": "imaging-readout",
+      "environment": "../control/.deps/bk98",
+      "script": "scripts/detection_aperture.py",
+      "scope": "按 50% 装载重建 1,440 张图像，比较两种拟合窗口，补算半径 2 与两档 Wiener。"
     },
     {
-      "id": "qec-lahiri-surface",
+      "id": "imaging-readout-detection-background",
+      "direction": "imaging-readout",
+      "environment": ".deps/fisher-source",
+      "script": "scripts/detection_background.py",
+      "scope": "按作者模拟器的点扩散函数和图 3 三种邻域，比较背景按速率或固定项处理、时间按标称值或剂量换算的四种组合。"
+    },
+    {
+      "id": "imaging-readout-detection-counts",
+      "direction": "imaging-readout",
+      "environment": "../control/.deps/bk98",
+      "script": "scripts/detection_counts.py",
+      "scope": "在每档 16 万个位点下枚举空位与占据数，检查五种算法的 80 个折点能否由整数错分数得到。"
+    },
+    {
+      "id": "imaging-readout-detection-excess",
+      "direction": "imaging-readout",
+      "environment": "../control/.deps/bk98",
+      "script": "scripts/detection_excess.py",
+      "scope": "对七种算法或参数设置检验共享读出偏差与占据位点额外的线性、二次曝光项。"
+    },
+    {
+      "id": "imaging-readout-detection-fig11",
+      "direction": "imaging-readout",
+      "environment": "../control/.deps/bk98",
+      "script": "scripts/detection_fig11.py",
+      "scope": "用两份全规模归档对照五种算法的 80 个原图折点。"
+    },
+    {
+      "id": "imaging-readout-detection-half",
+      "direction": "imaging-readout",
+      "environment": "../control/.deps/bk98",
+      "script": "scripts/detection_half.py",
+      "scope": "按 v1 作图表的方差求最优单阈值，再以 50% 装载生成 1,440 张图像，与 55% 的原批次对照。"
+    },
+    {
+      "id": "imaging-readout-detection-joint",
+      "direction": "imaging-readout",
+      "environment": "../control/.deps/bk98",
+      "script": "scripts/detection_joint.py",
+      "scope": "在相同阈值下联立误报、漏报和两类方差，并与仿真计数比较。"
+    },
+    {
+      "id": "imaging-readout-detection-mixture",
+      "direction": "imaging-readout",
+      "environment": "../control/.deps/bk98",
+      "script": "scripts/detection_mixture.py",
+      "scope": "对每组固定分数求误报与漏报的联合凸包，检查同时满足原图的阈值分布。"
+    },
+    {
+      "id": "imaging-readout-detection-replay",
+      "direction": "imaging-readout",
+      "environment": ".venv",
+      "script": "scripts/detection_replay.py",
+      "scope": "按每档 100 张测试图，比较图 6、7、10、11 与表 I 的六档 Wiener 参数。"
+    },
+    {
+      "id": "imaging-readout-detection-threshold",
+      "direction": "imaging-readout",
+      "environment": ".venv",
+      "script": "scripts/detection_threshold.py",
+      "scope": "在同一批模拟图上测量阈值和点扩散函数窗口的影响。"
+    },
+    {
+      "id": "imaging-readout-detection-variance",
+      "direction": "imaging-readout",
+      "environment": "../control/.deps/bk98",
+      "script": "scripts/detection_variance.py",
+      "scope": "用两份全规模成像仿真档案对照不同曝光下的空位与占据方差，并检查固定增益能否解释差距。"
+    },
+    {
+      "id": "imaging-readout-ensemble-edges",
+      "direction": "imaging-readout",
+      "environment": "../control/.deps/bk98",
+      "script": "scripts/ensemble_edges.py",
+      "scope": "用每分量 RMSE 比较网络和贝叶斯热图，传播两幅原图的色阶误差，检查边带和四角的 20 种厚度。"
+    },
+    {
+      "id": "imaging-readout-fisher-curves",
+      "direction": "imaging-readout",
+      "environment": "../control/.deps/bk98",
+      "script": "scripts/fisher_curves.py",
+      "scope": "用公开相机配置下的本地方差重算 240 个剂量的分类阈值及条件误报、漏报率。"
+    },
+    {
+      "id": "imaging-readout-fisher-joint",
+      "direction": "imaging-readout",
+      "environment": "../control/.deps/bk98",
+      "script": "scripts/fisher_joint.py",
+      "scope": "对照图 5 全部 47 个可见标记，另按等先验高斯模型反求空位方差。"
+    },
+    {
+      "id": "imaging-readout-projection-rounding",
+      "direction": "imaging-readout",
+      "environment": "../control/.deps/bk98",
+      "script": "scripts/projection_rounding.py",
+      "scope": "由两次相对误差反推可用缩放去除的平行分量，与原始向量直接点积比较。"
+    },
+    {
+      "id": "imaging-readout-zhou-em",
+      "direction": "imaging-readout",
+      "environment": "../control/.deps/bk98",
+      "script": "scripts/zhou_em.py",
+      "scope": "从公开计数重算十轮 EM，再比较图 3b 的保真度和图 3f 的计时斜率。"
+    },
+    {
+      "id": "imaging-readout-zhou-rabi",
+      "direction": "imaging-readout",
+      "environment": "../control/.deps/bk98",
+      "script": "scripts/zhou_rabi.py",
+      "scope": "离线拟合四组曝光的全部 32 个公开布居点，分别核对作者参数表与预印本。"
+    },
+    {
+      "id": "imaging-readout-zhou-ramsey",
+      "direction": "imaging-readout",
+      "environment": "../control/.deps/bk98",
+      "script": "scripts/zhou_ramsey.py",
+      "scope": "按三种读出方式的公开布居各拟合 61 点，比较相干时间和失谐频率。"
+    },
+    {
+      "id": "qec-alpha-readout",
       "direction": "qec",
       "environment": ".deps/loss-env",
-      "script": "scripts/lahiri_surface.py",
-      "scope": "按 Lahiri 与 Marquardt 表 I 模拟四个码距的原生表面码制备程序和 ME、UEA 基线。对照图 5 的条件门计时，计算 ME 各检查独立改变 CX 顺序时的二阶静默数下界。"
+      "script": "scripts/alpha_readout.py",
+      "scope": "按测量期间的跃迁时刻积分并抽样，核对三态密度和后验曲线。"
+    },
+    {
+      "id": "qec-alpha-simplex",
+      "direction": "qec",
+      "environment": "../control/.deps/bk98",
+      "script": "scripts/alpha_simplex.py",
+      "scope": "解除前两种状态等权的限制，用全部 1,035 个后验读数求先验可行域。"
+    },
+    {
+      "id": "qec-alpha-trajectory",
+      "direction": "qec",
+      "environment": "../control/.deps/bk98",
+      "script": "scripts/alpha_trajectory.py",
+      "scope": "对照简化电路同种子和异种子采样，核对终轮逻辑标签及探测事件。"
+    },
+    {
+      "id": "qec-bbpssw",
+      "direction": "qec",
+      "environment": ".deps/purification",
+      "script": "scripts/bbpssw_compare.py",
+      "scope": "逐点核对式 (7)–(10)、图 1 四条曲线及勘误中的旋转。"
+    },
+    {
+      "id": "qec-bbpssw-adaptive",
+      "direction": "qec",
+      "environment": ".venv",
+      "script": "scripts/bbpssw_adaptive.py",
+      "scope": "四条曲线用相同的弦误差规则，分别比较半线宽和印刷舍入。"
+    },
+    {
+      "id": "qec-bbpssw-domain",
+      "direction": "qec",
+      "environment": ".venv",
+      "script": "scripts/bbpssw_domain.py",
+      "scope": "按原半线宽与公式容差，独立用四比特密度矩阵重算图 1 和式 (7)–(10)。"
+    },
+    {
+      "id": "qec-bbpssw-grid",
+      "direction": "qec",
+      "environment": "../control/.deps/bk98",
+      "script": "scripts/bbpssw_grid.py",
+      "scope": "从内点横坐标的舍入区间重建采样网格，用 Bell 概率复算四条曲线，在对数坐标裁切。"
+    },
+    {
+      "id": "qec-bbpssw-netqasm",
+      "direction": "qec",
+      "environment": ".venv",
+      "script": "scripts/bbpssw_netqasm.py",
+      "scope": "用第三方 NetQASM 六档记录对照单轮成功率、条件保真度及轮次。"
+    },
+    {
+      "id": "qec-bbpssw-segments",
+      "direction": "qec",
+      "environment": "../control/.deps/bk98",
+      "script": "scripts/bbpssw_segments.py",
+      "scope": "分别求零产率阈值和图框下界，核对四条曲线所有顶点与相邻顶点中点。"
+    },
+    {
+      "id": "qec-bdsw-coherent",
+      "direction": "qec",
+      "environment": ".deps/loss-env",
+      "script": "scripts/bdsw_coherent.py",
+      "scope": "从式（91）和（92）的码字固定恢复操作，逐项计算完整逻辑通道。"
+    },
+    {
+      "id": "qec-bdsw-five",
+      "direction": "qec",
+      "environment": "../control/.deps/bk98",
+      "script": "scripts/bdsw_five.py",
+      "scope": "逐位比较表 3 和两种二元变换，穷举 1,024 个输入，检查恢复歧义和可逆性。"
+    },
+    {
+      "id": "qec-bdsw-formation",
+      "direction": "qec",
+      "environment": "../control/.deps/bk98",
+      "script": "scripts/bdsw_formation.py",
+      "scope": "以解析下界、独立等权构造和原有 16 个解核对单副本生成纠缠。"
+    },
+    {
+      "id": "qec-bdsw-frames",
+      "direction": "qec",
+      "environment": "../control/.deps/bk98",
+      "script": "scripts/bdsw_frames.py",
+      "scope": "将公开实现的四个稳定子和两列码字换到图 18 的坐标，比较表 3 和全部 1,024 个错误。"
+    },
+    {
+      "id": "qec-bdsw-hashing",
+      "direction": "qec",
+      "environment": "../control/.deps/bk98",
+      "script": "scripts/bdsw_hashing.py",
+      "scope": "以 Werner 对为输入，比对直接 hashing、标准递推和保留完整分布的改进递推。"
+    },
+    {
+      "id": "qec-bdsw-logical",
+      "direction": "qec",
+      "environment": "../control/.deps/bk98",
+      "script": "scripts/bdsw_logical.py",
+      "scope": "把式 (91)、(92) 的印刷码字作为输入，模拟无错和单错后的全部测量与恢复分支。"
+    },
+    {
+      "id": "qec-bdsw-random",
+      "direction": "qec",
+      "environment": "../control/.deps/bk98",
+      "script": "scripts/bdsw_random.py",
+      "scope": "固定 6 个 BXOR，从随机拓扑搜索读出门，逐一恢复 16 个输入。"
+    },
+    {
+      "id": "qec-bdsw-recovery",
+      "direction": "qec",
+      "environment": ".deps/loss-env",
+      "script": "scripts/bdsw_recovery.py",
+      "scope": "按表 3 的固定恢复操作，穷举 1,024 个输入并计算逻辑通道。"
+    },
+    {
+      "id": "qec-bdsw-search",
+      "direction": "qec",
+      "environment": "../control/.deps/bk98",
+      "script": "scripts/bdsw_search.py",
+      "scope": "数值最小化四态制备成本，按两种目标搜索五对纠错电路，逐码字、逐错误对核对恢复条件。"
+    },
+    {
+      "id": "qec-bdsw-sharing",
+      "direction": "qec",
+      "environment": "../control/.deps/bk98",
+      "script": "scripts/bdsw_sharing.py",
+      "scope": "用三比特密度矩阵求两体边缘，分别枚举固定一半和独立分配下的联合测量。"
+    },
+    {
+      "id": "qec-bdsw-symplectic",
+      "direction": "qec",
+      "environment": "../control/.deps/bk98",
+      "script": "scripts/bdsw_symplectic.py",
+      "scope": "由表 3 还原仿射映射，穷举 3,840 种坐标置换、100 种单格和 4,950 种双格改动，检查辛条件及全部输入。"
+    },
+    {
+      "id": "qec-bravyi-haah",
+      "direction": "qec",
+      "environment": ".deps/purification",
+      "script": "scripts/bravyi_haah_compare.py",
+      "scope": "搜索两套协议库的最小成本，逐项比较表 I、图 3 和附录 B 的 49 位码。"
+    },
+    {
+      "id": "qec-bravyi-kitaev",
+      "direction": "qec",
+      "environment": ".deps/zen-ppo",
+      "script": "scripts/bravyi_kitaev_compare.py",
+      "scope": "按 BRAVYI_KITAEV_COMPARISON.md 准备 .upstream/quant-ph-0403025v2.tar，仿真两种魔态蒸馏协议并逐点对照原图和公式。"
+    },
+    {
+      "id": "qec-cat-axes",
+      "direction": "qec",
+      "environment": "../control/.deps/bk98",
+      "script": "scripts/cat_axes.py",
+      "scope": "按注 [36] 比较六种统一轴和 20 个逐块等价类，保留全部综合征。"
+    },
+    {
+      "id": "qec-cat-bezier",
+      "direction": "qec",
+      "environment": ".venv",
+      "script": "scripts/cat_bezier.py",
+      "scope": "固定相邻弦长限制，用三次 Bézier 曲线比较实线与虚线。"
+    },
+    {
+      "id": "qec-cat-capacity",
+      "direction": "qec",
+      "environment": "../control/.deps/bk98",
+      "script": "scripts/cat_capacity.py",
+      "scope": "保留内层综合征，计算可达率与零率阈值，核对表 I、注 [36]、图 8 和图 9。"
+    },
+    {
+      "id": "qec-cat-caps",
+      "direction": "qec",
+      "environment": "../control/.deps/bk98",
+      "script": "scripts/cat_caps.py",
+      "scope": "逐条检查相邻短划的重叠及端点投影，保留全部 1,259 个点。"
+    },
+    {
+      "id": "qec-cat-concatenated",
+      "direction": "qec",
+      "environment": "../control/.deps/bk98",
+      "script": "scripts/cat_concatenated.py",
+      "scope": "对 15 个物理位逐门传播 Pauli 错误，再用整数逆 Walsh 变换计算 65,536 项联合分布。"
+    },
+    {
+      "id": "qec-cat-flags-loss",
+      "direction": "qec",
+      "environment": "../control/.deps/bk98",
+      "script": "scripts/cat_flags_loss.py",
+      "scope": "枚举三种两层猫码的 109 种内层综合征重量划分，重算传输率阈值。"
+    },
+    {
+      "id": "qec-cat-flatten",
+      "direction": "qec",
+      "environment": ".venv",
+      "script": "scripts/cat_flatten.py",
+      "scope": "用实线确定统一细分方式，按短划几何重新比较虚线端点。"
+    },
+    {
+      "id": "qec-cat-interpolation",
+      "direction": "qec",
+      "environment": "../control/.deps/bk98",
+      "script": "scripts/cat_interpolation.py",
+      "scope": "在论文源图的坐标系中用同一条保形插值规则重画七条曲线，逐点量到曲线的距离。"
+    },
+    {
+      "id": "qec-cat-network",
+      "direction": "qec",
+      "environment": "../control/.deps/bk98",
+      "script": "scripts/cat_network.py",
+      "scope": "穷举物理错误，按复振幅解码和投影，核对联合分布和表 I 的单层阈值。"
+    },
+    {
+      "id": "qec-cat-registration",
+      "direction": "qec",
+      "environment": "../control/.deps/bk98",
+      "script": "scripts/cat_registration.py",
+      "scope": "将所有绘图点平移同一偏移，保持码率公式、半宽和短划反推规则不变。"
+    },
+    {
+      "id": "qec-cat-search",
+      "direction": "qec",
+      "environment": "../control/.deps/bk98",
+      "script": "scripts/cat_search.py",
+      "scope": "按相同的信道和输入比较短稳定子码的阈值、条件熵和每比特传输率，并从物理错误复算注 [36]。"
+    },
+    {
+      "id": "qec-cat-strokes",
+      "direction": "qec",
+      "environment": "../control/.deps/bk98",
+      "script": "scripts/cat_strokes.py",
+      "scope": "按原公式生成整数锚点，比较七条曲线的低码率首段和其余部分。"
+    },
+    {
+      "id": "qec-cat-syndromes",
+      "direction": "qec",
+      "environment": "../control/.deps/bk98",
+      "script": "scripts/cat_syndromes.py",
+      "scope": "在两种 Pauli 帧下，逐一检查内层重量的 114 种分组，并复算单层和两层阈值。"
+    },
+    {
+      "id": "qec-cmda-drift",
+      "direction": "qec",
+      "environment": ".venv",
+      "script": "scripts/cmda_drift.py",
+      "scope": "在固定的三轮量子纠错电路上，配对比较名义权重和已知每块真实噪声的 MWPM。"
+    },
+    {
+      "id": "qec-cmda-faults",
+      "direction": "qec",
+      "environment": ".venv-tmp",
+      "script": "scripts/cmda_faults.py",
+      "scope": "对全部 24 位检测结果求最大似然解码表，在原有 30 万个窗口上与 MWPM 配对比较。"
+    },
+    {
+      "id": "qec-cmda-online",
+      "direction": "qec",
+      "environment": "../control/.deps/bk98",
+      "script": "scripts/cmda_online.py",
+      "scope": "六种条件共用 180 万个评分窗口，因果估计边概率后按块更新匹配图。"
+    },
+    {
+      "id": "qec-cmda-peeling",
+      "direction": "qec",
+      "environment": ".deps/cmda",
+      "script": "scripts/cmda_peeling.py",
+      "scope": "180 万个同窗样本比较剥离与矩阵求解，另用 150 万个窗口检验漂移输入。"
+    },
+    {
+      "id": "qec-colmenarez-basis",
+      "direction": "qec",
+      "environment": "../control/.deps/bk98",
+      "script": "scripts/colmenarez_basis.py",
+      "scope": "将两个逻辑基的 450 组既有仿真按相同布局、码距、方案和物理错误率配对。"
+    },
+    {
+      "id": "qec-colmenarez-bridge",
+      "direction": "qec",
+      "environment": "../control/.deps/bk98",
+      "script": "scripts/colmenarez_bridge.py",
+      "scope": "用归档计数比较原电路与额外一次桥接位 X 噪声的电路，逐点反解混合比例。"
+    },
+    {
+      "id": "qec-colmenarez-counts",
+      "direction": "qec",
+      "environment": "../control/.deps/bk98",
+      "script": "scripts/colmenarez_counts.py",
+      "scope": "逐点联合检验整数错误数和误差棒宽度，保留原仿真判定。"
     },
     {
       "id": "qec-colmenarez-fig5",
@@ -409,23 +1707,288 @@
       "scope": "按 Colmenarez 等图 5 重新采样作者的逻辑零态电路。先按 COLMENAREZ_COMPARISON.md 准备 Zenodo v1 原包，采样后用 colmenarez_compare.py 比较表 1 和图 5。"
     },
     {
-      "id": "qec-lahiri-surface-sources",
+      "id": "qec-colmenarez-highcount",
       "direction": "qec",
-      "environment": ".deps/loss-env",
-      "script": "scripts/lahiri_surface_sources.py",
-      "scope": "逐线核对 Colmenárez 第一版的七条 ME、UEA 原始电路，沿用已验证的故障计数，比较 Lahiri 表 I 的各列及两种末端纠正计时。"
+      "environment": ".venv",
+      "script": "scripts/colmenarez_highcount.py",
+      "scope": "对 Colmenarez 图 S4 两处临界逻辑加态点和图 5b 非旋转 UEA 低计数点各追加 5000 万次独立采样。"
     },
     {
-      "id": "qec-lahiri-state-preparation",
+      "id": "qec-colmenarez-mirror",
       "direction": "qec",
       "environment": ".deps/loss-env",
-      "script": "scripts/lahiri_state_preparation.py",
-      "scope": "在表 I 点名的三条 Zen 逻辑零态制备线路上核对目标态、资源和逐阶故障结果。",
+      "script": "scripts/colmenarez_mirror.py",
+      "scope": "对照期刊补图的 487 个标记，按原单批预算对 75 组逻辑加态电路追加桥接翻转。"
+    },
+    {
+      "id": "qec-colmenarez-plus",
+      "direction": "qec",
+      "environment": "../control/.deps/bk98",
+      "script": "scripts/colmenarez_plus.py",
+      "scope": "用作者 450 条逻辑加态电路仿真，逐一对照论文四个面板的编码方案。"
+    },
+    {
+      "id": "qec-colmenarez-slice",
+      "direction": "qec",
+      "environment": ".venv",
+      "script": "scripts/colmenarez_slice.py",
+      "scope": "在作者的 450 组逻辑加态电路上独立重采样，比较两组种子及合并计数。"
+    },
+    {
+      "id": "qec-dejmps",
+      "direction": "qec",
+      "environment": ".deps/purification",
+      "script": "scripts/dejmps_compare.py",
+      "scope": "从四比特密度矩阵求存留率及保真度，核对图 1、2。"
+    },
+    {
+      "id": "qec-dejmps-basin",
+      "direction": "qec",
+      "environment": ".deps/purification",
+      "script": "scripts/dejmps_basin.py",
+      "scope": "按第 8 页式 (10) 扫描 Bell 分布，核对首轮四比特门和边界不变性。"
+    },
+    {
+      "id": "qec-dejmps-bell",
+      "direction": "qec",
+      "environment": "../control/.deps/bk98",
+      "script": "scripts/dejmps_bell.py",
+      "scope": "按勘误先做双边随机旋转，对所有目标分量至少为一半的 Bell 对角态比较两种方法的十轮留存率。"
+    },
+    {
+      "id": "qec-dejmps-boundary",
+      "direction": "qec",
+      "environment": "../control/.deps/bk98",
+      "script": "scripts/dejmps_boundary.py",
+      "scope": "按式（10）迭代 117 个 Bell 分布，同时保留到分界面的距离。"
+    },
+    {
+      "id": "qec-dejmps-breeding",
+      "direction": "qec",
+      "environment": ".venv",
+      "script": "scripts/dejmps_breeding.py",
+      "scope": "区分图 2 十轮存留与另接渐近 breeding 的净产率。"
+    },
+    {
+      "id": "qec-dejmps-chsh",
+      "direction": "qec",
+      "environment": "../control/.deps/bk98",
+      "script": "scripts/dejmps_chsh.py",
+      "scope": "计算最大纠缠分数与最大 CHSH 值，比较同一态在局域旋转校正前后的十轮纯化。"
+    },
+    {
+      "id": "qec-dejmps-convergence",
+      "direction": "qec",
+      "environment": "../control/.deps/bk98",
+      "script": "scripts/dejmps_convergence.py",
+      "scope": "核对 Bell 分布在 A>1/2 时的收敛性，按首次达到误差 10⁻¹² 的轮数记录全部 442 个初态。"
+    },
+    {
+      "id": "qec-dejmps-finite",
+      "direction": "qec",
+      "environment": "../control/.deps/bk98",
+      "script": "scripts/dejmps_finite.py",
+      "scope": "用二项筛选、对数分布和概率生成函数核对两种提纯协议的十轮留存。"
+    },
+    {
+      "id": "qec-dejmps-matched",
+      "direction": "qec",
+      "environment": "../control/.deps/bk98",
+      "script": "scripts/dejmps_matched.py",
+      "scope": "固定 Deutsch 十轮的输出为目标，对初始保真度 (0.5, 0.55] 求 Bennett 首达轮数和双方留存率比。"
+    },
+    {
+      "id": "qec-dejmps-netqasm",
+      "direction": "qec",
+      "environment": "../control/.deps/bk98",
+      "script": "scripts/dejmps_netqasm.py",
+      "scope": "用第三方 NetQASM 六档逐次数据核对单轮成功率和条件保真度。"
+    },
+    {
+      "id": "qec-dejmps-pools",
+      "direction": "qec",
+      "environment": "../control/.deps/bk98",
+      "script": "scripts/dejmps_pools.py",
+      "scope": "对所有至少 1,024 对的输入池，比较 Werner 初态和双方均运行十轮时的期望留存率。"
+    },
+    {
+      "id": "qec-dejmps-stopping",
+      "direction": "qec",
+      "environment": "../control/.deps/bk98",
+      "script": "scripts/dejmps_stopping.py",
+      "scope": "按图 2 的十轮留存率求全区间倍率上界，另比较首次达到相同保真度的 1,623 段目标。"
+    },
+    {
+      "id": "qec-dejmps-tolerance",
+      "direction": "qec",
+      "environment": "../control/.deps/bk98",
+      "script": "scripts/dejmps_tolerance.py",
+      "scope": "固定两种共同目标保真度，在初始保真度 0.501 至 0.55 之间求两协议首次达标的轮数切换点。"
+    },
+    {
+      "id": "qec-dejmps-units",
+      "direction": "qec",
+      "environment": "../control/.deps/bk98",
+      "script": "scripts/dejmps_units.py",
+      "scope": "统一两种协议每个输入对的留存单位，检查整个初始保真度区间。"
+    },
+    {
+      "id": "qec-ed8a-correlated",
+      "direction": "qec",
+      "environment": "../control/.deps/bk98",
+      "script": "scripts/ed8a_correlated.py",
+      "scope": "从正式 PDF 读取全部 60 个抑制比，对同一批样本做三种解码，另测首轮等待。"
+    },
+    {
+      "id": "qec-ed8a-envelope",
+      "direction": "qec",
+      "environment": "../control/.deps/bk98",
+      "script": "scripts/ed8a_envelope.py",
+      "scope": "先混合各码距累计失败率，再按原式换算每轮逻辑错误率和相邻码距抑制比。"
+    },
+    {
+      "id": "qec-ed8a-rounds",
+      "direction": "qec",
+      "environment": ".venv-tmp",
+      "script": "scripts/ed8a_rounds.py",
+      "scope": "固定 20 个电路，把同一组检测事件交给分解和未分解两种匹配图。"
+    },
+    {
+      "id": "qec-ed8a-shape",
+      "direction": "qec",
+      "environment": "../control/.deps/bk98",
+      "script": "scripts/ed8a_shape.py",
+      "scope": "复用 1,600 万次样本，检验三种解码器的固定权重能否同时解释 60 个抑制比。"
+    },
+    {
+      "id": "qec-graphqec",
+      "direction": "qec",
+      "script": "scripts/run_graphqec.py",
+      "scope": "GraphQEC 作者 BB72 电路和 BP+OSD 对照",
       "upstream": {
-        "url": "https://github.com/remmyzen/rlftqc.git",
-        "commit": "849341f5d7cf9051a721f5beb3bb4a6618e43e2a",
+        "url": "https://github.com/Fadelis98/graphqec-paper.git",
+        "commit": "51c40743d9cb83a468c4512e34752ea807f1ce21",
         "license": "MIT"
       }
+    },
+    {
+      "id": "qec-graphqec-band",
+      "direction": "qec",
+      "environment": "../control/.deps/bk98",
+      "script": "scripts/graphqec_band.py",
+      "scope": "用作者电路和 BP+OSD 复算三个低噪声点及表 1，比较两种软件版本和独立种子。"
+    },
+    {
+      "id": "qec-graphqec-bb144",
+      "direction": "qec",
+      "environment": "../control/.deps/bk98",
+      "script": "scripts/graphqec_bb144.py",
+      "scope": "首发权重、16 条随机流各取首 250 份，沿用已完成的八万次 BP-OSD 基线。"
+    },
+    {
+      "id": "qec-graphqec-bb72",
+      "direction": "qec",
+      "environment": "../control/.deps/bk98",
+      "script": "scripts/graphqec_bb72.py",
+      "scope": "BB72 网络与 BB144 基线各新增 8 万次，沿用 BB72 基线 8 万次。另跑 1 万次排查首发停止条件。"
+    },
+    {
+      "id": "qec-graphqec-bp",
+      "direction": "qec",
+      "environment": "../control/.deps/bk98",
+      "script": "scripts/graphqec_bp.py",
+      "scope": "补齐三个大码距的 BP-OSD 解码，按首发预算比较两种经典解码器。"
+    },
+    {
+      "id": "qec-graphqec-color",
+      "direction": "qec",
+      "environment": "../control/.deps/bk98",
+      "script": "scripts/graphqec_color.py",
+      "scope": "用作者权重和两种基线模拟码距 3 的颜色码，按 14 个噪声率比较原始计数，并穷举 Z 检查的逻辑错误率。"
+    },
+    {
+      "id": "qec-graphqec-d5",
+      "direction": "qec",
+      "environment": "../control/.deps/bk98",
+      "script": "scripts/graphqec_d5.py",
+      "scope": "固定完整空闲噪声和首发权重，复现码距 5 的三种解码结果，检查图 S1 的匹配基线与式 S15。"
+    },
+    {
+      "id": "qec-graphqec-figs1-d7",
+      "direction": "qec",
+      "environment": ".venv",
+      "script": "scripts/graphqec_figs1_d7_extra.py",
+      "scope": "按原电路与解码器为 GraphQEC 图 S1 码距 7、p=0.0045 的 Concat-Matching 追加 32 万次独立采样，合并已有 8 万次。"
+    },
+    {
+      "id": "qec-graphqec-locked",
+      "direction": "qec",
+      "environment": ".venv",
+      "script": "scripts/graphqec_locked.py",
+      "scope": "在作者指定的 Stim 和 ldpc 版本下补算四个噪声点，合成九点对照，另重建五个噪声点的跨版本输入。"
+    },
+    {
+      "id": "qec-graphqec-multichunk",
+      "direction": "qec",
+      "environment": "../control/.deps/bk98",
+      "script": "scripts/graphqec_multichunk.py",
+      "scope": "用作者版本和公布的总样本数补齐五个低噪声点，穷举每点的均衡分配。"
+    },
+    {
+      "id": "qec-graphqec-neighbor",
+      "direction": "qec",
+      "environment": "../control/.deps/bk98",
+      "script": "scripts/graphqec_neighbor.py",
+      "scope": "按作者锁定版本在 p=0.0055 增加 8 万次 BP+OSD 采样，并与 p=0.005 比较逐点偏差和斜率。"
+    },
+    {
+      "id": "qec-graphqec-networks",
+      "direction": "qec",
+      "environment": "../control/.deps/bk98",
+      "script": "scripts/graphqec_networks.py",
+      "scope": "补齐其余三种颜色码的网络推理，与首发计数和两种经典解码器比较。"
+    },
+    {
+      "id": "qec-graphqec-statistics",
+      "direction": "qec",
+      "environment": ".deps/loss-env",
+      "script": "scripts/graphqec_statistics.py",
+      "scope": "按 v2 重算 19 个仿真项，再用新版作者函数对照 14 点的 BP+OSD 结果。"
+    },
+    {
+      "id": "qec-graphqec-tail",
+      "direction": "qec",
+      "environment": "../control/.deps/bk98",
+      "script": "scripts/graphqec_tail.py",
+      "scope": "在作者配置内补齐三个单批噪声点，按逐次错误位数估计不确定性。"
+    },
+    {
+      "id": "qec-graphqec-versions",
+      "direction": "qec",
+      "environment": "../control/.deps/bk98",
+      "script": "scripts/graphqec_versions.py",
+      "scope": "比较三个 ldpc 版本和两个迭代上限，逐层补齐空闲噪声，按表 1 重算并对照首发计数。"
+    },
+    {
+      "id": "qec-lahiri-automorphisms",
+      "direction": "qec",
+      "environment": "../control/.deps/bk98",
+      "script": "scripts/lahiri_automorphisms.py",
+      "scope": "固定逻辑基，枚举两块共用线性变换的环面仿射置换，分别用商空间和物理支撑检查。"
+    },
+    {
+      "id": "qec-lahiri-code-switch",
+      "direction": "qec",
+      "environment": ".deps/loss-env",
+      "script": "scripts/lahiri_code_switch.py",
+      "scope": "按 Lahiri 与 Marquardt 第一版表 III 枚举两条码转换电路的全部测量分支及单故障，并复算第一版图 6a 的错误门序。"
+    },
+    {
+      "id": "qec-lahiri-commutant",
+      "direction": "qec",
+      "environment": "../control/.deps/bk98",
+      "script": "scripts/lahiri_commutant.py",
+      "scope": "按原文 30 位翻转和标准逻辑基求解保持平移作用的全部换基。"
     },
     {
       "id": "qec-lahiri-cube-hadamard",
@@ -447,11 +2010,403 @@
       "scope": "从 Goto 图 1c 转录七比特制备线路，按 Lahiri 表 I 的资源和故障指标作对照。"
     },
     {
-      "id": "qec-zen-surface17",
+      "id": "qec-lahiri-gross",
       "direction": "qec",
       "environment": ".deps/loss-env",
-      "script": "scripts/zen_surface17.py",
-      "scope": "按正式版图 8e、9a 的两条二维电路在相同门后噪声下模拟逻辑零态制备，逐点对照图 9b。"
+      "script": "scripts/lahiri_gross.py",
+      "scope": "按 Lahiri 与 Marquardt v2 表 I 和附录程序模拟 144 比特 gross 码制备，检查逻辑态、复用辅助比特的读出和一至六阶静默故障。"
+    },
+    {
+      "id": "qec-lahiri-gross-basis",
+      "direction": "qec",
+      "environment": "../control/.deps/bk98",
+      "script": "scripts/lahiri_gross_basis.py",
+      "scope": "对 gross 码的翻转和逻辑基做二元域运算，比较共同重标和固定读出下的 72 种平移。"
+    },
+    {
+      "id": "qec-lahiri-incidence",
+      "direction": "qec",
+      "environment": ".deps/loss-env",
+      "script": "scripts/lahiri_incidence.py",
+      "scope": "穷尽分别保持 X、Z 校验行集合的物理位排列，核对固定逻辑基下的目标串。"
+    },
+    {
+      "id": "qec-lahiri-logical",
+      "direction": "qec",
+      "environment": "../control/.deps/bk98",
+      "script": "scripts/lahiri_logical.py",
+      "scope": "从校验矩阵构造有序逻辑基，核对固定翻转的读数与商空间关系。"
+    },
+    {
+      "id": "qec-lahiri-normalizer",
+      "direction": "qec",
+      "environment": "../control/.deps/bk98",
+      "script": "scripts/lahiri_normalizer.py",
+      "scope": "允许替换两条平移生成元，检查原翻转和目标标签是否存在可逆换基。"
+    },
+    {
+      "id": "qec-lahiri-rm-hadamard",
+      "direction": "qec",
+      "environment": ".deps/loss-env",
+      "script": "scripts/lahiri_rm_hadamard.py",
+      "scope": "按 Lahiri 与 Marquardt 第二版图 6 和作者程序模拟两辅助比特逻辑 H，枚举全部测量分支与单故障，对照表 II。"
+    },
+    {
+      "id": "qec-lahiri-rowspace",
+      "direction": "qec",
+      "environment": ".deps/loss-env",
+      "script": "scripts/lahiri_rowspace.py",
+      "scope": "扩大到所有保持两类校验行空间的物理置换，检验逻辑读数。"
+    },
+    {
+      "id": "qec-lahiri-standard",
+      "direction": "qec",
+      "environment": "../control/.deps/bk98",
+      "script": "scripts/lahiri_standard.py",
+      "scope": "按公开 qLDPC 的 CSS 标准形计算 12 个逻辑位，逐位核对上游库和论文。"
+    },
+    {
+      "id": "qec-lahiri-state-preparation",
+      "direction": "qec",
+      "environment": ".deps/loss-env",
+      "script": "scripts/lahiri_state_preparation.py",
+      "scope": "在表 I 点名的三条 Zen 逻辑零态制备线路上核对目标态、资源和逐阶故障结果。",
+      "upstream": {
+        "url": "https://github.com/remmyzen/rlftqc.git",
+        "commit": "849341f5d7cf9051a721f5beb3bb4a6618e43e2a",
+        "license": "MIT"
+      }
+    },
+    {
+      "id": "qec-lahiri-surface",
+      "direction": "qec",
+      "environment": ".deps/loss-env",
+      "script": "scripts/lahiri_surface.py",
+      "scope": "按 Lahiri 与 Marquardt 表 I 模拟四个码距的原生表面码制备程序和 ME、UEA 基线。对照图 5 的条件门计时，计算 ME 各检查独立改变 CX 顺序时的二阶静默数下界。"
+    },
+    {
+      "id": "qec-lahiri-surface-sources",
+      "direction": "qec",
+      "environment": ".deps/loss-env",
+      "script": "scripts/lahiri_surface_sources.py",
+      "scope": "逐线核对 Colmenárez 第一版的七条 ME、UEA 原始电路，沿用已验证的故障计数，比较 Lahiri 表 I 的各列及两种末端纠正计时。"
+    },
+    {
+      "id": "qec-lahiri-zen-v2",
+      "direction": "qec",
+      "environment": ".deps/loss-env",
+      "script": "scripts/lahiri_zen_v2.py",
+      "scope": "按 Lahiri 与 Marquardt 第二版表 I 复算 Zen 五比特逻辑一态与十九比特逻辑零态基线。",
+      "upstream": {
+        "url": "https://github.com/remmyzen/rlftqc.git",
+        "commit": "849341f5d7cf9051a721f5beb3bb4a6618e43e2a",
+        "license": "MIT"
+      }
+    },
+    {
+      "id": "qec-mek",
+      "direction": "qec",
+      "environment": ".deps/purification",
+      "script": "scripts/mek_compare.py",
+      "scope": "枚举两种电路的错误模式，对照表 I 和图 5–7，再搜索所有不超过五轮的排列。"
+    },
+    {
+      "id": "qec-mek-blocks",
+      "direction": "qec",
+      "environment": ".deps/loss-env",
+      "script": "scripts/mek_blocks.py",
+      "scope": "按输出位置分块，计算有限输入的期望产量和原文的渐近成本。"
+    },
+    {
+      "id": "qec-mek-continuum",
+      "direction": "qec",
+      "environment": "../control/.deps/bk98",
+      "script": "scripts/mek_continuum.py",
+      "scope": "从 83 个归档坐标间的连续输入中，逐段检验原图 11 种方案之外是否存在更省的顺序。"
+    },
+    {
+      "id": "qec-mek-envelope",
+      "direction": "qec",
+      "environment": "../control/.deps/bk98",
+      "script": "scripts/mek_envelope.py",
+      "scope": "在图 6 的 83 个不同输入下，比较原图 11 个方案和放开先后顺序后的最低成本。"
+    },
+    {
+      "id": "qec-mek-identities",
+      "direction": "qec",
+      "environment": "../control/.deps/bk98",
+      "script": "scripts/mek_identities.py",
+      "scope": "逐列比较四条编码电路及四条测量电路，分别保留 X 正负分支。"
+    },
+    {
+      "id": "qec-mek-leading",
+      "direction": "qec",
+      "environment": ".venv",
+      "script": "scripts/mek_leading.py",
+      "scope": "用同一组首项近似检验表 I 全部十行，再与图 5、6 交叉比较。"
+    },
+    {
+      "id": "qec-mek-postselection",
+      "direction": "qec",
+      "environment": "../control/.deps/bk98",
+      "script": "scripts/mek_postselection.py",
+      "scope": "把图 8b 的四个电路分别放回实际编码、投影和解码步骤。"
+    },
+    {
+      "id": "qec-mek-precision",
+      "direction": "qec",
+      "environment": "../control/.deps/bk98",
+      "script": "scripts/mek_precision.py",
+      "scope": "以百位十进制数复算十行，比较 506 种统一舍入规则，并用有理数检验共同初始错误率。"
+    },
+    {
+      "id": "qec-mek-rounds",
+      "direction": "qec",
+      "environment": "../control/.deps/bk98",
+      "script": "scripts/mek_rounds.py",
+      "scope": "逐项检查十行的成本、条件错误率、改善倍数和八条相邻递推。"
+    },
+    {
+      "id": "qec-mek-switches",
+      "direction": "qec",
+      "environment": ".venv",
+      "script": "scripts/mek_switches.py",
+      "scope": "从图 7 的原始坐标反演成本和切换点，与表 I 的舍入区间逐项比较。"
+    },
+    {
+      "id": "qec-mek-truncation",
+      "direction": "qec",
+      "environment": "../control/.deps/bk98",
+      "script": "scripts/mek_truncation.py",
+      "scope": "按统一阶数比较逐轮递推与整条协议的泰勒截断。"
+    },
+    {
+      "id": "qec-mwpm",
+      "direction": "qec",
+      "script": "scripts/run_mwpm.py",
+      "scope": "Stim 表面码与 PyMatching 真实逻辑错误率对照"
+    },
+    {
+      "id": "qec-neural-decoders",
+      "direction": "qec",
+      "environment": ".venv",
+      "script": "scripts/run_neural_decoders.py",
+      "scope": "神经解码器软件基准：Stim 表面码数据上四类网络的数据规模扫描、MWPM 同集对照与 PTQ 探针"
+    },
+    {
+      "id": "qec-neutral-atom-decoding",
+      "direction": "qec",
+      "environment": ".venv",
+      "script": "scripts/neutral_atom_decode.py",
+      "scope": "作者公开权重重算四轮中性原子存储解码；缓存 MLE 同数据对照"
+    },
+    {
+      "id": "qec-neutral-atom-decoding-cost",
+      "direction": "qec",
+      "environment": ".venv",
+      "script": "scripts/neutral_atom_decode_cost.py",
+      "scope": "固定作者模型前缀比较LEPR、CPU热推理与存储；MLE仅缓存，属于本地扩展"
+    },
+    {
+      "id": "qec-rl-steering",
+      "direction": "qec",
+      "environment": "third_party/qec-rl-lab/.venv（须 OMP_NUM_THREADS=1）",
+      "script": "scripts/run_qec_rl_steering.py",
+      "scope": "用 qec-rl-lab 比较固定熵系数下的漂移收益（每组 18 亿周期）。图 5a 与 S8 的多档 Stim 仿真见 qec-sivak-stim。"
+    },
+    {
+      "id": "qec-sivak-allocation",
+      "direction": "qec",
+      "environment": "../control/.deps/bk98",
+      "script": "scripts/sivak_allocation.py",
+      "scope": "固定嵌入实验的十二个中心，量化共享参照和各时刻计数如何影响跨码距速度变化。"
+    },
+    {
+      "id": "qec-sivak-cutoff",
+      "direction": "qec",
+      "environment": "../control/.deps/bk98",
+      "script": "scripts/sivak_cutoff.py",
+      "scope": "枚举三组每门控制量共用的横坐标上限，按原图斜率和图 5b 轨迹重算。"
+    },
+    {
+      "id": "qec-sivak-dispersion",
+      "direction": "qec",
+      "environment": ".deps/zen-ppo",
+      "script": "scripts/sivak_dispersion.py",
+      "scope": "用图 5c 三距计数估计共享理想参照和策略测量的影响，比较训练种子之间的差异和改变拟合窗口时的配对差值。见 SIVAK_DISPERSION_COMPARISON.md。"
+    },
+    {
+      "id": "qec-sivak-distances",
+      "direction": "qec",
+      "environment": "../control/.deps/bk98",
+      "script": "scripts/sivak_distances.py",
+      "scope": "从原图 780 个点重算三档参数量、七个码距的斜率，逐一去掉单个码距，并与本地三次训练的共同轮次对照。"
+    },
+    {
+      "id": "qec-sivak-embedded",
+      "direction": "qec",
+      "environment": ".deps/zen-ppo",
+      "script": "scripts/sivak_embedded_analysis.py",
+      "scope": "把码距 13 嵌入 15，复算图 5c 的整码收敛系数和直接更新条件一致的门、奖励的衰减速度。见 SIVAK_EMBEDDED_COMPARISON.md。"
+    },
+    {
+      "id": "qec-sivak-endpoints",
+      "direction": "qec",
+      "environment": ".deps/zen-ppo",
+      "script": "scripts/sivak_endpoints_analysis.py",
+      "scope": "复用三距 24 条训练和 96 批补测计数，分别重算更新理想参照、更新差分端点及合并后的学习速度。比较 36 个重叠窗口，见 SIVAK_ENDPOINTS_COMPARISON.md。"
+    },
+    {
+      "id": "qec-sivak-fields",
+      "direction": "qec",
+      "environment": "../control/.deps/bk98",
+      "script": "scripts/sivak_fields.py",
+      "scope": "固定训练轨迹与十二个中心，重算两组灵敏度场的规模效应和共用计数的影响。"
+    },
+    {
+      "id": "qec-sivak-matched",
+      "direction": "qec",
+      "environment": ".deps/zen-ppo",
+      "script": "scripts/sivak_matched_analysis.py",
+      "scope": "从已存计数重算图 5c 码距 11、13、15 的学习速度与抽样范围。训练、参照补测和物理门分析见 SIVAK_MATCHED_COMPARISON.md。"
+    },
+    {
+      "id": "qec-sivak-nonlinear",
+      "direction": "qec",
+      "environment": "../control/.deps/bk98",
+      "script": "scripts/sivak_nonlinear.py",
+      "scope": "对 226 份计数进行 10,000 次联合二项重抽，每次重算两个场和两种学习速度。"
+    },
+    {
+      "id": "qec-sivak-pairs",
+      "direction": "qec",
+      "environment": "../control/.deps/bk98",
+      "script": "scripts/sivak_pairs.py",
+      "scope": "从归档中心重拟合式（8）和图 5c，按共享训练编号配对，遍历全部 36 个连续窗口。"
+    },
+    {
+      "id": "qec-sivak-precision",
+      "direction": "qec",
+      "environment": ".deps/zen-ppo",
+      "script": "scripts/sivak_precision_analysis.py",
+      "scope": "按局部结构选取相近的码距，分开与合并计算图 5c 近优速度及解码抽样区间。独立解码和重算方法见 SIVAK_PRECISION_COMPARISON.md。"
+    },
+    {
+      "id": "qec-sivak-scaling",
+      "direction": "qec",
+      "environment": ".deps/zen-ppo",
+      "script": "scripts/sivak_scaling.py",
+      "scope": "按 SIVAK_SCALING_COMPARISON.md 准备三个上游模块，仿真图 5b 的表面码电路与局部依赖，从原图复算交叉阈值和图 5c 的学习速度。"
+    },
+    {
+      "id": "qec-sivak-seeds",
+      "direction": "qec",
+      "environment": ".deps/zen-ppo",
+      "script": "scripts/sivak_reference_analysis.py",
+      "scope": "从已存计数重算图 5c 码距 13 和 15 的学习速度。固定 16 条训练轨迹，比较原有、新增和合并理想参照，分别估计训练种子与测量的影响。见 SIVAK_SEEDS_COMPARISON.md。"
+    },
+    {
+      "id": "qec-sivak-size",
+      "direction": "qec",
+      "environment": ".deps/zen-ppo",
+      "script": "scripts/sivak_size_analysis.py",
+      "scope": "图 5c 更换门灵敏度后，用两对训练种子重算近优逻辑收敛系数。门级结构对照与训练命令见 SIVAK_SIZE_COMPARISON.md。"
+    },
+    {
+      "id": "qec-sivak-speed",
+      "direction": "qec",
+      "environment": ".deps/zen-ppo",
+      "script": "scripts/sivak_speed_analysis.py",
+      "scope": "重算图 5c 同一批轮次中各码距的收敛系数，分开比较图注公式和图中散点。重复训练、窗口与评估噪声见 SIVAK_SPEED_COMPARISON.md。"
+    },
+    {
+      "id": "qec-sivak-static",
+      "direction": "qec",
+      "environment": ".deps/zen-ppo",
+      "script": "scripts/sivak_static_analysis.py",
+      "scope": "从 21 组带噪训练记录重算图 5b、5c 的逻辑错误率、交叉区和速度。重新训练及解码对照见 SIVAK_STATIC_COMPARISON.md。"
+    },
+    {
+      "id": "qec-sivak-stim",
+      "direction": "qec",
+      "environment": ".deps/zen-ppo",
+      "script": "scripts/sivak_stim.py",
+      "scope": "按 SIVAK_STIM_COMPARISON.md 准备三个上游模块，按图 5a 和 S8 比较四个漂移周期、三档探索下的累计探测事件。"
+    },
+    {
+      "id": "qec-sivak-threshold",
+      "direction": "qec",
+      "environment": ".deps/zen-ppo",
+      "script": "scripts/sivak_threshold_analysis.py",
+      "scope": "图 5b、5c 每门 30 个控制量，默认复算固定初值组，加 --pilot 复算先导组。环境变量、独立输出目录、训练与补测见 SIVAK_THRESHOLD_COMPARISON.md。"
+    },
+    {
+      "id": "qec-sivak-transfer",
+      "direction": "qec",
+      "environment": "../control/.deps/bk98",
+      "script": "scripts/sivak_transfer.py",
+      "scope": "把从原图得到的共同阈值用于三次本地训练，按相同轮次比较码距 13 和 15。"
+    },
+    {
+      "id": "qec-snowflake-stream",
+      "direction": "qec",
+      "environment": ".venv-snowflake",
+      "script": "scripts/snowflake_stream.py",
+      "scope": "Snowflake 作者逐轮解码与原 FM(UF) 基线；小码距连续流、底层输出和 Python 仿真成本",
+      "upstream": {
+        "url": "https://github.com/timchan0/localuf.git",
+        "commit": "daf81a10ed5d201c0bcaf6a1d5cdc6563a06b96c",
+        "license": "MIT"
+      }
+    },
+    {
+      "id": "qec-yan-bp",
+      "direction": "qec",
+      "environment": ".venv",
+      "script": "scripts/yan_bp.py",
+      "scope": "用固定版本的作者电路对同一批综合征进行 BP 与 BP+OSD 解码。"
+    },
+    {
+      "id": "qec-yan-cnn",
+      "direction": "qec",
+      "environment": "../control/.deps/bk98",
+      "script": "scripts/yan_cnn.py",
+      "scope": "按表 5 逐层计数，联合比较表 2 的乘加次数、容量和时钟周期，以及表 9 的参数量。"
+    },
+    {
+      "id": "qec-yan-incremental",
+      "direction": "qec",
+      "environment": ".deps/loss-env",
+      "script": "scripts/yan_incremental.py",
+      "scope": "按表 14–16 重算资源、逐段时长和共同频率范围。"
+    },
+    {
+      "id": "qec-yan-resources",
+      "direction": "qec",
+      "environment": ".venv",
+      "script": "scripts/yan_resources.py",
+      "scope": "读取作者实现的层形状，按全局剪枝掩码核算 TCN 乘加数与时钟周期范围。"
+    },
+    {
+      "id": "qec-yan-si1000",
+      "direction": "qec",
+      "environment": ".venv-tmp",
+      "script": "scripts/yan_si1000.py",
+      "scope": "按表 20 的非均匀噪声倍率模拟两种码距和四档噪声的 MWPM 逻辑错误率。"
+    },
+    {
+      "id": "qec-zen-channels",
+      "direction": "qec",
+      "environment": "../control/.deps/bk98",
+      "script": "scripts/zen_channels.py",
+      "scope": "保持原电路和解码表，按 32 种噪声位置与通道约定逐项传播。"
+    },
+    {
+      "id": "qec-zen-concatenation",
+      "direction": "qec",
+      "environment": ".deps/loss-env",
+      "script": "scripts/zen_concatenation.py",
+      "scope": "逐门仿真 8 个输入块和外层横向门，分别检查理想零态、故障恢复和观测歧义。"
     },
     {
       "id": "qec-zen-distance5",
@@ -466,16 +2421,60 @@
       }
     },
     {
-      "id": "qec-zen-table1",
+      "id": "qec-zen-fault-orders",
+      "direction": "qec",
+      "environment": "../control/.deps/bk98",
+      "script": "scripts/zen_fault_orders.py",
+      "scope": "按错误门数分解接受与失败的概率，重算两条电路的 40 个点并对照已归档的精确解。"
+    },
+    {
+      "id": "qec-zen-fits",
+      "direction": "qec",
+      "environment": "../control/.deps/bk98",
+      "script": "scripts/zen_fits.py",
+      "scope": "对五、七、九比特的八条电路比较前向概率和两个面板的拟合系数。"
+    },
+    {
+      "id": "qec-zen-five-connectivity",
       "direction": "qec",
       "environment": ".deps/loss-env",
-      "script": "scripts/zen_table1.py",
-      "scope": "重放 Zen 正式版附录 M 的距离 3 电路，对照表 I 两种方法的资源、目标态及单故障。",
-      "upstream": {
-        "url": "https://github.com/remmyzen/rlftqc.git",
-        "commit": "849341f5d7cf9051a721f5beb3bb4a6618e43e2a",
-        "license": "MIT"
-      }
+      "script": "scripts/zen_five_connectivity.py",
+      "scope": "按图 8b、8d 的电路逐点对照 Zen 图 21a、21b 的接受率与条件逻辑错误率，比较连通性带来的门数与错误率变化。"
+    },
+    {
+      "id": "qec-zen-five-verification",
+      "direction": "qec",
+      "environment": ".deps/loss-env",
+      "script": "scripts/zen_five_verification.py",
+      "scope": "复现 Zen 图 6b 五比特逻辑负态，对照强化学习、Chao–Reichardt 和无验证电路在图 6c、6d 的接受率及条件逻辑错误率。"
+    },
+    {
+      "id": "qec-zen-grid",
+      "direction": "qec",
+      "environment": ".deps/loss-env",
+      "script": "scripts/zen_grid.py",
+      "scope": "按门后噪声精确传播作者的七条二维网格电路，另做 14 亿次独立抽样。"
+    },
+    {
+      "id": "qec-zen-layouts",
+      "direction": "qec",
+      "environment": ".deps/loss-env",
+      "script": "scripts/zen_layouts.py",
+      "scope": "按作者电路和附录逐门模拟 Steane 逻辑零态，核对布局、门数和单故障。"
+    },
+    {
+      "id": "qec-zen-shor",
+      "direction": "qec",
+      "environment": ".deps/loss-env",
+      "script": "scripts/zen_shor.py",
+      "scope": "按两套逻辑轴对照作者公开的 18 份全连接及分步 Shor 电路。"
+    },
+    {
+      "id": "qec-zen-steane-connectivity",
+      "direction": "qec",
+      "environment": ".deps/loss-env",
+      "script": "scripts/zen_steane_connectivity.py",
+      "scope": "按图 8a、8c 的门序与物理布局，复现图 21 七比特 Steane 码的接受率和条件逻辑错误率。"
     },
     {
       "id": "qec-zen-steane-search",
@@ -490,2006 +2489,11 @@
       }
     },
     {
-      "id": "control-fujii-capacity-sweep",
-      "direction": "control",
-      "environment": ".venv-spin",
-      "script": "scripts/fujii_capacity_sweep.py",
-      "scope": "独立仿真 Fujii 与 Nakajima 图 5 右侧五档耦合强度的总容量，每条曲线使用 20 个五自旋储备池。"
-    },
-    {
       "id": "qec-zen-steane-verification",
       "direction": "qec",
       "environment": ".deps/loss-env",
       "script": "scripts/zen_steane_verification.py",
       "scope": "按正式版图 6a 与 Goto 原图复现 Steane 逻辑零态的两条验证电路和无验证基线，比较图 6c、6d 的接受率和条件逻辑错误率。"
-    },
-    {
-      "id": "qec-zen-five-verification",
-      "direction": "qec",
-      "environment": ".deps/loss-env",
-      "script": "scripts/zen_five_verification.py",
-      "scope": "复现 Zen 图 6b 五比特逻辑负态，对照强化学习、Chao–Reichardt 和无验证电路在图 6c、6d 的接受率及条件逻辑错误率。"
-    },
-    {
-      "id": "qec-zen-steane-connectivity",
-      "direction": "qec",
-      "environment": ".deps/loss-env",
-      "script": "scripts/zen_steane_connectivity.py",
-      "scope": "按图 8a、8c 的门序与物理布局，复现图 21 七比特 Steane 码的接受率和条件逻辑错误率。"
-    },
-    {
-      "id": "qec-zen-five-connectivity",
-      "direction": "qec",
-      "environment": ".deps/loss-env",
-      "script": "scripts/zen_five_connectivity.py",
-      "scope": "按图 8b、8d 的电路逐点对照 Zen 图 21a、21b 的接受率与条件逻辑错误率，比较连通性带来的门数与错误率变化。"
-    },
-    {
-      "id": "qec-bravyi-kitaev",
-      "direction": "qec",
-      "environment": ".deps/zen-ppo",
-      "script": "scripts/bravyi_kitaev_compare.py",
-      "scope": "按 BRAVYI_KITAEV_COMPARISON.md 准备 .upstream/quant-ph-0403025v2.tar，仿真两种魔态蒸馏协议并逐点对照原图和公式。"
-    },
-    {
-      "id": "control-braunstein-kimble",
-      "direction": "control",
-      "environment": ".deps/bk98",
-      "script": "scripts/braunstein_kimble.py",
-      "scope": "按 BRAUNSTEIN_KIMBLE_COMPARISON.md 准备 .upstream/bk98.pdf 和 pdfimages，仿真奇猫态的量子与经典传态，比较式 (12) 下的保真度和图 2 的可见轮廓。"
-    },
-    {
-      "id": "control-cirac-transfer",
-      "direction": "control",
-      "environment": ".deps/bk98",
-      "script": "scripts/cirac_transfer.py",
-      "scope": "按 CIRAC_TRANSFER_COMPARISON.md 准备 .upstream/quant-ph-9611017v1.tar.gz，构造双腔脉冲，独立传播单激发振幅，对照式 (10) 和图 2。"
-    },
-    {
-      "id": "control-birnbaum-blockade",
-      "direction": "control",
-      "environment": ".deps/bk98",
-      "script": "scripts/birnbaum_blockade.py",
-      "scope": "按 BIRNBAUM_BLOCKADE_COMPARISON.md 准备 Nature 补充 PDF 与 pdftocairo，计算铯原子双偏振腔能谱与零延迟强度关联，对照表 I 和两幅补图。"
-    },
-    {
-      "id": "qec-sivak-stim",
-      "direction": "qec",
-      "environment": ".deps/zen-ppo",
-      "script": "scripts/sivak_stim.py",
-      "scope": "按 SIVAK_STIM_COMPARISON.md 准备三个上游模块，按图 5a 和 S8 比较四个漂移周期、三档探索下的累计探测事件。"
-    },
-    {
-      "id": "qec-sivak-scaling",
-      "direction": "qec",
-      "environment": ".deps/zen-ppo",
-      "script": "scripts/sivak_scaling.py",
-      "scope": "按 SIVAK_SCALING_COMPARISON.md 准备三个上游模块，仿真图 5b 的表面码电路与局部依赖，从原图复算交叉阈值和图 5c 的学习速度。"
-    },
-    {
-      "id": "qec-sivak-static",
-      "direction": "qec",
-      "environment": ".deps/zen-ppo",
-      "script": "scripts/sivak_static_analysis.py",
-      "scope": "从 21 组带噪训练记录重算图 5b、5c 的逻辑错误率、交叉区和速度。重新训练及解码对照见 SIVAK_STATIC_COMPARISON.md。"
-    },
-    {
-      "id": "qec-sivak-threshold",
-      "direction": "qec",
-      "environment": ".deps/zen-ppo",
-      "script": "scripts/sivak_threshold_analysis.py",
-      "scope": "图 5b、5c 每门 30 个控制量，默认复算固定初值组，加 --pilot 复算先导组。环境变量、独立输出目录、训练与补测见 SIVAK_THRESHOLD_COMPARISON.md。"
-    },
-    {
-      "id": "qec-sivak-speed",
-      "direction": "qec",
-      "environment": ".deps/zen-ppo",
-      "script": "scripts/sivak_speed_analysis.py",
-      "scope": "重算图 5c 同一批轮次中各码距的收敛系数，分开比较图注公式和图中散点。重复训练、窗口与评估噪声见 SIVAK_SPEED_COMPARISON.md。"
-    },
-    {
-      "id": "qec-sivak-size",
-      "direction": "qec",
-      "environment": ".deps/zen-ppo",
-      "script": "scripts/sivak_size_analysis.py",
-      "scope": "图 5c 更换门灵敏度后，用两对训练种子重算近优逻辑收敛系数。门级结构对照与训练命令见 SIVAK_SIZE_COMPARISON.md。"
-    },
-    {
-      "id": "qec-sivak-precision",
-      "direction": "qec",
-      "environment": ".deps/zen-ppo",
-      "script": "scripts/sivak_precision_analysis.py",
-      "scope": "按局部结构选取相近的码距，分开与合并计算图 5c 近优速度及解码抽样区间。独立解码和重算方法见 SIVAK_PRECISION_COMPARISON.md。"
-    },
-    {
-      "id": "qec-sivak-seeds",
-      "direction": "qec",
-      "environment": ".deps/zen-ppo",
-      "script": "scripts/sivak_reference_analysis.py",
-      "scope": "从已存计数重算图 5c 码距 13 和 15 的学习速度。固定 16 条训练轨迹，比较原有、新增和合并理想参照，分别估计训练种子与测量的影响。见 SIVAK_SEEDS_COMPARISON.md。"
-    },
-    {
-      "id": "qec-sivak-matched",
-      "direction": "qec",
-      "environment": ".deps/zen-ppo",
-      "script": "scripts/sivak_matched_analysis.py",
-      "scope": "从已存计数重算图 5c 码距 11、13、15 的学习速度与抽样范围。训练、参照补测和物理门分析见 SIVAK_MATCHED_COMPARISON.md。"
-    },
-    {
-      "id": "qec-sivak-endpoints",
-      "direction": "qec",
-      "environment": ".deps/zen-ppo",
-      "script": "scripts/sivak_endpoints_analysis.py",
-      "scope": "复用三距 24 条训练和 96 批补测计数，分别重算更新理想参照、更新差分端点及合并后的学习速度。比较 36 个重叠窗口，见 SIVAK_ENDPOINTS_COMPARISON.md。"
-    },
-    {
-      "id": "qec-sivak-dispersion",
-      "direction": "qec",
-      "environment": ".deps/zen-ppo",
-      "script": "scripts/sivak_dispersion.py",
-      "scope": "用图 5c 三距计数估计共享理想参照和策略测量的影响，比较训练种子之间的差异和改变拟合窗口时的配对差值。见 SIVAK_DISPERSION_COMPARISON.md。"
-    },
-    {
-      "id": "qec-sivak-embedded",
-      "direction": "qec",
-      "environment": ".deps/zen-ppo",
-      "script": "scripts/sivak_embedded_analysis.py",
-      "scope": "把码距 13 嵌入 15，复算图 5c 的整码收敛系数和直接更新条件一致的门、奖励的衰减速度。见 SIVAK_EMBEDDED_COMPARISON.md。"
-    },
-    {
-      "id": "qec-bravyi-haah",
-      "direction": "qec",
-      "environment": ".deps/purification",
-      "script": "scripts/bravyi_haah_compare.py",
-      "scope": "搜索两套协议库的最小成本，逐项比较表 I、图 3 和附录 B 的 49 位码。"
-    },
-    {
-      "id": "qec-dejmps",
-      "direction": "qec",
-      "environment": ".deps/purification",
-      "script": "scripts/dejmps_compare.py",
-      "scope": "从四比特密度矩阵求存留率及保真度，核对图 1、2。"
-    },
-    {
-      "id": "qec-bbpssw",
-      "direction": "qec",
-      "environment": ".deps/purification",
-      "script": "scripts/bbpssw_compare.py",
-      "scope": "逐点核对式 (7)–(10)、图 1 四条曲线及勘误中的旋转。"
-    },
-    {
-      "id": "qec-mek",
-      "direction": "qec",
-      "environment": ".deps/purification",
-      "script": "scripts/mek_compare.py",
-      "scope": "枚举两种电路的错误模式，对照表 I 和图 5–7，再搜索所有不超过五轮的排列。"
-    },
-    {
-      "id": "qec-dejmps-basin",
-      "direction": "qec",
-      "environment": ".deps/purification",
-      "script": "scripts/dejmps_basin.py",
-      "scope": "按第 8 页式 (10) 扫描 Bell 分布，核对首轮四比特门和边界不变性。"
-    },
-    {
-      "id": "control-fujii-middle",
-      "direction": "control",
-      "environment": ".venv-spin",
-      "script": "scripts/fujii_middle_compare.py",
-      "scope": "五自旋模型固定 J/Δ = 1，取 20 个实例平均，对照两张热图的 132 个结点。"
-    },
-    {
-      "id": "control-cirac-loss",
-      "direction": "control",
-      "environment": ".deps/bk98",
-      "script": "scripts/cirac_loss.py",
-      "scope": "用图 2 的脉冲传播单激发振幅，逐点比较图 3 并检查各通道的概率守恒。"
-    },
-    {
-      "id": "control-zhang-teleport",
-      "direction": "control",
-      "environment": ".deps/bk98",
-      "script": "scripts/zhang_teleport.py",
-      "scope": "从光学参数计算单位增益下的方差和保真度，分别比较 Bob 输出与 Victor 探测结果。"
-    },
-    {
-      "id": "control-zhang-curves",
-      "direction": "control",
-      "environment": ".deps/bk98",
-      "script": "scripts/zhang_curves.py",
-      "scope": "对照图 2–5 的压缩量、光学可见度及相位涨落曲线，比较第 IV D 节两种压缩量回推方法。"
-    },
-    {
-      "id": "qec-bdsw-hashing",
-      "direction": "qec",
-      "environment": "../control/.deps/bk98",
-      "script": "scripts/bdsw_hashing.py",
-      "scope": "以 Werner 对为输入，比对直接 hashing、标准递推和保留完整分布的改进递推。"
-    },
-    {
-      "id": "qec-bdsw-five",
-      "direction": "qec",
-      "environment": "../control/.deps/bk98",
-      "script": "scripts/bdsw_five.py",
-      "scope": "逐位比较表 3 和两种二元变换，穷举 1,024 个输入，检查恢复歧义和可逆性。"
-    },
-    {
-      "id": "qec-cat-capacity",
-      "direction": "qec",
-      "environment": "../control/.deps/bk98",
-      "script": "scripts/cat_capacity.py",
-      "scope": "保留内层综合征，计算可达率与零率阈值，核对表 I、注 [36]、图 8 和图 9。"
-    },
-    {
-      "id": "control-takeno-opo",
-      "direction": "control",
-      "environment": ".deps/bk98",
-      "script": "scripts/takeno_opo.py",
-      "scope": "计算两个相位涨落下的光谱，比较图 3、4 的曲线、色带和最优损耗。"
-    },
-    {
-      "id": "control-zhang-pump",
-      "direction": "control",
-      "environment": ".deps/bk98",
-      "script": "scripts/zhang_pump.py",
-      "scope": "用图 7 的损耗估算图 8、10，按式 (4) 对照图 15，并由图 10 和图 18 回推图 19。"
-    },
-    {
-      "id": "qec-cat-search",
-      "direction": "qec",
-      "environment": "../control/.deps/bk98",
-      "script": "scripts/cat_search.py",
-      "scope": "按相同的信道和输入比较短稳定子码的阈值、条件熵和每比特传输率，并从物理错误复算注 [36]。"
-    },
-    {
-      "id": "qec-bdsw-search",
-      "direction": "qec",
-      "environment": "../control/.deps/bk98",
-      "script": "scripts/bdsw_search.py",
-      "scope": "数值最小化四态制备成本，按两种目标搜索五对纠错电路，逐码字、逐错误对核对恢复条件。"
-    },
-    {
-      "id": "control-dense-coding",
-      "direction": "control",
-      "environment": ".deps/bk98",
-      "script": "scripts/dense_coding.py",
-      "scope": "在相同信号路光子预算下优化密集编码和压缩零拍，另算相干态外差、热分布光子计数及两处非零交点。"
-    },
-    {
-      "id": "control-broadband",
-      "direction": "control",
-      "environment": ".deps/bk98",
-      "script": "scripts/broadband.py",
-      "scope": "按独立真空模传播直接传态和纠缠交换噪声，逐频率优化交换增益，对照图 5–7 及峰值和带宽。"
-    },
-    {
-      "id": "control-domains",
-      "direction": "control",
-      "environment": ".deps/bk98",
-      "script": "scripts/domains.py",
-      "scope": "传播放大和损耗噪声，计算相干态传态保真度与位移宇称，分别优化 CHSH 关联量和给定先验下的平均保真度。"
-    },
-    {
-      "id": "control-duan",
-      "direction": "control",
-      "environment": ".deps/bk98",
-      "script": "scripts/duan.py",
-      "scope": "从联合态计算两腔偏振读出，按单腔的等概率路径模型计数，逐次激发制备 Dicke 态和叠加态。"
-    },
-    {
-      "id": "control-neutral-gates",
-      "direction": "control",
-      "environment": ".deps/bk98",
-      "script": "scripts/neutral_gates.py",
-      "scope": "对单光子散射求解腔和原子的振幅方程，逐点比较反射波形、门保真度与静态和时变耦合下的光子损失。"
-    },
-    {
-      "id": "control-w-state-loss",
-      "direction": "control",
-      "environment": ".deps/bk98",
-      "script": "scripts/w_state_loss.py",
-      "scope": "计算四模单激发投影方差，比较完全可分、二分和有损测量边界，另以两组随机态和显式分块态检查适用区间。"
-    },
-    {
-      "id": "control-cpf-gate",
-      "direction": "control",
-      "environment": ".deps/bk98",
-      "script": "scripts/cpf_gate.py",
-      "scope": "核对三次反射的理想相位与原子复位，分别用时域方程、时间分箱和频域传递函数计算一次反射的时延、波包失配与损失。"
-    },
-    {
-      "id": "control-qnd-optics",
-      "direction": "control",
-      "environment": ".deps/bk98",
-      "script": "scripts/qnd_optics.py",
-      "scope": "比较四种方案的功率与最低幅度，对照原图量子噪声谱、两腔失谐和半宽，用上下边带相位还原滤波角。"
-    },
-    {
-      "id": "control-boozer-laser",
-      "direction": "control",
-      "environment": ".deps/bk98",
-      "script": "scripts/boozer_laser.py",
-      "scope": "比较两种腔长的四能级稳态和半经典基线，扫描泵浦失谐，检验真空拉比分裂。"
-    },
-    {
-      "id": "qec-mek-precision",
-      "direction": "qec",
-      "environment": "../control/.deps/bk98",
-      "script": "scripts/mek_precision.py",
-      "scope": "以百位十进制数复算十行，比较 506 种统一舍入规则，并用有理数检验共同初始错误率。"
-    },
-    {
-      "id": "qec-cat-axes",
-      "direction": "qec",
-      "environment": "../control/.deps/bk98",
-      "script": "scripts/cat_axes.py",
-      "scope": "按注 [36] 比较六种统一轴和 20 个逐块等价类，保留全部综合征。"
-    },
-    {
-      "id": "control-cpf-modes",
-      "direction": "control",
-      "environment": ".deps/bk98",
-      "script": "scripts/cpf_modes.py",
-      "scope": "对输出波包的时间模式取偏迹，比较条件存活与逐支归一的图 2b 保真度，并复算图 2c 和平均泄漏。"
-    },
-    {
-      "id": "control-zhang-loss",
-      "direction": "control",
-      "environment": ".deps/bk98",
-      "script": "scripts/zhang_loss.py",
-      "scope": "用图 8 的增益和图 10 的两支谱分别反演损耗，检验共同带宽并前推图 19。"
-    },
-    {
-      "id": "control-qnd-fixed",
-      "direction": "control",
-      "environment": ".deps/bk98",
-      "script": "scripts/qnd_fixed.py",
-      "scope": "比较图 4 的固定角虚线与式 (52)，遍历全部两点组合检验协方差的行列式下限。"
-    },
-    {
-      "id": "control-boozer-scaling",
-      "direction": "control",
-      "environment": ".deps/bk98",
-      "script": "scripts/compare_boozer_scaling.py",
-      "scope": "按腔长缩放耦合与衰减，计算稳态和量子回归谱，对照图 2、4–6、9、11 的 22 个子图。"
-    },
-    {
-      "id": "control-w-loss-bounds",
-      "direction": "control",
-      "environment": ".deps/bk98",
-      "script": "scripts/w_loss_bounds.py",
-      "scope": "针对图 11、12 的 24 组损耗设置，展开完全可分和二分纯态，在 37 个点上逐一比较上界。"
-    },
-    {
-      "id": "qec-dejmps-stopping",
-      "direction": "qec",
-      "environment": "../control/.deps/bk98",
-      "script": "scripts/dejmps_stopping.py",
-      "scope": "按图 2 的十轮留存率求全区间倍率上界，另比较首次达到相同保真度的 1,623 段目标。"
-    },
-    {
-      "id": "qec-bbpssw-grid",
-      "direction": "qec",
-      "environment": "../control/.deps/bk98",
-      "script": "scripts/bbpssw_grid.py",
-      "scope": "从内点横坐标的舍入区间重建采样网格，用 Bell 概率复算四条曲线，在对数坐标裁切。"
-    },
-    {
-      "id": "control-bk-noise",
-      "direction": "control",
-      "environment": ".deps/bk98",
-      "script": "scripts/bk_noise.py",
-      "scope": "用两支保真度分别反演合成噪声，再与图 2b 的 Wigner 函数中心值比较。"
-    },
-    {
-      "id": "control-cirac-inputs",
-      "direction": "control",
-      "environment": ".deps/bk98",
-      "script": "scripts/cirac_inputs.py",
-      "scope": "固定原文演化，从图 3 的 150 个点反推共同输入态的前两阶矩。"
-    },
-    {
-      "id": "control-neutral-modes",
-      "direction": "control",
-      "environment": ".deps/bk98",
-      "script": "scripts/neutral_modes.py",
-      "scope": "对反射波包的时间模式取偏迹，比较条件存活、逐支归一和最佳共同目标波包。"
-    },
-    {
-      "id": "control-duan-paths",
-      "direction": "control",
-      "environment": ".deps/bk98",
-      "script": "scripts/duan_paths.py",
-      "scope": "允许脉冲与偏振概率任意变化，在独立同分布模型中计算总成功率、纠缠率及联合分布误差界。"
-    },
-    {
-      "id": "control-broadband-grid",
-      "direction": "control",
-      "environment": ".deps/bk98",
-      "script": "scripts/broadband_grid.py",
-      "scope": "用原图折线、解析交点和固定步长分别计算 10 项带宽，检验式 (62) 的参数舍入。"
-    },
-    {
-      "id": "qec-bdsw-symplectic",
-      "direction": "qec",
-      "environment": "../control/.deps/bk98",
-      "script": "scripts/bdsw_symplectic.py",
-      "scope": "由表 3 还原仿射映射，穷举 3,840 种坐标置换、100 种单格和 4,950 种双格改动，检查辛条件及全部输入。"
-    },
-    {
-      "id": "control-takeno-frequency",
-      "direction": "control",
-      "environment": ".deps/bk98",
-      "script": "scripts/takeno_frequency.py",
-      "scope": "按图 3 的半线宽反解所有非负频率换算系数，对 588 个顶点的可行区间求交。"
-    },
-    {
-      "id": "control-dense-bounds",
-      "direction": "control",
-      "environment": ".deps/bk98",
-      "script": "scripts/dense_bounds.py",
-      "scope": "以有理区间和有界对数余项判断全部正光子数上的容量排序，核对两处交点的六项印刷数字。"
-    },
-    {
-      "id": "qec-zen-fault-orders",
-      "direction": "qec",
-      "environment": "../control/.deps/bk98",
-      "script": "scripts/zen_fault_orders.py",
-      "scope": "按错误门数分解接受与失败的概率，重算两条电路的 40 个点并对照已归档的精确解。"
-    },
-    {
-      "id": "qec-colmenarez-bridge",
-      "direction": "qec",
-      "environment": "../control/.deps/bk98",
-      "script": "scripts/colmenarez_bridge.py",
-      "scope": "用归档计数比较原电路与额外一次桥接位 X 噪声的电路，逐点反解混合比例。"
-    },
-    {
-      "id": "control-fujii-delay-weight",
-      "direction": "control",
-      "environment": ".deps/bk98",
-      "script": "scripts/fujii_delay.py",
-      "scope": "用 20 个配对实例重算图 5 中栏的 132 项容量，求零延迟项权重与整线、逐点限制的共同区间。"
-    },
-    {
-      "id": "control-birnbaum-ideal",
-      "direction": "control",
-      "environment": ".deps/bk98",
-      "script": "scripts/birnbaum_ideal.py",
-      "scope": "在补充图 1 的 557 个不同失谐上求解双偏振稳态，比较两档截断和全部红线顶点。"
-    },
-    {
-      "id": "qec-yan-si1000",
-      "direction": "qec",
-      "environment": ".venv-tmp",
-      "script": "scripts/yan_si1000.py",
-      "scope": "按表 20 的非均匀噪声倍率模拟两种码距和四档噪声的 MWPM 逻辑错误率。"
-    },
-    {
-      "id": "qec-sivak-pairs",
-      "direction": "qec",
-      "environment": "../control/.deps/bk98",
-      "script": "scripts/sivak_pairs.py",
-      "scope": "从归档中心重拟合式（8）和图 5c，按共享训练编号配对，遍历全部 36 个连续窗口。"
-    },
-    {
-      "id": "qec-lahiri-gross-basis",
-      "direction": "qec",
-      "environment": "../control/.deps/bk98",
-      "script": "scripts/lahiri_gross_basis.py",
-      "scope": "对 gross 码的翻转和逻辑基做二元域运算，比较共同重标和固定读出下的 72 种平移。"
-    },
-    {
-      "id": "rearrangement-atommovr-supply",
-      "direction": "rearrangement",
-      "environment": "../control/.deps/bk98",
-      "script": "scripts/atommovr_supply.py",
-      "scope": "从两物种互斥装载模型计算 17 个充足概率，分解两批数据的 102 个成功率差值。"
-    },
-    {
-      "id": "control-peters-affine",
-      "direction": "control",
-      "environment": ".deps/bk98",
-      "script": "scripts/peters_affine.py",
-      "scope": "按幸存数合并高温冷却轨迹，枚举 3,125 次配对重采样，并逐个去掉训练种子。"
-    },
-    {
-      "id": "imaging-readout-ensemble-edges",
-      "direction": "imaging-readout",
-      "environment": "../control/.deps/bk98",
-      "script": "scripts/ensemble_edges.py",
-      "scope": "用每分量 RMSE 比较网络和贝叶斯热图，传播两幅原图的色阶误差，检查边带和四角的 20 种厚度。"
-    },
-    {
-      "id": "qec-graphqec-band",
-      "direction": "qec",
-      "environment": "../control/.deps/bk98",
-      "script": "scripts/graphqec_band.py",
-      "scope": "用作者电路和 BP+OSD 复算三个低噪声点及表 1，比较两种软件版本和独立种子。"
-    },
-    {
-      "id": "qec-cat-interpolation",
-      "direction": "qec",
-      "environment": "../control/.deps/bk98",
-      "script": "scripts/cat_interpolation.py",
-      "scope": "在论文源图的坐标系中用同一条保形插值规则重画七条曲线，逐点量到曲线的距离。"
-    },
-    {
-      "id": "rearrangement-mmh-lattice",
-      "direction": "rearrangement",
-      "environment": "../control/.deps/bk98",
-      "script": "scripts/mmh_lattice.py",
-      "scope": "在整数晶格上独立搜索 MMH 最短可行瓶颈，计算 60 个归档初态的最少移动步数。"
-    },
-    {
-      "id": "rearrangement-ppm-rectangular",
-      "direction": "rearrangement",
-      "environment": "../control/.deps/bk98",
-      "script": "scripts/ppm_rectangular.py",
-      "scope": "对原有 500 组初态逐批检查无碰撞搬运，另以两个尺寸各 1,000 例对照图 5。"
-    },
-    {
-      "id": "control-ghz-conditional",
-      "direction": "control",
-      "environment": ".deps/bk98",
-      "script": "scripts/ghz_conditional.py",
-      "scope": "以九次条件测量的确定性积分检验固定动作，比较相干、分布和无条件解析解。"
-    },
-    {
-      "id": "control-mot-trajectories",
-      "direction": "control",
-      "environment": ".deps/bk98",
-      "script": "scripts/mot_trajectories.py",
-      "scope": "复算归档的两组 200 条轨迹，按共同种子重采样，比较第 16 步的偏移补偿及转冷设定。"
-    },
-    {
-      "id": "rearrangement-qrm-reachable",
-      "direction": "rearrangement",
-      "environment": "../control/.deps/bk98",
-      "script": "scripts/qrm_reachable.py",
-      "scope": "枚举 4×4 象限的全部初态，比较固定调度、任意允许调度和供给条件。"
-    },
-    {
-      "id": "compilation-adaptive-replay",
-      "direction": "compilation",
-      "environment": "../control/.deps/bk98",
-      "script": "scripts/adaptive_replay.py",
-      "scope": "复算 715 条电路记录的双比特门去除比例，限定用 16 条验证电路选择规则。"
-    },
-    {
-      "id": "qec-cmda-faults",
-      "direction": "qec",
-      "environment": ".venv-tmp",
-      "script": "scripts/cmda_faults.py",
-      "scope": "对全部 24 位检测结果求最大似然解码表，在原有 30 万个窗口上与 MWPM 配对比较。"
-    },
-    {
-      "id": "rearrangement-ppo-exact",
-      "direction": "rearrangement",
-      "environment": "../control/.deps/bk98",
-      "script": "scripts/ppo_exact.py",
-      "scope": "对八个规模求总体可达率和最少移动数的前两阶矩，与 8,000 个原有初态逐例比较。"
-    },
-    {
-      "id": "rearrangement-tetris-fit",
-      "direction": "rearrangement",
-      "environment": "../control/.deps/bk98",
-      "script": "scripts/tetris_fit.py",
-      "scope": "重新拟合 28 个原图均值和归档仿真，用正权最小二乘的必要条件检查虚线。"
-    },
-    {
-      "id": "rearrangement-cnn-label-ties",
-      "direction": "rearrangement",
-      "environment": "../control/.deps/bk98",
-      "script": "scripts/cnn_label_ties.py",
-      "scope": "对三种原尺寸各 20 个初态求整数最优指派，再寻找代价不变而标签与首解差异最大的指派。"
-    },
-    {
-      "id": "imaging-readout-projection-rounding",
-      "direction": "imaging-readout",
-      "environment": "../control/.deps/bk98",
-      "script": "scripts/projection_rounding.py",
-      "scope": "由两次相对误差反推可用缩放去除的平行分量，与原始向量直接点积比较。"
-    },
-    {
-      "id": "control-snap-matched",
-      "direction": "control",
-      "environment": ".deps/bk98",
-      "script": "scripts/snap_matched.py",
-      "scope": "固定 6,368 参数和 1,000 个测试角，重建同宽 MLP 并做 10 轮物理微调。"
-    },
-    {
-      "id": "qec-ed8a-rounds",
-      "direction": "qec",
-      "environment": ".venv-tmp",
-      "script": "scripts/ed8a_rounds.py",
-      "scope": "固定 20 个电路，把同一组检测事件交给分解和未分解两种匹配图。"
-    },
-    {
-      "id": "compilation-rlions-gaps",
-      "direction": "compilation",
-      "environment": "../control/.deps/bk98",
-      "script": "scripts/rlions_gaps.py",
-      "scope": "对照作者归档的六行五列，按每档 5,000 次还原四类差距的次数。"
-    },
-    {
-      "id": "rearrangement-hologram-phase",
-      "direction": "rearrangement",
-      "environment": "../control/.deps/bk98",
-      "script": "scripts/hologram_phase.py",
-      "scope": "用同一批 26 个留出样本比较相位型 CNN、未投影预测和裁剪教师。"
-    },
-    {
-      "id": "qec-colmenarez-plus",
-      "direction": "qec",
-      "environment": "../control/.deps/bk98",
-      "script": "scripts/colmenarez_plus.py",
-      "scope": "用作者 450 条逻辑加态电路仿真，逐一对照论文四个面板的编码方案。"
-    },
-    {
-      "id": "qec-bdsw-formation",
-      "direction": "qec",
-      "environment": "../control/.deps/bk98",
-      "script": "scripts/bdsw_formation.py",
-      "scope": "以解析下界、独立等权构造和原有 16 个解核对单副本生成纠缠。"
-    },
-    {
-      "id": "qec-dejmps-boundary",
-      "direction": "qec",
-      "environment": "../control/.deps/bk98",
-      "script": "scripts/dejmps_boundary.py",
-      "scope": "按式（10）迭代 117 个 Bell 分布，同时保留到分界面的距离。"
-    },
-    {
-      "id": "imaging-readout-fisher-curves",
-      "direction": "imaging-readout",
-      "environment": "../control/.deps/bk98",
-      "script": "scripts/fisher_curves.py",
-      "scope": "用公开相机配置下的本地方差重算 240 个剂量的分类阈值及条件误报、漏报率。"
-    },
-    {
-      "id": "rearrangement-atommovr-time",
-      "direction": "rearrangement",
-      "environment": "../control/.deps/bk98",
-      "script": "scripts/atommovr_time.py",
-      "scope": "按作者成功试次的平均耗时，比较两种方法随装载率改变的快慢次序。"
-    },
-    {
-      "id": "control-qnd-minimax",
-      "direction": "control",
-      "environment": ".deps/bk98",
-      "script": "scripts/qnd_minimax.py",
-      "scope": "允许任意固定物理协方差，求 101 个原图读数上最大相对偏差的最小值。"
-    },
-    {
-      "id": "control-robust-response",
-      "direction": "control",
-      "environment": ".deps/bk98",
-      "script": "scripts/robust_response.py",
-      "scope": "按训练损失从九次搜索中选三种复合脉冲，与本地神经脉冲一起对照正式版图 16 上半图。"
-    },
-    {
-      "id": "qec-mek-envelope",
-      "direction": "qec",
-      "environment": "../control/.deps/bk98",
-      "script": "scripts/mek_envelope.py",
-      "scope": "在图 6 的 83 个不同输入下，比较原图 11 个方案和放开先后顺序后的最低成本。"
-    },
-    {
-      "id": "control-birnbaum-wings",
-      "direction": "control",
-      "environment": ".deps/bk98",
-      "script": "scripts/birnbaum_wings.py",
-      "scope": "在原有双偏振稳态谱上检验独立泊松背景能否同时解释透射和零延迟关联。"
-    },
-    {
-      "id": "control-zhang-continuous",
-      "direction": "control",
-      "environment": ".deps/bk98",
-      "script": "scripts/zhang_continuous.py",
-      "scope": "给六个功率点各自留出原图半线宽，检验连续的共同转换系数和带宽参数。"
-    },
-    {
-      "id": "rearrangement-tetris-supply",
-      "direction": "rearrangement",
-      "environment": "../control/.deps/bk98",
-      "script": "scripts/tetris_supply.py",
-      "scope": "用二项分布和对数域卷积，复算 28 个规模在搬运前原子不足的概率。"
-    },
-    {
-      "id": "control-ghz-open-loop",
-      "direction": "control",
-      "environment": ".deps/bk98",
-      "script": "scripts/ghz_open_loop.py",
-      "scope": "六组预定局域控制均传播十步密度矩阵，求非选择性测量下的保真度上界。"
-    },
-    {
-      "id": "rearrangement-qrm-parallel",
-      "direction": "rearrangement",
-      "environment": "../control/.deps/bk98",
-      "script": "scripts/qrm_parallel.py",
-      "scope": "穷举 4×4 象限全部 65,536 个初态，比较四轮固定扫描和按初态选取的最短并行调度。"
-    },
-    {
-      "id": "rearrangement-ppo-astar",
-      "direction": "rearrangement",
-      "environment": "../control/.deps/bk98",
-      "script": "scripts/ppo_astar.py",
-      "scope": "在八个规模各搜索 1,000 个独立初态，按相邻移动次数对照表 3。"
-    },
-    {
-      "id": "control-cpf-joint",
-      "direction": "control",
-      "environment": ".deps/bk98",
-      "script": "scripts/cpf_joint.py",
-      "scope": "同时检验波形保真度、自发损耗和正文泄漏率，覆盖同一频域模型的全部正衰减率。"
-    },
-    {
-      "id": "control-neutral-phases",
-      "direction": "control",
-      "environment": ".deps/bk98",
-      "script": "scripts/neutral_phases.py",
-      "scope": "保持同一次抽样中两到五个原子的相位关系，比较等权均值、单次抽样与共同加权。"
-    },
-    {
-      "id": "qec-cat-strokes",
-      "direction": "qec",
-      "environment": "../control/.deps/bk98",
-      "script": "scripts/cat_strokes.py",
-      "scope": "按原公式生成整数锚点，比较七条曲线的低码率首段和其余部分。"
-    },
-    {
-      "id": "qec-bbpssw-segments",
-      "direction": "qec",
-      "environment": "../control/.deps/bk98",
-      "script": "scripts/bbpssw_segments.py",
-      "scope": "分别求零产率阈值和图框下界，核对四条曲线所有顶点与相邻顶点中点。"
-    },
-    {
-      "id": "rearrangement-mmh-cost",
-      "direction": "rearrangement",
-      "environment": "../control/.deps/bk98",
-      "script": "scripts/mmh_cost.py",
-      "scope": "固定每例最优瓶颈，用稀疏增广路求最小平方距离和，逐一核对整数对偶解。"
-    },
-    {
-      "id": "rearrangement-fast-loading",
-      "direction": "rearrangement",
-      "environment": "../control/.deps/bk98",
-      "script": "scripts/fast_loading.py",
-      "scope": "独立装载下，反解 1024 例供给充足的概率，按供给条件计算搬运距离下界。"
-    },
-    {
-      "id": "qec-mek-continuum",
-      "direction": "qec",
-      "environment": "../control/.deps/bk98",
-      "script": "scripts/mek_continuum.py",
-      "scope": "从 83 个归档坐标间的连续输入中，逐段检验原图 11 种方案之外是否存在更省的顺序。"
-    },
-    {
-      "id": "control-robust-ramsey",
-      "direction": "control",
-      "environment": ".deps/bk98",
-      "script": "scripts/robust_ramsey.py",
-      "scope": "在 1,201 个失谐频点重算双脉冲转移概率，与原图下半部分标出的 0.995 频带比较。"
-    },
-    {
-      "id": "qec-dejmps-convergence",
-      "direction": "qec",
-      "environment": "../control/.deps/bk98",
-      "script": "scripts/dejmps_convergence.py",
-      "scope": "核对 Bell 分布在 A>1/2 时的收敛性，按首次达到误差 10⁻¹² 的轮数记录全部 442 个初态。"
-    },
-    {
-      "id": "control-w-output",
-      "direction": "control",
-      "environment": ".deps/bk98",
-      "script": "scripts/w_output.py",
-      "scope": "对逐投影归一的四种输出端损耗位置求混合态下界，用显式乘积态检验 2+2 分割的可达性。"
-    },
-    {
-      "id": "rearrangement-ppm-square",
-      "direction": "rearrangement",
-      "environment": "../control/.deps/bk98",
-      "script": "scripts/ppm_square.py",
-      "scope": "在 500 个方形初态上独立回放保序调度，按规模与图 5 的步数、总位移拟合比较。"
-    },
-    {
-      "id": "imaging-readout-fisher-joint",
-      "direction": "imaging-readout",
-      "environment": "../control/.deps/bk98",
-      "script": "scripts/fisher_joint.py",
-      "scope": "对照图 5 全部 47 个可见标记，另按等先验高斯模型反求空位方差。"
-    },
-    {
-      "id": "control-birnbaum-zz",
-      "direction": "control",
-      "environment": ".deps/bk98",
-      "script": "scripts/birnbaum_zz.py",
-      "scope": "沿用双偏振腔的稳态模型，改用 z 驱动，按半线宽对照黑色虚线的零延迟关联和透射。"
-    },
-    {
-      "id": "control-fujii-narma",
-      "direction": "control",
-      "environment": ".deps/bk98",
-      "script": "scripts/fujii_narma.py",
-      "scope": "沿用图 5 的模型约定，按附录 A2 的叠加正弦信号比较五个 NARMA 任务、线性回归和四种虚拟节点数。"
-    },
-    {
-      "id": "qec-graphqec-neighbor",
-      "direction": "qec",
-      "environment": "../control/.deps/bk98",
-      "script": "scripts/graphqec_neighbor.py",
-      "scope": "按作者锁定版本在 p=0.0055 增加 8 万次 BP+OSD 采样，并与 p=0.005 比较逐点偏差和斜率。"
-    },
-    {
-      "id": "control-fujii-timer",
-      "direction": "control",
-      "environment": ".deps/bk98",
-      "script": "scripts/fujii_timer.py",
-      "scope": "对照六比特储备池的四条计时曲线及四个总容量。"
-    },
-    {
-      "id": "qec-graphqec-tail",
-      "direction": "qec",
-      "environment": "../control/.deps/bk98",
-      "script": "scripts/graphqec_tail.py",
-      "scope": "在作者配置内补齐三个单批噪声点，按逐次错误位数估计不确定性。"
-    },
-    {
-      "id": "control-w-separable",
-      "direction": "control",
-      "environment": ".deps/bk98",
-      "script": "scripts/w_separable.py",
-      "scope": "在输出端单路损耗的假设下，分别计算完全可分及 1+3 分割的纯态与混态下界。"
-    },
-    {
-      "id": "control-boozer-recycling",
-      "direction": "control",
-      "environment": ".deps/bk98",
-      "script": "scripts/boozer_recycling.py",
-      "scope": "按正文与图注分别改变衰减通道，对照图 12a、12b 的腔内平均光子数。"
-    },
-    {
-      "id": "compilation-rlions-short",
-      "direction": "compilation",
-      "environment": "../control/.deps/bk98",
-      "script": "scripts/rlions_short.py",
-      "scope": "用公开的 QV6 编译日志与 SAT 步数计算表 II 最短预算的重排分布。"
-    },
-    {
-      "id": "rearrangement-ppm-budget",
-      "direction": "rearrangement",
-      "environment": "../control/.deps/bk98",
-      "script": "scripts/ppm_budget.py",
-      "scope": "按图 5 的试次数比较本地两种确定性调度与论文拟合值。"
-    },
-    {
-      "id": "control-moon-random",
-      "direction": "control",
-      "environment": ".deps/bk98",
-      "script": "scripts/moon_random.py",
-      "scope": "在同一套 AutoDot 三维演示配置下比较随机搜索与完整策略。"
-    },
-    {
-      "id": "imaging-readout-detection-fig11",
-      "direction": "imaging-readout",
-      "environment": "../control/.deps/bk98",
-      "script": "scripts/detection_fig11.py",
-      "scope": "用两份全规模归档对照五种算法的 80 个原图折点。"
-    },
-    {
-      "id": "control-rydberg-cutoff",
-      "direction": "control",
-      "environment": ".venv",
-      "script": "scripts/rydberg_cutoff.py",
-      "scope": "从八条保存的脉冲重算完整 Lindblad 轨迹，对照原文四基态平均保真度与截断时刻。"
-    },
-    {
-      "id": "control-fujii-chain",
-      "direction": "control",
-      "environment": ".deps/bk98",
-      "script": "scripts/fujii_chain.py",
-      "scope": "以 20 个随机系统比较五自旋开链上两项容量随虚节点数的变化。"
-    },
-    {
-      "id": "qec-cmda-drift",
-      "direction": "qec",
-      "environment": ".venv",
-      "script": "scripts/cmda_drift.py",
-      "scope": "在固定的三轮量子纠错电路上，配对比较名义权重和已知每块真实噪声的 MWPM。"
-    },
-    {
-      "id": "control-w-mixture",
-      "direction": "control",
-      "environment": ".deps/bk98",
-      "script": "scripts/w_mixture.py",
-      "scope": "在输出端损耗和逐投影归一条件下，推导完全可分混态的方差下界并在原图横坐标上仿真。"
-    },
-    {
-      "id": "control-snap-table",
-      "direction": "control",
-      "environment": "../compilation/.venv",
-      "script": "scripts/snap_table.py",
-      "scope": "固定两层隐藏层，穷举与表 1 参数量相同的层宽，训练 50 轮并做 10 轮物理微调。"
-    },
-    {
-      "id": "control-birnbaum-fort",
-      "direction": "control",
-      "environment": ".deps/bk98",
-      "script": "scripts/birnbaum_fort.py",
-      "scope": "同时计入双折射和光阱位移，按原图黑虚线顶点核对关联与透射。"
-    },
-    {
-      "id": "qec-yan-bp",
-      "direction": "qec",
-      "environment": ".venv",
-      "script": "scripts/yan_bp.py",
-      "scope": "用固定版本的作者电路对同一批综合征进行 BP 与 BP+OSD 解码。"
-    },
-    {
-      "id": "qec-colmenarez-slice",
-      "direction": "qec",
-      "environment": ".venv",
-      "script": "scripts/colmenarez_slice.py",
-      "scope": "在作者的 450 组逻辑加态电路上独立重采样，比较两组种子及合并计数。"
-    },
-    {
-      "id": "control-robust-lower",
-      "direction": "control",
-      "environment": ".deps/bk98",
-      "script": "scripts/robust_lower.py",
-      "scope": "从正式版图 16 下图单独读三条矩形复合脉冲曲线，以复矩阵传播计算双脉冲最大转移概率。"
-    },
-    {
-      "id": "qec-graphqec-locked",
-      "direction": "qec",
-      "environment": ".venv",
-      "script": "scripts/graphqec_locked.py",
-      "scope": "在作者指定的 Stim 和 ldpc 版本下补算四个噪声点，合成九点对照，另重建五个噪声点的跨版本输入。"
-    },
-    {
-      "id": "imaging-readout-detection-variance",
-      "direction": "imaging-readout",
-      "environment": "../control/.deps/bk98",
-      "script": "scripts/detection_variance.py",
-      "scope": "用两份全规模成像仿真档案对照不同曝光下的空位与占据方差，并检查固定增益能否解释差距。"
-    },
-    {
-      "id": "control-fujii-size",
-      "direction": "control",
-      "environment": ".deps/bk98",
-      "script": "scripts/fujii_size.py",
-      "scope": "在全连接模型上比较 2 至 7 个自旋的短时记忆与奇偶校验容量。五自旋复用图 5 的同条件样本。"
-    },
-    {
-      "id": "qec-graphqec-multichunk",
-      "direction": "qec",
-      "environment": "../control/.deps/bk98",
-      "script": "scripts/graphqec_multichunk.py",
-      "scope": "用作者版本和公布的总样本数补齐五个低噪声点，穷举每点的均衡分配。"
-    },
-    {
-      "id": "control-fujii-noise",
-      "direction": "control",
-      "environment": ".deps/bk98",
-      "script": "scripts/fujii_noise.py",
-      "scope": "在 20 个五自旋系统中比较观测噪声下短时记忆和奇偶校验的容量分布。"
-    },
-    {
-      "id": "control-w-singleton",
-      "direction": "control",
-      "environment": ".deps/bk98",
-      "script": "scripts/w_singleton.py",
-      "scope": "在等幅网络、输出端单臂衰减和逐行归一的条件下，对混态下界构造可达态。"
-    },
-    {
-      "id": "qec-sivak-allocation",
-      "direction": "qec",
-      "environment": "../control/.deps/bk98",
-      "script": "scripts/sivak_allocation.py",
-      "scope": "固定嵌入实验的十二个中心，量化共享参照和各时刻计数如何影响跨码距速度变化。"
-    },
-    {
-      "id": "control-birnbaum-signs",
-      "direction": "control",
-      "environment": ".deps/bk98",
-      "script": "scripts/birnbaum_signs.py",
-      "scope": "按式（3）比较四条原图曲线，检验双折射和光阱频移的符号能否同时解释两种偏振。"
-    },
-    {
-      "id": "rearrangement-fast-imports",
-      "direction": "rearrangement",
-      "environment": "../control/.deps/bk98",
-      "script": "scripts/fast_imports.py",
-      "scope": "在同心同格距的条件下，计算一一分配的平均与最大距离下界以及 1024 例的下尾界。"
-    },
-    {
-      "id": "control-peters-update",
-      "direction": "control",
-      "environment": ".deps/bk98",
-      "script": "scripts/peters_update.py",
-      "scope": "复跑散粒噪声、四倍更新预算和图 4c 的冻结控制器，逐回合核对存活率、能量与穿越数据。"
-    },
-    {
-      "id": "rearrangement-lin-complex",
-      "direction": "rearrangement",
-      "environment": "../control/.deps/bk98",
-      "script": "scripts/lin_complex.py",
-      "scope": "用第三方复振幅损失和本地 L1、L2 实现做五组配对训练，比较相位、振幅和强度。"
-    },
-    {
-      "id": "qec-dejmps-netqasm",
-      "direction": "qec",
-      "environment": "../control/.deps/bk98",
-      "script": "scripts/dejmps_netqasm.py",
-      "scope": "用第三方 NetQASM 六档逐次数据核对单轮成功率和条件保真度。"
-    },
-    {
-      "id": "qec-alpha-trajectory",
-      "direction": "qec",
-      "environment": "../control/.deps/bk98",
-      "script": "scripts/alpha_trajectory.py",
-      "scope": "对照简化电路同种子和异种子采样，核对终轮逻辑标签及探测事件。"
-    },
-    {
-      "id": "control-w-asymmetric",
-      "direction": "control",
-      "environment": ".deps/bk98",
-      "script": "scripts/w_asymmetric.py",
-      "scope": "按实际分束器矩阵构造 1+3 乘积态，用混态下界和显式可达上界夹住图 12 最小方差。"
-    },
-    {
-      "id": "rearrangement-mmh-ties",
-      "direction": "rearrangement",
-      "environment": ".venv-rl",
-      "script": "scripts/mmh_ties.py",
-      "scope": "在 60 个本地初态保持最小平方距离和，计算最长边最小值及对应帧数。"
-    },
-    {
-      "id": "qec-bbpssw-netqasm",
-      "direction": "qec",
-      "environment": ".venv",
-      "script": "scripts/bbpssw_netqasm.py",
-      "scope": "用第三方 NetQASM 六档记录对照单轮成功率、条件保真度及轮次。"
-    },
-    {
-      "id": "qec-yan-resources",
-      "direction": "qec",
-      "environment": ".venv",
-      "script": "scripts/yan_resources.py",
-      "scope": "读取作者实现的层形状，按全局剪枝掩码核算 TCN 乘加数与时钟周期范围。"
-    },
-    {
-      "id": "rearrangement-atomflow-timeline",
-      "direction": "rearrangement",
-      "environment": ".venv-rl",
-      "script": "scripts/atomflow_timeline.py",
-      "scope": "从作者保存的 22 次搬运输入，按式 (1)–(3) 仿真快慢执行时刻。"
-    },
-    {
-      "id": "rearrangement-qrm-pipeline",
-      "direction": "rearrangement",
-      "environment": ".venv-rl",
-      "script": "scripts/qrm_pipeline.py",
-      "scope": "区分物理移位和读取槽位，用图 6a 推算图 6b。"
-    },
-    {
-      "id": "qec-bbpssw-adaptive",
-      "direction": "qec",
-      "environment": ".venv",
-      "script": "scripts/bbpssw_adaptive.py",
-      "scope": "四条曲线用相同的弦误差规则，分别比较半线宽和印刷舍入。"
-    },
-    {
-      "id": "qec-cat-bezier",
-      "direction": "qec",
-      "environment": ".venv",
-      "script": "scripts/cat_bezier.py",
-      "scope": "固定相邻弦长限制，用三次 Bézier 曲线比较实线与虚线。"
-    },
-    {
-      "id": "control-w-orthogonal",
-      "direction": "control",
-      "environment": ".deps/bk98",
-      "script": "scripts/w_orthogonal.py",
-      "scope": "用分束器正交关系约束完全可分混态，逐点比较最小方差下界。"
-    },
-    {
-      "id": "qec-mek-leading",
-      "direction": "qec",
-      "environment": ".venv",
-      "script": "scripts/mek_leading.py",
-      "scope": "用同一组首项近似检验表 I 全部十行，再与图 5、6 交叉比较。"
-    },
-    {
-      "id": "control-takeno-squares",
-      "direction": "control",
-      "environment": ".deps/bk98",
-      "script": "scripts/takeno_squares.py",
-      "scope": "在图注泵浦下求压缩和反压缩同时允许的损耗区间。"
-    },
-    {
-      "id": "rearrangement-tetris-paired",
-      "direction": "rearrangement",
-      "environment": ".venv-rl",
-      "script": "scripts/tetris_paired.py",
-      "scope": "按生成种子检查 28 点的初态复用，修正不足率尾概率。"
-    },
-    {
-      "id": "control-boozer-branching",
-      "direction": "control",
-      "environment": ".deps/bk98",
-      "script": "scripts/boozer_branching.py",
-      "scope": "对四能级理论曲线检验总线宽守恒与共同强度标定。"
-    },
-    {
-      "id": "control-cpf-inputs",
-      "direction": "control",
-      "environment": ".deps/bk98",
-      "script": "scripts/cpf_inputs.py",
-      "scope": "保持光子等权，检验图 2b 五点是否允许同一原子输入权重。"
-    },
-    {
-      "id": "rearrangement-ppo-sampling",
-      "direction": "rearrangement",
-      "environment": ".venv-rl",
-      "script": "scripts/ppo_sampling.py",
-      "scope": "对 1,000 回合最短路均值求单侧概率上界，分开失败记零和仅可达两种统计。"
-    },
-    {
-      "id": "qec-bbpssw-domain",
-      "direction": "qec",
-      "environment": ".venv",
-      "script": "scripts/bbpssw_domain.py",
-      "scope": "按原半线宽与公式容差，独立用四比特密度矩阵重算图 1 和式 (7)–(10)。"
-    },
-    {
-      "id": "qec-dejmps-breeding",
-      "direction": "qec",
-      "environment": ".venv",
-      "script": "scripts/dejmps_breeding.py",
-      "scope": "区分图 2 十轮存留与另接渐近 breeding 的净产率。"
-    },
-    {
-      "id": "qec-mek-switches",
-      "direction": "qec",
-      "environment": ".venv",
-      "script": "scripts/mek_switches.py",
-      "scope": "从图 7 的原始坐标反演成本和切换点，与表 I 的舍入区间逐项比较。"
-    },
-    {
-      "id": "rearrangement-ppm-columns",
-      "direction": "rearrangement",
-      "environment": ".venv-rl",
-      "script": "scripts/ppm_columns.py",
-      "scope": "在已有 5,000 个相同输入上比较走廊调度和同列并行补足。"
-    },
-    {
-      "id": "control-qnd-phase",
-      "direction": "control",
-      "environment": ".deps/bk98",
-      "script": "scripts/qnd_phase.py",
-      "scope": "仿真式 (52) 的三种等价写法，逐点区分输入角、读出角和臂腔相位。"
-    },
-    {
-      "id": "imaging-readout-detection-threshold",
-      "direction": "imaging-readout",
-      "environment": ".venv",
-      "script": "scripts/detection_threshold.py",
-      "scope": "在同一批模拟图上测量阈值和点扩散函数窗口的影响。"
-    },
-    {
-      "id": "control-takeno-gain",
-      "direction": "control",
-      "environment": ".deps/bk98",
-      "script": "scripts/takeno_gain.py",
-      "scope": "用两支光谱共同约束泵浦比和损耗。"
-    },
-    {
-      "id": "qec-cat-flatten",
-      "direction": "qec",
-      "environment": ".venv",
-      "script": "scripts/cat_flatten.py",
-      "scope": "用实线确定统一细分方式，按短划几何重新比较虚线端点。"
-    },
-    {
-      "id": "control-w-direction",
-      "direction": "control",
-      "environment": ".deps/bk98",
-      "script": "scripts/w_direction.py",
-      "scope": "按方向合并两种完全可分混态约束，独立构造可行态。"
-    },
-    {
-      "id": "control-cirac-channel",
-      "direction": "control",
-      "environment": ".deps/bk98",
-      "script": "scripts/cirac_channel.py",
-      "scope": "对接收端振幅阻尼通道做 Kraus 演化，求共同输入分布的误差下界。"
-    },
-    {
-      "id": "imaging-readout-detection-replay",
-      "direction": "imaging-readout",
-      "environment": ".venv",
-      "script": "scripts/detection_replay.py",
-      "scope": "按每档 100 张测试图，比较图 6、7、10、11 与表 I 的六档 Wiener 参数。"
-    },
-    {
-      "id": "control-peters-kernels",
-      "direction": "control",
-      "environment": ".venv-peters",
-      "script": "scripts/peters_kernels.py",
-      "scope": "对 64×64 策略的第二层按 16 行分块，重跑 16,000 回合，合并另五类控制器的 80,000 回合。"
-    },
-    {
-      "id": "qec-bdsw-random",
-      "direction": "qec",
-      "environment": "../control/.deps/bk98",
-      "script": "scripts/bdsw_random.py",
-      "scope": "固定 6 个 BXOR，从随机拓扑搜索读出门，逐一恢复 16 个输入。"
-    },
-    {
-      "id": "rearrangement-fast-spacing",
-      "direction": "rearrangement",
-      "environment": "../control/.deps/bk98",
-      "script": "scripts/fast_spacing.py",
-      "scope": "按 80% 独立装载计算 261 种同心目标间距的平均距离下界。"
-    },
-    {
-      "id": "rearrangement-fast-matching",
-      "direction": "rearrangement",
-      "environment": "../control/.deps/bk98",
-      "script": "scripts/fast_matching.py",
-      "scope": "用整数匈牙利算法，对 127² 到 101² 的全宽阵列在三个装载率下各求解 1,024 例。"
-    },
-    {
-      "id": "control-zhang-joint",
-      "direction": "control",
-      "environment": ".deps/bk98",
-      "script": "scripts/zhang_joint.py",
-      "scope": "将图 10 的压缩和反压缩两支传播至图 19，核对共同可见度或效率。"
-    },
-    {
-      "id": "qec-zen-channels",
-      "direction": "qec",
-      "environment": "../control/.deps/bk98",
-      "script": "scripts/zen_channels.py",
-      "scope": "保持原电路和解码表，按 32 种噪声位置与通道约定逐项传播。"
-    },
-    {
-      "id": "control-w-dual",
-      "direction": "control",
-      "environment": ".deps/bk98",
-      "script": "scripts/w_dual.py",
-      "scope": "对两个非真空乘积态解混合权重，另在固定概率的纯态上搜索。"
-    },
-    {
-      "id": "qec-mek-truncation",
-      "direction": "qec",
-      "environment": "../control/.deps/bk98",
-      "script": "scripts/mek_truncation.py",
-      "scope": "按统一阶数比较逐轮递推与整条协议的泰勒截断。"
-    },
-    {
-      "id": "rearrangement-atommovr-pairs",
-      "direction": "rearrangement",
-      "environment": "../control/.deps/bk98",
-      "script": "scripts/atommovr_pairs.py",
-      "scope": "用原初态回放 6,000 次基线，核对 240 批的列顺序，分开统计空位与物种错放。"
-    },
-    {
-      "id": "control-fujii-esn",
-      "direction": "control",
-      "environment": ".deps/bk98",
-      "script": "scripts/fujii_esn.py",
-      "scope": "按两种输入和 8 种网络规模比较 640 对容量均值与标准差，每点 100 份网络。"
-    },
-    {
-      "id": "control-cpf-survival",
-      "direction": "control",
-      "environment": ".deps/bk98",
-      "script": "scripts/cpf_survival.py",
-      "scope": "对存活部分共同归一，求投影和时间偏迹两种定义下原子输入权重的允许范围。"
-    },
-    {
-      "id": "control-bk-projection",
-      "direction": "control",
-      "environment": ".deps/bk98",
-      "script": "scripts/bk_projection.py",
-      "scope": "用解析 Wigner 函数求连续包络，将投影列间距加密到 1/32 像素。"
-    },
-    {
-      "id": "qec-colmenarez-counts",
-      "direction": "qec",
-      "environment": "../control/.deps/bk98",
-      "script": "scripts/colmenarez_counts.py",
-      "scope": "逐点联合检验整数错误数和误差棒宽度，保留原仿真判定。"
-    },
-    {
-      "id": "qec-lahiri-automorphisms",
-      "direction": "qec",
-      "environment": "../control/.deps/bk98",
-      "script": "scripts/lahiri_automorphisms.py",
-      "scope": "固定逻辑基，枚举两块共用线性变换的环面仿射置换，分别用商空间和物理支撑检查。"
-    },
-    {
-      "id": "qec-cmda-online",
-      "direction": "qec",
-      "environment": "../control/.deps/bk98",
-      "script": "scripts/cmda_online.py",
-      "scope": "六种条件共用 180 万个评分窗口，因果估计边概率后按块更新匹配图。"
-    },
-    {
-      "id": "control-mot-response",
-      "direction": "control",
-      "environment": ".deps/bk98",
-      "script": "scripts/mot_response.py",
-      "scope": "对比同种子轨迹和论文两条曲线受 5 MHz 扰动后的响应。"
-    },
-    {
-      "id": "imaging-readout-detection-joint",
-      "direction": "imaging-readout",
-      "environment": "../control/.deps/bk98",
-      "script": "scripts/detection_joint.py",
-      "scope": "在相同阈值下联立误报、漏报和两类方差，并与仿真计数比较。"
-    },
-    {
-      "id": "control-robust-joint",
-      "direction": "control",
-      "environment": ".deps/bk98",
-      "script": "scripts/robust_joint.py",
-      "scope": "重算九组矩形脉冲参数，按同一频率核对两个演化系数和最大转移概率。"
-    },
-    {
-      "id": "qec-cmda-peeling",
-      "direction": "qec",
-      "environment": ".deps/cmda",
-      "script": "scripts/cmda_peeling.py",
-      "scope": "180 万个同窗样本比较剥离与矩阵求解，另用 150 万个窗口检验漂移输入。"
-    },
-    {
-      "id": "control-ghz-feedback",
-      "direction": "control",
-      "environment": ".deps/bk98",
-      "script": "scripts/ghz_feedback.py",
-      "scope": "按八次历史读数选择恢复动作，和独立轨迹回放相同动作进行比较。"
-    },
-    {
-      "id": "qec-mek-rounds",
-      "direction": "qec",
-      "environment": "../control/.deps/bk98",
-      "script": "scripts/mek_rounds.py",
-      "scope": "逐项检查十行的成本、条件错误率、改善倍数和八条相邻递推。"
-    },
-    {
-      "id": "control-qnd-spectrum",
-      "direction": "control",
-      "environment": ".deps/bk98",
-      "script": "scripts/qnd_spectrum.py",
-      "scope": "核对 101 个原图顶点、纵轴归一化和整个跟踪比例区间。"
-    },
-    {
-      "id": "qec-colmenarez-basis",
-      "direction": "qec",
-      "environment": "../control/.deps/bk98",
-      "script": "scripts/colmenarez_basis.py",
-      "scope": "将两个逻辑基的 450 组既有仿真按相同布局、码距、方案和物理错误率配对。"
-    },
-    {
-      "id": "control-w-envelope",
-      "direction": "control",
-      "environment": ".deps/bk98",
-      "script": "scripts/w_envelope.py",
-      "scope": "在可分混态的优化约束中保留三激发概率，复用已有可行上界。"
-    },
-    {
-      "id": "qec-dejmps-units",
-      "direction": "qec",
-      "environment": "../control/.deps/bk98",
-      "script": "scripts/dejmps_units.py",
-      "scope": "统一两种协议每个输入对的留存单位，检查整个初始保真度区间。"
-    },
-    {
-      "id": "qec-zen-grid",
-      "direction": "qec",
-      "environment": ".deps/loss-env",
-      "script": "scripts/zen_grid.py",
-      "scope": "按门后噪声精确传播作者的七条二维网格电路，另做 14 亿次独立抽样。"
-    },
-    {
-      "id": "qec-cat-caps",
-      "direction": "qec",
-      "environment": "../control/.deps/bk98",
-      "script": "scripts/cat_caps.py",
-      "scope": "逐条检查相邻短划的重叠及端点投影，保留全部 1,259 个点。"
-    },
-    {
-      "id": "control-neutral-motion-grid",
-      "direction": "control",
-      "environment": ".deps/bk98",
-      "script": "scripts/neutral_motion_grid.py",
-      "scope": "同相时按活跃原子数合并分支，等间隔相位时求解所有分支，对全部网格减半步长复算。"
-    },
-    {
-      "id": "control-w-tangent",
-      "direction": "control",
-      "environment": ".deps/bk98",
-      "script": "scripts/w_tangent.py",
-      "scope": "对所有复振幅混合态建立上界，再用 19 条支撑线约束图 12 的九个最小值。"
-    },
-    {
-      "id": "qec-zen-shor",
-      "direction": "qec",
-      "environment": ".deps/loss-env",
-      "script": "scripts/zen_shor.py",
-      "scope": "按两套逻辑轴对照作者公开的 18 份全连接及分步 Shor 电路。"
-    },
-    {
-      "id": "qec-colmenarez-mirror",
-      "direction": "qec",
-      "environment": ".deps/loss-env",
-      "script": "scripts/colmenarez_mirror.py",
-      "scope": "对照期刊补图的 487 个标记，按原单批预算对 75 组逻辑加态电路追加桥接翻转。"
-    },
-    {
-      "id": "rearrangement-atommovr-regions",
-      "direction": "rearrangement",
-      "environment": "../control/.deps/bk98",
-      "script": "scripts/atommovr_regions.py",
-      "scope": "用作者的目标排列核对 6,000 组初态，比较同一初态在不同规模下的重排结果。"
-    },
-    {
-      "id": "control-zhang-coupled",
-      "direction": "control",
-      "environment": ".deps/bk98",
-      "script": "scripts/zhang_coupled.py",
-      "scope": "联立可见度与探测效率，对照方块、三角和原有四种传播条件。"
-    },
-    {
-      "id": "qec-lahiri-incidence",
-      "direction": "qec",
-      "environment": ".deps/loss-env",
-      "script": "scripts/lahiri_incidence.py",
-      "scope": "穷尽分别保持 X、Z 校验行集合的物理位排列，核对固定逻辑基下的目标串。"
-    },
-    {
-      "id": "rearrangement-mmh-center",
-      "direction": "rearrangement",
-      "environment": "../control/.deps/bk98",
-      "script": "scripts/mmh_center.py",
-      "scope": "在 60 个已有初态上比较三种布局的 MMH 最长距离与步数。"
-    },
-    {
-      "id": "qec-zen-layouts",
-      "direction": "qec",
-      "environment": ".deps/loss-env",
-      "script": "scripts/zen_layouts.py",
-      "scope": "按作者电路和附录逐门模拟 Steane 逻辑零态，核对布局、门数和单故障。"
-    },
-    {
-      "id": "control-peters-training",
-      "direction": "control",
-      "environment": ".deps/bk98",
-      "script": "scripts/peters_training.py",
-      "scope": "对照作者仿真日志和论文图 7 的 106 个仿真点及标准误。"
-    },
-    {
-      "id": "qec-bdsw-recovery",
-      "direction": "qec",
-      "environment": ".deps/loss-env",
-      "script": "scripts/bdsw_recovery.py",
-      "scope": "按表 3 的固定恢复操作，穷举 1,024 个输入并计算逻辑通道。"
-    },
-    {
-      "id": "qec-graphqec-statistics",
-      "direction": "qec",
-      "environment": ".deps/loss-env",
-      "script": "scripts/graphqec_statistics.py",
-      "scope": "按 v2 重算 19 个仿真项，再用新版作者函数对照 14 点的 BP+OSD 结果。"
-    },
-    {
-      "id": "qec-mek-blocks",
-      "direction": "qec",
-      "environment": ".deps/loss-env",
-      "script": "scripts/mek_blocks.py",
-      "scope": "按输出位置分块，计算有限输入的期望产量和原文的渐近成本。"
-    },
-    {
-      "id": "qec-lahiri-rowspace",
-      "direction": "qec",
-      "environment": ".deps/loss-env",
-      "script": "scripts/lahiri_rowspace.py",
-      "scope": "扩大到所有保持两类校验行空间的物理置换，检验逻辑读数。"
-    },
-    {
-      "id": "qec-yan-incremental",
-      "direction": "qec",
-      "environment": ".deps/loss-env",
-      "script": "scripts/yan_incremental.py",
-      "scope": "按表 14–16 重算资源、逐段时长和共同频率范围。"
-    },
-    {
-      "id": "compilation-rlions-mqt",
-      "direction": "compilation",
-      "environment": "../control/.deps/bk98",
-      "script": "scripts/rlions_mqt.py",
-      "scope": "从论文的初态、电路和策略动作逐步仿真 X 型芯片，比较正文和补表。"
-    },
-    {
-      "id": "compilation-rlions-qv",
-      "direction": "compilation",
-      "environment": "../control/.deps/bk98",
-      "script": "scripts/rlions_qv.py",
-      "scope": "模拟 X、Q 两类芯片上已归档的量子体积电路，比较每档平均用时和最大可解规模。"
-    },
-    {
-      "id": "qec-alpha-readout",
-      "direction": "qec",
-      "environment": ".deps/loss-env",
-      "script": "scripts/alpha_readout.py",
-      "scope": "按测量期间的跃迁时刻积分并抽样，核对三态密度和后验曲线。"
-    },
-    {
-      "id": "qec-bdsw-coherent",
-      "direction": "qec",
-      "environment": ".deps/loss-env",
-      "script": "scripts/bdsw_coherent.py",
-      "scope": "从式（91）和（92）的码字固定恢复操作，逐项计算完整逻辑通道。"
-    },
-    {
-      "id": "compilation-rlions-bands",
-      "direction": "compilation",
-      "environment": "../control/.deps/bk98",
-      "script": "scripts/rlions_bands.py",
-      "scope": "对已仿真的 1200 道量子体积题固定分母，逐规模重算 95% 置信区间。"
-    },
-    {
-      "id": "qec-zen-concatenation",
-      "direction": "qec",
-      "environment": ".deps/loss-env",
-      "script": "scripts/zen_concatenation.py",
-      "scope": "逐门仿真 8 个输入块和外层横向门，分别检查理想零态、故障恢复和观测歧义。"
-    },
-    {
-      "id": "control-robust-waveforms",
-      "direction": "control",
-      "environment": ".deps/bk98",
-      "script": "scripts/robust_waveforms.py",
-      "scope": "从图 6 上方的振幅和相位演化两能级量子门，逐点对照图 5 与图 6 下方的输出。"
-    },
-    {
-      "id": "qec-sivak-fields",
-      "direction": "qec",
-      "environment": "../control/.deps/bk98",
-      "script": "scripts/sivak_fields.py",
-      "scope": "固定训练轨迹与十二个中心，重算两组灵敏度场的规模效应和共用计数的影响。"
-    },
-    {
-      "id": "control-zhang-intervals",
-      "direction": "control",
-      "environment": ".deps/bk98",
-      "script": "scripts/zhang_intervals.py",
-      "scope": "对图 10 的压缩与反压缩输入传播读图误差，检验图 19 的共同光学参数。"
-    },
-    {
-      "id": "rearrangement-ppo-loading",
-      "direction": "rearrangement",
-      "environment": ".venv-rl",
-      "script": "scripts/ppo_loading.py",
-      "scope": "按左右两半的装载数计算最短合法移动的均值和标准差，比较独立装载与固定总数。"
-    },
-    {
-      "id": "control-broadband-cavity",
-      "direction": "control",
-      "environment": ".deps/bk98",
-      "script": "scripts/broadband_cavity.py",
-      "scope": "从耦合腔场推到图 5、7 的保真度，比较无损系数、有损对易关系和频率换算。"
-    },
-    {
-      "id": "qec-cat-network",
-      "direction": "qec",
-      "environment": "../control/.deps/bk98",
-      "script": "scripts/cat_network.py",
-      "scope": "穷举物理错误，按复振幅解码和投影，核对联合分布和表 I 的单层阈值。"
-    },
-    {
-      "id": "qec-bdsw-sharing",
-      "direction": "qec",
-      "environment": "../control/.deps/bk98",
-      "script": "scripts/bdsw_sharing.py",
-      "scope": "用三比特密度矩阵求两体边缘，分别枚举固定一半和独立分配下的联合测量。"
-    },
-    {
-      "id": "qec-graphqec-color",
-      "direction": "qec",
-      "environment": "../control/.deps/bk98",
-      "script": "scripts/graphqec_color.py",
-      "scope": "用作者权重和两种基线模拟码距 3 的颜色码，按 14 个噪声率比较原始计数，并穷举 Z 检查的逻辑错误率。"
-    },
-    {
-      "id": "control-takeno-phase",
-      "direction": "control",
-      "environment": ".deps/bk98",
-      "script": "scripts/takeno_phase.py",
-      "scope": "利用压缩与反压缩的线性噪声和排除逐档相位、损耗和阈值变化。"
-    },
-    {
-      "id": "control-cpf-ensemble",
-      "direction": "control",
-      "environment": ".deps/bk98",
-      "script": "scripts/cpf_ensemble.py",
-      "scope": "按存活事件合并计分，以前两阶矩检验共同输入分布。"
-    },
-    {
-      "id": "qec-lahiri-logical",
-      "direction": "qec",
-      "environment": "../control/.deps/bk98",
-      "script": "scripts/lahiri_logical.py",
-      "scope": "从校验矩阵构造有序逻辑基，核对固定翻转的读数与商空间关系。"
-    },
-    {
-      "id": "control-fujii-order",
-      "direction": "control",
-      "environment": ".deps/bk98",
-      "script": "scripts/fujii_order.py",
-      "scope": "把两轴同时满足原容差的点匹配，检验未知的点序能否解释容量差异。"
-    },
-    {
-      "id": "control-zhang-calibration",
-      "direction": "control",
-      "environment": ".deps/bk98",
-      "script": "scripts/zhang_calibration.py",
-      "scope": "把图 10 两支输入的共同偏差传到图 19 的 12 个非零点。"
-    },
-    {
-      "id": "control-neutral-binary",
-      "direction": "control",
-      "environment": ".deps/bk98",
-      "script": "scripts/neutral_binary.py",
-      "scope": "共享四个等权相位，原子独立选同相或反相，求解两组亮态并检查整个概率区间。"
-    },
-    {
-      "id": "control-qnd-loss",
-      "direction": "control",
-      "environment": ".deps/bk98",
-      "script": "scripts/qnd_loss.py",
-      "scope": "把振幅与功率分别反解为损失区间，与图 13、14 的 808 个读数对照。"
-    },
-    {
-      "id": "rearrangement-tetris-loading",
-      "direction": "rearrangement",
-      "environment": ".venv-rl",
-      "script": "scripts/tetris_loading.py",
-      "scope": "从 27 组独立初态的不足次数反推共同装载率，比较正文 0.18% 所需装载率。"
-    },
-    {
-      "id": "imaging-readout-detection-mixture",
-      "direction": "imaging-readout",
-      "environment": "../control/.deps/bk98",
-      "script": "scripts/detection_mixture.py",
-      "scope": "对每组固定分数求误报与漏报的联合凸包，检查同时满足原图的阈值分布。"
-    },
-    {
-      "id": "qec-ed8a-correlated",
-      "direction": "qec",
-      "environment": "../control/.deps/bk98",
-      "script": "scripts/ed8a_correlated.py",
-      "scope": "从正式 PDF 读取全部 60 个抑制比，对同一批样本做三种解码，另测首轮等待。"
-    },
-    {
-      "id": "rearrangement-atommovr-transport",
-      "direction": "rearrangement",
-      "environment": ".venv-rl",
-      "script": "scripts/atommovr_transport.py",
-      "scope": "对六个规模的同一批初态逐物种做一一匹配，求自由直达时的最小瓶颈距离。"
-    },
-    {
-      "id": "qec-alpha-simplex",
-      "direction": "qec",
-      "environment": "../control/.deps/bk98",
-      "script": "scripts/alpha_simplex.py",
-      "scope": "解除前两种状态等权的限制，用全部 1,035 个后验读数求先验可行域。"
-    },
-    {
-      "id": "control-broadband-threshold",
-      "direction": "control",
-      "environment": ".deps/bk98",
-      "script": "scripts/broadband_threshold.py",
-      "scope": "用十个正文带宽反求连续与离散阈值区间，计算连续模型的最小最大偏差。"
-    },
-    {
-      "id": "control-qnd-source",
-      "direction": "control",
-      "environment": ".deps/bk98",
-      "script": "scripts/qnd_source.py",
-      "scope": "从两版 EPS 提取六条路径，用 GWINC 传播光场，并独立解出低于 SQL 的频带。"
-    },
-    {
-      "id": "qec-cat-registration",
-      "direction": "qec",
-      "environment": "../control/.deps/bk98",
-      "script": "scripts/cat_registration.py",
-      "scope": "将所有绘图点平移同一偏移，保持码率公式、半宽和短划反推规则不变。"
-    },
-    {
-      "id": "control-takeno-joint",
-      "direction": "control",
-      "environment": ".deps/bk98",
-      "script": "scripts/takeno_joint.py",
-      "scope": "由 588 个曲线顶点求共同频率范围，用两支噪声和反推九档泵浦功率。"
-    },
-    {
-      "id": "control-fujii-background",
-      "direction": "control",
-      "environment": ".deps/bk98",
-      "script": "scripts/fujii_background.py",
-      "scope": "复用 800 个网络的试次，对照 640 个方标，保留均值和标准差。"
-    },
-    {
-      "id": "control-cpf-conditional",
-      "direction": "control",
-      "environment": ".deps/bk98",
-      "script": "scripts/cpf_conditional.py",
-      "scope": "在每个输入内先按存活概率归一，再对同一输入分布求平均，比较五个脉宽。"
-    },
-    {
-      "id": "control-cirac-branches",
-      "direction": "control",
-      "environment": ".deps/bk98",
-      "script": "scripts/cirac_branches.py",
-      "scope": "用已存演化求三类损耗返回基态的概率范围，比较 150 个顶点。"
-    },
-    {
-      "id": "control-bk-scale",
-      "direction": "control",
-      "environment": ".deps/bk98",
-      "script": "scripts/bk_scale.py",
-      "scope": "保持物理归一化和观察方向，对两幅投影共用的纵轴比例及零点求界。"
-    },
-    {
-      "id": "rearrangement-ppm-markers",
-      "direction": "rearrangement",
-      "environment": ".venv-rl",
-      "script": "scripts/ppm_markers.py",
-      "scope": "按正式 PDF 中的十个规模模拟两种源，每组 1,000 次，比较步数与位移的均值和标准差。"
-    },
-    {
-      "id": "rearrangement-qrm-schedule",
-      "direction": "rearrangement",
-      "environment": ".venv-rl",
-      "script": "scripts/qrm_schedule.py",
-      "scope": "从论文五帧读取 320 个格子，前推分区、翻转和两轮移动，检查每帧原子数。"
-    },
-    {
-      "id": "control-mot-mixture",
-      "direction": "control",
-      "environment": ".deps/bk98",
-      "script": "scripts/mot_mixture.py",
-      "scope": "复算 200 对轨迹的两组 25 步均值，检验能否用一组共同种子权重同时对齐。"
-    },
-    {
-      "id": "control-birnbaum-delay",
-      "direction": "control",
-      "environment": ".deps/bk98",
-      "script": "scripts/birnbaum_delay.py",
-      "scope": "按同组理论稿图 6 的双模截断，求光子探测后的条件演化，对照 501 个时间点。"
-    },
-    {
-      "id": "rearrangement-atommovr-rounds",
-      "direction": "rearrangement",
-      "environment": ".venv-rl",
-      "script": "scripts/atommovr_rounds.py",
-      "scope": "逐轮回放基线的全部 2,076 次失败，按原 30 轮核对终态，再把内部规划上限增加到 60 轮。"
-    },
-    {
-      "id": "control-broadband-network",
-      "direction": "control",
-      "environment": ".deps/bk98",
-      "script": "scripts/broadband_network.py",
-      "scope": "从两台独立双模腔传播四路真空噪声，逐频率求最优增益，对照图 6 和正文。"
-    },
-    {
-      "id": "qec-dejmps-matched",
-      "direction": "qec",
-      "environment": "../control/.deps/bk98",
-      "script": "scripts/dejmps_matched.py",
-      "scope": "固定 Deutsch 十轮的输出为目标，对初始保真度 (0.5, 0.55] 求 Bennett 首达轮数和双方留存率比。"
-    },
-    {
-      "id": "rearrangement-mmh-supply",
-      "direction": "rearrangement",
-      "environment": ".venv-rl",
-      "script": "scripts/mmh_supply.py",
-      "scope": "按局部供给必要条件计算独立抽取 20 个初态时，距离和帧数同时低于原表舍入上端的概率上界。"
-    },
-    {
-      "id": "qec-lahiri-standard",
-      "direction": "qec",
-      "environment": "../control/.deps/bk98",
-      "script": "scripts/lahiri_standard.py",
-      "scope": "按公开 qLDPC 的 CSS 标准形计算 12 个逻辑位，逐位核对上游库和论文。"
-    },
-    {
-      "id": "control-neutral-quadrature",
-      "direction": "control",
-      "environment": ".deps/bk98",
-      "script": "scripts/neutral_quadrature.py",
-      "scope": "对独立均匀相位做周期求积，按活跃原子数分组，复算四个时变损失。"
-    },
-    {
-      "id": "control-qnd-layer",
-      "direction": "control",
-      "environment": ".deps/bk98",
-      "script": "scripts/qnd_layer.py",
-      "scope": "核对源图 117 个顶点。单列压缩参数和图层缩放对曲线的影响。"
-    },
-    {
-      "id": "compilation-rlions-source",
-      "direction": "compilation",
-      "environment": "../control/.deps/bk98",
-      "script": "scripts/rlions_source.py",
-      "scope": "从源包重读 168 个端点，按作者绘图库复算 1,200 题的置信区间。"
-    },
-    {
-      "id": "rearrangement-qrm-inverse",
-      "direction": "rearrangement",
-      "environment": ".venv-rl",
-      "script": "scripts/qrm_inverse.py",
-      "scope": "从翻转后的阵列出发，按图 6 的移位规则，逐象限搜索同时最接近两帧的命令并回放。"
-    },
-    {
-      "id": "control-bk-view",
-      "direction": "control",
-      "environment": ".deps/bk98",
-      "script": "scripts/bk_view.py",
-      "scope": "分别提取两根纵轴的六个刻度，比较按刻度和按谷底预测的 Wigner 轮廓。"
-    },
-    {
-      "id": "control-cirac-flux",
-      "direction": "control",
-      "environment": ".deps/bk98",
-      "script": "scripts/cirac_flux.py",
-      "scope": "在三组模型上积分概率流，比较图 3 的六个端点和已存的 150 点。"
-    },
-    {
-      "id": "control-duan-clicks",
-      "direction": "control",
-      "environment": ".deps/bk98",
-      "script": "scripts/duan_clicks.py",
-      "scope": "在每个给定脉冲恰发一个光子的条件下，枚举 2 至 10 个原子的全部偏振读出。"
-    },
-    {
-      "id": "control-w-hull",
-      "direction": "control",
-      "environment": ".deps/bk98",
-      "script": "scripts/w_hull.py",
-      "scope": "固定输出损耗模型，加入两条标量支撑线并计算方向相关的矩阵界。"
-    },
-    {
-      "id": "control-peters-energy",
-      "direction": "control",
-      "environment": ".deps/bk98",
-      "script": "scripts/peters_energy.py",
-      "scope": "用原验证规则入选的 30 份重训权重补跑 30,000 个测试回合，按新版作者程序对照三种能量。"
-    },
-    {
-      "id": "control-fujii-joint",
-      "direction": "control",
-      "environment": ".deps/bk98",
-      "script": "scripts/fujii_joint.py",
-      "scope": "将同一个背景扣除系数用于全部 640 个方标，同时允许各系列内重排。"
-    },
-    {
-      "id": "qec-cat-flags-loss",
-      "direction": "qec",
-      "environment": "../control/.deps/bk98",
-      "script": "scripts/cat_flags_loss.py",
-      "scope": "枚举三种两层猫码的 109 种内层综合征重量划分，重算传输率阈值。"
-    },
-    {
-      "id": "control-neutral-exchangeable",
-      "direction": "control",
-      "environment": ".deps/bk98",
-      "script": "scripts/neutral_exchangeable.py",
-      "scope": "对六个相位节点上的五原子交换对称联合分布，计算四个原子数下的损失。"
-    },
-    {
-      "id": "control-cpf-delay",
-      "direction": "control",
-      "environment": ".deps/bk98",
-      "script": "scripts/cpf_delay.py",
-      "scope": "用图 2c 及正文限制衰减，检验共用旁路延迟对图 2b 的影响。"
-    },
-    {
-      "id": "control-ghz-retry",
-      "direction": "control",
-      "environment": ".deps/bk98",
-      "script": "scripts/ghz_retry.py",
-      "scope": "在相同的本地十步模型下，模拟 20,000 条只使用历史读数的自适应反馈轨迹。"
-    },
-    {
-      "id": "qec-sivak-nonlinear",
-      "direction": "qec",
-      "environment": "../control/.deps/bk98",
-      "script": "scripts/sivak_nonlinear.py",
-      "scope": "对 226 份计数进行 10,000 次联合二项重抽，每次重算两个场和两种学习速度。"
-    },
-    {
-      "id": "control-robust-compatibility",
-      "direction": "control",
-      "environment": ".deps/bk98",
-      "script": "scripts/robust_compatibility.py",
-      "scope": "用带符号的保真度、单位范数和两图的笔画范围逐点求解可行向量。"
-    },
-    {
-      "id": "control-boozer-dark",
-      "direction": "control",
-      "environment": ".deps/bk98",
-      "script": "scripts/boozer_dark.py",
-      "scope": "按同 F 跃迁计算两组暗态随 y 向进动的耦合，另查式（16）的能级下标。"
-    },
-    {
-      "id": "rearrangement-atomflow-grid",
-      "direction": "rearrangement",
-      "environment": ".venv-rl",
-      "script": "scripts/atomflow_grid.py",
-      "scope": "从源图读取初态和目标，运行两版作者的 C++ 排序器，逐条回放并核对完整终态。"
-    },
-    {
-      "id": "qec-bdsw-frames",
-      "direction": "qec",
-      "environment": "../control/.deps/bk98",
-      "script": "scripts/bdsw_frames.py",
-      "scope": "将公开实现的四个稳定子和两列码字换到图 18 的坐标，比较表 3 和全部 1,024 个错误。"
-    },
-    {
-      "id": "rearrangement-qrm-cycles",
-      "direction": "rearrangement",
-      "environment": ".venv-rl",
-      "script": "scripts/qrm_cycles.py",
-      "scope": "读取五档矢量图点，在 250 MHz 下按四轮移位模拟两种单行时延。"
-    },
-    {
-      "id": "rearrangement-mmh-loading",
-      "direction": "rearrangement",
-      "environment": ".venv-rl",
-      "script": "scripts/mmh_loading.py",
-      "scope": "根据目标邻域的原子数，反求 20 次均值同时低于两项打印上端的概率可能达到 5% 所需的装载率。"
-    },
-    {
-      "id": "qec-dejmps-tolerance",
-      "direction": "qec",
-      "environment": "../control/.deps/bk98",
-      "script": "scripts/dejmps_tolerance.py",
-      "scope": "固定两种共同目标保真度，在初始保真度 0.501 至 0.55 之间求两协议首次达标的轮数切换点。"
-    },
-    {
-      "id": "qec-ed8a-envelope",
-      "direction": "qec",
-      "environment": "../control/.deps/bk98",
-      "script": "scripts/ed8a_envelope.py",
-      "scope": "先混合各码距累计失败率，再按原式换算每轮逻辑错误率和相邻码距抑制比。"
-    },
-    {
-      "id": "control-zhang-gain",
-      "direction": "control",
-      "environment": ".deps/bk98",
-      "script": "scripts/zhang_gain.py",
-      "scope": "用式（2）和（4）对照图 19 的两组共 14 个标记，核算四种参考设置。"
-    },
-    {
-      "id": "control-takeno-threshold",
-      "direction": "control",
-      "environment": ".deps/bk98",
-      "script": "scripts/takeno_threshold.py",
-      "scope": "将九档黑方块的两支光谱、实测增益、整体阈值与式（3）联立。"
-    },
-    {
-      "id": "control-w-paths",
-      "direction": "control",
-      "environment": ".deps/bk98",
-      "script": "scripts/w_paths.py",
-      "scope": "将单个输入到输出的振幅乘以 √0.6，在两种归一方式下比较 16 个位置的 37 个原图读数。"
     },
     {
       "id": "qec-zen-surface-layouts",
@@ -2499,389 +2503,23 @@
       "scope": "用附录 M 和图 8e 的两条电路逐点计算接受率及条件错误率，按原预算抽样并与图 21 比较。"
     },
     {
-      "id": "rearrangement-atommovr-axis",
-      "direction": "rearrangement",
-      "environment": ".venv-rl",
-      "script": "scripts/atommovr_axis.py",
-      "scope": "从 1,200 个初态还原两种配对下界，按原 100 次预算比较两种规模设置的抽样波动。"
-    },
-    {
-      "id": "compilation-rlions-ranks",
-      "direction": "compilation",
-      "environment": "../control/.deps/bk98",
-      "script": "scripts/rlions_ranks.py",
-      "scope": "由 100 道题的经验分布计算 1,000 次重抽后五个超差端点落入原读数容差的概率。"
-    },
-    {
-      "id": "qec-ed8a-shape",
+      "id": "qec-zen-surface17",
       "direction": "qec",
-      "environment": "../control/.deps/bk98",
-      "script": "scripts/ed8a_shape.py",
-      "scope": "复用 1,600 万次样本，检验三种解码器的固定权重能否同时解释 60 个抑制比。"
+      "environment": ".deps/loss-env",
+      "script": "scripts/zen_surface17.py",
+      "scope": "按正式版图 8e、9a 的两条二维电路在相同门后噪声下模拟逻辑零态制备，逐点对照图 9b。"
     },
     {
-      "id": "qec-yan-cnn",
+      "id": "qec-zen-table1",
       "direction": "qec",
-      "environment": "../control/.deps/bk98",
-      "script": "scripts/yan_cnn.py",
-      "scope": "按表 5 逐层计数，联合比较表 2 的乘加次数、容量和时钟周期，以及表 9 的参数量。"
-    },
-    {
-      "id": "imaging-readout-detection-counts",
-      "direction": "imaging-readout",
-      "environment": "../control/.deps/bk98",
-      "script": "scripts/detection_counts.py",
-      "scope": "在每档 16 万个位点下枚举空位与占据数，检查五种算法的 80 个折点能否由整数错分数得到。"
-    },
-    {
-      "id": "qec-mek-identities",
-      "direction": "qec",
-      "environment": "../control/.deps/bk98",
-      "script": "scripts/mek_identities.py",
-      "scope": "逐列比较四条编码电路及四条测量电路，分别保留 X 正负分支。"
-    },
-    {
-      "id": "qec-dejmps-chsh",
-      "direction": "qec",
-      "environment": "../control/.deps/bk98",
-      "script": "scripts/dejmps_chsh.py",
-      "scope": "计算最大纠缠分数与最大 CHSH 值，比较同一态在局域旋转校正前后的十轮纯化。"
-    },
-    {
-      "id": "control-boozer-modes",
-      "direction": "control",
-      "environment": ".deps/bk98",
-      "script": "scripts/boozer_modes.py",
-      "scope": "对双偏振和 32 个铯原子态求稳态，另做 32 条量子跳跃轨迹，计算 5 ns 平滑后的零延迟关联。"
-    },
-    {
-      "id": "rearrangement-qrm-supply",
-      "direction": "rearrangement",
-      "environment": "../control/.deps/bk98",
-      "script": "scripts/qrm_supply.py",
-      "scope": "穷举 65,536 个小象限初态，再用相同的 100 块整板比较单向配对上界和固定使能调度。"
-    },
-    {
-      "id": "imaging-readout-detection-half",
-      "direction": "imaging-readout",
-      "environment": "../control/.deps/bk98",
-      "script": "scripts/detection_half.py",
-      "scope": "按 v1 作图表的方差求最优单阈值，再以 50% 装载生成 1,440 张图像，与 55% 的原批次对照。"
-    },
-    {
-      "id": "control-qnd-ellipses",
-      "direction": "control",
-      "environment": ".deps/bk98",
-      "script": "scripts/qnd_ellipses.py",
-      "scope": "按 117 个频率点传播协方差和 64 个单位圆边界样本，比较五种无损读出。"
-    },
-    {
-      "id": "qec-cat-concatenated",
-      "direction": "qec",
-      "environment": "../control/.deps/bk98",
-      "script": "scripts/cat_concatenated.py",
-      "scope": "对 15 个物理位逐门传播 Pauli 错误，再用整数逆 Walsh 变换计算 65,536 项联合分布。"
-    },
-    {
-      "id": "control-neutral-sampling",
-      "direction": "control",
-      "environment": ".deps/bk98",
-      "script": "scripts/neutral_sampling.py",
-      "scope": "沿用六节点相位模型，按原子数枚举单次损失，并计算有限次抽样的均值分布。"
-    },
-    {
-      "id": "imaging-readout-detection-background",
-      "direction": "imaging-readout",
-      "environment": ".deps/fisher-source",
-      "script": "scripts/detection_background.py",
-      "scope": "按作者模拟器的点扩散函数和图 3 三种邻域，比较背景按速率或固定项处理、时间按标称值或剂量换算的四种组合。"
-    },
-    {
-      "id": "control-broadband-modes",
-      "direction": "control",
-      "environment": ".deps/bk98",
-      "script": "scripts/broadband_modes.py",
-      "scope": "按两种频率起点枚举 165,568 个候选区间，比较十条带宽及作者绘图横坐标。"
-    },
-    {
-      "id": "rearrangement-ppm-shortage",
-      "direction": "rearrangement",
-      "environment": "../control/.deps/bk98",
-      "script": "scripts/ppm_shortage.py",
-      "scope": "按原图十个尺寸计算原子总数充足时的逐行缺额矩，独立模拟 21 万个初态。"
-    },
-    {
-      "id": "qec-dejmps-finite",
-      "direction": "qec",
-      "environment": "../control/.deps/bk98",
-      "script": "scripts/dejmps_finite.py",
-      "scope": "用二项筛选、对数分布和概率生成函数核对两种提纯协议的十轮留存。"
-    },
-    {
-      "id": "rearrangement-atomflow-queue",
-      "direction": "rearrangement",
-      "environment": "../control/.deps/bk98",
-      "script": "scripts/atomflow_queue.py",
-      "scope": "以原图同一次的 22 条记录计算队列及各前缀余量，另对照笔记本五次清洗后的时延。"
-    },
-    {
-      "id": "qec-sivak-cutoff",
-      "direction": "qec",
-      "environment": "../control/.deps/bk98",
-      "script": "scripts/sivak_cutoff.py",
-      "scope": "枚举三组每门控制量共用的横坐标上限，按原图斜率和图 5b 轨迹重算。"
-    },
-    {
-      "id": "imaging-readout-detection-aperture",
-      "direction": "imaging-readout",
-      "environment": "../control/.deps/bk98",
-      "script": "scripts/detection_aperture.py",
-      "scope": "按 50% 装载重建 1,440 张图像，比较两种拟合窗口，补算半径 2 与两档 Wiener。"
-    },
-    {
-      "id": "control-duan-split",
-      "direction": "control",
-      "environment": ".deps/bk98",
-      "script": "scripts/duan_split.py",
-      "scope": "递推两个偏振所有点击数的联合概率，反演兼顾总成功与条件二项分布所需的光子数先验。"
-    },
-    {
-      "id": "rearrangement-tetris-reservoir",
-      "direction": "rearrangement",
-      "environment": "../control/.deps/bk98",
-      "script": "scripts/tetris_reservoir.py",
-      "scope": "比较 28 个原阵列尺寸的超几何和二项装载，保留每格 50% 的原子概率。"
-    },
-    {
-      "id": "qec-lahiri-commutant",
-      "direction": "qec",
-      "environment": "../control/.deps/bk98",
-      "script": "scripts/lahiri_commutant.py",
-      "scope": "按原文 30 位翻转和标准逻辑基求解保持平移作用的全部换基。"
-    },
-    {
-      "id": "qec-graphqec-versions",
-      "direction": "qec",
-      "environment": "../control/.deps/bk98",
-      "script": "scripts/graphqec_versions.py",
-      "scope": "比较三个 ldpc 版本和两个迭代上限，逐层补齐空闲噪声，按表 1 重算并对照首发计数。"
-    },
-    {
-      "id": "control-cpf-linewidth",
-      "direction": "control",
-      "environment": ".deps/bk98",
-      "script": "scripts/cpf_linewidth.py",
-      "scope": "连同输入输出耦合检验三种腔线宽，并与整体单位变换比较。"
-    },
-    {
-      "id": "control-qnd-rotation",
-      "direction": "control",
-      "environment": ".deps/bk98",
-      "script": "scripts/qnd_rotation.py",
-      "scope": "从虚线全部 117 个顶点反演允许的角度集合，检查一个无损滤波腔能否产生所需变化。"
-    },
-    {
-      "id": "control-broadband-window",
-      "direction": "control",
-      "environment": ".deps/bk98",
-      "script": "scripts/broadband_window.py",
-      "scope": "计算矩形窗下噪声谱的投影和模式间相关，与无限窗结果和十项正文带宽比较。"
-    },
-    {
-      "id": "control-birnbaum-timing",
-      "direction": "control",
-      "environment": ".deps/bk98",
-      "script": "scripts/birnbaum_timing.py",
-      "scope": "在 501 点计算折线上保留不相连的时间区间，检查公共平移和正时间尺度。"
-    },
-    {
-      "id": "control-robust-dopri",
-      "direction": "control",
-      "environment": ".deps/bk98",
-      "script": "scripts/robust_dopri.py",
-      "scope": "对图 6 反读的 11 组脉冲独立运行自适应 Dormand–Prince 积分，逐点核对训练区。"
-    },
-    {
-      "id": "qec-graphqec-d5",
-      "direction": "qec",
-      "environment": "../control/.deps/bk98",
-      "script": "scripts/graphqec_d5.py",
-      "scope": "固定完整空闲噪声和首发权重，复现码距 5 的三种解码结果，检查图 S1 的匹配基线与式 S15。"
-    },
-    {
-      "id": "qec-lahiri-normalizer",
-      "direction": "qec",
-      "environment": "../control/.deps/bk98",
-      "script": "scripts/lahiri_normalizer.py",
-      "scope": "允许替换两条平移生成元，检查原翻转和目标标签是否存在可逆换基。"
-    },
-    {
-      "id": "control-zhang-axes",
-      "direction": "control",
-      "environment": ".deps/bk98",
-      "script": "scripts/zhang_axes.py",
-      "scope": "在真空输入及图 10 读数固定时，检验两个正交轴取不同增益能否解释全部 14 点。"
-    },
-    {
-      "id": "compilation-rlions-joint",
-      "direction": "compilation",
-      "environment": "../control/.deps/bk98",
-      "script": "scripts/rlions_joint.py",
-      "scope": "按作者归档中每题的离散分布重排，保留四档差距份额和平均步数之间的相关性。"
-    },
-    {
-      "id": "qec-zen-fits",
-      "direction": "qec",
-      "environment": "../control/.deps/bk98",
-      "script": "scripts/zen_fits.py",
-      "scope": "对五、七、九比特的八条电路比较前向概率和两个面板的拟合系数。"
-    },
-    {
-      "id": "qec-mek-postselection",
-      "direction": "qec",
-      "environment": "../control/.deps/bk98",
-      "script": "scripts/mek_postselection.py",
-      "scope": "把图 8b 的四个电路分别放回实际编码、投影和解码步骤。"
-    },
-    {
-      "id": "qec-bdsw-logical",
-      "direction": "qec",
-      "environment": "../control/.deps/bk98",
-      "script": "scripts/bdsw_logical.py",
-      "scope": "把式 (91)、(92) 的印刷码字作为输入，模拟无错和单错后的全部测量与恢复分支。"
-    },
-    {
-      "id": "qec-dejmps-bell",
-      "direction": "qec",
-      "environment": "../control/.deps/bk98",
-      "script": "scripts/dejmps_bell.py",
-      "scope": "按勘误先做双边随机旋转，对所有目标分量至少为一半的 Bell 对角态比较两种方法的十轮留存率。"
-    },
-    {
-      "id": "rearrangement-cnn-consistency",
-      "direction": "rearrangement",
-      "environment": "../control/.deps/bk98",
-      "script": "scripts/cnn_consistency.py",
-      "scope": "从图 6–8 核对横轴，按整数错位数检验四列百分数，重算表 2 时间比。"
-    },
-    {
-      "id": "qec-graphqec-bp",
-      "direction": "qec",
-      "environment": "../control/.deps/bk98",
-      "script": "scripts/graphqec_bp.py",
-      "scope": "补齐三个大码距的 BP-OSD 解码，按首发预算比较两种经典解码器。"
-    },
-    {
-      "id": "qec-sivak-transfer",
-      "direction": "qec",
-      "environment": "../control/.deps/bk98",
-      "script": "scripts/sivak_transfer.py",
-      "scope": "把从原图得到的共同阈值用于三次本地训练，按相同轮次比较码距 13 和 15。"
-    },
-    {
-      "id": "rearrangement-atommovr-order",
-      "direction": "rearrangement",
-      "environment": "../control/.deps/bk98",
-      "script": "scripts/atommovr_order.py",
-      "scope": "按共享初态重算 1,800 次重排，比较六个规模下的时间和标度指数。"
-    },
-    {
-      "id": "imaging-readout-detection-excess",
-      "direction": "imaging-readout",
-      "environment": "../control/.deps/bk98",
-      "script": "scripts/detection_excess.py",
-      "scope": "对七种算法或参数设置检验共享读出偏差与占据位点额外的线性、二次曝光项。"
-    },
-    {
-      "id": "qec-dejmps-pools",
-      "direction": "qec",
-      "environment": "../control/.deps/bk98",
-      "script": "scripts/dejmps_pools.py",
-      "scope": "对所有至少 1,024 对的输入池，比较 Werner 初态和双方均运行十轮时的期望留存率。"
-    },
-    {
-      "id": "control-neutral-continuum",
-      "direction": "control",
-      "environment": ".deps/bk98",
-      "script": "scripts/neutral_continuum.py",
-      "scope": "检验正文振幅衰减下的损失，逐点比较 2 至 5 个原子的静态和时变结果。"
-    },
-    {
-      "id": "imaging-readout-zhou-em",
-      "direction": "imaging-readout",
-      "environment": "../control/.deps/bk98",
-      "script": "scripts/zhou_em.py",
-      "scope": "从公开计数重算十轮 EM，再比较图 3b 的保真度和图 3f 的计时斜率。"
-    },
-    {
-      "id": "control-peters-operations",
-      "direction": "control",
-      "environment": ".deps/bk98",
-      "script": "scripts/peters_operations.py",
-      "scope": "按六种控制器结构计算单次更新成本，对照作者估算表和同版源码。"
-    },
-    {
-      "id": "qec-graphqec-networks",
-      "direction": "qec",
-      "environment": "../control/.deps/bk98",
-      "script": "scripts/graphqec_networks.py",
-      "scope": "补齐其余三种颜色码的网络推理，与首发计数和两种经典解码器比较。"
-    },
-    {
-      "id": "imaging-readout-zhou-ramsey",
-      "direction": "imaging-readout",
-      "environment": "../control/.deps/bk98",
-      "script": "scripts/zhou_ramsey.py",
-      "scope": "按三种读出方式的公开布居各拟合 61 点，比较相干时间和失谐频率。"
-    },
-    {
-      "id": "qec-cat-syndromes",
-      "direction": "qec",
-      "environment": "../control/.deps/bk98",
-      "script": "scripts/cat_syndromes.py",
-      "scope": "在两种 Pauli 帧下，逐一检查内层重量的 114 种分组，并复算单层和两层阈值。"
-    },
-    {
-      "id": "control-duan-detector",
-      "direction": "control",
-      "environment": ".deps/bk98",
-      "script": "scripts/duan_detector.py",
-      "scope": "固定五原子、十原子的探测效率，计算三种探测规则及额外后选择下的 68 个联合概率。"
-    },
-    {
-      "id": "control-robust-area",
-      "direction": "control",
-      "environment": ".deps/bk98",
-      "script": "scripts/robust_area.py",
-      "scope": "对 11 条波形重算 187 个训练区点，求共同驱动相位与逐条相位各自的最大命中数。"
-    },
-    {
-      "id": "control-qnd-pair",
-      "direction": "control",
-      "environment": ".deps/bk98",
-      "script": "scripts/qnd_pair.py",
-      "scope": "把第五节的两个无损腔用于图 4 的 117 个点，检验固定入射角下的振幅。"
-    },
-    {
-      "id": "qec-sivak-distances",
-      "direction": "qec",
-      "environment": "../control/.deps/bk98",
-      "script": "scripts/sivak_distances.py",
-      "scope": "从原图 780 个点重算三档参数量、七个码距的斜率，逐一去掉单个码距，并与本地三次训练的共同轮次对照。"
-    },
-    {
-      "id": "qec-graphqec-bb72",
-      "direction": "qec",
-      "environment": "../control/.deps/bk98",
-      "script": "scripts/graphqec_bb72.py",
-      "scope": "BB72 网络与 BB144 基线各新增 8 万次，沿用 BB72 基线 8 万次。另跑 1 万次排查首发停止条件。"
-    },
-    {
-      "id": "control-peters-survival",
-      "direction": "control",
-      "environment": ".deps/bk98",
-      "script": "scripts/peters_survival.py",
-      "scope": "在原模拟器重放五对已入选的仿射控制器，每侧每策略 1,000 回合，核对全部 100 个时点。"
+      "environment": ".deps/loss-env",
+      "script": "scripts/zen_table1.py",
+      "scope": "重放 Zen 正式版附录 M 的距离 3 电路，对照表 I 两种方法的资源、目标态及单故障。",
+      "upstream": {
+        "url": "https://github.com/remmyzen/rlftqc.git",
+        "commit": "849341f5d7cf9051a721f5beb3bb4a6618e43e2a",
+        "license": "MIT"
+      }
     },
     {
       "id": "qec-zen-weights",
@@ -2891,25 +2529,67 @@
       "scope": "重算八条电路各 20 点，检验同一组非负权重能否还原两个面板的图例系数。"
     },
     {
-      "id": "imaging-readout-zhou-rabi",
-      "direction": "imaging-readout",
-      "environment": "../control/.deps/bk98",
-      "script": "scripts/zhou_rabi.py",
-      "scope": "离线拟合四组曝光的全部 32 个公开布居点，分别核对作者参数表与预印本。"
+      "id": "rearrangement-assignment",
+      "direction": "rearrangement",
+      "environment": ".venv-rl",
+      "script": "scripts/run_assignment.py",
+      "scope": "SciPy 矩形最小费用匹配，保留原子不足输入"
     },
     {
-      "id": "qec-graphqec-bb144",
-      "direction": "qec",
-      "environment": "../control/.deps/bk98",
-      "script": "scripts/graphqec_bb144.py",
-      "scope": "首发权重、16 条随机流各取首 250 份，沿用已完成的八万次 BP-OSD 基线。"
+      "id": "rearrangement-atomflow-grid",
+      "direction": "rearrangement",
+      "environment": ".venv-rl",
+      "script": "scripts/atomflow_grid.py",
+      "scope": "从源图读取初态和目标，运行两版作者的 C++ 排序器，逐条回放并核对完整终态。"
     },
     {
-      "id": "control-w-cohorts",
-      "direction": "control",
-      "environment": ".deps/bk98",
-      "script": "scripts/w_cohorts.py",
-      "scope": "按式 (30) 逐行归一，搜索两项可分乘积态的混合，逐态展开全部 16 个振幅核对约束。"
+      "id": "rearrangement-atomflow-queue",
+      "direction": "rearrangement",
+      "environment": "../control/.deps/bk98",
+      "script": "scripts/atomflow_queue.py",
+      "scope": "以原图同一次的 22 条记录计算队列及各前缀余量，另对照笔记本五次清洗后的时延。"
+    },
+    {
+      "id": "rearrangement-atomflow-timeline",
+      "direction": "rearrangement",
+      "environment": ".venv-rl",
+      "script": "scripts/atomflow_timeline.py",
+      "scope": "从作者保存的 22 次搬运输入，按式 (1)–(3) 仿真快慢执行时刻。"
+    },
+    {
+      "id": "rearrangement-atommovr-axis",
+      "direction": "rearrangement",
+      "environment": ".venv-rl",
+      "script": "scripts/atommovr_axis.py",
+      "scope": "从 1,200 个初态还原两种配对下界，按原 100 次预算比较两种规模设置的抽样波动。"
+    },
+    {
+      "id": "rearrangement-atommovr-order",
+      "direction": "rearrangement",
+      "environment": "../control/.deps/bk98",
+      "script": "scripts/atommovr_order.py",
+      "scope": "按共享初态重算 1,800 次重排，比较六个规模下的时间和标度指数。"
+    },
+    {
+      "id": "rearrangement-atommovr-pairs",
+      "direction": "rearrangement",
+      "environment": "../control/.deps/bk98",
+      "script": "scripts/atommovr_pairs.py",
+      "scope": "用原初态回放 6,000 次基线，核对 240 批的列顺序，分开统计空位与物种错放。"
+    },
+    {
+      "id": "rearrangement-atommovr-regions",
+      "direction": "rearrangement",
+      "environment": "../control/.deps/bk98",
+      "script": "scripts/atommovr_regions.py",
+      "scope": "用作者的目标排列核对 6,000 组初态，比较同一初态在不同规模下的重排结果。"
+    },
+    {
+      "id": "rearrangement-atommovr-rounds",
+      "direction": "rearrangement",
+      "environment": ".venv-rl",
+      "script": "scripts/atommovr_rounds.py",
+      "scope": "逐轮回放基线的全部 2,076 次失败，按原 30 轮核对终态，再把内部规划上限增加到 60 轮。"
     },
     {
       "id": "rearrangement-atommovr-scale",
@@ -2919,11 +2599,235 @@
       "scope": "对作者 NetCDF 和本地仿真按算法与规模重算整阵成功率。比较两批各 1,000 个初态的六档结果及首末变化。"
     },
     {
-      "id": "control-robust-ensemble",
-      "direction": "control",
-      "environment": ".deps/bk98",
-      "script": "scripts/robust_ensemble.py",
-      "scope": "汇总五粒独立种子的两能级神经脉冲训练，对照正文图 4 的 0.99 转移率区间。"
+      "id": "rearrangement-atommovr-supply",
+      "direction": "rearrangement",
+      "environment": "../control/.deps/bk98",
+      "script": "scripts/atommovr_supply.py",
+      "scope": "从两物种互斥装载模型计算 17 个充足概率，分解两批数据的 102 个成功率差值。"
+    },
+    {
+      "id": "rearrangement-atommovr-time",
+      "direction": "rearrangement",
+      "environment": "../control/.deps/bk98",
+      "script": "scripts/atommovr_time.py",
+      "scope": "按作者成功试次的平均耗时，比较两种方法随装载率改变的快慢次序。"
+    },
+    {
+      "id": "rearrangement-atommovr-transport",
+      "direction": "rearrangement",
+      "environment": ".venv-rl",
+      "script": "scripts/atommovr_transport.py",
+      "scope": "对六个规模的同一批初态逐物种做一一匹配，求自由直达时的最小瓶颈距离。"
+    },
+    {
+      "id": "rearrangement-cnn-assignment",
+      "direction": "rearrangement",
+      "environment": ".venv-rl",
+      "script": "scripts/run_cnn_assignment.py",
+      "scope": "CNN 分配参考实现：SciPy Hungarian 标签、数位拆分编码、小型 CNN 训练与论文口径评估"
+    },
+    {
+      "id": "rearrangement-cnn-consistency",
+      "direction": "rearrangement",
+      "environment": "../control/.deps/bk98",
+      "script": "scripts/cnn_consistency.py",
+      "scope": "从图 6–8 核对横轴，按整数错位数检验四列百分数，重算表 2 时间比。"
+    },
+    {
+      "id": "rearrangement-cnn-label-ties",
+      "direction": "rearrangement",
+      "environment": "../control/.deps/bk98",
+      "script": "scripts/cnn_label_ties.py",
+      "scope": "对三种原尺寸各 20 个初态求整数最优指派，再寻找代价不变而标签与首解差异最大的指派。"
+    },
+    {
+      "id": "rearrangement-fast-imports",
+      "direction": "rearrangement",
+      "environment": "../control/.deps/bk98",
+      "script": "scripts/fast_imports.py",
+      "scope": "在同心同格距的条件下，计算一一分配的平均与最大距离下界以及 1024 例的下尾界。"
+    },
+    {
+      "id": "rearrangement-fast-loading",
+      "direction": "rearrangement",
+      "environment": "../control/.deps/bk98",
+      "script": "scripts/fast_loading.py",
+      "scope": "独立装载下，反解 1024 例供给充足的概率，按供给条件计算搬运距离下界。"
+    },
+    {
+      "id": "rearrangement-fast-matching",
+      "direction": "rearrangement",
+      "environment": "../control/.deps/bk98",
+      "script": "scripts/fast_matching.py",
+      "scope": "用整数匈牙利算法，对 127² 到 101² 的全宽阵列在三个装载率下各求解 1,024 例。"
+    },
+    {
+      "id": "rearrangement-fast-spacing",
+      "direction": "rearrangement",
+      "environment": "../control/.deps/bk98",
+      "script": "scripts/fast_spacing.py",
+      "scope": "按 80% 独立装载计算 261 种同心目标间距的平均距离下界。"
+    },
+    {
+      "id": "rearrangement-hologram-ai",
+      "direction": "rearrangement",
+      "environment": ".venv-rl",
+      "script": "scripts/run_hologram_ai.py",
+      "scope": "修正的Fig.3参考流程：公开WGS-Leonardo、8×网格/中心裁剪、教师相位编码、CNN与相位型传播；配置差异另列"
+    },
+    {
+      "id": "rearrangement-hologram-phase",
+      "direction": "rearrangement",
+      "environment": "../control/.deps/bk98",
+      "script": "scripts/hologram_phase.py",
+      "scope": "用同一批 26 个留出样本比较相位型 CNN、未投影预测和裁剪教师。"
+    },
+    {
+      "id": "rearrangement-lin-complex",
+      "direction": "rearrangement",
+      "environment": "../control/.deps/bk98",
+      "script": "scripts/lin_complex.py",
+      "scope": "用第三方复振幅损失和本地 L1、L2 实现做五组配对训练，比较相位、振幅和强度。"
+    },
+    {
+      "id": "rearrangement-minimax",
+      "direction": "rearrangement",
+      "environment": ".venv-rl",
+      "script": "scripts/run_minimax.py",
+      "scope": "AAAI 2026 MMH 两阶段匹配，与欧氏距离和/平方和在相同自建初态上比较"
+    },
+    {
+      "id": "rearrangement-minimax-transport",
+      "direction": "rearrangement",
+      "environment": ".venv-rl",
+      "script": "scripts/run_minimax_transport.py",
+      "scope": "复用已存 MMH/距离和/平方和分配，补算同步直线间距和论文损耗预测，不重新匹配"
+    },
+    {
+      "id": "rearrangement-mmh-center",
+      "direction": "rearrangement",
+      "environment": "../control/.deps/bk98",
+      "script": "scripts/mmh_center.py",
+      "scope": "在 60 个已有初态上比较三种布局的 MMH 最长距离与步数。"
+    },
+    {
+      "id": "rearrangement-mmh-cost",
+      "direction": "rearrangement",
+      "environment": "../control/.deps/bk98",
+      "script": "scripts/mmh_cost.py",
+      "scope": "固定每例最优瓶颈，用稀疏增广路求最小平方距离和，逐一核对整数对偶解。"
+    },
+    {
+      "id": "rearrangement-mmh-lattice",
+      "direction": "rearrangement",
+      "environment": "../control/.deps/bk98",
+      "script": "scripts/mmh_lattice.py",
+      "scope": "在整数晶格上独立搜索 MMH 最短可行瓶颈，计算 60 个归档初态的最少移动步数。"
+    },
+    {
+      "id": "rearrangement-mmh-loading",
+      "direction": "rearrangement",
+      "environment": ".venv-rl",
+      "script": "scripts/mmh_loading.py",
+      "scope": "根据目标邻域的原子数，反求 20 次均值同时低于两项打印上端的概率可能达到 5% 所需的装载率。"
+    },
+    {
+      "id": "rearrangement-mmh-supply",
+      "direction": "rearrangement",
+      "environment": ".venv-rl",
+      "script": "scripts/mmh_supply.py",
+      "scope": "按局部供给必要条件计算独立抽取 20 个初态时，距离和帧数同时低于原表舍入上端的概率上界。"
+    },
+    {
+      "id": "rearrangement-mmh-ties",
+      "direction": "rearrangement",
+      "environment": ".venv-rl",
+      "script": "scripts/mmh_ties.py",
+      "scope": "在 60 个本地初态保持最小平方距离和，计算最长边最小值及对应帧数。"
+    },
+    {
+      "id": "rearrangement-ppm",
+      "direction": "rearrangement",
+      "environment": ".venv-rl",
+      "script": "scripts/run_ppm.py",
+      "scope": "PPM 参考实现：论文条件方形/矩形源蒙特卡洛与归档 Tetris 同输入对照"
+    },
+    {
+      "id": "rearrangement-ppm-budget",
+      "direction": "rearrangement",
+      "environment": "../control/.deps/bk98",
+      "script": "scripts/ppm_budget.py",
+      "scope": "按图 5 的试次数比较本地两种确定性调度与论文拟合值。"
+    },
+    {
+      "id": "rearrangement-ppm-columns",
+      "direction": "rearrangement",
+      "environment": ".venv-rl",
+      "script": "scripts/ppm_columns.py",
+      "scope": "在已有 5,000 个相同输入上比较走廊调度和同列并行补足。"
+    },
+    {
+      "id": "rearrangement-ppm-markers",
+      "direction": "rearrangement",
+      "environment": ".venv-rl",
+      "script": "scripts/ppm_markers.py",
+      "scope": "按正式 PDF 中的十个规模模拟两种源，每组 1,000 次，比较步数与位移的均值和标准差。"
+    },
+    {
+      "id": "rearrangement-ppm-rectangular",
+      "direction": "rearrangement",
+      "environment": "../control/.deps/bk98",
+      "script": "scripts/ppm_rectangular.py",
+      "scope": "对原有 500 组初态逐批检查无碰撞搬运，另以两个尺寸各 1,000 例对照图 5。"
+    },
+    {
+      "id": "rearrangement-ppm-shortage",
+      "direction": "rearrangement",
+      "environment": "../control/.deps/bk98",
+      "script": "scripts/ppm_shortage.py",
+      "scope": "按原图十个尺寸计算原子总数充足时的逐行缺额矩，独立模拟 21 万个初态。"
+    },
+    {
+      "id": "rearrangement-ppm-square",
+      "direction": "rearrangement",
+      "environment": "../control/.deps/bk98",
+      "script": "scripts/ppm_square.py",
+      "scope": "在 500 个方形初态上独立回放保序调度，按规模与图 5 的步数、总位移拟合比较。"
+    },
+    {
+      "id": "rearrangement-ppo",
+      "direction": "rearrangement",
+      "environment": ".venv-rl",
+      "script": "scripts/run_ppo.py",
+      "scope": "SB3 PPO 论文参考环境、短程训练与留出初态评估"
+    },
+    {
+      "id": "rearrangement-ppo-astar",
+      "direction": "rearrangement",
+      "environment": "../control/.deps/bk98",
+      "script": "scripts/ppo_astar.py",
+      "scope": "在八个规模各搜索 1,000 个独立初态，按相邻移动次数对照表 3。"
+    },
+    {
+      "id": "rearrangement-ppo-comparison",
+      "direction": "rearrangement",
+      "environment": ".venv-rl",
+      "script": "scripts/run_ppo_comparison.py",
+      "scope": "复用已有 PPO 权重续训、按论文口径评估，并与 SciPy 定向匹配和相邻移动调度对照"
+    },
+    {
+      "id": "rearrangement-ppo-exact",
+      "direction": "rearrangement",
+      "environment": "../control/.deps/bk98",
+      "script": "scripts/ppo_exact.py",
+      "scope": "对八个规模求总体可达率和最少移动数的前两阶矩，与 8,000 个原有初态逐例比较。"
+    },
+    {
+      "id": "rearrangement-ppo-loading",
+      "direction": "rearrangement",
+      "environment": ".venv-rl",
+      "script": "scripts/ppo_loading.py",
+      "scope": "按左右两半的装载数计算最短合法移动的均值和标准差，比较独立装载与固定总数。"
     },
     {
       "id": "rearrangement-ppo-long",
@@ -2933,18 +2837,128 @@
       "scope": "汇总四组 PPO 续训至 139,264 步的确定性/随机成功率与搬运数，对照 Table 3。"
     },
     {
-      "id": "control-qudit-snap-search100",
-      "direction": "control",
-      "environment": "../compilation/.venv",
-      "script": "scripts/qudit_snap_pareto.py",
-      "scope": "汇总 100 配置 SNAP MLP 搜索的开发集 Pareto 前沿。"
+      "id": "rearrangement-ppo-method-comparison",
+      "direction": "rearrangement",
+      "environment": ".venv-rl",
+      "script": "scripts/run_ppo_method_comparison.py",
+      "scope": "同一权重和Adam状态、相同预算，对照argmax采集与一步TD价值目标，并检查BatchNorm模式差异"
     },
     {
-      "id": "control-qudit-snap-search100-finetune",
-      "direction": "control",
-      "environment": "../compilation/.venv",
-      "script": "scripts/qudit_snap_search_finetune.py",
-      "scope": "对 100 配置搜索的 11 个开发集 Pareto 点做 10 轮物理微调并对照 Table 1。"
+      "id": "rearrangement-ppo-sampling",
+      "direction": "rearrangement",
+      "environment": ".venv-rl",
+      "script": "scripts/ppo_sampling.py",
+      "scope": "对 1,000 回合最短路均值求单侧概率上界，分开失败记零和仅可达两种统计。"
+    },
+    {
+      "id": "rearrangement-qrm-cycles",
+      "direction": "rearrangement",
+      "environment": ".venv-rl",
+      "script": "scripts/qrm_cycles.py",
+      "scope": "读取五档矢量图点，在 250 MHz 下按四轮移位模拟两种单行时延。"
+    },
+    {
+      "id": "rearrangement-qrm-inverse",
+      "direction": "rearrangement",
+      "environment": ".venv-rl",
+      "script": "scripts/qrm_inverse.py",
+      "scope": "从翻转后的阵列出发，按图 6 的移位规则，逐象限搜索同时最接近两帧的命令并回放。"
+    },
+    {
+      "id": "rearrangement-qrm-parallel",
+      "direction": "rearrangement",
+      "environment": "../control/.deps/bk98",
+      "script": "scripts/qrm_parallel.py",
+      "scope": "穷举 4×4 象限全部 65,536 个初态，比较四轮固定扫描和按初态选取的最短并行调度。"
+    },
+    {
+      "id": "rearrangement-qrm-pipeline",
+      "direction": "rearrangement",
+      "environment": ".venv-rl",
+      "script": "scripts/qrm_pipeline.py",
+      "scope": "区分物理移位和读取槽位，用图 6a 推算图 6b。"
+    },
+    {
+      "id": "rearrangement-qrm-reachable",
+      "direction": "rearrangement",
+      "environment": "../control/.deps/bk98",
+      "script": "scripts/qrm_reachable.py",
+      "scope": "枚举 4×4 象限的全部初态，比较固定调度、任意允许调度和供给条件。"
+    },
+    {
+      "id": "rearrangement-qrm-schedule",
+      "direction": "rearrangement",
+      "environment": ".venv-rl",
+      "script": "scripts/qrm_schedule.py",
+      "scope": "从论文五帧读取 320 个格子，前推分区、翻转和两轮移动，检查每帧原子数。"
+    },
+    {
+      "id": "rearrangement-qrm-supply",
+      "direction": "rearrangement",
+      "environment": "../control/.deps/bk98",
+      "script": "scripts/qrm_supply.py",
+      "scope": "穷举 65,536 个小象限初态，再用相同的 100 块整板比较单向配对上界和固定使能调度。"
+    },
+    {
+      "id": "rearrangement-tetris",
+      "direction": "rearrangement",
+      "environment": ".venv-rl",
+      "script": "scripts/run_tetris.py",
+      "scope": "第三方 Tetris 行列并行规划，按论文位移定义与同输入 SciPy 顺序距离对照",
+      "upstream": {
+        "url": "https://github.com/tim4431/aod_vs_ripa.git",
+        "commit": "659a4de322a66cb072fe46df3c7ac2c5fb3f8e9a",
+        "license": "MIT"
+      }
+    },
+    {
+      "id": "rearrangement-tetris-fit",
+      "direction": "rearrangement",
+      "environment": "../control/.deps/bk98",
+      "script": "scripts/tetris_fit.py",
+      "scope": "重新拟合 28 个原图均值和归档仿真，用正权最小二乘的必要条件检查虚线。"
+    },
+    {
+      "id": "rearrangement-tetris-loading",
+      "direction": "rearrangement",
+      "environment": ".venv-rl",
+      "script": "scripts/tetris_loading.py",
+      "scope": "从 27 组独立初态的不足次数反推共同装载率，比较正文 0.18% 所需装载率。"
+    },
+    {
+      "id": "rearrangement-tetris-paired",
+      "direction": "rearrangement",
+      "environment": ".venv-rl",
+      "script": "scripts/tetris_paired.py",
+      "scope": "按生成种子检查 28 点的初态复用，修正不足率尾概率。"
+    },
+    {
+      "id": "rearrangement-tetris-reservoir",
+      "direction": "rearrangement",
+      "environment": "../control/.deps/bk98",
+      "script": "scripts/tetris_reservoir.py",
+      "scope": "比较 28 个原阵列尺寸的超几何和二项装载，保留每格 50% 的原子概率。"
+    },
+    {
+      "id": "rearrangement-tetris-supply",
+      "direction": "rearrangement",
+      "environment": "../control/.deps/bk98",
+      "script": "scripts/tetris_supply.py",
+      "scope": "用二项分布和对数域卷积，复算 28 个规模在搬运前原子不足的概率。"
+    },
+    {
+      "id": "rearrangement-tetris-timing",
+      "direction": "rearrangement",
+      "environment": ".venv-rl",
+      "script": "scripts/run_tetris_timing.py",
+      "scope": "复用已归档 Tetris 计划与独立分配，按原文 §III 常数换算顺序串行与 Tetris 时间对照及规模标度"
+    },
+    {
+      "id": "rearrangement-tetris-transport",
+      "direction": "rearrangement",
+      "environment": ".venv-rl",
+      "script": "scripts/run_tetris_transport.py",
+      "scope": "复用已归档 Tetris 计划，分析连续间距、多余原子阻挡与运动段时间"
     }
   ]
 }
