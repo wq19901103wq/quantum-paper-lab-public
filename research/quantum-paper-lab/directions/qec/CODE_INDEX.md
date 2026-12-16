@@ -5369,6 +5369,76 @@ Compare the entropy decomposition with two independent exact routines.
 
 
 
+## [fern_independent.py](scripts/fern_independent.py)
+
+Fern--Whaley Table VI: independent X/Z noise, exact and unsampled.
+
+Reuse the earlier independent-Pauli finite syndrome distribution and stable
+binary-entropy helper.  Paper thresholds are comparison targets, never root
+initializers.
+
+### `phase_flip_entropy(outer, q)`
+
+H(logical outer bit|outer syndrome) for iid phase flips.
+
+At syndrome distance k the two complementary branches have joint masses
+q^k(1-q)^(outer-k) and q^(outer-k)(1-q)^k.
+
+### `logical_parity_information(inner, outer, p, details=False, tolerance=ENTROPY_TOLERANCE)`
+
+1-H(parity|inner syndromes), as a positive controlled-tail series.
+
+### `logical_residual(inner, outer, p, details=False, tolerance=ENTROPY_TOLERANCE)`
+
+H(X,Z|S)-1 without rounding a long-code parity entropy to one.
+
+### `logical_conditional_entropy(inner, outer, p, details=False)`
+
+Average H(X,Z|all syndromes); use logical_residual for root signs.
+
+### `threshold(inner, outer)`
+
+Bisect H(X,Z|S)-1 on the fixed low-noise bracket.
+
+### `threshold.residual(p)`
+
+
+
+### `shannon_entropy(probabilities)`
+
+
+
+### `finite_entropy(inner, outer, p)`
+
+Independent finite sum over ordered inner and outer syndromes.
+
+This does not call the moment series or the accelerated X/Z formulas.
+It is intended only for small codes in the numerical cross-check.
+
+### `scan_outer_lengths(inner, table_outer, reference_p)`
+
+Screen all 256 lengths at p*, then root every possible improver.
+
+### `comparison_row(inner, outer, paper_percent, calculated_p, scan=None)`
+
+
+
+### `small_scale_cross_check()`
+
+
+
+### `calculate()`
+
+
+
+### `write_results(output, result)`
+
+
+
+### `main()`
+
+
+
 ## [fern_whaley.py](scripts/fern_whaley.py)
 
 Exact syndrome-entropy thresholds for Fern & Whaley Table III.

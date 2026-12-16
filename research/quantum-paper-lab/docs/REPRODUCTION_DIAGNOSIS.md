@@ -1357,3 +1357,5 @@ AtomFlow 原文表 I 的重排与出包耗时为 22.3 ms（100 MHz 下 2,230,000
 **先拼接原图线段，再逐点识别重描的路径。** Rahn 等的 MATLAB 图把相对位移按栈顺序保存。初稿在走完一段后用当前横坐标判断整条线是否结束，拼接时同一横坐标出现了冲突的纵坐标。改为检查已收集的点是否到达左边界，段间共享顶点只计一次。图 5 的第四层曲线有两次完整描画，1,201 个坐标逐一相等，故只计一次。最后用全网格对照仿真，单独枚举二阶错误确认近似系数。 [原文对照](../directions/qec/RAHN_CURVES_COMPARISON.md) · [逐项差值](../directions/qec/results/rahn-curves-20261217/comparison.csv)
 
 **陡峭曲线上，横轴取整和线宽的方向都会影响差值。** Shor 与 Smolin 图 3 在已分析的实线首段之外还有 182 个超差点。把横轴半单位的误差换到对数纵轴，连同纵轴取整和竖直半线宽只能覆盖 51 个。改算二维距离并保留取整范围，仍有 86 个点无法解释，其中 81 个为虚线中点。不能把图面相交当作原函数值达标。[原文对照](../directions/qec/SHOR_SMOLIN_COMPARISON.md) · [逐点诊断](../directions/qec/results/shor-smolin-20261217/geometry.csv)
+
+**长码的逻辑熵可能在浮点数中提前等于 1。** Fern 与 Whaley 表 VI 的独立噪声下，将熵减一写成相位条件熵减逻辑奇偶信息。在内码长 1、外码长 7 的阈值处，外码长 256 的熵显示为 1，稳定计算的残差下界仍为正，约 6.96×10⁻⁵³。以级数余项检查符号，再用 3,081 项有限求和核对 5 位内码配 77 位外码的最优点。初版把一张表通过写成了整篇通过，已将表格、搜索范围与整篇状态分开。 [原文对照](../directions/qec/FERN_INDEPENDENT_COMPARISON.md) · [逐项差值](../directions/qec/results/fern-independent-20261217/comparison.csv)

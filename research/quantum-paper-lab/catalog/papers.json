@@ -5691,27 +5691,29 @@
       "paper_reproduced": false,
       "code": [],
       "author_code_status": "not_confirmed",
-      "reusable_part": "对三类噪声逐码长求条件逻辑熵为一比特的根，另算无限码长临界值。 保留全部综合征，对照五位内码、不同外码长度的阈值和直接散列基线。",
-      "missing_conditions": "直接散列的退极化阈值和两个无限长阈值超差。 图 2 与表 V 在外码长 51 处不相容。未覆盖追加五比特完美码的蒙特卡洛。",
-      "comparison_notes": "第 5 页表 III、第 7 页命题 3。判据与预算见随运行保存的 protocol.md。 第 5 页图 2、第 6 页表 V 前五行。",
+      "reusable_part": "对三类噪声逐码长求条件逻辑熵为一比特的根，另算无限码长临界值。 保留全部综合征，对照五位内码、不同外码长度的阈值和直接散列基线。 依次比较 1 至 8 位内码的最优相位翻转外码和直接散列基线。",
+      "missing_conditions": "直接散列的退极化阈值和两个无限长阈值超差。 图 2 与表 V 在外码长 51 处不相容。未覆盖追加五比特完美码的蒙特卡洛。 表 VI 未列搜索上限。本地最优性限于外码长度 1 至 256。",
+      "comparison_notes": "第 5 页表 III、第 7 页命题 3。判据与预算见随运行保存的 protocol.md。 第 5 页图 2、第 6 页表 V 前五行。 第 6 页表 VI 及独立噪声段。",
       "sources": [
         {
           "id": "arxiv:0708.1597",
           "type": "preprint",
           "url": "https://arxiv.org/pdf/0708.1597v3",
           "version": "arXiv:0708.1597v3，2008-10-08",
-          "location": "第 5 页表 III、第 7 页命题 3、第 5 页图 2、第 6 页表 V 前五行"
+          "location": "第 5 页表 III、第 7 页命题 3、第 5 页图 2、第 6 页表 V 前五行、第 6 页表 VI 及独立噪声段"
         }
       ],
       "document_ids": [
         "fern-whaley-comparison",
-        "fern-depolarizing-comparison"
+        "fern-depolarizing-comparison",
+        "fern-independent-comparison"
       ],
       "experiments": [
         "qec-fern-whaley",
-        "qec-fern-depolarizing"
+        "qec-fern-depolarizing",
+        "qec-fern-independent"
       ],
-      "implementation_summary": "表 III 有 27/30 格达标。三类信道在 n=1…9 的最高阈值分别来自 n=5、7、1。 表 V 前五行中四行达标。外码长 51 时阈值为 6.37338273005%，图 2 的 81 点中 10 点达标。"
+      "implementation_summary": "表 III 有 27/30 格达标。三类信道在 n=1…9 的最高阈值分别来自 n=5、7、1。 表 V 前五行中四行达标。外码长 51 时阈值为 6.37338273005%，图 2 的 81 点中 10 点达标。 表 VI 的八行阈值和散列基线均达标。扫描外码长 1 至 256，八组最优长度与原表一致。最高阈值为 11.274584341976%。"
     },
     {
       "id": "arxiv:quant-ph/0409084",

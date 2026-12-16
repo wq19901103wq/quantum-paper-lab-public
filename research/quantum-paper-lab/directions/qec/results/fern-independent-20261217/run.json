@@ -1,0 +1,51 @@
+{
+  "experiment": {
+    "id": "qec-fern-independent",
+    "direction": "qec",
+    "environment": ".venv",
+    "script": "scripts/fern_independent.py",
+    "scope": "依次比较 1 至 8 位内码的最优相位翻转外码和直接散列基线。"
+  },
+  "date": "2026-12-17",
+  "status": "passed",
+  "status_scope": "execution",
+  "exit_code": 0,
+  "paper_id": "arxiv:0708.1597",
+  "paper_reproduced": false,
+  "scope": "依次比较 1 至 8 位内码的最优相位翻转外码和直接散列基线。",
+  "result": "表 VI 的八行阈值和散列基线均达标。扫描外码长 1 至 256，八组最优长度与原表一致。最高阈值为 11.274584341976%。",
+  "limitations": "表 VI 未列搜索上限。本地最优性限于外码长度 1 至 256。",
+  "python": "Python 3.11.15",
+  "dependencies": "Python standard library",
+  "command": [
+    "python3",
+    "-B",
+    "scripts/fern_independent.py",
+    "--output",
+    "replay/fern-independent/metrics.json"
+  ],
+  "test_command": [
+    "python3",
+    "-B",
+    "-m",
+    "unittest",
+    "discover",
+    "-s",
+    "tests",
+    "-p",
+    "test_fern_independent.py"
+  ],
+  "source_pdf_sha256": "931f38c6798ddbb80e069b4bb427a050d74e464dee62a3318f36a9031f438a26",
+  "sha256": {
+    "scripts/fern_independent.py": "5d71b3ab916c59cb11cf8f4ce6dc35cdbe9052eb952ec4b6ab4e4f82ebf6c076",
+    "tests/test_fern_independent.py": "1a57b2f9aba70b6097ea9ddcfbe46fd4838d0c6b9b16a6ffeb56f93064572b35",
+    "results/fern-independent-20261217/metrics.json": "c1a08536c341eccce0c2dd655b23f13a446dfde85148583c5942f5b5e7ea66ab",
+    "results/fern-independent-20261217/comparison.csv": "3c2a2adccce8c5beeee729ea9f838faf54cc004ebba6ff55b8fd792fc3370eef",
+    "results/fern-independent-20261217/protocol.md": "87c40430429b744f2a4292c28d903de7be4ec0b56a10250ba8b1d0f4e4a2c677",
+    "scripts/fern_whaley.py": "2699a842a4e6cc4c15e2f303c89471091bb265a9f96723e2f581baabc3eb3cec",
+    "scripts/fern_depolarizing.py": "48c77ae38147cbc456a8d567bdaafc18f4c54b074ccc8a0300e3c13fd1d16d30",
+    "scripts/cat_capacity.py": "f665914bb3917154cf1b4eea489ec523841da300f108898fd67bd086f43da01a",
+    "scripts/smith_smolin.py": "1040d33b6ac68ed0cd1e764aec4bb589d5d24833c7c28061c3093227c76d9fb1"
+  },
+  "reproduction_guide": "FERN_INDEPENDENT_COMPARISON.md"
+}

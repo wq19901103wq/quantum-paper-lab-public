@@ -6449,6 +6449,17 @@
         "noise-qec",
         "reproduction-methods"
       ]
+    },
+    {
+      "id": "fern-independent-comparison",
+      "path": "directions/qec/FERN_INDEPENDENT_COMPARISON.md",
+      "title": "Fern 与 Whaley，独立位相噪声下的级联码",
+      "category": "implementation",
+      "summary": "依次比较 1 至 8 位内码的最优相位翻转外码和直接散列基线。",
+      "topic_ids": [
+        "noise-qec",
+        "reproduction-methods"
+      ]
     }
   ],
   "search_goal_groups": [
@@ -10368,7 +10379,8 @@
         "shor-smolin-comparison",
         "fern-adaptive-comparison",
         "fern-depolarizing-comparison",
-        "rahn-curves-comparison"
+        "rahn-curves-comparison",
+        "fern-independent-comparison"
       ],
       "relations": [
         {
@@ -10990,6 +11002,11 @@
           "catalog": "runs",
           "id": "qec-rahn-curves",
           "reason": "对照三位位翻转码、Shor 码和未编码信道，检查四层级联与单层映射的交点。"
+        },
+        {
+          "catalog": "runs",
+          "id": "qec-fern-independent",
+          "reason": "依次比较 1 至 8 位内码的最优相位翻转外码和直接散列基线。"
         }
       ]
     },
@@ -12666,7 +12683,8 @@
         "shor-smolin-comparison",
         "fern-adaptive-comparison",
         "fern-depolarizing-comparison",
-        "rahn-curves-comparison"
+        "rahn-curves-comparison",
+        "fern-independent-comparison"
       ],
       "relations": [
         {
@@ -13928,6 +13946,11 @@
           "catalog": "runs",
           "id": "qec-rahn-curves",
           "reason": "对照三位位翻转码、Shor 码和未编码信道，检查四层级联与单层映射的交点。"
+        },
+        {
+          "catalog": "runs",
+          "id": "qec-fern-independent",
+          "reason": "依次比较 1 至 8 位内码的最优相位翻转外码和直接散列基线。"
         }
       ]
     },
@@ -31488,11 +31511,12 @@
         "K. Birgitta Whaley"
       ],
       "url": "https://arxiv.org/abs/0708.1597",
-      "read_scope": "选读第 5 页表 III、第 7 页命题 3。、第 5 页图 2、第 6 页表 V 前五行",
+      "read_scope": "选读第 5 页表 III、第 7 页命题 3。、第 5 页图 2、第 6 页表 V 前五行、第 6 页表 VI 及独立噪声段",
       "paper_id": "arxiv:0708.1597",
       "document_ids": [
         "fern-whaley-comparison",
-        "fern-depolarizing-comparison"
+        "fern-depolarizing-comparison",
+        "fern-independent-comparison"
       ],
       "version": "arXiv:0708.1597v3，2008-10-08",
       "reading_level": "selected-sections",
