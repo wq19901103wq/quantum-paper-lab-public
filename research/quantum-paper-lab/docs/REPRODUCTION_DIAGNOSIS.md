@@ -1375,3 +1375,5 @@ AtomFlow 原文表 I 的重排与出包耗时为 22.3 ms（100 MHz 下 2,230,000
 **总映射相同也要逐串检查恢复算符。** Fern 的两层例子中，初稿误用 XXII 翻转逻辑类，导致优化标签成了 IIXI。改为全局 XXXX 后得到原文的 IIIX，并在全部 16 个错误串上检查恢复作用。表 II 初稿直接共轭投影还漏了 XI 行 YY 项的负号，物理错误枚举修正了该项。原文 Δ 左式的 II 与同一综合征要求的 IX 在指定输入下相等，用恒等信道即可区分。 [原文对照](../directions/qec/FERN_RECOVERY_COMPARISON.md) · [逐项差值](../directions/qec/results/fern-recovery-20261217/comparison.csv)
 
 **引文中的阈值要换回同一种错误概率。** Fern 与 Whaley 表 IV 的 3 in 19 与 Smith 和 Smolin 的总错误率 0.19086 相符，但同页正文所写的 6.32% 超差。两种算法都显示该点的每码块相干信息仍有 +0.00244935 比特。初次整理把散列基线标在图 2 图注，核对原页后已改为表 IV 表注。 [原文对照](../directions/qec/FERN_OPTIMAL_COMPARISON.md) · [逐项差值](../directions/qec/results/fern-optimal-20261217/comparison.csv)
+
+**放大图要单独量线宽。** Fern 与 Whaley 图 3 左图交点通过 5/5，右图仅 1/5。把放大图散列线的两端固定在原横坐标，重算理论纵坐标再插值，交点只偏了 +0.00112650 个百分点，原图却偏了 +0.00330904 个百分点。即使没有码长切换，仍有不能用折线插值解释的部分。 [原文对照](../directions/qec/FERN_GEOMETRY_COMPARISON.md) · [逐项差值](../directions/qec/results/fern-geometry-20261217/comparison.csv)

@@ -1,0 +1,53 @@
+{
+  "experiment": {
+    "id": "qec-fern-geometry",
+    "direction": "qec",
+    "environment": ".venv",
+    "script": "scripts/fern_geometry.py",
+    "scope": "读取两幅图的对称线交点，重算放大图各交点两侧的理论端点。"
+  },
+  "date": "2026-12-17",
+  "status": "passed",
+  "status_scope": "execution",
+  "exit_code": 0,
+  "paper_id": "arxiv:0708.1597",
+  "paper_reproduced": false,
+  "scope": "读取两幅图的对称线交点，重算放大图各交点两侧的理论端点。",
+  "result": "图 3 概览的五条线全部相容，放大图仅一条相容。散列线插值解释了约 34% 的偏移。",
+  "limitations": "沿用表 VI 的三个根。图 3 对称线上的完整码长搜索及整条曲线未完成。",
+  "python": "Python 3.11.15",
+  "dependencies": "Python standard library",
+  "command": [
+    "python3",
+    "-B",
+    "scripts/fern_geometry.py",
+    "--output",
+    "replay/fern-geometry/metrics.json"
+  ],
+  "test_command": [
+    "python3",
+    "-B",
+    "-m",
+    "unittest",
+    "discover",
+    "-s",
+    "tests",
+    "-p",
+    "test_fern_geometry.py"
+  ],
+  "source_pdf_sha256": "931f38c6798ddbb80e069b4bb427a050d74e464dee62a3318f36a9031f438a26",
+  "sha256": {
+    "scripts/fern_geometry.py": "8acf56bbaf29d55109ee7f3e93cf46e866e6bb31fb3a8d5896d9ef0ce13e9d5d",
+    "tests/test_fern_geometry.py": "444535204af19b36b063b36c3f3c74fbca0074a4ed41a5b642f74a3ceb28dfb2",
+    "results/fern-geometry-20261217/metrics.json": "e880ee1ad77bb4ec4a2cb068514e01f50a4a2a1a2a6ccefb30aa9ef7a242243b",
+    "results/fern-geometry-20261217/comparison.csv": "644802e46a97572eba9016b19034262f624a591f1b085b5f7797a708d693beca",
+    "results/fern-geometry-20261217/protocol.md": "7b7cb722e1fff168247c128cfe7bf1023542a8a82897c7a7058584f60e81625f",
+    "scripts/fern_independent.py": "5d71b3ab916c59cb11cf8f4ce6dc35cdbe9052eb952ec4b6ab4e4f82ebf6c076",
+    "scripts/fern_depolarizing.py": "48c77ae38147cbc456a8d567bdaafc18f4c54b074ccc8a0300e3c13fd1d16d30",
+    "scripts/fern_whaley.py": "2699a842a4e6cc4c15e2f303c89471091bb265a9f96723e2f581baabc3eb3cec",
+    "scripts/cat_capacity.py": "f665914bb3917154cf1b4eea489ec523841da300f108898fd67bd086f43da01a",
+    "scripts/smith_smolin.py": "1040d33b6ac68ed0cd1e764aec4bb589d5d24833c7c28061c3093227c76d9fb1",
+    "results/fern-independent-20261217/comparison.csv": "3c2a2adccce8c5beeee729ea9f838faf54cc004ebba6ff55b8fd792fc3370eef"
+  },
+  "reproduction_guide": "FERN_GEOMETRY_COMPARISON.md"
+}
