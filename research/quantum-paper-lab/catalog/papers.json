@@ -5791,25 +5791,27 @@
       "paper_reproduced": false,
       "code": [],
       "author_code_status": "not_confirmed",
-      "reusable_part": "在相同物理信道下比较两组级联重复码与散列、单层和双层三条基线。",
-      "missing_conditions": "单层五比特码基线超差。该线与 5 in 1 的原图容差区间不相交。图 1 未复现。",
-      "comparison_notes": "第 2 页式 (5)–(6)、第 3 页图 2 及相邻正文。判据与预算见随运行保存的 protocol.md。",
+      "reusable_part": "在相同物理信道下比较两组级联重复码与散列、单层和双层三条基线。 以独立退极化噪声计算图 2 两类重复码的最优外码长，对有限段逐项定界，再排除更长码。",
+      "missing_conditions": "单层五比特码基线超差。该线与 5 in 1 的原图容差区间不相交。图 1 未复现。 只适用于固定的两层重复码族。图 2 单层五位码基线仍超差，作者作图精度未知。图 1 未计入。",
+      "comparison_notes": "第 2 页式 (5)–(6)、第 3 页图 2 及相邻正文。判据与预算见随运行保存的 protocol.md。 第 3 页图 2、正文的 5 in 25 推测与源图三条基线。",
       "sources": [
         {
           "id": "arxiv:quant-ph/0604107",
           "type": "preprint",
           "url": "https://arxiv.org/pdf/quant-ph/0604107v2",
           "version": "arXiv:quant-ph/0604107v2，2006-12-23",
-          "location": "第 2 页式 (5)–(6)、第 3 页图 2 及相邻正文"
+          "location": "第 2 页式 (5)–(6)、第 3 页图 2 及相邻正文、第 3 页图 2、正文的 5 in 25 推测与源图三条基线"
         }
       ],
       "document_ids": [
-        "smith-smolin-comparison"
+        "smith-smolin-comparison",
+        "smith-outer-comparison"
       ],
       "experiments": [
-        "qec-smith-smolin"
+        "qec-smith-smolin",
+        "qec-smith-outer"
       ],
-      "implementation_summary": "图 2 两族重复码的 44 个折点、正文两个约数和三条基线中的两条达标。扫描范围内最高阈值分别位于外码长 19 和 16。"
+      "implementation_summary": "图 2 两族重复码的 44 个折点、正文两个约数和三条基线中的两条达标。扫描范围内最高阈值分别位于外码长 19 和 16。 三位、五位内码的唯一最优外码长分别是 19、51。五位内码从 16 到 51 的阈值连续上升，超过正文推测的约 25。三条水平线按五位小数绘图可解释原图位置。"
     },
     {
       "id": "arxiv:quant-ph/0206061",

@@ -2530,6 +2530,13 @@
       "scope": "把从原图得到的共同阈值用于三次本地训练，按相同轮次比较码距 13 和 15。"
     },
     {
+      "id": "qec-smith-outer",
+      "direction": "qec",
+      "environment": ".venv",
+      "script": "scripts/smith_outer.py",
+      "scope": "以独立退极化噪声计算图 2 两类重复码的最优外码长，对有限段逐项定界，再排除更长码。"
+    },
+    {
       "id": "qec-smith-smolin",
       "direction": "qec",
       "environment": ".venv",

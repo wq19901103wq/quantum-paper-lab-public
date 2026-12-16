@@ -1,0 +1,63 @@
+{
+  "experiment": {
+    "id": "qec-smith-outer",
+    "direction": "qec",
+    "environment": ".venv",
+    "script": "scripts/smith_outer.py",
+    "scope": "以独立退极化噪声计算图 2 两类重复码的最优外码长，对有限段逐项定界，再排除更长码。"
+  },
+  "date": "2026-12-17",
+  "status": "passed",
+  "status_scope": "execution",
+  "exit_code": 0,
+  "paper_id": "arxiv:quant-ph/0604107",
+  "paper_reproduced": false,
+  "scope": "以独立退极化噪声计算图 2 两类重复码的最优外码长，对有限段逐项定界，再排除更长码。",
+  "result": "三位、五位内码的唯一最优外码长分别是 19、51。五位内码从 16 到 51 的阈值连续上升，超过正文推测的约 25。三条水平线按五位小数绘图可解释原图位置。",
+  "limitations": "只适用于固定的两层重复码族。图 2 单层五位码基线仍超差，作者作图精度未知。图 1 未计入。",
+  "python": "Python 3.11.15",
+  "dependencies": "Python standard library; Matplotlib 3.9.4 for the optional plot",
+  "command": [
+    "python3",
+    "-B",
+    "scripts/smith_outer.py",
+    "--output",
+    "replay/smith-outer/metrics.json"
+  ],
+  "test_command": [
+    "python3",
+    "-B",
+    "-m",
+    "unittest",
+    "discover",
+    "-s",
+    "tests",
+    "-p",
+    "test_smith_outer.py"
+  ],
+  "source_pdf_sha256": "7a15907271d31a6351c085bebc61c8902e4c574ddae186a211aa5d6ff40ac496",
+  "sha256": {
+    "scripts/smith_outer.py": "8718eb907b615840e2b7d985ed0f4a5c2b8aeddb0915f2fd88bc684953d97fab",
+    "tests/test_smith_outer.py": "5b2d4fa2b0ec9157f0edbf2a98d4b4051d789336b18afe272895d32da8580bd0",
+    "results/smith-outer-20261217/metrics.json": "0bbbed156dba50ba15b488f16c8c6d0d2f09f99721791586d6b1bc396bffab40",
+    "results/smith-outer-20261217/comparison.csv": "3850fec4daaa0516e65b9aa5ec877b47d0d99a6ac9004b8240b00077a3717536",
+    "results/smith-outer-20261217/protocol.md": "ae0c7dc1c5c79a56ce1758a7c14b159ff0c4352f2270c7eedb3be0e6f4e5fde8",
+    "scripts/fern_optimal.py": "69813573883daa6c8fa6d0fddca00f78905caa46e468bef23810181cd6c0d78f",
+    "scripts/fern_depolarizing.py": "48c77ae38147cbc456a8d567bdaafc18f4c54b074ccc8a0300e3c13fd1d16d30",
+    "scripts/fern_whaley.py": "2699a842a4e6cc4c15e2f303c89471091bb265a9f96723e2f581baabc3eb3cec",
+    "scripts/smith_smolin.py": "1040d33b6ac68ed0cd1e764aec4bb589d5d24833c7c28061c3093227c76d9fb1",
+    "scripts/cat_capacity.py": "f665914bb3917154cf1b4eea489ec523841da300f108898fd67bd086f43da01a",
+    "results/smith-smolin-20261217/comparison.csv": "0a98f3ba73b9e7ab022add837aeb2da299251d4a1b94359de0ed77ada185a5d2",
+    "results/fern-smoothing-20261217/metrics.json": "459fa05fe3a88230f115a8504c5dd0728e74824925eb40c44f7981f86d8dcae5",
+    "results/smith-outer-20261217/comparison.png": "330e3cb8776e80a496f2596e748bb4ac0f60aafa2ea49926ed156202146e77eb"
+  },
+  "reproduction_guide": "SMITH_OUTER_COMPARISON.md",
+  "plot_command": [
+    "python3",
+    "-B",
+    "scripts/smith_outer.py",
+    "--output",
+    "replay/smith-outer/metrics.json",
+    "--plot"
+  ]
+}
