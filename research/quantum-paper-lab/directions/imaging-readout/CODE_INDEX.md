@@ -306,6 +306,58 @@ Enumerate E=1..SITES-1 shared by five methods and FP/FN per exposure.
 
 
 
+## [detection_excess.py](scripts/detection_excess.py)
+
+Residual tolerance test for Winklmann variance figures (standard library).
+
+### `number(x)`
+
+
+
+### `load_input(path)`
+
+
+
+### `midrange(v)`
+
+
+
+### `limit_ids(ids, v, lo, hi)`
+
+
+
+### `solve_joint(g)`
+
+
+
+### `solve_empty(g)`
+
+
+
+### `det3(a, b, c)`
+
+
+
+### `origin_minimax(q, s, y)`
+
+
+
+### `solve_difference(g)`
+
+
+
+### `build(data)`
+
+
+
+### `csv_rows(methods)`
+
+
+
+### `main()`
+
+
+
 ## [detection_fig11.py](scripts/detection_fig11.py)
 
 Local archived detection FP/FN vs arXiv:2409.16856v1 Fig. 11ab paper markers.

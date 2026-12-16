@@ -1,0 +1,48 @@
+{
+  "experiment": {
+    "id": "imaging-readout-detection-excess",
+    "direction": "imaging-readout",
+    "script": "scripts/detection_excess.py",
+    "environment": "../control/.deps/bk98"
+  },
+  "date": "2026-12-16",
+  "status": "passed",
+  "status_scope": "execution",
+  "paper_reproduced": false,
+  "exit_code": 0,
+  "scope": "对七种算法或参数设置检验共享读出偏差与占据位点额外的线性、二次曝光项。",
+  "result": "81×81 窗口下的空位方差可以用同一常数校正，但要同时解释占据方差，最小偏差仍达原图半线宽的 2.213 倍。",
+  "limitations": "三类残差模型均未解释全部曝光档，未确认原相机和拟合配置。",
+  "python": "Python 3.11.15",
+  "dependencies": "Python standard library",
+  "command": [
+    "python3",
+    "-B",
+    "scripts/detection_excess.py",
+    "--output",
+    "replay/detection-excess/metrics.json"
+  ],
+  "test_command": [
+    "python3",
+    "-B",
+    "-m",
+    "unittest",
+    "discover",
+    "-s",
+    "tests",
+    "-p",
+    "test_detection_excess.py"
+  ],
+  "sha256": {
+    "scripts/detection_excess.py": "584940c8b1946b9b27301f59e6f9cfc2014daa02d722df0b15dd06106a85a233",
+    "tests/test_detection_excess.py": "53d8731fd0d37ffef77d0a6417fd1dddb3349c4cc85264e44c3edee93df40c4a",
+    "results/detection-excess-20261216/comparison.csv": "04684423d9010f993dc6eca9c18a8c90bcca745f3b541e857ad52a925977f3ed",
+    "results/detection-excess-20261216/metrics.json": "6f53904875c77f72e0eeab972166ff35ec0c1584d4af7e9e6332167bead9f78d",
+    "results/detection-excess-20261216/protocol.md": "93f3db8af9bc501deb73203470999039844f84830e2899137a2b6a5c0661d1c2",
+    "results/detection-aperture-20261216/comparison.csv": "9a34717b0482e61e1888518de922434d167d72d4d2e06160dfcfefd665ef32c1"
+  },
+  "new_simulation_shots": 0,
+  "source_pdf_sha256": "39abc67000f6d112c5fb316d865dbe782f2e89efc5de73102e20d7e23f3fbac9",
+  "paper_id": "arxiv:2409.16856",
+  "reproduction_guide": "DETECTION_EXCESS_COMPARISON.md"
+}

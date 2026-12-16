@@ -219,6 +219,42 @@ Keep detailed per-cell values in CSV; JSON keeps concise evidence.
 
 
 
+## [atommovr_order.py](scripts/atommovr_order.py)
+
+Offline Fig.3 algorithm order; Python standard library only.
+
+### `fit(x, y)`
+
+Profile the weighted nonlinear objective; covariance scaled by RSS/(n-2).
+
+### `fit.profile(b)`
+
+
+
+### `load()`
+
+
+
+### `percentile(a, p)`
+
+
+
+### `interval(a)`
+
+
+
+### `summarize(draws)`
+
+
+
+### `analyze(reps=REPS)`
+
+
+
+### `main()`
+
+
+
 ## [atommovr_pairs.py](scripts/atommovr_pairs.py)
 
 Offline Fig.5c analysis; Python standard library, no pickle or simulation.

@@ -9480,6 +9480,54 @@ Simultaneous bounds on the shared start, optimum and both endpoints.
 
 
 
+## [sivak_transfer.py](scripts/sivak_transfer.py)
+
+Transfer existing common cutoffs to saved SPEED trajectories; stdlib only.
+
+### `load(path)`
+
+
+
+### `intervals(data, tol)`
+
+
+
+### `probes(bounds, xs)`
+
+For (a,b], test each allowed singleton and each intervening open cell.
+
+### `common(data, distances, cutoff=None)`
+
+
+
+### `slope(data, axis, source, d, times)`
+
+
+
+### `evaluate(data, times, distances)`
+
+
+
+### `limits(values)`
+
+
+
+### `summarize(data, bounds=None)`
+
+
+
+### `analyze()`
+
+
+
+### `analyze.compact(obj)`
+
+
+
+### `main()`
+
+
+
 ## [sivak_windows.py](scripts/sivak_windows.py)
 
 Fig. 5c, d13 to d15. Overlapping windows describe sensitivity, not independent runs.

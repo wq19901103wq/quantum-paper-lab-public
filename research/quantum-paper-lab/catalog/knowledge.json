@@ -6105,6 +6105,37 @@
       "topic_ids": [
         "neural-decoding"
       ]
+    },
+    {
+      "id": "sivak-transfer-comparison",
+      "path": "directions/qec/SIVAK_TRANSFER_COMPARISON.md",
+      "title": "Sivak 图 5c 的筛选阈值与规模效应",
+      "category": "implementation",
+      "summary": "把从原图得到的共同阈值用于三次本地训练，按相同轮次比较码距 13 和 15。",
+      "topic_ids": [
+        "noise-qec",
+        "reproduction-methods"
+      ]
+    },
+    {
+      "id": "atommovr-order-comparison",
+      "path": "directions/rearrangement/ATOMMOVR_ORDER_COMPARISON.md",
+      "title": "AtomMovr 图 3 与表 1 的三种算法排序",
+      "category": "implementation",
+      "summary": "按共享初态重算 1,800 次重排，比较六个规模下的时间和标度指数。",
+      "topic_ids": [
+        "rearrangement"
+      ]
+    },
+    {
+      "id": "detection-excess-comparison",
+      "path": "directions/imaging-readout/DETECTION_EXCESS_COMPARISON.md",
+      "title": "Winklmann 图 6、7、10 的成像方差",
+      "category": "implementation",
+      "summary": "对七种算法或参数设置检验共享读出偏差与占据位点额外的线性、二次曝光项。",
+      "topic_ids": [
+        "imaging-readout"
+      ]
     }
   ],
   "search_goal_groups": [
@@ -9976,7 +10007,8 @@
         "zen-fits-comparison",
         "mek-postselection-comparison",
         "bdsw-logical-comparison",
-        "dejmps-bell-comparison"
+        "dejmps-bell-comparison",
+        "sivak-transfer-comparison"
       ],
       "relations": [
         {
@@ -10533,6 +10565,11 @@
           "catalog": "runs",
           "id": "qec-dejmps-bell",
           "reason": "按勘误先做双边随机旋转，对所有目标分量至少为一半的 Bell 对角态比较两种方法的十轮留存率。"
+        },
+        {
+          "catalog": "runs",
+          "id": "qec-sivak-transfer",
+          "reason": "把从原图得到的共同阈值用于三次本地训练，按相同轮次比较码距 13 和 15。"
         }
       ]
     },
@@ -10728,7 +10765,8 @@
         "ppm-shortage-comparison",
         "atomflow-queue-comparison",
         "tetris-reservoir-comparison",
-        "cnn-consistency-comparison"
+        "cnn-consistency-comparison",
+        "atommovr-order-comparison"
       ],
       "relations": [
         {
@@ -11075,6 +11113,11 @@
           "catalog": "runs",
           "id": "rearrangement-cnn-consistency",
           "reason": "从图 6–8 核对横轴，按整数错位数检验四列百分数，重算表 2 时间比。"
+        },
+        {
+          "catalog": "runs",
+          "id": "rearrangement-atommovr-order",
+          "reason": "按共享初态重算 1,800 次重排，比较六个规模下的时间和标度指数。"
         }
       ]
     },
@@ -11115,7 +11158,8 @@
         "detection-counts-comparison",
         "detection-half-comparison",
         "detection-background-comparison",
-        "detection-aperture-comparison"
+        "detection-aperture-comparison",
+        "detection-excess-comparison"
       ],
       "relations": [
         {
@@ -11272,6 +11316,11 @@
           "catalog": "runs",
           "id": "imaging-readout-detection-aperture",
           "reason": "按 50% 装载重建 1,440 张图像，比较两种拟合窗口，补算半径 2 与两档 Wiener。"
+        },
+        {
+          "catalog": "runs",
+          "id": "imaging-readout-detection-excess",
+          "reason": "对七种算法或参数设置检验共享读出偏差与占据位点额外的线性、二次曝光项。"
         }
       ]
     },
@@ -12132,7 +12181,8 @@
         "zen-fits-comparison",
         "mek-postselection-comparison",
         "bdsw-logical-comparison",
-        "dejmps-bell-comparison"
+        "dejmps-bell-comparison",
+        "sivak-transfer-comparison"
       ],
       "relations": [
         {
@@ -13309,6 +13359,11 @@
           "catalog": "runs",
           "id": "qec-dejmps-bell",
           "reason": "按勘误先做双边随机旋转，对所有目标分量至少为一半的 Bell 对角态比较两种方法的十轮留存率。"
+        },
+        {
+          "catalog": "runs",
+          "id": "qec-sivak-transfer",
+          "reason": "把从原图得到的共同阈值用于三次本地训练，按相同轮次比较码距 13 和 15。"
         }
       ]
     },
@@ -18090,7 +18145,8 @@
         "atommovr-regions-comparison",
         "atommovr-transport-comparison",
         "atommovr-rounds-comparison",
-        "atommovr-axis-comparison"
+        "atommovr-axis-comparison",
+        "atommovr-order-comparison"
       ]
     },
     {
@@ -18119,7 +18175,8 @@
         "atommovr-regions-comparison",
         "atommovr-transport-comparison",
         "atommovr-rounds-comparison",
-        "atommovr-axis-comparison"
+        "atommovr-axis-comparison",
+        "atommovr-order-comparison"
       ]
     },
     {

@@ -1,0 +1,49 @@
+{
+  "experiment": {
+    "id": "qec-sivak-transfer",
+    "direction": "qec",
+    "script": "scripts/sivak_transfer.py",
+    "environment": "../control/.deps/bk98"
+  },
+  "date": "2026-12-16",
+  "status": "passed",
+  "status_scope": "execution",
+  "paper_reproduced": false,
+  "exit_code": 0,
+  "scope": "把从原图得到的共同阈值用于三次本地训练，按相同轮次比较码距 13 和 15。",
+  "result": "固定在第 220–330 轮时，按式 (8) 重算的原图学习速度下降 5.536%，本地下降 4.780%，相差 +0.756 个百分点。",
+  "limitations": "中段能拟合的共同阈值仍留下至少 1.509 个百分点的差距，未确认原训练参数和选点方法。",
+  "python": "Python 3.11.15",
+  "dependencies": "Python standard library",
+  "command": [
+    "python3",
+    "-B",
+    "scripts/sivak_transfer.py",
+    "--output",
+    "replay/sivak-transfer/metrics.json"
+  ],
+  "test_command": [
+    "python3",
+    "-B",
+    "-m",
+    "unittest",
+    "discover",
+    "-s",
+    "tests",
+    "-p",
+    "test_sivak_transfer.py"
+  ],
+  "sha256": {
+    "scripts/sivak_transfer.py": "f5a2dd32b3de124e4b7c13e251777fc933c546bf6cb7cb8baeb72dbf1e2c8608",
+    "tests/test_sivak_transfer.py": "70b78b1d568d905afdf45c2ed4e015ec85e820754ddb41d7f9b1bd389a303eb7",
+    "results/sivak-transfer-20261216/comparison.csv": "e4e3146aa5864bbe9797224215c5d930b5ca3077cc6f29fe97fa9eecec66626a",
+    "results/sivak-transfer-20261216/metrics.json": "79a3f8f2786e363b2b78ecbb8c18478c77c5f71f3a6524bf45d0224c6e4069e7",
+    "results/sivak-transfer-20261216/protocol.md": "ce74446fb3cc83e41c34e4e1204d188cd23e60026b556a7cd4bb0bc2c13337ed",
+    "results/rl-qec-speed-20261214/centres.csv": "5347f182a094ae002a1ea91fd62511f2512651de7c15a59c59a735112d771990",
+    "results/rl-qec-speed-20261214/extended/centres.csv": "2ad5d69b5b4c284a8cb529511ee4d6b0879643fbba380569a753e57296b187f4",
+    "results/sivak-cutoff-20261216/metrics.json": "b2783ee747f1347f588e45f6621bf8c1746b3a25a48fb10bb1ead2f717e94f68"
+  },
+  "new_simulation_shots": 0,
+  "paper_id": "arxiv:2511.08493",
+  "reproduction_guide": "SIVAK_TRANSFER_COMPARISON.md"
+}

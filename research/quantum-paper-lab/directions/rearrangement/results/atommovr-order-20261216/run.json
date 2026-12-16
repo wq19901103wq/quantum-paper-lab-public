@@ -1,0 +1,64 @@
+{
+  "experiment": {
+    "id": "rearrangement-atommovr-order",
+    "direction": "rearrangement",
+    "script": "scripts/atommovr_order.py",
+    "environment": "../control/.deps/bk98"
+  },
+  "date": "2026-12-16",
+  "status": "passed",
+  "status_scope": "execution",
+  "paper_reproduced": false,
+  "exit_code": 0,
+  "scope": "按共享初态重算 1,800 次重排，比较六个规模下的时间和标度指数。",
+  "result": "三种算法的标度指数为 1.46303、1.25097 和 0.84779，分别比表 1 高 0.01303、低 0.00903 和高 0.00779。2,000 次配对重抽样中排序均未变。",
+  "limitations": "原发表批次初态未知，理论下界的横轴仍待确认。",
+  "python": "Python 3.11.15",
+  "dependencies": "Python standard library",
+  "command": [
+    "python3",
+    "-B",
+    "scripts/atommovr_order.py",
+    "--output",
+    "replay/atommovr-order/metrics.json"
+  ],
+  "test_command": [
+    "python3",
+    "-B",
+    "-m",
+    "unittest",
+    "discover",
+    "-s",
+    "tests",
+    "-p",
+    "test_atommovr_order.py"
+  ],
+  "sha256": {
+    "scripts/atommovr_order.py": "ddb5f4788ad403350e0959cc5478d2e9745b4798038254b8a047f0cfad7d50ed",
+    "tests/test_atommovr_order.py": "3b3aa15b898f787e06c8d1fd6c96624251c4de84e39720d14c7648fb6130c6b1",
+    "results/atommovr-order-20261216/comparison.csv": "33279564aa2620a4f8284b7153cba88b59ef611a8099c67faa1d2ef0ee38390b",
+    "results/atommovr-order-20261216/metrics.json": "bc3f9c6828ad55bcf8962a51e039eb77e65a0cd6f20e1083dc872cc9df358f3f",
+    "results/atommovr-order-20261216/protocol.md": "b7045b8e076d93a24da90b546055a895561ac5b7292864c005da9759aa51db51",
+    "scripts/run_atommovr_fig3.py": "046ebf7ec068b2122468ef35d6bd89ed52543c9e491368dba71a28dd5666f424",
+    "scripts/compare_atommovr_fig3.py": "97f0383125fe8ad6fb7911dcf5b76b7db253dce62e4880ee55a208b4605494b8",
+    "results/atommovr-fig3-author-20261210/metrics.json": "311535aaa5e0b92f4b23d55959871218b0a74d40fb218cd2eccb89f880c6cc1d",
+    "results/atommovr-fig3-20261210/shots.zip": "efb79639ef319297d2c4c7219d4f374819e9836f01b37f6976a827bcf8b85a40",
+    "results/atommovr-fig3-20261210/metrics.json": "b4e53d9a8b9ced638224ca56adcda0c3ff6ededa6b9c4abf470f1f375de707c8"
+  },
+  "original_run": "results/atommovr-fig3-20261210/run.json",
+  "original_config": {
+    "seed": 20261210,
+    "shots": 100,
+    "block": 10,
+    "commit": "cca2553985bb9d81b19cae9b83074df4816502f9",
+    "script_sha256": "046ebf7ec068b2122468ef35d6bd89ed52543c9e491368dba71a28dd5666f424",
+    "pool_sha256": "fcc1241fcc50da77aa43d254032b0e7793c6f88ca03c5cdeac45eaca823b9535"
+  },
+  "seed": 20261216,
+  "bootstrap_reps": 2000,
+  "existing_shots": 1800,
+  "new_simulation_shots": 0,
+  "source_pdf_sha256": "9474558e3d47e1e68b13b3b85790cf8d78881f3e62363af5147505cb72b3c817",
+  "paper_id": "arxiv:2508.02670",
+  "reproduction_guide": "ATOMMOVR_ORDER_COMPARISON.md"
+}

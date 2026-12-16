@@ -4964,6 +4964,36 @@
       "metrics_path": "directions/qec/results/graphqec-bp-20261216/metrics.json",
       "run_path": "directions/qec/results/graphqec-bp-20261216/run.json",
       "paper_reproduced": false
+    },
+    {
+      "id": "qec-sivak-transfer",
+      "direction": "qec",
+      "title": "Sivak 图 5c 的筛选阈值与规模效应",
+      "summary": "固定在第 220–330 轮时，按式 (8) 重算的原图学习速度下降 5.536%，本地下降 4.780%，相差 +0.756 个百分点。",
+      "limitations": "中段能拟合的共同阈值仍留下至少 1.509 个百分点的差距，未确认原训练参数和选点方法。",
+      "metrics_path": "directions/qec/results/sivak-transfer-20261216/metrics.json",
+      "run_path": "directions/qec/results/sivak-transfer-20261216/run.json",
+      "paper_reproduced": false
+    },
+    {
+      "id": "rearrangement-atommovr-order",
+      "direction": "rearrangement",
+      "title": "AtomMovr 图 3 与表 1 的三种算法排序",
+      "summary": "三种算法的标度指数为 1.46303、1.25097 和 0.84779，分别比表 1 高 0.01303、低 0.00903 和高 0.00779。2,000 次配对重抽样中排序均未变。",
+      "limitations": "原发表批次初态未知，理论下界的横轴仍待确认。",
+      "metrics_path": "directions/rearrangement/results/atommovr-order-20261216/metrics.json",
+      "run_path": "directions/rearrangement/results/atommovr-order-20261216/run.json",
+      "paper_reproduced": false
+    },
+    {
+      "id": "imaging-readout-detection-excess",
+      "direction": "imaging-readout",
+      "title": "Winklmann 图 6、7、10 的成像方差",
+      "summary": "81×81 窗口下的空位方差可以用同一常数校正，但要同时解释占据方差，最小偏差仍达原图半线宽的 2.213 倍。",
+      "limitations": "三类残差模型均未解释全部曝光档，未确认原相机和拟合配置。",
+      "metrics_path": "directions/imaging-readout/results/detection-excess-20261216/metrics.json",
+      "run_path": "directions/imaging-readout/results/detection-excess-20261216/run.json",
+      "paper_reproduced": false
     }
   ]
 }

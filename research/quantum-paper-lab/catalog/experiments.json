@@ -2770,6 +2770,27 @@
       "environment": "../control/.deps/bk98",
       "script": "scripts/graphqec_bp.py",
       "scope": "补齐三个大码距的 BP-OSD 解码，按首发预算比较两种经典解码器。"
+    },
+    {
+      "id": "qec-sivak-transfer",
+      "direction": "qec",
+      "environment": "../control/.deps/bk98",
+      "script": "scripts/sivak_transfer.py",
+      "scope": "把从原图得到的共同阈值用于三次本地训练，按相同轮次比较码距 13 和 15。"
+    },
+    {
+      "id": "rearrangement-atommovr-order",
+      "direction": "rearrangement",
+      "environment": "../control/.deps/bk98",
+      "script": "scripts/atommovr_order.py",
+      "scope": "按共享初态重算 1,800 次重排，比较六个规模下的时间和标度指数。"
+    },
+    {
+      "id": "imaging-readout-detection-excess",
+      "direction": "imaging-readout",
+      "environment": "../control/.deps/bk98",
+      "script": "scripts/detection_excess.py",
+      "scope": "对七种算法或参数设置检验共享读出偏差与占据位点额外的线性、二次曝光项。"
     }
   ]
 }
