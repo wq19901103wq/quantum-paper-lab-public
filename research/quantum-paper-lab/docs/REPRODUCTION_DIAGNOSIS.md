@@ -1377,3 +1377,7 @@ AtomFlow 原文表 I 的重排与出包耗时为 22.3 ms（100 MHz 下 2,230,000
 **引文中的阈值要换回同一种错误概率。** Fern 与 Whaley 表 IV 的 3 in 19 与 Smith 和 Smolin 的总错误率 0.19086 相符，但同页正文所写的 6.32% 超差。两种算法都显示该点的每码块相干信息仍有 +0.00244935 比特。初次整理把散列基线标在图 2 图注，核对原页后已改为表 IV 表注。 [原文对照](../directions/qec/FERN_OPTIMAL_COMPARISON.md) · [逐项差值](../directions/qec/results/fern-optimal-20261217/comparison.csv)
 
 **放大图要单独量线宽。** Fern 与 Whaley 图 3 左图交点通过 5/5，右图仅 1/5。把放大图散列线的两端固定在原横坐标，重算理论纵坐标再插值，交点只偏了 +0.00112650 个百分点，原图却偏了 +0.00330904 个百分点。即使没有码长切换，仍有不能用折线插值解释的部分。 [原文对照](../directions/qec/FERN_GEOMETRY_COMPARISON.md) · [逐项差值](../directions/qec/results/fern-geometry-20261217/comparison.csv)
+
+### 分开比较整数码的阈值与画出的峰
+
+Fern 与 Whaley 的图 2 和图 4 中，把原图整数横坐标上的折点直接当成对应码长的阈值，会误判峰高和最优长度。表中阈值与有限求和相符，曲线却普遍偏低。补齐图框外的控制点，按 gnuplot 的 Bézier 算法采样后再裁切，两版各 131 个纵坐标和图 4 的裁切入口都能复原。这解释了图 2 的峰位从 51 移至 52。原始整数阈值的直接比较仍单列。缺少作者绘图脚本，不能确认具体命令。 [原文对照](../directions/qec/FERN_SMOOTHING_COMPARISON.md) · [逐项差值](../directions/qec/results/fern-smoothing-20261217/comparison.csv)
