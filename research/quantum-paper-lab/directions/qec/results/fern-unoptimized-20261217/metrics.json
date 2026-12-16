@@ -1,0 +1,188 @@
+{
+  "paper": "Jesse Fern, Correctable noise of quantum error correcting codes under adaptive concatenation",
+  "paper_version": "arXiv:quant-ph/0703258v3",
+  "source_url": "https://arxiv.org/pdf/quant-ph/0703258v3#page=4",
+  "source_pages": "Tables III/IV p.4 Unoptimized; nonadaptive [3,4] mapping noted on p.5",
+  "scope": "Only the four Unoptimized cells; adaptive levels 0-2 and high-level Monte Carlo excluded",
+  "metric": "physical p (%) at the infinite-concatenation identity/non-identity basin boundary",
+  "baseline": "Unoptimized nonadaptive Rahn channel mapping, references [3,4]; not entropy=1",
+  "model": "III: pX=pY=pZ=p; IV: pX=pZ=p-p^2 and pY=p^2; full x,y,z maps",
+  "units": "percent",
+  "tolerance_percentage_points": 5e-09,
+  "training_steps": 0,
+  "sampling": "none",
+  "decimal_precision": 80,
+  "iteration_limit": 256,
+  "bisection_limit": 100,
+  "result_selection": "fixed four cells; no selection or discarded deviations",
+  "cells_total": 4,
+  "cells_passed": 3,
+  "table_scope_reproduced": false,
+  "paper_reproduced": false,
+  "comparisons": [
+    {
+      "table": "III",
+      "code": "five",
+      "paper": 4.58758548,
+      "calculated": 4.587585476806849,
+      "calculated_decimal": "4.587585476806849181689299377",
+      "delta": -3.1931515209748795e-09,
+      "tolerance": 5e-09,
+      "passed": true,
+      "bisection_steps": 100,
+      "bracket_width_p": 1.5777218104420237e-31,
+      "iteration_limit": 256,
+      "side_delta_p": 1e-09,
+      "below": {
+        "state": [
+          1.0,
+          1.0,
+          1.0
+        ],
+        "identity_error": 0.0,
+        "steps": 43
+      },
+      "above": {
+        "state": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "zero_error": 0.0,
+        "steps": 50
+      },
+      "initial_fixed_point_residual": 8.619541347075161e-32,
+      "rahn_cross_check": {
+        "symmetric_recursion": "U(x,x,x)",
+        "interior_fixed_point": 0.816496580927726,
+        "fixed_point_residual": 0.0,
+        "direct_p": 0.04587585476806849,
+        "direct_p_abs_difference": 0.0,
+        "critical_trajectory_min_axis_distance": 0.0
+      }
+    },
+    {
+      "table": "III",
+      "code": "steane",
+      "paper": 3.22981197,
+      "calculated": 3.2298119666510514,
+      "calculated_decimal": "3.229811966651051451262870014",
+      "delta": -3.348948673931318e-09,
+      "tolerance": 5e-09,
+      "passed": true,
+      "bisection_steps": 100,
+      "bracket_width_p": 1.5777218104420237e-31,
+      "iteration_limit": 256,
+      "side_delta_p": 1e-09,
+      "below": {
+        "state": [
+          1.0,
+          1.0,
+          1.0
+        ],
+        "identity_error": 0.0,
+        "steps": 43
+      },
+      "above": {
+        "state": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "zero_error": 0.0,
+        "steps": 49
+      },
+      "initial_fixed_point_residual": 0.05062890123106563,
+      "rahn_cross_check": {
+        "symmetric_recursion": "S(x)",
+        "interior_fixed_point": 0.8708075213339579,
+        "fixed_point_residual": 0.0,
+        "direct_p": 0.03229811966651053,
+        "direct_p_abs_difference": 1.3877787807814457e-17,
+        "critical_trajectory_min_axis_distance": 0.0
+      }
+    },
+    {
+      "table": "IV",
+      "code": "five",
+      "paper": 7.14780025,
+      "calculated": 7.14780026554392,
+      "calculated_decimal": "7.147800265543920589728334368",
+      "delta": 1.5543919928973082e-08,
+      "tolerance": 5e-09,
+      "passed": false,
+      "bisection_steps": 100,
+      "bracket_width_p": 1.5777218104420237e-31,
+      "iteration_limit": 256,
+      "side_delta_p": 1e-09,
+      "below": {
+        "state": [
+          1.0,
+          1.0,
+          1.0
+        ],
+        "identity_error": 0.0,
+        "steps": 44
+      },
+      "above": {
+        "state": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "zero_error": 0.0,
+        "steps": 51
+      },
+      "initial_fixed_point_residual": 0.0654691029821192,
+      "rahn_cross_check": {
+        "symmetric_recursion": "U(x,x,x)",
+        "interior_fixed_point": 0.816496580927726,
+        "fixed_point_residual": 0.0,
+        "direct_p": null,
+        "direct_p_abs_difference": null,
+        "critical_trajectory_min_axis_distance": 0.0
+      }
+    },
+    {
+      "table": "IV",
+      "code": "steane",
+      "paper": 6.45962393,
+      "calculated": 6.459623933302103,
+      "calculated_decimal": "6.459623933302102902525740028",
+      "delta": 3.3021025913626545e-09,
+      "tolerance": 5e-09,
+      "passed": true,
+      "bisection_steps": 100,
+      "bracket_width_p": 1.5777218104420237e-31,
+      "iteration_limit": 256,
+      "side_delta_p": 1e-09,
+      "below": {
+        "state": [
+          1.0,
+          1.0,
+          1.0
+        ],
+        "identity_error": 0.0,
+        "steps": 43
+      },
+      "above": {
+        "state": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "zero_error": 0.0,
+        "steps": 50
+      },
+      "initial_fixed_point_residual": 1.8969313201995023e-31,
+      "rahn_cross_check": {
+        "symmetric_recursion": "S(x)",
+        "interior_fixed_point": 0.8708075213339579,
+        "fixed_point_residual": 0.0,
+        "direct_p": 0.06459623933302105,
+        "direct_p_abs_difference": 2.7755575615628914e-17,
+        "critical_trajectory_min_axis_distance": 0.0
+      }
+    }
+  ]
+}

@@ -1,0 +1,67 @@
+{
+  "experiment": {
+    "id": "qec-fern-unoptimized",
+    "direction": "qec",
+    "environment": ".venv",
+    "script": "scripts/fern_unoptimized.py",
+    "scope": "按完整三轴映射复算五比特码与七比特码的非自适应级联边界。"
+  },
+  "date": "2026-12-17",
+  "status": "passed",
+  "status_scope": "execution",
+  "exit_code": 0,
+  "paper_id": "arxiv:quant-ph/0703258",
+  "paper_reproduced": false,
+  "scope": "按完整三轴映射复算五比特码与七比特码的非自适应级联边界。",
+  "result": "表 III、IV 的四个未优化基线中三个达标。表 IV 五比特码算得 7.14780026554%，比原表高约 1.55439×10⁻⁸ 个百分点。",
+  "limitations": "表 IV 五比特码的原文取整区间整体仍收敛到恒等信道，差异原因未确认。",
+  "python": "Python 3.11.15",
+  "dependencies": "Python standard library",
+  "command": [
+    "python3",
+    "-B",
+    "scripts/fern_unoptimized.py",
+    "--output",
+    "replay/fern-unoptimized/metrics.json"
+  ],
+  "test_command": [
+    "python3",
+    "-B",
+    "-m",
+    "unittest",
+    "discover",
+    "-s",
+    "tests",
+    "-p",
+    "test_fern_unoptimized.py"
+  ],
+  "source_pdf_sha256": "130d10b0f7868fdf5469e84bccae78abd52acf45024139aab4b2da0d8baddda0",
+  "sha256": {
+    "scripts/fern_unoptimized.py": "a86000ba315f46281d758f04108dc586baf9f4c9e528dbc9457473a918a4f8c3",
+    "tests/test_fern_unoptimized.py": "81704e60d97ce35b7214d1ef46f9a5f0f81859171748823b9a8a61094c9e23f0",
+    "results/fern-unoptimized-20261217/metrics.json": "d30038b45261c281e62a440e9e8da2308766ebccf74339f2c2fb08b59cb8782e",
+    "results/fern-unoptimized-20261217/comparison.csv": "b54c41af0613a4ef9cb0a497f340f14fc75f7607bdc658245bfe739e15a2cf4a",
+    "results/fern-unoptimized-20261217/protocol.md": "a99b7766599d0987db3cae2c7f1f0dfa882bb9e13cd3304411e286a3d1cbb4f8",
+    "scripts/fern_adaptive.py": "1417ac53ce95de84920fee8df856f511c64b16f16fbe3a39d91e783a3a6d8f16",
+    "scripts/rahn.py": "f7a95fb9dba2e1e861897c11daa2e6585bf3feda50f301982a7f163d3b94109b",
+    "tests/test_fern_five_recovery.py": "2681d2fe64d9f1fdfa1c8304d791edcb92a0e5127bf252ff531ac90c4d181138",
+    "results/fern-adaptive-20261217/comparison.csv": "7d5451d7f592e123d74c0eec986f13ec5a0ffc8c8fe88a07ef0ceaeb0afcf55d"
+  },
+  "reproduction_guide": "FERN_UNOPTIMIZED_COMPARISON.md",
+  "recovery_test_command": [
+    "python3",
+    "-B",
+    "-m",
+    "unittest",
+    "discover",
+    "-s",
+    "tests",
+    "-p",
+    "test_fern_five_recovery.py"
+  ],
+  "preprint_source_sha256": {
+    "v1": "6e1284a79f2ca47296be38f093b0b8ef244eed173e6b6db216d0bb839218aa13",
+    "v2": "6c4cb45228c213e5b7f26b91a727b42dbaaf38a12573ad48fa4e4fd8a5815cc9",
+    "v3": "03bc7cad2038dc03af1795128b36a347b4c22251edbe2ecdd5739a04a55d2440"
+  }
+}

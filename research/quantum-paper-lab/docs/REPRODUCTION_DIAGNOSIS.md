@@ -1359,3 +1359,5 @@ AtomFlow 原文表 I 的重排与出包耗时为 22.3 ms（100 MHz 下 2,230,000
 **陡峭曲线上，横轴取整和线宽的方向都会影响差值。** Shor 与 Smolin 图 3 在已分析的实线首段之外还有 182 个超差点。把横轴半单位的误差换到对数纵轴，连同纵轴取整和竖直半线宽只能覆盖 51 个。改算二维距离并保留取整范围，仍有 86 个点无法解释，其中 81 个为虚线中点。不能把图面相交当作原函数值达标。[原文对照](../directions/qec/SHOR_SMOLIN_COMPARISON.md) · [逐点诊断](../directions/qec/results/shor-smolin-20261217/geometry.csv)
 
 **长码的逻辑熵可能在浮点数中提前等于 1。** Fern 与 Whaley 表 VI 的独立噪声下，将熵减一写成相位条件熵减逻辑奇偶信息。在内码长 1、外码长 7 的阈值处，外码长 256 的熵显示为 1，稳定计算的残差下界仍为正，约 6.96×10⁻⁵³。以级数余项检查符号，再用 3,081 项有限求和核对 5 位内码配 77 位外码的最优点。初版把一张表通过写成了整篇通过，已将表格、搜索范围与整篇状态分开。 [原文对照](../directions/qec/FERN_INDEPENDENT_COMPARISON.md) · [逐项差值](../directions/qec/results/fern-independent-20261217/comparison.csv)
+
+**临界输入不一定是不动点。** Fern 表 IV 五比特码在边界处的初始三轴不同，首次迭代最大变化约 0.06547。独立枚举 1,024 种 Pauli 错误后，56 个五次插值节点与原文映射完全一致。初次用同一变量的两个端点分别估计多项式正负项，四层下界低到 0.81649657828，无法判断。改用单调性和凹性，向外取整后下界仍高于 0.81649658293，超过对称不动点。整个印数区间都收敛到恒等信道，保留超差。 [原文对照](../directions/qec/FERN_UNOPTIMIZED_COMPARISON.md) · [逐项差值](../directions/qec/results/fern-unoptimized-20261217/comparison.csv)
