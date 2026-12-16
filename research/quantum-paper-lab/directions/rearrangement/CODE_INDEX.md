@@ -331,6 +331,58 @@ AtomMovr Fig. 5c. Diagnose stalling while keeping the 30-round data intact.
 
 
 
+## [atommovr_scale.py](scripts/atommovr_scale.py)
+
+Offline Fig.5c scale comparison.
+
+### `fisher_two_sided(a, b, n=SHOTS)`
+
+
+
+### `holm(pvals)`
+
+
+
+### `pair_bounds(a, b, n=SHOTS)`
+
+
+
+### `paired_table(left, right)`
+
+
+
+### `change_counts(t)`
+
+
+
+### `permutation_p(c1, c2)`
+
+
+
+### `patterns(columns)`
+
+
+
+### `extract(source)`
+
+
+
+### `transitions(counts)`
+
+
+
+### `analyze(summary=None)`
+
+
+
+### `analyze.flag(a, p)`
+
+
+
+### `main()`
+
+
+
 ## [atommovr_supply.py](scripts/atommovr_supply.py)
 
 

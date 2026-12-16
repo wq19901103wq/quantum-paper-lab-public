@@ -14,7 +14,7 @@
 
 五个方向共登记 [64 篇论文](research/quantum-paper-lab/PAPERS.md)，**36 篇有仿真复现成果，其中 4 篇整篇达标、32 篇部分复现**。整篇达标要求模型、方法、基线、训练预算和结果选取规则与原文一致。部分复现按论文去重，下表的 31 篇加上单列的 [Sivak 等的图 5c](#图-5c-的规模效应)，每篇只算一次。公开实验数据的离线重算另列。
 
-按运行进度统计，59 篇已有运行记录，包含整篇达标的 4 篇、运行了参考实现的 34 篇、跑通部分作者工程的 16 篇和跑通配套基线的 5 篇。其余 3 篇还缺实现条件，2 篇是背景或综述。可查阅 [499 条运行记录](research/quantum-paper-lab/catalog/runs.json)、[复算示例](research/quantum-paper-lab/docs/REPRODUCTION_DIAGNOSIS.md)和[外部依赖说明](SYNC_SCOPE.md)。
+按运行进度统计，59 篇已有运行记录，包含整篇达标的 4 篇、运行了参考实现的 34 篇、跑通部分作者工程的 16 篇和跑通配套基线的 5 篇。其余 3 篇还缺实现条件，2 篇是背景或综述。可查阅 [501 条运行记录](research/quantum-paper-lab/catalog/runs.json)、[复算示例](research/quantum-paper-lab/docs/REPRODUCTION_DIAGNOSIS.md)和[外部依赖说明](SYNC_SCOPE.md)。
 
 ### 整篇仿真达标
 
@@ -115,6 +115,11 @@
 - [鲁棒量子门图 6 的驱动相位与波形误差](research/quantum-paper-lab/directions/control/ROBUST_AREA_COMPARISON.md)固定波形通过 59/179 点，共同调整相位至多 62 点，逐条独立调整至多 94 点。
 - [Kimble 图 4 虚线与两只滤波腔](research/quantum-paper-lab/directions/control/QND_PAIR_COMPARISON.md)原设计的频变角对固定角虚线只通过 10/117 点。固定 −π/4 入射后，7 个框内点便能排除任意两个无损滤波腔。
 - [Sivak 图 5c 的码距效应](research/quantum-paper-lab/directions/qec/SIVAK_DISTANCES_COMPARISON.md)三档的散点斜率均随码距增大而总体下降。P=10 时，从码距 13 到 15 的变化随筛点而变，在 −6.43% 至 +2.56% 之间。
+
+### 图 5c 规模效应与图 12 可分混态界限
+
+- [AtomMovr 图 5c 的规模效应](research/quantum-paper-lab/directions/rearrangement/ATOMMOVR_SCALE_COMPARISON.md)从 4 到 144 个位点，NaiveParHung 成功率本地下降 90.4 个百分点，原作下降 93.7 个百分点。两种算法的首末变化分别检验，基线的 Holm 校正 p=0.016。逐档 12 项校正后均未拒绝。
+- [Lougovski 图 12 的完全可分混态](research/quantum-paper-lab/directions/control/W_COHORTS_COMPARISON.md)四个未决点中，R=0.3 和 0.4 与原图相容，R=0.1 排除。按输出端单臂损耗模型，九点合计三处相容、五处排除、一处未决。
 
 ### 控制器回放、电路拟合与读出数据对照
 

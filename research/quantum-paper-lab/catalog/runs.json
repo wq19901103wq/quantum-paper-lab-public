@@ -5154,6 +5154,26 @@
       "metrics_path": "directions/qec/results/graphqec-bb144-20261216/metrics.json",
       "run_path": "directions/qec/results/graphqec-bb144-20261216/run.json",
       "paper_reproduced": false
+    },
+    {
+      "id": "control-w-cohorts",
+      "direction": "control",
+      "title": "Lougovski 图 12 的完全可分混态",
+      "summary": "四个未决点中，R=0.3 和 0.4 与原图相容，R=0.1 排除。按输出端单臂损耗模型，九点合计三处相容、五处排除、一处未决。",
+      "limitations": "R=0.5 的可行上界仍比容差上端高约 0.000455，损耗接法未确认。",
+      "metrics_path": "directions/control/results/w-cohorts-20261216/metrics.json",
+      "run_path": "directions/control/results/w-cohorts-20261216/run.json",
+      "paper_reproduced": false
+    },
+    {
+      "id": "rearrangement-atommovr-scale",
+      "direction": "rearrangement",
+      "title": "AtomMovr 图 5c 的规模效应",
+      "summary": "从 4 到 144 个位点，NaiveParHung 成功率本地下降 90.4 个百分点，原作下降 93.7 个百分点。两种算法的首末变化分别检验，基线的 Holm 校正 p=0.016。逐档 12 项校正后均未拒绝。",
+      "limitations": "找到作者逐次填充率，未获得逐列初态矩阵。两批独立，不把未拒绝视为等价。",
+      "metrics_path": "directions/rearrangement/results/atommovr-scale-20261216/metrics.json",
+      "run_path": "directions/rearrangement/results/atommovr-scale-20261216/run.json",
+      "paper_reproduced": false
     }
   ]
 }

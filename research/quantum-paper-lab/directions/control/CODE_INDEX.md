@@ -10625,6 +10625,42 @@ Singleton small root; triple parallel to the actual target row.
 
 
 
+## [w_cohorts.py](scripts/w_cohorts.py)
+
+Fig. 12 feasible two-product mixtures without a separate vacuum term.
+
+### `shape(amplitudes, scale)`
+
+
+
+### `evaluate(x, arms, m, r, localized)`
+
+
+
+### `evaluate.cost(scale)`
+
+
+
+### `seed_shape(amplitudes)`
+
+
+
+### `seeds(witness, r)`
+
+
+
+### `verify(best, arms, m, R, localized)`
+
+
+
+### `search(m, R, witness)`
+
+
+
+### `run(output)`
+
+
+
 ## [w_direction.py](scripts/w_direction.py)
 
 Fig12 fully separable mixed-state directional bounds; Python standard library.

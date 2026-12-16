@@ -167,6 +167,11 @@
 - [Zhou 图 3a 的 Rabi 频率和振幅](../directions/imaging-readout/ZHOU_RABI_COMPARISON.md)从 Dataverse 的图号追到同一 CSV 的 data_point 和 fit_parameter 两类行。先隐藏参数独立拟合，再用周期倒数核对 sin² 的倍频。公开表多一个 49 μs 时点，删去它会让基线频率移高约 0.586 kHz。正文和数据表须分开比较。
 - [GraphQEC 表 1 的 BB144 网络首批解码](../directions/qec/GRAPHQEC_BB144_COMPARISON.md)从论文表格反查首发计数行和权重压缩包，再核对新版示例的错误率定义。图结构和模型参数一致仍不保证统计口径一致。试算中 Metal 需同时迁移图并允许算子回退，600 位判定相同但概率最大差 0.0161，正式样本只用 CPU。每条随机流先一次抽足，再分块推理。
 
+## 边界态与逐次记录对判定的影响
+
+- [Lougovski 图 12 的完全可分混态](../directions/control/W_COHORTS_COMPARISON.md)旧搜索把局域激发写成有限赔率，容易漏掉某一位确定激发的边界态。由原文的真空、单激发和多激发三个分量直接分配各项质量，把定位态单列。找到更低的合法值后，结合已有全局下界再判定，不能把最佳样本称为最小值。
+- [AtomMovr 图 5c 的规模效应](../directions/rearrangement/ATOMMOVR_SCALE_COMPARISON.md)从旧运行的来源网址和文件摘要找回 NetCDF。外层表只有 12 个填充率单元格，每个单元格实际是 1,000 个数的文本列表。先复算所有边际计数，再看跨档转移。即使初态矩阵没保存，首档全成功也足以唯一确定首末表。逐档与首末检验回答不同的问题。
+
 ## 哪些差异有了解释
 
 - [AtomFlow 图 7](../directions/rearrangement/ATOMFLOW_GRID_COMPARISON.md)从论文原图恢复了 24×24 输入，避开了另一个测试用例。排序器两版的 38 条指令和终态一致。中心 320 格零差，外围仍错 27 格，换用这两版代码不能解决。先前的 16×16 时序仍单列。

@@ -6,9 +6,9 @@
 
 ## 2026 年 12 月 16 日的收录范围
 
-[五个方向的 64 篇实现登记](research/quantum-paper-lab/PAPERS.md)对应 [499 份指标](research/quantum-paper-lab/catalog/runs.json)。其中 469 项另有运行说明。完成整篇仿真的有 [Bennett 等的纠缠纯化](research/quantum-paper-lab/directions/qec/BBPSSW_DOMAIN_COMPARISON.md)、[Braunstein 等的连续变量传态与贝尔不等式](research/quantum-paper-lab/directions/control/DOMAINS_COMPARISON.md)，以及两篇魔态蒸馏论文 [Bravyi–Kitaev](research/quantum-paper-lab/directions/qec/BRAVYI_KITAEV_COMPARISON.md) 和 [Bravyi–Haah](research/quantum-paper-lab/directions/qec/BRAVYI_HAAH_COMPARISON.md)。其他论文的达标范围见各篇报告，部分图表、基线和作者实验数据的离线分析分别记录。
+[五个方向的 64 篇实现登记](research/quantum-paper-lab/PAPERS.md)对应 [501 份指标](research/quantum-paper-lab/catalog/runs.json)。其中 471 项另有运行说明。完成整篇仿真的有 [Bennett 等的纠缠纯化](research/quantum-paper-lab/directions/qec/BBPSSW_DOMAIN_COMPARISON.md)、[Braunstein 等的连续变量传态与贝尔不等式](research/quantum-paper-lab/directions/control/DOMAINS_COMPARISON.md)，以及两篇魔态蒸馏论文 [Bravyi–Kitaev](research/quantum-paper-lab/directions/qec/BRAVYI_KITAEV_COMPARISON.md) 和 [Bravyi–Haah](research/quantum-paper-lab/directions/qec/BRAVYI_HAAH_COMPARISON.md)。其他论文的达标范围见各篇报告，部分图表、基线和作者实验数据的离线分析分别记录。
 
-- [405 个实验入口](research/quantum-paper-lab/catalog/experiments.json)中有 403 个入口的脚本随库提供。两个 Auctopus 入口从指定上游版本运行。各方向的依赖、许可和来源见相应目录的 README 和 THIRD_PARTY。
+- [407 个实验入口](research/quantum-paper-lab/catalog/experiments.json)中有 405 个入口的脚本随库提供。两个 Auctopus 入口从指定上游版本运行。各方向的依赖、许可和来源见相应目录的 README 和 THIRD_PARTY。
 - [全尺寸重算](research/quantum-paper-lab/directions/imaging-readout/DETECTION_REPLAY_COMPARISON.md)附 1,440 帧种子和哈希、逐曝光统计、六种参数的逐帧错分数。离线复核用 NumPy 和 SciPy。重新生成图像需要固定版本的上游模拟器、相机配置、FFTW3 和 scikit-image，平台变化可能导致哈希不同。
 - [宽带传态](research/quantum-paper-lab/directions/control/BROADBAND_CAVITY_COMPARISON.md)、[猫码](research/quantum-paper-lab/directions/qec/CAT_NETWORK_COMPARISON.md)和 [BDSW 三方共享](research/quantum-paper-lab/directions/qec/BDSW_SHARING_COMPARISON.md)可用 Python 3.11 标准库复跑。随库提供原图坐标、已有概率算法和双向提纯产率，分别用于曲线比较、独立核算和式（48）下界对照。
 - [Sivak 图 5c](research/quantum-paper-lab/directions/qec/SIVAK_TRANSFER_COMPARISON.md)、[AtomMovr 表 1](research/quantum-paper-lab/directions/rearrangement/ATOMMOVR_ORDER_COMPARISON.md)和[成像方差](research/quantum-paper-lab/directions/imaging-readout/DETECTION_EXCESS_COMPARISON.md)附原文比较、复算脚本和测试。
@@ -19,6 +19,8 @@
 - [鲁棒量子门图 6 的驱动相位与波形误差](research/quantum-paper-lab/directions/control/ROBUST_AREA_COMPARISON.md)固定波形通过 59/179 点，共同调整相位至多 62 点，逐条独立调整至多 94 点。
 - [Kimble 图 4 虚线与两只滤波腔](research/quantum-paper-lab/directions/control/QND_PAIR_COMPARISON.md)原设计的频变角对固定角虚线只通过 10/117 点。固定 −π/4 入射后，7 个框内点便能排除任意两个无损滤波腔。
 - [Sivak 图 5c 的码距效应](research/quantum-paper-lab/directions/qec/SIVAK_DISTANCES_COMPARISON.md)三档的散点斜率均随码距增大而总体下降。P=10 时，从码距 13 到 15 的变化随筛点而变，在 −6.43% 至 +2.56% 之间。
+- [AtomMovr 图 5c 的规模效应](research/quantum-paper-lab/directions/rearrangement/ATOMMOVR_SCALE_COMPARISON.md)从 4 到 144 个位点，NaiveParHung 成功率本地下降 90.4 个百分点，原作下降 93.7 个百分点。两种算法的首末变化分别检验，基线的 Holm 校正 p=0.016。逐档 12 项校正后均未拒绝。
+- [Lougovski 图 12 的完全可分混态](research/quantum-paper-lab/directions/control/W_COHORTS_COMPARISON.md)四个未决点中，R=0.3 和 0.4 与原图相容，R=0.1 排除。按输出端单臂损耗模型，九点合计三处相容、五处排除、一处未决。
 - [Peters 图 4c 的幸存者与测试误差](research/quantum-paper-lab/directions/control/PETERS_SURVIVAL_COMPARISON.md)重训曲线仍有 97/100 点通过。三个超差点都以幸存者构成差异为主，初始时刻共同幸存者的能量差为零，全部幸存者相差 −12.022 μK。
 - [Zen 图 21 两个面板的拟合权重](research/quantum-paper-lab/directions/qec/ZEN_WEIGHTS_COMPARISON.md)仅两条五比特电路各自存在可行正权。每种码的全连接与网格电路均无法共用一组权重匹配两个面板。
 - [Zhou 图 3a 的 Rabi 频率和振幅](research/quantum-paper-lab/directions/imaging-readout/ZHOU_RABI_COMPARISON.md)200 ms 阈值组的频率为 24.964190 kHz，作者参数表为 24.964191 kHz，预印本为约 25.1 kHz。振幅 0.870782 符合正文约 0.87。

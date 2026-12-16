@@ -6308,6 +6308,29 @@
       "topic_ids": [
         "neural-decoding"
       ]
+    },
+    {
+      "id": "w-cohorts-comparison",
+      "path": "directions/control/W_COHORTS_COMPARISON.md",
+      "title": "Lougovski 图 12 的完全可分混态",
+      "category": "implementation",
+      "summary": "按式 (30) 逐行归一，搜索两项可分乘积态的混合，逐态展开全部 16 个振幅核对约束。",
+      "topic_ids": [
+        "kimble-lab",
+        "quantum-characterization",
+        "quantum-networks",
+        "reproduction-methods"
+      ]
+    },
+    {
+      "id": "atommovr-scale-comparison",
+      "path": "directions/rearrangement/ATOMMOVR_SCALE_COMPARISON.md",
+      "title": "AtomMovr 图 5c 的规模效应",
+      "category": "implementation",
+      "summary": "对作者 NetCDF 和本地仿真按算法与规模重算整阵成功率。比较两批各 1,000 个初态的六档结果及首末变化。",
+      "topic_ids": [
+        "rearrangement"
+      ]
     }
   ],
   "search_goal_groups": [
@@ -9237,7 +9260,8 @@
         "w-envelope-comparison",
         "w-tangent-comparison",
         "w-hull-comparison",
-        "w-paths-comparison"
+        "w-paths-comparison",
+        "w-cohorts-comparison"
       ],
       "relations": [
         {
@@ -9309,6 +9333,11 @@
           "catalog": "runs",
           "id": "control-w-paths",
           "reason": "将单个输入到输出的振幅乘以 √0.6，在两种归一方式下比较 16 个位置的 37 个原图读数。"
+        },
+        {
+          "catalog": "runs",
+          "id": "control-w-cohorts",
+          "reason": "按式 (30) 逐行归一，搜索两项可分乘积态的混合，逐态展开全部 16 个振幅核对约束。"
         }
       ]
     },
@@ -10986,7 +11015,8 @@
         "atomflow-queue-comparison",
         "tetris-reservoir-comparison",
         "cnn-consistency-comparison",
-        "atommovr-order-comparison"
+        "atommovr-order-comparison",
+        "atommovr-scale-comparison"
       ],
       "relations": [
         {
@@ -11338,6 +11368,11 @@
           "catalog": "runs",
           "id": "rearrangement-atommovr-order",
           "reason": "按共享初态重算 1,800 次重排，比较六个规模下的时间和标度指数。"
+        },
+        {
+          "catalog": "runs",
+          "id": "rearrangement-atommovr-scale",
+          "reason": "对作者 NetCDF 和本地仿真按算法与规模重算整阵成功率。比较两批各 1,000 个初态的六档结果及首末变化。"
         }
       ]
     },
@@ -12451,7 +12486,8 @@
         "duan-detector-comparison",
         "qnd-pair-comparison",
         "sivak-distances-comparison",
-        "zen-weights-comparison"
+        "zen-weights-comparison",
+        "w-cohorts-comparison"
       ],
       "relations": [
         {
@@ -13668,6 +13704,11 @@
           "catalog": "runs",
           "id": "qec-zen-weights",
           "reason": "重算八条电路各 20 点，检验同一组非负权重能否还原两个面板的图例系数。"
+        },
+        {
+          "catalog": "runs",
+          "id": "control-w-cohorts",
+          "reason": "按式 (30) 逐行归一，搜索两项可分乘积态的混合，逐态展开全部 16 个振幅核对约束。"
         }
       ]
     },
@@ -14297,7 +14338,8 @@
         "zhang-axes-comparison",
         "neutral-continuum-comparison",
         "duan-detector-comparison",
-        "qnd-pair-comparison"
+        "qnd-pair-comparison",
+        "w-cohorts-comparison"
       ],
       "relations": [
         {
@@ -16431,6 +16473,11 @@
           "catalog": "runs",
           "id": "control-qnd-pair",
           "reason": "把第五节的两个无损腔用于图 4 的 117 个点，检验固定入射角下的振幅。"
+        },
+        {
+          "catalog": "runs",
+          "id": "control-w-cohorts",
+          "reason": "按式 (30) 逐行归一，搜索两项可分乘积态的混合，逐态展开全部 16 个振幅核对约束。"
         }
       ]
     },
@@ -16773,7 +16820,8 @@
         "broadband-window-comparison",
         "zhang-axes-comparison",
         "neutral-continuum-comparison",
-        "duan-detector-comparison"
+        "duan-detector-comparison",
+        "w-cohorts-comparison"
       ],
       "relations": [
         {
@@ -17260,6 +17308,11 @@
           "catalog": "runs",
           "id": "control-duan-detector",
           "reason": "固定五原子、十原子的探测效率，计算三种探测规则及额外后选择下的 68 个联合概率。"
+        },
+        {
+          "catalog": "runs",
+          "id": "control-w-cohorts",
+          "reason": "按式 (30) 逐行归一，搜索两项可分乘积态的混合，逐态展开全部 16 个振幅核对约束。"
         }
       ]
     },
@@ -18486,7 +18539,8 @@
         "atommovr-transport-comparison",
         "atommovr-rounds-comparison",
         "atommovr-axis-comparison",
-        "atommovr-order-comparison"
+        "atommovr-order-comparison",
+        "atommovr-scale-comparison"
       ]
     },
     {
@@ -18516,7 +18570,8 @@
         "atommovr-transport-comparison",
         "atommovr-rounds-comparison",
         "atommovr-axis-comparison",
-        "atommovr-order-comparison"
+        "atommovr-order-comparison",
+        "atommovr-scale-comparison"
       ]
     },
     {
@@ -21084,7 +21139,8 @@
         "w-envelope-comparison",
         "w-tangent-comparison",
         "w-hull-comparison",
-        "w-paths-comparison"
+        "w-paths-comparison",
+        "w-cohorts-comparison"
       ],
       "related_source_ids": [
         "kimble-author-feed"

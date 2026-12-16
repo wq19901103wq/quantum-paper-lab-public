@@ -1,0 +1,436 @@
+{
+  "scope": "AtomMovr Fig.5c offline comparison",
+  "new_simulation_shots": 0,
+  "alpha": 0.05,
+  "pointwise_family": {
+    "definition": "2 algorithms x 6 scales local vs author Fisher",
+    "tests": 12,
+    "correction": "Holm",
+    "zero_cells_included": true
+  },
+  "endpoint_family": {
+    "definition": "first-last paired change, 2 algorithms",
+    "tests": 2,
+    "correction": "Holm"
+  },
+  "pairing": {
+    "local_columns_verified": true,
+    "local_basis": "arrays.npz + batches + shared pool",
+    "author_columns_verified": false,
+    "author_basis": "stored shot order, initial arrays unavailable",
+    "author_source_sha256": "2656cb1bfcdb25d12f70b0776383fc4c589fc6b2efcf818a88897fe3f1b09c0b",
+    "naive_count_disagreements_by_size": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "initial_species_min": [
+      93,
+      93
+    ]
+  },
+  "algorithms": [
+    {
+      "algorithm": "InsideOut",
+      "points": [
+        {
+          "algorithm": "InsideOut",
+          "n_targets": 4,
+          "shots": 1000,
+          "author_successes": 1000,
+          "local_successes": 1000,
+          "author_rate": 1.0,
+          "local_rate": 1.0,
+          "difference_pp": 0.0,
+          "fisher_p": 1.0,
+          "holm_p": 1.0,
+          "reject_holm": false
+        },
+        {
+          "algorithm": "InsideOut",
+          "n_targets": 16,
+          "shots": 1000,
+          "author_successes": 1000,
+          "local_successes": 1000,
+          "author_rate": 1.0,
+          "local_rate": 1.0,
+          "difference_pp": 0.0,
+          "fisher_p": 1.0,
+          "holm_p": 1.0,
+          "reject_holm": false
+        },
+        {
+          "algorithm": "InsideOut",
+          "n_targets": 36,
+          "shots": 1000,
+          "author_successes": 1000,
+          "local_successes": 1000,
+          "author_rate": 1.0,
+          "local_rate": 1.0,
+          "difference_pp": 0.0,
+          "fisher_p": 1.0,
+          "holm_p": 1.0,
+          "reject_holm": false
+        },
+        {
+          "algorithm": "InsideOut",
+          "n_targets": 64,
+          "shots": 1000,
+          "author_successes": 1000,
+          "local_successes": 1000,
+          "author_rate": 1.0,
+          "local_rate": 1.0,
+          "difference_pp": 0.0,
+          "fisher_p": 1.0,
+          "holm_p": 1.0,
+          "reject_holm": false
+        },
+        {
+          "algorithm": "InsideOut",
+          "n_targets": 100,
+          "shots": 1000,
+          "author_successes": 1000,
+          "local_successes": 1000,
+          "author_rate": 1.0,
+          "local_rate": 1.0,
+          "difference_pp": 0.0,
+          "fisher_p": 1.0,
+          "holm_p": 1.0,
+          "reject_holm": false
+        },
+        {
+          "algorithm": "InsideOut",
+          "n_targets": 144,
+          "shots": 1000,
+          "author_successes": 1000,
+          "local_successes": 1000,
+          "author_rate": 1.0,
+          "local_rate": 1.0,
+          "difference_pp": 0.0,
+          "fisher_p": 1.0,
+          "holm_p": 1.0,
+          "reject_holm": false
+        }
+      ],
+      "by_column": {
+        "author": {
+          "successes": [
+            1000,
+            1000,
+            1000,
+            1000,
+            1000,
+            1000
+          ],
+          "recovered_columns": 0,
+          "adjacent_recoveries": [
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "adjacent_failures": [
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        "local": {
+          "successes": [
+            1000,
+            1000,
+            1000,
+            1000,
+            1000,
+            1000
+          ],
+          "recovered_columns": 0,
+          "adjacent_recoveries": [
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "adjacent_failures": [
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        }
+      },
+      "endpoint": {
+        "first_n": 4,
+        "last_n": 144,
+        "local_paired_table": {
+          "n11": 1000,
+          "n10": 0,
+          "n01": 0,
+          "n00": 0
+        },
+        "local_marginal_table_bounds": {
+          "n11": [
+            1000,
+            1000
+          ],
+          "n10": [
+            0,
+            0
+          ],
+          "n01": [
+            0,
+            0
+          ],
+          "n00": [
+            0,
+            0
+          ]
+        },
+        "author_joint_table_available": true,
+        "author_marginal_table_bounds": {
+          "n11": [
+            1000,
+            1000
+          ],
+          "n10": [
+            0,
+            0
+          ],
+          "n01": [
+            0,
+            0
+          ],
+          "n00": [
+            0,
+            0
+          ]
+        },
+        "author_paired_table_if_identifiable": {
+          "n11": 1000,
+          "n10": 0,
+          "n01": 0,
+          "n00": 0
+        },
+        "local_change_pp": 0.0,
+        "author_change_pp": 0.0,
+        "difference_in_differences_pp": 0.0,
+        "paired_change_exact_p": 1.0,
+        "endpoint_holm_p": 1.0,
+        "reject_endpoint_holm": false
+      }
+    },
+    {
+      "algorithm": "NaiveParHung",
+      "points": [
+        {
+          "algorithm": "NaiveParHung",
+          "n_targets": 4,
+          "shots": 1000,
+          "author_successes": 1000,
+          "local_successes": 999,
+          "author_rate": 1.0,
+          "local_rate": 0.999,
+          "difference_pp": -0.1,
+          "fisher_p": 1.0,
+          "holm_p": 1.0,
+          "reject_holm": false
+        },
+        {
+          "algorithm": "NaiveParHung",
+          "n_targets": 16,
+          "shots": 1000,
+          "author_successes": 999,
+          "local_successes": 998,
+          "author_rate": 0.999,
+          "local_rate": 0.998,
+          "difference_pp": -0.1,
+          "fisher_p": 1.0,
+          "holm_p": 1.0,
+          "reject_holm": false
+        },
+        {
+          "algorithm": "NaiveParHung",
+          "n_targets": 36,
+          "shots": 1000,
+          "author_successes": 894,
+          "local_successes": 876,
+          "author_rate": 0.894,
+          "local_rate": 0.876,
+          "difference_pp": -1.8,
+          "fisher_p": 0.23338154289423582,
+          "holm_p": 1.0,
+          "reject_holm": false
+        },
+        {
+          "algorithm": "NaiveParHung",
+          "n_targets": 64,
+          "shots": 1000,
+          "author_successes": 622,
+          "local_successes": 628,
+          "author_rate": 0.622,
+          "local_rate": 0.628,
+          "difference_pp": 0.6,
+          "fisher_p": 0.8173703313218661,
+          "holm_p": 1.0,
+          "reject_holm": false
+        },
+        {
+          "algorithm": "NaiveParHung",
+          "n_targets": 100,
+          "shots": 1000,
+          "author_successes": 316,
+          "local_successes": 328,
+          "author_rate": 0.316,
+          "local_rate": 0.328,
+          "difference_pp": 1.2,
+          "fisher_p": 0.5986118010286224,
+          "holm_p": 1.0,
+          "reject_holm": false
+        },
+        {
+          "algorithm": "NaiveParHung",
+          "n_targets": 144,
+          "shots": 1000,
+          "author_successes": 63,
+          "local_successes": 95,
+          "author_rate": 0.063,
+          "local_rate": 0.095,
+          "difference_pp": 3.2,
+          "fisher_p": 0.009984798150139937,
+          "holm_p": 0.11981757780167923,
+          "reject_holm": false
+        }
+      ],
+      "by_column": {
+        "author": {
+          "successes": [
+            1000,
+            999,
+            894,
+            622,
+            316,
+            63
+          ],
+          "recovered_columns": 205,
+          "adjacent_recoveries": [
+            0,
+            0,
+            63,
+            104,
+            40
+          ],
+          "adjacent_failures": [
+            1,
+            105,
+            335,
+            410,
+            293
+          ]
+        },
+        "local": {
+          "successes": [
+            999,
+            998,
+            876,
+            628,
+            328,
+            95
+          ],
+          "recovered_columns": 249,
+          "adjacent_recoveries": [
+            1,
+            2,
+            79,
+            109,
+            60
+          ],
+          "adjacent_failures": [
+            2,
+            124,
+            327,
+            409,
+            293
+          ]
+        }
+      },
+      "endpoint": {
+        "first_n": 4,
+        "last_n": 144,
+        "local_paired_table": {
+          "n11": 95,
+          "n10": 904,
+          "n01": 0,
+          "n00": 1
+        },
+        "local_marginal_table_bounds": {
+          "n11": [
+            94,
+            95
+          ],
+          "n10": [
+            904,
+            905
+          ],
+          "n01": [
+            0,
+            1
+          ],
+          "n00": [
+            0,
+            1
+          ]
+        },
+        "author_joint_table_available": true,
+        "author_marginal_table_bounds": {
+          "n11": [
+            63,
+            63
+          ],
+          "n10": [
+            937,
+            937
+          ],
+          "n01": [
+            0,
+            0
+          ],
+          "n00": [
+            0,
+            0
+          ]
+        },
+        "author_paired_table_if_identifiable": {
+          "n11": 63,
+          "n10": 937,
+          "n01": 0,
+          "n00": 0
+        },
+        "local_change_pp": -90.4,
+        "author_change_pp": -93.7,
+        "difference_in_differences_pp": 3.300000000000003,
+        "paired_change_exact_p": 0.007996175100733305,
+        "endpoint_holm_p": 0.01599235020146661,
+        "reject_endpoint_holm": true
+      }
+    }
+  ],
+  "input_sha256": {
+    "results/atommovr-fig5c-20261210/arrays.npz": "d054206adb5bfc1af46f5af96553e8a06e3a4c821427126dcf0e9752e2764835",
+    "results/atommovr-fig5c-20261210/batches.zip": "72de46e3d84116688f0f3467e0f73c7b578c3823d69197e3248a14450fd8540c",
+    "results/atommovr-fig5c-20261210/initial-pool.npy": "7c1b3dcd2b4dee33d8a068cd1f11ae6594429c6ce3a9a5e4c4b5ec0bee3fe34e",
+    "results/atommovr-fig5c-20261210/metrics.json": "6f38c41b0f585da562c563f906d8cf9fd392f8e6b5ccca813fcb65a3632800f7",
+    "results/atommovr-fig5c-author-20261106/metrics.json": "b2b21cbf6b112e35558762279df6773010f9c0543ac419d81d98399c47443b6f"
+  },
+  "notes": [
+    "p/sqrt(1000) is not a CI.",
+    "Non-rejection is not equivalence."
+  ]
+}

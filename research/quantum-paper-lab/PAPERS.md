@@ -1,6 +1,6 @@
 # 逐篇实现清单
 
-共 64 篇，499 项运行记录（含本地模拟与分析）；完整复现 4 篇。
+共 64 篇，501 项运行记录（含本地模拟与分析）；完整复现 4 篇。
 
 查跨方向的论文、方法和原文，可打开 [AI × 量子计算逐篇书目](docs/AI_QUANTUM_PAPERS.md)。本表按实现登记统计。
 
@@ -10,9 +10,9 @@
 
 | 方向 | 篇数 | 当前状态 |
 | --- | ---: | --- |
-| [原子重排](directions/rearrangement/PAPERS.md) | 10 | 77 项运行记录；完整复现 0 篇 |
+| [原子重排](directions/rearrangement/PAPERS.md) | 10 | 78 项运行记录；完整复现 0 篇 |
 | [成像、光镊生成与读出](directions/imaging-readout/PAPERS.md) | 7 | 48 项运行记录；完整复现 0 篇 |
-| [实验控制与自动优化](directions/control/PAPERS.md) | 28 | 196 项运行记录；完整复现 1 篇 |
+| [实验控制与自动优化](directions/control/PAPERS.md) | 28 | 197 项运行记录；完整复现 1 篇 |
 | [纠错与神经解码](directions/qec/PAPERS.md) | 17 | 165 项运行记录；完整复现 3 篇 |
 | [编译与调度](directions/compilation/PAPERS.md) | 2 | 13 项运行记录；完整复现 0 篇 |
 
@@ -526,3 +526,5 @@
 - [Zen 图 21 两个面板的拟合权重](directions/qec/results/zen-weights-20261216/metrics.json)：仅两条五比特电路各自存在可行正权。每种码的全连接与网格电路均无法共用一组权重匹配两个面板。 限制：可行权重不能确认原作的拟合步骤和电路。
 - [Zhou 图 3a 的 Rabi 频率和振幅](directions/imaging-readout/results/zhou-rabi-20261216/metrics.json)：200 ms 阈值组的频率为 24.964190 kHz，作者参数表为 24.964191 kHz，预印本为约 25.1 kHz。振幅 0.870782 符合正文约 0.87。 限制：公开实验数据离线重算，频率仍超出正文容差，未复现网络训练。
 - [GraphQEC 表 1 的 BB144 网络首批解码](directions/qec/results/graphqec-bb144-20261216/metrics.json)：前 4,000 次有 12 次出错、51 个错位，每逻辑位每周期错误率为 0.000088628，论文为 0.0000955。 限制：首批只占 40 万次的 1%，不作达标判断。
+- [Lougovski 图 12 的完全可分混态](directions/control/results/w-cohorts-20261216/metrics.json)：四个未决点中，R=0.3 和 0.4 与原图相容，R=0.1 排除。按输出端单臂损耗模型，九点合计三处相容、五处排除、一处未决。 限制：R=0.5 的可行上界仍比容差上端高约 0.000455，损耗接法未确认。
+- [AtomMovr 图 5c 的规模效应](directions/rearrangement/results/atommovr-scale-20261216/metrics.json)：从 4 到 144 个位点，NaiveParHung 成功率本地下降 90.4 个百分点，原作下降 93.7 个百分点。两种算法的首末变化分别检验，基线的 Holm 校正 p=0.016。逐档 12 项校正后均未拒绝。 限制：找到作者逐次填充率，未获得逐列初态矩阵。两批独立，不把未拒绝视为等价。

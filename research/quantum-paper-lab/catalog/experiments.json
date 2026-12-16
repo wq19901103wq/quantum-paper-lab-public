@@ -2903,6 +2903,20 @@
       "environment": "../control/.deps/bk98",
       "script": "scripts/graphqec_bb144.py",
       "scope": "首发权重、16 条随机流各取首 250 份，沿用已完成的八万次 BP-OSD 基线。"
+    },
+    {
+      "id": "control-w-cohorts",
+      "direction": "control",
+      "environment": ".deps/bk98",
+      "script": "scripts/w_cohorts.py",
+      "scope": "按式 (30) 逐行归一，搜索两项可分乘积态的混合，逐态展开全部 16 个振幅核对约束。"
+    },
+    {
+      "id": "rearrangement-atommovr-scale",
+      "direction": "rearrangement",
+      "environment": "../control/.deps/bk98",
+      "script": "scripts/atommovr_scale.py",
+      "scope": "对作者 NetCDF 和本地仿真按算法与规模重算整阵成功率。比较两批各 1,000 个初态的六档结果及首末变化。"
     }
   ]
 }

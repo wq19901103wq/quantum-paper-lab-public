@@ -1,0 +1,58 @@
+{
+  "experiment": {
+    "id": "rearrangement-atommovr-scale",
+    "direction": "rearrangement",
+    "script": "scripts/atommovr_scale.py",
+    "environment": "../control/.deps/bk98"
+  },
+  "date": "2026-12-16",
+  "status": "passed",
+  "status_scope": "execution",
+  "paper_reproduced": false,
+  "exit_code": 0,
+  "scope": "对作者 NetCDF 和本地仿真按算法与规模重算整阵成功率。比较两批各 1,000 个初态的六档结果及首末变化。",
+  "result": "从 4 到 144 个位点，NaiveParHung 成功率本地下降 90.4 个百分点，原作下降 93.7 个百分点。两种算法的首末变化分别检验，基线的 Holm 校正 p=0.016。逐档 12 项校正后均未拒绝。",
+  "limitations": "找到作者逐次填充率，未获得逐列初态矩阵。两批独立，不把未拒绝视为等价。",
+  "python": "Python 3.11.15",
+  "dependencies": "Python standard library",
+  "command": [
+    "python3",
+    "-B",
+    "scripts/atommovr_scale.py",
+    "--output",
+    "replay/atommovr-scale/metrics.json"
+  ],
+  "test_command": [
+    "python3",
+    "-B",
+    "-m",
+    "unittest",
+    "discover",
+    "-s",
+    "tests",
+    "-p",
+    "test_atommovr_scale.py"
+  ],
+  "sha256": {
+    "scripts/atommovr_scale.py": "0c1ed9fcd34b0ab042706532fa34f55834257c1cd50a012e8c7b81363bef76e7",
+    "tests/test_atommovr_scale.py": "ed8f618696ad9b623577362c06f20190e7d219bcdba449c4c549701ca4f5d24f",
+    "results/atommovr-scale-20261216/author_patterns.json": "94b1dbcf9d7e2650670abff4df29f0f9660080874a217b7397b52fcf3cabdf8f",
+    "results/atommovr-scale-20261216/comparison.csv": "aa03419bb42ed80330c5d733af7f2c57ed148e4aff172fef1e866b76dddb9f66",
+    "results/atommovr-scale-20261216/metrics.json": "596d967de34b397038c3618d5506a3c02d6a7865f332b726bb0fe29a1c68ecdb",
+    "results/atommovr-scale-20261216/protocol.md": "acd0a7e7a5514bfc2aab39cdb766df84a07a959dfcc6641122a19afbe6b4ce09",
+    "scripts/atommovr_pairs.py": "d58d21d15410660b7f62eb88ea925c011b5ba10e2373f0173d7181141ec62d51",
+    "scripts/run_atommovr_fig5c.py": "bc5813053c665fa7e55b29bcd0b1476c09682dd89863440f065af24137c00339",
+    "results/atommovr-pairs-20261215/endpoints.csv": "4b641c15e1a23fa2515fccb96e93bafd04d7e432b92e9a02105a59a5d77ad706",
+    "results/atommovr-fig5c-20261210/arrays.npz": "d054206adb5bfc1af46f5af96553e8a06e3a4c821427126dcf0e9752e2764835",
+    "results/atommovr-fig5c-20261210/batches.zip": "72de46e3d84116688f0f3467e0f73c7b578c3823d69197e3248a14450fd8540c",
+    "results/atommovr-fig5c-20261210/initial-pool.npy": "7c1b3dcd2b4dee33d8a068cd1f11ae6594429c6ce3a9a5e4c4b5ec0bee3fe34e",
+    "results/atommovr-fig5c-20261210/metrics.json": "6f38c41b0f585da562c563f906d8cf9fd392f8e6b5ccca813fcb65a3632800f7",
+    "results/atommovr-fig5c-author-20261106/metrics.json": "b2b21cbf6b112e35558762279df6773010f9c0543ac419d81d98399c47443b6f"
+  },
+  "paper_id": "arxiv:2508.02670",
+  "reproduction_guide": "ATOMMOVR_SCALE_COMPARISON.md",
+  "author_source_sha256": "2656cb1bfcdb25d12f70b0776383fc4c589fc6b2efcf818a88897fe3f1b09c0b",
+  "source_extract": "python3 -B scripts/atommovr_scale.py --source fig5c.nc --output replay/source/metrics.json",
+  "source_dependencies": "SciPy 1.12.0",
+  "new_simulation_shots": 0
+}
