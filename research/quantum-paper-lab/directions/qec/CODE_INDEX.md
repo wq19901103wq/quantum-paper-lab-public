@@ -5413,6 +5413,42 @@ Compare the entropy decomposition with two independent exact routines.
 
 
 
+## [fern_geometry.py](scripts/fern_geometry.py)
+
+Fig. 3, arXiv:0708.1597v3. Segments crossing qX=qZ, in original EPS units.
+
+### `intersections(hashing_pct, single_pct, concatenated_pct)`
+
+
+
+### `boundary(x, n, m)`
+
+At fixed bit marginal x, solve for the phase marginal with H=1.
+
+### `envelope(x)`
+
+Screen Fig. 3 concatenated candidates at an attainable endpoint.
+
+### `single_envelope(x)`
+
+Solve short codes, then exclude long codes by the central weight alone.
+
+### `right_panel_chords()`
+
+Rebuild local chords at published sample positions, in probability units.
+
+### `figure_check(hashing_pct, single_pct, concatenated_pct)`
+
+
+
+### `calculate()`
+
+
+
+### `main()`
+
+
+
 ## [fern_independent.py](scripts/fern_independent.py)
 
 Fern--Whaley Table VI: independent X/Z noise, exact and unsampled.
