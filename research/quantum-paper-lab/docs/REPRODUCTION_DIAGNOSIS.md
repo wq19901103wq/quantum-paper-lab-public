@@ -1349,3 +1349,5 @@ AtomFlow 原文表 I 的重排与出包耗时为 22.3 ms（100 MHz 下 2,230,000
 **图外节点可能影响对数图的可见部分。** Shor 与 Smolin 图 3 在同一横坐标画出多个高度，直接散列的首个可见点相差约 238 倍。保留图外起点做三次插值，取整后重现四条实线起段的 42 个可见顶点。未确认作者作图设置，保留同横坐标下的超差。表 II 的五个偏差都能用上侧网格解释，但四个反例排除了全表统一向上取整。 [原文对照](../directions/qec/SHOR_SMOLIN_COMPARISON.md) · [逐项差值](../directions/qec/results/shor-smolin-20261217/comparison.csv)
 
 **按后验合并前检查 Pauli 方向。** 保留内码综合征，把七比特码表 III 的 78,125 个有序组合按位置对称性压缩为 930 组，八个编码阈值均通过。初版把外码 Y、Z 概率多交换一次，表中结果未暴露错误。用各位置不同的非对称噪声独立穷举，条件熵相差 0.012135 比特。去掉额外交换后与枚举一致。 [原文对照](../directions/qec/FERN_ADAPTIVE_COMPARISON.md) · [逐项差值](../directions/qec/results/fern-adaptive-20261217/comparison.csv)
+
+**先检查表格和曲线是否给同一个量留下了共同区间。** Fern 与 Whaley 的表 V 阈值换到图 2 后，外码长 51 的纵坐标相差 56.66 个单位，半线宽只有 2.5。外码长 30 和 84 的顺序也与精算相反。用条件熵链式法则把长码的奇偶分布化成单块偶矩的幂，再在最大偏差处和峰值附近改用有限求和，六个根的熵残差都低于 7×10⁻¹⁵ 比特。初稿把每种 Pauli 的 p 误标为总概率，并在输出里从 p 反推原表 F。核对独立印数后已改回逐列对照，计算和通过数不变。 [原文对照](../directions/qec/FERN_DEPOLARIZING_COMPARISON.md) · [逐项差值](../directions/qec/results/fern-depolarizing-20261217/comparison.csv)

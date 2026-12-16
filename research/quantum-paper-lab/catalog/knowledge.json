@@ -6427,6 +6427,17 @@
         "noise-qec",
         "reproduction-methods"
       ]
+    },
+    {
+      "id": "fern-depolarizing-comparison",
+      "path": "directions/qec/FERN_DEPOLARIZING_COMPARISON.md",
+      "title": "Fern 与 Whaley，五位内码的退极化阈值",
+      "category": "implementation",
+      "summary": "保留全部综合征，对照五位内码、不同外码长度的阈值和直接散列基线。",
+      "topic_ids": [
+        "noise-qec",
+        "reproduction-methods"
+      ]
     }
   ],
   "search_goal_groups": [
@@ -10344,7 +10355,8 @@
         "smith-smolin-comparison",
         "rahn-comparison",
         "shor-smolin-comparison",
-        "fern-adaptive-comparison"
+        "fern-adaptive-comparison",
+        "fern-depolarizing-comparison"
       ],
       "relations": [
         {
@@ -10956,6 +10968,11 @@
           "catalog": "runs",
           "id": "qec-fern-adaptive",
           "reason": "比较两种 Pauli 信道下物理熵和按综合征加权的逻辑熵达到一比特的临界噪声。"
+        },
+        {
+          "catalog": "runs",
+          "id": "qec-fern-depolarizing",
+          "reason": "保留全部综合征，对照五位内码、不同外码长度的阈值和直接散列基线。"
         }
       ]
     },
@@ -12630,7 +12647,8 @@
         "smith-smolin-comparison",
         "rahn-comparison",
         "shor-smolin-comparison",
-        "fern-adaptive-comparison"
+        "fern-adaptive-comparison",
+        "fern-depolarizing-comparison"
       ],
       "relations": [
         {
@@ -13882,6 +13900,11 @@
           "catalog": "runs",
           "id": "qec-fern-adaptive",
           "reason": "比较两种 Pauli 信道下物理熵和按综合征加权的逻辑熵达到一比特的临界噪声。"
+        },
+        {
+          "catalog": "runs",
+          "id": "qec-fern-depolarizing",
+          "reason": "保留全部综合征，对照五位内码、不同外码长度的阈值和直接散列基线。"
         }
       ]
     },
@@ -31442,10 +31465,11 @@
         "K. Birgitta Whaley"
       ],
       "url": "https://arxiv.org/abs/0708.1597",
-      "read_scope": "选读第 5 页表 III、第 7 页命题 3。",
+      "read_scope": "选读第 5 页表 III、第 7 页命题 3。、第 5 页图 2、第 6 页表 V 前五行",
       "paper_id": "arxiv:0708.1597",
       "document_ids": [
-        "fern-whaley-comparison"
+        "fern-whaley-comparison",
+        "fern-depolarizing-comparison"
       ],
       "version": "arXiv:0708.1597v3，2008-10-08",
       "reading_level": "selected-sections",
