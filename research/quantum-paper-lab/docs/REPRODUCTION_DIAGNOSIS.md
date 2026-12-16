@@ -1343,3 +1343,5 @@ AtomFlow 原文表 I 的重排与出包耗时为 22.3 ms（100 MHz 下 2,230,000
 **同一物理量的两处读数分开判。** Smith 与 Smolin 图 2 的单层五比特码和外码长为 1 的五比特码应等价。PDF 中两处允许区间不相交，回查原始 EPS 也相差 4.43×10⁻⁶，保留水平线超差。对照小码的四项联合概率发现，初版多按奇偶取反，交换了部分逻辑标签。已去掉取反并补逐标签测试，49 项阈值均未变。只比熵会漏掉这类排列错误。 [原文对照](../directions/qec/SMITH_SMOLIN_COMPARISON.md) · [逐项差值](../directions/qec/results/smith-smolin-20261217/comparison.csv)
 
 **交换轴时隔两层再求阈值。** Shor′ 码的单层输出交换 X 和 Z，偶数层对应 R(P(x)) 和 P(R(z))。从根两侧各迭代 80 次，在六个临界点两侧分别趋向 0 和 1。对调复合次序会把 0.161842 与 0.214998 归到错误的轴上，却不改变两者的最小值。故需逐轴比较。 [原文对照](../directions/qec/RAHN_COMPARISON.md) · [逐项差值](../directions/qec/results/rahn-20261217/comparison.csv)
+
+**图中的两列要用对应的标记。** 码距 5 的网络在右下，匹配基线在左下。把首发计数换算成每轮错误率后，网络列 14 点均能对回原图。后发布的表多了两个高噪声点，旧读取器误把整张表判为网格错误。已单独排除新增两行，保留原图 14 点的缺失和重复检查，并在冻结预测后重算两版差值。 [原文对照](../directions/qec/GRAPHQEC_D5_COMPARISON.md) · [逐项差值](../directions/qec/results/graphqec-d5-nn-grid-20261217/comparison.csv)

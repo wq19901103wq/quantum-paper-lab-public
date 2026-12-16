@@ -14,7 +14,7 @@
 
 五个方向共登记 [68 篇论文](research/quantum-paper-lab/PAPERS.md)，**40 篇有仿真复现成果，其中 4 篇整篇达标、36 篇部分复现**。整篇达标要求模型、方法、基线、训练预算和结果选取规则与原文一致。部分复现按论文去重，下表的 35 篇加上单列的 [Sivak 等的图 5c](#图-5c-的规模效应)，每篇只算一次。公开实验数据的离线重算另列。
 
-按运行进度统计，63 篇已有运行记录，包含整篇达标的 4 篇、运行了参考实现的 38 篇、跑通部分作者工程的 16 篇和跑通配套基线的 5 篇。其余 3 篇还缺实现条件，2 篇是背景或综述。可查阅 [522 条运行记录](research/quantum-paper-lab/catalog/runs.json)、[复算示例](research/quantum-paper-lab/docs/REPRODUCTION_DIAGNOSIS.md)和[外部依赖说明](SYNC_SCOPE.md)。
+按运行进度统计，63 篇已有运行记录，包含整篇达标的 4 篇、运行了参考实现的 38 篇、跑通部分作者工程的 16 篇和跑通配套基线的 5 篇。其余 3 篇还缺实现条件，2 篇是背景或综述。可查阅 [523 条运行记录](research/quantum-paper-lab/catalog/runs.json)、[复算示例](research/quantum-paper-lab/docs/REPRODUCTION_DIAGNOSIS.md)和[外部依赖说明](SYNC_SCOPE.md)。
 
 ### 整篇仿真达标
 
@@ -43,7 +43,7 @@
 | [Fern 等的七比特码收敛边界](research/quantum-paper-lab/directions/qec/FERN_CSS_COMPARISON.md) | 单位圆临界角为 0.383571771 弧度，原文约 0.383572。对应的边界坐标也达标。轴上临界值、导数与一阶系数超差。 [逐项结果](research/quantum-paper-lab/directions/qec/results/fern-css-20261217/comparison.csv) |
 | [Fern 与 Whaley 表 III 的位翻转码阈值](research/quantum-paper-lab/directions/qec/FERN_WHALEY_COMPARISON.md) | 30 格中 27 格达标。退极化信道以 5 位码最佳，阈值 6.345202934876%，原文 6.34520293%。直接散列和两个无限长阈值超差。 [逐项结果](research/quantum-paper-lab/directions/qec/results/fern-whaley-20261217/comparison.csv) |
 | [Winklmann 等，原子检测图 4、5](research/quantum-paper-lab/directions/imaging-readout/DETECTION_BACKGROUND_COMPARISON.md) | 按推断的固定背景与剂量换算时间，从点扩散函数计算[六种条件的方差及误差率](research/quantum-paper-lab/directions/imaging-readout/results/detection-background-20261216/comparison.png)，72 个方差和 48 个误差率均通过。作者的背景约定尚未确认，[图 6–11](research/quantum-paper-lab/directions/imaging-readout/DETECTION_HALF_COMPARISON.md)仍有差异。 |
-| [Hu 等，GraphQEC 图 S1](research/quantum-paper-lab/directions/qec/GRAPHQEC_COLOR_COMPARISON.md) | 码距 3 的神经网络和 Concat-Matching 基线[两条曲线](research/quantum-paper-lab/directions/qec/results/graphqec-color-20261216/comparison.png)共 28/28 点通过。表 1 的 BP-OSD 补回空闲噪声后为 0.03868，原文 0.0384。[码距 3 与 5 共六项通过](research/quantum-paper-lab/directions/qec/GRAPHQEC_D5_COMPARISON.md)。 |
+| [Hu 等，GraphQEC 图 S1](research/quantum-paper-lab/directions/qec/GRAPHQEC_COLOR_COMPARISON.md) | 码距 3 的神经网络和 Concat-Matching 基线[两条曲线](research/quantum-paper-lab/directions/qec/results/graphqec-color-20261216/comparison.png)共 28/28 点通过。表 1 的 BP-OSD 补回空闲噪声后为 0.03868，原文 0.0384。[码距 3 与 5 共六项通过](research/quantum-paper-lab/directions/qec/GRAPHQEC_D5_COMPARISON.md)。 码距 5 [网络曲线](research/quantum-paper-lab/directions/qec/GRAPHQEC_D5_COMPARISON.md#图-s1-码距-5-的-graphqec-网络列2026-12-17)按首发计数通过 14/14 点。 |
 | [Kuzmanović 等，失谐鲁棒量子门](research/quantum-paper-lab/directions/control/ROBUST_WAVEFORMS_COMPARISON.md) | 按图 6 脉冲演化，图 5 训练区四个平方系数 [748/748 点吻合](research/quantum-paper-lab/directions/control/results/robust-waveforms-20261215/comparison.png)。图 6 不保真度仅 59/179 个可读点吻合，未还原训练。 |
 | [Bausch 等，AlphaQubit](research/quantum-paper-lab/directions/qec/ALPHA_READOUT_COMPARISON.md) | 扩展数据图 2a 的三态密度 183/183 个折点吻合。按图注先验计算的后验有 833/1035 项吻合。未完成解码器训练。 |
 | [Schier 等，RLIonS 离子搬运](research/quantum-paper-lab/directions/compilation/RLIONS_QV_COMPARISON.md) | 按给定动作逐步仿真。6 至 50 比特的步数降幅从 16.197% 增至 36.286%，图 4–6 的 84 个均值和表 III 的 5 项上限均吻合。[表 I](research/quantum-paper-lab/directions/compilation/RLIONS_MQT_COMPARISON.md)的 30 行全部相同。图 3 一项均值超差，未重训。 |

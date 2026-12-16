@@ -1,0 +1,196 @@
+{
+  "experiment": {
+    "id": "qec-graphqec-d5-nn-grid",
+    "direction": "qec",
+    "script": "scripts/graphqec_d5_nn_compare.py",
+    "environment": ".venv",
+    "scope": "从 14 个噪声点的码距 5 网络计数重算图 S1，对照作者两次发布和原始标记。"
+  },
+  "date": "2026-12-17",
+  "status": "passed",
+  "status_scope": "execution",
+  "paper_reproduced": false,
+  "exit_code": 0,
+  "scope": "Fixed-weight CPU inference of the GraphQEC [[19,1,5]] network on the 14-point Fig. S1 grid (ZX, rmax=4, batch=50).",
+  "result": "固定发布权重完成 14 万次计分，首发 14/14 点、后续 v2 14/14 点在三倍合并标准误内。",
+  "limitations": "每点 1 万次，低于首发样本量。未重训，未复刻作者分布式停止过程。",
+  "python": "Python 3.11.15",
+  "dependencies": "numpy 1.26.4, torch 2.5.1, stim 1.16.0, scipy 1.12.0, einops 0.8.1, safetensors 0.8.0",
+  "environment": {
+    "python": "3.11.15",
+    "executable": "research/quantum-paper-lab/directions/qec/.venv/bin/python",
+    "platform": "macOS-27.2.1-arm64-arm-64bit",
+    "OMP_NUM_THREADS": "1",
+    "torch": "2.5.1",
+    "numpy": "1.26.4",
+    "stim": "1.16.0",
+    "scipy": "1.12.0",
+    "einops": "0.8.1",
+    "safetensors": "0.8.0",
+    "ldpc": "2.4.1",
+    "pymatching": "2.4.0"
+  },
+  "inputs": {
+    "upstream": "tmp/research-all/graphqec-paper",
+    "folder": "tmp/recover-1214/v48/TCd5",
+    "initial": "tmp/research-all/graphqec-benchmark/full_acc_results.csv",
+    "updated": "tmp/research-all/graphqec-benchmark/v2/full_acc_results.csv",
+    "figure": null,
+    "archived_partial": "research/quantum-paper-lab/directions/qec/results/graphqec-d5-20261216/threshold-inputs.csv",
+    "output": "research/quantum-paper-lab/directions/qec/results/graphqec-d5-nn-grid-20261217"
+  },
+  "missing_required": [],
+  "missing_optional": [
+    {
+      "name": "updated_reference",
+      "path": "tmp/research-all/graphqec-benchmark/v2/full_acc_results.csv",
+      "reason": "missing v2 full_acc_results.csv"
+    },
+    {
+      "name": "figure_markers",
+      "path": null,
+      "reason": "no archived GraphQEC d=5 Fig. S1 marker CSV was supplied; Concat-Matching marker readings are not reused"
+    }
+  ],
+  "point_times": [
+    {
+      "p": 0.0015,
+      "shots": 10000,
+      "wall_seconds": 218.87113625000347,
+      "kept": true
+    },
+    {
+      "p": 0.002,
+      "shots": 10000,
+      "wall_seconds": 261.95779658298125,
+      "kept": true
+    },
+    {
+      "p": 0.0025,
+      "shots": 10000,
+      "wall_seconds": 313.84049854200566,
+      "kept": true
+    },
+    {
+      "p": 0.003,
+      "shots": 10000,
+      "wall_seconds": 340.74653904198203,
+      "kept": true
+    },
+    {
+      "p": 0.0035,
+      "shots": 10000,
+      "wall_seconds": 353.0294869999925,
+      "kept": true
+    },
+    {
+      "p": 0.004,
+      "shots": 10000,
+      "wall_seconds": 391.82436541700736,
+      "kept": true
+    },
+    {
+      "p": 0.0045,
+      "shots": 10000,
+      "wall_seconds": 359.0822629579925,
+      "kept": true
+    },
+    {
+      "p": 0.005,
+      "shots": 10000,
+      "wall_seconds": 360.1305585000082,
+      "kept": true
+    },
+    {
+      "p": 0.0055,
+      "shots": 10000,
+      "wall_seconds": 368.4388475419837,
+      "kept": true
+    },
+    {
+      "p": 0.006,
+      "shots": 10000,
+      "wall_seconds": 371.71163100001286,
+      "kept": true
+    },
+    {
+      "p": 0.0065,
+      "shots": 10000,
+      "wall_seconds": 436.07281720801257,
+      "kept": true
+    },
+    {
+      "p": 0.007,
+      "shots": 10000,
+      "wall_seconds": 352.4888070000161,
+      "kept": true
+    }
+  ],
+  "outputs": {
+    "metrics": "metrics.json",
+    "comparison": "comparison.csv",
+    "run": "run.json"
+  },
+  "started_at": "2026-12-16T17:33:58Z",
+  "finished_at": "2026-12-16T18:42:53Z",
+  "sha256": {
+    "scripts/graphqec_d5_nn_grid.py": "5320f49d566f297d1517548bd850e4819907a6c3b9b4c79ab4037eb75b7660a3",
+    "tests/test_graphqec_d5_nn_grid.py": "34cd7b360153adcc15b29dea4565d8419c1e09c933857c7cd845e6df0cdb1221",
+    "scripts/graphqec_d5_nn_compare.py": "30c100aaf2cbb896eccf655d881cf202e146d0bce3359c3cc907ac98f0a2b27b",
+    "scripts/graphqec_cpu.py": "0eec706467a0fd0f82b031a03dfc8c5b93ab4bba71564ca3c730c0166ef242fb",
+    "results/graphqec-d5-20261216/threshold-inputs.csv": "674e07b5e9e4b12f397aeb8c158c7b2a62fa72274e1391a3f0330d13a206c040",
+    "results/graphqec-d5-nn-grid-20261217/metrics.json": "c88ca3cf80707f1dc1b94bde7acff2fad8251bc663f4c85d098c9302883aac07",
+    "results/graphqec-d5-nn-grid-20261217/figure.csv": "6eb69b095d98ba48471001e00b33be2ec29009625be8c423d55d15eabceb3092",
+    "results/graphqec-d5-nn-grid-20261217/comparison.png": "5adedfdf7c6327c8b41a607fcf4d5624ab30b3afd835e623811b84e8140de6de",
+    "results/graphqec-d5-nn-grid-20261217/inference.json": "16059b807d52c9fdadc569ab2e8ee648fb00eec7df8555a6cda959f1f474600a",
+    "results/graphqec-d5-nn-grid-20261217/comparison.csv": "cced2361e57867436911a65ec328e6e83ba7dc18656413e864c1f27b0a156f5b",
+    "results/graphqec-d5-nn-grid-20261217/counts.json": "6d24751528d7668aa93bce1d26618c8744f58362a61f09f1747315d7527b2926",
+    "results/graphqec-d5-nn-grid-20261217/protocol.md": "827a8268837b6bc92e6cf99e1e9669c3b46aef3b7cb830e23a889f8b38979ae2"
+  },
+  "plot_command": [
+    "python3",
+    "-B",
+    "scripts/graphqec_d5_nn_compare.py",
+    "--output",
+    "results/graphqec-d5-nn-grid-20261217/metrics.json",
+    "--plot"
+  ],
+  "inference_command_from_root": [
+    "research/quantum-paper-lab/directions/qec/.venv/bin/python",
+    "-B",
+    "research/quantum-paper-lab/directions/qec/scripts/graphqec_d5_nn_grid.py",
+    "--upstream",
+    "tmp/research-all/graphqec-paper",
+    "--folder",
+    "tmp/recover-1214/v48/TCd5",
+    "--initial",
+    "tmp/research-all/graphqec-benchmark/full_acc_results.csv",
+    "--output",
+    "replay/new-grid",
+    "--time-limit-seconds",
+    "7200"
+  ],
+  "command": [
+    "python3",
+    "-B",
+    "scripts/graphqec_d5_nn_compare.py",
+    "--output",
+    "results/graphqec-d5-nn-grid-20261217/metrics.json"
+  ],
+  "test_command": [
+    "python3",
+    "-B",
+    "-m",
+    "unittest",
+    "discover",
+    "-s",
+    "tests",
+    "-p",
+    "test_graphqec_d5_nn_grid.py"
+  ],
+  "inference_script_sha256": "a5d82cdd95c2b695b198bbd536ff1405e7da3a11b1f9d744440372f6d684a767",
+  "postprocessing": "After inference, the v2 reader skipped its two additional rates 0.008 and 0.0085. Added the Fig. S1 and v2 comparisons offline. The sampling and decoding code is unchanged.",
+  "paper_id": "arxiv:2502.19971",
+  "reproduction_guide": "GRAPHQEC_D5_COMPARISON.md",
+  "inference_status": "complete"
+}
