@@ -12,7 +12,7 @@
 
 ## 实际结果
 
-结果见 [metrics.json](results/atomflow-cpu-compatible-20261102/metrics.json)，命令、版本和退出码见 [run.json](results/atomflow-cpu-compatible-20261102/run.json)，完整中间输出见 testbench.log（公开版未附）。
+结果见 [metrics.json](results/atomflow-cpu-compatible-20261102/metrics.json)，命令、版本和退出码见 [run.json](results/atomflow-cpu-compatible-20261102/run.json)，完整中间输出见 [testbench.log](results/atomflow-cpu-compatible-20261102/testbench.log)。
 
 | 输入图像 | 检测区 | 完整网格 | 检测原子数 | 填充/目标 | 搬运数 |
 | --- | --- | --- | ---: | ---: | ---: |
@@ -44,3 +44,28 @@ python3 research/quantum-paper-lab/directions/rearrangement/scripts/run_atomflow
 ```
 
 输出目录必须尚不存在，旧结果不覆盖。执行会编译并运行原测试；运行所需相机文件从原源码路径定位。
+
+## 100 MHz 重排核周期对照
+
+在 100 MHz（`hls_config_atomflow.cfg` 的 `clock=10ns`）下，逐行核对 `atomflow_controller.cpp` 与论文 §IV-B 后，源码可确定的显式循环趟数给出 16×16（256 格点、125 原子、96 目标）重排核 **1,867–52,407 周期（0.0187–0.524 ms；S3 跳过时上界 7,927 周期）**。论文表 I 的重排与搬运包输出为 22.3 ms = **2,230,000 周期**；首包 4 ms = 400,000 周期，扣除图像 2.4 ms（240,000）和控制接口 0.6 ms（60,000）后余 100,000 周期。作者修订仓库的 26 次搬运、130 个 512-bit beat 只把源趟数上界推到约 52,811–56,651 周期。
+
+| 项目 | 源码趟数下界（周期） | 源码趟数上界（周期） | 论文/中值（周期） |
+| --- | ---: | ---: | ---: |
+| 控制器显式前缀（4Z） | 1,024 | 1,024 | — |
+| S0 5×5 分类（II=1；串行 25 邻域上界） | 256 | 3,477 | — |
+| S1 通道清理（II=1） | 256 | 1,216 | — |
+| S2 通道排序与原地压缩（II=1） | 221 | 692 | — |
+| S3 缺额解决（II=2；跳过 / 启动上界） | 0 | 44,480 | — |
+| Move Encoder + 5 beat 流 | 110 | 1,518 | — |
+| 合计（S3 跳过 / 启动上界） | 1,867 | 7,927 / 52,407 | 2,230,000 |
+| 首包（图像+接口后残差） | 1,541 | 5,786（含 S3 绝对上界 50,958） | 400,000（残差 100,000） |
+
+因此源码扫描量只有数万周期，仅为 2.23M 的至多 2.35%（少 2,177,593 周期，约 98,982 周期/搬运）。论文明确无中间 DDR 写回；22/26 个 320 字节搬运包只是 110/130 个 beat（1 拍/beat 下仅 110/130 周期），纯流带宽或 DDR 写回不能解释缺口。要补足 2.18M 周期，需要综合报告才能确定的非流水化外层索引循环/重复满表扫描（约 386.6 周期/格点若每搬运重扫 256 格，或约 33.2 次 256×256 满容量扫描）、控制器未标 `PIPELINE` 的标量 AXI 读延迟（初装 256 次读按 100–300 周期仅 25.6k–76.8k 周期一次），或约 0.99 ms/包的 PS/AXI-Stream FIFO 取包与背压开销。提供的参考材料没有 `sortLatticeByRowParallel_HLS` 细部与 HLS csynth 报告，不能反拟合这 2.23M 周期，也不能据此声称复现了板级时延。
+
+本次是理论周期模型对照，不替代上文的作者 C++ 功能仿真（其原始 [testbench.log](results/atomflow-cpu-compatible-20261102/testbench.log) 与 [metrics.json](results/atomflow-cpu-compatible-20261102/metrics.json) 保留不变），也不是 FPGA 时序仿真或上板实测。
+
+- [周期分析协议与 S0–S3 公式](results/atomflow-100mhz-cycles-20261217/protocol.md)
+- [指标](results/atomflow-100mhz-cycles-20261217/metrics.json)
+- [逐项对照](results/atomflow-100mhz-cycles-20261217/comparison.csv)
+- [运行记录](results/atomflow-100mhz-cycles-20261217/run.json)
+- [脚本](scripts/atomflow_100mhz_cycles.py) · [测试](tests/test_atomflow_100mhz_cycles.py)

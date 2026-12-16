@@ -1,0 +1,48 @@
+{
+  "experiment": {
+    "id": "rearrangement-atomflow-100mhz-cycles",
+    "direction": "rearrangement",
+    "script": "scripts/atomflow_100mhz_cycles.py"
+  },
+  "status": "passed",
+  "result_kind": "timing_model",
+  "status_scope": "execution",
+  "exit_code": 0,
+  "paper_reproduced": false,
+  "scope": "在 100 MHz 下从 atomflow_controller.cpp 与 paper-sec4.txt 的显式循环趟数计算 AtomFlow 16×16 重排核 S0–S3 理论周期区间；非 HLS 综合或上板测量。",
+  "command": [
+    "python3",
+    "-B",
+    "scripts/atomflow_100mhz_cycles.py",
+    "--output",
+    "replay/atomflow-100mhz-cycles/metrics.json"
+  ],
+  "test_command": [
+    "python3",
+    "-B",
+    "-m",
+    "unittest",
+    "discover",
+    "-s",
+    "tests",
+    "-p",
+    "test_atomflow_100mhz_cycles.py"
+  ],
+  "summary": "源码可确定显式循环趟数给出 1,867–52,407 周期（S3 跳过时上界 7,927；0.0187–0.524 ms），仅为论文 2,230,000 周期的至多 2.35%；缺口约 2.18M 周期需 HLS 综合报告/上游 sorter 源码确认非流水化外层循环、重复满表扫描，或 PS/AXI-Stream 取包开销。",
+  "limitations": "未运行 Vitis HLS 综合/时序仿真；参考材料缺少 sortLatticeByRowParallel_HLS 内部实现与 csynth 报告，索引数和列表容量有假设，无法反拟合 22.3 ms。",
+  "sha256": {
+    "scripts/atomflow_100mhz_cycles.py": "5c4c7e6b69779bafc0c3bdd84e0abb59fb63b3ed9d4a010bba7ba4cc9d747387",
+    "tests/test_atomflow_100mhz_cycles.py": "6f7408d7cbda186f2ca923a7db7470d3433a4bacab1dc6b74b99b4506d2fa284",
+    "results/atomflow-100mhz-cycles-20261217/protocol.md": "eda4792af2d3ab94ee7e1d365db52c836df959a801393c28ae6fae21d54423d2",
+    "results/atomflow-100mhz-cycles-20261217/metrics.json": "845da214450db3cac2d9aeefcbfcc31146f9078760d44f9ae86a41cab9b411ba",
+    "results/atomflow-100mhz-cycles-20261217/comparison.csv": "06986c6dbdfeffaeee97f8c22506ff1d5e39e0338a0583459590fa0090464171",
+    "ATOMFLOW_COMPARISON.md": "ae8acbce8c05c62abdc7a14bfc2b67d1beea6da071f35ac1c360687812fb30a2"
+  },
+  "environment": {
+    "python": "3.13.12",
+    "packages": {}
+  },
+  "paper_id": "arxiv:2607.11490",
+  "paper": "https://arxiv.org/pdf/2607.11490v1",
+  "script_sha256": "5c4c7e6b69779bafc0c3bdd84e0abb59fb63b3ed9d4a010bba7ba4cc9d747387"
+}

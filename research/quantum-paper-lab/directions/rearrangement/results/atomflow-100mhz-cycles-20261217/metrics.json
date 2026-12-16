@@ -1,0 +1,391 @@
+{
+  "paper": "arXiv:2607.11490",
+  "scope": "100 MHz source-visible loop-count interval for AtomFlow 16x16 rearrangement; not HLS synthesis, RTL simulation, or board measurement",
+  "clock": {
+    "mhz": 100,
+    "period_ns": 10,
+    "cycles_per_ms": 100000
+  },
+  "paper_table1_16x16": {
+    "sites": 256,
+    "detected_atoms": 125,
+    "targets": 96,
+    "paper_moves": 22,
+    "paper_packets_beats": 110,
+    "repo_moves": 26,
+    "repo_packets_beats": 130,
+    "total_ms": 25.3,
+    "total_cycles": 2530000,
+    "image_ms": 2.4,
+    "image_cycles": 240000,
+    "interface_ms": 0.6,
+    "interface_cycles": 60000,
+    "rearrangement_ms": 22.3,
+    "rearrangement_cycles": 2230000,
+    "first_packet_ms": 4.0,
+    "first_packet_cycles": 400000
+  },
+  "formulas": {
+    "controller_prefix": "C_ctrl = C_val + C_state + C_target + C_score = Z+Z+Z+Z = 4Z",
+    "S0": "C_S0 = S + k_mask*A + k_append*(A+T); ideal k_mask=0, serial 25-neighbor k_mask=24 (two-port k_mask=12), k_append=1",
+    "S1": "C_S1 = I1*Lc + M1*(16+16)",
+    "S2": "C_S2 = A+T (fused lower) .. 4*A+2*T (discard+scatter/fill+compaction upper)",
+    "encoder": "C_enc = M*(5 + C_pack), C_pack=0 lower .. 64 upper = 4*32/2 (UNROLL=2)",
+    "S3": "D=0 -> 0; invoked lower=2*(I_low+A+T+1); upper=2*(I_def_high*I_high + D*(A+T)) with D=T",
+    "total_lower": "C_ctrl + C_S0_low + C_S1_low + C_S2_low + 0 + C_enc_low",
+    "total_upper": "C_ctrl + C_S0_up + C_S1_up + C_S2_up + C_S3_up + C_enc_up"
+  },
+  "source_determinable": {
+    "base_16x16_paper22": {
+      "parameters": {
+        "rows": 16,
+        "cols": 16,
+        "zone_rows": 16,
+        "zone_cols": 16,
+        "N_sites": 256,
+        "Z_zone_sites": 256,
+        "A_atoms": 125,
+        "T_targets": 96,
+        "M_moves": 22,
+        "I_low": 16,
+        "I_high": 32,
+        "corridor_length": 16,
+        "beats_per_move": 5,
+        "total_beats": 110
+      },
+      "stages": {
+        "controller_prefix": {
+          "lower": 1024,
+          "upper": 1024,
+          "formula": "C_ctrl = C_val + C_state + C_target + C_score = Z+Z+Z+Z = 4Z",
+          "loops": {
+            "atom_validation": {
+              "cycles": 256,
+              "formula": "atomLocationsSize = Z (II=1, controller.cpp lines 176-196)",
+              "source_pragma": "PIPELINE II=1"
+            },
+            "emissions_to_statearray": {
+              "cycles": 256,
+              "formula": "Z iterations; runtime div/mod, no PIPELINE pragma (lines 25-32)",
+              "source_pragma": "none; II synthesis-dependent"
+            },
+            "load_target_geometry": {
+              "cycles": 256,
+              "formula": "Zr*Zc = Z; nested loops, scalar targetGeometry_mem read, no PIPELINE pragma (lines 47-54)",
+              "source_pragma": "none; AXI-M read II synthesis-dependent"
+            },
+            "score_targets": {
+              "cycles": 256,
+              "formula": "Zr*Zc = Z inner iterations at II=1; outer rows not pipelined (lines 292-302)",
+              "source_pragma": "inner PIPELINE II=1"
+            }
+          }
+        },
+        "S0_classification": {
+          "lower": 256,
+          "upper": 3477,
+          "two_port_partition_upper": 1977,
+          "formula": "C_S0 = S + k_mask*A + k_append*(A+T); ideal k_mask=0, serial 25-neighbor k_mask=24 (two-port k_mask=12), k_append=1"
+        },
+        "S1_corridor_clearing": {
+          "lower": 256,
+          "upper": 1216,
+          "central_m1": 5,
+          "central": 416,
+          "formula": "C_S1 = I1*Lc + M1*(16+16)"
+        },
+        "S2_channel_sorting": {
+          "lower": 221,
+          "upper": 692,
+          "formula": "C_S2 = A+T (fused lower) .. 4*A+2*T (discard+scatter/fill+compaction upper)"
+        },
+        "S3_deficiency_resolution": {
+          "skipped": 0,
+          "invoked_lower": 476,
+          "invoked_upper": 44480,
+          "formula": "D=0 -> 0; invoked lower=2*(I_low+A+T+1); upper=2*(I_def_high*I_high + D*(A+T)) with D=T"
+        },
+        "move_encoder_stream": {
+          "lower": 110,
+          "upper": 1518,
+          "pack_cycles_upper": 64,
+          "formula": "C_enc = M*(5 + C_pack), C_pack=0 lower .. 64 upper = 4*32/2 (UNROLL=2)"
+        }
+      },
+      "total": {
+        "lower": 1867,
+        "upper_s3_skipped": 7927,
+        "upper_s3_invoked": 52407,
+        "upper_two_port_s0_s3_invoked": 50907,
+        "lower_ms": 0.01867,
+        "upper_s3_skipped_ms": 0.07927,
+        "upper_s3_invoked_ms": 0.52407,
+        "formula_lower": "C_ctrl + C_S0_low + C_S1_low + C_S2_low + 0 + C_enc_low",
+        "formula_upper": "C_ctrl + C_S0_up + C_S1_up + C_S2_up + C_S3_up + C_enc_up"
+      },
+      "first_packet": {
+        "before_s3_lower": 1541,
+        "before_s3_upper": 5786,
+        "absolute_upper": 50958,
+        "before_s3_upper_ms": 0.05786,
+        "absolute_upper_ms": 0.50958
+      }
+    },
+    "sensitivities": {
+      "repo_26_moves": {
+        "parameters": {
+          "rows": 16,
+          "cols": 16,
+          "zone_rows": 16,
+          "zone_cols": 16,
+          "N_sites": 256,
+          "Z_zone_sites": 256,
+          "A_atoms": 125,
+          "T_targets": 96,
+          "M_moves": 26,
+          "I_low": 16,
+          "I_high": 32,
+          "corridor_length": 16,
+          "beats_per_move": 5,
+          "total_beats": 130
+        },
+        "stages": {
+          "controller_prefix": {
+            "lower": 1024,
+            "upper": 1024,
+            "formula": "C_ctrl = C_val + C_state + C_target + C_score = Z+Z+Z+Z = 4Z",
+            "loops": {
+              "atom_validation": {
+                "cycles": 256,
+                "formula": "atomLocationsSize = Z (II=1, controller.cpp lines 176-196)",
+                "source_pragma": "PIPELINE II=1"
+              },
+              "emissions_to_statearray": {
+                "cycles": 256,
+                "formula": "Z iterations; runtime div/mod, no PIPELINE pragma (lines 25-32)",
+                "source_pragma": "none; II synthesis-dependent"
+              },
+              "load_target_geometry": {
+                "cycles": 256,
+                "formula": "Zr*Zc = Z; nested loops, scalar targetGeometry_mem read, no PIPELINE pragma (lines 47-54)",
+                "source_pragma": "none; AXI-M read II synthesis-dependent"
+              },
+              "score_targets": {
+                "cycles": 256,
+                "formula": "Zr*Zc = Z inner iterations at II=1; outer rows not pipelined (lines 292-302)",
+                "source_pragma": "inner PIPELINE II=1"
+              }
+            }
+          },
+          "S0_classification": {
+            "lower": 256,
+            "upper": 3477,
+            "two_port_partition_upper": 1977,
+            "formula": "C_S0 = S + k_mask*A + k_append*(A+T); ideal k_mask=0, serial 25-neighbor k_mask=24 (two-port k_mask=12), k_append=1"
+          },
+          "S1_corridor_clearing": {
+            "lower": 256,
+            "upper": 1344,
+            "central_m1": 5,
+            "central": 416,
+            "formula": "C_S1 = I1*Lc + M1*(16+16)"
+          },
+          "S2_channel_sorting": {
+            "lower": 221,
+            "upper": 692,
+            "formula": "C_S2 = A+T (fused lower) .. 4*A+2*T (discard+scatter/fill+compaction upper)"
+          },
+          "S3_deficiency_resolution": {
+            "skipped": 0,
+            "invoked_lower": 476,
+            "invoked_upper": 44480,
+            "formula": "D=0 -> 0; invoked lower=2*(I_low+A+T+1); upper=2*(I_def_high*I_high + D*(A+T)) with D=T"
+          },
+          "move_encoder_stream": {
+            "lower": 130,
+            "upper": 1794,
+            "pack_cycles_upper": 64,
+            "formula": "C_enc = M*(5 + C_pack), C_pack=0 lower .. 64 upper = 4*32/2 (UNROLL=2)"
+          }
+        },
+        "total": {
+          "lower": 1887,
+          "upper_s3_skipped": 8331,
+          "upper_s3_invoked": 52811,
+          "upper_two_port_s0_s3_invoked": 51311,
+          "lower_ms": 0.01887,
+          "upper_s3_skipped_ms": 0.08331,
+          "upper_s3_invoked_ms": 0.52811,
+          "formula_lower": "C_ctrl + C_S0_low + C_S1_low + C_S2_low + 0 + C_enc_low",
+          "formula_upper": "C_ctrl + C_S0_up + C_S1_up + C_S2_up + C_S3_up + C_enc_up"
+        },
+        "first_packet": {
+          "before_s3_lower": 1541,
+          "before_s3_upper": 5914,
+          "absolute_upper": 51086,
+          "before_s3_upper_ms": 0.05914,
+          "absolute_upper_ms": 0.51086
+        }
+      },
+      "repo_grid_16x32_26_moves": {
+        "parameters": {
+          "rows": 16,
+          "cols": 32,
+          "zone_rows": 16,
+          "zone_cols": 16,
+          "N_sites": 512,
+          "Z_zone_sites": 256,
+          "A_atoms": 125,
+          "T_targets": 96,
+          "M_moves": 26,
+          "I_low": 32,
+          "I_high": 48,
+          "corridor_length": 32,
+          "beats_per_move": 5,
+          "total_beats": 130
+        },
+        "stages": {
+          "controller_prefix": {
+            "lower": 1024,
+            "upper": 1024,
+            "formula": "C_ctrl = C_val + C_state + C_target + C_score = Z+Z+Z+Z = 4Z",
+            "loops": {
+              "atom_validation": {
+                "cycles": 256,
+                "formula": "atomLocationsSize = Z (II=1, controller.cpp lines 176-196)",
+                "source_pragma": "PIPELINE II=1"
+              },
+              "emissions_to_statearray": {
+                "cycles": 256,
+                "formula": "Z iterations; runtime div/mod, no PIPELINE pragma (lines 25-32)",
+                "source_pragma": "none; II synthesis-dependent"
+              },
+              "load_target_geometry": {
+                "cycles": 256,
+                "formula": "Zr*Zc = Z; nested loops, scalar targetGeometry_mem read, no PIPELINE pragma (lines 47-54)",
+                "source_pragma": "none; AXI-M read II synthesis-dependent"
+              },
+              "score_targets": {
+                "cycles": 256,
+                "formula": "Zr*Zc = Z inner iterations at II=1; outer rows not pipelined (lines 292-302)",
+                "source_pragma": "inner PIPELINE II=1"
+              }
+            }
+          },
+          "S0_classification": {
+            "lower": 512,
+            "upper": 3733,
+            "two_port_partition_upper": 2233,
+            "formula": "C_S0 = S + k_mask*A + k_append*(A+T); ideal k_mask=0, serial 25-neighbor k_mask=24 (two-port k_mask=12), k_append=1"
+          },
+          "S1_corridor_clearing": {
+            "lower": 1024,
+            "upper": 2368,
+            "central_m1": 5,
+            "central": 1184,
+            "formula": "C_S1 = I1*Lc + M1*(16+16)"
+          },
+          "S2_channel_sorting": {
+            "lower": 221,
+            "upper": 692,
+            "formula": "C_S2 = A+T (fused lower) .. 4*A+2*T (discard+scatter/fill+compaction upper)"
+          },
+          "S3_deficiency_resolution": {
+            "skipped": 0,
+            "invoked_lower": 508,
+            "invoked_upper": 47040,
+            "formula": "D=0 -> 0; invoked lower=2*(I_low+A+T+1); upper=2*(I_def_high*I_high + D*(A+T)) with D=T"
+          },
+          "move_encoder_stream": {
+            "lower": 130,
+            "upper": 1794,
+            "pack_cycles_upper": 64,
+            "formula": "C_enc = M*(5 + C_pack), C_pack=0 lower .. 64 upper = 4*32/2 (UNROLL=2)"
+          }
+        },
+        "total": {
+          "lower": 2911,
+          "upper_s3_skipped": 9611,
+          "upper_s3_invoked": 56651,
+          "upper_two_port_s0_s3_invoked": 55151,
+          "lower_ms": 0.02911,
+          "upper_s3_skipped_ms": 0.09611,
+          "upper_s3_invoked_ms": 0.56651,
+          "formula_lower": "C_ctrl + C_S0_low + C_S1_low + C_S2_low + 0 + C_enc_low",
+          "formula_upper": "C_ctrl + C_S0_up + C_S1_up + C_S2_up + C_S3_up + C_enc_up"
+        },
+        "first_packet": {
+          "before_s3_lower": 2565,
+          "before_s3_upper": 7194,
+          "absolute_upper": 54926,
+          "before_s3_upper_ms": 0.07194,
+          "absolute_upper_ms": 0.54926
+        }
+      }
+    }
+  },
+  "comparison_to_paper": {
+    "paper_rearrangement_cycles": 2230000,
+    "paper_rearrangement_ms": 22.3,
+    "paper_first_packet_cycles": 400000,
+    "paper_first_packet_ms": 4.0,
+    "paper_image_cycles": 240000,
+    "paper_interface_cycles": 60000,
+    "first_packet_residual_after_image_interface_cycles": 100000,
+    "first_packet_residual_ms": 1.0,
+    "source_total_lower_cycles": 1867,
+    "source_total_lower_ms": 0.01867,
+    "source_total_upper_s3_skipped_cycles": 7927,
+    "source_total_upper_s3_skipped_ms": 0.07927,
+    "source_total_upper_s3_invoked_cycles": 52407,
+    "source_total_upper_s3_invoked_ms": 0.52407,
+    "paper_minus_source_lower_cycles": 2228133,
+    "paper_minus_source_upper_cycles": 2177593,
+    "paper_over_source_lower": 1194.429566148902,
+    "paper_over_source_upper": 42.55156753868758,
+    "source_upper_pct_of_paper_rearrangement": 2.350089686098655,
+    "source_lower_pct_of_paper_rearrangement": 0.0837219730941704,
+    "first_packet_source_before_s3_lower_cycles": 1541,
+    "first_packet_source_before_s3_upper_cycles": 5786,
+    "first_packet_source_absolute_upper_cycles": 50958,
+    "first_packet_gap_after_image_interface_cycles": 94214,
+    "first_packet_source_upper_below_residual": true,
+    "repo_26_source_total_lower_cycles": 1887,
+    "repo_26_source_total_upper_s3_invoked_cycles": 52811,
+    "repo_grid_16x32_26_source_total_upper_s3_invoked_cycles": 56651
+  },
+  "diagnosis": {
+    "gap_cycles": 2177593,
+    "hypothesis_thresholds": {
+      "required_extra_cycles_above_source_upper": 2177593,
+      "full_grid_rescan_every_move_cycles_per_site": 386.646484375,
+      "both_axis_index_grid_rescan_every_move_cycles_per_site": 12.08270263671875,
+      "fixed_256x256_capacity_scans": 33.22743225097656,
+      "single_target_load_cycles_per_access": 8506.22265625,
+      "scalar_target_load_each_move_cycles_per_access": 386.646484375,
+      "stream_cycles_per_beat_paper22": 19796.3,
+      "stream_cycles_per_beat_repo26": 16750.715384615385,
+      "stream_cycles_per_packet_paper22": 98981.5,
+      "stream_cycles_per_packet_repo26": 83753.57692307692
+    },
+    "findings": [
+      "Source-visible loop trips give 1,867–52,407 cycles (0.01867–0.52407 ms); with S3 skipped the upper bound is 7,927 cycles. This is only 2.35% of the paper's 2,230,000 rearrangement cycles.",
+      "The 5x5 neighborhood mask is one cycle per site only if the paper's '25 sites per cycle' claim survives synthesis; serializing the 25 reads still adds only 3,000 cycles for 125 atoms.",
+      "Controller load_target_geometry performs 256 scalar reads without a PIPELINE pragma. At 100-300 cycles per scalar AXI-M read this is 25,600-76,800 cycles once, not 2.15M; emissions_to_statearray also has no PIPELINE pragma but only 256 iterations.",
+      "The paper explicitly states no intermediate DDR write-back and streams each 320-byte move as 5 beats of 512 bits; 22/26 moves are 110/130 beats, or 110/130 cycles at one beat per cycle. Stream bandwidth or DDR write-back cannot explain the gap.",
+      "The remaining 2,177,593 cycles is ~98,982 cycles per move (22 moves) or ~83,754 per move (26 moves), ~386.6 cycles per grid site if every move rescanned all 256 sites, or ~33.2 full 256x256 fixed-capacity passes. Candidates requiring HLS/upstream-sorter evidence are non-pipelined outer index loops, repeated full-list/full-grid scans or clears, fixed-capacity list scrubbing, and AXI-Stream FIFO/PS packet-drain or polling overhead (~0.99 ms per packet).",
+      "The provided references omit sortLatticeByRowParallel_HLS implementation details and the Vitis HLS csynth report, so the exact cause and any fitted constant cannot be determined here."
+    ],
+    "blocked_checks": [
+      "Vitis HLS csynth report (loop II, launch/drain, BRAM/AXI latency, resource/timing)",
+      "upstream sortLatticeByRow.cpp/headers for S0-S3 loop bounds and list capacities",
+      "AXI-Stream FIFO/PS drain timing on the ZCU216 measurement setup"
+    ],
+    "unsupported_explanations": [
+      "intermediate DDR write-back (paper says moves are not written back to DDR)",
+      "raw 320-byte AXI-Stream bandwidth (110/130 beats cannot take 2.23M cycles without huge backpressure)",
+      "5x5 mask alone (even fully serialized, 24*125 = 3,000 extra cycles)"
+    ],
+    "verdict": "source scan volume is tens of thousands of cycles or less, far below 2,230,000 cycles; 2.23M must be dominated by synthesis/schedule constants, repeated non-pipelined outer/full-capacity scans, or PS/AXI-Stream drain overhead not visible in the provided source"
+  }
+}
