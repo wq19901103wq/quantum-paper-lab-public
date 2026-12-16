@@ -1,11 +1,11 @@
 # 纠错与神经解码：逐篇实现状态
 
-174 项运行记录；完整复现 3 篇。共享基线运行不代表论文方法已实现。
+175 项运行记录；完整复现 3 篇。共享基线运行不代表论文方法已实现。
 
 ![纠错与神经解码的论文任务与评测路径](figures/papers.svg)
 
 由总仓库 scripts/render_catalog.py 生成；修改 catalog/papers.json 后重新生成。
-清单 SHA256：`4a36e523359191df0664450d40cf97a61f7c1b24eec4a055dcc506f08985b98a`
+清单 SHA256：`9888cb5b471ccc189584b87335cf6e84bcd0b995efeade063719f2f944940345`
 
 ## Learning high-accuracy error decoding for quantum processors
 
@@ -662,3 +662,29 @@
 
 - [arXiv:quant-ph/9706061v3，1998-11-03](https://arxiv.org/pdf/quant-ph/9706061v3)：第 17–20、24、25、30、31 页，式 (38)–(43)、短码随机搜索、表 I、图 8、9 和注 [36]
 - [arXiv v3 源包](https://arxiv.org/src/quant-ph/9706061v3)：表 I 与图 8、9 的矢量原图
+
+## New lower bounds on the non-zero capacity of Pauli Channels
+
+[论文](https://doi.org/10.1103/PhysRevA.78.062335) · `arxiv:0708.1597`
+
+平台：三类独立同分布的 Pauli 信道。材料：正文摘录。收录：参考库。角色：method。
+
+当前状态：**参考实现已运行**。表 III 有 27/30 格达标。三类信道在 n=1…9 的最高阈值分别来自 n=5、7、1。
+
+运行记录：
+
+- [Fern 与 Whaley 表 III 的位翻转码阈值](results/fern-whaley-20261217/metrics.json)：表 III 有 27/30 格达标。三类信道在 n=1…9 的最高阈值分别来自 n=5、7、1。 限制：直接散列的退极化阈值和两个无限长阈值超差。尚未覆盖多层级联与蒙特卡洛结果。
+
+可复用源码：
+
+- 现有材料中尚未确认对应源码；下列工具建议仍需选定版本和验证，不表示作者提供了实现。
+
+可实现部分：对三类噪声逐码长求条件逻辑熵为一比特的根，另算无限码长临界值。
+
+缺少的条件：直接散列的退极化阈值和两个无限长阈值超差。尚未覆盖多层级联与蒙特卡洛结果。
+
+比较方式与限制：第 5 页表 III、第 7 页命题 3。判据与预算见随运行保存的 protocol.md。
+
+来源与版本：
+
+- [arXiv:0708.1597v3，2008-10-08](https://arxiv.org/pdf/0708.1597v3)：第 5 页表 III、第 7 页命题 3

@@ -1903,6 +1903,13 @@
       "scope": "复用 1,600 万次样本，检验三种解码器的固定权重能否同时解释 60 个抑制比。"
     },
     {
+      "id": "qec-fern-whaley",
+      "direction": "qec",
+      "environment": ".venv",
+      "script": "scripts/fern_whaley.py",
+      "scope": "对三类噪声逐码长求条件逻辑熵为一比特的根，另算无限码长临界值。"
+    },
+    {
       "id": "qec-graphqec",
       "direction": "qec",
       "script": "scripts/run_graphqec.py",

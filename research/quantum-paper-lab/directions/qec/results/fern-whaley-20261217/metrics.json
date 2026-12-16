@@ -1,0 +1,342 @@
+{
+  "paper": "Fern & Whaley, New lower bounds on the non-zero capacity of Pauli Channels",
+  "paper_version": "arXiv:0708.1597v3",
+  "source_url": "https://arxiv.org/pdf/0708.1597v3",
+  "source_pages": "Table III p.5; Proposition 3 p.7",
+  "model": "iid Pauli channel; n-bit bit-flip code; syndrome x_i XOR x_0; logical x_0 and Z parity; all syndromes retained",
+  "metric": "physical p (%) where average syndrome-conditioned Shannon entropy of logical Pauli equals 1 bit",
+  "baseline": "n=1 direct hashing bound (no syndrome; H(pI,pX,pY,pZ)=1)",
+  "columns": [
+    "pX=pY=pZ=p",
+    "pX=pZ=p-p^2,pY=p^2",
+    "pX=pZ=p,pY=0"
+  ],
+  "units": "percent",
+  "tolerance_percentage_points": 5e-09,
+  "training_steps": 0,
+  "sampling": "none; exact closed-form joint probabilities and deterministic roots",
+  "root_iterations": 60,
+  "cells_total": 30,
+  "cells_passed": 27,
+  "table_reproduced": false,
+  "paper_reproduced": false,
+  "best_finite_by_column": [
+    {
+      "column": "pX=pY=pZ=p",
+      "n": 5,
+      "calculated": 6.3452029348763315
+    },
+    {
+      "column": "pX=pZ=p-p^2,pY=p^2",
+      "n": 7,
+      "calculated": 11.210741017381547
+    },
+    {
+      "column": "pX=pZ=p,pY=0",
+      "n": 1,
+      "calculated": 11.35460976096741
+    }
+  ],
+  "comparisons": [
+    {
+      "n": 1,
+      "column": "pX=pY=pZ=p",
+      "source": "Table III, p.5",
+      "paper": 6.30965616,
+      "calculated": 6.3096541638410555,
+      "delta": -1.9961589448058703e-06,
+      "tolerance": 5e-09,
+      "passed": false
+    },
+    {
+      "n": 1,
+      "column": "pX=pZ=p-p^2,pY=p^2",
+      "source": "Table III, p.5",
+      "paper": 11.00278644,
+      "calculated": 11.002786443835957,
+      "delta": 3.83595732955655e-09,
+      "tolerance": 5e-09,
+      "passed": true
+    },
+    {
+      "n": 1,
+      "column": "pX=pZ=p,pY=0",
+      "source": "Table III, p.5",
+      "paper": 11.35460976,
+      "calculated": 11.35460976096741,
+      "delta": 9.674092638078946e-10,
+      "tolerance": 5e-09,
+      "passed": true
+    },
+    {
+      "n": 2,
+      "column": "pX=pY=pZ=p",
+      "source": "Table III, p.5",
+      "paper": 6.28410724,
+      "calculated": 6.284107242712203,
+      "delta": 2.7122029067072617e-09,
+      "tolerance": 5e-09,
+      "passed": true
+    },
+    {
+      "n": 2,
+      "column": "pX=pZ=p-p^2,pY=p^2",
+      "source": "Table III, p.5",
+      "paper": 11.00278644,
+      "calculated": 11.002786443835957,
+      "delta": 3.83595732955655e-09,
+      "tolerance": 5e-09,
+      "passed": true
+    },
+    {
+      "n": 2,
+      "column": "pX=pZ=p,pY=0",
+      "source": "Table III, p.5",
+      "paper": 11.18454296,
+      "calculated": 11.184542960928784,
+      "delta": 9.287841606919756e-10,
+      "tolerance": 5e-09,
+      "passed": true
+    },
+    {
+      "n": 3,
+      "column": "pX=pY=pZ=p",
+      "source": "Table III, p.5",
+      "paper": 6.3376643,
+      "calculated": 6.3376642967762935,
+      "delta": -3.2237066349694032e-09,
+      "tolerance": 5e-09,
+      "passed": true
+    },
+    {
+      "n": 3,
+      "column": "pX=pZ=p-p^2,pY=p^2",
+      "source": "Table III, p.5",
+      "paper": 11.16520399,
+      "calculated": 11.165203993781553,
+      "delta": 3.781552848636238e-09,
+      "tolerance": 5e-09,
+      "passed": true
+    },
+    {
+      "n": 3,
+      "column": "pX=pZ=p,pY=0",
+      "source": "Table III, p.5",
+      "paper": 11.30915446,
+      "calculated": 11.309154460553067,
+      "delta": 5.530669255904286e-10,
+      "tolerance": 5e-09,
+      "passed": true
+    },
+    {
+      "n": 4,
+      "column": "pX=pY=pZ=p",
+      "source": "Table III, p.5",
+      "paper": 6.32983488,
+      "calculated": 6.329834877189605,
+      "delta": -2.8103945837187894e-09,
+      "tolerance": 5e-09,
+      "passed": true
+    },
+    {
+      "n": 4,
+      "column": "pX=pZ=p-p^2,pY=p^2",
+      "source": "Table III, p.5",
+      "paper": 11.1616254,
+      "calculated": 11.161625395980632,
+      "delta": -4.019367949581465e-09,
+      "tolerance": 5e-09,
+      "passed": true
+    },
+    {
+      "n": 4,
+      "column": "pX=pZ=p,pY=0",
+      "source": "Table III, p.5",
+      "paper": 11.29120242,
+      "calculated": 11.291202415749584,
+      "delta": -4.250415130968577e-09,
+      "tolerance": 5e-09,
+      "passed": true
+    },
+    {
+      "n": 5,
+      "column": "pX=pY=pZ=p",
+      "source": "Table III, p.5",
+      "paper": 6.34520293,
+      "calculated": 6.3452029348763315,
+      "delta": 4.876331338721229e-09,
+      "tolerance": 5e-09,
+      "passed": true
+    },
+    {
+      "n": 5,
+      "column": "pX=pZ=p-p^2,pY=p^2",
+      "source": "Table III, p.5",
+      "paper": 11.21042175,
+      "calculated": 11.210421752137249,
+      "delta": 2.137248600320163e-09,
+      "tolerance": 5e-09,
+      "passed": true
+    },
+    {
+      "n": 5,
+      "column": "pX=pZ=p,pY=0",
+      "source": "Table III, p.5",
+      "paper": 11.3339268,
+      "calculated": 11.33392680392768,
+      "delta": 3.927679514958982e-09,
+      "tolerance": 5e-09,
+      "passed": true
+    },
+    {
+      "n": 6,
+      "column": "pX=pY=pZ=p",
+      "source": "Table III, p.5",
+      "paper": 6.33623898,
+      "calculated": 6.336238979739795,
+      "delta": -2.602051907274472e-10,
+      "tolerance": 5e-09,
+      "passed": true
+    },
+    {
+      "n": 6,
+      "column": "pX=pZ=p-p^2,pY=p^2",
+      "source": "Table III, p.5",
+      "paper": 11.19383617,
+      "calculated": 11.193836171569432,
+      "delta": 1.5694308075353547e-09,
+      "tolerance": 5e-09,
+      "passed": true
+    },
+    {
+      "n": 6,
+      "column": "pX=pZ=p,pY=0",
+      "source": "Table III, p.5",
+      "paper": 11.3137837,
+      "calculated": 11.313783704644692,
+      "delta": 4.6446917423281775e-09,
+      "tolerance": 5e-09,
+      "passed": true
+    },
+    {
+      "n": 7,
+      "column": "pX=pY=pZ=p",
+      "source": "Table III, p.5",
+      "paper": 6.34108373,
+      "calculated": 6.341083727975907,
+      "delta": -2.0240928932935276e-09,
+      "tolerance": 5e-09,
+      "passed": true
+    },
+    {
+      "n": 7,
+      "column": "pX=pZ=p-p^2,pY=p^2",
+      "source": "Table III, p.5",
+      "paper": 11.21074102,
+      "calculated": 11.210741017381547,
+      "delta": -2.6184530099726544e-09,
+      "tolerance": 5e-09,
+      "passed": true
+    },
+    {
+      "n": 7,
+      "column": "pX=pZ=p,pY=0",
+      "source": "Table III, p.5",
+      "paper": 11.32891165,
+      "calculated": 11.328911654034762,
+      "delta": 4.0347618579517075e-09,
+      "tolerance": 5e-09,
+      "passed": true
+    },
+    {
+      "n": 8,
+      "column": "pX=pY=pZ=p",
+      "source": "Table III, p.5",
+      "paper": 6.33195564,
+      "calculated": 6.331955636242367,
+      "delta": -3.757633315615294e-09,
+      "tolerance": 5e-09,
+      "passed": true
+    },
+    {
+      "n": 8,
+      "column": "pX=pZ=p-p^2,pY=p^2",
+      "source": "Table III, p.5",
+      "paper": 11.19067373,
+      "calculated": 11.190673725297168,
+      "delta": -4.702831901681748e-09,
+      "tolerance": 5e-09,
+      "passed": true
+    },
+    {
+      "n": 8,
+      "column": "pX=pZ=p,pY=0",
+      "source": "Table III, p.5",
+      "paper": 11.30752673,
+      "calculated": 11.307526726046675,
+      "delta": -3.953324778649403e-09,
+      "tolerance": 5e-09,
+      "passed": true
+    },
+    {
+      "n": 9,
+      "column": "pX=pY=pZ=p",
+      "source": "Table III, p.5",
+      "paper": 6.33268543,
+      "calculated": 6.332685430760993,
+      "delta": 7.609930463559067e-10,
+      "tolerance": 5e-09,
+      "passed": true
+    },
+    {
+      "n": 9,
+      "column": "pX=pZ=p-p^2,pY=p^2",
+      "source": "Table III, p.5",
+      "paper": 11.19549408,
+      "calculated": 11.195494076450993,
+      "delta": -3.5490064220766726e-09,
+      "tolerance": 5e-09,
+      "passed": true
+    },
+    {
+      "n": 9,
+      "column": "pX=pZ=p,pY=0",
+      "source": "Table III, p.5",
+      "paper": 11.31166177,
+      "calculated": 11.31166177147368,
+      "delta": 1.473679844821163e-09,
+      "tolerance": 5e-09,
+      "passed": true
+    },
+    {
+      "n": "inf",
+      "column": "pX=pY=pZ=p",
+      "source": "Table III, p.5 (Proposition 3, p.7)",
+      "paper": 6.0639419,
+      "calculated": 6.0639418994134555,
+      "delta": -5.865441465857657e-10,
+      "tolerance": 5e-09,
+      "passed": true
+    },
+    {
+      "n": "inf",
+      "column": "pX=pZ=p-p^2,pY=p^2",
+      "source": "Table III, p.5 (Proposition 3, p.7)",
+      "paper": 10.69243112,
+      "calculated": 10.692431112128837,
+      "delta": -7.871163276718107e-09,
+      "tolerance": 5e-09,
+      "passed": false
+    },
+    {
+      "n": "inf",
+      "column": "pX=pZ=p,pY=0",
+      "source": "Table III, p.5 (Proposition 3, p.7)",
+      "paper": 10.79171085,
+      "calculated": 10.791710843793284,
+      "delta": -6.206715141843233e-09,
+      "tolerance": 5e-09,
+      "passed": false
+    }
+  ]
+}

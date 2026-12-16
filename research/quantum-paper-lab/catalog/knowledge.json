@@ -6361,6 +6361,17 @@
       "topic_ids": [
         "quantum-control"
       ]
+    },
+    {
+      "id": "fern-whaley-comparison",
+      "path": "directions/qec/FERN_WHALEY_COMPARISON.md",
+      "title": "Fern 与 Whaley 表 III 的位翻转码阈值",
+      "category": "implementation",
+      "summary": "对三类噪声逐码长求条件逻辑熵为一比特的根，另算无限码长临界值。",
+      "topic_ids": [
+        "noise-qec",
+        "reproduction-methods"
+      ]
     }
   ],
   "search_goal_groups": [
@@ -10267,7 +10278,8 @@
         "dejmps-pools-comparison",
         "cat-syndromes-comparison",
         "sivak-distances-comparison",
-        "zen-weights-comparison"
+        "zen-weights-comparison",
+        "fern-whaley-comparison"
       ],
       "relations": [
         {
@@ -10849,6 +10861,11 @@
           "catalog": "runs",
           "id": "qec-zen-weights",
           "reason": "重算八条电路各 20 点，检验同一组非负权重能否还原两个面板的图例系数。"
+        },
+        {
+          "catalog": "runs",
+          "id": "qec-fern-whaley",
+          "reason": "对三类噪声逐码长求条件逻辑熵为一比特的根，另算无限码长临界值。"
         }
       ]
     },
@@ -12517,7 +12534,8 @@
         "qnd-pair-comparison",
         "sivak-distances-comparison",
         "zen-weights-comparison",
-        "w-cohorts-comparison"
+        "w-cohorts-comparison",
+        "fern-whaley-comparison"
       ],
       "relations": [
         {
@@ -13739,6 +13757,11 @@
           "catalog": "runs",
           "id": "control-w-cohorts",
           "reason": "按式 (30) 逐行归一，搜索两项可分乘积态的混合，逐态展开全部 16 个振幅核对约束。"
+        },
+        {
+          "catalog": "runs",
+          "id": "qec-fern-whaley",
+          "reason": "对三类噪声逐码长求条件逻辑熵为一比特的根，另算无限码长临界值。"
         }
       ]
     },
@@ -31288,6 +31311,30 @@
         "role": "main",
         "pages": 4,
         "sha256": "f1fa5102619ef8f33829eb5c1d711e6f7ce25ece781da997d3336b820071df48"
+      }
+    },
+    {
+      "id": "arxiv:0708.1597",
+      "kind": "research-paper",
+      "title": "New lower bounds on the non-zero capacity of Pauli Channels",
+      "authors": [
+        "Jesse Fern",
+        "K. Birgitta Whaley"
+      ],
+      "url": "https://arxiv.org/abs/0708.1597",
+      "read_scope": "选读第 5 页表 III、第 7 页命题 3。",
+      "paper_id": "arxiv:0708.1597",
+      "document_ids": [
+        "fern-whaley-comparison"
+      ],
+      "version": "arXiv:0708.1597v3，2008-10-08",
+      "reading_level": "selected-sections",
+      "reading_url": "https://arxiv.org/pdf/0708.1597v3",
+      "reading_date": "2026-12-17",
+      "reading_file": {
+        "role": "main",
+        "pages": 10,
+        "sha256": "931f38c6798ddbb80e069b4bb427a050d74e464dee62a3318f36a9031f438a26"
       }
     }
   ],
