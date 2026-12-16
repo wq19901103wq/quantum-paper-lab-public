@@ -11569,6 +11569,78 @@ Use one pooled ideal per distance and the individual shot budget at every epoch.
 
 
 
+## [smith_outer.py](scripts/smith_outer.py)
+
+Smith and Smolin Fig. 2: compare the two inner codes over all outer lengths.
+
+### `channels_exact(n, total)`
+
+Rational version of fern_depolarizing.inner_channels; keep zero contrasts exact.
+
+### `channels_exact.mass(k)`
+
+
+
+### `fixed(x, upper)`
+
+Directed rounding to a multiple of 1/SCALE, stored as an integer.
+
+### `log_bounds(x)`
+
+Enclose natural log of a positive rational with integer arguments.
+
+### `entropy_weights(t, u, limit)`
+
+Combine opposite displacements. For d>0 the lighter mass is (u/t)^d times the heavier.
+
+### `bit_bounds(t, u, maximum, limit=64)`
+
+Bounds in nats on H(X|S) for each m. Beyond the band, only the lower bound is used.
+
+### `phase_bounds(channels, maximum, terms)`
+
+Enclose ln(2)-H(Z|X,S) by even moments. Upper tail uses monotonicity.
+
+### `enclose(n, total, maximum, terms=256)`
+
+Return per-block coherent information intervals in units of 1e-90 nats.
+
+### `tail(n, total, start)`
+
+Sufficient condition from central ambiguous words, checked by integer comparisons.
+
+### `certificate(n, winner, total, start)`
+
+
+
+### `root_intervals()`
+
+Verify signs near the archived roots, in total probability units.
+
+### `calibration(points)`
+
+All feasible slopes b for |a-b*x-y|<=1/2, by eliminating a.
+
+### `drawing(rows)`
+
+Post-hoc rounding hypotheses. The admissible positions come from EPS, not the PDF.
+
+### `drawing.x(p)`
+
+
+
+### `calculate()`
+
+
+
+### `plot(result, output)`
+
+Distinguish the reported range from the longer codes and resolve the peak.
+
+### `main()`
+
+
+
 ## [smith_smolin.py](scripts/smith_smolin.py)
 
 Smith--Smolin Fig. 2 thresholds; exact, standard-library calculation.

@@ -2,6 +2,8 @@
 
 [预印本 v2 图 2](https://arxiv.org/pdf/quant-ph/0604107v2#page=3) 的 **44 个折点全部达标，三条水平基线中两条达标**。正文的两个近似阈值也在容差内。唯一超差的是单层五比特码的水平线。同一个码在蓝色曲线上的第一个折点给出了不同的高度。
 
+后续[外码长度计算](SMITH_OUTER_COMPARISON.md)检验了正文关于 25 的推测，五位内码的峰值在 51。三条基线按五位小数绘制能同时解释原始坐标。下文保留原图的直接比较。
+
 ![左图叠加原文折点与两族仿真曲线，右图中同一五比特码的两处允许区间不重叠。](results/smith-smolin-20261217/comparison.png)
 
 [逐点表](results/smith-smolin-20261217/comparison.csv) · [模型及读图约定](results/smith-smolin-20261217/protocol.md) · [运行记录](results/smith-smolin-20261217/run.json) · [代码](scripts/smith_smolin.py)

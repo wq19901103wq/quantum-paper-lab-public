@@ -2,6 +2,8 @@
 
 [arXiv:0708.1597v3 第 5 页表 IV](https://arxiv.org/pdf/0708.1597v3#page=5)的 **8/8 个阈值达标，8/8 个最优外码长度完全一致**。每个 `n1` 都实际扫描了 `n2=1..160`，按未舍入根选出的最佳长度依次为 **5、1、19、1、51、11、133、38**。其中 `(5,51)` 的阈值 **6.373382730049%** 最高。
 
+后续[Smith 与 Smolin 图 2 的延伸计算](SMITH_OUTER_COMPARISON.md)将三位和五位内码的最优性检查扩展到全部正整数外码长。下文其余六种内码的结论仍限于 1 至 160。
+
 [表 III 的未编码直接散列基线](FERN_WHALEY_COMPARISON.md)在表 IV 表注中再次出现。实测 **6.309654163841%**，论文为 **6.30965616%**，差值约 **−1.996159×10⁻⁶ 个百分点**，超过本任务的印刷舍入容差。该基线在表外单列。
 
 [计算协议](results/fern-optimal-20261217/protocol.md) · [逐项 CSV](results/fern-optimal-20261217/comparison.csv) · [完整扫描与指标](results/fern-optimal-20261217/metrics.json) · [运行记录](results/fern-optimal-20261217/run.json) · [脚本](scripts/fern_optimal.py) · [测试](tests/test_fern_optimal.py)

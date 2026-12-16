@@ -6570,6 +6570,17 @@
         "noise-qec",
         "reproduction-methods"
       ]
+    },
+    {
+      "id": "smith-outer-comparison",
+      "path": "directions/qec/SMITH_OUTER_COMPARISON.md",
+      "title": "Smith 与 Smolin，图 2 外码长与正文推测",
+      "category": "implementation",
+      "summary": "以独立退极化噪声计算图 2 两类重复码的最优外码长，对有限段逐项定界，再排除更长码。",
+      "topic_ids": [
+        "noise-qec",
+        "reproduction-methods"
+      ]
     }
   ],
   "search_goal_groups": [
@@ -10500,7 +10511,8 @@
         "fern-optimal-comparison",
         "fern-geometry-comparison",
         "fern-smoothing-comparison",
-        "fern-hashing-comparison"
+        "fern-hashing-comparison",
+        "smith-outer-comparison"
       ],
       "relations": [
         {
@@ -11177,6 +11189,11 @@
           "catalog": "runs",
           "id": "qec-fern-hashing",
           "reason": "按独立位与相位噪声的零散列率方程对照原图顶点，再用两版刻度检验绘图假设。"
+        },
+        {
+          "catalog": "runs",
+          "id": "qec-smith-outer",
+          "reason": "以独立退极化噪声计算图 2 两类重复码的最优外码长，对有限段逐项定界，再排除更长码。"
         }
       ]
     },
@@ -12864,7 +12881,8 @@
         "fern-optimal-comparison",
         "fern-geometry-comparison",
         "fern-smoothing-comparison",
-        "fern-hashing-comparison"
+        "fern-hashing-comparison",
+        "smith-outer-comparison"
       ],
       "relations": [
         {
@@ -14181,6 +14199,11 @@
           "catalog": "runs",
           "id": "qec-fern-hashing",
           "reason": "按独立位与相位噪声的零散列率方程对照原图顶点，再用两版刻度检验绘图假设。"
+        },
+        {
+          "catalog": "runs",
+          "id": "qec-smith-outer",
+          "reason": "以独立退极化噪声计算图 2 两类重复码的最优外码长，对有限段逐项定界，再排除更长码。"
         }
       ]
     },
@@ -31801,10 +31824,11 @@
         "John A. Smolin"
       ],
       "url": "https://arxiv.org/abs/quant-ph/0604107",
-      "read_scope": "选读第 2 页式 (5)–(6)、第 3 页图 2 及相邻正文。",
+      "read_scope": "选读第 2 页式 (5)–(6)、第 3 页图 2 及相邻正文。、第 3 页图 2、正文的 5 in 25 推测与源图三条基线",
       "paper_id": "arxiv:quant-ph/0604107",
       "document_ids": [
-        "smith-smolin-comparison"
+        "smith-smolin-comparison",
+        "smith-outer-comparison"
       ],
       "version": "arXiv:quant-ph/0604107v2，2006-12-23",
       "reading_level": "selected-sections",
