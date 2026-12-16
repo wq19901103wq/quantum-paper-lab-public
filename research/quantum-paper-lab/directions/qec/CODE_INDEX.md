@@ -8491,6 +8491,120 @@ Replay the published BP worker on the full TCd3 syndrome space.
 
 
 
+## [shor_smolin.py](scripts/shor_smolin.py)
+
+Exact high-fidelity thresholds for Shor & Smolin's non-complete-syndrome code.
+
+Reference: P. W. Shor and J. A. Smolin, "Quantum Error-Correcting Codes Need
+Not Completely Reveal the Error Syndrome", arXiv:quant-ph/9604006v2, pp. 4-5
+(protocol and eqs. 6-7), p. 7 (thresholds), p. 11 (Tables I-II), p. 13 (Fig. 3).
+
+The calculation is deterministic and uses only the Python standard library.
+Each of the k input pairs is an independent Werner state with Bell-state
+probabilities (f, (1-f)/3, (1-f)/3, (1-f)/3).  The first pair is the source
+and pairs 2..k are targets.  The Table I bilateral XOR maps the two-bit Bell
+label (x, z), where x is the amplitude bit and z the phase bit, by
+
+    source: x_s' = x_s,              z_s' = z_s XOR z_t
+    target: x_t' = x_t XOR x_s,      z_t' = z_t.
+
+Only the target amplitude x_t' ("same" = 0, "different" = 1) is read out;
+the target phase z_t is traced out.  For each readout branch, the four
+conditional source Bell probabilities are normalized and their Shannon
+entropy is computed.  S(k, f) is the branch-probability-weighted average of
+those entropies, and the yield is D(k, f) = (1 - S(k, f)) / k.
+
+The paper's eqs. (6)-(7) have subscript/normalization ambiguities.  This
+implementation follows the Table I transfer directly rather than copying
+those literal formulas.  No sampling, training, fitting, or postselection is
+used. See shor_smolin_figure.py for the separate Fig. 3 comparison.
+
+### `entropy(probabilities)`
+
+Shannon entropy in bits; zero-probability terms are omitted.
+
+### `werner_probabilities(fidelity)`
+
+Return (P(Phi+), P(Phi-), P(Psi+), P(Psi-)) for a Werner input.
+
+### `bilateral_xor(source, target)`
+
+Apply the Table I bilateral XOR to two Bell labels.
+
+Each label is (x, z): x is the amplitude bit and z the phase bit.
+The returned pair is (new_source, new_target).  Reading out the target
+amplitude after this map is the "same/different" readout.
+
+### `_label(label)`
+
+
+
+### `_validate_k(k)`
+
+
+
+### `branch_probability_and_source_distribution(k, fidelity, weight)`
+
+Return one readout-weight branch and its conditional source state.
+
+``weight`` is the number of "different" readouts among the k-1 targets.
+All branches with that Hamming weight have the same conditional source
+distribution, so the returned probability includes the binomial
+multiplicity C(k-1, weight).
+
+The source probabilities are ordered as (x_s, z_s) =
+(0,0), (0,1), (1,0), (1,1).  If the branch has zero probability (possible
+at fidelity 1 for weight > 0), its probability is 0 and its conditional
+probabilities are all zero.
+
+### `conditional_entropy(k, fidelity)`
+
+Return S(k, f): H(source Bell label | all same/different readouts).
+
+### `yield_rate(k, fidelity)`
+
+Return the per-pair yield D(k, f) = (1 - S(k, f)) / k.
+
+### `threshold(k)`
+
+Return the high-fidelity root S(k, f) = 1 by deterministic bisection.
+
+### `condition(k)`
+
+
+
+### `calculate()`
+
+
+
+### `write_results(output, result)`
+
+Write metrics.json and the six-column comparison.csv beside it.
+
+### `main()`
+
+
+
+## [shor_smolin_figure.py](scripts/shor_smolin_figure.py)
+
+Read the seven paths in Shor & Smolin Fig. 3 and compare the per-pair yield.
+
+### `points(path)`
+
+
+
+### `compare(k, x, y)`
+
+
+
+### `spline_check(rows)`
+
+Post-hoc geometry diagnostic. A,B,C are knots read from the EPS, not yields.
+
+### `main()`
+
+
+
 ## [sivak_allocation.py](scripts/sivak_allocation.py)
 
 Frozen embedded Fig.5c binomial allocation diagnostic; standard library only.

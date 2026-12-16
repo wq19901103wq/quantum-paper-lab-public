@@ -1,0 +1,206 @@
+{
+  "paper": "Shor & Smolin, Quantum Error-Correcting Codes Need Not Completely Reveal the Error Syndrome",
+  "paper_version": "arXiv:quant-ph/9604006v2",
+  "source_url": "https://arxiv.org/pdf/quant-ph/9604006v2",
+  "source_pages": "pp. 4-5 (protocol, eqs. 6-7), p. 7 (thresholds), p. 11 (Tables I-II), p. 13 (Fig. 3)",
+  "model": "k independent Werner inputs with Bell probabilities (f, (1-f)/3, (1-f)/3, (1-f)/3); first pair source, remaining k-1 targets; Table I bilateral XOR (source phase z_s ^= z_t, target amplitude x_t ^= x_s) and target amplitude same/different readout; target phase traced; branch-weighted conditional Shannon entropy S(k,f) of the four source Bell probabilities; D(k,f) = (1-S(k,f))/k",
+  "metric": "high-fidelity root f where S(k,f)=1 (equivalently D(k,f)=0), absolute tolerance 5e-5",
+  "baseline": "k=1 direct hashing: S(1,f)=H(f,(1-f)/3,(1-f)/3,(1-f)/3) and D(1,f)=1-H",
+  "formula_note": "Eqs. (6)-(7) have subscript/normalization ambiguities; the calculation follows the Table I bilateral-XOR transfer directly (source phase XOR target phase, target amplitude XOR source amplitude, target amplitude readout) and averages exact branch conditional entropies.",
+  "units": "fidelity f (dimensionless)",
+  "tolerance": 5e-05,
+  "sampling": "none; exact closed-form branch probabilities and deterministic bisection",
+  "training_steps": 0,
+  "root_bracket": [
+    0.5,
+    1.0
+  ],
+  "root_iterations": 60,
+  "table_ii_count": 14,
+  "table_ii_passed": 9,
+  "table_ii_failed": 5,
+  "table_ii_reproduced": false,
+  "paper_reproduced": false,
+  "failed_conditions": [
+    "k=6",
+    "k=8",
+    "k=9",
+    "k=11",
+    "k=13"
+  ],
+  "max_absolute_delta": 8.716939219377551e-05,
+  "best_tested_k": 5,
+  "best_tested_threshold": 0.80964391195371,
+  "best_minus_baseline": -0.0010664631310581818,
+  "paper_minimum_k": 5,
+  "paper_minimum_threshold": 0.8096,
+  "best_minus_paper_minimum": 4.3911953710007445e-05,
+  "minimum_scope": "minimum over the 14 tested Table II conditions (k=1..14) only; no claim of global optimality",
+  "figure3": "See shor_smolin_figure.py and figure.csv for the separate Fig. 3 comparison.",
+  "upper_grid_counterexamples": [
+    1,
+    4,
+    5,
+    14
+  ],
+  "artifacts": {
+    "metrics": "metrics.json",
+    "comparison": "comparison.csv"
+  },
+  "comparisons": [
+    {
+      "condition": "k=1",
+      "k": 1,
+      "role": "direct_hashing_baseline",
+      "source": "Table II, p. 11; k=1 direct hashing baseline",
+      "paper": 0.8107,
+      "calculated": 0.8107103750847682,
+      "delta": 1.0375084768199372e-05,
+      "tolerance": 5e-05,
+      "passed": true
+    },
+    {
+      "condition": "k=2",
+      "k": 2,
+      "role": "table_ii",
+      "source": "Table II, p. 11",
+      "paper": 0.8115,
+      "calculated": 0.8114767827186338,
+      "delta": -2.3217281366227915e-05,
+      "tolerance": 5e-05,
+      "passed": true
+    },
+    {
+      "condition": "k=3",
+      "k": 3,
+      "role": "table_ii",
+      "source": "Table II, p. 11",
+      "paper": 0.8099,
+      "calculated": 0.8098700710967113,
+      "delta": -2.9928903288678477e-05,
+      "tolerance": 5e-05,
+      "passed": true
+    },
+    {
+      "condition": "k=4",
+      "k": 4,
+      "role": "table_ii",
+      "source": "Table II, p. 11",
+      "paper": 0.8101,
+      "calculated": 0.8101049536843119,
+      "delta": 4.953684311859163e-06,
+      "tolerance": 5e-05,
+      "passed": true
+    },
+    {
+      "condition": "k=5",
+      "k": 5,
+      "role": "table_ii",
+      "source": "Table II, p. 11",
+      "paper": 0.8096,
+      "calculated": 0.80964391195371,
+      "delta": 4.3911953710007445e-05,
+      "tolerance": 5e-05,
+      "passed": true
+    },
+    {
+      "condition": "k=6",
+      "k": 6,
+      "role": "table_ii",
+      "source": "Table II, p. 11",
+      "paper": 0.81,
+      "calculated": 0.8099128306078063,
+      "delta": -8.716939219377551e-05,
+      "tolerance": 5e-05,
+      "passed": false
+    },
+    {
+      "condition": "k=7",
+      "k": 7,
+      "role": "table_ii",
+      "source": "Table II, p. 11",
+      "paper": 0.8098,
+      "calculated": 0.8097674881607226,
+      "delta": -3.251183927732715e-05,
+      "tolerance": 5e-05,
+      "passed": true
+    },
+    {
+      "condition": "k=8",
+      "k": 8,
+      "role": "table_ii",
+      "source": "Table II, p. 11",
+      "paper": 0.8101,
+      "calculated": 0.8100413309127288,
+      "delta": -5.866908727125697e-05,
+      "tolerance": 5e-05,
+      "passed": false
+    },
+    {
+      "condition": "k=9",
+      "k": 9,
+      "role": "table_ii",
+      "source": "Table II, p. 11",
+      "paper": 0.8101,
+      "calculated": 0.8100194370771705,
+      "delta": -8.056292282954125e-05,
+      "tolerance": 5e-05,
+      "passed": false
+    },
+    {
+      "condition": "k=10",
+      "k": 10,
+      "role": "table_ii",
+      "source": "Table II, p. 11",
+      "paper": 0.8103,
+      "calculated": 0.8102825499508675,
+      "delta": -1.7450049132561318e-05,
+      "tolerance": 5e-05,
+      "passed": true
+    },
+    {
+      "condition": "k=11",
+      "k": 11,
+      "role": "table_ii",
+      "source": "Table II, p. 11",
+      "paper": 0.8104,
+      "calculated": 0.8103157818927573,
+      "delta": -8.421810724268397e-05,
+      "tolerance": 5e-05,
+      "passed": false
+    },
+    {
+      "condition": "k=12",
+      "k": 12,
+      "role": "table_ii",
+      "source": "Table II, p. 11",
+      "paper": 0.8106,
+      "calculated": 0.8105622252328337,
+      "delta": -3.777476716626538e-05,
+      "tolerance": 5e-05,
+      "passed": true
+    },
+    {
+      "condition": "k=13",
+      "k": 13,
+      "role": "table_ii",
+      "source": "Table II, p. 11",
+      "paper": 0.8107,
+      "calculated": 0.8106208611756376,
+      "delta": -7.913882436239028e-05,
+      "tolerance": 5e-05,
+      "passed": false
+    },
+    {
+      "condition": "k=14",
+      "k": 14,
+      "role": "table_ii",
+      "source": "Table II, p. 11",
+      "paper": 0.8108,
+      "calculated": 0.8108490185028145,
+      "delta": 4.9018502814579534e-05,
+      "tolerance": 5e-05,
+      "passed": true
+    }
+  ]
+}

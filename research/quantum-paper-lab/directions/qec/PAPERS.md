@@ -1,11 +1,11 @@
 # 纠错与神经解码：逐篇实现状态
 
-179 项运行记录；完整复现 3 篇。共享基线运行不代表论文方法已实现。
+180 项运行记录；完整复现 3 篇。共享基线运行不代表论文方法已实现。
 
 ![纠错与神经解码的论文任务与评测路径](figures/papers.svg)
 
 由总仓库 scripts/render_catalog.py 生成；修改 catalog/papers.json 后重新生成。
-清单 SHA256：`1bfb39683d07363652113df4c40bb12f25b2afdc255101da03c2e44ff294517c`
+清单 SHA256：`0a35b33dc1f11d0c99a71a09eadf82dc4234826eeb3e8073ec103a91725693db`
 
 ## Learning high-accuracy error decoding for quantum processors
 
@@ -767,3 +767,29 @@
 来源与版本：
 
 - [arXiv:quant-ph/0206061v1，2002-06-11](https://arxiv.org/pdf/quant-ph/0206061v1)：第 8–11 页，式 (40)–(46)、表 I 和最低阶估计
+
+## Quantum Error-Correcting Codes Need Not Completely Reveal the Error Syndrome
+
+[论文](https://doi.org/10.48550/arXiv.quant-ph/9604006) · `arxiv:quant-ph/9604006`
+
+平台：独立 Werner 态与双边异或。材料：正文摘录。收录：参考库。角色：method。
+
+当前状态：**参考实现已运行**。表 II 通过 9/14 项。块长 5 的阈值最低，为 0.809643912。图 3 的七条曲线共通过 609/832 点。
+
+运行记录：
+
+- [Shor 与 Smolin，分块纯化的保真度阈值](results/shor-smolin-20261217/metrics.json)：表 II 通过 9/14 项。块长 5 的阈值最低，为 0.809643912。图 3 的七条曲线共通过 609/832 点。 限制：5 个阈值超差，统一向上取整也不能还原全表。原始工作簿未确认，图 3 仍有 223 点超差。
+
+可复用源码：
+
+- 现有材料中尚未确认对应源码；下列工具建议仍需选定版本和验证，不表示作者提供了实现。
+
+可实现部分：按双边异或的测量分支平均条件熵，比较直接散列与长度 2 至 14 的分块方案。
+
+缺少的条件：5 个阈值超差，统一向上取整也不能还原全表。原始工作簿未确认，图 3 仍有 223 点超差。
+
+比较方式与限制：第 4–5、7、11 和 13 页，表 I、表 II 和图 3。判据与预算见随运行保存的 protocol.md。
+
+来源与版本：
+
+- [arXiv:quant-ph/9604006v2，1996-04-12](https://arxiv.org/pdf/quant-ph/9604006v2)：第 4–5、7、11 和 13 页，表 I、表 II 和图 3
