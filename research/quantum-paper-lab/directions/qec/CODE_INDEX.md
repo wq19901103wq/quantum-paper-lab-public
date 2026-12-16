@@ -5413,6 +5413,66 @@ Compare the entropy decomposition with two independent exact routines.
 
 
 
+## [fern_envelope.py](scripts/fern_envelope.py)
+
+Fern and Whaley Fig. 5. Exact syndrome averages for every length 2 through 150.
+
+### `class Repetition()`
+
+Flatten all binomial weights for a vector of candidate lengths.
+
+### `Repetition.__init__(self, lengths)`
+
+
+
+### `Repetition.components(self, p1, p2)`
+
+Return H(X|S), ln 2 - H(Z|X,S) per block, in nats.
+
+### `Repetition.info(self, p1, p2)`
+
+
+
+### `Repetition.roots(self, p2)`
+
+
+
+### `winner(roots)`
+
+Separate n=1, even where direct hashing beats every code.
+
+### `scores(rows, grid)`
+
+
+
+### `crossing(n)`
+
+p2 at which length n+1 overtakes n near the red marker.
+
+### `crossing.gap(b)`
+
+
+
+### `inspect_marker(point)`
+
+Compare the cap with the first excluded length. No extrapolation of the curve.
+
+### `calculate()`
+
+
+
+### `extract(path)`
+
+Read only the two curves and the cross, excluding the legend.
+
+### `plot(data, path)`
+
+Plot the original-axis comparison separately from the length-cap diagnostic.
+
+### `main()`
+
+
+
 ## [fern_geometry.py](scripts/fern_geometry.py)
 
 Fig. 3, arXiv:0708.1597v3. Segments crossing qX=qZ, in original EPS units.

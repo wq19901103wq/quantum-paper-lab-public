@@ -6592,6 +6592,17 @@
         "noise-qec",
         "reproduction-methods"
       ]
+    },
+    {
+      "id": "fern-envelope-comparison",
+      "path": "directions/qec/FERN_ENVELOPE_COMPARISON.md",
+      "title": "Fern 与 Whaley 图 5 的两条阈值曲线与 150 位分界",
+      "category": "implementation",
+      "summary": "固定双 Pauli 信道的 Y 错误率，重算图 5 的散列基线和 2 至 150 位中最佳位翻转码的阈值，另查红叉两侧的最优长度。",
+      "topic_ids": [
+        "noise-qec",
+        "reproduction-methods"
+      ]
     }
   ],
   "search_goal_groups": [
@@ -10524,7 +10535,8 @@
         "fern-smoothing-comparison",
         "fern-hashing-comparison",
         "smith-outer-comparison",
-        "fern-outer-comparison"
+        "fern-outer-comparison",
+        "fern-envelope-comparison"
       ],
       "relations": [
         {
@@ -11211,6 +11223,11 @@
           "catalog": "runs",
           "id": "qec-fern-outer",
           "reason": "退极化信道下对表 IV 的八种位翻转内码计算带界的相干信息，检查全部正整数相位翻转外码长。"
+        },
+        {
+          "catalog": "runs",
+          "id": "qec-fern-envelope",
+          "reason": "固定双 Pauli 信道的 Y 错误率，重算图 5 的散列基线和 2 至 150 位中最佳位翻转码的阈值，另查红叉两侧的最优长度。"
         }
       ]
     },
@@ -12900,7 +12917,8 @@
         "fern-smoothing-comparison",
         "fern-hashing-comparison",
         "smith-outer-comparison",
-        "fern-outer-comparison"
+        "fern-outer-comparison",
+        "fern-envelope-comparison"
       ],
       "relations": [
         {
@@ -14227,6 +14245,11 @@
           "catalog": "runs",
           "id": "qec-fern-outer",
           "reason": "退极化信道下对表 IV 的八种位翻转内码计算带界的相干信息，检查全部正整数相位翻转外码长。"
+        },
+        {
+          "catalog": "runs",
+          "id": "qec-fern-envelope",
+          "reason": "固定双 Pauli 信道的 Y 错误率，重算图 5 的散列基线和 2 至 150 位中最佳位翻转码的阈值，另查红叉两侧的最优长度。"
         }
       ]
     },
@@ -31787,7 +31810,7 @@
         "K. Birgitta Whaley"
       ],
       "url": "https://arxiv.org/abs/0708.1597",
-      "read_scope": "选读第 5 页表 III、第 7 页命题 3。、第 5 页图 2、第 6 页表 V 前五行、第 6 页表 VI 及独立噪声段、第 7 页表 VII 双 Pauli 列及第 8 页图 4、第 7 页表 VII 与表 VIII 的前三行、第 4 页表 II 第 0 至 7 级、第 5 页表 IV 及其正文引数、第 8 页图 3 的交点及邻近端点、v2、v3 第 5、8 页图 2 与图 4 的曲线及图框、v2、v3 第 8 页图 3 的散列边界、第 5 页表 IV 的全长度最优性",
+      "read_scope": "选读第 5 页表 III、第 7 页命题 3。、第 5 页图 2、第 6 页表 V 前五行、第 6 页表 VI 及独立噪声段、第 7 页表 VII 双 Pauli 列及第 8 页图 4、第 7 页表 VII 与表 VIII 的前三行、第 4 页表 II 第 0 至 7 级、第 5 页表 IV 及其正文引数、第 8 页图 3 的交点及邻近端点、v2、v3 第 5、8 页图 2 与图 4 的曲线及图框、v2、v3 第 8 页图 3 的散列边界、第 5 页表 IV 的全长度最优性、第 9 页图 5、红叉和第 7 页关于最优长度的正文",
       "paper_id": "arxiv:0708.1597",
       "document_ids": [
         "fern-whaley-comparison",
@@ -31800,7 +31823,8 @@
         "fern-geometry-comparison",
         "fern-smoothing-comparison",
         "fern-hashing-comparison",
-        "fern-outer-comparison"
+        "fern-outer-comparison",
+        "fern-envelope-comparison"
       ],
       "version": "arXiv:0708.1597v3，2008-10-08",
       "reading_level": "selected-sections",
