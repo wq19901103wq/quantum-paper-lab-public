@@ -1373,3 +1373,5 @@ AtomFlow 原文表 I 的重排与出包耗时为 22.3 ms（100 MHz 下 2,230,000
 **按层级固定码长时，逐行检查能否择优。** Fern 与 Whaley 表 II 第 1 级指定五位内码，独立 X/Z 的阈值为 11.210421752137%。表 VII 同列可在单层码中选最优，七位码的阈值更高。两表直接共享最优值会造成假偏差。按固定码长配对后，第 2 至 7 级的 18 格都与原文吻合。 [原文对照](../directions/qec/FERN_LEVELS_COMPARISON.md) · [逐项差值](../directions/qec/results/fern-levels-20261217/comparison.csv)
 
 **总映射相同也要逐串检查恢复算符。** Fern 的两层例子中，初稿误用 XXII 翻转逻辑类，导致优化标签成了 IIXI。改为全局 XXXX 后得到原文的 IIIX，并在全部 16 个错误串上检查恢复作用。表 II 初稿直接共轭投影还漏了 XI 行 YY 项的负号，物理错误枚举修正了该项。原文 Δ 左式的 II 与同一综合征要求的 IX 在指定输入下相等，用恒等信道即可区分。 [原文对照](../directions/qec/FERN_RECOVERY_COMPARISON.md) · [逐项差值](../directions/qec/results/fern-recovery-20261217/comparison.csv)
+
+**引文中的阈值要换回同一种错误概率。** Fern 与 Whaley 表 IV 的 3 in 19 与 Smith 和 Smolin 的总错误率 0.19086 相符，但同页正文所写的 6.32% 超差。两种算法都显示该点的每码块相干信息仍有 +0.00244935 比特。初次整理把散列基线标在图 2 图注，核对原页后已改为表 IV 表注。 [原文对照](../directions/qec/FERN_OPTIMAL_COMPARISON.md) · [逐项差值](../directions/qec/results/fern-optimal-20261217/comparison.csv)

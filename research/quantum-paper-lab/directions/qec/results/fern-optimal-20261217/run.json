@@ -1,0 +1,51 @@
+{
+  "experiment": {
+    "id": "qec-fern-optimal",
+    "direction": "qec",
+    "environment": ".venv",
+    "script": "scripts/fern_optimal.py",
+    "scope": "按综合征平均条件熵，在外码长度 1 至 160 内逐行比较最佳长度与阈值。"
+  },
+  "date": "2026-12-17",
+  "status": "passed",
+  "status_scope": "execution",
+  "exit_code": 0,
+  "paper_id": "arxiv:0708.1597",
+  "paper_reproduced": false,
+  "scope": "按综合征平均条件熵，在外码长度 1 至 160 内逐行比较最佳长度与阈值。",
+  "result": "表 IV 的 8 个阈值及 8 个最佳长度都达标。5 in 51 最高，为 6.373382730049%。",
+  "limitations": "表 IV 未给搜索上限，结论限于外码长度 1 至 160。表注的直接散列和正文引用的 3 in 19 超差。",
+  "python": "Python 3.11.15",
+  "dependencies": "Python standard library",
+  "command": [
+    "python3",
+    "-B",
+    "scripts/fern_optimal.py",
+    "--output",
+    "replay/fern-optimal/metrics.json"
+  ],
+  "test_command": [
+    "python3",
+    "-B",
+    "-m",
+    "unittest",
+    "discover",
+    "-s",
+    "tests",
+    "-p",
+    "test_fern_optimal.py"
+  ],
+  "source_pdf_sha256": "931f38c6798ddbb80e069b4bb427a050d74e464dee62a3318f36a9031f438a26",
+  "sha256": {
+    "scripts/fern_optimal.py": "69813573883daa6c8fa6d0fddca00f78905caa46e468bef23810181cd6c0d78f",
+    "tests/test_fern_optimal.py": "f4ae56427bbb2e1b329add50c369228419fd3fa2ef7d5f89f5265313bde4267f",
+    "results/fern-optimal-20261217/metrics.json": "6ea6ce640d8242061ca5bab7bee5e8e2c70ef16a3ce25366e1b3e648a756f914",
+    "results/fern-optimal-20261217/comparison.csv": "c45a156fd9771a4f02217f72383c2351cfdbd5cefabf2aac634933e1e2f2a3d9",
+    "results/fern-optimal-20261217/protocol.md": "1177149e4c54cecfbd959ac58d19784b3b6f8be9b0023c2887298ab034476e09",
+    "scripts/fern_depolarizing.py": "48c77ae38147cbc456a8d567bdaafc18f4c54b074ccc8a0300e3c13fd1d16d30",
+    "scripts/fern_whaley.py": "2699a842a4e6cc4c15e2f303c89471091bb265a9f96723e2f581baabc3eb3cec",
+    "scripts/cat_capacity.py": "f665914bb3917154cf1b4eea489ec523841da300f108898fd67bd086f43da01a",
+    "scripts/smith_smolin.py": "1040d33b6ac68ed0cd1e764aec4bb589d5d24833c7c28061c3093227c76d9fb1"
+  },
+  "reproduction_guide": "FERN_OPTIMAL_COMPARISON.md"
+}

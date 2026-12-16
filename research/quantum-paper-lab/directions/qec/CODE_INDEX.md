@@ -5495,6 +5495,69 @@ Key by level and noise, never by closeness to the printed threshold.
 
 
 
+## [fern_optimal.py](scripts/fern_optimal.py)
+
+Fern--Whaley Table IV: optimal concatenated codes under depolarizing noise.
+
+Exact syndrome averages, deterministic bisection and a bounded local search.
+Paper values are comparison targets only; no sampling or third-party packages.
+
+### `parity_information(outer, channels, tolerance=ENTROPY_TOLERANCE)`
+
+Return 1-H(Z|X,S), series length and a rigorous tail upper bound.
+
+### `logical_residual(inner, outer, p, details=False, tolerance=ENTROPY_TOLERANCE)`
+
+H(X,Z|S)-1 as H(X|S)-I_parity, without subtracting rounded entropies.
+
+### `logical_conditional_entropy(inner, outer, p, details=False)`
+
+Average H(X,Z|all syndromes); use logical_residual for long-code signs.
+
+### `threshold(inner, outer)`
+
+Bisect the low-noise root on the fixed, paper-independent bracket.
+
+### `direct_hashing_threshold()`
+
+Reuse the already implemented n=1 direct-hashing calculation.
+
+### `finite_entropy(inner, outer, p)`
+
+Independent finite syndrome sum for small-code numerical checks.
+
+### `scan_outer_lengths(inner, table_outer, reference_p)`
+
+Screen all 160 lengths at p*, then root every possible improver.
+
+### `comparison_row(inner, outer, paper_percent, calculated_p, source=SOURCE, scan=None)`
+
+
+
+### `rounding_interval_check(inner, outer, paper_percent)`
+
+Check residual signs at the endpoints of the printed rounding interval.
+
+### `cited_threshold_check()`
+
+Post-hoc audit of the 3 in 19 citation, outside the Table IV score.
+
+### `small_scale_cross_check()`
+
+
+
+### `calculate()`
+
+
+
+### `write_results(output, result)`
+
+
+
+### `main()`
+
+
+
 ## [fern_recovery.py](scripts/fern_recovery.py)
 
 Exact recovery maps for Fern arXiv:quant-ph/0703258v3, Section VIII.
