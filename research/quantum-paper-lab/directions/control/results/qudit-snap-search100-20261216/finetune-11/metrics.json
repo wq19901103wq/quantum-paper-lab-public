@@ -1,0 +1,1636 @@
+{
+  "scope": "Retrain selected reduced-search MLP widths and run 10-round physical fine-tuning",
+  "command": [
+    "scripts/qudit_snap_search_finetune.py",
+    "--data",
+    "results/qudit-snap-learning-10000-20261102",
+    "--search",
+    "results/qudit-snap-search100-20261216",
+    "--output",
+    "results/qudit-snap-search100-20261216/finetune-11",
+    "--pareto",
+    "--count",
+    "11",
+    "--rounds",
+    "10"
+  ],
+  "versions": {
+    "python": "3.11.15",
+    "jax": "0.4.28",
+    "flax": "0.8.4",
+    "numpy": "1.26.4",
+    "optax": "0.2.2"
+  },
+  "search_run": "results/qudit-snap-search100-20261216",
+  "search_metrics_sha256": "d29e20958e01a52d9ac68eec1d199553e1dc4b5a280c9344b1256c319fa73168",
+  "epochs": 50,
+  "rounds": 10,
+  "batches_per_round": 25,
+  "pool_size": 512,
+  "seed": 20261102,
+  "selection": "lowest development MSE; fixed final fine-tuning round",
+  "evaluation_sets": {
+    "before": "historical test, before fine-tuning",
+    "final": "historical test, after fine-tuning",
+    "final_before": "fresh final angles, before fine-tuning",
+    "final_holdout": "fresh final angles, after fine-tuning"
+  },
+  "final_count": 1000,
+  "final_seed": 20261103,
+  "results": [
+    {
+      "index": 8,
+      "widths": [
+        8
+      ],
+      "parameters": 304,
+      "dev_mse": 0.3473461202021125,
+      "before": {
+        "max_basis_ancilla_leakage": {
+          "mean": 0.17943379684343785,
+          "maximum": 0.5849742142194091
+        },
+        "mean_ancilla_leakage": {
+          "mean": 0.055142937842781736,
+          "maximum": 0.2256096455536063
+        },
+        "squared_trace_infidelity": {
+          "mean": 0.07694096024577117,
+          "maximum": 0.33639773915452525
+        },
+        "unsquared_trace_infidelity": {
+          "mean": 0.03975178321975906,
+          "maximum": 0.1853821381497489
+        }
+      },
+      "final": {
+        "max_basis_ancilla_leakage": {
+          "mean": 0.06633514373458964,
+          "maximum": 0.2038178934683204
+        },
+        "mean_ancilla_leakage": {
+          "mean": 0.023635335004101997,
+          "maximum": 0.0889861334970559
+        },
+        "squared_trace_infidelity": {
+          "mean": 0.03951183762004097,
+          "maximum": 0.15213896240497432
+        },
+        "unsquared_trace_infidelity": {
+          "mean": 0.02004169026888555,
+          "maximum": 0.07920630019801637
+        }
+      },
+      "final_before": {
+        "max_basis_ancilla_leakage": {
+          "mean": 0.18692023201933042,
+          "maximum": 0.5810474743976876
+        },
+        "mean_ancilla_leakage": {
+          "mean": 0.05745830136096966,
+          "maximum": 0.22386369956034788
+        },
+        "squared_trace_infidelity": {
+          "mean": 0.0799281088326519,
+          "maximum": 0.33390779241480856
+        },
+        "unsquared_trace_infidelity": {
+          "mean": 0.041323953623016434,
+          "maximum": 0.18385527779370442
+        }
+      },
+      "final_holdout": {
+        "max_basis_ancilla_leakage": {
+          "mean": 0.06886719546872504,
+          "maximum": 0.20110809991395387
+        },
+        "mean_ancilla_leakage": {
+          "mean": 0.02390948251857921,
+          "maximum": 0.08801572908403633
+        },
+        "squared_trace_infidelity": {
+          "mean": 0.03985009449416242,
+          "maximum": 0.15075476225813514
+        },
+        "unsquared_trace_infidelity": {
+          "mean": 0.020214275065314084,
+          "maximum": 0.07845497248269803
+        }
+      },
+      "history": [
+        {
+          "round": 1,
+          "pool_mean": 0.0785226549408535,
+          "pool_max": 0.3370944221562458,
+          "batch_mean": 0.10201887800142675
+        },
+        {
+          "round": 2,
+          "pool_mean": 0.06233113636283881,
+          "pool_max": 0.28975787157201255,
+          "batch_mean": 0.08373332209899903
+        },
+        {
+          "round": 3,
+          "pool_mean": 0.056772813498160185,
+          "pool_max": 0.169989724554093,
+          "batch_mean": 0.06948545693905085
+        },
+        {
+          "round": 4,
+          "pool_mean": 0.05109708832792009,
+          "pool_max": 0.19057895025779145,
+          "batch_mean": 0.06141892303667789
+        },
+        {
+          "round": 5,
+          "pool_mean": 0.0484893737978357,
+          "pool_max": 0.1919801539778821,
+          "batch_mean": 0.0586045398123106
+        },
+        {
+          "round": 6,
+          "pool_mean": 0.04678212283165459,
+          "pool_max": 0.16279216668850818,
+          "batch_mean": 0.054564256983978654
+        },
+        {
+          "round": 7,
+          "pool_mean": 0.045303008792226485,
+          "pool_max": 0.1645543104189549,
+          "batch_mean": 0.04980839698117651
+        },
+        {
+          "round": 8,
+          "pool_mean": 0.0442925351457146,
+          "pool_max": 0.13839068376877517,
+          "batch_mean": 0.046890191107960943
+        },
+        {
+          "round": 9,
+          "pool_mean": 0.043131339609963175,
+          "pool_max": 0.1366666682349725,
+          "batch_mean": 0.0439839403177647
+        },
+        {
+          "round": 10,
+          "pool_mean": 0.04206951401527069,
+          "pool_max": 0.14695146093529415,
+          "batch_mean": 0.0421448417244679
+        }
+      ],
+      "seconds": 66.2883399160055
+    },
+    {
+      "index": 97,
+      "widths": [
+        16,
+        8
+      ],
+      "parameters": 456,
+      "dev_mse": 0.13499831693494488,
+      "before": {
+        "max_basis_ancilla_leakage": {
+          "mean": 0.04617683330993943,
+          "maximum": 0.3931947282771579
+        },
+        "mean_ancilla_leakage": {
+          "mean": 0.01851069380554554,
+          "maximum": 0.09250501324252264
+        },
+        "squared_trace_infidelity": {
+          "mean": 0.028349248341009062,
+          "maximum": 0.1522697878339791
+        },
+        "unsquared_trace_infidelity": {
+          "mean": 0.014378551073379946,
+          "maximum": 0.07927734242823105
+        }
+      },
+      "final": {
+        "max_basis_ancilla_leakage": {
+          "mean": 0.01797658584262623,
+          "maximum": 0.20950852848662313
+        },
+        "mean_ancilla_leakage": {
+          "mean": 0.006768791551366624,
+          "maximum": 0.06473168808408575
+        },
+        "squared_trace_infidelity": {
+          "mean": 0.012320004255569653,
+          "maximum": 0.09294101611879821
+        },
+        "unsquared_trace_infidelity": {
+          "mean": 0.006212212263175848,
+          "maximum": 0.04760355739786503
+        }
+      },
+      "final_before": {
+        "max_basis_ancilla_leakage": {
+          "mean": 0.04868559303877586,
+          "maximum": 0.39336805829001814
+        },
+        "mean_ancilla_leakage": {
+          "mean": 0.018956053302717553,
+          "maximum": 0.0925791018415928
+        },
+        "squared_trace_infidelity": {
+          "mean": 0.028229038682530017,
+          "maximum": 0.15271808915270096
+        },
+        "unsquared_trace_infidelity": {
+          "mean": 0.014317770182782751,
+          "maximum": 0.07952082541357898
+        }
+      },
+      "final_holdout": {
+        "max_basis_ancilla_leakage": {
+          "mean": 0.016014589899953954,
+          "maximum": 0.20888822270531596
+        },
+        "mean_ancilla_leakage": {
+          "mean": 0.00617885378553359,
+          "maximum": 0.06467160143531346
+        },
+        "squared_trace_infidelity": {
+          "mean": 0.011181539368101137,
+          "maximum": 0.09292789613396008
+        },
+        "unsquared_trace_infidelity": {
+          "mean": 0.005629535561268941,
+          "maximum": 0.04759666954276151
+        }
+      },
+      "history": [
+        {
+          "round": 1,
+          "pool_mean": 0.027808563486129766,
+          "pool_max": 0.15253973610024144,
+          "batch_mean": 0.04900413383227327
+        },
+        {
+          "round": 2,
+          "pool_mean": 0.022593510157903524,
+          "pool_max": 0.10873706560239708,
+          "batch_mean": 0.03154714420495607
+        },
+        {
+          "round": 3,
+          "pool_mean": 0.019141184783931627,
+          "pool_max": 0.09986184368830973,
+          "batch_mean": 0.027849294901066225
+        },
+        {
+          "round": 4,
+          "pool_mean": 0.017066820297957953,
+          "pool_max": 0.09542951905728227,
+          "batch_mean": 0.026888690657957112
+        },
+        {
+          "round": 5,
+          "pool_mean": 0.015839157848050903,
+          "pool_max": 0.09112072628087073,
+          "batch_mean": 0.023573357682279607
+        },
+        {
+          "round": 6,
+          "pool_mean": 0.014788025435461687,
+          "pool_max": 0.09031497043744263,
+          "batch_mean": 0.02098197874942308
+        },
+        {
+          "round": 7,
+          "pool_mean": 0.013854941647343211,
+          "pool_max": 0.08989454113174186,
+          "batch_mean": 0.01994712177048659
+        },
+        {
+          "round": 8,
+          "pool_mean": 0.013416735281102389,
+          "pool_max": 0.08732097498080389,
+          "batch_mean": 0.01725587274158363
+        },
+        {
+          "round": 9,
+          "pool_mean": 0.012787242723785949,
+          "pool_max": 0.08794254029246769,
+          "batch_mean": 0.012921216093836518
+        },
+        {
+          "round": 10,
+          "pool_mean": 0.0121714897152171,
+          "pool_max": 0.08987800070507174,
+          "batch_mean": 0.011979244308673857
+        }
+      ],
+      "seconds": 69.88392320800631
+    },
+    {
+      "index": 49,
+      "widths": [
+        24,
+        12
+      ],
+      "parameters": 764,
+      "dev_mse": 0.10379694452707383,
+      "before": {
+        "max_basis_ancilla_leakage": {
+          "mean": 0.03715656805328707,
+          "maximum": 0.4605685482075705
+        },
+        "mean_ancilla_leakage": {
+          "mean": 0.013601877838131333,
+          "maximum": 0.11188663673482177
+        },
+        "squared_trace_infidelity": {
+          "mean": 0.02227938976459591,
+          "maximum": 0.20540768147168548
+        },
+        "unsquared_trace_infidelity": {
+          "mean": 0.011324936641497878,
+          "maximum": 0.10860092072724553
+        }
+      },
+      "final": {
+        "max_basis_ancilla_leakage": {
+          "mean": 0.016706918313868228,
+          "maximum": 0.2258214462974544
+        },
+        "mean_ancilla_leakage": {
+          "mean": 0.005981388713148121,
+          "maximum": 0.06091154771055111
+        },
+        "squared_trace_infidelity": {
+          "mean": 0.010938505887420073,
+          "maximum": 0.09254051109363186
+        },
+        "unsquared_trace_infidelity": {
+          "mean": 0.005508032295439253,
+          "maximum": 0.04739331888424795
+        }
+      },
+      "final_before": {
+        "max_basis_ancilla_leakage": {
+          "mean": 0.038010351528589836,
+          "maximum": 0.4606379544850411
+        },
+        "mean_ancilla_leakage": {
+          "mean": 0.013401618055979185,
+          "maximum": 0.1119101243934471
+        },
+        "squared_trace_infidelity": {
+          "mean": 0.022159890546674017,
+          "maximum": 0.20912979020180855
+        },
+        "unsquared_trace_infidelity": {
+          "mean": 0.011272096973565725,
+          "maximum": 0.11069116174514976
+        }
+      },
+      "final_holdout": {
+        "max_basis_ancilla_leakage": {
+          "mean": 0.015359405524580443,
+          "maximum": 0.21527049443091378
+        },
+        "mean_ancilla_leakage": {
+          "mean": 0.005503541559785003,
+          "maximum": 0.059443638987270064
+        },
+        "squared_trace_infidelity": {
+          "mean": 0.009970497467046577,
+          "maximum": 0.09085626094773001
+        },
+        "unsquared_trace_infidelity": {
+          "mean": 0.005013239935740827,
+          "maximum": 0.04650970689142836
+        }
+      },
+      "history": [
+        {
+          "round": 1,
+          "pool_mean": 0.022046991594446636,
+          "pool_max": 0.20876728499595953,
+          "batch_mean": 0.04848382356670378
+        },
+        {
+          "round": 2,
+          "pool_mean": 0.022173806024078094,
+          "pool_max": 0.10415153480785104,
+          "batch_mean": 0.024827027331896626
+        },
+        {
+          "round": 3,
+          "pool_mean": 0.01752394063575277,
+          "pool_max": 0.11471723538313694,
+          "batch_mean": 0.02736288843288489
+        },
+        {
+          "round": 4,
+          "pool_mean": 0.015556817462159901,
+          "pool_max": 0.10050959982569378,
+          "batch_mean": 0.02331478281672679
+        },
+        {
+          "round": 5,
+          "pool_mean": 0.014424361677319508,
+          "pool_max": 0.09478159322115541,
+          "batch_mean": 0.0182779683465105
+        },
+        {
+          "round": 6,
+          "pool_mean": 0.013056789799056378,
+          "pool_max": 0.09847519905579756,
+          "batch_mean": 0.020714053493147932
+        },
+        {
+          "round": 7,
+          "pool_mean": 0.012591952678454716,
+          "pool_max": 0.08947612023291636,
+          "batch_mean": 0.01589061235159044
+        },
+        {
+          "round": 8,
+          "pool_mean": 0.011998047114365562,
+          "pool_max": 0.08662607109291255,
+          "batch_mean": 0.014457610648516058
+        },
+        {
+          "round": 9,
+          "pool_mean": 0.011295446738242117,
+          "pool_max": 0.08534728703506228,
+          "batch_mean": 0.011745049879765782
+        },
+        {
+          "round": 10,
+          "pool_mean": 0.010659666212097805,
+          "pool_max": 0.0873817458866139,
+          "batch_mean": 0.010747020996018422
+        }
+      ],
+      "seconds": 68.96060804200533
+    },
+    {
+      "index": 53,
+      "widths": [
+        32,
+        8,
+        24
+      ],
+      "parameters": 1344,
+      "dev_mse": 0.057283937431205675,
+      "before": {
+        "max_basis_ancilla_leakage": {
+          "mean": 0.018641326785944774,
+          "maximum": 0.4245686541824887
+        },
+        "mean_ancilla_leakage": {
+          "mean": 0.006716100476181516,
+          "maximum": 0.09697054577149208
+        },
+        "squared_trace_infidelity": {
+          "mean": 0.010652255299860051,
+          "maximum": 0.20105793913948203
+        },
+        "unsquared_trace_infidelity": {
+          "mean": 0.005402346384094335,
+          "maximum": 0.10616441060980465
+        }
+      },
+      "final": {
+        "max_basis_ancilla_leakage": {
+          "mean": 0.0075418229268113335,
+          "maximum": 0.14404583978027263
+        },
+        "mean_ancilla_leakage": {
+          "mean": 0.0027060997832603004,
+          "maximum": 0.03218206426895923
+        },
+        "squared_trace_infidelity": {
+          "mean": 0.0052781039040342625,
+          "maximum": 0.09849442612634757
+        },
+        "unsquared_trace_infidelity": {
+          "mean": 0.002658274746424663,
+          "maximum": 0.050523526424349846
+        }
+      },
+      "final_before": {
+        "max_basis_ancilla_leakage": {
+          "mean": 0.0201314231093138,
+          "maximum": 0.42609996978819387
+        },
+        "mean_ancilla_leakage": {
+          "mean": 0.0069530177159185845,
+          "maximum": 0.09634626167083815
+        },
+        "squared_trace_infidelity": {
+          "mean": 0.011014699061146244,
+          "maximum": 0.207798168232904
+        },
+        "unsquared_trace_infidelity": {
+          "mean": 0.005596054957642856,
+          "maximum": 0.10994279298064451
+        }
+      },
+      "final_holdout": {
+        "max_basis_ancilla_leakage": {
+          "mean": 0.007410598792300792,
+          "maximum": 0.14420550199227658
+        },
+        "mean_ancilla_leakage": {
+          "mean": 0.0026846659219534733,
+          "maximum": 0.03223547019406089
+        },
+        "squared_trace_infidelity": {
+          "mean": 0.005428028271822779,
+          "maximum": 0.09851987059115015
+        },
+        "unsquared_trace_infidelity": {
+          "mean": 0.0027368115303179467,
+          "maximum": 0.050536925726518994
+        }
+      },
+      "history": [
+        {
+          "round": 1,
+          "pool_mean": 0.010343623065997199,
+          "pool_max": 0.2049670903709139,
+          "batch_mean": 0.027953145352211817
+        },
+        {
+          "round": 2,
+          "pool_mean": 0.014793948058531556,
+          "pool_max": 0.17588222088637506,
+          "batch_mean": 0.022177685337704974
+        },
+        {
+          "round": 3,
+          "pool_mean": 0.010623516749898063,
+          "pool_max": 0.12663978724851543,
+          "batch_mean": 0.02644759112751625
+        },
+        {
+          "round": 4,
+          "pool_mean": 0.00977983952302022,
+          "pool_max": 0.09037406916559317,
+          "batch_mean": 0.016584115030284625
+        },
+        {
+          "round": 5,
+          "pool_mean": 0.00704385922066952,
+          "pool_max": 0.10956118826930816,
+          "batch_mean": 0.013949713346368874
+        },
+        {
+          "round": 6,
+          "pool_mean": 0.006899924531433746,
+          "pool_max": 0.09610542923512337,
+          "batch_mean": 0.012425098021369797
+        },
+        {
+          "round": 7,
+          "pool_mean": 0.006393985225528035,
+          "pool_max": 0.09240055944149131,
+          "batch_mean": 0.010949850463809183
+        },
+        {
+          "round": 8,
+          "pool_mean": 0.005862081273812442,
+          "pool_max": 0.09258662439467966,
+          "batch_mean": 0.008458962635741115
+        },
+        {
+          "round": 9,
+          "pool_mean": 0.005374881027999566,
+          "pool_max": 0.09371221015377654,
+          "batch_mean": 0.005570799839521538
+        },
+        {
+          "round": 10,
+          "pool_mean": 0.005079363382943269,
+          "pool_max": 0.08972697310066134,
+          "batch_mean": 0.004689807183611515
+        }
+      ],
+      "seconds": 67.33453241699317
+    },
+    {
+      "index": 0,
+      "widths": [
+        48,
+        12,
+        24
+      ],
+      "parameters": 1796,
+      "dev_mse": 0.05187311498203221,
+      "before": {
+        "max_basis_ancilla_leakage": {
+          "mean": 0.015172131286828873,
+          "maximum": 0.4397794038888993
+        },
+        "mean_ancilla_leakage": {
+          "mean": 0.006163953973163357,
+          "maximum": 0.09833255325677376
+        },
+        "squared_trace_infidelity": {
+          "mean": 0.00969470065216836,
+          "maximum": 0.19851838740521244
+        },
+        "unsquared_trace_infidelity": {
+          "mean": 0.0049204246105071505,
+          "maximum": 0.10474494550726637
+        }
+      },
+      "final": {
+        "max_basis_ancilla_leakage": {
+          "mean": 0.005168380740710532,
+          "maximum": 0.12724392793470551
+        },
+        "mean_ancilla_leakage": {
+          "mean": 0.002070241177186474,
+          "maximum": 0.03551119027029296
+        },
+        "squared_trace_infidelity": {
+          "mean": 0.003998856963224525,
+          "maximum": 0.07679030864181381
+        },
+        "unsquared_trace_infidelity": {
+          "mean": 0.0020112980620742935,
+          "maximum": 0.039161984849586544
+        }
+      },
+      "final_before": {
+        "max_basis_ancilla_leakage": {
+          "mean": 0.016325117414269685,
+          "maximum": 0.440692789438474
+        },
+        "mean_ancilla_leakage": {
+          "mean": 0.0061662518527132665,
+          "maximum": 0.09754599180560741
+        },
+        "squared_trace_infidelity": {
+          "mean": 0.00963399929349578,
+          "maximum": 0.20756928913963618
+        },
+        "unsquared_trace_infidelity": {
+          "mean": 0.004898489225508022,
+          "maximum": 0.10981422677040958
+        }
+      },
+      "final_holdout": {
+        "max_basis_ancilla_leakage": {
+          "mean": 0.0041201832429556195,
+          "maximum": 0.10743964227257628
+        },
+        "mean_ancilla_leakage": {
+          "mean": 0.0017182815815135748,
+          "maximum": 0.03054956986843832
+        },
+        "squared_trace_infidelity": {
+          "mean": 0.00323040812505388,
+          "maximum": 0.0766770313293848
+        },
+        "unsquared_trace_infidelity": {
+          "mean": 0.0016216867520395133,
+          "maximum": 0.039103039514321786
+        }
+      },
+      "history": [
+        {
+          "round": 1,
+          "pool_mean": 0.009474328431528121,
+          "pool_max": 0.20460716099891796,
+          "batch_mean": 0.02092122976721284
+        },
+        {
+          "round": 2,
+          "pool_mean": 0.010819429818838176,
+          "pool_max": 0.15355055788415126,
+          "batch_mean": 0.016652172617156073
+        },
+        {
+          "round": 3,
+          "pool_mean": 0.008006106904673028,
+          "pool_max": 0.11237970485861123,
+          "batch_mean": 0.01519834355803543
+        },
+        {
+          "round": 4,
+          "pool_mean": 0.006950238338933847,
+          "pool_max": 0.10162794848405436,
+          "batch_mean": 0.013179296566189259
+        },
+        {
+          "round": 5,
+          "pool_mean": 0.007342382392841152,
+          "pool_max": 0.09345660571238579,
+          "batch_mean": 0.013709871364527585
+        },
+        {
+          "round": 6,
+          "pool_mean": 0.005844545730368266,
+          "pool_max": 0.07593008483171058,
+          "batch_mean": 0.01071835462312626
+        },
+        {
+          "round": 7,
+          "pool_mean": 0.004589025263433422,
+          "pool_max": 0.08031974336436487,
+          "batch_mean": 0.008219298389313052
+        },
+        {
+          "round": 8,
+          "pool_mean": 0.004470443877993072,
+          "pool_max": 0.07410099822190983,
+          "batch_mean": 0.007828444309891994
+        },
+        {
+          "round": 9,
+          "pool_mean": 0.004205689622092712,
+          "pool_max": 0.06475477845603887,
+          "batch_mean": 0.004481121726979736
+        },
+        {
+          "round": 10,
+          "pool_mean": 0.0038805095221717337,
+          "pool_max": 0.07413947560978183,
+          "batch_mean": 0.003679181237285385
+        }
+      ],
+      "seconds": 64.6445708329993
+    },
+    {
+      "index": 11,
+      "widths": [
+        8,
+        32,
+        32
+      ],
+      "parameters": 2416,
+      "dev_mse": 0.04895561270543115,
+      "before": {
+        "max_basis_ancilla_leakage": {
+          "mean": 0.010748473426506795,
+          "maximum": 0.47876549291123477
+        },
+        "mean_ancilla_leakage": {
+          "mean": 0.0038640519072778825,
+          "maximum": 0.10708678719041091
+        },
+        "squared_trace_infidelity": {
+          "mean": 0.006967653054773452,
+          "maximum": 0.21262759046342763
+        },
+        "unsquared_trace_infidelity": {
+          "mean": 0.0035438545519834185,
+          "maximum": 0.11265992452917337
+        }
+      },
+      "final": {
+        "max_basis_ancilla_leakage": {
+          "mean": 0.0045555051271385285,
+          "maximum": 0.1634988848090913
+        },
+        "mean_ancilla_leakage": {
+          "mean": 0.0016770453231716356,
+          "maximum": 0.03889340417807196
+        },
+        "squared_trace_infidelity": {
+          "mean": 0.002996567905154659,
+          "maximum": 0.08913037395247753
+        },
+        "unsquared_trace_infidelity": {
+          "mean": 0.001507251577267323,
+          "maximum": 0.04560509952770472
+        }
+      },
+      "final_before": {
+        "max_basis_ancilla_leakage": {
+          "mean": 0.012062784676758215,
+          "maximum": 0.47135674283532786
+        },
+        "mean_ancilla_leakage": {
+          "mean": 0.004111880731954756,
+          "maximum": 0.10472568823547035
+        },
+        "squared_trace_infidelity": {
+          "mean": 0.007190997550727317,
+          "maximum": 0.22571322064411986
+        },
+        "unsquared_trace_infidelity": {
+          "mean": 0.0036701719128829696,
+          "maximum": 0.12006433226293178
+        }
+      },
+      "final_holdout": {
+        "max_basis_ancilla_leakage": {
+          "mean": 0.004844194717148245,
+          "maximum": 0.16479486843007407
+        },
+        "mean_ancilla_leakage": {
+          "mean": 0.0017273065373641244,
+          "maximum": 0.03907311843569849
+        },
+        "squared_trace_infidelity": {
+          "mean": 0.0031789928664163465,
+          "maximum": 0.08844691270210514
+        },
+        "unsquared_trace_infidelity": {
+          "mean": 0.0016016305920815708,
+          "maximum": 0.04524710668262712
+        }
+      },
+      "history": [
+        {
+          "round": 1,
+          "pool_mean": 0.00697671160114971,
+          "pool_max": 0.21951593497061692,
+          "batch_mean": 0.02555533579824841
+        },
+        {
+          "round": 2,
+          "pool_mean": 0.008099305039376312,
+          "pool_max": 0.16717696031472726,
+          "batch_mean": 0.024967131094486956
+        },
+        {
+          "round": 3,
+          "pool_mean": 0.007765818187885087,
+          "pool_max": 0.09927126878084931,
+          "batch_mean": 0.014439365001976966
+        },
+        {
+          "round": 4,
+          "pool_mean": 0.004895536088580505,
+          "pool_max": 0.10118088139055044,
+          "batch_mean": 0.014193806503803636
+        },
+        {
+          "round": 5,
+          "pool_mean": 0.0053828015464219975,
+          "pool_max": 0.09670554231299346,
+          "batch_mean": 0.011500798311644632
+        },
+        {
+          "round": 6,
+          "pool_mean": 0.004455870710513012,
+          "pool_max": 0.10428118584941257,
+          "batch_mean": 0.010349973292346737
+        },
+        {
+          "round": 7,
+          "pool_mean": 0.00456995144306287,
+          "pool_max": 0.10011685075750816,
+          "batch_mean": 0.008371704212446747
+        },
+        {
+          "round": 8,
+          "pool_mean": 0.003956019568055025,
+          "pool_max": 0.08010130790962901,
+          "batch_mean": 0.007069669006582371
+        },
+        {
+          "round": 9,
+          "pool_mean": 0.003357655155460915,
+          "pool_max": 0.0808466964818724,
+          "batch_mean": 0.0036547569948435516
+        },
+        {
+          "round": 10,
+          "pool_mean": 0.0029082937433694543,
+          "pool_max": 0.0759708148011725,
+          "batch_mean": 0.0027955689347998625
+        }
+      ],
+      "seconds": 67.3777885419986
+    },
+    {
+      "index": 48,
+      "widths": [
+        24,
+        12,
+        48
+      ],
+      "parameters": 2540,
+      "dev_mse": 0.04643009800233771,
+      "before": {
+        "max_basis_ancilla_leakage": {
+          "mean": 0.0113334270896884,
+          "maximum": 0.5224734876696727
+        },
+        "mean_ancilla_leakage": {
+          "mean": 0.004058180567189247,
+          "maximum": 0.1252570485124838
+        },
+        "squared_trace_infidelity": {
+          "mean": 0.006993083790694028,
+          "maximum": 0.2239453302105403
+        },
+        "unsquared_trace_infidelity": {
+          "mean": 0.0035568077223847804,
+          "maximum": 0.1190603483839204
+        }
+      },
+      "final": {
+        "max_basis_ancilla_leakage": {
+          "mean": 0.004825189676535264,
+          "maximum": 0.1464338062199736
+        },
+        "mean_ancilla_leakage": {
+          "mean": 0.0017445991339309313,
+          "maximum": 0.036190770469094725
+        },
+        "squared_trace_infidelity": {
+          "mean": 0.003564520452890972,
+          "maximum": 0.10345308085225095
+        },
+        "unsquared_trace_infidelity": {
+          "mean": 0.0017980046552538052,
+          "maximum": 0.05313838437301252
+        }
+      },
+      "final_before": {
+        "max_basis_ancilla_leakage": {
+          "mean": 0.01299891015455414,
+          "maximum": 0.5110855552418995
+        },
+        "mean_ancilla_leakage": {
+          "mean": 0.004403235965836006,
+          "maximum": 0.12322491771184611
+        },
+        "squared_trace_infidelity": {
+          "mean": 0.007360985605185621,
+          "maximum": 0.2304931957805793
+        },
+        "unsquared_trace_infidelity": {
+          "mean": 0.00375873698707498,
+          "maximum": 0.12278463065252859
+        }
+      },
+      "final_holdout": {
+        "max_basis_ancilla_leakage": {
+          "mean": 0.004309647718952229,
+          "maximum": 0.15131932262950526
+        },
+        "mean_ancilla_leakage": {
+          "mean": 0.001665302976829258,
+          "maximum": 0.0367539492987269
+        },
+        "squared_trace_infidelity": {
+          "mean": 0.0031845308520401143,
+          "maximum": 0.10322387000470581
+        },
+        "unsquared_trace_infidelity": {
+          "mean": 0.0016027382283354487,
+          "maximum": 0.053017354966156685
+        }
+      },
+      "history": [
+        {
+          "round": 1,
+          "pool_mean": 0.006986511866587928,
+          "pool_max": 0.22869904007226297,
+          "batch_mean": 0.026462679423925536
+        },
+        {
+          "round": 2,
+          "pool_mean": 0.013664549404660241,
+          "pool_max": 0.20148230450537127,
+          "batch_mean": 0.022662706857587405
+        },
+        {
+          "round": 3,
+          "pool_mean": 0.008787546697083981,
+          "pool_max": 0.12008070310062036,
+          "batch_mean": 0.022481864389900297
+        },
+        {
+          "round": 4,
+          "pool_mean": 0.007616641058134681,
+          "pool_max": 0.09274722689889384,
+          "batch_mean": 0.013306854025217342
+        },
+        {
+          "round": 5,
+          "pool_mean": 0.00534057631955655,
+          "pool_max": 0.10229483836111011,
+          "batch_mean": 0.013398017419125748
+        },
+        {
+          "round": 6,
+          "pool_mean": 0.004818085641052366,
+          "pool_max": 0.09167059056751722,
+          "batch_mean": 0.011316402555031291
+        },
+        {
+          "round": 7,
+          "pool_mean": 0.004235212691186634,
+          "pool_max": 0.09484322023092882,
+          "batch_mean": 0.008991944936636333
+        },
+        {
+          "round": 8,
+          "pool_mean": 0.0045913778615690945,
+          "pool_max": 0.08597856870903182,
+          "batch_mean": 0.0076343023132530675
+        },
+        {
+          "round": 9,
+          "pool_mean": 0.0043932618186892335,
+          "pool_max": 0.08387825792719465,
+          "batch_mean": 0.004990673511877829
+        },
+        {
+          "round": 10,
+          "pool_mean": 0.0034432650218753917,
+          "pool_max": 0.08608590918478651,
+          "batch_mean": 0.003503427794070603
+        }
+      ],
+      "seconds": 64.49185729099554
+    },
+    {
+      "index": 18,
+      "widths": [
+        96,
+        16,
+        48
+      ],
+      "parameters": 4128,
+      "dev_mse": 0.034838804062090487,
+      "before": {
+        "max_basis_ancilla_leakage": {
+          "mean": 0.007910030882175064,
+          "maximum": 0.5325702075639205
+        },
+        "mean_ancilla_leakage": {
+          "mean": 0.0026327358201970684,
+          "maximum": 0.12648023054009552
+        },
+        "squared_trace_infidelity": {
+          "mean": 0.004910327458932798,
+          "maximum": 0.23733262955870826
+        },
+        "unsquared_trace_infidelity": {
+          "mean": 0.002510605195754903,
+          "maximum": 0.12669170939393246
+        }
+      },
+      "final": {
+        "max_basis_ancilla_leakage": {
+          "mean": 0.0038223738500823114,
+          "maximum": 0.10305781870237314
+        },
+        "mean_ancilla_leakage": {
+          "mean": 0.0013255413173179087,
+          "maximum": 0.023632441822271078
+        },
+        "squared_trace_infidelity": {
+          "mean": 0.0030064399023290852,
+          "maximum": 0.10285217573380774
+        },
+        "unsquared_trace_infidelity": {
+          "mean": 0.0015140373096847032,
+          "maximum": 0.05282112340583089
+        }
+      },
+      "final_before": {
+        "max_basis_ancilla_leakage": {
+          "mean": 0.009322806874765142,
+          "maximum": 0.5721284882853417
+        },
+        "mean_ancilla_leakage": {
+          "mean": 0.002833043581544923,
+          "maximum": 0.1399691395617985
+        },
+        "squared_trace_infidelity": {
+          "mean": 0.004993309409299263,
+          "maximum": 0.2686375117902863
+        },
+        "unsquared_trace_infidelity": {
+          "mean": 0.002573807470988737,
+          "maximum": 0.1448026612472922
+        }
+      },
+      "final_holdout": {
+        "max_basis_ancilla_leakage": {
+          "mean": 0.0034718954451447947,
+          "maximum": 0.06837958704972993
+        },
+        "mean_ancilla_leakage": {
+          "mean": 0.0012399130443484965,
+          "maximum": 0.01921519166366549
+        },
+        "squared_trace_infidelity": {
+          "mean": 0.002404057166420664,
+          "maximum": 0.0945447036811805
+        },
+        "unsquared_trace_infidelity": {
+          "mean": 0.0012080960668393525,
+          "maximum": 0.048445852135140244
+        }
+      },
+      "history": [
+        {
+          "round": 1,
+          "pool_mean": 0.005535032010440095,
+          "pool_max": 0.25980312243826575,
+          "batch_mean": 0.029368802537639134
+        },
+        {
+          "round": 2,
+          "pool_mean": 0.008931118310060281,
+          "pool_max": 0.1987161153369186,
+          "batch_mean": 0.015174039906403763
+        },
+        {
+          "round": 3,
+          "pool_mean": 0.006104269994987137,
+          "pool_max": 0.15994730030325965,
+          "batch_mean": 0.022085433294263962
+        },
+        {
+          "round": 4,
+          "pool_mean": 0.006722094604515619,
+          "pool_max": 0.10354452879803955,
+          "batch_mean": 0.011054249408159507
+        },
+        {
+          "round": 5,
+          "pool_mean": 0.00392089553423177,
+          "pool_max": 0.08931359034717869,
+          "batch_mean": 0.00651247038824458
+        },
+        {
+          "round": 6,
+          "pool_mean": 0.0033120066816120985,
+          "pool_max": 0.10526595838333147,
+          "batch_mean": 0.006379305283504187
+        },
+        {
+          "round": 7,
+          "pool_mean": 0.003043871148082885,
+          "pool_max": 0.11361684254693824,
+          "batch_mean": 0.007939795633560051
+        },
+        {
+          "round": 8,
+          "pool_mean": 0.003940204978992829,
+          "pool_max": 0.1140370016722984,
+          "batch_mean": 0.00979995702388482
+        },
+        {
+          "round": 9,
+          "pool_mean": 0.004809552229928243,
+          "pool_max": 0.09296900704609609,
+          "batch_mean": 0.006277409834748778
+        },
+        {
+          "round": 10,
+          "pool_mean": 0.0032914083519518843,
+          "pool_max": 0.10127124344999526,
+          "batch_mean": 0.003097915999751475
+        }
+      ],
+      "seconds": 66.27889079099987
+    },
+    {
+      "index": 80,
+      "widths": [
+        48,
+        12,
+        96
+      ],
+      "parameters": 5036,
+      "dev_mse": 0.03397305566787143,
+      "before": {
+        "max_basis_ancilla_leakage": {
+          "mean": 0.008656527949283102,
+          "maximum": 0.5182454532986397
+        },
+        "mean_ancilla_leakage": {
+          "mean": 0.0028290962696548346,
+          "maximum": 0.1259514033762579
+        },
+        "squared_trace_infidelity": {
+          "mean": 0.005155415039297336,
+          "maximum": 0.2393601299170102
+        },
+        "unsquared_trace_infidelity": {
+          "mean": 0.0026430329963417947,
+          "maximum": 0.12785329784319557
+        }
+      },
+      "final": {
+        "max_basis_ancilla_leakage": {
+          "mean": 0.0027224016705443142,
+          "maximum": 0.13480649708289633
+        },
+        "mean_ancilla_leakage": {
+          "mean": 0.001031008242288038,
+          "maximum": 0.03149727447047427
+        },
+        "squared_trace_infidelity": {
+          "mean": 0.0022811808559562814,
+          "maximum": 0.10219812937961589
+        },
+        "unsquared_trace_infidelity": {
+          "mean": 0.0011509240662861502,
+          "maximum": 0.05247592609982513
+        }
+      },
+      "final_before": {
+        "max_basis_ancilla_leakage": {
+          "mean": 0.009686438835264712,
+          "maximum": 0.5657820219467811
+        },
+        "mean_ancilla_leakage": {
+          "mean": 0.0029662024509872703,
+          "maximum": 0.14571329858604556
+        },
+        "squared_trace_infidelity": {
+          "mean": 0.005179996999231788,
+          "maximum": 0.2739452819095268
+        },
+        "unsquared_trace_infidelity": {
+          "mean": 0.0026752883993156236,
+          "maximum": 0.14791155500706785
+        }
+      },
+      "final_holdout": {
+        "max_basis_ancilla_leakage": {
+          "mean": 0.00305769415703137,
+          "maximum": 0.13491660329842323
+        },
+        "mean_ancilla_leakage": {
+          "mean": 0.0010801469576995773,
+          "maximum": 0.031780128058693916
+        },
+        "squared_trace_infidelity": {
+          "mean": 0.0023930863714254316,
+          "maximum": 0.10296545445233303
+        },
+        "unsquared_trace_infidelity": {
+          "mean": 0.0012107742554470927,
+          "maximum": 0.05288092324794404
+        }
+      },
+      "history": [
+        {
+          "round": 1,
+          "pool_mean": 0.005737372111626988,
+          "pool_max": 0.27087065572455077,
+          "batch_mean": 0.03515730528007947
+        },
+        {
+          "round": 2,
+          "pool_mean": 0.012921196161411509,
+          "pool_max": 0.20223060388934286,
+          "batch_mean": 0.017888927927525455
+        },
+        {
+          "round": 3,
+          "pool_mean": 0.0047695377691272505,
+          "pool_max": 0.1206591878053855,
+          "batch_mean": 0.020314126562132308
+        },
+        {
+          "round": 4,
+          "pool_mean": 0.0053922747198345755,
+          "pool_max": 0.09374371235236421,
+          "batch_mean": 0.012731307315219985
+        },
+        {
+          "round": 5,
+          "pool_mean": 0.004630660691873421,
+          "pool_max": 0.09584617900691524,
+          "batch_mean": 0.011818748481335066
+        },
+        {
+          "round": 6,
+          "pool_mean": 0.003937410948878316,
+          "pool_max": 0.09407142913658685,
+          "batch_mean": 0.009158125370011079
+        },
+        {
+          "round": 7,
+          "pool_mean": 0.0032139028143974794,
+          "pool_max": 0.09204832819094985,
+          "batch_mean": 0.006579464581593451
+        },
+        {
+          "round": 8,
+          "pool_mean": 0.002657495263423176,
+          "pool_max": 0.09703887090149603,
+          "batch_mean": 0.0049822868077658245
+        },
+        {
+          "round": 9,
+          "pool_mean": 0.0026235131310969094,
+          "pool_max": 0.09218124362468555,
+          "batch_mean": 0.003979916352245408
+        },
+        {
+          "round": 10,
+          "pool_mean": 0.0020216179225083365,
+          "pool_max": 0.09390337956550038,
+          "batch_mean": 0.00203179269400218
+        }
+      ],
+      "seconds": 66.94073349999962
+    },
+    {
+      "index": 44,
+      "widths": [
+        32,
+        96,
+        64
+      ],
+      "parameters": 11520,
+      "dev_mse": 0.030845381315326076,
+      "before": {
+        "max_basis_ancilla_leakage": {
+          "mean": 0.006741066221117895,
+          "maximum": 0.4957818190667714
+        },
+        "mean_ancilla_leakage": {
+          "mean": 0.00232318864944562,
+          "maximum": 0.12347924688036946
+        },
+        "squared_trace_infidelity": {
+          "mean": 0.00461657042207845,
+          "maximum": 0.2416894941987101
+        },
+        "unsquared_trace_infidelity": {
+          "mean": 0.002359048633576145,
+          "maximum": 0.12918974179142223
+        }
+      },
+      "final": {
+        "max_basis_ancilla_leakage": {
+          "mean": 0.002441200026790045,
+          "maximum": 0.043485885058426155
+        },
+        "mean_ancilla_leakage": {
+          "mean": 0.0008793641869860742,
+          "maximum": 0.016348273087934597
+        },
+        "squared_trace_infidelity": {
+          "mean": 0.0012773115616912997,
+          "maximum": 0.029092189538337105
+        },
+        "unsquared_trace_infidelity": {
+          "mean": 0.0006393977105665723,
+          "maximum": 0.014653456665289378
+        }
+      },
+      "final_before": {
+        "max_basis_ancilla_leakage": {
+          "mean": 0.007968573716968847,
+          "maximum": 0.5939987226096387
+        },
+        "mean_ancilla_leakage": {
+          "mean": 0.0025350679788311934,
+          "maximum": 0.15475290523342777
+        },
+        "squared_trace_infidelity": {
+          "mean": 0.0047156440860505865,
+          "maximum": 0.284370395615027
+        },
+        "unsquared_trace_infidelity": {
+          "mean": 0.0024352577766968437,
+          "maximum": 0.15405106277921657
+        }
+      },
+      "final_holdout": {
+        "max_basis_ancilla_leakage": {
+          "mean": 0.002530229393878932,
+          "maximum": 0.04485270227121112
+        },
+        "mean_ancilla_leakage": {
+          "mean": 0.0009189605457701162,
+          "maximum": 0.016534520226578787
+        },
+        "squared_trace_infidelity": {
+          "mean": 0.0013742565257625539,
+          "maximum": 0.029151495983282226
+        },
+        "unsquared_trace_infidelity": {
+          "mean": 0.0006882460988314191,
+          "maximum": 0.014683551331493428
+        }
+      },
+      "history": [
+        {
+          "round": 1,
+          "pool_mean": 0.005387820018160277,
+          "pool_max": 0.27186160706627005,
+          "batch_mean": 0.0296267707069569
+        },
+        {
+          "round": 2,
+          "pool_mean": 0.012964691463028803,
+          "pool_max": 0.18845912164277492,
+          "batch_mean": 0.01372511612316852
+        },
+        {
+          "round": 3,
+          "pool_mean": 0.006065568090589433,
+          "pool_max": 0.13367626170775507,
+          "batch_mean": 0.011591930920370147
+        },
+        {
+          "round": 4,
+          "pool_mean": 0.004312110368354308,
+          "pool_max": 0.13198652940545397,
+          "batch_mean": 0.008797629035859338
+        },
+        {
+          "round": 5,
+          "pool_mean": 0.0038822983437274998,
+          "pool_max": 0.08218837744815399,
+          "batch_mean": 0.007796806819817207
+        },
+        {
+          "round": 6,
+          "pool_mean": 0.003313335859013629,
+          "pool_max": 0.06043440091953311,
+          "batch_mean": 0.004973273674948594
+        },
+        {
+          "round": 7,
+          "pool_mean": 0.002040623287757162,
+          "pool_max": 0.05965294843440371,
+          "batch_mean": 0.003569449502073326
+        },
+        {
+          "round": 8,
+          "pool_mean": 0.0018744045891549912,
+          "pool_max": 0.047082573247247364,
+          "batch_mean": 0.0029434338144607914
+        },
+        {
+          "round": 9,
+          "pool_mean": 0.0019084048803180652,
+          "pool_max": 0.034395507612146,
+          "batch_mean": 0.001923515378818652
+        },
+        {
+          "round": 10,
+          "pool_mean": 0.0011382599853332022,
+          "pool_max": 0.024232407167712133,
+          "batch_mean": 0.0011724518329854319
+        }
+      ],
+      "seconds": 70.8193415840069
+    },
+    {
+      "index": 58,
+      "widths": [
+        96,
+        48,
+        96
+      ],
+      "parameters": 12656,
+      "dev_mse": 0.023728692259907428,
+      "before": {
+        "max_basis_ancilla_leakage": {
+          "mean": 0.006220391546740924,
+          "maximum": 0.3448006576887535
+        },
+        "mean_ancilla_leakage": {
+          "mean": 0.0021379479321727134,
+          "maximum": 0.08208527131026594
+        },
+        "squared_trace_infidelity": {
+          "mean": 0.004006750108166643,
+          "maximum": 0.1855760232751777
+        },
+        "unsquared_trace_infidelity": {
+          "mean": 0.0020390074646490825,
+          "maximum": 0.09754558191295763
+        }
+      },
+      "final": {
+        "max_basis_ancilla_leakage": {
+          "mean": 0.004172401851612373,
+          "maximum": 0.08590086124264941
+        },
+        "mean_ancilla_leakage": {
+          "mean": 0.0014043395971913759,
+          "maximum": 0.020850543969514967
+        },
+        "squared_trace_infidelity": {
+          "mean": 0.002460346656419314,
+          "maximum": 0.09569293934796673
+        },
+        "unsquared_trace_infidelity": {
+          "mean": 0.0012371396405332015,
+          "maximum": 0.049049391055438055
+        }
+      },
+      "final_before": {
+        "max_basis_ancilla_leakage": {
+          "mean": 0.006884876253949909,
+          "maximum": 0.43594428957690967
+        },
+        "mean_ancilla_leakage": {
+          "mean": 0.0022044924758308623,
+          "maximum": 0.10490748736302495
+        },
+        "squared_trace_infidelity": {
+          "mean": 0.003915322770113377,
+          "maximum": 0.22027515317475888
+        },
+        "unsquared_trace_infidelity": {
+          "mean": 0.0020052776747373617,
+          "maximum": 0.11697970191776394
+        }
+      },
+      "final_holdout": {
+        "max_basis_ancilla_leakage": {
+          "mean": 0.0039516745335981505,
+          "maximum": 0.06941148950968173
+        },
+        "mean_ancilla_leakage": {
+          "mean": 0.0013269437691458608,
+          "maximum": 0.017038901801846452
+        },
+        "squared_trace_infidelity": {
+          "mean": 0.0020295384929930184,
+          "maximum": 0.09337386745229193
+        },
+        "unsquared_trace_infidelity": {
+          "mean": 0.001018063363203227,
+          "maximum": 0.04783082776866378
+        }
+      },
+      "history": [
+        {
+          "round": 1,
+          "pool_mean": 0.004473117287150092,
+          "pool_max": 0.20765246508215368,
+          "batch_mean": 0.026638812085682428
+        },
+        {
+          "round": 2,
+          "pool_mean": 0.023587420637677256,
+          "pool_max": 0.10299979140990555,
+          "batch_mean": 0.009593458235474243
+        },
+        {
+          "round": 3,
+          "pool_mean": 0.0045574477234946375,
+          "pool_max": 0.11654989632066898,
+          "batch_mean": 0.007738348230016335
+        },
+        {
+          "round": 4,
+          "pool_mean": 0.002884930765701412,
+          "pool_max": 0.08520055095150707,
+          "batch_mean": 0.004876439144342797
+        },
+        {
+          "round": 5,
+          "pool_mean": 0.002564274368991124,
+          "pool_max": 0.07230455061480139,
+          "batch_mean": 0.006642150266217416
+        },
+        {
+          "round": 6,
+          "pool_mean": 0.002398379211131327,
+          "pool_max": 0.06269594649918087,
+          "batch_mean": 0.005069734899869556
+        },
+        {
+          "round": 7,
+          "pool_mean": 0.0026502150318754884,
+          "pool_max": 0.08653252686746807,
+          "batch_mean": 0.003783190116701644
+        },
+        {
+          "round": 8,
+          "pool_mean": 0.0023926174798449378,
+          "pool_max": 0.08050153804145718,
+          "batch_mean": 0.0045882309916105025
+        },
+        {
+          "round": 9,
+          "pool_mean": 0.0028049414811735485,
+          "pool_max": 0.06938186572377614,
+          "batch_mean": 0.004240908236343201
+        },
+        {
+          "round": 10,
+          "pool_mean": 0.001995329938295579,
+          "pool_max": 0.07665003546573214,
+          "batch_mean": 0.0018813072691376603
+        }
+      ],
+      "seconds": 68.63060220901389
+    }
+  ],
+  "seconds": 741.6837892920012,
+  "peak_rss_bytes": 288784384,
+  "note": "Local reduced search, not the paper 100-config/11-Pareto search. Supervised training uses smoothed labels; fine-tuning minimizes physical infidelity without labels. Final angles never select models."
+}

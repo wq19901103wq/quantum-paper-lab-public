@@ -14,7 +14,7 @@
 
 五个方向共登记 [64 篇论文](research/quantum-paper-lab/PAPERS.md)，**36 篇有仿真复现成果，其中 4 篇整篇达标、32 篇部分复现**。整篇达标要求模型、方法、基线、训练预算和结果选取规则与原文一致。部分复现按论文去重，下表的 31 篇加上单列的 [Sivak 等的图 5c](#图-5c-的规模效应)，每篇只算一次。公开实验数据的离线重算另列。
 
-按运行进度统计，59 篇已有运行记录，包含整篇达标的 4 篇、运行了参考实现的 34 篇、跑通部分作者工程的 16 篇和跑通配套基线的 5 篇。其余 3 篇还缺实现条件，2 篇是背景或综述。可查阅 [501 条运行记录](research/quantum-paper-lab/catalog/runs.json)、[复算示例](research/quantum-paper-lab/docs/REPRODUCTION_DIAGNOSIS.md)和[外部依赖说明](SYNC_SCOPE.md)。
+按运行进度统计，59 篇已有运行记录，包含整篇达标的 4 篇、运行了参考实现的 34 篇、跑通部分作者工程的 16 篇和跑通配套基线的 5 篇。其余 3 篇还缺实现条件，2 篇是背景或综述。可查阅 [505 条运行记录](research/quantum-paper-lab/catalog/runs.json)、[复算示例](research/quantum-paper-lab/docs/REPRODUCTION_DIAGNOSIS.md)和[外部依赖说明](SYNC_SCOPE.md)。
 
 ### 整篇仿真达标
 
@@ -120,6 +120,12 @@
 
 - [AtomMovr 图 5c 的规模效应](research/quantum-paper-lab/directions/rearrangement/ATOMMOVR_SCALE_COMPARISON.md)从 4 到 144 个位点，NaiveParHung 成功率本地下降 90.4 个百分点，原作下降 93.7 个百分点。两种算法的首末变化分别检验，基线的 Holm 校正 p=0.016。逐档 12 项校正后均未拒绝。
 - [Lougovski 图 12 的完全可分混态](research/quantum-paper-lab/directions/control/W_COHORTS_COMPARISON.md)四个未决点中，R=0.3 和 0.4 与原图相容，R=0.1 排除。按输出端单臂损耗模型，九点合计三处相容、五处排除、一处未决。
+
+### 鲁棒门多种子、PPO 长预算与 SNAP 百配置搜索
+
+- [鲁棒量子门两能级神经脉冲五种子重复](research/quantum-paper-lab/directions/control/ROBUST_ENSEMBLE_COMPARISON.md)补跑 4 个同预算种子后，5 粒种子的训练区间平均过程保真度均在 0.99985–0.99994。图 4 的 `max(p₁)>0.99` 区间均值为 `[−14.567, 19.633] MHz`，原文为 `[−16.5, 22] MHz`，差值 +1.933 / −2.367 MHz。
+- [一维原子重排 PPO 续训至 139,264 步](research/quantum-paper-lab/directions/rearrangement/PPO_LONG_COMPARISON.md)四组分支的确定性成功仍为 0/1,000。按字面 argmax 采集的两组续训 6 回合全部超时、无成功轨迹；随机评估 95/100，成功子集搬运 118.8–119.6 次，原文 PPO 为 72±26 次。
+- [SNAP 100 配置架构搜索与 11 点 Pareto 微调](research/quantum-paper-lab/directions/control/SNAP_SEARCH100_COMPARISON.md)按开发集 MSE 与参数量选出 11 点做 10 轮物理微调。最优配置 44（11,520 参数）在新角度留出集平均失真度 0.001374、最大 0.029151；历史测试集平均 0.001277 优于原文 MLP4308 的 0.005083，最大 0.029092 仍高于原文 0.010809。
 
 ### 控制器回放、电路拟合与读出数据对照
 

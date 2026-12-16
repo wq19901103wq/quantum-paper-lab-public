@@ -5204,6 +5204,16 @@
       "metrics_path": "directions/control/results/qudit-snap-search100-20261216/summary.json",
       "run_path": "directions/control/results/qudit-snap-search100-20261216/run.json",
       "paper_reproduced": false
+    },
+    {
+      "id": "control-qudit-snap-search100-finetune",
+      "direction": "control",
+      "title": "SNAP 11 个 Pareto 配置的 10 轮物理微调",
+      "summary": "对 100 配置搜索的 11 个开发集 Pareto 点各做 10 轮物理微调（741.7 秒），最优配置 44（11,520 参数）在新角度留出集平均失真度 0.001374、最大 0.029151；历史测试集平均 0.001277 优于原文 MLP4308 的 0.005083，最大 0.029092 仍高于原文 0.010809。",
+      "limitations": "原文 MoE 五专家 <0.001 未复现；随机架构生成器、未平滑标签和按区域选 checkpoint 规则未公开。",
+      "metrics_path": "directions/control/results/qudit-snap-search100-20261216/finetune-summary.json",
+      "run_path": "directions/control/results/qudit-snap-search100-20261216/finetune-11/run.json",
+      "paper_reproduced": false
     }
   ]
 }

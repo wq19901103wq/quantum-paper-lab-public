@@ -25,6 +25,7 @@ def main():
     ap = argparse.ArgumentParser(description=__doc__)
     ap.add_argument('--metrics', type=Path, required=True)
     ap.add_argument('--output', type=Path, required=True)
+    ap.add_argument('--finetune', type=Path, help='optional metrics.json of the 11-Pareto 10-round fine-tuning')
     args = ap.parse_args()
     data = json.loads(args.metrics.read_text())
     if data['configurations'] != 100:
@@ -64,6 +65,41 @@ def main():
     args.output.write_text(json.dumps(result, indent=2) + '\n')
     print(json.dumps({'configurations': len(data['records']), 'pareto_count': len(front),
                       'best_dev': data['best_dev'], 'seconds': data['seconds']}))
+    if args.finetune:
+        ft = json.loads(args.finetune.read_text())
+        if ft['search_metrics_sha256'] != hashlib.sha256(args.metrics.read_bytes()).hexdigest():
+            raise ValueError('fine-tuning used a different search metrics file')
+        frows = []
+        for r in ft['results']:
+            h = r['final_holdout']
+            t = r['final']
+            frows.append({
+                'config_index': r['index'], 'widths': '-'.join(map(str, r['widths'])),
+                'parameters': r['parameters'], 'dev_mse': r['dev_mse'],
+                'holdout_mean_infidelity': h['squared_trace_infidelity']['mean'],
+                'holdout_max_infidelity': h['squared_trace_infidelity']['maximum'],
+                'holdout_mean_ancilla_leakage': h['mean_ancilla_leakage']['mean'],
+                'holdout_max_ancilla_leakage': h['mean_ancilla_leakage']['maximum'],
+                'test_mean_infidelity': t['squared_trace_infidelity']['mean'],
+                'test_max_infidelity': t['squared_trace_infidelity']['maximum'],
+            })
+        with args.output.with_name('finetune-comparison.csv').open('w', newline='') as f:
+            w = csv.DictWriter(f, fieldnames=list(frows[0]), lineterminator='\n')
+            w.writeheader()
+            w.writerows(frows)
+        best = min(frows, key=lambda r: r['holdout_mean_infidelity'])
+        ft_out = {
+            'scope': ft['scope'], 'selection': ft['selection'],
+            'selected_count': len(frows), 'seconds': ft['seconds'],
+            'paper_table_1_finetuned': {str(k): list(v) for k, v in PAPER_TABLE_1.items()},
+            'best_holdout_mean': best,
+            'mean_of_11_holdout_mean_infidelity': sum(r['holdout_mean_infidelity'] for r in frows) / len(frows),
+            'min_holdout_max_infidelity': min(r['holdout_max_infidelity'] for r in frows),
+            'rows': frows,
+            'source_finetune_sha256': hashlib.sha256(args.finetune.read_bytes()).hexdigest(),
+        }
+        args.output.with_name('finetune-summary.json').write_text(json.dumps(ft_out, indent=2) + '\n')
+        print(json.dumps({'finetuned': len(frows), 'seconds': ft['seconds'], 'best': best}))
 
 
 if __name__ == '__main__':

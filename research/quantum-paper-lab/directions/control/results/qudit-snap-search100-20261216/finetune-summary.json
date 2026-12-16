@@ -1,0 +1,165 @@
+{
+  "scope": "Retrain selected reduced-search MLP widths and run 10-round physical fine-tuning",
+  "selection": "lowest development MSE; fixed final fine-tuning round",
+  "selected_count": 11,
+  "seconds": 741.6837892920012,
+  "paper_table_1_finetuned": {
+    "514": [
+      0.014049,
+      0.066427
+    ],
+    "4308": [
+      0.005083,
+      0.010809
+    ]
+  },
+  "best_holdout_mean": {
+    "config_index": 44,
+    "widths": "32-96-64",
+    "parameters": 11520,
+    "dev_mse": 0.030845381315326076,
+    "holdout_mean_infidelity": 0.0013742565257625539,
+    "holdout_max_infidelity": 0.029151495983282226,
+    "holdout_mean_ancilla_leakage": 0.0009189605457701162,
+    "holdout_max_ancilla_leakage": 0.016534520226578787,
+    "test_mean_infidelity": 0.0012773115616912997,
+    "test_max_infidelity": 0.029092189538337105
+  },
+  "mean_of_11_holdout_mean_infidelity": 0.007656820909204083,
+  "min_holdout_max_infidelity": 0.029151495983282226,
+  "rows": [
+    {
+      "config_index": 8,
+      "widths": "8",
+      "parameters": 304,
+      "dev_mse": 0.3473461202021125,
+      "holdout_mean_infidelity": 0.03985009449416242,
+      "holdout_max_infidelity": 0.15075476225813514,
+      "holdout_mean_ancilla_leakage": 0.02390948251857921,
+      "holdout_max_ancilla_leakage": 0.08801572908403633,
+      "test_mean_infidelity": 0.03951183762004097,
+      "test_max_infidelity": 0.15213896240497432
+    },
+    {
+      "config_index": 97,
+      "widths": "16-8",
+      "parameters": 456,
+      "dev_mse": 0.13499831693494488,
+      "holdout_mean_infidelity": 0.011181539368101137,
+      "holdout_max_infidelity": 0.09292789613396008,
+      "holdout_mean_ancilla_leakage": 0.00617885378553359,
+      "holdout_max_ancilla_leakage": 0.06467160143531346,
+      "test_mean_infidelity": 0.012320004255569653,
+      "test_max_infidelity": 0.09294101611879821
+    },
+    {
+      "config_index": 49,
+      "widths": "24-12",
+      "parameters": 764,
+      "dev_mse": 0.10379694452707383,
+      "holdout_mean_infidelity": 0.009970497467046577,
+      "holdout_max_infidelity": 0.09085626094773001,
+      "holdout_mean_ancilla_leakage": 0.005503541559785003,
+      "holdout_max_ancilla_leakage": 0.059443638987270064,
+      "test_mean_infidelity": 0.010938505887420073,
+      "test_max_infidelity": 0.09254051109363186
+    },
+    {
+      "config_index": 53,
+      "widths": "32-8-24",
+      "parameters": 1344,
+      "dev_mse": 0.057283937431205675,
+      "holdout_mean_infidelity": 0.005428028271822779,
+      "holdout_max_infidelity": 0.09851987059115015,
+      "holdout_mean_ancilla_leakage": 0.0026846659219534733,
+      "holdout_max_ancilla_leakage": 0.03223547019406089,
+      "test_mean_infidelity": 0.0052781039040342625,
+      "test_max_infidelity": 0.09849442612634757
+    },
+    {
+      "config_index": 0,
+      "widths": "48-12-24",
+      "parameters": 1796,
+      "dev_mse": 0.05187311498203221,
+      "holdout_mean_infidelity": 0.00323040812505388,
+      "holdout_max_infidelity": 0.0766770313293848,
+      "holdout_mean_ancilla_leakage": 0.0017182815815135748,
+      "holdout_max_ancilla_leakage": 0.03054956986843832,
+      "test_mean_infidelity": 0.003998856963224525,
+      "test_max_infidelity": 0.07679030864181381
+    },
+    {
+      "config_index": 11,
+      "widths": "8-32-32",
+      "parameters": 2416,
+      "dev_mse": 0.04895561270543115,
+      "holdout_mean_infidelity": 0.0031789928664163465,
+      "holdout_max_infidelity": 0.08844691270210514,
+      "holdout_mean_ancilla_leakage": 0.0017273065373641244,
+      "holdout_max_ancilla_leakage": 0.03907311843569849,
+      "test_mean_infidelity": 0.002996567905154659,
+      "test_max_infidelity": 0.08913037395247753
+    },
+    {
+      "config_index": 48,
+      "widths": "24-12-48",
+      "parameters": 2540,
+      "dev_mse": 0.04643009800233771,
+      "holdout_mean_infidelity": 0.0031845308520401143,
+      "holdout_max_infidelity": 0.10322387000470581,
+      "holdout_mean_ancilla_leakage": 0.001665302976829258,
+      "holdout_max_ancilla_leakage": 0.0367539492987269,
+      "test_mean_infidelity": 0.003564520452890972,
+      "test_max_infidelity": 0.10345308085225095
+    },
+    {
+      "config_index": 18,
+      "widths": "96-16-48",
+      "parameters": 4128,
+      "dev_mse": 0.034838804062090487,
+      "holdout_mean_infidelity": 0.002404057166420664,
+      "holdout_max_infidelity": 0.0945447036811805,
+      "holdout_mean_ancilla_leakage": 0.0012399130443484965,
+      "holdout_max_ancilla_leakage": 0.01921519166366549,
+      "test_mean_infidelity": 0.0030064399023290852,
+      "test_max_infidelity": 0.10285217573380774
+    },
+    {
+      "config_index": 80,
+      "widths": "48-12-96",
+      "parameters": 5036,
+      "dev_mse": 0.03397305566787143,
+      "holdout_mean_infidelity": 0.0023930863714254316,
+      "holdout_max_infidelity": 0.10296545445233303,
+      "holdout_mean_ancilla_leakage": 0.0010801469576995773,
+      "holdout_max_ancilla_leakage": 0.031780128058693916,
+      "test_mean_infidelity": 0.0022811808559562814,
+      "test_max_infidelity": 0.10219812937961589
+    },
+    {
+      "config_index": 44,
+      "widths": "32-96-64",
+      "parameters": 11520,
+      "dev_mse": 0.030845381315326076,
+      "holdout_mean_infidelity": 0.0013742565257625539,
+      "holdout_max_infidelity": 0.029151495983282226,
+      "holdout_mean_ancilla_leakage": 0.0009189605457701162,
+      "holdout_max_ancilla_leakage": 0.016534520226578787,
+      "test_mean_infidelity": 0.0012773115616912997,
+      "test_max_infidelity": 0.029092189538337105
+    },
+    {
+      "config_index": 58,
+      "widths": "96-48-96",
+      "parameters": 12656,
+      "dev_mse": 0.023728692259907428,
+      "holdout_mean_infidelity": 0.0020295384929930184,
+      "holdout_max_infidelity": 0.09337386745229193,
+      "holdout_mean_ancilla_leakage": 0.0013269437691458608,
+      "holdout_max_ancilla_leakage": 0.017038901801846452,
+      "test_mean_infidelity": 0.002460346656419314,
+      "test_max_infidelity": 0.09569293934796673
+    }
+  ],
+  "source_finetune_sha256": "5a9fb02430d757c763d64d08116097d2d83bda4dd313e9646b30630789d519fa"
+}

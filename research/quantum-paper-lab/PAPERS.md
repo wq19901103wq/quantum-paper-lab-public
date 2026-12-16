@@ -1,6 +1,6 @@
 # 逐篇实现清单
 
-共 64 篇，504 项运行记录（含本地模拟与分析）；完整复现 4 篇。
+共 64 篇，505 项运行记录（含本地模拟与分析）；完整复现 4 篇。
 
 查跨方向的论文、方法和原文，可打开 [AI × 量子计算逐篇书目](docs/AI_QUANTUM_PAPERS.md)。本表按实现登记统计。
 
@@ -12,7 +12,7 @@
 | --- | ---: | --- |
 | [原子重排](directions/rearrangement/PAPERS.md) | 10 | 79 项运行记录；完整复现 0 篇 |
 | [成像、光镊生成与读出](directions/imaging-readout/PAPERS.md) | 7 | 48 项运行记录；完整复现 0 篇 |
-| [实验控制与自动优化](directions/control/PAPERS.md) | 28 | 199 项运行记录；完整复现 1 篇 |
+| [实验控制与自动优化](directions/control/PAPERS.md) | 28 | 200 项运行记录；完整复现 1 篇 |
 | [纠错与神经解码](directions/qec/PAPERS.md) | 17 | 165 项运行记录；完整复现 3 篇 |
 | [编译与调度](directions/compilation/PAPERS.md) | 2 | 13 项运行记录；完整复现 0 篇 |
 
@@ -531,3 +531,4 @@
 - [鲁棒量子门两能级神经脉冲五种子重复](directions/control/results/robust-ensemble-20261216/metrics.json)：补跑 4 个同预算种子后共 5 粒两能级神经脉冲轨迹，训练区间平均过程保真度 0.999844–0.999939。图 4 的 max(p₁)>0.99 区间均值为 [-14.567, 19.633] MHz，原文 [-16.5, 22.0] MHz，差值 +1.933 / -2.367 MHz。 限制：本地 batch=128 未做原文 50 个初始网络筛选；三能级 DRAG 与 GRAPE 多档多种子集成仍缺。
 - [一维原子重排 PPO 续训至 139,264 步](directions/rearrangement/results/ppo-long-20261216/summary.json)：四组 PPO 从 73,728 续训至 139,264 步，确定性成功均为 0/1,000。按字面 argmax 采集的两组续训 6 回合全部超时、0 条成功轨迹；随机评估 95/100，成功子集搬运 118.8–119.6 次，原文 PPO 为 72±26 次。 限制：确定性策略仍陷于无效动作循环；原文奖励聚合、权重和完整回合预算未确认。
 - [SNAP 100 配置架构搜索与开发集 Pareto 前沿](directions/control/results/qudit-snap-search100-20261216/summary.json)：补齐 100 个随机 MLP 配置的监督训练（820.0 秒），按参数量与开发集 MSE 得到 20 点 Pareto 前沿（304–12,656 参数），等距选出 11 点进入 10 轮物理微调。 限制：架构随机分布与平滑标签为本地设定；监督 MSE 尺度不能与原文直接比较。
+- [SNAP 11 个 Pareto 配置的 10 轮物理微调](directions/control/results/qudit-snap-search100-20261216/finetune-summary.json)：对 100 配置搜索的 11 个开发集 Pareto 点各做 10 轮物理微调（741.7 秒），最优配置 44（11,520 参数）在新角度留出集平均失真度 0.001374、最大 0.029151；历史测试集平均 0.001277 优于原文 MLP4308 的 0.005083，最大 0.029092 仍高于原文 0.010809。 限制：原文 MoE 五专家 <0.001 未复现；随机架构生成器、未平滑标签和按区域选 checkpoint 规则未公开。

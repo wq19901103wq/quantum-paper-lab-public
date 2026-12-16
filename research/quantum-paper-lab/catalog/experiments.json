@@ -2938,6 +2938,13 @@
       "environment": "../compilation/.venv",
       "script": "scripts/qudit_snap_pareto.py",
       "scope": "汇总 100 配置 SNAP MLP 搜索的开发集 Pareto 前沿。"
+    },
+    {
+      "id": "control-qudit-snap-search100-finetune",
+      "direction": "control",
+      "environment": "../compilation/.venv",
+      "script": "scripts/qudit_snap_search_finetune.py",
+      "scope": "对 100 配置搜索的 11 个开发集 Pareto 点做 10 轮物理微调并对照 Table 1。"
     }
   ]
 }

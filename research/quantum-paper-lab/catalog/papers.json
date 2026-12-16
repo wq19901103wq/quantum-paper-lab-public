@@ -3477,7 +3477,8 @@
         "control-qudit-snap-dev-selected-final",
         "control-snap-matched",
         "control-snap-table",
-        "control-qudit-snap-search100"
+        "control-qudit-snap-search100",
+        "control-qudit-snap-search100-finetune"
       ],
       "implementation_summary": "原15维模型的10,000标签、MLP/MoE/MR监督训练和物理微调、两种宽度蒸馏与12配置搜索已完成。追加开发集选出的三个配置各10轮微调，在预先固定的1000个新角度上平均平方trace误差为0.003459/0.003179/0.002512，较微调前降低41.1%–65.9%；全部报告，旧测试选模结果另列。原文100配置搜索、区域选步与软件量化等仍缺，整篇未完成。论文称超过千参数的蒸馏学生平均失真度更低。本地蒸馏为 0.003971，微调为 0.001698，蒸馏高 0.002273，排序相反。4308 参数模型的平均失真度为 0.004271，原文为 0.005083。最大失真度为 0.053455，原文为 0.010809。两档模型共六项均超差。",
       "document_ids": [
