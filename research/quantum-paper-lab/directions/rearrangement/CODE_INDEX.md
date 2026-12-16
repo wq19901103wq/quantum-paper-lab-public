@@ -42,6 +42,43 @@ method 为 cityblock、euclidean、sqeuclidean 或 mmh。前三者最小化对�
 不足原子返回 insufficient_atoms；空目标返回零费用。这里没有碰撞规避、
 多余原子清除、运动学或损耗模型，assigned 只表示找到一一分配。
 
+## [atomflow_100mhz_cycles.py](scripts/atomflow_100mhz_cycles.py)
+
+Theoretical 100 MHz cycle interval for the AtomFlow 16x16 rearrangement kernel.
+
+Source-visible loop bounds come from references/atomflow-hls/atomflow_controller.cpp
+and references/atomflow-hls/paper-sec4.txt.  This is a transparent loop-count model,
+not HLS synthesis, RTL simulation, or a board measurement.  Python 3 standard library
+only; deterministic output (no timestamps or private paths).
+
+### `_ms(cycles)`
+
+
+
+### `compute_case(rows, cols, zone_rows, zone_cols, atoms, targets, moves, s1_moves_central=5)`
+
+Return source-visible loop-count bounds for one geometry/move count.
+
+### `evaluate()`
+
+
+
+### `comparison_rows(data)`
+
+
+
+### `comparison_rows.add(item, scenario, lower, upper, paper_cycles=None, formula='')`
+
+
+
+### `write(output, data=None)`
+
+
+
+### `main()`
+
+
+
 ## [atomflow_grid.py](scripts/atomflow_grid.py)
 
 Replay the streamed AtomFlow sorter on Fig. 7a and 7c, then compare to 7b.

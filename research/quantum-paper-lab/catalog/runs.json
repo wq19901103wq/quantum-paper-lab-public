@@ -4507,6 +4507,16 @@
       "paper_reproduced": false
     },
     {
+      "id": "rearrangement-atomflow-100mhz-cycles",
+      "direction": "rearrangement",
+      "title": "AtomFlow 100 MHz 重排核源码趟数周期对照",
+      "summary": "源码可见循环为 1,867–52,407 周期（0.019–0.524 ms），仅为论文 2.23M 周期的至多 2.35%；约 218 万周期缺口指向未公开的 sorter 外层循环或 PS 取包背压。",
+      "limitations": "缺 Vitis HLS csynth 报告与 sortLatticeByRowParallel_HLS 内部实现，不能反拟合 22.3 ms。",
+      "metrics_path": "directions/rearrangement/results/atomflow-100mhz-cycles-20261217/metrics.json",
+      "run_path": "directions/rearrangement/results/atomflow-100mhz-cycles-20261217/run.json",
+      "paper_reproduced": false
+    },
+    {
       "id": "rearrangement-atomflow-cpu",
       "direction": "rearrangement",
       "title": "AtomFlow作者控制器功能仿真",

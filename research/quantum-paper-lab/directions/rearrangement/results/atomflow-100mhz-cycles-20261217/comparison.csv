@@ -1,0 +1,19 @@
+item,scenario,lower_cycles,upper_cycles,lower_ms,upper_ms,paper_cycles,paper_ms,paper_minus_lower_cycles,paper_minus_upper_cycles,paper_over_lower,paper_over_upper,formula
+controller_prefix,paper_16x16_22moves,1024,1024,0.01024,0.01024,,,,,,,C_ctrl = C_val + C_state + C_target + C_score = Z+Z+Z+Z = 4Z
+S0_classification,paper_16x16_22moves,256,3477,0.00256,0.03477,,,,,,,"C_S0 = S + k_mask*A + k_append*(A+T); ideal k_mask=0, serial 25-neighbor k_mask=24 (two-port k_mask=12), k_append=1"
+S1_corridor_clearing,paper_16x16_22moves,256,1216,0.00256,0.01216,,,,,,,C_S1 = I1*Lc + M1*(16+16)
+S2_channel_sorting,paper_16x16_22moves,221,692,0.00221,0.00692,,,,,,,C_S2 = A+T (fused lower) .. 4*A+2*T (discard+scatter/fill+compaction upper)
+S3_deficiency_skipped,paper_16x16_22moves,0,0,0.0,0.0,,,,,,,D=0 -> 0
+S3_deficiency_invoked,paper_16x16_22moves,476,44480,0.00476,0.4448,,,,,,,D=0 -> 0; invoked lower=2*(I_low+A+T+1); upper=2*(I_def_high*I_high + D*(A+T)) with D=T
+move_encoder_stream,paper_16x16_22moves,110,1518,0.0011,0.01518,,,,,,,"C_enc = M*(5 + C_pack), C_pack=0 lower .. 64 upper = 4*32/2 (UNROLL=2)"
+total_source_s3_skipped,paper_16x16_22moves,1867,7927,0.01867,0.07927,2230000,22.3,2228133,2222073,1194.429566148902,281.31701778730917,C_ctrl + C_S0_low + C_S1_low + C_S2_low + 0 + C_enc_low
+total_source_s3_invoked,paper_16x16_22moves,1867,52407,0.01867,0.52407,2230000,22.3,2228133,2177593,1194.429566148902,42.55156753868758,C_ctrl + C_S0_up + C_S1_up + C_S2_up + C_S3_up + C_enc_up
+first_packet_source_before_s3,paper_16x16_22moves,1541,5786,0.01541,0.05786,400000,4.0,398459,394214,259.57170668397146,69.13238852402351,C_ctrl + S0 + S1 + one packet
+first_packet_source_absolute_upper,paper_16x16_22moves,1541,50958,0.01541,0.50958,400000,4.0,398459,349042,259.57170668397146,7.84960163271714,C_ctrl + S0 + S1 + S2 + S3_upper + one packet
+paper_rearrangement,paper_reference,2230000,2230000,22.3,22.3,2230000,22.3,0,0,1.0,1.0,22.3 ms * 100 MHz
+paper_first_packet,paper_reference,400000,400000,4.0,4.0,400000,4.0,0,0,1.0,1.0,4.0 ms * 100 MHz
+paper_image_analysis,paper_reference,240000,240000,2.4,2.4,240000,2.4,0,0,1.0,1.0,2.4 ms * 100 MHz
+paper_control_interface,paper_reference,60000,60000,0.6,0.6,60000,0.6,0,0,1.0,1.0,0.6 ms * 100 MHz
+first_packet_residual_after_image_interface,paper_reference,100000,100000,1.0,1.0,400000,4.0,300000,300000,4.0,4.0,"400,000 - 240,000 - 60,000"
+total_source_repo26,repo_26_moves,1887,52811,0.01887,0.52811,2230000,22.3,2228113,2177189,1181.770005299417,42.226051390808735,C_ctrl + C_S0_up + C_S1_up + C_S2_up + C_S3_up + C_enc_up
+total_source_repo_grid16x32_26,repo_grid_16x32_26moves,2911,56651,0.02911,0.56651,2230000,22.3,2227089,2173349,766.0597732737891,39.36382411607915,C_ctrl + C_S0_up + C_S1_up + C_S2_up + C_S3_up + C_enc_up
