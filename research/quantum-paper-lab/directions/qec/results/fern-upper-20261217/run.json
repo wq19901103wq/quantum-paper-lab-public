@@ -1,0 +1,50 @@
+{
+  "experiment": {
+    "id": "qec-fern-upper",
+    "direction": "qec",
+    "environment": ".venv",
+    "script": "scripts/fern_upper.py",
+    "scope": "按式 (4) 求三种 Pauli 信道的上界，在同一未舍入根处计算物理熵。"
+  },
+  "date": "2026-12-17",
+  "status": "passed",
+  "status_scope": "execution",
+  "exit_code": 0,
+  "paper_id": "arxiv:0708.1597",
+  "paper_reproduced": false,
+  "scope": "按式 (4) 求三种 Pauli 信道的上界，在同一未舍入根处计算物理熵。",
+  "result": "表 VII、VIII 的 Upper 行共 6/6 格通过。含前三行，已计算的四行中阈值通过 10/12 格，物理熵通过 11/12 格。",
+  "limitations": "Lower 行仅做原文印数的熵换算，未完成多级蒙特卡洛仿真。理论上界不表示已有编码达到。",
+  "python": "Python 3.11.15",
+  "dependencies": "Python standard library",
+  "command": [
+    "python3",
+    "-B",
+    "scripts/fern_upper.py",
+    "--output",
+    "replay/fern-upper/metrics.json"
+  ],
+  "test_command": [
+    "python3",
+    "-B",
+    "-m",
+    "unittest",
+    "discover",
+    "-s",
+    "tests",
+    "-p",
+    "test_fern_upper.py"
+  ],
+  "source_pdf_sha256": "931f38c6798ddbb80e069b4bb427a050d74e464dee62a3318f36a9031f438a26",
+  "sha256": {
+    "scripts/fern_upper.py": "57ffd0e48c34c6683fb70ba76dbb02d032e967137807e5c3c788981da11a3361",
+    "tests/test_fern_upper.py": "f0d2bf99b8f20f9be0b2cb96fa159d2bcf5c3428d4c1087dcaf6c879e0903e05",
+    "results/fern-upper-20261217/metrics.json": "0610f54c825b3e831d7cf2a2f88ea18991ebabfd7ca2a7e32922ddc67931a6ef",
+    "results/fern-upper-20261217/comparison.csv": "1d29fbd019b3ba0173381a2ec0261e155cfa75292f3f46e07d89f8e0a1cf20dd",
+    "results/fern-upper-20261217/protocol.md": "e3384f03b383b714fe3ffa7eb431ce8d87bdc1ed40ecee18a68c1215a2143eb8",
+    "scripts/fern_bounds.py": "67730c343decde0e768cf1b0673d20113e0344f8f409d3a4e0e6133203270ddc",
+    "scripts/fern_whaley.py": "2699a842a4e6cc4c15e2f303c89471091bb265a9f96723e2f581baabc3eb3cec",
+    "scripts/cat_capacity.py": "f665914bb3917154cf1b4eea489ec523841da300f108898fd67bd086f43da01a"
+  },
+  "reproduction_guide": "FERN_UPPER_COMPARISON.md"
+}

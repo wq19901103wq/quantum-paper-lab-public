@@ -1,0 +1,119 @@
+{
+  "paper": "arXiv:0708.1597v3",
+  "equation": 4,
+  "paper_reproduced": false,
+  "upper_passed": 6,
+  "comparisons": [
+    {
+      "table": "VII",
+      "method": "Upper",
+      "channel": "depolarizing",
+      "paper": 8.3333,
+      "local": 8.333333333333334,
+      "delta": 3.3333333334439885e-05,
+      "unit": "percentage points",
+      "tolerance": 5e-05,
+      "passed": true
+    },
+    {
+      "table": "VIII",
+      "method": "Upper",
+      "channel": "depolarizing",
+      "paper": 1.20752,
+      "local": 1.2075187496394222,
+      "delta": -1.2503605777425264e-06,
+      "unit": "bits",
+      "tolerance": 5e-06,
+      "passed": true
+    },
+    {
+      "table": "VII",
+      "method": "Upper",
+      "channel": "independent",
+      "paper": 14.6447,
+      "local": 14.64466094067262,
+      "delta": -3.905932737957585e-05,
+      "unit": "percentage points",
+      "tolerance": 5e-05,
+      "passed": true
+    },
+    {
+      "table": "VIII",
+      "method": "Upper",
+      "channel": "independent",
+      "paper": 1.20175,
+      "local": 1.201752073385712,
+      "delta": 2.0733857120092125e-06,
+      "unit": "bits",
+      "tolerance": 5e-06,
+      "passed": true
+    },
+    {
+      "table": "VII",
+      "method": "Upper",
+      "channel": "two_pauli",
+      "paper": 16.6667,
+      "local": 16.666666666666664,
+      "delta": -3.3333333334439885e-05,
+      "unit": "percentage points",
+      "tolerance": 5e-05,
+      "passed": true
+    },
+    {
+      "table": "VIII",
+      "method": "Upper",
+      "channel": "two_pauli",
+      "paper": 1.25163,
+      "local": 1.2516291673878228,
+      "delta": -8.326121772039841e-07,
+      "unit": "bits",
+      "tolerance": 5e-06,
+      "passed": true
+    }
+  ],
+  "lower_simulated": false,
+  "printed_lower_diagnostic": [
+    {
+      "channel": "depolarizing",
+      "printed_percent": 6.3767,
+      "printed_se_pp": 0.0005,
+      "printed_entropy": 1.00739,
+      "printed_se_bits": 6e-05,
+      "substitution": 1.0073900427813867,
+      "delta_bits": 4.278138665547715e-08,
+      "endpoint_entropies": [
+        1.0073350709185558,
+        1.0074450125459877
+      ],
+      "overlap": true
+    },
+    {
+      "channel": "independent",
+      "printed_percent": 11.28,
+      "printed_se_pp": 0.006,
+      "printed_entropy": 1.0166,
+      "printed_se_bits": 0.0004,
+      "substitution": 1.016608521150793,
+      "delta_bits": 8.521150792972776e-06,
+      "endpoint_entropies": [
+        1.016251410169531,
+        1.0169655283370576
+      ],
+      "overlap": true
+    },
+    {
+      "channel": "two_pauli",
+      "printed_percent": 11.4,
+      "printed_se_pp": 0.003,
+      "printed_entropy": 1.0025,
+      "printed_se_bits": 0.0003,
+      "substitution": 1.0025085286615678,
+      "delta_bits": 8.528661567863693e-06,
+      "endpoint_entropies": [
+        1.0023429398857753,
+        1.0026740879303715
+      ],
+      "overlap": true
+    }
+  ]
+}
