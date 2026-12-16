@@ -5439,6 +5439,93 @@ Screen all 256 lengths at p*, then root every possible improver.
 
 
 
+## [fern_two_pauli.py](scripts/fern_two_pauli.py)
+
+Fern--Whaley Fig. 4 and Table VII two-Pauli thresholds, without sampling.
+
+The five-bit inner syndrome distribution comes from fern_whaley.flags.  The
+outer calculation uses the Fourier entropy integral and a controlled even
+moment series; paper values are comparison targets, never root initializers.
+
+### `inner_classes(p)`
+
+Return (multiplicity,a,b,bias_a,bias_b) after exchanging X and Z.
+
+a,b are the joint masses of outer bit 0,1.  The biases multiply to give
+the logical outer-Z parity bias conditioned on inner/outer syndromes.
+
+### `integration_grid(step, cutoff)`
+
+Trapezoidal weights including 1/[(1+w^2)cosh(pi w/2)ln2].
+
+### `x_conditional_entropy(outer, p, step=INTEGRATION_STEP, cutoff=INTEGRATION_CUTOFF, details=False)`
+
+H(X|S) by Fourier integration over the log-likelihood ratio.
+
+### `x_conditional_entropy.values()`
+
+
+
+### `z_parity_information(outer, p, tolerance=ENTROPY_TOLERANCE, details=False)`
+
+I=1-H(Z|X,S), with unit-bias mass removed from the tail series.
+
+### `logical_residual(outer, p, details=False)`
+
+H(X,Z|S)-1=H(X|S)-I, evaluated without subtracting nearby entropies.
+
+### `logical_conditional_entropy(outer, p, details=False)`
+
+
+
+### `threshold(outer)`
+
+The low-noise root on the fixed bracket, without paper initializers.
+
+### `figure_vertices()`
+
+
+
+### `paper_probability(y)`
+
+
+
+### `comparison_row(method, inner, outer, paper_p, calculated_p, tolerance, source, kind, **extra)`
+
+
+
+### `shannon_entropy(probabilities)`
+
+
+
+### `finite_entropy(outer, p)`
+
+Independent ordered-syndrome enumeration for small outer codes only.
+
+### `small_scale_cross_check()`
+
+
+
+### `integration_sensitivity(roots)`
+
+
+
+### `calculate()`
+
+
+
+### `write_results(output, result)`
+
+
+
+### `plot(result, dest)`
+
+Show the original coordinates and the signed per-vertex residual.
+
+### `main()`
+
+
+
 ## [fern_unoptimized.py](scripts/fern_unoptimized.py)
 
 Fern Tables III/IV: exact nonadaptive (Unoptimized) thresholds.
