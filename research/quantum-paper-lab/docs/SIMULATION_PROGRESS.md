@@ -1,0 +1,111 @@
+# 论文仿真累计进度
+
+截至 2026-12-17 15:45（北京时间），五个方向共登记 **70 篇**，其中 **42 篇已有仿真成果**。累计完整复现 5 篇，另有 37 篇至少一项原文仿真达标。下表按[当前状态](AGENT_GUIDE.md#论文复现进度分类)只归类一次。2 篇已有部分成果的论文正在续跑，仍计入累计 42 篇。
+
+| 方向 | 完整复现 | 部分复现 | 正在运行 | 缺少条件 | 背景或综述 | 登记合计 |
+|---|---:|---:|---:|---:|---:|---:|
+| [纠错与神经解码](../directions/qec/PAPERS.md) | 4 | 13 | 2 | 3 | 1 | 23 |
+| [控制与优化](../directions/control/PAPERS.md) | 1 | 17 | 0 | 10 | 0 | 28 |
+| [原子重排](../directions/rearrangement/PAPERS.md) | 0 | 2 | 0 | 8 | 0 | 10 |
+| [成像与读出](../directions/imaging-readout/PAPERS.md) | 0 | 2 | 0 | 4 | 1 | 7 |
+| [编译](../directions/compilation/PAPERS.md) | 0 | 1 | 0 | 1 | 0 | 2 |
+| **总计** | **5** | **35** | **2** | **26** | **2** | **70** |
+
+按[论文登记](../catalog/papers.json)中的稳定 ID 归类。Zen 的两组图只算一篇。Sivak 在控制方向登记，对照文件在纠错方向。累计达标范围沿用[已公开的逐篇成果](../../../README.md#仿真复现进展)。有历史运行的 65 篇共 [**584 条记录**](../catalog/runs.json)，包括基线、诊断与离线重算。缺少条件的 26 篇中，23 篇已做过这些工作，3 篇还没有运行记录。缺少可比仿真目标的条目注明具体范围，不要求搭建硬件。
+
+每篇的链接指向原文对照或论文来源。原条件、容差、数据和代码版本见各篇记录。[12 月 17 日批次明细](REPRODUCTION_20261217.md)与[按偏差查经验](REPRODUCTION_DIAGNOSIS.md#按偏差找案例)可分别查本批变化与排查方法。
+
+## 完整复现（5 篇）
+
+| 论文与来源 | 已有结果与剩余问题 |
+|---|---|
+| [Braunstein 等，传态与贝尔不等式](../directions/control/DOMAINS_COMPARISON.md) | 图 1–4 的 12,184 个顶点与图 5 的 648 次比较达标。分界为 0.656914，原文约 0.66，差 −0.003086。 |
+| [Bravyi–Kitaev，魔态蒸馏](../directions/qec/BRAVYI_KITAEV_COMPARISON.md) | 图 2、3 的五进一与十五进一协议均达标，输入错误率阈值分别为 17.2673% 和 14.1480%。 |
+| [Bravyi–Haah，低开销魔态蒸馏](../directions/qec/BRAVYI_HAAH_COMPARISON.md) | 表 I 的 28 个最优序列、84 个数值和图 3 的 56 个点均达标。目标错误率低于 10⁻¹² 时，成本从 418.0 降到 187.9。 |
+| [Bennett 等，BBPSSW](../directions/qec/BBPSSW_DOMAIN_COMPARISON.md) | 原图作图条件下图 1 的 114 个顶点和式 (7)–(10) 的 101 个采样点均达标。阈值 0.810710，原文 0.8107，差 +0.000010。 |
+| [Rahn 等，级联码](../directions/qec/RAHN_CURVES_COMPARISON.md) | 图 3–6 的 16,414 个折点、表 I 的 10 项和正文 8 项均符合。五比特码阈值 0.137628，原文 0.1376，差 +0.000028。 |
+
+## 部分复现（35 篇）
+
+| 论文与来源 | 已有结果与剩余问题 |
+|---|---|
+| [Schier 等，离子搬运](../directions/compilation/RLIONS_QV_COMPARISON.md) | 按给定动作复算，图 4–6 的 84 个均值和表 III 的 5 个上限吻合。未重训原策略。 |
+| [Peters 等，单原子冷却](../directions/control/CAVITY_COMPARISON.md) | 修订图 4 三种传统控制器及 SAC 的 12 个柱值达标。高温仿射曲线有三个时点超差。 |
+| [Sivak 等，强化学习纠错](../directions/qec/SIVAK_TRANSFER_COMPARISON.md) | 图 S8 中档的累计收益和曲线误差达标。图 5c 的规模效应与训练条件仍有差异。 |
+| [Kuzmanović 等，失谐鲁棒门](../directions/control/ROBUST_WAVEFORMS_COMPARISON.md) | 图 5 训练区 748 个数值均在原图笔画内。图 6 不保真度仅 59/179 点吻合。 |
+| [Fujii 与 Nakajima，量子储备池](../directions/control/FUJII_RESERVOIR_COMPARISON.md) | 图 5 左栏三条曲线达标。图 8 短时记忆整线通过 29/48，正文奇偶校验整线未通过。 |
+| [Braunstein 与 Kimble，连续变量传态](../directions/control/BRAUNSTEIN_KIMBLE_COMPARISON.md) | 式 (12) 两项保真度 0.6285、0.2487 与原文相符。图 2 的轮廓仍有偏差。 |
+| [Cirac 等，腔间态传输](../directions/control/CIRAC_TRANSFER_COMPARISON.md) | 补偿后接收振幅与 1 的差约 2.22×10⁻¹⁶。图 2 三条布居曲线未达标。 |
+| [Birnbaum 等，光子阻塞](../directions/control/BIRNBAUM_BLOCKADE_COMPARISON.md) | 表 I 的 36 组简并度相符。补图 1 黑虚线的关联通过 386/386，透射通过 317/344。 |
+| [Zhang 等，连续变量传态](../directions/control/ZHANG_TELEPORT_COMPARISON.md) | 输出保真度 0.68618 和噪声 2.82094 dB，按原文精度为 0.69 和 2.82 dB。图 19 未对齐。 |
+| [Takeno 等，压缩光谱](../directions/control/TAKENO_OPO_COMPARISON.md) | 改用角频率后图 3 全部 588 点和图 4 色带边界 5,367 点通过。按印刷式图 3 只通过 78 点，频率单位仍有歧义。 |
+| [Braunstein 与 Kimble，密集编码](../directions/control/DENSE_CODING_COMPARISON.md) | 804 个容量值符合公式。理想计数交点 1.883486，原文 1.884，差 −0.000514。 |
+| [van Loock 等，宽带传态](../directions/control/BROADBAND_COMPARISON.md) | 图 5–7 的 974 个量子曲线点和 75 个经典参照点相符。连续求根只对齐 1/10 个带宽。 |
+| [Duan 与 Kimble，多原子纠缠](../directions/control/DUAN_COMPARISON.md) | 两腔 36 种读出和十原子例达标。五原子概率按原式为 0.00017442，原文 0.00019，差 −0.00001558。 |
+| [Duan、Wang 与 Kimble，中性原子门](../directions/control/NEUTRAL_GATES_COMPARISON.md) | 图 3 的五条波形按峰值归一后，4,790 个顶点均吻合。八个保真度数值均偏低。 |
+| [Lougovski 等，W 态边界](../directions/control/W_STATE_COMPARISON.md) | 图 2 三个极值、图 3–10 抽取的边界点相符。图 12 在 R=0.5 时下界 0.3523 比容差上缘高 0.00033228。 |
+| [Duan 与 Kimble，腔辅助光子门](../directions/control/PHOTONIC_CPF_COMPARISON.md) | 式 (1) 的四组相位与复位、图 2a 的三项时间达标。图 2b、2c 分别通过 1/5 和 0/5。 |
+| [Kimble 等，量子无损干涉仪](../directions/control/QND_OPTICS_COMPARISON.md) | 表 II 四行及图 10、12–14 所比曲线通过。图 4 虚线仅 14/101 点通过。 |
+| [Boozer 等，单原子激光](../directions/control/BOOZER_LASER_COMPARISON.md) | 图 7、8 四能级布居吻合。图 13c、14c 的蓝线各有 1,995 个可读位置，分别通过 638、506 个。 |
+| [Winklmann 等，原子检测](../directions/imaging-readout/DETECTION_BACKGROUND_COMPARISON.md) | 图 4、5 按推断背景得到的 72 个方差和 48 个误差率均通过。图 6–11 仍有偏差。 |
+| [Anteneh 等，光学参数估计](../directions/imaging-readout/ENSEMBLE_COMPARISON.md) | 图 6 的 40 个点均重现集成模型改善，平均降幅 30.66%，原图约 29.54%。双参数误差分母仍需对齐。 |
+| [Bausch 等，AlphaQubit](../directions/qec/ALPHA_READOUT_COMPARISON.md) | 扩展数据图 2a 的三态密度 183/183。按图注先验，后验读数 833/1,035。原解码器训练仍缺。 |
+| [Colmenarez 等，表面码编码](../directions/qec/COLMENAREZ_COMPARISON.md) | 表 1 的 30 种设计相符，补图 S4 通过 361/362。旋转 ME 码距 11 每百万次多 1.55 个错误。 |
+| [Lahiri 与 Marquardt，容错电路](../directions/qec/LAHIRI_STATE_PREPARATION_COMPARISON.md) | 逻辑零态的四条基线、逻辑 H 门的 21 项和双向转换的 14 项吻合。未重现语言模型搜索。 |
+| [Zen 等，容错态制备](../directions/qec/ZEN_FIVE_VERIFICATION_COMPARISON.md) | 图 6、13b、21 的指定曲线达标。图 9b 印刷门序只通过 13/20 个点，替代门序未确认为作者方案。 |
+| [Deutsch 等，DEJMPS](../directions/qec/DEJMPS_COMPARISON.md) | 图 1、2 的 132 点均达标。正文效率倍率的初值与停止条件仍不明确。 |
+| [Meier、Eastin 与 Knill，魔态蒸馏](../directions/qec/MEK_COMPARISON.md) | 图 5、6 共 1,638 个点和图 7 成本相符。表 I 仅 7/10 行全符，图 8b 的印刷电路与正文公式仍有差异。 |
+| [Bennett 等，纠缠提纯与纠错](../directions/qec/BDSW_HASHING_COMPARISON.md) | 图 7–9 共 731 点相符。五对纠错可同时满足 11 步与 6 个双边异或，原始门序未公布。 |
+| [DiVincenzo 等，猫码](../directions/qec/CAT_CAPACITY_COMPARISON.md) | 表 I 的 15 行及图 9 的 43 项达标。图 8 仍有 245 个点在半线宽外。 |
+| [Fern 与 Whaley，信道容量下界](../directions/qec/FERN_WHALEY_COMPARISON.md) | 表 III 达标 27/30。表 I 原码序通过 4/6，另有 16 种轴排列相容。多层下界的抽样精度不足。 |
+| [Fern 等，七比特 CSS 码](../directions/qec/FERN_DISK_COMPARISON.md) | 圆盘边界 0.92733387157 至 0.92733387159，与原文 0.927334 相符。广义 Shor 码仍有两个印数超差。 |
+| [Smith 与 Smolin，退化码](../directions/qec/SMITH_SMOLIN_COMPARISON.md) | 图 2 的 44 个折点和 2/3 条基线相符。图 1 的噪声轴按正文和图注读法不同。 |
+| [Shor 与 Smolin，分块纯化](../directions/qec/SHOR_SMOLIN_COMPARISON.md) | 表 I 的 16 个输入均相符，表 II 通过 9/14。图 3 同横坐标通过 609/832。图外起点假设能解释全部 409 个虚线中点。 |
+| [Jesse Fern，自适应级联](../directions/qec/FERN_ADAPTIVE_COMPARISON.md) | 表 III、IV 的第一和第二级共 8 格达标。表 IV 七比特码第 0–5 级通过，第 6、7 级超差。五比特码高层九格统计精度不足。 |
+| [AtomFlow，原子搬运](../directions/rearrangement/ATOMFLOW_EDGES_COMPARISON.md) | 图 7 中心 320 格相同。按作者序列，外围 27 格不同，保留原子数比原图多 5。 |
+| [AtomMovr，双物种重排](../directions/rearrangement/ATOMMOVR_FIG5C_COMPARISON.md) | 图 5c 的六种规模中 InsideOut 均为 1,000/1,000，与作者一致。并行匈牙利基线最多差 3.2 个百分点。 |
+
+## 正在运行（2 篇）
+
+| 论文与来源 | 已有结果与剩余问题 |
+|---|---|
+| [Yan 等，神经解码基准](../directions/qec/NEURAL_DECODERS_COMPARISON.md) | 图 3a 码距 3 大网络 MLP 均值 1.8200%，原图约 1.6767%，差 +0.1433 个百分点，在容差内。码距 5 的三个种子分别完成 44、0、0 轮。每次 100 至 150 轮。 |
+| [Hu 等，GraphQEC](../directions/qec/GRAPHQEC_BB144_COMPARISON.md) | 图 S1 码距 3 的网络和匹配基线通过 28/28。BB144 完成 1,034/1,600 块，共 258,500/400,000 次。满额后对照表 1 的 0.0000955。 |
+
+## 缺少条件（26 篇）
+
+| 论文与来源 | 已有结果与剩余问题 |
+|---|---|
+| [Mills 等，自适应编译](../directions/compilation/ADAPTIVE_REPLAY_COMPARISON.md) | 已跑本地短训练。原版训练器、网络和权重不全，尚未按公开电路集与原预算重训。 |
+| [冷原子磁光阱控制](../directions/control/MOT_MIXTURE_COMPARISON.md) | 图 4b 已按作者版训练，转冷提前。还缺原文噪声与插值设置、图 5a 漂移叠加规则。 |
+| [里德堡门最优控制](../directions/control/RYDBERG_CONTROL_COMPARISON.md) | 短训练与原文 25,000 轮预算不同，初始化、动作边界和占据计分未对齐。 |
+| [静磁场回归](https://arxiv.org/abs/2305.18822) | 缺线圈单位电流、地磁场的空间响应或标注数组，以及两层网络与优化设置。 |
+| [冷原子实验优化算法基准](https://arxiv.org/abs/2312.13397) | 已做带噪与无噪合成基线。缺对应目标函数或原始逐次记录和完整优化器配置。 |
+| [资源受限量子控制](https://doi.org/10.1002/qute.70483) | 目前只有摘要，缺哈密顿量、噪声、资源约束、主指标和训练预算。 |
+| [Nie 等，测量反馈控制](../directions/control/GHZ_RETRY_COMPARISON.md) | GHZ 训练未达到原文 99.79%。作者训练超参数与权重选取规则未对齐。 |
+| [多能级系统 SNAP 控制](../directions/control/SNAP_SEARCH100_COMPARISON.md) | 量化与微调仍超差。缺原始标签、样条节点、归一化和各区域权重选择规则。 |
+| [Moon 等，量子点自动调谐](../directions/control/MOON_RANDOM_COMPARISON.md) | 两种搜索已运行。作者演示只给末阶段电压坐标，缺判读成功率所需的二维电流图。 |
+| [Auctopus 协作实验](https://arxiv.org/abs/2610.40589) | 离线演示已跑。论文使用的提示、NV 仪器描述和历史提案记录未公开。 |
+| [NV 传感与科学推理](https://arxiv.org/abs/2607.25145) | 评分与补表重算沿用作者归档。原文的自主测量没有可独立对齐的仿真目标，单列说明。 |
+| [光镊阵列相位生成](https://arxiv.org/abs/2401.06014) | 已跑 GS/WGS 基线。缺 2,000 组 CCD 与 GS 相位训练对、校准及残差网络结构。 |
+| [Zhou 等，贝叶斯量子比特读出](../directions/imaging-readout/ZHOU_EM_COMPARISON.md) | 图 3 的后验与公开表值吻合，属于离线重算。神经网络配置、标定和训练预算未齐。 |
+| [中性原子图像重建](../directions/imaging-readout/PROJECTION_ROUNDING_COMPARISON.md) | 相关 HLS 代码指向后续版本。缺论文输入、占据阈值和原周期模型。 |
+| [模糊聚类量子读出](https://doi.org/10.1145/3847660) | 目前只有摘要，缺 I/Q 数据或生成模型、标签划分、聚类参数和置信阈值。 |
+| [自适应纠错与 CMDA](../directions/qec/CMDA_PEELING_COMPARISON.md) | 平稳 MWPM 基线已运行。作者逐门噪声、热点、边界和 PPO 训练细节未确认。 |
+| [QCOP，校准与解码](https://doi.org/10.1098/rsos.260812) | 已跑独立匹配基线。作者演示未训练 CNN/GRU，缺完整错误模型及解码配置。 |
+| [Bluvstein 等，中性原子容错架构](../directions/qec/ED8A_JOINT_COMPARISON.md) | 图 2d、2e 仅重算公开数据。扩展图 8a 缺原电路时序、匹配图和预算。未分解图尚未排除。 |
+| [大规模光镊阵列组装](../directions/rearrangement/LIN_COMPLEX_COMPARISON.md) | 已跑缩小网格和静态样本。缺作者 CNN、动态训练样本和位置误差标定。 |
+| [Yan 等，实时中性原子组装](../directions/rearrangement/MMH_LOADING_COMPARISON.md) | MMH 中大规模的距离和步数未同时吻合。缺原始初态、目标坐标和 TDH 费用规则。 |
+| [大规模阵列快速组装](../directions/rearrangement/FAST_MATCHING_COMPARISON.md) | 已做匹配基线。缺 GNN 训练样本、改进竞价与相位更新细则。 |
+| [光镊一维重排 PPO](../directions/rearrangement/PPO_LONG_COMPARISON.md) | 已测试多种装载与动作选择。原 A* 规则、初态和奖励细节仍缺。 |
+| [卷积网络单原子分配](../directions/rearrangement/CNN_LABEL_TIES_COMPARISON.md) | 已复算匈牙利标签。训练集、并列解处理、通道数与训练预算不明。 |
+| [Wang 等，Tetris](../directions/rearrangement/TETRIS_COMPARISON.md) | 图 2a 活动行列相符，整帧为 9/10。图 3 位移仍有系统偏差，缺原配对、重抽与分母规则。 |
+| [FPGA 原子重排 QRM](../directions/rearrangement/QRM_CYCLES_COMPARISON.md) | 部分可见位吻合，全板与时序仍不符。缺四轮使能调度和原测试向量。 |
+| [Li 等，并行重排 PPM](../directions/rearrangement/PPM_MARKERS_COMPARISON.md) | 原图 40 个均值仅 1 个相容。缺约简匹配、轨迹修正和批次计分规则。 |
+
+## 另列背景或综述（2 篇）
+
+| 论文与来源 | 已有结果与剩余问题 |
+|---|---|
+| [光镊深度学习综述](https://onlinelibrary.wiley.com/doi/10.1515/nanoph-2024-0013) | 提供方法与文献索引，没有单一仿真任务。 |
+| [可重构原子阵列逻辑处理器](https://www.nature.com/articles/s41586-023-06927-3) | 2023 年实验架构背景，未确定独立仿真目标。与扩展图 8a 的论文分别登记。 |
