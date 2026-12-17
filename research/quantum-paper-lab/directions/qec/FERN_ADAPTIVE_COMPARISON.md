@@ -54,4 +54,4 @@ python3 -B -m unittest discover -s tests -p test_fern_adaptive.py -v
 
 ## 未覆盖范围
 
-[表 III 五比特码第三级](FERN_THIRD_COMPARISON.md)已另行精确求和，末位略超差。[五比特码有限高层抽样](FERN_FIVE_MC_COMPARISON.md)已完成，九格精度均不足。其他高层及无穷层级联仍未完成。[非自适应基线](FERN_UNOPTIMIZED_COMPARISON.md)已另行复算，四项中三项通过。未确认作者源码，本次按原文模型独立实现。
+[表 III 五比特码第三级](FERN_THIRD_COMPARISON.md)已另行精确求和，末位略超差。[五比特码有限高层抽样](FERN_FIVE_MC_COMPARISON.md)已完成，九格精度均不足。[表 IV 七比特码第三级](FERN_STEANE_BITS_COMPARISON.md)按轨道精确求和通过。[第四至七级](FERN_STEANE_HIGH_COMPARISON.md)按独立子树抽样，第四、五级通过，第六、七级的点差超限。表 III 七比特码第三级以上及无穷层仍未完成。[非自适应基线](FERN_UNOPTIMIZED_COMPARISON.md)已另行复算，四项中三项通过。未确认作者源码，本次按原文模型独立实现。
