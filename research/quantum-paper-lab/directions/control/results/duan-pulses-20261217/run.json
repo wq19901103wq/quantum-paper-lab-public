@@ -1,0 +1,46 @@
+{
+  "experiment": {
+    "id": "control-duan-pulses",
+    "direction": "control",
+    "environment": ".deps/bk98",
+    "script": "scripts/duan_pulses.py",
+    "scope": "反演两组算例在标称效率下可同时满足纠缠概率和平均轮数的全部整数脉冲数"
+  },
+  "date": "2026-12-17",
+  "status": "passed",
+  "status_scope": "execution",
+  "exit_code": 0,
+  "paper_id": "doi:10.1103/PhysRevLett.90.253601",
+  "paper_reproduced": false,
+  "scope": "反演两组算例在标称效率下可同时满足纠缠概率和平均轮数的全部整数脉冲数",
+  "result": "两种模型下，十原子均只有 50 或 51 个脉冲同时符合，五原子没有可行整数。",
+  "limitations": "独立均匀路径假设。改变脉冲数仅为诊断。",
+  "python": "3.11.15",
+  "dependencies": "Python standard library",
+  "command": [
+    "python3",
+    "-B",
+    "scripts/duan_pulses.py",
+    "--output",
+    "replay/duan-pulses/metrics.json"
+  ],
+  "test_command": [
+    "python3",
+    "-B",
+    "-m",
+    "unittest",
+    "discover",
+    "-s",
+    "tests",
+    "-p",
+    "test_duan_pulses.py"
+  ],
+  "reproduction_guide": "DUAN_PULSES_COMPARISON.md",
+  "sha256": {
+    "scripts/duan_pulses.py": "ddb03f53aeccb40463a3e97d3dff9b7af8c46513d15153be326a21aa4065a3a9",
+    "tests/test_duan_pulses.py": "2de188ab4780c96d102734a4a54b2d445d73c5133f7031e347d1583ed08f9ea9",
+    "results/duan-pulses-20261217/comparison.csv": "73f36928e8046b53342e6690a33eaf34b96d708827b20b125c4fd4f9ef3a7f4a",
+    "results/duan-pulses-20261217/metrics.json": "5a7c65abddda9e6edbece6749ea5ee9d28fcb5e2d935ace2ffafa684ea3dba41",
+    "results/duan-pulses-20261217/protocol.md": "c38794d45afac64fa975d657d6c3bcb11ce43bd49bfc88b251071153cef894a3"
+  }
+}

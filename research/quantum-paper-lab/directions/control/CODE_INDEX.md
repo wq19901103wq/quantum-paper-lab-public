@@ -3607,6 +3607,34 @@ Exhaustive grid check of the bounds and of reachability of the binomial.
 
 
 
+## [duan_pulses.py](scripts/duan_pulses.py)
+
+Duan–Kimble pulse-count diagnostic; Python standard library only.
+
+### `comb(n, k)`
+
+
+
+### `probabilities(n, m, eta)`
+
+Closed forms and two independent occupancy-count evaluations.
+
+### `assess(case, model, m)`
+
+
+
+### `run()`
+
+
+
+### `ranges(values)`
+
+
+
+### `main()`
+
+
+
 ## [duan_split.py](scripts/duan_split.py)
 
 Exact Fock-state split/loss/threshold clicks and polarization-prior inversion.

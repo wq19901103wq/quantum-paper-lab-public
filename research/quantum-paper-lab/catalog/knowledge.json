@@ -7328,6 +7328,18 @@
         "noise-qec",
         "reproduction-methods"
       ]
+    },
+    {
+      "id": "duan-pulses-comparison",
+      "path": "directions/control/DUAN_PULSES_COMPARISON.md",
+      "title": "有效脉冲数诊断：两组正文算例",
+      "category": "implementation",
+      "summary": "反演两组算例在标称效率下可同时满足纠缠概率和平均轮数的全部整数脉冲数",
+      "topic_ids": [
+        "kimble-lab",
+        "quantum-networks",
+        "reproduction-methods"
+      ]
     }
   ],
   "search_goal_groups": [
@@ -14086,7 +14098,8 @@
         "duan-ghz-counts-comparison",
         "fern-steane-distance-comparison",
         "mek-wiring-comparison",
-        "fern-css-channel-comparison"
+        "fern-css-channel-comparison",
+        "duan-pulses-comparison"
       ],
       "relations": [
         {
@@ -15758,6 +15771,11 @@
           "catalog": "runs",
           "id": "qec-fern-css-channel",
           "reason": "按 V.B 位翻转内码和相位翻转外码计算完整 Pauli 信道及两轴临界值"
+        },
+        {
+          "catalog": "runs",
+          "id": "control-duan-pulses",
+          "reason": "反演两组算例在标称效率下可同时满足纠缠概率和平均轮数的全部整数脉冲数"
         }
       ]
     },
@@ -16397,7 +16415,8 @@
         "boozer-long-comparison",
         "duan-duration-comparison",
         "w-reflectivity-comparison",
-        "duan-ghz-counts-comparison"
+        "duan-ghz-counts-comparison",
+        "duan-pulses-comparison"
       ],
       "relations": [
         {
@@ -18581,6 +18600,11 @@
           "catalog": "runs",
           "id": "control-duan-ghz-counts",
           "reason": "按式 (5) 和 (6) 核对等幅和非等幅端点态的成功记录及条件概率"
+        },
+        {
+          "catalog": "runs",
+          "id": "control-duan-pulses",
+          "reason": "反演两组算例在标称效率下可同时满足纠缠概率和平均轮数的全部整数脉冲数"
         }
       ]
     },
@@ -18942,7 +18966,8 @@
         "w-certificate-comparison",
         "duan-duration-comparison",
         "w-reflectivity-comparison",
-        "duan-ghz-counts-comparison"
+        "duan-ghz-counts-comparison",
+        "duan-pulses-comparison"
       ],
       "relations": [
         {
@@ -19464,6 +19489,11 @@
           "catalog": "runs",
           "id": "control-duan-ghz-counts",
           "reason": "按式 (5) 和 (6) 核对等幅和非等幅端点态的成功记录及条件概率"
+        },
+        {
+          "catalog": "runs",
+          "id": "control-duan-pulses",
+          "reason": "反演两组算例在标称效率下可同时满足纠缠概率和平均轮数的全部整数脉冲数"
         }
       ]
     },
@@ -25269,7 +25299,8 @@
         "duan-detector-comparison",
         "duan-efficiency-comparison",
         "duan-duration-comparison",
-        "duan-ghz-counts-comparison"
+        "duan-ghz-counts-comparison",
+        "duan-pulses-comparison"
       ],
       "related_source_ids": [
         "kimble-author-feed"
