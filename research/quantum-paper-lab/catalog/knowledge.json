@@ -7633,6 +7633,17 @@
         "reproduction-methods",
         "quantum-characterization"
       ]
+    },
+    {
+      "id": "zen-curve-classes-comparison",
+      "path": "directions/qec/ZEN_CURVE_CLASSES_COMPARISON.md",
+      "title": "Zen 图 9a、9b 全噪声区间曲线类别",
+      "category": "implementation",
+      "summary": "按图 9a、b 的故障路径整数计数，判定门序与恢复表给出的两条条件错误率是否恒等。",
+      "topic_ids": [
+        "noise-qec",
+        "reproduction-methods"
+      ]
     }
   ],
   "search_goal_groups": [
@@ -11698,7 +11709,8 @@
         "yan-coverage-shift-comparison",
         "graphqec-table-errors-comparison",
         "fern-css-rotation-comparison",
-        "fern-independent-tail-comparison"
+        "fern-independent-tail-comparison",
+        "zen-curve-classes-comparison"
       ],
       "relations": [
         {
@@ -12750,6 +12762,11 @@
           "catalog": "runs",
           "id": "qec-fern-independent-tail",
           "reason": "表 VI 独立翻转八行最优长度的有限补算与奇偶尾界。"
+        },
+        {
+          "catalog": "runs",
+          "id": "qec-zen-curve-classes",
+          "reason": "按图 9a、b 的故障路径整数计数，判定门序与恢复表给出的两条条件错误率是否恒等。"
         }
       ]
     },
@@ -14549,7 +14566,8 @@
         "fern-independent-tail-comparison",
         "birnbaum-calibration-comparison",
         "boozer-polarization-comparison",
-        "w-shared-witness-comparison"
+        "w-shared-witness-comparison",
+        "zen-curve-classes-comparison"
       ],
       "relations": [
         {
@@ -16356,6 +16374,11 @@
           "catalog": "runs",
           "id": "control-w-shared-witness",
           "reason": "以归档完全可分态检验图 11、12 中两类边界是否共用同一分束器角度偏移。"
+        },
+        {
+          "catalog": "runs",
+          "id": "qec-zen-curve-classes",
+          "reason": "按图 9a、b 的故障路径整数计数，判定门序与恢复表给出的两条条件错误率是否恒等。"
         }
       ]
     },
@@ -33529,7 +33552,8 @@
         "zen-weights-comparison",
         "zen-distinguish-comparison",
         "zen-recovery-space-comparison",
-        "zen-joint-recovery-comparison"
+        "zen-joint-recovery-comparison",
+        "zen-curve-classes-comparison"
       ],
       "title": "Quantum Circuit Discovery for Fault-Tolerant Logical State Preparation with Reinforcement Learning",
       "authors": [
