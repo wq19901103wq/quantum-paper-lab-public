@@ -215,6 +215,34 @@ Keep first-pass states intact. Re-solve only the failed linear systems.
 
 
 
+## [birnbaum_normal.py](scripts/birnbaum_normal.py)
+
+Geometric line-width diagnostic for the Birnbaum zz transmission peaks.
+
+### `project(point, a, b)`
+
+Return Euclidean distance, projected x and segment fraction.
+
+### `nearest(point, curve)`
+
+Project to a piecewise-linear curve; preserve which end was clipped.
+
+### `read_csv(path)`
+
+
+
+### `diagnose(points, curve)`
+
+
+
+### `summary(rows)`
+
+
+
+### `main()`
+
+
+
 ## [birnbaum_peak_nodes.py](scripts/birnbaum_peak_nodes.py)
 
 Generate the two predetermined resonance-region grids for Supplement Fig. 1.

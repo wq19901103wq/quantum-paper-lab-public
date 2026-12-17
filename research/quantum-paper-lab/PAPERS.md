@@ -1,6 +1,6 @@
 # 逐篇实现清单
 
-共 70 篇，617 项运行记录（含本地模拟与分析）；完整复现 5 篇。
+共 70 篇，618 项运行记录（含本地模拟与分析）；完整复现 5 篇。
 
 查跨方向的论文、方法和原文，可打开 [AI × 量子计算逐篇书目](docs/AI_QUANTUM_PAPERS.md)。本表按实现登记统计。
 
@@ -12,7 +12,7 @@
 | --- | ---: | --- |
 | [原子重排](directions/rearrangement/PAPERS.md) | 10 | 85 项运行记录；完整复现 0 篇 |
 | [成像、光镊生成与读出](directions/imaging-readout/PAPERS.md) | 7 | 48 项运行记录；完整复现 0 篇 |
-| [实验控制与自动优化](directions/control/PAPERS.md) | 28 | 213 项运行记录；完整复现 1 篇 |
+| [实验控制与自动优化](directions/control/PAPERS.md) | 28 | 214 项运行记录；完整复现 1 篇 |
 | [纠错与神经解码](directions/qec/PAPERS.md) | 23 | 258 项运行记录；完整复现 4 篇 |
 | [编译与调度](directions/compilation/PAPERS.md) | 2 | 13 项运行记录；完整复现 0 篇 |
 
@@ -47,6 +47,7 @@
 - [Birnbaum 等补充图 2 的同偏振光谱](directions/control/results/birnbaum-fort-20261215/metrics.json)：零延迟关联有 30/121 点达标，透射有 3/166 点达标。两条曲线的最高采样点均在原图峰位的另一侧。 限制：总激发截断收敛，峰位差仍未解释。附加的单模截断没有独立收敛结论。
 - [Birnbaum 补图 1 黑色 zz 曲线的峰区失谐网格](directions/control/results/birnbaum-grid-20261217/metrics.json)：透射峰在原图与步长 0.005、0.001 下分别通过 45、21、46 点，共 72 点。关联三组均为 20/20。 限制：全图原判定保留。横移仅扫描已有状态，峰区另算 75 个失谐，未确定作者真实网格。
 - [强耦合下的交叉偏振频谱](directions/control/results/birnbaum-ideal-20261215/metrics.json)：补充图 1 红色透射曲线 291/291 点达标，零延迟关联曲线为 496/504。 限制：关联曲线两侧外翼各有 4 点超差。未覆盖同偏振频谱与时延。
+- [Birnbaum 补图 1 黑色 zz 峰区法向宽度诊断](directions/control/results/birnbaum-normal-20261217/metrics.json)：补图 1 两组峰区折线按图上半线宽各覆盖 72/72，原纵差仍只通过 45/72 和 46/72。 限制：折线几何距离只诊断图形分辨率，不能替代同一失谐的纵差。
 - [Birnbaum 等补充图 2 的双偏振频谱](directions/control/results/birnbaum-signs-20261215/metrics.json)：按式（3），红线透射 88/88、关联 0/101，黑线透射 3/166、关联 30/121。另三组频移符号都不能使四条曲线同时吻合。 限制：变号仅作诊断，未确定作者计算中的偏差来源。
 - [光子阻塞图 6 的时间校准与曲线差异](directions/control/results/birnbaum-timing-20261216/metrics.json)：首次上穿 1 仍为 79.993 ns。即使允许横向半笔宽，最小所需纵向容差约 0.007176，原定为 0.003009。 限制：时间校准不能解释全部差异，结论限于离散仿真的线性插值。
 - [Birnbaum 等光子阻塞谱的外翼](directions/control/results/birnbaum-wings-20261215/metrics.json)：原图 8 个外翼超差点中，4 点可用共同背景解释，其余 4 点偏差方向相反。全部 8 点的共同可行区间为空。 限制：泊松背景只用于排查，零背景原判定不变。未覆盖同偏振频谱与时延。

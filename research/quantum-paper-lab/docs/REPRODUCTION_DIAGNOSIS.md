@@ -1531,6 +1531,8 @@ Fern 与 Whaley 第 7 页用物理熵为 1 固定输入，再算 5 in 16 的逻�
 
 ## 仿真网格与原图读数
 
+**投影前核对每个轴的原点、刻度和变换。** Birnbaum 补图 1 初稿把上图纵轴零点 3131.626909 当作横轴步长。直接读取原图刻度 262.2256，分开左右峰并只用对应网格的节点后，半线宽从覆盖 71 点改为 72 点。原纵差判定保留。 [原文对照](../directions/control/BIRNBAUM_NORMAL_COMPARISON.md) · [逐项差值](../directions/control/results/birnbaum-normal-20261217/comparison.csv)
+
 **虚线的中点不能代替连续笔画。** 初稿在排序时把虚线中点相连，还把左边框当成第一条曲线的可见起点。重新逐列检查后，最右共用点在 x=2031，左边框七条产率全为负。现在仅在实际中点比较虚线，另求首次进入图框的横坐标。 [原文对照](../directions/qec/SHOR_ORDER_COMPARISON.md) · [逐项差值](../directions/qec/results/shor-order-20261217/comparison.csv)
 
 **Shor 与 Smolin 的虚线中点。** 初稿按原序输出最近投影，块长 4 仍有两对发生倒转。改为从半线宽覆盖的线段中逐点选严格递增的位置，再代回坐标检查。沿用实线图外起点能把覆盖数从 305 提至 409，但图外坐标只用于作图，不能解释为非正产率的对数。 [原文对照](../directions/qec/SHOR_DASHES_COMPARISON.md) · [逐项差值](../directions/qec/results/shor-dashes-20261217/comparison.csv)
