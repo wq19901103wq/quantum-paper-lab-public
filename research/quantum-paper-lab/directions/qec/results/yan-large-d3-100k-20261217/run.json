@@ -1,0 +1,74 @@
+{
+  "experiment": {
+    "id": "qec-yan-large-d3-100k",
+    "direction": "qec",
+    "environment": ".venv",
+    "script": "scripts/yan_large_compare.py",
+    "scope": "用图 3a 对照 Large 三次完整训练的选模结果、范围和同批匹配基线，另列独立最终测试。"
+  },
+  "date": "2026-12-17",
+  "status": "passed",
+  "status_scope": "execution",
+  "exit_code": 0,
+  "paper_id": "arxiv:2605.12046",
+  "paper_reproduced": false,
+  "scope": "用图 3a 对照 Large 三次完整训练的选模结果、范围和同批匹配基线，另列独立最终测试。",
+  "result": "图 3a，码距 3 的 Large 三次平均 LER 为 1.93133%，原图约 1.84467%，相差 +0.08667 个百分点。同批 MWPM 为 1.6700%。两者落在事先约定的范围内。",
+  "limitations": "三次共享相同样本，选模集准确率参与权重选择。原始种子未知，设备与部分依赖版本不同，未覆盖完整网格。",
+  "python": "Python 3.11.15",
+  "dependencies": {
+    "numpy": "1.26.4",
+    "torch": "2.5.1",
+    "stim": "1.16.0",
+    "pymatching": "2.4.0",
+    "brevitas": "0.12.1"
+  },
+  "command": [
+    "python3",
+    "-B",
+    "scripts/yan_large_compare.py",
+    "--output",
+    "replay/yan-comparison/metrics.json"
+  ],
+  "training_command": [
+    "python3",
+    "-Bu",
+    "scripts/train_yan_large.py",
+    "--source",
+    "replay/yan-source",
+    "--device",
+    "mps",
+    "--output",
+    "replay/yan-large"
+  ],
+  "test_command": [
+    "python3",
+    "-B",
+    "-m",
+    "unittest",
+    "discover",
+    "-s",
+    "tests",
+    "-p",
+    "test_yan_large_compare.py"
+  ],
+  "source_pdf_sha256": "930c8df103c25a4106249a14161a41537187518dbc3483c99b2e5c295c4ec00a",
+  "sha256": {
+    "scripts/yan_large_compare.py": "c69be93b124559a4d815b69c6050a848f569512da755450785951474b4c50816",
+    "tests/test_yan_large_compare.py": "0ce7c4f6f3f25d9cbd96e846786f35aac46ddcf3210cd975bc75f96f120c46ec",
+    "scripts/train_yan_large.py": "2e07cb3d480233e5ca0ae9ee4d4c1c3ffc228bf04ad19f101d7e766d5bab14e8",
+    "scripts/run_author_neural.py": "27255c83eae796f97017e31f6c9ca8b46c643543198f8aca6e47bf25628fa617",
+    "scripts/decoder_metrics.py": "b688ac11226f4d8e7b63b5743a3d9d56060d8ed2366e526236a50a94a4f78cda",
+    "tests/test_author_neural.py": "37a0254a9b2dab05c6e35a3b8d8f72362ddb0747a58af75ea506bdc9db772feb",
+    "tests/test_train_yan_large.py": "2e3982b77705418f51571226917ede6ab8477bb612f9ae79da7d39f5f9b45db2",
+    "results/yan-large-d3-100k-20261217/signature.json": "a061514c6b4815f2ee89256c3a291c581f8f88df04f9879f9206442e225024db",
+    "results/yan-large-d3-100k-20261217/protocol.md": "b8d4ca5eedb7be79df9acae95ae4b897a24a7baae80ef2925a33e813b4dcb199",
+    "results/yan-large-d3-100k-20261217/metrics.json": "df064c0454f10f2dfb87d0274eecbf7dd06a043123a16f2a47cee257c6b76057",
+    "results/yan-large-d3-100k-20261217/comparison.csv": "404eeed2e823e795d33ab101768961b8e8c6bb2c771bfdcec075c992df599fb4",
+    "results/yan-large-d3-100k-20261217/records.json": "e67350eba44ead83cc62e4860d2d2867ec916298108bf74e24af560c77645b46",
+    "results/yan-large-d3-100k-20261217/cnn-seed17/history.json": "39a24646585f6d097c91d759eabe9283e63b88432d0a903b5ddba306de546db0",
+    "results/yan-large-d3-100k-20261217/cnn-seed29/history.json": "222b877f3ca26ab386c10a11a9a7f7d0138aa6365018af362da819e1fab39f2f",
+    "results/yan-large-d3-100k-20261217/cnn-seed43/history.json": "ccdece583001a53b27e9019895d6901fa1f6c975c82c85139e00842d9fda1416"
+  },
+  "reproduction_guide": "YAN_CNN_COMPARISON.md"
+}
