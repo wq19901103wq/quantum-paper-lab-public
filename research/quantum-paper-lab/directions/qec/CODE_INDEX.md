@@ -10317,6 +10317,58 @@ Fixed-input MEK target envelopes; Python standard library only.
 
 
 
+## [mek_fixed_points.py](scripts/mek_fixed_points.py)
+
+Exact-rational MEK fixed-point and printed-circuit interval analysis.
+
+### `trim(a)`
+
+
+
+### `add(a, b)`
+
+
+
+### `scale(a, k)`
+
+
+
+### `mul(a, b)`
+
+
+
+### `sign_at(poly, x)`
+
+
+
+### `variations(signs)`
+
+
+
+### `roots_unit(poly, bits=90)`
+
+Descartes suffices for the fixed data. Return isolated intervals in u=2p.
+
+### `bernstein_to_t(coeff)`
+
+
+
+### `fixed_poly(err, acc)`
+
+
+
+### `canonical(value)`
+
+
+
+### `load_rows()`
+
+
+
+### `main()`
+
+
+
 ## [mek_identities.py](scripts/mek_identities.py)
 
 MEK v1 Figs. 8 and 2: exhaustive complex matrix comparisons, stdlib only.

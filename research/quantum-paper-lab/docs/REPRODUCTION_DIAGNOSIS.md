@@ -1605,6 +1605,8 @@ Fern 与 Whaley 第 7 页用物理熵为 1 固定输入，再算 5 in 16 的逻�
 
 ## 如何缩小枚举规模和证明边界
 
+**先分开读取原始列和替代电路列，再求固定点。** 初稿两次用了印刷替代列，漏掉图 4 的阈值。现逐重量核对全部 44 行。以 t=p/(1/2−p) 变换后，图 4 的分子只有一次符号变化，替代列的非零系数全正。计数时要先把系数化为符号，不能比较相邻数值是否相等。 [原文对照](../directions/qec/MEK_FIXED_POINTS_COMPARISON.md) · [逐项差值](../directions/qec/results/mek-fixed-points-20261218/comparison.csv)
+
 **图点都通过后还要比较整条条件曲线。** 同一电路族内保留无故障门的标签重数，再按故障阶展开整数多项式并交叉相乘。等价门序的代表可能与印刷排列不同，已改用归档的线路先后关系类别核对。 [原文对照](../directions/qec/ZEN_CURVE_CLASSES_COMPARISON.md) · [逐项差值](../directions/qec/results/zen-curve-classes-20261218/comparison.csv)
 
 **排除任意长外码前先平衡数值尺度。** 组合数转为浮点会溢出，改用对数组合数。再从残差扣除偶矩余项，除以偏置二阶矩的正幂。有限段相对余量最小仍有 0.05494，分奇偶检查后续单调性。 [原文对照](../directions/qec/FERN_INDEPENDENT_TAIL_COMPARISON.md) · [逐项差值](../directions/qec/results/fern-independent-tail-20261218/comparison.csv)
