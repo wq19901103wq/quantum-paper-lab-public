@@ -1,17 +1,17 @@
 # 论文仿真累计进度
 
-截至 2026-12-18 00:16（北京时间），五个方向共登记 **70 篇**，其中 **42 篇已有仿真成果**。累计完整复现 5 篇，另有 37 篇至少一项原文仿真达标。下表按[当前状态](AGENT_GUIDE.md#论文复现进度分类)只归类一次。1 篇已有部分成果的论文正在续跑，仍计入累计 42 篇。
+截至 2026-12-18 06:25（北京时间），五个方向共登记 **70 篇**，其中 **42 篇已有仿真成果**。累计完整复现 5 篇，另有 37 篇至少一项原文仿真达标。下表按[当前状态](AGENT_GUIDE.md#论文复现进度分类)只归类一次。本批续跑已结束。
 
 | 方向 | 完整复现 | 部分复现 | 正在运行 | 缺少条件 | 背景或综述 | 登记合计 |
 |---|---:|---:|---:|---:|---:|---:|
-| [纠错与神经解码](../directions/qec/PAPERS.md) | 4 | 14 | 1 | 3 | 1 | 23 |
+| [纠错与神经解码](../directions/qec/PAPERS.md) | 4 | 15 | 0 | 3 | 1 | 23 |
 | [控制与优化](../directions/control/PAPERS.md) | 1 | 17 | 0 | 10 | 0 | 28 |
 | [原子重排](../directions/rearrangement/PAPERS.md) | 0 | 2 | 0 | 8 | 0 | 10 |
 | [成像与读出](../directions/imaging-readout/PAPERS.md) | 0 | 2 | 0 | 4 | 1 | 7 |
 | [编译](../directions/compilation/PAPERS.md) | 0 | 1 | 0 | 1 | 0 | 2 |
-| **总计** | **5** | **36** | **1** | **26** | **2** | **70** |
+| **总计** | **5** | **37** | **0** | **26** | **2** | **70** |
 
-按[论文登记](../catalog/papers.json)中的稳定 ID 归类。Zen 的两组图只算一篇。Sivak 在控制方向登记，对照文件在纠错方向。累计达标范围沿用[已公开的逐篇成果](../../../README.md#仿真复现进展)。有历史运行的 65 篇共 [**622 条记录**](../catalog/runs.json)，包括基线、诊断与离线重算。缺少条件的 26 篇中，23 篇已做过这些工作，3 篇还没有运行记录。缺少可比仿真目标的条目注明具体范围，不要求搭建硬件。
+按[论文登记](../catalog/papers.json)中的稳定 ID 归类。Zen 的两组图只算一篇。Sivak 在控制方向登记，对照文件在纠错方向。累计达标范围沿用[已公开的逐篇成果](../../../README.md#仿真复现进展)。有历史运行的 65 篇共 [**623 条记录**](../catalog/runs.json)，包括基线、诊断与离线重算。缺少条件的 26 篇中，23 篇已做过这些工作，3 篇还没有运行记录。缺少可比仿真目标的条目注明具体范围，不要求搭建硬件。
 
 每篇的链接指向原文对照或论文来源。原条件、容差、数据和代码版本见各篇记录。[12 月 17 日批次明细](REPRODUCTION_20261217.md)与[按偏差查经验](REPRODUCTION_DIAGNOSIS.md#按偏差找案例)可分别查本批变化与排查方法。
 
@@ -25,7 +25,7 @@
 | [Bennett 等，BBPSSW](../directions/qec/BBPSSW_DOMAIN_COMPARISON.md) | 原图作图条件下图 1 的 114 个顶点和式 (7)–(10) 的 101 个采样点均达标。阈值 0.810710，原文 0.8107，差 +0.000010。 |
 | [Rahn 等，级联码](../directions/qec/RAHN_CURVES_COMPARISON.md) | 图 3–6 的 16,414 个折点、表 I 的 10 项和正文 8 项均符合。五比特码阈值 0.137628，原文 0.1376，差 +0.000028。 |
 
-## 部分复现（36 篇）
+## 部分复现（37 篇）
 
 | 论文与来源 | 已有结果与剩余问题 |
 |---|---|
@@ -51,12 +51,13 @@
 | [Anteneh 等，光学参数估计](../directions/imaging-readout/ENSEMBLE_COMPARISON.md) | 图 6 的 40 个点均重现集成模型改善，平均降幅 30.66%，原图约 29.54%。双参数误差分母仍需对齐。 |
 | [Bausch 等，AlphaQubit](../directions/qec/ALPHA_READOUT_COMPARISON.md) | 扩展数据图 2a 的三态密度 183/183。按图注先验，后验读数 833/1,035。原解码器训练仍缺。 |
 | [Yan 等，神经解码基准](../directions/qec/NEURAL_DECODERS_COMPARISON.md) | 图 3a 码距 3 大网络 MLP 均值 1.8200%，原图约 1.6767%，差 +0.1433 个百分点，在容差内。码距 5 均值 8.92800%，原图 7.51669%，差 +1.41131 个百分点。 [训练输入覆盖率](../directions/qec/YAN_COVERAGE_COMPARISON.md)在码距 3 和 5 分别为 94.92% 和 8.714%。 |
+| [Hu 等，GraphQEC](../directions/qec/GRAPHQEC_BB144_COMPARISON.md) | 图 S1 码距 3 的网络和匹配基线通过 28/28。BB144 解码 40 万次，表 1 为 0.0000955，本次 0.0000949776，差 −0.0000005224，与首发计数相容。采用发布权重，未重训或还原动态停机。 |
 | [Colmenarez 等，表面码编码](../directions/qec/COLMENAREZ_COMPARISON.md) | 表 1 的 30 种设计相符，补图 S4 通过 361/362。旋转 ME 码距 11 每百万次多 1.55 个错误。 [加态计数](../directions/qec/COLMENAREZ_RESIDUES_COMPARISON.md)中，候选 4000 万次下，仅 105/362 个区间强制错误数为 4 的倍数。 |
 | [Lahiri 与 Marquardt，容错电路](../directions/qec/LAHIRI_STATE_PREPARATION_COMPARISON.md) | 逻辑零态的四条基线、逻辑 H 门的 21 项和双向转换的 14 项吻合。未重现语言模型搜索。 |
 | [Zen 等，容错态制备](../directions/qec/ZEN_FIVE_VERIFICATION_COMPARISON.md) | 图 6、13b、21 的指定曲线达标。图 9b 印刷门序只通过 13/20 个点，替代门序未确认为作者方案。 [图 9b 全部共同恢复表](../directions/qec/ZEN_RECOVERY_SPACE_COMPARISON.md)中，固定两条印刷电路，65,536 张共同恢复表中仅原最低重量表达到 33/40，换表无法提高覆盖数。 |
 | [Deutsch 等，DEJMPS](../directions/qec/DEJMPS_COMPARISON.md) | 图 1、2 的 132 点均达标。正文效率倍率的初值与停止条件仍不明确。 |
 | [Meier、Eastin 与 Knill，魔态蒸馏](../directions/qec/MEK_COMPARISON.md) | 图 5、6 共 1,638 个点和图 7 成本相符。表 I 仅 7/10 行全符，图 8b 的印刷电路与正文公式仍有差异。 [修订端点的单轮曲线](../directions/qec/MEK_REPAIRED_COMPARISON.md)中，把 CZ 端点改到第 2 线后，单轮幂基系数与第 III 节最大差 1.14×10⁻¹²。此修订为本地诊断。 [图 8b 单端点穷举](../directions/qec/MEK_WIRING_COMPARISON.md)中，52 种合法改线中只有把 CZ(0,3) 改成 CZ(0,2) 可恢复等式，最大误差从 1.41421 降到 1.11×10⁻¹⁶。 |
-| [Bennett 等，纠缠提纯与纠错](../directions/qec/BDSW_HASHING_COMPARISON.md) | 图 7–9 共 731 点相符。五对纠错可同时满足 11 步与 6 个双边异或，原始门序未公布。 [递推切换位置](../directions/qec/BDSW_SWITCHES_COMPARISON.md)中，DR、DM 分别找到 20、11 个切换点，图 8、9 通过 182/182。与旧表净率按未舍入值比较通过 84/100，保留同样位数后全部一致。 |
+| [Bennett 等，纠缠提纯与纠错](../directions/qec/BDSW_HASHING_COMPARISON.md) | 图 7–9 共 731 点相符。五对纠错可同时满足 11 步与 6 个双边异或，该最短电路的门序未公布。[图 18 的振幅对照](../directions/qec/BDSW_LOGICAL_COMPARISON.md)只覆盖固定的 Alice 辅助串 0000。 [递推切换位置](../directions/qec/BDSW_SWITCHES_COMPARISON.md)中，DR、DM 分别找到 20、11 个切换点，图 8、9 通过 182/182。与旧表净率按未舍入值比较通过 84/100，保留同样位数后全部一致。 |
 | [DiVincenzo 等，猫码](../directions/qec/CAT_CAPACITY_COMPARISON.md) | 表 I 的 15 行及图 9 的 43 项达标。图 8 仍有 245 个点在半线宽外。 |
 | [Fern 与 Whaley，信道容量下界](../directions/qec/FERN_WHALEY_COMPARISON.md) | 表 III 达标 27/30。表 I 原码序通过 4/6，另有 16 种轴排列相容。多层下界的抽样精度不足。 [散列界增益](../directions/qec/FERN_GAIN_COMPARISON.md)中，用正文中心值算，超过散列界的阈值增量之比为 6.081，物理熵增量之比为 6.592。双 Pauli 的外码长仍未知。 [第 4 页两例](../directions/qec/FERN_SYNDROME_COMPARISON.md)中，合成恢复 IIIXIY 和加权熵 8p−16p² 均与原文相同。两种解码在 4,096 个误差串上一致。 [表 VI 外码长度扩展](../directions/qec/FERN_OUTER_TAIL_COMPARISON.md)中，外码长扩至 512，八行最优长度与印数仍吻合，5 in 77 的阈值为 11.274584341976%，差 +1.98×10⁻⁹ 个百分点。 |
 | [Fern 等，七比特 CSS 码](../directions/qec/FERN_DISK_COMPARISON.md) | 圆盘边界 0.92733387157 至 0.92733387159，与原文 0.927334 相符。广义 Shor 码仍有两个印数超差。 [式 (8) 至 (10)](../directions/qec/FERN_GATES_COMPARISON.md)中，含噪门的 162 个输入与精确合成最大相差 2.22×10⁻¹⁶。按式 (10) 印数，144 个非零门噪声输入不保迹。 [一般门噪声](../directions/qec/FERN_GENERAL_NOISE_COMPARISON.md)中，54 个输入的一阶预测加回二阶项后最大差 2.22×10⁻¹⁶。 [第 11 页纠错例子](../directions/qec/FERN_DISTANCE_COMPARISON.md)中，两级五比特码逐层解码漏掉 81,000 个重量四错误，保留全部综合征后 1,089,526 个输入无逻辑冲突。 [七位码的物理输入](../directions/qec/FERN_PHYSICAL_ROW_COMPARISON.md)中，四例 X 行与第 10 页目标 [1,0,0,0] 最大差 1.11×10⁻¹⁶。第 120 级相对恒等的平均保真度为 0.5。 [两层 Steane 码](../directions/qec/FERN_STEANE_DISTANCE_COMPARISON.md)中，逐层解码漏掉 287,091 个重量四错误，算得联合距离 9，完整综合征无重量四以内的逻辑冲突，符合第 11 页。 [广义 Shor 码联合信道](../directions/qec/FERN_CSS_CHANNEL_COMPARISON.md)中，V.B 四个轴阈值仍有两个超差。位翻转内码以 10% 纯 X 与纯 Z 分别核对方向，三位时输出为 2.8% 和 24.4%。 |
@@ -66,11 +67,9 @@
 | [AtomFlow，原子搬运](../directions/rearrangement/ATOMFLOW_EDGES_COMPARISON.md) | 图 7 中心 320 格相同。按作者序列，外围 27 格不同，保留原子数比原图多 5。 [图 8 读包间隔](../directions/rearrangement/ATOMFLOW_PACING_COMPARISON.md)中，固定间隔通过 107/109 个边界。两处超差同属第 11 次搬运的同一时刻，差 +1.025 像素。用作者的实际到达记录回放通过 109/109。 [到达时刻反演](../directions/rearrangement/ATOMFLOW_ARRIVALS_COMPARISON.md)中，第 11 包的时间戳 14 只需提前 1.900217 μs，全部 109 个边界就落入原图容差。这是反演的最小改动。 |
 | [AtomMovr，双物种重排](../directions/rearrangement/ATOMMOVR_FIG5C_COMPARISON.md) | 图 5c 的六种规模中 InsideOut 均为 1,000/1,000，与作者一致。并行匈牙利基线最多差 3.2 个百分点。 |
 
-## 正在运行（1 篇）
+## 正在运行（0 篇）
 
-| 论文与来源 | 已有结果与剩余问题 |
-|---|---|
-| [Hu 等，GraphQEC](../directions/qec/GRAPHQEC_BB144_COMPARISON.md) | 图 S1 码距 3 的网络和匹配基线通过 28/28。BB144 完成 1,365/1,600 块，共 341,250/400,000 次。满额后对照表 1 的 0.0000955。 |
+当前没有在跑的论文仿真。
 
 ## 缺少条件（26 篇）
 
