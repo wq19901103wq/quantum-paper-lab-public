@@ -1477,6 +1477,8 @@ Fern 与 Whaley 第 7 页用物理熵为 1 固定输入，再算 5 in 16 的逻�
 
 ## 模型与选模规则
 
+**对照速率时分别报告最短过线和最高速率的码长。** 在相同的 100 个外长里，总错误率从 0.227091 换到散列根，最短过线由 14 变为 13，峰值仍在 27。先逐点保留未截零的速率，再用更细积分核对过线两侧，避免把最高零率阈值的码长当成最高速率的码长。 [原文对照](../directions/qec/SMITH_BEST_RATE_COMPARISON.md) · [逐项差值](../directions/qec/results/smith-best-rate-20261217/comparison.csv)
+
 **把平均尝试次数和指定期限内的成功概率分开。** 每轮独立且成功率为 p 时，前 T 轮至少成功一次的概率是 1−(1−p)ᵀ。十原子例的 95% 分位数为 168 次，正文平均数为 56 次。初稿误写两例概率均在容差内，按逐行差值检查发现五原子例的两种算法均超出 0.000005，已改正并补测。 [原文对照](../directions/control/DUAN_DURATION_COMPARISON.md) · [逐项差值](../directions/control/results/duan-duration-20261217/comparison.csv)
 
 **按实际排出的表核对不同版本。** Fern 第一版特殊码的第三级连续用了两次五位相位重复。两级相位校验与一次 25 位的校验可以互相恢复，按 5 × 25 计算后表 III、IV 的第三级都通过。第三版源文件中仍有隐藏的第一版列，直接搜文本会把已删除的列带回第三版。已对照三版 PDF，按版本分别计分。 [原文对照](../directions/qec/FERN_SPECIAL_V1_COMPARISON.md) · [逐项差值](../directions/qec/results/fern-special-v1-20261217/comparison.csv)

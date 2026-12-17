@@ -7194,6 +7194,17 @@
         "quantum-networks",
         "reproduction-methods"
       ]
+    },
+    {
+      "id": "smith-best-rate-comparison",
+      "path": "directions/qec/SMITH_BEST_RATE_COMPARISON.md",
+      "title": "Smith–Smolin 双 Pauli 信道：5 in m 最佳速率",
+      "category": "implementation",
+      "summary": "双 Pauli 信道在正散列率和散列根两处的 5 in m 码率，外码长 1 至 100。",
+      "topic_ids": [
+        "noise-qec",
+        "reproduction-methods"
+      ]
     }
   ],
   "search_goal_groups": [
@@ -11204,7 +11215,8 @@
         "fern-distance-comparison",
         "smith-choi-comparison",
         "fern-five-cells-comparison",
-        "fern-special-v1-comparison"
+        "fern-special-v1-comparison",
+        "smith-best-rate-comparison"
       ],
       "relations": [
         {
@@ -12121,6 +12133,11 @@
           "catalog": "runs",
           "id": "qec-fern-special-v1",
           "reason": "第一版第 4 页表 III、IV 特殊码第 0 至 3 级的条件熵阈值。"
+        },
+        {
+          "catalog": "runs",
+          "id": "qec-smith-best-rate",
+          "reason": "双 Pauli 信道在正散列率和散列根两处的 5 in m 码率，外码长 1 至 100。"
         }
       ]
     },
@@ -13875,7 +13892,8 @@
         "smith-choi-comparison",
         "fern-five-cells-comparison",
         "fern-special-v1-comparison",
-        "duan-duration-comparison"
+        "duan-duration-comparison",
+        "smith-best-rate-comparison"
       ],
       "relations": [
         {
@@ -15487,6 +15505,11 @@
           "catalog": "runs",
           "id": "control-duan-duration",
           "reason": "用正式版两组点击概率计算等待时间分位数及原式下的期望脉冲数。"
+        },
+        {
+          "catalog": "runs",
+          "id": "qec-smith-best-rate",
+          "reason": "双 Pauli 信道在正散列率和散列根两处的 5 in m 码率，外码长 1 至 100。"
         }
       ]
     },
@@ -33228,7 +33251,8 @@
         "smith-rates-comparison",
         "smith-asymptotic-comparison",
         "smith-two-pauli-comparison",
-        "smith-choi-comparison"
+        "smith-choi-comparison",
+        "smith-best-rate-comparison"
       ],
       "version": "arXiv:quant-ph/0604107v2，2006-12-23",
       "reading_level": "selected-sections",

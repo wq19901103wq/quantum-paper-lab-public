@@ -1,0 +1,51 @@
+{
+  "experiment": {
+    "id": "qec-smith-best-rate",
+    "direction": "qec",
+    "environment": ".venv",
+    "script": "scripts/smith_best_rate.py",
+    "scope": "双 Pauli 信道在正散列率和散列根两处的 5 in m 码率，外码长 1 至 100。"
+  },
+  "date": "2026-12-17",
+  "status": "passed",
+  "status_scope": "execution",
+  "exit_code": 0,
+  "paper_id": "arxiv:quant-ph/0604107",
+  "paper_reproduced": false,
+  "scope": "双 Pauli 信道在正散列率和散列根两处的 5 in m 码率，外码长 1 至 100。",
+  "result": "总错误率 0.227091 时，5 in 14 首次超过散列率，5 in 27 最高，差 +2.01275×10⁻⁵ 比特/物理位。",
+  "limitations": "后续码族的有限扫描，原文未列搜索范围，不能据此推断最优容量。",
+  "python": "3.11.15",
+  "dependencies": "Python standard library",
+  "command": [
+    "python3",
+    "-B",
+    "scripts/smith_best_rate.py",
+    "--output",
+    "replay/smith-best-rate/metrics.json"
+  ],
+  "test_command": [
+    "python3",
+    "-B",
+    "-m",
+    "unittest",
+    "discover",
+    "-s",
+    "tests",
+    "-p",
+    "test_smith_best_rate.py"
+  ],
+  "reproduction_guide": "SMITH_BEST_RATE_COMPARISON.md",
+  "sha256": {
+    "scripts/smith_best_rate.py": "29f161ab3cf0e0728581214251a7c7cd28933db3900cffa1f8e1771f73128791",
+    "tests/test_smith_best_rate.py": "30b93889496746d80cc171859803abdc75b52626d9d93fe0ff0e9d8f2e49e91a",
+    "results/smith-best-rate-20261217/comparison.csv": "9c4fde67229626f39622c40e72a906b430cea35e7e3ba982735d5a29b87f38d9",
+    "results/smith-best-rate-20261217/metrics.json": "8bc5ebee250546346d3410a9bf3dfd9fdaf0c835efde70ed5d9fcd1fab40c31d",
+    "results/smith-best-rate-20261217/protocol.md": "35cc5cfa780a5623d6d6d2043004771b7cb49f9aa1a1bdb19a52460911ce1124",
+    "scripts/smith_two_pauli.py": "c9e7d8b1a40fabdb86deb2eda367cd863e51a3d6bc6cf3363fb1a6ceb4a1e175",
+    "scripts/fern_two_pauli.py": "947669a0552456e411fe449d1cc3cce0880510b77145bed82fd924eb9bd89aa3",
+    "scripts/fern_whaley.py": "2699a842a4e6cc4c15e2f303c89471091bb265a9f96723e2f581baabc3eb3cec",
+    "scripts/cat_capacity.py": "f665914bb3917154cf1b4eea489ec523841da300f108898fd67bd086f43da01a"
+  },
+  "source_pdf_sha256": "7a15907271d31a6351c085bebc61c8902e4c574ddae186a211aa5d6ff40ac496"
+}

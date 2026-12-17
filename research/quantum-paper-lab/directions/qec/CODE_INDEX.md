@@ -13660,6 +13660,34 @@ Average the posterior uncertainty of paired complementary strings.
 
 
 
+## [smith_best_rate.py](scripts/smith_best_rate.py)
+
+Scan 5-in-m signed rates at the fixed Smith--Smolin two-Pauli noise.
+
+### `hashing_rate(p)`
+
+
+
+### `rate(outer, p=SINGLE_AXIS_P, step=fern.INTEGRATION_STEP, cutoff=fern.INTEGRATION_CUTOFF)`
+
+
+
+### `scan(p)`
+
+
+
+### `calculate()`
+
+
+
+### `write_results(output, result)`
+
+
+
+### `main()`
+
+
+
 ## [smith_choi.py](scripts/smith_choi.py)
 
 Smith–Smolin p.4 two-Pauli degradability matrix calculation.
