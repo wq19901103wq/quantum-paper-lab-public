@@ -1,0 +1,47 @@
+{
+  "experiment": {
+    "id": "qec-fern-steane-distance",
+    "direction": "qec",
+    "environment": ".venv",
+    "script": "scripts/fern_steane_distance.py",
+    "scope": "用第 9 页的 Steane 码核实第 11 页两级自级联的重量四纠错结论"
+  },
+  "date": "2026-12-17",
+  "status": "passed",
+  "status_scope": "execution",
+  "exit_code": 0,
+  "paper_id": "arxiv:quant-ph/0409084",
+  "paper_reproduced": false,
+  "scope": "用第 9 页的 Steane 码核实第 11 页两级自级联的重量四纠错结论",
+  "result": "重量四共 17,161,956 串，逐层解码漏掉 287,091 串。联合码距算得 9，重量不超过四时无联合综合征逻辑冲突，与原文定性结论相符。",
+  "limitations": "原文没有报告个数。此处固定七位 CSS 码并独立恢复 X 和 Z，未引入测量噪声。",
+  "python": "3.11.15",
+  "dependencies": "Python standard library",
+  "command": [
+    "python3",
+    "-B",
+    "scripts/fern_steane_distance.py",
+    "--output",
+    "replay/fern-steane-distance/metrics.json"
+  ],
+  "test_command": [
+    "python3",
+    "-B",
+    "-m",
+    "unittest",
+    "discover",
+    "-s",
+    "tests",
+    "-p",
+    "test_fern_steane_distance.py"
+  ],
+  "reproduction_guide": "FERN_STEANE_DISTANCE_COMPARISON.md",
+  "sha256": {
+    "scripts/fern_steane_distance.py": "75cb8dec2f047d70e1ce2af9a9b1bc9eba131f33417eb7c5b5f2d8ee479a0c7a",
+    "tests/test_fern_steane_distance.py": "d982e022ea611e909fbd3730a1dd49e0730ed66736921f11f0dc24ee4ec79519",
+    "results/fern-steane-distance-20261217/comparison.csv": "f8260249caab9960396537e1778656bc19c5e8796f4ff096fe53af883f3d0fd1",
+    "results/fern-steane-distance-20261217/metrics.json": "2e7851a2aab5103dde7f80944ee7d56cb4e8865c180765049fdecce9430d2274",
+    "results/fern-steane-distance-20261217/protocol.md": "5e167d0b51f4f7f969d2e2c1a80dafd3584f14054fb70659e680e9f5b281fcab"
+  },
+  "source_pdf_sha256": "9119765ac810815f76be536b0ab3cfd20a2a3f9a315c376466c124522af65817"
+}

@@ -7459,6 +7459,46 @@ Syndrome/logical joint distribution for seven binary child channels.
 
 
 
+## [fern_steane_distance.py](scripts/fern_steane_distance.py)
+
+Exact low-weight enumeration for two-level Steane concatenation.
+
+### `parity(v)`
+
+
+
+### `syndrome(mask)`
+
+
+
+### `dec_mask(mask)`
+
+
+
+### `local_table()`
+
+
+
+### `layer_min_distance()`
+
+
+
+### `outer_class(maskx, maskz)`
+
+
+
+### `calculate()`
+
+
+
+### `write(rows, output)`
+
+
+
+### `main()`
+
+
+
 ## [fern_steane_high.py](scripts/fern_steane_high.py)
 
 Fern Table IV, independent binary axes, levels 4 through 7.
