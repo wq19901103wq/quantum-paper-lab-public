@@ -1541,6 +1541,8 @@ Fern 与 Whaley 第 7 页用物理熵为 1 固定输入，再算 5 in 16 的逻�
 
 ## 仿真网格与原图读数
 
+**先从原图求交，再比较理论根。** 图 8 初稿围绕理论根找邻近横坐标，所得区间必然包含它。改从实线顶点独立求交，跳过虚线空白，模型交点到两条印刷折线的最大距离为 0.4063，低于半线宽 2。陡峭段按原有二维投影统计，已纠正只算纵差导致的误判。 [原文对照](../directions/qec/CAT_ENVELOPE_COMPARISON.md) · [逐项差值](../directions/qec/results/cat-envelope-20261218/comparison.csv)
+
 **曲线上逐点可行不保证同一标定可行。** 对每个读数保留整条折线上的所有允许区间，再求同一尺度下各点允许的偏移交集。初版缩小冲突集时误排了同横坐标的点，已用区间是否重叠替代，最终两侧各有独立三点反例。 [原文对照](../directions/control/BIRNBAUM_CALIBRATION_COMPARISON.md) · [逐项差值](../directions/control/results/birnbaum-calibration-20261218/comparison.csv)
 
 **同一曲线在多个面板出现时，先看容差区间有没有交集。** Boozer 图 13 和 14 的长短窗在重叠时段各有 14、21 个时刻无交集。按正负时延共用一个值，任意偶函数最多覆盖 355/402、321/402 个读数。两窗预测虽完全相同，均未同时命中。 [原文对照](../directions/control/BOOZER_OVERLAP_COMPARISON.md) · [逐项差值](../directions/control/results/boozer-overlap-20261217/comparison.csv)

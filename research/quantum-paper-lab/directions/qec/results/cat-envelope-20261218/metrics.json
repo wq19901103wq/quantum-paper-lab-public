@@ -1,0 +1,55 @@
+{
+  "paper": "DiVincenzo, Shor, Smolin, quant-ph/9706061v3, Fig. 8",
+  "model": "independent depolarizing Pauli channel; cat_1..cat_7; all syndromes retained",
+  "metric": "positive coherent-information rate lower bound per physical channel use",
+  "selection": "pointwise maximum positive rate among the seven plotted finite cat-code curves",
+  "figure_8_direct_decision_preserved": {
+    "passed": 1014,
+    "total": 1259,
+    "half_width_ps": 2.0
+  },
+  "paper_readable_points_total": 1259,
+  "switches": [
+    {
+      "from": "cat_5",
+      "to": "cat_3",
+      "model_fidelity": 0.810004735735512,
+      "model_rate": 0.0001575378662296484,
+      "printed_x_ps": 705.7974683544304,
+      "printed_fidelity": 0.8100036865680694,
+      "delta_fidelity": 1.0491674425905373e-06,
+      "distance_from_ps": 0.40628408921337483,
+      "distance_to_ps": 0.05375236417140138,
+      "within_both_strokes": true
+    },
+    {
+      "from": "cat_3",
+      "to": "cat_1",
+      "model_fidelity": 0.8111019970309417,
+      "model_rate": 0.0014432817955170225,
+      "printed_x_ps": 998.016129032258,
+      "printed_fidelity": 0.8111037568170276,
+      "delta_fidelity": -1.7597860859641656e-06,
+      "distance_from_ps": 0.2395794800481956,
+      "distance_to_ps": 0.11346933135356613,
+      "within_both_strokes": true
+    }
+  ],
+  "dashed_paths": {
+    "min_vertical_gap_ps": 107.7962962962963,
+    "unpaired_endpoints": 4
+  },
+  "note_36_disagreement": {
+    "method": "cat_3x5",
+    "paper": 0.81112,
+    "calculated": 0.8097479050213039,
+    "delta": -0.001372094978696059,
+    "source": "Note 36",
+    "status": "separate unresolved discrepancy"
+  },
+  "plot_calibration": "F=0.8095+(x-572)*0.0055/1461; log10(R)=-1-(y-601)*5/1744",
+  "uncertainty": "The printed centerline crossings depend on quantized PS vertices and finite widths. They are not tabulated roots.",
+  "vertices_count": 1259,
+  "printed_envelope": "Piecewise-linear paths for 1,3,5,7 only. No interpolation across gaps in 2,4,6.",
+  "training_steps": 0
+}

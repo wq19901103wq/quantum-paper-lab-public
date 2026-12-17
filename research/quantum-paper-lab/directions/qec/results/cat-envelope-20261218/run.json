@@ -1,0 +1,51 @@
+{
+  "experiment": {
+    "id": "qec-cat-envelope",
+    "direction": "qec",
+    "environment": ".venv",
+    "script": "scripts/cat_envelope.py",
+    "scope": "对照 DiVincenzo 等图 8 七种猫码的正产率和两处最优码长切换，独立读取原图路径。"
+  },
+  "date": "2026-12-18",
+  "status": "passed",
+  "status_scope": "execution",
+  "exit_code": 0,
+  "paper_id": "arxiv:quant-ph/9706061",
+  "paper_reproduced": false,
+  "scope": "对照 DiVincenzo 等图 8 七种猫码的正产率和两处最优码长切换，独立读取原图路径。",
+  "result": "图 8 的最高产率码长从 5 变为 3 再到 1。两处交点与原图相差 +1.05×10⁻⁶、−1.76×10⁻⁶，均在半线宽内。",
+  "limitations": "七条线仍通过 1,014/1,259 个点。注 [36] 内 3 外 5 的阈值低 0.001372095。",
+  "python": "3.11.15",
+  "dependencies": "Python standard library",
+  "command": [
+    "python3",
+    "-B",
+    "scripts/cat_envelope.py",
+    "--output",
+    "replay/cat-envelope/metrics.json"
+  ],
+  "test_command": [
+    "python3",
+    "-B",
+    "-m",
+    "unittest",
+    "discover",
+    "-s",
+    "tests",
+    "-p",
+    "test_cat_envelope.py"
+  ],
+  "reproduction_guide": "CAT_ENVELOPE_COMPARISON.md",
+  "sha256": {
+    "scripts/cat_envelope.py": "5b67e7cfd6d734e5fd18fdba1766fe894e8165e8d91efcd97c18915dcfad2ded",
+    "tests/test_cat_envelope.py": "8db467c89a47279a3c191f8465c174b29d8a2da0755d568a8e183e2ab57367c9",
+    "results/cat-envelope-20261218/comparison.csv": "ccb6eb638b163b71d436e5e8aca365942bce9b2f4c5ed86dc59455952e794504",
+    "results/cat-envelope-20261218/metrics.json": "9b60ca55e4e1953b46218f1744abd10a6158c0180eabf4fc435a9aa095a30de5",
+    "results/cat-envelope-20261218/protocol.md": "eef80095afa81b06fc6ce0c3d3b5252eee8ce8fdca295582da704eae29be54de",
+    "scripts/cat_capacity.py": "f665914bb3917154cf1b4eea489ec523841da300f108898fd67bd086f43da01a",
+    "results/cat-capacity-20261214/reference.csv": "fdb3a789f22cb5c16f0df75bc87d3683b157bd49e263f4ebd7873c17c16ab53c",
+    "results/cat-capacity-20261214/comparison.csv": "44688147a52190506b3ab8b516860d7ba6665197c86d322f160522303908056b",
+    "results/cat-capacity-20261214/figures.csv": "596f71d421a474e41c1bac6d69eba88164278088110195945544a75fb0871396",
+    "results/cat-capacity-20261214/vertices.csv": "d39ae677ba512ad744148b2fe4d99de1a5025bf94d7041a732b250c11370b6cd"
+  }
+}
