@@ -16,7 +16,7 @@
 
 五个方向共登记 [70 篇论文](research/quantum-paper-lab/PAPERS.md)，**42 篇有仿真复现成果，其中 5 篇整篇达标、37 篇部分复现**。整篇达标要求模型、方法、基线、训练预算和结果选取规则与原文一致。部分复现按论文去重，下表的 36 篇加上单列的 [Sivak 等的图 5c](#图-5c-的规模效应)，每篇只算一次。公开实验数据的离线重算另列。
 
-历史运行记录覆盖 65 篇论文，包含整篇达标的 5 篇、运行了参考实现的 39 篇、跑通部分作者工程的 16 篇和跑通配套基线的 5 篇。其余 3 篇还缺实现条件，2 篇是背景或综述。可查阅 [571 条运行记录](research/quantum-paper-lab/catalog/runs.json)、[复算示例](research/quantum-paper-lab/docs/REPRODUCTION_DIAGNOSIS.md)和[外部依赖说明](SYNC_SCOPE.md)。
+历史运行记录覆盖 65 篇论文，包含整篇达标的 5 篇、运行了参考实现的 39 篇、跑通部分作者工程的 16 篇和跑通配套基线的 5 篇。其余 3 篇还缺实现条件，2 篇是背景或综述。可查阅 [572 条运行记录](research/quantum-paper-lab/catalog/runs.json)、[复算示例](research/quantum-paper-lab/docs/REPRODUCTION_DIAGNOSIS.md)和[外部依赖说明](SYNC_SCOPE.md)。
 
 ### 整篇仿真达标
 
@@ -236,7 +236,7 @@ MEK 图 8a 的逻辑门和 Deutsch 式（11）后的存在性结论得到验证�
 
 | 论文与复跑 | 本次结果 | 未解决的问题 |
 |---|---|---|
-| [AtomFlow 图 7 的 24×24 重排](research/quantum-paper-lab/directions/rearrangement/ATOMFLOW_GRID_COMPARISON.md) | 两个版本均用 38 条指令完成中心 320 格，120 个占据位和 200 个空位都正确。 | 外围有 27 格不同，表 I 的十次时延与图 9 的资源曲线仍未复现。 |
+| [AtomFlow 图 7 的 24×24 重排](research/quantum-paper-lab/directions/rearrangement/ATOMFLOW_GRID_COMPARISON.md) | 两个版本均用 38 条指令完成中心 320 格，120 个占据位和 200 个空位都正确。 | 外围有 27 格不同，表 I 的十次时延与图 9 的资源曲线仍未复现。 [后续对照](research/quantum-paper-lab/directions/rearrangement/ATOMFLOW_EDGES_COMPARISON.md)中，图 7b 外围的 27 格偏差在内侧优先时降至 7 格。固定奇数靠左仍差 7 格，三行合计多出 5 个原子。 |
 | [BDSW 五对码的坐标和逻辑基](research/quantum-paper-lab/directions/qec/BDSW_FRAMES_COMPARISON.md) | 五个位置各做一次 Hadamard 变换，原有的 360 个成功判定差异降为零，综合征和逻辑轴也全部吻合。 | 印刷矩阵的两处差异和原文码字换列仍在。 |
 | [QRM 图 7a 的时延和加速比](research/quantum-paper-lab/directions/rearrangement/QRM_CYCLES_COMPARISON.md) | 90×90 的原图比值为 148.91 倍，正文约 134 倍。即使考虑线宽，区间下端仍有 138.60 倍。 | 两种移位时序均与原图有冲突。完整流水线的延迟还未复现。 |
 | [MMH 表 1 的装载率下界](research/quantum-paper-lab/directions/rearrangement/MMH_LOADING_COMPARISON.md) | 在独立装载模型下，中、大规模分别要求超过 86.72% 和 84.36%，均高于本地的 75%。 | 必要下界不能确定作者的装载率、初态和实际匹配代价。 |

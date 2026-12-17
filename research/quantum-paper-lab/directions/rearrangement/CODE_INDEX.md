@@ -107,6 +107,26 @@ Return source-visible loop-count bounds for one geometry/move count.
 
 
 
+## [atomflow_edges.py](scripts/atomflow_edges.py)
+
+Replay the two archived Fig. 7 operation sequences and audit outer parking.
+
+### `run_sequence(initial, moves)`
+
+
+
+### `balanced(row, state)`
+
+Counterfactual final packing only. Preserve the number left by the moves.
+
+### `analyze(data, inner)`
+
+
+
+### `main()`
+
+
+
 ## [atomflow_grid.py](scripts/atomflow_grid.py)
 
 Replay the streamed AtomFlow sorter on Fig. 7a and 7c, then compare to 7b.
