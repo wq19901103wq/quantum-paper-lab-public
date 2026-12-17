@@ -3325,6 +3325,50 @@ Row mu of physical R (or conjugate printed P).
 
 
 
+## [duan_complex_clicks.py](scripts/duan_complex_clicks.py)
+
+Conditional probabilities for Duan-Kimble complex superpositions.
+
+### `poly_value(coeff, z)`
+
+
+
+### `roots(coeff)`
+
+Durand-Kerner roots for ascending coefficients; stdlib only.
+
+### `multiply(a, b)`
+
+
+
+### `target_coefficients(n)`
+
+
+
+### `design(target)`
+
+
+
+### `settings_for(factors)`
+
+
+
+### `probabilities(n, settings, target)`
+
+
+
+### `one_case(n)`
+
+
+
+### `build()`
+
+
+
+### `main()`
+
+
+
 ## [duan_detector.py](scripts/duan_detector.py)
 
 Duan & Kimble (2003), PRL 90 253601: detector recording rules and

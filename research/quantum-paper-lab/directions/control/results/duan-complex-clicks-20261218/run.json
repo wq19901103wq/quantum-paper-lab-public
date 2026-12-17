@@ -1,0 +1,48 @@
+{
+  "experiment": {
+    "id": "control-duan-complex-clicks",
+    "direction": "control",
+    "environment": ".deps/bk98",
+    "script": "scripts/duan_complex_clicks.py",
+    "scope": "按 Duan 与 Kimble 式 (5)、(6) 核对九组复目标的光子相位，穷举条件发射记录并比较全 h 概率。"
+  },
+  "date": "2026-12-18",
+  "status": "passed",
+  "status_scope": "execution",
+  "exit_code": 0,
+  "paper_id": "doi:10.1103/PhysRevLett.90.253601",
+  "paper_reproduced": false,
+  "scope": "按 Duan 与 Kimble 式 (5)、(6) 核对九组复目标的光子相位，穷举条件发射记录并比较全 h 概率。",
+  "result": "九组复目标共 2,044 条偏振记录，校正相位后各有一条达标。保真度与 1 的最大差为 4.44×10⁻¹⁶，十原子全 h 条件概率为 0.00039822。",
+  "limitations": "这九组是本地输入，论文未列出对应概率。该结果以各脉冲发出一个光子为条件，不能解决五原子绝对成功率的差异。",
+  "python": "3.11.15",
+  "dependencies": "Python standard library",
+  "command": [
+    "python3",
+    "-B",
+    "scripts/duan_complex_clicks.py",
+    "--output",
+    "replay/duan-complex-clicks/metrics.json"
+  ],
+  "test_command": [
+    "python3",
+    "-B",
+    "-m",
+    "unittest",
+    "discover",
+    "-s",
+    "tests",
+    "-p",
+    "test_duan_complex_clicks.py"
+  ],
+  "reproduction_guide": "DUAN_COMPLEX_CLICKS_COMPARISON.md",
+  "sha256": {
+    "scripts/duan_complex_clicks.py": "b0b9a8017e367fbc00e6de60b6cb4267874bf4950a1d879b1a81681adfb6500b",
+    "tests/test_duan_complex_clicks.py": "0a30ce09cbc96e7a8ae41adb177795a42280a2e39ee01b60cb3ebb5e0cd3a65f",
+    "results/duan-complex-clicks-20261218/comparison.csv": "557b0e800dc40efaec541cc4446033b3d88f0e8125d4a241d97281facb3db98f",
+    "results/duan-complex-clicks-20261218/metrics.json": "3ff5a0aabd6c09b3e71792b89b7f7ca300e3370b3372bcc9bc36bc210e1f9514",
+    "results/duan-complex-clicks-20261218/protocol.md": "a98dd11c36334a15885fe040b978ac3129702c467c5dce535d4215a39e13299a",
+    "scripts/duan_clicks.py": "82908b7d2da6eba5d52bd7dfaf8315bf1a83686412d1e82b7a9aeb7902412c7a",
+    "results/duan-20261214/states.csv": "b15a81e5297a8a33b48664b0b7dc7be4d88dd620d9587ad9e600f46e3eb66d5c"
+  }
+}

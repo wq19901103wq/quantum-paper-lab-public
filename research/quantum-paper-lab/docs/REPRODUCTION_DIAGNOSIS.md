@@ -1481,6 +1481,8 @@ Fern 与 Whaley 第 7 页用物理熵为 1 固定输入，再算 5 in 16 的逻�
 
 ## 模型与选模规则
 
+**检验光学相位时，同时比较概率与复目标的保真度。** 相位反号时各记录发生概率相同，三原子示例保真度却从 0.073738 变为 1。初稿混用了两个相位的概率列，已分开计算并逐一对照原有保真度。 [原文对照](../directions/control/DUAN_COMPLEX_CLICKS_COMPARISON.md) · [逐项差值](../directions/control/results/duan-complex-clicks-20261218/comparison.csv)
+
 **判断子集是否泄漏信息，要连同交叉项一起取偏迹。** 初稿把 BDSW 三位子集误写为 4 组。按位置组合核对后改为 10 组，增加了只差相位的反例。纠错条件完全吻合时，固定列序仍可能不同。 [原文对照](../directions/qec/BDSW_SUBSYSTEMS_COMPARISON.md) · [逐项差值](../directions/qec/results/bdsw-subsystems-20261218/comparison.csv)
 
 **恒等输入要检查一次恢复。** 初版把逻辑 X 行的相位规则用于 Y 行，零角度下一层 YY 变成 −1，两层回到 1。修正后用独立稳定子展开逐元素复查，在旋转前后各加反向半角门也恢复恒等。 [原文对照](../directions/qec/FERN_CSS_ROTATION_COMPARISON.md) · [逐项差值](../directions/qec/results/fern-css-rotation-20261218/comparison.csv)
