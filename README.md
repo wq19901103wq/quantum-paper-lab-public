@@ -16,7 +16,7 @@
 
 五个方向共登记 [70 篇论文](research/quantum-paper-lab/PAPERS.md)，**42 篇有仿真复现成果，其中 5 篇整篇达标、37 篇部分复现**。整篇达标要求模型、方法、基线、训练预算和结果选取规则与原文一致。部分复现按论文去重，下表的 36 篇加上单列的 [Sivak 等的图 5c](#图-5c-的规模效应)，每篇只算一次。公开实验数据的离线重算另列。
 
-历史运行记录覆盖 65 篇论文，包含整篇达标的 5 篇、运行了参考实现的 39 篇、跑通部分作者工程的 16 篇和跑通配套基线的 5 篇。其余 3 篇还缺实现条件，2 篇是背景或综述。可查阅 [568 条运行记录](research/quantum-paper-lab/catalog/runs.json)、[复算示例](research/quantum-paper-lab/docs/REPRODUCTION_DIAGNOSIS.md)和[外部依赖说明](SYNC_SCOPE.md)。
+历史运行记录覆盖 65 篇论文，包含整篇达标的 5 篇、运行了参考实现的 39 篇、跑通部分作者工程的 16 篇和跑通配套基线的 5 篇。其余 3 篇还缺实现条件，2 篇是背景或综述。可查阅 [569 条运行记录](research/quantum-paper-lab/catalog/runs.json)、[复算示例](research/quantum-paper-lab/docs/REPRODUCTION_DIAGNOSIS.md)和[外部依赖说明](SYNC_SCOPE.md)。
 
 ### 整篇仿真达标
 
@@ -61,7 +61,7 @@
 | [Kimble 等，量子无损干涉仪](research/quantum-paper-lab/directions/control/QND_OPTICS_COMPARISON.md) | 表 II 的四种方案、图 10 的两个滤波腔的参数和图 12–14 的量子噪声曲线均达标。图 4 固定角虚线原抽样 101 点中有 87 点超差，[完整 117 点](research/quantum-paper-lab/directions/control/QND_LAYER_COMPARISON.md)中有 101 点超差。[固定压缩角的物理约束](research/quantum-paper-lab/directions/control/QND_FIXED_COMPARISON.md)中，固定协方差的最大相对偏差至少为 13.18%，超过 3% 容差。 |
 | [Boozer 等，单原子激光](research/quantum-paper-lab/directions/control/BOOZER_LASER_COMPARISON.md) | 正文参数下图 7、8 有 192/244 点达标，四能级布居全部吻合。图 10 按式 (1) 有 12/57 点达标，另列衰减率和失谐写法对双峰的影响。[腔长效应和发射谱](research/quantum-paper-lab/directions/control/BOOZER_SCALING_COMPARISON.md)中，图 2、4–6、9、11 按正文参数有 1,145/1,351 点达标。 |
 | [Duan 与 Kimble，腔辅助光子门](research/quantum-paper-lab/directions/control/PHOTONIC_CPF_COMPARISON.md) | 式 (1) 四组输入的相位与原子复位均正确，图 2a 三项时间读数达标。图 2b 保真度有 1/5 个点达标，图 2c 损失概率为 0/5。[反射波包的时间模式](research/quantum-paper-lab/directions/control/CPF_MODES_COMPARISON.md)中，条件存活时图 2b 有 2/5 点达标，图 2c 仍为 0/5。 |
-| [Lougovski 等，W 态纠缠边界](research/quantum-paper-lab/directions/control/W_STATE_COMPARISON.md) | 图 2 三个极值吻合，图 3–12 的 311 个边界点有 288 个达标。23 个超差点均为有损曲线，改变损耗位置可对齐图 11，仍无法同时对齐图 12。[有损测量的可行态](research/quantum-paper-lab/directions/control/W_LOSS_BOUNDS_COMPARISON.md)中，图 11、12 的可行态排除了 24 组测量设置中的 20 组。 [后续对照](research/quantum-paper-lab/directions/control/W_MIXTURES_COMPARISON.md)中，图 12 的 R=0.5 处，48 个起点中 19 个可行，最佳 Δ 为 0.35254933，比旧上界高 0.00012615。 |
+| [Lougovski 等，W 态纠缠边界](research/quantum-paper-lab/directions/control/W_STATE_COMPARISON.md) | 图 2 三个极值吻合，图 3–12 的 311 个边界点有 288 个达标。23 个超差点均为有损曲线，改变损耗位置可对齐图 11，仍无法同时对齐图 12。[有损测量的可行态](research/quantum-paper-lab/directions/control/W_LOSS_BOUNDS_COMPARISON.md)中，图 11、12 的可行态排除了 24 组测量设置中的 20 组。 [后续对照](research/quantum-paper-lab/directions/control/W_MIXTURES_COMPARISON.md)中，图 12 的 R=0.5 处，48 个起点中 19 个可行，最佳 Δ 为 0.35254933，比旧上界高 0.00012615。 [后续对照](research/quantum-paper-lab/directions/control/W_CERTIFICATE_COMPARISON.md)中，R=0.5 的 Δ 至少为 0.3523，高于图示容差上端 0.00033228。九点合计三处相容、六处排除。 |
 | [Duan、Wang 与 Kimble，中性原子门图 3](research/quantum-paper-lab/directions/control/NEUTRAL_GATES_COMPARISON.md) | 五条波形按峰值归一后，4,790 个顶点均吻合。保真度的八个值全部偏低。按正文计算的损失偏高，改用所引文献的衰减约定可对齐图 3C 全部 48 个损失点。[中性原子门的共同波包](research/quantum-paper-lab/directions/control/NEUTRAL_MODES_COMPARISON.md)的复算显示，图 3B 在两种衰减下均为 0/8 点达标。T=100、N=2 时原图为 0.993573，正文衰减下条件存活得到 0.990540。 |
 | [Duan 与 Kimble，单光子探测制备多原子纠缠](research/quantum-paper-lab/directions/control/DUAN_COMPARISON.md) | 两腔的 36 种读出和单腔的总成功率吻合。10 个原子的算例达标，5 个原子的纠缠概率为 0.00018，低于原文的 0.00019。保留 N 次点击后，偏振分布也有差异。[多原子纠缠的概率上界](research/quantum-paper-lab/directions/control/DUAN_PATHS_COMPARISON.md)的复算显示，五原子纠缠概率上界为 0.00018，比正文低 0.00001。十原子例按正文精度吻合。 [后续对照](research/quantum-paper-lab/directions/control/DUAN_EFFICIENCY_COMPARISON.md)中，十原子的原文公式允许标称效率 70%。五原子要同时符合 0.00019 和 5400 次，公式要求效率为 20.237% 至 20.279%，标称 20% 超差。 |
 | [Braunstein 与 Kimble，连续变量密集编码](research/quantum-paper-lab/directions/control/DENSE_CODING_COMPARISON.md) | 密集编码和三条单模基线共 804 个容量值符合公式。超过压缩零拍的分界是平均 1 个光子。与理想计数的交点为 1.883486，较原文 1.884 低 0.000514，略超容差。[密集编码的容量交点](research/quantum-paper-lab/directions/control/DENSE_BOUNDS_COMPARISON.md)中，理想计数交点为 1.883485762，比原文 1.884 低 0.000514238，超出容差约 0.000014238。另五项通过。 |
@@ -130,7 +130,7 @@
 ### 图 5c 规模效应与图 12 可分混态界限
 
 - [AtomMovr 图 5c 的规模效应](research/quantum-paper-lab/directions/rearrangement/ATOMMOVR_SCALE_COMPARISON.md)从 4 到 144 个位点，NaiveParHung 成功率本地下降 90.4 个百分点，原作下降 93.7 个百分点。两种算法的首末变化分别检验，基线的 Holm 校正 p=0.016。逐档 12 项校正后均未拒绝。
-- [Lougovski 图 12 的完全可分混态](research/quantum-paper-lab/directions/control/W_COHORTS_COMPARISON.md)四个未决点中，R=0.3 和 0.4 与原图相容，R=0.1 排除。按输出端单臂损耗模型，九点合计三处相容、五处排除、一处未决。
+- [Lougovski 图 12 的完全可分混态](research/quantum-paper-lab/directions/control/W_COHORTS_COMPARISON.md)四个未决点中，R=0.3 和 0.4 与原图相容，R=0.1 排除。按输出端单臂损耗模型，九点原有一处未决，[新下界](research/quantum-paper-lab/directions/control/W_CERTIFICATE_COMPARISON.md)将其排除，现为三处相容、六处排除。
 
 ### 鲁棒门多种子、PPO 长预算与 SNAP 百配置搜索
 
@@ -274,7 +274,7 @@ MEK 图 8a 的逻辑门和 Deutsch 式（11）后的存在性结论得到验证�
 | [连续变量传态图 2 的纵轴刻度](research/quantum-paper-lab/directions/control/BK_VIEW_COMPARISON.md) | 原图输出与输入标尺比为 0.999575，按谷底得到 1.231119。 | 按原刻度计算的输出轮廓最大差 68.74 像素，超过 12 像素。 |
 | [双腔传输图 3 的自发损耗](research/quantum-paper-lab/directions/control/CIRAC_FLUX_COMPARISON.md) | 按正文取等权投影仅通过 50/150 点。两种全线吻合的改法都需要秩二自发损耗。 | 原文的单虚激发态只给出秩一损耗，不能把吻合归因于相位约定。 |
 | [单腔制备 GHZ 态的条件点击概率](research/quantum-paper-lab/directions/control/DUAN_CLICKS_COMPARISON.md) | 十原子时固定全水平记录的概率为 1/5632，合计 32 条无需修正的成功记录为 1/176。 | 计算以发射记录为条件，未解决正文绝对成功率的差异。 |
-| [W 态图 12 的混态下界](research/quantum-paper-lab/directions/control/W_HULL_COMPARISON.md) | 四个未决点的下界提高约 0.00017 至 0.00046。 | 九点仍有一项相容、四项排除、四项未决。原图损耗位置未确认。 |
+| [W 态图 12 的混态下界](research/quantum-paper-lab/directions/control/W_HULL_COMPARISON.md) | 四个未决点的下界提高约 0.00017 至 0.00046。 | 该阶段有四点未决，后续已完成九点判断。原图损耗位置未确认。 |
 
 ### 七篇论文的新增仿真与原文对照
 
@@ -384,7 +384,7 @@ MEK 图 8a 的逻辑门和 Deutsch 式（11）后的存在性结论得到验证�
 
 | 论文与报告 | 原文对照 | 尚未解决 |
 | --- | --- | --- |
-| [Lougovski 图 12 的完全可分混态](research/quantum-paper-lab/directions/control/W_TANGENT_COMPARISON.md) | 在输出端损耗模型中，R=0.2 的范围完全落入原图容差，R=0.6 至 0.9 的四点在范围外。 | 另四点未决，损耗位置仍待确认。 |
+| [Lougovski 图 12 的完全可分混态](research/quantum-paper-lab/directions/control/W_TANGENT_COMPARISON.md) | 在输出端损耗模型中，R=0.2 的范围完全落入原图容差，R=0.6 至 0.9 的四点在范围外。 | 后续已完成另四点判断，损耗位置仍待确认。 |
 | [Zen 表 I 的 Shor 码](research/quantum-paper-lab/directions/qec/ZEN_SHOR_COMPARISON.md) | 8 份带标签电路均支持第 IV 节的逻辑轴，门数和报警辅助位数均与表 I 相同。 | 其余 10 份没有状态标签，论文两处轴定义仍冲突。 |
 | [Colmenarez 图 5a 与补图 S4](research/quantum-paper-lab/directions/qec/COLMENAREZ_MIRROR_COMPARISON.md) | 正式补图与预印本标记中心最大相对差 0.0317%。添加额外 Z 翻转后，X 基旋转 UEA 由首批 64/64 通过降至 1/64。 | 两基不能用同一比例追加共轭轴翻转，作者作图电路未确认。 [后续对照](research/quantum-paper-lab/directions/qec/COLMENAREZ_S4_REPEAT_COMPARISON.md)中，码距 7 两处新批进入原容差。合并不重叠计数后 S4 通过 361/362，旋转 ME 码距 11 仍超差。 |
 | [AtomMovr 图 5c 的双物种供需](research/quantum-paper-lab/directions/rearrangement/ATOMMOVR_REGIONS_COMPARISON.md) | 基线从失败变成功共 251 次，均伴随空位和最低外补数量增加。144 位点的成功率为 9.5%，作者为 6.3%。 | 作者逐次初态未取得，不能从分组推断失败原因。 |
