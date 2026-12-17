@@ -1,0 +1,151 @@
+{
+  "paper": "Fern & Whaley, New lower bounds on the non-zero capacity of Pauli Channels",
+  "paper_version": "arXiv:0708.1597v3",
+  "source_url": "https://arxiv.org/pdf/0708.1597v3#page=4",
+  "tolerance": 1e-12,
+  "model": {
+    "channel": "iid Pauli, pI=1-3p and pX=pY=pZ=p",
+    "code": "two-bit bit-flip inner code concatenated with three-block phase-flip outer code",
+    "physical_stabilizers": [
+      "ZZIIII",
+      "IIZZII",
+      "IIIIZZ",
+      "XXXXII",
+      "IIXXXX"
+    ],
+    "logical_X": "XXIIII",
+    "logical_Z": "IZIZIZ"
+  },
+  "example_one": {
+    "syndrome": [
+      0,
+      1,
+      1,
+      0,
+      1
+    ],
+    "inner_recovery": "IIIXIX",
+    "outer_recovery": "IIZ",
+    "lifted_outer": "IIIIIZ",
+    "combined": "IIIXIY",
+    "errors": 4096,
+    "all_checks_matched": 4096
+  },
+  "example_two": {
+    "n": 2,
+    "k": 1,
+    "equation": "(1)",
+    "k_equals_n_over_2_factor": "1/2",
+    "clusters": {
+      "0,0,0": [
+        1,
+        -6,
+        10
+      ],
+      "0,0,1": [
+        0,
+        2,
+        -6
+      ],
+      "0,1,0": [
+        0,
+        0,
+        2
+      ],
+      "0,1,1": [
+        0,
+        0,
+        2
+      ],
+      "1,0,0": [
+        0,
+        1,
+        -2
+      ],
+      "1,0,1": [
+        0,
+        1,
+        -2
+      ],
+      "1,1,0": [
+        0,
+        1,
+        -2
+      ],
+      "1,1,1": [
+        0,
+        1,
+        -2
+      ]
+    },
+    "l_sigma_coefficients": {
+      "1,0,0": [
+        0,
+        1,
+        -2
+      ],
+      "1,0,1": [
+        0,
+        1,
+        -2
+      ],
+      "1,1,0": [
+        0,
+        1,
+        -2
+      ],
+      "1,1,1": [
+        0,
+        1,
+        -2
+      ]
+    },
+    "l_coefficients": [
+      0,
+      4,
+      -8
+    ],
+    "weighted_entropy_coefficients": [
+      0,
+      8,
+      -16
+    ],
+    "expected_l_sigma_coefficients": [
+      0,
+      1,
+      -2
+    ],
+    "expected_l_coefficients": [
+      0,
+      4,
+      -8
+    ],
+    "local_points": [
+      {
+        "p": 0.01,
+        "enumerated_weighted_entropy": 0.0784,
+        "analytic_weighted_entropy": 0.0784,
+        "delta": 0.0
+      },
+      {
+        "p": 0.05,
+        "enumerated_weighted_entropy": 0.36,
+        "analytic_weighted_entropy": 0.36,
+        "delta": 0.0
+      },
+      {
+        "p": 0.1,
+        "enumerated_weighted_entropy": 0.64,
+        "analytic_weighted_entropy": 0.64,
+        "delta": 0.0
+      },
+      {
+        "p": 0.2,
+        "enumerated_weighted_entropy": 0.96,
+        "analytic_weighted_entropy": 0.96,
+        "delta": 0.0
+      }
+    ],
+    "note": "Enumerated values come from all 16 Pauli errors; formulas are comparison targets only."
+  }
+}

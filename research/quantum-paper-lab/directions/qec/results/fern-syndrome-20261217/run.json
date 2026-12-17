@@ -1,0 +1,47 @@
+{
+  "experiment": {
+    "id": "qec-fern-syndrome",
+    "direction": "qec",
+    "environment": ".venv",
+    "script": "scripts/fern_syndrome.py",
+    "scope": "第 4 页两例。计算两位内码接三块外码的恢复算符，穷举退极化信道的综合征概率与条件熵贡献。"
+  },
+  "date": "2026-12-17",
+  "status": "passed",
+  "status_scope": "execution",
+  "exit_code": 0,
+  "paper_id": "arxiv:0708.1597",
+  "paper_reproduced": false,
+  "scope": "第 4 页两例。计算两位内码接三块外码的恢复算符，穷举退极化信道的综合征概率与条件熵贡献。",
+  "result": "合成恢复 IIIXIY 与原文相同。16 个双比特串给出 8p−16p²，四点差均为零。两种解码对 4,096 个六位串全部一致。",
+  "limitations": "范围限于两个解析例子。概率点和全枚举交叉比较由本地选取，不涉及表中阈值。",
+  "python": "3.11.15",
+  "dependencies": "Python standard library",
+  "command": [
+    "python3",
+    "-B",
+    "scripts/fern_syndrome.py",
+    "--output",
+    "replay/fern-syndrome/metrics.json"
+  ],
+  "test_command": [
+    "python3",
+    "-B",
+    "-m",
+    "unittest",
+    "discover",
+    "-s",
+    "tests",
+    "-p",
+    "test_fern_syndrome.py"
+  ],
+  "reproduction_guide": "FERN_SYNDROME_COMPARISON.md",
+  "sha256": {
+    "scripts/fern_syndrome.py": "41d80c496285723e05f13fc4dbb5225da5308a2e82654d63922f9db560c8f568",
+    "tests/test_fern_syndrome.py": "fe4db73cd1a532bed17a487bceb31ea58c0b0eb0faf9df45245d42e921133a97",
+    "results/fern-syndrome-20261217/comparison.csv": "cef01a6334a20485eca0ffdf5a2f36ed1e894235dc1fac5da4aff3aa6ae2b905",
+    "results/fern-syndrome-20261217/metrics.json": "804d5d70d14bc1a194c160e912e10cebed7876dcf237bd2c301e6b4d6cd6e960",
+    "results/fern-syndrome-20261217/protocol.md": "8dd11644022e49444b62c0c7f11960948e89d233984fd9b8c6fce43d2f21a779"
+  },
+  "source_pdf_sha256": "931f38c6798ddbb80e069b4bb427a050d74e464dee62a3318f36a9031f438a26"
+}

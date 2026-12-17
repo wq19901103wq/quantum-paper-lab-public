@@ -1,6 +1,6 @@
 # 逐篇实现清单
 
-共 70 篇，591 项运行记录（含本地模拟与分析）；完整复现 5 篇。
+共 70 篇，592 项运行记录（含本地模拟与分析）；完整复现 5 篇。
 
 查跨方向的论文、方法和原文，可打开 [AI × 量子计算逐篇书目](docs/AI_QUANTUM_PAPERS.md)。本表按实现登记统计。
 
@@ -13,7 +13,7 @@
 | [原子重排](directions/rearrangement/PAPERS.md) | 10 | 84 项运行记录；完整复现 0 篇 |
 | [成像、光镊生成与读出](directions/imaging-readout/PAPERS.md) | 7 | 48 项运行记录；完整复现 0 篇 |
 | [实验控制与自动优化](directions/control/PAPERS.md) | 28 | 209 项运行记录；完整复现 1 篇 |
-| [纠错与神经解码](directions/qec/PAPERS.md) | 23 | 237 项运行记录；完整复现 4 篇 |
+| [纠错与神经解码](directions/qec/PAPERS.md) | 23 | 238 项运行记录；完整复现 4 篇 |
 | [编译与调度](directions/compilation/PAPERS.md) | 2 | 13 项运行记录；完整复现 0 篇 |
 
 状态分布：
@@ -412,6 +412,7 @@
 - [Fern 与 Whaley，图 2 和图 4 的整数阈值与绘图曲线](directions/qec/results/fern-smoothing-20261217/metrics.json)：图 2、图 4 直接比较阈值仍为 10/81 和 2/50。平滑后两版各 131 个纵坐标全部吻合，图 2 峰位由 51 移至 52。 限制：平滑仅解释绘图差异，作者命令和数据文件未取得。
 - [Fern 表 IV 的 [[7,1,3]] 单轴阈值](directions/qec/results/fern-steane-bits-20261217/metrics.json)：四级全部达标。第三级 10.9599601207%，原文 10.960(0)%，差 −0.0000398793 个百分点。 限制：每点枚举 82479160 个代表。夹根半宽约 0.000001 个百分点，双精度求熵，未作区间算术证明。
 - [Fern 表 IV 的 Steane 码第 4 至 7 级](directions/qec/results/fern-steane-high-20261217/metrics.json)：第 4、5 级达标。第 6、7 级分别比原文括号前的数高 0.000698 和 0.000983 个百分点。 限制：共 12 个独立批次，批内三点共享随机数。三倍标准误单独判断，不保证整个区间在容差内。
+- [Fern–Whaley 第 4 页综合征两例](directions/qec/results/fern-syndrome-20261217/metrics.json)：合成恢复 IIIXIY 与原文相同。16 个双比特串给出 8p−16p²，四点差均为零。两种解码对 4,096 个六位串全部一致。 限制：范围限于两个解析例子。概率点和全枚举交叉比较由本地选取，不涉及表中阈值。
 - [Fern 表 III 五比特码第三级的临界噪声](directions/qec/results/fern-third-20261217/metrics.json)：表 III 五比特码第三级为 6.298509244812%，原表 6.29850925%，低 5.1878164×10⁻⁹ 个百分点，略超差。 限制：第三级印数的舍入区间可排除。双重舍入和有限精度二分均可解释末位，作者实际算法未确认。
 - [Fern 与 Whaley，双 Pauli 噪声下的级联码](directions/qec/results/fern-two-pauli-20261217/metrics.json)：表 VII 双 Pauli 列前三行均达标。5 in 74 的阈值为 11.394252141218%，图 4 通过 2/50 点。 限制：图 4 峰位一致，峰高与表 VII 相差约 18.83 个线宽。搜索范围限于外码长 51 至 100。
 - [Fern，非自适应级联的四项基线](directions/qec/results/fern-unoptimized-20261217/metrics.json)：表 III、IV 的四个未优化基线中三个达标。表 IV 五比特码算得 7.14780026554%，比原表高约 1.55439×10⁻⁸ 个百分点。 限制：表 IV 五比特码的原文取整区间整体仍收敛到恒等信道，差异原因未确认。
