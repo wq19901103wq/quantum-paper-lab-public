@@ -6367,6 +6367,54 @@ Use the hashing curve's fixed, post-hoc control mesh. Do not refit.
 
 
 
+## [fern_smallq.py](scripts/fern_smallq.py)
+
+Fern & Whaley, p. 6. Single bit-flip length at fixed independent qZ.
+
+### `bisect(fn, low, high)`
+
+First sign change for a monotone crossing from negative to positive.
+
+### `finite(z, n=None)`
+
+Invert all allowable qZ's together, or just the given length.
+
+### `finite.margin(x)`
+
+
+
+### `entropy(x, z, n)`
+
+Independent sum over actual error weights with complement log odds.
+
+### `entropy.term(k)`
+
+
+
+### `prop3(x, z)`
+
+Unreduced infinite-length equality for independent X and Z flips.
+
+### `row(z)`
+
+
+
+### `normal(step)`
+
+Diagnostic limit with t=n*qZ fixed. Locate a stationary point, not a global bound.
+
+### `normal.solve(t)`
+
+
+
+### `normal.solve.residual(s)`
+
+
+
+### `calculate()`
+
+
+
 ## [fern_smoothing.py](scripts/fern_smoothing.py)
 
 Post-hoc rendering check for Fern and Whaley Figures 2 and 4.

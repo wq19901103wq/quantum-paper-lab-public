@@ -1,0 +1,49 @@
+{
+  "experiment": {
+    "id": "qec-fern-smallq",
+    "direction": "qec",
+    "environment": ".venv",
+    "script": "scripts/fern_smallq.py",
+    "scope": "固定 qZ，比较单层码的全部 1,500 个长度、散列基线、原文近似长度和无限长边界。"
+  },
+  "date": "2026-12-17",
+  "status": "passed",
+  "status_scope": "execution",
+  "exit_code": 0,
+  "paper_id": "arxiv:0708.1597",
+  "paper_reproduced": false,
+  "scope": "固定 qZ，比较单层码的全部 1,500 个长度、散列基线、原文近似长度和无限长边界。",
+  "result": "无限长显式解四点通过。qZ=0.001 时，原式近似 500 位，最优为 1,101 位，允许的 qX 提高 0.03585 个百分点。",
+  "limitations": "正文近似未给容差，单层解释下最优长度均超过原式的两倍。原文三元组的二阶系数与独立性不符。",
+  "python": "Python 3.11.15",
+  "dependencies": "NumPy 1.26.4",
+  "command": [
+    "python3",
+    "-B",
+    "scripts/fern_smallq.py",
+    "--output",
+    "replay/fern-smallq/metrics.json"
+  ],
+  "test_command": [
+    "python3",
+    "-B",
+    "-m",
+    "unittest",
+    "discover",
+    "-s",
+    "tests",
+    "-p",
+    "test_fern_smallq.py"
+  ],
+  "source_pdf_sha256": "931f38c6798ddbb80e069b4bb427a050d74e464dee62a3318f36a9031f438a26",
+  "sha256": {
+    "scripts/fern_smallq.py": "bb6eb727039a9e2516b778f2e43948b8d893a935bd4717a2cb5616fe7af63a03",
+    "tests/test_fern_smallq.py": "58e2cd74aa844422dff4878aaa97793ebe5e417f65abd3d5df23aa9bf42c51d2",
+    "results/fern-smallq-20261217/metrics.json": "f207c00361ae00dc6aebf5c5752f0fd3aa1555f4700fc43b916875145b0b88d0",
+    "results/fern-smallq-20261217/comparison.csv": "9ff560d9f0096f3b356fe329b85966e559e332b554877afc652d94afc6dc3d12",
+    "results/fern-smallq-20261217/protocol.md": "6ff52af9ae3103dd8cacfc9d052f456ff3468a81be595b85b1a3e79bc46d45fd",
+    "scripts/fern_single.py": "95a682287067159c62e58393e2635ca0fb6c17b2cb0ac4ff78ce128d65158692",
+    "scripts/fern_hashing.py": "7aa6ee85c974692e22e89d650d71398edf9306d0dd373c4d8235265d81d5f604"
+  },
+  "reproduction_guide": "FERN_SMALLQ_COMPARISON.md"
+}

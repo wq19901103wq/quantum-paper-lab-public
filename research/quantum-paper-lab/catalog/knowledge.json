@@ -6702,6 +6702,17 @@
         "noise-qec",
         "reproduction-methods"
       ]
+    },
+    {
+      "id": "fern-smallq-comparison",
+      "path": "directions/qec/FERN_SMALLQ_COMPARISON.md",
+      "title": "Fern 与 Whaley，低相位翻转率下的最佳位翻转码长",
+      "category": "implementation",
+      "summary": "固定 qZ，比较单层码的全部 1,500 个长度、散列基线、原文近似长度和无限长边界。",
+      "topic_ids": [
+        "noise-qec",
+        "reproduction-methods"
+      ]
     }
   ],
   "search_goal_groups": [
@@ -10649,7 +10660,8 @@
         "fern-high-comparison",
         "shor-tail-comparison",
         "fern-single-comparison",
-        "fern-pair-comparison"
+        "fern-pair-comparison",
+        "fern-smallq-comparison"
       ],
       "relations": [
         {
@@ -11386,6 +11398,11 @@
           "catalog": "runs",
           "id": "qec-fern-pair",
           "reason": "对两种级联方向逐顶点比较 1,752 个码长组合，按半线宽与原图对照。"
+        },
+        {
+          "catalog": "runs",
+          "id": "qec-fern-smallq",
+          "reason": "固定 qZ，比较单层码的全部 1,500 个长度、散列基线、原文近似长度和无限长边界。"
         }
       ]
     },
@@ -13085,7 +13102,8 @@
         "fern-high-comparison",
         "shor-tail-comparison",
         "fern-single-comparison",
-        "fern-pair-comparison"
+        "fern-pair-comparison",
+        "fern-smallq-comparison"
       ],
       "relations": [
         {
@@ -14462,6 +14480,11 @@
           "catalog": "runs",
           "id": "qec-fern-pair",
           "reason": "对两种级联方向逐顶点比较 1,752 个码长组合，按半线宽与原图对照。"
+        },
+        {
+          "catalog": "runs",
+          "id": "qec-fern-smallq",
+          "reason": "固定 qZ，比较单层码的全部 1,500 个长度、散列基线、原文近似长度和无限长边界。"
         }
       ]
     },
@@ -32022,7 +32045,7 @@
         "K. Birgitta Whaley"
       ],
       "url": "https://arxiv.org/abs/0708.1597",
-      "read_scope": "选读第 5 页表 III、第 7 页命题 3。、第 5 页图 2、第 6 页表 V 前五行、第 6 页表 VI 及独立噪声段、第 7 页表 VII 双 Pauli 列及第 8 页图 4、第 7 页表 VII 与表 VIII 的前三行、第 4 页表 II 第 0 至 7 级、第 5 页表 IV 及其正文引数、第 8 页图 3 的交点及邻近端点、v2、v3 第 5、8 页图 2 与图 4 的曲线及图框、v2、v3 第 8 页图 3 的散列边界、第 5 页表 IV 的全长度最优性、第 9 页图 5、红叉和第 7 页关于最优长度的正文、第 2 页表 I 及自级联定义、第 7 页两表 Upper 行和第 9 页式 (4)、第 8 页图 3 图注的对称线交点及搜索范围、第 2 页图 1 及第 4 页抽样方法、第 4 页表 II 第 8 至 10 级及抽样说明、第 8 页图 3 单层码的概览和放大图、第 8 页图 3 两层级联曲线",
+      "read_scope": "选读第 5 页表 III、第 7 页命题 3。、第 5 页图 2、第 6 页表 V 前五行、第 6 页表 VI 及独立噪声段、第 7 页表 VII 双 Pauli 列及第 8 页图 4、第 7 页表 VII 与表 VIII 的前三行、第 4 页表 II 第 0 至 7 级、第 5 页表 IV 及其正文引数、第 8 页图 3 的交点及邻近端点、v2、v3 第 5、8 页图 2 与图 4 的曲线及图框、v2、v3 第 8 页图 3 的散列边界、第 5 页表 IV 的全长度最优性、第 9 页图 5、红叉和第 7 页关于最优长度的正文、第 2 页表 I 及自级联定义、第 7 页两表 Upper 行和第 9 页式 (4)、第 8 页图 3 图注的对称线交点及搜索范围、第 2 页图 1 及第 4 页抽样方法、第 4 页表 II 第 8 至 10 级及抽样说明、第 8 页图 3 单层码的概览和放大图、第 8 页图 3 两层级联曲线、第 6 页右栏小 qZ 近似和命题 3",
       "paper_id": "arxiv:0708.1597",
       "document_ids": [
         "fern-whaley-comparison",
@@ -32043,7 +32066,8 @@
         "fern-entropy-comparison",
         "fern-high-comparison",
         "fern-single-comparison",
-        "fern-pair-comparison"
+        "fern-pair-comparison",
+        "fern-smallq-comparison"
       ],
       "version": "arXiv:0708.1597v3，2008-10-08",
       "reading_level": "selected-sections",
