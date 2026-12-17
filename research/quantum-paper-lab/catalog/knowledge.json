@@ -7138,6 +7138,17 @@
         "noise-qec",
         "reproduction-methods"
       ]
+    },
+    {
+      "id": "fern-distance-comparison",
+      "path": "directions/qec/FERN_DISTANCE_COMPARISON.md",
+      "title": "Fern 等距离 3 码自级联的重量 4 纠错结论",
+      "category": "implementation",
+      "summary": "第 11 页的距离 3 码自级联例子。对五位完美码的两级实例穷举重量至多四的物理错误。",
+      "topic_ids": [
+        "noise-qec",
+        "reproduction-methods"
+      ]
     }
   ],
   "search_goal_groups": [
@@ -11144,7 +11155,8 @@
         "atomflow-pacing-comparison",
         "fern-syndrome-comparison",
         "fern-five-two-comparison",
-        "shor-twirl-comparison"
+        "shor-twirl-comparison",
+        "fern-distance-comparison"
       ],
       "relations": [
         {
@@ -12041,6 +12053,11 @@
           "catalog": "runs",
           "id": "qec-shor-twirl",
           "reason": "第 7–8 页式 (9)。以 24 个 Clifford 平均核对三种双边旋转与五对阈值。"
+        },
+        {
+          "catalog": "runs",
+          "id": "qec-fern-distance",
+          "reason": "第 11 页的距离 3 码自级联例子。对五位完美码的两级实例穷举重量至多四的物理错误。"
         }
       ]
     },
@@ -13790,7 +13807,8 @@
         "atomflow-pacing-comparison",
         "fern-syndrome-comparison",
         "fern-five-two-comparison",
-        "shor-twirl-comparison"
+        "shor-twirl-comparison",
+        "fern-distance-comparison"
       ],
       "relations": [
         {
@@ -15377,6 +15395,11 @@
           "catalog": "runs",
           "id": "qec-shor-twirl",
           "reason": "第 7–8 页式 (9)。以 24 个 Clifford 平均核对三种双边旋转与五对阈值。"
+        },
+        {
+          "catalog": "runs",
+          "id": "qec-fern-distance",
+          "reason": "第 11 页的距离 3 码自级联例子。对五位完美码的两级实例穷举重量至多四的物理错误。"
         }
       ]
     },
@@ -33075,7 +33098,8 @@
         "fern-generalized-comparison",
         "fern-disk-comparison",
         "fern-gates-comparison",
-        "fern-general-noise-comparison"
+        "fern-general-noise-comparison",
+        "fern-distance-comparison"
       ],
       "version": "arXiv:quant-ph/0409084v2，2006-03-15",
       "reading_level": "selected-sections",

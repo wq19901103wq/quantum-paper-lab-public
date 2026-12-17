@@ -1,0 +1,47 @@
+{
+  "experiment": {
+    "id": "qec-fern-distance",
+    "direction": "qec",
+    "environment": ".venv",
+    "script": "scripts/fern_distance.py",
+    "scope": "第 11 页的距离 3 码自级联例子。对五位完美码的两级实例穷举重量至多四的物理错误。"
+  },
+  "date": "2026-12-17",
+  "status": "passed",
+  "status_scope": "execution",
+  "exit_code": 0,
+  "paper_id": "arxiv:quant-ph/0409084",
+  "paper_reproduced": false,
+  "scope": "第 11 页的距离 3 码自级联例子。对五位完美码的两级实例穷举重量至多四的物理错误。",
+  "result": "逐层固定解码漏掉 81,000 个重量四错误。联合综合征在 1,089,526 个输入上没有逻辑冲突，符合原文定性结论。",
+  "limitations": "原文没有指定实例和计数。使用本地五位完美码，无测量错误。",
+  "python": "3.11.15",
+  "dependencies": "Python standard library",
+  "command": [
+    "python3",
+    "-B",
+    "scripts/fern_distance.py",
+    "--output",
+    "replay/fern-distance/metrics.json"
+  ],
+  "test_command": [
+    "python3",
+    "-B",
+    "-m",
+    "unittest",
+    "discover",
+    "-s",
+    "tests",
+    "-p",
+    "test_fern_distance.py"
+  ],
+  "reproduction_guide": "FERN_DISTANCE_COMPARISON.md",
+  "sha256": {
+    "scripts/fern_distance.py": "7bbe3a389b1988cb53cd0056084bde8e2c37f0388ca398b376e5fae6c6052d75",
+    "tests/test_fern_distance.py": "13638ba764c94ce61e25150e704670892511910b0136fe5308ca66eed70f57dd",
+    "results/fern-distance-20261217/comparison.csv": "14ed8a34689a0cd19d1a90c8251bf1360a9f8285776f89cd3a78ba5905ae5eda",
+    "results/fern-distance-20261217/metrics.json": "16a70a09db36aca8c8684b4d332c5e0c81d33389da000e87eee01aca8701c85b",
+    "results/fern-distance-20261217/protocol.md": "527165ac59554a94bb26c30773dd425d2e38b7d4060b8bde8700d042693b9be2"
+  },
+  "source_pdf_sha256": "9119765ac810815f76be536b0ab3cfd20a2a3f9a315c376466c124522af65817"
+}

@@ -5652,6 +5652,70 @@ Continuous disk-cap certificate for Fern et al., VI.A.1.
 
 
 
+## [fern_distance.py](scripts/fern_distance.py)
+
+Exhaustive weight-four check for a two-level five-qubit code.
+
+### `bits_for(word)`
+
+
+
+### `parity(value)`
+
+
+
+### `symplectic(x, z, gx, gz)`
+
+
+
+### `syndrome(x, z, checks)`
+
+
+
+### `make_checks(words, block_offset=0)`
+
+
+
+### `make_lifted_outer()`
+
+
+
+### `class_of(x, z, checks)`
+
+
+
+### `decoder_table(checks)`
+
+
+
+### `pauli_errors(weight)`
+
+
+
+### `fixed_decode(x, z)`
+
+
+
+### `independent_count(weight)`
+
+
+
+### `lookup_tables()`
+
+
+
+### `calculate()`
+
+
+
+### `write_outputs(rows, output)`
+
+
+
+### `main()`
+
+
+
 ## [fern_dominant.py](scripts/fern_dominant.py)
 
 Fern & Whaley, Table I. Compare the named codes and separate order diagnostics.
