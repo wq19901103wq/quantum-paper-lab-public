@@ -10165,6 +10165,57 @@ Replay the published BP worker on the full TCd3 syndrome space.
 
 
 
+## [shor_branches.py](scripts/shor_branches.py)
+
+Amplitude-level audit of Shor–Smolin eqs. (4)–(7), k=4.
+
+The Bell transfer is derived by applying physical bilateral CNOTs to four
+computational-basis amplitudes and projecting the target pair's measurements.
+
+### `amplitude_cnot_mapping(source_name, target_name)`
+
+Return (measurement parity, source Bell label) probabilities by amplitudes.
+
+### `label_prediction(source_name, target_name)`
+
+
+
+### `audit_all_inputs()`
+
+
+
+### `werner(f)`
+
+
+
+### `update(source, f, branch)`
+
+Physical target Bell pair W, bilateral CNOT, measure target parity.
+
+### `entropy(probs)`
+
+
+
+### `equations(state, f, b)`
+
+Compare unnormalized probabilities. Eq. 7 is read on the diagonal.
+
+### `run(f=0.8)`
+
+
+
+### `run_entropy_only(f)`
+
+
+
+### `write_outputs(output_path, result)`
+
+
+
+### `main()`
+
+
+
 ## [shor_smolin.py](scripts/shor_smolin.py)
 
 Exact high-fidelity thresholds for Shor & Smolin's non-complete-syndrome code.
