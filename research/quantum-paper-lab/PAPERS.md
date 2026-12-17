@@ -1,6 +1,6 @@
 # 逐篇实现清单
 
-共 70 篇，649 项运行记录（含本地模拟与分析）；完整复现 5 篇。
+共 70 篇，650 项运行记录（含本地模拟与分析）；完整复现 5 篇。
 
 查跨方向的论文、方法和原文，可打开 [AI × 量子计算逐篇书目](docs/AI_QUANTUM_PAPERS.md)。本表按实现登记统计。
 
@@ -13,7 +13,7 @@
 | [原子重排](directions/rearrangement/PAPERS.md) | 10 | 86 项运行记录；完整复现 0 篇 |
 | [成像、光镊生成与读出](directions/imaging-readout/PAPERS.md) | 7 | 48 项运行记录；完整复现 0 篇 |
 | [实验控制与自动优化](directions/control/PAPERS.md) | 28 | 223 项运行记录；完整复现 1 篇 |
-| [纠错与神经解码](directions/qec/PAPERS.md) | 23 | 279 项运行记录；完整复现 4 篇 |
+| [纠错与神经解码](directions/qec/PAPERS.md) | 23 | 280 项运行记录；完整复现 4 篇 |
 | [编译与调度](directions/compilation/PAPERS.md) | 2 | 13 项运行记录；完整复现 0 篇 |
 
 状态分布：
@@ -544,6 +544,7 @@
 - [Smith–Smolin 近纯翻转渐近速率](directions/qec/results/smith-asymptotic-20261217/metrics.json)：相位翻转率 0.001 时，条件熵最低的码长为 155，每位速率最高的码长为 25。最大速率 0.003009，原文渐近式在该点为 0.0071485。 限制：有限扫描无原文数值容差。渐近推导限于固定散列点，不判定沿其他路径的最优零率阈值。
 - [Smith–Smolin 双 Pauli 信道：5 in m 最佳速率](directions/qec/results/smith-best-rate-20261217/metrics.json)：总错误率 0.227091 时，5 in 14 首次超过散列率，5 in 27 最高，差 +2.01275×10⁻⁵ 比特/物理位。 限制：后续码族的有限扫描，原文未列搜索范围，不能据此推断最优容量。
 - [Smith 与 Smolin 第 4 页双 Pauli 通道的可降解性](directions/qec/results/smith-choi-20261217/metrics.json)：796 项中 784 项吻合。印刷降解矩阵两处符号与消元不同，Choi 矩阵相符。六点负子块及奇点核检验均支持不可降解。 限制：七点数值核对和原式分析限于双 Pauli 通道，不判断容量。
+- [Smith 与 Smolin 图 1 的四层长度界](directions/qec/results/smith-length-bound-20261218/metrics.json)：正文方向 m=33 的阈值 0.295170720410，比图注约值高 0.00017072。四层下界排除了 m≥129 超过原有最优值的可能。 限制：限于 p≤0.3 的重复码模型。图注字面方向最优仍为 m=1，m=33 只得 0.24602324。
 - [Smith 与 Smolin 图 1：m≤128 的有限长度最优性](directions/qec/results/smith-lengths-20261218/metrics.json)：正文方向的最优码长仍为 33，阈值 0.295170720410，较约 0.295 高 0.000170720410。次优 32 低 1.71×10⁻⁶。 限制：按图注字面方向最优长度为 1，阈值 0.273589529372。结论仅限 m≤128、p≤0.3。
 - [Smith 与 Smolin，图 2 外码长与正文推测](directions/qec/results/smith-outer-20261217/metrics.json)：三位、五位内码的唯一最优外码长分别是 19、51。五位内码从 16 到 51 的阈值连续上升，超过正文推测的约 25。三条水平线按五位小数绘图可解释原图位置。 限制：只适用于固定的两层重复码族。图 2 单层五位码基线仍超差，作者作图精度未知。图 1 未计入。
 - [Smith 与 Smolin 图 1：非对称独立错误率](directions/qec/results/smith-rates-20261217/metrics.json)：图 1 的散列线通过 766/766。最优速率按图注通过 348/766，按正文方向通过 766/766，后者阈值 0.29517072。 限制：图注和正文的错误率比值方向不同。未确定作者如何估算长度 36，图 2 的基线偏差另列。

@@ -1,0 +1,48 @@
+{
+  "experiment": {
+    "id": "qec-smith-length-bound",
+    "direction": "qec",
+    "environment": ".venv",
+    "script": "scripts/smith_length_bound.py",
+    "scope": "Smith 与 Smolin 图 1 两种噪声方向的长码阈值界，接续原有 128 个码长。"
+  },
+  "date": "2026-12-18",
+  "status": "passed",
+  "status_scope": "execution",
+  "exit_code": 0,
+  "paper_id": "arxiv:quant-ph/0604107",
+  "paper_reproduced": false,
+  "scope": "Smith 与 Smolin 图 1 两种噪声方向的长码阈值界，接续原有 128 个码长。",
+  "result": "正文方向 m=33 的阈值 0.295170720410，比图注约值高 0.00017072。四层下界排除了 m≥129 超过原有最优值的可能。",
+  "limitations": "限于 p≤0.3 的重复码模型。图注字面方向最优仍为 m=1，m=33 只得 0.24602324。",
+  "python": "3.11.15",
+  "dependencies": "Python standard library",
+  "command": [
+    "python3",
+    "-B",
+    "scripts/smith_length_bound.py",
+    "--output",
+    "replay/smith-length-bound/metrics.json"
+  ],
+  "test_command": [
+    "python3",
+    "-B",
+    "-m",
+    "unittest",
+    "discover",
+    "-s",
+    "tests",
+    "-p",
+    "test_smith_length_bound.py"
+  ],
+  "reproduction_guide": "SMITH_LENGTH_BOUND_COMPARISON.md",
+  "sha256": {
+    "scripts/smith_length_bound.py": "da722437a2091538aa817508b270fc68ee914ddf9f6515e4be29748199559c3b",
+    "tests/test_smith_length_bound.py": "25bfdbad27eeebc9c5acfcd7e1fcebcd1ac51bec26f841e19e7890d134b3c24d",
+    "results/smith-length-bound-20261218/comparison.csv": "ada74adc83202b7ede2520f1398192ec993fc74b230f99b3233929fd07ea315c",
+    "results/smith-length-bound-20261218/metrics.json": "beb438aa70fc5bbe86ce1abd7ed89f455e97a80398f63033e4929b3ee784c0b8",
+    "results/smith-length-bound-20261218/protocol.md": "becadcf9e1649db94ee6af78208ea0959fba142c04a2354fc7cc649904a35666",
+    "results/smith-lengths-20261218/metrics.json": "e703091fc67133f0399295750df16e0ffcb6a9fd8f2a2cbd8939142611757ad6"
+  },
+  "source_pdf_sha256": "7a15907271d31a6351c085bebc61c8902e4c574ddae186a211aa5d6ff40ac496"
+}
