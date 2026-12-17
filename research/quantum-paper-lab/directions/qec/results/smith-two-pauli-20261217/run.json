@@ -1,0 +1,51 @@
+{
+  "experiment": {
+    "id": "qec-smith-two-pauli",
+    "direction": "qec",
+    "environment": ".venv",
+    "script": "scripts/smith_two_pauli.py",
+    "scope": "用 Fern 与 Whaley 的 5 in 74 级联码计算 Smith 与 Smolin 双 Pauli 信道上的每物理位速率，与散列率同点比较。"
+  },
+  "date": "2026-12-17",
+  "status": "passed",
+  "status_scope": "execution",
+  "exit_code": 0,
+  "paper_id": "arxiv:quant-ph/0604107",
+  "paper_reproduced": false,
+  "scope": "用 Fern 与 Whaley 的 5 in 74 级联码计算 Smith 与 Smolin 双 Pauli 信道上的每物理位速率，与散列率同点比较。",
+  "result": "总错误率 0.227091 时散列率为 3.3072×10⁻⁶，后续级联码可达 4.7210×10⁻⁶，提升 1.4138×10⁻⁶ 比特/物理位。",
+  "limitations": "用后续构造检验早期容量猜测。原文搜索的码长不详，未求精确容量。",
+  "python": "3.11.15",
+  "dependencies": "Python standard library",
+  "command": [
+    "python3",
+    "-B",
+    "scripts/smith_two_pauli.py",
+    "--output",
+    "replay/smith-two-pauli/metrics.json"
+  ],
+  "test_command": [
+    "python3",
+    "-B",
+    "-m",
+    "unittest",
+    "discover",
+    "-s",
+    "tests",
+    "-p",
+    "test_smith_two_pauli.py"
+  ],
+  "reproduction_guide": "SMITH_TWO_PAULI_COMPARISON.md",
+  "sha256": {
+    "scripts/smith_two_pauli.py": "c9e7d8b1a40fabdb86deb2eda367cd863e51a3d6bc6cf3363fb1a6ceb4a1e175",
+    "tests/test_smith_two_pauli.py": "262075f0d623aff9bd7294373c56efca7f06c777b09b17fca9d8e747c9180fbd",
+    "results/smith-two-pauli-20261217/comparison.csv": "c5815a4f4ade34034df79f8661fd9dc409cbc65b37a3d73fe38941fcdc547123",
+    "results/smith-two-pauli-20261217/metrics.json": "1729401611361561cfb493f992bfa09b726ae1439d09408fc4143f3609f36db6",
+    "results/smith-two-pauli-20261217/protocol.md": "46e5b41abffbce0358e8ff0652e9ba6dce7e80a300dee7a2667a96aaa24eff9d",
+    "scripts/fern_two_pauli.py": "947669a0552456e411fe449d1cc3cce0880510b77145bed82fd924eb9bd89aa3",
+    "scripts/fern_whaley.py": "2699a842a4e6cc4c15e2f303c89471091bb265a9f96723e2f581baabc3eb3cec",
+    "scripts/cat_capacity.py": "f665914bb3917154cf1b4eea489ec523841da300f108898fd67bd086f43da01a"
+  },
+  "source_pdf_sha256": "7a15907271d31a6351c085bebc61c8902e4c574ddae186a211aa5d6ff40ac496",
+  "later_code_source_pdf_sha256": "931f38c6798ddbb80e069b4bb427a050d74e464dee62a3318f36a9031f438a26"
+}
