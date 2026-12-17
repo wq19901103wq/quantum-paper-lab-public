@@ -1,0 +1,48 @@
+{
+  "experiment": {
+    "id": "control-birnbaum-calibration",
+    "direction": "control",
+    "environment": ".deps/bk98",
+    "script": "scripts/birnbaum_calibration.py",
+    "scope": "对补图 1 黑色 zz 透射双峰 72 个顶点逐段反演失谐坐标，检验共同的平移与正尺度。"
+  },
+  "date": "2026-12-18",
+  "status": "passed",
+  "status_scope": "execution",
+  "exit_code": 0,
+  "paper_id": "doi:10.1038/nature03804",
+  "paper_reproduced": false,
+  "scope": "对补图 1 黑色 zz 透射双峰 72 个顶点逐段反演失谐坐标，检验共同的平移与正尺度。",
+  "result": "72 点各自都有允许的横坐标，共 137 段。左右峰各取三个点就能排除共同的线性缩放加平移。",
+  "limitations": "限于已算稳态折线的支撑范围。原图透射仍为 317/344，关联为 386/386。",
+  "python": "3.11.15",
+  "dependencies": "Python standard library",
+  "command": [
+    "python3",
+    "-B",
+    "scripts/birnbaum_calibration.py",
+    "--output",
+    "replay/birnbaum-calibration/metrics.json"
+  ],
+  "test_command": [
+    "python3",
+    "-B",
+    "-m",
+    "unittest",
+    "discover",
+    "-s",
+    "tests",
+    "-p",
+    "test_birnbaum_calibration.py"
+  ],
+  "reproduction_guide": "BIRNBAUM_CALIBRATION_COMPARISON.md",
+  "sha256": {
+    "scripts/birnbaum_calibration.py": "82a05988c3e64334523531ca7ac8278d2c735dc1c344df39fc87cf84222afb50",
+    "tests/test_birnbaum_calibration.py": "fcd2407ca5dfe3e7a76ed6e951d6952714e917fe408a0d7efb46cb343c28a223",
+    "results/birnbaum-calibration-20261218/comparison.csv": "1550db22312e6010854388e1b28e5a71a4e2f3f5e3d79f498a8fb8f9da2ed658",
+    "results/birnbaum-calibration-20261218/metrics.json": "05ca8978a90a1ab9e5ccae4f1fb490ce606053c5933f8916b650a2344437f980",
+    "results/birnbaum-calibration-20261218/protocol.md": "62ab0504497816906ac4296d22ff393b4b2567dd59353c9c72913ec3b38590ee",
+    "results/birnbaum-grid-20261217/peaks.csv": "ed61d16e153ee270287cb9f8001ea0303c6adb968c80a4bf8fe2b3f237a76ee2",
+    "results/birnbaum-zz-20261215/reference.csv": "2bf0085584f3a3eb4aad7d02d7e80cd7d9225f1ef23f5c04e460567d087ead6e"
+  }
+}

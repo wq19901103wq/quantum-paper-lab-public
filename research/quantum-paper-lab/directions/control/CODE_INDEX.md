@@ -82,6 +82,42 @@ Solve the trace-constrained master equation in the probe frame (MHz).
 
 
 
+## [birnbaum_calibration.py](scripts/birnbaum_calibration.py)
+
+Infer all peak-curve detunings within the fixed vertical image tolerance.
+
+### `read(path)`
+
+
+
+### `intervals(curve, target, tol=TOL)`
+
+All closed x intervals where a piecewise linear curve is in target band.
+
+### `b_union(point, a)`
+
+
+
+### `feasible(points, a)`
+
+Intersect union intervals in b; return a concrete witness if feasible.
+
+### `merge(intervals_)`
+
+
+
+### `solve(points, mode)`
+
+
+
+### `calculate()`
+
+
+
+### `main()`
+
+
+
 ## [birnbaum_delay.py](scripts/birnbaum_delay.py)
 
 Finite-delay regression, Birnbaum et al., quant-ph/0507065v1 Fig. 6.
