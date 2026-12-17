@@ -6873,6 +6873,17 @@
         "neutral-atom-decoding",
         "reproduction-methods"
       ]
+    },
+    {
+      "id": "smith-rates-comparison",
+      "path": "directions/qec/SMITH_RATES_COMPARISON.md",
+      "title": "Smith 与 Smolin 图 1：非对称独立错误率",
+      "category": "implementation",
+      "summary": "在独立位、相位错误下逐点选取 1 至 33 位重复码的最大速率，分别按图注与正文方向比较。",
+      "topic_ids": [
+        "noise-qec",
+        "reproduction-methods"
+      ]
     }
   ],
   "search_goal_groups": [
@@ -10853,7 +10864,8 @@
         "fern-interval-comparison",
         "bdsw-cost-comparison",
         "fern-lower-comparison",
-        "fern-five-mc-comparison"
+        "fern-five-mc-comparison",
+        "smith-rates-comparison"
       ],
       "relations": [
         {
@@ -11650,6 +11662,11 @@
           "catalog": "runs",
           "id": "qec-fern-five-mc",
           "reason": "按表 III、IV 的五比特码模型抽取完整物理错误树，估算有限层阈值和删组标准误。"
+        },
+        {
+          "catalog": "runs",
+          "id": "qec-smith-rates",
+          "reason": "在独立位、相位错误下逐点选取 1 至 33 位重复码的最大速率，分别按图注与正文方向比较。"
         }
       ]
     },
@@ -13369,7 +13386,8 @@
         "fern-five-mc-comparison",
         "w-mixtures-comparison",
         "w-certificate-comparison",
-        "ed8a-joint-comparison"
+        "ed8a-joint-comparison",
+        "smith-rates-comparison"
       ],
       "relations": [
         {
@@ -14836,6 +14854,11 @@
           "catalog": "runs",
           "id": "qec-ed8a-joint",
           "reason": "以 240 个精确二项区间同时检验扩展数据图 8a 的全部 60 个比值。"
+        },
+        {
+          "catalog": "runs",
+          "id": "qec-smith-rates",
+          "reason": "在独立位、相位错误下逐点选取 1 至 33 位重复码的最大速率，分别按图注与正文方向比较。"
         }
       ]
     },
@@ -32530,7 +32553,8 @@
       "paper_id": "arxiv:quant-ph/0604107",
       "document_ids": [
         "smith-smolin-comparison",
-        "smith-outer-comparison"
+        "smith-outer-comparison",
+        "smith-rates-comparison"
       ],
       "version": "arXiv:quant-ph/0604107v2，2006-12-23",
       "reading_level": "selected-sections",
