@@ -14310,6 +14310,30 @@ Audit the actual archived binary predictions before exporting small JSON totals.
 
 
 
+## [yan_mlp_d5.py](scripts/yan_mlp_d5.py)
+
+Yan et al. Fig. 3a, Large MLP at d=5 with 100k training shots.
+
+### `percentage(y)`
+
+
+
+### `compare(metric, local)`
+
+
+
+### `check_signature(sig)`
+
+
+
+### `check_raw(folder, records, source)`
+
+Rebuild d=5 predictions from weights and the fixed author source/data.
+
+### `summarize(folder, source=None)`
+
+
+
 ## [yan_mlp_large_compare.py](scripts/yan_mlp_large_compare.py)
 
 Yan et al. Fig. 3a, leftmost Large MLP diamond. Only compare completed runs.
