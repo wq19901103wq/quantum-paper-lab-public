@@ -1,0 +1,47 @@
+{
+  "experiment": {
+    "id": "qec-smith-choi",
+    "direction": "qec",
+    "environment": ".venv",
+    "script": "scripts/smith_choi.py",
+    "scope": "第 4 页按等距演化计算双 Pauli 通道和互补通道，逐元素对照四个矩阵并检查奇点。"
+  },
+  "date": "2026-12-17",
+  "status": "passed",
+  "status_scope": "execution",
+  "exit_code": 0,
+  "paper_id": "arxiv:quant-ph/0604107",
+  "paper_reproduced": false,
+  "scope": "第 4 页按等距演化计算双 Pauli 通道和互补通道，逐元素对照四个矩阵并检查奇点。",
+  "result": "796 项中 784 项吻合。印刷降解矩阵两处符号与消元不同，Choi 矩阵相符。六点负子块及奇点核检验均支持不可降解。",
+  "limitations": "七点数值核对和原式分析限于双 Pauli 通道，不判断容量。",
+  "python": "3.11.15",
+  "dependencies": "Python standard library",
+  "command": [
+    "python3",
+    "-B",
+    "scripts/smith_choi.py",
+    "--output",
+    "replay/smith-choi/metrics.json"
+  ],
+  "test_command": [
+    "python3",
+    "-B",
+    "-m",
+    "unittest",
+    "discover",
+    "-s",
+    "tests",
+    "-p",
+    "test_smith_choi.py"
+  ],
+  "reproduction_guide": "SMITH_CHOI_COMPARISON.md",
+  "sha256": {
+    "scripts/smith_choi.py": "6bb84bb6da217b16695a10c69194891194a0b010c5d678e4d2889a5a3c1f595c",
+    "tests/test_smith_choi.py": "bbf175cc9806cdbac75602684519d363ae5f8b1dc2e3828287fe023c72d001c0",
+    "results/smith-choi-20261217/comparison.csv": "930835f1cfc3f01154140aa3a8bb0388363c91beb1827bc60fae61287da4071a",
+    "results/smith-choi-20261217/metrics.json": "448f6c58c9d9d2729aeedfc748006210c7edb7795082a1f3752b491484e09b10",
+    "results/smith-choi-20261217/protocol.md": "c1edbc750d33716e788dd5d1f835fcc229ce7bba7d0e84680a72059f6bb7d5da"
+  },
+  "source_pdf_sha256": "7a15907271d31a6351c085bebc61c8902e4c574ddae186a211aa5d6ff40ac496"
+}

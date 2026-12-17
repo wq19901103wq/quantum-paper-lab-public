@@ -1477,6 +1477,8 @@ Fern 与 Whaley 第 7 页用物理熵为 1 固定输入，再算 5 in 16 的逻�
 
 ## 模型与选模规则
 
+**把线性映射代回方程，再核对 Choi 重排。** 初稿把印刷 Choi 的第三行错移一列，还把输入为行的互补通道当作输入为列，导致 Y 的输出只有四项。回查 TeX 并要求输出九项后，奇点最大模为 0.5，独立构造的 Choi 与原文吻合。降解矩阵的两处符号差另列。 [原文对照](../directions/qec/SMITH_CHOI_COMPARISON.md) · [逐项差值](../directions/qec/results/smith-choi-20261217/comparison.csv)
+
 **跨所有允许重量共用综合征表。** 初稿按重量重置字典，会漏掉不同重量间可能的逻辑冲突。改用一个 24 位表存储从零错开始的逻辑类。另按两个块各含两错的组合数算得 81,000，与逐层失败数吻合。 [原文对照](../directions/qec/FERN_DISTANCE_COMPARISON.md) · [逐项差值](../directions/qec/results/fern-distance-20261217/comparison.csv)
 
 **先检查双边旋转保持哪个纠缠态。** 同一酉变换直接作用在两侧保持单态，换成 Φ⁺ 后第二侧要取复共轭。用理想输入即可发现表示不符，再用非对称混态与 Schmidt 纯态核对矩阵和保真度。初稿把矩阵元误差的上界也套在保真度上，逐项复跑后已分开报告。 [原文对照](../directions/qec/SHOR_TWIRL_COMPARISON.md) · [逐项差值](../directions/qec/results/shor-twirl-20261217/comparison.csv)
