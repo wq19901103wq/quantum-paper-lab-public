@@ -1,0 +1,51 @@
+{
+  "experiment": {
+    "id": "qec-shor-envelope",
+    "direction": "qec",
+    "environment": ".venv",
+    "script": "scripts/shor_envelope.py",
+    "scope": "检查图 3 中扩展块长后最高可见产率的切换，并给出长码的图内上界。"
+  },
+  "date": "2026-12-18",
+  "status": "passed",
+  "status_scope": "execution",
+  "exit_code": 0,
+  "paper_id": "arxiv:quant-ph/9604006",
+  "paper_reproduced": false,
+  "scope": "检查图 3 中扩展块长后最高可见产率的切换，并给出长码的图内上界。",
+  "result": "图 3 扩展到 40 后仍由 5、3、1 依次最高，两处交点与原图相差约 +1.05×10⁻⁶、−1.76×10⁻⁶。块长至少 41 时产率严格低于图框。",
+  "limitations": "前 40 个块长的端点比较是双精度数值结果。图 3 原有逐点比较仍为 609/832。",
+  "python": "3.11.15",
+  "dependencies": "Python standard library",
+  "command": [
+    "python3",
+    "-B",
+    "scripts/shor_envelope.py",
+    "--output",
+    "replay/shor-envelope/metrics.json"
+  ],
+  "test_command": [
+    "python3",
+    "-B",
+    "-m",
+    "unittest",
+    "discover",
+    "-s",
+    "tests",
+    "-p",
+    "test_shor_envelope.py"
+  ],
+  "reproduction_guide": "SHOR_ENVELOPE_COMPARISON.md",
+  "sha256": {
+    "scripts/shor_envelope.py": "b85a8db710e524a336cf30d8a1ca05afda169fd9442ee10b72e1098deb10ee9a",
+    "tests/test_shor_envelope.py": "e0ed28bda2456b9df6a7ae484d31765eeecb3f41e956f6b4eafc4fae3cb45318",
+    "results/shor-envelope-20261218/comparison.csv": "8ae0d6054c2d7dfbc62ecd8b2ffd1b09bc81c2f0a8672c690d1a44cc425dfc74",
+    "results/shor-envelope-20261218/metrics.json": "9d96fe371430d616e3e463d80a0d118aef5975dc8e8000b3fcc9341026e3f49a",
+    "results/shor-envelope-20261218/protocol.md": "4dd6d93ac0ca2ad60103f5022d371b4a1fdd19408f6422d72326fe14ff887652",
+    "scripts/shor_smolin.py": "5745b1dc36ddb61f99be0e47d263f2ad4c716a76939701317b92bc10c2f7033a",
+    "scripts/shor_order.py": "6818b31b3eea93c67ea6369bfe1d42102e1d2f013fdcff315fad71ec9d0add60",
+    "scripts/shor_smolin_figure.py": "406346c028e49f63de699a80d172c2982e9737cf95be9cb5dc7308d9ac16741f",
+    "scripts/cat_capacity.py": "f665914bb3917154cf1b4eea489ec523841da300f108898fd67bd086f43da01a"
+  },
+  "source_pdf_sha256": "7e4931962241af7ad0efa30807d2903a964d8e0a058a44b98571e68f7d828a0e"
+}

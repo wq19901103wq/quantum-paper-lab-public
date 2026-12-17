@@ -11516,6 +11516,26 @@ Compare Fig. 3 even-k dash midpoints with the fixed limited-spline polyline.
 
 
 
+## [shor_envelope.py](scripts/shor_envelope.py)
+
+Extend the Shor–Smolin Fig. 3 upper-envelope scan to larger block lengths.
+
+### `bisection(a, b, k1, k2)`
+
+
+
+### `tail_bound()`
+
+
+
+### `calculate()`
+
+
+
+### `main()`
+
+
+
 ## [shor_order.py](scripts/shor_order.py)
 
 Find visible Shor–Smolin Fig. 3 yield crossings and compare digitized strokes.

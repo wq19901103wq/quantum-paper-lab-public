@@ -1,6 +1,6 @@
 # 逐篇实现清单
 
-共 70 篇，626 项运行记录（含本地模拟与分析）；完整复现 5 篇。
+共 70 篇，627 项运行记录（含本地模拟与分析）；完整复现 5 篇。
 
 查跨方向的论文、方法和原文，可打开 [AI × 量子计算逐篇书目](docs/AI_QUANTUM_PAPERS.md)。本表按实现登记统计。
 
@@ -13,7 +13,7 @@
 | [原子重排](directions/rearrangement/PAPERS.md) | 10 | 85 项运行记录；完整复现 0 篇 |
 | [成像、光镊生成与读出](directions/imaging-readout/PAPERS.md) | 7 | 48 项运行记录；完整复现 0 篇 |
 | [实验控制与自动优化](directions/control/PAPERS.md) | 28 | 217 项运行记录；完整复现 1 篇 |
-| [纠错与神经解码](directions/qec/PAPERS.md) | 23 | 263 项运行记录；完整复现 4 篇 |
+| [纠错与神经解码](directions/qec/PAPERS.md) | 23 | 264 项运行记录；完整复现 4 篇 |
 | [编译与调度](directions/compilation/PAPERS.md) | 2 | 13 项运行记录；完整复现 0 篇 |
 
 状态分布：
@@ -499,6 +499,7 @@
 - [Shor–Smolin 表 II：共同二分停机诊断](directions/qec/results/shor-bisection-20261217/metrics.json)：连续根与表 II 相符 9/14。三组区间中固定轮数最多相符 12/14，按熵或产率残差首次停机均最多 11/14。 限制：数值规则仅用于排查，未确认作者采用的算法。
 - [Shor 与 Smolin 的双边异或和条件态](directions/qec/results/shor-branches-20261217/metrics.json)：表 I 的 16 种双边异或均吻合。四对分块的临界保真度为 0.810104953684，原文 0.8101。 限制：式 (6) 两个分子和式 (7) 三个右矢与振幅结果不符。图 3 仍有 223 点超差。
 - [Shor 与 Smolin 图 3 的 409 个虚线中点](directions/qec/results/shor-dashes-20261217/metrics.json)：从正产率开始时覆盖 305/409 个虚线中点，借用实线图外起点后覆盖 409/409，最大最近距离 1.58114 个坐标单位。 限制：图外起点属于几何假设，作者工作簿未取得。按同横坐标的产率比较仍为 609/832。
+- [Shor 与 Smolin 图 3：扩展块长的最优产率](directions/qec/results/shor-envelope-20261218/metrics.json)：图 3 扩展到 40 后仍由 5、3、1 依次最高，两处交点与原图相差约 +1.05×10⁻⁶、−1.76×10⁻⁶。块长至少 41 时产率严格低于图框。 限制：前 40 个块长的端点比较是双精度数值结果。图 3 原有逐点比较仍为 609/832。
 - [Shor 与 Smolin：第 13 页图 3 曲线次序与交叉](directions/qec/results/shor-order-20261217/metrics.json)：图注右端自上而下 k=1…7。在原图共用位置 x=2031 和解析右端均吻合。两处最高产率切换的横坐标差约 +1.05×10⁻⁶、−1.76×10⁻⁶。 限制：七条曲线共找到 16 个可见变号交点，未排除相切。虚线在右边框没有采样，逐点通过数仍为 609/832。
 - [Shor 与 Smolin，分块纯化的保真度阈值](directions/qec/results/shor-smolin-20261217/metrics.json)：表 II 通过 9/14 项。块长 5 的阈值最低，为 0.809643912。图 3 的七条曲线共通过 609/832 点。 限制：5 个阈值超差，统一向上取整也不能还原全表。原始工作簿未确认，图 3 仍有 223 点超差。
 - [Shor–Smolin 图 3 后续实线折点诊断](directions/qec/results/shor-spline-20261217/metrics.json)：普通样条精确命中 320 点，限幅并在半整数向下取整时命中 380 点。原图产率仍为 609/832。 限制：额外量化到 1/32 后命中 381 点，但属事后假设。未取得原作图程序，虚线未纳入本次诊断。

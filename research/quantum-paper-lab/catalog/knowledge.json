@@ -7475,6 +7475,17 @@
         "quantum-machine-learning",
         "reproduction-methods"
       ]
+    },
+    {
+      "id": "shor-envelope-comparison",
+      "path": "directions/qec/SHOR_ENVELOPE_COMPARISON.md",
+      "title": "Shor 与 Smolin 图 3：扩展块长的最优产率",
+      "category": "implementation",
+      "summary": "检查图 3 中扩展块长后最高可见产率的切换，并给出长码的图内上界。",
+      "topic_ids": [
+        "noise-qec",
+        "reproduction-methods"
+      ]
     }
   ],
   "search_goal_groups": [
@@ -11524,7 +11535,8 @@
         "colmenarez-residues-comparison",
         "smith-transitions-comparison",
         "bdsw-alice-comparison",
-        "zen-joint-recovery-comparison"
+        "zen-joint-recovery-comparison",
+        "shor-envelope-comparison"
       ],
       "relations": [
         {
@@ -12526,6 +12538,11 @@
           "catalog": "runs",
           "id": "qec-zen-joint-recovery",
           "reason": "图 9a 与图 9b 共用一张恢复表时，联合比较 144 类图 8e 门序与全部 65,536 张表。"
+        },
+        {
+          "catalog": "runs",
+          "id": "qec-shor-envelope",
+          "reason": "检查图 3 中扩展块长后最高可见产率的切换，并给出长码的图内上界。"
         }
       ]
     },
@@ -14311,7 +14328,8 @@
         "smith-transitions-comparison",
         "bdsw-alice-comparison",
         "zen-joint-recovery-comparison",
-        "fujii-spread-comparison"
+        "fujii-spread-comparison",
+        "shor-envelope-comparison"
       ],
       "relations": [
         {
@@ -16048,6 +16066,11 @@
           "catalog": "runs",
           "id": "control-fujii-spread",
           "reason": "按图 8 的 20 个随机系统逐格比较标准差，并用六点均方根误差下界检查缺失点的影响。"
+        },
+        {
+          "catalog": "runs",
+          "id": "qec-shor-envelope",
+          "reason": "检查图 3 中扩展块长后最高可见产率的切换，并给出长码的图内上界。"
         }
       ]
     },
@@ -33932,7 +33955,8 @@
         "shor-dashes-comparison",
         "shor-twirl-comparison",
         "shor-order-comparison",
-        "shor-bisection-comparison"
+        "shor-bisection-comparison",
+        "shor-envelope-comparison"
       ],
       "version": "arXiv:quant-ph/9604006v2，1996-04-12",
       "reading_level": "selected-sections",

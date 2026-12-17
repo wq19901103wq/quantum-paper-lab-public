@@ -1583,6 +1583,8 @@ Fern 与 Whaley 第 7 页用物理熵为 1 固定输入，再算 5 in 16 的逻�
 
 ## 如何缩小枚举规模和证明边界
 
+**看得到的最优值和正产率阈值分开比较。** Shor 与 Smolin 的阈值排序无法推出正产率的高低。用二元熵的弦给长码产率求上界后，块长至少 41 的产率至多约 2.21×10⁻⁷，低于图 3 下缘。较短码按单调性对比相邻网格区间的相反端点。 [原文对照](../directions/qec/SHOR_ENVELOPE_COMPARISON.md) · [逐项差值](../directions/qec/results/shor-envelope-20261218/comparison.csv)
+
 **在未舍入的根处比较所有码长。** 表 VI 将上限从 256 扩到 512 后，八行均未出现更好的外码长。初稿可能把残差略大于零的参照长度既剔除又补回。现单独保留参照并逐行检查区间无重叠且覆盖全部长度。级数余项界不涵盖浮点舍入和 512 以外的码长。 [原文对照](../directions/qec/FERN_OUTER_TAIL_COMPARISON.md) · [逐项差值](../directions/qec/results/fern-outer-tail-20261217/comparison.csv)
 
 **比较编码电路时保留全部辅助位输入。** 初稿把 32 列算符乘以 16 行码基，较短向量截断了配对，误报九个解。补成 I₂ ⊗ V 并拒绝维度不合的乘法后，52 种单端点改动仅一项恢复图 8b 等式。另用收缩后的两支 K± 乘 V，得到同一项。 [原文对照](../directions/qec/MEK_WIRING_COMPARISON.md) · [逐项差值](../directions/qec/results/mek-wiring-20261217/comparison.csv)
