@@ -1,0 +1,666 @@
+{
+  "paper": "Duan & Kimble, PRL 90, 253601 (2003), Eqs. (5)-(6)",
+  "scope": "conditional on one photon from each of N pulses; uniform lossless coupling; not absolute success rate",
+  "tolerance": 1e-10,
+  "n_range": [
+    2,
+    12
+  ],
+  "derivation": {
+    "target_polynomial": "1 + r*x^N",
+    "root_multiplicity": "N distinct simple roots for r != 0",
+    "root_radius": "r^(-1/N)",
+    "record_complement": "Each pulse selects one of two orthogonal output rows; for unequal endpoint amplitudes the row magnitudes change, lifting GHZ record degeneracy.",
+    "ghz_acceptance": "odd N: only h^N; even N: 2^(N/2) records",
+    "ghz_success_probability": "2^(1-N)*c_N/(N+1), c_N=1 for odd N and 2^(N/2) for even N",
+    "unequal_acceptance": "r=2: only h^N for every N",
+    "unequal_success_probability": "5/((N+1)*(1+2^(2/N))^N)"
+  },
+  "maxima": {
+    "ghz_formula_absolute_error": 2.7755575615628914e-17,
+    "unequal_formula_absolute_error": 2.7755575615628914e-17,
+    "ghz_total_probability_error": 1.5987211554602254e-14,
+    "unequal_total_probability_error": 5.773159728050814e-15,
+    "baseline_fixed_probability_error": 1.1102230246251565e-16
+  },
+  "all_checks_passed": true,
+  "rows": [
+    {
+      "n": 2,
+      "ghz": {
+        "accepted_count": 2,
+        "accepted_records": [
+          "hh",
+          "vv"
+        ],
+        "success_probability": 0.3333333333333333,
+        "fixed_h_probability": 0.16666666666666666,
+        "fixed_h_fidelity": 0.9999999999999998,
+        "max_fidelity": 0.9999999999999998,
+        "total_probability": 1.0,
+        "classification_error": 2.220446049250313e-16
+      },
+      "unequal_D0_plus_2DN": {
+        "accepted_count": 1,
+        "accepted_records": [
+          "hh"
+        ],
+        "success_probability": 0.18518518518518517,
+        "fixed_h_probability": 0.18518518518518517,
+        "fixed_h_fidelity": 1.0,
+        "max_fidelity": 1.0,
+        "total_probability": 0.9999999999999998,
+        "classification_error": 0.0
+      },
+      "dicke_baseline_ghz": {
+        "fixed_h_probability": 0.33333333333333337,
+        "max_fidelity": 0.5,
+        "accepted_count": 0,
+        "success_probability": 0,
+        "total_probability": 1.0
+      },
+      "dicke_baseline_unequal": {
+        "fixed_h_probability": 0.33333333333333337,
+        "max_fidelity": 0.8000000000000002,
+        "accepted_count": 0,
+        "success_probability": 0,
+        "total_probability": 1.0
+      },
+      "ghz_formula_success_probability": 0.3333333333333333,
+      "ghz_formula_absolute_error": 0.0,
+      "unequal_formula_success_probability": 0.18518518518518517,
+      "unequal_formula_absolute_error": 0.0,
+      "ghz_predicted_fixed_h": 0.16666666666666666,
+      "dicke_predicted_fixed_h": 0.3333333333333333
+    },
+    {
+      "n": 3,
+      "ghz": {
+        "accepted_count": 1,
+        "accepted_records": [
+          "hhh"
+        ],
+        "success_probability": 0.062499999999999986,
+        "fixed_h_probability": 0.062499999999999986,
+        "fixed_h_fidelity": 0.9999999999999998,
+        "max_fidelity": 0.9999999999999998,
+        "total_probability": 1.0,
+        "classification_error": 2.220446049250313e-16
+      },
+      "unequal_D0_plus_2DN": {
+        "accepted_count": 1,
+        "accepted_records": [
+          "hhh"
+        ],
+        "success_probability": 0.07216369492593709,
+        "fixed_h_probability": 0.07216369492593709,
+        "fixed_h_fidelity": 1.0,
+        "max_fidelity": 1.0,
+        "total_probability": 1.0,
+        "classification_error": 0.0
+      },
+      "dicke_baseline_ghz": {
+        "fixed_h_probability": 0.2499999999999999,
+        "max_fidelity": 0.5,
+        "accepted_count": 0,
+        "success_probability": 0,
+        "total_probability": 0.9999999999999999
+      },
+      "dicke_baseline_unequal": {
+        "fixed_h_probability": 0.2499999999999999,
+        "max_fidelity": 0.8000000000000002,
+        "accepted_count": 0,
+        "success_probability": 0,
+        "total_probability": 0.9999999999999999
+      },
+      "ghz_formula_success_probability": 0.0625,
+      "ghz_formula_absolute_error": 1.3877787807814457e-17,
+      "unequal_formula_success_probability": 0.07216369492593712,
+      "unequal_formula_absolute_error": 2.7755575615628914e-17,
+      "ghz_predicted_fixed_h": 0.0625,
+      "dicke_predicted_fixed_h": 0.25
+    },
+    {
+      "n": 4,
+      "ghz": {
+        "accepted_count": 4,
+        "accepted_records": [
+          "hhhh",
+          "hvhv",
+          "vhvh",
+          "vvvv"
+        ],
+        "success_probability": 0.09999999999999998,
+        "fixed_h_probability": 0.024999999999999994,
+        "fixed_h_fidelity": 1.0,
+        "max_fidelity": 1.0,
+        "total_probability": 1.0,
+        "classification_error": 0.0
+      },
+      "unequal_D0_plus_2DN": {
+        "accepted_count": 1,
+        "accepted_records": [
+          "hhhh"
+        ],
+        "success_probability": 0.029437251522859424,
+        "fixed_h_probability": 0.029437251522859424,
+        "fixed_h_fidelity": 1.0,
+        "max_fidelity": 1.0,
+        "total_probability": 1.0,
+        "classification_error": 0.0
+      },
+      "dicke_baseline_ghz": {
+        "fixed_h_probability": 0.19999999999999998,
+        "max_fidelity": 0.5,
+        "accepted_count": 0,
+        "success_probability": 0,
+        "total_probability": 1.0
+      },
+      "dicke_baseline_unequal": {
+        "fixed_h_probability": 0.19999999999999998,
+        "max_fidelity": 0.8000000000000002,
+        "accepted_count": 0,
+        "success_probability": 0,
+        "total_probability": 1.0
+      },
+      "ghz_formula_success_probability": 0.1,
+      "ghz_formula_absolute_error": 2.7755575615628914e-17,
+      "unequal_formula_success_probability": 0.02943725152285942,
+      "unequal_formula_absolute_error": 3.469446951953614e-18,
+      "ghz_predicted_fixed_h": 0.025,
+      "dicke_predicted_fixed_h": 0.2
+    },
+    {
+      "n": 5,
+      "ghz": {
+        "accepted_count": 1,
+        "accepted_records": [
+          "hhhhh"
+        ],
+        "success_probability": 0.010416666666666671,
+        "fixed_h_probability": 0.010416666666666671,
+        "fixed_h_fidelity": 1.0,
+        "max_fidelity": 1.0,
+        "total_probability": 1.0000000000000004,
+        "classification_error": 0.0
+      },
+      "unequal_D0_plus_2DN": {
+        "accepted_count": 1,
+        "accepted_records": [
+          "hhhhh"
+        ],
+        "success_probability": 0.012411934177205475,
+        "fixed_h_probability": 0.012411934177205475,
+        "fixed_h_fidelity": 1.0000000000000002,
+        "max_fidelity": 1.0000000000000002,
+        "total_probability": 0.9999999999999992,
+        "classification_error": 2.220446049250313e-16
+      },
+      "dicke_baseline_ghz": {
+        "fixed_h_probability": 0.1666666666666667,
+        "max_fidelity": 0.5000000000000001,
+        "accepted_count": 0,
+        "success_probability": 0,
+        "total_probability": 1.0000000000000004
+      },
+      "dicke_baseline_unequal": {
+        "fixed_h_probability": 0.1666666666666667,
+        "max_fidelity": 0.8,
+        "accepted_count": 0,
+        "success_probability": 0,
+        "total_probability": 1.0000000000000004
+      },
+      "ghz_formula_success_probability": 0.010416666666666666,
+      "ghz_formula_absolute_error": 5.204170427930421e-18,
+      "unequal_formula_success_probability": 0.012411934177205479,
+      "unequal_formula_absolute_error": 3.469446951953614e-18,
+      "ghz_predicted_fixed_h": 0.010416666666666666,
+      "dicke_predicted_fixed_h": 0.16666666666666666
+    },
+    {
+      "n": 6,
+      "ghz": {
+        "accepted_count": 8,
+        "accepted_records": [
+          "hhhhhh",
+          "hhvhhv",
+          "hvhhvh",
+          "hvvhvv",
+          "vhhvhh",
+          "vhvvhv",
+          "vvhvvh",
+          "vvvvvv"
+        ],
+        "success_probability": 0.03571428571428569,
+        "fixed_h_probability": 0.0044642857142857114,
+        "fixed_h_fidelity": 1.0000000000000002,
+        "max_fidelity": 1.0000000000000002,
+        "total_probability": 1.0,
+        "classification_error": 2.220446049250313e-16
+      },
+      "unequal_D0_plus_2DN": {
+        "accepted_count": 1,
+        "accepted_records": [
+          "hhhhhh"
+        ],
+        "success_probability": 0.005361821601464533,
+        "fixed_h_probability": 0.005361821601464533,
+        "fixed_h_fidelity": 1.0000000000000002,
+        "max_fidelity": 1.0000000000000002,
+        "total_probability": 0.9999999999999994,
+        "classification_error": 2.220446049250313e-16
+      },
+      "dicke_baseline_ghz": {
+        "fixed_h_probability": 0.14285714285714282,
+        "max_fidelity": 0.5,
+        "accepted_count": 0,
+        "success_probability": 0,
+        "total_probability": 0.9999999999999993
+      },
+      "dicke_baseline_unequal": {
+        "fixed_h_probability": 0.14285714285714282,
+        "max_fidelity": 0.8000000000000002,
+        "accepted_count": 0,
+        "success_probability": 0,
+        "total_probability": 0.9999999999999993
+      },
+      "ghz_formula_success_probability": 0.03571428571428571,
+      "ghz_formula_absolute_error": 2.0816681711721685e-17,
+      "unequal_formula_success_probability": 0.005361821601464532,
+      "unequal_formula_absolute_error": 8.673617379884035e-19,
+      "ghz_predicted_fixed_h": 0.004464285714285714,
+      "dicke_predicted_fixed_h": 0.14285714285714285
+    },
+    {
+      "n": 7,
+      "ghz": {
+        "accepted_count": 1,
+        "accepted_records": [
+          "hhhhhhh"
+        ],
+        "success_probability": 0.001953125,
+        "fixed_h_probability": 0.001953125,
+        "fixed_h_fidelity": 1.0,
+        "max_fidelity": 1.0,
+        "total_probability": 1.0000000000000004,
+        "classification_error": 0.0
+      },
+      "unequal_D0_plus_2DN": {
+        "accepted_count": 1,
+        "accepted_records": [
+          "hhhhhhh"
+        ],
+        "success_probability": 0.0023591752061097597,
+        "fixed_h_probability": 0.0023591752061097597,
+        "fixed_h_fidelity": 0.9999999999999999,
+        "max_fidelity": 0.9999999999999999,
+        "total_probability": 0.9999999999999999,
+        "classification_error": 1.1102230246251565e-16
+      },
+      "dicke_baseline_ghz": {
+        "fixed_h_probability": 0.125,
+        "max_fidelity": 0.5000000000000001,
+        "accepted_count": 0,
+        "success_probability": 0,
+        "total_probability": 0.9999999999999987
+      },
+      "dicke_baseline_unequal": {
+        "fixed_h_probability": 0.125,
+        "max_fidelity": 0.8000000000000002,
+        "accepted_count": 0,
+        "success_probability": 0,
+        "total_probability": 0.9999999999999987
+      },
+      "ghz_formula_success_probability": 0.001953125,
+      "ghz_formula_absolute_error": 0.0,
+      "unequal_formula_success_probability": 0.0023591752061097636,
+      "unequal_formula_absolute_error": 3.903127820947816e-18,
+      "ghz_predicted_fixed_h": 0.001953125,
+      "dicke_predicted_fixed_h": 0.125
+    },
+    {
+      "n": 8,
+      "ghz": {
+        "accepted_count": 16,
+        "accepted_records": [
+          "hhhhhhhh",
+          "hhhvhhhv",
+          "hhvhhhvh",
+          "hhvvhhvv",
+          "hvhhhvhh",
+          "hvhvhvhv",
+          "hvvhhvvh",
+          "hvvvhvvv",
+          "vhhhvhhh",
+          "vhhvvhhv",
+          "vhvhvhvh",
+          "vhvvvhvv",
+          "vvhhvvhh",
+          "vvhvvvhv",
+          "vvvhvvvh",
+          "vvvvvvvv"
+        ],
+        "success_probability": 0.013888888888888883,
+        "fixed_h_probability": 0.0008680555555555553,
+        "fixed_h_fidelity": 1.0000000000000002,
+        "max_fidelity": 1.0000000000000004,
+        "total_probability": 0.9999999999999982,
+        "classification_error": 4.440892098500626e-16
+      },
+      "unequal_D0_plus_2DN": {
+        "accepted_count": 1,
+        "accepted_records": [
+          "hhhhhhhh"
+        ],
+        "success_probability": 0.0010530104650756378,
+        "fixed_h_probability": 0.0010530104650756378,
+        "fixed_h_fidelity": 0.9999999999999999,
+        "max_fidelity": 0.9999999999999999,
+        "total_probability": 1.0000000000000013,
+        "classification_error": 1.1102230246251565e-16
+      },
+      "dicke_baseline_ghz": {
+        "fixed_h_probability": 0.11111111111111115,
+        "max_fidelity": 0.5000000000000001,
+        "accepted_count": 0,
+        "success_probability": 0,
+        "total_probability": 0.999999999999998
+      },
+      "dicke_baseline_unequal": {
+        "fixed_h_probability": 0.11111111111111115,
+        "max_fidelity": 0.8000000000000002,
+        "accepted_count": 0,
+        "success_probability": 0,
+        "total_probability": 0.999999999999998
+      },
+      "ghz_formula_success_probability": 0.013888888888888888,
+      "ghz_formula_absolute_error": 5.204170427930421e-18,
+      "unequal_formula_success_probability": 0.0010530104650756367,
+      "unequal_formula_absolute_error": 1.0842021724855044e-18,
+      "ghz_predicted_fixed_h": 0.0008680555555555555,
+      "dicke_predicted_fixed_h": 0.1111111111111111
+    },
+    {
+      "n": 9,
+      "ghz": {
+        "accepted_count": 1,
+        "accepted_records": [
+          "hhhhhhhhh"
+        ],
+        "success_probability": 0.0003906249999999998,
+        "fixed_h_probability": 0.0003906249999999998,
+        "fixed_h_fidelity": 1.0,
+        "max_fidelity": 1.0,
+        "total_probability": 1.0000000000000013,
+        "classification_error": 0.0
+      },
+      "unequal_D0_plus_2DN": {
+        "accepted_count": 1,
+        "accepted_records": [
+          "hhhhhhhhh"
+        ],
+        "success_probability": 0.00047543305490059567,
+        "fixed_h_probability": 0.00047543305490059567,
+        "fixed_h_fidelity": 1.0000000000000002,
+        "max_fidelity": 1.0000000000000002,
+        "total_probability": 1.0000000000000022,
+        "classification_error": 2.220446049250313e-16
+      },
+      "dicke_baseline_ghz": {
+        "fixed_h_probability": 0.09999999999999995,
+        "max_fidelity": 0.5000000000000001,
+        "accepted_count": 0,
+        "success_probability": 0,
+        "total_probability": 0.9999999999999974
+      },
+      "dicke_baseline_unequal": {
+        "fixed_h_probability": 0.09999999999999995,
+        "max_fidelity": 0.8000000000000002,
+        "accepted_count": 0,
+        "success_probability": 0,
+        "total_probability": 0.9999999999999974
+      },
+      "ghz_formula_success_probability": 0.000390625,
+      "ghz_formula_absolute_error": 2.168404344971009e-19,
+      "unequal_formula_success_probability": 0.00047543305490059545,
+      "unequal_formula_absolute_error": 2.168404344971009e-19,
+      "ghz_predicted_fixed_h": 0.000390625,
+      "dicke_predicted_fixed_h": 0.1
+    },
+    {
+      "n": 10,
+      "ghz": {
+        "accepted_count": 32,
+        "accepted_records": [
+          "hhhhhhhhhh",
+          "hhhhvhhhhv",
+          "hhhvhhhhvh",
+          "hhhvvhhhvv",
+          "hhvhhhhvhh",
+          "hhvhvhhvhv",
+          "hhvvhhhvvh",
+          "hhvvvhhvvv",
+          "hvhhhhvhhh",
+          "hvhhvhvhhv",
+          "hvhvhhvhvh",
+          "hvhvvhvhvv",
+          "hvvhhhvvhh",
+          "hvvhvhvvhv",
+          "hvvvhhvvvh",
+          "hvvvvhvvvv",
+          "vhhhhvhhhh",
+          "vhhhvvhhhv",
+          "vhhvhvhhvh",
+          "vhhvvvhhvv",
+          "vhvhhvhvhh",
+          "vhvhvvhvhv",
+          "vhvvhvhvvh",
+          "vhvvvvhvvv",
+          "vvhhhvvhhh",
+          "vvhhvvvhhv",
+          "vvhvhvvhvh",
+          "vvhvvvvhvv",
+          "vvvhhvvvhh",
+          "vvvhvvvvhv",
+          "vvvvhvvvvh",
+          "vvvvvvvvvv"
+        ],
+        "success_probability": 0.005681818181818178,
+        "fixed_h_probability": 0.00017755681818181813,
+        "fixed_h_fidelity": 0.9999999999999997,
+        "max_fidelity": 1.0000000000000002,
+        "total_probability": 1.0000000000000002,
+        "classification_error": 4.440892098500626e-16
+      },
+      "unequal_D0_plus_2DN": {
+        "accepted_count": 1,
+        "accepted_records": [
+          "hhhhhhhhhh"
+        ],
+        "success_probability": 0.0002166819851453302,
+        "fixed_h_probability": 0.0002166819851453302,
+        "fixed_h_fidelity": 1.0,
+        "max_fidelity": 1.0,
+        "total_probability": 1.0000000000000004,
+        "classification_error": 0.0
+      },
+      "dicke_baseline_ghz": {
+        "fixed_h_probability": 0.0909090909090909,
+        "max_fidelity": 0.49999999999999994,
+        "accepted_count": 0,
+        "success_probability": 0,
+        "total_probability": 0.9999999999999978
+      },
+      "dicke_baseline_unequal": {
+        "fixed_h_probability": 0.0909090909090909,
+        "max_fidelity": 0.8000000000000002,
+        "accepted_count": 0,
+        "success_probability": 0,
+        "total_probability": 0.9999999999999978
+      },
+      "ghz_formula_success_probability": 0.005681818181818182,
+      "ghz_formula_absolute_error": 4.336808689942018e-18,
+      "unequal_formula_success_probability": 0.00021668198514533015,
+      "unequal_formula_absolute_error": 5.421010862427522e-20,
+      "ghz_predicted_fixed_h": 0.0001775568181818182,
+      "dicke_predicted_fixed_h": 0.09090909090909091
+    },
+    {
+      "n": 11,
+      "ghz": {
+        "accepted_count": 1,
+        "accepted_records": [
+          "hhhhhhhhhhh"
+        ],
+        "success_probability": 8.138020833333304e-05,
+        "fixed_h_probability": 8.138020833333304e-05,
+        "fixed_h_fidelity": 0.9999999999999999,
+        "max_fidelity": 0.9999999999999999,
+        "total_probability": 0.9999999999999926,
+        "classification_error": 1.1102230246251565e-16
+      },
+      "unequal_D0_plus_2DN": {
+        "accepted_count": 1,
+        "accepted_records": [
+          "hhhhhhhhhhh"
+        ],
+        "success_probability": 9.952922481103265e-05,
+        "fixed_h_probability": 9.952922481103265e-05,
+        "fixed_h_fidelity": 1.0000000000000002,
+        "max_fidelity": 1.0000000000000002,
+        "total_probability": 1.0000000000000058,
+        "classification_error": 2.220446049250313e-16
+      },
+      "dicke_baseline_ghz": {
+        "fixed_h_probability": 0.0833333333333334,
+        "max_fidelity": 0.5,
+        "accepted_count": 0,
+        "success_probability": 0,
+        "total_probability": 0.9999999999999832
+      },
+      "dicke_baseline_unequal": {
+        "fixed_h_probability": 0.0833333333333334,
+        "max_fidelity": 0.8000000000000002,
+        "accepted_count": 0,
+        "success_probability": 0,
+        "total_probability": 0.9999999999999832
+      },
+      "ghz_formula_success_probability": 8.138020833333333e-05,
+      "ghz_formula_absolute_error": 2.846030702774449e-19,
+      "unequal_formula_success_probability": 9.952922481103254e-05,
+      "unequal_formula_absolute_error": 1.0842021724855044e-19,
+      "ghz_predicted_fixed_h": 8.138020833333333e-05,
+      "dicke_predicted_fixed_h": 0.08333333333333333
+    },
+    {
+      "n": 12,
+      "ghz": {
+        "accepted_count": 64,
+        "accepted_records": [
+          "hhhhhhhhhhhh",
+          "hhhhhvhhhhhv",
+          "hhhhvhhhhhvh",
+          "hhhhvvhhhhvv",
+          "hhhvhhhhhvhh",
+          "hhhvhvhhhvhv",
+          "hhhvvhhhhvvh",
+          "hhhvvvhhhvvv",
+          "hhvhhhhhvhhh",
+          "hhvhhvhhvhhv",
+          "hhvhvhhhvhvh",
+          "hhvhvvhhvhvv",
+          "hhvvhhhhvvhh",
+          "hhvvhvhhvvhv",
+          "hhvvvhhhvvvh",
+          "hhvvvvhhvvvv",
+          "hvhhhhhvhhhh",
+          "hvhhhvhvhhhv",
+          "hvhhvhhvhhvh",
+          "hvhhvvhvhhvv",
+          "hvhvhhhvhvhh",
+          "hvhvhvhvhvhv",
+          "hvhvvhhvhvvh",
+          "hvhvvvhvhvvv",
+          "hvvhhhhvvhhh",
+          "hvvhhvhvvhhv",
+          "hvvhvhhvvhvh",
+          "hvvhvvhvvhvv",
+          "hvvvhhhvvvhh",
+          "hvvvhvhvvvhv",
+          "hvvvvhhvvvvh",
+          "hvvvvvhvvvvv",
+          "vhhhhhvhhhhh",
+          "vhhhhvvhhhhv",
+          "vhhhvhvhhhvh",
+          "vhhhvvvhhhvv",
+          "vhhvhhvhhvhh",
+          "vhhvhvvhhvhv",
+          "vhhvvhvhhvvh",
+          "vhhvvvvhhvvv",
+          "vhvhhhvhvhhh",
+          "vhvhhvvhvhhv",
+          "vhvhvhvhvhvh",
+          "vhvhvvvhvhvv",
+          "vhvvhhvhvvhh",
+          "vhvvhvvhvvhv",
+          "vhvvvhvhvvvh",
+          "vhvvvvvhvvvv",
+          "vvhhhhvvhhhh",
+          "vvhhhvvvhhhv",
+          "vvhhvhvvhhvh",
+          "vvhhvvvvhhvv",
+          "vvhvhhvvhvhh",
+          "vvhvhvvvhvhv",
+          "vvhvvhvvhvvh",
+          "vvhvvvvvhvvv",
+          "vvvhhhvvvhhh",
+          "vvvhhvvvvhhv",
+          "vvvhvhvvvhvh",
+          "vvvhvvvvvhvv",
+          "vvvvhhvvvvhh",
+          "vvvvhvvvvvhv",
+          "vvvvvhvvvvvh",
+          "vvvvvvvvvvvv"
+        ],
+        "success_probability": 0.002403846153846136,
+        "fixed_h_probability": 3.756009615384587e-05,
+        "fixed_h_fidelity": 1.0,
+        "max_fidelity": 1.0000000000000007,
+        "total_probability": 0.999999999999984,
+        "classification_error": 6.661338147750939e-16
+      },
+      "unequal_D0_plus_2DN": {
+        "accepted_count": 1,
+        "accepted_records": [
+          "hhhhhhhhhhhh"
+        ],
+        "success_probability": 4.6020088711448265e-05,
+        "fixed_h_probability": 4.6020088711448265e-05,
+        "fixed_h_fidelity": 1.0,
+        "max_fidelity": 1.0,
+        "total_probability": 1.0000000000000022,
+        "classification_error": 0.0
+      },
+      "dicke_baseline_ghz": {
+        "fixed_h_probability": 0.07692307692307694,
+        "max_fidelity": 0.5000000000000001,
+        "accepted_count": 0,
+        "success_probability": 0,
+        "total_probability": 1.000000000000042
+      },
+      "dicke_baseline_unequal": {
+        "fixed_h_probability": 0.07692307692307694,
+        "max_fidelity": 0.8,
+        "accepted_count": 0,
+        "success_probability": 0,
+        "total_probability": 1.000000000000042
+      },
+      "ghz_formula_success_probability": 0.002403846153846154,
+      "ghz_formula_absolute_error": 1.7780915628762273e-17,
+      "unequal_formula_success_probability": 4.602008871144813e-05,
+      "unequal_formula_absolute_error": 1.3552527156068805e-19,
+      "ghz_predicted_fixed_h": 3.7560096153846156e-05,
+      "dicke_predicted_fixed_h": 0.07692307692307693
+    }
+  ]
+}

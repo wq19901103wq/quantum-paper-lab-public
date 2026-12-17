@@ -1477,6 +1477,8 @@ Fern 与 Whaley 第 7 页用物理熵为 1 固定输入，再算 5 in 16 的逻�
 
 ## 模型与选模规则
 
+**用非对称目标查基底约定。** 初稿把多项式的常数项和一次项依次送入旋转行，实际第一项才增加 0 态粒子数。全 h 未能制得非等幅指定态，暴露了端点颠倒。换成正确顺序后检查全部记录，奇偶 N 的非等幅目标均只接受全 h。 [原文对照](../directions/control/DUAN_GHZ_COUNTS_COMPARISON.md) · [逐项差值](../directions/control/results/duan-ghz-counts-20261217/comparison.csv)
+
 **找净率交点前保留每轮耗损。** 每轮都乘以接受概率的一半，才能比较不同停止轮数。初稿把图 9 两个框外点计入且未还原采样网格，已按旧协议排除并改为同时检查横纵坐标。另保留超过旧表比较容差的 16 项，按原显示精度均可解释。 [原文对照](../directions/qec/BDSW_SWITCHES_COMPARISON.md) · [逐项差值](../directions/qec/results/bdsw-switches-20261217/comparison.csv)
 
 **按完整探测向量查泛化。** 三次选模都已取到各自最低错误率。原始样本摘要核对后，按训练中是否见过相同向量分组，再按各组样本量还原原始 LER。码距 5 选模时未见向量占 91.286%，不能照搬码距 3 的表现，也不能把自然重复视为泄漏。 [原文对照](../directions/qec/YAN_COVERAGE_COMPARISON.md) · [逐项差值](../directions/qec/results/yan-coverage-20261217/comparison.csv)
