@@ -1585,6 +1585,8 @@ Fern 与 Whaley 第 7 页用物理熵为 1 固定输入，再算 5 in 16 的逻�
 
 ## 同时核对多个约束
 
+**先从直接读数给出下界，再代回整条队列。** 图 8 的两个超差边界共用第 11 包的到达时刻。初稿将包序号 11 写成时间戳，按逐包记录改为 14。将同一时间戳的约束取交集后，仅提前 1.900217 μs 即可同时满足两条队列的全部边界，稍往回移就再次超差。 [原文对照](../directions/rearrangement/ATOMFLOW_ARRIVALS_COMPARISON.md) · [逐项差值](../directions/rearrangement/results/atomflow-arrivals-20261217/comparison.csv)
+
 **把互为倒数的两个印数同时比较。** 五原子改用 11 个脉冲，按原式平均轮数在容差内但概率超差。按路径计数恰好相反。将占用概率按水平点击数展开，用每一项的单调性确定停止位置后，穷举 124 个模型与脉冲数组合，五原子没有共同解。 [原文对照](../directions/control/DUAN_PULSES_COMPARISON.md) · [逐项差值](../directions/control/results/duan-pulses-20261217/comparison.csv)
 
 **分清能构造的值与最小值。** 初稿固定左右两块的轻重次序，遗漏反射率镜像分支。交换两块，并在单激发向量已对齐后用块内双激发补足剩余概率，能让构造值逐段达到混态下界。解析反解后仍须用论文固定反射率比较。 [原文对照](../directions/control/W_REFLECTIVITY_COMPARISON.md) · [逐项差值](../directions/control/results/w-reflectivity-20261217/comparison.csv)
