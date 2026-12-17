@@ -1,0 +1,48 @@
+{
+  "experiment": {
+    "id": "qec-mek-repaired",
+    "direction": "qec",
+    "environment": ".venv",
+    "script": "scripts/mek_repaired.py",
+    "scope": "按图 8b 定位的 CZ 端点修订，核对图 4 单轮与第 III 节的完整概率多项式"
+  },
+  "date": "2026-12-17",
+  "status": "passed",
+  "status_scope": "execution",
+  "exit_code": 0,
+  "paper_id": "arxiv:1204.4221",
+  "paper_reproduced": false,
+  "scope": "按图 8b 定位的 CZ 端点修订，核对图 4 单轮与第 III 节的完整概率多项式",
+  "result": "修订后 1,024 种掩码均与图 4 相符，正文幂基系数最大差 1.14×10⁻¹²。p=0.01 单输出条件错误率为 0.00093370526127，差 +4.34×10⁻¹⁹。",
+  "limitations": "修订端点是本地假设。未修改印刷版本，作者实际使用的电路仍不明。",
+  "python": "3.11.15",
+  "dependencies": "Python standard library",
+  "command": [
+    "python3",
+    "-B",
+    "scripts/mek_repaired.py",
+    "--output",
+    "replay/mek-repaired/metrics.json"
+  ],
+  "test_command": [
+    "python3",
+    "-B",
+    "-m",
+    "unittest",
+    "discover",
+    "-s",
+    "tests",
+    "-p",
+    "test_mek_repaired.py"
+  ],
+  "reproduction_guide": "MEK_REPAIRED_COMPARISON.md",
+  "sha256": {
+    "scripts/mek_repaired.py": "ac1eec8967ae2ad8837faa14e4a80c78c5f7721a173cec492b9d6f1256f040fc",
+    "tests/test_mek_repaired.py": "5c8162774a7f18840a68830a22d30205f7dc18be8e8a258466787bda588b4ce0",
+    "results/mek-repaired-20261217/comparison.csv": "e193607b42e2841a1b0a168b692a7a28a88188dd2a3233aa23660f504e29f087",
+    "results/mek-repaired-20261217/metrics.json": "fa61b6affddb52a13b961fc9587a72e56ededc49a0639ebe6ff47cb32add7ccd",
+    "results/mek-repaired-20261217/protocol.md": "9e53319e1913dd115f4a085375970224def71a1b7abab14d1f9b1b7a51743730",
+    "scripts/mek_identities.py": "27abbcbafd529dbf96b66e4f5fc620cd56662c11c0f8f3baca95b7a006a57a4e",
+    "scripts/mek_postselection.py": "600d1c985c10dcac0709e8673d867ea0c1df84001d802ad4647892c0e826a14c"
+  }
+}

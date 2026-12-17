@@ -10040,6 +10040,34 @@ Exhaustive ten-resource comparison of printed Fig. 8b circuit 3 and Fig. 4.
 
 
 
+## [mek_repaired.py](scripts/mek_repaired.py)
+
+Exhaustive Fig. 4 embedding with only the located Fig. 8b CZ endpoint fixed.
+
+### `to_weight_basis(poly)`
+
+Convert coefficients of p**j to coefficients of p**w*(1-p)**(N-w).
+
+### `to_power_basis(weights)`
+
+Expand the weight basis directly in powers of p.
+
+### `enumerate_circuit(label)`
+
+
+
+### `evaluate(coeff, p)`
+
+
+
+### `build()`
+
+
+
+### `main()`
+
+
+
 ## [mek_rounds.py](scripts/mek_rounds.py)
 
 Table I free-prefix one-round consistency; Python 3 standard library only.
