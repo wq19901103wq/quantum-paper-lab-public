@@ -1,0 +1,49 @@
+{
+  "experiment": {
+    "id": "qec-fern-bracket-digits",
+    "direction": "qec",
+    "environment": ".venv",
+    "script": "scripts/fern_bracket_digits.py",
+    "scope": "逐格重算 Jesse Fern 表 III、IV 两类码的 13 个高层印数，对比括号前值与下一位读法。"
+  },
+  "date": "2026-12-18",
+  "status": "passed",
+  "status_scope": "execution",
+  "exit_code": 0,
+  "paper_id": "arxiv:quant-ph/0703258",
+  "paper_reproduced": false,
+  "scope": "逐格重算 Jesse Fern 表 III、IV 两类码的 13 个高层印数，对比括号前值与下一位读法。",
+  "result": "按原判据五比特码通过 5/9 格，Steane 码通过 2/4 格。若把括号解释成下一位，13 格的三倍标准误区间都与舍入区间相交，但只有 5 个点估计落在其中。",
+  "limitations": "括号含义未获作者确认，原判据合计仍为 7/13。",
+  "python": "3.11.15",
+  "dependencies": "Python standard library",
+  "command": [
+    "python3",
+    "-B",
+    "scripts/fern_bracket_digits.py",
+    "--output",
+    "replay/fern-bracket-digits/metrics.json"
+  ],
+  "test_command": [
+    "python3",
+    "-B",
+    "-m",
+    "unittest",
+    "discover",
+    "-s",
+    "tests",
+    "-p",
+    "test_fern_bracket_digits.py"
+  ],
+  "reproduction_guide": "FERN_BRACKET_DIGITS_COMPARISON.md",
+  "sha256": {
+    "scripts/fern_bracket_digits.py": "da57f2ceb9f5a5b13682a33aa19fa8e4f2f29e5ed24584eab3f661eda4df71e9",
+    "tests/test_fern_bracket_digits.py": "dec5225d09436b6d6a9e36d8ed1f585e24206ff971b6db9404fa8515017d581b",
+    "results/fern-bracket-digits-20261218/comparison.csv": "85175e2e702eeaecf06cbb4606cd820302a6040d52d938e100a03cc3149a70f2",
+    "results/fern-bracket-digits-20261218/metrics.json": "3f1fbc6e5835052d3a9eb62f93f562012572add3ff598f97f054674f49c20a13",
+    "results/fern-bracket-digits-20261218/protocol.md": "1c61f9dd9b4eb5bcaafc80b59a3f9d73a5a68dadc8597cc748a6b56964a23542",
+    "results/fern-five-cells-20261217/metrics.json": "1d66558a6e734686929f3b31842249d8299dfdf48400341eeddd2a2efe7a6e49",
+    "results/fern-steane-high-20261217/metrics.json": "670bdce49a6211a185ba339204a1c31bc1222a612a31959ca4d25d2ff41d106b"
+  },
+  "source_pdf_sha256": "130d10b0f7868fdf5469e84bccae78abd52acf45024139aab4b2da0d8baddda0"
+}
