@@ -1,0 +1,481 @@
+{
+  "paper": "Shor & Smolin, arXiv:quant-ph/9604006v2",
+  "source_url": "https://arxiv.org/pdf/quant-ph/9604006v2",
+  "scope": "eqs. (4)-(7), Fig. 1-2, k=4; no threshold-table or Fig. 3 rerun",
+  "f": 0.8,
+  "g": 0.06666666666666665,
+  "k": 4,
+  "target_cnot_steps": 3,
+  "primary_metric": "S(4,W), branch-weighted conditional Bell entropy in bits",
+  "S4_bits": 1.0281622814099933,
+  "purification_condition": "S(4,W) < 1",
+  "threshold_f_S_equals_1": 0.8101049536843115,
+  "threshold_yield_at_boundary": 0.0,
+  "threshold_table_II": 0.8101,
+  "difference": 4.953684311415074e-06,
+  "threshold_tolerance": 5e-05,
+  "initial_entropy": 1.0389205950315934,
+  "source_initial_diagonal_order": [
+    "Phi+",
+    "Psi+",
+    "Phi-",
+    "Psi-"
+  ],
+  "source_initial_diagonal": [
+    0.8,
+    0.06666666666666665,
+    0.06666666666666665,
+    0.06666666666666665
+  ],
+  "all_16_bell_input_amplitude_checks": [
+    {
+      "source_input": "Phi+",
+      "target_input": "Phi+",
+      "same_probability": 0.9999999999999996,
+      "different_probability": 0.0,
+      "output_source_bell": "Phi+",
+      "output_branch": 0,
+      "amplitude_total_probability": 0.9999999999999996,
+      "label_prediction_branch": 0,
+      "label_prediction_source_bell": "Phi+",
+      "output_target_bell": "Phi+",
+      "pair_error": 8.881784197001252e-16,
+      "matches_label_rule": true
+    },
+    {
+      "source_input": "Phi+",
+      "target_input": "Psi+",
+      "same_probability": 0.0,
+      "different_probability": 0.9999999999999996,
+      "output_source_bell": "Phi+",
+      "output_branch": 1,
+      "amplitude_total_probability": 0.9999999999999996,
+      "label_prediction_branch": 1,
+      "label_prediction_source_bell": "Phi+",
+      "output_target_bell": "Psi+",
+      "pair_error": 8.881784197001252e-16,
+      "matches_label_rule": true
+    },
+    {
+      "source_input": "Phi+",
+      "target_input": "Phi-",
+      "same_probability": 0.9999999999999996,
+      "different_probability": 0.0,
+      "output_source_bell": "Phi-",
+      "output_branch": 0,
+      "amplitude_total_probability": 0.9999999999999996,
+      "label_prediction_branch": 0,
+      "label_prediction_source_bell": "Phi-",
+      "output_target_bell": "Phi-",
+      "pair_error": 8.881784197001252e-16,
+      "matches_label_rule": true
+    },
+    {
+      "source_input": "Phi+",
+      "target_input": "Psi-",
+      "same_probability": 0.0,
+      "different_probability": 0.9999999999999996,
+      "output_source_bell": "Phi-",
+      "output_branch": 1,
+      "amplitude_total_probability": 0.9999999999999996,
+      "label_prediction_branch": 1,
+      "label_prediction_source_bell": "Phi-",
+      "output_target_bell": "Psi-",
+      "pair_error": 8.881784197001252e-16,
+      "matches_label_rule": true
+    },
+    {
+      "source_input": "Psi+",
+      "target_input": "Phi+",
+      "same_probability": 0.0,
+      "different_probability": 0.9999999999999996,
+      "output_source_bell": "Psi+",
+      "output_branch": 1,
+      "amplitude_total_probability": 0.9999999999999996,
+      "label_prediction_branch": 1,
+      "label_prediction_source_bell": "Psi+",
+      "output_target_bell": "Psi+",
+      "pair_error": 8.881784197001252e-16,
+      "matches_label_rule": true
+    },
+    {
+      "source_input": "Psi+",
+      "target_input": "Psi+",
+      "same_probability": 0.9999999999999996,
+      "different_probability": 0.0,
+      "output_source_bell": "Psi+",
+      "output_branch": 0,
+      "amplitude_total_probability": 0.9999999999999996,
+      "label_prediction_branch": 0,
+      "label_prediction_source_bell": "Psi+",
+      "output_target_bell": "Phi+",
+      "pair_error": 8.881784197001252e-16,
+      "matches_label_rule": true
+    },
+    {
+      "source_input": "Psi+",
+      "target_input": "Phi-",
+      "same_probability": 0.0,
+      "different_probability": 0.9999999999999996,
+      "output_source_bell": "Psi-",
+      "output_branch": 1,
+      "amplitude_total_probability": 0.9999999999999996,
+      "label_prediction_branch": 1,
+      "label_prediction_source_bell": "Psi-",
+      "output_target_bell": "Psi-",
+      "pair_error": 8.881784197001252e-16,
+      "matches_label_rule": true
+    },
+    {
+      "source_input": "Psi+",
+      "target_input": "Psi-",
+      "same_probability": 0.9999999999999996,
+      "different_probability": 0.0,
+      "output_source_bell": "Psi-",
+      "output_branch": 0,
+      "amplitude_total_probability": 0.9999999999999996,
+      "label_prediction_branch": 0,
+      "label_prediction_source_bell": "Psi-",
+      "output_target_bell": "Phi-",
+      "pair_error": 8.881784197001252e-16,
+      "matches_label_rule": true
+    },
+    {
+      "source_input": "Phi-",
+      "target_input": "Phi+",
+      "same_probability": 0.9999999999999996,
+      "different_probability": 0.0,
+      "output_source_bell": "Phi-",
+      "output_branch": 0,
+      "amplitude_total_probability": 0.9999999999999996,
+      "label_prediction_branch": 0,
+      "label_prediction_source_bell": "Phi-",
+      "output_target_bell": "Phi+",
+      "pair_error": 8.881784197001252e-16,
+      "matches_label_rule": true
+    },
+    {
+      "source_input": "Phi-",
+      "target_input": "Psi+",
+      "same_probability": 0.0,
+      "different_probability": 0.9999999999999996,
+      "output_source_bell": "Phi-",
+      "output_branch": 1,
+      "amplitude_total_probability": 0.9999999999999996,
+      "label_prediction_branch": 1,
+      "label_prediction_source_bell": "Phi-",
+      "output_target_bell": "Psi+",
+      "pair_error": 8.881784197001252e-16,
+      "matches_label_rule": true
+    },
+    {
+      "source_input": "Phi-",
+      "target_input": "Phi-",
+      "same_probability": 0.9999999999999996,
+      "different_probability": 0.0,
+      "output_source_bell": "Phi+",
+      "output_branch": 0,
+      "amplitude_total_probability": 0.9999999999999996,
+      "label_prediction_branch": 0,
+      "label_prediction_source_bell": "Phi+",
+      "output_target_bell": "Phi-",
+      "pair_error": 8.881784197001252e-16,
+      "matches_label_rule": true
+    },
+    {
+      "source_input": "Phi-",
+      "target_input": "Psi-",
+      "same_probability": 0.0,
+      "different_probability": 0.9999999999999996,
+      "output_source_bell": "Phi+",
+      "output_branch": 1,
+      "amplitude_total_probability": 0.9999999999999996,
+      "label_prediction_branch": 1,
+      "label_prediction_source_bell": "Phi+",
+      "output_target_bell": "Psi-",
+      "pair_error": 8.881784197001252e-16,
+      "matches_label_rule": true
+    },
+    {
+      "source_input": "Psi-",
+      "target_input": "Phi+",
+      "same_probability": 0.0,
+      "different_probability": 0.9999999999999996,
+      "output_source_bell": "Psi-",
+      "output_branch": 1,
+      "amplitude_total_probability": 0.9999999999999996,
+      "label_prediction_branch": 1,
+      "label_prediction_source_bell": "Psi-",
+      "output_target_bell": "Psi+",
+      "pair_error": 8.881784197001252e-16,
+      "matches_label_rule": true
+    },
+    {
+      "source_input": "Psi-",
+      "target_input": "Psi+",
+      "same_probability": 0.9999999999999996,
+      "different_probability": 0.0,
+      "output_source_bell": "Psi-",
+      "output_branch": 0,
+      "amplitude_total_probability": 0.9999999999999996,
+      "label_prediction_branch": 0,
+      "label_prediction_source_bell": "Psi-",
+      "output_target_bell": "Phi+",
+      "pair_error": 8.881784197001252e-16,
+      "matches_label_rule": true
+    },
+    {
+      "source_input": "Psi-",
+      "target_input": "Phi-",
+      "same_probability": 0.0,
+      "different_probability": 0.9999999999999996,
+      "output_source_bell": "Psi+",
+      "output_branch": 1,
+      "amplitude_total_probability": 0.9999999999999996,
+      "label_prediction_branch": 1,
+      "label_prediction_source_bell": "Psi+",
+      "output_target_bell": "Psi-",
+      "pair_error": 8.881784197001252e-16,
+      "matches_label_rule": true
+    },
+    {
+      "source_input": "Psi-",
+      "target_input": "Psi-",
+      "same_probability": 0.9999999999999996,
+      "different_probability": 0.0,
+      "output_source_bell": "Psi+",
+      "output_branch": 0,
+      "amplitude_total_probability": 0.9999999999999996,
+      "label_prediction_branch": 0,
+      "label_prediction_source_bell": "Psi+",
+      "output_target_bell": "Phi-",
+      "pair_error": 8.881784197001252e-16,
+      "matches_label_rule": true
+    }
+  ],
+  "prefixes": [
+    {
+      "step": 0,
+      "prefix": "",
+      "probability": 1.0,
+      "conditional_bell_diagonal": [
+        0.8,
+        0.06666666666666665,
+        0.06666666666666665,
+        0.06666666666666665
+      ],
+      "trace": 1.0
+    },
+    {
+      "step": 1,
+      "prefix": "0",
+      "probability": 0.7688888888888886,
+      "conditional_probability": 0.7688888888888886,
+      "equation_max_error": 3.3306690738754696e-16,
+      "printed_6_trace": 1.0635838150289019,
+      "conditional_bell_diagonal": [
+        0.8381502890173411,
+        0.011560693641618491,
+        0.13872832369942192,
+        0.011560693641618491
+      ],
+      "trace": 1.0
+    },
+    {
+      "step": 1,
+      "prefix": "1",
+      "probability": 0.23111111111111096,
+      "conditional_probability": 0.23111111111111096,
+      "equation_max_error": 1.1102230246251565e-16,
+      "printed_6_trace": null,
+      "conditional_bell_diagonal": [
+        0.25,
+        0.25,
+        0.25,
+        0.25
+      ],
+      "trace": 1.0
+    },
+    {
+      "step": 2,
+      "prefix": "00",
+      "probability": 0.6533333333333329,
+      "conditional_probability": 0.8497109826589592,
+      "equation_max_error": 3.3306690738754696e-16,
+      "printed_6_trace": 1.019954648526077,
+      "conditional_bell_diagonal": [
+        0.8,
+        0.0018140589569160986,
+        0.19637188208616776,
+        0.0018140589569160986
+      ],
+      "trace": 1.0
+    },
+    {
+      "step": 2,
+      "prefix": "01",
+      "probability": 0.11555555555555544,
+      "conditional_probability": 0.15028901734104036,
+      "equation_max_error": 8.326672684688674e-17,
+      "printed_6_trace": null,
+      "conditional_bell_diagonal": [
+        0.4333333333333334,
+        0.06666666666666665,
+        0.4333333333333334,
+        0.06666666666666665
+      ],
+      "trace": 1.0
+    },
+    {
+      "step": 2,
+      "prefix": "10",
+      "probability": 0.11555555555555543,
+      "conditional_probability": 0.4999999999999998,
+      "equation_max_error": 2.220446049250313e-16,
+      "printed_6_trace": 1.3666666666666667,
+      "conditional_bell_diagonal": [
+        0.43333333333333335,
+        0.06666666666666665,
+        0.43333333333333335,
+        0.06666666666666665
+      ],
+      "trace": 1.0
+    },
+    {
+      "step": 2,
+      "prefix": "11",
+      "probability": 0.11555555555555543,
+      "conditional_probability": 0.4999999999999998,
+      "equation_max_error": 2.220446049250313e-16,
+      "printed_6_trace": null,
+      "conditional_bell_diagonal": [
+        0.06666666666666665,
+        0.43333333333333335,
+        0.06666666666666665,
+        0.43333333333333335
+      ],
+      "trace": 1.0
+    },
+    {
+      "step": 3,
+      "prefix": "000",
+      "probability": 0.5644839506172833,
+      "conditional_probability": 0.8640060468631894,
+      "equation_max_error": 4.440892098500626e-16,
+      "printed_6_trace": 1.016551772404381,
+      "conditional_bell_diagonal": [
+        0.755887601917626,
+        0.00027994541064492397,
+        0.24355250726108404,
+        0.00027994541064492397
+      ],
+      "trace": 0.9999999999999999
+    },
+    {
+      "step": 3,
+      "prefix": "001",
+      "probability": 0.08884938271604927,
+      "conditional_probability": 0.1359939531368102,
+      "equation_max_error": 5.551115123125783e-17,
+      "printed_6_trace": null,
+      "conditional_bell_diagonal": [
+        0.4884393063583815,
+        0.011560693641618491,
+        0.4884393063583815,
+        0.011560693641618491
+      ],
+      "trace": 1.0
+    },
+    {
+      "step": 3,
+      "prefix": "010",
+      "probability": 0.08884938271604927,
+      "conditional_probability": 0.7688888888888886,
+      "equation_max_error": 4.440892098500626e-16,
+      "printed_6_trace": 1.0953757225433527,
+      "conditional_bell_diagonal": [
+        0.4884393063583815,
+        0.011560693641618491,
+        0.4884393063583815,
+        0.011560693641618491
+      ],
+      "trace": 1.0
+    },
+    {
+      "step": 3,
+      "prefix": "011",
+      "probability": 0.02670617283950613,
+      "conditional_probability": 0.231111111111111,
+      "equation_max_error": 1.1102230246251565e-16,
+      "printed_6_trace": null,
+      "conditional_bell_diagonal": [
+        0.25,
+        0.24999999999999997,
+        0.25,
+        0.24999999999999997
+      ],
+      "trace": 1.0
+    },
+    {
+      "step": 3,
+      "prefix": "100",
+      "probability": 0.08884938271604924,
+      "conditional_probability": 0.7688888888888885,
+      "equation_max_error": 4.440892098500626e-16,
+      "printed_6_trace": 1.0953757225433527,
+      "conditional_bell_diagonal": [
+        0.4884393063583815,
+        0.011560693641618493,
+        0.4884393063583815,
+        0.011560693641618493
+      ],
+      "trace": 1.0
+    },
+    {
+      "step": 3,
+      "prefix": "101",
+      "probability": 0.026706172839506125,
+      "conditional_probability": 0.23111111111111096,
+      "equation_max_error": 1.1102230246251565e-16,
+      "printed_6_trace": null,
+      "conditional_bell_diagonal": [
+        0.25,
+        0.25,
+        0.25,
+        0.25
+      ],
+      "trace": 1.0
+    },
+    {
+      "step": 3,
+      "prefix": "110",
+      "probability": 0.026706172839506125,
+      "conditional_probability": 0.23111111111111096,
+      "equation_max_error": 1.1102230246251565e-16,
+      "printed_6_trace": 2.2692307692307696,
+      "conditional_bell_diagonal": [
+        0.25,
+        0.25,
+        0.25,
+        0.25
+      ],
+      "trace": 1.0
+    },
+    {
+      "step": 3,
+      "prefix": "111",
+      "probability": 0.08884938271604924,
+      "conditional_probability": 0.7688888888888885,
+      "equation_max_error": 4.440892098500626e-16,
+      "printed_6_trace": null,
+      "conditional_bell_diagonal": [
+        0.011560693641618493,
+        0.4884393063583815,
+        0.011560693641618493,
+        0.4884393063583815
+      ],
+      "trace": 1.0
+    }
+  ],
+  "tolerance": 1e-12
+}

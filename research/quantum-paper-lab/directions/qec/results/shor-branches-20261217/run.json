@@ -1,0 +1,47 @@
+{
+  "experiment": {
+    "id": "qec-shor-branches",
+    "direction": "qec",
+    "environment": ".venv",
+    "script": "scripts/shor_branches.py",
+    "scope": "以四比特振幅核对表 I 的源、靶变换和图 1、2 的条件态，比较表 II 四对分块的阈值。"
+  },
+  "date": "2026-12-17",
+  "status": "passed",
+  "status_scope": "execution",
+  "exit_code": 0,
+  "paper_id": "arxiv:quant-ph/9604006",
+  "paper_reproduced": false,
+  "scope": "以四比特振幅核对表 I 的源、靶变换和图 1、2 的条件态，比较表 II 四对分块的阈值。",
+  "result": "表 I 的 16 种双边异或均吻合。四对分块的临界保真度为 0.810104953684，原文 0.8101。",
+  "limitations": "式 (6) 两个分子和式 (7) 三个右矢与振幅结果不符。图 3 仍有 223 点超差。",
+  "python": "3.11.15",
+  "dependencies": "Python standard library",
+  "command": [
+    "python3",
+    "-B",
+    "scripts/shor_branches.py",
+    "--output",
+    "replay/shor-branches/metrics.json"
+  ],
+  "test_command": [
+    "python3",
+    "-B",
+    "-m",
+    "unittest",
+    "discover",
+    "-s",
+    "tests",
+    "-p",
+    "test_shor_branches.py"
+  ],
+  "reproduction_guide": "SHOR_BRANCHES_COMPARISON.md",
+  "sha256": {
+    "scripts/shor_branches.py": "0d1b472ad0d0817ae4e7c38eeef29e5d1aaf1f625eaaf36ab9023962575644dd",
+    "tests/test_shor_branches.py": "901a8a16e6d3539e22c6a2b34e32932627499f83fe42f58d105bba7920b2ccbb",
+    "results/shor-branches-20261217/comparison.csv": "8863f94feda56a54376f0e27d50afb79b6d4025021edf4e2ca2d136d5d5f5a1e",
+    "results/shor-branches-20261217/metrics.json": "cc396b51a678bff4e26bff3e26a93e10bbd424a61ca4db99bef8a54ca4d2e43a",
+    "results/shor-branches-20261217/protocol.md": "e6d63916ca9bc074f47bc6c4884793797a408314fa36859e29219d438b17bee4"
+  },
+  "source_pdf_sha256": "7e4931962241af7ad0efa30807d2903a964d8e0a058a44b98571e68f7d828a0e"
+}

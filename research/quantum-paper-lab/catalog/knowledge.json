@@ -6735,6 +6735,17 @@
         "noise-qec",
         "reproduction-methods"
       ]
+    },
+    {
+      "id": "shor-branches-comparison",
+      "path": "directions/qec/SHOR_BRANCHES_COMPARISON.md",
+      "title": "Shor 与 Smolin 的双边异或和条件态",
+      "category": "implementation",
+      "summary": "以四比特振幅核对表 I 的源、靶变换和图 1、2 的条件态，比较表 II 四对分块的阈值。",
+      "topic_ids": [
+        "noise-qec",
+        "reproduction-methods"
+      ]
     }
   ],
   "search_goal_groups": [
@@ -10685,7 +10696,8 @@
         "fern-pair-comparison",
         "fern-smallq-comparison",
         "fern-hash16-comparison",
-        "fern-quartic-comparison"
+        "fern-quartic-comparison",
+        "shor-branches-comparison"
       ],
       "relations": [
         {
@@ -11447,6 +11459,11 @@
           "catalog": "runs",
           "id": "qec-zen-orders",
           "reason": "比较图 8e 全部理想等价 CX 门序与图 9b 的散点、斜率和基线倍率。"
+        },
+        {
+          "catalog": "runs",
+          "id": "qec-shor-branches",
+          "reason": "以四比特振幅核对表 I 的源、靶变换和图 1、2 的条件态，比较表 II 四对分块的阈值。"
         }
       ]
     },
@@ -13154,7 +13171,8 @@
         "fern-pair-comparison",
         "fern-smallq-comparison",
         "fern-hash16-comparison",
-        "fern-quartic-comparison"
+        "fern-quartic-comparison",
+        "shor-branches-comparison"
       ],
       "relations": [
         {
@@ -14561,6 +14579,11 @@
           "catalog": "runs",
           "id": "rearrangement-atomflow-packets",
           "reason": "按子步恢复图 8 的空包位置和时间偏移，另在图 7 排序器中单独反转暂存优先方向。"
+        },
+        {
+          "catalog": "runs",
+          "id": "qec-shor-branches",
+          "reason": "以四比特振幅核对表 I 的源、靶变换和图 1、2 的条件态，比较表 II 四对分块的阈值。"
         }
       ]
     },
@@ -32248,7 +32271,8 @@
       "paper_id": "arxiv:quant-ph/9604006",
       "document_ids": [
         "shor-smolin-comparison",
-        "shor-tail-comparison"
+        "shor-tail-comparison",
+        "shor-branches-comparison"
       ],
       "version": "arXiv:quant-ph/9604006v2，1996-04-12",
       "reading_level": "selected-sections",
