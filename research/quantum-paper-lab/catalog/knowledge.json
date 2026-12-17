@@ -6825,6 +6825,17 @@
         "noise-qec",
         "reproduction-methods"
       ]
+    },
+    {
+      "id": "fern-five-mc-comparison",
+      "path": "directions/qec/FERN_FIVE_MC_COMPARISON.md",
+      "title": "Jesse Fern 表 III、IV 的五比特码高层阈值",
+      "category": "implementation",
+      "summary": "按表 III、IV 的五比特码模型抽取完整物理错误树，估算有限层阈值和删组标准误。",
+      "topic_ids": [
+        "noise-qec",
+        "reproduction-methods"
+      ]
     }
   ],
   "search_goal_groups": [
@@ -10786,7 +10797,8 @@
         "mek-printed-comparison",
         "fern-interval-comparison",
         "bdsw-cost-comparison",
-        "fern-lower-comparison"
+        "fern-lower-comparison",
+        "fern-five-mc-comparison"
       ],
       "relations": [
         {
@@ -11578,6 +11590,11 @@
           "catalog": "runs",
           "id": "qec-fern-lower",
           "reason": "按正文深度计算 5 in 56 及 5 in 84 追加完美码后的三项下界。"
+        },
+        {
+          "catalog": "runs",
+          "id": "qec-fern-five-mc",
+          "reason": "按表 III、IV 的五比特码模型抽取完整物理错误树，估算有限层阈值和删组标准误。"
         }
       ]
     },
@@ -13293,7 +13310,8 @@
         "bdsw-cost-comparison",
         "duan-efficiency-comparison",
         "boozer-delay-comparison",
-        "fern-lower-comparison"
+        "fern-lower-comparison",
+        "fern-five-mc-comparison"
       ],
       "relations": [
         {
@@ -14740,6 +14758,11 @@
           "catalog": "runs",
           "id": "qec-fern-lower",
           "reason": "按正文深度计算 5 in 56 及 5 in 84 追加完美码后的三项下界。"
+        },
+        {
+          "catalog": "runs",
+          "id": "qec-fern-five-mc",
+          "reason": "按表 III、IV 的五比特码模型抽取完整物理错误树，估算有限层阈值和删组标准误。"
         }
       ]
     },
@@ -32485,7 +32508,8 @@
         "fern-adaptive-comparison",
         "fern-unoptimized-comparison",
         "fern-recovery-comparison",
-        "fern-third-comparison"
+        "fern-third-comparison",
+        "fern-five-mc-comparison"
       ],
       "version": "arXiv:quant-ph/0703258v3，2008-02-27",
       "reading_level": "selected-sections",

@@ -1479,3 +1479,5 @@ Fern 与 Whaley 第 7 页用物理熵为 1 固定输入，再算 5 in 16 的逻�
 **Boozer 的理论线。** 旧对照引用正文的 0.6，读图后确认图 14d 蓝线约为 0.882。现在同时保留两种差值，竖段保留上下界。独立检查跨流形通量和磁场反号后的偏振互换，排除了整体反号对平均光子数的影响。 [原文对照](../directions/control/BOOZER_DELAY_COMPARISON.md) · [逐项差值](../directions/control/results/boozer-delay-20261217/comparison.csv)
 
 **Fern 与 Whaley 的多层下界。** 按七个内块的六类计数联合抽样，可减少随机数开销。单棵树内部仍保留所有子块的后验方向。中心点熵与 1 相容不代表阈值达到印刷精度，另看删组标准误和插值敏感度。 [原文对照](../directions/qec/FERN_LOWER_COMPARISON.md) · [逐项差值](../directions/qec/results/fern-lower-20261217/comparison.csv)
+
+**Fern 的有限层采样。** 只合并均匀后验无法验证抽样。先在已知物理错误串上对照独立综合征卷积，再在五个低层精确根处检查残差。每棵树只做一次物理串似然比修正。九个阈值都能直接夹根，但精度仍由独立批次决定。 [原文对照](../directions/qec/FERN_FIVE_MC_COMPARISON.md) · [逐项差值](../directions/qec/results/fern-five-mc-20261217/comparison.csv)

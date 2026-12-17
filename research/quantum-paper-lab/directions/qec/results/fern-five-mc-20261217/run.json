@@ -1,0 +1,54 @@
+{
+  "experiment": {
+    "id": "qec-fern-five-mc",
+    "direction": "qec",
+    "environment": ".venv",
+    "script": "scripts/fern_five_mc.py",
+    "scope": "按表 III、IV 的五比特码模型抽取完整物理错误树，估算有限层阈值和删组标准误。"
+  },
+  "date": "2026-12-17",
+  "status": "passed",
+  "status_scope": "execution",
+  "exit_code": 0,
+  "paper_id": "arxiv:quant-ph/0703258",
+  "paper_reproduced": false,
+  "scope": "按表 III、IV 的五比特码模型抽取完整物理错误树，估算有限层阈值和删组标准误。",
+  "result": "五比特码九个高层阈值中，四个点估计与印数相差不超过 0.0005 个百分点。九个阈值的三倍标准误均超过该限值。",
+  "limitations": "单著未明确括号含义。删组采用插值根。仅限五比特码的有限层，不含无穷层外推。",
+  "python": "3.11.15",
+  "dependencies": "Python 3.11, C++17 for resampling and tests",
+  "command": [
+    "python3",
+    "-B",
+    "scripts/fern_five_mc.py",
+    "--output",
+    "replay/fern-five-mc/metrics.json"
+  ],
+  "test_command": [
+    "python3",
+    "-B",
+    "-m",
+    "unittest",
+    "discover",
+    "-s",
+    "tests",
+    "-p",
+    "test_fern_five_mc.py"
+  ],
+  "reproduction_guide": "FERN_FIVE_MC_COMPARISON.md",
+  "sha256": {
+    "scripts/fern_five_mc.py": "95ac6e6834e2120bd9b8ed8596e3de392a8a26b9ed8e6036320d5dc9e4b62f26",
+    "tests/test_fern_five_mc.py": "bcc6da4705879619dd53943db6f3b8c3a3df7b8c2e7c690e5c79dbca25482aa8",
+    "results/fern-five-mc-20261217/batches.json": "abebca2f613fe1d30d5459ea48be9a6652565e614ad8e2bee2bc047bcec3aa80",
+    "results/fern-five-mc-20261217/comparison.csv": "73def61ee526b84b29334dd4821bc77f4323df5a19f5dfe9ed9c795a770a24c9",
+    "results/fern-five-mc-20261217/metrics.json": "0d97af7c37a8568be26cbd1a6970fb53da5f2ae315006aca3505f8db164c5f52",
+    "results/fern-five-mc-20261217/protocol.md": "ed5615b140bdb9805d1c7ee39313eeb1bf04a09af484e3fbd1f1cc4265a72439",
+    "scripts/fern_five_mc.cpp": "3c1c577828d7d2a3b9c450a47a701bc166e4b28f7c9267ba2ff65c2e9675b3f8",
+    "scripts/fern_five_threshold.py": "958e93cd635cd59442d19524b573b8bd518e67c725e0c76e1805a51913c1ae88",
+    "scripts/fern_third.py": "dc8644fe8f4ce4d6b823bb7072d03c2052906e37827b0e0f0ab61e37073e5ebd",
+    "scripts/fern_adaptive.py": "1417ac53ce95de84920fee8df856f511c64b16f16fbe3a39d91e783a3a6d8f16",
+    "results/fern-third-20261217/comparison.csv": "0886f663a45a79ce061b2767b4eb43655459910d741e19883429aeee4e17a2e4",
+    "results/fern-adaptive-20261217/comparison.csv": "7d5451d7f592e123d74c0eec986f13ec5a0ffc8c8fe88a07ef0ceaeb0afcf55d"
+  },
+  "source_pdf_sha256": "130d10b0f7868fdf5469e84bccae78abd52acf45024139aab4b2da0d8baddda0"
+}
