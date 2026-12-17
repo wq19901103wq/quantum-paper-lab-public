@@ -14096,6 +14096,50 @@ Smith–Smolin p.4 two-Pauli degradability matrix calculation.
 
 
 
+## [smith_lengths.py](scripts/smith_lengths.py)
+
+High precision finite length check for Smith--Smolin Fig. 1.
+
+### `h2(x)`
+
+
+
+### `probabilities(p, ratio_name)`
+
+
+
+### `multiplicities(m)`
+
+
+
+### `repetition_rate(m, p, ratio_name)`
+
+
+
+### `direct_rate(m, p, ratio_name)`
+
+
+
+### `hashing_rate(p, ratio_name)`
+
+
+
+### `root_for(m, ratio_name)`
+
+
+
+### `fmt(x)`
+
+
+
+### `calculate()`
+
+
+
+### `main()`
+
+
+
 ## [smith_outer.py](scripts/smith_outer.py)
 
 Smith and Smolin Fig. 2: compare the two inner codes over all outer lengths.

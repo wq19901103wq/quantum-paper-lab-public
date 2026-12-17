@@ -1,0 +1,47 @@
+{
+  "experiment": {
+    "id": "qec-smith-lengths",
+    "direction": "qec",
+    "environment": ".venv",
+    "script": "scripts/smith_lengths.py",
+    "scope": "图 1 两种噪声比读法下，按正速率阈值比较 1 至 128 的全部整数码长。"
+  },
+  "date": "2026-12-18",
+  "status": "passed",
+  "status_scope": "execution",
+  "exit_code": 0,
+  "paper_id": "arxiv:quant-ph/0604107",
+  "paper_reproduced": false,
+  "scope": "图 1 两种噪声比读法下，按正速率阈值比较 1 至 128 的全部整数码长。",
+  "result": "正文方向的最优码长仍为 33，阈值 0.295170720410，较约 0.295 高 0.000170720410。次优 32 低 1.71×10⁻⁶。",
+  "limitations": "按图注字面方向最优长度为 1，阈值 0.273589529372。结论仅限 m≤128、p≤0.3。",
+  "python": "3.11.15",
+  "dependencies": "Python standard library",
+  "command": [
+    "python3",
+    "-B",
+    "scripts/smith_lengths.py",
+    "--output",
+    "replay/smith-lengths/metrics.json"
+  ],
+  "test_command": [
+    "python3",
+    "-B",
+    "-m",
+    "unittest",
+    "discover",
+    "-s",
+    "tests",
+    "-p",
+    "test_smith_lengths.py"
+  ],
+  "reproduction_guide": "SMITH_LENGTHS_COMPARISON.md",
+  "sha256": {
+    "scripts/smith_lengths.py": "aef4a743d008365f83d70921ac1680f98b915e9dd94ad6f504686311a16fba6e",
+    "tests/test_smith_lengths.py": "f229b136e553733cc6e3f7124052814c68def3edc4988dd2ebf587b673cc0842",
+    "results/smith-lengths-20261218/comparison.csv": "95c07b224a52ab088f66ef7017fce775cd729501fa6e99b9924ae0a1a4ef8515",
+    "results/smith-lengths-20261218/metrics.json": "e703091fc67133f0399295750df16e0ffcb6a9fd8f2a2cbd8939142611757ad6",
+    "results/smith-lengths-20261218/protocol.md": "a05b4650a913611741f4a8df2acbead9b0b05aebe9768a6792a6f39abbb62a11"
+  },
+  "source_pdf_sha256": "7a15907271d31a6351c085bebc61c8902e4c574ddae186a211aa5d6ff40ac496"
+}
