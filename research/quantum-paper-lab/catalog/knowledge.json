@@ -7306,6 +7306,17 @@
         "noise-qec",
         "reproduction-methods"
       ]
+    },
+    {
+      "id": "mek-wiring-comparison",
+      "path": "directions/qec/MEK_WIRING_COMPARISON.md",
+      "title": "MEK 图 8b 第三电路的单端点穷举",
+      "category": "implementation",
+      "summary": "按 MEK 图 8b 的全部计算基和测量分支比较第三幅所有合法单端点改动",
+      "topic_ids": [
+        "noise-qec",
+        "reproduction-methods"
+      ]
     }
   ],
   "search_goal_groups": [
@@ -11329,7 +11340,8 @@
         "smith-window-comparison",
         "yan-coverage-comparison",
         "bdsw-switches-comparison",
-        "fern-steane-distance-comparison"
+        "fern-steane-distance-comparison",
+        "mek-wiring-comparison"
       ],
       "relations": [
         {
@@ -12286,6 +12298,11 @@
           "catalog": "runs",
           "id": "qec-fern-steane-distance",
           "reason": "用第 9 页的 Steane 码核实第 11 页两级自级联的重量四纠错结论"
+        },
+        {
+          "catalog": "runs",
+          "id": "qec-mek-wiring",
+          "reason": "按 MEK 图 8b 的全部计算基和测量分支比较第三幅所有合法单端点改动"
         }
       ]
     },
@@ -14050,7 +14067,8 @@
         "yan-coverage-comparison",
         "bdsw-switches-comparison",
         "duan-ghz-counts-comparison",
-        "fern-steane-distance-comparison"
+        "fern-steane-distance-comparison",
+        "mek-wiring-comparison"
       ],
       "relations": [
         {
@@ -15712,6 +15730,11 @@
           "catalog": "runs",
           "id": "qec-fern-steane-distance",
           "reason": "用第 9 页的 Steane 码核实第 11 页两级自级联的重量四纠错结论"
+        },
+        {
+          "catalog": "runs",
+          "id": "qec-mek-wiring",
+          "reason": "按 MEK 图 8b 的全部计算基和测量分支比较第三幅所有合法单端点改动"
         }
       ]
     },
@@ -33264,7 +33287,8 @@
         "mek-identities-comparison",
         "mek-postselection-comparison",
         "mek-printed-comparison",
-        "mek-repaired-comparison"
+        "mek-repaired-comparison",
+        "mek-wiring-comparison"
       ],
       "version": "arXiv:1204.4221v1，2012-04-18",
       "reading_level": "selected-sections",

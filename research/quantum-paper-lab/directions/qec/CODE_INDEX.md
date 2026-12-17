@@ -10407,6 +10407,30 @@ Exact model reference recursion (no truncation), Decimal arithmetic.
 
 
 
+## [mek_wiring.py](scripts/mek_wiring.py)
+
+Exhaustive one-endpoint rewiring of printed MEK Fig. 8b circuit 3.
+
+### `columns_with_edit(columns, col, gate_i, endpoint, wire)`
+
+
+
+### `restrict(a, basis)`
+
+
+
+### `maps(u, code, ancilla_code)`
+
+
+
+### `build()`
+
+
+
+### `main()`
+
+
+
 ## [neural_decoders.py](scripts/neural_decoders.py)
 
 历史小规模神经解码探索，保留旧网络与单处去极化模型供追溯。
