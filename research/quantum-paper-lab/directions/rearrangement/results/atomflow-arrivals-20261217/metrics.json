@@ -1,0 +1,224 @@
+{
+  "paper_reproduced": false,
+  "scope": "Fig. 8 arrival-time inverse witness under the fixed original FIFO models",
+  "criterion": {
+    "figure_tolerance_px": 1,
+    "generation_anchor_excluded": true,
+    "shared_equal_stamps": true,
+    "ordered_arrivals": true
+  },
+  "optimum": {
+    "uniform_max_abs_shift_ms": 0.0019002169197417373,
+    "uniform_max_abs_shift_us": 1.9002169197417373,
+    "lower_bound_from": {
+      "series": "generation",
+      "packet": 11,
+      "stamp": 14,
+      "fixed_arrival_ms": 13.516000000000002,
+      "largest_accepted_arrival_ms": 13.51409978308026,
+      "required_earlier_shift_ms": 0.0019002169197417373
+    },
+    "witness": [
+      {
+        "packet": 1,
+        "stamp": 2,
+        "fixed_ms": 4.222,
+        "witness_ms": 4.222,
+        "shift_ms": 0.0
+      },
+      {
+        "packet": 2,
+        "stamp": 3,
+        "fixed_ms": 4.9965,
+        "witness_ms": 4.9965,
+        "shift_ms": 0.0
+      },
+      {
+        "packet": 3,
+        "stamp": 4,
+        "fixed_ms": 5.771000000000001,
+        "witness_ms": 5.771000000000001,
+        "shift_ms": 0.0
+      },
+      {
+        "packet": 4,
+        "stamp": 5,
+        "fixed_ms": 6.5455000000000005,
+        "witness_ms": 6.5455000000000005,
+        "shift_ms": 0.0
+      },
+      {
+        "packet": 5,
+        "stamp": 6,
+        "fixed_ms": 7.32,
+        "witness_ms": 7.32,
+        "shift_ms": 0.0
+      },
+      {
+        "packet": 6,
+        "stamp": 7,
+        "fixed_ms": 8.0945,
+        "witness_ms": 8.0945,
+        "shift_ms": 0.0
+      },
+      {
+        "packet": 7,
+        "stamp": 10,
+        "fixed_ms": 10.418,
+        "witness_ms": 10.418,
+        "shift_ms": 0.0
+      },
+      {
+        "packet": 8,
+        "stamp": 11,
+        "fixed_ms": 11.192499999999999,
+        "witness_ms": 11.192499999999999,
+        "shift_ms": 0.0
+      },
+      {
+        "packet": 9,
+        "stamp": 12,
+        "fixed_ms": 11.966999999999999,
+        "witness_ms": 11.966999999999999,
+        "shift_ms": 0.0
+      },
+      {
+        "packet": 10,
+        "stamp": 13,
+        "fixed_ms": 12.741499999999998,
+        "witness_ms": 12.741499999999998,
+        "shift_ms": 0.0
+      },
+      {
+        "packet": 11,
+        "stamp": 14,
+        "fixed_ms": 13.516000000000002,
+        "witness_ms": 13.51409978308026,
+        "shift_ms": -0.0019002169197417373
+      },
+      {
+        "packet": 12,
+        "stamp": 15,
+        "fixed_ms": 14.290500000000002,
+        "witness_ms": 14.290500000000002,
+        "shift_ms": 0.0
+      },
+      {
+        "packet": 13,
+        "stamp": 18,
+        "fixed_ms": 16.614,
+        "witness_ms": 16.614,
+        "shift_ms": 0.0
+      },
+      {
+        "packet": 14,
+        "stamp": 19,
+        "fixed_ms": 17.3885,
+        "witness_ms": 17.3885,
+        "shift_ms": 0.0
+      },
+      {
+        "packet": 15,
+        "stamp": 20,
+        "fixed_ms": 18.163,
+        "witness_ms": 18.163,
+        "shift_ms": 0.0
+      },
+      {
+        "packet": 16,
+        "stamp": 21,
+        "fixed_ms": 18.9375,
+        "witness_ms": 18.9375,
+        "shift_ms": 0.0
+      },
+      {
+        "packet": 17,
+        "stamp": 22,
+        "fixed_ms": 19.712,
+        "witness_ms": 19.712,
+        "shift_ms": 0.0
+      },
+      {
+        "packet": 18,
+        "stamp": 23,
+        "fixed_ms": 20.4865,
+        "witness_ms": 20.4865,
+        "shift_ms": 0.0
+      },
+      {
+        "packet": 19,
+        "stamp": 26,
+        "fixed_ms": 22.810000000000002,
+        "witness_ms": 22.810000000000002,
+        "shift_ms": 0.0
+      },
+      {
+        "packet": 20,
+        "stamp": 27,
+        "fixed_ms": 23.584500000000002,
+        "witness_ms": 23.584500000000002,
+        "shift_ms": 0.0
+      },
+      {
+        "packet": 21,
+        "stamp": 28,
+        "fixed_ms": 24.359,
+        "witness_ms": 24.359,
+        "shift_ms": 0.0
+      },
+      {
+        "packet": 22,
+        "stamp": 29,
+        "fixed_ms": 25.1335,
+        "witness_ms": 25.1335,
+        "shift_ms": 0.0
+      }
+    ],
+    "witness_boundaries_passed": 109,
+    "witness_boundaries_total": 109,
+    "witness_max_abs_error_px": 0.9999999999999822
+  },
+  "fixed_interval_baseline": {
+    "passed": 107,
+    "scored": 109,
+    "must_change_stamps": [
+      14
+    ],
+    "failed_edges": [
+      {
+        "series": "generation",
+        "packet": 11,
+        "stamp": 14,
+        "edge": "end",
+        "error_px": 1.0250285714285805
+      },
+      {
+        "series": "fast",
+        "packet": 11,
+        "stamp": 14,
+        "edge": "start",
+        "error_px": 1.0250285714285805
+      }
+    ]
+  },
+  "saved_actual_arrival_baseline": {
+    "passed": 109,
+    "scored": 109,
+    "max_abs_error_px": 0.7136148148148064
+  },
+  "model": {
+    "t0_ms": 4.222,
+    "fixed_interval_ms": 0.7745,
+    "slow_transfer_us": 800,
+    "slow_speed_um_per_us": 0.054,
+    "fast_transfer_us": 120,
+    "fast_speed_um_per_us": 0.55,
+    "grid_spacing_um": 4,
+    "distance_um": 668,
+    "pixels_per_ms": 13.17142857142857
+  },
+  "limitations": [
+    "The witness is an image-constrained mathematical schedule, not measured hardware timing.",
+    "Single digitized trajectory; chart pixel quantization and unmodeled delays remain."
+  ]
+}

@@ -1,0 +1,48 @@
+{
+  "experiment": {
+    "id": "rearrangement-atomflow-arrivals",
+    "direction": "rearrangement",
+    "environment": "../control/.deps/bk98",
+    "script": "scripts/atomflow_arrivals.py",
+    "scope": "由图 8 的生成和执行边界反推固定间隔预测所需的最小时移"
+  },
+  "date": "2026-12-17",
+  "status": "passed",
+  "status_scope": "execution",
+  "exit_code": 0,
+  "paper_id": "arxiv:2607.11490",
+  "paper_reproduced": false,
+  "scope": "由图 8 的生成和执行边界反推固定间隔预测所需的最小时移",
+  "result": "第 11 包的时间戳 14 至少需提前 1.900217 μs。仅调整这一个时刻后通过 109/109，固定间隔原结果为 107/109。",
+  "limitations": "给定距离与服务时间的单条轨迹反演，不能推出实际控制器时钟。",
+  "python": "3.11.15",
+  "dependencies": "Python standard library",
+  "command": [
+    "python3",
+    "-B",
+    "scripts/atomflow_arrivals.py",
+    "--output",
+    "replay/atomflow-arrivals/metrics.json"
+  ],
+  "test_command": [
+    "python3",
+    "-B",
+    "-m",
+    "unittest",
+    "discover",
+    "-s",
+    "tests",
+    "-p",
+    "test_atomflow_arrivals.py"
+  ],
+  "reproduction_guide": "ATOMFLOW_ARRIVALS_COMPARISON.md",
+  "sha256": {
+    "scripts/atomflow_arrivals.py": "f268c94545a8dbfadd57f69e91e9298530bbd6885a594c5a4eef86edbb681a56",
+    "tests/test_atomflow_arrivals.py": "168c98ce9a608592548a7f25bc7f8b336c0c93d442a2e04b5c48bf39e7262329",
+    "results/atomflow-arrivals-20261217/comparison.csv": "dddf6d2a0da3358c13ce207a2e49cd564b00b5aec7a57c92bbb065e6c26d0e84",
+    "results/atomflow-arrivals-20261217/metrics.json": "bf80ca2fef315f1f911909fc64fd6d3c71b39f5fb8035d227afc5302047625a8",
+    "results/atomflow-arrivals-20261217/protocol.md": "dc9b23da38e28e95ba290506c6ca9a4776d1bd912fa00cb4a07d46e7bfa59379",
+    "results/atomflow-packets-20261217/comparison.csv": "8e3cdb3c7353cabcd4b430279e7ef2deac633d05d7d9c38306fe43318f36a5ce",
+    "results/atomflow-timeline-20261215/inputs.json": "17ad40f902792636bfed919f1eabb6d8c25b4e1ed8f3a4c8ac5086a7ca98314a"
+  }
+}

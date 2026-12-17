@@ -1,6 +1,6 @@
 # 逐篇实现清单
 
-共 70 篇，613 项运行记录（含本地模拟与分析）；完整复现 5 篇。
+共 70 篇，614 项运行记录（含本地模拟与分析）；完整复现 5 篇。
 
 查跨方向的论文、方法和原文，可打开 [AI × 量子计算逐篇书目](docs/AI_QUANTUM_PAPERS.md)。本表按实现登记统计。
 
@@ -10,7 +10,7 @@
 
 | 方向 | 篇数 | 当前状态 |
 | --- | ---: | --- |
-| [原子重排](directions/rearrangement/PAPERS.md) | 10 | 84 项运行记录；完整复现 0 篇 |
+| [原子重排](directions/rearrangement/PAPERS.md) | 10 | 85 项运行记录；完整复现 0 篇 |
 | [成像、光镊生成与读出](directions/imaging-readout/PAPERS.md) | 7 | 48 项运行记录；完整复现 0 篇 |
 | [实验控制与自动优化](directions/control/PAPERS.md) | 28 | 213 项运行记录；完整复现 1 篇 |
 | [纠错与神经解码](directions/qec/PAPERS.md) | 23 | 255 项运行记录；完整复现 4 篇 |
@@ -559,6 +559,7 @@
 - [SciPy 最小费用匹配](directions/rearrangement/results/assignment-20261027/metrics.json)：7 个输入 × 2 种距离，保留原子不足输入；穷举小例核对最优费用。 限制：没有碰撞调度、连续波形或 CNN。
 - [AtomFlow 时序缺口 Astra 独立审查](directions/rearrangement/results/astra-atomflow-review-20261217/metrics.json)：首包到末包排空占 213 万周期（95.5%），控制器初始化读取与除法至多 9.3 万周期可排除；满容量重复扫描或 PS 取包等待可达百万周期量级。 限制：缺 sortLatticeByRowParallel_HLS 源码与 HLS csynth 报告，未做插桩或时序仿真。
 - [AtomFlow 100 MHz 重排核源码趟数周期对照](directions/rearrangement/results/atomflow-100mhz-cycles-20261217/metrics.json)：源码可见循环为 1,867–52,407 周期（0.019–0.524 ms），仅为论文 2.23M 周期的至多 2.35%；约 218 万周期缺口指向未公开的 sorter 外层循环或 PS 取包背压。 限制：缺 Vitis HLS csynth 报告与 sortLatticeByRowParallel_HLS 内部实现，不能反拟合 22.3 ms。
+- [AtomFlow 图 8 到达时刻反演](directions/rearrangement/results/atomflow-arrivals-20261217/metrics.json)：第 11 包的时间戳 14 至少需提前 1.900217 μs。仅调整这一个时刻后通过 109/109，固定间隔原结果为 107/109。 限制：给定距离与服务时间的单条轨迹反演，不能推出实际控制器时钟。
 - [AtomFlow作者控制器功能仿真](directions/rearrangement/results/atomflow-cpu-compatible-20261102/metrics.json)：11项原C++测试通过；五组图像填满目标，保留无暂存区89/96的部分完成案例。 限制：本地FIFO/burst功能适配，无周期时序/背压/资源估计；CPU总时间不与FPGA延迟排名。
 - [AtomFlow 图 7 的外围暂存与移除诊断](directions/rearrangement/results/atomflow-edges-20261217/metrics.json)：图 7b 外围的 27 格偏差在内侧优先时降至 7 格。固定奇数靠左仍差 7 格，三行合计多出 5 个原子。 限制：保留原移除次数时无法匹配全阵列。连续分侧仅为终态变体，作者移除和候选规则未确认。
 - [AtomFlow 图 7 的 24×24 重排](directions/rearrangement/results/atomflow-grid-20261216/metrics.json)：两个版本均用 38 条指令完成中心 320 格，120 个占据位和 200 个空位都正确。 限制：外围有 27 格不同，表 I 的十次时延与图 9 的资源曲线仍未复现。

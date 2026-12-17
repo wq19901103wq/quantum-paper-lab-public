@@ -7340,6 +7340,17 @@
         "quantum-networks",
         "reproduction-methods"
       ]
+    },
+    {
+      "id": "atomflow-arrivals-comparison",
+      "path": "directions/rearrangement/ATOMFLOW_ARRIVALS_COMPARISON.md",
+      "title": "AtomFlow 图 8 到达时刻反演",
+      "category": "implementation",
+      "summary": "由图 8 的生成和执行边界反推固定间隔预测所需的最小时移",
+      "topic_ids": [
+        "rearrangement",
+        "reproduction-methods"
+      ]
     }
   ],
   "search_goal_groups": [
@@ -12530,7 +12541,8 @@
         "cnn-consistency-comparison",
         "atommovr-order-comparison",
         "atommovr-scale-comparison",
-        "atomflow-edges-comparison"
+        "atomflow-edges-comparison",
+        "atomflow-arrivals-comparison"
       ],
       "relations": [
         {
@@ -12897,6 +12909,11 @@
           "catalog": "runs",
           "id": "rearrangement-atomflow-edges",
           "reason": "用相同初态回放两组 38 条操作并核对图 7b 的逐行原子数与分侧规则。"
+        },
+        {
+          "catalog": "runs",
+          "id": "rearrangement-atomflow-arrivals",
+          "reason": "由图 8 的生成和执行边界反推固定间隔预测所需的最小时移"
         }
       ]
     },
@@ -14099,7 +14116,8 @@
         "fern-steane-distance-comparison",
         "mek-wiring-comparison",
         "fern-css-channel-comparison",
-        "duan-pulses-comparison"
+        "duan-pulses-comparison",
+        "atomflow-arrivals-comparison"
       ],
       "relations": [
         {
@@ -15776,6 +15794,11 @@
           "catalog": "runs",
           "id": "control-duan-pulses",
           "reason": "反演两组算例在标称效率下可同时满足纠缠概率和平均轮数的全部整数脉冲数"
+        },
+        {
+          "catalog": "runs",
+          "id": "rearrangement-atomflow-arrivals",
+          "reason": "由图 8 的生成和执行边界反推固定间隔预测所需的最小时移"
         }
       ]
     },

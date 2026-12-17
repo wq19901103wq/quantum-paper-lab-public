@@ -107,6 +107,34 @@ Return source-visible loop-count bounds for one geometry/move count.
 
 
 
+## [atomflow_arrivals.py](scripts/atomflow_arrivals.py)
+
+Invert AtomFlow Fig. 8 arrivals under shared stamps and FIFO constraints.
+
+### `load()`
+
+
+
+### `fixed_arrivals(stamps)`
+
+
+
+### `replay(arrivals, moves, overhead, speed)`
+
+
+
+### `boundaries(arrivals, moves, chart, scale, tag)`
+
+
+
+### `solve(packets, moves, chart, scale)`
+
+
+
+### `main()`
+
+
+
 ## [atomflow_edges.py](scripts/atomflow_edges.py)
 
 Replay the two archived Fig. 7 operation sequences and audit outer parking.
