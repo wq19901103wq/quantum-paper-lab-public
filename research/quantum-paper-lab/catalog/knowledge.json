@@ -6625,6 +6625,17 @@
         "noise-qec",
         "reproduction-methods"
       ]
+    },
+    {
+      "id": "fern-crossing-comparison",
+      "path": "directions/qec/FERN_CROSSING_COMPARISON.md",
+      "title": "Fern 与 Whaley 图 3 对称线上的两个编码交点",
+      "category": "implementation",
+      "summary": "在独立位相噪声的对称线上，按图注覆盖 1,500 个单层码和 1,752 个两层码，核对两个交点的阈值与最优码长。",
+      "topic_ids": [
+        "noise-qec",
+        "reproduction-methods"
+      ]
     }
   ],
   "search_goal_groups": [
@@ -10560,7 +10571,8 @@
         "fern-outer-comparison",
         "fern-envelope-comparison",
         "fern-dominant-comparison",
-        "fern-upper-comparison"
+        "fern-upper-comparison",
+        "fern-crossing-comparison"
       ],
       "relations": [
         {
@@ -11262,6 +11274,11 @@
           "catalog": "runs",
           "id": "qec-fern-upper",
           "reason": "按式 (4) 求三种 Pauli 信道的上界，在同一未舍入根处计算物理熵。"
+        },
+        {
+          "catalog": "runs",
+          "id": "qec-fern-crossing",
+          "reason": "在独立位相噪声的对称线上，按图注覆盖 1,500 个单层码和 1,752 个两层码，核对两个交点的阈值与最优码长。"
         }
       ]
     },
@@ -12954,7 +12971,8 @@
         "fern-outer-comparison",
         "fern-envelope-comparison",
         "fern-dominant-comparison",
-        "fern-upper-comparison"
+        "fern-upper-comparison",
+        "fern-crossing-comparison"
       ],
       "relations": [
         {
@@ -14296,6 +14314,11 @@
           "catalog": "runs",
           "id": "qec-fern-upper",
           "reason": "按式 (4) 求三种 Pauli 信道的上界，在同一未舍入根处计算物理熵。"
+        },
+        {
+          "catalog": "runs",
+          "id": "qec-fern-crossing",
+          "reason": "在独立位相噪声的对称线上，按图注覆盖 1,500 个单层码和 1,752 个两层码，核对两个交点的阈值与最优码长。"
         }
       ]
     },
@@ -31856,7 +31879,7 @@
         "K. Birgitta Whaley"
       ],
       "url": "https://arxiv.org/abs/0708.1597",
-      "read_scope": "选读第 5 页表 III、第 7 页命题 3。、第 5 页图 2、第 6 页表 V 前五行、第 6 页表 VI 及独立噪声段、第 7 页表 VII 双 Pauli 列及第 8 页图 4、第 7 页表 VII 与表 VIII 的前三行、第 4 页表 II 第 0 至 7 级、第 5 页表 IV 及其正文引数、第 8 页图 3 的交点及邻近端点、v2、v3 第 5、8 页图 2 与图 4 的曲线及图框、v2、v3 第 8 页图 3 的散列边界、第 5 页表 IV 的全长度最优性、第 9 页图 5、红叉和第 7 页关于最优长度的正文、第 2 页表 I 及自级联定义、第 7 页两表 Upper 行和第 9 页式 (4)",
+      "read_scope": "选读第 5 页表 III、第 7 页命题 3。、第 5 页图 2、第 6 页表 V 前五行、第 6 页表 VI 及独立噪声段、第 7 页表 VII 双 Pauli 列及第 8 页图 4、第 7 页表 VII 与表 VIII 的前三行、第 4 页表 II 第 0 至 7 级、第 5 页表 IV 及其正文引数、第 8 页图 3 的交点及邻近端点、v2、v3 第 5、8 页图 2 与图 4 的曲线及图框、v2、v3 第 8 页图 3 的散列边界、第 5 页表 IV 的全长度最优性、第 9 页图 5、红叉和第 7 页关于最优长度的正文、第 2 页表 I 及自级联定义、第 7 页两表 Upper 行和第 9 页式 (4)、第 8 页图 3 图注的对称线交点及搜索范围",
       "paper_id": "arxiv:0708.1597",
       "document_ids": [
         "fern-whaley-comparison",
@@ -31872,7 +31895,8 @@
         "fern-outer-comparison",
         "fern-envelope-comparison",
         "fern-dominant-comparison",
-        "fern-upper-comparison"
+        "fern-upper-comparison",
+        "fern-crossing-comparison"
       ],
       "version": "arXiv:0708.1597v3，2008-10-08",
       "reading_level": "selected-sections",

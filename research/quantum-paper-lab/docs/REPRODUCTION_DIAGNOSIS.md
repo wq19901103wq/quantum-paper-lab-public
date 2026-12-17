@@ -1405,3 +1405,7 @@ Fern 与 Whaley 表 I 保留全部综合征并用整数权重归并循环等价�
 ### 从同一个未舍入根比较阈值和物理熵
 
 Fern 与 Whaley 表 VII 的上界用式 (4) 二分求根，再用三种信道各自的闭式根独立核对。将未舍入根代入表 VIII，六项都符合原精度。各表的精度不同，应分别用末位半单位判断。对 Lower 行代入印数和标准误只能检查两表是否相容，不能计入独立求得的阈值。 [原文对照](../directions/qec/FERN_UPPER_COMPARISON.md) · [逐项差值](../directions/qec/results/fern-upper-20261217/comparison.csv)
+
+### 按图注的码长范围重新检查对角交点
+
+Fern 与 Whaley 图 3 和表 VI 共用候选根，搜索范围却不同。选取已算出的可行边界，逐一用条件熵和余项界检查其他候选，得到相同的两个最优码。外码 221 位超出图注上限，只作单独检查。交换 X 和 Z 时内外码长次序不变。复核时还发现，固定 qX 后算出的第二名差距是 qZ 的纵向差，初稿将它写成了两个对角根的差，已改正报告和对应字段。图注的数值和实际绘制的线段仍须分别判断。 [原文对照](../directions/qec/FERN_CROSSING_COMPARISON.md) · [逐项差值](../directions/qec/results/fern-crossing-20261217/comparison.csv)

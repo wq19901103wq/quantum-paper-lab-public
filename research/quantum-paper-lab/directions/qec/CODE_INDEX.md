@@ -5272,6 +5272,53 @@ Select exactly the archived candidates fixed in protocol.md.
 
 
 
+## [fern_crossing.py](scripts/fern_crossing.py)
+
+Fig. 3 caption crossings and finite-range optimality, without sampling.
+
+Only the qX=qZ crossings are checked.  The three archived roots are inputs;
+Table VI, Table IV and non-crossing curves are not recalculated.
+
+### `archived_roots(path=ARCHIVE)`
+
+Read only the three reused roots, never the old out-of-range winner.
+
+### `single_tail(x, best)`
+
+Cover n=51..1500 with the same rigorous logarithmic bounds as geometry.
+
+### `single_optimum_at_root(x)`
+
+Root only the 50 short codes; bound all remaining 1450 codes.
+
+### `concatenated_optimum_at_root(x)`
+
+Screen all 1752 codes, rooting only those not rigorously excluded.
+
+### `root_sides(root, kind)`
+
+Call the archived geometry envelopes immediately below and above p*.
+
+### `comparison_row(method, paper, calculated, role, **extra)`
+
+
+
+### `small_scale_cross_check(single_root)`
+
+
+
+### `calculate()`
+
+
+
+### `write_results(output, result)`
+
+
+
+### `main()`
+
+
+
 ## [fern_css.py](scripts/fern_css.py)
 
 Fern et al. [[7,1,3]] CSS concatenation map: bisection and iteration.
