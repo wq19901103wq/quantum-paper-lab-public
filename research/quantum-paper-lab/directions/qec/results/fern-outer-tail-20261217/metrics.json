@@ -1,0 +1,273 @@
+{
+  "paper": "Fern and Whaley, arXiv:0708.1597v3, Table VI, p.6",
+  "scope": "Independent X/Z noise; fixed finite outer lengths 1..512",
+  "metric": "p (%) at syndrome-averaged H(X,Z|S)=1 bit",
+  "model": "qX=qZ=p independently; n1 bit-flip inner code, n2 phase-flip outer code; all syndromes retained",
+  "baseline_percent": 11.00278644,
+  "tolerance_percentage_points": 5e-09,
+  "range": [
+    1,
+    512
+  ],
+  "screening_entropy_remainder": 1e-08,
+  "selection": "highest unrounded threshold within 1..512; screen at the unrounded table-length root using a series remainder estimate in binary64",
+  "infinite_tail_proven": false,
+  "rows": [
+    {
+      "n1": 1,
+      "paper_n2": 7,
+      "paper_percent": 11.21074102,
+      "calculated_percent": 11.210741017381547,
+      "delta_percentage_points": -2.6184530099726544e-09,
+      "tolerance_percentage_points": 5e-09,
+      "passed": true,
+      "best_n2_1_to_512": 7,
+      "best_percent_1_to_512": 11.210741017381547,
+      "screened_intervals": [
+        [
+          1,
+          6
+        ],
+        [
+          8,
+          512
+        ]
+      ],
+      "unexcluded_candidates_1_to_512": [
+        7
+      ],
+      "unexcluded_tail": "n2 >= 513 (no infinite-tail proof)",
+      "at_reference_p": 0.11210741017381548,
+      "reference_residual_bounds_candidates": [
+        {
+          "n2": 7,
+          "residual": 2.0816681711721685e-17,
+          "tail_bound": 1.3905863547985122e-17
+        }
+      ]
+    },
+    {
+      "n1": 2,
+      "paper_n2": 1,
+      "paper_percent": 11.00278644,
+      "calculated_percent": 11.002786443835952,
+      "delta_percentage_points": 3.8359520004860315e-09,
+      "tolerance_percentage_points": 5e-09,
+      "passed": true,
+      "best_n2_1_to_512": 1,
+      "best_percent_1_to_512": 11.002786443835952,
+      "screened_intervals": [
+        [
+          2,
+          512
+        ]
+      ],
+      "unexcluded_candidates_1_to_512": [
+        1
+      ],
+      "unexcluded_tail": "n2 >= 513 (no infinite-tail proof)",
+      "at_reference_p": 0.11002786443835952,
+      "reference_residual_bounds_candidates": [
+        {
+          "n2": 1,
+          "residual": 1.1102230246251565e-16,
+          "tail_bound": 0.0
+        }
+      ]
+    },
+    {
+      "n1": 3,
+      "paper_n2": 25,
+      "paper_percent": 11.23097281,
+      "calculated_percent": 11.230972813246948,
+      "delta_percentage_points": 3.2469475996776964e-09,
+      "tolerance_percentage_points": 5e-09,
+      "passed": true,
+      "best_n2_1_to_512": 25,
+      "best_percent_1_to_512": 11.230972813246948,
+      "screened_intervals": [
+        [
+          1,
+          24
+        ],
+        [
+          26,
+          512
+        ]
+      ],
+      "unexcluded_candidates_1_to_512": [
+        25
+      ],
+      "unexcluded_tail": "n2 >= 513 (no infinite-tail proof)",
+      "at_reference_p": 0.11230972813246948,
+      "reference_residual_bounds_candidates": [
+        {
+          "n2": 25,
+          "residual": -1.4224732503009818e-16,
+          "tail_bound": 1.821068807261988e-16
+        }
+      ]
+    },
+    {
+      "n1": 4,
+      "paper_n2": 1,
+      "paper_percent": 11.1616254,
+      "calculated_percent": 11.161625395980638,
+      "delta_percentage_points": -4.019362620510947e-09,
+      "tolerance_percentage_points": 5e-09,
+      "passed": true,
+      "best_n2_1_to_512": 1,
+      "best_percent_1_to_512": 11.161625395980638,
+      "screened_intervals": [
+        [
+          2,
+          512
+        ]
+      ],
+      "unexcluded_candidates_1_to_512": [
+        1
+      ],
+      "unexcluded_tail": "n2 >= 513 (no infinite-tail proof)",
+      "at_reference_p": 0.11161625395980637,
+      "reference_residual_bounds_candidates": [
+        {
+          "n2": 1,
+          "residual": -1.1102230246251565e-16,
+          "tail_bound": 0.0
+        }
+      ]
+    },
+    {
+      "n1": 5,
+      "paper_n2": 77,
+      "paper_percent": 11.27458434,
+      "calculated_percent": 11.274584341976052,
+      "delta_percentage_points": 1.976051322571948e-09,
+      "tolerance_percentage_points": 5e-09,
+      "passed": true,
+      "best_n2_1_to_512": 77,
+      "best_percent_1_to_512": 11.274584341976052,
+      "screened_intervals": [
+        [
+          1,
+          76
+        ],
+        [
+          78,
+          512
+        ]
+      ],
+      "unexcluded_candidates_1_to_512": [
+        77
+      ],
+      "unexcluded_tail": "n2 >= 513 (no infinite-tail proof)",
+      "at_reference_p": 0.11274584341976052,
+      "reference_residual_bounds_candidates": [
+        {
+          "n2": 77,
+          "residual": 3.3306690738754696e-16,
+          "tail_bound": 1.7553770001867402e-16
+        }
+      ]
+    },
+    {
+      "n1": 6,
+      "paper_n2": 12,
+      "paper_percent": 11.20118393,
+      "calculated_percent": 11.201183932979802,
+      "delta_percentage_points": 2.979803070957132e-09,
+      "tolerance_percentage_points": 5e-09,
+      "passed": true,
+      "best_n2_1_to_512": 12,
+      "best_percent_1_to_512": 11.201183932979802,
+      "screened_intervals": [
+        [
+          1,
+          11
+        ],
+        [
+          13,
+          512
+        ]
+      ],
+      "unexcluded_candidates_1_to_512": [
+        12
+      ],
+      "unexcluded_tail": "n2 >= 513 (no infinite-tail proof)",
+      "at_reference_p": 0.11201183932979802,
+      "reference_residual_bounds_candidates": [
+        {
+          "n2": 12,
+          "residual": -1.4432899320127035e-15,
+          "tail_bound": 1.999788576208698e-16
+        }
+      ]
+    },
+    {
+      "n1": 7,
+      "paper_n2": 221,
+      "paper_percent": 11.2742036,
+      "calculated_percent": 11.274203603459847,
+      "delta_percentage_points": 3.4598475195934952e-09,
+      "tolerance_percentage_points": 5e-09,
+      "passed": true,
+      "best_n2_1_to_512": 221,
+      "best_percent_1_to_512": 11.274203603459847,
+      "screened_intervals": [
+        [
+          1,
+          220
+        ],
+        [
+          222,
+          512
+        ]
+      ],
+      "unexcluded_candidates_1_to_512": [
+        221
+      ],
+      "unexcluded_tail": "n2 >= 513 (no infinite-tail proof)",
+      "at_reference_p": 0.11274203603459848,
+      "reference_residual_bounds_candidates": [
+        {
+          "n2": 221,
+          "residual": 2.411265631607762e-15,
+          "tail_bound": 1.9608148394431996e-16
+        }
+      ]
+    },
+    {
+      "n1": 8,
+      "paper_n2": 52,
+      "paper_percent": 11.20675588,
+      "calculated_percent": 11.206755875928959,
+      "delta_percentage_points": -4.071040393682779e-09,
+      "tolerance_percentage_points": 5e-09,
+      "passed": true,
+      "best_n2_1_to_512": 52,
+      "best_percent_1_to_512": 11.206755875928959,
+      "screened_intervals": [
+        [
+          1,
+          51
+        ],
+        [
+          53,
+          512
+        ]
+      ],
+      "unexcluded_candidates_1_to_512": [
+        52
+      ],
+      "unexcluded_tail": "n2 >= 513 (no infinite-tail proof)",
+      "at_reference_p": 0.11206755875928959,
+      "reference_residual_bounds_candidates": [
+        {
+          "n2": 52,
+          "residual": 1.0325074129013956e-14,
+          "tail_bound": 1.9994016338085419e-16
+        }
+      ]
+    }
+  ]
+}
