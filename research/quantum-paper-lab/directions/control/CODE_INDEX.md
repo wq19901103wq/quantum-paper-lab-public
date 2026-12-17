@@ -3375,6 +3375,38 @@ Duan–Kimble print precision and eta interval analysis (stdlib only).
 
 
 
+## [duan_ghz_counts.py](scripts/duan_ghz_counts.py)
+
+Enumerate uncorrected accepted records for endpoint Dicke superpositions.
+
+### `target_endpoint(n: int, ratio: float) -> list[complex]`
+
+(D_0 + ratio*D_N)/sqrt(1+ratio^2), symmetric-basis amplitudes.
+
+### `polynomial_factors(n: int, ratio: float) -> list[tuple[complex, complex]]`
+
+Normalized factors of 1 + ratio*x**n; each root has multiplicity one.
+
+### `settings_from_factors(factors: list[tuple[complex, complex]]) -> list[tuple[float, float]]`
+
+
+
+### `enumerate_target(n: int, ratio: float) -> dict`
+
+
+
+### `baseline(n: int, ratio: float) -> dict`
+
+
+
+### `build() -> dict`
+
+
+
+### `main() -> None`
+
+
+
 ## [duan_pair.py](scripts/duan_pair.py)
 
 Duan & Kimble PRL 90, 253601 (2003) two-cavity entanglement preparation.
