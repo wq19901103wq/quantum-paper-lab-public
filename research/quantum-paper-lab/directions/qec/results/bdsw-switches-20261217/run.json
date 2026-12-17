@@ -1,0 +1,48 @@
+{
+  "experiment": {
+    "id": "qec-bdsw-switches",
+    "direction": "qec",
+    "environment": ".venv",
+    "script": "scripts/bdsw_switches.py",
+    "scope": "核对第 29 页递推停止规则与图 8、9 的 DR 和 DM 净率"
+  },
+  "date": "2026-12-17",
+  "status": "passed",
+  "status_scope": "execution",
+  "exit_code": 0,
+  "paper_id": "arxiv:quant-ph/9604024",
+  "paper_reproduced": false,
+  "scope": "核对第 29 页递推停止规则与图 8、9 的 DR 和 DM 净率",
+  "result": "两种方法分别找到 20 和 11 处轮数切换，图内 182 个顶点均符合原图。旧表轮数吻合 100/100，净率按未舍入值通过 84/100。",
+  "limitations": "切换位置为数值推算。旧表只存 12 位有效数字，按相同精度输出时 100 项净率均一致，保留原判据。",
+  "python": "3.11.15",
+  "dependencies": "Python standard library",
+  "command": [
+    "python3",
+    "-B",
+    "scripts/bdsw_switches.py",
+    "--output",
+    "replay/bdsw-switches/metrics.json"
+  ],
+  "test_command": [
+    "python3",
+    "-B",
+    "-m",
+    "unittest",
+    "discover",
+    "-s",
+    "tests",
+    "-p",
+    "test_bdsw_switches.py"
+  ],
+  "reproduction_guide": "BDSW_SWITCHES_COMPARISON.md",
+  "sha256": {
+    "scripts/bdsw_switches.py": "7e0a756916d58e42ed81fbc7fe4ba4fc06ce2c4e634249677f5c48fa0e167326",
+    "tests/test_bdsw_switches.py": "af653967fac83be051c2501898dd3503fd9d85c722db3cc3aec1b5f306bde80b",
+    "results/bdsw-switches-20261217/comparison.csv": "88291aed44bc25d408faeebda985f22e7a97002d103805dc680b261bd206c418",
+    "results/bdsw-switches-20261217/metrics.json": "5bf5a500b3d37da2b0cc87b5e7d81dc6401c63e88f8854e9aa4a457a48944540",
+    "results/bdsw-switches-20261217/protocol.md": "ca33c2d7e0519fc24fb6652115aedcd24c1d7e6520f82c260ae7217991f6d17b",
+    "results/bdsw-hashing-20261214/reference.csv": "2f2ff3cace4e6c599f4ed7c6e2319fb993cd2bcec1155fc5e9e6e7121709311f",
+    "results/bdsw-hashing-20261214/comparison.csv": "385b54332732153c3621b2f0deb7397ee465ae5b86634452a6f462c58bb4e159"
+  }
+}

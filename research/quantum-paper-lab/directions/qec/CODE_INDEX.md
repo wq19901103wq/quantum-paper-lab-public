@@ -1909,6 +1909,62 @@ Integral |u,u,u><u,u,u| du = symmetric projector / 4.
 
 
 
+## [bdsw_switches.py](scripts/bdsw_switches.py)
+
+Continuous-F optimal DR/DM hashing switch boundaries for BDSW Figs. 7–9.
+
+### `entropy(p)`
+
+
+
+### `werner(f)`
+
+
+
+### `step(p, method)`
+
+
+
+### `yields(f, method)`
+
+
+
+### `argmax_earliest(values)`
+
+
+
+### `local_stop(values)`
+
+
+
+### `bisect_cross(method, left_round, right_round, lo, hi)`
+
+
+
+### `bisect_cross.diff(x)`
+
+
+
+### `boundaries(method, scan_points=30000)`
+
+
+
+### `scan_diagnostics(method, scan_points=30000)`
+
+
+
+### `old_grid()`
+
+
+
+### `figure_rows()`
+
+
+
+### `run(output)`
+
+
+
 ## [bdsw_symplectic.py](scripts/bdsw_symplectic.py)
 
 GF(2) symplectic diagnosis of the BDSW Fig.18 / Eq.(77),(78) discrepancy.
