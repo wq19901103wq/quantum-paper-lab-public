@@ -1,0 +1,55 @@
+{
+  "experiment": {
+    "id": "control-boozer-delay",
+    "direction": "control",
+    "environment": ".deps/bk98",
+    "script": "scripts/boozer_delay.py",
+    "scope": "从图 13d、14d 读取理论线，传播两偏振总光子数的条件态并比较 402 个延迟点。"
+  },
+  "date": "2026-12-17",
+  "status": "passed",
+  "status_scope": "execution",
+  "exit_code": 0,
+  "paper_id": "doi:10.1103/PhysRevA.70.023814",
+  "paper_reproduced": false,
+  "scope": "从图 13d、14d 读取理论线，传播两偏振总光子数的条件态并比较 402 个延迟点。",
+  "result": "图 13d、14d 蓝线零点约为 0.283 和 0.882，本地为 0.162 和 0.241，402 点均偏低并超出 0.05。",
+  "limitations": "本地用量子回归定理，原文用跳跃计数。赝磁场和失谐未唯一确定。正文概述与理论蓝线分开比较。",
+  "python": "3.11.15",
+  "dependencies": "Python 3.11, NumPy 1.26.4, SciPy 1.12.0, optional Matplotlib 3.7.2",
+  "command": [
+    "python3",
+    "-B",
+    "scripts/boozer_delay.py",
+    "--output",
+    "replay/boozer-delay/metrics.json"
+  ],
+  "test_command": [
+    "python3",
+    "-B",
+    "-m",
+    "unittest",
+    "discover",
+    "-s",
+    "tests",
+    "-p",
+    "test_boozer_delay.py"
+  ],
+  "reproduction_guide": "BOOZER_DELAY_COMPARISON.md",
+  "sha256": {
+    "scripts/boozer_delay.py": "daa916f05244c25e771301ec2f4464a968c9514e8e4dc056e65084411a61bd18",
+    "tests/test_boozer_delay.py": "32e68628be4d0493ae811aa13758ace4f9d41c09d97595017147fbe18fc79d40",
+    "results/boozer-delay-20261217/comparison.csv": "e0cdc169a646b8178f2d18ffd03b050e1287e6d4f2e92b0db73bc5efdd1a03d2",
+    "results/boozer-delay-20261217/comparison.png": "15f52b365791f2bda89cf9a8b3ceefbdcac87e185350f1402f997d49c9009894",
+    "results/boozer-delay-20261217/metrics.json": "c77fccf22946fb6bccc49cfd3acb636dbed257bc301c5e65b2c5c3eccce0a77a",
+    "results/boozer-delay-20261217/predictions.json": "7cb8dc11f32823f6254759c686406ad98cc2d2e0ab640afa473dc46534f91114",
+    "results/boozer-delay-20261217/protocol.md": "50bc90577d47b2d794f3bdcc6fab885c0dfae7846a012f128557eead7b18fc17",
+    "results/boozer-delay-20261217/reference.csv": "11fd14a06bdf9bc3c7de4cc01a0b1a15371214455191ae1da2beff81112a76de",
+    "scripts/boozer_modes.py": "ff8bb6596c916f975160de98c8175f4cdf4eff6880cd459d7f41bfcb84a2ab41",
+    "scripts/boozer_dark.py": "d3e69554b81e84f5bd9f7f6f40651a9c151a95112caec39f084c599e826b9c39",
+    "scripts/boozer_recycling.py": "d449f22ac2ef3cf2277bfcdf44124d7ad1aa76cc5d97d3bcbf2c79619211eb02",
+    "scripts/boozer_laser.py": "9b845b5a37aed3285bb329638c9a3c02b5e3a05b435d400d9d4a368905a6ad01",
+    "results/boozer-modes-20261216/metrics.json": "f9085f0160c93309d036e0e5934d04cb7a6fd6d1fa8a1e5ad208ad03edd0e37f"
+  },
+  "source_pdf_sha256": "f50fb999435516128eaf34eb0ea7cf3d975e83ed6f1e58b376956566fd6c67d2"
+}

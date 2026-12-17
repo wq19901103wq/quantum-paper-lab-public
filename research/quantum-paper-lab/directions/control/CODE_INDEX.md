@@ -762,6 +762,38 @@ Matrix exponential by scaling and squaring with a Taylor series.
 
 
 
+## [boozer_delay.py](scripts/boozer_delay.py)
+
+Boozer et al. Theory curves, panels 13d and 14d. Time in nanoseconds.
+
+### `extract(folder, dest)`
+
+Read the blue paths only. Calibrated on pdftocairo 26.06.0.
+
+### `conditional(x)`
+
+Eq. 17 in the block diagonal subspace of the joint atom and field.
+
+### `conditional.kron(a, b)`
+
+
+
+### `smooth(correlation, dt)`
+
+
+
+### `curve(x)`
+
+
+
+### `evaluate(dest, rebuild=False)`
+
+
+
+### `plot(path)`
+
+
+
 ## [boozer_laser.py](scripts/boozer_laser.py)
 
 Boozer quant-ph/0309133v2 Eqs.1–6, Fig.7–8, 10 (pure standard library).
