@@ -1,0 +1,112 @@
+{
+  "3": {
+    "unique_train": 8008,
+    "groups": [
+      {
+        "distance": 3,
+        "split": "selection",
+        "group": "seen",
+        "n": 47460,
+        "share_pct": 94.92,
+        "mlp_pct": 1.0949571569040595,
+        "mwpm_pct": 1.0809102402022757,
+        "all_three_wrong_mwpm_right": 70
+      },
+      {
+        "distance": 3,
+        "split": "selection",
+        "group": "novel",
+        "n": 2540,
+        "share_pct": 5.08,
+        "mlp_pct": 15.367454068241468,
+        "mwpm_pct": 12.67716535433071,
+        "all_three_wrong_mwpm_right": 98
+      },
+      {
+        "distance": 3,
+        "split": "final",
+        "group": "seen",
+        "n": 47475,
+        "share_pct": 94.95,
+        "mlp_pct": 1.0110584518167456,
+        "mwpm_pct": 0.9815692469720906,
+        "all_three_wrong_mwpm_right": 53
+      },
+      {
+        "distance": 3,
+        "split": "final",
+        "group": "novel",
+        "n": 2525,
+        "share_pct": 5.05,
+        "mlp_pct": 16.25082508250825,
+        "mwpm_pct": 13.029702970297029,
+        "all_three_wrong_mwpm_right": 89
+      }
+    ],
+    "loss": {
+      "40": {
+        "train_loss": 0.046915857296755833,
+        "selection_loss": 0.057886171442667646
+      },
+      "100": {
+        "train_loss": 0.037384616637572955,
+        "selection_loss": 0.06203877385457357
+      }
+    }
+  },
+  "5": {
+    "unique_train": 92619,
+    "groups": [
+      {
+        "distance": 5,
+        "split": "selection",
+        "group": "seen",
+        "n": 4357,
+        "share_pct": 8.714,
+        "mlp_pct": 0.007650524060898171,
+        "mwpm_pct": 0.0,
+        "all_three_wrong_mwpm_right": 0
+      },
+      {
+        "distance": 5,
+        "split": "selection",
+        "group": "novel",
+        "n": 45643,
+        "share_pct": 91.286,
+        "mlp_pct": 9.779520773539572,
+        "mwpm_pct": 1.487632276581294,
+        "all_three_wrong_mwpm_right": 2130
+      },
+      {
+        "distance": 5,
+        "split": "final",
+        "group": "seen",
+        "n": 4359,
+        "share_pct": 8.718,
+        "mlp_pct": 0.038235069205475265,
+        "mwpm_pct": 0.0,
+        "all_three_wrong_mwpm_right": 1
+      },
+      {
+        "distance": 5,
+        "split": "final",
+        "group": "novel",
+        "n": 45641,
+        "share_pct": 91.282,
+        "mlp_pct": 10.053825872935883,
+        "mwpm_pct": 1.6082031506759273,
+        "all_three_wrong_mwpm_right": 2191
+      }
+    ],
+    "loss": {
+      "40": {
+        "train_loss": 0.1600099923649781,
+        "selection_loss": 0.2485970494588216
+      },
+      "100": {
+        "train_loss": 0.05220810817039981,
+        "selection_loss": 0.36889794189453123
+      }
+    }
+  }
+}

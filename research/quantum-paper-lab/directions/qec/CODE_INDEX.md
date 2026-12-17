@@ -14346,6 +14346,30 @@ Post-hoc checks of the Yan Large CNN error bars with fixed models and shared sho
 
 
 
+## [yan_coverage.py](scripts/yan_coverage.py)
+
+Partition the selected Yan MLP predictions by exact detector-vector overlap.
+
+### `read(path)`
+
+
+
+### `archive(d)`
+
+
+
+### `count(folder, d)`
+
+
+
+### `analyze(d, counts)`
+
+
+
+### `main()`
+
+
+
 ## [yan_decoder_tables.py](scripts/yan_decoder_tables.py)
 
 Reproduce the FP32 parameter counts (Table 9) and uniform MWPM column (Table 19).

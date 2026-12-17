@@ -7261,6 +7261,17 @@
         "noise-qec",
         "reproduction-methods"
       ]
+    },
+    {
+      "id": "yan-coverage-comparison",
+      "path": "directions/qec/YAN_COVERAGE_COMPARISON.md",
+      "title": "Yan 图 3a 的大网络在哪些样本上出错？",
+      "category": "implementation",
+      "summary": "对照图 3a 两个码距的大网络训练记录，按完整输入向量是否在训练集中出现过分组",
+      "topic_ids": [
+        "noise-qec",
+        "reproduction-methods"
+      ]
     }
   ],
   "search_goal_groups": [
@@ -11281,7 +11292,8 @@
         "fern-physical-row-comparison",
         "shor-order-comparison",
         "mek-repaired-comparison",
-        "smith-window-comparison"
+        "smith-window-comparison",
+        "yan-coverage-comparison"
       ],
       "relations": [
         {
@@ -12223,6 +12235,11 @@
           "catalog": "runs",
           "id": "qec-smith-window",
           "reason": "按第 4 页双 Pauli 公式寻找固定 5 in 27 码同时超过零率和散列率的数值范围"
+        },
+        {
+          "catalog": "runs",
+          "id": "qec-yan-coverage",
+          "reason": "对照图 3a 两个码距的大网络训练记录，按完整输入向量是否在训练集中出现过分组"
         }
       ]
     },
@@ -13983,7 +14000,8 @@
         "shor-order-comparison",
         "w-reflectivity-comparison",
         "mek-repaired-comparison",
-        "smith-window-comparison"
+        "smith-window-comparison",
+        "yan-coverage-comparison"
       ],
       "relations": [
         {
@@ -15625,6 +15643,11 @@
           "catalog": "runs",
           "id": "qec-smith-window",
           "reason": "按第 4 页双 Pauli 公式寻找固定 5 in 27 码同时超过零率和散列率的数值范围"
+        },
+        {
+          "catalog": "runs",
+          "id": "qec-yan-coverage",
+          "reason": "对照图 3a 两个码距的大网络训练记录，按完整输入向量是否在训练集中出现过分组"
         }
       ]
     },
