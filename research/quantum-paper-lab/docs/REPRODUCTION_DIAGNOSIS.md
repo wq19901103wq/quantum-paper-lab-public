@@ -1477,6 +1477,8 @@ Fern 与 Whaley 第 7 页用物理熵为 1 固定输入，再算 5 in 16 的逻�
 
 ## 模型与选模规则
 
+**保留综合征与逻辑位的联合质量后再换表。** 图 9b 每个噪声点只做一次故障传播，就能在两条电路上比较 65,536 张共同恢复表。原表唯一达到 33/40，换表无法消除其余七个偏差。单错注入应从故障门之后传播，初稿重复经过该门，按门后噪声修正后符合约束的表仍为 64 张。 [原文对照](../directions/qec/ZEN_RECOVERY_SPACE_COMPARISON.md) · [逐项差值](../directions/qec/results/zen-recovery-space-20261217/comparison.csv)
+
 **检查首次满足条件时真正返回的数。** 表 II 初稿逐行从不同轮次的可达值里挑选，甚至纳入第五轮前的状态，误报 14/14。固定同一代表值并按首次达标停机后，穷举残差阈值区间，最多匹配 11 行。固定同一轮数则最多匹配 12 行。 [原文对照](../directions/qec/SHOR_BISECTION_COMPARISON.md) · [逐项差值](../directions/qec/results/shor-bisection-20261217/comparison.csv)
 
 **用单一错误轴检验级联码方向。** 初稿将 Bloch x 直接当成 X 错误对应的轴，退极化输入下保真度未变，逻辑 X 和 Z 却互换。按原文 x=1−2(P_Y+P_Z) 修正后，三位位翻转内码让 10% 的纯 X 错误降到 2.8%，让纯 Z 升到 24.4%。对九位码又穷举了 262,144 个物理串。 [原文对照](../directions/qec/FERN_CSS_CHANNEL_COMPARISON.md) · [逐项差值](../directions/qec/results/fern-css-channel-20261217/comparison.csv)

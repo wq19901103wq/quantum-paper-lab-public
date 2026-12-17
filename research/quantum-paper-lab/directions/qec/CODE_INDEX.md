@@ -15428,6 +15428,18 @@ Classify ideal-equivalent CX schedules for Zen Fig. 8e by wire order and fault c
 
 
 
+## [zen_recovery_space.py](scripts/zen_recovery_space.py)
+
+Exhaust all fixed 4-check binary recovery tables for Zen Fig. 9b.
+
+### `run()`
+
+
+
+### `main()`
+
+
+
 ## [zen_shor.py](scripts/zen_shor.py)
 
 Recompute the 18 Shor archive circuits from Zen et al. on both logical axes.
