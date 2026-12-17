@@ -7149,6 +7149,17 @@
         "noise-qec",
         "reproduction-methods"
       ]
+    },
+    {
+      "id": "smith-choi-comparison",
+      "path": "directions/qec/SMITH_CHOI_COMPARISON.md",
+      "title": "Smith 与 Smolin 第 4 页双 Pauli 通道的可降解性",
+      "category": "implementation",
+      "summary": "第 4 页按等距演化计算双 Pauli 通道和互补通道，逐元素对照四个矩阵并检查奇点。",
+      "topic_ids": [
+        "noise-qec",
+        "reproduction-methods"
+      ]
     }
   ],
   "search_goal_groups": [
@@ -11156,7 +11167,8 @@
         "fern-syndrome-comparison",
         "fern-five-two-comparison",
         "shor-twirl-comparison",
-        "fern-distance-comparison"
+        "fern-distance-comparison",
+        "smith-choi-comparison"
       ],
       "relations": [
         {
@@ -12058,6 +12070,11 @@
           "catalog": "runs",
           "id": "qec-fern-distance",
           "reason": "第 11 页的距离 3 码自级联例子。对五位完美码的两级实例穷举重量至多四的物理错误。"
+        },
+        {
+          "catalog": "runs",
+          "id": "qec-smith-choi",
+          "reason": "第 4 页按等距演化计算双 Pauli 通道和互补通道，逐元素对照四个矩阵并检查奇点。"
         }
       ]
     },
@@ -13808,7 +13825,8 @@
         "fern-syndrome-comparison",
         "fern-five-two-comparison",
         "shor-twirl-comparison",
-        "fern-distance-comparison"
+        "fern-distance-comparison",
+        "smith-choi-comparison"
       ],
       "relations": [
         {
@@ -15400,6 +15418,11 @@
           "catalog": "runs",
           "id": "qec-fern-distance",
           "reason": "第 11 页的距离 3 码自级联例子。对五位完美码的两级实例穷举重量至多四的物理错误。"
+        },
+        {
+          "catalog": "runs",
+          "id": "qec-smith-choi",
+          "reason": "第 4 页按等距演化计算双 Pauli 通道和互补通道，逐元素对照四个矩阵并检查奇点。"
         }
       ]
     },
@@ -33127,7 +33150,8 @@
         "smith-outer-comparison",
         "smith-rates-comparison",
         "smith-asymptotic-comparison",
-        "smith-two-pauli-comparison"
+        "smith-two-pauli-comparison",
+        "smith-choi-comparison"
       ],
       "version": "arXiv:quant-ph/0604107v2，2006-12-23",
       "reading_level": "selected-sections",

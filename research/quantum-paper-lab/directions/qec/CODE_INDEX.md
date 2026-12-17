@@ -13604,6 +13604,30 @@ Average the posterior uncertainty of paired complementary strings.
 
 
 
+## [smith_choi.py](scripts/smith_choi.py)
+
+Smith–Smolin p.4 two-Pauli degradability matrix calculation.
+
+### `solve(a, b, tol=1e-14)`
+
+
+
+### `build(p)`
+
+
+
+### `value(x, p)`
+
+
+
+### `calculate()`
+
+
+
+### `main()`
+
+
+
 ## [smith_outer.py](scripts/smith_outer.py)
 
 Smith and Smolin Fig. 2: compare the two inner codes over all outer lengths.
