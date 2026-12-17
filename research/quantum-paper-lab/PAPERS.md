@@ -1,6 +1,6 @@
 # 逐篇实现清单
 
-共 70 篇，585 项运行记录（含本地模拟与分析）；完整复现 5 篇。
+共 70 篇，586 项运行记录（含本地模拟与分析）；完整复现 5 篇。
 
 查跨方向的论文、方法和原文，可打开 [AI × 量子计算逐篇书目](docs/AI_QUANTUM_PAPERS.md)。本表按实现登记统计。
 
@@ -13,7 +13,7 @@
 | [原子重排](directions/rearrangement/PAPERS.md) | 10 | 83 项运行记录；完整复现 0 篇 |
 | [成像、光镊生成与读出](directions/imaging-readout/PAPERS.md) | 7 | 48 项运行记录；完整复现 0 篇 |
 | [实验控制与自动优化](directions/control/PAPERS.md) | 28 | 209 项运行记录；完整复现 1 篇 |
-| [纠错与神经解码](directions/qec/PAPERS.md) | 23 | 232 项运行记录；完整复现 4 篇 |
+| [纠错与神经解码](directions/qec/PAPERS.md) | 23 | 233 项运行记录；完整复现 4 篇 |
 | [编译与调度](directions/compilation/PAPERS.md) | 2 | 13 项运行记录；完整复现 0 篇 |
 
 状态分布：
@@ -388,6 +388,7 @@
 - [Fern 与 Whaley 图 5 的两条阈值曲线与 150 位分界](directions/qec/results/fern-envelope-20261217/metrics.json)：图 5 的两条曲线各 100 个顶点均在半线宽内。红叉对应 149 位与 150 位追平，151 位追平 150 位的位置还要向右约 4.29 个图形坐标单位。 限制：图 5 仅核对原图顶点和局部交换。若把图注理解为红叉右侧立即需要超过 150 位，存在反例。未取得作者的采样数据。
 - [Jesse Fern 表 III、IV 的五比特码高层阈值](directions/qec/results/fern-five-mc-20261217/metrics.json)：五比特码九个高层阈值中，四个点估计与印数相差不超过 0.0005 个百分点。九个阈值的三倍标准误均超过该限值。 限制：单著未明确括号含义。删组采用插值根。仅限五比特码的有限层，不含无穷层外推。
 - [Fern 与 Whaley 表 I 的逻辑轴排列诊断](directions/qec/results/fern-frames-20261217/metrics.json)：648 个排列组合中有 16 个夹住原印数，两个代表均得到 49.669613846558%，比 49.66961385% 低约 3.44×10⁻⁹ 个百分点。 限制：外码 B 和 P 各 8 个，F 没有命中。非原文指定排列，仍保留主比较 4/6。
+- [Fern 等第 IV.A 节的含噪门如何合成](directions/qec/results/fern-gates-20261217/metrics.json)：式 (8) 的 162 个输入与精确合成最大相差 2.22×10⁻¹⁶。式 (10) 按印数计算时，144 个非零门噪声输入均不保迹。 限制：限于保持最大混合态的中间通道及本地三位码网格。原文未列同一组数值。
 - [Fern 广义 Shor 码复算](directions/qec/results/fern-generalized-20261217/metrics.json)：25 位 x 和 15 位 z 在印数半个末位内，另两轴分别偏高 7.472×10⁻⁷、6.697×10⁻⁷。15 位对角阈值低 0.065776。 限制：四个印数均与截断相容，作者取整方式不明。九位展开式对应反向复合。
 - [Fern 与 Whaley 图 3 的交点和邻近端点](directions/qec/results/fern-geometry-20261217/metrics.json)：图 3 概览的五条线全部相容，放大图仅一条相容。散列线插值解释了约 34% 的偏移。 限制：沿用表 VI 的三个根。图 3 对称线上的完整码长搜索及整条曲线未完成。
 - [Fern 与 Whaley，5 in 16 在双 Pauli 散列边界的逻辑熵](directions/qec/results/fern-hash16-20261217/metrics.json)：第 7 页双 Pauli 中心的逻辑熵为 0.999033098206 比特，低于原文上界 1.79×10⁻⁹ 比特。另测 48 个邻近点，均低于上界。 限制：邻域没有数值边界。仅核对有限格点，未证明整个邻域的上界和无穷级联。

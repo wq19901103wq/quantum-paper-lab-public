@@ -5932,6 +5932,62 @@ Double precision prefilter, using the same syndrome convolution and orbit.
 
 
 
+## [fern_gates.py](scripts/fern_gates.py)
+
+Direct density-matrix check of Fern et al. noisy-gate model, §IV.A.
+
+### `zeros(rows, cols)`
+
+
+
+### `trace(matrix)`
+
+
+
+### `pure_density(vector)`
+
+
+
+### `encode(rho)`
+
+Isometry |0>→|000>, |1>→|111>.
+
+### `bit_flip_channel(rho, p)`
+
+Independent X flips on all three physical bits.
+
+### `decode_recover(rho)`
+
+Decode by majority correction then trace out the two syndrome bits.
+
+### `logical_bit_flip_channel(rho, p)`
+
+Ideal encoded repetition-code channel, from the same 8D path without gate noise.
+
+### `mix_identity(rho, epsilon)`
+
+
+
+### `max_abs_difference(left, right)`
+
+
+
+### `six_states()`
+
+
+
+### `evaluate()`
+
+
+
+### `write_outputs(output_path)`
+
+
+
+### `main()`
+
+
+
 ## [fern_generalized.py](scripts/fern_generalized.py)
 
 Generalized Shor Bloch-axis maps from Fern et al., section V.B.
