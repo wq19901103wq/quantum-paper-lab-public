@@ -1,6 +1,6 @@
 # 逐篇实现清单
 
-共 70 篇，565 项运行记录（含本地模拟与分析）；完整复现 5 篇。
+共 70 篇，566 项运行记录（含本地模拟与分析）；完整复现 5 篇。
 
 查跨方向的论文、方法和原文，可打开 [AI × 量子计算逐篇书目](docs/AI_QUANTUM_PAPERS.md)。本表按实现登记统计。
 
@@ -13,7 +13,7 @@
 | [原子重排](directions/rearrangement/PAPERS.md) | 10 | 82 项运行记录；完整复现 0 篇 |
 | [成像、光镊生成与读出](directions/imaging-readout/PAPERS.md) | 7 | 48 项运行记录；完整复现 0 篇 |
 | [实验控制与自动优化](directions/control/PAPERS.md) | 28 | 204 项运行记录；完整复现 1 篇 |
-| [纠错与神经解码](directions/qec/PAPERS.md) | 23 | 218 项运行记录；完整复现 4 篇 |
+| [纠错与神经解码](directions/qec/PAPERS.md) | 23 | 219 项运行记录；完整复现 4 篇 |
 | [编译与调度](directions/compilation/PAPERS.md) | 2 | 13 项运行记录；完整复现 0 篇 |
 
 状态分布：
@@ -385,6 +385,7 @@
 - [Fern 与 Whaley，独立位相噪声下的级联码](directions/qec/results/fern-independent-20261217/metrics.json)：表 VI 的八行阈值和散列基线均达标。扫描外码长 1 至 256，八组最优长度与原表一致。最高阈值为 11.274584341976%。 限制：表 VI 未列搜索上限。本地最优性限于外码长度 1 至 256。
 - [Fern 四分量例子的全区间收敛证明](directions/qec/results/fern-interval-20261217/metrics.json)：第 10 页例子用精确根时，全部 0 < ε ≤ 0.3 均收敛到指定行。用印数 0.870807 时，ε=0.001 已收敛到全零。 限制：只证明同模扰动下的单行数学迭代。物理可实现的初态范围更小，临界值和一阶系数的印数差异仍在。
 - [Fern 与 Whaley 的五位码逐级阈值](directions/qec/results/fern-levels-20261217/metrics.json)：表 II 第 0 至 7 级通过 22/24 格。沿用 10 个阈值，补算 14 个。第 2 至 7 级的 18 格均达标。 限制：表 II 第 8 级起的蒙特卡洛与无穷层结果未纳入。
+- [Fern 与 Whaley 的多层级联下界](directions/qec/results/fern-lower-20261217/metrics.json)：三种信道共抽取 32,256 棵完整级联树。码长明确的两项均未达到正文精度，双 Pauli 用 84 作近似码长。 限制：双 Pauli 列只给约数。采样精度、插值变化和差值分开判断，原文采样预算未知。
 - [Fern 与 Whaley 表 IV 的最优退极化级联码](directions/qec/results/fern-optimal-20261217/metrics.json)：表 IV 的 8 个阈值及 8 个最佳长度都达标。5 in 51 最高，为 6.373382730049%。 限制：表 IV 未给搜索上限，结论限于外码长度 1 至 160。表注的直接散列和正文引用的 3 in 19 超差。
 - [Fern 与 Whaley 表 IV 的全部正整数外码长](directions/qec/results/fern-outer-20261217/metrics.json)：表 IV 八个阈值和八个最优长度均吻合。最优长度依次为 5、1、19、1、51、11、133、38，超过 160 的长度均不能改善结果。 限制：结论限于表 IV 的八种内码及两层级联。表注直接散列仍差 −1.996159×10⁻⁶ 个百分点。其他噪声与更多级联需另算。
 - [Fern 与 Whaley 图 3 的双层级联曲线及五条曲线汇总](directions/qec/results/fern-pair-20261217/metrics.json)：图 3 两条级联曲线在概览图各通过 100/100 点，放大图分别为 18/21 和 17/21。计入散列与单层码后，五条数据曲线合计为概览图 500/500，放大图 35/58。 限制：放大图的 7 个级联顶点超差。原网格平滑后概览图起点仍有偏差，另加单层候选能解释开头的偏移，但超出图注的级联搜索范围，未用于判定。

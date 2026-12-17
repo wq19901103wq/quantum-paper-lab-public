@@ -1,0 +1,53 @@
+{
+  "experiment": {
+    "id": "qec-fern-lower",
+    "direction": "qec",
+    "environment": ".venv",
+    "script": "scripts/fern_lower.py",
+    "scope": "按正文深度计算 5 in 56 及 5 in 84 追加完美码后的三项下界。"
+  },
+  "date": "2026-12-17",
+  "status": "passed",
+  "status_scope": "execution",
+  "exit_code": 0,
+  "paper_id": "arxiv:0708.1597",
+  "paper_reproduced": false,
+  "scope": "按正文深度计算 5 in 56 及 5 in 84 追加完美码后的三项下界。",
+  "result": "三种信道共抽取 32,256 棵完整级联树。码长明确的两项均未达到正文精度，双 Pauli 用 84 作近似码长。",
+  "limitations": "双 Pauli 列只给约数。采样精度、插值变化和差值分开判断，原文采样预算未知。",
+  "python": "3.11.15",
+  "dependencies": "Python 3.11, C++17 for sampling",
+  "command": [
+    "python3",
+    "-B",
+    "scripts/fern_lower.py",
+    "--output",
+    "replay/fern-lower/metrics.json"
+  ],
+  "test_command": [
+    "python3",
+    "-B",
+    "-m",
+    "unittest",
+    "discover",
+    "-s",
+    "tests",
+    "-p",
+    "test_fern_lower.py"
+  ],
+  "reproduction_guide": "FERN_LOWER_COMPARISON.md",
+  "sha256": {
+    "scripts/fern_lower.py": "272187609b7d559e0a15be9e85a6f59d11458a6252f69acaf9670f6466a97c5e",
+    "tests/test_fern_lower.py": "cc78ea9ec0c2965f11e64b5cbab0e9e51450cdeff5d5a102276d6f4768e326b2",
+    "results/fern-lower-20261217/batches.json": "1d33cd0d1128ed9bdb2662d8208609427faf71dcfbe58184a943cb0a1ba8dee7",
+    "results/fern-lower-20261217/comparison.csv": "2c30d35a691190931607461959dd2ae80ca27119e6415d67c014e8ee340855be",
+    "results/fern-lower-20261217/metrics.json": "64d5d44a8d5aaa9acd3d4d88aec8ead9ec33017fd9f7f1c6c1efb01af21e88dc",
+    "results/fern-lower-20261217/protocol.md": "17b09051682f7dc0ece001d359442c7e99d7277072900102dd0b0c8c1d7ff365",
+    "scripts/fern_lower.cpp": "4ac5bba467f2a7ef700fba17ad5de8b78b2aa95ef82ccfc75298b12b8eba3a64",
+    "scripts/fern_entropy.cpp": "6fd3856e4a87d2296601760f901658f153f76728f502087d8a17cd84c80778bd",
+    "scripts/fern_high.py": "f8a9681608a56a73efc9ec4351d2f3797178a4cfeb323b3a3d5a76541a1c4afb",
+    "scripts/fern_whaley.py": "2699a842a4e6cc4c15e2f303c89471091bb265a9f96723e2f581baabc3eb3cec",
+    "scripts/cat_capacity.py": "f665914bb3917154cf1b4eea489ec523841da300f108898fd67bd086f43da01a"
+  },
+  "source_pdf_sha256": "931f38c6798ddbb80e069b4bb427a050d74e464dee62a3318f36a9031f438a26"
+}
