@@ -2680,6 +2680,70 @@ Upper bound for a rounded observed side, with each corner within .5/axis.
 
 
 
+## [cat_envelope.py](scripts/cat_envelope.py)
+
+Read the fixed CAT figure-8 archive and compare its positive-rate envelope.
+
+### `load_model()`
+
+
+
+### `read_csv(name)`
+
+
+
+### `ps_coordinates(fidelity, rate)`
+
+
+
+### `model_rate(model, method, fidelity)`
+
+
+
+### `winner(model, fidelity)`
+
+
+
+### `refine_switch(model, left, right, method_left, method_right)`
+
+
+
+### `refine_switch.difference(f)`
+
+
+
+### `extract_switches(model, figures)`
+
+
+
+### `point_distance(point, path)`
+
+Shortest Euclidean distance to the whole printed line, including verticals.
+
+### `observed_envelope(paths)`
+
+Find changes of the top solid path using PS coordinates alone.
+
+### `dash_margin(vertices, paths, switches)`
+
+Min vertical separation from the top solid; never join different dashes.
+
+### `dash_margin.gap(x, y)`
+
+
+
+### `compare_switches(model, figures, vertices)`
+
+
+
+### `run(output)`
+
+
+
+### `main()`
+
+
+
 ## [cat_flags_loss.py](scripts/cat_flags_loss.py)
 
 Fixed-coordinate inner flag loss; Python 3.11 standard library only.

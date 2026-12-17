@@ -7644,6 +7644,17 @@
         "noise-qec",
         "reproduction-methods"
       ]
+    },
+    {
+      "id": "cat-envelope-comparison",
+      "path": "directions/qec/CAT_ENVELOPE_COMPARISON.md",
+      "title": "图 8 正产率最高的块长从 5 变为 3，再变为 1",
+      "category": "implementation",
+      "summary": "对照 DiVincenzo 等图 8 七种猫码的正产率和两处最优码长切换，独立读取原图路径。",
+      "topic_ids": [
+        "noise-qec",
+        "reproduction-methods"
+      ]
     }
   ],
   "search_goal_groups": [
@@ -11710,7 +11721,8 @@
         "graphqec-table-errors-comparison",
         "fern-css-rotation-comparison",
         "fern-independent-tail-comparison",
-        "zen-curve-classes-comparison"
+        "zen-curve-classes-comparison",
+        "cat-envelope-comparison"
       ],
       "relations": [
         {
@@ -12767,6 +12779,11 @@
           "catalog": "runs",
           "id": "qec-zen-curve-classes",
           "reason": "按图 9a、b 的故障路径整数计数，判定门序与恢复表给出的两条条件错误率是否恒等。"
+        },
+        {
+          "catalog": "runs",
+          "id": "qec-cat-envelope",
+          "reason": "对照 DiVincenzo 等图 8 七种猫码的正产率和两处最优码长切换，独立读取原图路径。"
         }
       ]
     },
@@ -14567,7 +14584,8 @@
         "birnbaum-calibration-comparison",
         "boozer-polarization-comparison",
         "w-shared-witness-comparison",
-        "zen-curve-classes-comparison"
+        "zen-curve-classes-comparison",
+        "cat-envelope-comparison"
       ],
       "relations": [
         {
@@ -16379,6 +16397,11 @@
           "catalog": "runs",
           "id": "qec-zen-curve-classes",
           "reason": "按图 9a、b 的故障路径整数计数，判定门序与恢复表给出的两条条件错误率是否恒等。"
+        },
+        {
+          "catalog": "runs",
+          "id": "qec-cat-envelope",
+          "reason": "对照 DiVincenzo 等图 8 七种猫码的正产率和两处最优码长切换，独立读取原图路径。"
         }
       ]
     },
@@ -34102,7 +34125,8 @@
         "cat-flags-loss-comparison",
         "cat-concatenated-comparison",
         "cat-syndromes-comparison",
-        "cat-corners-comparison"
+        "cat-corners-comparison",
+        "cat-envelope-comparison"
       ],
       "version": "arXiv:quant-ph/9706061v3，1998-11-03",
       "reading_level": "selected-sections",
