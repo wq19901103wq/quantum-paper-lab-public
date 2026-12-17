@@ -1,0 +1,47 @@
+{
+  "experiment": {
+    "id": "qec-fern-css-rotation",
+    "direction": "qec",
+    "environment": ".venv",
+    "script": "scripts/fern_css_rotation.py",
+    "scope": "按 VI.A.1 物理旋转和七位 CSS 恢复求临界角，独立展开全部逻辑行，并对照式 (22)。"
+  },
+  "date": "2026-12-18",
+  "status": "passed",
+  "status_scope": "execution",
+  "exit_code": 0,
+  "paper_id": "arxiv:quant-ph/0409084",
+  "paper_reproduced": false,
+  "scope": "按 VI.A.1 物理旋转和七位 CSS 恢复求临界角，独立展开全部逻辑行，并对照式 (22)。",
+  "result": "原文临界角 0.383572 rad，完整矩阵递推为 0.383571771271 rad，差 −2.29×10⁻⁷ rad。八个角度三层展开最大差 3.33×10⁻¹⁶。",
+  "limitations": "限于 X 旋转及其级联信道，有限层检查未证明无限层极限。轴阈值仍超差。",
+  "python": "3.11.15",
+  "dependencies": "Python standard library",
+  "command": [
+    "python3",
+    "-B",
+    "scripts/fern_css_rotation.py",
+    "--output",
+    "replay/fern-css-rotation/metrics.json"
+  ],
+  "test_command": [
+    "python3",
+    "-B",
+    "-m",
+    "unittest",
+    "discover",
+    "-s",
+    "tests",
+    "-p",
+    "test_fern_css_rotation.py"
+  ],
+  "reproduction_guide": "FERN_CSS_ROTATION_COMPARISON.md",
+  "sha256": {
+    "scripts/fern_css_rotation.py": "674a72b68d131c18dee64f467268c927e69d9e605f5a38842a649dadb123c280",
+    "tests/test_fern_css_rotation.py": "9ff4a9adebf4790aa2a423002e6a6bc1fcbc3988fd00fecd56e9a05beb81d0f1",
+    "results/fern-css-rotation-20261218/comparison.csv": "3fb11929b8157fa3ccc6fd44a1d70511513182dc382299143de6b5b1f8f14d46",
+    "results/fern-css-rotation-20261218/metrics.json": "71a824b8db2c10fe078c82bfa4526ff588ed197e686f09fb97a223590097ef76",
+    "results/fern-css-rotation-20261218/protocol.md": "2aa7683e2c4ef068f4d3ee0efdec680668f69b899801142c37f76cf9eb7eb2a2"
+  },
+  "source_pdf_sha256": "9119765ac810815f76be536b0ab3cfd20a2a3f9a315c376466c124522af65817"
+}

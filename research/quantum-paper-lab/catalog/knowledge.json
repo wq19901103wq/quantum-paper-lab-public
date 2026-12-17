@@ -7575,6 +7575,17 @@
         "noise-qec",
         "reproduction-methods"
       ]
+    },
+    {
+      "id": "fern-css-rotation-comparison",
+      "path": "directions/qec/FERN_CSS_ROTATION_COMPARISON.md",
+      "title": "Fern 七比特 CSS 码的物理 X 旋转信道",
+      "category": "implementation",
+      "summary": "按 VI.A.1 物理旋转和七位 CSS 恢复求临界角，独立展开全部逻辑行，并对照式 (22)。",
+      "topic_ids": [
+        "noise-qec",
+        "reproduction-methods"
+      ]
     }
   ],
   "search_goal_groups": [
@@ -11632,7 +11643,8 @@
         "fern-two-tail-comparison",
         "shor-yield-floor-comparison",
         "yan-coverage-shift-comparison",
-        "graphqec-table-errors-comparison"
+        "graphqec-table-errors-comparison",
+        "fern-css-rotation-comparison"
       ],
       "relations": [
         {
@@ -12674,6 +12686,11 @@
           "catalog": "runs",
           "id": "qec-graphqec-table-errors",
           "reason": "用首发计数独立重算 GraphQEC 表 1 的 19 个标准误及四个多逻辑位项的整次误差界。"
+        },
+        {
+          "catalog": "runs",
+          "id": "qec-fern-css-rotation",
+          "reason": "按 VI.A.1 物理旋转和七位 CSS 恢复求临界角，独立展开全部逻辑行，并对照式 (22)。"
         }
       ]
     },
@@ -14468,7 +14485,8 @@
         "fern-two-tail-comparison",
         "shor-yield-floor-comparison",
         "yan-coverage-shift-comparison",
-        "graphqec-table-errors-comparison"
+        "graphqec-table-errors-comparison",
+        "fern-css-rotation-comparison"
       ],
       "relations": [
         {
@@ -16250,6 +16268,11 @@
           "catalog": "runs",
           "id": "qec-graphqec-table-errors",
           "reason": "用首发计数独立重算 GraphQEC 表 1 的 19 个标准误及四个多逻辑位项的整次误差界。"
+        },
+        {
+          "catalog": "runs",
+          "id": "qec-fern-css-rotation",
+          "reason": "按 VI.A.1 物理旋转和七位 CSS 恢复求临界角，独立展开全部逻辑行，并对照式 (22)。"
         }
       ]
     },
@@ -34060,7 +34083,8 @@
         "fern-physical-row-comparison",
         "fern-steane-distance-comparison",
         "fern-css-channel-comparison",
-        "fern-css-region-comparison"
+        "fern-css-region-comparison",
+        "fern-css-rotation-comparison"
       ],
       "version": "arXiv:quant-ph/0409084v2，2006-03-15",
       "reading_level": "selected-sections",

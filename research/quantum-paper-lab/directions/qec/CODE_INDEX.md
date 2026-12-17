@@ -5711,6 +5711,74 @@ High-precision b on the unit circle where b_depth equals x_c.
 
 
 
+## [fern_css_rotation.py](scripts/fern_css_rotation.py)
+
+Full Pauli-transfer recursion for the physical X rotation in Fern VI.A.1.
+
+### `g(u, v)`
+
+
+
+### `codewords()`
+
+
+
+### `logical_expansion(lx, lz)`
+
+
+
+### `encoded_first_layer(ptm)`
+
+Stable-subspace Pauli expansion, including syndrome recovery signs.
+
+### `family(c, s)`
+
+Trace preserving X-axis channels, including damping inside the disk.
+
+### `rotation_ptm(theta)`
+
+
+
+### `apply_level(m)`
+
+
+
+### `gap(a, b)`
+
+
+
+### `compose(a, b)`
+
+
+
+### `checks()`
+
+
+
+### `distance(m)`
+
+
+
+### `iter_ptm(theta, depth=DEPTH)`
+
+
+
+### `classify(theta, depth=DEPTH)`
+
+
+
+### `find_boundary(depth=DEPTH)`
+
+
+
+### `evaluate()`
+
+
+
+### `run(path)`
+
+
+
 ## [fern_depolarizing.py](scripts/fern_depolarizing.py)
 
 Fern--Whaley Fig. 2 and Table V depolarizing thresholds (exact, no sampling).
