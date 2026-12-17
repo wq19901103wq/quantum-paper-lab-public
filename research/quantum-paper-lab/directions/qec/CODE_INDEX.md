@@ -6580,6 +6580,74 @@ Bernstein average at i/99 using exact integer binomial masses.
 
 
 
+## [fern_phase.py](scripts/fern_phase.py)
+
+Independent posterior enumeration for Fern's Steane pure-phase threshold.
+
+### `h2(x)`
+
+
+
+### `posterior(p)`
+
+Return probability, P(logical=1 | syndrome) for each of 8 syndromes.
+
+### `axis_entropy(p)`
+
+
+
+### `root(target)`
+
+
+
+### `invert_entropy(h)`
+
+
+
+### `joint_interval()`
+
+
+
+### `finite_levels()`
+
+
+
+### `calculate()`
+
+
+
+### `calculate.compare(kind, label, paper, value, tolerance)`
+
+
+
+### `write(path, data)`
+
+
+
+## [fern_phase_two.py](scripts/fern_phase_two.py)
+
+Independent two-level Steane pure-phase calculation for Fern's Table IV.
+
+### `_entropy(q)`
+
+
+
+### `_first_level(p)`
+
+Return (mass, logical posterior) classes: zero and all nonzero syndromes.
+
+### `_top_level_entropy(p)`
+
+
+
+### `axis_entropy(p)`
+
+Steane pure-phase (0,0,p) two-level weighted conditional entropy in bits.
+
+### `root()`
+
+Return the two-level H=0.5 diagnostic root as a probability.
+
 ## [fern_quartic.py](scripts/fern_quartic.py)
 
 Fern et al. V.D.2: resolve the fourth-order shift of a seven-qubit CSS row.

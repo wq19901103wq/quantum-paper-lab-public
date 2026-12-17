@@ -1,0 +1,51 @@
+{
+  "experiment": {
+    "id": "qec-fern-phase",
+    "direction": "qec",
+    "environment": ".venv",
+    "script": "scripts/fern_phase.py",
+    "scope": "用纯相位的单轴后验独立核对表 IV 第一级与第二级，检查第 IX 节两个物理熵的舍入范围。"
+  },
+  "date": "2026-12-17",
+  "status": "passed",
+  "status_scope": "execution",
+  "exit_code": 0,
+  "paper_id": "arxiv:quant-ph/0703258",
+  "paper_reproduced": false,
+  "scope": "用纯相位的单轴后验独立核对表 IV 第一级与第二级，检查第 IX 节两个物理熵的舍入范围。",
+  "result": "表 IV 两级独立重算与原文相差 +4.45×10⁻⁹ 和 −1.10×10⁻⁹ 个百分点。10.963% 与两个物理熵印数相容。",
+  "limitations": "仅检验印数相容和两级条件熵。无穷级联阈值未独立求出。",
+  "python": "3.11.15",
+  "dependencies": "Python standard library",
+  "command": [
+    "python3",
+    "-B",
+    "scripts/fern_phase.py",
+    "--output",
+    "replay/fern-phase/metrics.json"
+  ],
+  "test_command": [
+    "python3",
+    "-B",
+    "-m",
+    "unittest",
+    "discover",
+    "-s",
+    "tests",
+    "-p",
+    "test_fern_phase*.py"
+  ],
+  "reproduction_guide": "FERN_PHASE_COMPARISON.md",
+  "sha256": {
+    "scripts/fern_phase.py": "5b4ce575089c42ffeb0833f2233b72463c721251c9846a356339eb9f69049386",
+    "tests/test_fern_phase.py": "3b8fb7f3e3bc6c7743c5e4e1f60db15ff17136494eaca269b99c00f9ddab7c23",
+    "results/fern-phase-20261217/comparison.csv": "7e51bcdaae114f9a88d588f805f28fe4e2f1003f99771291a9db2a4b7230cef4",
+    "results/fern-phase-20261217/metrics.json": "35c1261abf4de8806fd0c9eb3eb99f0387e7edcffc569d974e1946ba78e78fc8",
+    "results/fern-phase-20261217/protocol.md": "9c8040d3d66b96f9c6ca2907caf3516690c28e850c624411cbb1aec7680d0e62",
+    "scripts/fern_phase_two.py": "d90780bb54a15440a8d7bf126233f8559c863673c2a95b6700742064f25d5dce",
+    "tests/test_fern_phase_two.py": "8b33acc5579052617e2c78c68d76fabe99eb71473acbe2022581911aab29a473",
+    "results/fern-steane-bits-20261217/comparison.csv": "9f3e858df2bf8118a4c5c8c91d88ae738517ec2ce52e88592ebabd2562a5dc2f",
+    "results/fern-steane-high-20261217/comparison.csv": "946f99147460eabb20e5b9198fb1f9e4514795de2653d2f84d10ec878f51f37a"
+  },
+  "source_pdf_sha256": "130d10b0f7868fdf5469e84bccae78abd52acf45024139aab4b2da0d8baddda0"
+}
