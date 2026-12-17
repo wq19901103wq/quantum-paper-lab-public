@@ -1477,6 +1477,8 @@ Fern 与 Whaley 第 7 页用物理熵为 1 固定输入，再算 5 in 16 的逻�
 
 ## 模型与选模规则
 
+**最优离散参数会在一个网格间隔内多次改变。** Smith 与 Smolin 图 1 先对每对相邻码长的速率差求根，再回代所有码长并用 50,001 点网格复查。正文方向出现 32 次切换，按图注字面比值无切换，不能靠交换符号消去两者差别。 [原文对照](../directions/qec/SMITH_TRANSITIONS_COMPARISON.md) · [逐项差值](../directions/qec/results/smith-transitions-20261217/comparison.csv)
+
 **保留综合征与逻辑位的联合质量后再换表。** 图 9b 每个噪声点只做一次故障传播，就能在两条电路上比较 65,536 张共同恢复表。原表唯一达到 33/40，换表无法消除其余七个偏差。单错注入应从故障门之后传播，初稿重复经过该门，按门后噪声修正后符合约束的表仍为 64 张。 [原文对照](../directions/qec/ZEN_RECOVERY_SPACE_COMPARISON.md) · [逐项差值](../directions/qec/results/zen-recovery-space-20261217/comparison.csv)
 
 **检查首次满足条件时真正返回的数。** 表 II 初稿逐行从不同轮次的可达值里挑选，甚至纳入第五轮前的状态，误报 14/14。固定同一代表值并按首次达标停机后，穷举残差阈值区间，最多匹配 11 行。固定同一轮数则最多匹配 12 行。 [原文对照](../directions/qec/SHOR_BISECTION_COMPARISON.md) · [逐项差值](../directions/qec/results/shor-bisection-20261217/comparison.csv)
