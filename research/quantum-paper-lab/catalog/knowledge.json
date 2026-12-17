@@ -6669,6 +6669,17 @@
         "noise-qec",
         "reproduction-methods"
       ]
+    },
+    {
+      "id": "shor-tail-comparison",
+      "path": "directions/qec/SHOR_TAIL_COMPARISON.md",
+      "title": "Shor 与 Smolin 表 II 未列块长的零产率阈值",
+      "category": "implementation",
+      "summary": "按完整测量分支计算连续根，并用条件熵下界和相位信息上界分别检查奇数与偶数块长。",
+      "topic_ids": [
+        "noise-qec",
+        "reproduction-methods"
+      ]
     }
   ],
   "search_goal_groups": [
@@ -10613,7 +10624,8 @@
         "fern-crossing-comparison",
         "fern-entropy-comparison",
         "fern-third-comparison",
-        "fern-high-comparison"
+        "fern-high-comparison",
+        "shor-tail-comparison"
       ],
       "relations": [
         {
@@ -11335,6 +11347,11 @@
           "catalog": "runs",
           "id": "qec-fern-high",
           "reason": "以 5 in 64 为起点，逐层加入五比特完美码，比较第 8、9、10 级的三种噪声阈值与抽样误差。"
+        },
+        {
+          "catalog": "runs",
+          "id": "qec-shor-tail",
+          "reason": "按完整测量分支计算连续根，并用条件熵下界和相位信息上界分别检查奇数与偶数块长。"
         }
       ]
     },
@@ -13031,7 +13048,8 @@
         "fern-crossing-comparison",
         "fern-entropy-comparison",
         "fern-third-comparison",
-        "fern-high-comparison"
+        "fern-high-comparison",
+        "shor-tail-comparison"
       ],
       "relations": [
         {
@@ -14393,6 +14411,11 @@
           "catalog": "runs",
           "id": "qec-fern-high",
           "reason": "以 5 in 64 为起点，逐层加入五比特完美码，比较第 8、9、10 级的三种噪声阈值与抽样误差。"
+        },
+        {
+          "catalog": "runs",
+          "id": "qec-shor-tail",
+          "reason": "按完整测量分支计算连续根，并用条件熵下界和相位信息上界分别检查奇数与偶数块长。"
         }
       ]
     },
@@ -32071,10 +32094,11 @@
         "J. A. Smolin"
       ],
       "url": "https://arxiv.org/abs/quant-ph/9604006",
-      "read_scope": "选读第 4–5、7、11 和 13 页，表 I、表 II 和图 3。",
+      "read_scope": "选读第 4–5、7、11 和 13 页，表 I、表 II 及其表注和图 3。",
       "paper_id": "arxiv:quant-ph/9604006",
       "document_ids": [
-        "shor-smolin-comparison"
+        "shor-smolin-comparison",
+        "shor-tail-comparison"
       ],
       "version": "arXiv:quant-ph/9604006v2，1996-04-12",
       "reading_level": "selected-sections",

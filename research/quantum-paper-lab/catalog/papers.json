@@ -5904,25 +5904,27 @@
       "paper_reproduced": false,
       "code": [],
       "author_code_status": "not_confirmed",
-      "reusable_part": "按双边异或的测量分支平均条件熵，比较直接散列与长度 2 至 14 的分块方案。",
-      "missing_conditions": "5 个阈值超差，统一向上取整也不能还原全表。原始工作簿未确认，图 3 仍有 223 点超差。",
-      "comparison_notes": "第 4–5、7、11 和 13 页，表 I、表 II 和图 3。判据与预算见随运行保存的 protocol.md。",
+      "reusable_part": "按双边异或的完整读数求条件熵，比较各块长与直接散列。对长块分别估计振幅不确定性与相位信息，按奇偶递推。",
+      "missing_conditions": "表 II 有 5 个阈值超差，统一向上取整也不能还原全表。原始工作簿未确认，图 3 仍有 223 点超差。表注只比较阈值，未列块长没有原文逐项数值。",
+      "comparison_notes": "第 4–5、7、11 和 13 页，表 I、表 II 及其表注和图 3。判据与预算见随运行保存的 protocol.md。",
       "sources": [
         {
           "id": "arxiv:quant-ph/9604006",
           "type": "preprint",
           "url": "https://arxiv.org/pdf/quant-ph/9604006v2",
           "version": "arXiv:quant-ph/9604006v2，1996-04-12",
-          "location": "第 4–5、7、11 和 13 页，表 I、表 II 和图 3"
+          "location": "第 4–5、7、11 和 13 页，表 I、表 II 及其表注和图 3"
         }
       ],
       "document_ids": [
-        "shor-smolin-comparison"
+        "shor-smolin-comparison",
+        "shor-tail-comparison"
       ],
       "experiments": [
-        "qec-shor-smolin"
+        "qec-shor-smolin",
+        "qec-shor-tail"
       ],
-      "implementation_summary": "表 II 通过 9/14 项。块长 5 的阈值最低，为 0.809643912。图 3 的七条曲线共通过 609/832 点。"
+      "implementation_summary": "表 II 通过 9/14 项。块长 5 的阈值最低，为 0.809643912。图 3 的七条曲线共通过 609/832 点。表 II 表注成立。所有 k≥15 的阈值均高于直接散列的 0.810710375085。k=15 为 0.810918641421，高出 0.000208266336。"
     },
     {
       "id": "arxiv:quant-ph/0703258",
