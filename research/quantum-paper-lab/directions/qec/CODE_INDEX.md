@@ -6013,6 +6013,30 @@ Screen all 256 lengths at p*, then root every possible improver.
 
 
 
+## [fern_interval.py](scripts/fern_interval.py)
+
+Exact rational certificates for Fern's symmetric four-component interval.
+
+### `p(z)`
+
+
+
+### `f(z)`
+
+
+
+### `endpoint_certificates()`
+
+
+
+### `proof_summary()`
+
+
+
+### `run(output)`
+
+
+
 ## [fern_levels.py](scripts/fern_levels.py)
 
 Fern & Whaley Table II, fixed levels 0..7 including the 5 in 64 code.

@@ -1,0 +1,49 @@
+{
+  "experiment": {
+    "id": "qec-fern-interval",
+    "direction": "qec",
+    "environment": ".venv",
+    "script": "scripts/fern_interval.py",
+    "scope": "核对七比特 CSS 码的四分量映射，用精确临界根证明对称扰动在整个正区间的数学收敛。"
+  },
+  "date": "2026-12-17",
+  "status": "passed",
+  "status_scope": "execution",
+  "exit_code": 0,
+  "paper_id": "arxiv:quant-ph/0409084",
+  "paper_reproduced": false,
+  "scope": "核对七比特 CSS 码的四分量映射，用精确临界根证明对称扰动在整个正区间的数学收敛。",
+  "result": "第 10 页例子用精确根时，全部 0 < ε ≤ 0.3 均收敛到指定行。用印数 0.870807 时，ε=0.001 已收敛到全零。",
+  "limitations": "只证明同模扰动下的单行数学迭代。物理可实现的初态范围更小，临界值和一阶系数的印数差异仍在。",
+  "python": "3.11.15",
+  "dependencies": "Python standard library",
+  "command": [
+    "python3",
+    "-B",
+    "scripts/fern_interval.py",
+    "--output",
+    "replay/fern-interval/metrics.json"
+  ],
+  "test_command": [
+    "python3",
+    "-B",
+    "-m",
+    "unittest",
+    "discover",
+    "-s",
+    "tests",
+    "-p",
+    "test_fern_interval.py"
+  ],
+  "reproduction_guide": "FERN_INTERVAL_COMPARISON.md",
+  "sha256": {
+    "scripts/fern_interval.py": "62c28942562fa23e053f33bf0351cee9e10b6281c3a2ddf6ba7734955ac9d378",
+    "tests/test_fern_interval.py": "97e0225744c8eabc9e7c7e4551401954ff436179cc62f680e1b1f5806f96dfc6",
+    "results/fern-interval-20261217/comparison.csv": "860682021fe1748c2774ea8dee6539b259fc7b3b1a7a7c51fbb86180779e7d8d",
+    "results/fern-interval-20261217/metrics.json": "78a988c674cdedbf316c24abd2b5dbf436da4bb6a517501626575058b8a001b6",
+    "results/fern-interval-20261217/protocol.md": "bed960605605b50848a148f6aaea18ab00136f38f4309e985e401c502e6cefb3",
+    "scripts/fern_row.py": "36b1666f4c1576de0122cef6a13b0e0bc7f963f0ba69aa44d77ab880651d4d20",
+    "scripts/fern_css.py": "ea76dd16cd16fa321b2af9a3adc97878a02b621fc6e87bc0988a3f8c6f6f7fc6"
+  },
+  "source_pdf_sha256": "9119765ac810815f76be536b0ab3cfd20a2a3f9a315c376466c124522af65817"
+}

@@ -1,6 +1,6 @@
 # 逐篇实现清单
 
-共 70 篇，561 项运行记录（含本地模拟与分析）；完整复现 5 篇。
+共 70 篇，562 项运行记录（含本地模拟与分析）；完整复现 5 篇。
 
 查跨方向的论文、方法和原文，可打开 [AI × 量子计算逐篇书目](docs/AI_QUANTUM_PAPERS.md)。本表按实现登记统计。
 
@@ -13,7 +13,7 @@
 | [原子重排](directions/rearrangement/PAPERS.md) | 10 | 82 项运行记录；完整复现 0 篇 |
 | [成像、光镊生成与读出](directions/imaging-readout/PAPERS.md) | 7 | 48 项运行记录；完整复现 0 篇 |
 | [实验控制与自动优化](directions/control/PAPERS.md) | 28 | 202 项运行记录；完整复现 1 篇 |
-| [纠错与神经解码](directions/qec/PAPERS.md) | 23 | 216 项运行记录；完整复现 4 篇 |
+| [纠错与神经解码](directions/qec/PAPERS.md) | 23 | 217 项运行记录；完整复现 4 篇 |
 | [编译与调度](directions/compilation/PAPERS.md) | 2 | 13 项运行记录；完整复现 0 篇 |
 
 状态分布：
@@ -380,6 +380,7 @@
 - [Fern 与 Whaley，图 3 两个版本的散列边界](directions/qec/results/fern-hashing-20261217/metrics.json)：图 3 两版散列线的概览图均为 100/100，放大图均为 0/4。一个平滑示例能复原红线，但在相位翻转曲线的采样轴上有一处反例。 限制：只判定散列基线。未取得作者网格，作图假设不能替代编码曲线择优。
 - [Fern 与 Whaley 表 II 追加五比特码后的三层阈值](directions/qec/results/fern-high-20261217/metrics.json)：表 II 第 8 至 10 级的九个阈值中，9/9 格与原文统计相容，7/9 格落在末位半单位内。 限制：表 II 的高层阈值只比较有限级。原文未给样本量，六格未明确给出标准误，统计相容与末位舍入分别列出。
 - [Fern 与 Whaley，独立位相噪声下的级联码](directions/qec/results/fern-independent-20261217/metrics.json)：表 VI 的八行阈值和散列基线均达标。扫描外码长 1 至 256，八组最优长度与原表一致。最高阈值为 11.274584341976%。 限制：表 VI 未列搜索上限。本地最优性限于外码长度 1 至 256。
+- [Fern 四分量例子的全区间收敛证明](directions/qec/results/fern-interval-20261217/metrics.json)：第 10 页例子用精确根时，全部 0 < ε ≤ 0.3 均收敛到指定行。用印数 0.870807 时，ε=0.001 已收敛到全零。 限制：只证明同模扰动下的单行数学迭代。物理可实现的初态范围更小，临界值和一阶系数的印数差异仍在。
 - [Fern 与 Whaley 的五位码逐级阈值](directions/qec/results/fern-levels-20261217/metrics.json)：表 II 第 0 至 7 级通过 22/24 格。沿用 10 个阈值，补算 14 个。第 2 至 7 级的 18 格均达标。 限制：表 II 第 8 级起的蒙特卡洛与无穷层结果未纳入。
 - [Fern 与 Whaley 表 IV 的最优退极化级联码](directions/qec/results/fern-optimal-20261217/metrics.json)：表 IV 的 8 个阈值及 8 个最佳长度都达标。5 in 51 最高，为 6.373382730049%。 限制：表 IV 未给搜索上限，结论限于外码长度 1 至 160。表注的直接散列和正文引用的 3 in 19 超差。
 - [Fern 与 Whaley 表 IV 的全部正整数外码长](directions/qec/results/fern-outer-20261217/metrics.json)：表 IV 八个阈值和八个最优长度均吻合。最优长度依次为 5、1、19、1、51、11、133、38，超过 160 的长度均不能改善结果。 限制：结论限于表 IV 的八种内码及两层级联。表注直接散列仍差 −1.996159×10⁻⁶ 个百分点。其他噪声与更多级联需另算。
