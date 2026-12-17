@@ -11460,6 +11460,42 @@ Single matrix-element attenuation: feasible witnesses, never minima.
 
 
 
+## [w_reflectivity.py](scripts/w_reflectivity.py)
+
+Invert the Fig. 11/12 2+2 output-stage curve over splitter reflectivity.
+
+### `network(eta)`
+
+
+
+### `state(R, eta)`
+
+
+
+### `evaluate(R, eta)`
+
+
+
+### `minimum(R, eta)`
+
+
+
+### `intervals(R, paper)`
+
+
+
+### `intervals.inverse(d)`
+
+
+
+### `run(output)`
+
+
+
+### `intersect(left, right)`
+
+
+
 ## [w_scatter_biseparable.py](scripts/w_scatter_biseparable.py)
 
 Finite local scatter for 0903.0851v1 §III, Eqs. (17),(18),(21).

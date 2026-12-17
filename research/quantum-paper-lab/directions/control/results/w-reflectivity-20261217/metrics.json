@@ -1,0 +1,389 @@
+{
+  "task": "2+2 reflectivity interval inversion; analytic continuation of the paper's real beam-splitter network",
+  "source": "results/w-state-20261214/loss.csv",
+  "source_sha256": "68337ce0c46060d2fefc6e03e3f68ed7af623a419a03c28285dfb8ca545ac0dd",
+  "previous": "results/w-output-20261215/comparison.csv",
+  "tolerance": 0.02,
+  "model": {
+    "q": 0.1,
+    "loss_location": "output",
+    "power_transmission": 0.6,
+    "normalization": "Eq. (30), row by row",
+    "eta_domain": [
+      0,
+      1
+    ]
+  },
+  "groups": {
+    "11": {
+      "points": 6,
+      "example_eta": 0.54,
+      "example_deltas": [
+        0.3942858432960694,
+        0.3121768966835054,
+        0.23500806533580673,
+        0.16157377929719857,
+        0.09207001303214826,
+        0.02863692327479614
+      ],
+      "common_eta_intervals": [
+        [
+          0.4503291924258666,
+          0.4728265726878982
+        ],
+        [
+          0.5271734273121018,
+          0.5496708075741334
+        ]
+      ],
+      "individually_reachable": 6,
+      "old_fixed_within": 1
+    },
+    "12": {
+      "points": 6,
+      "example_eta": 0.59,
+      "example_deltas": [
+        0.3504369377521144,
+        0.26238091940377917,
+        0.18529376725049468,
+        0.11649867420888675,
+        0.056430775404990044,
+        0.009842003049813728
+      ],
+      "common_eta_intervals": [
+        [
+          0.39864240147723695,
+          0.4207917342470947
+        ],
+        [
+          0.5792082657529053,
+          0.601357598522763
+        ]
+      ],
+      "individually_reachable": 6,
+      "old_fixed_within": 1
+    }
+  },
+  "records": [
+    {
+      "figure": 11,
+      "R": 0.1,
+      "paper_delta": 0.40624935,
+      "allowed_delta": [
+        0.38624935,
+        0.42624935
+      ],
+      "eta_intervals": [
+        [
+          0.4503291924258666,
+          0.5496708075741334
+        ]
+      ],
+      "reachable": true,
+      "eta_fixed": 0.5,
+      "fixed_delta": 0.4250000000000001,
+      "fixed_distance": 0.01875065000000009,
+      "previous_delta": 0.4250000000000001,
+      "previous_distance": 0.01875065000000009,
+      "old_fixed_within": true,
+      "endpoint_constraint_error": 1.3877787807814457e-17
+    },
+    {
+      "figure": 11,
+      "R": 0.2,
+      "paper_delta": 0.31406045,
+      "allowed_delta": [
+        0.29406045,
+        0.33406045
+      ],
+      "eta_intervals": [
+        [
+          0.4415465567485676,
+          0.4828550234234351
+        ],
+        [
+          0.5171449765765649,
+          0.5584534432514324
+        ]
+      ],
+      "reachable": true,
+      "eta_fixed": 0.5,
+      "fixed_delta": 0.34999999999999976,
+      "fixed_distance": 0.035939549999999765,
+      "previous_delta": 0.3500000000000001,
+      "previous_distance": 0.0359395500000001,
+      "old_fixed_within": false,
+      "endpoint_constraint_error": 5.551115123125783e-17
+    },
+    {
+      "figure": 11,
+      "R": 0.3,
+      "paper_delta": 0.22785506,
+      "allowed_delta": [
+        0.20785506,
+        0.24785506
+      ],
+      "eta_intervals": [
+        [
+          0.4328148236596956,
+          0.4728265726878982
+        ],
+        [
+          0.5271734273121018,
+          0.5671851763403044
+        ]
+      ],
+      "reachable": true,
+      "eta_fixed": 0.5,
+      "fixed_delta": 0.2749999999999999,
+      "fixed_distance": 0.04714493999999991,
+      "previous_delta": 0.27499999999999997,
+      "previous_distance": 0.04714493999999997,
+      "old_fixed_within": false,
+      "endpoint_constraint_error": 2.220446049250313e-16
+    },
+    {
+      "figure": 11,
+      "R": 0.4,
+      "paper_delta": 0.1544893,
+      "allowed_delta": [
+        0.1344893,
+        0.17448929999999999
+      ],
+      "eta_intervals": [
+        [
+          0.4304910297868146,
+          0.47364299877315685
+        ],
+        [
+          0.5263570012268431,
+          0.5695089702131855
+        ]
+      ],
+      "reachable": true,
+      "eta_fixed": 0.5,
+      "fixed_delta": 0.19999999999999968,
+      "fixed_distance": 0.04551069999999968,
+      "previous_delta": 0.19999999999999968,
+      "previous_distance": 0.04551069999999968,
+      "old_fixed_within": false,
+      "endpoint_constraint_error": 1.6653345369377348e-16
+    },
+    {
+      "figure": 11,
+      "R": 0.5,
+      "paper_delta": 0.08711268,
+      "allowed_delta": [
+        0.06711268,
+        0.10711268
+      ],
+      "eta_intervals": [
+        [
+          0.42602437864827464,
+          0.4788078752683428
+        ],
+        [
+          0.5211921247316572,
+          0.5739756213517253
+        ]
+      ],
+      "reachable": true,
+      "eta_fixed": 0.5,
+      "fixed_delta": 0.12499999999999947,
+      "fixed_distance": 0.037887319999999475,
+      "previous_delta": 0.1250000000000001,
+      "previous_distance": 0.03788732000000011,
+      "old_fixed_within": false,
+      "endpoint_constraint_error": 1.1102230246251565e-16
+    },
+    {
+      "figure": 11,
+      "R": 0.6,
+      "paper_delta": 0.02399752,
+      "allowed_delta": [
+        0.003997520000000001,
+        0.04399752
+      ],
+      "eta_intervals": [
+        [
+          0.3849327014657039,
+          0.4897114078956118
+        ],
+        [
+          0.5102885921043883,
+          0.6150672985342961
+        ]
+      ],
+      "reachable": true,
+      "eta_fixed": 0.5,
+      "fixed_delta": 0.049999999999999406,
+      "fixed_distance": 0.026002479999999405,
+      "previous_delta": 0.05000000000000006,
+      "previous_distance": 0.026002480000000057,
+      "old_fixed_within": false,
+      "endpoint_constraint_error": 1.1102230246251565e-16
+    },
+    {
+      "figure": 12,
+      "R": 0.1,
+      "paper_delta": 0.35973634,
+      "allowed_delta": [
+        0.33973633999999997,
+        0.37973634
+      ],
+      "eta_intervals": [
+        [
+          0.39864240147723695,
+          0.44268109825162916
+        ],
+        [
+          0.5573189017483708,
+          0.601357598522763
+        ]
+      ],
+      "reachable": true,
+      "eta_fixed": 0.55,
+      "fixed_delta": 0.385971842153019,
+      "fixed_distance": 0.026235502153019008,
+      "previous_delta": 0.385971842153019,
+      "previous_distance": 0.026235502153019008,
+      "old_fixed_within": false,
+      "endpoint_constraint_error": 2.7755575615628914e-17
+    },
+    {
+      "figure": 12,
+      "R": 0.2,
+      "paper_delta": 0.26515184,
+      "allowed_delta": [
+        0.24515184000000004,
+        0.28515184000000005
+      ],
+      "eta_intervals": [
+        [
+          0.39310386337960224,
+          0.4325953506422335
+        ],
+        [
+          0.5674046493577665,
+          0.6068961366203978
+        ]
+      ],
+      "reachable": true,
+      "eta_fixed": 0.55,
+      "fixed_delta": 0.3024039475392882,
+      "fixed_distance": 0.03725210753928815,
+      "previous_delta": 0.3024039475392882,
+      "previous_distance": 0.03725210753928815,
+      "old_fixed_within": false,
+      "endpoint_constraint_error": 5.551115123125783e-17
+    },
+    {
+      "figure": 12,
+      "R": 0.3,
+      "paper_delta": 0.18207483,
+      "allowed_delta": [
+        0.16207483,
+        0.20207482999999998
+      ],
+      "eta_intervals": [
+        [
+          0.3861196457529779,
+          0.42699638028350445
+        ],
+        [
+          0.5730036197164956,
+          0.6138803542470221
+        ]
+      ],
+      "reachable": true,
+      "eta_fixed": 0.55,
+      "fixed_delta": 0.22499999999999976,
+      "fixed_distance": 0.04292516999999976,
+      "previous_delta": 0.22499999999999995,
+      "previous_distance": 0.04292516999999996,
+      "old_fixed_within": false,
+      "endpoint_constraint_error": 2.220446049250313e-16
+    },
+    {
+      "figure": 12,
+      "R": 0.4,
+      "paper_delta": 0.10588165,
+      "allowed_delta": [
+        0.08588164999999999,
+        0.12588164999999998
+      ],
+      "eta_intervals": [
+        [
+          0.37272220582636617,
+          0.4207917342470947
+        ],
+        [
+          0.5792082657529053,
+          0.6272777941736338
+        ]
+      ],
+      "reachable": true,
+      "eta_fixed": 0.55,
+      "fixed_delta": 0.152255769572184,
+      "fixed_distance": 0.046374119572184014,
+      "previous_delta": 0.152255769572184,
+      "previous_distance": 0.046374119572184014,
+      "old_fixed_within": false,
+      "endpoint_constraint_error": 1.1102230246251565e-16
+    },
+    {
+      "figure": 12,
+      "R": 0.5,
+      "paper_delta": 0.04927077,
+      "allowed_delta": [
+        0.029270769999999998,
+        0.06927077
+      ],
+      "eta_intervals": [
+        [
+          0.36219702217514343,
+          0.4291354219552614
+        ],
+        [
+          0.5708645780447386,
+          0.6378029778248566
+        ]
+      ],
+      "reachable": true,
+      "eta_fixed": 0.55,
+      "fixed_delta": 0.08441578015096449,
+      "fixed_distance": 0.03514501015096449,
+      "previous_delta": 0.08441578015096488,
+      "previous_distance": 0.03514501015096488,
+      "old_fixed_within": false,
+      "endpoint_constraint_error": 1.1102230246251565e-16
+    },
+    {
+      "figure": 12,
+      "R": 0.6,
+      "paper_delta": 0.01342561,
+      "allowed_delta": [
+        -0.006574390000000001,
+        0.03342561
+      ],
+      "eta_intervals": [
+        [
+          0.0,
+          0.46990647293605614
+        ],
+        [
+          0.5300935270639439,
+          1.0
+        ]
+      ],
+      "reachable": true,
+      "eta_fixed": 0.55,
+      "fixed_delta": 0.024150376886801297,
+      "fixed_distance": 0.010724766886801297,
+      "previous_delta": 0.024150376886801297,
+      "previous_distance": 0.010724766886801297,
+      "old_fixed_within": true,
+      "endpoint_constraint_error": 4.440892098500626e-16
+    }
+  ]
+}
