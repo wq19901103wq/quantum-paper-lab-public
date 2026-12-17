@@ -1471,3 +1471,5 @@ Fern 与 Whaley 第 7 页用物理熵为 1 固定输入，再算 5 in 16 的逻�
 **MEK 图 8b 的十输入枚举。** 第三幅的两个边缘错误率相等，但触发错误的单故障位置分别有 5 和 9 个。保留每个模式的接受概率与未归一错误概率，可解释为何受影响的位置不同，汇总后却有相同的一阶系数。 [原文对照](../directions/qec/MEK_PRINTED_COMPARISON.md) · [逐项差值](../directions/qec/results/mek-printed-20261217/comparison.csv)
 
 **Fern 等的四分量收敛。** 小分量的符号不同，化简时应保留绝对值相等这一条件。先界定第一步之后离临界点还有多远，再用扰动四次方与这一距离之比的衰减排除退回。用印刷近似根替代精确根会改变极限。 [原文对照](../directions/qec/FERN_INTERVAL_COMPARISON.md) · [逐项差值](../directions/qec/results/fern-interval-20261217/comparison.csv)
+
+**BDSW 五对电路。** 按复合门数找到电路后再拆门，无法判断拆分后的最低成本。把成本加到每条边，分别按两个优先级搜索，就能分清 10 步与 6 个 BXOR 不能同时实现。用复振幅检查发现恢复位序互换会使两条电路分别漏掉 6 和 10 种输入。 [原文对照](../directions/qec/BDSW_COST_COMPARISON.md) · [逐项差值](../directions/qec/results/bdsw-cost-20261217/comparison.csv)

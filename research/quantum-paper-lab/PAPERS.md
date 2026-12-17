@@ -1,6 +1,6 @@
 # 逐篇实现清单
 
-共 70 篇，562 项运行记录（含本地模拟与分析）；完整复现 5 篇。
+共 70 篇，563 项运行记录（含本地模拟与分析）；完整复现 5 篇。
 
 查跨方向的论文、方法和原文，可打开 [AI × 量子计算逐篇书目](docs/AI_QUANTUM_PAPERS.md)。本表按实现登记统计。
 
@@ -13,7 +13,7 @@
 | [原子重排](directions/rearrangement/PAPERS.md) | 10 | 82 项运行记录；完整复现 0 篇 |
 | [成像、光镊生成与读出](directions/imaging-readout/PAPERS.md) | 7 | 48 项运行记录；完整复现 0 篇 |
 | [实验控制与自动优化](directions/control/PAPERS.md) | 28 | 202 项运行记录；完整复现 1 篇 |
-| [纠错与神经解码](directions/qec/PAPERS.md) | 23 | 217 项运行记录；完整复现 4 篇 |
+| [纠错与神经解码](directions/qec/PAPERS.md) | 23 | 218 项运行记录；完整复现 4 篇 |
 | [编译与调度](directions/compilation/PAPERS.md) | 2 | 13 项运行记录；完整复现 0 篇 |
 
 状态分布：
@@ -307,6 +307,7 @@
 - [Bennett 等的单轮提纯](directions/qec/results/bbpssw-netqasm-20261215/metrics.json)：600 次第三方记录的六档成功后保真度均值与式 (7) 的最大绝对差为 7.382×10⁻⁶。 限制：单轮记录不能解决图 1 的端点差异。
 - [Bennett 等纠缠纯化图 1 的对数边界](directions/qec/results/bbpssw-segments-20261215/metrics.json)：按推断的内点网格连线，114/114 个顶点与 110/110 个中点在半线宽内。按末位舍入有 113/114 个顶点达标。仅用 E 的步长独立细分时为 110/114。 限制：连线使用了原图内部横坐标，不能确认作者作图算法。连续模型仍为 113/114。
 - [BDSW 图 19 的非对称噪声恢复](directions/qec/results/bdsw-coherent-20261215/metrics.json)：单错空间的 1024 项交叉通道残差均为 0，90 种单位置噪声与参照的最大通道误差为 6.67×10⁻¹⁶ 以内。 限制：单错空间的恒等恢复不能推广到任意双位置错误。
+- [BDSW 五对电路的拆分成本最优搜索](directions/qec/results/bdsw-cost-20261217/metrics.json)：先减少 BXOR 可达原文的 11 步、6 个 BXOR，优先总成本则为 10 步、7 个 BXOR。两条电路均恢复全部 16 种输入。 限制：拆分 XRx 是本地成本约定，作者未给出逐门序列和随机搜索过程。
 - [Bennett 等的五对纠错电路](directions/qec/results/bdsw-five-20261214/metrics.json)：图 18 电路与表 3 的 16 行完全吻合，原文矩阵有 2 行不符。 限制：本次仅从图表和矩阵复算。式 (77) 与图 18 的差异尚无勘误确认。电路搜索另见 qec-bdsw-search。
 - [Bennett 等的四态制备成本](directions/qec/results/bdsw-formation-20261215/metrics.json)：正文写 0.117 ebit，精确最小均值为 0.117619，高 0.000619。四个态无法同时落在约定的印刷区间内。 限制：截断可得到 0.117，原文是否截断未知。该下界限于单副本生成纠缠。
 - [BDSW 五对码的坐标和逻辑基](directions/qec/results/bdsw-frames-20261216/metrics.json)：五个位置各做一次 Hadamard 变换，原有的 360 个成功判定差异降为零，综合征和逻辑轴也全部吻合。 限制：印刷矩阵的两处差异和原文码字换列仍在。

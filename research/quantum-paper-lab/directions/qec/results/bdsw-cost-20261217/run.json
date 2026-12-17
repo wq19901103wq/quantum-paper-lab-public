@@ -1,0 +1,49 @@
+{
+  "experiment": {
+    "id": "qec-bdsw-cost",
+    "direction": "qec",
+    "environment": ".venv",
+    "script": "scripts/bdsw_cost.py",
+    "scope": "用两种门成本次序精确搜索 BDSW 第 61 页的五对纠错电路，并逐输入传播复振幅。"
+  },
+  "date": "2026-12-17",
+  "status": "passed",
+  "status_scope": "execution",
+  "exit_code": 0,
+  "paper_id": "arxiv:quant-ph/9604024",
+  "paper_reproduced": false,
+  "scope": "用两种门成本次序精确搜索 BDSW 第 61 页的五对纠错电路，并逐输入传播复振幅。",
+  "result": "先减少 BXOR 可达原文的 11 步、6 个 BXOR，优先总成本则为 10 步、7 个 BXOR。两条电路均恢复全部 16 种输入。",
+  "limitations": "拆分 XRx 是本地成本约定，作者未给出逐门序列和随机搜索过程。",
+  "python": "3.11.15",
+  "dependencies": "Python 3.11, NumPy 1.26.4",
+  "command": [
+    "python3",
+    "-B",
+    "scripts/bdsw_cost.py",
+    "--output",
+    "replay/bdsw-cost/metrics.json"
+  ],
+  "test_command": [
+    "python3",
+    "-B",
+    "-m",
+    "unittest",
+    "discover",
+    "-s",
+    "tests",
+    "-p",
+    "test_bdsw_cost.py"
+  ],
+  "reproduction_guide": "BDSW_COST_COMPARISON.md",
+  "sha256": {
+    "scripts/bdsw_cost.py": "1ae8db88dec0869d71ccf85691b7fc13ad667117271ae09ad146e810dd01fec6",
+    "tests/test_bdsw_cost.py": "97717a64100920021c9639a232d9c6cfd9c58aab6c303ccaa0a9a3690fbd6d88",
+    "results/bdsw-cost-20261217/comparison.csv": "f7642da5d4bb66ef090fc23109905f41b58867f206e03612b977234bc34a554b",
+    "results/bdsw-cost-20261217/metrics.json": "77962823d5c3c7aa306dc51b91a9e51fb9c867b27a3acd1467e9ff267395d66f",
+    "results/bdsw-cost-20261217/protocol.md": "98326230e4c3f054070c9f89a9cb61fd9c626d54a23ad0edc945a890ce10bddd",
+    "scripts/bdsw_search.py": "dcd0b10d7c720f27b8a05a8e7d042a4524bd2a1c616f9d40700e626c1489a3d8",
+    "scripts/bdsw_codewords.py": "fc88f8ae7de9f9113deb9defd3005d744d1aa6a6bbc9e17b8c075b8d51676c01",
+    "scripts/bdsw_five.py": "6e557c83573f5f502c8e167c244a70b0b6f0e4cc31723b5dc84dcc6024072630"
+  }
+}

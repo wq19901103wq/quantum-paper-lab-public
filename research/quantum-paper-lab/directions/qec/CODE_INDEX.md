@@ -1109,6 +1109,26 @@ Fixed BDSW recovery of coherent errors; Python standard library only.
 
 
 
+## [bdsw_cost.py](scripts/bdsw_cost.py)
+
+Exact five-pair search with split XRx cost; stdlib, single process.
+
+### `exact_split(n=5, bxor_first=False)`
+
+
+
+### `evaluate()`
+
+
+
+### `comparison(data)`
+
+
+
+### `main()`
+
+
+
 ## [bdsw_five.py](scripts/bdsw_five.py)
 
 Exact Bell-label simulation of BDSW Fig.18 and Eqs.(69),(77),(78).

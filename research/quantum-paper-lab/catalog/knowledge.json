@@ -6779,6 +6779,17 @@
         "noise-qec",
         "reproduction-methods"
       ]
+    },
+    {
+      "id": "bdsw-cost-comparison",
+      "path": "directions/qec/BDSW_COST_COMPARISON.md",
+      "title": "BDSW 五对电路的拆分成本最优搜索",
+      "category": "implementation",
+      "summary": "用两种门成本次序精确搜索 BDSW 第 61 页的五对纠错电路，并逐输入传播复振幅。",
+      "topic_ids": [
+        "noise-qec",
+        "reproduction-methods"
+      ]
     }
   ],
   "search_goal_groups": [
@@ -10738,7 +10749,8 @@
         "shor-branches-comparison",
         "cat-corners-comparison",
         "mek-printed-comparison",
-        "fern-interval-comparison"
+        "fern-interval-comparison",
+        "bdsw-cost-comparison"
       ],
       "relations": [
         {
@@ -11520,6 +11532,11 @@
           "catalog": "runs",
           "id": "qec-fern-interval",
           "reason": "核对七比特 CSS 码的四分量映射，用精确临界根证明对称扰动在整个正区间的数学收敛。"
+        },
+        {
+          "catalog": "runs",
+          "id": "qec-bdsw-cost",
+          "reason": "用两种门成本次序精确搜索 BDSW 第 61 页的五对纠错电路，并逐输入传播复振幅。"
         }
       ]
     },
@@ -13231,7 +13248,8 @@
         "shor-branches-comparison",
         "cat-corners-comparison",
         "mek-printed-comparison",
-        "fern-interval-comparison"
+        "fern-interval-comparison",
+        "bdsw-cost-comparison"
       ],
       "relations": [
         {
@@ -14658,6 +14676,11 @@
           "catalog": "runs",
           "id": "qec-fern-interval",
           "reason": "核对七比特 CSS 码的四分量映射，用精确临界根证明对称扰动在整个正区间的数学收敛。"
+        },
+        {
+          "catalog": "runs",
+          "id": "qec-bdsw-cost",
+          "reason": "用两种门成本次序精确搜索 BDSW 第 61 页的五对纠错电路，并逐输入传播复振幅。"
         }
       ]
     },
@@ -32130,7 +32153,8 @@
         "bdsw-coherent-comparison",
         "bdsw-sharing-comparison",
         "bdsw-frames-comparison",
-        "bdsw-logical-comparison"
+        "bdsw-logical-comparison",
+        "bdsw-cost-comparison"
       ],
       "version": "arXiv:quant-ph/9604024v2，1996-08-08",
       "reading_level": "selected-sections",
