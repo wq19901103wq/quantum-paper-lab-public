@@ -1,0 +1,48 @@
+{
+  "experiment": {
+    "id": "qec-fern-general-noise",
+    "direction": "qec",
+    "environment": ".venv",
+    "script": "scripts/fern_general_noise.py",
+    "scope": "用三比特振幅阻尼、编码端翻转和解码端逻辑阻尼核对第 IV.B 节一般门噪声的一阶展开。"
+  },
+  "date": "2026-12-17",
+  "status": "passed",
+  "status_scope": "execution",
+  "exit_code": 0,
+  "paper_id": "arxiv:quant-ph/0409084",
+  "paper_reproduced": false,
+  "scope": "用三比特振幅阻尼、编码端翻转和解码端逻辑阻尼核对第 IV.B 节一般门噪声的一阶展开。",
+  "result": "54 组一般噪声输入的一阶近似最大相差 0.001859，加回交叉项后最大差 2.22×10⁻¹⁶。",
+  "limitations": "论文给出一般公式，振幅阻尼和网格为本地选择。范围限于这些通道。",
+  "python": "3.11.15",
+  "dependencies": "Python standard library",
+  "command": [
+    "python3",
+    "-B",
+    "scripts/fern_general_noise.py",
+    "--output",
+    "replay/fern-general-noise/metrics.json"
+  ],
+  "test_command": [
+    "python3",
+    "-B",
+    "-m",
+    "unittest",
+    "discover",
+    "-s",
+    "tests",
+    "-p",
+    "test_fern_general_noise.py"
+  ],
+  "reproduction_guide": "FERN_GENERAL_NOISE_COMPARISON.md",
+  "sha256": {
+    "scripts/fern_general_noise.py": "dce661312609e9c5552761c3f6ca0e196d91cd4e76cc250aca07b20828d60499",
+    "tests/test_fern_general_noise.py": "ae5b0e8fcfcf6899bb71d9f5b438017fdf0bcc807f34307e6bfcec87f5c874bf",
+    "results/fern-general-noise-20261217/comparison.csv": "e1d7af70ff13bd7c0ba60f068d5cacadd1734198c8b284df4dcca475484ec884",
+    "results/fern-general-noise-20261217/metrics.json": "f0fa16866643f0b3a9cfd48843ba67e809dbc335ecbe16df0043a6ae8bc3a49e",
+    "results/fern-general-noise-20261217/protocol.md": "f48a26b9f4c3a30ef0471ba18b8c26a20620b73e3be8159dc6927ece91aa3e0a",
+    "scripts/fern_gates.py": "8487cb86cc2ef5ac2881afc45fbbd27fb618503c81379c7d998e4c77fe1845ea"
+  },
+  "source_pdf_sha256": "9119765ac810815f76be536b0ab3cfd20a2a3f9a315c376466c124522af65817"
+}

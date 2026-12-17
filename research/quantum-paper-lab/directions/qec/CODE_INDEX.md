@@ -6028,6 +6028,62 @@ Ideal encoded repetition-code channel, from the same 8D path without gate noise.
 
 
 
+## [fern_general_noise.py](scripts/fern_general_noise.py)
+
+Direct 8x8 density-matrix simulation of Fern et al. §IV.B.
+
+### `zeros(n)`
+
+
+
+### `add_scaled(dst, src, scale)`
+
+
+
+### `amp_kraus(g)`
+
+
+
+### `tensor_kraus(ks, n)`
+
+
+
+### `apply_kraus(rho, operators)`
+
+
+
+### `nchan(r)`
+
+
+
+### `ndchan(r)`
+
+
+
+### `ne(r)`
+
+
+
+### `mix(a, b, x)`
+
+
+
+### `direct_channel(rho, e, d)`
+
+
+
+### `calculate()`
+
+
+
+### `write_outputs(path)`
+
+
+
+### `main()`
+
+
+
 ## [fern_generalized.py](scripts/fern_generalized.py)
 
 Generalized Shor Bloch-axis maps from Fern et al., section V.B.
