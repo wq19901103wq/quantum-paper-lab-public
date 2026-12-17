@@ -1,0 +1,67 @@
+{
+  "experiment": {
+    "id": "qec-colmenarez-s4-repeat",
+    "direction": "qec",
+    "environment": ".venv",
+    "script": "scripts/colmenarez_s4_repeat.py",
+    "scope": "按补图 S4 两批全网格的两个超差位置各追加 5000 万次，复用另两处追样。"
+  },
+  "date": "2026-12-17",
+  "status": "passed",
+  "status_scope": "execution",
+  "exit_code": 0,
+  "paper_id": "arxiv:2601.05113",
+  "paper_reproduced": false,
+  "scope": "按补图 S4 两批全网格的两个超差位置各追加 5000 万次，复用另两处追样。",
+  "result": "码距 7 两处新批进入原容差。合并不重叠计数后 S4 通过 361/362，旋转 ME 码距 11 仍超差。",
+  "limitations": "追样按旧残差选点，88 个条件缺读数。未确认作者逐点分母与作图版本。",
+  "python": "3.11.15",
+  "dependencies": "NumPy 1.26.4, Stim 1.16.0, PyMatching 2.4.0 for sampling",
+  "command": [
+    "python3",
+    "-B",
+    "scripts/colmenarez_s4_repeat.py",
+    "--output",
+    "replay/colmenarez-s4-repeat/metrics.json"
+  ],
+  "test_command": [
+    "python3",
+    "-B",
+    "-m",
+    "unittest",
+    "discover",
+    "-s",
+    "tests",
+    "-p",
+    "test_colmenarez_s4_repeat.py"
+  ],
+  "reproduction_guide": "COLMENAREZ_S4_REPEAT_COMPARISON.md",
+  "sha256": {
+    "scripts/colmenarez_s4_repeat.py": "eca730f3f84c922df5a5eb3e9f0e8eec1ac818a7461f3b72272ddcb37f42cda0",
+    "tests/test_colmenarez_s4_repeat.py": "ec02bae8c2b336729a1ce2914781797ea3c96b039527dbc4e7a5ee169a7058fa",
+    "results/colmenarez-s4-repeat-20261217/comparison.csv": "4886923ff57f2443ad7e6212a500bb12f517bb8b35aa4b2b667b90b39c43e775",
+    "results/colmenarez-s4-repeat-20261217/metrics.json": "3df14c2f7073493af6cd367f58aa0b4d399618ce0cbcc570783a82f9bb00dbb1",
+    "results/colmenarez-s4-repeat-20261217/protocol.md": "90c81ab26546c53aea9a63dd35dc8389eb14cd8720b0adbfacdedc224b76faa9",
+    "results/colmenarez-s4-repeat-20261217/sampled.json": "a262ae847a74d1c98aa73c42b351c5fdaeae8997978bde7a216e4c264dcbe7ad",
+    "scripts/colmenarez_plus.py": "834bd6815964af76012604102aea3e0b85dc1c42994d8260e72b3ebbf69beec0",
+    "scripts/colmenarez_slice.py": "a22db652a3b27852de82f50e457abede4b86d98a451968e38681b9faaaaaa544",
+    "scripts/colmenarez_highcount.py": "2b85a2d8242063409e36357cc899824baaa19f9942f13d219f533aa00e1a8f00",
+    "scripts/colmenarez_fig5.py": "0219bb0ab6fd9bfcd1b325c6ee94b43b40612cf15588723de904cfe4f4d44413",
+    "scripts/decoder_metrics.py": "b688ac11226f4d8e7b63b5743a3d9d56060d8ed2366e526236a50a94a4f78cda",
+    "results/colmenarez-slice-20261215/full/sampled.json": "23a580e985c01f14884b1cafc569ed63f32647a0eac4845b4cfba71373b4e7e3",
+    "results/colmenarez-plus-20261215/sampled.json": "c634643e3476bfc8b2b600dddcd11a05fbe4d0c2ab04343bb218c9d6f699b9ba",
+    "results/colmenarez-plus-20261215/reference.csv": "bff07c673ca9925f5fdc01c3244b40438428ab2b3589266e04eab5a640323f07",
+    "results/colmenarez-mirror-20261215/s4.csv": "582cdbbed75a4849129c8f8c8a3174a09bba25b309432f8e7472bed285eabc66",
+    "results/colmenarez-highcount-20261216/metrics.json": "7da9c24108c5b14136e56d2cc72799796c68656ecab21d2b6538f0276b33f875"
+  },
+  "sampling_command": [
+    ".venv/bin/python",
+    "-B",
+    "scripts/colmenarez_s4_repeat.py",
+    "--sample",
+    "--archive",
+    "surface_code_encodings.zip",
+    "--output",
+    "replay/fresh/metrics.json"
+  ]
+}

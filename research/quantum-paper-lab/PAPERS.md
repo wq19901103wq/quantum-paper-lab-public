@@ -1,6 +1,6 @@
 # 逐篇实现清单
 
-共 70 篇，554 项运行记录（含本地模拟与分析）；完整复现 5 篇。
+共 70 篇，555 项运行记录（含本地模拟与分析）；完整复现 5 篇。
 
 查跨方向的论文、方法和原文，可打开 [AI × 量子计算逐篇书目](docs/AI_QUANTUM_PAPERS.md)。本表按实现登记统计。
 
@@ -13,7 +13,7 @@
 | [原子重排](directions/rearrangement/PAPERS.md) | 10 | 81 项运行记录；完整复现 0 篇 |
 | [成像、光镊生成与读出](directions/imaging-readout/PAPERS.md) | 7 | 48 项运行记录；完整复现 0 篇 |
 | [实验控制与自动优化](directions/control/PAPERS.md) | 28 | 202 项运行记录；完整复现 1 篇 |
-| [纠错与神经解码](directions/qec/PAPERS.md) | 23 | 210 项运行记录；完整复现 4 篇 |
+| [纠错与神经解码](directions/qec/PAPERS.md) | 23 | 211 项运行记录；完整复现 4 篇 |
 | [编译与调度](directions/compilation/PAPERS.md) | 2 | 13 项运行记录；完整复现 0 篇 |
 
 状态分布：
@@ -344,6 +344,7 @@
 - [Colmenarez 旋转 ME d=11 电路与误差棒一手核查](directions/qec/results/colmenarez-me-d11-20261217/metrics.json)：直接读取 Zenodo v1 确认电路与表 1 完全一致；作者示例误差棒多除了 √N，原图误差棒与 N=10⁷ 二项标准误一致；167/5500 万仍比原图高约 1.64e-6。 限制：无法区分原图 14/10⁷ 是偶发低计数还是作图电路版本差异。
 - [Colmenarez 图 5a 与补图 S4](directions/qec/results/colmenarez-mirror-20261215/metrics.json)：正式补图与预印本标记中心最大相对差 0.0317%。添加额外 Z 翻转后，X 基旋转 UEA 由首批 64/64 通过降至 1/64。 限制：两基不能用同一比例追加共轭轴翻转，作者作图电路未确认。
 - [Colmenarez 等的表面码逻辑加态](directions/qec/results/colmenarez-plus-20261215/metrics.json)：14.1 亿次采样。原图可读的 362 点中 360 点在容限内，两点超差。234 组配对的方案优劣全部同向。 限制：88 点没有独立读数。两处超差均在旋转布局，论文未公开逐点预算与误差棒定义。
+- [Colmenarez 补图 S4，两个码距 7 的偏差随采样缩小](directions/qec/results/colmenarez-s4-repeat-20261217/metrics.json)：码距 7 两处新批进入原容差。合并不重叠计数后 S4 通过 361/362，旋转 ME 码距 11 仍超差。 限制：追样按旧残差选点，88 个条件缺读数。未确认作者逐点分母与作图版本。
 - [Colmenarez 等的逻辑加态图 5](directions/qec/results/colmenarez-slice-20261215/metrics.json)：新增 14.1 亿次采样。新旧两批各有 360/362 个可读点达标，超差点不同。234 组编码排序中，新批 233 组与原图同向，合并后 234 组同向。 限制：合并后码距 7 仍有两点超差。原论文未给逐点试次和误差棒的统计含义。
 - [Deutsch 等的十轮纠缠提纯](directions/qec/results/dejmps-20261214/metrics.json)：图 1 的 121 个点和图 2 的 11 个点均达标。最大绝对差分别为 0.00717 和 0.00353。 限制：正文约千倍的比较缺少确切初值和停止条件。两图只覆盖 B=C=D 的初值，未覆盖任意 Bell 分布的吸引域。
 - [Deutsch 等的纠缠提纯吸引域](directions/qec/results/dejmps-basin-20261214/metrics.json)：A > 1/2 的 22,100 组百分比初值全部在 19 轮内收敛到指定精度。其中 8,006 组的 A 曾下降。 限制：有限网格不能证明连续区域上的结论，原文没有给出抽样与停止精度。

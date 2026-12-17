@@ -3941,6 +3941,26 @@ Compare X-state markers on journal supplement p.4 to both archived X batches.
 
 
 
+## [colmenarez_s4_repeat.py](scripts/colmenarez_s4_repeat.py)
+
+Replay Colmenarez S4 using both fixed grids and only the fresh follow-up shots.
+
+### `sample(archive, path)`
+
+
+
+### `fresh(data, original)`
+
+
+
+### `compare(k, ref, journal, label, n, errors)`
+
+
+
+### `analyze(path)`
+
+
+
 ## [colmenarez_slice.py](scripts/colmenarez_slice.py)
 
 Independent logical plus-state replication, first at index 5, then all 450 settings.
