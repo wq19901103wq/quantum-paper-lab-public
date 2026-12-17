@@ -1,6 +1,6 @@
 # 逐篇实现清单
 
-共 70 篇，633 项运行记录（含本地模拟与分析）；完整复现 5 篇。
+共 70 篇，634 项运行记录（含本地模拟与分析）；完整复现 5 篇。
 
 查跨方向的论文、方法和原文，可打开 [AI × 量子计算逐篇书目](docs/AI_QUANTUM_PAPERS.md)。本表按实现登记统计。
 
@@ -13,7 +13,7 @@
 | [原子重排](directions/rearrangement/PAPERS.md) | 10 | 85 项运行记录；完整复现 0 篇 |
 | [成像、光镊生成与读出](directions/imaging-readout/PAPERS.md) | 7 | 48 项运行记录；完整复现 0 篇 |
 | [实验控制与自动优化](directions/control/PAPERS.md) | 28 | 218 项运行记录；完整复现 1 篇 |
-| [纠错与神经解码](directions/qec/PAPERS.md) | 23 | 269 项运行记录；完整复现 4 篇 |
+| [纠错与神经解码](directions/qec/PAPERS.md) | 23 | 270 项运行记录；完整复现 4 篇 |
 | [编译与调度](directions/compilation/PAPERS.md) | 2 | 13 项运行记录；完整复现 0 篇 |
 
 状态分布：
@@ -544,6 +544,7 @@
 - [Yan 等表 18 的两种经典解码基线](directions/qec/results/yan-bp-20261215/metrics.json)：两个码距共 30 万次测试，四项逻辑错误率均低于论文值，超出描述性范围。BP+OSD 的剩余综合征全部为零。 限制：作者未公布 BP 参数，神经网络的训练与表 18 主比较仍未完成。
 - [Yan 表 2 的三维卷积解码器](directions/qec/results/yan-cnn-20261216/metrics.json)：按公开网络的层宽，四行乘加次数与周期均有可行分配。计入容量后只有码距 3 仍可能吻合。 限制：首个全连接层加倍能解释表 9，但与公开代码不同。还缺剪枝掩码和原训练结果。
 - [Yan 图 3a 的大网络在哪些样本上出错？](directions/qec/results/yan-coverage-20261217/metrics.json)：码距 3 和 5 的选模集输入覆盖率分别为 94.92% 和 8.714%。码距 5 未见输入中，三次都错而 MWPM 正确的有 2,130 条。 限制：作者未公开分组结果。分组可定位本地偏差，无法确定相对原图超差的原因。
+- [Yan 图 3a：覆盖率变化能否同时解释 Large MLP 与 MWPM？](directions/qec/results/yan-coverage-shift-20261218/metrics.json)：固定组内错率，码距 3、5 分别至少需再有 421、6,560 个已见输入，才使两项均值及三次 MLP 的范围约束同时成立。 限制：原选模集未改变。覆盖率反演只要求三次预测都落入原图范围，不能确认端点或作者的样本构成。
 - [Yan 等表 19 匹配解码错误率与表 9 网络参数量](directions/qec/results/yan-tables-20261211/metrics.json)：表 19 的 10 组 MWPM 仿真共 3480 万次，五档噪声下降时逻辑错误率均下降，最大绝对差 0.05533 个百分点。表 9 的 TCN 和 Transformer 共 8 项与原表相等，3D-CNN 的 4 项差额均可由第一全连接层宽度加倍解释。 限制：表 19 的高两档噪声按 D.1 通用预算每次测试 5 万条，差值参照原表两位小数。TCN 零样本及微调后的错误率尚未复现，CNN 在原训练中的实际宽度也未确认。
 - [Yan 附录 D.4 的增量推理](directions/qec/results/yan-incremental-20261215/metrics.json)：资源总量一致。267 周期在 350 MHz 下耗时 0.762857 μs，比表 16 低 0.007143 μs。 限制：没有共同频率能解释全部时间。尚缺作者 HLS 实现。
 - [Yan 等表 2：同一剪枝分配能否同时解释 MAC 与周期？](directions/qec/results/yan-joint-cycles-20261218/metrics.json)：表 6 网格下码距 3、5、7 同时满足两平台周期和 MAC。码距 9 需要放宽为 720 个位置，周期为 778.8 和 313.5。 限制：作者程序四行 MAC 都超差。720 不能排成 100 个空间位置的整数层，未确认实际掩码或精度。
