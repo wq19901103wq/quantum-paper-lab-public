@@ -1,0 +1,51 @@
+{
+  "experiment": {
+    "id": "qec-zen-recovery-space",
+    "direction": "qec",
+    "environment": ".venv",
+    "script": "scripts/zen_recovery_space.py",
+    "scope": "对图 9b 两条印刷电路穷举四位综合征的全部共同二元恢复表"
+  },
+  "date": "2026-12-17",
+  "status": "passed",
+  "status_scope": "execution",
+  "exit_code": 0,
+  "paper_id": "arxiv:2402.17761",
+  "paper_reproduced": false,
+  "scope": "对图 9b 两条印刷电路穷举四位综合征的全部共同二元恢复表",
+  "result": "65,536 张共同表中，只有原最低重量表达到 33/40 个图点。两条曲线的低噪声改善为 4.3023 倍，比图注约 5 倍低 0.6977 倍。",
+  "limitations": "仅限两条印刷电路共用四位 Z 综合征查表。不能据此确定作者实际解码器。",
+  "python": "3.11.15",
+  "dependencies": "Python standard library",
+  "command": [
+    "python3",
+    "-B",
+    "scripts/zen_recovery_space.py",
+    "--output",
+    "replay/zen-recovery-space/metrics.json"
+  ],
+  "test_command": [
+    "python3",
+    "-B",
+    "-m",
+    "unittest",
+    "discover",
+    "-s",
+    "tests",
+    "-p",
+    "test_zen_recovery_space.py"
+  ],
+  "reproduction_guide": "ZEN_RECOVERY_SPACE_COMPARISON.md",
+  "sha256": {
+    "scripts/zen_recovery_space.py": "3e3393aaea0489699b71cfa1c86617f0ed854be42e984ce8ba461802f36d9e24",
+    "tests/test_zen_recovery_space.py": "6d7ea3fe89b7b21dc7c81cdc91a2b230fe4fdd8383ad03af63054fd71bf26da0",
+    "results/zen-recovery-space-20261217/comparison.csv": "80958bf83a119a6c7f1e0d10a16cc08c0981bb656fcf0f0b24513a7543941e6c",
+    "results/zen-recovery-space-20261217/metrics.json": "c59316b783061ae4db7a76f374a6b5e5e25b52437464ce52b1eecf10141e0cba",
+    "results/zen-recovery-space-20261217/protocol.md": "3faa1adf17bfbd3f41cac2682f95d3ab069947e4f8c9e0d61a9ac9a7eb80a82b",
+    "scripts/zen_surface17_lookup.py": "06c32646ce72079885a513763eceaa1f34e20d853c6d139173b3ff5683ce26f1",
+    "scripts/zen_fault_orders.py": "51a9f57de763d5344a166ae2faa88ce63006758e3c04c615ff31e7c530d541fe",
+    "references/zen-fig9.json": "5ef5db814cdfa6e0353d73afe1614f402215a995cff0ee889cfab07636387d11",
+    "references/zen-table1.json": "07361cf6ccf159132617f935af13ab938db1875a7c5b11bd0788723132586407",
+    "results/zen-surface17-20261211/metrics.json": "111e87cc484e6cf7789719a8862501ffbc5716303feb53800f9da0e1e5e4abec"
+  }
+}
