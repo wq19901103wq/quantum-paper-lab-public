@@ -12,9 +12,11 @@
 
 ## 仿真复现进展
 
+按[完整复现、部分复现、正在运行、缺少条件](research/quantum-paper-lab/docs/AGENT_GUIDE.md#论文复现进度分类)四类汇报当前进度，每篇只计一次。以下为累计成果和历史运行记录。
+
 五个方向共登记 [70 篇论文](research/quantum-paper-lab/PAPERS.md)，**42 篇有仿真复现成果，其中 5 篇整篇达标、37 篇部分复现**。整篇达标要求模型、方法、基线、训练预算和结果选取规则与原文一致。部分复现按论文去重，下表的 36 篇加上单列的 [Sivak 等的图 5c](#图-5c-的规模效应)，每篇只算一次。公开实验数据的离线重算另列。
 
-按运行进度统计，65 篇已有运行记录，包含整篇达标的 5 篇、运行了参考实现的 39 篇、跑通部分作者工程的 16 篇和跑通配套基线的 5 篇。其余 3 篇还缺实现条件，2 篇是背景或综述。可查阅 [557 条运行记录](research/quantum-paper-lab/catalog/runs.json)、[复算示例](research/quantum-paper-lab/docs/REPRODUCTION_DIAGNOSIS.md)和[外部依赖说明](SYNC_SCOPE.md)。
+历史运行记录覆盖 65 篇论文，包含整篇达标的 5 篇、运行了参考实现的 39 篇、跑通部分作者工程的 16 篇和跑通配套基线的 5 篇。其余 3 篇还缺实现条件，2 篇是背景或综述。可查阅 [557 条运行记录](research/quantum-paper-lab/catalog/runs.json)、[复算示例](research/quantum-paper-lab/docs/REPRODUCTION_DIAGNOSIS.md)和[外部依赖说明](SYNC_SCOPE.md)。
 
 ### 整篇仿真达标
 

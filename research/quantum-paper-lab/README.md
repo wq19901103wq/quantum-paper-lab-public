@@ -124,7 +124,7 @@ RLIonS 在[表 I 的 30 类电路](directions/compilation/RLIONS_MQT_COMPARISON.
 
 [AI × 量子计算逐篇书目](docs/AI_QUANTUM_PAPERS.md)可按任务查原文与方法。[逐篇实现清单](PAPERS.md)统计进入实现登记的论文，五个方向的运行及后处理保存在[运行目录](catalog/runs.json)，可运行配置见[实验入口](catalog/experiments.json)。历史归档继续保留，部分导入记录没有独立的 `run.json`。
 
-复现状态按原文仿真任务判断，具体范围见各篇对照报告。例如，[Bravyi 与 Kitaev 的魔态蒸馏](directions/qec/BRAVYI_KITAEV_COMPARISON.md)已按预印本 v2 完成五进一和十五进一两套主协议的仿真，可逐点对照图 2、图 3 及单轮公式。[Colmenarez 等的表面码制备](directions/qec/COLMENAREZ_COMPARISON.md)仍为部分复现，旋转布局中带辅助位的方案与图 5 有系统偏差。
+当前进度按[完整复现、部分复现、正在运行、缺少条件](docs/AGENT_GUIDE.md#论文复现进度分类)四类汇报。每篇只计一次，具体范围见各篇对照报告。例如，[Bravyi 与 Kitaev 的魔态蒸馏](directions/qec/BRAVYI_KITAEV_COMPARISON.md)已按预印本 v2 完成五进一和十五进一两套主协议的仿真，可逐点对照图 2、图 3 及单轮公式。[Colmenarez 等的表面码制备](directions/qec/COLMENAREZ_COMPARISON.md)仍为部分复现，旋转布局中带辅助位的方案与图 5 有系统偏差。
 
 | 方向子仓库 | 论文与运行 | 已运行内容举例 |
 | --- | --- | --- |
