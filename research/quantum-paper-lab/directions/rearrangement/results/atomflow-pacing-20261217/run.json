@@ -1,0 +1,48 @@
+{
+  "experiment": {
+    "id": "rearrangement-atomflow-pacing",
+    "direction": "rearrangement",
+    "environment": "../control/.deps/bk98",
+    "script": "scripts/atomflow_pacing.py",
+    "scope": "按固定间隔预测 22 次到达，并对照图 8 慢速和快速队列的 88 个执行边界。"
+  },
+  "date": "2026-12-17",
+  "status": "passed",
+  "status_scope": "execution",
+  "exit_code": 0,
+  "paper_id": "arxiv:2607.11490",
+  "paper_reproduced": false,
+  "scope": "按固定间隔预测 22 次到达，并对照图 8 慢速和快速队列的 88 个执行边界。",
+  "result": "图 8 固定读包间隔通过 107/109 个计分边界。第 11 条生成结束与快速执行开始同一时刻偏晚 1.025 像素。",
+  "limitations": "首条生成时刻为锚点。固定间隔来自作者工程注释，实到时间回放通过 109/109。未重建表 I 十次计时。",
+  "python": "3.11.15",
+  "dependencies": "Python standard library",
+  "command": [
+    "python3",
+    "-B",
+    "scripts/atomflow_pacing.py",
+    "--output",
+    "replay/atomflow-pacing/metrics.json"
+  ],
+  "test_command": [
+    "python3",
+    "-B",
+    "-m",
+    "unittest",
+    "discover",
+    "-s",
+    "tests",
+    "-p",
+    "test_atomflow_pacing.py"
+  ],
+  "reproduction_guide": "ATOMFLOW_PACING_COMPARISON.md",
+  "sha256": {
+    "scripts/atomflow_pacing.py": "b694a55d7adff968d2c5f869f66b5fa7e0ae2f3e4848a552b4b1d1d182257ba8",
+    "tests/test_atomflow_pacing.py": "a9c2a3db7839f045a341e49c827d536ee84e9b64299f985bc8528037e9bbf193",
+    "results/atomflow-pacing-20261217/comparison.csv": "b9d536189b7def21d1a46d8792f00edfde3b215b55c41467216f9010256f853d",
+    "results/atomflow-pacing-20261217/metrics.json": "43c2dedddd14e157a6841ba5d012bb7922187c1675150bf4e503c9c4da77590d",
+    "results/atomflow-pacing-20261217/protocol.md": "a3631b15b829aa7ee3b0c9af9bb956bd8e47606caf1776cb87477f0cd5853323",
+    "results/atomflow-packets-20261217/comparison.csv": "8e3cdb3c7353cabcd4b430279e7ef2deac633d05d7d9c38306fe43318f36a5ce",
+    "results/atomflow-timeline-20261215/inputs.json": "17ad40f902792636bfed919f1eabb6d8c25b4e1ed8f3a4c8ac5086a7ca98314a"
+  }
+}

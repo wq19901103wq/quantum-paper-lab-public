@@ -3117,6 +3117,13 @@
       "scope": "从源图读取初态和目标，运行两版作者的 C++ 排序器，逐条回放并核对完整终态。"
     },
     {
+      "id": "rearrangement-atomflow-pacing",
+      "direction": "rearrangement",
+      "environment": "../control/.deps/bk98",
+      "script": "scripts/atomflow_pacing.py",
+      "scope": "按固定间隔预测 22 次到达，并对照图 8 慢速和快速队列的 88 个执行边界。"
+    },
+    {
       "id": "rearrangement-atomflow-packets",
       "direction": "rearrangement",
       "environment": "../control/.deps/bk98",

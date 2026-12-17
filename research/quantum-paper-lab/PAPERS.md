@@ -1,6 +1,6 @@
 # 逐篇实现清单
 
-共 70 篇，590 项运行记录（含本地模拟与分析）；完整复现 5 篇。
+共 70 篇，591 项运行记录（含本地模拟与分析）；完整复现 5 篇。
 
 查跨方向的论文、方法和原文，可打开 [AI × 量子计算逐篇书目](docs/AI_QUANTUM_PAPERS.md)。本表按实现登记统计。
 
@@ -10,7 +10,7 @@
 
 | 方向 | 篇数 | 当前状态 |
 | --- | ---: | --- |
-| [原子重排](directions/rearrangement/PAPERS.md) | 10 | 83 项运行记录；完整复现 0 篇 |
+| [原子重排](directions/rearrangement/PAPERS.md) | 10 | 84 项运行记录；完整复现 0 篇 |
 | [成像、光镊生成与读出](directions/imaging-readout/PAPERS.md) | 7 | 48 项运行记录；完整复现 0 篇 |
 | [实验控制与自动优化](directions/control/PAPERS.md) | 28 | 209 项运行记录；完整复现 1 篇 |
 | [纠错与神经解码](directions/qec/PAPERS.md) | 23 | 237 项运行记录；完整复现 4 篇 |
@@ -540,6 +540,7 @@
 - [AtomFlow作者控制器功能仿真](directions/rearrangement/results/atomflow-cpu-compatible-20261102/metrics.json)：11项原C++测试通过；五组图像填满目标，保留无暂存区89/96的部分完成案例。 限制：本地FIFO/burst功能适配，无周期时序/背压/资源估计；CPU总时间不与FPGA延迟排名。
 - [AtomFlow 图 7 的外围暂存与移除诊断](directions/rearrangement/results/atomflow-edges-20261217/metrics.json)：图 7b 外围的 27 格偏差在内侧优先时降至 7 格。固定奇数靠左仍差 7 格，三行合计多出 5 个原子。 限制：保留原移除次数时无法匹配全阵列。连续分侧仅为终态变体，作者移除和候选规则未确认。
 - [AtomFlow 图 7 的 24×24 重排](directions/rearrangement/results/atomflow-grid-20261216/metrics.json)：两个版本均用 38 条指令完成中心 320 格，120 个占据位和 200 个空位都正确。 限制：外围有 27 格不同，表 I 的十次时延与图 9 的资源曲线仍未复现。
+- [AtomFlow 图 8：固定读包间隔经快慢 FIFO 执行队列的对照](directions/rearrangement/results/atomflow-pacing-20261217/metrics.json)：图 8 固定读包间隔通过 107/109 个计分边界。第 11 条生成结束与快速执行开始同一时刻偏晚 1.025 像素。 限制：首条生成时刻为锚点。固定间隔来自作者工程注释，实到时间回放通过 109/109。未重建表 I 十次计时。
 - [AtomFlow 的 29 个原始包与 22 条显示动作](directions/rearrangement/results/atomflow-packets-20261217/metrics.json)：图 8 按固定读包间隔推算通过 21/22 个边界。图 7 内侧暂存使外围差异从 27 格降至 7 格。 限制：跨单元重建依赖相同序列假设，读包间隔来自修订版注释。表 I 的十次时序和图 7 外围未达标。
 - [AtomFlow 图 8 的队列等待与生成速度](directions/rearrangement/results/atomflow-queue-20261216/metrics.json)：图 8 执行边界 88/88 在一像素内。快速模型要把首条之后的生成速率提到 6.4604 倍才无等待。 限制：加速倍数为条件推算。五次公开计时不能代替表 I 十次。
 - [AtomFlow 图 8 的搬运队列](directions/rearrangement/results/atomflow-timeline-20261215/metrics.json)：图 8 的 88 个执行边界与 22 个输入时刻均在 1 像素内。慢速无等待，快速等待 21 次。 限制：给定单次历史轨迹，未独立生成表 I 的十次平均或图 9 的资源曲线。

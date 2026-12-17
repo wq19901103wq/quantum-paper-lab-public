@@ -7094,6 +7094,17 @@
         "noise-qec",
         "reproduction-methods"
       ]
+    },
+    {
+      "id": "atomflow-pacing-comparison",
+      "path": "directions/rearrangement/ATOMFLOW_PACING_COMPARISON.md",
+      "title": "AtomFlow 图 8：固定读包间隔经快慢 FIFO 执行队列的对照",
+      "category": "implementation",
+      "summary": "按固定间隔预测 22 次到达，并对照图 8 慢速和快速队列的 88 个执行边界。",
+      "topic_ids": [
+        "noise-qec",
+        "reproduction-methods"
+      ]
     }
   ],
   "search_goal_groups": [
@@ -11096,7 +11107,8 @@
         "fern-gain-comparison",
         "smith-asymptotic-comparison",
         "smith-two-pauli-comparison",
-        "fern-general-noise-comparison"
+        "fern-general-noise-comparison",
+        "atomflow-pacing-comparison"
       ],
       "relations": [
         {
@@ -11973,6 +11985,11 @@
           "catalog": "runs",
           "id": "qec-fern-general-noise",
           "reason": "用三比特振幅阻尼、编码端翻转和解码端逻辑阻尼核对第 IV.B 节一般门噪声的一阶展开。"
+        },
+        {
+          "catalog": "runs",
+          "id": "rearrangement-atomflow-pacing",
+          "reason": "按固定间隔预测 22 次到达，并对照图 8 慢速和快速队列的 88 个执行边界。"
         }
       ]
     },
@@ -13718,7 +13735,8 @@
         "fern-gain-comparison",
         "smith-asymptotic-comparison",
         "smith-two-pauli-comparison",
-        "fern-general-noise-comparison"
+        "fern-general-noise-comparison",
+        "atomflow-pacing-comparison"
       ],
       "relations": [
         {
@@ -15285,6 +15303,11 @@
           "catalog": "runs",
           "id": "qec-fern-general-noise",
           "reason": "用三比特振幅阻尼、编码端翻转和解码端逻辑阻尼核对第 IV.B 节一般门噪声的一阶展开。"
+        },
+        {
+          "catalog": "runs",
+          "id": "rearrangement-atomflow-pacing",
+          "reason": "按固定间隔预测 22 次到达，并对照图 8 慢速和快速队列的 88 个执行边界。"
         }
       ]
     },
