@@ -11337,6 +11337,30 @@ Replay the published BP worker on the full TCd3 syndrome space.
 
 
 
+## [shor_bisection.py](scripts/shor_bisection.py)
+
+Shared bisection stopping-rule diagnosis for Shor–Smolin Table II.
+
+### `bisect_states(k, bracket)`
+
+
+
+### `rounded(f)`
+
+
+
+### `scan(curves)`
+
+
+
+### `scan.matching(choose)`
+
+
+
+### `main()`
+
+
+
 ## [shor_branches.py](scripts/shor_branches.py)
 
 Amplitude-level audit of Shor–Smolin eqs. (4)–(7), k=4.

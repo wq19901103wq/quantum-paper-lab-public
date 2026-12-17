@@ -1,0 +1,48 @@
+{
+  "experiment": {
+    "id": "qec-shor-bisection",
+    "direction": "qec",
+    "environment": ".venv",
+    "script": "scripts/shor_bisection.py",
+    "scope": "以共同起点和代表值检查表 II 各块长的固定轮数和残差停机规则"
+  },
+  "date": "2026-12-17",
+  "status": "passed",
+  "status_scope": "execution",
+  "exit_code": 0,
+  "paper_id": "arxiv:quant-ph/9604006",
+  "paper_reproduced": false,
+  "scope": "以共同起点和代表值检查表 II 各块长的固定轮数和残差停机规则",
+  "result": "连续根与表 II 相符 9/14。三组区间中固定轮数最多相符 12/14，按熵或产率残差首次停机均最多 11/14。",
+  "limitations": "数值规则仅用于排查，未确认作者采用的算法。",
+  "python": "3.11.15",
+  "dependencies": "Python standard library",
+  "command": [
+    "python3",
+    "-B",
+    "scripts/shor_bisection.py",
+    "--output",
+    "replay/shor-bisection/metrics.json"
+  ],
+  "test_command": [
+    "python3",
+    "-B",
+    "-m",
+    "unittest",
+    "discover",
+    "-s",
+    "tests",
+    "-p",
+    "test_shor_bisection.py"
+  ],
+  "reproduction_guide": "SHOR_BISECTION_COMPARISON.md",
+  "sha256": {
+    "scripts/shor_bisection.py": "dd930ad6f3b2bd4f66e25dcb5c42e9b6beb2da5e574eca068476ac56d17bb0d5",
+    "tests/test_shor_bisection.py": "d5fa336e780ccb962fea619adb7f3191a5d0dcc13a01babfa59278416061b0db",
+    "results/shor-bisection-20261217/comparison.csv": "8e118c61cae151143548e3dff0e9007b80469b19ca34d2140355a596df7c4c90",
+    "results/shor-bisection-20261217/metrics.json": "39307f49f8c7a7045f584d9333945fc77f876ee8281a26afb45a2cf03abe82a0",
+    "results/shor-bisection-20261217/protocol.md": "c724e52c4682d4bb520f0502475ec20e3a9b1eae850b76056cf099b925e7c12d",
+    "scripts/shor_smolin.py": "5745b1dc36ddb61f99be0e47d263f2ad4c716a76939701317b92bc10c2f7033a"
+  },
+  "source_pdf_sha256": "7e4931962241af7ad0efa30807d2903a964d8e0a058a44b98571e68f7d828a0e"
+}

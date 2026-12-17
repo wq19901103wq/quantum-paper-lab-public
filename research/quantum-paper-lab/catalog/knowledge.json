@@ -7351,6 +7351,17 @@
         "rearrangement",
         "reproduction-methods"
       ]
+    },
+    {
+      "id": "shor-bisection-comparison",
+      "path": "directions/qec/SHOR_BISECTION_COMPARISON.md",
+      "title": "Shor–Smolin 表 II：共同二分停机诊断",
+      "category": "implementation",
+      "summary": "以共同起点和代表值检查表 II 各块长的固定轮数和残差停机规则",
+      "topic_ids": [
+        "noise-qec",
+        "reproduction-methods"
+      ]
     }
   ],
   "search_goal_groups": [
@@ -11376,7 +11387,8 @@
         "bdsw-switches-comparison",
         "fern-steane-distance-comparison",
         "mek-wiring-comparison",
-        "fern-css-channel-comparison"
+        "fern-css-channel-comparison",
+        "shor-bisection-comparison"
       ],
       "relations": [
         {
@@ -12343,6 +12355,11 @@
           "catalog": "runs",
           "id": "qec-fern-css-channel",
           "reason": "按 V.B 位翻转内码和相位翻转外码计算完整 Pauli 信道及两轴临界值"
+        },
+        {
+          "catalog": "runs",
+          "id": "qec-shor-bisection",
+          "reason": "以共同起点和代表值检查表 II 各块长的固定轮数和残差停机规则"
         }
       ]
     },
@@ -14117,7 +14134,8 @@
         "mek-wiring-comparison",
         "fern-css-channel-comparison",
         "duan-pulses-comparison",
-        "atomflow-arrivals-comparison"
+        "atomflow-arrivals-comparison",
+        "shor-bisection-comparison"
       ],
       "relations": [
         {
@@ -15799,6 +15817,11 @@
           "catalog": "runs",
           "id": "rearrangement-atomflow-arrivals",
           "reason": "由图 8 的生成和执行边界反推固定间隔预测所需的最小时移"
+        },
+        {
+          "catalog": "runs",
+          "id": "qec-shor-bisection",
+          "reason": "以共同起点和代表值检查表 II 各块长的固定轮数和残差停机规则"
         }
       ]
     },
@@ -33643,7 +33666,8 @@
         "shor-spline-comparison",
         "shor-dashes-comparison",
         "shor-twirl-comparison",
-        "shor-order-comparison"
+        "shor-order-comparison",
+        "shor-bisection-comparison"
       ],
       "version": "arXiv:quant-ph/9604006v2，1996-04-12",
       "reading_level": "selected-sections",
