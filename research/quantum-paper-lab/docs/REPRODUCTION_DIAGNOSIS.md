@@ -1447,3 +1447,7 @@ Fern 与 Whaley 图 3 中，内码长为 1 时，外码单独工作。两种命�
 ### 分开检查固定长度极限和随噪声改变的最佳长度
 
 Fern 与 Whaley 第 6 页的无限长显式解通过全部四个点。若同步减小相位翻转率并选择最佳的单层码长，最优 n qZ 却接近 1.104。用同一信道对照两个长度的逻辑熵，确认差异会改变能否低于 1 比特的判断。联合错误概率和边缘概率也必须区分。由独立性可直接发现原文 pY、pZ 的二阶系数不能同时成立。 [原文对照](../directions/qec/FERN_SMALLQ_COMPARISON.md) · [逐项差值](../directions/qec/results/fern-smallq-20261217/comparison.csv)
+
+### 区分求物理阈值和在散列边界求逻辑熵
+
+Fern 与 Whaley 第 7 页用物理熵为 1 固定输入，再算 5 in 16 的逻辑熵。表 II 第 5 级用相反方向求阈值。将实际分支的条件熵按多项式重数求和，中心结果与独立傅里叶积分相差不到 5×10⁻¹⁶ 比特。用非对称噪声对换基底和错误类型，可以检查镜像码的方向。对称中心本身无法检出这种错误。 [原文对照](../directions/qec/FERN_HASH16_COMPARISON.md) · [逐项差值](../directions/qec/results/fern-hash16-20261217/comparison.csv)
