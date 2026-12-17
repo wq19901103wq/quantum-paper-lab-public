@@ -7586,6 +7586,17 @@
         "noise-qec",
         "reproduction-methods"
       ]
+    },
+    {
+      "id": "fern-independent-tail-comparison",
+      "path": "directions/qec/FERN_INDEPENDENT_TAIL_COMPARISON.md",
+      "title": "Fern–Whaley 表 VI 更长外码尾界",
+      "category": "implementation",
+      "summary": "表 VI 独立翻转八行最优长度的有限补算与奇偶尾界。",
+      "topic_ids": [
+        "noise-qec",
+        "reproduction-methods"
+      ]
     }
   ],
   "search_goal_groups": [
@@ -11644,7 +11655,8 @@
         "shor-yield-floor-comparison",
         "yan-coverage-shift-comparison",
         "graphqec-table-errors-comparison",
-        "fern-css-rotation-comparison"
+        "fern-css-rotation-comparison",
+        "fern-independent-tail-comparison"
       ],
       "relations": [
         {
@@ -12691,6 +12703,11 @@
           "catalog": "runs",
           "id": "qec-fern-css-rotation",
           "reason": "按 VI.A.1 物理旋转和七位 CSS 恢复求临界角，独立展开全部逻辑行，并对照式 (22)。"
+        },
+        {
+          "catalog": "runs",
+          "id": "qec-fern-independent-tail",
+          "reason": "表 VI 独立翻转八行最优长度的有限补算与奇偶尾界。"
         }
       ]
     },
@@ -14486,7 +14503,8 @@
         "shor-yield-floor-comparison",
         "yan-coverage-shift-comparison",
         "graphqec-table-errors-comparison",
-        "fern-css-rotation-comparison"
+        "fern-css-rotation-comparison",
+        "fern-independent-tail-comparison"
       ],
       "relations": [
         {
@@ -16273,6 +16291,11 @@
           "catalog": "runs",
           "id": "qec-fern-css-rotation",
           "reason": "按 VI.A.1 物理旋转和七位 CSS 恢复求临界角，独立展开全部逻辑行，并对照式 (22)。"
+        },
+        {
+          "catalog": "runs",
+          "id": "qec-fern-independent-tail",
+          "reason": "表 VI 独立翻转八行最优长度的有限补算与奇偶尾界。"
         }
       ]
     },
@@ -34045,7 +34068,8 @@
         "fern-gain-comparison",
         "fern-syndrome-comparison",
         "fern-outer-tail-comparison",
-        "fern-two-tail-comparison"
+        "fern-two-tail-comparison",
+        "fern-independent-tail-comparison"
       ],
       "version": "arXiv:0708.1597v3，2008-10-08",
       "reading_level": "selected-sections",

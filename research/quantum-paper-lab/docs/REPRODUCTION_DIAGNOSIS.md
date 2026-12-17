@@ -1593,6 +1593,8 @@ Fern 与 Whaley 第 7 页用物理熵为 1 固定输入，再算 5 in 16 的逻�
 
 ## 如何缩小枚举规模和证明边界
 
+**排除任意长外码前先平衡数值尺度。** 组合数转为浮点会溢出，改用对数组合数。再从残差扣除偶矩余项，除以偏置二阶矩的正幂。有限段相对余量最小仍有 0.05494，分奇偶检查后续单调性。 [原文对照](../directions/qec/FERN_INDEPENDENT_TAIL_COMPARISON.md) · [逐项差值](../directions/qec/results/fern-independent-tail-20261218/comparison.csv)
+
 **比较长码时在同一噪声强度下复算残差。** Fern 与 Whaley 表 VII 原先只检查长度 51 至 100。扩至 512 后，在外码长 74 的未舍入阈值处用更细的积分步长重算。其余 511 个长度扣除级数尾界后，最小残差仍有 8.64×10⁻¹¹ 比特，超过预定筛查线。不同位置的熵接近 1 时不能用舍入后的熵排序。 [原文对照](../directions/qec/FERN_TWO_TAIL_COMPARISON.md) · [逐项差值](../directions/qec/results/fern-two-tail-20261218/comparison.csv)
 
 **看得到的最优值和正产率阈值分开比较。** Shor 与 Smolin 的阈值排序无法推出正产率的高低。用二元熵的弦给长码产率求上界后，块长至少 41 的产率至多约 2.21×10⁻⁷，低于图 3 下缘。较短码按单调性对比相邻网格区间的相反端点。 [原文对照](../directions/qec/SHOR_ENVELOPE_COMPARISON.md) · [逐项差值](../directions/qec/results/shor-envelope-20261218/comparison.csv)

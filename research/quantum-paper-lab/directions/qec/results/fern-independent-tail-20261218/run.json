@@ -1,0 +1,51 @@
+{
+  "experiment": {
+    "id": "qec-fern-independent-tail",
+    "direction": "qec",
+    "environment": ".venv",
+    "script": "scripts/fern_independent_tail.py",
+    "scope": "表 VI 独立翻转八行最优长度的有限补算与奇偶尾界。"
+  },
+  "date": "2026-12-18",
+  "status": "passed",
+  "status_scope": "execution",
+  "exit_code": 0,
+  "paper_id": "arxiv:0708.1597",
+  "paper_reproduced": false,
+  "scope": "表 VI 独立翻转八行最优长度的有限补算与奇偶尾界。",
+  "result": "结合已有 1 至 512 扫描，八行都未发现更优外码长。5 in 77 的阈值为 11.274584341976%，比表 VI 高 1.98×10⁻⁹ 个百分点。",
+  "limitations": "只适用于表 VI 八行。解析界的起点与有限段按双精度核算，未全程定向舍入。",
+  "python": "3.11.15",
+  "dependencies": "Python standard library",
+  "command": [
+    "python3",
+    "-B",
+    "scripts/fern_independent_tail.py",
+    "--output",
+    "replay/fern-independent-tail/metrics.json"
+  ],
+  "test_command": [
+    "python3",
+    "-B",
+    "-m",
+    "unittest",
+    "discover",
+    "-s",
+    "tests",
+    "-p",
+    "test_fern_independent_tail.py"
+  ],
+  "reproduction_guide": "FERN_INDEPENDENT_TAIL_COMPARISON.md",
+  "sha256": {
+    "scripts/fern_independent_tail.py": "8533cd43dacdf480ba1c2219c0513f82701cae3f15da8eb6e5998055a1611eb7",
+    "tests/test_fern_independent_tail.py": "20166f5073b6649a7531891282ce10f0d5e195448fc0d8e889bd17be20c8e25e",
+    "results/fern-independent-tail-20261218/comparison.csv": "ec0e0c0d35d7c454f024e52332ac67804b1cdb8c835c75eaac8ac1b199ce3f44",
+    "results/fern-independent-tail-20261218/metrics.json": "8393ce7fe4555d1d8d09066116bb85fdca2f29531a07c902768fc27fd38e42c6",
+    "results/fern-independent-tail-20261218/protocol.md": "b5f1360d30150c17002cbca5631ee44c6868371f6dab6accaa915e6731e60a3b",
+    "scripts/fern_independent.py": "5d71b3ab916c59cb11cf8f4ce6dc35cdbe9052eb952ec4b6ab4e4f82ebf6c076",
+    "scripts/fern_whaley.py": "2699a842a4e6cc4c15e2f303c89471091bb265a9f96723e2f581baabc3eb3cec",
+    "scripts/fern_depolarizing.py": "48c77ae38147cbc456a8d567bdaafc18f4c54b074ccc8a0300e3c13fd1d16d30",
+    "scripts/smith_smolin.py": "1040d33b6ac68ed0cd1e764aec4bb589d5d24833c7c28061c3093227c76d9fb1",
+    "scripts/cat_capacity.py": "f665914bb3917154cf1b4eea489ec523841da300f108898fd67bd086f43da01a"
+  }
+}

@@ -6873,6 +6873,50 @@ Screen all 256 lengths at p*, then root every possible improver.
 
 
 
+## [fern_independent_tail.py](scripts/fern_independent_tail.py)
+
+Analytic long-outer-length tail check for Fern--Whaley Table VI.
+
+### `reference_bracket(inner, outer, p)`
+
+
+
+### `inner_moment(inner, p)`
+
+
+
+### `stable_phase_entropy(outer, q)`
+
+Stable binomial sum; avoids converting huge integer coefficients.
+
+### `stable_residual(inner, outer, p, tolerance)`
+
+
+
+### `central_log_lower(n, q)`
+
+Log of one central syndrome contribution to phase repetition entropy.
+
+### `same_parity_log_ratio(n, q, moment)`
+
+log((L[n+2]/A^(n+2))/(L[n]/A^n)).
+
+### `tail_certificate(inner, p)`
+
+
+
+### `calculate()`
+
+
+
+### `write(output, result)`
+
+
+
+### `main()`
+
+
+
 ## [fern_interval.py](scripts/fern_interval.py)
 
 Exact rational certificates for Fern's symmetric four-component interval.
