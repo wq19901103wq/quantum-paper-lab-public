@@ -3431,6 +3431,42 @@ Duan–Kimble print precision and eta interval analysis (stdlib only).
 
 
 
+## [duan_endpoints.py](scripts/duan_endpoints.py)
+
+Invert endpoint misacceptance needed to match the two Duan–Kimble examples.
+
+### `falling(x, n)`
+
+
+
+### `intersect(a, b)`
+
+
+
+### `target_probability(case)`
+
+
+
+### `evaluate(case, base, endpoint_coeff, x)`
+
+
+
+### `analyze(case)`
+
+
+
+### `discrete_grid(cases, model, unordered=False)`
+
+Smallest common integer-grid fraction, using exact printed decimals.
+
+### `run()`
+
+
+
+### `main()`
+
+
+
 ## [duan_ghz_counts.py](scripts/duan_ghz_counts.py)
 
 Enumerate uncorrected accepted records for endpoint Dicke superpositions.
