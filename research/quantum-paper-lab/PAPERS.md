@@ -1,6 +1,6 @@
 # 逐篇实现清单
 
-共 70 篇，564 项运行记录（含本地模拟与分析）；完整复现 5 篇。
+共 70 篇，565 项运行记录（含本地模拟与分析）；完整复现 5 篇。
 
 查跨方向的论文、方法和原文，可打开 [AI × 量子计算逐篇书目](docs/AI_QUANTUM_PAPERS.md)。本表按实现登记统计。
 
@@ -12,7 +12,7 @@
 | --- | ---: | --- |
 | [原子重排](directions/rearrangement/PAPERS.md) | 10 | 82 项运行记录；完整复现 0 篇 |
 | [成像、光镊生成与读出](directions/imaging-readout/PAPERS.md) | 7 | 48 项运行记录；完整复现 0 篇 |
-| [实验控制与自动优化](directions/control/PAPERS.md) | 28 | 203 项运行记录；完整复现 1 篇 |
+| [实验控制与自动优化](directions/control/PAPERS.md) | 28 | 204 项运行记录；完整复现 1 篇 |
 | [纠错与神经解码](directions/qec/PAPERS.md) | 23 | 218 项运行记录；完整复现 4 篇 |
 | [编译与调度](directions/compilation/PAPERS.md) | 2 | 13 项运行记录；完整复现 0 篇 |
 
@@ -56,6 +56,7 @@
 - [连续变量传态图 2 的纵轴刻度](directions/control/results/bk-view-20261216/metrics.json)：原图输出与输入标尺比为 0.999575，按谷底得到 1.231119。 限制：按原刻度计算的输出轮廓最大差 68.74 像素，超过 12 像素。
 - [Boozer 等图 12 的衰减分支](directions/control/results/boozer-branching-20261215/metrics.json)：24 组参数各有 2/90 个顶点吻合，仅限零泵浦。 限制：仅比较图 12a、12b，未解决多能级仿真。
 - [单原子激光的多能级暗态](directions/control/results/boozer-dark-20261216/metrics.json)：θ=0 时亮态耦合低于 10⁻¹⁰。θ=π/2 时两组峰值均为 0.353553。 限制：局部自旋结果未覆盖图 12c、d 的双模跳跃动力学。
+- [Boozer 等图 13d、14d 的光子延迟关联](directions/control/results/boozer-delay-20261217/metrics.json)：图 13d、14d 蓝线零点约为 0.283 和 0.882，本地为 0.162 和 0.241，402 点均偏低并超出 0.05。 限制：本地用量子回归定理，原文用跳跃计数。赝磁场和失谐未唯一确定。正文概述与理论蓝线分开比较。
 - [Boozer 等的单原子激光](directions/control/results/boozer-laser-20261215/metrics.json)：正文参数下图 7、8 有 192/244 点达标，四能级布居全部吻合。图 10 直接按式 (1) 有 12/57 点达标。 限制：改用 4.0 MHz 后图 7、8 的 244 点全部达标，图 10 还需让腔与原子同向平移才达标。原文未确认这组条件。其他腔长、发射频谱和多能级仿真尚未覆盖。
 - [Boozer 图 12c、d 及图 13、14 的零延迟关联](directions/control/results/boozer-modes-20261216/metrics.json)：图 12c、d 仅两个原点吻合。图 13、14 的零延迟关联为 0.162 和 0.241，分别比正文约值低 0.138 和 0.359。 限制：实际赝场、失谐、偶极归一化及轨迹预算未确认。尚缺运动模型和完整时延曲线。
 - [Boozer 等图 12 的四能级激光模型](directions/control/results/boozer-recycling-20261215/metrics.json)：正文参数下，90 个理论曲线顶点仅两个零泵浦点吻合。最大绝对差为 0.003752，改用图注通道后升至 0.103178。 限制：图 12a、12b 的非零泵浦点均超差，正文与图注的衰减下标不一致。
