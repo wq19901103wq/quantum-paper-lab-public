@@ -1501,3 +1501,5 @@ Fern 与 Whaley 第 7 页用物理熵为 1 固定输入，再算 5 in 16 的逻�
 **Birnbaum 补图 1 的透射峰。** 初稿把归档稳态覆盖了原图横坐标当成作者网格的结论。核对求解器输入后发现坐标正是从图中取得。已按两种预定步长分别求解，并要求横移扫描覆盖全部顶点。较细网格只多通过一点。 [原文对照](../directions/control/BIRNBAUM_GRID_COMPARISON.md) · [逐项差值](../directions/control/results/birnbaum-grid-20261217/comparison.csv)
 
 **Jesse Fern 表 IV 的七比特码。** 直接展开 28⁷ 个有序组合代价过高，按浮点尾数分组也可能合并不同后验。改为整数质量的最简分数，并按 168 个 Fano 自同构在重数模式下归并排列。用三类信道检查全部 3⁷ 种输入，核对总质量和展开计数后确定第三级根区间。 [原文对照](../directions/qec/FERN_STEANE_BITS_COMPARISON.md) · [逐项差值](../directions/qec/results/fern-steane-bits-20261217/comparison.csv)
+
+**Zen 图 9b 的比较次数。** 逐阶核对发现图示门序就是曲线 0，去重后连同基线共 16 条、120 对。初稿把单侧 2.807 用作双侧门槛。按两尾概率反算后，20 点门槛是 3.023，14 条备选的 280 处一起比较则为 3.748。曲线 2 的最大分离 3.705 只超过前者。 [原文对照](../directions/qec/ZEN_DISTINGUISH_COMPARISON.md) · [逐项差值](../directions/qec/results/zen-distinguish-20261217/comparison.csv)

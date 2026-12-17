@@ -6950,6 +6950,17 @@
         "noise-qec",
         "reproduction-methods"
       ]
+    },
+    {
+      "id": "zen-distinguish-comparison",
+      "path": "directions/qec/ZEN_DISTINGUISH_COMPARISON.md",
+      "title": "Zen 图 9b：原图预算能分辨哪些门序曲线",
+      "category": "implementation",
+      "summary": "比较图 9b 的 15 条报警法曲线和稳定子测量基线在原预算下的预期差距。",
+      "topic_ids": [
+        "noise-qec",
+        "reproduction-methods"
+      ]
     }
   ],
   "search_goal_groups": [
@@ -10940,7 +10951,8 @@
         "smith-rates-comparison",
         "colmenarez-exact-comparison",
         "fern-generalized-comparison",
-        "fern-steane-bits-comparison"
+        "fern-steane-bits-comparison",
+        "zen-distinguish-comparison"
       ],
       "relations": [
         {
@@ -11757,6 +11769,11 @@
           "catalog": "runs",
           "id": "qec-fern-steane-bits",
           "reason": "按独立 X、Z 轴枚举 Steane 码的单轴条件熵阈值，对照表 IV 的第 0 至 3 级。"
+        },
+        {
+          "catalog": "runs",
+          "id": "qec-zen-distinguish",
+          "reason": "比较图 9b 的 15 条报警法曲线和稳定子测量基线在原预算下的预期差距。"
         }
       ]
     },
@@ -13489,7 +13506,8 @@
         "fujii-parity-comparison",
         "fern-generalized-comparison",
         "birnbaum-grid-comparison",
-        "fern-steane-bits-comparison"
+        "fern-steane-bits-comparison",
+        "zen-distinguish-comparison"
       ],
       "relations": [
         {
@@ -14991,6 +15009,11 @@
           "catalog": "runs",
           "id": "qec-fern-steane-bits",
           "reason": "按独立 X、Z 轴枚举 Steane 码的单轴条件熵阈值，对照表 IV 的第 0 至 3 级。"
+        },
+        {
+          "catalog": "runs",
+          "id": "qec-zen-distinguish",
+          "reason": "比较图 9b 的 15 条报警法曲线和稳定子测量基线在原预算下的预期差距。"
         }
       ]
     },
@@ -32017,7 +32040,8 @@
         "zen-concatenation-comparison",
         "zen-surface-layouts-comparison",
         "zen-fits-comparison",
-        "zen-weights-comparison"
+        "zen-weights-comparison",
+        "zen-distinguish-comparison"
       ],
       "title": "Quantum Circuit Discovery for Fault-Tolerant Logical State Preparation with Reinforcement Learning",
       "authors": [
