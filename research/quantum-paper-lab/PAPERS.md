@@ -1,6 +1,6 @@
 # 逐篇实现清单
 
-共 70 篇，567 项运行记录（含本地模拟与分析）；完整复现 5 篇。
+共 70 篇，568 项运行记录（含本地模拟与分析）；完整复现 5 篇。
 
 查跨方向的论文、方法和原文，可打开 [AI × 量子计算逐篇书目](docs/AI_QUANTUM_PAPERS.md)。本表按实现登记统计。
 
@@ -12,7 +12,7 @@
 | --- | ---: | --- |
 | [原子重排](directions/rearrangement/PAPERS.md) | 10 | 82 项运行记录；完整复现 0 篇 |
 | [成像、光镊生成与读出](directions/imaging-readout/PAPERS.md) | 7 | 48 项运行记录；完整复现 0 篇 |
-| [实验控制与自动优化](directions/control/PAPERS.md) | 28 | 204 项运行记录；完整复现 1 篇 |
+| [实验控制与自动优化](directions/control/PAPERS.md) | 28 | 205 项运行记录；完整复现 1 篇 |
 | [纠错与神经解码](directions/qec/PAPERS.md) | 23 | 220 项运行记录；完整复现 4 篇 |
 | [编译与调度](directions/compilation/PAPERS.md) | 2 | 13 项运行记录；完整复现 0 篇 |
 
@@ -226,6 +226,7 @@
 - [W 态图 12 的混态下界](directions/control/results/w-hull-20261216/metrics.json)：四个未决点的下界提高约 0.00017 至 0.00046。 限制：九点仍有一项相容、四项排除、四项未决。原图损耗位置未确认。
 - [W 态损耗边界的可行态](directions/control/results/w-loss-bounds-20261215/metrics.json)：888 项中有 176 项的可行值低于原图容差下限，涉及 20 组测量设置。 限制：另外 4 组没有发现这类反例，仍缺全局下界。
 - [Lougovski 等图 11、12 的完全可分混态](directions/control/results/w-mixture-20261215/metrics.json)：图 11 有 7 个点低于当前模型允许的范围，图 12 的 9 个点均无法排除。1,152 组定点混态未违反下界。 限制：界限只适用于所选损耗位置，未确定真实最小值和其他分割的混态界。
+- [Lougovski 图 12，R=0.5 的扩展混合搜索](directions/control/results/w-mixtures-20261217/metrics.json)：图 12 的 R=0.5 处，48 个起点中 19 个可行，最佳 Δ 为 0.35254933，比旧上界高 0.00012615。 限制：输出端损耗与大真空根。该有限搜索没有改进上界，不能确定全局最小值。
 - [Lougovski 等图 12 的混态下界](directions/control/results/w-orthogonal-20261215/metrics.json)：图 12 九点下界都提高。R=0.9 时下界比原图中心高 0.003686。 限制：仍不能排除原图 ±0.02 容差带，未求得精确最小值。
 - [W 态图 11、12 的输出端损耗与方差下界](directions/control/results/w-output-20261215/metrics.json)：2+2 分割的 12 个最小值均可构造，其中 10 个超出原图 ±0.02。图 11 的 R=0.3 处，原图 0.227855，理论最小值 0.275，差 +0.047145。 限制：输出端四种接法均不能解释全图。原文损耗位置不明，1+3 与完全可分态的最小值尚未全部确定。
 - [W 态图 11 和 12 的损耗路径](directions/control/results/w-paths-20261216/metrics.json)：32 组均有反例。图 11 一例 Δ 为 0.14436，原图为 0.17027，低了 0.02591。 限制：单元素衰减不能直接用作被动网络，原图的实际损耗位置仍未确认。
