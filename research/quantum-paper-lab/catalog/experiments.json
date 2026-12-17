@@ -2983,6 +2983,13 @@
       "scope": "按表 5 逐层计数，联合比较表 2 的乘加次数、容量和时钟周期，以及表 9 的参数量。"
     },
     {
+      "id": "qec-yan-coverage",
+      "direction": "qec",
+      "environment": ".venv",
+      "script": "scripts/yan_coverage.py",
+      "scope": "对照图 3a 两个码距的大网络训练记录，按完整输入向量是否在训练集中出现过分组"
+    },
+    {
       "id": "qec-yan-incremental",
       "direction": "qec",
       "environment": ".deps/loss-env",

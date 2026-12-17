@@ -1,0 +1,62 @@
+{
+  "experiment": {
+    "id": "qec-yan-coverage",
+    "direction": "qec",
+    "environment": ".venv",
+    "script": "scripts/yan_coverage.py",
+    "scope": "对照图 3a 两个码距的大网络训练记录，按完整输入向量是否在训练集中出现过分组"
+  },
+  "date": "2026-12-17",
+  "status": "passed",
+  "status_scope": "execution",
+  "exit_code": 0,
+  "paper_id": "arxiv:2605.12046",
+  "paper_reproduced": false,
+  "scope": "对照图 3a 两个码距的大网络训练记录，按完整输入向量是否在训练集中出现过分组",
+  "result": "码距 3 和 5 的选模集输入覆盖率分别为 94.92% 和 8.714%。码距 5 未见输入中，三次都错而 MWPM 正确的有 2,130 条。",
+  "limitations": "作者未公开分组结果。分组可定位本地偏差，无法确定相对原图超差的原因。",
+  "python": "3.11.15",
+  "dependencies": "Python standard library for archived counts, NumPy for raw NPZ files",
+  "command": [
+    "python3",
+    "-B",
+    "scripts/yan_coverage.py",
+    "--output",
+    "replay/yan-coverage/metrics.json"
+  ],
+  "test_command": [
+    "python3",
+    "-B",
+    "-m",
+    "unittest",
+    "discover",
+    "-s",
+    "tests",
+    "-p",
+    "test_yan_coverage.py"
+  ],
+  "reproduction_guide": "YAN_COVERAGE_COMPARISON.md",
+  "sha256": {
+    "scripts/yan_coverage.py": "1922053f7e3d38730deaa1c029ef9c3e053abf2f4ec8250c3385cc4de49f164b",
+    "tests/test_yan_coverage.py": "cd41933602a14683e0a5ecd04dad1c780a1598a2b49ed6f674e45f4dfb53a826",
+    "results/yan-coverage-20261217/comparison.csv": "86ee39128da56f314be2a306a3a36ec3570375d624cb3cddd609069ed61e0f55",
+    "results/yan-coverage-20261217/counts.json": "0238d56eeb15bc72f0b364c1b06ed77574f8dd4a22b368db2f194d8e0551b480",
+    "results/yan-coverage-20261217/metrics.json": "024bb6eb2fdec625ce22c1edcd5032c7bc7cfea8be751f79d842917ac1907e2a",
+    "results/yan-coverage-20261217/protocol.md": "5caf15566f96b9cdddd92b9b0c53ca9109eb6140f92f0054e7608402d2bab943",
+    "results/yan-mlp-large-d3-100k-20261217/records.json": "5e0af6e36cafc1ce03491514a0b7d058013792aeb9e3a2a640e3c6d7ee15faf8",
+    "results/yan-mlp-large-d3-100k-20261217/metrics.json": "e06604b84e217f216030816b6e877507406114674807a365fc7176020c61ece7",
+    "results/yan-mlp-large-d3-100k-20261217/mlp-seed17/history.json": "14da5e8faf52ce359efc96dbe57d98068d247c71e5bcc407334bf6c9455a6fee",
+    "results/yan-mlp-large-d3-100k-20261217/mlp-seed29/history.json": "82655a8ccb7c0e4946402818059302b1707da370d1e8ebef8b4a5b656af7d1f6",
+    "results/yan-mlp-large-d3-100k-20261217/mlp-seed43/history.json": "f7dfaf5fd48bd413ec6be0fb46f3f453dbc07ca47e350f12ba8631b821809593",
+    "results/yan-mlp-large-d5-100k-20261217/records.json": "a10d5678b990f33a2ec9e5cff9f4eb9c1f08c178c29d0823ef49ab620037568f",
+    "results/yan-mlp-large-d5-100k-20261217/metrics.json": "4d37d44f940e6ce4220e1d3be69d628406009f68b32aeb2882459cb5b1e62a77",
+    "results/yan-mlp-large-d5-100k-20261217/mlp-seed17/history.json": "9c5c568fa70944a3b05530575d1cdf52ca6998b2579d07bc2b5fb0ef1fd38334",
+    "results/yan-mlp-large-d5-100k-20261217/mlp-seed29/history.json": "e3ddb9eb3589c7352fca233cdcddba6e8683fa6ac6b457d71095cb26002a9d6c",
+    "results/yan-mlp-large-d5-100k-20261217/mlp-seed43/history.json": "31f32c0e1dde760628e4de8492c1110f9f72641c2da01a825bdc6ffec91681a6",
+    "results/yan-large-d3-100k-20261217/signature.json": "a061514c6b4815f2ee89256c3a291c581f8f88df04f9879f9206442e225024db",
+    "scripts/yan_mlp_d5.py": "ded2e0e6a27ca077f60f1e6d695517ee6f39eea97fec189865c65cdc9845ba05",
+    "scripts/yan_large_compare.py": "c69be93b124559a4d815b69c6050a848f569512da755450785951474b4c50816",
+    "scripts/yan_mlp_large_compare.py": "87b9b4f0714cab765d8eb0ecaaf5ec5932f0816a3c4499c13d06fa024b8343d3"
+  },
+  "source_pdf_sha256": "930c8df103c25a4106249a14161a41537187518dbc3483c99b2e5c295c4ec00a"
+}

@@ -1477,6 +1477,8 @@ Fern 与 Whaley 第 7 页用物理熵为 1 固定输入，再算 5 in 16 的逻�
 
 ## 模型与选模规则
 
+**按完整探测向量查泛化。** 三次选模都已取到各自最低错误率。原始样本摘要核对后，按训练中是否见过相同向量分组，再按各组样本量还原原始 LER。码距 5 选模时未见向量占 91.286%，不能照搬码距 3 的表现，也不能把自然重复视为泄漏。 [原文对照](../directions/qec/YAN_COVERAGE_COMPARISON.md) · [逐项差值](../directions/qec/results/yan-coverage-20261217/comparison.csv)
+
 **把修正的门放回完整电路。** 原图 8b 第三幅的 CZ 连到第 3 线，先前按理想变换定位到第 2 线。把两版放回图 4，枚举全部输入错误，分别展开权重基和幂基。修订版的所有系数恢复正文公式，未改版每个掩码都至少一项不符。 [原文对照](../directions/qec/MEK_REPAIRED_COMPARISON.md) · [逐项差值](../directions/qec/results/mek-repaired-20261217/comparison.csv)
 
 **Yan 图 3a 两个面板的纵轴。** 码距 3 和 5 的上下刻度在同一页面高度，数值却从 1.4% 与 2% 换成了 1% 与 8%。初稿复制了前一面板的公式，只检查结果为正，无法发现错误。已按两端刻度、四个路径读数和容差边界补测，用修正后的公式对照训练记录。 [原文对照](../directions/qec/NEURAL_DECODERS_COMPARISON.md) · [逐项差值](../directions/qec/results/yan-mlp-large-d5-100k-20261217/comparison.csv)
