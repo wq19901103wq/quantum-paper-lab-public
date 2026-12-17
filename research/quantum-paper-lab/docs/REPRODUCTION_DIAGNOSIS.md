@@ -1569,6 +1569,8 @@ Fern 与 Whaley 第 7 页用物理熵为 1 固定输入，再算 5 in 16 的逻�
 
 ## 同时核对多个约束
 
+**分清能构造的值与最小值。** 初稿固定左右两块的轻重次序，遗漏反射率镜像分支。交换两块，并在单激发向量已对齐后用块内双激发补足剩余概率，能让构造值逐段达到混态下界。解析反解后仍须用论文固定反射率比较。 [原文对照](../directions/control/W_REFLECTIVITY_COMPARISON.md) · [逐项差值](../directions/control/results/w-reflectivity-20261217/comparison.csv)
+
 **先按完整的整数质量分组，再用码的循环对称性。** 初次计算超时。五位双 Pauli 模型用有序的四元质量合并 16 个综合征，得到重数为 1、5、5、5 的四类。按循环旋转将二级 1,024 个有序组合缩成 208 组，与不归并的加权和一致。不要只按熵分组，后续外码还会用到轴方向。 [原文对照](../directions/qec/FERN_FIVE_TWO_COMPARISON.md) · [逐项差值](../directions/qec/results/fern-five-two-20261217/comparison.csv)
 
 **队列会把同一偏差传到两个边界。** 快速执行第 11 条恰在生成完成时开始，两个超差边界对应同一次到达。慢速执行因前一动作尚未完成而不受这次偏差影响。固定首包和间隔按印数各浮动半末位，最早可达时刻仍比容许上限晚 0.0008 ms。已把固定间隔预测与逐包回放分别计分。 [原文对照](../directions/rearrangement/ATOMFLOW_PACING_COMPARISON.md) · [逐项差值](../directions/rearrangement/results/atomflow-pacing-20261217/comparison.csv)
