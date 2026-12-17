@@ -16,7 +16,7 @@
 
 五个方向共登记 [70 篇论文](research/quantum-paper-lab/PAPERS.md)，**42 篇有仿真复现成果，其中 5 篇整篇达标、37 篇部分复现**。整篇达标要求模型、方法、基线、训练预算和结果选取规则与原文一致。部分复现按论文去重，下表的 36 篇加上单列的 [Sivak 等的图 5c](#图-5c-的规模效应)，每篇只算一次。公开实验数据的离线重算另列。
 
-历史运行记录覆盖 65 篇论文，包含整篇达标的 5 篇、运行了参考实现的 39 篇、跑通部分作者工程的 16 篇和跑通配套基线的 5 篇。其余 3 篇还缺实现条件，2 篇是背景或综述。可查阅 [577 条运行记录](research/quantum-paper-lab/catalog/runs.json)、[复算示例](research/quantum-paper-lab/docs/REPRODUCTION_DIAGNOSIS.md)和[外部依赖说明](SYNC_SCOPE.md)。
+历史运行记录覆盖 65 篇论文，包含整篇达标的 5 篇、运行了参考实现的 39 篇、跑通部分作者工程的 16 篇和跑通配套基线的 5 篇。其余 3 篇还缺实现条件，2 篇是背景或综述。可查阅 [578 条运行记录](research/quantum-paper-lab/catalog/runs.json)、[复算示例](research/quantum-paper-lab/docs/REPRODUCTION_DIAGNOSIS.md)和[外部依赖说明](SYNC_SCOPE.md)。
 
 ### 整篇仿真达标
 
@@ -398,7 +398,7 @@ MEK 图 8a 的逻辑门和 Deutsch 式（11）后的存在性结论得到验证�
 
 | 论文与报告 | 对照结果 | 仍待确认 |
 | --- | --- | --- |
-| [Zen 等图 9b 的二维网格电路](research/quantum-paper-lab/directions/qec/ZEN_GRID_COMPARISON.md) | 作者文件 9_0 和 9_5 各通过 20/20 点，低噪声改善 5.286 倍，原文约 5 倍。只交换图 8e 两道门就得到相同曲线。 | 图 8e 印刷门序仍为 13/20 点，改善 4.302 倍。尚不能确定作者作图所用文件。 [后续对照](research/quantum-paper-lab/directions/qec/ZEN_ORDERS_COMPARISON.md)中，144 类门序中有 48 类满足图 9b 判据，分属 5 条曲线。图 8e 印刷版仍为 13/20。 |
+| [Zen 等图 9b 的二维网格电路](research/quantum-paper-lab/directions/qec/ZEN_GRID_COMPARISON.md) | 作者文件 9_0 和 9_5 各通过 20/20 点，低噪声改善 5.286 倍，原文约 5 倍。只交换图 8e 两道门就得到相同曲线。 | 图 8e 印刷门序仍为 13/20 点，改善 4.302 倍。尚不能确定作者作图所用文件。 [后续对照](research/quantum-paper-lab/directions/qec/ZEN_ORDERS_COMPARISON.md)中，144 类门序中有 48 类满足图 9b 判据，分属 5 条曲线。图 8e 印刷版仍为 13/20。 [预算比较](research/quantum-paper-lab/directions/qec/ZEN_DISTINGUISH_COMPARISON.md)显示，按 280 处一起校正，有 12 条备选至少一处与印刷曲线的预期差异超过门槛。 |
 | [猫码图 8 的虚线端点](research/quantum-paper-lab/directions/qec/CAT_CAPS_COMPARISON.md) | 连续公式通过 1,014 点。贝塞尔曲线的 11 个超差点中，方端帽假设能解释 10 个，仍有 1 点超出半线宽 0.009985。 | 端帽与取整规则未知，图 8 与两层猫码阈值仍有差异。 |
 | [Duan、Wang 与 Kimble 图 3D](research/quantum-paper-lab/directions/control/NEUTRAL_MOTION_GRID_COMPARISON.md) | 两类相位网格的时变损失均值均为 0/4 点达标。N=5 时等间隔相位、半衰减得到 0.052584，原图 0.052969，差 −0.000385。 | 半衰减只在静态对照中通过 4/4 点，原文实际相位分布未知。 |
 

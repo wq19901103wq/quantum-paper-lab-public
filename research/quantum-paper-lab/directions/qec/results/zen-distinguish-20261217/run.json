@@ -1,0 +1,50 @@
+{
+  "experiment": {
+    "id": "qec-zen-distinguish",
+    "direction": "qec",
+    "environment": ".venv",
+    "script": "scripts/zen_distinguish.py",
+    "scope": "比较图 9b 的 15 条报警法曲线和稳定子测量基线在原预算下的预期差距。"
+  },
+  "date": "2026-12-17",
+  "status": "passed",
+  "status_scope": "execution",
+  "exit_code": 0,
+  "paper_id": "arxiv:2402.17761",
+  "paper_reproduced": false,
+  "scope": "比较图 9b 的 15 条报警法曲线和稳定子测量基线在原预算下的预期差距。",
+  "result": "图 8e 门序仍为 13/20，稳定子基线 20/20。与图示门序比较 14 个备选，按 280 处校正后 12 条至少一处超过门槛。",
+  "limitations": "仅为独立抽样假设下的预期分离，未取得作者的逐点计数，不能推断其实际门序。",
+  "python": "3.11.15",
+  "dependencies": "Python standard library",
+  "command": [
+    "python3",
+    "-B",
+    "scripts/zen_distinguish.py",
+    "--output",
+    "replay/zen-distinguish/metrics.json"
+  ],
+  "test_command": [
+    "python3",
+    "-B",
+    "-m",
+    "unittest",
+    "discover",
+    "-s",
+    "tests",
+    "-p",
+    "test_zen_distinguish.py"
+  ],
+  "reproduction_guide": "ZEN_DISTINGUISH_COMPARISON.md",
+  "sha256": {
+    "scripts/zen_distinguish.py": "87c9493dce8e9af6365fd98695236907c2e7eca44bbc96b04fb25f9610c8bed0",
+    "tests/test_zen_distinguish.py": "739dc62728c0f20ccb588bf16a7fa74618a2e8bfca734013e38717af18c5491c",
+    "results/zen-distinguish-20261217/comparison.csv": "198fe26e071226a18ddeedf2b6206bdb938a380f0fcc35c0bc27c912c3411cea",
+    "results/zen-distinguish-20261217/metrics.json": "bd5b2a815a8255d218bc7bc5c5830da881dc72d5e3a14027b89ecdb9561b38c2",
+    "results/zen-distinguish-20261217/protocol.md": "f5ad069bab9f75c27d68d188a24b3353f13a5aab16a34ae3d7e4cd4d46da46e1",
+    "scripts/zen_fault_orders.py": "51a9f57de763d5344a166ae2faa88ce63006758e3c04c615ff31e7c530d541fe",
+    "results/zen-orders-20261217/metrics.json": "ae968b45c44e516236c3d9db4c2b9e66f2f0bc56bb16ce97ccafe4798e728fd2",
+    "results/zen-grid-20261215/metrics.json": "5ff8b66c68a8fe622263c8ae31095a86ec70ce152d45e176536c48fbff98689a",
+    "results/zen-grid-20261215/comparison.csv": "6d2bb9750e2467912c7528464a46cee1a99b023ac320c1f7bf7a170973a6f7cd"
+  }
+}

@@ -13905,6 +13905,22 @@ Independently sample physical wires in Stim and decode their Z readouts.
 
 
 
+## [zen_distinguish.py](scripts/zen_distinguish.py)
+
+Quantify Fig. 9b curve separation at the paper's finite per-point budget.
+
+### `evaluate(accepted, failed, p)`
+
+
+
+### `sigma(q, acceptance)`
+
+
+
+### `main()`
+
+
+
 ## [zen_fault_orders.py](scripts/zen_fault_orders.py)
 
 Fault-order decomposition of the Zen et al. Fig. 9b Surface-17 comparison.
