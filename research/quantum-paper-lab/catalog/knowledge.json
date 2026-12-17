@@ -7250,6 +7250,17 @@
         "noise-qec",
         "reproduction-methods"
       ]
+    },
+    {
+      "id": "smith-window-comparison",
+      "path": "directions/qec/SMITH_WINDOW_COMPARISON.md",
+      "title": "Smith–Smolin 双 Pauli 信道：5 in 27 优势区间",
+      "category": "implementation",
+      "summary": "按第 4 页双 Pauli 公式寻找固定 5 in 27 码同时超过零率和散列率的数值范围",
+      "topic_ids": [
+        "noise-qec",
+        "reproduction-methods"
+      ]
     }
   ],
   "search_goal_groups": [
@@ -11269,7 +11280,8 @@
         "smith-best-rate-comparison",
         "fern-physical-row-comparison",
         "shor-order-comparison",
-        "mek-repaired-comparison"
+        "mek-repaired-comparison",
+        "smith-window-comparison"
       ],
       "relations": [
         {
@@ -12206,6 +12218,11 @@
           "catalog": "runs",
           "id": "qec-mek-repaired",
           "reason": "按图 8b 定位的 CZ 端点修订，核对图 4 单轮与第 III 节的完整概率多项式"
+        },
+        {
+          "catalog": "runs",
+          "id": "qec-smith-window",
+          "reason": "按第 4 页双 Pauli 公式寻找固定 5 in 27 码同时超过零率和散列率的数值范围"
         }
       ]
     },
@@ -13965,7 +13982,8 @@
         "fern-physical-row-comparison",
         "shor-order-comparison",
         "w-reflectivity-comparison",
-        "mek-repaired-comparison"
+        "mek-repaired-comparison",
+        "smith-window-comparison"
       ],
       "relations": [
         {
@@ -15602,6 +15620,11 @@
           "catalog": "runs",
           "id": "qec-mek-repaired",
           "reason": "按图 8b 定位的 CZ 端点修订，核对图 4 单轮与第 III 节的完整概率多项式"
+        },
+        {
+          "catalog": "runs",
+          "id": "qec-smith-window",
+          "reason": "按第 4 页双 Pauli 公式寻找固定 5 in 27 码同时超过零率和散列率的数值范围"
         }
       ]
     },
@@ -33359,7 +33382,8 @@
         "smith-asymptotic-comparison",
         "smith-two-pauli-comparison",
         "smith-choi-comparison",
-        "smith-best-rate-comparison"
+        "smith-best-rate-comparison",
+        "smith-window-comparison"
       ],
       "version": "arXiv:quant-ph/0604107v2，2006-12-23",
       "reading_level": "selected-sections",
