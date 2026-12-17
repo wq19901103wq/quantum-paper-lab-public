@@ -7508,6 +7508,17 @@
         "noise-qec",
         "reproduction-methods"
       ]
+    },
+    {
+      "id": "fern-css-region-comparison",
+      "path": "directions/qec/FERN_CSS_REGION_COMPARISON.md",
+      "title": "Fern 七位 CSS 码 VI.A.1 收敛区域的逐 b 对照",
+      "category": "implementation",
+      "summary": "按 VI.A.1 的七位 CSS 码映射比较 1,001 个高度的可行边界和一级闭式。",
+      "topic_ids": [
+        "noise-qec",
+        "reproduction-methods"
+      ]
     }
   ],
   "search_goal_groups": [
@@ -11560,7 +11571,8 @@
         "zen-joint-recovery-comparison",
         "shor-envelope-comparison",
         "yan-joint-cycles-comparison",
-        "smith-lengths-comparison"
+        "smith-lengths-comparison",
+        "fern-css-region-comparison"
       ],
       "relations": [
         {
@@ -12577,6 +12589,11 @@
           "catalog": "runs",
           "id": "qec-smith-lengths",
           "reason": "图 1 两种噪声比读法下，按正速率阈值比较 1 至 128 的全部整数码长。"
+        },
+        {
+          "catalog": "runs",
+          "id": "qec-fern-css-region",
+          "reason": "按 VI.A.1 的七位 CSS 码映射比较 1,001 个高度的可行边界和一级闭式。"
         }
       ]
     },
@@ -14365,7 +14382,8 @@
         "fujii-spread-comparison",
         "shor-envelope-comparison",
         "yan-joint-cycles-comparison",
-        "smith-lengths-comparison"
+        "smith-lengths-comparison",
+        "fern-css-region-comparison"
       ],
       "relations": [
         {
@@ -16117,6 +16135,11 @@
           "catalog": "runs",
           "id": "qec-smith-lengths",
           "reason": "图 1 两种噪声比读法下，按正速率阈值比较 1 至 128 的全部整数码长。"
+        },
+        {
+          "catalog": "runs",
+          "id": "qec-fern-css-region",
+          "reason": "按 VI.A.1 的七位 CSS 码映射比较 1,001 个高度的可行边界和一级闭式。"
         }
       ]
     },
@@ -33912,7 +33935,8 @@
         "fern-distance-comparison",
         "fern-physical-row-comparison",
         "fern-steane-distance-comparison",
-        "fern-css-channel-comparison"
+        "fern-css-channel-comparison",
+        "fern-css-region-comparison"
       ],
       "version": "arXiv:quant-ph/0409084v2，2006-03-15",
       "reading_level": "selected-sections",
