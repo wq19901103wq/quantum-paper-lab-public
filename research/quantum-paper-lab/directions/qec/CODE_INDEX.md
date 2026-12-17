@@ -5900,6 +5900,18 @@ Plot the original-axis comparison separately from the length-cap diagnostic.
 
 
 
+## [fern_five_cells.py](scripts/fern_five_cells.py)
+
+Replay all completed fixed-budget cells from the Fern five-qubit run.
+
+### `reproduce(batches)`
+
+
+
+### `main()`
+
+
+
 ## [fern_five_mc.py](scripts/fern_five_mc.py)
 
 Grouped importance sampling. All p values are fractions, H is in bits.
@@ -5919,6 +5931,42 @@ Grouped importance sampling. All p values are fractions, H is in bits.
 ### `sample(table, level, p0, grid, groups, trees, seed, binary=None)`
 
 Return raw sums in group-major, input-grid order. Trees are per group.
+
+### `main()`
+
+
+
+## [fern_five_precision.py](scripts/fern_five_precision.py)
+
+Fresh fixed-budget estimates for Fern Tables III and IV, five-qubit code.
+
+### `plan(table, level)`
+
+
+
+### `dump(path, obj)`
+
+
+
+### `sample(folder, exe, cfg, grid)`
+
+One checkpoint per group. A new grid replays the same physical draws.
+
+### `pool(cfg, data)`
+
+
+
+### `jackknife(cfg, data, scores, stride)`
+
+
+
+### `evaluate(cfg, get)`
+
+
+
+### `calculate(folder=None)`
+
+
 
 ### `main()`
 

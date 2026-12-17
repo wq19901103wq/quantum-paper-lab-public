@@ -7160,6 +7160,17 @@
         "noise-qec",
         "reproduction-methods"
       ]
+    },
+    {
+      "id": "fern-five-cells-comparison",
+      "path": "directions/qec/FERN_FIVE_CELLS_COMPARISON.md",
+      "title": "Fern 五比特码的高层阈值精度复算",
+      "category": "implementation",
+      "summary": "独立随机流复算表 III、IV 五比特码高层阈值。仅纳入按预定次序完成全部预算的格子。",
+      "topic_ids": [
+        "noise-qec",
+        "reproduction-methods"
+      ]
     }
   ],
   "search_goal_groups": [
@@ -11168,7 +11179,8 @@
         "fern-five-two-comparison",
         "shor-twirl-comparison",
         "fern-distance-comparison",
-        "smith-choi-comparison"
+        "smith-choi-comparison",
+        "fern-five-cells-comparison"
       ],
       "relations": [
         {
@@ -12075,6 +12087,11 @@
           "catalog": "runs",
           "id": "qec-smith-choi",
           "reason": "第 4 页按等距演化计算双 Pauli 通道和互补通道，逐元素对照四个矩阵并检查奇点。"
+        },
+        {
+          "catalog": "runs",
+          "id": "qec-fern-five-cells",
+          "reason": "独立随机流复算表 III、IV 五比特码高层阈值。仅纳入按预定次序完成全部预算的格子。"
         }
       ]
     },
@@ -13826,7 +13843,8 @@
         "fern-five-two-comparison",
         "shor-twirl-comparison",
         "fern-distance-comparison",
-        "smith-choi-comparison"
+        "smith-choi-comparison",
+        "fern-five-cells-comparison"
       ],
       "relations": [
         {
@@ -15423,6 +15441,11 @@
           "catalog": "runs",
           "id": "qec-smith-choi",
           "reason": "第 4 页按等距演化计算双 Pauli 通道和互补通道，逐元素对照四个矩阵并检查奇点。"
+        },
+        {
+          "catalog": "runs",
+          "id": "qec-fern-five-cells",
+          "reason": "独立随机流复算表 III、IV 五比特码高层阈值。仅纳入按预定次序完成全部预算的格子。"
         }
       ]
     },
@@ -33237,7 +33260,8 @@
         "fern-steane-bits-comparison",
         "fern-steane-high-comparison",
         "fern-phase-comparison",
-        "fern-five-two-comparison"
+        "fern-five-two-comparison",
+        "fern-five-cells-comparison"
       ],
       "version": "arXiv:quant-ph/0703258v3，2008-02-27",
       "reading_level": "selected-sections",

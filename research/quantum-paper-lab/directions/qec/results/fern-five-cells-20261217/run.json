@@ -1,0 +1,54 @@
+{
+  "experiment": {
+    "id": "qec-fern-five-cells",
+    "direction": "qec",
+    "environment": ".venv",
+    "script": "scripts/fern_five_cells.py",
+    "scope": "独立随机流复算表 III、IV 五比特码高层阈值。仅纳入按预定次序完成全部预算的格子。"
+  },
+  "date": "2026-12-17",
+  "status": "passed",
+  "status_scope": "execution",
+  "exit_code": 0,
+  "paper_id": "arxiv:quant-ph/0703258",
+  "paper_reproduced": false,
+  "scope": "独立随机流复算表 III、IV 五比特码高层阈值。仅纳入按预定次序完成全部预算的格子。",
+  "result": "五比特码表 III、IV 的九格独立复算已完成 2 格，2 格达到原定精度。第 4 级退极化阈值为 6.299028%，差 +0.000028 个百分点。",
+  "limitations": "使用本地预设预算，括号含义未确认。只判断完成抽样的有限层，不外推极限。",
+  "python": "3.11.15",
+  "dependencies": "Python 3.11, C++17 for fresh sampling",
+  "command": [
+    "python3",
+    "-B",
+    "scripts/fern_five_cells.py",
+    "--output",
+    "replay/fern-five-cells/metrics.json"
+  ],
+  "test_command": [
+    "python3",
+    "-B",
+    "-m",
+    "unittest",
+    "discover",
+    "-s",
+    "tests",
+    "-p",
+    "test_fern_five_cells.py"
+  ],
+  "reproduction_guide": "FERN_FIVE_CELLS_COMPARISON.md",
+  "sha256": {
+    "scripts/fern_five_cells.py": "348f53bda933db28623535e4ba8190b31458f094813ac6b56c00e5705c9ed165",
+    "tests/test_fern_five_cells.py": "493b30eb4bff2efa7b7400652d383595fa54600473bfd4709dac2e0b7968259c",
+    "results/fern-five-cells-20261217/batches.json": "2dcf8cbcf27187cb4d3477d2492e37e429f8a8086e5a4108320e72c3780fc483",
+    "results/fern-five-cells-20261217/comparison.csv": "622f429d6263c0ef647804f811fbbee327f88b9b667c1a6ae3942bd9a2a9d3bf",
+    "results/fern-five-cells-20261217/metrics.json": "612458d9de41bfeb5b19b46a51f7bbe3b13fedef6da426257320bc13492fa942",
+    "results/fern-five-cells-20261217/protocol.md": "e293b09fbe3ba8b5b1e2c06fe3e349d8828a7c0178ed9b1078a77fa7a9e9f363",
+    "scripts/fern_five_precision.py": "6a6b6b174ca94094b92931c0c2030ce2b9532e2eed9162141718627950942e43",
+    "scripts/fern_five_mc.cpp": "3c1c577828d7d2a3b9c450a47a701bc166e4b28f7c9267ba2ff65c2e9675b3f8",
+    "scripts/fern_five_threshold.py": "958e93cd635cd59442d19524b573b8bd518e67c725e0c76e1805a51913c1ae88",
+    "scripts/fern_five_mc.py": "95ac6e6834e2120bd9b8ed8596e3de392a8a26b9ed8e6036320d5dc9e4b62f26",
+    "results/fern-five-mc-20261217/batches.json": "abebca2f613fe1d30d5459ea48be9a6652565e614ad8e2bee2bc047bcec3aa80",
+    "results/fern-five-precision-20261217/protocol.md": "cd3383a95b7ac57d5a54e5ce0e81c45cf791101b2797eacb9ac8c0093e176982"
+  },
+  "source_pdf_sha256": "130d10b0f7868fdf5469e84bccae78abd52acf45024139aab4b2da0d8baddda0"
+}

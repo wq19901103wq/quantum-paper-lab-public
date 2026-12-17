@@ -1523,6 +1523,8 @@ Fern 与 Whaley 第 7 页用物理熵为 1 固定输入，再算 5 in 16 的逻�
 
 ## 抽样精度和比较次数
 
+**先用旧批次估算所需样本量，再冻结独立复算的预算。** 首轮九格的三倍标准误均超出 0.0005 个百分点。退极化第 4 级用 96 倍的新样本后降至 0.000430。九个概率点和夹根时重放的树共享种子，须按整组删去后重求根，不能把各点预算相加。 [原文对照](../directions/qec/FERN_FIVE_CELLS_COMPARISON.md) · [逐项差值](../directions/qec/results/fern-five-cells-20261217/comparison.csv)
+
 **增益的分母决定倍数。** 初稿误把本地抽样中心值标为正文值，且默认括号是统计误差。核对第 7 页后已把两组中心和误差分列，括号只作敏感性假设。比较接近散列界的两种信道时，先在各自信道上减去基线，再区分绝对增量、相对增幅和物理熵。 [原文对照](../directions/qec/FERN_GAIN_COMPARISON.md) · [逐项差值](../directions/qec/results/fern-gain-20261217/comparison.csv)
 
 **Fern 表 IV 的 Steane 第 4 至 7 级。** 对兄弟节点分别生成独立子分布，再对全部八个综合征求和。第三层与轨道枚举差 0.0000172 个百分点。初次第七级点差虽小，三倍标准误超限。增加每个三级节点的抽样数后，三倍标准误降至 0.0000723 个百分点，点差增至 +0.0009834 个百分点，超过 0.0005 的限值。两轮结果均保留。按整批删组估计误差，不能把同一分布抽出的行当作独立样本。 [原文对照](../directions/qec/FERN_STEANE_HIGH_COMPARISON.md) · [逐项差值](../directions/qec/results/fern-steane-high-20261217/comparison.csv)
