@@ -6895,6 +6895,17 @@
         "rearrangement",
         "reproduction-methods"
       ]
+    },
+    {
+      "id": "colmenarez-exact-comparison",
+      "path": "directions/qec/COLMENAREZ_EXACT_COMPARISON.md",
+      "title": "Colmenarez 图 5 加态与正式版 S4：计数诊断报告",
+      "category": "implementation",
+      "summary": "将 362 个加态源图读数转成整数计数范围，检验两种采样预算，并核对四处追样。",
+      "topic_ids": [
+        "noise-qec",
+        "reproduction-methods"
+      ]
     }
   ],
   "search_goal_groups": [
@@ -10876,7 +10887,8 @@
         "bdsw-cost-comparison",
         "fern-lower-comparison",
         "fern-five-mc-comparison",
-        "smith-rates-comparison"
+        "smith-rates-comparison",
+        "colmenarez-exact-comparison"
       ],
       "relations": [
         {
@@ -11678,6 +11690,11 @@
           "catalog": "runs",
           "id": "qec-smith-rates",
           "reason": "在独立位、相位错误下逐点选取 1 至 33 位重复码的最大速率，分别按图注与正文方向比较。"
+        },
+        {
+          "catalog": "runs",
+          "id": "qec-colmenarez-exact",
+          "reason": "将 362 个加态源图读数转成整数计数范围，检验两种采样预算，并核对四处追样。"
         }
       ]
     },
@@ -13405,7 +13422,8 @@
         "w-certificate-comparison",
         "ed8a-joint-comparison",
         "smith-rates-comparison",
-        "atomflow-edges-comparison"
+        "atomflow-edges-comparison",
+        "colmenarez-exact-comparison"
       ],
       "relations": [
         {
@@ -14882,6 +14900,11 @@
           "catalog": "runs",
           "id": "rearrangement-atomflow-edges",
           "reason": "用相同初态回放两组 38 条操作并核对图 7b 的逐行原子数与分侧规则。"
+        },
+        {
+          "catalog": "runs",
+          "id": "qec-colmenarez-exact",
+          "reason": "将 362 个加态源图读数转成整数计数范围，检验两种采样预算，并核对四处追样。"
         }
       ]
     },
@@ -30652,7 +30675,8 @@
         "colmenarez-slice-comparison",
         "colmenarez-counts-comparison",
         "colmenarez-basis-comparison",
-        "colmenarez-mirror-comparison"
+        "colmenarez-mirror-comparison",
+        "colmenarez-exact-comparison"
       ],
       "version": "npj Quantum Information 12, 159 (2026)",
       "reading_level": "selected-sections",

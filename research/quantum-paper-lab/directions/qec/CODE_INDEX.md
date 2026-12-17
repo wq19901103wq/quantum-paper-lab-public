@@ -3696,6 +3696,42 @@ Post hoc checks of the two Fig. 5 discrepancies. Never replace the original samp
 
 
 
+## [colmenarez_exact.py](scripts/colmenarez_exact.py)
+
+Integer-count and conditional Fisher diagnostics for archived Colmenarez Fig. 5/S4.
+
+### `count_range(q: float, n: int, rel_tol: float=REL_TOL) -> tuple[int, int]`
+
+
+
+### `_logchoose(n: int, k: int) -> float`
+
+
+
+### `fisher_two_sided_bound(x: int, n1: int, y: int, n2: int) -> tuple[float, str]`
+
+Fisher probability-order two-sided; p=1 is a valid upper bound for wide supports.
+
+### `key(r)`
+
+
+
+### `load_grid()`
+
+
+
+### `scenarios(d, q, n, x, selected=False)`
+
+
+
+### `run()`
+
+
+
+### `main()`
+
+
+
 ## [colmenarez_fig5.py](scripts/colmenarez_fig5.py)
 
 Resample Colmenarez et al. Fig. 5 using the published Stim circuits (Zenodo 18014961).

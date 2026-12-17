@@ -1491,3 +1491,5 @@ Fern 与 Whaley 第 7 页用物理熵为 1 固定输入，再算 5 in 16 的逻�
 **Smith 与 Smolin 的噪声方向。** 交换独立 X、Z 翻转概率不会改变散列率，却会改变同一基下重复码的最优长度。固定重复码，保留两种方向的全部阈值和差值。读 EPS 时把末刻度当成图框会漏计两端，已按边框和实际路径分别重算。 [原文对照](../directions/qec/SMITH_RATES_COMPARISON.md) · [逐项差值](../directions/qec/results/smith-rates-20261217/comparison.csv)
 
 **AtomFlow 图 7 的原子数。** 行内改位无法改变该行总数。逐动作回放后把行内余量和跨侧错位拆开，可以看出真正需要额外移除的是 5 个原子，另有一次跨侧换位。把六个多余格全部算作额外移除会漏掉一处缺位，已按净差修正。 [原文对照](../directions/rearrangement/ATOMFLOW_EDGES_COMPARISON.md) · [逐项差值](../directions/rearrangement/results/atomflow-edges-20261217/comparison.csv)
+
+**Colmenarez 图 5 与补图 S4。** 用归档中相同布局、方案、距离和索引的两批计数核对追加量。旧高计数表混有一项 Z 基且漏掉两处后续 X 基追样，已改用 S4 的四处 fresh 行，逐项确认双批加新增量等于累计值。计数检验随原图分母改变，不能代替固定读图容差。 [原文对照](../directions/qec/COLMENAREZ_EXACT_COMPARISON.md) · [逐项差值](../directions/qec/results/colmenarez-exact-20261217/comparison.csv)

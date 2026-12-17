@@ -1,0 +1,48 @@
+{
+  "experiment": {
+    "id": "qec-colmenarez-exact",
+    "direction": "qec",
+    "environment": ".venv",
+    "script": "scripts/colmenarez_exact.py",
+    "scope": "将 362 个加态源图读数转成整数计数范围，检验两种采样预算，并核对四处追样。"
+  },
+  "date": "2026-12-17",
+  "status": "passed",
+  "status_scope": "execution",
+  "exit_code": 0,
+  "paper_id": "arxiv:2601.05113",
+  "paper_reproduced": false,
+  "scope": "将 362 个加态源图读数转成整数计数范围，检验两种采样预算，并核对四处追样。",
+  "result": "旋转 ME 码距 11 累计 177/6,000 万，每百万次比图高 1.55，仍超差。旋转 UEA 码距 7 双批的同率检验取决于原图分母。",
+  "limitations": "原始采样次数未知。宽支持的情形仅报上界 1，追加条件有选择偏差，不改变 361/362 的累计判定。",
+  "python": "3.11.15",
+  "dependencies": "Python standard library",
+  "command": [
+    "python3",
+    "-B",
+    "scripts/colmenarez_exact.py",
+    "--output",
+    "replay/colmenarez-exact/metrics.json"
+  ],
+  "test_command": [
+    "python3",
+    "-B",
+    "-m",
+    "unittest",
+    "discover",
+    "-s",
+    "tests",
+    "-p",
+    "test_colmenarez_exact.py"
+  ],
+  "reproduction_guide": "COLMENAREZ_EXACT_COMPARISON.md",
+  "sha256": {
+    "scripts/colmenarez_exact.py": "28c7c5bd82f982f5d8c571a33c350ad064364b73dfadb93c77153d7e0544f29c",
+    "tests/test_colmenarez_exact.py": "d0aaab5fc8c8423dc5f458cb0bc1b23e851cb90a7461940efb945404c8a591a4",
+    "results/colmenarez-exact-20261217/comparison.csv": "ae76503f9addd66ce1c35d42bcf7165bcef3c899f35cdf739e6d18afc978bb66",
+    "results/colmenarez-exact-20261217/metrics.json": "6392cb880bacfb423b7f3cc0f6413a166a52fcc1040e664c1c5adb03731d018c",
+    "results/colmenarez-exact-20261217/protocol.md": "d46db4b3fffaf1cd4d4e5aa17ce5c3be6eb052f94c52d90c295326f9331e97ee",
+    "results/colmenarez-s4-repeat-20261217/comparison.csv": "4886923ff57f2443ad7e6212a500bb12f517bb8b35aa4b2b667b90b39c43e775",
+    "results/colmenarez-slice-20261215/full/comparison.csv": "bd05ca6c1b7da9eb97fc8ed8975a9eadecd3d58c7c0c51a4ba3894356fa83867"
+  }
+}

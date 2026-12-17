@@ -1,0 +1,254 @@
+{
+  "paper_id": "arxiv:2601.05113",
+  "scope": "362个图5加态/S4可读点；诊断不计作整篇达标",
+  "sources": [
+    "results/colmenarez-s4-repeat-20261217/comparison.csv",
+    "results/colmenarez-slice-20261215/full/comparison.csv"
+  ],
+  "plot_relative_tolerance": 0.0001,
+  "family_size": 362,
+  "familywise_alpha": 0.05,
+  "bonferroni_point_alpha": 0.00013812154696132598,
+  "author_denominator_scenarios": [
+    10000000,
+    40000000
+  ],
+  "method": {
+    "test": "独立二项同率条件超几何 Fisher 概率排序双侧",
+    "large_support": "支持宽度超过20000时报告有效保守上界p=1",
+    "multiplicity": "预先固定362点 Bonferroni，逐点阈值0.05/362"
+  },
+  "selection_strata": {
+    "unselected_two_batch_grid_points": 362,
+    "residual_selected_followups": [
+      {
+        "layout": "rotated",
+        "scheme": "ME",
+        "d": 11,
+        "index": 5,
+        "paper_rate": 1.3999772222885391e-06,
+        "fresh": {
+          "shots": 50000000,
+          "errors": 150,
+          "rate": 3e-06,
+          "delta": 1.600022777711461e-06,
+          "limit": 1.23229725813712e-06,
+          "within": false,
+          "author_10000000_possible_errors": [
+            14,
+            14
+          ],
+          "fisher_10000000_p_upper": 0.004373366139255515,
+          "fisher_10000000_method": "fisher_probability_order_two_sided",
+          "author_40000000_possible_errors": [
+            56,
+            56
+          ],
+          "fisher_40000000_p_upper": 4.949014692069171e-07,
+          "fisher_40000000_method": "fisher_probability_order_two_sided"
+        },
+        "pooled": {
+          "shots": 60000000,
+          "errors": 177,
+          "rate": 2.95e-06,
+          "delta": 1.550022777711461e-06,
+          "limit": 1.2150970970283017e-06,
+          "within": false,
+          "author_10000000_possible_errors": [
+            14,
+            14
+          ],
+          "fisher_10000000_p_upper": 0.004932353919587591,
+          "fisher_10000000_method": "fisher_probability_order_two_sided",
+          "author_40000000_possible_errors": [
+            56,
+            56
+          ],
+          "fisher_40000000_p_upper": 4.1593114413858736e-07,
+          "fisher_40000000_method": "fisher_probability_order_two_sided"
+        }
+      },
+      {
+        "layout": "rotated",
+        "scheme": "UE",
+        "d": 3,
+        "index": 5,
+        "paper_rate": 0.0004341016539804615,
+        "fresh": {
+          "shots": 50000000,
+          "errors": 22633,
+          "rate": 0.00045266,
+          "delta": 1.8558346019538496e-05,
+          "limit": 2.2491893700132977e-05,
+          "within": true,
+          "author_10000000_possible_errors": [
+            4341,
+            4341
+          ],
+          "fisher_10000000_p_upper": 1.0,
+          "fisher_10000000_method": "support_too_large_p_upper_bound_1",
+          "author_40000000_possible_errors": [
+            17363,
+            17365
+          ],
+          "fisher_40000000_p_upper": 1.0,
+          "fisher_40000000_method": "support_too_large_p_upper_bound_1"
+        },
+        "pooled": {
+          "shots": 60000000,
+          "errors": 27219,
+          "rate": 0.00045365,
+          "delta": 1.954834601953847e-05,
+          "limit": 2.2188770605396512e-05,
+          "within": true,
+          "author_10000000_possible_errors": [
+            4341,
+            4341
+          ],
+          "fisher_10000000_p_upper": 1.0,
+          "fisher_10000000_method": "support_too_large_p_upper_bound_1",
+          "author_40000000_possible_errors": [
+            17363,
+            17365
+          ],
+          "fisher_40000000_p_upper": 1.0,
+          "fisher_40000000_method": "support_too_large_p_upper_bound_1"
+        }
+      },
+      {
+        "layout": "rotated",
+        "scheme": "UEA",
+        "d": 7,
+        "index": 4,
+        "paper_rate": 4.0900156150703036e-05,
+        "fresh": {
+          "shots": 50000000,
+          "errors": 1782,
+          "rate": 3.564e-05,
+          "delta": -5.260156150703039e-06,
+          "limit": 6.7227897101159906e-06,
+          "within": true,
+          "author_10000000_possible_errors": [
+            409,
+            409
+          ],
+          "fisher_10000000_p_upper": 0.013659014730121608,
+          "fisher_10000000_method": "fisher_probability_order_two_sided",
+          "author_40000000_possible_errors": [
+            1636,
+            1636
+          ],
+          "fisher_40000000_p_upper": 6.03377168206211e-05,
+          "fisher_40000000_method": "fisher_probability_order_two_sided"
+        },
+        "pooled": {
+          "shots": 60000000,
+          "errors": 2090,
+          "rate": 3.483333333333333e-05,
+          "delta": -6.0668228173697055e-06,
+          "limit": 6.6297607338409125e-06,
+          "within": true,
+          "author_10000000_possible_errors": [
+            409,
+            409
+          ],
+          "fisher_10000000_p_upper": 0.003532734683861378,
+          "fisher_10000000_method": "fisher_probability_order_two_sided",
+          "author_40000000_possible_errors": [
+            1636,
+            1636
+          ],
+          "fisher_40000000_p_upper": 1.3332192940066019e-06,
+          "fisher_40000000_method": "fisher_probability_order_two_sided"
+        }
+      },
+      {
+        "layout": "unrotated",
+        "scheme": "ME",
+        "d": 7,
+        "index": 3,
+        "paper_rate": 1.9999861376575e-06,
+        "fresh": {
+          "shots": 50000000,
+          "errors": 151,
+          "rate": 3.02e-06,
+          "delta": 1.0200138623425e-06,
+          "limit": 1.4736191299075363e-06,
+          "within": true,
+          "author_10000000_possible_errors": [
+            20,
+            20
+          ],
+          "fisher_10000000_p_upper": 0.08169083901164376,
+          "fisher_10000000_method": "fisher_probability_order_two_sided",
+          "author_40000000_possible_errors": [
+            80,
+            80
+          ],
+          "fisher_40000000_p_upper": 0.0028207273548228355,
+          "fisher_40000000_method": "fisher_probability_order_two_sided"
+        },
+        "pooled": {
+          "shots": 60000000,
+          "errors": 192,
+          "rate": 3.2e-06,
+          "delta": 1.2000138623425e-06,
+          "limit": 1.4530620842457615e-06,
+          "within": true,
+          "author_10000000_possible_errors": [
+            20,
+            20
+          ],
+          "fisher_10000000_p_upper": 0.04885184070113082,
+          "fisher_10000000_method": "fisher_probability_order_two_sided",
+          "author_40000000_possible_errors": [
+            80,
+            80
+          ],
+          "fisher_40000000_p_upper": 0.00031892431007439807,
+          "fisher_40000000_method": "fisher_probability_order_two_sided"
+        }
+      }
+    ],
+    "followup_selection_warning": "累计数含双批和追样各一次，四处追样 p 仅作选择后诊断"
+  },
+  "target_rotated_ME_d11_i5": {
+    "layout": "rotated",
+    "scheme": "ME",
+    "d": 11,
+    "index": 5,
+    "paper_rate": 1.3999772222885391e-06,
+    "local_grid_shots": 10000000,
+    "local_grid_errors": 27,
+    "local_grid_rate": 2.7e-06,
+    "rate_difference": 1.3000227777114609e-06,
+    "three_sigma_pass": true,
+    "journal_worst": 1.3997905366226055e-06,
+    "journal_three_sigma_pass": true,
+    "author_10000000_possible_errors": [
+      14,
+      14
+    ],
+    "fisher_10000000_p_upper": 0.0595836292599521,
+    "fisher_10000000_method": "fisher_probability_order_two_sided",
+    "fisher_10000000_family_significant": false,
+    "author_40000000_possible_errors": [
+      56,
+      56
+    ],
+    "fisher_40000000_p_upper": 0.008373691145732262,
+    "fisher_40000000_method": "fisher_probability_order_two_sided",
+    "fisher_40000000_family_significant": false,
+    "original_batch_1_shots": 5000000,
+    "original_batch_1_errors": 17,
+    "original_batch_2_shots": 5000000,
+    "original_batch_2_errors": 10,
+    "followup_shots": 50000000,
+    "followup_errors": 150,
+    "pooled_shots": 60000000,
+    "pooled_errors": 177,
+    "pooled_rate": 2.95e-06
+  },
+  "paper_reproduced": false,
+  "details_file": "comparison.csv"
+}
