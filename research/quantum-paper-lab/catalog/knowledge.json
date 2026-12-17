@@ -6302,9 +6302,9 @@
     {
       "id": "graphqec-bb144-comparison",
       "path": "directions/qec/GRAPHQEC_BB144_COMPARISON.md",
-      "title": "GraphQEC 表 1 的 BB144 网络首批解码",
+      "title": "GraphQEC 表 1 的 BB144 网络解码",
       "category": "implementation",
-      "summary": "首发权重、16 条随机流各取首 250 份，沿用已完成的八万次 BP-OSD 基线。",
+      "summary": "对照首发权重的 40 万次网络解码和 8 万次 BP-OSD 基线，首批 4,000 次包含在网络总量内。",
       "topic_ids": [
         "neural-decoding"
       ]
@@ -11264,6 +11264,11 @@
           "catalog": "runs",
           "id": "qec-yan-mlp-large-d5-100k",
           "reason": "比较图 3a 码距 5、10 万训练样本的 Large MLP 选模结果与同批 MWPM，独立测试单列。"
+        },
+        {
+          "catalog": "runs",
+          "id": "qec-graphqec-bb144-full",
+          "reason": "用 16 条流的 1,600 个分块重算 BB144 网络 40 万次结果与三倍合并标准误界限。"
         }
       ]
     },

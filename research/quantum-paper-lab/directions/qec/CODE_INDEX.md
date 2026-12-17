@@ -8077,6 +8077,10 @@ Aggregate Hu et al. Table 1 BB144 network counts, keeping the pilot out of the b
 
 
 
+## [graphqec_bb144_full.py](scripts/graphqec_bb144_full.py)
+
+Replay the 400,000 BB144 shot counts using the same estimator as the initial 4,000.
+
 ## [graphqec_bb72.py](scripts/graphqec_bb72.py)
 
 Recompute the BB rows of Hu et al. Table 1 from whole-shot histograms.

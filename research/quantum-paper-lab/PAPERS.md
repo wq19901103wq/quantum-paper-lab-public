@@ -1,6 +1,6 @@
 # 逐篇实现清单
 
-共 70 篇，622 项运行记录（含本地模拟与分析）；完整复现 5 篇。
+共 70 篇，623 项运行记录（含本地模拟与分析）；完整复现 5 篇。
 
 查跨方向的论文、方法和原文，可打开 [AI × 量子计算逐篇书目](docs/AI_QUANTUM_PAPERS.md)。本表按实现登记统计。
 
@@ -13,7 +13,7 @@
 | [原子重排](directions/rearrangement/PAPERS.md) | 10 | 85 项运行记录；完整复现 0 篇 |
 | [成像、光镊生成与读出](directions/imaging-readout/PAPERS.md) | 7 | 48 项运行记录；完整复现 0 篇 |
 | [实验控制与自动优化](directions/control/PAPERS.md) | 28 | 216 项运行记录；完整复现 1 篇 |
-| [纠错与神经解码](directions/qec/PAPERS.md) | 23 | 260 项运行记录；完整复现 4 篇 |
+| [纠错与神经解码](directions/qec/PAPERS.md) | 23 | 261 项运行记录；完整复现 4 篇 |
 | [编译与调度](directions/compilation/PAPERS.md) | 2 | 13 项运行记录；完整复现 0 篇 |
 
 状态分布：
@@ -438,6 +438,7 @@
 - [作者 BB72 + BP/OSD](directions/qec/results/graphqec-20261027-r2/metrics.json)：3 个噪声点各 128 shots；p=0.005 时逻辑块错误 19/128。 限制：历史小样本 BP+OSD 运行；后续神经与传统解码对照见 qec-graphqec-comparison，历史数值保持原样。
 - [Hu 等表 1 的 BB72 解码](directions/qec/results/graphqec-band-20261215/metrics.json)：新增 48 万次采样。三个低噪声点均在预定范围内。表 1 的每逻辑位每轮错误率为 0.665%，本次为 0.708296%，按作者锁定版本为 0.709657%。 限制：五个 BP+OSD 噪声点分别达到发布表的 8 万次样本量。没有复原按失败数和分布式时间同步停止的过程。其余基线点和全部神经网络点仍为小样本，其他码族、原预算训练和 CUDA 对照未完成。
 - [GraphQEC 表 1 的 BB144 网络首批解码](directions/qec/results/graphqec-bb144-20261216/metrics.json)：前 4,000 次有 12 次出错、51 个错位，每逻辑位每周期错误率为 0.000088628，论文为 0.0000955。 限制：首批只占 40 万次的 1%，不作达标判断。
+- [GraphQEC 表 1 的 BB144 网络全量结果](directions/qec/results/graphqec-bb144-full-20261218/metrics.json)：BB144 全部 40 万次中有 1,277 次出错、错 5,465 位。每逻辑位每周期错误率 0.0000949776，相对首发计数判定为相容。 限制：固定发布权重，首发动态停机过程未还原。网络与基线的输入不同。
 - [GraphQEC 表 1 的 BB72 网络和两种 BB 码基线](directions/qec/results/graphqec-bb72-20261216/metrics.json)：BB72 网络的每位每周期错误率为 0.0015098，论文为 0.00153，按首发计数判为相容。BB144 基线的每位每周期错误率为 0.0018612，论文为 0.00174，按首发计数判为相容。BB72 基线仍超差。 限制：固定样本量，没有重训或恢复原始多进程分配。BB144 网络的 40 万次推理尚未完成。
 - [GraphQEC 表 1 BB72 BP-OSD 追加 32 万次对照](directions/qec/results/graphqec-bb72-bposd-400k-20261216/metrics.json)：合并 40 万次得每轮错误率 0.00691448，比首发高 0.00026796，进入三倍合并标准误范围。 限制：比论文印数 0.00665 高 0.00026448；固定样本量，未重训或恢复原始多进程分配。整篇保留部分复现。
 - [GraphQEC 表 1 的两列颜色码基线](directions/qec/results/graphqec-bp-20261216/metrics.json)：两列经典基线共通过 10/10 项。新增的三个 BP-OSD 错误率依次为 0.019011、0.017303、0.016022。 限制：该比较只覆盖表 1 颜色码的基线，图 S1 的一个超差点仍保留。
