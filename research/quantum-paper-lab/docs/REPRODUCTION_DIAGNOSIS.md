@@ -1417,3 +1417,5 @@ Fern 与 Whaley 图 1 正文的中间概率会使恒等概率为负，图例与�
 ### 用整数多项式识别相等的后验，再检查原文舍入下界
 
 Fern 表 III 五位码的第二级有 512 行。先以浮点数打破相同分量的平局会得到 23 或 24 类。改成固定整数代表并在 51 个点交叉相乘，证明了至多 50 次的等式恒成立，20 个类即可保留方向。状态编号里的 Y、Z 传给下一层时也要恢复约定的概率顺序。第三级用定点向下取整核对原文舍入下界，仍然超差。二次舍入等解释不改变判定。 [原文对照](../directions/qec/FERN_THIRD_COMPARISON.md) · [逐项差值](../directions/qec/results/fern-third-20261217/comparison.csv)
+
+**按真实选模集和独立测试集分开复算。** 逐轮重放准确率的提升与停止规则，再核对各次预测中的标签与匹配输出。三次初始化共享数据，不能把三次测试当作三份独立样本。 [原文对照](../directions/qec/YAN_CNN_COMPARISON.md) · [逐项差值](../directions/qec/results/yan-large-d3-100k-20261217/comparison.csv)

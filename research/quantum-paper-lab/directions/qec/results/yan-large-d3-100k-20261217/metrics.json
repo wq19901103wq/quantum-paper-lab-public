@@ -1,0 +1,172 @@
+{
+  "paper_reproduced": false,
+  "figure": "3a, d=3, 100k training shots, Large CNN",
+  "comparisons": [
+    {
+      "metric": "mean",
+      "paper_pct": 1.844668322510527,
+      "local_pct": 1.9313333333333333,
+      "delta_pp": 0.08666501082280642,
+      "tolerance_pp": 0.25878530081355955,
+      "within": true
+    },
+    {
+      "metric": "min",
+      "paper_pct": 1.7960023029009238,
+      "local_pct": 1.928,
+      "delta_pp": 0.13199769709907616,
+      "tolerance_pp": null,
+      "within": null
+    },
+    {
+      "metric": "max",
+      "paper_pct": 1.9019549688691775,
+      "local_pct": 1.9380000000000002,
+      "delta_pp": 0.03604503113082269,
+      "tolerance_pp": null,
+      "within": null
+    },
+    {
+      "metric": "MWPM",
+      "paper_pct": 1.6599989196482239,
+      "local_pct": 1.67,
+      "delta_pp": 0.010001080351776048,
+      "tolerance_pp": 0.24554865514799096,
+      "within": true
+    }
+  ],
+  "compatible": true,
+  "independent_test_mean_pct": 1.8866666666666667,
+  "independent_mwpm_pct": 1.59,
+  "records": [
+    {
+      "seed": 17,
+      "epochs": 100,
+      "best_epoch": 69,
+      "sets": {
+        "selection": {
+          "shots": 50000,
+          "errors": 969,
+          "ler": 0.01938,
+          "wilson95": [
+            0.018208061882429027,
+            0.020625783721610117
+          ],
+          "mwpm_errors": 835,
+          "mwpm_ler": 0.0167,
+          "mwpm_wilson95": [
+            0.015613339573481214,
+            0.017860917803307345
+          ],
+          "paired_neural_only_wrong": 362,
+          "paired_mwpm_only_wrong": 228,
+          "paired_both_wrong": 607
+        },
+        "final": {
+          "shots": 50000,
+          "errors": 962,
+          "ler": 0.01924,
+          "wilson95": [
+            0.01807235660790698,
+            0.02048151050664892
+          ],
+          "mwpm_errors": 795,
+          "mwpm_ler": 0.0159,
+          "mwpm_wilson95": [
+            0.01484017078802133,
+            0.017034209506005864
+          ],
+          "paired_neural_only_wrong": 367,
+          "paired_mwpm_only_wrong": 200,
+          "paired_both_wrong": 595
+        }
+      }
+    },
+    {
+      "seed": 29,
+      "epochs": 100,
+      "best_epoch": 54,
+      "sets": {
+        "selection": {
+          "shots": 50000,
+          "errors": 964,
+          "ler": 0.01928,
+          "wilson95": [
+            0.01811112786300227,
+            0.020522733105691693
+          ],
+          "mwpm_errors": 835,
+          "mwpm_ler": 0.0167,
+          "mwpm_wilson95": [
+            0.015613339573481214,
+            0.017860917803307345
+          ],
+          "paired_neural_only_wrong": 382,
+          "paired_mwpm_only_wrong": 253,
+          "paired_both_wrong": 582
+        },
+        "final": {
+          "shots": 50000,
+          "errors": 954,
+          "ler": 0.01908,
+          "wilson95": [
+            0.017917285134442743,
+            0.020316606563560883
+          ],
+          "mwpm_errors": 795,
+          "mwpm_ler": 0.0159,
+          "mwpm_wilson95": [
+            0.01484017078802133,
+            0.017034209506005864
+          ],
+          "paired_neural_only_wrong": 376,
+          "paired_mwpm_only_wrong": 217,
+          "paired_both_wrong": 578
+        }
+      }
+    },
+    {
+      "seed": 43,
+      "epochs": 100,
+      "best_epoch": 67,
+      "sets": {
+        "selection": {
+          "shots": 50000,
+          "errors": 964,
+          "ler": 0.01928,
+          "wilson95": [
+            0.01811112786300227,
+            0.020522733105691693
+          ],
+          "mwpm_errors": 835,
+          "mwpm_ler": 0.0167,
+          "mwpm_wilson95": [
+            0.015613339573481214,
+            0.017860917803307345
+          ],
+          "paired_neural_only_wrong": 354,
+          "paired_mwpm_only_wrong": 225,
+          "paired_both_wrong": 610
+        },
+        "final": {
+          "shots": 50000,
+          "errors": 914,
+          "ler": 0.01828,
+          "wilson95": [
+            0.017142261441564593,
+            0.019491753173677667
+          ],
+          "mwpm_errors": 795,
+          "mwpm_ler": 0.0159,
+          "mwpm_wilson95": [
+            0.01484017078802133,
+            0.017034209506005864
+          ],
+          "paired_neural_only_wrong": 322,
+          "paired_mwpm_only_wrong": 203,
+          "paired_both_wrong": 592
+        }
+      }
+    }
+  ]
+}
