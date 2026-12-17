@@ -1455,3 +1455,5 @@ Fern 与 Whaley 第 7 页用物理熵为 1 固定输入，再算 5 in 16 的逻�
 ### 沿临界边界两侧检查渐近公式
 
 七比特 CSS 码的临界偏移小到 10⁻²⁴ 量级时，直接用双精度给轴上临界值加扰动会丢失偏移。改用 80 位和 100 位十进制计算，直接对四阶系数二分，重算相邻扰动的局部幂次。原文公式相符，但将 6.14726 直接用作输入系数时，ε 为 0.001 与 0.0005 的两次迭代到达不同终点。 [原文对照](../directions/qec/FERN_QUARTIC_COMPARISON.md) · [逐项差值](../directions/qec/results/fern-quartic-20261217/comparison.csv)
+
+**Colmenarez 补图 S4。** 先按布局、方案、码距、噪声档位和种子拆分计数。首批追样的两个条件与双批超差的两个条件不同，原先的 5500 万次也已含首批。仅补新批后，两个码距 7 的偏差缩小，码距 11 仍超差。两批减同一原图值会引入共同误差。 [原文对照](../directions/qec/COLMENAREZ_S4_REPEAT_COMPARISON.md) · [逐项差值](../directions/qec/results/colmenarez-s4-repeat-20261217/comparison.csv)
