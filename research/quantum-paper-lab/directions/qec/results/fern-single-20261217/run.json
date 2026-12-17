@@ -1,0 +1,58 @@
+{
+  "experiment": {
+    "id": "qec-fern-single",
+    "direction": "qec",
+    "environment": ".venv",
+    "script": "scripts/fern_single.py",
+    "scope": "逐点搜索 1 至 1,500 位的最优重复码，比较概览与放大图中的位翻转和相位翻转边界。"
+  },
+  "date": "2026-12-17",
+  "status": "passed",
+  "status_scope": "execution",
+  "exit_code": 0,
+  "paper_id": "arxiv:0708.1597",
+  "paper_reproduced": false,
+  "scope": "逐点搜索 1 至 1,500 位的最优重复码，比较概览与放大图中的位翻转和相位翻转边界。",
+  "result": "图 3 两条单层编码曲线在概览图各通过 100/100 点。在放大图各通过 0/6 点。最优长度在边缘翻转率 0.111809674490 处由 5 变为 7。",
+  "limitations": "放大图平滑后 12 点均在线宽内，但只有 9 点能精确取整到原坐标。作者的网格和作图命令未确认，两条级联曲线另计。",
+  "python": "Python 3.11.15",
+  "dependencies": "NumPy 1.26.4, Matplotlib 3.9.4 for the optional plot",
+  "command": [
+    "python3",
+    "-B",
+    "scripts/fern_single.py",
+    "--output",
+    "replay/fern-single/metrics.json"
+  ],
+  "test_command": [
+    "python3",
+    "-B",
+    "-m",
+    "unittest",
+    "discover",
+    "-s",
+    "tests",
+    "-p",
+    "test_fern_single.py"
+  ],
+  "source_pdf_sha256": "931f38c6798ddbb80e069b4bb427a050d74e464dee62a3318f36a9031f438a26",
+  "sha256": {
+    "scripts/fern_single.py": "95a682287067159c62e58393e2635ca0fb6c17b2cb0ac4ff78ce128d65158692",
+    "tests/test_fern_single.py": "906512a208b180722c66614576935a2b94359b6fc128db6ed91f03745b0595cf",
+    "results/fern-single-20261217/metrics.json": "d854971ea5aaed7d419be19887dc532b7642d6b318386ac6ccaacaf11dde7681",
+    "results/fern-single-20261217/comparison.csv": "0c4f9a5a2e302d1c59bea7808237adef4e9b3a804e6290edba3b400aa6d080af",
+    "results/fern-single-20261217/protocol.md": "f0df31d553c256488c47287ad53b6d0fe134eff4aee389a44e719aff70b1b580",
+    "scripts/fern_hashing.py": "7aa6ee85c974692e22e89d650d71398edf9306d0dd373c4d8235265d81d5f604",
+    "results/fern-single-20261217/vertices.json": "ab219941c8219683c6f3eac76ebf4ee2aa0c1bade582d20fcf3b98fd9e9dd1c4",
+    "results/fern-single-20261217/comparison.png": "a7bbb53ebcb1d37858fceb8098834dce5e9842fcea61c362ed9f4b2aa12737d1"
+  },
+  "reproduction_guide": "FERN_SINGLE_COMPARISON.md",
+  "plot_command": [
+    "python3",
+    "-B",
+    "scripts/fern_single.py",
+    "--output",
+    "replay/fern-single/metrics.json",
+    "--plot"
+  ]
+}

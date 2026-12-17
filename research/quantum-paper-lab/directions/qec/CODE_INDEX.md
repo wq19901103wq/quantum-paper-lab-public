@@ -6231,6 +6231,70 @@ Independent 70-digit root, conditions and iteration at selected cases.
 
 
 
+## [fern_single.py](scripts/fern_single.py)
+
+Fern & Whaley Fig. 3, both single repetition code envelopes, n=1..1500.
+
+### `coefficients()`
+
+C(n,w-r)/C(n,w), w=floor(n/2). Entries beyond w stay zero.
+
+### `log_entropy(x)`
+
+Log of conditional bit entropy. Factor out a central string probability.
+
+For readout weight w-r the less likely string has mass t. Its complement
+has mass t exp(a), where a = (2r+n%2) log((1-x)/x). Their contribution in
+nats is t [a + (1+exp(a))log(1+exp(-a))]. Standalone t can underflow.
+
+### `log_bias(log_h)`
+
+Solve 1-h2((1-b)/2)=H for log b, including very small H.
+
+### `thresholds(x)`
+
+
+
+### `optimum(x)`
+
+
+
+### `touches(x, z, sx, sz)`
+
+Intersect a monotone envelope with a disk in the original EPS frame.
+
+### `touches.reached(u, v)`
+
+
+
+### `touches.height(u)`
+
+
+
+### `extract(folder)`
+
+
+
+### `measure(panel, kind, points)`
+
+
+
+### `transition()`
+
+The winning lengths switch between adjacent zoom knots 22 and 23.
+
+### `smoothing(rows)`
+
+Use the hashing curve's fixed, post-hoc control mesh. Do not refit.
+
+### `plot(rows, output)`
+
+
+
+### `calculate(panels)`
+
+
+
 ## [fern_smoothing.py](scripts/fern_smoothing.py)
 
 Post-hoc rendering check for Fern and Whaley Figures 2 and 4.

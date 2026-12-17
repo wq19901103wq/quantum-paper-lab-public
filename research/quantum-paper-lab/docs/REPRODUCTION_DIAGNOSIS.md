@@ -1431,3 +1431,7 @@ Yan 图 3a 的 Large CNN 三次最低错误率都高于图上的上端。直接�
 ### 奇数块长的中央分支数不能按左右各一半计算
 
 Shor 与 Smolin 表 II 的尾项初稿把两个中央读数重量当成等量，导致 k=49 的下界从实际的 3.609855×10⁻¹⁰ 高估为 3.683525×10⁻¹⁰。按 k−1 位读数逐项求和后修正为二项系数 binom(k,⌊k/2⌋)。相位信息上界的递推还把 k+2 误作 2k，现已按相邻同奇偶项直接相除核对。有限段按全部读数求和，奇数 49 和偶数 50 起均可递推。保存精确十进制端点后重新代入，逐一还原区间符号。 [原文对照](../directions/qec/SHOR_TAIL_COMPARISON.md) · [逐项差值](../directions/qec/results/shor-tail-20261217/comparison.csv)
+
+### 检查最优码长切换时的绘图偏移
+
+Fern 与 Whaley 图 3 左图两条单层曲线均在半线宽内，放大图的 12 个内部顶点却全部超差。把此前从散列线得到的控制网格固定下来，逐控制点选码长后再做 Bernstein 平滑，12 点均进入线宽。最接近切换处的一点同时包含 5 位和 7 位码。仍有 3 点不能按整数坐标还原，其中采样轴的偏差与熵公式无关。保留原始判定。 [原文对照](../directions/qec/FERN_SINGLE_COMPARISON.md) · [逐项差值](../directions/qec/results/fern-single-20261217/comparison.csv)
