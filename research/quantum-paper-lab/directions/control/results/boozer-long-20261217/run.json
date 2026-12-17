@@ -1,0 +1,66 @@
+{
+  "experiment": {
+    "id": "control-boozer-long",
+    "direction": "control",
+    "environment": ".deps/bk98",
+    "script": "scripts/boozer_long.py",
+    "scope": "两档泵浦的双偏振强度关联传播至 10 微秒，与图 13c 和 14c 的理论线分别对照。"
+  },
+  "date": "2026-12-17",
+  "status": "passed",
+  "status_scope": "execution",
+  "exit_code": 0,
+  "paper_id": "doi:10.1103/PhysRevA.70.023814",
+  "paper_reproduced": false,
+  "scope": "两档泵浦的双偏振强度关联传播至 10 微秒，与图 13c 和 14c 的理论线分别对照。",
+  "result": "图 13c 和 14c 可读点各 1995 个，通过 638 和 506 个。与短时延计算重叠的 402 点完全一致。",
+  "limitations": "使用量子回归计算无限样本期望，未取得原始跳跃记录。每幅图两端共六处原图未覆盖。",
+  "python": "3.11.15",
+  "dependencies": "Python 3.11, NumPy 1.26.4, SciPy 1.12.0",
+  "command": [
+    "python3",
+    "-B",
+    "scripts/boozer_long.py",
+    "--output",
+    "replay/boozer-long/metrics.json"
+  ],
+  "test_command": [
+    "python3",
+    "-B",
+    "-m",
+    "unittest",
+    "discover",
+    "-s",
+    "tests",
+    "-p",
+    "test_boozer_long.py"
+  ],
+  "reproduction_guide": "BOOZER_LONG_COMPARISON.md",
+  "sha256": {
+    "scripts/boozer_long.py": "a7450a92950562a681baa11c6961d3452181afa1c7109819c1c1220ac907d24c",
+    "tests/test_boozer_long.py": "d098ef8ca4e7dd8ef6846b1a2ba0714e3dd46418fa5b06900c0b816299c10c1a",
+    "results/boozer-long-20261217/comparison.csv": "4dccc8d760f6dfbd72ecb2e4834349477845c0bf181e6f14184aac9288c9af9c",
+    "results/boozer-long-20261217/metrics.json": "552a012920cd8a484d4ec293713ffd75cbeb6a1726387cf0bb184eb5b77c20fb",
+    "results/boozer-long-20261217/prediction-13.json": "01b02c197e60a7bd80812628192a9fa36fc4c9796087882a904214d7ebc6a1f6",
+    "results/boozer-long-20261217/prediction-14.json": "697d119fe26bdc62c456fb93db91ff2f03389b11270e6ea7cab34aa0e42ec361",
+    "results/boozer-long-20261217/protocol.md": "5e5d0b45cdd783c3a5ea3cab37ad38cc8e0727e11ff10a3164b167aef0419af0",
+    "results/boozer-long-20261217/reference.csv": "46ad13779c2b416d744ff9a215963d47d39259d50bd1b38991f932c17ce956ab",
+    "scripts/boozer_delay.py": "daa916f05244c25e771301ec2f4464a968c9514e8e4dc056e65084411a61bd18",
+    "scripts/boozer_modes.py": "ff8bb6596c916f975160de98c8175f4cdf4eff6880cd459d7f41bfcb84a2ab41",
+    "scripts/boozer_dark.py": "d3e69554b81e84f5bd9f7f6f40651a9c151a95112caec39f084c599e826b9c39",
+    "scripts/boozer_recycling.py": "d449f22ac2ef3cf2277bfcdf44124d7ad1aa76cc5d97d3bcbf2c79619211eb02",
+    "scripts/boozer_laser.py": "9b845b5a37aed3285bb329638c9a3c02b5e3a05b435d400d9d4a368905a6ad01",
+    "results/boozer-delay-20261217/predictions.json": "7cb8dc11f32823f6254759c686406ad98cc2d2e0ab640afa473dc46534f91114"
+  },
+  "source_pdf_sha256": "f50fb999435516128eaf34eb0ea7cf3d975e83ed6f1e58b376956566fd6c67d2",
+  "additional_commands": [
+    [
+      "python3",
+      "-B",
+      "scripts/boozer_long.py",
+      "--simulate",
+      "--output",
+      "replay/boozer-long-fresh/metrics.json"
+    ]
+  ]
+}
