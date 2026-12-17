@@ -1,0 +1,50 @@
+{
+  "experiment": {
+    "id": "qec-shor-order",
+    "direction": "qec",
+    "environment": ".venv",
+    "script": "scripts/shor_order.py",
+    "scope": "核对图 3 右端七条曲线的顺序和最高产率切换位置"
+  },
+  "date": "2026-12-17",
+  "status": "passed",
+  "status_scope": "execution",
+  "exit_code": 0,
+  "paper_id": "arxiv:quant-ph/9604006",
+  "paper_reproduced": false,
+  "scope": "核对图 3 右端七条曲线的顺序和最高产率切换位置",
+  "result": "图注右端自上而下 k=1…7。在原图共用位置 x=2031 和解析右端均吻合。两处最高产率切换的横坐标差约 +1.05×10⁻⁶、−1.76×10⁻⁶。",
+  "limitations": "七条曲线共找到 16 个可见变号交点，未排除相切。虚线在右边框没有采样，逐点通过数仍为 609/832。",
+  "python": "3.11.15",
+  "dependencies": "Python standard library",
+  "command": [
+    "python3",
+    "-B",
+    "scripts/shor_order.py",
+    "--output",
+    "replay/shor-order/metrics.json"
+  ],
+  "test_command": [
+    "python3",
+    "-B",
+    "-m",
+    "unittest",
+    "discover",
+    "-s",
+    "tests",
+    "-p",
+    "test_shor_order.py"
+  ],
+  "reproduction_guide": "SHOR_ORDER_COMPARISON.md",
+  "sha256": {
+    "scripts/shor_order.py": "6818b31b3eea93c67ea6369bfe1d42102e1d2f013fdcff315fad71ec9d0add60",
+    "tests/test_shor_order.py": "d5681ccae37828232f8ffb44b0b44a5a04bbd8ea0d248faf2906bd1190085bf1",
+    "results/shor-order-20261217/comparison.csv": "a46b6b71ff9f50f637a59553fbcb203a18403ebe3208eb82e97bd6be2a3f009d",
+    "results/shor-order-20261217/metrics.json": "4c852633ab071905535bb08fc19c9b2aeb3aa2ba9a9b8c324019dc65b2766108",
+    "results/shor-order-20261217/protocol.md": "751cf1c29b2f00d723642f34299406bb0e098b879c6da6aab1a8e414f1df7028",
+    "scripts/cat_capacity.py": "f665914bb3917154cf1b4eea489ec523841da300f108898fd67bd086f43da01a",
+    "scripts/shor_smolin_figure.py": "406346c028e49f63de699a80d172c2982e9737cf95be9cb5dc7308d9ac16741f",
+    "results/shor-smolin-20261217/figure-points.csv": "8c4022165dbbf7042d246d76923c84a5e1cd2d03aa218fecf6c35c27f19f4f56"
+  },
+  "source_pdf_sha256": "7e4931962241af7ad0efa30807d2903a964d8e0a058a44b98571e68f7d828a0e"
+}

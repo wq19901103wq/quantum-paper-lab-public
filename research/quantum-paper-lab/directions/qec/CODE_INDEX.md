@@ -11228,6 +11228,54 @@ Compare Fig. 3 even-k dash midpoints with the fixed limited-spline polyline.
 
 
 
+## [shor_order.py](scripts/shor_order.py)
+
+Find visible Shor–Smolin Fig. 3 yield crossings and compare digitized strokes.
+
+### `x_to_f(x)`
+
+
+
+### `f_to_x(f)`
+
+
+
+### `y_to_rate(y)`
+
+
+
+### `rate_to_y(rate)`
+
+
+
+### `bisection(fn, lo, hi)`
+
+
+
+### `find_crossings(fs, curves)`
+
+
+
+### `top_switches(fs, curves)`
+
+
+
+### `digitized()`
+
+
+
+### `digitized.band(k, x)`
+
+
+
+### `calculate()`
+
+
+
+### `main()`
+
+
+
 ## [shor_smolin.py](scripts/shor_smolin.py)
 
 Exact high-fidelity thresholds for Shor & Smolin's non-complete-syndrome code.
