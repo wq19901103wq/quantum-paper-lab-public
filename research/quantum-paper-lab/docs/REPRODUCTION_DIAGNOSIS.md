@@ -54,6 +54,8 @@
 
 ## 分清配对数据、图上读数和可达范围
 
+**同一基线重复出现在几个面板时，先核对读数再去重。** 初稿按条件写入字典会覆盖旧值。补图 S4 的 487 个标记有 125 个重复，逐项核对后保留 362 个条件。若按偏差追加过采样，另用固定预算算码距比，避免混合分母。 [原文对照](../directions/qec/COLMENAREZ_DISTANCE_COMPARISON.md) · [逐项差值](../directions/qec/results/colmenarez-distance-20261218/comparison.csv)
+
 - [Peters 图 4](../directions/control/PETERS_ENERGY_COMPARISON.md)补跑 30,000 回合时，先核对原来已有的 180 个数组。按每回合从起点到终点作梯形积分，再用 100 个曲线均值独立核对。两个算法对同一批输入的 678 项吻合，仅说明统计实现一致。重训高温仿射曲线仍有三个时点超出原容限。
 - [Sivak 图 5c](../directions/qec/SIVAK_NONLINEAR_COMPARISON.md)让两种估计和两组场共用同一批随机计数，避免把共用的参照误差重复计算。10,000 次重拟合中场间差值仍跨零。测量重抽不能覆盖训练种子和物理模型的不确定性。
 - [鲁棒门图 5、6](../directions/control/ROBUST_COMPATIBILITY_COMPARISON.md)分别保留正负号和分离的笔画区间。每个可读点都存在满足两图的向量，但直接传播原图输入仍只有 59/179 点通过。[中性原子门图 3D](../directions/control/NEUTRAL_EXCHANGEABLE_COMPARISON.md)用共同相位分布的边际同时比较四点，不能把六节点上的排除结论外推到连续相位。
