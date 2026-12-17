@@ -1,6 +1,6 @@
 # 逐篇实现清单
 
-共 70 篇，630 项运行记录（含本地模拟与分析）；完整复现 5 篇。
+共 70 篇，631 项运行记录（含本地模拟与分析）；完整复现 5 篇。
 
 查跨方向的论文、方法和原文，可打开 [AI × 量子计算逐篇书目](docs/AI_QUANTUM_PAPERS.md)。本表按实现登记统计。
 
@@ -12,7 +12,7 @@
 | --- | ---: | --- |
 | [原子重排](directions/rearrangement/PAPERS.md) | 10 | 85 项运行记录；完整复现 0 篇 |
 | [成像、光镊生成与读出](directions/imaging-readout/PAPERS.md) | 7 | 48 项运行记录；完整复现 0 篇 |
-| [实验控制与自动优化](directions/control/PAPERS.md) | 28 | 217 项运行记录；完整复现 1 篇 |
+| [实验控制与自动优化](directions/control/PAPERS.md) | 28 | 218 项运行记录；完整复现 1 篇 |
 | [纠错与神经解码](directions/qec/PAPERS.md) | 23 | 267 项运行记录；完整复现 4 篇 |
 | [编译与调度](directions/compilation/PAPERS.md) | 2 | 13 项运行记录；完整复现 0 篇 |
 
@@ -98,6 +98,7 @@
 - [Duan 与 Kimble 图 2 的偏振选择和总成功率](directions/control/results/duan-detector-20261216/metrics.json)：原阈值探测给出正确的总成功率，但 17 项联合概率都超差。数分辨加随机筛选能同时还原两个印刷公式，五原子纠缠概率仍比正文低 0.00001558。 限制：额外筛选需要原阈值记录中没有的信息，只作为对照。
 - [Duan–Kimble 平均制备时间与脉冲预算](directions/control/results/duan-duration-20261217/metrics.json)：按正文公式，十原子在 56 次内、五原子在 5400 次内至少成功一次的概率分别为 63.23% 和 61.01%。 限制：恒定独立尝试。分位数和脉冲数优化均为本地推算，原文未给相应数值。
 - [Duan–Kimble 正文效率反演对照](directions/control/results/duan-efficiency-20261217/metrics.json)：十原子的原文公式允许标称效率 70%。五原子要同时符合 0.00019 和 5400 次，公式要求效率为 20.237% 至 20.279%，标称 20% 超差。 限制：假设效率按整数百分比舍入可以容纳这两个例子，原文未确认这种舍入。含可分端点的总成功率不能代替纠缠概率。
+- [Duan–Kimble 正文可分端点误纳诊断](directions/control/results/duan-endpoints-20261218/metrics.json)：按原式五原子概率 0.00017442，低于 0.00019。若让两例同时吻合，按印刷式至少要误纳两端各 90.99%，按直接计数为 82.67%。 限制：正文明确排除可分态。反推只检查差异，不能用误纳结果代替原条件。
 - [Duan 与 Kimble 的叠加态制备中，哪些点击记录成功？](directions/control/results/duan-ghz-counts-20261217/metrics.json)：N=2 至 12 的成功概率与解析式最大差 2.78×10⁻¹⁷。非等幅目标均仅全 h 成功，等幅 GHZ 在偶数 N 时有 2^(N/2) 条成功记录。 限制：给定每脉冲发一个光子。原文只给定性比较，不能由这里的条件概率推出绝对制备率。
 - [多原子纠缠的概率上界](directions/control/results/duan-paths-20261215/metrics.json)：五原子纠缠概率上界为 0.00018，比正文低 0.00001。十原子例按正文精度吻合。 限制：任意独立同分布路径偏置都无法使两例的联合概率达到 10⁻¹⁰ 容差。
 - [有效脉冲数诊断：两组正文算例](directions/control/results/duan-pulses-20261217/metrics.json)：两种模型下，十原子均只有 50 或 51 个脉冲同时符合，五原子没有可行整数。 限制：独立均匀路径假设。改变脉冲数仅为诊断。

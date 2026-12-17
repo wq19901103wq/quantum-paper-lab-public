@@ -7519,6 +7519,18 @@
         "noise-qec",
         "reproduction-methods"
       ]
+    },
+    {
+      "id": "duan-endpoints-comparison",
+      "path": "directions/control/DUAN_ENDPOINTS_COMPARISON.md",
+      "title": "Duan–Kimble 正文可分端点误纳诊断",
+      "category": "implementation",
+      "summary": "按正文概率和平均次数反推两种可分端点需要误纳的比例，分开印刷式与占用计数。",
+      "topic_ids": [
+        "kimble-lab",
+        "quantum-networks",
+        "reproduction-methods"
+      ]
     }
   ],
   "search_goal_groups": [
@@ -14383,7 +14395,8 @@
         "shor-envelope-comparison",
         "yan-joint-cycles-comparison",
         "smith-lengths-comparison",
-        "fern-css-region-comparison"
+        "fern-css-region-comparison",
+        "duan-endpoints-comparison"
       ],
       "relations": [
         {
@@ -16140,6 +16153,11 @@
           "catalog": "runs",
           "id": "qec-fern-css-region",
           "reason": "按 VI.A.1 的七位 CSS 码映射比较 1,001 个高度的可行边界和一级闭式。"
+        },
+        {
+          "catalog": "runs",
+          "id": "control-duan-endpoints",
+          "reason": "按正文概率和平均次数反推两种可分端点需要误纳的比例，分开印刷式与占用计数。"
         }
       ]
     },
@@ -16783,7 +16801,8 @@
         "duan-pulses-comparison",
         "birnbaum-normal-comparison",
         "boozer-overlap-comparison",
-        "w-common-angle-comparison"
+        "w-common-angle-comparison",
+        "duan-endpoints-comparison"
       ],
       "relations": [
         {
@@ -18987,6 +19006,11 @@
           "catalog": "runs",
           "id": "control-w-common-angle",
           "reason": "图 11 和 12 输出端模型的共同角度偏移可行区间"
+        },
+        {
+          "catalog": "runs",
+          "id": "control-duan-endpoints",
+          "reason": "按正文概率和平均次数反推两种可分端点需要误纳的比例，分开印刷式与占用计数。"
         }
       ]
     },
@@ -19356,7 +19380,8 @@
         "w-reflectivity-comparison",
         "duan-ghz-counts-comparison",
         "duan-pulses-comparison",
-        "w-common-angle-comparison"
+        "w-common-angle-comparison",
+        "duan-endpoints-comparison"
       ],
       "relations": [
         {
@@ -19888,6 +19913,11 @@
           "catalog": "runs",
           "id": "control-w-common-angle",
           "reason": "图 11 和 12 输出端模型的共同角度偏移可行区间"
+        },
+        {
+          "catalog": "runs",
+          "id": "control-duan-endpoints",
+          "reason": "按正文概率和平均次数反推两种可分端点需要误纳的比例，分开印刷式与占用计数。"
         }
       ]
     },
@@ -25696,7 +25726,8 @@
         "duan-efficiency-comparison",
         "duan-duration-comparison",
         "duan-ghz-counts-comparison",
-        "duan-pulses-comparison"
+        "duan-pulses-comparison",
+        "duan-endpoints-comparison"
       ],
       "related_source_ids": [
         "kimble-author-feed"

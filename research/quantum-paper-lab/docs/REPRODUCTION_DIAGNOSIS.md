@@ -1611,6 +1611,8 @@ Fern 与 Whaley 第 7 页用物理熵为 1 固定输入，再算 5 in 16 的逻�
 
 ## 同时核对多个约束
 
+**区分有序路径和实际点击记录。** Duan 与 Kimble 的两例若按同一比例接受可分端点，先分别求概率和倒数次数的允许区间。初稿混用了两种模型的端点权重，现分开回代。直接计数下连续比例下限为 82.67%，若只按无序点击集合确定性取舍，共同下限升到 12/14。 [原文对照](../directions/control/DUAN_ENDPOINTS_COMPARISON.md) · [逐项差值](../directions/control/results/duan-endpoints-20261218/comparison.csv)
+
 **总位置数和整层数要分开求。** Yan 表 2 初稿漏算受保护输出层周期，并把总位置数限制为整层。修正后逐层回代，码距 9 的 720 个位置对应两平台 778.8 与 313.5 周期，后者在容差边界。但论文表 6 给出 900 个位置，仍不能按原网格解释。 [原文对照](../directions/qec/YAN_JOINT_CYCLES_COMPARISON.md) · [逐项差值](../directions/qec/results/yan-joint-cycles-20261218/comparison.csv)
 
 **等价门序要按每条线上的先后识别。** Zen 初稿用全局排列认印刷门序，交换互不相交的门后漏掉了同类电路。按逐线顺序重新归类后定位到第 2 类，从存档核对了两条原曲线。先用固定基线筛表，再重算各类的联合概率，可区分 384 个相容组合与原条件下的偏差。 [原文对照](../directions/qec/ZEN_JOINT_RECOVERY_COMPARISON.md) · [逐项差值](../directions/qec/results/zen-joint-recovery-20261218/comparison.csv)

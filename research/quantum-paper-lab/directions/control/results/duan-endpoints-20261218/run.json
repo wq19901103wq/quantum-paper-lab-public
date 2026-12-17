@@ -1,0 +1,46 @@
+{
+  "experiment": {
+    "id": "control-duan-endpoints",
+    "direction": "control",
+    "environment": ".deps/bk98",
+    "script": "scripts/duan_endpoints.py",
+    "scope": "按正文概率和平均次数反推两种可分端点需要误纳的比例，分开印刷式与占用计数。"
+  },
+  "date": "2026-12-18",
+  "status": "passed",
+  "status_scope": "execution",
+  "exit_code": 0,
+  "paper_id": "doi:10.1103/PhysRevLett.90.253601",
+  "paper_reproduced": false,
+  "scope": "按正文概率和平均次数反推两种可分端点需要误纳的比例，分开印刷式与占用计数。",
+  "result": "按原式五原子概率 0.00017442，低于 0.00019。若让两例同时吻合，按印刷式至少要误纳两端各 90.99%，按直接计数为 82.67%。",
+  "limitations": "正文明确排除可分态。反推只检查差异，不能用误纳结果代替原条件。",
+  "python": "3.11.15",
+  "dependencies": "Python standard library",
+  "command": [
+    "python3",
+    "-B",
+    "scripts/duan_endpoints.py",
+    "--output",
+    "replay/duan-endpoints/metrics.json"
+  ],
+  "test_command": [
+    "python3",
+    "-B",
+    "-m",
+    "unittest",
+    "discover",
+    "-s",
+    "tests",
+    "-p",
+    "test_duan_endpoints.py"
+  ],
+  "reproduction_guide": "DUAN_ENDPOINTS_COMPARISON.md",
+  "sha256": {
+    "scripts/duan_endpoints.py": "9ebc74eecf0e7605262d9e9a8d1fb0486d14cabe5c04c0c862b5b7be6ceed8e2",
+    "tests/test_duan_endpoints.py": "e2ed5f2986051e6d271d6acbcb27331c839f0394a616acebf52683ff154c9fe1",
+    "results/duan-endpoints-20261218/comparison.csv": "f03a2cb1fe53b9331990a74d9424e468b20d50fb22a8da48eb8f6e3c1cd0beb4",
+    "results/duan-endpoints-20261218/metrics.json": "6308d5c172f8284b65d6951ad6e1d3035f857a95c7e01c208c39136406edded4",
+    "results/duan-endpoints-20261218/protocol.md": "86044a84494bdb621666713ab592d6c3134327249f5f0bb3f751557aae3fe763"
+  }
+}
