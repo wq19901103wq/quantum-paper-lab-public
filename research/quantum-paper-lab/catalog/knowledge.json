@@ -7317,6 +7317,17 @@
         "noise-qec",
         "reproduction-methods"
       ]
+    },
+    {
+      "id": "fern-css-channel-comparison",
+      "path": "directions/qec/FERN_CSS_CHANNEL_COMPARISON.md",
+      "title": "Fern §V.B 广义 Shor 码的完整 Pauli 信道",
+      "category": "implementation",
+      "summary": "按 V.B 位翻转内码和相位翻转外码计算完整 Pauli 信道及两轴临界值",
+      "topic_ids": [
+        "noise-qec",
+        "reproduction-methods"
+      ]
     }
   ],
   "search_goal_groups": [
@@ -11341,7 +11352,8 @@
         "yan-coverage-comparison",
         "bdsw-switches-comparison",
         "fern-steane-distance-comparison",
-        "mek-wiring-comparison"
+        "mek-wiring-comparison",
+        "fern-css-channel-comparison"
       ],
       "relations": [
         {
@@ -12303,6 +12315,11 @@
           "catalog": "runs",
           "id": "qec-mek-wiring",
           "reason": "按 MEK 图 8b 的全部计算基和测量分支比较第三幅所有合法单端点改动"
+        },
+        {
+          "catalog": "runs",
+          "id": "qec-fern-css-channel",
+          "reason": "按 V.B 位翻转内码和相位翻转外码计算完整 Pauli 信道及两轴临界值"
         }
       ]
     },
@@ -14068,7 +14085,8 @@
         "bdsw-switches-comparison",
         "duan-ghz-counts-comparison",
         "fern-steane-distance-comparison",
-        "mek-wiring-comparison"
+        "mek-wiring-comparison",
+        "fern-css-channel-comparison"
       ],
       "relations": [
         {
@@ -15735,6 +15753,11 @@
           "catalog": "runs",
           "id": "qec-mek-wiring",
           "reason": "按 MEK 图 8b 的全部计算基和测量分支比较第三幅所有合法单端点改动"
+        },
+        {
+          "catalog": "runs",
+          "id": "qec-fern-css-channel",
+          "reason": "按 V.B 位翻转内码和相位翻转外码计算完整 Pauli 信道及两轴临界值"
         }
       ]
     },
@@ -33478,7 +33501,8 @@
         "fern-general-noise-comparison",
         "fern-distance-comparison",
         "fern-physical-row-comparison",
-        "fern-steane-distance-comparison"
+        "fern-steane-distance-comparison",
+        "fern-css-channel-comparison"
       ],
       "version": "arXiv:quant-ph/0409084v2，2006-03-15",
       "reading_level": "selected-sections",

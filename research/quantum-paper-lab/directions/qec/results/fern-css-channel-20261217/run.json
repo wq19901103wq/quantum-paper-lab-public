@@ -1,0 +1,47 @@
+{
+  "experiment": {
+    "id": "qec-fern-css-channel",
+    "direction": "qec",
+    "environment": ".venv",
+    "script": "scripts/fern_css_channel.py",
+    "scope": "按 V.B 位翻转内码和相位翻转外码计算完整 Pauli 信道及两轴临界值"
+  },
+  "date": "2026-12-17",
+  "status": "passed",
+  "status_scope": "execution",
+  "exit_code": 0,
+  "paper_id": "arxiv:quant-ph/0409084",
+  "paper_reproduced": false,
+  "scope": "按 V.B 位翻转内码和相位翻转外码计算完整 Pauli 信道及两轴临界值",
+  "result": "15 位与 25 位码共四个轴阈值通过两个。固定两轴错误率后改变 Y 分量，15 位码的逻辑恒等概率从 0.60199 变为 0.59780。",
+  "limitations": "联合概率与保真度为本地补充，论文只列出临界轴值。",
+  "python": "3.11.15",
+  "dependencies": "Python standard library",
+  "command": [
+    "python3",
+    "-B",
+    "scripts/fern_css_channel.py",
+    "--output",
+    "replay/fern-css-channel/metrics.json"
+  ],
+  "test_command": [
+    "python3",
+    "-B",
+    "-m",
+    "unittest",
+    "discover",
+    "-s",
+    "tests",
+    "-p",
+    "test_fern_css_channel.py"
+  ],
+  "reproduction_guide": "FERN_CSS_CHANNEL_COMPARISON.md",
+  "sha256": {
+    "scripts/fern_css_channel.py": "af254a660f40520557163c2fbd761bf09470e5bbe094581391a73edfbb754bbb",
+    "tests/test_fern_css_channel.py": "a33d3038e4b200e7c469ebc905938faa03ed6ae2d046dcba45bf09737e947eed",
+    "results/fern-css-channel-20261217/comparison.csv": "33ea9e970a3d09156c031cc864836981214676a514a87aad392a4e2f1eff525f",
+    "results/fern-css-channel-20261217/metrics.json": "1b871009adf91acbe8ca54bcb0ea607676d71dc798a18dc0aa21f26b4f535ee2",
+    "results/fern-css-channel-20261217/protocol.md": "6c16dd9efaddcb4962da52ff513fba357b66d7cd489081ee77db50d10b415555"
+  },
+  "source_pdf_sha256": "9119765ac810815f76be536b0ab3cfd20a2a3f9a315c376466c124522af65817"
+}

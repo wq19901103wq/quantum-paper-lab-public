@@ -5579,6 +5579,42 @@ Largest angle reaching the identity target within the given depth.
 
 
 
+## [fern_css_channel.py](scripts/fern_css_channel.py)
+
+Full Pauli recursion for Fern et al. generalized Shor CSS blocks.
+
+### `block(a, b, q)`
+
+q[u][v]; inner majority(u)/parity(v), then outer parity(u)/majority(v).
+
+### `marginals(q)`
+
+
+
+### `axis_map(n, t)`
+
+
+
+### `root(n, m, axis)`
+
+
+
+### `root.f(t)`
+
+
+
+### `channel(px, pz, py)`
+
+
+
+### `calculate()`
+
+
+
+### `main()`
+
+
+
 ## [fern_depolarizing.py](scripts/fern_depolarizing.py)
 
 Fern--Whaley Fig. 2 and Table V depolarizing thresholds (exact, no sampling).
