@@ -5636,6 +5636,42 @@ Select exactly the archived candidates fixed in protocol.md.
 
 
 
+## [fern_bracket_digits.py](scripts/fern_bracket_digits.py)
+
+Unified audit of parenthetical digits in Fern Tables III and IV.
+
+### `load_inputs()`
+
+
+
+### `bracket_interval(printed)`
+
+
+
+### `compare(inputs)`
+
+
+
+### `summarize(rows)`
+
+
+
+### `summarize.label(r)`
+
+
+
+### `summarize.group(items)`
+
+
+
+### `build_report()`
+
+
+
+### `main()`
+
+
+
 ## [fern_crossing.py](scripts/fern_crossing.py)
 
 Fig. 3 caption crossings and finite-range optimality, without sampling.
