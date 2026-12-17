@@ -1,6 +1,6 @@
 # 逐篇实现清单
 
-共 70 篇，621 项运行记录（含本地模拟与分析）；完整复现 5 篇。
+共 70 篇，622 项运行记录（含本地模拟与分析）；完整复现 5 篇。
 
 查跨方向的论文、方法和原文，可打开 [AI × 量子计算逐篇书目](docs/AI_QUANTUM_PAPERS.md)。本表按实现登记统计。
 
@@ -13,7 +13,7 @@
 | [原子重排](directions/rearrangement/PAPERS.md) | 10 | 85 项运行记录；完整复现 0 篇 |
 | [成像、光镊生成与读出](directions/imaging-readout/PAPERS.md) | 7 | 48 项运行记录；完整复现 0 篇 |
 | [实验控制与自动优化](directions/control/PAPERS.md) | 28 | 216 项运行记录；完整复现 1 篇 |
-| [纠错与神经解码](directions/qec/PAPERS.md) | 23 | 259 项运行记录；完整复现 4 篇 |
+| [纠错与神经解码](directions/qec/PAPERS.md) | 23 | 260 项运行记录；完整复现 4 篇 |
 | [编译与调度](directions/compilation/PAPERS.md) | 2 | 13 项运行记录；完整复现 0 篇 |
 
 状态分布：
@@ -526,6 +526,7 @@
 - [Smith 与 Smolin，图 2 外码长与正文推测](directions/qec/results/smith-outer-20261217/metrics.json)：三位、五位内码的唯一最优外码长分别是 19、51。五位内码从 16 到 51 的阈值连续上升，超过正文推测的约 25。三条水平线按五位小数绘图可解释原图位置。 限制：只适用于固定的两层重复码族。图 2 单层五位码基线仍超差，作者作图精度未知。图 1 未计入。
 - [Smith 与 Smolin 图 1：非对称独立错误率](directions/qec/results/smith-rates-20261217/metrics.json)：图 1 的散列线通过 766/766。最优速率按图注通过 348/766，按正文方向通过 766/766，后者阈值 0.29517072。 限制：图注和正文的错误率比值方向不同。未确定作者如何估算长度 36，图 2 的基线偏差另列。
 - [Smith 与 Smolin 图 2 的零速率阈值](directions/qec/results/smith-smolin-20261217/metrics.json)：图 2 两族重复码的 44 个折点、正文两个约数和三条基线中的两条达标。扫描范围内最高阈值分别位于外码长 19 和 16。 限制：单层五比特码基线超差。该线与 5 in 1 的原图容差区间不相交。图 1 未复现。
+- [Smith 与 Smolin 图 1 的最优长度切换](directions/qec/results/smith-transitions-20261217/metrics.json)：正文方向 32 次切换，从 1 依次升至 33，阈值 0.2951707204，比约 0.295 高 0.0001707204。按图注字面比值始终为 1。 限制：图注未给切换坐标，只有趋势可比。扫描限于 m≤33 和总错率不超过 0.30。
 - [Smith–Smolin 双 Pauli 容量猜测：5 in 74 码检验](directions/qec/results/smith-two-pauli-20261217/metrics.json)：总错误率 0.227091 时散列率为 3.3072×10⁻⁶，后续级联码可达 4.7210×10⁻⁶，提升 1.4138×10⁻⁶ 比特/物理位。 限制：用后续构造检验早期容量猜测。原文搜索的码长不详，未求精确容量。
 - [Smith–Smolin 双 Pauli 信道：5 in 27 优势区间](directions/qec/results/smith-window-20261217/metrics.json)：两条基线的数值交点为 0.22708357027 和 0.22749510650。区间内 257 个样点均超过两条基线，散列零点处高 2.33654×10⁻⁵ 比特/物理位。 限制：原文无该码长的区间。结果只限固定构造和数值搜索，无法排除比网格更窄的分支。
 - [Snowflake 逐轮解码与 FM(UF) 小网格对照](directions/qec/results/snowflake-stream-20261101/metrics.json)：直接调用作者 localuf，在 p=0.005、d=3/5 上各跑三条连续流；每 d 轮逻辑翻转频率相对 FM(UF) 低 14.53%/27.39%，本机 Python 仿真更慢。短流 42 次调用中有 7 次非零底层图边输出；正式模拟共 202.195 秒。 限制：作者代码小网格复跑，非全篇复现；连续流不能套独立 shot 区间。UF 对象集合遍历不由已记种子完全固定；timestep 与注释存在差异。未跑 FM(Macar)，未接入原子丢失或硬件反馈；墙钟含采样和真值统计，非在线响应延迟。

@@ -1,0 +1,48 @@
+{
+  "experiment": {
+    "id": "qec-smith-transitions",
+    "direction": "qec",
+    "environment": ".venv",
+    "script": "scripts/smith_transitions.py",
+    "scope": "图 1 两种噪声比值下的最优重复码长度切换和图注估算"
+  },
+  "date": "2026-12-18",
+  "status": "passed",
+  "status_scope": "execution",
+  "exit_code": 0,
+  "paper_id": "arxiv:quant-ph/0604107",
+  "paper_reproduced": false,
+  "scope": "图 1 两种噪声比值下的最优重复码长度切换和图注估算",
+  "result": "正文方向 32 次切换，从 1 依次升至 33，阈值 0.2951707204，比约 0.295 高 0.0001707204。按图注字面比值始终为 1。",
+  "limitations": "图注未给切换坐标，只有趋势可比。扫描限于 m≤33 和总错率不超过 0.30。",
+  "python": "3.11.15",
+  "dependencies": "Python standard library",
+  "command": [
+    "python3",
+    "-B",
+    "scripts/smith_transitions.py",
+    "--output",
+    "replay/smith-transitions/metrics.json"
+  ],
+  "test_command": [
+    "python3",
+    "-B",
+    "-m",
+    "unittest",
+    "discover",
+    "-s",
+    "tests",
+    "-p",
+    "test_smith_transitions.py"
+  ],
+  "reproduction_guide": "SMITH_TRANSITIONS_COMPARISON.md",
+  "sha256": {
+    "scripts/smith_transitions.py": "99e3fb5c3b95cf0fe6af9f6ee770149ecb8d416ed25f6740d4ef051c29c9a6b4",
+    "tests/test_smith_transitions.py": "f455f3e62b6a263fa4631659bf6435f8b0d65c37707f90710576f1f62f46081e",
+    "results/smith-transitions-20261217/comparison.csv": "bc2f8dafc980441d781a46aa3421f7e4a13e311b99c183cf5b82e60ce483d79f",
+    "results/smith-transitions-20261217/metrics.json": "0f2a7e8481e31f0268320b13951a6881c2349b2cd7d0d71764d36bf4871fe719",
+    "results/smith-transitions-20261217/protocol.md": "7d1c55d519e8ff7a94d68b78ce824faa74d5320cd6b09cdc7303f0287d24c689",
+    "scripts/smith_rates.py": "6db682944055139bb2a78233d0337df260e73c95a48ff8f72aace756f6e09f96"
+  },
+  "source_pdf_sha256": "7a15907271d31a6351c085bebc61c8902e4c574ddae186a211aa5d6ff40ac496"
+}

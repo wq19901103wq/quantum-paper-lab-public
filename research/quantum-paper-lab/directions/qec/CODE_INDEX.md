@@ -14213,6 +14213,30 @@ Overlay the 44 vertices and show the two readings of the same code.
 
 
 
+## [smith_transitions.py](scripts/smith_transitions.py)
+
+Locate Smith--Smolin Fig. 1 optimal repetition-length transitions.
+
+### `analyze(ratio)`
+
+
+
+### `analyze.value(m, p)`
+
+
+
+### `analyze.winner(p)`
+
+
+
+### `analyze.heuristic(p)`
+
+
+
+### `main()`
+
+
+
 ## [smith_two_pauli.py](scripts/smith_two_pauli.py)
 
 Evaluate the later 5-in-74 code against the Smith--Smolin hashing guess.
