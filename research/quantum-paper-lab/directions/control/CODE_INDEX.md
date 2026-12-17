@@ -11078,6 +11078,18 @@ Match q and R by fixing r_j/q_j for each component, then adding vacuum.
 
 
 
+## [w_mixtures.py](scripts/w_mixtures.py)
+
+Expanded R=0.5 search: two product components, each with positive vacuum mass.
+
+### `expanded_search(m, witness)`
+
+
+
+### `run(output)`
+
+
+
 ## [w_orthogonal.py](scripts/w_orthogonal.py)
 
 Lougovski Fig12: analytic lower bound for fully separable mixtures.

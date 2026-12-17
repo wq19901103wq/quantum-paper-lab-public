@@ -6836,6 +6836,19 @@
         "noise-qec",
         "reproduction-methods"
       ]
+    },
+    {
+      "id": "w-mixtures-comparison",
+      "path": "directions/control/W_MIXTURES_COMPARISON.md",
+      "title": "Lougovski 图 12，R=0.5 的扩展混合搜索",
+      "category": "implementation",
+      "summary": "完全可分态的两个乘积分量均保留非零真空概率，重建全部 16 项振幅。",
+      "topic_ids": [
+        "kimble-lab",
+        "quantum-networks",
+        "reproduction-methods",
+        "quantum-characterization"
+      ]
     }
   ],
   "search_goal_groups": [
@@ -9766,7 +9779,8 @@
         "w-tangent-comparison",
         "w-hull-comparison",
         "w-paths-comparison",
-        "w-cohorts-comparison"
+        "w-cohorts-comparison",
+        "w-mixtures-comparison"
       ],
       "relations": [
         {
@@ -9843,6 +9857,11 @@
           "catalog": "runs",
           "id": "control-w-cohorts",
           "reason": "按式 (30) 逐行归一，搜索两项可分乘积态的混合，逐态展开全部 16 个振幅核对约束。"
+        },
+        {
+          "catalog": "runs",
+          "id": "control-w-mixtures",
+          "reason": "完全可分态的两个乘积分量均保留非零真空概率，重建全部 16 项振幅。"
         }
       ]
     },
@@ -13311,7 +13330,8 @@
         "duan-efficiency-comparison",
         "boozer-delay-comparison",
         "fern-lower-comparison",
-        "fern-five-mc-comparison"
+        "fern-five-mc-comparison",
+        "w-mixtures-comparison"
       ],
       "relations": [
         {
@@ -14763,6 +14783,11 @@
           "catalog": "runs",
           "id": "qec-fern-five-mc",
           "reason": "按表 III、IV 的五比特码模型抽取完整物理错误树，估算有限层阈值和删组标准误。"
+        },
+        {
+          "catalog": "runs",
+          "id": "control-w-mixtures",
+          "reason": "完全可分态的两个乘积分量均保留非零真空概率，重建全部 16 项振幅。"
         }
       ]
     },
@@ -15395,7 +15420,8 @@
         "qnd-pair-comparison",
         "w-cohorts-comparison",
         "duan-efficiency-comparison",
-        "boozer-delay-comparison"
+        "boozer-delay-comparison",
+        "w-mixtures-comparison"
       ],
       "relations": [
         {
@@ -17544,6 +17570,11 @@
           "catalog": "runs",
           "id": "control-boozer-delay",
           "reason": "从图 13d、14d 读取理论线，传播两偏振总光子数的条件态并比较 402 个延迟点。"
+        },
+        {
+          "catalog": "runs",
+          "id": "control-w-mixtures",
+          "reason": "完全可分态的两个乘积分量均保留非零真空概率，重建全部 16 项振幅。"
         }
       ]
     },
@@ -17894,7 +17925,8 @@
         "neutral-continuum-comparison",
         "duan-detector-comparison",
         "w-cohorts-comparison",
-        "duan-efficiency-comparison"
+        "duan-efficiency-comparison",
+        "w-mixtures-comparison"
       ],
       "relations": [
         {
@@ -18391,6 +18423,11 @@
           "catalog": "runs",
           "id": "control-duan-efficiency",
           "reason": "按 Duan 与 Kimble 两组算例的纠缠概率和平均次数，共同反推探测效率允许区间。"
+        },
+        {
+          "catalog": "runs",
+          "id": "control-w-mixtures",
+          "reason": "完全可分态的两个乘积分量均保留非零真空概率，重建全部 16 项振幅。"
         }
       ]
     },
@@ -22232,7 +22269,8 @@
         "w-tangent-comparison",
         "w-hull-comparison",
         "w-paths-comparison",
-        "w-cohorts-comparison"
+        "w-cohorts-comparison",
+        "w-mixtures-comparison"
       ],
       "related_source_ids": [
         "kimble-author-feed"

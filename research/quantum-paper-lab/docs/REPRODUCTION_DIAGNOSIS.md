@@ -1481,3 +1481,5 @@ Fern 与 Whaley 第 7 页用物理熵为 1 固定输入，再算 5 in 16 的逻�
 **Fern 与 Whaley 的多层下界。** 按七个内块的六类计数联合抽样，可减少随机数开销。单棵树内部仍保留所有子块的后验方向。中心点熵与 1 相容不代表阈值达到印刷精度，另看删组标准误和插值敏感度。 [原文对照](../directions/qec/FERN_LOWER_COMPARISON.md) · [逐项差值](../directions/qec/results/fern-lower-20261217/comparison.csv)
 
 **Fern 的有限层采样。** 只合并均匀后验无法验证抽样。先在已知物理错误串上对照独立综合征卷积，再在五个低层精确根处检查残差。每棵树只做一次物理串似然比修正。九个阈值都能直接夹根，但精度仍由独立批次决定。 [原文对照](../directions/qec/FERN_FIVE_MC_COMPARISON.md) · [逐项差值](../directions/qec/results/fern-five-mc-20261217/comparison.csv)
+
+**Lougovski 图 12 的局部搜索。** 在每个分量真空概率均为正时，直接逐态展开可以检出权重和投影的归一化问题。最好的新见证仍比旧定位态解高约 0.00012615，所以保留旧解。局域赔率有限的参数化不能精确覆盖零真空的边界。 [原文对照](../directions/control/W_MIXTURES_COMPARISON.md) · [逐项差值](../directions/control/results/w-mixtures-20261217/comparison.csv)
