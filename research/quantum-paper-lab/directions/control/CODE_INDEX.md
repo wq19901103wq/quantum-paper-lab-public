@@ -10804,6 +10804,78 @@ Singleton small root; triple parallel to the actual target row.
 
 
 
+## [w_certificate.py](scripts/w_certificate.py)
+
+Exact Bernstein certificate for Lougovski Fig. 12, separable R=0.5.
+
+### `clean(p)`
+
+
+
+### `add(a, b)`
+
+
+
+### `scale(a, c)`
+
+
+
+### `mul(a, b)`
+
+
+
+### `power(a, n)`
+
+
+
+### `var(n, i)`
+
+
+
+### `pplus(*ps)`
+
+
+
+### `dot(a, b)`
+
+
+
+### `e2(v)`
+
+
+
+### `e3(v)`
+
+
+
+### `homogeneous()`
+
+
+
+### `restrict(poly, fixed)`
+
+
+
+### `bernstein(poly, n, lo, hi)`
+
+
+
+### `analytic(polyid, fixed, lo, hi)`
+
+
+
+### `certify(poly, label, n, maxdepth=24)`
+
+
+
+### `check_constants()`
+
+Rational bounds for the sector budget and localized states.
+
+### `run(output)`
+
+
+
 ## [w_cohorts.py](scripts/w_cohorts.py)
 
 Fig. 12 feasible two-product mixtures without a separate vacuum term.

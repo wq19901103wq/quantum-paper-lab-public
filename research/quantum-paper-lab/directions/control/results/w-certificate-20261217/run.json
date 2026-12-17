@@ -1,0 +1,48 @@
+{
+  "experiment": {
+    "id": "control-w-certificate",
+    "direction": "control",
+    "environment": ".deps/bk98",
+    "script": "scripts/w_certificate.py",
+    "scope": "图 12 完全可分态在 R=0.5 的全局下界。"
+  },
+  "date": "2026-12-17",
+  "status": "passed",
+  "status_scope": "execution",
+  "exit_code": 0,
+  "paper_id": "doi:10.1088/1367-2630/11/6/063029",
+  "paper_reproduced": false,
+  "scope": "图 12 完全可分态在 R=0.5 的全局下界。",
+  "result": "R=0.5 的 Δ 至少为 0.3523，高于图示容差上端 0.00033228。九点合计三处相容、六处排除。",
+  "limitations": "限输出端损耗及大真空根，不确定精确最小值。",
+  "python": "3.11.15",
+  "dependencies": "Python standard library",
+  "command": [
+    "python3",
+    "-B",
+    "scripts/w_certificate.py",
+    "--output",
+    "replay/w-certificate/metrics.json"
+  ],
+  "test_command": [
+    "python3",
+    "-B",
+    "-m",
+    "unittest",
+    "discover",
+    "-s",
+    "tests",
+    "-p",
+    "test_w_certificate.py"
+  ],
+  "reproduction_guide": "W_CERTIFICATE_COMPARISON.md",
+  "sha256": {
+    "scripts/w_certificate.py": "c5efbf31e07790a4f0b49964f9a3c76053a8627a6171faedc18a9621081190b1",
+    "tests/test_w_certificate.py": "cc12129fa6a614b5da3a2f2588807db2f5269df7d3cb1c90fa151d86a615f748",
+    "results/w-certificate-20261217/comparison.csv": "5a7c2a0931029b2ca31ec70e10d1181e1d59db2e4a23eb96813633c5a441de05",
+    "results/w-certificate-20261217/metrics.json": "a30913ea4c0b0aabd0b6e3f957c75e018f78ba741576a28fe63c08abfc0075da",
+    "results/w-certificate-20261217/protocol.md": "69203a7a499488e4ea2c5ab78ca22586688015c8c327deeb13e2bd01d9dd5eef",
+    "results/w-cohorts-20261216/metrics.json": "31ab7d9ddff574789ae0c3c94ad2908f3ece64ab7bb6894fb92e00e3d9b2b2c2"
+  },
+  "source_pdf_sha256": "dbd860768c170d7d624411d5b73d5131fb8d965b4adb6ca3473c91531b398346"
+}
