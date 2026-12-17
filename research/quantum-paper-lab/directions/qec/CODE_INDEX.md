@@ -12454,6 +12454,26 @@ Offline dimension/resource audit; no weights, training or author masks.
 
 
 
+## [yan_cnn_spread.py](scripts/yan_cnn_spread.py)
+
+Post-hoc checks of the Yan Large CNN error bars with fixed models and shared shots.
+
+### `joint_counts(folder, split)`
+
+
+
+### `validate(counts, records, split)`
+
+
+
+### `statistics(counts)`
+
+
+
+### `diagnostic(hist, folder=y.HERE)`
+
+
+
 ## [yan_decoder_tables.py](scripts/yan_decoder_tables.py)
 
 Reproduce the FP32 parameter counts (Table 9) and uniform MWPM column (Table 19).
