@@ -6080,6 +6080,38 @@ Post-hoc Bernstein curve. Grid inferred from the right panel's sampling axis.
 
 
 
+## [fern_pair_endpoint.py](scripts/fern_pair_endpoint.py)
+
+Post-hoc check of the two-layer Fig. 3 plotting grid with a single-code fallback.
+
+### `fallback(x, strict)`
+
+Compare lengths 220..1500 for the outer code alone by reversing the axes.
+
+### `fallback.residual(z)`
+
+
+
+### `possible_lengths(version, panels)`
+
+Intersect both orientations' rounding intervals at the first grid value.
+
+### `sample(control, i)`
+
+Bernstein average at i/99 using exact integer binomial masses.
+
+### `evaluate(points, version, panel, kind, vertices)`
+
+
+
+### `evaluate.scores(key)`
+
+
+
+### `calculate(versions)`
+
+
+
 ## [fern_recovery.py](scripts/fern_recovery.py)
 
 Exact recovery maps for Fern arXiv:quant-ph/0703258v3, Section VIII.
