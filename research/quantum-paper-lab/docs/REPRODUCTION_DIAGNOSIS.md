@@ -1469,3 +1469,5 @@ Fern 与 Whaley 第 7 页用物理熵为 1 固定输入，再算 5 in 16 的逻�
 **按实例化参数和逐轮历史核对网络规模。** Yan 的通用入口在临时范围文字里写死了 Small。对照图 3a 的实际配置、参数量与保存权重，确认本次为 Large，登记时已修正。按每批累积更新次数回算学习率，核对全部选模和独立测试判定。 [原文对照](../directions/qec/NEURAL_DECODERS_COMPARISON.md) · [逐项差值](../directions/qec/results/yan-mlp-large-d3-100k-20261217/comparison.csv)
 
 **MEK 图 8b 的十输入枚举。** 第三幅的两个边缘错误率相等，但触发错误的单故障位置分别有 5 和 9 个。保留每个模式的接受概率与未归一错误概率，可解释为何受影响的位置不同，汇总后却有相同的一阶系数。 [原文对照](../directions/qec/MEK_PRINTED_COMPARISON.md) · [逐项差值](../directions/qec/results/mek-printed-20261217/comparison.csv)
+
+**Fern 等的四分量收敛。** 小分量的符号不同，化简时应保留绝对值相等这一条件。先界定第一步之后离临界点还有多远，再用扰动四次方与这一距离之比的衰减排除退回。用印刷近似根替代精确根会改变极限。 [原文对照](../directions/qec/FERN_INTERVAL_COMPARISON.md) · [逐项差值](../directions/qec/results/fern-interval-20261217/comparison.csv)

@@ -1,0 +1,25 @@
+{
+  "continuous_interval": "0 < epsilon <= 3/10",
+  "root_bracket": [
+    "8708075213339579/10000000000000000",
+    "435403760666979/500000000000000"
+  ],
+  "root_polynomial": "3*x^4 + 3*x^2 - 4",
+  "rational_bounds": {
+    "R0_lower": "103049278935351993628428154084332286801114349/500000000000000000000000000000000000000000000",
+    "R09_lower": "86338995730489322097884174705453541675610227891981882607604670661986754731056214591092278182335633908983822023/2268000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+    "F1_lower": "1035260215303037/50000000000000000",
+    "printed_start": "870807000007/1000000000000",
+    "ratio_bound": "5250987/16000000"
+  },
+  "contraction": "B <= (63/200)b = 0.315b",
+  "margin": "A-x >= (3/100)(a-x)",
+  "invariant_region": "0<=b<=0.3, x+7b^4<=a<=1",
+  "margin_ratio": "q[n+1] <= ((0.315)^4/0.03)q[n] <= q[n]/3; q[0]=1",
+  "strict_separation": "delta_n >= 0.03*delta_0*product(j>=1, 1-(9/4)*3^-j) > 0",
+  "conclusion": "(a_n,b_n,c_n,d_n) -> (1,0,0,0) for every 0<epsilon<=0.3",
+  "epsilon_zero": "exact fixed point (x,0,0,0), excluded from convergence claim",
+  "printed_root_counterexample": "epsilon=0.001 with xc=0.870807 starts below exact x and converges to zero, per comparison report",
+  "physicality": "mathematical interval includes points outside both local row-realizability and paper equation (21) bounds",
+  "proof_scope": "The inequalities use the exact map and rational endpoint certificates; no finite grid is used."
+}
