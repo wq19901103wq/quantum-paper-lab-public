@@ -1,6 +1,6 @@
 # 逐篇实现清单
 
-共 70 篇，592 项运行记录（含本地模拟与分析）；完整复现 5 篇。
+共 70 篇，593 项运行记录（含本地模拟与分析）；完整复现 5 篇。
 
 查跨方向的论文、方法和原文，可打开 [AI × 量子计算逐篇书目](docs/AI_QUANTUM_PAPERS.md)。本表按实现登记统计。
 
@@ -13,7 +13,7 @@
 | [原子重排](directions/rearrangement/PAPERS.md) | 10 | 84 项运行记录；完整复现 0 篇 |
 | [成像、光镊生成与读出](directions/imaging-readout/PAPERS.md) | 7 | 48 项运行记录；完整复现 0 篇 |
 | [实验控制与自动优化](directions/control/PAPERS.md) | 28 | 209 项运行记录；完整复现 1 篇 |
-| [纠错与神经解码](directions/qec/PAPERS.md) | 23 | 238 项运行记录；完整复现 4 篇 |
+| [纠错与神经解码](directions/qec/PAPERS.md) | 23 | 239 项运行记录；完整复现 4 篇 |
 | [编译与调度](directions/compilation/PAPERS.md) | 2 | 13 项运行记录；完整复现 0 篇 |
 
 状态分布：
@@ -387,6 +387,7 @@
 - [Fern 与 Whaley 图 1 的五比特码自级联](directions/qec/results/fern-entropy-20261217/metrics.json)：图 1 的三条熵曲线通过 3/3 条，共 33/33 点在一个符号半径内且标准误不超过 0.005 比特。 限制：图 1 未公布抽样预算。只能比较有限级熵曲线，不能确定无穷级联阈值。
 - [Fern 与 Whaley 图 5 的两条阈值曲线与 150 位分界](directions/qec/results/fern-envelope-20261217/metrics.json)：图 5 的两条曲线各 100 个顶点均在半线宽内。红叉对应 149 位与 150 位追平，151 位追平 150 位的位置还要向右约 4.29 个图形坐标单位。 限制：图 5 仅核对原图顶点和局部交换。若把图注理解为红叉右侧立即需要超过 150 位，存在反例。未取得作者的采样数据。
 - [Jesse Fern 表 III、IV 的五比特码高层阈值](directions/qec/results/fern-five-mc-20261217/metrics.json)：五比特码九个高层阈值中，四个点估计与印数相差不超过 0.0005 个百分点。九个阈值的三倍标准误均超过该限值。 限制：单著未明确括号含义。删组采用插值根。仅限五比特码的有限层，不含无穷层外推。
+- [Fern 五比特码的双 Pauli 阈值](directions/qec/results/fern-five-two-20261217/metrics.json)：第 0、1、2 级的临界物理熵为 1、0.993617898、0.993114689 比特。二级距原文 0.993 高 0.000114689 比特。 限制：原文未列该噪声的逐级阈值。半个末位只作参照，二级结果不能确定极限。
 - [Fern 与 Whaley 表 I 的逻辑轴排列诊断](directions/qec/results/fern-frames-20261217/metrics.json)：648 个排列组合中有 16 个夹住原印数，两个代表均得到 49.669613846558%，比 49.66961385% 低约 3.44×10⁻⁹ 个百分点。 限制：外码 B 和 P 各 8 个，F 没有命中。非原文指定排列，仍保留主比较 4/6。
 - [Fern 与 Whaley 表 VII、VIII 的“6 倍”增益对照](directions/qec/results/fern-gain-20261217/metrics.json)：以正文精度计算，阈值增量比是 6.081，物理熵增量比是 6.592。以码长 84 近似的本地值分别为 6.038、6.545。 限制：仅作归档数据的派生比较。双 Pauli 的准确外码长和表中括号含义未明。
 - [Fern 等第 IV.A 节的含噪门如何合成](directions/qec/results/fern-gates-20261217/metrics.json)：式 (8) 的 162 个输入与精确合成最大相差 2.22×10⁻¹⁶。式 (10) 按印数计算时，144 个非零门噪声输入均不保迹。 限制：限于保持最大混合态的中间通道及本地三位码网格。原文未列同一组数值。

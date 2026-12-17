@@ -5896,6 +5896,34 @@ Lagrange interpolation at equally spaced points, then bisection in pp.
 
 
 
+## [fern_five_two.py](scripts/fern_five_two.py)
+
+Finite-depth entropy thresholds for Fern's five-qubit code, pure X/Z noise.
+
+### `classes(p_num)`
+
+
+
+### `cyclic_orbits()`
+
+
+
+### `eval_entropy(p_num, level)`
+
+
+
+### `root(level)`
+
+
+
+### `calculate()`
+
+
+
+### `main()`
+
+
+
 ## [fern_frames.py](scripts/fern_frames.py)
 
 Diagnostic axis-frame scan for Fern and Whaley Table I, p. 2.

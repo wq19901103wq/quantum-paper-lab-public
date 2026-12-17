@@ -1549,6 +1549,8 @@ Fern 与 Whaley 第 7 页用物理熵为 1 固定输入，再算 5 in 16 的逻�
 
 ## 同时核对多个约束
 
+**先按完整的整数质量分组，再用码的循环对称性。** 初次计算超时。五位双 Pauli 模型用有序的四元质量合并 16 个综合征，得到重数为 1、5、5、5 的四类。按循环旋转将二级 1,024 个有序组合缩成 208 组，与不归并的加权和一致。不要只按熵分组，后续外码还会用到轴方向。 [原文对照](../directions/qec/FERN_FIVE_TWO_COMPARISON.md) · [逐项差值](../directions/qec/results/fern-five-two-20261217/comparison.csv)
+
 **队列会把同一偏差传到两个边界。** 快速执行第 11 条恰在生成完成时开始，两个超差边界对应同一次到达。慢速执行因前一动作尚未完成而不受这次偏差影响。固定首包和间隔按印数各浮动半末位，最早可达时刻仍比容许上限晚 0.0008 ms。已把固定间隔预测与逐包回放分别计分。 [原文对照](../directions/rearrangement/ATOMFLOW_PACING_COMPARISON.md) · [逐项差值](../directions/rearrangement/results/atomflow-pacing-20261217/comparison.csv)
 
 **相同阈值下的两种熵。** 初稿把给定的 10.963% 填入计算结果，产生没有比较意义的零差。已删去这一行，改为反解两个物理熵的允许区间。单轴后验只有在两轴独立、同分布且综合征可分解时才能乘二。用它重算表 IV 的前两级可验证分解，无法据此确定极限。 [原文对照](../directions/qec/FERN_PHASE_COMPARISON.md) · [逐项差值](../directions/qec/results/fern-phase-20261217/comparison.csv)
