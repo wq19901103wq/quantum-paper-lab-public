@@ -1,0 +1,153 @@
+{
+  "title": "Smith–Smolin 5-in-27 numerical strict-advantage window",
+  "source": "Smith & Smolin, arXiv:quant-ph/0604107v2, p.4",
+  "source_claim": "The explored concatenated repetition codes (except repetition codes) lie below 1-H(p)-p; capacity conjectured equal to hashing rate.",
+  "model": "P(I)=1-p, P(X)=P(Z)=p/2, P(Y)=0; Fern input p/2",
+  "code": "5 in 27",
+  "physical_qubits": 135,
+  "primary_metric": "signed R(p)=(1-H_logical(p))/135",
+  "baselines": [
+    "zero rate",
+    "binary hashing 1-h2(p)-p"
+  ],
+  "strict_condition": "R(p)>0 and R(p)>1-h2(p)-p",
+  "search_domain": [
+    0.2,
+    0.24
+  ],
+  "grid_points": 401,
+  "root_method": "uniform grid on [0.20,0.24] brackets sign changes; bisection numerical roots; no derivative bound and no continuous proof",
+  "root_bracket_width_tolerance": 5e-12,
+  "interval": {
+    "lower": {
+      "label": "lower",
+      "root": {
+        "root": 0.22708357027024026,
+        "bracket": [
+          0.22708357026875015,
+          0.22708357027173037
+        ],
+        "bracket_width": 2.980227176152539e-12,
+        "residual": 8.01710345381618e-13,
+        "iterations": 25
+      },
+      "rate": 2.3865697775062292e-05,
+      "zero_baseline": 0.0,
+      "hashing_rate": 2.3865696973351946e-05,
+      "intersects": "hashing",
+      "other_margin": 2.3865697775062292e-05
+    },
+    "upper": {
+      "label": "upper",
+      "root": {
+        "root": 0.2274951064959168,
+        "bracket": [
+          0.2274951064944267,
+          0.22749510649740695
+        ],
+        "bracket_width": 2.9802549317281546e-12,
+        "residual": -7.143750611636211e-14,
+        "iterations": 25
+      },
+      "rate": -7.143750611636211e-14,
+      "zero_baseline": 0.0,
+      "hashing_rate": -0.0011141959525626244,
+      "intersects": "zero",
+      "other_margin": 0.001114195952491187
+    },
+    "open_interval": [
+      0.22708357027024026,
+      0.2274951064959168
+    ]
+  },
+  "crossings": {
+    "rate_equals_hashing": [
+      {
+        "root": 0.22708357027024026,
+        "bracket": [
+          0.22708357026875015,
+          0.22708357027173037
+        ],
+        "bracket_width": 2.980227176152539e-12,
+        "residual": 8.01710345381618e-13,
+        "iterations": 25
+      }
+    ],
+    "rate_equals_zero": [
+      {
+        "root": 0.2274951064959168,
+        "bracket": [
+          0.2274951064944267,
+          0.22749510649740695
+        ],
+        "bracket_width": 2.9802549317281546e-12,
+        "residual": -7.143750611636211e-14,
+        "iterations": 25
+      }
+    ],
+    "hashing_equals_zero": {
+      "root": 0.22709219522075724,
+      "bracket": [
+        0.22709219521842894,
+        0.22709219522308555
+      ],
+      "bracket_width": 4.656608432185294e-12,
+      "residual": -3.8988257067273935e-12,
+      "iterations": 33
+    }
+  },
+  "peak_advantage": {
+    "candidates": 257,
+    "positive_samples": 257,
+    "total_p": 0.22709219521934815,
+    "rate_per_physical_qubit": 2.3365368697358123e-05,
+    "zero_baseline": 0.0,
+    "hashing_rate": 1.6653345369377348e-16,
+    "advantage_over_max_baseline": 2.336536869719159e-05,
+    "interpretation": "maximum of 255 interior grid points and two fixed comparisons; numerical, not certified global maximum"
+  },
+  "fixed_p_comparisons": [
+    {
+      "total_p": 0.227091,
+      "fern_single_axis_p": 0.1135455,
+      "channel": {
+        "pI": 0.7729090000000001,
+        "pX": 0.1135455,
+        "pY": 0.0,
+        "pZ": 0.1135455
+      },
+      "code": "5 in 27",
+      "physical_qubits": 135,
+      "rate_per_physical_qubit": 2.343470239872021e-05,
+      "zero_baseline": 0.0,
+      "hashing_rate": 3.30719957325476e-06,
+      "rate_minus_hashing": 2.012750282546545e-05,
+      "strict_advantage": true
+    },
+    {
+      "total_p": 0.22709219521934815,
+      "fern_single_axis_p": 0.11354609760967407,
+      "channel": {
+        "pI": 0.7729078047806519,
+        "pX": 0.11354609760967407,
+        "pY": 0.0,
+        "pZ": 0.11354609760967407
+      },
+      "code": "5 in 27",
+      "physical_qubits": 135,
+      "rate_per_physical_qubit": 2.3365368697358123e-05,
+      "zero_baseline": 0.0,
+      "hashing_rate": 1.6653345369377348e-16,
+      "rate_minus_hashing": 2.336536869719159e-05,
+      "strict_advantage": true
+    }
+  ],
+  "integration": {
+    "step": 0.005,
+    "cutoff": 40.0,
+    "z_series_tolerance": 2e-16
+  },
+  "selection": "Fixed code 5 in 27; numerical sign-change scan restricted to p in [0.20,0.24], covering both stored comparison values and their neighboring crossings; fixed comparisons are p=0.227091 and stored hashing root 0.22709219521934815.",
+  "paper_reproduced": false,
+  "limitation": "Numerical roots and grid-based candidate peak do not prove absence of narrow additional intervals, a global maximum, or channel capacity. Smith–Smolin give no aligned numerical 5-in-27 value."
+}

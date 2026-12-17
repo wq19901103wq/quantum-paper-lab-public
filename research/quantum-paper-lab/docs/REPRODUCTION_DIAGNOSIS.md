@@ -1557,6 +1557,8 @@ Fern 与 Whaley 第 7 页用物理熵为 1 固定输入，再算 5 in 16 的逻�
 
 ## 如何缩小枚举规模和证明边界
 
+**基线相交处要单独取点。** 先分别对零率和原文散列率求根，再对两者较大值计算优势。初稿在下端误把已相交基线的残差当作另一条基线的余量。按交点名称区分后，两端对另一基线的余量都为正，另测了区间内 257 点。 [原文对照](../directions/qec/SMITH_WINDOW_COMPARISON.md) · [逐项差值](../directions/qec/results/smith-window-20261217/comparison.csv)
+
 **先分清物理误差与编码后的恢复。** 起初少计了块内一个相位位，还把公式直接写进计算列。改用逐串卷积和块内相位异或后，又查出外层恢复 IIIIIZ 的综合征与合成恢复不同。现由两层综合征分别算出恢复并相乘，另用五个稳定子逐串核对实际误差。 [原文对照](../directions/qec/FERN_SYNDROME_COMPARISON.md) · [逐项差值](../directions/qec/results/fern-syndrome-20261217/comparison.csv)
 
 **Fern 等 VI.A.1 的连续收敛区域。** 整个矩形的第二步下界比轴根低，仅切分 b 仍会丢掉 |a| 的下界。先把 b 区间压到单点，确认误差来自另一个变量，再保留 |a| 的下限并向外舍入。12 个箱覆盖印数以上的区域，另 8 个箱向下逼近分界。再用盘内一个不收敛到目标的初态，将临界高度夹在 0.92733387157 与 0.92733387159 之间。 [原文对照](../directions/qec/FERN_DISK_COMPARISON.md) · [逐项差值](../directions/qec/results/fern-disk-20261217/comparison.csv)

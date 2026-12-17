@@ -14017,6 +14017,50 @@ Evaluate the later 5-in-74 code against the Smith--Smolin hashing guess.
 
 
 
+## [smith_window.py](scripts/smith_window.py)
+
+Numerically locate the 5-in-27 strict-advantage interval.
+
+### `h2(p)`
+
+
+
+### `hashing(p)`
+
+
+
+### `rate(p)`
+
+
+
+### `bisection(function, lo, hi)`
+
+
+
+### `crossings(function, grid)`
+
+
+
+### `calculate()`
+
+
+
+### `calculate.advantage(p)`
+
+
+
+### `calculate.endpoint(label, root, intersects)`
+
+
+
+### `write_results(output, result)`
+
+
+
+### `main()`
+
+
+
 ## [snowflake_stream.py](scripts/snowflake_stream.py)
 
 复用 localuf 的逐轮 Snowflake 与 FM(UF)，保存主指标、成本和短流输出。

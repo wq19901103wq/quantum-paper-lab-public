@@ -1,0 +1,48 @@
+{
+  "experiment": {
+    "id": "qec-smith-window",
+    "direction": "qec",
+    "environment": ".venv",
+    "script": "scripts/smith_window.py",
+    "scope": "按第 4 页双 Pauli 公式寻找固定 5 in 27 码同时超过零率和散列率的数值范围"
+  },
+  "date": "2026-12-17",
+  "status": "passed",
+  "status_scope": "execution",
+  "exit_code": 0,
+  "paper_id": "arxiv:quant-ph/0604107",
+  "paper_reproduced": false,
+  "scope": "按第 4 页双 Pauli 公式寻找固定 5 in 27 码同时超过零率和散列率的数值范围",
+  "result": "两条基线的数值交点为 0.22708357027 和 0.22749510650。区间内 257 个样点均超过两条基线，散列零点处高 2.33654×10⁻⁵ 比特/物理位。",
+  "limitations": "原文无该码长的区间。结果只限固定构造和数值搜索，无法排除比网格更窄的分支。",
+  "python": "3.11.15",
+  "dependencies": "Python standard library",
+  "command": [
+    "python3",
+    "-B",
+    "scripts/smith_window.py",
+    "--output",
+    "replay/smith-window/metrics.json"
+  ],
+  "test_command": [
+    "python3",
+    "-B",
+    "-m",
+    "unittest",
+    "discover",
+    "-s",
+    "tests",
+    "-p",
+    "test_smith_window.py"
+  ],
+  "reproduction_guide": "SMITH_WINDOW_COMPARISON.md",
+  "sha256": {
+    "scripts/smith_window.py": "ddb344493177856ef68298ec17525149aa683e9db06da284750e8cf2470d7087",
+    "tests/test_smith_window.py": "f14425752876296baec38514d2e593b8d7908f9216df8796c9f2790b100122ca",
+    "results/smith-window-20261217/comparison.csv": "6aa162ff96d1197b0e8b9ad394bb74b6dd548a62e554367f3ef1752605c82e66",
+    "results/smith-window-20261217/metrics.json": "72291e8d0750032ff478f8041787d07921f57032c14a0fa1dd0917cdd6cab1ef",
+    "results/smith-window-20261217/protocol.md": "2191417e61a51024828c476c6bf982bc3a1c81efeac70e8e8119633b9341c598",
+    "scripts/fern_two_pauli.py": "947669a0552456e411fe449d1cc3cce0880510b77145bed82fd924eb9bd89aa3"
+  },
+  "source_pdf_sha256": "7a15907271d31a6351c085bebc61c8902e4c574ddae186a211aa5d6ff40ac496"
+}
