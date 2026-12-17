@@ -1,0 +1,50 @@
+{
+  "experiment": {
+    "id": "control-w-shared-witness",
+    "direction": "control",
+    "environment": ".deps/bk98",
+    "script": "scripts/w_shared_witness.py",
+    "scope": "以归档完全可分态检验图 11、12 中两类边界是否共用同一分束器角度偏移。"
+  },
+  "date": "2026-12-18",
+  "status": "passed",
+  "status_scope": "execution",
+  "exit_code": 0,
+  "paper_id": "doi:10.1088/1367-2630/11/6/063029",
+  "paper_reproduced": false,
+  "scope": "以归档完全可分态检验图 11、12 中两类边界是否共用同一分束器角度偏移。",
+  "result": "图 12 的 R=0.1、0.3 两点在整个候选角度区间内均被排除，上界分别低于原图容差下沿 0.01938、0.00388。",
+  "limitations": "仅限式 (30) 的输出端损耗假设。R=0.2、0.6 缺该组归档输入，其余未排除点不能判为相容。",
+  "python": "3.11.15",
+  "dependencies": "Python standard library",
+  "command": [
+    "python3",
+    "-B",
+    "scripts/w_shared_witness.py",
+    "--output",
+    "replay/w-shared-witness/metrics.json"
+  ],
+  "test_command": [
+    "python3",
+    "-B",
+    "-m",
+    "unittest",
+    "discover",
+    "-s",
+    "tests",
+    "-p",
+    "test_w_shared_witness.py"
+  ],
+  "reproduction_guide": "W_SHARED_WITNESS_COMPARISON.md",
+  "sha256": {
+    "scripts/w_shared_witness.py": "0cf2b087cd09729cfff0a17a079ec082fe38e08fd97417ede4fdb0950c2fb852",
+    "tests/test_w_shared_witness.py": "4a65820547184fb110aa19c0cf0313d0abeab88148d6205c971408a2d528b9ee",
+    "results/w-shared-witness-20261218/comparison.csv": "555e3d0d80ec7106c5edd35851dd5d274e138d33f223784cf20400862bb05fc5",
+    "results/w-shared-witness-20261218/metrics.json": "64ab3f03410ba0e31e5dff91b24895fccc8505788ae9a286c6003712243b585c",
+    "results/w-shared-witness-20261218/protocol.md": "86827fd02d7d5ab50b559727d916f430ba2bc86adc0fe42f34b56e4c0ebaf1f1",
+    "scripts/w_reflectivity.py": "b0f7d6214f1756a32afbbb4e286cc8c671e4c233a8e002261f6a42df55a6365f",
+    "results/w-state-20261214/loss.csv": "68337ce0c46060d2fefc6e03e3f68ed7af623a419a03c28285dfb8ca545ac0dd",
+    "results/w-common-angle-20261217/metrics.json": "a692e5914179887dc9bd73a97408d407e1727637182490cd1f6aba300cd8b241",
+    "results/w-cohorts-20261216/metrics.json": "31ab7d9ddff574789ae0c3c94ad2908f3ece64ab7bb6894fb92e00e3d9b2b2c2"
+  }
+}

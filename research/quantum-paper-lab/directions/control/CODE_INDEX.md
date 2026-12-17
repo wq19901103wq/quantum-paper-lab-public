@@ -12004,6 +12004,30 @@ Three coordinates at endpoints; fourth determined by sum F=1.
 
 
 
+## [w_shared_witness.py](scripts/w_shared_witness.py)
+
+Test archived fully separable witnesses over the common angle interval.
+
+### `input_singles(components, expected_r=None)`
+
+Return unnormalized single-excitation amplitudes and mixture weight.
+
+### `delta_for(components, q, eta)`
+
+
+
+### `certified_upper(components, q, fig, low, high, bins=SUBDIVISIONS)`
+
+Grid maximum plus a global derivative bound covers every closed subinterval.
+
+### `load_inputs()`
+
+
+
+### `run(output)`
+
+
+
 ## [w_singleton.py](scripts/w_singleton.py)
 
 Exact Fig. 11 output/eq30 1+3 minimum, including mixtures.
