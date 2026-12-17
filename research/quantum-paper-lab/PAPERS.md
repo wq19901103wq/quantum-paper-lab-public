@@ -1,6 +1,6 @@
 # 逐篇实现清单
 
-共 70 篇，611 项运行记录（含本地模拟与分析）；完整复现 5 篇。
+共 70 篇，612 项运行记录（含本地模拟与分析）；完整复现 5 篇。
 
 查跨方向的论文、方法和原文，可打开 [AI × 量子计算逐篇书目](docs/AI_QUANTUM_PAPERS.md)。本表按实现登记统计。
 
@@ -13,7 +13,7 @@
 | [原子重排](directions/rearrangement/PAPERS.md) | 10 | 84 项运行记录；完整复现 0 篇 |
 | [成像、光镊生成与读出](directions/imaging-readout/PAPERS.md) | 7 | 48 项运行记录；完整复现 0 篇 |
 | [实验控制与自动优化](directions/control/PAPERS.md) | 28 | 212 项运行记录；完整复现 1 篇 |
-| [纠错与神经解码](directions/qec/PAPERS.md) | 23 | 254 项运行记录；完整复现 4 篇 |
+| [纠错与神经解码](directions/qec/PAPERS.md) | 23 | 255 项运行记录；完整复现 4 篇 |
 | [编译与调度](directions/compilation/PAPERS.md) | 2 | 13 项运行记录；完整复现 0 篇 |
 
 状态分布：
@@ -385,6 +385,7 @@
 - [Fern 与 Whaley 的阈值和物理信道熵](directions/qec/results/fern-bounds-20261217/metrics.json)：表 VII 阈值通过 7/9 格，表 VIII 物理熵通过 8/9 格。三个级联阈值都达标，独立翻转 5 in 77 的熵低了 6.11×10⁻⁹ 比特。 限制：两表各限前三行。重新计算物理熵，沿用原有搜索范围。
 - [Fern 与 Whaley 图 3 对称线上的两个编码交点](directions/qec/results/fern-crossing-20261217/metrics.json)：图 3 图注的两个交点均达标。单层 7 位为 11.210741017382%，两层 5 in 77 为 11.274584341976%。 限制：图 3 的编码曲线仅在对称线上完成全范围择优，整条曲线未覆盖。
 - [Fern 等的七比特码收敛边界](directions/qec/results/fern-css-20261217/metrics.json)：单位圆临界角 0.383571771 弧度与对应 b=0.927333872 达标。五项中通过两项。 限制：轴上临界值、导数和一阶系数超差。原文中间精度未确认，未覆盖四分量迭代或其他码。
+- [Fern §V.B 广义 Shor 码的完整 Pauli 信道](directions/qec/results/fern-css-channel-20261217/metrics.json)：15 位与 25 位码共四个轴阈值通过两个。固定两轴错误率后改变 Y 分量，15 位码的逻辑恒等概率从 0.60199 变为 0.59780。 限制：联合概率与保真度为本地补充，论文只列出临界轴值。
 - [Fern 与 Whaley，五位内码的退极化阈值](directions/qec/results/fern-depolarizing-20261217/metrics.json)：表 V 前五行中四行达标。外码长 51 时阈值为 6.37338273005%，图 2 的 81 点中 10 点达标。 限制：图 2 与表 V 在外码长 51 处不相容。未覆盖追加五比特完美码的蒙特卡洛。
 - [Fern 七比特 CSS 映射的圆盘帽](directions/qec/results/fern-disk-20261217/metrics.json)：20 个有理区间箱和盘内反例把临界高度夹在 0.92733387157 到 0.92733387159，距原文至多 1.2843×10⁻⁷，达标。 限制：该结论针对二分量数学映射，未断言所有点对应物理信道，轴根等印数仍超差。
 - [Fern 等距离 3 码自级联的重量 4 纠错结论](directions/qec/results/fern-distance-20261217/metrics.json)：逐层固定解码漏掉 81,000 个重量四错误。联合综合征在 1,089,526 个输入上没有逻辑冲突，符合原文定性结论。 限制：原文没有指定实例和计数。使用本地五位完美码，无测量错误。
