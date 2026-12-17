@@ -1477,6 +1477,8 @@ Fern 与 Whaley 第 7 页用物理熵为 1 固定输入，再算 5 in 16 的逻�
 
 ## 模型与选模规则
 
+**Yan 图 3a 两个面板的纵轴。** 码距 3 和 5 的上下刻度在同一页面高度，数值却从 1.4% 与 2% 换成了 1% 与 8%。初稿复制了前一面板的公式，只检查结果为正，无法发现错误。已按两端刻度、四个路径读数和容差边界补测，用修正后的公式对照训练记录。 [原文对照](../directions/qec/NEURAL_DECODERS_COMPARISON.md) · [逐项差值](../directions/qec/results/yan-mlp-large-d5-100k-20261217/comparison.csv)
+
 **把行目标放回整个信道。** 初稿把 X 行 [1,0,0,0] 误读为恒等。按 I、X、Y、Z 顺序写出传递矩阵，独立展开七位编码和恢复的首步，并用平均保真度复核，确认这里恒定输出正 X 本征态。已修正文稿，区分非物理输入的代数值。 [原文对照](../directions/qec/FERN_PHYSICAL_ROW_COMPARISON.md) · [逐项差值](../directions/qec/results/fern-physical-row-20261217/comparison.csv)
 
 **对照速率时分别报告最短过线和最高速率的码长。** 在相同的 100 个外长里，总错误率从 0.227091 换到散列根，最短过线由 14 变为 13，峰值仍在 27。先逐点保留未截零的速率，再用更细积分核对过线两侧，避免把最高零率阈值的码长当成最高速率的码长。 [原文对照](../directions/qec/SMITH_BEST_RATE_COMPARISON.md) · [逐项差值](../directions/qec/results/smith-best-rate-20261217/comparison.csv)
