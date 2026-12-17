@@ -1945,6 +1945,26 @@ Integral |u,u,u><u,u,u| du = symmetric projector / 4.
 
 
 
+## [bdsw_subsystems.py](scripts/bdsw_subsystems.py)
+
+Reduced-state distinguishability of the printed and Fig.18 BDSW codewords.
+
+### `reduced(left, right, subset)`
+
+Trace out all but subset, using leftmost physical qubit as bit 0.
+
+### `maxabs(matrix)`
+
+
+
+### `analyze()`
+
+
+
+### `run(output)`
+
+
+
 ## [bdsw_switches.py](scripts/bdsw_switches.py)
 
 Continuous-F optimal DR/DM hashing switch boundaries for BDSW Figs. 7–9.

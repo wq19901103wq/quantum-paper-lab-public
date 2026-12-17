@@ -1477,6 +1477,8 @@ Fern 与 Whaley 第 7 页用物理熵为 1 固定输入，再算 5 in 16 的逻�
 
 ## 模型与选模规则
 
+**判断子集是否泄漏信息，要连同交叉项一起取偏迹。** 初稿把 BDSW 三位子集误写为 4 组。按位置组合核对后改为 10 组，增加了只差相位的反例。纠错条件完全吻合时，固定列序仍可能不同。 [原文对照](../directions/qec/BDSW_SUBSYSTEMS_COMPARISON.md) · [逐项差值](../directions/qec/results/bdsw-subsystems-20261218/comparison.csv)
+
 **恒等输入要检查一次恢复。** 初版把逻辑 X 行的相位规则用于 Y 行，零角度下一层 YY 变成 −1，两层回到 1。修正后用独立稳定子展开逐元素复查，在旋转前后各加反向半角门也恢复恒等。 [原文对照](../directions/qec/FERN_CSS_ROTATION_COMPARISON.md) · [逐项差值](../directions/qec/results/fern-css-rotation-20261218/comparison.csv)
 
 **临界边界的末位误差会在深层迭代中放大。** Fern 等七位码初算用已舍入的单位圆交点迭代 120 级，误判了端点。改以 70 位精度同时求圆周交点和盘内边界，再逐点计算宽度差后积分。1,001 个高度的一步迭代与闭式最大差 2.07×10⁻¹⁴。 [原文对照](../directions/qec/FERN_CSS_REGION_COMPARISON.md) · [逐项差值](../directions/qec/results/fern-css-region-20261218/comparison.csv)
