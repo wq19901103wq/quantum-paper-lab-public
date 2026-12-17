@@ -1,0 +1,46 @@
+{
+  "experiment": {
+    "id": "control-duan-efficiency",
+    "direction": "control",
+    "environment": ".deps/bk98",
+    "script": "scripts/duan_efficiency.py",
+    "scope": "按 Duan 与 Kimble 两组算例的纠缠概率和平均次数，共同反推探测效率允许区间。"
+  },
+  "date": "2026-12-17",
+  "status": "passed",
+  "status_scope": "execution",
+  "exit_code": 0,
+  "paper_id": "doi:10.1103/PhysRevLett.90.253601",
+  "paper_reproduced": false,
+  "scope": "按 Duan 与 Kimble 两组算例的纠缠概率和平均次数，共同反推探测效率允许区间。",
+  "result": "十原子的原文公式允许标称效率 70%。五原子要同时符合 0.00019 和 5400 次，公式要求效率为 20.237% 至 20.279%，标称 20% 超差。",
+  "limitations": "假设效率按整数百分比舍入可以容纳这两个例子，原文未确认这种舍入。含可分端点的总成功率不能代替纠缠概率。",
+  "python": "3.11.15",
+  "dependencies": "Python standard library",
+  "command": [
+    "python3",
+    "-B",
+    "scripts/duan_efficiency.py",
+    "--output",
+    "replay/duan-efficiency/metrics.json"
+  ],
+  "test_command": [
+    "python3",
+    "-B",
+    "-m",
+    "unittest",
+    "discover",
+    "-s",
+    "tests",
+    "-p",
+    "test_duan_efficiency.py"
+  ],
+  "reproduction_guide": "DUAN_EFFICIENCY_COMPARISON.md",
+  "sha256": {
+    "scripts/duan_efficiency.py": "a5748f517b9757fbebfa37535e07ffd0aa8b7a7452567860f4633eee83fc03a4",
+    "tests/test_duan_efficiency.py": "77fe0063cafa029c764cd576ced5cbc5f22bb8842aa186250067b095f48d5f63",
+    "results/duan-efficiency-20261217/comparison.csv": "878557cc983d098eab1e568ff83d885ba98aed54879e42d842b6a161db541223",
+    "results/duan-efficiency-20261217/metrics.json": "08c0509bf391c4a52662697ce39fe9f7ae7107b45f04a1d84cad37000a7e8764",
+    "results/duan-efficiency-20261217/protocol.md": "9cb98ac7e45047eacc05b99300098193b8c8cf81c231ef3d78664de84fe9fac1"
+  }
+}

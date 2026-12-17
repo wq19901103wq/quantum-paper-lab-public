@@ -1473,3 +1473,5 @@ Fern 与 Whaley 第 7 页用物理熵为 1 固定输入，再算 5 in 16 的逻�
 **Fern 等的四分量收敛。** 小分量的符号不同，化简时应保留绝对值相等这一条件。先界定第一步之后离临界点还有多远，再用扰动四次方与这一距离之比的衰减排除退回。用印刷近似根替代精确根会改变极限。 [原文对照](../directions/qec/FERN_INTERVAL_COMPARISON.md) · [逐项差值](../directions/qec/results/fern-interval-20261217/comparison.csv)
 
 **BDSW 五对电路。** 按复合门数找到电路后再拆门，无法判断拆分后的最低成本。把成本加到每条边，分别按两个优先级搜索，就能分清 10 步与 6 个 BXOR 不能同时实现。用复振幅检查发现恢复位序互换会使两条电路分别漏掉 6 和 10 种输入。 [原文对照](../directions/qec/BDSW_COST_COMPARISON.md) · [逐项差值](../directions/qec/results/bdsw-cost-20261217/comparison.csv)
+
+**Duan 与 Kimble 的探测效率。** 概率与平均次数互为倒数，印数却各自舍入。先把次数区间取倒数并逆转端点，再与概率区间求交。五原子原文式及占用计数在标称效率下都超差。初稿把概率反推的脉宽标为次数反推，逐式核算后已分列两组数值。 [原文对照](../directions/control/DUAN_EFFICIENCY_COMPARISON.md) · [逐项差值](../directions/control/results/duan-efficiency-20261217/comparison.csv)

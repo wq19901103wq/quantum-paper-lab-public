@@ -1,6 +1,6 @@
 # 逐篇实现清单
 
-共 70 篇，563 项运行记录（含本地模拟与分析）；完整复现 5 篇。
+共 70 篇，564 项运行记录（含本地模拟与分析）；完整复现 5 篇。
 
 查跨方向的论文、方法和原文，可打开 [AI × 量子计算逐篇书目](docs/AI_QUANTUM_PAPERS.md)。本表按实现登记统计。
 
@@ -12,7 +12,7 @@
 | --- | ---: | --- |
 | [原子重排](directions/rearrangement/PAPERS.md) | 10 | 82 项运行记录；完整复现 0 篇 |
 | [成像、光镊生成与读出](directions/imaging-readout/PAPERS.md) | 7 | 48 项运行记录；完整复现 0 篇 |
-| [实验控制与自动优化](directions/control/PAPERS.md) | 28 | 202 项运行记录；完整复现 1 篇 |
+| [实验控制与自动优化](directions/control/PAPERS.md) | 28 | 203 项运行记录；完整复现 1 篇 |
 | [纠错与神经解码](directions/qec/PAPERS.md) | 23 | 218 项运行记录；完整复现 4 篇 |
 | [编译与调度](directions/compilation/PAPERS.md) | 2 | 13 项运行记录；完整复现 0 篇 |
 
@@ -91,6 +91,7 @@
 - [Duan 与 Kimble 的单光子探测制备多原子纠缠](directions/control/results/duan-20261214/metrics.json)：两腔 9 组共 36 种读出和单腔总成功率吻合。10 个原子按路径计数得到纠缠概率 0.01772281，平均 56.424 次，均符合正文精度。 限制：5 个原子的纠缠概率为 0.00018，平均 5555.56 次，超出正文 0.00019 和 5400 次的容差。筛选 N 次点击后，17 个联合概率均与二项式有差异。光子旋转和印刷激发算符的相位约定不同。
 - [单腔制备 GHZ 态的条件点击概率](directions/control/results/duan-clicks-20261216/metrics.json)：十原子时固定全水平记录的概率为 1/5632，合计 32 条无需修正的成功记录为 1/176。 限制：计算以发射记录为条件，未解决正文绝对成功率的差异。
 - [Duan 与 Kimble 图 2 的偏振选择和总成功率](directions/control/results/duan-detector-20261216/metrics.json)：原阈值探测给出正确的总成功率，但 17 项联合概率都超差。数分辨加随机筛选能同时还原两个印刷公式，五原子纠缠概率仍比正文低 0.00001558。 限制：额外筛选需要原阈值记录中没有的信息，只作为对照。
+- [Duan–Kimble 正文效率反演对照](directions/control/results/duan-efficiency-20261217/metrics.json)：十原子的原文公式允许标称效率 70%。五原子要同时符合 0.00019 和 5400 次，公式要求效率为 20.237% 至 20.279%，标称 20% 超差。 限制：假设效率按整数百分比舍入可以容纳这两个例子，原文未确认这种舍入。含可分端点的总成功率不能代替纠缠概率。
 - [多原子纠缠的概率上界](directions/control/results/duan-paths-20261215/metrics.json)：五原子纠缠概率上界为 0.00018，比正文低 0.00001。十原子例按正文精度吻合。 限制：任意独立同分布路径偏置都无法使两例的联合概率达到 10⁻¹⁰ 容差。
 - [Duan–Kimble 图 2 的分路、损耗和联合点击](directions/control/results/duan-split-20261216/metrics.json)：五原子与十原子所需先验之和分别为 1.041419、1.005478，均不归一。 限制：在等分光路和独立损耗下，改变发射偏振数分布仍不能同时满足两条公式。
 - [Fujii 与 Nakajima 图 14 的经典基线](directions/control/results/fujii-background-20261216/metrics.json)：正文完整求和仍为 0/640。去掉 PC 的零延迟项后为 604/640，调整背景扣除次数最多达到 607/640。 限制：仍有至少 33 个方标不能同时符合两个坐标的要求。

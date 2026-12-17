@@ -16,7 +16,7 @@
 
 五个方向共登记 [70 篇论文](research/quantum-paper-lab/PAPERS.md)，**42 篇有仿真复现成果，其中 5 篇整篇达标、37 篇部分复现**。整篇达标要求模型、方法、基线、训练预算和结果选取规则与原文一致。部分复现按论文去重，下表的 36 篇加上单列的 [Sivak 等的图 5c](#图-5c-的规模效应)，每篇只算一次。公开实验数据的离线重算另列。
 
-历史运行记录覆盖 65 篇论文，包含整篇达标的 5 篇、运行了参考实现的 39 篇、跑通部分作者工程的 16 篇和跑通配套基线的 5 篇。其余 3 篇还缺实现条件，2 篇是背景或综述。可查阅 [563 条运行记录](research/quantum-paper-lab/catalog/runs.json)、[复算示例](research/quantum-paper-lab/docs/REPRODUCTION_DIAGNOSIS.md)和[外部依赖说明](SYNC_SCOPE.md)。
+历史运行记录覆盖 65 篇论文，包含整篇达标的 5 篇、运行了参考实现的 39 篇、跑通部分作者工程的 16 篇和跑通配套基线的 5 篇。其余 3 篇还缺实现条件，2 篇是背景或综述。可查阅 [564 条运行记录](research/quantum-paper-lab/catalog/runs.json)、[复算示例](research/quantum-paper-lab/docs/REPRODUCTION_DIAGNOSIS.md)和[外部依赖说明](SYNC_SCOPE.md)。
 
 ### 整篇仿真达标
 
@@ -63,7 +63,7 @@
 | [Duan 与 Kimble，腔辅助光子门](research/quantum-paper-lab/directions/control/PHOTONIC_CPF_COMPARISON.md) | 式 (1) 四组输入的相位与原子复位均正确，图 2a 三项时间读数达标。图 2b 保真度有 1/5 个点达标，图 2c 损失概率为 0/5。[反射波包的时间模式](research/quantum-paper-lab/directions/control/CPF_MODES_COMPARISON.md)中，条件存活时图 2b 有 2/5 点达标，图 2c 仍为 0/5。 |
 | [Lougovski 等，W 态纠缠边界](research/quantum-paper-lab/directions/control/W_STATE_COMPARISON.md) | 图 2 三个极值吻合，图 3–12 的 311 个边界点有 288 个达标。23 个超差点均为有损曲线，改变损耗位置可对齐图 11，仍无法同时对齐图 12。[有损测量的可行态](research/quantum-paper-lab/directions/control/W_LOSS_BOUNDS_COMPARISON.md)中，图 11、12 的可行态排除了 24 组测量设置中的 20 组。 |
 | [Duan、Wang 与 Kimble，中性原子门图 3](research/quantum-paper-lab/directions/control/NEUTRAL_GATES_COMPARISON.md) | 五条波形按峰值归一后，4,790 个顶点均吻合。保真度的八个值全部偏低。按正文计算的损失偏高，改用所引文献的衰减约定可对齐图 3C 全部 48 个损失点。[中性原子门的共同波包](research/quantum-paper-lab/directions/control/NEUTRAL_MODES_COMPARISON.md)的复算显示，图 3B 在两种衰减下均为 0/8 点达标。T=100、N=2 时原图为 0.993573，正文衰减下条件存活得到 0.990540。 |
-| [Duan 与 Kimble，单光子探测制备多原子纠缠](research/quantum-paper-lab/directions/control/DUAN_COMPARISON.md) | 两腔的 36 种读出和单腔的总成功率吻合。10 个原子的算例达标，5 个原子的纠缠概率为 0.00018，低于原文的 0.00019。保留 N 次点击后，偏振分布也有差异。[多原子纠缠的概率上界](research/quantum-paper-lab/directions/control/DUAN_PATHS_COMPARISON.md)的复算显示，五原子纠缠概率上界为 0.00018，比正文低 0.00001。十原子例按正文精度吻合。 |
+| [Duan 与 Kimble，单光子探测制备多原子纠缠](research/quantum-paper-lab/directions/control/DUAN_COMPARISON.md) | 两腔的 36 种读出和单腔的总成功率吻合。10 个原子的算例达标，5 个原子的纠缠概率为 0.00018，低于原文的 0.00019。保留 N 次点击后，偏振分布也有差异。[多原子纠缠的概率上界](research/quantum-paper-lab/directions/control/DUAN_PATHS_COMPARISON.md)的复算显示，五原子纠缠概率上界为 0.00018，比正文低 0.00001。十原子例按正文精度吻合。 [后续对照](research/quantum-paper-lab/directions/control/DUAN_EFFICIENCY_COMPARISON.md)中，十原子的原文公式允许标称效率 70%。五原子要同时符合 0.00019 和 5400 次，公式要求效率为 20.237% 至 20.279%，标称 20% 超差。 |
 | [Braunstein 与 Kimble，连续变量密集编码](research/quantum-paper-lab/directions/control/DENSE_CODING_COMPARISON.md) | 密集编码和三条单模基线共 804 个容量值符合公式。超过压缩零拍的分界是平均 1 个光子。与理想计数的交点为 1.883486，较原文 1.884 低 0.000514，略超容差。[密集编码的容量交点](research/quantum-paper-lab/directions/control/DENSE_BOUNDS_COMPARISON.md)中，理想计数交点为 1.883485762，比原文 1.884 低 0.000514238，超出容差约 0.000014238。另五项通过。 |
 | [van Loock 等，宽带传态](research/quantum-paper-lab/directions/control/BROADBAND_COMPARISON.md) | 图 5–7 的 974 个量子曲线点和 75 个经典参照点均吻合。五组纠缠交换后的带宽都缩小。连续求根有 1/10 个带宽符合正文，步长 0.1 的补充扫描能得到全部 10 个值。原文未注明步长。[宽带传态的采样与频率换算](research/quantum-paper-lab/directions/control/BROADBAND_GRID_COMPARISON.md)的复算显示，连续解仅 1/10 项与正文一致，原图能读出 7 项。式 (62) 得 0.50127，原文为 0.56。 |
 | [Takeno 等，压缩光谱](research/quantum-paper-lab/directions/control/TAKENO_OPO_COMPARISON.md) | 图 3 按印刷式计算有 78/588 点达标。把频率换算为角频率后，图 3 的 588 点和图 4 色带边界的 5,367 点全部达标。按标称 3.9° 计算，无损极限比正文低 0.0137 dB。小角近似和角度取整都能解释差异。[压缩光谱的频率单位](research/quantum-paper-lab/directions/control/TAKENO_FREQUENCY_COMPARISON.md)中，计入电噪时，允许系数约为 6.25570 至 6.29813。用 2π 时 588 点全过，用 1 时通过 78 点。 |
