@@ -1,0 +1,53 @@
+{
+  "experiment": {
+    "id": "qec-zen-curve-classes",
+    "direction": "qec",
+    "environment": ".venv",
+    "script": "scripts/zen_curve_classes.py",
+    "scope": "按图 9a、b 的故障路径整数计数，判定门序与恢复表给出的两条条件错误率是否恒等。"
+  },
+  "date": "2026-12-18",
+  "status": "passed",
+  "status_scope": "execution",
+  "exit_code": 0,
+  "paper_id": "arxiv:2402.17761",
+  "paper_reproduced": false,
+  "scope": "按图 9a、b 的故障路径整数计数，判定门序与恢复表给出的两条条件错误率是否恒等。",
+  "result": "384 个兼容组合给出 73 组不同的曲线对。印刷组合不属于其中任何一组，flag 仍为 13/20，基线 20/20。",
+  "limitations": "每个电路族内的接受率都相同。实际门序与恢复表仍未知。",
+  "python": "3.11.15",
+  "dependencies": "Python standard library",
+  "command": [
+    "python3",
+    "-B",
+    "scripts/zen_curve_classes.py",
+    "--output",
+    "replay/zen-curve-classes/metrics.json"
+  ],
+  "test_command": [
+    "python3",
+    "-B",
+    "-m",
+    "unittest",
+    "discover",
+    "-s",
+    "tests",
+    "-p",
+    "test_zen_curve_classes.py"
+  ],
+  "reproduction_guide": "ZEN_CURVE_CLASSES_COMPARISON.md",
+  "sha256": {
+    "scripts/zen_curve_classes.py": "4bb036773e77b6c5800d4e0f90b77f236525fc7a4387fc84de933bbab6208e85",
+    "tests/test_zen_curve_classes.py": "73db9382c1c6b8f55386052e44c8a25b3ac7c99d14810cd0b83e08397680548f",
+    "results/zen-curve-classes-20261218/comparison.csv": "04a359cfc6e7cff73f2505f467d32e81b4a54351b485325505812e65eca63d73",
+    "results/zen-curve-classes-20261218/metrics.json": "59effa204875b48715596b0e88e4415449020f11ab825abaf714e4076ccacb7e",
+    "results/zen-curve-classes-20261218/protocol.md": "857a2e2b72afac812a9579d5408eed0d7304f109caf68b7eae565d490d116a29",
+    "scripts/zen_fault_orders.py": "51a9f57de763d5344a166ae2faa88ce63006758e3c04c615ff31e7c530d541fe",
+    "scripts/zen_orders.py": "4120f32a118d45520f2e9113f33c368613c2d344257fd92f2305c4f077c62b29",
+    "scripts/zen_surface17_lookup.py": "06c32646ce72079885a513763eceaa1f34e20d853c6d139173b3ff5683ce26f1",
+    "references/zen-fig9.json": "5ef5db814cdfa6e0353d73afe1614f402215a995cff0ee889cfab07636387d11",
+    "references/zen-table1.json": "07361cf6ccf159132617f935af13ab938db1875a7c5b11bd0788723132586407",
+    "results/zen-joint-recovery-20261218/metrics.json": "1091c73065727d6baa9efa4c998b487d6f3c21c80871a90df252b6530d96631e",
+    "results/zen-grid-20261215/comparison.csv": "6d2bb9750e2467912c7528464a46cee1a99b023ac320c1f7bf7a170973a6f7cd"
+  }
+}

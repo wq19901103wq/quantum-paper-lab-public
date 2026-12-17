@@ -15493,6 +15493,58 @@ one Pauli at that gate, so we look for shortest disjoint witnesses.
 
 
 
+## [zen_curve_classes.py](scripts/zen_curve_classes.py)
+
+Exact polynomial identity classes among archived Zen Fig. 9 candidates.
+
+### `_expanded(values)`
+
+Expand sum_k values[k] p^k (1-p)^(N-k), in integer monomials.
+
+### `_poly_by_order(values)`
+
+
+
+### `_mul(a, b)`
+
+
+
+### `_mass(gates, mode)`
+
+
+
+### `_curves(gates, mode, table)`
+
+
+
+### `_same_ratio(a, b)`
+
+
+
+### `_same_poly(a, b)`
+
+
+
+### `_paper_rows()`
+
+
+
+### `_probabilities(curve, p)`
+
+
+
+### `_check_points(curves, rows, expected, printed=False)`
+
+
+
+### `run()`
+
+
+
+### `main()`
+
+
+
 ## [zen_distance5.py](scripts/zen_distance5.py)
 
 Evaluate Zen et al. PRX Fig. 13 on the published Appendix S circuits.
