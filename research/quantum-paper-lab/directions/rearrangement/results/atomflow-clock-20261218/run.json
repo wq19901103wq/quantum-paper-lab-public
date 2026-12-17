@@ -1,0 +1,48 @@
+{
+  "experiment": {
+    "id": "rearrangement-atomflow-clock",
+    "direction": "rearrangement",
+    "environment": "../control/.deps/bk98",
+    "script": "scripts/atomflow_clock.py",
+    "scope": "独立对照 AtomFlow 图 8 的固定读包周期、作者首尾估计和实际到达时刻，计算 109 项约束的完整交集。"
+  },
+  "date": "2026-12-18",
+  "status": "passed",
+  "status_scope": "execution",
+  "exit_code": 0,
+  "paper_id": "arxiv:2607.11490",
+  "paper_reproduced": false,
+  "scope": "独立对照 AtomFlow 图 8 的固定读包周期、作者首尾估计和实际到达时刻，计算 109 项约束的完整交集。",
+  "result": "图 8 允许 0.773658 至 0.774342 ms。作者注释 0.7745 ms 通过 107/109，记录首尾估计 0.773963 ms 通过 109/109，扣除两个生成锚点仍为 108/108。",
+  "limitations": "限于图 8 一条轨迹。反演周期不能替代表 I 的十次平均或说明作者真实时钟。",
+  "python": "3.11.15",
+  "dependencies": "Python standard library",
+  "command": [
+    "python3",
+    "-B",
+    "scripts/atomflow_clock.py",
+    "--output",
+    "replay/atomflow-clock/metrics.json"
+  ],
+  "test_command": [
+    "python3",
+    "-B",
+    "-m",
+    "unittest",
+    "discover",
+    "-s",
+    "tests",
+    "-p",
+    "test_atomflow_clock.py"
+  ],
+  "reproduction_guide": "ATOMFLOW_CLOCK_COMPARISON.md",
+  "sha256": {
+    "scripts/atomflow_clock.py": "29a0bde217d904c9244b433ae6b63d7a0fe1a183dc560fb26c2c848607ddf8d3",
+    "tests/test_atomflow_clock.py": "6f293c991c168c3ddbb82e41ba9ab5725a0996f32b5239a2f21ffe03917089e0",
+    "results/atomflow-clock-20261218/comparison.csv": "304ec1e6b9861ae665cfe8271cbf0856e1c5f26b0c631c939e80518781742ab1",
+    "results/atomflow-clock-20261218/metrics.json": "0e6254e8564f778236a86f5952401b698691e427eee64c92923ec8ad2369bf76",
+    "results/atomflow-clock-20261218/protocol.md": "ee8a134b5dbaab3f1623f2fa75414fe7bedd21aae1cd6b1d01552bd0b258314c",
+    "results/atomflow-packets-20261217/comparison.csv": "8e3cdb3c7353cabcd4b430279e7ef2deac633d05d7d9c38306fe43318f36a5ce",
+    "results/atomflow-timeline-20261215/inputs.json": "17ad40f902792636bfed919f1eabb6d8c25b4e1ed8f3a4c8ac5086a7ca98314a"
+  }
+}

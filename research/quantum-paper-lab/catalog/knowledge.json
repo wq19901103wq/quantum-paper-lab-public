@@ -7688,6 +7688,17 @@
         "quantum-machine-learning",
         "reproduction-methods"
       ]
+    },
+    {
+      "id": "atomflow-clock-comparison",
+      "path": "directions/rearrangement/ATOMFLOW_CLOCK_COMPARISON.md",
+      "title": "AtomFlow 图 8 共用读包周期的完整约束区间",
+      "category": "implementation",
+      "summary": "独立对照 AtomFlow 图 8 的固定读包周期、作者首尾估计和实际到达时刻，计算 109 项约束的完整交集。",
+      "topic_ids": [
+        "rearrangement",
+        "reproduction-methods"
+      ]
     }
   ],
   "search_goal_groups": [
@@ -13034,7 +13045,8 @@
         "atommovr-order-comparison",
         "atommovr-scale-comparison",
         "atomflow-edges-comparison",
-        "atomflow-arrivals-comparison"
+        "atomflow-arrivals-comparison",
+        "atomflow-clock-comparison"
       ],
       "relations": [
         {
@@ -13406,6 +13418,11 @@
           "catalog": "runs",
           "id": "rearrangement-atomflow-arrivals",
           "reason": "由图 8 的生成和执行边界反推固定间隔预测所需的最小时移"
+        },
+        {
+          "catalog": "runs",
+          "id": "rearrangement-atomflow-clock",
+          "reason": "独立对照 AtomFlow 图 8 的固定读包周期、作者首尾估计和实际到达时刻，计算 109 项约束的完整交集。"
         }
       ]
     },
@@ -14639,7 +14656,8 @@
         "cat-envelope-comparison",
         "bdsw-subsystems-comparison",
         "colmenarez-distance-comparison",
-        "fujii-error-bars-comparison"
+        "fujii-error-bars-comparison",
+        "atomflow-clock-comparison"
       ],
       "relations": [
         {
@@ -16471,6 +16489,11 @@
           "catalog": "runs",
           "id": "control-fujii-error-bars",
           "reason": "对照 Fujii 与 Nakajima 图 8 的 548 个可读误差棒，检验标准差与标准误对均值和整线判定的影响。"
+        },
+        {
+          "catalog": "runs",
+          "id": "rearrangement-atomflow-clock",
+          "reason": "独立对照 AtomFlow 图 8 的固定读包周期、作者首尾估计和实际到达时刻，计算 109 项约束的完整交集。"
         }
       ]
     },

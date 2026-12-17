@@ -1633,6 +1633,8 @@ Fern 与 Whaley 第 7 页用物理熵为 1 固定输入，再算 5 in 16 的逻�
 
 ## 同时核对多个约束
 
+**用首尾估计时钟，另外比较去掉两个锚点后的边界。** 图 8 初稿混用了快慢队列的开始与结束约束。分开建立一次函数上界后，回放两端都通过，越过任一端即超差。首尾来自同一条记录，不能把它们也当作独立预测。 [原文对照](../directions/rearrangement/ATOMFLOW_CLOCK_COMPARISON.md) · [逐项差值](../directions/rearrangement/results/atomflow-clock-20261218/comparison.csv)
+
 **同图两类曲线要分开取值。** 初稿把 2+2 的图示值用作完全可分目标。按原始表的 cut 字段选取后，复查真空概率、单激发质量与 R，用角度导数界覆盖网格间隙。固定可行态给最小值的上界，只有整段上界都低于读图下沿才据此排除。 [原文对照](../directions/control/W_SHARED_WITNESS_COMPARISON.md) · [逐项差值](../directions/control/results/w-shared-witness-20261218/comparison.csv)
 
 **用最坏点检验共同的偏振读出。** 把各点误差带写成权重平面中的半平面，二分最小可行误差。初稿假设合成测试也带图号和横坐标，引发缺字段错误。改为仅在实际点保留这些字段后，用已知最优值的合成例复查。 [原文对照](../directions/control/BOOZER_POLARIZATION_COMPARISON.md) · [逐项差值](../directions/control/results/boozer-polarization-20261218/comparison.csv)
