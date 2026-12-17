@@ -1,6 +1,6 @@
 # 逐篇实现清单
 
-共 70 篇，544 项运行记录（含本地模拟与分析）；完整复现 5 篇。
+共 70 篇，545 项运行记录（含本地模拟与分析）；完整复现 5 篇。
 
 查跨方向的论文、方法和原文，可打开 [AI × 量子计算逐篇书目](docs/AI_QUANTUM_PAPERS.md)。本表按实现登记统计。
 
@@ -13,7 +13,7 @@
 | [原子重排](directions/rearrangement/PAPERS.md) | 10 | 81 项运行记录；完整复现 0 篇 |
 | [成像、光镊生成与读出](directions/imaging-readout/PAPERS.md) | 7 | 48 项运行记录；完整复现 0 篇 |
 | [实验控制与自动优化](directions/control/PAPERS.md) | 28 | 202 项运行记录；完整复现 1 篇 |
-| [纠错与神经解码](directions/qec/PAPERS.md) | 23 | 200 项运行记录；完整复现 4 篇 |
+| [纠错与神经解码](directions/qec/PAPERS.md) | 23 | 201 项运行记录；完整复现 4 篇 |
 | [编译与调度](directions/compilation/PAPERS.md) | 2 | 13 项运行记录；完整复现 0 篇 |
 
 状态分布：
@@ -371,6 +371,7 @@
 - [Fern 等的七比特码收敛边界](directions/qec/results/fern-css-20261217/metrics.json)：单位圆临界角 0.383571771 弧度与对应 b=0.927333872 达标。五项中通过两项。 限制：轴上临界值、导数和一阶系数超差。原文中间精度未确认，未覆盖四分量迭代或其他码。
 - [Fern 与 Whaley，五位内码的退极化阈值](directions/qec/results/fern-depolarizing-20261217/metrics.json)：表 V 前五行中四行达标。外码长 51 时阈值为 6.37338273005%，图 2 的 81 点中 10 点达标。 限制：图 2 与表 V 在外码长 51 处不相容。未覆盖追加五比特完美码的蒙特卡洛。
 - [Fern 与 Whaley 表 I，X 错误占主导时的级联阈值](directions/qec/results/fern-dominant-20261217/metrics.json)：表 I 五比特完美码列 3/3 达标。5 in 5 列只有共同基线吻合，按完整级联首级为 48.77006531%，第二级介于 48.30% 和 48.42% 之间。 限制：表 I 未展开逐级码序，单层位翻转可解释第一级印数，两层仍超差。625 位报告上下界，未求精确根。
+- [Fern 与 Whaley 图 1 的五比特码自级联](directions/qec/results/fern-entropy-20261217/metrics.json)：图 1 的三条熵曲线通过 3/3 条，共 33/33 点在一个符号半径内且标准误不超过 0.005 比特。 限制：图 1 未公布抽样预算。只能比较有限级熵曲线，不能确定无穷级联阈值。
 - [Fern 与 Whaley 图 5 的两条阈值曲线与 150 位分界](directions/qec/results/fern-envelope-20261217/metrics.json)：图 5 的两条曲线各 100 个顶点均在半线宽内。红叉对应 149 位与 150 位追平，151 位追平 150 位的位置还要向右约 4.29 个图形坐标单位。 限制：图 5 仅核对原图顶点和局部交换。若把图注理解为红叉右侧立即需要超过 150 位，存在反例。未取得作者的采样数据。
 - [Fern 与 Whaley 图 3 的交点和邻近端点](directions/qec/results/fern-geometry-20261217/metrics.json)：图 3 概览的五条线全部相容，放大图仅一条相容。散列线插值解释了约 34% 的偏移。 限制：沿用表 VI 的三个根。图 3 对称线上的完整码长搜索及整条曲线未完成。
 - [Fern 与 Whaley，图 3 两个版本的散列边界](directions/qec/results/fern-hashing-20261217/metrics.json)：图 3 两版散列线的概览图均为 100/100，放大图均为 0/4。一个平滑示例能复原红线，但在相位翻转曲线的采样轴上有一处反例。 限制：只判定散列基线。未取得作者网格，作图假设不能替代编码曲线择优。
