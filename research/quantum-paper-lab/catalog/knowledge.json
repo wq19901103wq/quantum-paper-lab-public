@@ -7464,6 +7464,17 @@
         "noise-qec",
         "reproduction-methods"
       ]
+    },
+    {
+      "id": "fujii-spread-comparison",
+      "path": "directions/control/FUJII_SPREAD_COMPARISON.md",
+      "title": "Fujii 与 Nakajima 图 8：20 个随机系统容量离散度",
+      "category": "implementation",
+      "summary": "按图 8 的 20 个随机系统逐格比较标准差，并用六点均方根误差下界检查缺失点的影响。",
+      "topic_ids": [
+        "quantum-machine-learning",
+        "reproduction-methods"
+      ]
     }
   ],
   "search_goal_groups": [
@@ -10516,7 +10527,8 @@
         "fujii-order-comparison",
         "fujii-background-comparison",
         "fujii-joint-comparison",
-        "fujii-parity-comparison"
+        "fujii-parity-comparison",
+        "fujii-spread-comparison"
       ],
       "relations": [
         {
@@ -10588,6 +10600,11 @@
           "catalog": "runs",
           "id": "control-fujii-parity",
           "reason": "从图 8 的逐实例结果比较奇偶校验容量的零延迟权重及背景扣除。"
+        },
+        {
+          "catalog": "runs",
+          "id": "control-fujii-spread",
+          "reason": "按图 8 的 20 个随机系统逐格比较标准差，并用六点均方根误差下界检查缺失点的影响。"
         }
       ]
     },
@@ -14293,7 +14310,8 @@
         "colmenarez-residues-comparison",
         "smith-transitions-comparison",
         "bdsw-alice-comparison",
-        "zen-joint-recovery-comparison"
+        "zen-joint-recovery-comparison",
+        "fujii-spread-comparison"
       ],
       "relations": [
         {
@@ -16025,6 +16043,11 @@
           "catalog": "runs",
           "id": "qec-zen-joint-recovery",
           "reason": "图 9a 与图 9b 共用一张恢复表时，联合比较 144 类图 8e 门序与全部 65,536 张表。"
+        },
+        {
+          "catalog": "runs",
+          "id": "control-fujii-spread",
+          "reason": "按图 8 的 20 个随机系统逐格比较标准差，并用六点均方根误差下界检查缺失点的影响。"
         }
       ]
     },
@@ -32902,7 +32925,8 @@
         "fujii-order-comparison",
         "fujii-background-comparison",
         "fujii-joint-comparison",
-        "fujii-parity-comparison"
+        "fujii-parity-comparison",
+        "fujii-spread-comparison"
       ],
       "reading_file": {
         "role": "main",

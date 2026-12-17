@@ -4539,6 +4539,22 @@ with single-thread BLAS and one instance per process.
 
 
 
+## [fujii_spread.py](scripts/fujii_spread.py)
+
+Compare Fig. 8 instance-to-instance capacity spread using archived trials.
+
+### `load_reference(path)`
+
+
+
+### `summarize(trial_path, reference_path)`
+
+
+
+### `main()`
+
+
+
 ## [fujii_timer.py](scripts/fujii_timer.py)
 
 Independent simulation of Fujii & Nakajima, arXiv:1602.08159v2, Appendix A1
