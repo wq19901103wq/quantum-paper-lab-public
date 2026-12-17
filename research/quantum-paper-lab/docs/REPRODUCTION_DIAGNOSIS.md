@@ -1477,6 +1477,8 @@ Fern 与 Whaley 第 7 页用物理熵为 1 固定输入，再算 5 in 16 的逻�
 
 ## 模型与选模规则
 
+**检查首次满足条件时真正返回的数。** 表 II 初稿逐行从不同轮次的可达值里挑选，甚至纳入第五轮前的状态，误报 14/14。固定同一代表值并按首次达标停机后，穷举残差阈值区间，最多匹配 11 行。固定同一轮数则最多匹配 12 行。 [原文对照](../directions/qec/SHOR_BISECTION_COMPARISON.md) · [逐项差值](../directions/qec/results/shor-bisection-20261217/comparison.csv)
+
 **用单一错误轴检验级联码方向。** 初稿将 Bloch x 直接当成 X 错误对应的轴，退极化输入下保真度未变，逻辑 X 和 Z 却互换。按原文 x=1−2(P_Y+P_Z) 修正后，三位位翻转内码让 10% 的纯 X 错误降到 2.8%，让纯 Z 升到 24.4%。对九位码又穷举了 262,144 个物理串。 [原文对照](../directions/qec/FERN_CSS_CHANNEL_COMPARISON.md) · [逐项差值](../directions/qec/results/fern-css-channel-20261217/comparison.csv)
 
 **用非对称目标查基底约定。** 初稿把多项式的常数项和一次项依次送入旋转行，实际第一项才增加 0 态粒子数。全 h 未能制得非等幅指定态，暴露了端点颠倒。换成正确顺序后检查全部记录，奇偶 N 的非等幅目标均只接受全 h。 [原文对照](../directions/control/DUAN_GHZ_COUNTS_COMPARISON.md) · [逐项差值](../directions/control/results/duan-ghz-counts-20261217/comparison.csv)
