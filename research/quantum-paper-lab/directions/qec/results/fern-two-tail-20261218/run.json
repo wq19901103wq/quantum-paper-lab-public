@@ -1,0 +1,49 @@
+{
+  "experiment": {
+    "id": "qec-fern-two-tail",
+    "direction": "qec",
+    "environment": ".venv",
+    "script": "scripts/fern_two_tail.py",
+    "scope": "表 VII 双 Pauli 信道的五位内码固定，比较相位翻转外码长 1 至 512 的阈值。"
+  },
+  "date": "2026-12-18",
+  "status": "passed",
+  "status_scope": "execution",
+  "exit_code": 0,
+  "paper_id": "arxiv:0708.1597",
+  "paper_reproduced": false,
+  "scope": "表 VII 双 Pauli 信道的五位内码固定，比较相位翻转外码长 1 至 512 的阈值。",
+  "result": "表 VII 三行均通过。1 至 512 的最优外码长仍为 74，阈值 11.394252141218%，较印数高 1.22×10⁻⁹ 个百分点。",
+  "limitations": "没有排除 512 以上的长度。两层阈值不能确定追加五比特码后的多层下界，也未改变图 4 的逐点判定。",
+  "python": "3.11.15",
+  "dependencies": "Python standard library",
+  "command": [
+    "python3",
+    "-B",
+    "scripts/fern_two_tail.py",
+    "--output",
+    "replay/fern-two-tail/metrics.json"
+  ],
+  "test_command": [
+    "python3",
+    "-B",
+    "-m",
+    "unittest",
+    "discover",
+    "-s",
+    "tests",
+    "-p",
+    "test_fern_two_tail.py"
+  ],
+  "reproduction_guide": "FERN_TWO_TAIL_COMPARISON.md",
+  "sha256": {
+    "scripts/fern_two_tail.py": "10a0ba3798bc4ad1818292e582f9b0499bd94d2c6b3d30450b0562ccb68ec0b8",
+    "tests/test_fern_two_tail.py": "83566571fc16b1878405e5be2e82428fbc98fffcb10accf9540f27a3e5863836",
+    "results/fern-two-tail-20261218/comparison.csv": "095bc64d0ab077848713933557d9da6f2bdc445e8838f1c7d36b4b8ef0e7738f",
+    "results/fern-two-tail-20261218/metrics.json": "2f823aa8ccf0b00a605d2b0dc184bc38af7a5744b25eace72dd8fbfc76af6b8f",
+    "results/fern-two-tail-20261218/protocol.md": "a49b62dc169ad1f026c059947364a75b2a0b6a6abac5d9da8edc2fa602a954b0",
+    "scripts/fern_two_pauli.py": "947669a0552456e411fe449d1cc3cce0880510b77145bed82fd924eb9bd89aa3",
+    "scripts/fern_whaley.py": "2699a842a4e6cc4c15e2f303c89471091bb265a9f96723e2f581baabc3eb3cec",
+    "scripts/cat_capacity.py": "f665914bb3917154cf1b4eea489ec523841da300f108898fd67bd086f43da01a"
+  }
+}

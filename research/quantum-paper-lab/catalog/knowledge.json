@@ -7531,6 +7531,17 @@
         "quantum-networks",
         "reproduction-methods"
       ]
+    },
+    {
+      "id": "fern-two-tail-comparison",
+      "path": "directions/qec/FERN_TWO_TAIL_COMPARISON.md",
+      "title": "Fern 与 Whaley 表 VII 双 Pauli 阈值：512 外码长复核",
+      "category": "implementation",
+      "summary": "表 VII 双 Pauli 信道的五位内码固定，比较相位翻转外码长 1 至 512 的阈值。",
+      "topic_ids": [
+        "noise-qec",
+        "reproduction-methods"
+      ]
     }
   ],
   "search_goal_groups": [
@@ -11584,7 +11595,8 @@
         "shor-envelope-comparison",
         "yan-joint-cycles-comparison",
         "smith-lengths-comparison",
-        "fern-css-region-comparison"
+        "fern-css-region-comparison",
+        "fern-two-tail-comparison"
       ],
       "relations": [
         {
@@ -12606,6 +12618,11 @@
           "catalog": "runs",
           "id": "qec-fern-css-region",
           "reason": "按 VI.A.1 的七位 CSS 码映射比较 1,001 个高度的可行边界和一级闭式。"
+        },
+        {
+          "catalog": "runs",
+          "id": "qec-fern-two-tail",
+          "reason": "表 VII 双 Pauli 信道的五位内码固定，比较相位翻转外码长 1 至 512 的阈值。"
         }
       ]
     },
@@ -14396,7 +14413,8 @@
         "yan-joint-cycles-comparison",
         "smith-lengths-comparison",
         "fern-css-region-comparison",
-        "duan-endpoints-comparison"
+        "duan-endpoints-comparison",
+        "fern-two-tail-comparison"
       ],
       "relations": [
         {
@@ -16158,6 +16176,11 @@
           "catalog": "runs",
           "id": "control-duan-endpoints",
           "reason": "按正文概率和平均次数反推两种可分端点需要误纳的比例，分开印刷式与占用计数。"
+        },
+        {
+          "catalog": "runs",
+          "id": "qec-fern-two-tail",
+          "reason": "表 VII 双 Pauli 信道的五位内码固定，比较相位翻转外码长 1 至 512 的阈值。"
         }
       ]
     },
@@ -33929,7 +33952,8 @@
         "fern-frames-comparison",
         "fern-gain-comparison",
         "fern-syndrome-comparison",
-        "fern-outer-tail-comparison"
+        "fern-outer-tail-comparison",
+        "fern-two-tail-comparison"
       ],
       "version": "arXiv:0708.1597v3，2008-10-08",
       "reading_level": "selected-sections",

@@ -7962,6 +7962,42 @@ Show the original coordinates and the signed per-vertex residual.
 
 
 
+## [fern_two_tail.py](scripts/fern_two_tail.py)
+
+Extended Fern--Whaley two-Pauli outer-length scan, using local stable routines.
+
+### `stable_residual(n2, p, details=False)`
+
+
+
+### `accelerated_threshold(n2)`
+
+Bracketed Illinois false position; retain the fixed low-noise bracket.
+
+### `root_record(n2)`
+
+
+
+### `suspicious_indices(records)`
+
+
+
+### `integration_checks(records, indices)`
+
+
+
+### `calculate()`
+
+
+
+### `write_results(output, result)`
+
+
+
+### `main()`
+
+
+
 ## [fern_unoptimized.py](scripts/fern_unoptimized.py)
 
 Fern Tables III/IV: exact nonadaptive (Unoptimized) thresholds.
