@@ -7407,6 +7407,19 @@
         "cavity-qed",
         "reproduction-methods"
       ]
+    },
+    {
+      "id": "w-common-angle-comparison",
+      "path": "directions/control/W_COMMON_ANGLE_COMPARISON.md",
+      "title": "Lougovski 图 11、12 的共同分束器角度零点偏移",
+      "category": "implementation",
+      "summary": "图 11 和 12 输出端模型的共同角度偏移可行区间",
+      "topic_ids": [
+        "kimble-lab",
+        "quantum-networks",
+        "reproduction-methods",
+        "quantum-characterization"
+      ]
     }
   ],
   "search_goal_groups": [
@@ -10339,7 +10352,8 @@
         "w-paths-comparison",
         "w-cohorts-comparison",
         "w-mixtures-comparison",
-        "w-certificate-comparison"
+        "w-certificate-comparison",
+        "w-common-angle-comparison"
       ],
       "relations": [
         {
@@ -10426,6 +10440,11 @@
           "catalog": "runs",
           "id": "control-w-certificate",
           "reason": "图 12 完全可分态在 R=0.5 的全局下界。"
+        },
+        {
+          "catalog": "runs",
+          "id": "control-w-common-angle",
+          "reason": "图 11 和 12 输出端模型的共同角度偏移可行区间"
         }
       ]
     },
@@ -14196,7 +14215,8 @@
         "fern-outer-tail-comparison",
         "zen-recovery-space-comparison",
         "birnbaum-normal-comparison",
-        "boozer-overlap-comparison"
+        "boozer-overlap-comparison",
+        "w-common-angle-comparison"
       ],
       "relations": [
         {
@@ -15903,6 +15923,11 @@
           "catalog": "runs",
           "id": "control-boozer-overlap",
           "reason": "图 13、14 的长短时窗共同交集和偶对称上限"
+        },
+        {
+          "catalog": "runs",
+          "id": "control-w-common-angle",
+          "reason": "图 11 和 12 输出端模型的共同角度偏移可行区间"
         }
       ]
     },
@@ -16545,7 +16570,8 @@
         "duan-ghz-counts-comparison",
         "duan-pulses-comparison",
         "birnbaum-normal-comparison",
-        "boozer-overlap-comparison"
+        "boozer-overlap-comparison",
+        "w-common-angle-comparison"
       ],
       "relations": [
         {
@@ -18744,6 +18770,11 @@
           "catalog": "runs",
           "id": "control-boozer-overlap",
           "reason": "图 13、14 的长短时窗共同交集和偶对称上限"
+        },
+        {
+          "catalog": "runs",
+          "id": "control-w-common-angle",
+          "reason": "图 11 和 12 输出端模型的共同角度偏移可行区间"
         }
       ]
     },
@@ -19112,7 +19143,8 @@
         "duan-duration-comparison",
         "w-reflectivity-comparison",
         "duan-ghz-counts-comparison",
-        "duan-pulses-comparison"
+        "duan-pulses-comparison",
+        "w-common-angle-comparison"
       ],
       "relations": [
         {
@@ -19639,6 +19671,11 @@
           "catalog": "runs",
           "id": "control-duan-pulses",
           "reason": "反演两组算例在标称效率下可同时满足纠缠概率和平均轮数的全部整数脉冲数"
+        },
+        {
+          "catalog": "runs",
+          "id": "control-w-common-angle",
+          "reason": "图 11 和 12 输出端模型的共同角度偏移可行区间"
         }
       ]
     },
@@ -23484,7 +23521,8 @@
         "w-cohorts-comparison",
         "w-mixtures-comparison",
         "w-certificate-comparison",
-        "w-reflectivity-comparison"
+        "w-reflectivity-comparison",
+        "w-common-angle-comparison"
       ],
       "related_source_ids": [
         "kimble-author-feed"

@@ -1595,6 +1595,8 @@ Fern 与 Whaley 第 7 页用物理熵为 1 固定输入，再算 5 in 16 的逻�
 
 ## 同时核对多个约束
 
+**共用角度偏移时，先把各图的反射率区间换回相对各自标称值的角度。** Lougovski 图 11 和 12 在角度域内有一段共同区间。端点和中点均用四模网络及可达输入态复算，印刷条件仍只通过 2/12。 [原文对照](../directions/control/W_COMMON_ANGLE_COMPARISON.md) · [逐项差值](../directions/control/results/w-common-angle-20261217/comparison.csv)
+
 **先从直接读数给出下界，再代回整条队列。** 图 8 的两个超差边界共用第 11 包的到达时刻。初稿将包序号 11 写成时间戳，按逐包记录改为 14。将同一时间戳的约束取交集后，仅提前 1.900217 μs 即可同时满足两条队列的全部边界，稍往回移就再次超差。 [原文对照](../directions/rearrangement/ATOMFLOW_ARRIVALS_COMPARISON.md) · [逐项差值](../directions/rearrangement/results/atomflow-arrivals-20261217/comparison.csv)
 
 **把互为倒数的两个印数同时比较。** 五原子改用 11 个脉冲，按原式平均轮数在容差内但概率超差。按路径计数恰好相反。将占用概率按水平点击数展开，用每一项的单调性确定停止位置后，穷举 124 个模型与脉冲数组合，五原子没有共同解。 [原文对照](../directions/control/DUAN_PULSES_COMPARISON.md) · [逐项差值](../directions/control/results/duan-pulses-20261217/comparison.csv)
