@@ -7295,6 +7295,17 @@
         "quantum-networks",
         "reproduction-methods"
       ]
+    },
+    {
+      "id": "fern-steane-distance-comparison",
+      "path": "directions/qec/FERN_STEANE_DISTANCE_COMPARISON.md",
+      "title": "Steane 码两级自级联的重量四错误",
+      "category": "implementation",
+      "summary": "用第 9 页的 Steane 码核实第 11 页两级自级联的重量四纠错结论",
+      "topic_ids": [
+        "noise-qec",
+        "reproduction-methods"
+      ]
     }
   ],
   "search_goal_groups": [
@@ -11317,7 +11328,8 @@
         "mek-repaired-comparison",
         "smith-window-comparison",
         "yan-coverage-comparison",
-        "bdsw-switches-comparison"
+        "bdsw-switches-comparison",
+        "fern-steane-distance-comparison"
       ],
       "relations": [
         {
@@ -12269,6 +12281,11 @@
           "catalog": "runs",
           "id": "qec-bdsw-switches",
           "reason": "核对第 29 页递推停止规则与图 8、9 的 DR 和 DM 净率"
+        },
+        {
+          "catalog": "runs",
+          "id": "qec-fern-steane-distance",
+          "reason": "用第 9 页的 Steane 码核实第 11 页两级自级联的重量四纠错结论"
         }
       ]
     },
@@ -14032,7 +14049,8 @@
         "smith-window-comparison",
         "yan-coverage-comparison",
         "bdsw-switches-comparison",
-        "duan-ghz-counts-comparison"
+        "duan-ghz-counts-comparison",
+        "fern-steane-distance-comparison"
       ],
       "relations": [
         {
@@ -15689,6 +15707,11 @@
           "catalog": "runs",
           "id": "control-duan-ghz-counts",
           "reason": "按式 (5) 和 (6) 核对等幅和非等幅端点态的成功记录及条件概率"
+        },
+        {
+          "catalog": "runs",
+          "id": "qec-fern-steane-distance",
+          "reason": "用第 9 页的 Steane 码核实第 11 页两级自级联的重量四纠错结论"
         }
       ]
     },
@@ -33430,7 +33453,8 @@
         "fern-gates-comparison",
         "fern-general-noise-comparison",
         "fern-distance-comparison",
-        "fern-physical-row-comparison"
+        "fern-physical-row-comparison",
+        "fern-steane-distance-comparison"
       ],
       "version": "arXiv:quant-ph/0409084v2，2006-03-15",
       "reading_level": "selected-sections",

@@ -1,0 +1,149 @@
+{
+  "paper": "Fern et al., arXiv:quant-ph/0409084v2, p.11 left column",
+  "local_code": "[[7,1,3]] Steane CSS code, two levels [[49,1,9]]",
+  "decoder": "each level decodes X and Z independently by minimum weight; Hamming syndrome correction",
+  "syndrome_bits": {
+    "inner": 42,
+    "outer": 6,
+    "joint": 48
+  },
+  "rows": [
+    {
+      "weight": 0,
+      "total_errors": 1,
+      "fixed_decoder_failures": 0,
+      "inner_layer_patterns_by_logical_type": {
+        "X": 0,
+        "Y": 0,
+        "Z": 0
+      },
+      "inner_layer_block_occurrences_by_logical_type": {
+        "X": 0,
+        "Y": 0,
+        "Z": 0
+      },
+      "logical_failures": {
+        "X": 0,
+        "Y": 0,
+        "Z": 0
+      },
+      "first_failure": null,
+      "joint_syndrome_conflicts": 0,
+      "independent_count": 1
+    },
+    {
+      "weight": 1,
+      "total_errors": 147,
+      "fixed_decoder_failures": 0,
+      "inner_layer_patterns_by_logical_type": {
+        "X": 0,
+        "Y": 0,
+        "Z": 0
+      },
+      "inner_layer_block_occurrences_by_logical_type": {
+        "X": 0,
+        "Y": 0,
+        "Z": 0
+      },
+      "logical_failures": {
+        "X": 0,
+        "Y": 0,
+        "Z": 0
+      },
+      "first_failure": null,
+      "joint_syndrome_conflicts": 0,
+      "independent_count": 147
+    },
+    {
+      "weight": 2,
+      "total_errors": 10584,
+      "fixed_decoder_failures": 0,
+      "inner_layer_patterns_by_logical_type": {
+        "X": 441,
+        "Y": 147,
+        "Z": 441
+      },
+      "inner_layer_block_occurrences_by_logical_type": {
+        "X": 441,
+        "Y": 147,
+        "Z": 441
+      },
+      "logical_failures": {
+        "X": 0,
+        "Y": 0,
+        "Z": 0
+      },
+      "first_failure": null,
+      "joint_syndrome_conflicts": 0,
+      "independent_count": 10584
+    },
+    {
+      "weight": 3,
+      "total_errors": 497448,
+      "fixed_decoder_failures": 0,
+      "inner_layer_patterns_by_logical_type": {
+        "X": 57085,
+        "Y": 20335,
+        "Z": 57085
+      },
+      "inner_layer_block_occurrences_by_logical_type": {
+        "X": 57085,
+        "Y": 20335,
+        "Z": 57085
+      },
+      "logical_failures": {
+        "X": 0,
+        "Y": 0,
+        "Z": 0
+      },
+      "first_failure": null,
+      "joint_syndrome_conflicts": 0,
+      "independent_count": 497448
+    },
+    {
+      "weight": 4,
+      "total_errors": 17161956,
+      "fixed_decoder_failures": 287091,
+      "inner_layer_patterns_by_logical_type": {
+        "X": 3530352,
+        "Y": 1363866,
+        "Z": 3530352
+      },
+      "inner_layer_block_occurrences_by_logical_type": {
+        "X": 3613701,
+        "Y": 1373127,
+        "Z": 3613701
+      },
+      "logical_failures": {
+        "X": 138915,
+        "Y": 9261,
+        "Z": 138915
+      },
+      "first_failure": {
+        "pauli": "IIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIXXIIIIIXX",
+        "final_logical": "X",
+        "outer_logical_masks_x_z": [
+          96,
+          0
+        ],
+        "logical_class_x_z": [
+          1,
+          0
+        ]
+      },
+      "joint_syndrome_conflicts": 0,
+      "independent_count": 17161956
+    }
+  ],
+  "independent_distance_check": {
+    "method": "enumerate all 4^7 local Paulis; minimum weight zero-syndrome non-stabilizer is 3; minimize over all outer logical representatives with inner class weights",
+    "inner_distance": 3,
+    "outer_distance": 3,
+    "concatenated_distance": 9,
+    "therefore_no_joint_conflicts_through_weight_4": true
+  },
+  "memory_bound": "local 4^7 enumeration plus a DP indexed by weight and two 7-bit masks; no global error list or syndrome hash",
+  "maximum_dp_states_observed": 257,
+  "maximum_dp_states_possible": 81920,
+  "paper_reported_counts": null
+}
