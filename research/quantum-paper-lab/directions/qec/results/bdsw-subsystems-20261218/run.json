@@ -1,0 +1,49 @@
+{
+  "experiment": {
+    "id": "qec-bdsw-subsystems",
+    "direction": "qec",
+    "environment": ".venv",
+    "script": "scripts/bdsw_subsystems.py",
+    "scope": "按式（89）至（92）与图 18 两套编码列，核对 BDSW 五位码的全部子集与单错条件。"
+  },
+  "date": "2026-12-18",
+  "status": "passed",
+  "status_scope": "execution",
+  "exit_code": 0,
+  "paper_id": "arxiv:quant-ph/9604024",
+  "paper_reproduced": false,
+  "scope": "按式（89）至（92）与图 18 两套编码列，核对 BDSW 五位码的全部子集与单错条件。",
+  "result": "两套列各 256 对单错内积的两项最大残差均为 0。任取一位或两位都读不出逻辑信息，10 个三位子集均能分辨，码距为 3。",
+  "limitations": "印刷逻辑列与电路固定列的最大振幅差仍为 0.25。",
+  "python": "3.11.15",
+  "dependencies": "Python standard library",
+  "command": [
+    "python3",
+    "-B",
+    "scripts/bdsw_subsystems.py",
+    "--output",
+    "replay/bdsw-subsystems/metrics.json"
+  ],
+  "test_command": [
+    "python3",
+    "-B",
+    "-m",
+    "unittest",
+    "discover",
+    "-s",
+    "tests",
+    "-p",
+    "test_bdsw_subsystems.py"
+  ],
+  "reproduction_guide": "BDSW_SUBSYSTEMS_COMPARISON.md",
+  "sha256": {
+    "scripts/bdsw_subsystems.py": "8d21ff5cc742ca43a8095e4ada3207559e3c7da34a1294dc20777e6533c25a10",
+    "tests/test_bdsw_subsystems.py": "1d262d1e53ca1c11b3bcfe1a65a0a46cb0982ea91ab81824dffd5532026152b5",
+    "results/bdsw-subsystems-20261218/comparison.csv": "9956b5787c7d38e556efe4280814cb1d74fa116bba051737ad8ec0983b135f51",
+    "results/bdsw-subsystems-20261218/metrics.json": "302244f6df73f93e09b29c211921fb60a889edc91b8bb7bd8de2e8d79792ff02",
+    "results/bdsw-subsystems-20261218/protocol.md": "44616a4adba9a9ed87a60e6eba75fe165ce8fbb916743d7680f28e4e58dbf029",
+    "scripts/bdsw_recovery.py": "95cf6e955fada190a32b547ddfadd9b0d6b2aa5878bec25b1a985af575afa416",
+    "scripts/bdsw_five.py": "6e557c83573f5f502c8e167c244a70b0b6f0e4cc31723b5dc84dcc6024072630",
+    "scripts/bdsw_codewords.py": "fc88f8ae7de9f9113deb9defd3005d744d1aa6a6bbc9e17b8c075b8d51676c01"
+  }
+}
