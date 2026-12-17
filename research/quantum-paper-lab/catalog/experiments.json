@@ -1945,6 +1945,13 @@
       "scope": "按全部综合征计算五比特完美码的两级阈值及 5 in 5 首级阈值，给 625 位自级联定界，另查码序。"
     },
     {
+      "id": "qec-fern-entropy",
+      "direction": "qec",
+      "environment": ".venv",
+      "script": "scripts/fern_entropy.py",
+      "scope": "对三种退极化概率，枚举前两级并抽样至第十级，逐点对照原文的平均逻辑条件熵。"
+    },
+    {
       "id": "qec-fern-envelope",
       "direction": "qec",
       "environment": ".venv",

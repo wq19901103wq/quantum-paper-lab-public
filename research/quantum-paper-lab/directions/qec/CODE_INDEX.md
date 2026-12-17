@@ -5524,6 +5524,66 @@ Cover the 625-bit code by two sign tests using rational inequalities.
 
 
 
+## [fern_entropy.py](scripts/fern_entropy.py)
+
+Fern & Whaley Fig. 1, exact through level two and independent trees through ten.
+
+### `build(exe)`
+
+
+
+### `joint(rows)`
+
+Distribution of the syndrome and logical Pauli, in I X Y Z order.
+
+### `law(p)`
+
+Joint masses of the sampled error and its translated posterior at level two.
+
+### `alias_table(p)`
+
+Walker alias table with a uniform column and a 53-bit coin per draw.
+
+### `digest(p)`
+
+
+
+### `draw(exe, p, seed, n)`
+
+
+
+### `check(item, i, g)`
+
+
+
+### `simulate(folder)`
+
+
+
+### `validate(items)`
+
+Only accept one complete contiguous series per input, in canonical order.
+
+### `collect(folder)`
+
+
+
+### `estimate(moments)`
+
+
+
+### `calculate(items)`
+
+
+
+### `plot(result, output)`
+
+
+
+### `main()`
+
+
+
 ## [fern_envelope.py](scripts/fern_envelope.py)
 
 Fern and Whaley Fig. 5. Exact syndrome averages for every length 2 through 150.

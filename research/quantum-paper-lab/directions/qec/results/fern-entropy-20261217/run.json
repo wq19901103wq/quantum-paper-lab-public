@@ -1,0 +1,71 @@
+{
+  "experiment": {
+    "id": "qec-fern-entropy",
+    "direction": "qec",
+    "environment": ".venv",
+    "script": "scripts/fern_entropy.py",
+    "scope": "对三种退极化概率，枚举前两级并抽样至第十级，逐点对照原文的平均逻辑条件熵。"
+  },
+  "date": "2026-12-17",
+  "status": "passed",
+  "status_scope": "execution",
+  "exit_code": 0,
+  "paper_id": "arxiv:0708.1597",
+  "paper_reproduced": false,
+  "scope": "对三种退极化概率，枚举前两级并抽样至第十级，逐点对照原文的平均逻辑条件熵。",
+  "result": "图 1 的三条熵曲线通过 3/3 条，共 33/33 点在一个符号半径内且标准误不超过 0.005 比特。",
+  "limitations": "图 1 未公布抽样预算。只能比较有限级熵曲线，不能确定无穷级联阈值。",
+  "python": "Python 3.11.15",
+  "dependencies": "Python 3.11 standard library for replay, C++17 compiler for simulation, Matplotlib 3.9.4 for optional plots",
+  "command": [
+    "python3",
+    "-B",
+    "scripts/fern_entropy.py",
+    "--output",
+    "replay/fern-entropy/metrics.json"
+  ],
+  "test_command": [
+    "python3",
+    "-B",
+    "-m",
+    "unittest",
+    "discover",
+    "-s",
+    "tests",
+    "-p",
+    "test_fern_entropy.py"
+  ],
+  "source_pdf_sha256": "931f38c6798ddbb80e069b4bb427a050d74e464dee62a3318f36a9031f438a26",
+  "sha256": {
+    "scripts/fern_entropy.py": "35af40682337bb057877e15cd5cb055e7abd5af237891cb681905ce44988a57b",
+    "tests/test_fern_entropy.py": "236e985e277c5cec2a0c3c9376b7a5e3be426f0aee3ffa7b87c5a728ff70efcb",
+    "results/fern-entropy-20261217/metrics.json": "43584887b38053adbd696ae24126eee2b0aa8950a8a852af09a9a29f1858f024",
+    "results/fern-entropy-20261217/comparison.csv": "a67b5992960afea899ecb4632a7b368a34e5c2d2bedb286cea26a8664288cd8a",
+    "results/fern-entropy-20261217/protocol.md": "e03829b41587d06d82fa4ef82def16ba9cfde2ed978e4ec9ee271cf459c04c52",
+    "scripts/fern_entropy.cpp": "6fd3856e4a87d2296601760f901658f153f76728f502087d8a17cd84c80778bd",
+    "scripts/fern_adaptive.py": "1417ac53ce95de84920fee8df856f511c64b16f16fbe3a39d91e783a3a6d8f16",
+    "results/fern-entropy-20261217/batches.json": "73743ca0829c3066abd9ad9e8bdc46ae7e9e051ae0af7eea56ddbda409ea4712",
+    "results/fern-entropy-20261217/comparison.png": "7a46bfdc4079a40e9a2afdd379971878ef3ce0833aa99c974e16ca5ac54200a3"
+  },
+  "reproduction_guide": "FERN_ENTROPY_COMPARISON.md",
+  "plot_command": [
+    "python3",
+    "-B",
+    "scripts/fern_entropy.py",
+    "--output",
+    "replay/fern-entropy/metrics.json",
+    "--plot"
+  ],
+  "simulation_command": [
+    "python3",
+    "-B",
+    "scripts/fern_entropy.py",
+    "--output",
+    "replay/fern-entropy/metrics.json",
+    "--simulate",
+    "replay/fern-entropy/blocks",
+    "--plot"
+  ],
+  "compiler": "Apple clang version 21.0.0 (clang-2100.0.123.102)",
+  "source_eps_sha256": "cbb355a0331ecc91c7fc12e87b2513d1d6a979fe8f79f91cab88442831ae3797"
+}
