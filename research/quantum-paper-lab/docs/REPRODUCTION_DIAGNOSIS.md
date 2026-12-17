@@ -1615,6 +1615,10 @@ Fern 与 Whaley 第 7 页用物理熵为 1 固定输入，再算 5 in 16 的逻�
 
 **BDSW 五对电路。** 按复合门数找到电路后再拆门，无法判断拆分后的最低成本。把成本加到每条边，分别按两个优先级搜索，就能分清 10 步与 6 个 BXOR 不能同时实现。用复振幅检查发现恢复位序互换会使两条电路分别漏掉 6 和 10 种输入。 [原文对照](../directions/qec/BDSW_COST_COMPARISON.md) · [逐项差值](../directions/qec/results/bdsw-cost-20261217/comparison.csv)
 
+**预共享辅助串与临时随机串的区别。** [BDSW 原文](https://arxiv.org/abs/quant-ph/9604024v2)把 1-EPP 转成量子纠错码时，允许双方事先约定辅助串。按第 2 至 5 对的顺序，Alice 的串 a 与 Bob 的串 b 逐位异或，才是[表 3](../directions/qec/results/bdsw-five-20261214/reference.csv)的测量索引。按表 3 取十位末态的第 4、6、8、10 位，等于将投影矩阵里缺失的列指标补为 ℓ，即 δ(ℓ, 2(m+k))。这是根据表格和正文作的解释，未见作者勘误。无错索引为 0001，若将其归零，恢复表也要同步重排。
+
+表 3 前两行给出一个反例。Bob 都读到 0001 时，a 为 0000 对应无错，首对标签 00，按表 1 不操作。a 为 0010 则对应第一对 X 错误，首对标签 01，需要 X。若 a 临时随机且 Bob 不知情，单看 b 无法同时处理这两种输入。[已有振幅结果](../directions/qec/BDSW_LOGICAL_COMPARISON.md)固定 a 为 0000，并约定单侧 Z 在 Alice 端。这里仅核对表格和原文，尚未逐一模拟 Alice 的全部 16 种制备。
+
 **Duan 与 Kimble 的探测效率。** 概率与平均次数互为倒数，印数却各自舍入。先把次数区间取倒数并逆转端点，再与概率区间求交。五原子原文式及占用计数在标称效率下都超差。初稿把概率反推的脉宽标为次数反推，逐式核算后已分列两组数值。 [原文对照](../directions/control/DUAN_EFFICIENCY_COMPARISON.md) · [逐项差值](../directions/control/results/duan-efficiency-20261217/comparison.csv)
 
 **AtomFlow 图 8 和图 7。** 曾将 22 条显示动作当成原始包数。旧版过滤空包后还错开时间与动作，原始步数图显示实际有 29 包。按 27 个读包间隔能解释三个长间隔，仍有一个边界超差。图 7 反转暂存选择后实际重跑，中心不变，外围仍多五个原子。 [原文对照](../directions/rearrangement/ATOMFLOW_PACKETS_COMPARISON.md) · [逐项差值](../directions/rearrangement/results/atomflow-packets-20261217/comparison.csv)
