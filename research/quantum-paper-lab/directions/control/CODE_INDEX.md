@@ -3215,6 +3215,26 @@ Invert the printed P operator up to a common phase.
 
 
 
+## [duan_efficiency.py](scripts/duan_efficiency.py)
+
+Duan–Kimble print precision and eta interval analysis (stdlib only).
+
+### `falling(x, n)`
+
+
+
+### `analyze(case)`
+
+
+
+### `run()`
+
+
+
+### `main()`
+
+
+
 ## [duan_pair.py](scripts/duan_pair.py)
 
 Duan & Kimble PRL 90, 253601 (2003) two-cavity entanglement preparation.

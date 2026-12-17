@@ -6790,6 +6790,18 @@
         "noise-qec",
         "reproduction-methods"
       ]
+    },
+    {
+      "id": "duan-efficiency-comparison",
+      "path": "directions/control/DUAN_EFFICIENCY_COMPARISON.md",
+      "title": "Duan–Kimble 正文效率反演对照",
+      "category": "implementation",
+      "summary": "按 Duan 与 Kimble 两组算例的纠缠概率和平均次数，共同反推探测效率允许区间。",
+      "topic_ids": [
+        "kimble-lab",
+        "quantum-networks",
+        "reproduction-methods"
+      ]
     }
   ],
   "search_goal_groups": [
@@ -13249,7 +13261,8 @@
         "cat-corners-comparison",
         "mek-printed-comparison",
         "fern-interval-comparison",
-        "bdsw-cost-comparison"
+        "bdsw-cost-comparison",
+        "duan-efficiency-comparison"
       ],
       "relations": [
         {
@@ -14681,6 +14694,11 @@
           "catalog": "runs",
           "id": "qec-bdsw-cost",
           "reason": "用两种门成本次序精确搜索 BDSW 第 61 页的五对纠错电路，并逐输入传播复振幅。"
+        },
+        {
+          "catalog": "runs",
+          "id": "control-duan-efficiency",
+          "reason": "按 Duan 与 Kimble 两组算例的纠缠概率和平均次数，共同反推探测效率允许区间。"
         }
       ]
     },
@@ -15311,7 +15329,8 @@
         "neutral-continuum-comparison",
         "duan-detector-comparison",
         "qnd-pair-comparison",
-        "w-cohorts-comparison"
+        "w-cohorts-comparison",
+        "duan-efficiency-comparison"
       ],
       "relations": [
         {
@@ -17450,6 +17469,11 @@
           "catalog": "runs",
           "id": "control-w-cohorts",
           "reason": "按式 (30) 逐行归一，搜索两项可分乘积态的混合，逐态展开全部 16 个振幅核对约束。"
+        },
+        {
+          "catalog": "runs",
+          "id": "control-duan-efficiency",
+          "reason": "按 Duan 与 Kimble 两组算例的纠缠概率和平均次数，共同反推探测效率允许区间。"
         }
       ]
     },
@@ -17793,7 +17817,8 @@
         "zhang-axes-comparison",
         "neutral-continuum-comparison",
         "duan-detector-comparison",
-        "w-cohorts-comparison"
+        "w-cohorts-comparison",
+        "duan-efficiency-comparison"
       ],
       "relations": [
         {
@@ -18285,6 +18310,11 @@
           "catalog": "runs",
           "id": "control-w-cohorts",
           "reason": "按式 (30) 逐行归一，搜索两项可分乘积态的混合，逐态展开全部 16 个振幅核对约束。"
+        },
+        {
+          "catalog": "runs",
+          "id": "control-duan-efficiency",
+          "reason": "按 Duan 与 Kimble 两组算例的纠缠概率和平均次数，共同反推探测效率允许区间。"
         }
       ]
     },
@@ -24081,7 +24111,8 @@
         "duan-paths-comparison",
         "duan-clicks-comparison",
         "duan-split-comparison",
-        "duan-detector-comparison"
+        "duan-detector-comparison",
+        "duan-efficiency-comparison"
       ],
       "related_source_ids": [
         "kimble-author-feed"
