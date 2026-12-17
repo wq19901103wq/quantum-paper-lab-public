@@ -1,0 +1,58 @@
+{
+  "experiment": {
+    "id": "qec-fern-special-v1",
+    "direction": "qec",
+    "environment": ".venv",
+    "script": "scripts/fern_special_v1.py",
+    "scope": "第一版第 4 页表 III、IV 特殊码第 0 至 3 级的条件熵阈值。"
+  },
+  "date": "2026-12-17",
+  "status": "passed",
+  "status_scope": "execution",
+  "exit_code": 0,
+  "paper_id": "arxiv:quant-ph/0703258",
+  "paper_reproduced": false,
+  "scope": "第一版第 4 页表 III、IV 特殊码第 0 至 3 级的条件熵阈值。",
+  "result": "第一版特殊码 6/8 格达标。表 IV 第三级为 11.25155076919%，原文 11.25155077%，差 −8.09×10⁻¹⁰ 个百分点。",
+  "limitations": "限第一版特殊码。后两版没有该列，第四级起码序改变。",
+  "python": "3.11.15",
+  "dependencies": "Python standard library",
+  "command": [
+    "python3",
+    "-B",
+    "scripts/fern_special_v1.py",
+    "--output",
+    "replay/fern-special-v1/metrics.json"
+  ],
+  "test_command": [
+    "python3",
+    "-B",
+    "-m",
+    "unittest",
+    "discover",
+    "-s",
+    "tests",
+    "-p",
+    "test_fern_special_v1.py"
+  ],
+  "reproduction_guide": "FERN_SPECIAL_V1_COMPARISON.md",
+  "sha256": {
+    "scripts/fern_special_v1.py": "e9b15320a9b2927c1c0c6896dbdea29c22d850f497e05dade15671a1f8a3bd3c",
+    "tests/test_fern_special_v1.py": "db7e604ad796b1539f40c4f47ac42250942823331fe79d8896e1891c3c8ae05f",
+    "results/fern-special-v1-20261217/comparison.csv": "0379495e91522cfd93bbca691969239cdf925e92b3528e1ece10581f9b8ad35a",
+    "results/fern-special-v1-20261217/metrics.json": "0f3b9f0b09c2939ddda65c147bb067d371331ad0f74f1b6071ebb1a16a4394cd",
+    "results/fern-special-v1-20261217/protocol.md": "029f917d9a9493642935821e3412dffdff458fc3f6cfa9032eefc30f05b0f7e9",
+    "scripts/fern_depolarizing.py": "48c77ae38147cbc456a8d567bdaafc18f4c54b074ccc8a0300e3c13fd1d16d30",
+    "scripts/fern_independent.py": "5d71b3ab916c59cb11cf8f4ce6dc35cdbe9052eb952ec4b6ab4e4f82ebf6c076",
+    "scripts/smith_smolin.py": "1040d33b6ac68ed0cd1e764aec4bb589d5d24833c7c28061c3093227c76d9fb1",
+    "scripts/cat_capacity.py": "f665914bb3917154cf1b4eea489ec523841da300f108898fd67bd086f43da01a",
+    "scripts/fern_whaley.py": "2699a842a4e6cc4c15e2f303c89471091bb265a9f96723e2f581baabc3eb3cec",
+    "results/fern-depolarizing-20261217/comparison.csv": "aec110b154e66d383bb494d24b28798cdad8534695c98947373d713372eb9674"
+  },
+  "version_pdf_sha256": {
+    "quant-ph/0703258v1": "f1b3ccc7b34464d91172c282fe716cf4015cde1ca9fe41cbd99467a893ae9460",
+    "quant-ph/0703258v2": "00de1f373ae1448a8e54f1d544b6702facfb1e0e9496845485c44cb567c63368",
+    "quant-ph/0703258v3": "130d10b0f7868fdf5469e84bccae78abd52acf45024139aab4b2da0d8baddda0"
+  },
+  "source_pdf_sha256": "130d10b0f7868fdf5469e84bccae78abd52acf45024139aab4b2da0d8baddda0"
+}

@@ -1477,6 +1477,8 @@ Fern 与 Whaley 第 7 页用物理熵为 1 固定输入，再算 5 in 16 的逻�
 
 ## 模型与选模规则
 
+**按实际排出的表核对不同版本。** Fern 第一版特殊码的第三级连续用了两次五位相位重复。两级相位校验与一次 25 位的校验可以互相恢复，按 5 × 25 计算后表 III、IV 的第三级都通过。第三版源文件中仍有隐藏的第一版列，直接搜文本会把已删除的列带回第三版。已对照三版 PDF，按版本分别计分。 [原文对照](../directions/qec/FERN_SPECIAL_V1_COMPARISON.md) · [逐项差值](../directions/qec/results/fern-special-v1-20261217/comparison.csv)
+
 **把线性映射代回方程，再核对 Choi 重排。** 初稿把印刷 Choi 的第三行错移一列，还把输入为行的互补通道当作输入为列，导致 Y 的输出只有四项。回查 TeX 并要求输出九项后，奇点最大模为 0.5，独立构造的 Choi 与原文吻合。降解矩阵的两处符号差另列。 [原文对照](../directions/qec/SMITH_CHOI_COMPARISON.md) · [逐项差值](../directions/qec/results/smith-choi-20261217/comparison.csv)
 
 **跨所有允许重量共用综合征表。** 初稿按重量重置字典，会漏掉不同重量间可能的逻辑冲突。改用一个 24 位表存储从零错开始的逻辑类。另按两个块各含两错的组合数算得 81,000，与逐层失败数吻合。 [原文对照](../directions/qec/FERN_DISTANCE_COMPARISON.md) · [逐项差值](../directions/qec/results/fern-distance-20261217/comparison.csv)
