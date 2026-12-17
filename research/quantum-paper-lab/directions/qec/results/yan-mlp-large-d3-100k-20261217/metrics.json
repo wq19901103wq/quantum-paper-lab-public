@@ -1,0 +1,184 @@
+{
+  "paper_reproduced": false,
+  "figure": "3a, d=3, 100k training shots, Large MLP",
+  "comparisons": [
+    {
+      "metric": "mean",
+      "paper_pct": 1.6766662082492614,
+      "local_pct": 1.82,
+      "delta_pp": 0.14333379175073868,
+      "tolerance_pp": 0.2467733845817258,
+      "within": true
+    },
+    {
+      "metric": "min",
+      "paper_pct": 1.6620004903756393,
+      "local_pct": 1.818,
+      "delta_pp": 0.1559995096243607,
+      "tolerance_pp": null,
+      "within": null
+    },
+    {
+      "metric": "max",
+      "paper_pct": 1.703985186770021,
+      "local_pct": 1.822,
+      "delta_pp": 0.11801481322997898,
+      "tolerance_pp": null,
+      "within": null
+    },
+    {
+      "metric": "MWPM",
+      "paper_pct": 1.6599997417936598,
+      "local_pct": 1.67,
+      "delta_pp": 0.010000258206340096,
+      "tolerance_pp": 0.24554870973458348,
+      "within": true
+    }
+  ],
+  "compatible": true,
+  "independent_test_mean_pct": 1.7806666666666666,
+  "independent_mwpm_pct": 1.59,
+  "records": [
+    {
+      "model": "mlp",
+      "seed": 17,
+      "epochs": 100,
+      "best_epoch": 57,
+      "parameters": 12648449,
+      "sets": {
+        "selection": {
+          "shots": 50000,
+          "errors": 909,
+          "ler": 0.01818,
+          "wilson95": [
+            0.017045423683765593,
+            0.0193886062961315
+          ],
+          "mwpm_errors": 835,
+          "mwpm_ler": 0.0167,
+          "mwpm_wilson95": [
+            0.015613339573481214,
+            0.017860917803307345
+          ],
+          "paired_neural_only_wrong": 298,
+          "paired_mwpm_only_wrong": 224,
+          "paired_both_wrong": 611
+        },
+        "final": {
+          "shots": 50000,
+          "errors": 905,
+          "ler": 0.0181,
+          "wilson95": [
+            0.01696796007937306,
+            0.019306082192247893
+          ],
+          "mwpm_errors": 795,
+          "mwpm_ler": 0.0159,
+          "mwpm_wilson95": [
+            0.01484017078802133,
+            0.017034209506005864
+          ],
+          "paired_neural_only_wrong": 305,
+          "paired_mwpm_only_wrong": 195,
+          "paired_both_wrong": 600
+        }
+      },
+      "seconds": 4685.4659284579975,
+      "process_peak_rss_bytes": 640401408
+    },
+    {
+      "model": "mlp",
+      "seed": 29,
+      "epochs": 100,
+      "best_epoch": 37,
+      "parameters": 12648449,
+      "sets": {
+        "selection": {
+          "shots": 50000,
+          "errors": 911,
+          "ler": 0.01822,
+          "wilson95": [
+            0.017084157690132346,
+            0.019429866143902807
+          ],
+          "mwpm_errors": 835,
+          "mwpm_ler": 0.0167,
+          "mwpm_wilson95": [
+            0.015613339573481214,
+            0.017860917803307345
+          ],
+          "paired_neural_only_wrong": 304,
+          "paired_mwpm_only_wrong": 228,
+          "paired_both_wrong": 607
+        },
+        "final": {
+          "shots": 50000,
+          "errors": 887,
+          "ler": 0.01774,
+          "wilson95": [
+            0.016619447553374748,
+            0.018934650031003582
+          ],
+          "mwpm_errors": 795,
+          "mwpm_ler": 0.0159,
+          "mwpm_wilson95": [
+            0.01484017078802133,
+            0.017034209506005864
+          ],
+          "paired_neural_only_wrong": 290,
+          "paired_mwpm_only_wrong": 198,
+          "paired_both_wrong": 597
+        }
+      },
+      "seconds": 5079.064711000014,
+      "process_peak_rss_bytes": 640401408
+    },
+    {
+      "model": "mlp",
+      "seed": 43,
+      "epochs": 100,
+      "best_epoch": 58,
+      "parameters": 12648449,
+      "sets": {
+        "selection": {
+          "shots": 50000,
+          "errors": 910,
+          "ler": 0.0182,
+          "wilson95": [
+            0.01706479050376319,
+            0.019409236403202936
+          ],
+          "mwpm_errors": 835,
+          "mwpm_ler": 0.0167,
+          "mwpm_wilson95": [
+            0.015613339573481214,
+            0.017860917803307345
+          ],
+          "paired_neural_only_wrong": 304,
+          "paired_mwpm_only_wrong": 229,
+          "paired_both_wrong": 606
+        },
+        "final": {
+          "shots": 50000,
+          "errors": 879,
+          "ler": 0.01758,
+          "wilson95": [
+            0.01646459244708752,
+            0.01876952972073854
+          ],
+          "mwpm_errors": 795,
+          "mwpm_ler": 0.0159,
+          "mwpm_wilson95": [
+            0.01484017078802133,
+            0.017034209506005864
+          ],
+          "paired_neural_only_wrong": 282,
+          "paired_mwpm_only_wrong": 198,
+          "paired_both_wrong": 597
+        }
+      },
+      "seconds": 4464.613451542013,
+      "process_peak_rss_bytes": 640401408
+    }
+  ]
+}
