@@ -14718,6 +14718,30 @@ Local serial service trace; published incremental latency is fixed.
 
 
 
+## [yan_joint_cycles.py](scripts/yan_joint_cycles.py)
+
+Joint integer feasibility for Yan et al. Table 2 MAC and cycle counts.
+
+### `ceildiv(a, b)`
+
+
+
+### `cycle_sum_range(cycles)`
+
+Integer sum of layer ceilings compatible with ±0.5 published cycle.
+
+### `allocation_search(caps, total, uses, targets, final)`
+
+Search exact retained-weight allocations and return a joint witness if found.
+
+### `cases(trace)`
+
+
+
+### `main()`
+
+
+
 ## [yan_large_compare.py](scripts/yan_large_compare.py)
 
 Compare Yan Fig. 3a only after all three Large training runs have stopped.
