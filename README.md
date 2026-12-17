@@ -16,7 +16,7 @@
 
 五个方向共登记 [70 篇论文](research/quantum-paper-lab/PAPERS.md)，**42 篇有仿真复现成果，其中 5 篇整篇达标、37 篇部分复现**。整篇达标要求模型、方法、基线、训练预算和结果选取规则与原文一致。部分复现按论文去重，下表的 36 篇加上单列的 [Sivak 等的图 5c](#图-5c-的规模效应)，每篇只算一次。公开实验数据的离线重算另列。
 
-历史运行记录覆盖 65 篇论文，包含整篇达标的 5 篇、运行了参考实现的 39 篇、跑通部分作者工程的 16 篇和跑通配套基线的 5 篇。其余 3 篇还缺实现条件，2 篇是背景或综述。可查阅 [620 条运行记录](research/quantum-paper-lab/catalog/runs.json)、[复算示例](research/quantum-paper-lab/docs/REPRODUCTION_DIAGNOSIS.md)和[外部依赖说明](SYNC_SCOPE.md)。
+历史运行记录覆盖 65 篇论文，包含整篇达标的 5 篇、运行了参考实现的 39 篇、跑通部分作者工程的 16 篇和跑通配套基线的 5 篇。其余 3 篇还缺实现条件，2 篇是背景或综述。可查阅 [621 条运行记录](research/quantum-paper-lab/catalog/runs.json)、[复算示例](research/quantum-paper-lab/docs/REPRODUCTION_DIAGNOSIS.md)和[外部依赖说明](SYNC_SCOPE.md)。
 
 ### 整篇仿真达标
 
@@ -386,7 +386,7 @@ MEK 图 8a 的逻辑门和 Deutsch 式（11）后的存在性结论得到验证�
 | --- | --- | --- |
 | [Lougovski 图 12 的完全可分混态](research/quantum-paper-lab/directions/control/W_TANGENT_COMPARISON.md) | 在输出端损耗模型中，R=0.2 的范围完全落入原图容差，R=0.6 至 0.9 的四点在范围外。 | 后续已完成另四点判断，损耗位置仍待确认。 |
 | [Zen 表 I 的 Shor 码](research/quantum-paper-lab/directions/qec/ZEN_SHOR_COMPARISON.md) | 8 份带标签电路均支持第 IV 节的逻辑轴，门数和报警辅助位数均与表 I 相同。 | 其余 10 份没有状态标签，论文两处轴定义仍冲突。 |
-| [Colmenarez 图 5a 与补图 S4](research/quantum-paper-lab/directions/qec/COLMENAREZ_MIRROR_COMPARISON.md) | 正式补图与预印本标记中心最大相对差 0.0317%。添加额外 Z 翻转后，X 基旋转 UEA 由首批 64/64 通过降至 1/64。 | 两基不能用同一比例追加共轭轴翻转，作者作图电路未确认。 [后续对照](research/quantum-paper-lab/directions/qec/COLMENAREZ_S4_REPEAT_COMPARISON.md)中，码距 7 两处新批进入原容差。合并不重叠计数后 S4 通过 361/362，旋转 ME 码距 11 仍超差。 [后续对照](research/quantum-paper-lab/directions/qec/COLMENAREZ_EXACT_COMPARISON.md)中，旋转 ME 码距 11 累计 177/6,000 万，每百万次比图高 1.55，仍超差。旋转 UEA 码距 7 双批的同率检验取决于原图分母。 |
+| [Colmenarez 图 5a 与补图 S4](research/quantum-paper-lab/directions/qec/COLMENAREZ_MIRROR_COMPARISON.md) | 正式补图与预印本标记中心最大相对差 0.0317%。添加额外 Z 翻转后，X 基旋转 UEA 由首批 64/64 通过降至 1/64。 | 两基不能用同一比例追加共轭轴翻转，作者作图电路未确认。 [后续对照](research/quantum-paper-lab/directions/qec/COLMENAREZ_S4_REPEAT_COMPARISON.md)中，码距 7 两处新批进入原容差。合并不重叠计数后 S4 通过 361/362，旋转 ME 码距 11 仍超差。 [后续对照](research/quantum-paper-lab/directions/qec/COLMENAREZ_EXACT_COMPARISON.md)中，旋转 ME 码距 11 累计 177/6,000 万，每百万次比图高 1.55，仍超差。旋转 UEA 码距 7 双批的同率检验取决于原图分母。 [后续对照](research/quantum-paper-lab/directions/qec/COLMENAREZ_RESIDUES_COMPARISON.md)中，按 4000 万次和相对读图误差 10⁻⁴，362 个加态区间中 105 个只允许 4 的倍数，257 个也允许其他余数。 |
 | [AtomMovr 图 5c 的双物种供需](research/quantum-paper-lab/directions/rearrangement/ATOMMOVR_REGIONS_COMPARISON.md) | 基线从失败变成功共 251 次，均伴随空位和最低外补数量增加。144 位点的成功率为 9.5%，作者为 6.3%。 | 作者逐次初态未取得，不能从分组推断失败原因。 |
 | [Zhang 图 19 的共同参数](research/quantum-paper-lab/directions/control/ZHANG_COUPLED_COMPARISON.md) | 在原光学参数与读图容差下，60 mW 的方块和三角要求的有效效率相差至少 0.005310。 | 图 10 的输入误差和非单位增益未纳入。 |
 | [Lahiri 表 I 的逻辑位串](research/quantum-paper-lab/directions/qec/LAHIRI_INCIDENCE_COMPARISON.md) | 144 个物理置换给出 36 个不同读数，最近的仍差 3 位。 | 作者有序逻辑基未取得，结论不涵盖只保持行空间的变换。 |

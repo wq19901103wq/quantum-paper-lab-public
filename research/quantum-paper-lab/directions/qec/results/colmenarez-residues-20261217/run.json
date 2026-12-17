@@ -1,0 +1,47 @@
+{
+  "experiment": {
+    "id": "qec-colmenarez-residues",
+    "direction": "qec",
+    "environment": ".venv",
+    "script": "scripts/colmenarez_residues.py",
+    "scope": "补图 S4 对应的加态读数在候选分母下的整数区间与余数"
+  },
+  "date": "2026-12-18",
+  "status": "passed",
+  "status_scope": "execution",
+  "exit_code": 0,
+  "paper_id": "arxiv:2601.05113",
+  "paper_reproduced": false,
+  "scope": "补图 S4 对应的加态读数在候选分母下的整数区间与余数",
+  "result": "按 4000 万次和相对读图误差 10⁻⁴，362 个加态区间中 105 个只允许 4 的倍数，257 个也允许其他余数。",
+  "limitations": "只用预印本图 5 加态坐标。候选分母、点内伯努利模型和条件概率不能确认作者预算或跨点独立性。",
+  "python": "3.11.15",
+  "dependencies": "Python standard library",
+  "command": [
+    "python3",
+    "-B",
+    "scripts/colmenarez_residues.py",
+    "--output",
+    "replay/colmenarez-residues/metrics.json"
+  ],
+  "test_command": [
+    "python3",
+    "-B",
+    "-m",
+    "unittest",
+    "discover",
+    "-s",
+    "tests",
+    "-p",
+    "test_colmenarez_residues.py"
+  ],
+  "reproduction_guide": "COLMENAREZ_RESIDUES_COMPARISON.md",
+  "sha256": {
+    "scripts/colmenarez_residues.py": "fb735423eb648823a75a811595f710b173865deb79000c55eb421488a1d004c7",
+    "tests/test_colmenarez_residues.py": "ffc521492a0f8d00127f94b2e3750f9d0dd35891141a213a3c6783ddcaac75c2",
+    "results/colmenarez-residues-20261217/comparison.csv": "f97188fb7121a1e9b75046046038af22fea8c72f696f9204308b2a0a7dd85d8b",
+    "results/colmenarez-residues-20261217/metrics.json": "cb76d88e37e3030c6405f650009e914ddadfccb4203124281d1797012e9fd73b",
+    "results/colmenarez-residues-20261217/protocol.md": "d9ec77c5612922864dac4cae6458383a15015747c1f6dfdd56c8ed790c6316eb",
+    "results/colmenarez-exact-20261217/comparison.csv": "ae76503f9addd66ce1c35d42bcf7165bcef3c899f35cdf739e6d18afc978bb66"
+  }
+}
