@@ -1,0 +1,91 @@
+{
+  "source": "Duan & Kimble, PRL 90, 253601 (2003), pp. 3–4; local version and formula references in DUAN_COMPARISON.md",
+  "scope": "Independent geometric waiting-time and pulse-budget calculation; quantiles and integer M optimization are local inferences, not paper claims.",
+  "detector_model": "Exact independent, equiprobable path occupancy count with both separable endpoints excluded, as in results/duan-20261214/metrics.json.",
+  "cases": [
+    {
+      "n": 10,
+      "m": 50,
+      "eta": 0.7,
+      "paper_mean_attempts": 56,
+      "paper_probability": 0.018,
+      "paper_total_time_ms": 1.0,
+      "models": {
+        "paper_formula": {
+          "success_probability_per_attempt": 0.017709210655219715,
+          "delta_probability_from_paper_print": -0.0002907893447802838,
+          "probability_at_least_one_success_by_paper_mean_attempts": 0.632341999038232,
+          "waiting_attempt_quantiles": {
+            "50": 39,
+            "90": 129,
+            "95": 168
+          }
+        },
+        "threshold_detector_path_count": {
+          "success_probability_per_attempt": 0.017722807525690783,
+          "delta_probability_from_paper_print": -0.0002771924743092159,
+          "probability_at_least_one_success_by_paper_mean_attempts": 0.6326268814454193,
+          "waiting_attempt_quantiles": {
+            "50": 39,
+            "90": 129,
+            "95": 168
+          }
+        }
+      },
+      "paper_formula_mean_attempts": 56.467790658148516,
+      "paper_formula_delta_mean_attempts_from_print": 0.46779065814851606,
+      "integer_m_optimum_using_paper_formula": {
+        "m": 26,
+        "success_probability": 0.011196133799999708,
+        "expected_pulses": 2322.2301969989567,
+        "search_stopped_at_m": 66,
+        "stopping_lower_bound_expected_pulses": 2336.487895263349,
+        "optimality_bound": "p(M) <= eta**N; for every later M, M/p(M) >= M/eta**N"
+      },
+      "optimal_expected_pulses_delta_from_paper_m": -501.1593359084691,
+      "optimal_expected_pulses_ratio_to_paper_m": 0.8224972749713381
+    },
+    {
+      "n": 5,
+      "m": 10,
+      "eta": 0.2,
+      "paper_mean_attempts": 5400,
+      "paper_probability": 0.00019,
+      "paper_total_time_ms": 20.0,
+      "models": {
+        "paper_formula": {
+          "success_probability_per_attempt": 0.00017442000000000005,
+          "delta_probability_from_paper_print": -1.5579999999999956e-05,
+          "probability_at_least_one_success_by_paper_mean_attempts": 0.6101332051475197,
+          "waiting_attempt_quantiles": {
+            "50": 3974,
+            "90": 13201,
+            "95": 17174
+          }
+        },
+        "threshold_detector_path_count": {
+          "success_probability_per_attempt": 0.00018000000000000004,
+          "delta_probability_from_paper_print": -9.999999999999972e-06,
+          "probability_at_least_one_success_by_paper_mean_attempts": 0.6217074687621347,
+          "waiting_attempt_quantiles": {
+            "50": 3851,
+            "90": 12791,
+            "95": 16642
+          }
+        }
+      },
+      "paper_formula_mean_attempts": 5733.287467033595,
+      "paper_formula_delta_mean_attempts_from_print": 333.287467033595,
+      "integer_m_optimum_using_paper_formula": {
+        "m": 7,
+        "success_probability": 0.00013400666389004585,
+        "expected_pulses": 52236.20823620822,
+        "search_stopped_at_m": 17,
+        "stopping_lower_bound_expected_pulses": 53124.999999999985,
+        "optimality_bound": "p(M) <= eta**N; for every later M, M/p(M) >= M/eta**N"
+      },
+      "optimal_expected_pulses_delta_from_paper_m": -5096.666434127728,
+      "optimal_expected_pulses_ratio_to_paper_m": 0.9111039440559441
+    }
+  ]
+}
