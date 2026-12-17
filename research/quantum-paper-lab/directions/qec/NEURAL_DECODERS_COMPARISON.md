@@ -79,6 +79,26 @@ python directions/qec/scripts/yan_decoder_tables.py \
   --output directions/qec/results/yan-tables-new
 ```
 
+## 图 3a 的 Large MLP，码距 3、训练 10 万条
+
+**图 3a 的 Large MLP 在码距 3、10 万训练样本下三次平均错误率为 1.82000%，原图约 1.67667%，相差 +0.14333 个百分点。同批 MWPM 为 1.6700%。二者同时落在预定的描述性范围内。** 按[图 3a 和表 4](https://raw.githubusercontent.com/mlresearch/v306/main/assets/yan26g/yan26g.pdf#page=7)用 1,024 隐藏宽度和六个残差块，从头训练 12,648,449 个参数。与同图 CNN 共用训练、选模和独立测试数据。三个已选模型各自在两套 50,000 条样本上重算，与保存的预测和 MWPM 基线逐条相同。
+
+| 初始化 | 轮数 | 选中轮次 | 选模错数 | 选模 LER | 独立测试错数 | 独立 LER |
+|---:|---:|---:|---:|---:|---:|---:|
+| 17 | 100 | 57 | 909 | 1.818% | 905 | 1.810% |
+| 29 | 100 | 37 | 911 | 1.822% | 887 | 1.774% |
+| 43 | 100 | 58 | 910 | 1.820% | 879 | 1.758% |
+
+原图最小至最大为 1.66200% 至 1.70399%，本次为 1.81800% 至 1.82200%，分别相差 +0.15600 和 +0.11801 个百分点。原图 MWPM 约 1.6600%，相差 +0.0100 个百分点。只用均值和 MWPM 判断相容，允许差分别为 0.24677 和 0.24555 个百分点。
+
+**三次选模错误率均高于原图最高点。** 本地三次范围宽 0.004 个百分点，原图约 0.04198 个百分点。均值满足事先的描述性误差范围，不能据此认为三次波动或图上误差棒也吻合。
+
+独立测试集平均 1.78067%，同期 MWPM 为 1.5900%，本次 MLP 高 0.19067 个百分点。按初始化 17、29、43 的次序，只有 MLP 出错的样本数分别是 305、290、282，只有 MWPM 出错的分别是 195、198、198。每次比较使用相同的输入和标签，三次的差值不能当成三套独立样本。见[配对计数](results/yan-mlp-large-d3-100k-20261217/records.json)。
+
+此前同格 Small 选模集均值为 1.81067%，本次 Large 减 Small 为 +0.00933 个百分点。三次共享样本，选模集准确率参与选轮。作者种子未知，库版本、设备与批内分段会影响数值和随机序列。范围仅限这一格。
+
+[协议和复跑](results/yan-mlp-large-d3-100k-20261217/protocol.md) · [图上差值](results/yan-mlp-large-d3-100k-20261217/comparison.csv) · [记录](results/yan-mlp-large-d3-100k-20261217/run.json) · [模型、计数和选轮](scripts/yan_mlp_large_compare.py)
+
 ## 此前的 MLP 训练条件
 
 **保留以下三次 Small MLP 实验，均不计入图 3a 的 Large 结果。** [出版版第 7 页图 3a](https://raw.githubusercontent.com/mlresearch/v306/main/assets/yan26g/yan26g.pdf#page=7)在全部训练规模上固定使用 Large。[第 17 页表 4](https://raw.githubusercontent.com/mlresearch/v306/main/assets/yan26g/yan26g.pdf#page=17)和[作者代码](https://github.com/GrahamYan/QEC-neural-decoder-benchmark/blob/aeca633b4c30022193dfe1b18a41e860d3496b87/qec_decoder/models.py#L97-L133)分别给出 Small、Large 的隐藏层宽度 512、1,024。旧运行的 `scope` 文本误把 Small 当作原图网格点，码距 5 的旧记录还沿用了码距 3 的描述。原文件保留，以下按各次 `signature` 的实际码距、样本量和宽度重算。[Large 3D-CNN 对照](YAN_CNN_COMPARISON.md#图-3a-的三维卷积网络与匹配基线)单列。
@@ -237,4 +257,4 @@ W8／W4 仅做逐输出通道对称权重量化（偏置与 BN 保持 FP32），
 
 ## 尚缺部分
 
-完整五模型／两种大小／四码距／四数据规模及三初始化扫描；目前保留三组 Small MLP 的三种子历史，图 3a 的 Large MLP 仍缺。原500万条QAT训练、PTQ校准、剪枝及低比特数值；Sycamore d3/d5预训练与微调；论文资源估计的软件对照。硬件搭建与板上运行不属于本任务。短试跑不登记为完成的论文结果。
+完整五模型／两种大小／四码距／四数据规模及三初始化扫描；目前保留三组 Small MLP 的三种子历史，图 3a 的 Large MLP 只对照了码距 3 训练 10 万条这一格。原500万条QAT训练、PTQ校准、剪枝及低比特数值；Sycamore d3/d5预训练与微调；论文资源估计的软件对照。硬件搭建与板上运行不属于本任务。短试跑不登记为完成的论文结果。

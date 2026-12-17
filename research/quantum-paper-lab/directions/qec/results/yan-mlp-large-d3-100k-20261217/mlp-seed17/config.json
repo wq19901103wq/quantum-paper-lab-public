@@ -1,0 +1,35 @@
+{
+  "train": {
+    "d": 3,
+    "r": 3,
+    "p": 0.005,
+    "train_size": 100000,
+    "ratio": 1.0,
+    "dropout": 0.1,
+    "weight_decay": 0.0001,
+    "epochs": 100,
+    "max_epochs": 150,
+    "batch_size": 16384,
+    "num_workers": 0,
+    "accumulation_steps": 2,
+    "lr": 0.0005,
+    "clip_grad": 1.0,
+    "patience": 10,
+    "min_delta": 1e-05,
+    "label_smoothing": 0.0,
+    "scheduler": {
+      "warmup_epochs": 5,
+      "decay_end_epoch": 80,
+      "min_lr": 1e-06
+    },
+    "save_dir": "model",
+    "log_dir": "logs"
+  },
+  "architecture": {
+    "hidden_dim": 1024,
+    "num_blocks": 6,
+    "ratio": 1.0,
+    "dropout": 0.1
+  },
+  "parameters": 12648449
+}

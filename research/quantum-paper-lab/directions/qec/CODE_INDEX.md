@@ -13050,6 +13050,38 @@ Audit the actual archived binary predictions before exporting small JSON totals.
 
 
 
+## [yan_mlp_large_compare.py](scripts/yan_mlp_large_compare.py)
+
+Yan et al. Fig. 3a, leftmost Large MLP diamond. Only compare completed runs.
+
+### `percentage(y)`
+
+
+
+### `compare(metric, local)`
+
+
+
+### `check_signature(sig)`
+
+
+
+### `evaluate(rows, seed, complete=True)`
+
+
+
+### `check_raw(folder, records, source)`
+
+Recompute predictions from the selected weights, labels and the shared circuit.
+
+### `check_raw.digest(content)`
+
+
+
+### `summarize(folder, source=None)`
+
+
+
 ## [yan_mlp_ptq.py](scripts/yan_mlp_ptq.py)
 
 Post-hoc W8/W4 weight PTQ and magnitude-pruning diagnostic for Yan MLP.

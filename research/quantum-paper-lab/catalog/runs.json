@@ -4694,6 +4694,16 @@
       "paper_reproduced": false
     },
     {
+      "id": "qec-yan-mlp-large-d3-100k",
+      "direction": "qec",
+      "title": "Yan 图 3a 的 Large MLP，同批样本与匹配解码基线",
+      "summary": "图 3a 的 Large MLP 在码距 3、10 万训练样本下三次平均错误率为 1.82000%，原图约 1.67667%，相差 +0.14333 个百分点。同批 MWPM 为 1.6700%。二者同时落在预定的描述性范围内。",
+      "limitations": "三次共享样本，选模集准确率参与选轮。作者种子未知，库版本、设备与批内分段会影响数值和随机序列。范围仅限这一格。",
+      "metrics_path": "directions/qec/results/yan-mlp-large-d3-100k-20261217/metrics.json",
+      "run_path": "directions/qec/results/yan-mlp-large-d3-100k-20261217/run.json",
+      "paper_reproduced": false
+    },
+    {
       "id": "qec-yan-mlp-ptq",
       "direction": "qec",
       "title": "Yan d3 MLP 权重量化与剪枝后处理诊断",
