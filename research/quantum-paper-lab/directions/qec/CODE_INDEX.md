@@ -5600,6 +5600,58 @@ Compare the entropy decomposition with two independent exact routines.
 
 
 
+## [fern_disk.py](scripts/fern_disk.py)
+
+Continuous disk-cap certificate for Fern et al., VI.A.1.
+
+### `dec(x)`
+
+
+
+### `down(x)`
+
+
+
+### `up(x)`
+
+
+
+### `radius_floor(v)`
+
+
+
+### `g(v, u)`
+
+
+
+### `advance(box, floor=Q(0))`
+
+
+
+### `tail(box)`
+
+
+
+### `trial(l, r, floor=Q(0), ceiling=Q(1))`
+
+
+
+### `cover(l, r, floor=Q(0), ceiling=Q(1), depth=0)`
+
+
+
+### `witness()`
+
+
+
+### `solve()`
+
+
+
+### `main()`
+
+
+
 ## [fern_dominant.py](scripts/fern_dominant.py)
 
 Fern & Whaley, Table I. Compare the named codes and separate order diagnostics.

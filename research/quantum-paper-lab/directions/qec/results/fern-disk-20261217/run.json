@@ -1,0 +1,48 @@
+{
+  "experiment": {
+    "id": "qec-fern-disk",
+    "direction": "qec",
+    "environment": ".venv",
+    "script": "scripts/fern_disk.py",
+    "scope": "核对 VI.A.1 的整个圆盘上 b≥0.927334 的七位 CSS 码收敛条件。"
+  },
+  "date": "2026-12-17",
+  "status": "passed",
+  "status_scope": "execution",
+  "exit_code": 0,
+  "paper_id": "arxiv:quant-ph/0409084",
+  "paper_reproduced": false,
+  "scope": "核对 VI.A.1 的整个圆盘上 b≥0.927334 的七位 CSS 码收敛条件。",
+  "result": "20 个有理区间箱和盘内反例把临界高度夹在 0.92733387157 到 0.92733387159，距原文至多 1.2843×10⁻⁷，达标。",
+  "limitations": "该结论针对二分量数学映射，未断言所有点对应物理信道，轴根等印数仍超差。",
+  "python": "3.11.15",
+  "dependencies": "Python standard library",
+  "command": [
+    "python3",
+    "-B",
+    "scripts/fern_disk.py",
+    "--output",
+    "replay/fern-disk/metrics.json"
+  ],
+  "test_command": [
+    "python3",
+    "-B",
+    "-m",
+    "unittest",
+    "discover",
+    "-s",
+    "tests",
+    "-p",
+    "test_fern_disk.py"
+  ],
+  "reproduction_guide": "FERN_DISK_COMPARISON.md",
+  "sha256": {
+    "scripts/fern_disk.py": "a176c57e464986b81ad7cf45bc1db37d44bbb9c5a30cf4b8d5cf9691acd80b6b",
+    "tests/test_fern_disk.py": "156a96b677a7434d551e2fa18664fd851cbf36667fa882849f345f183c77133f",
+    "results/fern-disk-20261217/comparison.csv": "d7771ab1d052abc6c756df2b31c7cdb5736ddf874fd890369402f8430256c41a",
+    "results/fern-disk-20261217/metrics.json": "f8d170af732d274966eea846258251d70a074cfdfaab438e6ffea0c6d6556add",
+    "results/fern-disk-20261217/protocol.md": "f1929815e9fb29cf58f8fa4f5ae20c34a8a44ff37b057cb8f5a94eb9115d6691",
+    "scripts/fern_css.py": "ea76dd16cd16fa321b2af9a3adc97878a02b621fc6e87bc0988a3f8c6f6f7fc6",
+    "scripts/fern_interval.py": "62c28942562fa23e053f33bf0351cee9e10b6281c3a2ddf6ba7734955ac9d378"
+  }
+}
