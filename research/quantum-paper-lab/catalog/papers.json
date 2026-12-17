@@ -2030,9 +2030,10 @@
         "rearrangement-atomflow-grid",
         "rearrangement-atomflow-queue",
         "rearrangement-atomflow-100mhz-cycles",
-        "rearrangement-astra-atomflow-review"
+        "rearrangement-astra-atomflow-review",
+        "rearrangement-atomflow-packets"
       ],
-      "implementation_summary": "作者11项C++功能测试通过；五组带暂存区图像填满目标，无暂存区16×16为89/96；CPU耗时与论文时序分别记录。图 8 的 88 个执行边界与 22 个输入时刻均在 1 像素内。慢速无等待，快速等待 21 次。两个版本均用 38 条指令完成中心 320 格，120 个占据位和 200 个空位都正确。图 8 执行边界 88/88 在一像素内。快速模型要把首条之后的生成速率提到 6.4604 倍才无等待。",
+      "implementation_summary": "作者11项C++功能测试通过；五组带暂存区图像填满目标，无暂存区16×16为89/96；CPU耗时与论文时序分别记录。图 8 的 88 个执行边界与 22 个输入时刻均在 1 像素内。慢速无等待，快速等待 21 次。两个版本均用 38 条指令完成中心 320 格，120 个占据位和 200 个空位都正确。图 8 执行边界 88/88 在一像素内。快速模型要把首条之后的生成速率提到 6.4604 倍才无等待。 图 8 按固定读包间隔推算通过 21/22 个边界。图 7 内侧暂存使外围差异从 27 格降至 7 格。",
       "document_ids": [
         "atomflow-comparison",
         "atomflow-timeline-comparison",
