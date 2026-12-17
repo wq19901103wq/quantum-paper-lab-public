@@ -4,7 +4,7 @@
 
 论文的公式和网络结构通常还不足以确定一次可重复的训练。版本、数值近似、输入信息、动作分布、训练预算和结果选取，都可能改变实际问题。公开源码的价值是把这些约定变得具体；前提是认清它究竟是本文作者实现、通用框架，还是只用于分析的 Notebook。
 
-截至 2026-12-17，本页按具体图和结论整理仿真经验。每个案例都链接到论文对照或运行记录。主题 ID 为 `reproduction-methods`。
+截至 2026-12-18，本页按具体图和结论整理仿真经验。每个案例都链接到论文对照或运行记录。主题 ID 为 `reproduction-methods`。
 
 ![论文与本地指标差得很远时，先查哪里？ 物理模型与可见信息，逐项比较动力学、噪声和策略输入 → 方法及预算，核对原训练、基线、初值和停止规则 → 同口径计分，按原文主指标与选模规则重读结果 → 回到具体运行，用配置、轨迹和失败例定位仍未解释的差异。](assets/guide-reproduction-diagnosis.svg)
 
@@ -16,11 +16,13 @@
 
 | 遇到的现象 | 先做什么 | 已知结果和判断范围 |
 |---|---|---|
+| 已有结果的论文从部分复现移到正在运行 | 按论文 ID 对比[累计清单](SIMULATION_PROGRESS.md)，再核对续跑前后达标图表与样本量 | GraphQEC 续算 BB144 时保留图 S1 的 28 项。[40 万次解码](../directions/qec/GRAPHQEC_BB144_COMPARISON.md)包含前期样本，不能再加一次。 |
+| 运行成功，数字却不合常理 | 用两个预期不同的输入检查数据列、单位、分母和端点 | [MEK](../directions/qec/MEK_FIXED_POINTS_COMPARISON.md)的原电路和替代电路误取同一列，导致漏根。[Fujii](../directions/control/FUJII_ERROR_BARS_COMPARISON.md)的标准误初稿被重复缩小。两处已修正。 |
 | 均值符合，误差棒不同 | [查每个种子的网络参数、选中轮次和独立测试](#模型与选模规则) | [Yan 图 3a](../directions/qec/results/yan-mlp-large-d3-100k-20261217/comparison.csv)的 Large MLP 均值高 0.143334 个百分点，在容差内。三次结果的范围仍与图示不同。小网络另存。 |
 | 临界值只差最后一位 | 写出输入量的单位、映射顺序，再代入印数两侧 | [Fern 的广义 Shor 码](../directions/qec/FERN_GENERALIZED_COMPARISON.md)在截断解释下四轴都相容，沿用半个末位判据时两轴通过。只凭印数无法确认作者怎样舍入。 |
 | 公式正确，峰位或折点仍偏离 | [分开看图上坐标、求解节点和画线规则](#仿真网格与原图读数) | [Birnbaum 补图 1](../directions/control/BIRNBAUM_GRID_COMPARISON.md)另算 75 个失谐，细网格只多通过一个透射点。[Shor–Smolin 图 3](../directions/qec/SHOR_SPLINE_COMPARISON.md)的样条能解释折点，不能改变原横坐标下的产率差。 |
-| 根区间很窄，换样本却有变化 | [分开估计数值精度和独立批次误差](#抽样精度和比较次数) | [Fern 五比特码](../directions/qec/FERN_FIVE_MC_COMPARISON.md)九格中四格点估计吻合，九格的三倍标准误都超限。 |
-| 多个实现符合一张图 | 去掉相同预测，核对试验次数、接受分母和双侧尾概率 | [Zen 图 9b](../directions/qec/ZEN_DISTINGUISH_COMPARISON.md)印刷门序已经包含在候选中。比较 20 点或 280 处，曲线 2 的判断不同。作者的作图文件仍不明。 |
+| 根区间很窄，换样本却有变化 | [分开估计数值精度和独立批次误差](#抽样精度和比较次数) | [Fern 五比特码首轮](../directions/qec/FERN_FIVE_MC_COMPARISON.md)九格的三倍标准误都超限。[扩大预算后](../directions/qec/FERN_FIVE_CELLS_COMPARISON.md)九格抽样精度均达标，五格同时符合印数。 |
+| 多个实现符合一张图 | 去掉相同预测，核对试验次数、接受分母和双侧尾概率 | [Zen 图 9b](../directions/qec/ZEN_DISTINGUISH_COMPARISON.md)印刷门序已经包含在候选中。比较 20 点或 280 处，曲线 2 的判断不同。将[384 个兼容组合](../directions/qec/ZEN_CURVE_CLASSES_COMPARISON.md)按全曲线去重，仍有 73 种，不能确定作者采用哪一种。 |
 | 高层组合太多，或需要覆盖连续输入 | [先证明归并不改变所求量，再查总权重或边界](#如何缩小枚举规模和证明边界) | [Steane 表 IV](../directions/qec/FERN_STEANE_BITS_COMPARISON.md)按后验和置换对称归并后覆盖 28⁷ 个组合。[Fern 等 VI.A.1](../directions/qec/FERN_DISK_COMPARISON.md)用有理区间逐箱覆盖圆盘内的目标区域，边界另用失败点限制。 |
 | 换一种约定就能命中印数 | [固定层级，先用对称性排查标签错误](#模型与选模规则) | [Fern 与 Whaley 表 I](../directions/qec/FERN_FRAMES_COMPARISON.md)在 648 个候选里有 16 种相容排列。多解只能缩小范围，保留原码序的判定。 |
 | 一个参数能解释单独一列 | [让同一参数同时满足全部约束](#同时核对多个约束) | [Duan–Kimble](../directions/control/DUAN_EFFICIENCY_COMPARISON.md)的概率和平均次数分别舍入。[AtomFlow 图 7](../directions/rearrangement/ATOMFLOW_EDGES_COMPARISON.md)还要满足逐行原子数守恒。 |
