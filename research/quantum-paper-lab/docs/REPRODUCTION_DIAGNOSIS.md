@@ -1537,6 +1537,8 @@ Fern 与 Whaley 第 7 页用物理熵为 1 固定输入，再算 5 in 16 的逻�
 
 ## 同时核对多个约束
 
+**相同阈值下的两种熵。** 初稿把给定的 10.963% 填入计算结果，产生没有比较意义的零差。已删去这一行，改为反解两个物理熵的允许区间。单轴后验只有在两轴独立、同分布且综合征可分解时才能乘二。用它重算表 IV 的前两级可验证分解，无法据此确定极限。 [原文对照](../directions/qec/FERN_PHASE_COMPARISON.md) · [逐项差值](../directions/qec/results/fern-phase-20261217/comparison.csv)
+
 **BDSW 五对电路。** 按复合门数找到电路后再拆门，无法判断拆分后的最低成本。把成本加到每条边，分别按两个优先级搜索，就能分清 10 步与 6 个 BXOR 不能同时实现。用复振幅检查发现恢复位序互换会使两条电路分别漏掉 6 和 10 种输入。 [原文对照](../directions/qec/BDSW_COST_COMPARISON.md) · [逐项差值](../directions/qec/results/bdsw-cost-20261217/comparison.csv)
 
 **Duan 与 Kimble 的探测效率。** 概率与平均次数互为倒数，印数却各自舍入。先把次数区间取倒数并逆转端点，再与概率区间求交。五原子原文式及占用计数在标称效率下都超差。初稿把概率反推的脉宽标为次数反推，逐式核算后已分列两组数值。 [原文对照](../directions/control/DUAN_EFFICIENCY_COMPARISON.md) · [逐项差值](../directions/control/results/duan-efficiency-20261217/comparison.csv)

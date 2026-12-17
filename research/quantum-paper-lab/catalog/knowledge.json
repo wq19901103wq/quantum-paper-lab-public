@@ -7028,6 +7028,17 @@
         "noise-qec",
         "reproduction-methods"
       ]
+    },
+    {
+      "id": "fern-phase-comparison",
+      "path": "directions/qec/FERN_PHASE_COMPARISON.md",
+      "title": "Fern 的 Steane 码，纯相位噪声与独立翻转的熵",
+      "category": "implementation",
+      "summary": "用纯相位的单轴后验独立核对表 IV 第一级与第二级，检查第 IX 节两个物理熵的舍入范围。",
+      "topic_ids": [
+        "noise-qec",
+        "reproduction-methods"
+      ]
     }
   ],
   "search_goal_groups": [
@@ -11024,7 +11035,8 @@
         "fern-disk-comparison",
         "fern-steane-high-comparison",
         "fern-frames-comparison",
-        "shor-dashes-comparison"
+        "shor-dashes-comparison",
+        "fern-phase-comparison"
       ],
       "relations": [
         {
@@ -11871,6 +11883,11 @@
           "catalog": "runs",
           "id": "qec-shor-dashes",
           "reason": "比较图 3 的 409 个虚线中点与两种起点下的有序限幅样条。"
+        },
+        {
+          "catalog": "runs",
+          "id": "qec-fern-phase",
+          "reason": "用纯相位的单轴后验独立核对表 IV 第一级与第二级，检查第 IX 节两个物理熵的舍入范围。"
         }
       ]
     },
@@ -13610,7 +13627,8 @@
         "fern-steane-high-comparison",
         "fern-frames-comparison",
         "boozer-long-comparison",
-        "shor-dashes-comparison"
+        "shor-dashes-comparison",
+        "fern-phase-comparison"
       ],
       "relations": [
         {
@@ -15147,6 +15165,11 @@
           "catalog": "runs",
           "id": "qec-shor-dashes",
           "reason": "比较图 3 的 409 个虚线中点与两种起点下的有序限幅样条。"
+        },
+        {
+          "catalog": "runs",
+          "id": "qec-fern-phase",
+          "reason": "用纯相位的单轴后验独立核对表 IV 第一级与第二级，检查第 IX 节两个物理熵的舍入范围。"
         }
       ]
     },
@@ -32950,7 +32973,8 @@
         "fern-third-comparison",
         "fern-five-mc-comparison",
         "fern-steane-bits-comparison",
-        "fern-steane-high-comparison"
+        "fern-steane-high-comparison",
+        "fern-phase-comparison"
       ],
       "version": "arXiv:quant-ph/0703258v3，2008-02-27",
       "reading_level": "selected-sections",
