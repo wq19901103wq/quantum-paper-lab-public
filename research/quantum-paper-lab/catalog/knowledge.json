@@ -7442,6 +7442,17 @@
         "noise-qec",
         "reproduction-methods"
       ]
+    },
+    {
+      "id": "bdsw-alice-comparison",
+      "path": "directions/qec/BDSW_ALICE_COMPARISON.md",
+      "title": "BDSW 双侧预共享辅助串振幅",
+      "category": "implementation",
+      "summary": "按图 18 和表 3 检查 16 种预共享辅助串、16 种错误和全部测量分支的逻辑振幅。",
+      "topic_ids": [
+        "noise-qec",
+        "reproduction-methods"
+      ]
     }
   ],
   "search_goal_groups": [
@@ -11483,7 +11494,8 @@
         "fern-outer-tail-comparison",
         "zen-recovery-space-comparison",
         "colmenarez-residues-comparison",
-        "smith-transitions-comparison"
+        "smith-transitions-comparison",
+        "bdsw-alice-comparison"
       ],
       "relations": [
         {
@@ -12475,6 +12487,11 @@
           "catalog": "runs",
           "id": "qec-smith-transitions",
           "reason": "图 1 两种噪声比值下的最优重复码长度切换和图注估算"
+        },
+        {
+          "catalog": "runs",
+          "id": "qec-bdsw-alice",
+          "reason": "按图 18 和表 3 检查 16 种预共享辅助串、16 种错误和全部测量分支的逻辑振幅。"
         }
       ]
     },
@@ -14257,7 +14274,8 @@
         "boozer-overlap-comparison",
         "w-common-angle-comparison",
         "colmenarez-residues-comparison",
-        "smith-transitions-comparison"
+        "smith-transitions-comparison",
+        "bdsw-alice-comparison"
       ],
       "relations": [
         {
@@ -15979,6 +15997,11 @@
           "catalog": "runs",
           "id": "qec-smith-transitions",
           "reason": "图 1 两种噪声比值下的最优重复码长度切换和图注估算"
+        },
+        {
+          "catalog": "runs",
+          "id": "qec-bdsw-alice",
+          "reason": "按图 18 和表 3 检查 16 种预共享辅助串、16 种错误和全部测量分支的逻辑振幅。"
         }
       ]
     },
@@ -33616,7 +33639,8 @@
         "bdsw-frames-comparison",
         "bdsw-logical-comparison",
         "bdsw-cost-comparison",
-        "bdsw-switches-comparison"
+        "bdsw-switches-comparison",
+        "bdsw-alice-comparison"
       ],
       "version": "arXiv:quant-ph/9604024v2，1996-08-08",
       "reading_level": "selected-sections",

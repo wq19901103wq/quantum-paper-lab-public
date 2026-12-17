@@ -988,6 +988,42 @@ Unified node list.  D0 starts at the log-frame cutoff.
 
 
 
+## [bdsw_alice.py](scripts/bdsw_alice.py)
+
+Exhaustive BDSW bilateral-ancilla amplitude simulation (stdlib only).
+
+### `distance(a, b)`
+
+
+
+### `transpose_encode(v)`
+
+
+
+### `encode(a, bit)`
+
+
+
+### `errors()`
+
+
+
+### `pauli_label(label)`
+
+
+
+### `fidelity(ks, labels)`
+
+
+
+### `evaluate()`
+
+
+
+### `run(path)`
+
+
+
 ## [bdsw_codewords.py](scripts/bdsw_codewords.py)
 
 BDSW v2 Eqs. (79), (89)--(92), using the Fig.18 gate transcription.
