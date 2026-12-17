@@ -1,0 +1,462 @@
+{
+  "paper": "Shor & Smolin, arXiv:quant-ph/9604006v2, Table II p.11",
+  "source_url": "https://arxiv.org/pdf/quant-ph/9604006v2#page=11",
+  "model_source": "Table I recursion in scripts/shor_smolin.py",
+  "tolerance_fidelity_absolute": 5e-05,
+  "method": "Invert each closed fidelity band, then maximize overlap of per-row yield intervals with one constant D; separately maximize overlap under one common kD.",
+  "precision": {
+    "bisection_iterations": 60,
+    "endpoint_comparison_epsilon": 0
+  },
+  "optimization": {
+    "max_rows": 11,
+    "best_intervals": [
+      {
+        "yield_low": 9.507844410571277e-07,
+        "yield_high": 1.469814792542934e-06,
+        "rows": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          7,
+          8,
+          10,
+          11,
+          12,
+          13
+        ]
+      }
+    ],
+    "chosen_rows": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      7,
+      8,
+      10,
+      11,
+      12,
+      13
+    ],
+    "excluded_rows": [
+      6,
+      9,
+      14
+    ],
+    "minimum_incompatible_instances": [
+      [
+        5,
+        6
+      ],
+      [
+        6,
+        9
+      ],
+      [
+        6,
+        10
+      ],
+      [
+        6,
+        11
+      ],
+      [
+        6,
+        12
+      ],
+      [
+        6,
+        13
+      ],
+      [
+        6,
+        14
+      ],
+      [
+        8,
+        14
+      ],
+      [
+        9,
+        12
+      ],
+      [
+        9,
+        13
+      ],
+      [
+        9,
+        14
+      ],
+      [
+        11,
+        14
+      ],
+      [
+        13,
+        14
+      ]
+    ],
+    "zero_yield_rows": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      7,
+      10,
+      12,
+      14
+    ]
+  },
+  "block_optimization": {
+    "max_rows": 11,
+    "best_intervals": [
+      {
+        "trunc_low": 1.0458628851628404e-05,
+        "trunc_high": 1.3282763360100702e-05,
+        "rows": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          7,
+          8,
+          10,
+          11,
+          12,
+          13
+        ]
+      }
+    ],
+    "chosen_rows": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      7,
+      8,
+      10,
+      11,
+      12,
+      13
+    ],
+    "excluded_rows": [
+      6,
+      9,
+      14
+    ],
+    "minimum_incompatible_instances": [
+      [
+        5,
+        6
+      ],
+      [
+        5,
+        9
+      ],
+      [
+        6,
+        10
+      ],
+      [
+        6,
+        11
+      ],
+      [
+        6,
+        12
+      ],
+      [
+        6,
+        13
+      ],
+      [
+        6,
+        14
+      ],
+      [
+        8,
+        14
+      ],
+      [
+        9,
+        12
+      ],
+      [
+        9,
+        14
+      ],
+      [
+        11,
+        14
+      ],
+      [
+        13,
+        14
+      ]
+    ],
+    "zero_yield_rows": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      7,
+      10,
+      12,
+      14
+    ]
+  },
+  "rows": [
+    {
+      "k": 1,
+      "f_table": 0.8107,
+      "f_low": 0.81065,
+      "f_high": 0.81075,
+      "yield_low": 0.0,
+      "yield_high": 0.00014596788677889716,
+      "raw_yield_low": -0.00022237773808209127,
+      "raw_yield_high": 0.00014596788677889716,
+      "trunc_low": 0.0,
+      "trunc_high": 0.00014596788677889716,
+      "baseline": true,
+      "yield_at_table": -3.821667662307071e-05,
+      "calculated_threshold": 0.8107103750847682,
+      "threshold_delta": 1.0375084768199372e-05,
+      "positive_at_table": false
+    },
+    {
+      "k": 2,
+      "f_table": 0.8115,
+      "f_low": 0.81145,
+      "f_high": 0.81155,
+      "yield_low": 0.0,
+      "yield_high": 0.00014471222697237662,
+      "raw_yield_low": -5.292894164199424e-05,
+      "raw_yield_high": 0.00014471222697237662,
+      "trunc_low": 0.0,
+      "trunc_high": 0.00028942445394475325,
+      "baseline": false,
+      "yield_at_table": 4.588560411450393e-05,
+      "calculated_threshold": 0.8114767827186338,
+      "threshold_delta": -2.3217281366227915e-05,
+      "positive_at_table": true
+    },
+    {
+      "k": 3,
+      "f_table": 0.8099,
+      "f_low": 0.80985,
+      "f_high": 0.80995,
+      "yield_low": 0.0,
+      "yield_high": 9.349827625774558e-05,
+      "raw_yield_low": -2.34754033755132e-05,
+      "raw_yield_high": 9.349827625774558e-05,
+      "trunc_low": 0.0,
+      "trunc_high": 0.0002804948287732367,
+      "baseline": false,
+      "yield_at_table": 3.500754503297602e-05,
+      "calculated_threshold": 0.8098700710967113,
+      "threshold_delta": -2.9928903288678477e-05,
+      "positive_at_table": true
+    },
+    {
+      "k": 4,
+      "f_table": 0.8101,
+      "f_low": 0.81005,
+      "f_high": 0.81015,
+      "yield_low": 0.0,
+      "yield_high": 3.1841907767976574e-05,
+      "raw_yield_low": -3.883940205018366e-05,
+      "raw_yield_high": 3.1841907767976574e-05,
+      "trunc_low": 0.0,
+      "trunc_high": 0.0001273676310719063,
+      "baseline": false,
+      "yield_at_table": -3.5013544916195904e-06,
+      "calculated_threshold": 0.8101049536843119,
+      "threshold_delta": 4.953684311859163e-06,
+      "positive_at_table": false
+    },
+    {
+      "k": 5,
+      "f_table": 0.8096,
+      "f_low": 0.80955,
+      "f_high": 0.80965,
+      "yield_low": 0.0,
+      "yield_high": 2.6565526720201403e-06,
+      "raw_yield_low": -4.0972389963433994e-05,
+      "raw_yield_high": 2.6565526720201403e-06,
+      "trunc_low": 0.0,
+      "trunc_high": 1.3282763360100702e-05,
+      "baseline": false,
+      "yield_at_table": -1.9159677803193276e-05,
+      "calculated_threshold": 0.80964391195371,
+      "threshold_delta": 4.3911953710007445e-05,
+      "positive_at_table": false
+    },
+    {
+      "k": 6,
+      "f_table": 0.81,
+      "f_low": 0.8099500000000001,
+      "f_high": 0.81005,
+      "yield_low": 1.0109536679255479e-05,
+      "yield_high": 3.73148600181783e-05,
+      "raw_yield_low": 1.0109536679255479e-05,
+      "raw_yield_high": 3.73148600181783e-05,
+      "trunc_low": 6.065722007553287e-05,
+      "trunc_high": 0.00022388916010906978,
+      "baseline": false,
+      "yield_at_table": 2.371096310675262e-05,
+      "calculated_threshold": 0.8099128306078063,
+      "threshold_delta": -8.716939219377551e-05,
+      "positive_at_table": true
+    },
+    {
+      "k": 7,
+      "f_table": 0.8098,
+      "f_low": 0.80975,
+      "f_high": 0.80985,
+      "yield_low": 0.0,
+      "yield_high": 1.4096036813317423e-05,
+      "raw_yield_low": -2.9870274666102655e-06,
+      "raw_yield_high": 1.4096036813317423e-05,
+      "trunc_low": 0.0,
+      "trunc_high": 9.867225769322197e-05,
+      "baseline": false,
+      "yield_at_table": 5.553661767703539e-06,
+      "calculated_threshold": 0.8097674881607226,
+      "threshold_delta": -3.251183927732715e-05,
+      "positive_at_table": true
+    },
+    {
+      "k": 8,
+      "f_table": 0.8101,
+      "f_low": 0.81005,
+      "f_high": 0.81015,
+      "yield_low": 9.360469999109e-07,
+      "yield_high": 1.173615518662574e-05,
+      "raw_yield_low": 9.360469999109e-07,
+      "raw_yield_high": 1.173615518662574e-05,
+      "trunc_low": 7.4883759992872e-06,
+      "trunc_high": 9.388924149300593e-05,
+      "baseline": false,
+      "yield_at_table": 6.335506484336784e-06,
+      "calculated_threshold": 0.8100413309127288,
+      "threshold_delta": -5.866908727125697e-05,
+      "positive_at_table": true
+    },
+    {
+      "k": 9,
+      "f_table": 0.8101,
+      "f_low": 0.81005,
+      "f_high": 0.81015,
+      "yield_low": 2.09158661116741e-06,
+      "yield_high": 8.937253915992156e-06,
+      "raw_yield_low": 2.09158661116741e-06,
+      "raw_yield_high": 8.937253915992156e-06,
+      "trunc_low": 1.882427950050669e-05,
+      "trunc_high": 8.04352852439294e-05,
+      "baseline": false,
+      "yield_at_table": 5.514012608028492e-06,
+      "calculated_threshold": 0.8100194370771705,
+      "threshold_delta": -8.056292282954125e-05,
+      "positive_at_table": true
+    },
+    {
+      "k": 10,
+      "f_table": 0.8103,
+      "f_low": 0.81025,
+      "f_high": 0.81035,
+      "yield_low": 0.0,
+      "yield_high": 2.941292721814204e-06,
+      "raw_yield_low": -1.4190342392694788e-06,
+      "raw_yield_high": 2.941292721814204e-06,
+      "trunc_low": 0.0,
+      "trunc_high": 2.9412927218142038e-05,
+      "baseline": false,
+      "yield_at_table": 7.608443747142423e-07,
+      "calculated_threshold": 0.8102825499508675,
+      "threshold_delta": -1.7450049132561318e-05,
+      "positive_at_table": true
+    },
+    {
+      "k": 11,
+      "f_table": 0.8104,
+      "f_low": 0.81035,
+      "f_high": 0.81045,
+      "yield_low": 9.507844410571277e-07,
+      "yield_high": 3.730431935497239e-06,
+      "raw_yield_low": 9.507844410571277e-07,
+      "raw_yield_high": 3.730431935497239e-06,
+      "trunc_low": 1.0458628851628404e-05,
+      "trunc_high": 4.103475129046963e-05,
+      "baseline": false,
+      "yield_at_table": 2.340412589598515e-06,
+      "calculated_threshold": 0.8103157818927573,
+      "threshold_delta": -8.421810724268397e-05,
+      "positive_at_table": true
+    },
+    {
+      "k": 12,
+      "f_table": 0.8106,
+      "f_low": 0.81055,
+      "f_high": 0.81065,
+      "yield_low": 0.0,
+      "yield_high": 1.5618763379484275e-06,
+      "raw_yield_low": -2.174711110821311e-07,
+      "raw_yield_high": 1.5618763379484275e-06,
+      "trunc_low": 0.0,
+      "trunc_high": 1.874251605538113e-05,
+      "baseline": false,
+      "yield_at_table": 6.720666932413799e-07,
+      "calculated_threshold": 0.8105622252328337,
+      "threshold_delta": -3.777476716626538e-05,
+      "positive_at_table": true
+    },
+    {
+      "k": 13,
+      "f_table": 0.8107,
+      "f_low": 0.81065,
+      "f_high": 0.81075,
+      "yield_low": 3.31540482443839e-07,
+      "yield_high": 1.469814792542934e-06,
+      "raw_yield_low": 3.31540482443839e-07,
+      "raw_yield_high": 1.469814792542934e-06,
+      "trunc_low": 4.310026271769907e-06,
+      "trunc_high": 1.910759230305814e-05,
+      "baseline": false,
+      "yield_at_table": 9.00584798265628e-07,
+      "calculated_threshold": 0.8106208611756376,
+      "threshold_delta": -7.913882436239028e-05,
+      "positive_at_table": true
+    },
+    {
+      "k": 14,
+      "f_table": 0.8108,
+      "f_low": 0.81075,
+      "f_high": 0.81085,
+      "yield_low": 0.0,
+      "yield_high": 7.17374729461032e-09,
+      "raw_yield_low": -7.234733924959309e-07,
+      "raw_yield_high": 7.17374729461032e-09,
+      "trunc_low": 0.0,
+      "trunc_high": 1.0043246212454449e-07,
+      "baseline": false,
+      "yield_at_table": -3.5821311605843675e-07,
+      "calculated_threshold": 0.8108490185028145,
+      "threshold_delta": 4.9018502814579534e-05,
+      "positive_at_table": false
+    }
+  ],
+  "limitations": [
+    "The common positive yield and continuous truncation parameter are diagnostic assumptions, not a mechanism or selection rule stated in the paper.",
+    "The old fidelity tolerance bounds table-value intervals; it does not establish authors' internal precision.",
+    "Double precision endpoint calculations; no statistical uncertainty is modeled."
+  ]
+}

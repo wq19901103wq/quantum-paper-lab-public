@@ -12047,6 +12047,26 @@ the Haar second moment for these density-matrix twirls.
 
 
 
+## [shor_yield_floor.py](scripts/shor_yield_floor.py)
+
+Invert Shor–Smolin Table II fidelity bands to a common positive yield.
+
+### `row_intervals()`
+
+
+
+### `solve(rows, key='yield')`
+
+Maximum overlap for one strictly positive floor, including ties.
+
+### `run()`
+
+
+
+### `main()`
+
+
+
 ## [sivak_allocation.py](scripts/sivak_allocation.py)
 
 Frozen embedded Fig.5c binomial allocation diagnostic; standard library only.

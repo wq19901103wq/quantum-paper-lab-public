@@ -7542,6 +7542,17 @@
         "noise-qec",
         "reproduction-methods"
       ]
+    },
+    {
+      "id": "shor-yield-floor-comparison",
+      "path": "directions/qec/SHOR_YIELD_FLOOR_COMPARISON.md",
+      "title": "Shor–Smolin 表 II：共同最小可辨产率",
+      "category": "implementation",
+      "summary": "按表 I 的条件熵分别反演表 II 每输入对、每块的共同正产率下限。",
+      "topic_ids": [
+        "noise-qec",
+        "reproduction-methods"
+      ]
     }
   ],
   "search_goal_groups": [
@@ -11596,7 +11607,8 @@
         "yan-joint-cycles-comparison",
         "smith-lengths-comparison",
         "fern-css-region-comparison",
-        "fern-two-tail-comparison"
+        "fern-two-tail-comparison",
+        "shor-yield-floor-comparison"
       ],
       "relations": [
         {
@@ -12623,6 +12635,11 @@
           "catalog": "runs",
           "id": "qec-fern-two-tail",
           "reason": "表 VII 双 Pauli 信道的五位内码固定，比较相位翻转外码长 1 至 512 的阈值。"
+        },
+        {
+          "catalog": "runs",
+          "id": "qec-shor-yield-floor",
+          "reason": "按表 I 的条件熵分别反演表 II 每输入对、每块的共同正产率下限。"
         }
       ]
     },
@@ -14414,7 +14431,8 @@
         "smith-lengths-comparison",
         "fern-css-region-comparison",
         "duan-endpoints-comparison",
-        "fern-two-tail-comparison"
+        "fern-two-tail-comparison",
+        "shor-yield-floor-comparison"
       ],
       "relations": [
         {
@@ -16181,6 +16199,11 @@
           "catalog": "runs",
           "id": "qec-fern-two-tail",
           "reason": "表 VII 双 Pauli 信道的五位内码固定，比较相位翻转外码长 1 至 512 的阈值。"
+        },
+        {
+          "catalog": "runs",
+          "id": "qec-shor-yield-floor",
+          "reason": "按表 I 的条件熵分别反演表 II 每输入对、每块的共同正产率下限。"
         }
       ]
     },
@@ -34082,7 +34105,8 @@
         "shor-twirl-comparison",
         "shor-order-comparison",
         "shor-bisection-comparison",
-        "shor-envelope-comparison"
+        "shor-envelope-comparison",
+        "shor-yield-floor-comparison"
       ],
       "version": "arXiv:quant-ph/9604006v2，1996-04-12",
       "reading_level": "selected-sections",

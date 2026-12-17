@@ -1,0 +1,48 @@
+{
+  "experiment": {
+    "id": "qec-shor-yield-floor",
+    "direction": "qec",
+    "environment": ".venv",
+    "script": "scripts/shor_yield_floor.py",
+    "scope": "按表 I 的条件熵分别反演表 II 每输入对、每块的共同正产率下限。"
+  },
+  "date": "2026-12-18",
+  "status": "passed",
+  "status_scope": "execution",
+  "exit_code": 0,
+  "paper_id": "arxiv:quant-ph/9604006",
+  "paper_reproduced": false,
+  "scope": "按表 I 的条件熵分别反演表 II 每输入对、每块的共同正产率下限。",
+  "result": "零产率阈值命中 9/14 行。每对或每块共用一个正下限时各最多解释 11/14 行，均缺 k=6、9、14。",
+  "limitations": "原文没有说明是否设过正下限，保留零产率判定。",
+  "python": "3.11.15",
+  "dependencies": "Python standard library",
+  "command": [
+    "python3",
+    "-B",
+    "scripts/shor_yield_floor.py",
+    "--output",
+    "replay/shor-yield-floor/metrics.json"
+  ],
+  "test_command": [
+    "python3",
+    "-B",
+    "-m",
+    "unittest",
+    "discover",
+    "-s",
+    "tests",
+    "-p",
+    "test_shor_yield_floor.py"
+  ],
+  "reproduction_guide": "SHOR_YIELD_FLOOR_COMPARISON.md",
+  "sha256": {
+    "scripts/shor_yield_floor.py": "79054fc689ba41da0c171341552eccac6c8c681995faa82d8894d8f613482a47",
+    "tests/test_shor_yield_floor.py": "0d3bc7a29157a5a166fa5d82698f1af145e345d7d041799641e4f5ef5ac97793",
+    "results/shor-yield-floor-20261218/comparison.csv": "2b49edf9759ecb6b23ed3e6802e065b93c55f56e6b7920f4a5a302ed7d4c96da",
+    "results/shor-yield-floor-20261218/metrics.json": "9eb7e15900e26ce56088abfa50ce817e22851e34efcb7c2c90f2071431d5dfbf",
+    "results/shor-yield-floor-20261218/protocol.md": "98d3353042a1d7c32ddef2cbdf68fbe3e8865f143b39b7db3ee48de38508c5b8",
+    "scripts/shor_smolin.py": "5745b1dc36ddb61f99be0e47d263f2ad4c716a76939701317b92bc10c2f7033a"
+  },
+  "source_pdf_sha256": "7e4931962241af7ad0efa30807d2903a964d8e0a058a44b98571e68f7d828a0e"
+}
