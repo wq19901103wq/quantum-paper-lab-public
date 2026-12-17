@@ -1,6 +1,6 @@
 # 逐篇实现清单
 
-共 70 篇，619 项运行记录（含本地模拟与分析）；完整复现 5 篇。
+共 70 篇，620 项运行记录（含本地模拟与分析）；完整复现 5 篇。
 
 查跨方向的论文、方法和原文，可打开 [AI × 量子计算逐篇书目](docs/AI_QUANTUM_PAPERS.md)。本表按实现登记统计。
 
@@ -12,7 +12,7 @@
 | --- | ---: | --- |
 | [原子重排](directions/rearrangement/PAPERS.md) | 10 | 85 项运行记录；完整复现 0 篇 |
 | [成像、光镊生成与读出](directions/imaging-readout/PAPERS.md) | 7 | 48 项运行记录；完整复现 0 篇 |
-| [实验控制与自动优化](directions/control/PAPERS.md) | 28 | 215 项运行记录；完整复现 1 篇 |
+| [实验控制与自动优化](directions/control/PAPERS.md) | 28 | 216 项运行记录；完整复现 1 篇 |
 | [纠错与神经解码](directions/qec/PAPERS.md) | 23 | 258 项运行记录；完整复现 4 篇 |
 | [编译与调度](directions/compilation/PAPERS.md) | 2 | 13 项运行记录；完整复现 0 篇 |
 
@@ -229,6 +229,7 @@
 - [Lougovski 等图 12 的非等幅网络](directions/control/results/w-asymmetric-20261215/metrics.json)：图 12 的三个 1+3 点均有可达态，与原图相差 +0.00703 至 +0.01421，在 ±0.02 内。 限制：结论限于输出端损耗，完全可分混态和损耗位置待查。
 - [Lougovski 图 12，R=0.5 完全可分混态全局证书](directions/control/results/w-certificate-20261217/metrics.json)：R=0.5 的 Δ 至少为 0.3523，高于图示容差上端 0.00033228。九点合计三处相容、六处排除。 限制：限输出端损耗及大真空根，不确定精确最小值。
 - [Lougovski 图 12 的完全可分混态](directions/control/results/w-cohorts-20261216/metrics.json)：四个未决点中，R=0.3 和 0.4 与原图相容，R=0.1 排除。按输出端单臂损耗模型，九点合计三处相容、五处排除、一处未决。 限制：R=0.5 的可行上界仍比容差上端高约 0.000455，损耗接法未确认。
+- [Lougovski 图 11、12 的共同分束器角度零点偏移](directions/control/results/w-common-angle-20261217/metrics.json)：图 11 和 12 印刷反射率仅通过 2/12。共同角度偏移取 0.029460 至 0.049753 rad 时 12 点可同时满足容差。 限制：共同偏移只诊断输出端 2+2 模型。原文没有给出这一偏移。
 - [Lougovski 等图 12 的混态](directions/control/results/w-direction-20261215/metrics.json)：九点都有可行上界。前三点下界提高了 0.007821、0.005973 和 0.001621。 限制：输出端损耗假设下，九个最小值的范围仍无法确定是否符合原图容差。
 - [Lougovski 等图 12 的可分态](directions/control/results/w-dual-20261215/metrics.json)：9 点的可行上界全部收紧，R=0.1 时降低 0.002218。 限制：九个最小值的上下界仍未全部落入各自的 ±0.02 容差带。
 - [Lougovski 图 12 的混态下界](directions/control/results/w-envelope-20261215/metrics.json)：九个点中三点的下界提高。R=0.9 时下界为 0.03970，比原图中心高 0.00716。 限制：输出损耗假设下的九个最小值都未确定到原图容差。

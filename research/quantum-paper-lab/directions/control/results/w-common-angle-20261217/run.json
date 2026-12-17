@@ -1,0 +1,49 @@
+{
+  "experiment": {
+    "id": "control-w-common-angle",
+    "direction": "control",
+    "environment": ".deps/bk98",
+    "script": "scripts/w_common_angle.py",
+    "scope": "图 11 和 12 输出端模型的共同角度偏移可行区间"
+  },
+  "date": "2026-12-18",
+  "status": "passed",
+  "status_scope": "execution",
+  "exit_code": 0,
+  "paper_id": "doi:10.1088/1367-2630/11/6/063029",
+  "paper_reproduced": false,
+  "scope": "图 11 和 12 输出端模型的共同角度偏移可行区间",
+  "result": "图 11 和 12 印刷反射率仅通过 2/12。共同角度偏移取 0.029460 至 0.049753 rad 时 12 点可同时满足容差。",
+  "limitations": "共同偏移只诊断输出端 2+2 模型。原文没有给出这一偏移。",
+  "python": "3.11.15",
+  "dependencies": "Python standard library",
+  "command": [
+    "python3",
+    "-B",
+    "scripts/w_common_angle.py",
+    "--output",
+    "replay/w-common-angle/metrics.json"
+  ],
+  "test_command": [
+    "python3",
+    "-B",
+    "-m",
+    "unittest",
+    "discover",
+    "-s",
+    "tests",
+    "-p",
+    "test_w_common_angle.py"
+  ],
+  "reproduction_guide": "W_COMMON_ANGLE_COMPARISON.md",
+  "sha256": {
+    "scripts/w_common_angle.py": "66d7f7133f8c9ab34e37dfa64bcbbc7e31dd1efba482a2e6ac741b41ea76988c",
+    "tests/test_w_common_angle.py": "85c05d016f7b46217c1fbad2196d46c8976c235456321428a07b31b6f3468892",
+    "results/w-common-angle-20261217/comparison.csv": "0c030e4529b4a4420ca9ebd58d2a33a721cea4b8d95579ba2cc11d5eacf7f901",
+    "results/w-common-angle-20261217/metrics.json": "a692e5914179887dc9bd73a97408d407e1727637182490cd1f6aba300cd8b241",
+    "results/w-common-angle-20261217/protocol.md": "64d8ff6c3ff57426f0f6876358220a48f37fd5678c925c7ce041a6f37165c334",
+    "scripts/w_reflectivity.py": "b0f7d6214f1756a32afbbb4e286cc8c671e4c233a8e002261f6a42df55a6365f",
+    "results/w-state-20261214/loss.csv": "68337ce0c46060d2fefc6e03e3f68ed7af623a419a03c28285dfb8ca545ac0dd",
+    "results/w-output-20261215/comparison.csv": "797ea65dfc6aedd6ff18ebfa70014e0ac8c49c6b27930e5a49f8ff8e678570d2"
+  }
+}

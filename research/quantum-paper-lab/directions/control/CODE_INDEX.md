@@ -11184,6 +11184,14 @@ Fig. 12 feasible two-product mixtures without a separate vacuum term.
 
 
 
+## [w_common_angle.py](scripts/w_common_angle.py)
+
+Common splitter-angle offset diagnostic for Lougovski Figs. 11 and 12.
+
+### `run(output)`
+
+
+
 ## [w_direction.py](scripts/w_direction.py)
 
 Fig12 fully separable mixed-state directional bounds; Python standard library.

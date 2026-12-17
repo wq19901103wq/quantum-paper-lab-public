@@ -1,0 +1,67 @@
+{
+  "task": "joint common splitter-angle offset diagnostic; not paper-condition reproduction",
+  "source": "results/w-state-20261214/loss.csv",
+  "tolerance": 0.02,
+  "model": {
+    "q": 0.1,
+    "R": "8pr/(3q^2), large-p root",
+    "loss": "output arm; power transmission 0.60",
+    "normalization": "Eq. (30), per projection",
+    "angle_domain": [
+      0,
+      1.5707963267948966
+    ]
+  },
+  "baseline": {
+    "delta": 0,
+    "eta_by_figure": {
+      "11": 0.5,
+      "12": 0.55
+    }
+  },
+  "common_delta_intervals": [
+    {
+      "low": 0.02945965252933258,
+      "high": 0.049752870720787934
+    }
+  ],
+  "minimum_absolute_offset": 0.02945965252933258,
+  "cases": [
+    {
+      "label": "interval_1_low",
+      "delta": 0.02945965252933258,
+      "points": 12,
+      "within_tolerance": 12,
+      "max_abs_paper_difference": 0.020000000000000018,
+      "max_network_analytic_difference": 3.400058012914542e-16,
+      "max_input_constraint_error": 2.220446049250313e-16
+    },
+    {
+      "label": "interval_1_mid",
+      "delta": 0.03960626162506026,
+      "points": 12,
+      "within_tolerance": 12,
+      "max_abs_paper_difference": 0.011607239057248309,
+      "max_network_analytic_difference": 2.220446049250313e-16,
+      "max_input_constraint_error": 2.220446049250313e-16
+    },
+    {
+      "label": "interval_1_high",
+      "delta": 0.049752870720787934,
+      "points": 12,
+      "within_tolerance": 12,
+      "max_abs_paper_difference": 0.020000000000000073,
+      "max_network_analytic_difference": 3.885780586188048e-16,
+      "max_input_constraint_error": 2.220446049250313e-16
+    },
+    {
+      "label": "baseline_delta_0",
+      "delta": 0.0,
+      "points": 12,
+      "within_tolerance": 2,
+      "max_abs_paper_difference": 0.0471449399999998,
+      "max_network_analytic_difference": 4.440892098500626e-16,
+      "max_input_constraint_error": 2.220446049250313e-16
+    }
+  ]
+}
