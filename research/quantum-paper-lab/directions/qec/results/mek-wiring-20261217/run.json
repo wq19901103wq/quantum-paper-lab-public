@@ -1,0 +1,47 @@
+{
+  "experiment": {
+    "id": "qec-mek-wiring",
+    "direction": "qec",
+    "environment": ".venv",
+    "script": "scripts/mek_wiring.py",
+    "scope": "按 MEK 图 8b 的全部计算基和测量分支比较第三幅所有合法单端点改动"
+  },
+  "date": "2026-12-17",
+  "status": "passed",
+  "status_scope": "execution",
+  "exit_code": 0,
+  "paper_id": "arxiv:1204.4221",
+  "paper_reproduced": false,
+  "scope": "按 MEK 图 8b 的全部计算基和测量分支比较第三幅所有合法单端点改动",
+  "result": "52 种改线中只有 CZ(0,3) 改为 CZ(0,2) 同时满足两组等式。原印刷 U 的最大差 1.41421，修正后为 1.11×10⁻¹⁶。",
+  "limitations": "仅限理想门和同一列无冲突的单端点替换。原图第三幅仍不相等。",
+  "python": "3.11.15",
+  "dependencies": "Python standard library",
+  "command": [
+    "python3",
+    "-B",
+    "scripts/mek_wiring.py",
+    "--output",
+    "replay/mek-wiring/metrics.json"
+  ],
+  "test_command": [
+    "python3",
+    "-B",
+    "-m",
+    "unittest",
+    "discover",
+    "-s",
+    "tests",
+    "-p",
+    "test_mek_wiring.py"
+  ],
+  "reproduction_guide": "MEK_WIRING_COMPARISON.md",
+  "sha256": {
+    "scripts/mek_wiring.py": "6f7b3421ecc07a1db0cff4f7c96ad50456423afe5e2de1fd51196b0c4d555341",
+    "tests/test_mek_wiring.py": "59868e5873dfc0af04688adf5e0cc21a5d5f7bed54f42b37d0c44cede4958737",
+    "results/mek-wiring-20261217/comparison.csv": "3987f92477ba9acb844c14aaf3c832839771de8c305d11aa3a828c46a73c328d",
+    "results/mek-wiring-20261217/metrics.json": "5c3a3fdcc8eae04a29ff16d270c30e571d720d17f0db089d77276ffedeae3fff",
+    "results/mek-wiring-20261217/protocol.md": "10dc78dd08f315b35ac492b454cc4eb167d67548a671c79545a2f72b5bcbb70a",
+    "scripts/mek_identities.py": "27abbcbafd529dbf96b66e4f5fc620cd56662c11c0f8f3baca95b7a006a57a4e"
+  }
+}

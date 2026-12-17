@@ -1,6 +1,6 @@
 # 逐篇实现清单
 
-共 70 篇，610 项运行记录（含本地模拟与分析）；完整复现 5 篇。
+共 70 篇，611 项运行记录（含本地模拟与分析）；完整复现 5 篇。
 
 查跨方向的论文、方法和原文，可打开 [AI × 量子计算逐篇书目](docs/AI_QUANTUM_PAPERS.md)。本表按实现登记统计。
 
@@ -13,7 +13,7 @@
 | [原子重排](directions/rearrangement/PAPERS.md) | 10 | 84 项运行记录；完整复现 0 篇 |
 | [成像、光镊生成与读出](directions/imaging-readout/PAPERS.md) | 7 | 48 项运行记录；完整复现 0 篇 |
 | [实验控制与自动优化](directions/control/PAPERS.md) | 28 | 212 项运行记录；完整复现 1 篇 |
-| [纠错与神经解码](directions/qec/PAPERS.md) | 23 | 253 项运行记录；完整复现 4 篇 |
+| [纠错与神经解码](directions/qec/PAPERS.md) | 23 | 254 项运行记录；完整复现 4 篇 |
 | [编译与调度](directions/compilation/PAPERS.md) | 2 | 13 项运行记录；完整复现 0 篇 |
 
 状态分布：
@@ -477,6 +477,7 @@
 - [MEK 表 I 和图 7 的相邻轮次](directions/qec/results/mek-rounds-20261215/metrics.json)：固定初始错误率 0.01 时有 7/10 行吻合。AAAA 成本 696.6651，表中 696.6，差 +0.0651。 限制：放开首轮输入约束的构造能解释相邻递推，仍解释不了固定输入下的三行差异。
 - [Meier 等的图 7 和表 I](directions/qec/results/mek-switches-20261215/metrics.json)：精确递推符合 15 个成本和 13 个切换点的定标区间。表 I 中 AA、AAA、AAAA 的误差与图 7 的细坐标不相容。 限制：取决于定标误差假设。AAAA 的成本区间仍与表值相交，BAAA 的切换点在图外。
 - [Meier 等表 I 的蒸馏成本](directions/qec/results/mek-truncation-20261215/metrics.json)：270 种方案至多通过 7/10 行。AAAA 成本离 696.6 最近仍差 0.0516，容差 0.05。 限制：两种截断方式均未解释整张表。
+- [MEK 图 8b 第三电路的单端点穷举](directions/qec/results/mek-wiring-20261217/metrics.json)：52 种改线中只有 CZ(0,3) 改为 CZ(0,2) 同时满足两组等式。原印刷 U 的最大差 1.41421，修正后为 1.11×10⁻¹⁶。 限制：仅限理想门和同一列无冲突的单端点替换。原图第三幅仍不相等。
 - [Stim + PyMatching](directions/qec/results/mwpm-20261027/metrics.json)：d=3/5、4 种噪声，共 16,384 shots，记录逻辑错误和 95% 区间。 限制：通用表面码基线，不是 AlphaQubit、元 RL 或神经解码器复现。
 - [历史简化神经解码器参考运行](directions/qec/results/local-neural-decoders/metrics.json)：Stim 表面码 Z-memory 数据上四类神经解码器的数据规模扫描：本次 MLP 的测试 LER 随训练集增加而下降；最大集为 49/8000 个错误，同集 MWPM 为 61/8000。区间重叠，缺少配对统计和多种子重复，未确定稳定优势；其他架构误差仍较高，W8/W4 权重量化探针不能判断原文低比特结论。 限制：历史网络与作者结构不同，噪声仅 after-Clifford；原文最小训练集为 1e5，不能一概称为 1e6–1e7。旧 PTQ 量化轴错误且没有激活量化；采样为 OS 熵，未保存原始样本、权重或配对预测。GNN、QAT/剪枝和 Sycamore 未纳入此运行。
 - [中性原子作者权重解码重算](directions/qec/results/neutral-atom-decoding-20261101-r2/metrics.json)：十配置共100模型，四轮d=3/5存储；12项LEPR、6项码距抑制比与作者归档输出一致。d=5 MLE/ML/Hybrid分别1.0790/0.7041/0.6228 %/轮；d=3分别1.8232/1.3317/1.3346 %/轮，混合略逊于纯神经集成。逐配置与逐记录输出完整保存。 原cells重画Fig. 2d，Bare ML/ML w loss对应Hybridbare/Hybrid，d3图值按象限先换算；派生PNG/SVG/JSON保存在同结果目录paper-figure-2d/，无新推理。 原cells 3/25/26/27重画Fig. 2e，完整曲线、原样图与仅修正d3 MLE区间引用的图保存在paper-figure-2e/；复用已有预测，无新推理或采样。 限制：仅归档权重推理，无训练或新模拟采样；MLE从作者缓存读取，未运行求解器。归档与正式版配置不同；纯ML d5为0.7041%，正式版为0.71%。未独立确认全部训练划分，d3象限记录不视作独立shots。Fig. 2e原区间名义覆盖率65.865%，原d3 MLE阴影误引用d5，修正版不改点值；作者NumPy为1.22.4、本机1.26.4；尚未在作者版本重做并列值排序，正式版逐点值未取得。ED8a新采样单列qec-neutral-atom-rounds；ED8b尚未完成。

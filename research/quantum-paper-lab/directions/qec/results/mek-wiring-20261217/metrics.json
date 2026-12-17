@@ -1,0 +1,44 @@
+{
+  "source": "arXiv:1204.4221v1 Fig. 8b",
+  "tolerance": 1e-12,
+  "candidate_count": 52,
+  "interpretation": "One endpoint of one gate is replaced by another of the five circuit wires; gate type, column/order, and control/target role are preserved. Candidates causing endpoint collision are excluded.",
+  "groups_common_equal_to_b2_and_b4": {
+    "U": [
+      "c4g1e1:3->2"
+    ],
+    "K+": [
+      "c4g1e1:3->2"
+    ],
+    "K-": [
+      "c4g1e1:3->2"
+    ],
+    "code_U": [
+      "c4g1e1:3->2"
+    ],
+    "code_K+": [
+      "c4g1e1:3->2"
+    ],
+    "code_K-": [
+      "c4g1e1:3->2"
+    ]
+  },
+  "known_CZ_repair": {
+    "id": "c4g1e1:3->2",
+    "checks": {
+      "U": 1.1102230246251565e-16,
+      "K+": 5.551115123125783e-17,
+      "K-": 5.551115123125783e-17,
+      "code_U": 5.551115123125783e-17,
+      "code_K+": 2.7755575615628914e-17,
+      "code_K-": 2.7755575615628914e-17
+    }
+  },
+  "printed_counterexample": {
+    "U_vs_b2": 1.4142135623730945,
+    "U_vs_b4": 1.4142135623730945,
+    "Kplus_vs_b2": 0.7071067811865472,
+    "Kminus_vs_b2": 0.7071067811865472
+  },
+  "candidate_metrics_file": "comparison.csv"
+}

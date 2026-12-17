@@ -1563,6 +1563,8 @@ Fern 与 Whaley 第 7 页用物理熵为 1 固定输入，再算 5 in 16 的逻�
 
 ## 如何缩小枚举规模和证明边界
 
+**比较编码电路时保留全部辅助位输入。** 初稿把 32 列算符乘以 16 行码基，较短向量截断了配对，误报九个解。补成 I₂ ⊗ V 并拒绝维度不合的乘法后，52 种单端点改动仅一项恢复图 8b 等式。另用收缩后的两支 K± 乘 V，得到同一项。 [原文对照](../directions/qec/MEK_WIRING_COMPARISON.md) · [逐项差值](../directions/qec/results/mek-wiring-20261217/comparison.csv)
+
 **恢复位置要逐列核对。** 初稿按综合征的位数取位置，把第 7 列错恢复到第 3 列。单次翻转的奇偶性相同，逻辑总数掩盖了错误。现按列号恢复，逐个检查 128 个掩码的残余综合征，另用组合数复核全部失败计数。 [原文对照](../directions/qec/FERN_STEANE_DISTANCE_COMPARISON.md) · [逐项差值](../directions/qec/results/fern-steane-distance-20261217/comparison.csv)
 
 **基线相交处要单独取点。** 先分别对零率和原文散列率求根，再对两者较大值计算优势。初稿在下端误把已相交基线的残差当作另一条基线的余量。按交点名称区分后，两端对另一基线的余量都为正，另测了区间内 257 点。 [原文对照](../directions/qec/SMITH_WINDOW_COMPARISON.md) · [逐项差值](../directions/qec/results/smith-window-20261217/comparison.csv)
