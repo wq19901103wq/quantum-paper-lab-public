@@ -7710,6 +7710,17 @@
         "noise-qec",
         "reproduction-methods"
       ]
+    },
+    {
+      "id": "mek-fixed-points-comparison",
+      "path": "directions/qec/MEK_FIXED_POINTS_COMPARISON.md",
+      "title": "MEK 图 4 阈值与印刷图 8b 第三电路的固定点",
+      "category": "implementation",
+      "summary": "对照 MEK 图 4 与正文的蒸馏阈值，查明印刷图 8b 第三电路替代后是否仍有改善区间。",
+      "topic_ids": [
+        "noise-qec",
+        "reproduction-methods"
+      ]
     }
   ],
   "search_goal_groups": [
@@ -11786,7 +11797,8 @@
         "cat-envelope-comparison",
         "bdsw-subsystems-comparison",
         "colmenarez-distance-comparison",
-        "fern-bracket-digits-comparison"
+        "fern-bracket-digits-comparison",
+        "mek-fixed-points-comparison"
       ],
       "relations": [
         {
@@ -12863,6 +12875,11 @@
           "catalog": "runs",
           "id": "qec-fern-bracket-digits",
           "reason": "逐格重算 Jesse Fern 表 III、IV 两类码的 13 个高层印数，对比括号前值与下一位读法。"
+        },
+        {
+          "catalog": "runs",
+          "id": "qec-mek-fixed-points",
+          "reason": "对照 MEK 图 4 与正文的蒸馏阈值，查明印刷图 8b 第三电路替代后是否仍有改善区间。"
         }
       ]
     },
@@ -14675,7 +14692,8 @@
         "colmenarez-distance-comparison",
         "fujii-error-bars-comparison",
         "atomflow-clock-comparison",
-        "fern-bracket-digits-comparison"
+        "fern-bracket-digits-comparison",
+        "mek-fixed-points-comparison"
       ],
       "relations": [
         {
@@ -16517,6 +16535,11 @@
           "catalog": "runs",
           "id": "qec-fern-bracket-digits",
           "reason": "逐格重算 Jesse Fern 表 III、IV 两类码的 13 个高层印数，对比括号前值与下一位读法。"
+        },
+        {
+          "catalog": "runs",
+          "id": "qec-mek-fixed-points",
+          "reason": "对照 MEK 图 4 与正文的蒸馏阈值，查明印刷图 8b 第三电路替代后是否仍有改善区间。"
         }
       ]
     },
@@ -34167,7 +34190,8 @@
         "mek-postselection-comparison",
         "mek-printed-comparison",
         "mek-repaired-comparison",
-        "mek-wiring-comparison"
+        "mek-wiring-comparison",
+        "mek-fixed-points-comparison"
       ],
       "version": "arXiv:1204.4221v1，2012-04-18",
       "reading_level": "selected-sections",

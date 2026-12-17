@@ -1,0 +1,47 @@
+{
+  "experiment": {
+    "id": "qec-mek-fixed-points",
+    "direction": "qec",
+    "environment": ".venv",
+    "script": "scripts/mek_fixed_points.py",
+    "scope": "对照 MEK 图 4 与正文的蒸馏阈值，查明印刷图 8b 第三电路替代后是否仍有改善区间。"
+  },
+  "date": "2026-12-18",
+  "status": "passed",
+  "status_scope": "execution",
+  "exit_code": 0,
+  "paper_id": "arxiv:1204.4221",
+  "paper_reproduced": false,
+  "scope": "对照 MEK 图 4 与正文的蒸馏阈值，查明印刷图 8b 第三电路替代后是否仍有改善区间。",
+  "result": "图 4 单输出阈值为 0.0891682612，比正文 0.089 高 0.0001682612，在 ±0.0005 内。按印刷第三电路替代后，整个 0<p<1/2 均不能降低单输出错误率。",
+  "limitations": "只限已有独立 Y 错误枚举恢复出的有理系数。表 I 仍有三行超差，未知作者作图门序。",
+  "python": "3.11.15",
+  "dependencies": "Python standard library",
+  "command": [
+    "python3",
+    "-B",
+    "scripts/mek_fixed_points.py",
+    "--output",
+    "replay/mek-fixed-points/metrics.json"
+  ],
+  "test_command": [
+    "python3",
+    "-B",
+    "-m",
+    "unittest",
+    "discover",
+    "-s",
+    "tests",
+    "-p",
+    "test_mek_fixed_points.py"
+  ],
+  "reproduction_guide": "MEK_FIXED_POINTS_COMPARISON.md",
+  "sha256": {
+    "scripts/mek_fixed_points.py": "d7dd2e732a0eb6d84ae6b43e0a8aff1d383efcdcfd09f67523b4bf860a7c482f",
+    "tests/test_mek_fixed_points.py": "7511ad53cbc7b5e39d645dbb2941d00ec3e0e5d6f1aef7777b48ceceef2c6d85",
+    "results/mek-fixed-points-20261218/comparison.csv": "6818300639ce4dfe99c683ee8f6b7af6706de48983ebcd61f5ac807bc586c8f1",
+    "results/mek-fixed-points-20261218/metrics.json": "3312aa848cf5d0ad4753649353500f47beb1107c63fd07a5011b97f7949a96ec",
+    "results/mek-fixed-points-20261218/protocol.md": "3c81e4c4e3cd6656ea48934872c7fbe25470327d6cd6303f2d2cb4c89845d60c",
+    "results/mek-printed-20261217/comparison.csv": "91a9c90301842c0a886c8e50bc29b80018271ebd1a71e95376201cd51553b509"
+  }
+}
