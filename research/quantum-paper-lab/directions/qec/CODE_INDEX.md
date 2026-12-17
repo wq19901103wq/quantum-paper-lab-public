@@ -6069,6 +6069,54 @@ Key by level and noise, never by closeness to the printed threshold.
 
 
 
+## [fern_lower.py](scripts/fern_lower.py)
+
+Fern & Whaley, Tables V, VII, VIII. Sample the full finite cascades.
+
+### `groups(col, percent)`
+
+Exact multinomial law for seven distance/phase pairs.
+
+### `table(col, point)`
+
+
+
+### `build(exe)`
+
+
+
+### `digest(col, point)`
+
+
+
+### `check(row, c, k, g)`
+
+
+
+### `batch(exe, col, point, seed, n)`
+
+
+
+### `simulate(folder)`
+
+
+
+### `root(ys)`
+
+Offset from the printed p in percentage points.
+
+### `estimate(col, rows)`
+
+
+
+### `compare(data)`
+
+
+
+### `main()`
+
+
+
 ## [fern_optimal.py](scripts/fern_optimal.py)
 
 Fern--Whaley Table IV: optimal concatenated codes under depolarizing noise.

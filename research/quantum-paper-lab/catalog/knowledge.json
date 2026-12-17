@@ -6814,6 +6814,17 @@
         "cavity-qed",
         "reproduction-methods"
       ]
+    },
+    {
+      "id": "fern-lower-comparison",
+      "path": "directions/qec/FERN_LOWER_COMPARISON.md",
+      "title": "Fern 与 Whaley 的多层级联下界",
+      "category": "implementation",
+      "summary": "按正文深度计算 5 in 56 及 5 in 84 追加完美码后的三项下界。",
+      "topic_ids": [
+        "noise-qec",
+        "reproduction-methods"
+      ]
     }
   ],
   "search_goal_groups": [
@@ -10774,7 +10785,8 @@
         "cat-corners-comparison",
         "mek-printed-comparison",
         "fern-interval-comparison",
-        "bdsw-cost-comparison"
+        "bdsw-cost-comparison",
+        "fern-lower-comparison"
       ],
       "relations": [
         {
@@ -11561,6 +11573,11 @@
           "catalog": "runs",
           "id": "qec-bdsw-cost",
           "reason": "用两种门成本次序精确搜索 BDSW 第 61 页的五对纠错电路，并逐输入传播复振幅。"
+        },
+        {
+          "catalog": "runs",
+          "id": "qec-fern-lower",
+          "reason": "按正文深度计算 5 in 56 及 5 in 84 追加完美码后的三项下界。"
         }
       ]
     },
@@ -13275,7 +13292,8 @@
         "fern-interval-comparison",
         "bdsw-cost-comparison",
         "duan-efficiency-comparison",
-        "boozer-delay-comparison"
+        "boozer-delay-comparison",
+        "fern-lower-comparison"
       ],
       "relations": [
         {
@@ -14717,6 +14735,11 @@
           "catalog": "runs",
           "id": "control-boozer-delay",
           "reason": "从图 13d、14d 读取理论线，传播两偏振总光子数的条件态并比较 402 个延迟点。"
+        },
+        {
+          "catalog": "runs",
+          "id": "qec-fern-lower",
+          "reason": "按正文深度计算 5 in 56 及 5 in 84 追加完美码后的三项下界。"
         }
       ]
     },
@@ -32329,7 +32352,8 @@
         "fern-single-comparison",
         "fern-pair-comparison",
         "fern-smallq-comparison",
-        "fern-hash16-comparison"
+        "fern-hash16-comparison",
+        "fern-lower-comparison"
       ],
       "version": "arXiv:0708.1597v3，2008-10-08",
       "reading_level": "selected-sections",

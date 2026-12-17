@@ -1,6 +1,6 @@
 # Fern 与 Whaley 表 VII、VIII 的噪声上界
 
-**表 VII 的三项上界与表 VIII 对应的三项物理熵均通过印数精度要求。** 合并[此前的前三行](FERN_BOUNDS_COMPARISON.md)，在已经计算的四行中，阈值通过 10/12 格，物理熵通过 11/12 格。两表的 Lower 行需要额外的多层级联蒙特卡洛仿真，未计入通过数。
+**表 VII 的三项上界与表 VIII 对应的三项物理熵均通过印数精度要求。** 合并[此前的前三行](FERN_BOUNDS_COMPARISON.md)，在已经计算的四行中，阈值通过 10/12 格，物理熵通过 11/12 格。两表的 Lower 行已另做[多层级联抽样](FERN_LOWER_COMPARISON.md)，未计入这里的通过数。
 
 [原文 v3 第 7 页两表](https://arxiv.org/pdf/0708.1597v3#page=7) · [第 9 页式 (4)](https://arxiv.org/pdf/0708.1597v3#page=9) · [计算约定](results/fern-upper-20261217/protocol.md) · [差值](results/fern-upper-20261217/comparison.csv) · [数值和回代](results/fern-upper-20261217/metrics.json) · [运行记录](results/fern-upper-20261217/run.json)
 
