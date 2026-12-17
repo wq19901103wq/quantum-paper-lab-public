@@ -7039,6 +7039,17 @@
         "noise-qec",
         "reproduction-methods"
       ]
+    },
+    {
+      "id": "fern-gates-comparison",
+      "path": "directions/qec/FERN_GATES_COMPARISON.md",
+      "title": "Fern 等第 IV.A 节的含噪门如何合成",
+      "category": "implementation",
+      "summary": "用三位重复码的六个输入态直接检验含噪门模型和一阶近似，再按式 (3) 检查式 (10) 的迹。",
+      "topic_ids": [
+        "noise-qec",
+        "reproduction-methods"
+      ]
     }
   ],
   "search_goal_groups": [
@@ -11036,7 +11047,8 @@
         "fern-steane-high-comparison",
         "fern-frames-comparison",
         "shor-dashes-comparison",
-        "fern-phase-comparison"
+        "fern-phase-comparison",
+        "fern-gates-comparison"
       ],
       "relations": [
         {
@@ -11888,6 +11900,11 @@
           "catalog": "runs",
           "id": "qec-fern-phase",
           "reason": "用纯相位的单轴后验独立核对表 IV 第一级与第二级，检查第 IX 节两个物理熵的舍入范围。"
+        },
+        {
+          "catalog": "runs",
+          "id": "qec-fern-gates",
+          "reason": "用三位重复码的六个输入态直接检验含噪门模型和一阶近似，再按式 (3) 检查式 (10) 的迹。"
         }
       ]
     },
@@ -13628,7 +13645,8 @@
         "fern-frames-comparison",
         "boozer-long-comparison",
         "shor-dashes-comparison",
-        "fern-phase-comparison"
+        "fern-phase-comparison",
+        "fern-gates-comparison"
       ],
       "relations": [
         {
@@ -15170,6 +15188,11 @@
           "catalog": "runs",
           "id": "qec-fern-phase",
           "reason": "用纯相位的单轴后验独立核对表 IV 第一级与第二级，检查第 IX 节两个物理熵的舍入范围。"
+        },
+        {
+          "catalog": "runs",
+          "id": "qec-fern-gates",
+          "reason": "用三位重复码的六个输入态直接检验含噪门模型和一阶近似，再按式 (3) 检查式 (10) 的迹。"
         }
       ]
     },
@@ -32864,7 +32887,8 @@
         "fern-quartic-comparison",
         "fern-interval-comparison",
         "fern-generalized-comparison",
-        "fern-disk-comparison"
+        "fern-disk-comparison",
+        "fern-gates-comparison"
       ],
       "version": "arXiv:quant-ph/0409084v2，2006-03-15",
       "reading_level": "selected-sections",

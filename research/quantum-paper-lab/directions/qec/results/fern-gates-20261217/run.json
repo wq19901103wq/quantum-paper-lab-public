@@ -1,0 +1,47 @@
+{
+  "experiment": {
+    "id": "qec-fern-gates",
+    "direction": "qec",
+    "environment": ".venv",
+    "script": "scripts/fern_gates.py",
+    "scope": "用三位重复码的六个输入态直接检验含噪门模型和一阶近似，再按式 (3) 检查式 (10) 的迹。"
+  },
+  "date": "2026-12-17",
+  "status": "passed",
+  "status_scope": "execution",
+  "exit_code": 0,
+  "paper_id": "arxiv:quant-ph/0409084",
+  "paper_reproduced": false,
+  "scope": "用三位重复码的六个输入态直接检验含噪门模型和一阶近似，再按式 (3) 检查式 (10) 的迹。",
+  "result": "式 (8) 的 162 个输入与精确合成最大相差 2.22×10⁻¹⁶。式 (10) 按印数计算时，144 个非零门噪声输入均不保迹。",
+  "limitations": "限于保持最大混合态的中间通道及本地三位码网格。原文未列同一组数值。",
+  "python": "3.11.15",
+  "dependencies": "Python standard library",
+  "command": [
+    "python3",
+    "-B",
+    "scripts/fern_gates.py",
+    "--output",
+    "replay/fern-gates/metrics.json"
+  ],
+  "test_command": [
+    "python3",
+    "-B",
+    "-m",
+    "unittest",
+    "discover",
+    "-s",
+    "tests",
+    "-p",
+    "test_fern_gates.py"
+  ],
+  "reproduction_guide": "FERN_GATES_COMPARISON.md",
+  "sha256": {
+    "scripts/fern_gates.py": "8487cb86cc2ef5ac2881afc45fbbd27fb618503c81379c7d998e4c77fe1845ea",
+    "tests/test_fern_gates.py": "91d289d1897b615569cdb8ed5e4a889f4772eda941b94b13a53207593d0f531a",
+    "results/fern-gates-20261217/comparison.csv": "857c200cd13f7dfbe20d3da06ada30a7ac9abac421b8ba7d722c5c16646f58ad",
+    "results/fern-gates-20261217/metrics.json": "eeda92582d800d0d8127ee7aae68ff7c9159429fd5ca3fcfd46e928c178d2ee4",
+    "results/fern-gates-20261217/protocol.md": "4adee05df76a832d0d96f7423b3b102c9bc0ffe22a1102c2c811a8fa15312bcc"
+  },
+  "source_pdf_sha256": "9119765ac810815f76be536b0ab3cfd20a2a3f9a315c376466c124522af65817"
+}
