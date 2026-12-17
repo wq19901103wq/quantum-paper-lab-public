@@ -1,0 +1,345 @@
+{
+  "paper": "quant-ph/9604024v2 p.61",
+  "tolerance": 0,
+  "gate_costs": {
+    "Ry": 1,
+    "directed_BXOR": 1,
+    "XRx": 2,
+    "constant_Z": 0
+  },
+  "paper_candidate": {
+    "operations": 11,
+    "bxor": 6,
+    "sequence_published": false
+  },
+  "old_composite_exact": {
+    "operations": 9,
+    "split_cost": 11,
+    "bxor": 6
+  },
+  "cost_first": {
+    "cost": 10,
+    "bxors": 7,
+    "expanded_orbits": 7644,
+    "covered_spaces": 552457,
+    "total_spaces": 782595,
+    "winner": {
+      "operations": 10,
+      "bxor": 7,
+      "gates": [
+        [
+          "BXOR",
+          1,
+          2
+        ],
+        [
+          "BXOR",
+          1,
+          4
+        ],
+        [
+          "BXOR",
+          3,
+          4
+        ],
+        [
+          "BXOR",
+          4,
+          5
+        ],
+        [
+          "BXOR",
+          2,
+          4
+        ],
+        [
+          "Ry",
+          1
+        ],
+        [
+          "BXOR",
+          1,
+          4
+        ],
+        [
+          "Ry",
+          2
+        ],
+        [
+          "BXOR",
+          2,
+          3
+        ],
+        [
+          "Ry",
+          2
+        ]
+      ],
+      "eq74": true,
+      "eq75": true,
+      "rows": [
+        {
+          "initial": "0000000000",
+          "final": "0000000000",
+          "measurement": "0000",
+          "required_xor": "00"
+        },
+        {
+          "initial": "0100000000",
+          "final": "1001000001",
+          "measurement": "1001",
+          "required_xor": "10"
+        },
+        {
+          "initial": "1000000000",
+          "final": "0100000100",
+          "measurement": "0010",
+          "required_xor": "01"
+        },
+        {
+          "initial": "1100000000",
+          "final": "1101000101",
+          "measurement": "1011",
+          "required_xor": "11"
+        },
+        {
+          "initial": "0001000000",
+          "final": "0001000100",
+          "measurement": "1010",
+          "required_xor": "00"
+        },
+        {
+          "initial": "0010000000",
+          "final": "0110010100",
+          "measurement": "0110",
+          "required_xor": "01"
+        },
+        {
+          "initial": "0011000000",
+          "final": "0111010000",
+          "measurement": "1100",
+          "required_xor": "01"
+        },
+        {
+          "initial": "0000010000",
+          "final": "0000010101",
+          "measurement": "0111",
+          "required_xor": "00"
+        },
+        {
+          "initial": "0000100000",
+          "final": "0001100000",
+          "measurement": "1000",
+          "required_xor": "00"
+        },
+        {
+          "initial": "0000110000",
+          "final": "0001110101",
+          "measurement": "1111",
+          "required_xor": "00"
+        },
+        {
+          "initial": "0000000100",
+          "final": "0000000101",
+          "measurement": "0011",
+          "required_xor": "00"
+        },
+        {
+          "initial": "0000001000",
+          "final": "1111111100",
+          "measurement": "1110",
+          "required_xor": "11"
+        },
+        {
+          "initial": "0000001100",
+          "final": "1111111001",
+          "measurement": "1101",
+          "required_xor": "11"
+        },
+        {
+          "initial": "0000000001",
+          "final": "0000000001",
+          "measurement": "0001",
+          "required_xor": "00"
+        },
+        {
+          "initial": "0000000010",
+          "final": "1010011010",
+          "measurement": "0100",
+          "required_xor": "10"
+        },
+        {
+          "initial": "0000000011",
+          "final": "1010011011",
+          "measurement": "0101",
+          "required_xor": "10"
+        }
+      ]
+    },
+    "complex_checks": {
+      "table1": 16,
+      "eq73": 10,
+      "tolerance": 1e-12
+    }
+  },
+  "bxor_first": {
+    "cost": 11,
+    "bxors": 6,
+    "expanded_orbits": 10065,
+    "covered_spaces": 780033,
+    "total_spaces": 782595,
+    "winner": {
+      "operations": 9,
+      "bxor": 6,
+      "gates": [
+        [
+          "BXOR",
+          1,
+          4
+        ],
+        [
+          "BXOR",
+          2,
+          3
+        ],
+        [
+          "BXOR",
+          3,
+          1
+        ],
+        [
+          "BXOR",
+          4,
+          2
+        ],
+        [
+          "BXOR",
+          1,
+          5
+        ],
+        [
+          "BXOR",
+          4,
+          1
+        ],
+        [
+          "Ry",
+          4
+        ],
+        [
+          "XRx",
+          3
+        ],
+        [
+          "XRx",
+          2
+        ]
+      ],
+      "eq74": true,
+      "eq75": true,
+      "rows": [
+        {
+          "initial": "0000000000",
+          "final": "0000000000",
+          "measurement": "0000",
+          "required_xor": "00"
+        },
+        {
+          "initial": "0100000000",
+          "final": "0001001001",
+          "measurement": "1001",
+          "required_xor": "00"
+        },
+        {
+          "initial": "1000000000",
+          "final": "1000110100",
+          "measurement": "0110",
+          "required_xor": "10"
+        },
+        {
+          "initial": "1100000000",
+          "final": "1001111101",
+          "measurement": "1111",
+          "required_xor": "10"
+        },
+        {
+          "initial": "0001000000",
+          "final": "0101010001",
+          "measurement": "1101",
+          "required_xor": "01"
+        },
+        {
+          "initial": "0010000000",
+          "final": "0011000100",
+          "measurement": "1010",
+          "required_xor": "00"
+        },
+        {
+          "initial": "0011000000",
+          "final": "0110010101",
+          "measurement": "0111",
+          "required_xor": "01"
+        },
+        {
+          "initial": "0000010000",
+          "final": "0100010001",
+          "measurement": "0101",
+          "required_xor": "01"
+        },
+        {
+          "initial": "0000100000",
+          "final": "0011110100",
+          "measurement": "1110",
+          "required_xor": "00"
+        },
+        {
+          "initial": "0000110000",
+          "final": "0111100101",
+          "measurement": "1011",
+          "required_xor": "01"
+        },
+        {
+          "initial": "0000000100",
+          "final": "0101001000",
+          "measurement": "1000",
+          "required_xor": "01"
+        },
+        {
+          "initial": "0000001000",
+          "final": "1000110000",
+          "measurement": "0100",
+          "required_xor": "10"
+        },
+        {
+          "initial": "0000001100",
+          "final": "1101111000",
+          "measurement": "1100",
+          "required_xor": "11"
+        },
+        {
+          "initial": "0000000001",
+          "final": "0000000001",
+          "measurement": "0001",
+          "required_xor": "00"
+        },
+        {
+          "initial": "0000000010",
+          "final": "1000000110",
+          "measurement": "0010",
+          "required_xor": "10"
+        },
+        {
+          "initial": "0000000011",
+          "final": "1000000111",
+          "measurement": "0011",
+          "required_xor": "10"
+        }
+      ]
+    },
+    "complex_checks": {
+      "table1": 16,
+      "eq73": 6,
+      "tolerance": 1e-12
+    }
+  }
+}
