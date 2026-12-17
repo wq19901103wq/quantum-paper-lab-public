@@ -1,0 +1,49 @@
+{
+  "experiment": {
+    "id": "qec-fern-quartic",
+    "direction": "qec",
+    "environment": ".venv",
+    "script": "scripts/fern_quartic.py",
+    "scope": "对九个扰动分别求四分量映射的临界初值，核对幂次、首项系数及边界两侧的收敛。"
+  },
+  "date": "2026-12-17",
+  "status": "passed",
+  "status_scope": "execution",
+  "exit_code": 0,
+  "paper_id": "arxiv:quant-ph/0409084",
+  "paper_reproduced": false,
+  "scope": "对九个扰动分别求四分量映射的临界初值，核对幂次、首项系数及边界两侧的收敛。",
+  "result": "局部幂次为 3.999999999887，原文为 4。系数 6.147275747457 与公式吻合，比印数 6.14726 高 1.57×10⁻⁵。",
+  "limitations": "只计算三个小分量初值相等的方向。印数不能直接作为确保收敛的系数。",
+  "python": "Python 3.11.15",
+  "dependencies": "Python standard library",
+  "command": [
+    "python3",
+    "-B",
+    "scripts/fern_quartic.py",
+    "--output",
+    "replay/fern-quartic/metrics.json"
+  ],
+  "test_command": [
+    "python3",
+    "-B",
+    "-m",
+    "unittest",
+    "discover",
+    "-s",
+    "tests",
+    "-p",
+    "test_fern_quartic.py"
+  ],
+  "source_pdf_sha256": "9119765ac810815f76be536b0ab3cfd20a2a3f9a315c376466c124522af65817",
+  "sha256": {
+    "scripts/fern_quartic.py": "c4303ee6ecc98e18e1ac44f680a36a37577fa33ceb02d909c11bcfcc657d4394",
+    "tests/test_fern_quartic.py": "e25d3e79de81f07573a3ba17b7cc7dbdbdd006fc7b8d09a078c4c8664804f43e",
+    "results/fern-quartic-20261217/metrics.json": "d688d8a8a650c69b3f0201348deb48629559b7314c2f78531823ad0a114d6d15",
+    "results/fern-quartic-20261217/comparison.csv": "35e781168071ea6688f8e03896db04cc120f02aa263be3368550be475dcb6922",
+    "results/fern-quartic-20261217/protocol.md": "487cdef7944480c9de65326374d09e951156a0df5fe41d9bdfa53cfb3918fe23",
+    "scripts/fern_row.py": "36b1666f4c1576de0122cef6a13b0e0bc7f963f0ba69aa44d77ab880651d4d20",
+    "scripts/fern_css.py": "ea76dd16cd16fa321b2af9a3adc97878a02b621fc6e87bc0988a3f8c6f6f7fc6"
+  },
+  "reproduction_guide": "FERN_QUARTIC_COMPARISON.md"
+}
