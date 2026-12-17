@@ -7597,6 +7597,17 @@
         "noise-qec",
         "reproduction-methods"
       ]
+    },
+    {
+      "id": "birnbaum-calibration-comparison",
+      "path": "directions/control/BIRNBAUM_CALIBRATION_COMPARISON.md",
+      "title": "Birnbaum 补图 1 双峰共用失谐坐标标定",
+      "category": "implementation",
+      "summary": "对补图 1 黑色 zz 透射双峰 72 个顶点逐段反演失谐坐标，检验共同的平移与正尺度。",
+      "topic_ids": [
+        "kimble-lab",
+        "reproduction-methods"
+      ]
     }
   ],
   "search_goal_groups": [
@@ -14504,7 +14515,8 @@
         "yan-coverage-shift-comparison",
         "graphqec-table-errors-comparison",
         "fern-css-rotation-comparison",
-        "fern-independent-tail-comparison"
+        "fern-independent-tail-comparison",
+        "birnbaum-calibration-comparison"
       ],
       "relations": [
         {
@@ -16296,6 +16308,11 @@
           "catalog": "runs",
           "id": "qec-fern-independent-tail",
           "reason": "表 VI 独立翻转八行最优长度的有限补算与奇偶尾界。"
+        },
+        {
+          "catalog": "runs",
+          "id": "control-birnbaum-calibration",
+          "reason": "对补图 1 黑色 zz 透射双峰 72 个顶点逐段反演失谐坐标，检验共同的平移与正尺度。"
         }
       ]
     },
@@ -16940,7 +16957,8 @@
         "birnbaum-normal-comparison",
         "boozer-overlap-comparison",
         "w-common-angle-comparison",
-        "duan-endpoints-comparison"
+        "duan-endpoints-comparison",
+        "birnbaum-calibration-comparison"
       ],
       "relations": [
         {
@@ -19149,6 +19167,11 @@
           "catalog": "runs",
           "id": "control-duan-endpoints",
           "reason": "按正文概率和平均次数反推两种可分端点需要误纳的比例，分开印刷式与占用计数。"
+        },
+        {
+          "catalog": "runs",
+          "id": "control-birnbaum-calibration",
+          "reason": "对补图 1 黑色 zz 透射双峰 72 个顶点逐段反演失谐坐标，检验共同的平移与正尺度。"
         }
       ]
     },
