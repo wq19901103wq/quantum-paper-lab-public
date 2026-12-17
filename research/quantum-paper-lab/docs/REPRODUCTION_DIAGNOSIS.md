@@ -19,7 +19,8 @@
 | 公式正确，峰位或折点仍偏离 | [分开看图上坐标、求解节点和画线规则](#仿真网格与原图读数) | [Birnbaum 补图 1](../directions/control/BIRNBAUM_GRID_COMPARISON.md)另算 75 个失谐，细网格只多通过一个透射点。[Shor–Smolin 图 3](../directions/qec/SHOR_SPLINE_COMPARISON.md)的样条能解释折点，不能改变原横坐标下的产率差。 |
 | 根区间很窄，换样本却有变化 | [分开估计数值精度和独立批次误差](#抽样精度和比较次数) | [Fern 五比特码](../directions/qec/FERN_FIVE_MC_COMPARISON.md)九格中四格点估计吻合，九格的三倍标准误都超限。 |
 | 多个实现符合一张图 | 去掉相同预测，核对试验次数、接受分母和双侧尾概率 | [Zen 图 9b](../directions/qec/ZEN_DISTINGUISH_COMPARISON.md)印刷门序已经包含在候选中。比较 20 点或 280 处，曲线 2 的判断不同。作者的作图文件仍不明。 |
-| 高层组合太多，或需要覆盖连续输入 | [先证明归并不改变所求量，再查总权重或边界](#如何缩小枚举规模和证明边界) | [Steane 表 IV](../directions/qec/FERN_STEANE_BITS_COMPARISON.md)按后验和置换对称归并后覆盖 28⁷ 个组合。有限网格不能用来证明整个连续域收敛。 |
+| 高层组合太多，或需要覆盖连续输入 | [先证明归并不改变所求量，再查总权重或边界](#如何缩小枚举规模和证明边界) | [Steane 表 IV](../directions/qec/FERN_STEANE_BITS_COMPARISON.md)按后验和置换对称归并后覆盖 28⁷ 个组合。[Fern 等 VI.A.1](../directions/qec/FERN_DISK_COMPARISON.md)用有理区间逐箱覆盖圆盘内的目标区域，边界另用失败点限制。 |
+| 换一种约定就能命中印数 | [固定层级，先用对称性排查标签错误](#模型与选模规则) | [Fern 与 Whaley 表 I](../directions/qec/FERN_FRAMES_COMPARISON.md)在 648 个候选里有 16 种相容排列。多解只能缩小范围，保留原码序的判定。 |
 | 一个参数能解释单独一列 | [让同一参数同时满足全部约束](#同时核对多个约束) | [Duan–Kimble](../directions/control/DUAN_EFFICIENCY_COMPARISON.md)的概率和平均次数分别舍入。[AtomFlow 图 7](../directions/rearrangement/ATOMFLOW_EDGES_COMPARISON.md)还要满足逐行原子数守恒。 |
 
 各项结果按[论文复现进度分类](AGENT_GUIDE.md#论文复现进度分类)汇总。遇到新偏差时，在下方对应主题记录原始条件、第一次错误、发现依据、修正后的结果和仍待确认的假设，链接到原图对照和运行数据。
@@ -1474,6 +1475,8 @@ Fern 与 Whaley 第 7 页用物理熵为 1 固定输入，再算 5 in 16 的逻�
 
 ## 模型与选模规则
 
+**Fern 与 Whaley 表 I 的两级比较。** 初算把 B 外码的阈值对到了第一级，B 与 P 的命中数不等。统一比较第二级后，同时交换 X 和 Z 以及 B 和 P，216 对端点值一一对应。F 有独立的逻辑映射。648 种轴排列中 16 种与印数相容，仍缺作者对逻辑轴的约定。原表按原码序只通过 4/6 格。 [原文对照](../directions/qec/FERN_FRAMES_COMPARISON.md) · [逐项差值](../directions/qec/results/fern-frames-20261217/comparison.csv)
+
 **按实例化参数和逐轮历史核对网络规模。** Yan 的通用入口在临时范围文字里写死了 Small。对照图 3a 的实际配置、参数量与保存权重，确认本次为 Large，登记时已修正。按每批累积更新次数回算学习率，核对全部选模和独立测试判定。 [原文对照](../directions/qec/NEURAL_DECODERS_COMPARISON.md) · [逐项差值](../directions/qec/results/yan-mlp-large-d3-100k-20261217/comparison.csv)
 
 **Smith 与 Smolin 的噪声方向。** 交换独立 X、Z 翻转概率不会改变散列率，却会改变同一基下重复码的最优长度。固定重复码，保留两种方向的全部阈值和差值。读 EPS 时把末刻度当成图框会漏计两端，已按边框和实际路径分别重算。 [原文对照](../directions/qec/SMITH_RATES_COMPARISON.md) · [逐项差值](../directions/qec/results/smith-rates-20261217/comparison.csv)
@@ -1488,6 +1491,8 @@ Fern 与 Whaley 第 7 页用物理熵为 1 固定输入，再算 5 in 16 的逻�
 
 ## 仿真网格与原图读数
 
+**Boozer 长时延读图。** 原计划按坐标轴两端取满 2001 点，检查蓝线的实际路径才发现两侧各缺 3 点。保留仿真值，原图缺口不外推。用同一时间窗内的 402 个旧预测检查单位和传播。两次仿真在重叠范围内一致。图 13c 和 14c 各有 1,995 个可读位置，分别通过 638、506 个。 [原文对照](../directions/control/BOOZER_LONG_COMPARISON.md) · [逐项差值](../directions/control/results/boozer-long-20261217/comparison.csv)
+
 **Boozer 的理论线。** 旧对照引用正文的 0.6，读图后确认图 14d 蓝线约为 0.882。现在同时保留两种差值，竖段保留上下界。独立检查跨流形通量和磁场反号后的偏振互换，排除了整体反号对平均光子数的影响。 [原文对照](../directions/control/BOOZER_DELAY_COMPARISON.md) · [逐项差值](../directions/control/results/boozer-delay-20261217/comparison.csv)
 
 **Birnbaum 补图 1 的透射峰。** 初稿把归档稳态覆盖了原图横坐标当成作者网格的结论。核对求解器输入后发现坐标正是从图中取得。已按两种预定步长分别求解，并要求横移扫描覆盖全部顶点。较细网格只多通过一点。 [原文对照](../directions/control/BIRNBAUM_GRID_COMPARISON.md) · [逐项差值](../directions/control/results/birnbaum-grid-20261217/comparison.csv)
@@ -1499,6 +1504,8 @@ Fern 与 Whaley 第 7 页用物理熵为 1 固定输入，再算 5 in 16 的逻�
 **Fujii 图 8 的零延迟项。** delay_zero 是已经扣除末项背景的分数。初稿重复扣除了它，并把正文的整线通过数沿用到了去零版本。已补算只多扣一次真实背景的结果，并在每种权重下重新合并各点和均方根误差条件，去零后有 23 条整线吻合。 [原文对照](../directions/control/FUJII_PARITY_COMPARISON.md) · [逐项差值](../directions/control/results/fujii-parity-20261217/comparison.csv)
 
 ## 抽样精度和比较次数
+
+**Fern 表 IV 的 Steane 第 4 至 7 级。** 对兄弟节点分别生成独立子分布，再对全部八个综合征求和。第三层与轨道枚举差 0.0000172 个百分点。初次第七级点差虽小，三倍标准误超限。增加每个三级节点的抽样数后，三倍标准误降至 0.0000723 个百分点，点差增至 +0.0009834 个百分点，超过 0.0005 的限值。两轮结果均保留。按整批删组估计误差，不能把同一分布抽出的行当作独立样本。 [原文对照](../directions/qec/FERN_STEANE_HIGH_COMPARISON.md) · [逐项差值](../directions/qec/results/fern-steane-high-20261217/comparison.csv)
 
 **Fern 与 Whaley 的多层下界。** 按七个内块的六类计数联合抽样，可减少随机数开销。单棵树内部仍保留所有子块的后验方向。中心点熵与 1 相容不代表阈值达到印刷精度，另看删组标准误和插值敏感度。 [原文对照](../directions/qec/FERN_LOWER_COMPARISON.md) · [逐项差值](../directions/qec/results/fern-lower-20261217/comparison.csv)
 
@@ -1513,6 +1520,8 @@ Fern 与 Whaley 第 7 页用物理熵为 1 固定输入，再算 5 in 16 的逻�
 **Zen 图 9b 的比较次数。** 逐阶核对发现图示门序就是曲线 0，去重后连同基线共 16 条、120 对。初稿把单侧 2.807 用作双侧门槛。按两尾概率反算后，20 点门槛是 3.023，14 条备选的 280 处一起比较则为 3.748。曲线 2 的最大分离 3.705 只超过前者。 [原文对照](../directions/qec/ZEN_DISTINGUISH_COMPARISON.md) · [逐项差值](../directions/qec/results/zen-distinguish-20261217/comparison.csv)
 
 ## 如何缩小枚举规模和证明边界
+
+**Fern 等 VI.A.1 的连续收敛区域。** 整个矩形的第二步下界比轴根低，仅切分 b 仍会丢掉 |a| 的下界。先把 b 区间压到单点，确认误差来自另一个变量，再保留 |a| 的下限并向外舍入。12 个箱覆盖印数以上的区域，另 8 个箱向下逼近分界。再用盘内一个不收敛到目标的初态，将临界高度夹在 0.92733387157 与 0.92733387159 之间。 [原文对照](../directions/qec/FERN_DISK_COMPARISON.md) · [逐项差值](../directions/qec/results/fern-disk-20261217/comparison.csv)
 
 **Jesse Fern 表 IV 的七比特码。** 直接展开 28⁷ 个有序组合代价过高，按浮点尾数分组也可能合并不同后验。改为整数质量的最简分数，并按 168 个 Fano 自同构在重数模式下归并排列。用三类信道检查全部 3⁷ 种输入，核对总质量和展开计数后确定第三级根区间。 [原文对照](../directions/qec/FERN_STEANE_BITS_COMPARISON.md) · [逐项差值](../directions/qec/results/fern-steane-bits-20261217/comparison.csv)
 
@@ -1531,11 +1540,3 @@ Fern 与 Whaley 第 7 页用物理熵为 1 固定输入，再算 5 in 16 的逻�
 **AtomFlow 图 8 和图 7。** 曾将 22 条显示动作当成原始包数。旧版过滤空包后还错开时间与动作，原始步数图显示实际有 29 包。按 27 个读包间隔能解释三个长间隔，仍有一个边界超差。图 7 反转暂存选择后实际重跑，中心不变，外围仍多五个原子。 [原文对照](../directions/rearrangement/ATOMFLOW_PACKETS_COMPARISON.md) · [逐项差值](../directions/rearrangement/results/atomflow-packets-20261217/comparison.csv)
 
 **AtomFlow 图 7 的原子数。** 行内改位无法改变该行总数。逐动作回放后把行内余量和跨侧错位拆开，可以看出真正需要额外移除的是 5 个原子，另有一次跨侧换位。把六个多余格全部算作额外移除会漏掉一处缺位，已按净差修正。 [原文对照](../directions/rearrangement/ATOMFLOW_EDGES_COMPARISON.md) · [逐项差值](../directions/rearrangement/results/atomflow-edges-20261217/comparison.csv)
-
-**Fern 等 VI.A.1 的连续收敛区域。** 整个矩形的第二步下界比轴根低，仅切分 b 仍会丢掉 |a| 的下界。先把 b 区间压到单点，确认误差来自另一个变量，再保留 |a| 的下限并向外舍入。20 个箱均进入解析收缩区，另用圆盘内部失败点限制下界。 [原文对照](../directions/qec/FERN_DISK_COMPARISON.md) · [逐项差值](../directions/qec/results/fern-disk-20261217/comparison.csv)
-
-**Steane 第 4 至 7 级。** 对兄弟节点分别生成独立子分布，再对全部八个综合征求和。第三层与轨道枚举差 0.0000172 个百分点。初次第七级点差虽小，三倍标准误超限。扩大固定预算后点差超限，原始试算保留在 pilot 内。按整批删组估计误差，不能把同一分布抽出的行当作独立样本。 [原文对照](../directions/qec/FERN_STEANE_HIGH_COMPARISON.md) · [逐项差值](../directions/qec/results/fern-steane-high-20261217/comparison.csv)
-
-**Fern 与 Whaley 表 I 的两级比较。** 初算把 B 外码的阈值对到了第一级，B 与 P 的命中数不等。统一比较第二级后，同时交换 X 和 Z 以及 B 和 P，216 对端点值一一对应。F 有独立的逻辑映射。命中数相同不能确认作者额外做了逻辑轴置换。 [原文对照](../directions/qec/FERN_FRAMES_COMPARISON.md) · [逐项差值](../directions/qec/results/fern-frames-20261217/comparison.csv)
-
-**Boozer 长时延读图。** 原计划按坐标轴两端取满 2001 点，检查蓝线的实际路径才发现两侧各缺 3 点。保留仿真值，原图缺口不外推。用同一时间窗内的 402 个旧预测检查单位和传播。计算在重叠范围内相同，但两幅图的读数分辨率不同。 [原文对照](../directions/control/BOOZER_LONG_COMPARISON.md) · [逐项差值](../directions/control/results/boozer-long-20261217/comparison.csv)
