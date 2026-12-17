@@ -68,7 +68,28 @@
     "results/yan-large-d3-100k-20261217/records.json": "e67350eba44ead83cc62e4860d2d2867ec916298108bf74e24af560c77645b46",
     "results/yan-large-d3-100k-20261217/cnn-seed17/history.json": "39a24646585f6d097c91d759eabe9283e63b88432d0a903b5ddba306de546db0",
     "results/yan-large-d3-100k-20261217/cnn-seed29/history.json": "222b877f3ca26ab386c10a11a9a7f7d0138aa6365018af362da819e1fab39f2f",
-    "results/yan-large-d3-100k-20261217/cnn-seed43/history.json": "ccdece583001a53b27e9019895d6901fa1f6c975c82c85139e00842d9fda1416"
+    "results/yan-large-d3-100k-20261217/cnn-seed43/history.json": "ccdece583001a53b27e9019895d6901fa1f6c975c82c85139e00842d9fda1416",
+    "results/yan-large-d3-100k-20261217/spread.json": "d97c0eff6c4d98f670e2613833f2bfab1e9a2449c501bbb57a2448fe105f066c",
+    "scripts/yan_cnn_spread.py": "db12cbf8023d7431c3555435085c4093ce28520967e518f538b4c770ca4368fb",
+    "tests/test_yan_cnn_spread.py": "4a7df577997a20e20506bd2a25dcd3e536120af39f693325caef34d9cf32aa44"
   },
-  "reproduction_guide": "YAN_CNN_COMPARISON.md"
+  "reproduction_guide": "YAN_CNN_COMPARISON.md",
+  "diagnostic_command": [
+    "python3",
+    "-B",
+    "scripts/yan_cnn_spread.py",
+    "--output",
+    "replay/yan-comparison/spread.json"
+  ],
+  "diagnostic_test_command": [
+    "python3",
+    "-B",
+    "-m",
+    "unittest",
+    "discover",
+    "-s",
+    "tests",
+    "-p",
+    "test_yan_cnn_spread.py"
+  ]
 }
