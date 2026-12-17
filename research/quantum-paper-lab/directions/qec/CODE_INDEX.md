@@ -9084,6 +9084,26 @@ Rational witnesses for the monotone AA and B rows. See report for proof.
 
 Condense the grid scan into the statements used by the report.
 
+## [mek_printed.py](scripts/mek_printed.py)
+
+Exhaustive ten-resource comparison of printed Fig. 8b circuit 3 and Fig. 4.
+
+### `enumerate_weights(circuit)`
+
+
+
+### `evaluate(coeff, p)`
+
+
+
+### `build()`
+
+
+
+### `main()`
+
+
+
 ## [mek_rounds.py](scripts/mek_rounds.py)
 
 Table I free-prefix one-round consistency; Python 3 standard library only.

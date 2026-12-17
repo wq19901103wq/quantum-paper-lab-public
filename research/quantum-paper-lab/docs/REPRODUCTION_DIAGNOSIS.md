@@ -1467,3 +1467,5 @@ Fern 与 Whaley 第 7 页用物理熵为 1 固定输入，再算 5 in 16 的逻�
 **猫码图 8 的端点配对。** 用原始角点恢复两个中点，发现第 2363 行的短边沿轴向，已改正最初的端面标注。先用角点的取整界检查轴长，再判断端帽。短划若内退后方向反转，应保留原坐标。 [原文对照](../directions/qec/CAT_CORNERS_COMPARISON.md) · [逐项差值](../directions/qec/results/cat-corners-20261217/comparison.csv)
 
 **按实例化参数和逐轮历史核对网络规模。** Yan 的通用入口在临时范围文字里写死了 Small。对照图 3a 的实际配置、参数量与保存权重，确认本次为 Large，登记时已修正。按每批累积更新次数回算学习率，核对全部选模和独立测试判定。 [原文对照](../directions/qec/NEURAL_DECODERS_COMPARISON.md) · [逐项差值](../directions/qec/results/yan-mlp-large-d3-100k-20261217/comparison.csv)
+
+**MEK 图 8b 的十输入枚举。** 第三幅的两个边缘错误率相等，但触发错误的单故障位置分别有 5 和 9 个。保留每个模式的接受概率与未归一错误概率，可解释为何受影响的位置不同，汇总后却有相同的一阶系数。 [原文对照](../directions/qec/MEK_PRINTED_COMPARISON.md) · [逐项差值](../directions/qec/results/mek-printed-20261217/comparison.csv)
