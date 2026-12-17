@@ -1,0 +1,51 @@
+{
+  "experiment": {
+    "id": "qec-ed8a-joint",
+    "direction": "qec",
+    "environment": ".venv",
+    "script": "scripts/ed8a_joint.py",
+    "scope": "以 240 个精确二项区间同时检验扩展数据图 8a 的全部 60 个比值。"
+  },
+  "date": "2026-12-17",
+  "status": "passed",
+  "status_scope": "execution",
+  "exit_code": 0,
+  "paper_id": "doi:10.1038/s41586-025-09848-5",
+  "paper_reproduced": false,
+  "scope": "以 240 个精确二项区间同时检验扩展数据图 8a 的全部 60 个比值。",
+  "result": "普通匹配有 16 轮、关联匹配有 19 轮与原图不相容。未分解匹配在 20 轮中均未被排除，原六个判定点仍为 0/6。",
+  "limitations": "仅复用 1,600 万次本地仿真。原图半棒的含义、解码配置及作者预算未确认。",
+  "python": "3.11.15",
+  "dependencies": "Python standard library",
+  "command": [
+    "python3",
+    "-B",
+    "scripts/ed8a_joint.py",
+    "--output",
+    "replay/ed8a-joint/metrics.json"
+  ],
+  "test_command": [
+    "python3",
+    "-B",
+    "-m",
+    "unittest",
+    "discover",
+    "-s",
+    "tests",
+    "-p",
+    "test_ed8a_joint.py"
+  ],
+  "reproduction_guide": "ED8A_JOINT_COMPARISON.md",
+  "sha256": {
+    "scripts/ed8a_joint.py": "422c6bf3f8eb2fc24b2ba5dc2a3aee6b7900f77bcdefba8f96bcc432a2c622e2",
+    "tests/test_ed8a_joint.py": "62c01d37de21a499f6dc2a99925ad426ef4fb64cd03a2b0ab329a7131bdfef78",
+    "results/ed8a-joint-20261217/comparison.csv": "7c971f8a11d778f1e02ac556501e59045f922fbef92a7c86d5380fb46661b90e",
+    "results/ed8a-joint-20261217/metrics.json": "db5eac1783b0e73a1b050bd3ab49804e54ad93874d6a27c9755316aeea66bc7f",
+    "results/ed8a-joint-20261217/protocol.md": "5f81f2478f7714417265c80de1ce39c250661ffbcba09db94156db9d1dbc276d",
+    "results/ed8a-correlated-20261216/counts.json": "ba9607ac659c6f1265cdf413e3ee06cd72b58952619e813ab92ccaa09c9fbfff",
+    "results/ed8a-correlated-20261216/extended.json": "237834a4ba0cf93f46d42119359534892c5f0b83d118a5974be8af95063034f8",
+    "results/ed8a-correlated-20261216/reference.csv": "ccee6860e4376c1db53f363de6dbb1371a2a3c07b97cce338fc7d29dcdbe02c2",
+    "results/ed8a-correlated-20261216/comparison.csv": "8bd669958fd1f0985b1b0852bfe11483b4558c768d25a8e76f6baf6f3dc05600",
+    "results/ed8a-rounds-20261215/metrics.json": "ea1a5d12b32b72992ff6327c1a909135be6076efba1d4abea721a91b98bca67a"
+  }
+}

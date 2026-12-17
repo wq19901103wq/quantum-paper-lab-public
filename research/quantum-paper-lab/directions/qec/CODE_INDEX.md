@@ -5013,6 +5013,50 @@ Separate timing diagnostic for the first ancilla reset in ED8a.
 
 
 
+## [ed8a_joint.py](scripts/ed8a_joint.py)
+
+Joint ED8a window feasibility using exact simultaneous binomial intervals.
+
+### `lepr(p, n)`
+
+
+
+### `_betacf(a, b, x)`
+
+
+
+### `_ibeta(x, a, b)`
+
+
+
+### `_beta_quantile(prob, a, b)`
+
+
+
+### `interval(k, n, alpha=ALPHA / CELLS)`
+
+Two-sided Clopper-Pearson interval; exact marginal coverage >= 1-alpha.
+
+### `_counts(record, old)`
+
+
+
+### `load()`
+
+
+
+### `_witness(bands, windows)`
+
+Find shared four-distance LEPR rates inside interval bands/windows.
+
+### `analyze()`
+
+
+
+### `main()`
+
+
+
 ## [ed8a_plot.py](scripts/ed8a_plot.py)
 
 Plot original point estimates against the three paired decoders.

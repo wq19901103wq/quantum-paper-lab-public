@@ -3590,15 +3590,17 @@
         "qec-ed8a-rounds",
         "qec-ed8a-correlated",
         "qec-ed8a-envelope",
-        "qec-ed8a-shape"
+        "qec-ed8a-shape",
+        "qec-ed8a-joint"
       ],
-      "implementation_summary": "已完成作者归档100模型推理、六方法重算及Fig. 2d/2e归档图重绘；12项LEPR、6项抑制比及原cells标准误与归档一致。MLE用作者缓存，未重训。另完成ED8a论文模型重建和原图端点定量对照，前次复用已有样本、未新采样；d3/d5明显不符，另两组较接近，未完整重现。具体仿真偏差原因未定位，不把本地边界约定直接当成原因。整篇仍为部分复现，ED8b、MLE端到端和原预算训练未完成。详见 directions/qec/NEUTRAL_ATOM_DECODING_COMPARISON.md。固定前缀K=1/2/5/10的本地成本扩展另见 directions/qec/NEUTRAL_ATOM_DECODING_COST_COMPARISON.md。新增 400 万次采样。4 到 20 轮的 d3/d5 抑制比原图约 2.00→2.06，主方案 1.841→1.570。未分解图为 2.058→2.130，仅作诊断。1,600 万次配对中普通匹配通过 2/6 个端点，关联匹配通过 0/6。7/9 的原图降幅为 19.38%，正文概括为约 17%。五组已有计数的固定比例混合不能同时满足六个原图窗口，其中三个窗口已构成冲突。按计数中心，所有固定权重中最小的最大偏差在原图误差棒半长的 17.0405 至 17.0582 倍之间。",
+      "implementation_summary": "已完成作者归档100模型推理、六方法重算及Fig. 2d/2e归档图重绘；12项LEPR、6项抑制比及原cells标准误与归档一致。MLE用作者缓存，未重训。另完成ED8a论文模型重建和原图端点定量对照，前次复用已有样本、未新采样；d3/d5明显不符，另两组较接近，未完整重现。具体仿真偏差原因未定位，不把本地边界约定直接当成原因。整篇仍为部分复现，ED8b、MLE端到端和原预算训练未完成。详见 directions/qec/NEUTRAL_ATOM_DECODING_COMPARISON.md。固定前缀K=1/2/5/10的本地成本扩展另见 directions/qec/NEUTRAL_ATOM_DECODING_COST_COMPARISON.md。新增 400 万次采样。4 到 20 轮的 d3/d5 抑制比原图约 2.00→2.06，主方案 1.841→1.570。未分解图为 2.058→2.130，仅作诊断。1,600 万次配对中普通匹配通过 2/6 个端点，关联匹配通过 0/6。7/9 的原图降幅为 19.38%，正文概括为约 17%。五组已有计数的固定比例混合不能同时满足六个原图窗口，其中三个窗口已构成冲突。按计数中心，所有固定权重中最小的最大偏差在原图误差棒半长的 17.0405 至 17.0582 倍之间。 普通匹配有 16 轮、关联匹配有 19 轮与原图不相容。未分解匹配在 20 轮中均未被排除，原六个判定点仍为 0/6。",
       "document_ids": [
         "neutral-atom-decoding-comparison",
         "ed8a-rounds-comparison",
         "ed8a-correlated-comparison",
         "ed8a-envelope-comparison",
-        "ed8a-shape-comparison"
+        "ed8a-shape-comparison",
+        "ed8a-joint-comparison"
       ]
     },
     {

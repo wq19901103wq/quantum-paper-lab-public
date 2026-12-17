@@ -6862,6 +6862,17 @@
         "reproduction-methods",
         "quantum-characterization"
       ]
+    },
+    {
+      "id": "ed8a-joint-comparison",
+      "path": "directions/qec/ED8A_JOINT_COMPARISON.md",
+      "title": "ED8a 60 窗口同时概率检验",
+      "category": "implementation",
+      "summary": "以 240 个精确二项区间同时检验扩展数据图 8a 的全部 60 个比值。",
+      "topic_ids": [
+        "neutral-atom-decoding",
+        "reproduction-methods"
+      ]
     }
   ],
   "search_goal_groups": [
@@ -10156,7 +10167,8 @@
         "ed8a-rounds-comparison",
         "ed8a-correlated-comparison",
         "ed8a-envelope-comparison",
-        "ed8a-shape-comparison"
+        "ed8a-shape-comparison",
+        "ed8a-joint-comparison"
       ],
       "relations": [
         {
@@ -10348,6 +10360,11 @@
           "catalog": "runs",
           "id": "qec-ed8a-shape",
           "reason": "复用 1,600 万次样本，检验三种解码器的固定权重能否同时解释 60 个抑制比。"
+        },
+        {
+          "catalog": "runs",
+          "id": "qec-ed8a-joint",
+          "reason": "以 240 个精确二项区间同时检验扩展数据图 8a 的全部 60 个比值。"
         }
       ]
     },
@@ -13351,7 +13368,8 @@
         "fern-lower-comparison",
         "fern-five-mc-comparison",
         "w-mixtures-comparison",
-        "w-certificate-comparison"
+        "w-certificate-comparison",
+        "ed8a-joint-comparison"
       ],
       "relations": [
         {
@@ -14813,6 +14831,11 @@
           "catalog": "runs",
           "id": "control-w-certificate",
           "reason": "图 12 完全可分态在 R=0.5 的全局下界。"
+        },
+        {
+          "catalog": "runs",
+          "id": "qec-ed8a-joint",
+          "reason": "以 240 个精确二项区间同时检验扩展数据图 8a 的全部 60 个比值。"
         }
       ]
     },
@@ -19321,7 +19344,8 @@
       ],
       "paper_id": "doi:10.1038/s41586-025-09848-5",
       "document_ids": [
-        "ed8a-shape-comparison"
+        "ed8a-shape-comparison",
+        "ed8a-joint-comparison"
       ]
     },
     {
