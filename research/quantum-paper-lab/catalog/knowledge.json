@@ -6724,6 +6724,17 @@
         "noise-qec",
         "reproduction-methods"
       ]
+    },
+    {
+      "id": "fern-quartic-comparison",
+      "path": "directions/qec/FERN_QUARTIC_COMPARISON.md",
+      "title": "Fern 等，七比特 CSS 码临界偏移的四次方规律",
+      "category": "implementation",
+      "summary": "对九个扰动分别求四分量映射的临界初值，核对幂次、首项系数及边界两侧的收敛。",
+      "topic_ids": [
+        "noise-qec",
+        "reproduction-methods"
+      ]
     }
   ],
   "search_goal_groups": [
@@ -10673,7 +10684,8 @@
         "fern-single-comparison",
         "fern-pair-comparison",
         "fern-smallq-comparison",
-        "fern-hash16-comparison"
+        "fern-hash16-comparison",
+        "fern-quartic-comparison"
       ],
       "relations": [
         {
@@ -11420,6 +11432,11 @@
           "catalog": "runs",
           "id": "qec-fern-hash16",
           "reason": "按物理熵等于一比特求双 Pauli 散列边界，用多项式分组求 5 in 16 的平均逻辑熵。"
+        },
+        {
+          "catalog": "runs",
+          "id": "qec-fern-quartic",
+          "reason": "对九个扰动分别求四分量映射的临界初值，核对幂次、首项系数及边界两侧的收敛。"
         }
       ]
     },
@@ -13121,7 +13138,8 @@
         "fern-single-comparison",
         "fern-pair-comparison",
         "fern-smallq-comparison",
-        "fern-hash16-comparison"
+        "fern-hash16-comparison",
+        "fern-quartic-comparison"
       ],
       "relations": [
         {
@@ -14508,6 +14526,11 @@
           "catalog": "runs",
           "id": "qec-fern-hash16",
           "reason": "按物理熵等于一比特求双 Pauli 散列边界，用多项式分组求 5 in 16 的平均逻辑熵。"
+        },
+        {
+          "catalog": "runs",
+          "id": "qec-fern-quartic",
+          "reason": "对九个扰动分别求四分量映射的临界初值，核对幂次、首项系数及边界两侧的收敛。"
         }
       ]
     },
@@ -32114,11 +32137,12 @@
         "Shankar Sastry"
       ],
       "url": "https://arxiv.org/abs/quant-ph/0409084",
-      "read_scope": "选读第 9–10 页，定理 5.12 附近的数值与第 VI.A.1 节。、第 9–10 页 V.D.2 节四分量映射与式 (21)",
+      "read_scope": "选读第 9–10 页，定理 5.12 附近的数值与第 VI.A.1 节。、第 9–10 页 V.D.2 节四分量映射与式 (21)、第 10 页左栏四阶偏移和系数近似",
       "paper_id": "arxiv:quant-ph/0409084",
       "document_ids": [
         "fern-css-comparison",
-        "fern-row-comparison"
+        "fern-row-comparison",
+        "fern-quartic-comparison"
       ],
       "version": "arXiv:quant-ph/0409084v2，2006-03-15",
       "reading_level": "selected-sections",

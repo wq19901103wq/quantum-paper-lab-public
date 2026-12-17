@@ -6156,6 +6156,38 @@ Bernstein average at i/99 using exact integer binomial masses.
 
 
 
+## [fern_quartic.py](scripts/fern_quartic.py)
+
+Fern et al. V.D.2: resolve the fourth-order shift of a seven-qubit CSS row.
+
+### `constants()`
+
+
+
+### `initial(xc, e, c)`
+
+
+
+### `boundary(xc, e, depth)`
+
+Solve a_depth(C)-xc=0 in the preselected interval.
+
+### `boundary.margin(c)`
+
+
+
+### `outcome(xc, e, c)`
+
+
+
+### `sweep(precision)`
+
+
+
+### `calculate()`
+
+
+
 ## [fern_recovery.py](scripts/fern_recovery.py)
 
 Exact recovery maps for Fern arXiv:quant-ph/0703258v3, Section VIII.
