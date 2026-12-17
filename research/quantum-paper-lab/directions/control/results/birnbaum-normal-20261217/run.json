@@ -1,0 +1,51 @@
+{
+  "experiment": {
+    "id": "control-birnbaum-normal",
+    "direction": "control",
+    "environment": ".deps/bk98",
+    "script": "scripts/birnbaum_normal.py",
+    "scope": "补图 1 同偏振透射峰的折线距离与原纵差对照"
+  },
+  "date": "2026-12-18",
+  "status": "passed",
+  "status_scope": "execution",
+  "exit_code": 0,
+  "paper_id": "doi:10.1038/nature03804",
+  "paper_reproduced": false,
+  "scope": "补图 1 同偏振透射峰的折线距离与原纵差对照",
+  "result": "补图 1 两组峰区折线按图上半线宽各覆盖 72/72，原纵差仍只通过 45/72 和 46/72。",
+  "limitations": "折线几何距离只诊断图形分辨率，不能替代同一失谐的纵差。",
+  "python": "3.11.15",
+  "dependencies": "Python standard library",
+  "command": [
+    "python3",
+    "-B",
+    "scripts/birnbaum_normal.py",
+    "--output",
+    "replay/birnbaum-normal/metrics.json"
+  ],
+  "test_command": [
+    "python3",
+    "-B",
+    "-m",
+    "unittest",
+    "discover",
+    "-s",
+    "tests",
+    "-p",
+    "test_birnbaum_normal.py"
+  ],
+  "reproduction_guide": "BIRNBAUM_NORMAL_COMPARISON.md",
+  "sha256": {
+    "scripts/birnbaum_normal.py": "00de2afda69c46897ad21099a0b5c1bf9c83c07d7b12d6cdc9c6e7ff9b30d3fc",
+    "tests/test_birnbaum_normal.py": "a949da4775995e38b80e718859915d5cf7a6d92b011b1721f1dfd01efa699666",
+    "results/birnbaum-normal-20261217/comparison.csv": "cfe70786a69344e145cfb989498e815e28715d67ab610253c84690715c684ce2",
+    "results/birnbaum-normal-20261217/metrics.json": "64ab0566ad7bfb61effcf173c0c39dc980eb0e5901f27420a79de0a2a0b803a6",
+    "results/birnbaum-normal-20261217/protocol.md": "1278ea1c0d62adda2e5df6fcedcef3fd539dcce854ad64b90e5f0a75faa9327a",
+    "results/birnbaum-zz-20261215/reference.csv": "2bf0085584f3a3eb4aad7d02d7e80cd7d9225f1ef23f5c04e460567d087ead6e",
+    "results/birnbaum-zz-20261215/states.csv": "44dd825ef2036034450a13998c4d361da6e6a70418572deae3142432159ff9d1",
+    "results/birnbaum-grid-20261217/comparison.csv": "37e0306b0b5b3b1673819a2a09f24452c3407e2f13057263827c20ff3ff7508a",
+    "results/birnbaum-grid-20261217/peaks.csv": "ed61d16e153ee270287cb9f8001ea0303c6adb968c80a4bf8fe2b3f237a76ee2",
+    "scripts/read_birnbaum_figures.py": "0b4e76a27ff5bccd17ede931280753b4a5d472f558bc0236c8f3cfd1c2c6322a"
+  }
+}
