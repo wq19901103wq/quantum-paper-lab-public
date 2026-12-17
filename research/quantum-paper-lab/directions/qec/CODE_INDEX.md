@@ -14540,6 +14540,46 @@ Smith–Smolin p.4 two-Pauli degradability matrix calculation.
 
 
 
+## [smith_length_bound.py](scripts/smith_length_bound.py)
+
+Four-layer rational certificate for Smith--Smolin repetition-code lengths.
+
+### `check_scan(scan)`
+
+Check finite numerical brackets before using the winning lower endpoint.
+
+### `ln_bounds(x)`
+
+Rational lower/upper bounds for ln(x), using 18 positive atanh terms.
+
+### `ln_bounds.series(v)`
+
+
+
+### `entropy_lower(r)`
+
+Lower bound for binary entropy in nats, divided by ln(2) upper bound.
+
+### `four_layer_lower(m, qx)`
+
+Four central complementary-pair contributions to H(X|syndrome).
+
+### `display(value)`
+
+
+
+### `make_case(name, nx, nz, scan)`
+
+
+
+### `calculate()`
+
+
+
+### `main()`
+
+
+
 ## [smith_lengths.py](scripts/smith_lengths.py)
 
 High precision finite length check for Smith--Smolin Fig. 1.

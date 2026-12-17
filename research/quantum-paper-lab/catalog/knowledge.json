@@ -7733,6 +7733,17 @@
         "quantum-networks",
         "reproduction-methods"
       ]
+    },
+    {
+      "id": "smith-length-bound-comparison",
+      "path": "directions/qec/SMITH_LENGTH_BOUND_COMPARISON.md",
+      "title": "Smith 与 Smolin 图 1 的四层长度界",
+      "category": "implementation",
+      "summary": "Smith 与 Smolin 图 1 两种噪声方向的长码阈值界，接续原有 128 个码长。",
+      "topic_ids": [
+        "noise-qec",
+        "reproduction-methods"
+      ]
     }
   ],
   "search_goal_groups": [
@@ -11810,7 +11821,8 @@
         "bdsw-subsystems-comparison",
         "colmenarez-distance-comparison",
         "fern-bracket-digits-comparison",
-        "mek-fixed-points-comparison"
+        "mek-fixed-points-comparison",
+        "smith-length-bound-comparison"
       ],
       "relations": [
         {
@@ -12892,6 +12904,11 @@
           "catalog": "runs",
           "id": "qec-mek-fixed-points",
           "reason": "对照 MEK 图 4 与正文的蒸馏阈值，查明印刷图 8b 第三电路替代后是否仍有改善区间。"
+        },
+        {
+          "catalog": "runs",
+          "id": "qec-smith-length-bound",
+          "reason": "Smith 与 Smolin 图 1 两种噪声方向的长码阈值界，接续原有 128 个码长。"
         }
       ]
     },
@@ -14706,7 +14723,8 @@
         "atomflow-clock-comparison",
         "fern-bracket-digits-comparison",
         "mek-fixed-points-comparison",
-        "duan-complex-clicks-comparison"
+        "duan-complex-clicks-comparison",
+        "smith-length-bound-comparison"
       ],
       "relations": [
         {
@@ -16558,6 +16576,11 @@
           "catalog": "runs",
           "id": "control-duan-complex-clicks",
           "reason": "按 Duan 与 Kimble 式 (5)、(6) 核对九组复目标的光子相位，穷举条件发射记录并比较全 h 概率。"
+        },
+        {
+          "catalog": "runs",
+          "id": "qec-smith-length-bound",
+          "reason": "Smith 与 Smolin 图 1 两种噪声方向的长码阈值界，接续原有 128 个码长。"
         }
       ]
     },
@@ -34454,7 +34477,8 @@
         "smith-best-rate-comparison",
         "smith-window-comparison",
         "smith-transitions-comparison",
-        "smith-lengths-comparison"
+        "smith-lengths-comparison",
+        "smith-length-bound-comparison"
       ],
       "version": "arXiv:quant-ph/0604107v2，2006-12-23",
       "reading_level": "selected-sections",
