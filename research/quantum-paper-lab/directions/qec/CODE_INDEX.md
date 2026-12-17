@@ -6855,6 +6855,70 @@ The first visible point in Fig. 4 lies between two output samples.
 
 
 
+## [fern_steane_bits.py](scripts/fern_steane_bits.py)
+
+Single-axis binary adaptive Steane calculation for Fern Table IV.
+
+### `entropy(q)`
+
+
+
+### `canonical(q)`
+
+
+
+### `patterns()`
+
+
+
+### `integer_lift(pairs)`
+
+All entries share a denominator. Merge only equal exact odds.
+
+### `channels(p, level)`
+
+
+
+### `base_channel(p)`
+
+
+
+### `branch(classes, child_indices)`
+
+Syndrome/logical joint distribution for seven binary child channels.
+
+### `level_entropy(p, level)`
+
+
+
+### `root(level)`
+
+
+
+### `kernel()`
+
+
+
+### `orbit_sum(exe, classes)`
+
+
+
+### `third()`
+
+
+
+### `calculate()`
+
+
+
+### `write_results(path, result)`
+
+
+
+### `main()`
+
+
+
 ## [fern_third.py](scripts/fern_third.py)
 
 Exact level-three [[5,1,3]] threshold for Fern quant-ph/0703258v3 Table III.

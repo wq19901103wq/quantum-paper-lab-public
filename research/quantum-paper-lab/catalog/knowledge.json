@@ -6939,6 +6939,17 @@
         "kimble-lab",
         "reproduction-methods"
       ]
+    },
+    {
+      "id": "fern-steane-bits-comparison",
+      "path": "directions/qec/FERN_STEANE_BITS_COMPARISON.md",
+      "title": "Fern 表 IV 的 [[7,1,3]] 单轴阈值",
+      "category": "implementation",
+      "summary": "按独立 X、Z 轴枚举 Steane 码的单轴条件熵阈值，对照表 IV 的第 0 至 3 级。",
+      "topic_ids": [
+        "noise-qec",
+        "reproduction-methods"
+      ]
     }
   ],
   "search_goal_groups": [
@@ -10928,7 +10939,8 @@
         "fern-five-mc-comparison",
         "smith-rates-comparison",
         "colmenarez-exact-comparison",
-        "fern-generalized-comparison"
+        "fern-generalized-comparison",
+        "fern-steane-bits-comparison"
       ],
       "relations": [
         {
@@ -11740,6 +11752,11 @@
           "catalog": "runs",
           "id": "qec-fern-generalized",
           "reason": "复算 V.B 广义 Shor 码两轴临界值、九位式复合方向及对角阈值。"
+        },
+        {
+          "catalog": "runs",
+          "id": "qec-fern-steane-bits",
+          "reason": "按独立 X、Z 轴枚举 Steane 码的单轴条件熵阈值，对照表 IV 的第 0 至 3 级。"
         }
       ]
     },
@@ -13471,7 +13488,8 @@
         "colmenarez-exact-comparison",
         "fujii-parity-comparison",
         "fern-generalized-comparison",
-        "birnbaum-grid-comparison"
+        "birnbaum-grid-comparison",
+        "fern-steane-bits-comparison"
       ],
       "relations": [
         {
@@ -14968,6 +14986,11 @@
           "catalog": "runs",
           "id": "control-birnbaum-grid",
           "reason": "补图 1 黑色虚线两侧透射峰和零时延关联的网格对照。"
+        },
+        {
+          "catalog": "runs",
+          "id": "qec-fern-steane-bits",
+          "reason": "按独立 X、Z 轴枚举 Steane 码的单轴条件熵阈值，对照表 IV 的第 0 至 3 级。"
         }
       ]
     },
@@ -32751,7 +32774,8 @@
         "fern-unoptimized-comparison",
         "fern-recovery-comparison",
         "fern-third-comparison",
-        "fern-five-mc-comparison"
+        "fern-five-mc-comparison",
+        "fern-steane-bits-comparison"
       ],
       "version": "arXiv:quant-ph/0703258v3，2008-02-27",
       "reading_level": "selected-sections",
