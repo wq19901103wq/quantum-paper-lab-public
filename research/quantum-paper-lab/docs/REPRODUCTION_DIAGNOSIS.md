@@ -1477,6 +1477,8 @@ Fern 与 Whaley 第 7 页用物理熵为 1 固定输入，再算 5 in 16 的逻�
 
 ## 模型与选模规则
 
+**同一信道的两种错误率。** 两篇的 p 分别表示两类错误的总率与单轴概率，相差一倍。按同一 Pauli 分布比较后，5 in 74 在散列率仍为正时就有优势。协议初稿把 R−散列率误写成散列率，已按原始目标及实际计算改正。保留原始符号和截零下界，避免两个负率相减造成误判。 [原文对照](../directions/qec/SMITH_TWO_PAULI_COMPARISON.md) · [逐项差值](../directions/qec/results/smith-two-pauli-20261217/comparison.csv)
+
 **重复码的三个选长目标。** 一个长度 m 的码块最多携带一比特，故每位速率不超过 1/m。这个界已排除码长与 1/qz 同阶且同时达到文中散列点渐近式的解释。四个点的比值上升不足以说明比值趋于 1，已改为分别给出熵最小和速率最大的界。零率阈值需另求。 [原文对照](../directions/qec/SMITH_ASYMPTOTIC_COMPARISON.md) · [逐项差值](../directions/qec/results/smith-asymptotic-20261217/comparison.csv)
 
 **把密度矩阵公式换到通道矩阵。** 式 (10) 沿用态上的 ε/2 系数会把输出迹降至 1−ε/2。用式 (3) 的首行和 162 个输入核对后，确认式后文字的 ε 才能恢复单位迹。已将两种写法分列。精确门噪声合成还要求中间通道保持最大混合态。 [原文对照](../directions/qec/FERN_GATES_COMPARISON.md) · [逐项差值](../directions/qec/results/fern-gates-20261217/comparison.csv)

@@ -13505,6 +13505,30 @@ Overlay the 44 vertices and show the two readings of the same code.
 
 
 
+## [smith_two_pauli.py](scripts/smith_two_pauli.py)
+
+Evaluate the later 5-in-74 code against the Smith--Smolin hashing guess.
+
+### `h2(p)`
+
+
+
+### `hashing_root()`
+
+
+
+### `calculate()`
+
+
+
+### `write_results(output, result)`
+
+
+
+### `main()`
+
+
+
 ## [snowflake_stream.py](scripts/snowflake_stream.py)
 
 复用 localuf 的逐轮 Snowflake 与 FM(UF)，保存主指标、成本和短流输出。

@@ -7072,6 +7072,17 @@
         "noise-qec",
         "reproduction-methods"
       ]
+    },
+    {
+      "id": "smith-two-pauli-comparison",
+      "path": "directions/qec/SMITH_TWO_PAULI_COMPARISON.md",
+      "title": "Smith–Smolin 双 Pauli 容量猜测：5 in 74 码检验",
+      "category": "implementation",
+      "summary": "用 Fern 与 Whaley 的 5 in 74 级联码计算 Smith 与 Smolin 双 Pauli 信道上的每物理位速率，与散列率同点比较。",
+      "topic_ids": [
+        "noise-qec",
+        "reproduction-methods"
+      ]
     }
   ],
   "search_goal_groups": [
@@ -11072,7 +11083,8 @@
         "fern-phase-comparison",
         "fern-gates-comparison",
         "fern-gain-comparison",
-        "smith-asymptotic-comparison"
+        "smith-asymptotic-comparison",
+        "smith-two-pauli-comparison"
       ],
       "relations": [
         {
@@ -11939,6 +11951,11 @@
           "catalog": "runs",
           "id": "qec-smith-asymptotic",
           "reason": "在四个独立翻转散列点扫描 3,600 个码长，区分最小条件熵与最大每位速率，按码长检查原文渐近式。"
+        },
+        {
+          "catalog": "runs",
+          "id": "qec-smith-two-pauli",
+          "reason": "用 Fern 与 Whaley 的 5 in 74 级联码计算 Smith 与 Smolin 双 Pauli 信道上的每物理位速率，与散列率同点比较。"
         }
       ]
     },
@@ -13682,7 +13699,8 @@
         "fern-phase-comparison",
         "fern-gates-comparison",
         "fern-gain-comparison",
-        "smith-asymptotic-comparison"
+        "smith-asymptotic-comparison",
+        "smith-two-pauli-comparison"
       ],
       "relations": [
         {
@@ -15239,6 +15257,11 @@
           "catalog": "runs",
           "id": "qec-smith-asymptotic",
           "reason": "在四个独立翻转散列点扫描 3,600 个码长，区分最小条件熵与最大每位速率，按码长检查原文渐近式。"
+        },
+        {
+          "catalog": "runs",
+          "id": "qec-smith-two-pauli",
+          "reason": "用 Fern 与 Whaley 的 5 in 74 级联码计算 Smith 与 Smolin 双 Pauli 信道上的每物理位速率，与散列率同点比较。"
         }
       ]
     },
@@ -32962,7 +32985,8 @@
         "smith-smolin-comparison",
         "smith-outer-comparison",
         "smith-rates-comparison",
-        "smith-asymptotic-comparison"
+        "smith-asymptotic-comparison",
+        "smith-two-pauli-comparison"
       ],
       "version": "arXiv:quant-ph/0604107v2，2006-12-23",
       "reading_level": "selected-sections",
