@@ -6892,6 +6892,26 @@ Use archived Table IV threshold estimates, with independent sign checks on the s
 
 
 
+## [fern_outer_tail.py](scripts/fern_outer_tail.py)
+
+Finite-range entropy-bound extension of Fern--Whaley Table VI.
+
+### `calculate()`
+
+
+
+### `intervals(values)`
+
+
+
+### `write(output, result)`
+
+
+
+### `main()`
+
+
+
 ## [fern_pair.py](scripts/fern_pair.py)
 
 Fern & Whaley Fig. 3. Optimize both orders of the two repetition codes.

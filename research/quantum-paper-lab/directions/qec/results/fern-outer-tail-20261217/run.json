@@ -1,0 +1,51 @@
+{
+  "experiment": {
+    "id": "qec-fern-outer-tail",
+    "direction": "qec",
+    "environment": ".venv",
+    "script": "scripts/fern_outer_tail.py",
+    "scope": "将表 VI 独立 X/Z 噪声下的外码长逐行扩展到 512"
+  },
+  "date": "2026-12-17",
+  "status": "passed",
+  "status_scope": "execution",
+  "exit_code": 0,
+  "paper_id": "arxiv:0708.1597",
+  "paper_reproduced": false,
+  "scope": "将表 VI 独立 X/Z 噪声下的外码长逐行扩展到 512",
+  "result": "4,096 组有限长度比较中，八行的最优码长与阈值均符合表 VI。5 in 77 算得 11.274584341976%，较原文高 1.98×10⁻⁹ 个百分点。",
+  "limitations": "仅用双精度计算并估计级数余项，外码长大于 512 未排除。",
+  "python": "3.11.15",
+  "dependencies": "Python standard library",
+  "command": [
+    "python3",
+    "-B",
+    "scripts/fern_outer_tail.py",
+    "--output",
+    "replay/fern-outer-tail/metrics.json"
+  ],
+  "test_command": [
+    "python3",
+    "-B",
+    "-m",
+    "unittest",
+    "discover",
+    "-s",
+    "tests",
+    "-p",
+    "test_fern_outer_tail.py"
+  ],
+  "reproduction_guide": "FERN_OUTER_TAIL_COMPARISON.md",
+  "sha256": {
+    "scripts/fern_outer_tail.py": "b5becdc73bc0594b7d33bcf1803ad692a027b4c4cc8ccc2267a0fd566ed099f1",
+    "tests/test_fern_outer_tail.py": "706569580d46f63fc0a275b82e81c57324c00832c3f22e6c09e22bd2f7438681",
+    "results/fern-outer-tail-20261217/comparison.csv": "57f992bf98ceb11ddb48a3bc352cd85959becf79ef6ad9c6c9987fc17e1115d1",
+    "results/fern-outer-tail-20261217/metrics.json": "9fc7ede8c5547e5c8395299b4e9379cd40750bc76eb92b4b6119392764053ee5",
+    "results/fern-outer-tail-20261217/protocol.md": "361ceaa34851ca0050452b6ee6333a92aeb681b46c8758ec1899f18fd22d7b58",
+    "scripts/fern_independent.py": "5d71b3ab916c59cb11cf8f4ce6dc35cdbe9052eb952ec4b6ab4e4f82ebf6c076",
+    "scripts/fern_depolarizing.py": "48c77ae38147cbc456a8d567bdaafc18f4c54b074ccc8a0300e3c13fd1d16d30",
+    "scripts/fern_whaley.py": "2699a842a4e6cc4c15e2f303c89471091bb265a9f96723e2f581baabc3eb3cec",
+    "scripts/cat_capacity.py": "f665914bb3917154cf1b4eea489ec523841da300f108898fd67bd086f43da01a",
+    "scripts/smith_smolin.py": "1040d33b6ac68ed0cd1e764aec4bb589d5d24833c7c28061c3093227c76d9fb1"
+  }
+}

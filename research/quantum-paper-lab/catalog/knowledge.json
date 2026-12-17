@@ -7362,6 +7362,17 @@
         "noise-qec",
         "reproduction-methods"
       ]
+    },
+    {
+      "id": "fern-outer-tail-comparison",
+      "path": "directions/qec/FERN_OUTER_TAIL_COMPARISON.md",
+      "title": "Fern 与 Whaley 表 VI：外码长扩展到 512",
+      "category": "implementation",
+      "summary": "将表 VI 独立 X/Z 噪声下的外码长逐行扩展到 512",
+      "topic_ids": [
+        "noise-qec",
+        "reproduction-methods"
+      ]
     }
   ],
   "search_goal_groups": [
@@ -11388,7 +11399,8 @@
         "fern-steane-distance-comparison",
         "mek-wiring-comparison",
         "fern-css-channel-comparison",
-        "shor-bisection-comparison"
+        "shor-bisection-comparison",
+        "fern-outer-tail-comparison"
       ],
       "relations": [
         {
@@ -12360,6 +12372,11 @@
           "catalog": "runs",
           "id": "qec-shor-bisection",
           "reason": "以共同起点和代表值检查表 II 各块长的固定轮数和残差停机规则"
+        },
+        {
+          "catalog": "runs",
+          "id": "qec-fern-outer-tail",
+          "reason": "将表 VI 独立 X/Z 噪声下的外码长逐行扩展到 512"
         }
       ]
     },
@@ -14135,7 +14152,8 @@
         "fern-css-channel-comparison",
         "duan-pulses-comparison",
         "atomflow-arrivals-comparison",
-        "shor-bisection-comparison"
+        "shor-bisection-comparison",
+        "fern-outer-tail-comparison"
       ],
       "relations": [
         {
@@ -15822,6 +15840,11 @@
           "catalog": "runs",
           "id": "qec-shor-bisection",
           "reason": "以共同起点和代表值检查表 II 各块长的固定轮数和残差停机规则"
+        },
+        {
+          "catalog": "runs",
+          "id": "qec-fern-outer-tail",
+          "reason": "将表 VI 独立 X/Z 噪声下的外码长逐行扩展到 512"
         }
       ]
     },
@@ -33542,7 +33565,8 @@
         "fern-lower-comparison",
         "fern-frames-comparison",
         "fern-gain-comparison",
-        "fern-syndrome-comparison"
+        "fern-syndrome-comparison",
+        "fern-outer-tail-comparison"
       ],
       "version": "arXiv:0708.1597v3，2008-10-08",
       "reading_level": "selected-sections",
