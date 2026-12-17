@@ -15428,6 +15428,30 @@ Plot Fig. 9b and residuals from an existing zen_grid.py CSV.
 
 
 
+## [zen_joint_recovery.py](scripts/zen_joint_recovery.py)
+
+Jointly search Zen Fig. 8e order classes and fixed recovery tables.
+
+### `table_fail(per, table)`
+
+
+
+### `curve_bundle(gates, mode, papers)`
+
+
+
+### `table_result(bundle, probes, table)`
+
+
+
+### `run()`
+
+
+
+### `main()`
+
+
+
 ## [zen_layouts.py](scripts/zen_layouts.py)
 
 Recompute 20 archived and two printed seven-qubit Steane |0> layout candidates against PRX Fig. 10.
