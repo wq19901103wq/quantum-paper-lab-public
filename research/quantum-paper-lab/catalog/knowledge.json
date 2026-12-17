@@ -7666,6 +7666,17 @@
         "noise-qec",
         "reproduction-methods"
       ]
+    },
+    {
+      "id": "colmenarez-distance-comparison",
+      "path": "directions/qec/COLMENAREZ_DISTANCE_COMPARISON.md",
+      "title": "Colmenarez 加态的相邻码距抑制",
+      "category": "implementation",
+      "summary": "用固定双批的逻辑加态计数核对 Colmenarez 图 5 与正式版补图 S4 的相邻码距抑制比。",
+      "topic_ids": [
+        "noise-qec",
+        "reproduction-methods"
+      ]
     }
   ],
   "search_goal_groups": [
@@ -11734,7 +11745,8 @@
         "fern-independent-tail-comparison",
         "zen-curve-classes-comparison",
         "cat-envelope-comparison",
-        "bdsw-subsystems-comparison"
+        "bdsw-subsystems-comparison",
+        "colmenarez-distance-comparison"
       ],
       "relations": [
         {
@@ -12801,6 +12813,11 @@
           "catalog": "runs",
           "id": "qec-bdsw-subsystems",
           "reason": "按式（89）至（92）与图 18 两套编码列，核对 BDSW 五位码的全部子集与单错条件。"
+        },
+        {
+          "catalog": "runs",
+          "id": "qec-colmenarez-distance",
+          "reason": "用固定双批的逻辑加态计数核对 Colmenarez 图 5 与正式版补图 S4 的相邻码距抑制比。"
         }
       ]
     },
@@ -14603,7 +14620,8 @@
         "w-shared-witness-comparison",
         "zen-curve-classes-comparison",
         "cat-envelope-comparison",
-        "bdsw-subsystems-comparison"
+        "bdsw-subsystems-comparison",
+        "colmenarez-distance-comparison"
       ],
       "relations": [
         {
@@ -16425,6 +16443,11 @@
           "catalog": "runs",
           "id": "qec-bdsw-subsystems",
           "reason": "按式（89）至（92）与图 18 两套编码列，核对 BDSW 五位码的全部子集与单错条件。"
+        },
+        {
+          "catalog": "runs",
+          "id": "qec-colmenarez-distance",
+          "reason": "用固定双批的逻辑加态计数核对 Colmenarez 图 5 与正式版补图 S4 的相邻码距抑制比。"
         }
       ]
     },
@@ -32345,7 +32368,8 @@
         "colmenarez-basis-comparison",
         "colmenarez-mirror-comparison",
         "colmenarez-exact-comparison",
-        "colmenarez-residues-comparison"
+        "colmenarez-residues-comparison",
+        "colmenarez-distance-comparison"
       ],
       "version": "npj Quantum Information 12, 159 (2026)",
       "reading_level": "selected-sections",

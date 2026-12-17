@@ -1,0 +1,80 @@
+{
+  "paper_id": "arxiv:2601.05113",
+  "scope": "logical-plus adjacent d,d+2 distance effect; descriptive only",
+  "inputs": [
+    "results/colmenarez-exact-20261217/comparison.csv",
+    "results/colmenarez-mirror-20261215/s4.csv",
+    "results/colmenarez-plus-20261215/comparison.csv"
+  ],
+  "prior_context": {
+    "pointwise": "360/362 on fixed grid, 361/362 only after selected follow-up",
+    "unique_local_outlier": "rotated ME d=11 index=5; 27/10000000 in fixed grid; selected follow-up excluded"
+  },
+  "summaries": {
+    "preprint_fig5": {
+      "pairs": 272,
+      "valid_log_pairs": 272,
+      "same_direction": 271,
+      "tied": 0,
+      "opposite": 1,
+      "invalid_log": 0,
+      "maximum_absolute_log_difference": {
+        "version": "preprint_fig5",
+        "layout": "rotated",
+        "scheme": "ME",
+        "index": 5,
+        "p": 0.00517947,
+        "d_small": 9,
+        "d_large": 11,
+        "paper_small": 1.6699568544144117e-05,
+        "paper_large": 1.3999772222885391e-06,
+        "paper_ratio": 11.928457319359365,
+        "local_small_errors": 151,
+        "local_small_shots": 10000000,
+        "local_large_errors": 27,
+        "local_large_shots": 10000000,
+        "local_small": 1.51e-05,
+        "local_large": 2.7e-06,
+        "local_ratio": 5.592592592592593,
+        "paper_log_ratio": 2.4789269167140118,
+        "local_log_ratio": 1.7214429708105952,
+        "log_difference": -0.7574839459034166,
+        "direction": "same"
+      }
+    },
+    "journal_s4": {
+      "pairs": 272,
+      "valid_log_pairs": 272,
+      "same_direction": 271,
+      "tied": 0,
+      "opposite": 1,
+      "invalid_log": 0,
+      "maximum_absolute_log_difference": {
+        "version": "journal_s4",
+        "layout": "rotated",
+        "scheme": "ME",
+        "index": 5,
+        "p": 0.00517947,
+        "d_small": 9,
+        "d_large": 11,
+        "paper_small": 1.6698972651939342e-05,
+        "paper_large": 1.3997905366226055e-06,
+        "paper_ratio": 11.92962247925349,
+        "local_small_errors": 151,
+        "local_small_shots": 10000000,
+        "local_large_errors": 27,
+        "local_large_shots": 10000000,
+        "local_small": 1.51e-05,
+        "local_large": 2.7e-06,
+        "local_ratio": 5.592592592592593,
+        "paper_log_ratio": 2.479024590953086,
+        "local_log_ratio": 1.7214429708105952,
+        "log_difference": -0.7575816201424908,
+        "direction": "same"
+      }
+    }
+  },
+  "paper_reproduced": false,
+  "ratio_tolerance": null,
+  "rows_file": "comparison.csv"
+}

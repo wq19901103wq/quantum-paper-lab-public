@@ -1,0 +1,49 @@
+{
+  "experiment": {
+    "id": "qec-colmenarez-distance",
+    "direction": "qec",
+    "environment": ".venv",
+    "script": "scripts/colmenarez_distance.py",
+    "scope": "用固定双批的逻辑加态计数核对 Colmenarez 图 5 与正式版补图 S4 的相邻码距抑制比。"
+  },
+  "date": "2026-12-18",
+  "status": "passed",
+  "status_scope": "execution",
+  "exit_code": 0,
+  "paper_id": "arxiv:2601.05113",
+  "paper_reproduced": false,
+  "scope": "用固定双批的逻辑加态计数核对 Colmenarez 图 5 与正式版补图 S4 的相邻码距抑制比。",
+  "result": "两版各 272 组中 271 组方向相同。旋转 ME 码距 9 到 11 的抑制比，正式版约 11.9296，固定双批为 5.5926，差 −6.3370。",
+  "limitations": "固定双批通过 360/362 点，加入四处追样后为 361/362。比值比较未加入追样，也未另设容差。",
+  "python": "3.11.15",
+  "dependencies": "Python standard library",
+  "command": [
+    "python3",
+    "-B",
+    "scripts/colmenarez_distance.py",
+    "--output",
+    "replay/colmenarez-distance/metrics.json"
+  ],
+  "test_command": [
+    "python3",
+    "-B",
+    "-m",
+    "unittest",
+    "discover",
+    "-s",
+    "tests",
+    "-p",
+    "test_colmenarez_distance.py"
+  ],
+  "reproduction_guide": "COLMENAREZ_DISTANCE_COMPARISON.md",
+  "sha256": {
+    "scripts/colmenarez_distance.py": "7346f42a946e4c769ab7f0893b941f959cbc93fcbac7cd1dda9c28cb3d99af7a",
+    "tests/test_colmenarez_distance.py": "839327507a8e649e53ff3d0177b64f8790060665366708cd6fb4e11fb6f1672b",
+    "results/colmenarez-distance-20261218/comparison.csv": "3d9a56ea469295b3f8568ac53d8c858a92e0d97c9dee2fddc0c78a42d6b18875",
+    "results/colmenarez-distance-20261218/metrics.json": "b29141d2494d86085dec0860b292d8bc290e87cc2347b3ef263b56667e981d62",
+    "results/colmenarez-distance-20261218/protocol.md": "7c4915e08192656943344935f03b5a3571a2ce268da83d92bee91f8303f024c3",
+    "results/colmenarez-exact-20261217/comparison.csv": "ae76503f9addd66ce1c35d42bcf7165bcef3c899f35cdf739e6d18afc978bb66",
+    "results/colmenarez-mirror-20261215/s4.csv": "582cdbbed75a4849129c8f8c8a3174a09bba25b309432f8e7472bed285eabc66",
+    "results/colmenarez-plus-20261215/comparison.csv": "a0a46a8d7997f4a52b582adad9562af6d189d89170e2ecda4220a15414a134b2"
+  }
+}

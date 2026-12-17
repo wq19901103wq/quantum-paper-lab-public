@@ -3872,6 +3872,34 @@ Post hoc checks of the two Fig. 5 discrepancies. Never replace the original samp
 
 
 
+## [colmenarez_distance.py](scripts/colmenarez_distance.py)
+
+Adjacent-distance suppression comparison for Colmenarez logical |+> data.
+
+### `read(path)`
+
+
+
+### `key(row)`
+
+
+
+### `unique_readings(rows)`
+
+
+
+### `close_pairs()`
+
+
+
+### `summarize(rows)`
+
+
+
+### `main()`
+
+
+
 ## [colmenarez_exact.py](scripts/colmenarez_exact.py)
 
 Integer-count and conditional Fisher diagnostics for archived Colmenarez Fig. 5/S4.
