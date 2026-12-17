@@ -4057,6 +4057,26 @@ Match symbols and symmetric bars in probability, not log, coordinates.
 
 
 
+## [colmenarez_residues.py](scripts/colmenarez_residues.py)
+
+Modulo-four count diagnostic for archived Colmenarez Fig. 5 plus points.
+
+### `count_range(q, n, rel_tol=TOL)`
+
+
+
+### `mod4_conditional(q, n, lo, hi)`
+
+
+
+### `analyze()`
+
+
+
+### `main()`
+
+
+
 ## [colmenarez_s4.py](scripts/colmenarez_s4.py)
 
 Compare X-state markers on journal supplement p.4 to both archived X batches.

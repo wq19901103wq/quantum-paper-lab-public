@@ -7420,6 +7420,17 @@
         "reproduction-methods",
         "quantum-characterization"
       ]
+    },
+    {
+      "id": "colmenarez-residues-comparison",
+      "path": "directions/qec/COLMENAREZ_RESIDUES_COMPARISON.md",
+      "title": "Colmenarez 补图 S4 对应加态读数能否确定错误数是 4 的倍数？",
+      "category": "implementation",
+      "summary": "补图 S4 对应的加态读数在候选分母下的整数区间与余数",
+      "topic_ids": [
+        "noise-qec",
+        "reproduction-methods"
+      ]
     }
   ],
   "search_goal_groups": [
@@ -11454,7 +11465,8 @@
         "fern-css-channel-comparison",
         "shor-bisection-comparison",
         "fern-outer-tail-comparison",
-        "zen-recovery-space-comparison"
+        "zen-recovery-space-comparison",
+        "colmenarez-residues-comparison"
       ],
       "relations": [
         {
@@ -12436,6 +12448,11 @@
           "catalog": "runs",
           "id": "qec-zen-recovery-space",
           "reason": "对图 9b 两条印刷电路穷举四位综合征的全部共同二元恢复表"
+        },
+        {
+          "catalog": "runs",
+          "id": "qec-colmenarez-residues",
+          "reason": "补图 S4 对应的加态读数在候选分母下的整数区间与余数"
         }
       ]
     },
@@ -14216,7 +14233,8 @@
         "zen-recovery-space-comparison",
         "birnbaum-normal-comparison",
         "boozer-overlap-comparison",
-        "w-common-angle-comparison"
+        "w-common-angle-comparison",
+        "colmenarez-residues-comparison"
       ],
       "relations": [
         {
@@ -15928,6 +15946,11 @@
           "catalog": "runs",
           "id": "control-w-common-angle",
           "reason": "图 11 和 12 输出端模型的共同角度偏移可行区间"
+        },
+        {
+          "catalog": "runs",
+          "id": "qec-colmenarez-residues",
+          "reason": "补图 S4 对应的加态读数在候选分母下的整数区间与余数"
         }
       ]
     },
@@ -31802,7 +31825,8 @@
         "colmenarez-counts-comparison",
         "colmenarez-basis-comparison",
         "colmenarez-mirror-comparison",
-        "colmenarez-exact-comparison"
+        "colmenarez-exact-comparison",
+        "colmenarez-residues-comparison"
       ],
       "version": "npj Quantum Information 12, 159 (2026)",
       "reading_level": "selected-sections",
