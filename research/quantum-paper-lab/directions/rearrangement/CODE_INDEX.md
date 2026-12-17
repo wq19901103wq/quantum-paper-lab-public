@@ -159,6 +159,34 @@ Pair tones in order. All pickup sites are cleared before any placement.
 
 
 
+## [atomflow_pacing.py](scripts/atomflow_pacing.py)
+
+Replay AtomFlow Fig. 8 from predicted packet stamps and fixed FIFO models.
+
+### `load()`
+
+
+
+### `replay(arrivals, distances, overhead, speed)`
+
+
+
+### `evaluate(packet_rows, moves, chart, scale, t0, delta, tag, explicit_arrivals=None)`
+
+
+
+### `summarize(rows, scale)`
+
+
+
+### `uncertainty(packet_rows, moves, chart, scale)`
+
+
+
+### `main()`
+
+
+
 ## [atomflow_packets.py](scripts/atomflow_packets.py)
 
 Test AtomFlow Fig. 8 timestamp alignment and Fig. 7 parking priority, separately.
