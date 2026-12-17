@@ -1,0 +1,319 @@
+{
+  "status": "computed",
+  "paper_id": "arxiv:quant-ph/0409084",
+  "paper_version": "quant-ph/0409084v2, p. 6, section V.B",
+  "tolerance": 5e-07,
+  "majority_error_definition": "g_n(p)=P[Binomial(n,p)>n/2] plus half the tie probability for even n",
+  "bloch_map_definition": "f_n(t)=1-2*g_n((1-t)/2)",
+  "compositions": {
+    "pf_after_bf": "[f_b(x**a), f_a(z)**b]",
+    "bf_after_pf": "[f_b(x)**a, f_a(z**b)]"
+  },
+  "independent_formula_checks": {
+    "f1_t": "t",
+    "f2_t": "t",
+    "f3_t": "(3t-t^3)/2",
+    "f4_t": "(3t-t^3)/2",
+    "f5_t": "(15t-10t^3+3t^5)/8",
+    "f6_t": "(15t-10t^3+3t^5)/8",
+    "f3_expected_checked": true,
+    "f5_expected_checked": true
+  },
+  "paper_values": {
+    "[[25,1,5]]": {
+      "x_c": 0.916208,
+      "z_c": 0.645611
+    },
+    "[[15,1,3]]": {
+      "x_c": 0.794438,
+      "z_c": 0.850432
+    }
+  },
+  "maps": {
+    "(3,3)_pf_after_bf": {
+      "x_axis": {
+        "fixed_point": 0.900297569565828,
+        "residual": 0.0,
+        "minus_start": 0.9002965695658279,
+        "minus_limit": 0.0,
+        "minus_iterations": 28,
+        "plus_start": 0.900298569565828,
+        "plus_limit": 1.0,
+        "plus_iterations": 28,
+        "left_converges_to_zero": true,
+        "right_converges_to_one": true,
+        "strict_interior": true
+      },
+      "z_axis": {
+        "fixed_point": 0.7297233331499569,
+        "residual": 3.3306690738754696e-16,
+        "minus_start": 0.7297223331499568,
+        "minus_limit": 0.0,
+        "minus_iterations": 29,
+        "plus_start": 0.7297243331499569,
+        "plus_limit": 1.0,
+        "plus_iterations": 30,
+        "left_converges_to_zero": true,
+        "right_converges_to_one": true,
+        "strict_interior": true
+      },
+      "diagonal_threshold": 0.900297569565828,
+      "paper_x_c": null,
+      "paper_z_c": null,
+      "x_difference_calculated_minus_paper": null,
+      "z_difference_calculated_minus_paper": null,
+      "x_pass": null,
+      "z_pass": null
+    },
+    "(3,3)_bf_after_pf": {
+      "x_axis": {
+        "fixed_point": 0.7297233331499569,
+        "residual": 3.3306690738754696e-16,
+        "minus_start": 0.7297223331499568,
+        "minus_limit": 0.0,
+        "minus_iterations": 29,
+        "plus_start": 0.7297243331499569,
+        "plus_limit": 1.0,
+        "plus_iterations": 30,
+        "left_converges_to_zero": true,
+        "right_converges_to_one": true,
+        "strict_interior": true
+      },
+      "z_axis": {
+        "fixed_point": 0.900297569565828,
+        "residual": 0.0,
+        "minus_start": 0.9002965695658279,
+        "minus_limit": 0.0,
+        "minus_iterations": 28,
+        "plus_start": 0.900298569565828,
+        "plus_limit": 1.0,
+        "plus_iterations": 28,
+        "left_converges_to_zero": true,
+        "right_converges_to_one": true,
+        "strict_interior": true
+      },
+      "diagonal_threshold": 0.900297569565828,
+      "paper_x_c": null,
+      "paper_z_c": null,
+      "x_difference_calculated_minus_paper": null,
+      "z_difference_calculated_minus_paper": null,
+      "x_pass": null,
+      "z_pass": null
+    },
+    "(5,5)_pf_after_bf": {
+      "x_axis": {
+        "fixed_point": 0.9162084329667977,
+        "residual": 3.3306690738754696e-16,
+        "minus_start": 0.9162074329667976,
+        "minus_limit": 0.0,
+        "minus_iterations": 19,
+        "plus_start": 0.9162094329667977,
+        "plus_limit": 1.0,
+        "plus_iterations": 19,
+        "left_converges_to_zero": true,
+        "right_converges_to_one": true,
+        "strict_interior": true
+      },
+      "z_axis": {
+        "fixed_point": 0.6456117471842511,
+        "residual": 3.3306690738754696e-16,
+        "minus_start": 0.645610747184251,
+        "minus_limit": 0.0,
+        "minus_iterations": 20,
+        "plus_start": 0.6456127471842511,
+        "plus_limit": 1.0,
+        "plus_iterations": 20,
+        "left_converges_to_zero": true,
+        "right_converges_to_one": true,
+        "strict_interior": true
+      },
+      "diagonal_threshold": 0.9162084329667977,
+      "paper_x_c": 0.916208,
+      "paper_z_c": 0.645611,
+      "x_difference_calculated_minus_paper": 4.329667976366025e-07,
+      "z_difference_calculated_minus_paper": 7.471842510264892e-07,
+      "x_pass": true,
+      "z_pass": false
+    },
+    "(5,5)_bf_after_pf": {
+      "x_axis": {
+        "fixed_point": 0.6456117471842511,
+        "residual": 3.3306690738754696e-16,
+        "minus_start": 0.645610747184251,
+        "minus_limit": 0.0,
+        "minus_iterations": 20,
+        "plus_start": 0.6456127471842511,
+        "plus_limit": 1.0,
+        "plus_iterations": 20,
+        "left_converges_to_zero": true,
+        "right_converges_to_one": true,
+        "strict_interior": true
+      },
+      "z_axis": {
+        "fixed_point": 0.9162084329667977,
+        "residual": 3.3306690738754696e-16,
+        "minus_start": 0.9162074329667976,
+        "minus_limit": 0.0,
+        "minus_iterations": 19,
+        "plus_start": 0.9162094329667977,
+        "plus_limit": 1.0,
+        "plus_iterations": 19,
+        "left_converges_to_zero": true,
+        "right_converges_to_one": true,
+        "strict_interior": true
+      },
+      "diagonal_threshold": 0.9162084329667977,
+      "paper_x_c": null,
+      "paper_z_c": null,
+      "x_difference_calculated_minus_paper": null,
+      "z_difference_calculated_minus_paper": null,
+      "x_pass": null,
+      "z_pass": null
+    },
+    "(3,5)_pf_after_bf": {
+      "x_axis": {
+        "fixed_point": 0.7944386697234693,
+        "residual": 2.220446049250313e-16,
+        "minus_start": 0.7944376697234693,
+        "minus_limit": 0.0,
+        "minus_iterations": 23,
+        "plus_start": 0.7944396697234694,
+        "plus_limit": 1.0,
+        "plus_iterations": 22,
+        "left_converges_to_zero": true,
+        "right_converges_to_one": true,
+        "strict_interior": true
+      },
+      "z_axis": {
+        "fixed_point": 0.850432422750516,
+        "residual": 0.0,
+        "minus_start": 0.850431422750516,
+        "minus_limit": 0.0,
+        "minus_iterations": 25,
+        "plus_start": 0.850433422750516,
+        "plus_limit": 1.0,
+        "plus_iterations": 26,
+        "left_converges_to_zero": true,
+        "right_converges_to_one": true,
+        "strict_interior": true
+      },
+      "diagonal_threshold": 0.850432422750516,
+      "paper_x_c": 0.794438,
+      "paper_z_c": 0.850432,
+      "x_difference_calculated_minus_paper": 6.69723469348682e-07,
+      "z_difference_calculated_minus_paper": 4.227505160381284e-07,
+      "x_pass": false,
+      "z_pass": true
+    },
+    "(3,5)_bf_after_pf": {
+      "x_axis": {
+        "fixed_point": 0.5013963020127127,
+        "residual": 2.220446049250313e-16,
+        "minus_start": 0.5013953020127127,
+        "minus_limit": 3.7581210035664345e-43,
+        "minus_iterations": 23,
+        "plus_start": 0.5013973020127127,
+        "plus_limit": 1.0,
+        "plus_iterations": 23,
+        "left_converges_to_zero": true,
+        "right_converges_to_one": true,
+        "strict_interior": true
+      },
+      "z_axis": {
+        "fixed_point": 0.9681172575179435,
+        "residual": 2.220446049250313e-16,
+        "minus_start": 0.9681162575179435,
+        "minus_limit": 0.0,
+        "minus_iterations": 23,
+        "plus_start": 0.9681182575179436,
+        "plus_limit": 1.0,
+        "plus_iterations": 24,
+        "left_converges_to_zero": true,
+        "right_converges_to_one": true,
+        "strict_interior": true
+      },
+      "diagonal_threshold": 0.9681172575179435,
+      "paper_x_c": null,
+      "paper_z_c": null,
+      "x_difference_calculated_minus_paper": null,
+      "z_difference_calculated_minus_paper": null,
+      "x_pass": null,
+      "z_pass": null
+    },
+    "nine_original_printed": {
+      "x_axis": {
+        "fixed_point": 0.7297233331499569,
+        "residual": 3.3306690738754696e-16,
+        "minus_start": 0.7297223331499568,
+        "minus_limit": 2.8925660235965063e-71,
+        "minus_iterations": 29,
+        "plus_start": 0.7297243331499569,
+        "plus_limit": 1.0,
+        "plus_iterations": 30,
+        "left_converges_to_zero": true,
+        "right_converges_to_one": true,
+        "strict_interior": true
+      },
+      "z_axis": {
+        "fixed_point": 0.900297569565828,
+        "residual": 2.220446049250313e-16,
+        "minus_start": 0.9002965695658279,
+        "minus_limit": 1.892639019589613e-49,
+        "minus_iterations": 28,
+        "plus_start": 0.900298569565828,
+        "plus_limit": 1.0,
+        "plus_iterations": 28,
+        "left_converges_to_zero": true,
+        "right_converges_to_one": true,
+        "strict_interior": true
+      },
+      "diagonal_threshold": 0.900297569565828,
+      "paper_x_c": null,
+      "paper_z_c": null,
+      "x_difference_calculated_minus_paper": null,
+      "z_difference_calculated_minus_paper": null,
+      "x_pass": null,
+      "z_pass": null
+    }
+  },
+  "decimal_diagnostic": {
+    "(5,5)_x": {
+      "sign_at_printed_half_and_full_unit": [
+        -1,
+        1,
+        1
+      ],
+      "compatible_with_six_decimal_truncation": true
+    },
+    "(5,5)_z": {
+      "sign_at_printed_half_and_full_unit": [
+        -1,
+        -1,
+        1
+      ],
+      "compatible_with_six_decimal_truncation": true
+    },
+    "(3,5)_x": {
+      "sign_at_printed_half_and_full_unit": [
+        -1,
+        -1,
+        1
+      ],
+      "compatible_with_six_decimal_truncation": true
+    },
+    "(3,5)_z": {
+      "sign_at_printed_half_and_full_unit": [
+        -1,
+        1,
+        1
+      ],
+      "compatible_with_six_decimal_truncation": true
+    }
+  },
+  "diagonal_rule": "critical x=z threshold is the larger of the x-axis and z-axis thresholds",
+  "nine_bit_note": "The printed [f3(x)^3,f3(z^3)] equals the reversed composition for (3,3), not pf_3 after bf_3.",
+  "nine_bit_rahn_crosscheck": {
+    "printed_x_uses": "rahn.shor_r(x) = f3(x)**3",
+    "printed_z_uses": "rahn.shor_p(z) = f3(z**3)"
+  }
+}
