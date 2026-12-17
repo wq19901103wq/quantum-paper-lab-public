@@ -1,0 +1,192 @@
+{
+  "paper_reproduced": false,
+  "scope": "single Fig. 8 coordinate-constrained inverse diagnostic; not Table I",
+  "inputs": [
+    "results/atomflow-packets-20261217/comparison.csv",
+    "results/atomflow-timeline-20261215/inputs.json"
+  ],
+  "model": {
+    "first_time_ms": 4.222,
+    "fixed_first_stamp": 2,
+    "original_period_ms": 0.7745,
+    "pixels_per_ms": 13.17142857142857,
+    "slow_transfer_us": 800,
+    "slow_speed_um_per_us": 0.054,
+    "fast_transfer_us": 120,
+    "fast_speed_um_per_us": 0.55,
+    "distance_sum_um": 668,
+    "tolerance_px": 1
+  },
+  "constraint_count": 109,
+  "complete_feasible_period_interval_ms": [
+    0.7736580391770197,
+    0.7743416485900217
+  ],
+  "conflict": null,
+  "limiting_constraints": {
+    "lower": {
+      "series": "fast",
+      "packet": 19,
+      "stamp": 26,
+      "edge": "end",
+      "lower_ms": 23.00433839479393,
+      "upper_ms": 23.156182212581346,
+      "edge_min_period_ms": 0.7736580391770197,
+      "edge_max_period_ms": 0.7799848649181621
+    },
+    "upper": {
+      "series": "generation",
+      "packet": 11,
+      "stamp": 14,
+      "edge": "end",
+      "lower_ms": 13.362255965292842,
+      "upper_ms": 13.514099783080262,
+      "edge_min_period_ms": 0.7616879971077367,
+      "edge_max_period_ms": 0.7743416485900217
+    }
+  },
+  "conditions": {
+    "original_0.7745": {
+      "period_ms": 0.7745,
+      "groups": {
+        "generation": {
+          "scored_boundaries": 21,
+          "within_1px": 20,
+          "max_abs_error_px": 1.0250285714285805
+        },
+        "slow": {
+          "scored_boundaries": 44,
+          "within_1px": 44,
+          "max_abs_error_px": 0.7136148148148064
+        },
+        "fast": {
+          "scored_boundaries": 44,
+          "within_1px": 43,
+          "max_abs_error_px": 1.0250285714285805
+        }
+      },
+      "excluding_both_generation_anchors": {
+        "groups": {
+          "generation": {
+            "scored_boundaries": 20,
+            "within_1px": 19,
+            "max_abs_error_px": 1.0250285714285805
+          },
+          "slow": {
+            "scored_boundaries": 44,
+            "within_1px": 44,
+            "max_abs_error_px": 0.7136148148148064
+          },
+          "fast": {
+            "scored_boundaries": 44,
+            "within_1px": 43,
+            "max_abs_error_px": 1.0250285714285805
+          }
+        },
+        "passed": 106,
+        "scored": 108
+      },
+      "passed": 107,
+      "scored": 109
+    },
+    "endpoint_estimate": {
+      "period_ms": 0.7739629629629629,
+      "groups": {
+        "generation": {
+          "scored_boundaries": 21,
+          "within_1px": 21,
+          "max_abs_error_px": 0.9401460317459994
+        },
+        "slow": {
+          "scored_boundaries": 44,
+          "within_1px": 44,
+          "max_abs_error_px": 0.7136148148148064
+        },
+        "fast": {
+          "scored_boundaries": 44,
+          "within_1px": 44,
+          "max_abs_error_px": 0.9401460317459994
+        }
+      },
+      "excluding_both_generation_anchors": {
+        "groups": {
+          "generation": {
+            "scored_boundaries": 20,
+            "within_1px": 20,
+            "max_abs_error_px": 0.9401460317459994
+          },
+          "slow": {
+            "scored_boundaries": 44,
+            "within_1px": 44,
+            "max_abs_error_px": 0.7136148148148064
+          },
+          "fast": {
+            "scored_boundaries": 44,
+            "within_1px": 44,
+            "max_abs_error_px": 0.9401460317459994
+          }
+        },
+        "passed": 108,
+        "scored": 108
+      },
+      "passed": 109,
+      "scored": 109,
+      "source_endpoints_ms": [
+        4.222,
+        25.119
+      ],
+      "divisor": 27,
+      "difference_from_original_ms": -0.0005370370370371136
+    },
+    "saved_actual_arrivals": {
+      "period_ms": null,
+      "groups": {
+        "generation": {
+          "scored_boundaries": 21,
+          "within_1px": 21,
+          "max_abs_error_px": 0.4652000000000122
+        },
+        "slow": {
+          "scored_boundaries": 44,
+          "within_1px": 44,
+          "max_abs_error_px": 0.7136148148148064
+        },
+        "fast": {
+          "scored_boundaries": 44,
+          "within_1px": 44,
+          "max_abs_error_px": 0.6097714285714284
+        }
+      },
+      "excluding_both_generation_anchors": {
+        "groups": {
+          "generation": {
+            "scored_boundaries": 20,
+            "within_1px": 20,
+            "max_abs_error_px": 0.4652000000000122
+          },
+          "slow": {
+            "scored_boundaries": 44,
+            "within_1px": 44,
+            "max_abs_error_px": 0.7136148148148064
+          },
+          "fast": {
+            "scored_boundaries": 44,
+            "within_1px": 44,
+            "max_abs_error_px": 0.6097714285714284
+          }
+        },
+        "passed": 108,
+        "scored": 108
+      },
+      "passed": 109,
+      "scored": 109
+    },
+    "fixed_t0_ms": 4.222
+  },
+  "inverse_interpretation": "interval fits digitized image coordinates under fixed t0/FIFO; not a measured device period",
+  "limitations": [
+    "one image-digitized trajectory and pixel quantization",
+    "author endpoint slope is a separate rough estimate, not an independent repeated timing study",
+    "Table I uses ten-run measured latency and is not assessed here"
+  ]
+}

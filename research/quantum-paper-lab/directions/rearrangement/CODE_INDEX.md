@@ -135,6 +135,38 @@ Invert AtomFlow Fig. 8 arrivals under shared stamps and FIFO constraints.
 
 
 
+## [atomflow_clock.py](scripts/atomflow_clock.py)
+
+Exact shared packet-period interval for the digitized AtomFlow Fig. 8.
+
+### `load()`
+
+
+
+### `exact_interval(packets, moves, chart, scale)`
+
+
+
+### `replay(arrivals, moves, overhead, speed)`
+
+
+
+### `evaluate(arrivals, moves, chart, scale, label, stamps)`
+
+
+
+### `summarize(rows)`
+
+
+
+### `finite_json(value)`
+
+
+
+### `main()`
+
+
+
 ## [atomflow_edges.py](scripts/atomflow_edges.py)
 
 Replay the two archived Fig. 7 operation sequences and audit outer parking.
