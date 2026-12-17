@@ -1020,6 +1020,34 @@ Unresolved two-mode HBT, Eq. 17. Condition on either cavity leak.
 
 
 
+## [boozer_overlap.py](scripts/boozer_overlap.py)
+
+Compare archived Boozer long/short window readouts and predictions.
+
+### `read_refs(path)`
+
+
+
+### `intersect(intervals)`
+
+
+
+### `max_satisfied(intervals)`
+
+Maximum number of interval observations containing one shared value.
+
+### `required_tolerance(intervals)`
+
+
+
+### `calculate()`
+
+
+
+### `main()`
+
+
+
 ## [boozer_recycling.py](scripts/boozer_recycling.py)
 
 Offline Fig.12a,b four-state solid lines, quant-ph/0309133v2 Eqs.1--6.
