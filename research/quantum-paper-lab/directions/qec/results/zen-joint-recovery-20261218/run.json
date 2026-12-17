@@ -1,0 +1,52 @@
+{
+  "experiment": {
+    "id": "qec-zen-joint-recovery",
+    "direction": "qec",
+    "environment": ".venv",
+    "script": "scripts/zen_joint_recovery.py",
+    "scope": "图 9a 与图 9b 共用一张恢复表时，联合比较 144 类图 8e 门序与全部 65,536 张表。"
+  },
+  "date": "2026-12-18",
+  "status": "passed",
+  "status_scope": "execution",
+  "exit_code": 0,
+  "paper_id": "arxiv:2402.17761",
+  "paper_reproduced": false,
+  "scope": "图 9a 与图 9b 共用一张恢复表时，联合比较 144 类图 8e 门序与全部 65,536 张表。",
+  "result": "图 9a 的必要条件留下 60 张表。图 9b 联合搜索找到 384 个符合组合，涉及 48 类门序和 16 张表。",
+  "limitations": "印刷门序无合格表。最低重量表仍通过 13/20 个 flag 点，倍率 4.3023，低于下限 4.5。",
+  "python": "3.11.15",
+  "dependencies": "Python standard library",
+  "command": [
+    "python3",
+    "-B",
+    "scripts/zen_joint_recovery.py",
+    "--output",
+    "replay/zen-joint-recovery/metrics.json"
+  ],
+  "test_command": [
+    "python3",
+    "-B",
+    "-m",
+    "unittest",
+    "discover",
+    "-s",
+    "tests",
+    "-p",
+    "test_zen_joint_recovery.py"
+  ],
+  "reproduction_guide": "ZEN_JOINT_RECOVERY_COMPARISON.md",
+  "sha256": {
+    "scripts/zen_joint_recovery.py": "01432f9eae68b393e26d6154d382383bedc7b51c2dbdadd83c9393460fecfe7e",
+    "tests/test_zen_joint_recovery.py": "2b26eed20a48d008a0205d595e116f964804998c33dc471b7de313651f4e31cd",
+    "results/zen-joint-recovery-20261218/comparison.csv": "30031a3ecd18aee5d50776d42659478f7a40cdc6a34b285266b08bcbfaf1c18c",
+    "results/zen-joint-recovery-20261218/metrics.json": "1091c73065727d6baa9efa4c998b487d6f3c21c80871a90df252b6530d96631e",
+    "results/zen-joint-recovery-20261218/protocol.md": "c59984bbaa5b9031ff12869b0dd1cb116d18b4298d1668d56020aa5f1850dbbd",
+    "scripts/zen_orders.py": "4120f32a118d45520f2e9113f33c368613c2d344257fd92f2305c4f077c62b29",
+    "scripts/zen_surface17_lookup.py": "06c32646ce72079885a513763eceaa1f34e20d853c6d139173b3ff5683ce26f1",
+    "scripts/zen_fault_orders.py": "51a9f57de763d5344a166ae2faa88ce63006758e3c04c615ff31e7c530d541fe",
+    "references/zen-fig9.json": "5ef5db814cdfa6e0353d73afe1614f402215a995cff0ee889cfab07636387d11",
+    "references/zen-table1.json": "07361cf6ccf159132617f935af13ab938db1875a7c5b11bd0788723132586407",
+    "results/zen-grid-20261215/comparison.csv": "6d2bb9750e2467912c7528464a46cee1a99b023ac320c1f7bf7a170973a6f7cd"
+  }
+}

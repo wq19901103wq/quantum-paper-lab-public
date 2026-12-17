@@ -7453,6 +7453,17 @@
         "noise-qec",
         "reproduction-methods"
       ]
+    },
+    {
+      "id": "zen-joint-recovery-comparison",
+      "path": "directions/qec/ZEN_JOINT_RECOVERY_COMPARISON.md",
+      "title": "Zen 图 9a、9b 恢复表与图 8e 门序联合搜索",
+      "category": "implementation",
+      "summary": "图 9a 与图 9b 共用一张恢复表时，联合比较 144 类图 8e 门序与全部 65,536 张表。",
+      "topic_ids": [
+        "noise-qec",
+        "reproduction-methods"
+      ]
     }
   ],
   "search_goal_groups": [
@@ -11495,7 +11506,8 @@
         "zen-recovery-space-comparison",
         "colmenarez-residues-comparison",
         "smith-transitions-comparison",
-        "bdsw-alice-comparison"
+        "bdsw-alice-comparison",
+        "zen-joint-recovery-comparison"
       ],
       "relations": [
         {
@@ -12492,6 +12504,11 @@
           "catalog": "runs",
           "id": "qec-bdsw-alice",
           "reason": "按图 18 和表 3 检查 16 种预共享辅助串、16 种错误和全部测量分支的逻辑振幅。"
+        },
+        {
+          "catalog": "runs",
+          "id": "qec-zen-joint-recovery",
+          "reason": "图 9a 与图 9b 共用一张恢复表时，联合比较 144 类图 8e 门序与全部 65,536 张表。"
         }
       ]
     },
@@ -14275,7 +14292,8 @@
         "w-common-angle-comparison",
         "colmenarez-residues-comparison",
         "smith-transitions-comparison",
-        "bdsw-alice-comparison"
+        "bdsw-alice-comparison",
+        "zen-joint-recovery-comparison"
       ],
       "relations": [
         {
@@ -16002,6 +16020,11 @@
           "catalog": "runs",
           "id": "qec-bdsw-alice",
           "reason": "按图 18 和表 3 检查 16 种预共享辅助串、16 种错误和全部测量分支的逻辑振幅。"
+        },
+        {
+          "catalog": "runs",
+          "id": "qec-zen-joint-recovery",
+          "reason": "图 9a 与图 9b 共用一张恢复表时，联合比较 144 类图 8e 门序与全部 65,536 张表。"
         }
       ]
     },
@@ -33128,7 +33151,8 @@
         "zen-fits-comparison",
         "zen-weights-comparison",
         "zen-distinguish-comparison",
-        "zen-recovery-space-comparison"
+        "zen-recovery-space-comparison",
+        "zen-joint-recovery-comparison"
       ],
       "title": "Quantum Circuit Discovery for Fault-Tolerant Logical State Preparation with Reinforcement Learning",
       "authors": [
