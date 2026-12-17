@@ -1531,3 +1531,5 @@ Fern 与 Whaley 第 7 页用物理熵为 1 固定输入，再算 5 in 16 的逻�
 **AtomFlow 图 8 和图 7。** 曾将 22 条显示动作当成原始包数。旧版过滤空包后还错开时间与动作，原始步数图显示实际有 29 包。按 27 个读包间隔能解释三个长间隔，仍有一个边界超差。图 7 反转暂存选择后实际重跑，中心不变，外围仍多五个原子。 [原文对照](../directions/rearrangement/ATOMFLOW_PACKETS_COMPARISON.md) · [逐项差值](../directions/rearrangement/results/atomflow-packets-20261217/comparison.csv)
 
 **AtomFlow 图 7 的原子数。** 行内改位无法改变该行总数。逐动作回放后把行内余量和跨侧错位拆开，可以看出真正需要额外移除的是 5 个原子，另有一次跨侧换位。把六个多余格全部算作额外移除会漏掉一处缺位，已按净差修正。 [原文对照](../directions/rearrangement/ATOMFLOW_EDGES_COMPARISON.md) · [逐项差值](../directions/rearrangement/results/atomflow-edges-20261217/comparison.csv)
+
+**Fern 等 VI.A.1 的连续收敛区域。** 整个矩形的第二步下界比轴根低，仅切分 b 仍会丢掉 |a| 的下界。先把 b 区间压到单点，确认误差来自另一个变量，再保留 |a| 的下限并向外舍入。20 个箱均进入解析收缩区，另用圆盘内部失败点限制下界。 [原文对照](../directions/qec/FERN_DISK_COMPARISON.md) · [逐项差值](../directions/qec/results/fern-disk-20261217/comparison.csv)
