@@ -6994,6 +6994,17 @@
         "noise-qec",
         "reproduction-methods"
       ]
+    },
+    {
+      "id": "fern-frames-comparison",
+      "path": "directions/qec/FERN_FRAMES_COMPARISON.md",
+      "title": "Fern 与 Whaley 表 I 的逻辑轴排列诊断",
+      "category": "implementation",
+      "summary": "检验表 I 第二级 5 in 5 印数与按综合征重量重排内码逻辑轴的相容性。",
+      "topic_ids": [
+        "noise-qec",
+        "reproduction-methods"
+      ]
     }
   ],
   "search_goal_groups": [
@@ -10988,7 +10999,8 @@
         "zen-distinguish-comparison",
         "shor-spline-comparison",
         "fern-disk-comparison",
-        "fern-steane-high-comparison"
+        "fern-steane-high-comparison",
+        "fern-frames-comparison"
       ],
       "relations": [
         {
@@ -11825,6 +11837,11 @@
           "catalog": "runs",
           "id": "qec-fern-steane-high",
           "reason": "用独立子分布和随机移位 Sobol 点求表 IV 的 Steane 码第 4 至 7 级阈值。"
+        },
+        {
+          "catalog": "runs",
+          "id": "qec-fern-frames",
+          "reason": "检验表 I 第二级 5 in 5 印数与按综合征重量重排内码逻辑轴的相容性。"
         }
       ]
     },
@@ -13561,7 +13578,8 @@
         "zen-distinguish-comparison",
         "shor-spline-comparison",
         "fern-disk-comparison",
-        "fern-steane-high-comparison"
+        "fern-steane-high-comparison",
+        "fern-frames-comparison"
       ],
       "relations": [
         {
@@ -15083,6 +15101,11 @@
           "catalog": "runs",
           "id": "qec-fern-steane-high",
           "reason": "用独立子分布和随机移位 Sobol 点求表 IV 的 Steane 码第 4 至 7 级阈值。"
+        },
+        {
+          "catalog": "runs",
+          "id": "qec-fern-frames",
+          "reason": "检验表 I 第二级 5 in 5 印数与按综合征重量重排内码逻辑轴的相容性。"
         }
       ]
     },
@@ -32732,7 +32755,8 @@
         "fern-pair-comparison",
         "fern-smallq-comparison",
         "fern-hash16-comparison",
-        "fern-lower-comparison"
+        "fern-lower-comparison",
+        "fern-frames-comparison"
       ],
       "version": "arXiv:0708.1597v3，2008-10-08",
       "reading_level": "selected-sections",

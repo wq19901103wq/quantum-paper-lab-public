@@ -1,0 +1,49 @@
+{
+  "experiment": {
+    "id": "qec-fern-frames",
+    "direction": "qec",
+    "environment": ".venv",
+    "script": "scripts/fern_frames.py",
+    "scope": "检验表 I 第二级 5 in 5 印数与按综合征重量重排内码逻辑轴的相容性。"
+  },
+  "date": "2026-12-17",
+  "status": "passed",
+  "status_scope": "execution",
+  "exit_code": 0,
+  "paper_id": "arxiv:0708.1597",
+  "paper_reproduced": false,
+  "scope": "检验表 I 第二级 5 in 5 印数与按综合征重量重排内码逻辑轴的相容性。",
+  "result": "648 个排列组合中有 16 个夹住原印数，两个代表均得到 49.669613846558%，比 49.66961385% 低约 3.44×10⁻⁹ 个百分点。",
+  "limitations": "外码 B 和 P 各 8 个，F 没有命中。非原文指定排列，仍保留主比较 4/6。",
+  "python": "3.11.15",
+  "dependencies": "Python standard library",
+  "command": [
+    "python3",
+    "-B",
+    "scripts/fern_frames.py",
+    "--output",
+    "replay/fern-frames/metrics.json"
+  ],
+  "test_command": [
+    "python3",
+    "-B",
+    "-m",
+    "unittest",
+    "discover",
+    "-s",
+    "tests",
+    "-p",
+    "test_fern_frames.py"
+  ],
+  "reproduction_guide": "FERN_FRAMES_COMPARISON.md",
+  "sha256": {
+    "scripts/fern_frames.py": "4f09d746e961097e578006bb39fe35accfae26b0f981758bc6c3ee9d6885423f",
+    "tests/test_fern_frames.py": "94f2d9e95f46b5bd6c0ea64bbff8d8df6b648b9888d3541f31b5b14fbba556ae",
+    "results/fern-frames-20261217/comparison.csv": "f1358bbc3af73bb913b150fc92acd49bf6d4865b1be15c180ae07b4c00fc8144",
+    "results/fern-frames-20261217/metrics.json": "f1bc84472ef4c472265a3d8dfde6db543a6b0a82759d8d197a2aeb6200765d41",
+    "results/fern-frames-20261217/protocol.md": "eb4ebe8de029138b491da35f59591d3e8a9bdffb3e3188f49919b4ea4692258c",
+    "scripts/fern_dominant.py": "3e0c0aea69fc903c8ce861a3e08df27bb8d44afda2a859e5e53f7c247c13807c",
+    "scripts/fern_adaptive.py": "1417ac53ce95de84920fee8df856f511c64b16f16fbe3a39d91e783a3a6d8f16",
+    "results/fern-dominant-20261217/comparison.csv": "720d351b45c5ef3ef7cae818d123aedb5ad62552649b86271fb7c2f426d40701"
+  }
+}

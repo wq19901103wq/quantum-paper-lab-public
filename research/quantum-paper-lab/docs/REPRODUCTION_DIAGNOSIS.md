@@ -1535,3 +1535,5 @@ Fern 与 Whaley 第 7 页用物理熵为 1 固定输入，再算 5 in 16 的逻�
 **Fern 等 VI.A.1 的连续收敛区域。** 整个矩形的第二步下界比轴根低，仅切分 b 仍会丢掉 |a| 的下界。先把 b 区间压到单点，确认误差来自另一个变量，再保留 |a| 的下限并向外舍入。20 个箱均进入解析收缩区，另用圆盘内部失败点限制下界。 [原文对照](../directions/qec/FERN_DISK_COMPARISON.md) · [逐项差值](../directions/qec/results/fern-disk-20261217/comparison.csv)
 
 **Steane 第 4 至 7 级。** 对兄弟节点分别生成独立子分布，再对全部八个综合征求和。第三层与轨道枚举差 0.0000172 个百分点。初次第七级点差虽小，三倍标准误超限。扩大固定预算后点差超限，原始试算保留在 pilot 内。按整批删组估计误差，不能把同一分布抽出的行当作独立样本。 [原文对照](../directions/qec/FERN_STEANE_HIGH_COMPARISON.md) · [逐项差值](../directions/qec/results/fern-steane-high-20261217/comparison.csv)
+
+**Fern 与 Whaley 表 I 的两级比较。** 初算把 B 外码的阈值对到了第一级，B 与 P 的命中数不等。统一比较第二级后，同时交换 X 和 Z 以及 B 和 P，216 对端点值一一对应。F 有独立的逻辑映射。命中数相同不能确认作者额外做了逻辑轴置换。 [原文对照](../directions/qec/FERN_FRAMES_COMPARISON.md) · [逐项差值](../directions/qec/results/fern-frames-20261217/comparison.csv)
