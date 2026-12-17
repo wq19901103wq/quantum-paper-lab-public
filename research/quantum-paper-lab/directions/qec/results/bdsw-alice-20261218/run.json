@@ -1,0 +1,52 @@
+{
+  "experiment": {
+    "id": "qec-bdsw-alice",
+    "direction": "qec",
+    "environment": ".venv",
+    "script": "scripts/bdsw_alice.py",
+    "scope": "按图 18 和表 3 检查 16 种预共享辅助串、16 种错误和全部测量分支的逻辑振幅。"
+  },
+  "date": "2026-12-18",
+  "status": "passed",
+  "status_scope": "execution",
+  "exit_code": 0,
+  "paper_id": "arxiv:quant-ph/9604024",
+  "paper_reproduced": false,
+  "scope": "按图 18 和表 3 检查 16 种预共享辅助串、16 种错误和全部测量分支的逻辑振幅。",
+  "result": "图 18 按表 1 恢复 256/256 组，纠缠保真度与 1 最大相差 4.44×10⁻¹⁶。式 (73) 的顺序只通过 96 组。",
+  "limitations": "a=0000 时印刷码字仍差 0.25。临时随机且未知的辅助串直接按读出恢复只有 76/256 组成功。",
+  "python": "3.11.15",
+  "dependencies": "Python standard library",
+  "command": [
+    "python3",
+    "-B",
+    "scripts/bdsw_alice.py",
+    "--output",
+    "replay/bdsw-alice/metrics.json"
+  ],
+  "test_command": [
+    "python3",
+    "-B",
+    "-m",
+    "unittest",
+    "discover",
+    "-s",
+    "tests",
+    "-p",
+    "test_bdsw_alice.py"
+  ],
+  "reproduction_guide": "BDSW_ALICE_COMPARISON.md",
+  "sha256": {
+    "scripts/bdsw_alice.py": "3556ba5a4000ef8a21bcb25b0817c9f51b966e467a5914cfeeacd38093e66154",
+    "tests/test_bdsw_alice.py": "33e48b18f5834fdcc83abd6e50d73930a794ef62f188dc617c19c9f186080c78",
+    "results/bdsw-alice-20261218/comparison.csv": "0f96f2548b8e1c99c32fda171f68986d76cf87f8a58b654b81d8da17d8c2b175",
+    "results/bdsw-alice-20261218/metrics.json": "472cfa3cb30ab69cb3a2146ea033713b4437820fa4ae779a13b4be760ab40a80",
+    "results/bdsw-alice-20261218/protocol.md": "46c12fe247737c0126f5ee76cfd93f2c8daed38c33c4b97015eff80564111d16",
+    "scripts/bdsw_coherent.py": "c30116cf9a41d6afec84e28e8817cc09511f3aeabbad0074969a6041fc917307",
+    "scripts/bdsw_five.py": "6e557c83573f5f502c8e167c244a70b0b6f0e4cc31723b5dc84dcc6024072630",
+    "scripts/bdsw_logical.py": "1da5acc0bb294054340d57a7962837a6024a1770eea88daecb0299b334f87780",
+    "scripts/bdsw_recovery.py": "95cf6e955fada190a32b547ddfadd9b0d6b2aa5878bec25b1a985af575afa416",
+    "scripts/bdsw_codewords.py": "fc88f8ae7de9f9113deb9defd3005d744d1aa6a6bbc9e17b8c075b8d51676c01",
+    "results/bdsw-five-20261214/reference.csv": "34ad3b2589cf6a612ef9a1055fdb58d7e93efd522053f169689fbbc0ad9bcba9"
+  }
+}

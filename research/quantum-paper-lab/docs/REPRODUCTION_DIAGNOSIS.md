@@ -1477,6 +1477,8 @@ Fern 与 Whaley 第 7 页用物理熵为 1 固定输入，再算 5 in 16 的逻�
 
 ## 模型与选模规则
 
+**先恢复每个测量分支，再求纠缠保真度。** BDSW 初稿使用恢复前的矩阵，最低保真度为零。逐支纠正后 256 组全部达到 1 的容差。把非零分支直接当作预期读出还会漏报错位，改为按物理错误独立查表。测试互换两行的初态后检出 32 组错误。 [原文对照](../directions/qec/BDSW_ALICE_COMPARISON.md) · [逐项差值](../directions/qec/results/bdsw-alice-20261218/comparison.csv)
+
 **最优离散参数会在一个网格间隔内多次改变。** Smith 与 Smolin 图 1 先对每对相邻码长的速率差求根，再回代所有码长并用 50,001 点网格复查。正文方向出现 32 次切换，按图注字面比值无切换，不能靠交换符号消去两者差别。 [原文对照](../directions/qec/SMITH_TRANSITIONS_COMPARISON.md) · [逐项差值](../directions/qec/results/smith-transitions-20261217/comparison.csv)
 
 **保留综合征与逻辑位的联合质量后再换表。** 图 9b 每个噪声点只做一次故障传播，就能在两条电路上比较 65,536 张共同恢复表。原表唯一达到 33/40，换表无法消除其余七个偏差。单错注入应从故障门之后传播，初稿重复经过该门，按门后噪声修正后符合约束的表仍为 64 张。 [原文对照](../directions/qec/ZEN_RECOVERY_SPACE_COMPARISON.md) · [逐项差值](../directions/qec/results/zen-recovery-space-20261217/comparison.csv)
@@ -1619,7 +1621,7 @@ Fern 与 Whaley 第 7 页用物理熵为 1 固定输入，再算 5 in 16 的逻�
 
 **预共享辅助串与临时随机串的区别。** [BDSW 原文](https://arxiv.org/abs/quant-ph/9604024v2)把 1-EPP 转成量子纠错码时，允许双方事先约定辅助串。按第 2 至 5 对的顺序，Alice 的串 a 与 Bob 的串 b 逐位异或，才是[表 3](../directions/qec/results/bdsw-five-20261214/reference.csv)的测量索引。按表 3 取十位末态的第 4、6、8、10 位，等于将投影矩阵里缺失的列指标补为 ℓ，即 δ(ℓ, 2(m+k))。这是根据表格和正文作的解释，未见作者勘误。无错索引为 0001，若将其归零，恢复表也要同步重排。
 
-表 3 前两行给出一个反例。Bob 都读到 0001 时，a 为 0000 对应无错，首对标签 00，按表 1 不操作。a 为 0010 则对应第一对 X 错误，首对标签 01，需要 X。若 a 临时随机且 Bob 不知情，单看 b 无法同时处理这两种输入。[已有振幅结果](../directions/qec/BDSW_LOGICAL_COMPARISON.md)固定 a 为 0000，并约定单侧 Z 在 Alice 端。这里仅核对表格和原文，尚未逐一模拟 Alice 的全部 16 种制备。
+表 3 前两行给出一个反例。Bob 都读到 0001 时，a 为 0000 对应无错，首对标签 00，按表 1 不操作。a 为 0010 则对应第一对 X 错误，首对标签 01，需要 X。若 a 临时随机且 Bob 不知情，单看 b 无法同时处理这两种输入。[已有振幅结果](../directions/qec/BDSW_LOGICAL_COMPARISON.md)固定 a 为 0000，并约定单侧 Z 在 Alice 端。后续[双侧振幅仿真](../directions/qec/BDSW_ALICE_COMPARISON.md)覆盖了 Alice 的全部 16 种制备。
 
 **Duan 与 Kimble 的探测效率。** 概率与平均次数互为倒数，印数却各自舍入。先把次数区间取倒数并逆转端点，再与概率区间求交。五原子原文式及占用计数在标称效率下都超差。初稿把概率反推的脉宽标为次数反推，逐式核算后已分列两组数值。 [原文对照](../directions/control/DUAN_EFFICIENCY_COMPARISON.md) · [逐项差值](../directions/control/results/duan-efficiency-20261217/comparison.csv)
 
