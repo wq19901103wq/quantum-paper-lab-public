@@ -54,4 +54,4 @@ python3 -B -m unittest discover -s tests -p test_fern_adaptive.py -v
 
 ## 未覆盖范围
 
-自适应高层蒙特卡洛和无穷层级联尚未复算。[非自适应基线](FERN_UNOPTIMIZED_COMPARISON.md)已另行复算，四项中三项通过。未确认作者源码，本次按原文模型独立实现。
+[表 III 五比特码第三级](FERN_THIRD_COMPARISON.md)已另行精确求和，末位略超差。自适应高层蒙特卡洛和无穷层级联尚未复算。[非自适应基线](FERN_UNOPTIMIZED_COMPARISON.md)已另行复算，四项中三项通过。未确认作者源码，本次按原文模型独立实现。

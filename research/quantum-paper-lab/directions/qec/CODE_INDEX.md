@@ -6183,6 +6183,138 @@ The first visible point in Fig. 4 lies between two output samples.
 
 
 
+## [fern_third.py](scripts/fern_third.py)
+
+Exact level-three [[5,1,3]] threshold for Fern quant-ph/0703258v3 Table III.
+
+Python performs the exact small enumerations and bracketed root solves.  The
+level-three orbit sum is evaluated by the independent C++17 kernel beside this
+file.  Probability vectors are always ordered I,X,Y,Z; merging uses only
+logical-Pauli XOR shifts.  No sampling, training, or printed-value seeding.
+
+### `convolve(rows)`
+
+Joint syndrome/logical distribution for five ordered I,X,Y,Z rows.
+
+State low bits are I,X,Z,Y, while each input and each four-entry syndrome
+row remains I,X,Y,Z.  This is also the independent integer-layout routine.
+
+### `syndrome_rows(joint)`
+
+
+
+### `canonical_integer(row)`
+
+Reduced posterior key and recovery shift, without permuting X,Y,Z.
+
+### `level_one_layout(weight=13)`
+
+Exact integer-weight layout; two classes for the depolarizing channel.
+
+### `posterior_entropy(classes)`
+
+
+
+### `level_one_posteriors(p)`
+
+Merge raw syndromes only after their known logical-Pauli recovery.
+
+### `normalize_merged(merged)`
+
+
+
+### `level_two_layout()`
+
+Use an exact integer point to resolve ties before translating each row.
+
+### `level_two_posteriors(p)`
+
+The 20 level-two class probabilities and canonical logical posteriors.
+
+### `dihedral_permutations()`
+
+Ordered position maps for five rotations and five reflections.
+
+### `dihedral_orbits(class_count)`
+
+Small-scale Python reference; the C++ kernel streams the 20-class case.
+
+### `orbit_count(class_count)`
+
+Burnside count for D5 acting on ordered five-tuples.
+
+### `level_three_reference(classes)`
+
+Direct Python orbit sum, intended for small independent test alphabets.
+
+### `bracketed_root(residual, bracket=BRACKET)`
+
+Illinois secant iterations with a permanently sign-changing bracket.
+
+### `bracketed_root.evaluate(p)`
+
+
+
+### `comparison_row(level, calculated, residual, calls)`
+
+
+
+### `lower_comparisons()`
+
+Only the two previously established validation cells, not new targets.
+
+### `compiler_command(exe)`
+
+
+
+### `compile_kernel(directory)`
+
+
+
+### `class CPPKernel()`
+
+Persistent single-thread process, so its orbit layout is built only once.
+
+### `CPPKernel.__init__(self, executable)`
+
+
+
+### `CPPKernel.entropy(self, classes)`
+
+
+
+### `CPPKernel.close(self)`
+
+
+
+### `CPPKernel.__enter__(self)`
+
+
+
+### `CPPKernel.__exit__(self, *args)`
+
+
+
+### `rounding_edge(exe)`
+
+Certify H>1 at the lower endpoint of the printed p interval.
+
+### `display_checks(target)`
+
+Post-hoc display hypotheses on all eleven distinct roots, including hashing.
+
+### `calculate()`
+
+
+
+### `write_results(output, result)`
+
+
+
+### `main()`
+
+
+
 ## [fern_two_pauli.py](scripts/fern_two_pauli.py)
 
 Fern--Whaley Fig. 4 and Table VII two-Pauli thresholds, without sampling.
