@@ -5671,6 +5671,46 @@ q[u][v]; inner majority(u)/parity(v), then outer parity(u)/majority(v).
 
 
 
+## [fern_css_region.py](scripts/fern_css_region.py)
+
+Compare full first-quadrant disk-cap boundaries for Fern's CSS map.
+
+### `closed_form_a(b)`
+
+Largest a from the paper's n=1 inequality, clipped to the disk.
+
+### `_iter_b_decimal(a, b, depth)`
+
+
+
+### `_iter_b_decimal.dg(x, y)`
+
+
+
+### `iter_b(a, b, depth)`
+
+
+
+### `critical_circle_b(depth=120)`
+
+High-precision b on the unit circle where b_depth equals x_c.
+
+### `boundary_a(b, depth)`
+
+
+
+### `trapz(xs, ys)`
+
+
+
+### `solve()`
+
+
+
+### `run(output)`
+
+
+
 ## [fern_depolarizing.py](scripts/fern_depolarizing.py)
 
 Fern--Whaley Fig. 2 and Table V depolarizing thresholds (exact, no sampling).

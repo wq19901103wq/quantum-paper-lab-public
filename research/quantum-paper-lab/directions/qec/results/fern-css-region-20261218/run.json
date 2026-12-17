@@ -1,0 +1,49 @@
+{
+  "experiment": {
+    "id": "qec-fern-css-region",
+    "direction": "qec",
+    "environment": ".venv",
+    "script": "scripts/fern_css_region.py",
+    "scope": "按 VI.A.1 的七位 CSS 码映射比较 1,001 个高度的可行边界和一级闭式。"
+  },
+  "date": "2026-12-18",
+  "status": "passed",
+  "status_scope": "execution",
+  "exit_code": 0,
+  "paper_id": "arxiv:quant-ph/0409084",
+  "paper_reproduced": false,
+  "scope": "按 VI.A.1 的七位 CSS 码映射比较 1,001 个高度的可行边界和一级闭式。",
+  "result": "第 1 至 2 级相对第 120 级的最大宽度差由 3.72×10⁻⁴ 降到 1.47×10⁻¹¹。一级闭式与迭代最大差 2.07×10⁻¹⁴。",
+  "limitations": "数学圆盘内的有限网格不能证明全域连通性。轴临界值较原文高 5.21×10⁻⁷，略超半末位。",
+  "python": "3.11.15",
+  "dependencies": "Python standard library",
+  "command": [
+    "python3",
+    "-B",
+    "scripts/fern_css_region.py",
+    "--output",
+    "replay/fern-css-region/metrics.json"
+  ],
+  "test_command": [
+    "python3",
+    "-B",
+    "-m",
+    "unittest",
+    "discover",
+    "-s",
+    "tests",
+    "-p",
+    "test_fern_css_region_grid.py"
+  ],
+  "reproduction_guide": "FERN_CSS_REGION_COMPARISON.md",
+  "sha256": {
+    "scripts/fern_css_region.py": "53ed9670b229155699b9f196b3bdeaf6ffd079f319069c0a97e3086470854433",
+    "tests/test_fern_css_region_grid.py": "6f20b0929ca871733d0061e84668d6e4200d1b88896eae1ac4af48e4723a3360",
+    "results/fern-css-region-20261218/comparison.csv": "19c231ef202a1283697507c8c7a1915a13df1ff6c866a784b2073cf67878793f",
+    "results/fern-css-region-20261218/metrics.json": "f65dfef48e781c6d645d155d232a1aac8805ee6d31f4dda76f4ff4df9381393c",
+    "results/fern-css-region-20261218/protocol.md": "cd8236c81a27c9e358dd6fe2ac4e682ce6464f0a146c4b8d8ba762fa4326e38a",
+    "scripts/fern_css.py": "ea76dd16cd16fa321b2af9a3adc97878a02b621fc6e87bc0988a3f8c6f6f7fc6",
+    "scripts/fern_interval.py": "62c28942562fa23e053f33bf0351cee9e10b6281c3a2ddf6ba7734955ac9d378"
+  },
+  "source_pdf_sha256": "9119765ac810815f76be536b0ab3cfd20a2a3f9a315c376466c124522af65817"
+}

@@ -1477,6 +1477,8 @@ Fern 与 Whaley 第 7 页用物理熵为 1 固定输入，再算 5 in 16 的逻�
 
 ## 模型与选模规则
 
+**临界边界的末位误差会在深层迭代中放大。** Fern 等七位码初算用已舍入的单位圆交点迭代 120 级，误判了端点。改以 70 位精度同时求圆周交点和盘内边界，再逐点计算宽度差后积分。1,001 个高度的一步迭代与闭式最大差 2.07×10⁻¹⁴。 [原文对照](../directions/qec/FERN_CSS_REGION_COMPARISON.md) · [逐项差值](../directions/qec/results/fern-css-region-20261218/comparison.csv)
+
 **延长码长搜索后复查抵消误差。** Smith 与 Smolin 图 1 初稿倒置噪声比，零噪声端点还会计算零的对数。加入两方向比值和零点测试后，以互补串概率比求根、直接概率复算。两种方向的 256 个根区间在高精度下均保持左正右负。 [原文对照](../directions/qec/SMITH_LENGTHS_COMPARISON.md) · [逐项差值](../directions/qec/results/smith-lengths-20261218/comparison.csv)
 
 **先恢复每个测量分支，再求纠缠保真度。** BDSW 初稿使用恢复前的矩阵，最低保真度为零。逐支纠正后 256 组全部达到 1 的容差。把非零分支直接当作预期读出还会漏报错位，改为按物理错误独立查表。测试互换两行的初态后检出 32 组错误。 [原文对照](../directions/qec/BDSW_ALICE_COMPARISON.md) · [逐项差值](../directions/qec/results/bdsw-alice-20261218/comparison.csv)

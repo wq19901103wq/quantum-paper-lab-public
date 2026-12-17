@@ -1,0 +1,326 @@
+{
+  "paper": {
+    "citation": "Fern et al., Generalized Performance of Concatenated Quantum Codes: A Dynamical Systems Approach",
+    "version": "arXiv:quant-ph/0409084v2",
+    "url": "https://arxiv.org/pdf/quant-ph/0409084v2#page=10",
+    "locator": "p. 10, Sec. VI.A.1, right column",
+    "printed_xc": 0.870807,
+    "printed_bc": 0.927334,
+    "printed_theta_rad": 0.383572,
+    "printed_region": "b_n >= x_c; n=1: a^4 <= 1/3-b^4/7-4*x_c/(21*b^3)"
+  },
+  "model": {
+    "map": "h(a,b)=(g(a,b),g(b,a))",
+    "g": "a^3*(7-3*a^4-21*b^4)/4",
+    "domain": "a^2+b^2<=1, a>=0, b>=0",
+    "xc": 0.870807521333958,
+    "bc": 0.9273338715804231,
+    "bc_source": "high-precision bisection of b_120=x_c on the unit circle",
+    "parameter_meaning": "two coordinates of one row in the Pauli transfer representation; disk is mathematical domain only"
+  },
+  "protocol": {
+    "grid_segments": 1000,
+    "grid_points": 1001,
+    "b_range": [
+      0.870807521333958,
+      0.9273338715804231
+    ],
+    "levels": [
+      1,
+      2,
+      3,
+      4,
+      120
+    ],
+    "deep_reference_level": 120,
+    "bisection_steps_max": 60,
+    "a_tolerance": 2e-14,
+    "paper_print_tolerance": 5e-07,
+    "training": false,
+    "sampling": false,
+    "selection": "all fixed grid points; no result-based filtering"
+  },
+  "metrics": {
+    "meaning": "maximum absolute boundary-width difference and trapezoidal quadrant-area difference from n=120; supplemental, not paper-printed metrics",
+    "by_level": {
+      "1": {
+        "max_abs_width_difference": 0.0003723149055710473,
+        "max_width_difference_at_b": 0.9272208188799302,
+        "quadrant_area_difference": 5.363912503566758e-06,
+        "absolute_quadrant_area_difference": 5.363912503566758e-06,
+        "all_grid_widths_at_least_deep": true
+      },
+      "2": {
+        "max_abs_width_difference": 1.4683698701389858e-11,
+        "max_width_difference_at_b": 0.9272773452301767,
+        "quadrant_area_difference": 7.418854707399259e-14,
+        "absolute_quadrant_area_difference": 7.418854707399259e-14,
+        "all_grid_widths_at_least_deep": true
+      },
+      "3": {
+        "max_abs_width_difference": 0.0,
+        "max_width_difference_at_b": 0.8708075213339579,
+        "quadrant_area_difference": 0.0,
+        "absolute_quadrant_area_difference": 0.0,
+        "all_grid_widths_at_least_deep": true
+      },
+      "4": {
+        "max_abs_width_difference": 0.0,
+        "max_width_difference_at_b": 0.8708075213339579,
+        "quadrant_area_difference": 0.0,
+        "absolute_quadrant_area_difference": 0.0,
+        "all_grid_widths_at_least_deep": true
+      }
+    },
+    "n1_closed_form_max_abs_residual": 2.067790383364354e-14,
+    "n1_closed_form_tolerance": 1e-12,
+    "n1_closed_form_passed": true,
+    "quadrant_area_unit": "coordinate area in (a,b); no factor of two for negative a"
+  },
+  "endpoint_and_boundary_checks": {
+    "threshold_side_delta_a": 1e-07,
+    "rows": [
+      {
+        "n": 1,
+        "b": 0.8708075213339579,
+        "disk_a_max": 0.49162410517407346,
+        "a_boundary": 0.0,
+        "boundary_residual": 0.0,
+        "boundary_kind": "threshold_b_n_equals_xc",
+        "threshold_residual_applicable": true,
+        "probes": [
+          {
+            "a": 0.0,
+            "b_n_minus_xc": 0.0,
+            "inside_threshold": true
+          },
+          {
+            "a": 1e-07,
+            "b_n_minus_xc": -3.4667762911757586e-28,
+            "inside_threshold": false
+          }
+        ]
+      },
+      {
+        "n": 1,
+        "b": 0.9273338715804231,
+        "disk_a_max": 0.3742350740105252,
+        "a_boundary": 0.3742350740105252,
+        "boundary_residual": 0.00032923938658789684,
+        "boundary_kind": "unit_disk_edge",
+        "threshold_residual_applicable": false,
+        "probes": [
+          {
+            "a": 0.3742349740105252,
+            "b_n_minus_xc": 0.00032932715959015785,
+            "inside_threshold": true
+          },
+          {
+            "a": 0.3742350740105252,
+            "b_n_minus_xc": 0.00032923938658789684,
+            "inside_threshold": true
+          }
+        ]
+      },
+      {
+        "n": 2,
+        "b": 0.8708075213339579,
+        "disk_a_max": 0.49162410517407346,
+        "a_boundary": 0.0,
+        "boundary_residual": 0.0,
+        "boundary_kind": "threshold_b_n_equals_xc",
+        "threshold_residual_applicable": true,
+        "probes": [
+          {
+            "a": 0.0,
+            "b_n_minus_xc": 0.0,
+            "inside_threshold": true
+          },
+          {
+            "a": 1e-07,
+            "b_n_minus_xc": -5.865299531096682e-28,
+            "inside_threshold": false
+          }
+        ]
+      },
+      {
+        "n": 2,
+        "b": 0.9273338715804231,
+        "disk_a_max": 0.3742350740105252,
+        "a_boundary": 0.3742350740105252,
+        "boundary_residual": 2.224346954961697e-11,
+        "boundary_kind": "unit_disk_edge",
+        "threshold_residual_applicable": false,
+        "probes": [
+          {
+            "a": 0.3742349740105252,
+            "b_n_minus_xc": 1.4996287891087696e-07,
+            "inside_threshold": true
+          },
+          {
+            "a": 0.3742350740105252,
+            "b_n_minus_xc": 2.224346954961697e-11,
+            "inside_threshold": true
+          }
+        ]
+      },
+      {
+        "n": 3,
+        "b": 0.8708075213339579,
+        "disk_a_max": 0.49162410517407346,
+        "a_boundary": 0.0,
+        "boundary_residual": 0.0,
+        "boundary_kind": "threshold_b_n_equals_xc",
+        "threshold_residual_applicable": true,
+        "probes": [
+          {
+            "a": 0.0,
+            "b_n_minus_xc": 0.0,
+            "inside_threshold": true
+          },
+          {
+            "a": 1e-07,
+            "b_n_minus_xc": -9.923264641288863e-28,
+            "inside_threshold": false
+          }
+        ]
+      },
+      {
+        "n": 3,
+        "b": 0.9273338715804231,
+        "disk_a_max": 0.3742350740105252,
+        "a_boundary": 0.3742350740105252,
+        "boundary_residual": 6.794965791938547e-33,
+        "boundary_kind": "unit_disk_edge",
+        "threshold_residual_applicable": false,
+        "probes": [
+          {
+            "a": 0.3742349740105252,
+            "b_n_minus_xc": 2.5367846296949444e-07,
+            "inside_threshold": true
+          },
+          {
+            "a": 0.3742350740105252,
+            "b_n_minus_xc": 6.794965791938547e-33,
+            "inside_threshold": true
+          }
+        ]
+      },
+      {
+        "n": 4,
+        "b": 0.8708075213339579,
+        "disk_a_max": 0.49162410517407346,
+        "a_boundary": 0.0,
+        "boundary_residual": 0.0,
+        "boundary_kind": "threshold_b_n_equals_xc",
+        "threshold_residual_applicable": true,
+        "probes": [
+          {
+            "a": 0.0,
+            "b_n_minus_xc": 0.0,
+            "inside_threshold": true
+          },
+          {
+            "a": 1e-07,
+            "b_n_minus_xc": -1.6788772784574546e-27,
+            "inside_threshold": false
+          }
+        ]
+      },
+      {
+        "n": 4,
+        "b": 0.9273338715804231,
+        "disk_a_max": 0.3742350740105252,
+        "a_boundary": 0.3742350740105252,
+        "boundary_residual": 7.37e-68,
+        "boundary_kind": "unit_disk_edge",
+        "threshold_residual_applicable": false,
+        "probes": [
+          {
+            "a": 0.3742349740105252,
+            "b_n_minus_xc": 4.2918818677458556e-07,
+            "inside_threshold": true
+          },
+          {
+            "a": 0.3742350740105252,
+            "b_n_minus_xc": 7.37e-68,
+            "inside_threshold": true
+          }
+        ]
+      },
+      {
+        "n": 120,
+        "b": 0.8708075213339579,
+        "disk_a_max": 0.49162410517407346,
+        "a_boundary": 0.0,
+        "boundary_residual": 0.0,
+        "boundary_kind": "threshold_b_n_equals_xc",
+        "threshold_residual_applicable": true,
+        "probes": [
+          {
+            "a": 0.0,
+            "b_n_minus_xc": 0.0,
+            "inside_threshold": true
+          },
+          {
+            "a": 1e-07,
+            "b_n_minus_xc": -0.7931786242062031,
+            "inside_threshold": false
+          }
+        ]
+      },
+      {
+        "n": 120,
+        "b": 0.9273338715804231,
+        "disk_a_max": 0.3742350740105252,
+        "a_boundary": 0.3742350740105252,
+        "boundary_residual": 2.280093390250317e-41,
+        "boundary_kind": "unit_disk_edge",
+        "threshold_residual_applicable": false,
+        "probes": [
+          {
+            "a": 0.3742349740105252,
+            "b_n_minus_xc": 0.12919247866604205,
+            "inside_threshold": true
+          },
+          {
+            "a": 0.3742350740105252,
+            "b_n_minus_xc": 2.280093390250317e-41,
+            "inside_threshold": true
+          }
+        ]
+      }
+    ],
+    "all_unsaturated_threshold_residuals_within_2e-9": true
+  },
+  "connectedness_diagnostic": {
+    "a_threshold_monotone_on_65_point_spot_grids": true,
+    "interpretation": "numerical grid observation, not a continuous-domain proof"
+  },
+  "original_printed_values": {
+    "xc": {
+      "paper": 0.870807,
+      "actual": 0.870807521333958,
+      "difference": 5.21333958003467e-07,
+      "tolerance": 5e-07
+    },
+    "bc": {
+      "paper": 0.927334,
+      "actual": 0.9273338715804231,
+      "difference": -1.2841957686138272e-07,
+      "tolerance": 5e-07
+    },
+    "theta_rad": {
+      "paper": 0.383572,
+      "actual": 0.38357177127126724,
+      "difference": -2.2872873278734218e-07,
+      "tolerance": 5e-07
+    }
+  },
+  "limitations": [
+    "Finite grid and finite-depth comparison do not prove exact region convergence or connectedness.",
+    "120 levels are a local numerical reference, not an infinite-depth analytic solution.",
+    "The mathematical disk is not by itself the physical channel-realizability set.",
+    "No whole-paper reproduction claim is made."
+  ]
+}
