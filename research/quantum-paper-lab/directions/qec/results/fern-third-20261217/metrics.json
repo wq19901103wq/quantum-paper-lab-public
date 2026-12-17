@@ -1,0 +1,291 @@
+{
+  "paper": "Jesse Fern, Correctable noise of quantum error correcting codes under adaptive concatenation",
+  "paper_version": "arXiv:quant-ph/0703258v3",
+  "source_url": "https://arxiv.org/pdf/quant-ph/0703258v3#page=4",
+  "source_pages": "Table III p.4; Section IX",
+  "model": "iid (I,X,Y,Z)=(1-3p,p,p,p); all syndromes retained; probability-weighted conditional logical entropy",
+  "metric": "physical p (%) at the low-noise root H=1 bit",
+  "units": "percent",
+  "tolerance_percentage_points": 5e-09,
+  "training_steps": 0,
+  "sampling": "none; exhaustive deterministic summation",
+  "implementation": "20 XOR-shift posterior classes; D5 position orbits; C++17 single-thread XOR convolution",
+  "level_two_classes": 20,
+  "level_three_orbits": 324008,
+  "level_three_probability_sum": 1.0000000000000078,
+  "display_checks": {
+    "post_hoc": true,
+    "rows": [
+      {
+        "table": "III",
+        "code": "five",
+        "level": 0,
+        "paper": "6.30965616",
+        "root": "6.309654163841066",
+        "display": {
+          "direct": "6.30965416",
+          "nine_half_up": "6.30965416",
+          "nine_even": "6.30965416",
+          "upper_10": "6.30965417",
+          "mid_10": "6.30965417",
+          "upper_11": "6.30965416",
+          "mid_11": "6.30965416",
+          "upper_12": "6.30965416",
+          "mid_12": "6.30965416"
+        }
+      },
+      {
+        "table": "III",
+        "code": "five",
+        "level": 1,
+        "paper": "6.29873094",
+        "root": "6.298730942880101",
+        "display": {
+          "direct": "6.29873094",
+          "nine_half_up": "6.29873094",
+          "nine_even": "6.29873094",
+          "upper_10": "6.29873095",
+          "mid_10": "6.29873095",
+          "upper_11": "6.29873094",
+          "mid_11": "6.29873094",
+          "upper_12": "6.29873094",
+          "mid_12": "6.29873094"
+        }
+      },
+      {
+        "table": "III",
+        "code": "steane",
+        "level": 1,
+        "paper": "6.25921455",
+        "root": "6.25921455156703",
+        "display": {
+          "direct": "6.25921455",
+          "nine_half_up": "6.25921455",
+          "nine_even": "6.25921455",
+          "upper_10": "6.25921455",
+          "mid_10": "6.25921455",
+          "upper_11": "6.25921455",
+          "mid_11": "6.25921455",
+          "upper_12": "6.25921455",
+          "mid_12": "6.25921455"
+        }
+      },
+      {
+        "table": "III",
+        "code": "five",
+        "level": 2,
+        "paper": "6.29795843",
+        "root": "6.297958432103436",
+        "display": {
+          "direct": "6.29795843",
+          "nine_half_up": "6.29795843",
+          "nine_even": "6.29795843",
+          "upper_10": "6.29795844",
+          "mid_10": "6.29795843",
+          "upper_11": "6.29795843",
+          "mid_11": "6.29795843",
+          "upper_12": "6.29795843",
+          "mid_12": "6.29795843"
+        }
+      },
+      {
+        "table": "III",
+        "code": "steane",
+        "level": 2,
+        "paper": "6.2671458",
+        "root": "6.267145801318246",
+        "display": {
+          "direct": "6.26714580",
+          "nine_half_up": "6.26714580",
+          "nine_even": "6.26714580",
+          "upper_10": "6.26714581",
+          "mid_10": "6.26714580",
+          "upper_11": "6.26714580",
+          "mid_11": "6.26714580",
+          "upper_12": "6.26714580",
+          "mid_12": "6.26714580"
+        }
+      },
+      {
+        "table": "IV",
+        "code": "five",
+        "level": 0,
+        "paper": "11.00278644",
+        "root": "11.002786443835953",
+        "display": {
+          "direct": "11.00278644",
+          "nine_half_up": "11.00278644",
+          "nine_even": "11.00278644",
+          "upper_10": "11.00278645",
+          "mid_10": "11.00278644",
+          "upper_11": "11.00278644",
+          "mid_11": "11.00278644",
+          "upper_12": "11.00278644",
+          "mid_12": "11.00278644"
+        }
+      },
+      {
+        "table": "IV",
+        "code": "five",
+        "level": 1,
+        "paper": "10.9466831",
+        "root": "10.946683101460062",
+        "display": {
+          "direct": "10.94668310",
+          "nine_half_up": "10.94668310",
+          "nine_even": "10.94668310",
+          "upper_10": "10.94668311",
+          "mid_10": "10.94668311",
+          "upper_11": "10.94668310",
+          "mid_11": "10.94668310",
+          "upper_12": "10.94668310",
+          "mid_12": "10.94668310"
+        }
+      },
+      {
+        "table": "IV",
+        "code": "steane",
+        "level": 1,
+        "paper": "10.94286393",
+        "root": "10.942863934450822",
+        "display": {
+          "direct": "10.94286393",
+          "nine_half_up": "10.94286393",
+          "nine_even": "10.94286393",
+          "upper_10": "10.94286394",
+          "mid_10": "10.94286394",
+          "upper_11": "10.94286393",
+          "mid_11": "10.94286393",
+          "upper_12": "10.94286393",
+          "mid_12": "10.94286393"
+        }
+      },
+      {
+        "table": "IV",
+        "code": "five",
+        "level": 2,
+        "paper": "10.94728109",
+        "root": "10.94728108558264",
+        "display": {
+          "direct": "10.94728109",
+          "nine_half_up": "10.94728109",
+          "nine_even": "10.94728109",
+          "upper_10": "10.94728109",
+          "mid_10": "10.94728109",
+          "upper_11": "10.94728109",
+          "mid_11": "10.94728109",
+          "upper_12": "10.94728109",
+          "mid_12": "10.94728109"
+        }
+      },
+      {
+        "table": "IV",
+        "code": "steane",
+        "level": 2,
+        "paper": "10.95683308",
+        "root": "10.956833078895194",
+        "display": {
+          "direct": "10.95683308",
+          "nine_half_up": "10.95683308",
+          "nine_even": "10.95683308",
+          "upper_10": "10.95683308",
+          "mid_10": "10.95683308",
+          "upper_11": "10.95683308",
+          "mid_11": "10.95683308",
+          "upper_12": "10.95683308",
+          "mid_12": "10.95683308"
+        }
+      },
+      {
+        "table": "III",
+        "code": "five",
+        "level": 3,
+        "paper": "6.29850925",
+        "root": "6.298509244812184",
+        "display": {
+          "direct": "6.29850924",
+          "nine_half_up": "6.29850925",
+          "nine_even": "6.29850924",
+          "upper_10": "6.29850925",
+          "mid_10": "6.29850924",
+          "upper_11": "6.29850925",
+          "mid_11": "6.29850925",
+          "upper_12": "6.29850924",
+          "mid_12": "6.29850924"
+        }
+      }
+    ],
+    "count": 11,
+    "matched": {
+      "direct": 9,
+      "nine_half_up": 10,
+      "nine_even": 9,
+      "upper_10": 4,
+      "mid_10": 6,
+      "upper_11": 10,
+      "mid_11": 10,
+      "upper_12": 9,
+      "mid_12": 9
+    }
+  },
+  "lower_rounding_edge": {
+    "p_percent": "1259701849/200000000",
+    "scale": 2305843009213693952,
+    "entropy_lower_numerator": 2305843009472523217,
+    "residual_lower_bits": 1.1224930056633053e-10,
+    "above_one": true
+  },
+  "root_bracket": [
+    0.0629,
+    0.0631
+  ],
+  "cells_total": 1,
+  "cells_passed": 0,
+  "validation_cells_passed": 2,
+  "target_reproduced": false,
+  "paper_reproduced": false,
+  "comparisons": [
+    {
+      "table": "III",
+      "code": "five",
+      "level": 1,
+      "role": "validation",
+      "condition": "(pX,pY,pZ)=(p,p,p)",
+      "paper": 6.29873094,
+      "calculated": 6.2987309428800975,
+      "delta": 2.8800979379184355e-09,
+      "residual": 4.440892098500626e-16,
+      "tolerance": 5e-09,
+      "passed": true,
+      "root_evaluations": 6
+    },
+    {
+      "table": "III",
+      "code": "five",
+      "level": 2,
+      "role": "validation",
+      "condition": "(pX,pY,pZ)=(p,p,p)",
+      "paper": 6.29795843,
+      "calculated": 6.29795843210343,
+      "delta": 2.1034294306332413e-09,
+      "residual": -5.551115123125783e-16,
+      "tolerance": 5e-09,
+      "passed": true,
+      "root_evaluations": 6
+    },
+    {
+      "table": "III",
+      "code": "five",
+      "level": 3,
+      "role": "target",
+      "condition": "(pX,pY,pZ)=(p,p,p)",
+      "paper": 6.29850925,
+      "calculated": 6.298509244812184,
+      "delta": -5.187816398688483e-09,
+      "residual": 6.217248937900877e-15,
+      "tolerance": 5e-09,
+      "passed": false,
+      "root_evaluations": 6
+    }
+  ]
+}

@@ -1,0 +1,51 @@
+{
+  "experiment": {
+    "id": "qec-fern-third",
+    "direction": "qec",
+    "environment": ".venv",
+    "script": "scripts/fern_third.py",
+    "scope": "按退极化噪声完成三级五比特码的全部综合征求和，另用整数下界判断末位偏差。"
+  },
+  "date": "2026-12-17",
+  "status": "passed",
+  "status_scope": "execution",
+  "exit_code": 0,
+  "paper_id": "arxiv:quant-ph/0703258",
+  "paper_reproduced": false,
+  "scope": "按退极化噪声完成三级五比特码的全部综合征求和，另用整数下界判断末位偏差。",
+  "result": "表 III 五比特码第三级为 6.298509244812%，原表 6.29850925%，低 5.1878164×10⁻⁹ 个百分点，略超差。",
+  "limitations": "第三级印数的舍入区间可排除。双重舍入和有限精度二分均可解释末位，作者实际算法未确认。",
+  "python": "Python 3.11.15",
+  "dependencies": "Python 3.11 standard library, C++17 with __uint128_t for the rounding bound",
+  "command": [
+    "python3",
+    "-B",
+    "scripts/fern_third.py",
+    "--output",
+    "replay/fern-third/metrics.json"
+  ],
+  "test_command": [
+    "python3",
+    "-B",
+    "-m",
+    "unittest",
+    "discover",
+    "-s",
+    "tests",
+    "-p",
+    "test_fern_third.py"
+  ],
+  "source_pdf_sha256": "130d10b0f7868fdf5469e84bccae78abd52acf45024139aab4b2da0d8baddda0",
+  "sha256": {
+    "scripts/fern_third.py": "dc8644fe8f4ce4d6b823bb7072d03c2052906e37827b0e0f0ab61e37073e5ebd",
+    "tests/test_fern_third.py": "d1b653d681b7dd0756d5b4e42a32637af6ed96557347382e54c031576ec88e50",
+    "results/fern-third-20261217/metrics.json": "90dc824e2b0d576474ad0a3c331d4f0e8374bdceb071f034494d637acbab1edf",
+    "results/fern-third-20261217/comparison.csv": "0886f663a45a79ce061b2767b4eb43655459910d741e19883429aeee4e17a2e4",
+    "results/fern-third-20261217/protocol.md": "a673af93a5a7ba7eac614b180ee6a0d0aa9ccf8d8ca17451b8fc57175c98571b",
+    "scripts/fern_third.cpp": "56cfb5079b8eea6c574511fe448d0f4166d084399ea7f0364626baa15e7cb22b",
+    "scripts/fern_adaptive.py": "1417ac53ce95de84920fee8df856f511c64b16f16fbe3a39d91e783a3a6d8f16",
+    "results/fern-adaptive-20261217/comparison.csv": "7d5451d7f592e123d74c0eec986f13ec5a0ffc8c8fe88a07ef0ceaeb0afcf55d"
+  },
+  "reproduction_guide": "FERN_THIRD_COMPARISON.md",
+  "compiler": "Apple clang version 21.0.0 (clang-2100.0.123.102)"
+}
