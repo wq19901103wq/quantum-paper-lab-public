@@ -1493,3 +1493,5 @@ Fern 与 Whaley 第 7 页用物理熵为 1 固定输入，再算 5 in 16 的逻�
 **AtomFlow 图 7 的原子数。** 行内改位无法改变该行总数。逐动作回放后把行内余量和跨侧错位拆开，可以看出真正需要额外移除的是 5 个原子，另有一次跨侧换位。把六个多余格全部算作额外移除会漏掉一处缺位，已按净差修正。 [原文对照](../directions/rearrangement/ATOMFLOW_EDGES_COMPARISON.md) · [逐项差值](../directions/rearrangement/results/atomflow-edges-20261217/comparison.csv)
 
 **Colmenarez 图 5 与补图 S4。** 用归档中相同布局、方案、距离和索引的两批计数核对追加量。旧高计数表混有一项 Z 基且漏掉两处后续 X 基追样，已改用 S4 的四处 fresh 行，逐项确认双批加新增量等于累计值。计数检验随原图分母改变，不能代替固定读图容差。 [原文对照](../directions/qec/COLMENAREZ_EXACT_COMPARISON.md) · [逐项差值](../directions/qec/results/colmenarez-exact-20261217/comparison.csv)
+
+**Fujii 图 8 的零延迟项。** delay_zero 是已经扣除末项背景的分数。初稿重复扣除了它，并把正文的整线通过数沿用到了去零版本。已补算只多扣一次真实背景的结果，并在每种权重下重新合并各点和均方根误差条件，去零后有 23 条整线吻合。 [原文对照](../directions/control/FUJII_PARITY_COMPARISON.md) · [逐项差值](../directions/control/results/fujii-parity-20261217/comparison.csv)

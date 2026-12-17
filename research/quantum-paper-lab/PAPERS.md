@@ -1,6 +1,6 @@
 # 逐篇实现清单
 
-共 70 篇，573 项运行记录（含本地模拟与分析）；完整复现 5 篇。
+共 70 篇，574 项运行记录（含本地模拟与分析）；完整复现 5 篇。
 
 查跨方向的论文、方法和原文，可打开 [AI × 量子计算逐篇书目](docs/AI_QUANTUM_PAPERS.md)。本表按实现登记统计。
 
@@ -12,7 +12,7 @@
 | --- | ---: | --- |
 | [原子重排](directions/rearrangement/PAPERS.md) | 10 | 83 项运行记录；完整复现 0 篇 |
 | [成像、光镊生成与读出](directions/imaging-readout/PAPERS.md) | 7 | 48 项运行记录；完整复现 0 篇 |
-| [实验控制与自动优化](directions/control/PAPERS.md) | 28 | 206 项运行记录；完整复现 1 篇 |
+| [实验控制与自动优化](directions/control/PAPERS.md) | 28 | 207 项运行记录；完整复现 1 篇 |
 | [纠错与神经解码](directions/qec/PAPERS.md) | 23 | 223 项运行记录；完整复现 4 篇 |
 | [编译与调度](directions/compilation/PAPERS.md) | 2 | 13 项运行记录；完整复现 0 篇 |
 
@@ -106,6 +106,7 @@
 - [Fujii 与 Nakajima 表 I 的六比特储备池](directions/control/results/fujii-narma-20261215/metrics.json)：表 I 的 25 项 NMSE 有 5 项达标，线性基线 4/5、量子读出 1/20。五个任务均重现增加虚拟节点时误差逐档下降。 限制：表 I 实例未取得，式 (A1) 的测试区间按文字说明取最后 1000 步。
 - [Fujii 与 Nakajima 图 10 的读出噪声](directions/control/results/fujii-noise-20261215/metrics.json)：图 10 有 113 个可读点。按图注将 σ 当方差，最多配对 40 个。将 σ 当标准差并去掉 PC 零延迟项时可配对 106 个，仅供排查。 限制：图 10 缺少逐点参数标签，ESN 未纳入本次仿真。
 - [Fujii 图 14 的谱半径顺序](directions/control/results/fujii-order-20261216/metrics.json)：原顺序下两轴同时通过 0/640 点，任意重排后最多 62/640。 限制：仅靠重排不能解释差异，求和窗口和逐点权重仍待确认。
+- [Fujii 与 Nakajima 图 8 的逐实例奇偶校验背景项重算](directions/control/results/fujii-parity-20261217/metrics.json)：正文通过 24/260 点、0/48 条线。去掉零延迟项后通过 228 点、23 条线，仍有 32 点无法用调权解释。 限制：仅重新汇总配对的 20 个实例。原始 28 个无读数点保留空缺，调权不改变主判定。
 - [Fujii 与 Nakajima 图 8 的储备池规模效应](directions/control/results/fujii-size-20261215/metrics.json)：图 8 短时记忆 265/288 点、29/48 条曲线达标。奇偶校验的 260 个可读点全部偏高，其中 24 个仍在容差内，整线 0/48。 限制：28 个奇偶校验点没有完整读数。关于当前输入项的作图约定仍未确认。
 - [Fujii 与 Nakajima 图 11 的计时任务](directions/control/results/fujii-timer-20261215/metrics.json)：总容量 4/4 项在 ±1 内。逐延迟的相关系数平方有 198/404 点在 ±0.02 内，短延迟处的低估与后段高估部分抵消。 限制：图 11 各实例的耦合及初态抽样方式未确定，计时曲线尚有 206 点超差。
 - [Nie 等图 3a 的四比特 GHZ 态](directions/control/results/ghz-conditional-20261215/metrics.json)：论文反馈训练的保真度为 99.79%。本地固定等权和正负相消两种测量分别为 48.0363% 和 48.0460%，后者低 51.7440 个百分点。 限制：固定动作仅用于诊断相干项，未复现原文的反馈训练结果。

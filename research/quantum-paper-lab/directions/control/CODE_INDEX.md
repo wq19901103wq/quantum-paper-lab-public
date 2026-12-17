@@ -4174,6 +4174,54 @@ Maximum matching and Konig cover via augmenting/alternating paths.
 
 
 
+## [fujii_parity.py](scripts/fujii_parity.py)
+
+Recompute Fig. 8 capacities from archived paired per-instance trials.
+
+### `read_reference(path)`
+
+
+
+### `read_trials(path)`
+
+
+
+### `summarize(trials, reference)`
+
+
+
+### `roots(a, b, c)`
+
+
+
+### `pass_intervals(y, z, paper, paper_sd, allowance)`
+
+Solve |mean(y-wz)-paper| <= allowance + 3*combined_SE(w).
+
+### `pass_intervals.ok(w)`
+
+
+
+### `intervals(cuts, ok)`
+
+
+
+### `intervals.add(a, b)`
+
+
+
+### `weight_analysis(groups, reference)`
+
+
+
+### `weight_analysis.lines(w)`
+
+
+
+### `main()`
+
+
+
 ## [fujii_reservoir_capacity.py](scripts/fujii_reservoir_capacity.py)
 
 Independent simulation of Fujii & Nakajima, arXiv:1602.08159v2, Fig. 5 left.
