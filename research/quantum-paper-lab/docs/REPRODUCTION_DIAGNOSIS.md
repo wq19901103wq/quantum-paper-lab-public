@@ -1503,3 +1503,5 @@ Fern 与 Whaley 第 7 页用物理熵为 1 固定输入，再算 5 in 16 的逻�
 **Jesse Fern 表 IV 的七比特码。** 直接展开 28⁷ 个有序组合代价过高，按浮点尾数分组也可能合并不同后验。改为整数质量的最简分数，并按 168 个 Fano 自同构在重数模式下归并排列。用三类信道检查全部 3⁷ 种输入，核对总质量和展开计数后确定第三级根区间。 [原文对照](../directions/qec/FERN_STEANE_BITS_COMPARISON.md) · [逐项差值](../directions/qec/results/fern-steane-bits-20261217/comparison.csv)
 
 **Zen 图 9b 的比较次数。** 逐阶核对发现图示门序就是曲线 0，去重后连同基线共 16 条、120 对。初稿把单侧 2.807 用作双侧门槛。按两尾概率反算后，20 点门槛是 3.023，14 条备选的 280 处一起比较则为 3.748。曲线 2 的最大分离 3.705 只超过前者。 [原文对照](../directions/qec/ZEN_DISTINGUISH_COMPARISON.md) · [逐项差值](../directions/qec/results/zen-distinguish-20261217/comparison.csv)
+
+**Shor 与 Smolin 的图 3。** 等距共线控制点的匀速测试发现普通样条切向量大了一倍。已修为相邻差的一半，距离只用图面坐标。两种容差分别匹配有序顶点，避免优先取一个精确点导致后续点漏配。量化解释与同横坐标的产率差分开记录。 [原文对照](../directions/qec/SHOR_SPLINE_COMPARISON.md) · [逐项差值](../directions/qec/results/shor-spline-20261217/comparison.csv)

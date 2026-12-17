@@ -10766,6 +10766,50 @@ Does the curve enter radius 2 of the point's +/-w rounding box?
 
 
 
+## [shor_spline.py](scripts/shor_spline.py)
+
+Replay shared Catmull–Rom grids for the later Shor–Smolin Fig. 3 vertices.
+
+### `read_csv(path)`
+
+
+
+### `knot(k, n)`
+
+One shared-grid control point; all y values come from the yield model.
+
+### `limited_scale(a, b, c, d)`
+
+
+
+### `catmull(a, b, c, d, t, scale=0.5)`
+
+
+
+### `half_down(value)`
+
+
+
+### `quantize(value, rule)`
+
+
+
+### `sample_segment(a, b, c, d, rule)`
+
+
+
+### `match(targets, candidates, radius)`
+
+Longest strictly increasing sequence of matches, one per target at most.
+
+### `analyze()`
+
+
+
+### `main()`
+
+
+
 ## [shor_tail.py](scripts/shor_tail.py)
 
 Certify Shor & Smolin Table II's omitted zero-yield thresholds.

@@ -1,6 +1,6 @@
 # 逐篇实现清单
 
-共 70 篇，578 项运行记录（含本地模拟与分析）；完整复现 5 篇。
+共 70 篇，579 项运行记录（含本地模拟与分析）；完整复现 5 篇。
 
 查跨方向的论文、方法和原文，可打开 [AI × 量子计算逐篇书目](docs/AI_QUANTUM_PAPERS.md)。本表按实现登记统计。
 
@@ -13,7 +13,7 @@
 | [原子重排](directions/rearrangement/PAPERS.md) | 10 | 83 项运行记录；完整复现 0 篇 |
 | [成像、光镊生成与读出](directions/imaging-readout/PAPERS.md) | 7 | 48 项运行记录；完整复现 0 篇 |
 | [实验控制与自动优化](directions/control/PAPERS.md) | 28 | 208 项运行记录；完整复现 1 篇 |
-| [纠错与神经解码](directions/qec/PAPERS.md) | 23 | 226 项运行记录；完整复现 4 篇 |
+| [纠错与神经解码](directions/qec/PAPERS.md) | 23 | 227 项运行记录；完整复现 4 篇 |
 | [编译与调度](directions/compilation/PAPERS.md) | 2 | 13 项运行记录；完整复现 0 篇 |
 
 状态分布：
@@ -467,6 +467,7 @@
 - [RL 控制量子纠错的 Qiskit 固定熵系数对照](directions/qec/results/qec-rl-steering-20261028/metrics.json)：固定熵系数 0.01，两个种子。周期 1000 的归一化收益约 +0.13，150 为 −0.28 至 −0.30，75 约 −0.89。 限制：单一熵系数无法确定图 5a 跨熵系数的临界频率。周期 150 在论文所报临界值附近。复跑 Aer 需要 OMP_NUM_THREADS=1。
 - [Shor 与 Smolin 的双边异或和条件态](directions/qec/results/shor-branches-20261217/metrics.json)：表 I 的 16 种双边异或均吻合。四对分块的临界保真度为 0.810104953684，原文 0.8101。 限制：式 (6) 两个分子和式 (7) 三个右矢与振幅结果不符。图 3 仍有 223 点超差。
 - [Shor 与 Smolin，分块纯化的保真度阈值](directions/qec/results/shor-smolin-20261217/metrics.json)：表 II 通过 9/14 项。块长 5 的阈值最低，为 0.809643912。图 3 的七条曲线共通过 609/832 点。 限制：5 个阈值超差，统一向上取整也不能还原全表。原始工作簿未确认，图 3 仍有 223 点超差。
+- [Shor–Smolin 图 3 后续实线折点诊断](directions/qec/results/shor-spline-20261217/metrics.json)：普通样条精确命中 320 点，限幅并在半整数向下取整时命中 380 点。原图产率仍为 609/832。 限制：额外量化到 1/32 后命中 381 点，但属事后假设。未取得原作图程序，虚线未纳入本次诊断。
 - [Shor 与 Smolin 表 II 未列块长的零产率阈值](directions/qec/results/shor-tail-20261217/metrics.json)：表 II 表注成立。所有 k≥15 的阈值均高于直接散列的 0.810710375085。k=15 为 0.810918641421，高出 0.000208266336。 限制：只判断零产率阈值的顺序。未列块长没有原文逐项数值，原表五行和图 3 的超差仍保留。
 - [Sivak 等图 5c 的解码次数](directions/qec/results/sivak-allocation-20261215/metrics.json)：式（8）的变化为 −2.64%，原图 −5.54%。当前解码测量的一阶标准误约 6.09 个百分点，固定总数重分配且每处预期至少 25 次失败时约 4.78 个百分点。 限制：分配仅为估算，未增加训练或解码，未确定变化方向。
 - [Sivak 图 5c 的共同筛点规则与规模效应](directions/qec/results/sivak-cutoff-20261216/metrics.json)：与三条红线相差不超过 10% 时，码距从 13 增到 15，每门 30 个控制量的速度下降 1.15% 至 4.87%，每门 10 个时方向随选点改变。 限制：这是既有数据的敏感性分析，不能确定作者采用的筛点规则。

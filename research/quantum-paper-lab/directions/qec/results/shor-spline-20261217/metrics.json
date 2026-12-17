@@ -1,0 +1,142 @@
+{
+  "paper": "Shor & Smolin, arXiv:quant-ph/9604006v2, Fig. 3, PDF p.13",
+  "scope": "later vertices on odd-k solid curves only; diagnostic, not paper pass",
+  "model": "D=(1-S)/k from scripts/cat_capacity.py single_rate; modeled rate generates all knot y values",
+  "control_grid": {
+    "f_start_index": {
+      "1": 8108,
+      "3": 8099,
+      "5": 8097,
+      "7": 8098
+    },
+    "step_f": 0.0001,
+    "x_rule": "round half up: 572 + (n-8095)*1461/55",
+    "y_rule": "round half up: 601 - 348.8*(1+log10(rate)); nonpositive rate maps outside plot",
+    "samples_per_segment": 256,
+    "limiter": "s=min(1/2, 1.5*|C-B|/max(|C-A|,|D-B|)); multiply both tangents by s"
+  },
+  "observed_counts": {
+    "1": 100,
+    "3": 108,
+    "5": 111,
+    "7": 104
+  },
+  "first_segment_counts": {
+    "1": 16,
+    "3": 10,
+    "5": 10,
+    "7": 6
+  },
+  "later_targets": {
+    "1": 84,
+    "3": 98,
+    "5": 101,
+    "7": 98
+  },
+  "rules": {
+    "ordinary_python_round": {
+      "1": {
+        "exact": 69,
+        "within_half_width": 74,
+        "total": 84
+      },
+      "3": {
+        "exact": 82,
+        "within_half_width": 86,
+        "total": 98
+      },
+      "5": {
+        "exact": 85,
+        "within_half_width": 90,
+        "total": 101
+      },
+      "7": {
+        "exact": 84,
+        "within_half_width": 86,
+        "total": 98
+      }
+    },
+    "limited_python_round": {
+      "1": {
+        "exact": 80,
+        "within_half_width": 84,
+        "total": 84
+      },
+      "3": {
+        "exact": 95,
+        "within_half_width": 98,
+        "total": 98
+      },
+      "5": {
+        "exact": 97,
+        "within_half_width": 101,
+        "total": 101
+      },
+      "7": {
+        "exact": 97,
+        "within_half_width": 98,
+        "total": 98
+      }
+    },
+    "limited_half_down": {
+      "1": {
+        "exact": 83,
+        "within_half_width": 84,
+        "total": 84
+      },
+      "3": {
+        "exact": 98,
+        "within_half_width": 98,
+        "total": 98
+      },
+      "5": {
+        "exact": 101,
+        "within_half_width": 101,
+        "total": 101
+      },
+      "7": {
+        "exact": 98,
+        "within_half_width": 98,
+        "total": 98
+      }
+    },
+    "limited_1_32_half_down": {
+      "1": {
+        "exact": 84,
+        "within_half_width": 84,
+        "total": 84
+      },
+      "3": {
+        "exact": 98,
+        "within_half_width": 98,
+        "total": 98
+      },
+      "5": {
+        "exact": 101,
+        "within_half_width": 101,
+        "total": 101
+      },
+      "7": {
+        "exact": 98,
+        "within_half_width": 98,
+        "total": 98
+      }
+    }
+  },
+  "first_later_segment_scales": {
+    "1": 0.00982691789132069,
+    "3": 0.01916541502727504,
+    "5": 0.013578042812631804,
+    "7": 0.018697063906563425
+  },
+  "baseline_prior_figure_tally": {
+    "passed": 609,
+    "total": 832,
+    "changed": false
+  },
+  "limitations": [
+    "The limiter, common grid origin and 1/32 intermediate quantization are geometric hypotheses; original author plotting implementation is unknown.",
+    "Half-width matches are coordinate tolerance diagnostics, not exact vertex recovery.",
+    "The 609/832 prior criterion is unchanged; diagnostic counts are not added to it."
+  ]
+}
