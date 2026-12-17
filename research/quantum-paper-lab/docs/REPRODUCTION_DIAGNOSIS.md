@@ -1533,3 +1533,5 @@ Fern 与 Whaley 第 7 页用物理熵为 1 固定输入，再算 5 in 16 的逻�
 **AtomFlow 图 7 的原子数。** 行内改位无法改变该行总数。逐动作回放后把行内余量和跨侧错位拆开，可以看出真正需要额外移除的是 5 个原子，另有一次跨侧换位。把六个多余格全部算作额外移除会漏掉一处缺位，已按净差修正。 [原文对照](../directions/rearrangement/ATOMFLOW_EDGES_COMPARISON.md) · [逐项差值](../directions/rearrangement/results/atomflow-edges-20261217/comparison.csv)
 
 **Fern 等 VI.A.1 的连续收敛区域。** 整个矩形的第二步下界比轴根低，仅切分 b 仍会丢掉 |a| 的下界。先把 b 区间压到单点，确认误差来自另一个变量，再保留 |a| 的下限并向外舍入。20 个箱均进入解析收缩区，另用圆盘内部失败点限制下界。 [原文对照](../directions/qec/FERN_DISK_COMPARISON.md) · [逐项差值](../directions/qec/results/fern-disk-20261217/comparison.csv)
+
+**Steane 第 4 至 7 级。** 对兄弟节点分别生成独立子分布，再对全部八个综合征求和。第三层与轨道枚举差 0.0000172 个百分点。初次第七级点差虽小，三倍标准误超限。扩大固定预算后点差超限，原始试算保留在 pilot 内。按整批删组估计误差，不能把同一分布抽出的行当作独立样本。 [原文对照](../directions/qec/FERN_STEANE_HIGH_COMPARISON.md) · [逐项差值](../directions/qec/results/fern-steane-high-20261217/comparison.csv)

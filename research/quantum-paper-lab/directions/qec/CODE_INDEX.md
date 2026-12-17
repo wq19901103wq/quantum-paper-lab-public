@@ -6971,6 +6971,34 @@ Syndrome/logical joint distribution for seven binary child channels.
 
 
 
+## [fern_steane_high.py](scripts/fern_steane_high.py)
+
+Fern Table IV, independent binary axes, levels 4 through 7.
+
+### `kernel()`
+
+
+
+### `sample(exe, classes, level, top_bits, count, seed)`
+
+
+
+### `root(h, split=False)`
+
+
+
+### `summarize(level, batches, power=None)`
+
+
+
+### `calculate()`
+
+
+
+### `write_results(path, result)`
+
+
+
 ## [fern_third.py](scripts/fern_third.py)
 
 Exact level-three [[5,1,3]] threshold for Fern quant-ph/0703258v3 Table III.
