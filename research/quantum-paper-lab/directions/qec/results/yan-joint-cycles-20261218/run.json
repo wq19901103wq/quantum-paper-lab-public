@@ -1,0 +1,47 @@
+{
+  "experiment": {
+    "id": "qec-yan-joint-cycles",
+    "direction": "qec",
+    "environment": ".venv",
+    "script": "scripts/yan_joint_cycles.py",
+    "scope": "按表 2 的 MAC 和两平台周期联合检查七层剪枝分配，分别回代作者形状与表 6 网格。"
+  },
+  "date": "2026-12-18",
+  "status": "passed",
+  "status_scope": "execution",
+  "exit_code": 0,
+  "paper_id": "arxiv:2605.12046",
+  "paper_reproduced": false,
+  "scope": "按表 2 的 MAC 和两平台周期联合检查七层剪枝分配，分别回代作者形状与表 6 网格。",
+  "result": "表 6 网格下码距 3、5、7 同时满足两平台周期和 MAC。码距 9 需要放宽为 720 个位置，周期为 778.8 和 313.5。",
+  "limitations": "作者程序四行 MAC 都超差。720 不能排成 100 个空间位置的整数层，未确认实际掩码或精度。",
+  "python": "3.11.15",
+  "dependencies": "Python standard library",
+  "command": [
+    "python3",
+    "-B",
+    "scripts/yan_joint_cycles.py",
+    "--output",
+    "replay/yan-joint-cycles/metrics.json"
+  ],
+  "test_command": [
+    "python3",
+    "-B",
+    "-m",
+    "unittest",
+    "discover",
+    "-s",
+    "tests",
+    "-p",
+    "test_yan_joint_cycles.py"
+  ],
+  "reproduction_guide": "YAN_JOINT_CYCLES_COMPARISON.md",
+  "sha256": {
+    "scripts/yan_joint_cycles.py": "bfd2d3ab94597e04cc4da08a8f65c9baa9a3b1d3acbb3737e0b2a7e6851c0706",
+    "tests/test_yan_joint_cycles.py": "a965c9f30f18cdd708d512cecf277e2dc7fd57b06acaadfed9025bc7c7155ba3",
+    "results/yan-joint-cycles-20261218/comparison.csv": "43610ac246182e2089d5cfeb4d00857efef7a17fa3b55ede0cb6cda27692e00a",
+    "results/yan-joint-cycles-20261218/metrics.json": "9c3eb09d6f14cea60900566a791e436722a9b5e4434bd07c537d35bebbb914c1",
+    "results/yan-joint-cycles-20261218/protocol.md": "15f1835cebeea315f4681c197130dc6f21b7921b4da58fb453dbfcdf4257577a",
+    "results/yan-resources-20261215/layers.json": "fbb2c7bc464f0d7aa777f7b2f7b268f099ef17fd1d2642d162e52cc9fcdc4f70"
+  }
+}

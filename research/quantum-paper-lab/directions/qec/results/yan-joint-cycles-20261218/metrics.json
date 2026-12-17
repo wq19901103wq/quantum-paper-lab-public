@@ -1,0 +1,322 @@
+{
+  "paper_reproduced": false,
+  "scope": "Table 2 TCN integer mask allocation feasibility only; no retraining or accuracy claim",
+  "cycle_model": "sum_i ceil(MAC_i/PE) * 1.1; compare to printed cycles within \u00b10.5",
+  "comparison": [
+    {
+      "d": 3,
+      "variant": "author_r_plus_1",
+      "positions": 64,
+      "mac": 1310784,
+      "mac_delta": 327784,
+      "mac_ok": false,
+      "allocation_found": false,
+      "retained_target": 20480,
+      "cycle_vp1802": null,
+      "cycle_vp1902": null,
+      "witness": ""
+    },
+    {
+      "d": 3,
+      "variant": "table6_r",
+      "positions": 48,
+      "mac": 983104,
+      "mac_delta": 104,
+      "mac_ok": true,
+      "allocation_found": true,
+      "retained_target": 20480,
+      "cycle_vp1802": 19.8,
+      "cycle_vp1902": 9.9,
+      "target_sum_vp1802": [
+        18,
+        18
+      ],
+      "target_sum_vp1902": [
+        9,
+        9
+      ],
+      "reason": "witness re-evaluated layer by layer",
+      "witness": "8812;8812;2853;1;1;1;0"
+    },
+    {
+      "d": 3,
+      "variant": "print_inferred_integer_positions",
+      "positions": 48,
+      "mac": 983104,
+      "mac_delta": 104,
+      "mac_ok": true,
+      "allocation_found": true,
+      "retained_target": 20480,
+      "cycle_vp1802": 19.8,
+      "cycle_vp1902": 9.9,
+      "target_sum_vp1802": [
+        18,
+        18
+      ],
+      "target_sum_vp1902": [
+        9,
+        9
+      ],
+      "reason": "witness re-evaluated layer by layer",
+      "witness": "8812;8812;2853;1;1;1;0"
+    },
+    {
+      "d": 3,
+      "variant": "archived_real_layer_counts",
+      "positions": 64,
+      "mac": 1310784,
+      "mac_delta": 327784,
+      "mac_ok": false,
+      "allocation_found": null,
+      "retained_target": 20480,
+      "cycle_vp1802": 22.0,
+      "cycle_vp1902": 11.0,
+      "witness": "2164;2177;4309;0;4541;4654;2635"
+    },
+    {
+      "d": 5,
+      "variant": "author_r_plus_1",
+      "positions": 216,
+      "mac": 6635584,
+      "mac_delta": 1135584,
+      "mac_ok": false,
+      "allocation_found": false,
+      "retained_target": 30720,
+      "cycle_vp1802": null,
+      "cycle_vp1902": null,
+      "witness": ""
+    },
+    {
+      "d": 5,
+      "variant": "table6_r",
+      "positions": 180,
+      "mac": 5529664,
+      "mac_delta": 29664,
+      "mac_ok": true,
+      "allocation_found": true,
+      "retained_target": 30720,
+      "cycle_vp1802": 74.80000000000001,
+      "cycle_vp1902": 35.2,
+      "target_sum_vp1802": [
+        68,
+        68
+      ],
+      "target_sum_vp1902": [
+        32,
+        32
+      ],
+      "reason": "witness re-evaluated layer by layer",
+      "witness": "8402;8402;13070;466;379;1;0"
+    },
+    {
+      "d": 5,
+      "variant": "print_inferred_integer_positions",
+      "positions": 178,
+      "mac": 5468224,
+      "mac_delta": -31776,
+      "mac_ok": true,
+      "allocation_found": true,
+      "retained_target": 30720,
+      "cycle_vp1802": 74.80000000000001,
+      "cycle_vp1902": 35.2,
+      "target_sum_vp1802": [
+        68,
+        68
+      ],
+      "target_sum_vp1902": [
+        32,
+        32
+      ],
+      "reason": "witness re-evaluated layer by layer",
+      "witness": "8496;6136;15577;472;38;1;0"
+    },
+    {
+      "d": 5,
+      "variant": "print_inferred_integer_positions",
+      "positions": 179,
+      "mac": 5498944,
+      "mac_delta": -1056,
+      "mac_ok": true,
+      "allocation_found": true,
+      "retained_target": 30720,
+      "cycle_vp1802": 74.80000000000001,
+      "cycle_vp1902": 35.2,
+      "target_sum_vp1802": [
+        68,
+        68
+      ],
+      "target_sum_vp1902": [
+        32,
+        32
+      ],
+      "reason": "witness re-evaluated layer by layer",
+      "witness": "8449;8449;13143;469;209;1;0"
+    },
+    {
+      "d": 5,
+      "variant": "print_inferred_integer_positions",
+      "positions": 180,
+      "mac": 5529664,
+      "mac_delta": 29664,
+      "mac_ok": true,
+      "allocation_found": true,
+      "retained_target": 30720,
+      "cycle_vp1802": 74.80000000000001,
+      "cycle_vp1902": 35.2,
+      "target_sum_vp1802": [
+        68,
+        68
+      ],
+      "target_sum_vp1902": [
+        32,
+        32
+      ],
+      "reason": "witness re-evaluated layer by layer",
+      "witness": "8402;8402;13070;466;379;1;0"
+    },
+    {
+      "d": 5,
+      "variant": "archived_real_layer_counts",
+      "positions": 216,
+      "mac": 6635584,
+      "mac_delta": 1135584,
+      "mac_ok": false,
+      "allocation_found": null,
+      "retained_target": 30720,
+      "cycle_vp1802": 92.4,
+      "cycle_vp1902": 38.5,
+      "witness": "3312;3345;6457;3145;5754;5846;2861"
+    },
+    {
+      "d": 7,
+      "variant": "author_r_plus_1",
+      "positions": 512,
+      "mac": 41943168,
+      "mac_delta": 5243168,
+      "mac_ok": false,
+      "allocation_found": false,
+      "retained_target": 81920,
+      "cycle_vp1802": null,
+      "cycle_vp1902": null,
+      "witness": ""
+    },
+    {
+      "d": 7,
+      "variant": "table6_r",
+      "positions": 448,
+      "mac": 36700288,
+      "mac_delta": 288,
+      "mac_ok": true,
+      "allocation_found": true,
+      "retained_target": 81920,
+      "cycle_vp1802": 486.20000000000005,
+      "cycle_vp1902": 194.70000000000002,
+      "target_sum_vp1802": [
+        442,
+        442
+      ],
+      "target_sum_vp1902": [
+        177,
+        177
+      ],
+      "reason": "witness re-evaluated layer by layer",
+      "witness": "36824;36824;8270;1;1;0;0"
+    },
+    {
+      "d": 7,
+      "variant": "print_inferred_integer_positions",
+      "positions": 448,
+      "mac": 36700288,
+      "mac_delta": 288,
+      "mac_ok": true,
+      "allocation_found": true,
+      "retained_target": 81920,
+      "cycle_vp1802": 486.20000000000005,
+      "cycle_vp1902": 194.70000000000002,
+      "target_sum_vp1802": [
+        442,
+        442
+      ],
+      "target_sum_vp1902": [
+        177,
+        177
+      ],
+      "reason": "witness re-evaluated layer by layer",
+      "witness": "36824;36824;8270;1;1;0;0"
+    },
+    {
+      "d": 7,
+      "variant": "archived_real_layer_counts",
+      "positions": 512,
+      "mac": 41943168,
+      "mac_delta": 5243168,
+      "mac_ok": false,
+      "allocation_found": null,
+      "retained_target": 81920,
+      "cycle_vp1802": 554.4000000000001,
+      "cycle_vp1902": 223.3,
+      "witness": "8714;8721;17189;0;18497;18411;10388"
+    },
+    {
+      "d": 9,
+      "variant": "author_r_plus_1",
+      "positions": 1000,
+      "mac": 81920128,
+      "mac_delta": 22920128,
+      "mac_ok": false,
+      "allocation_found": false,
+      "retained_target": 81920,
+      "cycle_vp1802": null,
+      "cycle_vp1902": null,
+      "witness": ""
+    },
+    {
+      "d": 9,
+      "variant": "table6_r",
+      "positions": 900,
+      "mac": 73728128,
+      "mac_delta": 14728128,
+      "mac_ok": false,
+      "allocation_found": false,
+      "retained_target": 81920,
+      "cycle_vp1802": null,
+      "cycle_vp1902": null,
+      "witness": ""
+    },
+    {
+      "d": 9,
+      "variant": "print_inferred_integer_positions",
+      "positions": 720,
+      "mac": 58982528,
+      "mac_delta": -17472,
+      "mac_ok": true,
+      "allocation_found": true,
+      "retained_target": 81920,
+      "cycle_vp1802": 778.8000000000001,
+      "cycle_vp1902": 313.5,
+      "target_sum_vp1802": [
+        708,
+        708
+      ],
+      "target_sum_vp1902": [
+        285,
+        285
+      ],
+      "reason": "witness re-evaluated layer by layer",
+      "witness": "36864;36767;8286;1;1;1;0"
+    },
+    {
+      "d": 9,
+      "variant": "archived_real_layer_counts",
+      "positions": 1000,
+      "mac": 81920128,
+      "mac_delta": 22920128,
+      "mac_ok": false,
+      "allocation_found": null,
+      "retained_target": 81920,
+      "cycle_vp1802": 1076.9,
+      "cycle_vp1902": 432.3,
+      "witness": "8714;8721;17189;0;18497;18411;10388"
+    }
+  ]
+}

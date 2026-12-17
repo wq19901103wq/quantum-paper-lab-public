@@ -7486,6 +7486,17 @@
         "noise-qec",
         "reproduction-methods"
       ]
+    },
+    {
+      "id": "yan-joint-cycles-comparison",
+      "path": "directions/qec/YAN_JOINT_CYCLES_COMPARISON.md",
+      "title": "Yan 等表 2：同一剪枝分配能否同时解释 MAC 与周期？",
+      "category": "implementation",
+      "summary": "按表 2 的 MAC 和两平台周期联合检查七层剪枝分配，分别回代作者形状与表 6 网格。",
+      "topic_ids": [
+        "noise-qec",
+        "reproduction-methods"
+      ]
     }
   ],
   "search_goal_groups": [
@@ -11536,7 +11547,8 @@
         "smith-transitions-comparison",
         "bdsw-alice-comparison",
         "zen-joint-recovery-comparison",
-        "shor-envelope-comparison"
+        "shor-envelope-comparison",
+        "yan-joint-cycles-comparison"
       ],
       "relations": [
         {
@@ -12543,6 +12555,11 @@
           "catalog": "runs",
           "id": "qec-shor-envelope",
           "reason": "检查图 3 中扩展块长后最高可见产率的切换，并给出长码的图内上界。"
+        },
+        {
+          "catalog": "runs",
+          "id": "qec-yan-joint-cycles",
+          "reason": "按表 2 的 MAC 和两平台周期联合检查七层剪枝分配，分别回代作者形状与表 6 网格。"
         }
       ]
     },
@@ -14329,7 +14346,8 @@
         "bdsw-alice-comparison",
         "zen-joint-recovery-comparison",
         "fujii-spread-comparison",
-        "shor-envelope-comparison"
+        "shor-envelope-comparison",
+        "yan-joint-cycles-comparison"
       ],
       "relations": [
         {
@@ -16071,6 +16089,11 @@
           "catalog": "runs",
           "id": "qec-shor-envelope",
           "reason": "检查图 3 中扩展块长后最高可见产率的切换，并给出长码的图内上界。"
+        },
+        {
+          "catalog": "runs",
+          "id": "qec-yan-joint-cycles",
+          "reason": "按表 2 的 MAC 和两平台周期联合检查七层剪枝分配，分别回代作者形状与表 6 网格。"
         }
       ]
     },
