@@ -16,7 +16,7 @@
 
 五个方向共登记 [70 篇论文](research/quantum-paper-lab/PAPERS.md)，**42 篇有仿真复现成果，其中 5 篇整篇达标、37 篇部分复现**。整篇达标要求模型、方法、基线、训练预算和结果选取规则与原文一致。部分复现按论文去重，下表的 36 篇加上单列的 [Sivak 等的图 5c](#图-5c-的规模效应)，每篇只算一次。公开实验数据的离线重算另列。
 
-历史运行记录覆盖 65 篇论文，包含整篇达标的 5 篇、运行了参考实现的 39 篇、跑通部分作者工程的 16 篇和跑通配套基线的 5 篇。其余 3 篇还缺实现条件，2 篇是背景或综述。可查阅 [638 条运行记录](research/quantum-paper-lab/catalog/runs.json)、[复算示例](research/quantum-paper-lab/docs/REPRODUCTION_DIAGNOSIS.md)和[外部依赖说明](SYNC_SCOPE.md)。
+历史运行记录覆盖 65 篇论文，包含整篇达标的 5 篇、运行了参考实现的 39 篇、跑通部分作者工程的 16 篇和跑通配套基线的 5 篇。其余 3 篇还缺实现条件，2 篇是背景或综述。可查阅 [639 条运行记录](research/quantum-paper-lab/catalog/runs.json)、[复算示例](research/quantum-paper-lab/docs/REPRODUCTION_DIAGNOSIS.md)和[外部依赖说明](SYNC_SCOPE.md)。
 
 ### 整篇仿真达标
 
@@ -214,7 +214,7 @@ MEK 图 8a 的逻辑门和 Deutsch 式（11）后的存在性结论得到验证�
 |---|---|---|
 | [MEK 图 8 的逻辑门和辅助位测量](research/quantum-paper-lab/directions/qec/MEK_IDENTITIES_COMPARISON.md) | 图 8a 相邻电路的最大振幅差为 1.12×10⁻¹⁶ 以内。图 8b 取编码零态，第三电路与第二电路的正号概率均为 1/2，条件态保真度却只有 1/4。 | 仅将第三电路的 CZ 改接到控制位才恢复相邻等式。表 I 仍有三行超差。 |
 | [Deutsch 式（11）和 CHSH 不等式](research/quantum-paper-lab/directions/qec/DEJMPS_CHSH_COMPARISON.md) | A=0.75 时完全纠缠分数为 0.75，最大 CHSH 值为 1.88562。旋转后固定 Bell 态布居均为 0.25，先校正再纯化，十轮后分数接近 1。 | 见证满足原文存在性主张。正文所说约千倍的初值和停止条件仍未知。 |
-| [Boozer 图 12c、d 及图 13、14 的零延迟关联](research/quantum-paper-lab/directions/control/BOOZER_MODES_COMPARISON.md) | 图 12c、d 仅两个原点吻合。图 13、14 的零延迟关联为 0.162 和 0.241，分别比正文约值低 0.138 和 0.359。 | 实际赝场、失谐、偶极归一化及轨迹预算未确认。尚缺运动模型和完整时延曲线。 [后续对照](research/quantum-paper-lab/directions/control/BOOZER_DELAY_COMPARISON.md)中，图 13d、14d 蓝线零点约为 0.283 和 0.882，本地为 0.162 和 0.241，402 点均偏低并超出 0.05。 [后续对照](research/quantum-paper-lab/directions/control/BOOZER_LONG_COMPARISON.md)中，图 13c 和 14c 可读点各 1995 个，通过 638 和 506 个。与短时延计算重叠的 402 点完全一致。 [后续对照](research/quantum-paper-lab/directions/control/BOOZER_OVERLAP_COMPARISON.md)中，图 13、14 每档 201 个时刻分别有 187、180 个长短窗区间相交，双模预测两档均为 0/201。 |
+| [Boozer 图 12c、d 及图 13、14 的零延迟关联](research/quantum-paper-lab/directions/control/BOOZER_MODES_COMPARISON.md) | 图 12c、d 仅两个原点吻合。图 13、14 的零延迟关联为 0.162 和 0.241，分别比正文约值低 0.138 和 0.359。 | 实际赝场、失谐、偶极归一化及轨迹预算未确认。尚缺运动模型和完整时延曲线。 [后续对照](research/quantum-paper-lab/directions/control/BOOZER_DELAY_COMPARISON.md)中，图 13d、14d 蓝线零点约为 0.283 和 0.882，本地为 0.162 和 0.241，402 点均偏低并超出 0.05。 [后续对照](research/quantum-paper-lab/directions/control/BOOZER_LONG_COMPARISON.md)中，图 13c 和 14c 可读点各 1995 个，通过 638 和 506 个。与短时延计算重叠的 402 点完全一致。 [后续对照](research/quantum-paper-lab/directions/control/BOOZER_OVERLAP_COMPARISON.md)中，图 13、14 每档 201 个时刻分别有 187、180 个长短窗区间相交，双模预测两档均为 0/201。 [后续对照](research/quantum-paper-lab/directions/control/BOOZER_POLARIZATION_COMPARISON.md)中，原双偏振平均只通过 2/99。两面板共用非负权重时，最小最大绝对误差约 0.00120958，达到原容差的 10.25 倍。 |
 | [QRM 的几何配对与四轮调度](research/quantum-paper-lab/directions/rearrangement/QRM_SUPPLY_COMPARISON.md) | 原来 100 块板均能给全部 900 个目标分配不同原子。固定调度四轮后没有一块填满，共缺 1,167 个位置。 | 匹配放宽了移动和碰撞限制。原文四轮调度的使能时序仍缺。 |
 
 ### 九比特逻辑零态的仿真与原图对照

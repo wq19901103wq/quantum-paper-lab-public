@@ -1,0 +1,47 @@
+{
+  "experiment": {
+    "id": "control-boozer-polarization",
+    "direction": "control",
+    "environment": ".deps/bk98",
+    "script": "scripts/boozer_polarization.py",
+    "scope": "图 12c、d 的 99 个光子数顶点与双偏振平均、两条单模曲线和固定非负权重对照。"
+  },
+  "date": "2026-12-18",
+  "status": "passed",
+  "status_scope": "execution",
+  "exit_code": 0,
+  "paper_id": "doi:10.1103/PhysRevA.70.023814",
+  "paper_reproduced": false,
+  "scope": "图 12c、d 的 99 个光子数顶点与双偏振平均、两条单模曲线和固定非负权重对照。",
+  "result": "原双偏振平均只通过 2/99。两面板共用非负权重时，最小最大绝对误差约 0.00120958，达到原容差的 10.25 倍。",
+  "limitations": "限于归档常相位模型，不含偏振相干项。未确认原作者场参数和失谐设置。",
+  "python": "3.11.15",
+  "dependencies": "Python standard library",
+  "command": [
+    "python3",
+    "-B",
+    "scripts/boozer_polarization.py",
+    "--output",
+    "replay/boozer-polarization/metrics.json"
+  ],
+  "test_command": [
+    "python3",
+    "-B",
+    "-m",
+    "unittest",
+    "discover",
+    "-s",
+    "tests",
+    "-p",
+    "test_boozer_polarization.py"
+  ],
+  "reproduction_guide": "BOOZER_POLARIZATION_COMPARISON.md",
+  "sha256": {
+    "scripts/boozer_polarization.py": "458c3c7e7b3ad4efc6a542eb452dab84b90e77c7e66ec9f64abf03ef22683174",
+    "tests/test_boozer_polarization.py": "012a60217d9ce4012bc5940a8b62617d01ad768ba51f6b802093ff2aae928e31",
+    "results/boozer-polarization-20261218/comparison.csv": "7364dd8e24e73a6932f061db77de53bf9a02d9073a101057991263d6b0ae818a",
+    "results/boozer-polarization-20261218/metrics.json": "1f6c35529af7e4f05a47347049eb59705806283bbd02862d18ed213d7227131d",
+    "results/boozer-polarization-20261218/protocol.md": "004a5f3dc39c3b8c562a985968864e49f6cc369be4e92711246a6e05af1327b0",
+    "results/boozer-modes-20261216/comparison.csv": "78aa328ca818493ac54ce372683cf756f5844b1d3ab435d388b5a1510120ffbf"
+  }
+}

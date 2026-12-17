@@ -1,6 +1,6 @@
 # 逐篇实现清单
 
-共 70 篇，638 项运行记录（含本地模拟与分析）；完整复现 5 篇。
+共 70 篇，639 项运行记录（含本地模拟与分析）；完整复现 5 篇。
 
 查跨方向的论文、方法和原文，可打开 [AI × 量子计算逐篇书目](docs/AI_QUANTUM_PAPERS.md)。本表按实现登记统计。
 
@@ -12,7 +12,7 @@
 | --- | ---: | --- |
 | [原子重排](directions/rearrangement/PAPERS.md) | 10 | 85 项运行记录；完整复现 0 篇 |
 | [成像、光镊生成与读出](directions/imaging-readout/PAPERS.md) | 7 | 48 项运行记录；完整复现 0 篇 |
-| [实验控制与自动优化](directions/control/PAPERS.md) | 28 | 219 项运行记录；完整复现 1 篇 |
+| [实验控制与自动优化](directions/control/PAPERS.md) | 28 | 220 项运行记录；完整复现 1 篇 |
 | [纠错与神经解码](directions/qec/PAPERS.md) | 23 | 273 项运行记录；完整复现 4 篇 |
 | [编译与调度](directions/compilation/PAPERS.md) | 2 | 13 项运行记录；完整复现 0 篇 |
 
@@ -64,6 +64,7 @@
 - [Boozer 图 13c、14c 的长时延强度关联](directions/control/results/boozer-long-20261217/metrics.json)：图 13c 和 14c 可读点各 1995 个，通过 638 和 506 个。与短时延计算重叠的 402 点完全一致。 限制：使用量子回归计算无限样本期望，未取得原始跳跃记录。每幅图两端共六处原图未覆盖。
 - [Boozer 图 12c、d 及图 13、14 的零延迟关联](directions/control/results/boozer-modes-20261216/metrics.json)：图 12c、d 仅两个原点吻合。图 13、14 的零延迟关联为 0.162 和 0.241，分别比正文约值低 0.138 和 0.359。 限制：实际赝场、失谐、偶极归一化及轨迹预算未确认。尚缺运动模型和完整时延曲线。
 - [图 13、14 长短时窗是否是同一条理论曲线？](directions/control/results/boozer-overlap-20261217/metrics.json)：图 13、14 每档 201 个时刻分别有 187、180 个长短窗区间相交，双模预测两档均为 0/201。 限制：0.05 是读图诊断约定。归档双模预测未复现作者量子跳跃轨迹。
+- [Boozer 图 12c、d 的偏振光子数与固定权重诊断](directions/control/results/boozer-polarization-20261218/metrics.json)：原双偏振平均只通过 2/99。两面板共用非负权重时，最小最大绝对误差约 0.00120958，达到原容差的 10.25 倍。 限制：限于归档常相位模型，不含偏振相干项。未确认原作者场参数和失谐设置。
 - [Boozer 等图 12 的四能级激光模型](directions/control/results/boozer-recycling-20261215/metrics.json)：正文参数下，90 个理论曲线顶点仅两个零泵浦点吻合。最大绝对差为 0.003752，改用图注通道后升至 0.103178。 限制：图 12a、12b 的非零泵浦点均超差，正文与图注的衰减下标不一致。
 - [单原子激光的腔长效应与发射谱](directions/control/results/boozer-scaling-20261215/metrics.json)：正文 4.2 MHz 下新增 1,145/1,351 点达标，图 11 发射谱为 205/213。 限制：图 5 的有限截断能减小差距，收敛结果仍超差。图 12–14 的多能级模型尚未完成。
 - [Braunstein 与 Kimble 的奇猫态传态和经典基线](directions/control/results/braunstein-kimble-1998-20261213/metrics.json)：量子与经典传态的纠缠保真度分别为 0.628458 和 0.248745，均符合正文四位小数。量子输出保留了 Wigner 负值。 限制：图 2(a) 有两处陡坡距离超差。图 2(b) 中心约 −0.270，仿真为 −0.220533，正峰也偏低。只改变显示纵幅能解释轮廓，但会破坏归一化。
