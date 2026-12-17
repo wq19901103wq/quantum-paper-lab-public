@@ -11403,6 +11403,70 @@ Exact U_(k+2)/U_k; it is always below the constant C^4/A^2.
 
 
 
+## [shor_twirl.py](scripts/shor_twirl.py)
+
+Shor–Smolin (quant-ph/9604006v2), eq. (9) twirl convention audit.
+
+Only Python's standard library is used. The 24 projective single-qubit
+Cliffords form an exact unitary 2-design, so their equal average reproduces
+the Haar second moment for these density-matrix twirls.
+
+### `mm(a, b)`
+
+
+
+### `dagger(a)`
+
+
+
+### `kron(a, b)`
+
+
+
+### `outer(v)`
+
+
+
+### `matadd(a, b)`
+
+
+
+### `scale(a, x)`
+
+
+
+### `cliffords()`
+
+
+
+### `rotate(rho, ua, ub)`
+
+
+
+### `twirl(rho, mode, us)`
+
+
+
+### `target(g)`
+
+
+
+### `maxdiff(a, b)`
+
+
+
+### `bell_diag(g, probs)`
+
+
+
+### `run()`
+
+
+
+### `main()`
+
+
+
 ## [sivak_allocation.py](scripts/sivak_allocation.py)
 
 Frozen embedded Fig.5c binomial allocation diagnostic; standard library only.

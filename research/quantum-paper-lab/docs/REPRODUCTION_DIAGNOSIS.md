@@ -1477,6 +1477,8 @@ Fern 与 Whaley 第 7 页用物理熵为 1 固定输入，再算 5 in 16 的逻�
 
 ## 模型与选模规则
 
+**先检查双边旋转保持哪个纠缠态。** 同一酉变换直接作用在两侧保持单态，换成 Φ⁺ 后第二侧要取复共轭。用理想输入即可发现表示不符，再用非对称混态与 Schmidt 纯态核对矩阵和保真度。初稿把矩阵元误差的上界也套在保真度上，逐项复跑后已分开报告。 [原文对照](../directions/qec/SHOR_TWIRL_COMPARISON.md) · [逐项差值](../directions/qec/results/shor-twirl-20261217/comparison.csv)
+
 **用实际误差检验缩放。** 初稿把预期倍数 4 写成输出，无法检测实现偏差。已用两次直接计算减去各自的一阶预测，再将两次残差相除，得到 3.999999999998。另核对中间通道确实改变最大混合态，避免误用第 IV.A 节的合成公式。 [原文对照](../directions/qec/FERN_GENERAL_NOISE_COMPARISON.md) · [逐项差值](../directions/qec/results/fern-general-noise-20261217/comparison.csv)
 
 **同一信道的两种错误率。** 两篇的 p 分别表示两类错误的总率与单轴概率，相差一倍。按同一 Pauli 分布比较后，5 in 74 在散列率仍为正时就有优势。协议初稿把 R−散列率误写成散列率，已按原始目标及实际计算改正。保留原始符号和截零下界，避免两个负率相减造成误判。 [原文对照](../directions/qec/SMITH_TWO_PAULI_COMPARISON.md) · [逐项差值](../directions/qec/results/smith-two-pauli-20261217/comparison.csv)
