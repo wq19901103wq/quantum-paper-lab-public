@@ -1,0 +1,48 @@
+{
+  "experiment": {
+    "id": "qec-fern-steane-high",
+    "direction": "qec",
+    "environment": ".venv",
+    "script": "scripts/fern_steane_high.py",
+    "scope": "用独立子分布和随机移位 Sobol 点求表 IV 的 Steane 码第 4 至 7 级阈值。"
+  },
+  "date": "2026-12-17",
+  "status": "passed",
+  "status_scope": "execution",
+  "exit_code": 0,
+  "paper_id": "arxiv:quant-ph/0703258",
+  "paper_reproduced": false,
+  "scope": "用独立子分布和随机移位 Sobol 点求表 IV 的 Steane 码第 4 至 7 级阈值。",
+  "result": "第 4、5 级达标。第 6、7 级分别比原文括号前的数高 0.000698 和 0.000983 个百分点。",
+  "limitations": "共 12 个独立批次，批内三点共享随机数。三倍标准误单独判断，不保证整个区间在容差内。",
+  "python": "3.11.15",
+  "dependencies": "Python standard library, C++17, Apple Clang",
+  "command": [
+    "python3",
+    "-B",
+    "scripts/fern_steane_high.py",
+    "--output",
+    "replay/fern-steane-high/metrics.json"
+  ],
+  "test_command": [
+    "python3",
+    "-B",
+    "-m",
+    "unittest",
+    "discover",
+    "-s",
+    "tests",
+    "-p",
+    "test_fern_steane_high.py"
+  ],
+  "reproduction_guide": "FERN_STEANE_HIGH_COMPARISON.md",
+  "sha256": {
+    "scripts/fern_steane_high.py": "ef39dc83dea05d87fb060f1dc86ec82a2cd1f62cc2f63be0ce72bc1bc190f989",
+    "tests/test_fern_steane_high.py": "31eae1a29ec3b1b34a54124e50e87accfe2b60a04887af9abe9d63e2217545f9",
+    "results/fern-steane-high-20261217/comparison.csv": "946f99147460eabb20e5b9198fb1f9e4514795de2653d2f84d10ec878f51f37a",
+    "results/fern-steane-high-20261217/metrics.json": "670bdce49a6211a185ba339204a1c31bc1222a612a31959ca4d25d2ff41d106b",
+    "results/fern-steane-high-20261217/protocol.md": "1b787e9d29ac4c4b51017e2db05d062aaa999f51fc5762463389d0156f38eb60",
+    "scripts/fern_steane_bits.py": "5941964c96d800c0a13ea913c427ef07250914ae494e6b988a4f8518f390f004",
+    "scripts/fern_steane_high.cpp": "341e9b4368b862bda45c5f44347388c4dcd7aaf39743199a85ee62c419018f49"
+  }
+}

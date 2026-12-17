@@ -6983,6 +6983,17 @@
         "noise-qec",
         "reproduction-methods"
       ]
+    },
+    {
+      "id": "fern-steane-high-comparison",
+      "path": "directions/qec/FERN_STEANE_HIGH_COMPARISON.md",
+      "title": "Fern 表 IV 的 Steane 码第 4 至 7 级",
+      "category": "implementation",
+      "summary": "用独立子分布和随机移位 Sobol 点求表 IV 的 Steane 码第 4 至 7 级阈值。",
+      "topic_ids": [
+        "noise-qec",
+        "reproduction-methods"
+      ]
     }
   ],
   "search_goal_groups": [
@@ -10976,7 +10987,8 @@
         "fern-steane-bits-comparison",
         "zen-distinguish-comparison",
         "shor-spline-comparison",
-        "fern-disk-comparison"
+        "fern-disk-comparison",
+        "fern-steane-high-comparison"
       ],
       "relations": [
         {
@@ -11808,6 +11820,11 @@
           "catalog": "runs",
           "id": "qec-fern-disk",
           "reason": "核对 VI.A.1 的整个圆盘上 b≥0.927334 的七位 CSS 码收敛条件。"
+        },
+        {
+          "catalog": "runs",
+          "id": "qec-fern-steane-high",
+          "reason": "用独立子分布和随机移位 Sobol 点求表 IV 的 Steane 码第 4 至 7 级阈值。"
         }
       ]
     },
@@ -13543,7 +13560,8 @@
         "fern-steane-bits-comparison",
         "zen-distinguish-comparison",
         "shor-spline-comparison",
-        "fern-disk-comparison"
+        "fern-disk-comparison",
+        "fern-steane-high-comparison"
       ],
       "relations": [
         {
@@ -15060,6 +15078,11 @@
           "catalog": "runs",
           "id": "qec-fern-disk",
           "reason": "核对 VI.A.1 的整个圆盘上 b≥0.927334 的七位 CSS 码收敛条件。"
+        },
+        {
+          "catalog": "runs",
+          "id": "qec-fern-steane-high",
+          "reason": "用独立子分布和随机移位 Sobol 点求表 IV 的 Steane 码第 4 至 7 级阈值。"
         }
       ]
     },
@@ -32847,7 +32870,8 @@
         "fern-recovery-comparison",
         "fern-third-comparison",
         "fern-five-mc-comparison",
-        "fern-steane-bits-comparison"
+        "fern-steane-bits-comparison",
+        "fern-steane-high-comparison"
       ],
       "version": "arXiv:quant-ph/0703258v3，2008-02-27",
       "reading_level": "selected-sections",
