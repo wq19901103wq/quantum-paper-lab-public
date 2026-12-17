@@ -1,0 +1,51 @@
+{
+  "experiment": {
+    "id": "control-boozer-overlap",
+    "direction": "control",
+    "environment": ".deps/bk98",
+    "script": "scripts/boozer_overlap.py",
+    "scope": "图 13、14 的长短时窗共同交集和偶对称上限"
+  },
+  "date": "2026-12-18",
+  "status": "passed",
+  "status_scope": "execution",
+  "exit_code": 0,
+  "paper_id": "doi:10.1103/PhysRevA.70.023814",
+  "paper_reproduced": false,
+  "scope": "图 13、14 的长短时窗共同交集和偶对称上限",
+  "result": "图 13、14 每档 201 个时刻分别有 187、180 个长短窗区间相交，双模预测两档均为 0/201。",
+  "limitations": "0.05 是读图诊断约定。归档双模预测未复现作者量子跳跃轨迹。",
+  "python": "3.11.15",
+  "dependencies": "Python standard library",
+  "command": [
+    "python3",
+    "-B",
+    "scripts/boozer_overlap.py",
+    "--output",
+    "replay/boozer-overlap/metrics.json"
+  ],
+  "test_command": [
+    "python3",
+    "-B",
+    "-m",
+    "unittest",
+    "discover",
+    "-s",
+    "tests",
+    "-p",
+    "test_boozer_overlap.py"
+  ],
+  "reproduction_guide": "BOOZER_OVERLAP_COMPARISON.md",
+  "sha256": {
+    "scripts/boozer_overlap.py": "401b856a1aa36e3314e0b62d1f55de394bfc9c00a02f7bab0a763209a568ab1c",
+    "tests/test_boozer_overlap.py": "c01e7ff95624eae6d971f035c6664b16015ad8e14c5fd616905ed805748ce350",
+    "results/boozer-overlap-20261217/comparison.csv": "04bbfa70a2d07ba5c134df1718e23caeadf061c7bb2cfe4c4c1b39c05afdcb3b",
+    "results/boozer-overlap-20261217/metrics.json": "eb61b9c9a0e238c0e2f0ff140392b280f01c0fd220c6ace2683fb62adf723798",
+    "results/boozer-overlap-20261217/protocol.md": "135e2232c40cf4de46952521e7c86732019201ae5b66fa9b43e85e2eb502591b",
+    "results/boozer-long-20261217/reference.csv": "46ad13779c2b416d744ff9a215963d47d39259d50bd1b38991f932c17ce956ab",
+    "results/boozer-long-20261217/prediction-13.json": "01b02c197e60a7bd80812628192a9fa36fc4c9796087882a904214d7ebc6a1f6",
+    "results/boozer-long-20261217/prediction-14.json": "697d119fe26bdc62c456fb93db91ff2f03389b11270e6ea7cab34aa0e42ec361",
+    "results/boozer-delay-20261217/reference.csv": "11fd14a06bdf9bc3c7de4cc01a0b1a15371214455191ae1da2beff81112a76de",
+    "results/boozer-delay-20261217/predictions.json": "7cb8dc11f32823f6254759c686406ad98cc2d2e0ab640afa473dc46534f91114"
+  }
+}

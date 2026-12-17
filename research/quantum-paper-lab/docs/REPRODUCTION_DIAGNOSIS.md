@@ -1531,6 +1531,8 @@ Fern 与 Whaley 第 7 页用物理熵为 1 固定输入，再算 5 in 16 的逻�
 
 ## 仿真网格与原图读数
 
+**同一曲线在多个面板出现时，先看容差区间有没有交集。** Boozer 图 13 和 14 的长短窗在重叠时段各有 14、21 个时刻无交集。按正负时延共用一个值，任意偶函数最多覆盖 355/402、321/402 个读数。两窗预测虽完全相同，均未同时命中。 [原文对照](../directions/control/BOOZER_OVERLAP_COMPARISON.md) · [逐项差值](../directions/control/results/boozer-overlap-20261217/comparison.csv)
+
 **投影前核对每个轴的原点、刻度和变换。** Birnbaum 补图 1 初稿把上图纵轴零点 3131.626909 当作横轴步长。直接读取原图刻度 262.2256，分开左右峰并只用对应网格的节点后，半线宽从覆盖 71 点改为 72 点。原纵差判定保留。 [原文对照](../directions/control/BIRNBAUM_NORMAL_COMPARISON.md) · [逐项差值](../directions/control/results/birnbaum-normal-20261217/comparison.csv)
 
 **虚线的中点不能代替连续笔画。** 初稿在排序时把虚线中点相连，还把左边框当成第一条曲线的可见起点。重新逐列检查后，最右共用点在 x=2031，左边框七条产率全为负。现在仅在实际中点比较虚线，另求首次进入图框的横坐标。 [原文对照](../directions/qec/SHOR_ORDER_COMPARISON.md) · [逐项差值](../directions/qec/results/shor-order-20261217/comparison.csv)
