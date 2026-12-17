@@ -1511,6 +1511,8 @@ Fern 与 Whaley 第 7 页用物理熵为 1 固定输入，再算 5 in 16 的逻�
 
 ## 抽样精度和比较次数
 
+**增益的分母决定倍数。** 初稿误把本地抽样中心值标为正文值，且默认括号是统计误差。核对第 7 页后已把两组中心和误差分列，括号只作敏感性假设。比较接近散列界的两种信道时，先在各自信道上减去基线，再区分绝对增量、相对增幅和物理熵。 [原文对照](../directions/qec/FERN_GAIN_COMPARISON.md) · [逐项差值](../directions/qec/results/fern-gain-20261217/comparison.csv)
+
 **Fern 表 IV 的 Steane 第 4 至 7 级。** 对兄弟节点分别生成独立子分布，再对全部八个综合征求和。第三层与轨道枚举差 0.0000172 个百分点。初次第七级点差虽小，三倍标准误超限。增加每个三级节点的抽样数后，三倍标准误降至 0.0000723 个百分点，点差增至 +0.0009834 个百分点，超过 0.0005 的限值。两轮结果均保留。按整批删组估计误差，不能把同一分布抽出的行当作独立样本。 [原文对照](../directions/qec/FERN_STEANE_HIGH_COMPARISON.md) · [逐项差值](../directions/qec/results/fern-steane-high-20261217/comparison.csv)
 
 **Fern 与 Whaley 的多层下界。** 按七个内块的六类计数联合抽样，可减少随机数开销。单棵树内部仍保留所有子块的后验方向。中心点熵与 1 相容不代表阈值达到印刷精度，另看删组标准误和插值敏感度。 [原文对照](../directions/qec/FERN_LOWER_COMPARISON.md) · [逐项差值](../directions/qec/results/fern-lower-20261217/comparison.csv)

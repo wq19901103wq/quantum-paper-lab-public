@@ -7050,6 +7050,17 @@
         "noise-qec",
         "reproduction-methods"
       ]
+    },
+    {
+      "id": "fern-gain-comparison",
+      "path": "directions/qec/FERN_GAIN_COMPARISON.md",
+      "title": "Fern 与 Whaley 表 VII、VIII 的“6 倍”增益对照",
+      "category": "implementation",
+      "summary": "对照两类信道超过散列界的阈值增量和物理熵增量，分开比较原表、正文与本地级联。",
+      "topic_ids": [
+        "noise-qec",
+        "reproduction-methods"
+      ]
     }
   ],
   "search_goal_groups": [
@@ -11048,7 +11059,8 @@
         "fern-frames-comparison",
         "shor-dashes-comparison",
         "fern-phase-comparison",
-        "fern-gates-comparison"
+        "fern-gates-comparison",
+        "fern-gain-comparison"
       ],
       "relations": [
         {
@@ -11905,6 +11917,11 @@
           "catalog": "runs",
           "id": "qec-fern-gates",
           "reason": "用三位重复码的六个输入态直接检验含噪门模型和一阶近似，再按式 (3) 检查式 (10) 的迹。"
+        },
+        {
+          "catalog": "runs",
+          "id": "qec-fern-gain",
+          "reason": "对照两类信道超过散列界的阈值增量和物理熵增量，分开比较原表、正文与本地级联。"
         }
       ]
     },
@@ -13646,7 +13663,8 @@
         "boozer-long-comparison",
         "shor-dashes-comparison",
         "fern-phase-comparison",
-        "fern-gates-comparison"
+        "fern-gates-comparison",
+        "fern-gain-comparison"
       ],
       "relations": [
         {
@@ -15193,6 +15211,11 @@
           "catalog": "runs",
           "id": "qec-fern-gates",
           "reason": "用三位重复码的六个输入态直接检验含噪门模型和一阶近似，再按式 (3) 检查式 (10) 的迹。"
+        },
+        {
+          "catalog": "runs",
+          "id": "qec-fern-gain",
+          "reason": "对照两类信道超过散列界的阈值增量和物理熵增量，分开比较原表、正文与本地级联。"
         }
       ]
     },
@@ -32856,7 +32879,8 @@
         "fern-smallq-comparison",
         "fern-hash16-comparison",
         "fern-lower-comparison",
-        "fern-frames-comparison"
+        "fern-frames-comparison",
+        "fern-gain-comparison"
       ],
       "version": "arXiv:0708.1597v3，2008-10-08",
       "reading_level": "selected-sections",

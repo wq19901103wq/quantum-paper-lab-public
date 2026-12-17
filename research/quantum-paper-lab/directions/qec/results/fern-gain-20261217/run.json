@@ -1,0 +1,49 @@
+{
+  "experiment": {
+    "id": "qec-fern-gain",
+    "direction": "qec",
+    "environment": ".venv",
+    "script": "scripts/fern_gain.py",
+    "scope": "对照两类信道超过散列界的阈值增量和物理熵增量，分开比较原表、正文与本地级联。"
+  },
+  "date": "2026-12-17",
+  "status": "passed",
+  "status_scope": "execution",
+  "exit_code": 0,
+  "paper_id": "arxiv:0708.1597",
+  "paper_reproduced": false,
+  "scope": "对照两类信道超过散列界的阈值增量和物理熵增量，分开比较原表、正文与本地级联。",
+  "result": "以正文精度计算，阈值增量比是 6.081，物理熵增量比是 6.592。以码长 84 近似的本地值分别为 6.038、6.545。",
+  "limitations": "仅作归档数据的派生比较。双 Pauli 的准确外码长和表中括号含义未明。",
+  "python": "3.11.15",
+  "dependencies": "Python standard library",
+  "command": [
+    "python3",
+    "-B",
+    "scripts/fern_gain.py",
+    "--output",
+    "replay/fern-gain/metrics.json"
+  ],
+  "test_command": [
+    "python3",
+    "-B",
+    "-m",
+    "unittest",
+    "discover",
+    "-s",
+    "tests",
+    "-p",
+    "test_fern_gain.py"
+  ],
+  "reproduction_guide": "FERN_GAIN_COMPARISON.md",
+  "sha256": {
+    "scripts/fern_gain.py": "8f4b3dc0cefc35fa4c7b083257126552955f81cffdc3d07f5ca667d0aa67f30b",
+    "tests/test_fern_gain.py": "889a819b98faeaf50f1ef5648a6b6811d1279dd1e3cc14d5b9e8322a5082d9ef",
+    "results/fern-gain-20261217/comparison.csv": "c00542045c67d15c00ff87dfcdb472c6fc405bb5eb7d04cad17e8b174d1dd74f",
+    "results/fern-gain-20261217/metrics.json": "52b79408f7ff704566bbaf0316cb86138af38e73b5f3f608e38e522932d82767",
+    "results/fern-gain-20261217/protocol.md": "0fad13f042b32c3feabc27854357649feb29aa69ec069fa0770807632bfd4763",
+    "results/fern-bounds-20261217/comparison.csv": "8a688ab30dace2476c9ad790455074c5e52d5a97822ae139e50d774f38284891",
+    "results/fern-lower-20261217/comparison.csv": "2c30d35a691190931607461959dd2ae80ca27119e6415d67c014e8ee340855be"
+  },
+  "source_pdf_sha256": "931f38c6798ddbb80e069b4bb427a050d74e464dee62a3318f36a9031f438a26"
+}
