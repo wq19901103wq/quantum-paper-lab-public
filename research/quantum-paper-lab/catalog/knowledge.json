@@ -7083,6 +7083,17 @@
         "noise-qec",
         "reproduction-methods"
       ]
+    },
+    {
+      "id": "fern-general-noise-comparison",
+      "path": "directions/qec/FERN_GENERAL_NOISE_COMPARISON.md",
+      "title": "Fern §IV.B 一般噪声：直接矩阵对照",
+      "category": "implementation",
+      "summary": "用三比特振幅阻尼、编码端翻转和解码端逻辑阻尼核对第 IV.B 节一般门噪声的一阶展开。",
+      "topic_ids": [
+        "noise-qec",
+        "reproduction-methods"
+      ]
     }
   ],
   "search_goal_groups": [
@@ -11084,7 +11095,8 @@
         "fern-gates-comparison",
         "fern-gain-comparison",
         "smith-asymptotic-comparison",
-        "smith-two-pauli-comparison"
+        "smith-two-pauli-comparison",
+        "fern-general-noise-comparison"
       ],
       "relations": [
         {
@@ -11956,6 +11968,11 @@
           "catalog": "runs",
           "id": "qec-smith-two-pauli",
           "reason": "用 Fern 与 Whaley 的 5 in 74 级联码计算 Smith 与 Smolin 双 Pauli 信道上的每物理位速率，与散列率同点比较。"
+        },
+        {
+          "catalog": "runs",
+          "id": "qec-fern-general-noise",
+          "reason": "用三比特振幅阻尼、编码端翻转和解码端逻辑阻尼核对第 IV.B 节一般门噪声的一阶展开。"
         }
       ]
     },
@@ -13700,7 +13717,8 @@
         "fern-gates-comparison",
         "fern-gain-comparison",
         "smith-asymptotic-comparison",
-        "smith-two-pauli-comparison"
+        "smith-two-pauli-comparison",
+        "fern-general-noise-comparison"
       ],
       "relations": [
         {
@@ -15262,6 +15280,11 @@
           "catalog": "runs",
           "id": "qec-smith-two-pauli",
           "reason": "用 Fern 与 Whaley 的 5 in 74 级联码计算 Smith 与 Smolin 双 Pauli 信道上的每物理位速率，与散列率同点比较。"
+        },
+        {
+          "catalog": "runs",
+          "id": "qec-fern-general-noise",
+          "reason": "用三比特振幅阻尼、编码端翻转和解码端逻辑阻尼核对第 IV.B 节一般门噪声的一阶展开。"
         }
       ]
     },
@@ -32958,7 +32981,8 @@
         "fern-interval-comparison",
         "fern-generalized-comparison",
         "fern-disk-comparison",
-        "fern-gates-comparison"
+        "fern-gates-comparison",
+        "fern-general-noise-comparison"
       ],
       "version": "arXiv:quant-ph/0409084v2，2006-03-15",
       "reading_level": "selected-sections",

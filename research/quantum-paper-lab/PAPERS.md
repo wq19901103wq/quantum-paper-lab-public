@@ -1,6 +1,6 @@
 # 逐篇实现清单
 
-共 70 篇，589 项运行记录（含本地模拟与分析）；完整复现 5 篇。
+共 70 篇，590 项运行记录（含本地模拟与分析）；完整复现 5 篇。
 
 查跨方向的论文、方法和原文，可打开 [AI × 量子计算逐篇书目](docs/AI_QUANTUM_PAPERS.md)。本表按实现登记统计。
 
@@ -13,7 +13,7 @@
 | [原子重排](directions/rearrangement/PAPERS.md) | 10 | 83 项运行记录；完整复现 0 篇 |
 | [成像、光镊生成与读出](directions/imaging-readout/PAPERS.md) | 7 | 48 项运行记录；完整复现 0 篇 |
 | [实验控制与自动优化](directions/control/PAPERS.md) | 28 | 209 项运行记录；完整复现 1 篇 |
-| [纠错与神经解码](directions/qec/PAPERS.md) | 23 | 236 项运行记录；完整复现 4 篇 |
+| [纠错与神经解码](directions/qec/PAPERS.md) | 23 | 237 项运行记录；完整复现 4 篇 |
 | [编译与调度](directions/compilation/PAPERS.md) | 2 | 13 项运行记录；完整复现 0 篇 |
 
 状态分布：
@@ -390,6 +390,7 @@
 - [Fern 与 Whaley 表 I 的逻辑轴排列诊断](directions/qec/results/fern-frames-20261217/metrics.json)：648 个排列组合中有 16 个夹住原印数，两个代表均得到 49.669613846558%，比 49.66961385% 低约 3.44×10⁻⁹ 个百分点。 限制：外码 B 和 P 各 8 个，F 没有命中。非原文指定排列，仍保留主比较 4/6。
 - [Fern 与 Whaley 表 VII、VIII 的“6 倍”增益对照](directions/qec/results/fern-gain-20261217/metrics.json)：以正文精度计算，阈值增量比是 6.081，物理熵增量比是 6.592。以码长 84 近似的本地值分别为 6.038、6.545。 限制：仅作归档数据的派生比较。双 Pauli 的准确外码长和表中括号含义未明。
 - [Fern 等第 IV.A 节的含噪门如何合成](directions/qec/results/fern-gates-20261217/metrics.json)：式 (8) 的 162 个输入与精确合成最大相差 2.22×10⁻¹⁶。式 (10) 按印数计算时，144 个非零门噪声输入均不保迹。 限制：限于保持最大混合态的中间通道及本地三位码网格。原文未列同一组数值。
+- [Fern §IV.B 一般噪声：直接矩阵对照](directions/qec/results/fern-general-noise-20261217/metrics.json)：54 组一般噪声输入的一阶近似最大相差 0.001859，加回交叉项后最大差 2.22×10⁻¹⁶。 限制：论文给出一般公式，振幅阻尼和网格为本地选择。范围限于这些通道。
 - [Fern 广义 Shor 码复算](directions/qec/results/fern-generalized-20261217/metrics.json)：25 位 x 和 15 位 z 在印数半个末位内，另两轴分别偏高 7.472×10⁻⁷、6.697×10⁻⁷。15 位对角阈值低 0.065776。 限制：四个印数均与截断相容，作者取整方式不明。九位展开式对应反向复合。
 - [Fern 与 Whaley 图 3 的交点和邻近端点](directions/qec/results/fern-geometry-20261217/metrics.json)：图 3 概览的五条线全部相容，放大图仅一条相容。散列线插值解释了约 34% 的偏移。 限制：沿用表 VI 的三个根。图 3 对称线上的完整码长搜索及整条曲线未完成。
 - [Fern 与 Whaley，5 in 16 在双 Pauli 散列边界的逻辑熵](directions/qec/results/fern-hash16-20261217/metrics.json)：第 7 页双 Pauli 中心的逻辑熵为 0.999033098206 比特，低于原文上界 1.79×10⁻⁹ 比特。另测 48 个邻近点，均低于上界。 限制：邻域没有数值边界。仅核对有限格点，未证明整个邻域的上界和无穷级联。
