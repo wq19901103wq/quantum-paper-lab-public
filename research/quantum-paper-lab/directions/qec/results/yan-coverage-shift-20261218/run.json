@@ -1,0 +1,49 @@
+{
+  "experiment": {
+    "id": "qec-yan-coverage-shift",
+    "direction": "qec",
+    "environment": ".venv",
+    "script": "scripts/yan_coverage_shift.py",
+    "scope": "沿用图 3a 大网络三个初始化的已见和未见输入计数，检验同一覆盖率对两个模型的约束。"
+  },
+  "date": "2026-12-18",
+  "status": "passed",
+  "status_scope": "execution",
+  "exit_code": 0,
+  "paper_id": "arxiv:2605.12046",
+  "paper_reproduced": false,
+  "scope": "沿用图 3a 大网络三个初始化的已见和未见输入计数，检验同一覆盖率对两个模型的约束。",
+  "result": "固定组内错率，码距 3、5 分别至少需再有 421、6,560 个已见输入，才使两项均值及三次 MLP 的范围约束同时成立。",
+  "limitations": "原选模集未改变。覆盖率反演只要求三次预测都落入原图范围，不能确认端点或作者的样本构成。",
+  "python": "3.11.15",
+  "dependencies": "Python standard library",
+  "command": [
+    "python3",
+    "-B",
+    "scripts/yan_coverage_shift.py",
+    "--output",
+    "replay/yan-coverage-shift/metrics.json"
+  ],
+  "test_command": [
+    "python3",
+    "-B",
+    "-m",
+    "unittest",
+    "discover",
+    "-s",
+    "tests",
+    "-p",
+    "test_yan_coverage_shift.py"
+  ],
+  "reproduction_guide": "YAN_COVERAGE_SHIFT_COMPARISON.md",
+  "sha256": {
+    "scripts/yan_coverage_shift.py": "584b50ce118b4b3919f447e7d477293be926f3337c311a41a72fdfb3354339c0",
+    "tests/test_yan_coverage_shift.py": "e8eb28ad927a7777ecd57d3294f5f32f583827f5759a31e56603203beb4036af",
+    "results/yan-coverage-shift-20261218/comparison.csv": "ea0f097a8c8217664be131fa700f9776b4d4c62605f724e07289f4c28fbec0a4",
+    "results/yan-coverage-shift-20261218/metrics.json": "d060654af79ff163095d1806874f491c8f1482559d2b8f33432a60f8349e3c19",
+    "results/yan-coverage-shift-20261218/protocol.md": "3efbc38427e4072a6a137143ecc43207e084210646743bf46a433b55d19d042a",
+    "results/yan-coverage-20261217/counts.json": "0238d56eeb15bc72f0b364c1b06ed77574f8dd4a22b368db2f194d8e0551b480",
+    "results/yan-mlp-large-d3-100k-20261217/comparison.csv": "43a72c9397ada1784914ddab448648d7ab79690a704b65489103c9e4c306124a",
+    "results/yan-mlp-large-d5-100k-20261217/comparison.csv": "5dc001dc793cafc5fa5c5f8f636ebbd7d715840ea4f147d679d57b2480364b40"
+  }
+}

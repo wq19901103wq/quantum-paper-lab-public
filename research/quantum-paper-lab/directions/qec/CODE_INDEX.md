@@ -14814,6 +14814,30 @@ Partition the selected Yan MLP predictions by exact detector-vector overlap.
 
 
 
+## [yan_coverage_shift.py](scripts/yan_coverage_shift.py)
+
+Invert a shared seen/novel mixture for Yan Fig. 3a Large MLP.
+
+### `linear_band(a, b, low, high)`
+
+Return p in [0,1] where a+p*(b-a) lies in [low,high].
+
+### `intersect(bands)`
+
+
+
+### `rate(group, field, seed=None)`
+
+
+
+### `derive(d, counts)`
+
+
+
+### `main()`
+
+
+
 ## [yan_decoder_tables.py](scripts/yan_decoder_tables.py)
 
 Reproduce the FP32 parameter counts (Table 9) and uniform MWPM column (Table 19).

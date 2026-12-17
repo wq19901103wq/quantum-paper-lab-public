@@ -3144,6 +3144,13 @@
       "scope": "对照图 3a 两个码距的大网络训练记录，按完整输入向量是否在训练集中出现过分组"
     },
     {
+      "id": "qec-yan-coverage-shift",
+      "direction": "qec",
+      "environment": ".venv",
+      "script": "scripts/yan_coverage_shift.py",
+      "scope": "沿用图 3a 大网络三个初始化的已见和未见输入计数，检验同一覆盖率对两个模型的约束。"
+    },
+    {
       "id": "qec-yan-incremental",
       "direction": "qec",
       "environment": ".deps/loss-env",

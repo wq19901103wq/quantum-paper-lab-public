@@ -1561,6 +1561,8 @@ Fern 与 Whaley 第 7 页用物理熵为 1 固定输入，再算 5 in 16 的逻�
 
 ## 抽样精度和比较次数
 
+**样本构成的解释要同时满足基线。** 选模集上的三次初始化和 MWPM 共用一组比例。初稿忽略空约束，且样本数已在可行区间内时仍要求移到端点。已分别用无解和零变动用例纠正。现有两组实测计数的反演结果不受影响。 [原文对照](../directions/qec/YAN_COVERAGE_SHIFT_COMPARISON.md) · [逐项差值](../directions/qec/results/yan-coverage-shift-20261218/comparison.csv)
+
 **图上缺点时仍可排除整条曲线。** Fujii 图 8 的 28 个点没有可配对的均值和误差棒。可读点的误差平方和除以全部六点再开方，55 条线的下界已经超限。下界低不代表通过。初稿测试依赖输出尚不存在，写过结果后会误报，现改在临时目录重跑并复核 576 行。 [原文对照](../directions/control/FUJII_SPREAD_COMPARISON.md) · [逐项差值](../directions/control/results/fujii-spread-20261218/comparison.csv)
 
 **检查首批是否已包含在完整样本中。** BB144 的 16 条流中，每流第一个块都与先前的 250 次计数和预测摘要相同。全量共计 40 万次。误差按每次 12 个逻辑位的联合错误数估计，不能把 480 万个位当作独立样本。 [原文对照](../directions/qec/GRAPHQEC_BB144_COMPARISON.md) · [逐项差值](../directions/qec/results/graphqec-bb144-full-20261218/comparison.csv)
