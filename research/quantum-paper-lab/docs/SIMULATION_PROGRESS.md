@@ -1,17 +1,17 @@
 # 论文仿真累计进度
 
-截至 2026-12-17 17:43（北京时间），五个方向共登记 **70 篇**，其中 **42 篇已有仿真成果**。累计完整复现 5 篇，另有 37 篇至少一项原文仿真达标。下表按[当前状态](AGENT_GUIDE.md#论文复现进度分类)只归类一次。2 篇已有部分成果的论文正在续跑，仍计入累计 42 篇。
+截至 2026-12-17 18:08（北京时间），五个方向共登记 **70 篇**，其中 **42 篇已有仿真成果**。累计完整复现 5 篇，另有 37 篇至少一项原文仿真达标。下表按[当前状态](AGENT_GUIDE.md#论文复现进度分类)只归类一次。3 篇已有部分成果的论文正在续跑，仍计入累计 42 篇。
 
 | 方向 | 完整复现 | 部分复现 | 正在运行 | 缺少条件 | 背景或综述 | 登记合计 |
 |---|---:|---:|---:|---:|---:|---:|
-| [纠错与神经解码](../directions/qec/PAPERS.md) | 4 | 13 | 2 | 3 | 1 | 23 |
+| [纠错与神经解码](../directions/qec/PAPERS.md) | 4 | 12 | 3 | 3 | 1 | 23 |
 | [控制与优化](../directions/control/PAPERS.md) | 1 | 17 | 0 | 10 | 0 | 28 |
 | [原子重排](../directions/rearrangement/PAPERS.md) | 0 | 2 | 0 | 8 | 0 | 10 |
 | [成像与读出](../directions/imaging-readout/PAPERS.md) | 0 | 2 | 0 | 4 | 1 | 7 |
 | [编译](../directions/compilation/PAPERS.md) | 0 | 1 | 0 | 1 | 0 | 2 |
-| **总计** | **5** | **35** | **2** | **26** | **2** | **70** |
+| **总计** | **5** | **34** | **3** | **26** | **2** | **70** |
 
-按[论文登记](../catalog/papers.json)中的稳定 ID 归类。Zen 的两组图只算一篇。Sivak 在控制方向登记，对照文件在纠错方向。累计达标范围沿用[已公开的逐篇成果](../../../README.md#仿真复现进展)。有历史运行的 65 篇共 [**593 条记录**](../catalog/runs.json)，包括基线、诊断与离线重算。缺少条件的 26 篇中，23 篇已做过这些工作，3 篇还没有运行记录。缺少可比仿真目标的条目注明具体范围，不要求搭建硬件。
+按[论文登记](../catalog/papers.json)中的稳定 ID 归类。Zen 的两组图只算一篇。Sivak 在控制方向登记，对照文件在纠错方向。累计达标范围沿用[已公开的逐篇成果](../../../README.md#仿真复现进展)。有历史运行的 65 篇共 [**597 条记录**](../catalog/runs.json)，包括基线、诊断与离线重算。缺少条件的 26 篇中，23 篇已做过这些工作，3 篇还没有运行记录。缺少可比仿真目标的条目注明具体范围，不要求搭建硬件。
 
 每篇的链接指向原文对照或论文来源。原条件、容差、数据和代码版本见各篇记录。[12 月 17 日批次明细](REPRODUCTION_20261217.md)与[按偏差查经验](REPRODUCTION_DIAGNOSIS.md#按偏差找案例)可分别查本批变化与排查方法。
 
@@ -25,7 +25,7 @@
 | [Bennett 等，BBPSSW](../directions/qec/BBPSSW_DOMAIN_COMPARISON.md) | 原图作图条件下图 1 的 114 个顶点和式 (7)–(10) 的 101 个采样点均达标。阈值 0.810710，原文 0.8107，差 +0.000010。 |
 | [Rahn 等，级联码](../directions/qec/RAHN_CURVES_COMPARISON.md) | 图 3–6 的 16,414 个折点、表 I 的 10 项和正文 8 项均符合。五比特码阈值 0.137628，原文 0.1376，差 +0.000028。 |
 
-## 部分复现（35 篇）
+## 部分复现（34 篇）
 
 | 论文与来源 | 已有结果与剩余问题 |
 |---|---|
@@ -58,19 +58,19 @@
 | [Bennett 等，纠缠提纯与纠错](../directions/qec/BDSW_HASHING_COMPARISON.md) | 图 7–9 共 731 点相符。五对纠错可同时满足 11 步与 6 个双边异或，原始门序未公布。 |
 | [DiVincenzo 等，猫码](../directions/qec/CAT_CAPACITY_COMPARISON.md) | 表 I 的 15 行及图 9 的 43 项达标。图 8 仍有 245 个点在半线宽外。 |
 | [Fern 与 Whaley，信道容量下界](../directions/qec/FERN_WHALEY_COMPARISON.md) | 表 III 达标 27/30。表 I 原码序通过 4/6，另有 16 种轴排列相容。多层下界的抽样精度不足。 [散列界增益](../directions/qec/FERN_GAIN_COMPARISON.md)中，用正文中心值算，超过散列界的阈值增量之比为 6.081，物理熵增量之比为 6.592。双 Pauli 的外码长仍未知。 [第 4 页两例](../directions/qec/FERN_SYNDROME_COMPARISON.md)中，合成恢复 IIIXIY 和加权熵 8p−16p² 均与原文相同。两种解码在 4,096 个误差串上一致。 |
-| [Fern 等，七比特 CSS 码](../directions/qec/FERN_DISK_COMPARISON.md) | 圆盘边界 0.92733387157 至 0.92733387159，与原文 0.927334 相符。广义 Shor 码仍有两个印数超差。 [式 (8) 至 (10)](../directions/qec/FERN_GATES_COMPARISON.md)中，含噪门的 162 个输入与精确合成最大相差 2.22×10⁻¹⁶。按式 (10) 印数，144 个非零门噪声输入不保迹。 [一般门噪声](../directions/qec/FERN_GENERAL_NOISE_COMPARISON.md)中，54 个输入的一阶预测加回二阶项后最大差 2.22×10⁻¹⁶。 |
-| [Smith 与 Smolin，退化码](../directions/qec/SMITH_SMOLIN_COMPARISON.md) | 图 2 的 44 个折点和 2/3 条基线相符。图 1 的噪声轴按正文和图注读法不同。 [散列点的码长与速率](../directions/qec/SMITH_ASYMPTOTIC_COMPARISON.md)中，相位翻转率 0.001 时最大每位速率为 0.003009，原文渐近式在此为 0.0071485。最低熵和最高速率分别取码长 155 和 25。 [双 Pauli 速率](../directions/qec/SMITH_TWO_PAULI_COMPARISON.md)中，总错误率 0.227091 时，后续级联码比正散列率高 1.414×10⁻⁶ 比特/物理位。 |
-| [Shor 与 Smolin，分块纯化](../directions/qec/SHOR_SMOLIN_COMPARISON.md) | 表 I 的 16 个输入均相符，表 II 通过 9/14。图 3 同横坐标通过 609/832。图外起点假设能解释全部 409 个虚线中点。 |
-| [Jesse Fern，自适应级联](../directions/qec/FERN_ADAPTIVE_COMPARISON.md) | 表 III、IV 的第一和第二级共 8 格达标。表 IV 七比特码第 0–5 级通过，第 6、7 级超差。五比特码高层九格统计精度不足。 [纯相位与独立翻转](../directions/qec/FERN_PHASE_COMPARISON.md)中，独立枚举的表 IV 前两级均达标。10.963% 可同时解释 0.4988 和 0.9976 比特，极限未独立求出。 [双 Pauli 五比特码](../directions/qec/FERN_FIVE_TWO_COMPARISON.md)中，二级临界物理熵为 0.993115 比特，较原文 0.993 高 0.000115 比特，极限尚未确定。 |
+| [Fern 等，七比特 CSS 码](../directions/qec/FERN_DISK_COMPARISON.md) | 圆盘边界 0.92733387157 至 0.92733387159，与原文 0.927334 相符。广义 Shor 码仍有两个印数超差。 [式 (8) 至 (10)](../directions/qec/FERN_GATES_COMPARISON.md)中，含噪门的 162 个输入与精确合成最大相差 2.22×10⁻¹⁶。按式 (10) 印数，144 个非零门噪声输入不保迹。 [一般门噪声](../directions/qec/FERN_GENERAL_NOISE_COMPARISON.md)中，54 个输入的一阶预测加回二阶项后最大差 2.22×10⁻¹⁶。 [第 11 页纠错例子](../directions/qec/FERN_DISTANCE_COMPARISON.md)中，两级五比特码逐层解码漏掉 81,000 个重量四错误，保留全部综合征后 1,089,526 个输入无逻辑冲突。 |
+| [Smith 与 Smolin，退化码](../directions/qec/SMITH_SMOLIN_COMPARISON.md) | 图 2 的 44 个折点和 2/3 条基线相符。图 1 的噪声轴按正文和图注读法不同。 [散列点的码长与速率](../directions/qec/SMITH_ASYMPTOTIC_COMPARISON.md)中，相位翻转率 0.001 时最大每位速率为 0.003009，原文渐近式在此为 0.0071485。最低熵和最高速率分别取码长 155 和 25。 [双 Pauli 速率](../directions/qec/SMITH_TWO_PAULI_COMPARISON.md)中，总错误率 0.227091 时，后续级联码比正散列率高 1.414×10⁻⁶ 比特/物理位。 [通道矩阵](../directions/qec/SMITH_CHOI_COMPARISON.md)中，第 4 页的降解矩阵有两个符号超差，独立计算的 Choi 矩阵与印刷值相符。 |
+| [Shor 与 Smolin，分块纯化](../directions/qec/SHOR_SMOLIN_COMPARISON.md) | 表 I 的 16 个输入均相符，表 II 通过 9/14。图 3 同横坐标通过 609/832。图外起点假设能解释全部 409 个虚线中点。 [式 (9) 双边旋转](../directions/qec/SHOR_TWIRL_COMPARISON.md)中，参照 Φ⁺ 时第二侧取复共轭，四个输入的保真度差均在 1.34×10⁻¹⁵ 以内。 |
 | [AtomFlow，原子搬运](../directions/rearrangement/ATOMFLOW_EDGES_COMPARISON.md) | 图 7 中心 320 格相同。按作者序列，外围 27 格不同，保留原子数比原图多 5。 [图 8 读包间隔](../directions/rearrangement/ATOMFLOW_PACING_COMPARISON.md)中，固定间隔通过 107/109 个边界。两处超差同属第 11 次搬运的同一时刻，差 +1.025 像素。用作者的实际到达记录回放通过 109/109。 |
 | [AtomMovr，双物种重排](../directions/rearrangement/ATOMMOVR_FIG5C_COMPARISON.md) | 图 5c 的六种规模中 InsideOut 均为 1,000/1,000，与作者一致。并行匈牙利基线最多差 3.2 个百分点。 |
 
-## 正在运行（2 篇）
+## 正在运行（3 篇）
 
 | 论文与来源 | 已有结果与剩余问题 |
 |---|---|
-| [Yan 等，神经解码基准](../directions/qec/NEURAL_DECODERS_COMPARISON.md) | 图 3a 码距 3 大网络 MLP 均值 1.8200%，原图约 1.6767%，差 +0.1433 个百分点，在容差内。码距 5 的三个种子分别完成 100、81、0 轮。每次 100 至 150 轮。 |
-| [Hu 等，GraphQEC](../directions/qec/GRAPHQEC_BB144_COMPARISON.md) | 图 S1 码距 3 的网络和匹配基线通过 28/28。BB144 完成 1,107/1,600 块，共 276,750/400,000 次。满额后对照表 1 的 0.0000955。 |
+| [Yan 等，神经解码基准](../directions/qec/NEURAL_DECODERS_COMPARISON.md) | 图 3a 码距 3 大网络 MLP 均值 1.8200%，原图约 1.6767%，差 +0.1433 个百分点，在容差内。码距 5 的三个种子分别完成 100、100、6 轮。每次 100 至 150 轮。 |
+| [Hu 等，GraphQEC](../directions/qec/GRAPHQEC_BB144_COMPARISON.md) | 图 S1 码距 3 的网络和匹配基线通过 28/28。BB144 完成 1,121/1,600 块，共 280,250/400,000 次。满额后对照表 1 的 0.0000955。 |
+| [Jesse Fern，自适应级联](../directions/qec/FERN_ADAPTIVE_COMPARISON.md) | 表 III、IV 的第一和第二级共 8 格达标。表 IV 七比特码第 0–5 级通过，第 6、7 级超差。五位码高层[独立复算](../directions/qec/FERN_FIVE_CELLS_COMPARISON.md)完成 2/9 格，其中 2 格达标。表 III 第 4、5 级原文均为 6.299%，本次分别为 6.299028% 和 6.299089%。 [纯相位与独立翻转](../directions/qec/FERN_PHASE_COMPARISON.md)中，独立枚举的表 IV 前两级均达标。10.963% 可同时解释 0.4988 和 0.9976 比特，极限未独立求出。 [双 Pauli 五比特码](../directions/qec/FERN_FIVE_TWO_COMPARISON.md)中，二级临界物理熵为 0.993115 比特，较原文 0.993 高 0.000115 比特，极限尚未确定。 |
 
 ## 缺少条件（26 篇）
 
