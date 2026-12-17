@@ -7105,6 +7105,17 @@
         "noise-qec",
         "reproduction-methods"
       ]
+    },
+    {
+      "id": "fern-syndrome-comparison",
+      "path": "directions/qec/FERN_SYNDROME_COMPARISON.md",
+      "title": "Fern–Whaley 第 4 页综合征两例",
+      "category": "implementation",
+      "summary": "第 4 页两例。计算两位内码接三块外码的恢复算符，穷举退极化信道的综合征概率与条件熵贡献。",
+      "topic_ids": [
+        "noise-qec",
+        "reproduction-methods"
+      ]
     }
   ],
   "search_goal_groups": [
@@ -11108,7 +11119,8 @@
         "smith-asymptotic-comparison",
         "smith-two-pauli-comparison",
         "fern-general-noise-comparison",
-        "atomflow-pacing-comparison"
+        "atomflow-pacing-comparison",
+        "fern-syndrome-comparison"
       ],
       "relations": [
         {
@@ -11990,6 +12002,11 @@
           "catalog": "runs",
           "id": "rearrangement-atomflow-pacing",
           "reason": "按固定间隔预测 22 次到达，并对照图 8 慢速和快速队列的 88 个执行边界。"
+        },
+        {
+          "catalog": "runs",
+          "id": "qec-fern-syndrome",
+          "reason": "第 4 页两例。计算两位内码接三块外码的恢复算符，穷举退极化信道的综合征概率与条件熵贡献。"
         }
       ]
     },
@@ -13736,7 +13753,8 @@
         "smith-asymptotic-comparison",
         "smith-two-pauli-comparison",
         "fern-general-noise-comparison",
-        "atomflow-pacing-comparison"
+        "atomflow-pacing-comparison",
+        "fern-syndrome-comparison"
       ],
       "relations": [
         {
@@ -15308,6 +15326,11 @@
           "catalog": "runs",
           "id": "rearrangement-atomflow-pacing",
           "reason": "按固定间隔预测 22 次到达，并对照图 8 慢速和快速队列的 88 个执行边界。"
+        },
+        {
+          "catalog": "runs",
+          "id": "qec-fern-syndrome",
+          "reason": "第 4 页两例。计算两位内码接三块外码的恢复算符，穷举退极化信道的综合征概率与条件熵贡献。"
         }
       ]
     },
@@ -32972,7 +32995,8 @@
         "fern-hash16-comparison",
         "fern-lower-comparison",
         "fern-frames-comparison",
-        "fern-gain-comparison"
+        "fern-gain-comparison",
+        "fern-syndrome-comparison"
       ],
       "version": "arXiv:0708.1597v3，2008-10-08",
       "reading_level": "selected-sections",

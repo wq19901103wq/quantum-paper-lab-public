@@ -7255,6 +7255,70 @@ Fern Table IV, independent binary axes, levels 4 through 7.
 
 
 
+## [fern_syndrome.py](scripts/fern_syndrome.py)
+
+Exact Fern–Whaley page-4 examples; Python standard library only.
+
+### `mul(a, b)`
+
+
+
+### `anti(a, b)`
+
+
+
+### `strings(n)`
+
+
+
+### `syndrome(e)`
+
+
+
+### `logical(e)`
+
+
+
+### `recovery_table()`
+
+
+
+### `recovery_example(table)`
+
+
+
+### `layered(e)`
+
+
+
+### `direct(e, table)`
+
+
+
+### `pair_clusters()`
+
+
+
+### `val(c, p)`
+
+
+
+### `weighted_entropy(p, clusters, selected_syndrome=None)`
+
+
+
+### `run()`
+
+
+
+### `write_results(path, result)`
+
+
+
+### `main()`
+
+
+
 ## [fern_third.py](scripts/fern_third.py)
 
 Exact level-three [[5,1,3]] threshold for Fern quant-ph/0703258v3 Table III.
