@@ -1,0 +1,48 @@
+{
+  "experiment": {
+    "id": "qec-shor-tail",
+    "direction": "qec",
+    "environment": ".venv",
+    "script": "scripts/shor_tail.py",
+    "scope": "按完整测量分支计算连续根，并用条件熵下界和相位信息上界分别检查奇数与偶数块长。"
+  },
+  "date": "2026-12-17",
+  "status": "passed",
+  "status_scope": "execution",
+  "exit_code": 0,
+  "paper_id": "arxiv:quant-ph/9604006",
+  "paper_reproduced": false,
+  "scope": "按完整测量分支计算连续根，并用条件熵下界和相位信息上界分别检查奇数与偶数块长。",
+  "result": "表 II 表注成立。所有 k≥15 的阈值均高于直接散列的 0.810710375085。k=15 为 0.810918641421，高出 0.000208266336。",
+  "limitations": "只判断零产率阈值的顺序。未列块长没有原文逐项数值，原表五行和图 3 的超差仍保留。",
+  "python": "Python 3.11.15",
+  "dependencies": "Python standard library",
+  "command": [
+    "python3",
+    "-B",
+    "scripts/shor_tail.py",
+    "--output",
+    "replay/shor-tail/metrics.json"
+  ],
+  "test_command": [
+    "python3",
+    "-B",
+    "-m",
+    "unittest",
+    "discover",
+    "-s",
+    "tests",
+    "-p",
+    "test_shor_tail.py"
+  ],
+  "source_pdf_sha256": "7e4931962241af7ad0efa30807d2903a964d8e0a058a44b98571e68f7d828a0e",
+  "sha256": {
+    "scripts/shor_tail.py": "83da5c65f641d16df2aadc3f3858d53f714ac687dc638e8a5535d27e2c6dfc49",
+    "tests/test_shor_tail.py": "330bd8be0efca3bdd776505360f88048d9088574756b7fc023b6cf207dba51da",
+    "results/shor-tail-20261217/metrics.json": "f6c34dcf7013366e1b17873bac977d957ce5c1fb9e979d38d09552c911fc99ff",
+    "results/shor-tail-20261217/comparison.csv": "2034b29ebf08ec58b9a416ecb075ffda213b4a911a8aba87fb2b10d2c5fcf7ab",
+    "results/shor-tail-20261217/protocol.md": "3d41b23091f479f6ffdfbb1e19164ce3f3e64d1f3d63574e0d5b60b683c8ed41",
+    "scripts/shor_smolin.py": "5745b1dc36ddb61f99be0e47d263f2ad4c716a76939701317b92bc10c2f7033a"
+  },
+  "reproduction_guide": "SHOR_TAIL_COMPARISON.md"
+}

@@ -4,6 +4,8 @@
 
 [计算方法](scripts/shor_smolin.py) · [运行条件](results/shor-smolin-20261217/protocol.md) · [表 II 差值](results/shor-smolin-20261217/comparison.csv) · [运行记录](results/shor-smolin-20261217/run.json)
 
+另按[表 II 的表注](SHOR_TAIL_COMPARISON.md)核对所有 k≥15 的阈值，均严格高于直接散列。
+
 ## 模型和基线
 
 [第 4–5 页](https://arxiv.org/pdf/quant-ph/9604006v2#page=4)给出协议与式 (5)–(7)。每组 k 对独立 Werner 态的 Φ⁺ 概率为 f，其余三种 Bell 态各占 (1−f)/3。以首对为源，依次与其余 k−1 对做双边异或。用 (x,z) 表示振幅和相位，源相位变成 zₛ ⊕ zₜ，靶振幅变成 xₜ ⊕ xₛ。只读靶振幅。

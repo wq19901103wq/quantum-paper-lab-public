@@ -10023,6 +10023,147 @@ Does the curve enter radius 2 of the point's +/-w rounding box?
 
 
 
+## [shor_tail.py](scripts/shor_tail.py)
+
+Certify Shor & Smolin Table II's omitted zero-yield thresholds.
+
+Only the statement about the continuous S(k,f)=1 roots for k >= 15 is in
+scope.  The physical model and full same/different syndrome are identical to
+shor_smolin.py.  Deterministic standard-library calculation; no sampling or
+training.  Finite roots are proposed in binary64 but accepted only when
+outward-rounded rational-endpoint intervals have strict signs.  Central
+syndrome branches and separate parity recurrences cover the infinite tail.
+
+### `_validate(k, f)`
+
+
+
+### `_abc(f)`
+
+
+
+### `fixed(value, upper=False)`
+
+Outward-round a rational to an integer multiple of 1/SCALE.
+
+### `_mul_fraction(value, factor, upper=False)`
+
+Outward-round integer-scaled value times an exact rational.
+
+### `_mul_interval(factor, bounds)`
+
+Multiply a positive rational by a signed scaled interval.
+
+### `_divide_positive(value, denominator, upper=False)`
+
+Divide nonnegative scaled numbers, returning a scaled result.
+
+### `log_bounds(value)`
+
+Bracket each correctly rounded Decimal.ln by its two neighbors.
+
+Subtract the intervals as exact rationals. Round outward at both ends,
+with one extra fixed-point unit as a guard.
+
+### `binary_entropy_nats_bounds(a, b)`
+
+Bounds for (a+b)ln(a+b)-a ln(a)-b ln(b), a,b > 0.
+
+### `_nats_to_bits(bounds)`
+
+
+
+### `binary_entropy_bits_bounds(a, b)`
+
+
+
+### `phase_deficit_bits_bounds(k, f)`
+
+Bounds for D=A^k(1-h2((1+(C/A)^k)/2)).
+
+### `conditional_entropy_bits_bounds(k, f)`
+
+Outward fixed-point bounds for S(k,f), in units of 1/SCALE bit.
+
+S=1+H(X|R)-D.  Every complementary readout-weight branch is summed
+separately; no tail or rounded-to-zero residual is used for finite k.
+
+### `_h2(p)`
+
+
+
+### `entropy_proposal(k, f)`
+
+Stable binary64 evaluation, independent of the legacy implementation.
+
+### `root_proposal(k)`
+
+Binary64 bisection supplies only a candidate, never a certificate.
+
+### `_scaled_float(value)`
+
+
+
+### `_fraction_text(value)`
+
+
+
+### `_sign_interval(k, f)`
+
+
+
+### `_strict_crossing(k, center, radius)`
+
+
+
+### `certified_root(k, proposal, final_radius)`
+
+Refine a proposed crossing with strict interval-sign bisection.
+
+### `central_lower_bound(k, f)`
+
+Scaled lower bound L_k for H(X|R), from central complement branches.
+
+### `phase_upper_bound(k, f)`
+
+Scaled upper bound for D from the complete positive entropy series.
+
+With r=(C/A)^k, J=(1+r)ln(1+r)+(1-r)ln(1-r) has coefficients
+1/(n(2n-1)) <= 1 for n>=1.  Thus J <= r^2/(1-r^2), giving
+U_k=C^(2k) A^k / (2 ln(2) (A^(2k)-C^(2k))).
+
+### `central_certificate(k, f)`
+
+
+
+### `lower_ratio(k, f)`
+
+Exact L_(k+2)/L_k for the same parity.
+
+### `upper_ratio(k, f)`
+
+Exact U_(k+2)/U_k; it is always below the constant C^4/A^2.
+
+### `upper_ratio_limit(f)`
+
+
+
+### `parity_certificate(residue, start, f)`
+
+
+
+### `calculate()`
+
+
+
+### `write_results(output, result)`
+
+
+
+### `main()`
+
+
+
 ## [sivak_allocation.py](scripts/sivak_allocation.py)
 
 Frozen embedded Fig.5c binomial allocation diagnostic; standard library only.
