@@ -7303,6 +7303,14 @@ The first visible point in Fig. 4 lies between two output samples.
 
 
 
+## [fern_special_v1.py](scripts/fern_special_v1.py)
+
+Jesse Fern, quant-ph/0703258v1 p.4, Tables III and IV, Special code.
+
+### `calculate()`
+
+
+
 ## [fern_steane_bits.py](scripts/fern_steane_bits.py)
 
 Single-axis binary adaptive Steane calculation for Fern Table IV.

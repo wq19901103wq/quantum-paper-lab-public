@@ -1,6 +1,6 @@
 # 逐篇实现清单
 
-共 70 篇，597 项运行记录（含本地模拟与分析）；完整复现 5 篇。
+共 70 篇，598 项运行记录（含本地模拟与分析）；完整复现 5 篇。
 
 查跨方向的论文、方法和原文，可打开 [AI × 量子计算逐篇书目](docs/AI_QUANTUM_PAPERS.md)。本表按实现登记统计。
 
@@ -13,7 +13,7 @@
 | [原子重排](directions/rearrangement/PAPERS.md) | 10 | 84 项运行记录；完整复现 0 篇 |
 | [成像、光镊生成与读出](directions/imaging-readout/PAPERS.md) | 7 | 48 项运行记录；完整复现 0 篇 |
 | [实验控制与自动优化](directions/control/PAPERS.md) | 28 | 209 项运行记录；完整复现 1 篇 |
-| [纠错与神经解码](directions/qec/PAPERS.md) | 23 | 243 项运行记录；完整复现 4 篇 |
+| [纠错与神经解码](directions/qec/PAPERS.md) | 23 | 244 项运行记录；完整复现 4 篇 |
 | [编译与调度](directions/compilation/PAPERS.md) | 2 | 13 项运行记录；完整复现 0 篇 |
 
 状态分布：
@@ -413,6 +413,7 @@
 - [Fern 与 Whaley 图 3 两条单层编码曲线](directions/qec/results/fern-single-20261217/metrics.json)：图 3 两条单层编码曲线在概览图各通过 100/100 点。在放大图各通过 0/6 点。最优长度在边缘翻转率 0.111809674490 处由 5 变为 7。 限制：放大图平滑后 12 点均在线宽内，但只有 9 点能精确取整到原坐标。作者的网格和作图命令未确认，两条级联曲线另计。
 - [Fern 与 Whaley，低相位翻转率下的最佳位翻转码长](directions/qec/results/fern-smallq-20261217/metrics.json)：无限长显式解四点通过。qZ=0.001 时，原式近似 500 位，最优为 1,101 位，允许的 qX 提高 0.03585 个百分点。 限制：正文近似未给容差，单层解释下最优长度均超过原式的两倍。原文三元组的二阶系数与独立性不符。
 - [Fern 与 Whaley，图 2 和图 4 的整数阈值与绘图曲线](directions/qec/results/fern-smoothing-20261217/metrics.json)：图 2、图 4 直接比较阈值仍为 10/81 和 2/50。平滑后两版各 131 个纵坐标全部吻合，图 2 峰位由 51 移至 52。 限制：平滑仅解释绘图差异，作者命令和数据文件未取得。
+- [Fern 第一版的特殊码与表 III 的括号](directions/qec/results/fern-special-v1-20261217/metrics.json)：第一版特殊码 6/8 格达标。表 IV 第三级为 11.25155076919%，原文 11.25155077%，差 −8.09×10⁻¹⁰ 个百分点。 限制：限第一版特殊码。后两版没有该列，第四级起码序改变。
 - [Fern 表 IV 的 [[7,1,3]] 单轴阈值](directions/qec/results/fern-steane-bits-20261217/metrics.json)：四级全部达标。第三级 10.9599601207%，原文 10.960(0)%，差 −0.0000398793 个百分点。 限制：每点枚举 82479160 个代表。夹根半宽约 0.000001 个百分点，双精度求熵，未作区间算术证明。
 - [Fern 表 IV 的 Steane 码第 4 至 7 级](directions/qec/results/fern-steane-high-20261217/metrics.json)：第 4、5 级达标。第 6、7 级分别比原文括号前的数高 0.000698 和 0.000983 个百分点。 限制：共 12 个独立批次，批内三点共享随机数。三倍标准误单独判断，不保证整个区间在容差内。
 - [Fern–Whaley 第 4 页综合征两例](directions/qec/results/fern-syndrome-20261217/metrics.json)：合成恢复 IIIXIY 与原文相同。16 个双比特串给出 8p−16p²，四点差均为零。两种解码对 4,096 个六位串全部一致。 限制：范围限于两个解析例子。概率点和全枚举交叉比较由本地选取，不涉及表中阈值。
