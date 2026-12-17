@@ -1,0 +1,54 @@
+{
+  "experiment": {
+    "id": "qec-cat-corners",
+    "direction": "qec",
+    "environment": ".venv",
+    "script": "scripts/cat_corners.py",
+    "scope": "复算图 8 的全部 1,259 点，在最近整数取整假设下检查完整虚线的长度与两端距离。"
+  },
+  "date": "2026-12-17",
+  "status": "passed",
+  "status_scope": "execution",
+  "exit_code": 0,
+  "paper_id": "arxiv:quant-ph/9706061",
+  "paper_reproduced": false,
+  "scope": "复算图 8 的全部 1,259 点，在最近整数取整假设下检查完整虚线的长度与两端距离。",
+  "result": "图 8 的 416 条完整短划中有 24 条即使计入取整误差也不足 4 个单位。统一方端帽解释不成立。",
+  "limitations": "尚缺原始工作簿和绘图规则。原连续公式仍有 245/1,259 点超差。",
+  "python": "3.11.15",
+  "dependencies": "Python standard library",
+  "command": [
+    "python3",
+    "-B",
+    "scripts/cat_corners.py",
+    "--output",
+    "replay/cat-corners/metrics.json"
+  ],
+  "test_command": [
+    "python3",
+    "-B",
+    "-m",
+    "unittest",
+    "discover",
+    "-s",
+    "tests",
+    "-p",
+    "test_cat_corners.py"
+  ],
+  "reproduction_guide": "CAT_CORNERS_COMPARISON.md",
+  "sha256": {
+    "scripts/cat_corners.py": "6232820384f2ad53aa8937ea16ee3ff7f78d7da9fc57f9c052009ae8ad255d34",
+    "tests/test_cat_corners.py": "079eb7bf94277a52b64cceadea7371c75fc67ad25389606945b98adf857275f2",
+    "results/cat-corners-20261217/comparison.csv": "da18babc1f0abadc8f2b1a6f666ea494cf1a1e9cccd7e0de97d6c36209b28041",
+    "results/cat-corners-20261217/metrics.json": "b84070704b78be4cc191603b72f772de5e1ffe59fe6d636bbdba654fe8ed05db",
+    "results/cat-corners-20261217/protocol.md": "26fa44057d56dca434673287fa60483a8bcb66c6a76022323d8b5cadf6ed0a29",
+    "results/cat-capacity-20261214/sampling.csv": "5f168d8f7ef1240ec8686b470927a3e1b2eefd3df82c324d38398f1572f5e75c",
+    "results/cat-capacity-20261214/vertices.csv": "d39ae677ba512ad744148b2fe4d99de1a5025bf94d7041a732b250c11370b6cd",
+    "scripts/cat_bezier.py": "1f7aba55aedd409003941db19e3222e251f8d034f32fcae8aa8adc7d2bdbfea8",
+    "scripts/cat_capacity.py": "f665914bb3917154cf1b4eea489ec523841da300f108898fd67bd086f43da01a",
+    "scripts/cat_caps.py": "278f92ee66e93b0d0f20780b07763f4fadf7e3d8ef999429bf74f38e4d015379",
+    "scripts/cat_interpolation.py": "5660e710b337c300511d6d44c8923cde21a7eb4188d005565b89fce1f3ba0483",
+    "scripts/cat_strokes.py": "7d80b20b06d88ee40ff6cfd077d72595507af0b7cedac9dea2dfe9c25f2c948f"
+  },
+  "source_ps_sha256": "efc5b1a8add79ab1d74567be91e34f4ae554901b6af2cf8e4814734005876b60"
+}

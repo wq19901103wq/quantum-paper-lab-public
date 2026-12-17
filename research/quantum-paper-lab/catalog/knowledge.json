@@ -6746,6 +6746,17 @@
         "noise-qec",
         "reproduction-methods"
       ]
+    },
+    {
+      "id": "cat-corners-comparison",
+      "path": "directions/qec/CAT_CORNERS_COMPARISON.md",
+      "title": "猫码图 8 的 24 条短划排除了统一方端帽解释",
+      "category": "implementation",
+      "summary": "复算图 8 的全部 1,259 点，在最近整数取整假设下检查完整虚线的长度与两端距离。",
+      "topic_ids": [
+        "noise-qec",
+        "reproduction-methods"
+      ]
     }
   ],
   "search_goal_groups": [
@@ -10697,7 +10708,8 @@
         "fern-smallq-comparison",
         "fern-hash16-comparison",
         "fern-quartic-comparison",
-        "shor-branches-comparison"
+        "shor-branches-comparison",
+        "cat-corners-comparison"
       ],
       "relations": [
         {
@@ -11464,6 +11476,11 @@
           "catalog": "runs",
           "id": "qec-shor-branches",
           "reason": "以四比特振幅核对表 I 的源、靶变换和图 1、2 的条件态，比较表 II 四对分块的阈值。"
+        },
+        {
+          "catalog": "runs",
+          "id": "qec-cat-corners",
+          "reason": "复算图 8 的全部 1,259 点，在最近整数取整假设下检查完整虚线的长度与两端距离。"
         }
       ]
     },
@@ -13172,7 +13189,8 @@
         "fern-smallq-comparison",
         "fern-hash16-comparison",
         "fern-quartic-comparison",
-        "shor-branches-comparison"
+        "shor-branches-comparison",
+        "cat-corners-comparison"
       ],
       "relations": [
         {
@@ -14584,6 +14602,11 @@
           "catalog": "runs",
           "id": "qec-shor-branches",
           "reason": "以四比特振幅核对表 I 的源、靶变换和图 1、2 的条件态，比较表 II 四对分块的阈值。"
+        },
+        {
+          "catalog": "runs",
+          "id": "qec-cat-corners",
+          "reason": "复算图 8 的全部 1,259 点，在最近整数取整假设下检查完整虚线的长度与两端距离。"
         }
       ]
     },
@@ -32091,7 +32114,8 @@
         "cat-registration-comparison",
         "cat-flags-loss-comparison",
         "cat-concatenated-comparison",
-        "cat-syndromes-comparison"
+        "cat-syndromes-comparison",
+        "cat-corners-comparison"
       ],
       "version": "arXiv:quant-ph/9706061v3，1998-11-03",
       "reading_level": "selected-sections",

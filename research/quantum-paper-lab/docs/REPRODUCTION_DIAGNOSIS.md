@@ -1463,3 +1463,5 @@ Fern 与 Whaley 第 7 页用物理熵为 1 固定输入，再算 5 in 16 的逻�
 **AtomFlow 图 8 和图 7。** 曾将 22 条显示动作当成原始包数。旧版过滤空包后还错开时间与动作，原始步数图显示实际有 29 包。按 27 个读包间隔能解释三个长间隔，仍有一个边界超差。图 7 反转暂存选择后实际重跑，中心不变，外围仍多五个原子。 [原文对照](../directions/rearrangement/ATOMFLOW_PACKETS_COMPARISON.md) · [逐项差值](../directions/rearrangement/results/atomflow-packets-20261217/comparison.csv)
 
 **Shor 与 Smolin 的式 (6)。** 计算基振幅与表 I 相符，但最初的手写公式把异位分支的 f 系数带入同位分支。对每个前缀回代四个未归一化对角元后，已改正两项。对称初态掩盖了原文的一个标签错误，用不相等的 Bell 权重才能同时发现两处差异。 [原文对照](../directions/qec/SHOR_BRANCHES_COMPARISON.md) · [逐项差值](../directions/qec/results/shor-branches-20261217/comparison.csv)
+
+**猫码图 8 的端点配对。** 用原始角点恢复两个中点，发现第 2363 行的短边沿轴向，已改正最初的端面标注。先用角点的取整界检查轴长，再判断端帽。短划若内退后方向反转，应保留原坐标。 [原文对照](../directions/qec/CAT_CORNERS_COMPARISON.md) · [逐项差值](../directions/qec/results/cat-corners-20261217/comparison.csv)

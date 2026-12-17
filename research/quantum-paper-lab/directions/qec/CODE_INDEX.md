@@ -2548,6 +2548,26 @@ Existing cat_capacity masses expanded to *ordered* flags, comparison only.
 
 
 
+## [cat_corners.py](scripts/cat_corners.py)
+
+Joint corner-rounding, cap-length and residual diagnostic for Fig. 8.
+
+### `corner_width_bound(corners)`
+
+Upper bound for a rounded observed side, with each corner within .5/axis.
+
+### `classify_length(length)`
+
+
+
+### `calculate()`
+
+
+
+### `main()`
+
+
+
 ## [cat_flags_loss.py](scripts/cat_flags_loss.py)
 
 Fixed-coordinate inner flag loss; Python 3.11 standard library only.
