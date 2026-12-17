@@ -3315,6 +3315,46 @@ Invert the printed P operator up to a common phase.
 
 
 
+## [duan_duration.py](scripts/duan_duration.py)
+
+Duan–Kimble geometric waiting times and integer pulse budget (stdlib only).
+
+### `falling(x, n)`
+
+
+
+### `paper_probability(n, m, eta)`
+
+
+
+### `detector_probability(n, m, eta)`
+
+Exact independent-path occupancy count, excluding k=0 and k=n.
+
+### `waiting_quantile(p, q)`
+
+
+
+### `optimize_pulses(n, eta)`
+
+Minimize M/p(M); stop when M/eta**N bounds every later candidate.
+
+### `analyze(case)`
+
+
+
+### `run()`
+
+
+
+### `write_csv(path, result)`
+
+
+
+### `main()`
+
+
+
 ## [duan_efficiency.py](scripts/duan_efficiency.py)
 
 Duan–Kimble print precision and eta interval analysis (stdlib only).

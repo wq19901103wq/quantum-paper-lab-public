@@ -1,0 +1,46 @@
+{
+  "experiment": {
+    "id": "control-duan-duration",
+    "direction": "control",
+    "environment": ".deps/bk98",
+    "script": "scripts/duan_duration.py",
+    "scope": "用正式版两组点击概率计算等待时间分位数及原式下的期望脉冲数。"
+  },
+  "date": "2026-12-17",
+  "status": "passed",
+  "status_scope": "execution",
+  "exit_code": 0,
+  "paper_id": "doi:10.1103/PhysRevLett.90.253601",
+  "paper_reproduced": false,
+  "scope": "用正式版两组点击概率计算等待时间分位数及原式下的期望脉冲数。",
+  "result": "按正文公式，十原子在 56 次内、五原子在 5400 次内至少成功一次的概率分别为 63.23% 和 61.01%。",
+  "limitations": "恒定独立尝试。分位数和脉冲数优化均为本地推算，原文未给相应数值。",
+  "python": "3.11.15",
+  "dependencies": "Python standard library",
+  "command": [
+    "python3",
+    "-B",
+    "scripts/duan_duration.py",
+    "--output",
+    "replay/duan-duration/metrics.json"
+  ],
+  "test_command": [
+    "python3",
+    "-B",
+    "-m",
+    "unittest",
+    "discover",
+    "-s",
+    "tests",
+    "-p",
+    "test_duan_duration.py"
+  ],
+  "reproduction_guide": "DUAN_DURATION_COMPARISON.md",
+  "sha256": {
+    "scripts/duan_duration.py": "56381cf3c44aa81d51914b0e94f9d22d48cc5714054f236e75569415480db42b",
+    "tests/test_duan_duration.py": "a2220ffff352c4de3d40acaa3b67bd23d551d4c2160d6f66244c4147cebf8f05",
+    "results/duan-duration-20261217/comparison.csv": "74ea0829f946cb5cb5d74d05a0075102e1b5b997bb0bbfe1f38737c250f9ca27",
+    "results/duan-duration-20261217/metrics.json": "c22f9f9663a794b564e598257236c3352708b47cc15109c5690c33073572db37",
+    "results/duan-duration-20261217/protocol.md": "b8e267fdd29db4478416a1b0d13af2c9d54928a1ffe7bd73f263f403a303d189"
+  }
+}
