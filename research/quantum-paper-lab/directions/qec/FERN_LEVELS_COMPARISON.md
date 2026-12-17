@@ -1,6 +1,6 @@
 # Fern 与 Whaley 的五位码逐级阈值
 
-[原文第 4 页表 II](https://arxiv.org/pdf/0708.1597v3#page=4)从直接散列一直列到追加五比特完美码后的多层结果。**第 0 至 7 级通过 22/24 格，其中第 2 至 7 级的 18 格全部达标。** 两处超差与[表 VII 的退极化基线](FERN_BOUNDS_COMPARISON.md)相同。第 8 级以后的蒙特卡洛和无穷层没有纳入，整篇仍为部分复现。
+[原文第 4 页表 II](https://arxiv.org/pdf/0708.1597v3#page=4)从直接散列一直列到追加五比特完美码后的多层结果。**第 0 至 7 级通过 22/24 格，其中第 2 至 7 级的 18 格全部达标。** 两处超差与[表 VII 的退极化基线](FERN_BOUNDS_COMPARISON.md)相同。[第 8 至 10 级抽样](FERN_HIGH_COMPARISON.md)另列，无穷层仍未复现。
 
 [运行约定](results/fern-levels-20261217/protocol.md) · [逐格数值](results/fern-levels-20261217/comparison.csv) · [熵残差](results/fern-levels-20261217/metrics.json) · [复跑记录](results/fern-levels-20261217/run.json)
 
