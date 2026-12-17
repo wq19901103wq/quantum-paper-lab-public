@@ -1,6 +1,6 @@
 # GraphQEC 表 1 中的 BB72 和 BB144
 
-**BB72 网络的每位每周期错误率为 0.0015098，论文为 0.00153，按首发计数判为相容。BB144 基线的每位每周期错误率为 0.0018612，论文为 0.00174，按首发计数判为相容。BB72 基线首批 8 万次超差，追加 32 万次后按整次统计进入容限。** 固定样本量，没有重训或恢复原始多进程分配。BB144 网络的 40 万次推理尚未完成。
+**BB72 网络的每位每周期错误率为 0.0015098，论文为 0.00153，按首发计数判为相容。BB144 基线的每位每周期错误率为 0.0018612，论文为 0.00174，按首发计数判为相容。BB72 基线首批 8 万次超差，追加 32 万次后按整次统计进入容限。** 固定样本量，没有重训或恢复原始多进程分配。[BB144 网络的 40 万次推理](GRAPHQEC_BB144_COMPARISON.md)已完成，每逻辑位每周期错误率为 0.0000949776。
 
 [Hu 等，预印本 v2 表 1 第 15 页](https://arxiv.org/pdf/2502.19971v2#page=15) · [首发计数包](https://github.com/Fadelis98/graphqec-paper/releases/download/initial_submission/benchmark_result_data.zip) · [运行前约定](results/graphqec-bb72-20261216/protocol.md) · [逐项差值](results/graphqec-bb72-20261216/comparison.csv) · [运行环境](results/graphqec-bb72-20261216/run.json)
 
@@ -44,7 +44,7 @@ directions/qec/.venv/bin/python -B directions/qec/scripts/graphqec_bb72_bposd_ex
 
 - BB72 神经网络沿用 [BBcode.zip](https://github.com/Fadelis98/graphqec-paper/releases/download/initial_submission/BBcode.zip) 的首发权重，28,032,689 个参数。按[复现配置](https://github.com/Fadelis98/graphqec-paper/blob/51c40743d9cb83a468c4512e34752ea807f1ce21/configs/benchmark/repro/BB72_acc_release.json)核对图关联表，再严格加载。ZX 基、432 个探测位、单流种子 424242。只抽一次 80,000 条，按 125 条解码。首 125 条拆成每批 25 条时逻辑预测逐位相同。[此前 1,024 条](results/graphqec-nn-20261102/metrics.json)得到 0.001716332，未并入。无训练、选种或挑选权重。CPU 后端沿用原网络算式，没有验证其和 CUDA 逐位等价。
 - BB72 的 BP-OSD 直接采用[锁定版本的八流直方图](results/graphqec-band-20261215/locked/metrics.json)。BB144 新增 8 个流，各 10,000 次，种子 424242 至 424249，936 个探测位。两种码均使用 Z 检查、min-sum 至多 3,000 次和 OSD-CS 阶数 10。首发工程的 BP-OSD 配置只有 BB72。按[后续公开配置](https://github.com/Fadelis98/graphqec-paper/blob/121405599013db25a669f3c9b7f48da10484ddff/configs/benchmark/bposd_acc/BB144_high.json)核对 BB144 的算法和轮数。沿用 BB72 流划分对齐首发预算，未套用新版四节点调度。
-- 三项固定样本均全部计入。两种解码器的基、输入和流划分不同，不能逐条配对。BB144 的网络列原表采用 400,000 次，另列为未完成。另见[五种颜色码全部 15 项](GRAPHQEC_NETWORKS_COMPARISON.md)。
+- 三项固定样本均全部计入。两种解码器的基、输入和流划分不同，不能逐条配对。BB144 的网络列按原表另计 400,000 次。另见[五种颜色码全部 15 项](GRAPHQEC_NETWORKS_COMPARISON.md)。
 
 ## 为什么需要每次的错位数
 
