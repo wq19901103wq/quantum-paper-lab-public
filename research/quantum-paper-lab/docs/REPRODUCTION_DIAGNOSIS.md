@@ -8,6 +8,22 @@
 
 ![论文与本地指标差得很远时，先查哪里？ 物理模型与可见信息，逐项比较动力学、噪声和策略输入 → 方法及预算，核对原训练、基线、初值和停止规则 → 同口径计分，按原文主指标与选模规则重读结果 → 回到具体运行，用配置、轨迹和失败例定位仍未解释的差异。](assets/guide-reproduction-diagnosis.svg)
 
+## 按偏差找案例
+
+先固定论文版本、图表、方法、预算和容差。保留第一次失败的结果，再改动一个条件。下表列出这批仿真中最有区分力的检查，末栏说明能得出什么结论。
+
+| 遇到的现象 | 先做什么 | 已知结果和判断范围 |
+|---|---|---|
+| 均值符合，误差棒不同 | [查每个种子的网络参数、选中轮次和独立测试](#模型与选模规则) | [Yan 图 3a](../directions/qec/results/yan-mlp-large-d3-100k-20261217/comparison.csv)的 Large MLP 均值高 0.143334 个百分点，在容差内。三次结果的范围仍与图示不同。小网络另存。 |
+| 临界值只差最后一位 | 写出输入量的单位、映射顺序，再代入印数两侧 | [Fern 的广义 Shor 码](../directions/qec/FERN_GENERALIZED_COMPARISON.md)在截断解释下四轴都相容，沿用半个末位判据时两轴通过。只凭印数无法确认作者怎样舍入。 |
+| 公式正确，峰位或折点仍偏离 | [分开看图上坐标、求解节点和画线规则](#仿真网格与原图读数) | [Birnbaum 补图 1](../directions/control/BIRNBAUM_GRID_COMPARISON.md)另算 75 个失谐，细网格只多通过一个透射点。[Shor–Smolin 图 3](../directions/qec/SHOR_SPLINE_COMPARISON.md)的样条能解释折点，不能改变原横坐标下的产率差。 |
+| 根区间很窄，换样本却有变化 | [分开估计数值精度和独立批次误差](#抽样精度和比较次数) | [Fern 五比特码](../directions/qec/FERN_FIVE_MC_COMPARISON.md)九格中四格点估计吻合，九格的三倍标准误都超限。 |
+| 多个实现符合一张图 | 去掉相同预测，核对试验次数、接受分母和双侧尾概率 | [Zen 图 9b](../directions/qec/ZEN_DISTINGUISH_COMPARISON.md)印刷门序已经包含在候选中。比较 20 点或 280 处，曲线 2 的判断不同。作者的作图文件仍不明。 |
+| 高层组合太多，或需要覆盖连续输入 | [先证明归并不改变所求量，再查总权重或边界](#如何缩小枚举规模和证明边界) | [Steane 表 IV](../directions/qec/FERN_STEANE_BITS_COMPARISON.md)按后验和置换对称归并后覆盖 28⁷ 个组合。有限网格不能用来证明整个连续域收敛。 |
+| 一个参数能解释单独一列 | [让同一参数同时满足全部约束](#同时核对多个约束) | [Duan–Kimble](../directions/control/DUAN_EFFICIENCY_COMPARISON.md)的概率和平均次数分别舍入。[AtomFlow 图 7](../directions/rearrangement/ATOMFLOW_EDGES_COMPARISON.md)还要满足逐行原子数守恒。 |
+
+各项结果按[论文复现进度分类](AGENT_GUIDE.md#论文复现进度分类)汇总。遇到新偏差时，在下方对应主题记录原始条件、第一次错误、发现依据、修正后的结果和仍待确认的假设，链接到原图对照和运行数据。
+
 ## 从原图和已有样本找出配置差异
 
 - [中性原子图 8a](../directions/qec/ED8A_CORRELATED_COMPARISON.md)在同样的 1,600 万个样本上比较普通与关联匹配。关联匹配降低了大码距的错误数，抑制比却偏高。直接用原文约 17% 代替各曲线的降幅会错过 3/5 的上升。现按矢量标记给出三条线全部 60 点，保留正文和原有窗口。未知量仍包括初始时序和解码图。
@@ -1456,52 +1472,62 @@ Fern 与 Whaley 第 7 页用物理熵为 1 固定输入，再算 5 in 16 的逻�
 
 七比特 CSS 码的临界偏移小到 10⁻²⁴ 量级时，直接用双精度给轴上临界值加扰动会丢失偏移。改用 80 位和 100 位十进制计算，直接对四阶系数二分，重算相邻扰动的局部幂次。原文公式相符，但将 6.14726 直接用作输入系数时，ε 为 0.001 与 0.0005 的两次迭代到达不同终点。 [原文对照](../directions/qec/FERN_QUARTIC_COMPARISON.md) · [逐项差值](../directions/qec/results/fern-quartic-20261217/comparison.csv)
 
-**Colmenarez 补图 S4。** 先按布局、方案、码距、噪声档位和种子拆分计数。首批追样的两个条件与双批超差的两个条件不同，原先的 5500 万次也已含首批。仅补新批后，两个码距 7 的偏差缩小，码距 11 仍超差。两批减同一原图值会引入共同误差。 [原文对照](../directions/qec/COLMENAREZ_S4_REPEAT_COMPARISON.md) · [逐项差值](../directions/qec/results/colmenarez-s4-repeat-20261217/comparison.csv)
-
-**Zen 图 9b。** 逐线建前驱约束，再用模二线性变换和逐阶计数核对。交换图 8e 相邻两门可解释原图，放宽到任意两槽就有四种解。不能从一次成功的交换推断作者实际使用的门序。 [原文对照](../directions/qec/ZEN_ORDERS_COMPARISON.md) · [逐项差值](../directions/qec/results/zen-orders-20261217/comparison.csv)
-
-**AtomFlow 图 8 和图 7。** 曾将 22 条显示动作当成原始包数。旧版过滤空包后还错开时间与动作，原始步数图显示实际有 29 包。按 27 个读包间隔能解释三个长间隔，仍有一个边界超差。图 7 反转暂存选择后实际重跑，中心不变，外围仍多五个原子。 [原文对照](../directions/rearrangement/ATOMFLOW_PACKETS_COMPARISON.md) · [逐项差值](../directions/rearrangement/results/atomflow-packets-20261217/comparison.csv)
-
-**Shor 与 Smolin 的式 (6)。** 计算基振幅与表 I 相符，但最初的手写公式把异位分支的 f 系数带入同位分支。对每个前缀回代四个未归一化对角元后，已改正两项。对称初态掩盖了原文的一个标签错误，用不相等的 Bell 权重才能同时发现两处差异。 [原文对照](../directions/qec/SHOR_BRANCHES_COMPARISON.md) · [逐项差值](../directions/qec/results/shor-branches-20261217/comparison.csv)
-
-**猫码图 8 的端点配对。** 用原始角点恢复两个中点，发现第 2363 行的短边沿轴向，已改正最初的端面标注。先用角点的取整界检查轴长，再判断端帽。短划若内退后方向反转，应保留原坐标。 [原文对照](../directions/qec/CAT_CORNERS_COMPARISON.md) · [逐项差值](../directions/qec/results/cat-corners-20261217/comparison.csv)
+## 模型与选模规则
 
 **按实例化参数和逐轮历史核对网络规模。** Yan 的通用入口在临时范围文字里写死了 Small。对照图 3a 的实际配置、参数量与保存权重，确认本次为 Large，登记时已修正。按每批累积更新次数回算学习率，核对全部选模和独立测试判定。 [原文对照](../directions/qec/NEURAL_DECODERS_COMPARISON.md) · [逐项差值](../directions/qec/results/yan-mlp-large-d3-100k-20261217/comparison.csv)
 
+**Smith 与 Smolin 的噪声方向。** 交换独立 X、Z 翻转概率不会改变散列率，却会改变同一基下重复码的最优长度。固定重复码，保留两种方向的全部阈值和差值。读 EPS 时把末刻度当成图框会漏计两端，已按边框和实际路径分别重算。 [原文对照](../directions/qec/SMITH_RATES_COMPARISON.md) · [逐项差值](../directions/qec/results/smith-rates-20261217/comparison.csv)
+
+**Fern 等 V.B 的多数码。** 初稿将二项多数错率直接当作轴分量，代入三位多项式时不符。改为先将轴分量转成错误率，取多数尾再变回轴分量，逐个核对一至六位多项式和九位递推。两种复合方向保持同一套轴名。四个印数的末位另用有理数查符号，未改动半个末位的判据。 [原文对照](../directions/qec/FERN_GENERALIZED_COMPARISON.md) · [逐项差值](../directions/qec/results/fern-generalized-20261217/comparison.csv)
+
+**Shor 与 Smolin 的式 (6)。** 计算基振幅与表 I 相符，但最初的手写公式把异位分支的 f 系数带入同位分支。对每个前缀回代四个未归一化对角元后，已改正两项。对称初态掩盖了原文的一个标签错误，用不相等的 Bell 权重才能同时发现两处差异。 [原文对照](../directions/qec/SHOR_BRANCHES_COMPARISON.md) · [逐项差值](../directions/qec/results/shor-branches-20261217/comparison.csv)
+
 **MEK 图 8b 的十输入枚举。** 第三幅的两个边缘错误率相等，但触发错误的单故障位置分别有 5 和 9 个。保留每个模式的接受概率与未归一错误概率，可解释为何受影响的位置不同，汇总后却有相同的一阶系数。 [原文对照](../directions/qec/MEK_PRINTED_COMPARISON.md) · [逐项差值](../directions/qec/results/mek-printed-20261217/comparison.csv)
 
-**Fern 等的四分量收敛。** 小分量的符号不同，化简时应保留绝对值相等这一条件。先界定第一步之后离临界点还有多远，再用扰动四次方与这一距离之比的衰减排除退回。用印刷近似根替代精确根会改变极限。 [原文对照](../directions/qec/FERN_INTERVAL_COMPARISON.md) · [逐项差值](../directions/qec/results/fern-interval-20261217/comparison.csv)
+**Zen 图 9b。** 逐线建前驱约束，再用模二线性变换和逐阶计数核对。交换图 8e 相邻两门可解释原图，放宽到任意两槽就有四种解。不能从一次成功的交换推断作者实际使用的门序。 [原文对照](../directions/qec/ZEN_ORDERS_COMPARISON.md) · [逐项差值](../directions/qec/results/zen-orders-20261217/comparison.csv)
 
-**BDSW 五对电路。** 按复合门数找到电路后再拆门，无法判断拆分后的最低成本。把成本加到每条边，分别按两个优先级搜索，就能分清 10 步与 6 个 BXOR 不能同时实现。用复振幅检查发现恢复位序互换会使两条电路分别漏掉 6 和 10 种输入。 [原文对照](../directions/qec/BDSW_COST_COMPARISON.md) · [逐项差值](../directions/qec/results/bdsw-cost-20261217/comparison.csv)
-
-**Duan 与 Kimble 的探测效率。** 概率与平均次数互为倒数，印数却各自舍入。先把次数区间取倒数并逆转端点，再与概率区间求交。五原子原文式及占用计数在标称效率下都超差。初稿把概率反推的脉宽标为次数反推，逐式核算后已分列两组数值。 [原文对照](../directions/control/DUAN_EFFICIENCY_COMPARISON.md) · [逐项差值](../directions/control/results/duan-efficiency-20261217/comparison.csv)
+## 仿真网格与原图读数
 
 **Boozer 的理论线。** 旧对照引用正文的 0.6，读图后确认图 14d 蓝线约为 0.882。现在同时保留两种差值，竖段保留上下界。独立检查跨流形通量和磁场反号后的偏振互换，排除了整体反号对平均光子数的影响。 [原文对照](../directions/control/BOOZER_DELAY_COMPARISON.md) · [逐项差值](../directions/control/results/boozer-delay-20261217/comparison.csv)
+
+**Birnbaum 补图 1 的透射峰。** 初稿把归档稳态覆盖了原图横坐标当成作者网格的结论。核对求解器输入后发现坐标正是从图中取得。已按两种预定步长分别求解，并要求横移扫描覆盖全部顶点。较细网格只多通过一点。 [原文对照](../directions/control/BIRNBAUM_GRID_COMPARISON.md) · [逐项差值](../directions/control/results/birnbaum-grid-20261217/comparison.csv)
+
+**Shor 与 Smolin 的图 3。** 等距共线控制点的匀速测试发现普通样条切向量大了一倍。已修为相邻差的一半，距离只用图面坐标。两种容差分别匹配有序顶点，避免优先取一个精确点导致后续点漏配。量化解释与同横坐标的产率差分开记录。 [原文对照](../directions/qec/SHOR_SPLINE_COMPARISON.md) · [逐项差值](../directions/qec/results/shor-spline-20261217/comparison.csv)
+
+**猫码图 8 的端点配对。** 用原始角点恢复两个中点，发现第 2363 行的短边沿轴向，已改正最初的端面标注。先用角点的取整界检查轴长，再判断端帽。短划若内退后方向反转，应保留原坐标。 [原文对照](../directions/qec/CAT_CORNERS_COMPARISON.md) · [逐项差值](../directions/qec/results/cat-corners-20261217/comparison.csv)
+
+**Fujii 图 8 的零延迟项。** delay_zero 是已经扣除末项背景的分数。初稿重复扣除了它，并把正文的整线通过数沿用到了去零版本。已补算只多扣一次真实背景的结果，并在每种权重下重新合并各点和均方根误差条件，去零后有 23 条整线吻合。 [原文对照](../directions/control/FUJII_PARITY_COMPARISON.md) · [逐项差值](../directions/control/results/fujii-parity-20261217/comparison.csv)
+
+## 抽样精度和比较次数
 
 **Fern 与 Whaley 的多层下界。** 按七个内块的六类计数联合抽样，可减少随机数开销。单棵树内部仍保留所有子块的后验方向。中心点熵与 1 相容不代表阈值达到印刷精度，另看删组标准误和插值敏感度。 [原文对照](../directions/qec/FERN_LOWER_COMPARISON.md) · [逐项差值](../directions/qec/results/fern-lower-20261217/comparison.csv)
 
 **Fern 的有限层采样。** 只合并均匀后验无法验证抽样。先在已知物理错误串上对照独立综合征卷积，再在五个低层精确根处检查残差。每棵树只做一次物理串似然比修正。九个阈值都能直接夹根，但精度仍由独立批次决定。 [原文对照](../directions/qec/FERN_FIVE_MC_COMPARISON.md) · [逐项差值](../directions/qec/results/fern-five-mc-20261217/comparison.csv)
 
+**Colmenarez 补图 S4。** 先按布局、方案、码距、噪声档位和种子拆分计数。首批追样的两个条件与双批超差的两个条件不同，原先的 5500 万次也已含首批。仅补新批后，两个码距 7 的偏差缩小，码距 11 仍超差。两批减同一原图值会引入共同误差。 [原文对照](../directions/qec/COLMENAREZ_S4_REPEAT_COMPARISON.md) · [逐项差值](../directions/qec/results/colmenarez-s4-repeat-20261217/comparison.csv)
+
+**Colmenarez 图 5 与补图 S4。** 用归档中相同布局、方案、距离和索引的两批计数核对追加量。旧高计数表混有一项 Z 基且漏掉两处后续 X 基追样，已改用 S4 的四处 fresh 行，逐项确认双批加新增量等于累计值。计数检验随原图分母改变，不能代替固定读图容差。 [原文对照](../directions/qec/COLMENAREZ_EXACT_COMPARISON.md) · [逐项差值](../directions/qec/results/colmenarez-exact-20261217/comparison.csv)
+
+**Bluvstein 扩展数据图 8a。** 60 个图示半棒与另外约定的六个验收窗口是两组不同的数据。直接读旧比较表会碰到 54 个空窗口，已改用原图矢量读数并在新表单列旧判定。相邻比值必须同时使用同一个中间码距的概率，三种解码共享样本，不能按三倍样本量计算误差。 [原文对照](../directions/qec/ED8A_JOINT_COMPARISON.md) · [逐项差值](../directions/qec/results/ed8a-joint-20261217/comparison.csv)
+
+**Zen 图 9b 的比较次数。** 逐阶核对发现图示门序就是曲线 0，去重后连同基线共 16 条、120 对。初稿把单侧 2.807 用作双侧门槛。按两尾概率反算后，20 点门槛是 3.023，14 条备选的 280 处一起比较则为 3.748。曲线 2 的最大分离 3.705 只超过前者。 [原文对照](../directions/qec/ZEN_DISTINGUISH_COMPARISON.md) · [逐项差值](../directions/qec/results/zen-distinguish-20261217/comparison.csv)
+
+## 如何缩小枚举规模和证明边界
+
+**Jesse Fern 表 IV 的七比特码。** 直接展开 28⁷ 个有序组合代价过高，按浮点尾数分组也可能合并不同后验。改为整数质量的最简分数，并按 168 个 Fano 自同构在重数模式下归并排列。用三类信道检查全部 3⁷ 种输入，核对总质量和展开计数后确定第三级根区间。 [原文对照](../directions/qec/FERN_STEANE_BITS_COMPARISON.md) · [逐项差值](../directions/qec/results/fern-steane-bits-20261217/comparison.csv)
+
+**Fern 等的四分量收敛。** 小分量的符号不同，化简时应保留绝对值相等这一条件。先界定第一步之后离临界点还有多远，再用扰动四次方与这一距离之比的衰减排除退回。用印刷近似根替代精确根会改变极限。 [原文对照](../directions/qec/FERN_INTERVAL_COMPARISON.md) · [逐项差值](../directions/qec/results/fern-interval-20261217/comparison.csv)
+
 **Lougovski 图 12 的局部搜索。** 在每个分量真空概率均为正时，直接逐态展开可以检出权重和投影的归一化问题。最好的新见证仍比旧定位态解高约 0.00012615，所以保留旧解。局域赔率有限的参数化不能精确覆盖零真空的边界。 [原文对照](../directions/control/W_MIXTURES_COMPARISON.md) · [逐项差值](../directions/control/results/w-mixtures-20261217/comparison.csv)
 
 **Lougovski 图 12 的最后一个未决点。** 对乘积态按单激发概率重加权，以分量预算限制输出方向。定位态附近单独推导解析界，其余区域用整数 Bernstein 系数覆盖。这样可以给所有混合态的最小值划下界，解决有限次优化无法决定的 R=0.5。 [原文对照](../directions/control/W_CERTIFICATE_COMPARISON.md) · [逐项差值](../directions/control/results/w-certificate-20261217/comparison.csv)
 
-**Bluvstein 扩展数据图 8a。** 60 个图示半棒与另外约定的六个验收窗口是两组不同的数据。直接读旧比较表会碰到 54 个空窗口，已改用原图矢量读数并在新表单列旧判定。相邻比值必须同时使用同一个中间码距的概率，三种解码共享样本，不能按三倍样本量计算误差。 [原文对照](../directions/qec/ED8A_JOINT_COMPARISON.md) · [逐项差值](../directions/qec/results/ed8a-joint-20261217/comparison.csv)
+## 同时核对多个约束
 
-**Smith 与 Smolin 的噪声方向。** 交换独立 X、Z 翻转概率不会改变散列率，却会改变同一基下重复码的最优长度。固定重复码，保留两种方向的全部阈值和差值。读 EPS 时把末刻度当成图框会漏计两端，已按边框和实际路径分别重算。 [原文对照](../directions/qec/SMITH_RATES_COMPARISON.md) · [逐项差值](../directions/qec/results/smith-rates-20261217/comparison.csv)
+**BDSW 五对电路。** 按复合门数找到电路后再拆门，无法判断拆分后的最低成本。把成本加到每条边，分别按两个优先级搜索，就能分清 10 步与 6 个 BXOR 不能同时实现。用复振幅检查发现恢复位序互换会使两条电路分别漏掉 6 和 10 种输入。 [原文对照](../directions/qec/BDSW_COST_COMPARISON.md) · [逐项差值](../directions/qec/results/bdsw-cost-20261217/comparison.csv)
+
+**Duan 与 Kimble 的探测效率。** 概率与平均次数互为倒数，印数却各自舍入。先把次数区间取倒数并逆转端点，再与概率区间求交。五原子原文式及占用计数在标称效率下都超差。初稿把概率反推的脉宽标为次数反推，逐式核算后已分列两组数值。 [原文对照](../directions/control/DUAN_EFFICIENCY_COMPARISON.md) · [逐项差值](../directions/control/results/duan-efficiency-20261217/comparison.csv)
+
+**AtomFlow 图 8 和图 7。** 曾将 22 条显示动作当成原始包数。旧版过滤空包后还错开时间与动作，原始步数图显示实际有 29 包。按 27 个读包间隔能解释三个长间隔，仍有一个边界超差。图 7 反转暂存选择后实际重跑，中心不变，外围仍多五个原子。 [原文对照](../directions/rearrangement/ATOMFLOW_PACKETS_COMPARISON.md) · [逐项差值](../directions/rearrangement/results/atomflow-packets-20261217/comparison.csv)
 
 **AtomFlow 图 7 的原子数。** 行内改位无法改变该行总数。逐动作回放后把行内余量和跨侧错位拆开，可以看出真正需要额外移除的是 5 个原子，另有一次跨侧换位。把六个多余格全部算作额外移除会漏掉一处缺位，已按净差修正。 [原文对照](../directions/rearrangement/ATOMFLOW_EDGES_COMPARISON.md) · [逐项差值](../directions/rearrangement/results/atomflow-edges-20261217/comparison.csv)
-
-**Colmenarez 图 5 与补图 S4。** 用归档中相同布局、方案、距离和索引的两批计数核对追加量。旧高计数表混有一项 Z 基且漏掉两处后续 X 基追样，已改用 S4 的四处 fresh 行，逐项确认双批加新增量等于累计值。计数检验随原图分母改变，不能代替固定读图容差。 [原文对照](../directions/qec/COLMENAREZ_EXACT_COMPARISON.md) · [逐项差值](../directions/qec/results/colmenarez-exact-20261217/comparison.csv)
-
-**Fujii 图 8 的零延迟项。** delay_zero 是已经扣除末项背景的分数。初稿重复扣除了它，并把正文的整线通过数沿用到了去零版本。已补算只多扣一次真实背景的结果，并在每种权重下重新合并各点和均方根误差条件，去零后有 23 条整线吻合。 [原文对照](../directions/control/FUJII_PARITY_COMPARISON.md) · [逐项差值](../directions/control/results/fujii-parity-20261217/comparison.csv)
-
-**Fern 等 V.B 的多数码。** 初稿将二项多数错率直接当作轴分量，代入三位多项式时不符。改为先将轴分量转成错误率，取多数尾再变回轴分量，逐个核对一至六位多项式和九位递推。两种复合方向保持同一套轴名。四个印数的末位另用有理数查符号，未改动半个末位的判据。 [原文对照](../directions/qec/FERN_GENERALIZED_COMPARISON.md) · [逐项差值](../directions/qec/results/fern-generalized-20261217/comparison.csv)
-
-**Birnbaum 补图 1 的透射峰。** 初稿把归档稳态覆盖了原图横坐标当成作者网格的结论。核对求解器输入后发现坐标正是从图中取得。已按两种预定步长分别求解，并要求横移扫描覆盖全部顶点。较细网格只多通过一点。 [原文对照](../directions/control/BIRNBAUM_GRID_COMPARISON.md) · [逐项差值](../directions/control/results/birnbaum-grid-20261217/comparison.csv)
-
-**Jesse Fern 表 IV 的七比特码。** 直接展开 28⁷ 个有序组合代价过高，按浮点尾数分组也可能合并不同后验。改为整数质量的最简分数，并按 168 个 Fano 自同构在重数模式下归并排列。用三类信道检查全部 3⁷ 种输入，核对总质量和展开计数后确定第三级根区间。 [原文对照](../directions/qec/FERN_STEANE_BITS_COMPARISON.md) · [逐项差值](../directions/qec/results/fern-steane-bits-20261217/comparison.csv)
-
-**Zen 图 9b 的比较次数。** 逐阶核对发现图示门序就是曲线 0，去重后连同基线共 16 条、120 对。初稿把单侧 2.807 用作双侧门槛。按两尾概率反算后，20 点门槛是 3.023，14 条备选的 280 处一起比较则为 3.748。曲线 2 的最大分离 3.705 只超过前者。 [原文对照](../directions/qec/ZEN_DISTINGUISH_COMPARISON.md) · [逐项差值](../directions/qec/results/zen-distinguish-20261217/comparison.csv)
-
-**Shor 与 Smolin 的图 3。** 等距共线控制点的匀速测试发现普通样条切向量大了一倍。已修为相邻差的一半，距离只用图面坐标。两种容差分别匹配有序顶点，避免优先取一个精确点导致后续点漏配。量化解释与同横坐标的产率差分开记录。 [原文对照](../directions/qec/SHOR_SPLINE_COMPARISON.md) · [逐项差值](../directions/qec/results/shor-spline-20261217/comparison.csv)
