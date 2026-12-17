@@ -10744,6 +10744,30 @@ Compare unnormalized probabilities. Eq. 7 is read on the diagonal.
 
 
 
+## [shor_dashes.py](scripts/shor_dashes.py)
+
+Compare Fig. 3 even-k dash midpoints with the fixed limited-spline polyline.
+
+### `projection(point, a, b)`
+
+
+
+### `polyline(k, outside=False)`
+
+
+
+### `analyze(line, targets)`
+
+
+
+### `compare()`
+
+
+
+### `main()`
+
+
+
 ## [shor_smolin.py](scripts/shor_smolin.py)
 
 Exact high-fidelity thresholds for Shor & Smolin's non-complete-syndrome code.

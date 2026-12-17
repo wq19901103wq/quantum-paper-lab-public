@@ -1,0 +1,68 @@
+{
+  "paper": "Shor & Smolin, arXiv:quant-ph/9604006v2, Fig. 3, PDF p.13",
+  "scope": "even-k dashed midpoint geometry, k=2,4,6; not a change to the 609/832 main comparison",
+  "grid": {
+    "f_start": 0.8095,
+    "f_end": 0.815,
+    "step": 0.0001,
+    "samples_per_segment": 256,
+    "limiter_source": "existing shor_spline.py"
+  },
+  "distance": "Euclidean distance in original EPS coordinates to nearest segment projection on the ordered limited-spline polyline; endpoints included; half-width radius 2 EPS units",
+  "counts": {
+    "2": {
+      "points": 126,
+      "nearest_reversals": 0,
+      "ordered_hits": 87,
+      "sentinel_hits": 126,
+      "sentinel_max_distance": 1.5811388300841898,
+      "within_2px": 87,
+      "outside_2px": 39,
+      "prior_same_x_pass": 75,
+      "prior_same_x_fail": 51,
+      "both_pass": 72,
+      "geometry_only_pass": 15,
+      "both_fail": 36
+    },
+    "4": {
+      "points": 143,
+      "nearest_reversals": 2,
+      "ordered_hits": 107,
+      "sentinel_hits": 143,
+      "sentinel_max_distance": 1.4142135623730951,
+      "within_2px": 107,
+      "outside_2px": 36,
+      "prior_same_x_pass": 96,
+      "prior_same_x_fail": 47,
+      "both_pass": 96,
+      "geometry_only_pass": 11,
+      "both_fail": 36
+    },
+    "6": {
+      "points": 140,
+      "nearest_reversals": 0,
+      "ordered_hits": 111,
+      "sentinel_hits": 140,
+      "sentinel_max_distance": 1.5811388300841898,
+      "within_2px": 111,
+      "outside_2px": 29,
+      "prior_same_x_pass": 104,
+      "prior_same_x_fail": 36,
+      "both_pass": 104,
+      "geometry_only_pass": 7,
+      "both_fail": 29
+    }
+  },
+  "total_points": 409,
+  "prior_main_comparison": {
+    "passed": 609,
+    "total": 832,
+    "changed": false
+  },
+  "limitations": [
+    "The sentinel (y=19087) is observed on solid paths only. It is an alternative rendering hypothesis.",
+    "Dashed stroke centers are image measurements, not author control points. The shared grid is fixed; no per-point parameter changes or translation.",
+    "The uniform source grid and model yields are reused. The original author workbook and exact dash sampling parameters are unavailable.",
+    "The prior same-x verdict is preserved separately and is not reclassified by this geometric diagnostic."
+  ]
+}

@@ -1491,6 +1491,8 @@ Fern 与 Whaley 第 7 页用物理熵为 1 固定输入，再算 5 in 16 的逻�
 
 ## 仿真网格与原图读数
 
+**Shor 与 Smolin 的虚线中点。** 初稿按原序输出最近投影，块长 4 仍有两对发生倒转。改为从半线宽覆盖的线段中逐点选严格递增的位置，再代回坐标检查。沿用实线图外起点能把覆盖数从 305 提至 409，但图外坐标只用于作图，不能解释为非正产率的对数。 [原文对照](../directions/qec/SHOR_DASHES_COMPARISON.md) · [逐项差值](../directions/qec/results/shor-dashes-20261217/comparison.csv)
+
 **Boozer 长时延读图。** 原计划按坐标轴两端取满 2001 点，检查蓝线的实际路径才发现两侧各缺 3 点。保留仿真值，原图缺口不外推。用同一时间窗内的 402 个旧预测检查单位和传播。两次仿真在重叠范围内一致。图 13c 和 14c 各有 1,995 个可读位置，分别通过 638、506 个。 [原文对照](../directions/control/BOOZER_LONG_COMPARISON.md) · [逐项差值](../directions/control/results/boozer-long-20261217/comparison.csv)
 
 **Boozer 的理论线。** 旧对照引用正文的 0.6，读图后确认图 14d 蓝线约为 0.882。现在同时保留两种差值，竖段保留上下界。独立检查跨流形通量和磁场反号后的偏振互换，排除了整体反号对平均光子数的影响。 [原文对照](../directions/control/BOOZER_DELAY_COMPARISON.md) · [逐项差值](../directions/control/results/boozer-delay-20261217/comparison.csv)

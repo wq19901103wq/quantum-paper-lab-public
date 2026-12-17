@@ -1,0 +1,51 @@
+{
+  "experiment": {
+    "id": "qec-shor-dashes",
+    "direction": "qec",
+    "environment": ".venv",
+    "script": "scripts/shor_dashes.py",
+    "scope": "比较图 3 的 409 个虚线中点与两种起点下的有序限幅样条。"
+  },
+  "date": "2026-12-17",
+  "status": "passed",
+  "status_scope": "execution",
+  "exit_code": 0,
+  "paper_id": "arxiv:quant-ph/9604006",
+  "paper_reproduced": false,
+  "scope": "比较图 3 的 409 个虚线中点与两种起点下的有序限幅样条。",
+  "result": "从正产率开始时覆盖 305/409 个虚线中点，借用实线图外起点后覆盖 409/409，最大最近距离 1.58114 个坐标单位。",
+  "limitations": "图外起点属于几何假设，作者工作簿未取得。按同横坐标的产率比较仍为 609/832。",
+  "python": "3.11.15",
+  "dependencies": "Python standard library",
+  "command": [
+    "python3",
+    "-B",
+    "scripts/shor_dashes.py",
+    "--output",
+    "replay/shor-dashes/metrics.json"
+  ],
+  "test_command": [
+    "python3",
+    "-B",
+    "-m",
+    "unittest",
+    "discover",
+    "-s",
+    "tests",
+    "-p",
+    "test_shor_dashes.py"
+  ],
+  "reproduction_guide": "SHOR_DASHES_COMPARISON.md",
+  "sha256": {
+    "scripts/shor_dashes.py": "60256878d067944a2bd10437d065c6c2efdf916df801eb0514d4f0ab5327a0a2",
+    "tests/test_shor_dashes.py": "5dadcc119dddad48f7b6422ef28e1e05b094ddf776c46085e5ed938e492512d8",
+    "results/shor-dashes-20261217/comparison.csv": "d929bf513bc8e3df3764d37869e4bcd3d0b514a7bed32e649806450b2c62dace",
+    "results/shor-dashes-20261217/metrics.json": "3ce64921f7c0345974cd3287fb3b042bd19e05cd4d441ca61c71c330030bd765",
+    "results/shor-dashes-20261217/protocol.md": "9984ec3e48999ebc714ad35040fff620ca0c6de9d2ef6e0d8e3a404a1bae6680",
+    "scripts/shor_spline.py": "4b0ed3a00f8284f5dd65a6868cf3e86787ba14a5948d767266886d84734e6f4e",
+    "scripts/cat_capacity.py": "f665914bb3917154cf1b4eea489ec523841da300f108898fd67bd086f43da01a",
+    "scripts/shor_smolin_figure.py": "406346c028e49f63de699a80d172c2982e9737cf95be9cb5dc7308d9ac16741f",
+    "results/shor-smolin-20261217/figure-points.csv": "8c4022165dbbf7042d246d76923c84a5e1cd2d03aa218fecf6c35c27f19f4f56",
+    "results/shor-smolin-20261217/figure.csv": "571b428d0a9f61b6394224cf0db7bdc523ef4b2b85e4f6a3a6bfcc2434e4ceb1"
+  }
+}
