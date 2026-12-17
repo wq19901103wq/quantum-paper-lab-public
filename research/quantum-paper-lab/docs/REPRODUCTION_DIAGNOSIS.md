@@ -1459,3 +1459,5 @@ Fern 与 Whaley 第 7 页用物理熵为 1 固定输入，再算 5 in 16 的逻�
 **Colmenarez 补图 S4。** 先按布局、方案、码距、噪声档位和种子拆分计数。首批追样的两个条件与双批超差的两个条件不同，原先的 5500 万次也已含首批。仅补新批后，两个码距 7 的偏差缩小，码距 11 仍超差。两批减同一原图值会引入共同误差。 [原文对照](../directions/qec/COLMENAREZ_S4_REPEAT_COMPARISON.md) · [逐项差值](../directions/qec/results/colmenarez-s4-repeat-20261217/comparison.csv)
 
 **Zen 图 9b。** 逐线建前驱约束，再用模二线性变换和逐阶计数核对。交换图 8e 相邻两门可解释原图，放宽到任意两槽就有四种解。不能从一次成功的交换推断作者实际使用的门序。 [原文对照](../directions/qec/ZEN_ORDERS_COMPARISON.md) · [逐项差值](../directions/qec/results/zen-orders-20261217/comparison.csv)
+
+**AtomFlow 图 8 和图 7。** 曾将 22 条显示动作当成原始包数。旧版过滤空包后还错开时间与动作，原始步数图显示实际有 29 包。按 27 个读包间隔能解释三个长间隔，仍有一个边界超差。图 7 反转暂存选择后实际重跑，中心不变，外围仍多五个原子。 [原文对照](../directions/rearrangement/ATOMFLOW_PACKETS_COMPARISON.md) · [逐项差值](../directions/rearrangement/results/atomflow-packets-20261217/comparison.csv)

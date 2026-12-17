@@ -1,0 +1,58 @@
+{
+  "experiment": {
+    "id": "rearrangement-atomflow-packets",
+    "direction": "rearrangement",
+    "environment": "../control/.deps/bk98",
+    "script": "scripts/atomflow_packets.py",
+    "scope": "按子步恢复图 8 的空包位置和时间偏移，另在图 7 排序器中单独反转暂存优先方向。"
+  },
+  "date": "2026-12-17",
+  "status": "passed",
+  "status_scope": "execution",
+  "exit_code": 0,
+  "paper_id": "arxiv:2607.11490",
+  "paper_reproduced": false,
+  "scope": "按子步恢复图 8 的空包位置和时间偏移，另在图 7 排序器中单独反转暂存优先方向。",
+  "result": "图 8 按固定读包间隔推算通过 21/22 个边界。图 7 内侧暂存使外围差异从 27 格降至 7 格。",
+  "limitations": "跨单元重建依赖相同序列假设，读包间隔来自修订版注释。表 I 的十次时序和图 7 外围未达标。",
+  "python": "3.11.15",
+  "dependencies": "Python standard library for replay, Pillow 13.0.0 and C++14 for simulation",
+  "command": [
+    "python3",
+    "-B",
+    "scripts/atomflow_packets.py",
+    "--output",
+    "replay/atomflow-packets/metrics.json"
+  ],
+  "test_command": [
+    "python3",
+    "-B",
+    "-m",
+    "unittest",
+    "discover",
+    "-s",
+    "tests",
+    "-p",
+    "test_atomflow_packets.py"
+  ],
+  "reproduction_guide": "ATOMFLOW_PACKETS_COMPARISON.md",
+  "sha256": {
+    "scripts/atomflow_packets.py": "52469d891f58866c1096fdcfec3a4c28ccd3f36103f14a6753f11c28ed3ab117",
+    "tests/test_atomflow_packets.py": "ffeebad495ac59ccb82a411957052bcd99c2f5c979926f2b7c094585ebe52e2d",
+    "results/atomflow-packets-20261217/comparison.csv": "8e3cdb3c7353cabcd4b430279e7ef2deac633d05d7d9c38306fe43318f36a5ce",
+    "results/atomflow-packets-20261217/inner.json": "fb551d45ef89ec1c62423c4c5e9f05c0c9d6da5b07806f796e53a852982187eb",
+    "results/atomflow-packets-20261217/metrics.json": "cd573d48e27203f77ba294b49e943af8561a063fa54c63bf89ddd72cef3a9877",
+    "results/atomflow-packets-20261217/protocol.md": "c7cced62fb8bb754e922cab17fc55fc4356e3c8b832d695e5840f6ea1b62e7d8",
+    "results/atomflow-packets-20261217/raw.json": "99c21eaee361245f23bcd61c76e46b5c50c721dcbfacc4c3cf66b98771e40200",
+    "scripts/atomflow_parking.py": "753d844c8586de7437a4d4ea134c9cac55c7ec3d6398f8cce48e905ab0e67ab9",
+    "scripts/atomflow_grid.py": "59ff3c4e1be5773a93d65ae020579a4a4b1430a1766187acbfc1fa17e6489f3c",
+    "scripts/atomflow_timeline.py": "502a8ac75b33a821e7d9ceeec7781256ce1b3cd1a12f62114a1172a834bdf8ca",
+    "scripts/atomflow_cpu/hls_stream.h": "14a442674c33cb2bfd6412e5bbcc2c3f50fd0f0f81cd853901ce3ff9f8916b55",
+    "scripts/atomflow_grid.cpp": "3543a16520910f6c1ce19ba1b8c38125d8fdd40857191e86362273aa9f4809b5",
+    "results/atomflow-grid-20261216/reference.json": "958509da61bd6723f3149454f4859954ee7c899c8a034b0e79c950cc2e8385fd",
+    "results/atomflow-timeline-20261215/inputs.json": "17ad40f902792636bfed919f1eabb6d8c25b4e1ed8f3a4c8ac5086a7ca98314a"
+  },
+  "source_pdf_sha256": "6e59b5498a709f897f030ed82ab352154732988fcf6b4bc239ea7517911f0375",
+  "notebook_sha256": "a6096620b48034b212ee57e3777510132a5a9f84866824cf7250b2de05518cf2",
+  "author_readme_sha256": "325718923520c681db5cf14d913980516ce74095f9c9b2a4da382fab1af7df3f"
+}

@@ -2886,6 +2886,13 @@
       "scope": "从源图读取初态和目标，运行两版作者的 C++ 排序器，逐条回放并核对完整终态。"
     },
     {
+      "id": "rearrangement-atomflow-packets",
+      "direction": "rearrangement",
+      "environment": "../control/.deps/bk98",
+      "script": "scripts/atomflow_packets.py",
+      "scope": "按子步恢复图 8 的空包位置和时间偏移，另在图 7 排序器中单独反转暂存优先方向。"
+    },
+    {
       "id": "rearrangement-atomflow-queue",
       "direction": "rearrangement",
       "environment": "../control/.deps/bk98",

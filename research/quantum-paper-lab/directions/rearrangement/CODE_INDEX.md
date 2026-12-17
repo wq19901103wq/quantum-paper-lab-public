@@ -139,6 +139,42 @@ Pair tones in order. All pickup sites are cleared before any placement.
 
 
 
+## [atomflow_packets.py](scripts/atomflow_packets.py)
+
+Test AtomFlow Fig. 8 timestamp alignment and Fig. 7 parking priority, separately.
+
+### `read_notebook(path)`
+
+Read the historical PNG and text only. Never execute notebook cells.
+
+### `read_notebook.blue(x, y)`
+
+
+
+### `packets(raw)`
+
+
+
+### `timing(raw, trace)`
+
+
+
+### `parking(inner)`
+
+
+
+### `main()`
+
+
+
+## [atomflow_parking.py](scripts/atomflow_parking.py)
+
+Run the Fig. 7 sorter with reversed parking priority in a temporary source copy.
+
+### `simulate(src, ap, images)`
+
+
+
 ## [atomflow_queue.py](scripts/atomflow_queue.py)
 
 AtomFlow Fig. 8 queue replay and public Table I output recalculation.
