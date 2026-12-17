@@ -5844,6 +5844,70 @@ Lagrange interpolation at equally spaced points, then bisection in pp.
 
 
 
+## [fern_generalized.py](scripts/fern_generalized.py)
+
+Generalized Shor Bloch-axis maps from Fern et al., section V.B.
+
+### `g(n, p)`
+
+Probability of a majority error, counting an even tie with weight 1/2.
+
+### `f(n, t)`
+
+Bloch-axis map 1 - 2*g_n((1-t)/2), not the error probability g_n.
+
+### `bf(a, x, z)`
+
+
+
+### `pf(b, x, z)`
+
+
+
+### `right_then_left(a, b, x, z)`
+
+pf_b after bf_a: [f_b(x**a), f_a(z)**b].
+
+### `left_then_right(a, b, x, z)`
+
+bf_a after pf_b: [f_b(x)**a, f_a(z**b)].
+
+### `nine_as_printed(x, z)`
+
+The separate nine-bit expression printed in the paper: [f3(x)^3,f3(z^3)].
+
+### `mappings()`
+
+
+
+### `_bisect_fixed(axis_map, lo, hi)`
+
+
+
+### `_iterate(axis_map, start)`
+
+
+
+### `axis_threshold(axis_map, samples=20000)`
+
+Find a strict interior fixed point and retain its +/-1e-6 basin checks.
+
+### `axis_functions(mapping)`
+
+
+
+### `printed_intervals()`
+
+Evaluate the unrounded polynomials at decimal endpoints with exact arithmetic.
+
+### `calculate()`
+
+
+
+### `main()`
+
+
+
 ## [fern_geometry.py](scripts/fern_geometry.py)
 
 Fig. 3, arXiv:0708.1597v3. Segments crossing qX=qZ, in original EPS units.

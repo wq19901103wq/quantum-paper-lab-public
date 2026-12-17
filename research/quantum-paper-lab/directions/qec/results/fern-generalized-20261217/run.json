@@ -1,0 +1,47 @@
+{
+  "experiment": {
+    "id": "qec-fern-generalized",
+    "direction": "qec",
+    "environment": ".venv",
+    "script": "scripts/fern_generalized.py",
+    "scope": "复算 V.B 广义 Shor 码两轴临界值、九位式复合方向及对角阈值。"
+  },
+  "date": "2026-12-17",
+  "status": "passed",
+  "status_scope": "execution",
+  "exit_code": 0,
+  "paper_id": "arxiv:quant-ph/0409084",
+  "paper_reproduced": false,
+  "scope": "复算 V.B 广义 Shor 码两轴临界值、九位式复合方向及对角阈值。",
+  "result": "25 位 x 和 15 位 z 在印数半个末位内，另两轴分别偏高 7.472×10⁻⁷、6.697×10⁻⁷。15 位对角阈值低 0.065776。",
+  "limitations": "四个印数均与截断相容，作者取整方式不明。九位展开式对应反向复合。",
+  "python": "3.11.15",
+  "dependencies": "Python standard library",
+  "command": [
+    "python3",
+    "-B",
+    "scripts/fern_generalized.py",
+    "--output",
+    "replay/fern-generalized/metrics.json"
+  ],
+  "test_command": [
+    "python3",
+    "-B",
+    "-m",
+    "unittest",
+    "discover",
+    "-s",
+    "tests",
+    "-p",
+    "test_fern_generalized.py"
+  ],
+  "reproduction_guide": "FERN_GENERALIZED_COMPARISON.md",
+  "sha256": {
+    "scripts/fern_generalized.py": "a83a83c47e3a2758f0c44f5cdac07aa0af4dca35dd43c774a8007674b33b4bd3",
+    "tests/test_fern_generalized.py": "cca6459fb04f8691b354d6789757feae18136f6f0bade9d8976dfd2e2896affc",
+    "results/fern-generalized-20261217/comparison.csv": "c989b7f108e98ac3a2c790793698862dc1f644b0da6b503592136d92af34aac2",
+    "results/fern-generalized-20261217/metrics.json": "f637642331ee1afbbd0c769d857fcb4668a4e454564e3ba0328babc535e7b271",
+    "results/fern-generalized-20261217/protocol.md": "c1f8c6fea3fe92d7749a97aaabac70f27d67c7d1f251bd900b77cc36bc81f37f",
+    "scripts/rahn.py": "f7a95fb9dba2e1e861897c11daa2e6585bf3feda50f301982a7f163d3b94109b"
+  }
+}
