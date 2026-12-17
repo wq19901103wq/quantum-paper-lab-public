@@ -5932,6 +5932,46 @@ Double precision prefilter, using the same syndrome convolution and orbit.
 
 
 
+## [fern_gain.py](scripts/fern_gain.py)
+
+Derive Fern & Whaley's Table VII/VIII gain ratios from archived results.
+
+### `rows(path)`
+
+
+
+### `find(data, **criteria)`
+
+
+
+### `number(row, key)`
+
+
+
+### `gain_record(table, metric, channel, hashing, bit_phase, lower=None)`
+
+
+
+### `entropy(channel, pct)`
+
+
+
+### `sensitivity(lower, bounds)`
+
+Envelope from two endpoint shifts. Not a confidence interval.
+
+### `make_results()`
+
+
+
+### `write_csv(path, data)`
+
+
+
+### `main()`
+
+
+
 ## [fern_gates.py](scripts/fern_gates.py)
 
 Direct density-matrix check of Fern et al. noisy-gate model, §IV.A.
