@@ -1,0 +1,48 @@
+{
+  "experiment": {
+    "id": "control-fujii-spread",
+    "direction": "control",
+    "environment": ".deps/bk98",
+    "script": "scripts/fujii_spread.py",
+    "scope": "按图 8 的 20 个随机系统逐格比较标准差，并用六点均方根误差下界检查缺失点的影响。"
+  },
+  "date": "2026-12-18",
+  "status": "passed",
+  "status_scope": "execution",
+  "exit_code": 0,
+  "paper_id": "arxiv:1602.08159",
+  "paper_reproduced": false,
+  "scope": "按图 8 的 20 个随机系统逐格比较标准差，并用六点均方根误差下界检查缺失点的影响。",
+  "result": "图 8 可读的 548 格中，534 格的仿真标准差偏高。96 条曲线中有 55 条即使缺失点全吻合仍超出均值误差上限。",
+  "limitations": "沿用原仿真和原图读数。28 格仍缺值，原文没有标准差允差，保留原均值判定。",
+  "python": "3.11.15",
+  "dependencies": "Python standard library",
+  "command": [
+    "python3",
+    "-B",
+    "scripts/fujii_spread.py",
+    "--output",
+    "replay/fujii-spread/metrics.json"
+  ],
+  "test_command": [
+    "python3",
+    "-B",
+    "-m",
+    "unittest",
+    "discover",
+    "-s",
+    "tests",
+    "-p",
+    "test_fujii_spread.py"
+  ],
+  "reproduction_guide": "FUJII_SPREAD_COMPARISON.md",
+  "sha256": {
+    "scripts/fujii_spread.py": "89a4073190f584b65e0a70ebf6b0dfa42c1a6c1eade52779fc842beae83c3a53",
+    "tests/test_fujii_spread.py": "35b77ad37224d94f95b0546bef2278a2e636562c10ce32ad35f94434e5943406",
+    "results/fujii-spread-20261218/comparison.csv": "3c4be6da92a81415e3383bcdb200b41878f32866675056259d7fecfafbb564e2",
+    "results/fujii-spread-20261218/metrics.json": "a3d01cb35ed1fad5adecc444a934463e7b5a1885ecf71a6331285068f90b89ac",
+    "results/fujii-spread-20261218/protocol.md": "a80a754721b8283414b8847d0c626fa0fa82863e5d98cc109ee956d11a23b82a",
+    "results/fujii-size-20261215/trials.json": "af18feb4da4c3a228236811b38fc5a875b7db86d59e1ee881c3a6f83cd6f919b",
+    "results/fujii-size-20261215/reference.csv": "919790a2a0b34e1f7fb76edcefe9784fbfa391954462c01eeea0df60058cd03c"
+  }
+}

@@ -1557,6 +1557,8 @@ Fern 与 Whaley 第 7 页用物理熵为 1 固定输入，再算 5 in 16 的逻�
 
 ## 抽样精度和比较次数
 
+**图上缺点时仍可排除整条曲线。** Fujii 图 8 的 28 个点没有可配对的均值和误差棒。可读点的误差平方和除以全部六点再开方，55 条线的下界已经超限。下界低不代表通过。初稿测试依赖输出尚不存在，写过结果后会误报，现改在临时目录重跑并复核 576 行。 [原文对照](../directions/control/FUJII_SPREAD_COMPARISON.md) · [逐项差值](../directions/control/results/fujii-spread-20261218/comparison.csv)
+
 **检查首批是否已包含在完整样本中。** BB144 的 16 条流中，每流第一个块都与先前的 250 次计数和预测摘要相同。全量共计 40 万次。误差按每次 12 个逻辑位的联合错误数估计，不能把 480 万个位当作独立样本。 [原文对照](../directions/qec/GRAPHQEC_BB144_COMPARISON.md) · [逐项差值](../directions/qec/results/graphqec-bb144-full-20261218/comparison.csv)
 
 **区分整数区间允许和强制的余数。** Colmenarez 加态图在候选 4000 万次下有 105 个区间只含一个 4 的倍数。条件概率为 1 源于区间太窄。修正逐点导出中不存在的行号字段后，改用布局、编码、码距和索引定位，362 个区间与旧表一致。 [原文对照](../directions/qec/COLMENAREZ_RESIDUES_COMPARISON.md) · [逐项差值](../directions/qec/results/colmenarez-residues-20261217/comparison.csv)
