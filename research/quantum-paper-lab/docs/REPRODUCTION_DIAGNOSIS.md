@@ -1623,6 +1623,8 @@ Fern 与 Whaley 第 7 页用物理熵为 1 固定输入，再算 5 in 16 的逻�
 
 ## 同时核对多个约束
 
+**用最坏点检验共同的偏振读出。** 把各点误差带写成权重平面中的半平面，二分最小可行误差。初稿假设合成测试也带图号和横坐标，引发缺字段错误。改为仅在实际点保留这些字段后，用已知最优值的合成例复查。 [原文对照](../directions/control/BOOZER_POLARIZATION_COMPARISON.md) · [逐项差值](../directions/control/results/boozer-polarization-20261218/comparison.csv)
+
 **块长会改变共同参数的单位。** 将每个表值的允许区间映射到产率后，检查所有正上端点即可找到最大覆盖数。初稿把每对的公共区间逐行乘以 k，导致每块下限随行变化。改为先换算各行再求交集，两种单位下 k=5 和 6 仍互相冲突。 [原文对照](../directions/qec/SHOR_YIELD_FLOOR_COMPARISON.md) · [逐项差值](../directions/qec/results/shor-yield-floor-20261218/comparison.csv)
 
 **区分有序路径和实际点击记录。** Duan 与 Kimble 的两例若按同一比例接受可分端点，先分别求概率和倒数次数的允许区间。初稿混用了两种模型的端点权重，现分开回代。直接计数下连续比例下限为 82.67%，若只按无序点击集合确定性取舍，共同下限升到 12/14。 [原文对照](../directions/control/DUAN_ENDPOINTS_COMPARISON.md) · [逐项差值](../directions/control/results/duan-endpoints-20261218/comparison.csv)

@@ -1084,6 +1084,22 @@ Maximum number of interval observations containing one shared value.
 
 
 
+## [boozer_polarization.py](scripts/boozer_polarization.py)
+
+Compare Boozer Fig. 12 polarization photon-number curves (stdlib only).
+
+### `feasible(rows, error, upper)`
+
+
+
+### `minimax(rows)`
+
+
+
+### `main(output)`
+
+
+
 ## [boozer_recycling.py](scripts/boozer_recycling.py)
 
 Offline Fig.12a,b four-state solid lines, quant-ph/0309133v2 Eqs.1--6.
