@@ -1,0 +1,62 @@
+{
+  "experiment": {
+    "id": "qec-fern-high",
+    "direction": "qec",
+    "environment": ".venv",
+    "script": "scripts/fern_high.py",
+    "scope": "以 5 in 64 为起点，逐层加入五比特完美码，比较第 8、9、10 级的三种噪声阈值与抽样误差。"
+  },
+  "date": "2026-12-17",
+  "status": "passed",
+  "status_scope": "execution",
+  "exit_code": 0,
+  "paper_id": "arxiv:0708.1597",
+  "paper_reproduced": false,
+  "scope": "以 5 in 64 为起点，逐层加入五比特完美码，比较第 8、9、10 级的三种噪声阈值与抽样误差。",
+  "result": "表 II 第 8 至 10 级的九个阈值中，9/9 格与原文统计相容，7/9 格落在末位半单位内。",
+  "limitations": "表 II 的高层阈值只比较有限级。原文未给样本量，六格未明确给出标准误，统计相容与末位舍入分别列出。",
+  "python": "Python 3.11.15",
+  "dependencies": "Python 3.11 standard library for replay, C++17 compiler for simulation",
+  "command": [
+    "python3",
+    "-B",
+    "scripts/fern_high.py",
+    "--output",
+    "replay/fern-high/metrics.json"
+  ],
+  "test_command": [
+    "python3",
+    "-B",
+    "-m",
+    "unittest",
+    "discover",
+    "-s",
+    "tests",
+    "-p",
+    "test_fern_high.py"
+  ],
+  "source_pdf_sha256": "931f38c6798ddbb80e069b4bb427a050d74e464dee62a3318f36a9031f438a26",
+  "sha256": {
+    "scripts/fern_high.py": "f8a9681608a56a73efc9ec4351d2f3797178a4cfeb323b3a3d5a76541a1c4afb",
+    "tests/test_fern_high.py": "8b1e931132da0dae3c74e8fe74340d634e008e297497db04c59bed6babe1fc68",
+    "results/fern-high-20261217/metrics.json": "b80a38c611a1b280af9bab01659480a552e80cd0d1ca471d90cc9d7e98f8fd45",
+    "results/fern-high-20261217/comparison.csv": "6f7f7bb1718cbf0707ab63aa7cdba66e212309300fb5ecfd2f76a0f9e3279190",
+    "results/fern-high-20261217/protocol.md": "aeab7b22d4a01d2d629076d5fe8eeac9e6bc9baaa50bfb96bc560cd4e4a1dbeb",
+    "scripts/fern_high.cpp": "0f29a4e031f57c7556137ee862a9b88a72fcfe0df188dc5df8ddca6d968ac49e",
+    "scripts/fern_whaley.py": "2699a842a4e6cc4c15e2f303c89471091bb265a9f96723e2f581baabc3eb3cec",
+    "scripts/cat_capacity.py": "f665914bb3917154cf1b4eea489ec523841da300f108898fd67bd086f43da01a",
+    "results/fern-levels-20261217/comparison.csv": "9d067caecf5d82f2daf2b0629a91c392251cac9a06f57239e1b9bb019c696713",
+    "results/fern-high-20261217/batches.json": "e2f929258f987378c8e79e8a6618a6c6443acd68d3846bdb02fb881e50303470"
+  },
+  "reproduction_guide": "FERN_HIGH_COMPARISON.md",
+  "simulation_command": [
+    "python3",
+    "-B",
+    "scripts/fern_high.py",
+    "--output",
+    "replay/fern-high/metrics.json",
+    "--simulate",
+    "replay/fern-high/blocks"
+  ],
+  "compiler": "Apple clang version 21.0.0 (clang-2100.0.123.102)"
+}

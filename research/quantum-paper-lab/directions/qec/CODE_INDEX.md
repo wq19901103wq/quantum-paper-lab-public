@@ -5783,6 +5783,82 @@ Clip the two boundary-crossing chords against the lower frame limits.
 
 
 
+## [fern_high.py](scripts/fern_high.py)
+
+Fern and Whaley Table II, sampling levels 8 through 10 around level 7.
+
+### `anchor(col)`
+
+
+
+### `categories(col, p)`
+
+
+
+### `params(col)`
+
+
+
+### `draw(exe, col, seed, trees)`
+
+
+
+### `coeff(x, grid=GRID)`
+
+
+
+### `dot(a, b)`
+
+
+
+### `fit(sums, short=False)`
+
+
+
+### `fit.f(x)`
+
+
+
+### `estimate(row)`
+
+
+
+### `estimate.slope(h)`
+
+
+
+### `build(exe)`
+
+
+
+### `digest(col)`
+
+
+
+### `verify(item, c, g)`
+
+
+
+### `simulate(folder)`
+
+
+
+### `pool(rows)`
+
+
+
+### `compare(label, value, se)`
+
+
+
+### `calculate(items)`
+
+
+
+### `main()`
+
+
+
 ## [fern_independent.py](scripts/fern_independent.py)
 
 Fern--Whaley Table VI: independent X/Z noise, exact and unsampled.

@@ -1,6 +1,6 @@
 # 逐篇实现清单
 
-共 70 篇，547 项运行记录（含本地模拟与分析）；完整复现 5 篇。
+共 70 篇，548 项运行记录（含本地模拟与分析）；完整复现 5 篇。
 
 查跨方向的论文、方法和原文，可打开 [AI × 量子计算逐篇书目](docs/AI_QUANTUM_PAPERS.md)。本表按实现登记统计。
 
@@ -13,7 +13,7 @@
 | [原子重排](directions/rearrangement/PAPERS.md) | 10 | 81 项运行记录；完整复现 0 篇 |
 | [成像、光镊生成与读出](directions/imaging-readout/PAPERS.md) | 7 | 48 项运行记录；完整复现 0 篇 |
 | [实验控制与自动优化](directions/control/PAPERS.md) | 28 | 202 项运行记录；完整复现 1 篇 |
-| [纠错与神经解码](directions/qec/PAPERS.md) | 23 | 203 项运行记录；完整复现 4 篇 |
+| [纠错与神经解码](directions/qec/PAPERS.md) | 23 | 204 项运行记录；完整复现 4 篇 |
 | [编译与调度](directions/compilation/PAPERS.md) | 2 | 13 项运行记录；完整复现 0 篇 |
 
 状态分布：
@@ -375,6 +375,7 @@
 - [Fern 与 Whaley 图 5 的两条阈值曲线与 150 位分界](directions/qec/results/fern-envelope-20261217/metrics.json)：图 5 的两条曲线各 100 个顶点均在半线宽内。红叉对应 149 位与 150 位追平，151 位追平 150 位的位置还要向右约 4.29 个图形坐标单位。 限制：图 5 仅核对原图顶点和局部交换。若把图注理解为红叉右侧立即需要超过 150 位，存在反例。未取得作者的采样数据。
 - [Fern 与 Whaley 图 3 的交点和邻近端点](directions/qec/results/fern-geometry-20261217/metrics.json)：图 3 概览的五条线全部相容，放大图仅一条相容。散列线插值解释了约 34% 的偏移。 限制：沿用表 VI 的三个根。图 3 对称线上的完整码长搜索及整条曲线未完成。
 - [Fern 与 Whaley，图 3 两个版本的散列边界](directions/qec/results/fern-hashing-20261217/metrics.json)：图 3 两版散列线的概览图均为 100/100，放大图均为 0/4。一个平滑示例能复原红线，但在相位翻转曲线的采样轴上有一处反例。 限制：只判定散列基线。未取得作者网格，作图假设不能替代编码曲线择优。
+- [Fern 与 Whaley 表 II 追加五比特码后的三层阈值](directions/qec/results/fern-high-20261217/metrics.json)：表 II 第 8 至 10 级的九个阈值中，9/9 格与原文统计相容，7/9 格落在末位半单位内。 限制：表 II 的高层阈值只比较有限级。原文未给样本量，六格未明确给出标准误，统计相容与末位舍入分别列出。
 - [Fern 与 Whaley，独立位相噪声下的级联码](directions/qec/results/fern-independent-20261217/metrics.json)：表 VI 的八行阈值和散列基线均达标。扫描外码长 1 至 256，八组最优长度与原表一致。最高阈值为 11.274584341976%。 限制：表 VI 未列搜索上限。本地最优性限于外码长度 1 至 256。
 - [Fern 与 Whaley 的五位码逐级阈值](directions/qec/results/fern-levels-20261217/metrics.json)：表 II 第 0 至 7 级通过 22/24 格。沿用 10 个阈值，补算 14 个。第 2 至 7 级的 18 格均达标。 限制：表 II 第 8 级起的蒙特卡洛与无穷层结果未纳入。
 - [Fern 与 Whaley 表 IV 的最优退极化级联码](directions/qec/results/fern-optimal-20261217/metrics.json)：表 IV 的 8 个阈值及 8 个最佳长度都达标。5 in 51 最高，为 6.373382730049%。 限制：表 IV 未给搜索上限，结论限于外码长度 1 至 160。表注的直接散列和正文引用的 3 in 19 超差。
