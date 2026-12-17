@@ -13645,6 +13645,42 @@ writes comparison.csv (LF) into DIR.
 
 
 
+## [zen_orders.py](scripts/zen_orders.py)
+
+Classify ideal-equivalent CX schedules for Zen Fig. 8e by wire order and fault counts.
+
+### `ideal(gates)`
+
+
+
+### `wires(gates)`
+
+
+
+### `schedules(a, b, order)`
+
+
+
+### `schedules.available(mask)`
+
+
+
+### `schedules.count(mask)`
+
+
+
+### `decompose(gates)`
+
+
+
+### `evaluate(d, points, base)`
+
+
+
+### `main()`
+
+
+
 ## [zen_shor.py](scripts/zen_shor.py)
 
 Recompute the 18 Shor archive circuits from Zen et al. on both logical axes.

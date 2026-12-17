@@ -1,0 +1,53 @@
+{
+  "experiment": {
+    "id": "qec-zen-orders",
+    "direction": "qec",
+    "environment": ".venv",
+    "script": "scripts/zen_orders.py",
+    "scope": "比较图 8e 全部理想等价 CX 门序与图 9b 的散点、斜率和基线倍率。"
+  },
+  "date": "2026-12-17",
+  "status": "passed",
+  "status_scope": "execution",
+  "exit_code": 0,
+  "paper_id": "arxiv:2402.17761",
+  "paper_reproduced": false,
+  "scope": "比较图 8e 全部理想等价 CX 门序与图 9b 的散点、斜率和基线倍率。",
+  "result": "144 类门序中有 48 类满足图 9b 判据，分属 5 条曲线。图 8e 印刷版仍为 13/20。",
+  "limitations": "固定四个 H 和原门集。条件错误率与接受率不足以确定实际作图门序。",
+  "python": "3.11.15",
+  "dependencies": "Python standard library",
+  "command": [
+    "python3",
+    "-B",
+    "scripts/zen_orders.py",
+    "--output",
+    "replay/zen-orders/metrics.json"
+  ],
+  "test_command": [
+    "python3",
+    "-B",
+    "-m",
+    "unittest",
+    "discover",
+    "-s",
+    "tests",
+    "-p",
+    "test_zen_orders.py"
+  ],
+  "reproduction_guide": "ZEN_ORDERS_COMPARISON.md",
+  "sha256": {
+    "scripts/zen_orders.py": "4120f32a118d45520f2e9113f33c368613c2d344257fd92f2305c4f077c62b29",
+    "tests/test_zen_orders.py": "64e226bbecf1465be294c23c04e432961869c8b4b87a192e50ba6eca0007a436",
+    "results/zen-orders-20261217/comparison.csv": "f9d969a3c4ffb364dc2b05cedb9e01ec77ad973e38bdf6fdf3bd86c737bf5b17",
+    "results/zen-orders-20261217/metrics.json": "ae968b45c44e516236c3d9db4c2b9e66f2f0bc56bb16ce97ccafe4798e728fd2",
+    "results/zen-orders-20261217/protocol.md": "aa158d70ab68c5814e5c9ab7dc44d098153c9e74a1248f54b507ff2e786c2184",
+    "scripts/zen_fault_orders.py": "51a9f57de763d5344a166ae2faa88ce63006758e3c04c615ff31e7c530d541fe",
+    "references/zen-fig9.json": "5ef5db814cdfa6e0353d73afe1614f402215a995cff0ee889cfab07636387d11",
+    "references/zen-table1.json": "07361cf6ccf159132617f935af13ab938db1875a7c5b11bd0788723132586407",
+    "references/zen-grid.json": "c288f51a91a4455ec17578a8c8db1196e32a317919c0d204ffcb07dcd56a1538",
+    "results/zen-grid-20261215/metrics.json": "5ff8b66c68a8fe622263c8ae31095a86ec70ce152d45e176536c48fbff98689a",
+    "results/zen-grid-20261215/comparison.csv": "6d2bb9750e2467912c7528464a46cee1a99b023ac320c1f7bf7a170973a6f7cd"
+  },
+  "source_pdf_sha256": "1e2299a9aa673cc1c28c8c7d20f21d0031aad909f9a2547299651880e4ca4196"
+}
