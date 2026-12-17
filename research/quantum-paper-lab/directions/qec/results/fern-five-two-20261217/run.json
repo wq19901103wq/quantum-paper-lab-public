@@ -1,0 +1,48 @@
+{
+  "experiment": {
+    "id": "qec-fern-five-two",
+    "direction": "qec",
+    "environment": ".venv",
+    "script": "scripts/fern_five_two.py",
+    "scope": "第 IX 节双 Pauli 噪声下五比特码的有限级阈值，保留各级综合征。"
+  },
+  "date": "2026-12-17",
+  "status": "passed",
+  "status_scope": "execution",
+  "exit_code": 0,
+  "paper_id": "arxiv:quant-ph/0703258",
+  "paper_reproduced": false,
+  "scope": "第 IX 节双 Pauli 噪声下五比特码的有限级阈值，保留各级综合征。",
+  "result": "第 0、1、2 级的临界物理熵为 1、0.993617898、0.993114689 比特。二级距原文 0.993 高 0.000114689 比特。",
+  "limitations": "原文未列该噪声的逐级阈值。半个末位只作参照，二级结果不能确定极限。",
+  "python": "3.11.15",
+  "dependencies": "Python standard library",
+  "command": [
+    "python3",
+    "-B",
+    "scripts/fern_five_two.py",
+    "--output",
+    "replay/fern-five-two/metrics.json"
+  ],
+  "test_command": [
+    "python3",
+    "-B",
+    "-m",
+    "unittest",
+    "discover",
+    "-s",
+    "tests",
+    "-p",
+    "test_fern_five_two.py"
+  ],
+  "reproduction_guide": "FERN_FIVE_TWO_COMPARISON.md",
+  "sha256": {
+    "scripts/fern_five_two.py": "e24e7e71aedcecb9dffa9b99a442ed21a257c2d240500e068aa5b6c735310c23",
+    "tests/test_fern_five_two.py": "632841ccfa45f724664e5e412c55658ffeac9a1adcf443e3b9390f7b576a0446",
+    "results/fern-five-two-20261217/comparison.csv": "6596a156e0fe6b702130c474c2b4fb34a0eb0450be388048d32d00ff4553c8ac",
+    "results/fern-five-two-20261217/metrics.json": "e62028c9083d966f871eb6d6d40abe42efcea9c941a37f01803280cfd2dfa497",
+    "results/fern-five-two-20261217/protocol.md": "1f1ee271c546ea9d88cb0d0a7d44a1bf020f621278a9e41c587ffb9a76ee98dc",
+    "scripts/fern_adaptive.py": "1417ac53ce95de84920fee8df856f511c64b16f16fbe3a39d91e783a3a6d8f16"
+  },
+  "source_pdf_sha256": "130d10b0f7868fdf5469e84bccae78abd52acf45024139aab4b2da0d8baddda0"
+}

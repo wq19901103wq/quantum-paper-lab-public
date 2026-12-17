@@ -1,0 +1,37 @@
+{
+  "paper": "Jesse Fern, arXiv:quant-ph/0703258v3, p.5 §IX",
+  "paper_reference_bits": 0.993,
+  "model": "Five-qubit [[5,1,3]] code; iid Pauli (I,X,Y,Z)=(1-2p,p,0,p); adaptive syndrome retention",
+  "metric": "physical p where conditional logical Shannon entropy equals 1 bit; physical four-outcome entropy at that root",
+  "selection": "deterministic 36-step bisection on [0.09,0.13], finite-depth levels 0,1,2",
+  "orbit_count": 208,
+  "class_combinations": 1024,
+  "budget": "exact single-level 4^5 error enumeration; five-position cyclic orbit aggregation at level 2",
+  "results": [
+    {
+      "level": 0,
+      "p": 0.11354609760950041,
+      "logical_entropy_bits": 0.9999999999990388,
+      "physical_entropy_bits": 0.9999999999990388,
+      "difference_from_0_993_bits": 0.006999999999038775,
+      "threshold_iterations": 36
+    },
+    {
+      "level": 1,
+      "p": 0.11239678546523901,
+      "logical_entropy_bits": 0.9999999999981642,
+      "physical_entropy_bits": 0.9936178981595429,
+      "difference_from_0_993_bits": 0.00061789815954294,
+      "threshold_iterations": 36
+    },
+    {
+      "level": 2,
+      "p": 0.11230649867065434,
+      "logical_entropy_bits": 1.0000000000042386,
+      "physical_entropy_bits": 0.993114688794682,
+      "difference_from_0_993_bits": 0.00011468879468201632,
+      "threshold_iterations": 36
+    }
+  ],
+  "limitations": "The 0.993-bit paper value is rounded. Half-last-digit (0.0005 bit) is only a finite-level reference, not an extrapolated limit."
+}

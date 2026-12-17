@@ -7116,6 +7116,17 @@
         "noise-qec",
         "reproduction-methods"
       ]
+    },
+    {
+      "id": "fern-five-two-comparison",
+      "path": "directions/qec/FERN_FIVE_TWO_COMPARISON.md",
+      "title": "Fern 五比特码的双 Pauli 阈值",
+      "category": "implementation",
+      "summary": "第 IX 节双 Pauli 噪声下五比特码的有限级阈值，保留各级综合征。",
+      "topic_ids": [
+        "noise-qec",
+        "reproduction-methods"
+      ]
     }
   ],
   "search_goal_groups": [
@@ -11120,7 +11131,8 @@
         "smith-two-pauli-comparison",
         "fern-general-noise-comparison",
         "atomflow-pacing-comparison",
-        "fern-syndrome-comparison"
+        "fern-syndrome-comparison",
+        "fern-five-two-comparison"
       ],
       "relations": [
         {
@@ -12007,6 +12019,11 @@
           "catalog": "runs",
           "id": "qec-fern-syndrome",
           "reason": "第 4 页两例。计算两位内码接三块外码的恢复算符，穷举退极化信道的综合征概率与条件熵贡献。"
+        },
+        {
+          "catalog": "runs",
+          "id": "qec-fern-five-two",
+          "reason": "第 IX 节双 Pauli 噪声下五比特码的有限级阈值，保留各级综合征。"
         }
       ]
     },
@@ -13754,7 +13771,8 @@
         "smith-two-pauli-comparison",
         "fern-general-noise-comparison",
         "atomflow-pacing-comparison",
-        "fern-syndrome-comparison"
+        "fern-syndrome-comparison",
+        "fern-five-two-comparison"
       ],
       "relations": [
         {
@@ -15331,6 +15349,11 @@
           "catalog": "runs",
           "id": "qec-fern-syndrome",
           "reason": "第 4 页两例。计算两位内码接三块外码的恢复算符，穷举退极化信道的综合征概率与条件熵贡献。"
+        },
+        {
+          "catalog": "runs",
+          "id": "qec-fern-five-two",
+          "reason": "第 IX 节双 Pauli 噪声下五比特码的有限级阈值，保留各级综合征。"
         }
       ]
     },
@@ -33141,7 +33164,8 @@
         "fern-five-mc-comparison",
         "fern-steane-bits-comparison",
         "fern-steane-high-comparison",
-        "fern-phase-comparison"
+        "fern-phase-comparison",
+        "fern-five-two-comparison"
       ],
       "version": "arXiv:quant-ph/0703258v3，2008-02-27",
       "reading_level": "selected-sections",
