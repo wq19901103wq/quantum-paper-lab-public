@@ -1,0 +1,89 @@
+{
+  "paper": "Fern et al., arXiv:quant-ph/0409084v2, p. 11, left column",
+  "local_code": "[[5,1,3]] perfect code, two levels (25 qubits)",
+  "syndrome_bits": {
+    "inner": 20,
+    "outer": 4,
+    "joint": 24
+  },
+  "paper_reported_numeric_values": null,
+  "rows": [
+    {
+      "weight": 0,
+      "total_errors": 1,
+      "fixed_decoder_failures": 0,
+      "first_failure": null,
+      "joint_syndrome_conflicts": 0,
+      "independent_count": 1
+    },
+    {
+      "weight": 1,
+      "total_errors": 75,
+      "fixed_decoder_failures": 0,
+      "first_failure": null,
+      "joint_syndrome_conflicts": 0,
+      "independent_count": 75
+    },
+    {
+      "weight": 2,
+      "total_errors": 2700,
+      "fixed_decoder_failures": 0,
+      "first_failure": null,
+      "joint_syndrome_conflicts": 0,
+      "independent_count": 2700
+    },
+    {
+      "weight": 3,
+      "total_errors": 62100,
+      "fixed_decoder_failures": 0,
+      "first_failure": null,
+      "joint_syndrome_conflicts": 0,
+      "independent_count": 62100
+    },
+    {
+      "weight": 4,
+      "total_errors": 1024650,
+      "fixed_decoder_failures": 81000,
+      "first_failure": {
+        "pauli": "XXIIIXXIIIIIIIIIIIIIIIIII",
+        "inner_logical_classes": [
+          [
+            1,
+            0
+          ],
+          [
+            1,
+            0
+          ],
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            0
+          ]
+        ],
+        "outer_correction_class": [
+          1,
+          1
+        ],
+        "final_logical_class": [
+          1,
+          1
+        ]
+      },
+      "joint_syndrome_conflicts": 0,
+      "independent_count": 1024650
+    }
+  ],
+  "acceptance": {
+    "weight_four_failures_gt_zero": true,
+    "joint_syndrome_conflicts_total_zero": true,
+    "independent_counts_match": true
+  }
+}
