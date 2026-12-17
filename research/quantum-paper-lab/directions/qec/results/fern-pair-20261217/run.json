@@ -1,0 +1,55 @@
+{
+  "experiment": {
+    "id": "qec-fern-pair",
+    "direction": "qec",
+    "environment": ".venv",
+    "script": "scripts/fern_pair.py",
+    "scope": "对两种级联方向逐顶点比较 1,752 个码长组合，按半线宽与原图对照。"
+  },
+  "date": "2026-12-17",
+  "status": "passed",
+  "status_scope": "execution",
+  "exit_code": 0,
+  "paper_id": "arxiv:0708.1597",
+  "paper_reproduced": false,
+  "scope": "对两种级联方向逐顶点比较 1,752 个码长组合，按半线宽与原图对照。",
+  "result": "图 3 两条级联曲线在概览图各通过 100/100 点，放大图分别为 18/21 和 17/21。计入散列与单层码后，五条数据曲线合计为概览图 500/500，放大图 35/58。",
+  "limitations": "放大图的 7 个级联顶点超差。平滑能解释这一局部偏移，却无法同时解释概览图的端部，不能据此认定整图达标。",
+  "python": "Python 3.11.15",
+  "dependencies": "NumPy 1.26.4",
+  "command": [
+    "python3",
+    "-B",
+    "scripts/fern_pair.py",
+    "--output",
+    "replay/fern-pair/metrics.json"
+  ],
+  "test_command": [
+    "python3",
+    "-B",
+    "-m",
+    "unittest",
+    "discover",
+    "-s",
+    "tests",
+    "-p",
+    "test_fern_pair.py"
+  ],
+  "source_pdf_sha256": "931f38c6798ddbb80e069b4bb427a050d74e464dee62a3318f36a9031f438a26",
+  "sha256": {
+    "scripts/fern_pair.py": "0db736abafb6b312539fe4320e19e61cd7025dfb5a0c6533bddaacb66f74ed3d",
+    "tests/test_fern_pair.py": "adcfef543311271db123d136968f2088803d957abfeb0e764d6cae373342b03e",
+    "results/fern-pair-20261217/metrics.json": "9cf308ca4026ed625c5267fd02b7afbdc52f148a2e8406f5114450866d8d60fc",
+    "results/fern-pair-20261217/comparison.csv": "4a1fdee1817f9ae59248f750251ef66a1ec18d70eee3f0c25437791ae8553893",
+    "results/fern-pair-20261217/protocol.md": "f89ee51483fc95b543e37c75022cc35da2d7623e22b71561a6e89c907ce349f6",
+    "scripts/fern_single.py": "95a682287067159c62e58393e2635ca0fb6c17b2cb0ac4ff78ce128d65158692",
+    "scripts/fern_hashing.py": "7aa6ee85c974692e22e89d650d71398edf9306d0dd373c4d8235265d81d5f604",
+    "scripts/fern_independent.py": "5d71b3ab916c59cb11cf8f4ce6dc35cdbe9052eb952ec4b6ab4e4f82ebf6c076",
+    "scripts/fern_depolarizing.py": "48c77ae38147cbc456a8d567bdaafc18f4c54b074ccc8a0300e3c13fd1d16d30",
+    "scripts/fern_whaley.py": "2699a842a4e6cc4c15e2f303c89471091bb265a9f96723e2f581baabc3eb3cec",
+    "scripts/cat_capacity.py": "f665914bb3917154cf1b4eea489ec523841da300f108898fd67bd086f43da01a",
+    "scripts/smith_smolin.py": "1040d33b6ac68ed0cd1e764aec4bb589d5d24833c7c28061c3093227c76d9fb1",
+    "results/fern-pair-20261217/vertices.json": "471df48b01c926172e6b8e9090e8456e2628fc692bf4735def44df6dea8d1e88"
+  },
+  "reproduction_guide": "FERN_PAIR_COMPARISON.md"
+}

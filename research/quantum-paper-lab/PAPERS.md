@@ -1,6 +1,6 @@
 # 逐篇实现清单
 
-共 70 篇，550 项运行记录（含本地模拟与分析）；完整复现 5 篇。
+共 70 篇，551 项运行记录（含本地模拟与分析）；完整复现 5 篇。
 
 查跨方向的论文、方法和原文，可打开 [AI × 量子计算逐篇书目](docs/AI_QUANTUM_PAPERS.md)。本表按实现登记统计。
 
@@ -13,7 +13,7 @@
 | [原子重排](directions/rearrangement/PAPERS.md) | 10 | 81 项运行记录；完整复现 0 篇 |
 | [成像、光镊生成与读出](directions/imaging-readout/PAPERS.md) | 7 | 48 项运行记录；完整复现 0 篇 |
 | [实验控制与自动优化](directions/control/PAPERS.md) | 28 | 202 项运行记录；完整复现 1 篇 |
-| [纠错与神经解码](directions/qec/PAPERS.md) | 23 | 206 项运行记录；完整复现 4 篇 |
+| [纠错与神经解码](directions/qec/PAPERS.md) | 23 | 207 项运行记录；完整复现 4 篇 |
 | [编译与调度](directions/compilation/PAPERS.md) | 2 | 13 项运行记录；完整复现 0 篇 |
 
 状态分布：
@@ -380,6 +380,7 @@
 - [Fern 与 Whaley 的五位码逐级阈值](directions/qec/results/fern-levels-20261217/metrics.json)：表 II 第 0 至 7 级通过 22/24 格。沿用 10 个阈值，补算 14 个。第 2 至 7 级的 18 格均达标。 限制：表 II 第 8 级起的蒙特卡洛与无穷层结果未纳入。
 - [Fern 与 Whaley 表 IV 的最优退极化级联码](directions/qec/results/fern-optimal-20261217/metrics.json)：表 IV 的 8 个阈值及 8 个最佳长度都达标。5 in 51 最高，为 6.373382730049%。 限制：表 IV 未给搜索上限，结论限于外码长度 1 至 160。表注的直接散列和正文引用的 3 in 19 超差。
 - [Fern 与 Whaley 表 IV 的全部正整数外码长](directions/qec/results/fern-outer-20261217/metrics.json)：表 IV 八个阈值和八个最优长度均吻合。最优长度依次为 5、1、19、1、51、11、133、38，超过 160 的长度均不能改善结果。 限制：结论限于表 IV 的八种内码及两层级联。表注直接散列仍差 −1.996159×10⁻⁶ 个百分点。其他噪声与更多级联需另算。
+- [Fern 与 Whaley 图 3 的双层级联曲线及五条曲线汇总](directions/qec/results/fern-pair-20261217/metrics.json)：图 3 两条级联曲线在概览图各通过 100/100 点，放大图分别为 18/21 和 17/21。计入散列与单层码后，五条数据曲线合计为概览图 500/500，放大图 35/58。 限制：放大图的 7 个级联顶点超差。平滑能解释这一局部偏移，却无法同时解释概览图的端部，不能据此认定整图达标。
 - [Jesse Fern 的双比特码与两层恢复](directions/qec/results/fern-recovery-20261217/metrics.json)：第 VIII 节正文 40 项对照的差值均为零。两层优化将后两个分量从 x 提高到 (3x−x³)/2。 限制：第 4 页 Δ 左式中的恢复标签与指定综合征不符，在所用特例下数值相同。
 - [Fern 等，七比特 CSS 码的四分量收敛](directions/qec/results/fern-row-20261217/metrics.json)：ε=0.3 时第 14 级达到目标，但初始行平方和为 1.13027，违反式 (21)。300 个网格点均收敛，74 个初始 X 行可实现。 限制：四分量例子仅复现数学收敛，有限网格没有证明全区间收敛。
 - [Fern 与 Whaley 图 3 两条单层编码曲线](directions/qec/results/fern-single-20261217/metrics.json)：图 3 两条单层编码曲线在概览图各通过 100/100 点。在放大图各通过 0/6 点。最优长度在边缘翻转率 0.111809674490 处由 5 变为 7。 限制：放大图平滑后 12 点均在线宽内，但只有 9 点能精确取整到原坐标。作者的网格和作图命令未确认，两条级联曲线另计。

@@ -6040,6 +6040,46 @@ Use archived Table IV threshold estimates, with independent sign checks on the s
 
 
 
+## [fern_pair.py](scripts/fern_pair.py)
+
+Fern & Whaley Fig. 3. Optimize both orders of the two repetition codes.
+
+### `info(x, terms=128)`
+
+Lower/upper series bounds for parity information given all inner flags.
+
+### `hz(z)`
+
+Outer phase entropy for each n,m. Same central expansion as the single code.
+
+### `optimum(x)`
+
+
+
+### `measure(panel, kind, points)`
+
+
+
+### `touches(x, z, sx, sz)`
+
+Bound the distance to the decreasing envelope with shrinking rectangles.
+
+### `touches.dist(a, b)`
+
+
+
+### `extract(folder)`
+
+
+
+### `smooth(rows)`
+
+Post-hoc Bernstein curve. Grid inferred from the right panel's sampling axis.
+
+### `calculate(panels)`
+
+
+
 ## [fern_recovery.py](scripts/fern_recovery.py)
 
 Exact recovery maps for Fern arXiv:quant-ph/0703258v3, Section VIII.
