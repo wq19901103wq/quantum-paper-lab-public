@@ -1497,3 +1497,5 @@ Fern 与 Whaley 第 7 页用物理熵为 1 固定输入，再算 5 in 16 的逻�
 **Fujii 图 8 的零延迟项。** delay_zero 是已经扣除末项背景的分数。初稿重复扣除了它，并把正文的整线通过数沿用到了去零版本。已补算只多扣一次真实背景的结果，并在每种权重下重新合并各点和均方根误差条件，去零后有 23 条整线吻合。 [原文对照](../directions/control/FUJII_PARITY_COMPARISON.md) · [逐项差值](../directions/control/results/fujii-parity-20261217/comparison.csv)
 
 **Fern 等 V.B 的多数码。** 初稿将二项多数错率直接当作轴分量，代入三位多项式时不符。改为先将轴分量转成错误率，取多数尾再变回轴分量，逐个核对一至六位多项式和九位递推。两种复合方向保持同一套轴名。四个印数的末位另用有理数查符号，未改动半个末位的判据。 [原文对照](../directions/qec/FERN_GENERALIZED_COMPARISON.md) · [逐项差值](../directions/qec/results/fern-generalized-20261217/comparison.csv)
+
+**Birnbaum 补图 1 的透射峰。** 初稿把归档稳态覆盖了原图横坐标当成作者网格的结论。核对求解器输入后发现坐标正是从图中取得。已按两种预定步长分别求解，并要求横移扫描覆盖全部顶点。较细网格只多通过一点。 [原文对照](../directions/control/BIRNBAUM_GRID_COMPARISON.md) · [逐项差值](../directions/control/results/birnbaum-grid-20261217/comparison.csv)

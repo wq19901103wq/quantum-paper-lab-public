@@ -1,0 +1,64 @@
+{
+  "experiment": {
+    "id": "control-birnbaum-grid",
+    "direction": "control",
+    "environment": ".deps/bk98",
+    "script": "scripts/birnbaum_grid.py",
+    "scope": "补图 1 黑色虚线两侧透射峰和零时延关联的网格对照。"
+  },
+  "date": "2026-12-17",
+  "status": "passed",
+  "status_scope": "execution",
+  "exit_code": 0,
+  "paper_id": "doi:10.1038/nature03804",
+  "paper_reproduced": false,
+  "scope": "补图 1 黑色虚线两侧透射峰和零时延关联的网格对照。",
+  "result": "透射峰在原图与步长 0.005、0.001 下分别通过 45、21、46 点，共 72 点。关联三组均为 20/20。",
+  "limitations": "全图原判定保留。横移仅扫描已有状态，峰区另算 75 个失谐，未确定作者真实网格。",
+  "python": "3.11.15",
+  "dependencies": "NumPy 1.26.4, SciPy 1.12.0, QuTiP 5.3.1, Matplotlib 3.7.2",
+  "command": [
+    "python3",
+    "-B",
+    "scripts/birnbaum_grid.py",
+    "--output",
+    "replay/birnbaum-grid/metrics.json"
+  ],
+  "test_command": [
+    "python3",
+    "-B",
+    "-m",
+    "unittest",
+    "discover",
+    "-s",
+    "tests",
+    "-p",
+    "test_birnbaum_grid.py"
+  ],
+  "reproduction_guide": "BIRNBAUM_GRID_COMPARISON.md",
+  "sha256": {
+    "scripts/birnbaum_grid.py": "69780625718820e275acd068a78104d09eaaa910b798a33f0cfdedb2373c3dd7",
+    "tests/test_birnbaum_grid.py": "54b52df7bd180e06b3a97dbda1803536063dc33417bb913077d13b98c67f5719",
+    "results/birnbaum-grid-20261217/comparison.csv": "37e0306b0b5b3b1673819a2a09f24452c3407e2f13057263827c20ff3ff7508a",
+    "results/birnbaum-grid-20261217/metrics.json": "0d820b88823cbd10b71d767e791ebeb41bf687122aebb66ba8b7440448f7ed9f",
+    "results/birnbaum-grid-20261217/peaks.csv": "ed61d16e153ee270287cb9f8001ea0303c6adb968c80a4bf8fe2b3f237a76ee2",
+    "results/birnbaum-grid-20261217/protocol.md": "bf4082e8890285b33d244f19c47739f972cef0e0d5b577ab64407c747b0c414d",
+    "scripts/birnbaum_zz.py": "c2d832595fcbc2d5244d787cf90769b41accee9daf5e02a6f98fa58c3713643a",
+    "scripts/birnbaum_ideal.py": "e6dd63eef36c2700caea247747d1f3c21a6c99ae86b88b606818613671d1fa82",
+    "scripts/birnbaum_blockade.py": "082b72b6bd61c2090b38057143f21655d217ee453c6faf5f83f89151a32eb6bb",
+    "scripts/birnbaum_peak_nodes.py": "6f65e66b567144d6003fe8bddc00979d1dd7cffada4ddfa004b8af8c6a8629f3",
+    "scripts/read_birnbaum_figures.py": "0b4e76a27ff5bccd17ede931280753b4a5d472f558bc0236c8f3cfd1c2c6322a",
+    "results/birnbaum-zz-20261215/reference.csv": "2bf0085584f3a3eb4aad7d02d7e80cd7d9225f1ef23f5c04e460567d087ead6e",
+    "results/birnbaum-zz-20261215/states.csv": "44dd825ef2036034450a13998c4d361da6e6a70418572deae3142432159ff9d1",
+    "results/birnbaum-zz-20261215/metrics.json": "cc90ea300494893caa3ed0607b3c951db8bf9c6cbfadb792601aea76190f4e74"
+  },
+  "additional_commands": [
+    [
+      "python3",
+      "-B",
+      "scripts/birnbaum_peak_nodes.py",
+      "--output",
+      "results/birnbaum-grid-20261217/peaks.csv"
+    ]
+  ]
+}
