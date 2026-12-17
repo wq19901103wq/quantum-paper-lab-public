@@ -7272,6 +7272,17 @@
         "noise-qec",
         "reproduction-methods"
       ]
+    },
+    {
+      "id": "bdsw-switches-comparison",
+      "path": "directions/qec/BDSW_SWITCHES_COMPARISON.md",
+      "title": "BDSW 图 7–9：连续保真度切换边界",
+      "category": "implementation",
+      "summary": "核对第 29 页递推停止规则与图 8、9 的 DR 和 DM 净率",
+      "topic_ids": [
+        "noise-qec",
+        "reproduction-methods"
+      ]
     }
   ],
   "search_goal_groups": [
@@ -11293,7 +11304,8 @@
         "shor-order-comparison",
         "mek-repaired-comparison",
         "smith-window-comparison",
-        "yan-coverage-comparison"
+        "yan-coverage-comparison",
+        "bdsw-switches-comparison"
       ],
       "relations": [
         {
@@ -12240,6 +12252,11 @@
           "catalog": "runs",
           "id": "qec-yan-coverage",
           "reason": "对照图 3a 两个码距的大网络训练记录，按完整输入向量是否在训练集中出现过分组"
+        },
+        {
+          "catalog": "runs",
+          "id": "qec-bdsw-switches",
+          "reason": "核对第 29 页递推停止规则与图 8、9 的 DR 和 DM 净率"
         }
       ]
     },
@@ -14001,7 +14018,8 @@
         "w-reflectivity-comparison",
         "mek-repaired-comparison",
         "smith-window-comparison",
-        "yan-coverage-comparison"
+        "yan-coverage-comparison",
+        "bdsw-switches-comparison"
       ],
       "relations": [
         {
@@ -15648,6 +15666,11 @@
           "catalog": "runs",
           "id": "qec-yan-coverage",
           "reason": "对照图 3a 两个码距的大网络训练记录，按完整输入向量是否在训练集中出现过分组"
+        },
+        {
+          "catalog": "runs",
+          "id": "qec-bdsw-switches",
+          "reason": "核对第 29 页递推停止规则与图 8、9 的 DR 和 DM 净率"
         }
       ]
     },
@@ -33223,7 +33246,8 @@
         "bdsw-sharing-comparison",
         "bdsw-frames-comparison",
         "bdsw-logical-comparison",
-        "bdsw-cost-comparison"
+        "bdsw-cost-comparison",
+        "bdsw-switches-comparison"
       ],
       "version": "arXiv:quant-ph/9604024v2，1996-08-08",
       "reading_level": "selected-sections",
