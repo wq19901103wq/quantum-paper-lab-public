@@ -1435,3 +1435,7 @@ Shor 与 Smolin 表 II 的尾项初稿把两个中央读数重量当成等量，
 ### 检查最优码长切换时的绘图偏移
 
 Fern 与 Whaley 图 3 左图两条单层曲线均在半线宽内，放大图的 12 个内部顶点却全部超差。把此前从散列线得到的控制网格固定下来，逐控制点选码长后再做 Bernstein 平滑，12 点均进入线宽。最接近切换处的一点同时包含 5 位和 7 位码。仍有 3 点不能按整数坐标还原，其中采样轴的偏差与熵公式无关。保留原始判定。 [原文对照](../directions/qec/FERN_SINGLE_COMPARISON.md) · [逐项差值](../directions/qec/results/fern-single-20261217/comparison.csv)
+
+### 分开核对互补串的概率比和熵权重
+
+Fern 与 Whaley 图 3 的双层码初算在外码长 2 时给出异常高的边界。检查中央重量向外偏移 r 个位置的分支，发现概率比误用了熵核中的 2r。修正成 r 后，与独立逐重量求和和对称交点一致。两条级联曲线在放大图仍有七个顶点超差。用放大图的网格推回概览图，靠近端点的偏差超过半线宽，无法据此确认作者的绘图流程。 [原文对照](../directions/qec/FERN_PAIR_COMPARISON.md) · [逐项差值](../directions/qec/results/fern-pair-20261217/comparison.csv)
