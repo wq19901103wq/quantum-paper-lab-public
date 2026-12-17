@@ -5704,6 +5704,66 @@ Plot the original-axis comparison separately from the length-cap diagnostic.
 
 
 
+## [fern_five_mc.py](scripts/fern_five_mc.py)
+
+Grouped importance sampling. All p values are fractions, H is in bits.
+
+### `channel_probs(table, p)`
+
+
+
+### `combine(rows)`
+
+
+
+### `build(binary)`
+
+
+
+### `sample(table, level, p0, grid, groups, trees, seed, binary=None)`
+
+Return raw sums in group-major, input-grid order. Trees are per group.
+
+### `main()`
+
+
+
+## [fern_five_threshold.py](scripts/fern_five_threshold.py)
+
+Finite five-code thresholds. Replay grouped scores or resume physical draws.
+
+### `seed(table, level, group)`
+
+
+
+### `measure(folder, exe, table, level, grid, prefix=None)`
+
+Each file is an atomic checkpoint of one stream and its abscissae.
+
+### `pool(data, drop=None)`
+
+
+
+### `root(grid, values)`
+
+Lagrange interpolation at equally spaced points, then bisection in pp.
+
+### `simulate(folder)`
+
+
+
+### `jackknife(data, stride)`
+
+
+
+### `comparison(data)`
+
+
+
+### `run(dest, simulate_dir=None)`
+
+
+
 ## [fern_geometry.py](scripts/fern_geometry.py)
 
 Fig. 3, arXiv:0708.1597v3. Segments crossing qX=qZ, in original EPS units.
