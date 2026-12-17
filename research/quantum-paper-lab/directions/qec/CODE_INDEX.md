@@ -5896,6 +5896,42 @@ Lagrange interpolation at equally spaced points, then bisection in pp.
 
 
 
+## [fern_frames.py](scripts/fern_frames.py)
+
+Diagnostic axis-frame scan for Fern and Whaley Table I, p. 2.
+
+### `framed_rows(p, frames)`
+
+B syndrome weights 0,1,2; permute only known logical Pauli labels.
+
+### `value(p, frames, outer)`
+
+
+
+### `fast_value(p, frames, outer)`
+
+Double precision prefilter, using the same syndrome convolution and orbit.
+
+### `label(frames)`
+
+
+
+### `refine(frames, outer, fa, fb)`
+
+
+
+### `scan(outer)`
+
+
+
+### `calculate()`
+
+
+
+### `main()`
+
+
+
 ## [fern_generalized.py](scripts/fern_generalized.py)
 
 Generalized Shor Bloch-axis maps from Fern et al., section V.B.
