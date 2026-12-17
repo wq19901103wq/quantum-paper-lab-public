@@ -1477,6 +1477,8 @@ Fern 与 Whaley 第 7 页用物理熵为 1 固定输入，再算 5 in 16 的逻�
 
 ## 模型与选模规则
 
+**重复码的三个选长目标。** 一个长度 m 的码块最多携带一比特，故每位速率不超过 1/m。这个界已排除码长与 1/qz 同阶且同时达到文中散列点渐近式的解释。四个点的比值上升不足以说明比值趋于 1，已改为分别给出熵最小和速率最大的界。零率阈值需另求。 [原文对照](../directions/qec/SMITH_ASYMPTOTIC_COMPARISON.md) · [逐项差值](../directions/qec/results/smith-asymptotic-20261217/comparison.csv)
+
 **把密度矩阵公式换到通道矩阵。** 式 (10) 沿用态上的 ε/2 系数会把输出迹降至 1−ε/2。用式 (3) 的首行和 162 个输入核对后，确认式后文字的 ε 才能恢复单位迹。已将两种写法分列。精确门噪声合成还要求中间通道保持最大混合态。 [原文对照](../directions/qec/FERN_GATES_COMPARISON.md) · [逐项差值](../directions/qec/results/fern-gates-20261217/comparison.csv)
 
 **Fern 与 Whaley 表 I 的两级比较。** 初算把 B 外码的阈值对到了第一级，B 与 P 的命中数不等。统一比较第二级后，同时交换 X 和 Z 以及 B 和 P，216 对端点值一一对应。F 有独立的逻辑映射。648 种轴排列中 16 种与印数相容，仍缺作者对逻辑轴的约定。原表按原码序只通过 4/6 格。 [原文对照](../directions/qec/FERN_FRAMES_COMPARISON.md) · [逐项差值](../directions/qec/results/fern-frames-20261217/comparison.csv)

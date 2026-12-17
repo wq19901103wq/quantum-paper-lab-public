@@ -2817,6 +2817,13 @@
       "scope": "把从原图得到的共同阈值用于三次本地训练，按相同轮次比较码距 13 和 15。"
     },
     {
+      "id": "qec-smith-asymptotic",
+      "direction": "qec",
+      "environment": ".venv",
+      "script": "scripts/smith_asymptotic.py",
+      "scope": "在四个独立翻转散列点扫描 3,600 个码长，区分最小条件熵与最大每位速率，按码长检查原文渐近式。"
+    },
+    {
       "id": "qec-smith-outer",
       "direction": "qec",
       "environment": ".venv",

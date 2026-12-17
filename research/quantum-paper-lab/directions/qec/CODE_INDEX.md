@@ -13292,6 +13292,42 @@ Use one pooled ideal per distance and the individual shot budget at every epoch.
 
 
 
+## [smith_asymptotic.py](scripts/smith_asymptotic.py)
+
+Finite scans of the near-pure-flip asymptotic claim in Smith--Smolin.
+
+### `h2(p)`
+
+
+
+### `binom_logpmf(m, k, p)`
+
+
+
+### `hx(m, qx)`
+
+Average the posterior uncertainty of paired complementary strings.
+
+### `hx.term(k)`
+
+
+
+### `solve_qx(qz)`
+
+
+
+### `values(qz, m, qx)`
+
+
+
+### `calculate(qzs=QZS)`
+
+
+
+### `write(output, data)`
+
+
+
 ## [smith_outer.py](scripts/smith_outer.py)
 
 Smith and Smolin Fig. 2: compare the two inner codes over all outer lengths.

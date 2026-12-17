@@ -1,0 +1,47 @@
+{
+  "experiment": {
+    "id": "qec-smith-asymptotic",
+    "direction": "qec",
+    "environment": ".venv",
+    "script": "scripts/smith_asymptotic.py",
+    "scope": "在四个独立翻转散列点扫描 3,600 个码长，区分最小条件熵与最大每位速率，按码长检查原文渐近式。"
+  },
+  "date": "2026-12-17",
+  "status": "passed",
+  "status_scope": "execution",
+  "exit_code": 0,
+  "paper_id": "arxiv:quant-ph/0604107",
+  "paper_reproduced": false,
+  "scope": "在四个独立翻转散列点扫描 3,600 个码长，区分最小条件熵与最大每位速率，按码长检查原文渐近式。",
+  "result": "相位翻转率 0.001 时，条件熵最低的码长为 155，每位速率最高的码长为 25。最大速率 0.003009，原文渐近式在该点为 0.0071485。",
+  "limitations": "有限扫描无原文数值容差。渐近推导限于固定散列点，不判定沿其他路径的最优零率阈值。",
+  "python": "3.11.15",
+  "dependencies": "Python standard library",
+  "command": [
+    "python3",
+    "-B",
+    "scripts/smith_asymptotic.py",
+    "--output",
+    "replay/smith-asymptotic/metrics.json"
+  ],
+  "test_command": [
+    "python3",
+    "-B",
+    "-m",
+    "unittest",
+    "discover",
+    "-s",
+    "tests",
+    "-p",
+    "test_smith_asymptotic.py"
+  ],
+  "reproduction_guide": "SMITH_ASYMPTOTIC_COMPARISON.md",
+  "sha256": {
+    "scripts/smith_asymptotic.py": "624ae8eff45e9b338273e7c2d59ed60ad77b001e258c5647975756d41559490a",
+    "tests/test_smith_asymptotic.py": "85947438c146a01300d0dd9f9afc99863760c8c80feac71456fe22313e83dc2c",
+    "results/smith-asymptotic-20261217/comparison.csv": "cafdd7c3f8508238c036ffd500ce476e29fb3a3bd97f61d5c3ca091fdce05e07",
+    "results/smith-asymptotic-20261217/metrics.json": "52461be35e87e872bf985b9de2c5077a1b18dd3e48ff63ab941edd5d9b134c65",
+    "results/smith-asymptotic-20261217/protocol.md": "9821849c202ae3798fc1f543a0795883b2dd26995e133359fe30e74b1c22ef47"
+  },
+  "source_pdf_sha256": "7a15907271d31a6351c085bebc61c8902e4c574ddae186a211aa5d6ff40ac496"
+}
