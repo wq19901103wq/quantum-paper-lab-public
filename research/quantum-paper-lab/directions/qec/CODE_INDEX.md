@@ -6940,6 +6940,34 @@ Steane pure-phase (0,0,p) two-level weighted conditional entropy in bits.
 
 Return the two-level H=0.5 diagnostic root as a probability.
 
+## [fern_physical_row.py](scripts/fern_physical_row.py)
+
+Full measure-prepare channel and Fern CSS row-map diagnostics (stdlib only).
+
+### `g(a, b, c, d)`
+
+
+
+### `step(row)`
+
+
+
+### `eigenvalues_hermitian(h)`
+
+Hermitian Jacobi via its real symmetric 2n-dimensional representation.
+
+### `channel(eps, xc)`
+
+
+
+### `run()`
+
+
+
+### `main()`
+
+
+
 ## [fern_quartic.py](scripts/fern_quartic.py)
 
 Fern et al. V.D.2: resolve the fourth-order shift of a seven-qubit CSS row.

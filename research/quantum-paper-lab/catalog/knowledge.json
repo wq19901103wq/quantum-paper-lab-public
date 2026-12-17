@@ -7205,6 +7205,17 @@
         "noise-qec",
         "reproduction-methods"
       ]
+    },
+    {
+      "id": "fern-physical-row-comparison",
+      "path": "directions/qec/FERN_PHYSICAL_ROW_COMPARISON.md",
+      "title": "七比特码的 X 行收敛后，信道输出什么？",
+      "category": "implementation",
+      "summary": "核对七比特码四分量目标行及测量制备信道的物理含义",
+      "topic_ids": [
+        "noise-qec",
+        "reproduction-methods"
+      ]
     }
   ],
   "search_goal_groups": [
@@ -11216,7 +11227,8 @@
         "smith-choi-comparison",
         "fern-five-cells-comparison",
         "fern-special-v1-comparison",
-        "smith-best-rate-comparison"
+        "smith-best-rate-comparison",
+        "fern-physical-row-comparison"
       ],
       "relations": [
         {
@@ -12138,6 +12150,11 @@
           "catalog": "runs",
           "id": "qec-smith-best-rate",
           "reason": "双 Pauli 信道在正散列率和散列根两处的 5 in m 码率，外码长 1 至 100。"
+        },
+        {
+          "catalog": "runs",
+          "id": "qec-fern-physical-row",
+          "reason": "核对七比特码四分量目标行及测量制备信道的物理含义"
         }
       ]
     },
@@ -13893,7 +13910,8 @@
         "fern-five-cells-comparison",
         "fern-special-v1-comparison",
         "duan-duration-comparison",
-        "smith-best-rate-comparison"
+        "smith-best-rate-comparison",
+        "fern-physical-row-comparison"
       ],
       "relations": [
         {
@@ -15510,6 +15528,11 @@
           "catalog": "runs",
           "id": "qec-smith-best-rate",
           "reason": "双 Pauli 信道在正散列率和散列根两处的 5 in m 码率，外码长 1 至 100。"
+        },
+        {
+          "catalog": "runs",
+          "id": "qec-fern-physical-row",
+          "reason": "核对七比特码四分量目标行及测量制备信道的物理含义"
         }
       ]
     },
@@ -33222,7 +33245,8 @@
         "fern-disk-comparison",
         "fern-gates-comparison",
         "fern-general-noise-comparison",
-        "fern-distance-comparison"
+        "fern-distance-comparison",
+        "fern-physical-row-comparison"
       ],
       "version": "arXiv:quant-ph/0409084v2，2006-03-15",
       "reading_level": "selected-sections",

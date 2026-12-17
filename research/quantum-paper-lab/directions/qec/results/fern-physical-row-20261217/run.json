@@ -1,0 +1,47 @@
+{
+  "experiment": {
+    "id": "qec-fern-physical-row",
+    "direction": "qec",
+    "environment": ".venv",
+    "script": "scripts/fern_physical_row.py",
+    "scope": "核对七比特码四分量目标行及测量制备信道的物理含义"
+  },
+  "date": "2026-12-17",
+  "status": "passed",
+  "status_scope": "execution",
+  "exit_code": 0,
+  "paper_id": "arxiv:quant-ph/0409084",
+  "paper_reproduced": false,
+  "scope": "核对七比特码四分量目标行及测量制备信道的物理含义",
+  "result": "第 10 页 X 行目标 [1,0,0,0]。四个物理输入在第 54、28、24、21 级达到容差，120 级最大差 1.11×10⁻¹⁶，相对恒等的平均保真度均为 0.5。",
+  "limitations": "测量制备信道为本地构造。另两点初始 Choi 有负本征值，只保留代数结果。",
+  "python": "3.11.15",
+  "dependencies": "Python standard library",
+  "command": [
+    "python3",
+    "-B",
+    "scripts/fern_physical_row.py",
+    "--output",
+    "replay/fern-physical-row/metrics.json"
+  ],
+  "test_command": [
+    "python3",
+    "-B",
+    "-m",
+    "unittest",
+    "discover",
+    "-s",
+    "tests",
+    "-p",
+    "test_fern_physical_row.py"
+  ],
+  "reproduction_guide": "FERN_PHYSICAL_ROW_COMPARISON.md",
+  "sha256": {
+    "scripts/fern_physical_row.py": "ec7234cde5316052468a58866d5d433bcdb9cd87e5dc2a900dca33ec08b6475b",
+    "tests/test_fern_physical_row.py": "577918578f62dd84326b4ae39ad569510fdf51cb6fa87ac4c6e5c8beee6651fc",
+    "results/fern-physical-row-20261217/comparison.csv": "fff402eaf04d5f27628c3c98300d5e0ab88fe62b1d78b68265c2dda5617a0f84",
+    "results/fern-physical-row-20261217/metrics.json": "62176a6cb7b9cb4bd5174c5e0465f987e9c87facc421cea011a0d209246bc46d",
+    "results/fern-physical-row-20261217/protocol.md": "5d9ad0c57d5bc7a02ebbdacb5a544a04dc8dcc1e7e7a5c0a43a95a85f62485d3"
+  },
+  "source_pdf_sha256": "9119765ac810815f76be536b0ab3cfd20a2a3f9a315c376466c124522af65817"
+}
