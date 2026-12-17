@@ -6884,6 +6884,17 @@
         "noise-qec",
         "reproduction-methods"
       ]
+    },
+    {
+      "id": "atomflow-edges-comparison",
+      "path": "directions/rearrangement/ATOMFLOW_EDGES_COMPARISON.md",
+      "title": "AtomFlow 图 7 的外围暂存与移除诊断",
+      "category": "implementation",
+      "summary": "用相同初态回放两组 38 条操作并核对图 7b 的逐行原子数与分侧规则。",
+      "topic_ids": [
+        "rearrangement",
+        "reproduction-methods"
+      ]
     }
   ],
   "search_goal_groups": [
@@ -11864,7 +11875,8 @@
         "tetris-reservoir-comparison",
         "cnn-consistency-comparison",
         "atommovr-order-comparison",
-        "atommovr-scale-comparison"
+        "atommovr-scale-comparison",
+        "atomflow-edges-comparison"
       ],
       "relations": [
         {
@@ -12226,6 +12238,11 @@
           "catalog": "runs",
           "id": "rearrangement-atomflow-packets",
           "reason": "按子步恢复图 8 的空包位置和时间偏移，另在图 7 排序器中单独反转暂存优先方向。"
+        },
+        {
+          "catalog": "runs",
+          "id": "rearrangement-atomflow-edges",
+          "reason": "用相同初态回放两组 38 条操作并核对图 7b 的逐行原子数与分侧规则。"
         }
       ]
     },
@@ -13387,7 +13404,8 @@
         "w-mixtures-comparison",
         "w-certificate-comparison",
         "ed8a-joint-comparison",
-        "smith-rates-comparison"
+        "smith-rates-comparison",
+        "atomflow-edges-comparison"
       ],
       "relations": [
         {
@@ -14859,6 +14877,11 @@
           "catalog": "runs",
           "id": "qec-smith-rates",
           "reason": "在独立位、相位错误下逐点选取 1 至 33 位重复码的最大速率，分别按图注与正文方向比较。"
+        },
+        {
+          "catalog": "runs",
+          "id": "rearrangement-atomflow-edges",
+          "reason": "用相同初态回放两组 38 条操作并核对图 7b 的逐行原子数与分侧规则。"
         }
       ]
     },

@@ -1,0 +1,771 @@
+{
+  "paper_id": "arxiv:2607.11490",
+  "figure": "7",
+  "protocol": "results/atomflow-edges-20261217/protocol.md",
+  "model": "24x24 binary lattice; archived moves; inner priority is local diagnostic",
+  "tolerance_cells": 0,
+  "paper_mask_source": "state_array_sorted in atomflow-grid-20261216/reference.json; post-hoc only",
+  "inputs": {
+    "author_sequence": "atomflow-grid-20261216/reference.json",
+    "inner_sequence": "atomflow-packets-20261217/inner.json"
+  },
+  "summary": {
+    "author_diff_coords": [
+      [
+        3,
+        0
+      ],
+      [
+        3,
+        3
+      ],
+      [
+        3,
+        20
+      ],
+      [
+        3,
+        21
+      ],
+      [
+        3,
+        22
+      ],
+      [
+        3,
+        23
+      ],
+      [
+        6,
+        0
+      ],
+      [
+        6,
+        1
+      ],
+      [
+        6,
+        2
+      ],
+      [
+        6,
+        3
+      ],
+      [
+        6,
+        20
+      ],
+      [
+        6,
+        21
+      ],
+      [
+        6,
+        22
+      ],
+      [
+        6,
+        23
+      ],
+      [
+        10,
+        22
+      ],
+      [
+        10,
+        23
+      ],
+      [
+        13,
+        0
+      ],
+      [
+        13,
+        1
+      ],
+      [
+        13,
+        3
+      ],
+      [
+        13,
+        20
+      ],
+      [
+        13,
+        23
+      ],
+      [
+        19,
+        0
+      ],
+      [
+        19,
+        2
+      ],
+      [
+        19,
+        3
+      ],
+      [
+        19,
+        20
+      ],
+      [
+        19,
+        22
+      ],
+      [
+        19,
+        23
+      ]
+    ],
+    "inner_diff_coords": [
+      [
+        6,
+        21
+      ],
+      [
+        6,
+        22
+      ],
+      [
+        10,
+        22
+      ],
+      [
+        10,
+        23
+      ],
+      [
+        13,
+        1
+      ],
+      [
+        19,
+        1
+      ],
+      [
+        19,
+        22
+      ]
+    ],
+    "author_only_paper": 11,
+    "author_only_run": 16,
+    "inner_only_paper": 1,
+    "inner_only_run": 6,
+    "center_author_diff": 0,
+    "center_inner_diff": 0,
+    "outer_author_diff": 27,
+    "outer_inner_diff": 7,
+    "initial_count": 289,
+    "paper_count": 247,
+    "author_count": 252,
+    "inner_count": 252,
+    "author_removed": 37,
+    "inner_removed": 37
+  },
+  "sequences": {
+    "author": {
+      "actions": 38,
+      "initial_count": 289,
+      "final_count": 252,
+      "removed_total": 37,
+      "action_conservation": true
+    },
+    "inner_priority_local": {
+      "actions": 38,
+      "initial_count": 289,
+      "final_count": 252,
+      "removed_total": 37,
+      "action_conservation": true
+    }
+  },
+  "balanced_left_cell_diff": 7,
+  "rule_diagnostics": {
+    "predeclared_candidate_rule": "same continuous capacity rule per row; keep order; split odd remainder with extra atom to left; overflow removed using existing edge-exit action",
+    "status": "not identifiable from archived sequences alone: sequences encode selected coordinates, not rejected candidates or parking choice rule",
+    "fixed_operation_result": "see per-row records and exact cell delta arrays; no extra row-specific tuning",
+    "author_diff_coordinates_row_col": [
+      [
+        3,
+        0
+      ],
+      [
+        3,
+        3
+      ],
+      [
+        3,
+        20
+      ],
+      [
+        3,
+        21
+      ],
+      [
+        3,
+        22
+      ],
+      [
+        3,
+        23
+      ],
+      [
+        6,
+        0
+      ],
+      [
+        6,
+        1
+      ],
+      [
+        6,
+        2
+      ],
+      [
+        6,
+        3
+      ],
+      [
+        6,
+        20
+      ],
+      [
+        6,
+        21
+      ],
+      [
+        6,
+        22
+      ],
+      [
+        6,
+        23
+      ],
+      [
+        10,
+        22
+      ],
+      [
+        10,
+        23
+      ],
+      [
+        13,
+        0
+      ],
+      [
+        13,
+        1
+      ],
+      [
+        13,
+        3
+      ],
+      [
+        13,
+        20
+      ],
+      [
+        13,
+        23
+      ],
+      [
+        19,
+        0
+      ],
+      [
+        19,
+        2
+      ],
+      [
+        19,
+        3
+      ],
+      [
+        19,
+        20
+      ],
+      [
+        19,
+        22
+      ],
+      [
+        19,
+        23
+      ]
+    ],
+    "inner_diff_coordinates_row_col": [
+      [
+        6,
+        21
+      ],
+      [
+        6,
+        22
+      ],
+      [
+        10,
+        22
+      ],
+      [
+        10,
+        23
+      ],
+      [
+        13,
+        1
+      ],
+      [
+        19,
+        1
+      ],
+      [
+        19,
+        22
+      ]
+    ],
+    "per_row_lower_bounds": [
+      {
+        "sequence": "author",
+        "row": 0,
+        "paper_only": 0,
+        "run_only": 0,
+        "net_surplus": 0,
+        "min_relocations_if_preserving_row": 0,
+        "min_replacements_for_exact_row": 0
+      },
+      {
+        "sequence": "inner_priority_local",
+        "row": 0,
+        "paper_only": 0,
+        "run_only": 0,
+        "net_surplus": 0,
+        "min_relocations_if_preserving_row": 0,
+        "min_replacements_for_exact_row": 0
+      },
+      {
+        "sequence": "author",
+        "row": 1,
+        "paper_only": 0,
+        "run_only": 0,
+        "net_surplus": 0,
+        "min_relocations_if_preserving_row": 0,
+        "min_replacements_for_exact_row": 0
+      },
+      {
+        "sequence": "inner_priority_local",
+        "row": 1,
+        "paper_only": 0,
+        "run_only": 0,
+        "net_surplus": 0,
+        "min_relocations_if_preserving_row": 0,
+        "min_replacements_for_exact_row": 0
+      },
+      {
+        "sequence": "author",
+        "row": 2,
+        "paper_only": 0,
+        "run_only": 0,
+        "net_surplus": 0,
+        "min_relocations_if_preserving_row": 0,
+        "min_replacements_for_exact_row": 0
+      },
+      {
+        "sequence": "inner_priority_local",
+        "row": 2,
+        "paper_only": 0,
+        "run_only": 0,
+        "net_surplus": 0,
+        "min_relocations_if_preserving_row": 0,
+        "min_replacements_for_exact_row": 0
+      },
+      {
+        "sequence": "author",
+        "row": 3,
+        "paper_only": 3,
+        "run_only": 3,
+        "net_surplus": 0,
+        "min_relocations_if_preserving_row": 3,
+        "min_replacements_for_exact_row": 3
+      },
+      {
+        "sequence": "inner_priority_local",
+        "row": 3,
+        "paper_only": 0,
+        "run_only": 0,
+        "net_surplus": 0,
+        "min_relocations_if_preserving_row": 0,
+        "min_replacements_for_exact_row": 0
+      },
+      {
+        "sequence": "author",
+        "row": 4,
+        "paper_only": 0,
+        "run_only": 0,
+        "net_surplus": 0,
+        "min_relocations_if_preserving_row": 0,
+        "min_replacements_for_exact_row": 0
+      },
+      {
+        "sequence": "inner_priority_local",
+        "row": 4,
+        "paper_only": 0,
+        "run_only": 0,
+        "net_surplus": 0,
+        "min_relocations_if_preserving_row": 0,
+        "min_replacements_for_exact_row": 0
+      },
+      {
+        "sequence": "author",
+        "row": 5,
+        "paper_only": 0,
+        "run_only": 0,
+        "net_surplus": 0,
+        "min_relocations_if_preserving_row": 0,
+        "min_replacements_for_exact_row": 0
+      },
+      {
+        "sequence": "inner_priority_local",
+        "row": 5,
+        "paper_only": 0,
+        "run_only": 0,
+        "net_surplus": 0,
+        "min_relocations_if_preserving_row": 0,
+        "min_replacements_for_exact_row": 0
+      },
+      {
+        "sequence": "author",
+        "row": 6,
+        "paper_only": 3,
+        "run_only": 5,
+        "net_surplus": 2,
+        "min_relocations_if_preserving_row": 3,
+        "min_replacements_for_exact_row": 5
+      },
+      {
+        "sequence": "inner_priority_local",
+        "row": 6,
+        "paper_only": 0,
+        "run_only": 2,
+        "net_surplus": 2,
+        "min_relocations_if_preserving_row": 0,
+        "min_replacements_for_exact_row": 2
+      },
+      {
+        "sequence": "author",
+        "row": 7,
+        "paper_only": 0,
+        "run_only": 0,
+        "net_surplus": 0,
+        "min_relocations_if_preserving_row": 0,
+        "min_replacements_for_exact_row": 0
+      },
+      {
+        "sequence": "inner_priority_local",
+        "row": 7,
+        "paper_only": 0,
+        "run_only": 0,
+        "net_surplus": 0,
+        "min_relocations_if_preserving_row": 0,
+        "min_replacements_for_exact_row": 0
+      },
+      {
+        "sequence": "author",
+        "row": 8,
+        "paper_only": 0,
+        "run_only": 0,
+        "net_surplus": 0,
+        "min_relocations_if_preserving_row": 0,
+        "min_replacements_for_exact_row": 0
+      },
+      {
+        "sequence": "inner_priority_local",
+        "row": 8,
+        "paper_only": 0,
+        "run_only": 0,
+        "net_surplus": 0,
+        "min_relocations_if_preserving_row": 0,
+        "min_replacements_for_exact_row": 0
+      },
+      {
+        "sequence": "author",
+        "row": 9,
+        "paper_only": 0,
+        "run_only": 0,
+        "net_surplus": 0,
+        "min_relocations_if_preserving_row": 0,
+        "min_replacements_for_exact_row": 0
+      },
+      {
+        "sequence": "inner_priority_local",
+        "row": 9,
+        "paper_only": 0,
+        "run_only": 0,
+        "net_surplus": 0,
+        "min_relocations_if_preserving_row": 0,
+        "min_replacements_for_exact_row": 0
+      },
+      {
+        "sequence": "author",
+        "row": 10,
+        "paper_only": 0,
+        "run_only": 2,
+        "net_surplus": 2,
+        "min_relocations_if_preserving_row": 0,
+        "min_replacements_for_exact_row": 2
+      },
+      {
+        "sequence": "inner_priority_local",
+        "row": 10,
+        "paper_only": 0,
+        "run_only": 2,
+        "net_surplus": 2,
+        "min_relocations_if_preserving_row": 0,
+        "min_replacements_for_exact_row": 2
+      },
+      {
+        "sequence": "author",
+        "row": 11,
+        "paper_only": 0,
+        "run_only": 0,
+        "net_surplus": 0,
+        "min_relocations_if_preserving_row": 0,
+        "min_replacements_for_exact_row": 0
+      },
+      {
+        "sequence": "inner_priority_local",
+        "row": 11,
+        "paper_only": 0,
+        "run_only": 0,
+        "net_surplus": 0,
+        "min_relocations_if_preserving_row": 0,
+        "min_replacements_for_exact_row": 0
+      },
+      {
+        "sequence": "author",
+        "row": 12,
+        "paper_only": 0,
+        "run_only": 0,
+        "net_surplus": 0,
+        "min_relocations_if_preserving_row": 0,
+        "min_replacements_for_exact_row": 0
+      },
+      {
+        "sequence": "inner_priority_local",
+        "row": 12,
+        "paper_only": 0,
+        "run_only": 0,
+        "net_surplus": 0,
+        "min_relocations_if_preserving_row": 0,
+        "min_replacements_for_exact_row": 0
+      },
+      {
+        "sequence": "author",
+        "row": 13,
+        "paper_only": 2,
+        "run_only": 3,
+        "net_surplus": 1,
+        "min_relocations_if_preserving_row": 2,
+        "min_replacements_for_exact_row": 3
+      },
+      {
+        "sequence": "inner_priority_local",
+        "row": 13,
+        "paper_only": 0,
+        "run_only": 1,
+        "net_surplus": 1,
+        "min_relocations_if_preserving_row": 0,
+        "min_replacements_for_exact_row": 1
+      },
+      {
+        "sequence": "author",
+        "row": 14,
+        "paper_only": 0,
+        "run_only": 0,
+        "net_surplus": 0,
+        "min_relocations_if_preserving_row": 0,
+        "min_replacements_for_exact_row": 0
+      },
+      {
+        "sequence": "inner_priority_local",
+        "row": 14,
+        "paper_only": 0,
+        "run_only": 0,
+        "net_surplus": 0,
+        "min_relocations_if_preserving_row": 0,
+        "min_replacements_for_exact_row": 0
+      },
+      {
+        "sequence": "author",
+        "row": 15,
+        "paper_only": 0,
+        "run_only": 0,
+        "net_surplus": 0,
+        "min_relocations_if_preserving_row": 0,
+        "min_replacements_for_exact_row": 0
+      },
+      {
+        "sequence": "inner_priority_local",
+        "row": 15,
+        "paper_only": 0,
+        "run_only": 0,
+        "net_surplus": 0,
+        "min_relocations_if_preserving_row": 0,
+        "min_replacements_for_exact_row": 0
+      },
+      {
+        "sequence": "author",
+        "row": 16,
+        "paper_only": 0,
+        "run_only": 0,
+        "net_surplus": 0,
+        "min_relocations_if_preserving_row": 0,
+        "min_replacements_for_exact_row": 0
+      },
+      {
+        "sequence": "inner_priority_local",
+        "row": 16,
+        "paper_only": 0,
+        "run_only": 0,
+        "net_surplus": 0,
+        "min_relocations_if_preserving_row": 0,
+        "min_replacements_for_exact_row": 0
+      },
+      {
+        "sequence": "author",
+        "row": 17,
+        "paper_only": 0,
+        "run_only": 0,
+        "net_surplus": 0,
+        "min_relocations_if_preserving_row": 0,
+        "min_replacements_for_exact_row": 0
+      },
+      {
+        "sequence": "inner_priority_local",
+        "row": 17,
+        "paper_only": 0,
+        "run_only": 0,
+        "net_surplus": 0,
+        "min_relocations_if_preserving_row": 0,
+        "min_replacements_for_exact_row": 0
+      },
+      {
+        "sequence": "author",
+        "row": 18,
+        "paper_only": 0,
+        "run_only": 0,
+        "net_surplus": 0,
+        "min_relocations_if_preserving_row": 0,
+        "min_replacements_for_exact_row": 0
+      },
+      {
+        "sequence": "inner_priority_local",
+        "row": 18,
+        "paper_only": 0,
+        "run_only": 0,
+        "net_surplus": 0,
+        "min_relocations_if_preserving_row": 0,
+        "min_replacements_for_exact_row": 0
+      },
+      {
+        "sequence": "author",
+        "row": 19,
+        "paper_only": 3,
+        "run_only": 3,
+        "net_surplus": 0,
+        "min_relocations_if_preserving_row": 3,
+        "min_replacements_for_exact_row": 3
+      },
+      {
+        "sequence": "inner_priority_local",
+        "row": 19,
+        "paper_only": 1,
+        "run_only": 1,
+        "net_surplus": 0,
+        "min_relocations_if_preserving_row": 1,
+        "min_replacements_for_exact_row": 1
+      },
+      {
+        "sequence": "author",
+        "row": 20,
+        "paper_only": 0,
+        "run_only": 0,
+        "net_surplus": 0,
+        "min_relocations_if_preserving_row": 0,
+        "min_replacements_for_exact_row": 0
+      },
+      {
+        "sequence": "inner_priority_local",
+        "row": 20,
+        "paper_only": 0,
+        "run_only": 0,
+        "net_surplus": 0,
+        "min_relocations_if_preserving_row": 0,
+        "min_replacements_for_exact_row": 0
+      },
+      {
+        "sequence": "author",
+        "row": 21,
+        "paper_only": 0,
+        "run_only": 0,
+        "net_surplus": 0,
+        "min_relocations_if_preserving_row": 0,
+        "min_replacements_for_exact_row": 0
+      },
+      {
+        "sequence": "inner_priority_local",
+        "row": 21,
+        "paper_only": 0,
+        "run_only": 0,
+        "net_surplus": 0,
+        "min_relocations_if_preserving_row": 0,
+        "min_replacements_for_exact_row": 0
+      },
+      {
+        "sequence": "author",
+        "row": 22,
+        "paper_only": 0,
+        "run_only": 0,
+        "net_surplus": 0,
+        "min_relocations_if_preserving_row": 0,
+        "min_replacements_for_exact_row": 0
+      },
+      {
+        "sequence": "inner_priority_local",
+        "row": 22,
+        "paper_only": 0,
+        "run_only": 0,
+        "net_surplus": 0,
+        "min_relocations_if_preserving_row": 0,
+        "min_replacements_for_exact_row": 0
+      },
+      {
+        "sequence": "author",
+        "row": 23,
+        "paper_only": 0,
+        "run_only": 0,
+        "net_surplus": 0,
+        "min_relocations_if_preserving_row": 0,
+        "min_replacements_for_exact_row": 0
+      },
+      {
+        "sequence": "inner_priority_local",
+        "row": 23,
+        "paper_only": 0,
+        "run_only": 0,
+        "net_surplus": 0,
+        "min_relocations_if_preserving_row": 0,
+        "min_replacements_for_exact_row": 0
+      }
+    ]
+  },
+  "paper_reproduced": false,
+  "local_variant": true,
+  "limits": [
+    "no author source code is included",
+    "no candidate-list/log data records rejected parking positions",
+    "diagnostic is not whole-paper reproduction"
+  ]
+}
