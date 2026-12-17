@@ -7677,6 +7677,17 @@
         "noise-qec",
         "reproduction-methods"
       ]
+    },
+    {
+      "id": "fujii-error-bars-comparison",
+      "path": "directions/control/FUJII_ERROR_BARS_COMPARISON.md",
+      "title": "Fujii 与 Nakajima 图 8：误差棒口径与均值偏差",
+      "category": "implementation",
+      "summary": "对照 Fujii 与 Nakajima 图 8 的 548 个可读误差棒，检验标准差与标准误对均值和整线判定的影响。",
+      "topic_ids": [
+        "quantum-machine-learning",
+        "reproduction-methods"
+      ]
     }
   ],
   "search_goal_groups": [
@@ -10736,7 +10747,8 @@
         "fujii-background-comparison",
         "fujii-joint-comparison",
         "fujii-parity-comparison",
-        "fujii-spread-comparison"
+        "fujii-spread-comparison",
+        "fujii-error-bars-comparison"
       ],
       "relations": [
         {
@@ -10813,6 +10825,11 @@
           "catalog": "runs",
           "id": "control-fujii-spread",
           "reason": "按图 8 的 20 个随机系统逐格比较标准差，并用六点均方根误差下界检查缺失点的影响。"
+        },
+        {
+          "catalog": "runs",
+          "id": "control-fujii-error-bars",
+          "reason": "对照 Fujii 与 Nakajima 图 8 的 548 个可读误差棒，检验标准差与标准误对均值和整线判定的影响。"
         }
       ]
     },
@@ -14621,7 +14638,8 @@
         "zen-curve-classes-comparison",
         "cat-envelope-comparison",
         "bdsw-subsystems-comparison",
-        "colmenarez-distance-comparison"
+        "colmenarez-distance-comparison",
+        "fujii-error-bars-comparison"
       ],
       "relations": [
         {
@@ -16448,6 +16466,11 @@
           "catalog": "runs",
           "id": "qec-colmenarez-distance",
           "reason": "用固定双批的逻辑加态计数核对 Colmenarez 图 5 与正式版补图 S4 的相邻码距抑制比。"
+        },
+        {
+          "catalog": "runs",
+          "id": "control-fujii-error-bars",
+          "reason": "对照 Fujii 与 Nakajima 图 8 的 548 个可读误差棒，检验标准差与标准误对均值和整线判定的影响。"
         }
       ]
     },
@@ -33372,7 +33395,8 @@
         "fujii-background-comparison",
         "fujii-joint-comparison",
         "fujii-parity-comparison",
-        "fujii-spread-comparison"
+        "fujii-spread-comparison",
+        "fujii-error-bars-comparison"
       ],
       "reading_file": {
         "role": "main",

@@ -1571,6 +1571,8 @@ Fern 与 Whaley 第 7 页用物理熵为 1 固定输入，再算 5 in 16 的逻�
 
 ## 抽样精度和比较次数
 
+**已经是标准误的棒长不能再除以样本数的平方根。** 图 8 初稿在合并两边标准误后多除了一次 √20。改按两侧均值方差求和，逐格核对 548 个点。短时记忆通过数随读法变化，但奇偶校验可读的 33 条整线仍全部超过均方根误差上限。 [原文对照](../directions/control/FUJII_ERROR_BARS_COMPARISON.md) · [逐项差值](../directions/control/results/fujii-error-bars-20261218/comparison.csv)
+
 **已知失败的试验至少有一个错位。** 初稿计算平方和上界时遗漏了这个限制，小规模穷举暴露了问题。改为每个失败块先分一位，再集中余数。本地直方图也改用自身的均值和导数，避免与首发计数混用。 [原文对照](../directions/qec/GRAPHQEC_TABLE_ERRORS_COMPARISON.md) · [逐项差值](../directions/qec/results/graphqec-table-errors-20261218/comparison.csv)
 
 **样本构成的解释要同时满足基线。** 选模集上的三次初始化和 MWPM 共用一组比例。初稿忽略空约束，且样本数已在可行区间内时仍要求移到端点。已分别用无解和零变动用例纠正。现有两组实测计数的反演结果不受影响。 [原文对照](../directions/qec/YAN_COVERAGE_SHIFT_COMPARISON.md) · [逐项差值](../directions/qec/results/yan-coverage-shift-20261218/comparison.csv)
