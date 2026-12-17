@@ -4,7 +4,7 @@
 
 后续[散列线逐点对照](FERN_HASHING_COMPARISON.md)检查了两个版本。放大图四个内部折点都超差。平滑可以解释红线偏移，但未能用同一网格复原全部辅助坐标。
 
-独立位与相位噪声在 qX=qZ 时对称。图注指定的单层七位码可用 1 in 7 交换两轴得到，指定级联码是 5 in 77。三个根来自[先前的独立噪声仿真](FERN_INDEPENDENT_COMPARISON.md)。原图注明单层最多 1,500 位，级联内码长小于 9，外码长不超过 219。**本次没有完成对称线上按图注范围重新选优的计算。** 表 VI 的历史扫描上限为 256，其中 7 in 221 超出图注范围。端点处的搜索只用于解释作图差异。这项结果不覆盖完整曲线。
+独立位与相位噪声在 qX=qZ 时对称。图注指定的单层七位码可用 1 in 7 交换两轴得到，指定级联码是 5 in 77。三个根来自[先前的独立噪声仿真](FERN_INDEPENDENT_COMPARISON.md)。原图注明单层最多 1,500 位，级联内码长小于 9，外码长不超过 219。后续[图注交点对照](FERN_CROSSING_COMPARISON.md)已在对称线上按这两个范围重新选优。 表 VI 的历史扫描上限为 256，其中 7 in 221 超出图注范围。端点处的搜索只用于解释作图差异。这项结果不覆盖完整曲线。
 
 [读图约定](results/fern-geometry-20261217/protocol.md) · [逐条差值](results/fern-geometry-20261217/comparison.csv) · [原始线段及端点](results/fern-geometry-20261217/metrics.json) · [运行记录](results/fern-geometry-20261217/run.json)
 

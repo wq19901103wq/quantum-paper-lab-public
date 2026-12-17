@@ -1,0 +1,316 @@
+{
+  "archived_metrics": "results/fern-independent-20261217/metrics.json",
+  "comparison_count": 3,
+  "comparisons": [
+    {
+      "calculated_p": 0.11002786443835952,
+      "calculated_percent": 11.002786443835952,
+      "conclusion": "达标",
+      "counted_as_fig3_crossing": false,
+      "delta_percentage_points": 3.8359520004860315e-09,
+      "method": "direct_hashing",
+      "mirror": "not applicable; not a crossing in this run",
+      "n": 1,
+      "optimal_length_matches": true,
+      "paper_percent": 11.00278644,
+      "passed": true,
+      "role": "reference_only",
+      "source": "Table VI independent-noise paragraph, arXiv:0708.1597v3 p.6 (reference only)",
+      "tolerance_percentage_points": 5e-09
+    },
+    {
+      "archived_n1": 1,
+      "archived_n2": 7,
+      "calculated_p": 0.11210741017381548,
+      "calculated_percent": 11.210741017381547,
+      "conclusion": "达标",
+      "counted_as_fig3_crossing": true,
+      "delta_percentage_points": -2.6184530099726544e-09,
+      "method": "bit_flip_and_phase_flip",
+      "mirror": "X/Z exchange makes the two directions identical",
+      "n": 7,
+      "optimal_length_matches": true,
+      "paper_percent": 11.21074102,
+      "passed": true,
+      "role": "fig3_intersection",
+      "source": "Fig. 3 caption, arXiv:0708.1597v3 p.8",
+      "tolerance_percentage_points": 5e-09
+    },
+    {
+      "calculated_p": 0.11274584341976052,
+      "calculated_percent": 11.274584341976052,
+      "conclusion": "达标",
+      "counted_as_fig3_crossing": true,
+      "delta_percentage_points": 1.976051322571948e-09,
+      "method": "bit_in_phase_and_phase_in_bit",
+      "mirror": "swap X and Z at both layers, keeping their lengths in order",
+      "n1": 5,
+      "n2": 77,
+      "optimal_length_matches": true,
+      "paper_percent": 11.27458434,
+      "passed": true,
+      "role": "fig3_intersection",
+      "source": "Fig. 3 caption, arXiv:0708.1597v3 p.8",
+      "tolerance_percentage_points": 5e-09
+    }
+  ],
+  "crossing_count": 2,
+  "crossing_reproduced": true,
+  "crossings_passed": 2,
+  "full_figure_reproduced": false,
+  "limitations": "Only two diagonal intersections and the stated finite integer ranges; no complete curves, figure, Table VI, Table IV or whole paper",
+  "model": "qX=qZ=p; (pX,pY,pZ)=(p-p^2,p^2,p-p^2); all syndromes retained; H(X,Z|S)=1",
+  "monte_carlo_rows": 0,
+  "optimality": {
+    "concatenated": {
+      "interval": {
+        "n1": [
+          1,
+          8
+        ],
+        "n2": [
+          1,
+          219
+        ]
+      },
+      "optimum": {
+        "best_boundary": 0.11274584341976038,
+        "best_n1": 5,
+        "best_n2": 77,
+        "boundary_evaluations": 1,
+        "codes_evaluated": 1752,
+        "minimum_exclusion_at": [
+          1,
+          219
+        ],
+        "minimum_exclusion_margin_bits": 3.231020999259134e-45,
+        "out_of_range_table_row": {
+          "code": [
+            7,
+            221
+          ],
+          "exclusion_margin_bits": 2.219033653948484e-05,
+          "root_reused": false,
+          "series_tail_bound": 9.63222532364078e-09,
+          "status": "excluded_outside_scan",
+          "used_as_candidate": false
+        },
+        "rooted_candidates": [],
+        "rule": "exclude when H_phase - I_approx - tail > 0 at the current best boundary; root only unresolved candidates",
+        "scan_entropy_tolerance": 1e-08,
+        "strictly_excluded": 1751
+      },
+      "root_residual_bits": 3.3306690738754696e-16,
+      "root_series_tail_bound": 1.7553770001867402e-16,
+      "root_sides": {
+        "lower_selected_code_feasible": true,
+        "offset_probability": 1e-07,
+        "points": [
+          {
+            "boundary_minus_fixed": 1.908950201523485e-07,
+            "envelope_boundary": 0.11274593431478067,
+            "fixed_p": 0.11274574341976051,
+            "n1": 5,
+            "n2": 77,
+            "side": "lower"
+          },
+          {
+            "boundary_minus_fixed": -1.9089495592594652e-07,
+            "envelope_boundary": 0.1127457525248046,
+            "fixed_p": 0.11274594341976052,
+            "n1": 5,
+            "n2": 77,
+            "side": "upper"
+          }
+        ],
+        "upper_all_codes_infeasible": true
+      }
+    },
+    "selection": "highest unrounded boundary/root within exactly the caption limits",
+    "single": {
+      "codes_evaluated": 1500,
+      "interval": [
+        1,
+        1500
+      ],
+      "optimum": {
+        "best_boundary": 0.11210741017381579,
+        "best_n": 7,
+        "nearest_other_short_boundary": 0.11210144445871814,
+        "nearest_other_short_n": 5,
+        "nearest_short_boundary_margin": 5.965715097644431e-06,
+        "short_boundary_evaluations": 50,
+        "short_codes_evaluated": 50,
+        "tail": {
+          "codes_evaluated": 1450,
+          "endpoint_1500": {
+            "log_entropy_lower_bound": -694.5635587870315,
+            "log_margin": 67.07532361816061,
+            "log_phase_information_upper_bound": -761.6388824051921,
+            "n": 1500
+          },
+          "interval": [
+            51,
+            1500
+          ],
+          "minimum_at_n": 52,
+          "minimum_log_margin": 0.2536529754324519,
+          "rule": "log central complementary-branch H(bit|syndrome) lower bound minus log((1-2*best)^(2n)); positivity excludes every code"
+        }
+      },
+      "root_residual_bits": 2.0816681711721685e-17,
+      "root_series_tail_bound": 1.3905863547985122e-17,
+      "root_sides": {
+        "lower_selected_code_feasible": true,
+        "offset_probability": 1e-07,
+        "points": [
+          {
+            "boundary_minus_fixed": 1.8485665012613062e-07,
+            "envelope_boundary": 0.1121074950304656,
+            "fixed_p": 0.11210731017381548,
+            "n1": 7,
+            "n2": 1,
+            "side": "lower"
+          },
+          {
+            "boundary_minus_fixed": -1.8485658329070453e-07,
+            "envelope_boundary": 0.11210732531723219,
+            "fixed_p": 0.11210751017381548,
+            "n1": 7,
+            "n2": 1,
+            "side": "upper"
+          }
+        ],
+        "upper_all_codes_infeasible": true
+      }
+    }
+  },
+  "paper": "Fern and Whaley, New lower bounds on the non-zero capacity of Pauli channels",
+  "paper_reproduced": false,
+  "paper_version": "arXiv:0708.1597v3",
+  "sampling_shots": 0,
+  "scope": "Fig. 3 caption: two diagonal coding intersections and finite-range optimality",
+  "small_scale_cross_check": {
+    "finite_cases": [
+      {
+        "absolute_difference": 1.1102230246251565e-16,
+        "n1": 1,
+        "n2": 1,
+        "p": 0.11
+      },
+      {
+        "absolute_difference": 6.661338147750939e-16,
+        "n1": 1,
+        "n2": 1,
+        "p": 0.2
+      },
+      {
+        "absolute_difference": 2.220446049250313e-16,
+        "n1": 1,
+        "n2": 2,
+        "p": 0.11
+      },
+      {
+        "absolute_difference": 0.0,
+        "n1": 1,
+        "n2": 2,
+        "p": 0.2
+      },
+      {
+        "absolute_difference": 2.220446049250313e-16,
+        "n1": 1,
+        "n2": 3,
+        "p": 0.11
+      },
+      {
+        "absolute_difference": 0.0,
+        "n1": 1,
+        "n2": 3,
+        "p": 0.2
+      },
+      {
+        "absolute_difference": 4.440892098500626e-16,
+        "n1": 2,
+        "n2": 1,
+        "p": 0.11
+      },
+      {
+        "absolute_difference": 0.0,
+        "n1": 2,
+        "n2": 1,
+        "p": 0.2
+      },
+      {
+        "absolute_difference": 4.440892098500626e-16,
+        "n1": 2,
+        "n2": 2,
+        "p": 0.11
+      },
+      {
+        "absolute_difference": 0.0,
+        "n1": 2,
+        "n2": 2,
+        "p": 0.2
+      },
+      {
+        "absolute_difference": 1.1102230246251565e-15,
+        "n1": 3,
+        "n2": 2,
+        "p": 0.11
+      },
+      {
+        "absolute_difference": 4.440892098500626e-16,
+        "n1": 3,
+        "n2": 2,
+        "p": 0.2
+      }
+    ],
+    "max_absolute_difference": 1.1102230246251565e-15,
+    "single_layer_cases": [
+      {
+        "absolute_difference": 0.0,
+        "n": 1
+      },
+      {
+        "absolute_difference": 0.0,
+        "n": 2
+      },
+      {
+        "absolute_difference": 2.220446049250313e-16,
+        "n": 3
+      },
+      {
+        "absolute_difference": 0.0,
+        "n": 4
+      },
+      {
+        "absolute_difference": 0.0,
+        "n": 5
+      },
+      {
+        "absolute_difference": 0.0,
+        "n": 6
+      },
+      {
+        "absolute_difference": 0.0,
+        "n": 7
+      },
+      {
+        "absolute_difference": 2.220446049250313e-16,
+        "n": 8
+      },
+      {
+        "absolute_difference": 0.0,
+        "n": 9
+      }
+    ]
+  },
+  "source_run": "qec-fern-independent",
+  "source_url": "https://arxiv.org/pdf/0708.1597v3#page=8",
+  "symmetry": "X/Z exchange maps bit to phase flip; with both layer bases exchanged it maps bit-in-phase to phase-in-bit; diagonal roots are identical",
+  "table_IV_recomputed": false,
+  "table_VI_recomputed": false,
+  "tolerance_percentage_points": 5e-09,
+  "training_steps": 0,
+  "units": "thresholds in percent; signed differences in percentage points"
+}

@@ -1,0 +1,54 @@
+{
+  "experiment": {
+    "id": "qec-fern-crossing",
+    "direction": "qec",
+    "environment": ".venv",
+    "script": "scripts/fern_crossing.py",
+    "scope": "在独立位相噪声的对称线上，按图注覆盖 1,500 个单层码和 1,752 个两层码，核对两个交点的阈值与最优码长。"
+  },
+  "date": "2026-12-17",
+  "status": "passed",
+  "status_scope": "execution",
+  "exit_code": 0,
+  "paper_id": "arxiv:0708.1597",
+  "paper_reproduced": false,
+  "scope": "在独立位相噪声的对称线上，按图注覆盖 1,500 个单层码和 1,752 个两层码，核对两个交点的阈值与最优码长。",
+  "result": "图 3 图注的两个交点均达标。单层 7 位为 11.210741017382%，两层 5 in 77 为 11.274584341976%。",
+  "limitations": "图 3 的编码曲线仅在对称线上完成全范围择优，整条曲线未覆盖。",
+  "python": "Python 3.11.15",
+  "dependencies": "Python standard library",
+  "command": [
+    "python3",
+    "-B",
+    "scripts/fern_crossing.py",
+    "--output",
+    "replay/fern-crossing/metrics.json"
+  ],
+  "test_command": [
+    "python3",
+    "-B",
+    "-m",
+    "unittest",
+    "discover",
+    "-s",
+    "tests",
+    "-p",
+    "test_fern_crossing.py"
+  ],
+  "source_pdf_sha256": "931f38c6798ddbb80e069b4bb427a050d74e464dee62a3318f36a9031f438a26",
+  "sha256": {
+    "scripts/fern_crossing.py": "de5acb91b55a2cf56f7b507cdf902b1ddab0f088e4405ac42103e8a4736078c7",
+    "tests/test_fern_crossing.py": "4987eb5999311abb06f2a94873d242e9db79ddf715594c756e28551d12795e66",
+    "results/fern-crossing-20261217/metrics.json": "25eff46408fe3eaf8da9ae8481dae8be58bbcbb953547017b7ef148292b6a91b",
+    "results/fern-crossing-20261217/comparison.csv": "88d17bda0426c40e8caa7ef09e52463087fc67532d381a60c8decc87f1a74b13",
+    "results/fern-crossing-20261217/protocol.md": "d666f0cd7a381790ad5f76df7d41a96a59b36137eec2b984d7fdfe9cdf28d152",
+    "scripts/fern_geometry.py": "8acf56bbaf29d55109ee7f3e93cf46e866e6bb31fb3a8d5896d9ef0ce13e9d5d",
+    "scripts/fern_independent.py": "5d71b3ab916c59cb11cf8f4ce6dc35cdbe9052eb952ec4b6ab4e4f82ebf6c076",
+    "scripts/fern_depolarizing.py": "48c77ae38147cbc456a8d567bdaafc18f4c54b074ccc8a0300e3c13fd1d16d30",
+    "scripts/fern_whaley.py": "2699a842a4e6cc4c15e2f303c89471091bb265a9f96723e2f581baabc3eb3cec",
+    "scripts/cat_capacity.py": "f665914bb3917154cf1b4eea489ec523841da300f108898fd67bd086f43da01a",
+    "scripts/smith_smolin.py": "1040d33b6ac68ed0cd1e764aec4bb589d5d24833c7c28061c3093227c76d9fb1",
+    "results/fern-independent-20261217/metrics.json": "c1a08536c341eccce0c2dd655b23f13a446dfde85148583c5942f5b5e7ea66ab"
+  },
+  "reproduction_guide": "FERN_CROSSING_COMPARISON.md"
+}
