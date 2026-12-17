@@ -1,0 +1,48 @@
+{
+  "experiment": {
+    "id": "control-fujii-error-bars",
+    "direction": "control",
+    "environment": ".deps/bk98",
+    "script": "scripts/fujii_error_bars.py",
+    "scope": "对照 Fujii 与 Nakajima 图 8 的 548 个可读误差棒，检验标准差与标准误对均值和整线判定的影响。"
+  },
+  "date": "2026-12-18",
+  "status": "passed",
+  "status_scope": "execution",
+  "exit_code": 0,
+  "paper_id": "arxiv:1602.08159",
+  "paper_reproduced": false,
+  "scope": "对照 Fujii 与 Nakajima 图 8 的 548 个可读误差棒，检验标准差与标准误对均值和整线判定的影响。",
+  "result": "按标准差读图，短时记忆通过 29/48 条，奇偶校验为 0/48。假设图中为标准误，分别为 37/48 和 0/48。",
+  "limitations": "沿用原 20 系统样本。另一个读法只作诊断，未改变均值及整线均方根误差。",
+  "python": "3.11.15",
+  "dependencies": "Python standard library",
+  "command": [
+    "python3",
+    "-B",
+    "scripts/fujii_error_bars.py",
+    "--output",
+    "replay/fujii-error-bars/metrics.json"
+  ],
+  "test_command": [
+    "python3",
+    "-B",
+    "-m",
+    "unittest",
+    "discover",
+    "-s",
+    "tests",
+    "-p",
+    "test_fujii_error_bars.py"
+  ],
+  "reproduction_guide": "FUJII_ERROR_BARS_COMPARISON.md",
+  "sha256": {
+    "scripts/fujii_error_bars.py": "4e892e64c52fec957204744ccffe9fe4b395ca02721555986dd18a086007d3cd",
+    "tests/test_fujii_error_bars.py": "77f308e01791494414470d261ce693c62e47bedeab11af3325151fa6bcef3830",
+    "results/fujii-error-bars-20261218/comparison.csv": "136f5032e6bc599cdb32e2cab1f61d44855462710965eafcf6c4c1e678fa58eb",
+    "results/fujii-error-bars-20261218/metrics.json": "0a61183bf03f1388bd7e9e7e5d1cde38058037f7e47a33b34196cc1be81941d1",
+    "results/fujii-error-bars-20261218/protocol.md": "c53642658140c670aef5104fc941bf35207d143d2d94d439463914844971fb74",
+    "results/fujii-size-20261215/trials.json": "af18feb4da4c3a228236811b38fc5a875b7db86d59e1ee881c3a6f83cd6f919b",
+    "results/fujii-size-20261215/reference.csv": "919790a2a0b34e1f7fb76edcefe9784fbfa391954462c01eeea0df60058cd03c"
+  }
+}

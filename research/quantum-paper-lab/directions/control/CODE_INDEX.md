@@ -4088,6 +4088,22 @@ An inclusion-minimal conflicting set; not a minimum-cardinality claim.
 
 
 
+## [fujii_error_bars.py](scripts/fujii_error_bars.py)
+
+Compare Fig. 8 means and error bars under SD and hypothetical SEM readings.
+
+### `load_reference(path)`
+
+
+
+### `summarize(trial_path=TRIALS, reference_path=REFERENCE)`
+
+
+
+### `main()`
+
+
+
 ## [fujii_esn.py](scripts/fujii_esn.py)
 
 Compare all Fig. 14 points, in PDF drawing order, against paired ESNs.

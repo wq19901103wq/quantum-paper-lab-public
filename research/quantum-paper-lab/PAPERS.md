@@ -1,6 +1,6 @@
 # 逐篇实现清单
 
-共 70 篇，644 项运行记录（含本地模拟与分析）；完整复现 5 篇。
+共 70 篇，645 项运行记录（含本地模拟与分析）；完整复现 5 篇。
 
 查跨方向的论文、方法和原文，可打开 [AI × 量子计算逐篇书目](docs/AI_QUANTUM_PAPERS.md)。本表按实现登记统计。
 
@@ -12,7 +12,7 @@
 | --- | ---: | --- |
 | [原子重排](directions/rearrangement/PAPERS.md) | 10 | 85 项运行记录；完整复现 0 篇 |
 | [成像、光镊生成与读出](directions/imaging-readout/PAPERS.md) | 7 | 48 项运行记录；完整复现 0 篇 |
-| [实验控制与自动优化](directions/control/PAPERS.md) | 28 | 221 项运行记录；完整复现 1 篇 |
+| [实验控制与自动优化](directions/control/PAPERS.md) | 28 | 222 项运行记录；完整复现 1 篇 |
 | [纠错与神经解码](directions/qec/PAPERS.md) | 23 | 277 项运行记录；完整复现 4 篇 |
 | [编译与调度](directions/compilation/PAPERS.md) | 2 | 13 项运行记录；完整复现 0 篇 |
 
@@ -110,6 +110,7 @@
 - [Fujii 与 Nakajima 图 6 的开链储备池](directions/control/results/fujii-chain-20261215/metrics.json)：短时记忆的 42 个点都在逐点范围内，7 条曲线中 6 条达标。奇偶校验的 38 个可读点全部超差。 限制：奇偶校验另有 4 点被图框裁切，去掉零延迟项只用于排查。
 - [Fujii 图 5 左栏的短时记忆与奇偶校验](directions/control/results/fujii-fig5-20261211/spin-delay/metrics.json)：20 个实例，7 种读出，427 个图上均值。STM 的 LR、PC 的 LR 和 V=1 通过，两项任务共 3/14 条曲线达到精度。 限制：作图程序、种子和伪逆截断值未取得。V=1 的 PC 达到读图容差，正文所称恰为零仍有差别。
 - [储备池容量的零延迟项](directions/control/results/fujii-delay-20261215/metrics.json)：按原定义 12 条曲线仅 1 条达标。仅算过去的延迟时有 2 条达标，仍没有能统一解释所有曲线的权重。 限制：权重变化是诊断，保留原仿真数据和判定。原图耦合与输入实例仍未确认。
+- [Fujii 与 Nakajima 图 8：误差棒口径与均值偏差](directions/control/results/fujii-error-bars-20261218/metrics.json)：按标准差读图，短时记忆通过 29/48 条，奇偶校验为 0/48。假设图中为标准误，分别为 37/48 和 0/48。 限制：沿用原 20 系统样本。另一个读法只作诊断，未改变均值及整线均方根误差。
 - [Fujii 与 Nakajima 图 14 的经典基线](directions/control/results/fujii-esn-20261215/metrics.json)：正文条件下 STM 通过 606/640，PC 通过 1/640，两轴同时通过 0 点。去掉 PC 零延迟项后同时通过 604 点。 限制：图 14 的逐点谱半径、权重和实际求和范围未确认。
 - [Fujii 图 14 的背景和点序](directions/control/results/fujii-joint-20261216/metrics.json)：正文求和最多通过 63 点。去掉 PC 当步后最多通过 618 点。 限制：即使同时放开背景和点序，仍有至少 22 点超差。
 - [Fujii 与 Nakajima 图 5 中栏的记忆容量](directions/control/results/fujii-middle-20261214/metrics.json)：短时记忆达标 54/66 点，奇偶校验达标 14/66 点。仅 V = 5 的短时记忆整线达标。 限制：缺少作者逐实例数据，热图数值由颜色反推。同条件下中栏和右栏的读数有差异。
