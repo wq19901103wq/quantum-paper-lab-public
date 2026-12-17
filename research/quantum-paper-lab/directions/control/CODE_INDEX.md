@@ -147,6 +147,42 @@ Retain every vertex in input order, including seams at repeated x.
 
 
 
+## [birnbaum_grid.py](scripts/birnbaum_grid.py)
+
+Diagnose whether Birnbaum Supplementary Fig. 1 zz detuning used a solver grid.
+
+### `read_csv(path)`
+
+
+
+### `infer_grid(xs, steps=(0.005, 0.0025, 0.001, 0.0005, 0.00025))`
+
+Rank lattices from x coordinates alone; optimize phase and report errors.
+
+### `affine(rows)`
+
+Eliminate a shared intercept from |a*computed+b-paper| <= limit.
+
+### `offsets(points, states)`
+
+Finite diagnostic on existing states. Require full coverage at each shift.
+
+### `load_states(path)`
+
+
+
+### `compare(points, states, step)`
+
+
+
+### `calculate(peaks)`
+
+
+
+### `main()`
+
+
+
 ## [birnbaum_ideal.py](scripts/birnbaum_ideal.py)
 
 Full red yz spectra, Birnbaum et al., Nature (2005), Supplement Fig. 1.
@@ -176,6 +212,18 @@ Keep first-pass states intact. Re-solve only the failed linear systems.
 
 
 ### `main()`
+
+
+
+## [birnbaum_peak_nodes.py](scripts/birnbaum_peak_nodes.py)
+
+Generate the two predetermined resonance-region grids for Supplement Fig. 1.
+
+### `targets()`
+
+
+
+### `generate(path)`
 
 
 

@@ -16,7 +16,7 @@
 
 五个方向共登记 [70 篇论文](research/quantum-paper-lab/PAPERS.md)，**42 篇有仿真复现成果，其中 5 篇整篇达标、37 篇部分复现**。整篇达标要求模型、方法、基线、训练预算和结果选取规则与原文一致。部分复现按论文去重，下表的 36 篇加上单列的 [Sivak 等的图 5c](#图-5c-的规模效应)，每篇只算一次。公开实验数据的离线重算另列。
 
-历史运行记录覆盖 65 篇论文，包含整篇达标的 5 篇、运行了参考实现的 39 篇、跑通部分作者工程的 16 篇和跑通配套基线的 5 篇。其余 3 篇还缺实现条件，2 篇是背景或综述。可查阅 [575 条运行记录](research/quantum-paper-lab/catalog/runs.json)、[复算示例](research/quantum-paper-lab/docs/REPRODUCTION_DIAGNOSIS.md)和[外部依赖说明](SYNC_SCOPE.md)。
+历史运行记录覆盖 65 篇论文，包含整篇达标的 5 篇、运行了参考实现的 39 篇、跑通部分作者工程的 16 篇和跑通配套基线的 5 篇。其余 3 篇还缺实现条件，2 篇是背景或综述。可查阅 [576 条运行记录](research/quantum-paper-lab/catalog/runs.json)、[复算示例](research/quantum-paper-lab/docs/REPRODUCTION_DIAGNOSIS.md)和[外部依赖说明](SYNC_SCOPE.md)。
 
 ### 整篇仿真达标
 
@@ -594,7 +594,7 @@ MEK 图 8a 的逻辑门和 Deutsch 式（11）后的存在性结论得到验证�
 
 | 论文与报告 | 本次结果 |
 | --- | --- |
-| [Birnbaum 等补充图 1 的同偏振频谱](research/quantum-paper-lab/directions/control/BIRNBAUM_ZZ_COMPARISON.md) | 同偏振零延迟关联整线 386/386 点达标。透射通过 317/344，27 个超差点均在两处共振峰附近。 |
+| [Birnbaum 等补充图 1 的同偏振频谱](research/quantum-paper-lab/directions/control/BIRNBAUM_ZZ_COMPARISON.md) | 同偏振零延迟关联整线 386/386 点达标。透射通过 317/344，27 个超差点均在两处共振峰附近。 [后续对照](research/quantum-paper-lab/directions/control/BIRNBAUM_GRID_COMPARISON.md)中，透射峰在原图与步长 0.005、0.001 下分别通过 45、21、46 点，共 72 点。关联三组均为 20/20。 |
 | [Fujii 与 Nakajima 表 I 的六比特储备池](research/quantum-paper-lab/directions/control/FUJII_NARMA_COMPARISON.md) | 表 I 的 25 项 NMSE 有 5 项达标，线性基线 4/5、量子读出 1/20。五个任务均重现增加虚拟节点时误差逐档下降。 |
 | [Hu 等 BB72 解码的相邻噪声点](research/quantum-paper-lab/directions/qec/GRAPHQEC_NEIGHBOR_COMPARISON.md) | 物理错误率 0.55% 时，每逻辑位每轮错误率从作者数据的 1.000352% 变为本次的 1.068118%，高 0.067766 个百分点。 |
 
