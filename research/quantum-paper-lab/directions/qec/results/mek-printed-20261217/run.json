@@ -1,0 +1,48 @@
+{
+  "experiment": {
+    "id": "qec-mek-printed",
+    "direction": "qec",
+    "environment": ".venv",
+    "script": "scripts/mek_printed.py",
+    "scope": "在图 4 中使用图 8b 的第三幅印刷线路，枚举十输入的 1,024 种 Y 错误并核对第 III 节。"
+  },
+  "date": "2026-12-17",
+  "status": "passed",
+  "status_scope": "execution",
+  "exit_code": 0,
+  "paper_id": "arxiv:1204.4221",
+  "paper_reproduced": false,
+  "scope": "在图 4 中使用图 8b 的第三幅印刷线路，枚举十输入的 1,024 种 Y 错误并核对第 III 节。",
+  "result": "图 4 恢复全部 44 项系数。换入图 8b 的第三幅后，输入错误率 1% 时单输出错误率从 0.09337% 升至 4.80396%。",
+  "limitations": "比较限于独立资源错误和理想内部门。不能断定作者实际用印刷第三幅作图。表 I 仍有三行超差。",
+  "python": "3.11.15",
+  "dependencies": "Python standard library",
+  "command": [
+    "python3",
+    "-B",
+    "scripts/mek_printed.py",
+    "--output",
+    "replay/mek-printed/metrics.json"
+  ],
+  "test_command": [
+    "python3",
+    "-B",
+    "-m",
+    "unittest",
+    "discover",
+    "-s",
+    "tests",
+    "-p",
+    "test_mek_printed.py"
+  ],
+  "reproduction_guide": "MEK_PRINTED_COMPARISON.md",
+  "sha256": {
+    "scripts/mek_printed.py": "e18915b05a94cae5ea523d01d0d271a7cc7546ca796565e1d3e8dc54c6f0d5aa",
+    "tests/test_mek_printed.py": "24f32048f5a146f9a6aee504fc27dc33a709fa2731b77ed607e431800edd4825",
+    "results/mek-printed-20261217/comparison.csv": "91a9c90301842c0a886c8e50bc29b80018271ebd1a71e95376201cd51553b509",
+    "results/mek-printed-20261217/metrics.json": "b591a7ef82f7590c5c90d209b82043194228e140fc1b3caef57e0ec363c27ca8",
+    "results/mek-printed-20261217/protocol.md": "e3aaaf36334ce9edeea5ee8bf4370fb405795e604df72c6b3078e4fcffa6097e",
+    "scripts/mek_postselection.py": "600d1c985c10dcac0709e8673d867ea0c1df84001d802ad4647892c0e826a14c",
+    "scripts/mek_identities.py": "27abbcbafd529dbf96b66e4f5fc620cd56662c11c0f8f3baca95b7a006a57a4e"
+  }
+}

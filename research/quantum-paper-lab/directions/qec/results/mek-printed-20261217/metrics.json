@@ -1,0 +1,104 @@
+{
+  "source": "https://arxiv.org/pdf/1204.4221v1",
+  "tolerance": 1e-12,
+  "enumerated_patterns": 1024,
+  "circuit": "literal printed Fig. 8b third circuit embedded in Fig. 4",
+  "single_fault_masks_breaking_quadratic_suppression": {
+    "first": [
+      1,
+      16,
+      32,
+      64,
+      128
+    ],
+    "second": [
+      2,
+      4,
+      8,
+      16,
+      32,
+      64,
+      128,
+      256,
+      512
+    ],
+    "either": [
+      1,
+      2,
+      4,
+      8,
+      16,
+      32,
+      64,
+      128,
+      256,
+      512
+    ]
+  },
+  "output_symmetry_max_coefficient_difference": 7.105427357601002e-15,
+  "paper_max_abs_coefficient_difference": 5.999999999999986,
+  "fixed_p_conditioned_comparison": [
+    {
+      "p": 0,
+      "paper_accept": 1,
+      "printed_accept": 0.24999999999999975,
+      "accept_difference": -0.7500000000000002,
+      "first_paper_conditional": 0.0,
+      "first_printed_conditional": 7.703719777548952e-34,
+      "first_conditional_difference": 7.703719777548952e-34,
+      "second_paper_conditional": 0.0,
+      "second_printed_conditional": 3.739041524650317e-33,
+      "second_conditional_difference": 3.739041524650317e-33,
+      "either_paper_conditional": 0.0,
+      "either_printed_conditional": 3.851859888774476e-33,
+      "either_conditional_difference": 3.851859888774476e-33
+    },
+    {
+      "p": 0.001,
+      "paper_accept": 0.9900578083994566,
+      "printed_accept": 0.24999999999999975,
+      "accept_difference": -0.7400578083994568,
+      "first_paper_conditional": 9.033977277245199e-06,
+      "first_printed_conditional": 0.004980039960015996,
+      "first_conditional_difference": 0.00497100598273875,
+      "second_paper_conditional": 9.033977277245199e-06,
+      "second_printed_conditional": 0.004980039960015996,
+      "second_conditional_difference": 0.00497100598273875,
+      "either_paper_conditional": 1.3049972963941221e-05,
+      "either_printed_conditional": 0.007965079900063978,
+      "either_conditional_difference": 0.007952029927100037
+    },
+    {
+      "p": 0.01,
+      "paper_accept": 0.9056119460774463,
+      "printed_accept": 0.24999999999999975,
+      "accept_difference": -0.6556119460774466,
+      "first_paper_conditional": 0.0009337052612719046,
+      "first_printed_conditional": 0.048039601599999954,
+      "first_conditional_difference": 0.04710589633872805,
+      "second_paper_conditional": 0.0009337052612719046,
+      "second_printed_conditional": 0.048039601599999954,
+      "second_conditional_difference": 0.04710589633872805,
+      "either_paper_conditional": 0.00134963275979166,
+      "either_printed_conditional": 0.07657900638399995,
+      "either_conditional_difference": 0.07522937362420828
+    },
+    {
+      "p": 0.05,
+      "paper_accept": 0.6233373025,
+      "printed_accept": 0.2499999999999996,
+      "accept_difference": -0.37333730250000036,
+      "first_paper_conditional": 0.026347935835269537,
+      "first_printed_conditional": 0.20475499999999988,
+      "first_conditional_difference": 0.17840706416473034,
+      "second_paper_conditional": 0.026347935835269537,
+      "second_printed_conditional": 0.20475499999999988,
+      "second_conditional_difference": 0.17840706416473034,
+      "either_paper_conditional": 0.038206203574668945,
+      "either_printed_conditional": 0.3218947499999998,
+      "either_conditional_difference": 0.2836885464253308
+    }
+  ],
+  "comparison_file": "comparison.csv",
+  "limitation": "diagnostic simulation; does not establish that the paper generated its Sec. III results with printed circuit b3"
+}
