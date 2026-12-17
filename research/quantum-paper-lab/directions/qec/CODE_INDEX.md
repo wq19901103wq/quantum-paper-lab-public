@@ -10044,6 +10044,18 @@ Read S8a and S8b from the PNG in https://arxiv.org/src/2511.08493v4.
 
 
 
+## [read_smith_rates.py](scripts/read_smith_rates.py)
+
+Read Smith & Smolin Fig. 1 from the v2 MATLAB PostScript source.
+
+### `vertices(lines)`
+
+
+
+### `extract(eps, dest)`
+
+
+
 ## [read_zen_surface_layouts.py](scripts/read_zen_surface_layouts.py)
 
 Read only the cyan circles and magenta triangles in Zen et al. Fig. 21.
@@ -12835,6 +12847,54 @@ Post-hoc rounding hypotheses. The admissible positions come from EPS, not the PD
 ### `plot(result, output)`
 
 Distinguish the reported range from the longer codes and resolve the peak.
+
+### `main()`
+
+
+
+## [smith_rates.py](scripts/smith_rates.py)
+
+Recompute Smith--Smolin Fig. 1 for both readings of its noise ratio.
+
+### `h2(p)`
+
+
+
+### `probabilities(total_p, ratio_name)`
+
+Return independent X/Z flip rates for the named ratio convention.
+
+### `repetition_rate(m, total_p, ratio_name)`
+
+Coherent information per physical bit, retaining every X syndrome.
+
+### `hashing_rate(total_p, ratio_name)`
+
+
+
+### `bisect_zero(function, lo=0.0, hi=0.3)`
+
+
+
+### `fit_x_ticks()`
+
+
+
+### `paper_coordinates()`
+
+
+
+### `calculate()`
+
+
+
+### `write_results(output, result)`
+
+
+
+### `small_code_crosscheck()`
+
+Independent enumeration of all X strings and syndrome classes.
 
 ### `main()`
 

@@ -1,0 +1,50 @@
+{
+  "experiment": {
+    "id": "qec-smith-rates",
+    "direction": "qec",
+    "environment": ".venv",
+    "script": "scripts/smith_rates.py",
+    "scope": "在独立位、相位错误下逐点选取 1 至 33 位重复码的最大速率，分别按图注与正文方向比较。"
+  },
+  "date": "2026-12-17",
+  "status": "passed",
+  "status_scope": "execution",
+  "exit_code": 0,
+  "paper_id": "arxiv:quant-ph/0604107",
+  "paper_reproduced": false,
+  "scope": "在独立位、相位错误下逐点选取 1 至 33 位重复码的最大速率，分别按图注与正文方向比较。",
+  "result": "图 1 的散列线通过 766/766。最优速率按图注通过 348/766，按正文方向通过 766/766，后者阈值 0.29517072。",
+  "limitations": "图注和正文的错误率比值方向不同。未确定作者如何估算长度 36，图 2 的基线偏差另列。",
+  "python": "3.11.15",
+  "dependencies": "Python standard library",
+  "command": [
+    "python3",
+    "-B",
+    "scripts/smith_rates.py",
+    "--output",
+    "replay/smith-rates/metrics.json"
+  ],
+  "test_command": [
+    "python3",
+    "-B",
+    "-m",
+    "unittest",
+    "discover",
+    "-s",
+    "tests",
+    "-p",
+    "test_smith_rates.py"
+  ],
+  "reproduction_guide": "SMITH_RATES_COMPARISON.md",
+  "sha256": {
+    "scripts/smith_rates.py": "6db682944055139bb2a78233d0337df260e73c95a48ff8f72aace756f6e09f96",
+    "tests/test_smith_rates.py": "735d310ec818dc4d8533b66f3aa22e045bc7fa6d2f777979b0a00fa5bc7fda8c",
+    "results/smith-rates-20261217/comparison.csv": "6d97f76dc05b39c3535a988ee314c89cf1513ac9c3d9ed1a487c1cc2620ddb65",
+    "results/smith-rates-20261217/metrics.json": "eb4746b0b387fcb33b65f0a0d7c4f66b95ce83d2b644988d44dff156fbbeb960",
+    "results/smith-rates-20261217/protocol.md": "a7084c949bc14319cdfddd8f3d0f9442dd6457b25e3a6c5119ca70f3bce9e174",
+    "results/smith-rates-20261217/reference.csv": "df4bd23b090a740f03538021b77d7f6c25ce848e56aefb5f484475c4faa355be",
+    "scripts/read_smith_rates.py": "58149d3ed43f5ba8e77d88b3b61ac556da4a00e357bd68f7e1a28478d408dd18"
+  },
+  "source_pdf_sha256": "7a15907271d31a6351c085bebc61c8902e4c574ddae186a211aa5d6ff40ac496",
+  "source_eps_sha256": "35a61f9b2242f0b8901f733e5f3c41c72ea773d6ad766ff7c10be191cac36db6"
+}
