@@ -1,0 +1,47 @@
+{
+  "experiment": {
+    "id": "qec-fern-steane-bits",
+    "direction": "qec",
+    "environment": ".venv",
+    "script": "scripts/fern_steane_bits.py",
+    "scope": "按独立 X、Z 轴枚举 Steane 码的单轴条件熵阈值，对照表 IV 的第 0 至 3 级。"
+  },
+  "date": "2026-12-17",
+  "status": "passed",
+  "status_scope": "execution",
+  "exit_code": 0,
+  "paper_id": "arxiv:quant-ph/0703258",
+  "paper_reproduced": false,
+  "scope": "按独立 X、Z 轴枚举 Steane 码的单轴条件熵阈值，对照表 IV 的第 0 至 3 级。",
+  "result": "四级全部达标。第三级 10.9599601207%，原文 10.960(0)%，差 −0.0000398793 个百分点。",
+  "limitations": "每点枚举 82479160 个代表。夹根半宽约 0.000001 个百分点，双精度求熵，未作区间算术证明。",
+  "python": "3.11.15",
+  "dependencies": "Python standard library, C++17, Apple Clang",
+  "command": [
+    "python3",
+    "-B",
+    "scripts/fern_steane_bits.py",
+    "--output",
+    "replay/fern-steane-bits/metrics.json"
+  ],
+  "test_command": [
+    "python3",
+    "-B",
+    "-m",
+    "unittest",
+    "discover",
+    "-s",
+    "tests",
+    "-p",
+    "test_fern_steane_bits.py"
+  ],
+  "reproduction_guide": "FERN_STEANE_BITS_COMPARISON.md",
+  "sha256": {
+    "scripts/fern_steane_bits.py": "5941964c96d800c0a13ea913c427ef07250914ae494e6b988a4f8518f390f004",
+    "tests/test_fern_steane_bits.py": "2e4dc6eafa856c085744185b1273d37a5e3b200e9fc3d49383352440db5f0cf8",
+    "results/fern-steane-bits-20261217/comparison.csv": "9f3e858df2bf8118a4c5c8c91d88ae738517ec2ce52e88592ebabd2562a5dc2f",
+    "results/fern-steane-bits-20261217/metrics.json": "6c7d2fd127565c20bef0d26f712e23d55972d80522fa68aa44776e31ab51bd9a",
+    "results/fern-steane-bits-20261217/protocol.md": "6ec3774dad83e5a23a1dcdab18df04c58998d9a454707978a0b6b942a0571f9f",
+    "scripts/fern_steane_bits.cpp": "5d39927a91bf8a299e3ef71068e2ee9d75bf50d271a7c5f91e8e3cdfe275f3de"
+  }
+}

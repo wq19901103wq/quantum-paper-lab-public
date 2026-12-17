@@ -1,0 +1,93 @@
+{
+  "paper": "Jesse Fern, arXiv:quant-ph/0703258v3, Table IV p.4",
+  "stable_source_id": "arxiv:quant-ph/0703258",
+  "axis_model": "independent binary X or Z axis",
+  "metric": "single-axis syndrome-conditioned logical binary entropy threshold H=0.5 bit",
+  "decoder": "syndrome XOR of columns 1..7; logical parity; known logical-bit flip canonicalization",
+  "exact_low_level_enumeration": true,
+  "fano_automorphism_count": 168,
+  "single_thread": true,
+  "sampling": "none",
+  "comparisons": [
+    {
+      "level": 0,
+      "paper_percent": 11.00278644,
+      "calculated_percent": 11.002786443835955,
+      "delta_percentage_points": 3.83595555319971e-09,
+      "root_bracket_width_percentage_points": 1.3877787807814457e-15,
+      "tolerance_percentage_points": 5e-09,
+      "passed": true,
+      "status": "computed_exact"
+    },
+    {
+      "level": 1,
+      "paper_percent": 10.94286393,
+      "calculated_percent": 10.942863934450745,
+      "delta_percentage_points": 4.450745549888779e-09,
+      "root_bracket_width_percentage_points": 1.3877787807814457e-15,
+      "tolerance_percentage_points": 5e-09,
+      "passed": true,
+      "status": "computed_exact"
+    },
+    {
+      "level": 2,
+      "paper_percent": 10.95683308,
+      "calculated_percent": 10.956833078895153,
+      "delta_percentage_points": -1.104845992472292e-09,
+      "root_bracket_width_percentage_points": 1.3877787807814457e-15,
+      "tolerance_percentage_points": 5e-09,
+      "passed": true,
+      "status": "computed_exact"
+    },
+    {
+      "level": 3,
+      "paper_percent": 10.96,
+      "calculated_percent": 10.9599601207,
+      "delta_percentage_points": -3.9879300000933426e-05,
+      "root_bracket_width_percentage_points": 1.999999998503199e-06,
+      "root_interval_percent": [
+        10.9599591207,
+        10.9599611207
+      ],
+      "error_bound_percentage_points": 9.999999992515995e-07,
+      "tolerance_percentage_points": 0.0005,
+      "entropy_guard_bits": 1e-09,
+      "passed": true,
+      "status": "orbit_bracket",
+      "evaluations": [
+        {
+          "p_percent": 10.9595,
+          "entropy_bits": 0.4999221924393772,
+          "mass": 0.9999999999999792,
+          "orbits": 82479160,
+          "ordered_tuples": 13492928512,
+          "classes": 28
+        },
+        {
+          "p_percent": 10.9605,
+          "entropy_bits": 0.500091294937151,
+          "mass": 1.0000000000001608,
+          "orbits": 82479160,
+          "ordered_tuples": 13492928512,
+          "classes": 28
+        },
+        {
+          "p_percent": 10.9599591207,
+          "entropy_bits": 0.4999998317441627,
+          "mass": 0.9999999999999662,
+          "orbits": 82479160,
+          "ordered_tuples": 13492928512,
+          "classes": 28
+        },
+        {
+          "p_percent": 10.9599611207,
+          "entropy_bits": 0.5000001699497052,
+          "mass": 1.000000000000001,
+          "orbits": 82479160,
+          "ordered_tuples": 13492928512,
+          "classes": 28
+        }
+      ]
+    }
+  ]
+}
