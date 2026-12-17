@@ -5680,6 +5680,50 @@ Rebuild local chords at published sample positions, in probability units.
 
 
 
+## [fern_hash16.py](scripts/fern_hash16.py)
+
+Fern & Whaley p. 7. Entropy of the 5 in 16 code at the two-Pauli hashing point.
+
+### `entropy(values)`
+
+
+
+### `hashing(y, gap)`
+
+Hold pY and pX-pZ fixed, find the low-noise root of physical H=1.
+
+### `hashing.channel(z)`
+
+
+
+### `classes(probs)`
+
+Joint masses of minimum bit weight and actual phase, with conditional bit bias.
+
+### `classes.branch(k, phase)`
+
+
+
+### `patterns(m)`
+
+Multinomial coefficients for all compositions into six labelled classes.
+
+### `patterns.split(n, k)`
+
+
+
+### `logical(probs, m=16)`
+
+
+
+### `row(y, gap)`
+
+
+
+### `calculate()`
+
+
+
 ## [fern_hashing.py](scripts/fern_hashing.py)
 
 Fern and Whaley Fig. 3: hashing curve in two versions and held-out EPS knots.

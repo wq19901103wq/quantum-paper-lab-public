@@ -1,0 +1,50 @@
+{
+  "experiment": {
+    "id": "qec-fern-hash16",
+    "direction": "qec",
+    "environment": ".venv",
+    "script": "scripts/fern_hash16.py",
+    "scope": "按物理熵等于一比特求双 Pauli 散列边界，用多项式分组求 5 in 16 的平均逻辑熵。"
+  },
+  "date": "2026-12-17",
+  "status": "passed",
+  "status_scope": "execution",
+  "exit_code": 0,
+  "paper_id": "arxiv:0708.1597",
+  "paper_reproduced": false,
+  "scope": "按物理熵等于一比特求双 Pauli 散列边界，用多项式分组求 5 in 16 的平均逻辑熵。",
+  "result": "第 7 页双 Pauli 中心的逻辑熵为 0.999033098206 比特，低于原文上界 1.79×10⁻⁹ 比特。另测 48 个邻近点，均低于上界。",
+  "limitations": "邻域没有数值边界。仅核对有限格点，未证明整个邻域的上界和无穷级联。",
+  "python": "Python 3.11.15",
+  "dependencies": "Python standard library",
+  "command": [
+    "python3",
+    "-B",
+    "scripts/fern_hash16.py",
+    "--output",
+    "replay/fern-hash16/metrics.json"
+  ],
+  "test_command": [
+    "python3",
+    "-B",
+    "-m",
+    "unittest",
+    "discover",
+    "-s",
+    "tests",
+    "-p",
+    "test_fern_hash16.py"
+  ],
+  "source_pdf_sha256": "931f38c6798ddbb80e069b4bb427a050d74e464dee62a3318f36a9031f438a26",
+  "sha256": {
+    "scripts/fern_hash16.py": "fc18a6e04f8de13d2e7b00bd44eeb4dc83903a9a34a927a966c44596a2e12de5",
+    "tests/test_fern_hash16.py": "bb6a236f0dec15d0a84aab2cc2c7e54b4fe42da1492fba38afa4199c4bfa17d9",
+    "results/fern-hash16-20261217/metrics.json": "9854a7a0cbb7ecd4c30f2397314886625cee157c2cf9749ac978c8c4b08a9cc1",
+    "results/fern-hash16-20261217/comparison.csv": "37ca7f4d14c8a8c2580ec7de4185e62336b52fd05c4731bb9587024e4371f42b",
+    "results/fern-hash16-20261217/protocol.md": "e347a1683f66f8735fcb39005e0d0fc6fd072ef6b0889e6e947882dd47e3f169",
+    "scripts/fern_two_pauli.py": "947669a0552456e411fe449d1cc3cce0880510b77145bed82fd924eb9bd89aa3",
+    "scripts/fern_whaley.py": "2699a842a4e6cc4c15e2f303c89471091bb265a9f96723e2f581baabc3eb3cec",
+    "scripts/cat_capacity.py": "f665914bb3917154cf1b4eea489ec523841da300f108898fd67bd086f43da01a"
+  },
+  "reproduction_guide": "FERN_HASH16_COMPARISON.md"
+}
