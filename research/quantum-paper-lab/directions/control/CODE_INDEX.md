@@ -904,6 +904,26 @@ Bisection variable x=g*alpha is invariant under cavity-length scaling.
 
 Return |alpha|²/n0 for I4=3 (independent of f).
 
+## [boozer_long.py](scripts/boozer_long.py)
+
+Boozer et al., Figs. 13c and 14c, stationary intensity correlations.
+
+### `extract(folder, dest)`
+
+Read only the lower left theory panel, retaining vertical extents.
+
+### `simulate(pump)`
+
+
+
+### `summarize(rows)`
+
+
+
+### `evaluate(dest, rebuild=False)`
+
+
+
 ## [boozer_modes.py](scripts/boozer_modes.py)
 
 Boozer et al. Fig. 12c,d. Constant phase, both linear modes and 32 Cs states.
