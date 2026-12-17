@@ -8949,6 +8949,42 @@ Replay detector and logical inputs for the five BB72 cross-version comparisons.
 
 
 
+## [graphqec_table_errors.py](scripts/graphqec_table_errors.py)
+
+Recompute GraphQEC Table 1 error bars from published counts (stdlib only).
+
+### `transform(q, r)`
+
+
+
+### `derivative(q, r)`
+
+
+
+### `x2_bounds(b, l, k)`
+
+
+
+### `row_stats(row)`
+
+
+
+### `archived_hist(row)`
+
+
+
+### `calculate()`
+
+
+
+### `write(result, output)`
+
+
+
+### `main()`
+
+
+
 ## [graphqec_tail.py](scripts/graphqec_tail.py)
 
 Offline BB72 nine-point fixed-budget comparison, standard library only.
