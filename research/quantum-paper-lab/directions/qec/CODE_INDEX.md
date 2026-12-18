@@ -13144,6 +13144,34 @@ Extend the Shor–Smolin Fig. 3 upper-envelope scan to larger block lengths.
 
 
 
+## [shor_grid_conflict.py](scripts/shor_grid_conflict.py)
+
+Rational certificates for a common strict-next grid, Shor & Smolin Table II.
+
+### `read()`
+
+
+
+### `next_point(root, h, a)`
+
+
+
+### `check_grid(data, grid)`
+
+
+
+### `exclude(data)`
+
+
+
+### `prove(data)`
+
+
+
+### `main()`
+
+
+
 ## [shor_grid_phase.py](scripts/shor_grid_phase.py)
 
 Fixed-grid phase diagnosis for Shor–Smolin Table II.
