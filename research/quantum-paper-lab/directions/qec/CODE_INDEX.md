@@ -12512,6 +12512,26 @@ Offline Fig.7 inversion, interval sensitivity and Table I comparison.
 
 
 
+## [mek_table_chain.py](scripts/mek_table_chain.py)
+
+Exact shared-prefix Table I replay and a minimum-conflict certificate.
+
+### `states_at(sequences, p)`
+
+
+
+### `compare(table, p)`
+
+
+
+### `certificate(table)`
+
+
+
+### `main()`
+
+
+
 ## [mek_truncation.py](scripts/mek_truncation.py)
 
 MEK Table I: uniform small-parameter Taylor-truncation approximations.
