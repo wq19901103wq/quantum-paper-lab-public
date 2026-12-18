@@ -12104,6 +12104,34 @@ Find visible Shor–Smolin Fig. 3 yield crossings and compare digitized strokes.
 
 
 
+## [shor_rate_brackets.py](scripts/shor_rate_brackets.py)
+
+Strictly compare Shor–Smolin Table II rounding windows and Fig. 3 onset.
+
+### `read_csv(path)`
+
+
+
+### `sign_label(k, f)`
+
+
+
+### `table_analysis()`
+
+
+
+### `figure_analysis()`
+
+
+
+### `calculate()`
+
+
+
+### `main()`
+
+
+
 ## [shor_smolin.py](scripts/shor_smolin.py)
 
 Exact high-fidelity thresholds for Shor & Smolin's non-complete-syndrome code.
