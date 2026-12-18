@@ -16,7 +16,7 @@
 
 五个方向共登记 [70 篇论文](research/quantum-paper-lab/PAPERS.md)，**42 篇有仿真复现成果，其中 6 篇整篇达标、36 篇部分复现**。整篇达标要求模型、方法、基线、训练预算和结果选取规则与原文一致。部分复现按论文去重，下表的 35 篇加上单列的 [Sivak 等的图 5c](#图-5c-的规模效应)，每篇只算一次。公开实验数据的离线重算另列。
 
-历史运行记录覆盖 65 篇论文，包含整篇达标的 6 篇、运行了参考实现的 38 篇、跑通部分作者工程的 16 篇和跑通配套基线的 5 篇。其余 3 篇还缺实现条件，2 篇是背景或综述。可查阅 [747 条运行记录](research/quantum-paper-lab/catalog/runs.json)、[复算示例](research/quantum-paper-lab/docs/REPRODUCTION_DIAGNOSIS.md)和[外部依赖说明](SYNC_SCOPE.md)。
+历史运行记录覆盖 65 篇论文，包含整篇达标的 6 篇、运行了参考实现的 38 篇、跑通部分作者工程的 16 篇和跑通配套基线的 5 篇。其余 3 篇还缺实现条件，2 篇是背景或综述。可查阅 [748 条运行记录](research/quantum-paper-lab/catalog/runs.json)、[复算示例](research/quantum-paper-lab/docs/REPRODUCTION_DIAGNOSIS.md)和[外部依赖说明](SYNC_SCOPE.md)。
 
 ### 整篇仿真达标
 
@@ -235,6 +235,7 @@ MEK 图 8a 的逻辑门和 Deutsch 式（11）后的存在性结论得到验证�
 |---|---|---|
 | [Zen 图 21 的九比特逻辑零态](research/quantum-paper-lab/directions/qec/ZEN_SURFACE_LAYOUTS_COMPARISON.md) | 全连接电路新增两亿次抽样，40 点全部吻合。网格按图 8e 通过 24/28，作者另两份电路各通过 28/28。按图 8e，门错误率超过约 28.49% 时网格条件错误率才高于全连接。 | 另有 12 个网格标记难以辨认，四个超差点对一像素偏移敏感。原作图门序未确认。 |
 | [AtomMovr 图 3 的目标规模](research/quantum-paper-lab/directions/rearrangement/ATOMMOVR_AXIS_COMPARISON.md) | 按公开 Notebook 的规模计算，原图 12 个读数均在同时 95% 区间内。按横轴目标数计算，12 个均在区间外。 | 仍缺作图批次的初态和逐次下界，无法确定作者实际用的目标数。 |
+| [AtomMovr 图 4 和图 5](research/quantum-paper-lab/directions/rearrangement/ATOMMOVR_PAPER_COMPARISON.md) | 图 4 的 20 档平滑分界寿命平均相差 2.54 秒。图 5c、5d 共同目标下 InsideOut 均全成功，基线的跨图变化比作者低 3.95 个百分点。 | 分区装载率 30% 时仍有一例原料足够却只填对 64 个目标位点。 |
 | [RLIonS 图 4、5 的区间端点](research/quantum-paper-lab/directions/compilation/RLIONS_RANKS_COMPARISON.md) | 图 4 的 X 型六比特下界有 13.50% 的概率落入原容差。启发式十八比特下界落在容差外的概率为 0.79%。 | 原随机种子和策略权重仍未知，没有重训或重新搜索。 |
 | [Bluvstein 扩展数据图 8a 的整条曲线](research/quantum-paper-lab/directions/qec/ED8A_SHAPE_COMPARISON.md) | 按计数中心，所有固定权重中最小的最大偏差在原图误差棒半长的 17.0405 至 17.0582 倍之间。 | 图上半长的统计含义未知。考虑抽样误差的保守区间仍允许全部点相容。 [后续对照](research/quantum-paper-lab/directions/qec/ED8A_JOINT_COMPARISON.md)中，普通匹配有 16 轮、关联匹配有 19 轮与原图不相容。未分解匹配在 20 轮中均未被排除，原六个判定点仍为 0/6。 |
 | [Yan 表 2 的三维卷积解码器](research/quantum-paper-lab/directions/qec/YAN_CNN_COMPARISON.md) | 按公开网络的层宽，四行乘加次数与周期均有可行分配。计入容量后只有码距 3 仍可能吻合。 | 首个全连接层加倍能解释表 9，但与公开代码不同。还缺剪枝掩码和原训练结果。 |

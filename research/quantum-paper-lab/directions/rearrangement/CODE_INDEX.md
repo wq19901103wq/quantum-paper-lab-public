@@ -608,6 +608,46 @@ Sharp Frechet bounds from success marginal counts.
 
 
 
+## [atommovr_paper.py](scripts/atommovr_paper.py)
+
+Offline AtomMovr Fig. 4 contours and Fig. 5 common setting.
+
+### `folder(fig, author=False)`
+
+
+
+### `metrics(fig, author)`
+
+
+
+### `smooth(grid)`
+
+
+
+### `roots(x, y)`
+
+Keep both ends of exact unity intervals and every intermediate tie.
+
+### `figure4(author)`
+
+
+
+### `filled()`
+
+
+
+### `figure5(author)`
+
+
+
+### `analyze()`
+
+
+
+### `analyze.compare(kind, coordinate, x, u, v)`
+
+
+
 ## [atommovr_regions.py](scripts/atommovr_regions.py)
 
 Fig.5c central-square supply, offline and standard-library only.

@@ -1,6 +1,6 @@
 # 逐篇实现清单
 
-共 70 篇，747 项运行记录（含本地模拟与分析）；完整复现 6 篇。
+共 70 篇，748 项运行记录（含本地模拟与分析）；完整复现 6 篇。
 
 查跨方向的论文、方法和原文，可打开 [AI × 量子计算逐篇书目](docs/AI_QUANTUM_PAPERS.md)。本表按实现登记统计。
 
@@ -10,7 +10,7 @@
 
 | 方向 | 篇数 | 当前状态 |
 | --- | ---: | --- |
-| [原子重排](directions/rearrangement/PAPERS.md) | 10 | 91 项运行记录；完整复现 0 篇 |
+| [原子重排](directions/rearrangement/PAPERS.md) | 10 | 92 项运行记录；完整复现 0 篇 |
 | [成像、光镊生成与读出](directions/imaging-readout/PAPERS.md) | 7 | 48 项运行记录；完整复现 0 篇 |
 | [实验控制与自动优化](directions/control/PAPERS.md) | 28 | 245 项运行记录；完整复现 1 篇 |
 | [纠错与神经解码](directions/qec/PAPERS.md) | 23 | 350 项运行记录；完整复现 5 篇 |
@@ -715,6 +715,7 @@
 - [atommovr 图 5d、5e 的作者归档结果](directions/rearrangement/results/atommovr-fig5de-author-20261210/metrics.json)：从作者归档的 40,800 条逐次填充率重算成功次数，并提取原图使用的成功试次平均搬运时间。 限制：归档缺少原始初态和逐次搬运时间。
 - [AtomMovr 图 3 与表 1 的三种算法排序](directions/rearrangement/results/atommovr-order-20261216/metrics.json)：三种算法的标度指数为 1.46303、1.25097 和 0.84779，分别比表 1 高 0.01303、低 0.00903 和高 0.00779。2,000 次配对重抽样中排序均未变。 限制：原发表批次初态未知，理论下界的横轴仍待确认。
 - [AtomMovr 图 5c 的规模效应](directions/rearrangement/results/atommovr-pairs-20261215/metrics.json)：144 位点的基线成功率为 9.5%，原图 6.3%，差 +3.2 个百分点。905 次失败中 886 次两类错误并存。 限制：作者没有提供逐次初态，无法配对两批样本。
+- [AtomMovr 双物种重排与损耗分界](directions/rearrangement/results/atommovr-paper-20261219/metrics.json)：图 4 的 20 档平滑分界寿命平均相差 2.54 秒。图 5c、5d 共同目标下 InsideOut 均全成功，基线的跨图变化比作者低 3.95 个百分点。 限制：本次只重算已存仿真。图 3 下界的程序目标数与图示不一致，缺发表批次的逐次输入。图 5d 仍有原料足够而重排失败的初态。
 - [AtomMovr 图 5c 的双物种供需](directions/rearrangement/results/atommovr-regions-20261215/metrics.json)：基线从失败变成功共 251 次，均伴随空位和最低外补数量增加。144 位点的成功率为 9.5%，作者为 6.3%。 限制：作者逐次初态未取得，不能从分组推断失败原因。
 - [AtomMovr 图 5c 的规划轮数](directions/rearrangement/results/atommovr-rounds-20261216/metrics.json)：144 位点原图 6.3%，本地基线 9.5%。六规模合计仅 19 次在追加规划后成功。 限制：其余 2,057 次有配对但未生成可执行路径。追加规划仅为本地对照。
 - [AtomMovr 图 5c 的规模效应](directions/rearrangement/results/atommovr-scale-20261216/metrics.json)：从 4 到 144 个位点，NaiveParHung 成功率本地下降 90.4 个百分点，原作下降 93.7 个百分点。两种算法的首末变化分别检验，基线的 Holm 校正 p=0.016。逐档 12 项校正后均未拒绝。 限制：找到作者逐次填充率，未获得逐列初态矩阵。两批独立，不把未拒绝视为等价。
