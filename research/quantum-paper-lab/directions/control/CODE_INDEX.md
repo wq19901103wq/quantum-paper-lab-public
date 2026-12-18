@@ -8186,6 +8186,70 @@ Recover Fig. 4 paths and simulate them with pygwinc 0.6.2.
 
 
 
+## [qnd_journal.py](scripts/qnd_journal.py)
+
+Read PRD Fig. 4 independently of the spectra, then compare amplitudes.
+
+### `bitmap(path)`
+
+
+
+### `runs(values)`
+
+
+
+### `axes(ink)`
+
+Use labeled ticks, since three edges of the box extend past the ticks.
+
+### `axes.locate(pixels, center, radius=4)`
+
+
+
+### `strokes(ink)`
+
+Isolated eight-connected dashes, allowing for diagonal rasterization.
+
+### `extract(ink)`
+
+
+
+### `amplitude(x, name, s=0.1)`
+
+
+
+### `ruler(records)`
+
+
+
+### `convert(scale, pixel, width, sign)`
+
+
+
+### `bounds(name, lo, hi)`
+
+
+
+### `interpolate(points, x)`
+
+
+
+### `read(path)`
+
+
+
+### `compare(records)`
+
+
+
+### `archive()`
+
+
+
+### `run(output, pbm=None, reference=REFERENCE)`
+
+
+
 ## [qnd_layer.py](scripts/qnd_layer.py)
 
 Kimble et al. Fig. 4. Separate physical predictions from an EPS layer fit.

@@ -8880,6 +8880,18 @@
         "noise-qec",
         "reproduction-methods"
       ]
+    },
+    {
+      "id": "qnd-journal-comparison",
+      "path": "directions/control/QND_JOURNAL_COMPARISON.md",
+      "title": "期刊图 4 的固定角虚线是否改过",
+      "category": "implementation",
+      "summary": "独立提取 Kimble 等期刊版图 4 的固定角虚线与五条参照，传播轴刻度、墨宽和像素误差，复算预印本曲线与表 II。",
+      "topic_ids": [
+        "kimble-lab",
+        "quantum-squeezing",
+        "reproduction-methods"
+      ]
     }
   ],
   "search_goal_groups": [
@@ -16495,7 +16507,8 @@
         "atommovr-paper-comparison",
         "cpf-reservoir-comparison",
         "peters-selection-comparison",
-        "fern-equal-axes-comparison"
+        "fern-equal-axes-comparison",
+        "qnd-journal-comparison"
       ],
       "relations": [
         {
@@ -18857,6 +18870,11 @@
           "catalog": "runs",
           "id": "qec-fern-equal-axes",
           "reason": "对原文 V.B 的 x=z 比较覆盖所有物理 y，按联合 Pauli 分布核对 15 位与 25 位的恒等信道收敛范围，并复算九个印数。"
+        },
+        {
+          "catalog": "runs",
+          "id": "control-qnd-journal",
+          "reason": "独立提取 Kimble 等期刊版图 4 的固定角虚线与五条参照，传播轴刻度、墨宽和像素误差，复算预印本曲线与表 II。"
         }
       ]
     },
@@ -19523,7 +19541,8 @@
         "cirac-pulses-comparison",
         "zhang-transfer-comparison",
         "bk-kernel-comparison",
-        "cpf-reservoir-comparison"
+        "cpf-reservoir-comparison",
+        "qnd-journal-comparison"
       ],
       "relations": [
         {
@@ -21842,6 +21861,11 @@
           "catalog": "runs",
           "id": "control-cpf-reservoir",
           "reason": "用引文的离散外场法重算式 (1)、图 2 和正文泄漏，检查有限频带收敛和连续场下界。"
+        },
+        {
+          "catalog": "runs",
+          "id": "control-qnd-journal",
+          "reason": "独立提取 Kimble 等期刊版图 4 的固定角虚线与五条参照，传播轴刻度、墨宽和像素误差，复算预印本曲线与表 II。"
         }
       ]
     },
@@ -23279,7 +23303,8 @@
         "qnd-dashed-comparison",
         "takeno-dynamics-comparison",
         "broadband-scaling-comparison",
-        "bk-kernel-comparison"
+        "bk-kernel-comparison",
+        "qnd-journal-comparison"
       ],
       "relations": [
         {
@@ -23556,6 +23581,11 @@
           "catalog": "runs",
           "id": "control-bk-kernel",
           "reason": "用奇猫态的位移矩阵元重算两项纠缠保真度和图 2 的上下轮廓，比较高度缩放与坐标换元。"
+        },
+        {
+          "catalog": "runs",
+          "id": "control-qnd-journal",
+          "reason": "独立提取 Kimble 等期刊版图 4 的固定角虚线与五条参照，传播轴刻度、墨宽和像素误差，复算预印本曲线与表 II。"
         }
       ]
     },
@@ -29147,7 +29177,8 @@
         "qnd-ellipses-comparison",
         "qnd-rotation-comparison",
         "qnd-pair-comparison",
-        "qnd-dashed-comparison"
+        "qnd-dashed-comparison",
+        "qnd-journal-comparison"
       ],
       "related_source_ids": [
         "kimble-author-feed"

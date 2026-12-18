@@ -1,0 +1,59 @@
+{
+  "experiment": {
+    "id": "control-qnd-journal",
+    "direction": "control",
+    "environment": ".deps/bk98",
+    "script": "scripts/qnd_journal.py",
+    "scope": "独立提取 Kimble 等期刊版图 4 的固定角虚线与五条参照，传播轴刻度、墨宽和像素误差，复算预印本曲线与表 II。"
+  },
+  "date": "2026-12-19",
+  "status": "passed",
+  "status_scope": "execution",
+  "exit_code": 0,
+  "paper_id": "doi:10.1103/PhysRevD.65.022002",
+  "paper_reproduced": false,
+  "scope": "独立提取 Kimble 等期刊版图 4 的固定角虚线与五条参照，传播轴刻度、墨宽和像素误差，复算预印本曲线与表 II。",
+  "result": "正式版图 4 可分辨的固定角虚线与预印本折线相容。152 个位置中有 84 个在计入读图误差后仍超差，另外五条参照线没有这样的点。",
+  "limitations": "正式版只读可分离的窗口，3% 原判据下虚线中心值通过 1/152，参照线通过 118/128。不同图稿及相邻像素不作为独立样本。未取得作者的原计算文件。",
+  "python": "3.11.15",
+  "dependencies": "Python 3.11.15 standard library. Poppler pdfimages only for extraction.",
+  "command": [
+    "python3",
+    "-B",
+    "scripts/qnd_journal.py",
+    "--output",
+    "replay/qnd-journal/metrics.json"
+  ],
+  "test_command": [
+    "python3",
+    "-B",
+    "-m",
+    "unittest",
+    "discover",
+    "-s",
+    "tests",
+    "-p",
+    "test_qnd_journal.py"
+  ],
+  "reproduction_guide": "QND_JOURNAL_COMPARISON.md",
+  "sha256": {
+    "scripts/qnd_journal.py": "4f13377f8c029b6f12e33ba05fb4986712813d39a285dc60943648c4e1cf2599",
+    "tests/test_qnd_journal.py": "52950403498a1689dffde1e9fccf74d03385e8d8a84bb468c124fa7d1b6e1355",
+    "results/qnd-journal-20261219/comparison.csv": "bbaf781b83f9ee1b9989f1d100339af9cca37e8e958f897c28489a2260e56b83",
+    "results/qnd-journal-20261219/metrics.json": "8c1c4b181aea1592cff3e5cf1111eee8c3ae2e5f241453d93744944ed3d3851e",
+    "results/qnd-journal-20261219/protocol.md": "dce5f31915eddea3483ed91babfb82e404cd3fbcd002f0827e393ac61e614e05",
+    "results/qnd-journal-20261219/reference.csv": "93776eae1b026af53a2c53fea4f88b0ca28b27b803db739baceff99958da9a55",
+    "scripts/qnd_optics.py": "597df4364a4ae2e6f40182c2ac037f0b8fc3160a01ee0ba42a3edd13365df3e8",
+    "scripts/qnd_source.py": "adda04f5bbc456e1289d1790dcba5136d777ec246150a6b7def8417d9b0e1f9a",
+    "scripts/qnd_dashed.py": "f89a22547a5a3502ca8262058e8df2b49a440cf165a2ab1c9329bbe2477c1fe6",
+    "results/qnd-optics-20261215/reference.csv": "4e6f21a7773bbd626054ca89f7172cf90084cf1b5a3c1152362d999757b6cb2a",
+    "results/qnd-optics-20261215/table.csv": "521730cc214f25a09614b2361b793a1febe336c2ae9ac754bfc750259288e825",
+    "results/qnd-source-20261216/source.csv": "0aa03016d2fb2c41ef09cb15c75cf51e64d7be27e74e11456959fa81de30d57f",
+    "results/qnd-layer-20261216/metrics.json": "21dfaebdd6e92b63fe22863e18f11b7cba58cdb186b181223bd96e7a3ca27981"
+  },
+  "result_kind": "simulation",
+  "sources_sha256": {
+    "KIMprd02.pdf": "f42156ab06420c5d3a2a3a9a96b7cfbf5341cd07d80f4da13cc45c2e25193ef1",
+    "fig-000.pbm": "f9aefdb6a268fc1e803cae90b65271a113dd4df32520c503acf23be3ca2ba90c"
+  }
+}
