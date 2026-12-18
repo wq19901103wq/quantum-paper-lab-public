@@ -1,0 +1,47 @@
+{
+  "experiment": {
+    "id": "qec-fern-css-signs",
+    "direction": "qec",
+    "environment": ".venv",
+    "script": "scripts/fern_css_signs.py",
+    "scope": "第 10 页四分量扰动的 74 个带符号方向与五档幅度。"
+  },
+  "date": "2026-12-18",
+  "status": "passed",
+  "status_scope": "execution",
+  "exit_code": 0,
+  "paper_id": "arxiv:quant-ph/0409084",
+  "paper_reproduced": false,
+  "scope": "第 10 页四分量扰动的 74 个带符号方向与五档幅度。",
+  "result": "等幅四阶系数 6.14727575 比印值 6.14726 高 0.00001575。三个分量仅一个非零时系数为 2.04909192，四个方向的六阶残差均随幅度减半而减小。",
+  "limitations": "等幅印数超出半末位。数学行向量的局部边界不能外推到物理信道。",
+  "python": "3.11.15",
+  "dependencies": "Python standard library",
+  "command": [
+    "python3",
+    "-B",
+    "scripts/fern_css_signs.py",
+    "--output",
+    "replay/fern-css-signs/metrics.json"
+  ],
+  "test_command": [
+    "python3",
+    "-B",
+    "-m",
+    "unittest",
+    "discover",
+    "-s",
+    "tests",
+    "-p",
+    "test_fern_css_signs.py"
+  ],
+  "reproduction_guide": "FERN_CSS_SIGNS_COMPARISON.md",
+  "sha256": {
+    "scripts/fern_css_signs.py": "777da6ae7df847cdbd95c8065740e30753a8814aa63f2b5ffcd357d5dce6e2d8",
+    "tests/test_fern_css_signs.py": "051516a04796650ba97e1676c6f4b3e328a37c5ebfe5b15bf6637f27b547efea",
+    "results/fern-css-signs-20261218/comparison.csv": "da5771bf4c0632cb10e1fff804f98c11579798fa0167ef54c8cca36e931fc09a",
+    "results/fern-css-signs-20261218/metrics.json": "965aa178e5aaa5e11bb7c2edf3e8c5e1524c883644ce1ac8eff1c7e21ab4bf31",
+    "results/fern-css-signs-20261218/protocol.md": "56f4c90c9ae5fe799d3307b1ba5c587fa362dde235558eaf7b3ebe8eb02c2ca4"
+  },
+  "source_pdf_sha256": "9119765ac810815f76be536b0ab3cfd20a2a3f9a315c376466c124522af65817"
+}
