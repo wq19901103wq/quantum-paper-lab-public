@@ -1,0 +1,49 @@
+{
+  "experiment": {
+    "id": "qec-fern-inset-grid",
+    "direction": "qec",
+    "environment": ".venv",
+    "script": "scripts/fern_inset_grid.py",
+    "scope": "Fern 与 Whaley 图 3 右侧放大图五条曲线的 58 个内部顶点。"
+  },
+  "date": "2026-12-18",
+  "status": "passed",
+  "status_scope": "execution",
+  "exit_code": 0,
+  "paper_id": "arxiv:0708.1597",
+  "paper_reproduced": false,
+  "scope": "Fern 与 Whaley 图 3 右侧放大图五条曲线的 58 个内部顶点。",
+  "result": "直接模型 35/58 点在半线宽内，散列 0/4、单层 0/12、级联 35/42。事后平滑候选符合 58/58，能同时取整的有 53/58。",
+  "limitations": "平滑仅为几何诊断。仍有 23 个原模型偏差，作者绘图流程未确认。",
+  "python": "3.11.15",
+  "dependencies": "Python standard library",
+  "command": [
+    "python3",
+    "-B",
+    "scripts/fern_inset_grid.py",
+    "--output",
+    "replay/fern-inset-grid/metrics.json"
+  ],
+  "test_command": [
+    "python3",
+    "-B",
+    "-m",
+    "unittest",
+    "discover",
+    "-s",
+    "tests",
+    "-p",
+    "test_fern_inset_grid.py"
+  ],
+  "reproduction_guide": "FERN_INSET_GRID_COMPARISON.md",
+  "sha256": {
+    "scripts/fern_inset_grid.py": "afec5739d87955878803bf9aba199943b16bc84882657e5efebaf977c0835336",
+    "tests/test_fern_inset_grid.py": "4da4d17abcd14ba7fe8dc346757e5bc8f70a07f0f9d5e9e13a28b4bcf1a47d04",
+    "results/fern-inset-grid-20261218/comparison.csv": "12294fb31e4024b1c34ef20195230aa49b2b2c44b484998d0407bcc0153fdcbc",
+    "results/fern-inset-grid-20261218/metrics.json": "9c4c6cf094a661666ece5d953bc604ffd5136e3b2275c2994e3dc55e2ea41935",
+    "results/fern-inset-grid-20261218/protocol.md": "cd83d33b7d86907dea5bac5ed34ecaf98f12ee3494a9c24b86b5aa41f2254960",
+    "results/fern-hashing-20261217/metrics.json": "e88b87c39bab9f8fb249e05efd7d209b5fbb2df5b3e4fee1b9b3bb2346ab8202",
+    "results/fern-single-20261217/metrics.json": "d854971ea5aaed7d419be19887dc532b7642d6b318386ac6ccaacaf11dde7681",
+    "results/fern-pair-20261217/metrics.json": "9cf308ca4026ed625c5267fd02b7afbdc52f148a2e8406f5114450866d8d60fc"
+  }
+}

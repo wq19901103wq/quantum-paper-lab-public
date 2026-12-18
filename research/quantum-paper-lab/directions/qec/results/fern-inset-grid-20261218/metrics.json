@@ -1,0 +1,40 @@
+{
+  "paper": "arXiv:0708.1597v3 Fig. 3",
+  "source_files": [
+    "results/fern-hashing-20261217/metrics.json",
+    "results/fern-single-20261217/metrics.json",
+    "results/fern-pair-20261217/metrics.json"
+  ],
+  "inset": {
+    "total": 58,
+    "direct_within": 35,
+    "direct_outside": 23,
+    "posthoc_smooth_within": 58,
+    "posthoc_smooth_rounded": 53
+  },
+  "curves": {
+    "hashing": {
+      "total": 4,
+      "direct_within": 0,
+      "smooth_within": 4,
+      "smooth_rounded": 4
+    },
+    "single": {
+      "total": 12,
+      "direct_within": 0,
+      "smooth_within": 12,
+      "smooth_rounded": 9
+    },
+    "cascade": {
+      "total": 42,
+      "direct_within": 35,
+      "smooth_within": 42,
+      "smooth_rounded": 40
+    }
+  },
+  "criterion": "point-to-theoretical-curve Euclidean distance in original EPS coordinates <= 2.5",
+  "interpretation": "smooth fields are prior curve-specific post-hoc candidates; not evidence of a shared author plotting rule",
+  "outlier_smooth_rounded": 20,
+  "outlier_smooth_only": 3,
+  "direct_distance_note": "direct_axis_residual_eps is the fixed-axis residual (cascade converted from the independent variable of each branch and archived EPS axis scales); no new nearest-curve distance or calibration covariance was available"
+}

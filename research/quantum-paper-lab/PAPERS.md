@@ -1,6 +1,6 @@
 # 逐篇实现清单
 
-共 70 篇，653 项运行记录（含本地模拟与分析）；完整复现 5 篇。
+共 70 篇，654 项运行记录（含本地模拟与分析）；完整复现 5 篇。
 
 查跨方向的论文、方法和原文，可打开 [AI × 量子计算逐篇书目](docs/AI_QUANTUM_PAPERS.md)。本表按实现登记统计。
 
@@ -13,7 +13,7 @@
 | [原子重排](directions/rearrangement/PAPERS.md) | 10 | 86 项运行记录；完整复现 0 篇 |
 | [成像、光镊生成与读出](directions/imaging-readout/PAPERS.md) | 7 | 48 项运行记录；完整复现 0 篇 |
 | [实验控制与自动优化](directions/control/PAPERS.md) | 28 | 223 项运行记录；完整复现 1 篇 |
-| [纠错与神经解码](directions/qec/PAPERS.md) | 23 | 283 项运行记录；完整复现 4 篇 |
+| [纠错与神经解码](directions/qec/PAPERS.md) | 23 | 284 项运行记录；完整复现 4 篇 |
 | [编译与调度](directions/compilation/PAPERS.md) | 2 | 13 项运行记录；完整复现 0 篇 |
 
 状态分布：
@@ -426,6 +426,7 @@
 - [Fern 与 Whaley 表 II 追加五比特码后的三层阈值](directions/qec/results/fern-high-20261217/metrics.json)：表 II 第 8 至 10 级的九个阈值中，9/9 格与原文统计相容，7/9 格落在末位半单位内。 限制：表 II 的高层阈值只比较有限级。原文未给样本量，六格未明确给出标准误，统计相容与末位舍入分别列出。
 - [Fern 与 Whaley，独立位相噪声下的级联码](directions/qec/results/fern-independent-20261217/metrics.json)：表 VI 的八行阈值和散列基线均达标。扫描外码长 1 至 256，八组最优长度与原表一致。最高阈值为 11.274584341976%。 限制：表 VI 未列搜索上限。本地最优性限于外码长度 1 至 256。
 - [Fern–Whaley 表 VI 更长外码尾界](directions/qec/results/fern-independent-tail-20261218/metrics.json)：结合已有 1 至 512 扫描，八行都未发现更优外码长。5 in 77 的阈值为 11.274584341976%，比表 VI 高 1.98×10⁻⁹ 个百分点。 限制：只适用于表 VI 八行。解析界的起点与有限段按双精度核算，未全程定向舍入。
+- [Fern 与 Whaley 图 3 放大图五条边界的两面板几何比较](directions/qec/results/fern-inset-grid-20261218/metrics.json)：直接模型 35/58 点在半线宽内，散列 0/4、单层 0/12、级联 35/42。事后平滑候选符合 58/58，能同时取整的有 53/58。 限制：平滑仅为几何诊断。仍有 23 个原模型偏差，作者绘图流程未确认。
 - [Fern 四分量例子的全区间收敛证明](directions/qec/results/fern-interval-20261217/metrics.json)：第 10 页例子用精确根时，全部 0 < ε ≤ 0.3 均收敛到指定行。用印数 0.870807 时，ε=0.001 已收敛到全零。 限制：只证明同模扰动下的单行数学迭代。物理可实现的初态范围更小，临界值和一阶系数的印数差异仍在。
 - [Fern 与 Whaley 的五位码逐级阈值](directions/qec/results/fern-levels-20261217/metrics.json)：表 II 第 0 至 7 级通过 22/24 格。沿用 10 个阈值，补算 14 个。第 2 至 7 级的 18 格均达标。 限制：表 II 第 8 级起的蒙特卡洛与无穷层结果未纳入。
 - [Fern 与 Whaley 的多层级联下界](directions/qec/results/fern-lower-20261217/metrics.json)：三种信道共抽取 32,256 棵完整级联树。码长明确的两项均未达到正文精度，双 Pauli 用 84 作近似码长。 限制：双 Pauli 列只给约数。采样精度、插值变化和差值分开判断，原文采样预算未知。
