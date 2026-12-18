@@ -1481,6 +1481,8 @@ Fern 与 Whaley 第 7 页用物理熵为 1 固定输入，再算 5 in 16 的逻�
 
 ## 模型与选模规则
 
+**图注的单个例子要和正文定义、实际门操作分别比对。** 同版源包把奇偶定义为逐位与后模二求和，图 10 的第二个例子与复振幅线路均给 0，与图注的 1 不同。复原态保真度应取重叠模平方，已修正初稿。 [原文对照](../directions/qec/BDSW_PARITY_COMPARISON.md) · [逐项差值](../directions/qec/results/bdsw-parity-20261218/comparison.csv)
+
 **置换规范轴时要保留旋转方向。** 初稿直接交换 Y、Z，变换的行列式为 −1。已给一条轴补上负号并同步旋转输出平移。两条选定轴逐级对上原文二分量递推，未变换的原信道也单独保留。 [原文对照](../directions/qec/FERN_CANONICAL_COMPARISON.md) · [逐项差值](../directions/qec/results/fern-canonical-20261218/comparison.csv)
 
 **同时变换态和算符后，比较真正不变的量。** BDSW 初稿把原相位下的最大振幅差 1/4 复制到所有基。逐个算得 16 种为 1/4、8 种为 √2/4。相对迹才始终为零，足以排除两列只差共同相位。按同一映射变换错误和恢复后，成功数分别保持 16 和 6。 [原文对照](../directions/qec/BDSW_CONVENTIONS_COMPARISON.md) · [逐项差值](../directions/qec/results/bdsw-conventions-20261218/comparison.csv)
