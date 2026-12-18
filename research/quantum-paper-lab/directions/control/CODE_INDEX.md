@@ -7141,6 +7141,30 @@ Per-column population SD (ddof=0) and per-draw max standardized deviation.
 
 
 
+## [peters_affine_actions.py](scripts/peters_affine_actions.py)
+
+Check the high-temperature affine decisions before and after SAC export.
+
+### `compare(name, source, training)`
+
+
+
+### `class compare.Controller()`
+
+
+
+### `compare.Controller.__init__(self)`
+
+
+
+### `compare.Controller.predict(self, observation, deterministic)`
+
+
+
+### `main()`
+
+
+
 ## [peters_crossing_cases.py](scripts/peters_crossing_cases.py)
 
 Replay only the three differing crossing counts from the pinned Peters release.
@@ -7501,6 +7525,66 @@ Compare newly trained SAC policies with the Peters revised Fig. 4 source data.
 
 
 ### `compare(args)`
+
+
+
+## [peters_selection.py](scripts/peters_selection.py)
+
+Rebuild ad938ca Fig. 4 from published evaluation records, without the trainer.
+
+### `read(path)`
+
+
+
+### `require(ok, name)`
+
+
+
+### `digest(path)`
+
+
+
+### `selection(log, name, family)`
+
+
+
+### `record(folder, name, expected)`
+
+
+
+### `pdf_curves(path)`
+
+Only the pinned Matplotlib PDF. First three strokes follow the SAC legend.
+
+### `source_curves(pdf, output)`
+
+Use the recorded vector coordinates offline or extract them from the figure.
+
+### `rng()`
+
+
+
+### `compare(a, b, width)`
+
+
+
+### `bars(keep, energy)`
+
+
+
+### `pool(counts, means)`
+
+
+
+### `curve(counts, means, m2, source)`
+
+
+
+### `rebuild(pdf_path=None, output=None)`
+
+
+
+### `write(result, output)`
 
 
 
@@ -9523,6 +9607,26 @@ Rebuild the missing per-episode time averages with the published simulator.
 
 
 ### `episode_job(args)`
+
+
+
+### `main()`
+
+
+
+## [replay_peters_selection.py](scripts/replay_peters_selection.py)
+
+Re-evaluate every winning Peters Fig. 4 controller with the authors' pinned code.
+
+### `replay(name, root, source, work, training)`
+
+
+
+### `class replay.VectorActor(FrozenActor)`
+
+
+
+### `replay.VectorActor.predict(self, observation, state=None, episode_start=None, deterministic=True)`
 
 
 

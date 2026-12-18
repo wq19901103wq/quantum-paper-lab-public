@@ -8858,6 +8858,17 @@
         "quantum-networks",
         "reproduction-methods"
       ]
+    },
+    {
+      "id": "peters-selection-comparison",
+      "path": "directions/control/PETERS_SELECTION_COMPARISON.md",
+      "title": "Peters 修订图 4 从验证选模到冷却曲线",
+      "category": "implementation",
+      "summary": "按作者 ad938ca 修订图 4a–c 的原条件，从最佳检查点重放验证与测试，重算柱值、整条曲线及六种反馈排名。",
+      "topic_ids": [
+        "quantum-control",
+        "reproduction-methods"
+      ]
     }
   ],
   "search_goal_groups": [
@@ -15594,7 +15605,8 @@
         "peters-operations-comparison",
         "robust-area-comparison",
         "peters-survival-comparison",
-        "takeno-dynamics-comparison"
+        "takeno-dynamics-comparison",
+        "peters-selection-comparison"
       ],
       "relations": [
         {
@@ -15866,6 +15878,11 @@
           "catalog": "runs",
           "id": "control-takeno-dynamics",
           "reason": "从往返衰减和周期驱动计算边带响应，核对图 3、4 和两处无损极限。另查所引论文的频率单位、注释中的相位平均式和图 2 实测换算。"
+        },
+        {
+          "catalog": "runs",
+          "id": "control-peters-selection",
+          "reason": "按作者 ad938ca 修订图 4a–c 的原条件，从最佳检查点重放验证与测试，重算柱值、整条曲线及六种反馈排名。"
         }
       ]
     },
@@ -16459,7 +16476,8 @@
         "bk-kernel-comparison",
         "shor-nodes-comparison",
         "atommovr-paper-comparison",
-        "cpf-reservoir-comparison"
+        "cpf-reservoir-comparison",
+        "peters-selection-comparison"
       ],
       "relations": [
         {
@@ -18811,6 +18829,11 @@
           "catalog": "runs",
           "id": "control-cpf-reservoir",
           "reason": "用引文的离散外场法重算式 (1)、图 2 和正文泄漏，检查有限频带收敛和连续场下界。"
+        },
+        {
+          "catalog": "runs",
+          "id": "control-peters-selection",
+          "reason": "按作者 ad938ca 修订图 4a–c 的原条件，从最佳检查点重放验证与测试，重算柱值、整条曲线及六种反馈排名。"
         }
       ]
     },
