@@ -1,0 +1,47 @@
+{
+  "experiment": {
+    "id": "control-birnbaum-width",
+    "direction": "control",
+    "environment": ".deps/bk98",
+    "script": "scripts/birnbaum_width.py",
+    "scope": "提取补图 1 黑虚线透射双峰的峰高、峰位及半高宽，比较同失谐的稳态解。"
+  },
+  "date": "2026-12-18",
+  "status": "passed",
+  "status_scope": "execution",
+  "exit_code": 0,
+  "paper_id": "doi:10.1038/nature03804",
+  "paper_reproduced": false,
+  "scope": "提取补图 1 黑虚线透射双峰的峰高、峰位及半高宽，比较同失谐的稳态解。",
+  "result": "补图 1 左峰高读图 0.05891418、稳态 0.05956424，差 +0.00065006，超过半线宽 0.00039409。两峰位置差均为 0，半高宽差 −0.00046063、−0.00017844 均能用半线宽内的纵移单独重现。",
+  "limitations": "峰指标为本地折线读数。纵移只检验宽度，不能同时解释左峰高度。原透射仍通过 317/344。",
+  "python": "3.11.15",
+  "dependencies": "Python standard library",
+  "command": [
+    "python3",
+    "-B",
+    "scripts/birnbaum_width.py",
+    "--output",
+    "replay/birnbaum-width/metrics.json"
+  ],
+  "test_command": [
+    "python3",
+    "-B",
+    "-m",
+    "unittest",
+    "discover",
+    "-s",
+    "tests",
+    "-p",
+    "test_birnbaum_width.py"
+  ],
+  "reproduction_guide": "BIRNBAUM_WIDTH_COMPARISON.md",
+  "sha256": {
+    "scripts/birnbaum_width.py": "e814345b0db6d23ca018bc5ddb08583cf65a2e801071cc3be12443d1c9179325",
+    "tests/test_birnbaum_width.py": "360a5e6efd1880293934edd6bd68f3e6a0821a69045ba035a65760a4ce29adbc",
+    "results/birnbaum-width-20261218/comparison.csv": "364247e2e09677c1714535d656894fb0fae9c7a0590045b61d5b430cbb4766c7",
+    "results/birnbaum-width-20261218/metrics.json": "394cb19e175dbacb8f2273aeabaae51576b075cea347a8038b1d4a71512e1dfa",
+    "results/birnbaum-width-20261218/protocol.md": "c43ef55be6060b93290d18bd9a66a57af9c8171012efe56f19bf1bcfeb663d9d",
+    "results/birnbaum-zz-20261215/comparison.csv": "a058581b7e28c94680fec17fe2cad929430d1de1d0643c8bf01ba80aa6bcc214"
+  }
+}
