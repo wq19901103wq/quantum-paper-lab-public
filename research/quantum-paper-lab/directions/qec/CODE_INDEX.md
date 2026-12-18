@@ -10832,6 +10832,50 @@ Rational witnesses for the monotone AA and B rows. See report for proof.
 
 Condense the grid scan into the statements used by the report.
 
+## [mek_prefix_cost.py](scripts/mek_prefix_cost.py)
+
+Invert MEK Table I rounding bands to a shared input-p interval.
+
+### `inverse(seq, axis, band)`
+
+Invert a monotone output on p in [0,.5] by double-precision bisection.
+
+### `inverse.value(p)`
+
+
+
+### `invert_band(value, band)`
+
+
+
+### `root(fn, target, lo, hi)`
+
+
+
+### `intersect(intervals)`
+
+
+
+### `minimal_empty(rows)`
+
+
+
+### `table_rows()`
+
+
+
+### `figure_switches()`
+
+
+
+### `build()`
+
+
+
+### `main()`
+
+
+
 ## [mek_printed.py](scripts/mek_printed.py)
 
 Exhaustive ten-resource comparison of printed Fig. 8b circuit 3 and Fig. 4.
