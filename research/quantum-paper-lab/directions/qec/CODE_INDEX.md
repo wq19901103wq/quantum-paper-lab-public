@@ -2803,6 +2803,50 @@ Global segment search; all stationary roots plus segment endpoints.
 
 
 
+## [cat_block_axes.py](scripts/cat_block_axes.py)
+
+Independent blockwise Clifford check by sequential syndrome convolution.
+
+### `classes(m)`
+
+
+
+### `canonical(a, b, c, d)`
+
+
+
+### `flags(n, axes, f)`
+
+
+
+### `convolve(inner, axes)`
+
+
+
+### `exact_rate_bounds(n, axes, f)`
+
+
+
+### `window(n, axes, paper)`
+
+
+
+### `rate(n, axes, f)`
+
+
+
+### `bracket(fn)`
+
+
+
+### `archive(path)`
+
+
+
+### `compare()`
+
+
+
 ## [cat_capacity.py](scripts/cat_capacity.py)
 
 Exact syndrome-conditioned coherent information for depolarizing cat codes.

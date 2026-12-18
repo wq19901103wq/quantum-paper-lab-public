@@ -1,6 +1,6 @@
 # 逐篇实现清单
 
-共 70 篇，731 项运行记录（含本地模拟与分析）；完整复现 5 篇。
+共 70 篇，732 项运行记录（含本地模拟与分析）；完整复现 5 篇。
 
 查跨方向的论文、方法和原文，可打开 [AI × 量子计算逐篇书目](docs/AI_QUANTUM_PAPERS.md)。本表按实现登记统计。
 
@@ -13,7 +13,7 @@
 | [原子重排](directions/rearrangement/PAPERS.md) | 10 | 91 项运行记录；完整复现 0 篇 |
 | [成像、光镊生成与读出](directions/imaging-readout/PAPERS.md) | 7 | 48 项运行记录；完整复现 0 篇 |
 | [实验控制与自动优化](directions/control/PAPERS.md) | 28 | 238 项运行记录；完整复现 1 篇 |
-| [纠错与神经解码](directions/qec/PAPERS.md) | 23 | 341 项运行记录；完整复现 4 篇 |
+| [纠错与神经解码](directions/qec/PAPERS.md) | 23 | 342 项运行记录；完整复现 4 篇 |
 | [编译与调度](directions/compilation/PAPERS.md) | 2 | 13 项运行记录；完整复现 0 篇 |
 
 状态分布：
@@ -368,6 +368,7 @@
 - [Bravyi 与 Kitaev 图 2、图 3 的魔态蒸馏](directions/qec/results/bravyi-kitaev-20261213/metrics.json)：三条曲线共 300 个顶点和两条基线共 200 个顶点均在原图取整范围内。四条公式各 100 点的最大绝对差为 7.77×10⁻¹⁶。 限制：仅限理想 Clifford 操作与独立输入。第 3 页 H 型极化约 0.718，用未舍入的阈值换算为 0.717039。
 - [两层猫码的逻辑轴](directions/qec/results/cat-axes-20261215/metrics.json)：表 I 的 15 项仍达标。内 3 外 5 的最近阈值为 0.810918641421，原文为 0.81112。 限制：固定的逐块 Clifford 操作无法消除这个差距，未覆盖自适应操作。
 - [猫码图 8 的绘图插值](directions/qec/results/cat-bezier-20261215/metrics.json)：绘图假设有 1,248/1,259 点吻合，其中实线 423 点全过。 限制：虚线仍有 11 点超差，原连续模型维持 1,014/1,259。
+- [逐块固定逻辑轴仍无法解释 3×5](directions/qec/results/cat-block-axes-20261218/metrics.json)：注 [36] 的 3×5 原值 0.81112，最近根 0.810918641420，差 −0.000201358580。7,776 种固定轴在印数窗口内均有严格正率。5×3、5×5 各有一类符合。 限制：固定换轴是补充诊断。3×5 按原构造为 0.809747905021，仍超差。
 - [DiVincenzo、Shor 与 Smolin 的猫码阈值](directions/qec/results/cat-capacity-20261214/metrics.json)：表 I 的 15 行和图 9 的 43 项全部吻合，内 5 外 5 阈值为 0.809438577。 限制：注 [36] 内 3 外 5 的阈值超差。图 8 有 245/1,259 点在半线宽外。
 - [猫码图 8 的虚线端点](directions/qec/results/cat-caps-20261215/metrics.json)：连续公式通过 1,014 点。贝塞尔曲线的 11 个超差点中，方端帽假设能解释 10 个，仍有 1 点超出半线宽 0.009985。 限制：端帽与取整规则未知，图 8 与两层猫码阈值仍有差异。
 - [DiVincenzo 等图 7 与注 [36] 的两层猫码](directions/qec/results/cat-concatenated-20261216/metrics.json)：内 5 外 3 阈值为 0.809522，原文 0.80952。内 3 外 5 为 0.809748，原文 0.81112，差 −0.001372。 限制：两种层序的结果都与分层计算一致。内 3 外 5 和图 8 的偏差仍未解释。
