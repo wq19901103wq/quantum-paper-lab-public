@@ -460,6 +460,39 @@ Clip (scale, shift) polygon to c*scale+d*shift <= e.
 
 
 
+## [birnbaum_width.py](scripts/birnbaum_width.py)
+
+Local piecewise-linear geometry of Birnbaum Supplementary Fig. 1.
+
+### `collapse(points)`
+
+
+
+### `crossings(points, level, peak_x)`
+
+
+
+### `envelope(points)`
+
+
+
+### `width_witness(points, target)`
+
+Move the top up and the shoulders down, or vice versa.
+Only certify the width if replaying an explicit perturbation succeeds.
+
+### `width_witness.evaluate(shift)`
+
+
+
+### `peak_metrics(rows)`
+
+
+
+### `main()`
+
+
+
 ## [birnbaum_wings.py](scripts/birnbaum_wings.py)
 
 Outer-wing Poisson-background diagnostic for the Birnbaum red yz spectrum.
