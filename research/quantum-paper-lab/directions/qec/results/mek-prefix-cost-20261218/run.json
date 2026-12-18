@@ -1,0 +1,51 @@
+{
+  "experiment": {
+    "id": "qec-mek-prefix-cost",
+    "direction": "qec",
+    "environment": ".venv",
+    "script": "scripts/mek_prefix_cost.py",
+    "scope": "用精确递推反求表 I 十行成本、误差和图 7 的 13 个切换点各自允许的初始错误率。"
+  },
+  "date": "2026-12-18",
+  "status": "passed",
+  "status_scope": "execution",
+  "exit_code": 0,
+  "paper_id": "arxiv:1204.4221",
+  "paper_reproduced": false,
+  "scope": "用精确递推反求表 I 十行成本、误差和图 7 的 13 个切换点各自允许的初始错误率。",
+  "result": "图 7 两种菜单的 13 个可见切换点都容许 p=0.01。表 I 的 AA 误差要求 p≤0.009881408，成本要求 p≥0.009955853，至少相差 0.000074445。",
+  "limitations": "表 I 的 AA、AAAA 各自行内已不相容。图 7 定标和表格舍入分开判断，作者作图程序未知。",
+  "python": "3.11.15",
+  "dependencies": "Python standard library",
+  "command": [
+    "python3",
+    "-B",
+    "scripts/mek_prefix_cost.py",
+    "--output",
+    "replay/mek-prefix-cost/metrics.json"
+  ],
+  "test_command": [
+    "python3",
+    "-B",
+    "-m",
+    "unittest",
+    "discover",
+    "-s",
+    "tests",
+    "-p",
+    "test_mek_prefix_cost.py"
+  ],
+  "reproduction_guide": "MEK_PREFIX_COST_COMPARISON.md",
+  "sha256": {
+    "scripts/mek_prefix_cost.py": "62dee1777687a277a41adf8e293b28d789b9416d103bc1ef6ecafece726535b1",
+    "tests/test_mek_prefix_cost.py": "458945275480e48e9e7beba039068461c71f2a4d41b09b7620b01ffd03cf06b2",
+    "results/mek-prefix-cost-20261218/comparison.csv": "caefcb335502e519082690262f52efe08276dc50757d66583ae86d09b39f2abe",
+    "results/mek-prefix-cost-20261218/metrics.json": "454129e549b85f5ee999ca193cf968b3bf04e04d8c74904ee9363578ac18e765",
+    "results/mek-prefix-cost-20261218/protocol.md": "00cfc2bec87589e0b565ed00ecffea7b9b2492c61e1a781eb7c5dff2c7bd0d84",
+    "scripts/mek_rounds.py": "27f762c7df2ae5d4c4681e04b8c877d389e8bd0b4a3d890ba662e7a0e4b1ec69",
+    "scripts/mek_switches.py": "d626d5182db2df2b67e54d8f14c9dca15a4a49951b0e6afeca7b171920bee1a6",
+    "scripts/mek_leading.py": "4a7637aab62a247610ef89e38723eabda12857cb349270f041229adf41b28493",
+    "results/mek-20261214/table1.csv": "453de93fdae167935a7efa8f83458a1551a805087d6b7942a0792b6d3c2e999e",
+    "results/mek-20261214/reference.json": "f01bef2160461d66e99a0b36e9d166615302914d7dc578222bd4e39e0d322450"
+  }
+}

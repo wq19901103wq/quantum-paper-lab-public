@@ -1623,6 +1623,8 @@ Fern 与 Whaley 第 7 页用物理熵为 1 固定输入，再算 5 in 16 的逻�
 
 ## 如何缩小枚举规模和证明边界
 
+**横坐标要先还原为图上实际的量。** 初稿把图 7 切换处的目标输出误差当成初始 p。按前一段蒸馏序列反解后，13 处均容许 p=0.01。两轮 B 的小概率用高精度计算，并用有理数递推回代，避免相消误差。 [原文对照](../directions/qec/MEK_PREFIX_COST_COMPARISON.md) · [逐项差值](../directions/qec/results/mek-prefix-cost-20261218/comparison.csv)
+
 **多个电路的拟合权重要在同一电路内检验。** 初稿先在噪声点上平均再合并电路，误把等权结果解释成任意共同权重。修正为每个电路类各用 20 个噪声点构造二维凸包。稳定子一轴上限由等权 11.193223 改为 13.664583，仍低于 15.05。另回查附录，图 21a 是接受率，21b 才是条件错误率。 [原文对照](../directions/qec/ZEN_COEFFICIENTS_COMPARISON.md) · [逐项差值](../directions/qec/results/zen-coefficients-20261218/comparison.csv)
 
 **镜像曲线要保留固定轴和两个原坐标。** 反向曲线固定 qZ 时，原图因变量是 qX。初稿把它写入 qZ，逐列对照坐标后已修正，并测试两方向的差值。按原始坐标衡量线宽，另列平滑候选与整数取整，避免把几何吻合当成模型通过。 [原文对照](../directions/qec/FERN_INSET_GRID_COMPARISON.md) · [逐项差值](../directions/qec/results/fern-inset-grid-20261218/comparison.csv)

@@ -7891,6 +7891,17 @@
         "reproduction-methods",
         "quantum-characterization"
       ]
+    },
+    {
+      "id": "mek-prefix-cost-comparison",
+      "path": "directions/qec/MEK_PREFIX_COST_COMPARISON.md",
+      "title": "MEK 表 I 与图 7：共同初始错误率反演",
+      "category": "implementation",
+      "summary": "用精确递推反求表 I 十行成本、误差和图 7 的 13 个切换点各自允许的初始错误率。",
+      "topic_ids": [
+        "noise-qec",
+        "reproduction-methods"
+      ]
     }
   ],
   "search_goal_groups": [
@@ -11995,7 +12006,8 @@
         "shor-rate-brackets-comparison",
         "zen-coefficients-comparison",
         "bdsw-conventions-comparison",
-        "fern-steane-joint-comparison"
+        "fern-steane-joint-comparison",
+        "mek-prefix-cost-comparison"
       ],
       "relations": [
         {
@@ -13122,6 +13134,11 @@
           "catalog": "runs",
           "id": "qec-fern-steane-joint",
           "reason": "Jesse Fern 表 III 右列七位 Steane 码联合退极化条件熵根，第 3 至 7 级。"
+        },
+        {
+          "catalog": "runs",
+          "id": "qec-mek-prefix-cost",
+          "reason": "用精确递推反求表 I 十行成本、误差和图 7 的 13 个切换点各自允许的初始错误率。"
         }
       ]
     },
@@ -14956,7 +14973,8 @@
         "zen-coefficients-comparison",
         "bdsw-conventions-comparison",
         "fern-steane-joint-comparison",
-        "w-joint-bounds-comparison"
+        "w-joint-bounds-comparison",
+        "mek-prefix-cost-comparison"
       ],
       "relations": [
         {
@@ -16878,6 +16896,11 @@
           "catalog": "runs",
           "id": "control-w-joint-bounds",
           "reason": "图 11、12 共 37 个数字化点，按同一输出臂损耗和状态类合并既有最小值边界。"
+        },
+        {
+          "catalog": "runs",
+          "id": "qec-mek-prefix-cost",
+          "reason": "用精确递推反求表 I 十行成本、误差和图 7 的 13 个切换点各自允许的初始错误率。"
         }
       ]
     },
@@ -34576,7 +34599,8 @@
         "mek-printed-comparison",
         "mek-repaired-comparison",
         "mek-wiring-comparison",
-        "mek-fixed-points-comparison"
+        "mek-fixed-points-comparison",
+        "mek-prefix-cost-comparison"
       ],
       "version": "arXiv:1204.4221v1，2012-04-18",
       "reading_level": "selected-sections",

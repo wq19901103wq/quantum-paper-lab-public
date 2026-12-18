@@ -1,6 +1,6 @@
 # 逐篇实现清单
 
-共 70 篇，663 项运行记录（含本地模拟与分析）；完整复现 5 篇。
+共 70 篇，664 项运行记录（含本地模拟与分析）；完整复现 5 篇。
 
 查跨方向的论文、方法和原文，可打开 [AI × 量子计算逐篇书目](docs/AI_QUANTUM_PAPERS.md)。本表按实现登记统计。
 
@@ -13,7 +13,7 @@
 | [原子重排](directions/rearrangement/PAPERS.md) | 10 | 87 项运行记录；完整复现 0 篇 |
 | [成像、光镊生成与读出](directions/imaging-readout/PAPERS.md) | 7 | 48 项运行记录；完整复现 0 篇 |
 | [实验控制与自动优化](directions/control/PAPERS.md) | 28 | 227 项运行记录；完整复现 1 篇 |
-| [纠错与神经解码](directions/qec/PAPERS.md) | 23 | 288 项运行记录；完整复现 4 篇 |
+| [纠错与神经解码](directions/qec/PAPERS.md) | 23 | 289 项运行记录；完整复现 4 篇 |
 | [编译与调度](directions/compilation/PAPERS.md) | 2 | 13 项运行记录；完整复现 0 篇 |
 
 状态分布：
@@ -507,6 +507,7 @@
 - [Meier 等表 I 的误差首项](directions/qec/results/mek-leading-20261215/metrics.json)：精确模型图 5、6 共 1,638 点通过。首项解释表 I 误差列 10/10、整行 9/10。 限制：AAAA 成本仍超差，首项不能解释原图，精确模型表 I 仍为 7/10。
 - [MEK 图 8b 的实际筛选与图 4 的接受率](directions/qec/results/mek-postselection-20261216/metrics.json)：理想输入时图 4 接受率为 1，图 8b 第三幅为 0.25。其余三幅的十输入枚举与正文公式最大差 1.89×10⁻¹⁵。 限制：第三幅在实际筛选下仍不等价，表 I 的成本差异也保留。
 - [四比特码蒸馏表 I 的成本与错误率](directions/qec/results/mek-precision-20261215/metrics.json)：表 I 仍为 7/10 行达标，506 种规则最多通过 7 行。 限制：无中间舍入时，改变初始错误率无法同时修正成本和错误率。
+- [MEK 表 I 与图 7：共同初始错误率反演](directions/qec/results/mek-prefix-cost-20261218/metrics.json)：图 7 两种菜单的 13 个可见切换点都容许 p=0.01。表 I 的 AA 误差要求 p≤0.009881408，成本要求 p≥0.009955853，至少相差 0.000074445。 限制：表 I 的 AA、AAAA 各自行内已不相容。图 7 定标和表格舍入分开判断，作者作图程序未知。
 - [MEK 印刷图8b第三电路的十输入对照](directions/qec/results/mek-printed-20261217/metrics.json)：图 4 恢复全部 44 项系数。换入图 8b 的第三幅后，输入错误率 1% 时单输出错误率从 0.09337% 升至 4.80396%。 限制：比较限于独立资源错误和理想内部门。不能断定作者实际用印刷第三幅作图。表 I 仍有三行超差。
 - [MEK 图8b第三幅端点修订后的图4噪声曲线](directions/qec/results/mek-repaired-20261217/metrics.json)：修订后 1,024 种掩码均与图 4 相符，正文幂基系数最大差 1.14×10⁻¹²。p=0.01 单输出条件错误率为 0.00093370526127，差 +4.34×10⁻¹⁹。 限制：修订端点是本地假设。未修改印刷版本，作者实际使用的电路仍不明。
 - [MEK 表 I 和图 7 的相邻轮次](directions/qec/results/mek-rounds-20261215/metrics.json)：固定初始错误率 0.01 时有 7/10 行吻合。AAAA 成本 696.6651，表中 696.6，差 +0.0651。 限制：放开首轮输入约束的构造能解释相邻递推，仍解释不了固定输入下的三行差异。
