@@ -138,6 +138,34 @@ Finite-delay regression, Birnbaum et al., quant-ph/0507065v1 Fig. 6.
 
 
 
+## [birnbaum_delay_area.py](scripts/birnbaum_delay_area.py)
+
+按归档的图6及501点本地折线，计算g²=1穿越和有符号面积。
+
+### `read_curve(path)`
+
+
+
+### `crossings(t, y)`
+
+
+
+### `integral(t, y, start, end)`
+
+
+
+### `interp(t, y, x)`
+
+
+
+### `summarize(t, y)`
+
+
+
+### `main()`
+
+
+
 ## [birnbaum_fort.py](scripts/birnbaum_fort.py)
 
 Birnbaum 2005 SI Fig. 2 black dashed zz, fixed corrected parameters.

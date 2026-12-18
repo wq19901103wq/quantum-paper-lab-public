@@ -1,0 +1,49 @@
+{
+  "experiment": {
+    "id": "control-birnbaum-delay-area",
+    "direction": "control",
+    "environment": ".deps/bk98",
+    "script": "scripts/birnbaum_delay_area.py",
+    "scope": "理论稿图 6 的 501 个时延点、首个反聚束时段与两侧面积。"
+  },
+  "date": "2026-12-18",
+  "status": "passed",
+  "status_scope": "execution",
+  "exit_code": 0,
+  "paper_id": "doi:10.1038/nature03804",
+  "paper_reproduced": false,
+  "scope": "理论稿图 6 的 501 个时延点、首个反聚束时段与两侧面积。",
+  "result": "图 6 正文约 80 ns，原图上穿 79.9792 ns，本地 79.9934 ns，较原图晚 0.0142 ns。首段负面积绝对值为 39.0520 和 39.2256 ns，差 +0.1736 ns。",
+  "limitations": "沿用固定原子同组理论稿，首穿时间达标，逐点仍为 450/501。面积只作诊断。",
+  "python": "3.11.15",
+  "dependencies": "Python standard library",
+  "command": [
+    "python3",
+    "-B",
+    "scripts/birnbaum_delay_area.py",
+    "--output",
+    "replay/birnbaum-delay-area/metrics.json"
+  ],
+  "test_command": [
+    "python3",
+    "-B",
+    "-m",
+    "unittest",
+    "discover",
+    "-s",
+    "tests",
+    "-p",
+    "test_birnbaum_delay_area.py"
+  ],
+  "reproduction_guide": "BIRNBAUM_DELAY_AREA_COMPARISON.md",
+  "sha256": {
+    "scripts/birnbaum_delay_area.py": "c9104463fddaa30226b162b85bd8ce32f0ad25f2cb6a87596cdc0d58da562ff2",
+    "tests/test_birnbaum_delay_area.py": "64323ea036385b6af9bd6ea5cdbc947b9c2808bb686f971a5b025b8e5ead6dea",
+    "results/birnbaum-delay-area-20261218/comparison.csv": "4db631045d16367c1207d01cefff0a715f0adde886d67dc3838a64a0642ec239",
+    "results/birnbaum-delay-area-20261218/metrics.json": "84b02024573c76a1537aa263420a4e49dfca28eacc1e7cbaeff982b5e1626bfb",
+    "results/birnbaum-delay-area-20261218/protocol.md": "6d738d0d90f072066409bbbb0e462f37027fb2c75a8fe85c84436e76759988ea",
+    "scripts/read_birnbaum_delay.py": "8ba4c78d111104091356877f9fb3f172018d7a99f7cb955255da543cefd8206e",
+    "results/birnbaum-delay-20261216/reference.csv": "5385a41552d30b4c7f6387b2f7b79896954cea9b8cc9c756c5b942362aeeb8ca",
+    "results/birnbaum-delay-20261216/comparison.csv": "57af97c06827cd4108fb5ca1344ab484f8cf90837595f59249bc1003e0f59125"
+  }
+}
