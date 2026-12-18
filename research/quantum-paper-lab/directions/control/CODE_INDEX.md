@@ -651,6 +651,38 @@ Keep first-pass states intact. Re-solve only the failed linear systems.
 
 
 
+## [bk_kernel.py](scripts/bk_kernel.py)
+
+BK98 奇猫态的位移特征函数与相干态矩阵元传播。
+
+### `fidelity(s, n)`
+
+
+
+### `surface(width, m=1.5, ratio=H, mass=1)`
+
+
+
+### `surface.w(x, p)`
+
+
+
+### `conditional()`
+
+
+
+### `column(w, u, n)`
+
+
+
+### `column.y(p)`
+
+
+
+### `run(output)`
+
+
+
 ## [bk_noise.py](scripts/bk_noise.py)
 
 Braunstein--Kimble (1998) 噪声强度与效率的误差界反演与交叉验证。

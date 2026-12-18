@@ -1,0 +1,52 @@
+{
+  "experiment": {
+    "id": "control-bk-kernel",
+    "direction": "control",
+    "environment": ".deps/bk98",
+    "script": "scripts/bk_kernel.py",
+    "scope": "用奇猫态的位移矩阵元重算两项纠缠保真度和图 2 的上下轮廓，比较高度缩放与坐标换元。"
+  },
+  "date": "2026-12-19",
+  "status": "passed",
+  "status_scope": "execution",
+  "exit_code": 0,
+  "paper_id": "doi:10.1103/PhysRevLett.80.869",
+  "paper_reproduced": false,
+  "scope": "用奇猫态的位移矩阵元重算两项纠缠保真度和图 2 的上下轮廓，比较高度缩放与坐标换元。",
+  "result": "量子、经典保真度 0.628458 和 0.248745 均通过。图 2b 归一化中心 −0.22053，较原图高 0.04947。只改纵轴能贴合轮廓，积分却变成 1.22072。",
+  "limitations": "归一化的等向换元有 804 个双向距离超出 12 像素。仍缺原图程序或曲面数组，不能认定作者采用了特定的缩放。",
+  "python": "3.11.15",
+  "dependencies": "Python 3.11 standard library",
+  "command": [
+    "python3",
+    "-B",
+    "scripts/bk_kernel.py",
+    "--output",
+    "replay/bk-kernel/metrics.json"
+  ],
+  "test_command": [
+    "python3",
+    "-B",
+    "-m",
+    "unittest",
+    "discover",
+    "-s",
+    "tests",
+    "-p",
+    "test_bk_kernel.py"
+  ],
+  "reproduction_guide": "BK_KERNEL_COMPARISON.md",
+  "sha256": {
+    "scripts/bk_kernel.py": "8e183ff72d6c23811ccf8e57e80013242e075de91ca72ea18b85d8840c3f6f4c",
+    "tests/test_bk_kernel.py": "4b0d1a6f2ee96c57c48d4126058bad827f43a196e91561cba90451fe49ec9fde",
+    "results/bk-kernel-20261219/comparison.csv": "ec60e0825b19335df0e6d4e6fe9e50495fd6d9b7e7888504f73b44850eab98eb",
+    "results/bk-kernel-20261219/metrics.json": "6fd3f383fc80a4e2fdc3f1e9bcee1d067b3089dc62435f9904d2b4cbdf517a70",
+    "results/bk-kernel-20261219/protocol.md": "3933dac8ae82b6ca4c012ddb92f2e49542c0dfd1d3bf1f917b720d097ee18801",
+    "scripts/bk_projection.py": "8c4054f079104b0f593a175374227d71d926aadbdbe81665106e2377ad7ec787",
+    "results/braunstein-kimble-1998-20261213/outlines.csv": "fb1d93eb0d0c08da499e8ba83b2fb4523e15a19321e6cf8f8da701c0cf2af546"
+  },
+  "result_kind": "simulation",
+  "sources_sha256": {
+    "bk98.pdf": "c66b79c153aa6a9531d32749cade4d145dd928b93a1924e0f107835aa31eb39a"
+  }
+}

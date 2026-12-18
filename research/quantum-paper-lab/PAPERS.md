@@ -1,6 +1,6 @@
 # 逐篇实现清单
 
-共 70 篇，745 项运行记录（含本地模拟与分析）；完整复现 6 篇。
+共 70 篇，746 项运行记录（含本地模拟与分析）；完整复现 6 篇。
 
 查跨方向的论文、方法和原文，可打开 [AI × 量子计算逐篇书目](docs/AI_QUANTUM_PAPERS.md)。本表按实现登记统计。
 
@@ -12,7 +12,7 @@
 | --- | ---: | --- |
 | [原子重排](directions/rearrangement/PAPERS.md) | 10 | 91 项运行记录；完整复现 0 篇 |
 | [成像、光镊生成与读出](directions/imaging-readout/PAPERS.md) | 7 | 48 项运行记录；完整复现 0 篇 |
-| [实验控制与自动优化](directions/control/PAPERS.md) | 28 | 244 项运行记录；完整复现 1 篇 |
+| [实验控制与自动优化](directions/control/PAPERS.md) | 28 | 245 项运行记录；完整复现 1 篇 |
 | [纠错与神经解码](directions/qec/PAPERS.md) | 23 | 349 项运行记录；完整复现 5 篇 |
 | [编译与调度](directions/compilation/PAPERS.md) | 2 | 13 项运行记录；完整复现 0 篇 |
 
@@ -57,6 +57,7 @@
 - [Birnbaum 补充图 1 黑色 zz 双峰的峰高与宽度](directions/control/results/birnbaum-width-20261218/metrics.json)：补图 1 左峰高读图 0.05891418、稳态 0.05956424，差 +0.00065006，超过半线宽 0.00039409。两峰位置差均为 0，半高宽差 −0.00046063、−0.00017844 均能用半线宽内的纵移单独重现。 限制：峰指标为本地折线读数。纵移只检验宽度，不能同时解释左峰高度。原透射仍通过 317/344。
 - [Birnbaum 等光子阻塞谱的外翼](directions/control/results/birnbaum-wings-20261215/metrics.json)：原图 8 个外翼超差点中，4 点可用共同背景解释，其余 4 点偏差方向相反。全部 8 点的共同可行区间为空。 限制：泊松背景只用于排查，零背景原判定不变。未覆盖同偏振频谱与时延。
 - [Birnbaum 等补充图 1 的同偏振频谱](directions/control/results/birnbaum-zz-20261215/metrics.json)：同偏振零延迟关联整线 386/386 点达标。透射通过 317/344，27 个超差点均在两处共振峰附近。 限制：黑色虚线的透射峰偏差尚未解释，未覆盖非零时延。
+- [图 2b 的高度能否来自传态位移？](directions/control/results/bk-kernel-20261219/metrics.json)：量子、经典保真度 0.628458 和 0.248745 均通过。图 2b 归一化中心 −0.22053，较原图高 0.04947。只改纵轴能贴合轮廓，积分却变成 1.22072。 限制：归一化的等向换元有 804 个双向距离超出 12 像素。仍缺原图程序或曲面数组，不能认定作者采用了特定的缩放。
 - [猫态传态的噪声与图心](directions/control/results/bk-noise-20261215/metrics.json)：两项保真度与正文一致，图 2b 中心约为 −0.270，计算为 −0.22053。 限制：在原模型下，中心读数的允许偏差至少要达到约 0.04938 才与保真度相容。
 - [Braunstein 与 Kimble 图 2 的相空间轮廓](directions/control/results/bk-projection-20261215/metrics.json)：连续投影下输入轮廓的最大偏差为 9.76 像素，归一化输出为 68.99 像素，超过 12 像素容差。 限制：原始离散输入轮廓有两处超差，纵幅差异仍待解释。
 - [Braunstein 与 Kimble 图 2 的纵轴标尺](directions/control/results/bk-scale-20261216/metrics.json)：量子输出谷底需至少达到第 880 行，模型至多到 850.93 行，仍差 29.07 像素。 限制：仅排除共用纵轴标尺和零点的解释，投影及作图设置仍待确认。
