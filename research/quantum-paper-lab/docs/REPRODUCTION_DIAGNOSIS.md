@@ -46,6 +46,8 @@
 
 ## 曲线吻合后还需核对什么
 
+**先分清总线宽与单个端口的线宽。** 从腔极点推导式 (62) 后，总功率全宽包含内损耗。用 β 反向换算可使归一化频率显示成 0.56，但方差和保真度都超差。这一推测已排除。用 Airy 半高条件反推衰减率也只改变约 0.000013。结合全部观测量求交集，才能判断某一种解释是否够用。 [原文对照](../directions/control/BROADBAND_SCALING_COMPARISON.md) · [逐项差值](../directions/control/results/broadband-scaling-20261218/comparison.csv)
+
 **用引用文献的中间量判断频率单位。** Aoki 式 (4) 报告 0.028，用它自己的腔参数算出 0.027858。直接把 Hz 当角频率只得 0.004434。回到 Takeno 后，角频率下的原式和高斯平均在图 3 均通过 588 点，但 3.9° 理想极限都超差。初算表的线性方差与分贝值不一致，回代两种等价表达后已修正，并把对应关系加入测试。 [原文对照](../directions/control/TAKENO_DYNAMICS_COMPARISON.md) · [逐项差值](../directions/control/results/takeno-dynamics-20261218/comparison.csv)
 
 - [Kimble 干涉仪图 4](../directions/control/QND_LAYER_COMPARISON.md)的固定角曲线与坐标轴分组不同。允许单独缩放后，各子集反推的 R 都接近 1。取此值并用五点定纵坐标，其余 112 点吻合。但把两轴变换用于另外五条线，197 个原先吻合的点只剩 3 个。不能把虚线的拟合当成全图坐标修正。
