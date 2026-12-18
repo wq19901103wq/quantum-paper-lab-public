@@ -11,7 +11,7 @@
 - [Bravyi–Kitaev](BRAVYI_KITAEV_COMPARISON.md) 的五进一和十五进一协议在输入错误率为 15% 时效果相反。[两条曲线](results/bravyi-kitaev-20261213/curves.png)分别在 17.2673% 和 14.1480% 处与输入基线相交。
 - [Bravyi–Haah](BRAVYI_HAAH_COMPARISON.md) 在同一错误率目标下比较所需输入数。表 I 的 28 行和图 3 的 56 个点均吻合。[附录 B](BRAVYI_HAAH_CLASSIFICATION.md)另查了为什么该构造要达到距离 5 至少需要 49 位。
 - [Meier、Eastin 与 Knill](MEK_COMPARISON.md) 的图 5–7 所列曲线吻合，表 I 有三行超差。先做十进二还是十五进一，取决于[目标错误率](results/mek-20261214/optimal.csv)。
-- [Bennett 等](BBPSSW_COMPARISON.md)的式 (7)–(10) 达标，图 1 的一个端点超差。[Deutsch 等](DEJMPS_COMPARISON.md)的两幅图达标。另对 22,100 组初始保真度高于 1/2 的分布做了[收敛扫描](results/dejmps-basin-20261214/metrics.json)，其中 8,006 组在收敛前曾下降。比较协议存留率时，需说明是固定轮次还是固定输出保真度。
+- [Bennett 等](BBPSSW_COMPARISON.md)的式 (7)–(10) 达标，图 1 的一个端点超差。[Deutsch 等](DEJMPS_COMPARISON.md)的两幅图达标。另对 22,100 组初始保真度高于 1/2 的分布做了[收敛扫描](results/dejmps-basin-20261214/metrics.json)，其中 8,006 组在收敛前曾下降。比较协议存留率时，需说明是固定轮次还是固定输出保真度。 [本轮对照](DEJMPS_BASELINES_COMPARISON.md)中，图 1、2 的 132 点和 22,100 组收敛均达标。初始保真度在 0.50 至 0.55 时，同跑十轮的三种双对基线倍率至多 30.234789，变长分组至多 25.195658，均达不到正文约千倍。
 
 ### 复跑 Bravyi–Haah、Bennett 和 Deutsch 三项仿真
 

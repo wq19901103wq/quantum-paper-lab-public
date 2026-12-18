@@ -1,6 +1,6 @@
 # 逐篇实现清单
 
-共 70 篇，738 项运行记录（含本地模拟与分析）；完整复现 6 篇。
+共 70 篇，739 项运行记录（含本地模拟与分析）；完整复现 6 篇。
 
 查跨方向的论文、方法和原文，可打开 [AI × 量子计算逐篇书目](docs/AI_QUANTUM_PAPERS.md)。本表按实现登记统计。
 
@@ -13,7 +13,7 @@
 | [原子重排](directions/rearrangement/PAPERS.md) | 10 | 91 项运行记录；完整复现 0 篇 |
 | [成像、光镊生成与读出](directions/imaging-readout/PAPERS.md) | 7 | 48 项运行记录；完整复现 0 篇 |
 | [实验控制与自动优化](directions/control/PAPERS.md) | 28 | 240 项运行记录；完整复现 1 篇 |
-| [纠错与神经解码](directions/qec/PAPERS.md) | 23 | 346 项运行记录；完整复现 5 篇 |
+| [纠错与神经解码](directions/qec/PAPERS.md) | 23 | 347 项运行记录；完整复现 5 篇 |
 | [编译与调度](directions/compilation/PAPERS.md) | 2 | 13 项运行记录；完整复现 0 篇 |
 
 状态分布：
@@ -410,6 +410,7 @@
 - [Colmenarez 补图 S4，两个码距 7 的偏差随采样缩小](directions/qec/results/colmenarez-s4-repeat-20261217/metrics.json)：码距 7 两处新批进入原容差。合并不重叠计数后 S4 通过 361/362，旋转 ME 码距 11 仍超差。 限制：追样按旧残差选点，88 个条件缺读数。未确认作者逐点分母与作图版本。
 - [Colmenarez 等的逻辑加态图 5](directions/qec/results/colmenarez-slice-20261215/metrics.json)：新增 14.1 亿次采样。新旧两批各有 360/362 个可读点达标，超差点不同。234 组编码排序中，新批 233 组与原图同向，合并后 234 组同向。 限制：合并后码距 7 仍有两点超差。原论文未给逐点试次和误差棒的统计含义。
 - [Deutsch 等的十轮纠缠提纯](directions/qec/results/dejmps-20261214/metrics.json)：图 1 的 121 个点和图 2 的 11 个点均达标。最大绝对差分别为 0.00717 和 0.00353。 限制：正文约千倍的比较缺少确切初值和停止条件。两图只覆盖 B=C=D 的初值，未覆盖任意 Bell 分布的吸引域。
+- [Deutsch 的十轮存留率与 Bennett 的三种旋转](directions/qec/results/dejmps-baselines-20261218/metrics.json)：图 1、2 的 132 点和 22,100 组收敛均达标。初始保真度在 0.50 至 0.55 时，同跑十轮的三种双对基线倍率至多 30.234789，变长分组至多 25.195658，均达不到正文约千倍。 限制：十轮只比较留存比例，不要求终态相同。变长分组假定无限池随机重排。原文未给倍率对照的确切初值、基线版本和停止条件。
 - [Deutsch 等的纠缠提纯吸引域](directions/qec/results/dejmps-basin-20261214/metrics.json)：A > 1/2 的 22,100 组百分比初值全部在 19 轮内收敛到指定精度。其中 8,006 组的 A 曾下降。 限制：有限网格不能证明连续区域上的结论，原文没有给出抽样与停止精度。
 - [Deutsch 图 2 与十轮提纯效率的全域界](directions/qec/results/dejmps-bell-20261216/metrics.json)：图 2 的 11 点仍通过。联立两轮后，十轮留存之比不超过 178.523362，网格及边界细化最高约 10.489。 限制：任意调整 Bell 对角误差分配仍不能解释约千倍，正文的停止规则未确认。
 - [Deutsch 等的纯化收敛边界](directions/qec/results/dejmps-boundary-20261215/metrics.json)：原文预期 A 大于 1/2 时收敛。104 个内点均在 10–536 轮达到误差 10⁻¹²，13 个边界对照均未达到。 限制：有限点检查不能推广到连续全域，正文效率倍率的取点和停止条件仍缺。

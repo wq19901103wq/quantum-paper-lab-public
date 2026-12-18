@@ -5001,6 +5001,42 @@ Ideal two-copy density-matrix purification. Qubit order A0, B0, A1, B1.
 
 Yield Bell populations, conditional acceptance and cumulative pairs per input.
 
+## [dejmps_baselines.py](scripts/dejmps_baselines.py)
+
+Compare the three Bennett rotation rules with Deutsch, using archived PS readings.
+
+### `raw(state, rule)`
+
+Unnormalized populations in singlet, Phi+, Phi-, Psi+ order.
+
+### `conjugacies(rule)`
+
+
+
+### `conjugacies.agrees(order, state)`
+
+
+
+### `basin()`
+
+
+
+### `block(f, k)`
+
+k independent Werner sources and one target; keep all sources on even parity.
+
+### `near_boundary()`
+
+Outward bounds for ten rounds on 1/2 <= A <= 11/20, no final-quality cut.
+
+### `near_boundary.upper(floor)`
+
+
+
+### `run(output)`
+
+
+
 ## [dejmps_basin.py](scripts/dejmps_basin.py)
 
 Deutsch et al. (10), conditional Bell populations on the full percentage grid.

@@ -1,0 +1,60 @@
+{
+  "experiment": {
+    "id": "qec-dejmps-baselines",
+    "direction": "qec",
+    "environment": ".venv",
+    "script": "scripts/dejmps_baselines.py",
+    "scope": "复算图 1、图 2 和百分数分布上的收敛，按引用文献的三种双对旋转和变长分组核对十轮留存。"
+  },
+  "date": "2026-12-18",
+  "status": "passed",
+  "status_scope": "execution",
+  "exit_code": 0,
+  "paper_id": "arxiv:quant-ph/9604039",
+  "paper_reproduced": false,
+  "scope": "复算图 1、图 2 和百分数分布上的收敛，按引用文献的三种双对旋转和变长分组核对十轮留存。",
+  "result": "图 1、2 的 132 点和 22,100 组收敛均达标。初始保真度在 0.50 至 0.55 时，同跑十轮的三种双对基线倍率至多 30.234789，变长分组至多 25.195658，均达不到正文约千倍。",
+  "limitations": "十轮只比较留存比例，不要求终态相同。变长分组假定无限池随机重排。原文未给倍率对照的确切初值、基线版本和停止条件。",
+  "python": "3.11.15",
+  "dependencies": "Python 3.11 standard library",
+  "command": [
+    "python3",
+    "-B",
+    "scripts/dejmps_baselines.py",
+    "--output",
+    "replay/dejmps-baselines/metrics.json"
+  ],
+  "test_command": [
+    "python3",
+    "-B",
+    "-m",
+    "unittest",
+    "discover",
+    "-s",
+    "tests",
+    "-p",
+    "test_dejmps_baselines.py"
+  ],
+  "reproduction_guide": "DEJMPS_BASELINES_COMPARISON.md",
+  "sha256": {
+    "scripts/dejmps_baselines.py": "68631b986aac11099164f2ff27fd7dcd951dd3eac953ba6eea19579ff6579124",
+    "tests/test_dejmps_baselines.py": "a3bc88ff96d3900855f007f81ae566828ce94382ffacfe6469a191447d913bf1",
+    "results/dejmps-baselines-20261218/comparison.csv": "a55c1ba7c8f86c4f8b55ec2d673b23d33818d4b044bbfabb56216ee54a23fe11",
+    "results/dejmps-baselines-20261218/metrics.json": "1bca4940318ebec215b906f9af5f0c9781ebb7ea57c3f748251d33793f4f4e8f",
+    "results/dejmps-baselines-20261218/protocol.md": "87aabef1e2a2d8113525797970bac2fc97389d40a14bfff6c1c41fdba6b84800",
+    "scripts/bbpssw_grid.py": "962b07b093e9e81b17bffb6eb3af053c8ea86b08ebb2b8d8759205903a4a2a42",
+    "scripts/dejmps_breeding.py": "42108ae63a24f74adf4f520aa46b71376b388b79462622d704c3baf5b09b6c68",
+    "results/dejmps-stopping-20261215/metrics.json": "b19e9386985369e8ae71f3ae959a2ef0d5c095cbb540abeb430c8dc279ce2dea",
+    "results/dejmps-20261214/figure1.csv": "8d01c89e574bc1bd2664a0b852bff3d7e97f3c970eb9f1b29f597b4117306adf",
+    "results/dejmps-20261214/figure2.csv": "24be0de6eebf52f02a84aec5cc42c79b731ceb2c5ddb06c385ec112530d2f7c2"
+  },
+  "result_kind": "simulation",
+  "sources_sha256": {
+    "deutsch.pdf": "9ccf117d76273260e1be51c9df3fcaa5adb91fae98a21a3e4000b360ceb0ff46",
+    "deutsch.tgz": "2a9f191a74ac4ec0f233e0107bb6bd45eaab919084824ecea88e2c13bdf819a4",
+    "dejmps2.tex": "b98dceebfdbc0138062baf004f3ce3d7e6ec6628ebd39012f269019d4b9b17f3",
+    "bennett.pdf": "a8074d8857aa8cb794829d3f16c55954821c3950d272134f4143526afd9b62bb",
+    "err.pdf": "c102e182e4db0338da9fc4cfcbda04cc366b28a2e26cab6eecf26c9dfca5a618",
+    "err2.pdf": "32fd3b01f00e377c6fa8a3ac049b2ec999d937d456319e192a3d4e029218200c"
+  }
+}
