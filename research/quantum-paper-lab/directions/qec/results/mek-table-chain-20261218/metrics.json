@@ -1,0 +1,54 @@
+{
+  "p": "1/100",
+  "rows_passed": 7,
+  "rows_total": 10,
+  "cells_total": 30,
+  "failed_cells": [
+    "AA:error",
+    "AAA:error",
+    "AAAA:error",
+    "AAAA:cost"
+  ],
+  "disjoint_conflicts": [
+    {
+      "exceeds_upper": "AA:error",
+      "below_lower": "B:error",
+      "probe": "0.00989",
+      "margins": [
+        2.662688863020402e-08,
+        1.0212631275432477e-07
+      ]
+    },
+    {
+      "exceeds_upper": "AAAA:error",
+      "below_lower": "AA:cost",
+      "probe": "0.00994",
+      "margins": [
+        4.0257817909469895e-20,
+        0.00517043301238611
+      ]
+    },
+    {
+      "exceeds_upper": "AAA:error",
+      "below_lower": "BBA:cost",
+      "probe": "0.00999",
+      "margins": [
+        3.4670996365807683e-12,
+        0.139880143259939
+      ]
+    },
+    {
+      "exceeds_upper": "AAAA:cost",
+      "below_lower": "BAA:cost",
+      "probe": "0.0099985",
+      "margins": [
+        0.0028183810888019836,
+        0.0018446956592676174
+      ]
+    }
+  ],
+  "minimum_conflicting_cells_bounds": [
+    4,
+    4
+  ]
+}

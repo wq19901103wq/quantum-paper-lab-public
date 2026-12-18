@@ -1,0 +1,56 @@
+{
+  "experiment": {
+    "id": "qec-mek-table-chain",
+    "direction": "qec",
+    "environment": ".venv",
+    "script": "scripts/mek_table_chain.py",
+    "scope": "按共同初始错误率复算表 I 十条蒸馏链，求三十个表格单元中同时超差数的最小值。"
+  },
+  "date": "2026-12-19",
+  "status": "passed",
+  "status_scope": "execution",
+  "exit_code": 0,
+  "paper_id": "arxiv:1204.4221",
+  "paper_reproduced": false,
+  "scope": "按共同初始错误率复算表 I 十条蒸馏链，求三十个表格单元中同时超差数的最小值。",
+  "result": "表 I 共 26/30 格、7/10 行达标。即使放宽共同初始错误率，按原式仍至少有四格超差。",
+  "limitations": "下界适用于精确递推和原印数精度。缺作者制表程序，图 8b 的印刷电路与正文仍有差异。",
+  "python": "3.11.15",
+  "dependencies": "Python 3.11 standard library",
+  "command": [
+    "python3",
+    "-B",
+    "scripts/mek_table_chain.py",
+    "--output",
+    "replay/mek-table-chain/metrics.json"
+  ],
+  "test_command": [
+    "python3",
+    "-B",
+    "-m",
+    "unittest",
+    "discover",
+    "-s",
+    "tests",
+    "-p",
+    "test_mek_table_chain.py"
+  ],
+  "reproduction_guide": "MEK_TABLE_CHAIN_COMPARISON.md",
+  "sha256": {
+    "scripts/mek_table_chain.py": "92c5e264c02f914304b915283fa18340e52512160238f0b0a689fe62f1bb5923",
+    "tests/test_mek_table_chain.py": "1775fe0a3cfdaa80469008941e24645c5539cf0a83847d5c5daa5d867be9845e",
+    "results/mek-table-chain-20261218/comparison.csv": "1e1d6821bd1843364481cb2333f5e3038ea0d52ac1710cee35dd1093e829c19a",
+    "results/mek-table-chain-20261218/metrics.json": "f5e170386a4c303d1f4468bd42d0b920f2f9bb3aa11371146f6cc4dee5e843ed",
+    "results/mek-table-chain-20261218/protocol.md": "57530a71f052fbb37c7b685d58d6d6f9cdf05ce941964bf92fec40cf0117accc",
+    "scripts/mek_rounds.py": "27f762c7df2ae5d4c4681e04b8c877d389e8bd0b4a3d890ba662e7a0e4b1ec69",
+    "scripts/mek_switches.py": "d626d5182db2df2b67e54d8f14c9dca15a4a49951b0e6afeca7b171920bee1a6",
+    "scripts/mek_leading.py": "4a7637aab62a247610ef89e38723eabda12857cb349270f041229adf41b28493",
+    "results/mek-20261214/table1.csv": "453de93fdae167935a7efa8f83458a1551a805087d6b7942a0792b6d3c2e999e"
+  },
+  "result_kind": "simulation",
+  "sources_sha256": {
+    "main.pdf": "99971a54c0ca10e8865507cc5fdd93a0729c05f4c370f4f22635c326ada26956",
+    "source.tar": "e452ab643e508f2db1724ac7438c79749c5108057afecf3c64171945e8dc6fe0",
+    "C4DistillationX.tex": "6be2306cc7070ec162560c41eb794dcc78e270fe4ad7fce460c717bee9d857d3"
+  }
+}

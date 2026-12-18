@@ -1,6 +1,6 @@
 # 逐篇实现清单
 
-共 70 篇，740 项运行记录（含本地模拟与分析）；完整复现 6 篇。
+共 70 篇，741 项运行记录（含本地模拟与分析）；完整复现 6 篇。
 
 查跨方向的论文、方法和原文，可打开 [AI × 量子计算逐篇书目](docs/AI_QUANTUM_PAPERS.md)。本表按实现登记统计。
 
@@ -13,7 +13,7 @@
 | [原子重排](directions/rearrangement/PAPERS.md) | 10 | 91 项运行记录；完整复现 0 篇 |
 | [成像、光镊生成与读出](directions/imaging-readout/PAPERS.md) | 7 | 48 项运行记录；完整复现 0 篇 |
 | [实验控制与自动优化](directions/control/PAPERS.md) | 28 | 241 项运行记录；完整复现 1 篇 |
-| [纠错与神经解码](directions/qec/PAPERS.md) | 23 | 347 项运行记录；完整复现 5 篇 |
+| [纠错与神经解码](directions/qec/PAPERS.md) | 23 | 348 项运行记录；完整复现 5 篇 |
 | [编译与调度](directions/compilation/PAPERS.md) | 2 | 13 项运行记录；完整复现 0 篇 |
 
 状态分布：
@@ -567,6 +567,7 @@
 - [MEK 表 I 和图 7 的相邻轮次](directions/qec/results/mek-rounds-20261215/metrics.json)：固定初始错误率 0.01 时有 7/10 行吻合。AAAA 成本 696.6651，表中 696.6，差 +0.0651。 限制：放开首轮输入约束的构造能解释相邻递推，仍解释不了固定输入下的三行差异。
 - [MEK 第 IV 节分块兄弟输出的两轮联合仿真](directions/qec/results/mek-siblings-20261218/metrics.json)：表 I 为 7×10⁻⁶，原分块按自身接受计算为 7.873909×10⁻⁶，差 +0.873909×10⁻⁶。两块同时接受概率 0.9865922。同一块内重接线 945 种均未进舍入窗。 限制：两个子块按相同编号接收十个成功父例程的输出。联合分布无原文数值，重接线仅作诊断。
 - [Meier 等的图 7 和表 I](directions/qec/results/mek-switches-20261215/metrics.json)：精确递推符合 15 个成本和 13 个切换点的定标区间。表 I 中 AA、AAA、AAAA 的误差与图 7 的细坐标不相容。 限制：取决于定标误差假设。AAAA 的成本区间仍与表值相交，BAAA 的切换点在图外。
+- [MEK 表 I 共用前缀复算](directions/qec/results/mek-table-chain-20261218/metrics.json)：表 I 共 26/30 格、7/10 行达标。即使放宽共同初始错误率，按原式仍至少有四格超差。 限制：下界适用于精确递推和原印数精度。缺作者制表程序，图 8b 的印刷电路与正文仍有差异。
 - [Meier 等表 I 的蒸馏成本](directions/qec/results/mek-truncation-20261215/metrics.json)：270 种方案至多通过 7/10 行。AAAA 成本离 696.6 最近仍差 0.0516，容差 0.05。 限制：两种截断方式均未解释整张表。
 - [MEK 图 8b 第三电路的单端点穷举](directions/qec/results/mek-wiring-20261217/metrics.json)：52 种改线中只有 CZ(0,3) 改为 CZ(0,2) 同时满足两组等式。原印刷 U 的最大差 1.41421，修正后为 1.11×10⁻¹⁶。 限制：仅限理想门和同一列无冲突的单端点替换。原图第三幅仍不相等。
 - [Stim + PyMatching](directions/qec/results/mwpm-20261027/metrics.json)：d=3/5、4 种噪声，共 16,384 shots，记录逻辑错误和 95% 区间。 限制：通用表面码基线，不是 AlphaQubit、元 RL 或神经解码器复现。

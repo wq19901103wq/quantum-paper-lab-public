@@ -8751,6 +8751,17 @@
         "quantum-control",
         "reproduction-methods"
       ]
+    },
+    {
+      "id": "mek-table-chain-comparison",
+      "path": "directions/qec/MEK_TABLE_CHAIN_COMPARISON.md",
+      "title": "MEK 表 I 共用前缀复算",
+      "category": "implementation",
+      "summary": "按共同初始错误率复算表 I 十条蒸馏链，求三十个表格单元中同时超差数的最小值。",
+      "topic_ids": [
+        "noise-qec",
+        "reproduction-methods"
+      ]
     }
   ],
   "search_goal_groups": [
@@ -12956,7 +12967,8 @@
         "shor-common-roots-comparison",
         "smith-fig1-bias-comparison",
         "smith-versions-comparison",
-        "dejmps-baselines-comparison"
+        "dejmps-baselines-comparison",
+        "mek-table-chain-comparison"
       ],
       "relations": [
         {
@@ -14378,6 +14390,11 @@
           "catalog": "runs",
           "id": "qec-dejmps-baselines",
           "reason": "复算图 1、图 2 和百分数分布上的收敛，按引用文献的三种双对旋转和变长分组核对十轮留存。"
+        },
+        {
+          "catalog": "runs",
+          "id": "qec-mek-table-chain",
+          "reason": "按共同初始错误率复算表 I 十条蒸馏链，求三十个表格单元中同时超差数的最小值。"
         }
       ]
     },
@@ -16319,7 +16336,8 @@
         "dense-crossings-comparison",
         "qnd-dashed-comparison",
         "dejmps-baselines-comparison",
-        "takeno-dynamics-comparison"
+        "takeno-dynamics-comparison",
+        "mek-table-chain-comparison"
       ],
       "relations": [
         {
@@ -18626,6 +18644,11 @@
           "catalog": "runs",
           "id": "control-takeno-dynamics",
           "reason": "从往返衰减和周期驱动计算边带响应，核对图 3、4 和两处无损极限。另查所引论文的频率单位、注释中的相位平均式和图 2 实测换算。"
+        },
+        {
+          "catalog": "runs",
+          "id": "qec-mek-table-chain",
+          "reason": "按共同初始错误率复算表 I 十条蒸馏链，求三十个表格单元中同时超差数的最小值。"
         }
       ]
     },
@@ -36464,7 +36487,8 @@
         "mek-partial-pairs-comparison",
         "mek-cz-location-comparison",
         "mek-joint-bound-comparison",
-        "mek-exponents-comparison"
+        "mek-exponents-comparison",
+        "mek-table-chain-comparison"
       ],
       "version": "arXiv:1204.4221v1，2012-04-18",
       "reading_level": "selected-sections",
