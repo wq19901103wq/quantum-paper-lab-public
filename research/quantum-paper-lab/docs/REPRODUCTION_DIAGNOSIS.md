@@ -1775,6 +1775,8 @@ Fern 与 Whaley 第 7 页用物理熵为 1 固定输入，再算 5 in 16 的逻�
 
 ## 同时核对多个约束
 
+**逐级施加约束时检查首次减少的位置。** AtomFlow 在固定扣除 3 ms 后，重排和总时延的均值窗口完全等价。初稿提前加入了每步约束，把 8,310 降到 6,432 记在了重排阶段。已分开判定并测试各阶段计数。最终可行数没有变化，舍入顺序仍会改变它。 [原文对照](../directions/rearrangement/ATOMFLOW_TABLE_STEPS_COMPARISON.md) · [逐项差值](../directions/rearrangement/results/atomflow-table-steps-20261218/comparison.csv)
+
 **用重复画出的基线检查纵轴。** Yan 图 3a 的码距 9 主图使用对数刻度，0.5% 刻度下还有留白，插图使用线性刻度。各自定标后，两处及图 3b 均读为 0.64%。三次初始化共享同一选模集，图中基线也只算一批。 [原文对照](../directions/qec/YAN_FIGURE3_MWPM_COMPARISON.md) · [逐项差值](../directions/qec/results/yan-figure3-mwpm-20261218/comparison.csv)
 
 **用稳态的非对角元约束实际可测范围。** Boozer 两模仅按光子数放宽相干项时，99 点均有数学解。反幺正对称性约束了虚部，但实部可以非零。直接重算 97 个非零点的相干矩阵，最小特征值仍比原图高至少 0.00066593。改用任意无损偏振分析器也解释不了这些偏差。 [原文对照](../directions/control/BOOZER_MODE_SYMMETRY_COMPARISON.md) · [逐项差值](../directions/control/results/boozer-mode-symmetry-20261218/comparison.csv)

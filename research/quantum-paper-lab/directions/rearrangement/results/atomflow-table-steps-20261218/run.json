@@ -1,0 +1,47 @@
+{
+  "experiment": {
+    "id": "rearrangement-atomflow-table-steps",
+    "direction": "rearrangement",
+    "environment": "../control/.deps/bk98",
+    "script": "scripts/atomflow_table_steps.py",
+    "scope": "表 I 公开五次计时与十次总时延、重排和每步印数的联合可行性。"
+  },
+  "date": "2026-12-18",
+  "status": "passed",
+  "status_scope": "execution",
+  "exit_code": 0,
+  "paper_id": "arxiv:2607.11490",
+  "paper_reproduced": false,
+  "scope": "表 I 公开五次计时与十次总时延、重排和每步印数的联合可行性。",
+  "result": "原表每步 1.01 ms，五次按固定接口换算为 1.02 ms，差 +0.01 ms。按总体和样本标准差，先除后舍入时分别有 41、15 种可能，先舍入再除时有 82、36 种。",
+  "limitations": "公开计时离线分析。假定接口固定 0.6 ms、重排 22 步。无法确认五次与原表同批，可能组合不当作实测。",
+  "python": "3.11.15",
+  "dependencies": "Python standard library",
+  "command": [
+    "python3",
+    "-B",
+    "scripts/atomflow_table_steps.py",
+    "--output",
+    "replay/atomflow-table-steps/metrics.json"
+  ],
+  "test_command": [
+    "python3",
+    "-B",
+    "-m",
+    "unittest",
+    "discover",
+    "-s",
+    "tests",
+    "-p",
+    "test_atomflow_table_steps.py"
+  ],
+  "reproduction_guide": "ATOMFLOW_TABLE_STEPS_COMPARISON.md",
+  "sha256": {
+    "scripts/atomflow_table_steps.py": "234b1ed6a2b99f03e6165dd4c865a5534cc21ed75d05f26d9b60c1313530657b",
+    "tests/test_atomflow_table_steps.py": "ed89ca996d95b532c38edc5888ae3f09e6d39f662c93297926649fc0727cab47",
+    "results/atomflow-table-steps-20261218/comparison.csv": "b4e819f08eaf1d21b853d05471ce27247a77ac3033fc7a203965b8a33255fb4e",
+    "results/atomflow-table-steps-20261218/metrics.json": "54f6dfb448515d770abef412dc5ffdefb628a7668f23228d85a5a07e73062f10",
+    "results/atomflow-table-steps-20261218/protocol.md": "b3b1337be62ca8880fb0a9e62cb6a28a52f8aa7f0bd262a73bb154c07d319c39",
+    "results/atomflow-queue-20261216/metrics.json": "f0aef49902710e5079b9c34646ecb5cc3459e92b899274fcd478010c51a2de2a"
+  }
+}

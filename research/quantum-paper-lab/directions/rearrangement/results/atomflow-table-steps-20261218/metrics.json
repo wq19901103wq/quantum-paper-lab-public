@@ -1,0 +1,233 @@
+{
+  "fixed_total_ms": [
+    "259/10",
+    "251/10",
+    "127/5",
+    "127/5",
+    "127/5"
+  ],
+  "fixed_rearrangement_ms_total_minus_3": [
+    "229/10",
+    "221/10",
+    "112/5",
+    "112/5",
+    "112/5"
+  ],
+  "fixed_step_ms_rearrangement_div_22": [
+    "229/220",
+    "221/220",
+    "56/55",
+    "56/55",
+    "56/55"
+  ],
+  "targets": {
+    "total_mean_ms": "25.3±0.2",
+    "rearrangement_mean_ms": "22.3±0.2",
+    "step_mean_ms": "1.01",
+    "SD_ms": "[0.15,0.25)",
+    "n": 10
+  },
+  "boundary": "All rounded intervals are lower-closed, upper-open. Grid values are exact tenths; SD tested by integer variance against squared rational bounds. Completion tuples are non-decreasing.",
+  "routes": {
+    "divide_unrounded": {
+      "population_sd": {
+        "retained_by_stage": {
+          "total_mean": 8310,
+          "rearrangement_mean": 8310,
+          "step_mean": 6432,
+          "joint_sd": 41
+        },
+        "completion": {
+          "count": 41,
+          "range_ms_by_sorted_position": [
+            [
+              24.9,
+              25.2
+            ],
+            [
+              25.0,
+              25.2
+            ],
+            [
+              25.1,
+              25.3
+            ],
+            [
+              25.1,
+              25.4
+            ],
+            [
+              25.1,
+              25.5
+            ]
+          ],
+          "nearest_to_printed_total_ms": [
+            25.2,
+            25.2,
+            25.2,
+            25.2,
+            25.2
+          ],
+          "nearest_delta_ms": [
+            -0.1,
+            -0.1,
+            -0.1,
+            -0.1,
+            -0.1
+          ]
+        }
+      },
+      "sample_sd": {
+        "retained_by_stage": {
+          "total_mean": 8310,
+          "rearrangement_mean": 8310,
+          "step_mean": 6432,
+          "joint_sd": 15
+        },
+        "completion": {
+          "count": 15,
+          "range_ms_by_sorted_position": [
+            [
+              25.0,
+              25.2
+            ],
+            [
+              25.1,
+              25.2
+            ],
+            [
+              25.1,
+              25.3
+            ],
+            [
+              25.2,
+              25.3
+            ],
+            [
+              25.2,
+              25.4
+            ]
+          ],
+          "nearest_to_printed_total_ms": [
+            25.2,
+            25.2,
+            25.2,
+            25.2,
+            25.2
+          ],
+          "nearest_delta_ms": [
+            -0.1,
+            -0.1,
+            -0.1,
+            -0.1,
+            -0.1
+          ]
+        }
+      }
+    },
+    "round_rearrangement_then_divide": {
+      "population_sd": {
+        "retained_by_stage": {
+          "total_mean": 8310,
+          "rearrangement_mean": 8310,
+          "step_mean": 8310,
+          "joint_sd": 82
+        },
+        "completion": {
+          "count": 82,
+          "range_ms_by_sorted_position": [
+            [
+              24.9,
+              25.2
+            ],
+            [
+              25.0,
+              25.3
+            ],
+            [
+              25.1,
+              25.4
+            ],
+            [
+              25.1,
+              25.4
+            ],
+            [
+              25.1,
+              25.6
+            ]
+          ],
+          "nearest_to_printed_total_ms": [
+            25.2,
+            25.2,
+            25.2,
+            25.3,
+            25.3
+          ],
+          "nearest_delta_ms": [
+            -0.1,
+            -0.1,
+            -0.1,
+            0.0,
+            0.0
+          ]
+        }
+      },
+      "sample_sd": {
+        "retained_by_stage": {
+          "total_mean": 8310,
+          "rearrangement_mean": 8310,
+          "step_mean": 8310,
+          "joint_sd": 36
+        },
+        "completion": {
+          "count": 36,
+          "range_ms_by_sorted_position": [
+            [
+              25.0,
+              25.2
+            ],
+            [
+              25.1,
+              25.3
+            ],
+            [
+              25.1,
+              25.3
+            ],
+            [
+              25.2,
+              25.4
+            ],
+            [
+              25.2,
+              25.5
+            ]
+          ],
+          "nearest_to_printed_total_ms": [
+            25.2,
+            25.2,
+            25.2,
+            25.3,
+            25.3
+          ],
+          "nearest_delta_ms": [
+            -0.1,
+            -0.1,
+            -0.1,
+            0.0,
+            0.0
+          ]
+        }
+      }
+    }
+  },
+  "limitations": [
+    "The paper does not provide the ten raw observations.",
+    "Counts are conditional completions, not measurements or proof that the five public runs belong to the Table I batch."
+  ],
+  "rounding_order": {
+    "divide_unrounded": "Compute each rearrangement value from total−3, average, then divide by 22; require the resulting step mean in [1.005,1.015) ms.",
+    "round_rearrangement_then_divide": "First constrain rearrangement mean to the displayed 22.3-ms window [22.25,22.35), then divide its displayed center by 22 (=1.013636… ms/step)."
+  }
+}
