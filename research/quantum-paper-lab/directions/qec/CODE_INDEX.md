@@ -1669,6 +1669,78 @@ dependent and can make the SQP subproblem singular).
 
 
 
+## [bdsw_parity.py](scripts/bdsw_parity.py)
+
+Finite-block complex-amplitude simulation of BDSW Figs. 10 and 11.
+
+### `kron(a, b)`
+
+
+
+### `rotation(axis)`
+
+
+
+### `apply_gate(state, nqubits, q1, q2, gate)`
+
+Apply a 4x4 gate; q0 is the most significant computational bit.
+
+### `apply_single(state, nqubits, q, gate)`
+
+
+
+### `cnot(state, nqubits, control, target)`
+
+
+
+### `product_state(labels)`
+
+
+
+### `bits_of(value, n=4)`
+
+
+
+### `unpack(label)`
+
+
+
+### `transformed(labels, mask)`
+
+Apply the paper's pairwise preprocessing and return target index.
+
+### `run_hash_circuit(labels, mask)`
+
+
+
+### `measure_pair(state, n, pair)`
+
+
+
+### `pure_target_circuit(labels, mask)`
+
+
+
+### `overlap_label(state, index, n_pairs)`
+
+
+
+### `sparse_amplitudes(state, cutoff=1e-14)`
+
+Keep basis index and both real/imaginary parts, including back-action phase.
+
+### `enumerate_results()`
+
+
+
+### `enumerate_results.example(labels)`
+
+
+
+### `main()`
+
+
+
 ## [bdsw_random.py](scripts/bdsw_random.py)
 
 Fixed-6-BXOR random topology search, BDSW quant-ph/9604024v2 pp.57-61.

@@ -7935,6 +7935,17 @@
         "noise-qec",
         "reproduction-methods"
       ]
+    },
+    {
+      "id": "bdsw-parity-comparison",
+      "path": "directions/qec/BDSW_PARITY_COMPARISON.md",
+      "title": "BDSW 图 10、11 的有限串奇偶测量与剩余态",
+      "category": "implementation",
+      "summary": "图 10、11 的四对 Bell 串复振幅仿真，逐个核对测量、剩余态和纯靶复原。",
+      "topic_ids": [
+        "noise-qec",
+        "reproduction-methods"
+      ]
     }
   ],
   "search_goal_groups": [
@@ -12043,7 +12054,8 @@
         "mek-prefix-cost-comparison",
         "fern-two-depths-comparison",
         "fern-canonical-comparison",
-        "zen-shared-fit-comparison"
+        "zen-shared-fit-comparison",
+        "bdsw-parity-comparison"
       ],
       "relations": [
         {
@@ -13190,6 +13202,11 @@
           "catalog": "runs",
           "id": "qec-zen-shared-fit",
           "reason": "图 21a、b 和图 9b 的九位网格，对照三个固定电路及 384 组门序与恢复表。"
+        },
+        {
+          "catalog": "runs",
+          "id": "qec-bdsw-parity",
+          "reason": "图 10、11 的四对 Bell 串复振幅仿真，逐个核对测量、剩余态和纯靶复原。"
         }
       ]
     },
@@ -15028,7 +15045,8 @@
         "mek-prefix-cost-comparison",
         "fern-two-depths-comparison",
         "fern-canonical-comparison",
-        "zen-shared-fit-comparison"
+        "zen-shared-fit-comparison",
+        "bdsw-parity-comparison"
       ],
       "relations": [
         {
@@ -16970,6 +16988,11 @@
           "catalog": "runs",
           "id": "qec-zen-shared-fit",
           "reason": "图 21a、b 和图 9b 的九位网格，对照三个固定电路及 384 组门序与恢复表。"
+        },
+        {
+          "catalog": "runs",
+          "id": "qec-bdsw-parity",
+          "reason": "图 10、11 的四对 Bell 串复振幅仿真，逐个核对测量、剩余态和纯靶复原。"
         }
       ]
     },
@@ -34710,7 +34733,8 @@
         "bdsw-switches-comparison",
         "bdsw-alice-comparison",
         "bdsw-subsystems-comparison",
-        "bdsw-conventions-comparison"
+        "bdsw-conventions-comparison",
+        "bdsw-parity-comparison"
       ],
       "version": "arXiv:quant-ph/9604024v2，1996-08-08",
       "reading_level": "selected-sections",

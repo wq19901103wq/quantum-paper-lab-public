@@ -1,0 +1,46 @@
+{
+  "experiment": {
+    "id": "qec-bdsw-parity",
+    "direction": "qec",
+    "environment": ".venv",
+    "script": "scripts/bdsw_parity.py",
+    "scope": "图 10、11 的四对 Bell 串复振幅仿真，逐个核对测量、剩余态和纯靶复原。"
+  },
+  "date": "2026-12-18",
+  "status": "passed",
+  "status_scope": "execution",
+  "exit_code": 0,
+  "paper_id": "arxiv:quant-ph/9604024",
+  "paper_reproduced": false,
+  "scope": "图 10、11 的四对 Bell 串复振幅仿真，逐个核对测量、剩余态和纯靶复原。",
+  "result": "图 10 按原掩码测量 256 串，结果与正文点积相符 256/256。图 11 复原 256/256，最大保真度差 6.66×10⁻¹⁶。图注称 00,11,00,00 测得 1 后可保留，实算为 0。",
+  "limitations": "图 10 的例子和正文定义冲突。图 18 门序与矩阵差异仍保留，未判整篇达标。",
+  "python": "3.11.15",
+  "dependencies": "Python standard library",
+  "command": [
+    "python3",
+    "-B",
+    "scripts/bdsw_parity.py",
+    "--output",
+    "replay/bdsw-parity/metrics.json"
+  ],
+  "test_command": [
+    "python3",
+    "-B",
+    "-m",
+    "unittest",
+    "discover",
+    "-s",
+    "tests",
+    "-p",
+    "test_bdsw_parity.py"
+  ],
+  "reproduction_guide": "BDSW_PARITY_COMPARISON.md",
+  "sha256": {
+    "scripts/bdsw_parity.py": "78e7a66cda12cebd8e28b078286dfc8c9903994f5292361e96318828c6e107b6",
+    "tests/test_bdsw_parity.py": "c61a3a497d3afb98e335642270e22b6a6510f462c7a56cb41979a0ce6112b195",
+    "results/bdsw-parity-20261218/comparison.csv": "2fd54c7c95ef72e8e97ece1a034dbd6b96aba93935637c35280b78110abc3b6e",
+    "results/bdsw-parity-20261218/metrics.json": "8c88e1c840b063df85545081c47cfd1382b29b3ffb371d126110cc2bdf1576f2",
+    "results/bdsw-parity-20261218/protocol.md": "06fce26300d8839d5d4a35da5aa5acafceced5db3e8daa2ad6e3654112031d6b"
+  }
+}
