@@ -1133,6 +1133,50 @@ Read only the lower left theory panel, retaining vertical extents.
 
 
 
+## [boozer_mode_symmetry.py](scripts/boozer_mode_symmetry.py)
+
+Discrete symmetries of the resonant Boozer two-mode model (gamma units).
+
+### `operators(x, px=1, pz=1)`
+
+Sparse (row, column) entries. px,pz mask only the F=3 pump.
+
+### `operators.pair(i, j, v)`
+
+
+
+### `residuals(x, kind)`
+
+
+
+### `residuals.error(op, target, phase)`
+
+
+
+### `fourth(px=1, pz=1)`
+
+
+
+### `comparison()`
+
+
+
+### `comparison.read(folder)`
+
+
+
+### `steady_cross(x)`
+
+Independent calculation of the off-diagonal first-order field moment.
+
+### `attach(rows, archive)`
+
+
+
+### `main(output, simulate=False)`
+
+
+
 ## [boozer_modes.py](scripts/boozer_modes.py)
 
 Boozer et al. Fig. 12c,d. Constant phase, both linear modes and 32 Cs states.
