@@ -1,0 +1,54 @@
+{
+  "experiment": {
+    "id": "qec-cat-block-axes",
+    "direction": "qec",
+    "environment": ".venv",
+    "script": "scripts/cat_block_axes.py",
+    "scope": "注 [36] 和第 V B 节三种两层猫码的阈值，逐块固定轴复核及印数全区间的速率界。"
+  },
+  "date": "2026-12-18",
+  "status": "passed",
+  "status_scope": "execution",
+  "exit_code": 0,
+  "paper_id": "arxiv:quant-ph/9706061",
+  "paper_reproduced": false,
+  "scope": "注 [36] 和第 V B 节三种两层猫码的阈值，逐块固定轴复核及印数全区间的速率界。",
+  "result": "注 [36] 的 3×5 原值 0.81112，最近根 0.810918641420，差 −0.000201358580。7,776 种固定轴在印数窗口内均有严格正率。5×3、5×5 各有一类符合。",
+  "limitations": "固定换轴是补充诊断。3×5 按原构造为 0.809747905021，仍超差。",
+  "python": "3.11.15",
+  "dependencies": "Python standard library",
+  "command": [
+    "python3",
+    "-B",
+    "scripts/cat_block_axes.py",
+    "--output",
+    "replay/cat-block-axes/metrics.json"
+  ],
+  "test_command": [
+    "python3",
+    "-B",
+    "-m",
+    "unittest",
+    "discover",
+    "-s",
+    "tests",
+    "-p",
+    "test_cat_block_axes.py"
+  ],
+  "reproduction_guide": "CAT_BLOCK_AXES_COMPARISON.md",
+  "sha256": {
+    "scripts/cat_block_axes.py": "ef1a14d52e96d9c739cd4c459688df37bee9dc819b7572890db376c12851b77e",
+    "tests/test_cat_block_axes.py": "bd3eb4d6e0c33fb975c921de21da9bae05fcf28b17f468edf1cae723828ba3e4",
+    "results/cat-block-axes-20261218/comparison.csv": "be4f261e680ed8bf6d18123bc23a0817f8cf80412e96a6bad8b3557a4fa0523f",
+    "results/cat-block-axes-20261218/metrics.json": "f4f13511c4966ae0e1f957090805da38ffc1f217b057318ec4826ec27c3cda14",
+    "results/cat-block-axes-20261218/protocol.md": "fbecef7d97feec0d1d9fc0ac24132e922f3ddbb40e2b8a0d6781e18188c619f6",
+    "scripts/cat_axes.py": "5208e5b9fb25f5949b26eb902801c8171680f288b89c63b3adfb7a60c358a867",
+    "scripts/cat_capacity.py": "f665914bb3917154cf1b4eea489ec523841da300f108898fd67bd086f43da01a",
+    "scripts/shor_tail.py": "83da5c65f641d16df2aadc3f3858d53f714ac687dc638e8a5535d27e2c6dfc49",
+    "scripts/shor_smolin.py": "5745b1dc36ddb61f99be0e47d263f2ad4c716a76939701317b92bc10c2f7033a",
+    "tests/test_cat_axes.py": "33ed84fc2a39616d0f79f80cafe6f2168c32c3aec838bb0414b3183c540e5358",
+    "results/cat-capacity-20261214/reference.csv": "fdb3a789f22cb5c16f0df75bc87d3683b157bd49e263f4ebd7873c17c16ab53c",
+    "results/cat-axes-20261215/comparison.csv": "7ed0639bb45d6d65545baebd825b4287c5f91aec860b5d0ae9978b122b1653f5",
+    "results/cat-concatenated-20261216/comparison.csv": "2b7c65ed0aa26f41c98a89a0b2359db2398026f639810e70ac94153849685a88"
+  }
+}
