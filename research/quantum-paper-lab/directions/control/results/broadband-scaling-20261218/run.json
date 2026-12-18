@@ -1,0 +1,54 @@
+{
+  "experiment": {
+    "id": "control-broadband-scaling",
+    "direction": "control",
+    "environment": ".deps/bk98",
+    "script": "scripts/broadband_scaling.py",
+    "scope": "复算宽带传态图 5–7 和十个带宽，用两种腔线宽定义核对式 (62) 与式 (78) 后的频率、噪声及保真度。"
+  },
+  "date": "2026-12-19",
+  "status": "passed",
+  "status_scope": "execution",
+  "exit_code": 0,
+  "paper_id": "doi:10.1103/PhysRevA.62.022309",
+  "paper_reproduced": false,
+  "scope": "复算宽带传态图 5–7 和十个带宽，用两种腔线宽定义核对式 (62) 与式 (78) 后的频率、噪声及保真度。",
+  "result": "三图通过 1,049/1,049 点。实测精细度给出 ω=0.501266，同时符合正文三种读数须在 0.558531 至 0.560445 之间。",
+  "limitations": "连续带宽通过 1/10。原文未给离散步长，未取得所引实验的精细度测量细节和未舍入参数。周期腔响应仅为补充诊断。",
+  "python": "3.11.15",
+  "dependencies": "Python 3.11 standard library",
+  "command": [
+    "python3",
+    "-B",
+    "scripts/broadband_scaling.py",
+    "--output",
+    "replay/broadband-scaling/metrics.json"
+  ],
+  "test_command": [
+    "python3",
+    "-B",
+    "-m",
+    "unittest",
+    "discover",
+    "-s",
+    "tests",
+    "-p",
+    "test_broadband_scaling.py"
+  ],
+  "reproduction_guide": "BROADBAND_SCALING_COMPARISON.md",
+  "sha256": {
+    "scripts/broadband_scaling.py": "7979795a0055d2c66d5aa78907a83d03203a4419bf59ed469afe1116cae10b66",
+    "tests/test_broadband_scaling.py": "64af93f39b9ee955901cf429552fa6243567b8e0ab43525154eb22b2ba942500",
+    "results/broadband-scaling-20261218/comparison.csv": "c93df95146006fff9528bd58b28c15c16c9271a31f497a919b643ede59dc75fe",
+    "results/broadband-scaling-20261218/metrics.json": "84a65380c13b7204c598bc892971bd3b81b3320a443ac80c237a56f26b737285",
+    "results/broadband-scaling-20261218/protocol.md": "07f9768e7e302d6a5030574b49ee84aaf04b506cdba7abe7b53ef4167372d68e",
+    "results/broadband-20261214/reference.csv": "e2daa4957a05e408cd9924de1883e600b6f32f380169210b83367c1ab3167ac6"
+  },
+  "result_kind": "simulation",
+  "sources_sha256": {
+    "broad.pdf": "555672662499d8e6c5922e5707bec7ebd905312fbe44a82b04f6fa6f1b113f4b",
+    "broad.src": "b1c5672efe1c147ce8d318fcb4d6f9642b0706a6da3e4971e3de99d66e7a662c",
+    "broad.tex": "41888be3cac45d6768efc1331abfadbd9dd0d11ae43f62ed635bd91370b2e4b6",
+    "broad.v1": "e3b8d70651754794998fbc12253684d06a144c4d7a23beb1fb71ed32c2f86bb8"
+  }
+}

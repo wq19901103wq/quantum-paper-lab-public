@@ -8773,6 +8773,19 @@
         "noise-qec",
         "reproduction-methods"
       ]
+    },
+    {
+      "id": "broadband-scaling-comparison",
+      "path": "directions/control/BROADBAND_SCALING_COMPARISON.md",
+      "title": "宽带传态的腔线宽与装置参数",
+      "category": "implementation",
+      "summary": "复算宽带传态图 5–7 和十个带宽，用两种腔线宽定义核对式 (62) 与式 (78) 后的频率、噪声及保真度。",
+      "topic_ids": [
+        "kimble-lab",
+        "quantum-networks",
+        "reproduction-methods",
+        "quantum-squeezing"
+      ]
     }
   ],
   "search_goal_groups": [
@@ -16355,7 +16368,8 @@
         "dejmps-baselines-comparison",
         "takeno-dynamics-comparison",
         "mek-table-chain-comparison",
-        "fern-precision-comparison"
+        "fern-precision-comparison",
+        "broadband-scaling-comparison"
       ],
       "relations": [
         {
@@ -18672,6 +18686,11 @@
           "catalog": "runs",
           "id": "qec-fern-precision",
           "reason": "独立复算广义 Shor 码与七比特 CSS 码的九个印数，检查同一精度能否解释各轴、导数和圆盘边界。"
+        },
+        {
+          "catalog": "runs",
+          "id": "control-broadband-scaling",
+          "reason": "复算宽带传态图 5–7 和十个带宽，用两种腔线宽定义核对式 (62) 与式 (78) 后的频率、噪声及保真度。"
         }
       ]
     },
@@ -19333,7 +19352,8 @@
         "boozer-mode-symmetry-comparison",
         "birnbaum-delay-area-comparison",
         "dense-crossings-comparison",
-        "qnd-dashed-comparison"
+        "qnd-dashed-comparison",
+        "broadband-scaling-comparison"
       ],
       "relations": [
         {
@@ -21627,6 +21647,11 @@
           "catalog": "runs",
           "id": "control-qnd-dashed",
           "reason": "复算 Kimble 等图 4 固定角虚线与五条参照线。用同频振幅比约束共享的压缩量，再检查单独调整虚线对数坐标能否符合原图。"
+        },
+        {
+          "catalog": "runs",
+          "id": "control-broadband-scaling",
+          "reason": "复算宽带传态图 5–7 和十个带宽，用两种腔线宽定义核对式 (62) 与式 (78) 后的频率、噪声及保真度。"
         }
       ]
     },
@@ -22023,7 +22048,8 @@
         "w-high-r-comparison",
         "duan-conditional-comparison",
         "duan-polarization-bias-comparison",
-        "dense-crossings-comparison"
+        "dense-crossings-comparison",
+        "broadband-scaling-comparison"
       ],
       "relations": [
         {
@@ -22600,6 +22626,11 @@
           "catalog": "runs",
           "id": "control-dense-crossings",
           "reason": "按式 (9) 以压缩量为变量重算理想计数和压缩零拍的两个交点，核对四种方案的容量、光路和三条基线。"
+        },
+        {
+          "catalog": "runs",
+          "id": "control-broadband-scaling",
+          "reason": "复算宽带传态图 5–7 和十个带宽，用两种腔线宽定义核对式 (62) 与式 (78) 后的频率、噪声及保真度。"
         }
       ]
     },
@@ -23026,7 +23057,8 @@
         "qnd-pair-comparison",
         "dense-crossings-comparison",
         "qnd-dashed-comparison",
-        "takeno-dynamics-comparison"
+        "takeno-dynamics-comparison",
+        "broadband-scaling-comparison"
       ],
       "relations": [
         {
@@ -23293,6 +23325,11 @@
           "catalog": "runs",
           "id": "control-takeno-dynamics",
           "reason": "从往返衰减和周期驱动计算边带响应，核对图 3、4 和两处无损极限。另查所引论文的频率单位、注释中的相位平均式和图 2 实测换算。"
+        },
+        {
+          "catalog": "runs",
+          "id": "control-broadband-scaling",
+          "reason": "复算宽带传态图 5–7 和十个带宽，用两种腔线宽定义核对式 (62) 与式 (78) 后的频率、噪声及保真度。"
         }
       ]
     },
@@ -29139,7 +29176,8 @@
         "broadband-threshold-comparison",
         "broadband-network-comparison",
         "broadband-modes-comparison",
-        "broadband-window-comparison"
+        "broadband-window-comparison",
+        "broadband-scaling-comparison"
       ],
       "related_source_ids": [
         "kimble-author-feed"

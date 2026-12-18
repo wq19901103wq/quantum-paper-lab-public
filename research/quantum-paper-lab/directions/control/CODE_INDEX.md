@@ -1703,6 +1703,34 @@ scattering phase rotates outputs, so X/P use |G|, |h|.
 
 
 
+## [broadband_scaling.py](scripts/broadband_scaling.py)
+
+Offline cavity linewidth and teleportation comparison for quant-ph/9902030v2.
+
+### `quiet(epsilon, omega, beta)`
+
+
+
+### `spectrum(figure, epsilon, omega)`
+
+
+
+### `bandwidth(figure, epsilon)`
+
+
+
+### `compare()`
+
+
+
+### `compare.add(group, metric, epsilon, omega, paper, value, tolerance)`
+
+
+
+### `main()`
+
+
+
 ## [broadband_swap.py](scripts/broadband_swap.py)
 
 Lossless identical-NOPA swapping, van Loock et al., PRA 62 022309.

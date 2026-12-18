@@ -1,6 +1,6 @@
 # 逐篇实现清单
 
-共 70 篇，742 项运行记录（含本地模拟与分析）；完整复现 6 篇。
+共 70 篇，743 项运行记录（含本地模拟与分析）；完整复现 6 篇。
 
 查跨方向的论文、方法和原文，可打开 [AI × 量子计算逐篇书目](docs/AI_QUANTUM_PAPERS.md)。本表按实现登记统计。
 
@@ -12,7 +12,7 @@
 | --- | ---: | --- |
 | [原子重排](directions/rearrangement/PAPERS.md) | 10 | 91 项运行记录；完整复现 0 篇 |
 | [成像、光镊生成与读出](directions/imaging-readout/PAPERS.md) | 7 | 48 项运行记录；完整复现 0 篇 |
-| [实验控制与自动优化](directions/control/PAPERS.md) | 28 | 241 项运行记录；完整复现 1 篇 |
+| [实验控制与自动优化](directions/control/PAPERS.md) | 28 | 242 项运行记录；完整复现 1 篇 |
 | [纠错与神经解码](directions/qec/PAPERS.md) | 23 | 349 项运行记录；完整复现 5 篇 |
 | [编译与调度](directions/compilation/PAPERS.md) | 2 | 13 项运行记录；完整复现 0 篇 |
 
@@ -79,6 +79,7 @@
 - [宽带传态的采样与频率换算](directions/control/results/broadband-grid-20261215/metrics.json)：连续解仅 1/10 项与正文一致，原图能读出 7 项。式 (62) 得 0.50127，原文为 0.56。 限制：能同时符合 10 项的固定步长在 0.1 附近，原图无法确认该规则。
 - [宽带传态图 5、6 的频率间隔与计宽方法](directions/control/results/broadband-modes-20261216/metrics.json)：间隔 0.1 时，整数模式两端跨度与单侧截到一位小数后翻倍均通过 10/10，按模式数计宽为 0/10。 限制：原图顶点并非直接取自这个均匀网格，无法区分作者用的是截断还是离散采样。
 - [宽带传态图 6 的四模噪声](directions/control/results/broadband-network-20261216/metrics.json)：398 个量子曲线点、25 个经典点和 5 个峰值均吻合。 限制：连续带宽仍只通过 1/5 项。
+- [宽带传态的腔线宽与装置参数](directions/control/results/broadband-scaling-20261218/metrics.json)：三图通过 1,049/1,049 点。实测精细度给出 ω=0.501266，同时符合正文三种读数须在 0.558531 至 0.560445 之间。 限制：连续带宽通过 1/10。原文未给离散步长，未取得所引实验的精细度测量细节和未舍入参数。周期腔响应仅为补充诊断。
 - [van Loock 等图 5、6 的带宽阈值](directions/control/results/broadband-threshold-20261216/metrics.json)：连续模型的共同阈值即使取最优，最大误差仍为 0.11287，大于 0.05。步长 0.1、阈值 0.51 时十项全部吻合。 限制：作者未说明带宽搜索步长，不能用离散诊断代替连续模型。
 - [宽带传态图 5、6 的有限时间投影](directions/control/results/broadband-window-20261216/metrics.json)：频率间隔为 0.1 时，有限窗连续截止通过 0/10 项，整数模式跨度为 6/10，无限窗下分别为 1/10 和 10/10。 限制：作者没有指定矩形时间窗，不能确定带宽的取整方式。
 - [作者腔冷却控制器](directions/control/results/cavity-20261027/metrics.json)：13 组冻结控制器各运行 2 回合，并重算作者数据摘要。 限制：小样本仿真，未重训；作者数据摘要不是新真实实验。
