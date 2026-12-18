@@ -794,6 +794,46 @@ Return n itself and diagnostics; nmax is the inclusive cutoff.
 
 
 
+## [boozer_coherence.py](scripts/boozer_coherence.py)
+
+Feasibility of an arbitrary two-polarization coherence term (stdlib only).
+
+### `quadratic_intervals(a, b, c, sense)`
+
+Intervals on s>=0 satisfying a*s**2+b*s+c >=0 (or <=0).
+
+### `quadratic_intervals.value(x)`
+
+
+
+### `intersect(left, right)`
+
+
+
+### `point_intervals(row, tol=TOL)`
+
+Feasible s=sqrt(w/(1-w)); phase and coherence magnitude are free.
+
+### `intervals_to_w(parts)`
+
+
+
+### `json_intervals(parts)`
+
+
+
+### `analyze(rows)`
+
+
+
+### `norm_coherence_needed(row, tol=TOL)`
+
+
+
+### `main(output)`
+
+
+
 ## [boozer_curves.py](scripts/boozer_curves.py)
 
 Digitize Boozer Figs. 2, 4–6, 9, 11 from the v2 PDF (pdftocairo 26.06).

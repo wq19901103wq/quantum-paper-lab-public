@@ -1,0 +1,47 @@
+{
+  "experiment": {
+    "id": "control-boozer-coherence",
+    "direction": "control",
+    "environment": ".deps/bk98",
+    "script": "scripts/boozer_coherence.py",
+    "scope": "图 12c、d 中任意物理相干项的共同偏振权重约束。"
+  },
+  "date": "2026-12-18",
+  "status": "passed",
+  "status_scope": "execution",
+  "exit_code": 0,
+  "paper_id": "doi:10.1103/PhysRevA.70.023814",
+  "paper_reproduced": false,
+  "scope": "图 12c、d 中任意物理相干项的共同偏振权重约束。",
+  "result": "原双偏振平均通过 2/99。等权时两面板最难点需要的归一相干幅度分别为 0.74177 和 0.80428。逐点允许任意相干项时，共同权重可在 0.21175 至 0.80521 之间。",
+  "limitations": "相位与振幅逐点可变，未求出作者实际相干项。保留原模型的超差结果。",
+  "python": "3.11.15",
+  "dependencies": "Python standard library",
+  "command": [
+    "python3",
+    "-B",
+    "scripts/boozer_coherence.py",
+    "--output",
+    "replay/boozer-coherence/metrics.json"
+  ],
+  "test_command": [
+    "python3",
+    "-B",
+    "-m",
+    "unittest",
+    "discover",
+    "-s",
+    "tests",
+    "-p",
+    "test_boozer_coherence.py"
+  ],
+  "reproduction_guide": "BOOZER_COHERENCE_COMPARISON.md",
+  "sha256": {
+    "scripts/boozer_coherence.py": "63a8fc9768f3e289127363347602f5d17a1a82aece25a9b21ea3d863c41f89f1",
+    "tests/test_boozer_coherence.py": "e21960d2bd6ac2503b7fae849524e45ac31092ef3d8ee0351cca4cb0cfd6f17a",
+    "results/boozer-coherence-20261218/comparison.csv": "48e4b5dcc1d83f61c0659b735d27a5b0fa229aeca88bdf4a4e60b9826664496a",
+    "results/boozer-coherence-20261218/metrics.json": "c0f769d02d626dc61e887e6e590b813c8a49d24c2a841f94423ff81e87909c3d",
+    "results/boozer-coherence-20261218/protocol.md": "dffa3b80b0d8f36cd367803e33c8a25bad02122d13609c1264fb4d4ab0983f2f",
+    "results/boozer-modes-20261216/comparison.csv": "78aa328ca818493ac54ce372683cf756f5844b1d3ab435d388b5a1510120ffbf"
+  }
+}
