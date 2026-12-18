@@ -1,0 +1,57 @@
+{
+  "experiment": {
+    "id": "qec-fern-depol-paired",
+    "direction": "qec",
+    "environment": ".venv",
+    "script": "scripts/fern_depol_paired.py",
+    "scope": "第 6 页退极化阈值，5 in 56 后接十层五比特码，复用中心并配对重算两翼。"
+  },
+  "date": "2026-12-18",
+  "status": "passed",
+  "status_scope": "execution",
+  "exit_code": 0,
+  "paper_id": "arxiv:0708.1597",
+  "paper_reproduced": false,
+  "scope": "第 6 页退极化阈值，5 in 56 后接十层五比特码，复用中心并配对重算两翼。",
+  "result": "原文 6.376753%，本次 6.37675846%，差 +0.00000546 个百分点。标准误 0.00000540、插值变化 0.00000089 均低于 0.000006 个百分点，此项达标。",
+  "limitations": "复用前批中心，不能视为独立重复。表 III 仍有三格超差，整篇部分复现。",
+  "python": "3.11.15",
+  "dependencies": "Python 3.11 standard library for replay, C++17 for sampling and tests",
+  "command": [
+    "python3",
+    "-B",
+    "scripts/fern_depol_paired.py",
+    "--output",
+    "replay/fern-depol-paired/metrics.json"
+  ],
+  "test_command": [
+    "python3",
+    "-B",
+    "-m",
+    "unittest",
+    "discover",
+    "-s",
+    "tests",
+    "-p",
+    "test_fern_depol_paired.py"
+  ],
+  "reproduction_guide": "FERN_DEPOL_PAIRED_COMPARISON.md",
+  "sha256": {
+    "scripts/fern_depol_paired.py": "91efdfc355dfd5ccab080428bfc1d746e52d1334ea2eb8bdc6b92638cbbf9bcf",
+    "tests/test_fern_depol_paired.py": "6d80cc5fa590acf663973c26a407edf94bb0fe6d22feec5e5ebf8122f65232f1",
+    "results/fern-depol-paired-20261218/comparison.csv": "ef5b4c69f59fa8a5930e0723db7fe5166bda13336718a60b27368822a2072ffb",
+    "results/fern-depol-paired-20261218/metrics.json": "13b92ea75ebbb5824e580457326b7d44abca3e1e63ab65c2bbefc7da85d6752a",
+    "results/fern-depol-paired-20261218/protocol.md": "0378b946dcfd0484d79d3f6376015d067d6c551db1915cd02988a28f60a00ad3",
+    "results/fern-depol-paired-20261218/wings.json": "5bd14923006ceebefe9c42c7e486678be3bf1859938024468319873e75cb0b73",
+    "scripts/fern_depol_resampled.py": "23c520a7563907a24d9c6225bc00e73c11181b837c640ddb1f0c80dc472e34b4",
+    "scripts/fern_depol_depth.py": "004684a265085bd20a9738a3f2ca1f4a839d75bd336c4632322161ddf722a926",
+    "scripts/fern_depol_depth.cpp": "ca4133faea2e70d2de3a566a431acf4ee5c1506a537441c2fcd3951b8dfc918e",
+    "scripts/fern_lower.cpp": "4ac5bba467f2a7ef700fba17ad5de8b78b2aa95ef82ccfc75298b12b8eba3a64",
+    "scripts/fern_entropy.cpp": "6fd3856e4a87d2296601760f901658f153f76728f502087d8a17cd84c80778bd",
+    "scripts/fern_lower.py": "272187609b7d559e0a15be9e85a6f59d11458a6252f69acaf9670f6466a97c5e",
+    "scripts/fern_high.py": "f8a9681608a56a73efc9ec4351d2f3797178a4cfeb323b3a3d5a76541a1c4afb",
+    "scripts/fern_whaley.py": "2699a842a4e6cc4c15e2f303c89471091bb265a9f96723e2f581baabc3eb3cec",
+    "scripts/cat_capacity.py": "f665914bb3917154cf1b4eea489ec523841da300f108898fd67bd086f43da01a",
+    "results/fern-depol-resampled-20261218/batches.json": "fb7010d4072e631a1ac71a66965a9328fe5b372b95459aeb89bda09b262982e7"
+  }
+}

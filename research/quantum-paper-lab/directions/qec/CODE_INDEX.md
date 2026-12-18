@@ -6743,6 +6743,30 @@ Recombine independent sibling pools for the 5 in 56 depolarizing threshold.
 
 
 
+## [fern_depol_paired.py](scripts/fern_depol_paired.py)
+
+Use the archived centre and the same random streams at two closer endpoints.
+
+### `configured()`
+
+
+
+### `configured.validate(row, k, g)`
+
+
+
+### `configured.draw(exe, k, g)`
+
+
+
+### `estimate(d, rows)`
+
+
+
+### `main()`
+
+
+
 ## [fern_depol_resampled.py](scripts/fern_depol_resampled.py)
 
 Independent, enlarged Monte Carlo sample for the 5 in 56 ten-level code.
