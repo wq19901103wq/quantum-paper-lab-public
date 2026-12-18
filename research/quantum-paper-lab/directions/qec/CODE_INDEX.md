@@ -8671,6 +8671,34 @@ Unified, offline comparison of Fern Tables III and IV high level cells.
 
 
 
+## [fern_table_print.py](scripts/fern_table_print.py)
+
+Preserve all printed digits in Jesse Fern Tables III and IV.
+
+### `read(path)`
+
+
+
+### `overlap(lo, hi, center, truncate)`
+
+
+
+### `calculate()`
+
+
+
+### `summarize(rows)`
+
+
+
+### `summarize.stats(rs)`
+
+
+
+### `main()`
+
+
+
 ## [fern_third.py](scripts/fern_third.py)
 
 Exact level-three [[5,1,3]] threshold for Fern quant-ph/0703258v3 Table III.

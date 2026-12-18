@@ -111,6 +111,8 @@
 
 ## 保持物理条件，检查汇总数字掩盖的差异
 
+**Fern、Kempe 等的单分支不能再次乘总恢复权重。** [第 VII 节](https://arxiv.org/pdf/quant-ph/0409084v2#page=11)按每个恢复 R 展开。[总信道代码](../directions/qec/scripts/fern_css_rotation.py)的权重 d(P) 已是 64 个反对易符号的平均。单支路只应使用本支路的符号和 1/64，重复乘 d(P) 会使总和含 d(P)²。零阻尼时，非恒等稳定子至少有一个掩码重为 4，平均权重为零。于是错误草稿把各分支概率都算成 1/64，正确结果应为零综合征概率 1、其余全零。总和两者都是 1。已确认推导错误，失败草稿没有接入。下一次须逐分支核对独立 Kraus 投影和物理输入，沿用[已通过的 X 旋转](../directions/qec/FERN_CSS_BRANCHES_COMPARISON.md)只能作为对照，振幅阻尼仍未完成。
+
 [GraphQEC 表 1](../directions/qec/GRAPHQEC_VERSIONS_COMPARISON.md)先前把选择 Z 检查视为单纯减少解码器输入。查每层门的实际编号后发现它还会漏掉三个物理位的空闲噪声。补齐三轮共 33 次噪声，逐层对照完整电路后，BP-OSD 与首发数据相容的点从 7/14 增到 14/14。旧结果仍解释后来公开的 12 个点。保留两版代码路径和各自对照。
 
 [Duan–Kimble 图 2](../directions/control/DUAN_SPLIT_COMPARISON.md)的等分光路有不同的偏振碰撞概率。逐光子递推全部点击数后，从条件分布反推先验。五原子和十原子的权重之和都大于 1。总成功率吻合仍不足以推出选中样本的偏振比例。
@@ -1600,6 +1602,8 @@ Fern 与 Whaley 第 7 页用物理熵为 1 固定输入，再算 5 in 16 的逻�
 **Fujii 图 8 的零延迟项。** delay_zero 是已经扣除末项背景的分数。初稿重复扣除了它，并把正文的整线通过数沿用到了去零版本。已补算只多扣一次真实背景的结果，并在每种权重下重新合并各点和均方根误差条件，去零后有 23 条整线吻合。 [原文对照](../directions/control/FUJII_PARITY_COMPARISON.md) · [逐项差值](../directions/control/results/fujii-parity-20261217/comparison.csv)
 
 ## 抽样精度和比较次数
+
+**Jesse Fern 表 IV 第三级的 10.960(0)% 必须保留括号。** 旧版把浮点数格式化成 10.960，漏了最后的 (0)。从原页逐格转录后，18 个抽样格之外还要加上一个确定性括号格。其根区间完全低于 10.9600%，排除对这一真值直接截断的解释，原逐格结论不变。 [原文对照](../directions/qec/FERN_TABLE_PRINT_COMPARISON.md) · [逐项差值](../directions/qec/results/fern-table-print-20261218/comparison.csv)
 
 **GraphQEC 的同号种子不足以确定逐次配对。** BP 和匹配法使用不同探测模型，固定两列边际后用共同错数上下界求双侧尾概率。码距 7 本地差 203 个错误，配对检验上界 0.145048，不能确认顺序变化。核对补样时还须对齐物理错误率，0.0045 的补样不能并入 0.005。 [原文对照](../directions/qec/GRAPHQEC_RANKING_COMPARISON.md) · [逐项差值](../directions/qec/results/graphqec-ranking-20261218/comparison.csv)
 
