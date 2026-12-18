@@ -1,0 +1,50 @@
+{
+  "experiment": {
+    "id": "qec-mek-joint-bound",
+    "direction": "qec",
+    "environment": ".venv",
+    "script": "scripts/mek_joint_bound.py",
+    "scope": "表 I 全部八对相邻行，分别按四舍五入或截断显示成本与错误率。"
+  },
+  "date": "2026-12-18",
+  "status": "passed",
+  "status_scope": "execution",
+  "exit_code": 0,
+  "paper_id": "arxiv:1204.4221",
+  "paper_reproduced": false,
+  "scope": "表 I 全部八对相邻行，分别按四舍五入或截断显示成本与错误率。",
+  "result": "两列都四舍五入时表 I 相邻四格逐对相容 8/8。成本统一截断在两处各差至少 0.1，错误率统一截断在 BB 到 BBA 至少差 6×10⁻²⁴。",
+  "limitations": "放宽前缀只用于排查。按共同初始错误率 0.01 仍为 7/10 行全符，作者显示规则未确定。",
+  "python": "3.11.15",
+  "dependencies": "Python standard library",
+  "command": [
+    "python3",
+    "-B",
+    "scripts/mek_joint_bound.py",
+    "--output",
+    "replay/mek-joint-bound/metrics.json"
+  ],
+  "test_command": [
+    "python3",
+    "-B",
+    "-m",
+    "unittest",
+    "discover",
+    "-s",
+    "tests",
+    "-p",
+    "test_mek_joint_bound.py"
+  ],
+  "reproduction_guide": "MEK_JOINT_BOUND_COMPARISON.md",
+  "sha256": {
+    "scripts/mek_joint_bound.py": "4bb2cbe1d2e9e966f68c154cc4d0d000f7a7388173e627c79f56cf908ae995f7",
+    "tests/test_mek_joint_bound.py": "39fcf8eb57a240287cc8fda660ca6b88b48d8e9756bf1fabaa9f7da8103c39c6",
+    "results/mek-joint-bound-20261218/comparison.csv": "ee734cf9a50ed10a9f5bf72508ec885713de963282d4468897e2e1d2fd7ba401",
+    "results/mek-joint-bound-20261218/metrics.json": "25c09a97af01eab166b95bb0e26815259e53343fe708a7f7d5d73f64bc1d5203",
+    "results/mek-joint-bound-20261218/protocol.md": "97d1a67c4de2aa5fd2013580bc8ca9330aa08d9bf0baf2ea3466f206cfafe2d3",
+    "scripts/mek_rounds.py": "27f762c7df2ae5d4c4681e04b8c877d389e8bd0b4a3d890ba662e7a0e4b1ec69",
+    "scripts/mek_switches.py": "d626d5182db2df2b67e54d8f14c9dca15a4a49951b0e6afeca7b171920bee1a6",
+    "scripts/mek_leading.py": "4a7637aab62a247610ef89e38723eabda12857cb349270f041229adf41b28493",
+    "results/mek-20261214/table1.csv": "453de93fdae167935a7efa8f83458a1551a805087d6b7942a0792b6d3c2e999e"
+  }
+}

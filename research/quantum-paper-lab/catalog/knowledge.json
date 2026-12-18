@@ -8445,6 +8445,17 @@
         "noise-qec",
         "reproduction-methods"
       ]
+    },
+    {
+      "id": "mek-joint-bound-comparison",
+      "path": "directions/qec/MEK_JOINT_BOUND_COMPARISON.md",
+      "title": "MEK 表 I 的相邻成本和误差能否同时成立",
+      "category": "implementation",
+      "summary": "表 I 全部八对相邻行，分别按四舍五入或截断显示成本与错误率。",
+      "topic_ids": [
+        "noise-qec",
+        "reproduction-methods"
+      ]
     }
   ],
   "search_goal_groups": [
@@ -12603,7 +12614,8 @@
         "fern-css-signs-comparison",
         "fern-two-resampled-comparison",
         "graphqec-bb-thresholds-comparison",
-        "colmenarez-crossings-comparison"
+        "colmenarez-crossings-comparison",
+        "mek-joint-bound-comparison"
       ],
       "relations": [
         {
@@ -13940,6 +13952,11 @@
           "catalog": "runs",
           "id": "qec-colmenarez-crossings",
           "reason": "图 5 和 S4 加态相邻码距在完整双批的共同网格上的交点。"
+        },
+        {
+          "catalog": "runs",
+          "id": "qec-mek-joint-bound",
+          "reason": "表 I 全部八对相邻行，分别按四舍五入或截断显示成本与错误率。"
         }
       ]
     },
@@ -15836,7 +15853,8 @@
         "fern-css-signs-comparison",
         "fern-two-resampled-comparison",
         "graphqec-bb-thresholds-comparison",
-        "colmenarez-crossings-comparison"
+        "colmenarez-crossings-comparison",
+        "mek-joint-bound-comparison"
       ],
       "relations": [
         {
@@ -18008,6 +18026,11 @@
           "catalog": "runs",
           "id": "qec-colmenarez-crossings",
           "reason": "图 5 和 S4 加态相邻码距在完整双批的共同网格上的交点。"
+        },
+        {
+          "catalog": "runs",
+          "id": "qec-mek-joint-bound",
+          "reason": "表 I 全部八对相邻行，分别按四舍五入或截断显示成本与错误率。"
         }
       ]
     },
@@ -35768,7 +35791,8 @@
         "mek-prefix-cost-comparison",
         "mek-siblings-comparison",
         "mek-partial-pairs-comparison",
-        "mek-cz-location-comparison"
+        "mek-cz-location-comparison",
+        "mek-joint-bound-comparison"
       ],
       "version": "arXiv:1204.4221v1，2012-04-18",
       "reading_level": "selected-sections",
