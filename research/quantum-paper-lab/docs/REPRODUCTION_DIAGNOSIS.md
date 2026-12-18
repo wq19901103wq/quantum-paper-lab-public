@@ -1731,6 +1731,8 @@ Fern 与 Whaley 第 7 页用物理熵为 1 固定输入，再算 5 in 16 的逻�
 
 ## 同时核对多个约束
 
+**先比较占据数相同的两行。** 共用列顺序要求同长度前缀一致。图 7b 两对等长行各自至少差两格，恰好达到全枚举下界。两版逐行数不同，不能把这四格当作全板差格。 [原文对照](../directions/rearrangement/ATOMFLOW_STORAGE_COMPARISON.md) · [逐项差值](../directions/rearrangement/results/atomflow-storage-20261218/comparison.csv)
+
 **AtomFlow 的总数吻合仍可能放错行。** 源行 8、12、16 的容量都足以保留全部可用原子。逐次核对后用所有 8 格子集复算，每行任意重排至少还差 2、2、1 格。只截断原分配时，统一上限 12 的全板总数正确，但三行差 +1、−2、+1。 [原文对照](../directions/rearrangement/ATOMFLOW_DECISIONS_COMPARISON.md) · [逐项差值](../directions/rearrangement/results/atomflow-decisions-20261218/comparison.csv)
 
 **网格相位要与原始坐标共用原点。** 初稿把舍入边界减去各行的根再取余，混用了相对和绝对相位。改用根与舍入边界分别对步长取余，以有理数复查等号和首个可行区间。图 3 分曲线统计间距，避免交错采样。 [原文对照](../directions/qec/SHOR_GRID_PHASE_COMPARISON.md) · [逐项差值](../directions/qec/results/shor-grid-phase-20261218/comparison.csv)

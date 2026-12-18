@@ -1,0 +1,47 @@
+{
+  "experiment": {
+    "id": "rearrangement-atomflow-storage",
+    "direction": "rearrangement",
+    "environment": "../control/.deps/bk98",
+    "script": "scripts/atomflow_storage.py",
+    "scope": "按各行实际侧边原子数遍历 8! 种共用列顺序，分别检验图 7b 与作者仿真。"
+  },
+  "date": "2026-12-18",
+  "status": "passed",
+  "status_scope": "execution",
+  "exit_code": 0,
+  "paper_id": "arxiv:2607.11490",
+  "paper_reproduced": false,
+  "scope": "按各行实际侧边原子数遍历 8! 种共用列顺序，分别检验图 7b 与作者仿真。",
+  "result": "保持各自逐行占据数时，40320 种共用顺序中，原图最少差 4 格，作者输出可零差重建。全板原图 247 个，作者输出 252 个，差 +5，位置差 27 格。",
+  "limitations": "两边分别检验前缀假说。作者输出有 24 种可行次序，无法从终态认定真实调度。",
+  "python": "3.11.15",
+  "dependencies": "Python standard library",
+  "command": [
+    "python3",
+    "-B",
+    "scripts/atomflow_storage.py",
+    "--output",
+    "replay/atomflow-storage/metrics.json"
+  ],
+  "test_command": [
+    "python3",
+    "-B",
+    "-m",
+    "unittest",
+    "discover",
+    "-s",
+    "tests",
+    "-p",
+    "test_atomflow_storage.py"
+  ],
+  "reproduction_guide": "ATOMFLOW_STORAGE_COMPARISON.md",
+  "sha256": {
+    "scripts/atomflow_storage.py": "252c603108932a35c32de4fff4cf312a84d1ba5fc9051728731e247e5a7c2007",
+    "tests/test_atomflow_storage.py": "9864c21594fcf5390556ef48a268a555758e3da5876a5d5b3425a4399f27b505",
+    "results/atomflow-storage-20261218/comparison.csv": "340402b2b5a471b15831c4c3fdde0bddeb4c8d91159bfee68c3eda4dbada2fdc",
+    "results/atomflow-storage-20261218/metrics.json": "f64e6d19d30796d2f7a60563076a6bb1bcb2568601dfc0bf09a2138b2f13ccf5",
+    "results/atomflow-storage-20261218/protocol.md": "5ce5424e89f7e51d68c9490d929e3b1c329763f10d6cac1921eac37696a1d3c9",
+    "results/atomflow-decisions-20261218/metrics.json": "40ccc091add7ca4ecc2d0f6fbcba57c0912fe368ddf878fdaefd7f6c46624e34"
+  }
+}
