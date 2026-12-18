@@ -11793,6 +11793,34 @@ Fixed-input MEK target envelopes; Python standard library only.
 
 
 
+## [mek_exponents.py](scripts/mek_exponents.py)
+
+High precision check of MEK small-error asymptotic exponents (standard library).
+
+### `poly(cs, x)`
+
+
+
+### `round_data(kind, p)`
+
+
+
+### `a_leading(p, rounds)`
+
+
+
+### `compute()`
+
+
+
+### `evaluate()`
+
+
+
+### `main()`
+
+
+
 ## [mek_fixed_points.py](scripts/mek_fixed_points.py)
 
 Exact-rational MEK fixed-point and printed-circuit interval analysis.

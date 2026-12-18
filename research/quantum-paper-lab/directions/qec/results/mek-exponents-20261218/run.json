@@ -1,0 +1,49 @@
+{
+  "experiment": {
+    "id": "qec-mek-exponents",
+    "direction": "qec",
+    "environment": ".venv",
+    "script": "scripts/mek_exponents.py",
+    "scope": "第 V 节两种魔态蒸馏协议的成本指数与固定初始错误率的六轮递推。"
+  },
+  "date": "2026-12-18",
+  "status": "passed",
+  "status_scope": "execution",
+  "exit_code": 0,
+  "paper_id": "arxiv:1204.4221",
+  "paper_reproduced": false,
+  "scope": "第 V 节两种魔态蒸馏协议的成本指数与固定初始错误率的六轮递推。",
+  "result": "原文 A、B 指数约 0.43、0.4，本次 0.43067656、0.40568387，差 +0.00067656、+0.00568387，均达标。",
+  "limitations": "指数只描述小误差下的大批量极限。表 I 固定输入仍为 7/10 行符合，图 8b 第三幅印刷线路仍有差异。",
+  "python": "3.11.15",
+  "dependencies": "Python 3.11 standard library",
+  "command": [
+    "python3",
+    "-B",
+    "scripts/mek_exponents.py",
+    "--output",
+    "replay/mek-exponents/metrics.json"
+  ],
+  "test_command": [
+    "python3",
+    "-B",
+    "-m",
+    "unittest",
+    "discover",
+    "-s",
+    "tests",
+    "-p",
+    "test_mek_exponents.py"
+  ],
+  "reproduction_guide": "MEK_EXPONENTS_COMPARISON.md",
+  "sha256": {
+    "scripts/mek_exponents.py": "1680b3f6204c0f8eff506a3d4cc867f7b4d26fcde10800075155d59f433928ea",
+    "tests/test_mek_exponents.py": "457fc11737b91e7d791b70ba760e567e7415ff3de91ee8b525f6c145665ff4ec",
+    "results/mek-exponents-20261218/comparison.csv": "dbe632030fb48ea98089d8a142c60ddd869ac520ead2f107301fb70926a3b891",
+    "results/mek-exponents-20261218/metrics.json": "917b756139ebdacf4c589a7bc68049634c04b464e53bbc88240cd23411e6f198",
+    "results/mek-exponents-20261218/protocol.md": "2c7174683029f08773206c385e123afc5efcfdc8e1abf9bf8bdf4f65affc9ef7",
+    "results/mek-20261214/table1.csv": "453de93fdae167935a7efa8f83458a1551a805087d6b7942a0792b6d3c2e999e",
+    "results/mek-leading-20261215/comparison.csv": "f790c137f355a83c73a104c9cf82e60a205763fab37ba41ca6f31fb4fbe0fcfb"
+  },
+  "source_pdf_sha256": "99971a54c0ca10e8865507cc5fdd93a0729c05f4c370f4f22635c326ada26956"
+}
