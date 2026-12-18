@@ -1,6 +1,6 @@
 # 逐篇实现清单
 
-共 70 篇，708 项运行记录（含本地模拟与分析）；完整复现 5 篇。
+共 70 篇，709 项运行记录（含本地模拟与分析）；完整复现 5 篇。
 
 查跨方向的论文、方法和原文，可打开 [AI × 量子计算逐篇书目](docs/AI_QUANTUM_PAPERS.md)。本表按实现登记统计。
 
@@ -13,7 +13,7 @@
 | [原子重排](directions/rearrangement/PAPERS.md) | 10 | 89 项运行记录；完整复现 0 篇 |
 | [成像、光镊生成与读出](directions/imaging-readout/PAPERS.md) | 7 | 48 项运行记录；完整复现 0 篇 |
 | [实验控制与自动优化](directions/control/PAPERS.md) | 28 | 233 项运行记录；完整复现 1 篇 |
-| [纠错与神经解码](directions/qec/PAPERS.md) | 23 | 325 项运行记录；完整复现 4 篇 |
+| [纠错与神经解码](directions/qec/PAPERS.md) | 23 | 326 项运行记录；完整复现 4 篇 |
 | [编译与调度](directions/compilation/PAPERS.md) | 2 | 13 项运行记录；完整复现 0 篇 |
 
 状态分布：
@@ -591,6 +591,7 @@
 - [Smith–Smolin 固定 qz 路径的零速率最佳码长](directions/qec/results/smith-biased-zero-20261218/metrics.json)：qz 为 0.01、0.005 时，原文近似尺度 1/qz 为 100、200，最高零速率根的码长为 107、217，分别多 7、17。对应 qx 为 0.3659485051、0.4045399139。 限制：具体路径和码长范围是本地选择。未证明全局最优或渐近规律，图 1 轴向差异不变。
 - [Smith 与 Smolin 第 4 页双 Pauli 通道的可降解性](directions/qec/results/smith-choi-20261217/metrics.json)：796 项中 784 项吻合。印刷降解矩阵两处符号与消元不同，Choi 矩阵相符。六点负子块及奇点核检验均支持不可降解。 限制：七点数值核对和原式分析限于双 Pauli 通道，不判断容量。
 - [Smith 与 Smolin 图 1：X/Z 重复码基与物理噪声轴](directions/qec/results/smith-dual-axes-20261218/metrics.json)：图 1 正文方向 Z 码与交换物理轴后的 X 码各通过 766/766 点，阈值 0.29517072，比图注高 0.00017072。字面方向 Z 码仅 348/766。 限制：交换物理噪声与码基才能保留联合分布，不能以改名消除正文和图注的冲突。
+- [Smith–Smolin `CatCodeProbs` 任意 Pauli 联合分布](directions/qec/results/smith-joint-law-20261218/metrics.json)：第 2 页联合概率原式的 3838 个非零整数系数与逐串枚举完全一致。三信道 1524 项数值比较的最大差为 1.39×10⁻¹⁶。 限制：图 2 的基线和拼接搜索仍按原判定。
 - [Smith 与 Smolin 图 1 的四层长度界](directions/qec/results/smith-length-bound-20261218/metrics.json)：正文方向 m=33 的阈值 0.295170720410，比图注约值高 0.00017072。四层下界排除了 m≥129 超过原有最优值的可能。 限制：限于 p≤0.3 的重复码模型。图注字面方向最优仍为 m=1，m=33 只得 0.24602324。
 - [Smith 与 Smolin 图 1：m≤128 的有限长度最优性](directions/qec/results/smith-lengths-20261218/metrics.json)：正文方向的最优码长仍为 33，阈值 0.295170720410，较约 0.295 高 0.000170720410。次优 32 低 1.71×10⁻⁶。 限制：按图注字面方向最优长度为 1，阈值 0.273589529372。结论仅限 m≤128、p≤0.3。
 - [Smith 与 Smolin，图 2 外码长与正文推测](directions/qec/results/smith-outer-20261217/metrics.json)：三位、五位内码的唯一最优外码长分别是 19、51。五位内码从 16 到 51 的阈值连续上升，超过正文推测的约 25。三条水平线按五位小数绘图可解释原图位置。 限制：只适用于固定的两层重复码族。图 2 单层五位码基线仍超差，作者作图精度未知。图 1 未计入。

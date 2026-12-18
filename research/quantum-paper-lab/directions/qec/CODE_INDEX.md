@@ -15952,6 +15952,50 @@ Return P(syndrome, logical X, logical Z) from all 4**m strings.
 
 
 
+## [smith_joint_law.py](scripts/smith_joint_law.py)
+
+Exhaustive check of Smith--Smolin's CatCodeProbs joint law.
+
+### `syndrome(word)`
+
+
+
+### `polynomial_probability(word, probabilities)`
+
+
+
+### `formula_probability(m, r, u, v, probabilities)`
+
+
+
+### `distribution(m, probabilities)`
+
+
+
+### `shannon_entropy(probabilities)`
+
+
+
+### `coefficients(m)`
+
+Check the integer coefficient of every monomial for each syndrome.
+
+### `coherent(dist, m, merge=False)`
+
+
+
+### `run()`
+
+
+
+### `write_results(path, result)`
+
+
+
+### `main()`
+
+
+
 ## [smith_length_bound.py](scripts/smith_length_bound.py)
 
 Four-layer rational certificate for Smith--Smolin repetition-code lengths.
