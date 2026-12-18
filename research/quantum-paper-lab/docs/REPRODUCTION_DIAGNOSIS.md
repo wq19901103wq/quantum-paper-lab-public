@@ -119,6 +119,8 @@
 
 ## 保持物理条件，检查汇总数字掩盖的差异
 
+**用原文引用的操作重建分母。** 同跑十轮，固定双边旋转与 Deutsch 恰好相差一次 Bell 标签置换，留存比始终是 1。按勘误随机旋转后，初值 0.55 处的比值变为 3.103513。把四项等权误作完整随机化会抹掉三重态间的差异。已按原操作保留四分量，另用有理数枚举验证了变长分组的单源边缘，不能用保留数量代替输出质量。 [原文对照](../directions/qec/DEJMPS_BASELINES_COMPARISON.md) · [逐项差值](../directions/qec/results/dejmps-baselines-20261218/comparison.csv)
+
 **Fern、Kempe 等的单分支不能再次乘总恢复权重。** [第 VII 节](https://arxiv.org/pdf/quant-ph/0409084v2#page=11)按每个恢复 R 展开。[总信道代码](../directions/qec/scripts/fern_css_rotation.py)的权重 d(P) 已是 64 个反对易符号的平均。单支路只应使用本支路的符号和 1/64，重复乘 d(P) 会使总和含 d(P)²。零阻尼时，非恒等稳定子至少有一个掩码重为 4，平均权重为零。于是错误草稿把各分支概率都算成 1/64，正确结果应为零综合征概率 1、其余全零。总和两者都是 1。已确认推导错误，失败草稿没有接入。下一次须逐分支核对独立 Kraus 投影和物理输入，沿用[已通过的 X 旋转](../directions/qec/FERN_CSS_BRANCHES_COMPARISON.md)只能作为对照，振幅阻尼仍未完成。
 
 [GraphQEC 表 1](../directions/qec/GRAPHQEC_VERSIONS_COMPARISON.md)先前把选择 Z 检查视为单纯减少解码器输入。查每层门的实际编号后发现它还会漏掉三个物理位的空闲噪声。补齐三轮共 33 次噪声，逐层对照完整电路后，BP-OSD 与首发数据相容的点从 7/14 增到 14/14。旧结果仍解释后来公开的 12 个点。保留两版代码路径和各自对照。

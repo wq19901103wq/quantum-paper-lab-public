@@ -16,7 +16,7 @@
 
 五个方向共登记 [70 篇论文](research/quantum-paper-lab/PAPERS.md)，**42 篇有仿真复现成果，其中 6 篇整篇达标、36 篇部分复现**。整篇达标要求模型、方法、基线、训练预算和结果选取规则与原文一致。部分复现按论文去重，下表的 35 篇加上单列的 [Sivak 等的图 5c](#图-5c-的规模效应)，每篇只算一次。公开实验数据的离线重算另列。
 
-历史运行记录覆盖 65 篇论文，包含整篇达标的 6 篇、运行了参考实现的 38 篇、跑通部分作者工程的 16 篇和跑通配套基线的 5 篇。其余 3 篇还缺实现条件，2 篇是背景或综述。可查阅 [738 条运行记录](research/quantum-paper-lab/catalog/runs.json)、[复算示例](research/quantum-paper-lab/docs/REPRODUCTION_DIAGNOSIS.md)和[外部依赖说明](SYNC_SCOPE.md)。
+历史运行记录覆盖 65 篇论文，包含整篇达标的 6 篇、运行了参考实现的 38 篇、跑通部分作者工程的 16 篇和跑通配套基线的 5 篇。其余 3 篇还缺实现条件，2 篇是背景或综述。可查阅 [739 条运行记录](research/quantum-paper-lab/catalog/runs.json)、[复算示例](research/quantum-paper-lab/docs/REPRODUCTION_DIAGNOSIS.md)和[外部依赖说明](SYNC_SCOPE.md)。
 
 ### 整篇仿真达标
 
@@ -78,7 +78,7 @@
 | [van Loock 等，宽带传态](research/quantum-paper-lab/directions/control/BROADBAND_COMPARISON.md) | 图 5–7 的 974 个量子曲线点和 75 个经典参照点均吻合。五组纠缠交换后的带宽都缩小。连续求根有 1/10 个带宽符合正文，步长 0.1 的补充扫描能得到全部 10 个值。原文未注明步长。[宽带传态的采样与频率换算](research/quantum-paper-lab/directions/control/BROADBAND_GRID_COMPARISON.md)的复算显示，连续解仅 1/10 项与正文一致，原图能读出 7 项。式 (62) 得 0.50127，原文为 0.56。 |
 | [Takeno 等，压缩光谱](research/quantum-paper-lab/directions/control/TAKENO_OPO_COMPARISON.md) | 图 3 按印刷式计算有 78/588 点达标。把频率换算为角频率后，图 3 的 588 点和图 4 色带边界的 5,367 点全部达标。按标称 3.9° 计算，无损极限比正文低 0.0137 dB。小角近似和角度取整都能解释差异。[压缩光谱的频率单位](research/quantum-paper-lab/directions/control/TAKENO_FREQUENCY_COMPARISON.md)中，计入电噪时，允许系数约为 6.25570 至 6.29813。用 2π 时 588 点全过，用 1 时通过 78 点。 |
 | [Zhang 等，连续变量传态](research/quantum-paper-lab/directions/control/ZHANG_TELEPORT_COMPARISON.md) | Bob 输出保真度 0.68618、噪声 2.82094 dB，按原文精度为 0.69 和 2.82 dB。保留 99/1 分束镜后，图 2–5 的 7,111 个点均达标。图 15 用探测前增益作横轴时 189/189 点达标。图 8、10、19 尚未全部吻合。[传态增益与噪声的共同损耗](research/quantum-paper-lab/directions/control/ZHANG_LOSS_COMPARISON.md)中，130 mW 时，两组原文转换系数下图 8 和图 10 给出的损耗区间均不相交。 |
-| [Deutsch 等，纠缠提纯，图 1、2](research/quantum-paper-lab/directions/qec/DEJMPS_COMPARISON.md) | 两幅图的 132 个点全部达标。初始保真度为 0.55 时，十轮后达到 0.999835，每百万对输入平均留下 30.38 对。另对初始保真度高于 1/2 的 22,100 组网格点仿真，均在 19 轮内收敛到距 1 不超过 10⁻¹²。正文中“约千倍”的比较缺少停止条件，暂未确认。[纠缠提纯的停止条件](research/quantum-paper-lab/directions/qec/DEJMPS_STOPPING_COMPARISON.md)的复算显示，双方固定十轮的留存率之比不超过 3.273340。初始保真度为 0.55、首次达到 0.90 时为 1049.24 倍。 |
+| [Deutsch 等，纠缠提纯，图 1、2](research/quantum-paper-lab/directions/qec/DEJMPS_COMPARISON.md) | 两幅图的 132 个点全部达标。初始保真度为 0.55 时，十轮后达到 0.999835，每百万对输入平均留下 30.38 对。另对初始保真度高于 1/2 的 22,100 组网格点仿真，均在 19 轮内收敛到距 1 不超过 10⁻¹²。正文中“约千倍”的比较缺少停止条件，暂未确认。[纠缠提纯的停止条件](research/quantum-paper-lab/directions/qec/DEJMPS_STOPPING_COMPARISON.md)的复算显示，双方固定十轮的留存率之比不超过 3.273340。初始保真度为 0.55、首次达到 0.90 时为 1049.24 倍。 [后续对照](research/quantum-paper-lab/directions/qec/DEJMPS_BASELINES_COMPARISON.md)中，图 1、2 的 132 点和 22,100 组收敛均达标。初始保真度在 0.50 至 0.55 时，同跑十轮的三种双对基线倍率至多 30.234789，变长分组至多 25.195658，均达不到正文约千倍。 |
 | [AtomMovr 双物种原子重排，图 5c](research/quantum-paper-lab/directions/rearrangement/ATOMMOVR_FIG5C_COMPARISON.md) | 在 4 至 144 个目标位点的六种规模上，InsideOut 各成功 1,000/1,000 次，与作者结果一致。并行匈牙利基线最多相差 3.2 个百分点。 |
 | [Peters 等，单原子冷却](research/quantum-paper-lab/directions/control/CAVITY_COMPARISON.md) | 初版图 6 的能量和温度标定共 101 点吻合。修订版图 4 的微分反馈、Kalman 滤波和粒子滤波均从头调参并达标。SAC 重训的 12 个柱值达标，仿射策略曲线仍有 3 点超差。 |
 | [Anteneh 等，光学参数估计，图 6、11](research/quantum-paper-lab/directions/imaging-readout/ENSEMBLE_COMPARISON.md) | 在图 6 的全部 40 个测试点上，对抗训练的集成模型误差都低于普通单网络，平均降幅为 30.66%，原图约为 29.54%。图 11 中 CNN 的平均归一化均方根误差为 1.31707，原图约为 1.31808。 |
