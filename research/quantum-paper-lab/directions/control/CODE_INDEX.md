@@ -11094,6 +11094,74 @@ Observe the existing trainer at its epoch comparison without replacing it.
 
 
 
+## [takeno_dynamics.py](scripts/takeno_dynamics.py)
+
+Takeno quant-ph/0702139v1. SI rates, degrees, shot-noise variances.
+
+### `db(v)`
+
+
+
+### `fit(x)`
+
+
+
+### `bisect(fn, lo, hi)`
+
+Increasing through zero.
+
+### `passive(loss)`
+
+
+
+### `passive.power(f)`
+
+
+
+### `response(rate, omega, steps)`
+
+
+
+### `response.advance(y)`
+
+
+
+### `gaussian_leakage(t)`
+
+E[sin²(phi)] for zero-mean normal phi with standard deviation t radians.
+
+### `spectrum(x, angle, loss, omega=OMEGA, noise=N, steps=0, gaussian=False)`
+
+
+
+### `fixed(angle, loss, omega)`
+
+
+
+### `minimum(fn)`
+
+
+
+### `path(angle, omega)`
+
+
+
+### `offline()`
+
+
+
+### `run(output)`
+
+
+
+### `compare(vertices, writer)`
+
+
+
+### `compare.add(model, series, paper, value, tol, angle='', loss='', x='', line='', error=None)`
+
+
+
 ## [takeno_frequency.py](scripts/takeno_frequency.py)
 
 Offline Figure 3 frequency diagnostic; Python 3.9 standard library only.

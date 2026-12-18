@@ -8739,6 +8739,18 @@
         "noise-qec",
         "reproduction-methods"
       ]
+    },
+    {
+      "id": "takeno-dynamics-comparison",
+      "path": "directions/control/TAKENO_DYNAMICS_COMPARISON.md",
+      "title": "Takeno 等的压缩谱与腔衰减",
+      "category": "implementation",
+      "summary": "从往返衰减和周期驱动计算边带响应，核对图 3、4 和两处无损极限。另查所引论文的频率单位、注释中的相位平均式和图 2 实测换算。",
+      "topic_ids": [
+        "quantum-squeezing",
+        "quantum-control",
+        "reproduction-methods"
+      ]
     }
   ],
   "search_goal_groups": [
@@ -15450,7 +15462,8 @@
         "robust-dopri-comparison",
         "peters-operations-comparison",
         "robust-area-comparison",
-        "peters-survival-comparison"
+        "peters-survival-comparison",
+        "takeno-dynamics-comparison"
       ],
       "relations": [
         {
@@ -15717,6 +15730,11 @@
           "catalog": "runs",
           "id": "control-peters-survival",
           "reason": "在原模拟器重放五对已入选的仿射控制器，每侧每策略 1,000 回合，核对全部 100 个时点。"
+        },
+        {
+          "catalog": "runs",
+          "id": "control-takeno-dynamics",
+          "reason": "从往返衰减和周期驱动计算边带响应，核对图 3、4 和两处无损极限。另查所引论文的频率单位、注释中的相位平均式和图 2 实测换算。"
         }
       ]
     },
@@ -16300,7 +16318,8 @@
         "smith-versions-comparison",
         "dense-crossings-comparison",
         "qnd-dashed-comparison",
-        "dejmps-baselines-comparison"
+        "dejmps-baselines-comparison",
+        "takeno-dynamics-comparison"
       ],
       "relations": [
         {
@@ -18602,6 +18621,11 @@
           "catalog": "runs",
           "id": "qec-dejmps-baselines",
           "reason": "复算图 1、图 2 和百分数分布上的收敛，按引用文献的三种双对旋转和变长分组核对十轮留存。"
+        },
+        {
+          "catalog": "runs",
+          "id": "control-takeno-dynamics",
+          "reason": "从往返衰减和周期驱动计算边带响应，核对图 3、4 和两处无损极限。另查所引论文的频率单位、注释中的相位平均式和图 2 实测换算。"
         }
       ]
     },
@@ -22955,7 +22979,8 @@
         "broadband-window-comparison",
         "qnd-pair-comparison",
         "dense-crossings-comparison",
-        "qnd-dashed-comparison"
+        "qnd-dashed-comparison",
+        "takeno-dynamics-comparison"
       ],
       "relations": [
         {
@@ -23217,6 +23242,11 @@
           "catalog": "runs",
           "id": "control-qnd-dashed",
           "reason": "复算 Kimble 等图 4 固定角虚线与五条参照线。用同频振幅比约束共享的压缩量，再检查单独调整虚线对数坐标能否符合原图。"
+        },
+        {
+          "catalog": "runs",
+          "id": "control-takeno-dynamics",
+          "reason": "从往返衰减和周期驱动计算边带响应，核对图 3、4 和两处无损极限。另查所引论文的频率单位、注释中的相位平均式和图 2 实测换算。"
         }
       ]
     },
@@ -36553,7 +36583,8 @@
         "takeno-gain-comparison",
         "takeno-phase-comparison",
         "takeno-joint-comparison",
-        "takeno-threshold-comparison"
+        "takeno-threshold-comparison",
+        "takeno-dynamics-comparison"
       ],
       "version": "arXiv:quant-ph/0702139v1，2007-02-14",
       "reading_level": "selected-sections",

@@ -46,6 +46,8 @@
 
 ## 曲线吻合后还需核对什么
 
+**用引用文献的中间量判断频率单位。** Aoki 式 (4) 报告 0.028，用它自己的腔参数算出 0.027858。直接把 Hz 当角频率只得 0.004434。回到 Takeno 后，角频率下的原式和高斯平均在图 3 均通过 588 点，但 3.9° 理想极限都超差。初算表的线性方差与分贝值不一致，回代两种等价表达后已修正，并把对应关系加入测试。 [原文对照](../directions/control/TAKENO_DYNAMICS_COMPARISON.md) · [逐项差值](../directions/control/results/takeno-dynamics-20261218/comparison.csv)
+
 - [Kimble 干涉仪图 4](../directions/control/QND_LAYER_COMPARISON.md)的固定角曲线与坐标轴分组不同。允许单独缩放后，各子集反推的 R 都接近 1。取此值并用五点定纵坐标，其余 112 点吻合。但把两轴变换用于另外五条线，197 个原先吻合的点只剩 3 个。不能把虚线的拟合当成全图坐标修正。
 - [RLIonS 图 6](../directions/compilation/RLIONS_SOURCE_COMPARISON.md)先在源包搜索作者脚本输出的文件名，再读取原始 PDF 绘图指令。此前把 SVG 中缺少顶点当成原文件缺点，这一判断已修正。作图入口传入 1,000 次重抽，不能套用底层函数默认的 10,000 次。
 - [QRM 图 4](../directions/rearrangement/QRM_INVERSE_COMPARISON.md)先用守恒给出两帧至少错两格，再按中间阵列合并相同状态并回放求得的命令。达到该下限仍有很多解。使能不同时也可能产生相同移动，不能据命令数推断不同路径数。

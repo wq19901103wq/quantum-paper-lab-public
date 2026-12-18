@@ -1,0 +1,56 @@
+{
+  "experiment": {
+    "id": "control-takeno-dynamics",
+    "direction": "control",
+    "environment": ".deps/bk98",
+    "script": "scripts/takeno_dynamics.py",
+    "scope": "从往返衰减和周期驱动计算边带响应，核对图 3、4 和两处无损极限。另查所引论文的频率单位、注释中的相位平均式和图 2 实测换算。"
+  },
+  "date": "2026-12-18",
+  "status": "passed",
+  "status_scope": "execution",
+  "exit_code": 0,
+  "paper_id": "arxiv:quant-ph/0702139",
+  "paper_reproduced": false,
+  "scope": "从往返衰减和周期驱动计算边带响应，核对图 3、4 和两处无损极限。另查所引论文的频率单位、注释中的相位平均式和图 2 实测换算。",
+  "result": "角频率下图 3 通过 588/588 点，图 4 色带通过 5,367/5,367 点，沿泵浦路径的黑线通过 200/200 点。3.9° 的理想极限为 −8.673703 dB，较原文低 0.013703 dB。",
+  "limitations": "保留印刷式直接代入的偏差。高斯相位平均和小角展开仅作诊断。八档方块缺实测输入，六项离线换算不计入理论曲线。",
+  "python": "3.11.15",
+  "dependencies": "Python 3.11 standard library",
+  "command": [
+    "python3",
+    "-B",
+    "scripts/takeno_dynamics.py",
+    "--output",
+    "replay/takeno-dynamics/metrics.json"
+  ],
+  "test_command": [
+    "python3",
+    "-B",
+    "-m",
+    "unittest",
+    "discover",
+    "-s",
+    "tests",
+    "-p",
+    "test_takeno_dynamics.py"
+  ],
+  "reproduction_guide": "TAKENO_DYNAMICS_COMPARISON.md",
+  "sha256": {
+    "scripts/takeno_dynamics.py": "5313cfc30f4261d98e1ed1aa36c4fccae531436cbccf10b1165c8bd83ceaca94",
+    "tests/test_takeno_dynamics.py": "793b748d11ce77790d8adf499879bdec060b3f8ef8a370eaaf7a13a6f0e9a8b4",
+    "results/takeno-dynamics-20261218/comparison.csv": "88547970ef4e1fb58f2d3ecc9d608bc1eafd827eab1eb10ac8574f701833666a",
+    "results/takeno-dynamics-20261218/metrics.json": "07fb657205dc310526cfe5737c69aa43643b7de99a6b422ebd56cd851135abda",
+    "results/takeno-dynamics-20261218/protocol.md": "28a4b39a2ca9a85cae7c25a385a9751ef217e2b2c75c62fb39e1d7e2e5dbfc97",
+    "results/takeno-opo-20261214/vertices.csv": "d1f43e4e63f7df248ee22c7dbce87a5138058631571d3577efae0e021867dda3"
+  },
+  "result_kind": "simulation",
+  "sources_sha256": {
+    "takeno.pdf": "f1fa5102619ef8f33829eb5c1d711e6f7ce25ece781da997d3336b820071df48",
+    "OptExp_9dB_rev.tex": "2bd6bb82785d5464865bd127a9419f958a364a7d627b793617281eece95d540d",
+    "ppd3.eps": "7dd6572c429b8444dc5a0676785eb83248ebd61d0c28c38c2b4f31ee54318b5a",
+    "levels8.eps": "7c11bd75fcfbf8a2d64096c7980e9d7fc5aef2b25dfcfa7c40e2371c9cde57f5",
+    "aoki.pdf": "d9bcde45d0119f0f26047f78fca42ede16a335143a4ccda128ceb284573411d6",
+    "suzuki.pdf": "63c65b1cf29f5d46baa627aa60a2e2ff9118f724de6e625e7aa55725d9f9a9a1"
+  }
+}
