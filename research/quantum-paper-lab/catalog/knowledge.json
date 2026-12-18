@@ -8180,6 +8180,17 @@
         "noise-qec",
         "reproduction-methods"
       ]
+    },
+    {
+      "id": "bdsw-direct-comparison",
+      "path": "directions/qec/BDSW_DIRECT_COMPARISON.md",
+      "title": "BDSW 非 Bell 对角态的单步直接提纯与反例",
+      "category": "implementation",
+      "summary": "第 3.2.2 节式 (44)、(45)，四比特密度矩阵精确投影与 Bell 对角化对照。",
+      "topic_ids": [
+        "noise-qec",
+        "reproduction-methods"
+      ]
     }
   ],
   "search_goal_groups": [
@@ -12313,7 +12324,8 @@
         "graphqec-joint-fit-comparison",
         "fern-table-joint-comparison",
         "mek-partial-pairs-comparison",
-        "yan-shared-coverage-comparison"
+        "yan-shared-coverage-comparison",
+        "bdsw-direct-comparison"
       ],
       "relations": [
         {
@@ -13555,6 +13567,11 @@
           "catalog": "runs",
           "id": "qec-yan-shared-coverage",
           "reason": "图 3a 大网络三次初始化的极值、均值和 MWPM 对选模及独立测试两套数据的共同约束。"
+        },
+        {
+          "catalog": "runs",
+          "id": "qec-bdsw-direct",
+          "reason": "第 3.2.2 节式 (44)、(45)，四比特密度矩阵精确投影与 Bell 对角化对照。"
         }
       ]
     },
@@ -15415,7 +15432,8 @@
         "graphqec-joint-fit-comparison",
         "fern-table-joint-comparison",
         "mek-partial-pairs-comparison",
-        "yan-shared-coverage-comparison"
+        "yan-shared-coverage-comparison",
+        "bdsw-direct-comparison"
       ],
       "relations": [
         {
@@ -17467,6 +17485,11 @@
           "catalog": "runs",
           "id": "qec-yan-shared-coverage",
           "reason": "图 3a 大网络三次初始化的极值、均值和 MWPM 对选模及独立测试两套数据的共同约束。"
+        },
+        {
+          "catalog": "runs",
+          "id": "qec-bdsw-direct",
+          "reason": "第 3.2.2 节式 (44)、(45)，四比特密度矩阵精确投影与 Bell 对角化对照。"
         }
       ]
     },
@@ -35245,7 +35268,8 @@
         "bdsw-subsystems-comparison",
         "bdsw-conventions-comparison",
         "bdsw-parity-comparison",
-        "bdsw-five-link-comparison"
+        "bdsw-five-link-comparison",
+        "bdsw-direct-comparison"
       ],
       "version": "arXiv:quant-ph/9604024v2，1996-08-08",
       "reading_level": "selected-sections",

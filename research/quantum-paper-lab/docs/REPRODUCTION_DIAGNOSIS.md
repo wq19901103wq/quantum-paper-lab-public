@@ -1483,6 +1483,8 @@ Fern 与 Whaley 第 7 页用物理熵为 1 固定输入，再算 5 in 16 的逻�
 
 ## 模型与选模规则
 
+**BDSW 的接受率和每输入对产率要分开算。** 双边 CNOT 后先核对 11 分支的迹和输出，再除以消耗的两对。先对角化时虽有 1/4 概率保留，保真度只有 1/2。核对式 (20) 还纠正了初稿把下界 h 当作二元熵 H₂ 的错误，h(1/2)=H₂(1)=0，部分转置主子式 −1/16 仍证明有纠缠。 [原文对照](../directions/qec/BDSW_DIRECT_COMPARISON.md) · [逐项差值](../directions/qec/results/bdsw-direct-20261218/comparison.csv)
+
 **先确认递推是否还留在输入所处的一维曲线上。** Fern 等的广义 Shor 码初稿把退极化输入的总错误率当成可反复迭代的单变量，还把嵌套编码当成两个通道串联。一次映射后的三轴已不同。改用完整 Pauli 递推后，九位码 4⁹ 种错误直接枚举与其相符，两个顺序虽然临界值相同，越过临界点后的剩余错误却不同。 [原文对照](../directions/qec/FERN_SHOR_CHANNEL_COMPARISON.md) · [逐项差值](../directions/qec/results/fern-shor-channel-20261218/comparison.csv)
 
 **先按读数校正一次，再比较逻辑通道。** BDSW 初稿重复乘了 Bell 校正，物理分支残差达 0.707，图 15 还漏掉了 Alice 读数。改用直接投影逐分支检查，恢复两边读数和 1/4 振幅后，三路均通过单错检验。相干例中逻辑传态前后保真度相同，Choi 的 IX 项却从 −0.25i 变为 0。 [原文对照](../directions/qec/BDSW_FIVE_LINK_COMPARISON.md) · [逐项差值](../directions/qec/results/bdsw-five-link-20261218/comparison.csv)

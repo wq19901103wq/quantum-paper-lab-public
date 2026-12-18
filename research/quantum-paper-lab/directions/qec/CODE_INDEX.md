@@ -1205,6 +1205,78 @@ Exact five-pair search with split XRx cost; stdlib, single process.
 
 
 
+## [bdsw_direct.py](scripts/bdsw_direct.py)
+
+Exact standard-library density-matrix simulation of BDSW's direct protocol.
+
+### `zero_matrix(n)`
+
+
+
+### `input_state(p)`
+
+
+
+### `overlaps(rho)`
+
+
+
+### `bell_diagonalize(rho)`
+
+
+
+### `tensor(a, b)`
+
+
+
+### `bit(index, position)`
+
+
+
+### `bilateral_cnot(rho)`
+
+
+
+### `branches(rho)`
+
+
+
+### `trace(matrix)`
+
+
+
+### `fidelity_psi_plus(matrix)`
+
+
+
+### `fraction_text(value)`
+
+
+
+### `as_number(value)`
+
+
+
+### `branch_record(matrix)`
+
+
+
+### `simulate_point(p)`
+
+
+
+### `polynomial(a, b, c)`
+
+
+
+### `coefficients(transform)`
+
+
+
+### `main()`
+
+
+
 ## [bdsw_five.py](scripts/bdsw_five.py)
 
 Exact Bell-label simulation of BDSW Fig.18 and Eqs.(69),(77),(78).
