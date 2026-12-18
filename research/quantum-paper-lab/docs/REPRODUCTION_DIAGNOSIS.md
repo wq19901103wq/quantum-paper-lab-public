@@ -1481,6 +1481,8 @@ Fern 与 Whaley 第 7 页用物理熵为 1 固定输入，再算 5 in 16 的逻�
 
 ## 模型与选模规则
 
+**把恢复项的系数与总和分别核对。** 七位码有六个综合征位，归一化因子为 1/64。初稿误按三个可达位写成 1/8，回查原文并逐项比较 64 个操作后修正。单个操作通常不保迹。印数与高精度根相差约 2.29×10⁻⁷ 弧度，印数两侧各移 10⁻⁷ 弧度都在同一侧，按精确根取点后恢复两种极限。 [原文对照](../directions/qec/FERN_CSS_BRANCHES_COMPARISON.md) · [逐项差值](../directions/qec/results/fern-css-branches-20261218/comparison.csv)
+
 **检验光学相位时，同时比较概率与复目标的保真度。** 相位反号时各记录发生概率相同，三原子示例保真度却从 0.073738 变为 1。初稿混用了两个相位的概率列，已分开计算并逐一对照原有保真度。 [原文对照](../directions/control/DUAN_COMPLEX_CLICKS_COMPARISON.md) · [逐项差值](../directions/control/results/duan-complex-clicks-20261218/comparison.csv)
 
 **判断子集是否泄漏信息，要连同交叉项一起取偏迹。** 初稿把 BDSW 三位子集误写为 4 组。按位置组合核对后改为 10 组，增加了只差相位的反例。纠错条件完全吻合时，固定列序仍可能不同。 [原文对照](../directions/qec/BDSW_SUBSYSTEMS_COMPARISON.md) · [逐项差值](../directions/qec/results/bdsw-subsystems-20261218/comparison.csv)
