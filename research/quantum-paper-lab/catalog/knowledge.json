@@ -8224,6 +8224,17 @@
         "noise-qec",
         "reproduction-methods"
       ]
+    },
+    {
+      "id": "atomflow-decisions-comparison",
+      "path": "directions/rearrangement/ATOMFLOW_DECISIONS_COMPARISON.md",
+      "title": "AtomFlow 图 7 多出的五个原子从哪里来",
+      "category": "implementation",
+      "summary": "图 7 的 19 次移除判断和 15 次暂存，原始排序器动作与固定分配下界。",
+      "topic_ids": [
+        "rearrangement",
+        "reproduction-methods"
+      ]
     }
   ],
   "search_goal_groups": [
@@ -13824,7 +13835,8 @@
         "atomflow-edges-comparison",
         "atomflow-arrivals-comparison",
         "atomflow-clock-comparison",
-        "atomflow-routing-comparison"
+        "atomflow-routing-comparison",
+        "atomflow-decisions-comparison"
       ],
       "relations": [
         {
@@ -14206,6 +14218,11 @@
           "catalog": "runs",
           "id": "rearrangement-atomflow-routing",
           "reason": "AtomFlow 图 7 两组固定动作的逐原子轨迹及全板剩余差异。"
+        },
+        {
+          "catalog": "runs",
+          "id": "rearrangement-atomflow-decisions",
+          "reason": "图 7 的 19 次移除判断和 15 次暂存，原始排序器动作与固定分配下界。"
         }
       ]
     },
@@ -15487,7 +15504,8 @@
         "bdsw-direct-comparison",
         "colmenarez-layout-comparison",
         "graphqec-ranking-comparison",
-        "smith-dual-axes-comparison"
+        "smith-dual-axes-comparison",
+        "atomflow-decisions-comparison"
       ],
       "relations": [
         {
@@ -17559,6 +17577,11 @@
           "catalog": "runs",
           "id": "qec-smith-dual-axes",
           "reason": "图 1 双码基及物理噪声方向，短码全 Pauli 枚举对照 1 至 33 位闭式速率。"
+        },
+        {
+          "catalog": "runs",
+          "id": "rearrangement-atomflow-decisions",
+          "reason": "图 7 的 19 次移除判断和 15 次暂存，原始排序器动作与固定分配下界。"
         }
       ]
     },

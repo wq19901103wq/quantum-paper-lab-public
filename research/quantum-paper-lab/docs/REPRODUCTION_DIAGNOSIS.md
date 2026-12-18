@@ -1715,6 +1715,8 @@ Fern 与 Whaley 第 7 页用物理熵为 1 固定输入，再算 5 in 16 的逻�
 
 ## 同时核对多个约束
 
+**AtomFlow 的总数吻合仍可能放错行。** 源行 8、12、16 的容量都足以保留全部可用原子。逐次核对后用所有 8 格子集复算，每行任意重排至少还差 2、2、1 格。只截断原分配时，统一上限 12 的全板总数正确，但三行差 +1、−2、+1。 [原文对照](../directions/rearrangement/ATOMFLOW_DECISIONS_COMPARISON.md) · [逐项差值](../directions/rearrangement/results/atomflow-decisions-20261218/comparison.csv)
+
 **网格相位要与原始坐标共用原点。** 初稿把舍入边界减去各行的根再取余，混用了相对和绝对相位。改用根与舍入边界分别对步长取余，以有理数复查等号和首个可行区间。图 3 分曲线统计间距，避免交错采样。 [原文对照](../directions/qec/SHOR_GRID_PHASE_COMPARISON.md) · [逐项差值](../directions/qec/results/shor-grid-phase-20261218/comparison.csv)
 
 **最小值要有可行态和同时达到的下界。** 图 11 旧候选取自图 12 优化，R=0.2 时给出 0.60518044，只能当上界。将四臂等赔率态与定位态混合后，九点均达到解析下界。初稿把分量平方和直接平均，定位态反例暴露了错误。现对未归一化的相干向量先取范数，再按混合权重相加。 [原文对照](../directions/control/W_HIGH_R_COMPARISON.md) · [逐项差值](../directions/control/results/w-high-r-20261218/comparison.csv)
