@@ -13611,3 +13611,47 @@ Eqs. (2)–(3), matched coherent means (unity normalized gains).
 
 
 ### `main()`
+
+
+
+## [zhang_transfer.py](scripts/zhang_transfer.py)
+
+Replay Zhang Fig. 19 with explicit source and detector reference planes.
+
+### `transfer(variance, scale)`
+
+
+
+### `at_port(pair, optics, scale)`
+
+
+
+### `power_map(points)`
+
+
+
+### `compare(data)`
+
+
+
+### `forward_triangles(data)`
+
+Replay the Fig. 8 loss inference without consuming Fig. 10 curve values.
+
+### `row(branch, power, paper, model, reading, port, scale)`
+
+
+
+### `port_audit()`
+
+
+
+### `final_print(rows)`
+
+Post-run comparison to the printed Fig. 19, without changing any inputs.
+
+### `metrics(rows)`
+
+
+
+### `main()`

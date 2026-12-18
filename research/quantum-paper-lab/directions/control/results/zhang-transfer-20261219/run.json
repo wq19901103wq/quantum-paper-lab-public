@@ -1,0 +1,57 @@
+{
+  "experiment": {
+    "id": "control-zhang-transfer",
+    "direction": "control",
+    "environment": ".deps/bk98",
+    "script": "scripts/zhang_transfer.py",
+    "scope": "按原文实测和理论谱各自的来源重算图 19，并从图 8 增益独立前推。"
+  },
+  "date": "2026-12-19",
+  "status": "passed",
+  "status_scope": "execution",
+  "exit_code": 0,
+  "paper_id": "doi:10.1103/PhysRevA.67.033802",
+  "paper_reproduced": false,
+  "scope": "按原文实测和理论谱各自的来源重算图 19，并从图 8 增益独立前推。",
+  "result": "给定图 10 的两组谱，图 19 方块和三角在同一 Victor 输出面通过 14/14。由图 8 独立前推，60 mW 三角比原图高 0.03476。",
+  "limitations": "方块使用实测输入。独立前推各列只有真空通过，7、12 mW 缺增益。图 8 和图 10 的共同损耗及 EOM 频响仍未确定。",
+  "python": "3.11.15",
+  "dependencies": "Python 3.11 standard library",
+  "command": [
+    "python3",
+    "-B",
+    "scripts/zhang_transfer.py",
+    "--output",
+    "replay/zhang-transfer/metrics.json"
+  ],
+  "test_command": [
+    "python3",
+    "-B",
+    "-m",
+    "unittest",
+    "discover",
+    "-s",
+    "tests",
+    "-p",
+    "test_zhang_transfer.py"
+  ],
+  "reproduction_guide": "ZHANG_TRANSFER_COMPARISON.md",
+  "sha256": {
+    "scripts/zhang_transfer.py": "7ec303dee2d0e09cd1be0d0dfc92a2325d5085430d284fb57358676b2a216d23",
+    "tests/test_zhang_transfer.py": "4c332be8411efb04c9b026ee81ba1eaa711b3590cfddef3d987cce20888c29ff",
+    "results/zhang-transfer-20261219/comparison.csv": "290e26dfd95a42398d921cab51b7a707e891c3519bb0f71d6c7ab852c47622ea",
+    "results/zhang-transfer-20261219/metrics.json": "b471efb9a7fcca5356415c227b1c7715e3211d993ff0e95e940bb9f2b162ad39",
+    "results/zhang-transfer-20261219/protocol.md": "5caebd1b74d41627589e6b48cff3f21eba192c377ce6b0696abdfb06a099fee3",
+    "results/zhang-pump-20261214/vertices.csv": "574b16c18784cfd0ef5325ece025e61a0d9f993134275256213a13a99800f3df",
+    "scripts/zhang_joint.py": "c691bbf63d8e8656bc7458bae89aee365c30dd03a9a2648010e3f9f4c4b53069",
+    "scripts/zhang_loss.py": "3335fafdf48ef097bd843abd8aee61a4c3a453e5e195e49bde5ddbc6c4f26fa4",
+    "scripts/zhang_teleport.py": "0cceade1a18d72a356044d47e617698ba315ec5976f1d5bdc46255753fb80b4b"
+  },
+  "result_kind": "simulation",
+  "sources_sha256": {
+    "zhangv1.pdf": "cd5dc1d6116aa34de25c1a053cd63d3a9756b5844b50803ddf89b7ac4de4f3c9",
+    "QToflightbeams.tex": "fa31c4b664411516168276a3f095ef8b6f4cc647c4660bd1008dc563b47bee4c",
+    "source.tgz": "c96809a3a8023258478e8a32665ffd05d5836e38e50c2ae5b0ea27250006e397",
+    "ZHApra03.pdf": "b22d8a7ad5e360ed4fd6d16efdd32b98fe80221b3a5d0cda4587788b1549c01b"
+  }
+}

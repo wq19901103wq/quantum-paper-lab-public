@@ -84,6 +84,8 @@
 
 ## 同一组参数能否解释整张图表
 
+**Zhang 图 19 的两组输入需要分别追溯。** 先前把监测损耗同时从实测点和理论线撤去，导致至少一列不符。按 §IV D 将实测方差相对真空的增量反推至 EPR 面，直接代入图 10 理论谱，在同一个 Victor 面通过 14/14。已修正这一步的比较。只用图 8 增益前推，60 mW 仍高 0.03476，不能从这 14 点反证泵浦模型正确。 [原文对照](../directions/control/ZHANG_TRANSFER_COMPARISON.md) · [逐项差值](../directions/control/results/zhang-transfer-20261219/comparison.csv)
+
 **同一输入的矛盾可以计数。** MEK 表 I 的成本和错误率随共同输入非减。找出四组互不重用单元的冲突，再由原输入 0.01 达到四格超差，得到确切最小值。若只检验逐对相容性就无法给出这个数。归档数值丢失了 9.0 和 3.0 的尾零，已按原表恢复 ±0.05，测试防止回退到 ±0.5。 [原文对照](../directions/qec/MEK_TABLE_CHAIN_COMPARISON.md) · [逐项差值](../directions/qec/results/mek-table-chain-20261218/comparison.csv)
 
 - [Zen 图 21](../directions/qec/ZEN_SURFACE_LAYOUTS_COMPARISON.md)按附录 M 的小标题和各量子线门序确认全连接电路，40 点全部吻合。图 8e 的网格在图 21b 有 4 点超差，移动一个像素就可能改变判断。保留中心读数和遮挡位置，另列图 9 选出的两条电路各自的 28 个可辨点。按出错门数累计整数路径后可判定，图 8e 的网格与全连接的条件错误率只在 p 约为 0.28494 处相交。
