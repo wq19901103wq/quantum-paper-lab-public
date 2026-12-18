@@ -8762,6 +8762,17 @@
         "noise-qec",
         "reproduction-methods"
       ]
+    },
+    {
+      "id": "fern-precision-comparison",
+      "path": "directions/qec/FERN_PRECISION_COMPARISON.md",
+      "title": "Fern 等七位 CSS 与广义 Shor 的联合精度",
+      "category": "implementation",
+      "summary": "独立复算广义 Shor 码与七比特 CSS 码的九个印数，检查同一精度能否解释各轴、导数和圆盘边界。",
+      "topic_ids": [
+        "noise-qec",
+        "reproduction-methods"
+      ]
     }
   ],
   "search_goal_groups": [
@@ -12968,7 +12979,8 @@
         "smith-fig1-bias-comparison",
         "smith-versions-comparison",
         "dejmps-baselines-comparison",
-        "mek-table-chain-comparison"
+        "mek-table-chain-comparison",
+        "fern-precision-comparison"
       ],
       "relations": [
         {
@@ -14395,6 +14407,11 @@
           "catalog": "runs",
           "id": "qec-mek-table-chain",
           "reason": "按共同初始错误率复算表 I 十条蒸馏链，求三十个表格单元中同时超差数的最小值。"
+        },
+        {
+          "catalog": "runs",
+          "id": "qec-fern-precision",
+          "reason": "独立复算广义 Shor 码与七比特 CSS 码的九个印数，检查同一精度能否解释各轴、导数和圆盘边界。"
         }
       ]
     },
@@ -16337,7 +16354,8 @@
         "qnd-dashed-comparison",
         "dejmps-baselines-comparison",
         "takeno-dynamics-comparison",
-        "mek-table-chain-comparison"
+        "mek-table-chain-comparison",
+        "fern-precision-comparison"
       ],
       "relations": [
         {
@@ -18649,6 +18667,11 @@
           "catalog": "runs",
           "id": "qec-mek-table-chain",
           "reason": "按共同初始错误率复算表 I 十条蒸馏链，求三十个表格单元中同时超差数的最小值。"
+        },
+        {
+          "catalog": "runs",
+          "id": "qec-fern-precision",
+          "reason": "独立复算广义 Shor 码与七比特 CSS 码的九个印数，检查同一精度能否解释各轴、导数和圆盘边界。"
         }
       ]
     },
@@ -36709,7 +36732,8 @@
         "fern-css-branches-comparison",
         "fern-canonical-comparison",
         "fern-shor-channel-comparison",
-        "fern-css-signs-comparison"
+        "fern-css-signs-comparison",
+        "fern-precision-comparison"
       ],
       "version": "arXiv:quant-ph/0409084v2，2006-03-15",
       "reading_level": "selected-sections",

@@ -8432,6 +8432,50 @@ Hermitian Jacobi via its real symmetric 2n-dimensional representation.
 
 
 
+## [fern_precision.py](scripts/fern_precision.py)
+
+Fern et al. quant-ph/0409084v2, pp. 6, 9–10.
+
+### `bisect(above, left='0', right='1')`
+
+
+
+### `majority(n, t)`
+
+
+
+### `axis(f)`
+
+
+
+### `g(a, b)`
+
+
+
+### `disk(b, levels=120)`
+
+
+
+### `angle(b)`
+
+
+
+### `derived(x, k=None)`
+
+
+
+### `row(x, e, levels=120)`
+
+
+
+### `joint(roots)`
+
+
+
+### `evaluate()`
+
+
+
 ## [fern_quartic.py](scripts/fern_quartic.py)
 
 Fern et al. V.D.2: resolve the fourth-order shift of a seven-qubit CSS row.
