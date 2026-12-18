@@ -56,6 +56,8 @@
 
 ## 分清配对数据、图上读数和可达范围
 
+**改变比较方向后要重新计算分母。** Colmenarez 前作比较相邻码距，五种码距只有四对。初稿沿物理错误率比较却仍取四种码距，漏了码距 11。恢复全部五种后每版 420 段中有 332 段可比，最大偏差恰在漏掉的码距。已测试覆盖全部 30 条系列和重复 ME 标记。 [原文对照](../directions/qec/COLMENAREZ_P_SLOPES_COMPARISON.md) · [逐项差值](../directions/qec/results/colmenarez-p-slopes-20261218/comparison.csv)
+
 **反向的单点可能只改变交点所在区间。** Colmenarez 非旋转 UE 的第 13 号点符号相反，但差值均小于两码距容差和，相邻两侧仍有稳定的相反符号。仅用两码距都有正值的相邻网格段插值，并用合成例子修正了共享端点被计两次的问题。 [原文对照](../directions/qec/COLMENAREZ_CROSSINGS_COMPARISON.md) · [逐项差值](../directions/qec/results/colmenarez-crossings-20261218/comparison.csv)
 
 **比较多种编码时，先从完整输入网格确定分母。** Colmenarez 的草稿只数至少有一种编码读数的组，漏掉了三者皆缺的 22 组。按 150 组原网格复查后，完整 109 组，缺一种 16 组、缺两种 3 组，另 22 组全缺，合计读数 362 个。保留三者完整组中的 UEA 超差点。 [原文对照](../directions/qec/COLMENAREZ_BEST_COMPARISON.md) · [逐项差值](../directions/qec/results/colmenarez-best-20261218/comparison.csv)

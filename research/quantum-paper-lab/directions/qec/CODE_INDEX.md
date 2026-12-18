@@ -4616,6 +4616,30 @@ Check source timing and qubit identity before inserting an independent flip.
 
 
 
+## [colmenarez_p_slopes.py](scripts/colmenarez_p_slopes.py)
+
+
+
+### `read(path)`
+
+
+
+### `key(r)`
+
+
+
+### `val(row, field)`
+
+
+
+### `analyse(version, paper, local, pgrid)`
+
+
+
+### `main()`
+
+
+
 ## [colmenarez_plus.py](scripts/colmenarez_plus.py)
 
 X-state (logical |+>) Fig. 5-plus comparison for Colmenarez et al. arXiv 2601.05113.
