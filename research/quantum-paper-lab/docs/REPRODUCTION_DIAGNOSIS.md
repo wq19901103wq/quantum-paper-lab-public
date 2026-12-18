@@ -1611,6 +1611,8 @@ Fern 与 Whaley 第 7 页用物理熵为 1 固定输入，再算 5 in 16 的逻�
 
 ## 抽样精度和比较次数
 
+**逐层取整时要保留每层实际留存数。** 同一总乘加数分到不同层，时钟开销会变。码距 5 按表 6 计算乘加数落在印数窗内，两平台的周期偏差却反向。分别命中范围不能推出同一层配置可行。 [原文对照](../directions/qec/YAN_LAYER_CLOCKS_COMPARISON.md) · [逐项差值](../directions/qec/results/yan-layer-clocks-20261218/comparison.csv)
+
 **比较两个阈值的优劣，要先按各自精度判断差的符号。** Jesse Fern 两表按同一层级相减，原印数的半个末位和本地的三倍标准误分别相加。表 IV 从第二级起 Steane 超过五比特，14 项方向一致。旧草稿把本地差与印刷半宽直接相比，漏算论文两码之差，已补上原差与偏差。共同的零级输入从优劣统计中剔除。 [原文对照](../directions/qec/FERN_CODE_GAP_COMPARISON.md) · [逐项差值](../directions/qec/results/fern-code-gap-20261218/comparison.csv)
 
 **先固定训练和测试切分，再分别检查信号起点和预测步长。** Fujii 表 I 沿用 1000 步洗出、3000 步训练、1000 步测试。原先把目标数组下标直接当成两个起点的同一物理时间会错一格。已明确相对首样本的时间映射，按已有五个 LR 结果逐项复核。改变起点不改变通过数，换成同步目标则由 4/5 降至 0/5。 [原文对照](../directions/control/FUJII_NARMA_LR_COMPARISON.md) · [逐项差值](../directions/control/results/fujii-narma-lr-20261218/comparison.csv)
