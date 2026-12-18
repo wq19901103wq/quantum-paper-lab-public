@@ -1,0 +1,47 @@
+{
+  "experiment": {
+    "id": "qec-mek-cz-location",
+    "direction": "qec",
+    "environment": ".venv",
+    "script": "scripts/mek_cz_location.py",
+    "scope": "逐次只改一个 CZ，核对图 8b 第三块与第二、四块在全空间、测量分支及编码空间的等式。"
+  },
+  "date": "2026-12-18",
+  "status": "passed",
+  "status_scope": "execution",
+  "exit_code": 0,
+  "paper_id": "arxiv:1204.4221",
+  "paper_reproduced": false,
+  "scope": "逐次只改一个 CZ，核对图 8b 第三块与第二、四块在全空间、测量分支及编码空间的等式。",
+  "result": "图 8b 印刷等式目标残差为 0，第三块全矩阵残差 1.414214。19 条线路中仅第 4 列改接 (0,2) 后六种比较均通过，最大残差约 1.11×10⁻¹⁶。",
+  "limitations": "单门改接能定位差异，印刷等式仍不成立。表 I 成本和输出误差另有偏差。",
+  "python": "3.11.15",
+  "dependencies": "Python standard library",
+  "command": [
+    "python3",
+    "-B",
+    "scripts/mek_cz_location.py",
+    "--output",
+    "replay/mek-cz-location/metrics.json"
+  ],
+  "test_command": [
+    "python3",
+    "-B",
+    "-m",
+    "unittest",
+    "discover",
+    "-s",
+    "tests",
+    "-p",
+    "test_mek_cz_location.py"
+  ],
+  "reproduction_guide": "MEK_CZ_LOCATION_COMPARISON.md",
+  "sha256": {
+    "scripts/mek_cz_location.py": "641576ae267152154bb8ec080091c7665cd00fe7150d6cc2d2b15b111defe7c7",
+    "tests/test_mek_cz_location.py": "98750c526b9df84605f97eb8adcfc8c0e00629388d482c36f6a1075bd04eeffb",
+    "results/mek-cz-location-20261218/comparison.csv": "cbc754170f38e9cd54d2b2c0302e74f175259f72d41393851d0fd5b4452c9305",
+    "results/mek-cz-location-20261218/metrics.json": "84390f6a4c20633a7d711e577745719d554d8695cd7db767187f0079b1622031",
+    "results/mek-cz-location-20261218/protocol.md": "ab0950b11c06063687838eaaee95d231ae828077209150654998bc050d0b2298",
+    "scripts/mek_identities.py": "27abbcbafd529dbf96b66e4f5fc620cd56662c11c0f8f3baca95b7a006a57a4e"
+  }
+}

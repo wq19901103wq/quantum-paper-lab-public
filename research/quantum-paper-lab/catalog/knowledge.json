@@ -8335,6 +8335,17 @@
         "noise-qec",
         "reproduction-methods"
       ]
+    },
+    {
+      "id": "mek-cz-location-comparison",
+      "path": "directions/qec/MEK_CZ_LOCATION_COMPARISON.md",
+      "title": "MEK 图 8b 第三块 CZ 端点能否唯一定位？",
+      "category": "implementation",
+      "summary": "逐次只改一个 CZ，核对图 8b 第三块与第二、四块在全空间、测量分支及编码空间的等式。",
+      "topic_ids": [
+        "noise-qec",
+        "reproduction-methods"
+      ]
     }
   ],
   "search_goal_groups": [
@@ -12483,7 +12494,8 @@
         "bdsw-sequential-comparison",
         "fern-code-gap-comparison",
         "colmenarez-best-comparison",
-        "yan-layer-clocks-comparison"
+        "yan-layer-clocks-comparison",
+        "mek-cz-location-comparison"
       ],
       "relations": [
         {
@@ -13770,6 +13782,11 @@
           "catalog": "runs",
           "id": "qec-yan-layer-clocks",
           "reason": "按七个共享层的留存数和受保护的输出层复算表 2 全部 TCN 行，比较实际输入和表 6 的位置数。"
+        },
+        {
+          "catalog": "runs",
+          "id": "qec-mek-cz-location",
+          "reason": "逐次只改一个 CZ，核对图 8b 第三块与第二、四块在全空间、测量分支及编码空间的等式。"
         }
       ]
     },
@@ -15656,7 +15673,8 @@
         "duan-conditional-comparison",
         "colmenarez-best-comparison",
         "atomflow-storage-comparison",
-        "yan-layer-clocks-comparison"
+        "yan-layer-clocks-comparison",
+        "mek-cz-location-comparison"
       ],
       "relations": [
         {
@@ -17778,6 +17796,11 @@
           "catalog": "runs",
           "id": "qec-yan-layer-clocks",
           "reason": "按七个共享层的留存数和受保护的输出层复算表 2 全部 TCN 行，比较实际输入和表 6 的位置数。"
+        },
+        {
+          "catalog": "runs",
+          "id": "qec-mek-cz-location",
+          "reason": "逐次只改一个 CZ，核对图 8b 第三块与第二、四块在全空间、测量分支及编码空间的等式。"
         }
       ]
     },
@@ -35536,7 +35559,8 @@
         "mek-fixed-points-comparison",
         "mek-prefix-cost-comparison",
         "mek-siblings-comparison",
-        "mek-partial-pairs-comparison"
+        "mek-partial-pairs-comparison",
+        "mek-cz-location-comparison"
       ],
       "version": "arXiv:1204.4221v1，2012-04-18",
       "reading_level": "selected-sections",

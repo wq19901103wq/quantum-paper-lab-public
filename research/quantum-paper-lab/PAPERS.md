@@ -1,6 +1,6 @@
 # 逐篇实现清单
 
-共 70 篇，703 项运行记录（含本地模拟与分析）；完整复现 5 篇。
+共 70 篇，704 项运行记录（含本地模拟与分析）；完整复现 5 篇。
 
 查跨方向的论文、方法和原文，可打开 [AI × 量子计算逐篇书目](docs/AI_QUANTUM_PAPERS.md)。本表按实现登记统计。
 
@@ -13,7 +13,7 @@
 | [原子重排](directions/rearrangement/PAPERS.md) | 10 | 89 项运行记录；完整复现 0 篇 |
 | [成像、光镊生成与读出](directions/imaging-readout/PAPERS.md) | 7 | 48 项运行记录；完整复现 0 篇 |
 | [实验控制与自动优化](directions/control/PAPERS.md) | 28 | 233 项运行记录；完整复现 1 篇 |
-| [纠错与神经解码](directions/qec/PAPERS.md) | 23 | 320 项运行记录；完整复现 4 篇 |
+| [纠错与神经解码](directions/qec/PAPERS.md) | 23 | 321 项运行记录；完整复现 4 篇 |
 | [编译与调度](directions/compilation/PAPERS.md) | 2 | 13 项运行记录；完整复现 0 篇 |
 
 状态分布：
@@ -527,6 +527,7 @@
 - [Meier 等的四比特码魔态蒸馏](directions/qec/results/mek-20261214/metrics.json)：图 5、6 的 1,638 个顶点和图 7 的成本与切换点均符合原图。表 I 有 7/10 行完全符合。 限制：表 I 的三行超差。放开操作顺序后有六段目标能进一步降低成本。
 - [MEK 第 IV 节的分块蒸馏](directions/qec/results/mek-blocks-20261215/metrics.json)：成本比为 9.39342，原文为 9.4。相关性不等式在整个 [0, 1/2] 上成立。 限制：有限批次分析不改变表 I 三行超差。
 - [Meier、Eastin 与 Knill 图 6 的连续输入](directions/qec/results/mek-continuum-20261215/metrics.json)：84 个闭区间覆盖全部输入，每个输入至少有一个目标能用 AB 或 AAB 降低成本。输入为 1% 且目标取 AB 输出时，原库最低成本为 87.2316，AB 为 83.9855，节省 3.72%。 限制：只比较固定方案库，不保证全局最优，表 I 仍有三行超差。
+- [MEK 图 8b 第三块 CZ 端点能否唯一定位？](directions/qec/results/mek-cz-location-20261218/metrics.json)：图 8b 印刷等式目标残差为 0，第三块全矩阵残差 1.414214。19 条线路中仅第 4 列改接 (0,2) 后六种比较均通过，最大残差约 1.11×10⁻¹⁶。 限制：单门改接能定位差异，印刷等式仍不成立。表 I 成本和输出误差另有偏差。
 - [Meier 等四比特码的蒸馏成本](directions/qec/results/mek-envelope-20261215/metrics.json)：1,014 个目标区间中，648 段同成本，253 段有更省方案，113 段原图方案库没有可行解。图 7 的 16 段最优次序均与前次一致。 限制：成本比较覆盖固定的 83 个输入，不能外推到连续输入。表 I 仍有三行超差。
 - [MEK 图 4 阈值与印刷图 8b 第三电路的固定点](directions/qec/results/mek-fixed-points-20261218/metrics.json)：图 4 单输出阈值为 0.0891682612，比正文 0.089 高 0.0001682612，在 ±0.0005 内。按印刷第三电路替代后，整个 0<p<1/2 均不能降低单输出错误率。 限制：只限已有独立 Y 错误枚举恢复出的有理系数。表 I 仍有三行超差，未知作者作图门序。
 - [MEK 图 8 的逻辑门和辅助位测量](directions/qec/results/mek-identities-20261216/metrics.json)：图 8a 相邻电路的最大振幅差为 1.12×10⁻¹⁶ 以内。图 8b 取编码零态，第三电路与第二电路的正号概率均为 1/2，条件态保真度却只有 1/4。 限制：仅将第三电路的 CZ 改接到控制位才恢复相邻等式。表 I 仍有三行超差。
