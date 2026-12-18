@@ -1833,6 +1833,34 @@ dependent and can make the SQP subproblem singular).
 
 
 
+## [bdsw_optimal_recovery.py](scripts/bdsw_optimal_recovery.py)
+
+Exact Fig. 18 Werner fidelities from the archived Bell-label channel.
+
+### `histogram()`
+
+
+
+### `shifted(c)`
+
+Coefficients of (F-q)^k q^(5-k) for k=0,...,5.
+
+### `dominates(a, b)`
+
+
+
+### `numerator(c)`
+
+Ascending F powers after multiplication by 3**5.
+
+### `analyze()`
+
+
+
+### `main()`
+
+
+
 ## [bdsw_parity.py](scripts/bdsw_parity.py)
 
 Finite-block complex-amplitude simulation of BDSW Figs. 10 and 11.

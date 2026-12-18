@@ -1493,6 +1493,8 @@ Fern 与 Whaley 第 7 页用物理熵为 1 固定输入，再算 5 in 16 的逻�
 
 ## 模型与选模规则
 
+**比较恢复次序要先撤销已有恢复。** 图 18 的全输入归档保存的是恢复后的逻辑误差。先按表 1 逆推，再用逐门输出核对 16 个综合征和 4 个逻辑类的重量分布。在固定测量下，Pauli 正交性把任意保迹恢复的贡献限制在四个概率的凸包内，表 1 恰好达到上界。F=1 时，概率为零的 15 行不能声称最优恢复唯一。 [原文对照](../directions/qec/BDSW_OPTIMAL_RECOVERY_COMPARISON.md) · [逐项差值](../directions/qec/results/bdsw-optimal-recovery-20261218/comparison.csv)
+
 **先确定基函数里是否已含组合数。** Duan 与 Kimble 的独立偏振诊断中，初稿直接把路径项系数当 Bernstein 系数，漏除了 C(N,k)。按完整基函数重新展开后用有理数逐点对照，导数的镜像项相消给出全局最大值。仅有对称性不能保证中心为最大值。 [原文对照](../directions/control/DUAN_POLARIZATION_BIAS_COMPARISON.md) · [逐项差值](../directions/control/results/duan-polarization-bias-20261218/comparison.csv)
 
 **等幅方向的常数可能已包含分量数。** Fern 等的原式每个四次幂前是 21。令两个扰动为零，再与三个等幅分量的数值边界相比，系数恰为三分之一。初稿把等幅常数 63 写进求和式，会再多算三倍。已把方向式改回 21，并核对六阶乘积项。 [原文对照](../directions/qec/FERN_CSS_SIGNS_COMPARISON.md) · [逐项差值](../directions/qec/results/fern-css-signs-20261218/comparison.csv)

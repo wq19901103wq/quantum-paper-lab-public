@@ -8558,6 +8558,17 @@
         "noise-qec",
         "reproduction-methods"
       ]
+    },
+    {
+      "id": "bdsw-optimal-recovery-comparison",
+      "path": "directions/qec/BDSW_OPTIMAL_RECOVERY_COMPARISON.md",
+      "title": "图 18 两种恢复的逻辑纠缠保真度",
+      "category": "implementation",
+      "summary": "图 18 固定测量的全部 1024 个输入、表 1 和式 (73) 两套恢复及逐综合征保真度上界。",
+      "topic_ids": [
+        "noise-qec",
+        "reproduction-methods"
+      ]
     }
   ],
   "search_goal_groups": [
@@ -12733,7 +12744,8 @@
         "fern-limit-comparison",
         "graphqec-bb-weights-comparison",
         "colmenarez-p-slopes-comparison",
-        "fern-depol-resampled-comparison"
+        "fern-depol-resampled-comparison",
+        "bdsw-optimal-recovery-comparison"
       ],
       "relations": [
         {
@@ -14095,6 +14107,11 @@
           "catalog": "runs",
           "id": "qec-fern-depol-resampled",
           "reason": "第 6 页退极化下界，5 in 56 后接十层完美码，三点各 18,432 组。"
+        },
+        {
+          "catalog": "runs",
+          "id": "qec-bdsw-optimal-recovery",
+          "reason": "图 18 固定测量的全部 1024 个输入、表 1 和式 (73) 两套恢复及逐综合征保真度上界。"
         }
       ]
     },
@@ -16007,7 +16024,8 @@
         "boozer-mode-symmetry-comparison",
         "colmenarez-p-slopes-comparison",
         "birnbaum-delay-area-comparison",
-        "fern-depol-resampled-comparison"
+        "fern-depol-resampled-comparison",
+        "bdsw-optimal-recovery-comparison"
       ],
       "relations": [
         {
@@ -18229,6 +18247,11 @@
           "catalog": "runs",
           "id": "qec-fern-depol-resampled",
           "reason": "第 6 页退极化下界，5 in 56 后接十层完美码，三点各 18,432 组。"
+        },
+        {
+          "catalog": "runs",
+          "id": "qec-bdsw-optimal-recovery",
+          "reason": "图 18 固定测量的全部 1024 个输入、表 1 和式 (73) 两套恢复及逐综合征保真度上界。"
         }
       ]
     },
@@ -36069,7 +36092,8 @@
         "bdsw-five-link-comparison",
         "bdsw-direct-comparison",
         "bdsw-sequential-comparison",
-        "bdsw-collisions-comparison"
+        "bdsw-collisions-comparison",
+        "bdsw-optimal-recovery-comparison"
       ],
       "version": "arXiv:quant-ph/9604024v2，1996-08-08",
       "reading_level": "selected-sections",
