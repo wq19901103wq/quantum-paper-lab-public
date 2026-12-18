@@ -1597,6 +1597,8 @@ Fern 与 Whaley 第 7 页用物理熵为 1 固定输入，再算 5 in 16 的逻�
 
 ## 抽样精度和比较次数
 
+**区分截断窗和舍入窗，同时比较时写明分母。** Jesse Fern 两表初稿混用了两个区间的下端点。改为直接拼接印数，按原精度重算所有 32 格。缺少联合样本时仍能用 Bonferroni 和边际正态近似给出 18 格的保守同时区间。两种拼接读法都相容，不能任选其一提升达标数。 [原文对照](../directions/qec/FERN_TABLE_JOINT_COMPARISON.md) · [逐项差值](../directions/qec/results/fern-table-joint-20261218/comparison.csv)
+
 **比较整条曲线时，要按每格的实际分母重新拟合。** GraphQEC 图 S1 合并追加样本后有一格两边分母分别为 8 万与 40 万。初稿要求分母相等，无法覆盖这组对照。改用不等样本量的超几何分配并与小规模组合数逐项核对。两组阈值差都在模拟波动范围内，但都超出了印数精度。 [原文对照](../directions/qec/GRAPHQEC_JOINT_FIT_COMPARISON.md) · [逐项差值](../directions/qec/results/graphqec-joint-fit-20261218/comparison.csv)
 
 **子树复用时按独立组重算根的不确定度。** Fern 与 Whaley 的退极化十层树按各位置分别建池再重抽标记，组内上层输出共享底部样本。每点 768 组的删组标准误比之前完整树预算下小约 10.9 倍，换插值点却仍移动 0.00001716 个百分点。应同时检查这两种误差。 [原文对照](../directions/qec/FERN_DEPOL_DEPTH_COMPARISON.md) · [逐项差值](../directions/qec/results/fern-depol-depth-20261218/comparison.csv)

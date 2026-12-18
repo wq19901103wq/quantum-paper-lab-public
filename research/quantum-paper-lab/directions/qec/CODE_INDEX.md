@@ -8535,6 +8535,30 @@ Exact Fern–Whaley page-4 examples; Python standard library only.
 
 
 
+## [fern_table_joint.py](scripts/fern_table_joint.py)
+
+Unified, offline comparison of Fern Tables III and IV high level cells.
+
+### `finite_levels()`
+
+
+
+### `load_rows()`
+
+
+
+### `interval(s)`
+
+
+
+### `build()`
+
+
+
+### `main()`
+
+
+
 ## [fern_third.py](scripts/fern_third.py)
 
 Exact level-three [[5,1,3]] threshold for Fern quant-ph/0703258v3 Table III.

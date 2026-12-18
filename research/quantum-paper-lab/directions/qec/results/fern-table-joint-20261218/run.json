@@ -1,0 +1,53 @@
+{
+  "experiment": {
+    "id": "qec-fern-table-joint",
+    "direction": "qec",
+    "environment": ".venv",
+    "script": "scripts/fern_table_joint.py",
+    "scope": "表 III、IV 五位与 Steane 码第 0 至 7 级共 32 格，18 格另作同时区间。"
+  },
+  "date": "2026-12-18",
+  "status": "passed",
+  "status_scope": "execution",
+  "exit_code": 0,
+  "paper_id": "arxiv:quant-ph/0703258",
+  "paper_reproduced": false,
+  "scope": "表 III、IV 五位与 Steane 码第 0 至 7 级共 32 格，18 格另作同时区间。",
+  "result": "表 III、IV 的 32 个有限级单元按原容差通过 21 格，分别为 10/16、11/16。18 个括号格按原判据为 10/18。",
+  "limitations": "两种拼接括号的读法均与近似同时区间相交，无法确认作者规则。保留原印数判据，不外推极限。",
+  "python": "3.11.15",
+  "dependencies": "Python 3.11 standard library",
+  "command": [
+    "python3",
+    "-B",
+    "scripts/fern_table_joint.py",
+    "--output",
+    "replay/fern-table-joint/metrics.json"
+  ],
+  "test_command": [
+    "python3",
+    "-B",
+    "-m",
+    "unittest",
+    "discover",
+    "-s",
+    "tests",
+    "-p",
+    "test_fern_table_joint.py"
+  ],
+  "reproduction_guide": "FERN_TABLE_JOINT_COMPARISON.md",
+  "sha256": {
+    "scripts/fern_table_joint.py": "eb3bcc90ecd9454815209708e5bc27e841ca4a1f3159c30e6301a461cf740d3f",
+    "tests/test_fern_table_joint.py": "a36bff9d9ca288c376ef63a37d72901ec7b0611d722c1be0244bd89e8dc1a231",
+    "results/fern-table-joint-20261218/comparison.csv": "12a6ae6982fcb4b968fdd925341a461ec7f58778a8e15fb6b0adf6be88d3bd90",
+    "results/fern-table-joint-20261218/metrics.json": "2bcd057ff7b7ad26250384068924d38a93f6c1d41f678cc7d62b138ef5671ddc",
+    "results/fern-table-joint-20261218/protocol.md": "f5f51972771771e6b64e1827098b6839c93942d34abd9108371e4dd557f47422",
+    "results/fern-five-cells-20261217/metrics.json": "1d66558a6e734686929f3b31842249d8299dfdf48400341eeddd2a2efe7a6e49",
+    "results/fern-steane-high-20261217/metrics.json": "670bdce49a6211a185ba339204a1c31bc1222a612a31959ca4d25d2ff41d106b",
+    "results/fern-adaptive-20261217/metrics.json": "cf7ca7c37f0cd3e16ddd1061f3aa17e1c0b03667603695a78f8a0f57f7814cb5",
+    "results/fern-third-20261217/metrics.json": "90dc824e2b0d576474ad0a3c331d4f0e8374bdceb071f034494d637acbab1edf",
+    "results/fern-steane-bits-20261217/metrics.json": "6c7d2fd127565c20bef0d26f712e23d55972d80522fa68aa44776e31ab51bd9a",
+    "results/fern-steane-joint-20261218/metrics.json": "ef7f1eafc30795d151d9fa5d63863867e842afc850a3b11e75d6c385ef83daad"
+  },
+  "source_pdf_sha256": "130d10b0f7868fdf5469e84bccae78abd52acf45024139aab4b2da0d8baddda0"
+}
