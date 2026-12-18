@@ -1660,6 +1660,16 @@
       "script_path": "directions/control/scripts/peters_sac.py"
     },
     {
+      "id": "control-peters-selection",
+      "direction": "control",
+      "title": "Peters 修订图 4 从验证选模到冷却曲线",
+      "summary": "30 份策略的 3,000 个入选验证回合和 30,000 个测试回合均与训练归档相符。修订图 4 的 12 根柱和两条 MLP 曲线达标，仿射仍通过 97/100 点。高温 546 μs 大 MLP 能量最低。",
+      "limitations": "仿射在 0、0.0273、1.2285 ms 超差。公开版提供导出权重和原图读数，原训练检查点及逐回合验证日志仅本地核对。作者没有公开完整训练过程，无法定位双方训练首次分歧。",
+      "metrics_path": "directions/control/results/peters-selection-20261219/metrics.json",
+      "run_path": "directions/control/results/peters-selection-20261219/run.json",
+      "paper_reproduced": false
+    },
+    {
       "id": "control-peters-survival",
       "direction": "control",
       "title": "Peters 图 4c 的幸存者与测试误差",
