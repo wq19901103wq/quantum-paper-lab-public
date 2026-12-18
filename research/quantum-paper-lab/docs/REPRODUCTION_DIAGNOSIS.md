@@ -56,6 +56,8 @@
 
 ## 分清配对数据、图上读数和可达范围
 
+**同概率的物理翻转和逻辑翻转可能给出相反的偏差。** Colmenarez 图 5a 的额外桥接位 X 发生在纠错前，不能把它直接换成解码输出的一次反转。码距 11 的两个读数分别要求逻辑翻转倍率不超过 0.000720 和至少 2.10727。图上缺读的 8 个点仍能比较两个仿真值，保留了全部 75 点的差值。 [原文对照](../directions/qec/COLMENAREZ_BRIDGE_RATE_COMPARISON.md) · [逐项差值](../directions/qec/results/colmenarez-bridge-rate-20261218/comparison.csv)
+
 **改变比较方向后要重新计算分母。** Colmenarez 前作比较相邻码距，五种码距只有四对。初稿沿物理错误率比较却仍取四种码距，漏了码距 11。恢复全部五种后每版 420 段中有 332 段可比，最大偏差恰在漏掉的码距。已测试覆盖全部 30 条系列和重复 ME 标记。 [原文对照](../directions/qec/COLMENAREZ_P_SLOPES_COMPARISON.md) · [逐项差值](../directions/qec/results/colmenarez-p-slopes-20261218/comparison.csv)
 
 **反向的单点可能只改变交点所在区间。** Colmenarez 非旋转 UE 的第 13 号点符号相反，但差值均小于两码距容差和，相邻两侧仍有稳定的相反符号。仅用两码距都有正值的相邻网格段插值，并用合成例子修正了共享端点被计两次的问题。 [原文对照](../directions/qec/COLMENAREZ_CROSSINGS_COMPARISON.md) · [逐项差值](../directions/qec/results/colmenarez-crossings-20261218/comparison.csv)
