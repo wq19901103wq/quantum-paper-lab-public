@@ -1,12 +1,48 @@
 # 12 月 17 日这批论文的仿真对照
 
-截至 2026-12-18 08:30（北京时间），本批按论文 ID 去重，共 19 篇。范围从 Shor 与 Smolin 的条件态复算开始，包含接续的 GraphQEC 和 Yan。各篇已有的达标结果也保留在表内。全项目见[累计进度与逐篇清单](SIMULATION_PROGRESS.md)。
+截至 2026-12-18 09:20（北京时间），本批按论文 ID 去重，共 19 篇。范围从 Shor 与 Smolin 的条件态复算开始，包含接续的 GraphQEC 和 Yan。各篇已有的达标结果也保留在表内。全项目见[累计进度与逐篇清单](SIMULATION_PROGRESS.md)。
 
 按[四类定义](AGENT_GUIDE.md#论文复现进度分类)统计，差值取本次减原文。曲线沿用各篇协议的容差和分母。点击论文或实验名可查看原文位置、代码、输入、运行方法和逐点差值。提交号链接到包含该次结果的公开版本。
 
+## 本轮结果与剩余问题
+
+截至 09:20，本批 19 篇中完整复现 0 篇、部分复现 18 篇、正在运行 0 篇、缺少条件 1 篇。08:30 后有 11 篇增加了仿真或对照，均已有部分成果。全项目累计仍为 42 篇有成果，新增完整复现 0 篇，首次部分达标 0 篇。
+
+**为什么有些数字会变小。** [全项目清单](SIMULATION_PROGRESS.md)按当前状态把续算中的论文移到运行栏。12 月 17 日 17:43 至 18:08，部分从 35 变成 34，运行从 2 变成 3。三篇续算结束后部分恢复到 37。这三份记录均有 42 篇达到过至少一项原文标准。单个估计值也会随样本变化。GraphQEC 的追加点更接近首发，40 点拟合的阈值却比此前低 0.00000325，仍在容差外。原始结果与合并值均保留。
+
+**哪些问题靠增加计算能推进。** Fern 与 Whaley 独立 X、Z 信道改为按子节点后验重抽标记，每点从 256 组增到 1,024 组，阈值标准误从 0.00013677 降到 0.00002956 个百分点，达到 0.00005 的目标。每组内根节点共享子树，误差按独立组计算。Jesse Fern 五位码的五个有限级别都符合原文近似数，仍缺无穷级结论。BDSW 图注示例与正文定义冲突，Zen 缺原始拟合权重，增加样本无法确定作者当时的选择。
+
+**修正与保留。** MEK 分开处理初始错误率和目标输出，Fern 非幺正信道修正负行列式情况下的轴交换，Lougovski 图 12 的 R=0.5 点按全局下界改为排除。GraphQEC 旧的拟合输入只含首批，已按累计次数更新。见[成功经验与已确认的错误](REPRODUCTION_DIAGNOSIS.md)。本轮 11 项在公开副本复跑，合并后通过 40 项测试。测试通过只说明代码和记录可复查。
+
+| 论文及复跑说明 | 原文对照与差值 | 未解决的问题 | 公开提交 |
+|---|---|---|---|
+| [Jesse Fern](../directions/qec/FERN_TWO_DEPTHS_COMPARISON.md) | 4,063,232 棵树得到 0.99319848 至 0.99335431 比特，比原文约 0.993 高 0.00019848 至 0.00035431。五级的差值及三倍标准误均小于 0.0005 比特。 | 原文给的是极限近似值。第 3 至 7 级只判断有限深度，未推断无穷级。 | [`38d21d19`](https://github.com/wq19901103wq/quantum-paper-lab-public/commit/38d21d19f0386f62ade71f1fb13da7bd2c8f2743) |
+| [Fern、Kempe 等](../directions/qec/FERN_CANONICAL_COMPARISON.md) | 四个阻尼强度共 968 组双分量与原文递推差值在 10⁻¹² 内。γ=0.18 时 X、Z 轴为 0.905539，超过轴临界值 0.870807 约 0.034732，规范信道收敛到恒等。 | 振幅阻尼和旋转是本地检验输入。原文未列这四个通道的数值，不能据此证明一般命题。 | [`b5b3b99b`](https://github.com/wq19901103wq/quantum-paper-lab-public/commit/b5b3b99b1e87f3032276758d632ed471469d6f77) |
+| [Smith 与 Smolin](../directions/qec/SMITH_BIASED_ZERO_COMPARISON.md) | qz 为 0.01、0.005 时，原文近似尺度 1/qz 为 100、200，最高零速率根的码长为 107、217，分别多 7、17。对应 qx 为 0.3659485051、0.4045399139。 | 具体路径和码长范围是本地选择。未证明全局最优或渐近规律，图 1 轴向差异不变。 | [`8f42a20a`](https://github.com/wq19901103wq/quantum-paper-lab-public/commit/8f42a20a135312ff17d0d94caaab27b733aab23c) |
+| [Lougovski 等](../directions/control/W_JOINT_BOUNDS_COMPARISON.md) | 37 点中 12 点的最小值区间全部落在容差内，21 点可排除，4 点未决。图 12 完全可分态 R=0.5 原图 0.33196772，下界 0.35230000，至少高 0.02033228。 | 原文未唯一指定损耗位置。结论限于输出端单臂假设和 ±0.02 容差。 | [`29bd3d8d`](https://github.com/wq19901103wq/quantum-paper-lab-public/commit/29bd3d8d86eb8f7d766f8c224293bfe44851d738) |
+| [Zen 等](../directions/qec/ZEN_SHARED_FIT_COMPARISON.md) | 原图系数 8.22 和 2.98，三个固定电路均不能共同解释。384 组候选中有 148 组可行。门序类 4 配 0xbb5e 恢复表时，两项差值均为 0。 | 权重由目标反推。未取得作者实际拟合权重，图 9b 稳定子基线未参与图 21 拟合。 | [`32619d3c`](https://github.com/wq19901103wq/quantum-paper-lab-public/commit/32619d3c36a2389963f4c85199a3e118d569cff8) |
+| [Meier、Eastin 与 Knill](../directions/qec/MEK_PREFIX_COST_COMPARISON.md) | 图 7 两种菜单的 13 个可见切换点都容许 p=0.01。表 I 的 AA 误差要求 p≤0.009881408，成本要求 p≥0.009955853，至少相差 0.000074445。 | 表 I 的 AA、AAAA 各自行内已不相容。图 7 定标和表格舍入分开判断，作者作图程序未知。 | [`d6581321`](https://github.com/wq19901103wq/quantum-paper-lab-public/commit/d65813216812aa3687c7d43ea84779842606d3c5) |
+| [Bennett 等](../directions/qec/BDSW_PARITY_COMPARISON.md) | 图 10 按原掩码测量 256 串，结果与正文点积相符 256/256。图 11 复原 256/256，最大保真度差 6.66×10⁻¹⁶。图注称 00,11,00,00 测得 1 后可保留，实算为 0。 | 图 10 的例子和正文定义冲突。图 18 门序与矩阵差异仍保留，未判整篇达标。 | [`1b710050`](https://github.com/wq19901103wq/quantum-paper-lab-public/commit/1b7100500b26d079ba3e388d6cd0b590f57f3518) |
+| [Fern 与 Whaley](../directions/qec/FERN_XZ_DEPTH_COMPARISON.md) | 原文 11.28061%，追加批算得 11.28051347%，差 −0.00009653 个百分点。标准误 0.00002956、插值变化 0.00000088 个百分点，均达到正文精度。 | 固定印数处的熵比 1 高 3.16 个本地标准误。两次阈值估计在三倍合并标准误内。退极化精度和双 Pauli 外码长仍有缺口。 | [`e046cfb7`](https://github.com/wq19901103wq/quantum-paper-lab-public/commit/e046cfb7eddfbd7491456ff10d9e5601a29d6625) |
+| [DiVincenzo 等](../directions/qec/CAT_OUTER_FLAG_COMPARISON.md) | 原文 3×5 阈值为 0.81112，按重量排序后删末位得到 0.811125707864，差 +0.000005707864，略超 0.000005。三种码长的两种漏位规则均超差。 | 两种规则只用于排查。没有依据认定作者实际丢失了记录，完整记录下的对照保持不变。 | [`f50b9cc4`](https://github.com/wq19901103wq/quantum-paper-lab-public/commit/f50b9cc4f81206684d0241e8e6e09b0b4d3ceb11) |
+| [Yan 等](../directions/qec/YAN_BP_EDGES_COMPARISON.md) | 码距 3、5 的 BP 加 OSD 原文为 2.05%、1.59%，本次 1.73267%、1.35067%，差 −0.31733、−0.23933 个百分点。BP 也超差。 | 作者给出电路错误拆分，未给出经典解码参数。把各边视为独立只用于判断差异，图 3a 和 500 万样本的 GNN 未改判。 | [`2047bfbd`](https://github.com/wq19901103wq/quantum-paper-lab-public/commit/2047bfbdc033cdd5739bfffd903aaa66c8d0810b) |
+| [Hu 等，GraphQEC](../directions/qec/GRAPHQEC_POOLED_FIT_COMPARISON.md) | 正文阈值为 0.005299，首发计数重算 0.005298725，差 −0.000000275。本地合并后为 0.005274648，差 −0.000024352，仍超差。 | 只更新码距 7、p=0.0045 的计数。此点对阈值的局部影响排第 36/40，不能用单点通过推断整条曲线达标。 | [`45bc4eaa`](https://github.com/wq19901103wq/quantum-paper-lab-public/commit/45bc4eaaddaea5c32cb95d9866e49b9c9052d8fe) |
+
+### 其余 8 篇的当前限制
+
+- [AtomFlow](../directions/rearrangement/ATOMFLOW_ROUTING_COMPARISON.md) 图 7 中心 320 格一致。作者序列与内侧优先序列在全板分别差 27、7 格。两次尝试都未找到能按顺序重放并匹配全板的 38 步动作，也未证明不可达。没有新增运行记录。
+- [Colmenarez 等](../directions/qec/COLMENAREZ_EXACT_COMPARISON.md)补图 S4 保留 361/362。剩余一点每百万次原图约 1.4，本地 2.95，差 +1.55。作者分母尚未确认。
+- [Shor 与 Smolin](../directions/qec/SHOR_RATE_BRACKETS_COMPARISON.md)表 II 零产率根通过 9/14。未确认作者的截断和取整规则。
+- [Duan 与 Kimble](../directions/control/DUAN_COMPARISON.md)五原子成功率原文 0.00019，按原式为 0.00017442，差 −0.00001558。
+- [Birnbaum 等](../directions/control/BIRNBAUM_QUANTIZATION_COMPARISON.md)补图 1 关联通过 386/386，透射通过 317/344。峰区仍有 27 个点超差。
+- [Boozer 等](../directions/control/BOOZER_POLARIZATION_COMPARISON.md)图 12c、d 的双偏振平均通过 2/99，原场参数和失谐设置尚未确认。
+- [Fujii 与 Nakajima](../directions/control/FUJII_SHARED_SETTINGS_COMPARISON.md)图 8 短时记忆整线通过 29/48，奇偶校验为 0/48。改读误差棒无法补齐差距。
+- [Bluvstein 等](../directions/qec/ED8A_JOINT_COMPARISON.md)扩展图 8a 缺原电路时序、匹配图和仿真预算，仍列缺少条件。公开实验数据的离线重算本轮无新增。
+
+## 08:30 前的结果与剩余问题
+
 12 月 18 日 07:00 前的续算为 9 篇已有部分成果的论文补充了 9 条记录。BDSW 补齐全部预共享串的振幅对照。Smith 与 Smolin、Fern 与 Whaley 分别扩展到 128 和 512 个码长。没有新增整篇或首次部分达标。
 
-## 本轮结果与剩余问题
 
 截至 08:30，本批 19 篇中完整复现 0 篇、部分复现 18 篇、正在运行 0 篇、缺少条件 1 篇。07:54 后有 12 篇增加了仿真或对照。未变更原判据。新达到原文数值的格子仍计入已有论文，完整和首次部分达标均未新增。
 
