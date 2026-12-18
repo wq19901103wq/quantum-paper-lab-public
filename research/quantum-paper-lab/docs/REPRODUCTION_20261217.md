@@ -1,12 +1,44 @@
 # 12 月 17 日这批论文的仿真对照
 
-截至 2026-12-18 07:54（北京时间），本批按论文 ID 去重，共 19 篇。范围从 Shor 与 Smolin 的条件态复算开始，包含接续的 GraphQEC 和 Yan。各篇已有的达标结果也保留在表内。全项目见[累计进度与逐篇清单](SIMULATION_PROGRESS.md)。
+截至 2026-12-18 08:30（北京时间），本批按论文 ID 去重，共 19 篇。范围从 Shor 与 Smolin 的条件态复算开始，包含接续的 GraphQEC 和 Yan。各篇已有的达标结果也保留在表内。全项目见[累计进度与逐篇清单](SIMULATION_PROGRESS.md)。
 
 按[四类定义](AGENT_GUIDE.md#论文复现进度分类)统计，差值取本次减原文。曲线沿用各篇协议的容差和分母。点击论文或实验名可查看原文位置、代码、输入、运行方法和逐点差值。提交号链接到包含该次结果的公开版本。
 
 12 月 18 日 07:00 前的续算为 9 篇已有部分成果的论文补充了 9 条记录。BDSW 补齐全部预共享串的振幅对照。Smith 与 Smolin、Fern 与 Whaley 分别扩展到 128 和 512 个码长。没有新增整篇或首次部分达标。
 
 ## 本轮结果与剩余问题
+
+截至 08:30，本批 19 篇中完整复现 0 篇、部分复现 18 篇、正在运行 0 篇、缺少条件 1 篇。07:54 后有 12 篇增加了仿真或对照。未变更原判据。新达到原文数值的格子仍计入已有论文，完整和首次部分达标均未新增。
+
+- **新增达标范围**　Jesse Fern 表 III 右列补齐五个有限层级，七位码第 5 至 7 级通过。第 3、4 级的三倍标准误都小于 0.0005 个百分点，点值仍超差。Fern、Kempe 等第 VII 节的 64 项操作在 7 个角度通过逐项和总和对照。
+- **按最终样本核对**　GraphQEC 表 1 的 19 个模拟值均与首发计数相容。BB144 网络每逻辑位每周期错误率原文 0.0000955，本次 0.0000949776，差 −0.0000005224。BB72 基线初稿漏计了追加的 32 万次，本表已用累计 40 万次。Yan 图 3a 的 Large MLP 复用全部 600 轮记录，码距 5 单靠更换选模轮次无法对齐。
+- **已修正的计算错误**　递归抽样换参数时须重建后验，已用网格逆序和各级首组重放核实。Birnbaum 的最近横移要比较峰两侧，Zen 的共同权重应在同一电路类内跨噪声点检验。具体差值、发现方法和修正见[复现经验](REPRODUCTION_DIAGNOSIS.md)。
+
+| 论文及复跑说明 | 原文对照与差值 | 未解决的问题 | 公开提交 |
+|---|---|---|---|
+| [Hu 等，GraphQEC](../directions/qec/GRAPHQEC_TABLE_JOINT_COMPARISON.md) | 19 项均与首发计数相容，12 组比较中网络都领先。BB144 基线相对网络的错误率倍数由首发 18.1911 到实算 19.5958，差 +1.4047。 | BB72 基线首批超差，加至 40 万次后相容。码距 7 两个基线的次序有变化。未重训或重建动态停机。 | [`f1b698da`](https://github.com/wq19901103wq/quantum-paper-lab-public/commit/f1b698da989641e098e126b3e03879a8070dce7d) |
+| [Fern 等，七位 CSS 码](../directions/qec/FERN_CSS_BRANCHES_COMPARISON.md) | 7 个角度共 448 个恢复项与测量分支一致，单项及总信道最大系数差均为 4.44×10⁻¹⁶，低于 2×10⁻¹²。 | 只覆盖物理 X 旋转。印数上下各移 10⁻⁷ 弧度未跨临界点。 | [`2812e1d8`](https://github.com/wq19901103wq/quantum-paper-lab-public/commit/2812e1d8565af942edef8b57666316d5fed8cffe) |
+| [Fern 与 Whaley](../directions/qec/FERN_INSET_GRID_COMPARISON.md) | 直接模型 35/58 点在半线宽内，散列 0/4、单层 0/12、级联 35/42。事后平滑候选符合 58/58，能同时取整的有 53/58。 | 平滑仅为几何诊断。仍有 23 个原模型偏差，作者绘图流程未确认。 | [`504e7382`](https://github.com/wq19901103wq/quantum-paper-lab-public/commit/504e7382cde43e97868481a6738b4f2d61bed351) |
+| [Bennett 等，五对纠错](../directions/qec/BDSW_CONVENTIONS_COMPARISON.md) | 24 种共同 Clifford 换基下相对迹均为 0，共同相位相等要求绝对值为 2。表 3 配表 1 恢复 16/16，按式 73 为 6/16，少 10 种。 | 固定原文门序和列标签。未确定作者使用的逻辑约定，式 77 的非辛问题仍在。 | [`533a8f94`](https://github.com/wq19901103wq/quantum-paper-lab-public/commit/533a8f94f0ab4d87ccf0b06c50d95a3cc2bf54a9) |
+| [Shor 与 Smolin](../directions/qec/SHOR_RATE_BRACKETS_COMPARISON.md) | 14 行中 9 行夹住连续根，k=6、8、9、11、13 排除四位小数舍入解释。k=6 的印数 0.8100，计算 0.809912830608，差 −0.000087169。 | 图 3 的零点顺序吻合。图框内首点有纵向差异，缺少作者采样和作图规则。 | [`73555d66`](https://github.com/wq19901103wq/quantum-paper-lab-public/commit/73555d661b85e68d841ecc1667a6cbe5cf604bd1) |
+| [Jesse Fern，自适应级联](../directions/qec/FERN_STEANE_JOINT_COMPARISON.md) | 74,448,896 棵树，5 格抽样精度均达标。第 5、6、7 级原文均取 6.270%，实算 6.27002038%、6.27042163%、6.27026970%，均通过。第 3、4 级高出 0.00091948、0.00065960 个百分点。 | 第 3、4 级点值超差。括号含义未确认，未推断无穷级，未重判表 IV。 | [`3fb7d68a`](https://github.com/wq19901103wq/quantum-paper-lab-public/commit/3fb7d68a1d55f93a4362895fe439b714cf48dae6) |
+| [Yan 等，图 3a 大网络](../directions/qec/YAN_SELECTION_BOUND_COMPARISON.md) | 原文 d3、d5 均值 1.676666%、7.516686%，实算 1.820000%、8.928000%，差 +0.143334、+1.411314 个百分点。各一百万种组合中同时符合均值和三次初始化范围的均为 0。 | 固定六条历史和 MWPM。d3 原均值合格，d5 均值超差，换轮次仍无法消除偏差。 | [`5ce03c04`](https://github.com/wq19901103wq/quantum-paper-lab-public/commit/5ce03c04604b444fa9d88b0574fceec351894fcc) |
+| [Zen 等](../directions/qec/ZEN_COEFFICIENTS_COMPARISON.md) | 原图系数 2.98 和 15.1，严格低噪声范围 2.488889 至 2.844444 和 12.586667 至 13.724444。73 类中 0 类能用同一组 20 点权重解释两个印数。 | 仅限已枚举电路和给定噪声点。图 21b 的网格 flag 系数相同，另一条基线不同。 | [`206d5045`](https://github.com/wq19901103wq/quantum-paper-lab-public/commit/206d50456cfd457690de8c126c59eaaf37216621) |
+| [Birnbaum 等](../directions/control/BIRNBAUM_QUANTIZATION_COMPARISON.md) | 原判据透射 317/344、关联 386/386。分段线性插值下，所有峰点及关联点保持顺序所需的最小最大横移为 0.000483483。 | 27 个峰点在原坐标仍超差。作者采样步长和量化精度未知。 | [`5c184237`](https://github.com/wq19901103wq/quantum-paper-lab-public/commit/5c18423717d785d792c81d0955e0b77d0a2c359b) |
+| [AtomFlow](../directions/rearrangement/ATOMFLOW_ROUTING_COMPARISON.md) | 图 7b 有 247 个原子，作者序列与内侧优先序列均为 252，差 +5。全板分别差 27、7 格，单靠删除至少仍差 11、1 格。 | 中心均吻合。结论限于固定动作和沿途删除，未确定作者的外围搬运动作。 | [`6f9f9248`](https://github.com/wq19901103wq/quantum-paper-lab-public/commit/6f9f9248b04ee467237eb3fe7031047b7d1d1c7d) |
+| [Lougovski 等](../directions/control/W_PRODUCT_POINTS_COMPARISON.md) | 补齐两种输入后，十二点中五点可排除、七点未决。图 11 的 R=0.6 原图 0.246453，全局下界 0.300000，差至少 +0.053547。 | 限于固定输出臂损耗。可行态给上界，未决点缺少足够紧的全局界。 | [`88546c34`](https://github.com/wq19901103wq/quantum-paper-lab-public/commit/88546c34d4b0b2b5a702692e713544041e1abf25) |
+| [Fujii 与 Nakajima](../directions/control/FUJII_SHARED_SETTINGS_COMPARISON.md) | 20 个本地实例一致，中栏与图 8 同时通过的短期记忆为 39/48、奇偶任务为 8/44，右栏对应为 8/8、2/8。 | 图 8 缺失的 4 个奇偶读数保留为空。作者随机实例未知，本地奇偶容量偏高。 | [`e0ecf034`](https://github.com/wq19901103wq/quantum-paper-lab-public/commit/e0ecf034afa3b7fab5dfcda69249dc39231ea5fb) |
+
+### 沿用前次结果的 7 篇
+
+- DiVincenzo 等的分块轴置换已在[猫码对照](../directions/qec/CAT_AXES_COMPARISON.md)覆盖。内三外五原文 0.81112，实算 0.809747905，差 −0.001372095。未重复登记。
+- Colmenarez 等的补图 S4 保留 361/362。剩余一点原图每百万次约 1.4，本地 2.95，差 +1.55。未取得可确认作者分母的新版输入。
+- Smith 与 Smolin 的图注和正文轴向不同，MEK 的印刷电路与公式不符。保留各自两套对照，作者作图设置未知。
+- Duan 与 Kimble 的五原子成功率仍低 0.00001558。Boozer 等图 14d 零时延仍低 0.640891，缺少原始场参数与失谐设置。
+- Bluvstein 扩展数据图 8a 仍缺原始电路时序及匹配配置。公开实验数据离线重算本轮无新增。
+
+## 07:54 前的结果与剩余问题
+
 
 12 月 18 日 07:00 以后，本批 18 篇补充了可复跑的对照。19 篇中仍有 18 篇部分复现，1 篇缺少条件。新增整篇和首次部分达标均为 0。下面概述主要变化，后表按论文列出原文、实算、偏差和公开版本。
 
