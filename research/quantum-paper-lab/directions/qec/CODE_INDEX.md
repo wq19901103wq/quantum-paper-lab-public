@@ -7853,6 +7853,50 @@ Key by level and noise, never by closeness to the printed threshold.
 
 
 
+## [fern_limit.py](scripts/fern_limit.py)
+
+Table III, finite repetition-code roots versus the infinite-length criterion.
+
+### `factors(p, c)`
+
+Return q, A and B squared using rational-safe channel probabilities.
+
+### `certificate(c)`
+
+Bounds use only rational operations, including the test on exp(13.6).
+
+### `central(n)`
+
+Probability of floor(n/2) under fair flips.
+
+### `scaled_x(n, q)`
+
+X entropy divided by B**n. Pair complementary weights about n/2.
+
+### `scaled_z(n, p, c)`
+
+(1-Z entropy) divided by A**n. Sum any unit-bias atom separately.
+
+### `log_ratio(n, p, c)`
+
+
+
+### `root(n, c, printed_line=False)`
+
+
+
+### `root.test(p)`
+
+
+
+### `compute()`
+
+
+
+### `main()`
+
+
+
 ## [fern_lower.py](scripts/fern_lower.py)
 
 Fern & Whaley, Tables V, VII, VIII. Sample the full finite cascades.

@@ -1691,6 +1691,8 @@ Fern 与 Whaley 第 7 页用物理熵为 1 固定输入，再算 5 in 16 的逻�
 
 ## 如何缩小枚举规模和证明边界
 
+**极限判据中的指数底相同，有限长度的系数仍会移动阈值。** Fern 与 Whaley 表 III 的两项条件信息都可能小到直接求和后看不出差别。提出指数因子并保留中央二项概率，按对数比求根，再用独立有理数界在印数两端判号。首版有理数核对误用了双 Pauli 通道的浮点零，已显式转为分数并测试全部六个端点。 [原文对照](../directions/qec/FERN_LIMIT_COMPARISON.md) · [逐项差值](../directions/qec/results/fern-limit-20261218/comparison.csv)
+
 **分开检验最后的显示精度和每轮中间取整。** MEK 表 I 的相邻成本至少按资源消耗倍数增长。若假设统一截断成本，AA 到 AAA 和 BAA 到 BAAA 都能用两格给出 0.1 的严格间隔。四舍五入允许整条 A 链有共同前缀，但不能据此认定该前缀来自论文规定的同一输入。 [原文对照](../directions/qec/MEK_JOINT_BOUND_COMPARISON.md) · [逐项差值](../directions/qec/results/mek-joint-bound-20261218/comparison.csv)
 
 **先核对联合分布，再按综合征求条件熵。** Smith 与 Smolin 的独立翻转样例初稿两条对角线的概率乘积为 0.0432 与 0.0072，实际相关。改用边缘概率 0.2 和 0.1 的乘积分布，加入独立性测试。把单次信道的 1−H 改为逐综合征的条件码率后，逐串与按重量合并结果相差至多 4.45×10⁻¹⁶。 [原文对照](../directions/qec/SMITH_JOINT_LAW_COMPARISON.md) · [逐项差值](../directions/qec/results/smith-joint-law-20261218/comparison.csv)
