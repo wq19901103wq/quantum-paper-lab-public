@@ -1,0 +1,47 @@
+{
+  "experiment": {
+    "id": "qec-smith-joint-law",
+    "direction": "qec",
+    "environment": ".venv",
+    "script": "scripts/smith_joint_law.py",
+    "scope": "第 2 页一般 Pauli 信道在码长 1 至 7 下的联合概率及条件相干信息。"
+  },
+  "date": "2026-12-18",
+  "status": "passed",
+  "status_scope": "execution",
+  "exit_code": 0,
+  "paper_id": "arxiv:quant-ph/0604107",
+  "paper_reproduced": false,
+  "scope": "第 2 页一般 Pauli 信道在码长 1 至 7 下的联合概率及条件相干信息。",
+  "result": "第 2 页联合概率原式的 3838 个非零整数系数与逐串枚举完全一致。三信道 1524 项数值比较的最大差为 1.39×10⁻¹⁶。",
+  "limitations": "图 2 的基线和拼接搜索仍按原判定。",
+  "python": "3.11.15",
+  "dependencies": "Python standard library",
+  "command": [
+    "python3",
+    "-B",
+    "scripts/smith_joint_law.py",
+    "--output",
+    "replay/smith-joint-law/metrics.json"
+  ],
+  "test_command": [
+    "python3",
+    "-B",
+    "-m",
+    "unittest",
+    "discover",
+    "-s",
+    "tests",
+    "-p",
+    "test_smith_joint_law.py"
+  ],
+  "reproduction_guide": "SMITH_JOINT_LAW_COMPARISON.md",
+  "sha256": {
+    "scripts/smith_joint_law.py": "38649b925718cc14cc3b0b8750bbe82676c0d7468adb1f4936d24a5f572b8c6f",
+    "tests/test_smith_joint_law.py": "addd7c02bb2505cd53f5bb84e720f2a487c9ffef2b5666b6602a3544cdce0cc6",
+    "results/smith-joint-law-20261218/comparison.csv": "e396dabce97edb60b0c83b3094596c1bee55da0989fa87af13113a8fadcb26fb",
+    "results/smith-joint-law-20261218/metrics.json": "9e379348be516a8592a6b257d2086b4d7e05a054bb0e10ceb0baa19c4354a6a4",
+    "results/smith-joint-law-20261218/protocol.md": "ffe4a538b9a6db115e55efb249d46a6e4b3484078b97f7a758f5292a916f256d"
+  },
+  "source_pdf_sha256": "7a15907271d31a6351c085bebc61c8902e4c574ddae186a211aa5d6ff40ac496"
+}

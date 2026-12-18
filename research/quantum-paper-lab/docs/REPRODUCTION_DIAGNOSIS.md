@@ -1683,6 +1683,8 @@ Fern 与 Whaley 第 7 页用物理熵为 1 固定输入，再算 5 in 16 的逻�
 
 ## 如何缩小枚举规模和证明边界
 
+**先核对联合分布，再按综合征求条件熵。** Smith 与 Smolin 的独立翻转样例初稿两条对角线的概率乘积为 0.0432 与 0.0072，实际相关。改用边缘概率 0.2 和 0.1 的乘积分布，加入独立性测试。把单次信道的 1−H 改为逐综合征的条件码率后，逐串与按重量合并结果相差至多 4.45×10⁻¹⁶。 [原文对照](../directions/qec/SMITH_JOINT_LAW_COMPARISON.md) · [逐项差值](../directions/qec/results/smith-joint-law-20261218/comparison.csv)
+
 **用不相交区间核对最少覆盖数。** 初稿计算下界时先按左端点选，嵌套区间里可能先取宽区间而低估。改按右端点并补嵌套测试。图 1 的 7 个单值和 3 个互不相交的多值区间给出下界 10，恰能覆盖全部 766 点。 [原文对照](../directions/qec/SMITH_PLOT_LENGTHS_COMPARISON.md) · [逐项差值](../directions/qec/results/smith-plot-lengths-20261218/comparison.csv)
 
 **检查单个门的改接，先列全同类门。** 初稿只改第 4 列，复查图 8b 第三块门序发现第 3 列还有一个 CZ。补上该列 9 个改接后，两列共用同一条原始线路，合计 19 条。六组矩阵分别比较均只剩第 4 列的同一解。 [原文对照](../directions/qec/MEK_CZ_LOCATION_COMPARISON.md) · [逐项差值](../directions/qec/results/mek-cz-location-20261218/comparison.csv)
