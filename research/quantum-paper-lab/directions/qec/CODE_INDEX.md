@@ -4187,6 +4187,30 @@ All closed solutions; an affine mixture has at most one interval.
 
 
 
+## [colmenarez_bridge_rate.py](scripts/colmenarez_bridge_rate.py)
+
+Independent logical-flip diagnostic for the rotated UEA Fig. 5a points.
+
+### `probability_interval(a, q, tolerance, physical_p)`
+
+Solve |a + (1-2a)*k*p - q| <= tolerance for k, with flip prob in [0,1].
+
+### `intersect(rows)`
+
+
+
+### `close(x, y)`
+
+
+
+### `analyze(source=SOURCE)`
+
+
+
+### `main()`
+
+
+
 ## [colmenarez_compare.py](scripts/colmenarez_compare.py)
 
 Read Colmenarez Fig. 5 from two PDFs and compare with fresh Z-state samples.

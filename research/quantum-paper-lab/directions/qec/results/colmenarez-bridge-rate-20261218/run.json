@@ -1,0 +1,50 @@
+{
+  "experiment": {
+    "id": "qec-colmenarez-bridge-rate",
+    "direction": "qec",
+    "environment": ".venv",
+    "script": "scripts/colmenarez_bridge_rate.py",
+    "scope": "图 5a 旋转 UEA 的 75 个位置，检验单次独立逻辑翻转能否解释桥接位物理噪声的效果。"
+  },
+  "date": "2026-12-18",
+  "status": "passed",
+  "status_scope": "execution",
+  "exit_code": 0,
+  "paper_id": "arxiv:2601.05113",
+  "paper_reproduced": false,
+  "scope": "图 5a 旋转 UEA 的 75 个位置，检验单次独立逻辑翻转能否解释桥接位物理噪声的效果。",
+  "result": "67 个可读点中，原电路符合 4 点，末端等概率逻辑翻转仅符合 3 点，额外桥接 X 仿真符合 67 点。码距 11、p=0.0719686 时原图 0.409249，逻辑翻转预测 0.385596，差 −0.023654。",
+  "limitations": "五种码距各自也没有共同的翻转倍率。额外桥接 X 是本地诊断，不能确定作者实际采用了它。",
+  "python": "3.11.15",
+  "dependencies": "Python standard library",
+  "command": [
+    "python3",
+    "-B",
+    "scripts/colmenarez_bridge_rate.py",
+    "--output",
+    "replay/colmenarez-bridge-rate/metrics.json"
+  ],
+  "test_command": [
+    "python3",
+    "-B",
+    "-m",
+    "unittest",
+    "discover",
+    "-s",
+    "tests",
+    "-p",
+    "test_colmenarez_bridge_rate.py"
+  ],
+  "reproduction_guide": "COLMENAREZ_BRIDGE_RATE_COMPARISON.md",
+  "sha256": {
+    "scripts/colmenarez_bridge_rate.py": "c68674bc02997742c2e456afc4a8e76111c1c058df136a37abe024100865b620",
+    "tests/test_colmenarez_bridge_rate.py": "21d4f2d300ae14407d88c4dbf335aec45c4655a0979bb317b1d1ede05b404593",
+    "results/colmenarez-bridge-rate-20261218/comparison.csv": "4c07fcb4489b0da55b7d7aac7f679ccef11d8a3e3482acf66a253d8ad6080b6d",
+    "results/colmenarez-bridge-rate-20261218/metrics.json": "5dd8508c27e9a3105d83912b00dc9b37f8694ed2a0ee239db629251aa38f8b23",
+    "results/colmenarez-bridge-rate-20261218/protocol.md": "c099c6466eaf6a0a9ff019fd386e5758936d7a59907db5ce19974907495ca724",
+    "results/colmenarez-fig5-20261213/comparison.csv": "ab5e14ccb8334450d988a24b25b75a104506c3077b45a9b40ede42e2e280fc08",
+    "results/colmenarez-fig5-20261213/metrics.json": "7bdea6fd8962a6e33dfc15eda144557daf28bbf9a97607d2f91aa92211f21be0",
+    "results/colmenarez-fig5-20261213/diagnostic.csv": "2849601a78e498736e7c300959f84aa43105c70e02651890b8897ace34a603d4",
+    "results/colmenarez-fig5-20261213/diagnostic.json": "ac89cce104ad54de26068b231210e60bce2ddafb2a250528cbf76a2960d8f114"
+  }
+}

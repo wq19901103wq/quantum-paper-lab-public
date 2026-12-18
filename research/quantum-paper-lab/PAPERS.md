@@ -1,6 +1,6 @@
 # 逐篇实现清单
 
-共 70 篇，727 项运行记录（含本地模拟与分析）；完整复现 5 篇。
+共 70 篇，728 项运行记录（含本地模拟与分析）；完整复现 5 篇。
 
 查跨方向的论文、方法和原文，可打开 [AI × 量子计算逐篇书目](docs/AI_QUANTUM_PAPERS.md)。本表按实现登记统计。
 
@@ -13,7 +13,7 @@
 | [原子重排](directions/rearrangement/PAPERS.md) | 10 | 90 项运行记录；完整复现 0 篇 |
 | [成像、光镊生成与读出](directions/imaging-readout/PAPERS.md) | 7 | 48 项运行记录；完整复现 0 篇 |
 | [实验控制与自动优化](directions/control/PAPERS.md) | 28 | 237 项运行记录；完整复现 1 篇 |
-| [纠错与神经解码](directions/qec/PAPERS.md) | 23 | 339 项运行记录；完整复现 4 篇 |
+| [纠错与神经解码](directions/qec/PAPERS.md) | 23 | 340 项运行记录；完整复现 4 篇 |
 | [编译与调度](directions/compilation/PAPERS.md) | 2 | 13 项运行记录；完整复现 0 篇 |
 
 状态分布：
@@ -389,6 +389,7 @@
 - [Colmenarez 等图 5 与补图 S4](directions/qec/results/colmenarez-basis-20261215/metrics.json)：Z 基有 64/370 点超差，X 基有 2/362 点超差。旋转布局加桥接噪声后 Z 基 67/67 点相容。 限制：额外噪声是本地诊断，X 基未做相同改动。
 - [Colmenarez 加态：三种编码中逐点最低者](directions/qec/results/colmenarez-best-20261218/metrics.json)：150 组中有 109 组读数齐全，两版均为 UE 错误率最低，本地一致 109/109。最差的 S4 最低率读数 0.14666052，本地 0.14725750，差 +0.00059698。 限制：41 组缺图值，其中 22 组三者皆缺。全体原图单点仍通过 360/362，排序一致不消除数值偏差。
 - [表面码图 5a 的桥接位噪声](directions/qec/results/colmenarez-bridge-20261215/metrics.json)：旋转 UEA 的原电路有 4/67 点达标。按整次试验选择电路，额外噪声分支至少要占 97.40% 才能覆盖 67 个可读点。 限制：混合区间只针对两组既有计数。作者作图电路和另 8 个点仍无法确定。
+- [图 5a 旋转 UEA：单次独立逻辑翻转诊断](directions/qec/results/colmenarez-bridge-rate-20261218/metrics.json)：67 个可读点中，原电路符合 4 点，末端等概率逻辑翻转仅符合 3 点，额外桥接 X 仿真符合 67 点。码距 11、p=0.0719686 时原图 0.409249，逻辑翻转预测 0.385596，差 −0.023654。 限制：五种码距各自也没有共同的翻转倍率。额外桥接 X 是本地诊断，不能确定作者实际采用了它。
 - [Colmenarez 等图 5 加态的采样次数](directions/qec/results/colmenarez-counts-20261215/metrics.json)：原仿真仍通过 360/362 点。假设坐标相对误差至多万分之一，362 点同时兼容千万次一倍标准误和四千万次两倍标准误。 限制：作者采样次数与区间倍数无法分别确认。
 - [Colmenarez 加态相邻码距曲线交点](directions/qec/results/colmenarez-crossings-20261218/metrics.json)：两个版本各 24 组原图和固定双批曲线均有交点。非旋转 UE 码距 9 至 11 的交点从图上约 0.0717286 移到 0.0720148，差 +0.0002862。 限制：交点是读图诊断。固定双批通过 360/362，未纳入选择性追样。
 - [Colmenarez 补图 S4 的剩余偏差与匹配图边权](directions/qec/results/colmenarez-dem-20261218/metrics.json)：索引 5 原图每百万次 1.4000 个错误，原方法 2.9500，差 +1.5500。改权重为 2.8333，差 +1.4334，均超出 1.2151 的容差。相邻两点仍通过。 限制：重放已有 8,000 万次，不增加独立样本。分解方式只用于排查，作者实际作图版本和试次分母未知。
