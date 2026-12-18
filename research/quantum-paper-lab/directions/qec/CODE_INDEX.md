@@ -9702,6 +9702,34 @@ Decompose Table 1 BB-code logical-bit error ratios (stdlib only).
 
 
 
+## [graphqec_bb_subsets.py](scripts/graphqec_bb_subsets.py)
+
+Exhaust common arbitrary p-point deletions under the published BB selection.
+
+### `fit(points)`
+
+
+
+### `threshold(low, high)`
+
+
+
+### `load(path=INPUT)`
+
+
+
+### `evaluate(groups, ps, keep)`
+
+
+
+### `scan(groups, ps)`
+
+
+
+### `main()`
+
+
+
 ## [graphqec_bb_thresholds.py](scripts/graphqec_bb_thresholds.py)
 
 Recompute published BB thresholds and scan common contiguous p windows.
