@@ -1,0 +1,50 @@
+{
+  "experiment": {
+    "id": "qec-fern-steane-joint",
+    "direction": "qec",
+    "environment": ".venv",
+    "script": "scripts/fern_steane_joint.py",
+    "scope": "Jesse Fern 表 III 右列七位 Steane 码联合退极化条件熵根，第 3 至 7 级。"
+  },
+  "date": "2026-12-18",
+  "status": "passed",
+  "status_scope": "execution",
+  "exit_code": 0,
+  "paper_id": "arxiv:quant-ph/0703258",
+  "paper_reproduced": false,
+  "scope": "Jesse Fern 表 III 右列七位 Steane 码联合退极化条件熵根，第 3 至 7 级。",
+  "result": "74,448,896 棵树，5 格抽样精度均达标。第 5、6、7 级原文均取 6.270%，实算 6.27002038%、6.27042163%、6.27026970%，均通过。第 3、4 级高出 0.00091948、0.00065960 个百分点。",
+  "limitations": "第 3、4 级点值超差。括号含义未确认，未推断无穷级，未重判表 IV。",
+  "python": "3.11.15",
+  "dependencies": "Python 3.11 standard library, C++17 for fresh samples",
+  "command": [
+    "python3",
+    "-B",
+    "scripts/fern_steane_joint.py",
+    "--output",
+    "replay/fern-steane-joint/metrics.json"
+  ],
+  "test_command": [
+    "python3",
+    "-B",
+    "-m",
+    "unittest",
+    "discover",
+    "-s",
+    "tests",
+    "-p",
+    "test_fern_steane_joint.py"
+  ],
+  "reproduction_guide": "FERN_STEANE_JOINT_COMPARISON.md",
+  "sha256": {
+    "scripts/fern_steane_joint.py": "9502b3cde4edce032bd9d12709ab85b4297c535ad6029bb59561d2ee377f6cc1",
+    "tests/test_fern_steane_joint.py": "68b0f8b1af19f6a8e8666ac9bc4d0aead884f30c63a3d73b0d7d6652ecc68bb9",
+    "results/fern-steane-joint-20261218/batches.json": "7977b3240a3f6ac6f05c12dcbfeddea1eff2e51e8796996b5ecb5f8a28d73fcf",
+    "results/fern-steane-joint-20261218/comparison.csv": "de33c67b42a1155ccc78b081f030cdac1195a4e27e535928ab0596525b8d5dec",
+    "results/fern-steane-joint-20261218/metrics.json": "ef7f1eafc30795d151d9fa5d63863867e842afc850a3b11e75d6c385ef83daad",
+    "results/fern-steane-joint-20261218/protocol.md": "2daaf80624b0f01f095bffb1f058c04178ae76880254474664bc190c380c06a4",
+    "scripts/fern_steane_joint.cpp": "5783a505f7269b894ff32b0bfb032623a51a6453110e3fd6b972ba060274ff3e",
+    "scripts/fern_adaptive.py": "1417ac53ce95de84920fee8df856f511c64b16f16fbe3a39d91e783a3a6d8f16"
+  },
+  "source_pdf_sha256": "130d10b0f7868fdf5469e84bccae78abd52acf45024139aab4b2da0d8baddda0"
+}

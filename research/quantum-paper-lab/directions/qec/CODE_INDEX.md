@@ -8055,6 +8055,46 @@ Fern Table IV, independent binary axes, levels 4 through 7.
 
 
 
+## [fern_steane_joint.py](scripts/fern_steane_joint.py)
+
+Steane table III levels 1-7 joint Pauli Monte Carlo.
+
+### `combine(rows)`
+
+
+
+### `sectors(ps)`
+
+
+
+### `sample(exe, level, config, threads)`
+
+
+
+### `regression(exe)`
+
+
+
+### `parse(raw, config)`
+
+
+
+### `root(ps, ys)`
+
+
+
+### `analyze(level, batch)`
+
+
+
+### `compile_engine(exe)`
+
+
+
+### `main()`
+
+
+
 ## [fern_syndrome.py](scripts/fern_syndrome.py)
 
 Exact Fern–Whaley page-4 examples; Python standard library only.

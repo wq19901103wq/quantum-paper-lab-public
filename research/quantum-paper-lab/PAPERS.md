@@ -1,6 +1,6 @@
 # 逐篇实现清单
 
-共 70 篇，661 项运行记录（含本地模拟与分析）；完整复现 5 篇。
+共 70 篇，662 项运行记录（含本地模拟与分析）；完整复现 5 篇。
 
 查跨方向的论文、方法和原文，可打开 [AI × 量子计算逐篇书目](docs/AI_QUANTUM_PAPERS.md)。本表按实现登记统计。
 
@@ -13,7 +13,7 @@
 | [原子重排](directions/rearrangement/PAPERS.md) | 10 | 87 项运行记录；完整复现 0 篇 |
 | [成像、光镊生成与读出](directions/imaging-readout/PAPERS.md) | 7 | 48 项运行记录；完整复现 0 篇 |
 | [实验控制与自动优化](directions/control/PAPERS.md) | 28 | 226 项运行记录；完整复现 1 篇 |
-| [纠错与神经解码](directions/qec/PAPERS.md) | 23 | 287 项运行记录；完整复现 4 篇 |
+| [纠错与神经解码](directions/qec/PAPERS.md) | 23 | 288 项运行记录；完整复现 4 篇 |
 | [编译与调度](directions/compilation/PAPERS.md) | 2 | 13 项运行记录；完整复现 0 篇 |
 
 状态分布：
@@ -450,6 +450,7 @@
 - [Fern 表 IV 的 [[7,1,3]] 单轴阈值](directions/qec/results/fern-steane-bits-20261217/metrics.json)：四级全部达标。第三级 10.9599601207%，原文 10.960(0)%，差 −0.0000398793 个百分点。 限制：每点枚举 82479160 个代表。夹根半宽约 0.000001 个百分点，双精度求熵，未作区间算术证明。
 - [Steane 码两级自级联的重量四错误](directions/qec/results/fern-steane-distance-20261217/metrics.json)：重量四共 17,161,956 串，逐层解码漏掉 287,091 串。联合码距算得 9，重量不超过四时无联合综合征逻辑冲突，与原文定性结论相符。 限制：原文没有报告个数。此处固定七位 CSS 码并独立恢复 X 和 Z，未引入测量噪声。
 - [Fern 表 IV 的 Steane 码第 4 至 7 级](directions/qec/results/fern-steane-high-20261217/metrics.json)：第 4、5 级达标。第 6、7 级分别比原文括号前的数高 0.000698 和 0.000983 个百分点。 限制：共 12 个独立批次，批内三点共享随机数。三倍标准误单独判断，不保证整个区间在容差内。
+- [Jesse Fern 表 III 七位 Steane 码第 3 至 7 级](directions/qec/results/fern-steane-joint-20261218/metrics.json)：74,448,896 棵树，5 格抽样精度均达标。第 5、6、7 级原文均取 6.270%，实算 6.27002038%、6.27042163%、6.27026970%，均通过。第 3、4 级高出 0.00091948、0.00065960 个百分点。 限制：第 3、4 级点值超差。括号含义未确认，未推断无穷级，未重判表 IV。
 - [Fern–Whaley 第 4 页综合征两例](directions/qec/results/fern-syndrome-20261217/metrics.json)：合成恢复 IIIXIY 与原文相同。16 个双比特串给出 8p−16p²，四点差均为零。两种解码对 4,096 个六位串全部一致。 限制：范围限于两个解析例子。概率点和全枚举交叉比较由本地选取，不涉及表中阈值。
 - [Fern 表 III 五比特码第三级的临界噪声](directions/qec/results/fern-third-20261217/metrics.json)：表 III 五比特码第三级为 6.298509244812%，原表 6.29850925%，低 5.1878164×10⁻⁹ 个百分点，略超差。 限制：第三级印数的舍入区间可排除。双重舍入和有限精度二分均可解释末位，作者实际算法未确认。
 - [Fern 与 Whaley，双 Pauli 噪声下的级联码](directions/qec/results/fern-two-pauli-20261217/metrics.json)：表 VII 双 Pauli 列前三行均达标。5 in 74 的阈值为 11.394252141218%，图 4 通过 2/50 点。 限制：图 4 峰位一致，峰高与表 VII 相差约 18.83 个线宽。搜索范围限于外码长 51 至 100。
