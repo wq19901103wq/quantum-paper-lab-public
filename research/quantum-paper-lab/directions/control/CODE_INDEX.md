@@ -376,6 +376,46 @@ No fitting, translation, interpolation or choice of signs by agreement.
 
 
 
+## [birnbaum_symmetry.py](scripts/birnbaum_symmetry.py)
+
+Test reflection symmetry and a common zero-centered detuning grid.
+
+### `clipped_abs(intervals)`
+
+
+
+### `merge(pieces)`
+
+
+
+### `edges_for(left, right)`
+
+
+
+### `match_edges(edges, width, radius, strict=True)`
+
+Minimal last node for each cardinality and right prefix, with back pointers.
+
+### `max_matching(left, right, radius=math.inf)`
+
+
+
+### `optimize(left, right)`
+
+
+
+### `analyze(series, curve, tol)`
+
+
+
+### `calculate()`
+
+
+
+### `main()`
+
+
+
 ## [birnbaum_timing.py](scripts/birnbaum_timing.py)
 
 Affine timing diagnosis of the archived Fig. 6 polyline; stdlib only.

@@ -1,0 +1,50 @@
+{
+  "experiment": {
+    "id": "control-birnbaum-symmetry",
+    "direction": "control",
+    "environment": ".deps/bk98",
+    "script": "scripts/birnbaum_symmetry.py",
+    "scope": "补图 1 黑虚线 zz 的镜像取样与峰区横移。"
+  },
+  "date": "2026-12-18",
+  "status": "passed",
+  "status_scope": "execution",
+  "exit_code": 0,
+  "paper_id": "doi:10.1038/nature03804",
+  "paper_reproduced": false,
+  "scope": "补图 1 黑虚线 zz 的镜像取样与峰区横移。",
+  "result": "原坐标透射 317/344，关联 386/386，变化均为 0。若要求共用严格递增的镜像节点，72 个透射峰区顶点最多配成 8 对，386 个关联顶点最多配成 157 对。",
+  "limitations": "按截断 4 的归档曲线分段插值，两项单独配对。原始采样位置未知，不能据此认定作者使用了特定网格。",
+  "python": "3.11.15",
+  "dependencies": "Python standard library",
+  "command": [
+    "python3",
+    "-B",
+    "scripts/birnbaum_symmetry.py",
+    "--output",
+    "replay/birnbaum-symmetry/metrics.json"
+  ],
+  "test_command": [
+    "python3",
+    "-B",
+    "-m",
+    "unittest",
+    "discover",
+    "-s",
+    "tests",
+    "-p",
+    "test_birnbaum_symmetry.py"
+  ],
+  "reproduction_guide": "BIRNBAUM_SYMMETRY_COMPARISON.md",
+  "sha256": {
+    "scripts/birnbaum_symmetry.py": "9d0d657a9816ee8e6626e74282ac75bb6a19cc212ff8690fb8d9cb9b24e298c2",
+    "tests/test_birnbaum_symmetry.py": "49914d9a457dc3784cd5b9ab7795a3fbe2b4c0102f0bd4563761ab302ba047e2",
+    "results/birnbaum-symmetry-20261218/comparison.csv": "976ef3a1dd7b925013c02b7e33af5324fdf7271d157561dff95f82f317cf03ad",
+    "results/birnbaum-symmetry-20261218/metrics.json": "4d0ded23779ea94438cf62cebd27d5535619fcc52a6b2fdd20a61f748b7edef2",
+    "results/birnbaum-symmetry-20261218/protocol.md": "02df68bec3bb9e08505a69c31acaa1db76a18a6e7a47c87db6273813bfbed213",
+    "scripts/birnbaum_quantization.py": "90321b297938dbd63802bd551fedb19bcc02fa7e1f1e34e48f064e7c379444eb",
+    "results/birnbaum-zz-20261215/reference.csv": "2bf0085584f3a3eb4aad7d02d7e80cd7d9225f1ef23f5c04e460567d087ead6e",
+    "results/birnbaum-grid-20261217/peaks.csv": "ed61d16e153ee270287cb9f8001ea0303c6adb968c80a4bf8fe2b3f237a76ee2",
+    "results/birnbaum-zz-20261215/states.csv": "44dd825ef2036034450a13998c4d361da6e6a70418572deae3142432159ff9d1"
+  }
+}
