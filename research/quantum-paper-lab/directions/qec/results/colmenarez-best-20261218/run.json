@@ -1,0 +1,50 @@
+{
+  "experiment": {
+    "id": "qec-colmenarez-best",
+    "direction": "qec",
+    "environment": ".venv",
+    "script": "scripts/colmenarez_best.py",
+    "scope": "在原图和固定双批的加态网格上逐组比较三种编码，分别保留预印本图 5 与期刊 S4。"
+  },
+  "date": "2026-12-18",
+  "status": "passed",
+  "status_scope": "execution",
+  "exit_code": 0,
+  "paper_id": "arxiv:2601.05113",
+  "paper_reproduced": false,
+  "scope": "在原图和固定双批的加态网格上逐组比较三种编码，分别保留预印本图 5 与期刊 S4。",
+  "result": "150 组中有 109 组读数齐全，两版均为 UE 错误率最低，本地一致 109/109。最差的 S4 最低率读数 0.14666052，本地 0.14725750，差 +0.00059698。",
+  "limitations": "41 组缺图值，其中 22 组三者皆缺。全体原图单点仍通过 360/362，排序一致不消除数值偏差。",
+  "python": "3.11.15",
+  "dependencies": "Python standard library",
+  "command": [
+    "python3",
+    "-B",
+    "scripts/colmenarez_best.py",
+    "--output",
+    "replay/colmenarez-best/metrics.json"
+  ],
+  "test_command": [
+    "python3",
+    "-B",
+    "-m",
+    "unittest",
+    "discover",
+    "-s",
+    "tests",
+    "-p",
+    "test_colmenarez_best.py"
+  ],
+  "reproduction_guide": "COLMENAREZ_BEST_COMPARISON.md",
+  "sha256": {
+    "scripts/colmenarez_best.py": "dddb3869b0c6aa07c743f15aaf5669e4a82e13b1f608d77ee28dff9e9ada70c9",
+    "tests/test_colmenarez_best.py": "bc4e8f824305d1c0959fc628eebf6fa5018aee4241bfc82e35766061ba00e462",
+    "results/colmenarez-best-20261218/comparison.csv": "31e49ad2f9d8f2ff3fe920e6882e7b4dd824aab240a3a563388e679d72f007d7",
+    "results/colmenarez-best-20261218/metrics.json": "043dbc5cc848164ab25fe5e3fe45db79fd0314883797b0f173830b710a0f9aac",
+    "results/colmenarez-best-20261218/protocol.md": "7c9521c9b91f2cdd00932eed2c943309318eac1041a284bc290956f594034edf",
+    "results/colmenarez-layout-20261218/comparison.csv": "557cf76014080b9f3e82756a2eced64235abb79771e622d27f816b194f5731a5",
+    "results/colmenarez-plus-20261215/comparison.csv": "a0a46a8d7997f4a52b582adad9562af6d189d89170e2ecda4220a15414a134b2",
+    "results/colmenarez-mirror-20261215/s4.csv": "582cdbbed75a4849129c8f8c8a3174a09bba25b309432f8e7472bed285eabc66",
+    "results/colmenarez-exact-20261217/comparison.csv": "ae76503f9addd66ce1c35d42bcf7165bcef3c899f35cdf739e6d18afc978bb66"
+  }
+}
