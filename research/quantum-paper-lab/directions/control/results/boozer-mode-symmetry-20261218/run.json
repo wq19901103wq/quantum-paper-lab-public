@@ -1,0 +1,53 @@
+{
+  "experiment": {
+    "id": "control-boozer-mode-symmetry",
+    "direction": "control",
+    "environment": ".deps/bk98",
+    "script": "scripts/boozer_mode_symmetry.py",
+    "scope": "图 12c、d 的双模稳态相干项、对称性与无损偏振投影的可达范围。"
+  },
+  "date": "2026-12-18",
+  "status": "passed",
+  "status_scope": "execution",
+  "exit_code": 0,
+  "paper_id": "doi:10.1103/PhysRevA.70.023814",
+  "paper_reproduced": false,
+  "scope": "图 12c、d 的双模稳态相干项、对称性与无损偏振投影的可达范围。",
+  "result": "图 12c、d 原模型通过 2/99。即使逐点选择无损偏振投影，97 个非零点仍超差。两面板最大偏差处的理论最低光子数为 0.01545628、0.02157247，比原图高 0.01112501、0.01706211。",
+  "limitations": "结论只针对固定的共振模型，未证明稳态唯一性，未排除损耗与驱动约定差异。",
+  "python": "3.11.15",
+  "dependencies": "Python standard library for replay. NumPy 1.26.4 and SciPy 1.12.0 for steady states and tests",
+  "command": [
+    "python3",
+    "-B",
+    "scripts/boozer_mode_symmetry.py",
+    "--output",
+    "replay/boozer-mode-symmetry/metrics.json"
+  ],
+  "test_command": [
+    "python3",
+    "-B",
+    "-m",
+    "unittest",
+    "discover",
+    "-s",
+    "tests",
+    "-p",
+    "test_boozer_mode_symmetry.py"
+  ],
+  "reproduction_guide": "BOOZER_MODE_SYMMETRY_COMPARISON.md",
+  "sha256": {
+    "scripts/boozer_mode_symmetry.py": "26efff4129f40f8ef9cb1fa800c337899547df5a67218a5e8b32af5a58a15ba9",
+    "tests/test_boozer_mode_symmetry.py": "92635f23e021621c1d1822b8eb8d3c79f66da922ce005d5252191d0a69dd2d74",
+    "results/boozer-mode-symmetry-20261218/coherence.json": "0d25ad534d220509bc927b76cb21188ffd838e3312ab924dbc267b01c13b85d2",
+    "results/boozer-mode-symmetry-20261218/comparison.csv": "33e7691f2747ad3b992ac8eea1e6a8fe276780cabc1bf5ba49095dee9b4c11ac",
+    "results/boozer-mode-symmetry-20261218/metrics.json": "2875ce912c7bbef20e8bdd29b82329c8a660e872ea221c0ba42aeff09736fb9a",
+    "results/boozer-mode-symmetry-20261218/protocol.md": "0f3f8a0fa97d26d1658717dcf61fc775bc4266a2239aeba194d89eaa2c0ef75e",
+    "scripts/boozer_dark.py": "d3e69554b81e84f5bd9f7f6f40651a9c151a95112caec39f084c599e826b9c39",
+    "scripts/boozer_modes.py": "ff8bb6596c916f975160de98c8175f4cdf4eff6880cd459d7f41bfcb84a2ab41",
+    "scripts/boozer_recycling.py": "d449f22ac2ef3cf2277bfcdf44124d7ad1aa76cc5d97d3bcbf2c79619211eb02",
+    "scripts/boozer_laser.py": "9b845b5a37aed3285bb329638c9a3c02b5e3a05b435d400d9d4a368905a6ad01",
+    "results/boozer-modes-20261216/comparison.csv": "78aa328ca818493ac54ce372683cf756f5844b1d3ab435d388b5a1510120ffbf",
+    "results/boozer-coherence-20261218/comparison.csv": "48e4b5dcc1d83f61c0659b735d27a5b0fa229aeca88bdf4a4e60b9826664496a"
+  }
+}
