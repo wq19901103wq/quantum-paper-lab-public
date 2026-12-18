@@ -1,0 +1,51 @@
+{
+  "experiment": {
+    "id": "qec-fern-two-depths",
+    "direction": "qec",
+    "environment": ".venv",
+    "script": "scripts/fern_two_depths.py",
+    "scope": "第 IX 节双 Pauli 信道，求五位码第 3 至 7 级条件熵等于 1 的根及相应物理熵。"
+  },
+  "date": "2026-12-18",
+  "status": "passed",
+  "status_scope": "execution",
+  "exit_code": 0,
+  "paper_id": "arxiv:quant-ph/0703258",
+  "paper_reproduced": false,
+  "scope": "第 IX 节双 Pauli 信道，求五位码第 3 至 7 级条件熵等于 1 的根及相应物理熵。",
+  "result": "4,063,232 棵树得到 0.99319848 至 0.99335431 比特，比原文约 0.993 高 0.00019848 至 0.00035431。五级的差值及三倍标准误均小于 0.0005 比特。",
+  "limitations": "原文给的是极限近似值。第 3 至 7 级只判断有限深度，未推断无穷级。",
+  "python": "3.11.15",
+  "dependencies": "Python 3.11 standard library and C++17 for sampling and replay tests",
+  "command": [
+    "python3",
+    "-B",
+    "scripts/fern_two_depths.py",
+    "--output",
+    "replay/fern-two-depths/metrics.json"
+  ],
+  "test_command": [
+    "python3",
+    "-B",
+    "-m",
+    "unittest",
+    "discover",
+    "-s",
+    "tests",
+    "-p",
+    "test_fern_two_depths.py"
+  ],
+  "reproduction_guide": "FERN_TWO_DEPTHS_COMPARISON.md",
+  "sha256": {
+    "scripts/fern_two_depths.py": "f774fa685f76678296b122c0355fc7182654dc3581e00e95e23389fa589163e7",
+    "tests/test_fern_two_depths.py": "5f0915251020e657b31c78cdcbad1ce7cd3b4574674a7b01b66353c03134e850",
+    "results/fern-two-depths-20261218/batches.json": "4cc6719820443e5928e173f9d1d568e6e7cfcd64453ab31393620f2bcd0ff0a6",
+    "results/fern-two-depths-20261218/comparison.csv": "1bec66e1d2a4739a7bee68d79ad17d66f08ca3e195066b4c887e430f85c9b5d2",
+    "results/fern-two-depths-20261218/metrics.json": "8655fd610c8146f633e46249718c275785f1bb009858aa5cee1017bdf694fe0a",
+    "results/fern-two-depths-20261218/protocol.md": "3c481c51a93b2318408f1089d9b178f980ca8ea4b3f1f8c22fbabba5ebd71e2a",
+    "scripts/fern_two_depths.cpp": "038b560583c459d8b9b92d8a452e1876e2988d7473d60463a7d15e7f07e5d5df",
+    "scripts/fern_five_two.py": "e24e7e71aedcecb9dffa9b99a442ed21a257c2d240500e068aa5b6c735310c23",
+    "scripts/fern_adaptive.py": "1417ac53ce95de84920fee8df856f511c64b16f16fbe3a39d91e783a3a6d8f16"
+  },
+  "source_pdf_sha256": "130d10b0f7868fdf5469e84bccae78abd52acf45024139aab4b2da0d8baddda0"
+}

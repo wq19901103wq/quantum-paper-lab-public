@@ -8291,6 +8291,42 @@ Post-hoc display hypotheses on all eleven distinct roots, including hashing.
 
 
 
+## [fern_two_depths.py](scripts/fern_two_depths.py)
+
+Finite-depth dual-Pauli thresholds for Fern's five-qubit code.
+
+### `build(binary)`
+
+
+
+### `sample(level, groups, per_group, seed, binary)`
+
+
+
+### `interpolate_root(rows, groups, omit=None)`
+
+
+
+### `jackknife(rows, groups)`
+
+
+
+### `budget(lev)`
+
+
+
+### `validate(rows, groups, per)`
+
+
+
+### `calculate(groups=32, per_group=None, level=None, seed=20261218, binary=None, archive=None)`
+
+
+
+### `main()`
+
+
+
 ## [fern_two_pauli.py](scripts/fern_two_pauli.py)
 
 Fern--Whaley Fig. 4 and Table VII two-Pauli thresholds, without sampling.
