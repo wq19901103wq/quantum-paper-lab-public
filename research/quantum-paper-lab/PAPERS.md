@@ -1,6 +1,6 @@
 # 逐篇实现清单
 
-共 70 篇，723 项运行记录（含本地模拟与分析）；完整复现 5 篇。
+共 70 篇，724 项运行记录（含本地模拟与分析）；完整复现 5 篇。
 
 查跨方向的论文、方法和原文，可打开 [AI × 量子计算逐篇书目](docs/AI_QUANTUM_PAPERS.md)。本表按实现登记统计。
 
@@ -13,7 +13,7 @@
 | [原子重排](directions/rearrangement/PAPERS.md) | 10 | 90 项运行记录；完整复现 0 篇 |
 | [成像、光镊生成与读出](directions/imaging-readout/PAPERS.md) | 7 | 48 项运行记录；完整复现 0 篇 |
 | [实验控制与自动优化](directions/control/PAPERS.md) | 28 | 237 项运行记录；完整复现 1 篇 |
-| [纠错与神经解码](directions/qec/PAPERS.md) | 23 | 335 项运行记录；完整复现 4 篇 |
+| [纠错与神经解码](directions/qec/PAPERS.md) | 23 | 336 项运行记录；完整复现 4 篇 |
 | [编译与调度](directions/compilation/PAPERS.md) | 2 | 13 项运行记录；完整复现 0 篇 |
 
 状态分布：
@@ -353,6 +353,7 @@
 - [BDSW 五对码的坐标和逻辑基](directions/qec/results/bdsw-frames-20261216/metrics.json)：五个位置各做一次 Hadamard 变换，原有的 360 个成功判定差异降为零，综合征和逻辑轴也全部吻合。 限制：印刷矩阵的两处差异和原文码字换列仍在。
 - [Bennett 等的纠缠提纯与单向 hashing](directions/qec/results/bdsw-hashing-20261214/metrics.json)：图 7–9 的 731 个有效点均在半线宽内，单向 hashing 阈值为 0.810710375。表 1、2、4 共 80 项和附录 40 项全部吻合。F = 5/8 时 DM 净率为 0.004570055，高于原文下界 0.00457。 限制：生成纠缠为 0.117619，与正文 0.117 相差 0.000619，超过 0.0005。本次只做解析构造，四态数值优化另见 qec-bdsw-search。
 - [BDSW 图 18 的逻辑列与相干恢复](directions/qec/results/bdsw-logical-20261216/metrics.json)：16 个非零分支保留相同的逻辑 X，纠缠保真度为 0。补一次固定 X 后，信道与相干检查误差小于 10⁻¹²。 限制：补充纠正不能消除固定标签下的 0.25 振幅差，原矩阵的两处偏差仍在。
+- [图 18 两种恢复的逻辑纠缠保真度](directions/qec/results/bdsw-optimal-recovery-20261218/metrics.json)：无错与单错应恢复 16 种。表 1 恢复 16 种，式 (73) 仅 6 种，差 −10。固定测量、独立 Werner 输入且 1/2 ≤ F < 1 时，表 1 达到逐综合征最优，式 (73) 严格较低。 限制：全区间上界是本地推导。恢复顺序的矛盾仍在，不能推定作者实际用法。
 - [BDSW 图 10、11 的有限串奇偶测量与剩余态](directions/qec/results/bdsw-parity-20261218/metrics.json)：图 10 按原掩码测量 256 串，结果与正文点积相符 256/256。图 11 复原 256/256，最大保真度差 6.66×10⁻¹⁶。图注称 00,11,00,00 测得 1 后可保留，实算为 0。 限制：图 10 的例子和正文定义冲突。图 18 门序与矩阵差异仍保留，未判整篇达标。
 - [Bennett 等五对纠错协议](directions/qec/results/bdsw-random-20261215/metrics.json)：20,000 次搜索得到 9 个可行电路。最佳电路含 6 个 BXOR，表 1 恢复 16/16。论文报 11 步，按复合门计为 9 步，拆开为 11 步。 限制：原文的计数方式和随机搜索过程未确认。
 - [BDSW 图 18 的五对纠错](directions/qec/results/bdsw-recovery-20261215/metrics.json)：图 18 纠正全部 16 种无错和单错输入，代入式 (77)–(78) 只纠正 14 种。 限制：码字换列不影响纠错能力，原文的标签差异仍在。
