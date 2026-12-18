@@ -50,6 +50,8 @@
 
 ## 曲线吻合后还需核对什么
 
+**Shor 与 Smolin 图 3 的对数轴上不能直接外推零产率。** 先从源图辨认正率节点，在物理产率轴上外推，四条实线均落在表 II 的精度内。若将图外起点强行截零，只有两条符合。k=6 归零所需步长至少 1.011×10⁻⁵，k=7 已画出小于 5.66×10⁻⁶ 的正率，排除了图表统一量化这项解释。 [原文对照](../directions/qec/SHOR_NODES_COMPARISON.md) · [逐项差值](../directions/qec/results/shor-nodes-20261219/comparison.csv)
+
 **先分清总线宽与单个端口的线宽。** 从腔极点推导式 (62) 后，总功率全宽包含内损耗。用 β 反向换算可使归一化频率显示成 0.56，但方差和保真度都超差。这一推测已排除。用 Airy 半高条件反推衰减率也只改变约 0.000013。结合全部观测量求交集，才能判断某一种解释是否够用。 [原文对照](../directions/control/BROADBAND_SCALING_COMPARISON.md) · [逐项差值](../directions/control/results/broadband-scaling-20261218/comparison.csv)
 
 **用引用文献的中间量判断频率单位。** Aoki 式 (4) 报告 0.028，用它自己的腔参数算出 0.027858。直接把 Hz 当角频率只得 0.004434。回到 Takeno 后，角频率下的原式和高斯平均在图 3 均通过 588 点，但 3.9° 理想极限都超差。初算表的线性方差与分贝值不一致，回代两种等价表达后已修正，并把对应关系加入测试。 [原文对照](../directions/control/TAKENO_DYNAMICS_COMPARISON.md) · [逐项差值](../directions/control/results/takeno-dynamics-20261218/comparison.csv)

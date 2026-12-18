@@ -8823,6 +8823,17 @@
         "reproduction-methods",
         "quantum-squeezing"
       ]
+    },
+    {
+      "id": "shor-nodes-comparison",
+      "path": "directions/qec/SHOR_NODES_COMPARISON.md",
+      "title": "Shor–Smolin 图 3 节点与表 II 的来源",
+      "category": "implementation",
+      "summary": "由图 3 实线节点重建四条零点外推，检查表 II 全部根与固定产率量化的相容性。",
+      "topic_ids": [
+        "noise-qec",
+        "reproduction-methods"
+      ]
     }
   ],
   "search_goal_groups": [
@@ -13030,7 +13041,8 @@
         "smith-versions-comparison",
         "dejmps-baselines-comparison",
         "mek-table-chain-comparison",
-        "fern-precision-comparison"
+        "fern-precision-comparison",
+        "shor-nodes-comparison"
       ],
       "relations": [
         {
@@ -14462,6 +14474,11 @@
           "catalog": "runs",
           "id": "qec-fern-precision",
           "reason": "独立复算广义 Shor 码与七比特 CSS 码的九个印数，检查同一精度能否解释各轴、导数和圆盘边界。"
+        },
+        {
+          "catalog": "runs",
+          "id": "qec-shor-nodes",
+          "reason": "由图 3 实线节点重建四条零点外推，检查表 II 全部根与固定产率量化的相容性。"
         }
       ]
     },
@@ -16409,7 +16426,8 @@
         "broadband-scaling-comparison",
         "cirac-pulses-comparison",
         "zhang-transfer-comparison",
-        "bk-kernel-comparison"
+        "bk-kernel-comparison",
+        "shor-nodes-comparison"
       ],
       "relations": [
         {
@@ -18746,6 +18764,11 @@
           "catalog": "runs",
           "id": "control-bk-kernel",
           "reason": "用奇猫态的位移矩阵元重算两项纠缠保真度和图 2 的上下轮廓，比较高度缩放与坐标换元。"
+        },
+        {
+          "catalog": "runs",
+          "id": "qec-shor-nodes",
+          "reason": "由图 3 实线节点重建四条零点外推，检查表 II 全部根与固定产率量化的相容性。"
         }
       ]
     },
@@ -36975,7 +36998,8 @@
         "shor-rate-brackets-comparison",
         "shor-grid-phase-comparison",
         "shor-grid-conflict-comparison",
-        "shor-common-roots-comparison"
+        "shor-common-roots-comparison",
+        "shor-nodes-comparison"
       ],
       "version": "arXiv:quant-ph/9604006v2，1996-04-12",
       "reading_level": "selected-sections",

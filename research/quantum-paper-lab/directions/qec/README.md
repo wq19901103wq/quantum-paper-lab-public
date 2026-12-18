@@ -7,6 +7,8 @@
 - [DiVincenzo、Shor 与 Smolin 的猫码](CAT_CAPACITY_COMPARISON.md)重现表 I 和图 9。内外码长均为 5 时临界保真度最低，但输入保真度为 0.81 时，内 5 外 3 的传输率更高。
 - [Fern 等的七比特 CSS 与广义 Shor 码](FERN_PRECISION_COMPARISON.md)中，满精度通过 4/9 项，54 种统一取整方案至多解释 6 项。轴根印数区间内的最小导数仍比允许上界高 4.67×10⁻⁷。
 
+- [Shor–Smolin 图 3 节点与表 II 的来源](SHOR_NODES_COMPARISON.md)。图 3 四条实线的正率节点外推与表 II 相符，但这四项原已通过。全表仍为 9/14，原图同横坐标 609/832。k=6 的超差不能用图表共用的固定产率步长解释。
+
 ## 魔态蒸馏和纠缠提纯
 
 - [Bravyi–Kitaev](BRAVYI_KITAEV_COMPARISON.md) 的五进一和十五进一协议在输入错误率为 15% 时效果相反。[两条曲线](results/bravyi-kitaev-20261213/curves.png)分别在 17.2673% 和 14.1480% 处与输入基线相交。
