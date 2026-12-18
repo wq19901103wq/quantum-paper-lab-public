@@ -5565,6 +5565,16 @@
       "run_format": "standalone"
     },
     {
+      "id": "qec-yan-selection-bound",
+      "direction": "qec",
+      "title": "Yan 图 3a：Large MLP 的整轮次范围能否解释差异？",
+      "summary": "原文 d3、d5 均值 1.676666%、7.516686%，实算 1.820000%、8.928000%，差 +0.143334、+1.411314 个百分点。各一百万种组合中同时符合均值和三次初始化范围的均为 0。",
+      "limitations": "固定六条历史和 MWPM。d3 原均值合格，d5 均值超差，换轮次仍无法消除偏差。",
+      "metrics_path": "directions/qec/results/yan-selection-bound-20261218/metrics.json",
+      "run_path": "directions/qec/results/yan-selection-bound-20261218/run.json",
+      "paper_reproduced": false
+    },
+    {
       "id": "qec-yan-si1000",
       "direction": "qec",
       "title": "Yan 等表 20 的匹配解码",

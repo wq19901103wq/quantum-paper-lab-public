@@ -1,0 +1,52 @@
+{
+  "experiment": {
+    "id": "qec-yan-selection-bound",
+    "direction": "qec",
+    "environment": ".venv",
+    "script": "scripts/yan_selection_bound.py",
+    "scope": "Yan 图 3a 10 万条训练样本下的 Large MLP，逐轮重放与跨初始化组合穷举。"
+  },
+  "date": "2026-12-18",
+  "status": "passed",
+  "status_scope": "execution",
+  "exit_code": 0,
+  "paper_id": "arxiv:2605.12046",
+  "paper_reproduced": false,
+  "scope": "Yan 图 3a 10 万条训练样本下的 Large MLP，逐轮重放与跨初始化组合穷举。",
+  "result": "原文 d3、d5 均值 1.676666%、7.516686%，实算 1.820000%、8.928000%，差 +0.143334、+1.411314 个百分点。各一百万种组合中同时符合均值和三次初始化范围的均为 0。",
+  "limitations": "固定六条历史和 MWPM。d3 原均值合格，d5 均值超差，换轮次仍无法消除偏差。",
+  "python": "3.11.15",
+  "dependencies": "Python standard library",
+  "command": [
+    "python3",
+    "-B",
+    "scripts/yan_selection_bound.py",
+    "--output",
+    "replay/yan-selection-bound/metrics.json"
+  ],
+  "test_command": [
+    "python3",
+    "-B",
+    "-m",
+    "unittest",
+    "discover",
+    "-s",
+    "tests",
+    "-p",
+    "test_yan_selection_bound.py"
+  ],
+  "reproduction_guide": "YAN_SELECTION_BOUND_COMPARISON.md",
+  "sha256": {
+    "scripts/yan_selection_bound.py": "ed446678ee55910866008c065154de7c08442ff1e385f1bc8df7dc0e86b7a1d4",
+    "tests/test_yan_selection_bound.py": "6a800f4b2dc305e5f93b3a65b8d642a69d25a1a4d0087a55ebc2444c9d2366b7",
+    "results/yan-selection-bound-20261218/comparison.csv": "366828517c30d492a9c85e4027b9aa50ac47460a8c8000f791048f06315e2ca1",
+    "results/yan-selection-bound-20261218/metrics.json": "8230560695b53315cee69779f30167a8c1a74b9977d05f33838011a40b5d0160",
+    "results/yan-selection-bound-20261218/protocol.md": "623c1bd6ea330591369fb45d301b7be03a0273a62982df154169d7cdb82aaee6",
+    "results/yan-mlp-large-d3-100k-20261217/mlp-seed17/history.json": "14da5e8faf52ce359efc96dbe57d98068d247c71e5bcc407334bf6c9455a6fee",
+    "results/yan-mlp-large-d3-100k-20261217/mlp-seed29/history.json": "82655a8ccb7c0e4946402818059302b1707da370d1e8ebef8b4a5b656af7d1f6",
+    "results/yan-mlp-large-d3-100k-20261217/mlp-seed43/history.json": "f7dfaf5fd48bd413ec6be0fb46f3f453dbc07ca47e350f12ba8631b821809593",
+    "results/yan-mlp-large-d5-100k-20261217/mlp-seed17/history.json": "9c5c568fa70944a3b05530575d1cdf52ca6998b2579d07bc2b5fb0ef1fd38334",
+    "results/yan-mlp-large-d5-100k-20261217/mlp-seed29/history.json": "e3ddb9eb3589c7352fca233cdcddba6e8683fa6ac6b457d71095cb26002a9d6c",
+    "results/yan-mlp-large-d5-100k-20261217/mlp-seed43/history.json": "31f32c0e1dde760628e4de8492c1110f9f72641c2da01a825bdc6ffec91681a6"
+  }
+}

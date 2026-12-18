@@ -15631,6 +15631,30 @@ Bounds valid even when the layerwise sparsities differ.
 
 
 
+## [yan_selection_bound.py](scripts/yan_selection_bound.py)
+
+Exhaustive 100-epoch selection check for Yan Fig. 3a Large MLP.
+
+### `pct(y, d)`
+
+
+
+### `tol(y, d)`
+
+
+
+### `load_histories(d)`
+
+
+
+### `analyze(d)`
+
+
+
+### `main()`
+
+
+
 ## [yan_si1000.py](scripts/yan_si1000.py)
 
 Yan et al., Table 20. Test the four Stim noise slots specified in protocol.md.

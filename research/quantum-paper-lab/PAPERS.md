@@ -1,6 +1,6 @@
 # 逐篇实现清单
 
-共 70 篇，652 项运行记录（含本地模拟与分析）；完整复现 5 篇。
+共 70 篇，653 项运行记录（含本地模拟与分析）；完整复现 5 篇。
 
 查跨方向的论文、方法和原文，可打开 [AI × 量子计算逐篇书目](docs/AI_QUANTUM_PAPERS.md)。本表按实现登记统计。
 
@@ -13,7 +13,7 @@
 | [原子重排](directions/rearrangement/PAPERS.md) | 10 | 86 项运行记录；完整复现 0 篇 |
 | [成像、光镊生成与读出](directions/imaging-readout/PAPERS.md) | 7 | 48 项运行记录；完整复现 0 篇 |
 | [实验控制与自动优化](directions/control/PAPERS.md) | 28 | 223 项运行记录；完整复现 1 篇 |
-| [纠错与神经解码](directions/qec/PAPERS.md) | 23 | 282 项运行记录；完整复现 4 篇 |
+| [纠错与神经解码](directions/qec/PAPERS.md) | 23 | 283 项运行记录；完整复现 4 篇 |
 | [编译与调度](directions/compilation/PAPERS.md) | 2 | 13 项运行记录；完整复现 0 篇 |
 
 状态分布：
@@ -569,6 +569,7 @@
 - [Yan 图 3a 码距 5 的 Large MLP，同批样本与匹配解码基线](directions/qec/results/yan-mlp-large-d5-100k-20261217/metrics.json)：图 3a 的 Large MLP 在码距 5、10 万训练样本下三次平均错误率为 8.92800%，原图约 7.51669%，相差 +1.41131 个百分点。同批 MWPM 为 1.3580%。二者未同时落在预定的描述性范围内。 限制：三次共享样本，选模集准确率参与选轮。作者种子未知，库版本、设备与批内分段会影响数值和随机序列。范围仅限这一格。
 - [Yan d3 MLP 权重量化与剪枝后处理诊断](directions/qec/results/yan-mlp-ptq-20261217/metrics.json)：出版版图 4 无 MLP 行；本地 d3/10 万 MLP 三种子上 W8/W4 权重量化 LER 均值为 1.7860%/1.8053%（FP32 为 1.7853%），80% 剪枝升至 8.2180%。 限制：本地权重量化与剪枝诊断，非原论文 W4A4 QAT 训练；80% 剪枝比例沿用表 2 TCN 默认值。
 - [Yan 等表 2 的时间卷积解码器](directions/qec/results/yan-resources-20261215/metrics.json)：表 2 的四个 TCN 乘加数按实际输入形状均超差。改用表 6 的测量轮数，前三个吻合，码距 9 仍多 14,728,128 次。 限制：缺逐层掩码、计算位置和跳零规则。
+- [Yan 图 3a：Large MLP 的整轮次范围能否解释差异？](directions/qec/results/yan-selection-bound-20261218/metrics.json)：原文 d3、d5 均值 1.676666%、7.516686%，实算 1.820000%、8.928000%，差 +0.143334、+1.411314 个百分点。各一百万种组合中同时符合均值和三次初始化范围的均为 0。 限制：固定六条历史和 MWPM。d3 原均值合格，d5 均值超差，换轮次仍无法消除偏差。
 - [Yan 等表 20 的匹配解码](directions/qec/results/yan-si1000-20261215/metrics.json)：表 20 的匹配解码共模拟 3,450 万次，8 个均值都落在预定范围内。最大差出现在码距 7、p=0.004，论文为 2.17%，本次为 2.13533%，差 −0.03467 个百分点。 限制：空闲噪声按每轮开始前的数据错误处理，作者入口只给出统一噪声。表 20 的 TCN 迁移与微调尚未重训。
 - [Zen 等图 9b 的门噪声](directions/qec/results/zen-channels-20261215/metrics.json)：原模型的 flag 电路通过 13/20，稳定子测量通过 20/20，低噪声倍率 4.3023，原图约 5。 限制：没有一组同时满足点、斜率和倍率要求。
 - [Zen 图 24 的级联 Steane 电路](directions/qec/results/zen-concatenation-20261215/metrics.json)：得到原文的 49 个数据位、1 个逻辑位和码距 9，49 个状态稳定子全部符合。 限制：四故障内的零态恢复用到了额外三位报警块校验，假定末端测量理想。
