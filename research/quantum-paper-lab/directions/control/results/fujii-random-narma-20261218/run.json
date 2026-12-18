@@ -1,0 +1,53 @@
+{
+  "experiment": {
+    "id": "control-fujii-random-narma",
+    "direction": "control",
+    "environment": ".deps/bk98",
+    "script": "scripts/fujii_random_narma.py",
+    "scope": "图 12 五自旋随机输入预测，20 个系统、五个 NARMA 任务、八种间隔、六种虚拟节点数，另算 LR 和 500 个 ESN。"
+  },
+  "date": "2026-12-18",
+  "status": "passed",
+  "status_scope": "execution",
+  "exit_code": 0,
+  "paper_id": "arxiv:1602.08159",
+  "paper_reproduced": false,
+  "scope": "图 12 五自旋随机输入预测，20 个系统、五个 NARMA 任务、八种间隔、六种虚拟节点数，另算 LR 和 500 个 ESN。",
+  "result": "量子系统 178/240 点符合，线性回归 0/5、回声网络 2/18。NARMA5 在 τΔ=128、V=50 时，原图 0.00011096，本次 0.00010179，差 −0.00000917。",
+  "limitations": "输入和耦合种子未知。量子系统在所有点均优于当步线性回归，未重现 NARMA20 与两种回声网络的相对次序。",
+  "python": "3.11.15",
+  "dependencies": "Python 3.11, numpy 1.26.4, scipy 1.12.0. Optional Poppler 26.06.0 for SVG extraction.",
+  "command": [
+    "python3",
+    "-B",
+    "scripts/fujii_random_narma.py",
+    "--output",
+    "replay/fujii-random-narma/metrics.json"
+  ],
+  "test_command": [
+    "python3",
+    "-B",
+    "-m",
+    "unittest",
+    "discover",
+    "-s",
+    "tests",
+    "-p",
+    "test_fujii_random_narma.py"
+  ],
+  "reproduction_guide": "FUJII_RANDOM_NARMA_COMPARISON.md",
+  "sha256": {
+    "scripts/fujii_random_narma.py": "86eb08ec1ba13c48ee5981ac9f11de0fb2edd117fac4f08448196c85aebf94b8",
+    "tests/test_fujii_random_narma.py": "0d9926f09d3df4a481a5bf96facbc8c420417195bce6539b01f9481313fed25d",
+    "results/fujii-random-narma-20261218/baselines.json": "8ff7a927f3e5ac3aa65648afc593ee5a1133e53bda3b4cf839963a7eca46cea3",
+    "results/fujii-random-narma-20261218/comparison.csv": "5fdbcc96562f119a360e0c19dbb63771742910fe057ff4ab3ac9ce3db3cceb81",
+    "results/fujii-random-narma-20261218/metrics.json": "0647a4a103499a616d590720d41fabda2c92707eb02c286501ef60547ae115a1",
+    "results/fujii-random-narma-20261218/protocol.md": "8e862d838679a0a71131fa4c1167440bd4fe27f9e397f811603ba11ea119dee8",
+    "results/fujii-random-narma-20261218/reference.json": "f2cc81b3eb486f24b03e66e0581d802cc2d2629e544c182f628025b2b0fb0f1b",
+    "results/fujii-random-narma-20261218/trials.json": "eaeefdb08197daddd70d9b6d2b6976ca0232f7ae721903babcc237197320d079",
+    "scripts/fujii_reservoir_capacity.py": "52e3859d127248945877411b55595242a85b4f080a5271975b6d9a9caa4e939e",
+    "scripts/fujii_narma.py": "01904cd9bb7f9384c716f7b6200ad888be943f4c55b010fec3d46ad383f1aa68",
+    "scripts/simulate_fujii_esn.py": "a82927382ee6ba756bae981a19043ace5136562b388505ecb62afe805e6e9ba5"
+  },
+  "source_pdf_sha256": "55965c4e2fcfaad29aa2183e31e0e9f0c975105be699d4c39b00c30ac9e40671"
+}
