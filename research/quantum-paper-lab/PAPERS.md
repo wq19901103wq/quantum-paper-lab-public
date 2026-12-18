@@ -1,6 +1,6 @@
 # 逐篇实现清单
 
-共 70 篇，720 项运行记录（含本地模拟与分析）；完整复现 5 篇。
+共 70 篇，721 项运行记录（含本地模拟与分析）；完整复现 5 篇。
 
 查跨方向的论文、方法和原文，可打开 [AI × 量子计算逐篇书目](docs/AI_QUANTUM_PAPERS.md)。本表按实现登记统计。
 
@@ -13,7 +13,7 @@
 | [原子重排](directions/rearrangement/PAPERS.md) | 10 | 90 项运行记录；完整复现 0 篇 |
 | [成像、光镊生成与读出](directions/imaging-readout/PAPERS.md) | 7 | 48 项运行记录；完整复现 0 篇 |
 | [实验控制与自动优化](directions/control/PAPERS.md) | 28 | 236 项运行记录；完整复现 1 篇 |
-| [纠错与神经解码](directions/qec/PAPERS.md) | 23 | 333 项运行记录；完整复现 4 篇 |
+| [纠错与神经解码](directions/qec/PAPERS.md) | 23 | 334 项运行记录；完整复现 4 篇 |
 | [编译与调度](directions/compilation/PAPERS.md) | 2 | 13 项运行记录；完整复现 0 篇 |
 
 状态分布：
@@ -397,6 +397,7 @@
 - [Colmenarez 加态：旋转与非旋转布局对照](directions/qec/results/colmenarez-layout-20261218/metrics.json)：加态 225 组中 178 组两布局均有图值，两版各 174 同向、3 反向、1 并列，布局差均在两侧原容差之和内。 限制：41 组缺两侧，6 组缺非旋转。两版共用样本，排序对照不覆盖逐点超差。
 - [Colmenarez 旋转 ME d=11 电路与误差棒一手核查](directions/qec/results/colmenarez-me-d11-20261217/metrics.json)：直接读取 Zenodo v1 确认电路与表 1 完全一致；作者示例误差棒多除了 √N，原图误差棒与 N=10⁷ 二项标准误一致；167/5500 万仍比原图高约 1.64e-6。 限制：无法区分原图 14/10⁷ 是偶发低计数还是作图电路版本差异。
 - [Colmenarez 图 5a 与补图 S4](directions/qec/results/colmenarez-mirror-20261215/metrics.json)：正式补图与预印本标记中心最大相对差 0.0317%。添加额外 Z 翻转后，X 基旋转 UEA 由首批 64/64 通过降至 1/64。 限制：两基不能用同一比例追加共轭轴翻转，作者作图电路未确认。
+- [Colmenarez 加态逻辑错误率随 p 的相邻斜率](directions/qec/results/colmenarez-p-slopes-20261218/metrics.json)：正式版 S4 的 332 个可比区间与仿真全部同向。斜率最大差在旋转 ME 码距 11，原图 7.695453、双批 5.575638，差 −2.119815。预印本同处差 −2.120182。 限制：88 个区间缺读，未跨缺口连接。斜率为本地诊断，不并入追样，固定双批仍为 360/362。
 - [Colmenarez 等的表面码逻辑加态](directions/qec/results/colmenarez-plus-20261215/metrics.json)：14.1 亿次采样。原图可读的 362 点中 360 点在容限内，两点超差。234 组配对的方案优劣全部同向。 限制：88 点没有独立读数。两处超差均在旋转布局，论文未公开逐点预算与误差棒定义。
 - [Colmenarez 补图 S4 对应加态读数能否确定错误数是 4 的倍数？](directions/qec/results/colmenarez-residues-20261217/metrics.json)：按 4000 万次和相对读图误差 10⁻⁴，362 个加态区间中 105 个只允许 4 的倍数，257 个也允许其他余数。 限制：只用预印本图 5 加态坐标。候选分母、点内伯努利模型和条件概率不能确认作者预算或跨点独立性。
 - [Colmenarez 补图 S4，两个码距 7 的偏差随采样缩小](directions/qec/results/colmenarez-s4-repeat-20261217/metrics.json)：码距 7 两处新批进入原容差。合并不重叠计数后 S4 通过 361/362，旋转 ME 码距 11 仍超差。 限制：追样按旧残差选点，88 个条件缺读数。未确认作者逐点分母与作图版本。

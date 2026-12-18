@@ -8525,6 +8525,17 @@
         "cavity-qed",
         "reproduction-methods"
       ]
+    },
+    {
+      "id": "colmenarez-p-slopes-comparison",
+      "path": "directions/qec/COLMENAREZ_P_SLOPES_COMPARISON.md",
+      "title": "Colmenarez 加态逻辑错误率随 p 的相邻斜率",
+      "category": "implementation",
+      "summary": "加态两版原图沿噪声率 p 的相邻对数斜率，固定全部五码距与两批计数。",
+      "topic_ids": [
+        "noise-qec",
+        "reproduction-methods"
+      ]
     }
   ],
   "search_goal_groups": [
@@ -12698,7 +12709,8 @@
         "colmenarez-crossings-comparison",
         "mek-joint-bound-comparison",
         "fern-limit-comparison",
-        "graphqec-bb-weights-comparison"
+        "graphqec-bb-weights-comparison",
+        "colmenarez-p-slopes-comparison"
       ],
       "relations": [
         {
@@ -14050,6 +14062,11 @@
           "catalog": "runs",
           "id": "qec-graphqec-bb-weights",
           "reason": "正文 BB 阈值按首发样本固定选点，核对两尺寸对数直线交点。"
+        },
+        {
+          "catalog": "runs",
+          "id": "qec-colmenarez-p-slopes",
+          "reason": "加态两版原图沿噪声率 p 的相邻对数斜率，固定全部五码距与两批计数。"
         }
       ]
     },
@@ -15959,7 +15976,8 @@
         "atomflow-table-bounds-comparison",
         "fujii-virtual-gain-comparison",
         "graphqec-bb-weights-comparison",
-        "boozer-mode-symmetry-comparison"
+        "boozer-mode-symmetry-comparison",
+        "colmenarez-p-slopes-comparison"
       ],
       "relations": [
         {
@@ -18166,6 +18184,11 @@
           "catalog": "runs",
           "id": "control-boozer-mode-symmetry",
           "reason": "图 12c、d 的双模稳态相干项、对称性与无损偏振投影的可达范围。"
+        },
+        {
+          "catalog": "runs",
+          "id": "qec-colmenarez-p-slopes",
+          "reason": "加态两版原图沿噪声率 p 的相邻对数斜率，固定全部五码距与两批计数。"
         }
       ]
     },
@@ -34213,7 +34236,8 @@
         "colmenarez-dem-comparison",
         "colmenarez-layout-comparison",
         "colmenarez-best-comparison",
-        "colmenarez-crossings-comparison"
+        "colmenarez-crossings-comparison",
+        "colmenarez-p-slopes-comparison"
       ],
       "version": "npj Quantum Information 12, 159 (2026)",
       "reading_level": "selected-sections",

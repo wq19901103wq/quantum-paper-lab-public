@@ -1,0 +1,49 @@
+{
+  "experiment": {
+    "id": "qec-colmenarez-p-slopes",
+    "direction": "qec",
+    "environment": ".venv",
+    "script": "scripts/colmenarez_p_slopes.py",
+    "scope": "加态两版原图沿噪声率 p 的相邻对数斜率，固定全部五码距与两批计数。"
+  },
+  "date": "2026-12-18",
+  "status": "passed",
+  "status_scope": "execution",
+  "exit_code": 0,
+  "paper_id": "arxiv:2601.05113",
+  "paper_reproduced": false,
+  "scope": "加态两版原图沿噪声率 p 的相邻对数斜率，固定全部五码距与两批计数。",
+  "result": "正式版 S4 的 332 个可比区间与仿真全部同向。斜率最大差在旋转 ME 码距 11，原图 7.695453、双批 5.575638，差 −2.119815。预印本同处差 −2.120182。",
+  "limitations": "88 个区间缺读，未跨缺口连接。斜率为本地诊断，不并入追样，固定双批仍为 360/362。",
+  "python": "3.11.15",
+  "dependencies": "Python standard library",
+  "command": [
+    "python3",
+    "-B",
+    "scripts/colmenarez_p_slopes.py",
+    "--output",
+    "replay/colmenarez-p-slopes/metrics.json"
+  ],
+  "test_command": [
+    "python3",
+    "-B",
+    "-m",
+    "unittest",
+    "discover",
+    "-s",
+    "tests",
+    "-p",
+    "test_colmenarez_p_slopes.py"
+  ],
+  "reproduction_guide": "COLMENAREZ_P_SLOPES_COMPARISON.md",
+  "sha256": {
+    "scripts/colmenarez_p_slopes.py": "52263ee9b9c04267b77fed79821b4697393d7ae3c3fdc2d6086033e9ad5ebe38",
+    "tests/test_colmenarez_p_slopes.py": "03ee86ce3faaeeb42ea1896c82a8b471713a6a9142189ff9b350e149a6fd1ec0",
+    "results/colmenarez-p-slopes-20261218/comparison.csv": "c2724c4a26611ca2eee5fd79734674f734d5c51e86915dc0e9b5442fcc39b06c",
+    "results/colmenarez-p-slopes-20261218/metrics.json": "42331ea370597bd4605f67b4bd01c995787b6c99f540fe029c142c5cf227e3ae",
+    "results/colmenarez-p-slopes-20261218/protocol.md": "03deeb32519701a3479a1333912b8676378c4e866eaf6b1b2eaf92436c2fd81b",
+    "results/colmenarez-plus-20261215/comparison.csv": "a0a46a8d7997f4a52b582adad9562af6d189d89170e2ecda4220a15414a134b2",
+    "results/colmenarez-mirror-20261215/s4.csv": "582cdbbed75a4849129c8f8c8a3174a09bba25b309432f8e7472bed285eabc66",
+    "results/colmenarez-exact-20261217/comparison.csv": "ae76503f9addd66ce1c35d42bcf7165bcef3c899f35cdf739e6d18afc978bb66"
+  }
+}
