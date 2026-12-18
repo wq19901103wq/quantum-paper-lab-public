@@ -8593,6 +8593,17 @@
         "noise-qec",
         "reproduction-methods"
       ]
+    },
+    {
+      "id": "zen-layout-hulls-comparison",
+      "path": "directions/qec/ZEN_LAYOUT_HULLS_COMPARISON.md",
+      "title": "Zen 图 21：其余五条线路的共同权重凸包",
+      "category": "implementation",
+      "summary": "图 21 的五条固定线路，每条按 20 个噪声点检验两个图例系数能否共用权重。",
+      "topic_ids": [
+        "noise-qec",
+        "reproduction-methods"
+      ]
     }
   ],
   "search_goal_groups": [
@@ -12783,7 +12794,8 @@
         "fern-depol-resampled-comparison",
         "bdsw-optimal-recovery-comparison",
         "graphqec-bb-subsets-comparison",
-        "yan-figure3-mwpm-comparison"
+        "yan-figure3-mwpm-comparison",
+        "zen-layout-hulls-comparison"
       ],
       "relations": [
         {
@@ -14160,6 +14172,11 @@
           "catalog": "runs",
           "id": "qec-yan-figure3-mwpm",
           "reason": "图 3a 四个码距的 MWPM 基线，图 3b 和插图复核。复用 10 万条，新增 10 万次仿真。"
+        },
+        {
+          "catalog": "runs",
+          "id": "qec-zen-layout-hulls",
+          "reason": "图 21 的五条固定线路，每条按 20 个噪声点检验两个图例系数能否共用权重。"
         }
       ]
     },
@@ -16075,7 +16092,8 @@
         "fern-depol-resampled-comparison",
         "bdsw-optimal-recovery-comparison",
         "graphqec-bb-subsets-comparison",
-        "yan-figure3-mwpm-comparison"
+        "yan-figure3-mwpm-comparison",
+        "zen-layout-hulls-comparison"
       ],
       "relations": [
         {
@@ -18312,6 +18330,11 @@
           "catalog": "runs",
           "id": "qec-yan-figure3-mwpm",
           "reason": "图 3a 四个码距的 MWPM 基线，图 3b 和插图复核。复用 10 万条，新增 10 万次仿真。"
+        },
+        {
+          "catalog": "runs",
+          "id": "qec-zen-layout-hulls",
+          "reason": "图 21 的五条固定线路，每条按 20 个噪声点检验两个图例系数能否共用权重。"
         }
       ]
     },
@@ -35627,7 +35650,8 @@
         "zen-curve-classes-comparison",
         "zen-coefficients-comparison",
         "zen-shared-fit-comparison",
-        "zen-all-p-comparison"
+        "zen-all-p-comparison",
+        "zen-layout-hulls-comparison"
       ],
       "title": "Quantum Circuit Discovery for Fault-Tolerant Logical State Preparation with Reinforcement Learning",
       "authors": [
