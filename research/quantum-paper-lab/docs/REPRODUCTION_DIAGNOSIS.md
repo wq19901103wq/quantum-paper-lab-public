@@ -135,6 +135,8 @@
 
 ## 保持物理条件，检查汇总数字掩盖的差异
 
+**用相同的边缘错误率检验级联码。** Fern 等给出的等轴比较允许同一位上的位翻转与相位翻转相关。固定 x=z=0.86，取 y=0.72 或 1，15 位码首轮恒等概率从 0.86 升到 0.89081 或从 0.93 降到 0.89039，两者最终都趋于 1。旧算法把总错误率当作能单独递推的量，漏掉了相关性。现在保留三个轴，逐块枚举与首轮递推在 232 组初值上相差不超过 5.06×10⁻¹⁵。 [原文对照](../directions/qec/FERN_EQUAL_AXES_COMPARISON.md) · [逐项差值](../directions/qec/results/fern-equal-axes-20261219/comparison.csv)
+
 **用同一观测逐步比对训练策略和导出策略。** Peters 修订图 4 的高温仿射组有 481,274 个动作，导出前后逐字节相同。图上 0 ms 是七步强制满阱深结束时，起点差来自最终幸存者集合。图 4a 柱按策略等权，不能直接用图 4c 按人数池化的同一时刻替代。初稿依赖本地图文件，核对公开副本时发现缺失，现已补充作者固定版本的矢量坐标、阴影和重新取数入口。未发现能修正三个超差点的选模或导出错误。 [原文对照](../directions/control/PETERS_SELECTION_COMPARISON.md) · [逐项差值](../directions/control/results/peters-selection-20261219/comparison.csv)
 
 **用原文引用的操作重建分母。** 同跑十轮，固定双边旋转与 Deutsch 恰好相差一次 Bell 标签置换，留存比始终是 1。按勘误随机旋转后，初值 0.55 处的比值变为 3.103513。把四项等权误作完整随机化会抹掉三重态间的差异。已按原操作保留四分量，另用有理数枚举验证了变长分组的单源边缘，不能用保留数量代替输出质量。 [原文对照](../directions/qec/DEJMPS_BASELINES_COMPARISON.md) · [逐项差值](../directions/qec/results/dejmps-baselines-20261218/comparison.csv)

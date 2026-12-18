@@ -7244,6 +7244,42 @@ Plot the original-axis comparison separately from the length-cap diagnostic.
 
 
 
+## [fern_equal_axes.py](scripts/fern_equal_axes.py)
+
+Fern et al. quant-ph/0409084v2, V.B equal axes and VI.A.
+
+### `joint(n, u, y)`
+
+Parity times majority, with parity-bit mean u and joint mean y.
+
+### `step(a, x, y, z)`
+
+
+
+### `limit(t, roots)`
+
+
+
+### `limit.end(r)`
+
+
+
+### `sample(a, roots, t, y)`
+
+
+
+### `grid(a, roots)`
+
+
+
+### `calculate()`
+
+
+
+### `run(output)`
+
+
+
 ## [fern_five_cells.py](scripts/fern_five_cells.py)
 
 Replay all completed fixed-budget cells from the Fern five-qubit run.
