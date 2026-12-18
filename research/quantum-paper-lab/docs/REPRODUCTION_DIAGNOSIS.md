@@ -1595,6 +1595,8 @@ Fern 与 Whaley 第 7 页用物理熵为 1 固定输入，再算 5 in 16 的逻�
 
 ## 抽样精度和比较次数
 
+**子树复用时按独立组重算根的不确定度。** Fern 与 Whaley 的退极化十层树按各位置分别建池再重抽标记，组内上层输出共享底部样本。每点 768 组的删组标准误比之前完整树预算下小约 10.9 倍，换插值点却仍移动 0.00001716 个百分点。应同时检查这两种误差。 [原文对照](../directions/qec/FERN_DEPOL_DEPTH_COMPARISON.md) · [逐项差值](../directions/qec/results/fern-depol-depth-20261218/comparison.csv)
+
 **更新单点计数时同步检查拟合输入。** GraphQEC 图 S1 的 32 万次追加结果已进入单点对照，旧阈值仍取首批 8 万次。本次只把该点换成累计 40 万次，首发分母仍为 8 万。单点更接近首发，40 点阈值反而降低约 0.00000325。两种求解器的最大差小于 1.12×10⁻¹⁰。 [原文对照](../directions/qec/GRAPHQEC_POOLED_FIT_COMPARISON.md) · [逐项差值](../directions/qec/results/graphqec-pooled-fit-20261218/comparison.csv)
 
 **组内重用子树后，按独立组估计误差。** 每棵树的五个子节点取自互不相交的样本集合，复用时按后验重抽实际标记。每组 9,216 个根仍相关。首批 256 组精度不足，独立追加每点 1,024 组后标准误降至 0.00002956 个百分点。两批分开判断。 [原文对照](../directions/qec/FERN_XZ_DEPTH_COMPARISON.md) · [逐项差值](../directions/qec/results/fern-xz-depth-20261218/comparison.csv)

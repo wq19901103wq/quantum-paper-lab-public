@@ -1,0 +1,54 @@
+{
+  "experiment": {
+    "id": "qec-fern-depol-depth",
+    "direction": "qec",
+    "environment": ".venv",
+    "script": "scripts/fern_depol_depth.py",
+    "scope": "第 6 页表 V 后 5 in 56 加十层五位码的退极化阈值，三点各 768 组。"
+  },
+  "date": "2026-12-18",
+  "status": "passed",
+  "status_scope": "execution",
+  "exit_code": 0,
+  "paper_id": "arxiv:0708.1597",
+  "paper_reproduced": false,
+  "scope": "第 6 页表 V 后 5 in 56 加十层五位码的退极化阈值，三点各 768 组。",
+  "result": "第 6 页退极化下界为 6.376753%，本次 6.37671328%，差 −0.00003972 个百分点。标准误为 0.00002054 个百分点，较前次缩小约 10.9 倍。",
+  "limitations": "删组标准误和插值敏感度均超出原文的 0.000006 个百分点，未达标。",
+  "python": "3.11.15",
+  "dependencies": "Python 3.11 standard library for replay, C++17 for sampling and tests",
+  "command": [
+    "python3",
+    "-B",
+    "scripts/fern_depol_depth.py",
+    "--output",
+    "replay/fern-depol-depth/metrics.json"
+  ],
+  "test_command": [
+    "python3",
+    "-B",
+    "-m",
+    "unittest",
+    "discover",
+    "-s",
+    "tests",
+    "-p",
+    "test_fern_depol_depth.py"
+  ],
+  "reproduction_guide": "FERN_DEPOL_DEPTH_COMPARISON.md",
+  "sha256": {
+    "scripts/fern_depol_depth.py": "004684a265085bd20a9738a3f2ca1f4a839d75bd336c4632322161ddf722a926",
+    "tests/test_fern_depol_depth.py": "eaf6dfcd8a268934abe3535e24d9e9ea44bbdcc5362b325edd7324becb1094d9",
+    "results/fern-depol-depth-20261218/batches.json": "d4fe93ea3d4f27b1f7b593496b8b903293c52d840c890d2dd647b901636e7125",
+    "results/fern-depol-depth-20261218/comparison.csv": "4227f5ac54aec3463435e11a067a264a7002635bddfc09fd9d1490438e3b664e",
+    "results/fern-depol-depth-20261218/metrics.json": "c988b12d407e2c87b0c829a344255bc68a1dc6dd2c591c7f178a3eb55b47c679",
+    "results/fern-depol-depth-20261218/protocol.md": "9b0e7bf850c66444f55d5b523c5d67a2209088e448b65007afb0d60178600dfd",
+    "scripts/fern_depol_depth.cpp": "ca4133faea2e70d2de3a566a431acf4ee5c1506a537441c2fcd3951b8dfc918e",
+    "scripts/fern_lower.cpp": "4ac5bba467f2a7ef700fba17ad5de8b78b2aa95ef82ccfc75298b12b8eba3a64",
+    "scripts/fern_entropy.cpp": "6fd3856e4a87d2296601760f901658f153f76728f502087d8a17cd84c80778bd",
+    "scripts/fern_lower.py": "272187609b7d559e0a15be9e85a6f59d11458a6252f69acaf9670f6466a97c5e",
+    "scripts/fern_high.py": "f8a9681608a56a73efc9ec4351d2f3797178a4cfeb323b3a3d5a76541a1c4afb",
+    "scripts/fern_whaley.py": "2699a842a4e6cc4c15e2f303c89471091bb265a9f96723e2f581baabc3eb3cec",
+    "scripts/cat_capacity.py": "f665914bb3917154cf1b4eea489ec523841da300f108898fd67bd086f43da01a"
+  }
+}

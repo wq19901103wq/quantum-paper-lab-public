@@ -6307,6 +6307,50 @@ Trace preserving X-axis channels, including damping inside the disk.
 
 
 
+## [fern_depol_depth.py](scripts/fern_depol_depth.py)
+
+Recombine independent sibling pools for the 5 in 56 depolarizing threshold.
+
+### `table(k)`
+
+
+
+### `unit()`
+
+
+
+### `stamp(k)`
+
+
+
+### `build(exe)`
+
+
+
+### `draw(exe, k, g, depth=10)`
+
+
+
+### `validate(row, k, g)`
+
+
+
+### `simulate(folder, workers)`
+
+
+
+### `root(y)`
+
+
+
+### `stats(rows)`
+
+
+
+### `main()`
+
+
+
 ## [fern_depolarizing.py](scripts/fern_depolarizing.py)
 
 Fern--Whaley Fig. 2 and Table V depolarizing thresholds (exact, no sampling).
