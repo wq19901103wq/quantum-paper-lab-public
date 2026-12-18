@@ -16247,6 +16247,34 @@ Time complete AdamW updates including two fresh Stim batches per update.
 
 
 
+## [zen_all_p.py](scripts/zen_all_p.py)
+
+Certify continuous Fig. 9b stabilizer-baseline quadratic-fit bounds.
+
+### `_power_to_bernstein(poly, lo, hi)`
+
+Bernstein coefficients of polynomial in t on p=lo+(hi-lo)t.
+
+### `certify(poly, lo=Fraction(0), hi=P_MAX, depth=0)`
+
+Return a Bernstein certificate for poly<0, subdividing as needed.
+
+### `certify.value(x)`
+
+
+
+### `_bound(curve)`
+
+
+
+### `run()`
+
+
+
+### `main()`
+
+
+
 ## [zen_channels.py](scripts/zen_channels.py)
 
 Exact independent Pauli-channel sensitivity scan of Zen Fig. 8e/9a.
