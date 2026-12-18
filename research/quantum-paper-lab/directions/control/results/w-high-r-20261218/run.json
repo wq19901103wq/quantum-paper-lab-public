@@ -1,0 +1,51 @@
+{
+  "experiment": {
+    "id": "control-w-high-r",
+    "direction": "control",
+    "environment": ".deps/bk98",
+    "script": "scripts/w_high_r.py",
+    "scope": "图 11 平衡网络下的完全可分混态，按原条件核对 9 点并确定最后 4 个未决点。"
+  },
+  "date": "2026-12-18",
+  "status": "passed",
+  "status_scope": "execution",
+  "exit_code": 0,
+  "paper_id": "doi:10.1088/1367-2630/11/6/063029",
+  "paper_reproduced": false,
+  "scope": "图 11 平衡网络下的完全可分混态，按原条件核对 9 点并确定最后 4 个未决点。",
+  "result": "R=0.2 原图 0.58279015，全局最小值 0.60123193，差 +0.01844178，达标。R=0.7 至 0.9 均超差。图 11、12 的 37 点合计 13 点在容差内，24 点排除，未决 0 点。",
+  "limitations": "全局最小值推导只用于图 11 平衡网络。损耗位置沿用输出端单臂假设，作者实际接法未唯一确认。",
+  "python": "3.11.15",
+  "dependencies": "Python standard library",
+  "command": [
+    "python3",
+    "-B",
+    "scripts/w_high_r.py",
+    "--output",
+    "replay/w-high-r/metrics.json"
+  ],
+  "test_command": [
+    "python3",
+    "-B",
+    "-m",
+    "unittest",
+    "discover",
+    "-s",
+    "tests",
+    "-p",
+    "test_w_high_r.py"
+  ],
+  "reproduction_guide": "W_HIGH_R_COMPARISON.md",
+  "sha256": {
+    "scripts/w_high_r.py": "fa50caf97cfaa7b3da39ea7998f247535e545dd98bf1733f06f14ebe82d1f70e",
+    "tests/test_w_high_r.py": "0bd8597f6f8d9d56503b1c06327296769614fa68010200ed99734e710e29f571",
+    "results/w-high-r-20261218/comparison.csv": "ec3b01a4a8d7fa3b25400631665ad9a533bf7a8e0e61f2af9e56ef068c6795f7",
+    "results/w-high-r-20261218/metrics.json": "d8889e68d995ca1be9462674fa54fe6e88f89f9784ad49ad5456a5119aa815b0",
+    "results/w-high-r-20261218/protocol.md": "4e320853031e28d20d3ca4953adc3edf701f6edf8860ae7383d4d5a7387b155d",
+    "scripts/w_output.py": "29a1fbfdac3626f75817adf796808302a7f65049eeb0dbc0b6ec80566d2b35b0",
+    "scripts/w_loss_bounds.py": "5d040345012dc46f612816dda364f5c1a36f97da24fe7f1ba0c97773812efe31",
+    "results/w-state-20261214/loss.csv": "68337ce0c46060d2fefc6e03e3f68ed7af623a419a03c28285dfb8ca545ac0dd",
+    "results/w-cohorts-20261216/metrics.json": "31ab7d9ddff574789ae0c3c94ad2908f3ece64ab7bb6894fb92e00e3d9b2b2c2",
+    "results/w-product-points-20261218/metrics.json": "42133cc2fa5eb78fff94867588c1cfbde7c1f7d3c7c612a510b9dfb99455195c"
+  }
+}

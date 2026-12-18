@@ -11560,6 +11560,30 @@ Convex minorant of e3**(1/3), as a function of sqrt(e2).
 
 
 
+## [w_high_r.py](scripts/w_high_r.py)
+
+Hadamard global bound and explicit mixed witnesses for Lougovski Fig. 11.
+
+### `load(name, path)`
+
+
+
+### `hadamard_mixed_bound(R)`
+
+
+
+### `observe(components, matrix)`
+
+
+
+### `sharp(R, matrix)`
+
+Construct a product mixture saturating the supporting inequality.
+
+### `run(output)`
+
+
+
 ## [w_hull.py](scripts/w_hull.py)
 
 Directional quadratic hull supports for Fig12; Python standard library.

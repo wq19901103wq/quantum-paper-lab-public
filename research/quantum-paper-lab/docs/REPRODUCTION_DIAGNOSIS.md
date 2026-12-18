@@ -1683,6 +1683,8 @@ Fern 与 Whaley 第 7 页用物理熵为 1 固定输入，再算 5 in 16 的逻�
 
 ## 同时核对多个约束
 
+**最小值要有可行态和同时达到的下界。** 图 11 旧候选取自图 12 优化，R=0.2 时给出 0.60518044，只能当上界。将四臂等赔率态与定位态混合后，九点均达到解析下界。初稿把分量平方和直接平均，定位态反例暴露了错误。现对未归一化的相干向量先取范数，再按混合权重相加。 [原文对照](../directions/control/W_HIGH_R_COMPARISON.md) · [逐项差值](../directions/control/results/w-high-r-20261218/comparison.csv)
+
 **相干输出要保留交叉项和纯偏振端点。** 仅凭两个偏振的平均光子数不能判定干涉输出。以柯西不等式约束交叉项后，99 点都可落入容差，但未证实稳态具有所需相干性。变换到幅度比坐标时遗漏的纯偏振端点已补回并单测。 [原文对照](../directions/control/BOOZER_COHERENCE_COMPARISON.md) · [逐项差值](../directions/control/results/boozer-coherence-20261218/comparison.csv)
 
 **同一状态类的最小值要合并所有有效上下界。** 上次汇总只采用较宽的界，把图 12 完全可分态 R=0.5 列为未决。核实损耗臂、逐行归一和真空根相同后，已用全局下界 0.3523 排除该点，超出容差上沿 0.00033228。 [原文对照](../directions/control/W_JOINT_BOUNDS_COMPARISON.md) · [逐项差值](../directions/control/results/w-joint-bounds-20261218/comparison.csv)
