@@ -1619,6 +1619,8 @@ Fern 与 Whaley 第 7 页用物理熵为 1 固定输入，再算 5 in 16 的逻�
 
 ## 如何缩小枚举规模和证明边界
 
+**多个电路的拟合权重要在同一电路内检验。** 初稿先在噪声点上平均再合并电路，误把等权结果解释成任意共同权重。修正为每个电路类各用 20 个噪声点构造二维凸包。稳定子一轴上限由等权 11.193223 改为 13.664583，仍低于 15.05。另回查附录，图 21a 是接受率，21b 才是条件错误率。 [原文对照](../directions/qec/ZEN_COEFFICIENTS_COMPARISON.md) · [逐项差值](../directions/qec/results/zen-coefficients-20261218/comparison.csv)
+
 **镜像曲线要保留固定轴和两个原坐标。** 反向曲线固定 qZ 时，原图因变量是 qX。初稿把它写入 qZ，逐列对照坐标后已修正，并测试两方向的差值。按原始坐标衡量线宽，另列平滑候选与整数取整，避免把几何吻合当成模型通过。 [原文对照](../directions/qec/FERN_INSET_GRID_COMPARISON.md) · [逐项差值](../directions/qec/results/fern-inset-grid-20261218/comparison.csv)
 
 **用非负和的有限项排除整个长码区间。** Smith 与 Smolin 图 1 只看中央层时，正文两起点都不足以判定。加入相邻三层后，129 和 130 的熵下界分别超过相位上界约 4.60% 和 2.19%。还要核对同奇偶增长及噪声单调性，才能由起点推及更长码字。 [原文对照](../directions/qec/SMITH_LENGTH_BOUND_COMPARISON.md) · [逐项差值](../directions/qec/results/smith-length-bound-20261218/comparison.csv)
