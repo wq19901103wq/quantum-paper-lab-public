@@ -8012,6 +8012,18 @@
         "noise-qec",
         "reproduction-methods"
       ]
+    },
+    {
+      "id": "boozer-coherence-comparison",
+      "path": "directions/control/BOOZER_COHERENCE_COMPARISON.md",
+      "title": "Boozer 图 12c、d 双偏振相干项可行性",
+      "category": "implementation",
+      "summary": "图 12c、d 中任意物理相干项的共同偏振权重约束。",
+      "topic_ids": [
+        "kimble-lab",
+        "cavity-qed",
+        "reproduction-methods"
+      ]
     }
   ],
   "search_goal_groups": [
@@ -15154,7 +15166,8 @@
         "fern-xz-depth-comparison",
         "cat-outer-flag-comparison",
         "graphqec-pooled-fit-comparison",
-        "colmenarez-dem-comparison"
+        "colmenarez-dem-comparison",
+        "boozer-coherence-comparison"
       ],
       "relations": [
         {
@@ -17131,6 +17144,11 @@
           "catalog": "runs",
           "id": "qec-colmenarez-dem",
           "reason": "补图 S4 旋转 ME 码距 11 三个低噪声点，按同样本交叉替换边权与边顺序。"
+        },
+        {
+          "catalog": "runs",
+          "id": "control-boozer-coherence",
+          "reason": "图 12c、d 中任意物理相干项的共同偏振权重约束。"
         }
       ]
     },
@@ -17782,7 +17800,8 @@
         "duan-complex-clicks-comparison",
         "birnbaum-quantization-comparison",
         "w-product-points-comparison",
-        "w-joint-bounds-comparison"
+        "w-joint-bounds-comparison",
+        "boozer-coherence-comparison"
       ],
       "relations": [
         {
@@ -20026,6 +20045,11 @@
           "catalog": "runs",
           "id": "control-w-joint-bounds",
           "reason": "图 11、12 共 37 个数字化点，按同一输出臂损耗和状态类合并既有最小值边界。"
+        },
+        {
+          "catalog": "runs",
+          "id": "control-boozer-coherence",
+          "reason": "图 12c、d 中任意物理相干项的共同偏振权重约束。"
         }
       ]
     },
@@ -20082,7 +20106,8 @@
         "boozer-delay-comparison",
         "boozer-long-comparison",
         "boozer-overlap-comparison",
-        "boozer-polarization-comparison"
+        "boozer-polarization-comparison",
+        "boozer-coherence-comparison"
       ],
       "relations": [
         {
@@ -20284,6 +20309,11 @@
           "catalog": "runs",
           "id": "control-boozer-polarization",
           "reason": "图 12c、d 的 99 个光子数顶点与双偏振平均、两条单模曲线和固定非负权重对照。"
+        },
+        {
+          "catalog": "runs",
+          "id": "control-boozer-coherence",
+          "reason": "图 12c、d 中任意物理相干项的共同偏振权重约束。"
         }
       ]
     },
@@ -26346,7 +26376,8 @@
         "boozer-delay-comparison",
         "boozer-long-comparison",
         "boozer-overlap-comparison",
-        "boozer-polarization-comparison"
+        "boozer-polarization-comparison",
+        "boozer-coherence-comparison"
       ],
       "related_source_ids": [
         "kimble-author-feed",
