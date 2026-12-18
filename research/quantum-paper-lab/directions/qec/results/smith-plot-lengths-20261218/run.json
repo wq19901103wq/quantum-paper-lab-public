@@ -1,0 +1,49 @@
+{
+  "experiment": {
+    "id": "qec-smith-plot-lengths",
+    "direction": "qec",
+    "environment": ".venv",
+    "script": "scripts/smith_plot_lengths.py",
+    "scope": "原图 766 个顶点分别比较两种噪声方向和 m=1 至 33，求解释各点所需的最少码长数。"
+  },
+  "date": "2026-12-18",
+  "status": "passed",
+  "status_scope": "execution",
+  "exit_code": 0,
+  "paper_id": "arxiv:quant-ph/0604107",
+  "paper_reproduced": false,
+  "scope": "原图 766 个顶点分别比较两种噪声方向和 m=1 至 33，求解释各点所需的最少码长数。",
+  "result": "图 1 正文方向阈值 0.29517072，比图注约 0.295 高 0.00017072。766 点中 510 点唯一确定码长，解释全线至少需 10 种。",
+  "limitations": "图注字面方向有 418 个无解点。线宽无法唯一识别最优阈值处的码长，最少覆盖数仅作诊断。",
+  "python": "3.11.15",
+  "dependencies": "Python standard library",
+  "command": [
+    "python3",
+    "-B",
+    "scripts/smith_plot_lengths.py",
+    "--output",
+    "replay/smith-plot-lengths/metrics.json"
+  ],
+  "test_command": [
+    "python3",
+    "-B",
+    "-m",
+    "unittest",
+    "discover",
+    "-s",
+    "tests",
+    "-p",
+    "test_smith_plot_lengths.py"
+  ],
+  "reproduction_guide": "SMITH_PLOT_LENGTHS_COMPARISON.md",
+  "sha256": {
+    "scripts/smith_plot_lengths.py": "93decded59bd55b2298b0b58efb3eb330d4dba91c2cd848f28576c48ab6832e9",
+    "tests/test_smith_plot_lengths.py": "97bc8d00d4d219db6e212ba6773c249aac26439ddbbf0abd705e416d98ba57c0",
+    "results/smith-plot-lengths-20261218/comparison.csv": "16f66298ecf30b622f3386363a98f1b5c41843d8b1a4bc1428ce48fb87ed3f53",
+    "results/smith-plot-lengths-20261218/metrics.json": "aa7d1d1eed96f15d148228e119afdd10de5cd2e5688a41c562c916642242ba91",
+    "results/smith-plot-lengths-20261218/protocol.md": "b81d35403265e72e92182c0526600b591554149eb75efbd3886b003b561763b3",
+    "scripts/smith_rates.py": "6db682944055139bb2a78233d0337df260e73c95a48ff8f72aace756f6e09f96",
+    "results/smith-rates-20261217/reference.csv": "df4bd23b090a740f03538021b77d7f6c25ce848e56aefb5f484475c4faa355be"
+  },
+  "source_pdf_sha256": "7a15907271d31a6351c085bebc61c8902e4c574ddae186a211aa5d6ff40ac496"
+}

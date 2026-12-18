@@ -16108,6 +16108,30 @@ Distinguish the reported range from the longer codes and resolve the peak.
 
 
 
+## [smith_plot_lengths.py](scripts/smith_plot_lengths.py)
+
+Infer repetition lengths compatible with Smith--Smolin Fig. 1 vertices.
+
+### `interval_cover(allowed, max_m=rates.MAX_M)`
+
+Return an exact minimum hitting set for point-wise length sets.
+
+### `interval_cover.search(covered, chosen)`
+
+
+
+### `calculate()`
+
+
+
+### `write_results(output, result)`
+
+
+
+### `main()`
+
+
+
 ## [smith_rates.py](scripts/smith_rates.py)
 
 Recompute Smith--Smolin Fig. 1 for both readings of its noise ratio.
