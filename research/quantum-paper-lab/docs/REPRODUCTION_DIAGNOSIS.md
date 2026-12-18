@@ -1679,6 +1679,8 @@ Fern 与 Whaley 第 7 页用物理熵为 1 固定输入，再算 5 in 16 的逻�
 
 ## 如何缩小枚举规模和证明边界
 
+**检查单个门的改接，先列全同类门。** 初稿只改第 4 列，复查图 8b 第三块门序发现第 3 列还有一个 CZ。补上该列 9 个改接后，两列共用同一条原始线路，合计 19 条。六组矩阵分别比较均只剩第 4 列的同一解。 [原文对照](../directions/qec/MEK_CZ_LOCATION_COMPARISON.md) · [逐项差值](../directions/qec/results/mek-cz-location-20261218/comparison.csv)
+
 **Smith 与 Smolin 的散列熵检不出物理轴写反。** 初稿的短码翻转率颠倒了 qx/qz，散列曲线仍通过。改用独立的二次方程解并直接检查比值后，把每条综合征的 X、Z 逻辑标记一起交换，两基分布逐项一致，枚举与闭式速率最大差 1.19×10⁻¹⁶。 [原文对照](../directions/qec/SMITH_DUAL_AXES_COMPARISON.md) · [逐项差值](../directions/qec/results/smith-dual-axes-20261218/comparison.csv)
 
 **用未舍入的成本同时核对误差与改善倍数。** MEK 初稿把同块配对数当成了双输出利用率，并直接缩放表中成本。改按两轮实际接受率和跨块利用率分别计算，恢复了原分块成本 27.864410。72 种误差落窗的例子中，充分利用时最高成本 27.84998723，离下界仍差约 0.00001277。 [原文对照](../directions/qec/MEK_PARTIAL_PAIRS_COMPARISON.md) · [逐项差值](../directions/qec/results/mek-partial-pairs-20261218/comparison.csv)

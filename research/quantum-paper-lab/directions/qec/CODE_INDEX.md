@@ -11277,6 +11277,30 @@ Closed interval; each elementary operation rounds outwards.
 
 
 
+## [mek_cz_location.py](scripts/mek_cz_location.py)
+
+Locate the printed Fig. 8b block-3 CZ endpoint pair by exhaustive enumeration.
+
+### `restricted(a, basis)`
+
+
+
+### `phase_error(a, b)`
+
+
+
+### `maps(u, code, ancilla_code)`
+
+
+
+### `build()`
+
+
+
+### `main()`
+
+
+
 ## [mek_envelope.py](scripts/mek_envelope.py)
 
 Fixed-input MEK target envelopes; Python standard library only.
