@@ -6144,6 +6144,30 @@ Two-sided signed-SVD frame; return O_left, diagonal, O_right.
 
 
 
+## [fern_code_gap.py](scripts/fern_code_gap.py)
+
+Compare Fern Tables III/IV code gaps and finite-level gains to Unoptimized.
+
+### `read_csv(path)`
+
+
+
+### `half_last_place(text)`
+
+
+
+### `build_rows()`
+
+
+
+### `build_rows.add(kind, table, level, code_a, code_b)`
+
+
+
+### `main()`
+
+
+
 ## [fern_crossing.py](scripts/fern_crossing.py)
 
 Fig. 3 caption crossings and finite-range optimality, without sampling.
