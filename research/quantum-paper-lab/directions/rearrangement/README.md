@@ -4,11 +4,13 @@
 
 直接复用 [HiPARS](https://github.com/caps-tum/HiPARS) 的 Python/C++ 规划器、[第三方 Tetris 核心](https://github.com/tim4431/aod_vs_ripa)、SciPy 匹配与 SB3 训练器。这里补论文任务适配、固定版本运行与结果记录，逐篇区分参考实现和完整复现。
 
-[9 篇逐篇接入计划](PAPERS.md) · [早期运行记录（节选）](RESULTS.md) · [PPO 四组方法对照](PPO_METHOD_COMPARISON.md) · [MMH 分配与损耗对照](MINIMAX_COMPARISON.md) · [Tetris 并行位移对照](TETRIS_COMPARISON.md) · [代码目录](CODE_INDEX.md) · [第三方来源与许可](THIRD_PARTY.md)。17 项运行记录
+[10 篇逐篇实现状态](PAPERS.md) · [早期运行记录（节选）](RESULTS.md) · [PPO 四组方法对照](PPO_METHOD_COMPARISON.md) · [MMH 分配与损耗对照](MINIMAX_COMPARISON.md) · [Tetris 并行位移对照](TETRIS_COMPARISON.md) · [代码目录](CODE_INDEX.md) · [第三方来源与许可](THIRD_PARTY.md)。17 项运行记录
 
 公共计算放在 `scripts/assignment.py`（二维输入、SciPy 匹配与距离统计）、`scripts/transport_metrics.py`（三种分配共用的同步直线间距和损耗预测）、`scripts/paper_1d.py`（初态、动作评估与统计）和 `scripts/ppo_training.py`（训练记录与诊断）；论文环境、方法差异、运行入口分别保留。总仓库 checkout 内可从[体系文档](../../docs/README.md)查看五方向关系。
 
 ## 已运行的范围
+
+- [AtomMovr 双物种重排与损耗分界](ATOMMOVR_PAPER_COMPARISON.md)。图 4 的 20 档平滑分界寿命平均相差 2.54 秒。图 5c、5d 共同目标下 InsideOut 均全成功，基线的跨图变化比作者低 3.95 个百分点。
 
 HiPARS 输入为二维二值占据数组和矩形目标区。运行上游 `Sorting.sort_sequentially` 或 `Sorting.sort_parallel`，记录初末占据、原始移动对象、规划时间，并检查目标填满与原子数不变。
 

@@ -8834,6 +8834,17 @@
         "noise-qec",
         "reproduction-methods"
       ]
+    },
+    {
+      "id": "atommovr-paper-comparison",
+      "path": "directions/rearrangement/ATOMMOVR_PAPER_COMPARISON.md",
+      "title": "AtomMovr 双物种重排与损耗分界",
+      "category": "implementation",
+      "summary": "复用图 4 和图 5 的 372,800 次评估，比较两种算法的等成功率分界与共同目标下的表现。",
+      "topic_ids": [
+        "rearrangement",
+        "reproduction-methods"
+      ]
     }
   ],
   "search_goal_groups": [
@@ -14684,7 +14695,8 @@
         "atomflow-decisions-comparison",
         "atomflow-storage-comparison",
         "atomflow-table-bounds-comparison",
-        "atomflow-table-steps-comparison"
+        "atomflow-table-steps-comparison",
+        "atommovr-paper-comparison"
       ],
       "relations": [
         {
@@ -15086,6 +15098,11 @@
           "catalog": "runs",
           "id": "rearrangement-atomflow-table-steps",
           "reason": "表 I 公开五次计时与十次总时延、重排和每步印数的联合可行性。"
+        },
+        {
+          "catalog": "runs",
+          "id": "rearrangement-atommovr-paper",
+          "reason": "复用图 4 和图 5 的 372,800 次评估，比较两种算法的等成功率分界与共同目标下的表现。"
         }
       ]
     },
@@ -16427,7 +16444,8 @@
         "cirac-pulses-comparison",
         "zhang-transfer-comparison",
         "bk-kernel-comparison",
-        "shor-nodes-comparison"
+        "shor-nodes-comparison",
+        "atommovr-paper-comparison"
       ],
       "relations": [
         {
@@ -18769,6 +18787,11 @@
           "catalog": "runs",
           "id": "qec-shor-nodes",
           "reason": "由图 3 实线节点重建四条零点外推，检查表 II 全部根与固定产率量化的相容性。"
+        },
+        {
+          "catalog": "runs",
+          "id": "rearrangement-atommovr-paper",
+          "reason": "复用图 4 和图 5 的 372,800 次评估，比较两种算法的等成功率分界与共同目标下的表现。"
         }
       ]
     },

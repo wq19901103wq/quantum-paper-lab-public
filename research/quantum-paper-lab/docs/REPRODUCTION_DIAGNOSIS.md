@@ -181,6 +181,8 @@
 
 ## 从原图和公开实现确定共同的比较条件
 
+**AtomMovr 图 4 要先取比再平滑，图 5e 要区分切片和有效均时。** 按作者程序用 σ=1 平滑成功率比，20 档各有一个交点。直接在图 4d 的散点之间插值却各有三个，不能任选其一。图 5e 把横轴范围当成实际画出的点会多算两处零成功的条件，剔除这两处后，成功次数门槛与程序的差异为作者 6 处、本地 7 处。 [原文对照](../directions/rearrangement/ATOMMOVR_PAPER_COMPARISON.md) · [逐项差值](../directions/rearrangement/results/atommovr-paper-20261219/comparison.csv)
+
 - [Sivak 图 5c 的筛选阈值与规模效应](../directions/qec/SIVAK_TRANSFER_COMPARISON.md)先检查上次实际读取的文件，发现只对原图做了筛选。把未舍入区间应用到三次训练的倒数横轴后，部分阈值只剩 3 到 4 个同轮中心，不能拿来拟合。中段可用区间内，式 (8) 的降幅差仍有 1.509 至 4.412 个百分点。
 - [AtomMovr 图 3 与表 1 的三种算法排序](../directions/rearrangement/ATOMMOVR_ORDER_COMPARISON.md)从生成脚本追到同一初态池。跨算法、跨规模用同一个试次编号重抽，每一批都用新均时重算权重。2,000 批的指数排序相同。另查逐个去掉规模后的结果，指数本身受最小规模影响。
 - [Winklmann 图 6、7、10 的成像方差](../directions/imaging-readout/DETECTION_EXCESS_COMPARISON.md)看原文时在耗时讨论里找到窗口长度，再顺着模拟器依赖找到集成配置。先对照空位，再用占据减空位消去常数项。即使在 81×81 窗口下允许占据多出曝光的一次项和二次项，差分仍需两条曲线容差之和的 1.405 倍。

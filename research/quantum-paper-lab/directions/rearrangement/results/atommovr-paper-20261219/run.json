@@ -1,0 +1,70 @@
+{
+  "experiment": {
+    "id": "rearrangement-atommovr-paper",
+    "direction": "rearrangement",
+    "environment": ".venv-atommovr",
+    "script": "scripts/atommovr_paper.py",
+    "scope": "复用图 4 和图 5 的 372,800 次评估，比较两种算法的等成功率分界与共同目标下的表现。"
+  },
+  "date": "2026-12-19",
+  "status": "passed",
+  "status_scope": "execution",
+  "exit_code": 0,
+  "paper_id": "arxiv:2508.02670",
+  "paper_reproduced": false,
+  "scope": "复用图 4 和图 5 的 372,800 次评估，比较两种算法的等成功率分界与共同目标下的表现。",
+  "result": "图 4 的 20 档平滑分界寿命平均相差 2.54 秒。图 5c、5d 共同目标下 InsideOut 均全成功，基线的跨图变化比作者低 3.95 个百分点。",
+  "limitations": "本次只重算已存仿真。图 3 下界的程序目标数与图示不一致，缺发表批次的逐次输入。图 5d 仍有原料足够而重排失败的初态。",
+  "python": "3.11.15",
+  "dependencies": "Python 3.11 standard library",
+  "command": [
+    "python3",
+    "-B",
+    "scripts/atommovr_paper.py",
+    "--output",
+    "replay/atommovr-paper/metrics.json"
+  ],
+  "test_command": [
+    "python3",
+    "-B",
+    "-m",
+    "unittest",
+    "discover",
+    "-s",
+    "tests",
+    "-p",
+    "test_atommovr_paper.py"
+  ],
+  "reproduction_guide": "ATOMMOVR_PAPER_COMPARISON.md",
+  "sha256": {
+    "scripts/atommovr_paper.py": "6496ad354d8ccd41365449e153eb16bcec09a197ba59e03b3c9978625783102c",
+    "tests/test_atommovr_paper.py": "ea5dccb914c0563f61451245e4c41969a8562e79344e5720270af3237244214b",
+    "results/atommovr-paper-20261219/comparison.csv": "5f73a363b299f6d95c04bbf4d312a25c5d7d000ff715bc97c20d970096e046ad",
+    "results/atommovr-paper-20261219/metrics.json": "1a520da2cde62d1a766a5e3bdba34d2e9f32d94b779235e0047c91d65e167841",
+    "results/atommovr-paper-20261219/protocol.md": "28d45db3c67a663cea4e9c5837a82938452920d3430ff8ba29a55550b6f1585b",
+    "scripts/atommovr_pairs.py": "d58d21d15410660b7f62eb88ea925c011b5ba10e2373f0173d7181141ec62d51",
+    "scripts/atommovr_time.py": "d4484b5d4a3710e8224edee62c22a4b7425d78b3b82dd7902907d43709ab424c",
+    "results/atommovr-fig4-author-20261106/metrics.json": "acfb638338e326d81b3e0795dbebca66752d2fb135062b8ed266404c4b8215fc",
+    "results/atommovr-fig4-20261106/metrics.json": "b3a7d4d7235f6339c557d5a5ff20d25aeefbe1edacffb7e329a254708103817b",
+    "results/atommovr-fig5c-author-20261106/metrics.json": "b2b21cbf6b112e35558762279df6773010f9c0543ac419d81d98399c47443b6f",
+    "results/atommovr-fig5c-20261210/metrics.json": "6f38c41b0f585da562c563f906d8cf9fd392f8e6b5ccca813fcb65a3632800f7",
+    "results/atommovr-fig5de-author-20261210/metrics.json": "ad9fc66f2142c2a8fd82b074ee9a64c0d9abd78177da92ca8adcbfc6dd4f2794",
+    "results/atommovr-fig5de-20261210/metrics.json": "b65b3e09549a0c6fc751f8d9bb385819cdbec02469c92e3c630fd583327106d4",
+    "results/atommovr-fig4-20261106/points.zip": "23e384cdcc5f8cee5c69286ce5b98670644a327eb07cd0f45ad45e207053d4e4",
+    "results/atommovr-fig5c-20261210/arrays.npz": "d054206adb5bfc1af46f5af96553e8a06e3a4c821427126dcf0e9752e2764835",
+    "results/atommovr-fig5de-20261210/shots.npz": "8654f555f0003beb0bf3538f4332c53bc1ec90df9fef8e9f5294d0f40dbccde9"
+  },
+  "result_kind": "simulation_replay",
+  "sources_sha256": {
+    "2508.02670v2.pdf": "9474558e3d47e1e68b13b3b85790cf8d78881f3e62363af5147505cb72b3c817",
+    "at-v2.src": "b69800513ae2fac2235cce5576b2a602af1da084bd8b30156a7cbe86c1310feb",
+    "paper_figures.ipynb": "fba75113766a41a65299a3f37dc7b1ca294b50e3250909d26660b90748535bd2",
+    "Fig_3_final.svg": "d13a7fee155e3cc1b105d364db196764a35aa49faa105bc22c87e7ae515ca2d8",
+    "fig3_final_260508.nc": "85b0060319e975f1a3f303b0a8bca6f2710aab1b4051e9bb61809852dcd08e90",
+    "fig2a_final_260505.nc": "cc281b73460fa9fad592c09d0c30ca4732bc973dca18a6b0f7ccdac48464be33",
+    "fig2b_final_260505.nc": "e23fc483beb886f598d159a31ca808ebe55ce580fadf92e1ee8f69cd1493d2b1",
+    "fig4_final_260505.nc": "5bc6959de8778bd063c6343e9c6eb761ce0499d62bb85cefd1cedcfcda0910d9",
+    "fig5c_final_260507.nc": "2656cb1bfcdb25d12f70b0776383fc4c589fc6b2efcf818a88897fe3f1b09c0b",
+    "fig5de_260513.nc": "1b64799d31b4caf2e30ac34aefb4a614c1e4ac91e1f3c058989f260aa44a8314"
+  }
+}
