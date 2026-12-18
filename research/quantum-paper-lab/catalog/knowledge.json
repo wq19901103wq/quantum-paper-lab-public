@@ -7968,6 +7968,17 @@
         "noise-qec",
         "reproduction-methods"
       ]
+    },
+    {
+      "id": "fern-xz-depth-comparison",
+      "path": "directions/qec/FERN_XZ_DEPTH_COMPARISON.md",
+      "title": "Fern 与 Whaley 的独立 X、Z 噪声九层下界",
+      "category": "implementation",
+      "summary": "第 6 页正文，5 in 84 后再串接九层完美码的独立 X、Z 噪声阈值。",
+      "topic_ids": [
+        "noise-qec",
+        "reproduction-methods"
+      ]
     }
   ],
   "search_goal_groups": [
@@ -12079,7 +12090,8 @@
         "zen-shared-fit-comparison",
         "bdsw-parity-comparison",
         "yan-bp-edges-comparison",
-        "smith-biased-zero-comparison"
+        "smith-biased-zero-comparison",
+        "fern-xz-depth-comparison"
       ],
       "relations": [
         {
@@ -13241,6 +13253,11 @@
           "catalog": "runs",
           "id": "qec-smith-biased-zero",
           "reason": "第 3 页固定 qz 的两条非对称独立翻转路径，枚举 m=1 至 256 的零速率阈值。"
+        },
+        {
+          "catalog": "runs",
+          "id": "qec-fern-xz-depth",
+          "reason": "第 6 页正文，5 in 84 后再串接九层完美码的独立 X、Z 噪声阈值。"
         }
       ]
     },
@@ -15082,7 +15099,8 @@
         "zen-shared-fit-comparison",
         "bdsw-parity-comparison",
         "yan-bp-edges-comparison",
-        "smith-biased-zero-comparison"
+        "smith-biased-zero-comparison",
+        "fern-xz-depth-comparison"
       ],
       "relations": [
         {
@@ -17039,6 +17057,11 @@
           "catalog": "runs",
           "id": "qec-smith-biased-zero",
           "reason": "第 3 页固定 qz 的两条非对称独立翻转路径，枚举 m=1 至 256 的零速率阈值。"
+        },
+        {
+          "catalog": "runs",
+          "id": "qec-fern-xz-depth",
+          "reason": "第 6 页正文，5 in 84 后再串接九层完美码的独立 X、Z 噪声阈值。"
         }
       ]
     },
@@ -34902,7 +34925,8 @@
         "fern-outer-tail-comparison",
         "fern-two-tail-comparison",
         "fern-independent-tail-comparison",
-        "fern-inset-grid-comparison"
+        "fern-inset-grid-comparison",
+        "fern-xz-depth-comparison"
       ],
       "version": "arXiv:0708.1597v3，2008-10-08",
       "reading_level": "selected-sections",

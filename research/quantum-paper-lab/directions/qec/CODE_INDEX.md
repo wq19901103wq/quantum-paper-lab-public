@@ -8686,6 +8686,62 @@ Return the smallest positive equality root of Proposition 3, in percent.
 
 
 
+## [fern_xz_depth.py](scripts/fern_xz_depth.py)
+
+Fern & Whaley p. 6. Independent groups of recombined 5-in-84 trees.
+
+### `laws(p)`
+
+
+
+### `alias(law, bits)`
+
+
+
+### `tables(k)`
+
+
+
+### `stamp(k, fresh=False)`
+
+
+
+### `unit(fresh)`
+
+
+
+### `seed_for(k, g, fresh)`
+
+
+
+### `build(exe, fresh=False)`
+
+
+
+### `draw(exe, k, g, depth=9, fresh=False)`
+
+
+
+### `validate(row, k, g, fresh=False)`
+
+
+
+### `simulate(folder, workers, fresh=False)`
+
+
+
+### `root(y)`
+
+
+
+### `stats(rows, fresh=False)`
+
+
+
+### `main()`
+
+
+
 ## [fit_graphqec_matching.py](scripts/fit_graphqec_matching.py)
 
 Run the authors' archived S15 fit on both sets of Concat-Matching counts.

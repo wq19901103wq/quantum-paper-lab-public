@@ -1,0 +1,51 @@
+{
+  "experiment": {
+    "id": "qec-fern-xz-depth",
+    "direction": "qec",
+    "environment": ".venv",
+    "script": "scripts/fern_xz_depth.py",
+    "scope": "第 6 页正文，5 in 84 后再串接九层完美码的独立 X、Z 噪声阈值。"
+  },
+  "date": "2026-12-18",
+  "status": "passed",
+  "status_scope": "execution",
+  "exit_code": 0,
+  "paper_id": "arxiv:0708.1597",
+  "paper_reproduced": false,
+  "scope": "第 6 页正文，5 in 84 后再串接九层完美码的独立 X、Z 噪声阈值。",
+  "result": "原文 11.28061%，追加批算得 11.28051347%，差 −0.00009653 个百分点。标准误 0.00002956、插值变化 0.00000088 个百分点，均达到正文精度。",
+  "limitations": "固定印数处的熵比 1 高 3.16 个本地标准误。两次阈值估计在三倍合并标准误内。退极化精度和双 Pauli 外码长仍有缺口。",
+  "python": "3.11.15",
+  "dependencies": "Python 3.11 standard library, C++17 (Apple Clang and libc++ for exact group replay)",
+  "command": [
+    "python3",
+    "-B",
+    "scripts/fern_xz_depth.py",
+    "--output",
+    "replay/fern-xz-depth/metrics.json"
+  ],
+  "test_command": [
+    "python3",
+    "-B",
+    "-m",
+    "unittest",
+    "discover",
+    "-s",
+    "tests",
+    "-p",
+    "test_fern_xz_depth.py"
+  ],
+  "reproduction_guide": "FERN_XZ_DEPTH_COMPARISON.md",
+  "sha256": {
+    "scripts/fern_xz_depth.py": "db3df2b046eba9a6411533bb221e48fbd2cd02c1ba75adf47537daf734269751",
+    "tests/test_fern_xz_depth.py": "cb1c7c2cba2551b1cbaaab5ba2b02b46f4fdf4984baa916edb56bb52ef83d919",
+    "results/fern-xz-depth-20261218/batches.json": "16302c02a0fdbe807a5a47b80601957f2025a418fcc99ad7be1d15738cdba22d",
+    "results/fern-xz-depth-20261218/comparison.csv": "4c161810dc574a0553f41172bb21b92990fdcf2afdc02cf6bacf3e4dbcabf971",
+    "results/fern-xz-depth-20261218/metrics.json": "ad6ec164c3ed8aac4da9d97c6247bd5b230240c2d5585d3d3c7559c378d942cd",
+    "results/fern-xz-depth-20261218/protocol.md": "2c58ae8114f29255bd8db1722a7783092f38cf263eabfdf459cabf92165677ce",
+    "results/fern-xz-depth-20261218/resampled.json": "f965770c2104b76ff4a069038685418578649569be2c2c7e6c8ac290eee43b2b",
+    "scripts/fern_xz_depth.cpp": "cc53ac7563ca0f0e15cfdc06b96519f992084bddbeecf3dbbaecf7b1ed67a697",
+    "scripts/fern_xz_resampled.cpp": "34fe7328e57d175f51cc53c3e79d0e51ec4de08ad9db57e7ed6e0420724d7ed9",
+    "scripts/fern_entropy.cpp": "6fd3856e4a87d2296601760f901658f153f76728f502087d8a17cd84c80778bd"
+  }
+}
