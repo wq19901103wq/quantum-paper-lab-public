@@ -1,0 +1,55 @@
+{
+  "experiment": {
+    "id": "qec-zen-layout-hulls",
+    "direction": "qec",
+    "environment": ".venv",
+    "script": "scripts/zen_layout_hulls.py",
+    "scope": "图 21 的五条固定线路，每条按 20 个噪声点检验两个图例系数能否共用权重。"
+  },
+  "date": "2026-12-18",
+  "status": "passed",
+  "status_scope": "execution",
+  "exit_code": 0,
+  "paper_id": "arxiv:2402.17761",
+  "paper_reproduced": false,
+  "scope": "图 21 的五条固定线路，每条按 20 个噪声点检验两个图例系数能否共用权重。",
+  "result": "九比特全连接在接受指数 3.42 的舍入窗内，原尺度错误系数最大 3.915788，比图例 3.97 低 0.054212。五条线路中，原尺度 3 条、对数尺度 4 条可同时解释两个系数。",
+  "limitations": "每条线路独立选择非负权重，只判断可行性。没有重训策略，也没有还原作图程序。",
+  "python": "3.11.15",
+  "dependencies": "Python standard library",
+  "command": [
+    "python3",
+    "-B",
+    "scripts/zen_layout_hulls.py",
+    "--output",
+    "replay/zen-layout-hulls/metrics.json"
+  ],
+  "test_command": [
+    "python3",
+    "-B",
+    "-m",
+    "unittest",
+    "discover",
+    "-s",
+    "tests",
+    "-p",
+    "test_zen_layout_hulls.py"
+  ],
+  "reproduction_guide": "ZEN_LAYOUT_HULLS_COMPARISON.md",
+  "sha256": {
+    "scripts/zen_layout_hulls.py": "967106f7e2a7c10e5b86603ef3cd7ae7e1f0c9bfa911ecf1b4643ffedde512c1",
+    "tests/test_zen_layout_hulls.py": "9310f29229228bf736c16f90b3400918939b5abb9f3579fccd228ea6ea84e9e8",
+    "results/zen-layout-hulls-20261218/comparison.csv": "a96452c954f3c4ffdc0dda5f16e700f5baa3da2c9b314cb8aee53001af1b043d",
+    "results/zen-layout-hulls-20261218/metrics.json": "6d1257b1905b80bafe79d8f75d98a07e8b6460302840b905adefcdd3bf07af98",
+    "results/zen-layout-hulls-20261218/protocol.md": "ded609e9b3dbfe0ecb1b3859cdb83bb372c52081d667dbbbb93249c12c5a6fa4",
+    "results/zen-surface-layouts-20261216/metrics.json": "db442e63e27893c9fbe953df4f584e015b5609208d818689659990bb9af1eacc",
+    "results/zen-five-connectivity-20261212/metrics.json": "e5e7357b570ba97ca593589356b5fbbfbb8f541f101ff7ba40cbb5d1d268c176",
+    "results/zen-steane-connectivity-20261213/metrics.json": "609ae4aaa00e5dff476a8b5db8227b40198883e53bf50e262cdc776e7250dbd7",
+    "results/zen-surface-layouts-20261216/comparison.csv": "4d6146daeae8537fd7b9fcc4258685fdaac3597b208da7e0ade8f47738ddaa85",
+    "scripts/zen_shared_fit.py": "213294609159603e044fab5d4957dcd9661eb739998b28ea9eab995ea533fbef",
+    "scripts/zen_curve_classes.py": "4bb036773e77b6c5800d4e0f90b77f236525fc7a4387fc84de933bbab6208e85",
+    "scripts/zen_fault_orders.py": "51a9f57de763d5344a166ae2faa88ce63006758e3c04c615ff31e7c530d541fe",
+    "scripts/zen_orders.py": "4120f32a118d45520f2e9113f33c368613c2d344257fd92f2305c4f077c62b29",
+    "scripts/zen_surface17_lookup.py": "06c32646ce72079885a513763eceaa1f34e20d853c6d139173b3ff5683ce26f1"
+  }
+}

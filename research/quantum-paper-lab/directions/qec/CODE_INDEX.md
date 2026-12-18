@@ -18136,6 +18136,34 @@ Jointly search Zen Fig. 8e order classes and fixed recovery tables.
 
 
 
+## [zen_layout_hulls.py](scripts/zen_layout_hulls.py)
+
+Test paired Fig. 21 fit-label compatibility for five archived circuits.
+
+### `_bernstein(coefficients, p)`
+
+
+
+### `load_points()`
+
+
+
+### `_point(index, p, a, q)`
+
+
+
+### `analyze(points)`
+
+
+
+### `run()`
+
+
+
+### `main()`
+
+
+
 ## [zen_layouts.py](scripts/zen_layouts.py)
 
 Recompute 20 archived and two printed seven-qubit Steane |0> layout candidates against PRX Fig. 10.
