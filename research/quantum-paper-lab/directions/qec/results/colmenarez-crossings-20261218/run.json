@@ -1,0 +1,49 @@
+{
+  "experiment": {
+    "id": "qec-colmenarez-crossings",
+    "direction": "qec",
+    "environment": ".venv",
+    "script": "scripts/colmenarez_crossings.py",
+    "scope": "图 5 和 S4 加态相邻码距在完整双批的共同网格上的交点。"
+  },
+  "date": "2026-12-18",
+  "status": "passed",
+  "status_scope": "execution",
+  "exit_code": 0,
+  "paper_id": "arxiv:2601.05113",
+  "paper_reproduced": false,
+  "scope": "图 5 和 S4 加态相邻码距在完整双批的共同网格上的交点。",
+  "result": "两个版本各 24 组原图和固定双批曲线均有交点。非旋转 UE 码距 9 至 11 的交点从图上约 0.0717286 移到 0.0720148，差 +0.0002862。",
+  "limitations": "交点是读图诊断。固定双批通过 360/362，未纳入选择性追样。",
+  "python": "3.11.15",
+  "dependencies": "Python standard library",
+  "command": [
+    "python3",
+    "-B",
+    "scripts/colmenarez_crossings.py",
+    "--output",
+    "replay/colmenarez-crossings/metrics.json"
+  ],
+  "test_command": [
+    "python3",
+    "-B",
+    "-m",
+    "unittest",
+    "discover",
+    "-s",
+    "tests",
+    "-p",
+    "test_colmenarez_crossings.py"
+  ],
+  "reproduction_guide": "COLMENAREZ_CROSSINGS_COMPARISON.md",
+  "sha256": {
+    "scripts/colmenarez_crossings.py": "b4cda435612da7e554bb9c4d64ff1c97298278e83f872646eef47e89c932c874",
+    "tests/test_colmenarez_crossings.py": "6021032b7220582ea5daf039a6380b6b6bd74af3ebf97d3586fc2e18f66a1c62",
+    "results/colmenarez-crossings-20261218/comparison.csv": "c72fc034ef0d58046144ca7592d07c560ae52ae525fcdb441db6f4883bccd2b8",
+    "results/colmenarez-crossings-20261218/metrics.json": "11c3b0a8926705485eb3ab138ebe3f5160ba864100ba79bb65bda80a73efa422",
+    "results/colmenarez-crossings-20261218/protocol.md": "f52f9d1016e3e8ca9d0bb2b01d11da3c46797ec0e992a9769c207571874f5cd8",
+    "results/colmenarez-exact-20261217/comparison.csv": "ae76503f9addd66ce1c35d42bcf7165bcef3c899f35cdf739e6d18afc978bb66",
+    "results/colmenarez-mirror-20261215/s4.csv": "582cdbbed75a4849129c8f8c8a3174a09bba25b309432f8e7472bed285eabc66",
+    "results/colmenarez-plus-20261215/comparison.csv": "a0a46a8d7997f4a52b582adad9562af6d189d89170e2ecda4220a15414a134b2"
+  }
+}

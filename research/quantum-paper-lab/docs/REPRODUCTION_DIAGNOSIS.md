@@ -56,6 +56,8 @@
 
 ## 分清配对数据、图上读数和可达范围
 
+**反向的单点可能只改变交点所在区间。** Colmenarez 非旋转 UE 的第 13 号点符号相反，但差值均小于两码距容差和，相邻两侧仍有稳定的相反符号。仅用两码距都有正值的相邻网格段插值，并用合成例子修正了共享端点被计两次的问题。 [原文对照](../directions/qec/COLMENAREZ_CROSSINGS_COMPARISON.md) · [逐项差值](../directions/qec/results/colmenarez-crossings-20261218/comparison.csv)
+
 **比较多种编码时，先从完整输入网格确定分母。** Colmenarez 的草稿只数至少有一种编码读数的组，漏掉了三者皆缺的 22 组。按 150 组原网格复查后，完整 109 组，缺一种 16 组、缺两种 3 组，另 22 组全缺，合计读数 362 个。保留三者完整组中的 UEA 超差点。 [原文对照](../directions/qec/COLMENAREZ_BEST_COMPARISON.md) · [逐项差值](../directions/qec/results/colmenarez-best-20261218/comparison.csv)
 
 **Colmenarez 的布局差要按完整网格找缺项。** 只查旋转侧读数会漏掉 41 组两侧都无图值的条件。改用 225 组网格后，另有 6 组缺非旋转。旧容差已含读图余量，以归档原容差相加核对，3 个反向点均未超限，额外余量只作敏感性分析。 [原文对照](../directions/qec/COLMENAREZ_LAYOUT_COMPARISON.md) · [逐项差值](../directions/qec/results/colmenarez-layout-20261218/comparison.csv)

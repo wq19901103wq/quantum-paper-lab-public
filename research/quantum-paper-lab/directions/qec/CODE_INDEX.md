@@ -4268,6 +4268,38 @@ confidence intervals. The 0.0003 midpoint bound comes from archived extractor.
 
 
 
+## [colmenarez_crossings.py](scripts/colmenarez_crossings.py)
+
+Compare adjacent-distance curve crossings on the fixed Colmenarez grid.
+
+### `read(path)`
+
+
+
+### `idx(r)`
+
+
+
+### `readings(rows)`
+
+
+
+### `load()`
+
+
+
+### `tolerance(point, version)`
+
+
+
+### `crossings(data)`
+
+
+
+### `main()`
+
+
+
 ## [colmenarez_dem.py](scripts/colmenarez_dem.py)
 
 Replay S4 rotated ME, crossing graph edge order and weights on identical shots.
