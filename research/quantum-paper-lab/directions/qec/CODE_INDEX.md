@@ -16428,6 +16428,78 @@ Return P(syndrome, logical X, logical Z) from all 4**m strings.
 
 
 
+## [smith_fig1_bias.py](scripts/smith_fig1_bias.py)
+
+Infer a common Fig. 1 noise bias from the hashing curve alone.
+
+### `probabilities(p, r)`
+
+Solve q_hi/q_lo=r and q_hi+q_lo-q_hi*q_lo=p.
+
+### `hash_at(p, r)`
+
+
+
+### `repetition_rate_r(m, p, r, reverse=False)`
+
+
+
+### `rate_axes(m, qx, qz)`
+
+
+
+### `r_at_hash(p, target)`
+
+Invert on r>=1; the entropy sum falls as the axes become unequal.
+
+### `fit_bias(rows)`
+
+
+
+### `rate_bounds(p, low, high, reverse)`
+
+
+
+### `rate_bounds.envelope(a, b)`
+
+
+
+### `enclosing_axes(p, r)`
+
+
+
+### `enclosing_axes.bounds(factor)`
+
+
+
+### `exact_rate(m, x, z)`
+
+
+
+### `exact_envelope(p, low, high, rev)`
+
+
+
+### `exact_envelope.at(a, b, d)`
+
+
+
+### `check_window(points, half)`
+
+
+
+### `calculate()`
+
+
+
+### `calculate.optimum(reverse)`
+
+
+
+### `main()`
+
+
+
 ## [smith_joint_law.py](scripts/smith_joint_law.py)
 
 Exhaustive check of Smith--Smolin's CatCodeProbs joint law.

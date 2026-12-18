@@ -1715,6 +1715,8 @@ Fern 与 Whaley 第 7 页用物理熵为 1 固定输入，再算 5 in 16 的逻�
 
 ## 如何缩小枚举规模和证明边界
 
+**拟合后的基线要用同一参数重算。** Smith 与 Smolin 图 1 首稿把固定比值 9 的散列阈值 0.27358953 填进了偏置中点预测。代回中点后不为零，已改为 0.27359808。图注方向的最佳速率接近机器精度，用有理输入和对数界确认其符号，整个偏置范围均未达到图注阈值。 [原文对照](../directions/qec/SMITH_FIG1_BIAS_COMPARISON.md) · [逐项差值](../directions/qec/results/smith-fig1-bias-20261218/comparison.csv)
+
 **区分绝对误差和近似式的相对偏差。** MEK 初稿误称递推会离开小误差区。固定初始 p=0.001 逐轮复算后，输出错误率从约 9.03×10⁻⁶ 降到 1.48×10⁻¹³²，完整公式与首项之比却从 1.00378 增至 1.12877。已修正解释并用实际递推检查这两种变化。 [原文对照](../directions/qec/MEK_EXPONENTS_COMPARISON.md) · [逐项差值](../directions/qec/results/mek-exponents-20261218/comparison.csv)
 
 **先检验横坐标能否达到，再看两个系数是否同时可达。** 图 21 的五条线路都能单独达到接受指数。九比特全连接在接受指数允许的范围内，两种尺度的错误系数都偏低。七比特全连接仅对数尺度相容。五比特两条线路还含 CZ 门，初稿漏列该门种，已对照逐门记录补正，原始数据不变。 [原文对照](../directions/qec/ZEN_LAYOUT_HULLS_COMPARISON.md) · [逐项差值](../directions/qec/results/zen-layout-hulls-20261218/comparison.csv)
