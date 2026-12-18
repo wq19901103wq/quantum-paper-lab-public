@@ -1,0 +1,51 @@
+{
+  "experiment": {
+    "id": "qec-graphqec-bb-failures",
+    "direction": "qec",
+    "environment": ".venv",
+    "script": "scripts/graphqec_bb_failures.py",
+    "scope": "用表 1 的四行 BB 码首发计数与固定本地直方图重算 S11，分解 BP-OSD 相对网络的倍率。"
+  },
+  "date": "2026-12-18",
+  "status": "passed",
+  "status_scope": "execution",
+  "exit_code": 0,
+  "paper_id": "arxiv:2502.19971",
+  "paper_reproduced": false,
+  "scope": "用表 1 的四行 BB 码首发计数与固定本地直方图重算 S11，分解 BP-OSD 相对网络的倍率。",
+  "result": "BB144 网络原印数 0.0000955，本地 0.0000949776，差 −0.0000005224。基线相对网络的 S11 倍率从首发 18.1911 到本地 19.5958，主要来自错块率的 14.9021 倍。",
+  "limitations": "四行均超出印数半个末位，按整次样本三倍合并标准误与首发相容。沿用 BB144 网络 40 万次与基线 8 万次，未复现训练与动态停止。",
+  "python": "3.11.15",
+  "dependencies": "Python standard library",
+  "command": [
+    "python3",
+    "-B",
+    "scripts/graphqec_bb_failures.py",
+    "--output",
+    "replay/graphqec-bb-failures/metrics.json"
+  ],
+  "test_command": [
+    "python3",
+    "-B",
+    "-m",
+    "unittest",
+    "discover",
+    "-s",
+    "tests",
+    "-p",
+    "test_graphqec_bb_failures.py"
+  ],
+  "reproduction_guide": "GRAPHQEC_BB_FAILURES_COMPARISON.md",
+  "sha256": {
+    "scripts/graphqec_bb_failures.py": "1c44c9553db28623a38b1b3e60677285ff0a9db11ee18bba159db891a503930b",
+    "tests/test_graphqec_bb_failures.py": "f07a5394e7490c5f43ac5fa12b0a1e4a0a3d8ab0a2bf6b8948d95f8f5008d3b8",
+    "results/graphqec-bb-failures-20261218/comparison.csv": "d9787f8eb50dc7ab999c79e67ab9af996c565899f08033a170686a991d57d9a3",
+    "results/graphqec-bb-failures-20261218/metrics.json": "b7eaa7aa0b51dbe69fbeddc8ace0e06449abd14e9d0a7e8523eba58abb4e9dd4",
+    "results/graphqec-bb-failures-20261218/protocol.md": "c0c65f7971366e4651feb0feb6342bd97733d38432f8b14c2b44449bed87bbe7",
+    "references/graphqec-table1.csv": "b2caed917ceb109f2de2d7c283041f48968eaa75f8df5935180617bb01c8e89a",
+    "results/graphqec-bb72-20261216/metrics.json": "4c8597796af20591cbb82d98c5014d3ffbcea3f0c39d6fab4c3c8fefc6880906",
+    "results/graphqec-bb72-bposd-400k-20261216/metrics.json": "8d49af89d8645c0410e862c46a12c06eba7b3ed0c7828d2c500502d9e59c0960",
+    "results/graphqec-bb144-full-20261218/metrics.json": "6873416e6352925ea5169ec1004a0a47a50b702fbe2cefc6f7881847ad731926",
+    "results/graphqec-table-joint-20261218/metrics.json": "e9d72cc1debbd552931cd3c6e3d8c13631de48ad33cb50ab1e4133f4071b5f50"
+  }
+}

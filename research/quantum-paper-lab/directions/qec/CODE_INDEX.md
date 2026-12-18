@@ -9446,6 +9446,38 @@ Aggregate whole-shot histograms from locked and fresh ranks.
 
 
 
+## [graphqec_bb_failures.py](scripts/graphqec_bb_failures.py)
+
+Decompose Table 1 BB-code logical-bit error ratios (stdlib only).
+
+### `read_json(name)`
+
+
+
+### `summarize(n, failures, bits, k, r, hist=None)`
+
+
+
+### `add_hist(a, b)`
+
+
+
+### `histograms()`
+
+
+
+### `calculate()`
+
+
+
+### `write_csv(path, data)`
+
+
+
+### `main()`
+
+
+
 ## [graphqec_bp.py](scripts/graphqec_bp.py)
 
 Reconstruct the two classical color-code columns in Hu et al., Table 1.
