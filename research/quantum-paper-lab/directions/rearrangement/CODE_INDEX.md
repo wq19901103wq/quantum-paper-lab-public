@@ -389,6 +389,30 @@ Exhaustive test of a shared priority order for AtomFlow Fig. 7 side storage.
 
 
 
+## [atomflow_table_bounds.py](scripts/atomflow_table_bounds.py)
+
+Bounds for whether AtomFlow's public five timings could be a subset of Table I.
+
+### `summarize(values, sample=False)`
+
+
+
+### `continuous_bounds(mean)`
+
+
+
+### `enumerate_grid()`
+
+
+
+### `run()`
+
+
+
+### `main()`
+
+
+
 ## [atomflow_timeline.py](scripts/atomflow_timeline.py)
 
 Replay AtomFlow Fig. 8 from saved author outputs, without running notebook code.

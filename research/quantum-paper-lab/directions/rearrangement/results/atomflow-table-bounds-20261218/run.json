@@ -1,0 +1,47 @@
+{
+  "experiment": {
+    "id": "rearrangement-atomflow-table-bounds",
+    "direction": "rearrangement",
+    "environment": "../control/.deps/bk98",
+    "script": "scripts/atomflow_table_bounds.py",
+    "scope": "表 I 十次总时延与五次作者公开记录的离线约束。"
+  },
+  "date": "2026-12-18",
+  "status": "passed",
+  "status_scope": "execution",
+  "exit_code": 0,
+  "paper_id": "arxiv:2607.11490",
+  "paper_reproduced": false,
+  "scope": "表 I 十次总时延与五次作者公开记录的离线约束。",
+  "result": "表 I 为 25.3±0.2 ms。公开五次均值 25.44 ms，高 0.14 ms。假设五次属于表 I，精确中心不可行，按末位窗口和 0.1 ms 刻度，总体及样本标准差各有 82 和 36 组非降补全。",
+  "limitations": "仅作公开记录离线分析，不能认定五次与原表同批，也未补造十次测量。",
+  "python": "3.11.15",
+  "dependencies": "Python standard library",
+  "command": [
+    "python3",
+    "-B",
+    "scripts/atomflow_table_bounds.py",
+    "--output",
+    "replay/atomflow-table-bounds/metrics.json"
+  ],
+  "test_command": [
+    "python3",
+    "-B",
+    "-m",
+    "unittest",
+    "discover",
+    "-s",
+    "tests",
+    "-p",
+    "test_atomflow_table_bounds.py"
+  ],
+  "reproduction_guide": "ATOMFLOW_TABLE_BOUNDS_COMPARISON.md",
+  "sha256": {
+    "scripts/atomflow_table_bounds.py": "b0063aa68cf8642130fc335ae5d348d14c9619dbc3b9046c5f800e020414f645",
+    "tests/test_atomflow_table_bounds.py": "e09241adc369314d0397e163ff975dfb0c221c933d78ea71921c5f03620da3f6",
+    "results/atomflow-table-bounds-20261218/comparison.csv": "a09aaeacfe0c2a6a9136c6c79eb3bff53a90c67cabe7bb3f566e44fa26179c7f",
+    "results/atomflow-table-bounds-20261218/metrics.json": "a2c66130f85cca0f7398a5f3777bbb1a3950c937457e08ecca7c141a9b223932",
+    "results/atomflow-table-bounds-20261218/protocol.md": "b38055ec53448a16ebd39aeff0ae8ab0862ad01122ddefc47f92efa41d652138",
+    "results/atomflow-queue-20261216/metrics.json": "f0aef49902710e5079b9c34646ecb5cc3459e92b899274fcd478010c51a2de2a"
+  }
+}

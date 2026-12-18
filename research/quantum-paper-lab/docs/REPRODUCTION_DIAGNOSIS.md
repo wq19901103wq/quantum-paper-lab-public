@@ -1757,6 +1757,8 @@ Fern 与 Whaley 第 7 页用物理熵为 1 固定输入，再算 5 in 16 的逻�
 
 ## 同时核对多个约束
 
+**比较子样本与全样本时要固定均值再求最小方差。** AtomFlow 的五次数据标准差大于十次印数，仍不足以排除同批。剩余值相等时取得最小离差平方和，比较精确中心与印数窗口后结论不同。初稿的均值和标准差写成常量，已改为读取归档计算，并检查所有可行元组。 [原文对照](../directions/rearrangement/ATOMFLOW_TABLE_BOUNDS_COMPARISON.md) · [逐项差值](../directions/rearrangement/results/atomflow-table-bounds-20261218/comparison.csv)
+
 **统一网格的可行例和无解证明要分开。** 两个印数窗约束端点，第三行限制最小步长，把实数网格压到 32 种间隔数。核对七行的必要条件排除全部间隔，再用九组具体网格验证全部 3003 个六行子集。有限试步未命中本身无法证明无解。 [原文对照](../directions/qec/SHOR_GRID_CONFLICT_COMPARISON.md) · [逐项差值](../directions/qec/results/shor-grid-conflict-20261218/comparison.csv)
 
 **先比较占据数相同的两行。** 共用列顺序要求同长度前缀一致。图 7b 两对等长行各自至少差两格，恰好达到全枚举下界。两版逐行数不同，不能把这四格当作全板差格。 [原文对照](../directions/rearrangement/ATOMFLOW_STORAGE_COMPARISON.md) · [逐项差值](../directions/rearrangement/results/atomflow-storage-20261218/comparison.csv)
