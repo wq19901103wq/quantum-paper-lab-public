@@ -8869,6 +8869,17 @@
         "quantum-control",
         "reproduction-methods"
       ]
+    },
+    {
+      "id": "fern-equal-axes-comparison",
+      "path": "directions/qec/FERN_EQUAL_AXES_COMPARISON.md",
+      "title": "Fern 等的广义 Shor 码在等轴信道下的纠错范围",
+      "category": "implementation",
+      "summary": "对原文 V.B 的 x=z 比较覆盖所有物理 y，按联合 Pauli 分布核对 15 位与 25 位的恒等信道收敛范围，并复算九个印数。",
+      "topic_ids": [
+        "noise-qec",
+        "reproduction-methods"
+      ]
     }
   ],
   "search_goal_groups": [
@@ -13077,7 +13088,8 @@
         "dejmps-baselines-comparison",
         "mek-table-chain-comparison",
         "fern-precision-comparison",
-        "shor-nodes-comparison"
+        "shor-nodes-comparison",
+        "fern-equal-axes-comparison"
       ],
       "relations": [
         {
@@ -14514,6 +14526,11 @@
           "catalog": "runs",
           "id": "qec-shor-nodes",
           "reason": "由图 3 实线节点重建四条零点外推，检查表 II 全部根与固定产率量化的相容性。"
+        },
+        {
+          "catalog": "runs",
+          "id": "qec-fern-equal-axes",
+          "reason": "对原文 V.B 的 x=z 比较覆盖所有物理 y，按联合 Pauli 分布核对 15 位与 25 位的恒等信道收敛范围，并复算九个印数。"
         }
       ]
     },
@@ -16477,7 +16494,8 @@
         "shor-nodes-comparison",
         "atommovr-paper-comparison",
         "cpf-reservoir-comparison",
-        "peters-selection-comparison"
+        "peters-selection-comparison",
+        "fern-equal-axes-comparison"
       ],
       "relations": [
         {
@@ -18834,6 +18852,11 @@
           "catalog": "runs",
           "id": "control-peters-selection",
           "reason": "按作者 ad938ca 修订图 4a–c 的原条件，从最佳检查点重放验证与测试，重算柱值、整条曲线及六种反馈排名。"
+        },
+        {
+          "catalog": "runs",
+          "id": "qec-fern-equal-axes",
+          "reason": "对原文 V.B 的 x=z 比较覆盖所有物理 y，按联合 Pauli 分布核对 15 位与 25 位的恒等信道收敛范围，并复算九个印数。"
         }
       ]
     },
@@ -36978,7 +37001,8 @@
         "fern-canonical-comparison",
         "fern-shor-channel-comparison",
         "fern-css-signs-comparison",
-        "fern-precision-comparison"
+        "fern-precision-comparison",
+        "fern-equal-axes-comparison"
       ],
       "version": "arXiv:quant-ph/0409084v2，2006-03-15",
       "reading_level": "selected-sections",

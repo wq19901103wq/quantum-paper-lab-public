@@ -5,7 +5,7 @@
 ![编译与调度的论文任务与评测路径](figures/papers.svg)
 
 由总仓库 scripts/render_catalog.py 生成；修改 catalog/papers.json 后重新生成。
-清单 SHA256：`c21bc8e6a275c8f50c009b9794c456394b53f6de6b07a01dfc92a40c5f15cfa5`
+清单 SHA256：`8406e6f4aa04764627f0c248ff97a4c513835decf9410710c788054966b4fc7d`
 
 ## Reinforcement learning for ion shuttling on trapped-ion quantum computers
 

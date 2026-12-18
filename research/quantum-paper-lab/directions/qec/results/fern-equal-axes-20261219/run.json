@@ -1,0 +1,55 @@
+{
+  "experiment": {
+    "id": "qec-fern-equal-axes",
+    "direction": "qec",
+    "environment": ".venv",
+    "script": "scripts/fern_equal_axes.py",
+    "scope": "对原文 V.B 的 x=z 比较覆盖所有物理 y，按联合 Pauli 分布核对 15 位与 25 位的恒等信道收敛范围，并复算九个印数。"
+  },
+  "date": "2026-12-19",
+  "status": "passed",
+  "status_scope": "execution",
+  "exit_code": 0,
+  "paper_id": "arxiv:quant-ph/0409084",
+  "paper_reproduced": false,
+  "scope": "对原文 V.B 的 x=z 比较覆盖所有物理 y，按联合 Pauli 分布核对 15 位与 25 位的恒等信道收敛范围，并复算九个印数。",
+  "result": "同一物理位上的翻转可相关。等轴参数在 0.850432423 到 0.916208433 两个临界值之间时，只有 15 位码能恢复恒等信道。精确区间左开右闭。",
+  "limitations": "对照 232 组初值及解析极限，结论限于独立同分布物理位的渐近恢复，首轮优劣可以反转。正式版九个印数仍只通过 4 个。",
+  "python": "3.11.15",
+  "dependencies": "Python standard library",
+  "command": [
+    "python3",
+    "-B",
+    "scripts/fern_equal_axes.py",
+    "--output",
+    "replay/fern-equal-axes/metrics.json"
+  ],
+  "test_command": [
+    "python3",
+    "-B",
+    "-m",
+    "unittest",
+    "discover",
+    "-s",
+    "tests",
+    "-p",
+    "test_fern_equal_axes.py"
+  ],
+  "reproduction_guide": "FERN_EQUAL_AXES_COMPARISON.md",
+  "sha256": {
+    "scripts/fern_equal_axes.py": "24021a8199de16462b91c9070613c4fd5d1f7487d7df1b9d1ee146ee854e0e04",
+    "tests/test_fern_equal_axes.py": "4c8cc642a41f6805f48c6efc4d42a1fc67fe18b5ca1447d2355e8fa44460932b",
+    "results/fern-equal-axes-20261219/comparison.csv": "888c52bf55a78e54383a2742bc7be8d41ed05dfb04ed338fe1c62c60de268cbb",
+    "results/fern-equal-axes-20261219/metrics.json": "d42ca34c2869fc296ca2278e1a5380db7c76a5713821003f2b62ab116450ebaa",
+    "results/fern-equal-axes-20261219/protocol.md": "cfe78b990f267b2bb6c563ad55149a8497d4373b5856a3b2e9da3e55c49e95e7",
+    "scripts/fern_precision.py": "b9a59d2a1791b5392f3c49d6a712312caa559ecf9a9c9baa968fdc533d0237b2",
+    "scripts/fern_shor_channel.py": "af8818cd8d1a73ecc7c7fa772d736d439489832104429aeaec7a84fae5da251e",
+    "scripts/fern_generalized.py": "a83a83c47e3a2758f0c44f5cdac07aa0af4dca35dd43c774a8007674b33b4bd3",
+    "scripts/rahn.py": "f7a95fb9dba2e1e861897c11daa2e6585bf3feda50f301982a7f163d3b94109b"
+  },
+  "result_kind": "simulation",
+  "sources_sha256": {
+    "0409084v2.pdf": "9119765ac810815f76be536b0ab3cfd20a2a3f9a315c376466c124522af65817",
+    "FernGeneralized2006.pdf": "dc59beb9fe1ec8e8f84f5015a0cda72f8ed6a317e88cfda3cb0fdd7c533213a1"
+  }
+}
