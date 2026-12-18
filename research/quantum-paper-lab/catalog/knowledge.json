@@ -7979,6 +7979,17 @@
         "noise-qec",
         "reproduction-methods"
       ]
+    },
+    {
+      "id": "cat-outer-flag-comparison",
+      "path": "directions/qec/CAT_OUTER_FLAG_COMPARISON.md",
+      "title": "外层综合征漏一位能解释注36的阈值差异吗？",
+      "category": "implementation",
+      "summary": "检验外层少一个综合征位能否解释注 36 的 3×5 阈值，并对照 5×3、5×5。",
+      "topic_ids": [
+        "noise-qec",
+        "reproduction-methods"
+      ]
     }
   ],
   "search_goal_groups": [
@@ -12091,7 +12102,8 @@
         "bdsw-parity-comparison",
         "yan-bp-edges-comparison",
         "smith-biased-zero-comparison",
-        "fern-xz-depth-comparison"
+        "fern-xz-depth-comparison",
+        "cat-outer-flag-comparison"
       ],
       "relations": [
         {
@@ -13258,6 +13270,11 @@
           "catalog": "runs",
           "id": "qec-fern-xz-depth",
           "reason": "第 6 页正文，5 in 84 后再串接九层完美码的独立 X、Z 噪声阈值。"
+        },
+        {
+          "catalog": "runs",
+          "id": "qec-cat-outer-flag",
+          "reason": "检验外层少一个综合征位能否解释注 36 的 3×5 阈值，并对照 5×3、5×5。"
         }
       ]
     },
@@ -15100,7 +15117,8 @@
         "bdsw-parity-comparison",
         "yan-bp-edges-comparison",
         "smith-biased-zero-comparison",
-        "fern-xz-depth-comparison"
+        "fern-xz-depth-comparison",
+        "cat-outer-flag-comparison"
       ],
       "relations": [
         {
@@ -17062,6 +17080,11 @@
           "catalog": "runs",
           "id": "qec-fern-xz-depth",
           "reason": "第 6 页正文，5 in 84 后再串接九层完美码的独立 X、Z 噪声阈值。"
+        },
+        {
+          "catalog": "runs",
+          "id": "qec-cat-outer-flag",
+          "reason": "检验外层少一个综合征位能否解释注 36 的 3×5 阈值，并对照 5×3、5×5。"
         }
       ]
     },
@@ -34841,7 +34864,8 @@
         "cat-concatenated-comparison",
         "cat-syndromes-comparison",
         "cat-corners-comparison",
-        "cat-envelope-comparison"
+        "cat-envelope-comparison",
+        "cat-outer-flag-comparison"
       ],
       "version": "arXiv:quant-ph/9706061v3，1998-11-03",
       "reading_level": "selected-sections",

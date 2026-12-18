@@ -1,0 +1,48 @@
+{
+  "experiment": {
+    "id": "qec-cat-outer-flag",
+    "direction": "qec",
+    "environment": ".venv",
+    "script": "scripts/cat_outer_flag.py",
+    "scope": "检验外层少一个综合征位能否解释注 36 的 3×5 阈值，并对照 5×3、5×5。"
+  },
+  "date": "2026-12-18",
+  "status": "passed",
+  "status_scope": "execution",
+  "exit_code": 0,
+  "paper_id": "arxiv:quant-ph/9706061",
+  "paper_reproduced": false,
+  "scope": "检验外层少一个综合征位能否解释注 36 的 3×5 阈值，并对照 5×3、5×5。",
+  "result": "原文 3×5 阈值为 0.81112，按重量排序后删末位得到 0.811125707864，差 +0.000005707864，略超 0.000005。三种码长的两种漏位规则均超差。",
+  "limitations": "两种规则只用于排查。没有依据认定作者实际丢失了记录，完整记录下的对照保持不变。",
+  "python": "3.11.15",
+  "dependencies": "Python standard library",
+  "command": [
+    "python3",
+    "-B",
+    "scripts/cat_outer_flag.py",
+    "--output",
+    "replay/cat-outer-flag/metrics.json"
+  ],
+  "test_command": [
+    "python3",
+    "-B",
+    "-m",
+    "unittest",
+    "discover",
+    "-s",
+    "tests",
+    "-p",
+    "test_cat_outer_flag.py"
+  ],
+  "reproduction_guide": "CAT_OUTER_FLAG_COMPARISON.md",
+  "sha256": {
+    "scripts/cat_outer_flag.py": "7bdddb1efb316989240f30de8dd1c53cc4d036fb4698e7483db7ed860afafea0",
+    "tests/test_cat_outer_flag.py": "0c98ec23b5879e04ccdec0983383a9834f71e66bc97ffacae5fabfabd2146bd9",
+    "results/cat-outer-flag-20261218/comparison.csv": "9ebfec398fa846838fa60642f47484c6a459cee21256ae152b8252907852e866",
+    "results/cat-outer-flag-20261218/metrics.json": "8ff16f261e908ec12f7e69af38c7152703ffca1fa7834840b9ba8aec9a2e3208",
+    "results/cat-outer-flag-20261218/protocol.md": "164059ed2cd5982928a18fb48431d8e5d85c651810c4d74f76fd2cf721e5eaf5",
+    "scripts/cat_capacity.py": "f665914bb3917154cf1b4eea489ec523841da300f108898fd67bd086f43da01a",
+    "results/cat-capacity-20261214/reference.csv": "fdb3a789f22cb5c16f0df75bc87d3683b157bd49e263f4ebd7873c17c16ab53c"
+  }
+}
