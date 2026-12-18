@@ -1601,6 +1601,8 @@ Fern 与 Whaley 第 7 页用物理熵为 1 固定输入，再算 5 in 16 的逻�
 
 ## 抽样精度和比较次数
 
+**GraphQEC 的同号种子不足以确定逐次配对。** BP 和匹配法使用不同探测模型，固定两列边际后用共同错数上下界求双侧尾概率。码距 7 本地差 203 个错误，配对检验上界 0.145048，不能确认顺序变化。核对补样时还须对齐物理错误率，0.0045 的补样不能并入 0.005。 [原文对照](../directions/qec/GRAPHQEC_RANKING_COMPARISON.md) · [逐项差值](../directions/qec/results/graphqec-ranking-20261218/comparison.csv)
+
 **先把每个原图坐标换回百分数再求可行范围。** Yan 图 3a 初稿把码距 5 的均值坐标当成最大值。沿对数轴反算发现该点为 7.516686%，真正上端为 7.804151%。修正后独立测试集原先的可行区间消失，逐个遍历每套样本的 50001 种整数已见数也得到相同结论。 [原文对照](../directions/qec/YAN_SHARED_COVERAGE_COMPARISON.md) · [逐项差值](../directions/qec/results/yan-shared-coverage-20261218/comparison.csv)
 
 **区分截断窗和舍入窗，同时比较时写明分母。** Jesse Fern 两表初稿混用了两个区间的下端点。改为直接拼接印数，按原精度重算所有 32 格。缺少联合样本时仍能用 Bonferroni 和边际正态近似给出 18 格的保守同时区间。两种拼接读法都相容，不能任选其一提升达标数。 [原文对照](../directions/qec/FERN_TABLE_JOINT_COMPARISON.md) · [逐项差值](../directions/qec/results/fern-table-joint-20261218/comparison.csv)

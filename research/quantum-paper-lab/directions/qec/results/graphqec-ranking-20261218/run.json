@@ -1,0 +1,48 @@
+{
+  "experiment": {
+    "id": "qec-graphqec-ranking",
+    "direction": "qec",
+    "environment": ".venv",
+    "script": "scripts/graphqec_ranking.py",
+    "scope": "表 1 五个颜色码的两种经典基线，按式 S11 和未知共同错数计算排序。"
+  },
+  "date": "2026-12-18",
+  "status": "passed",
+  "status_scope": "execution",
+  "exit_code": 0,
+  "paper_id": "arxiv:2502.19971",
+  "paper_reproduced": false,
+  "scope": "表 1 五个颜色码的两种经典基线，按式 S11 和未知共同错数计算排序。",
+  "result": "表 1 的 d=7 印数 0.0192 并列，首发 BP 多错 2 次，本地少错 203 次，每轮差 −0.00045873。两批分别校正五个码距后均仅 d=3、9、11 对任意配对稳健。",
+  "limitations": "两法同为 8 万次，逐次共同错数未知。补样在另一 p 值，不重复累加。沿用 BB144 已完成的 40 万次推理，未重训。",
+  "python": "3.11.15",
+  "dependencies": "Python standard library",
+  "command": [
+    "python3",
+    "-B",
+    "scripts/graphqec_ranking.py",
+    "--output",
+    "replay/graphqec-ranking/metrics.json"
+  ],
+  "test_command": [
+    "python3",
+    "-B",
+    "-m",
+    "unittest",
+    "discover",
+    "-s",
+    "tests",
+    "-p",
+    "test_graphqec_ranking.py"
+  ],
+  "reproduction_guide": "GRAPHQEC_RANKING_COMPARISON.md",
+  "sha256": {
+    "scripts/graphqec_ranking.py": "fba22644f50a17129b6df9a250bf96f42f4e5953e47b37054878d8a49baf1f13",
+    "tests/test_graphqec_ranking.py": "9e60759ec24da66a2a33941224a7d4f91a9801f64a157d6cc173de6ac3f7f2b0",
+    "results/graphqec-ranking-20261218/comparison.csv": "b64b2226726dcb96f058ee84d664508a7c5d1646aa98a8aff304359c922b508c",
+    "results/graphqec-ranking-20261218/metrics.json": "540f70c26f83315f9f7b2e4fc3b6e0e4e0674266f113137dcbd436872c28b942",
+    "results/graphqec-ranking-20261218/protocol.md": "c15afd2780de0398327c4b23554668693caa679c6649ade577a9a96eb934ee95",
+    "references/graphqec-table1.csv": "b2caed917ceb109f2de2d7c283041f48968eaa75f8df5935180617bb01c8e89a",
+    "results/graphqec-table-joint-20261218/metrics.json": "e9d72cc1debbd552931cd3c6e3d8c13631de48ad33cb50ab1e4133f4071b5f50"
+  }
+}
