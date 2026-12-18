@@ -1,6 +1,6 @@
 # 逐篇实现清单
 
-共 70 篇，678 项运行记录（含本地模拟与分析）；完整复现 5 篇。
+共 70 篇，679 项运行记录（含本地模拟与分析）；完整复现 5 篇。
 
 查跨方向的论文、方法和原文，可打开 [AI × 量子计算逐篇书目](docs/AI_QUANTUM_PAPERS.md)。本表按实现登记统计。
 
@@ -13,7 +13,7 @@
 | [原子重排](directions/rearrangement/PAPERS.md) | 10 | 87 项运行记录；完整复现 0 篇 |
 | [成像、光镊生成与读出](directions/imaging-readout/PAPERS.md) | 7 | 48 项运行记录；完整复现 0 篇 |
 | [实验控制与自动优化](directions/control/PAPERS.md) | 28 | 229 项运行记录；完整复现 1 篇 |
-| [纠错与神经解码](directions/qec/PAPERS.md) | 23 | 301 项运行记录；完整复现 4 篇 |
+| [纠错与神经解码](directions/qec/PAPERS.md) | 23 | 302 项运行记录；完整复现 4 篇 |
 | [编译与调度](directions/compilation/PAPERS.md) | 2 | 13 项运行记录；完整复现 0 篇 |
 
 状态分布：
@@ -536,6 +536,7 @@
 - [Shor 与 Smolin 的双边异或和条件态](directions/qec/results/shor-branches-20261217/metrics.json)：表 I 的 16 种双边异或均吻合。四对分块的临界保真度为 0.810104953684，原文 0.8101。 限制：式 (6) 两个分子和式 (7) 三个右矢与振幅结果不符。图 3 仍有 223 点超差。
 - [Shor 与 Smolin 图 3 的 409 个虚线中点](directions/qec/results/shor-dashes-20261217/metrics.json)：从正产率开始时覆盖 305/409 个虚线中点，借用实线图外起点后覆盖 409/409，最大最近距离 1.58114 个坐标单位。 限制：图外起点属于几何假设，作者工作簿未取得。按同横坐标的产率比较仍为 609/832。
 - [Shor 与 Smolin 图 3：扩展块长的最优产率](directions/qec/results/shor-envelope-20261218/metrics.json)：图 3 扩展到 40 后仍由 5、3、1 依次最高，两处交点与原图相差约 +1.05×10⁻⁶、−1.76×10⁻⁶。块长至少 41 时产率严格低于图框。 限制：前 40 个块长的端点比较是双精度数值结果。图 3 原有逐点比较仍为 609/832。
+- [Shor–Smolin 表 II 共同格点相位](directions/qec/results/shor-grid-phase-20261218/metrics.json)：表 II 连续根 9/14 达标。五种固定步长的共同相位最多解释 12/14 行，仍差 2 行。EPS 一步最多解释 9 行。 限制：只按存档根和五种步长判断，未确认作者网格。图 3 仍为 609/832。
 - [Shor 与 Smolin：第 13 页图 3 曲线次序与交叉](directions/qec/results/shor-order-20261217/metrics.json)：图注右端自上而下 k=1…7。在原图共用位置 x=2031 和解析右端均吻合。两处最高产率切换的横坐标差约 +1.05×10⁻⁶、−1.76×10⁻⁶。 限制：七条曲线共找到 16 个可见变号交点，未排除相切。虚线在右边框没有采样，逐点通过数仍为 609/832。
 - [Shor–Smolin 表 II 舍入窗与图 3 零点对照](directions/qec/results/shor-rate-brackets-20261218/metrics.json)：14 行中 9 行夹住连续根，k=6、8、9、11、13 排除四位小数舍入解释。k=6 的印数 0.8100，计算 0.809912830608，差 −0.000087169。 限制：图 3 的零点顺序吻合。图框内首点有纵向差异，缺少作者采样和作图规则。
 - [Shor 与 Smolin，分块纯化的保真度阈值](directions/qec/results/shor-smolin-20261217/metrics.json)：表 II 通过 9/14 项。块长 5 的阈值最低，为 0.809643912。图 3 的七条曲线共通过 609/832 点。 限制：5 个阈值超差，统一向上取整也不能还原全表。原始工作簿未确认，图 3 仍有 223 点超差。

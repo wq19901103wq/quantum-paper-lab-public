@@ -12508,6 +12508,26 @@ Extend the Shor–Smolin Fig. 3 upper-envelope scan to larger block lengths.
 
 
 
+## [shor_grid_phase.py](scripts/shor_grid_phase.py)
+
+Fixed-grid phase diagnosis for Shor–Smolin Table II.
+
+### `rounded(x)`
+
+
+
+### `next_point(r, phase, h)`
+
+
+
+### `coverage(roots, papers, h)`
+
+
+
+### `main()`
+
+
+
 ## [shor_order.py](scripts/shor_order.py)
 
 Find visible Shor–Smolin Fig. 3 yield crossings and compare digitized strokes.

@@ -1,0 +1,840 @@
+{
+  "paper": "Shor & Smolin, arXiv:quant-ph/9604006v2, Table II p.11; Fig.3 p.13",
+  "inputs": {
+    "continuous roots": "results/shor-smolin-20261217/comparison.csv",
+    "Fig.3 EPS points": "results/shor-smolin-20261217/figure-points.csv",
+    "model": "scripts/shor_smolin.py, Table I bilateral XOR; reuse existing roots"
+  },
+  "rule": "Strict first positive grid point; zero remainder advances a full step; round to four decimals and compare with printed value.",
+  "tolerance": 5e-05,
+  "grid_results": [
+    {
+      "step": 0.0001,
+      "max_coverage": 12,
+      "max_rows": [
+        1,
+        2,
+        3,
+        4,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13
+      ],
+      "minimum_conflict_rows": [
+        5,
+        6
+      ],
+      "phase_witness": 1.160284628725e-05,
+      "exact_phase": "46411385149/4000000000000000",
+      "distinct_masks": 15,
+      "per_row_at_witness": [
+        {
+          "k": 1,
+          "paper": 0.8107,
+          "continuous_root": 0.8107103750847682,
+          "first_positive_grid": 0.8107116028462873,
+          "rounded_value": 0.8107,
+          "delta_from_printed": 0.0,
+          "matches": true
+        },
+        {
+          "k": 2,
+          "paper": 0.8115,
+          "continuous_root": 0.8114767827186338,
+          "first_positive_grid": 0.8115116028462872,
+          "rounded_value": 0.8115,
+          "delta_from_printed": 0.0,
+          "matches": true
+        },
+        {
+          "k": 3,
+          "paper": 0.8099,
+          "continuous_root": 0.8098700710967113,
+          "first_positive_grid": 0.8099116028462873,
+          "rounded_value": 0.8099,
+          "delta_from_printed": 0.0,
+          "matches": true
+        },
+        {
+          "k": 4,
+          "paper": 0.8101,
+          "continuous_root": 0.8101049536843119,
+          "first_positive_grid": 0.8101116028462872,
+          "rounded_value": 0.8101,
+          "delta_from_printed": 0.0,
+          "matches": true
+        },
+        {
+          "k": 5,
+          "paper": 0.8096,
+          "continuous_root": 0.80964391195371,
+          "first_positive_grid": 0.8097116028462873,
+          "rounded_value": 0.8097,
+          "delta_from_printed": 0.0001,
+          "matches": false
+        },
+        {
+          "k": 6,
+          "paper": 0.81,
+          "continuous_root": 0.8099128306078063,
+          "first_positive_grid": 0.8100116028462873,
+          "rounded_value": 0.81,
+          "delta_from_printed": 0.0,
+          "matches": true
+        },
+        {
+          "k": 7,
+          "paper": 0.8098,
+          "continuous_root": 0.8097674881607226,
+          "first_positive_grid": 0.8098116028462873,
+          "rounded_value": 0.8098,
+          "delta_from_printed": 0.0,
+          "matches": true
+        },
+        {
+          "k": 8,
+          "paper": 0.8101,
+          "continuous_root": 0.8100413309127288,
+          "first_positive_grid": 0.8101116028462872,
+          "rounded_value": 0.8101,
+          "delta_from_printed": 0.0,
+          "matches": true
+        },
+        {
+          "k": 9,
+          "paper": 0.8101,
+          "continuous_root": 0.8100194370771705,
+          "first_positive_grid": 0.8101116028462872,
+          "rounded_value": 0.8101,
+          "delta_from_printed": 0.0,
+          "matches": true
+        },
+        {
+          "k": 10,
+          "paper": 0.8103,
+          "continuous_root": 0.8102825499508675,
+          "first_positive_grid": 0.8103116028462872,
+          "rounded_value": 0.8103,
+          "delta_from_printed": 0.0,
+          "matches": true
+        },
+        {
+          "k": 11,
+          "paper": 0.8104,
+          "continuous_root": 0.8103157818927573,
+          "first_positive_grid": 0.8104116028462872,
+          "rounded_value": 0.8104,
+          "delta_from_printed": 0.0,
+          "matches": true
+        },
+        {
+          "k": 12,
+          "paper": 0.8106,
+          "continuous_root": 0.8105622252328337,
+          "first_positive_grid": 0.8106116028462873,
+          "rounded_value": 0.8106,
+          "delta_from_printed": 0.0,
+          "matches": true
+        },
+        {
+          "k": 13,
+          "paper": 0.8107,
+          "continuous_root": 0.8106208611756376,
+          "first_positive_grid": 0.8107116028462873,
+          "rounded_value": 0.8107,
+          "delta_from_printed": 0.0,
+          "matches": true
+        },
+        {
+          "k": 14,
+          "paper": 0.8108,
+          "continuous_root": 0.8108490185028145,
+          "first_positive_grid": 0.8109116028462873,
+          "rounded_value": 0.8109,
+          "delta_from_printed": 0.0001,
+          "matches": false
+        }
+      ],
+      "name": "decimal_1e-4"
+    },
+    {
+      "step": 0.0001220703125,
+      "max_coverage": 11,
+      "max_rows": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        11,
+        12
+      ],
+      "minimum_conflict_rows": [
+        2,
+        14
+      ],
+      "phase_witness": 7.75515155669e-05,
+      "exact_phase": "775515155669/10000000000000000",
+      "distinct_masks": 22,
+      "per_row_at_witness": [
+        {
+          "k": 1,
+          "paper": 0.8107,
+          "continuous_root": 0.8107103750847682,
+          "first_positive_grid": 0.8107464968280669,
+          "rounded_value": 0.8107,
+          "delta_from_printed": 0.0,
+          "matches": true
+        },
+        {
+          "k": 2,
+          "paper": 0.8115,
+          "continuous_root": 0.8114767827186338,
+          "first_positive_grid": 0.8114789187030669,
+          "rounded_value": 0.8115,
+          "delta_from_printed": 0.0,
+          "matches": true
+        },
+        {
+          "k": 3,
+          "paper": 0.8099,
+          "continuous_root": 0.8098700710967113,
+          "first_positive_grid": 0.8098920046405669,
+          "rounded_value": 0.8099,
+          "delta_from_printed": 0.0,
+          "matches": true
+        },
+        {
+          "k": 4,
+          "paper": 0.8101,
+          "continuous_root": 0.8101049536843119,
+          "first_positive_grid": 0.8101361452655669,
+          "rounded_value": 0.8101,
+          "delta_from_printed": 0.0,
+          "matches": true
+        },
+        {
+          "k": 5,
+          "paper": 0.8096,
+          "continuous_root": 0.80964391195371,
+          "first_positive_grid": 0.8096478640155669,
+          "rounded_value": 0.8096,
+          "delta_from_printed": 0.0,
+          "matches": true
+        },
+        {
+          "k": 6,
+          "paper": 0.81,
+          "continuous_root": 0.8099128306078063,
+          "first_positive_grid": 0.8100140749530669,
+          "rounded_value": 0.81,
+          "delta_from_printed": 0.0,
+          "matches": true
+        },
+        {
+          "k": 7,
+          "paper": 0.8098,
+          "continuous_root": 0.8097674881607226,
+          "first_positive_grid": 0.8097699343280669,
+          "rounded_value": 0.8098,
+          "delta_from_printed": 0.0,
+          "matches": true
+        },
+        {
+          "k": 8,
+          "paper": 0.8101,
+          "continuous_root": 0.8100413309127288,
+          "first_positive_grid": 0.8101361452655669,
+          "rounded_value": 0.8101,
+          "delta_from_printed": 0.0,
+          "matches": true
+        },
+        {
+          "k": 9,
+          "paper": 0.8101,
+          "continuous_root": 0.8100194370771705,
+          "first_positive_grid": 0.8101361452655669,
+          "rounded_value": 0.8101,
+          "delta_from_printed": 0.0,
+          "matches": true
+        },
+        {
+          "k": 10,
+          "paper": 0.8103,
+          "continuous_root": 0.8102825499508675,
+          "first_positive_grid": 0.8103802858905669,
+          "rounded_value": 0.8104,
+          "delta_from_printed": 0.0001,
+          "matches": false
+        },
+        {
+          "k": 11,
+          "paper": 0.8104,
+          "continuous_root": 0.8103157818927573,
+          "first_positive_grid": 0.8103802858905669,
+          "rounded_value": 0.8104,
+          "delta_from_printed": 0.0,
+          "matches": true
+        },
+        {
+          "k": 12,
+          "paper": 0.8106,
+          "continuous_root": 0.8105622252328337,
+          "first_positive_grid": 0.8106244265155669,
+          "rounded_value": 0.8106,
+          "delta_from_printed": 0.0,
+          "matches": true
+        },
+        {
+          "k": 13,
+          "paper": 0.8107,
+          "continuous_root": 0.8106208611756376,
+          "first_positive_grid": 0.8106244265155669,
+          "rounded_value": 0.8106,
+          "delta_from_printed": -0.0001,
+          "matches": false
+        },
+        {
+          "k": 14,
+          "paper": 0.8108,
+          "continuous_root": 0.8108490185028145,
+          "first_positive_grid": 0.8108685671405669,
+          "rounded_value": 0.8109,
+          "delta_from_printed": 0.0001,
+          "matches": false
+        }
+      ],
+      "name": "binary_2^-13"
+    },
+    {
+      "step": 6.103515625e-05,
+      "max_coverage": 12,
+      "max_rows": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13
+      ],
+      "minimum_conflict_rows": [
+        5,
+        14
+      ],
+      "phase_witness": 1.27576584238e-05,
+      "exact_phase": "63788292119/5000000000000000",
+      "distinct_masks": 16,
+      "per_row_at_witness": [
+        {
+          "k": 1,
+          "paper": 0.8107,
+          "continuous_root": 0.8107103750847682,
+          "first_positive_grid": 0.8107427381271738,
+          "rounded_value": 0.8107,
+          "delta_from_printed": 0.0,
+          "matches": true
+        },
+        {
+          "k": 2,
+          "paper": 0.8115,
+          "continuous_root": 0.8114767827186338,
+          "first_positive_grid": 0.8115361951584238,
+          "rounded_value": 0.8115,
+          "delta_from_printed": 0.0,
+          "matches": true
+        },
+        {
+          "k": 3,
+          "paper": 0.8099,
+          "continuous_root": 0.8098700710967113,
+          "first_positive_grid": 0.8098882459396738,
+          "rounded_value": 0.8099,
+          "delta_from_printed": 0.0,
+          "matches": true
+        },
+        {
+          "k": 4,
+          "paper": 0.8101,
+          "continuous_root": 0.8101049536843119,
+          "first_positive_grid": 0.8101323865646738,
+          "rounded_value": 0.8101,
+          "delta_from_printed": 0.0,
+          "matches": true
+        },
+        {
+          "k": 5,
+          "paper": 0.8096,
+          "continuous_root": 0.80964391195371,
+          "first_positive_grid": 0.8096441053146738,
+          "rounded_value": 0.8096,
+          "delta_from_printed": 0.0,
+          "matches": true
+        },
+        {
+          "k": 6,
+          "paper": 0.81,
+          "continuous_root": 0.8099128306078063,
+          "first_positive_grid": 0.8099492810959238,
+          "rounded_value": 0.8099,
+          "delta_from_printed": -0.0001,
+          "matches": false
+        },
+        {
+          "k": 7,
+          "paper": 0.8098,
+          "continuous_root": 0.8097674881607226,
+          "first_positive_grid": 0.8098272107834238,
+          "rounded_value": 0.8098,
+          "delta_from_printed": 0.0,
+          "matches": true
+        },
+        {
+          "k": 8,
+          "paper": 0.8101,
+          "continuous_root": 0.8100413309127288,
+          "first_positive_grid": 0.8100713514084238,
+          "rounded_value": 0.8101,
+          "delta_from_printed": 0.0,
+          "matches": true
+        },
+        {
+          "k": 9,
+          "paper": 0.8101,
+          "continuous_root": 0.8100194370771705,
+          "first_positive_grid": 0.8100713514084238,
+          "rounded_value": 0.8101,
+          "delta_from_printed": 0.0,
+          "matches": true
+        },
+        {
+          "k": 10,
+          "paper": 0.8103,
+          "continuous_root": 0.8102825499508675,
+          "first_positive_grid": 0.8103154920334238,
+          "rounded_value": 0.8103,
+          "delta_from_printed": 0.0,
+          "matches": true
+        },
+        {
+          "k": 11,
+          "paper": 0.8104,
+          "continuous_root": 0.8103157818927573,
+          "first_positive_grid": 0.8103765271896738,
+          "rounded_value": 0.8104,
+          "delta_from_printed": 0.0,
+          "matches": true
+        },
+        {
+          "k": 12,
+          "paper": 0.8106,
+          "continuous_root": 0.8105622252328337,
+          "first_positive_grid": 0.8106206678146738,
+          "rounded_value": 0.8106,
+          "delta_from_printed": 0.0,
+          "matches": true
+        },
+        {
+          "k": 13,
+          "paper": 0.8107,
+          "continuous_root": 0.8106208611756376,
+          "first_positive_grid": 0.8106817029709238,
+          "rounded_value": 0.8107,
+          "delta_from_printed": 0.0,
+          "matches": true
+        },
+        {
+          "k": 14,
+          "paper": 0.8108,
+          "continuous_root": 0.8108490185028145,
+          "first_positive_grid": 0.8108648084396738,
+          "rounded_value": 0.8109,
+          "delta_from_printed": 0.0001,
+          "matches": false
+        }
+      ],
+      "name": "binary_2^-14"
+    },
+    {
+      "step": 3.0517578125e-05,
+      "max_coverage": 10,
+      "max_rows": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        7,
+        8,
+        10,
+        12,
+        13
+      ],
+      "minimum_conflict_rows": [
+        6
+      ],
+      "phase_witness": 1.27576584238e-05,
+      "exact_phase": "63788292119/5000000000000000",
+      "distinct_masks": 7,
+      "per_row_at_witness": [
+        {
+          "k": 1,
+          "paper": 0.8107,
+          "continuous_root": 0.8107103750847682,
+          "first_positive_grid": 0.8107122205490488,
+          "rounded_value": 0.8107,
+          "delta_from_printed": 0.0,
+          "matches": true
+        },
+        {
+          "k": 2,
+          "paper": 0.8115,
+          "continuous_root": 0.8114767827186338,
+          "first_positive_grid": 0.8115056775802988,
+          "rounded_value": 0.8115,
+          "delta_from_printed": 0.0,
+          "matches": true
+        },
+        {
+          "k": 3,
+          "paper": 0.8099,
+          "continuous_root": 0.8098700710967113,
+          "first_positive_grid": 0.8098882459396738,
+          "rounded_value": 0.8099,
+          "delta_from_printed": 0.0,
+          "matches": true
+        },
+        {
+          "k": 4,
+          "paper": 0.8101,
+          "continuous_root": 0.8101049536843119,
+          "first_positive_grid": 0.8101323865646738,
+          "rounded_value": 0.8101,
+          "delta_from_printed": 0.0,
+          "matches": true
+        },
+        {
+          "k": 5,
+          "paper": 0.8096,
+          "continuous_root": 0.80964391195371,
+          "first_positive_grid": 0.8096441053146738,
+          "rounded_value": 0.8096,
+          "delta_from_printed": 0.0,
+          "matches": true
+        },
+        {
+          "k": 6,
+          "paper": 0.81,
+          "continuous_root": 0.8099128306078063,
+          "first_positive_grid": 0.8099187635177988,
+          "rounded_value": 0.8099,
+          "delta_from_printed": -0.0001,
+          "matches": false
+        },
+        {
+          "k": 7,
+          "paper": 0.8098,
+          "continuous_root": 0.8097674881607226,
+          "first_positive_grid": 0.8097966932052988,
+          "rounded_value": 0.8098,
+          "delta_from_printed": 0.0,
+          "matches": true
+        },
+        {
+          "k": 8,
+          "paper": 0.8101,
+          "continuous_root": 0.8100413309127288,
+          "first_positive_grid": 0.8100713514084238,
+          "rounded_value": 0.8101,
+          "delta_from_printed": 0.0,
+          "matches": true
+        },
+        {
+          "k": 9,
+          "paper": 0.8101,
+          "continuous_root": 0.8100194370771705,
+          "first_positive_grid": 0.8100408338302988,
+          "rounded_value": 0.81,
+          "delta_from_printed": -0.0001,
+          "matches": false
+        },
+        {
+          "k": 10,
+          "paper": 0.8103,
+          "continuous_root": 0.8102825499508675,
+          "first_positive_grid": 0.8102849744552988,
+          "rounded_value": 0.8103,
+          "delta_from_printed": 0.0,
+          "matches": true
+        },
+        {
+          "k": 11,
+          "paper": 0.8104,
+          "continuous_root": 0.8103157818927573,
+          "first_positive_grid": 0.8103460096115488,
+          "rounded_value": 0.8103,
+          "delta_from_printed": -0.0001,
+          "matches": false
+        },
+        {
+          "k": 12,
+          "paper": 0.8106,
+          "continuous_root": 0.8105622252328337,
+          "first_positive_grid": 0.8105901502365488,
+          "rounded_value": 0.8106,
+          "delta_from_printed": 0.0,
+          "matches": true
+        },
+        {
+          "k": 13,
+          "paper": 0.8107,
+          "continuous_root": 0.8106208611756376,
+          "first_positive_grid": 0.8106511853927988,
+          "rounded_value": 0.8107,
+          "delta_from_printed": 0.0,
+          "matches": true
+        },
+        {
+          "k": 14,
+          "paper": 0.8108,
+          "continuous_root": 0.8108490185028145,
+          "first_positive_grid": 0.8108648084396738,
+          "rounded_value": 0.8109,
+          "delta_from_printed": 0.0001,
+          "matches": false
+        }
+      ],
+      "name": "binary_2^-15"
+    },
+    {
+      "step": 3.764544832306639e-06,
+      "max_coverage": 9,
+      "max_rows": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        7,
+        10,
+        12,
+        14
+      ],
+      "minimum_conflict_rows": [
+        6
+      ],
+      "phase_witness": 0.0,
+      "exact_phase": "0",
+      "distinct_masks": 2,
+      "per_row_at_witness": [
+        {
+          "k": 1,
+          "paper": 0.8107,
+          "continuous_root": 0.8107103750847682,
+          "first_positive_grid": 0.8107135523613963,
+          "rounded_value": 0.8107,
+          "delta_from_printed": 0.0,
+          "matches": true
+        },
+        {
+          "k": 2,
+          "paper": 0.8115,
+          "continuous_root": 0.8114767827186338,
+          "first_positive_grid": 0.8114777549623545,
+          "rounded_value": 0.8115,
+          "delta_from_printed": 0.0,
+          "matches": true
+        },
+        {
+          "k": 3,
+          "paper": 0.8099,
+          "continuous_root": 0.8098700710967113,
+          "first_positive_grid": 0.8098702943189596,
+          "rounded_value": 0.8099,
+          "delta_from_printed": 0.0,
+          "matches": true
+        },
+        {
+          "k": 4,
+          "paper": 0.8101,
+          "continuous_root": 0.8101049536843119,
+          "first_positive_grid": 0.8101074606433949,
+          "rounded_value": 0.8101,
+          "delta_from_printed": 0.0,
+          "matches": true
+        },
+        {
+          "k": 5,
+          "paper": 0.8096,
+          "continuous_root": 0.80964391195371,
+          "first_positive_grid": 0.8096444216290212,
+          "rounded_value": 0.8096,
+          "delta_from_printed": 0.0,
+          "matches": true
+        },
+        {
+          "k": 6,
+          "paper": 0.81,
+          "continuous_root": 0.8099128306078063,
+          "first_positive_grid": 0.8099154688569473,
+          "rounded_value": 0.8099,
+          "delta_from_printed": -0.0001,
+          "matches": false
+        },
+        {
+          "k": 7,
+          "paper": 0.8098,
+          "continuous_root": 0.8097674881607226,
+          "first_positive_grid": 0.8097686516084873,
+          "rounded_value": 0.8098,
+          "delta_from_printed": 0.0,
+          "matches": true
+        },
+        {
+          "k": 8,
+          "paper": 0.8101,
+          "continuous_root": 0.8100413309127288,
+          "first_positive_grid": 0.8100434633812458,
+          "rounded_value": 0.81,
+          "delta_from_printed": -0.0001,
+          "matches": false
+        },
+        {
+          "k": 9,
+          "paper": 0.8101,
+          "continuous_root": 0.8100194370771705,
+          "first_positive_grid": 0.8100208761122519,
+          "rounded_value": 0.81,
+          "delta_from_printed": -0.0001,
+          "matches": false
+        },
+        {
+          "k": 10,
+          "paper": 0.8103,
+          "continuous_root": 0.8102825499508675,
+          "first_positive_grid": 0.8102843942505134,
+          "rounded_value": 0.8103,
+          "delta_from_printed": 0.0,
+          "matches": true
+        },
+        {
+          "k": 11,
+          "paper": 0.8104,
+          "continuous_root": 0.8103157818927573,
+          "first_positive_grid": 0.8103182751540041,
+          "rounded_value": 0.8103,
+          "delta_from_printed": -0.0001,
+          "matches": false
+        },
+        {
+          "k": 12,
+          "paper": 0.8106,
+          "continuous_root": 0.8105622252328337,
+          "first_positive_grid": 0.810562970568104,
+          "rounded_value": 0.8106,
+          "delta_from_printed": 0.0,
+          "matches": true
+        },
+        {
+          "k": 13,
+          "paper": 0.8107,
+          "continuous_root": 0.8106208611756376,
+          "first_positive_grid": 0.8106232032854209,
+          "rounded_value": 0.8106,
+          "delta_from_printed": -0.0001,
+          "matches": false
+        },
+        {
+          "k": 14,
+          "paper": 0.8108,
+          "continuous_root": 0.8108490185028145,
+          "first_positive_grid": 0.8108490759753594,
+          "rounded_value": 0.8108,
+          "delta_from_printed": 0.0,
+          "matches": true
+        }
+      ],
+      "name": "figure3_eps_x_step",
+      "observed_eps_dx_min": 0.5,
+      "observed_eps_dx_median": 13.0,
+      "observed_eps_dx_max": 27.0,
+      "grid_step_in_eps_units": 1.0,
+      "per_curve_eps": {
+        "1": {
+          "min": 1.0,
+          "median": 13.0,
+          "max": 27.0,
+          "count": 85
+        },
+        "2": {
+          "min": 0.5,
+          "median": 6.75,
+          "max": 23.5,
+          "count": 100
+        },
+        "3": {
+          "min": 1.0,
+          "median": 13.0,
+          "max": 27.0,
+          "count": 98
+        },
+        "4": {
+          "min": 0.5,
+          "median": 7.0,
+          "max": 23.5,
+          "count": 116
+        },
+        "5": {
+          "min": 1.0,
+          "median": 13.0,
+          "max": 27.0,
+          "count": 101
+        },
+        "6": {
+          "min": 0.5,
+          "median": 7.75,
+          "max": 23.5,
+          "count": 118
+        },
+        "7": {
+          "min": 1.0,
+          "median": 13.0,
+          "max": 27.0,
+          "count": 98
+        }
+      },
+      "figure_grid_matches_observed_point_spacing": false
+    }
+  ],
+  "prior_diagnosis": {
+    "continuous_root_matches": 9,
+    "rows": 14,
+    "figure3_points_passed": "609/832",
+    "EPS_x_frame": [
+      572,
+      2033
+    ],
+    "F_range": [
+      0.8095,
+      0.815
+    ]
+  },
+  "limitations": [
+    "Fixed steps only; continuous step search omitted.",
+    "EPS plotted curve is smoothed and uses outside-frame control points; visible point spacing is diagnostic, not proof of raw sample grid."
+  ]
+}
