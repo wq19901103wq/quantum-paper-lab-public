@@ -11800,6 +11800,26 @@ Single matrix-element attenuation: feasible witnesses, never minima.
 
 
 
+## [w_product_points.py](scripts/w_product_points.py)
+
+Add explicit fully separable witnesses at the two missing R values.
+
+### `input_singles(components)`
+
+
+
+### `observe(mix, q, eta)`
+
+
+
+### `certify_interval(mix, q, figure, low, high)`
+
+
+
+### `run(output)`
+
+
+
 ## [w_reflectivity.py](scripts/w_reflectivity.py)
 
 Invert the Fig. 11/12 2+2 output-stage curve over splitter reflectivity.

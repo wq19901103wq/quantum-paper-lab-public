@@ -1,0 +1,59 @@
+{
+  "experiment": {
+    "id": "control-w-product-points",
+    "direction": "control",
+    "environment": ".deps/bk98",
+    "script": "scripts/w_product_points.py",
+    "scope": "Lougovski 图 11、12 完全可分混态 R 为 0.2 和 0.6 时的可行上界。"
+  },
+  "date": "2026-12-18",
+  "status": "passed",
+  "status_scope": "execution",
+  "exit_code": 0,
+  "paper_id": "doi:10.1088/1367-2630/11/6/063029",
+  "paper_reproduced": false,
+  "scope": "Lougovski 图 11、12 完全可分混态 R 为 0.2 和 0.6 时的可行上界。",
+  "result": "补齐两种输入后，十二点中五点可排除、七点未决。图 11 的 R=0.6 原图 0.246453，全局下界 0.300000，差至少 +0.053547。",
+  "limitations": "限于固定输出臂损耗。可行态给上界，未决点缺少足够紧的全局界。",
+  "python": "3.11.15",
+  "dependencies": "Python standard library",
+  "command": [
+    "python3",
+    "-B",
+    "scripts/w_product_points.py",
+    "--output",
+    "replay/w-product-points/metrics.json"
+  ],
+  "test_command": [
+    "python3",
+    "-B",
+    "-m",
+    "unittest",
+    "discover",
+    "-s",
+    "tests",
+    "-p",
+    "test_w_product_points.py"
+  ],
+  "reproduction_guide": "W_PRODUCT_POINTS_COMPARISON.md",
+  "sha256": {
+    "scripts/w_product_points.py": "d56b903832bbb2b43bc149953b8a6c0b518fc7a5e1e19a422ff4379e23d4e756",
+    "tests/test_w_product_points.py": "173517f4dbc293195c49e8bb053922ba8475f8e4a1196f7946d54ce03a164727",
+    "results/w-product-points-20261218/comparison.csv": "36022f31a6be8d01099ae3e97b3c6368f6e238866849b37b9f5e3133b20ff835",
+    "results/w-product-points-20261218/metrics.json": "42133cc2fa5eb78fff94867588c1cfbde7c1f7d3c7c612a510b9dfb99455195c",
+    "results/w-product-points-20261218/protocol.md": "5597a334d628759df76575ab1e266a68dd6293328edeb15621b69474672fde9f",
+    "scripts/w_cohorts.py": "ebb4c10b1b443bdddab52719209ba8d58bc37546be85750fc03b8477233f404a",
+    "scripts/w_reflectivity.py": "b0f7d6214f1756a32afbbb4e286cc8c671e4c233a8e002261f6a42df55a6365f",
+    "scripts/w_dual.py": "9caa71a62188cf0888a6fe73262686aa5e47cf74e1fa12bbbc176543b9df1ff2",
+    "scripts/w_direction.py": "627db0152afd79fc578e9af27ad1835fef6f49b7b6803c20f6b547e1f480f54d",
+    "scripts/w_orthogonal.py": "13be9ae21ac66e4daee9724d9796c408d120411e36459595a4f67f6af1184a92",
+    "scripts/w_mixture.py": "a1dba78c1b995d6c343f540db56805c66a4fcd42f1ad2334e9c4bff11dbcd0fc",
+    "scripts/w_output.py": "29a1fbfdac3626f75817adf796808302a7f65049eeb0dbc0b6ec80566d2b35b0",
+    "scripts/w_loss_bounds.py": "5d040345012dc46f612816dda364f5c1a36f97da24fe7f1ba0c97773812efe31",
+    "results/w-state-20261214/loss.csv": "68337ce0c46060d2fefc6e03e3f68ed7af623a419a03c28285dfb8ca545ac0dd",
+    "results/w-cohorts-20261216/metrics.json": "31ab7d9ddff574789ae0c3c94ad2908f3ece64ab7bb6894fb92e00e3d9b2b2c2",
+    "results/w-dual-20261215/metrics.json": "10c7d74a4b5ca3fbc96be90677499d0dd70b2f2b02bf08ab972941d6f019206d",
+    "results/w-common-angle-20261217/metrics.json": "a692e5914179887dc9bd73a97408d407e1727637182490cd1f6aba300cd8b241",
+    "results/w-mixture-20261215/comparison.csv": "208bb5719635893ab66f2f5d4d9aad9687da34be1ec716ae0a1562240b9370d2"
+  }
+}
