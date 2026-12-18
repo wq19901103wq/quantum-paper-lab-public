@@ -1,0 +1,61 @@
+{
+  "experiment": {
+    "id": "control-dense-fock",
+    "direction": "control",
+    "environment": ".deps/bk98",
+    "script": "scripts/dense_fock.py",
+    "scope": "在六个有限光子数空间中按平均能量约束最大化理想计数熵，用可达值和 Gibbs 熵夹住密集编码交点。"
+  },
+  "date": "2026-12-19",
+  "status": "passed",
+  "status_scope": "execution",
+  "exit_code": 0,
+  "paper_id": "doi:10.1103/PhysRevA.61.042302",
+  "paper_reproduced": false,
+  "scope": "在六个有限光子数空间中按平均能量约束最大化理想计数熵，用可达值和 Gibbs 熵夹住密集编码交点。",
+  "result": "原文 1.884 与计数交点相差 0.000514238，超出半末位 0.000014238。用 257 个光子数态和无限空间上界得到的区间宽度小于 1.1×10⁻¹²。",
+  "limitations": "两份文献的 1.8835 和 1.883 均在各自显示精度内。原文六项交点数值通过五项，未获作者求根与显示顺序。",
+  "python": "3.11.15",
+  "dependencies": "Python standard library",
+  "command": [
+    "python3",
+    "-B",
+    "scripts/dense_fock.py",
+    "--output",
+    "replay/dense-fock/metrics.json"
+  ],
+  "test_command": [
+    "python3",
+    "-B",
+    "-m",
+    "unittest",
+    "discover",
+    "-s",
+    "tests",
+    "-p",
+    "test_dense_fock.py"
+  ],
+  "reproduction_guide": "DENSE_FOCK_COMPARISON.md",
+  "sha256": {
+    "scripts/dense_fock.py": "e34cd27f51988ea8524220ffa4e71977c130105a14f5eb3e149812fbde714f02",
+    "tests/test_dense_fock.py": "e8ca6aaa7f58cb8fb48010fc07c074e6aae5f659b54c8da0904b79d2b404fd68",
+    "results/dense-fock-20261219/comparison.csv": "31bae028b16941dda4f7b763321b9173840ea9dbc94a141efcb3861b027efeee",
+    "results/dense-fock-20261219/metrics.json": "f7d445f509d244febb42f0548bc6640b353b56d459228ad180230ab2b71e0943",
+    "results/dense-fock-20261219/protocol.md": "dbd6266f341689cd754dd849b2cb7baf9a9bf2550c580d18b11f7f1cb246616d",
+    "scripts/dense_bounds.py": "019cda22df3df3f4017a145ea8d6b38e8f4c3d3e23bcee3dfb1e4a5d52a1f1f6",
+    "scripts/dense_coding.py": "e691a179b2bc76275e8b25e6d32399b86659b2237569af2b108ebd7b72913c1b",
+    "scripts/dense_optics.py": "0ad87bb7abecb01e04bcc8cd61b8036ce13675bec8f84ee14c660c0fd7b89f38",
+    "scripts/dense_baselines.py": "6ef822e0f8baa07a827285b3418ada58ab859a1992db8ac71d6411b6dc92ff7b",
+    "results/dense-coding-20261214/capacities.csv": "8886385f087999ee9fecd1a44c3ca7bd67810c31eaf890ee5c8999887ca41844",
+    "results/dense-coding-20261214/integrals.csv": "c937970372d3322de6daf6c1b13eb5aacfca6f76fdd5163cfcb5a1087e2a89d0",
+    "results/dense-coding-20261214/metrics.json": "0e85f0ef81f0bcdec8692e4010a15567dcade9c2db5ae3151c1eda47c6129839",
+    "results/dense-crossings-20261218/comparison.csv": "ae9a0de220ce94c571586d896bfd382b7b98fd8f19c4c5e998fdd20beb9f4c2f"
+  },
+  "result_kind": "simulation",
+  "sources_sha256": {
+    "BRApra00.pdf": "df7f3580055bd0ebaaad374f5fa58a3c4fdc68c86319ec0266a85c3cf0d6b84e",
+    "9910010v1.pdf": "daf49d7245d47c1d16e1c6086345c66367cf55cb000a21388369376ec3db2e63",
+    "1408.1153.pdf": "ad166c404f57500c9519f64c6dbf4423faf20bb7c796d522faede50493c06208",
+    "2407.07609.pdf": "a6511cfd9b292b2faa73c9c6a6b745dfd77dccf8f7b25676ef6213cc221320f4"
+  }
+}
