@@ -1577,6 +1577,8 @@ Fern 与 Whaley 第 7 页用物理熵为 1 固定输入，再算 5 in 16 的逻�
 
 ## 抽样精度和比较次数
 
+**穷举现有轮次可以排除选模解释。** Yan 的三条初始化历史可分别取最小错数来给均值划下界。初稿以最大超差评分选代表轮，平局时误报为均值最近，已加均值距离打破平局。d5 最小均值仍高出 1.411314 个百分点。两端分布的诊断与均值判定分开保留。 [原文对照](../directions/qec/YAN_SELECTION_BOUND_COMPARISON.md) · [逐项差值](../directions/qec/results/yan-selection-bound-20261218/comparison.csv)
+
 **按每种方法找齐累计样本，再比较同码排名。** GraphQEC 表 1 的 BB72 基线初稿只取了首批 8 万次，漏掉另存的 32 万次。用独立种子和错位直方图拼回累计 40 万次后，差从 +0.00045005 降至 +0.00026796，恢复原有相容判定。逐方法看未舍入结果还发现，码距 7 两个基线的排序变化不影响网络领先。 [原文对照](../directions/qec/GRAPHQEC_TABLE_JOINT_COMPARISON.md) · [逐项差值](../directions/qec/results/graphqec-table-joint-20261218/comparison.csv)
 
 **印刷舍入范围与抽样波动分开列。** Fern 表 III、IV 初稿误把 13 格的通过数写成 9。逐格从印数重算并按表和码型分组后，三组各通过 3、2、2 格。另一种读法使区间相交，仍不代表点估计准确到印刷末位。 [原文对照](../directions/qec/FERN_BRACKET_DIGITS_COMPARISON.md) · [逐项差值](../directions/qec/results/fern-bracket-digits-20261218/comparison.csv)

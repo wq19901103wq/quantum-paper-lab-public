@@ -1,0 +1,197 @@
+{
+  "source_files": [
+    "results/yan-mlp-large-d3-100k-20261217/mlp-seed17/history.json",
+    "results/yan-mlp-large-d3-100k-20261217/mlp-seed29/history.json",
+    "results/yan-mlp-large-d3-100k-20261217/mlp-seed43/history.json",
+    "results/yan-mlp-large-d5-100k-20261217/mlp-seed17/history.json",
+    "results/yan-mlp-large-d5-100k-20261217/mlp-seed29/history.json",
+    "results/yan-mlp-large-d5-100k-20261217/mlp-seed43/history.json"
+  ],
+  "figures": [
+    {
+      "distance": 3,
+      "shots_per_epoch": 50000,
+      "epochs": 100,
+      "seeds": [
+        17,
+        29,
+        43
+      ],
+      "paper_pct": {
+        "mean": 1.6766662082492614,
+        "low": 1.6620004903756393,
+        "high": 1.703985186770021,
+        "mwpm": 1.6599997417936598
+      },
+      "tolerances_pp": {
+        "mean": 0.2467733845817258,
+        "mwpm": 0.24554870973458348,
+        "endpoint_half_pixel": 0.5
+      },
+      "mwpm": {
+        "errors": 835,
+        "local_errors": 835,
+        "local_pct": 1.67,
+        "delta_pp": 0.010000258206340096,
+        "within": true
+      },
+      "original_rule": {
+        "epochs": [
+          57,
+          37,
+          58
+        ],
+        "errors": [
+          909,
+          911,
+          910
+        ],
+        "mean_pct": 1.82
+      },
+      "epoch_triples": 1000000,
+      "feasible_mean": 399599,
+      "feasible_individual_ranges": 0,
+      "feasible_mean_and_ranges": 0,
+      "per_seed_range_errors": [
+        830,
+        853
+      ],
+      "minimum_error_count_changes_lower_bound": 171,
+      "nearest_per_seed_range_adjustments": [
+        {
+          "epoch": 57,
+          "observed_errors": 909,
+          "required_errors": 853,
+          "changes": 56
+        },
+        {
+          "epoch": 37,
+          "observed_errors": 911,
+          "required_errors": 853,
+          "changes": 58
+        },
+        {
+          "epoch": 58,
+          "observed_errors": 910,
+          "required_errors": 853,
+          "changes": 57
+        }
+      ],
+      "closest": {
+        "epochs": [
+          57,
+          37,
+          58
+        ],
+        "errors": [
+          909,
+          911,
+          910
+        ],
+        "mean_pct": 1.82,
+        "individual_pct": [
+          1.818,
+          1.822,
+          1.82
+        ],
+        "mean_ok": true,
+        "ranges_ok": false,
+        "normalized_max_violation": 35.758853655513754
+      },
+      "any_triple_satisfies_all": false
+    },
+    {
+      "distance": 5,
+      "shots_per_epoch": 50000,
+      "epochs": 100,
+      "seeds": [
+        17,
+        29,
+        43
+      ],
+      "paper_pct": {
+        "mean": 7.516685788461051,
+        "low": 7.251970105877471,
+        "high": 7.804150525227096,
+        "mwpm": 1.3699976718215132
+      },
+      "tolerances_pp": {
+        "mean": 0.58320454624932,
+        "mwpm": 0.23567184880366432,
+        "endpoint_half_pixel": 0.5
+      },
+      "mwpm": {
+        "errors": 679,
+        "local_errors": 679,
+        "local_pct": 1.358,
+        "delta_pp": -0.011997671821513123,
+        "within": true
+      },
+      "original_rule": {
+        "epochs": [
+          47,
+          62,
+          67
+        ],
+        "errors": [
+          4418,
+          4417,
+          4557
+        ],
+        "mean_pct": 8.928
+      },
+      "epoch_triples": 1000000,
+      "feasible_mean": 0,
+      "feasible_individual_ranges": 0,
+      "feasible_mean_and_ranges": 0,
+      "per_seed_range_errors": [
+        3587,
+        3945
+      ],
+      "minimum_error_count_changes_lower_bound": 1557,
+      "nearest_per_seed_range_adjustments": [
+        {
+          "epoch": 47,
+          "observed_errors": 4418,
+          "required_errors": 3945,
+          "changes": 473
+        },
+        {
+          "epoch": 62,
+          "observed_errors": 4417,
+          "required_errors": 3945,
+          "changes": 472
+        },
+        {
+          "epoch": 67,
+          "observed_errors": 4557,
+          "required_errors": 3945,
+          "changes": 612
+        }
+      ],
+      "closest": {
+        "epochs": [
+          47,
+          62,
+          67
+        ],
+        "errors": [
+          4418,
+          4417,
+          4557
+        ],
+        "mean_pct": 8.928,
+        "individual_pct": [
+          8.836,
+          8.834,
+          9.114
+        ],
+        "mean_ok": false,
+        "ranges_ok": false,
+        "normalized_max_violation": 14.210255079659913
+      },
+      "any_triple_satisfies_all": false
+    }
+  ],
+  "scope": "diagnostic exhaustive epoch substitution; not a paper reproduction"
+}
