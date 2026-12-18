@@ -8501,6 +8501,18 @@
         "quantum-machine-learning",
         "reproduction-methods"
       ]
+    },
+    {
+      "id": "graphqec-bb-weights-comparison",
+      "path": "directions/qec/GRAPHQEC_BB_WEIGHTS_COMPARISON.md",
+      "title": "GraphQEC BB 阈值：固定首发选点的四种加权",
+      "category": "implementation",
+      "summary": "正文 BB 阈值按首发样本固定选点，核对两尺寸对数直线交点。",
+      "topic_ids": [
+        "neural-decoding",
+        "noise-qec",
+        "reproduction-methods"
+      ]
     }
   ],
   "search_goal_groups": [
@@ -12120,7 +12132,8 @@
         "graphqec-bp-comparison",
         "graphqec-networks-comparison",
         "graphqec-bb72-comparison",
-        "graphqec-bb144-comparison"
+        "graphqec-bb144-comparison",
+        "graphqec-bb-weights-comparison"
       ],
       "relations": [
         {
@@ -12382,6 +12395,11 @@
           "catalog": "runs",
           "id": "qec-graphqec-bb144-full",
           "reason": "用 16 条流的 1,600 个分块重算 BB144 网络 40 万次结果与三倍合并标准误界限。"
+        },
+        {
+          "catalog": "runs",
+          "id": "qec-graphqec-bb-weights",
+          "reason": "正文 BB 阈值按首发样本固定选点，核对两尺寸对数直线交点。"
         }
       ]
     },
@@ -12667,7 +12685,8 @@
         "graphqec-bb-thresholds-comparison",
         "colmenarez-crossings-comparison",
         "mek-joint-bound-comparison",
-        "fern-limit-comparison"
+        "fern-limit-comparison",
+        "graphqec-bb-weights-comparison"
       ],
       "relations": [
         {
@@ -14014,6 +14033,11 @@
           "catalog": "runs",
           "id": "qec-fern-limit",
           "reason": "表 III 最后一行和命题 3，比较三列条件熵极限与有限码长。"
+        },
+        {
+          "catalog": "runs",
+          "id": "qec-graphqec-bb-weights",
+          "reason": "正文 BB 阈值按首发样本固定选点，核对两尺寸对数直线交点。"
         }
       ]
     },
@@ -15921,7 +15945,8 @@
         "fern-limit-comparison",
         "duan-polarization-bias-comparison",
         "atomflow-table-bounds-comparison",
-        "fujii-virtual-gain-comparison"
+        "fujii-virtual-gain-comparison",
+        "graphqec-bb-weights-comparison"
       ],
       "relations": [
         {
@@ -18118,6 +18143,11 @@
           "catalog": "runs",
           "id": "control-fujii-virtual-gain",
           "reason": "图 8 固定时间间隔和自旋数，比较虚节点从 1 增至 50 的容量变化及相邻方向。"
+        },
+        {
+          "catalog": "runs",
+          "id": "qec-graphqec-bb-weights",
+          "reason": "正文 BB 阈值按首发样本固定选点，核对两尺寸对数直线交点。"
         }
       ]
     },

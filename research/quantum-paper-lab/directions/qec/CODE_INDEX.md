@@ -9654,6 +9654,34 @@ Recompute published BB thresholds and scan common contiguous p windows.
 
 
 
+## [graphqec_bb_weights.py](scripts/graphqec_bb_weights.py)
+
+Compare fixed BB threshold crossings under four prespecified fit weights.
+
+### `s11(errors, shots, k, rounds)`
+
+
+
+### `load(path)`
+
+
+
+### `fit(points, weighting)`
+
+
+
+### `threshold(low, high, weighting)`
+
+
+
+### `analyze(groups)`
+
+
+
+### `main()`
+
+
+
 ## [graphqec_bp.py](scripts/graphqec_bp.py)
 
 Reconstruct the two classical color-code columns in Hu et al., Table 1.

@@ -1,0 +1,83 @@
+{
+  "input": "results/graphqec-d5-20261216/threshold-inputs.csv",
+  "paper_targets": {
+    "BPOSD": 0.007582,
+    "GraphQEC": 0.007619
+  },
+  "tolerance": 5e-07,
+  "selection": "p<=0.0075; positive errors only; GraphQEC n=144 excludes p<=0.002",
+  "weightings": {
+    "equal": {
+      "BPOSD": {
+        "threshold": 0.007875737259213951,
+        "paper": 0.007582,
+        "delta": 0.00029373725921395116,
+        "within_tolerance": false,
+        "n72": 14,
+        "n144": 14
+      },
+      "GraphQEC": {
+        "threshold": 0.0073293066177057675,
+        "paper": 0.007619,
+        "delta": -0.00028969338229423245,
+        "within_tolerance": false,
+        "n72": 14,
+        "n144": 11
+      }
+    },
+    "shots": {
+      "BPOSD": {
+        "threshold": 0.018650564710910606,
+        "paper": 0.007582,
+        "delta": 0.011068564710910606,
+        "within_tolerance": false,
+        "n72": 14,
+        "n144": 14
+      },
+      "GraphQEC": {
+        "threshold": 0.004592103894606184,
+        "paper": 0.007619,
+        "delta": -0.0030268961053938155,
+        "within_tolerance": false,
+        "n72": 14,
+        "n144": 11
+      }
+    },
+    "errors": {
+      "BPOSD": {
+        "threshold": 0.007718169140173529,
+        "paper": 0.007582,
+        "delta": 0.0001361691401735284,
+        "within_tolerance": false,
+        "n72": 14,
+        "n144": 14
+      },
+      "GraphQEC": {
+        "threshold": 0.007834301760300115,
+        "paper": 0.007619,
+        "delta": 0.00021530176030011474,
+        "within_tolerance": false,
+        "n72": 14,
+        "n144": 11
+      }
+    },
+    "delta_inverse_variance": {
+      "BPOSD": {
+        "threshold": 0.00770241954923016,
+        "paper": 0.007582,
+        "delta": 0.0001204195492301597,
+        "within_tolerance": false,
+        "n72": 14,
+        "n144": 14
+      },
+      "GraphQEC": {
+        "threshold": 0.007826126409539747,
+        "paper": 0.007619,
+        "delta": 0.00020712640953974692,
+        "within_tolerance": false,
+        "n72": 14,
+        "n144": 11
+      }
+    }
+  }
+}

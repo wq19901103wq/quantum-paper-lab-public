@@ -1,0 +1,47 @@
+{
+  "experiment": {
+    "id": "qec-graphqec-bb-weights",
+    "direction": "qec",
+    "environment": ".venv",
+    "script": "scripts/graphqec_bb_weights.py",
+    "scope": "正文 BB 阈值按首发样本固定选点，核对两尺寸对数直线交点。"
+  },
+  "date": "2026-12-18",
+  "status": "passed",
+  "status_scope": "execution",
+  "exit_code": 0,
+  "paper_id": "arxiv:2502.19971",
+  "paper_reproduced": false,
+  "scope": "正文 BB 阈值按首发样本固定选点，核对两尺寸对数直线交点。",
+  "result": "BP-OSD 与网络正文阈值为 0.007582、0.007619。等权差 +0.000293737、−0.000289693，独立位逆方差加权差 +0.000120420、+0.000207126。四种权重均未命中。",
+  "limitations": "按样本量、错位数和独立位逆方差加权仅作诊断。位间相关性及动态停止过程未知，未重训。",
+  "python": "3.11.15",
+  "dependencies": "Python standard library",
+  "command": [
+    "python3",
+    "-B",
+    "scripts/graphqec_bb_weights.py",
+    "--output",
+    "replay/graphqec-bb-weights/metrics.json"
+  ],
+  "test_command": [
+    "python3",
+    "-B",
+    "-m",
+    "unittest",
+    "discover",
+    "-s",
+    "tests",
+    "-p",
+    "test_graphqec_bb_weights.py"
+  ],
+  "reproduction_guide": "GRAPHQEC_BB_WEIGHTS_COMPARISON.md",
+  "sha256": {
+    "scripts/graphqec_bb_weights.py": "5a95a086cca9593594565572130bb8f94608c04a634fc63bc2f0f358a823376c",
+    "tests/test_graphqec_bb_weights.py": "8b64feb110d8845d96f728042e3cc394780b2ea85fc617aa38d96b684d083c4c",
+    "results/graphqec-bb-weights-20261218/comparison.csv": "426af3163f4f983fad40aec84f77ee603fe7bef52a6c9162db5df786e73d8b4e",
+    "results/graphqec-bb-weights-20261218/metrics.json": "f2986af51a8b5f796fc5b3fe9c2494cf0e90233913916e8e96e2f97fd3a1ea73",
+    "results/graphqec-bb-weights-20261218/protocol.md": "cd1338471d1fe92342c883c5ccfda2cb21fede9c9d3a29ba07d58908ba0d7e26",
+    "results/graphqec-d5-20261216/threshold-inputs.csv": "674e07b5e9e4b12f397aeb8c158c7b2a62fa72274e1391a3f0330d13a206c040"
+  }
+}
