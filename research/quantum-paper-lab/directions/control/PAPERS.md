@@ -5,7 +5,7 @@
 ![实验控制与自动优化的论文任务与评测路径](figures/papers.svg)
 
 由总仓库 scripts/render_catalog.py 生成；修改 catalog/papers.json 后重新生成。
-清单 SHA256：`37c08c50d2a69ba353992bcd8619f01194d86cb9b7370a465ae6d4ad1094b380`
+清单 SHA256：`afca4dd32167495bdca8cbeb53046631896f68a4da5d6db18629ab8a8e770860`
 
 ## Reinforcement learning in cold atom experiments
 

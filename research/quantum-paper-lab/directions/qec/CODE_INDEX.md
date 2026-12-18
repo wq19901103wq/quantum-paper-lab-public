@@ -9949,6 +9949,34 @@ Keep denominators paired with their counts before parity conversion.
 
 
 
+## [graphqec_ranking.py](scripts/graphqec_ranking.py)
+
+Rank and exact-test GraphQEC Table 1 color-code baselines; stdlib only.
+
+### `s11(e, n, r)`
+
+
+
+### `binom_two_sided(n, k)`
+
+
+
+### `paired_bounds(n, a, b)`
+
+
+
+### `fisher_two_sided(n, a, b)`
+
+
+
+### `calculate()`
+
+
+
+### `write(data, path)`
+
+
+
 ## [graphqec_statistics.py](scripts/graphqec_statistics.py)
 
 GraphQEC v3 event statistics from fixed archived BB72 histograms (stdlib).

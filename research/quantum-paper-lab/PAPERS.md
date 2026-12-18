@@ -1,6 +1,6 @@
 # 逐篇实现清单
 
-共 70 篇，691 项运行记录（含本地模拟与分析）；完整复现 5 篇。
+共 70 篇，692 项运行记录（含本地模拟与分析）；完整复现 5 篇。
 
 查跨方向的论文、方法和原文，可打开 [AI × 量子计算逐篇书目](docs/AI_QUANTUM_PAPERS.md)。本表按实现登记统计。
 
@@ -13,7 +13,7 @@
 | [原子重排](directions/rearrangement/PAPERS.md) | 10 | 87 项运行记录；完整复现 0 篇 |
 | [成像、光镊生成与读出](directions/imaging-readout/PAPERS.md) | 7 | 48 项运行记录；完整复现 0 篇 |
 | [实验控制与自动优化](directions/control/PAPERS.md) | 28 | 230 项运行记录；完整复现 1 篇 |
-| [纠错与神经解码](directions/qec/PAPERS.md) | 23 | 313 项运行记录；完整复现 4 篇 |
+| [纠错与神经解码](directions/qec/PAPERS.md) | 23 | 314 项运行记录；完整复现 4 篇 |
 | [编译与调度](directions/compilation/PAPERS.md) | 2 | 13 项运行记录；完整复现 0 篇 |
 
 状态分布：
@@ -494,6 +494,7 @@
 - [Hu 等 BB72 解码的相邻噪声点](directions/qec/results/graphqec-neighbor-20261215/metrics.json)：物理错误率 0.55% 时，每逻辑位每轮错误率从作者数据的 1.000352% 变为本次的 1.068118%，高 0.067766 个百分点。 限制：锁定版主种子下相邻两点均超差，斜率区间只反映本地抽样波动。
 - [GraphQEC 表 1 的五个颜色码与三个解码器](directions/qec/results/graphqec-networks-20261216/metrics.json)：网络列通过 5/5 个码距，三种解码器共通过 15/15 项。网络错误率在 5 个码距上低于两个基线。 限制：沿用发布权重，未重训，网络速度和其他码族另计。
 - [GraphQEC 图 S1 追加样本后的匹配阈值](directions/qec/results/graphqec-pooled-fit-20261218/metrics.json)：正文阈值为 0.005299，首发计数重算 0.005298725，差 −0.000000275。本地合并后为 0.005274648，差 −0.000024352，仍超差。 限制：只更新码距 7、p=0.0045 的计数。此点对阈值的局部影响排第 36/40，不能用单点通过推断整条曲线达标。
+- [Hu 等 GraphQEC 表 1：颜色码经典基线排序与配对约束](directions/qec/results/graphqec-ranking-20261218/metrics.json)：表 1 的 d=7 印数 0.0192 并列，首发 BP 多错 2 次，本地少错 203 次，每轮差 −0.00045873。两批分别校正五个码距后均仅 d=3、9、11 对任意配对稳健。 限制：两法同为 8 万次，逐次共同错数未知。补样在另一 p 值，不重复累加。沿用 BB144 已完成的 40 万次推理，未重训。
 - [Hu 等表 1 的解码错误率](directions/qec/results/graphqec-statistics-20261215/metrics.json)：按原计数复算，19 项中心值均吻合。独立仿真在 p=0.005 得到 0.007097，原表为 0.00665。 限制：新版数据包尚未取得，旧版基线仍超差。
 - [GraphQEC 表 1：19 行误差棒反算](directions/qec/results/graphqec-table-errors-20261218/metrics.json)：表 1 的 19 个发布标准误均与独立逻辑位公式相符。BB144 网络印数为 1.30×10⁻⁶，按整次解码的下界为 2.69×10⁻⁶。 限制：四个 BB 项的印数均低于按整次计算的最小标准误。首发直方图未知，原有解码比较仍按整次统计。
 - [GraphQEC 表 1 同码联合对照](directions/qec/results/graphqec-table-joint-20261218/metrics.json)：19 项均与首发计数相容，12 组比较中网络都领先。BB144 基线相对网络的错误率倍数由首发 18.1911 到实算 19.5958，差 +1.4047。 限制：BB72 基线首批超差，加至 40 万次后相容。码距 7 两个基线的次序有变化。未重训或重建动态停机。
