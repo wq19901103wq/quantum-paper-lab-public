@@ -15526,6 +15526,38 @@ Requires the author's dependencies plus stim==1.16.0 and ldpc==2.4.1.
 
 
 
+## [yan_bp_edges.py](scripts/yan_bp_edges.py)
+
+Compare the Table 18 BP baselines on the same shots with marginal edge priors.
+
+### `sha(data)`
+
+
+
+### `columns(m)`
+
+
+
+### `columns.key(a, i)`
+
+
+
+### `marginal(m)`
+
+
+
+### `simulate(src, d)`
+
+
+
+### `compare(records)`
+
+
+
+### `main()`
+
+
+
 ## [yan_cnn.py](scripts/yan_cnn.py)
 
 Offline dimension/resource audit; no weights, training or author masks.

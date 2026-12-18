@@ -7946,6 +7946,17 @@
         "noise-qec",
         "reproduction-methods"
       ]
+    },
+    {
+      "id": "yan-bp-edges-comparison",
+      "path": "directions/qec/YAN_BP_EDGES_COMPARISON.md",
+      "title": "Yan 表 18 的探测器错误分解对照",
+      "category": "implementation",
+      "summary": "表 18 经典 BP 和 BP 加 OSD 在相同 30 万次输入上按拆分后的边际错误率解码。",
+      "topic_ids": [
+        "noise-qec",
+        "reproduction-methods"
+      ]
     }
   ],
   "search_goal_groups": [
@@ -12055,7 +12066,8 @@
         "fern-two-depths-comparison",
         "fern-canonical-comparison",
         "zen-shared-fit-comparison",
-        "bdsw-parity-comparison"
+        "bdsw-parity-comparison",
+        "yan-bp-edges-comparison"
       ],
       "relations": [
         {
@@ -13207,6 +13219,11 @@
           "catalog": "runs",
           "id": "qec-bdsw-parity",
           "reason": "图 10、11 的四对 Bell 串复振幅仿真，逐个核对测量、剩余态和纯靶复原。"
+        },
+        {
+          "catalog": "runs",
+          "id": "qec-yan-bp-edges",
+          "reason": "表 18 经典 BP 和 BP 加 OSD 在相同 30 万次输入上按拆分后的边际错误率解码。"
         }
       ]
     },
@@ -15046,7 +15063,8 @@
         "fern-two-depths-comparison",
         "fern-canonical-comparison",
         "zen-shared-fit-comparison",
-        "bdsw-parity-comparison"
+        "bdsw-parity-comparison",
+        "yan-bp-edges-comparison"
       ],
       "relations": [
         {
@@ -16993,6 +17011,11 @@
           "catalog": "runs",
           "id": "qec-bdsw-parity",
           "reason": "图 10、11 的四对 Bell 串复振幅仿真，逐个核对测量、剩余态和纯靶复原。"
+        },
+        {
+          "catalog": "runs",
+          "id": "qec-yan-bp-edges",
+          "reason": "表 18 经典 BP 和 BP 加 OSD 在相同 30 万次输入上按拆分后的边际错误率解码。"
         }
       ]
     },
