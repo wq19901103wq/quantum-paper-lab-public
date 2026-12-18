@@ -8357,6 +8357,17 @@
         "noise-qec",
         "reproduction-methods"
       ]
+    },
+    {
+      "id": "shor-grid-conflict-comparison",
+      "path": "directions/qec/SHOR_GRID_CONFLICT_COMPARISON.md",
+      "title": "Shor 与 Smolin 表 II 最多有 13 行能共用同一等距网格",
+      "category": "implementation",
+      "summary": "沿用表 II 全部连续根，允许任意正步长和共同起点，求严格越根后半向上舍入的最大覆盖行数。",
+      "topic_ids": [
+        "noise-qec",
+        "reproduction-methods"
+      ]
     }
   ],
   "search_goal_groups": [
@@ -12507,7 +12518,8 @@
         "colmenarez-best-comparison",
         "yan-layer-clocks-comparison",
         "mek-cz-location-comparison",
-        "bdsw-collisions-comparison"
+        "bdsw-collisions-comparison",
+        "shor-grid-conflict-comparison"
       ],
       "relations": [
         {
@@ -13804,6 +13816,11 @@
           "catalog": "runs",
           "id": "qec-bdsw-collisions",
           "reason": "对 2 至 5 对 Bell 串的全部非零差和各轮掩码，按式 (46) 计量奇偶相同且余串仍不同的概率。"
+        },
+        {
+          "catalog": "runs",
+          "id": "qec-shor-grid-conflict",
+          "reason": "沿用表 II 全部连续根，允许任意正步长和共同起点，求严格越根后半向上舍入的最大覆盖行数。"
         }
       ]
     },
@@ -15692,7 +15709,8 @@
         "atomflow-storage-comparison",
         "yan-layer-clocks-comparison",
         "mek-cz-location-comparison",
-        "bdsw-collisions-comparison"
+        "bdsw-collisions-comparison",
+        "shor-grid-conflict-comparison"
       ],
       "relations": [
         {
@@ -17824,6 +17842,11 @@
           "catalog": "runs",
           "id": "qec-bdsw-collisions",
           "reason": "对 2 至 5 对 Bell 串的全部非零差和各轮掩码，按式 (46) 计量奇偶相同且余串仍不同的概率。"
+        },
+        {
+          "catalog": "runs",
+          "id": "qec-shor-grid-conflict",
+          "reason": "沿用表 II 全部连续根，允许任意正步长和共同起点，求严格越根后半向上舍入的最大覆盖行数。"
         }
       ]
     },
@@ -35894,7 +35917,8 @@
         "shor-envelope-comparison",
         "shor-yield-floor-comparison",
         "shor-rate-brackets-comparison",
-        "shor-grid-phase-comparison"
+        "shor-grid-phase-comparison",
+        "shor-grid-conflict-comparison"
       ],
       "version": "arXiv:quant-ph/9604006v2，1996-04-12",
       "reading_level": "selected-sections",

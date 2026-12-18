@@ -1737,6 +1737,8 @@ Fern 与 Whaley 第 7 页用物理熵为 1 固定输入，再算 5 in 16 的逻�
 
 ## 同时核对多个约束
 
+**统一网格的可行例和无解证明要分开。** 两个印数窗约束端点，第三行限制最小步长，把实数网格压到 32 种间隔数。核对七行的必要条件排除全部间隔，再用九组具体网格验证全部 3003 个六行子集。有限试步未命中本身无法证明无解。 [原文对照](../directions/qec/SHOR_GRID_CONFLICT_COMPARISON.md) · [逐项差值](../directions/qec/results/shor-grid-conflict-20261218/comparison.csv)
+
 **先比较占据数相同的两行。** 共用列顺序要求同长度前缀一致。图 7b 两对等长行各自至少差两格，恰好达到全枚举下界。两版逐行数不同，不能把这四格当作全板差格。 [原文对照](../directions/rearrangement/ATOMFLOW_STORAGE_COMPARISON.md) · [逐项差值](../directions/rearrangement/results/atomflow-storage-20261218/comparison.csv)
 
 **AtomFlow 的总数吻合仍可能放错行。** 源行 8、12、16 的容量都足以保留全部可用原子。逐次核对后用所有 8 格子集复算，每行任意重排至少还差 2、2、1 格。只截断原分配时，统一上限 12 的全板总数正确，但三行差 +1、−2、+1。 [原文对照](../directions/rearrangement/ATOMFLOW_DECISIONS_COMPARISON.md) · [逐项差值](../directions/rearrangement/results/atomflow-decisions-20261218/comparison.csv)

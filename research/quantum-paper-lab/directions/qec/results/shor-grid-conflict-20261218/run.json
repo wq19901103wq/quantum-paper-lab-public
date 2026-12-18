@@ -1,0 +1,48 @@
+{
+  "experiment": {
+    "id": "qec-shor-grid-conflict",
+    "direction": "qec",
+    "environment": ".venv",
+    "script": "scripts/shor_grid_conflict.py",
+    "scope": "沿用表 II 全部连续根，允许任意正步长和共同起点，求严格越根后半向上舍入的最大覆盖行数。"
+  },
+  "date": "2026-12-18",
+  "status": "passed",
+  "status_scope": "execution",
+  "exit_code": 0,
+  "paper_id": "arxiv:quant-ph/9604006",
+  "paper_reproduced": false,
+  "scope": "沿用表 II 全部连续根，允许任意正步长和共同起点，求严格越根后半向上舍入的最大覆盖行数。",
+  "result": "表 II 连续根仍为 9/14。统一等距网格最多解释 13/14，取步长 0.0000496 时一组最优解在第 5 行得 0.8096587，比原文 0.8096 高 0.0000587。",
+  "limitations": "七行即可排除全表，任意六行均存在可行网格。只排除一种取点解释，作者算法仍未知，图 3 仍为 609/832。",
+  "python": "3.11.15",
+  "dependencies": "Python standard library",
+  "command": [
+    "python3",
+    "-B",
+    "scripts/shor_grid_conflict.py",
+    "--output",
+    "replay/shor-grid-conflict/metrics.json"
+  ],
+  "test_command": [
+    "python3",
+    "-B",
+    "-m",
+    "unittest",
+    "discover",
+    "-s",
+    "tests",
+    "-p",
+    "test_shor_grid_conflict.py"
+  ],
+  "reproduction_guide": "SHOR_GRID_CONFLICT_COMPARISON.md",
+  "sha256": {
+    "scripts/shor_grid_conflict.py": "d7158dc8d6383b265359fd148c868e6505de44dfbe1605e8551ccf7a24eb5836",
+    "tests/test_shor_grid_conflict.py": "3d45e513790c2343c2f5a5fba4036b482e4c9d12965c526b80f44e3f04206158",
+    "results/shor-grid-conflict-20261218/comparison.csv": "44d53222a7d1cae91cd6a5facebc7ebb284e508095087a3c9a1d73aa23d506ee",
+    "results/shor-grid-conflict-20261218/metrics.json": "272ddfd60bcdf9adefa07609dd6c0c732d6523792d69a79a6ef06bf981347d80",
+    "results/shor-grid-conflict-20261218/protocol.md": "8671c51abb8af4513031107ffef78e09ba675c1ea41d0954e0fcee38646d59dc",
+    "results/shor-smolin-20261217/comparison.csv": "e10da42afafd33630cf7db6e5b72c81c4e926854809ba6715fc7a006d333fcbd"
+  },
+  "source_pdf_sha256": "7e4931962241af7ad0efa30807d2903a964d8e0a058a44b98571e68f7d828a0e"
+}
