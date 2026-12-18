@@ -3158,6 +3158,26 @@ Equivalent joint form of Eqs.36-39; each individual syndrome, no binomial.
 
 
 
+## [cat_outer_flag.py](scripts/cat_outer_flag.py)
+
+Outer-syndrome erasure diagnostics for the two-level cat code.
+
+### `merged_flags(inner, outer, f, sort_by_weight)`
+
+Return joint masses after erasing the final outer syndrome bit.
+
+### `rate(inner, outer, f, sort_by_weight)`
+
+
+
+### `calculate()`
+
+
+
+### `main()`
+
+
+
 ## [cat_physical_counts.py](scripts/cat_physical_counts.py)
 
 Physical weight enumerators for the XX-inner, ZZ-outer cat code.

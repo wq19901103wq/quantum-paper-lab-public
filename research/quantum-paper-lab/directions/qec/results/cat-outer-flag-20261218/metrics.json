@@ -1,0 +1,75 @@
+{
+  "paper": "quant-ph/9706061v3",
+  "reference_sha256": "fdb3a789f22cb5c16f0df75bc87d3683b157bd49e263f4ebd7873c17c16ab53c",
+  "model": "iid depolarizing; complete inner syndrome retained; one outer syndrome bit erased",
+  "root_iterations": 44,
+  "threshold_tolerance": 5e-06,
+  "comparisons": [
+    {
+      "method": "cat_3x5",
+      "erasure": "weight_sorted_drop_last",
+      "metric": "critical_fidelity",
+      "paper": 0.81112,
+      "calculated": 0.8111257078636456,
+      "delta": 5.707863645620925e-06,
+      "tolerance": 5e-06,
+      "passed": false,
+      "source": "Note 36"
+    },
+    {
+      "method": "cat_3x5",
+      "erasure": "original_order_drop_last",
+      "metric": "critical_fidelity",
+      "paper": 0.81112,
+      "calculated": 0.8207073588467964,
+      "delta": 0.009587358846796401,
+      "tolerance": 5e-06,
+      "passed": false,
+      "source": "Note 36"
+    },
+    {
+      "method": "cat_5x3",
+      "erasure": "weight_sorted_drop_last",
+      "metric": "critical_fidelity",
+      "paper": 0.80952,
+      "calculated": 0.8121439529445453,
+      "delta": 0.002623952944545316,
+      "tolerance": 5e-06,
+      "passed": false,
+      "source": "Note 36"
+    },
+    {
+      "method": "cat_5x3",
+      "erasure": "original_order_drop_last",
+      "metric": "critical_fidelity",
+      "paper": 0.80952,
+      "calculated": 0.8232051022631808,
+      "delta": 0.01368510226318076,
+      "tolerance": 5e-06,
+      "passed": false,
+      "source": "Note 36"
+    },
+    {
+      "method": "cat_5x5",
+      "erasure": "weight_sorted_drop_last",
+      "metric": "critical_fidelity",
+      "paper": 0.80944,
+      "calculated": 0.809769793066188,
+      "delta": 0.00032979306618796667,
+      "tolerance": 5e-06,
+      "passed": false,
+      "source": "Sec V A"
+    },
+    {
+      "method": "cat_5x5",
+      "erasure": "original_order_drop_last",
+      "metric": "critical_fidelity",
+      "paper": 0.80944,
+      "calculated": 0.8170253516205364,
+      "delta": 0.007585351620536307,
+      "tolerance": 5e-06,
+      "passed": false,
+      "source": "Sec V A"
+    }
+  ]
+}
