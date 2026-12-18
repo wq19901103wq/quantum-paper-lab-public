@@ -1,6 +1,6 @@
 # 逐篇实现清单
 
-共 70 篇，724 项运行记录（含本地模拟与分析）；完整复现 5 篇。
+共 70 篇，725 项运行记录（含本地模拟与分析）；完整复现 5 篇。
 
 查跨方向的论文、方法和原文，可打开 [AI × 量子计算逐篇书目](docs/AI_QUANTUM_PAPERS.md)。本表按实现登记统计。
 
@@ -13,7 +13,7 @@
 | [原子重排](directions/rearrangement/PAPERS.md) | 10 | 90 项运行记录；完整复现 0 篇 |
 | [成像、光镊生成与读出](directions/imaging-readout/PAPERS.md) | 7 | 48 项运行记录；完整复现 0 篇 |
 | [实验控制与自动优化](directions/control/PAPERS.md) | 28 | 237 项运行记录；完整复现 1 篇 |
-| [纠错与神经解码](directions/qec/PAPERS.md) | 23 | 336 项运行记录；完整复现 4 篇 |
+| [纠错与神经解码](directions/qec/PAPERS.md) | 23 | 337 项运行记录；完整复现 4 篇 |
 | [编译与调度](directions/compilation/PAPERS.md) | 2 | 13 项运行记录；完整复现 0 篇 |
 
 状态分布：
@@ -497,6 +497,7 @@
 - [作者 BB72 + BP/OSD](directions/qec/results/graphqec-20261027-r2/metrics.json)：3 个噪声点各 128 shots；p=0.005 时逻辑块错误 19/128。 限制：历史小样本 BP+OSD 运行；后续神经与传统解码对照见 qec-graphqec-comparison，历史数值保持原样。
 - [Hu 等表 1 的 BB72 解码](directions/qec/results/graphqec-band-20261215/metrics.json)：新增 48 万次采样。三个低噪声点均在预定范围内。表 1 的每逻辑位每轮错误率为 0.665%，本次为 0.708296%，按作者锁定版本为 0.709657%。 限制：五个 BP+OSD 噪声点分别达到发布表的 8 万次样本量。没有复原按失败数和分布式时间同步停止的过程。其余基线点和全部神经网络点仍为小样本，其他码族、原预算训练和 CUDA 对照未完成。
 - [Hu 等 GraphQEC 表 1 中两种 BB 码的失败结构](directions/qec/results/graphqec-bb-failures-20261218/metrics.json)：BB144 网络原印数 0.0000955，本地 0.0000949776，差 −0.0000005224。基线相对网络的 S11 倍率从首发 18.1911 到本地 19.5958，主要来自错块率的 14.9021 倍。 限制：四行均超出印数半个末位，按整次样本三倍合并标准误与首发相容。沿用 BB144 网络 40 万次与基线 8 万次，未复现训练与动态停止。
+- [GraphQEC BB 阈值共同任意删点比较](directions/qec/results/graphqec-bb-subsets-20261218/metrics.json)：BP-OSD 和网络阈值原文为 0.007582 和 0.007619，等权差 +0.000293737 和 −0.000289693。15,848 种共同选点各有 21 和 28 种单独符合，未能同时符合。 限制：共同选点是局部诊断，最佳组合仍有一项差 0.000004443，超过 0.0000005。没有重训。
 - [Hu 等 GraphQEC 正文 BB 阈值复算](directions/qec/results/graphqec-bb-thresholds-20261218/metrics.json)：BP-OSD 和网络阈值原文为 0.007582、0.007619，首发筛选差 +0.000293737、−0.000289693。原规则 72 个窗口和补回正计数后 77 个窗口均无共同命中。 限制：只复算首发计数，仍缺原预算训练与动态停止过程。零错误行不取对数。
 - [GraphQEC BB 阈值：固定首发选点的四种加权](directions/qec/results/graphqec-bb-weights-20261218/metrics.json)：BP-OSD 与网络正文阈值为 0.007582、0.007619。等权差 +0.000293737、−0.000289693，独立位逆方差加权差 +0.000120420、+0.000207126。四种权重均未命中。 限制：按样本量、错位数和独立位逆方差加权仅作诊断。位间相关性及动态停止过程未知，未重训。
 - [GraphQEC 表 1 的 BB144 网络首批解码](directions/qec/results/graphqec-bb144-20261216/metrics.json)：前 4,000 次有 12 次出错、51 个错位，每逻辑位每周期错误率为 0.000088628，论文为 0.0000955。 限制：首批只占 40 万次的 1%，不作达标判断。

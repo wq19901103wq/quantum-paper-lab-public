@@ -1,0 +1,47 @@
+{
+  "experiment": {
+    "id": "qec-graphqec-bb-subsets",
+    "direction": "qec",
+    "environment": ".venv",
+    "script": "scripts/graphqec_bb_subsets.py",
+    "scope": "正文 BB 阈值按首发样本与原筛选等权拟合，并穷举保留不少于三点的共同选点。"
+  },
+  "date": "2026-12-18",
+  "status": "passed",
+  "status_scope": "execution",
+  "exit_code": 0,
+  "paper_id": "arxiv:2502.19971",
+  "paper_reproduced": false,
+  "scope": "正文 BB 阈值按首发样本与原筛选等权拟合，并穷举保留不少于三点的共同选点。",
+  "result": "BP-OSD 和网络阈值原文为 0.007582 和 0.007619，等权差 +0.000293737 和 −0.000289693。15,848 种共同选点各有 21 和 28 种单独符合，未能同时符合。",
+  "limitations": "共同选点是局部诊断，最佳组合仍有一项差 0.000004443，超过 0.0000005。没有重训。",
+  "python": "3.11.15",
+  "dependencies": "Python standard library",
+  "command": [
+    "python3",
+    "-B",
+    "scripts/graphqec_bb_subsets.py",
+    "--output",
+    "replay/graphqec-bb-subsets/metrics.json"
+  ],
+  "test_command": [
+    "python3",
+    "-B",
+    "-m",
+    "unittest",
+    "discover",
+    "-s",
+    "tests",
+    "-p",
+    "test_graphqec_bb_subsets.py"
+  ],
+  "reproduction_guide": "GRAPHQEC_BB_SUBSETS_COMPARISON.md",
+  "sha256": {
+    "scripts/graphqec_bb_subsets.py": "3e7590c82c96de4729f14f7cf33afe7886da3f22181f233d87dab40e29776f2e",
+    "tests/test_graphqec_bb_subsets.py": "48849e34247b2cdb7d1c92566aaf73238f534199793c6ba0786842e276846963",
+    "results/graphqec-bb-subsets-20261218/comparison.csv": "a14029ea8bd2c67e52aa6f2817c0edd08c2670a5aea93ec51ae06682a27645e4",
+    "results/graphqec-bb-subsets-20261218/metrics.json": "fbb4a11c1939e294a4034a6ad45b4a6e090d653106ba3b803eab86e993fe792a",
+    "results/graphqec-bb-subsets-20261218/protocol.md": "466cf1b8d9d96c943ccc8b06d58e56601f17cf6fa078c50a604f4530b108095a",
+    "results/graphqec-d5-20261216/threshold-inputs.csv": "674e07b5e9e4b12f397aeb8c158c7b2a62fa72274e1391a3f0330d13a206c040"
+  }
+}
