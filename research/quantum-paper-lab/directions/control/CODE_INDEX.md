@@ -3964,6 +3964,34 @@ Exhaustive grid check of the bounds and of reachability of the binomial.
 
 
 
+## [duan_polarization_bias.py](scripts/duan_polarization_bias.py)
+
+Duan–Kimble polarization-bias occupancy diagnostic (standard library).
+
+### `c(n, k)`
+
+
+
+### `p(n, m, eta, t, endpoints=False)`
+
+
+
+### `bisect_level(fn, level)`
+
+
+
+### `analyze(n, m, eta, target, ptol, mean, mtol)`
+
+
+
+### `run()`
+
+
+
+### `main()`
+
+
+
 ## [duan_pulses.py](scripts/duan_pulses.py)
 
 Duan–Kimble pulse-count diagnostic; Python standard library only.

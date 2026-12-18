@@ -1491,6 +1491,8 @@ Fern 与 Whaley 第 7 页用物理熵为 1 固定输入，再算 5 in 16 的逻�
 
 ## 模型与选模规则
 
+**先确定基函数里是否已含组合数。** Duan 与 Kimble 的独立偏振诊断中，初稿直接把路径项系数当 Bernstein 系数，漏除了 C(N,k)。按完整基函数重新展开后用有理数逐点对照，导数的镜像项相消给出全局最大值。仅有对称性不能保证中心为最大值。 [原文对照](../directions/control/DUAN_POLARIZATION_BIAS_COMPARISON.md) · [逐项差值](../directions/control/results/duan-polarization-bias-20261218/comparison.csv)
+
 **等幅方向的常数可能已包含分量数。** Fern 等的原式每个四次幂前是 21。令两个扰动为零，再与三个等幅分量的数值边界相比，系数恰为三分之一。初稿把等幅常数 63 写进求和式，会再多算三倍。已把方向式改回 21，并核对六阶乘积项。 [原文对照](../directions/qec/FERN_CSS_SIGNS_COMPARISON.md) · [逐项差值](../directions/qec/results/fern-css-signs-20261218/comparison.csv)
 
 **逐轮跟踪候选是否合并。** 两串奇偶都相同仍可能在丢弃目标后变成同一串。式 (46) 要排除这类轨迹。先用真实门核对源对相位反作用，再用两条小规模轨迹直接枚举，才按非零异或差递推。 [原文对照](../directions/qec/BDSW_COLLISIONS_COMPARISON.md) · [逐项差值](../directions/qec/results/bdsw-collisions-20261218/comparison.csv)
