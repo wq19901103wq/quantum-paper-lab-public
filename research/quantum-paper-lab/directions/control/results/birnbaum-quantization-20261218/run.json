@@ -1,0 +1,49 @@
+{
+  "experiment": {
+    "id": "control-birnbaum-quantization",
+    "direction": "control",
+    "environment": ".deps/bk98",
+    "script": "scripts/birnbaum_quantization.py",
+    "scope": "Birnbaum 补图 1 峰区透射与关联顶点的共同失谐区间。"
+  },
+  "date": "2026-12-18",
+  "status": "passed",
+  "status_scope": "execution",
+  "exit_code": 0,
+  "paper_id": "doi:10.1038/nature03804",
+  "paper_reproduced": false,
+  "scope": "Birnbaum 补图 1 峰区透射与关联顶点的共同失谐区间。",
+  "result": "原判据透射 317/344、关联 386/386。分段线性插值下，所有峰点及关联点保持顺序所需的最小最大横移为 0.000483483。",
+  "limitations": "27 个峰点在原坐标仍超差。作者采样步长和量化精度未知。",
+  "python": "3.11.15",
+  "dependencies": "Python standard library",
+  "command": [
+    "python3",
+    "-B",
+    "scripts/birnbaum_quantization.py",
+    "--output",
+    "replay/birnbaum-quantization/metrics.json"
+  ],
+  "test_command": [
+    "python3",
+    "-B",
+    "-m",
+    "unittest",
+    "discover",
+    "-s",
+    "tests",
+    "-p",
+    "test_birnbaum_quantization.py"
+  ],
+  "reproduction_guide": "BIRNBAUM_QUANTIZATION_COMPARISON.md",
+  "sha256": {
+    "scripts/birnbaum_quantization.py": "90321b297938dbd63802bd551fedb19bcc02fa7e1f1e34e48f064e7c379444eb",
+    "tests/test_birnbaum_quantization.py": "397868c003deaa10edf82d8c25c733fc2f4822ad2c15f19c1b356c3785a76e9f",
+    "results/birnbaum-quantization-20261218/comparison.csv": "e7d18e6c93e38b23e3b13558bd9f0fb6e4a166cf43dfd65b9be44445420ed969",
+    "results/birnbaum-quantization-20261218/metrics.json": "a200359b3ed4c53c4fe95477d80a5c80ca5367401865b75ba511396aca0ce69b",
+    "results/birnbaum-quantization-20261218/protocol.md": "a87860a2e7d86771e035b4edbf55d4ee0caed3dcb3aeb05c317ec2a32cc84dce",
+    "results/birnbaum-zz-20261215/reference.csv": "2bf0085584f3a3eb4aad7d02d7e80cd7d9225f1ef23f5c04e460567d087ead6e",
+    "results/birnbaum-zz-20261215/states.csv": "44dd825ef2036034450a13998c4d361da6e6a70418572deae3142432159ff9d1",
+    "results/birnbaum-grid-20261217/peaks.csv": "ed61d16e153ee270287cb9f8001ea0303c6adb968c80a4bf8fe2b3f237a76ee2"
+  }
+}
