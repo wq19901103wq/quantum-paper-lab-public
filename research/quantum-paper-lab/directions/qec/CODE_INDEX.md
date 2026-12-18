@@ -16592,6 +16592,50 @@ Exhaust all fixed 4-check binary recovery tables for Zen Fig. 9b.
 
 
 
+## [zen_shared_fit.py](scripts/zen_shared_fit.py)
+
+Jointly test Zen Fig. 21 grid acceptance and conditional-error labels.
+
+### `hull(points)`
+
+
+
+### `hull.cross(o, a, b)`
+
+
+
+### `_segment_box(a, b, box)`
+
+
+
+### `intersects(h, box)`
+
+
+
+### `x_slice_bounds(h, interval)`
+
+
+
+### `_mass(paths, p)`
+
+
+
+### `witness(data, scale, box)`
+
+Try the printed center, then interior points in the rounding band.
+
+### `all_joint()`
+
+
+
+### `run()`
+
+
+
+### `main()`
+
+
+
 ## [zen_shor.py](scripts/zen_shor.py)
 
 Recompute the 18 Shor archive circuits from Zen et al. on both logical axes.
