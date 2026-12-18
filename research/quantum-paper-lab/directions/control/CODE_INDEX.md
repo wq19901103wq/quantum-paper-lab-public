@@ -3012,6 +3012,93 @@ Return unnormalized survival block, or shape-only normalized block.
 
 
 
+## [cpf_reservoir.py](scripts/cpf_reservoir.py)
+
+Finite, equally spaced Schrödinger bath for Duan & Kimble (kappa=1).
+
+### `transform(values, size, inverse=False)`
+
+
+
+### `truth_table()`
+
+
+
+### `kernel(period, bands, n)`
+
+Gram column of the integrated bath modes, in units of step h.
+
+j=-bands*period ... bands*period. Fold only after integrating
+exp(i omega t) over a step. Both endpoint weights vanish.
+
+### `dot(x, y)`
+
+
+
+### `class Pulse()`
+
+
+
+### `Pulse.__init__(self, T, h, column, tail=80)`
+
+
+
+### `Pulse.__init__.series(v)`
+
+
+
+### `Pulse.project(self, v)`
+
+
+
+### `Pulse.branch(self, g, decay)`
+
+
+
+### `Pulse.branch.recover(v)`
+
+
+
+### `Pulse.branch.final_sq(mid)`
+
+
+
+### `peak(y, h)`
+
+
+
+### `simulate(grid)`
+
+
+
+### `table(rows)`
+
+
+
+### `comparison(main, truth)`
+
+
+
+### `comparison.item(a, fig, series, x, target, value, tol, upper=False)`
+
+
+
+### `continuum_bounds()`
+
+Grid-independent lower bounds for all a in [1/2, 1], see report.
+
+### `continuum_bounds.loss_floor(g, gamma)`
+
+
+
+### `run(output)`
+
+
+
+### `run.differences(other)`
+
+
+
 ## [cpf_spectrum.py](scripts/cpf_spectrum.py)
 
 Independent frequency-domain Fig. 2 calculation, Python standard library only.

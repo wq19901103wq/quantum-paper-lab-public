@@ -1,6 +1,6 @@
 # 逐篇实现清单
 
-共 70 篇，748 项运行记录（含本地模拟与分析）；完整复现 6 篇。
+共 70 篇，749 项运行记录（含本地模拟与分析）；完整复现 6 篇。
 
 查跨方向的论文、方法和原文，可打开 [AI × 量子计算逐篇书目](docs/AI_QUANTUM_PAPERS.md)。本表按实现登记统计。
 
@@ -12,7 +12,7 @@
 | --- | ---: | --- |
 | [原子重排](directions/rearrangement/PAPERS.md) | 10 | 92 项运行记录；完整复现 0 篇 |
 | [成像、光镊生成与读出](directions/imaging-readout/PAPERS.md) | 7 | 48 项运行记录；完整复现 0 篇 |
-| [实验控制与自动优化](directions/control/PAPERS.md) | 28 | 245 项运行记录；完整复现 1 篇 |
+| [实验控制与自动优化](directions/control/PAPERS.md) | 28 | 246 项运行记录；完整复现 1 篇 |
 | [纠错与神经解码](directions/qec/PAPERS.md) | 23 | 350 项运行记录；完整复现 5 篇 |
 | [编译与调度](directions/compilation/PAPERS.md) | 2 | 13 项运行记录；完整复现 0 篇 |
 
@@ -100,6 +100,7 @@
 - [Duan 与 Kimble 光子门图 2 的共同衰减率](directions/control/results/cpf-joint-20261215/metrics.json)：损耗要求衰减系数在 0.24089 至 0.25899 之间。该区间内 T=100 的保真度至少为 0.988867，原图含容差的上限为 0.987697。 限制：这一矛盾限于给定的脉冲、频域离散和保真度定义，尚未确定作者实际采用的约定。
 - [Duan–Kimble 受控相位门图 2 的线宽约定](directions/control/results/cpf-linewidth-20261216/metrics.json)：正文线宽下，满足损失约束时 T=100 的形状保真度下界为 0.988254，原图上限为 0.987697。 限制：在当前频谱求积与保真度定义下，三种线宽均无法同时还原图 2 各项。
 - [腔辅助光子门的时间模式](directions/control/results/cpf-modes-20261215/metrics.json)：图 2b 按条件存活归一有 2/5 点达标，逐支归一有 1/5 点达标。 限制：对时间模式取偏迹后，原衰减约定下图 2c 仍为 0/5。
+- [有限频带外场下的腔辅助光子门](directions/control/results/cpf-reservoir-20261219/metrics.json)：离散外场下门序及图 2a 三项时间通过。图 2b、2c 分别通过 1/5、0/5。逐支归一且振幅衰减系数为 0.5 至 1 时，连续场下平均泄漏至少为 1.5418%，高于原文约 0.8%。 限制：图 2b 四个点、2c 五个点和正文泄漏超差。解析界限限于指定输入和归一规则。正文没有给出形变度量，作者代码未取得。
 - [Duan 与 Kimble 图 2 的光子门](directions/control/results/cpf-survival-20261215/metrics.json)：主条件下 T=240 的最大投影保真度为 0.996921，原图为 0.998696，差 −0.001775。三种衰减约定均没有一组权重通过图 2b 五点。 限制：作者的保真度和衰减约定仍待确认。
 - [密集编码的容量交点](directions/control/results/dense-bounds-20261215/metrics.json)：理想计数交点为 1.883485762，比原文 1.884 低 0.000514238，超出容差约 0.000014238。另五项通过。 限制：三个计数读数要由同一近似交点得到，容量残差至少为 4.49×10⁻⁶ nat/次。原求根顺序不明。
 - [Braunstein 与 Kimble 的连续变量密集编码](directions/control/results/dense-coding-20261214/metrics.json)：密集编码和三条基线的 804 个容量值均符合公式，与压缩零拍的非零交点为 1 个光子。 限制：与理想计数的交点为 1.883486，较正文 1.884 低 0.000514，略超容差。原文未说明舍入顺序。
