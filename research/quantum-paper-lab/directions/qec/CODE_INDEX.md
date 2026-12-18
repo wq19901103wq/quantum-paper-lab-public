@@ -14916,6 +14916,26 @@ Scan 5-in-m signed rates at the fixed Smith--Smolin two-Pauli noise.
 
 
 
+## [smith_biased_zero.py](scripts/smith_biased_zero.py)
+
+Finite zero-rate length scan on fixed-qz asymmetric bit-flip paths.
+
+### `rate(qz, m, qx)`
+
+
+
+### `solve_zero(qz, m, hashing_qx)`
+
+Solve the upper crossing between hashing_qx and the symmetric point.
+
+### `calculate(qzs=QZS, m_max=M_MAX)`
+
+
+
+### `write(output, data)`
+
+
+
 ## [smith_choi.py](scripts/smith_choi.py)
 
 Smith–Smolin p.4 two-Pauli degradability matrix calculation.
