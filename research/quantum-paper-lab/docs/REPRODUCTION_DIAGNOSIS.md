@@ -38,6 +38,8 @@
 
 ## 公式吻合后怎样查原图差距
 
+**取双对数图的刻度，避免用外框代替。** Kimble 等期刊图 4 的横轴两端有留白。初稿按框线定位报错，改读标注刻度后，十个中间刻度与内插相差不到 0.6 像素。用笔画和坐标误差包住读数，固定角虚线两侧仍有 59 和 25 个位置超差。逐频压缩输入的 10 处中心偏差则都可能受读数影响。 [原文对照](../directions/control/QND_JOURNAL_COMPARISON.md) · [逐项差值](../directions/control/results/qnd-journal-20261219/comparison.csv)
+
 **离散外场收敛后，用连续极限判断继续加密是否有用。** Duan 与 Kimble 的光子门用 129 模逐步演化比对消元法，再以激发态损失积分检查范数。加密网格时保真度最多变 3.72×10⁻⁷。按归一截断高斯和逐支重叠，连续场下界已排除图 2b 四点、2c 五点和正文泄漏。初测把长脉冲空腔的负重叠用于 T=4，实际短脉冲为正。已改用 T=12 查符号，短脉冲按复振幅逐模比较。不能把振幅损失当成概率。 [原文对照](../directions/control/CPF_RESERVOIR_COMPARISON.md) · [逐项差值](../directions/control/results/cpf-reservoir-20261219/comparison.csv)
 
 **Braunstein 与 Kimble 图 2b 的中心不能区别高度缩放和坐标换元。** 两种处理都给 −0.26921，接近原图 −0.270。只乘高度会把积分改成 1.22072，带面积因子的换元维持积分为 1，却有 804 个双向距离超差。把两者当作同一种修正会误判。按式 (8) 保留归一化，量子和经典保真度通过，中心和轮廓仍未通过。 [原文对照](../directions/control/BK_KERNEL_COMPARISON.md) · [逐项差值](../directions/control/results/bk-kernel-20261219/comparison.csv)
