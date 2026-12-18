@@ -1,0 +1,51 @@
+{
+  "experiment": {
+    "id": "qec-smith-fig1-bias",
+    "direction": "qec",
+    "environment": ".venv",
+    "script": "scripts/smith_fig1_bias.py",
+    "scope": "图 1 只从散列线反推共同偏置，双向预测最佳速率并检验阈值窗口。"
+  },
+  "date": "2026-12-18",
+  "status": "passed",
+  "status_scope": "execution",
+  "exit_code": 0,
+  "paper_id": "arxiv:quant-ph/0604107",
+  "paper_reproduced": false,
+  "scope": "图 1 只从散列线反推共同偏置，双向预测最佳速率并检验阈值窗口。",
+  "result": "原图阈值约 0.295。散列线允许的偏置中点给出正文方向 0.29518044，差 +0.00018044，符合 766/766 点。图注方向 0.27359808，差 −0.02140192，仅符合 348/766 点。",
+  "limitations": "散列线不分方向。图注方向在整个兼容偏置范围均无法达到原图阈值。中点预测仅作诊断，图 2 的水平线差异保留。",
+  "python": "3.11.15",
+  "dependencies": "Python standard library",
+  "command": [
+    "python3",
+    "-B",
+    "scripts/smith_fig1_bias.py",
+    "--output",
+    "replay/smith-fig1-bias/metrics.json"
+  ],
+  "test_command": [
+    "python3",
+    "-B",
+    "-m",
+    "unittest",
+    "discover",
+    "-s",
+    "tests",
+    "-p",
+    "test_smith_fig1_bias.py"
+  ],
+  "reproduction_guide": "SMITH_FIG1_BIAS_COMPARISON.md",
+  "sha256": {
+    "scripts/smith_fig1_bias.py": "d265ac6de5246e93dc85ab0238be0b83890f0faaf0fdb068366d521274f86c20",
+    "tests/test_smith_fig1_bias.py": "09fcb98a9294dd424926542dca5b3e62de4679fd8a8d4d85dfdace25724590c0",
+    "results/smith-fig1-bias-20261218/comparison.csv": "8d5b68a98121b8e223805418f1e9612366f1ecd4739f0fbdc4f2a2305be65c53",
+    "results/smith-fig1-bias-20261218/metrics.json": "24d3a1e4e14d80e697f85964459982c6b83daec04ce31e2ccac766a39e3ab896",
+    "results/smith-fig1-bias-20261218/protocol.md": "ad779627d7a5e51cd0b74ce17ce1119aae4b613df196519d036fde6dad34ef09",
+    "scripts/smith_rates.py": "6db682944055139bb2a78233d0337df260e73c95a48ff8f72aace756f6e09f96",
+    "scripts/shor_tail.py": "83da5c65f641d16df2aadc3f3858d53f714ac687dc638e8a5535d27e2c6dfc49",
+    "scripts/shor_smolin.py": "5745b1dc36ddb61f99be0e47d263f2ad4c716a76939701317b92bc10c2f7033a",
+    "results/smith-rates-20261217/reference.csv": "df4bd23b090a740f03538021b77d7f6c25ce848e56aefb5f484475c4faa355be"
+  },
+  "source_pdf_sha256": "7a15907271d31a6351c085bebc61c8902e4c574ddae186a211aa5d6ff40ac496"
+}
