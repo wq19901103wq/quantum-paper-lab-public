@@ -1,6 +1,6 @@
 # 逐篇实现清单
 
-共 70 篇，684 项运行记录（含本地模拟与分析）；完整复现 5 篇。
+共 70 篇，685 项运行记录（含本地模拟与分析）；完整复现 5 篇。
 
 查跨方向的论文、方法和原文，可打开 [AI × 量子计算逐篇书目](docs/AI_QUANTUM_PAPERS.md)。本表按实现登记统计。
 
@@ -13,7 +13,7 @@
 | [原子重排](directions/rearrangement/PAPERS.md) | 10 | 87 项运行记录；完整复现 0 篇 |
 | [成像、光镊生成与读出](directions/imaging-readout/PAPERS.md) | 7 | 48 项运行记录；完整复现 0 篇 |
 | [实验控制与自动优化](directions/control/PAPERS.md) | 28 | 230 项运行记录；完整复现 1 篇 |
-| [纠错与神经解码](directions/qec/PAPERS.md) | 23 | 306 项运行记录；完整复现 4 篇 |
+| [纠错与神经解码](directions/qec/PAPERS.md) | 23 | 307 项运行记录；完整复现 4 篇 |
 | [编译与调度](directions/compilation/PAPERS.md) | 2 | 13 项运行记录；完整复现 0 篇 |
 
 状态分布：
@@ -454,6 +454,7 @@
 - [Fern 等，七比特 CSS 码临界偏移的四次方规律](directions/qec/results/fern-quartic-20261217/metrics.json)：局部幂次为 3.999999999887，原文为 4。系数 6.147275747457 与公式吻合，比印数 6.14726 高 1.57×10⁻⁵。 限制：只计算三个小分量初值相等的方向。印数不能直接作为确保收敛的系数。
 - [Jesse Fern 的双比特码与两层恢复](directions/qec/results/fern-recovery-20261217/metrics.json)：第 VIII 节正文 40 项对照的差值均为零。两层优化将后两个分量从 x 提高到 (3x−x³)/2。 限制：第 4 页 Δ 左式中的恢复标签与指定综合征不符，在所用特例下数值相同。
 - [Fern 等，七比特 CSS 码的四分量收敛](directions/qec/results/fern-row-20261217/metrics.json)：ε=0.3 时第 14 级达到目标，但初始行平方和为 1.13027，违反式 (21)。300 个网格点均收敛，74 个初始 X 行可实现。 限制：四分量例子仅复现数学收敛，有限网格没有证明全区间收敛。
+- [Fern、Kempe 等广义 Shor 码的完整 Pauli 信道递推](directions/qec/results/fern-shor-channel-20261218/metrics.json)：第五节 B 的四轴阈值仍有 2/4 在半个末位内。完整信道算得 15 位与 25 位临界总错误率为 0.112176 和 0.062844，符合原文优劣方向。 限制：25 位 z 和 15 位 x 超出 5×10⁻⁷。Y 系数及临界点两侧完整输出为补充计算。
 - [Fern 与 Whaley 图 3 两条单层编码曲线](directions/qec/results/fern-single-20261217/metrics.json)：图 3 两条单层编码曲线在概览图各通过 100/100 点。在放大图各通过 0/6 点。最优长度在边缘翻转率 0.111809674490 处由 5 变为 7。 限制：放大图平滑后 12 点均在线宽内，但只有 9 点能精确取整到原坐标。作者的网格和作图命令未确认，两条级联曲线另计。
 - [Fern 与 Whaley，低相位翻转率下的最佳位翻转码长](directions/qec/results/fern-smallq-20261217/metrics.json)：无限长显式解四点通过。qZ=0.001 时，原式近似 500 位，最优为 1,101 位，允许的 qX 提高 0.03585 个百分点。 限制：正文近似未给容差，单层解释下最优长度均超过原式的两倍。原文三元组的二阶系数与独立性不符。
 - [Fern 与 Whaley，图 2 和图 4 的整数阈值与绘图曲线](directions/qec/results/fern-smoothing-20261217/metrics.json)：图 2、图 4 直接比较阈值仍为 10/81 和 2/50。平滑后两版各 131 个纵坐标全部吻合，图 2 峰位由 51 移至 52。 限制：平滑仅解释绘图差异，作者命令和数据文件未取得。

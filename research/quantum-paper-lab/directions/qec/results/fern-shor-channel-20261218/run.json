@@ -1,0 +1,49 @@
+{
+  "experiment": {
+    "id": "qec-fern-shor-channel",
+    "direction": "qec",
+    "environment": ".venv",
+    "script": "scripts/fern_shor_channel.py",
+    "scope": "第五节 B 广义 Shor 码的完整 Pauli 概率递推与九位顺序检查。"
+  },
+  "date": "2026-12-18",
+  "status": "passed",
+  "status_scope": "execution",
+  "exit_code": 0,
+  "paper_id": "arxiv:quant-ph/0409084",
+  "paper_reproduced": false,
+  "scope": "第五节 B 广义 Shor 码的完整 Pauli 概率递推与九位顺序检查。",
+  "result": "第五节 B 的四轴阈值仍有 2/4 在半个末位内。完整信道算得 15 位与 25 位临界总错误率为 0.112176 和 0.062844，符合原文优劣方向。",
+  "limitations": "25 位 z 和 15 位 x 超出 5×10⁻⁷。Y 系数及临界点两侧完整输出为补充计算。",
+  "python": "3.11.15",
+  "dependencies": "Python 3.11 standard library",
+  "command": [
+    "python3",
+    "-B",
+    "scripts/fern_shor_channel.py",
+    "--output",
+    "replay/fern-shor-channel/metrics.json"
+  ],
+  "test_command": [
+    "python3",
+    "-B",
+    "-m",
+    "unittest",
+    "discover",
+    "-s",
+    "tests",
+    "-p",
+    "test_fern_shor_channel.py"
+  ],
+  "reproduction_guide": "FERN_SHOR_CHANNEL_COMPARISON.md",
+  "sha256": {
+    "scripts/fern_shor_channel.py": "af8818cd8d1a73ecc7c7fa772d736d439489832104429aeaec7a84fae5da251e",
+    "tests/test_fern_shor_channel.py": "d7be5402cb90a3f6ba2ec706fde85bc017317eb6dff62e36ab25a2469443dbc2",
+    "results/fern-shor-channel-20261218/comparison.csv": "cbaf93294c17f7458aa54403d1898b1bf56046ad3e95862c3c22a7341c55ef0a",
+    "results/fern-shor-channel-20261218/metrics.json": "243a5535f2d3bf37f2de8a78692c9f73b47ef56fdec1faf0d5aab57dc0ae5f4a",
+    "results/fern-shor-channel-20261218/protocol.md": "b790a582c9c7a1e230990c12026ac2b6d27c0a0be1d89c53ed1dbae81bf109c7",
+    "scripts/fern_generalized.py": "a83a83c47e3a2758f0c44f5cdac07aa0af4dca35dd43c774a8007674b33b4bd3",
+    "scripts/rahn.py": "f7a95fb9dba2e1e861897c11daa2e6585bf3feda50f301982a7f163d3b94109b"
+  },
+  "source_pdf_sha256": "9119765ac810815f76be536b0ab3cfd20a2a3f9a315c376466c124522af65817"
+}

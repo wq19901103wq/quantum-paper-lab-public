@@ -8095,6 +8095,62 @@ Independent 70-digit root, conditions and iteration at selected cases.
 
 
 
+## [fern_shor_channel.py](scripts/fern_shor_channel.py)
+
+Complete Pauli-channel recursions for generalized Shor codes (Fern et al., V.B.).
+
+### `multiply(a, b)`
+
+
+
+### `majority_block(channel, n, kind)`
+
+Enumerate independent Pauli error labels and apply majority recovery.
+
+### `compose(a, b)`
+
+
+
+### `recursion(channel, a, b, order='pf_after_bf')`
+
+
+
+### `bloch(c)`
+
+
+
+### `from_bloch(v)`
+
+
+
+### `depol(p)`
+
+
+
+### `iterate(channel, fn, limit=20000)`
+
+
+
+### `axis_root(fn, axis)`
+
+
+
+### `axis_root.delta(t)`
+
+
+
+### `scalar_f(n, t)`
+
+
+
+### `calculate()`
+
+
+
+### `main()`
+
+
+
 ## [fern_single.py](scripts/fern_single.py)
 
 Fern & Whaley Fig. 3, both single repetition code envelopes, n=1..1500.
