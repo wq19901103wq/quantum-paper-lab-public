@@ -4067,6 +4067,46 @@ Offline paired Z/X comparison; standard library only, no new sampling.
 
 
 
+## [colmenarez_best.py](scripts/colmenarez_best.py)
+
+Choose the lowest logical-plus error rate among ME, UE and UEA.
+
+### `_read(path)`
+
+
+
+### `_key(row)`
+
+
+
+### `_tol(q, half_bar, shots)`
+
+
+
+### `analyze(layout_rows, preprint_rows, journal_rows, local_rows)`
+
+
+
+### `analyze.check_grid(row, layout)`
+
+
+
+### `analyze.merge(table, k, value)`
+
+
+
+### `point(row)`
+
+
+
+### `write_csv(path, result)`
+
+
+
+### `main()`
+
+
+
 ## [colmenarez_bridge.py](scripts/colmenarez_bridge.py)
 
 Offline whole-circuit mixture, Python 3.9 standard library only.
