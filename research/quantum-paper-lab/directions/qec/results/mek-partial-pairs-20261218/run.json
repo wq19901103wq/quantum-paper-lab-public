@@ -1,0 +1,51 @@
+{
+  "experiment": {
+    "id": "qec-mek-partial-pairs",
+    "direction": "qec",
+    "environment": ".venv",
+    "script": "scripts/mek_partial_pairs.py",
+    "scope": "表 I AA 两轮 9496 种部分配对的输出误差、成本和改善倍数。"
+  },
+  "date": "2026-12-18",
+  "status": "passed",
+  "status_scope": "execution",
+  "exit_code": 0,
+  "paper_id": "arxiv:1204.4221",
+  "paper_reproduced": false,
+  "scope": "表 I AA 两轮 9496 种部分配对的输出误差、成本和改善倍数。",
+  "result": "表 I AA 原分块输出误差为 7.87391×10⁻⁶，比印数高 0.87391×10⁻⁶。9496 种配对中 72 种满足误差窗，三项同时满足为 0。",
+  "limitations": "同块接入同一例程的两输出违反引理 IV.1。成本按渐近利用率计算，未引入有限库存。",
+  "python": "3.11.15",
+  "dependencies": "Python 3.11 standard library",
+  "command": [
+    "python3",
+    "-B",
+    "scripts/mek_partial_pairs.py",
+    "--output",
+    "replay/mek-partial-pairs/metrics.json"
+  ],
+  "test_command": [
+    "python3",
+    "-B",
+    "-m",
+    "unittest",
+    "discover",
+    "-s",
+    "tests",
+    "-p",
+    "test_mek_partial_pairs.py"
+  ],
+  "reproduction_guide": "MEK_PARTIAL_PAIRS_COMPARISON.md",
+  "sha256": {
+    "scripts/mek_partial_pairs.py": "f626b1f7e4da69725fe944898bb5979a591bc0e3bd666af85fd98c86bc1cf9ca",
+    "tests/test_mek_partial_pairs.py": "c92e4dca49d661df17c3af3c78a9c95f7dbc9da5f29114a915088b1d2bc2c038",
+    "results/mek-partial-pairs-20261218/comparison.csv": "382857752b1c33c27f4ce4eab20816cbe363e9dc827853f2885151934c271876",
+    "results/mek-partial-pairs-20261218/metrics.json": "b371aab8c266f2c7e4271a814a7fe66e8dd019d865c73ca79912f066b5775467",
+    "results/mek-partial-pairs-20261218/protocol.md": "79aa1c720f88a149470c39176dbf1f85611c3d6d1fb54cbd345bdbf83b61d4b0",
+    "scripts/mek_siblings.py": "1b60d857b27d66db5c610e5d1570cb820d03eeac4ff6f7841a754633b146bf6f",
+    "scripts/mek_repaired.py": "ac1eec8967ae2ad8837faa14e4a80c78c5f7721a173cec492b9d6f1256f040fc",
+    "scripts/mek_postselection.py": "600d1c985c10dcac0709e8673d867ea0c1df84001d802ad4647892c0e826a14c",
+    "scripts/mek_identities.py": "27abbcbafd529dbf96b66e4f5fc620cd56662c11c0f8f3baca95b7a006a57a4e",
+    "scripts/mek_precision.py": "af212e05b15e98ab057ba5257a1cffbd4328dfb3ed4b9ad07d6815134400ba4f"
+  }
+}
