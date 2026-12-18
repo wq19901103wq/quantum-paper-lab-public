@@ -1,0 +1,47 @@
+{
+  "experiment": {
+    "id": "control-fujii-narma-lr",
+    "direction": "control",
+    "environment": ".deps/bk98",
+    "script": "scripts/fujii_narma_lr.py",
+    "scope": "按表 I 五个线性回归基线、5000 步原预算和统一切分，对照两个信号起点及两个目标时间。"
+  },
+  "date": "2026-12-18",
+  "status": "passed",
+  "status_scope": "execution",
+  "exit_code": 0,
+  "paper_id": "arxiv:1602.08159",
+  "paper_reproduced": false,
+  "scope": "按表 I 五个线性回归基线、5000 步原预算和统一切分，对照两个信号起点及两个目标时间。",
+  "result": "Fujii 表 I 线性基线从 0 或 1 起算，一步预测均通过 4/5，同步均为 0/5。N5 原值 0.003，从 1 起算得 0.00294178，差 −0.00005822，从 0 起算差 −0.00006202。",
+  "limitations": "两种起点均不能解释 N5 的差距。沿用先前量子读出 1/20，未找到作者生成原表的代码。",
+  "python": "3.11.15",
+  "dependencies": "Python standard library",
+  "command": [
+    "python3",
+    "-B",
+    "scripts/fujii_narma_lr.py",
+    "--output",
+    "replay/fujii-narma-lr/metrics.json"
+  ],
+  "test_command": [
+    "python3",
+    "-B",
+    "-m",
+    "unittest",
+    "discover",
+    "-s",
+    "tests",
+    "-p",
+    "test_fujii_narma_lr.py"
+  ],
+  "reproduction_guide": "FUJII_NARMA_LR_COMPARISON.md",
+  "sha256": {
+    "scripts/fujii_narma_lr.py": "e62f003115802dbd7c6babac7a3dadad78a092eb4b354a6c0aef5523c73f5789",
+    "tests/test_fujii_narma_lr.py": "b5fe580eae64f5efecc1cf27d3ce059c1d55d8041621c362917756413b4e9b29",
+    "results/fujii-narma-lr-20261218/comparison.csv": "2702114263ca8e176392cdc9b353773183b3045f7a291ada155039cef9994fc4",
+    "results/fujii-narma-lr-20261218/metrics.json": "789137caaf3eaf1476226e74fcfcc86cce7e48fbfbfad81b5c18cdae40f2972f",
+    "results/fujii-narma-lr-20261218/protocol.md": "a9c4b9cfb4dc2acb5599ae9caab7d80fddd3c51bfc836017372535608dad43be",
+    "results/fujii-narma-20261215/comparison.csv": "d112513937c8ae33ad50e72810efb42b7e53d2791ab6b9818abd93796db88714"
+  }
+}

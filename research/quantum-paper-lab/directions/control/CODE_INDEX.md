@@ -4584,6 +4584,38 @@ Rows for comparison.csv and the per-item comparison section.
 
 
 
+## [fujii_narma_lr.py](scripts/fujii_narma_lr.py)
+
+Standard-library LR index/alignment diagnostic for Fujii & Nakajima Table I.
+
+### `signal(k)`
+
+
+
+### `targets(samples, order, equation)`
+
+y[q+1] corresponds to physical time origin + q.
+
+### `ols_nmse(x, y, lo=1000, hi=4000)`
+
+
+
+### `tolerance(paper)`
+
+
+
+### `run()`
+
+
+
+### `write(result, output)`
+
+
+
+### `main()`
+
+
+
 ## [fujii_noise.py](scripts/fujii_noise.py)
 
 Fig. 10 readout noise: simulate or reanalyse clouds, without assigning paper parameters.

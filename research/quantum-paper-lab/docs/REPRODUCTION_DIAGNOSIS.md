@@ -1605,6 +1605,8 @@ Fern 与 Whaley 第 7 页用物理熵为 1 固定输入，再算 5 in 16 的逻�
 
 ## 抽样精度和比较次数
 
+**先固定训练和测试切分，再分别检查信号起点和预测步长。** Fujii 表 I 沿用 1000 步洗出、3000 步训练、1000 步测试。原先把目标数组下标直接当成两个起点的同一物理时间会错一格。已明确相对首样本的时间映射，按已有五个 LR 结果逐项复核。改变起点不改变通过数，换成同步目标则由 4/5 降至 0/5。 [原文对照](../directions/control/FUJII_NARMA_LR_COMPARISON.md) · [逐项差值](../directions/control/results/fujii-narma-lr-20261218/comparison.csv)
+
 **Jesse Fern 表 IV 第三级的 10.960(0)% 必须保留括号。** 旧版把浮点数格式化成 10.960，漏了最后的 (0)。从原页逐格转录后，18 个抽样格之外还要加上一个确定性括号格。其根区间完全低于 10.9600%，排除对这一真值直接截断的解释，原逐格结论不变。 [原文对照](../directions/qec/FERN_TABLE_PRINT_COMPARISON.md) · [逐项差值](../directions/qec/results/fern-table-print-20261218/comparison.csv)
 
 **GraphQEC 的同号种子不足以确定逐次配对。** BP 和匹配法使用不同探测模型，固定两列边际后用共同错数上下界求双侧尾概率。码距 7 本地差 203 个错误，配对检验上界 0.145048，不能确认顺序变化。核对补样时还须对齐物理错误率，0.0045 的补样不能并入 0.005。 [原文对照](../directions/qec/GRAPHQEC_RANKING_COMPARISON.md) · [逐项差值](../directions/qec/results/graphqec-ranking-20261218/comparison.csv)
