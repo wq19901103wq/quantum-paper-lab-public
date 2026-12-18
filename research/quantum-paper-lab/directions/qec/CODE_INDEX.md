@@ -3178,6 +3178,46 @@ Return joint masses after erasing the final outer syndrome bit.
 
 
 
+## [cat_outer_parity.py](scripts/cat_outer_parity.py)
+
+Enumerate all one-dimensional linear erasures of outer cat syndromes.
+
+### `vectors(width)`
+
+All nonzero vectors in GF(2)^width, with leftmost bit first.
+
+### `_complete_bins(inner, outer, f, sort_by_weight, vector=None)`
+
+Joint logical masses indexed by the complete outer syndrome.
+
+### `_coset_key(vector, syndrome)`
+
+Canonical representative of {s, s xor v}; preserve the quotient flag.
+
+### `_rate(inner, outer, vector, sort_by_weight, f)`
+
+
+
+### `_root(inner, outer, vector, sort_by_weight, iterations)`
+
+
+
+### `calculate()`
+
+
+
+### `_summary(rows)`
+
+
+
+### `_shared_vectors(rows)`
+
+
+
+### `main()`
+
+
+
 ## [cat_physical_counts.py](scripts/cat_physical_counts.py)
 
 Physical weight enumerators for the XX-inner, ZZ-outer cat code.
