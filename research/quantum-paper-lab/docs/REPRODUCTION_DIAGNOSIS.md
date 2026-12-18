@@ -1587,6 +1587,8 @@ Fern 与 Whaley 第 7 页用物理熵为 1 固定输入，再算 5 in 16 的逻�
 
 ## 仿真网格与原图读数
 
+**曲线积分的端点会随读图误差移动。** Birnbaum 图 6 首段应对上下包络分别积分到各自的首次上穿。初稿固定了首段时长，还误把全程负面积的误差宽度当成面积范围。核对分段和全程梯形积分后已修正。原图全程负面积绝对值 39.0520 ns，保守范围 36.0429 至 42.0610 ns。 [原文对照](../directions/control/BIRNBAUM_DELAY_AREA_COMPARISON.md) · [逐项差值](../directions/control/results/birnbaum-delay-area-20261218/comparison.csv)
+
 **先区分曲线高度和横轴上的宽度，再检查读图误差是否真能产生该宽度。** Birnbaum 补图的半高交点落在允许线段之内，只给必要条件。逐点调整峰顶和两侧后重新插值，能同时得到所需的两处宽度。左峰高度仍超过所有允许读数，不能把宽度的解释套用到全曲线。 [原文对照](../directions/control/BIRNBAUM_WIDTH_COMPARISON.md) · [逐项差值](../directions/control/results/birnbaum-width-20261218/comparison.csv)
 
 **检查匹配点的实际坐标顺序。** 初稿只约束顶点编号，关联曲线的 160 对中有 5 处节点倒序。限制在原侧半轴后只看编号得到 159 对，再逐步保留最小可行末节点得到 157 对。小规模穷举和完整指派均通过复核。 [原文对照](../directions/control/BIRNBAUM_SYMMETRY_COMPARISON.md) · [逐项差值](../directions/control/results/birnbaum-symmetry-20261218/comparison.csv)
