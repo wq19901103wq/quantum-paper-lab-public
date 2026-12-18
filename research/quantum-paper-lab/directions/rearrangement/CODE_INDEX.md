@@ -167,6 +167,34 @@ Exact shared packet-period interval for the digitized AtomFlow Fig. 8.
 
 
 
+## [atomflow_decisions.py](scripts/atomflow_decisions.py)
+
+Replay the Fig. 7 discard and parking decisions in the original row sorter.
+
+### `trace(src, ap, images, original)`
+
+
+
+### `ends(cols, n)`
+
+
+
+### `discard(cols, n)`
+
+
+
+### `analyze(original, inner, events)`
+
+
+
+### `analyze.mirrored(cols)`
+
+
+
+### `main()`
+
+
+
 ## [atomflow_edges.py](scripts/atomflow_edges.py)
 
 Replay the two archived Fig. 7 operation sequences and audit outer parking.

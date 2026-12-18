@@ -1,6 +1,6 @@
 # 逐篇实现清单
 
-共 70 篇，693 项运行记录（含本地模拟与分析）；完整复现 5 篇。
+共 70 篇，694 项运行记录（含本地模拟与分析）；完整复现 5 篇。
 
 查跨方向的论文、方法和原文，可打开 [AI × 量子计算逐篇书目](docs/AI_QUANTUM_PAPERS.md)。本表按实现登记统计。
 
@@ -10,7 +10,7 @@
 
 | 方向 | 篇数 | 当前状态 |
 | --- | ---: | --- |
-| [原子重排](directions/rearrangement/PAPERS.md) | 10 | 87 项运行记录；完整复现 0 篇 |
+| [原子重排](directions/rearrangement/PAPERS.md) | 10 | 88 项运行记录；完整复现 0 篇 |
 | [成像、光镊生成与读出](directions/imaging-readout/PAPERS.md) | 7 | 48 项运行记录；完整复现 0 篇 |
 | [实验控制与自动优化](directions/control/PAPERS.md) | 28 | 230 项运行记录；完整复现 1 篇 |
 | [纠错与神经解码](directions/qec/PAPERS.md) | 23 | 315 项运行记录；完整复现 4 篇 |
@@ -639,6 +639,7 @@
 - [AtomFlow 图 8 到达时刻反演](directions/rearrangement/results/atomflow-arrivals-20261217/metrics.json)：第 11 包的时间戳 14 至少需提前 1.900217 μs。仅调整这一个时刻后通过 109/109，固定间隔原结果为 107/109。 限制：给定距离与服务时间的单条轨迹反演，不能推出实际控制器时钟。
 - [AtomFlow 图 8 共用读包周期的完整约束区间](directions/rearrangement/results/atomflow-clock-20261218/metrics.json)：图 8 允许 0.773658 至 0.774342 ms。作者注释 0.7745 ms 通过 107/109，记录首尾估计 0.773963 ms 通过 109/109，扣除两个生成锚点仍为 108/108。 限制：限于图 8 一条轨迹。反演周期不能替代表 I 的十次平均或说明作者真实时钟。
 - [AtomFlow作者控制器功能仿真](directions/rearrangement/results/atomflow-cpu-compatible-20261102/metrics.json)：11项原C++测试通过；五组图像填满目标，保留无暂存区89/96的部分完成案例。 限制：本地FIFO/burst功能适配，无周期时序/背压/资源估计；CPU总时间不与FPGA延迟排名。
+- [AtomFlow 图 7 多出的五个原子从哪里来](directions/rearrangement/results/atomflow-decisions-20261218/metrics.json)：图 7 作者程序 38 条动作全部复核，中心 320/320，全板比图 7b 多 5 个原子。固定逐行暂存数量时至少差 5 格，来自第 6、10、13 行。 限制：固定原分配试算统一上限 12 虽有 247 个原子，仍至少差 4 格。作图版本未确认。
 - [AtomFlow 图 7 的外围暂存与移除诊断](directions/rearrangement/results/atomflow-edges-20261217/metrics.json)：图 7b 外围的 27 格偏差在内侧优先时降至 7 格。固定奇数靠左仍差 7 格，三行合计多出 5 个原子。 限制：保留原移除次数时无法匹配全阵列。连续分侧仅为终态变体，作者移除和候选规则未确认。
 - [AtomFlow 图 7 的 24×24 重排](directions/rearrangement/results/atomflow-grid-20261216/metrics.json)：两个版本均用 38 条指令完成中心 320 格，120 个占据位和 200 个空位都正确。 限制：外围有 27 格不同，表 I 的十次时延与图 9 的资源曲线仍未复现。
 - [AtomFlow 图 8：固定读包间隔经快慢 FIFO 执行队列的对照](directions/rearrangement/results/atomflow-pacing-20261217/metrics.json)：图 8 固定读包间隔通过 107/109 个计分边界。第 11 条生成结束与快速执行开始同一时刻偏晚 1.025 像素。 限制：首条生成时刻为锚点。固定间隔来自作者工程注释，实到时间回放通过 109/109。未重建表 I 十次计时。

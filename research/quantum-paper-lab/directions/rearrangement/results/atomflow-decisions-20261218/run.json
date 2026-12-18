@@ -1,0 +1,53 @@
+{
+  "experiment": {
+    "id": "rearrangement-atomflow-decisions",
+    "direction": "rearrangement",
+    "environment": "../control/.deps/bk98",
+    "script": "scripts/atomflow_decisions.py",
+    "scope": "图 7 的 19 次移除判断和 15 次暂存，原始排序器动作与固定分配下界。"
+  },
+  "date": "2026-12-18",
+  "status": "passed",
+  "status_scope": "execution",
+  "exit_code": 0,
+  "paper_id": "arxiv:2607.11490",
+  "paper_reproduced": false,
+  "scope": "图 7 的 19 次移除判断和 15 次暂存，原始排序器动作与固定分配下界。",
+  "result": "图 7 作者程序 38 条动作全部复核，中心 320/320，全板比图 7b 多 5 个原子。固定逐行暂存数量时至少差 5 格，来自第 6、10、13 行。",
+  "limitations": "固定原分配试算统一上限 12 虽有 247 个原子，仍至少差 4 格。作图版本未确认。",
+  "python": "3.11.15",
+  "dependencies": "Python 3.11 standard library for replay. Trace generation uses C++14, Pillow 11.2.1, ATOMFLOW 88131be and HLS AP 200a9ae.",
+  "command": [
+    "python3",
+    "-B",
+    "scripts/atomflow_decisions.py",
+    "--output",
+    "replay/atomflow-decisions/metrics.json"
+  ],
+  "test_command": [
+    "python3",
+    "-B",
+    "-m",
+    "unittest",
+    "discover",
+    "-s",
+    "tests",
+    "-p",
+    "test_atomflow_decisions.py"
+  ],
+  "reproduction_guide": "ATOMFLOW_DECISIONS_COMPARISON.md",
+  "sha256": {
+    "scripts/atomflow_decisions.py": "13ce90cd30d15b0e01c974f2fde2e927313a64a594c025529dcdf6a9d48ec38d",
+    "tests/test_atomflow_decisions.py": "adbd473ba0e3aa3b3e848c1919227bf6ca9a256e20871f0ab67995b4e186ab58",
+    "results/atomflow-decisions-20261218/comparison.csv": "718cd1a059d70d4abbfe40a659a146768157fc033aae65d6783129e7c9bed34b",
+    "results/atomflow-decisions-20261218/metrics.json": "40ccc091add7ca4ecc2d0f6fbcba57c0912fe368ddf878fdaefd7f6c46624e34",
+    "results/atomflow-decisions-20261218/protocol.md": "a1ba42e8cced9e41ccce932f75efd08121a4e900a4a278c26d332023fd4e3761",
+    "results/atomflow-decisions-20261218/trace.json": "f0cbcbb5b12bc754cc1e4631a27864e7f77c87dc8d80993bfef14ae932e9a931",
+    "scripts/atomflow_grid.py": "59ff3c4e1be5773a93d65ae020579a4a4b1430a1766187acbfc1fa17e6489f3c",
+    "scripts/atomflow_grid.cpp": "3543a16520910f6c1ce19ba1b8c38125d8fdd40857191e86362273aa9f4809b5",
+    "scripts/atomflow_cpu/hls_stream.h": "14a442674c33cb2bfd6412e5bbcc2c3f50fd0f0f81cd853901ce3ff9f8916b55",
+    "scripts/atomflow_cpu/hls_burst_maxi.h": "a188e90bb154f0d24e90f4b465a62a81a2b1841a6000257cbf98c714841d22d9",
+    "results/atomflow-grid-20261216/reference.json": "958509da61bd6723f3149454f4859954ee7c899c8a034b0e79c950cc2e8385fd",
+    "results/atomflow-packets-20261217/inner.json": "fb551d45ef89ec1c62423c4c5e9f05c0c9d6da5b07806f796e53a852982187eb"
+  }
+}
