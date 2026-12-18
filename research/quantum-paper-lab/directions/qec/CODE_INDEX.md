@@ -6691,6 +6691,26 @@ Recombine independent sibling pools for the 5 in 56 depolarizing threshold.
 
 
 
+## [fern_depol_resampled.py](scripts/fern_depol_resampled.py)
+
+Independent, enlarged Monte Carlo sample for the 5 in 56 ten-level code.
+
+### `configured()`
+
+
+
+### `configured.offset(k, g)`
+
+
+
+### `configured.stats(rows)`
+
+
+
+### `configured.stats.outer(values)`
+
+
+
 ## [fern_depolarizing.py](scripts/fern_depolarizing.py)
 
 Fern--Whaley Fig. 2 and Table V depolarizing thresholds (exact, no sampling).
