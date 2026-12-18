@@ -1585,6 +1585,8 @@ Fern 与 Whaley 第 7 页用物理熵为 1 固定输入，再算 5 in 16 的逻�
 
 ## 抽样精度和比较次数
 
+**组内重用子树后，按独立组估计误差。** 每棵树的五个子节点取自互不相交的样本集合，复用时按后验重抽实际标记。每组 9,216 个根仍相关。首批 256 组精度不足，独立追加每点 1,024 组后标准误降至 0.00002956 个百分点。两批分开判断。 [原文对照](../directions/qec/FERN_XZ_DEPTH_COMPARISON.md) · [逐项差值](../directions/qec/results/fern-xz-depth-20261218/comparison.csv)
+
 **先看错误分解有没有改变联合分布。** 作者接口返回的边按列异或后能重建全部超边，原有先验最大差为 6.94×10⁻¹⁸。只有在解码端另加各边独立的假设才会丢掉共因。两种码距的 BP 加 OSD 更接近表 18，仍然超差。 [原文对照](../directions/qec/YAN_BP_EDGES_COMPARISON.md) · [逐项差值](../directions/qec/results/yan-bp-edges-20261218/comparison.csv)
 
 **固定网格上的点估计和删组误差分开求。** 初稿把删组根平均值当点估计。已改为全部组的联合加权熵求根，仅用删组根估计标准误。物理采样跳过零概率的 Y，逻辑后验仍保留四项。 [原文对照](../directions/qec/FERN_TWO_DEPTHS_COMPARISON.md) · [逐项差值](../directions/qec/results/fern-two-depths-20261218/comparison.csv)
