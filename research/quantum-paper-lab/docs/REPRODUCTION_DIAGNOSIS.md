@@ -1495,6 +1495,8 @@ Fern 与 Whaley 第 7 页用物理熵为 1 固定输入，再算 5 in 16 的逻�
 
 ## 模型与选模规则
 
+**先确认待检验的信道是怎样产生的。** Bennett 等在[预印本 v2 源包](https://arxiv.org/src/quant-ph/9604024v2)的 EPP30.tex 第 1911–1952 行用双体态作传态资源，称乘积态 |↑↑⟩ 对应完全退极化信道。初稿把乘积态当成待传输入，在两侧直接加了完全退极化噪声。复查还发现测量结果未参与分支计算，主程序用单位阵代替了 Bell 态。四项自测通过也无法检验原文结论。此项尚未修正，未计入成果。复查时需逐支做 Bell 投影和相应校正，核对分支概率之和是否为 1，再将所得信道作用于最大纠缠对的一半。此前[五对纠错的恢复率](../directions/qec/BDSW_OPTIMAL_RECOVERY_COMPARISON.md)保留。
+
 **把零点误差和计算误差分开。** DiVincenzo 等的逐块轴已做过，本次用独立卷积复核，再对 16 类的印数区间端点计算整数概率与对数界。固定编码下退极化信道的速率单调，3×5 在区间左端已严格为正，整个区间都不可能有根。回查原版还发现 5×5 的数值出自第 V B 节，旧摘录标为 V A，已在新记录更正。 [原文对照](../directions/qec/CAT_BLOCK_AXES_COMPARISON.md) · [逐项差值](../directions/qec/results/cat-block-axes-20261218/comparison.csv)
 
 **比较恢复次序要先撤销已有恢复。** 图 18 的全输入归档保存的是恢复后的逻辑误差。先按表 1 逆推，再用逐门输出核对 16 个综合征和 4 个逻辑类的重量分布。在固定测量下，Pauli 正交性把任意保迹恢复的贡献限制在四个概率的凸包内，表 1 恰好达到上界。F=1 时，概率为零的 15 行不能声称最优恢复唯一。 [原文对照](../directions/qec/BDSW_OPTIMAL_RECOVERY_COMPARISON.md) · [逐项差值](../directions/qec/results/bdsw-optimal-recovery-20261218/comparison.csv)
