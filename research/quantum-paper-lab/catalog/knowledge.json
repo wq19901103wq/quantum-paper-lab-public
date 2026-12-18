@@ -7845,6 +7845,17 @@
         "rearrangement",
         "reproduction-methods"
       ]
+    },
+    {
+      "id": "zen-coefficients-comparison",
+      "path": "directions/qec/ZEN_COEFFICIENTS_COMPARISON.md",
+      "title": "Zen 图 9b 与图 21 的拟合系数能否同时成立",
+      "category": "implementation",
+      "summary": "Zen 图 9b 的 73 类精确电路曲线与两条图例拟合系数。",
+      "topic_ids": [
+        "noise-qec",
+        "reproduction-methods"
+      ]
     }
   ],
   "search_goal_groups": [
@@ -11940,7 +11951,8 @@
         "fern-css-branches-comparison",
         "yan-selection-bound-comparison",
         "fern-inset-grid-comparison",
-        "shor-rate-brackets-comparison"
+        "shor-rate-brackets-comparison",
+        "zen-coefficients-comparison"
       ],
       "relations": [
         {
@@ -13052,6 +13064,11 @@
           "catalog": "runs",
           "id": "qec-shor-rate-brackets",
           "reason": "逐行检验 Shor 与 Smolin 表 II 印数的取整范围及图 3 的产率零点。"
+        },
+        {
+          "catalog": "runs",
+          "id": "qec-zen-coefficients",
+          "reason": "Zen 图 9b 的 73 类精确电路曲线与两条图例拟合系数。"
         }
       ]
     },
@@ -14882,7 +14899,8 @@
         "fujii-shared-settings-comparison",
         "birnbaum-quantization-comparison",
         "w-product-points-comparison",
-        "atomflow-routing-comparison"
+        "atomflow-routing-comparison",
+        "zen-coefficients-comparison"
       ],
       "relations": [
         {
@@ -16784,6 +16802,11 @@
           "catalog": "runs",
           "id": "rearrangement-atomflow-routing",
           "reason": "AtomFlow 图 7 两组固定动作的逐原子轨迹及全板剩余差异。"
+        },
+        {
+          "catalog": "runs",
+          "id": "qec-zen-coefficients",
+          "reason": "Zen 图 9b 的 73 类精确电路曲线与两条图例拟合系数。"
         }
       ]
     },
@@ -33993,7 +34016,8 @@
         "zen-distinguish-comparison",
         "zen-recovery-space-comparison",
         "zen-joint-recovery-comparison",
-        "zen-curve-classes-comparison"
+        "zen-curve-classes-comparison",
+        "zen-coefficients-comparison"
       ],
       "title": "Quantum Circuit Discovery for Fault-Tolerant Logical State Preparation with Reinforcement Learning",
       "authors": [

@@ -1,0 +1,55 @@
+{
+  "experiment": {
+    "id": "qec-zen-coefficients",
+    "direction": "qec",
+    "environment": ".venv",
+    "script": "scripts/zen_coefficients.py",
+    "scope": "Zen 图 9b 的 73 类精确电路曲线与两条图例拟合系数。"
+  },
+  "date": "2026-12-18",
+  "status": "passed",
+  "status_scope": "execution",
+  "exit_code": 0,
+  "paper_id": "arxiv:2402.17761",
+  "paper_reproduced": false,
+  "scope": "Zen 图 9b 的 73 类精确电路曲线与两条图例拟合系数。",
+  "result": "原图系数 2.98 和 15.1，严格低噪声范围 2.488889 至 2.844444 和 12.586667 至 13.724444。73 类中 0 类能用同一组 20 点权重解释两个印数。",
+  "limitations": "仅限已枚举电路和给定噪声点。图 21b 的网格 flag 系数相同，另一条基线不同。",
+  "python": "3.11.15",
+  "dependencies": "Python standard library",
+  "command": [
+    "python3",
+    "-B",
+    "scripts/zen_coefficients.py",
+    "--output",
+    "replay/zen-coefficients/metrics.json"
+  ],
+  "test_command": [
+    "python3",
+    "-B",
+    "-m",
+    "unittest",
+    "discover",
+    "-s",
+    "tests",
+    "-p",
+    "test_zen_coefficients.py"
+  ],
+  "reproduction_guide": "ZEN_COEFFICIENTS_COMPARISON.md",
+  "sha256": {
+    "scripts/zen_coefficients.py": "02359a0b5c8587d8cb70e5484a8f0fbf623c2804ce744c018c8c35cacdeb990d",
+    "tests/test_zen_coefficients.py": "c1df1788114700633ba2b86875cd7b388e0e474203145be2a5cd9d9693444ea7",
+    "results/zen-coefficients-20261218/comparison.csv": "bd9640f61dd9195159d2461212e0d06a781ad9f0c8f5f491e153141f08838d0e",
+    "results/zen-coefficients-20261218/metrics.json": "12b261f2e2871e53111e2d8ba58d095c7bb474765e298bd237ea7a47929d658b",
+    "results/zen-coefficients-20261218/protocol.md": "1b4766470ed93a6497375c2aec0ecccc666da655293553e75872aabbcaae3838",
+    "scripts/zen_curve_classes.py": "4bb036773e77b6c5800d4e0f90b77f236525fc7a4387fc84de933bbab6208e85",
+    "scripts/zen_fault_orders.py": "51a9f57de763d5344a166ae2faa88ce63006758e3c04c615ff31e7c530d541fe",
+    "scripts/zen_orders.py": "4120f32a118d45520f2e9113f33c368613c2d344257fd92f2305c4f077c62b29",
+    "scripts/zen_surface17_lookup.py": "06c32646ce72079885a513763eceaa1f34e20d853c6d139173b3ff5683ce26f1",
+    "results/zen-curve-classes-20261218/metrics.json": "59effa204875b48715596b0e88e4415449020f11ab825abaf714e4076ccacb7e",
+    "results/zen-joint-recovery-20261218/metrics.json": "1091c73065727d6baa9efa4c998b487d6f3c21c80871a90df252b6530d96631e",
+    "references/zen-fig9.json": "5ef5db814cdfa6e0353d73afe1614f402215a995cff0ee889cfab07636387d11",
+    "references/zen-table1.json": "07361cf6ccf159132617f935af13ab938db1875a7c5b11bd0788723132586407",
+    "references/zen-fig21-surface.json": "2eb7b5641f1b4fd2cbf5854c431868f9e7d6cde1bf0b1a996570384fd6e2d931"
+  }
+}

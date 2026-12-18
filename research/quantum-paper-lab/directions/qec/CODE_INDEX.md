@@ -15781,6 +15781,50 @@ XOR convolution; positive masses avoid cancellation at low p.
 
 
 
+## [zen_coefficients.py](scripts/zen_coefficients.py)
+
+Compare Zen Fig. 9b fit labels with exact low-noise and common-weight curves.
+
+### `_low_order(values)`
+
+
+
+### `_strict_coefficient(curve)`
+
+
+
+### `_values(curve, pvals)`
+
+
+
+### `_hull(points)`
+
+
+
+### `_hull.cross(o, a, b)`
+
+
+
+### `_segment_box(a, b, box)`
+
+
+
+### `_intersects_box(hull, box)`
+
+
+
+### `_curves_by_class()`
+
+
+
+### `run()`
+
+
+
+### `main()`
+
+
+
 ## [zen_concatenation.py](scripts/zen_concatenation.py)
 
 GF(2) check of Zen et al. PRX 15, 041012 Fig. 24: [[49,1,9]] Steane |0>_L.
