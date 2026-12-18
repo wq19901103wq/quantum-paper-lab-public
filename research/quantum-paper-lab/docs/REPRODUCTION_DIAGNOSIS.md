@@ -1715,6 +1715,8 @@ Fern 与 Whaley 第 7 页用物理熵为 1 固定输入，再算 5 in 16 的逻�
 
 ## 如何缩小枚举规模和证明边界
 
+**区分绝对误差和近似式的相对偏差。** MEK 初稿误称递推会离开小误差区。固定初始 p=0.001 逐轮复算后，输出错误率从约 9.03×10⁻⁶ 降到 1.48×10⁻¹³²，完整公式与首项之比却从 1.00378 增至 1.12877。已修正解释并用实际递推检查这两种变化。 [原文对照](../directions/qec/MEK_EXPONENTS_COMPARISON.md) · [逐项差值](../directions/qec/results/mek-exponents-20261218/comparison.csv)
+
 **先检验横坐标能否达到，再看两个系数是否同时可达。** 图 21 的五条线路都能单独达到接受指数。九比特全连接在接受指数允许的范围内，两种尺度的错误系数都偏低。七比特全连接仅对数尺度相容。五比特两条线路还含 CZ 门，初稿漏列该门种，已对照逐门记录补正，原始数据不变。 [原文对照](../directions/qec/ZEN_LAYOUT_HULLS_COMPARISON.md) · [逐项差值](../directions/qec/results/zen-layout-hulls-20261218/comparison.csv)
 
 **极限判据中的指数底相同，有限长度的系数仍会移动阈值。** Fern 与 Whaley 表 III 的两项条件信息都可能小到直接求和后看不出差别。提出指数因子并保留中央二项概率，按对数比求根，再用独立有理数界在印数两端判号。首版有理数核对误用了双 Pauli 通道的浮点零，已显式转为分数并测试全部六个端点。 [原文对照](../directions/qec/FERN_LIMIT_COMPARISON.md) · [逐项差值](../directions/qec/results/fern-limit-20261218/comparison.csv)
