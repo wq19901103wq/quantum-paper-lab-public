@@ -1,0 +1,50 @@
+{
+  "experiment": {
+    "id": "qec-yan-bp-edges",
+    "direction": "qec",
+    "environment": ".venv",
+    "script": "scripts/yan_bp_edges.py",
+    "scope": "表 18 经典 BP 和 BP 加 OSD 在相同 30 万次输入上按拆分后的边际错误率解码。"
+  },
+  "date": "2026-12-18",
+  "status": "passed",
+  "status_scope": "execution",
+  "exit_code": 0,
+  "paper_id": "arxiv:2605.12046",
+  "paper_reproduced": false,
+  "scope": "表 18 经典 BP 和 BP 加 OSD 在相同 30 万次输入上按拆分后的边际错误率解码。",
+  "result": "码距 3、5 的 BP 加 OSD 原文为 2.05%、1.59%，本次 1.73267%、1.35067%，差 −0.31733、−0.23933 个百分点。BP 也超差。",
+  "limitations": "作者给出电路错误拆分，未给出经典解码参数。把各边视为独立只用于判断差异，图 3a 和 500 万样本的 GNN 未改判。",
+  "python": "3.11.15",
+  "dependencies": "Python 3.11, NumPy 1.26.4, SciPy 1.12.0. Fresh sampling uses author aeca633b4c30022193dfe1b18a41e860d3496b87, Stim 1.16.0, ldpc 2.4.1, PyTorch 2.5.1.",
+  "command": [
+    "python3",
+    "-B",
+    "scripts/yan_bp_edges.py",
+    "--output",
+    "replay/yan-bp-edges/metrics.json"
+  ],
+  "test_command": [
+    "python3",
+    "-B",
+    "-m",
+    "unittest",
+    "discover",
+    "-s",
+    "tests",
+    "-p",
+    "test_yan_bp_edges.py"
+  ],
+  "reproduction_guide": "YAN_BP_EDGES_COMPARISON.md",
+  "sha256": {
+    "scripts/yan_bp_edges.py": "46ead3ebae25ddf3595ef9a043309790495dea1abdac1a1dbb7aa22f3a94b562",
+    "tests/test_yan_bp_edges.py": "5ea4f994f43bd86122384bbd30614db135dc235bebfa67d27e080a4380222452",
+    "results/yan-bp-edges-20261218/comparison.csv": "fea76bed7a32fe0f21224cb515629f753fd0ea77b31a6454c2f876ab8eec872d",
+    "results/yan-bp-edges-20261218/d3.json": "9a81078c9c4238dfa6c0e8080a75edb7f28312f61607151721e2e123fe9d272e",
+    "results/yan-bp-edges-20261218/d5.json": "056d28559e822a1a05e1113a114f967e8b55db658baac4e0e60da23370f87a46",
+    "results/yan-bp-edges-20261218/metrics.json": "b165fbb4747a90c21681f974879df9532c80e113ac96343916490839b23f4289",
+    "results/yan-bp-edges-20261218/protocol.md": "6161937b89ee6d64adf15472f9f57010e194ef5a0bd48067ec435d1adf148cf9",
+    "scripts/yan_bp.py": "87b5182e3086621dacabecf631fc1b0f426efe22032a9e9e080a364a51efaa89",
+    "results/yan-bp-20261215/metrics.json": "4a41900ab4dc14ebbb2717fdacaeef233aac9c7d91a089b68482af63144e7a8b"
+  }
+}
