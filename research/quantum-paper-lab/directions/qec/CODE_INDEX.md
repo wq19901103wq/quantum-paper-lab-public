@@ -13584,6 +13584,30 @@ Compare unnormalized probabilities. Eq. 7 is read on the diagonal.
 
 
 
+## [shor_common_roots.py](scripts/shor_common_roots.py)
+
+Reconcile two printed threshold tables and check the claimed gain.
+
+### `sha(blob)`
+
+
+
+### `source_info(archives)`
+
+
+
+### `gaps(first, second)`
+
+
+
+### `rate_interval(k, f)`
+
+
+
+### `compare(info)`
+
+
+
 ## [shor_dashes.py](scripts/shor_dashes.py)
 
 Compare Fig. 3 even-k dash midpoints with the fixed limited-spline polyline.
