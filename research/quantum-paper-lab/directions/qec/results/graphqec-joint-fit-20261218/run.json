@@ -1,0 +1,52 @@
+{
+  "experiment": {
+    "id": "qec-graphqec-joint-fit",
+    "direction": "qec",
+    "environment": ".venv",
+    "script": "scripts/graphqec_joint_fit.py",
+    "scope": "图 S1 Concat-Matching 四十点首批及合并计数的条件抽样对照。"
+  },
+  "date": "2026-12-18",
+  "status": "passed",
+  "status_scope": "execution",
+  "exit_code": 0,
+  "paper_id": "arxiv:2502.19971",
+  "paper_reproduced": false,
+  "scope": "图 S1 Concat-Matching 四十点首批及合并计数的条件抽样对照。",
+  "result": "图 S1 原文阈值 0.005299，合并追加计数后为 0.005274648，差 −0.000024352。首批与合并批对首发计数的双侧抽样尾概率为 0.4953、0.4303。",
+  "limitations": "只在逐格同率且抽样独立的假设下说明波动量级。两次本地拟合均超出原文印数范围，未重训或重跑 BB144。",
+  "python": "3.11.15",
+  "dependencies": "Python 3.11 standard library",
+  "command": [
+    "python3",
+    "-B",
+    "scripts/graphqec_joint_fit.py",
+    "--output",
+    "replay/graphqec-joint-fit/metrics.json"
+  ],
+  "test_command": [
+    "python3",
+    "-B",
+    "-m",
+    "unittest",
+    "discover",
+    "-s",
+    "tests",
+    "-p",
+    "test_graphqec_joint_fit.py"
+  ],
+  "reproduction_guide": "GRAPHQEC_JOINT_FIT_COMPARISON.md",
+  "sha256": {
+    "scripts/graphqec_joint_fit.py": "697cb31f0623ad0397534f91cee9c3509ab60d86c70093b64fb79774173c3078",
+    "tests/test_graphqec_joint_fit.py": "8386826b1bc3e7625da23616dc1856c0438fdb9829206ca96e046f42b920bfb8",
+    "results/graphqec-joint-fit-20261218/comparison.csv": "31e7014624db06b4bae934701ad67efdb2cbe3f0373d16b785c499f4e3eea89c",
+    "results/graphqec-joint-fit-20261218/metrics.json": "f9b695b5e1fd6cb3ce66c6d6cc97a9bab20e41fc1833019c8818e938fd58ab9e",
+    "results/graphqec-joint-fit-20261218/protocol.md": "b7389a948dfd7c5fdbcd24097510ce9c0e25bac2a0205585e27cc2ec333e3a52",
+    "scripts/graphqec_pooled_fit.py": "156f9ba93b53e33113564697854c97fc958ce91ffd4b96faf5318f54fb2f81ad",
+    "scripts/fit_graphqec_matching.py": "d9e7f676e9c6569885f9c2069febbe99a529f6775a5746558b36011f9ed92bb6",
+    "scripts/graphqec_color.py": "d7649d2177ee9e1850344c425496c2d53707b5dbc53a8c0d9f11d1ebc5948c69",
+    "scripts/graphqec_d5.py": "b0e9d1aa4a1a7b0f5da43a2587788d7e0c1676541e3bb5d77f10b967c9553a61",
+    "results/graphqec-d5-20261216/comparison.csv": "41b1be7fbcdf363742689e221f5a4d4f2ef6e00ac43cded28f66053b974bbc18",
+    "results/graphqec-figs1-d7-20261216/metrics.json": "e8094123f514b2b46a3bcb042de7f9c6694d3f7795a415fab096f086ba9f9a33"
+  }
+}
