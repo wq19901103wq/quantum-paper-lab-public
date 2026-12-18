@@ -15652,6 +15652,58 @@ Smith–Smolin p.4 two-Pauli degradability matrix calculation.
 
 
 
+## [smith_dual_axes.py](scripts/smith_dual_axes.py)
+
+Pauli enumeration and dual-basis comparison for Smith--Smolin Fig. 1.
+
+### `h2(p)`
+
+
+
+### `q_rates(p, ratio)`
+
+
+
+### `entropy(values)`
+
+
+
+### `enumerate_paulis(m, qx, qz, basis)`
+
+Return P(syndrome, logical X, logical Z) from all 4**m strings.
+
+### `conditional_logical_entropy(joint, bit)`
+
+
+
+### `pauli_rate(m, p, ratio, basis)`
+
+
+
+### `hashing(p, ratio)`
+
+
+
+### `bisect(fn)`
+
+
+
+### `calculate()`
+
+
+
+### `calculate.fast_rate(m, p, ratio, basis)`
+
+
+
+### `write(output, result)`
+
+
+
+### `main()`
+
+
+
 ## [smith_length_bound.py](scripts/smith_length_bound.py)
 
 Four-layer rational certificate for Smith--Smolin repetition-code lengths.

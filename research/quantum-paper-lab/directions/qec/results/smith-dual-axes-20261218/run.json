@@ -1,0 +1,49 @@
+{
+  "experiment": {
+    "id": "qec-smith-dual-axes",
+    "direction": "qec",
+    "environment": ".venv",
+    "script": "scripts/smith_dual_axes.py",
+    "scope": "图 1 双码基及物理噪声方向，短码全 Pauli 枚举对照 1 至 33 位闭式速率。"
+  },
+  "date": "2026-12-18",
+  "status": "passed",
+  "status_scope": "execution",
+  "exit_code": 0,
+  "paper_id": "arxiv:quant-ph/0604107",
+  "paper_reproduced": false,
+  "scope": "图 1 双码基及物理噪声方向，短码全 Pauli 枚举对照 1 至 33 位闭式速率。",
+  "result": "图 1 正文方向 Z 码与交换物理轴后的 X 码各通过 766/766 点，阈值 0.29517072，比图注高 0.00017072。字面方向 Z 码仅 348/766。",
+  "limitations": "交换物理噪声与码基才能保留联合分布，不能以改名消除正文和图注的冲突。",
+  "python": "3.11.15",
+  "dependencies": "Python standard library",
+  "command": [
+    "python3",
+    "-B",
+    "scripts/smith_dual_axes.py",
+    "--output",
+    "replay/smith-dual-axes/metrics.json"
+  ],
+  "test_command": [
+    "python3",
+    "-B",
+    "-m",
+    "unittest",
+    "discover",
+    "-s",
+    "tests",
+    "-p",
+    "test_smith_dual_axes.py"
+  ],
+  "reproduction_guide": "SMITH_DUAL_AXES_COMPARISON.md",
+  "sha256": {
+    "scripts/smith_dual_axes.py": "afc1eb6a771abf576b1cce5a615b0a427c356a8b03858c50fc6d9706f4b032f9",
+    "tests/test_smith_dual_axes.py": "7e42ac82e45b2e4cd5ac95eb09f4a0a95f63b4664fe5ca91ffb15b71e3847989",
+    "results/smith-dual-axes-20261218/comparison.csv": "13505243ed2a6bf84d9b6f42fcc943ec7369f06a8545db8f431011e032912bfb",
+    "results/smith-dual-axes-20261218/metrics.json": "871f18e2e5ee1be0fe80e9c68672db54f131a6390dd6fc3c712fa66fcd8ca706",
+    "results/smith-dual-axes-20261218/protocol.md": "2f461c7250f495321864526c9bcf89832e2b3b57cfaade3c29e1660e82c401bc",
+    "scripts/smith_rates.py": "6db682944055139bb2a78233d0337df260e73c95a48ff8f72aace756f6e09f96",
+    "results/smith-rates-20261217/reference.csv": "df4bd23b090a740f03538021b77d7f6c25ce848e56aefb5f484475c4faa355be"
+  },
+  "source_pdf_sha256": "7a15907271d31a6351c085bebc61c8902e4c574ddae186a211aa5d6ff40ac496"
+}
