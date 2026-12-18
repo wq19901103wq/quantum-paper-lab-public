@@ -5783,6 +5783,70 @@ Largest angle reaching the identity target within the given depth.
 
 
 
+## [fern_css_branches.py](scripts/fern_css_branches.py)
+
+Explicit syndrome branches for the Steane code under physical X rotations.
+
+### `codewords()`
+
+
+
+### `syndrome(mask)`
+
+
+
+### `recover(s)`
+
+
+
+### `branch_kraus(theta, s)`
+
+
+
+### `apply_kraus(k, rho)`
+
+
+
+### `branch_prob(k, rho)`
+
+
+
+### `rho_from_bloch(x, y, z)`
+
+
+
+### `branch_data(theta)`
+
+
+
+### `channel_from_branches(branches, rho)`
+
+
+
+### `operator_ptm(k)`
+
+
+
+### `formal_terms(theta)`
+
+
+
+### `compare(theta, branches)`
+
+
+
+### `eval_at(theta)`
+
+
+
+### `evaluate()`
+
+
+
+### `run(path)`
+
+
+
 ## [fern_css_channel.py](scripts/fern_css_channel.py)
 
 Full Pauli recursion for Fern et al. generalized Shor CSS blocks.

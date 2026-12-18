@@ -1,0 +1,48 @@
+{
+  "experiment": {
+    "id": "qec-fern-css-branches",
+    "direction": "qec",
+    "environment": ".venv",
+    "script": "scripts/fern_css_branches.py",
+    "scope": "Fern 等第 VII 节七位 CSS 码在物理 X 旋转下的逐综合征逻辑操作。"
+  },
+  "date": "2026-12-18",
+  "status": "passed",
+  "status_scope": "execution",
+  "exit_code": 0,
+  "paper_id": "arxiv:quant-ph/0409084",
+  "paper_reproduced": false,
+  "scope": "Fern 等第 VII 节七位 CSS 码在物理 X 旋转下的逐综合征逻辑操作。",
+  "result": "7 个角度共 448 个恢复项与测量分支一致，单项及总信道最大系数差均为 4.44×10⁻¹⁶，低于 2×10⁻¹²。",
+  "limitations": "只覆盖物理 X 旋转。印数上下各移 10⁻⁷ 弧度未跨临界点。",
+  "python": "3.11.15",
+  "dependencies": "Python standard library",
+  "command": [
+    "python3",
+    "-B",
+    "scripts/fern_css_branches.py",
+    "--output",
+    "replay/fern-css-branches/metrics.json"
+  ],
+  "test_command": [
+    "python3",
+    "-B",
+    "-m",
+    "unittest",
+    "discover",
+    "-s",
+    "tests",
+    "-p",
+    "test_fern_css_branches.py"
+  ],
+  "reproduction_guide": "FERN_CSS_BRANCHES_COMPARISON.md",
+  "sha256": {
+    "scripts/fern_css_branches.py": "d7ebb2bf1d296112ec368a6bcf6ddb43e7f0fc4f40227a5a6fdea4a59e4a9e70",
+    "tests/test_fern_css_branches.py": "30777414b7083004114aa3e740810a27196672cae5b4e486529b1c086f11b7a9",
+    "results/fern-css-branches-20261218/comparison.csv": "206a00d0c40151ead2c5a708456e2b35ec637c2795a35328641c3241e8c731c7",
+    "results/fern-css-branches-20261218/metrics.json": "440811d2d5b325f04fdeeb644d27eefda62145f5baf2a7f6d800c77996d846e0",
+    "results/fern-css-branches-20261218/protocol.md": "7c0e3c1a335b887f0ead46b2bb38ac13b1984e47dd94c08a5e6b1e199652791e",
+    "scripts/fern_css_rotation.py": "674a72b68d131c18dee64f467268c927e69d9e605f5a38842a649dadb123c280"
+  },
+  "source_pdf_sha256": "9119765ac810815f76be536b0ab3cfd20a2a3f9a315c376466c124522af65817"
+}
