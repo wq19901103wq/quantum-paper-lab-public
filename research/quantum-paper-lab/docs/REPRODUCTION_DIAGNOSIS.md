@@ -1483,6 +1483,8 @@ Fern 与 Whaley 第 7 页用物理熵为 1 固定输入，再算 5 in 16 的逻�
 
 ## 模型与选模规则
 
+**先按读数校正一次，再比较逻辑通道。** BDSW 初稿重复乘了 Bell 校正，物理分支残差达 0.707，图 15 还漏掉了 Alice 读数。改用直接投影逐分支检查，恢复两边读数和 1/4 振幅后，三路均通过单错检验。相干例中逻辑传态前后保真度相同，Choi 的 IX 项却从 −0.25i 变为 0。 [原文对照](../directions/qec/BDSW_FIVE_LINK_COMPARISON.md) · [逐项差值](../directions/qec/results/bdsw-five-link-20261218/comparison.csv)
+
 **分清丢掉的方向和保留下来的记录。** 初稿协议把保留标签写成 v 与综合征的点积，它只有一位，无法标识四位综合征的八个陪集。改为逐对合并相差 v 的联合概率再算熵。完整枚举与按同类坐标分组的结果一致。 [原文对照](../directions/qec/CAT_OUTER_PARITY_COMPARISON.md) · [逐项差值](../directions/qec/results/cat-outer-parity-20261218/comparison.csv)
 
 **图注的单个例子要和正文定义、实际门操作分别比对。** 同版源包把奇偶定义为逐位与后模二求和，图 10 的第二个例子与复振幅线路均给 0，与图注的 1 不同。复原态保真度应取重叠模平方，已修正初稿。 [原文对照](../directions/qec/BDSW_PARITY_COMPARISON.md) · [逐项差值](../directions/qec/results/bdsw-parity-20261218/comparison.csv)

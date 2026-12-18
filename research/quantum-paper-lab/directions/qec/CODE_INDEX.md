@@ -1265,6 +1265,70 @@ Check the original v2 TeX transcription independently of both transformations.
 
 
 
+## [bdsw_five_link.py](scripts/bdsw_five_link.py)
+
+Five physical teleportation links joined to the BDSW logical channel (stdlib).
+
+### `dist(a, b)`
+
+
+
+### `fe(ks)`
+
+
+
+### `teleported_pauli(k, p)`
+
+
+
+### `encoded(a, bit)`
+
+
+
+### `channel(a, terms)`
+
+Propagate one Kraus operator, adding amplitudes before measuring b.
+
+### `correct(ks, a, table, swap=False)`
+
+
+
+### `teleport(ks)`
+
+
+
+### `physical()`
+
+
+
+### `syndrome(ks)`
+
+
+
+### `logical_resource(terms)`
+
+
+
+### `paths(name, word, table, predicted)`
+
+
+
+### `choi(ks)`
+
+
+
+### `controls(terms, table)`
+
+
+
+### `evaluate()`
+
+
+
+### `run(output)`
+
+
+
 ## [bdsw_formation.py](scripts/bdsw_formation.py)
 
 Offline BDSW formation calculation, standard library only.
