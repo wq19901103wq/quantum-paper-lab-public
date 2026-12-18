@@ -1,0 +1,52 @@
+{
+  "experiment": {
+    "id": "control-fujii-shared-settings",
+    "direction": "control",
+    "environment": ".deps/bk98",
+    "script": "scripts/fujii_shared_settings.py",
+    "scope": "图 5 与图 8 在五自旋、相同耦合和时间步下的共同容量对照。"
+  },
+  "date": "2026-12-18",
+  "status": "passed",
+  "status_scope": "execution",
+  "exit_code": 0,
+  "paper_id": "arxiv:1602.08159",
+  "paper_reproduced": false,
+  "scope": "图 5 与图 8 在五自旋、相同耦合和时间步下的共同容量对照。",
+  "result": "20 个本地实例一致，中栏与图 8 同时通过的短期记忆为 39/48、奇偶任务为 8/44，右栏对应为 8/8、2/8。",
+  "limitations": "图 8 缺失的 4 个奇偶读数保留为空。作者随机实例未知，本地奇偶容量偏高。",
+  "python": "3.11.15",
+  "dependencies": "Python standard library",
+  "command": [
+    "python3",
+    "-B",
+    "scripts/fujii_shared_settings.py",
+    "--output",
+    "replay/fujii-shared-settings/metrics.json"
+  ],
+  "test_command": [
+    "python3",
+    "-B",
+    "-m",
+    "unittest",
+    "discover",
+    "-s",
+    "tests",
+    "-p",
+    "test_fujii_shared_settings.py"
+  ],
+  "reproduction_guide": "FUJII_SHARED_SETTINGS_COMPARISON.md",
+  "sha256": {
+    "scripts/fujii_shared_settings.py": "ef3378445cd067c82c7e5ed9c373d23975de6209db13b3929a820e28a1df504b",
+    "tests/test_fujii_shared_settings.py": "b966c9c7069bcf45ae356b9c44a6ced48884c5d036ba8dd85b62a99358dff7c4",
+    "results/fujii-shared-settings-20261218/comparison.csv": "3ee683145a6cd4ff9deb512c3b46a7ea4c07a14c4994dc11dfd318325fa725b8",
+    "results/fujii-shared-settings-20261218/metrics.json": "36ca8382299e5ed4e92f7e902db4db50b53dbf349292af06fe8a157ad5517321",
+    "results/fujii-shared-settings-20261218/protocol.md": "5990bd3ecf618811ef354357a4f3a39ada2f5d5877e064ef9cf21df1a56568c8",
+    "results/fujii-size-20261215/trials.json": "af18feb4da4c3a228236811b38fc5a875b7db86d59e1ee881c3a6f83cd6f919b",
+    "results/fujii-size-20261215/reference.csv": "919790a2a0b34e1f7fb76edcefe9784fbfa391954462c01eeea0df60058cd03c",
+    "results/fujii-middle-20261214/trials.json": "48f58d42d252b5db3b16345f2582ef9696204c38f43fde3d901af8c0062b30fe",
+    "results/fujii-middle-20261214/paper.json": "9b238c729e7568106f5816ab22f4bd1a9b8f58c38f244f3adda84b6893317e84",
+    "results/fujii-fig5-20261211/all-couplings/trials.json": "6fd9e2ecc05cd139768f3f8bbb4914045d410d636c1b4ed202b9ac6bc5b5ca3e",
+    "results/fujii-fig5-20261211/all-couplings/metrics.json": "00c2f70506a87a44fd857f59b3af0d3c38b52428bbd59b2493e25ecf1ea4f8bd"
+  }
+}

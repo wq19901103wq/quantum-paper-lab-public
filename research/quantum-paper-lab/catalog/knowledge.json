@@ -7799,6 +7799,17 @@
         "noise-qec",
         "reproduction-methods"
       ]
+    },
+    {
+      "id": "fujii-shared-settings-comparison",
+      "path": "directions/control/FUJII_SHARED_SETTINGS_COMPARISON.md",
+      "title": "Fujii 与 Nakajima 图 5、图 8 的五自旋共用条件对照",
+      "category": "implementation",
+      "summary": "图 5 与图 8 在五自旋、相同耦合和时间步下的共同容量对照。",
+      "topic_ids": [
+        "quantum-machine-learning",
+        "reproduction-methods"
+      ]
     }
   ],
   "search_goal_groups": [
@@ -10859,7 +10870,8 @@
         "fujii-joint-comparison",
         "fujii-parity-comparison",
         "fujii-spread-comparison",
-        "fujii-error-bars-comparison"
+        "fujii-error-bars-comparison",
+        "fujii-shared-settings-comparison"
       ],
       "relations": [
         {
@@ -10941,6 +10953,11 @@
           "catalog": "runs",
           "id": "control-fujii-error-bars",
           "reason": "对照 Fujii 与 Nakajima 图 8 的 548 个可读误差棒，检验标准差与标准误对均值和整线判定的影响。"
+        },
+        {
+          "catalog": "runs",
+          "id": "control-fujii-shared-settings",
+          "reason": "图 5 与图 8 在五自旋、相同耦合和时间步下的共同容量对照。"
         }
       ]
     },
@@ -14814,7 +14831,8 @@
         "fern-css-branches-comparison",
         "yan-selection-bound-comparison",
         "fern-inset-grid-comparison",
-        "shor-rate-brackets-comparison"
+        "shor-rate-brackets-comparison",
+        "fujii-shared-settings-comparison"
       ],
       "relations": [
         {
@@ -16696,6 +16714,11 @@
           "catalog": "runs",
           "id": "qec-shor-rate-brackets",
           "reason": "逐行检验 Shor 与 Smolin 表 II 印数的取整范围及图 3 的产率零点。"
+        },
+        {
+          "catalog": "runs",
+          "id": "control-fujii-shared-settings",
+          "reason": "图 5 与图 8 在五自旋、相同耦合和时间步下的共同容量对照。"
         }
       ]
     },
@@ -33634,7 +33657,8 @@
         "fujii-joint-comparison",
         "fujii-parity-comparison",
         "fujii-spread-comparison",
-        "fujii-error-bars-comparison"
+        "fujii-error-bars-comparison",
+        "fujii-shared-settings-comparison"
       ],
       "reading_file": {
         "role": "main",

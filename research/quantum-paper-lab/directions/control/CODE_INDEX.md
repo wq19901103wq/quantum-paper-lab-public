@@ -4626,6 +4626,26 @@ Propagate the four retained spins and evaluate five nonprojective readouts.
 
 
 
+## [fujii_shared_settings.py](scripts/fujii_shared_settings.py)
+
+Offline same-setting comparison of Fujii-Nakajima Figs. 5 and 8.
+
+### `read(path)`
+
+
+
+### `aggregate(values)`
+
+
+
+### `run()`
+
+
+
+### `main()`
+
+
+
 ## [fujii_size.py](scripts/fujii_size.py)
 
 Fig. 8, arXiv:1602.08159v2 p.11: STM/PC versus reservoir size.

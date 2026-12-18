@@ -1,0 +1,78 @@
+{
+  "source": "Fujii and Nakajima, arXiv:1602.08159v2, Fig. 5 p.8 and Fig. 8 p.11",
+  "protocol": {
+    "model": "five-spin fully connected transverse-field Ising; J/Delta=1, h/Delta=0.5; XX couplings iid uniform[-0.5,0.5]",
+    "metric": "STM/PC capacity sum d=0..500 of test r2(d)-r2(500), same original definition",
+    "budget": "washout/train/test=1000/3000/1000; 20 systems; no retraining",
+    "fig5_middle_tolerance": "3*local sample SD/sqrt(20) + 0.10 STM or 0.04 PC",
+    "fig5_right_and_fig8_tolerance": "3*sqrt((paper SD^2+local sample SD^2)/20) + 0.02 STM or 0.005 PC for Fig.8; Fig.5 right uses its paper SD and Fig.5 allowance",
+    "fig8_size_rmse_limit": {
+      "STM": 1.1,
+      "PC": 0.35
+    },
+    "point_selection": "all common tauDelta=1..128; Fig.5 middle all six V; Fig.5 right V=10 only"
+  },
+  "data_identity": {
+    "fig8_N5_equals_fig5_middle_instances_and_values": true,
+    "fig5_right_J1_couplings_equal_fig5_middle": true,
+    "fig5_right_J1_V10_capacity_values_equal_fig8_N5": true,
+    "instances": 20,
+    "matched_fig5_right_points_per_task": 8
+  },
+  "summaries": {
+    "fig5_middle_vs_fig8_N5:STM": {
+      "points": 48,
+      "readable_fig8_points": 48,
+      "missing_fig8_markers": 0,
+      "interval_overlap": 48,
+      "same_local_mean_passes_both": 39,
+      "figure_difference_mean": 0.25379211782578326,
+      "figure_difference_rmse": 0.2539628764462469,
+      "local_minus_fig5_mean": 0.30911580050387427,
+      "local_minus_fig8_mean": 0.5629079183296575,
+      "local_minus_fig5_rmse": 1.4299725496188838,
+      "local_minus_fig8_rmse": 1.5079372033558396
+    },
+    "fig5_middle_vs_fig8_N5:PC": {
+      "points": 48,
+      "readable_fig8_points": 44,
+      "missing_fig8_markers": 4,
+      "interval_overlap": 44,
+      "same_local_mean_passes_both": 8,
+      "figure_difference_mean": 0.24833488374315518,
+      "figure_difference_rmse": 0.24846610111444026,
+      "local_minus_fig5_mean": 0.8120820773381967,
+      "local_minus_fig8_mean": 1.0604169610813519,
+      "local_minus_fig5_rmse": 0.865743031953474,
+      "local_minus_fig8_rmse": 1.102317038121498
+    },
+    "fig5_right_J1_V10_vs_fig8_N5:STM": {
+      "points": 8,
+      "readable_fig8_points": 8,
+      "missing_fig8_markers": 0,
+      "interval_overlap": 8,
+      "same_local_mean_passes_both": 8,
+      "figure_difference_mean": 0.0019066742718731877,
+      "figure_difference_rmse": 0.004505605649071937,
+      "local_minus_fig5_mean": 0.9581295611492472,
+      "local_minus_fig8_mean": 0.9600362354211204,
+      "local_minus_fig5_rmse": 1.814428829437254,
+      "local_minus_fig8_rmse": 1.8169650951752503
+    },
+    "fig5_right_J1_V10_vs_fig8_N5:PC": {
+      "points": 8,
+      "readable_fig8_points": 8,
+      "missing_fig8_markers": 0,
+      "interval_overlap": 8,
+      "same_local_mean_passes_both": 2,
+      "figure_difference_mean": -3.2926318343534655e-05,
+      "figure_difference_rmse": 0.0009293512036041442,
+      "local_minus_fig5_mean": 0.9068431320404629,
+      "local_minus_fig8_mean": 0.9068102057221193,
+      "local_minus_fig5_rmse": 0.930679496779895,
+      "local_minus_fig8_rmse": 0.9307175130505209
+    }
+  },
+  "point_rows": 112,
+  "missing_fig8_markers_preserved": 4
+}
