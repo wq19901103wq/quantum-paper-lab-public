@@ -1,6 +1,6 @@
 # 逐篇实现清单
 
-共 70 篇，717 项运行记录（含本地模拟与分析）；完整复现 5 篇。
+共 70 篇，718 项运行记录（含本地模拟与分析）；完整复现 5 篇。
 
 查跨方向的论文、方法和原文，可打开 [AI × 量子计算逐篇书目](docs/AI_QUANTUM_PAPERS.md)。本表按实现登记统计。
 
@@ -12,7 +12,7 @@
 | --- | ---: | --- |
 | [原子重排](directions/rearrangement/PAPERS.md) | 10 | 90 项运行记录；完整复现 0 篇 |
 | [成像、光镊生成与读出](directions/imaging-readout/PAPERS.md) | 7 | 48 项运行记录；完整复现 0 篇 |
-| [实验控制与自动优化](directions/control/PAPERS.md) | 28 | 234 项运行记录；完整复现 1 篇 |
+| [实验控制与自动优化](directions/control/PAPERS.md) | 28 | 235 项运行记录；完整复现 1 篇 |
 | [纠错与神经解码](directions/qec/PAPERS.md) | 23 | 332 项运行记录；完整复现 4 篇 |
 | [编译与调度](directions/compilation/PAPERS.md) | 2 | 13 项运行记录；完整复现 0 篇 |
 
@@ -130,6 +130,7 @@
 - [Fujii 与 Nakajima 图 8 的储备池规模效应](directions/control/results/fujii-size-20261215/metrics.json)：图 8 短时记忆 265/288 点、29/48 条曲线达标。奇偶校验的 260 个可读点全部偏高，其中 24 个仍在容差内，整线 0/48。 限制：28 个奇偶校验点没有完整读数。关于当前输入项的作图约定仍未确认。
 - [Fujii 与 Nakajima 图 8：20 个随机系统容量离散度](directions/control/results/fujii-spread-20261218/metrics.json)：图 8 可读的 548 格中，534 格的仿真标准差偏高。96 条曲线中有 55 条即使缺失点全吻合仍超出均值误差上限。 限制：沿用原仿真和原图读数。28 格仍缺值，原文没有标准差允差，保留原均值判定。
 - [Fujii 与 Nakajima 图 11 的计时任务](directions/control/results/fujii-timer-20261215/metrics.json)：总容量 4/4 项在 ±1 内。逐延迟的相关系数平方有 198/404 点在 ±0.02 内，短延迟处的低估与后段高估部分抵消。 限制：图 11 各实例的耦合及初态抽样方式未确定，计时曲线尚有 206 点超差。
+- [虚节点数从 1 增至 50，图 8 容量是否提高？](directions/control/results/fujii-virtual-gain-20261218/metrics.json)：图 8 的短时记忆增益在 48 组中原图平均 3.35636、本地 4.52059，差 +1.16423。奇偶校验 27 个完整组原图平均 3.43565、本地 2.95272，差 −0.48293。 限制：增益从原图读数和已有仿真计算，奇偶校验缺 28 个原图标记。原整线通过数仍为短时记忆 29/48、奇偶校验 0/48。
 - [Nie 等图 3a 的四比特 GHZ 态](directions/control/results/ghz-conditional-20261215/metrics.json)：论文反馈训练的保真度为 99.79%。本地固定等权和正负相消两种测量分别为 48.0363% 和 48.0460%，后者低 51.7440 个百分点。 限制：固定动作仅用于诊断相干项，未复现原文的反馈训练结果。
 - [Nie 等图 3a 的 GHZ4 测量反馈](directions/control/results/ghz-feedback-20261215/metrics.json)：本地反馈保真度 56.11%，超过开环上限 6.11 个百分点，低于原文 99.79% 共 43.68 个百分点。 限制：仅为本地反馈对照，论文 PPO 训练仍未达标。
 - [Nie 等四比特 GHZ 态的无反馈上界](directions/control/results/ghz-open-loop-20261215/metrics.json)：论文反馈控制的保真度为 99.79%。本地无反馈、无后选择的预定局域控制最多达到 50%，相差 49.79 个百分点。零旋转可达上界。 限制：此界不约束依赖测量记录的反馈策略，论文 PPO 的完整训练与权重选择仍未对齐。

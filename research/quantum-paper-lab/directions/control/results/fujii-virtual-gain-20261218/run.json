@@ -1,0 +1,48 @@
+{
+  "experiment": {
+    "id": "control-fujii-virtual-gain",
+    "direction": "control",
+    "environment": ".deps/bk98",
+    "script": "scripts/fujii_virtual_gain.py",
+    "scope": "图 8 固定时间间隔和自旋数，比较虚节点从 1 增至 50 的容量变化及相邻方向。"
+  },
+  "date": "2026-12-18",
+  "status": "passed",
+  "status_scope": "execution",
+  "exit_code": 0,
+  "paper_id": "arxiv:1602.08159",
+  "paper_reproduced": false,
+  "scope": "图 8 固定时间间隔和自旋数，比较虚节点从 1 增至 50 的容量变化及相邻方向。",
+  "result": "图 8 的短时记忆增益在 48 组中原图平均 3.35636、本地 4.52059，差 +1.16423。奇偶校验 27 个完整组原图平均 3.43565、本地 2.95272，差 −0.48293。",
+  "limitations": "增益从原图读数和已有仿真计算，奇偶校验缺 28 个原图标记。原整线通过数仍为短时记忆 29/48、奇偶校验 0/48。",
+  "python": "3.11.15",
+  "dependencies": "Python standard library",
+  "command": [
+    "python3",
+    "-B",
+    "scripts/fujii_virtual_gain.py",
+    "--output",
+    "replay/fujii-virtual-gain/metrics.json"
+  ],
+  "test_command": [
+    "python3",
+    "-B",
+    "-m",
+    "unittest",
+    "discover",
+    "-s",
+    "tests",
+    "-p",
+    "test_fujii_virtual_gain.py"
+  ],
+  "reproduction_guide": "FUJII_VIRTUAL_GAIN_COMPARISON.md",
+  "sha256": {
+    "scripts/fujii_virtual_gain.py": "953845eb48d9c08e299d9c610c222f1d7af9b3a751112b993541dd4dc542740b",
+    "tests/test_fujii_virtual_gain.py": "181195e2fb4a00b0ba6cb5282987e28ca0482621701563134dea46496651c089",
+    "results/fujii-virtual-gain-20261218/comparison.csv": "7cf3ced187e7a8a0545f72f86d4b6a0da1f3cb8be01945939358e811c7a01b41",
+    "results/fujii-virtual-gain-20261218/metrics.json": "3d547433d248552302253fad32380cea4b3822d7e4ba1ca25839ea0088d31d81",
+    "results/fujii-virtual-gain-20261218/protocol.md": "4bc3da5d2e9c82ec8c52a863f0f106e04c42bf4eed5021c8e62ec1c5c7c5106c",
+    "results/fujii-size-20261215/reference.csv": "919790a2a0b34e1f7fb76edcefe9784fbfa391954462c01eeea0df60058cd03c",
+    "results/fujii-size-20261215/trials.json": "af18feb4da4c3a228236811b38fc5a875b7db86d59e1ee881c3a6f83cd6f919b"
+  }
+}

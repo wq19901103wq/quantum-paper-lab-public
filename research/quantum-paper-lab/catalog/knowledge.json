@@ -8490,6 +8490,17 @@
         "rearrangement",
         "reproduction-methods"
       ]
+    },
+    {
+      "id": "fujii-virtual-gain-comparison",
+      "path": "directions/control/FUJII_VIRTUAL_GAIN_COMPARISON.md",
+      "title": "虚节点数从 1 增至 50，图 8 容量是否提高？",
+      "category": "implementation",
+      "summary": "图 8 固定时间间隔和自旋数，比较虚节点从 1 增至 50 的容量变化及相邻方向。",
+      "topic_ids": [
+        "quantum-machine-learning",
+        "reproduction-methods"
+      ]
     }
   ],
   "search_goal_groups": [
@@ -11570,7 +11581,8 @@
         "fujii-spread-comparison",
         "fujii-error-bars-comparison",
         "fujii-shared-settings-comparison",
-        "fujii-narma-lr-comparison"
+        "fujii-narma-lr-comparison",
+        "fujii-virtual-gain-comparison"
       ],
       "relations": [
         {
@@ -11662,6 +11674,11 @@
           "catalog": "runs",
           "id": "control-fujii-narma-lr",
           "reason": "按表 I 五个线性回归基线、5000 步原预算和统一切分，对照两个信号起点及两个目标时间。"
+        },
+        {
+          "catalog": "runs",
+          "id": "control-fujii-virtual-gain",
+          "reason": "图 8 固定时间间隔和自旋数，比较虚节点从 1 增至 50 的容量变化及相邻方向。"
         }
       ]
     },
@@ -15903,7 +15920,8 @@
         "mek-joint-bound-comparison",
         "fern-limit-comparison",
         "duan-polarization-bias-comparison",
-        "atomflow-table-bounds-comparison"
+        "atomflow-table-bounds-comparison",
+        "fujii-virtual-gain-comparison"
       ],
       "relations": [
         {
@@ -18095,6 +18113,11 @@
           "catalog": "runs",
           "id": "rearrangement-atomflow-table-bounds",
           "reason": "表 I 十次总时延与五次作者公开记录的离线约束。"
+        },
+        {
+          "catalog": "runs",
+          "id": "control-fujii-virtual-gain",
+          "reason": "图 8 固定时间间隔和自旋数，比较虚节点从 1 增至 50 的容量变化及相邻方向。"
         }
       ]
     },
@@ -35135,7 +35158,8 @@
         "fujii-spread-comparison",
         "fujii-error-bars-comparison",
         "fujii-shared-settings-comparison",
-        "fujii-narma-lr-comparison"
+        "fujii-narma-lr-comparison",
+        "fujii-virtual-gain-comparison"
       ],
       "reading_file": {
         "role": "main",
