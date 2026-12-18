@@ -1,0 +1,48 @@
+{
+  "experiment": {
+    "id": "qec-bdsw-collisions",
+    "direction": "qec",
+    "environment": ".venv",
+    "script": "scripts/bdsw_collisions.py",
+    "scope": "对 2 至 5 对 Bell 串的全部非零差和各轮掩码，按式 (46) 计量奇偶相同且余串仍不同的概率。"
+  },
+  "date": "2026-12-18",
+  "status": "passed",
+  "status_scope": "execution",
+  "exit_code": 0,
+  "paper_id": "arxiv:quant-ph/9604024",
+  "paper_reproduced": false,
+  "scope": "对 2 至 5 对 Bell 串的全部非零差和各轮掩码，按式 (46) 计量奇偶相同且余串仍不同的概率。",
+  "result": "式 (46) 的 9996 组差串与条件均未超界。五对四轮原界 0.0625，空掩码丢首对的最大值 0.05246196，差 −0.01003804，空时重抽为 0.04692082。",
+  "limitations": "空掩码处理是本地补充。图 10 图注、恢复顺序及码字仍有冲突，五对搜索缺作者预算和选优规则。",
+  "python": "3.11.15",
+  "dependencies": "Python 3.11 standard library",
+  "command": [
+    "python3",
+    "-B",
+    "scripts/bdsw_collisions.py",
+    "--output",
+    "replay/bdsw-collisions/metrics.json"
+  ],
+  "test_command": [
+    "python3",
+    "-B",
+    "-m",
+    "unittest",
+    "discover",
+    "-s",
+    "tests",
+    "-p",
+    "test_bdsw_collisions.py"
+  ],
+  "reproduction_guide": "BDSW_COLLISIONS_COMPARISON.md",
+  "sha256": {
+    "scripts/bdsw_collisions.py": "05e0c5aaa4ff3374fc4018a3f50bc075f30fb07530891b77a90bece7fd63d355",
+    "tests/test_bdsw_collisions.py": "5510c518d95f1de2afb89cbe462998402349d41207a461d84ed87173b96418e6",
+    "results/bdsw-collisions-20261218/comparison.csv": "19639811023a6f1cde930f19ddb54565f63366462b33fd1b77080b265cd09680",
+    "results/bdsw-collisions-20261218/metrics.json": "114ddeb82a7411f4b5f612a99326c0197486e254bc19c1b27dccec9561b9affe",
+    "results/bdsw-collisions-20261218/protocol.md": "d3acc3005a6c735d116bd529aca50af947e732c9c20b261885b8eea66e9ef6db",
+    "scripts/bdsw_parity.py": "78e7a66cda12cebd8e28b078286dfc8c9903994f5292361e96318828c6e107b6"
+  },
+  "source_pdf_sha256": "425cdf3207761ede8d8e87d1b64194e9cbfa99dbf7007200d520f725096c9e3a"
+}

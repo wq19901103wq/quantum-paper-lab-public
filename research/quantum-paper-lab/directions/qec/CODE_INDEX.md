@@ -1145,6 +1145,34 @@ Fixed BDSW recovery of coherent errors; Python standard library only.
 
 
 
+## [bdsw_collisions.py](scripts/bdsw_collisions.py)
+
+Exact finite-block trajectory counts for Bennett et al., Eq. (46).
+
+### `labels(x, m)`
+
+
+
+### `step(pairs, mask)`
+
+Parity and packed remaining labels. Empty mask: local discard rule.
+
+### `pack(pairs)`
+
+
+
+### `successors(m, d, masks)`
+
+Group all nonempty masks by the surviving XOR difference.
+
+### `simulate(limit)`
+
+
+
+### `main()`
+
+
+
 ## [bdsw_conventions.py](scripts/bdsw_conventions.py)
 
 Enumerate one shared logical Clifford convention for BDSW v2 (stdlib only).

@@ -8346,6 +8346,17 @@
         "noise-qec",
         "reproduction-methods"
       ]
+    },
+    {
+      "id": "bdsw-collisions-comparison",
+      "path": "directions/qec/BDSW_COLLISIONS_COMPARISON.md",
+      "title": "BDSW 式 (46) 的多轮碰撞概率",
+      "category": "implementation",
+      "summary": "对 2 至 5 对 Bell 串的全部非零差和各轮掩码，按式 (46) 计量奇偶相同且余串仍不同的概率。",
+      "topic_ids": [
+        "noise-qec",
+        "reproduction-methods"
+      ]
     }
   ],
   "search_goal_groups": [
@@ -12495,7 +12506,8 @@
         "fern-code-gap-comparison",
         "colmenarez-best-comparison",
         "yan-layer-clocks-comparison",
-        "mek-cz-location-comparison"
+        "mek-cz-location-comparison",
+        "bdsw-collisions-comparison"
       ],
       "relations": [
         {
@@ -13787,6 +13799,11 @@
           "catalog": "runs",
           "id": "qec-mek-cz-location",
           "reason": "逐次只改一个 CZ，核对图 8b 第三块与第二、四块在全空间、测量分支及编码空间的等式。"
+        },
+        {
+          "catalog": "runs",
+          "id": "qec-bdsw-collisions",
+          "reason": "对 2 至 5 对 Bell 串的全部非零差和各轮掩码，按式 (46) 计量奇偶相同且余串仍不同的概率。"
         }
       ]
     },
@@ -15674,7 +15691,8 @@
         "colmenarez-best-comparison",
         "atomflow-storage-comparison",
         "yan-layer-clocks-comparison",
-        "mek-cz-location-comparison"
+        "mek-cz-location-comparison",
+        "bdsw-collisions-comparison"
       ],
       "relations": [
         {
@@ -17801,6 +17819,11 @@
           "catalog": "runs",
           "id": "qec-mek-cz-location",
           "reason": "逐次只改一个 CZ，核对图 8b 第三块与第二、四块在全空间、测量分支及编码空间的等式。"
+        },
+        {
+          "catalog": "runs",
+          "id": "qec-bdsw-collisions",
+          "reason": "对 2 至 5 对 Bell 串的全部非零差和各轮掩码，按式 (46) 计量奇偶相同且余串仍不同的概率。"
         }
       ]
     },
@@ -35604,7 +35627,8 @@
         "bdsw-parity-comparison",
         "bdsw-five-link-comparison",
         "bdsw-direct-comparison",
-        "bdsw-sequential-comparison"
+        "bdsw-sequential-comparison",
+        "bdsw-collisions-comparison"
       ],
       "version": "arXiv:quant-ph/9604024v2，1996-08-08",
       "reading_level": "selected-sections",
