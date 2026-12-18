@@ -9554,6 +9554,30 @@ Decompose Table 1 BB-code logical-bit error ratios (stdlib only).
 
 
 
+## [graphqec_bb_thresholds.py](scripts/graphqec_bb_thresholds.py)
+
+Recompute published BB thresholds and scan common contiguous p windows.
+
+### `fit(points)`
+
+
+
+### `threshold(low, high)`
+
+
+
+### `load(path)`
+
+
+
+### `record(mode, lo, hi, groups)`
+
+
+
+### `main()`
+
+
+
 ## [graphqec_bp.py](scripts/graphqec_bp.py)
 
 Reconstruct the two classical color-code columns in Hu et al., Table 1.

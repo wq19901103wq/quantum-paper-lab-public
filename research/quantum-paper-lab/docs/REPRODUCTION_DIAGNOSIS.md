@@ -1615,6 +1615,8 @@ Fern 与 Whaley 第 7 页用物理熵为 1 固定输入，再算 5 in 16 的逻�
 
 ## 抽样精度和比较次数
 
+**取消筛选前先检查输入是否保留被删的观测。** GraphQEC 原提取表已删去 BB144 网络低端三行，初稿两种筛选得到相同的 72 个窗口。核对首发完整计数后补回三行，保留零计数但只对正值取对数，得到 77 个有效窗口。没有一个窗口同时命中两种解码器的印数。 [原文对照](../directions/qec/GRAPHQEC_BB_THRESHOLDS_COMPARISON.md) · [逐项差值](../directions/qec/results/graphqec-bb-thresholds-20261218/comparison.csv)
+
 **把决定扩样量的首批与最终读数分开。** Fern 与 Whaley 双 Pauli 八级首批的标准误和插值敏感度均超差。固定三点和判据后另开独立种子段，将每组完整子树池数从 1 增至 16，两项分别降至 0.00004224 和 0.00002288 个百分点。每组共享后验的顶层输出不能当独立样本。原文只写约 84，保留固定长度的限定。 [原文对照](../directions/qec/FERN_TWO_RESAMPLED_COMPARISON.md) · [逐项差值](../directions/qec/results/fern-two-resampled-20261218/comparison.csv)
 
 **分解解码倍率时用独立公式核对乘积。** 初稿将最终倍率除以原始倍率定义修正，再乘回去，无法独立发现换算错误。改用有限几何级数算 S11 修正，四项乘积与直接换算最大相差 7.2×10⁻¹⁵ 以下。整次样本误差与印刷舍入分开判断。 [原文对照](../directions/qec/GRAPHQEC_BB_FAILURES_COMPARISON.md) · [逐项差值](../directions/qec/results/graphqec-bb-failures-20261218/comparison.csv)

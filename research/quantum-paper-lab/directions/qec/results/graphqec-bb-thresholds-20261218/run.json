@@ -1,0 +1,48 @@
+{
+  "experiment": {
+    "id": "qec-graphqec-bb-thresholds",
+    "direction": "qec",
+    "environment": ".venv",
+    "script": "scripts/graphqec_bb_thresholds.py",
+    "scope": "正文第 7 页 BB 两个阈值，按首发筛选及恢复低端正计数分别扫描共同区间。"
+  },
+  "date": "2026-12-18",
+  "status": "passed",
+  "status_scope": "execution",
+  "exit_code": 0,
+  "paper_id": "arxiv:2502.19971",
+  "paper_reproduced": false,
+  "scope": "正文第 7 页 BB 两个阈值，按首发筛选及恢复低端正计数分别扫描共同区间。",
+  "result": "BP-OSD 和网络阈值原文为 0.007582、0.007619，首发筛选差 +0.000293737、−0.000289693。原规则 72 个窗口和补回正计数后 77 个窗口均无共同命中。",
+  "limitations": "只复算首发计数，仍缺原预算训练与动态停止过程。零错误行不取对数。",
+  "python": "3.11.15",
+  "dependencies": "Python standard library",
+  "command": [
+    "python3",
+    "-B",
+    "scripts/graphqec_bb_thresholds.py",
+    "--output",
+    "replay/graphqec-bb-thresholds/metrics.json"
+  ],
+  "test_command": [
+    "python3",
+    "-B",
+    "-m",
+    "unittest",
+    "discover",
+    "-s",
+    "tests",
+    "-p",
+    "test_graphqec_bb_thresholds.py"
+  ],
+  "reproduction_guide": "GRAPHQEC_BB_THRESHOLDS_COMPARISON.md",
+  "sha256": {
+    "scripts/graphqec_bb_thresholds.py": "f7d7f3884a4ae2ae8906deaed9b8fc2c5f24157ae01c51e0b5a4be67385642fc",
+    "tests/test_graphqec_bb_thresholds.py": "0a758c03d6df703f77d4191ad9d30c80444614fc713612a8fd14dc526ef69414",
+    "results/graphqec-bb-thresholds-20261218/comparison.csv": "aa9045a5bf2f0c3585695105c3572be4f4d9b1ae0435aefc9543689be99f67b5",
+    "results/graphqec-bb-thresholds-20261218/low-counts.csv": "df9e187a11efebcb10dbfc60822f3529e1eeced4d2900a56921ebd91aea53b02",
+    "results/graphqec-bb-thresholds-20261218/metrics.json": "78be09459de5eb4dc7927d128200846601cd72b2f1462aa8c712fafa3af31149",
+    "results/graphqec-bb-thresholds-20261218/protocol.md": "c7f1dd6dca76e96dbcaf408f0c6f6af3048777fe4bd9db96d0c6564e4edebbad",
+    "results/graphqec-d5-20261216/threshold-inputs.csv": "674e07b5e9e4b12f397aeb8c158c7b2a62fa72274e1391a3f0330d13a206c040"
+  }
+}
