@@ -1,0 +1,51 @@
+{
+  "experiment": {
+    "id": "control-dense-crossings",
+    "direction": "control",
+    "environment": ".deps/bk98",
+    "script": "scripts/dense_crossings.py",
+    "scope": "按式 (9) 以压缩量为变量重算理想计数和压缩零拍的两个交点，核对四种方案的容量、光路和三条基线。"
+  },
+  "date": "2026-12-18",
+  "status": "passed",
+  "status_scope": "execution",
+  "exit_code": 0,
+  "paper_id": "doi:10.1103/PhysRevA.61.042302",
+  "paper_reproduced": false,
+  "scope": "按式 (9) 以压缩量为变量重算理想计数和压缩零拍的两个交点，核对四种方案的容量、光路和三条基线。",
+  "result": "两处交点的六项物理值符合五项。计数交点为 1.883485761829，较正文 1.884 低 0.000514238171。若回代显示压缩量，零拍交点为 0.999981567，偏离精确边界 1。",
+  "limitations": "按叙述顺序换算可以还原六个印数，未舍入根仍有一项超出半末位。作者求解与舍入顺序未确认。",
+  "python": "3.11.15",
+  "dependencies": "Python 3.11 standard library",
+  "command": [
+    "python3",
+    "-B",
+    "scripts/dense_crossings.py",
+    "--output",
+    "replay/dense-crossings/metrics.json"
+  ],
+  "test_command": [
+    "python3",
+    "-B",
+    "-m",
+    "unittest",
+    "discover",
+    "-s",
+    "tests",
+    "-p",
+    "test_dense_crossings.py"
+  ],
+  "reproduction_guide": "DENSE_CROSSINGS_COMPARISON.md",
+  "sha256": {
+    "scripts/dense_crossings.py": "08f6c991f97b18d4e6b60ae56295d0cd369f7c7a3eddff700661f91eb52c23b0",
+    "tests/test_dense_crossings.py": "60ea73c129e5356418c2030e7fa3a873f55bae2e473c1510d1d644d8de319338",
+    "results/dense-crossings-20261218/comparison.csv": "ae9a0de220ce94c571586d896bfd382b7b98fd8f19c4c5e998fdd20beb9f4c2f",
+    "results/dense-crossings-20261218/metrics.json": "c91d2f3a1afb3b17ff3626c5e8f8ed251380056af476c2ae7ed4beca223255b7",
+    "results/dense-crossings-20261218/protocol.md": "e80677323695df57c0106637b675a0e97474d806f2b3917ab5b59af2d72ed974",
+    "results/dense-coding-20261214/integrals.csv": "c937970372d3322de6daf6c1b13eb5aacfca6f76fdd5163cfcb5a1087e2a89d0"
+  },
+  "result_kind": "simulation",
+  "source_pdf_sha256": "df7f3580055bd0ebaaad374f5fa58a3c4fdc68c86319ec0266a85c3cf0d6b84e",
+  "preprint_pdf_sha256": "daf49d7245d47c1d16e1c6086345c66367cf55cb000a21388369376ec3db2e63",
+  "preprint_source_sha256": "c62786a48fe62b62f1aeef77c84c27d6984316617c3ea993d688e6d089833b52"
+}

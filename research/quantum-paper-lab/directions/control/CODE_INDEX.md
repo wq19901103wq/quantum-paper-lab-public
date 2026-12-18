@@ -3148,6 +3148,54 @@ Sum entropy by binary digits of the geometric photon number at large n.
 
 
 
+## [dense_crossings.py](scripts/dense_crossings.py)
+
+Braunstein & Kimble, PRA 61 042302. Rates in nats per use.
+
+### `budget(r)`
+
+
+
+### `gap(r, name)`
+
+Eq. (9) along the optimum, before substituting the dense capacity.
+
+### `crossing(name)`
+
+
+
+### `optimum(n, squeezed=False)`
+
+Optimize the scalar SNR factor shared by both Gaussian channels.
+
+### `optimum.score(r)`
+
+
+
+### `coherent(n)`
+
+Two quadratures. Two-node normal quadrature integrates the quadratic log ratio.
+
+### `grid(thermal_root)`
+
+
+
+### `archived_optics()`
+
+
+
+### `asymptotes()`
+
+
+
+### `evaluate()`
+
+
+
+### `main()`
+
+
+
 ## [dense_optics.py](scripts/dense_optics.py)
 
 Dense coding for continuous variables (Braunstein & Kimble, PRA 61 042302).
