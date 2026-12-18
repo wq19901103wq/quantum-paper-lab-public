@@ -12913,6 +12913,14 @@ Compare the archived BB72 version and surface-code seed studies to their sources
 
 
 
+## [plot_smith_versions.py](scripts/plot_smith_versions.py)
+
+Draw the published-rate comparison and signed errors from the archived CSV.
+
+### `draw(source, destination)`
+
+
+
 ## [plot_zen_surface_layouts.py](scripts/plot_zen_surface_layouts.py)
 
 Plot paper markers and simulations without filling unreadable points.
@@ -13149,6 +13157,26 @@ Read Smith & Smolin Fig. 1 from the v2 MATLAB PostScript source.
 
 
 ### `extract(eps, dest)`
+
+
+
+## [read_smith_versions.py](scripts/read_smith_versions.py)
+
+Extract only the figure coordinates from the authors' sources, without running EPS.
+
+### `source(path, tex)`
+
+
+
+### `paths(pdf, page)`
+
+
+
+### `segments(path)`
+
+
+
+### `extract(v1, v2, pdf)`
 
 
 
@@ -16874,6 +16902,50 @@ Evaluate the later 5-in-74 code against the Smith--Smolin hashing guess.
 
 
 ### `main()`
+
+
+
+## [smith_versions.py](scripts/smith_versions.py)
+
+Compare Smith and Smolin's rate and threshold figures across three editions.
+
+### `record(rows, group, x, source, value, limit, m=None)`
+
+
+
+### `scale(ticks, start, step)`
+
+
+
+### `rate(m, p, direction)`
+
+
+
+### `envelope(p, direction, maximum)`
+
+
+
+### `crossings(direction, maximum)`
+
+
+
+### `first_figure(ref, rows)`
+
+
+
+### `second_figure(ref, rows)`
+
+
+
+### `second_figure.read_p(y)`
+
+
+
+### `summarize(rows)`
+
+
+
+### `calculate()`
 
 
 

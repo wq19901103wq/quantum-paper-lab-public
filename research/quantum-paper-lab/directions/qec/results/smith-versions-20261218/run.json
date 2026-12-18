@@ -1,0 +1,61 @@
+{
+  "experiment": {
+    "id": "qec-smith-versions",
+    "direction": "qec",
+    "environment": ".venv",
+    "script": "scripts/smith_versions.py",
+    "scope": "Smith 与 Smolin 的独立翻转与退极化信道。按初版和修订版各自的码长范围复算图 1、2，对照期刊版的全部曲线、三条基线与阈值。"
+  },
+  "date": "2026-12-18",
+  "status": "passed",
+  "status_scope": "execution",
+  "exit_code": 0,
+  "paper_id": "arxiv:quant-ph/0604107",
+  "paper_reproduced": true,
+  "scope": "Smith 与 Smolin 的独立翻转与退极化信道。按初版和修订版各自的码长范围复算图 1、2，对照期刊版的全部曲线、三条基线与阈值。",
+  "result": "两幅主图按正文方向和初版基线精度达标。期刊图 1 散列 447/447、最佳速率 670/670，m=33 时阈值 0.295170720410。图 2 折点 44/44，水平线 3/3，五项正文阈值均符合。",
+  "limitations": "未确认作者作图程序。期刊图 1 按图注字面方向仅 261/670 点符合。图 2 直接用未舍入根比较仍为 2/3 条，单层五比特码偏低 0.000003900。码长外推、容量猜测和印刷矩阵差异另列。",
+  "python": "3.11.15",
+  "dependencies": "Python 3.11 standard library. Optional figure extraction with Poppler 26.06.0, plotting with Matplotlib 3.9.4 and a Chinese font.",
+  "command": [
+    "python3",
+    "-B",
+    "scripts/smith_versions.py",
+    "--output",
+    "replay/smith-versions/metrics.json"
+  ],
+  "test_command": [
+    "python3",
+    "-B",
+    "-m",
+    "unittest",
+    "discover",
+    "-s",
+    "tests",
+    "-p",
+    "test_smith_versions.py"
+  ],
+  "reproduction_guide": "SMITH_VERSIONS_COMPARISON.md",
+  "sha256": {
+    "scripts/smith_versions.py": "bffd0dbdcdd07713f0e73b36319aec85923ce904f8dec1ae2dac06471d2e7cb3",
+    "tests/test_smith_versions.py": "67c2db2e6b22154a48f52088b42ceb7c4054d94df812307144f6b0603d08f223",
+    "results/smith-versions-20261218/comparison.csv": "ec72c023d474658cc074b4ed93cd9713e72212228fed52827df8d1acc91fd8d9",
+    "results/smith-versions-20261218/comparison.png": "30a866001fd78c02e03cc10cbd8bcca76d6772492f09d19548aef3a41386190a",
+    "results/smith-versions-20261218/metrics.json": "f5a9259070e96c0d69a36612e0e4dec51b1d2f19028ad7f61da9f602f74d43ef",
+    "results/smith-versions-20261218/protocol.md": "ee31255a2a332187b2bca27edd5a41cb4fecc069ea68417af9595e94ea1644e4",
+    "results/smith-versions-20261218/reference.json": "9354f3b5a2cb289fd3ca67b60893a0f5cd68262fbd22131114ac2d9bd2c0c878",
+    "scripts/smith_rates.py": "6db682944055139bb2a78233d0337df260e73c95a48ff8f72aace756f6e09f96",
+    "scripts/smith_smolin.py": "1040d33b6ac68ed0cd1e764aec4bb589d5d24833c7c28061c3093227c76d9fb1",
+    "scripts/cat_capacity.py": "f665914bb3917154cf1b4eea489ec523841da300f108898fd67bd086f43da01a",
+    "scripts/smith_asymptotic.py": "624ae8eff45e9b338273e7c2d59ed60ad77b001e258c5647975756d41559490a",
+    "scripts/read_smith_versions.py": "244251879868e5cd4eb963c53578b01639a39708d59feef004400b1cfa4c152d",
+    "scripts/plot_smith_versions.py": "b50a06c6f4c6ecc66d4af831e87e744c34edc1a3b17560b7f695fcfe58bde42d",
+    "scripts/read_smith_rates.py": "58149d3ed43f5ba8e77d88b3b61ac556da4a00e357bd68f7e1a28478d408dd18",
+    "results/smith-rates-20261217/reference.csv": "df4bd23b090a740f03538021b77d7f6c25ce848e56aefb5f484475c4faa355be",
+    "results/smith-lengths-20261218/comparison.csv": "95c07b224a52ab088f66ef7017fce775cd729501fa6e99b9924ae0a1a4ef8515"
+  },
+  "result_kind": "paper_reproduction",
+  "journal_pdf_sha256": "d3537c67f2e49563f25872f8271ac65fabfab7de0362465d66a45dd7eab6b906",
+  "v1_pdf_sha256": "6b8c044dbf21696b9f977aaf9d8f4de012b3d3d7407afcb9deaef4002ff70a94",
+  "source_pdf_sha256": "7a15907271d31a6351c085bebc61c8902e4c574ddae186a211aa5d6ff40ac496"
+}
