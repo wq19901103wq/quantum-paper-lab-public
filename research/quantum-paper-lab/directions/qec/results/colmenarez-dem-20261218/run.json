@@ -1,0 +1,50 @@
+{
+  "experiment": {
+    "id": "qec-colmenarez-dem",
+    "direction": "qec",
+    "environment": ".venv",
+    "script": "scripts/colmenarez_dem.py",
+    "scope": "补图 S4 旋转 ME 码距 11 三个低噪声点，按同样本交叉替换边权与边顺序。"
+  },
+  "date": "2026-12-18",
+  "status": "passed",
+  "status_scope": "execution",
+  "exit_code": 0,
+  "paper_id": "arxiv:2601.05113",
+  "paper_reproduced": false,
+  "scope": "补图 S4 旋转 ME 码距 11 三个低噪声点，按同样本交叉替换边权与边顺序。",
+  "result": "索引 5 原图每百万次 1.4000 个错误，原方法 2.9500，差 +1.5500。改权重为 2.8333，差 +1.4334，均超出 1.2151 的容差。相邻两点仍通过。",
+  "limitations": "重放已有 8,000 万次，不增加独立样本。分解方式只用于排查，作者实际作图版本和试次分母未知。",
+  "python": "3.11.15",
+  "dependencies": "Python 3.11 standard library for replay. NumPy 1.26.4 for tests. Full replay also uses Stim 1.16.0 and PyMatching 2.4.0.",
+  "command": [
+    "python3",
+    "-B",
+    "scripts/colmenarez_dem.py",
+    "--output",
+    "replay/colmenarez-dem/metrics.json"
+  ],
+  "test_command": [
+    "python3",
+    "-B",
+    "-m",
+    "unittest",
+    "discover",
+    "-s",
+    "tests",
+    "-p",
+    "test_colmenarez_dem.py"
+  ],
+  "reproduction_guide": "COLMENAREZ_DEM_COMPARISON.md",
+  "sha256": {
+    "scripts/colmenarez_dem.py": "1a8c698e18998a4b47f2ad11cf31f004ae4f5e00ab052c856cdc9e1f95e46874",
+    "tests/test_colmenarez_dem.py": "c7be8d2f8a9d9b9ed59d58ce7a6fcd8cdd44ee1dee4407100922a488210c0d0d",
+    "results/colmenarez-dem-20261218/comparison.csv": "2d15cb1776388364d33c23eafb56258d296a45a4a9699a115362f46350ec0602",
+    "results/colmenarez-dem-20261218/metrics.json": "73f5014941e9887091353f39165f5cf89c33460811ba505f5b648df87170586a",
+    "results/colmenarez-dem-20261218/paired.json": "d641d40e562f4d74c086591f8bcfe7e14d3a7d9c22ac24575b32ea097ec35a43",
+    "results/colmenarez-dem-20261218/protocol.md": "3ae312fc83c8a42a653b6c67b5efda74ce2e152906c85a9b3256eccaae219ca4",
+    "scripts/colmenarez_plus.py": "834bd6815964af76012604102aea3e0b85dc1c42994d8260e72b3ebbf69beec0",
+    "results/colmenarez-s4-repeat-20261217/comparison.csv": "4886923ff57f2443ad7e6212a500bb12f517bb8b35aa4b2b667b90b39c43e775",
+    "results/colmenarez-mirror-20261215/s4.csv": "582cdbbed75a4849129c8f8c8a3174a09bba25b309432f8e7472bed285eabc66"
+  }
+}

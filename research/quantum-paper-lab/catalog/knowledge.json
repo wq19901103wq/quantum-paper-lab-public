@@ -8001,6 +8001,17 @@
         "noise-qec",
         "reproduction-methods"
       ]
+    },
+    {
+      "id": "colmenarez-dem-comparison",
+      "path": "directions/qec/COLMENAREZ_DEM_COMPARISON.md",
+      "title": "Colmenarez 补图 S4 的剩余偏差与匹配图边权",
+      "category": "implementation",
+      "summary": "补图 S4 旋转 ME 码距 11 三个低噪声点，按同样本交叉替换边权与边顺序。",
+      "topic_ids": [
+        "noise-qec",
+        "reproduction-methods"
+      ]
     }
   ],
   "search_goal_groups": [
@@ -12115,7 +12126,8 @@
         "smith-biased-zero-comparison",
         "fern-xz-depth-comparison",
         "cat-outer-flag-comparison",
-        "graphqec-pooled-fit-comparison"
+        "graphqec-pooled-fit-comparison",
+        "colmenarez-dem-comparison"
       ],
       "relations": [
         {
@@ -13292,6 +13304,11 @@
           "catalog": "runs",
           "id": "qec-graphqec-pooled-fit",
           "reason": "用图 S1 累计计数重算匹配基线的 40 点阈值和全网格敏感度。"
+        },
+        {
+          "catalog": "runs",
+          "id": "qec-colmenarez-dem",
+          "reason": "补图 S4 旋转 ME 码距 11 三个低噪声点，按同样本交叉替换边权与边顺序。"
         }
       ]
     },
@@ -15136,7 +15153,8 @@
         "smith-biased-zero-comparison",
         "fern-xz-depth-comparison",
         "cat-outer-flag-comparison",
-        "graphqec-pooled-fit-comparison"
+        "graphqec-pooled-fit-comparison",
+        "colmenarez-dem-comparison"
       ],
       "relations": [
         {
@@ -17108,6 +17126,11 @@
           "catalog": "runs",
           "id": "qec-graphqec-pooled-fit",
           "reason": "用图 S1 累计计数重算匹配基线的 40 点阈值和全网格敏感度。"
+        },
+        {
+          "catalog": "runs",
+          "id": "qec-colmenarez-dem",
+          "reason": "补图 S4 旋转 ME 码距 11 三个低噪声点，按同样本交叉替换边权与边顺序。"
         }
       ]
     },
@@ -33074,7 +33097,8 @@
         "colmenarez-mirror-comparison",
         "colmenarez-exact-comparison",
         "colmenarez-residues-comparison",
-        "colmenarez-distance-comparison"
+        "colmenarez-distance-comparison",
+        "colmenarez-dem-comparison"
       ],
       "version": "npj Quantum Information 12, 159 (2026)",
       "reading_level": "selected-sections",

@@ -3980,6 +3980,42 @@ confidence intervals. The 0.0003 midpoint bound comes from archived extractor.
 
 
 
+## [colmenarez_dem.py](scripts/colmenarez_dem.py)
+
+Replay S4 rotated ME, crossing graph edge order and weights on identical shots.
+
+### `cross(order, values)`
+
+
+
+### `graphs(c)`
+
+
+
+### `tally(events, flips, models)`
+
+
+
+### `sample(job)`
+
+
+
+### `simulate(archive, workers, path)`
+
+
+
+### `selected(path)`
+
+
+
+### `summarize(obj)`
+
+
+
+### `main()`
+
+
+
 ## [colmenarez_diagnose.py](scripts/colmenarez_diagnose.py)
 
 Post hoc checks of the two Fig. 5 discrepancies. Never replace the original samples.
