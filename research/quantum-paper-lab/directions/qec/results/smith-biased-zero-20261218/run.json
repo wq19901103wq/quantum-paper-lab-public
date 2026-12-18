@@ -1,0 +1,49 @@
+{
+  "experiment": {
+    "id": "qec-smith-biased-zero",
+    "direction": "qec",
+    "environment": ".venv",
+    "script": "scripts/smith_biased_zero.py",
+    "scope": "第 3 页固定 qz 的两条非对称独立翻转路径，枚举 m=1 至 256 的零速率阈值。"
+  },
+  "date": "2026-12-18",
+  "status": "passed",
+  "status_scope": "execution",
+  "exit_code": 0,
+  "paper_id": "arxiv:quant-ph/0604107",
+  "paper_reproduced": false,
+  "scope": "第 3 页固定 qz 的两条非对称独立翻转路径，枚举 m=1 至 256 的零速率阈值。",
+  "result": "qz 为 0.01、0.005 时，原文近似尺度 1/qz 为 100、200，最高零速率根的码长为 107、217，分别多 7、17。对应 qx 为 0.3659485051、0.4045399139。",
+  "limitations": "具体路径和码长范围是本地选择。未证明全局最优或渐近规律，图 1 轴向差异不变。",
+  "python": "3.11.15",
+  "dependencies": "Python standard library",
+  "command": [
+    "python3",
+    "-B",
+    "scripts/smith_biased_zero.py",
+    "--output",
+    "replay/smith-biased-zero/metrics.json"
+  ],
+  "test_command": [
+    "python3",
+    "-B",
+    "-m",
+    "unittest",
+    "discover",
+    "-s",
+    "tests",
+    "-p",
+    "test_smith_biased_zero.py"
+  ],
+  "reproduction_guide": "SMITH_BIASED_ZERO_COMPARISON.md",
+  "sha256": {
+    "scripts/smith_biased_zero.py": "f15597e2a211a2aea0d38a0acdd0c44c9940cc639c986394d14cdbe9434a14c8",
+    "tests/test_smith_biased_zero.py": "9ab291f363e9f032a9aee2fe5ec1c568afbc1973ffa5effd4cb0df3d5eafe349",
+    "results/smith-biased-zero-20261218/comparison.csv": "104c6080d4af36c4a50e4a30bfd010e6b1ca90fed1f5a1c66d72d88c06784158",
+    "results/smith-biased-zero-20261218/metrics.json": "6f1398dc9fe0d50e27057bace64ec8df689c43e98fb8dd04e595416837597bd7",
+    "results/smith-biased-zero-20261218/protocol.md": "75abb037a327562e2ebe80651fa2d31f8ab8314f211f8490394ea5abf72f510c",
+    "scripts/smith_asymptotic.py": "624ae8eff45e9b338273e7c2d59ed60ad77b001e258c5647975756d41559490a",
+    "results/smith-asymptotic-20261217/metrics.json": "52461be35e87e872bf985b9de2c5077a1b18dd3e48ff63ab941edd5d9b134c65"
+  },
+  "source_pdf_sha256": "7a15907271d31a6351c085bebc61c8902e4c574ddae186a211aa5d6ff40ac496"
+}

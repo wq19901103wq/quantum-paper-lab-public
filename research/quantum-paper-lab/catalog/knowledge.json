@@ -7957,6 +7957,17 @@
         "noise-qec",
         "reproduction-methods"
       ]
+    },
+    {
+      "id": "smith-biased-zero-comparison",
+      "path": "directions/qec/SMITH_BIASED_ZERO_COMPARISON.md",
+      "title": "Smith–Smolin 固定 qz 路径的零速率最佳码长",
+      "category": "implementation",
+      "summary": "第 3 页固定 qz 的两条非对称独立翻转路径，枚举 m=1 至 256 的零速率阈值。",
+      "topic_ids": [
+        "noise-qec",
+        "reproduction-methods"
+      ]
     }
   ],
   "search_goal_groups": [
@@ -12067,7 +12078,8 @@
         "fern-canonical-comparison",
         "zen-shared-fit-comparison",
         "bdsw-parity-comparison",
-        "yan-bp-edges-comparison"
+        "yan-bp-edges-comparison",
+        "smith-biased-zero-comparison"
       ],
       "relations": [
         {
@@ -13224,6 +13236,11 @@
           "catalog": "runs",
           "id": "qec-yan-bp-edges",
           "reason": "表 18 经典 BP 和 BP 加 OSD 在相同 30 万次输入上按拆分后的边际错误率解码。"
+        },
+        {
+          "catalog": "runs",
+          "id": "qec-smith-biased-zero",
+          "reason": "第 3 页固定 qz 的两条非对称独立翻转路径，枚举 m=1 至 256 的零速率阈值。"
         }
       ]
     },
@@ -15064,7 +15081,8 @@
         "fern-canonical-comparison",
         "zen-shared-fit-comparison",
         "bdsw-parity-comparison",
-        "yan-bp-edges-comparison"
+        "yan-bp-edges-comparison",
+        "smith-biased-zero-comparison"
       ],
       "relations": [
         {
@@ -17016,6 +17034,11 @@
           "catalog": "runs",
           "id": "qec-yan-bp-edges",
           "reason": "表 18 经典 BP 和 BP 加 OSD 在相同 30 万次输入上按拆分后的边际错误率解码。"
+        },
+        {
+          "catalog": "runs",
+          "id": "qec-smith-biased-zero",
+          "reason": "第 3 页固定 qz 的两条非对称独立翻转路径，枚举 m=1 至 256 的零速率阈值。"
         }
       ]
     },
@@ -34954,7 +34977,8 @@
         "smith-window-comparison",
         "smith-transitions-comparison",
         "smith-lengths-comparison",
-        "smith-length-bound-comparison"
+        "smith-length-bound-comparison",
+        "smith-biased-zero-comparison"
       ],
       "version": "arXiv:quant-ph/0604107v2，2006-12-23",
       "reading_level": "selected-sections",
