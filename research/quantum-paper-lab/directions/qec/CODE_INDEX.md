@@ -11626,6 +11626,34 @@ a = phase*b, using one common phase over ALL matrix entries.
 
 
 
+## [mek_joint_bound.py](scripts/mek_joint_bound.py)
+
+Exact final-display constraints for the eight prefix edges of MEK Table I.
+
+### `windows(row, cost_mode, err_mode)`
+
+
+
+### `joint(letter, previous, following)`
+
+
+
+### `evaluate(data)`
+
+
+
+### `rectangle(data)`
+
+
+
+### `read()`
+
+
+
+### `main()`
+
+
+
 ## [mek_leading.py](scripts/mek_leading.py)
 
 MEK Table I cross-check: exact polynomials vs leading-error-term models.
