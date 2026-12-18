@@ -1627,6 +1627,8 @@ Fern 与 Whaley 第 7 页用物理熵为 1 固定输入，再算 5 in 16 的逻�
 
 ## 如何缩小枚举规模和证明边界
 
+**接受率和条件错误率必须在同一电路上配对。** 接受计数与失败计数都一致时才能合并。用两条计数多项式归并 384 组得到 38 类。三条固定电路均不能解释图 21 两个系数，更换恢复表后有 13 类可行，不能把前三条的排除结论推及所有候选。 [原文对照](../directions/qec/ZEN_SHARED_FIT_COMPARISON.md) · [逐项差值](../directions/qec/results/zen-shared-fit-20261218/comparison.csv)
+
 **横坐标要先还原为图上实际的量。** 初稿把图 7 切换处的目标输出误差当成初始 p。按前一段蒸馏序列反解后，13 处均容许 p=0.01。两轮 B 的小概率用高精度计算，并用有理数递推回代，避免相消误差。 [原文对照](../directions/qec/MEK_PREFIX_COST_COMPARISON.md) · [逐项差值](../directions/qec/results/mek-prefix-cost-20261218/comparison.csv)
 
 **多个电路的拟合权重要在同一电路内检验。** 初稿先在噪声点上平均再合并电路，误把等权结果解释成任意共同权重。修正为每个电路类各用 20 个噪声点构造二维凸包。稳定子一轴上限由等权 11.193223 改为 13.664583，仍低于 15.05。另回查附录，图 21a 是接受率，21b 才是条件错误率。 [原文对照](../directions/qec/ZEN_COEFFICIENTS_COMPARISON.md) · [逐项差值](../directions/qec/results/zen-coefficients-20261218/comparison.csv)

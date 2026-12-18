@@ -7924,6 +7924,17 @@
         "noise-qec",
         "reproduction-methods"
       ]
+    },
+    {
+      "id": "zen-shared-fit-comparison",
+      "path": "directions/qec/ZEN_SHARED_FIT_COMPARISON.md",
+      "title": "Zen 图 21a 与 21b/9b 网格系数的同线路联合拟合",
+      "category": "implementation",
+      "summary": "图 21a、b 和图 9b 的九位网格，对照三个固定电路及 384 组门序与恢复表。",
+      "topic_ids": [
+        "noise-qec",
+        "reproduction-methods"
+      ]
     }
   ],
   "search_goal_groups": [
@@ -12031,7 +12042,8 @@
         "fern-steane-joint-comparison",
         "mek-prefix-cost-comparison",
         "fern-two-depths-comparison",
-        "fern-canonical-comparison"
+        "fern-canonical-comparison",
+        "zen-shared-fit-comparison"
       ],
       "relations": [
         {
@@ -13173,6 +13185,11 @@
           "catalog": "runs",
           "id": "qec-fern-canonical",
           "reason": "式 22 和命题 6.3 的四个非幺正信道算例，核对七位码完整递推与两条规范轴。"
+        },
+        {
+          "catalog": "runs",
+          "id": "qec-zen-shared-fit",
+          "reason": "图 21a、b 和图 9b 的九位网格，对照三个固定电路及 384 组门序与恢复表。"
         }
       ]
     },
@@ -15010,7 +15027,8 @@
         "w-joint-bounds-comparison",
         "mek-prefix-cost-comparison",
         "fern-two-depths-comparison",
-        "fern-canonical-comparison"
+        "fern-canonical-comparison",
+        "zen-shared-fit-comparison"
       ],
       "relations": [
         {
@@ -16947,6 +16965,11 @@
           "catalog": "runs",
           "id": "qec-fern-canonical",
           "reason": "式 22 和命题 6.3 的四个非幺正信道算例，核对七位码完整递推与两条规范轴。"
+        },
+        {
+          "catalog": "runs",
+          "id": "qec-zen-shared-fit",
+          "reason": "图 21a、b 和图 9b 的九位网格，对照三个固定电路及 384 组门序与恢复表。"
         }
       ]
     },
@@ -34170,7 +34193,8 @@
         "zen-recovery-space-comparison",
         "zen-joint-recovery-comparison",
         "zen-curve-classes-comparison",
-        "zen-coefficients-comparison"
+        "zen-coefficients-comparison",
+        "zen-shared-fit-comparison"
       ],
       "title": "Quantum Circuit Discovery for Fault-Tolerant Logical State Preparation with Reinforcement Learning",
       "authors": [

@@ -1,0 +1,54 @@
+{
+  "experiment": {
+    "id": "qec-zen-shared-fit",
+    "direction": "qec",
+    "environment": ".venv",
+    "script": "scripts/zen_shared_fit.py",
+    "scope": "图 21a、b 和图 9b 的九位网格，对照三个固定电路及 384 组门序与恢复表。"
+  },
+  "date": "2026-12-18",
+  "status": "passed",
+  "status_scope": "execution",
+  "exit_code": 0,
+  "paper_id": "arxiv:2402.17761",
+  "paper_reproduced": false,
+  "scope": "图 21a、b 和图 9b 的九位网格，对照三个固定电路及 384 组门序与恢复表。",
+  "result": "原图系数 8.22 和 2.98，三个固定电路均不能共同解释。384 组候选中有 148 组可行。门序类 4 配 0xbb5e 恢复表时，两项差值均为 0。",
+  "limitations": "权重由目标反推。未取得作者实际拟合权重，图 9b 稳定子基线未参与图 21 拟合。",
+  "python": "3.11.15",
+  "dependencies": "Python standard library",
+  "command": [
+    "python3",
+    "-B",
+    "scripts/zen_shared_fit.py",
+    "--output",
+    "replay/zen-shared-fit/metrics.json"
+  ],
+  "test_command": [
+    "python3",
+    "-B",
+    "-m",
+    "unittest",
+    "discover",
+    "-s",
+    "tests",
+    "-p",
+    "test_zen_shared_fit.py"
+  ],
+  "reproduction_guide": "ZEN_SHARED_FIT_COMPARISON.md",
+  "sha256": {
+    "scripts/zen_shared_fit.py": "213294609159603e044fab5d4957dcd9661eb739998b28ea9eab995ea533fbef",
+    "tests/test_zen_shared_fit.py": "bc6f6c09db246e39545368fe6b65a3c5df8221cc9c90dd06c0dee69faecb608d",
+    "results/zen-shared-fit-20261218/comparison.csv": "1278d0ed27773f2bc901380c06a8779bbb2ac21a873a1be4c72922bda1fd4633",
+    "results/zen-shared-fit-20261218/metrics.json": "3ad71339fe2c605fa62ec52019fb55ca7005e67220704ae24134a17769d3b856",
+    "results/zen-shared-fit-20261218/protocol.md": "1e179b146db1997751ca064f13a489a6120110a8a5682d37c2c60101ce077af7",
+    "scripts/zen_fault_orders.py": "51a9f57de763d5344a166ae2faa88ce63006758e3c04c615ff31e7c530d541fe",
+    "scripts/zen_orders.py": "4120f32a118d45520f2e9113f33c368613c2d344257fd92f2305c4f077c62b29",
+    "scripts/zen_curve_classes.py": "4bb036773e77b6c5800d4e0f90b77f236525fc7a4387fc84de933bbab6208e85",
+    "scripts/zen_surface17_lookup.py": "06c32646ce72079885a513763eceaa1f34e20d853c6d139173b3ff5683ce26f1",
+    "references/zen-fig9.json": "5ef5db814cdfa6e0353d73afe1614f402215a995cff0ee889cfab07636387d11",
+    "references/zen-table1.json": "07361cf6ccf159132617f935af13ab938db1875a7c5b11bd0788723132586407",
+    "results/zen-surface-layouts-20261216/metrics.json": "db442e63e27893c9fbe953df4f584e015b5609208d818689659990bb9af1eacc",
+    "results/zen-joint-recovery-20261218/metrics.json": "1091c73065727d6baa9efa4c998b487d6f3c21c80871a90df252b6530d96631e"
+  }
+}
