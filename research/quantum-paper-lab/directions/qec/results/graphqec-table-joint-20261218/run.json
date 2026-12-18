@@ -1,0 +1,51 @@
+{
+  "experiment": {
+    "id": "qec-graphqec-table-joint",
+    "direction": "qec",
+    "environment": ".venv",
+    "script": "scripts/graphqec_table_joint.py",
+    "scope": "用累计整次解码计数比较 GraphQEC 表 1 的 19 个模拟格及 12 组优势倍率。"
+  },
+  "date": "2026-12-18",
+  "status": "passed",
+  "status_scope": "execution",
+  "exit_code": 0,
+  "paper_id": "arxiv:2502.19971",
+  "paper_reproduced": false,
+  "scope": "用累计整次解码计数比较 GraphQEC 表 1 的 19 个模拟格及 12 组优势倍率。",
+  "result": "19 项均与首发计数相容，12 组比较中网络都领先。BB144 基线相对网络的错误率倍数由首发 18.1911 到实算 19.5958，差 +1.4047。",
+  "limitations": "BB72 基线首批超差，加至 40 万次后相容。码距 7 两个基线的次序有变化。未重训或重建动态停机。",
+  "python": "3.11.15",
+  "dependencies": "Python standard library",
+  "command": [
+    "python3",
+    "-B",
+    "scripts/graphqec_table_joint.py",
+    "--output",
+    "replay/graphqec-table-joint/metrics.json"
+  ],
+  "test_command": [
+    "python3",
+    "-B",
+    "-m",
+    "unittest",
+    "discover",
+    "-s",
+    "tests",
+    "-p",
+    "test_graphqec_table_joint.py"
+  ],
+  "reproduction_guide": "GRAPHQEC_TABLE_JOINT_COMPARISON.md",
+  "sha256": {
+    "scripts/graphqec_table_joint.py": "f4813c274240c587b9b7f9243743f1fb50f37c17cbb18e08b98227a508c5b5b9",
+    "tests/test_graphqec_table_joint.py": "25f15622b29ea67190241886f6826bf25913c57e269f9df80e8e19f82b0bb88d",
+    "results/graphqec-table-joint-20261218/comparison.csv": "16ccb6c0824bafea14b69f2623df3f4e9e712284e419642c3ced1efa61c1c58a",
+    "results/graphqec-table-joint-20261218/metrics.json": "e9d72cc1debbd552931cd3c6e3d8c13631de48ad33cb50ab1e4133f4071b5f50",
+    "results/graphqec-table-joint-20261218/protocol.md": "e343fbfe3bf5fc3a9806cfb39a98b5c8fc1464739df45aea52168bdbb8561770",
+    "references/graphqec-table1.csv": "b2caed917ceb109f2de2d7c283041f48968eaa75f8df5935180617bb01c8e89a",
+    "results/graphqec-networks-20261216/metrics.json": "4d2931cfeb68279fdb6c362421a5f7aebd93b44e1fc06aa96bf64b89d2132a68",
+    "results/graphqec-bb72-20261216/metrics.json": "4c8597796af20591cbb82d98c5014d3ffbcea3f0c39d6fab4c3c8fefc6880906",
+    "results/graphqec-bb72-bposd-400k-20261216/metrics.json": "8d49af89d8645c0410e862c46a12c06eba7b3ed0c7828d2c500502d9e59c0960",
+    "results/graphqec-bb144-full-20261218/metrics.json": "6873416e6352925ea5169ec1004a0a47a50b702fbe2cefc6f7881847ad731926"
+  }
+}
