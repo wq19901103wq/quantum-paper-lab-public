@@ -1,6 +1,6 @@
 # 逐篇实现清单
 
-共 70 篇，715 项运行记录（含本地模拟与分析）；完整复现 5 篇。
+共 70 篇，716 项运行记录（含本地模拟与分析）；完整复现 5 篇。
 
 查跨方向的论文、方法和原文，可打开 [AI × 量子计算逐篇书目](docs/AI_QUANTUM_PAPERS.md)。本表按实现登记统计。
 
@@ -12,7 +12,7 @@
 | --- | ---: | --- |
 | [原子重排](directions/rearrangement/PAPERS.md) | 10 | 89 项运行记录；完整复现 0 篇 |
 | [成像、光镊生成与读出](directions/imaging-readout/PAPERS.md) | 7 | 48 项运行记录；完整复现 0 篇 |
-| [实验控制与自动优化](directions/control/PAPERS.md) | 28 | 233 项运行记录；完整复现 1 篇 |
+| [实验控制与自动优化](directions/control/PAPERS.md) | 28 | 234 项运行记录；完整复现 1 篇 |
 | [纠错与神经解码](directions/qec/PAPERS.md) | 23 | 332 项运行记录；完整复现 4 篇 |
 | [编译与调度](directions/compilation/PAPERS.md) | 2 | 13 项运行记录；完整复现 0 篇 |
 
@@ -109,6 +109,7 @@
 - [Duan–Kimble 正文可分端点误纳诊断](directions/control/results/duan-endpoints-20261218/metrics.json)：按原式五原子概率 0.00017442，低于 0.00019。若让两例同时吻合，按印刷式至少要误纳两端各 90.99%，按直接计数为 82.67%。 限制：正文明确排除可分态。反推只检查差异，不能用误纳结果代替原条件。
 - [Duan 与 Kimble 的叠加态制备中，哪些点击记录成功？](directions/control/results/duan-ghz-counts-20261217/metrics.json)：N=2 至 12 的成功概率与解析式最大差 2.78×10⁻¹⁷。非等幅目标均仅全 h 成功，等幅 GHZ 在偶数 N 时有 2^(N/2) 条成功记录。 限制：给定每脉冲发一个光子。原文只给定性比较，不能由这里的条件概率推出绝对制备率。
 - [多原子纠缠的概率上界](directions/control/results/duan-paths-20261215/metrics.json)：五原子纠缠概率上界为 0.00018，比正文低 0.00001。十原子例按正文精度吻合。 限制：任意独立同分布路径偏置都无法使两例的联合概率达到 10⁻¹⁰ 容差。
+- [偏振偏置能否解释正文算例](directions/control/results/duan-polarization-bias-20261218/metrics.json)：五原子正文为 0.00019、5400 次，印刷式为 0.00017442、5733.29 次。直接占用模型在均匀偏振处取得最高 0.00018，差 −0.00001，平均次数高 155.56。十原子两项仍符合。 限制：偏振偏置是本地诊断。全同偏振两端为可分态，纳入虽可解释印数，却改变了成功定义。
 - [有效脉冲数诊断：两组正文算例](directions/control/results/duan-pulses-20261217/metrics.json)：两种模型下，十原子均只有 50 或 51 个脉冲同时符合，五原子没有可行整数。 限制：独立均匀路径假设。改变脉冲数仅为诊断。
 - [Duan–Kimble 图 2 的分路、损耗和联合点击](directions/control/results/duan-split-20261216/metrics.json)：五原子与十原子所需先验之和分别为 1.041419、1.005478，均不归一。 限制：在等分光路和独立损耗下，改变发射偏振数分布仍不能同时满足两条公式。
 - [Fujii 与 Nakajima 图 14 的经典基线](directions/control/results/fujii-background-20261216/metrics.json)：正文完整求和仍为 0/640。去掉 PC 的零延迟项后为 604/640，调整背景扣除次数最多达到 607/640。 限制：仍有至少 33 个方标不能同时符合两个坐标的要求。

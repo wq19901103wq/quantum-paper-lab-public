@@ -1,0 +1,46 @@
+{
+  "experiment": {
+    "id": "control-duan-polarization-bias",
+    "direction": "control",
+    "environment": ".deps/bk98",
+    "script": "scripts/duan_polarization_bias.py",
+    "scope": "正文五原子和十原子例的成功概率与平均尝试次数，偏振独立且允许不均衡。"
+  },
+  "date": "2026-12-18",
+  "status": "passed",
+  "status_scope": "execution",
+  "exit_code": 0,
+  "paper_id": "doi:10.1103/PhysRevLett.90.253601",
+  "paper_reproduced": false,
+  "scope": "正文五原子和十原子例的成功概率与平均尝试次数，偏振独立且允许不均衡。",
+  "result": "五原子正文为 0.00019、5400 次，印刷式为 0.00017442、5733.29 次。直接占用模型在均匀偏振处取得最高 0.00018，差 −0.00001，平均次数高 155.56。十原子两项仍符合。",
+  "limitations": "偏振偏置是本地诊断。全同偏振两端为可分态，纳入虽可解释印数，却改变了成功定义。",
+  "python": "3.11.15",
+  "dependencies": "Python standard library",
+  "command": [
+    "python3",
+    "-B",
+    "scripts/duan_polarization_bias.py",
+    "--output",
+    "replay/duan-polarization-bias/metrics.json"
+  ],
+  "test_command": [
+    "python3",
+    "-B",
+    "-m",
+    "unittest",
+    "discover",
+    "-s",
+    "tests",
+    "-p",
+    "test_duan_polarization_bias.py"
+  ],
+  "reproduction_guide": "DUAN_POLARIZATION_BIAS_COMPARISON.md",
+  "sha256": {
+    "scripts/duan_polarization_bias.py": "e470d1d0bb774f400b67166ef4742ec3cfd1ea23422b2da774a5a9e40e7c67c6",
+    "tests/test_duan_polarization_bias.py": "801b2d98b5046f2ac1e425414185c094661a7e05f256e556d0c1442d5cd315af",
+    "results/duan-polarization-bias-20261218/comparison.csv": "8e0e73d4125896c472dfbf7687fbded4cc5aabe373a301cfaec8fe0e58b845f8",
+    "results/duan-polarization-bias-20261218/metrics.json": "5e3f4c77f1bf614ef09ad1e4ca1d3c18c7808bcb4055cd755b9692f82fbfe742",
+    "results/duan-polarization-bias-20261218/protocol.md": "686ee9697ee560e8be889767d5f7f3cb9a8e3f327bf8e05296d7c5242e4df89c"
+  }
+}
