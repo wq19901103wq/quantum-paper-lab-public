@@ -5,7 +5,7 @@
 ![成像、光镊生成与读出的论文任务与评测路径](figures/papers.svg)
 
 由总仓库 scripts/render_catalog.py 生成；修改 catalog/papers.json 后重新生成。
-清单 SHA256：`2ceba39233460cda8d36d86fc547a9851f3e6441cd4af53efb03c884125f63a5`
+清单 SHA256：`73fd87afca87148bb89ec92b1f44fece7dc439e703e0f7f7cc32ffdff7a29663`
 
 ## Creation of a tweezer array for cold atoms utilizing a generative neural network
 

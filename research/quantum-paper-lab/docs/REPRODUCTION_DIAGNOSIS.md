@@ -1661,6 +1661,8 @@ Fern 与 Whaley 第 7 页用物理熵为 1 固定输入，再算 5 in 16 的逻�
 
 ## 同时核对多个约束
 
+**同一状态类的最小值要合并所有有效上下界。** 上次汇总只采用较宽的界，把图 12 完全可分态 R=0.5 列为未决。核实损耗臂、逐行归一和真空根相同后，已用全局下界 0.3523 排除该点，超出容差上沿 0.00033228。 [原文对照](../directions/control/W_JOINT_BOUNDS_COMPARISON.md) · [逐项差值](../directions/control/results/w-joint-bounds-20261218/comparison.csv)
+
 **按身份追踪原子，区分数目差和位置差。** AtomFlow 两套固定序列都多出 5 个原子，但作者序列另缺 11 格。沿现有轨迹删除无法补回缺位。逐动作查出第 6、10、13 行从第 12、19、26 步起持续超额，第 19 行总数一致仍有换侧错位。 [原文对照](../directions/rearrangement/ATOMFLOW_ROUTING_COMPARISON.md) · [逐项差值](../directions/rearrangement/results/atomflow-routing-20261218/comparison.csv)
 
 **区分可行态与全局最小值。** Lougovski 图 11 的 R=0.2 可行态比原图高 0.022390，但下界仍在允许范围内，不能据此排除。反之图 12 的 R=0.1 可行上界已低于允许下限，无需知道最优态即可排除。应先按全部 16 个振幅核对态的约束。 [原文对照](../directions/control/W_PRODUCT_POINTS_COMPARISON.md) · [逐项差值](../directions/control/results/w-product-points-20261218/comparison.csv)
