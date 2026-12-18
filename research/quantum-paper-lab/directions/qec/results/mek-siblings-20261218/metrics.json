@@ -1,0 +1,350 @@
+{
+  "pairing_window_counts": {
+    "first": 0,
+    "second": 0,
+    "mean": 0,
+    "both": 0
+  },
+  "closest_first_output": {
+    "pairs": [
+      [
+        0,
+        4
+      ],
+      [
+        1,
+        3
+      ],
+      [
+        2,
+        5
+      ],
+      [
+        6,
+        7
+      ],
+      [
+        8,
+        9
+      ]
+    ],
+    "accept_each_block": 0.9932760758784603,
+    "output_00_01_10_11": [
+      0.9999946125579771,
+      1.7747073586508664e-06,
+      1.7747073586508666e-06,
+      1.838027305564429e-06
+    ],
+    "p_single_output_error": 3.6127346642152956e-06,
+    "two_independent_child_blocks": {
+      "accept_joint": 0.9865973629125129,
+      "accepted_joint_00_01_10_11": [
+        0.9999892251449788,
+        1.7746977975178642e-06,
+        1.7746977975178644e-06,
+        1.8380174032988838e-06,
+        1.7746977975178642e-06,
+        3.149586208849535e-12,
+        3.1495862088495356e-12,
+        3.261960584586417e-12,
+        1.7746977975178644e-06,
+        3.1495862088495356e-12,
+        3.149586208849536e-12,
+        3.2619605845864173e-12,
+        1.8380174032988838e-06,
+        3.261960584586417e-12,
+        3.2619605845864173e-12,
+        3.378344376000435e-12
+      ],
+      "output_A_00_01_10_11": [
+        0.9999946125579771,
+        1.7747073586508666e-06,
+        1.7747073586508668e-06,
+        1.838027305564429e-06
+      ],
+      "output_B_00_01_10_11": [
+        0.9999946125579771,
+        1.7747073586508666e-06,
+        1.7747073586508668e-06,
+        1.838027305564429e-06
+      ],
+      "p_A_single_error": 3.612734664215296e-06,
+      "p_B_single_error": 3.612734664215296e-06,
+      "p_either_subblock_output_error": 1.0774855021211671e-05,
+      "p_both_subblocks_any_error": 2.9024531549744247e-11,
+      "p_all_four_wrong": 3.378344376000435e-12,
+      "p_both_first_outputs_wrong": 1.3051851754022806e-11,
+      "covariance_of_output_error_bits": -1.6155871338926322e-27,
+      "accept_each_block": 0.9932760758784603
+    }
+  },
+  "source": "Meier, Eastin & Knill, arXiv:1204.4221v1 §§III–IV, Lemma IV.1, Table I",
+  "p": 0.01,
+  "first_round_model": "corrected_b3; ten independent Y-noisy inputs; all 1024 masks; joint outputs recovered by inclusion-exclusion",
+  "first_round_acceptance": 0.9056119460774467,
+  "first_round_accepted_output_00_01_10_11": [
+    0.9986503672402083,
+    0.00041592749851975436,
+    0.00041592749851975436,
+    0.0005177777627521487
+  ],
+  "second_round": "two 10-input child blocks; ideal Clifford/measurement; full 1024-mask response table",
+  "normalization": "All output 00/01/10/11 vectors are conditional on that block accepting. First-round sibling vector is conditional on first-round acceptance. The original split shares ten accepted parents in the same order. Rewired blocks use disjoint sets of five parents. Joint distributions condition on both accepting, single-block observations only on their own acceptance.",
+  "paper_table_I_AA": {
+    "paper_error": 7e-06,
+    "paper_cost": 27.9,
+    "paper_improvement": 9.4,
+    "source_locator": "§V Table I; p=0.01, printed precision"
+  },
+  "original_split_blocks": {
+    "accept_each_block": 0.9907133561209756,
+    "output_A_00_01_10_11": [
+      0.9999886258483324,
+      3.5002429475880984e-06,
+      3.500242947588099e-06,
+      4.373665772454615e-06
+    ],
+    "p_single_output_error": 7.873908720042715e-06,
+    "two_shared_parent_blocks": {
+      "accept_joint": 0.9865921970921876,
+      "accepted_joint_00_01_10_11": [
+        0.999993057218784,
+        6.946536696112146e-07,
+        6.946536696112146e-07,
+        8.68171381777405e-07,
+        6.946536696112147e-07,
+        2.7047403562665905e-07,
+        2.693601496944443e-07,
+        9.46918291858492e-10,
+        6.946536696112147e-07,
+        2.693601496944443e-07,
+        2.7047403562665905e-07,
+        9.46918291858492e-10,
+        8.681713817774049e-07,
+        9.46918291858492e-10,
+        9.469182918584921e-10,
+        1.3443677301887639e-06
+      ],
+      "output_A_00_01_10_11": [
+        0.9999953146975049,
+        1.2354347732241767e-06,
+        1.2354347732241765e-06,
+        2.2144329485498858e-06
+      ],
+      "output_B_00_01_10_11": [
+        0.9999953146975049,
+        1.2354347732241765e-06,
+        1.2354347732241765e-06,
+        2.2144329485498858e-06
+      ],
+      "p_A_single_error": 3.4498677217740622e-06,
+      "p_B_single_error": 3.4498677217740622e-06,
+      "p_either_subblock_output_error": 6.942781216046079e-06,
+      "p_both_subblocks_any_error": 2.4278237739984045e-06,
+      "p_all_four_wrong": 1.3443677301887639e-06,
+      "p_both_first_outputs_wrong": 1.6167356023991398e-06,
+      "covariance_of_output_error_bits": 1.616723700811842e-06,
+      "acceptance_covariance": 0.005079243095700625
+    }
+  },
+  "five_neighbor_pairs": {
+    "accept_each_block": 0.9937904061807775,
+    "output_A_00_01_10_11": [
+      0.9994779820107832,
+      1.5581693428954349e-06,
+      1.5581693428954349e-06,
+      0.0005189016505309955
+    ],
+    "p_single_output_error": 0.0005204598198738909,
+    "p_either_two_block_output_error": 0.0010437634756524927,
+    "two_independent_child_blocks": {
+      "accept_joint": 0.9876193714169548,
+      "accepted_joint_00_01_10_11": [
+        0.9989562365243475,
+        1.5573559504681972e-06,
+        1.5573559504681972e-06,
+        0.000518630774534784,
+        1.5573559504681972e-06,
+        2.427891701139191e-12,
+        2.427891701139191e-12,
+        8.085366438352378e-10,
+        1.5573559504681972e-06,
+        2.427891701139191e-12,
+        2.427891701139191e-12,
+        8.085366438352378e-10,
+        0.000518630774534784,
+        8.085366438352378e-10,
+        8.085366438352378e-10,
+        2.6925892292379136e-07
+      ],
+      "output_A_00_01_10_11": [
+        0.9994779820107831,
+        1.5581693428954345e-06,
+        1.5581693428954345e-06,
+        0.0005189016505309956
+      ],
+      "output_B_00_01_10_11": [
+        0.9994779820107831,
+        1.5581693428954345e-06,
+        1.5581693428954345e-06,
+        0.0005189016505309956
+      ],
+      "p_A_single_error": 0.000520459819873891,
+      "p_B_single_error": 0.000520459819873891,
+      "p_either_subblock_output_error": 0.0010437634756524927,
+      "p_both_subblocks_any_error": 2.7250278106593687e-07,
+      "p_all_four_wrong": 2.6925892292379136e-07,
+      "p_both_first_outputs_wrong": 2.70878424103163e-07,
+      "covariance_of_output_error_bits": -1.0587911840678754e-22,
+      "accept_each_block": 0.9937904061807775
+    }
+  },
+  "perfect_pairing_count": 945,
+  "min_pairing_metrics": {
+    "pairs": [
+      [
+        0,
+        2
+      ],
+      [
+        1,
+        3
+      ],
+      [
+        4,
+        5
+      ],
+      [
+        6,
+        7
+      ],
+      [
+        8,
+        9
+      ]
+    ],
+    "accept_each_block": 0.9932760758784603,
+    "output_00_01_10_11": [
+      0.9999951495543237,
+      1.7747073586508666e-06,
+      1.7747073586508662e-06,
+      1.3010309590628972e-06
+    ],
+    "p_single_output_error": 3.0757383177137633e-06,
+    "two_independent_child_blocks": {
+      "accept_joint": 0.9865973629125129,
+      "accepted_joint_00_01_10_11": [
+        0.9999902991321742,
+        1.7746987505292322e-06,
+        1.7746987505292317e-06,
+        1.301024648482907e-06,
+        1.7746987505292322e-06,
+        3.1495862088495356e-12,
+        3.1495862088495348e-12,
+        2.308949216881518e-12,
+        1.7746987505292317e-06,
+        3.1495862088495348e-12,
+        3.1495862088495344e-12,
+        2.3089492168815173e-12,
+        1.301024648482907e-06,
+        2.308949216881518e-12,
+        2.3089492168815173e-12,
+        1.692681556440122e-12
+      ],
+      "output_A_00_01_10_11": [
+        0.9999951495543237,
+        1.7747073586508668e-06,
+        1.7747073586508664e-06,
+        1.301030959062897e-06
+      ],
+      "output_B_00_01_10_11": [
+        0.9999951495543237,
+        1.7747073586508668e-06,
+        1.7747073586508664e-06,
+        1.301030959062897e-06
+      ],
+      "p_A_single_error": 3.0757383177137633e-06,
+      "p_B_single_error": 3.0757383177137633e-06,
+      "p_either_subblock_output_error": 9.700867825812587e-06,
+      "p_both_subblocks_any_error": 2.3526823259364332e-11,
+      "p_all_four_wrong": 1.692681556440122e-12,
+      "p_both_first_outputs_wrong": 9.46016619905269e-12,
+      "covariance_of_output_error_bits": 0.0,
+      "accept_each_block": 0.9932760758784603
+    }
+  },
+  "max_pairing_metrics": {
+    "pairs": [
+      [
+        0,
+        1
+      ],
+      [
+        2,
+        4
+      ],
+      [
+        3,
+        5
+      ],
+      [
+        6,
+        8
+      ],
+      [
+        7,
+        9
+      ]
+    ],
+    "accept_each_block": 0.9958490219019984,
+    "output_00_01_10_11": [
+      0.9974129366476839,
+      6.937115377454407e-07,
+      6.937115377454408e-07,
+      0.002585675929240568
+    ],
+    "p_single_output_error": 0.0025863696407783135,
+    "two_independent_child_blocks": {
+      "accept_joint": 0.991715274423167,
+      "accepted_joint_00_01_10_11": [
+        0.9948325661921568,
+        6.919168620490606e-07,
+        6.919168620490607e-07,
+        0.002578986621803064,
+        6.919168620490606e-07,
+        4.81235697601144e-13,
+        4.812356976011441e-13,
+        1.7937132249848458e-09,
+        6.919168620490607e-07,
+        4.812356976011441e-13,
+        4.812356976011441e-13,
+        1.793713224984846e-09,
+        0.002578986621803064,
+        1.7937132249848458e-09,
+        1.793713224984846e-09,
+        6.6857200110540755e-06
+      ],
+      "output_A_00_01_10_11": [
+        0.9974129366476839,
+        6.937115377454406e-07,
+        6.937115377454407e-07,
+        0.0025856759292405677
+      ],
+      "output_B_00_01_10_11": [
+        0.9974129366476839,
+        6.937115377454406e-07,
+        6.937115377454407e-07,
+        0.0025856759292405677
+      ],
+      "p_A_single_error": 0.002586369640778313,
+      "p_B_single_error": 0.002586369640778313,
+      "p_either_subblock_output_error": 0.005167433807843236,
+      "p_both_subblocks_any_error": 6.692896788896805e-06,
+      "p_all_four_wrong": 6.6857200110540755e-06,
+      "p_both_first_outputs_wrong": 6.6893079187397424e-06,
+      "covariance_of_output_error_bits": 2.541098841762901e-21,
+      "accept_each_block": 0.9958490219019984
+    }
+  },
+  "limits": "Ideal gates, independent initial Y noise, exact conditional sibling law from the repaired first-round circuit; no inter-round gate noise, finite-population depletion or recursive global resource accounting. Rewiring siblings into a child block is a local extension, not the paper's prescribed partition."
+}

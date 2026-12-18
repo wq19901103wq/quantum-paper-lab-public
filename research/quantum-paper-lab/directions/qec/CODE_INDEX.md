@@ -11320,6 +11320,62 @@ Endpoint image on [0, 1/2]; monotonicity established in report.
 
 
 
+## [mek_siblings.py](scripts/mek_siblings.py)
+
+Two-round joint-output MEK sibling-block enumeration (Python stdlib only).
+
+### `categories(values)`
+
+Unnormalised [00,01,10,11] from accepted first/second/either events.
+
+### `responses()`
+
+
+
+### `first_pair_distribution(p)`
+
+
+
+### `shared_parents(pair, table)`
+
+Contract the two responses with a product of sibling-pair laws.
+
+### `pairings(items)`
+
+
+
+### `summarize(joint)`
+
+
+
+### `paired_block(pair_probs, pairs)`
+
+One 10-input block with five sibling pairs among its input positions.
+
+### `two_block_result(single, accept)`
+
+
+
+### `independent_block(pin)`
+
+
+
+### `build()`
+
+
+
+### `build.pair_record(item)`
+
+
+
+### `build.hit(x)`
+
+
+
+### `main()`
+
+
+
 ## [mek_switches.py](scripts/mek_switches.py)
 
 Offline Fig.7 inversion, interval sensitivity and Table I comparison.
