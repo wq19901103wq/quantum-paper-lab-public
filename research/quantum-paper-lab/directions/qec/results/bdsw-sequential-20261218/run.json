@@ -1,0 +1,51 @@
+{
+  "experiment": {
+    "id": "qec-bdsw-sequential",
+    "direction": "qec",
+    "environment": ".venv",
+    "script": "scripts/bdsw_sequential.py",
+    "scope": "按第 6.3 节逐门随机搜索五对纠错电路，核对两项最优成本、恰好命中次数与每个代表的物理恢复。"
+  },
+  "date": "2026-12-18",
+  "status": "passed",
+  "status_scope": "execution",
+  "exit_code": 0,
+  "paper_id": "arxiv:quant-ph/9604024",
+  "paper_reproduced": false,
+  "scope": "按第 6.3 节逐门随机搜索五对纠错电路，核对两项最优成本、恰好命中次数与每个代表的物理恢复。",
+  "result": "论文最短为 11 步含 6 个 BXOR。无上限批 262144 次选出 14/6，差 +3/0。16 步截断批 2³¹ 次有 60 次恰为 11/6，选出 9/6，差 −2/0。73 个代表按表 1 均恢复 16/16。",
+  "limitations": "未公布作者的预算、分布、并列规则及 11/6 门序。截断批不代表无限步搜索，式 (73) 的反向标签只恢复 6 或 10 个输入。",
+  "python": "3.11.15",
+  "dependencies": "Python 3.11, NumPy 1.26.4, C++17 with __uint128_t for simulation and tests",
+  "command": [
+    "python3",
+    "-B",
+    "scripts/bdsw_sequential.py",
+    "--output",
+    "replay/bdsw-sequential/metrics.json"
+  ],
+  "test_command": [
+    "python3",
+    "-B",
+    "-m",
+    "unittest",
+    "discover",
+    "-s",
+    "tests",
+    "-p",
+    "test_bdsw_sequential.py"
+  ],
+  "reproduction_guide": "BDSW_SEQUENTIAL_COMPARISON.md",
+  "sha256": {
+    "scripts/bdsw_sequential.py": "238299e5da313b308fdf06cc0d9d6429e996f387d0268b15416de3178d3c11a7",
+    "tests/test_bdsw_sequential.py": "5eff8dafd26ffa2071950197c00aa4781ee3b28070c8f027b55673ba66b57766",
+    "results/bdsw-sequential-20261218/blocks.json": "762901648c93bb82e79b9b340de78f40f935353eaea0fe23b80044fdb313b5b1",
+    "results/bdsw-sequential-20261218/comparison.csv": "c4bb753e5dd1413c72753632cdb9dc983d85659a9c50bbcc007d1adbb477488c",
+    "results/bdsw-sequential-20261218/metrics.json": "8770a305f35a0850e563da7656fef5b5911b2f2bb583e7547431b7d4ef2b7d11",
+    "results/bdsw-sequential-20261218/protocol.md": "5040cba5da4af58c9be1a49ef6149753aaa9cdc88aa1f0b02d5005b4d7a8d5ab",
+    "scripts/bdsw_sequential.cpp": "568bfea0496e11ca179d5f8fe9c0004be0fda14a4740b8cc406b0aca65962fdb",
+    "scripts/bdsw_search.py": "dcd0b10d7c720f27b8a05a8e7d042a4524bd2a1c616f9d40700e626c1489a3d8",
+    "scripts/bdsw_codewords.py": "fc88f8ae7de9f9113deb9defd3005d744d1aa6a6bbc9e17b8c075b8d51676c01",
+    "scripts/bdsw_five.py": "6e557c83573f5f502c8e167c244a70b0b6f0e4cc31723b5dc84dcc6024072630"
+  }
+}

@@ -2125,6 +2125,50 @@ Z means physical Z here (as in Table 1). Keep both recovery conventions.
 
 
 
+## [bdsw_sequential.py](scripts/bdsw_sequential.py)
+
+BDSW §6.3 sequential trial search and verification of the first successes.
+
+### `build(exe)`
+
+
+
+### `sample(exe, seed, start, n, limit)`
+
+
+
+### `check_block(b, seed, start, n, limit)`
+
+
+
+### `simulate(folder, workers)`
+
+
+
+### `gates_for(seed, trial, limit, depth)`
+
+Independent Python reconstruction of an individual counter stream.
+
+### `compact(b)`
+
+
+
+### `archive(folder)`
+
+
+
+### `verify(seed, limit, d, c, i)`
+
+
+
+### `evaluate(data)`
+
+
+
+### `main()`
+
+
+
 ## [bdsw_sharing.py](scripts/bdsw_sharing.py)
 
 BDSW Fig.12: exact density matrices and finite balanced label ensembles.

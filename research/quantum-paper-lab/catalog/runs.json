@@ -3354,6 +3354,16 @@
       "paper_reproduced": false
     },
     {
+      "id": "qec-bdsw-sequential",
+      "direction": "qec",
+      "title": "BDSW 五对纠错的逐门随机搜索",
+      "summary": "论文最短为 11 步含 6 个 BXOR。无上限批 262144 次选出 14/6，差 +3/0。16 步截断批 2³¹ 次有 60 次恰为 11/6，选出 9/6，差 −2/0。73 个代表按表 1 均恢复 16/16。",
+      "limitations": "未公布作者的预算、分布、并列规则及 11/6 门序。截断批不代表无限步搜索，式 (73) 的反向标签只恢复 6 或 10 个输入。",
+      "metrics_path": "directions/qec/results/bdsw-sequential-20261218/metrics.json",
+      "run_path": "directions/qec/results/bdsw-sequential-20261218/run.json",
+      "paper_reproduced": false
+    },
+    {
       "id": "qec-bdsw-sharing",
       "direction": "qec",
       "title": "BDSW 图 12 的三方共享",

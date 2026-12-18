@@ -1805,6 +1805,13 @@
       "scope": "数值最小化四态制备成本，按两种目标搜索五对纠错电路，逐码字、逐错误对核对恢复条件。"
     },
     {
+      "id": "qec-bdsw-sequential",
+      "direction": "qec",
+      "environment": ".venv",
+      "script": "scripts/bdsw_sequential.py",
+      "scope": "按第 6.3 节逐门随机搜索五对纠错电路，核对两项最优成本、恰好命中次数与每个代表的物理恢复。"
+    },
+    {
       "id": "qec-bdsw-sharing",
       "direction": "qec",
       "environment": "../control/.deps/bk98",

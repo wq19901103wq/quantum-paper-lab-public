@@ -8246,6 +8246,17 @@
         "noise-qec",
         "reproduction-methods"
       ]
+    },
+    {
+      "id": "bdsw-sequential-comparison",
+      "path": "directions/qec/BDSW_SEQUENTIAL_COMPARISON.md",
+      "title": "BDSW 五对纠错的逐门随机搜索",
+      "category": "implementation",
+      "summary": "按第 6.3 节逐门随机搜索五对纠错电路，核对两项最优成本、恰好命中次数与每个代表的物理恢复。",
+      "topic_ids": [
+        "noise-qec",
+        "reproduction-methods"
+      ]
     }
   ],
   "search_goal_groups": [
@@ -12384,7 +12395,8 @@
         "colmenarez-layout-comparison",
         "graphqec-ranking-comparison",
         "smith-dual-axes-comparison",
-        "fern-table-print-comparison"
+        "fern-table-print-comparison",
+        "bdsw-sequential-comparison"
       ],
       "relations": [
         {
@@ -13651,6 +13663,11 @@
           "catalog": "runs",
           "id": "qec-fern-table-print",
           "reason": "表 III、IV 逐格印数与非自适应阈值，单列无穷级和抽样格。"
+        },
+        {
+          "catalog": "runs",
+          "id": "qec-bdsw-sequential",
+          "reason": "按第 6.3 节逐门随机搜索五对纠错电路，核对两项最优成本、恰好命中次数与每个代表的物理恢复。"
         }
       ]
     },
@@ -15523,7 +15540,8 @@
         "graphqec-ranking-comparison",
         "smith-dual-axes-comparison",
         "atomflow-decisions-comparison",
-        "fern-table-print-comparison"
+        "fern-table-print-comparison",
+        "bdsw-sequential-comparison"
       ],
       "relations": [
         {
@@ -17605,6 +17623,11 @@
           "catalog": "runs",
           "id": "qec-fern-table-print",
           "reason": "表 III、IV 逐格印数与非自适应阈值，单列无穷级和抽样格。"
+        },
+        {
+          "catalog": "runs",
+          "id": "qec-bdsw-sequential",
+          "reason": "按第 6.3 节逐门随机搜索五对纠错电路，核对两项最优成本、恰好命中次数与每个代表的物理恢复。"
         }
       ]
     },
@@ -35385,7 +35408,8 @@
         "bdsw-conventions-comparison",
         "bdsw-parity-comparison",
         "bdsw-five-link-comparison",
-        "bdsw-direct-comparison"
+        "bdsw-direct-comparison",
+        "bdsw-sequential-comparison"
       ],
       "version": "arXiv:quant-ph/9604024v2，1996-08-08",
       "reading_level": "selected-sections",
