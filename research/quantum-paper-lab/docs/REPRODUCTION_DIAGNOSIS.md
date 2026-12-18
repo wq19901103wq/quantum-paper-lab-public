@@ -1771,6 +1771,8 @@ Fern 与 Whaley 第 7 页用物理熵为 1 固定输入，再算 5 in 16 的逻�
 
 ## 同时核对多个约束
 
+**用重复画出的基线检查纵轴。** Yan 图 3a 的码距 9 主图使用对数刻度，0.5% 刻度下还有留白，插图使用线性刻度。各自定标后，两处及图 3b 均读为 0.64%。三次初始化共享同一选模集，图中基线也只算一批。 [原文对照](../directions/qec/YAN_FIGURE3_MWPM_COMPARISON.md) · [逐项差值](../directions/qec/results/yan-figure3-mwpm-20261218/comparison.csv)
+
 **用稳态的非对角元约束实际可测范围。** Boozer 两模仅按光子数放宽相干项时，99 点均有数学解。反幺正对称性约束了虚部，但实部可以非零。直接重算 97 个非零点的相干矩阵，最小特征值仍比原图高至少 0.00066593。改用任意无损偏振分析器也解释不了这些偏差。 [原文对照](../directions/control/BOOZER_MODE_SYMMETRY_COMPARISON.md) · [逐项差值](../directions/control/results/boozer-mode-symmetry-20261218/comparison.csv)
 
 **比较子样本与全样本时要固定均值再求最小方差。** AtomFlow 的五次数据标准差大于十次印数，仍不足以排除同批。剩余值相等时取得最小离差平方和，比较精确中心与印数窗口后结论不同。初稿的均值和标准差写成常量，已改为读取归档计算，并检查所有可行元组。 [原文对照](../directions/rearrangement/ATOMFLOW_TABLE_BOUNDS_COMPARISON.md) · [逐项差值](../directions/rearrangement/results/atomflow-table-bounds-20261218/comparison.csv)
