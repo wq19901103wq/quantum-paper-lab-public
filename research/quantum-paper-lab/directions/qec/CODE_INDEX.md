@@ -6555,6 +6555,42 @@ Trace preserving X-axis channels, including damping inside the disk.
 
 
 
+## [fern_css_signs.py](scripts/fern_css_signs.py)
+
+Directional fourth-order boundary coefficients for Fern's CSS row map.
+
+### `g(a, b, c, d)`
+
+
+
+### `step(v)`
+
+
+
+### `constants()`
+
+
+
+### `patterns(direction)`
+
+
+
+### `boundary(xc, e, direction, depth=5)`
+
+
+
+### `boundary.margin(C)`
+
+
+
+### `coefficient_formula(xc, k, v)`
+
+
+
+### `calculate()`
+
+
+
 ## [fern_depol_depth.py](scripts/fern_depol_depth.py)
 
 Recombine independent sibling pools for the 5 in 56 depolarizing threshold.
