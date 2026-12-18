@@ -38,6 +38,8 @@
 
 ## 公式吻合后怎样查原图差距
 
+**Braunstein 与 Kimble 图 2b 的中心不能区别高度缩放和坐标换元。** 两种处理都给 −0.26921，接近原图 −0.270。只乘高度会把积分改成 1.22072，带面积因子的换元维持积分为 1，却有 804 个双向距离超差。把两者当作同一种修正会误判。按式 (8) 保留归一化，量子和经典保真度通过，中心和轮廓仍未通过。 [原文对照](../directions/control/BK_KERNEL_COMPARISON.md) · [逐项差值](../directions/control/results/bk-kernel-20261219/comparison.csv)
+
 **把插图驱动作为独立输入。** Cirac 图 2 的插图符合耦合模值，但直接用模值驱动会遗漏负号对应的相位。补回理论符号后末态接近 1，三条布居仍未通过。用振幅斜率约束布居过零点的插值误差，连同横纵量化仍不足 0.000459，无法解释 0.01029 的偏差。该结论不排除未知相位或积分误差。 [原文对照](../directions/control/CIRAC_PULSES_COMPARISON.md) · [逐项差值](../directions/control/results/cirac-pulses-20261218/comparison.csv)
 
 - [Kimble 图 4](../directions/control/QND_SOURCE_COMPARISON.md)中，原程序按每条曲线最多 101 点抽样，部分文字误称全部顶点。回查源包发现虚线有 117 个顶点，已修正四份报告的措辞，保留原取点统计。GWINC 与解析式对六条路径的最大相对差小于 5×10⁻¹³，固定角的两个频带边界仍偏向中心。把振幅平方变成 K 的二次式，四个顶点就能排除任意常系数组合。去掉图框外末点也不能过 3%。

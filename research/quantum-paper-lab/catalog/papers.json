@@ -4508,16 +4508,18 @@
         "bk-noise-comparison",
         "bk-projection-comparison",
         "bk-scale-comparison",
-        "bk-view-comparison"
+        "bk-view-comparison",
+        "bk-kernel-comparison"
       ],
       "experiments": [
         "control-braunstein-kimble",
         "control-bk-noise",
         "control-bk-projection",
         "control-bk-scale",
-        "control-bk-view"
+        "control-bk-view",
+        "control-bk-kernel"
       ],
-      "implementation_summary": "部分复现。按论文条件独立仿真传态通道，正文两项保真度达标，图 2 轮廓仍有偏差。两项保真度与正文一致，图 2b 中心约为 −0.270，计算为 −0.22053。连续投影下输入轮廓的最大偏差为 9.76 像素，归一化输出为 68.99 像素，超过 12 像素容差。量子输出谷底需至少达到第 880 行，模型至多到 850.93 行，仍差 29.07 像素。原图输出与输入标尺比为 0.999575，按谷底得到 1.231119。",
+      "implementation_summary": "部分复现。按论文条件独立仿真传态通道，正文两项保真度达标，图 2 轮廓仍有偏差。两项保真度与正文一致，图 2b 中心约为 −0.270，计算为 −0.22053。连续投影下输入轮廓的最大偏差为 9.76 像素，归一化输出为 68.99 像素，超过 12 像素容差。量子输出谷底需至少达到第 880 行，模型至多到 850.93 行，仍差 29.07 像素。原图输出与输入标尺比为 0.999575，按谷底得到 1.231119。 量子、经典保真度 0.628458 和 0.248745 均通过。图 2b 归一化中心 −0.22053，较原图高 0.04947。只改纵轴能贴合轮廓，积分却变成 1.22072。",
       "reproduction_validation": {
         "paper_version": "Physical Review Letters 80, 869–872；1998-01-26 正式版",
         "data_split": "固定奇猫态，无训练、抽样、选模或后选择。",
