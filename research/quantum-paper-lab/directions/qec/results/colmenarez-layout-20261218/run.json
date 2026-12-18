@@ -1,0 +1,49 @@
+{
+  "experiment": {
+    "id": "qec-colmenarez-layout",
+    "direction": "qec",
+    "environment": ".venv",
+    "script": "scripts/colmenarez_layout.py",
+    "scope": "预印本图 5 与正式补图 S4 的加态布局差，沿用固定双批计数。"
+  },
+  "date": "2026-12-18",
+  "status": "passed",
+  "status_scope": "execution",
+  "exit_code": 0,
+  "paper_id": "arxiv:2601.05113",
+  "paper_reproduced": false,
+  "scope": "预印本图 5 与正式补图 S4 的加态布局差，沿用固定双批计数。",
+  "result": "加态 225 组中 178 组两布局均有图值，两版各 174 同向、3 反向、1 并列，布局差均在两侧原容差之和内。",
+  "limitations": "41 组缺两侧，6 组缺非旋转。两版共用样本，排序对照不覆盖逐点超差。",
+  "python": "3.11.15",
+  "dependencies": "Python standard library",
+  "command": [
+    "python3",
+    "-B",
+    "scripts/colmenarez_layout.py",
+    "--output",
+    "replay/colmenarez-layout/metrics.json"
+  ],
+  "test_command": [
+    "python3",
+    "-B",
+    "-m",
+    "unittest",
+    "discover",
+    "-s",
+    "tests",
+    "-p",
+    "test_colmenarez_layout.py"
+  ],
+  "reproduction_guide": "COLMENAREZ_LAYOUT_COMPARISON.md",
+  "sha256": {
+    "scripts/colmenarez_layout.py": "ce8fbe918d609e09c5104166e6301091b131729e7bce429030dda99a65bb1256",
+    "tests/test_colmenarez_layout.py": "1dde1b29dfadc1900c1f27fd91466fc3e9a7359de8668abc4182beb82817a27f",
+    "results/colmenarez-layout-20261218/comparison.csv": "557cf76014080b9f3e82756a2eced64235abb79771e622d27f816b194f5731a5",
+    "results/colmenarez-layout-20261218/metrics.json": "35be555d6d4647446e68cb5071953fb4c77307fdf8e788d2b6cfed93d444c3bb",
+    "results/colmenarez-layout-20261218/protocol.md": "d2c86ddf0793737576f79611d451be2b1fc5be9c91815a4d0af7dbb2feb81a23",
+    "results/colmenarez-plus-20261215/comparison.csv": "a0a46a8d7997f4a52b582adad9562af6d189d89170e2ecda4220a15414a134b2",
+    "results/colmenarez-exact-20261217/comparison.csv": "ae76503f9addd66ce1c35d42bcf7165bcef3c899f35cdf739e6d18afc978bb66",
+    "results/colmenarez-mirror-20261215/s4.csv": "582cdbbed75a4849129c8f8c8a3174a09bba25b309432f8e7472bed285eabc66"
+  }
+}
