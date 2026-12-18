@@ -2087,6 +2087,46 @@ x=κ′/κ，c=Δ/(Δ+iΓ/2)。激光相位和 Raman 失谐固定在无损设定
 
 
 
+## [cirac_pulses.py](scripts/cirac_pulses.py)
+
+Cirac et al. Fig. 2, s=kappa*t. No population data enter the drive.
+
+### `pulse(s)`
+
+
+
+### `interp(line, t)`
+
+
+
+### `drive(line, mode)`
+
+
+
+### `drive.u(t)`
+
+
+
+### `propagate(u, window=40)`
+
+
+
+### `gap(line, t, y)`
+
+
+
+### `compare(ref, values, writer, mode, name)`
+
+
+
+### `run(output)`
+
+
+
+### `run.crossing(p, r)`
+
+
+
 ## [cirac_transfer.py](scripts/cirac_transfer.py)
 
 Cirac 等 (1997) 图 2。由暗态设计脉冲，在两腔完整单激发空间前向传播。

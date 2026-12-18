@@ -443,6 +443,13 @@
       "scope": "用图 2 的脉冲传播单激发振幅，逐点比较图 3 并检查各通道的概率守恒。"
     },
     {
+      "id": "control-cirac-pulses",
+      "direction": "control",
+      "environment": ".deps/bk98",
+      "script": "scripts/cirac_pulses.py",
+      "scope": "从解析脉冲及图 2 插图分别预测三条布居，计算首谷取样误差界，并从原始矢量图重跑图 3 的损耗演化。"
+    },
+    {
       "id": "control-cirac-transfer",
       "direction": "control",
       "environment": ".deps/bk98",

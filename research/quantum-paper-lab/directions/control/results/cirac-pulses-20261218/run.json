@@ -1,0 +1,55 @@
+{
+  "experiment": {
+    "id": "control-cirac-pulses",
+    "direction": "control",
+    "environment": ".deps/bk98",
+    "script": "scripts/cirac_pulses.py",
+    "scope": "从解析脉冲及图 2 插图分别预测三条布居，计算首谷取样误差界，并从原始矢量图重跑图 3 的损耗演化。"
+  },
+  "date": "2026-12-19",
+  "status": "passed",
+  "status_scope": "execution",
+  "exit_code": 0,
+  "paper_id": "doi:10.1103/PhysRevLett.78.3221",
+  "paper_reproduced": false,
+  "scope": "从解析脉冲及图 2 插图分别预测三条布居，计算首谷取样误差界，并从原始矢量图重跑图 3 的损耗演化。",
+  "result": "图 2 耦合模值通过，插图补回符号后接收振幅为 0.999597，三条布居仍超差。首谷差 0.01029，绘图误差上界 0.000459。图 3 通过 3/150 点。",
+  "limitations": "首谷界限于实暗态和所述坐标量化。没有作者实际驱动、积分设置以及图 3 的统一成功率定义。",
+  "python": "3.11.15",
+  "dependencies": "Python 3.11 standard library",
+  "command": [
+    "python3",
+    "-B",
+    "scripts/cirac_pulses.py",
+    "--output",
+    "replay/cirac-pulses/metrics.json"
+  ],
+  "test_command": [
+    "python3",
+    "-B",
+    "-m",
+    "unittest",
+    "discover",
+    "-s",
+    "tests",
+    "-p",
+    "test_cirac_pulses.py"
+  ],
+  "reproduction_guide": "CIRAC_PULSES_COMPARISON.md",
+  "sha256": {
+    "scripts/cirac_pulses.py": "8b73e0617aee367d44f4dfff4465f64a0f2a85765b1259da17dd2a9ba23a1af8",
+    "tests/test_cirac_pulses.py": "c1ce0854ea726ce9943a2e09e3465f6698c741684c18ec59fb18891335916fcc",
+    "results/cirac-pulses-20261218/comparison.csv": "f8022ac0152e0b7a942e62db005d02670b73e0fdc4c6090eaff6a31ee02780ea",
+    "results/cirac-pulses-20261218/metrics.json": "59dd4dfd042252d6718ca0a36a2ff49f4aab608bec4c10c4331efc25b09f9eff",
+    "results/cirac-pulses-20261218/protocol.md": "cff9ac07c43c131e366a3baae76990e3ac53960377a59cf410ecb3a056568fd5",
+    "results/cirac-transfer-1997-20261213/comparison.csv": "fe94b2f79430363f8070730dd3dc28c1ec3b8649feeb206a135777419aab6f9c",
+    "results/cirac-loss-1997-20261214/comparison.csv": "9bc4ee09ecba4994e1f36a2a52b9e931bffd57eeaab96001d61a6acbb0392fe6",
+    "scripts/cirac_transfer.py": "c149072bbbe223d5598b5af3360e4c05eda45fa3c22c9039f1e178e1331659ab",
+    "scripts/cirac_loss.py": "103efd63150cff4c5366cf9f8da40b03c9f723a786cf654cc7e018c5bf2ea2c4"
+  },
+  "result_kind": "simulation",
+  "sources_sha256": {
+    "cirac.pdf": "46714ed7e95de60bf3cac893e5f1aae2f2a231ada61f2c3f83362a350efeb511",
+    "cirac.src": "490ddda62aecb0deda906849733358693a2fe20386ed97a92093fbc3634caace"
+  }
+}

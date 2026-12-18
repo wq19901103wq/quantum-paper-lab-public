@@ -1,6 +1,6 @@
 # 逐篇实现清单
 
-共 70 篇，743 项运行记录（含本地模拟与分析）；完整复现 6 篇。
+共 70 篇，744 项运行记录（含本地模拟与分析）；完整复现 6 篇。
 
 查跨方向的论文、方法和原文，可打开 [AI × 量子计算逐篇书目](docs/AI_QUANTUM_PAPERS.md)。本表按实现登记统计。
 
@@ -12,7 +12,7 @@
 | --- | ---: | --- |
 | [原子重排](directions/rearrangement/PAPERS.md) | 10 | 91 项运行记录；完整复现 0 篇 |
 | [成像、光镊生成与读出](directions/imaging-readout/PAPERS.md) | 7 | 48 项运行记录；完整复现 0 篇 |
-| [实验控制与自动优化](directions/control/PAPERS.md) | 28 | 242 项运行记录；完整复现 1 篇 |
+| [实验控制与自动优化](directions/control/PAPERS.md) | 28 | 243 项运行记录；完整复现 1 篇 |
 | [纠错与神经解码](directions/qec/PAPERS.md) | 23 | 349 项运行记录；完整复现 5 篇 |
 | [编译与调度](directions/compilation/PAPERS.md) | 2 | 13 项运行记录；完整复现 0 篇 |
 
@@ -89,6 +89,7 @@
 - [双腔传输图 3 的自发损耗](directions/control/results/cirac-flux-20261216/metrics.json)：按正文取等权投影仅通过 50/150 点。两种全线吻合的改法都需要秩二自发损耗。 限制：原文的单虚激发态只给出秩一损耗，不能把吻合归因于相位约定。
 - [腔间传输的输入态分布](directions/control/results/cirac-inputs-20261215/metrics.json)：等权输入吻合 50/150 点。两处读数分别要求平均激发占比至少为 0.93885、至多为 0.52366。 限制：在原演化与投影定义下，改变共同输入分布无法同时解释三条曲线。
 - [Cirac 等图 3 的有损腔间传输](directions/control/results/cirac-loss-1997-20261214/metrics.json)：按正文损耗演化，接收概率仅 3/150 点落在原图半线宽内。 限制：原文未写明图 3 的保真度定义。改变损耗约定的对照只用于诊断。
+- [Cirac 等腔间态传输 · 插图能否预测图 2？](directions/control/results/cirac-pulses-20261218/metrics.json)：图 2 耦合模值通过，插图补回符号后接收振幅为 0.999597，三条布居仍超差。首谷差 0.01029，绘图误差上界 0.000459。图 3 通过 3/150 点。 限制：首谷界限于实暗态和所述坐标量化。没有作者实际驱动、积分设置以及图 3 的统一成功率定义。
 - [Cirac 等双腔传态的接收振幅与图 2 的占据曲线](directions/control/results/cirac-transfer-1997-20261213/metrics.json)：接收振幅 0.9999999999999998，累计泄漏 3.28×10⁻¹⁸。图 2 三条占据曲线同刻最大绝对差依次为 0.01438、0.01505、0.01758。 限制：式 (18) 与初值约束冲突，按暗态和归一化重推。允许横向偏差 0.030 后，三条占据曲线最大纵差仍超过 0.005。插图仅与耦合模值吻合。图 3 未覆盖。
 - [Duan 与 Kimble 图 2b 的条件保真度](directions/control/results/cpf-conditional-20261216/metrics.json)：三种衰减与两种指标共六种组合，均无法用同一输入分布解释五个点。 限制：原文的波形重叠算法仍待确认。
 - [光子门图 2 的旁路延迟](directions/control/results/cpf-delay-20261216/metrics.json)：两种保真度在 T=100 时均比允许上限至少高 0.00272。 限制：只覆盖既有频域模型和旁路延迟范围。

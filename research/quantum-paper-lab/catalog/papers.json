@@ -4582,7 +4582,8 @@
         "cirac-inputs-comparison",
         "cirac-channel-comparison",
         "cirac-branches-comparison",
-        "cirac-flux-comparison"
+        "cirac-flux-comparison",
+        "cirac-pulses-comparison"
       ],
       "experiments": [
         "control-cirac-transfer",
@@ -4590,9 +4591,10 @@
         "control-cirac-inputs",
         "control-cirac-channel",
         "control-cirac-branches",
-        "control-cirac-flux"
+        "control-cirac-flux",
+        "control-cirac-pulses"
       ],
-      "implementation_summary": "部分复现。理想传输末态符合式 (10)，图 2 中三条占据曲线超差。按正文损耗演化，接收概率仅 3/150 点落在原图半线宽内。等权输入吻合 50/150 点。两处读数分别要求平均激发占比至少为 0.93885、至多为 0.52366。等权输入和 Haar 平均各通过 1/150 点。相同输入分布下最大绝对误差至少约 0.04413，原容差 0.00201。即使每点可独立改变返回率，最大保真度误差也至少为 0.02845，约为半线宽的 14.14 倍。按正文取等权投影仅通过 50/150 点。两种全线吻合的改法都需要秩二自发损耗。",
+      "implementation_summary": "部分复现。理想传输末态符合式 (10)，图 2 中三条占据曲线超差。按正文损耗演化，接收概率仅 3/150 点落在原图半线宽内。等权输入吻合 50/150 点。两处读数分别要求平均激发占比至少为 0.93885、至多为 0.52366。等权输入和 Haar 平均各通过 1/150 点。相同输入分布下最大绝对误差至少约 0.04413，原容差 0.00201。即使每点可独立改变返回率，最大保真度误差也至少为 0.02845，约为半线宽的 14.14 倍。按正文取等权投影仅通过 50/150 点。两种全线吻合的改法都需要秩二自发损耗。 图 2 耦合模值通过，插图补回符号后接收振幅为 0.999597，三条布居仍超差。首谷差 0.01029，绘图误差上界 0.000459。图 3 通过 3/150 点。",
       "reproduction_validation": {
         "paper_version": "Physical Review Letters 78, 3221–3224（1997-04-21 正式版）",
         "data_split": "单激发与真空分支，无训练、选模或后选择。",
