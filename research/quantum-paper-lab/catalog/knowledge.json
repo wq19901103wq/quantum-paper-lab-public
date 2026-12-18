@@ -7834,6 +7834,17 @@
         "reproduction-methods",
         "quantum-characterization"
       ]
+    },
+    {
+      "id": "atomflow-routing-comparison",
+      "path": "directions/rearrangement/ATOMFLOW_ROUTING_COMPARISON.md",
+      "title": "AtomFlow 图 7 固定动作的原子身份追踪与损失下界",
+      "category": "implementation",
+      "summary": "AtomFlow 图 7 两组固定动作的逐原子轨迹及全板剩余差异。",
+      "topic_ids": [
+        "rearrangement",
+        "reproduction-methods"
+      ]
     }
   ],
   "search_goal_groups": [
@@ -13241,7 +13252,8 @@
         "atommovr-scale-comparison",
         "atomflow-edges-comparison",
         "atomflow-arrivals-comparison",
-        "atomflow-clock-comparison"
+        "atomflow-clock-comparison",
+        "atomflow-routing-comparison"
       ],
       "relations": [
         {
@@ -13618,6 +13630,11 @@
           "catalog": "runs",
           "id": "rearrangement-atomflow-clock",
           "reason": "独立对照 AtomFlow 图 8 的固定读包周期、作者首尾估计和实际到达时刻，计算 109 项约束的完整交集。"
+        },
+        {
+          "catalog": "runs",
+          "id": "rearrangement-atomflow-routing",
+          "reason": "AtomFlow 图 7 两组固定动作的逐原子轨迹及全板剩余差异。"
         }
       ]
     },
@@ -14864,7 +14881,8 @@
         "shor-rate-brackets-comparison",
         "fujii-shared-settings-comparison",
         "birnbaum-quantization-comparison",
-        "w-product-points-comparison"
+        "w-product-points-comparison",
+        "atomflow-routing-comparison"
       ],
       "relations": [
         {
@@ -16761,6 +16779,11 @@
           "catalog": "runs",
           "id": "control-w-product-points",
           "reason": "Lougovski 图 11、12 完全可分混态 R 为 0.2 和 0.6 时的可行上界。"
+        },
+        {
+          "catalog": "runs",
+          "id": "rearrangement-atomflow-routing",
+          "reason": "AtomFlow 图 7 两组固定动作的逐原子轨迹及全板剩余差异。"
         }
       ]
     },

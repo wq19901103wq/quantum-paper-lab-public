@@ -1,6 +1,6 @@
 # 逐篇实现清单
 
-共 70 篇，658 项运行记录（含本地模拟与分析）；完整复现 5 篇。
+共 70 篇，659 项运行记录（含本地模拟与分析）；完整复现 5 篇。
 
 查跨方向的论文、方法和原文，可打开 [AI × 量子计算逐篇书目](docs/AI_QUANTUM_PAPERS.md)。本表按实现登记统计。
 
@@ -10,7 +10,7 @@
 
 | 方向 | 篇数 | 当前状态 |
 | --- | ---: | --- |
-| [原子重排](directions/rearrangement/PAPERS.md) | 10 | 86 项运行记录；完整复现 0 篇 |
+| [原子重排](directions/rearrangement/PAPERS.md) | 10 | 87 项运行记录；完整复现 0 篇 |
 | [成像、光镊生成与读出](directions/imaging-readout/PAPERS.md) | 7 | 48 项运行记录；完整复现 0 篇 |
 | [实验控制与自动优化](directions/control/PAPERS.md) | 28 | 226 项运行记录；完整复现 1 篇 |
 | [纠错与神经解码](directions/qec/PAPERS.md) | 23 | 285 项运行记录；完整复现 4 篇 |
@@ -610,6 +610,7 @@
 - [AtomFlow 图 8：固定读包间隔经快慢 FIFO 执行队列的对照](directions/rearrangement/results/atomflow-pacing-20261217/metrics.json)：图 8 固定读包间隔通过 107/109 个计分边界。第 11 条生成结束与快速执行开始同一时刻偏晚 1.025 像素。 限制：首条生成时刻为锚点。固定间隔来自作者工程注释，实到时间回放通过 109/109。未重建表 I 十次计时。
 - [AtomFlow 的 29 个原始包与 22 条显示动作](directions/rearrangement/results/atomflow-packets-20261217/metrics.json)：图 8 按固定读包间隔推算通过 21/22 个边界。图 7 内侧暂存使外围差异从 27 格降至 7 格。 限制：跨单元重建依赖相同序列假设，读包间隔来自修订版注释。表 I 的十次时序和图 7 外围未达标。
 - [AtomFlow 图 8 的队列等待与生成速度](directions/rearrangement/results/atomflow-queue-20261216/metrics.json)：图 8 执行边界 88/88 在一像素内。快速模型要把首条之后的生成速率提到 6.4604 倍才无等待。 限制：加速倍数为条件推算。五次公开计时不能代替表 I 十次。
+- [AtomFlow 图 7 固定动作的原子身份追踪与损失下界](directions/rearrangement/results/atomflow-routing-20261218/metrics.json)：图 7b 有 247 个原子，作者序列与内侧优先序列均为 252，差 +5。全板分别差 27、7 格，单靠删除至少仍差 11、1 格。 限制：中心均吻合。结论限于固定动作和沿途删除，未确定作者的外围搬运动作。
 - [AtomFlow 图 8 的搬运队列](directions/rearrangement/results/atomflow-timeline-20261215/metrics.json)：图 8 的 88 个执行边界与 22 个输入时刻均在 1 像素内。慢速无等待，快速等待 21 次。 限制：给定单次历史轨迹，未独立生成表 I 的十次平均或图 9 的资源曲线。
 - [AtomMovr 图 3 的目标规模](directions/rearrangement/results/atommovr-axis-20261216/metrics.json)：按公开 Notebook 的规模计算，原图 12 个读数均在同时 95% 区间内。按横轴目标数计算，12 个均在区间外。 限制：仍缺作图批次的初态和逐次下界，无法确定作者实际用的目标数。
 - [atommovr 图 2a 的寿命与无缺陷阵列规模](directions/rearrangement/results/atommovr-fig2a-20261210/metrics.json)：四种寿命、十一种目标规模各重新运行 500 次单轮重排。图 2a 中寿命为 10、100、1,000、10,000 秒时，50% 成功率对应的目标位点数按作者归档拟合为 242.6、887.4、3137.1、7225.0，本次为 247.1、892.8、3100.3、7013.7，差值为 +4.5、+5.4、-36.8、-211.3 个位点。10,000 秒的两项阈值均超出实测范围。 限制：使用公开 Notebook 的 BCv2，按原图从第二个规模起拟合。最长寿命的 50% 阈值超过最大目标 4,624 位点。

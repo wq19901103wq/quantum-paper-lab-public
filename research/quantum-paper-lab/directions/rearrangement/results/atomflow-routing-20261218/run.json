@@ -1,0 +1,49 @@
+{
+  "experiment": {
+    "id": "rearrangement-atomflow-routing",
+    "direction": "rearrangement",
+    "environment": "../control/.deps/bk98",
+    "script": "scripts/atomflow_routing.py",
+    "scope": "AtomFlow 图 7 两组固定动作的逐原子轨迹及全板剩余差异。"
+  },
+  "date": "2026-12-18",
+  "status": "passed",
+  "status_scope": "execution",
+  "exit_code": 0,
+  "paper_id": "arxiv:2607.11490",
+  "paper_reproduced": false,
+  "scope": "AtomFlow 图 7 两组固定动作的逐原子轨迹及全板剩余差异。",
+  "result": "图 7b 有 247 个原子，作者序列与内侧优先序列均为 252，差 +5。全板分别差 27、7 格，单靠删除至少仍差 11、1 格。",
+  "limitations": "中心均吻合。结论限于固定动作和沿途删除，未确定作者的外围搬运动作。",
+  "python": "3.11.15",
+  "dependencies": "Python standard library",
+  "command": [
+    "python3",
+    "-B",
+    "scripts/atomflow_routing.py",
+    "--output",
+    "replay/atomflow-routing/metrics.json"
+  ],
+  "test_command": [
+    "python3",
+    "-B",
+    "-m",
+    "unittest",
+    "discover",
+    "-s",
+    "tests",
+    "-p",
+    "test_atomflow_routing.py"
+  ],
+  "reproduction_guide": "ATOMFLOW_ROUTING_COMPARISON.md",
+  "sha256": {
+    "scripts/atomflow_routing.py": "ba5a307f511868fa00a6dc99e4427ea1afcb83c3f03f7fa691f39fb9b268bb3f",
+    "tests/test_atomflow_routing.py": "efd2f54ae1ce7f3bb599f80ba78bd41fb177106d51e09273f30b4bd68d2a9184",
+    "results/atomflow-routing-20261218/comparison.csv": "a084fef25316b93175475926874880f2de0b4d38dac4f66af03e72bf8c8ff910",
+    "results/atomflow-routing-20261218/metrics.json": "926ff4daa4a5020afce18318eb49c59b57e43350fc66523452432a3336eb7845",
+    "results/atomflow-routing-20261218/protocol.md": "4da47807df1a300003945713b0e6f0fc50b98339ca7871f0366972ee5a008389",
+    "scripts/atomflow_grid.py": "59ff3c4e1be5773a93d65ae020579a4a4b1430a1766187acbfc1fa17e6489f3c",
+    "results/atomflow-grid-20261216/reference.json": "958509da61bd6723f3149454f4859954ee7c899c8a034b0e79c950cc2e8385fd",
+    "results/atomflow-packets-20261217/inner.json": "fb551d45ef89ec1c62423c4c5e9f05c0c9d6da5b07806f796e53a852982187eb"
+  }
+}
