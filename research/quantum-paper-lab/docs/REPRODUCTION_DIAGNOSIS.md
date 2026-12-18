@@ -56,6 +56,8 @@
 
 ## 分清配对数据、图上读数和可达范围
 
+**Colmenarez 的布局差要按完整网格找缺项。** 只查旋转侧读数会漏掉 41 组两侧都无图值的条件。改用 225 组网格后，另有 6 组缺非旋转。旧容差已含读图余量，以归档原容差相加核对，3 个反向点均未超限，额外余量只作敏感性分析。 [原文对照](../directions/qec/COLMENAREZ_LAYOUT_COMPARISON.md) · [逐项差值](../directions/qec/results/colmenarez-layout-20261218/comparison.csv)
+
 **判定两种解码器是否等价时，逐次配对并交叉替换边权与顺序。** S4 两图端点和逻辑标记相同，161 条边中有 22 条权重改变。换顺序没有翻转预测，码距 11 索引 5 改权重后净少 7 个错误，实际有 13 次改对、6 次改错。总数之差会漏掉这两类相反的变化。 [原文对照](../directions/qec/COLMENAREZ_DEM_COMPARISON.md) · [逐项差值](../directions/qec/results/colmenarez-dem-20261218/comparison.csv)
 
 **同一基线重复出现在几个面板时，先核对读数再去重。** 初稿按条件写入字典会覆盖旧值。补图 S4 的 487 个标记有 125 个重复，逐项核对后保留 362 个条件。若按偏差追加过采样，另用固定预算算码距比，避免混合分母。 [原文对照](../directions/qec/COLMENAREZ_DISTANCE_COMPARISON.md) · [逐项差值](../directions/qec/results/colmenarez-distance-20261218/comparison.csv)

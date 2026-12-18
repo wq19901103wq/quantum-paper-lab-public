@@ -4317,6 +4317,46 @@ tolerance 3*sqrt(h^2 + q(1-q)/N) + 0.002*q with fresh seeds.
 
 
 
+## [colmenarez_layout.py](scripts/colmenarez_layout.py)
+
+Paired rotated/unrotated layout differences for fixed Colmenarez |+> counts.
+
+### `read(path)`
+
+
+
+### `key(r)`
+
+
+
+### `readings()`
+
+
+
+### `unique_readings(rows)`
+
+
+
+### `tolerance(q, h, n)`
+
+
+
+### `ordering(delta)`
+
+
+
+### `compare()`
+
+
+
+### `summarize(rows)`
+
+
+
+### `main()`
+
+
+
 ## [colmenarez_me_d11_check.py](scripts/colmenarez_me_d11_check.py)
 
 Offline audit of the persistent Colmenarez S4 rotated-ME d=11 deviation.
