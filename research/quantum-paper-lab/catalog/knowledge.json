@@ -8626,6 +8626,17 @@
         "rearrangement",
         "reproduction-methods"
       ]
+    },
+    {
+      "id": "fujii-random-narma-comparison",
+      "path": "directions/control/FUJII_RANDOM_NARMA_COMPARISON.md",
+      "title": "Fujii 图 12 的随机输入与五自旋量子储备池",
+      "category": "implementation",
+      "summary": "图 12 五自旋随机输入预测，20 个系统、五个 NARMA 任务、八种间隔、六种虚拟节点数，另算 LR 和 500 个 ESN。",
+      "topic_ids": [
+        "quantum-machine-learning",
+        "reproduction-methods"
+      ]
     }
   ],
   "search_goal_groups": [
@@ -11707,7 +11718,8 @@
         "fujii-error-bars-comparison",
         "fujii-shared-settings-comparison",
         "fujii-narma-lr-comparison",
-        "fujii-virtual-gain-comparison"
+        "fujii-virtual-gain-comparison",
+        "fujii-random-narma-comparison"
       ],
       "relations": [
         {
@@ -11804,6 +11816,11 @@
           "catalog": "runs",
           "id": "control-fujii-virtual-gain",
           "reason": "图 8 固定时间间隔和自旋数，比较虚节点从 1 增至 50 的容量变化及相邻方向。"
+        },
+        {
+          "catalog": "runs",
+          "id": "control-fujii-random-narma",
+          "reason": "图 12 五自旋随机输入预测，20 个系统、五个 NARMA 任务、八种间隔、六种虚拟节点数，另算 LR 和 500 个 ESN。"
         }
       ]
     },
@@ -16129,7 +16146,8 @@
         "yan-figure3-mwpm-comparison",
         "zen-layout-hulls-comparison",
         "colmenarez-bridge-rate-comparison",
-        "atomflow-table-steps-comparison"
+        "atomflow-table-steps-comparison",
+        "fujii-random-narma-comparison"
       ],
       "relations": [
         {
@@ -18381,6 +18399,11 @@
           "catalog": "runs",
           "id": "rearrangement-atomflow-table-steps",
           "reason": "表 I 公开五次计时与十次总时延、重排和每步印数的联合可行性。"
+        },
+        {
+          "catalog": "runs",
+          "id": "control-fujii-random-narma",
+          "reason": "图 12 五自旋随机输入预测，20 个系统、五个 NARMA 任务、八种间隔、六种虚拟节点数，另算 LR 和 500 个 ESN。"
         }
       ]
     },
@@ -35443,7 +35466,8 @@
         "fujii-error-bars-comparison",
         "fujii-shared-settings-comparison",
         "fujii-narma-lr-comparison",
-        "fujii-virtual-gain-comparison"
+        "fujii-virtual-gain-comparison",
+        "fujii-random-narma-comparison"
       ],
       "reading_file": {
         "role": "main",

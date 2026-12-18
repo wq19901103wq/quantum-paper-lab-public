@@ -4895,6 +4895,66 @@ Solve |mean(y-wz)-paper| <= allowance + 3*combined_SE(w).
 
 
 
+## [fujii_random_narma.py](scripts/fujii_random_narma.py)
+
+Fujii & Nakajima Fig. 12. White inputs in the five-spin quantum reservoir.
+
+### `readouts(h, u, tau, washout=1000)`
+
+Keep just the last four spins. Contract the three input terms separately.
+
+### `readouts.observable(x, y)`
+
+
+
+### `readouts.expect(e)`
+
+
+
+### `nmse(x, y)`
+
+
+
+### `signal(seed=INPUT)`
+
+
+
+### `esn_states(s, w, win, radii=RADII)`
+
+
+
+### `simulate_baselines()`
+
+
+
+### `simulate()`
+
+
+
+### `extract(svg)`
+
+Read curves, standard deviations and baselines from Poppler's page-15 SVG.
+
+### `extract.lines(e)`
+
+
+
+### `compare(ref, trials)`
+
+
+
+### `compare_baselines(ref, baselines)`
+
+
+
+### `main()`
+
+
+
+### `main.save(f, v)`
+
+
+
 ## [fujii_reservoir_capacity.py](scripts/fujii_reservoir_capacity.py)
 
 Independent simulation of Fujii & Nakajima, arXiv:1602.08159v2, Fig. 5 left.
