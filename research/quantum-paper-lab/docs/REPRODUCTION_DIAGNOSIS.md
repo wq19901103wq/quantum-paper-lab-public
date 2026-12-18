@@ -437,6 +437,8 @@ NARMA 目标用原信号递推，只对注入的量子态另作缩放。按式 (
 
 ## 密集编码的容量交点
 
+**用第二个交点检验第一处的近似换算。** 以压缩量求根，计数光子数仍比印数下界低 0.000014238171。将两处压缩量都先保留四位小数，能解释第一处的 1.884，却把第二处的精确光子数 1 变成 0.999981567。两处回代的容量差分别为 +0.00006675 和 −0.00000614 nat/次，均超出 10⁻⁹。计算使用未舍入根，显示结果与物理结果分列。 [原文对照](../directions/control/DENSE_CROSSINGS_COMPARISON.md) · [逐项差值](../directions/control/results/dense-crossings-20261218/comparison.csv)
+
 先用导数符号证明正根唯一，再用有余项上界的对数区间判根。将光子数、压缩参数和 dB 的舍入区间都映回同一个未舍入的光子数。共同区间从 1.8835 开始，严格高于真根。零拍交点 n=1 仍按原 10⁻⁹ 容差核对，并且满足精确等式。[原文对照](../directions/control/DENSE_BOUNDS_COMPARISON.md) · [逐项结果](../directions/control/results/dense-bounds-20261215/comparison.csv)
 
 ## 图 9b 的故障阶数
