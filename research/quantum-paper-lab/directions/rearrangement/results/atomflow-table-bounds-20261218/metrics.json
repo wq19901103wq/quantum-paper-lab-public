@@ -1,0 +1,153 @@
+{
+  "scope": "mathematical subset hypothesis only; no pooling or imputation",
+  "public_five_ms": [
+    25.9,
+    25.1,
+    25.4,
+    25.4,
+    25.4
+  ],
+  "public_five_mean_ms": 25.440000000000005,
+  "public_five_population_sd_ms": 0.25768197453450176,
+  "public_five_sample_sd_ms": 0.28809720581775783,
+  "paper_table_i_printed_ms": {
+    "mean": 25.3,
+    "sd": 0.2,
+    "n": 10
+  },
+  "exact_center_continuous_minimum": {
+    "population": {
+      "missing_mean_ms": 25.159999999999997,
+      "minimum_sd_ms": 0.22978250586152152,
+      "paper_center_feasible": false
+    },
+    "sample": {
+      "missing_mean_ms": 25.159999999999997,
+      "minimum_sd_ms": 0.24221202832779973,
+      "paper_center_feasible": false
+    }
+  },
+  "half_unit_windows": {
+    "mean_ms": [
+      25.25,
+      25.35
+    ],
+    "sd_ms": [
+      0.15,
+      0.25
+    ],
+    "upper_open": true,
+    "minimum_variance_feasible_mean_ms": {
+      "population": [
+        25.268827572313768,
+        25.35
+      ],
+      "sample": [
+        25.288177735493115,
+        25.35
+      ]
+    }
+  },
+  "grid_0_1ms_strict_non_decreasing_completions": {
+    "population": {
+      "count": 82,
+      "min_missing_ms": [
+        24.9,
+        25.0,
+        25.1,
+        25.1,
+        25.1
+      ],
+      "max_missing_ms": [
+        25.2,
+        25.3,
+        25.4,
+        25.4,
+        25.6
+      ],
+      "lexicographic_examples_ms": [
+        [
+          24.9,
+          25.2,
+          25.2,
+          25.2,
+          25.3
+        ],
+        [
+          24.9,
+          25.2,
+          25.2,
+          25.3,
+          25.3
+        ],
+        [
+          25.2,
+          25.2,
+          25.2,
+          25.2,
+          25.4
+        ],
+        [
+          25.2,
+          25.2,
+          25.2,
+          25.3,
+          25.3
+        ]
+      ]
+    },
+    "sample": {
+      "count": 36,
+      "min_missing_ms": [
+        25.0,
+        25.1,
+        25.1,
+        25.2,
+        25.2
+      ],
+      "max_missing_ms": [
+        25.2,
+        25.3,
+        25.3,
+        25.4,
+        25.5
+      ],
+      "lexicographic_examples_ms": [
+        [
+          25.0,
+          25.1,
+          25.3,
+          25.3,
+          25.3
+        ],
+        [
+          25.0,
+          25.1,
+          25.3,
+          25.3,
+          25.4
+        ],
+        [
+          25.2,
+          25.2,
+          25.2,
+          25.2,
+          25.4
+        ],
+        [
+          25.2,
+          25.2,
+          25.2,
+          25.3,
+          25.3
+        ]
+      ]
+    }
+  },
+  "grid_boundary_proof": "Mean bound yields total tenths 2525..2534 and mean in [252.5,253.4] tenths. With SD<0.25, each value is within sqrt(10*6.25)<8 tenths of the mean, so unknown ticks must lie in 245..261; enumeration uses the conservative superset 244..262. combinations_with_replacement covers every sorted tuple. Variance is ss_num/(1000*den) ms², where ss_num=10*sum(x²)-sum(x)²; integer bounds implement 0.15<=SD<0.25.",
+  "limitations": [
+    "No raw ten Table I measurements are available.",
+    "Five values may not be the same trial batch as Table I.",
+    "Grid counts are conditional mathematical completions, not additional measurements."
+  ]
+}

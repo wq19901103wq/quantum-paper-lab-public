@@ -8479,6 +8479,17 @@
         "quantum-networks",
         "reproduction-methods"
       ]
+    },
+    {
+      "id": "atomflow-table-bounds-comparison",
+      "path": "directions/rearrangement/ATOMFLOW_TABLE_BOUNDS_COMPARISON.md",
+      "title": "AtomFlow 表 I 十次统计量的子集可行性",
+      "category": "implementation",
+      "summary": "表 I 十次总时延与五次作者公开记录的离线约束。",
+      "topic_ids": [
+        "rearrangement",
+        "reproduction-methods"
+      ]
     }
   ],
   "search_goal_groups": [
@@ -14189,7 +14200,8 @@
         "atomflow-clock-comparison",
         "atomflow-routing-comparison",
         "atomflow-decisions-comparison",
-        "atomflow-storage-comparison"
+        "atomflow-storage-comparison",
+        "atomflow-table-bounds-comparison"
       ],
       "relations": [
         {
@@ -14581,6 +14593,11 @@
           "catalog": "runs",
           "id": "rearrangement-atomflow-storage",
           "reason": "按各行实际侧边原子数遍历 8! 种共用列顺序，分别检验图 7b 与作者仿真。"
+        },
+        {
+          "catalog": "runs",
+          "id": "rearrangement-atomflow-table-bounds",
+          "reason": "表 I 十次总时延与五次作者公开记录的离线约束。"
         }
       ]
     },
@@ -15885,7 +15902,8 @@
         "colmenarez-crossings-comparison",
         "mek-joint-bound-comparison",
         "fern-limit-comparison",
-        "duan-polarization-bias-comparison"
+        "duan-polarization-bias-comparison",
+        "atomflow-table-bounds-comparison"
       ],
       "relations": [
         {
@@ -18072,6 +18090,11 @@
           "catalog": "runs",
           "id": "control-duan-polarization-bias",
           "reason": "正文五原子和十原子例的成功概率与平均尝试次数，偏振独立且允许不均衡。"
+        },
+        {
+          "catalog": "runs",
+          "id": "rearrangement-atomflow-table-bounds",
+          "reason": "表 I 十次总时延与五次作者公开记录的离线约束。"
         }
       ]
     },
