@@ -413,6 +413,34 @@ Bounds for whether AtomFlow's public five timings could be a subset of Table I.
 
 
 
+## [atomflow_table_steps.py](scripts/atomflow_table_steps.py)
+
+Exact conditional 0.1 ms grid diagnosis for AtomFlow Table I timings.
+
+### `window(center, quantum)`
+
+
+
+### `summary(full_ticks, ddof)`
+
+
+
+### `enumerate_grid(route, ddof)`
+
+
+
+### `describe(rows)`
+
+
+
+### `run()`
+
+
+
+### `main()`
+
+
+
 ## [atomflow_timeline.py](scripts/atomflow_timeline.py)
 
 Replay AtomFlow Fig. 8 from saved author outputs, without running notebook code.

@@ -1,6 +1,6 @@
 # 逐篇实现清单
 
-共 70 篇，728 项运行记录（含本地模拟与分析）；完整复现 5 篇。
+共 70 篇，729 项运行记录（含本地模拟与分析）；完整复现 5 篇。
 
 查跨方向的论文、方法和原文，可打开 [AI × 量子计算逐篇书目](docs/AI_QUANTUM_PAPERS.md)。本表按实现登记统计。
 
@@ -10,7 +10,7 @@
 
 | 方向 | 篇数 | 当前状态 |
 | --- | ---: | --- |
-| [原子重排](directions/rearrangement/PAPERS.md) | 10 | 90 项运行记录；完整复现 0 篇 |
+| [原子重排](directions/rearrangement/PAPERS.md) | 10 | 91 项运行记录；完整复现 0 篇 |
 | [成像、光镊生成与读出](directions/imaging-readout/PAPERS.md) | 7 | 48 项运行记录；完整复现 0 篇 |
 | [实验控制与自动优化](directions/control/PAPERS.md) | 28 | 237 项运行记录；完整复现 1 篇 |
 | [纠错与神经解码](directions/qec/PAPERS.md) | 23 | 340 项运行记录；完整复现 4 篇 |
@@ -680,6 +680,7 @@
 - [AtomFlow 图 7 固定动作的原子身份追踪与损失下界](directions/rearrangement/results/atomflow-routing-20261218/metrics.json)：图 7b 有 247 个原子，作者序列与内侧优先序列均为 252，差 +5。全板分别差 27、7 格，单靠删除至少仍差 11、1 格。 限制：中心均吻合。结论限于固定动作和沿途删除，未确定作者的外围搬运动作。
 - [AtomFlow 图 7b 侧边暂存是否共用固定优先序](directions/rearrangement/results/atomflow-storage-20261218/metrics.json)：保持各自逐行占据数时，40320 种共用顺序中，原图最少差 4 格，作者输出可零差重建。全板原图 247 个，作者输出 252 个，差 +5，位置差 27 格。 限制：两边分别检验前缀假说。作者输出有 24 种可行次序，无法从终态认定真实调度。
 - [AtomFlow 表 I 十次统计量的子集可行性](directions/rearrangement/results/atomflow-table-bounds-20261218/metrics.json)：表 I 为 25.3±0.2 ms。公开五次均值 25.44 ms，高 0.14 ms。假设五次属于表 I，精确中心不可行，按末位窗口和 0.1 ms 刻度，总体及样本标准差各有 82 和 36 组非降补全。 限制：仅作公开记录离线分析，不能认定五次与原表同批，也未补造十次测量。
+- [AtomFlow 表 I：重排每步时延联合约束](directions/rearrangement/results/atomflow-table-steps-20261218/metrics.json)：原表每步 1.01 ms，五次按固定接口换算为 1.02 ms，差 +0.01 ms。按总体和样本标准差，先除后舍入时分别有 41、15 种可能，先舍入再除时有 82、36 种。 限制：公开计时离线分析。假定接口固定 0.6 ms、重排 22 步。无法确认五次与原表同批，可能组合不当作实测。
 - [AtomFlow 图 8 的搬运队列](directions/rearrangement/results/atomflow-timeline-20261215/metrics.json)：图 8 的 88 个执行边界与 22 个输入时刻均在 1 像素内。慢速无等待，快速等待 21 次。 限制：给定单次历史轨迹，未独立生成表 I 的十次平均或图 9 的资源曲线。
 - [AtomMovr 图 3 的目标规模](directions/rearrangement/results/atommovr-axis-20261216/metrics.json)：按公开 Notebook 的规模计算，原图 12 个读数均在同时 95% 区间内。按横轴目标数计算，12 个均在区间外。 限制：仍缺作图批次的初态和逐次下界，无法确定作者实际用的目标数。
 - [atommovr 图 2a 的寿命与无缺陷阵列规模](directions/rearrangement/results/atommovr-fig2a-20261210/metrics.json)：四种寿命、十一种目标规模各重新运行 500 次单轮重排。图 2a 中寿命为 10、100、1,000、10,000 秒时，50% 成功率对应的目标位点数按作者归档拟合为 242.6、887.4、3137.1、7225.0，本次为 247.1、892.8、3100.3、7013.7，差值为 +4.5、+5.4、-36.8、-211.3 个位点。10,000 秒的两项阈值均超出实测范围。 限制：使用公开 Notebook 的 BCv2，按原图从第二个规模起拟合。最长寿命的 50% 阈值超过最大目标 4,624 位点。
