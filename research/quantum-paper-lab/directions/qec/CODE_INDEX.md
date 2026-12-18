@@ -9126,6 +9126,46 @@ Show the original coordinates and the signed per-vertex residual.
 
 
 
+## [fern_two_resampled.py](scripts/fern_two_resampled.py)
+
+Two-Pauli channel, fixed 5 in 84 followed by eight levels of [[5,1,3]].
+
+### `source(reps=1)`
+
+
+
+### `build(exe, reps=1)`
+
+
+
+### `law(k, reps=1)`
+
+
+
+### `draw(exe, k, g, depth=8, reps=1)`
+
+
+
+### `validate(row, k, g, reps)`
+
+
+
+### `simulate(folder, workers, reps)`
+
+
+
+### `root(y)`
+
+
+
+### `stats(rows, reps)`
+
+
+
+### `main()`
+
+
+
 ## [fern_two_tail.py](scripts/fern_two_tail.py)
 
 Extended Fern--Whaley two-Pauli outer-length scan, using local stable routines.

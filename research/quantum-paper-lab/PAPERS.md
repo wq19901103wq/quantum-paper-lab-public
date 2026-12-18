@@ -1,6 +1,6 @@
 # 逐篇实现清单
 
-共 70 篇，710 项运行记录（含本地模拟与分析）；完整复现 5 篇。
+共 70 篇，711 项运行记录（含本地模拟与分析）；完整复现 5 篇。
 
 查跨方向的论文、方法和原文，可打开 [AI × 量子计算逐篇书目](docs/AI_QUANTUM_PAPERS.md)。本表按实现登记统计。
 
@@ -13,7 +13,7 @@
 | [原子重排](directions/rearrangement/PAPERS.md) | 10 | 89 项运行记录；完整复现 0 篇 |
 | [成像、光镊生成与读出](directions/imaging-readout/PAPERS.md) | 7 | 48 项运行记录；完整复现 0 篇 |
 | [实验控制与自动优化](directions/control/PAPERS.md) | 28 | 233 项运行记录；完整复现 1 篇 |
-| [纠错与神经解码](directions/qec/PAPERS.md) | 23 | 327 项运行记录；完整复现 4 篇 |
+| [纠错与神经解码](directions/qec/PAPERS.md) | 23 | 328 项运行记录；完整复现 4 篇 |
 | [编译与调度](directions/compilation/PAPERS.md) | 2 | 13 项运行记录；完整复现 0 篇 |
 
 状态分布：
@@ -479,6 +479,7 @@
 - [Fern 表 III 五比特码第三级的临界噪声](directions/qec/results/fern-third-20261217/metrics.json)：表 III 五比特码第三级为 6.298509244812%，原表 6.29850925%，低 5.1878164×10⁻⁹ 个百分点，略超差。 限制：第三级印数的舍入区间可排除。双重舍入和有限精度二分均可解释末位，作者实际算法未确认。
 - [Jesse Fern 第 IX 节五位码双 Pauli 高层阈值](directions/qec/results/fern-two-depths-20261218/metrics.json)：4,063,232 棵树得到 0.99319848 至 0.99335431 比特，比原文约 0.993 高 0.00019848 至 0.00035431。五级的差值及三倍标准误均小于 0.0005 比特。 限制：原文给的是极限近似值。第 3 至 7 级只判断有限深度，未推断无穷级。
 - [Fern 与 Whaley，双 Pauli 噪声下的级联码](directions/qec/results/fern-two-pauli-20261217/metrics.json)：表 VII 双 Pauli 列前三行均达标。5 in 74 的阈值为 11.394252141218%，图 4 通过 2/50 点。 限制：图 4 峰位一致，峰高与表 VII 相差约 18.83 个线宽。搜索范围限于外码长 51 至 100。
+- [Fern 与 Whaley 的双 Pauli 八级阈值](directions/qec/results/fern-two-resampled-20261218/metrics.json)：双 Pauli 八级原文为 11.40030%，固定外码长 84 得 11.40036280%，差 +0.00006280 个百分点。标准误为 0.00004224 个百分点，按合并误差及插值判据通过。 限制：原文只写约 84。此项只判固定长度的数值，退极化十级精度仍不足。
 - [Fern 与 Whaley 表 VII 双 Pauli 阈值：512 外码长复核](directions/qec/results/fern-two-tail-20261218/metrics.json)：表 VII 三行均通过。1 至 512 的最优外码长仍为 74，阈值 11.394252141218%，较印数高 1.22×10⁻⁹ 个百分点。 限制：没有排除 512 以上的长度。两层阈值不能确定追加五比特码后的多层下界，也未改变图 4 的逐点判定。
 - [Fern，非自适应级联的四项基线](directions/qec/results/fern-unoptimized-20261217/metrics.json)：表 III、IV 的四个未优化基线中三个达标。表 IV 五比特码算得 7.14780026554%，比原表高约 1.55439×10⁻⁸ 个百分点。 限制：表 IV 五比特码的原文取整区间整体仍收敛到恒等信道，差异原因未确认。
 - [Fern 与 Whaley 表 VII、VIII 的噪声上界](directions/qec/results/fern-upper-20261217/metrics.json)：表 VII、VIII 的 Upper 行共 6/6 格通过。含前三行，已计算的四行中阈值通过 10/12 格，物理熵通过 11/12 格。 限制：Lower 行仅做原文印数的熵换算，未完成多级蒙特卡洛仿真。理论上界不表示已有编码达到。

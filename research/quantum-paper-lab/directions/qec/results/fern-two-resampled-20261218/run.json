@@ -1,0 +1,56 @@
+{
+  "experiment": {
+    "id": "qec-fern-two-resampled",
+    "direction": "qec",
+    "environment": ".venv",
+    "script": "scripts/fern_two_resampled.py",
+    "scope": "第 7 页双 Pauli 下界，外码长固定为 84 后加八级五位码。"
+  },
+  "date": "2026-12-18",
+  "status": "passed",
+  "status_scope": "execution",
+  "exit_code": 0,
+  "paper_id": "arxiv:0708.1597",
+  "paper_reproduced": false,
+  "scope": "第 7 页双 Pauli 下界，外码长固定为 84 后加八级五位码。",
+  "result": "双 Pauli 八级原文为 11.40030%，固定外码长 84 得 11.40036280%，差 +0.00006280 个百分点。标准误为 0.00004224 个百分点，按合并误差及插值判据通过。",
+  "limitations": "原文只写约 84。此项只判固定长度的数值，退极化十级精度仍不足。",
+  "python": "3.11.15",
+  "dependencies": "Python 3.11 standard library for replay, C++17 for sampling and tests",
+  "command": [
+    "python3",
+    "-B",
+    "scripts/fern_two_resampled.py",
+    "--output",
+    "replay/fern-two-resampled/metrics.json"
+  ],
+  "test_command": [
+    "python3",
+    "-B",
+    "-m",
+    "unittest",
+    "discover",
+    "-s",
+    "tests",
+    "-p",
+    "test_fern_two_resampled.py"
+  ],
+  "reproduction_guide": "FERN_TWO_RESAMPLED_COMPARISON.md",
+  "sha256": {
+    "scripts/fern_two_resampled.py": "7066ceb3d3ee5520a94fd18e72fef5c10ef7c6b1c9c37827861899036851dd95",
+    "tests/test_fern_two_resampled.py": "505f8a9192ffa9a4a45330a845b5df284bbb4428abcba579e16099c4baaefb34",
+    "results/fern-two-resampled-20261218/comparison.csv": "1c77046522b5072f30cadfc8f1b1e46c57cd74b95fa0e0d6c1b6b2ea28cd9292",
+    "results/fern-two-resampled-20261218/expanded_batches.json": "e0e36edebcc8a4181f0f16169d8a03ebaf0dcd52d0a5e2de5ba3e6d2cd12fa28",
+    "results/fern-two-resampled-20261218/metrics.json": "b1baf713c2270a8984d32e49686162b7151b9312243ce3269dcd107de3cac178",
+    "results/fern-two-resampled-20261218/pilot_batches.json": "aab903255a48dd125c6fff5cbc861c5ab9e0cd5a26111af31c6a444038ef624b",
+    "results/fern-two-resampled-20261218/protocol.md": "db8d3675c33dbf07e1a09045fa540b5fc2c2085e7a5577dad3d3d63bed005bdc",
+    "scripts/fern_depol_depth.py": "004684a265085bd20a9738a3f2ca1f4a839d75bd336c4632322161ddf722a926",
+    "scripts/fern_depol_depth.cpp": "ca4133faea2e70d2de3a566a431acf4ee5c1506a537441c2fcd3951b8dfc918e",
+    "scripts/fern_lower.cpp": "4ac5bba467f2a7ef700fba17ad5de8b78b2aa95ef82ccfc75298b12b8eba3a64",
+    "scripts/fern_entropy.cpp": "6fd3856e4a87d2296601760f901658f153f76728f502087d8a17cd84c80778bd",
+    "scripts/fern_lower.py": "272187609b7d559e0a15be9e85a6f59d11458a6252f69acaf9670f6466a97c5e",
+    "scripts/fern_high.py": "f8a9681608a56a73efc9ec4351d2f3797178a4cfeb323b3a3d5a76541a1c4afb",
+    "scripts/fern_whaley.py": "2699a842a4e6cc4c15e2f303c89471091bb265a9f96723e2f581baabc3eb3cec",
+    "scripts/cat_capacity.py": "f665914bb3917154cf1b4eea489ec523841da300f108898fd67bd086f43da01a"
+  }
+}
