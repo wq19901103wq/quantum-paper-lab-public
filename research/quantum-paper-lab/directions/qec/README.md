@@ -5,6 +5,7 @@
 - [Bennett 等的递推与 hashing](BDSW_HASHING_COMPARISON.md)比较不同轮次的净产率。输入保真度为 0.60 时，标准递推在第 8 轮切换，改进版在第 5 轮切换。图 7–9 的 731 个有效点全部吻合。
 - 同篇[图 18 的五对纠错电路](BDSW_FIVE_COMPARISON.md)重现表 3 全部 16 行。原矩阵与电路在第二列有两处差异，造成两组测量无法唯一确定恢复操作。
 - [DiVincenzo、Shor 与 Smolin 的猫码](CAT_CAPACITY_COMPARISON.md)重现表 I 和图 9。内外码长均为 5 时临界保真度最低，但输入保真度为 0.81 时，内 5 外 3 的传输率更高。
+- [Fern 等的七比特 CSS 与广义 Shor 码](FERN_PRECISION_COMPARISON.md)中，满精度通过 4/9 项，54 种统一取整方案至多解释 6 项。轴根印数区间内的最小导数仍比允许上界高 4.67×10⁻⁷。
 
 ## 魔态蒸馏和纠缠提纯
 

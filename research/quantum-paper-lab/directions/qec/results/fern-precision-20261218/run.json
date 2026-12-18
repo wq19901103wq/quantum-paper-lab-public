@@ -1,0 +1,53 @@
+{
+  "experiment": {
+    "id": "qec-fern-precision",
+    "direction": "qec",
+    "environment": ".venv",
+    "script": "scripts/fern_precision.py",
+    "scope": "独立复算广义 Shor 码与七比特 CSS 码的九个印数，检查同一精度能否解释各轴、导数和圆盘边界。"
+  },
+  "date": "2026-12-19",
+  "status": "passed",
+  "status_scope": "execution",
+  "exit_code": 0,
+  "paper_id": "arxiv:quant-ph/0409084",
+  "paper_reproduced": false,
+  "scope": "独立复算广义 Shor 码与七比特 CSS 码的九个印数，检查同一精度能否解释各轴、导数和圆盘边界。",
+  "result": "满精度通过 4/9 项，54 种统一取整方案至多解释 6 项。轴根印数区间内的最小导数仍比允许上界高 4.67×10⁻⁷。",
+  "limitations": "检验限定于所列中间量和取整方式，缺少作者实际程序。用印数根探测到的小扰动转折不能替代精确根的收敛结论。",
+  "python": "3.11.15",
+  "dependencies": "Python 3.11 standard library",
+  "command": [
+    "python3",
+    "-B",
+    "scripts/fern_precision.py",
+    "--output",
+    "replay/fern-precision/metrics.json"
+  ],
+  "test_command": [
+    "python3",
+    "-B",
+    "-m",
+    "unittest",
+    "discover",
+    "-s",
+    "tests",
+    "-p",
+    "test_fern_precision.py"
+  ],
+  "reproduction_guide": "FERN_PRECISION_COMPARISON.md",
+  "sha256": {
+    "scripts/fern_precision.py": "b9a59d2a1791b5392f3c49d6a712312caa559ecf9a9c9baa968fdc533d0237b2",
+    "tests/test_fern_precision.py": "072372f98b50b4c94b85bc5aceaf5a5bf1fe71982242576ec9457029a746c847",
+    "results/fern-precision-20261218/comparison.csv": "888c52bf55a78e54383a2742bc7be8d41ed05dfb04ed338fe1c62c60de268cbb",
+    "results/fern-precision-20261218/metrics.json": "abfe8d7dadec3f38a74020eecf529f303d989a961824c4a7770814a52b1a21cb",
+    "results/fern-precision-20261218/protocol.md": "a0a5fb7942d74d1f9c684fc1fcfb8416c744dfb4ddfc52a65df1820baa57ffa9"
+  },
+  "result_kind": "simulation",
+  "sources_sha256": {
+    "0409084.pdf": "9119765ac810815f76be536b0ab3cfd20a2a3f9a315c376466c124522af65817",
+    "0409084v2.tex": "0759fe368a4a9b99c00d1f49aaa25e9a1b0be41cee802f56d50cbf123b6121a1",
+    "0409084v2.tgz": "04388916a79d23edf08324a1244b47d3bf0d16d68de77a4ed0c825c32f11de27",
+    "fern.v1": "7451ece88cd8cb5a6dd9837a84851bed80b3fddc95daa51fae5de02db6d0932f"
+  }
+}
