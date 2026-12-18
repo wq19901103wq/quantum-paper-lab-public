@@ -13828,6 +13828,34 @@ Fixed-grid phase diagnosis for Shor–Smolin Table II.
 
 
 
+## [shor_nodes.py](scripts/shor_nodes.py)
+
+Replay Fig. 3 and test whether archived EPS knots explain Table II.
+
+### `fidelity(x)`
+
+
+
+### `rate(y)`
+
+
+
+### `zero(f1, d1, f2, d2)`
+
+
+
+### `estimate(k, a, b, method, padding)`
+
+
+
+### `analyze(eps=None)`
+
+
+
+### `main()`
+
+
+
 ## [shor_order.py](scripts/shor_order.py)
 
 Find visible Shor–Smolin Fig. 3 yield crossings and compare digitized strokes.
