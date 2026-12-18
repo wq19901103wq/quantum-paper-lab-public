@@ -8257,6 +8257,17 @@
         "noise-qec",
         "reproduction-methods"
       ]
+    },
+    {
+      "id": "fujii-narma-lr-comparison",
+      "path": "directions/control/FUJII_NARMA_LR_COMPARISON.md",
+      "title": "Fujii 与 Nakajima 表 I：LR 信号起点与目标对齐",
+      "category": "implementation",
+      "summary": "按表 I 五个线性回归基线、5000 步原预算和统一切分，对照两个信号起点及两个目标时间。",
+      "topic_ids": [
+        "quantum-machine-learning",
+        "reproduction-methods"
+      ]
     }
   ],
   "search_goal_groups": [
@@ -11336,7 +11347,8 @@
         "fujii-parity-comparison",
         "fujii-spread-comparison",
         "fujii-error-bars-comparison",
-        "fujii-shared-settings-comparison"
+        "fujii-shared-settings-comparison",
+        "fujii-narma-lr-comparison"
       ],
       "relations": [
         {
@@ -11423,6 +11435,11 @@
           "catalog": "runs",
           "id": "control-fujii-shared-settings",
           "reason": "图 5 与图 8 在五自旋、相同耦合和时间步下的共同容量对照。"
+        },
+        {
+          "catalog": "runs",
+          "id": "control-fujii-narma-lr",
+          "reason": "按表 I 五个线性回归基线、5000 步原预算和统一切分，对照两个信号起点及两个目标时间。"
         }
       ]
     },
@@ -15541,7 +15558,8 @@
         "smith-dual-axes-comparison",
         "atomflow-decisions-comparison",
         "fern-table-print-comparison",
-        "bdsw-sequential-comparison"
+        "bdsw-sequential-comparison",
+        "fujii-narma-lr-comparison"
       ],
       "relations": [
         {
@@ -17628,6 +17646,11 @@
           "catalog": "runs",
           "id": "qec-bdsw-sequential",
           "reason": "按第 6.3 节逐门随机搜索五对纠错电路，核对两项最优成本、恰好命中次数与每个代表的物理恢复。"
+        },
+        {
+          "catalog": "runs",
+          "id": "control-fujii-narma-lr",
+          "reason": "按表 I 五个线性回归基线、5000 步原预算和统一切分，对照两个信号起点及两个目标时间。"
         }
       ]
     },
@@ -34633,7 +34656,8 @@
         "fujii-parity-comparison",
         "fujii-spread-comparison",
         "fujii-error-bars-comparison",
-        "fujii-shared-settings-comparison"
+        "fujii-shared-settings-comparison",
+        "fujii-narma-lr-comparison"
       ],
       "reading_file": {
         "role": "main",

@@ -16,7 +16,7 @@
 
 五个方向共登记 [70 篇论文](research/quantum-paper-lab/PAPERS.md)，**42 篇有仿真复现成果，其中 5 篇整篇达标、37 篇部分复现**。整篇达标要求模型、方法、基线、训练预算和结果选取规则与原文一致。部分复现按论文去重，下表的 36 篇加上单列的 [Sivak 等的图 5c](#图-5c-的规模效应)，每篇只算一次。公开实验数据的离线重算另列。
 
-历史运行记录覆盖 65 篇论文，包含整篇达标的 5 篇、运行了参考实现的 39 篇、跑通部分作者工程的 16 篇和跑通配套基线的 5 篇。其余 3 篇还缺实现条件，2 篇是背景或综述。可查阅 [696 条运行记录](research/quantum-paper-lab/catalog/runs.json)、[复算示例](research/quantum-paper-lab/docs/REPRODUCTION_DIAGNOSIS.md)和[外部依赖说明](SYNC_SCOPE.md)。
+历史运行记录覆盖 65 篇论文，包含整篇达标的 5 篇、运行了参考实现的 39 篇、跑通部分作者工程的 16 篇和跑通配套基线的 5 篇。其余 3 篇还缺实现条件，2 篇是背景或综述。可查阅 [697 条运行记录](research/quantum-paper-lab/catalog/runs.json)、[复算示例](research/quantum-paper-lab/docs/REPRODUCTION_DIAGNOSIS.md)和[外部依赖说明](SYNC_SCOPE.md)。
 
 ### 整篇仿真达标
 
@@ -540,7 +540,7 @@ MEK 图 8a 的逻辑门和 Deutsch 式（11）后的存在性结论得到验证�
 | 论文与报告 | 对照结果 |
 | --- | --- |
 | [Winklmann 等图 6–10 的原子检测方差](research/quantum-paper-lab/directions/imaging-readout/DETECTION_VARIANCE_COMPARISON.md) | 图 6–10 有 192 个原图读数。两种 GN 权重分别比较，216 项中 47 项落在原图半线宽内。18 条曲线各自调整固定增益，也都无法同时覆盖 12 档曝光。 |
-| [Fujii 与 Nakajima 图 8 的储备池规模效应](research/quantum-paper-lab/directions/control/FUJII_SIZE_COMPARISON.md) | 图 8 短时记忆 265/288 点、29/48 条曲线达标。奇偶校验的 260 个可读点全部偏高，其中 24 个仍在容差内，整线 0/48。 [后续对照](research/quantum-paper-lab/directions/control/FUJII_PARITY_COMPARISON.md)中，正文通过 24/260 点、0/48 条线。去掉零延迟项后通过 228 点、23 条线，仍有 32 点无法用调权解释。 [后续对照](research/quantum-paper-lab/directions/control/FUJII_SPREAD_COMPARISON.md)中，图 8 可读的 548 格中，534 格的仿真标准差偏高。96 条曲线中有 55 条即使缺失点全吻合仍超出均值误差上限。 [后续对照](research/quantum-paper-lab/directions/control/FUJII_ERROR_BARS_COMPARISON.md)中，按标准差读图，短时记忆通过 29/48 条，奇偶校验为 0/48。假设图中为标准误，分别为 37/48 和 0/48。 [后续对照](research/quantum-paper-lab/directions/control/FUJII_SHARED_SETTINGS_COMPARISON.md)中，20 个本地实例一致，中栏与图 8 同时通过的短期记忆为 39/48、奇偶任务为 8/44，右栏对应为 8/8、2/8。 |
+| [Fujii 与 Nakajima 图 8 的储备池规模效应](research/quantum-paper-lab/directions/control/FUJII_SIZE_COMPARISON.md) | 图 8 短时记忆 265/288 点、29/48 条曲线达标。奇偶校验的 260 个可读点全部偏高，其中 24 个仍在容差内，整线 0/48。 [后续对照](research/quantum-paper-lab/directions/control/FUJII_PARITY_COMPARISON.md)中，正文通过 24/260 点、0/48 条线。去掉零延迟项后通过 228 点、23 条线，仍有 32 点无法用调权解释。 [后续对照](research/quantum-paper-lab/directions/control/FUJII_SPREAD_COMPARISON.md)中，图 8 可读的 548 格中，534 格的仿真标准差偏高。96 条曲线中有 55 条即使缺失点全吻合仍超出均值误差上限。 [后续对照](research/quantum-paper-lab/directions/control/FUJII_ERROR_BARS_COMPARISON.md)中，按标准差读图，短时记忆通过 29/48 条，奇偶校验为 0/48。假设图中为标准误，分别为 37/48 和 0/48。 [后续对照](research/quantum-paper-lab/directions/control/FUJII_SHARED_SETTINGS_COMPARISON.md)中，20 个本地实例一致，中栏与图 8 同时通过的短期记忆为 39/48、奇偶任务为 8/44，右栏对应为 8/8、2/8。 [后续对照](research/quantum-paper-lab/directions/control/FUJII_NARMA_LR_COMPARISON.md)中，Fujii 表 I 线性基线从 0 或 1 起算，一步预测均通过 4/5，同步均为 0/5。N5 原值 0.003，从 1 起算得 0.00294178，差 −0.00005822，从 0 起算差 −0.00006202。 |
 
 ### 表面码、矩形脉冲和 BB72 的原文对照
 

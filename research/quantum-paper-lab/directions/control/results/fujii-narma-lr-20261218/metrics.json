@@ -1,0 +1,203 @@
+{
+  "paper": "Fujii & Nakajima arXiv:1602.08159v2 Appendix A2 Table I",
+  "scope": "five LR entries; no quantum simulation rerun",
+  "array_index": "samples[i] = s_(origin+i); target-array slices are stated explicitly",
+  "split": {
+    "total": 5000,
+    "washout": 1000,
+    "train": 3000,
+    "test": 1000
+  },
+  "baseline": "single current input, closed-form least squares with intercept",
+  "nmse": "test residual sum of squares / test target sum of squares",
+  "variants": [
+    {
+      "signal_origin_k": 1,
+      "alignment": "同步 y_k",
+      "common_pass_count": 0,
+      "cells": [
+        {
+          "task": "N2",
+          "paper_nmse": 1.7e-05,
+          "nmse": 3.09606327378894e-05,
+          "delta": 1.3960632737889402e-05,
+          "tolerance": 5e-07,
+          "within_tolerance": false
+        },
+        {
+          "task": "N5",
+          "paper_nmse": 0.003,
+          "nmse": 0.00404049193446707,
+          "delta": 0.0010404919344670699,
+          "tolerance": 5e-05,
+          "within_tolerance": false
+        },
+        {
+          "task": "N10",
+          "paper_nmse": 0.0026,
+          "nmse": 0.0032119628883806994,
+          "delta": 0.0006119628883806995,
+          "tolerance": 5e-05,
+          "within_tolerance": false
+        },
+        {
+          "task": "N15",
+          "paper_nmse": 0.0027,
+          "nmse": 0.002946152610849605,
+          "delta": 0.00024615261084960476,
+          "tolerance": 5e-05,
+          "within_tolerance": false
+        },
+        {
+          "task": "N20",
+          "paper_nmse": 0.0023,
+          "nmse": 0.00278099309961309,
+          "delta": 0.0004809930996130902,
+          "tolerance": 5e-05,
+          "within_tolerance": false
+        }
+      ]
+    },
+    {
+      "signal_origin_k": 1,
+      "alignment": "预测 y_(k+1)",
+      "common_pass_count": 4,
+      "cells": [
+        {
+          "task": "N2",
+          "paper_nmse": 1.7e-05,
+          "nmse": 1.69297935700811e-05,
+          "delta": -7.020642991889872e-08,
+          "tolerance": 5e-07,
+          "within_tolerance": true
+        },
+        {
+          "task": "N5",
+          "paper_nmse": 0.003,
+          "nmse": 0.002941777777142903,
+          "delta": -5.822222285709706e-05,
+          "tolerance": 5e-05,
+          "within_tolerance": false
+        },
+        {
+          "task": "N10",
+          "paper_nmse": 0.0026,
+          "nmse": 0.002585869896969249,
+          "delta": -1.4130103030750817e-05,
+          "tolerance": 5e-05,
+          "within_tolerance": true
+        },
+        {
+          "task": "N15",
+          "paper_nmse": 0.0027,
+          "nmse": 0.0026775768171096175,
+          "delta": -2.2423182890382674e-05,
+          "tolerance": 5e-05,
+          "within_tolerance": true
+        },
+        {
+          "task": "N20",
+          "paper_nmse": 0.0023,
+          "nmse": 0.002281422525800439,
+          "delta": -1.8577474199560785e-05,
+          "tolerance": 5e-05,
+          "within_tolerance": true
+        }
+      ]
+    },
+    {
+      "signal_origin_k": 0,
+      "alignment": "同步 y_k",
+      "common_pass_count": 0,
+      "cells": [
+        {
+          "task": "N2",
+          "paper_nmse": 1.7e-05,
+          "nmse": 3.09777390531801e-05,
+          "delta": 1.3977739053180103e-05,
+          "tolerance": 5e-07,
+          "within_tolerance": false
+        },
+        {
+          "task": "N5",
+          "paper_nmse": 0.003,
+          "nmse": 0.0040318706052107365,
+          "delta": 0.0010318706052107364,
+          "tolerance": 5e-05,
+          "within_tolerance": false
+        },
+        {
+          "task": "N10",
+          "paper_nmse": 0.0026,
+          "nmse": 0.003211099892892302,
+          "delta": 0.0006110998928923021,
+          "tolerance": 5e-05,
+          "within_tolerance": false
+        },
+        {
+          "task": "N15",
+          "paper_nmse": 0.0027,
+          "nmse": 0.0029466746548514598,
+          "delta": 0.00024667465485145963,
+          "tolerance": 5e-05,
+          "within_tolerance": false
+        },
+        {
+          "task": "N20",
+          "paper_nmse": 0.0023,
+          "nmse": 0.0027782344887410985,
+          "delta": 0.0004782344887410985,
+          "tolerance": 5e-05,
+          "within_tolerance": false
+        }
+      ]
+    },
+    {
+      "signal_origin_k": 0,
+      "alignment": "预测 y_(k+1)",
+      "common_pass_count": 4,
+      "cells": [
+        {
+          "task": "N2",
+          "paper_nmse": 1.7e-05,
+          "nmse": 1.6933898366929226e-05,
+          "delta": -6.61016330707734e-08,
+          "tolerance": 5e-07,
+          "within_tolerance": true
+        },
+        {
+          "task": "N5",
+          "paper_nmse": 0.003,
+          "nmse": 0.002937979223576054,
+          "delta": -6.202077642394627e-05,
+          "tolerance": 5e-05,
+          "within_tolerance": false
+        },
+        {
+          "task": "N10",
+          "paper_nmse": 0.0026,
+          "nmse": 0.002579529399453332,
+          "delta": -2.0470600546667814e-05,
+          "tolerance": 5e-05,
+          "within_tolerance": true
+        },
+        {
+          "task": "N15",
+          "paper_nmse": 0.0027,
+          "nmse": 0.0026824205906842984,
+          "delta": -1.7579409315701764e-05,
+          "tolerance": 5e-05,
+          "within_tolerance": true
+        },
+        {
+          "task": "N20",
+          "paper_nmse": 0.0023,
+          "nmse": 0.002277229106151566,
+          "delta": -2.2770893848434153e-05,
+          "tolerance": 5e-05,
+          "within_tolerance": true
+        }
+      ]
+    }
+  ]
+}
