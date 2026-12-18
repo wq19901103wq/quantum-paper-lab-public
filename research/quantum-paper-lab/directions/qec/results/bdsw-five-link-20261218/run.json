@@ -1,0 +1,52 @@
+{
+  "experiment": {
+    "id": "qec-bdsw-five-link",
+    "direction": "qec",
+    "environment": ".venv",
+    "script": "scripts/bdsw_five_link.py",
+    "scope": "图 14 至 16 五对逻辑传输，单错振幅和两个补充相干例。"
+  },
+  "date": "2026-12-18",
+  "status": "passed",
+  "status_scope": "execution",
+  "exit_code": 0,
+  "paper_id": "arxiv:quant-ph/9604024",
+  "paper_reproduced": false,
+  "scope": "图 14 至 16 五对逻辑传输，单错振幅和两个补充相干例。",
+  "result": "图 14 至 16 按表 1 和表 3 恢复的 48 项纠缠保真度均达到目标 1，最大差 4.44×10⁻¹⁶。按式 (73) 每路只有 6/16 达到 1。",
+  "limitations": "图 10 图注、式 (73)、(77) 至 (78)、(91) 至 (92) 的差异仍在。相干例是本地对照。",
+  "python": "3.11.15",
+  "dependencies": "Python 3.11 standard library",
+  "command": [
+    "python3",
+    "-B",
+    "scripts/bdsw_five_link.py",
+    "--output",
+    "replay/bdsw-five-link/metrics.json"
+  ],
+  "test_command": [
+    "python3",
+    "-B",
+    "-m",
+    "unittest",
+    "discover",
+    "-s",
+    "tests",
+    "-p",
+    "test_bdsw_five_link.py"
+  ],
+  "reproduction_guide": "BDSW_FIVE_LINK_COMPARISON.md",
+  "sha256": {
+    "scripts/bdsw_five_link.py": "0f179f7b070d15ecabaf1ff366dfdca801bc627ed4089733090a2b2d3dec0e8d",
+    "tests/test_bdsw_five_link.py": "dcfef59e761d65ae388ef456ebaa4cf43af4b3cc5f8b5b0dff0f1e0ffee86c7e",
+    "results/bdsw-five-link-20261218/comparison.csv": "25eced5710424145323dc972445749dbed0bc67dfa233db7a1d2fc3047c93c21",
+    "results/bdsw-five-link-20261218/metrics.json": "b6cb1e1593ac19e17681c4e3d4ad276174d795a507b4250d25e1dc0547267d90",
+    "results/bdsw-five-link-20261218/protocol.md": "256438de21844b5babb10fdb42b621fcc6cf7faabfe0979cae6ba38fb6169d82",
+    "scripts/bdsw_alice.py": "3556ba5a4000ef8a21bcb25b0817c9f51b966e467a5914cfeeacd38093e66154",
+    "scripts/bdsw_coherent.py": "c30116cf9a41d6afec84e28e8817cc09511f3aeabbad0074969a6041fc917307",
+    "scripts/bdsw_five.py": "6e557c83573f5f502c8e167c244a70b0b6f0e4cc31723b5dc84dcc6024072630",
+    "scripts/bdsw_logical.py": "1da5acc0bb294054340d57a7962837a6024a1770eea88daecb0299b334f87780",
+    "scripts/bdsw_recovery.py": "95cf6e955fada190a32b547ddfadd9b0d6b2aa5878bec25b1a985af575afa416",
+    "results/bdsw-five-20261214/reference.csv": "34ad3b2589cf6a612ef9a1055fdb58d7e93efd522053f169689fbbc0ad9bcba9"
+  }
+}
