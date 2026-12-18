@@ -8456,6 +8456,17 @@
         "noise-qec",
         "reproduction-methods"
       ]
+    },
+    {
+      "id": "fern-limit-comparison",
+      "path": "directions/qec/FERN_LIMIT_COMPARISON.md",
+      "title": "Fern 与 Whaley 表 III 的三列能否用同一有限码长解释",
+      "category": "implementation",
+      "summary": "表 III 最后一行和命题 3，比较三列条件熵极限与有限码长。",
+      "topic_ids": [
+        "noise-qec",
+        "reproduction-methods"
+      ]
     }
   ],
   "search_goal_groups": [
@@ -12615,7 +12626,8 @@
         "fern-two-resampled-comparison",
         "graphqec-bb-thresholds-comparison",
         "colmenarez-crossings-comparison",
-        "mek-joint-bound-comparison"
+        "mek-joint-bound-comparison",
+        "fern-limit-comparison"
       ],
       "relations": [
         {
@@ -13957,6 +13969,11 @@
           "catalog": "runs",
           "id": "qec-mek-joint-bound",
           "reason": "表 I 全部八对相邻行，分别按四舍五入或截断显示成本与错误率。"
+        },
+        {
+          "catalog": "runs",
+          "id": "qec-fern-limit",
+          "reason": "表 III 最后一行和命题 3，比较三列条件熵极限与有限码长。"
         }
       ]
     },
@@ -15854,7 +15871,8 @@
         "fern-two-resampled-comparison",
         "graphqec-bb-thresholds-comparison",
         "colmenarez-crossings-comparison",
-        "mek-joint-bound-comparison"
+        "mek-joint-bound-comparison",
+        "fern-limit-comparison"
       ],
       "relations": [
         {
@@ -18031,6 +18049,11 @@
           "catalog": "runs",
           "id": "qec-mek-joint-bound",
           "reason": "表 I 全部八对相邻行，分别按四舍五入或截断显示成本与错误率。"
+        },
+        {
+          "catalog": "runs",
+          "id": "qec-fern-limit",
+          "reason": "表 III 最后一行和命题 3，比较三列条件熵极限与有限码长。"
         }
       ]
     },
@@ -35964,7 +35987,8 @@
         "fern-inset-grid-comparison",
         "fern-xz-depth-comparison",
         "fern-depol-depth-comparison",
-        "fern-two-resampled-comparison"
+        "fern-two-resampled-comparison",
+        "fern-limit-comparison"
       ],
       "version": "arXiv:0708.1597v3，2008-10-08",
       "reading_level": "selected-sections",

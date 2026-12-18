@@ -1,0 +1,48 @@
+{
+  "experiment": {
+    "id": "qec-fern-limit",
+    "direction": "qec",
+    "environment": ".venv",
+    "script": "scripts/fern_limit.py",
+    "scope": "表 III 最后一行和命题 3，比较三列条件熵极限与有限码长。"
+  },
+  "date": "2026-12-18",
+  "status": "passed",
+  "status_scope": "execution",
+  "exit_code": 0,
+  "paper_id": "arxiv:0708.1597",
+  "paper_reproduced": false,
+  "scope": "表 III 最后一行和命题 3，比较三列条件熵极限与有限码长。",
+  "result": "表 III 无限长三列中 1/3 通过。独立翻转和双 Pauli 分别低 7.87×10⁻⁹ 和 6.21×10⁻⁹ 个百分点。160 亿至 240 亿之间任一整数码长可同时在三个印数窗口内夹根。",
+  "limitations": "有限码长只作诊断。无法认定作者用过这些长度，原表仍为 27/30。",
+  "python": "3.11.15",
+  "dependencies": "Python standard library",
+  "command": [
+    "python3",
+    "-B",
+    "scripts/fern_limit.py",
+    "--output",
+    "replay/fern-limit/metrics.json"
+  ],
+  "test_command": [
+    "python3",
+    "-B",
+    "-m",
+    "unittest",
+    "discover",
+    "-s",
+    "tests",
+    "-p",
+    "test_fern_limit.py"
+  ],
+  "reproduction_guide": "FERN_LIMIT_COMPARISON.md",
+  "sha256": {
+    "scripts/fern_limit.py": "584d045b3fc8d4eb4a82bb14dcd2cb890982e296a3a2c522b4777594bd3f97b5",
+    "tests/test_fern_limit.py": "f8dfa0dcd05a7dd3f9e07d585ded5a9c46464792357275ede5867f625d73293e",
+    "results/fern-limit-20261218/comparison.csv": "ed59fda8aaa1c97f4f5ca0006678d8543e8bc231e20e739d46c8a155f353b74b",
+    "results/fern-limit-20261218/metrics.json": "c898005189064468dd5c628f47813c7338f6d5bc32de88f4405ab4f772af88f8",
+    "results/fern-limit-20261218/protocol.md": "e9068b59263b17576a949b772687a0f736f0bed3a298d386480db0c82b8825ca",
+    "scripts/fern_whaley.py": "2699a842a4e6cc4c15e2f303c89471091bb265a9f96723e2f581baabc3eb3cec",
+    "scripts/cat_capacity.py": "f665914bb3917154cf1b4eea489ec523841da300f108898fd67bd086f43da01a"
+  }
+}
