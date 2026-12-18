@@ -1487,6 +1487,8 @@ Fern 与 Whaley 第 7 页用物理熵为 1 固定输入，再算 5 in 16 的逻�
 
 ## 模型与选模规则
 
+**逐门随机搜索要分开报告出现过的成本和按规则选出的最优成本。** BDSW 旧搜索的 31/8 只反映有限预算。保留复合门计数、逐门检查首次成功后，短程批里 60 次恰好 11/6，但按任一种规则选出的都是 9/6。此前把 11/6 称为最短电路容易误读成全局界，已限定为作者搜索所得。无上限批另列，按表 1 逐条复核两批的 73 个代表。 [原文对照](../directions/qec/BDSW_SEQUENTIAL_COMPARISON.md) · [逐项差值](../directions/qec/results/bdsw-sequential-20261218/comparison.csv)
+
 **BDSW 的接受率和每输入对产率要分开算。** 双边 CNOT 后先核对 11 分支的迹和输出，再除以消耗的两对。先对角化时虽有 1/4 概率保留，保真度只有 1/2。核对式 (20) 还纠正了初稿把下界 h 当作二元熵 H₂ 的错误，h(1/2)=H₂(1)=0，部分转置主子式 −1/16 仍证明有纠缠。 [原文对照](../directions/qec/BDSW_DIRECT_COMPARISON.md) · [逐项差值](../directions/qec/results/bdsw-direct-20261218/comparison.csv)
 
 **先确认递推是否还留在输入所处的一维曲线上。** Fern 等的广义 Shor 码初稿把退极化输入的总错误率当成可反复迭代的单变量，还把嵌套编码当成两个通道串联。一次映射后的三轴已不同。改用完整 Pauli 递推后，九位码 4⁹ 种错误直接枚举与其相符，两个顺序虽然临界值相同，越过临界点后的剩余错误却不同。 [原文对照](../directions/qec/FERN_SHOR_CHANNEL_COMPARISON.md) · [逐项差值](../directions/qec/results/fern-shor-channel-20261218/comparison.csv)
