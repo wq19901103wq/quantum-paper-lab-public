@@ -1145,6 +1145,46 @@ Fixed BDSW recovery of coherent errors; Python standard library only.
 
 
 
+## [bdsw_conventions.py](scripts/bdsw_conventions.py)
+
+Enumerate one shared logical Clifford convention for BDSW v2 (stdlib only).
+
+### `cliffords()`
+
+
+
+### `transform_axis(axis, c)`
+
+
+
+### `apply_axis(action, v)`
+
+
+
+### `columns(c)`
+
+
+
+### `inverse(axis, c)`
+
+
+
+### `relabel(bits, c)`
+
+
+
+### `transformed_columns(c, encoded, paper)`
+
+
+
+### `evaluate()`
+
+
+
+### `run(path)`
+
+
+
 ## [bdsw_cost.py](scripts/bdsw_cost.py)
 
 Exact five-pair search with split XRx cost; stdlib, single process.
