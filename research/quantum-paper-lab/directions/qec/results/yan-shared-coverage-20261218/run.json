@@ -1,0 +1,47 @@
+{
+  "experiment": {
+    "id": "qec-yan-shared-coverage",
+    "direction": "qec",
+    "environment": ".venv",
+    "script": "scripts/yan_shared_coverage.py",
+    "scope": "图 3a 大网络三次初始化的极值、均值和 MWPM 对选模及独立测试两套数据的共同约束。"
+  },
+  "date": "2026-12-18",
+  "status": "passed",
+  "status_scope": "execution",
+  "exit_code": 0,
+  "paper_id": "arxiv:2605.12046",
+  "paper_reproduced": false,
+  "scope": "图 3a 大网络三次初始化的极值、均值和 MWPM 对选模及独立测试两套数据的共同约束。",
+  "result": "图 3a 码距 5 大网络选模均值 8.928%，比原文 7.516686% 高 1.411314 个百分点。固定组内错误率时，码距 3 和 5 的选模数据都找不到满足均值、两端和 MWPM 的共同已见比例。",
+  "limitations": "独立测试集仅码距 3 有可行比例。事后重加权不参与原文选模，不能证明训练数据差异的成因。",
+  "python": "3.11.15",
+  "dependencies": "Python 3.11 standard library",
+  "command": [
+    "python3",
+    "-B",
+    "scripts/yan_shared_coverage.py",
+    "--output",
+    "replay/yan-shared-coverage/metrics.json"
+  ],
+  "test_command": [
+    "python3",
+    "-B",
+    "-m",
+    "unittest",
+    "discover",
+    "-s",
+    "tests",
+    "-p",
+    "test_yan_shared_coverage.py"
+  ],
+  "reproduction_guide": "YAN_SHARED_COVERAGE_COMPARISON.md",
+  "sha256": {
+    "scripts/yan_shared_coverage.py": "d16204e7116de55406179adc27a5ca4f37dcd2d970c09b626535d435a3521dbd",
+    "tests/test_yan_shared_coverage.py": "c6ae0eb67910417d5f59226e6adc3f546404e047a4501d977f303131b48f422c",
+    "results/yan-shared-coverage-20261218/comparison.csv": "7521ea73469133f4060801108fd7154c88eaaac7c451a95177503aa4e1670a10",
+    "results/yan-shared-coverage-20261218/metrics.json": "bde598c592bf404e1b2b511a0f671e1d1da2dc3b90cd9bfdb80c795fadadd25c",
+    "results/yan-shared-coverage-20261218/protocol.md": "e4d6742d05bd128957b456d32fce789566116a7d97a1dba8f773c375ecd3fdcc",
+    "results/yan-coverage-20261217/counts.json": "0238d56eeb15bc72f0b364c1b06ed77574f8dd4a22b368db2f194d8e0551b480"
+  }
+}
