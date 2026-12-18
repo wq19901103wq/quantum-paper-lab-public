@@ -5153,6 +5153,26 @@ Full timer-task simulation: ten instances, layered averaging.
 
 
 
+## [fujii_virtual_gain.py](scripts/fujii_virtual_gain.py)
+
+Summarize Fig. 8 capacity gains from the archived paper markers and trials.
+
+### `interval_direction(low, high)`
+
+
+
+### `build()`
+
+
+
+### `paired_summary(groups, task)`
+
+
+
+### `main()`
+
+
+
 ## [ghz_conditional.py](scripts/ghz_conditional.py)
 
 Fixed-action GHZ4 control under the finite-time Born measurement law.
