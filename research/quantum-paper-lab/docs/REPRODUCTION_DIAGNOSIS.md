@@ -1483,6 +1483,8 @@ Fern 与 Whaley 第 7 页用物理熵为 1 固定输入，再算 5 in 16 的逻�
 
 ## 模型与选模规则
 
+**分清丢掉的方向和保留下来的记录。** 初稿协议把保留标签写成 v 与综合征的点积，它只有一位，无法标识四位综合征的八个陪集。改为逐对合并相差 v 的联合概率再算熵。完整枚举与按同类坐标分组的结果一致。 [原文对照](../directions/qec/CAT_OUTER_PARITY_COMPARISON.md) · [逐项差值](../directions/qec/results/cat-outer-parity-20261218/comparison.csv)
+
 **图注的单个例子要和正文定义、实际门操作分别比对。** 同版源包把奇偶定义为逐位与后模二求和，图 10 的第二个例子与复振幅线路均给 0，与图注的 1 不同。复原态保真度应取重叠模平方，已修正初稿。 [原文对照](../directions/qec/BDSW_PARITY_COMPARISON.md) · [逐项差值](../directions/qec/results/bdsw-parity-20261218/comparison.csv)
 
 **置换规范轴时要保留旋转方向。** 初稿直接交换 Y、Z，变换的行列式为 −1。已给一条轴补上负号并同步旋转输出平移。两条选定轴逐级对上原文二分量递推，未变换的原信道也单独保留。 [原文对照](../directions/qec/FERN_CANONICAL_COMPARISON.md) · [逐项差值](../directions/qec/results/fern-canonical-20261218/comparison.csv)

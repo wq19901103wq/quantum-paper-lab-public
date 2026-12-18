@@ -1,0 +1,48 @@
+{
+  "experiment": {
+    "id": "qec-cat-outer-parity",
+    "direction": "qec",
+    "environment": ".venv",
+    "script": "scripts/cat_outer_parity.py",
+    "scope": "注 36 和第五节的两层猫码临界保真度。"
+  },
+  "date": "2026-12-18",
+  "status": "passed",
+  "status_scope": "execution",
+  "exit_code": 0,
+  "paper_id": "arxiv:quant-ph/9706061",
+  "paper_reproduced": false,
+  "scope": "注 36 和第五节的两层猫码临界保真度。",
+  "result": "3×5 原文 0.81112，最接近的重量排序合并为 0.811125707864，差 +0.000005707864。两种顺序下 66 项均超出 ±0.000005。",
+  "limitations": "完整内层记录下的单维线性漏报仅作诊断，未找到作者采用此规则的依据。",
+  "python": "3.11.15",
+  "dependencies": "Python standard library",
+  "command": [
+    "python3",
+    "-B",
+    "scripts/cat_outer_parity.py",
+    "--output",
+    "replay/cat-outer-parity/metrics.json"
+  ],
+  "test_command": [
+    "python3",
+    "-B",
+    "-m",
+    "unittest",
+    "discover",
+    "-s",
+    "tests",
+    "-p",
+    "test_cat_outer_parity.py"
+  ],
+  "reproduction_guide": "CAT_OUTER_PARITY_COMPARISON.md",
+  "sha256": {
+    "scripts/cat_outer_parity.py": "e60542464e3712e64465218839ccfddb008d11c46b31fd587a71c7920beb2554",
+    "tests/test_cat_outer_parity.py": "6627b690dba6a3f25b61042eea2c82c92bae113891fe72a8855c04e1d331aef1",
+    "results/cat-outer-parity-20261218/comparison.csv": "592ab4026dc2291425e262a6d7bdeff3a574f5c1fafa72a61cf908ef60794b16",
+    "results/cat-outer-parity-20261218/metrics.json": "99d5b49fa1ea0e6e74f27f3000c31546112fd5024c933a587d25bd5862b2f186",
+    "results/cat-outer-parity-20261218/protocol.md": "0d70c92fdd63757fb8fcba823893d7bbbd14e38855c5224d3167f0f283549dfc",
+    "scripts/cat_capacity.py": "f665914bb3917154cf1b4eea489ec523841da300f108898fd67bd086f43da01a",
+    "results/cat-capacity-20261214/reference.csv": "fdb3a789f22cb5c16f0df75bc87d3683b157bd49e263f4ebd7873c17c16ab53c"
+  }
+}
