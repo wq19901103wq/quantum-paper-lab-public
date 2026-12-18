@@ -373,6 +373,22 @@ Trace labeled atoms through the archived AtomFlow Fig. 7 actions.
 
 
 
+## [atomflow_storage.py](scripts/atomflow_storage.py)
+
+Exhaustive test of a shared priority order for AtomFlow Fig. 7 side storage.
+
+### `prefix_errors(rows, field)`
+
+
+
+### `analyze(source)`
+
+
+
+### `main()`
+
+
+
 ## [atomflow_timeline.py](scripts/atomflow_timeline.py)
 
 Replay AtomFlow Fig. 8 from saved author outputs, without running notebook code.
