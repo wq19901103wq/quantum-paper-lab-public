@@ -1243,6 +1243,13 @@
       "scope": "固定两层隐藏层，穷举与表 1 参数量相同的层宽，训练 50 轮并做 10 轮物理微调。"
     },
     {
+      "id": "control-takeno-dynamics",
+      "direction": "control",
+      "environment": ".deps/bk98",
+      "script": "scripts/takeno_dynamics.py",
+      "scope": "从往返衰减和周期驱动计算边带响应，核对图 3、4 和两处无损极限。另查所引论文的频率单位、注释中的相位平均式和图 2 实测换算。"
+    },
+    {
       "id": "control-takeno-frequency",
       "direction": "control",
       "environment": ".deps/bk98",

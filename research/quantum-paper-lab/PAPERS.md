@@ -1,6 +1,6 @@
 # 逐篇实现清单
 
-共 70 篇，739 项运行记录（含本地模拟与分析）；完整复现 6 篇。
+共 70 篇，740 项运行记录（含本地模拟与分析）；完整复现 6 篇。
 
 查跨方向的论文、方法和原文，可打开 [AI × 量子计算逐篇书目](docs/AI_QUANTUM_PAPERS.md)。本表按实现登记统计。
 
@@ -12,7 +12,7 @@
 | --- | ---: | --- |
 | [原子重排](directions/rearrangement/PAPERS.md) | 10 | 91 项运行记录；完整复现 0 篇 |
 | [成像、光镊生成与读出](directions/imaging-readout/PAPERS.md) | 7 | 48 项运行记录；完整复现 0 篇 |
-| [实验控制与自动优化](directions/control/PAPERS.md) | 28 | 240 项运行记录；完整复现 1 篇 |
+| [实验控制与自动优化](directions/control/PAPERS.md) | 28 | 241 项运行记录；完整复现 1 篇 |
 | [纠错与神经解码](directions/qec/PAPERS.md) | 23 | 347 项运行记录；完整复现 5 篇 |
 | [编译与调度](directions/compilation/PAPERS.md) | 2 | 13 项运行记录；完整复现 0 篇 |
 
@@ -239,6 +239,7 @@
 - [SNAP 表 1 两档参数量的微调](directions/control/results/snap-table-20261215/metrics.json)：4308 参数模型的平均失真度为 0.004271，原文为 0.005083。最大失真度为 0.053455，原文为 0.010809。两档模型共六项均超差。 限制：相同参数量不能确定原网络，脉冲标签、单位与作者的划分仍未对齐。
 - [自旋自动调参：作者 Rabi chevron 离线重算](directions/control/results/spin-rabi-chevron-20261106/metrics.json)：固定作者示例的共振定位；结果、采样轴说明从原文件读取。 限制：单示例作者数据离线分析；不是全论文仿真、Table 1 拟合或全部调参运行统计，正式图映射未确认。
 - [自旋自动调参：作者振荡拟合与归档计时](directions/control/results/spin-summary-20261106-v2/metrics.json)：沿固定作者 Notebook 重算指定拟合及全部归档计时；结果从原文件读取。 限制：作者实测数据离线分析；保留非有限协方差、补测与替代拟合，正式 Table 1 映射及计时差异未解，不是完整仿真复现。
+- [Takeno 等的压缩谱与腔衰减](directions/control/results/takeno-dynamics-20261218/metrics.json)：角频率下图 3 通过 588/588 点，图 4 色带通过 5,367/5,367 点，沿泵浦路径的黑线通过 200/200 点。3.9° 的理想极限为 −8.673703 dB，较原文低 0.013703 dB。 限制：保留印刷式直接代入的偏差。高斯相位平均和小角展开仅作诊断。八档方块缺实测输入，六项离线换算不计入理论曲线。
 - [压缩光谱的频率单位](directions/control/results/takeno-frequency-20261215/metrics.json)：计入电噪时，允许系数约为 6.25570 至 6.29813。用 2π 时 588 点全过，用 1 时通过 78 点。 限制：去掉电噪后没有共同可行值。结论限于固定相角与原损耗模型，尚不能确认作者采用的单位。
 - [Takeno 等图 3 的增益](directions/control/results/takeno-gain-20261215/metrics.json)：角频率下，65 和 130 mW 两档反推的阈值范围至少相隔 12.4455 mW。100 mW 实测增益 18.7 落在允许范围内。 限制：没有共同阈值，反推区间不能替代各档实际增益。
 - [Takeno 等图 3 的泵浦功率](directions/control/results/takeno-joint-20261216/metrics.json)：在同一频率约定下，七档方块可由逐档损耗解释，65 和 100 mW 两档仍超差。 限制：若只放开实际功率和模型内的不确定量，两档各需至少增加约 4.021 和 2.316 mW。缺少实测标定。
