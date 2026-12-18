@@ -2,7 +2,7 @@
 
 ## 从原图和公式核对仿真
 
-- [Kimble 等的量子无损干涉仪](QND_OPTICS_COMPARISON.md)比较四种方案的最低噪声、所需功率和图 4、10、12–14，附滤波腔的角度还原检查。[固定压缩角的物理约束](QND_FIXED_COMPARISON.md)中，固定协方差的最大相对偏差至少为 13.18%，超过 3% 容差。
+- [Kimble 等的量子无损干涉仪](QND_OPTICS_COMPARISON.md)比较四种方案的最低噪声、所需功率和图 4、10、12–14，附滤波腔的角度还原检查。[固定压缩角的物理约束](QND_FIXED_COMPARISON.md)中，固定协方差的最大相对偏差至少为 13.18%，超过 3% 容差。 [本轮对照](QND_DASHED_COMPARISON.md)中，原条件下固定角虚线通过 16/117 点，其余五线 197/197。85 对同频点限制的压缩因子为 0.088698 至 0.112740，允许虚线独立缩放和平移两条对数轴后仍不相容。
 - [Boozer 等的单原子激光](BOOZER_LASER_COMPARISON.md)对照图 7、8 的四能级稳态与半经典基线，用图 10 检验真空拉比分裂。[腔长效应和发射谱](BOOZER_SCALING_COMPARISON.md)中，图 2、4–6、9、11 按正文参数有 1,145/1,351 点达标。
 - [Duan 与 Kimble 的腔辅助光子门](PHOTONIC_CPF_COMPARISON.md)对照式 (1) 和图 2，分别报告反射波包的时延、保真度与自发辐射损失。[反射波包的时间模式](CPF_MODES_COMPARISON.md)中，条件存活时图 2b 有 2/5 点达标，图 2c 仍为 0/5。
 - [Lougovski 等的 W 态纠缠边界](W_STATE_COMPARISON.md)核对图 2–12。图 11、12 的有损虚线有 23 个点超差，附 24 组测量条件和两套独立抽样。[有损测量的可行态](W_LOSS_BOUNDS_COMPARISON.md)中，图 11、12 的可行态排除了 24 组测量设置中的 20 组。

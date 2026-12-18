@@ -1,6 +1,6 @@
 # 逐篇实现清单
 
-共 70 篇，737 项运行记录（含本地模拟与分析）；完整复现 6 篇。
+共 70 篇，738 项运行记录（含本地模拟与分析）；完整复现 6 篇。
 
 查跨方向的论文、方法和原文，可打开 [AI × 量子计算逐篇书目](docs/AI_QUANTUM_PAPERS.md)。本表按实现登记统计。
 
@@ -12,7 +12,7 @@
 | --- | ---: | --- |
 | [原子重排](directions/rearrangement/PAPERS.md) | 10 | 91 项运行记录；完整复现 0 篇 |
 | [成像、光镊生成与读出](directions/imaging-readout/PAPERS.md) | 7 | 48 项运行记录；完整复现 0 篇 |
-| [实验控制与自动优化](directions/control/PAPERS.md) | 28 | 239 项运行记录；完整复现 1 篇 |
+| [实验控制与自动优化](directions/control/PAPERS.md) | 28 | 240 项运行记录；完整复现 1 篇 |
 | [纠错与神经解码](directions/qec/PAPERS.md) | 23 | 346 项运行记录；完整复现 5 篇 |
 | [编译与调度](directions/compilation/PAPERS.md) | 2 | 13 项运行记录；完整复现 0 篇 |
 
@@ -184,6 +184,7 @@
 - [Peters 图 4c 的幸存者与测试误差](directions/control/results/peters-survival-20261216/metrics.json)：重训曲线仍有 97/100 点通过。三个超差点都以幸存者构成差异为主，初始时刻共同幸存者的能量差为零，全部幸存者相差 −12.022 μK。 限制：固定入选策略的测试误差不替代原训练种子容限。
 - [Peters 图 7 的学习曲线](directions/control/results/peters-training-20261215/metrics.json)：106 点全部达标。按最后一箱计算，达到最终奖励九成需要 2,650 回合，比正文多 400 回合。 限制：取末十箱平均得到正文的 2,250 回合，作者未明示窗口。
 - [Peters 等新版冷却反馈仿真](directions/control/results/peters-update-20261215/metrics.json)：散粒噪声和四倍更新预算的 25,000 回合与作者归档一致。新版图 4c 的 12 条摩擦曲线有 10 条逐点吻合。 限制：大网络的两条摩擦曲线仍有偏差，旧版从头训练的三处超差未消除。
+- [图 4 的固定角虚线能和另外四种干涉仪共用一个压缩量吗](directions/control/results/qnd-dashed-20261218/metrics.json)：原条件下固定角虚线通过 16/117 点，其余五线 197/197。85 对同频点限制的压缩因子为 0.088698 至 0.112740，允许虚线独立缩放和平移两条对数轴后仍不相容。 限制：在原功率、固定角和对数横轴比例 0.1 至 10 范围内，坐标取整也不能消除差异。改变压缩量并沿用旧标定可对齐虚线，但其余线仅 53/197。作者实际作图条件未知。
 - [Kimble 干涉仪图 5–9 的投影谱](directions/control/results/qnd-ellipses-20261216/metrics.json)：五组投影谱均与原式吻合。图 7 和图 8 在同一频率的噪声椭圆不同，读出谱相同。 限制：图 5–9 是示意图，比较对象为原文方程。图 4 固定角虚线仍只通过 16/117 点。
 - [固定角压缩的物理约束](directions/control/results/qnd-fixed-20261215/metrics.json)：固定功率与归一化时，任意固定物理协方差的最大振幅相对偏差至少为 13.1834%。 限制：图 4 只有 14/101 个虚线顶点满足 3% 的要求，尚未确定原图的作图条件。
 - [Kimble 干涉仪图 4 的固定角虚线](directions/control/results/qnd-layer-20261216/metrics.json)：正文参数通过 16/117 点。取 R=1 并用五点标定虚线纵坐标，其余 112 点全部吻合。 限制：该解释改变了原文功率因子，作者的绘图参数未确认。

@@ -1597,6 +1597,8 @@ Fern 与 Whaley 第 7 页用物理熵为 1 固定输入，再算 5 in 16 的逻�
 
 ## 仿真网格与原图读数
 
+**Kimble 图 4 同一压缩量的检验。** 先用 85 对同频振幅比约束共享参数，再查固定角虚线的形状。仅换坐标会让其他五线从 197/197 降到 3/197，同时换压缩量和坐标则为 53/197。两项对照的物理条件不同。旧 PDF 的 101 点曾被误当成全路径，改读源图后共有 117 点。保留两套分母，允许各坐标浮动 ±0.0005 个绘图单位后，仍无法以共用压缩量和虚线的独立对数轴变换解释全图。 [原文对照](../directions/control/QND_DASHED_COMPARISON.md) · [逐项差值](../directions/control/results/qnd-dashed-20261218/comparison.csv)
+
 **Smith 与 Smolin 的两版源图。** 此前只读修订版，图 1 的噪声方向和图 2 水平线的显示精度都要靠推测。初版图注明写 qz=qx/9，且正文列出三条基线的五位小数。两个源包的图 2 逐字节相同，按正文精度显示的三条独立计算结果都符合期刊图，未舍入根仍只符合两条。图 1 换过图，两版各按自己的上限 40 和 33 计算，不能混用坐标。另发现按图注方向直接计算 1−H 会丢掉长码的微小速率。m=33 的根误算为 0.26718751。改为直接求熵与 1 的差，再与 110 位计算逐根比较，修正为 0.24602324。最佳码长和曲线判定未变。 [原文对照](../directions/qec/SMITH_VERSIONS_COMPARISON.md) · [逐项差值](../directions/qec/results/smith-versions-20261218/comparison.csv)
 
 **曲线积分的端点会随读图误差移动。** Birnbaum 图 6 首段应对上下包络分别积分到各自的首次上穿。初稿固定了首段时长，还误把全程负面积的误差宽度当成面积范围。核对分段和全程梯形积分后已修正。原图全程负面积绝对值 39.0520 ns，保守范围 36.0429 至 42.0610 ns。 [原文对照](../directions/control/BIRNBAUM_DELAY_AREA_COMPARISON.md) · [逐项差值](../directions/control/results/birnbaum-delay-area-20261218/comparison.csv)

@@ -7572,6 +7572,42 @@ Plot either archived comparison, with original axis units.
 
 
 
+## [qnd_dashed.py](scripts/qnd_dashed.py)
+
+Kimble Fig. 4. Physical spectra and a separate check of log plot scales.
+
+### `amplitude(x, curve, s)`
+
+
+
+### `compare(path, axes)`
+
+
+
+### `summary(rows, name)`
+
+
+
+### `paired(rows, base, squeezed)`
+
+
+
+### `envelope(lo, hi, s, S)`
+
+
+
+### `envelope.term(u)`
+
+
+
+### `exclude(points, s_range, tolerance=TOL, dx=0.0, dy=0.0)`
+
+Bound vertical slope from ratios to the valley. No optimization.
+
+### `run(output)`
+
+
+
 ## [qnd_ellipses.py](scripts/qnd_ellipses.py)
 
 Kimble et al. gr-qc/0008026v2 Figs. 5-9: lossless noise ellipses.
