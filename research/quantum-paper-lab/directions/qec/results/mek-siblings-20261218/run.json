@@ -1,0 +1,49 @@
+{
+  "experiment": {
+    "id": "qec-mek-siblings",
+    "direction": "qec",
+    "environment": ".venv",
+    "script": "scripts/mek_siblings.py",
+    "scope": "第 IV 节按位置分块的两轮联合分布及表 I 的 AA 误差。"
+  },
+  "date": "2026-12-18",
+  "status": "passed",
+  "status_scope": "execution",
+  "exit_code": 0,
+  "paper_id": "arxiv:1204.4221",
+  "paper_reproduced": false,
+  "scope": "第 IV 节按位置分块的两轮联合分布及表 I 的 AA 误差。",
+  "result": "表 I 为 7×10⁻⁶，原分块按自身接受计算为 7.873909×10⁻⁶，差 +0.873909×10⁻⁶。两块同时接受概率 0.9865922。同一块内重接线 945 种均未进舍入窗。",
+  "limitations": "两个子块按相同编号接收十个成功父例程的输出。联合分布无原文数值，重接线仅作诊断。",
+  "python": "3.11.15",
+  "dependencies": "Python 3.11 standard library",
+  "command": [
+    "python3",
+    "-B",
+    "scripts/mek_siblings.py",
+    "--output",
+    "replay/mek-siblings/metrics.json"
+  ],
+  "test_command": [
+    "python3",
+    "-B",
+    "-m",
+    "unittest",
+    "discover",
+    "-s",
+    "tests",
+    "-p",
+    "test_mek_siblings.py"
+  ],
+  "reproduction_guide": "MEK_SIBLINGS_COMPARISON.md",
+  "sha256": {
+    "scripts/mek_siblings.py": "1b60d857b27d66db5c610e5d1570cb820d03eeac4ff6f7841a754633b146bf6f",
+    "tests/test_mek_siblings.py": "6016b991d92fa736ac353f8d9208433fbcd274666ba1c22837c2063718449823",
+    "results/mek-siblings-20261218/comparison.csv": "afba69f34ac7d68eeb06e35c468a2510a75b3a9c3552c16223eb28c2dd0e4c36",
+    "results/mek-siblings-20261218/metrics.json": "c5bf25ced705018fe8c5a14efc8fce9271e461e0c311359f410b5f06ee2331aa",
+    "results/mek-siblings-20261218/protocol.md": "dc967714508358685d2c17b99291a958227afef36c0fa73061e39430be73fc49",
+    "scripts/mek_repaired.py": "ac1eec8967ae2ad8837faa14e4a80c78c5f7721a173cec492b9d6f1256f040fc",
+    "scripts/mek_postselection.py": "600d1c985c10dcac0709e8673d867ea0c1df84001d802ad4647892c0e826a14c",
+    "scripts/mek_identities.py": "27abbcbafd529dbf96b66e4f5fc620cd56662c11c0f8f3baca95b7a006a57a4e"
+  }
+}
