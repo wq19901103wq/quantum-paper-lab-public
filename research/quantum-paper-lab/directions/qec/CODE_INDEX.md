@@ -9521,6 +9521,30 @@ Combine complete neural prediction blocks with the classical Table 1 columns.
 
 
 
+## [graphqec_pooled_fit.py](scripts/graphqec_pooled_fit.py)
+
+Refit the S1 Concat-Matching threshold with every archived d=7 shot.
+
+### `grids(extra)`
+
+Keep denominators paired with their counts before parity conversion.
+
+### `author_fit(source, series)`
+
+
+
+### `sensitivity(rows)`
+
+
+
+### `compare(series, reference)`
+
+
+
+### `main()`
+
+
+
 ## [graphqec_statistics.py](scripts/graphqec_statistics.py)
 
 GraphQEC v3 event statistics from fixed archived BB72 histograms (stdlib).

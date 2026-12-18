@@ -7990,6 +7990,17 @@
         "noise-qec",
         "reproduction-methods"
       ]
+    },
+    {
+      "id": "graphqec-pooled-fit-comparison",
+      "path": "directions/qec/GRAPHQEC_POOLED_FIT_COMPARISON.md",
+      "title": "GraphQEC 图 S1 追加样本后的匹配阈值",
+      "category": "implementation",
+      "summary": "用图 S1 累计计数重算匹配基线的 40 点阈值和全网格敏感度。",
+      "topic_ids": [
+        "noise-qec",
+        "reproduction-methods"
+      ]
     }
   ],
   "search_goal_groups": [
@@ -12103,7 +12114,8 @@
         "yan-bp-edges-comparison",
         "smith-biased-zero-comparison",
         "fern-xz-depth-comparison",
-        "cat-outer-flag-comparison"
+        "cat-outer-flag-comparison",
+        "graphqec-pooled-fit-comparison"
       ],
       "relations": [
         {
@@ -13275,6 +13287,11 @@
           "catalog": "runs",
           "id": "qec-cat-outer-flag",
           "reason": "检验外层少一个综合征位能否解释注 36 的 3×5 阈值，并对照 5×3、5×5。"
+        },
+        {
+          "catalog": "runs",
+          "id": "qec-graphqec-pooled-fit",
+          "reason": "用图 S1 累计计数重算匹配基线的 40 点阈值和全网格敏感度。"
         }
       ]
     },
@@ -15118,7 +15135,8 @@
         "yan-bp-edges-comparison",
         "smith-biased-zero-comparison",
         "fern-xz-depth-comparison",
-        "cat-outer-flag-comparison"
+        "cat-outer-flag-comparison",
+        "graphqec-pooled-fit-comparison"
       ],
       "relations": [
         {
@@ -17085,6 +17103,11 @@
           "catalog": "runs",
           "id": "qec-cat-outer-flag",
           "reason": "检验外层少一个综合征位能否解释注 36 的 3×5 阈值，并对照 5×3、5×5。"
+        },
+        {
+          "catalog": "runs",
+          "id": "qec-graphqec-pooled-fit",
+          "reason": "用图 S1 累计计数重算匹配基线的 40 点阈值和全网格敏感度。"
         }
       ]
     },
