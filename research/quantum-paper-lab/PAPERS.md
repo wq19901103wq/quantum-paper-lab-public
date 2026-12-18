@@ -1,6 +1,6 @@
 # 逐篇实现清单
 
-共 70 篇，744 项运行记录（含本地模拟与分析）；完整复现 6 篇。
+共 70 篇，745 项运行记录（含本地模拟与分析）；完整复现 6 篇。
 
 查跨方向的论文、方法和原文，可打开 [AI × 量子计算逐篇书目](docs/AI_QUANTUM_PAPERS.md)。本表按实现登记统计。
 
@@ -12,7 +12,7 @@
 | --- | ---: | --- |
 | [原子重排](directions/rearrangement/PAPERS.md) | 10 | 91 项运行记录；完整复现 0 篇 |
 | [成像、光镊生成与读出](directions/imaging-readout/PAPERS.md) | 7 | 48 项运行记录；完整复现 0 篇 |
-| [实验控制与自动优化](directions/control/PAPERS.md) | 28 | 243 项运行记录；完整复现 1 篇 |
+| [实验控制与自动优化](directions/control/PAPERS.md) | 28 | 244 项运行记录；完整复现 1 篇 |
 | [纠错与神经解码](directions/qec/PAPERS.md) | 23 | 349 项运行记录；完整复现 5 篇 |
 | [编译与调度](directions/compilation/PAPERS.md) | 2 | 13 项运行记录；完整复现 0 篇 |
 
@@ -283,6 +283,7 @@
 - [连续变量传态的共同损耗](directions/control/results/zhang-loss-20261215/metrics.json)：130 mW 时，两组原文转换系数下的图 8 损耗区间均与图 10 不相交。 限制：放开转换系数后，有限网格不能排除所有连续取值。图 19 理论三角仍未吻合。
 - [Zhang 等连续变量传态的泵浦与增益扫描](directions/control/results/zhang-pump-20261214/metrics.json)：图 15 首轮通过 11/189 点，统一使用探测前增益后通过 189/189 点。 限制：图 8、10 缺逐点损耗，图 19 两组预测无法在同一条件下吻合。
 - [Zhang 等连续变量传态的输出保真度](directions/control/results/zhang-teleport-2003-20261214/metrics.json)：给定压缩和反压缩量，Bob 输出保真度 0.686184、噪声 2.82094 dB 均与第 IV D 节一致。 限制：该项直接采用论文给出的压缩量，只计算固定输入下的预测和初步取点。
+- [Zhang 等光束传态的图 19](directions/control/results/zhang-transfer-20261219/metrics.json)：给定图 10 的两组谱，图 19 方块和三角在同一 Victor 输出面通过 14/14。由图 8 独立前推，60 mW 三角比原图高 0.03476。 限制：方块使用实测输入。独立前推各列只有真空通过，7、12 mW 缺增益。图 8 和图 10 的共同损耗及 EOM 频响仍未确定。
 - [原子检测算法对比（本地模拟）](directions/imaging-readout/results/local-atom-detection/metrics.json)：历史高斯模拟已运行：80ms总错误率GN/Wiener/RL/ROI为0.66%/0.86%/1.11%/1.56%；这是简化模型结果，不构成论文Fig.11复现。 限制：17px PSF与20px间距不重叠；本地相机常数、8校准/12测试图；缺SR和类别分母，旧CR参照公式未对齐原文；计时为均值。
 - [作者成像模型完整曝光比较](directions/imaging-readout/results/author-detection-full-20261102/metrics.json)：12档曝光、240校准帧和1200测试帧，完成八方法条件FP/FN、振幅、方差与耗时比较。 限制：公开配置未确认为原文配置；GN本地重建，NPR使用已知相位；论文完整算法排序尚未重现。
 - [作者成像模型全尺寸短跑](directions/imaging-readout/results/author-detection-grid40-smoke-20261102/metrics.json)：1024²像素、40²位点，5/20/80ms，每点2校准加3测试；包含条件FP/FN、振幅与成本。 限制：小样本；公开配置未确认与论文相同，GN本地重建，SR使用已知相位。

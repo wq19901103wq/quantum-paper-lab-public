@@ -1,0 +1,608 @@
+{
+  "source": "quant-ph/0207076v1",
+  "vertices_sha256": "574b16c18784cfd0ef5325ece025e61a0d9f993134275256213a13a99800f3df",
+  "tolerance": 0.00407654852225116,
+  "paper_reproduced": false,
+  "port_audit": {
+    "bob_db_at_unit_gain": 2.820943232917617,
+    "victor_gain_with_bob_unit_gain": 0.9691323439035557,
+    "victor_db_fixed_electronics": 2.6929707154718985,
+    "victor_db_retuned": 2.9064909151611285,
+    "passive_loss_residual": -2.220446049250313e-16,
+    "passive_inverse_of_3_54_db": 3.6939057010976444,
+    "paper_corrected_noise_db": 3.47
+  },
+  "summary": {
+    "common-.972/Bob/square": {
+      "passed": 1,
+      "total": 7,
+      "missing": 0,
+      "worst": {
+        "branch": "square",
+        "power_mw": 60.0,
+        "paper": 0.6668418072698449,
+        "model": 0.6758763558045591,
+        "delta": 0.009034548534714193,
+        "reading": "common-.972",
+        "port": "Bob",
+        "excess_noise_scale": 1.0394006559295468,
+        "tolerance": 0.00407654852225116,
+        "passed": false
+      }
+    },
+    "common-.972/Victor/square": {
+      "passed": 7,
+      "total": 7,
+      "missing": 0,
+      "worst": {
+        "branch": "square",
+        "power_mw": 19.992254816535965,
+        "paper": 0.6434016532669007,
+        "model": 0.6443056936856572,
+        "delta": 0.0009040404187564688,
+        "reading": "common-.972",
+        "port": "Victor",
+        "excess_noise_scale": 1.0394006559295468,
+        "tolerance": 0.00407654852225116,
+        "passed": true
+      }
+    },
+    "common-.990/Bob/square": {
+      "passed": 7,
+      "total": 7,
+      "missing": 0,
+      "worst": {
+        "branch": "square",
+        "power_mw": 30.012585923129052,
+        "paper": 0.65291359981882,
+        "model": 0.6526601483720617,
+        "delta": -0.00025345144675836817,
+        "reading": "common-.990",
+        "port": "Bob",
+        "excess_noise_scale": 1.001947871963821,
+        "tolerance": 0.00407654852225116,
+        "passed": true
+      }
+    },
+    "common-.990/Victor/square": {
+      "passed": 2,
+      "total": 7,
+      "missing": 0,
+      "worst": {
+        "branch": "square",
+        "power_mw": 60.0,
+        "paper": 0.6668418072698449,
+        "model": 0.6587258071938579,
+        "delta": -0.008116000075987007,
+        "reading": "common-.990",
+        "port": "Victor",
+        "excess_noise_scale": 1.001947871963821,
+        "tolerance": 0.00407654852225116,
+        "passed": false
+      }
+    },
+    "effective-theory/Bob/square": {
+      "passed": 1,
+      "total": 7,
+      "missing": 0,
+      "worst": {
+        "branch": "square",
+        "power_mw": 60.0,
+        "paper": 0.6668418072698449,
+        "model": 0.6758763558045591,
+        "delta": 0.009034548534714193,
+        "reading": "effective-theory",
+        "port": "Bob",
+        "excess_noise_scale": 1.0394006559295468,
+        "tolerance": 0.00407654852225116,
+        "passed": false
+      }
+    },
+    "effective-theory/Victor/square": {
+      "passed": 7,
+      "total": 7,
+      "missing": 0,
+      "worst": {
+        "branch": "square",
+        "power_mw": 19.992254816535965,
+        "paper": 0.6434016532669007,
+        "model": 0.6443056936856572,
+        "delta": 0.0009040404187564688,
+        "reading": "effective-theory",
+        "port": "Victor",
+        "excess_noise_scale": 1.0394006559295468,
+        "tolerance": 0.00407654852225116,
+        "passed": true
+      }
+    },
+    "undo-theory-monitor/Bob/square": {
+      "passed": 1,
+      "total": 7,
+      "missing": 0,
+      "worst": {
+        "branch": "square",
+        "power_mw": 60.0,
+        "paper": 0.6668418072698449,
+        "model": 0.6758763558045591,
+        "delta": 0.009034548534714193,
+        "reading": "undo-theory-monitor",
+        "port": "Bob",
+        "excess_noise_scale": 1.0394006559295468,
+        "tolerance": 0.00407654852225116,
+        "passed": false
+      }
+    },
+    "undo-theory-monitor/Victor/square": {
+      "passed": 7,
+      "total": 7,
+      "missing": 0,
+      "worst": {
+        "branch": "square",
+        "power_mw": 19.992254816535965,
+        "paper": 0.6434016532669007,
+        "model": 0.6443056936856572,
+        "delta": 0.0009040404187564688,
+        "reading": "undo-theory-monitor",
+        "port": "Victor",
+        "excess_noise_scale": 1.0394006559295468,
+        "tolerance": 0.00407654852225116,
+        "passed": true
+      }
+    },
+    "undo-theory-propagation/Bob/square": {
+      "passed": 7,
+      "total": 7,
+      "missing": 0,
+      "worst": {
+        "branch": "square",
+        "power_mw": 30.012585923129052,
+        "paper": 0.65291359981882,
+        "model": 0.6526601483720617,
+        "delta": -0.00025345144675836817,
+        "reading": "undo-theory-propagation",
+        "port": "Bob",
+        "excess_noise_scale": 1.001947871963821,
+        "tolerance": 0.00407654852225116,
+        "passed": true
+      }
+    },
+    "undo-theory-propagation/Victor/square": {
+      "passed": 2,
+      "total": 7,
+      "missing": 0,
+      "worst": {
+        "branch": "square",
+        "power_mw": 60.0,
+        "paper": 0.6668418072698449,
+        "model": 0.6587258071938579,
+        "delta": -0.008116000075987007,
+        "reading": "undo-theory-propagation",
+        "port": "Victor",
+        "excess_noise_scale": 1.001947871963821,
+        "tolerance": 0.00407654852225116,
+        "passed": false
+      }
+    },
+    "common-.972/Bob/triangle": {
+      "passed": 1,
+      "total": 7,
+      "missing": 0,
+      "worst": {
+        "branch": "triangle",
+        "power_mw": 60.0,
+        "paper": 0.7009896953912353,
+        "model": 0.7243332273432401,
+        "delta": 0.02334353195200478,
+        "reading": "common-.972",
+        "port": "Bob",
+        "excess_noise_scale": 1.0394006559295468,
+        "tolerance": 0.00407654852225116,
+        "passed": false
+      }
+    },
+    "common-.972/Victor/triangle": {
+      "passed": 1,
+      "total": 7,
+      "missing": 0,
+      "worst": {
+        "branch": "triangle",
+        "power_mw": 60.0,
+        "paper": 0.7009896953912353,
+        "model": 0.7127325029502277,
+        "delta": 0.011742807558992374,
+        "reading": "common-.972",
+        "port": "Victor",
+        "excess_noise_scale": 1.0394006559295468,
+        "tolerance": 0.00407654852225116,
+        "passed": false
+      }
+    },
+    "common-.990/Bob/triangle": {
+      "passed": 1,
+      "total": 7,
+      "missing": 0,
+      "worst": {
+        "branch": "triangle",
+        "power_mw": 60.0,
+        "paper": 0.7009896953912353,
+        "model": 0.7122112503971157,
+        "delta": 0.011221555005880401,
+        "reading": "common-.990",
+        "port": "Bob",
+        "excess_noise_scale": 1.001947871963821,
+        "tolerance": 0.00407654852225116,
+        "passed": false
+      }
+    },
+    "common-.990/Victor/triangle": {
+      "passed": 7,
+      "total": 7,
+      "missing": 0,
+      "worst": {
+        "branch": "triangle",
+        "power_mw": 30.012585923129052,
+        "paper": 0.6807700147208696,
+        "model": 0.6813325854554729,
+        "delta": 0.0005625707346033071,
+        "reading": "common-.990",
+        "port": "Victor",
+        "excess_noise_scale": 1.001947871963821,
+        "tolerance": 0.00407654852225116,
+        "passed": true
+      }
+    },
+    "effective-theory/Bob/triangle": {
+      "passed": 1,
+      "total": 7,
+      "missing": 0,
+      "worst": {
+        "branch": "triangle",
+        "power_mw": 60.0,
+        "paper": 0.7009896953912353,
+        "model": 0.7115918915613056,
+        "delta": 0.0106021961700703,
+        "reading": "effective-theory",
+        "port": "Bob",
+        "excess_noise_scale": 1.0,
+        "tolerance": 0.00407654852225116,
+        "passed": false
+      }
+    },
+    "effective-theory/Victor/triangle": {
+      "passed": 7,
+      "total": 7,
+      "missing": 0,
+      "worst": {
+        "branch": "triangle",
+        "power_mw": 19.992254816535965,
+        "paper": 0.6663254444570264,
+        "model": 0.6660932692777072,
+        "delta": -0.00023217517931917175,
+        "reading": "effective-theory",
+        "port": "Victor",
+        "excess_noise_scale": 1.0,
+        "tolerance": 0.00407654852225116,
+        "passed": true
+      }
+    },
+    "undo-theory-monitor/Bob/triangle": {
+      "passed": 1,
+      "total": 7,
+      "missing": 0,
+      "worst": {
+        "branch": "triangle",
+        "power_mw": 60.0,
+        "paper": 0.7009896953912353,
+        "model": 0.7320211774228367,
+        "delta": 0.031031482031601332,
+        "reading": "undo-theory-monitor",
+        "port": "Bob",
+        "excess_noise_scale": 1.062510998901189,
+        "tolerance": 0.00407654852225116,
+        "passed": false
+      }
+    },
+    "undo-theory-monitor/Victor/triangle": {
+      "passed": 1,
+      "total": 7,
+      "missing": 0,
+      "worst": {
+        "branch": "triangle",
+        "power_mw": 60.0,
+        "paper": 0.7009896953912353,
+        "model": 0.7199158657768296,
+        "delta": 0.0189261703855943,
+        "reading": "undo-theory-monitor",
+        "port": "Victor",
+        "excess_noise_scale": 1.062510998901189,
+        "tolerance": 0.00407654852225116,
+        "passed": false
+      }
+    },
+    "undo-theory-propagation/Bob/triangle": {
+      "passed": 1,
+      "total": 7,
+      "missing": 0,
+      "worst": {
+        "branch": "triangle",
+        "power_mw": 60.0,
+        "paper": 0.7009896953912353,
+        "model": 0.7320211774228367,
+        "delta": 0.031031482031601332,
+        "reading": "undo-theory-propagation",
+        "port": "Bob",
+        "excess_noise_scale": 1.062510998901189,
+        "tolerance": 0.00407654852225116,
+        "passed": false
+      }
+    },
+    "undo-theory-propagation/Victor/triangle": {
+      "passed": 1,
+      "total": 7,
+      "missing": 0,
+      "worst": {
+        "branch": "triangle",
+        "power_mw": 60.0,
+        "paper": 0.7009896953912353,
+        "model": 0.7199158657768296,
+        "delta": 0.0189261703855943,
+        "reading": "undo-theory-propagation",
+        "port": "Victor",
+        "excess_noise_scale": 1.062510998901189,
+        "tolerance": 0.00407654852225116,
+        "passed": false
+      }
+    },
+    "offline/Victor/circle": {
+      "passed": 4,
+      "total": 6,
+      "missing": 0,
+      "worst": {
+        "branch": "circle",
+        "power_mw": 37.00648659115113,
+        "paper": 0.5700237798663798,
+        "model": 0.5621752359228029,
+        "delta": -0.007848543943576813,
+        "reading": "offline",
+        "port": "Victor",
+        "excess_noise_scale": 1.0,
+        "tolerance": 0.00407654852225116,
+        "passed": false
+      }
+    },
+    "forward-0.019/HWHM/Bob/triangle": {
+      "passed": 1,
+      "total": 7,
+      "missing": 2,
+      "worst": {
+        "branch": "triangle",
+        "power_mw": 60.0,
+        "paper": 0.7009896953912353,
+        "model": 0.7491039304841642,
+        "delta": 0.04811423509292889,
+        "reading": "forward-0.019/HWHM",
+        "port": "Bob",
+        "excess_noise_scale": 1.0,
+        "tolerance": 0.00407654852225116,
+        "passed": false
+      }
+    },
+    "forward-0.019/HWHM/Victor/triangle": {
+      "passed": 1,
+      "total": 7,
+      "missing": 2,
+      "worst": {
+        "branch": "triangle",
+        "power_mw": 60.0,
+        "paper": 0.7009896953912353,
+        "model": 0.7357515237396547,
+        "delta": 0.034761828348419344,
+        "reading": "forward-0.019/HWHM",
+        "port": "Victor",
+        "excess_noise_scale": 1.0,
+        "tolerance": 0.00407654852225116,
+        "passed": false
+      }
+    },
+    "forward-0.019/length/Bob/triangle": {
+      "passed": 1,
+      "total": 7,
+      "missing": 2,
+      "worst": {
+        "branch": "triangle",
+        "power_mw": 60.0,
+        "paper": 0.7009896953912353,
+        "model": 0.7501412004408207,
+        "delta": 0.04915150504958532,
+        "reading": "forward-0.019/length",
+        "port": "Bob",
+        "excess_noise_scale": 1.0,
+        "tolerance": 0.00407654852225116,
+        "passed": false
+      }
+    },
+    "forward-0.019/length/Victor/triangle": {
+      "passed": 1,
+      "total": 7,
+      "missing": 2,
+      "worst": {
+        "branch": "triangle",
+        "power_mw": 60.0,
+        "paper": 0.7009896953912353,
+        "model": 0.7366741934470142,
+        "delta": 0.03568449805577889,
+        "reading": "forward-0.019/length",
+        "port": "Victor",
+        "excess_noise_scale": 1.0,
+        "tolerance": 0.00407654852225116,
+        "passed": false
+      }
+    },
+    "forward-0.021/HWHM/Bob/triangle": {
+      "passed": 1,
+      "total": 7,
+      "missing": 2,
+      "worst": {
+        "branch": "triangle",
+        "power_mw": 60.0,
+        "paper": 0.7009896953912353,
+        "model": 0.7304673918250256,
+        "delta": 0.02947769643379028,
+        "reading": "forward-0.021/HWHM",
+        "port": "Bob",
+        "excess_noise_scale": 1.0,
+        "tolerance": 0.00407654852225116,
+        "passed": false
+      }
+    },
+    "forward-0.021/HWHM/Victor/triangle": {
+      "passed": 1,
+      "total": 7,
+      "missing": 2,
+      "worst": {
+        "branch": "triangle",
+        "power_mw": 19.992254816535965,
+        "paper": 0.6663254444570264,
+        "model": 0.6848439506726834,
+        "delta": 0.018518506215657093,
+        "reading": "forward-0.021/HWHM",
+        "port": "Victor",
+        "excess_noise_scale": 1.0,
+        "tolerance": 0.00407654852225116,
+        "passed": false
+      }
+    },
+    "forward-0.021/length/Bob/triangle": {
+      "passed": 1,
+      "total": 7,
+      "missing": 2,
+      "worst": {
+        "branch": "triangle",
+        "power_mw": 60.0,
+        "paper": 0.7009896953912353,
+        "model": 0.7322881744020686,
+        "delta": 0.03129847901083327,
+        "reading": "forward-0.021/length",
+        "port": "Bob",
+        "excess_noise_scale": 1.0,
+        "tolerance": 0.00407654852225116,
+        "passed": false
+      }
+    },
+    "forward-0.021/length/Victor/triangle": {
+      "passed": 1,
+      "total": 7,
+      "missing": 2,
+      "worst": {
+        "branch": "triangle",
+        "power_mw": 19.992254816535965,
+        "paper": 0.6663254444570264,
+        "model": 0.6854333037549222,
+        "delta": 0.019107859297895824,
+        "reading": "forward-0.021/length",
+        "port": "Victor",
+        "excess_noise_scale": 1.0,
+        "tolerance": 0.00407654852225116,
+        "passed": false
+      }
+    }
+  },
+  "final_print_nonzero": [
+    {
+      "branch": "square",
+      "mw": 7,
+      "y_px": 251,
+      "estimate": 0.5881889763779528,
+      "v1_minus_print": 0.00017927183855726003,
+      "model_minus_print": 0.0005954730817990805
+    },
+    {
+      "branch": "square",
+      "mw": 12,
+      "y_px": 212,
+      "estimate": 0.6086614173228346,
+      "v1_minus_print": 0.00025263544582121433,
+      "model_minus_print": 0.0006511622756573132
+    },
+    {
+      "branch": "square",
+      "mw": 20,
+      "y_px": 146,
+      "estimate": 0.6433070866141732,
+      "v1_minus_print": 9.45666527274458e-05,
+      "model_minus_print": 0.0009986070714839146
+    },
+    {
+      "branch": "square",
+      "mw": 30,
+      "y_px": 128,
+      "estimate": 0.6527559055118111,
+      "v1_minus_print": 0.0001576943070089598,
+      "model_minus_print": 0.0006585860739871663
+    },
+    {
+      "branch": "square",
+      "mw": 45,
+      "y_px": 110,
+      "estimate": 0.6622047244094489,
+      "v1_minus_print": 4.417152532631974e-05,
+      "model_minus_print": 0.0005543517144149801
+    },
+    {
+      "branch": "square",
+      "mw": 60,
+      "y_px": 102,
+      "estimate": 0.6664041994750656,
+      "v1_minus_print": 0.00043760779477930445,
+      "model_minus_print": 0.0007757256110292321
+    },
+    {
+      "branch": "triangle",
+      "mw": 7,
+      "y_px": 192,
+      "estimate": 0.6191601049868767,
+      "v1_minus_print": 0.0006383323361898174,
+      "model_minus_print": 0.0006833966989150397
+    },
+    {
+      "branch": "triangle",
+      "mw": 12,
+      "y_px": 150,
+      "estimate": 0.6412073490813648,
+      "v1_minus_print": 0.000998516619008849,
+      "model_minus_print": 0.0009693505101988631
+    },
+    {
+      "branch": "triangle",
+      "mw": 20,
+      "y_px": 103,
+      "estimate": 0.6658792650918635,
+      "v1_minus_print": 0.0004461793651628909,
+      "model_minus_print": 0.00021400418584371916
+    },
+    {
+      "branch": "triangle",
+      "mw": 30,
+      "y_px": 76,
+      "estimate": 0.6800524934383202,
+      "v1_minus_print": 0.000717521282549427,
+      "model_minus_print": 0.0007705908447450671
+    },
+    {
+      "branch": "triangle",
+      "mw": 45,
+      "y_px": 49,
+      "estimate": 0.6942257217847769,
+      "v1_minus_print": 0.00013278801026328502,
+      "model_minus_print": 6.77510925660707e-05
+    },
+    {
+      "branch": "triangle",
+      "mw": 60,
+      "y_px": 37,
+      "estimate": 0.7005249343832021,
+      "v1_minus_print": 0.00046476100803327647,
+      "model_minus_print": 0.00028571422524725776
+    }
+  ]
+}

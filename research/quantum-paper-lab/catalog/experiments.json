@@ -1551,6 +1551,13 @@
       "scope": "从光学参数计算单位增益下的方差和保真度，分别比较 Bob 输出与 Victor 探测结果。"
     },
     {
+      "id": "control-zhang-transfer",
+      "direction": "control",
+      "environment": ".deps/bk98",
+      "script": "scripts/zhang_transfer.py",
+      "scope": "按原文实测和理论谱各自的来源重算图 19，并从图 8 增益独立前推。"
+    },
+    {
       "id": "imaging-atom-detection",
       "direction": "imaging-readout",
       "environment": ".venv",
