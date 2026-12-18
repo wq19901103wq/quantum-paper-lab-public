@@ -1,0 +1,56 @@
+{
+  "experiment": {
+    "id": "qec-zen-all-p",
+    "direction": "qec",
+    "environment": ".venv",
+    "script": "scripts/zen_all_p.py",
+    "scope": "图 9b 稳定子测量基线的二次拟合系数。"
+  },
+  "date": "2026-12-18",
+  "status": "passed",
+  "status_scope": "execution",
+  "exit_code": 0,
+  "paper_id": "arxiv:2402.17761",
+  "paper_reproduced": false,
+  "scope": "图 9b 稳定子测量基线的二次拟合系数。",
+  "result": "原图为 15.1，印刷基线低噪极限 13.155556，差 −1.944444。印刷基线和 73 类候选在连续噪声区间内均低于舍入下沿 15.05。",
+  "limitations": "使用已归档恢复表和固定二次形状下的非负拟合权重。训练和作者实际拟合选择仍未复现。",
+  "python": "3.11.15",
+  "dependencies": "Python standard library",
+  "command": [
+    "python3",
+    "-B",
+    "scripts/zen_all_p.py",
+    "--output",
+    "replay/zen-all-p/metrics.json"
+  ],
+  "test_command": [
+    "python3",
+    "-B",
+    "-m",
+    "unittest",
+    "discover",
+    "-s",
+    "tests",
+    "-p",
+    "test_zen_all_p.py"
+  ],
+  "reproduction_guide": "ZEN_ALL_P_COMPARISON.md",
+  "sha256": {
+    "scripts/zen_all_p.py": "40b54d1c554465e9ea653514e719c74c6a08823b52c0c0cf1ba2f403d8bafd0e",
+    "tests/test_zen_all_p.py": "8574f2a10119440e15ff50d3a39f1c8b4583240f9c38663960cc8e5ff80f74bc",
+    "results/zen-all-p-20261218/comparison.csv": "38caa67469b54ab85efa41d7da736cf51ba15e3d7e1deba73e3592f47504c85f",
+    "results/zen-all-p-20261218/metrics.json": "5cf76325066937d08ef3204baa2703dfe52842807de588d34ff6fe79d6e14052",
+    "results/zen-all-p-20261218/protocol.md": "d5456b9f3fef2d701bbce4a1f34620eec44f2485b7ba37c569275e3b5e44a710",
+    "scripts/zen_coefficients.py": "02359a0b5c8587d8cb70e5484a8f0fbf623c2804ce744c018c8c35cacdeb990d",
+    "scripts/zen_curve_classes.py": "4bb036773e77b6c5800d4e0f90b77f236525fc7a4387fc84de933bbab6208e85",
+    "scripts/zen_fault_orders.py": "51a9f57de763d5344a166ae2faa88ce63006758e3c04c615ff31e7c530d541fe",
+    "scripts/zen_orders.py": "4120f32a118d45520f2e9113f33c368613c2d344257fd92f2305c4f077c62b29",
+    "scripts/zen_surface17_lookup.py": "06c32646ce72079885a513763eceaa1f34e20d853c6d139173b3ff5683ce26f1",
+    "results/zen-curve-classes-20261218/metrics.json": "59effa204875b48715596b0e88e4415449020f11ab825abaf714e4076ccacb7e",
+    "results/zen-joint-recovery-20261218/metrics.json": "1091c73065727d6baa9efa4c998b487d6f3c21c80871a90df252b6530d96631e",
+    "references/zen-fig9.json": "5ef5db814cdfa6e0353d73afe1614f402215a995cff0ee889cfab07636387d11",
+    "references/zen-table1.json": "07361cf6ccf159132617f935af13ab938db1875a7c5b11bd0788723132586407",
+    "references/zen-fig21-surface.json": "2eb7b5641f1b4fd2cbf5854c431868f9e7d6cde1bf0b1a996570384fd6e2d931"
+  }
+}
