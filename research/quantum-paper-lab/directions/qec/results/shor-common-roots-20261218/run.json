@@ -1,0 +1,51 @@
+{
+  "experiment": {
+    "id": "qec-shor-common-roots",
+    "direction": "qec",
+    "environment": ".venv",
+    "script": "scripts/shor_common_roots.py",
+    "scope": "第 7 页分块相对直接散列的阈值改善，表 II 与后续论文表 I 的 14 个共同块长。"
+  },
+  "date": "2026-12-18",
+  "status": "passed",
+  "status_scope": "execution",
+  "exit_code": 0,
+  "paper_id": "arxiv:quant-ph/9604006",
+  "paper_reproduced": false,
+  "scope": "第 7 页分块相对直接散列的阈值改善，表 II 与后续论文表 I 的 14 个共同块长。",
+  "result": "正文称约 0.1%，本次绝对下降 0.106646 个百分点，相对下降 0.131547%，分别比 0.1 高 0.006646 和 0.031547 个百分点，均符合。原表通过 9/14，后作 14/14。",
+  "limitations": "五行的两套印数区间互不相交。两篇论文复用同一组绘图指令，后作未注明勘误。图 3 原比较仍为 609/832。",
+  "python": "3.11.15",
+  "dependencies": "Python standard library",
+  "command": [
+    "python3",
+    "-B",
+    "scripts/shor_common_roots.py",
+    "--output",
+    "replay/shor-common-roots/metrics.json"
+  ],
+  "test_command": [
+    "python3",
+    "-B",
+    "-m",
+    "unittest",
+    "discover",
+    "-s",
+    "tests",
+    "-p",
+    "test_shor_common_roots.py"
+  ],
+  "reproduction_guide": "SHOR_COMMON_ROOTS_COMPARISON.md",
+  "sha256": {
+    "scripts/shor_common_roots.py": "bba617802bc5c77ed4ec7e4371391080cfce3db78c27b1ef30fe91719833206d",
+    "tests/test_shor_common_roots.py": "4267d293d71f25db769ca5f309ad4c5e6ca715189de9878ae4fd2389d06308c5",
+    "results/shor-common-roots-20261218/comparison.csv": "e17849ce24bea805350a4d902b86231626cffd69e68c81085b0041ec2bba4a10",
+    "results/shor-common-roots-20261218/metrics.json": "54b42df6415a077329455e30e59cdc407ab217f1de372ee19cc69814d27a139e",
+    "results/shor-common-roots-20261218/protocol.md": "36eff168ffff033de22e35db5f58fb79fb8726d87505e1017de4302194a8423e",
+    "results/shor-common-roots-20261218/sources.json": "b667ba055906217be79ebb0456e51aafadef1c590c2f7ffb040878e3052b8731",
+    "scripts/shor_smolin.py": "5745b1dc36ddb61f99be0e47d263f2ad4c716a76939701317b92bc10c2f7033a",
+    "scripts/shor_tail.py": "83da5c65f641d16df2aadc3f3858d53f714ac687dc638e8a5535d27e2c6dfc49",
+    "results/cat-capacity-20261214/reference.csv": "fdb3a789f22cb5c16f0df75bc87d3683b157bd49e263f4ebd7873c17c16ab53c"
+  },
+  "source_pdf_sha256": "7e4931962241af7ad0efa30807d2903a964d8e0a058a44b98571e68f7d828a0e"
+}
