@@ -1619,6 +1619,8 @@ Fern 与 Whaley 第 7 页用物理熵为 1 固定输入，再算 5 in 16 的逻�
 
 ## 抽样精度和比较次数
 
+**固定取点后再比较拟合权重。** GraphQEC 的两种 BB 码阈值都随权重移动，按样本量加权时 BP-OSD 交点甚至外推到 0.01865，远超最高采样点 0.0075。先以等权重算旧交点，再对比三种权重，不把错位数当作独立试验数。 [原文对照](../directions/qec/GRAPHQEC_BB_WEIGHTS_COMPARISON.md) · [逐项差值](../directions/qec/results/graphqec-bb-weights-20261218/comparison.csv)
+
 **比较相邻变化前先对齐两边可读的线段。** Fujii 图 8 初稿用原图 211 对和仿真 240 对比较奇偶校验。逐个检查两端后，仿真的上升数从 206/240 改为 181/211，原图为 161/211。逐组重算最高点也把完整组的原图并列数从 4 改为 1。两项已加入测试。 [原文对照](../directions/control/FUJII_VIRTUAL_GAIN_COMPARISON.md) · [逐项差值](../directions/control/results/fujii-virtual-gain-20261218/comparison.csv)
 
 **取消筛选前先检查输入是否保留被删的观测。** GraphQEC 原提取表已删去 BB144 网络低端三行，初稿两种筛选得到相同的 72 个窗口。核对首发完整计数后补回三行，保留零计数但只对正值取对数，得到 77 个有效窗口。没有一个窗口同时命中两种解码器的印数。 [原文对照](../directions/qec/GRAPHQEC_BB_THRESHOLDS_COMPARISON.md) · [逐项差值](../directions/qec/results/graphqec-bb-thresholds-20261218/comparison.csv)
