@@ -1581,6 +1581,8 @@ Fern 与 Whaley 第 7 页用物理熵为 1 固定输入，再算 5 in 16 的逻�
 
 ## 抽样精度和比较次数
 
+**共享抽样时只共用标签，必须逐点重建条件后验。** Steane 第三级初稿把 343 个物理位误作 1,029 个，并复用了已收缩的后验。正式抽样前修正，补上反转网格和低层精确熵测试。第 5 至 7 级先合并二级的 930 个位置轨道，保留 64 个综合征和四个真实逻辑标签，缩小抽样规模后全部通过。第 3、4 级精度合格仍有点差，未借括号改判。 [原文对照](../directions/qec/FERN_STEANE_JOINT_COMPARISON.md) · [逐项差值](../directions/qec/results/fern-steane-joint-20261218/comparison.csv)
+
 **共用实例的图不能算独立重复。** 在 Fujii 图 5 和图 8 的同条件格点，先比对每个耦合数组和容量，再沿用各图的原容差。原图读数的区间相交，仍有本地奇偶校验容量同时偏高。缺少标记的点不以零值代替。 [原文对照](../directions/control/FUJII_SHARED_SETTINGS_COMPARISON.md) · [逐项差值](../directions/control/results/fujii-shared-settings-20261218/comparison.csv)
 
 **穷举现有轮次可以排除选模解释。** Yan 的三条初始化历史可分别取最小错数来给均值划下界。初稿以最大超差评分选代表轮，平局时误报为均值最近，已加均值距离打破平局。d5 最小均值仍高出 1.411314 个百分点。两端分布的诊断与均值判定分开保留。 [原文对照](../directions/qec/YAN_SELECTION_BOUND_COMPARISON.md) · [逐项差值](../directions/qec/results/yan-selection-bound-20261218/comparison.csv)
