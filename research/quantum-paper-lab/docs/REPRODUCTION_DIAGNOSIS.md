@@ -1597,6 +1597,8 @@ Fern 与 Whaley 第 7 页用物理熵为 1 固定输入，再算 5 in 16 的逻�
 
 ## 抽样精度和比较次数
 
+**比较整条曲线时，要按每格的实际分母重新拟合。** GraphQEC 图 S1 合并追加样本后有一格两边分母分别为 8 万与 40 万。初稿要求分母相等，无法覆盖这组对照。改用不等样本量的超几何分配并与小规模组合数逐项核对。两组阈值差都在模拟波动范围内，但都超出了印数精度。 [原文对照](../directions/qec/GRAPHQEC_JOINT_FIT_COMPARISON.md) · [逐项差值](../directions/qec/results/graphqec-joint-fit-20261218/comparison.csv)
+
 **子树复用时按独立组重算根的不确定度。** Fern 与 Whaley 的退极化十层树按各位置分别建池再重抽标记，组内上层输出共享底部样本。每点 768 组的删组标准误比之前完整树预算下小约 10.9 倍，换插值点却仍移动 0.00001716 个百分点。应同时检查这两种误差。 [原文对照](../directions/qec/FERN_DEPOL_DEPTH_COMPARISON.md) · [逐项差值](../directions/qec/results/fern-depol-depth-20261218/comparison.csv)
 
 **更新单点计数时同步检查拟合输入。** GraphQEC 图 S1 的 32 万次追加结果已进入单点对照，旧阈值仍取首批 8 万次。本次只把该点换成累计 40 万次，首发分母仍为 8 万。单点更接近首发，40 点阈值反而降低约 0.00000325。两种求解器的最大差小于 1.12×10⁻¹⁰。 [原文对照](../directions/qec/GRAPHQEC_POOLED_FIT_COMPARISON.md) · [逐项差值](../directions/qec/results/graphqec-pooled-fit-20261218/comparison.csv)

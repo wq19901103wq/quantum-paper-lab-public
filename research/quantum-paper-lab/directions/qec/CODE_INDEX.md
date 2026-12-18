@@ -9554,6 +9554,34 @@ with the initial-submission count (7,101 errors in 80,000 shots).
 
 
 
+## [graphqec_joint_fit.py](scripts/graphqec_joint_fit.py)
+
+Conditional global fluctuation diagnostic for GraphQEC S1 thresholds.
+
+### `hypergeom_cdf(total, first, second)`
+
+Return exact-support probabilities for first-side errors conditional on total.
+
+### `draw_support(rng, support)`
+
+
+
+### `threshold(rows)`
+
+
+
+### `conditional_diagnostic(series, replicates=REPLICATES, seed=SEED, local_key='original')`
+
+
+
+### `conditional_diagnostic.quantile(q)`
+
+
+
+### `main()`
+
+
+
 ## [graphqec_locked.py](scripts/graphqec_locked.py)
 
 Offline BB72 nine-point single-version (locked) comparison plus five cross-version pairs.
