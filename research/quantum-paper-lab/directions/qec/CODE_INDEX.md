@@ -11231,6 +11231,42 @@ Leading coefficient of u_A and u_B from the exact polynomials.
 
 
 
+## [mek_partial_pairs.py](scripts/mek_partial_pairs.py)
+
+MEK two-round partial sibling matching enumeration.
+
+### `costs(k, a1, a2, target)`
+
+
+
+### `costs.account(parents)`
+
+
+
+### `partial_matchings(items, k)`
+
+
+
+### `block(pair_probs, pairs)`
+
+
+
+### `summarize(k, pair_probs, a1)`
+
+
+
+### `summarize.record(x)`
+
+
+
+### `build()`
+
+
+
+### `main()`
+
+
+
 ## [mek_postselection.py](scripts/mek_postselection.py)
 
 MEK actual encoded inputs, joint postselection, exact error enumeration.

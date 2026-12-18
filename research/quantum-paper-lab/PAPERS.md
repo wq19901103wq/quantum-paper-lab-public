@@ -1,6 +1,6 @@
 # 逐篇实现清单
 
-共 70 篇，687 项运行记录（含本地模拟与分析）；完整复现 5 篇。
+共 70 篇，688 项运行记录（含本地模拟与分析）；完整复现 5 篇。
 
 查跨方向的论文、方法和原文，可打开 [AI × 量子计算逐篇书目](docs/AI_QUANTUM_PAPERS.md)。本表按实现登记统计。
 
@@ -13,7 +13,7 @@
 | [原子重排](directions/rearrangement/PAPERS.md) | 10 | 87 项运行记录；完整复现 0 篇 |
 | [成像、光镊生成与读出](directions/imaging-readout/PAPERS.md) | 7 | 48 项运行记录；完整复现 0 篇 |
 | [实验控制与自动优化](directions/control/PAPERS.md) | 28 | 230 项运行记录；完整复现 1 篇 |
-| [纠错与神经解码](directions/qec/PAPERS.md) | 23 | 309 项运行记录；完整复现 4 篇 |
+| [纠错与神经解码](directions/qec/PAPERS.md) | 23 | 310 项运行记录；完整复现 4 篇 |
 | [编译与调度](directions/compilation/PAPERS.md) | 2 | 13 项运行记录；完整复现 0 篇 |
 
 状态分布：
@@ -521,6 +521,7 @@
 - [MEK 图 4 阈值与印刷图 8b 第三电路的固定点](directions/qec/results/mek-fixed-points-20261218/metrics.json)：图 4 单输出阈值为 0.0891682612，比正文 0.089 高 0.0001682612，在 ±0.0005 内。按印刷第三电路替代后，整个 0<p<1/2 均不能降低单输出错误率。 限制：只限已有独立 Y 错误枚举恢复出的有理系数。表 I 仍有三行超差，未知作者作图门序。
 - [MEK 图 8 的逻辑门和辅助位测量](directions/qec/results/mek-identities-20261216/metrics.json)：图 8a 相邻电路的最大振幅差为 1.12×10⁻¹⁶ 以内。图 8b 取编码零态，第三电路与第二电路的正号概率均为 1/2，条件态保真度却只有 1/4。 限制：仅将第三电路的 CZ 改接到控制位才恢复相邻等式。表 I 仍有三行超差。
 - [Meier 等表 I 的误差首项](directions/qec/results/mek-leading-20261215/metrics.json)：精确模型图 5、6 共 1,638 点通过。首项解释表 I 误差列 10/10、整行 9/10。 限制：AAAA 成本仍超差，首项不能解释原图，精确模型表 I 仍为 7/10。
+- [MEK 表 I：同块同源输入数量的影响](directions/qec/results/mek-partial-pairs-20261218/metrics.json)：表 I AA 原分块输出误差为 7.87391×10⁻⁶，比印数高 0.87391×10⁻⁶。9496 种配对中 72 种满足误差窗，三项同时满足为 0。 限制：同块接入同一例程的两输出违反引理 IV.1。成本按渐近利用率计算，未引入有限库存。
 - [MEK 图 8b 的实际筛选与图 4 的接受率](directions/qec/results/mek-postselection-20261216/metrics.json)：理想输入时图 4 接受率为 1，图 8b 第三幅为 0.25。其余三幅的十输入枚举与正文公式最大差 1.89×10⁻¹⁵。 限制：第三幅在实际筛选下仍不等价，表 I 的成本差异也保留。
 - [四比特码蒸馏表 I 的成本与错误率](directions/qec/results/mek-precision-20261215/metrics.json)：表 I 仍为 7/10 行达标，506 种规则最多通过 7 行。 限制：无中间舍入时，改变初始错误率无法同时修正成本和错误率。
 - [MEK 表 I 与图 7：共同初始错误率反演](directions/qec/results/mek-prefix-cost-20261218/metrics.json)：图 7 两种菜单的 13 个可见切换点都容许 p=0.01。表 I 的 AA 误差要求 p≤0.009881408，成本要求 p≥0.009955853，至少相差 0.000074445。 限制：表 I 的 AA、AAAA 各自行内已不相容。图 7 定标和表格舍入分开判断，作者作图程序未知。
