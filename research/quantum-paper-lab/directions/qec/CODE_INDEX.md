@@ -15112,6 +15112,54 @@ Scan 5-in-m signed rates at the fixed Smith--Smolin two-Pauli noise.
 
 
 
+## [smith_biased_tail.py](scripts/smith_biased_tail.py)
+
+Exclude longer repetitions by bounding paired entropy at a fixed qx.
+
+### `scaled_log(n)`
+
+
+
+### `entropy_mass(a, b)`
+
+Enclose (a+b)*h(a/(a+b)) in nats times SCALE for integer masses.
+
+### `gap_mass(gap, a, b)`
+
+
+
+### `paired_bounds(m, qx, layers=None)`
+
+Sum complementary pairs from the central weight outwards.
+
+### `defect_bounds(m, qz)`
+
+
+
+### `signed_bounds(m, qx, qz)`
+
+
+
+### `central_ratio(m, qx, qz, layers=1)`
+
+
+
+### `growth(m, qx, qz)`
+
+
+
+### `analyze(qz, champion_qx, winner)`
+
+
+
+### `calculate()`
+
+
+
+### `write(path, data)`
+
+
+
 ## [smith_biased_zero.py](scripts/smith_biased_zero.py)
 
 Finite zero-rate length scan on fixed-qz asymmetric bit-flip paths.

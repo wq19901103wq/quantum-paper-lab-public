@@ -8070,6 +8070,17 @@
         "noise-qec",
         "reproduction-methods"
       ]
+    },
+    {
+      "id": "smith-biased-tail-comparison",
+      "path": "directions/qec/SMITH_BIASED_TAIL_COMPARISON.md",
+      "title": "Smith 与 Smolin 在两条固定相位噪声路径上的最佳码长",
+      "category": "implementation",
+      "summary": "固定相位翻转率下使零速率阈值最大的整数码长。",
+      "topic_ids": [
+        "noise-qec",
+        "reproduction-methods"
+      ]
     }
   ],
   "search_goal_groups": [
@@ -12194,7 +12205,8 @@
         "colmenarez-dem-comparison",
         "cat-outer-parity-comparison",
         "zen-all-p-comparison",
-        "shor-grid-phase-comparison"
+        "shor-grid-phase-comparison",
+        "smith-biased-tail-comparison"
       ],
       "relations": [
         {
@@ -13391,6 +13403,11 @@
           "catalog": "runs",
           "id": "qec-shor-grid-phase",
           "reason": "表 II 四位阈值的共同格点对照和图 3 横轴取样间距。"
+        },
+        {
+          "catalog": "runs",
+          "id": "qec-smith-biased-tail",
+          "reason": "固定相位翻转率下使零速率阈值最大的整数码长。"
         }
       ]
     },
@@ -15241,7 +15258,8 @@
         "w-high-r-comparison",
         "cat-outer-parity-comparison",
         "zen-all-p-comparison",
-        "shor-grid-phase-comparison"
+        "shor-grid-phase-comparison",
+        "smith-biased-tail-comparison"
       ],
       "relations": [
         {
@@ -17243,6 +17261,11 @@
           "catalog": "runs",
           "id": "qec-shor-grid-phase",
           "reason": "表 II 四位阈值的共同格点对照和图 3 横轴取样间距。"
+        },
+        {
+          "catalog": "runs",
+          "id": "qec-smith-biased-tail",
+          "reason": "固定相位翻转率下使零速率阈值最大的整数码长。"
         }
       ]
     },
@@ -35213,7 +35236,8 @@
         "smith-transitions-comparison",
         "smith-lengths-comparison",
         "smith-length-bound-comparison",
-        "smith-biased-zero-comparison"
+        "smith-biased-zero-comparison",
+        "smith-biased-tail-comparison"
       ],
       "version": "arXiv:quant-ph/0604107v2，2006-12-23",
       "reading_level": "selected-sections",
