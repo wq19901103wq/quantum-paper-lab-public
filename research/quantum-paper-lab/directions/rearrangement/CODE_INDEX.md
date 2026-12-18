@@ -329,6 +329,22 @@ Notebook cell 31, five cleaned runs; never includes cell 29.
 
 
 
+## [atomflow_routing.py](scripts/atomflow_routing.py)
+
+Trace labeled atoms through the archived AtomFlow Fig. 7 actions.
+
+### `trace(data, moves)`
+
+
+
+### `analyze(data, inner)`
+
+
+
+### `main()`
+
+
+
 ## [atomflow_timeline.py](scripts/atomflow_timeline.py)
 
 Replay AtomFlow Fig. 8 from saved author outputs, without running notebook code.
