@@ -1,0 +1,53 @@
+{
+  "experiment": {
+    "id": "qec-graphqec-pooled-fit",
+    "direction": "qec",
+    "environment": ".venv",
+    "script": "scripts/graphqec_pooled_fit.py",
+    "scope": "用图 S1 累计计数重算匹配基线的 40 点阈值和全网格敏感度。"
+  },
+  "date": "2026-12-18",
+  "status": "passed",
+  "status_scope": "execution",
+  "exit_code": 0,
+  "paper_id": "arxiv:2502.19971",
+  "paper_reproduced": false,
+  "scope": "用图 S1 累计计数重算匹配基线的 40 点阈值和全网格敏感度。",
+  "result": "正文阈值为 0.005299，首发计数重算 0.005298725，差 −0.000000275。本地合并后为 0.005274648，差 −0.000024352，仍超差。",
+  "limitations": "只更新码距 7、p=0.0045 的计数。此点对阈值的局部影响排第 36/40，不能用单点通过推断整条曲线达标。",
+  "python": "3.11.15",
+  "dependencies": "Python 3.11 standard library for replay. Optional author fit uses NumPy 1.26.4, SciPy 1.12.0, pandas 3.0.6.",
+  "command": [
+    "python3",
+    "-B",
+    "scripts/graphqec_pooled_fit.py",
+    "--output",
+    "replay/graphqec-pooled-fit/metrics.json"
+  ],
+  "test_command": [
+    "python3",
+    "-B",
+    "-m",
+    "unittest",
+    "discover",
+    "-s",
+    "tests",
+    "-p",
+    "test_graphqec_pooled_fit.py"
+  ],
+  "reproduction_guide": "GRAPHQEC_POOLED_FIT_COMPARISON.md",
+  "sha256": {
+    "scripts/graphqec_pooled_fit.py": "156f9ba93b53e33113564697854c97fc958ce91ffd4b96faf5318f54fb2f81ad",
+    "tests/test_graphqec_pooled_fit.py": "d651c7dcbd79f436864a034d6f91c5451dfd0827734c17b7fb630ebbb4edcc21",
+    "results/graphqec-pooled-fit-20261218/author.json": "b2ad1a91514360392f7b542e4d67fa99f87be7626706c54809e9b9ebe8a930c5",
+    "results/graphqec-pooled-fit-20261218/comparison.csv": "d4896d0172178edf44a7b4e87ff26a98b589710d81eed29df30d1b006397a509",
+    "results/graphqec-pooled-fit-20261218/metrics.json": "566f6c272c8c61f0c9b9f3cd0d42b2887a555719f6ceb74fa354c2478d27beed",
+    "results/graphqec-pooled-fit-20261218/protocol.md": "1d823bd61e8a4aea4cbd500cf5e8f2a4df700801d8ad46839a9a4c8a5115b757",
+    "scripts/fit_graphqec_matching.py": "d9e7f676e9c6569885f9c2069febbe99a529f6775a5746558b36011f9ed92bb6",
+    "scripts/graphqec_color.py": "d7649d2177ee9e1850344c425496c2d53707b5dbc53a8c0d9f11d1ebc5948c69",
+    "scripts/graphqec_d5.py": "b0e9d1aa4a1a7b0f5da43a2587788d7e0c1676541e3bb5d77f10b967c9553a61",
+    "results/graphqec-d5-20261216/author-fit.json": "959bfa26938d14deb31a93213a3aa3fec38cb9ab8677a5eda0b71a7816723f06",
+    "results/graphqec-d5-20261216/comparison.csv": "41b1be7fbcdf363742689e221f5a4d4f2ef6e00ac43cded28f66053b974bbc18",
+    "results/graphqec-figs1-d7-20261216/metrics.json": "e8094123f514b2b46a3bcb042de7f9c6694d3f7795a415fab096f086ba9f9a33"
+  }
+}
