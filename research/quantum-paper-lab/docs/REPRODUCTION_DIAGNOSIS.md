@@ -1561,6 +1561,8 @@ Fern 与 Whaley 第 7 页用物理熵为 1 固定输入，再算 5 in 16 的逻�
 
 ## 仿真网格与原图读数
 
+**检查匹配点的实际坐标顺序。** 初稿只约束顶点编号，关联曲线的 160 对中有 5 处节点倒序。限制在原侧半轴后只看编号得到 159 对，再逐步保留最小可行末节点得到 157 对。小规模穷举和完整指派均通过复核。 [原文对照](../directions/control/BIRNBAUM_SYMMETRY_COMPARISON.md) · [逐项差值](../directions/control/results/birnbaum-symmetry-20261218/comparison.csv)
+
 **擦除记录要先合并联合概率，再算条件熵。** 猫码的原块顺序允许交换各非参考块，按重量排序后删末位却总删最大重量，不能用位置对称性混同两种规则。已将两者分列，用三块完整记录成对求和核对排序后的实现。 [原文对照](../directions/qec/CAT_OUTER_FLAG_COMPARISON.md) · [逐项差值](../directions/qec/results/cat-outer-flag-20261218/comparison.csv)
 
 **峰两侧要按距离选最近的可行区间。** Birnbaum 初稿误取最左横坐标，夸大了横移。补测右支并在原坐标核对 27 个超差点后，最大所需横移从 0.0540183 修正为 0.000483483。该幅度还允许两曲线的全部约束同时保持严格顺序。插值可行性不能推断真实作图误差。 [原文对照](../directions/control/BIRNBAUM_QUANTIZATION_COMPARISON.md) · [逐项差值](../directions/control/results/birnbaum-quantization-20261218/comparison.csv)
