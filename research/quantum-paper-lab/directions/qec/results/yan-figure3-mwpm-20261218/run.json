@@ -1,0 +1,53 @@
+{
+  "experiment": {
+    "id": "qec-yan-figure3-mwpm",
+    "direction": "qec",
+    "environment": ".venv",
+    "script": "scripts/yan_figure3_mwpm.py",
+    "scope": "图 3a 四个码距的 MWPM 基线，图 3b 和插图复核。复用 10 万条，新增 10 万次仿真。"
+  },
+  "date": "2026-12-18",
+  "status": "passed",
+  "status_scope": "execution",
+  "exit_code": 0,
+  "paper_id": "arxiv:2605.12046",
+  "paper_reproduced": false,
+  "scope": "图 3a 四个码距的 MWPM 基线，图 3b 和插图复核。复用 10 万条，新增 10 万次仿真。",
+  "result": "图 3a 匹配基线 4/4 符合。码距 7、9 的原图约为 0.9300%、0.6400%，本次为 1.0480%、0.6400%，差 +0.1180、约 0 个百分点。",
+  "limitations": "每个码距 5 万次，重复绘图不增加样本。大网络 MLP 码距 5 仍高 1.411314 个百分点。",
+  "python": "3.11.15",
+  "dependencies": "Python 3.11, stim 1.16.0, pymatching 2.4.0, numpy 1.26.4",
+  "command": [
+    "python3",
+    "-B",
+    "scripts/yan_figure3_mwpm.py",
+    "--output",
+    "replay/yan-figure3-mwpm/metrics.json"
+  ],
+  "test_command": [
+    "python3",
+    "-B",
+    "-m",
+    "unittest",
+    "discover",
+    "-s",
+    "tests",
+    "-p",
+    "test_yan_figure3_mwpm.py"
+  ],
+  "reproduction_guide": "YAN_FIGURE3_MWPM_COMPARISON.md",
+  "sha256": {
+    "scripts/yan_figure3_mwpm.py": "d4b45048860b4f2b8ae5c1521b0c0b136ba339328e2be9844de867ef3f02dbc4",
+    "tests/test_yan_figure3_mwpm.py": "d1a73c3e2d78705284e4ed9a89f02d762367abbf3849e39d92a76da8d9e4ada5",
+    "results/yan-figure3-mwpm-20261218/comparison.csv": "224d93f25054be51b6ab38870cb90bb4a91108219820ddc8995cda110dae5d52",
+    "results/yan-figure3-mwpm-20261218/metrics.json": "cf7d1b7f932bcd2d77c0a7525b3258edb7ee6b3aaa505d07a40a18f6403e9c52",
+    "results/yan-figure3-mwpm-20261218/protocol.md": "a7e5c193d453ba1aaf402c6d46ed3c2c2b97ec55a78e9484889db84fc5f283b2",
+    "results/yan-mlp-large-d3-100k-20261217/signature.json": "f605055635e3bfa1ae670f05bbdd24560f9f5320c21c9bb226349f5ca5df1fe4",
+    "results/yan-mlp-large-d3-100k-20261217/records.json": "5e0af6e36cafc1ce03491514a0b7d058013792aeb9e3a2a640e3c6d7ee15faf8",
+    "results/yan-mlp-large-d3-100k-20261217/metrics.json": "e06604b84e217f216030816b6e877507406114674807a365fc7176020c61ece7",
+    "results/yan-mlp-large-d5-100k-20261217/signature.json": "62bdf70e37c1dfcb1868c8f55a3714bd2ae1bb68137f98e60ff4d88d790dfe4a",
+    "results/yan-mlp-large-d5-100k-20261217/records.json": "a10d5678b990f33a2ec9e5cff9f4eb9c1f08c178c29d0823ef49ab620037568f",
+    "results/yan-mlp-large-d5-100k-20261217/metrics.json": "4d37d44f940e6ce4220e1d3be69d628406009f68b32aeb2882459cb5b1e62a77"
+  },
+  "published_pdf_sha256": "930c8df103c25a4106249a14161a41537187518dbc3483c99b2e5c295c4ec00a"
+}

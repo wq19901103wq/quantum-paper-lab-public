@@ -17086,6 +17086,34 @@ Reproduce the FP32 parameter counts (Table 9) and uniform MWPM column (Table 19)
 
 
 
+## [yan_figure3_mwpm.py](scripts/yan_figure3_mwpm.py)
+
+Fig. 3 MWPM benchmark. Reuse the two archived selection sets, simulate d=7,9.
+
+### `read_axis(panel, y)`
+
+
+
+### `compare(panel, errors)`
+
+
+
+### `archived(d)`
+
+
+
+### `circuit(d)`
+
+
+
+### `sample(d)`
+
+
+
+### `main()`
+
+
+
 ## [yan_incremental.py](scripts/yan_incremental.py)
 
 Published Yan D.4 arithmetic and explicitly local serial frame timing.
