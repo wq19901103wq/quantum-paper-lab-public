@@ -5712,6 +5712,50 @@ Unified audit of parenthetical digits in Fern Tables III and IV.
 
 
 
+## [fern_canonical.py](scripts/fern_canonical.py)
+
+Canonical-form tests for affine qubit channels under Steane recursion.
+
+### `mm(a, b)`
+
+
+
+### `transpose(a)`
+
+
+
+### `det3(a)`
+
+
+
+### `rotation(axis, angle)`
+
+
+
+### `affine_amplitude_damping(gamma, angle)`
+
+Explicit amplitude-damping Kraus channel followed by known X rotation.
+
+### `unital_frame(ptm)`
+
+Two-sided signed-SVD frame; return O_left, diagonal, O_right.
+
+### `describe(m)`
+
+
+
+### `run_channel(gamma, angle)`
+
+
+
+### `evaluate()`
+
+
+
+### `main()`
+
+
+
 ## [fern_crossing.py](scripts/fern_crossing.py)
 
 Fig. 3 caption crossings and finite-range optimality, without sampling.

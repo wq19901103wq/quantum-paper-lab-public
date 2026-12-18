@@ -1,0 +1,48 @@
+{
+  "experiment": {
+    "id": "qec-fern-canonical",
+    "direction": "qec",
+    "environment": ".venv",
+    "script": "scripts/fern_canonical.py",
+    "scope": "式 22 和命题 6.3 的四个非幺正信道算例，核对七位码完整递推与两条规范轴。"
+  },
+  "date": "2026-12-18",
+  "status": "passed",
+  "status_scope": "execution",
+  "exit_code": 0,
+  "paper_id": "arxiv:quant-ph/0409084",
+  "paper_reproduced": false,
+  "scope": "式 22 和命题 6.3 的四个非幺正信道算例，核对七位码完整递推与两条规范轴。",
+  "result": "四个阻尼强度共 968 组双分量与原文递推差值在 10⁻¹² 内。γ=0.18 时 X、Z 轴为 0.905539，超过轴临界值 0.870807 约 0.034732，规范信道收敛到恒等。",
+  "limitations": "振幅阻尼和旋转是本地检验输入。原文未列这四个通道的数值，不能据此证明一般命题。",
+  "python": "3.11.15",
+  "dependencies": "Python standard library",
+  "command": [
+    "python3",
+    "-B",
+    "scripts/fern_canonical.py",
+    "--output",
+    "replay/fern-canonical/metrics.json"
+  ],
+  "test_command": [
+    "python3",
+    "-B",
+    "-m",
+    "unittest",
+    "discover",
+    "-s",
+    "tests",
+    "-p",
+    "test_fern_canonical.py"
+  ],
+  "reproduction_guide": "FERN_CANONICAL_COMPARISON.md",
+  "sha256": {
+    "scripts/fern_canonical.py": "37a074efe1dddc738007a6f1dde3de08dd1511397bf7e024c47738489250ddfe",
+    "tests/test_fern_canonical.py": "a3f3d9d2f8ab1152f3227e0d776f6341bc28df15ea7747f366daaeb31ce762fc",
+    "results/fern-canonical-20261218/comparison.csv": "f53e68d5f62a41627b47e8def8e20c3901cda6fb77599bd4040457584338bd1c",
+    "results/fern-canonical-20261218/metrics.json": "b9671554bf4ac7d48c466c7a0d7eca24767569866e0b9d0faf26676a0679fbf1",
+    "results/fern-canonical-20261218/protocol.md": "041282a658fcd8692c3aeeaf004da9932eb64b28b8c56cd6543633dc35fca535",
+    "scripts/fern_css_rotation.py": "674a72b68d131c18dee64f467268c927e69d9e605f5a38842a649dadb123c280"
+  },
+  "source_pdf_sha256": "9119765ac810815f76be536b0ab3cfd20a2a3f9a315c376466c124522af65817"
+}
