@@ -16666,6 +16666,34 @@ Audit the actual archived binary predictions before exporting small JSON totals.
 
 
 
+## [yan_layer_clocks.py](scripts/yan_layer_clocks.py)
+
+Yan et al. Table 2: layerwise MAC and clock accounting from archived masks.
+
+### `ceildiv(a, b)`
+
+
+
+### `layer_macs(layers, s)`
+
+
+
+### `cycle_count(values, pe)`
+
+
+
+### `row_for(trace, variant, s)`
+
+
+
+### `compare(trace)`
+
+
+
+### `main()`
+
+
+
 ## [yan_mlp_d5.py](scripts/yan_mlp_d5.py)
 
 Yan et al. Fig. 3a, Large MLP at d=5 with 100k training shots.

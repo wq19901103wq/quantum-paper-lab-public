@@ -1,0 +1,47 @@
+{
+  "experiment": {
+    "id": "qec-yan-layer-clocks",
+    "direction": "qec",
+    "environment": ".venv",
+    "script": "scripts/yan_layer_clocks.py",
+    "scope": "按七个共享层的留存数和受保护的输出层复算表 2 全部 TCN 行，比较实际输入和表 6 的位置数。"
+  },
+  "date": "2026-12-18",
+  "status": "passed",
+  "status_scope": "execution",
+  "exit_code": 0,
+  "paper_id": "arxiv:2605.12046",
+  "paper_reproduced": false,
+  "scope": "按七个共享层的留存数和受保护的输出层复算表 2 全部 TCN 行，比较实际输入和表 6 的位置数。",
+  "result": "表 2 码距 5 的周期数为 75 和 35，按表 6 的尺寸逐层算得 78.1 和 31.9，差 +3.1 和 −3.1。四个码距均无同时命中乘加数及两个周期数的位置数。",
+  "limitations": "沿用种子 17 的剪枝计数。缺作者实际训练掩码和跳零规则。图 3a 大网络码距 5 的误差仍高 1.411314 个百分点。",
+  "python": "3.11.15",
+  "dependencies": "Python standard library",
+  "command": [
+    "python3",
+    "-B",
+    "scripts/yan_layer_clocks.py",
+    "--output",
+    "replay/yan-layer-clocks/metrics.json"
+  ],
+  "test_command": [
+    "python3",
+    "-B",
+    "-m",
+    "unittest",
+    "discover",
+    "-s",
+    "tests",
+    "-p",
+    "test_yan_layer_clocks.py"
+  ],
+  "reproduction_guide": "YAN_LAYER_CLOCKS_COMPARISON.md",
+  "sha256": {
+    "scripts/yan_layer_clocks.py": "d826dbd0815fe3326cf0784a7908992f84fcc319c7e0497cbe10da91c53a64d1",
+    "tests/test_yan_layer_clocks.py": "b4a26b6d3aae3fac7a405968f0c47274e9d2fad7883143571db61817364fa174",
+    "results/yan-layer-clocks-20261218/comparison.csv": "f36484446a76a7b21fb472da10096dfb0a921beb746e61687f69381ed4e76a64",
+    "results/yan-layer-clocks-20261218/metrics.json": "6bff5f96044ae8eba00d70e401dc15be0764c24df1d10ae02a022bc5ebdcafc1",
+    "results/yan-layer-clocks-20261218/protocol.md": "7f2d22302211c07b398914282b9e0a6bdc302cfe17dab2eea9e4d533acc08dc5",
+    "results/yan-resources-20261215/layers.json": "fbb2c7bc464f0d7aa777f7b2f7b268f099ef17fd1d2642d162e52cc9fcdc4f70"
+  }
+}

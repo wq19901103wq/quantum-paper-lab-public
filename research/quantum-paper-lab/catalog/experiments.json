@@ -3578,6 +3578,13 @@
       "scope": "用图 3a 对照 Large 三次完整训练的选模结果、范围和同批匹配基线，另列独立最终测试。"
     },
     {
+      "id": "qec-yan-layer-clocks",
+      "direction": "qec",
+      "environment": ".venv",
+      "script": "scripts/yan_layer_clocks.py",
+      "scope": "按七个共享层的留存数和受保护的输出层复算表 2 全部 TCN 行，比较实际输入和表 6 的位置数。"
+    },
+    {
       "id": "qec-yan-mlp-large-d3-100k",
       "direction": "qec",
       "environment": ".venv",

@@ -8324,6 +8324,17 @@
         "rearrangement",
         "reproduction-methods"
       ]
+    },
+    {
+      "id": "yan-layer-clocks-comparison",
+      "path": "directions/qec/YAN_LAYER_CLOCKS_COMPARISON.md",
+      "title": "Yan 等表 2 的逐层周期数",
+      "category": "implementation",
+      "summary": "按七个共享层的留存数和受保护的输出层复算表 2 全部 TCN 行，比较实际输入和表 6 的位置数。",
+      "topic_ids": [
+        "noise-qec",
+        "reproduction-methods"
+      ]
     }
   ],
   "search_goal_groups": [
@@ -12471,7 +12482,8 @@
         "fern-table-print-comparison",
         "bdsw-sequential-comparison",
         "fern-code-gap-comparison",
-        "colmenarez-best-comparison"
+        "colmenarez-best-comparison",
+        "yan-layer-clocks-comparison"
       ],
       "relations": [
         {
@@ -13753,6 +13765,11 @@
           "catalog": "runs",
           "id": "qec-colmenarez-best",
           "reason": "在原图和固定双批的加态网格上逐组比较三种编码，分别保留预印本图 5 与期刊 S4。"
+        },
+        {
+          "catalog": "runs",
+          "id": "qec-yan-layer-clocks",
+          "reason": "按七个共享层的留存数和受保护的输出层复算表 2 全部 TCN 行，比较实际输入和表 6 的位置数。"
         }
       ]
     },
@@ -15638,7 +15655,8 @@
         "fern-code-gap-comparison",
         "duan-conditional-comparison",
         "colmenarez-best-comparison",
-        "atomflow-storage-comparison"
+        "atomflow-storage-comparison",
+        "yan-layer-clocks-comparison"
       ],
       "relations": [
         {
@@ -17755,6 +17773,11 @@
           "catalog": "runs",
           "id": "rearrangement-atomflow-storage",
           "reason": "按各行实际侧边原子数遍历 8! 种共用列顺序，分别检验图 7b 与作者仿真。"
+        },
+        {
+          "catalog": "runs",
+          "id": "qec-yan-layer-clocks",
+          "reason": "按七个共享层的留存数和受保护的输出层复算表 2 全部 TCN 行，比较实际输入和表 6 的位置数。"
         }
       ]
     },
