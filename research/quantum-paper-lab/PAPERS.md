@@ -1,6 +1,6 @@
 # 逐篇实现清单
 
-共 70 篇，679 项运行记录（含本地模拟与分析）；完整复现 5 篇。
+共 70 篇，680 项运行记录（含本地模拟与分析）；完整复现 5 篇。
 
 查跨方向的论文、方法和原文，可打开 [AI × 量子计算逐篇书目](docs/AI_QUANTUM_PAPERS.md)。本表按实现登记统计。
 
@@ -13,7 +13,7 @@
 | [原子重排](directions/rearrangement/PAPERS.md) | 10 | 87 项运行记录；完整复现 0 篇 |
 | [成像、光镊生成与读出](directions/imaging-readout/PAPERS.md) | 7 | 48 项运行记录；完整复现 0 篇 |
 | [实验控制与自动优化](directions/control/PAPERS.md) | 28 | 229 项运行记录；完整复现 1 篇 |
-| [纠错与神经解码](directions/qec/PAPERS.md) | 23 | 302 项运行记录；完整复现 4 篇 |
+| [纠错与神经解码](directions/qec/PAPERS.md) | 23 | 303 项运行记录；完整复现 4 篇 |
 | [编译与调度](directions/compilation/PAPERS.md) | 2 | 13 项运行记录；完整复现 0 篇 |
 
 状态分布：
@@ -565,6 +565,7 @@
 - [Sivak 图 5c 的筛选阈值与规模效应](directions/qec/results/sivak-transfer-20261216/metrics.json)：固定在第 220–330 轮时，按式 (8) 重算的原图学习速度下降 5.536%，本地下降 4.780%，相差 +0.756 个百分点。 限制：中段能拟合的共同阈值仍留下至少 1.509 个百分点的差距，未确认原训练参数和选点方法。
 - [Smith–Smolin 近纯翻转渐近速率](directions/qec/results/smith-asymptotic-20261217/metrics.json)：相位翻转率 0.001 时，条件熵最低的码长为 155，每位速率最高的码长为 25。最大速率 0.003009，原文渐近式在该点为 0.0071485。 限制：有限扫描无原文数值容差。渐近推导限于固定散列点，不判定沿其他路径的最优零率阈值。
 - [Smith–Smolin 双 Pauli 信道：5 in m 最佳速率](directions/qec/results/smith-best-rate-20261217/metrics.json)：总错误率 0.227091 时，5 in 14 首次超过散列率，5 in 27 最高，差 +2.01275×10⁻⁵ 比特/物理位。 限制：后续码族的有限扫描，原文未列搜索范围，不能据此推断最优容量。
+- [Smith 与 Smolin 在两条固定相位噪声路径上的最佳码长](directions/qec/results/smith-biased-tail-20261218/metrics.json)：qz 为 0.01、0.005 时，原文近似尺度为 100、200，最佳码长为 107、217，差 +7、+17。已排除所有更长码，较小的尾段起点比为 1.058018。 限制：两条固定 qz 路径是本地选择，不能确定渐近规律或解释图 1 的轴向差异。
 - [Smith–Smolin 固定 qz 路径的零速率最佳码长](directions/qec/results/smith-biased-zero-20261218/metrics.json)：qz 为 0.01、0.005 时，原文近似尺度 1/qz 为 100、200，最高零速率根的码长为 107、217，分别多 7、17。对应 qx 为 0.3659485051、0.4045399139。 限制：具体路径和码长范围是本地选择。未证明全局最优或渐近规律，图 1 轴向差异不变。
 - [Smith 与 Smolin 第 4 页双 Pauli 通道的可降解性](directions/qec/results/smith-choi-20261217/metrics.json)：796 项中 784 项吻合。印刷降解矩阵两处符号与消元不同，Choi 矩阵相符。六点负子块及奇点核检验均支持不可降解。 限制：七点数值核对和原式分析限于双 Pauli 通道，不判断容量。
 - [Smith 与 Smolin 图 1 的四层长度界](directions/qec/results/smith-length-bound-20261218/metrics.json)：正文方向 m=33 的阈值 0.295170720410，比图注约值高 0.00017072。四层下界排除了 m≥129 超过原有最优值的可能。 限制：限于 p≤0.3 的重复码模型。图注字面方向最优仍为 m=1，m=33 只得 0.24602324。

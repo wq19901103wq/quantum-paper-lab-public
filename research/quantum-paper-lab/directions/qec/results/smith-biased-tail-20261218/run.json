@@ -1,0 +1,51 @@
+{
+  "experiment": {
+    "id": "qec-smith-biased-tail",
+    "direction": "qec",
+    "environment": ".venv",
+    "script": "scripts/smith_biased_tail.py",
+    "scope": "固定相位翻转率下使零速率阈值最大的整数码长。"
+  },
+  "date": "2026-12-18",
+  "status": "passed",
+  "status_scope": "execution",
+  "exit_code": 0,
+  "paper_id": "arxiv:quant-ph/0604107",
+  "paper_reproduced": false,
+  "scope": "固定相位翻转率下使零速率阈值最大的整数码长。",
+  "result": "qz 为 0.01、0.005 时，原文近似尺度为 100、200，最佳码长为 107、217，差 +7、+17。已排除所有更长码，较小的尾段起点比为 1.058018。",
+  "limitations": "两条固定 qz 路径是本地选择，不能确定渐近规律或解释图 1 的轴向差异。",
+  "python": "3.11.15",
+  "dependencies": "Python 3.11 standard library",
+  "command": [
+    "python3",
+    "-B",
+    "scripts/smith_biased_tail.py",
+    "--output",
+    "replay/smith-biased-tail/metrics.json"
+  ],
+  "test_command": [
+    "python3",
+    "-B",
+    "-m",
+    "unittest",
+    "discover",
+    "-s",
+    "tests",
+    "-p",
+    "test_smith_biased_tail.py"
+  ],
+  "reproduction_guide": "SMITH_BIASED_TAIL_COMPARISON.md",
+  "sha256": {
+    "scripts/smith_biased_tail.py": "58db1a05661f6febcf3a13ab260bec2d6f662ee8c78e0c3a54641f02f12dffd5",
+    "tests/test_smith_biased_tail.py": "e9490604a8726da4ec2ca42e6e009d3534b03d1e3335b99cecb3da8db6398474",
+    "results/smith-biased-tail-20261218/comparison.csv": "88be6c3c5b47b4a120ad14e6c61683c2b2d510057f6a1dcec9348564d88266d1",
+    "results/smith-biased-tail-20261218/metrics.json": "ffa033e7d838c848ae03cb188084f4a7c92f79287cb8439e038537ea5d2a0e59",
+    "results/smith-biased-tail-20261218/protocol.md": "82c05f1259a0335c63c090ff29d83d68cd9afb906725c4a5893d7a3c48fe0114",
+    "scripts/smith_biased_zero.py": "f15597e2a211a2aea0d38a0acdd0c44c9940cc639c986394d14cdbe9434a14c8",
+    "scripts/smith_asymptotic.py": "624ae8eff45e9b338273e7c2d59ed60ad77b001e258c5647975756d41559490a",
+    "scripts/smith_length_bound.py": "da722437a2091538aa817508b270fc68ee914ddf9f6515e4be29748199559c3b",
+    "results/smith-biased-zero-20261218/metrics.json": "6f1398dc9fe0d50e27057bace64ec8df689c43e98fb8dd04e595416837597bd7"
+  },
+  "source_pdf_sha256": "7a15907271d31a6351c085bebc61c8902e4c574ddae186a211aa5d6ff40ac496"
+}

@@ -1641,6 +1641,8 @@ Fern 与 Whaley 第 7 页用物理熵为 1 固定输入，再算 5 in 16 的逻�
 
 ## 如何缩小枚举规模和证明边界
 
+**在候选根下方比较其他码长。** 根上方仍可能漏掉更优解。直接相减在长码出现约 10⁻¹⁹ 的伪正值，且初稿把正项级数的首项误作上界。改用整数熵界与 36 层中心项，分别检查奇偶起点和含长度因子的双步增长界。 [原文对照](../directions/qec/SMITH_BIASED_TAIL_COMPARISON.md) · [逐项差值](../directions/qec/results/smith-biased-tail-20261218/comparison.csv)
+
 **单独检查舍入窗的端点。** 初版对等号也给出通过，可能把恰好达到 15.05 的曲线错误排除。已改为严格负的有理 Bernstein 系数，补测等号和中间突起，并用原恢复表单列印刷线路。 [原文对照](../directions/qec/ZEN_ALL_P_COMPARISON.md) · [逐项差值](../directions/qec/results/zen-all-p-20261218/comparison.csv)
 
 **只有目标相同才能比较最佳码长。** 对每个码长求零速率根再比较，与固定在散列点比较条件熵、比较每物理位速率会选出不同的码长。已改为按同一维度比较码长与 1/qz，三个目标各自列出。 [原文对照](../directions/qec/SMITH_BIASED_ZERO_COMPARISON.md) · [逐项差值](../directions/qec/results/smith-biased-zero-20261218/comparison.csv)
