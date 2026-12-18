@@ -9245,6 +9245,26 @@ Recompute GraphQEC Table 1 error bars from published counts (stdlib only).
 
 
 
+## [graphqec_table_joint.py](scripts/graphqec_table_joint.py)
+
+Joint same-code Table 1 comparison from archived shot counts (stdlib only).
+
+### `rate(bits, shots, k, r)`
+
+
+
+### `shot_se(hist, r)`
+
+
+
+### `table(include_extension=True)`
+
+
+
+### `write(data, output)`
+
+
+
 ## [graphqec_tail.py](scripts/graphqec_tail.py)
 
 Offline BB72 nine-point fixed-budget comparison, standard library only.

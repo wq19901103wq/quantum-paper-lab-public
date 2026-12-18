@@ -1,6 +1,6 @@
 # 逐篇实现清单
 
-共 70 篇，650 项运行记录（含本地模拟与分析）；完整复现 5 篇。
+共 70 篇，651 项运行记录（含本地模拟与分析）；完整复现 5 篇。
 
 查跨方向的论文、方法和原文，可打开 [AI × 量子计算逐篇书目](docs/AI_QUANTUM_PAPERS.md)。本表按实现登记统计。
 
@@ -13,7 +13,7 @@
 | [原子重排](directions/rearrangement/PAPERS.md) | 10 | 86 项运行记录；完整复现 0 篇 |
 | [成像、光镊生成与读出](directions/imaging-readout/PAPERS.md) | 7 | 48 项运行记录；完整复现 0 篇 |
 | [实验控制与自动优化](directions/control/PAPERS.md) | 28 | 223 项运行记录；完整复现 1 篇 |
-| [纠错与神经解码](directions/qec/PAPERS.md) | 23 | 280 项运行记录；完整复现 4 篇 |
+| [纠错与神经解码](directions/qec/PAPERS.md) | 23 | 281 项运行记录；完整复现 4 篇 |
 | [编译与调度](directions/compilation/PAPERS.md) | 2 | 13 项运行记录；完整复现 0 篇 |
 
 状态分布：
@@ -470,6 +470,7 @@
 - [GraphQEC 表 1 的五个颜色码与三个解码器](directions/qec/results/graphqec-networks-20261216/metrics.json)：网络列通过 5/5 个码距，三种解码器共通过 15/15 项。网络错误率在 5 个码距上低于两个基线。 限制：沿用发布权重，未重训，网络速度和其他码族另计。
 - [Hu 等表 1 的解码错误率](directions/qec/results/graphqec-statistics-20261215/metrics.json)：按原计数复算，19 项中心值均吻合。独立仿真在 p=0.005 得到 0.007097，原表为 0.00665。 限制：新版数据包尚未取得，旧版基线仍超差。
 - [GraphQEC 表 1：19 行误差棒反算](directions/qec/results/graphqec-table-errors-20261218/metrics.json)：表 1 的 19 个发布标准误均与独立逻辑位公式相符。BB144 网络印数为 1.30×10⁻⁶，按整次解码的下界为 2.69×10⁻⁶。 限制：四个 BB 项的印数均低于按整次计算的最小标准误。首发直方图未知，原有解码比较仍按整次统计。
+- [GraphQEC 表 1 同码联合对照](directions/qec/results/graphqec-table-joint-20261218/metrics.json)：19 项均与首发计数相容，12 组比较中网络都领先。BB144 基线相对网络的错误率倍数由首发 18.1911 到实算 19.5958，差 +1.4047。 限制：BB72 基线首批超差，加至 40 万次后相容。码距 7 两个基线的次序有变化。未重训或重建动态停机。
 - [Hu 等 BB72 的九个噪声点](directions/qec/results/graphqec-tail-20261215/metrics.json)：新增 24 万次采样，三个新点中只有 0.60% 在预定范围内。合计 9 点有 5 点符合范围，本地错误率均偏高。 限制：九点来自两组软件版本，不能把差异仅归因于噪声。
 - [GraphQEC 表 1 码距 3 的完整空闲噪声](directions/qec/results/graphqec-versions-20261216/metrics.json)：完整电路只读 Z 后，BP-OSD 每轮错误率为 0.038677，原文 0.0384，首发 14/14 点与表 1 该行三项均通过。 限制：码距 3 的首发差异已由完整空闲噪声解释。GitHub v2 计数与直接运行的代码吻合，训练和速度尚未对齐。
 - [Lahiri 与 Marquardt 表 I 的逻辑字](directions/qec/results/lahiri-automorphisms-20261215/metrics.json)：表 I 为 010101000000，固定基为 010010000011，相差 5 位。144 个合法映射中最少仍差 3 位。 限制：未取得完整的有序逻辑算符，未排除其他基或更一般的置换。
