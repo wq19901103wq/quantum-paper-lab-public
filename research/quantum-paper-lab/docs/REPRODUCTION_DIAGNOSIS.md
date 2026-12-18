@@ -1623,6 +1623,8 @@ Fern 与 Whaley 第 7 页用物理熵为 1 固定输入，再算 5 in 16 的逻�
 
 ## 抽样精度和比较次数
 
+**插值敏感度也有抽样误差。** Fern 与 Whaley 的退极化十级扩大 24 倍后，根的标准误从 0.00002054 降到 0.00000490 个百分点。两种插值的根仍相差 0.00001184。按相同组号同时重算两种根，差值的标准误为 0.00000610。保留原精度判据，不能只看单个根的标准误。 [原文对照](../directions/qec/FERN_DEPOL_RESAMPLED_COMPARISON.md) · [逐项差值](../directions/qec/results/fern-depol-resampled-20261218/comparison.csv)
+
 **固定取点后再比较拟合权重。** GraphQEC 的两种 BB 码阈值都随权重移动，按样本量加权时 BP-OSD 交点甚至外推到 0.01865，远超最高采样点 0.0075。先以等权重算旧交点，再对比三种权重，不把错位数当作独立试验数。 [原文对照](../directions/qec/GRAPHQEC_BB_WEIGHTS_COMPARISON.md) · [逐项差值](../directions/qec/results/graphqec-bb-weights-20261218/comparison.csv)
 
 **比较相邻变化前先对齐两边可读的线段。** Fujii 图 8 初稿用原图 211 对和仿真 240 对比较奇偶校验。逐个检查两端后，仿真的上升数从 206/240 改为 181/211，原图为 161/211。逐组重算最高点也把完整组的原图并列数从 4 改为 1。两项已加入测试。 [原文对照](../directions/control/FUJII_VIRTUAL_GAIN_COMPARISON.md) · [逐项差值](../directions/control/results/fujii-virtual-gain-20261218/comparison.csv)

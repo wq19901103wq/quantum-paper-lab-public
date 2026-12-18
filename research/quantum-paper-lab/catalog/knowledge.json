@@ -8547,6 +8547,17 @@
         "kimble-lab",
         "reproduction-methods"
       ]
+    },
+    {
+      "id": "fern-depol-resampled-comparison",
+      "path": "directions/qec/FERN_DEPOL_RESAMPLED_COMPARISON.md",
+      "title": "5 in 56 再接十层五比特码的退极化阈值",
+      "category": "implementation",
+      "summary": "第 6 页退极化下界，5 in 56 后接十层完美码，三点各 18,432 组。",
+      "topic_ids": [
+        "noise-qec",
+        "reproduction-methods"
+      ]
     }
   ],
   "search_goal_groups": [
@@ -12721,7 +12732,8 @@
         "mek-joint-bound-comparison",
         "fern-limit-comparison",
         "graphqec-bb-weights-comparison",
-        "colmenarez-p-slopes-comparison"
+        "colmenarez-p-slopes-comparison",
+        "fern-depol-resampled-comparison"
       ],
       "relations": [
         {
@@ -14078,6 +14090,11 @@
           "catalog": "runs",
           "id": "qec-colmenarez-p-slopes",
           "reason": "加态两版原图沿噪声率 p 的相邻对数斜率，固定全部五码距与两批计数。"
+        },
+        {
+          "catalog": "runs",
+          "id": "qec-fern-depol-resampled",
+          "reason": "第 6 页退极化下界，5 in 56 后接十层完美码，三点各 18,432 组。"
         }
       ]
     },
@@ -15989,7 +16006,8 @@
         "graphqec-bb-weights-comparison",
         "boozer-mode-symmetry-comparison",
         "colmenarez-p-slopes-comparison",
-        "birnbaum-delay-area-comparison"
+        "birnbaum-delay-area-comparison",
+        "fern-depol-resampled-comparison"
       ],
       "relations": [
         {
@@ -18206,6 +18224,11 @@
           "catalog": "runs",
           "id": "control-birnbaum-delay-area",
           "reason": "理论稿图 6 的 501 个时延点、首个反聚束时段与两侧面积。"
+        },
+        {
+          "catalog": "runs",
+          "id": "qec-fern-depol-resampled",
+          "reason": "第 6 页退极化下界，5 in 56 后接十层完美码，三点各 18,432 组。"
         }
       ]
     },
@@ -36174,7 +36197,8 @@
         "fern-xz-depth-comparison",
         "fern-depol-depth-comparison",
         "fern-two-resampled-comparison",
-        "fern-limit-comparison"
+        "fern-limit-comparison",
+        "fern-depol-resampled-comparison"
       ],
       "version": "arXiv:0708.1597v3，2008-10-08",
       "reading_level": "selected-sections",
