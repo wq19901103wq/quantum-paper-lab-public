@@ -1,6 +1,6 @@
 # 逐篇实现清单
 
-共 70 篇，673 项运行记录（含本地模拟与分析）；完整复现 5 篇。
+共 70 篇，674 项运行记录（含本地模拟与分析）；完整复现 5 篇。
 
 查跨方向的论文、方法和原文，可打开 [AI × 量子计算逐篇书目](docs/AI_QUANTUM_PAPERS.md)。本表按实现登记统计。
 
@@ -13,7 +13,7 @@
 | [原子重排](directions/rearrangement/PAPERS.md) | 10 | 87 项运行记录；完整复现 0 篇 |
 | [成像、光镊生成与读出](directions/imaging-readout/PAPERS.md) | 7 | 48 项运行记录；完整复现 0 篇 |
 | [实验控制与自动优化](directions/control/PAPERS.md) | 28 | 227 项运行记录；完整复现 1 篇 |
-| [纠错与神经解码](directions/qec/PAPERS.md) | 23 | 298 项运行记录；完整复现 4 篇 |
+| [纠错与神经解码](directions/qec/PAPERS.md) | 23 | 299 项运行记录；完整复现 4 篇 |
 | [编译与调度](directions/compilation/PAPERS.md) | 2 | 13 项运行记录；完整复现 0 篇 |
 
 状态分布：
@@ -373,6 +373,7 @@
 - [Colmenarez 等图 5 与补图 S4](directions/qec/results/colmenarez-basis-20261215/metrics.json)：Z 基有 64/370 点超差，X 基有 2/362 点超差。旋转布局加桥接噪声后 Z 基 67/67 点相容。 限制：额外噪声是本地诊断，X 基未做相同改动。
 - [表面码图 5a 的桥接位噪声](directions/qec/results/colmenarez-bridge-20261215/metrics.json)：旋转 UEA 的原电路有 4/67 点达标。按整次试验选择电路，额外噪声分支至少要占 97.40% 才能覆盖 67 个可读点。 限制：混合区间只针对两组既有计数。作者作图电路和另 8 个点仍无法确定。
 - [Colmenarez 等图 5 加态的采样次数](directions/qec/results/colmenarez-counts-20261215/metrics.json)：原仿真仍通过 360/362 点。假设坐标相对误差至多万分之一，362 点同时兼容千万次一倍标准误和四千万次两倍标准误。 限制：作者采样次数与区间倍数无法分别确认。
+- [Colmenarez 补图 S4 的剩余偏差与匹配图边权](directions/qec/results/colmenarez-dem-20261218/metrics.json)：索引 5 原图每百万次 1.4000 个错误，原方法 2.9500，差 +1.5500。改权重为 2.8333，差 +1.4334，均超出 1.2151 的容差。相邻两点仍通过。 限制：重放已有 8,000 万次，不增加独立样本。分解方式只用于排查，作者实际作图版本和试次分母未知。
 - [Colmenarez 加态的相邻码距抑制](directions/qec/results/colmenarez-distance-20261218/metrics.json)：两版各 272 组中 271 组方向相同。旋转 ME 码距 9 到 11 的抑制比，正式版约 11.9296，固定双批为 5.5926，差 −6.3370。 限制：固定双批通过 360/362 点，加入四处追样后为 361/362。比值比较未加入追样，也未另设容差。
 - [Colmenarez 图 5 加态与正式版 S4：计数诊断报告](directions/qec/results/colmenarez-exact-20261217/metrics.json)：旋转 ME 码距 11 累计 177/6,000 万，每百万次比图高 1.55，仍超差。旋转 UEA 码距 7 双批的同率检验取决于原图分母。 限制：原始采样次数未知。宽支持的情形仅报上界 1，追加条件有选择偏差，不改变 361/362 的累计判定。
 - [Colmenarez 等表 1 与图 5 的表面码逻辑零态制备](directions/qec/results/colmenarez-fig5-20261213/metrics.json)：用作者 450 条 Z 态电路采样 14.1 亿次。表 1 的 30 种设计逐项相符。图 5 的 370 个可读点有 306 个在预设容限内，UE 与 ME 可成对比较的 111 组均为 UE 错误率更低。 限制：旋转 UEA 有 63/67 超差，非旋转 UEA 有 1/66 超差。桥接位加噪和独立重采仅作诊断。未确认作图电路版本、逐点次数和误差棒含义，未跑补图 S4 的加态。
