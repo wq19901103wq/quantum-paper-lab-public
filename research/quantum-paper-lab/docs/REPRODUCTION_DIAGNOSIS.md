@@ -1683,6 +1683,8 @@ Fern 与 Whaley 第 7 页用物理熵为 1 固定输入，再算 5 in 16 的逻�
 
 ## 如何缩小枚举规模和证明边界
 
+**用不相交区间核对最少覆盖数。** 初稿计算下界时先按左端点选，嵌套区间里可能先取宽区间而低估。改按右端点并补嵌套测试。图 1 的 7 个单值和 3 个互不相交的多值区间给出下界 10，恰能覆盖全部 766 点。 [原文对照](../directions/qec/SMITH_PLOT_LENGTHS_COMPARISON.md) · [逐项差值](../directions/qec/results/smith-plot-lengths-20261218/comparison.csv)
+
 **检查单个门的改接，先列全同类门。** 初稿只改第 4 列，复查图 8b 第三块门序发现第 3 列还有一个 CZ。补上该列 9 个改接后，两列共用同一条原始线路，合计 19 条。六组矩阵分别比较均只剩第 4 列的同一解。 [原文对照](../directions/qec/MEK_CZ_LOCATION_COMPARISON.md) · [逐项差值](../directions/qec/results/mek-cz-location-20261218/comparison.csv)
 
 **Smith 与 Smolin 的散列熵检不出物理轴写反。** 初稿的短码翻转率颠倒了 qx/qz，散列曲线仍通过。改用独立的二次方程解并直接检查比值后，把每条综合征的 X、Z 逻辑标记一起交换，两基分布逐项一致，枚举与闭式速率最大差 1.19×10⁻¹⁶。 [原文对照](../directions/qec/SMITH_DUAL_AXES_COMPARISON.md) · [逐项差值](../directions/qec/results/smith-dual-axes-20261218/comparison.csv)
