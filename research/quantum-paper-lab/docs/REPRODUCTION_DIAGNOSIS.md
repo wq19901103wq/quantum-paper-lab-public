@@ -1615,6 +1615,8 @@ Fern 与 Whaley 第 7 页用物理熵为 1 固定输入，再算 5 in 16 的逻�
 
 ## 如何缩小枚举规模和证明边界
 
+**镜像曲线要保留固定轴和两个原坐标。** 反向曲线固定 qZ 时，原图因变量是 qX。初稿把它写入 qZ，逐列对照坐标后已修正，并测试两方向的差值。按原始坐标衡量线宽，另列平滑候选与整数取整，避免把几何吻合当成模型通过。 [原文对照](../directions/qec/FERN_INSET_GRID_COMPARISON.md) · [逐项差值](../directions/qec/results/fern-inset-grid-20261218/comparison.csv)
+
 **用非负和的有限项排除整个长码区间。** Smith 与 Smolin 图 1 只看中央层时，正文两起点都不足以判定。加入相邻三层后，129 和 130 的熵下界分别超过相位上界约 4.60% 和 2.19%。还要核对同奇偶增长及噪声单调性，才能由起点推及更长码字。 [原文对照](../directions/qec/SMITH_LENGTH_BOUND_COMPARISON.md) · [逐项差值](../directions/qec/results/smith-length-bound-20261218/comparison.csv)
 
 **先分开读取原始列和替代电路列，再求固定点。** 初稿两次用了印刷替代列，漏掉图 4 的阈值。现逐重量核对全部 44 行。以 t=p/(1/2−p) 变换后，图 4 的分子只有一次符号变化，替代列的非零系数全正。计数时要先把系数化为符号，不能比较相邻数值是否相等。 [原文对照](../directions/qec/MEK_FIXED_POINTS_COMPARISON.md) · [逐项差值](../directions/qec/results/mek-fixed-points-20261218/comparison.csv)

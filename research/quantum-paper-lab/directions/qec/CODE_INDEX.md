@@ -7129,6 +7129,18 @@ log((L[n+2]/A^(n+2))/(L[n]/A^n)).
 
 
 
+## [fern_inset_grid.py](scripts/fern_inset_grid.py)
+
+Aggregate the archived independent Fig. 3 boundary models in inset coordinates.
+
+### `load_rows()`
+
+
+
+### `main()`
+
+
+
 ## [fern_interval.py](scripts/fern_interval.py)
 
 Exact rational certificates for Fern's symmetric four-component interval.
