@@ -1,0 +1,47 @@
+{
+  "experiment": {
+    "id": "control-duan-conditional",
+    "direction": "control",
+    "environment": ".deps/bk98",
+    "script": "scripts/duan_conditional.py",
+    "scope": "按式 (5)–(6) 对照两至十原子无旋转条件下的全部点击前缀、混合态和末步二项参照。"
+  },
+  "date": "2026-12-18",
+  "status": "passed",
+  "status_scope": "execution",
+  "exit_code": 0,
+  "paper_id": "doi:10.1103/PhysRevLett.90.253601",
+  "paper_reproduced": false,
+  "scope": "按式 (5)–(6) 对照两至十原子无旋转条件下的全部点击前缀、混合态和末步二项参照。",
+  "result": "两至十原子的 4079 条前缀中，条件态保真度与 1 最大相差 4.45×10⁻¹⁶ 以下。五原子末步全 h 的正文二项参照为 1/32，逐步集体产生条件下为 1/6，差 +13/96。",
+  "limitations": "两种条件模型不同。五原子绝对成功率仍为 0.00017442，原值 0.00019，差 −0.00001558。",
+  "python": "3.11.15",
+  "dependencies": "Python standard library",
+  "command": [
+    "python3",
+    "-B",
+    "scripts/duan_conditional.py",
+    "--output",
+    "replay/duan-conditional/metrics.json"
+  ],
+  "test_command": [
+    "python3",
+    "-B",
+    "-m",
+    "unittest",
+    "discover",
+    "-s",
+    "tests",
+    "-p",
+    "test_duan_conditional.py"
+  ],
+  "reproduction_guide": "DUAN_CONDITIONAL_COMPARISON.md",
+  "sha256": {
+    "scripts/duan_conditional.py": "b07dcff04229353226dec1cd5f952ab43039d5fff24a20003ac1b2647c8ab310",
+    "tests/test_duan_conditional.py": "802411ee9c94bbcee3b6d07cf6f4b6fa1ccb2f359da8a512068a77cccd0c2aef",
+    "results/duan-conditional-20261218/comparison.csv": "472c9ca4971135f480416ceffa8a0d8c94ef06e222096c76c5b9c9aeaad25305",
+    "results/duan-conditional-20261218/metrics.json": "bf75bfbefe3b96d8a4ae9cb21a2d340f397e47224a8b8a5b39270190bc26d505",
+    "results/duan-conditional-20261218/protocol.md": "985a1f656cbeaf94c8b24588f44a96657dfc974d5f7b0d84d99f4c264ad5e5a5",
+    "scripts/duan_clicks.py": "82908b7d2da6eba5d52bd7dfaf8315bf1a83686412d1e82b7a9aeb7902412c7a"
+  }
+}

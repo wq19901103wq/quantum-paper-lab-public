@@ -1487,6 +1487,8 @@ Fern 与 Whaley 第 7 页用物理熵为 1 固定输入，再算 5 in 16 的逻�
 
 ## 模型与选模规则
 
+**合并相同偏振计数的记录前，先检验每条记录的条件态。** Duan 的初稿用常数 1 填保真度，无法检测水平和竖直通道对调。已改为用振幅逐条与 Dicke 基矢作内积，交换标签的反例会触发错误。给定计数再忘记顺序仍是纯态，只给定点击总数则纯度为 1/(m+1)。该结论限于均匀耦合、无旋转且每步都成功的模型。 [原文对照](../directions/control/DUAN_CONDITIONAL_COMPARISON.md) · [逐项差值](../directions/control/results/duan-conditional-20261218/comparison.csv)
+
 **逐门随机搜索要分开报告出现过的成本和按规则选出的最优成本。** BDSW 旧搜索的 31/8 只反映有限预算。保留复合门计数、逐门检查首次成功后，短程批里 60 次恰好 11/6，但按任一种规则选出的都是 9/6。此前把 11/6 称为最短电路容易误读成全局界，已限定为作者搜索所得。无上限批另列，按表 1 逐条复核两批的 73 个代表。 [原文对照](../directions/qec/BDSW_SEQUENTIAL_COMPARISON.md) · [逐项差值](../directions/qec/results/bdsw-sequential-20261218/comparison.csv)
 
 **BDSW 的接受率和每输入对产率要分开算。** 双边 CNOT 后先核对 11 分支的迹和输出，再除以消耗的两对。先对角化时虽有 1/4 概率保留，保真度只有 1/2。核对式 (20) 还纠正了初稿把下界 h 当作二元熵 H₂ 的错误，h(1/2)=H₂(1)=0，部分转置主子式 −1/16 仍证明有纠缠。 [原文对照](../directions/qec/BDSW_DIRECT_COMPARISON.md) · [逐项差值](../directions/qec/results/bdsw-direct-20261218/comparison.csv)

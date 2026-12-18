@@ -3514,6 +3514,30 @@ Durand-Kerner roots for ascending coefficients; stdlib only.
 
 
 
+## [duan_conditional.py](scripts/duan_conditional.py)
+
+Duan–Kimble symmetric conditional states, aggregated over click prefixes.
+
+### `entropy(probabilities)`
+
+
+
+### `check_prefix(n, m)`
+
+Independent amplitude path, one nonzero Dicke coordinate per record.
+
+### `compute_n(n)`
+
+
+
+### `build()`
+
+
+
+### `main()`
+
+
+
 ## [duan_detector.py](scripts/duan_detector.py)
 
 Duan & Kimble (2003), PRL 90 253601: detector recording rules and
