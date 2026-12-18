@@ -291,6 +291,38 @@ Generate the two predetermined resonance-region grids for Supplement Fig. 1.
 
 
 
+## [birnbaum_quantization.py](scripts/birnbaum_quantization.py)
+
+Quantify detuning shifts needed by the fixed Fig. 1 peak criterion.
+
+### `read(path)`
+
+
+
+### `allowed(curve, y, tol)`
+
+All x intervals on a piecewise linear curve satisfying |f(x)-y|<=tol.
+
+### `ordered_witness(points)`
+
+Greedily choose the least feasible x' in nondecreasing input-x order.
+
+### `intersect_unions(first, second)`
+
+
+
+### `nearest(x, intervals)`
+
+
+
+### `calculate()`
+
+
+
+### `main()`
+
+
+
 ## [birnbaum_signs.py](scripts/birnbaum_signs.py)
 
 SI Eq. (3) remains primary; three other sign pairs are diagnostics only.

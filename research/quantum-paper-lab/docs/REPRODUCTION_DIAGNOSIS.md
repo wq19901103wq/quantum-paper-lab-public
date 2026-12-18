@@ -1551,6 +1551,8 @@ Fern 与 Whaley 第 7 页用物理熵为 1 固定输入，再算 5 in 16 的逻�
 
 ## 仿真网格与原图读数
 
+**峰两侧要按距离选最近的可行区间。** Birnbaum 初稿误取最左横坐标，夸大了横移。补测右支并在原坐标核对 27 个超差点后，最大所需横移从 0.0540183 修正为 0.000483483。该幅度还允许两曲线的全部约束同时保持严格顺序。插值可行性不能推断真实作图误差。 [原文对照](../directions/control/BIRNBAUM_QUANTIZATION_COMPARISON.md) · [逐项差值](../directions/control/results/birnbaum-quantization-20261218/comparison.csv)
+
 **先从原图求交，再比较理论根。** 图 8 初稿围绕理论根找邻近横坐标，所得区间必然包含它。改从实线顶点独立求交，跳过虚线空白，模型交点到两条印刷折线的最大距离为 0.4063，低于半线宽 2。陡峭段按原有二维投影统计，已纠正只算纵差导致的误判。 [原文对照](../directions/qec/CAT_ENVELOPE_COMPARISON.md) · [逐项差值](../directions/qec/results/cat-envelope-20261218/comparison.csv)
 
 **曲线上逐点可行不保证同一标定可行。** 对每个读数保留整条折线上的所有允许区间，再求同一尺度下各点允许的偏移交集。初版缩小冲突集时误排了同横坐标的点，已用区间是否重叠替代，最终两侧各有独立三点反例。 [原文对照](../directions/control/BIRNBAUM_CALIBRATION_COMPARISON.md) · [逐项差值](../directions/control/results/birnbaum-calibration-20261218/comparison.csv)
