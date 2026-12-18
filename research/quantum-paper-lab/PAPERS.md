@@ -1,6 +1,6 @@
 # 逐篇实现清单
 
-共 70 篇，698 项运行记录（含本地模拟与分析）；完整复现 5 篇。
+共 70 篇，699 项运行记录（含本地模拟与分析）；完整复现 5 篇。
 
 查跨方向的论文、方法和原文，可打开 [AI × 量子计算逐篇书目](docs/AI_QUANTUM_PAPERS.md)。本表按实现登记统计。
 
@@ -13,7 +13,7 @@
 | [原子重排](directions/rearrangement/PAPERS.md) | 10 | 88 项运行记录；完整复现 0 篇 |
 | [成像、光镊生成与读出](directions/imaging-readout/PAPERS.md) | 7 | 48 项运行记录；完整复现 0 篇 |
 | [实验控制与自动优化](directions/control/PAPERS.md) | 28 | 232 项运行记录；完整复现 1 篇 |
-| [纠错与神经解码](directions/qec/PAPERS.md) | 23 | 317 项运行记录；完整复现 4 篇 |
+| [纠错与神经解码](directions/qec/PAPERS.md) | 23 | 318 项运行记录；完整复现 4 篇 |
 | [编译与调度](directions/compilation/PAPERS.md) | 2 | 13 项运行记录；完整复现 0 篇 |
 
 状态分布：
@@ -419,6 +419,7 @@
 - [Fern 与 Whaley 的阈值和物理信道熵](directions/qec/results/fern-bounds-20261217/metrics.json)：表 VII 阈值通过 7/9 格，表 VIII 物理熵通过 8/9 格。三个级联阈值都达标，独立翻转 5 in 77 的熵低了 6.11×10⁻⁹ 比特。 限制：两表各限前三行。重新计算物理熵，沿用原有搜索范围。
 - [Jesse Fern 表 III、IV 括号印数：共同读法对照](directions/qec/results/fern-bracket-digits-20261218/metrics.json)：按原判据五比特码通过 5/9 格，Steane 码通过 2/4 格。若把括号解释成下一位，13 格的三倍标准误区间都与舍入区间相交，但只有 5 个点估计落在其中。 限制：括号含义未获作者确认，原判据合计仍为 7/13。
 - [Fern 命题 6.3：非幺正仿射信道的规范形与 Steane 逐层检验](directions/qec/results/fern-canonical-20261218/metrics.json)：四个阻尼强度共 968 组双分量与原文递推差值在 10⁻¹² 内。γ=0.18 时 X、Z 轴为 0.905539，超过轴临界值 0.870807 约 0.034732，规范信道收敛到恒等。 限制：振幅阻尼和旋转是本地检验输入。原文未列这四个通道的数值，不能据此证明一般命题。
+- [Jesse Fern 表 III、IV：两码阈值差与有限级增益](directions/qec/results/fern-code-gap-20261218/metrics.json)：表 III、IV 两码优劣方向符合 14/14，有限级减非自适应阈值方向符合 28/28。表 IV 第 2 级五比特减 Steane 原差 −0.00955199，本地 −0.0095519933，偏差 −3.31×10⁻⁹ 个百分点。 限制：同向不改变原表 36 个可比较值中 24 个达标的结论。四个无穷级缺收敛误差界。
 - [Fern 与 Whaley 图 3 对称线上的两个编码交点](directions/qec/results/fern-crossing-20261217/metrics.json)：图 3 图注的两个交点均达标。单层 7 位为 11.210741017382%，两层 5 in 77 为 11.274584341976%。 限制：图 3 的编码曲线仅在对称线上完成全范围择优，整条曲线未覆盖。
 - [Fern 等的七比特码收敛边界](directions/qec/results/fern-css-20261217/metrics.json)：单位圆临界角 0.383571771 弧度与对应 b=0.927333872 达标。五项中通过两项。 限制：轴上临界值、导数和一阶系数超差。原文中间精度未确认，未覆盖四分量迭代或其他码。
 - [Fern §VII 七位 CSS 码的综合征逻辑操作](directions/qec/results/fern-css-branches-20261218/metrics.json)：7 个角度共 448 个恢复项与测量分支一致，单项及总信道最大系数差均为 4.44×10⁻¹⁶，低于 2×10⁻¹²。 限制：只覆盖物理 X 旋转。印数上下各移 10⁻⁷ 弧度未跨临界点。

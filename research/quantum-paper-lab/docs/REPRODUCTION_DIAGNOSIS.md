@@ -1607,6 +1607,8 @@ Fern 与 Whaley 第 7 页用物理熵为 1 固定输入，再算 5 in 16 的逻�
 
 ## 抽样精度和比较次数
 
+**比较两个阈值的优劣，要先按各自精度判断差的符号。** Jesse Fern 两表按同一层级相减，原印数的半个末位和本地的三倍标准误分别相加。表 IV 从第二级起 Steane 超过五比特，14 项方向一致。旧草稿把本地差与印刷半宽直接相比，漏算论文两码之差，已补上原差与偏差。共同的零级输入从优劣统计中剔除。 [原文对照](../directions/qec/FERN_CODE_GAP_COMPARISON.md) · [逐项差值](../directions/qec/results/fern-code-gap-20261218/comparison.csv)
+
 **先固定训练和测试切分，再分别检查信号起点和预测步长。** Fujii 表 I 沿用 1000 步洗出、3000 步训练、1000 步测试。原先把目标数组下标直接当成两个起点的同一物理时间会错一格。已明确相对首样本的时间映射，按已有五个 LR 结果逐项复核。改变起点不改变通过数，换成同步目标则由 4/5 降至 0/5。 [原文对照](../directions/control/FUJII_NARMA_LR_COMPARISON.md) · [逐项差值](../directions/control/results/fujii-narma-lr-20261218/comparison.csv)
 
 **Jesse Fern 表 IV 第三级的 10.960(0)% 必须保留括号。** 旧版把浮点数格式化成 10.960，漏了最后的 (0)。从原页逐格转录后，18 个抽样格之外还要加上一个确定性括号格。其根区间完全低于 10.9600%，排除对这一真值直接截断的解释，原逐格结论不变。 [原文对照](../directions/qec/FERN_TABLE_PRINT_COMPARISON.md) · [逐项差值](../directions/qec/results/fern-table-print-20261218/comparison.csv)

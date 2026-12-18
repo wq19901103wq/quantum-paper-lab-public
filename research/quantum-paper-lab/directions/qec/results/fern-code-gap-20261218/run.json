@@ -1,0 +1,51 @@
+{
+  "experiment": {
+    "id": "qec-fern-code-gap",
+    "direction": "qec",
+    "environment": ".venv",
+    "script": "scripts/fern_code_gap.py",
+    "scope": "逐级比较表 III、IV 两码阈值差及相对非自适应边界的增益，分列印刷精度与抽样波动。"
+  },
+  "date": "2026-12-18",
+  "status": "passed",
+  "status_scope": "execution",
+  "exit_code": 0,
+  "paper_id": "arxiv:quant-ph/0703258",
+  "paper_reproduced": false,
+  "scope": "逐级比较表 III、IV 两码阈值差及相对非自适应边界的增益，分列印刷精度与抽样波动。",
+  "result": "表 III、IV 两码优劣方向符合 14/14，有限级减非自适应阈值方向符合 28/28。表 IV 第 2 级五比特减 Steane 原差 −0.00955199，本地 −0.0095519933，偏差 −3.31×10⁻⁹ 个百分点。",
+  "limitations": "同向不改变原表 36 个可比较值中 24 个达标的结论。四个无穷级缺收敛误差界。",
+  "python": "3.11.15",
+  "dependencies": "Python standard library",
+  "command": [
+    "python3",
+    "-B",
+    "scripts/fern_code_gap.py",
+    "--output",
+    "replay/fern-code-gap/metrics.json"
+  ],
+  "test_command": [
+    "python3",
+    "-B",
+    "-m",
+    "unittest",
+    "discover",
+    "-s",
+    "tests",
+    "-p",
+    "test_fern_code_gap.py"
+  ],
+  "reproduction_guide": "FERN_CODE_GAP_COMPARISON.md",
+  "sha256": {
+    "scripts/fern_code_gap.py": "97751ef6143df3861693d475811f3d88457339e676960d7d1928ca38a380ce9a",
+    "tests/test_fern_code_gap.py": "d8461fa40cb6869b0d6ead0a260a4a581207f0efcd9a7310e2073d54ff2a57d0",
+    "results/fern-code-gap-20261218/comparison.csv": "3cc2b5cd12d3c58f91bc5e83e6608ad5d90e4c568eb4d46e11b4dddce387717d",
+    "results/fern-code-gap-20261218/metrics.json": "8cb34a1c0cdcc9f7fecd985e1537d5cb26c88927914226ccd6309e1587cab78d",
+    "results/fern-code-gap-20261218/protocol.md": "87bd599af498c29380056f35df2efad39f66567cdb537b81491907d60a8f3c7d",
+    "results/fern-table-print-20261218/printed.csv": "0673e62aeb60da8efa3df8cadcb6989a2baab3048785db71bef43799540a9d5d",
+    "results/fern-table-joint-20261218/metrics.json": "2bcd057ff7b7ad26250384068924d38a93f6c1d41f678cc7d62b138ef5671ddc",
+    "results/fern-unoptimized-20261217/comparison.csv": "b54c41af0613a4ef9cb0a497f340f14fc75f7607bdc658245bfe739e15a2cf4a",
+    "results/fern-steane-high-20261217/metrics.json": "670bdce49a6211a185ba339204a1c31bc1222a612a31959ca4d25d2ff41d106b"
+  },
+  "source_pdf_sha256": "130d10b0f7868fdf5469e84bccae78abd52acf45024139aab4b2da0d8baddda0"
+}

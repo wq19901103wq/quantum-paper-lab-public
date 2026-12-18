@@ -8279,6 +8279,17 @@
         "kimble-lab",
         "reproduction-methods"
       ]
+    },
+    {
+      "id": "fern-code-gap-comparison",
+      "path": "directions/qec/FERN_CODE_GAP_COMPARISON.md",
+      "title": "Jesse Fern 表 III、IV：两码阈值差与有限级增益",
+      "category": "implementation",
+      "summary": "逐级比较表 III、IV 两码阈值差及相对非自适应边界的增益，分列印刷精度与抽样波动。",
+      "topic_ids": [
+        "noise-qec",
+        "reproduction-methods"
+      ]
     }
   ],
   "search_goal_groups": [
@@ -12424,7 +12435,8 @@
         "graphqec-ranking-comparison",
         "smith-dual-axes-comparison",
         "fern-table-print-comparison",
-        "bdsw-sequential-comparison"
+        "bdsw-sequential-comparison",
+        "fern-code-gap-comparison"
       ],
       "relations": [
         {
@@ -13696,6 +13708,11 @@
           "catalog": "runs",
           "id": "qec-bdsw-sequential",
           "reason": "按第 6.3 节逐门随机搜索五对纠错电路，核对两项最优成本、恰好命中次数与每个代表的物理恢复。"
+        },
+        {
+          "catalog": "runs",
+          "id": "qec-fern-code-gap",
+          "reason": "逐级比较表 III、IV 两码阈值差及相对非自适应边界的增益，分列印刷精度与抽样波动。"
         }
       ]
     },
@@ -15571,7 +15588,8 @@
         "fern-table-print-comparison",
         "bdsw-sequential-comparison",
         "fujii-narma-lr-comparison",
-        "birnbaum-width-comparison"
+        "birnbaum-width-comparison",
+        "fern-code-gap-comparison"
       ],
       "relations": [
         {
@@ -17668,6 +17686,11 @@
           "catalog": "runs",
           "id": "control-birnbaum-width",
           "reason": "提取补图 1 黑虚线透射双峰的峰高、峰位及半高宽，比较同失谐的稳态解。"
+        },
+        {
+          "catalog": "runs",
+          "id": "qec-fern-code-gap",
+          "reason": "逐级比较表 III、IV 两码阈值差及相对非自适应边界的增益，分列印刷精度与抽样波动。"
         }
       ]
     },
@@ -35760,7 +35783,8 @@
         "fern-steane-joint-comparison",
         "fern-two-depths-comparison",
         "fern-table-joint-comparison",
-        "fern-table-print-comparison"
+        "fern-table-print-comparison",
+        "fern-code-gap-comparison"
       ],
       "version": "arXiv:quant-ph/0703258v3，2008-02-27",
       "reading_level": "selected-sections",
