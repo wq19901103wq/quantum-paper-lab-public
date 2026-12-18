@@ -1,0 +1,53 @@
+{
+  "experiment": {
+    "id": "control-qnd-dashed",
+    "direction": "control",
+    "environment": ".deps/bk98",
+    "script": "scripts/qnd_dashed.py",
+    "scope": "复算 Kimble 等图 4 固定角虚线与五条参照线。用同频振幅比约束共享的压缩量，再检查单独调整虚线对数坐标能否符合原图。"
+  },
+  "date": "2026-12-18",
+  "status": "passed",
+  "status_scope": "execution",
+  "exit_code": 0,
+  "paper_id": "doi:10.1103/PhysRevD.65.022002",
+  "paper_reproduced": false,
+  "scope": "复算 Kimble 等图 4 固定角虚线与五条参照线。用同频振幅比约束共享的压缩量，再检查单独调整虚线对数坐标能否符合原图。",
+  "result": "原条件下固定角虚线通过 16/117 点，其余五线 197/197。85 对同频点限制的压缩因子为 0.088698 至 0.112740，允许虚线独立缩放和平移两条对数轴后仍不相容。",
+  "limitations": "在原功率、固定角和对数横轴比例 0.1 至 10 范围内，坐标取整也不能消除差异。改变压缩量并沿用旧标定可对齐虚线，但其余线仅 53/197。作者实际作图条件未知。",
+  "python": "3.11.15",
+  "dependencies": "Python 3.11 standard library. Archived optical simulation from gwinc 0.6.2.",
+  "command": [
+    "python3",
+    "-B",
+    "scripts/qnd_dashed.py",
+    "--output",
+    "replay/qnd-dashed/metrics.json"
+  ],
+  "test_command": [
+    "python3",
+    "-B",
+    "-m",
+    "unittest",
+    "discover",
+    "-s",
+    "tests",
+    "-p",
+    "test_qnd_dashed.py"
+  ],
+  "reproduction_guide": "QND_DASHED_COMPARISON.md",
+  "sha256": {
+    "scripts/qnd_dashed.py": "f89a22547a5a3502ca8262058e8df2b49a440cf165a2ab1c9329bbe2477c1fe6",
+    "tests/test_qnd_dashed.py": "c78f0745b6552837df88d554e6cfb274330d4c2a1b9805ea38bf98b7553f1818",
+    "results/qnd-dashed-20261218/comparison.csv": "1526a4bc605e5f0cf0833ecdc7db5354fd3b3b1132d4a914de8706b3f8628e8a",
+    "results/qnd-dashed-20261218/metrics.json": "7175450dd219ae5e85e74477c8cb9d547a379c6037620e565477fea2e0050179",
+    "results/qnd-dashed-20261218/protocol.md": "cd5b0acdfa0bafdd805215abf0e10013158a4a755399401d4ac55b09ae1e1db5",
+    "scripts/qnd_optics.py": "597df4364a4ae2e6f40182c2ac037f0b8fc3160a01ee0ba42a3edd13365df3e8",
+    "scripts/qnd_source.py": "adda04f5bbc456e1289d1790dcba5136d777ec246150a6b7def8417d9b0e1f9a",
+    "results/qnd-source-20261216/source.csv": "0aa03016d2fb2c41ef09cb15c75cf51e64d7be27e74e11456959fa81de30d57f",
+    "results/qnd-layer-20261216/metrics.json": "21dfaebdd6e92b63fe22863e18f11b7cba58cdb186b181223bd96e7a3ca27981",
+    "results/qnd-optics-20261215/reference.csv": "4e6f21a7773bbd626054ca89f7172cf90084cf1b5a3c1152362d999757b6cb2a"
+  },
+  "result_kind": "simulation",
+  "figure_eps_sha256": "c97de759dd67d80d5fb69ddd3074eb5c9f542397e746f78c07b0d0c0ccbcd680"
+}
