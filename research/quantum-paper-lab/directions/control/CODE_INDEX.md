@@ -11544,6 +11544,22 @@ For all real unit a: u.(Ma)^2 <= b+k*sqrt(e2(a^2)).
 
 
 
+## [w_joint_bounds.py](scripts/w_joint_bounds.py)
+
+Unify compatible minimum intervals for Lougovski Figs. 11 and 12.
+
+### `read_csv(path)`
+
+
+
+### `index(rows, figure_key='figure', cut_key='cut')`
+
+
+
+### `run(output)`
+
+
+
 ## [w_loss_bounds.py](scripts/w_loss_bounds.py)
 
 Standard-library feasible ket bounds for Lougovski Figs. 11 and 12.

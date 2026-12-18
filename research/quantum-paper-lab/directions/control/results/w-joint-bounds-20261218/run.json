@@ -1,0 +1,55 @@
+{
+  "experiment": {
+    "id": "control-w-joint-bounds",
+    "direction": "control",
+    "environment": ".deps/bk98",
+    "script": "scripts/w_joint_bounds.py",
+    "scope": "图 11、12 共 37 个数字化点，按同一输出臂损耗和状态类合并既有最小值边界。"
+  },
+  "date": "2026-12-18",
+  "status": "passed",
+  "status_scope": "execution",
+  "exit_code": 0,
+  "paper_id": "doi:10.1088/1367-2630/11/6/063029",
+  "paper_reproduced": false,
+  "scope": "图 11、12 共 37 个数字化点，按同一输出臂损耗和状态类合并既有最小值边界。",
+  "result": "37 点中 12 点的最小值区间全部落在容差内，21 点可排除，4 点未决。图 12 完全可分态 R=0.5 原图 0.33196772，下界 0.35230000，至少高 0.02033228。",
+  "limitations": "原文未唯一指定损耗位置。结论限于输出端单臂假设和 ±0.02 容差。",
+  "python": "3.11.15",
+  "dependencies": "Python standard library",
+  "command": [
+    "python3",
+    "-B",
+    "scripts/w_joint_bounds.py",
+    "--output",
+    "replay/w-joint-bounds/metrics.json"
+  ],
+  "test_command": [
+    "python3",
+    "-B",
+    "-m",
+    "unittest",
+    "discover",
+    "-s",
+    "tests",
+    "-p",
+    "test_w_joint_bounds.py"
+  ],
+  "reproduction_guide": "W_JOINT_BOUNDS_COMPARISON.md",
+  "sha256": {
+    "scripts/w_joint_bounds.py": "0ff49d66f609856cb69c6e26fd9130165b4821f8fcf64ccf8c18bf2ab1e465bb",
+    "tests/test_w_joint_bounds.py": "427da020126267b3efe09e1c886e6792b2202c8497b1688e6b0b6e3f6c4b18c9",
+    "results/w-joint-bounds-20261218/comparison.csv": "fcd281bc24ad95b1cdfb6b615b4cc65c7607d9243ccd194119ffec058b8e1e61",
+    "results/w-joint-bounds-20261218/metrics.json": "a32f6cf8b16159d9fb2764b748c252830020bffacdfe31eeb25eb73756e50feb",
+    "results/w-joint-bounds-20261218/protocol.md": "c3682cd7acf8d98ffeafbe807dd560bbb71ffc2241bb4fa8de3c5ee7015dc053",
+    "results/w-state-20261214/loss.csv": "68337ce0c46060d2fefc6e03e3f68ed7af623a419a03c28285dfb8ca545ac0dd",
+    "results/w-output-20261215/comparison.csv": "797ea65dfc6aedd6ff18ebfa70014e0ac8c49c6b27930e5a49f8ff8e678570d2",
+    "results/w-singleton-20261215/comparison.csv": "265bf1f007edd4895faf4bace4f66f9fcb68751848982a9b5537bc51e28ae463",
+    "results/w-asymmetric-20261215/comparison.csv": "3e17a70bdb50fb720a63655c340c14aa86950910dd2363169b4942d21a36c5e8",
+    "results/w-cohorts-20261216/comparison.csv": "73a307e1762b7e2f3f4afb97c3893d6f1fdcdceecbb7ef01cb8c55e1dcfcae3c",
+    "results/w-tangent-20261215/comparison.csv": "69b0e4b3686dd033a97109ff09f9c5cba6944c5a0a6916d6c45ff105e12142d7",
+    "results/w-certificate-20261217/metrics.json": "a30913ea4c0b0aabd0b6e3f957c75e018f78ba741576a28fe63c08abfc0075da",
+    "results/w-product-points-20261218/comparison.csv": "36022f31a6be8d01099ae3e97b3c6368f6e238866849b37b9f5e3133b20ff835",
+    "results/w-mixtures-20261217/comparison.csv": "cdc7371f0c52d2094f440d1fd055c497fc3907178477e6f3e219d54df66d03df"
+  }
+}
