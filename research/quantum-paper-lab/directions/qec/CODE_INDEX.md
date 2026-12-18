@@ -16575,6 +16575,46 @@ Exhaustive 100-epoch selection check for Yan Fig. 3a Large MLP.
 
 
 
+## [yan_shared_coverage.py](scripts/yan_shared_coverage.py)
+
+Joint shared-coverage feasibility for Yan Fig. 3a Large MLP.
+
+### `read_pct(y, bounds)`
+
+
+
+### `band_for_rate(a, b, low, high)`
+
+p interval for a + p*(b-a) in [low, high].
+
+### `common_band(bands)`
+
+
+
+### `error_rate(groups, key, seed=None)`
+
+
+
+### `scalar_rate(groups, field)`
+
+
+
+### `endpoint_band(y, bounds, extra_pp=0.0)`
+
+
+
+### `analyze_split(d, groups, extra_endpoint_pp=0.0, calculate_extra=True)`
+
+
+
+### `intersection(a, b)`
+
+
+
+### `main()`
+
+
+
 ## [yan_si1000.py](scripts/yan_si1000.py)
 
 Yan et al., Table 20. Test the four Stim noise slots specified in protocol.md.

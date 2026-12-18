@@ -5885,6 +5885,16 @@
       "paper_reproduced": false
     },
     {
+      "id": "qec-yan-shared-coverage",
+      "direction": "qec",
+      "title": "Yan 图 3a：大网络共同已见比例与两套样本约束",
+      "summary": "图 3a 码距 5 大网络选模均值 8.928%，比原文 7.516686% 高 1.411314 个百分点。固定组内错误率时，码距 3 和 5 的选模数据都找不到满足均值、两端和 MWPM 的共同已见比例。",
+      "limitations": "独立测试集仅码距 3 有可行比例。事后重加权不参与原文选模，不能证明训练数据差异的成因。",
+      "metrics_path": "directions/qec/results/yan-shared-coverage-20261218/metrics.json",
+      "run_path": "directions/qec/results/yan-shared-coverage-20261218/run.json",
+      "paper_reproduced": false
+    },
+    {
       "id": "qec-yan-si1000",
       "direction": "qec",
       "title": "Yan 等表 20 的匹配解码",
