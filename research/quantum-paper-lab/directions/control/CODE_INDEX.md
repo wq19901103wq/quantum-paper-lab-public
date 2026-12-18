@@ -3383,6 +3383,50 @@ Two quadratures. Two-node normal quadrature integrates the quadratic log ratio.
 
 
 
+## [dense_fock.py](scripts/dense_fock.py)
+
+Finite-Fock maximum-entropy lower bounds for ideal dense-coding counts.
+
+### `finite_max_entropy(mean, cutoff)`
+
+Return entropy and checks for the exponential-family maximizer.
+
+### `dense(n)`
+
+
+
+### `thermal(n)`
+
+
+
+### `bisect_root(fn, left, right)`
+
+
+
+### `finite_gap_bounds(q, cutoff)`
+
+Exact finite mean and outward bounds for D-H at rational q.
+
+### `finite_gap_bounds.log_interval(x)`
+
+
+
+### `certify_finite(q, cutoff)`
+
+
+
+### `calculate()`
+
+
+
+### `summarize(rows, gibbs)`
+
+
+
+### `run(output)`
+
+
+
 ## [dense_optics.py](scripts/dense_optics.py)
 
 Dense coding for continuous variables (Braunstein & Kimble, PRA 61 042302).

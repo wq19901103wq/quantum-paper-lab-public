@@ -54,6 +54,8 @@
 
 ## 曲线吻合后还需核对什么
 
+**把截断误差和显示精度分开。** 密集编码中重新优化有限光子数分布能给出可达熵，再用无限空间的熵上界夹住交点。初稿有一处注释颠倒了交点上下界，并把旧根值直接写进输出。复查差函数单调性和替换求解区间后，两处均已修正。直接舍入与二次舍入差一位，正式判定仍比较未舍入区间。 [原文对照](../directions/control/DENSE_FOCK_COMPARISON.md) · [逐项差值](../directions/control/results/dense-fock-20261219/comparison.csv)
+
 **Shor 与 Smolin 图 3 的对数轴上不能直接外推零产率。** 先从源图辨认正率节点，在物理产率轴上外推，四条实线均落在表 II 的精度内。若将图外起点强行截零，只有两条符合。k=6 归零所需步长至少 1.011×10⁻⁵，k=7 已画出小于 5.66×10⁻⁶ 的正率，排除了图表统一量化这项解释。 [原文对照](../directions/qec/SHOR_NODES_COMPARISON.md) · [逐项差值](../directions/qec/results/shor-nodes-20261219/comparison.csv)
 
 **先分清总线宽与单个端口的线宽。** 从腔极点推导式 (62) 后，总功率全宽包含内损耗。用 β 反向换算可使归一化频率显示成 0.56，但方差和保真度都超差。这一推测已排除。用 Airy 半高条件反推衰减率也只改变约 0.000013。结合全部观测量求交集，才能判断某一种解释是否够用。 [原文对照](../directions/control/BROADBAND_SCALING_COMPARISON.md) · [逐项差值](../directions/control/results/broadband-scaling-20261218/comparison.csv)
