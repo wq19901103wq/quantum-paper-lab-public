@@ -1,0 +1,50 @@
+{
+  "experiment": {
+    "id": "qec-bdsw-conventions",
+    "direction": "qec",
+    "environment": ".venv",
+    "script": "scripts/bdsw_conventions.py",
+    "scope": "BDSW 图 18、式 91 与 92 的码字及表 1、表 3、式 73 的一致换基对照。"
+  },
+  "date": "2026-12-18",
+  "status": "passed",
+  "status_scope": "execution",
+  "exit_code": 0,
+  "paper_id": "arxiv:quant-ph/9604024",
+  "paper_reproduced": false,
+  "scope": "BDSW 图 18、式 91 与 92 的码字及表 1、表 3、式 73 的一致换基对照。",
+  "result": "24 种共同 Clifford 换基下相对迹均为 0，共同相位相等要求绝对值为 2。表 3 配表 1 恢复 16/16，按式 73 为 6/16，少 10 种。",
+  "limitations": "固定原文门序和列标签。未确定作者使用的逻辑约定，式 77 的非辛问题仍在。",
+  "python": "3.11.15",
+  "dependencies": "Python standard library",
+  "command": [
+    "python3",
+    "-B",
+    "scripts/bdsw_conventions.py",
+    "--output",
+    "replay/bdsw-conventions/metrics.json"
+  ],
+  "test_command": [
+    "python3",
+    "-B",
+    "-m",
+    "unittest",
+    "discover",
+    "-s",
+    "tests",
+    "-p",
+    "test_bdsw_conventions.py"
+  ],
+  "reproduction_guide": "BDSW_CONVENTIONS_COMPARISON.md",
+  "sha256": {
+    "scripts/bdsw_conventions.py": "bdbbdff98b9ba1dc46a92d92ea430925c9e7a5b57d7b46c6b28607a2fe193074",
+    "tests/test_bdsw_conventions.py": "6b5094fbbdaa918a02b3e2d072addb8ec3a902d4ba41f83db5de58a36db201cd",
+    "results/bdsw-conventions-20261218/comparison.csv": "edb6492b2b13edb7e3c05e1ff55d765f86a26af34f16c98802911ab43fba2bca",
+    "results/bdsw-conventions-20261218/metrics.json": "52bd4b01930297c4dac7a7bf182bdae01929ad7babee528f152fd53008d4e03a",
+    "results/bdsw-conventions-20261218/protocol.md": "384a5106421a410a23776f47e4a164162184d9fec09210eb8af981fa17e6c86e",
+    "scripts/bdsw_five.py": "6e557c83573f5f502c8e167c244a70b0b6f0e4cc31723b5dc84dcc6024072630",
+    "scripts/bdsw_recovery.py": "95cf6e955fada190a32b547ddfadd9b0d6b2aa5878bec25b1a985af575afa416",
+    "scripts/bdsw_codewords.py": "fc88f8ae7de9f9113deb9defd3005d744d1aa6a6bbc9e17b8c075b8d51676c01",
+    "results/bdsw-five-20261214/reference.csv": "34ad3b2589cf6a612ef9a1055fdb58d7e93efd522053f169689fbbc0ad9bcba9"
+  }
+}

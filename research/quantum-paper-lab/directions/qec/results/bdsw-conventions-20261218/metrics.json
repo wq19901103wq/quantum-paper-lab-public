@@ -1,0 +1,890 @@
+{
+  "source": "arXiv:quant-ph/9604024v2",
+  "paper_version": "v2 (1996-08-08)",
+  "scope": [
+    "Fig.18",
+    "Table 1",
+    "Table 3",
+    "Eqs. (73), (91), (92)"
+  ],
+  "model": "five ideal pairs; Fig.18 U1 transpose encoding and U2 decoding; ancilla 0000; fixed Table 3 recovery",
+  "tolerance": 0,
+  "cliffords_enumerated": 24,
+  "state_and_operator_transform": "same C on both codeword columns, Pauli errors, and recovery operators",
+  "printed_codeword_relation": {
+    "circuit_columns_are_paper_columns_reversed": true,
+    "fixed_phase_amplitude_difference_numerator": 2,
+    "denominator": 8,
+    "permitted_global_phase": "common to both columns"
+  },
+  "recovery": {
+    "table3_then_table1_success": 16,
+    "eq73_order_success": 6,
+    "errors": 16,
+    "rows": [
+      {
+        "error": "0000000000",
+        "syndrome": "0001",
+        "table3_recovery": "00",
+        "table1_restored": "00",
+        "table1_success": true
+      },
+      {
+        "error": "0100000000",
+        "syndrome": "0011",
+        "table3_recovery": "01",
+        "table1_restored": "00",
+        "table1_success": true
+      },
+      {
+        "error": "1000000000",
+        "syndrome": "1001",
+        "table3_recovery": "10",
+        "table1_restored": "00",
+        "table1_success": true
+      },
+      {
+        "error": "1100000000",
+        "syndrome": "1011",
+        "table3_recovery": "11",
+        "table1_restored": "00",
+        "table1_success": true
+      },
+      {
+        "error": "0001000000",
+        "syndrome": "1000",
+        "table3_recovery": "00",
+        "table1_restored": "00",
+        "table1_success": true
+      },
+      {
+        "error": "0010000000",
+        "syndrome": "0101",
+        "table3_recovery": "01",
+        "table1_restored": "00",
+        "table1_success": true
+      },
+      {
+        "error": "0011000000",
+        "syndrome": "1100",
+        "table3_recovery": "01",
+        "table1_restored": "00",
+        "table1_success": true
+      },
+      {
+        "error": "0000010000",
+        "syndrome": "0111",
+        "table3_recovery": "10",
+        "table1_restored": "00",
+        "table1_success": true
+      },
+      {
+        "error": "0000100000",
+        "syndrome": "0100",
+        "table3_recovery": "00",
+        "table1_restored": "00",
+        "table1_success": true
+      },
+      {
+        "error": "0000110000",
+        "syndrome": "0010",
+        "table3_recovery": "10",
+        "table1_restored": "00",
+        "table1_success": true
+      },
+      {
+        "error": "0000000100",
+        "syndrome": "1101",
+        "table3_recovery": "10",
+        "table1_restored": "00",
+        "table1_success": true
+      },
+      {
+        "error": "0000001000",
+        "syndrome": "0110",
+        "table3_recovery": "00",
+        "table1_restored": "00",
+        "table1_success": true
+      },
+      {
+        "error": "0000001100",
+        "syndrome": "1010",
+        "table3_recovery": "10",
+        "table1_restored": "00",
+        "table1_success": true
+      },
+      {
+        "error": "0000000001",
+        "syndrome": "0000",
+        "table3_recovery": "00",
+        "table1_restored": "00",
+        "table1_success": true
+      },
+      {
+        "error": "0000000010",
+        "syndrome": "1111",
+        "table3_recovery": "01",
+        "table1_restored": "00",
+        "table1_success": true
+      },
+      {
+        "error": "0000000011",
+        "syndrome": "1110",
+        "table3_recovery": "01",
+        "table1_restored": "00",
+        "table1_success": true
+      }
+    ]
+  },
+  "conflicts": [
+    "Fixed printed columns require the relative logical X (Fig.18 columns are (p1,p0)); common C on states and operators conjugates this X but cannot turn it into identity.",
+    "Eq.(73) swaps X/Z relative to Table 1; common conjugation preserves the disagreement, while Table 3 + Table 1 restores all 16 errors and Eq.(73) restores only 6.",
+    "Thus no one of the 24 common Clifford conventions resolves both discrepancies; Table 3/Table 1 is the directly computed consistent recovery pair."
+  ],
+  "clifford_results": [
+    {
+      "id": 0,
+      "conjugation": {
+        "X": [
+          "X",
+          -1
+        ],
+        "Y": [
+          "Y",
+          -1
+        ],
+        "Z": [
+          "Z",
+          1
+        ]
+      },
+      "relative_pauli": [
+        "X",
+        -1
+      ],
+      "fixed_phase_max_amplitude_gap": 0.25,
+      "exact_squared_gap": [
+        4,
+        64
+      ],
+      "relative_trace_abs": 0.0,
+      "common_phase_equal": false,
+      "table3_table1_single_errors": 16,
+      "eq73_single_errors": 6
+    },
+    {
+      "id": 1,
+      "conjugation": {
+        "X": [
+          "X",
+          -1
+        ],
+        "Y": [
+          "Y",
+          1
+        ],
+        "Z": [
+          "Z",
+          -1
+        ]
+      },
+      "relative_pauli": [
+        "X",
+        -1
+      ],
+      "fixed_phase_max_amplitude_gap": 0.25,
+      "exact_squared_gap": [
+        4,
+        64
+      ],
+      "relative_trace_abs": 0.0,
+      "common_phase_equal": false,
+      "table3_table1_single_errors": 16,
+      "eq73_single_errors": 6
+    },
+    {
+      "id": 2,
+      "conjugation": {
+        "X": [
+          "X",
+          1
+        ],
+        "Y": [
+          "Y",
+          -1
+        ],
+        "Z": [
+          "Z",
+          -1
+        ]
+      },
+      "relative_pauli": [
+        "X",
+        1
+      ],
+      "fixed_phase_max_amplitude_gap": 0.25,
+      "exact_squared_gap": [
+        4,
+        64
+      ],
+      "relative_trace_abs": 0.0,
+      "common_phase_equal": false,
+      "table3_table1_single_errors": 16,
+      "eq73_single_errors": 6
+    },
+    {
+      "id": 3,
+      "conjugation": {
+        "X": [
+          "X",
+          1
+        ],
+        "Y": [
+          "Y",
+          1
+        ],
+        "Z": [
+          "Z",
+          1
+        ]
+      },
+      "relative_pauli": [
+        "X",
+        1
+      ],
+      "fixed_phase_max_amplitude_gap": 0.25,
+      "exact_squared_gap": [
+        4,
+        64
+      ],
+      "relative_trace_abs": 0.0,
+      "common_phase_equal": false,
+      "table3_table1_single_errors": 16,
+      "eq73_single_errors": 6
+    },
+    {
+      "id": 4,
+      "conjugation": {
+        "X": [
+          "X",
+          -1
+        ],
+        "Y": [
+          "Z",
+          -1
+        ],
+        "Z": [
+          "Y",
+          -1
+        ]
+      },
+      "relative_pauli": [
+        "X",
+        -1
+      ],
+      "fixed_phase_max_amplitude_gap": 0.25,
+      "exact_squared_gap": [
+        8,
+        128
+      ],
+      "relative_trace_abs": 0.0,
+      "common_phase_equal": false,
+      "table3_table1_single_errors": 16,
+      "eq73_single_errors": 6
+    },
+    {
+      "id": 5,
+      "conjugation": {
+        "X": [
+          "X",
+          -1
+        ],
+        "Y": [
+          "Z",
+          1
+        ],
+        "Z": [
+          "Y",
+          1
+        ]
+      },
+      "relative_pauli": [
+        "X",
+        -1
+      ],
+      "fixed_phase_max_amplitude_gap": 0.25,
+      "exact_squared_gap": [
+        8,
+        128
+      ],
+      "relative_trace_abs": 0.0,
+      "common_phase_equal": false,
+      "table3_table1_single_errors": 16,
+      "eq73_single_errors": 6
+    },
+    {
+      "id": 6,
+      "conjugation": {
+        "X": [
+          "X",
+          1
+        ],
+        "Y": [
+          "Z",
+          -1
+        ],
+        "Z": [
+          "Y",
+          1
+        ]
+      },
+      "relative_pauli": [
+        "X",
+        1
+      ],
+      "fixed_phase_max_amplitude_gap": 0.25,
+      "exact_squared_gap": [
+        8,
+        128
+      ],
+      "relative_trace_abs": 0.0,
+      "common_phase_equal": false,
+      "table3_table1_single_errors": 16,
+      "eq73_single_errors": 6
+    },
+    {
+      "id": 7,
+      "conjugation": {
+        "X": [
+          "X",
+          1
+        ],
+        "Y": [
+          "Z",
+          1
+        ],
+        "Z": [
+          "Y",
+          -1
+        ]
+      },
+      "relative_pauli": [
+        "X",
+        1
+      ],
+      "fixed_phase_max_amplitude_gap": 0.25,
+      "exact_squared_gap": [
+        8,
+        128
+      ],
+      "relative_trace_abs": 0.0,
+      "common_phase_equal": false,
+      "table3_table1_single_errors": 16,
+      "eq73_single_errors": 6
+    },
+    {
+      "id": 8,
+      "conjugation": {
+        "X": [
+          "Y",
+          -1
+        ],
+        "Y": [
+          "X",
+          -1
+        ],
+        "Z": [
+          "Z",
+          -1
+        ]
+      },
+      "relative_pauli": [
+        "Y",
+        -1
+      ],
+      "fixed_phase_max_amplitude_gap": 0.25,
+      "exact_squared_gap": [
+        4,
+        64
+      ],
+      "relative_trace_abs": 0.0,
+      "common_phase_equal": false,
+      "table3_table1_single_errors": 16,
+      "eq73_single_errors": 6
+    },
+    {
+      "id": 9,
+      "conjugation": {
+        "X": [
+          "Y",
+          -1
+        ],
+        "Y": [
+          "X",
+          1
+        ],
+        "Z": [
+          "Z",
+          1
+        ]
+      },
+      "relative_pauli": [
+        "Y",
+        1
+      ],
+      "fixed_phase_max_amplitude_gap": 0.25,
+      "exact_squared_gap": [
+        4,
+        64
+      ],
+      "relative_trace_abs": 0.0,
+      "common_phase_equal": false,
+      "table3_table1_single_errors": 16,
+      "eq73_single_errors": 6
+    },
+    {
+      "id": 10,
+      "conjugation": {
+        "X": [
+          "Y",
+          1
+        ],
+        "Y": [
+          "X",
+          -1
+        ],
+        "Z": [
+          "Z",
+          1
+        ]
+      },
+      "relative_pauli": [
+        "Y",
+        -1
+      ],
+      "fixed_phase_max_amplitude_gap": 0.25,
+      "exact_squared_gap": [
+        4,
+        64
+      ],
+      "relative_trace_abs": 0.0,
+      "common_phase_equal": false,
+      "table3_table1_single_errors": 16,
+      "eq73_single_errors": 6
+    },
+    {
+      "id": 11,
+      "conjugation": {
+        "X": [
+          "Y",
+          1
+        ],
+        "Y": [
+          "X",
+          1
+        ],
+        "Z": [
+          "Z",
+          -1
+        ]
+      },
+      "relative_pauli": [
+        "Y",
+        1
+      ],
+      "fixed_phase_max_amplitude_gap": 0.25,
+      "exact_squared_gap": [
+        4,
+        64
+      ],
+      "relative_trace_abs": 0.0,
+      "common_phase_equal": false,
+      "table3_table1_single_errors": 16,
+      "eq73_single_errors": 6
+    },
+    {
+      "id": 12,
+      "conjugation": {
+        "X": [
+          "Y",
+          -1
+        ],
+        "Y": [
+          "Z",
+          -1
+        ],
+        "Z": [
+          "X",
+          1
+        ]
+      },
+      "relative_pauli": [
+        "Z",
+        1
+      ],
+      "fixed_phase_max_amplitude_gap": 0.3535533905932738,
+      "exact_squared_gap": [
+        16,
+        128
+      ],
+      "relative_trace_abs": 0.0,
+      "common_phase_equal": false,
+      "table3_table1_single_errors": 16,
+      "eq73_single_errors": 6
+    },
+    {
+      "id": 13,
+      "conjugation": {
+        "X": [
+          "Y",
+          -1
+        ],
+        "Y": [
+          "Z",
+          1
+        ],
+        "Z": [
+          "X",
+          -1
+        ]
+      },
+      "relative_pauli": [
+        "Z",
+        -1
+      ],
+      "fixed_phase_max_amplitude_gap": 0.3535533905932738,
+      "exact_squared_gap": [
+        16,
+        128
+      ],
+      "relative_trace_abs": 0.0,
+      "common_phase_equal": false,
+      "table3_table1_single_errors": 16,
+      "eq73_single_errors": 6
+    },
+    {
+      "id": 14,
+      "conjugation": {
+        "X": [
+          "Y",
+          1
+        ],
+        "Y": [
+          "Z",
+          -1
+        ],
+        "Z": [
+          "X",
+          -1
+        ]
+      },
+      "relative_pauli": [
+        "Z",
+        -1
+      ],
+      "fixed_phase_max_amplitude_gap": 0.3535533905932738,
+      "exact_squared_gap": [
+        16,
+        128
+      ],
+      "relative_trace_abs": 0.0,
+      "common_phase_equal": false,
+      "table3_table1_single_errors": 16,
+      "eq73_single_errors": 6
+    },
+    {
+      "id": 15,
+      "conjugation": {
+        "X": [
+          "Y",
+          1
+        ],
+        "Y": [
+          "Z",
+          1
+        ],
+        "Z": [
+          "X",
+          1
+        ]
+      },
+      "relative_pauli": [
+        "Z",
+        1
+      ],
+      "fixed_phase_max_amplitude_gap": 0.3535533905932738,
+      "exact_squared_gap": [
+        16,
+        128
+      ],
+      "relative_trace_abs": 0.0,
+      "common_phase_equal": false,
+      "table3_table1_single_errors": 16,
+      "eq73_single_errors": 6
+    },
+    {
+      "id": 16,
+      "conjugation": {
+        "X": [
+          "Z",
+          -1
+        ],
+        "Y": [
+          "X",
+          -1
+        ],
+        "Z": [
+          "Y",
+          1
+        ]
+      },
+      "relative_pauli": [
+        "Y",
+        -1
+      ],
+      "fixed_phase_max_amplitude_gap": 0.25,
+      "exact_squared_gap": [
+        8,
+        128
+      ],
+      "relative_trace_abs": 0.0,
+      "common_phase_equal": false,
+      "table3_table1_single_errors": 16,
+      "eq73_single_errors": 6
+    },
+    {
+      "id": 17,
+      "conjugation": {
+        "X": [
+          "Z",
+          -1
+        ],
+        "Y": [
+          "X",
+          1
+        ],
+        "Z": [
+          "Y",
+          -1
+        ]
+      },
+      "relative_pauli": [
+        "Y",
+        1
+      ],
+      "fixed_phase_max_amplitude_gap": 0.25,
+      "exact_squared_gap": [
+        8,
+        128
+      ],
+      "relative_trace_abs": 0.0,
+      "common_phase_equal": false,
+      "table3_table1_single_errors": 16,
+      "eq73_single_errors": 6
+    },
+    {
+      "id": 18,
+      "conjugation": {
+        "X": [
+          "Z",
+          1
+        ],
+        "Y": [
+          "X",
+          -1
+        ],
+        "Z": [
+          "Y",
+          -1
+        ]
+      },
+      "relative_pauli": [
+        "Y",
+        -1
+      ],
+      "fixed_phase_max_amplitude_gap": 0.25,
+      "exact_squared_gap": [
+        8,
+        128
+      ],
+      "relative_trace_abs": 0.0,
+      "common_phase_equal": false,
+      "table3_table1_single_errors": 16,
+      "eq73_single_errors": 6
+    },
+    {
+      "id": 19,
+      "conjugation": {
+        "X": [
+          "Z",
+          1
+        ],
+        "Y": [
+          "X",
+          1
+        ],
+        "Z": [
+          "Y",
+          1
+        ]
+      },
+      "relative_pauli": [
+        "Y",
+        1
+      ],
+      "fixed_phase_max_amplitude_gap": 0.25,
+      "exact_squared_gap": [
+        8,
+        128
+      ],
+      "relative_trace_abs": 0.0,
+      "common_phase_equal": false,
+      "table3_table1_single_errors": 16,
+      "eq73_single_errors": 6
+    },
+    {
+      "id": 20,
+      "conjugation": {
+        "X": [
+          "Z",
+          -1
+        ],
+        "Y": [
+          "Y",
+          -1
+        ],
+        "Z": [
+          "X",
+          -1
+        ]
+      },
+      "relative_pauli": [
+        "Z",
+        -1
+      ],
+      "fixed_phase_max_amplitude_gap": 0.3535533905932738,
+      "exact_squared_gap": [
+        16,
+        128
+      ],
+      "relative_trace_abs": 0.0,
+      "common_phase_equal": false,
+      "table3_table1_single_errors": 16,
+      "eq73_single_errors": 6
+    },
+    {
+      "id": 21,
+      "conjugation": {
+        "X": [
+          "Z",
+          -1
+        ],
+        "Y": [
+          "Y",
+          1
+        ],
+        "Z": [
+          "X",
+          1
+        ]
+      },
+      "relative_pauli": [
+        "Z",
+        1
+      ],
+      "fixed_phase_max_amplitude_gap": 0.3535533905932738,
+      "exact_squared_gap": [
+        16,
+        128
+      ],
+      "relative_trace_abs": 0.0,
+      "common_phase_equal": false,
+      "table3_table1_single_errors": 16,
+      "eq73_single_errors": 6
+    },
+    {
+      "id": 22,
+      "conjugation": {
+        "X": [
+          "Z",
+          1
+        ],
+        "Y": [
+          "Y",
+          -1
+        ],
+        "Z": [
+          "X",
+          1
+        ]
+      },
+      "relative_pauli": [
+        "Z",
+        1
+      ],
+      "fixed_phase_max_amplitude_gap": 0.3535533905932738,
+      "exact_squared_gap": [
+        16,
+        128
+      ],
+      "relative_trace_abs": 0.0,
+      "common_phase_equal": false,
+      "table3_table1_single_errors": 16,
+      "eq73_single_errors": 6
+    },
+    {
+      "id": 23,
+      "conjugation": {
+        "X": [
+          "Z",
+          1
+        ],
+        "Y": [
+          "Y",
+          1
+        ],
+        "Z": [
+          "X",
+          -1
+        ]
+      },
+      "relative_pauli": [
+        "Z",
+        -1
+      ],
+      "fixed_phase_max_amplitude_gap": 0.3535533905932738,
+      "exact_squared_gap": [
+        16,
+        128
+      ],
+      "relative_trace_abs": 0.0,
+      "common_phase_equal": false,
+      "table3_table1_single_errors": 16,
+      "eq73_single_errors": 6
+    }
+  ],
+  "failed_shared_conventions": 24,
+  "extra_codeword_state_difference": "1/4",
+  "provenance": {
+    "runtime_reads": {
+      "scripts/bdsw_five.py": "Fig.18 gate sequence; reads results/bdsw-five-20261214/reference.csv",
+      "results/bdsw-five-20261214/reference.csv": "v2 Table 3 transcription",
+      "scripts/bdsw_recovery.py": "exact vectors and Pauli action; AST-reads scripts/bdsw_codewords.py",
+      "scripts/bdsw_codewords.py": "printed Eq.(91)/(92) bitstrings"
+    },
+    "research_inputs_read_for_protocol": [
+      "research/quantum-paper-lab/AGENTS.md",
+      "research/quantum-paper-lab/docs/AGENT_GUIDE.md",
+      "research/quantum-paper-lab/catalog/knowledge.json",
+      "research/quantum-paper-lab/directions/qec/BDSW_ALICE_COMPARISON.md",
+      "research/quantum-paper-lab/directions/qec/BDSW_LOGICAL_COMPARISON.md",
+      "research/quantum-paper-lab/directions/qec/BDSW_FRAMES_COMPARISON.md",
+      "research/quantum-paper-lab/directions/qec/BDSW_FIVE_COMPARISON.md",
+      "research/quantum-paper-lab/directions/qec/BDSW_RECOVERY_COMPARISON.md",
+      "research/quantum-paper-lab/directions/qec/BDSW_HASHING_COMPARISON.md",
+      "research/quantum-paper-lab/directions/qec/results/bdsw-frames-20261216/protocol.md",
+      "research/quantum-paper-lab/directions/qec/results/bdsw-alice-20261218/protocol.md",
+      "research/quantum-paper-lab/directions/qec/results/bdsw-logical-20261216/protocol.md"
+    ]
+  }
+}
