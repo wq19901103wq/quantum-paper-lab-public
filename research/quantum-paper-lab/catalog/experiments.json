@@ -520,6 +520,13 @@
       "scope": "对输出波包的时间模式取偏迹，比较条件存活与逐支归一的图 2b 保真度，并复算图 2c 和平均泄漏。"
     },
     {
+      "id": "control-cpf-reservoir",
+      "direction": "control",
+      "environment": ".deps/bk98",
+      "script": "scripts/cpf_reservoir.py",
+      "scope": "用引文的离散外场法重算式 (1)、图 2 和正文泄漏，检查有限频带收敛和连续场下界。"
+    },
+    {
       "id": "control-cpf-survival",
       "direction": "control",
       "environment": ".deps/bk98",

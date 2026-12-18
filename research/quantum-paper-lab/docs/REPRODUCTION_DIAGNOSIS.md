@@ -38,6 +38,8 @@
 
 ## 公式吻合后怎样查原图差距
 
+**离散外场收敛后，用连续极限判断继续加密是否有用。** Duan 与 Kimble 的光子门用 129 模逐步演化比对消元法，再以激发态损失积分检查范数。加密网格时保真度最多变 3.72×10⁻⁷。按归一截断高斯和逐支重叠，连续场下界已排除图 2b 四点、2c 五点和正文泄漏。初测把长脉冲空腔的负重叠用于 T=4，实际短脉冲为正。已改用 T=12 查符号，短脉冲按复振幅逐模比较。不能把振幅损失当成概率。 [原文对照](../directions/control/CPF_RESERVOIR_COMPARISON.md) · [逐项差值](../directions/control/results/cpf-reservoir-20261219/comparison.csv)
+
 **Braunstein 与 Kimble 图 2b 的中心不能区别高度缩放和坐标换元。** 两种处理都给 −0.26921，接近原图 −0.270。只乘高度会把积分改成 1.22072，带面积因子的换元维持积分为 1，却有 804 个双向距离超差。把两者当作同一种修正会误判。按式 (8) 保留归一化，量子和经典保真度通过，中心和轮廓仍未通过。 [原文对照](../directions/control/BK_KERNEL_COMPARISON.md) · [逐项差值](../directions/control/results/bk-kernel-20261219/comparison.csv)
 
 **把插图驱动作为独立输入。** Cirac 图 2 的插图符合耦合模值，但直接用模值驱动会遗漏负号对应的相位。补回理论符号后末态接近 1，三条布居仍未通过。用振幅斜率约束布居过零点的插值误差，连同横纵量化仍不足 0.000459，无法解释 0.01029 的偏差。该结论不排除未知相位或积分误差。 [原文对照](../directions/control/CIRAC_PULSES_COMPARISON.md) · [逐项差值](../directions/control/results/cirac-pulses-20261218/comparison.csv)

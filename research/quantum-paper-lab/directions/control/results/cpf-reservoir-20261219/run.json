@@ -1,0 +1,57 @@
+{
+  "experiment": {
+    "id": "control-cpf-reservoir",
+    "direction": "control",
+    "environment": ".deps/bk98",
+    "script": "scripts/cpf_reservoir.py",
+    "scope": "用引文的离散外场法重算式 (1)、图 2 和正文泄漏，检查有限频带收敛和连续场下界。"
+  },
+  "date": "2026-12-19",
+  "status": "passed",
+  "status_scope": "execution",
+  "exit_code": 0,
+  "paper_id": "doi:10.1103/PhysRevLett.92.127902",
+  "paper_reproduced": false,
+  "scope": "用引文的离散外场法重算式 (1)、图 2 和正文泄漏，检查有限频带收敛和连续场下界。",
+  "result": "离散外场下门序及图 2a 三项时间通过。图 2b、2c 分别通过 1/5、0/5。逐支归一且振幅衰减系数为 0.5 至 1 时，连续场下平均泄漏至少为 1.5418%，高于原文约 0.8%。",
+  "limitations": "图 2b 四个点、2c 五个点和正文泄漏超差。解析界限限于指定输入和归一规则。正文没有给出形变度量，作者代码未取得。",
+  "python": "3.11.15",
+  "dependencies": "Python 3.11.15, NumPy 1.26.4",
+  "command": [
+    "python3",
+    "-B",
+    "scripts/cpf_reservoir.py",
+    "--output",
+    "replay/cpf-reservoir/metrics.json"
+  ],
+  "test_command": [
+    "python3",
+    "-B",
+    "-m",
+    "unittest",
+    "discover",
+    "-s",
+    "tests",
+    "-p",
+    "test_cpf_reservoir.py"
+  ],
+  "reproduction_guide": "CPF_RESERVOIR_COMPARISON.md",
+  "sha256": {
+    "scripts/cpf_reservoir.py": "2c50031f8f9f3b26e5cc1e32ae830af9267bcb0f6659d44cde3f7506b2351b34",
+    "tests/test_cpf_reservoir.py": "9e530453bb4c1b1e957c3f7745dd7f40f89a7f8d51da9822400d11bc7ded5570",
+    "results/cpf-reservoir-20261219/comparison.csv": "63bce198c3bc0040db1a8b0e8c9a7b567202fcbd55547f37d75ca53c3c8fbb40",
+    "results/cpf-reservoir-20261219/metrics.json": "9973c6afb55c34a117fda6d60d90393c70878910cc626057930cd8b1c18e9fad",
+    "results/cpf-reservoir-20261219/protocol.md": "fc511b5766ccaf6790388d4845bb30d0ca3f0d888ae212af39bf4c1db7d81fe2",
+    "scripts/cpf_spectrum.py": "a0721064988b86e0664bac320dd655e4309f28096ea769e27e06f65a024841fa",
+    "results/kimble-crosscheck-20261214/original.csv": "655f975a0bf1bd9621cfd7c5c1b855ab8a0999155b39ea0b663a9f02f6af9200",
+    "results/photonic-cpf-20261214/branches.csv": "5866748559dccdd3bc33f433d4d9550816fd2ab47a95c533f7a88958d654e50f",
+    "results/photonic-cpf-20261214/protocol.md": "d2cee68872c294ad791c18c8bf7cb5fc210d3a0708e5540ade86442673fd1b5a",
+    "scripts/cpf_gate.py": "8de016d1557a085498bebcab9b9d8ab62e6780f2002f0807e75431600948ef79"
+  },
+  "result_kind": "simulation",
+  "sources_sha256": {
+    "cpf.pdf": "144ea8b3784772babbad0649851ef84c2054def5d7dd92d433ea09babd9d1d12",
+    "DUAprl04.pdf": "cba9cfa238cf6d6ab941025b24b37c693ab8e76033a09ba8511b3df502ded8d5",
+    "DUApra03.pdf": "cb3016fb0f26f306620b40273a13cac79558c1c16a08bf34fef0b346c96bf8f9"
+  }
+}
