@@ -1,0 +1,46 @@
+{
+  "experiment": {
+    "id": "qec-bdsw-direct",
+    "direction": "qec",
+    "environment": ".venv",
+    "script": "scripts/bdsw_direct.py",
+    "scope": "第 3.2.2 节式 (44)、(45)，四比特密度矩阵精确投影与 Bell 对角化对照。"
+  },
+  "date": "2026-12-18",
+  "status": "passed",
+  "status_scope": "execution",
+  "exit_code": 0,
+  "paper_id": "arxiv:quant-ph/9604024",
+  "paper_reproduced": false,
+  "scope": "第 3.2.2 节式 (44)、(45)，四比特密度矩阵精确投影与 Bell 对角化对照。",
+  "result": "BDSW 原态 p=1/2 的 11 概率 1/8、条件保真度 1、每输入对产率 1/16，与原文差均为 0。全区间产率 p²/4，17 点全符。",
+  "limitations": "先对角化的 11 概率 1/4、保真度 1/2。五对随机搜索缺原预算和门序，保留原文内部冲突。",
+  "python": "3.11.15",
+  "dependencies": "Python standard library",
+  "command": [
+    "python3",
+    "-B",
+    "scripts/bdsw_direct.py",
+    "--output",
+    "replay/bdsw-direct/metrics.json"
+  ],
+  "test_command": [
+    "python3",
+    "-B",
+    "-m",
+    "unittest",
+    "discover",
+    "-s",
+    "tests",
+    "-p",
+    "test_bdsw_direct.py"
+  ],
+  "reproduction_guide": "BDSW_DIRECT_COMPARISON.md",
+  "sha256": {
+    "scripts/bdsw_direct.py": "76701c980f0cc29eb282268aa5bcfe151ea2d610d116a40c0065e190ffab3971",
+    "tests/test_bdsw_direct.py": "041ea8b4298d03d6d5b96958d52b69852da18fb48b11e2c5f023936fa2d4a2b5",
+    "results/bdsw-direct-20261218/comparison.csv": "b6bea1f7c671c3004d43c03bbaf463f4e44283d2a5fe2414964b3c6d407fbe93",
+    "results/bdsw-direct-20261218/metrics.json": "e4e8e61a489907311fd8750c1a141a5bf899d4bd493af4134e69edad355868e4",
+    "results/bdsw-direct-20261218/protocol.md": "9fd613c5bbd2b6b2a5a9fb0fc801970f841971d1ee545c5cd382b8e30258151e"
+  }
+}
