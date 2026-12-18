@@ -8637,6 +8637,17 @@
         "quantum-machine-learning",
         "reproduction-methods"
       ]
+    },
+    {
+      "id": "fern-depol-paired-comparison",
+      "path": "directions/qec/FERN_DEPOL_PAIRED_COMPARISON.md",
+      "title": "Fern 与 Whaley 第 6 页的十层退极化阈值",
+      "category": "implementation",
+      "summary": "第 6 页退极化阈值，5 in 56 后接十层五比特码，复用中心并配对重算两翼。",
+      "topic_ids": [
+        "noise-qec",
+        "reproduction-methods"
+      ]
     }
   ],
   "search_goal_groups": [
@@ -12835,7 +12846,8 @@
         "graphqec-bb-subsets-comparison",
         "yan-figure3-mwpm-comparison",
         "zen-layout-hulls-comparison",
-        "colmenarez-bridge-rate-comparison"
+        "colmenarez-bridge-rate-comparison",
+        "fern-depol-paired-comparison"
       ],
       "relations": [
         {
@@ -14222,6 +14234,11 @@
           "catalog": "runs",
           "id": "qec-colmenarez-bridge-rate",
           "reason": "图 5a 旋转 UEA 的 75 个位置，检验单次独立逻辑翻转能否解释桥接位物理噪声的效果。"
+        },
+        {
+          "catalog": "runs",
+          "id": "qec-fern-depol-paired",
+          "reason": "第 6 页退极化阈值，5 in 56 后接十层五比特码，复用中心并配对重算两翼。"
         }
       ]
     },
@@ -16147,7 +16164,8 @@
         "zen-layout-hulls-comparison",
         "colmenarez-bridge-rate-comparison",
         "atomflow-table-steps-comparison",
-        "fujii-random-narma-comparison"
+        "fujii-random-narma-comparison",
+        "fern-depol-paired-comparison"
       ],
       "relations": [
         {
@@ -18404,6 +18422,11 @@
           "catalog": "runs",
           "id": "control-fujii-random-narma",
           "reason": "图 12 五自旋随机输入预测，20 个系统、五个 NARMA 任务、八种间隔、六种虚拟节点数，另算 LR 和 500 个 ESN。"
+        },
+        {
+          "catalog": "runs",
+          "id": "qec-fern-depol-paired",
+          "reason": "第 6 页退极化阈值，5 in 56 后接十层五比特码，复用中心并配对重算两翼。"
         }
       ]
     },
@@ -36377,7 +36400,8 @@
         "fern-depol-depth-comparison",
         "fern-two-resampled-comparison",
         "fern-limit-comparison",
-        "fern-depol-resampled-comparison"
+        "fern-depol-resampled-comparison",
+        "fern-depol-paired-comparison"
       ],
       "version": "arXiv:0708.1597v3，2008-10-08",
       "reading_level": "selected-sections",

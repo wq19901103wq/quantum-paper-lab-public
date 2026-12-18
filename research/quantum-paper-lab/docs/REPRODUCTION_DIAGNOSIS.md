@@ -1627,6 +1627,8 @@ Fern 与 Whaley 第 7 页用物理熵为 1 固定输入，再算 5 in 16 的逻�
 
 ## 抽样精度和比较次数
 
+**配对抽样需要检查实际相关性。** Fern 与 Whaley 的十层退极化阈值复用中心组，将半距缩小一半，用相同种子重算两侧。左右与中心的相关系数为 0.974 和 0.932。三点按组一起删，插值变化由 0.00001184 降到 0.00000089 个百分点。半距与抽样方式同时改变，不能把改善全归于其中之一。 [原文对照](../directions/qec/FERN_DEPOL_PAIRED_COMPARISON.md) · [逐项差值](../directions/qec/results/fern-depol-paired-20261218/comparison.csv)
+
 **先在不依赖量子耦合的基线上检查输入波动。** Fujii 图 12 的线性回归首次对照五条都超出图面半线宽。单独换 100 条输入，五个原图读数分别有 52、51、54、55、51 次位于本地值之上或与之相等。保留原序列和未通过的结论。固定输入仅换耦合不能覆盖这项波动。 [原文对照](../directions/control/FUJII_RANDOM_NARMA_COMPARISON.md) · [逐项差值](../directions/control/results/fujii-random-narma-20261218/comparison.csv)
 
 **先按各自发布规则筛选，再检验是否共享取点。** GraphQEC 的 BB144 网络仅有 11 个可用点，另三条线各有 14 个。初稿把 14 个候选标签误写成四组各有 14 个有效点，已按输入改正并以组合公式独立核算总数。两种阈值能分别命中，也不能证明同一组取点可以同时解释。 [原文对照](../directions/qec/GRAPHQEC_BB_SUBSETS_COMPARISON.md) · [逐项差值](../directions/qec/results/graphqec-bb-subsets-20261218/comparison.csv)
