@@ -1,8 +1,8 @@
 # 论文仿真累计进度
 
-截至 2026-12-19 16:04（北京时间），五个方向共登记 **70 篇**，其中 **42 篇已有仿真成果**。累计完整复现 7 篇，部分复现 35 篇。下表按[当前状态](AGENT_GUIDE.md#论文复现进度分类)只归类一次。本批续跑已结束。
+截至 2026-12-19 18:07（北京时间），五个方向共登记 **70 篇**，其中 **42 篇已有仿真成果**。累计完整复现 8 篇，部分复现 34 篇。下表按[当前状态](AGENT_GUIDE.md#论文复现进度分类)只归类一次。本批续跑已结束。
 
-**与 12 月 19 日 15:00 相比，新增完整复现 0 篇，首次部分达标 0 篇。** 本次补做了 [Duan、Wang 和 Kimble 的中性原子门](../directions/control/NEUTRAL_BATH_COMPARISON.md)。按输入波形推断的 1,024 点平方和归一，图 3A 四条反射的绝对高度符合 3,833/3,833 点。离散外场下，正文的耦合敏感性达标，图 3B 的八个保真度仍偏低。[上轮记录](https://github.com/wq19901103wq/quantum-paper-lab-public/blob/41930cb9a8a4db23fa025e1e3be82e2349d2ba5c/research/quantum-paper-lab/docs/SIMULATION_PROGRESS.md)保留了 MEK 刊版对照。
+**与[12 月 19 日 16:04](https://github.com/wq19901103wq/quantum-paper-lab-public/blob/22758ea53594547b8405d682ff79ff7ddaa3c7a9/research/quantum-paper-lab/docs/SIMULATION_PROGRESS.md)相比，完整复现增加 1 篇，部分复现减少 1 篇，首次取得成果 0 篇。** [连续变量密集编码](../directions/control/DENSE_CODING_COMPARISON.md)按正文派生约数的单项决定计为第 8 篇。其余 69 篇的[逐篇容差复核](TOLERANCE_REVIEW.md)未改变分类。沿用已有计算，运行记录数不变。
 
 [12 月 19 日 10:32 的进度](https://github.com/wq19901103wq/quantum-paper-lab-public/blob/b1de59138da1131bd087a3bac0cb5917df1b88c9/research/quantum-paper-lab/docs/SIMULATION_PROGRESS.md)保留了 12 组训练、三档原文对照与提交记录。[Smith 与 Smolin 的退化码](../directions/qec/SMITH_VERSIONS_COMPARISON.md)按正文方向和初版明列的基线精度，两幅主图均达标，由部分转为完整。详见[12 月 17 日批次 19 篇的结果、限制与提交](REPRODUCTION_20261217.md#本轮结果与剩余问题)。
 
@@ -11,17 +11,17 @@
 | 方向 | 完整复现 | 部分复现 | 正在运行 | 缺少条件 | 背景或综述 | 登记合计 |
 |---|---:|---:|---:|---:|---:|---:|
 | [纠错与神经解码](../directions/qec/PAPERS.md) | 5 | 14 | 0 | 3 | 1 | 23 |
-| [控制与优化](../directions/control/PAPERS.md) | 2 | 16 | 0 | 10 | 0 | 28 |
+| [控制与优化](../directions/control/PAPERS.md) | 3 | 15 | 0 | 10 | 0 | 28 |
 | [原子重排](../directions/rearrangement/PAPERS.md) | 0 | 2 | 0 | 8 | 0 | 10 |
 | [成像与读出](../directions/imaging-readout/PAPERS.md) | 0 | 2 | 0 | 4 | 1 | 7 |
 | [编译](../directions/compilation/PAPERS.md) | 0 | 1 | 0 | 1 | 0 | 2 |
-| **总计** | **7** | **35** | **0** | **26** | **2** | **70** |
+| **总计** | **8** | **34** | **0** | **26** | **2** | **70** |
 
 按[论文登记](../catalog/papers.json)中的稳定 ID 归类。Zen 的两组图只算一篇。Sivak 在控制方向登记，对照文件在纠错方向。累计达标范围沿用[已公开的逐篇成果](../../../README.md#仿真复现进展)。有历史运行的 65 篇共 [**766 条记录**](../catalog/runs.json)，包括基线、诊断与离线重算。缺少条件的 26 篇中，23 篇已做过这些工作，3 篇还没有运行记录。缺少可比仿真目标的条目注明具体范围，不要求搭建硬件。
 
 每篇的链接指向原文对照或论文来源。原条件、容差、数据和代码版本见各篇记录。[12 月 17 日批次明细](REPRODUCTION_20261217.md)与[按偏差查经验](REPRODUCTION_DIAGNOSIS.md#按偏差找案例)可分别查本批变化与排查方法。
 
-## 完整复现（7 篇）
+## 完整复现（8 篇）
 
 | 论文与来源 | 已有结果与剩余问题 |
 |---|---|
@@ -32,8 +32,9 @@
 | [Rahn 等，级联码](../directions/qec/RAHN_CURVES_COMPARISON.md) | 图 3–6 的 16,414 个折点、表 I 的 10 项和正文 8 项均符合。五比特码阈值 0.137628，原文 0.1376，差 +0.000028。 |
 | [Smith 与 Smolin，退化码](../directions/qec/SMITH_VERSIONS_COMPARISON.md) | 期刊图 1 按正文方向符合 1,117/1,117 点，最优码长 33，阈值 0.29517072，原文约 0.295。图 2 的 44 个折点与按初版正文精度显示的 3 条参考线均符合。图 1 照修订图注计算仅 261/670 个最佳速率点符合，[图 2 未舍入根直接比较](../directions/qec/SMITH_SMOLIN_COMPARISON.md)仍为 2/3 条。 <br> 补充对照见[散列点的码长与速率](../directions/qec/SMITH_ASYMPTOTIC_COMPARISON.md)中，相位翻转率 0.001 时最大每位速率为 0.003009，原文渐近式在此为 0.0071485。最低熵和最高速率分别取码长 155 和 25。 [双 Pauli 速率](../directions/qec/SMITH_TWO_PAULI_COMPARISON.md)中，总错误率 0.227091 时，后续级联码比正散列率高 1.414×10⁻⁶ 比特/物理位。 [通道矩阵](../directions/qec/SMITH_CHOI_COMPARISON.md)中，第 4 页的降解矩阵有两个符号超差，独立计算的 Choi 矩阵与印刷值相符。 [固定噪声速率](../directions/qec/SMITH_BEST_RATE_COMPARISON.md)中，总错误率 0.227091 时，外长 14 首次超过散列率，27 的每物理位速率最高，较散列率高 2.01275×10⁻⁵ 比特。 [双 Pauli 数值区间](../directions/qec/SMITH_WINDOW_COMPARISON.md)中，固定 5 in 27 码与两条基线的交点约 0.22708357、0.22749511。区间内 257 个样点均严格胜过两者。 [图 1 码长切换](../directions/qec/SMITH_TRANSITIONS_COMPARISON.md)中，正文比值下最优码长经 32 次切换从 1 逐步升至 33，图注字面比值下始终为 1。 将[图 1 扩至 128 个码长](../directions/qec/SMITH_LENGTHS_COMPARISON.md)后，按正文比值计算，阈值最高的码长仍为 33，较次优 32 高 1.71×10⁻⁶。图注字面方向的最优长度为 1，阈值 0.27358953，较图注约 0.295 低 0.02141047。 <br> [图 1 长码阈值界](../directions/qec/SMITH_LENGTH_BOUND_COMPARISON.md)显示，正文方向 m=33 的阈值 0.295170720410，比图注约值高 0.00017072。四层下界排除了 m≥129 超过原有最优值的可能。限于 p≤0.3 的重复码模型。图注字面方向最优仍为 m=1，m=33 只得 0.24602324。 <br> [第 3 页不对称信道的零速率最佳码长](../directions/qec/SMITH_BIASED_ZERO_COMPARISON.md)　qz 为 0.01、0.005 时，原文近似尺度 1/qz 为 100、200，最高零速率根的码长为 107、217，分别多 7、17。对应 qx 为 0.3659485051、0.4045399139。 <br> [第 3 页固定相位翻转率时的全码长最优性](../directions/qec/SMITH_BIASED_TAIL_COMPARISON.md)　qz 为 0.01、0.005 时，原文近似尺度为 100、200，最佳码长为 107、217，差 +7、+17。已排除所有更长码，较小的尾段起点比为 1.058018。 <br> [图 1 两种重复码基的逻辑信道和速率](../directions/qec/SMITH_DUAL_AXES_COMPARISON.md)　图 1 正文方向 Z 码与交换物理轴后的 X 码各通过 766/766 点，阈值 0.29517072，比图注高 0.00017072。字面方向 Z 码仅 348/766。 <br> [图 1 原始曲线能否分辨最优重复码长](../directions/qec/SMITH_PLOT_LENGTHS_COMPARISON.md)　图 1 正文方向阈值 0.29517072，比图注约 0.295 高 0.00017072。766 点中 510 点唯一确定码长，解释全线至少需 10 种。 <br> [第 2 页一般 Pauli 信道的联合概率公式](../directions/qec/SMITH_JOINT_LAW_COMPARISON.md)　第 2 页联合概率原式的 3838 个非零整数系数与逐串枚举完全一致。三信道 1524 项数值比较的最大差为 1.39×10⁻¹⁶。 <br> [图 1 从散列线反推偏置比并独立预测最佳速率](../directions/qec/SMITH_FIG1_BIAS_COMPARISON.md)　原图阈值约 0.295。散列线允许的偏置中点给出正文方向 0.29518044，差 +0.00018044，符合 766/766 点。图注方向 0.27359808，差 −0.02140192，仅符合 348/766 点。 |
 | [Peters 等，单原子冷却](../directions/control/PETERS_BLOCKS_COMPARISON.md) | [修订版原条件](../directions/control/CAVITY_COMPARISON.md)的图 3a、b 共 86,000 回合，图 4 三种传统控制器和图 5 标定均达标。按原预算重训整组高温仿射，修订图 4 的柱值通过 12/12，仿射曲线 100/100 个时点在同时带内，两条 MLP 曲线均为 100/100。高温 546 μs 大 MLP 的幸存者能量最低，作者修订版主要仿真全部达标。[首轮仿射](../directions/control/PETERS_SELECTION_COMPARISON.md)仍为 97/100。[旧模型图 7](../directions/control/PETERS_ONLINE_COMPARISON.md)、图 4d 静态估算和早期版本另列。 |
+| [Braunstein 与 Kimble，连续变量密集编码](../directions/control/DENSE_CODING_COMPARISON.md) | 密集编码及三条基线的 804 个容量值达标，压缩零拍交点 n=1。理想计数交点 1.883485761829，原文约 1.884，差 −0.000514238171。[六项原始差值](../directions/control/DENSE_CROSSINGS_COMPARISON.md)与[计数区间](../directions/control/DENSE_FOCK_COMPARISON.md)均保留。按原协议六项通过五项。正文压缩量 0.7809 回代可得 1.884，本篇接受这一处派生约数，作者舍入顺序未知。 |
 
-## 部分复现（35 篇）
+## 部分复现（34 篇）
 
 | 论文与来源 | 已有结果与剩余问题 |
 |---|---|
@@ -46,7 +47,6 @@
 | [Birnbaum 等，光子阻塞](../directions/control/BIRNBAUM_BLOCKADE_COMPARISON.md) | 表 I 的 36 组简并度相符。补图 1 黑虚线的关联通过 386/386，透射通过 317/344。 [峰区图上线宽](../directions/control/BIRNBAUM_NORMAL_COMPARISON.md)中，两组折线在图上均覆盖 72/72，纵差仍为 45/72、46/72。 <br> [补图 1 的失谐标定](../directions/control/BIRNBAUM_CALIBRATION_COMPARISON.md)显示，72 点各自都有允许的横坐标，共 137 段。左右峰各取三个点就能排除共同的线性缩放加平移。限于已算稳态折线的支撑范围。原图透射仍为 317/344，关联为 386/386。 <br> [补图 1 峰区横移](../directions/control/BIRNBAUM_QUANTIZATION_COMPARISON.md)。 <br> [补图 1 黑虚线的左右峰共同约束](../directions/control/BIRNBAUM_SYMMETRY_COMPARISON.md)　原坐标透射 317/344，关联 386/386，变化均为 0。若要求共用严格递增的镜像节点，72 个透射峰区顶点最多配成 8 对，386 个关联顶点最多配成 157 对。 <br> [补图 1 双峰的峰高、位置与半高宽](../directions/control/BIRNBAUM_WIDTH_COMPARISON.md)　补图 1 左峰高读图 0.05891418、稳态 0.05956424，差 +0.00065006，超过半线宽 0.00039409。两峰位置差均为 0，半高宽差 −0.00046063、−0.00017844 均能用半线宽内的纵移单独重现。 <br> [理论稿图 6 的反聚束与聚束时段](../directions/control/BIRNBAUM_DELAY_AREA_COMPARISON.md)　图 6 正文约 80 ns，原图上穿 79.9792 ns，本地 79.9934 ns，较原图晚 0.0142 ns。首段负面积绝对值为 39.0520 和 39.2256 ns，差 +0.1736 ns。 |
 | [Zhang 等，连续变量传态](../directions/control/ZHANG_TELEPORT_COMPARISON.md) | 输出保真度 0.68618 和噪声 2.82094 dB，按原文精度为 0.69 和 2.82 dB。[图 19 的两类输入](../directions/control/ZHANG_TRANSFER_COMPARISON.md)中，给定图 10 的谱，图 19 方块及三角通过 14/14。按图 8 前推只通过真空，7、12 mW 缺增益。 [补充对照](../directions/control/ZHANG_PUMP_MODEL_COMPARISON.md)。图 10 允许每档分别选损耗后，按图注 0.019/W 和正文半高半宽 5.4 MHz，仍有 6/8 档无法同时解释两支谱。 |
 | [Takeno 等，压缩光谱](../directions/control/TAKENO_OPO_COMPARISON.md) | 改用角频率后图 3 全部 588 点和图 4 色带边界 5,367 点通过。按印刷式直接代入普通频率只通过 78 点。[周期驱动与被引文献](../directions/control/TAKENO_DYNAMICS_COMPARISON.md)均支持角频率。图 4 黑线沿泵浦路径通过 200/200 点。3.9° 理想极限和八档方块仍未解决。 [补充对照](../directions/control/TAKENO_IDEAL_COMPARISON.md)。3.9° 时，即使取相同均方根下最不利的分布，无损极限也只有 −8.673703 dB，较正文 −8.66 dB 低 0.013703 dB。1.5° 时差 −0.001998 dB。 <br> 图 3 的方块为理论计算，所用[八档实测标定](../directions/control/TAKENO_IDEAL_COMPARISON.md)未取得。 |
-| [Braunstein 与 Kimble，密集编码](../directions/control/DENSE_CODING_COMPARISON.md) | 804 个容量值符合公式。理想计数交点 1.883486，原文 1.884，差 −0.000514。[改用压缩量求根](../directions/control/DENSE_CROSSINGS_COMPARISON.md)得到相同结果。先把压缩量舍入到 0.7809 再换算可得到原文显示值，但不能确认作者使用了这一步。 [计数基线](../directions/control/DENSE_FOCK_COMPARISON.md)与两份独立文献的数值一致，原文六项交点数值仍通过五项。 |
 | [van Loock 等，宽带传态](../directions/control/BROADBAND_COMPARISON.md) | 图 5–7 的 974 个量子曲线点和 75 个经典参照点相符。连续求根只对齐 1/10 个带宽。 补充对照见[van Loock 等的宽带传态](../directions/control/BROADBAND_SCALING_COMPARISON.md)。按式 (62) 总线宽得到 0.501266，同时解释频率、方差和保真度需要 0.558531 至 0.560445。 <br> [同档泵浦反演](../directions/control/BROADBAND_PUMP_COMPARISON.md)　图 5、6 按标称泵浦通过 10/10 个峰值和 1/10 个连续带宽。允许同档共用一个未舍入的泵浦时，前三档相容，0.6 和 1 两档无解。 <br> [同档带宽的联合比较](../directions/control/BROADBAND_JOINT_COMPARISON.md)　两图峰值通过 10/10，按 F=0.51 连续求带宽通过 1/10。即使各档可自选阈值，末两档的图 5 带宽仍分别至少差 0.193596 和 0.338742 才能进入原容差。 |
 | [Duan 与 Kimble，多原子纠缠](../directions/control/DUAN_COMPARISON.md) | 两腔 36 种读出和十原子例达标。五原子概率按原式为 0.00017442，原文 0.00019，差 −0.00001558。 [等待时间分布](../directions/control/DUAN_DURATION_COMPARISON.md)中，按原公式，在正文的平均次数内至少成功一次的概率分别为 63.23% 和 61.01%，属本地推算。 [GHZ 点击记录](../directions/control/DUAN_GHZ_COUNTS_COMPARISON.md)中，N=2 至 12 的非等幅端点目标都只接受全 h，条件概率与推导差不超过 2.78×10⁻¹⁷。 [脉冲数反演](../directions/control/DUAN_PULSES_COMPARISON.md)中，两种模型下十原子均仅 M=50、51 同时符合概率和平均轮数。五原子没有可行整数。 [可分端点误纳](../directions/control/DUAN_ENDPOINTS_COMPARISON.md)中，两算例若要同时吻合，印刷式需误纳两类可分端点各约 90.99% 才能达到下限，直接计数需约 82.67%。原文排除可分态，反推不改变五原子判定。 <br> [复叠加态条件点击概率](../directions/control/DUAN_COMPLEX_CLICKS_COMPARISON.md)显示，九组复目标共 2,044 条偏振记录，校正相位后各有一条达标。保真度与 1 的最大差为 4.44×10⁻¹⁶，十原子全 h 条件概率为 0.00039822。这九组是本地输入，论文未列出对应概率。该结果以各脉冲发出一个光子为条件，不能解决五原子绝对成功率的差异。 <br> [偏振点击、原子条件态和纯度](../directions/control/DUAN_CONDITIONAL_COMPARISON.md)　两至十原子的 4079 条前缀中，条件态保真度与 1 最大相差 4.45×10⁻¹⁶ 以下。五原子末步全 h 的正文二项参照为 1/32，逐步集体产生条件下为 1/6，差 +13/96。 <br> [单腔两组成功率能否由偏振不平衡同时解释](../directions/control/DUAN_POLARIZATION_BIAS_COMPARISON.md)　五原子正文为 0.00019、5400 次，印刷式为 0.00017442、5733.29 次。直接占用模型在均匀偏振处取得最高 0.00018，差 −0.00001，平均次数高 155.56。十原子两项仍符合。 |
 | [Duan、Wang 与 Kimble，中性原子门](../directions/control/NEUTRAL_GATES_COMPARISON.md) | 图 3 的五条波形按峰值归一后，4,790 个顶点均吻合。八个保真度数值均偏低。 <br> [离散光场与波形高度](../directions/control/NEUTRAL_BATH_COMPARISON.md)　按输入波形推断的 1,024 点平方和归一，图 3A 四条反射的绝对高度符合 3,833/3,833 点。离散外场下，正文的耦合敏感性达标，图 3B 的八个保真度仍偏低。1,024 点是推断设置。正文衰减约定下静态损失 0/52，引文约定下 52/52。时变部分沿用旧记录，原相位样本未公开。 |

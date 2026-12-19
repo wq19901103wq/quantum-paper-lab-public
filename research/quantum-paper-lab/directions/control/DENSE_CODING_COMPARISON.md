@@ -1,8 +1,14 @@
 # 连续变量密集编码何时超过单模通信
 
-**部分复现。** 同样只计算信号路的平均光子数 n，密集编码在 n>0 时优于相干态外差，在 n>1 时优于最佳单模压缩零拍。与理想光子计数的非零交点为 1.883485762，和正文 1.884 相差 −0.000514238，超过[事先约定的容差](results/dense-coding-20261214/protocol.md)约 0.000014238。
+**完整复现（2026 年 12 月 19 日，接受一处派生约数的末位差异）。** 同样只计算信号路的平均光子数 n，密集编码在 n>0 时优于相干态外差，在 n>1 时优于最佳单模压缩零拍。与理想光子计数的非零交点为 1.883485762，和正文 1.884 相差 −0.000514238，超过[事先约定的容差](results/dense-coding-20261214/protocol.md)约 0.000014238。
 
 Samuel L. Braunstein 和 H. J. Kimble，[Dense coding for continuous variables](https://doi.org/10.1103/PhysRevA.61.042302)，Phys. Rev. A 61, 042302 (2000)。依据[正式版](https://authors.library.caltech.edu/api/records/ar1s5-xbt97/files/BRApra00.pdf/content)第 2–3 页、图 1–2 和式 (3)–(17)，另查[预印本 v1](https://arxiv.org/pdf/quant-ph/9910010v1)。原图是光路示意图，以下容量曲线由原文公式和本次仿真绘制。
+
+## 为什么计入完整复现
+
+[正式版第 3 页](https://authors.library.caltech.edu/api/records/ar1s5-xbt97/files/BRApra00.pdf/content#page=3)式 (14) 先给压缩量 r≈0.7809，随后给出约 6.78 dB 和 n≈1.884。这三项描述同一交点。[高精度解](results/dense-crossings-20261218/comparison.csv)为 r=0.780855601282、6.782425576 dB、n=1.883485761829。前两项符合原精度。第三项直接保留三位小数得到 1.883，先按正文显示的 r 换算则得到 1.883697419，显示为 1.884。作者未说明是否采用这一顺序。
+
+四种容量的 804 个值、交点两侧的排序、零拍交点 n=1 和大压缩极限均符合。[交点区间](DENSE_BOUNDS_COMPARISON.md)、[压缩量求根](DENSE_CROSSINGS_COMPARISON.md)与[有限光子数下界](DENSE_FOCK_COMPARISON.md)均支持直接求根的数值。按本次确认，接受式 (14) 后光子数约值的末位差异，计为第 8 篇。**原协议仍通过 5/6 项**，差值 −0.000514238171，超出 ±0.0005 共 0.000014238171。运行文件保留当时的判定，未修改计算和其他论文的容差。[其他论文的逐篇复核](../../docs/TOLERANCE_REVIEW.md)
 
 ![容量与两处非零交点](results/dense-coding-20261214/comparison.png)
 

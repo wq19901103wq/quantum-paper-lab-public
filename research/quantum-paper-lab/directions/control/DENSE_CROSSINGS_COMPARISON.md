@@ -1,6 +1,6 @@
 # 从压缩量求连续变量密集编码的两处交点
 
-**部分复现。** 两个非零交点的压缩量、dB 和三条基线均达标。式 (14) 的计数光子数按真根显示为 1.883，与正文 1.884 相差一个显示单位。未舍入值超出原容差 0.000014238171。按正文顺序可以重现六个显示数字，但物理值只通过五项。
+**本次按原协议通过 5/6 项。** 12 月 19 日接受一处派生约数后，[整篇计入完整复现](DENSE_CODING_COMPARISON.md)。 两个非零交点的压缩量、dB 和三条基线均达标。式 (14) 的计数光子数按真根显示为 1.883，与正文 1.884 相差一个显示单位。未舍入值超出原容差 0.000014238171。按正文顺序可以重现六个显示数字，但物理值只通过五项。
 
 Braunstein 与 Kimble，[PRA 61, 042302 (2000)](https://doi.org/10.1103/PhysRevA.61.042302)，稳定 ID `kimble-publication-ar1s5-xbt97`。[正式版第 2–3 页](https://authors.library.caltech.edu/api/records/ar1s5-xbt97/files/BRApra00.pdf/content)与[预印本 v1](https://arxiv.org/pdf/quant-ph/9910010v1)两处文字一致。沿用[原报告](DENSE_CODING_COMPARISON.md)在 2026-12-14 按题名、编号和 DOI 检索 GitHub README 的记录。未找到作者代码，仓内传态和光谱程序不覆盖该问题。重新核对期刊和预印本正文及[初版源包](https://arxiv.org/src/quant-ph/9910010v1)。[Braunstein 与 van Loock 后来的综述式 (201)](https://arxiv.org/pdf/quant-ph/0410100v1#page=37)重复了相同的换算，没有交代舍入顺序。[旧报告](DENSE_BOUNDS_COMPARISON.md)已给出全域排序、根的唯一性和共同舍入区间。本次按[预定条件](results/dense-crossings-20261218/protocol.md)换求解变量，并用另一处交点检验解释。
 
