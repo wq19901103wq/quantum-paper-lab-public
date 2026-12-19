@@ -1,0 +1,48 @@
+{
+  "experiment": {
+    "id": "qec-bdsw-first-hit",
+    "direction": "qec",
+    "environment": ".venv",
+    "script": "scripts/bdsw_first_hit.py",
+    "scope": "按式 (74) 精确枚举五对逐门搜索到 11 步的首次成功概率，分别计算两种排序选中论文成本的概率。"
+  },
+  "date": "2026-12-19",
+  "status": "passed",
+  "status_scope": "execution",
+  "exit_code": 0,
+  "paper_id": "arxiv:quant-ph/9604024",
+  "paper_reproduced": false,
+  "scope": "按式 (74) 精确枚举五对逐门搜索到 11 步的首次成功概率，分别计算两种排序选中论文成本的概率。",
+  "result": "第 6.3 节最短电路为 11 步、6 个 BXOR。长批预计出现 53.73 次该成本，已有记录中出现 60 次，最终选中 9 步、6 个 BXOR，差 −2 步、0 个 BXOR。",
+  "limitations": "按本地四类等概率抽样。缺作者抽样权重、预算和门序。不能据出现次数认定最短成本相符。",
+  "python": "3.11.15",
+  "dependencies": "Python 3.11 standard library, C++17 compiler with 128-bit integers",
+  "command": [
+    "python3",
+    "-B",
+    "scripts/bdsw_first_hit.py",
+    "--output",
+    "replay/bdsw-first-hit/metrics.json"
+  ],
+  "test_command": [
+    "python3",
+    "-B",
+    "-m",
+    "unittest",
+    "discover",
+    "-s",
+    "tests",
+    "-p",
+    "test_bdsw_first_hit.py"
+  ],
+  "reproduction_guide": "BDSW_FIRST_HIT_COMPARISON.md",
+  "sha256": {
+    "scripts/bdsw_first_hit.py": "aa5a0557b71b89d0eef9266c3368dec8fccc87bba7e326e76b0b4105d91e8bed",
+    "tests/test_bdsw_first_hit.py": "195178a1dad44f93e59ced280c218ecea58bdeedd0656e824d5fdc6c7db51ebf",
+    "results/bdsw-first-hit-20261219/comparison.csv": "8199cd3ed8e9d68e011387ed35900ea25f9a6dd6e051cbc9c1b1b5f51507027c",
+    "results/bdsw-first-hit-20261219/metrics.json": "edfbe037d8a295bc5521f0a25512fb1982fed004b0bd27bbb50b837b610ba1ae",
+    "results/bdsw-first-hit-20261219/protocol.md": "70c1aca4befc5b4dbbaf569e310a925a39b20344ad3a2da05b3d349c3adb8e0b",
+    "scripts/bdsw_first_hit.cpp": "d534b52d558cf0e634d94b4409a168665791ef6a825553e5c1ba45cb7ea3343e",
+    "results/bdsw-sequential-20261218/blocks.json": "762901648c93bb82e79b9b340de78f40f935353eaea0fe23b80044fdb313b5b1"
+  }
+}

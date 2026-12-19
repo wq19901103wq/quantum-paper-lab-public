@@ -383,6 +383,13 @@
       "scope": "从两台独立双模腔传播四路真空噪声，逐频率求最优增益，对照图 6 和正文。"
     },
     {
+      "id": "control-broadband-pump",
+      "direction": "control",
+      "environment": ".deps/bk98",
+      "script": "scripts/broadband_pump.py",
+      "scope": "按宽带传态图 5、6 的带宽和峰值反解泵浦区间，比较两图同档的四项约束。"
+    },
+    {
       "id": "control-broadband-scaling",
       "direction": "control",
       "environment": ".deps/bk98",
@@ -1915,6 +1922,13 @@
       "environment": ".venv",
       "script": "scripts/bdsw_direct.py",
       "scope": "第 3.2.2 节式 (44)、(45)，四比特密度矩阵精确投影与 Bell 对角化对照。"
+    },
+    {
+      "id": "qec-bdsw-first-hit",
+      "direction": "qec",
+      "environment": ".venv",
+      "script": "scripts/bdsw_first_hit.py",
+      "scope": "按式 (74) 精确枚举五对逐门搜索到 11 步的首次成功概率，分别计算两种排序选中论文成本的概率。"
     },
     {
       "id": "qec-bdsw-five",

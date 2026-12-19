@@ -556,6 +556,16 @@
       "paper_reproduced": false
     },
     {
+      "id": "control-broadband-pump",
+      "direction": "control",
+      "title": "图 5 和图 6 能用同一档泵浦解释吗？",
+      "summary": "图 5、6 按标称泵浦通过 10/10 个峰值和 1/10 个连续带宽。允许同档共用一个未舍入的泵浦时，前三档相容，0.6 和 1 两档无解。",
+      "limitations": "未舍入泵浦仅用于判断印数是否相容。原图取点规则未知，装置参数的换算差异仍在。",
+      "metrics_path": "directions/control/results/broadband-pump-20261219/metrics.json",
+      "run_path": "directions/control/results/broadband-pump-20261219/run.json",
+      "paper_reproduced": false
+    },
+    {
       "id": "control-broadband-scaling",
       "direction": "control",
       "title": "宽带传态的腔线宽与装置参数",
@@ -3511,6 +3521,16 @@
       "limitations": "先对角化的 11 概率 1/4、保真度 1/2。五对随机搜索缺原预算和门序，保留原文内部冲突。",
       "metrics_path": "directions/qec/results/bdsw-direct-20261218/metrics.json",
       "run_path": "directions/qec/results/bdsw-direct-20261218/run.json",
+      "paper_reproduced": false
+    },
+    {
+      "id": "qec-bdsw-first-hit",
+      "direction": "qec",
+      "title": "BDSW 五对纠错搜索为什么会越跑越短",
+      "summary": "第 6.3 节最短电路为 11 步、6 个 BXOR。长批预计出现 53.73 次该成本，已有记录中出现 60 次，最终选中 9 步、6 个 BXOR，差 −2 步、0 个 BXOR。",
+      "limitations": "按本地四类等概率抽样。缺作者抽样权重、预算和门序。不能据出现次数认定最短成本相符。",
+      "metrics_path": "directions/qec/results/bdsw-first-hit-20261219/metrics.json",
+      "run_path": "directions/qec/results/bdsw-first-hit-20261219/run.json",
       "paper_reproduced": false
     },
     {

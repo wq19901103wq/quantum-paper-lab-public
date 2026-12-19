@@ -1305,6 +1305,30 @@ Exact standard-library density-matrix simulation of BDSW's direct protocol.
 
 
 
+## [bdsw_first_hit.py](scripts/bdsw_first_hit.py)
+
+First success vs. selected winner in the BDSW five-pair search.
+
+### `enumerate_paths(prefix=())`
+
+
+
+### `selection(trials, target, better)`
+
+
+
+### `selection.seen(p)`
+
+
+
+### `summarize(header, rows)`
+
+
+
+### `main()`
+
+
+
 ## [bdsw_five.py](scripts/bdsw_five.py)
 
 Exact Bell-label simulation of BDSW Fig.18 and Eqs.(69),(77),(78).

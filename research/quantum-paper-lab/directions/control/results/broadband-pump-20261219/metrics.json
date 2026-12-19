@@ -1,0 +1,467 @@
+{
+  "source": "van Loock, Braunstein & Kimble, Phys. Rev. A 62, 022309 (2000), Figs. 5-6",
+  "conditions": {
+    "threshold_fidelity": 0.51,
+    "frequency": "continuous",
+    "bandwidth": "two-sided full width 2*omega_star",
+    "pump_domain": "0 < epsilon <= 1",
+    "fig5": "lossless direct: F=1/[2-4e/((1+e)^2+w^2)]",
+    "fig6": "lossless swapping: F=1/[1+2AB/(A^2+B^2)]",
+    "A": "(1+e)^2+w^2",
+    "B": "(1-e)^2+w^2",
+    "rounding": "half unit of last printed decimal, inclusive, except exact F=1 within 1e-9"
+  },
+  "groups": [
+    {
+      "nominal_epsilon": 0.1,
+      "constraints": [
+        {
+          "key": "fig5_bandwidth",
+          "figure": 5,
+          "metric": "bandwidth",
+          "printed": 5.8,
+          "rounding_interval": [
+            5.75,
+            5.85
+          ],
+          "epsilon_interval": [
+            0.09274226127025456,
+            0.09564773489189884
+          ],
+          "at_nominal_epsilon": 5.9966657402260015,
+          "delta_at_nominal": 0.1966657402260017,
+          "old_tolerance": 0.05,
+          "old_pass": false
+        },
+        {
+          "key": "fig5_peak",
+          "figure": 5,
+          "metric": "peak",
+          "printed": 0.6,
+          "rounding_interval": [
+            0.55,
+            0.65
+          ],
+          "epsilon_interval": [
+            0.050125628933800306,
+            0.15353599527684786
+          ],
+          "at_nominal_epsilon": 0.599009900990099,
+          "delta_at_nominal": -0.000990099009900991,
+          "old_tolerance": 0.05,
+          "old_pass": true
+        },
+        {
+          "key": "fig6_bandwidth",
+          "figure": 6,
+          "metric": "bandwidth",
+          "printed": 1.2,
+          "rounding_interval": [
+            1.15,
+            1.25
+          ],
+          "epsilon_interval": [
+            0.09472385532204769,
+            0.09902542817330445
+          ],
+          "at_nominal_epsilon": 1.2715558381338998,
+          "delta_at_nominal": 0.07155583813389987,
+          "old_tolerance": 0.05,
+          "old_pass": false
+        },
+        {
+          "key": "fig6_peak",
+          "figure": 6,
+          "metric": "peak",
+          "printed": 0.52,
+          "rounding_interval": [
+            0.515,
+            0.525
+          ],
+          "epsilon_interval": [
+            0.0872619888189306,
+            0.11323701145890575
+          ],
+          "at_nominal_epsilon": 0.5196059209881385,
+          "delta_at_nominal": -0.0003940790118615034,
+          "old_tolerance": 0.005,
+          "old_pass": true
+        }
+      ],
+      "common_epsilon_interval": [
+        0.09472385532204769,
+        0.09564773489189884
+      ],
+      "common_pump_exists": true,
+      "pairwise_conflicts": []
+    },
+    {
+      "nominal_epsilon": 0.2,
+      "constraints": [
+        {
+          "key": "fig5_bandwidth",
+          "figure": 5,
+          "metric": "bandwidth",
+          "printed": 8.6,
+          "rounding_interval": [
+            8.55,
+            8.65
+          ],
+          "epsilon_interval": [
+            0.1931292390296805,
+            0.19744609962256032
+          ],
+          "at_nominal_epsilon": 8.708616422830925,
+          "delta_at_nominal": 0.10861642283092543,
+          "old_tolerance": 0.05,
+          "old_pass": false
+        },
+        {
+          "key": "fig5_peak",
+          "figure": 5,
+          "metric": "peak",
+          "printed": 0.69,
+          "rounding_interval": [
+            0.685,
+            0.695
+          ],
+          "epsilon_interval": [
+            0.1918060701834557,
+            0.2030388294191176
+          ],
+          "at_nominal_epsilon": 0.6923076923076923,
+          "delta_at_nominal": 0.002307692307692344,
+          "old_tolerance": 0.005,
+          "old_pass": true
+        },
+        {
+          "key": "fig6_bandwidth",
+          "figure": 6,
+          "metric": "bandwidth",
+          "printed": 2.6,
+          "rounding_interval": [
+            2.55,
+            2.65
+          ],
+          "epsilon_interval": [
+            0.1881632650916344,
+            0.1976134401539696
+          ],
+          "at_nominal_epsilon": 2.674641751522026,
+          "delta_at_nominal": 0.07464175152202612,
+          "old_tolerance": 0.05,
+          "old_pass": false
+        },
+        {
+          "key": "fig6_peak",
+          "figure": 6,
+          "metric": "peak",
+          "printed": 0.57,
+          "rounding_interval": [
+            0.565,
+            0.575
+          ],
+          "epsilon_interval": [
+            0.18655148561841667,
+            0.20151275462399443
+          ],
+          "at_nominal_epsilon": 0.5739644970414202,
+          "delta_at_nominal": 0.003964497041420212,
+          "old_tolerance": 0.005,
+          "old_pass": true
+        }
+      ],
+      "common_epsilon_interval": [
+        0.1931292390296805,
+        0.19744609962256032
+      ],
+      "common_pump_exists": true,
+      "pairwise_conflicts": []
+    },
+    {
+      "nominal_epsilon": 0.4,
+      "constraints": [
+        {
+          "key": "fig5_bandwidth",
+          "figure": 5,
+          "metric": "bandwidth",
+          "printed": 12.4,
+          "rounding_interval": [
+            12.35,
+            12.45
+          ],
+          "epsilon_interval": [
+            0.392849557750243,
+            0.39909905052126715
+          ],
+          "at_nominal_epsilon": 12.464349160706348,
+          "delta_at_nominal": 0.06434916070634777,
+          "old_tolerance": 0.05,
+          "old_pass": false
+        },
+        {
+          "key": "fig5_peak",
+          "figure": 5,
+          "metric": "peak",
+          "printed": 0.84,
+          "rounding_interval": [
+            0.835,
+            0.845
+          ],
+          "epsilon_interval": [
+            0.38453567444970327,
+            0.4002762794668073
+          ],
+          "at_nominal_epsilon": 0.8448275862068966,
+          "delta_at_nominal": 0.004827586206896606,
+          "old_tolerance": 0.005,
+          "old_pass": true
+        },
+        {
+          "key": "fig6_bandwidth",
+          "figure": 6,
+          "metric": "bandwidth",
+          "printed": 4.2,
+          "rounding_interval": [
+            4.15,
+            4.25
+          ],
+          "epsilon_interval": [
+            0.3856826322367036,
+            0.4014070258884236
+          ],
+          "at_nominal_epsilon": 4.241157506857014,
+          "delta_at_nominal": 0.04115750685701425,
+          "old_tolerance": 0.05,
+          "old_pass": true
+        },
+        {
+          "key": "fig6_peak",
+          "figure": 6,
+          "metric": "peak",
+          "printed": 0.74,
+          "rounding_interval": [
+            0.735,
+            0.745
+          ],
+          "epsilon_interval": [
+            0.39673674787530466,
+            0.4083673673510214
+          ],
+          "at_nominal_epsilon": 0.7378121284185493,
+          "delta_at_nominal": -0.002187871581450729,
+          "old_tolerance": 0.005,
+          "old_pass": true
+        }
+      ],
+      "common_epsilon_interval": [
+        0.39673674787530466,
+        0.39909905052126715
+      ],
+      "common_pump_exists": true,
+      "pairwise_conflicts": []
+    },
+    {
+      "nominal_epsilon": 0.6,
+      "constraints": [
+        {
+          "key": "fig5_bandwidth",
+          "figure": 5,
+          "metric": "bandwidth",
+          "printed": 15.2,
+          "rounding_interval": [
+            15.15,
+            15.25
+          ],
+          "epsilon_interval": [
+            0.5872549335700192,
+            0.5949458557122882
+          ],
+          "at_nominal_epsilon": 15.31535177526137,
+          "delta_at_nominal": 0.11535177526137019,
+          "old_tolerance": 0.05,
+          "old_pass": false
+        },
+        {
+          "key": "fig5_peak",
+          "figure": 5,
+          "metric": "peak",
+          "printed": 0.94,
+          "rounding_interval": [
+            0.935,
+            0.945
+          ],
+          "epsilon_interval": [
+            0.5826991707760434,
+            0.6112803094302017
+          ],
+          "at_nominal_epsilon": 0.9411764705882351,
+          "delta_at_nominal": 0.0011764705882351123,
+          "old_tolerance": 0.005,
+          "old_pass": true
+        },
+        {
+          "key": "fig6_bandwidth",
+          "figure": 6,
+          "metric": "bandwidth",
+          "printed": 5.2,
+          "rounding_interval": [
+            5.15,
+            5.25
+          ],
+          "epsilon_interval": [
+            0.5618915967058307,
+            0.581894135656768
+          ],
+          "at_nominal_epsilon": 5.338644537422809,
+          "delta_at_nominal": 0.1386445374228087,
+          "old_tolerance": 0.05,
+          "old_pass": false
+        },
+        {
+          "key": "fig6_peak",
+          "figure": 6,
+          "metric": "peak",
+          "printed": 0.89,
+          "rounding_interval": [
+            0.885,
+            0.895
+          ],
+          "epsilon_interval": [
+            0.5930700395963582,
+            0.6095078539787757
+          ],
+          "at_nominal_epsilon": 0.889273356401384,
+          "delta_at_nominal": -0.0007266435986159614,
+          "old_tolerance": 0.005,
+          "old_pass": true
+        }
+      ],
+      "common_epsilon_interval": null,
+      "common_pump_exists": false,
+      "pairwise_conflicts": [
+        {
+          "left": "fig5_bandwidth",
+          "right": "fig6_bandwidth"
+        },
+        {
+          "left": "fig5_peak",
+          "right": "fig6_bandwidth"
+        },
+        {
+          "left": "fig6_bandwidth",
+          "right": "fig6_peak"
+        }
+      ]
+    },
+    {
+      "nominal_epsilon": 1.0,
+      "constraints": [
+        {
+          "key": "fig5_bandwidth",
+          "figure": 5,
+          "metric": "bandwidth",
+          "printed": 19.6,
+          "rounding_interval": [
+            19.55,
+            19.65
+          ],
+          "epsilon_interval": [
+            0.9750127485993054,
+            0.985008670815817
+          ],
+          "at_nominal_epsilon": 19.798989873223398,
+          "delta_at_nominal": 0.19898987322339678,
+          "old_tolerance": 0.05,
+          "old_pass": false
+        },
+        {
+          "key": "fig5_peak",
+          "figure": 5,
+          "metric": "peak",
+          "printed": 1.0,
+          "rounding_interval": [
+            0.999999999,
+            1.000000001
+          ],
+          "epsilon_interval": [
+            0.999936756450635,
+            1.0
+          ],
+          "at_nominal_epsilon": 1.0,
+          "delta_at_nominal": 0.0,
+          "old_tolerance": 1e-09,
+          "old_pass": true
+        },
+        {
+          "key": "fig6_bandwidth",
+          "figure": 6,
+          "metric": "bandwidth",
+          "printed": 6.8,
+          "rounding_interval": [
+            6.75,
+            6.85
+          ],
+          "epsilon_interval": [
+            0.9384195258474317,
+            0.9662029484962578
+          ],
+          "at_nominal_epsilon": 6.969113465493592,
+          "delta_at_nominal": 0.1691134654935924,
+          "old_tolerance": 0.05,
+          "old_pass": false
+        },
+        {
+          "key": "fig6_peak",
+          "figure": 6,
+          "metric": "peak",
+          "printed": 1.0,
+          "rounding_interval": [
+            0.999999999,
+            1.000000001
+          ],
+          "epsilon_interval": [
+            0.99995527964106,
+            1.0
+          ],
+          "at_nominal_epsilon": 1.0,
+          "delta_at_nominal": 0.0,
+          "old_tolerance": 1e-09,
+          "old_pass": true
+        }
+      ],
+      "common_epsilon_interval": null,
+      "common_pump_exists": false,
+      "pairwise_conflicts": [
+        {
+          "left": "fig5_bandwidth",
+          "right": "fig5_peak"
+        },
+        {
+          "left": "fig5_bandwidth",
+          "right": "fig6_bandwidth"
+        },
+        {
+          "left": "fig5_bandwidth",
+          "right": "fig6_peak"
+        },
+        {
+          "left": "fig5_peak",
+          "right": "fig6_bandwidth"
+        },
+        {
+          "left": "fig6_bandwidth",
+          "right": "fig6_peak"
+        }
+      ]
+    }
+  ],
+  "summary": {
+    "groups_with_common_pump": 3,
+    "groups_total": 5,
+    "old_fixed_pump_checks_passed": 11,
+    "old_fixed_pump_checks_total": 20,
+    "experience": "Peak checks may pass at nominal pump while continuous bandwidth checks fail; inversion independently constrains the hidden pump from every printed value.",
+    "unresolved": "Common feasibility cannot reveal the authors' actual unrounded pump or rounding procedure."
+  }
+}
