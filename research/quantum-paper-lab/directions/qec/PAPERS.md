@@ -1,11 +1,11 @@
 # 纠错与神经解码：逐篇实现状态
 
-358 项运行记录；完整复现 7 篇。共享基线运行不代表论文方法已实现。
+359 项运行记录；完整复现 8 篇。共享基线运行不代表论文方法已实现。
 
 ![纠错与神经解码的论文任务与评测路径](figures/papers.svg)
 
 由总仓库 scripts/render_catalog.py 生成；修改 catalog/papers.json 后重新生成。
-清单 SHA256：`b22217eb3dbb9f17200494112868cc0f60e64ce03360548f4623608765d6b301`
+清单 SHA256：`945b6cab42fe35cdce0c9ca0770982be0b6afdd95f3c4c878e9f5b0e993472dc`
 
 ## Learning high-accuracy error decoding for quantum processors
 
@@ -1001,3 +1001,29 @@
 来源与版本：
 
 - [arXiv:quant-ph/0703258v3，2008-02-27](https://arxiv.org/pdf/quant-ph/0703258v3)：第 3–5 页，表 III、IV 与第 IX 节、第 4 页表 III、IV 的 Unoptimized 行及第 5 页说明、第 3–4 页第 VIII 节表 I、II 与恢复优化例子、第 4 页表 III 五比特码第三级及第 IX 节
+
+## Magic State Distillation with Low Space Overhead and Optimal Asymptotic Input/Output Rate
+
+[论文](https://doi.org/10.26421/QIC17.1-2-1) · `arxiv:1703.07847`
+
+平台：弱自对偶 CSS 码、三级 Clifford 层级与魔态蒸馏。材料：全文。收录：参考库。角色：method。
+
+当前状态：**论文复现已核对**。完整复现（协议 20 含推断设置，作者未确认）。九种协议的 d、n_T/n_out、n_out 与首项系数 C 按原文两位有效数字 9/9 吻合，Steane 纯态模拟符合均匀角度模型。
+
+运行记录：
+
+- [HHPW 低空间开销魔态蒸馏的九种协议能复现吗？](results/hhpw-protocols-20261219/metrics.json)：九种协议 4,7,15,16,17,20,21,22,23 的 d、n_T/n_out、n_out 与首项系数 C 全部吻合（两位有效数字 9/9）。未舍入枚举值为 45,35,35,7272,1411,3888,2541,1428,48645。Steane 均匀角度纯态模拟（每点 20,000 次）在统计误差内符合 35ε³ 及亚主导项。 限制：协议 20 的 [[16,2,4]] 附加稳定子原文未逐行列出，本复算取逻辑对 (1,3)、(1,4) 代表元为推断设置，作者未确认。原文只报两位有效数字，保留未舍入差值。
+
+可复用源码：
+
+- [SciPy](https://github.com/scipy/scipy)（可借用工具；许可：BSD-3-Clause）：与项目既有 NumPy 工具链一起复用精确投影与数值计算。
+
+可实现部分：复用 Steane、Bravyi–Kitaev 与弱自对偶 CSS 码的最低重量错误枚举及均匀角度纯态模拟。
+
+缺少的条件：协议 20 的 [[16,2,4]] 附加稳定子未逐行列出，取逻辑对 (1,3)、(1,4) 代表元为推断设置，作者未确认；原文首项系数只报两位有效数字。
+
+比较方式与限制：按附录稳定子矩阵精确枚举九种协议的首项系数 C，并模拟 Steane 电路。详见 directions/qec/HHPW_COMPARISON.md。
+
+来源与版本：
+
+- [arXiv:1703.07847v3 (2017-09-29)；QIC 17, 1–30 (2018)](https://arxiv.org/pdf/1703.07847v3)：第 II–III 节协议、第 VI 节数值模拟与图 1 附表、附录 Specific Small Inner and Outer Codes 与 Coincidence among protocols。

@@ -2006,3 +2006,9 @@ van Loock 图 5、6 同档共用一个泵浦。先分别算两个阈值区间可
 **幅值整体偏小且随 $\sqrt{T}$ 变化时，先查离散网格的归一化方式。** 五张图的纵轴读数都等于按 $\int_0^T|f|^2dt=1$ 归一后的曲线乘 $\sqrt{T/255}$，对应 256 点时间网格上按单位间距求和的作图习惯。物理损耗 $P_{\rm spon}$ 和脉冲失配 $P_{\rm mis}$ 必须回到式 (24)–(26) 的未舍入积分计算，不能用显示比例代替归一化。
 
 **已确认的版本差异与未解决项。** arXiv v1 TeX 图 6 图注写 $\Omega_m=3\kappa,6\kappa,3\kappa$，正式版 PDF 改为 $15\kappa,30\kappa,15\kappa$，复算以正式版为准。图 3 短脉冲（$T=5/\kappa$）的精确解给出 $P_{\rm spon}=33.71\%$、$P_{\rm tran}=6.76\%$，与正文 36% / 3.2% 及原图实线峰值不符；网格加密（$N=300$ 对 $N=1000$）不改变结论。图 7、8 原子运动时，若保持 $\Omega_m$ 固定或 $\Omega_m/g$ 恒定，$g(t)\to0$ 处暗态退耦合使损耗远低于正文，说明作者运动过程中的驱动包络写法仍缺信息。 [判据](../directions/control/results/duan-hot-2003-20261219/protocol.md) · [逐项差值](../directions/control/results/duan-hot-2003-20261219/comparison.csv)
+
+### 蒸馏电路同一比特两层出错：数据端相消但辅助比特翻转
+
+2026 年 12 月 19 日，[HHPW 低空间开销魔态蒸馏](../directions/qec/HHPW_COMPARISON.md)。**完整复现（协议 20 含推断设置，作者未确认）。** 在 $H=TZT^\dagger$ 测量电路中，$T$ 与 $T^\dagger$ 层各有一个 $Y$ 错误落在同一物理比特上时，数据端 $Y^2=I$ 不留残余错误，但第一个错误传播到控制-$Z$ 会翻转测量辅助比特。若输入魔态本身有错，这一对错误恰好掩盖输入错误，是 Steane 协议三次项 $35=7\times4+7$ 中不可漏掉的 7 种模式。同理，用 $H=T^\dagger Z T$ 反序搭建电路会把无错误时的接受率压到 0.25；按原文 $H=TZT^\dagger$ 应先加 $T^\dagger$、再加控制-$Z$、最后加 $T$。
+
+均匀角度模型 $\epsilon_{\rm in}=\frac12-\frac{\sin\theta}{2\theta}$ 避免了对 $10^{-10}$ 量级输出错误做 $10^{10}$ 次采样的问题。对 8 量子比特 Steane 电路按批次做态矢量模拟，每点 20,000 次只需约 0.8 秒，所得比值随 $\epsilon_{\rm in}\to0$ 收敛到 1，并沿亚主导项 $+105\epsilon_{\rm in}$ 上升。附录未逐行列出的 `[[16,2,4]]` 附加校验按逻辑对代表元补定，单独标明为推断设置。 [判据](../directions/qec/results/hhpw-protocols-20261219/protocol.md) · [逐项差值](../directions/qec/results/hhpw-protocols-20261219/comparison.csv)

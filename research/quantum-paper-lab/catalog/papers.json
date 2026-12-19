@@ -6556,6 +6556,63 @@
         "observed_metrics": "图 2 的 P_spon=4.0277%、P_tran=0.03966%；五幅理想虚线各 256/256 点在 1 EPS 点内；图 4 的 g/k=2..6 圆圈差值不超过 0.00019。",
         "remaining_differences": "图 3 短脉冲 P_spon=33.71%（原文 36%）、P_tran=6.76%（原文 3.2%）；图 6 第三组失配 0.0048%（原文 6.9%）；图 7、8 运动原子噪声与曲线未吻合。含推断设置，作者未确认。"
       }
+    },
+    {
+      "id": "arxiv:1703.07847",
+      "title": "Magic State Distillation with Low Space Overhead and Optimal Asymptotic Input/Output Rate",
+      "authors": [
+        "Jeongwan Haah",
+        "Matthew B. Hastings",
+        "David Poulin",
+        "Dave Wecker"
+      ],
+      "paper_url": "https://doi.org/10.26421/QIC17.1-2-1",
+      "reading_url": "https://arxiv.org/abs/1703.07847",
+      "reading_version": "arXiv:1703.07847v3；Quantum Information & Computation 17, 1–30 (2018)",
+      "direction": "qec",
+      "platform": "弱自对偶 CSS 码、三级 Clifford 层级与魔态蒸馏",
+      "role": "method",
+      "collection_status": "reference",
+      "reading_scope": "fulltext",
+      "implementation_status": "reproduced",
+      "paper_reproduced": true,
+      "code": [
+        {
+          "project_id": "scipy",
+          "relationship": "tool",
+          "reason": "与项目既有 NumPy 工具链一起复用精确投影与数值计算。",
+          "source_url": "https://github.com/scipy/scipy",
+          "code_url": "https://github.com/scipy/scipy"
+        }
+      ],
+      "author_code_status": "not_confirmed",
+      "reusable_part": "复用 Steane、Bravyi–Kitaev 与弱自对偶 CSS 码的最低重量错误枚举及均匀角度纯态模拟。",
+      "missing_conditions": "协议 20 的 [[16,2,4]] 附加稳定子未逐行列出，取逻辑对 (1,3)、(1,4) 代表元为推断设置，作者未确认；原文首项系数只报两位有效数字。",
+      "comparison_notes": "按附录稳定子矩阵精确枚举九种协议的首项系数 C，并模拟 Steane 电路。详见 directions/qec/HHPW_COMPARISON.md。",
+      "sources": [
+        {
+          "id": "arxiv-1703.07847v3",
+          "type": "preprint",
+          "url": "https://arxiv.org/pdf/1703.07847v3",
+          "version": "arXiv:1703.07847v3 (2017-09-29)；QIC 17, 1–30 (2018)",
+          "location": "第 II–III 节协议、第 VI 节数值模拟与图 1 附表、附录 Specific Small Inner and Outer Codes 与 Coincidence among protocols。"
+        }
+      ],
+      "document_ids": [
+        "hhpw-comparison"
+      ],
+      "experiments": [
+        "qec-hhpw-protocols"
+      ],
+      "implementation_summary": "完整复现（协议 20 含推断设置，作者未确认）。九种协议的 d、n_T/n_out、n_out 与首项系数 C 按原文两位有效数字 9/9 吻合，Steane 纯态模拟符合均匀角度模型。",
+      "reproduction_validation": {
+        "paper_version": "arXiv:1703.07847v3；Quantum Information & Computation 17, 1–30 (2018)",
+        "data_split": "固定解析电路与物理错误模型，蒙特卡洛每点 20,000 次，无训练或选模。",
+        "protocol": "从附录稳定子矩阵精确枚举最低重量逻辑错误，详见 directions/qec/results/hhpw-protocols-20261219/protocol.md。",
+        "reported_metrics": "图 1 附表九种协议的 d、n_T/n_out、n_out 与首项系数 C（45, 35, 35, 7.3e3, 1.4e3, 3.9e3, 2.5e3, 1.4e3, 49e3）。",
+        "observed_metrics": "未舍入枚举 C 为 45, 35, 35, 7272, 1411, 3888, 2541, 1428, 48645；两位有效数字 9/9 吻合。Steane 纯态模拟在统计误差内符合 35ε³ 及亚主导项。",
+        "remaining_differences": "协议 20 的 [[16,2,4]] 附加稳定子为推断设置，作者未确认；未舍入值与两位有效数字印数的差值保留在 comparison.csv。"
+      }
     }
   ]
 }

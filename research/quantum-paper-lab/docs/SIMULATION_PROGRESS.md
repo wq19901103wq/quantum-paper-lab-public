@@ -1,8 +1,8 @@
 # 论文仿真累计进度
 
-截至 2026-12-19 22:33（北京时间），五个方向共登记 **71 篇**，其中 **43 篇已有仿真成果**。累计完整复现 11 篇，部分复现 32 篇。下表按[当前状态](AGENT_GUIDE.md#论文复现进度分类)只归类一次。当前没有正在运行的仿真。
+截至 2026-12-19 23:18（北京时间），五个方向共登记 **72 篇**，其中 **44 篇已有仿真成果**。累计完整复现 12 篇，部分复现 32 篇。下表按[当前状态](AGENT_GUIDE.md#论文复现进度分类)只归类一次。当前没有正在运行的仿真。
 
-**与[12 月 19 日 22:01](https://github.com/wq19901103wq/quantum-paper-lab-public/blob/aa6f9516014442ce1e60f3de9a873aa91e58a6e4/research/quantum-paper-lab/docs/SIMULATION_PROGRESS.md)相比，新增完整复现 0 篇，首次部分达标 1 篇。** 本次新登记并复算[Duan、Kuzmich 与 Kimble，热囚禁原子腔 QED](../directions/control/DUAN_HOT_COMPARISON.md)（Phys. Rev. A 67, 032305）。精确积分式 (20)–(23)，图 2、3、5、7、8 的理想虚线（各 256 点）在推断驱动峰值比与显示比例 √（T/255）下全部落在 1 EPS 点内；图 4 中 ḡ/κ=2,…,6 的损耗圆圈差值不超过 0.00019；正文图 2 的 P_spon=4.0277%（原文 4.0%）和 P_tran=0.03966%（原文 0.04%）符合。短脉冲、相位细节和运动原子噪声仍有差异，保留部分复现。上一轮连续变量传态图 2 的网格对照结果保留不变。
+**与[12 月 19 日 22:01](https://github.com/wq19901103wq/quantum-paper-lab-public/blob/aa6f9516014442ce1e60f3de9a873aa91e58a6e4/research/quantum-paper-lab/docs/SIMULATION_PROGRESS.md)相比，新增完整复现 1 篇，首次部分达标 1 篇。** 本轮新登记并完整复算[HHPW 低空间开销魔态蒸馏](../directions/qec/HHPW_COMPARISON.md)（arXiv:1703.07847v3，QIC 2018，协议 20 含推断设置，作者未确认）：九种协议的首项系数按原文两位有效数字 9/9 吻合，Steane 纯态电路模拟符合均匀角度错误模型。此前一轮还新登记了[Duan、Kuzmich 与 Kimble，热囚禁原子腔 QED](../directions/control/DUAN_HOT_COMPARISON.md)（部分复现），以及 Braunstein 与 Kimble 连续变量传态图 2 的网格对照（保留部分复现）。
 
 [12 月 19 日 10:32 的进度](https://github.com/wq19901103wq/quantum-paper-lab-public/blob/b1de59138da1131bd087a3bac0cb5917df1b88c9/research/quantum-paper-lab/docs/SIMULATION_PROGRESS.md)保留了 12 组训练、三档原文对照与提交记录。[Smith 与 Smolin 的退化码](../directions/qec/SMITH_VERSIONS_COMPARISON.md)按正文方向和初版明列的基线精度，两幅主图均达标，由部分转为完整。详见[12 月 17 日批次 19 篇的结果、限制与提交](REPRODUCTION_20261217.md#本轮结果与剩余问题)。
 
@@ -10,18 +10,18 @@
 
 | 方向 | 完整复现 | 部分复现 | 正在运行 | 缺少条件 | 背景或综述 | 登记合计 |
 |---|---:|---:|---:|---:|---:|---:|
-| [纠错与神经解码](../directions/qec/PAPERS.md) | 7 | 12 | 0 | 3 | 1 | 23 |
+| [纠错与神经解码](../directions/qec/PAPERS.md) | 8 | 12 | 0 | 3 | 1 | 24 |
 | [控制与优化](../directions/control/PAPERS.md) | 4 | 15 | 0 | 10 | 0 | 29 |
 | [原子重排](../directions/rearrangement/PAPERS.md) | 0 | 2 | 0 | 8 | 0 | 10 |
 | [成像与读出](../directions/imaging-readout/PAPERS.md) | 0 | 2 | 0 | 4 | 1 | 7 |
 | [编译](../directions/compilation/PAPERS.md) | 0 | 1 | 0 | 1 | 0 | 2 |
-| **总计** | **11** | **32** | **0** | **26** | **2** | **71** |
+| **总计** | **12** | **32** | **0** | **26** | **2** | **72** |
 
-按[论文登记](../catalog/papers.json)中的稳定 ID 归类。Zen 的两组图只算一篇。Sivak 在控制方向登记，对照文件在纠错方向。累计达标范围沿用[已公开的逐篇成果](../../../README.md#仿真复现进展)。有历史运行的 66 篇共 [**773 条记录**](../catalog/runs.json)，包括基线、诊断与离线重算。缺少条件的 26 篇中，23 篇已做过这些工作，3 篇还没有运行记录。缺少可比仿真目标的条目注明具体范围，不要求搭建硬件。
+按[论文登记](../catalog/papers.json)中的稳定 ID 归类。Zen 的两组图只算一篇。Sivak 在控制方向登记，对照文件在纠错方向。累计达标范围沿用[已公开的逐篇成果](../../../README.md#仿真复现进展)。有历史运行的 66 篇共 [**774 条记录**](../catalog/runs.json)，包括基线、诊断与离线重算。缺少条件的 26 篇中，23 篇已做过这些工作，3 篇还没有运行记录。缺少可比仿真目标的条目注明具体范围，不要求搭建硬件。
 
 每篇的链接指向原文对照或论文来源。原条件、容差、数据和代码版本见各篇记录。[12 月 17 日批次明细](REPRODUCTION_20261217.md)与[按偏差查经验](REPRODUCTION_DIAGNOSIS.md#按偏差找案例)可分别查本批变化与排查方法。
 
-## 完整复现（11 篇）
+## 完整复现（12 篇）
 
 | 论文与来源 | 已有结果与剩余问题 |
 |---|---|
@@ -35,6 +35,7 @@
 | [Braunstein 与 Kimble，连续变量密集编码](../directions/control/DENSE_CODING_COMPARISON.md) | 密集编码及三条基线的 804 个容量值达标，压缩零拍交点 n=1。理想计数交点 1.883485761829，原文约 1.884，差 −0.000514238171。[六项原始差值](../directions/control/DENSE_CROSSINGS_COMPARISON.md)与[计数区间](../directions/control/DENSE_FOCK_COMPARISON.md)均保留。按原协议六项通过五项。正文压缩量 0.7809 回代可得 1.884，本篇接受这一处派生约数，作者舍入顺序未知。 |
 | [Fern 等，广义 Shor 码与七位 CSS 码](../directions/qec/FERN_THRESHOLDS_COMPARISON.md) | 七个阈值两侧的收敛方向均符合。等轴时 15 位码门槛 0.850432423，25 位码为 0.916208433。四阶系数末档与原式差 −1.62×10⁻¹¹。 原半末位通过 4/9，未舍入值直接比一个末位为 8/9。四阶系数较 6.14726 高 0.000015747473，用正文 x、k 换算后高 0.000007706216。作者取整顺序未知。ε=0.3 只检验数学迭代。 [判据](../directions/qec/results/fern-thresholds-20261219/protocol.md) · [差值](../directions/qec/results/fern-thresholds-20261219/comparison.csv) · [复跑](../directions/qec/results/fern-thresholds-20261219/run.json) |
 | [van Loock 等，宽带传态](../directions/control/BROADBAND_COMPARISON.md) | **完整复现（含推断设置，作者未确认）。** 图 5–7 的 1,049 个点、十个峰值和式 (78) 数值例均符合。用推断的 0.1 步长扫描，正文十个近似带宽全部吻合。连续求根按原 ±0.05 通过 1/10。式 (62) 换算得 0.501266，较正文 0.56 低 0.058734。 [十组扫描](../directions/control/results/broadband-20261214/grid.csv) · [连续解与差值](../directions/control/results/broadband-spectra-20261219/comparison.csv) |
+| [HHPW，低空间开销魔态蒸馏](../directions/qec/HHPW_COMPARISON.md) | 完整复现（协议 20 含推断设置，作者未确认）。九种协议 4、7、15、16、17、20、21、22、23 的 d、n_T/n_out、n_out 与首项系数 C 全部吻合（未舍入值 45、35、35、7272、1411、3888、2541、1428、48645，按原文两位有效数字 9/9 一致）。Steane 均匀角度纯态模拟（每点 20,000 次）符合 35ε³ 及亚主导项。 [判据](../directions/qec/results/hhpw-protocols-20261219/protocol.md) · [逐项差值](../directions/qec/results/hhpw-protocols-20261219/comparison.csv) · [复跑](../directions/qec/results/hhpw-protocols-20261219/run.json) |
 | [Shor 与 Smolin，分块纯化](../directions/qec/SHOR_CHART_COMPARISON.md) | 完整复现（含推断设置，作者未确认）。表 I 的 16 种输入均吻合。表 II 用步长 0.000060 扫描、遇半取偶，14 个印数全部吻合。图 3 按 0.0001 取点，202 个实线正产率节点和 832 个图形位置均符合。k=5 的连续阈值为 0.809643912，原文 0.8096，差 +0.000043912。表和图分别推断，作者的工作簿和制表程序未取得。连续根按原 ±0.00005 通过 9/14，同横坐标产率按半线宽通过 609/832。 [阈值原始差值](../directions/qec/results/shor-chart-20261219/comparison.csv) · [显示值](../directions/qec/results/shor-chart-20261219/display.csv) · [复跑](../directions/qec/results/shor-chart-20261219/run.json) |
 
 ## 部分复现（32 篇）

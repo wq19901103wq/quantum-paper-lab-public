@@ -11045,6 +11045,70 @@ Propagate independent faults over 12 detector bits and 1 logical bit.
 
 
 
+## [hhpw_protocols.py](scripts/hhpw_protocols.py)
+
+HHPW (arXiv:1703.07847v3, QIC 17, 2018): inner codes, prefactors, and uniform-angle runs.
+
+### `gf2_basis(rows)`
+
+Independent binary rows as Python ints (bit j = column j).
+
+### `parse_rows(text)`
+
+
+
+### `dual_low_weight(stab_rows, n, max_w)`
+
+Count vectors in S^perp of each weight <= max_w via meet-in-the-middle (w<=6).
+
+### `golay_23_weight7()`
+
+Weight-7 codewords of the cyclic [23,12,7] Golay code (odd coset of [[23,1,7]]).
+
+### `code4_prefactor()`
+
+Exact 16-dim evaluation of all C(18,2)=153 double-fault events for protocol 4.
+
+### `code4_prefactor.P(word)`
+
+
+
+### `h_code16_prefactors()`
+
+Weight-4 logical classes of the [16,5,8] Hadamard CSS code for protocols 16 and 20.
+
+### `h_code16_prefactors.logical_class(x)`
+
+
+
+### `h_code16_prefactors.bad_weight(v, j)`
+
+
+
+### `protocol_table()`
+
+Compute exact leading-order coefficients C for all nine protocols.
+
+### `logical_states(S, n)`
+
+
+
+### `simulate_steane_batch(theta, batch, rng)`
+
+Pure-state simulation of the Steane H-measurement with uniform-angle T gates.
+
+### `write_table(path, rows)`
+
+
+
+### `run(output, samples=20000, seed=20261219)`
+
+
+
+### `plot(path)`
+
+
+
 ## [inspect_neutral_atom_rounds.py](scripts/inspect_neutral_atom_rounds.py)
 
 Inspect ED8a intermediates; keep diagnostic shots separate from the old run.
