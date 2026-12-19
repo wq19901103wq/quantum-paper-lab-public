@@ -7209,6 +7209,30 @@ Check the high-temperature affine decisions before and after SAC export.
 
 
 
+## [peters_blocks.py](scripts/peters_blocks.py)
+
+Compare the complete row-blocked hot affine group to Peters revised Fig. 4.
+
+### `archive(raw, source, dest)`
+
+Keep test records, validation rewards and hashes, without any model objects.
+
+### `validate(folder)`
+
+
+
+### `prefix_check(folder)`
+
+Compare the nine validations before interruption, without selecting on them.
+
+### `rebuild(folder=FOLDER)`
+
+
+
+### `plot(result, output)`
+
+Render both affine comparisons with their own paired simultaneous bands.
+
 ## [peters_crossing_cases.py](scripts/peters_crossing_cases.py)
 
 Replay only the three differing crossing counts from the pinned Peters release.
@@ -12181,6 +12205,26 @@ Independent matrix ODE check of rotating-frame endpoints and IQ gradients.
 
 
 ### `test_iq_gradient_including_zero_drive()`
+
+
+
+## [train_peters_blocks.py](scripts/train_peters_blocks.py)
+
+One full Peters hot-affine SAC group with a row-blocked Q input layer.
+
+### `row_blocks(layer, x)`
+
+
+
+### `train(args)`
+
+
+
+### `train.forward(layer, x)`
+
+
+
+### `train.training_only()`
 
 
 
