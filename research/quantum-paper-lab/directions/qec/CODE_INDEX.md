@@ -15000,6 +15000,26 @@ Quantity j minus quantity i, in percentage points.
 
 
 
+## [sivak_fig5c_schedule.py](scripts/sivak_fig5c_schedule.py)
+
+Infer compatible plotting intervals in Sivak Fig. 5c, not the optimizer budget.
+
+### `last_pair(x, h)`
+
+Scaled negative derivatives of the quadratic through t = -10, 0, h.
+
+### `inspect_trace(rows)`
+
+Test a ten-epoch grid up to the penultimate marker, varying only the last gap.
+
+### `inspect_trace.error(h)`
+
+
+
+### `tables()`
+
+
+
 ## [sivak_floor.py](scripts/sivak_floor.py)
 
 Transfer qec-rl-lab's two irreducible rates to the existing Fig. 5b or S8 circuits.

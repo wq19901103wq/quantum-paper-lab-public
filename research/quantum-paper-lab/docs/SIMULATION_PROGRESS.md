@@ -1,12 +1,10 @@
 # 论文仿真累计进度
 
-截至 2026-12-19 10:32（北京时间），五个方向共登记 **70 篇**，其中 **42 篇已有仿真成果**。累计完整复现 7 篇，部分复现 35 篇。下表按[当前状态](AGENT_GUIDE.md#论文复现进度分类)只归类一次。本批续跑已结束。
+截至 2026-12-19 10:49（北京时间），五个方向共登记 **70 篇**，其中 **42 篇已有仿真成果**。累计完整复现 7 篇，部分复现 35 篇。下表按[当前状态](AGENT_GUIDE.md#论文复现进度分类)只归类一次。本批续跑已结束。
 
-**与 12 月 19 日 10:00 相比，新增完整复现 0 篇，首次部分达标 0 篇。** 本次补做 Sivak 等图 5c 的训练与原文对照，运行记录由 759 增至 760 条。
+**与 12 月 19 日 10:32 相比，新增完整复现 0 篇，首次部分达标 0 篇。** 本次核对[Sivak 图 5c 的两档设置](../directions/qec/SIVAK_FIG5C_SETTINGS.md)，未新增训练。原图支持约每十轮评估，无法确定批量、初始区间或总训练轮数。每门 10 个参数、码距 11 的最后两个速度可用不等间隔解释，原有偏差和分类不变。
 
-- [Sivak 等，强化学习纠错，图 5c 三档学习速度](../directions/qec/SIVAK_SENSITIVITY_COMPARISON.md)。共补做 12 组 500 轮训练。码距 3、5、7 同用先导训练，每门 1、10 个参数时的合并斜率为 5.62603、2.12933，比原图红线低 29.85%、29.75%。这六组均下穿固定阈值。另一批六组从阈值下方起步，学习更慢。沿用的 30 参数组为 1.33976，低 1.28%。原文没有给出完整训练配置。本地 `beed0af0`，[公开提交 c92e027c](https://github.com/wq19901103wq/quantum-paper-lab-public/commit/c92e027c4c90d4030a57ebfed868d77870664966)。
-
-[12 月 19 日 10:00 的进度](https://github.com/wq19901103wq/quantum-paper-lab-public/blob/77504dbab378f72f66003eb6a2983e3ec2b4c3f4/research/quantum-paper-lab/docs/SIMULATION_PROGRESS.md)保留了 W 态、量子无损干涉仪的结果和此前各轮记录。[Smith 与 Smolin 的退化码](../directions/qec/SMITH_VERSIONS_COMPARISON.md)按正文方向和初版明列的基线精度，两幅主图均达标，由部分转为完整。详见[12 月 17 日批次 19 篇的结果、限制与提交](REPRODUCTION_20261217.md#本轮结果与剩余问题)。
+[12 月 19 日 10:32 的进度](https://github.com/wq19901103wq/quantum-paper-lab-public/blob/b1de59138da1131bd087a3bac0cb5917df1b88c9/research/quantum-paper-lab/docs/SIMULATION_PROGRESS.md)保留了 12 组训练、三档原文对照与提交记录。[Smith 与 Smolin 的退化码](../directions/qec/SMITH_VERSIONS_COMPARISON.md)按正文方向和初版明列的基线精度，两幅主图均达标，由部分转为完整。详见[12 月 17 日批次 19 篇的结果、限制与提交](REPRODUCTION_20261217.md#本轮结果与剩余问题)。
 
 累计成果按每篇已达到的最高程度统计。下表按当前任务归类。已有部分成果的论文续算时移入“正在运行”，累计仍保留。续算结束后按原文对照结果归类，新增一次运行不会多算一篇。 [12 月 17 日 17:43](https://github.com/wq19901103wq/quantum-paper-lab-public/blob/348e48c2040c00a5bb0c7ffdbc4abcd38cc3ed3f/research/quantum-paper-lab/docs/SIMULATION_PROGRESS.md) 表中部分 35、运行 2，Yan 和 GraphQEC 在跑。[18:08](https://github.com/wq19901103wq/quantum-paper-lab-public/blob/f5fea3bdc57c6c0648e37b60020e677c8b04f795/research/quantum-paper-lab/docs/SIMULATION_PROGRESS.md) Jesse Fern 续算，部分降为 34、运行增至 3，先前达标的格子全部保留。[12 月 18 日 06:25](https://github.com/wq19901103wq/quantum-paper-lab-public/blob/e857c270b0bd5e6800b52f045773d66af15b9ff0/research/quantum-paper-lab/docs/SIMULATION_PROGRESS.md) 三篇均已结束，表中部分 37、运行 0。这三次累计均为 42 篇已有成果。
 
@@ -40,7 +38,7 @@
 | 论文与来源 | 已有结果与剩余问题 |
 |---|---|
 | [Schier 等，离子搬运](../directions/compilation/RLIONS_QV_COMPARISON.md) | 按给定动作复算，图 4–6 的 84 个均值和表 III 的 5 个上限吻合。未重训原策略。 |
-| [Sivak 等，强化学习纠错](../directions/qec/SIVAK_TRANSFER_COMPARISON.md) | 图 S8 中档的累计收益和曲线误差达标。图 5c 的规模效应与训练条件仍有差异。 [早期](https://zenodo.org/records/17566522)和[新版](https://zenodo.org/records/18896801)的公开归档以 Willow 实测数据为主。从两版压缩包的文件目录未找到图 5c 大码距的完整训练配置。 [图 5c 三档学习速度](../directions/qec/SIVAK_SENSITIVITY_COMPARISON.md)中，12 组新训练均未达到速度要求。先导组每门 1、10 个参数时分别比原图红线低 29.85%、29.75%，沿用的 30 参数组低 1.28%。 |
+| [Sivak 等，强化学习纠错](../directions/qec/SIVAK_TRANSFER_COMPARISON.md) | 图 S8 中档的累计收益和曲线误差达标。图 5c 的规模效应与训练条件仍有差异。 [早期](https://zenodo.org/records/17566522)和[新版](https://zenodo.org/records/18896801)的公开归档以 Willow 实测数据为主。从两版压缩包的文件目录未找到图 5c 大码距的完整训练配置。 [图 5c 三档学习速度](../directions/qec/SIVAK_SENSITIVITY_COMPARISON.md)中，12 组新训练均未达到速度要求。先导组每门 1、10 个参数时分别比原图红线低 29.85%、29.75%，沿用的 30 参数组低 1.28%。 [原始设置核对](../directions/qec/SIVAK_FIG5C_SETTINGS.md)显示，40 和 50 个候选分别见于处理器实验和图 5a，图 5c 的实际批量仍未知。 |
 | [Kuzmanović 等，失谐鲁棒门](../directions/control/ROBUST_WAVEFORMS_COMPARISON.md) | 图 5 训练区 748 个数值均在原图笔画内。图 6 不保真度仅 59/179 点吻合。 |
 | [Fujii 与 Nakajima，量子储备池](../directions/control/FUJII_RESERVOIR_COMPARISON.md) | 图 5 左栏三条曲线达标。图 8 短时记忆整线通过 29/48，正文奇偶校验整线未通过。 [图 8 误差棒](../directions/control/FUJII_SPREAD_COMPARISON.md)有 548 个可读点，其中 534 个仿真标准差比原图大。即使 28 个缺失点全部吻合，仍有 55/96 条均值曲线超出误差上限。原文没有给标准差容差。 <br> [图 8 误差棒的两种读法](../directions/control/FUJII_ERROR_BARS_COMPARISON.md)显示，按标准差读图，短时记忆通过 29/48 条，奇偶校验为 0/48。假设图中为标准误，分别为 37/48 和 0/48。沿用原 20 系统样本。另一个读法只作诊断，未改变均值及整线均方根误差。 <br> [图 5、8 共用五自旋实例](../directions/control/FUJII_SHARED_SETTINGS_COMPARISON.md)。 <br> [原表 I 的五项线性回归基线和信号起点](../directions/control/FUJII_NARMA_LR_COMPARISON.md)　Fujii 表 I 线性基线从 0 或 1 起算，一步预测均通过 4/5，同步均为 0/5。N5 原值 0.003，从 1 起算得 0.00294178，差 −0.00005822，从 0 起算差 −0.00006202。 <br> [图 8 中虚拟节点数对两种容量的影响](../directions/control/FUJII_VIRTUAL_GAIN_COMPARISON.md)　图 8 的短时记忆增益在 48 组中原图平均 3.35636、本地 4.52059，差 +1.16423。奇偶校验 27 个完整组原图平均 3.43565、本地 2.95272，差 −0.48293。 <br> [图 12 五自旋随机输入的五个 NARMA 任务](../directions/control/FUJII_RANDOM_NARMA_COMPARISON.md)　量子系统 178/240 点符合，线性回归 0/5、回声网络 2/18。NARMA5 在 τΔ=128、V=50 时，原图 0.00011096，本次 0.00010179，差 −0.00000917。 |
 | [Braunstein 与 Kimble，连续变量传态](../directions/control/BRAUNSTEIN_KIMBLE_COMPARISON.md) | 式 (12) 两项保真度 0.6285、0.2487 与原文相符。图 2 的轮廓仍有偏差。[位移核重算](../directions/control/BK_KERNEL_COMPARISON.md)中，图 2b 的归一化中心高 0.04947。改用等向坐标换元，中心接近原图，仍有 804 个双向距离超出 12 像素。 |
