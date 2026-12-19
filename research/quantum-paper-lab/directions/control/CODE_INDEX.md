@@ -12828,6 +12828,78 @@ Single matrix-element attenuation: feasible witnesses, never minima.
 
 
 
+## [w_phases.py](scripts/w_phases.py)
+
+Lougovski et al., Figs. 10–12. Distinguish a fixed phase choice from a minimum.
+
+### `write_csv(path, rows)`
+
+
+
+### `archived()`
+
+
+
+### `digitize_added(pdf)`
+
+Read the interleaved grid and require a round trip of the original readings.
+
+### `network(fig, port, mode)`
+
+
+
+### `directions(n)`
+
+
+
+### `envelope(m, n, projectors)`
+
+
+
+### `blocks(m, size, R, steps, projectors)`
+
+
+
+### `blocks.project(a)`
+
+
+
+### `estimate(m, points, n, mode)`
+
+
+
+### `separable(R)`
+
+
+
+### `ideal_family(m, points)`
+
+Insert the positive, equal-amplitude families of Sec. III without reoptimizing.
+
+### `product_state(eps, pair=False)`
+
+
+
+### `witness(fig, stage, mode, R, port=1)`
+
+Physical input states for five exclusions and an attained lower bound for the sixth.
+
+### `exclusions(targets)`
+
+
+
+### `calculate(added)`
+
+
+
+### `plot(rows, dest)`
+
+
+
+### `main()`
+
+
+
 ## [w_product_points.py](scripts/w_product_points.py)
 
 Add explicit fully separable witnesses at the two missing R values.

@@ -1,0 +1,56 @@
+{
+  "experiment": {
+    "id": "control-w-phases",
+    "direction": "control",
+    "environment": ".deps/bk98",
+    "script": "scripts/w_phases.py",
+    "scope": "按图 10–12 的三类分割比较同相和允许反相的最小方差，核对损耗与非正交投影的归一规则。"
+  },
+  "date": "2026-12-19",
+  "status": "passed",
+  "status_scope": "execution",
+  "exit_code": 0,
+  "paper_id": "doi:10.1088/1367-2630/11/6/063029",
+  "paper_reproduced": false,
+  "scope": "按图 10–12 的三类分割比较同相和允许反相的最小方差，核对损耗与非正交投影的归一规则。",
+  "result": "W 态图 10–12 固定第二输入端损耗并限制同相时，55 个旧坐标和 61 个新增坐标均在 ±0.02 内。图 12 的 R=0.4 原图约 0.415923，允许反相后可达 0.346986，差 −0.068936。",
+  "limitations": "同相限制缩小了原文允许的输入集合。单臂损耗的三种位置和两种归一均有冲突点，仍缺作者作图时的相位与测量设置。",
+  "python": "3.11.15",
+  "dependencies": "Python 3.11.15, NumPy 1.26.4. Optional PDF extraction: Pillow 11.2.1, Poppler 26.06.0. Optional plot: Matplotlib 3.7.2.",
+  "command": [
+    "python3",
+    "-B",
+    "scripts/w_phases.py",
+    "--output",
+    "replay/w-phases/metrics.json"
+  ],
+  "test_command": [
+    "python3",
+    "-B",
+    "-m",
+    "unittest",
+    "discover",
+    "-s",
+    "tests",
+    "-p",
+    "test_w_phases.py"
+  ],
+  "reproduction_guide": "W_PHASES_COMPARISON.md",
+  "sha256": {
+    "scripts/w_phases.py": "fb20366efd103701be6b1d069e3895330ff5a668afa7001f1402078efaebcb1e",
+    "tests/test_w_phases.py": "15ce41331b00f85bfba8aaa385f27d34a04afd3dbd42a34087e5cb0b8f13b8d8",
+    "results/w-phases-20261219/added.csv": "e0de736fe46a7b74b57fd3c167b3b334e150874a93b1880f84a148588986da8d",
+    "results/w-phases-20261219/comparison.csv": "e590f4f514c85f95703bfa1760e3b198a530d5dacb00f9b7c8cd227121c205e5",
+    "results/w-phases-20261219/comparison.png": "60fc50255f87ce21d63b25951399646a8ca4ab1d81054e1536520cd5b720eea3",
+    "results/w-phases-20261219/metrics.json": "9021818765f5462be201bb03bef4759513d881a52dba91f67a6375525d4d6679",
+    "results/w-phases-20261219/protocol.md": "98bec17cfa608619ec5940217cdc1e94c1c9b05288ec00dddd108f74fdf6af3d",
+    "scripts/w_state_loss.py": "8cfd31d452ee6cd03361201dbf883b7dfd735b0a577e1683a93b0f778e077d2e",
+    "scripts/w_state_verification.py": "27194b50decb390be8a82988b2a5f0d55732fe8cf1a8b7caf0b7e9ea58d848ea",
+    "results/kimble-crosscheck-20261214/original.csv": "655f975a0bf1bd9621cfd7c5c1b855ab8a0999155b39ea0b663a9f02f6af9200",
+    "results/kimble-crosscheck-20261214/compare_w.py": "479e3de00c1cb84df5fce05c2c9f4637fa624483d8850921e6d6c680315d09d7",
+    "results/kimble-crosscheck-20261214/digitize.py": "021dd2dbc36175d274c83dac64e4078759bac75685e0a0731b11a50d19b25490"
+  },
+  "source": "https://arxiv.org/pdf/0903.0851v1",
+  "source_tex_sha256": "511163aaa5f863d272d162c579676c319720be9485f06c677e805ffe3717845f",
+  "original_target_passed": false
+}

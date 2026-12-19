@@ -1902,3 +1902,9 @@ Fern 与 Whaley 第 7 页用物理熵为 1 固定输入，再算 5 in 16 的逻�
 **AtomFlow 图 8 和图 7。** 曾将 22 条显示动作当成原始包数。旧版过滤空包后还错开时间与动作，原始步数图显示实际有 29 包。按 27 个读包间隔能解释三个长间隔，仍有一个边界超差。图 7 反转暂存选择后实际重跑，中心不变，外围仍多五个原子。 [原文对照](../directions/rearrangement/ATOMFLOW_PACKETS_COMPARISON.md) · [逐项差值](../directions/rearrangement/results/atomflow-packets-20261217/comparison.csv)
 
 **AtomFlow 图 7 的原子数。** 行内改位无法改变该行总数。逐动作回放后把行内余量和跨侧错位拆开，可以看出真正需要额外移除的是 5 个原子，另有一次跨侧换位。把六个多余格全部算作额外移除会漏掉一处缺位，已按净差修正。 [原文对照](../directions/rearrangement/ATOMFLOW_EDGES_COMPARISON.md) · [逐项差值](../directions/rearrangement/results/atomflow-edges-20261217/comparison.csv)
+
+## 有损测量中，固定相位会改变求极小值的范围
+
+W 态图 11 用 50/50 分束器时，允许反相与限制同相的曲线难以区分。图 12 换成 55/45 后，固定第二输入端 60% 透射，限制同相能同时解释原有 37 个有损读数和随后新取的 42 个坐标。但在 R=0.4 只改变局域振幅的符号，就能构造 Δ=0.346986 的完全可分态，低于图上允许的下沿 0.395923。
+
+确认要避免的错误是把理想对称系统里的实正代表态当成一般约束。先固定网络相位基准，保留原文容许的输入相位。保持激发数概率不变，构造在某个输出处相长的张量积，直接从全部振幅重算概率。这个上界已足以排除对应的最小值，无需证明数值搜索达到全局最优。初探中吻合的同相曲线保留为诊断。论文仍未说明实际损耗位置，不能据此归因于作者程序。 [原文对照](../directions/control/W_PHASES_COMPARISON.md) · [逐项差值](../directions/control/results/w-phases-20261219/comparison.csv)

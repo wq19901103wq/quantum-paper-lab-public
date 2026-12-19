@@ -8951,6 +8951,19 @@
         "quantum-control",
         "reproduction-methods"
       ]
+    },
+    {
+      "id": "w-phases-comparison",
+      "path": "directions/control/W_PHASES_COMPARISON.md",
+      "title": "W 态图 10–12 的相位选择与最小方差",
+      "category": "implementation",
+      "summary": "按图 10–12 的三类分割比较同相和允许反相的最小方差，核对损耗与非正交投影的归一规则。",
+      "topic_ids": [
+        "kimble-lab",
+        "quantum-characterization",
+        "quantum-networks",
+        "reproduction-methods"
+      ]
     }
   ],
   "search_goal_groups": [
@@ -11888,7 +11901,8 @@
         "w-shared-witness-comparison",
         "w-product-points-comparison",
         "w-joint-bounds-comparison",
-        "w-high-r-comparison"
+        "w-high-r-comparison",
+        "w-phases-comparison"
       ],
       "relations": [
         {
@@ -12000,6 +12014,11 @@
           "catalog": "runs",
           "id": "control-w-high-r",
           "reason": "图 11 平衡网络下的完全可分混态，按原条件核对 9 点并确定最后 4 个未决点。"
+        },
+        {
+          "catalog": "runs",
+          "id": "control-w-phases",
+          "reason": "按图 10–12 的三类分割比较同相和允许反相的最小方差，核对损耗与非正交投影的归一规则。"
         }
       ]
     },
@@ -16590,7 +16609,8 @@
         "takeno-ideal-comparison",
         "zhang-pump-model-comparison",
         "peters-blocks-comparison",
-        "peters-online-comparison"
+        "peters-online-comparison",
+        "w-phases-comparison"
       ],
       "relations": [
         {
@@ -18982,6 +19002,11 @@
           "catalog": "runs",
           "id": "control-peters-online",
           "reason": "按更正噪声模型前的作者训练程序，从随机策略独立重跑图 7 的在线奖励与首次达到末箱九成的回合。"
+        },
+        {
+          "catalog": "runs",
+          "id": "control-w-phases",
+          "reason": "按图 10–12 的三类分割比较同相和允许反相的最小方差，核对损耗与非正交投影的归一规则。"
         }
       ]
     },
@@ -19651,7 +19676,8 @@
         "cpf-reservoir-comparison",
         "qnd-journal-comparison",
         "dense-fock-comparison",
-        "zhang-pump-model-comparison"
+        "zhang-pump-model-comparison",
+        "w-phases-comparison"
       ],
       "relations": [
         {
@@ -21985,6 +22011,11 @@
           "catalog": "runs",
           "id": "control-zhang-pump-model",
           "reason": "用图 10 同一泵浦下两支噪声共同限制带宽，再从图 7 的独立损耗前推图 8、10、19。"
+        },
+        {
+          "catalog": "runs",
+          "id": "control-w-phases",
+          "reason": "按图 10–12 的三类分割比较同相和允许反相的最小方差，核对损耗与非正交投影的归一规则。"
         }
       ]
     },
@@ -22394,7 +22425,8 @@
         "bk-kernel-comparison",
         "cpf-reservoir-comparison",
         "dense-fock-comparison",
-        "zhang-pump-model-comparison"
+        "zhang-pump-model-comparison",
+        "w-phases-comparison"
       ],
       "relations": [
         {
@@ -23006,6 +23038,11 @@
           "catalog": "runs",
           "id": "control-zhang-pump-model",
           "reason": "用图 10 同一泵浦下两支噪声共同限制带宽，再从图 7 的独立损耗前推图 8、10、19。"
+        },
+        {
+          "catalog": "runs",
+          "id": "control-w-phases",
+          "reason": "按图 10–12 的三类分割比较同相和允许反相的最小方差，核对损耗与非正交投影的归一规则。"
         }
       ]
     },
@@ -26904,7 +26941,8 @@
         "w-shared-witness-comparison",
         "w-product-points-comparison",
         "w-joint-bounds-comparison",
-        "w-high-r-comparison"
+        "w-high-r-comparison",
+        "w-phases-comparison"
       ],
       "related_source_ids": [
         "kimble-author-feed"
