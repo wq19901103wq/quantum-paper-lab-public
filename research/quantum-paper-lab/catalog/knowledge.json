@@ -8929,6 +8929,17 @@
         "quantum-networks",
         "reproduction-methods"
       ]
+    },
+    {
+      "id": "peters-blocks-comparison",
+      "path": "directions/control/PETERS_BLOCKS_COMPARISON.md",
+      "title": "Peters 单原子反馈冷却的全预算仿射重训",
+      "category": "implementation",
+      "summary": "在修订版的两种工况下，对照 12 项能量及存活率、三条高温曲线和六种反馈控制器的能量排名。",
+      "topic_ids": [
+        "quantum-control",
+        "reproduction-methods"
+      ]
     }
   ],
   "search_goal_groups": [
@@ -15673,7 +15684,8 @@
         "peters-survival-comparison",
         "takeno-dynamics-comparison",
         "peters-selection-comparison",
-        "takeno-ideal-comparison"
+        "takeno-ideal-comparison",
+        "peters-blocks-comparison"
       ],
       "relations": [
         {
@@ -15955,6 +15967,11 @@
           "catalog": "runs",
           "id": "control-takeno-ideal",
           "reason": "从一组可达的泵浦参数出发，计算均方根相位误差固定时任意相位分布允许的理想压缩极限。"
+        },
+        {
+          "catalog": "runs",
+          "id": "control-peters-blocks",
+          "reason": "在修订版的两种工况下，对照 12 项能量及存活率、三条高温曲线和六种反馈控制器的能量排名。"
         }
       ]
     },
@@ -16554,7 +16571,8 @@
         "qnd-journal-comparison",
         "dense-fock-comparison",
         "takeno-ideal-comparison",
-        "zhang-pump-model-comparison"
+        "zhang-pump-model-comparison",
+        "peters-blocks-comparison"
       ],
       "relations": [
         {
@@ -18936,6 +18954,11 @@
           "catalog": "runs",
           "id": "control-zhang-pump-model",
           "reason": "用图 10 同一泵浦下两支噪声共同限制带宽，再从图 7 的独立损耗前推图 8、10、19。"
+        },
+        {
+          "catalog": "runs",
+          "id": "control-peters-blocks",
+          "reason": "在修订版的两种工况下，对照 12 项能量及存活率、三条高温曲线和六种反馈控制器的能量排名。"
         }
       ]
     },

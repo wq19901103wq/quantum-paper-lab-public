@@ -14,11 +14,13 @@
 
 [全项目累计进度与逐篇清单](research/quantum-paper-lab/docs/SIMULATION_PROGRESS.md)按五个方向和[四类状态](research/quantum-paper-lab/docs/AGENT_GUIDE.md#论文复现进度分类)汇总。续跑时保留此前达标的图表，当前状态只计一次。
 
-五个方向共登记 [70 篇论文](research/quantum-paper-lab/PAPERS.md)，**42 篇有仿真复现成果，其中 6 篇整篇达标、36 篇部分复现**。整篇达标要求模型、方法、基线、训练预算和结果选取规则与原文一致。部分复现按论文去重，下表的 35 篇加上单列的 [Sivak 等的图 5c](#图-5c-的规模效应)，每篇只算一次。公开实验数据的离线重算另列。
+五个方向共登记 [70 篇论文](research/quantum-paper-lab/PAPERS.md)，**42 篇有仿真复现成果，其中 7 篇整篇达标、35 篇部分复现**。整篇达标要求模型、方法、基线、训练预算和结果选取规则与原文一致。部分复现按论文去重，下表的 34 篇加上单列的 [Sivak 等的图 5c](#图-5c-的规模效应)，每篇只算一次。公开实验数据的离线重算另列。
 
-历史运行记录覆盖 65 篇论文，包含整篇达标的 6 篇、运行了参考实现的 38 篇、跑通部分作者工程的 16 篇和跑通配套基线的 5 篇。其余 3 篇还缺实现条件，2 篇是背景或综述。可查阅 [755 条运行记录](research/quantum-paper-lab/catalog/runs.json)、[复算示例](research/quantum-paper-lab/docs/REPRODUCTION_DIAGNOSIS.md)和[外部依赖说明](SYNC_SCOPE.md)。
+历史运行记录覆盖 65 篇论文，包含整篇达标的 7 篇、运行了参考实现的 38 篇、跑通部分作者工程的 15 篇和跑通配套基线的 5 篇。其余 3 篇还缺实现条件，2 篇是背景或综述。可查阅 [756 条运行记录](research/quantum-paper-lab/catalog/runs.json)、[复算示例](research/quantum-paper-lab/docs/REPRODUCTION_DIAGNOSIS.md)和[外部依赖说明](SYNC_SCOPE.md)。
 
 ### 整篇仿真达标
+
+**[Peters 等，单原子腔冷却](research/quantum-paper-lab/directions/control/PETERS_BLOCKS_COMPARISON.md)**。以作者 ad938ca 修订版为准。图 3 的 86 组扫描、图 4 的传统控制器与 SAC 全预算训练和模型标定曲线均达标。旧模型图 7 和静态操作数另列。
 
 **[Smith 与 Smolin，退化码的图 1、2](research/quantum-paper-lab/directions/qec/SMITH_VERSIONS_COMPARISON.md)**。按正文方向和初版明列的精度复现两幅主图。期刊图 1 的 1,117 个顶点均符合，最佳码长 33，阈值 0.29517072，原文约 0.295。图 2 的 44 个折点和三条参考线均符合。照修订图注取相反方向时，最佳速率只符合 261/670 点。未舍入根直接比水平线仍为 2/3。
 
@@ -80,7 +82,6 @@
 | [Zhang 等，连续变量传态](research/quantum-paper-lab/directions/control/ZHANG_TELEPORT_COMPARISON.md) | Bob 输出保真度 0.68618、噪声 2.82094 dB，按原文精度为 0.69 和 2.82 dB。保留 99/1 分束镜后，图 2–5 的 7,111 个点均达标。图 15 用探测前增益作横轴时 189/189 点达标。[传态增益与噪声的共同损耗](research/quantum-paper-lab/directions/control/ZHANG_LOSS_COMPARISON.md)中，130 mW 时，两组原文转换系数下图 8 和图 10 给出的损耗区间均不相交。 [后续对照](research/quantum-paper-lab/directions/control/ZHANG_TRANSFER_COMPARISON.md)中，给定图 10 的两组谱，图 19 方块和三角在同一 Victor 输出面通过 14/14。由图 8 独立前推，60 mW 三角比原图高 0.03476。 [补充对照](research/quantum-paper-lab/directions/control/ZHANG_PUMP_MODEL_COMPARISON.md)中，图 10 允许每档分别选损耗后，按图注 0.019/W 和正文半高半宽 5.4 MHz，仍有 6/8 档无法同时解释两支谱。 |
 | [Deutsch 等，纠缠提纯，图 1、2](research/quantum-paper-lab/directions/qec/DEJMPS_COMPARISON.md) | 两幅图的 132 个点全部达标。初始保真度为 0.55 时，十轮后达到 0.999835，每百万对输入平均留下 30.38 对。另对初始保真度高于 1/2 的 22,100 组网格点仿真，均在 19 轮内收敛到距 1 不超过 10⁻¹²。正文中“约千倍”的比较缺少停止条件，暂未确认。[纠缠提纯的停止条件](research/quantum-paper-lab/directions/qec/DEJMPS_STOPPING_COMPARISON.md)的复算显示，双方固定十轮的留存率之比不超过 3.273340。初始保真度为 0.55、首次达到 0.90 时为 1049.24 倍。 [后续对照](research/quantum-paper-lab/directions/qec/DEJMPS_BASELINES_COMPARISON.md)中，图 1、2 的 132 点和 22,100 组收敛均达标。初始保真度在 0.50 至 0.55 时，同跑十轮的三种双对基线倍率至多 30.234789，变长分组至多 25.195658，均达不到正文约千倍。 |
 | [AtomMovr 双物种原子重排，图 5c](research/quantum-paper-lab/directions/rearrangement/ATOMMOVR_FIG5C_COMPARISON.md) | 在 4 至 144 个目标位点的六种规模上，InsideOut 各成功 1,000/1,000 次，与作者结果一致。并行匈牙利基线最多相差 3.2 个百分点。 |
-| [Peters 等，单原子冷却](research/quantum-paper-lab/directions/control/CAVITY_COMPARISON.md) | 初版图 6 的能量和温度标定共 101 点吻合。修订版图 4 的微分反馈、Kalman 滤波和粒子滤波均从头调参并达标。SAC 重训的 12 个柱值达标，仿射策略曲线仍有 3 点超差。 |
 | [Anteneh 等，光学参数估计，图 6、11](research/quantum-paper-lab/directions/imaging-readout/ENSEMBLE_COMPARISON.md) | 在图 6 的全部 40 个测试点上，对抗训练的集成模型误差都低于普通单网络，平均降幅为 30.66%，原图约为 29.54%。图 11 中 CNN 的平均归一化均方根误差为 1.31707，原图约为 1.31808。 |
 | Zen 等，容错态制备，图 6c、6d 和 13b | 用论文给出的电路仿真接受率和条件逻辑错误率。图 6 中，[五比特码的 94 个可读点](research/quantum-paper-lab/directions/qec/ZEN_FIVE_VERIFICATION_COMPARISON.md)和[七比特码的 100 个点](research/quantum-paper-lab/directions/qec/ZEN_STEANE_VERIFICATION_COMPARISON.md)均达标。[图 13b](research/quantum-paper-lab/directions/qec/ZEN_DISTANCE5_COMPARISON.md) 的 52 个可读点及六条曲线的低噪声阶数均吻合。 |
 | Zen 等，全连接与网格布局，图 21a、21b | [五比特码](research/quantum-paper-lab/directions/qec/ZEN_FIVE_CONNECTIVITY_COMPARISON.md)的 75 个和[七比特码](research/quantum-paper-lab/directions/qec/ZEN_STEANE_CONNECTIVITY_COMPARISON.md)的 54 个可读点均在预定误差内。七比特码在低噪声下的布局优劣排序仍与原图相反。 |
@@ -684,7 +685,7 @@ MEK 图 8a 的逻辑门和 Deutsch 式（11）后的存在性结论得到验证�
 | [Sivak 等图 5c 的配对训练](research/quantum-paper-lab/directions/qec/SIVAK_PAIRS_COMPARISON.md) | 码距 13→15 时，式（8）的学习速度从原图的下降 5.54% 变为本次下降 2.64%。两套灵敏度场下的方向不同。 |
 | [Lahiri 与 Marquardt 表 I 的逻辑位串](research/quantum-paper-lab/directions/qec/LAHIRI_GROSS_BASIS_COMPARISON.md) | 原顺序与表 I 相差 5 位。固定逻辑基后，72 种平移中有 6 种再经过重排可以命中，仍缺作者的位序约定。 |
 | [AtomMovr 图 5d 的装载与重排](research/quantum-paper-lab/directions/rearrangement/ATOMMOVR_SUPPLY_COMPARISON.md) | 30% 装载、分区布局的成功率比原文低 2.50 个百分点。其中 2.25 个百分点来自数量不足，0.25 来自足量后重排失败。 |
-| [Peters 等修订图 4c 的仿射策略](research/quantum-paper-lab/directions/control/PETERS_AFFINE_COMPARISON.md) | 枚举全部 3,125 种配对抽法后，重训曲线仍有 97/100 个时点在容限内。起点能量比作者权重复跑低 12.02 μK。 [本次复算](research/quantum-paper-lab/directions/control/PETERS_SELECTION_COMPARISON.md)中，30 份策略的 3,000 个入选验证回合和 30,000 个测试回合均与训练归档相符。修订图 4 的 12 根柱和两条 MLP 曲线达标，仿射仍通过 97/100 点。高温 546 μs 大 MLP 能量最低。 |
+| [Peters 等修订图 4c 的仿射策略](research/quantum-paper-lab/directions/control/PETERS_AFFINE_COMPARISON.md) | 枚举全部 3,125 种配对抽法后，重训曲线仍有 97/100 个时点在容限内。起点能量比作者权重复跑低 12.02 μK。 [本次复算](research/quantum-paper-lab/directions/control/PETERS_SELECTION_COMPARISON.md)中，30 份策略的 3,000 个入选验证回合和 30,000 个测试回合均与训练归档相符。修订图 4 的 12 根柱和两条 MLP 曲线达标，仿射仍通过 97/100 点。高温 546 μs 大 MLP 能量最低。 [补充对照](research/quantum-paper-lab/directions/control/PETERS_BLOCKS_COMPARISON.md)中，按原预算重训整组高温仿射，修订图 4 的柱值通过 12/12，仿射曲线 100/100 个时点在同时带内，两条 MLP 曲线均为 100/100。高温 546 μs 大 MLP 的幸存者能量最低，作者修订版主要仿真全部达标。 |
 | [Anteneh 等图 10 的边界误差](research/quantum-paper-lab/directions/imaging-readout/ENSEMBLE_EDGES_COMPARISON.md) | 统一 RMSE 定义后，外侧五层的网络误差均高于贝叶斯误差。原图差值为 0.030950，本次为 0.029748，均未显示正文所述的网络优势。 |
 
 ### 公开数据的离线重算
