@@ -1,6 +1,6 @@
 # Fern 七比特 CSS 码的物理 X 旋转信道
 
-**七比特码在物理 X 旋转下的临界角符合原文。** 限定在这个信道族，完整的逻辑 Pauli 传递矩阵与独立稳定子展开相符。此前只比较过两分量数学边界。对角轴临界值仍有末位偏差，整篇保留部分复现。
+**七比特码在物理 X 旋转下的临界角符合原文。** 限定在这个信道族，完整的逻辑 Pauli 传递矩阵与独立稳定子展开相符。此前只比较过两分量数学边界。对角轴临界值仍有末位偏差，当时列为部分复现。见[本轮临界值与整篇判定](FERN_THRESHOLDS_COMPARISON.md)。
 
 [协议](results/fern-css-rotation-20261218/protocol.md) · [完整逐级矩阵与指标](results/fern-css-rotation-20261218/metrics.json) · [逐级 CSV](results/fern-css-rotation-20261218/comparison.csv)
 

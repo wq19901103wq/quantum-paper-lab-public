@@ -1,0 +1,58 @@
+{
+  "experiment": {
+    "id": "qec-fern-thresholds",
+    "direction": "qec",
+    "environment": ".venv",
+    "script": "scripts/fern_thresholds.py",
+    "scope": "Fern 等的广义 Shor 码和七位 CSS 码。比较 21 个起点的收敛去向、等轴纠错范围、四阶偏移与第 6、9、10 页全部九个印数。"
+  },
+  "date": "2026-12-19",
+  "status": "passed",
+  "status_scope": "execution",
+  "exit_code": 0,
+  "paper_id": "arxiv:quant-ph/0409084",
+  "paper_reproduced": true,
+  "scope": "Fern 等的广义 Shor 码和七位 CSS 码。比较 21 个起点的收敛去向、等轴纠错范围、四阶偏移与第 6、9、10 页全部九个印数。",
+  "result": "七个阈值两侧的收敛方向均符合。等轴时 15 位码门槛 0.850432423，25 位码为 0.916208433。四阶系数末档与原式差 −1.62×10⁻¹¹。",
+  "limitations": "原半末位通过 4/9，未舍入值直接比一个末位为 8/9。四阶系数较 6.14726 高 0.000015747473，用正文 x、k 换算后高 0.000007706216。作者取整顺序未知。ε=0.3 只检验数学迭代。",
+  "python": "3.11.15",
+  "dependencies": "Python 3.11 standard library",
+  "command": [
+    "python3",
+    "-B",
+    "scripts/fern_thresholds.py",
+    "--output",
+    "replay/fern-thresholds/metrics.json"
+  ],
+  "test_command": [
+    "python3",
+    "-B",
+    "-m",
+    "unittest",
+    "discover",
+    "-s",
+    "tests",
+    "-p",
+    "test_fern_thresholds.py"
+  ],
+  "reproduction_guide": "FERN_THRESHOLDS_COMPARISON.md",
+  "sha256": {
+    "scripts/fern_thresholds.py": "0a6973f397cc8c7b444d5b0aacd606328ff7792964dea1aa8f1a1fb9ad5f7783",
+    "tests/test_fern_thresholds.py": "4619d8f9ca280d1f1c6b26d70f301ce8596d1c282005252a668329f1121ed316",
+    "results/fern-thresholds-20261219/comparison.csv": "f361381fbcd26b48f5f621a09f439bff60d7a42a2779c9397c3c26e772631590",
+    "results/fern-thresholds-20261219/metrics.json": "a94f7bf24b4a0ebf10cf387ee9b824c6dd24b55e6a8b4d1261f6f94d967d9c8c",
+    "results/fern-thresholds-20261219/neighbors.csv": "3826f760f9fa7c086fe94a9e263b4528dfee1e7f042f6fdc209bc23fc849c45f",
+    "results/fern-thresholds-20261219/protocol.md": "402ea62e26a60e2956b5bd02a1847e542463683577c09fcbc7bc6a65e85603df",
+    "results/fern-thresholds-20261219/sweeps.csv": "ffb12648c6f5bc60ef54812b752f5138651257e30265cb7d12cc89d5ad201e46",
+    "scripts/fern_generalized.py": "a83a83c47e3a2758f0c44f5cdac07aa0af4dca35dd43c774a8007674b33b4bd3",
+    "scripts/fern_shor_channel.py": "af8818cd8d1a73ecc7c7fa772d736d439489832104429aeaec7a84fae5da251e",
+    "results/fern-precision-20261218/comparison.csv": "888c52bf55a78e54383a2742bc7be8d41ed05dfb04ed338fe1c62c60de268cbb",
+    "scripts/rahn.py": "f7a95fb9dba2e1e861897c11daa2e6585bf3feda50f301982a7f163d3b94109b"
+  },
+  "source_pdf_url": "https://arxiv.org/pdf/quant-ph/0409084v2",
+  "source_pdf_sha256": "9119765ac810815f76be536b0ab3cfd20a2a3f9a315c376466c124522af65817",
+  "source_tex_sha256": "0759fe368a4a9b99c00d1f49aaa25e9a1b0be41cee802f56d50cbf123b6121a1",
+  "source_v1_pdf_sha256": "41a2c2fcc81717b6f36a6fb60db254534cc2ae90fba46dd6e053b11229e6e679",
+  "previous_public_commit": "d72d18e081eba8de5e2b6aa0445fbdcd053631d9",
+  "protocol": "results/fern-thresholds-20261219/protocol.md"
+}
