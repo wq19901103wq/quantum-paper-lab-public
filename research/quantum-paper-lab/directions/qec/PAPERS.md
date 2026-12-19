@@ -1,11 +1,11 @@
 # 纠错与神经解码：逐篇实现状态
 
-359 项运行记录；完整复现 8 篇。共享基线运行不代表论文方法已实现。
+360 项运行记录；完整复现 8 篇。共享基线运行不代表论文方法已实现。
 
 ![纠错与神经解码的论文任务与评测路径](figures/papers.svg)
 
 由总仓库 scripts/render_catalog.py 生成；修改 catalog/papers.json 后重新生成。
-清单 SHA256：`945b6cab42fe35cdce0c9ca0770982be0b6afdd95f3c4c878e9f5b0e993472dc`
+清单 SHA256：`2c0e0306f9dbfa143cb3bdad5c93095665bd4adfd043d830b249b29e1424b80c`
 
 ## Learning high-accuracy error decoding for quantum processors
 
@@ -1027,3 +1027,29 @@
 来源与版本：
 
 - [arXiv:1703.07847v3 (2017-09-29)；QIC 17, 1–30 (2018)](https://arxiv.org/pdf/1703.07847v3)：第 II–III 节协议、第 VI 节数值模拟与图 1 附表、附录 Specific Small Inner and Outer Codes 与 Coincidence among protocols。
+
+## Quantum Accuracy Threshold for Concatenated Distance-3 Codes
+
+[论文](https://doi.org/10.26421/QIC6.2-1) · `arxiv:quant-ph/0504218`
+
+平台：Steane [[7,1,3]] 码、容错扩展矩形与阈值定理。材料：全文。收录：参考库。角色：method。
+
+当前状态：**参考实现已运行**。部分复现。对抗性噪声下 7×7 恶性故障对矩阵 28/28 项精确吻合（A=35,235，无存储 22,701），阈值 2.73894e-5 吻合；退极化矩阵与 β_ij 未复现。
+
+运行记录：
+
+- [AGP 级联距离 3 码 CNOT 扩展矩形的恶性故障对矩阵能精确复现吗？](results/agp-threshold-20261219/metrics.json)：对抗性噪声下 7×7 恶性故障对矩阵 α_ij 全部 28 项与原文一致（A=35,235，无存储时 22,701），位置计数 18/142/575/487 全对。阈值公式给出 A'=36,107.93、A''=36,510.44、ε0=2.73894e-5（原文 2.739e-5），无存储时 4.18657e-5。 限制：退极化噪声加权矩阵 α_depol 与 |A_{π/4}> 制备矩阵 β_ij 尚未复现，保留部分复现。
+
+可复用源码：
+
+- 现有材料中尚未确认对应源码；下列工具建议仍需选定版本和验证，不表示作者提供了实现。
+
+可实现部分：复用 Steane 编码器 EPS 还原与 CSS 线性 Pauli 传播枚举。
+
+缺少的条件：退极化噪声加权矩阵 α_depol 与 |A_{π/4}> 制备矩阵 β_ij 尚未复现。
+
+比较方式与限制：精确枚举 CNOT 1-exRec 的对抗性恶性故障对矩阵 α_ij 与阈值。详见 directions/qec/AGP_THRESHOLD_COMPARISON.md。
+
+来源与版本：
+
+- [arXiv:quant-ph/0504218v3 (2005-10-21)；QIC 6, 97–165 (2006)](https://arxiv.org/pdf/quant-ph/0504218)：第 IV B 节式 (better-threshold)、第 V C 节矩阵 α_ij、β_ij 与阈值 2.739e-5，图 4–8 EPS。

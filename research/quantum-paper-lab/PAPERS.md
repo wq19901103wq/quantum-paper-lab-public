@@ -1,6 +1,6 @@
 # 逐篇实现清单
 
-共 72 篇，774 项运行记录（含本地模拟与分析）；完整复现 12 篇。
+共 74 篇，776 项运行记录（含本地模拟与分析）；完整复现 13 篇。
 
 查跨方向的论文、方法和原文，可打开 [AI × 量子计算逐篇书目](docs/AI_QUANTUM_PAPERS.md)。本表按实现登记统计。
 
@@ -12,18 +12,18 @@
 | --- | ---: | --- |
 | [原子重排](directions/rearrangement/PAPERS.md) | 10 | 92 项运行记录；完整复现 0 篇 |
 | [成像、光镊生成与读出](directions/imaging-readout/PAPERS.md) | 7 | 48 项运行记录；完整复现 0 篇 |
-| [实验控制与自动优化](directions/control/PAPERS.md) | 29 | 262 项运行记录；完整复现 4 篇 |
-| [纠错与神经解码](directions/qec/PAPERS.md) | 24 | 359 项运行记录；完整复现 8 篇 |
+| [实验控制与自动优化](directions/control/PAPERS.md) | 30 | 263 项运行记录；完整复现 5 篇 |
+| [纠错与神经解码](directions/qec/PAPERS.md) | 25 | 360 项运行记录；完整复现 8 篇 |
 | [编译与调度](directions/compilation/PAPERS.md) | 2 | 13 项运行记录；完整复现 0 篇 |
 
 状态分布：
 
 - 配套基线已运行：5 篇。
 - 作者工程部分已运行：15 篇。
-- 参考实现已运行：35 篇。
+- 参考实现已运行：36 篇。
 - 尚缺实现条件：3 篇。
 - 背景与综述：2 篇。
-- 论文复现已核对：12 篇。
+- 论文复现已核对：13 篇。
 
 ## 运行与分析记录
 
@@ -169,6 +169,7 @@
 - [磁光阱图 4b 的阶跃补偿](directions/control/results/mot-response-20261215/metrics.json)：第 16 步补偿 82.90%，原图 93.98%，相差 −11.08 个百分点。 限制：统一平移一步不能解释两组第 24 步的偏差。
 - [MOT 仿真兼容移植短运行](directions/control/results/mot-smoke-20261102/metrics.json)：作者查表环境、生成器和 DDPG 移植，20 预热与20训练回合。 限制：完整预算训练仍在运行，短运行只确认方法可执行。
 - [磁光阱图 4b 的转冷时刻](directions/control/results/mot-trajectories-20261215/metrics.json)：第 16 步论文补偿约 93.98%，本地为 82.90%，低 11.08 个百分点。按设定值 6Γ 判断，两组均值曲线本地第 24 步转冷，原图第 25 步转冷。 限制：原图只有均值曲线，无法由此确定各回合转冷步，也无法估计提早转冷对末端奖励的影响。
+- [连续变量多部位纠缠传态网络的保真度曲线与极值能复现吗？](directions/control/results/multipartite-cv-20261219/metrics.json)：图 1（N 个等压缩态）与图 2（单压缩态）共 12 条曲线、357 个矢量顶点全部吻合，最大绝对差 1.15e-5。r=0 时 F=1/2、无限压缩极限（1 与 1/√2）、最优辅助增益 g^(N) 以及 N=27 出现极值、N=30 极小值跌破 1/2 均复算成立。 限制：无。坐标按 EPS 刻度线标定，差值为 Mathematica EPS 四位小数舍入量级。
 - [中性原子门图 3 的离散光场与波形高度](directions/control/results/neutral-bath-20261219/metrics.json)：按输入波形推断的 1,024 点平方和归一，图 3A 四条反射的绝对高度符合 3,833/3,833 点。离散外场下，正文的耦合敏感性达标，图 3B 的八个保真度仍偏低。 限制：1,024 点是推断设置。正文衰减约定下静态损失 0/52，引文约定下 52/52。时变部分沿用旧记录，原相位样本未公开。
 - [Duan、Wang 与 Kimble 图 3D 的相关运动](directions/control/results/neutral-binary-20261216/metrics.json)：两个原子取等概率时，原文损失为 0.075154，正文衰减得到 0.141452，半衰减得到 0.075682。 限制：两种衰减下都无法用这一类相关相位解释原图，实际运动分布未知。
 - [Duan、Wang 与 Kimble 图 3D 的相位与损失](directions/control/results/neutral-continuum-20261216/metrics.json)：原图 8 点都在解析下界之下。时变双原子的原图值为 0.075154，损失至少为 0.097476。改变初相位分布无法消除差异。 限制：结论限于等权活跃子集、指定脉冲和振幅衰减 a=1，不能确定作者实际使用的衰减约定。
@@ -351,6 +352,7 @@
 - [Zhou 等图 4 的三组 Ramsey 干涉曲线](directions/imaging-readout/results/zhou-ramsey-20261216/metrics.json)：等权拟合的相干时间分别为 6.42956、7.00164、6.83399 ms。连同三个频率，6 项都与原文印刷精度相符。 限制：图 4 是公开作图数据离线重算，无法据此确认网络训练和原作者的加权方式。
 - [成像模拟器遍历优化比较](directions/imaging-readout/results/author-simulator-equivalence-20261102/bounded.json)：两种图像尺寸同种子图像及占据标签逐位一致；保留原始与优化耗时。 限制：仅本次两个配置；浮点下溢范围外省略循环，不更换物理模型。
 - [持续/元 RL 论文的平稳 MWPM 基线](directions/qec/results/adaptive-rl-stationary-20261102/metrics.json)：d3 三轮、p=0.004，十种子 30 万评分窗，逻辑错误率 1.16%；原表 1.14%。 限制：精确作者噪声电路未取得；未实现 CMDA、漂移条件和消融。批量摊销不是独立窗口响应。
+- [AGP 级联距离 3 码 CNOT 扩展矩形的恶性故障对矩阵能精确复现吗？](directions/qec/results/agp-threshold-20261219/metrics.json)：对抗性噪声下 7×7 恶性故障对矩阵 α_ij 全部 28 项与原文一致（A=35,235，无存储时 22,701），位置计数 18/142/575/487 全对。阈值公式给出 A'=36,107.93、A''=36,510.44、ε0=2.73894e-5（原文 2.739e-5），无存储时 4.18657e-5。 限制：退极化噪声加权矩阵 α_depol 与 |A_{π/4}> 制备矩阵 β_ij 尚未复现，保留部分复现。
 - [AlphaQubit 扩展数据图 2a 的三态读出](directions/qec/results/alpha-readout-20261215/metrics.json)：三态读出密度的 183 个折点全部吻合，图注先验下的后验有 833/1035 项吻合。 限制：泄漏先验改为 0.1% 时后验吻合，仅作诊断。图注为 0.5%，未确认作图配置。距离 3 的归档读数对应约 0.1348% 的等效先验。
 - [AlphaQubit 扩展数据图 2a 的三态先验](directions/qec/results/alpha-simplex-20261216/metrics.json)：同时满足全部读数要求泄漏先验为 0.09832% 至 0.10175%。图注 0.5% 只通过 833/1,035 项。 限制：图形约束无法确认作图参数，公开样本的等效先验 0.1348% 也不在区间内。
 - [AlphaQubit 第三方终轮标签](directions/qec/results/alpha-trajectory-20261215/metrics.json)：简化 d=3 电路的 36,864 条终轮标签与同一测量记录逐条吻合。 限制：该结论只适用于所测版本的终轮，未覆盖原论文训练。

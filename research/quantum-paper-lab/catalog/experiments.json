@@ -891,6 +891,13 @@
       "scope": "复算归档的两组 200 条轨迹，按共同种子重采样，比较第 16 步的偏移补偿及转冷设定。"
     },
     {
+      "id": "control-multipartite-cv",
+      "direction": "control",
+      "environment": ".venv",
+      "script": "scripts/multipartite_cv.py",
+      "scope": "复算连续变量多部位传态网络的优化保真度公式，对照图 1、2 的 12 条矢量曲线，并核对解析极限、极值与最优增益。"
+    },
+    {
       "id": "control-neutral-bath",
       "direction": "control",
       "environment": ".deps/bk98",
@@ -1838,6 +1845,13 @@
       "environment": "../control/.deps/bk98",
       "script": "scripts/zhou_ramsey.py",
       "scope": "按三种读出方式的公开布居各拟合 61 点，比较相干时间和失谐频率。"
+    },
+    {
+      "id": "qec-agp-threshold",
+      "direction": "qec",
+      "environment": ".venv",
+      "script": "scripts/agp_threshold.py",
+      "scope": "从 EPS 还原 Steane 编码器与 CNOT 1-exRec 电路，精确枚举对抗性噪声下的 7×7 恶性故障对矩阵并计算阈值。"
     },
     {
       "id": "qec-alpha-readout",

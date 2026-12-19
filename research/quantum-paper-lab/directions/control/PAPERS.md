@@ -1,11 +1,11 @@
 # 实验控制与自动优化：逐篇实现状态
 
-262 项运行记录；完整复现 4 篇。共享基线运行不代表论文方法已实现。
+263 项运行记录；完整复现 5 篇。共享基线运行不代表论文方法已实现。
 
 ![实验控制与自动优化的论文任务与评测路径](figures/papers.svg)
 
 由总仓库 scripts/render_catalog.py 生成；修改 catalog/papers.json 后重新生成。
-清单 SHA256：`945b6cab42fe35cdce0c9ca0770982be0b6afdd95f3c4c878e9f5b0e993472dc`
+清单 SHA256：`2c0e0306f9dbfa143cb3bdad5c93095665bd4adfd043d830b249b29e1424b80c`
 
 ## Reinforcement learning in cold atom experiments
 
@@ -1128,3 +1128,29 @@
 
 - [Physical Review A 67, 032305；2003-03-17 正式版](https://authors.library.caltech.edu/records/rfxj2-3k351)：式 (1)–(26)、图 1–8、第 III B–F 节噪声读数与第 III D 节实验参数估算。
 - [arXiv:quant-ph/0208051v1 源包（d65.tex 与 d65p2–d65p8.eps）](https://arxiv.org/src/quant-ph/0208051)：图 2–8 CorelDRAW 矢量顶点、线宽与坐标刻度。
+
+## Multipartite Entanglement for Continuous Variables: A Quantum Teleportation Network
+
+[论文](https://doi.org/10.1103/PhysRevLett.84.3482) · `doi:10.1103/PhysRevLett.84.3482`
+
+平台：单模压缩光、线性光学分束器与多体连续变量纠缠。材料：全文。收录：参考库。角色：method。
+
+当前状态：**论文复现已核对**。完整复现。图 1、2 共 12 条曲线 357 个矢量顶点最大差 1.15e-5；解析极限、最优增益与 N=27/30 极值结论全部吻合。
+
+运行记录：
+
+- [连续变量多部位纠缠传态网络的保真度曲线与极值能复现吗？](results/multipartite-cv-20261219/metrics.json)：图 1（N 个等压缩态）与图 2（单压缩态）共 12 条曲线、357 个矢量顶点全部吻合，最大绝对差 1.15e-5。r=0 时 F=1/2、无限压缩极限（1 与 1/√2）、最优辅助增益 g^(N) 以及 N=27 出现极值、N=30 极小值跌破 1/2 均复算成立。 限制：无。坐标按 EPS 刻度线标定，差值为 Mathematica EPS 四位小数舍入量级。
+
+可复用源码：
+
+- [SciPy](https://github.com/scipy/scipy)（可借用工具；许可：BSD-3-Clause）：用 brentq 求动量关联方差驻点核对最优辅助增益。
+
+可实现部分：复用高斯正交分量传播、Q 函数保真度公式与 Mathematica EPS 矢量曲线提取。
+
+缺少的条件：无。原文公式、图注和矢量曲线齐全。
+
+比较方式与限制：按式 (fidelity) 与单压缩态公式对照图 1、2 的 357 个矢量顶点，并核对解析极限与极值。详见 directions/control/MULTIPARTITE_CV_COMPARISON.md。
+
+来源与版本：
+
+- [arXiv:quant-ph/9906021v2 (2000-06-19)；PRL 84, 3482 (2000)](https://arxiv.org/src/quant-ph/9906021)：式 (BS)–(fidelity)、图 1、图 2 及 fig1.eps、fig2.eps。

@@ -9175,6 +9175,29 @@
         "noise-qec",
         "reproduction-methods"
       ]
+    },
+    {
+      "id": "multipartite-cv-comparison",
+      "path": "directions/control/MULTIPARTITE_CV_COMPARISON.md",
+      "title": "连续变量多部位纠缠与传态网络：保真度曲线与解析结论对照",
+      "category": "implementation",
+      "summary": "复算 N 方连续变量传态网络两图 12 条保真度曲线与最优增益、极值结论。",
+      "topic_ids": [
+        "kimble-lab",
+        "quantum-networks",
+        "quantum-squeezing"
+      ]
+    },
+    {
+      "id": "agp-threshold-comparison",
+      "path": "directions/qec/AGP_THRESHOLD_COMPARISON.md",
+      "title": "AGP 级联距离 3 码精度阈值：CNOT 扩展矩形恶性故障对枚举",
+      "category": "implementation",
+      "summary": "从 EPS 还原 Steane 容错电路，精确复现对抗性噪声下 28 项恶性故障对矩阵与 2.739e-5 阈值。",
+      "topic_ids": [
+        "noise-qec",
+        "reproduction-methods"
+      ]
     }
   ],
   "search_goal_groups": [
@@ -14888,6 +14911,14 @@
           "reason": "九种弱自对偶 CSS 码魔态蒸馏协议的首项系数与内码重量枚举完整复现。",
           "document_ids": [
             "hhpw-comparison"
+          ]
+        },
+        {
+          "catalog": "papers",
+          "id": "arxiv:quant-ph/0504218",
+          "reason": "级联 Steane 码对抗性噪声阈值 2.739e-5 的恶性故障对矩阵精确复现。",
+          "document_ids": [
+            "agp-threshold-comparison"
           ]
         }
       ]
@@ -23486,6 +23517,14 @@
           "catalog": "runs",
           "id": "control-bk-mesh",
           "reason": "复算式 (12) 保真度，从图 2a 推断网格并比较两图。以光子数限制和整个投影的高度界检验图 2b。"
+        },
+        {
+          "catalog": "papers",
+          "id": "doi:10.1103/PhysRevLett.84.3482",
+          "reason": "单压缩态经线性光学即可产生任意 N 方真纠缠并实现超越经典的任意两方传态，曲线与极值已完整复现。",
+          "document_ids": [
+            "multipartite-cv-comparison"
+          ]
         }
       ]
     },

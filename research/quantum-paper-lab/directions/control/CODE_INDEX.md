@@ -6815,6 +6815,62 @@ Cross-check our recomputed means against the previous comparison.csv.
 
 
 
+## [multipartite_cv.py](scripts/multipartite_cv.py)
+
+van Loock & Braunstein, PRL 84, 3482 (2000): CV multipartite teleportation network.
+
+### `fidelity_n(N, r)`
+
+Eq. (fidelity): N equally squeezed single-mode states.
+
+### `fidelity_one(N, r)`
+
+One squeezed state of squeezing r_1 and N-1 vacua.
+
+### `optimal_gain(N, r)`
+
+
+
+### `optimal_gain_one(N, r)`
+
+
+
+### `momentum_variance(N, r, g)`
+
+Eq. (corr3): variance of p_k + p_l + g * sum_{j != k,l} p_j.
+
+### `db_to_r(db)`
+
+
+
+### `r_to_db(r)`
+
+
+
+### `write_table(path, rows)`
+
+
+
+### `extract_reference(archive)`
+
+Extract the 12 Mathematica EPS polylines from quant-ph/9906021v2.
+
+### `load_reference()`
+
+
+
+### `extrema(N)`
+
+Locate interior local maximum and minimum of F_opt(r) for N parties.
+
+### `run(output, source=None)`
+
+
+
+### `plot(path)`
+
+
+
 ## [neutral_bath.py](scripts/neutral_bath.py)
 
 Finite optical modes for the static branches of Duan, Wang & Kimble Fig. 3.

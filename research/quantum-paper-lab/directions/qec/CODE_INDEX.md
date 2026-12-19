@@ -6,6 +6,82 @@
 
 [方向说明](README.md) · [论文清单](PAPERS.md) · [运行记录](RESULTS.md)
 
+## [agp_threshold.py](scripts/agp_threshold.py)
+
+AGP (arXiv:quant-ph/0504218v3, QIC 6, 2006), Sec. V.C: Steane CNOT 1-exRec malignant pairs.
+
+### `par(x)`
+
+
+
+### `syn(m)`
+
+
+
+### `build_ops()`
+
+Return the 575 locations of the CNOT 1-exRec as (type, block, qubit, block2, qubit2).
+
+### `build_ops.op(k, a, i, b=None, j=None)`
+
+
+
+### `build_ops.trans(a, b)`
+
+
+
+### `build_ops.ec(e)`
+
+
+
+### `trace(idx, z, f)`
+
+
+
+### `trace.read(e)`
+
+
+
+### `effects(idx, z)`
+
+
+
+### `fails(a, b)`
+
+
+
+### `threshold(A, B, C, power=8)`
+
+Eqs. (better-threshold) and Sec. V.C: A', A'' and epsilon_0 = 1/A''.
+
+### `enumerate_adversarial(storage=True)`
+
+
+
+### `pauli_options(idx)`
+
+Yield (prob_weight, x_trace, z_trace) for non-identity Pauli faults at a location.
+
+### `output_bad(x1, x2, z1, z2)`
+
+
+
+### `enumerate_depolarizing(storage=True)`
+
+
+
+### `write_table(path, rows)`
+
+
+
+### `run(output)`
+
+
+
+### `plot(path)`
+
+
+
 ## [alpha_prior.py](scripts/alpha_prior.py)
 
 Check two leakage priors against paired observations, independently of the PDF.

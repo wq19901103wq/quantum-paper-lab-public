@@ -1,0 +1,63 @@
+{
+  "experiment": {
+    "id": "control-multipartite-cv",
+    "direction": "control",
+    "environment": ".venv",
+    "script": "scripts/multipartite_cv.py",
+    "scope": "复算连续变量多部位传态网络的优化保真度公式，对照图 1、2 的 12 条矢量曲线，并核对解析极限、极值与最优增益。"
+  },
+  "date": "2026-12-19",
+  "status": "passed",
+  "status_scope": "execution",
+  "exit_code": 0,
+  "paper_id": "doi:10.1103/PhysRevLett.84.3482",
+  "paper_reproduced": true,
+  "scope": "复算连续变量多部位传态网络的优化保真度公式，对照图 1、2 的 12 条矢量曲线，并核对解析极限、极值与最优增益。",
+  "result": "图 1（N 个等压缩态）与图 2（单压缩态）共 12 条曲线、357 个矢量顶点全部吻合，最大绝对差 1.15e-5。r=0 时 F=1/2、无限压缩极限（1 与 1/√2）、最优辅助增益 g^(N) 以及 N=27 出现极值、N=30 极小值跌破 1/2 均复算成立。",
+  "limitations": "无。坐标按 EPS 刻度线标定，差值为 Mathematica EPS 四位小数舍入量级。",
+  "python": "3.11.15",
+  "dependencies": "NumPy 1.26.4, SciPy 1.12.0, Matplotlib 3.7.2.",
+  "command": [
+    ".venv/bin/python",
+    "-B",
+    "scripts/multipartite_cv.py",
+    "--output",
+    "results/multipartite-cv-20261219/metrics.json",
+    "--plot"
+  ],
+  "source_replay": [
+    ".venv/bin/python",
+    "-B",
+    "scripts/multipartite_cv.py",
+    "--source",
+    "9906021.tar.gz",
+    "--output",
+    "replay/multipartite-cv/metrics.json"
+  ],
+  "test_command": [
+    ".venv/bin/python",
+    "-B",
+    "-m",
+    "unittest",
+    "discover",
+    "-s",
+    "tests",
+    "-p",
+    "test_multipartite_cv.py"
+  ],
+  "reproduction_guide": "MULTIPARTITE_CV_COMPARISON.md",
+  "sha256": {
+    "scripts/multipartite_cv.py": "714a7705627cbde458167f941650b3a8422e5e6e6be526fc736bbbf3917b00a6",
+    "tests/test_multipartite_cv.py": "9205b80698f03fd191c0023dadfbc89661fa229d73a9af8ef9e1bc8ace9d6827",
+    "results/multipartite-cv-20261219/protocol.md": "8cca8f302458faf03adcf74317b406efb96263db788c34ec08660c5e86b83c11",
+    "results/multipartite-cv-20261219/metrics.json": "2540709bda30b5507094e0f2956e123d365293effcf44a6fce7d13b8d2f88e6c",
+    "results/multipartite-cv-20261219/comparison.csv": "3a9409613d66019e839ae28e7b9819bd204328cdb8b5c6e992ca51edc5613f3d",
+    "results/multipartite-cv-20261219/curves.csv": "998d0d8d57354fd8cbdb9e5eaaf0d2add70f2283e75acdf0ce1f8e3d95b1245e",
+    "results/multipartite-cv-20261219/comparison.png": "b9b2e870b0b6362b4cb48594e0c4979061b6d638726035452e4d35db68c79e26",
+    "results/multipartite-cv-20261219/reference.csv": "7bf465df35cb12457c0132cef0ade54f44b150635a366c7bc7de234022f2e8f1"
+  },
+  "result_kind": "simulation",
+  "sources_sha256": {
+    "9906021.tar.gz": "d25e2c9534dc5ef5c03e8dfcbe855a8af2bbaa11a562ef626fb805eca520f103"
+  }
+}

@@ -6613,6 +6613,109 @@
         "observed_metrics": "未舍入枚举 C 为 45, 35, 35, 7272, 1411, 3888, 2541, 1428, 48645；两位有效数字 9/9 吻合。Steane 纯态模拟在统计误差内符合 35ε³ 及亚主导项。",
         "remaining_differences": "协议 20 的 [[16,2,4]] 附加稳定子为推断设置，作者未确认；未舍入值与两位有效数字印数的差值保留在 comparison.csv。"
       }
+    },
+    {
+      "id": "doi:10.1103/PhysRevLett.84.3482",
+      "title": "Multipartite Entanglement for Continuous Variables: A Quantum Teleportation Network",
+      "authors": [
+        "P. van Loock",
+        "Samuel L. Braunstein"
+      ],
+      "paper_url": "https://doi.org/10.1103/PhysRevLett.84.3482",
+      "reading_url": "https://arxiv.org/abs/quant-ph/9906021",
+      "reading_version": "Physical Review Letters 84, 3482–3485；2000-04-10 正式版（arXiv:quant-ph/9906021v2）",
+      "direction": "control",
+      "platform": "单模压缩光、线性光学分束器与多体连续变量纠缠",
+      "role": "method",
+      "collection_status": "reference",
+      "reading_scope": "fulltext",
+      "implementation_status": "reproduced",
+      "paper_reproduced": true,
+      "code": [
+        {
+          "project_id": "scipy",
+          "relationship": "tool",
+          "reason": "用 brentq 求动量关联方差驻点核对最优辅助增益。",
+          "source_url": "https://github.com/scipy/scipy",
+          "code_url": "https://github.com/scipy/scipy"
+        }
+      ],
+      "author_code_status": "not_confirmed",
+      "reusable_part": "复用高斯正交分量传播、Q 函数保真度公式与 Mathematica EPS 矢量曲线提取。",
+      "missing_conditions": "无。原文公式、图注和矢量曲线齐全。",
+      "comparison_notes": "按式 (fidelity) 与单压缩态公式对照图 1、2 的 357 个矢量顶点，并核对解析极限与极值。详见 directions/control/MULTIPARTITE_CV_COMPARISON.md。",
+      "sources": [
+        {
+          "id": "arxiv-quant-ph-9906021v2",
+          "type": "preprint-source",
+          "url": "https://arxiv.org/src/quant-ph/9906021",
+          "version": "arXiv:quant-ph/9906021v2 (2000-06-19)；PRL 84, 3482 (2000)",
+          "location": "式 (BS)–(fidelity)、图 1、图 2 及 fig1.eps、fig2.eps。"
+        }
+      ],
+      "document_ids": [
+        "multipartite-cv-comparison"
+      ],
+      "experiments": [
+        "control-multipartite-cv"
+      ],
+      "implementation_summary": "完整复现。图 1、2 共 12 条曲线 357 个矢量顶点最大差 1.15e-5；解析极限、最优增益与 N=27/30 极值结论全部吻合。",
+      "reproduction_validation": {
+        "paper_version": "Physical Review Letters 84, 3482–3485 (2000)；arXiv:quant-ph/9906021v2",
+        "data_split": "固定解析公式，无训练、抽样或选模。",
+        "protocol": "详见 directions/control/results/multipartite-cv-20261219/protocol.md。",
+        "reported_metrics": "图 1（N=2,3,4,8,20,50 等压缩态）与图 2（单压缩态）保真度曲线、零压缩与无限压缩极限、最优增益 g^(N) 及 N=27/30 极值行为。",
+        "observed_metrics": "12 条曲线 357 点 RMSE 1.6e-6 至 5.1e-6，最大绝对差 1.15e-5；N=27 极小 0.502704，N=30 极小 0.499850。",
+        "remaining_differences": "仅 EPS 四位小数坐标舍入量级差异。"
+      }
+    },
+    {
+      "id": "arxiv:quant-ph/0504218",
+      "title": "Quantum Accuracy Threshold for Concatenated Distance-3 Codes",
+      "authors": [
+        "Panos Aliferis",
+        "Daniel Gottesman",
+        "John Preskill"
+      ],
+      "paper_url": "https://doi.org/10.26421/QIC6.2-1",
+      "reading_url": "https://arxiv.org/abs/quant-ph/0504218",
+      "reading_version": "arXiv:quant-ph/0504218v3；Quantum Information & Computation 6, 97–165 (2006)",
+      "direction": "qec",
+      "platform": "Steane [[7,1,3]] 码、容错扩展矩形与阈值定理",
+      "role": "method",
+      "collection_status": "reference",
+      "reading_scope": "fulltext",
+      "implementation_status": "reference_run",
+      "paper_reproduced": false,
+      "code": [],
+      "author_code_status": "not_confirmed",
+      "reusable_part": "复用 Steane 编码器 EPS 还原与 CSS 线性 Pauli 传播枚举。",
+      "missing_conditions": "退极化噪声加权矩阵 α_depol 与 |A_{π/4}> 制备矩阵 β_ij 尚未复现。",
+      "comparison_notes": "精确枚举 CNOT 1-exRec 的对抗性恶性故障对矩阵 α_ij 与阈值。详见 directions/qec/AGP_THRESHOLD_COMPARISON.md。",
+      "sources": [
+        {
+          "id": "arxiv-quant-ph-0504218v3",
+          "type": "preprint",
+          "url": "https://arxiv.org/pdf/quant-ph/0504218",
+          "version": "arXiv:quant-ph/0504218v3 (2005-10-21)；QIC 6, 97–165 (2006)",
+          "location": "第 IV B 节式 (better-threshold)、第 V C 节矩阵 α_ij、β_ij 与阈值 2.739e-5，图 4–8 EPS。"
+        }
+      ],
+      "document_ids": [
+        "agp-threshold-comparison"
+      ],
+      "experiments": [
+        "qec-agp-threshold"
+      ],
+      "implementation_summary": "部分复现。对抗性噪声下 7×7 恶性故障对矩阵 28/28 项精确吻合（A=35,235，无存储 22,701），阈值 2.73894e-5 吻合；退极化矩阵与 β_ij 未复现。",
+      "reproduction_validation": {
+        "paper_version": "arXiv:quant-ph/0504218v3；QIC 6, 97–165 (2006)",
+        "data_split": "固定电路与故障模型，无训练。",
+        "protocol": "详见 directions/qec/results/agp-threshold-20261219/protocol.md。",
+        "reported_metrics": "第 V C 节 α_ij 矩阵（总和 35,235；无存储 22,701）与阈值 ε0≥2.739e-5（定理 3 为 2.73e-5）。",
+        "observed_metrics": "28/28 项矩阵一致，ε0=2.73894e-5；无存储时 A=22,701，ε0=4.18657e-5。",
+        "remaining_differences": "退极化噪声加权矩阵与 |A_{π/4}> 制备矩阵 β_ij 未复现。"
+      }
     }
   ]
 }

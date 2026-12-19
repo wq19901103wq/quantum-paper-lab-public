@@ -1,0 +1,53 @@
+{
+  "experiment": {
+    "id": "qec-agp-threshold",
+    "direction": "qec",
+    "environment": ".venv",
+    "script": "scripts/agp_threshold.py",
+    "scope": "从 EPS 还原 Steane 编码器与 CNOT 1-exRec 电路，精确枚举对抗性噪声下的 7×7 恶性故障对矩阵并计算阈值。"
+  },
+  "date": "2026-12-19",
+  "status": "passed",
+  "status_scope": "execution",
+  "exit_code": 0,
+  "paper_id": "arxiv:quant-ph/0504218",
+  "paper_reproduced": false,
+  "scope": "从 EPS 还原 Steane 编码器与 CNOT 1-exRec 电路，精确枚举对抗性噪声下的 7×7 恶性故障对矩阵并计算阈值。",
+  "result": "对抗性噪声下 7×7 恶性故障对矩阵 α_ij 全部 28 项与原文一致（A=35,235，无存储时 22,701），位置计数 18/142/575/487 全对。阈值公式给出 A'=36,107.93、A''=36,510.44、ε0=2.73894e-5（原文 2.739e-5），无存储时 4.18657e-5。",
+  "limitations": "退极化噪声加权矩阵 α_depol 与 |A_{π/4}> 制备矩阵 β_ij 尚未复现，保留部分复现。",
+  "python": "3.11.15",
+  "dependencies": "Python 3.11 标准库；Matplotlib 3.7.2（绘图）。",
+  "command": [
+    ".venv/bin/python",
+    "-B",
+    "scripts/agp_threshold.py",
+    "--output",
+    "results/agp-threshold-20261219/metrics.json",
+    "--plot"
+  ],
+  "test_command": [
+    ".venv/bin/python",
+    "-B",
+    "-m",
+    "unittest",
+    "discover",
+    "-s",
+    "tests",
+    "-p",
+    "test_agp_threshold.py"
+  ],
+  "reproduction_guide": "AGP_THRESHOLD_COMPARISON.md",
+  "sha256": {
+    "scripts/agp_threshold.py": "cd56b36e7d884a737c1a29b9fa83111bf438c6fe6c285ff2446026609f58f129",
+    "tests/test_agp_threshold.py": "25d7426485b2f2f4e90a52a1636864d614c18a1e665337afeb720bedfc245a78",
+    "results/agp-threshold-20261219/protocol.md": "2e9de73f257d52768a74ac0016ed655c00efad44428845b9f51e1a9002ff7b38",
+    "results/agp-threshold-20261219/metrics.json": "22be1d69937db3b8ca3732137cc75b92f775e8f7d852ed4dd0a01e0bf635021d",
+    "results/agp-threshold-20261219/comparison.csv": "bc3d7f6062f8f9a050a2a5e7ae516ea03d10389ddf2d12ffe4b12fc5440a3a6e",
+    "results/agp-threshold-20261219/matrices.csv": "c38b873b8f897b4cd68f9ca3721a1adcfc07c8ea35df4d6d12fe08c303ccdca6",
+    "results/agp-threshold-20261219/comparison.png": "5f8a547a5a3ea39ae573f786cd89d44e9a71e5e05791368eb8f3d2bb0c6ce554"
+  },
+  "result_kind": "simulation",
+  "sources_sha256": {
+    "quant-ph_0504218.tar.gz": "87a715c4eb067bb53384e4531af8df19cd314b0bd2c2423e932f44efa5cb6aa8"
+  }
+}

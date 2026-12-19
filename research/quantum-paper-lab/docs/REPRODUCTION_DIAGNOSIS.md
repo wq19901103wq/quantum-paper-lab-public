@@ -2012,3 +2012,11 @@ van Loock 图 5、6 同档共用一个泵浦。先分别算两个阈值区间可
 2026 年 12 月 19 日，[HHPW 低空间开销魔态蒸馏](../directions/qec/HHPW_COMPARISON.md)。**完整复现（协议 20 含推断设置，作者未确认）。** 在 $H=TZT^\dagger$ 测量电路中，$T$ 与 $T^\dagger$ 层各有一个 $Y$ 错误落在同一物理比特上时，数据端 $Y^2=I$ 不留残余错误，但第一个错误传播到控制-$Z$ 会翻转测量辅助比特。若输入魔态本身有错，这一对错误恰好掩盖输入错误，是 Steane 协议三次项 $35=7\times4+7$ 中不可漏掉的 7 种模式。同理，用 $H=T^\dagger Z T$ 反序搭建电路会把无错误时的接受率压到 0.25；按原文 $H=TZT^\dagger$ 应先加 $T^\dagger$、再加控制-$Z$、最后加 $T$。
 
 均匀角度模型 $\epsilon_{\rm in}=\frac12-\frac{\sin\theta}{2\theta}$ 避免了对 $10^{-10}$ 量级输出错误做 $10^{10}$ 次采样的问题。对 8 量子比特 Steane 电路按批次做态矢量模拟，每点 20,000 次只需约 0.8 秒，所得比值随 $\epsilon_{\rm in}\to0$ 收敛到 1，并沿亚主导项 $+105\epsilon_{\rm in}$ 上升。附录未逐行列出的 `[[16,2,4]]` 附加校验按逻辑对代表元补定，单独标明为推断设置。 [判据](../directions/qec/results/hhpw-protocols-20261219/protocol.md) · [逐项差值](../directions/qec/results/hhpw-protocols-20261219/comparison.csv)
+
+### 用误差传播矩阵复算容错阈值：先还原编码器时间步，再分离 X/Z 分量
+
+2026 年 12 月 19 日，[AGP 级联距离 3 码阈值](../directions/qec/AGP_THRESHOLD_COMPARISON.md)（部分复现）与[van Loock 与 Braunstein 多部位传态网络](../directions/control/MULTIPARTITE_CV_COMPARISON.md)（完整复现）。
+
+**AGP 阈值枚举。** dvips 生成的 XY-pic EPS 可直接按纵坐标还原 7 条量子线，按横坐标还原时间步。Steane 编码器的 18 个位置是 7 个制备（第 5 比特延迟一步）、9 个 CNOT 和 2 个等待；漏掉延迟制备或把验证 CNOT 放到编码器循环外，会使每个 1-EC 从 142 个位置错成 97 或 121 个。对抗性噪声下，同一前级 1-EC 内的故障对按原文直接判为良性；验证辅助块是否通过取决于综合征与逻辑本征值是否同时正确。利用 CSS 电路 X、Z 分量独立传播，先预计算单故障的 7 元组效应，再用异或组合两故障，可在数秒内精确枚举 575 个位置的全部 165,025 对，得到与原文完全一致的 35,235（无存储时 22,701）。退极化加权枚举还需核对制备/测量故障的 Pauli 权重约定，暂保留部分复现。
+
+**多部位传态曲线标定。** Mathematica EPS 的边框左下角不一定是第一个刻度值。van Loock 与 Braunstein 图 1 的纵轴 0.4 刻度在 y=77.971 pt，而底边框在 y=73.3961 pt；若误把边框当 0.4，所有曲线会出现约 +0.0082 的系统偏差。按相邻两个主刻度线标定后，两图 12 条曲线 357 个顶点全部在 $1.15\times10^{-5}$ 内吻合。 [AGP 判据](../directions/qec/results/agp-threshold-20261219/protocol.md) · [多部位传态判据](../directions/control/results/multipartite-cv-20261219/protocol.md)
