@@ -8998,6 +8998,30 @@
         "noise-qec",
         "reproduction-methods"
       ]
+    },
+    {
+      "id": "bdsw-first-hit-comparison",
+      "path": "directions/qec/BDSW_FIRST_HIT_COMPARISON.md",
+      "title": "BDSW 五对纠错搜索为什么会越跑越短",
+      "category": "implementation",
+      "summary": "按式 (74) 精确枚举五对逐门搜索到 11 步的首次成功概率，分别计算两种排序选中论文成本的概率。",
+      "topic_ids": [
+        "noise-qec",
+        "reproduction-methods"
+      ]
+    },
+    {
+      "id": "broadband-pump-comparison",
+      "path": "directions/control/BROADBAND_PUMP_COMPARISON.md",
+      "title": "图 5 和图 6 能用同一档泵浦解释吗？",
+      "category": "implementation",
+      "summary": "按宽带传态图 5、6 的带宽和峰值反解泵浦区间，比较两图同档的四项约束。",
+      "topic_ids": [
+        "kimble-lab",
+        "quantum-networks",
+        "reproduction-methods",
+        "quantum-squeezing"
+      ]
     }
   ],
   "search_goal_groups": [
@@ -13215,7 +13239,8 @@
         "shor-nodes-comparison",
         "fern-equal-axes-comparison",
         "sivak-sensitivity-comparison",
-        "sivak-fig5c-settings"
+        "sivak-fig5c-settings",
+        "bdsw-first-hit-comparison"
       ],
       "relations": [
         {
@@ -14662,6 +14687,11 @@
           "catalog": "runs",
           "id": "qec-sivak-sensitivity",
           "reason": "用两批小 P 训练和已有 P=30 轨迹对照图 5c，按倒数坐标和式 (8) 分别比较学习速度。"
+        },
+        {
+          "catalog": "runs",
+          "id": "qec-bdsw-first-hit",
+          "reason": "按式 (74) 精确枚举五对逐门搜索到 11 步的首次成功概率，分别计算两种排序选中论文成本的概率。"
         }
       ]
     },
@@ -16654,7 +16684,9 @@
         "w-phases-comparison",
         "qnd-scales-comparison",
         "sivak-sensitivity-comparison",
-        "sivak-fig5c-settings"
+        "sivak-fig5c-settings",
+        "bdsw-first-hit-comparison",
+        "broadband-pump-comparison"
       ],
       "relations": [
         {
@@ -19061,6 +19093,16 @@
           "catalog": "runs",
           "id": "qec-sivak-sensitivity",
           "reason": "用两批小 P 训练和已有 P=30 轨迹对照图 5c，按倒数坐标和式 (8) 分别比较学习速度。"
+        },
+        {
+          "catalog": "runs",
+          "id": "qec-bdsw-first-hit",
+          "reason": "按式 (74) 精确枚举五对逐门搜索到 11 步的首次成功概率，分别计算两种排序选中论文成本的概率。"
+        },
+        {
+          "catalog": "runs",
+          "id": "control-broadband-pump",
+          "reason": "按宽带传态图 5、6 的带宽和峰值反解泵浦区间，比较两图同档的四项约束。"
         }
       ]
     },
@@ -19732,7 +19774,8 @@
         "dense-fock-comparison",
         "zhang-pump-model-comparison",
         "w-phases-comparison",
-        "qnd-scales-comparison"
+        "qnd-scales-comparison",
+        "broadband-pump-comparison"
       ],
       "relations": [
         {
@@ -22076,6 +22119,11 @@
           "catalog": "runs",
           "id": "control-qnd-scales",
           "reason": "复算 Kimble 等图 4 源图的六条曲线，用相邻割线斜率比检验固定角虚线的横纵对数坐标能否单独缩放。"
+        },
+        {
+          "catalog": "runs",
+          "id": "control-broadband-pump",
+          "reason": "按宽带传态图 5、6 的带宽和峰值反解泵浦区间，比较两图同档的四项约束。"
         }
       ]
     },
@@ -22486,7 +22534,8 @@
         "cpf-reservoir-comparison",
         "dense-fock-comparison",
         "zhang-pump-model-comparison",
-        "w-phases-comparison"
+        "w-phases-comparison",
+        "broadband-pump-comparison"
       ],
       "relations": [
         {
@@ -23103,6 +23152,11 @@
           "catalog": "runs",
           "id": "control-w-phases",
           "reason": "按图 10–12 的三类分割比较同相和允许反相的最小方差，核对损耗与非正交投影的归一规则。"
+        },
+        {
+          "catalog": "runs",
+          "id": "control-broadband-pump",
+          "reason": "按宽带传态图 5、6 的带宽和峰值反解泵浦区间，比较两图同档的四项约束。"
         }
       ]
     },
@@ -23535,7 +23589,8 @@
         "qnd-journal-comparison",
         "dense-fock-comparison",
         "takeno-ideal-comparison",
-        "qnd-scales-comparison"
+        "qnd-scales-comparison",
+        "broadband-pump-comparison"
       ],
       "relations": [
         {
@@ -23832,6 +23887,11 @@
           "catalog": "runs",
           "id": "control-qnd-scales",
           "reason": "复算 Kimble 等图 4 源图的六条曲线，用相邻割线斜率比检验固定角虚线的横纵对数坐标能否单独缩放。"
+        },
+        {
+          "catalog": "runs",
+          "id": "control-broadband-pump",
+          "reason": "按宽带传态图 5、6 的带宽和峰值反解泵浦区间，比较两图同档的四项约束。"
         }
       ]
     },
@@ -29685,7 +29745,8 @@
         "broadband-network-comparison",
         "broadband-modes-comparison",
         "broadband-window-comparison",
-        "broadband-scaling-comparison"
+        "broadband-scaling-comparison",
+        "broadband-pump-comparison"
       ],
       "related_source_ids": [
         "kimble-author-feed"
@@ -37106,7 +37167,8 @@
         "bdsw-direct-comparison",
         "bdsw-sequential-comparison",
         "bdsw-collisions-comparison",
-        "bdsw-optimal-recovery-comparison"
+        "bdsw-optimal-recovery-comparison",
+        "bdsw-first-hit-comparison"
       ],
       "version": "arXiv:quant-ph/9604024v2，1996-08-08",
       "reading_level": "selected-sections",

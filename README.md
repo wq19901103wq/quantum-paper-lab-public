@@ -16,7 +16,7 @@
 
 五个方向共登记 [70 篇论文](research/quantum-paper-lab/PAPERS.md)，**42 篇有仿真复现成果，其中 7 篇整篇达标、35 篇部分复现**。整篇达标要求模型、方法、基线、训练预算和结果选取规则与原文一致。部分复现按论文去重，下表的 34 篇加上单列的 [Sivak 等的图 5c](#图-5c-的规模效应)，每篇只算一次。公开实验数据的离线重算另列。
 
-历史运行记录覆盖 65 篇论文，包含整篇达标的 7 篇、运行了参考实现的 38 篇、跑通部分作者工程的 15 篇和跑通配套基线的 5 篇。其余 3 篇还缺实现条件，2 篇是背景或综述。可查阅 [760 条运行记录](research/quantum-paper-lab/catalog/runs.json)、[复算示例](research/quantum-paper-lab/docs/REPRODUCTION_DIAGNOSIS.md)和[外部依赖说明](SYNC_SCOPE.md)。
+历史运行记录覆盖 65 篇论文，包含整篇达标的 7 篇、运行了参考实现的 38 篇、跑通部分作者工程的 15 篇和跑通配套基线的 5 篇。其余 3 篇还缺实现条件，2 篇是背景或综述。可查阅 [762 条运行记录](research/quantum-paper-lab/catalog/runs.json)、[复算示例](research/quantum-paper-lab/docs/REPRODUCTION_DIAGNOSIS.md)和[外部依赖说明](SYNC_SCOPE.md)。
 
 ### 整篇仿真达标
 
@@ -105,6 +105,8 @@
 ### 学习速度、重排时间与占据方差
 
 - [Sivak 图 5c 的小参数训练](research/quantum-paper-lab/directions/qec/SIVAK_SENSITIVITY_COMPARISON.md)。码距 3、5、7 下，先导训练每门 1、10 个参数的学习速度分别比图 5c 红线低 29.85%、29.75%，沿用的 30 参数组低 1.28%。
+- [BDSW 五对纠错搜索为什么会越跑越短](research/quantum-paper-lab/directions/qec/BDSW_FIRST_HIT_COMPARISON.md)。第 6.3 节最短电路为 11 步、6 个 BXOR。长批预计出现 53.73 次该成本，已有记录中出现 60 次，最终选中 9 步、6 个 BXOR，差 −2 步、0 个 BXOR。
+- [图 5 和图 6 能用同一档泵浦解释吗？](research/quantum-paper-lab/directions/control/BROADBAND_PUMP_COMPARISON.md)。图 5、6 按标称泵浦通过 10/10 个峰值和 1/10 个连续带宽。允许同档共用一个未舍入的泵浦时，前三档相容，0.6 和 1 两档无解。
 - [Sivak 图 5c 的筛选阈值与规模效应](research/quantum-paper-lab/directions/qec/SIVAK_TRANSFER_COMPARISON.md)固定在第 220–330 轮时，按式 (8) 重算的原图学习速度下降 5.536%，本地下降 4.780%，相差 +0.756 个百分点。
 - [AtomMovr 图 3 与表 1 的三种算法排序](research/quantum-paper-lab/directions/rearrangement/ATOMMOVR_ORDER_COMPARISON.md)三种算法的标度指数为 1.46303、1.25097 和 0.84779，分别比表 1 高 0.01303、低 0.00903 和高 0.00779。2,000 次配对重抽样中排序均未变。
 - [Winklmann 图 6、7、10 的成像方差](research/quantum-paper-lab/directions/imaging-readout/DETECTION_EXCESS_COMPARISON.md)81×81 窗口下的空位方差可以用同一常数校正，但要同时解释占据方差，最小偏差仍达原图半线宽的 2.213 倍。

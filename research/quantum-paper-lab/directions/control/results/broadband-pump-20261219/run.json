@@ -1,0 +1,47 @@
+{
+  "experiment": {
+    "id": "control-broadband-pump",
+    "direction": "control",
+    "environment": ".deps/bk98",
+    "script": "scripts/broadband_pump.py",
+    "scope": "按宽带传态图 5、6 的带宽和峰值反解泵浦区间，比较两图同档的四项约束。"
+  },
+  "date": "2026-12-19",
+  "status": "passed",
+  "status_scope": "execution",
+  "exit_code": 0,
+  "paper_id": "doi:10.1103/PhysRevA.62.022309",
+  "paper_reproduced": false,
+  "scope": "按宽带传态图 5、6 的带宽和峰值反解泵浦区间，比较两图同档的四项约束。",
+  "result": "图 5、6 按标称泵浦通过 10/10 个峰值和 1/10 个连续带宽。允许同档共用一个未舍入的泵浦时，前三档相容，0.6 和 1 两档无解。",
+  "limitations": "未舍入泵浦仅用于判断印数是否相容。原图取点规则未知，装置参数的换算差异仍在。",
+  "python": "3.11.15",
+  "dependencies": "Python standard library",
+  "command": [
+    "python3",
+    "-B",
+    "scripts/broadband_pump.py",
+    "--output",
+    "replay/broadband-pump/metrics.json"
+  ],
+  "test_command": [
+    "python3",
+    "-B",
+    "-m",
+    "unittest",
+    "discover",
+    "-s",
+    "tests",
+    "-p",
+    "test_broadband_pump.py"
+  ],
+  "reproduction_guide": "BROADBAND_PUMP_COMPARISON.md",
+  "sha256": {
+    "scripts/broadband_pump.py": "fbb3e80ebad75825d11643572daa56a49f782408407589c29d17efa1d1f40203",
+    "tests/test_broadband_pump.py": "1d5233214ab3e395abe744776203bc5e80de46f2703676c53008d01ecdc15fa6",
+    "results/broadband-pump-20261219/comparison.csv": "43a2722103d06cb14c5a2ae09acae943a9e733f77eb9af451d80ac6301a93832",
+    "results/broadband-pump-20261219/metrics.json": "e852ab63753fa2febd60c1ef3927684506179a910134a400045d3cb505eafc53",
+    "results/broadband-pump-20261219/protocol.md": "e5be7977e4aad77d95adc4a9dbe14e2844fc4c5e3b647be222eb3520dea15361",
+    "results/broadband-20261214/text.csv": "9db9dfdfcc9cbed9de2d290a4aeb47f4e8f461624f82d830a36148ea8ebf4da5"
+  }
+}

@@ -1735,6 +1735,46 @@ scattering phase rotates outputs, so X/P use |G|, |h|.
 
 
 
+## [broadband_pump.py](scripts/broadband_pump.py)
+
+Invert rounded Fig. 5/6 bandwidth and peak values to pump intervals.
+
+### `fidelity(figure, epsilon, omega)`
+
+
+
+### `peak(figure, epsilon)`
+
+
+
+### `bandwidth(figure, epsilon)`
+
+
+
+### `inverse(function, target)`
+
+
+
+### `tolerance(metric, printed)`
+
+
+
+### `interval(figure, metric, printed)`
+
+
+
+### `intersect(intervals)`
+
+
+
+### `run()`
+
+
+
+### `main()`
+
+
+
 ## [broadband_scaling.py](scripts/broadband_scaling.py)
 
 Offline cavity linewidth and teleportation comparison for quant-ph/9902030v2.

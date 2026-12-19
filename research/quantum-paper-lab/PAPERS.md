@@ -1,6 +1,6 @@
 # 逐篇实现清单
 
-共 70 篇，760 项运行记录（含本地模拟与分析）；完整复现 7 篇。
+共 70 篇，762 项运行记录（含本地模拟与分析）；完整复现 7 篇。
 
 查跨方向的论文、方法和原文，可打开 [AI × 量子计算逐篇书目](docs/AI_QUANTUM_PAPERS.md)。本表按实现登记统计。
 
@@ -12,8 +12,8 @@
 | --- | ---: | --- |
 | [原子重排](directions/rearrangement/PAPERS.md) | 10 | 92 项运行记录；完整复现 0 篇 |
 | [成像、光镊生成与读出](directions/imaging-readout/PAPERS.md) | 7 | 48 项运行记录；完整复现 0 篇 |
-| [实验控制与自动优化](directions/control/PAPERS.md) | 28 | 255 项运行记录；完整复现 2 篇 |
-| [纠错与神经解码](directions/qec/PAPERS.md) | 23 | 352 项运行记录；完整复现 5 篇 |
+| [实验控制与自动优化](directions/control/PAPERS.md) | 28 | 256 项运行记录；完整复现 2 篇 |
+| [纠错与神经解码](directions/qec/PAPERS.md) | 23 | 353 项运行记录；完整复现 5 篇 |
 | [编译与调度](directions/compilation/PAPERS.md) | 2 | 13 项运行记录；完整复现 0 篇 |
 
 状态分布：
@@ -80,6 +80,7 @@
 - [宽带传态的采样与频率换算](directions/control/results/broadband-grid-20261215/metrics.json)：连续解仅 1/10 项与正文一致，原图能读出 7 项。式 (62) 得 0.50127，原文为 0.56。 限制：能同时符合 10 项的固定步长在 0.1 附近，原图无法确认该规则。
 - [宽带传态图 5、6 的频率间隔与计宽方法](directions/control/results/broadband-modes-20261216/metrics.json)：间隔 0.1 时，整数模式两端跨度与单侧截到一位小数后翻倍均通过 10/10，按模式数计宽为 0/10。 限制：原图顶点并非直接取自这个均匀网格，无法区分作者用的是截断还是离散采样。
 - [宽带传态图 6 的四模噪声](directions/control/results/broadband-network-20261216/metrics.json)：398 个量子曲线点、25 个经典点和 5 个峰值均吻合。 限制：连续带宽仍只通过 1/5 项。
+- [图 5 和图 6 能用同一档泵浦解释吗？](directions/control/results/broadband-pump-20261219/metrics.json)：图 5、6 按标称泵浦通过 10/10 个峰值和 1/10 个连续带宽。允许同档共用一个未舍入的泵浦时，前三档相容，0.6 和 1 两档无解。 限制：未舍入泵浦仅用于判断印数是否相容。原图取点规则未知，装置参数的换算差异仍在。
 - [宽带传态的腔线宽与装置参数](directions/control/results/broadband-scaling-20261218/metrics.json)：三图通过 1,049/1,049 点。实测精细度给出 ω=0.501266，同时符合正文三种读数须在 0.558531 至 0.560445 之间。 限制：连续带宽通过 1/10。原文未给离散步长，未取得所引实验的精细度测量细节和未舍入参数。周期腔响应仅为补充诊断。
 - [van Loock 等图 5、6 的带宽阈值](directions/control/results/broadband-threshold-20261216/metrics.json)：连续模型的共同阈值即使取最优，最大误差仍为 0.11287，大于 0.05。步长 0.1、阈值 0.51 时十项全部吻合。 限制：作者未说明带宽搜索步长，不能用离散诊断代替连续模型。
 - [宽带传态图 5、6 的有限时间投影](directions/control/results/broadband-window-20261216/metrics.json)：频率间隔为 0.1 时，有限窗连续截止通过 0/10 项，整数模式跨度为 6/10，无限窗下分别为 1/10 和 10/10。 限制：作者没有指定矩形时间窗，不能确定带宽的取整方式。
@@ -365,6 +366,7 @@
 - [BDSW 表1、表3与逻辑基是否存在统一约定？](directions/qec/results/bdsw-conventions-20261218/metrics.json)：24 种共同 Clifford 换基下相对迹均为 0，共同相位相等要求绝对值为 2。表 3 配表 1 恢复 16/16，按式 73 为 6/16，少 10 种。 限制：固定原文门序和列标签。未确定作者使用的逻辑约定，式 77 的非辛问题仍在。
 - [BDSW 五对电路的拆分成本最优搜索](directions/qec/results/bdsw-cost-20261217/metrics.json)：先减少 BXOR 可达原文的 11 步、6 个 BXOR，优先总成本则为 10 步、7 个 BXOR。两条电路均恢复全部 16 种输入。 限制：拆分 XRx 是本地成本约定，作者未给出逐门序列和随机搜索过程。
 - [BDSW 非 Bell 对角态的单步直接提纯与反例](directions/qec/results/bdsw-direct-20261218/metrics.json)：BDSW 原态 p=1/2 的 11 概率 1/8、条件保真度 1、每输入对产率 1/16，与原文差均为 0。全区间产率 p²/4，17 点全符。 限制：先对角化的 11 概率 1/4、保真度 1/2。五对随机搜索缺原预算和门序，保留原文内部冲突。
+- [BDSW 五对纠错搜索为什么会越跑越短](directions/qec/results/bdsw-first-hit-20261219/metrics.json)：第 6.3 节最短电路为 11 步、6 个 BXOR。长批预计出现 53.73 次该成本，已有记录中出现 60 次，最终选中 9 步、6 个 BXOR，差 −2 步、0 个 BXOR。 限制：按本地四类等概率抽样。缺作者抽样权重、预算和门序。不能据出现次数认定最短成本相符。
 - [Bennett 等的五对纠错电路](directions/qec/results/bdsw-five-20261214/metrics.json)：图 18 电路与表 3 的 16 行完全吻合，原文矩阵有 2 行不符。 限制：本次仅从图表和矩阵复算。式 (77) 与图 18 的差异尚无勘误确认。电路搜索另见 qec-bdsw-search。
 - [BDSW 图 14 至 16 的五对逻辑传输](directions/qec/results/bdsw-five-link-20261218/metrics.json)：图 14 至 16 按表 1 和表 3 恢复的 48 项纠缠保真度均达到目标 1，最大差 4.44×10⁻¹⁶。按式 (73) 每路只有 6/16 达到 1。 限制：图 10 图注、式 (73)、(77) 至 (78)、(91) 至 (92) 的差异仍在。相干例是本地对照。
 - [Bennett 等的四态制备成本](directions/qec/results/bdsw-formation-20261215/metrics.json)：正文写 0.117 ebit，精确最小均值为 0.117619，高 0.000619。四个态无法同时落在约定的印刷区间内。 限制：截断可得到 0.117，原文是否截断未知。该下界限于单副本生成纠缠。
