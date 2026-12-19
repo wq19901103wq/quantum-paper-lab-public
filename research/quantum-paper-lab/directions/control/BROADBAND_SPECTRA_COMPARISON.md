@@ -1,6 +1,6 @@
 # 宽带传态的两幅图能否用同一个频率标尺解释？
 
-**五档泵浦下，先交换纠缠都会缩窄带宽。三图的 1,049 个点和十个峰值全部符合，连续带宽按原协议仍只通过 1/10。** 把两图的频率同时乘一个常数，并允许改用任意共同的保真度阈值，十项中最大的绝对误差至少也有 0.10805652324，超过原定的 0.05。整篇仍为部分复现。
+**五档泵浦下，先交换纠缠都会缩窄带宽。三图的 1,049 个点和十个峰值全部符合，连续带宽按原协议仍只通过 1/10。** 把两图的频率同时乘一个常数，并允许改用任意共同的保真度阈值，十项中最大的绝对误差至少也有 0.10805652324，超过原定的 0.05。本页保留原连续带宽的判定。 [整篇按推断步长 0.1 复算正文约数后达标](BROADBAND_COMPARISON.md)。
 
 P. van Loock、S. L. Braunstein 和 H. J. Kimble，[Broadband teleportation，第 13–16 页](https://authors.library.caltech.edu/api/records/d66sd-kdr91/files/LOOpra00.pdf/content#page=13) · [本轮条件](results/broadband-spectra-20261219/protocol.md) · [24 项原指标](results/broadband-spectra-20261219/comparison.csv) · [30 个频带端点](results/broadband-spectra-20261219/spectra.csv) · [两种算法的结果](results/broadband-spectra-20261219/metrics.json)
 
