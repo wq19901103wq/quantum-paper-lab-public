@@ -11655,6 +11655,18 @@ No grid or local optimizer is used to establish an outer bound.
 
 
 
+## [takeno_ideal.py](scripts/takeno_ideal.py)
+
+Bound the ideal OPO minimum for every phase law with given RMS error.
+
+### `bound(degrees, target_db)`
+
+
+
+### `main()`
+
+
+
 ## [takeno_joint.py](scripts/takeno_joint.py)
 
 Takeno Fig.3 joint frequency-interval squares and power-offset diagnostic; stdlib only.
