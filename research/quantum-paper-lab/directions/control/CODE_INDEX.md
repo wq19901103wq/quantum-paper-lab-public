@@ -1625,6 +1625,30 @@ Offline standard-library diagnostics for archived broadband teleportation.
 
 
 
+## [broadband_joint.py](scripts/broadband_joint.py)
+
+Joint same-pump and continuous-threshold diagnosis for broadband Figs. 5-6.
+
+### `paired_widths(common, width6)`
+
+Exact Fig. 5 width range with both peaks, a shared threshold and Fig. 6 width.
+
+### `paired_widths.paired(e, w)`
+
+
+
+### `envelope_for(groups)`
+
+Necessary threshold outer envelope; endpoint pumps can differ.
+
+### `run()`
+
+
+
+### `main()`
+
+
+
 ## [broadband_modes.py](scripts/broadband_modes.py)
 
 Finite-window mode diagnostics; Python 3.11 standard library, offline.

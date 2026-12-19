@@ -369,6 +369,13 @@
       "scope": "用原图折线、解析交点和固定步长分别计算 10 项带宽，检验式 (62) 的参数舍入。"
     },
     {
+      "id": "control-broadband-joint",
+      "direction": "control",
+      "environment": ".deps/bk98",
+      "script": "scripts/broadband_joint.py",
+      "scope": "用宽带传态图 5、6 两个峰值限制共同泵浦，消去连续阈值，检查带宽是否相容。"
+    },
+    {
       "id": "control-broadband-modes",
       "direction": "control",
       "environment": ".deps/bk98",
@@ -2867,6 +2874,13 @@
       "environment": ".venv",
       "script": "scripts/fern_smoothing.py",
       "scope": "用两种噪声下各 100 个整数码阈值预测两版图的 Bézier 曲线。"
+    },
+    {
+      "id": "qec-fern-source",
+      "direction": "qec",
+      "environment": ".venv",
+      "script": "scripts/fern_source.py",
+      "scope": "按 Fern 等第 9–10 页的七位 CSS 映射，区分首步变化与收敛，核对两版源稿的相关系数。"
     },
     {
       "id": "qec-fern-special-v1",

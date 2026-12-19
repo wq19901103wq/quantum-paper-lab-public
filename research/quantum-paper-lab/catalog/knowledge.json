@@ -9022,6 +9022,30 @@
         "reproduction-methods",
         "quantum-squeezing"
       ]
+    },
+    {
+      "id": "fern-source-comparison",
+      "path": "directions/qec/FERN_SOURCE_COMPARISON.md",
+      "title": "Fern 等七位 CSS 码为何第一步下降后仍能收敛",
+      "category": "implementation",
+      "summary": "按 Fern 等第 9–10 页的七位 CSS 映射，区分首步变化与收敛，核对两版源稿的相关系数。",
+      "topic_ids": [
+        "noise-qec",
+        "reproduction-methods"
+      ]
+    },
+    {
+      "id": "broadband-joint-comparison",
+      "path": "directions/control/BROADBAND_JOINT_COMPARISON.md",
+      "title": "宽带传态的两幅图能否共用泵浦和带宽阈值？",
+      "category": "implementation",
+      "summary": "用宽带传态图 5、6 两个峰值限制共同泵浦，消去连续阈值，检查带宽是否相容。",
+      "topic_ids": [
+        "kimble-lab",
+        "quantum-networks",
+        "reproduction-methods",
+        "quantum-squeezing"
+      ]
     }
   ],
   "search_goal_groups": [
@@ -13240,7 +13264,8 @@
         "fern-equal-axes-comparison",
         "sivak-sensitivity-comparison",
         "sivak-fig5c-settings",
-        "bdsw-first-hit-comparison"
+        "bdsw-first-hit-comparison",
+        "fern-source-comparison"
       ],
       "relations": [
         {
@@ -14692,6 +14717,11 @@
           "catalog": "runs",
           "id": "qec-bdsw-first-hit",
           "reason": "按式 (74) 精确枚举五对逐门搜索到 11 步的首次成功概率，分别计算两种排序选中论文成本的概率。"
+        },
+        {
+          "catalog": "runs",
+          "id": "qec-fern-source",
+          "reason": "按 Fern 等第 9–10 页的七位 CSS 映射，区分首步变化与收敛，核对两版源稿的相关系数。"
         }
       ]
     },
@@ -16686,7 +16716,9 @@
         "sivak-sensitivity-comparison",
         "sivak-fig5c-settings",
         "bdsw-first-hit-comparison",
-        "broadband-pump-comparison"
+        "broadband-pump-comparison",
+        "fern-source-comparison",
+        "broadband-joint-comparison"
       ],
       "relations": [
         {
@@ -19103,6 +19135,16 @@
           "catalog": "runs",
           "id": "control-broadband-pump",
           "reason": "按宽带传态图 5、6 的带宽和峰值反解泵浦区间，比较两图同档的四项约束。"
+        },
+        {
+          "catalog": "runs",
+          "id": "qec-fern-source",
+          "reason": "按 Fern 等第 9–10 页的七位 CSS 映射，区分首步变化与收敛，核对两版源稿的相关系数。"
+        },
+        {
+          "catalog": "runs",
+          "id": "control-broadband-joint",
+          "reason": "用宽带传态图 5、6 两个峰值限制共同泵浦，消去连续阈值，检查带宽是否相容。"
         }
       ]
     },
@@ -19775,7 +19817,8 @@
         "zhang-pump-model-comparison",
         "w-phases-comparison",
         "qnd-scales-comparison",
-        "broadband-pump-comparison"
+        "broadband-pump-comparison",
+        "broadband-joint-comparison"
       ],
       "relations": [
         {
@@ -22124,6 +22167,11 @@
           "catalog": "runs",
           "id": "control-broadband-pump",
           "reason": "按宽带传态图 5、6 的带宽和峰值反解泵浦区间，比较两图同档的四项约束。"
+        },
+        {
+          "catalog": "runs",
+          "id": "control-broadband-joint",
+          "reason": "用宽带传态图 5、6 两个峰值限制共同泵浦，消去连续阈值，检查带宽是否相容。"
         }
       ]
     },
@@ -22535,7 +22583,8 @@
         "dense-fock-comparison",
         "zhang-pump-model-comparison",
         "w-phases-comparison",
-        "broadband-pump-comparison"
+        "broadband-pump-comparison",
+        "broadband-joint-comparison"
       ],
       "relations": [
         {
@@ -23157,6 +23206,11 @@
           "catalog": "runs",
           "id": "control-broadband-pump",
           "reason": "按宽带传态图 5、6 的带宽和峰值反解泵浦区间，比较两图同档的四项约束。"
+        },
+        {
+          "catalog": "runs",
+          "id": "control-broadband-joint",
+          "reason": "用宽带传态图 5、6 两个峰值限制共同泵浦，消去连续阈值，检查带宽是否相容。"
         }
       ]
     },
@@ -23590,7 +23644,8 @@
         "dense-fock-comparison",
         "takeno-ideal-comparison",
         "qnd-scales-comparison",
-        "broadband-pump-comparison"
+        "broadband-pump-comparison",
+        "broadband-joint-comparison"
       ],
       "relations": [
         {
@@ -23892,6 +23947,11 @@
           "catalog": "runs",
           "id": "control-broadband-pump",
           "reason": "按宽带传态图 5、6 的带宽和峰值反解泵浦区间，比较两图同档的四项约束。"
+        },
+        {
+          "catalog": "runs",
+          "id": "control-broadband-joint",
+          "reason": "用宽带传态图 5、6 两个峰值限制共同泵浦，消去连续阈值，检查带宽是否相容。"
         }
       ]
     },
@@ -29746,7 +29806,8 @@
         "broadband-modes-comparison",
         "broadband-window-comparison",
         "broadband-scaling-comparison",
-        "broadband-pump-comparison"
+        "broadband-pump-comparison",
+        "broadband-joint-comparison"
       ],
       "related_source_ids": [
         "kimble-author-feed"
@@ -37346,7 +37407,8 @@
         "fern-shor-channel-comparison",
         "fern-css-signs-comparison",
         "fern-precision-comparison",
-        "fern-equal-axes-comparison"
+        "fern-equal-axes-comparison",
+        "fern-source-comparison"
       ],
       "version": "arXiv:quant-ph/0409084v2，2006-03-15",
       "reading_level": "selected-sections",

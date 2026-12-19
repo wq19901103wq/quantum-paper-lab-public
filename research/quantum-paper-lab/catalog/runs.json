@@ -536,6 +536,16 @@
       "paper_reproduced": false
     },
     {
+      "id": "control-broadband-joint",
+      "direction": "control",
+      "title": "宽带传态的两幅图能否共用泵浦和带宽阈值？",
+      "summary": "两图峰值通过 10/10，按 F=0.51 连续求带宽通过 1/10。即使各档可自选阈值，末两档的图 5 带宽仍分别至少差 0.193596 和 0.338742 才能进入原容差。",
+      "limitations": "按步长 0.1 取最后合格点可得十项正文值，作者未说明采用该规则。装置频率换算亦未对齐。",
+      "metrics_path": "directions/control/results/broadband-joint-20261219/metrics.json",
+      "run_path": "directions/control/results/broadband-joint-20261219/run.json",
+      "paper_reproduced": false
+    },
+    {
       "id": "control-broadband-modes",
       "direction": "control",
       "title": "宽带传态图 5、6 的频率间隔与计宽方法",
@@ -4893,6 +4903,16 @@
       "limitations": "平滑仅解释绘图差异，作者命令和数据文件未取得。",
       "metrics_path": "directions/qec/results/fern-smoothing-20261217/metrics.json",
       "run_path": "directions/qec/results/fern-smoothing-20261217/run.json",
+      "paper_reproduced": false
+    },
+    {
+      "id": "qec-fern-source",
+      "direction": "qec",
+      "title": "Fern 等七位 CSS 码为何第一步下降后仍能收敛",
+      "summary": "取原文系数 7 时，七档首分量都先下降，在第 14 至 107 级达到目标。九项原文数值仍通过 4 项。",
+      "limitations": "未排印公式只能检验取整解释。初版七个印数可由截断生成，未找到作者使用此规则的说明。ε=0.3 超出物理初态范围。",
+      "metrics_path": "directions/qec/results/fern-source-20261219/metrics.json",
+      "run_path": "directions/qec/results/fern-source-20261219/run.json",
       "paper_reproduced": false
     },
     {

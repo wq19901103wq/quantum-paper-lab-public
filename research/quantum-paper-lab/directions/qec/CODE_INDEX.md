@@ -8955,6 +8955,34 @@ The first visible point in Fig. 4 lies between two output samples.
 
 
 
+## [fern_source.py](scripts/fern_source.py)
+
+Compare the printed CSS threshold to a different calculation in the TeX source.
+
+### `step(a, b)`
+
+Magnitudes in the three minor entries agree after every iteration.
+
+### `boundary(x, e, first)`
+
+
+
+### `boundary.gap(c)`
+
+
+
+### `trajectory(x, e)`
+
+
+
+### `coefficients(x, k)`
+
+
+
+### `evaluate()`
+
+
+
 ## [fern_special_v1.py](scripts/fern_special_v1.py)
 
 Jesse Fern, quant-ph/0703258v1 p.4, Tables III and IV, Special code.
