@@ -1,6 +1,6 @@
 # 逐篇实现清单
 
-共 70 篇，753 项运行记录（含本地模拟与分析）；完整复现 6 篇。
+共 70 篇，754 项运行记录（含本地模拟与分析）；完整复现 6 篇。
 
 查跨方向的论文、方法和原文，可打开 [AI × 量子计算逐篇书目](docs/AI_QUANTUM_PAPERS.md)。本表按实现登记统计。
 
@@ -12,7 +12,7 @@
 | --- | ---: | --- |
 | [原子重排](directions/rearrangement/PAPERS.md) | 10 | 92 项运行记录；完整复现 0 篇 |
 | [成像、光镊生成与读出](directions/imaging-readout/PAPERS.md) | 7 | 48 项运行记录；完整复现 0 篇 |
-| [实验控制与自动优化](directions/control/PAPERS.md) | 28 | 249 项运行记录；完整复现 1 篇 |
+| [实验控制与自动优化](directions/control/PAPERS.md) | 28 | 250 项运行记录；完整复现 1 篇 |
 | [纠错与神经解码](directions/qec/PAPERS.md) | 23 | 351 项运行记录；完整复现 5 篇 |
 | [编译与调度](directions/compilation/PAPERS.md) | 2 | 13 项运行记录；完整复现 0 篇 |
 
@@ -249,6 +249,7 @@
 - [Takeno 等的压缩谱与腔衰减](directions/control/results/takeno-dynamics-20261218/metrics.json)：角频率下图 3 通过 588/588 点，图 4 色带通过 5,367/5,367 点，沿泵浦路径的黑线通过 200/200 点。3.9° 的理想极限为 −8.673703 dB，较原文低 0.013703 dB。 限制：保留印刷式直接代入的偏差。高斯相位平均和小角展开仅作诊断。八档方块缺实测输入，六项离线换算不计入理论曲线。
 - [压缩光谱的频率单位](directions/control/results/takeno-frequency-20261215/metrics.json)：计入电噪时，允许系数约为 6.25570 至 6.29813。用 2π 时 588 点全过，用 1 时通过 78 点。 限制：去掉电噪后没有共同可行值。结论限于固定相角与原损耗模型，尚不能确认作者采用的单位。
 - [Takeno 等图 3 的增益](directions/control/results/takeno-gain-20261215/metrics.json)：角频率下，65 和 130 mW 两档反推的阈值范围至少相隔 12.4455 mW。100 mW 实测增益 18.7 落在允许范围内。 限制：没有共同阈值，反推区间不能替代各档实际增益。
+- [Takeno 的 3.9° 偏差能否由相位分布解释](directions/control/results/takeno-ideal-20261219/metrics.json)：3.9° 时，即使取相同均方根下最不利的分布，无损极限也只有 −8.673703 dB，较正文 −8.66 dB 低 0.013703 dB。1.5° 时差 −0.001998 dB。 限制：按标称均方根和连续优化，3.9° 仍超出 ±0.005 dB。作者近似阶数与逐档实测输入未确认。
 - [Takeno 等图 3 的泵浦功率](directions/control/results/takeno-joint-20261216/metrics.json)：在同一频率约定下，七档方块可由逐档损耗解释，65 和 100 mW 两档仍超差。 限制：若只放开实际功率和模型内的不确定量，两档各需至少增加约 4.021 和 2.316 mW。缺少实测标定。
 - [Takeno 等的相位涨落与压缩光谱](directions/control/results/takeno-opo-20261214/metrics.json)：图 3 按印刷式通过 78/588 点。换算为角频率后通过 588/588 点，图 4 色带边界通过 5,367/5,367 点。3.9° 时无损极限与正文相差 −0.013703 dB，小角近似相差 −0.000280 dB。 限制：频率单位和黑线寻优时的损耗条件不明确，缺八组实测损耗。标称 3.9° 的无损极限超差，尚不能区分小角近似和角度取整。
 - [Takeno 图 3 的相位混合](directions/control/results/takeno-phase-20261216/metrics.json)：角频率约定下，65 和 100 mW 两档仍超差。印刷约定下有 5 档超差。 限制：相位混合不能解释九档方块，实测增益和损耗仍不全。

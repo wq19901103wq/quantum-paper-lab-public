@@ -8905,6 +8905,18 @@
         "quantum-squeezing",
         "reproduction-methods"
       ]
+    },
+    {
+      "id": "takeno-ideal-comparison",
+      "path": "directions/control/TAKENO_IDEAL_COMPARISON.md",
+      "title": "Takeno 的 3.9° 偏差能否由相位分布解释",
+      "category": "implementation",
+      "summary": "从一组可达的泵浦参数出发，计算均方根相位误差固定时任意相位分布允许的理想压缩极限。",
+      "topic_ids": [
+        "quantum-squeezing",
+        "quantum-control",
+        "reproduction-methods"
+      ]
     }
   ],
   "search_goal_groups": [
@@ -15648,7 +15660,8 @@
         "robust-area-comparison",
         "peters-survival-comparison",
         "takeno-dynamics-comparison",
-        "peters-selection-comparison"
+        "peters-selection-comparison",
+        "takeno-ideal-comparison"
       ],
       "relations": [
         {
@@ -15925,6 +15938,11 @@
           "catalog": "runs",
           "id": "control-peters-selection",
           "reason": "按作者 ad938ca 修订图 4a–c 的原条件，从最佳检查点重放验证与测试，重算柱值、整条曲线及六种反馈排名。"
+        },
+        {
+          "catalog": "runs",
+          "id": "control-takeno-ideal",
+          "reason": "从一组可达的泵浦参数出发，计算均方根相位误差固定时任意相位分布允许的理想压缩极限。"
         }
       ]
     },
@@ -16522,7 +16540,8 @@
         "peters-selection-comparison",
         "fern-equal-axes-comparison",
         "qnd-journal-comparison",
-        "dense-fock-comparison"
+        "dense-fock-comparison",
+        "takeno-ideal-comparison"
       ],
       "relations": [
         {
@@ -18894,6 +18913,11 @@
           "catalog": "runs",
           "id": "control-dense-fock",
           "reason": "在六个有限光子数空间中按平均能量约束最大化理想计数熵，用可达值和 Gibbs 熵夹住密集编码交点。"
+        },
+        {
+          "catalog": "runs",
+          "id": "control-takeno-ideal",
+          "reason": "从一组可达的泵浦参数出发，计算均方根相位误差固定时任意相位分布允许的理想压缩极限。"
         }
       ]
     },
@@ -23336,7 +23360,8 @@
         "broadband-scaling-comparison",
         "bk-kernel-comparison",
         "qnd-journal-comparison",
-        "dense-fock-comparison"
+        "dense-fock-comparison",
+        "takeno-ideal-comparison"
       ],
       "relations": [
         {
@@ -23623,6 +23648,11 @@
           "catalog": "runs",
           "id": "control-dense-fock",
           "reason": "在六个有限光子数空间中按平均能量约束最大化理想计数熵，用可达值和 Gibbs 熵夹住密集编码交点。"
+        },
+        {
+          "catalog": "runs",
+          "id": "control-takeno-ideal",
+          "reason": "从一组可达的泵浦参数出发，计算均方根相位误差固定时任意相位分布允许的理想压缩极限。"
         }
       ]
     },
@@ -36968,7 +36998,8 @@
         "takeno-phase-comparison",
         "takeno-joint-comparison",
         "takeno-threshold-comparison",
-        "takeno-dynamics-comparison"
+        "takeno-dynamics-comparison",
+        "takeno-ideal-comparison"
       ],
       "version": "arXiv:quant-ph/0702139v1，2007-02-14",
       "reading_level": "selected-sections",

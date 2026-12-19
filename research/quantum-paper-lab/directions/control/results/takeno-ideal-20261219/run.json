@@ -1,0 +1,51 @@
+{
+  "experiment": {
+    "id": "control-takeno-ideal",
+    "direction": "control",
+    "environment": ".deps/bk98",
+    "script": "scripts/takeno_ideal.py",
+    "scope": "从一组可达的泵浦参数出发，计算均方根相位误差固定时任意相位分布允许的理想压缩极限。"
+  },
+  "date": "2026-12-19",
+  "status": "passed",
+  "status_scope": "execution",
+  "exit_code": 0,
+  "paper_id": "arxiv:quant-ph/0702139",
+  "paper_reproduced": false,
+  "scope": "从一组可达的泵浦参数出发，计算均方根相位误差固定时任意相位分布允许的理想压缩极限。",
+  "result": "3.9° 时，即使取相同均方根下最不利的分布，无损极限也只有 −8.673703 dB，较正文 −8.66 dB 低 0.013703 dB。1.5° 时差 −0.001998 dB。",
+  "limitations": "按标称均方根和连续优化，3.9° 仍超出 ±0.005 dB。作者近似阶数与逐档实测输入未确认。",
+  "python": "3.11.15",
+  "dependencies": "Python standard library",
+  "command": [
+    "python3",
+    "-B",
+    "scripts/takeno_ideal.py",
+    "--output",
+    "replay/takeno-ideal/metrics.json"
+  ],
+  "test_command": [
+    "python3",
+    "-B",
+    "-m",
+    "unittest",
+    "discover",
+    "-s",
+    "tests",
+    "-p",
+    "test_takeno_ideal.py"
+  ],
+  "reproduction_guide": "TAKENO_IDEAL_COMPARISON.md",
+  "sha256": {
+    "scripts/takeno_ideal.py": "3cb4cf83bf2bbed9dfd792c74c80cb2322f09835b42288657927c9dbac0172f4",
+    "tests/test_takeno_ideal.py": "1f33325e2041e8769e6c334cd69bdea678a87d6d5a039f10d9a38313638436b1",
+    "results/takeno-ideal-20261219/comparison.csv": "43edc6b90f862787997ad5af1a3c0d6186300a76aad4b646bd0c9909edb512f6",
+    "results/takeno-ideal-20261219/metrics.json": "bb5cd9adbdbcf672c0005f25f365e78a011d5e7e2c640ed5da54785e7e677cd7",
+    "results/takeno-ideal-20261219/protocol.md": "37fecce134d507ca86e85de1c2b0aaee968a9cf91a7a081ef515bc7aabded3ca"
+  },
+  "result_kind": "simulation",
+  "sources_sha256": {
+    "0702139v1.pdf": "f1fa5102619ef8f33829eb5c1d711e6f7ce25ece781da997d3336b820071df48",
+    "OptExp_9dB_rev.tex": "2bd6bb82785d5464865bd127a9419f958a364a7d627b793617281eece95d540d"
+  }
+}

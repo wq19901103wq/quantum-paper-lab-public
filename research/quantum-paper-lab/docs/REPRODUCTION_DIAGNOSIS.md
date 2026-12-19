@@ -1753,6 +1753,8 @@ Fern 与 Whaley 第 7 页用物理熵为 1 固定输入，再算 5 in 16 的逻�
 
 ## 如何缩小枚举规模和证明边界
 
+**先用可达工作点排除一类误差，再找能取等的分布。** Takeno 的理想极限在均方根已知时可以先用正弦平方的上界判断。再对相位平方构造凹上界，发现原标称计算已是最不利情形。即使改变相位分布也不能补足 3.9° 的偏差。若只有去均值的标准差或四舍五入的角度，需要另计偏置和标注误差。 [原文对照](../directions/control/TAKENO_IDEAL_COMPARISON.md) · [逐项差值](../directions/control/results/takeno-ideal-20261219/comparison.csv)
+
 **拟合后的基线要用同一参数重算。** Smith 与 Smolin 图 1 首稿把固定比值 9 的散列阈值 0.27358953 填进了偏置中点预测。代回中点后不为零，已改为 0.27359808。图注方向的最佳速率接近机器精度，用有理输入和对数界确认其符号，整个偏置范围均未达到图注阈值。 [原文对照](../directions/qec/SMITH_FIG1_BIAS_COMPARISON.md) · [逐项差值](../directions/qec/results/smith-fig1-bias-20261218/comparison.csv)
 
 **区分绝对误差和近似式的相对偏差。** MEK 初稿误称递推会离开小误差区。固定初始 p=0.001 逐轮复算后，输出错误率从约 9.03×10⁻⁶ 降到 1.48×10⁻¹³²，完整公式与首项之比却从 1.00378 增至 1.12877。已修正解释并用实际递推检查这两种变化。 [原文对照](../directions/qec/MEK_EXPONENTS_COMPARISON.md) · [逐项差值](../directions/qec/results/mek-exponents-20261218/comparison.csv)
