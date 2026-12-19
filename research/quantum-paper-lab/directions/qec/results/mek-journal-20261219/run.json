@@ -1,0 +1,68 @@
+{
+  "experiment": {
+    "id": "qec-mek-journal",
+    "direction": "qec",
+    "environment": ".venv",
+    "script": "scripts/mek_journal.py",
+    "scope": "按正式刊版第 201–209 页穷举两种蒸馏电路的错误模式，核对图 5–7、表 1、图 A.1b 及目标错误率下的成本。"
+  },
+  "date": "2026-12-19",
+  "status": "passed",
+  "status_scope": "execution",
+  "exit_code": 0,
+  "paper_id": "arxiv:1204.4221",
+  "paper_reproduced": false,
+  "scope": "按正式刊版第 201–209 页穷举两种蒸馏电路的错误模式，核对图 5–7、表 1、图 A.1b 及目标错误率下的成本。",
+  "result": "刊版图 5、6 的 1,638 个点和图 7 的 28 项读数达标。图 6 的 AA、AAAA 在横纵各放宽半个线宽后仍与表 1 舍入区间分离。",
+  "limitations": "表 1 有 4 格超差，图 A.1b 第三电路与相邻电路不等价。图 7 所列方案以外仍有六段可降低成本。",
+  "python": "3.11.15",
+  "dependencies": "Python 3.11.15, NumPy 1.26.4. Optional PDF comparison: PyPDF2 3.0.1, Poppler pdftotext 26.06.0.",
+  "command": [
+    "python3",
+    "-B",
+    "scripts/mek_journal.py",
+    "--output",
+    "replay/mek-journal/metrics.json"
+  ],
+  "test_command": [
+    "python3",
+    "-B",
+    "-m",
+    "unittest",
+    "discover",
+    "-s",
+    "tests",
+    "-p",
+    "test_mek_journal.py"
+  ],
+  "reproduction_guide": "MEK_JOURNAL_COMPARISON.md",
+  "sha256": {
+    "scripts/mek_journal.py": "270ff4f52e3f05e0bd5a9cbca55a16cae84656bdf37b03e5b78f878f391e477e",
+    "tests/test_mek_journal.py": "ae8491692fad789a5ab30b4761b9cc0e0aa6868e9c424b4c8e741896cd97907d",
+    "results/mek-journal-20261219/comparison.csv": "91b6e0d4a684f96389158116f1c15c3179ba182c140a5f94943a0a7e1a0da1ec",
+    "results/mek-journal-20261219/metrics.json": "f9c9c36f80a70f14bc7efff0357a1252f6cd40635ceea26dcf1ce4fa70fa5fd0",
+    "results/mek-journal-20261219/protocol.md": "5b44c09da12fe86803121ea8cdfefbde4811977d21a1c941263ec9b4817e045f",
+    "results/mek-journal-20261219/source.json": "80ac758b422fcf84839f1c156de5b605f21cc08c17297de3c314b0446bb1f2de",
+    "scripts/mek_compare.py": "bbccfc4acafc1db7a7ebc34bc7798d1355548f71d3742eb553583910bd3dc6cd",
+    "scripts/bravyi_haah.py": "cbf869080f8fdb57183c91fc74de37131c3cd80e90b905baa2cf194161f57ae6",
+    "scripts/bravyi_kitaev.py": "e3594ca3792d4a6008d253fdf92e146b24e393fc2fdf51e5848b25dcc2bd4407",
+    "scripts/mek_identities.py": "27abbcbafd529dbf96b66e4f5fc620cd56662c11c0f8f3baca95b7a006a57a4e",
+    "scripts/mek_switches.py": "d626d5182db2df2b67e54d8f14c9dca15a4a49951b0e6afeca7b171920bee1a6",
+    "scripts/mek_leading.py": "4a7637aab62a247610ef89e38723eabda12857cb349270f041229adf41b28493",
+    "tests/test_mek_compare.py": "c259b67cd98c0fd8f55d1f27e74c35e51cb33ab58fb281014affbe27556c7e02",
+    "results/mek-20261214/reference.json": "f01bef2160461d66e99a0b36e9d166615302914d7dc578222bd4e39e0d322450"
+  },
+  "publisher": "https://www.rintonpress.com/xxqic13/qic-13-34/0195-0209.pdf",
+  "preprint_source": "https://arxiv.org/src/1204.4221v1",
+  "source_command": [
+    "python3",
+    "-B",
+    "scripts/mek_journal.py",
+    "--journal",
+    "mek.pdf",
+    "--source",
+    "source.tar",
+    "--output",
+    "replay/publisher/metrics.json"
+  ]
+}
