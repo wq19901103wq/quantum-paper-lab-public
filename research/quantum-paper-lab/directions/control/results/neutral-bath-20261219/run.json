@@ -1,0 +1,52 @@
+{
+  "experiment": {
+    "id": "control-neutral-bath",
+    "direction": "control",
+    "environment": ".deps/bk98",
+    "script": "scripts/neutral_bath.py",
+    "scope": "图 3A 的绝对高度，图 3B 门保真度及耦合敏感性，图 3C 和图 3D 静态自发损失的有限频率模式仿真。"
+  },
+  "date": "2026-12-19",
+  "status": "passed",
+  "status_scope": "execution",
+  "exit_code": 0,
+  "paper_id": "doi:10.1103/PhysRevA.72.032333",
+  "paper_reproduced": false,
+  "scope": "图 3A 的绝对高度，图 3B 门保真度及耦合敏感性，图 3C 和图 3D 静态自发损失的有限频率模式仿真。",
+  "result": "按输入波形推断的 1,024 点平方和归一，图 3A 四条反射的绝对高度符合 3,833/3,833 点。离散外场下，正文的耦合敏感性达标，图 3B 的八个保真度仍偏低。",
+  "limitations": "1,024 点是推断设置。正文衰减约定下静态损失 0/52，引文约定下 52/52。时变部分沿用旧记录，原相位样本未公开。",
+  "python": "3.11.15",
+  "dependencies": "Python 3.11.15, NumPy 1.26.4, SciPy 1.12.0",
+  "command": [
+    "python3",
+    "-B",
+    "scripts/neutral_bath.py",
+    "--output",
+    "replay/neutral-bath/metrics.json"
+  ],
+  "test_command": [
+    "python3",
+    "-B",
+    "-m",
+    "unittest",
+    "discover",
+    "-s",
+    "tests",
+    "-p",
+    "test_neutral_bath.py"
+  ],
+  "reproduction_guide": "NEUTRAL_BATH_COMPARISON.md",
+  "sha256": {
+    "scripts/neutral_bath.py": "69cf11bbcbe02993ab5694e3bf55119e03d58c07b6e55b8452f3bfbe4febb6dd",
+    "tests/test_neutral_bath.py": "cdddc692db71f21025c334476221d63f6e4b6db4a52708fed685cb574e89f5d4",
+    "results/neutral-bath-20261219/comparison.csv": "ae2089b534f0d704e691dda9486fa60b4c00d7f323bd788785a6049e7265c0ac",
+    "results/neutral-bath-20261219/metrics.json": "80507c6216c48574ee8b4ef48f8c9ffac89c2e14df0fccbdc792f64942c5fbf1",
+    "results/neutral-bath-20261219/protocol.md": "97028902a3addd4d51d0acf37eed18c3e5b9dba99b52113b0c463067a71083cc",
+    "results/neutral-bath-20261219/sensitivity.csv": "6d630f8d37aa9fa7ee60c9e19d1271e6e7d30dd1d1ff82cedd1c3321bc0bde22",
+    "results/neutral-bath-20261219/waveforms.csv": "26df852a8878a17b507cb0d55cfb2ba85709033dd7f1aaaec27397abc3a2fe4c",
+    "scripts/neutral_static.py": "9db0ecf60bbdf6334df9c7226d1d33a4040214f03b413a45a844f0bfb4d3240f",
+    "scripts/neutral_figure.py": "ad5513ecb81f2bbc0e5696ebf2a6202f486ef7b4ac895380af27712533e7b83c",
+    "results/neutral-gates-20261214/reference.csv": "36344909bc76331c4b59bf88318df5d76bd56a75c429e5060ff7a8ca9ef26f1b",
+    "results/neutral-gates-20261214/curves.csv": "e159e6f48e8d1cb48c55ba07ccd963970bfe81585098f6a9a834c4b01938ce86"
+  }
+}
