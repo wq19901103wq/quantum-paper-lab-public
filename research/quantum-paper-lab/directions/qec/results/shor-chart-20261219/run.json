@@ -1,0 +1,66 @@
+{
+  "experiment": {
+    "id": "qec-shor-chart",
+    "direction": "qec",
+    "environment": ".venv",
+    "script": "scripts/shor_chart.py",
+    "scope": "复算表 II 十四个阈值，检验统一取点和十进制舍入。用图 3 实线的接头核对采样间隔，比较七条曲线。"
+  },
+  "date": "2026-12-19",
+  "status": "passed",
+  "status_scope": "execution",
+  "exit_code": 0,
+  "paper_id": "arxiv:quant-ph/9604006",
+  "paper_reproduced": true,
+  "scope": "复算表 II 十四个阈值，检验统一取点和十进制舍入。用图 3 实线的接头核对采样间隔，比较七条曲线。",
+  "result": "完整复现（含推断设置，作者未确认）。表 I 的 16 种输入均吻合。表 II 用步长 0.000060 扫描、遇半取偶，14 个印数全部吻合。图 3 按 0.0001 取点，202 个实线正产率节点和 832 个图形位置均符合。k=5 的连续阈值为 0.809643912，原文 0.8096，差 +0.000043912。",
+  "limitations": "表和图分别推断，作者的工作簿和制表程序未取得。连续根按原 ±0.00005 通过 9/14，同横坐标产率按半线宽通过 609/832。",
+  "python": "Python 3.11.15",
+  "dependencies": "Python 3.11 standard library",
+  "command": [
+    "python3",
+    "-B",
+    "scripts/shor_chart.py",
+    "--output",
+    "replay/shor-chart/metrics.json"
+  ],
+  "test_command": [
+    "python3",
+    "-B",
+    "-m",
+    "unittest",
+    "discover",
+    "-s",
+    "tests",
+    "-p",
+    "test_shor*.py"
+  ],
+  "reproduction_guide": "SHOR_CHART_COMPARISON.md",
+  "sha256": {
+    "scripts/shor_chart.py": "43008130987ee65ee5572b78ec06fe9b8358e82e0dc07d19318ec4ecbe8036d3",
+    "scripts/shor_display.py": "dab0728d3380209a38ed3578d6dd25a0ef2d9b5e9779e746852066ff268bb95d",
+    "scripts/shor_smolin.py": "5745b1dc36ddb61f99be0e47d263f2ad4c716a76939701317b92bc10c2f7033a",
+    "scripts/shor_smolin_figure.py": "406346c028e49f63de699a80d172c2982e9737cf95be9cb5dc7308d9ac16741f",
+    "scripts/shor_spline.py": "4b0ed3a00f8284f5dd65a6868cf3e86787ba14a5948d767266886d84734e6f4e",
+    "scripts/shor_dashes.py": "60256878d067944a2bd10437d065c6c2efdf916df801eb0514d4f0ab5327a0a2",
+    "scripts/shor_grid_conflict.py": "d7158dc8d6383b265359fd148c868e6505de44dfbe1605e8551ccf7a24eb5836",
+    "scripts/shor_tail.py": "83da5c65f641d16df2aadc3f3858d53f714ac687dc638e8a5535d27e2c6dfc49",
+    "scripts/cat_capacity.py": "f665914bb3917154cf1b4eea489ec523841da300f108898fd67bd086f43da01a",
+    "tests/test_shor_chart.py": "31628db9a6a90c64934f381563fb4813a7fe392464c567727069c54869edfc8c",
+    "results/shor-smolin-20261217/comparison.csv": "e10da42afafd33630cf7db6e5b72c81c4e926854809ba6715fc7a006d333fcbd",
+    "results/shor-smolin-20261217/figure-points.csv": "8c4022165dbbf7042d246d76923c84a5e1cd2d03aa218fecf6c35c27f19f4f56",
+    "results/shor-chart-20261219/comparison.csv": "58ad72731dfc79252ad5c69ef9975d7e9d8123a1569ab869c11b85f824eca46a",
+    "results/shor-chart-20261219/display.csv": "7b630ab73943bab15484121f95dead35a4223f62ea3ca23c368f59afffcad07e",
+    "results/shor-chart-20261219/figure.csv": "15be2cf449245f0a6604c28af4f4d6e56b2c49b0435e19cf56444555d06bd0bf",
+    "results/shor-chart-20261219/junctions.csv": "4c042e5f083f6ce55e5f810dedc77971707cbbca04d4e618920c1624e69b6bee",
+    "results/shor-chart-20261219/metrics.json": "e4dccec044b1b921efced55f128219913472a7611d08f5a33f354a2abd1c89be",
+    "results/shor-chart-20261219/nodes.csv": "c0bf5beb31220139d93c13a17d17a220df4f5e9b0e3737ac7bec8d21340f8436",
+    "results/shor-chart-20261219/protocol.md": "dfd43410ac38537e6b92cf01feaa8918f506ea067e62eb31b2c1fae3ab899e35"
+  },
+  "result_kind": "simulation",
+  "sources_sha256": {
+    "9604006.pdf": "7e4931962241af7ad0efa30807d2903a964d8e0a058a44b98571e68f7d828a0e",
+    "9604006v2.src": "eee95ec4b7f0dec29f2d0de113647e0ebe8f24700e311238dfdb1ce6c1b89e4a",
+    "sschart.eps": "81ac05098245a339bef2178e09d9db6e49dad4f1f071c6a8300af762a9c75e0f"
+  }
+}
