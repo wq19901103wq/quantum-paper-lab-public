@@ -16,7 +16,7 @@
 
 五个方向共登记 [70 篇论文](research/quantum-paper-lab/PAPERS.md)，**42 篇有仿真复现成果，其中 9 篇整篇达标、33 篇部分复现**。整篇达标要求模型、方法、基线、训练预算和结果选取规则与原文一致。部分复现按论文去重，下表的 32 篇加上单列的 [Sivak 等的图 5c](#图-5c-的规模效应)，每篇只算一次。公开实验数据的离线重算另列。
 
-历史运行记录覆盖 65 篇论文，包含整篇达标的 9 篇、运行了参考实现的 36 篇、跑通部分作者工程的 15 篇和跑通配套基线的 5 篇。其余 3 篇还缺实现条件，2 篇是背景或综述。可查阅 [768 条运行记录](research/quantum-paper-lab/catalog/runs.json)、[复算示例](research/quantum-paper-lab/docs/REPRODUCTION_DIAGNOSIS.md)和[外部依赖说明](SYNC_SCOPE.md)。
+历史运行记录覆盖 65 篇论文，包含整篇达标的 9 篇、运行了参考实现的 36 篇、跑通部分作者工程的 15 篇和跑通配套基线的 5 篇。其余 3 篇还缺实现条件，2 篇是背景或综述。可查阅 [769 条运行记录](research/quantum-paper-lab/catalog/runs.json)、[复算示例](research/quantum-paper-lab/docs/REPRODUCTION_DIAGNOSIS.md)和[外部依赖说明](SYNC_SCOPE.md)。
 
 ### 整篇仿真达标
 
@@ -115,6 +115,7 @@
 - [中性原子门图 3 的离散光场与波形高度](research/quantum-paper-lab/directions/control/NEUTRAL_BATH_COMPARISON.md)。按输入波形推断的 1,024 点平方和归一，图 3A 四条反射的绝对高度符合 3,833/3,833 点。离散外场下，正文的耦合敏感性达标，图 3B 的八个保真度仍偏低。
 - [宽带传态的十个带宽能从期刊图上分辨吗？](research/quantum-paper-lab/directions/control/BROADBAND_JOURNAL_COMPARISON.md)。图 5–7 共 25 个可见的连续带宽和 7 个可见的正文约数均与期刊笔画相容，每图共用一套刻度。十个标称频带内的保真度均至少为 0.51。
 - [Fern 等的级联纠错码，临界值两侧的收敛结果](research/quantum-paper-lab/directions/qec/FERN_THRESHOLDS_COMPARISON.md)。七个阈值两侧的收敛方向均符合。等轴时 15 位码门槛 0.850432423，25 位码为 0.916208433。四阶系数末档与原式差 −1.62×10⁻¹¹。
+- [宽带传态的两幅图与频率换算](research/quantum-paper-lab/directions/control/BROADBAND_SPECTRA_COMPARISON.md)。图 5–7 的 30 个频带端点均与解析根相差不到 2.17×10⁻¹³。十个正文带宽按 ±0.05 通过 1 个。即使共调频率倍率和保真度阈值，最大误差也至少有 0.10805652。
 - [Sivak 图 5c 的筛选阈值与规模效应](research/quantum-paper-lab/directions/qec/SIVAK_TRANSFER_COMPARISON.md)固定在第 220–330 轮时，按式 (8) 重算的原图学习速度下降 5.536%，本地下降 4.780%，相差 +0.756 个百分点。
 - [AtomMovr 图 3 与表 1 的三种算法排序](research/quantum-paper-lab/directions/rearrangement/ATOMMOVR_ORDER_COMPARISON.md)三种算法的标度指数为 1.46303、1.25097 和 0.84779，分别比表 1 高 0.01303、低 0.00903 和高 0.00779。2,000 次配对重抽样中排序均未变。
 - [Winklmann 图 6、7、10 的成像方差](research/quantum-paper-lab/directions/imaging-readout/DETECTION_EXCESS_COMPARISON.md)81×81 窗口下的空位方差可以用同一常数校正，但要同时解释占据方差，最小偏差仍达原图半线宽的 2.213 倍。
