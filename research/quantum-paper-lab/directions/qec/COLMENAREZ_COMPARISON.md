@@ -71,10 +71,51 @@ Luis Colmenarez、Remmy Zen、Jan Olle、Florian Marquardt、Markus Müller，[U
 
 ## 怎样找到原值和运行条件
 
-- 从正式版第 7 页数据声明定位 v1，[来源、存档和哈希](THIRD_PARTY.md#表面码编码电路)可核对文件。[DataCite 总 DOI](https://api.datacite.org/dois/10.5281/zenodo.18014960) 还列出 [2026-01-12 的另一版本](https://doi.org/10.5281/zenodo.18219737)。该版页面及接口返回 403，未找到文件快照，未据此推断新版改了什么。GitHub 按题名和 `"2601.05113" in:readme` 找到的 [fast-surface-code](https://github.com/lsschmid/fast-surface-code) 研究存储，不用于编码对照。
+- 从正式版第 7 页数据声明定位 v1，[来源、存档和哈希](THIRD_PARTY.md#表面码编码电路)可核对文件。[DataCite 总 DOI](https://api.datacite.org/dois/10.5281/zenodo.18014960) 还列出 [2026-01-12 的另一版本](https://doi.org/10.5281/zenodo.18219737)。此前访问第二版返回 403，12 月 19 日从 Zenodo 的文件接口取得两版原包，比较见下节。GitHub 按题名和 `"2601.05113" in:readme` 找到的 [fast-surface-code](https://github.com/lsschmid/fast-surface-code) 研究存储，不用于编码对照。
 - 正式版将笔画转为轮廓。[OpenAlex](https://api.openalex.org/works/https://doi.org/10.1038/s41534-026-01362-4) 关联到 [arXiv:2601.05113](https://arxiv.org/abs/2601.05113)，从[源码包](https://arxiv.org/src/2601.05113)的 `main.tex` 定位 `fig-5-zero-new.pdf`。按双对数坐标恢复曲线顶点和误差棒，先转回线性概率再配对同色曲线。按分图、标记、码距和横坐标逐点核对期刊图的 496 个标记，最大相对差 0.0282%，低于预留的 0.2%。相同 ME 的中心和误差棒完全一致才合并。CSV 中 `figure` 来自源图，`journal` 来自正式版，均为读图约值。
 - **作者示例不能确定作图次数。** 原文未给逐点预算。对 q < 10⁻⁵ 的 36 个可读点，按二项标准误反推 `q(1−q)/h²` 得 999.33 万至 1000.79 万次，且 q × 10⁷ 距整数最多 0.00371。按示例脚本第 139、142 行的 `h = q(1−q)/√N` 反推只有 11–97 次，无法解释这些低概率点。每点约 1000 万次是与低错误率数据相容的推测，未用它重定主运行预算或容限。[误差棒计算](results/colmenarez-fig5-20261213/bar_check.json)
 - 正式版 PDF 的 SHA-256 为 `ec39199d784f56c8abb2fd7908bd3f943097e815aca257e2cabc583caed286d7`，源图为 `d55e06e788191793ee97d11ebdb72f118fb2859dc3c1e71cc495c692e193454f`。图表读取使用 Poppler 26.06.0。原始图点计数、作图程序的确切版本和运行参数仍待核实。
+
+## 两版电路是否相同
+
+2026-12-19 从作者 [Zenodo 版本清单](https://zenodo.org/api/records/18014961/versions)取得[第一版](https://zenodo.org/api/records/18014961/files/surface_code_encodings.zip/content)和[第二版](https://zenodo.org/api/records/18219737/files/surface_code_encodings.zip/content)。作者为 Luis Andrés Colmenárez Gómez，两版均为 [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)。第二版的 MD5 为 `7a2e4629c08834143a55ada996ac0d85`，与 Zenodo 一致。
+
+两版各有 60 条无噪声和 900 条含噪声电路。470 个文件的内容有变动，去掉量子位绘图坐标后，960 对指令逐行相同。再保留全部坐标，用 Stim 1.16.0 比较 900 对未分解的检测器错误模型，差异为 0。两版 `plot_main.py` 默认态由 X 改成 Z，解码和计数函数相同。本项目一直按目标图显式选态。
+
+第二版没有给旋转布局的桥接位加第二次 X 错误。原条件下图 5a 旋转 UEA 的 4/67 和[补图 S4 的逐点比较](COLMENAREZ_S4_REPEAT_COMPARISON.md)保持原结果。这个对照复用了已有仿真，不增加采样次数，未把额外噪声改作作者方案。
+
+将上面两份压缩包依次存为 `encodings1.zip` 和 `encodings2.zip`，在同一目录使用 Python 3.11 运行以下代码。期望输出为 `1.16.0 960 470 900`。
+
+```python
+from hashlib import sha256
+from pathlib import Path
+from zipfile import ZipFile
+import stim
+
+def circuits(path, sha):
+    assert sha256(Path(path).read_bytes()).hexdigest() == sha
+    with ZipFile(path) as z:
+        data = {k: z.read(k) for k in z.namelist()
+                if k.startswith("surface_code_encodings/") and k.endswith(".stim")}
+    assert len(data) == 960
+    return data
+
+v1 = circuits("encodings1.zip", "c9f3d465ee495d51e403725b28a0dcfb68d2a085a57734a0dfd2b657c5a7bd25")
+v2 = circuits("encodings2.zip", "bd656740b1f7464cdbfee7e3a8bbc5e275a7a282e07275511c5bfeab224ac920")
+assert v1.keys() == v2.keys()
+changed = noisy = 0
+for name, old in v1.items():
+    new = v2[name]
+    changed += old != new
+    x, y = [[s for s in b.splitlines() if not s.startswith(b"QUBIT_COORDS(")] for b in (old, new)]
+    assert x == y, name
+    if "/noisy_circuits/" in name:
+        a, b = (stim.Circuit(raw.decode()).detector_error_model() for raw in (old, new))
+        assert a == b, name
+        noisy += 1
+assert (changed, noisy) == (470, 900)
+print(stim.__version__, len(v1), changed, noisy)
+```
 
 ## 重算和重跑
 
