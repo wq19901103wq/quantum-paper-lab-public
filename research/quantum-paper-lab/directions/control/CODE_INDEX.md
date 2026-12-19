@@ -6579,6 +6579,58 @@ Cross-check our recomputed means against the previous comparison.csv.
 
 
 
+## [neutral_bath.py](scripts/neutral_bath.py)
+
+Finite optical modes for the static branches of Duan, Wang & Kimble Fig. 3.
+
+### `class Field()`
+
+Uniform Fourier modes. Only their normalised sum interacts with the cavity.
+
+### `Field.__init__(self, T, band, dt, period=64)`
+
+
+
+### `Field.branch(self, coupling, decay)`
+
+Strang step in the basis (cavity, collective excitation, bright mode).
+
+### `grid(T, band, dt, period=64)`
+
+
+
+### `solve(band, dt, period=64)`
+
+
+
+### `extrapolate(coarse, fine)`
+
+
+
+### `difference(x, y)`
+
+
+
+### `targets()`
+
+
+
+### `compare(band, data)`
+
+
+
+### `waveforms()`
+
+Test a discrete unit-norm convention inferred from the input trace alone.
+
+### `sampled_fidelities()`
+
+Apply the same 1024-point hypothesis to all eight gate fidelities.
+
+### `main()`
+
+
+
 ## [neutral_binary.py](scripts/neutral_binary.py)
 
 Correlated binary phase diagnostic; Python 3.11 standard library only.

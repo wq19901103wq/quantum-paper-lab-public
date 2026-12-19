@@ -9057,6 +9057,19 @@
         "noise-qec",
         "reproduction-methods"
       ]
+    },
+    {
+      "id": "neutral-bath-comparison",
+      "path": "directions/control/NEUTRAL_BATH_COMPARISON.md",
+      "title": "中性原子门图 3 的离散光场与波形高度",
+      "category": "implementation",
+      "summary": "图 3A 的绝对高度，图 3B 门保真度及耦合敏感性，图 3C 和图 3D 静态自发损失的有限频率模式仿真。",
+      "topic_ids": [
+        "kimble-lab",
+        "quantum-networks",
+        "reproduction-methods",
+        "neutral-atom-foundations"
+      ]
     }
   ],
   "search_goal_groups": [
@@ -12277,7 +12290,8 @@
         "neutral-quadrature-comparison",
         "neutral-exchangeable-comparison",
         "neutral-sampling-comparison",
-        "neutral-continuum-comparison"
+        "neutral-continuum-comparison",
+        "neutral-bath-comparison"
       ],
       "relations": [
         {
@@ -12349,6 +12363,11 @@
           "catalog": "runs",
           "id": "control-neutral-continuum",
           "reason": "检验正文振幅衰减下的损失，逐点比较 2 至 5 个原子的静态和时变结果。"
+        },
+        {
+          "catalog": "runs",
+          "id": "control-neutral-bath",
+          "reason": "图 3A 的绝对高度，图 3B 门保真度及耦合敏感性，图 3C 和图 3D 静态自发损失的有限频率模式仿真。"
         }
       ]
     },
@@ -16736,7 +16755,8 @@
         "broadband-pump-comparison",
         "fern-source-comparison",
         "broadband-joint-comparison",
-        "mek-journal-comparison"
+        "mek-journal-comparison",
+        "neutral-bath-comparison"
       ],
       "relations": [
         {
@@ -19168,6 +19188,11 @@
           "catalog": "runs",
           "id": "qec-mek-journal",
           "reason": "按正式刊版第 201–209 页穷举两种蒸馏电路的错误模式，核对图 5–7、表 1、图 A.1b 及目标错误率下的成本。"
+        },
+        {
+          "catalog": "runs",
+          "id": "control-neutral-bath",
+          "reason": "图 3A 的绝对高度，图 3B 门保真度及耦合敏感性，图 3C 和图 3D 静态自发损失的有限频率模式仿真。"
         }
       ]
     },
@@ -19841,7 +19866,8 @@
         "w-phases-comparison",
         "qnd-scales-comparison",
         "broadband-pump-comparison",
-        "broadband-joint-comparison"
+        "broadband-joint-comparison",
+        "neutral-bath-comparison"
       ],
       "relations": [
         {
@@ -22195,6 +22221,11 @@
           "catalog": "runs",
           "id": "control-broadband-joint",
           "reason": "用宽带传态图 5、6 两个峰值限制共同泵浦，消去连续阈值，检查带宽是否相容。"
+        },
+        {
+          "catalog": "runs",
+          "id": "control-neutral-bath",
+          "reason": "图 3A 的绝对高度，图 3B 门保真度及耦合敏感性，图 3C 和图 3D 静态自发损失的有限频率模式仿真。"
         }
       ]
     },
@@ -22607,7 +22638,8 @@
         "zhang-pump-model-comparison",
         "w-phases-comparison",
         "broadband-pump-comparison",
-        "broadband-joint-comparison"
+        "broadband-joint-comparison",
+        "neutral-bath-comparison"
       ],
       "relations": [
         {
@@ -23234,6 +23266,11 @@
           "catalog": "runs",
           "id": "control-broadband-joint",
           "reason": "用宽带传态图 5、6 两个峰值限制共同泵浦，消去连续阈值，检查带宽是否相容。"
+        },
+        {
+          "catalog": "runs",
+          "id": "control-neutral-bath",
+          "reason": "图 3A 的绝对高度，图 3B 门保真度及耦合敏感性，图 3C 和图 3D 静态自发损失的有限频率模式仿真。"
         }
       ]
     },
@@ -28257,7 +28294,8 @@
         "neutral-quadrature-comparison",
         "neutral-exchangeable-comparison",
         "neutral-sampling-comparison",
-        "neutral-continuum-comparison"
+        "neutral-continuum-comparison",
+        "neutral-bath-comparison"
       ],
       "related_source_ids": [
         "kimble-author-feed"

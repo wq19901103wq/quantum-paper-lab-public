@@ -1,6 +1,6 @@
 # 逐篇实现清单
 
-共 70 篇，765 项运行记录（含本地模拟与分析）；完整复现 7 篇。
+共 70 篇，766 项运行记录（含本地模拟与分析）；完整复现 7 篇。
 
 查跨方向的论文、方法和原文，可打开 [AI × 量子计算逐篇书目](docs/AI_QUANTUM_PAPERS.md)。本表按实现登记统计。
 
@@ -12,7 +12,7 @@
 | --- | ---: | --- |
 | [原子重排](directions/rearrangement/PAPERS.md) | 10 | 92 项运行记录；完整复现 0 篇 |
 | [成像、光镊生成与读出](directions/imaging-readout/PAPERS.md) | 7 | 48 项运行记录；完整复现 0 篇 |
-| [实验控制与自动优化](directions/control/PAPERS.md) | 28 | 257 项运行记录；完整复现 2 篇 |
+| [实验控制与自动优化](directions/control/PAPERS.md) | 28 | 258 项运行记录；完整复现 2 篇 |
 | [纠错与神经解码](directions/qec/PAPERS.md) | 23 | 355 项运行记录；完整复现 5 篇 |
 | [编译与调度](directions/compilation/PAPERS.md) | 2 | 13 项运行记录；完整复现 0 篇 |
 
@@ -165,6 +165,7 @@
 - [磁光阱图 4b 的阶跃补偿](directions/control/results/mot-response-20261215/metrics.json)：第 16 步补偿 82.90%，原图 93.98%，相差 −11.08 个百分点。 限制：统一平移一步不能解释两组第 24 步的偏差。
 - [MOT 仿真兼容移植短运行](directions/control/results/mot-smoke-20261102/metrics.json)：作者查表环境、生成器和 DDPG 移植，20 预热与20训练回合。 限制：完整预算训练仍在运行，短运行只确认方法可执行。
 - [磁光阱图 4b 的转冷时刻](directions/control/results/mot-trajectories-20261215/metrics.json)：第 16 步论文补偿约 93.98%，本地为 82.90%，低 11.08 个百分点。按设定值 6Γ 判断，两组均值曲线本地第 24 步转冷，原图第 25 步转冷。 限制：原图只有均值曲线，无法由此确定各回合转冷步，也无法估计提早转冷对末端奖励的影响。
+- [中性原子门图 3 的离散光场与波形高度](directions/control/results/neutral-bath-20261219/metrics.json)：按输入波形推断的 1,024 点平方和归一，图 3A 四条反射的绝对高度符合 3,833/3,833 点。离散外场下，正文的耦合敏感性达标，图 3B 的八个保真度仍偏低。 限制：1,024 点是推断设置。正文衰减约定下静态损失 0/52，引文约定下 52/52。时变部分沿用旧记录，原相位样本未公开。
 - [Duan、Wang 与 Kimble 图 3D 的相关运动](directions/control/results/neutral-binary-20261216/metrics.json)：两个原子取等概率时，原文损失为 0.075154，正文衰减得到 0.141452，半衰减得到 0.075682。 限制：两种衰减下都无法用这一类相关相位解释原图，实际运动分布未知。
 - [Duan、Wang 与 Kimble 图 3D 的相位与损失](directions/control/results/neutral-continuum-20261216/metrics.json)：原图 8 点都在解析下界之下。时变双原子的原图值为 0.075154，损失至少为 0.097476。改变初相位分布无法消除差异。 限制：结论限于等权活跃子集、指定脉冲和振幅衰减 a=1，不能确定作者实际使用的衰减约定。
 - [中性原子门图 3D 的相位分布](directions/control/results/neutral-exchangeable-20261216/metrics.json)：两种衰减下各 252 个顶点的任意混合均不能同时吻合四点。 限制：结论限于共同五元分布的六节点网格。
