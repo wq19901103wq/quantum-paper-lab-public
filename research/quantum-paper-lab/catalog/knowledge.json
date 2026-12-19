@@ -8976,6 +8976,17 @@
         "quantum-squeezing",
         "reproduction-methods"
       ]
+    },
+    {
+      "id": "sivak-sensitivity-comparison",
+      "path": "directions/qec/SIVAK_SENSITIVITY_COMPARISON.md",
+      "title": "Sivak 图 5c 的学习速度能否在三档控制参数下同时复现？",
+      "category": "implementation",
+      "summary": "用两批小 P 训练和已有 P=30 轨迹对照图 5c，按倒数坐标和式 (8) 分别比较学习速度。",
+      "topic_ids": [
+        "noise-qec",
+        "reproduction-methods"
+      ]
     }
   ],
   "search_goal_groups": [
@@ -13191,7 +13202,8 @@
         "mek-table-chain-comparison",
         "fern-precision-comparison",
         "shor-nodes-comparison",
-        "fern-equal-axes-comparison"
+        "fern-equal-axes-comparison",
+        "sivak-sensitivity-comparison"
       ],
       "relations": [
         {
@@ -14633,6 +14645,11 @@
           "catalog": "runs",
           "id": "qec-fern-equal-axes",
           "reason": "对原文 V.B 的 x=z 比较覆盖所有物理 y，按联合 Pauli 分布核对 15 位与 25 位的恒等信道收敛范围，并复算九个印数。"
+        },
+        {
+          "catalog": "runs",
+          "id": "qec-sivak-sensitivity",
+          "reason": "用两批小 P 训练和已有 P=30 轨迹对照图 5c，按倒数坐标和式 (8) 分别比较学习速度。"
         }
       ]
     },
@@ -16623,7 +16640,8 @@
         "peters-blocks-comparison",
         "peters-online-comparison",
         "w-phases-comparison",
-        "qnd-scales-comparison"
+        "qnd-scales-comparison",
+        "sivak-sensitivity-comparison"
       ],
       "relations": [
         {
@@ -19025,6 +19043,11 @@
           "catalog": "runs",
           "id": "control-qnd-scales",
           "reason": "复算 Kimble 等图 4 源图的六条曲线，用相邻割线斜率比检验固定角虚线的横纵对数坐标能否单独缩放。"
+        },
+        {
+          "catalog": "runs",
+          "id": "qec-sivak-sensitivity",
+          "reason": "用两批小 P 训练和已有 P=30 轨迹对照图 5c，按倒数坐标和式 (8) 分别比较学习速度。"
         }
       ]
     },
