@@ -1,0 +1,80 @@
+{
+  "experiment": {
+    "id": "control-peters-online",
+    "direction": "control",
+    "environment": ".deps/bk98",
+    "script": "scripts/peters_online.py",
+    "scope": "按更正噪声模型前的作者训练程序，从随机策略独立重跑图 7 的在线奖励与首次达到末箱九成的回合。"
+  },
+  "date": "2026-12-19",
+  "status": "passed",
+  "status_scope": "execution",
+  "exit_code": 0,
+  "paper_id": "arxiv:2606.30765",
+  "paper_reproduced": false,
+  "scope": "按更正噪声模型前的作者训练程序，从随机策略独立重跑图 7 的在线奖励与首次达到末箱九成的回合。",
+  "result": "旧模型图 7 从头训练 10,544 个回合，首次达到末箱平均奖励的九成在第 2,750 回合所在箱，较正文约 2,250 回合差 +500，超出 ±50 回合。",
+  "limitations": "作者没有锁定 SDE 随机增量，种子 27 不保证逐点重复。末十箱仅用于敏感性对照。旧模型样例独立列出，不能用于替代更正腔噪声后的控制基准。",
+  "python": "3.11.15",
+  "dependencies": "Offline Python standard library. Training Python 3.10.20 and 3a8945c requirements.txt",
+  "command": [
+    "python3",
+    "-B",
+    "scripts/peters_online.py",
+    "--output",
+    "replay/peters-online/metrics.json"
+  ],
+  "test_command": [
+    "python3",
+    "-B",
+    "-m",
+    "unittest",
+    "discover",
+    "-s",
+    "tests",
+    "-p",
+    "test_peters_online.py"
+  ],
+  "reproduction_guide": "PETERS_ONLINE_COMPARISON.md",
+  "sha256": {
+    "scripts/peters_online.py": "ba89c65d237b400c6a5aec3b4eb5e4da10bcc48223a1171d680bb4b47b338551",
+    "tests/test_peters_online.py": "54907da47750b1f4bad7540f4184299e1ae28e986442e278f22e83679efd02d1",
+    "results/peters-online-20261219/budget.json": "3de508bd4212563cbdb996495b63b1d147e9b62b73b9c6dabaa9f3d1576505ee",
+    "results/peters-online-20261219/comparison.csv": "264e87dc3413da96bc49d2614eb202129a47127a87dcd8bfae8774a4b7af15a9",
+    "results/peters-online-20261219/episodes.csv": "b3d208de7e860fa0a4353d18bbdf8861445edb16e383996f0b60fbbf65e6c033",
+    "results/peters-online-20261219/interrupted.json": "ce2f91e7582345d8fef3df4e2d49ef67df23777ee8c348cf428cfce4dd6eeaab",
+    "results/peters-online-20261219/metrics.json": "8bee4c8d221b1eded1eb8384ba126e494131ae1a87ff55a5c4bd3fb157e5c8bb",
+    "results/peters-online-20261219/online.csv": "79d16c65cce7f475dbc9cdc57133469a340a0bb4648fcba2498509385c3b08b5",
+    "results/peters-online-20261219/online.png": "8e6e7e585480a81b7e1038f7b7e19c40193744f4600dbfaff0bc92941dd17bdf",
+    "results/peters-online-20261219/protocol.md": "fa22935940376e9ea9bb6354df6fe06fb836e4cc4b999ae7d284844fa106ed2b",
+    "results/peters-online-20261219/source.json": "669bac417165435376489eeb5d7a9d748e111fe114a3d47e6370969ff53c7d24",
+    "scripts/peters_training.py": "97e3218d6c94215d358be21606b4ba31d68a0a4ce8b1da63f5685a612021b4cc",
+    "references/peters/mlp_sim_training_log.csv": "bacbe8cc94475cc70a6f50616c34ad6091db1a4cefd8e087a102aa95c05df2c6",
+    "references/peters/fig7.csv": "86f25f0fc181546e24b83c028a49c52e182ffb5a5216f2e62f7a7c0e2fdfb56f"
+  },
+  "result_kind": "simulation",
+  "source_commit": "3a8945ca5f5a372594f2c5f412664e9cde1b9b28",
+  "source_sha256": {
+    "requirements.txt": "24c1c2bfc40e81c6ad9fe52bb8a52213f9d9b07ba9b903799507710e97ce512a",
+    "scripts/verify_sde_backend.py": "c732b89d5492f5c7b7aab11ff60df4084c6fc720102ac63ef1998b12042a2379",
+    "src/__init__.py": "01ba4719c80b6fe911b091a7c05124b64eeece964e09c058ef8f9805daca546b",
+    "src/rl_env/__init__.py": "01ba4719c80b6fe911b091a7c05124b64eeece964e09c058ef8f9805daca546b",
+    "src/rl_env/differentiator.py": "150caa1ad365b8cdd27b42974d265aa25cbf13a3f55cb42b02554caeed04e4a9",
+    "src/rl_env/environment.py": "f920e8f7402f27b6cf644232b9cd52cbb40f288767acef8315d5e98337ed4f97",
+    "src/rl_env/train_utils.py": "c03a10be724633045323093ffe41e3822d73671df9377c960f75db16e5fd92d6",
+    "src/training/__init__.py": "01ba4719c80b6fe911b091a7c05124b64eeece964e09c058ef8f9805daca546b",
+    "src/training/train_network_simulation.py": "a7fe75dd9959d678dc1ec1d3ec17c2ec6e3b4cebf041ed80658f0769165cbcaf"
+  },
+  "training_steps": 1021952,
+  "gradient_updates": 126720,
+  "training_episodes": 10544,
+  "validation_episodes": 1000,
+  "seed": 27,
+  "speed_passed": false,
+  "training_command": "python3.10 src/training/train_network_simulation.py --run-name sample --no-live-plots",
+  "source_history": [
+    "e6729cf3952ee981956f57dae848c111b0e29fc9",
+    "3a8945ca5f5a372594f2c5f412664e9cde1b9b28",
+    "ad938ca8c7643891f7e21e0e93caba17471b89c9"
+  ]
+}

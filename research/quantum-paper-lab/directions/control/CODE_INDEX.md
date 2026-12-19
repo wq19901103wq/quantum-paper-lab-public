@@ -7393,6 +7393,38 @@ Replay Peters Fig. 4c with the second 64x64 linear map evaluated in row blocks.
 
 
 
+## [peters_online.py](scripts/peters_online.py)
+
+Reconstruct Fig. 7 online rewards from the legacy Peters MLP trainer's monitors.
+
+### `require(ok, reason)`
+
+
+
+### `read_monitor(path)`
+
+
+
+### `extract(source, dest)`
+
+Copy only the learning measurements. Do not load serialized model code.
+
+### `reconstruct(events, total)`
+
+SB3 stores every simultaneous completion before logging each fourth episode.
+
+### `crossing(groups, window=1)`
+
+
+
+### `compare(folder, output)`
+
+
+
+### `plot(output, result)`
+
+Plot the same bins as the CSV, including the two points around warm-up.
+
 ## [peters_operations.py](scripts/peters_operations.py)
 
 Structural operation counts for the six Peters revised Fig. 4d controllers.

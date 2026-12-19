@@ -964,6 +964,13 @@
       "scope": "对 64×64 策略的第二层按 16 行分块，重跑 16,000 回合，合并另五类控制器的 80,000 回合。"
     },
     {
+      "id": "control-peters-online",
+      "direction": "control",
+      "environment": ".deps/bk98",
+      "script": "scripts/peters_online.py",
+      "scope": "按更正噪声模型前的作者训练程序，从随机策略独立重跑图 7 的在线奖励与首次达到末箱九成的回合。"
+    },
+    {
       "id": "control-peters-operations",
       "direction": "control",
       "environment": ".deps/bk98",
