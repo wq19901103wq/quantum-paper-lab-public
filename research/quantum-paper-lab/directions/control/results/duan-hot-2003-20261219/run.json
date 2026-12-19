@@ -1,0 +1,64 @@
+{
+  "experiment": {
+    "id": "control-duan-hot-atoms",
+    "direction": "control",
+    "environment": ".venv",
+    "script": "scripts/duan_hot_atoms.py",
+    "scope": "复算式 (20)–(23) 的耦合模动力学、式 (18) 理想脉冲及式 (24)–(26) 噪声，对照图 2–8 矢量曲线与正文数值。"
+  },
+  "date": "2026-12-19",
+  "status": "passed",
+  "status_scope": "execution",
+  "exit_code": 0,
+  "paper_id": "doi:10.1103/PhysRevA.67.032305",
+  "paper_reproduced": false,
+  "scope": "复算式 (20)–(23) 的耦合模动力学、式 (18) 理想脉冲及式 (24)–(26) 噪声，对照图 2–8 矢量曲线与正文数值。",
+  "result": "图 2、3、5、7、8 的理想虚线（各 256 点）在推断驱动峰值比 Ω_m/g=3,20,2,5,5 与显示比例 sqrt(T/255) 下全部落在 1 EPS 点内。图 4 中 g/k=2..6 五个圆圈差值不超过 0.00019。正文图 2 的 P_spon=4.0277%（原文 4.0%）、P_tran=0.03966%（原文 0.04%）符合。",
+  "limitations": "含推断设置，作者未确认：图 2–5 图注未写驱动峰值，显示比例 sqrt(T/255) 为作图约定。图 3 短脉冲、图 5 相位细节、图 6 第三组失配率及图 7–8 运动原子噪声与原文仍有差异，保留部分复现。",
+  "python": "3.11.15",
+  "dependencies": "NumPy 1.26.4, SciPy 1.12.0, Matplotlib 3.7.2; Python standard library for EPS path parsing.",
+  "command": [
+    ".venv/bin/python",
+    "-B",
+    "scripts/duan_hot_atoms.py",
+    "--output",
+    "results/duan-hot-2003-20261219/metrics.json",
+    "--plot"
+  ],
+  "source_replay": [
+    ".venv/bin/python",
+    "-B",
+    "scripts/duan_hot_atoms.py",
+    "--source",
+    "0208051.tar.gz",
+    "--output",
+    "replay/hot-atoms/metrics.json"
+  ],
+  "test_command": [
+    ".venv/bin/python",
+    "-B",
+    "-m",
+    "unittest",
+    "discover",
+    "-s",
+    "tests",
+    "-p",
+    "test_duan_hot_atoms.py"
+  ],
+  "reproduction_guide": "DUAN_HOT_COMPARISON.md",
+  "sha256": {
+    "scripts/duan_hot_atoms.py": "b97c7dac4513c5b287ce52d0c72c998a5b811b881586f5aa2790cd0f41de6a20",
+    "tests/test_duan_hot_atoms.py": "8f305f0b7404e5f5fcb056c1b57cef4108ee6b1b0034b7ed091a77b9cbe5c77c",
+    "results/duan-hot-2003-20261219/protocol.md": "71b86d22a2a023036b0ea38c847e940a500acd955fc3ac309417b33523499e82",
+    "results/duan-hot-2003-20261219/metrics.json": "ae1730c0a7dc9981c41270d5354e29cab2b549db11c2e6c36c89b8ec9aeb7879",
+    "results/duan-hot-2003-20261219/comparison.csv": "b314d17760c5f17111398fc43f0b5dde69aed0ca44a297d729378822914ee50d",
+    "results/duan-hot-2003-20261219/curves.csv": "a18e649d6c0fab664e52e99c103860fa53fd1903aff4b1731280fbbca086982f",
+    "results/duan-hot-2003-20261219/comparison.png": "be2e9f8a59f4eba00733dff52ed8010306b1b3d74f4d51990afed8efb4506383",
+    "results/duan-hot-2003-20261219/reference.csv": "fa99f778e69f35356e27d8bb029e7af1a955b565d9a79fa89c91e9cf8eeed3f3"
+  },
+  "result_kind": "simulation",
+  "sources_sha256": {
+    "0208051.tar.gz": "448b84b6a642687348de13ba32d2130759625c71f16605bf4764e0ada720fa17",
+    "DUApra03.pdf": "cb3016fb0f26f306620b40273a13cac79558c1c16a08bf34fef0b346c96bf8f9"
+  }
+}

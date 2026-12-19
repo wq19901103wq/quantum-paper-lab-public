@@ -1,8 +1,8 @@
 # 论文仿真累计进度
 
-截至 2026-12-19 22:01（北京时间），五个方向共登记 **70 篇**，其中 **42 篇已有仿真成果**。累计完整复现 11 篇，部分复现 31 篇。下表按[当前状态](AGENT_GUIDE.md#论文复现进度分类)只归类一次。本批续跑已结束。
+截至 2026-12-19 22:33（北京时间），五个方向共登记 **71 篇**，其中 **43 篇已有仿真成果**。累计完整复现 11 篇，部分复现 32 篇。下表按[当前状态](AGENT_GUIDE.md#论文复现进度分类)只归类一次。当前没有正在运行的仿真。
 
-**与[12 月 19 日 21:34](https://github.com/wq19901103wq/quantum-paper-lab-public/blob/40315aa11a7771ee5d9f5b17e9a17d8102f45412/research/quantum-paper-lab/docs/SIMULATION_PROGRESS.md)相比，新增完整复现 0 篇，首次部分达标 0 篇。** 本次仅续算[Braunstein 与 Kimble，连续变量传态](../directions/control/BK_MESH_COMPARISON.md)。图 2 每轴 60 格（含推断设置，作者未确认）。图 2b 中心约 −0.270，原条件为 −0.220533，差 +0.049467。原图谷底在第 892 行，放宽投影后的行号上界为 857.54。保留部分复现。
+**与[12 月 19 日 22:01](https://github.com/wq19901103wq/quantum-paper-lab-public/blob/aa6f9516014442ce1e60f3de9a873aa91e58a6e4/research/quantum-paper-lab/docs/SIMULATION_PROGRESS.md)相比，新增完整复现 0 篇，首次部分达标 1 篇。** 本次新登记并复算[Duan、Kuzmich 与 Kimble，热囚禁原子腔 QED](../directions/control/DUAN_HOT_COMPARISON.md)（Phys. Rev. A 67, 032305）。精确积分式 (20)–(23)，图 2、3、5、7、8 的理想虚线（各 256 点）在推断驱动峰值比与显示比例 √（T/255）下全部落在 1 EPS 点内；图 4 中 ḡ/κ=2,…,6 的损耗圆圈差值不超过 0.00019；正文图 2 的 P_spon=4.0277%（原文 4.0%）和 P_tran=0.03966%（原文 0.04%）符合。短脉冲、相位细节和运动原子噪声仍有差异，保留部分复现。上一轮连续变量传态图 2 的网格对照结果保留不变。
 
 [12 月 19 日 10:32 的进度](https://github.com/wq19901103wq/quantum-paper-lab-public/blob/b1de59138da1131bd087a3bac0cb5917df1b88c9/research/quantum-paper-lab/docs/SIMULATION_PROGRESS.md)保留了 12 组训练、三档原文对照与提交记录。[Smith 与 Smolin 的退化码](../directions/qec/SMITH_VERSIONS_COMPARISON.md)按正文方向和初版明列的基线精度，两幅主图均达标，由部分转为完整。详见[12 月 17 日批次 19 篇的结果、限制与提交](REPRODUCTION_20261217.md#本轮结果与剩余问题)。
 
@@ -11,13 +11,13 @@
 | 方向 | 完整复现 | 部分复现 | 正在运行 | 缺少条件 | 背景或综述 | 登记合计 |
 |---|---:|---:|---:|---:|---:|---:|
 | [纠错与神经解码](../directions/qec/PAPERS.md) | 7 | 12 | 0 | 3 | 1 | 23 |
-| [控制与优化](../directions/control/PAPERS.md) | 4 | 14 | 0 | 10 | 0 | 28 |
+| [控制与优化](../directions/control/PAPERS.md) | 4 | 15 | 0 | 10 | 0 | 29 |
 | [原子重排](../directions/rearrangement/PAPERS.md) | 0 | 2 | 0 | 8 | 0 | 10 |
 | [成像与读出](../directions/imaging-readout/PAPERS.md) | 0 | 2 | 0 | 4 | 1 | 7 |
 | [编译](../directions/compilation/PAPERS.md) | 0 | 1 | 0 | 1 | 0 | 2 |
-| **总计** | **11** | **31** | **0** | **26** | **2** | **70** |
+| **总计** | **11** | **32** | **0** | **26** | **2** | **71** |
 
-按[论文登记](../catalog/papers.json)中的稳定 ID 归类。Zen 的两组图只算一篇。Sivak 在控制方向登记，对照文件在纠错方向。累计达标范围沿用[已公开的逐篇成果](../../../README.md#仿真复现进展)。有历史运行的 65 篇共 [**772 条记录**](../catalog/runs.json)，包括基线、诊断与离线重算。缺少条件的 26 篇中，23 篇已做过这些工作，3 篇还没有运行记录。缺少可比仿真目标的条目注明具体范围，不要求搭建硬件。
+按[论文登记](../catalog/papers.json)中的稳定 ID 归类。Zen 的两组图只算一篇。Sivak 在控制方向登记，对照文件在纠错方向。累计达标范围沿用[已公开的逐篇成果](../../../README.md#仿真复现进展)。有历史运行的 66 篇共 [**773 条记录**](../catalog/runs.json)，包括基线、诊断与离线重算。缺少条件的 26 篇中，23 篇已做过这些工作，3 篇还没有运行记录。缺少可比仿真目标的条目注明具体范围，不要求搭建硬件。
 
 每篇的链接指向原文对照或论文来源。原条件、容差、数据和代码版本见各篇记录。[12 月 17 日批次明细](REPRODUCTION_20261217.md)与[按偏差查经验](REPRODUCTION_DIAGNOSIS.md#按偏差找案例)可分别查本批变化与排查方法。
 
@@ -37,7 +37,7 @@
 | [van Loock 等，宽带传态](../directions/control/BROADBAND_COMPARISON.md) | **完整复现（含推断设置，作者未确认）。** 图 5–7 的 1,049 个点、十个峰值和式 (78) 数值例均符合。用推断的 0.1 步长扫描，正文十个近似带宽全部吻合。连续求根按原 ±0.05 通过 1/10。式 (62) 换算得 0.501266，较正文 0.56 低 0.058734。 [十组扫描](../directions/control/results/broadband-20261214/grid.csv) · [连续解与差值](../directions/control/results/broadband-spectra-20261219/comparison.csv) |
 | [Shor 与 Smolin，分块纯化](../directions/qec/SHOR_CHART_COMPARISON.md) | 完整复现（含推断设置，作者未确认）。表 I 的 16 种输入均吻合。表 II 用步长 0.000060 扫描、遇半取偶，14 个印数全部吻合。图 3 按 0.0001 取点，202 个实线正产率节点和 832 个图形位置均符合。k=5 的连续阈值为 0.809643912，原文 0.8096，差 +0.000043912。表和图分别推断，作者的工作簿和制表程序未取得。连续根按原 ±0.00005 通过 9/14，同横坐标产率按半线宽通过 609/832。 [阈值原始差值](../directions/qec/results/shor-chart-20261219/comparison.csv) · [显示值](../directions/qec/results/shor-chart-20261219/display.csv) · [复跑](../directions/qec/results/shor-chart-20261219/run.json) |
 
-## 部分复现（31 篇）
+## 部分复现（32 篇）
 
 | 论文与来源 | 已有结果与剩余问题 |
 |---|---|
@@ -53,6 +53,7 @@
 | [Duan 与 Kimble，多原子纠缠](../directions/control/DUAN_COMPARISON.md) | 两腔 36 种读出和十原子例达标。五原子概率按原式为 0.00017442，原文 0.00019，差 −0.00001558。 [等待时间分布](../directions/control/DUAN_DURATION_COMPARISON.md)中，按原公式，在正文的平均次数内至少成功一次的概率分别为 63.23% 和 61.01%，属本地推算。 [GHZ 点击记录](../directions/control/DUAN_GHZ_COUNTS_COMPARISON.md)中，N=2 至 12 的非等幅端点目标都只接受全 h，条件概率与推导差不超过 2.78×10⁻¹⁷。 [脉冲数反演](../directions/control/DUAN_PULSES_COMPARISON.md)中，两种模型下十原子均仅 M=50、51 同时符合概率和平均轮数。五原子没有可行整数。 [可分端点误纳](../directions/control/DUAN_ENDPOINTS_COMPARISON.md)中，两算例若要同时吻合，印刷式需误纳两类可分端点各约 90.99% 才能达到下限，直接计数需约 82.67%。原文排除可分态，反推不改变五原子判定。 <br> [复叠加态条件点击概率](../directions/control/DUAN_COMPLEX_CLICKS_COMPARISON.md)显示，九组复目标共 2,044 条偏振记录，校正相位后各有一条达标。保真度与 1 的最大差为 4.44×10⁻¹⁶，十原子全 h 条件概率为 0.00039822。这九组是本地输入，论文未列出对应概率。该结果以各脉冲发出一个光子为条件，不能解决五原子绝对成功率的差异。 <br> [偏振点击、原子条件态和纯度](../directions/control/DUAN_CONDITIONAL_COMPARISON.md)　两至十原子的 4079 条前缀中，条件态保真度与 1 最大相差 4.45×10⁻¹⁶ 以下。五原子末步全 h 的正文二项参照为 1/32，逐步集体产生条件下为 1/6，差 +13/96。 <br> [单腔两组成功率能否由偏振不平衡同时解释](../directions/control/DUAN_POLARIZATION_BIAS_COMPARISON.md)　五原子正文为 0.00019、5400 次，印刷式为 0.00017442、5733.29 次。直接占用模型在均匀偏振处取得最高 0.00018，差 −0.00001，平均次数高 155.56。十原子两项仍符合。 |
 | [Duan、Wang 与 Kimble，中性原子门](../directions/control/NEUTRAL_GATES_COMPARISON.md) | 图 3 的五条波形按峰值归一后，4,790 个顶点均吻合。八个保真度数值均偏低。 <br> [离散光场与波形高度](../directions/control/NEUTRAL_BATH_COMPARISON.md)　按输入波形推断的 1,024 点平方和归一，图 3A 四条反射的绝对高度符合 3,833/3,833 点。离散外场下，正文的耦合敏感性达标，图 3B 的八个保真度仍偏低。1,024 点是推断设置。正文衰减约定下静态损失 0/52，引文约定下 52/52。时变部分沿用旧记录，原相位样本未公开。 |
 | [Lougovski 等，W 态边界](../directions/control/W_STATE_COMPARISON.md) | 图 2 三个极值、图 3–10 抽取的边界点相符。图 12 在 R=0.5 时下界 0.3523 比容差上缘高 0.00033228。 [图 11、12 的 2+2 边界](../directions/control/W_REFLECTIVITY_COMPARISON.md)中，输出端模型在原反射率下只过 2/12。取 η≥0.5 时，同图六点分别需要 0.527173 至 0.549671、0.579208 至 0.601358。 [共同角度](../directions/control/W_COMMON_ANGLE_COMPARISON.md)中，同一角度偏移可覆盖 12 点，印刷值只通过 2/12。 <br> [两类边界的共同角度](../directions/control/W_SHARED_WITNESS_COMPARISON.md)显示，图 12 的 R=0.1、0.3 两点在整个候选角度区间内均被排除，上界分别低于原图容差下沿 0.01938、0.00388。仅限式 (30) 的输出端损耗假设。R=0.2、0.6 缺该组归档输入，其余未排除点不能判为相容。 <br> [图 11、12 混态上界](../directions/control/W_PRODUCT_POINTS_COMPARISON.md)。 <br> [前次汇总的图 11、12 损耗虚线最小值区间](../directions/control/W_JOINT_BOUNDS_COMPARISON.md)　37 点中 12 点的最小值区间全部落在容差内，21 点可排除，4 点在当时未决。图 12 完全可分态 R=0.5 原图 0.33196772，下界 0.35230000，至少高 0.02033228。 <br> [图 11 完全可分混态剩余四点](../directions/control/W_HIGH_R_COMPARISON.md)　R=0.2 原图 0.58279015，全局最小值 0.60123193，差 +0.01844178，达标。R=0.7 至 0.9 均超差。图 11、12 的 37 点合计 13 点在容差内，24 点排除，未决 0 点。 [图 10–12 的相位对照](../directions/control/W_PHASES_COMPARISON.md)中，限制同相能对上 116/116 个虚线点。开放相位后，图 12 的完全可分态可比原图容差下沿低 0.04894。 |
+| [Duan、Kuzmich 与 Kimble，热囚禁原子单光子源](../directions/control/DUAN_HOT_COMPARISON.md) | 精确积分式 (20)–(23)。图 2、3、5、7、8 的理想虚线各 256 点在推断 Ω_m/g=3,20,2,5,5 与显示比例 √（T/255）下均落在 1 EPS 点内。图 4 的 ḡ/κ=2,…,6 五个圆圈差值不超过 0.00019；图 2 的 P_spon=4.0277%、P_tran=0.03966% 符合。图 3 短脉冲 P_spon=33.71%（原文 36%）、P_tran=6.76%（原文 3.2%），图 6 第三组失配 0.0048%（原文 6.9%），图 7、8 运动原子噪声未吻合。含推断设置，作者未确认。 [判据](../directions/control/results/duan-hot-2003-20261219/protocol.md) · [逐项差值](../directions/control/results/duan-hot-2003-20261219/comparison.csv) · [复跑](../directions/control/results/duan-hot-2003-20261219/run.json) |
 | [Duan 与 Kimble，腔辅助光子门](../directions/control/PHOTONIC_CPF_COMPARISON.md) | 式 (1) 的四组相位与复位、图 2a 的三项时间达标。图 2b、2c 分别通过 1/5 和 0/5。 [离散外场及连续场下界](../directions/control/CPF_RESERVOIR_COMPARISON.md)显示，按本次输入、归一和损失定义，加密网格无法消除 10 项超差。 |
 | [Kimble 等，量子无损干涉仪](../directions/control/QND_OPTICS_COMPARISON.md) | 表 II 四行及图 10、12–14 所比曲线通过。图 4 虚线的 PDF 抽样通过 14/101 点，[EPS 全部顶点](../directions/control/QND_DASHED_COMPARISON.md)通过 16/117 点，其余五线通过 197/197 点。允许源图顶点取整后，85 对同频点给出的共同压缩因子范围仍与虚线不相容。 [期刊图 4](../directions/control/QND_JOURNAL_COMPARISON.md)的虚线仍有 84/152 个位置在读图误差外超差。其余五线中心值通过 118/128，计入读图误差后没有明确超差点。 [图 4 的坐标缩放](../directions/control/QND_SCALES_COMPARISON.md)中，相邻两段的斜率比排除了此前未覆盖的极小和极大倍率。 |
 | [Boozer 等，单原子激光](../directions/control/BOOZER_LASER_COMPARISON.md) | 图 7、8 四能级布居吻合。图 13c、14c 的蓝线各有 1,995 个可读位置，分别通过 638、506 个。 [两窗交集](../directions/control/BOOZER_OVERLAP_COMPARISON.md)中，图 13、14 双模预测在各 201 个重叠时刻均未同时命中两窗。 <br> [图 12c、d 偏振权重](../directions/control/BOOZER_POLARIZATION_COMPARISON.md)显示，原双偏振平均只通过 2/99。两面板共用非负权重时，最小最大绝对误差约 0.00120958，达到原容差的 10.25 倍。限于归档常相位模型，不含偏振相干项。未确认原作者场参数和失谐设置。 <br> [图 12 双偏振相干项的可行性](../directions/control/BOOZER_COHERENCE_COMPARISON.md)　原双偏振平均通过 2/99。等权时两面板最难点需要的归一相干幅度分别为 0.74177 和 0.80428。逐点允许任意相干项时，共同权重可在 0.21175 至 0.80521 之间。 <br> [图 12 两偏振稳态的相干项与对称性](../directions/control/BOOZER_MODE_SYMMETRY_COMPARISON.md)　图 12c、d 原模型通过 2/99。即使逐点选择无损偏振投影，97 个非零点仍超差。两面板最大偏差处的理论最低光子数为 0.01545628、0.02157247，比原图高 0.01112501、0.01706211。 |

@@ -3180,6 +3180,50 @@ Min vertical separation from the top solid; never join different dashes.
 
 
 
+## [cat_erratum.py](scripts/cat_erratum.py)
+
+DSS quant-ph/9706061v3. Distinguish the 1999 correction from endnote [36].
+
+### `bell(p, f, *, old_count=False, old_power=False)`
+
+Multiplicity and Phi+, Phi-, Psi+, Psi- for ONE weight-r syndrome.
+
+### `orbits(p, m)`
+
+Count ordered strings of (inner weight, outer bit) by occupation.
+
+### `double(p, m, f)`
+
+
+
+### `rate(p, m, f)`
+
+
+
+### `lower(f)`
+
+3 x 5. Ignore outer information on logical phase and all X/Z correlation.
+
+### `roots()`
+
+
+
+### `roots.limit(f)`
+
+
+
+### `normalization()`
+
+
+
+### `chart(vertices)`
+
+
+
+### `run(output)`
+
+
+
 ## [cat_flags_loss.py](scripts/cat_flags_loss.py)
 
 Fixed-coordinate inner flag loss; Python 3.11 standard library only.
@@ -13904,6 +13948,46 @@ Compare unnormalized probabilities. Eq. 7 is read on the diagonal.
 
 
 
+## [shor_chart.py](scripts/shor_chart.py)
+
+Shor & Smolin v2: test a shared rendering grid against Fig. 3 and Table II.
+
+### `extract(eps)`
+
+Pick start and end of each actual stroked path, before frame clipping.
+
+### `step_interval(nodes)`
+
+Assume one segment per f interval and an exact right endpoint.
+
+### `evaluate_nodes(joins)`
+
+
+
+### `ordered(k, targets, outside)`
+
+
+
+### `compare_paths()`
+
+
+
+### `thresholds()`
+
+
+
+### `fixed_fraction()`
+
+Exact exclusion for G (first strictly positive sample), Q=G-lambda*h.
+
+### `save_csv(path, rows)`
+
+
+
+### `main()`
+
+
+
 ## [shor_common_roots.py](scripts/shor_common_roots.py)
 
 Reconcile two printed threshold tables and check the claimed gain.
@@ -13949,6 +14033,39 @@ Compare Fig. 3 even-k dash midpoints with the fixed limited-spline polyline.
 
 
 ### `main()`
+
+
+
+## [shor_display.py](scripts/shor_display.py)
+
+Recover Table II grids using outer bounds and exact decimal ties.
+
+### `feasible(data)`
+
+Closed relaxation in x=10^6(f−.81). Return all candidate (h,phase) cells.
+
+Use the first and last root as anchors. Let A be the first selected
+point. Each other selected point is A+j*h, with the last at j=N.
+Eliminate A by comparing every lower bound against every upper bound.
+Using closed intervals even at odd last digits can only add candidates.
+
+### `feasible.visit(todo, low, high, lower, upper)`
+
+
+
+### `recover(data)`
+
+
+
+### `first_positive(k, h, phase)`
+
+Scan in increasing fidelity. Integer units are millionths of f.
+
+### `display(n)`
+
+Round exact integer millionths to four decimal places, ties to even.
+
+### `analyze()`
 
 
 

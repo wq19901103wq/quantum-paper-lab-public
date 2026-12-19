@@ -2,6 +2,8 @@
 
 ## 从原图和公式核对仿真
 
+- [Duan、Kuzmich 与 Kimble，热囚禁原子单光子源](DUAN_HOT_COMPARISON.md)。精确积分式 (20)–(23)，图 2、3、5、7、8 的理想虚线（各 256 点）在推断驱动峰值比 Ω_m/g=3,20,2,5,5 与显示比例 √（T/255）下全部落在 1 EPS 点内。图 4 的 ḡ/κ=2,…,6 五个圆圈差值不超过 0.00019；图 2 的 P_spon=4.0277%（原文 4.0%）、P_tran=0.03966%（原文 0.04%）符合。短脉冲、相位细节与运动原子噪声仍有差异。含推断设置，作者未确认。
+
 - [Braunstein 与 Kimble，连续变量传态](BK_MESH_COMPARISON.md)。式 (12) 两项保真度 0.628458、0.248745 均符合。图 2a 推断每轴 60 格，按整列比较，输入、量子输出各有 1、974 个距离超过 12 像素。图 2b 中心约 −0.270，原条件为 −0.220533，差 +0.049467。原图谷底在第 892 行，放宽投影后的行号上界为 857.54。含推断设置，作者未确认。仅改显示可解释图 2b 的轮廓，不能当作归一化分布。未取得作者数组、绘图代码或显示约定。
 
 - [宽带传态的两幅图与频率换算](BROADBAND_SPECTRA_COMPARISON.md)。图 5–7 的 30 个频带端点均与解析根相差不到 2.17×10⁻¹³。十个正文带宽按 ±0.05 通过 1 个。即使共调频率倍率和保真度阈值，最大误差也至少有 0.10805652。
@@ -50,17 +52,29 @@
 - [Braunstein 与 Kimble，连续变量量子传态](BRAUNSTEIN_KIMBLE_COMPARISON.md)的式 (12) 给出的量子和经典纠缠保真度分别为 0.6285、0.2487。[猫态传态的噪声与图心](BK_NOISE_COMPARISON.md)的复算显示，两项保真度与正文一致，图 2b 中心约为 −0.270，计算为 −0.22053。 [本轮对照](BK_KERNEL_COMPARISON.md)中，量子、经典保真度 0.628458 和 0.248745 均通过。图 2b 归一化中心 −0.22053，较原图高 0.04947。只改纵轴能贴合轮廓，积分却变成 1.22072。
 - [Cirac 等图 3](CIRAC_LOSS_COMPARISON.md)按正文损耗计算的接收概率偏离原图。报告分别检查了观测量、损耗约定和积分窗口。[腔间传输的输入态分布](CIRAC_INPUTS_COMPARISON.md)的复算显示，等权输入吻合 50/150 点。两处读数分别要求平均激发占比至少为 0.93885、至多为 0.52366。 [本轮对照](CIRAC_PULSES_COMPARISON.md)中，图 2 耦合模值通过，插图补回符号后接收振幅为 0.999597，三条布居仍超差。首谷差 0.01029，绘图误差上界 0.000459。图 3 通过 3/150 点。
 
+## 只有测量读数时，怎样决定下一步驱动？
+
 ![循环策略用测量设置和读数更新记忆，给仿真器下一步驱动和测量设置。终点用仿真态评估 GHZ 保真度。](figures/measurement-feedback.svg)
+
+目标是让四个量子比特处于 `|0000⟩` 与 `|1111⟩` 的等权同相叠加态。策略根据连续测量记录选择动作，完整量子态只在仿真器内演化。报告解释了为什么已有训练会停在接近初态的保真度。
+
+[算法源码](scripts/measurement_ppo.py) · [和原论文的对照](MEASUREMENT_FEEDBACK_COMPARISON.md) · [反馈探索对照的终点保真度](results/measurement-ghz4-early-exploration-20261104/final-comparison/comparison.json)
+
+## 本方向的实现与运行
 
 [代码目录](CODE_INDEX.md)；总仓库 checkout 内可查看[体系文档](../../docs/README.md)。
 
 `scripts/optimization.py` 共用目标函数、真实调用预算与最优值轨迹，六种搜索方法继续复用现成库；腔冷却和脉冲控制保留各自任务。
 
-复用已有库和作者工程，实际运行从[运行目录](../../catalog/runs.json)读取。[10 篇逐篇状态](PAPERS.md) · [早期运行记录（节选）](RESULTS.md) · [第三方来源与许可](THIRD_PARTY.md)。
+复用已有库和作者工程，实际运行从[运行目录](../../catalog/runs.json)读取。[逐篇实现登记](PAPERS.md) · [早期运行记录（节选）](RESULTS.md) · [第三方来源与许可](THIRD_PARTY.md)。
 
 - **自旋全自动调参**：已沿作者程序完成共振定位、指定重复/替代振荡拟合与全部归档计时的离线重算；保留拟合失败及正式表/计时差异，未完成整篇论文仿真。[结果、原输出对照与范围](SPIN_TUNING_COMPARISON.md)。
 
-- **k-agents 合成结果判断**：作者四类输入已生成；模型评估暂缓，accuracy 尚未取得。[范围、输入、论文参考值与拟合异常](K_AGENTS_SYNTHETIC_COMPARISON.md)。
+- **Moon 双量子点自动调参**：沿用作者 AutoDot v1.0.1 Playground 的模拟 3D 器件，原样完成 5 次 × 500 迭代全预算运行，分段调查结构与补表 1 一致；图 5 的双器件期望耗时需硬件墙钟，未复现。[流程运行与论文对照](MOON_SIMULATION_COMPARISON.md)。
+
+- **Auctopus 多智能体研究编排**：作者 v1.0.0 引擎离线 dry-run 两场景（默认、lab-redo）原样运行，8 阶段全 done、exit 0；决策日志含批次拒绝/修订重选、verify REVISE、SAFETY REJECT/APPROVE 与 RERUN-DECISION AMEND。论文 NV 实验与 L²+1 定律验证的 prompts/仪器描述未发布，未复现；64/66 离线测试通过（2 项 macOS 平台差异）。[引擎离线流程与论文机制对照](AUCTOPUS_COMPARISON.md)。
+
+- **k-agents 合成结果判断**：作者四类输入已生成；用户暂时无法配置模型授权，评估暂缓，accuracy 尚未取得。[范围、输入、论文参考值与拟合异常](K_AGENTS_SYNTHETIC_COMPARISON.md)。
 
 - **六种现成优化器**：2 个函数 × 2 个种子 × 6 个方法，每组 64 次目标调用，共 1,536 次。 合成函数对照；LILDE、AX、商业 JCM 和冷原子装置目标尚未接入。
 - **带噪优化器对照**：10/18D × 两档噪声 × 10 重复 × 6 类方法，共 240 组、96,000 次调用。区分观测最好值与推荐点真值；[原文协议、结果与限制](OPTIMIZER_BENCHMARK_COMPARISON.md)。
@@ -92,7 +106,7 @@
 
 - **每步保护门效果**：在已查看的两条起点、学习种子 2–5 上，新增八组“λ10 + 保真度保护”训练，并只读复用原 λ0/λ10 基线。此前退步最明显的 origin0／seed5，完整门 F_Haar 从 97.1196% 提高到 98.0397%，但泄漏从 1.2871% 增至 1.5753%。按原标准，相对 λ0 同时降低泄漏并保住门效果的组数从无保护的 7/8 降到 4/8；八组泄漏全部高于无保护 λ10。每步 F 不下降没有带来更好的最终联合表现，不建议直接替换原训练。 已见种子上的本地对照，未完成论文复现。[全部结果与被拒更新](RYDBERG_CONTROL_COMPARISON.md)。
 
-**其他报告入口**：[优化器带噪对照](OPTIMIZER_BENCHMARK_COMPARISON.md)、[腔冷却](CAVITY_COMPARISON.md)、[冷原子 MOT](COLD_ATOM_COMPARISON.md)、[磁梯度回归](MAGNETIC_REGRESSION_COMPARISON.md)、[测量反馈](MEASUREMENT_FEEDBACK_COMPARISON.md)、[SNAP qudit](QUDIT_SNAP_COMPARISON.md)、[资源感知优化](RESOURCE_AWARE_COMPARISON.md)、[鲁棒门](ROBUST_GATE_COMPARISON.md)、[里德堡控制](RYDBERG_CONTROL_COMPARISON.md)；训练前设定见[降低泄漏](RYDBERG_LEAKAGE_PROTOCOL.md)、[稳定性](RYDBERG_LEAKAGE_STABILITY_PROTOCOL.md)和[门效果保护](RYDBERG_FIDELITY_GUARD_PROTOCOL.md)。
+**其他报告入口**：[Auctopus 多智能体编排](AUCTOPUS_COMPARISON.md)、[Moon 自动调参](MOON_SIMULATION_COMPARISON.md)、[优化器带噪对照](OPTIMIZER_BENCHMARK_COMPARISON.md)、[腔冷却](CAVITY_COMPARISON.md)、[冷原子 MOT](COLD_ATOM_COMPARISON.md)、[磁梯度回归](MAGNETIC_REGRESSION_COMPARISON.md)、[测量反馈](MEASUREMENT_FEEDBACK_COMPARISON.md)、[SNAP qudit](QUDIT_SNAP_COMPARISON.md)、[资源感知优化](RESOURCE_AWARE_COMPARISON.md)、[鲁棒门](ROBUST_GATE_COMPARISON.md)、[里德堡控制](RYDBERG_CONTROL_COMPARISON.md)；训练前设定见[降低泄漏](RYDBERG_LEAKAGE_PROTOCOL.md)、[稳定性](RYDBERG_LEAKAGE_STABILITY_PROTOCOL.md)和[门效果保护](RYDBERG_FIDELITY_GUARD_PROTOCOL.md)。
 
 ## 环境与运行
 

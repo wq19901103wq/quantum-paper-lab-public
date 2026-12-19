@@ -1,11 +1,11 @@
 # 实验控制与自动优化：逐篇实现状态
 
-261 项运行记录；完整复现 4 篇。共享基线运行不代表论文方法已实现。
+262 项运行记录；完整复现 4 篇。共享基线运行不代表论文方法已实现。
 
 ![实验控制与自动优化的论文任务与评测路径](figures/papers.svg)
 
 由总仓库 scripts/render_catalog.py 生成；修改 catalog/papers.json 后重新生成。
-清单 SHA256：`24ba5f4926b977b7589f028e992c84087849a2d329587b18876a439c369dd2d4`
+清单 SHA256：`b22217eb3dbb9f17200494112868cc0f60e64ce03360548f4623608765d6b301`
 
 ## Reinforcement learning in cold atom experiments
 
@@ -1101,3 +1101,30 @@
 来源与版本：
 
 - [arXiv:quant-ph/0309133v2，2004-05-26](https://arxiv.org/pdf/quant-ph/0309133v2)：式 (1)–(10)、图 1、7、8、10
+
+## Cavity QED and Quantum-Information Processing with "Hot" Trapped Atoms
+
+[论文](https://doi.org/10.1103/PhysRevA.67.032305) · `doi:10.1103/PhysRevA.67.032305`
+
+平台：单原子三能级 Λ 系统、高 finesse 光学腔与绝热暗态通道。材料：全文。收录：参考库。角色：method。
+
+当前状态：**参考实现已运行**。图 2、3、5、7、8 的理想虚线（各 256 点）在推断驱动峰值比与显示比例下全部落在 1 EPS 点内；图 4 强耦合区五个圆圈差值不超过 0.00019；正文图 2 的 P_spon=4.0277%、P_tran=0.03966% 符合。短脉冲、相位细节与运动原子噪声仍有差异。
+
+运行记录：
+
+- [热囚禁原子的腔 QED 绝热单光子源能重现哪些脉冲与损耗？](results/duan-hot-2003-20261219/metrics.json)：图 2、3、5、7、8 的理想虚线（各 256 点）在推断驱动峰值比 Ω_m/g=3,20,2,5,5 与显示比例 sqrt(T/255) 下全部落在 1 EPS 点内。图 4 中 g/k=2..6 五个圆圈差值不超过 0.00019。正文图 2 的 P_spon=4.0277%（原文 4.0%）、P_tran=0.03966%（原文 0.04%）符合。 限制：含推断设置，作者未确认：图 2–5 图注未写驱动峰值，显示比例 sqrt(T/255) 为作图约定。图 3 短脉冲、图 5 相位细节、图 6 第三组失配率及图 7–8 运动原子噪声与原文仍有差异，保留部分复现。
+
+可复用源码：
+
+- [SciPy](https://docs.scipy.org/doc/scipy/reference/generated/scipy.integrate.solve_ivp.html)（可借用工具；许可：BSD-3-Clause）：用 solve_ivp (DOP853) 积分式 (20)–(23) 的耦合模方程，用 cumulative_trapezoid 求式 (18) 理想绝热脉冲。
+
+可实现部分：复用腔输出离散模耦合方程、理想暗态脉冲与三项噪声指标计算。
+
+缺少的条件：图 2–5 图注未写驱动拉比频率峰值，Ω_m/g 由理想虚线反推（3、20、2），显示比例 sqrt(T/255) 为作图约定，均未经作者确认。图 3 短脉冲、图 5 相位细节、图 6 第三组失配率及图 7–8 运动原子噪声与原文仍有差异。
+
+比较方式与限制：按式 (20)–(23) 精确积分并与式 (18) 理想曲线对照，图 2–8 逐点比较见 directions/control/DUAN_HOT_COMPARISON.md。
+
+来源与版本：
+
+- [Physical Review A 67, 032305；2003-03-17 正式版](https://authors.library.caltech.edu/records/rfxj2-3k351)：式 (1)–(26)、图 1–8、第 III B–F 节噪声读数与第 III D 节实验参数估算。
+- [arXiv:quant-ph/0208051v1 源包（d65.tex 与 d65p2–d65p8.eps）](https://arxiv.org/src/quant-ph/0208051)：图 2–8 CorelDRAW 矢量顶点、线宽与坐标刻度。

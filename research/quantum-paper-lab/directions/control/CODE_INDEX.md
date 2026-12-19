@@ -683,6 +683,46 @@ BK98 奇猫态的位移特征函数与相干态矩阵元传播。
 
 
 
+## [bk_mesh.py](scripts/bk_mesh.py)
+
+PRL 80, 869 (1998), Fig. 2. Separate wire sampling from Wigner normalization.
+
+### `write_table(file, rows)`
+
+
+
+### `spectrum(pdf, archive)`
+
+Project onto the Figure 2 interior. No use of any simulated outlines.
+
+### `mesh(s, factor, nx, n_p)`
+
+
+
+### `mesh.point(i, j)`
+
+
+
+### `wire(net, radius, half)`
+
+Extrema of projected segments with circular ends inside each pixel strip.
+
+### `photon_bound(s)`
+
+At the origin the displacement channel maps number state n to 2(-q)^n/(pi b).
+
+### `projected_bound(paper_row)`
+
+Drop both positive peaks, use |cos|<=1 and bound the tilt by Cauchy-Schwarz.
+
+### `run(output, pdf=None)`
+
+
+
+### `plot(path)`
+
+
+
 ## [bk_noise.py](scripts/bk_noise.py)
 
 Braunstein--Kimble (1998) 噪声强度与效率的误差界反演与交叉验证。
@@ -4308,6 +4348,70 @@ Normalized factors of 1 + ratio*x**n; each root has multiplicity one.
 
 
 ### `main() -> None`
+
+
+
+## [duan_hot_atoms.py](scripts/duan_hot_atoms.py)
+
+PRA 67, 032305 (2003), Figs. 2–8 and noise estimates for hot trapped atoms.
+
+### `write_table(path, rows)`
+
+
+
+### `ideal_pulse(t, T, um)`
+
+Equation (18) with kappa=1 and Gaussian alpha(t) of width t_w=T/5.
+
+### `simulate(g, um, T, gamma_s=1.0, delta=0.0, n_modes=600, bandwidth=30.0, omega_m=None, moving=False, gauss_moving=False, phi0=0.0)`
+
+Integrate Eqs. (20)–(23) for stationary or moving atom in units of kappa=1.
+
+moving=False: stationary atom with Gaussian driving of peak Omega_m = g*um.
+moving=True: g(t) = 6k sin(4 pi t/T + phi0); present scheme keeps Omega = um*g(t),
+while usual scheme fixes Omega_m = omega_m (with optional Gaussian envelope).
+
+### `simulate.rhs(t, y)`
+
+
+
+### `dash_kind(line)`
+
+
+
+### `calibrate(fig, x_eps, y_eps)`
+
+Map CorelDRAW EPS coordinates to paper axes.
+
+### `extract_reference(archive)`
+
+Read vector curves and Fig. 4 circles from quant-ph/0208051 without running PS.
+
+### `load_reference()`
+
+
+
+### `curves_by_name(ref)`
+
+
+
+### `display_scale(T)`
+
+Inferred 256-point normalization convention used by the authors' plotting scripts.
+
+### `run(output, source=None)`
+
+
+
+### `run.compare_curve(fig, name, t, values, kind)`
+
+
+
+### `run.get_sim(key, **kw)`
+
+
+
+### `plot(path)`
 
 
 

@@ -1,74 +1,26 @@
-# Quantum Paper Lab · AI × 量子计算知识库
-
-[已复现的论文与图表](#仿真复现进展) · [公开数据的离线重算](#公开数据的离线重算) · [图 5c 的规模效应](#图-5c-的规模效应) · [论文算法源码](#论文算法源码)
-
-从一个具体问题开始读。相机拍到亮点，怎样知道哪些原子要搬？量子电路怎样从样本学习分类？一颗光子又怎样把信息送到远处的原子？
-
-![三条阅读路线分别追踪测量记录怎样变成控制动作、经典样本怎样经过量子电路得到预测，以及原子态怎样借光子传到远端。](research/quantum-paper-lab/docs/assets/research-reading-map.svg)
-
-[看五个实验方向怎样衔接](research/quantum-paper-lab/docs/RESEARCH_MAP.md) · [看量子机器学习论文](research/quantum-paper-lab/docs/AI_QUANTUM_PAPERS.md#量子机器学习) · [沿 Kimble 时间线读光与原子](research/quantum-paper-lab/docs/KIMBLE_VISUAL_GUIDE.md)
-
-**找论文**可[按自己的问题找原文、章节和代码](research/quantum-paper-lab/docs/AI_QUANTUM_PAPERS.md#按问题找材料)。133 篇交叉书目中，102 篇直接研究 AI 与量子问题，31 篇提供背景。其中 38 篇进入实现登记。[逐篇书目](research/quantum-paper-lab/docs/AI_QUANTUM_PAPERS.md) · [完整文档导航](research/quantum-paper-lab/docs/README.md)
+# AI × 量子计算论文订阅
 
 ## 仿真复现进展
 
 [全项目累计进度与逐篇清单](research/quantum-paper-lab/docs/SIMULATION_PROGRESS.md)按五个方向和[四类状态](research/quantum-paper-lab/docs/AGENT_GUIDE.md#论文复现进度分类)汇总。续跑时保留此前达标的图表，当前状态只计一次。另见[逐篇容差复核](research/quantum-paper-lab/docs/TOLERANCE_REVIEW.md)。
 
-五个方向共登记 [70 篇论文](research/quantum-paper-lab/PAPERS.md)，**42 篇有仿真复现成果，其中 11 篇整篇达标、31 篇部分复现**。整篇达标要求模型、方法、基线、训练预算和结果选取规则与原文一致。部分复现按论文去重，下表的 30 篇加上单列的 [Sivak 等的图 5c](#图-5c-的规模效应)，每篇只算一次。公开实验数据的离线重算另列。
+五个方向共登记 71 篇论文，773 条运行记录。**43 篇有仿真复现成果，其中 11 篇整篇达标、32 篇部分复现**。整篇按原文的模型、方法、基线、预算和结果选取规则判断。历史运行记录覆盖 66 篇论文，其中 11 篇整篇达标，35 篇运行了参考实现，15 篇跑通了部分作者工程，5 篇跑通了配套基线。其余 3 篇还缺实现条件，2 篇是背景或综述。部分复现详见[公开仓库首页](https://github.com/wq19901103wq/quantum-paper-lab-public#仿真复现进展)的分项清单。
 
-历史运行记录覆盖 65 篇论文，包含整篇达标的 11 篇、运行了参考实现的 34 篇、跑通部分作者工程的 15 篇和跑通配套基线的 5 篇。其余 3 篇还缺实现条件，2 篇是背景或综述。可查阅 [772 条运行记录](research/quantum-paper-lab/catalog/runs.json)、[复算示例](research/quantum-paper-lab/docs/REPRODUCTION_DIAGNOSIS.md)和[外部依赖说明](SYNC_SCOPE.md)。
-
-### 整篇仿真达标
-
-**[Shor 与 Smolin，分块纯化](research/quantum-paper-lab/directions/qec/SHOR_CHART_COMPARISON.md)**。完整复现（含推断设置，作者未确认）。表 I 的 16 种输入均吻合。表 II 用步长 0.000060 扫描、遇半取偶，14 个印数全部吻合。图 3 按 0.0001 取点，202 个实线正产率节点和 832 个图形位置均符合。k=5 的连续阈值为 0.809643912，原文 0.8096，差 +0.000043912。表和图分别推断，作者的工作簿和制表程序未取得。连续根按原 ±0.00005 通过 9/14，同横坐标产率按半线宽通过 609/832。 [逐项差值](research/quantum-paper-lab/directions/qec/results/shor-chart-20261219/display.csv) · [复跑](research/quantum-paper-lab/directions/qec/results/shor-chart-20261219/run.json)。
-
-**[van Loock 等，宽带传态](research/quantum-paper-lab/directions/control/BROADBAND_COMPARISON.md)**。**完整复现（含推断设置，作者未确认）。** 图 5–7 的 1,049 个点、十个峰值和式 (78) 数值例均符合。用推断的 0.1 步长扫描，正文十个近似带宽全部吻合。连续求根按原 ±0.05 通过 1/10。式 (62) 换算得 0.501266，较正文 0.56 低 0.058734。 [十组扫描](research/quantum-paper-lab/directions/control/results/broadband-20261214/grid.csv) · [连续解与差值](research/quantum-paper-lab/directions/control/results/broadband-spectra-20261219/comparison.csv)。
-
-**[Fern 等，广义 Shor 码与七位 CSS 码](research/quantum-paper-lab/directions/qec/FERN_THRESHOLDS_COMPARISON.md)**。七个阈值两侧的收敛方向均符合。等轴时 15 位码门槛 0.850432423，25 位码为 0.916208433。四阶系数末档与原式差 −1.62×10⁻¹¹。 原半末位 4/9，按一个末位直接比为 8/9。第九项按原式与正文参数分别核算。[逐项差值](research/quantum-paper-lab/directions/qec/results/fern-thresholds-20261219/comparison.csv) · [完整轨迹的分界](research/quantum-paper-lab/directions/qec/results/fern-thresholds-20261219/sweeps.csv)。
-
-**[Braunstein 与 Kimble，连续变量密集编码](research/quantum-paper-lab/directions/control/DENSE_CODING_COMPARISON.md)**。密集编码及三条基线的 804 个容量值达标，压缩零拍交点 n=1。理想计数交点 1.883485761829，原文约 1.884，差 −0.000514238171。按原协议六项通过五项。正文压缩量 0.7809 回代可得 1.884，本篇接受这一处派生约数，作者舍入顺序未知。可查[交点区间](research/quantum-paper-lab/directions/control/DENSE_BOUNDS_COMPARISON.md)、[六项差值](research/quantum-paper-lab/directions/control/DENSE_CROSSINGS_COMPARISON.md)与[光子数截断对照](research/quantum-paper-lab/directions/control/DENSE_FOCK_COMPARISON.md)。
-
-**[Peters 等，单原子腔冷却](research/quantum-paper-lab/directions/control/PETERS_BLOCKS_COMPARISON.md)**。以作者 ad938ca 修订版为准。图 3 的 86 组扫描、图 4 的传统控制器与 SAC 全预算训练和模型标定曲线均达标。旧模型图 7 和静态操作数另列。
-
-**[Smith 与 Smolin，退化码的图 1、2](research/quantum-paper-lab/directions/qec/SMITH_VERSIONS_COMPARISON.md)**。按正文方向和初版明列的精度复现两幅主图。期刊图 1 的 1,117 个顶点均符合，最佳码长 33，阈值 0.29517072，原文约 0.295。图 2 的 44 个折点和三条参考线均符合。照修订图注取相反方向时，最佳速率只符合 261/670 点。未舍入根直接比水平线仍为 2/3。
-
-[原图与仿真](research/quantum-paper-lab/directions/qec/results/smith-versions-20261218/comparison.png) · [逐点差值](research/quantum-paper-lab/directions/qec/results/smith-versions-20261218/comparison.csv) · [仿真代码](research/quantum-paper-lab/directions/qec/scripts/smith_versions.py)
-
-<details>
-<summary>查看早期对照与画外推测</summary>
-
-[早期图 2 直接比较](research/quantum-paper-lab/directions/qec/SMITH_SMOLIN_COMPARISON.md)中，图 2 的 44 个折点、两项正文约数和 2/3 条基线达标。单层五比特码的水平线和等价折点相差 4.46×10⁻⁶。[曲线与差值](research/quantum-paper-lab/directions/qec/results/smith-smolin-20261217/comparison.png) [逐项结果](research/quantum-paper-lab/directions/qec/results/smith-smolin-20261217/comparison.csv) [外码长与正文推测](research/quantum-paper-lab/directions/qec/SMITH_OUTER_COMPARISON.md) [后续对照](research/quantum-paper-lab/directions/qec/SMITH_RATES_COMPARISON.md)中，图 1 的散列线通过 766/766。最优速率按图注通过 348/766，按正文方向通过 766/766，后者阈值 0.29517072。 [后续对照](research/quantum-paper-lab/directions/qec/SMITH_ASYMPTOTIC_COMPARISON.md)中，相位翻转率 0.001 时，条件熵最低的码长为 155，每位速率最高的码长为 25。最大速率 0.003009，原文渐近式在该点为 0.0071485。 [后续对照](research/quantum-paper-lab/directions/qec/SMITH_TWO_PAULI_COMPARISON.md)中，总错误率 0.227091 时散列率为 3.3072×10⁻⁶，后续级联码可达 4.7210×10⁻⁶，提升 1.4138×10⁻⁶ 比特/物理位。 [后续对照](research/quantum-paper-lab/directions/qec/SMITH_CHOI_COMPARISON.md)中，796 项中 784 项吻合。印刷降解矩阵两处符号与消元不同，Choi 矩阵相符。六点负子块及奇点核检验均支持不可降解。 [后续对照](research/quantum-paper-lab/directions/qec/SMITH_BEST_RATE_COMPARISON.md)中，总错误率 0.227091 时，5 in 14 首次超过散列率，5 in 27 最高，差 +2.01275×10⁻⁵ 比特/物理位。 [后续对照](research/quantum-paper-lab/directions/qec/SMITH_WINDOW_COMPARISON.md)中，两条基线的数值交点为 0.22708357027 和 0.22749510650。区间内 257 个样点均超过两条基线，散列零点处高 2.33654×10⁻⁵ 比特/物理位。 [后续对照](research/quantum-paper-lab/directions/qec/SMITH_TRANSITIONS_COMPARISON.md)中，正文方向 32 次切换，从 1 依次升至 33，阈值 0.2951707204，比约 0.295 高 0.0001707204。按图注字面比值始终为 1。 [后续对照](research/quantum-paper-lab/directions/qec/SMITH_LENGTHS_COMPARISON.md)中，正文方向的最优码长仍为 33，阈值 0.295170720410，较约 0.295 高 0.000170720410。次优 32 低 1.71×10⁻⁶。 [后续对照](research/quantum-paper-lab/directions/qec/SMITH_LENGTH_BOUND_COMPARISON.md)中，正文方向 m=33 的阈值 0.295170720410，比图注约值高 0.00017072。四层下界排除了 m≥129 超过原有最优值的可能。 [后续对照](research/quantum-paper-lab/directions/qec/SMITH_BIASED_ZERO_COMPARISON.md)中，qz 为 0.01、0.005 时，原文近似尺度 1/qz 为 100、200，最高零速率根的码长为 107、217，分别多 7、17。对应 qx 为 0.3659485051、0.4045399139。 [后续对照](research/quantum-paper-lab/directions/qec/SMITH_BIASED_TAIL_COMPARISON.md)中，qz 为 0.01、0.005 时，原文近似尺度为 100、200，最佳码长为 107、217，差 +7、+17。已排除所有更长码，较小的尾段起点比为 1.058018。 [后续对照](research/quantum-paper-lab/directions/qec/SMITH_DUAL_AXES_COMPARISON.md)中，图 1 正文方向 Z 码与交换物理轴后的 X 码各通过 766/766 点，阈值 0.29517072，比图注高 0.00017072。字面方向 Z 码仅 348/766。 [后续对照](research/quantum-paper-lab/directions/qec/SMITH_PLOT_LENGTHS_COMPARISON.md)中，图 1 正文方向阈值 0.29517072，比图注约 0.295 高 0.00017072。766 点中 510 点唯一确定码长，解释全线至少需 10 种。 [后续对照](research/quantum-paper-lab/directions/qec/SMITH_JOINT_LAW_COMPARISON.md)中，第 2 页联合概率原式的 3838 个非零整数系数与逐串枚举完全一致。三信道 1524 项数值比较的最大差为 1.39×10⁻¹⁶。 [后续对照](research/quantum-paper-lab/directions/qec/SMITH_FIG1_BIAS_COMPARISON.md)中，原图阈值约 0.295。散列线允许的偏置中点给出正文方向 0.29518044，差 +0.00018044，符合 766/766 点。图注方向 0.27359808，差 −0.02140192，仅符合 348/766 点。
-
-</details>
-
-**[Rahn 等，级联码的存储阈值，图 3 至 6 和表 I](research/quantum-paper-lab/directions/qec/RAHN_CURVES_COMPARISON.md)**。四种码中，五比特码容许的总错误率最高，阈值为 **0.137628**，原文为 0.1376。Shor 和 Shor′ 的最低阶估计同为 0.0625，但精确阈值分别是 0.074777 和 0.112069。图中 16,414 个折点、表 I 的 10 项和正文的 8 项数值均通过。
-
-[四图对照](research/quantum-paper-lab/directions/qec/results/rahn-curves-20261217/comparison.png) · [逐点差值](research/quantum-paper-lab/directions/qec/results/rahn-curves-20261217/comparison.csv) · [表 I 和低阶估计](research/quantum-paper-lab/directions/qec/RAHN_COMPARISON.md) · [仿真代码](research/quantum-paper-lab/directions/qec/scripts/rahn_curves.py)
-
-**[Bravyi–Kitaev 魔态蒸馏，图 2、3](research/quantum-paper-lab/directions/qec/BRAVYI_KITAEV_COMPARISON.md)**。在理想 Clifford 操作和独立输入下，两套主协议的输入错误率阈值分别为 **17.2673%（五进一）** 和 **14.1480%（十五进一）**。同样从 15% 的错误率出发，蒸馏成功后，前者降至 13.17%，后者升至 16.75%。两套协议制备不同的目标态，各自与未经蒸馏的输入比较。
-
-[原图与仿真曲线](research/quantum-paper-lab/directions/qec/results/bravyi-kitaev-20261213/curves.png) · [仿真代码](research/quantum-paper-lab/directions/qec/scripts/bravyi_kitaev.py) · [逐点差值](research/quantum-paper-lab/directions/qec/results/bravyi-kitaev-20261213/comparison.csv)
-
-**[Bravyi–Haah 魔态蒸馏，表 I 和图 3](research/quantum-paper-lab/directions/qec/BRAVYI_HAAH_COMPARISON.md)**。把输入错误率从 1% 压到 10⁻¹² 以下，论文的基线平均要消耗 418.0 个输入魔态。加入新协议后，最优方案为 15–24–36，平均只需 187.9 个，成本降低 **55.06%**。在全部 28 个目标中，24 个成本下降，4 个持平。表 I 的 28 个最优序列和 84 个数值、图 3 的 56 个点均在预定误差内。
-
-[成本曲线](research/quantum-paper-lab/directions/qec/results/bravyi-haah-20261214/curves.png) · [逐行比较](research/quantum-paper-lab/directions/qec/results/bravyi-haah-20261214/table.csv) · [仿真代码](research/quantum-paper-lab/directions/qec/scripts/bravyi_haah.py) · [附录 B 的短码界](research/quantum-paper-lab/directions/qec/BRAVYI_HAAH_CLASSIFICATION.md)
-
-**[Braunstein 等，连续变量传态与贝尔不等式，图 1–5](research/quantum-paper-lab/directions/control/DOMAINS_COMPARISON.md)**。传态保真度越高，越容易违反贝尔不等式吗？在论文选定的测量下，两路效率同为 90% 时，保真度为 0.645161 的状态能违反，保真度为 0.818463 的状态却不能。两者之间的分界是 **0.656914**，原文约为 0.66。图 1–4 的 12,184 个可见顶点和图 5 的 648 次比较均在预定误差内。
-
-[13 幅子图对照](research/quantum-paper-lab/directions/control/results/domains-20261214/comparison.png) · [逐点差值](research/quantum-paper-lab/directions/control/results/domains-20261214/curves.csv) · [仿真代码](research/quantum-paper-lab/directions/control/scripts/domains.py)
-
-**[Bennett 等，纠缠纯化与量子传态，图 1 和式 (7)–(10)](research/quantum-paper-lab/directions/qec/BBPSSW_DOMAIN_COMPARISON.md)**。用四比特密度矩阵模拟理想双边操作，图 1 全部 114 个顶点在原线条半宽内，式 (7)–(10) 的 101 个采样点都达标。直接提纯起效阈值为 0.810710，原文为 0.8107。 本次修正了对数轴底边的绘制。连续曲线直接比较为 113/114，额外中点 106/110，作者作图程序未知。
-
-[原图与仿真对照](research/quantum-paper-lab/directions/qec/results/bbpssw-domain-20261215/gates.png) · [逐点差值](research/quantum-paper-lab/directions/qec/results/bbpssw-domain-20261215/gate_points.csv) · [仿真代码](research/quantum-paper-lab/directions/qec/scripts/bbpssw_domain_check.py) · [首次仿真约定](research/quantum-paper-lab/directions/qec/results/bbpssw-20261214/protocol.md)
-
-### 已复现的图表和单项结果
-
-| 论文与对照报告 | 复现到哪一步 |
+| 论文与报告 | 已复现的范围 |
 | --- | --- |
 | [Fern，自适应级联的临界噪声](research/quantum-paper-lab/directions/qec/FERN_ADAPTIVE_COMPARISON.md) | 表 III、IV 前三级通过 10/12 格，两个编码层均通过。两处超差来自同一个未编码基线。 [逐项结果](research/quantum-paper-lab/directions/qec/results/fern-adaptive-20261217/comparison.csv) [未优化基线通过 3/4 格。](research/quantum-paper-lab/directions/qec/FERN_UNOPTIMIZED_COMPARISON.md) [双比特码及两层恢复的 40 项正文对照均相符。](research/quantum-paper-lab/directions/qec/FERN_RECOVERY_COMPARISON.md) [表 III 五比特码第三级](research/quantum-paper-lab/directions/qec/FERN_THIRD_COMPARISON.md) [后续对照](research/quantum-paper-lab/directions/qec/FERN_FIVE_MC_COMPARISON.md)中，首轮五比特码九个高层阈值中，四个点估计与印数相差不超过 0.0005 个百分点。九个阈值的三倍标准误均超过该限值。 [后续对照](research/quantum-paper-lab/directions/qec/FERN_STEANE_BITS_COMPARISON.md)中，四级全部达标。第三级 10.9599601207%，原文 10.960(0)%，差 −0.0000398793 个百分点。 [后续对照](research/quantum-paper-lab/directions/qec/FERN_STEANE_HIGH_COMPARISON.md)中，第 4、5 级达标。第 6、7 级分别比原文括号前的数高 0.000698 和 0.000983 个百分点。 [后续对照](research/quantum-paper-lab/directions/qec/FERN_PHASE_COMPARISON.md)中，表 IV 两级独立重算与原文相差 +4.45×10⁻⁹ 和 −1.10×10⁻⁹ 个百分点。10.963% 与两个物理熵印数相容。 [后续对照](research/quantum-paper-lab/directions/qec/FERN_FIVE_TWO_COMPARISON.md)中，第 0、1、2 级的临界物理熵为 1、0.993617898、0.993114689 比特。二级距原文 0.993 高 0.000114689 比特。 [后续对照](research/quantum-paper-lab/directions/qec/FERN_FIVE_CELLS_COMPARISON.md)中，五比特码表 III、IV 的九格独立复算已完成 9 格，5 格同时满足差值和精度要求。表 IV 第 7 级算得 10.95074790%，差 +0.00074790 个百分点。 [后续对照](research/quantum-paper-lab/directions/qec/FERN_SPECIAL_V1_COMPARISON.md)中，第一版特殊码 6/8 格达标。表 IV 第三级为 11.25155076919%，原文 11.25155077%，差 −8.09×10⁻¹⁰ 个百分点。 [后续对照](research/quantum-paper-lab/directions/qec/FERN_BRACKET_DIGITS_COMPARISON.md)中，按原判据五比特码通过 5/9 格，Steane 码通过 2/4 格。若把括号解释成下一位，13 格的三倍标准误区间都与舍入区间相交，但只有 5 个点估计落在其中。 [后续对照](research/quantum-paper-lab/directions/qec/FERN_STEANE_JOINT_COMPARISON.md)中，74,448,896 棵树，5 格抽样精度均达标。第 5、6、7 级原文均取 6.270%，实算 6.27002038%、6.27042163%、6.27026970%，均通过。第 3、4 级高出 0.00091948、0.00065960 个百分点。 [后续对照](research/quantum-paper-lab/directions/qec/FERN_TWO_DEPTHS_COMPARISON.md)中，4,063,232 棵树得到 0.99319848 至 0.99335431 比特，比原文约 0.993 高 0.00019848 至 0.00035431。五级的差值及三倍标准误均小于 0.0005 比特。 [后续对照](research/quantum-paper-lab/directions/qec/FERN_TABLE_JOINT_COMPARISON.md)中，表 III、IV 的 32 个有限级单元按原容差通过 21 格，分别为 10/16、11/16。18 个括号格按原判据为 10/18。 [后续对照](research/quantum-paper-lab/directions/qec/FERN_TABLE_PRINT_COMPARISON.md)中，表 III、IV 的 40 格中 36 格有可比值，24 格符合原判据。其中有限级 21/32，非自适应 3/4。补录 Steane 第三级的 10.960(0)% 后，有限级括号格为 11/19。 [后续对照](research/quantum-paper-lab/directions/qec/FERN_CODE_GAP_COMPARISON.md)中，表 III、IV 两码优劣方向符合 14/14，有限级减非自适应阈值方向符合 28/28。表 IV 第 2 级五比特减 Steane 原差 −0.00955199，本地 −0.0095519933，偏差 −3.31×10⁻⁹ 个百分点。 |
+| [Shor 与 Smolin，分块纯化](research/quantum-paper-lab/directions/qec/SHOR_CHART_COMPARISON.md) | 完整复现（含推断设置，作者未确认）。表 I 的 16 种输入均吻合。表 II 用步长 0.000060 扫描、遇半取偶，14 个印数全部吻合。图 3 按 0.0001 取点，202 个实线正产率节点和 832 个图形位置均符合。k=5 的连续阈值为 0.809643912，原文 0.8096，差 +0.000043912。表和图分别推断，作者的工作簿和制表程序未取得。连续根按原 ±0.00005 通过 9/14，同横坐标产率按半线宽通过 609/832。 [逐项差值](research/quantum-paper-lab/directions/qec/results/shor-chart-20261219/display.csv) · [复跑](research/quantum-paper-lab/directions/qec/results/shor-chart-20261219/run.json) |
+| [Rahn 等，级联码的存储阈值](research/quantum-paper-lab/directions/qec/RAHN_CURVES_COMPARISON.md) | 整篇仿真。图 3 至 6 的 16,414 个点、[表 I 和正文的 18 项数值](research/quantum-paper-lab/directions/qec/RAHN_COMPARISON.md)均通过。五比特码阈值 0.137628，原文 0.1376。 [四图对照](research/quantum-paper-lab/directions/qec/results/rahn-curves-20261217/comparison.png) |
+| [Smith 与 Smolin，退化码的图 1、2](research/quantum-paper-lab/directions/qec/SMITH_VERSIONS_COMPARISON.md) | 整篇仿真。按正文方向和初版明列的精度复现两幅主图。期刊图 1 的 1,117 个顶点均符合，最佳码长 33，阈值 0.29517072，原文约 0.295。图 2 的 44 个折点和三条参考线均符合。照修订图注取相反方向时，最佳速率只符合 261/670 点。未舍入根直接比水平线仍为 2/3。 [原图与仿真](research/quantum-paper-lab/directions/qec/results/smith-versions-20261218/comparison.png) · [逐点差值](research/quantum-paper-lab/directions/qec/results/smith-versions-20261218/comparison.csv) · [仿真代码](research/quantum-paper-lab/directions/qec/scripts/smith_versions.py) <br> [早期图 2 直接比较](research/quantum-paper-lab/directions/qec/SMITH_SMOLIN_COMPARISON.md)中，图 2 的 44 个折点、两项正文约数和 2/3 条基线达标。单层五比特码的水平线和等价折点相差 4.46×10⁻⁶。[曲线与差值](research/quantum-paper-lab/directions/qec/results/smith-smolin-20261217/comparison.png) [逐项结果](research/quantum-paper-lab/directions/qec/results/smith-smolin-20261217/comparison.csv) [外码长与正文推测](research/quantum-paper-lab/directions/qec/SMITH_OUTER_COMPARISON.md) [后续对照](research/quantum-paper-lab/directions/qec/SMITH_RATES_COMPARISON.md)中，图 1 的散列线通过 766/766。最优速率按图注通过 348/766，按正文方向通过 766/766，后者阈值 0.29517072。 [后续对照](research/quantum-paper-lab/directions/qec/SMITH_ASYMPTOTIC_COMPARISON.md)中，相位翻转率 0.001 时，条件熵最低的码长为 155，每位速率最高的码长为 25。最大速率 0.003009，原文渐近式在该点为 0.0071485。 [后续对照](research/quantum-paper-lab/directions/qec/SMITH_TWO_PAULI_COMPARISON.md)中，总错误率 0.227091 时散列率为 3.3072×10⁻⁶，后续级联码可达 4.7210×10⁻⁶，提升 1.4138×10⁻⁶ 比特/物理位。 [后续对照](research/quantum-paper-lab/directions/qec/SMITH_CHOI_COMPARISON.md)中，796 项中 784 项吻合。印刷降解矩阵两处符号与消元不同，Choi 矩阵相符。六点负子块及奇点核检验均支持不可降解。 [后续对照](research/quantum-paper-lab/directions/qec/SMITH_BEST_RATE_COMPARISON.md)中，总错误率 0.227091 时，5 in 14 首次超过散列率，5 in 27 最高，差 +2.01275×10⁻⁵ 比特/物理位。 [后续对照](research/quantum-paper-lab/directions/qec/SMITH_WINDOW_COMPARISON.md)中，两条基线的数值交点为 0.22708357027 和 0.22749510650。区间内 257 个样点均超过两条基线，散列零点处高 2.33654×10⁻⁵ 比特/物理位。 [后续对照](research/quantum-paper-lab/directions/qec/SMITH_TRANSITIONS_COMPARISON.md)中，正文方向 32 次切换，从 1 依次升至 33，阈值 0.2951707204，比约 0.295 高 0.0001707204。按图注字面比值始终为 1。 [后续对照](research/quantum-paper-lab/directions/qec/SMITH_LENGTHS_COMPARISON.md)中，正文方向的最优码长仍为 33，阈值 0.295170720410，较约 0.295 高 0.000170720410。次优 32 低 1.71×10⁻⁶。 [后续对照](research/quantum-paper-lab/directions/qec/SMITH_LENGTH_BOUND_COMPARISON.md)中，正文方向 m=33 的阈值 0.295170720410，比图注约值高 0.00017072。四层下界排除了 m≥129 超过原有最优值的可能。 [后续对照](research/quantum-paper-lab/directions/qec/SMITH_BIASED_ZERO_COMPARISON.md)中，qz 为 0.01、0.005 时，原文近似尺度 1/qz 为 100、200，最高零速率根的码长为 107、217，分别多 7、17。对应 qx 为 0.3659485051、0.4045399139。 [后续对照](research/quantum-paper-lab/directions/qec/SMITH_BIASED_TAIL_COMPARISON.md)中，qz 为 0.01、0.005 时，原文近似尺度为 100、200，最佳码长为 107、217，差 +7、+17。已排除所有更长码，较小的尾段起点比为 1.058018。 [后续对照](research/quantum-paper-lab/directions/qec/SMITH_DUAL_AXES_COMPARISON.md)中，图 1 正文方向 Z 码与交换物理轴后的 X 码各通过 766/766 点，阈值 0.29517072，比图注高 0.00017072。字面方向 Z 码仅 348/766。 [后续对照](research/quantum-paper-lab/directions/qec/SMITH_PLOT_LENGTHS_COMPARISON.md)中，图 1 正文方向阈值 0.29517072，比图注约 0.295 高 0.00017072。766 点中 510 点唯一确定码长，解释全线至少需 10 种。 [后续对照](research/quantum-paper-lab/directions/qec/SMITH_JOINT_LAW_COMPARISON.md)中，第 2 页联合概率原式的 3838 个非零整数系数与逐串枚举完全一致。三信道 1524 项数值比较的最大差为 1.39×10⁻¹⁶。 [后续对照](research/quantum-paper-lab/directions/qec/SMITH_FIG1_BIAS_COMPARISON.md)中，原图阈值约 0.295。散列线允许的偏置中点给出正文方向 0.29518044，差 +0.00018044，符合 766/766 点。图注方向 0.27359808，差 −0.02140192，仅符合 348/766 点。 |
+| [Fern 等，广义 Shor 码与七位 CSS 码](research/quantum-paper-lab/directions/qec/FERN_THRESHOLDS_COMPARISON.md) | **完整复现。** 七个阈值两侧的收敛方向均符合。等轴时 15 位码门槛 0.850432423，25 位码为 0.916208433。四阶系数末档与原式差 −1.62×10⁻¹¹。 原半末位 4/9，按一个末位直接比为 8/9。第九项按原式与正文参数分别核算。[逐项差值](research/quantum-paper-lab/directions/qec/results/fern-thresholds-20261219/comparison.csv) · [完整轨迹的分界](research/quantum-paper-lab/directions/qec/results/fern-thresholds-20261219/sweeps.csv)。 |
 | [Fern 与 Whaley 表 III 的位翻转码阈值](research/quantum-paper-lab/directions/qec/FERN_WHALEY_COMPARISON.md) | 30 格中 27 格达标。退极化信道以 5 位码最佳，阈值 6.345202934876%，原文 6.34520293%。直接散列和两个无限长阈值超差。 [逐项结果](research/quantum-paper-lab/directions/qec/results/fern-whaley-20261217/comparison.csv) [表 V 前五行通过四行，图 2 通过 10/81 点。](research/quantum-paper-lab/directions/qec/FERN_DEPOLARIZING_COMPARISON.md) [独立噪声表 VI 八行和直接散列均达标。](research/quantum-paper-lab/directions/qec/FERN_INDEPENDENT_COMPARISON.md) [双 Pauli 表 VII 前三项达标，图 4 通过 2/50 点。](research/quantum-paper-lab/directions/qec/FERN_TWO_PAULI_COMPARISON.md) [表 VII 前三行阈值通过 7/9 格，表 VIII 物理熵通过 8/9 格。](research/quantum-paper-lab/directions/qec/FERN_BOUNDS_COMPARISON.md) [表 II 前八级通过 22/24 格。](research/quantum-paper-lab/directions/qec/FERN_LEVELS_COMPARISON.md) [表 IV 八行达标，正文引数另列。](research/quantum-paper-lab/directions/qec/FERN_OPTIMAL_COMPARISON.md) [图 3 概览交点通过 5/5，放大图通过 1/5。](research/quantum-paper-lab/directions/qec/FERN_GEOMETRY_COMPARISON.md) [图 2、4 绘图对照](research/quantum-paper-lab/directions/qec/FERN_SMOOTHING_COMPARISON.md) [图 3 散列线](research/quantum-paper-lab/directions/qec/FERN_HASHING_COMPARISON.md) [表 IV 全部外码长](research/quantum-paper-lab/directions/qec/FERN_OUTER_COMPARISON.md) [图 5 两条阈值曲线](research/quantum-paper-lab/directions/qec/FERN_ENVELOPE_COMPARISON.md) [表 I 的两种级联](research/quantum-paper-lab/directions/qec/FERN_DOMINANT_COMPARISON.md) [表 VII、VIII 的理论上界](research/quantum-paper-lab/directions/qec/FERN_UPPER_COMPARISON.md) [图 3 图注的两个交点](research/quantum-paper-lab/directions/qec/FERN_CROSSING_COMPARISON.md) [图 1 的三条熵曲线](research/quantum-paper-lab/directions/qec/FERN_ENTROPY_COMPARISON.md) [表 II 的高层抽样](research/quantum-paper-lab/directions/qec/FERN_HIGH_COMPARISON.md) [图 3 单层码的全部顶点](research/quantum-paper-lab/directions/qec/FERN_SINGLE_COMPARISON.md) [两层级联与图 3 汇总](research/quantum-paper-lab/directions/qec/FERN_PAIR_COMPARISON.md) [低噪声码长近似](research/quantum-paper-lab/directions/qec/FERN_SMALLQ_COMPARISON.md) [散列边界上的 5 in 16](research/quantum-paper-lab/directions/qec/FERN_HASH16_COMPARISON.md) [后续对照](research/quantum-paper-lab/directions/qec/FERN_LOWER_COMPARISON.md)中，三种信道共抽取 32,256 棵完整级联树。码长明确的两项均未达到正文精度，双 Pauli 用 84 作近似码长。 [后续对照](research/quantum-paper-lab/directions/qec/FERN_FRAMES_COMPARISON.md)中，648 个排列组合中有 16 个夹住原印数，两个代表均得到 49.669613846558%，比 49.66961385% 低约 3.44×10⁻⁹ 个百分点。 [后续对照](research/quantum-paper-lab/directions/qec/FERN_GAIN_COMPARISON.md)中，以正文精度计算，阈值增量比是 6.081，物理熵增量比是 6.592。以码长 84 近似的本地值分别为 6.038、6.545。 [后续对照](research/quantum-paper-lab/directions/qec/FERN_SYNDROME_COMPARISON.md)中，合成恢复 IIIXIY 与原文相同。16 个双比特串给出 8p−16p²，四点差均为零。两种解码对 4,096 个六位串全部一致。 [后续对照](research/quantum-paper-lab/directions/qec/FERN_OUTER_TAIL_COMPARISON.md)中，4,096 组有限长度比较中，八行的最优码长与阈值均符合表 VI。5 in 77 算得 11.274584341976%，较原文高 1.98×10⁻⁹ 个百分点。 [后续对照](research/quantum-paper-lab/directions/qec/FERN_TWO_TAIL_COMPARISON.md)中，表 VII 三行均通过。1 至 512 的最优外码长仍为 74，阈值 11.394252141218%，较印数高 1.22×10⁻⁹ 个百分点。 [后续对照](research/quantum-paper-lab/directions/qec/FERN_INDEPENDENT_TAIL_COMPARISON.md)中，结合已有 1 至 512 扫描，八行都未发现更优外码长。5 in 77 的阈值为 11.274584341976%，比表 VI 高 1.98×10⁻⁹ 个百分点。 [后续对照](research/quantum-paper-lab/directions/qec/FERN_INSET_GRID_COMPARISON.md)中，直接模型 35/58 点在半线宽内，散列 0/4、单层 0/12、级联 35/42。事后平滑候选符合 58/58，能同时取整的有 53/58。 [后续对照](research/quantum-paper-lab/directions/qec/FERN_XZ_DEPTH_COMPARISON.md)中，原文 11.28061%，追加批算得 11.28051347%，差 −0.00009653 个百分点。标准误 0.00002956、插值变化 0.00000088 个百分点，均达到正文精度。 [后续对照](research/quantum-paper-lab/directions/qec/FERN_DEPOL_DEPTH_COMPARISON.md)中，第 6 页退极化下界为 6.376753%，本次 6.37671328%，差 −0.00003972 个百分点。标准误为 0.00002054 个百分点，较前次缩小约 10.9 倍。 [后续对照](research/quantum-paper-lab/directions/qec/FERN_TWO_RESAMPLED_COMPARISON.md)中，双 Pauli 八级原文为 11.40030%，固定外码长 84 得 11.40036280%，差 +0.00006280 个百分点。标准误为 0.00004224 个百分点，按合并误差及插值判据通过。 [后续对照](research/quantum-paper-lab/directions/qec/FERN_LIMIT_COMPARISON.md)中，表 III 无限长三列中 1/3 通过。独立翻转和双 Pauli 分别低 7.87×10⁻⁹ 和 6.21×10⁻⁹ 个百分点。160 亿至 240 亿之间任一整数码长可同时在三个印数窗口内夹根。 [后续对照](research/quantum-paper-lab/directions/qec/FERN_DEPOL_RESAMPLED_COMPARISON.md)中，原文为 6.376753%，扩大批得到 6.37675807%，差 +0.00000507 个百分点。标准误 0.00000490 达到要求，插值变化 0.00001184 仍超过 0.000006 个百分点。 [后续对照](research/quantum-paper-lab/directions/qec/FERN_DEPOL_PAIRED_COMPARISON.md)中，原文 6.376753%，本次 6.37675846%，差 +0.00000546 个百分点。标准误 0.00000540、插值变化 0.00000089 均低于 0.000006 个百分点，此项达标。 |
+| [Bravyi–Kitaev](research/quantum-paper-lab/directions/qec/BRAVYI_KITAEV_COMPARISON.md) | 整篇仿真。图 2、3 的两套蒸馏协议分别得到 17.2673% 和 14.1480% 的输入错误率阈值。 |
+| [Bravyi–Haah](research/quantum-paper-lab/directions/qec/BRAVYI_HAAH_COMPARISON.md) | 整篇仿真。表 I 的 28 行、图 3 的 56 个点与原文一致。输入错误率为 1%、目标为 10⁻¹² 时，平均成本比基线低 55.06%。 |
+| [Braunstein 等，连续变量传态与贝尔不等式](research/quantum-paper-lab/directions/control/DOMAINS_COMPARISON.md) | 整篇仿真。图 1–5 的 13 幅子图达标。效率为 90% 时，CHSH 关联量从上方回到经典界的保真度为 0.656914，原文约为 0.66。 |
+| [Bennett 等，纠缠纯化](research/quantum-paper-lab/directions/qec/BBPSSW_DOMAIN_COMPARISON.md) | 整篇主仿真。用四比特密度矩阵模拟理想双边操作，图 1 全部 114 个顶点在原线条半宽内，式 (7)–(10) 的 101 个采样点都达标。直接提纯起效阈值为 0.810710，原文为 0.8107。 [对照图](research/quantum-paper-lab/directions/qec/results/bbpssw-domain-20261215/gates.png) |
 | [Winklmann 等，原子检测图 4、5](research/quantum-paper-lab/directions/imaging-readout/DETECTION_BACKGROUND_COMPARISON.md) | 按推断的固定背景与剂量换算时间，从点扩散函数计算[六种条件的方差及误差率](research/quantum-paper-lab/directions/imaging-readout/results/detection-background-20261216/comparison.png)，72 个方差和 48 个误差率均通过。作者的背景约定尚未确认，[图 6–11](research/quantum-paper-lab/directions/imaging-readout/DETECTION_HALF_COMPARISON.md)仍有差异。 |
 | [Hu 等，GraphQEC 图 S1](research/quantum-paper-lab/directions/qec/GRAPHQEC_COLOR_COMPARISON.md) | 码距 3 的神经网络和 Concat-Matching 基线[两条曲线](research/quantum-paper-lab/directions/qec/results/graphqec-color-20261216/comparison.png)共 28/28 点通过。表 1 的 BP-OSD 补回空闲噪声后为 0.03868，原文 0.0384。[码距 3 与 5 共六项通过](research/quantum-paper-lab/directions/qec/GRAPHQEC_D5_COMPARISON.md)。 码距 5 [网络曲线](research/quantum-paper-lab/directions/qec/GRAPHQEC_D5_COMPARISON.md#图-s1-码距-5-的-graphqec-网络列2026-12-17)按首发计数通过 14/14 点。 [BB144 网络 40 万次](research/quantum-paper-lab/directions/qec/GRAPHQEC_BB144_COMPARISON.md)每逻辑位每周期错误率为 0.0000949776，论文 0.0000955。 |
+| [Yan 等，神经解码器基准](research/quantum-paper-lab/directions/qec/NEURAL_DECODERS_COMPARISON.md) | [图 3a 码距 3 的 Large CNN](research/quantum-paper-lab/directions/qec/YAN_CNN_COMPARISON.md)三次均值 1.93133%，原图约 1.8447%。 [Large MLP](research/quantum-paper-lab/directions/qec/NEURAL_DECODERS_COMPARISON.md)三次均值 1.82000%，原图约 1.67667%。 [码距 5 的 Large MLP](research/quantum-paper-lab/directions/qec/NEURAL_DECODERS_COMPARISON.md)三次均值 8.92800%，原图约 7.51669%。 [后续对照](research/quantum-paper-lab/directions/qec/YAN_COVERAGE_COMPARISON.md)中，码距 3 和 5 的选模集输入覆盖率分别为 94.92% 和 8.714%。码距 5 未见输入中，三次都错而 MWPM 正确的有 2,130 条。 [后续对照](research/quantum-paper-lab/directions/qec/YAN_JOINT_CYCLES_COMPARISON.md)中，表 6 网格下码距 3、5、7 同时满足两平台周期和 MAC。码距 9 需要放宽为 720 个位置，周期为 778.8 和 313.5。 [后续对照](research/quantum-paper-lab/directions/qec/YAN_COVERAGE_SHIFT_COMPARISON.md)中，固定组内错率，码距 3、5 分别至少需再有 421、6,560 个已见输入，才使两项均值及三次 MLP 的范围约束同时成立。 [后续对照](research/quantum-paper-lab/directions/qec/YAN_SELECTION_BOUND_COMPARISON.md)中，原文 d3、d5 均值 1.676666%、7.516686%，实算 1.820000%、8.928000%，差 +0.143334、+1.411314 个百分点。各一百万种组合中同时符合均值和三次初始化范围的均为 0。 [后续对照](research/quantum-paper-lab/directions/qec/YAN_BP_EDGES_COMPARISON.md)中，码距 3、5 的 BP 加 OSD 原文为 2.05%、1.59%，本次 1.73267%、1.35067%，差 −0.31733、−0.23933 个百分点。BP 也超差。 [后续对照](research/quantum-paper-lab/directions/qec/YAN_SHARED_COVERAGE_COMPARISON.md)中，图 3a 码距 5 大网络选模均值 8.928%，比原文 7.516686% 高 1.411314 个百分点。固定组内错误率时，码距 3 和 5 的选模数据都找不到满足均值、两端和 MWPM 的共同已见比例。 [后续对照](research/quantum-paper-lab/directions/qec/YAN_LAYER_CLOCKS_COMPARISON.md)中，表 2 码距 5 的周期数为 75 和 35，按表 6 的尺寸逐层算得 78.1 和 31.9，差 +3.1 和 −3.1。四个码距均无同时命中乘加数及两个周期数的位置数。 [后续对照](research/quantum-paper-lab/directions/qec/YAN_FIGURE3_MWPM_COMPARISON.md)中，图 3a 匹配基线 4/4 符合。码距 7、9 的原图约为 0.9300%、0.6400%，本次为 1.0480%、0.6400%，差 +0.1180、约 0 个百分点。 |
 | [Kuzmanović 等，失谐鲁棒量子门](research/quantum-paper-lab/directions/control/ROBUST_WAVEFORMS_COMPARISON.md) | 按图 6 脉冲演化，图 5 训练区四个平方系数 [748/748 点吻合](research/quantum-paper-lab/directions/control/results/robust-waveforms-20261215/comparison.png)。图 6 不保真度仅 59/179 个可读点吻合，未还原训练。 |
 | [Bausch 等，AlphaQubit](research/quantum-paper-lab/directions/qec/ALPHA_READOUT_COMPARISON.md) | 扩展数据图 2a 的三态密度 183/183 个折点吻合。按图注先验计算的后验有 833/1035 项吻合。未完成解码器训练。 |
 | [Schier 等，RLIonS 离子搬运](research/quantum-paper-lab/directions/compilation/RLIONS_QV_COMPARISON.md) | 按给定动作逐步仿真。6 至 50 比特的步数降幅从 16.197% 增至 36.286%，图 4–6 的 84 个均值和表 III 的 5 项上限均吻合。[表 I](research/quantum-paper-lab/directions/compilation/RLIONS_MQT_COMPARISON.md)的 30 行全部相同。图 3 一项均值超差，未重训。 |
@@ -82,29 +34,18 @@
 | [Lougovski 等，W 态纠缠边界](research/quantum-paper-lab/directions/control/W_STATE_COMPARISON.md) | 图 2 三个极值吻合，图 3–12 的 311 个边界点有 288 个达标。23 个超差点均为有损曲线，改变损耗位置可对齐图 11，仍无法同时对齐图 12。[有损测量的可行态](research/quantum-paper-lab/directions/control/W_LOSS_BOUNDS_COMPARISON.md)中，图 11、12 的可行态排除了 24 组测量设置中的 20 组。 [后续对照](research/quantum-paper-lab/directions/control/W_MIXTURES_COMPARISON.md)中，图 12 的 R=0.5 处，48 个起点中 19 个可行，最佳 Δ 为 0.35254933，比旧上界高 0.00012615。 [后续对照](research/quantum-paper-lab/directions/control/W_CERTIFICATE_COMPARISON.md)中，R=0.5 的 Δ 至少为 0.3523，高于图示容差上端 0.00033228。九点合计三处相容、六处排除。 [后续对照](research/quantum-paper-lab/directions/control/W_REFLECTIVITY_COMPARISON.md)中，原反射率 0.50 和 0.55 各通过 1/6。按输出端损耗模型，η≥0.5 时整图六点分别要求 0.527173 至 0.549671、0.579208 至 0.601358。 [后续对照](research/quantum-paper-lab/directions/control/W_COMMON_ANGLE_COMPARISON.md)中，图 11 和 12 印刷反射率仅通过 2/12。共同角度偏移取 0.029460 至 0.049753 rad 时 12 点可同时满足容差。 [后续对照](research/quantum-paper-lab/directions/control/W_SHARED_WITNESS_COMPARISON.md)中，图 12 的 R=0.1、0.3 两点在整个候选角度区间内均被排除，上界分别低于原图容差下沿 0.01938、0.00388。 [后续对照](research/quantum-paper-lab/directions/control/W_PRODUCT_POINTS_COMPARISON.md)中，补齐两种输入后，十二点中五点可排除、七点未决。图 11 的 R=0.6 原图 0.246453，全局下界 0.300000，差至少 +0.053547。 [后续对照](research/quantum-paper-lab/directions/control/W_JOINT_BOUNDS_COMPARISON.md)中，37 点中 12 点的最小值区间全部落在容差内，21 点可排除，4 点未决。图 12 完全可分态 R=0.5 原图 0.33196772，下界 0.35230000，至少高 0.02033228。 [后续对照](research/quantum-paper-lab/directions/control/W_HIGH_R_COMPARISON.md)中，R=0.2 原图 0.58279015，全局最小值 0.60123193，差 +0.01844178，达标。R=0.7 至 0.9 均超差。图 11、12 的 37 点合计 13 点在容差内，24 点排除，未决 0 点。 [补充对照](research/quantum-paper-lab/directions/control/W_PHASES_COMPARISON.md)中，W 态图 10–12 固定第二输入端损耗并限制同相时，55 个旧坐标和 61 个新增坐标均在 ±0.02 内。图 12 的 R=0.4 原图约 0.415923，允许反相后可达 0.346986，差 −0.068936。 |
 | [Duan、Wang 与 Kimble，中性原子门图 3](research/quantum-paper-lab/directions/control/NEUTRAL_GATES_COMPARISON.md) | 五条波形按峰值归一后，4,790 个顶点均吻合。保真度的八个值全部偏低。按正文计算的损失偏高，改用所引文献的衰减约定可对齐图 3C 全部 48 个损失点。[中性原子门的共同波包](research/quantum-paper-lab/directions/control/NEUTRAL_MODES_COMPARISON.md)的复算显示，图 3B 在两种衰减下均为 0/8 点达标。T=100、N=2 时原图为 0.993573，正文衰减下条件存活得到 0.990540。 |
 | [Duan 与 Kimble，单光子探测制备多原子纠缠](research/quantum-paper-lab/directions/control/DUAN_COMPARISON.md) | 两腔的 36 种读出和单腔的总成功率吻合。10 个原子的算例达标，5 个原子的纠缠概率为 0.00018，低于原文的 0.00019。保留 N 次点击后，偏振分布也有差异。[多原子纠缠的概率上界](research/quantum-paper-lab/directions/control/DUAN_PATHS_COMPARISON.md)的复算显示，五原子纠缠概率上界为 0.00018，比正文低 0.00001。十原子例按正文精度吻合。 [后续对照](research/quantum-paper-lab/directions/control/DUAN_EFFICIENCY_COMPARISON.md)中，十原子的原文公式允许标称效率 70%。五原子要同时符合 0.00019 和 5400 次，公式要求效率为 20.237% 至 20.279%，标称 20% 超差。 [后续对照](research/quantum-paper-lab/directions/control/DUAN_DURATION_COMPARISON.md)中，按正文公式，十原子在 56 次内、五原子在 5400 次内至少成功一次的概率分别为 63.23% 和 61.01%。 [后续对照](research/quantum-paper-lab/directions/control/DUAN_GHZ_COUNTS_COMPARISON.md)中，N=2 至 12 的成功概率与解析式最大差 2.78×10⁻¹⁷。非等幅目标均仅全 h 成功，等幅 GHZ 在偶数 N 时有 2^(N/2) 条成功记录。 [后续对照](research/quantum-paper-lab/directions/control/DUAN_PULSES_COMPARISON.md)中，两种模型下，十原子均只有 50 或 51 个脉冲同时符合，五原子没有可行整数。 [后续对照](research/quantum-paper-lab/directions/control/DUAN_ENDPOINTS_COMPARISON.md)中，按原式五原子概率 0.00017442，低于 0.00019。若让两例同时吻合，按印刷式至少要误纳两端各 90.99%，按直接计数为 82.67%。 [后续对照](research/quantum-paper-lab/directions/control/DUAN_COMPLEX_CLICKS_COMPARISON.md)中，九组复目标共 2,044 条偏振记录，校正相位后各有一条达标。保真度与 1 的最大差为 4.44×10⁻¹⁶，十原子全 h 条件概率为 0.00039822。 [后续对照](research/quantum-paper-lab/directions/control/DUAN_CONDITIONAL_COMPARISON.md)中，两至十原子的 4079 条前缀中，条件态保真度与 1 最大相差 4.45×10⁻¹⁶ 以下。五原子末步全 h 的正文二项参照为 1/32，逐步集体产生条件下为 1/6，差 +13/96。 [后续对照](research/quantum-paper-lab/directions/control/DUAN_POLARIZATION_BIAS_COMPARISON.md)中，五原子正文为 0.00019、5400 次，印刷式为 0.00017442、5733.29 次。直接占用模型在均匀偏振处取得最高 0.00018，差 −0.00001，平均次数高 155.56。十原子两项仍符合。 |
+| [Birnbaum 等，光子阻塞](research/quantum-paper-lab/directions/control/BIRNBAUM_BLOCKADE_COMPARISON.md) | 表 I 的 36 组简并度吻合。[强耦合下的交叉偏振频谱](research/quantum-paper-lab/directions/control/BIRNBAUM_IDEAL_COMPARISON.md)中，补充图 1 红色透射曲线 291/291 点达标，零延迟关联曲线为 496/504。[原图与仿真对照](research/quantum-paper-lab/directions/control/results/birnbaum-ideal-20261215/comparison.png)。 |
+| [Braunstein 与 Kimble，连续变量密集编码](research/quantum-paper-lab/directions/control/DENSE_CODING_COMPARISON.md) | **完整复现。** 密集编码及三条基线的 804 个容量值达标，压缩零拍交点 n=1。理想计数交点 1.883485761829，原文约 1.884，差 −0.000514238171。按原协议六项通过五项。正文压缩量 0.7809 回代可得 1.884，本篇接受这一处派生约数，作者舍入顺序未知。可查[交点区间](research/quantum-paper-lab/directions/control/DENSE_BOUNDS_COMPARISON.md)、[六项差值](research/quantum-paper-lab/directions/control/DENSE_CROSSINGS_COMPARISON.md)与[光子数截断对照](research/quantum-paper-lab/directions/control/DENSE_FOCK_COMPARISON.md)。 |
+| [van Loock 等，宽带传态](research/quantum-paper-lab/directions/control/BROADBAND_COMPARISON.md) | **完整复现（含推断设置，作者未确认）。** 图 5–7 的 1,049 个点、十个峰值和式 (78) 数值例均符合。用推断的 0.1 步长扫描，正文十个近似带宽全部吻合。连续求根按原 ±0.05 通过 1/10。式 (62) 换算得 0.501266，较正文 0.56 低 0.058734。 [十组扫描](research/quantum-paper-lab/directions/control/results/broadband-20261214/grid.csv) · [连续解与差值](research/quantum-paper-lab/directions/control/results/broadband-spectra-20261219/comparison.csv) |
 | [Takeno 等，压缩光谱](research/quantum-paper-lab/directions/control/TAKENO_OPO_COMPARISON.md) | 图 3 按印刷式计算有 78/588 点达标。把频率换算为角频率后，图 3 的 588 点和图 4 色带边界的 5,367 点全部达标。按标称 3.9° 计算，无损极限比正文低 0.0137 dB。小角近似和角度取整都能解释差异。[压缩光谱的频率单位](research/quantum-paper-lab/directions/control/TAKENO_FREQUENCY_COMPARISON.md)中，计入电噪时，允许系数约为 6.25570 至 6.29813。用 2π 时 588 点全过，用 1 时通过 78 点。 [后续对照](research/quantum-paper-lab/directions/control/TAKENO_DYNAMICS_COMPARISON.md)中，角频率下图 3 通过 588/588 点，图 4 色带通过 5,367/5,367 点，沿泵浦路径的黑线通过 200/200 点。3.9° 的理想极限为 −8.673703 dB，较原文低 0.013703 dB。 [补充对照](research/quantum-paper-lab/directions/control/TAKENO_IDEAL_COMPARISON.md)中，3.9° 时，即使取相同均方根下最不利的分布，无损极限也只有 −8.673703 dB，较正文 −8.66 dB 低 0.013703 dB。1.5° 时差 −0.001998 dB。 |
 | [Zhang 等，连续变量传态](research/quantum-paper-lab/directions/control/ZHANG_TELEPORT_COMPARISON.md) | Bob 输出保真度 0.68618、噪声 2.82094 dB，按原文精度为 0.69 和 2.82 dB。保留 99/1 分束镜后，图 2–5 的 7,111 个点均达标。图 15 用探测前增益作横轴时 189/189 点达标。[传态增益与噪声的共同损耗](research/quantum-paper-lab/directions/control/ZHANG_LOSS_COMPARISON.md)中，130 mW 时，两组原文转换系数下图 8 和图 10 给出的损耗区间均不相交。 [后续对照](research/quantum-paper-lab/directions/control/ZHANG_TRANSFER_COMPARISON.md)中，给定图 10 的两组谱，图 19 方块和三角在同一 Victor 输出面通过 14/14。由图 8 独立前推，60 mW 三角比原图高 0.03476。 [补充对照](research/quantum-paper-lab/directions/control/ZHANG_PUMP_MODEL_COMPARISON.md)中，图 10 允许每档分别选损耗后，按图注 0.019/W 和正文半高半宽 5.4 MHz，仍有 6/8 档无法同时解释两支谱。 |
 | [Deutsch 等，纠缠提纯，图 1、2](research/quantum-paper-lab/directions/qec/DEJMPS_COMPARISON.md) | 两幅图的 132 个点全部达标。初始保真度为 0.55 时，十轮后达到 0.999835，每百万对输入平均留下 30.38 对。另对初始保真度高于 1/2 的 22,100 组网格点仿真，均在 19 轮内收敛到距 1 不超过 10⁻¹²。正文中“约千倍”的比较缺少停止条件，暂未确认。[纠缠提纯的停止条件](research/quantum-paper-lab/directions/qec/DEJMPS_STOPPING_COMPARISON.md)的复算显示，双方固定十轮的留存率之比不超过 3.273340。初始保真度为 0.55、首次达到 0.90 时为 1049.24 倍。 [后续对照](research/quantum-paper-lab/directions/qec/DEJMPS_BASELINES_COMPARISON.md)中，图 1、2 的 132 点和 22,100 组收敛均达标。初始保真度在 0.50 至 0.55 时，同跑十轮的三种双对基线倍率至多 30.234789，变长分组至多 25.195658，均达不到正文约千倍。 |
-| [AtomMovr 双物种原子重排，图 5c](research/quantum-paper-lab/directions/rearrangement/ATOMMOVR_FIG5C_COMPARISON.md) | 在 4 至 144 个目标位点的六种规模上，InsideOut 各成功 1,000/1,000 次，与作者结果一致。并行匈牙利基线最多相差 3.2 个百分点。 |
-| [Anteneh 等，光学参数估计，图 6、11](research/quantum-paper-lab/directions/imaging-readout/ENSEMBLE_COMPARISON.md) | 在图 6 的全部 40 个测试点上，对抗训练的集成模型误差都低于普通单网络，平均降幅为 30.66%，原图约为 29.54%。图 11 中 CNN 的平均归一化均方根误差为 1.31707，原图约为 1.31808。 |
-| Zen 等，容错态制备，图 6c、6d 和 13b | 用论文给出的电路仿真接受率和条件逻辑错误率。图 6 中，[五比特码的 94 个可读点](research/quantum-paper-lab/directions/qec/ZEN_FIVE_VERIFICATION_COMPARISON.md)和[七比特码的 100 个点](research/quantum-paper-lab/directions/qec/ZEN_STEANE_VERIFICATION_COMPARISON.md)均达标。[图 13b](research/quantum-paper-lab/directions/qec/ZEN_DISTANCE5_COMPARISON.md) 的 52 个可读点及六条曲线的低噪声阶数均吻合。 |
-| Zen 等，全连接与网格布局，图 21a、21b | [五比特码](research/quantum-paper-lab/directions/qec/ZEN_FIVE_CONNECTIVITY_COMPARISON.md)的 75 个和[七比特码](research/quantum-paper-lab/directions/qec/ZEN_STEANE_CONNECTIVITY_COMPARISON.md)的 54 个可读点均在预定误差内。七比特码在低噪声下的布局优劣排序仍与原图相反。 |
-| Lahiri 与 Marquardt，容错电路，第一版表 I–III | [逻辑零态制备](research/quantum-paper-lab/directions/qec/LAHIRI_STATE_PREPARATION_COMPARISON.md)的四条基线达标。[立方码逻辑 H 门](research/quantum-paper-lab/directions/qec/LAHIRI_CUBE_HADAMARD_COMPARISON.md)的 21 项和[双向码转换](research/quantum-paper-lab/directions/qec/LAHIRI_CODE_SWITCH_COMPARISON.md)的 14 项数值均吻合。验证的是已给出的电路，尚未从头复现语言模型搜索。 |
-| [Colmenarez 等，表面码编码，表 1](research/quantum-paper-lab/directions/qec/COLMENAREZ_COMPARISON.md) | 30 种设计的双比特门数、层数和是否使用测量均与原表一致。图 5a 的逻辑错误率仍有系统偏差。[表面码图 5a 的桥接位噪声](research/quantum-paper-lab/directions/qec/COLMENAREZ_BRIDGE_COMPARISON.md)中，旋转 UEA 的原电路有 4/67 点达标。按整次试验选择电路，额外噪声分支至少要占 97.40% 才能覆盖 67 个可读点。 [后续对照](research/quantum-paper-lab/directions/qec/COLMENAREZ_DISTANCE_COMPARISON.md)中，两版各 272 组中 271 组方向相同。旋转 ME 码距 9 到 11 的抑制比，正式版约 11.9296，固定双批为 5.5926，差 −6.3370。 [后续对照](research/quantum-paper-lab/directions/qec/COLMENAREZ_DEM_COMPARISON.md)中，索引 5 原图每百万次 1.4000 个错误，原方法 2.9500，差 +1.5500。改权重为 2.8333，差 +1.4334，均超出 1.2151 的容差。相邻两点仍通过。 [后续对照](research/quantum-paper-lab/directions/qec/COLMENAREZ_LAYOUT_COMPARISON.md)中，加态 225 组中 178 组两布局均有图值，两版各 174 同向、3 反向、1 并列，布局差均在两侧原容差之和内。 [后续对照](research/quantum-paper-lab/directions/qec/COLMENAREZ_BEST_COMPARISON.md)中，150 组中有 109 组读数齐全，两版均为 UE 错误率最低，本地一致 109/109。最差的 S4 最低率读数 0.14666052，本地 0.14725750，差 +0.00059698。 [后续对照](research/quantum-paper-lab/directions/qec/COLMENAREZ_CROSSINGS_COMPARISON.md)中，两个版本各 24 组原图和固定双批曲线均有交点。非旋转 UE 码距 9 至 11 的交点从图上约 0.0717286 移到 0.0720148，差 +0.0002862。 [后续对照](research/quantum-paper-lab/directions/qec/COLMENAREZ_P_SLOPES_COMPARISON.md)中，正式版 S4 的 332 个可比区间与仿真全部同向。斜率最大差在旋转 ME 码距 11，原图 7.695453、双批 5.575638，差 −2.119815。预印本同处差 −2.120182。 [后续对照](research/quantum-paper-lab/directions/qec/COLMENAREZ_BRIDGE_RATE_COMPARISON.md)中，67 个可读点中，原电路符合 4 点，末端等概率逻辑翻转仅符合 3 点，额外桥接 X 仿真符合 67 点。码距 11、p=0.0719686 时原图 0.409249，逻辑翻转预测 0.385596，差 −0.023654。 |
-| [Yan 等，神经解码器基准，表 9、19](research/quantum-paper-lab/directions/qec/NEURAL_DECODERS_COMPARISON.md) | TCN 和 Transformer 的 8 项参数量完全相符。最小权完美匹配基线的 10 组逻辑错误率与原表最多相差 0.05533 个百分点。 [图 3a 码距 3 的 Large CNN](research/quantum-paper-lab/directions/qec/YAN_CNN_COMPARISON.md)三次均值 1.93133%，原图约 1.8447%。 [Large MLP](research/quantum-paper-lab/directions/qec/NEURAL_DECODERS_COMPARISON.md)三次均值 1.82000%，原图约 1.67667%。 [码距 5 的 Large MLP](research/quantum-paper-lab/directions/qec/NEURAL_DECODERS_COMPARISON.md)三次均值 8.92800%，原图约 7.51669%。 [后续对照](research/quantum-paper-lab/directions/qec/YAN_COVERAGE_COMPARISON.md)中，码距 3 和 5 的选模集输入覆盖率分别为 94.92% 和 8.714%。码距 5 未见输入中，三次都错而 MWPM 正确的有 2,130 条。 [后续对照](research/quantum-paper-lab/directions/qec/YAN_JOINT_CYCLES_COMPARISON.md)中，表 6 网格下码距 3、5、7 同时满足两平台周期和 MAC。码距 9 需要放宽为 720 个位置，周期为 778.8 和 313.5。 [后续对照](research/quantum-paper-lab/directions/qec/YAN_COVERAGE_SHIFT_COMPARISON.md)中，固定组内错率，码距 3、5 分别至少需再有 421、6,560 个已见输入，才使两项均值及三次 MLP 的范围约束同时成立。 [后续对照](research/quantum-paper-lab/directions/qec/YAN_SELECTION_BOUND_COMPARISON.md)中，原文 d3、d5 均值 1.676666%、7.516686%，实算 1.820000%、8.928000%，差 +0.143334、+1.411314 个百分点。各一百万种组合中同时符合均值和三次初始化范围的均为 0。 [后续对照](research/quantum-paper-lab/directions/qec/YAN_BP_EDGES_COMPARISON.md)中，码距 3、5 的 BP 加 OSD 原文为 2.05%、1.59%，本次 1.73267%、1.35067%，差 −0.31733、−0.23933 个百分点。BP 也超差。 [后续对照](research/quantum-paper-lab/directions/qec/YAN_SHARED_COVERAGE_COMPARISON.md)中，图 3a 码距 5 大网络选模均值 8.928%，比原文 7.516686% 高 1.411314 个百分点。固定组内错误率时，码距 3 和 5 的选模数据都找不到满足均值、两端和 MWPM 的共同已见比例。 [后续对照](research/quantum-paper-lab/directions/qec/YAN_LAYER_CLOCKS_COMPARISON.md)中，表 2 码距 5 的周期数为 75 和 35，按表 6 的尺寸逐层算得 78.1 和 31.9，差 +3.1 和 −3.1。四个码距均无同时命中乘加数及两个周期数的位置数。 [后续对照](research/quantum-paper-lab/directions/qec/YAN_FIGURE3_MWPM_COMPARISON.md)中，图 3a 匹配基线 4/4 符合。码距 7、9 的原图约为 0.9300%、0.6400%，本次为 1.0480%、0.6400%，差 +0.1180、约 0 个百分点。 |
-| [Birnbaum 等，双偏振腔能谱，表 I](research/quantum-paper-lab/directions/control/BIRNBAUM_BLOCKADE_COMPARISON.md) | 计入正负能量分支后，36 组简并度全部相同。以耦合强度 g₀ 为单位，能量最大绝对差为 0.000427。[强耦合下的交叉偏振频谱](research/quantum-paper-lab/directions/control/BIRNBAUM_IDEAL_COMPARISON.md)中，补充图 1 红色透射曲线 291/291 点达标，零延迟关联曲线为 496/504。[原图与仿真对照](research/quantum-paper-lab/directions/control/results/birnbaum-ideal-20261215/comparison.png)。 |
-| [Braunstein 与 Kimble，连续变量量子传态，式（12）](research/quantum-paper-lab/directions/control/BRAUNSTEIN_KIMBLE_COMPARISON.md) | 量子传态和经典测量制备的纠缠保真度分别为 0.6285 和 0.2487，均与正文一致。图 2 的轮廓仍有偏差。[猫态传态的噪声与图心](research/quantum-paper-lab/directions/control/BK_NOISE_COMPARISON.md)的复算显示，两项保真度与正文一致，图 2b 中心约为 −0.270，计算为 −0.22053。 [后续对照](research/quantum-paper-lab/directions/control/BK_KERNEL_COMPARISON.md)中，量子、经典保真度 0.628458 和 0.248745 均通过。图 2b 归一化中心 −0.22053，较原图高 0.04947。只改纵轴能贴合轮廓，积分却变成 1.22072。 [图 2 网格与光子数](research/quantum-paper-lab/directions/control/BK_MESH_COMPARISON.md)。图 2b 中心约 −0.270，原条件为 −0.220533，差 +0.049467。原图谷底在第 892 行，放宽投影后的行号上界为 857.54。网格为推断设置，作者未确认。 |
-| [Cirac 等，腔间量子态传输，式（10）](research/quantum-paper-lab/directions/control/CIRAC_TRANSFER_COMPARISON.md) | 按论文补偿相位后，接收振幅与 +1 相差约 2.22 × 10⁻¹⁶。图 2 的三条占据曲线未达标。[图 3](research/quantum-paper-lab/directions/control/CIRAC_LOSS_COMPARISON.md) 按正文损耗计算接收概率，仅 3/150 个点落在原图半线宽内。[腔间传输的输入态分布](research/quantum-paper-lab/directions/control/CIRAC_INPUTS_COMPARISON.md)的复算显示，等权输入吻合 50/150 点。两处读数分别要求平均激发占比至少为 0.93885、至多为 0.52366。 [后续对照](research/quantum-paper-lab/directions/control/CIRAC_PULSES_COMPARISON.md)中，图 2 耦合模值通过，插图补回符号后接收振幅为 0.999597，三条布居仍超差。首谷差 0.01029，绘图误差上界 0.000459。图 3 通过 3/150 点。 |
-| [Fujii 与 Nakajima，量子储备池，图 5](research/quantum-paper-lab/directions/control/FUJII_RESERVOIR_COMPARISON.md) | 左栏 14 条延迟曲线中有 3 条达标，分别为线性基线的短时记忆和奇偶校验，以及单虚拟节点的奇偶校验。[中栏](research/quantum-paper-lab/directions/control/FUJII_MIDDLE_COMPARISON.md) 的 12 条曲线中，仅 5 个虚拟节点的短时记忆曲线整条达标。右栏总容量曲线未达标。[储备池容量的零延迟项](research/quantum-paper-lab/directions/control/FUJII_DELAY_COMPARISON.md)中，按原定义 12 条曲线仅 1 条达标。仅算过去的延迟时有 2 条达标，仍没有能统一解释所有曲线的权重。 |
-
-<details>
-<summary>更多容错电路结果，包括 Zen 等的表 I 和 Lahiri 与 Marquardt 的第二版</summary>
-
-- **Zen 等**的[表 I](research/quantum-paper-lab/directions/qec/ZEN_TABLE1_COMPARISON.md)中，两种方法在十个目标态上的双比特门数和报警辅助比特数全部吻合。按表中态定义，20 组中有 16 组通过理想输出和门故障检查。[图 9b](research/quantum-paper-lab/directions/qec/ZEN_SURFACE17_COMPARISON.md) 的稳定子测量基线 20 个点均达标，带报警辅助位的电路有 13 个点达标。[图 9b 的故障阶数](research/quantum-paper-lab/directions/qec/ZEN_FAULT_ORDERS_COMPARISON.md)中，稳定子测量方法通过 20/20 点，flag 电路通过 13/20 点。两种方法均从双门故障开始出现逻辑失败。
-- **Lahiri 与 Marquardt** 的[第二版表 I、II](research/quantum-paper-lab/directions/qec/LAHIRI_V2_COMPARISON.md)中，两条制备基线和双辅助比特逻辑 H 门的各项数值吻合。[旋转表面码](research/quantum-paper-lab/directions/qec/LAHIRI_SURFACE_COMPARISON.md)按软件记录纠正时，原生布局的 11 行均吻合。若实际执行条件 Z 门，四条测量编码电路各多一层。
-- **[144 比特 gross 码](research/quantum-paper-lab/directions/qec/LAHIRI_GROSS_COMPARISON.md)** 按附录给出的物理态制备，电路深度为 15，共 828 个双比特门。一至六阶均未出现未报警且超过纠错容限的故障。作者的逻辑位编号仍待确认。
-
-</details>
+| [Colmenarez 等，表面码编码图 5a](research/quantum-paper-lab/directions/qec/COLMENAREZ_COMPARISON.md) | [表面码图 5a 的桥接位噪声](research/quantum-paper-lab/directions/qec/COLMENAREZ_BRIDGE_COMPARISON.md)中，旋转 UEA 的原电路有 4/67 点达标。按整次试验选择电路，额外噪声分支至少要占 97.40% 才能覆盖 67 个可读点。 [后续对照](research/quantum-paper-lab/directions/qec/COLMENAREZ_DISTANCE_COMPARISON.md)中，两版各 272 组中 271 组方向相同。旋转 ME 码距 9 到 11 的抑制比，正式版约 11.9296，固定双批为 5.5926，差 −6.3370。 [后续对照](research/quantum-paper-lab/directions/qec/COLMENAREZ_DEM_COMPARISON.md)中，索引 5 原图每百万次 1.4000 个错误，原方法 2.9500，差 +1.5500。改权重为 2.8333，差 +1.4334，均超出 1.2151 的容差。相邻两点仍通过。 [后续对照](research/quantum-paper-lab/directions/qec/COLMENAREZ_LAYOUT_COMPARISON.md)中，加态 225 组中 178 组两布局均有图值，两版各 174 同向、3 反向、1 并列，布局差均在两侧原容差之和内。 [后续对照](research/quantum-paper-lab/directions/qec/COLMENAREZ_BEST_COMPARISON.md)中，150 组中有 109 组读数齐全，两版均为 UE 错误率最低，本地一致 109/109。最差的 S4 最低率读数 0.14666052，本地 0.14725750，差 +0.00059698。 [后续对照](research/quantum-paper-lab/directions/qec/COLMENAREZ_CROSSINGS_COMPARISON.md)中，两个版本各 24 组原图和固定双批曲线均有交点。非旋转 UE 码距 9 至 11 的交点从图上约 0.0717286 移到 0.0720148，差 +0.0002862。 [后续对照](research/quantum-paper-lab/directions/qec/COLMENAREZ_P_SLOPES_COMPARISON.md)中，正式版 S4 的 332 个可比区间与仿真全部同向。斜率最大差在旋转 ME 码距 11，原图 7.695453、双批 5.575638，差 −2.119815。预印本同处差 −2.120182。 [后续对照](research/quantum-paper-lab/directions/qec/COLMENAREZ_BRIDGE_RATE_COMPARISON.md)中，67 个可读点中，原电路符合 4 点，末端等概率逻辑翻转仅符合 3 点，额外桥接 X 仿真符合 67 点。码距 11、p=0.0719686 时原图 0.409249，逻辑翻转预测 0.385596，差 −0.023654。 |
+| [Zen 等，表面码图 9b](research/quantum-paper-lab/directions/qec/ZEN_SURFACE17_COMPARISON.md) | [图 9b 的故障阶数](research/quantum-paper-lab/directions/qec/ZEN_FAULT_ORDERS_COMPARISON.md)中，稳定子测量方法通过 20/20 点，flag 电路通过 13/20 点。两种方法均从双门故障开始出现逻辑失败。 [后续对照](research/quantum-paper-lab/directions/qec/ZEN_DISTINGUISH_COMPARISON.md)中，图 8e 门序仍为 13/20，稳定子基线 20/20。与图示门序比较 14 个备选，按 280 处校正后 12 条至少一处超过门槛。 |
+| [Braunstein 与 Kimble，连续变量量子传态](research/quantum-paper-lab/directions/control/BRAUNSTEIN_KIMBLE_COMPARISON.md) | 式 (12) 给出的量子和经典纠缠保真度分别为 0.6285、0.2487。[猫态传态的噪声与图心](research/quantum-paper-lab/directions/control/BK_NOISE_COMPARISON.md)的复算显示，两项保真度与正文一致，图 2b 中心约为 −0.270，计算为 −0.22053。 [后续对照](research/quantum-paper-lab/directions/control/BK_KERNEL_COMPARISON.md)中，量子、经典保真度 0.628458 和 0.248745 均通过。图 2b 归一化中心 −0.22053，较原图高 0.04947。只改纵轴能贴合轮廓，积分却变成 1.22072。 [图 2 网格与光子数](research/quantum-paper-lab/directions/control/BK_MESH_COMPARISON.md)。图 2b 中心约 −0.270，原条件为 −0.220533，差 +0.049467。原图谷底在第 892 行，放宽投影后的行号上界为 857.54。网格为推断设置，作者未确认。 |
+| [Duan、Kuzmich 与 Kimble，热囚禁原子单光子源](research/quantum-paper-lab/directions/control/DUAN_HOT_COMPARISON.md) | 精确积分式 (20)–(23)。图 2、3、5、7、8 的理想虚线（各 256 点）在推断驱动峰值比与显示比例 √（T/255）下全部落在 1 EPS 点内；图 4 中 ḡ/κ=2,…,6 的圆圈差值不超过 0.00019；正文图 2 的 P_spon=4.0277%（原文 4.0%）、P_tran=0.03966%（原文 0.04%）符合。短脉冲、相位细节与运动原子噪声仍有差异。含推断设置，作者未确认。 |
+| Cirac 等，腔间量子态传输 | [图 3](research/quantum-paper-lab/directions/control/CIRAC_LOSS_COMPARISON.md) 按正文损耗计算接收概率，仅 3/150 个点落在原图半线宽内。[腔间传输的输入态分布](research/quantum-paper-lab/directions/control/CIRAC_INPUTS_COMPARISON.md)的复算显示，等权输入吻合 50/150 点。两处读数分别要求平均激发占比至少为 0.93885、至多为 0.52366。 [后续对照](research/quantum-paper-lab/directions/control/CIRAC_PULSES_COMPARISON.md)中，图 2 耦合模值通过，插图补回符号后接收振幅为 0.999597，三条布居仍超差。首谷差 0.01029，绘图误差上界 0.000459。图 3 通过 3/150 点。 |
+| Fujii 与 Nakajima，量子储备池，图 5 | [中栏](research/quantum-paper-lab/directions/control/FUJII_MIDDLE_COMPARISON.md) 的 12 条曲线中，仅 5 个虚拟节点的短时记忆曲线整条达标。[储备池容量的零延迟项](research/quantum-paper-lab/directions/control/FUJII_DELAY_COMPARISON.md)中，按原定义 12 条曲线仅 1 条达标。仅算过去的延迟时有 2 条达标，仍没有能统一解释所有曲线的权重。 |
 
 ### 学习速度、重排时间与占据方差
 
@@ -156,18 +97,6 @@
 
 - [AtomMovr 图 5c 的规模效应](research/quantum-paper-lab/directions/rearrangement/ATOMMOVR_SCALE_COMPARISON.md)从 4 到 144 个位点，NaiveParHung 成功率本地下降 90.4 个百分点，原作下降 93.7 个百分点。两种算法的首末变化分别检验，基线的 Holm 校正 p=0.016。逐档 12 项校正后均未拒绝。
 - [Lougovski 图 12 的完全可分混态](research/quantum-paper-lab/directions/control/W_COHORTS_COMPARISON.md)四个未决点中，R=0.3 和 0.4 与原图相容，R=0.1 排除。按输出端单臂损耗模型，九点原有一处未决，[新下界](research/quantum-paper-lab/directions/control/W_CERTIFICATE_COMPARISON.md)将其排除，现为三处相容、六处排除。
-
-### 鲁棒门多种子、PPO 长预算与 SNAP 百配置搜索
-
-- [鲁棒量子门两能级神经脉冲五种子重复](research/quantum-paper-lab/directions/control/ROBUST_ENSEMBLE_COMPARISON.md)补跑 4 个同预算种子后，5 粒种子的训练区间平均过程保真度均在 0.99985–0.99994。图 4 的 `max(p₁)>0.99` 区间均值为 `[−14.567, 19.633] MHz`，原文为 `[−16.5, 22] MHz`，差值 +1.933 / −2.367 MHz。
-- [一维原子重排 PPO 续训至 139,264 步](research/quantum-paper-lab/directions/rearrangement/PPO_LONG_COMPARISON.md)四组分支的确定性成功仍为 0/1,000。按字面 argmax 采集的两组续训 6 回合全部超时、无成功轨迹；随机评估 95/100，成功子集搬运 118.8–119.6 次，原文 PPO 为 72±26 次。
-- [SNAP 100 配置架构搜索与 11 点 Pareto 微调](research/quantum-paper-lab/directions/control/SNAP_SEARCH100_COMPARISON.md)按开发集 MSE 与参数量选出 11 点做 10 轮物理微调。最优配置 44（11,520 参数）在新角度留出集平均失真度 0.001374、最大 0.029151；历史测试集平均 0.001277 优于原文 MLP4308 的 0.005083，最大 0.029092 仍高于原文 0.010809。
-
-### SNAP 量化、鲁棒门三能级与 Yan d5 解码
-
-- [SNAP 1–8 bit QKeras 量化](research/quantum-paper-lab/directions/control/QUANT_SNAP_COMPARISON.md)用真实 QKeras 0.9.0 对 1,796 参数微调 MLP 做 PTQ 与 50 轮 QAT。1–3 位平均不保真度 >0.01 与原文一致；QAT 最低至 5 位的 0.04059（留出集 0.03939），4–8 位均未进入原文 <0.01 区间。
-- [鲁棒量子门三能级续训与 20 ns DRAG](research/quantum-paper-lab/directions/control/ROBUST_QUTRIT_COMPARISON.md)按 α_s=−222.34 MHz、λ=1.37 续训 5,000 次更新，`max(p₁)>0.99` 区间为 `[−23.8, 21.6] MHz`（原文 `[−16.5, 22] MHz`，右端差 −0.4 MHz）；20 ns Gaussian DRAG（η=+2）为 `[−14.2, 10.0] MHz`（原文 `[−13.5, 5] MHz`）。
-- [Yan 的三组 Small MLP 历史](research/quantum-paper-lab/directions/qec/NEURAL_DECODERS_COMPARISON.md#此前的-mlp-训练条件)另列。码距 5、10 万样本的选模集均值为 9.452%，独立最终集为 9.790%。图 3a 用 Large，约 7.52%，不计同规模复现。
 
 ### 控制器回放、电路拟合与读出数据对照
 
@@ -424,7 +353,7 @@ MEK 图 8a 的逻辑门和 Deutsch 式（11）后的存在性结论得到验证�
 
 | 论文与报告 | 对照结果 | 仍待确认 |
 | --- | --- | --- |
-| [Zen 等图 9b 的二维网格电路](research/quantum-paper-lab/directions/qec/ZEN_GRID_COMPARISON.md) | 作者文件 9_0 和 9_5 各通过 20/20 点，低噪声改善 5.286 倍，原文约 5 倍。只交换图 8e 两道门就得到相同曲线。 | 图 8e 印刷门序仍为 13/20 点，改善 4.302 倍。尚不能确定作者作图所用文件。 [后续对照](research/quantum-paper-lab/directions/qec/ZEN_ORDERS_COMPARISON.md)中，144 类门序中有 48 类满足图 9b 判据，分属 5 条曲线。图 8e 印刷版仍为 13/20。 [预算比较](research/quantum-paper-lab/directions/qec/ZEN_DISTINGUISH_COMPARISON.md)显示，按 280 处一起校正，有 12 条备选至少一处与印刷曲线的预期差异超过门槛。 [后续对照](research/quantum-paper-lab/directions/qec/ZEN_RECOVERY_SPACE_COMPARISON.md)中，65,536 张共同表中，只有原最低重量表达到 33/40 个图点。两条曲线的低噪声改善为 4.3023 倍，比图注约 5 倍低 0.6977 倍。 [后续对照](research/quantum-paper-lab/directions/qec/ZEN_JOINT_RECOVERY_COMPARISON.md)中，图 9a 的必要条件留下 60 张表。图 9b 联合搜索找到 384 个符合组合，涉及 48 类门序和 16 张表。 [后续对照](research/quantum-paper-lab/directions/qec/ZEN_CURVE_CLASSES_COMPARISON.md)中，384 个兼容组合给出 73 组不同的曲线对。印刷组合不属于其中任何一组，flag 仍为 13/20，基线 20/20。 [后续对照](research/quantum-paper-lab/directions/qec/ZEN_COEFFICIENTS_COMPARISON.md)中，原图系数 2.98 和 15.1，严格低噪声范围 2.488889 至 2.844444 和 12.586667 至 13.724444。73 类中 0 类能用同一组 20 点权重解释两个印数。 [后续对照](research/quantum-paper-lab/directions/qec/ZEN_SHARED_FIT_COMPARISON.md)中，原图系数 8.22 和 2.98，三个固定电路均不能共同解释。384 组候选中有 148 组可行。门序类 4 配 0xbb5e 恢复表时，两项差值均为 0。 [后续对照](research/quantum-paper-lab/directions/qec/ZEN_ALL_P_COMPARISON.md)中，原图为 15.1，印刷基线低噪极限 13.155556，差 −1.944444。印刷基线和 73 类候选在连续噪声区间内均低于舍入下沿 15.05。 [后续对照](research/quantum-paper-lab/directions/qec/ZEN_LAYOUT_HULLS_COMPARISON.md)中，九比特全连接在接受指数 3.42 的舍入窗内，原尺度错误系数最大 3.915788，比图例 3.97 低 0.054212。五条线路中，原尺度 3 条、对数尺度 4 条可同时解释两个系数。 |
+| [Zen 等图 9b 的二维网格电路](research/quantum-paper-lab/directions/qec/ZEN_GRID_COMPARISON.md) | 作者文件 9_0 和 9_5 各通过 20/20 点，低噪声改善 5.286 倍，原文约 5 倍。只交换图 8e 两道门就得到相同曲线。 | 图 8e 印刷门序仍为 13/20 点，改善 4.302 倍。尚不能确定作者作图所用文件。 [后续对照](research/quantum-paper-lab/directions/qec/ZEN_ORDERS_COMPARISON.md)中，144 类门序中有 48 类满足图 9b 判据，分属 5 条曲线。图 8e 印刷版仍为 13/20。 [后续对照](research/quantum-paper-lab/directions/qec/ZEN_RECOVERY_SPACE_COMPARISON.md)中，65,536 张共同表中，只有原最低重量表达到 33/40 个图点。两条曲线的低噪声改善为 4.3023 倍，比图注约 5 倍低 0.6977 倍。 [后续对照](research/quantum-paper-lab/directions/qec/ZEN_JOINT_RECOVERY_COMPARISON.md)中，图 9a 的必要条件留下 60 张表。图 9b 联合搜索找到 384 个符合组合，涉及 48 类门序和 16 张表。 [后续对照](research/quantum-paper-lab/directions/qec/ZEN_CURVE_CLASSES_COMPARISON.md)中，384 个兼容组合给出 73 组不同的曲线对。印刷组合不属于其中任何一组，flag 仍为 13/20，基线 20/20。 [后续对照](research/quantum-paper-lab/directions/qec/ZEN_COEFFICIENTS_COMPARISON.md)中，原图系数 2.98 和 15.1，严格低噪声范围 2.488889 至 2.844444 和 12.586667 至 13.724444。73 类中 0 类能用同一组 20 点权重解释两个印数。 [后续对照](research/quantum-paper-lab/directions/qec/ZEN_SHARED_FIT_COMPARISON.md)中，原图系数 8.22 和 2.98，三个固定电路均不能共同解释。384 组候选中有 148 组可行。门序类 4 配 0xbb5e 恢复表时，两项差值均为 0。 [后续对照](research/quantum-paper-lab/directions/qec/ZEN_ALL_P_COMPARISON.md)中，原图为 15.1，印刷基线低噪极限 13.155556，差 −1.944444。印刷基线和 73 类候选在连续噪声区间内均低于舍入下沿 15.05。 [后续对照](research/quantum-paper-lab/directions/qec/ZEN_LAYOUT_HULLS_COMPARISON.md)中，九比特全连接在接受指数 3.42 的舍入窗内，原尺度错误系数最大 3.915788，比图例 3.97 低 0.054212。五条线路中，原尺度 3 条、对数尺度 4 条可同时解释两个系数。 |
 | [猫码图 8 的虚线端点](research/quantum-paper-lab/directions/qec/CAT_CAPS_COMPARISON.md) | 连续公式通过 1,014 点。贝塞尔曲线的 11 个超差点中，方端帽假设能解释 10 个，仍有 1 点超出半线宽 0.009985。 | 端帽与取整规则未知，图 8 与两层猫码阈值仍有差异。 |
 | [Duan、Wang 与 Kimble 图 3D](research/quantum-paper-lab/directions/control/NEUTRAL_MOTION_GRID_COMPARISON.md) | 两类相位网格的时变损失均值均为 0/4 点达标。N=5 时等间隔相位、半衰减得到 0.052584，原图 0.052969，差 −0.000385。 | 半衰减只在静态对照中通过 4/4 点，原文实际相位分布未知。 |
 
@@ -702,76 +631,222 @@ MEK 图 8a 的逻辑门和 Deutsch 式（11）后的存在性结论得到验证�
 | [Peters 等修订图 4c 的仿射策略](research/quantum-paper-lab/directions/control/PETERS_AFFINE_COMPARISON.md) | 枚举全部 3,125 种配对抽法后，重训曲线仍有 97/100 个时点在容限内。起点能量比作者权重复跑低 12.02 μK。 [本次复算](research/quantum-paper-lab/directions/control/PETERS_SELECTION_COMPARISON.md)中，30 份策略的 3,000 个入选验证回合和 30,000 个测试回合均与训练归档相符。修订图 4 的 12 根柱和两条 MLP 曲线达标，仿射仍通过 97/100 点。高温 546 μs 大 MLP 能量最低。 [补充对照](research/quantum-paper-lab/directions/control/PETERS_BLOCKS_COMPARISON.md)中，按原预算重训整组高温仿射，修订图 4 的柱值通过 12/12，仿射曲线 100/100 个时点在同时带内，两条 MLP 曲线均为 100/100。高温 546 μs 大 MLP 的幸存者能量最低，作者修订版主要仿真全部达标。 [补充对照](research/quantum-paper-lab/directions/control/PETERS_ONLINE_COMPARISON.md)中，旧模型图 7 从头训练 10,544 个回合，首次达到末箱平均奖励的九成在第 2,750 回合所在箱，较正文约 2,250 回合差 +500，超出 ±50 回合。 |
 | [Anteneh 等图 10 的边界误差](research/quantum-paper-lab/directions/imaging-readout/ENSEMBLE_EDGES_COMPARISON.md) | 统一 RMSE 定义后，外侧五层的网络误差均高于贝叶斯误差。原图差值为 0.030950，本次为 0.029748，均未显示正文所述的网络优势。 |
 
-### 公开数据的离线重算
+要对照多篇论文的实验条件，可从[一次提问读多篇论文](research/quantum-paper-lab/docs/AI_QUANTUM_PAPERS.md#一次提问读多篇论文)进入。按自己的问法找原文、章节或脚本，可从 [AI × 量子书目的问题索引](research/quantum-paper-lab/docs/AI_QUANTUM_PAPERS.md#按问题找材料)进入。每篇附方法、原文和阅读范围，已有解读、实现或运行记录可沿链接继续查找。
 
-以下结果使用作者公开的实验记录、模型或编译结果，单独列出重算范围。
+按论文查代码和运行结果，打开[逐篇实现登记表](research/quantum-paper-lab/PAPERS.md)。也可以直接浏览算法源码：[原子重排](research/quantum-paper-lab/directions/rearrangement/scripts/) · [成像与读出](research/quantum-paper-lab/directions/imaging-readout/scripts/) · [量子控制](research/quantum-paper-lab/directions/control/scripts/) · [量子纠错](research/quantum-paper-lab/directions/qec/scripts/) · [量子编译](research/quantum-paper-lab/directions/compilation/scripts/)。
 
-| 论文与数据 | 重算结果 |
+自动抓取 arXiv、按研究方向筛选、生成日报，并支持飞书群机器人、企业微信群机器人和邮箱推送。主线是 **AI 帮助量子计算**。
+
+学习与研究资料从[文档分类与阅读导航](research/quantum-paper-lab/docs/README.md)进入，按基础学习、指标方法、论文实现、问题经验、代码维护、资料来源六类查找。[知识库](research/quantum-paper-lab/docs/KNOWLEDGE_BASE.md)汇总已有工作与关联；初学中性原子可沿[学习路线](research/quantum-paper-lab/docs/NEUTRAL_ATOM_LEARNING.md)阅读光镊、里德堡门和噪声纠错，比较论文与本地结果时参考[门指标说明](research/quantum-paper-lab/docs/QUANTUM_GATE_METRICS.md)。
+
+| 优先关注 | 覆盖内容 |
 | --- | --- |
-| [Isogawa 等，NV 量子传感](research/quantum-paper-lab/directions/control/NV_SENSING_COMPARISON.md) | 图 3 的 60 格通过次数、图 4 对应补表 S1 的 36 组分类计数均与作者记录一致。 |
-| [Peters 等，修订版图 3c、3d](research/quantum-paper-lab/directions/control/CAVITY_COMPARISON.md) | 用 522 个实测回合重放两套策略。在 37,456 个窗口中，实验数据训练的策略给出更深光阱的比例为 89.56%，与归档一致。 |
-| [中性原子存储解码，图 2d、2e](research/quantum-paper-lab/directions/qec/NEUTRAL_ATOM_DECODING_COMPARISON.md) | 用作者权重推理，12 项每轮逻辑错误率和 6 项码距抑制比与作者记录一致。未重新训练模型。 |
-| [GraphQEC，BB72 码的 BP+OSD 基线](research/quantum-paper-lab/directions/qec/GRAPHQEC_COMPARISON.md) | 在物理错误率 0.75% 下，从作者计数重算的每逻辑位每轮错误率为 3.594316%。[另列独立采样和表 1 对照](research/quantum-paper-lab/directions/qec/GRAPHQEC_BAND_COMPARISON.md)。 |
-| [自旋量子比特自动调参](research/quantum-paper-lab/directions/control/SPIN_TUNING_COMPARISON.md) | 成功运行的平均耗时为 40.20 小时，与作者 Notebook 一致，仍高于论文的 38 小时。 |
-| [RLIonS 离子搬运编译](research/quantum-paper-lab/directions/compilation/RLIONS_COMPARISON.md) | 用 778,389 行归档记录重算 100 个问题的搬运步数差距和达到最优解的比例。未重新训练或编译。 |
+| 自动实验与校准 | autonomous / self-driving quantum labs、闭环实验、贝叶斯优化、主动学习、器件校准 |
+| AI 量子纠错 | 强化学习寻找纠错码、纠错策略、逻辑量子比特控制 |
+| 神经解码 | Transformer / GNN / RNN 解码、syndrome、surface / colour / qLDPC codes |
+| 量子控制与编译 | 强化学习控制、脉冲设计、线路优化、门合成 |
+| AI 原子重排与光镊生成 | 原子匹配与路径规划、神经全息图、SLM 控制、阵列组装 |
+| AI 量子读出与成像 | 荧光态判别、神经贝叶斯读出、原子占据识别；与纠错 syndrome 解码分别标注 |
+| 量子表征与态重构 | 神经态重构、量子器件噪声学习与表征 |
 
-### 图 5c 的规模效应
+默认排除仅将量子计算用于经典分类等任务的量子机器学习论文；需要时可打开 `include_qml`。这是基于标题和摘要的可解释规则初筛，可能漏检或误检；相关性排序不代表论文质量评审。
 
-[同一初态的六种规模](research/quantum-paper-lab/directions/rearrangement/ATOMMOVR_PAIRS_COMPARISON.md)中，249 个初态在小目标失败后又能完成更大目标。144 位点时，基线的 905 次失败中有 886 次同时出现空位和物种错放。
+现有 [Dashboard](output/papers-dashboard.html) 已增加「研究知识库」：按主题浏览文档、源码、论文和运行结果，全文搜索并直接阅读。使用原完整看板链接后加 `#knowledge`，或从首页点击「打开知识地图」。维护方式与内嵌范围见 [Dashboard 说明](dashboard/README.md#研究知识库)。
 
-**[Sivak 等，强化学习控制量子纠错](research/quantum-paper-lab/directions/qec/SIVAK_EMBEDDED_COMPARISON.md)仍为部分复现。** 码距从 13 增至 15 时，按论文式（8）从图 5b 重算，整码学习速度约下降 5.54%。本次仿真下降 2.64%，相差 2.90 个百分点。去掉第四组训练后，结果转为上升 1.00%。
+## 统一收录标准
 
-[两组灵敏度场的比较](research/quantum-paper-lab/directions/qec/SIVAK_FIELDS_COMPARISON.md)显示，按式（8）计算，A 组下降 6.86%，B 组上升 1.58%。两组差 8.44 个百分点，测量标准误约 9.33 个百分点。共享的理想参照只占差值方差的 0.18%，现有计数仍不足以判断两组趋势是否确实相反。
+Python 日报、本地和云端看板的 arXiv 入口，以及看板的 Crossref / Nature 入口，共用 [`dashboard/lib/data/admission-policy.json`](dashboard/lib/data/admission-policy.json)。其中统一维护主题、排除条件、相关性权重、默认选项和 arXiv 查询词；Python 与 TypeScript 只负责执行规则。同一标题、摘要、文献类型和 comment 在相同选项下得到相同收录结论。看板把“神经解码”和“AI 量子纠错”合并展示为一个方向，日报保留两个细标签。
 
-在直接更新条件一致的 467 对门上，局部超额错误率的衰减速度仅相差约 0.35%。局部结果接近，仍无法据此判断整码学习速度是否与规模无关。[从保存的计数和门率复算](SYNC_SCOPE.md#图-5c-的局部条件对照)无需重新训练。
+默认关闭 QML，开启中性原子平台工程补充（无 AI / 自动实验信号时才归入“非 AI”）；日报配置仍可显式覆盖这两个选项。学位论文按标题、文献类型或 comment 中的明确声明排除；摘要或 comment 仅引用他人学位论文不因此排除。勘误、撤稿、社论和量子密钥分发不进入研究主线。泛 QML、量子传感与计量论文须有具体计算、器件或实验任务，不能仅凭背景中出现纠错、读出或校准进入；显式开启 QML 后可作为独立方向补充。
 
-[整码与局部对照图](research/quantum-paper-lab/directions/qec/results/rl-qec-embedded-20261214/changes.png) · [配对区域](research/quantum-paper-lab/directions/qec/results/rl-qec-embedded-20261214/region.png) · [分析代码](research/quantum-paper-lab/directions/qec/scripts/sivak_embedded_analysis.py)
+相关性通过不代表质量通过，仍需人工核对。各渠道的数据源、日期窗口、候选上限和日报发送上限保持各自用途，因此论文列表数量不保证相同。新候选使用统一规则；日报待发积压也会重新筛选。已有看板归档、人工结论和已发送记录不自动清理；旧记录未保存的 comment 无法凭空补回。
 
-## 论文算法源码
+## 域名论文看板
 
-| 研究问题 | 直接看 Python 实现 | 和论文的对照 |
+现有域名 `wechat.wq19901103wqwechat.cn` 通过宿主的签名文件入口提供 [论文看板](output/papers-dashboard.html)。继续使用原来的完整链接即可，后台会更新同一个文件。该入口复用 `dashboard/` 的页面和主题筛选规则，每小时读取四类 arXiv 最新公告，每 24 小时补抓 Crossref 的期刊、会议元数据及四个 Nature 系列官方公告。相关候选先去重再加入「新近获取」。页面打开时每 5 分钟检查新版，也可点击「查看最新归档」。搜索、方向筛选、详情和 JSON 导出在浏览器内完成；收藏与已读保存在当前浏览器。
+
+本机已安装 `local.quantum-ai-dashboard.sync` LaunchAgent，配置在 `~/Library/LaunchAgents/local.quantum-ai-dashboard.sync.plist`，登录后启动，每小时运行。它直接更新 `output/domain-library.json` 和 `output/papers-dashboard.html`，不使用私有云端 Site 的凭证，也不依赖推送渠道。云端 Site 的数据库和每日任务仍独立运行。
+
+本地看板的论文列表、期刊公告和公开正文抓取优先使用进程已有的代理环境变量；macOS 定时任务未配置这些变量时，读取系统已开启的 HTTP / HTTPS 代理。`curl` 本身不会读取 macOS 系统代理，因此需要这一步。代理软件还须将目标域名分配给 VPN 节点；若规则是 `DIRECT`，请求依然直接连接。程序不会切换全机节点；云端抓取不使用本机 VPN。HTTP 429 应等待后重试，缺摘要或正文则需要补找来源，换 VPN 不一定有用。
+
+```bash
+# 查看本机任务与最近获取记录
+launchctl print gui/$(id -u)/local.quantum-ai-dashboard.sync
+tail -n 5 data/domain-dashboard/scheduler.log
+tail -n 5 data/domain-dashboard/scheduler.error.log
+
+# 手动更新同一个域名页面（与上述定时任务共用进程锁）
+node scripts/update_domain_dashboard.mjs --scheduled
+
+# 只补充当前候选的公开正文摘录，不重抓论文列表或改动来源获取时间
+node scripts/update_domain_dashboard.mjs --evidence-only
+
+# 仅离线应用已有人工核对记录，不发起网络请求
+node scripts/update_domain_dashboard.mjs --review-only
+
+# 停用；如需重新启用，使用 bootstrap 替换 bootout
+launchctl bootout gui/$(id -u) ~/Library/LaunchAgents/local.quantum-ai-dashboard.sync.plist
+```
+
+自动获取范围：
+
+| 来源 | 检查频率 | 范围与限制 |
 | --- | --- | --- |
-| 如何把原子分配到目标位点？ | [MMH 两阶段匹配](research/quantum-paper-lab/directions/rearrangement/scripts/assignment.py)先最小化最长搬运距离，再最小化距离平方和。 | [原子重排仿真](research/quantum-paper-lab/directions/rearrangement/MINIMAX_COMPARISON.md) |
-| 如何从测量记录判断逻辑错误？ | [AlphaQubit 解码器](research/quantum-paper-lab/directions/qec/scripts/alphaqubit_model.py)按论文方法和补充材料，用 PyTorch 实现循环 Transformer。 | [网络结构、训练预算与结果](research/quantum-paper-lab/directions/qec/ALPHAQUBIT_COMPARISON.md) |
-| 如何根据连续测量反馈调节量子态？ | [循环 PPO 控制器](research/quantum-paper-lab/directions/control/scripts/measurement_ppo.py)基于 PureJaxRL 适配连续动作策略和训练过程。 | [反馈控制与态制备实验](research/quantum-paper-lab/directions/control/MEASUREMENT_FEEDBACK_COMPARISON.md) |
-| 如何从荧光图像判断原子占据？ | [原子图像读出基线](research/quantum-paper-lab/directions/imaging-readout/scripts/atom_detection.py)在本地高斯成像模型上实现区域积分、反卷积与拟合。 | [成像模型、作者模拟器与读出误差](research/quantum-paper-lab/directions/imaging-readout/ATOM_DETECTION_COMPARISON.md) |
-| 如何为量子电路选择编译步骤？ | [自适应编译](research/quantum-paper-lab/directions/compilation/scripts/adaptive_compilation.py)将电路编码为图，用 GINE 提取特征，并接入作者的编译操作。 | [策略、基线与评估条件](research/quantum-paper-lab/directions/compilation/ADAPTIVE_COMPILATION_COMPARISON.md) |
+| arXiv 官方公告 | 每小时 | 四分类最新 new / cross；非完整历史 |
+| Crossref 期刊论文 | 每 24 小时 | 最近 30 天、`journal-article`，6 组标题相关性查询，每组前 200 条 |
+| Crossref 会议论文 | 每 24 小时 | 最近 30 天、`proceedings-article`，同样查询上限；不是所有会议的完整目录 |
+| Nature / Nature Physics / Nature Communications / npj Quantum Information | 每 24 小时 | 官方当前 RSS 公告，仅保留最近 30 天研究系列 DOI；不含完整历史 |
 
-浏览其余实现可从[五个方向的源码索引](research/quantum-paper-lab/docs/CODE_INDEX.md)进入，按文件名、函数名或类名查找。按论文查已运行的部分和仍缺的条件，见[逐篇实现登记](research/quantum-paper-lab/PAPERS.md)。
+成功来源复用 24 小时内的记录；失败或部分失败来源在下次小时任务中重试，避免重复高频请求。Crossref 和期刊公告均使用公开接口，无需额外密钥。按 DOI 合并；无共同 DOI 时，完整规范化标题和作者姓氏重合才尝试合并，不同 DOI 不自动合并。保留原 ID、笔记、人工结论和首次收录日期，补充 DOI、刊会名称和发表时间。跨版本关系仍可能需要人工核对。
 
-## 论文和运行记录
+Crossref 索引延迟、无 DOI、缺摘要、标题查询与相关性排序都会导致漏检；结果超过上限时显示“覆盖不完整”，不把 HTTP 成功视为全覆盖。缺摘要候选只按标题筛选并显示证据不足；元数据中的期刊/会议类型不等于已确认同行评审或质量过关。OpenAlex、Semantic Scholar 与完整会议论文集尚未接入。
 
-| 我想找什么 | 从哪里开始 |
+索引候选还须命中具体的纠错、控制、读出、自动实验或原子平台任务；不会把分散在标题与摘要不同句子中的通用词拼接为任务证据。标题以量子密钥分发或信息协调为主题的经典通信后处理不在本次收集范围。标题以量子机器学习应用或量子传感为主体时，还须在标题中明确纠错、解码、校准、量子控制或量子比特等计算任务，避免仅凭背景句入库。该规则用于减少误报，仍可能漏掉相关论文，不构成质量认证。
+
+实现：`dashboard/lib/publications.ts` 负责查询、解析和去重；`scripts/collect_publications.mjs` 负责网络、来源状态与每日节流；`scripts/update_domain_dashboard.mjs` 复用原小时任务写入同一个看板。回归检查：`node --test tests/dashboard_screening.test.mjs tests/publications.test.mjs`。
+
+各来源单独记录尝试、成功时间与错误；失败不会删除旧论文。HTML 生成成功后才替换线上文件，上一版保存在 `data/domain-dashboard/previous-*`。每次检查的公告条数可跨分类重复，不等于新增论文数。电脑关闭、未登录、休眠或宿主服务停止时，获取或域名访问会受影响；长时间停机错过的每日公告不会自动回补，云端工作台提供最近 30 天 API 回溯。
+
+新获取的候选自动附上主题匹配依据、作者摘要原句与证据局限，统一标为“自动初筛 · 待人工核对”。规则区分实验、仿真、理论等表述并保留否定和条件语境，不能据此确认实验完成或论文质量；不自动升级为优先阅读。人工筛选结论与笔记不会被重复抓取覆盖。规则版本、限制及现有逐篇结论见 [质量筛选说明](references/quality-screening.md)。这保证的是过程可追溯，尚无实测精确率、召回率或长期可用性保证。
+
+本机小时任务在元数据合并后，为仍处于自动初筛的新增候选补充 `originalEvidence`，与人工结论分开保存。先匹配完整规范化题名；有 DOI 时核对元数据及正文提供的 DOI，按标题查找预印本还要求作者姓氏一致。优先尝试记录中已有的受支持 PDF 下载链接，再尝试 arXiv HTML/PDF、Crossref 指向的受支持出版方公开正文、Europe PMC 开放 JATS，再尝试正式 DOI 页面。仅结构可识别、文本量足够的正文可生成摘录；摘要、付费墙、身份不符或不可靠文本保留待补。不会绕过登录或付费访问。
+
+详情中的“自动原文摘录 · 待人工核对”保留完整段落、原文链接、可取得的版本、章节或 PDF 页码、获取时间及局限。排除引言、背景和相关工作，按章节与作者表述优先级，最多各选 2 段方法、评估、局限相关原句，不裁去句内的否定或条件；没有相应段落就不生成该类内容。这只是基于关键词的作者表述摘录，不是自动确认研究结果，也不纳入“已核对”筛选。PDF 用本机 `pdftotext` 提取前 60 页；扫描件不做 OCR，公式、表格、双栏顺序可能提取不准。
+
+正文补充每轮最多 3 篇，阶段预算 90 秒，每篇最多尝试 10 个来源 URL；单个 URL 连同重定向最多 12 秒、25 MB。arXiv 元数据查询间隔至少 3 秒。成功缓存 30 天；暂时失败至少 1 小时后重试；无公开可靠正文至少 7 天后重试；超出预算的候选留到后续轮次。已有成功摘录在刷新失败时保留，并显示最近问题。获取异常不阻断论文元数据归档，计数单独写入调度日志的 `evidence` 字段。本次仅接入现有域名小时任务，独立云端 Site 与 Python 日报路径不变。
+
+相关文件：`scripts/collect_evidence.mjs` 负责公开正文读取、身份匹配、段落提取、缓存和重试；`scripts/update_domain_dashboard.mjs` 负责接入调度、进程锁与 JSON/HTML 成对归档；`dashboard/lib/papers.ts` 定义正文证据字段；`dashboard/app/page.tsx` 展示逐篇摘录与获取状态。定时任务的完整正文仅临时处理，归档保留摘录及文本哈希。手动补取并核对题名、作者和版本的 PDF 另存 `output/pdf/`，下载来源、版本和文件校验值见该目录的 `recovery-manifest.json`；看板显示公开下载地址及获取情况。取得 PDF 不会自动改变收录结论。
+
+### 逐篇解读与阅读 skill
+
+打开论文详情的「论文详细解读」，可以逐节阅读研究问题、方法直觉、实验与基线、结果条件、局限、复现路径和研究联系。段落分别标为材料所述、解读判断或待确认，并链接到对应材料、版本和位置。搜索也包含解读内容。只有摘要或旧笔记时直接显示材料范围，不将其标作阅读全文；证据不足时只提供材料导读，不补写性能数字、公式或实验结论。解读不改变既有质量筛选结论。
+
+2026-10-23 整理的 34 篇记录中，33 篇已生成逐篇解读，1 篇因材料不足保留导读。其中 23 篇解读基于摘要和已有笔记，10 篇基于已有核对笔记；本轮未逐篇重新阅读全文。引证检查验证格式及材料 ID，不能验证句义一定正确，解读仍待人工核对。
+
+可复用的 [quantum-paper-reader](skills/quantum-paper-reader/SKILL.md) 支持精读和仿真。安装后，可用 `$quantum-paper-reader 解读这篇论文`，也可指定任务，例如 `$quantum-paper-reader 复现这篇论文的主图，列出原值、本次结果和差值`，并附上论文链接或本地材料。交互式任务使用当前会话，论文、代码和数据均记录版本与来源。
+
+| 文件 | 职责 |
 | --- | --- |
-| 某一方向有哪些论文，用了哪些方法？ | [AI × 量子计算逐篇书目](research/quantum-paper-lab/docs/AI_QUANTUM_PAPERS.md)按研究任务列出论文、方法、来源和阅读范围。 |
-| 解码赶得上下一次纠错反馈吗？ | [一次提问读多篇论文](research/quantum-paper-lab/docs/AI_QUANTUM_PAPERS.md#一次提问读多篇论文)并排看条件门、连续纠错轮和 GPU 推理的计时。 |
-| 某个实验用哪个脚本启动？ | [实验清单](research/quantum-paper-lab/catalog/experiments.json)列出实验 ID、方向和入口脚本，可按下方命令查询。 |
-| 某个结果用的是什么指标和预算？ | [运行索引](research/quantum-paper-lab/catalog/runs.json)中的路径相对于研究目录。每条记录可追到指标文件和对应研究报告。 |
-| 换一台器件，自动调参还有效吗？ | [跨器件双量子点粗调](research/quantum-paper-lab/docs/CROSS_DEVICE_DOT_TUNING.md)列出两台器件的结果、判定方法及作者源码入口。 |
-| 相位翻转更多时，表面码的比特应该加在哪里？ | [三种噪声下的晶格改动](research/quantum-paper-lab/docs/NOISE_ADAPTED_SURFACE_CODES.md#三种噪声下怎样加比特)对照随机加比特、学习选位置与局部噪声热点。 |
-| 训练置信传播的权重能少解错多少？ | [对照同一码和噪声下的失败率](research/quantum-paper-lab/docs/NEURAL_BELIEF_PROPAGATION.md#同一码和噪声下少错多少)，看哪些错误减少、哪些更难发现。 |
-| 自动实验、量子纠错和神经解码还缺哪些答案？ | [核心主题内容盘点](research/quantum-paper-lab/docs/CORE_TOPIC_COVERAGE.md)列出已有结果、仅有摘要的条目，以及噪声与实验条件上的缺口。 |
-| 查论文和做复现，哪些经验值得下次沿用？ | [实践笔记与原案例](research/quantum-paper-lab/docs/RESEARCH_PRACTICE.md) · [暗图成像问题的四次联网对照](research/quantum-paper-lab/docs/GPT_LOW_CLUE_COMPARISON.md) |
-| 这套知识库参考了哪些做法？ | [五个公开知识库的组织与内容对比](research/quantum-paper-lab/docs/KNOWLEDGE_BASE_DESIGN.md)用实际条目说明怎样找概念、论文原图、代码与可比较的运行。 |
-| AI 怎么按主题检索？ | [Agent 指南](research/quantum-paper-lab/docs/AGENT_GUIDE.md)解释主题别名、稳定 ID、文档与实验之间的关联。[机器可读索引](research/quantum-paper-lab/catalog/knowledge.json)支持按任务查询。 |
-| 腔量子电动力学与量子网络从哪里读起？ | [Kimble 书目](research/quantum-paper-lab/docs/KIMBLE_BIBLIOGRAPHY.md)与[阅读索引](research/quantum-paper-lab/docs/KIMBLE_READING_INDEX.md)分别列出版记录和已有笔记。[Kimble 全文清单](research/quantum-paper-lab/references/kimble/FULLTEXT_STATUS.md)可按中文主题词找到馆藏主文。 |
+| `skills/quantum-paper-reader/SKILL.md` | 按任务进行精读、仿真、原图对照或阻碍排查 |
+| [references/reproduction.md](skills/quantum-paper-reader/references/reproduction.md) | 从论文主张确定仿真条件、比较数字、定位差异及记录经验 |
+| `skills/quantum-paper-reader/references/rubric.md` | 解码、强化学习、原子实验、读出和复现的专项核对要点 |
+| `skills/quantum-paper-reader/agents/openai.yaml` | skill 展示名称和默认调用提示 |
+| `skills/quantum-paper-reader/scripts/reading_protocol.mjs` | 共用提示词、JSON Schema、材料包和哈希、引证结构校验、材料不足时的导读 |
+| `scripts/collect_readings.mjs` | 后台模型调用、本机配置、缓存、预算、失败保留与重试 |
+| `scripts/update_domain_dashboard.mjs` | 在元数据和原文摘录之后生成解读，锁定任务并归档 JSON 与 HTML |
+| `dashboard/lib/papers.ts`、`dashboard/app/page.tsx` | 解读数据类型、逐节展示、材料引用和状态 |
+| `paper-reading.config.example.json` | 后台模型及调用预算的配置示例 |
 
-## 查找和运行
+后台解读已接入现有域名的小时任务，**本机已启用 DeepSeek `deepseek-flash`，并通过真实论文生成验证**。任务依次获取元数据、补充公开原文摘录、生成解读；材料齐备的新增论文按发表日期倒序进入生成队列，超预算或失败留待后续轮次，不阻断论文获取。只有元数据，或标为“证据待补”且没有摘要或正文摘录的记录，先保留材料导读。既有交互式解读复用缓存，材料或协议版本变化后标记旧稿待更新，生成失败保留旧稿及原依据。独立云端 Site 与 Python 日报未接入此解读阶段。
 
-从仓库根目录运行以下命令，可按问题找论文或列出登记的实验入口。
+本机复用已有授权的模型凭证；定时任务通过私有配置中的 `credentialEnvFile` 读取现有凭证文件中 `apiKeyEnv` 指定的一项，不复制密钥，不加载其他环境设置。读取顺序是进程环境、本项目 `.env`、可选凭证文件；相对路径以项目根目录为起点。已验证不继承终端环境、正常 HTTPS 证书校验时仍能生成七部分解读并复用缓存。该样例基于摘要，不能代表全文精读效果，也不是自动解读准确率评测。
 
-```sh
-cd research/quantum-paper-lab
-python3 scripts/find_papers.py 'AlphaQubit 的大码距是芯片实测还是模拟？' --limit 1
-python3 scripts/run_experiment.py --list
+```bash
+cp paper-reading.config.example.json paper-reading.config.json
+# 在本机配置文件填写可用 model，核对 apiBase 后设置 enabled 为 true。
+# 在本机环境或 .env 设置 OPENAI_API_KEY；勿贴到聊天或写入 HTML。
+# 也可设置 credentialEnvFile 复用已有本机凭证文件，只读取 apiKeyEnv 指定项。
+# 已配置的本机无需重新执行上面的复制命令。
+
+# 只生成/刷新解读，不重抓论文列表或改动来源获取时间
+node scripts/update_domain_dashboard.mjs --readings-only
+
+# 导入已按 skill 生成并校验的解读（含 id、inputHash、content）
+node scripts/update_domain_dashboard.mjs --readings-only --import-readings /absolute/path/readings.json
 ```
 
-例如，查找直接研究神经解码的论文及其收录理由：
+后台需要 HTTPS Responses API 和支持严格 JSON Schema 的模型；兼容服务也须支持该协议。仅发送已整理的论文材料，使用 `store: false`；服务仍按其 API 条款处理数据和计费，不使用 ChatGPT 订阅额度。密钥和本机配置已忽略，不进入公开归档。代码默认关闭；本机已启用的配置每轮最多 2 篇、阶段预算 100 秒、单次 45 秒、输入材料上限 50,000 字符、输出上限 9,000 tokens；这些是调用上限，不是费用或生成成功保证。失败至少 6 小时后重试，拒绝、截断或格式/引证校验失败的稿件不发布。进程若设置了 `NODE_TLS_REJECT_UNAUTHORIZED=0`，模型调用会拒绝执行；小时任务没有继承该设置。迁移到其他服务前仍须先用一篇验证兼容性。
 
-```sh
-jq -r '.topics[] | select(.id=="ai-quantum-papers") | .relations[] | select(.task_ids | index("neural-decoding")) | [.id,.reason] | @tsv' catalog/knowledge.json
+已核对的作者代码、演示视频和数据集，以及用户提供并确认关联的自建 Demo，在论文列表及详情的“附录 · Demo 与配套资源”中提供，分别注明类型、出处、演示范围和核对日期。资源目录为 `dashboard/lib/data/resources.json`，随每次归档保留；资源不会因存在公开链接而获得质量加分，也未安装、运行或复现。当前资源及强化学习纠错 QEC Lab Demo 的说明见 [配套资源记录](references/paper-resources.md)。
+
+按[飞书参考文献](references/README.md)补入中性原子实验方向，默认也收录重排、成像与控制流水线等**中性原子平台工程**，明确标为“非 AI”，相关性权重低于 AI 主线。只需要 AI 论文时设置 `"include_platform_engineering": false`。冷原子实验可以不含 quantum 一词；光镊研究需要明确原子语境，避免泛生物光镊论文混入。
+
+## 快速开始
+
+需要 Python 3.10+。无 pip 依赖；有系统 `curl` 时优先使用它处理代理和 TLS，否则使用 Python urllib。保留证书校验。
+
+```bash
+cp config.example.json config.json
+cp .env.example .env
+python3 -m quantum_digest preview
 ```
 
-## 公开范围
+日报在 `output/` 下生成 Markdown 和 JSON 文件，每次运行单独归档。`preview` 不发送、不标记已推送；若主动启用摘要模型，预览也会调用 API 并产生相应费用。
 
-此版本收录整理后的书目、阅读笔记、原创分析、仿真适配代码、测试、已登记运行的指标和第三方许可说明。随附复算所需且获准再发布的图表和数据。私人信息、第三方整仓源码、模型权重、原始日志和论文全文不随本版发布。需要外部依赖的实验请按对应方向的 README 和 THIRD_PARTY.md 取得指定版本。运行记录里的机器路径已改为相对位置或通用占位符。
+默认使用 [arXiv 官方 RSS](https://info.arxiv.org/help/rss.html) 的 `quant-ph`、`physics.atom-ph`、`physics.optics`、`cond-mat.quant-gas` 最新公告，跨分类按 arXiv ID 去重。日报标注源更新时间；过滤替换版本，超过4天未更新会报错。任何分类抓取失败都会停止，不把不完整结果冒充完整日报。RSS 不提供最近一周的完整历史回溯；首次启动和任务停机期间的缺口需要切换 API 补抓。
+
+需要首次回溯时，在 `config.json` 设置 `"source": "api"`、`"lookback_days": 7`，使用 [arXiv API](https://info.arxiv.org/help/api/user-manual.html)。API 与 RSS 共用 `rss_categories` 分类配置，查询也包含已启用的 QML / 平台工程入口，分页间隔至少3秒。候选超过上限会明确报错。API 故障会报错，不会用旧数据生成“今日无论文”的通知。日常运行建议 RSS。
+
+上面的 Python 日报命令仍只使用 arXiv。域名看板另外接入 Crossref 期刊/会议检索和四个 Nature 系列官方公告，范围见前文；其他期刊与会议不保证完整覆盖。学位论文不收录看板和日报，原飞书清单中的 4 条仅保留溯源。[参考目录](references/README.md)保存24条文献、核对范围、链接修正和指标解读注意事项。
+
+## 推送渠道
+
+在 `config.json` 设置 `channel`，在本机 `.env` 填写对应字段。密钥文件及运行数据已加入 `.gitignore`；不要把密钥贴到聊天或提交到仓库。
+
+| channel | 配置 |
+| --- | --- |
+| `feishu` | `PAPER_WEBHOOK_URL`；开启签名校验时填写 `FEISHU_SECRET`。使用[飞书自定义机器人](https://open.feishu.cn/document/client-docs/bot-v3/add-custom-bot)。 |
+| `wecom` | `PAPER_WEBHOOK_URL`，使用[企业微信群机器人](https://developer.work.weixin.qq.com/document/path/91770)。不支持个人微信机器人。 |
+| `email` | `SMTP_HOST`、`SMTP_PORT`（默认465，隐式TLS）、`SMTP_USER`、`SMTP_PASSWORD`、`MAIL_FROM`、`MAIL_TO`。使用邮箱授权码。 |
+
+```bash
+# 这条命令会真正向已配置的目标发送论文
+python3 -m quantum_digest send
+```
+
+默认每次最多5篇；飞书/企业微信按论文分条，超长内容按 UTF-8 字节拆分。机器人 HTTP 200 仍需业务成功回执。每个目标独立记录成功推送；版本更新不重复通知；超过上限的论文保留待发。程序崩溃或网络中断发生在远端成功、本地记账之前时，重试可能重复发送，不能保证严格恰好一次。没有新论文时不发空消息。
+
+## 中文摘要（可选）
+
+默认不调用模型，显示研究方向、匹配依据、英文原文摘要、作者、日期、论文/PDF链接，以及作者在摘要或 comment 明确给出的代码仓库链接。不会猜测代码地址。
+
+启用时在 `.env` 配置 `OPENAI_API_KEY`，在 `config.json` 设置 `"summarize": true` 和你可用的 `model`。使用 OpenAI [Responses API 的结构化输出](https://developers.openai.com/api/docs/guides/structured-outputs)，`api_base` 默认为官方地址。模型必须支持该接口和严格 JSON Schema；其他服务不一定兼容。
+
+每篇生成中文标题、两句摘要、方法与贡献、验证证据、局限，并明确注明只读了标题与摘要。会缓存模型结果。模型失败、拒绝或输出不完整时停止本次发送；不编造摘要。启用后按 API 账户计费，不使用 ChatGPT 订阅额度。摘要尚未接入全文/PDF分析，也不会执行论文实验。
+
+## 每天自动运行
+
+默认时间是北京时间09:00。**代码交付不代表定时推送已启用**：需要先配置接收渠道并成功发送一次，再安装定时任务。这里的“自动实验”是订阅主题，不是自动运行实验。
+
+macOS（电脑时区必须与 `timezone` 一致，任务按电脑本地时间执行）：
+
+```bash
+python3 -m quantum_digest schedule
+# 上一步只在本项目生成 plist。下面两步才安装并启用。
+cp output/local.quantum-ai-paper-digest.plist ~/Library/LaunchAgents/
+launchctl bootstrap gui/$(id -u) ~/Library/LaunchAgents/local.quantum-ai-paper-digest.plist
+```
+
+停用：
+
+```bash
+launchctl bootout gui/$(id -u) ~/Library/LaunchAgents/local.quantum-ai-paper-digest.plist
+```
+
+Python 可执行文件、项目路径写入 plist；不要移动后继续使用旧任务。日志在 `data/scheduler*.log`。关机或未登录时无法发送；休眠错过的任务由 macOS 唤醒后处理。如果需要全天稳定运行，部署在常开服务器。
+
+Linux cron 示例（用绝对路径替换；确认 cron 的时区，服务器不一定支持 `CRON_TZ`）：
+
+```cron
+CRON_TZ=Asia/Shanghai
+0 9 * * * cd /absolute/project/path && /usr/bin/python3 -m quantum_digest send >> data/scheduler.log 2>&1
+```
+
+不要同时启用多套调度器。进程锁防止同一目录下并发发送。推送失败会返回非零退出码；当前版本需要查看日志发现故障，未接入独立告警。
+
+## 验证
+
+```bash
+python3 -m unittest discover -s tests -v
+node --test tests/admission.test.mjs tests/dashboard_screening.test.mjs tests/publications.test.mjs
+```
+
+覆盖主题过滤、多分类去重与失败、API 分类及选项、过期源拒绝、积压保留、部分发送失败重试、预览不记账、机器人回执、字节限制、模型失败不缓存。跨语言回归还使用同一组收录边界样例，核对默认及显式选项、学位论文声明、相邻领域和各源适配器。主题回归包含10条真实参考论文的标题和短摘要摘录，保存在 `references/papers.json`；其余边界用例为合成数据。摘录回归只能说明这些样本通过，不能据此报告全网召回率或精确率。
+
+也可只做离线链路检查：
+
+```bash
+python3 -m quantum_digest preview --feed /path/to/downloaded.atom
+```
+
+这会标记为离线预览，不能冒充最新论文。实发、真实模型调用和系统定时任务需要各自配置后单独验证。
