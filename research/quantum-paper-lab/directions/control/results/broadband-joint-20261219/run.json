@@ -1,0 +1,48 @@
+{
+  "experiment": {
+    "id": "control-broadband-joint",
+    "direction": "control",
+    "environment": ".deps/bk98",
+    "script": "scripts/broadband_joint.py",
+    "scope": "用宽带传态图 5、6 两个峰值限制共同泵浦，消去连续阈值，检查带宽是否相容。"
+  },
+  "date": "2026-12-19",
+  "status": "passed",
+  "status_scope": "execution",
+  "exit_code": 0,
+  "paper_id": "doi:10.1103/PhysRevA.62.022309",
+  "paper_reproduced": false,
+  "scope": "用宽带传态图 5、6 两个峰值限制共同泵浦，消去连续阈值，检查带宽是否相容。",
+  "result": "两图峰值通过 10/10，按 F=0.51 连续求带宽通过 1/10。即使各档可自选阈值，末两档的图 5 带宽仍分别至少差 0.193596 和 0.338742 才能进入原容差。",
+  "limitations": "按步长 0.1 取最后合格点可得十项正文值，作者未说明采用该规则。装置频率换算亦未对齐。",
+  "python": "3.11.15",
+  "dependencies": "Python standard library",
+  "command": [
+    "python3",
+    "-B",
+    "scripts/broadband_joint.py",
+    "--output",
+    "replay/broadband-joint/metrics.json"
+  ],
+  "test_command": [
+    "python3",
+    "-B",
+    "-m",
+    "unittest",
+    "discover",
+    "-s",
+    "tests",
+    "-p",
+    "test_broadband_joint.py"
+  ],
+  "reproduction_guide": "BROADBAND_JOINT_COMPARISON.md",
+  "sha256": {
+    "scripts/broadband_joint.py": "4b4d9a0e598fe597ce2fd6839e32e0cf7493c66d019f499318059f12a242421a",
+    "tests/test_broadband_joint.py": "d9e13bc04a74457dbc53bacdaed9b79e8307d75543c921b294790e640a01fdd1",
+    "results/broadband-joint-20261219/comparison.csv": "0d82c6f73193dc61ec59def76cab3fd1883301fc94b92286fc36e34ceb70e79c",
+    "results/broadband-joint-20261219/metrics.json": "1116e0a35bdbc646383bb2040613c135db8f4208581829dd165b23175a0ee3da",
+    "results/broadband-joint-20261219/protocol.md": "5240eb4a0e83689fcbb235b8bf0880222da91d33ccf2206cb721409b29f0d640",
+    "scripts/broadband_pump.py": "fbb3e80ebad75825d11643572daa56a49f782408407589c29d17efa1d1f40203",
+    "results/broadband-20261214/text.csv": "9db9dfdfcc9cbed9de2d290a4aeb47f4e8f461624f82d830a36148ea8ebf4da5"
+  }
+}

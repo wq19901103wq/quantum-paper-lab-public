@@ -1930,3 +1930,15 @@ BDSW 五对搜索里，只有一次尝试首次满足式 (74) 时才保存电路
 ### 两张图中的同一参数能否只靠舍入解释？
 
 把每档两张图的峰值、带宽分别反解成泵浦区间，要求四项同时成立。图 5、6 的末两档单看带宽就互相矛盾。初稿按显示的 1.0 给峰值留了 ±0.05，逐项核对旧表才发现这里是精确值，容差应为 10⁻⁹。修正后末档冲突对从一对增加到五对。已用原表逐行检查容差，并用等价公式复算各区间端点。 [原文对照](../directions/control/BROADBAND_PUMP_COMPARISON.md) · [逐项差值](../directions/control/results/broadband-pump-20261219/comparison.csv)
+
+### 第一步下降会妨碍级联收敛吗？
+
+Fern 的七位码在等幅小扰动下，用首步输出与不动点比较，得到约 6.147276。改与初值比较才是约 15.032422。原文取 7，七档都先降后收敛。初稿从有限位数的根算第二项，末几位偏了约 1.2×10⁻¹¹，已按 90 位解析根重算。源稿中未发表的第二个系数可以帮助区分取整路径，不能把它当成另一项已发表的结果。 [原文对照](../directions/qec/FERN_SOURCE_COMPARISON.md) · [逐项差值](../directions/qec/results/fern-source-20261219/comparison.csv)
+
+### 两个范围相交时，用的是同一组参数吗？
+
+van Loock 图 5、6 同档共用一个泵浦。先分别算两个阈值区间可以排除不相交的档位，但 ε=0.6 处看似相交的上下端来自不同泵浦。消去共同阈值后，图 5 的带宽上界 14.956404 低于允许的 15.15。两图的泵浦与阈值必须同时成立。首份归档的 JSON 是摘要，字段与脚本实际输出不同，已用原命令重新生成，并在独立目录逐字节比较两份输出。 [原文对照](../directions/control/BROADBAND_JOINT_COMPARISON.md) · [逐项差值](../directions/control/results/broadband-joint-20261219/comparison.csv)
+
+### 以实测量为输入的点也可能是仿真目标
+
+初读 Takeno 图 3 时误把黑方块当作实测点。重读图注后确认方块是理论值，逐档输入来自实测。100 mW 可独立代入，其余八档仍缺标定，不能用曲线的损耗拟合替代。分类已更正，未改变原有逐点判定。[图注与资料查找](../directions/control/TAKENO_IDEAL_COMPARISON.md) · [九档方块](../directions/control/TAKENO_SQUARES_COMPARISON.md)

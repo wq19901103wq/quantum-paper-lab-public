@@ -1,0 +1,47 @@
+{
+  "experiment": {
+    "id": "qec-fern-source",
+    "direction": "qec",
+    "environment": ".venv",
+    "script": "scripts/fern_source.py",
+    "scope": "按 Fern 等第 9–10 页的七位 CSS 映射，区分首步变化与收敛，核对两版源稿的相关系数。"
+  },
+  "date": "2026-12-19",
+  "status": "passed",
+  "status_scope": "execution",
+  "exit_code": 0,
+  "paper_id": "arxiv:quant-ph/0409084",
+  "paper_reproduced": false,
+  "scope": "按 Fern 等第 9–10 页的七位 CSS 映射，区分首步变化与收敛，核对两版源稿的相关系数。",
+  "result": "取原文系数 7 时，七档首分量都先下降，在第 14 至 107 级达到目标。九项原文数值仍通过 4 项。",
+  "limitations": "未排印公式只能检验取整解释。初版七个印数可由截断生成，未找到作者使用此规则的说明。ε=0.3 超出物理初态范围。",
+  "python": "3.11.15",
+  "dependencies": "Python standard library",
+  "command": [
+    "python3",
+    "-B",
+    "scripts/fern_source.py",
+    "--output",
+    "replay/fern-source/metrics.json"
+  ],
+  "test_command": [
+    "python3",
+    "-B",
+    "-m",
+    "unittest",
+    "discover",
+    "-s",
+    "tests",
+    "-p",
+    "test_fern_source.py"
+  ],
+  "reproduction_guide": "FERN_SOURCE_COMPARISON.md",
+  "sha256": {
+    "scripts/fern_source.py": "3f5afa99863e6c3b8bad338bfc5fef7a4d56ae27eb86140ac49244c59121451d",
+    "tests/test_fern_source.py": "80d3a5e6d1c5960ae04703dba856ac4f4fbbc63b6d3cdf826febb8a673902c50",
+    "results/fern-source-20261219/comparison.csv": "29e1fd03715a20b12adcaf5c874cdecbaf899b2cdb8727431daa1c538b98be9b",
+    "results/fern-source-20261219/metrics.json": "c3bf2b3702abaa82a10dee407b55b265bf5a3e7a7e7d97426f3638a6744d43a1",
+    "results/fern-source-20261219/protocol.md": "87f8bfb44e46cc7ed7317fb86dfc3e8f9cdb626e208df6c00cb99d4336e8f204",
+    "results/fern-precision-20261218/comparison.csv": "888c52bf55a78e54383a2742bc7be8d41ed05dfb04ed338fe1c62c60de268cbb"
+  }
+}

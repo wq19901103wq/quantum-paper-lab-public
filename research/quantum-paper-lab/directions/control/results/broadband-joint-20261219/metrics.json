@@ -1,0 +1,599 @@
+{
+  "source": "van Loock, Braunstein & Kimble, Phys. Rev. A 62, 022309 (2000), Figs. 5-6",
+  "scope": "Joint same-pump and common continuous-threshold diagnosis; post-hoc, not a change to reproduction status.",
+  "conditions": {
+    "fig5": "lossless direct, F=1/[2-4e/((1+e)^2+w^2)]",
+    "fig6": "lossless exchange, F=1/[1+2AB/(A^2+B^2)]",
+    "A": "(1+e)^2+w^2",
+    "B": "(1-e)^2+w^2",
+    "pump_domain": "0 < epsilon <= 1",
+    "paper_threshold": 0.51,
+    "paper_bandwidth_tolerance": 0.05,
+    "peak_rounding": "printed last-digit half width; exact F=1 uses 1e-9",
+    "baseline": "classical F=0.5; no training/random sampling/selection",
+    "old_grid": "step 0.1 from zero, last passing point; diagnostic only"
+  },
+  "groups": [
+    {
+      "nominal_epsilon": 0.1,
+      "paper": {
+        "5": {
+          "peak": 0.6,
+          "bandwidth": 5.8
+        },
+        "6": {
+          "peak": 0.52,
+          "bandwidth": 1.2
+        }
+      },
+      "peak_epsilon_intervals": {
+        "5": [
+          0.050125628933800306,
+          0.15353599527684786
+        ],
+        "6": [
+          0.0872619888189306,
+          0.11323701145890575
+        ]
+      },
+      "common_pump_interval": [
+        0.0872619888189306,
+        0.11323701145890575
+      ],
+      "peak_common_pump_exists": true,
+      "nominal": {
+        "5": {
+          "calculated_peak": 0.599009900990099,
+          "peak_delta": -0.000990099009900991,
+          "calculated_bandwidth_at_0.51": 5.9966657402260015,
+          "bandwidth_delta_at_0.51": 0.1966657402260017,
+          "within_old_bandwidth_tolerance": false
+        },
+        "6": {
+          "calculated_peak": 0.5196059209881385,
+          "peak_delta": -0.0003940790118615034,
+          "calculated_bandwidth_at_0.51": 1.2715558381338998,
+          "bandwidth_delta_at_0.51": 0.07155583813389987,
+          "within_old_bandwidth_tolerance": false
+        }
+      },
+      "bandwidth_over_common_pump_interval": {
+        "5": {
+          "range": [
+            5.556468024635967,
+            6.422111342892306
+          ],
+          "paper_tolerance_range": [
+            5.75,
+            5.85
+          ],
+          "overlap": [
+            5.75,
+            5.85
+          ]
+        },
+        "6": {
+          "range": [
+            0.9517483406472111,
+            1.5343931085790006
+          ],
+          "paper_tolerance_range": [
+            1.15,
+            1.25
+          ],
+          "overlap": [
+            1.15,
+            1.25
+          ]
+        }
+      },
+      "joint_threshold_outer_bound": {
+        "lower": {
+          "source": "5/0.1 lower",
+          "value": 0.5091247309457639
+        },
+        "upper": {
+          "source": "5/0.1 upper",
+          "value": 0.5122043057294944
+        },
+        "width": 0.0030795747837304432,
+        "nonempty_necessary_condition": true,
+        "interpretation": "Necessary outer bound only: lower and upper use opposite ends of the allowed pump interval; overlap is not sufficient."
+      },
+      "paired_width5": {
+        "range": [
+          5.2750471898630105,
+          6.385830965656631
+        ],
+        "paper_range": [
+          5.75,
+          5.85
+        ],
+        "overlap": true,
+        "gap": 0.0
+      }
+    },
+    {
+      "nominal_epsilon": 0.2,
+      "paper": {
+        "5": {
+          "peak": 0.69,
+          "bandwidth": 8.6
+        },
+        "6": {
+          "peak": 0.57,
+          "bandwidth": 2.6
+        }
+      },
+      "peak_epsilon_intervals": {
+        "5": [
+          0.1918060701834557,
+          0.2030388294191176
+        ],
+        "6": [
+          0.18655148561841667,
+          0.20151275462399443
+        ]
+      },
+      "common_pump_interval": [
+        0.1918060701834557,
+        0.20151275462399443
+      ],
+      "peak_common_pump_exists": true,
+      "nominal": {
+        "5": {
+          "calculated_peak": 0.6923076923076923,
+          "peak_delta": 0.002307692307692344,
+          "calculated_bandwidth_at_0.51": 8.708616422830925,
+          "bandwidth_delta_at_0.51": 0.10861642283092543,
+          "within_old_bandwidth_tolerance": false
+        },
+        "6": {
+          "calculated_peak": 0.5739644970414202,
+          "peak_delta": 0.003964497041420212,
+          "calculated_bandwidth_at_0.51": 2.674641751522026,
+          "bandwidth_delta_at_0.51": 0.07464175152202612,
+          "within_old_bandwidth_tolerance": false
+        }
+      },
+      "bandwidth_over_common_pump_interval": {
+        "5": {
+          "range": [
+            8.519112031141855,
+            8.743150020930312
+          ],
+          "paper_tolerance_range": [
+            8.549999999999999,
+            8.65
+          ],
+          "overlap": [
+            8.549999999999999,
+            8.65
+          ]
+        },
+        "6": {
+          "range": [
+            2.5890213513450036,
+            2.6901400079014515
+          ],
+          "paper_tolerance_range": [
+            2.5500000000000003,
+            2.65
+          ],
+          "overlap": [
+            2.5890213513450036,
+            2.65
+          ]
+        }
+      },
+      "joint_threshold_outer_bound": {
+        "lower": {
+          "source": "5/0.2 lower",
+          "value": 0.5097154311858548
+        },
+        "upper": {
+          "source": "5/0.2 upper",
+          "value": 0.5104323012144665
+        },
+        "width": 0.0007168700286116492,
+        "nonempty_necessary_condition": true,
+        "interpretation": "Necessary outer bound only: lower and upper use opposite ends of the allowed pump interval; overlap is not sufficient."
+      },
+      "paired_width5": {
+        "range": [
+          8.148120356814294,
+          8.784062180260355
+        ],
+        "paper_range": [
+          8.549999999999999,
+          8.65
+        ],
+        "overlap": true,
+        "gap": 0.0
+      }
+    },
+    {
+      "nominal_epsilon": 0.4,
+      "paper": {
+        "5": {
+          "peak": 0.84,
+          "bandwidth": 12.4
+        },
+        "6": {
+          "peak": 0.74,
+          "bandwidth": 4.2
+        }
+      },
+      "peak_epsilon_intervals": {
+        "5": [
+          0.38453567444970327,
+          0.4002762794668073
+        ],
+        "6": [
+          0.39673674787530466,
+          0.4083673673510214
+        ]
+      },
+      "common_pump_interval": [
+        0.39673674787530466,
+        0.4002762794668073
+      ],
+      "peak_common_pump_exists": true,
+      "nominal": {
+        "5": {
+          "calculated_peak": 0.8448275862068966,
+          "peak_delta": 0.004827586206896606,
+          "calculated_bandwidth_at_0.51": 12.464349160706348,
+          "bandwidth_delta_at_0.51": 0.06434916070634777,
+          "within_old_bandwidth_tolerance": false
+        },
+        "6": {
+          "calculated_peak": 0.7378121284185493,
+          "peak_delta": -0.002187871581450729,
+          "calculated_bandwidth_at_0.51": 4.241157506857014,
+          "bandwidth_delta_at_0.51": 0.04115750685701425,
+          "within_old_bandwidth_tolerance": true
+        }
+      },
+      "bandwidth_over_common_pump_interval": {
+        "5": {
+          "range": [
+            12.412296280771912,
+            12.468746023041323
+          ],
+          "paper_tolerance_range": [
+            12.35,
+            12.450000000000001
+          ],
+          "overlap": [
+            12.412296280771912,
+            12.450000000000001
+          ]
+        },
+        "6": {
+          "range": [
+            4.22057097950306,
+            4.242895394080914
+          ],
+          "paper_tolerance_range": [
+            4.15,
+            4.25
+          ],
+          "overlap": [
+            4.22057097950306,
+            4.242895394080914
+          ]
+        }
+      },
+      "joint_threshold_outer_bound": {
+        "lower": {
+          "source": "5/0.4 lower",
+          "value": 0.5099412774099176
+        },
+        "upper": {
+          "source": "5/0.4 upper",
+          "value": 0.5101875199747299
+        },
+        "width": 0.00024624256481231566,
+        "nonempty_necessary_condition": true,
+        "interpretation": "Necessary outer bound only: lower and upper use opposite ends of the allowed pump interval; overlap is not sufficient."
+      },
+      "paired_width5": {
+        "range": [
+          12.026361877313875,
+          12.554283645286594
+        ],
+        "paper_range": [
+          12.35,
+          12.450000000000001
+        ],
+        "overlap": true,
+        "gap": 0.0
+      }
+    },
+    {
+      "nominal_epsilon": 0.6,
+      "paper": {
+        "5": {
+          "peak": 0.94,
+          "bandwidth": 15.2
+        },
+        "6": {
+          "peak": 0.89,
+          "bandwidth": 5.2
+        }
+      },
+      "peak_epsilon_intervals": {
+        "5": [
+          0.5826991707760434,
+          0.6112803094302017
+        ],
+        "6": [
+          0.5930700395963582,
+          0.6095078539787757
+        ]
+      },
+      "common_pump_interval": [
+        0.5930700395963582,
+        0.6095078539787757
+      ],
+      "peak_common_pump_exists": true,
+      "nominal": {
+        "5": {
+          "calculated_peak": 0.9411764705882351,
+          "peak_delta": 0.0011764705882351123,
+          "calculated_bandwidth_at_0.51": 15.31535177526137,
+          "bandwidth_delta_at_0.51": 0.11535177526137019,
+          "within_old_bandwidth_tolerance": false
+        },
+        "6": {
+          "calculated_peak": 0.889273356401384,
+          "peak_delta": -0.0007266435986159614,
+          "calculated_bandwidth_at_0.51": 5.338644537422809,
+          "bandwidth_delta_at_0.51": 0.1386445374228087,
+          "within_old_bandwidth_tolerance": false
+        }
+      },
+      "bandwidth_over_common_pump_interval": {
+        "5": {
+          "range": [
+            15.225671990131588,
+            15.437523839504333
+          ],
+          "paper_tolerance_range": [
+            15.149999999999999,
+            15.25
+          ],
+          "overlap": [
+            15.225671990131588,
+            15.25
+          ]
+        },
+        "6": {
+          "range": [
+            5.304920305707292,
+            5.384512200983586
+          ],
+          "paper_tolerance_range": [
+            5.15,
+            5.25
+          ],
+          "overlap": null
+        }
+      },
+      "joint_threshold_outer_bound": {
+        "lower": {
+          "source": "6/0.6 lower",
+          "value": 0.5103547380338035
+        },
+        "upper": {
+          "source": "5/0.6 upper",
+          "value": 0.5103742265629371
+        },
+        "width": 1.9488529133582233e-05,
+        "nonempty_necessary_condition": true,
+        "interpretation": "Necessary outer bound only: lower and upper use opposite ends of the allowed pump interval; overlap is not sufficient."
+      },
+      "paired_width5": {
+        "range": [
+          14.304931633175297,
+          14.95640351328019
+        ],
+        "paper_range": [
+          15.149999999999999,
+          15.25
+        ],
+        "overlap": false,
+        "gap": 0.19359648671980878
+      }
+    },
+    {
+      "nominal_epsilon": 1.0,
+      "paper": {
+        "5": {
+          "peak": 1.0,
+          "bandwidth": 19.6
+        },
+        "6": {
+          "peak": 1.0,
+          "bandwidth": 6.8
+        }
+      },
+      "peak_epsilon_intervals": {
+        "5": [
+          0.999936756450635,
+          1.0
+        ],
+        "6": [
+          0.99995527964106,
+          1.0
+        ]
+      },
+      "common_pump_interval": [
+        0.99995527964106,
+        1.0
+      ],
+      "peak_common_pump_exists": true,
+      "nominal": {
+        "5": {
+          "calculated_peak": 1.0,
+          "peak_delta": 0.0,
+          "calculated_bandwidth_at_0.51": 19.798989873223398,
+          "bandwidth_delta_at_0.51": 0.19898987322339678,
+          "within_old_bandwidth_tolerance": false
+        },
+        "6": {
+          "calculated_peak": 1.0,
+          "peak_delta": 0.0,
+          "calculated_bandwidth_at_0.51": 6.969113465493592,
+          "bandwidth_delta_at_0.51": 0.1691134654935924,
+          "within_old_bandwidth_tolerance": false
+        }
+      },
+      "bandwidth_over_common_pump_interval": {
+        "5": {
+          "range": [
+            19.798547159104842,
+            19.798989873223398
+          ],
+          "paper_tolerance_range": [
+            19.55,
+            19.650000000000002
+          ],
+          "overlap": null
+        },
+        "6": {
+          "range": [
+            6.968957632549561,
+            6.969113465493592
+          ],
+          "paper_tolerance_range": [
+            6.75,
+            6.85
+          ],
+          "overlap": null
+        }
+      },
+      "joint_threshold_outer_bound": {
+        "lower": {
+          "source": "6/1.0 lower",
+          "value": 0.5106075770891714
+        },
+        "upper": {
+          "source": "5/1.0 upper",
+          "value": 0.5102510875763225
+        },
+        "width": -0.00035648951284883434,
+        "nonempty_necessary_condition": false,
+        "interpretation": "Necessary outer bound only: lower and upper use opposite ends of the allowed pump interval; overlap is not sufficient."
+      },
+      "paired_width5": {
+        "range": [
+          18.724787736613997,
+          19.211258005470008
+        ],
+        "paper_range": [
+          19.55,
+          19.650000000000002
+        ],
+        "overlap": false,
+        "gap": 0.3387419945299932
+      }
+    }
+  ],
+  "all_five_joint_threshold_outer_bound": {
+    "lower": {
+      "source": "6/1.0 lower",
+      "value": 0.5106075770891714
+    },
+    "upper": {
+      "source": "5/0.4 upper",
+      "value": 0.5101875199747299
+    },
+    "width": -0.0004200571144414855,
+    "nonempty_necessary_condition": false,
+    "interpretation": "Necessary outer bound only: lower and upper use opposite ends of the allowed pump interval; overlap is not sufficient."
+  },
+  "old_step_0.1": [
+    {
+      "figure": 5,
+      "epsilon": 0.1,
+      "paper": 5.8,
+      "calculated_grid_width": 5.8,
+      "delta": 0.0
+    },
+    {
+      "figure": 6,
+      "epsilon": 0.1,
+      "paper": 1.2,
+      "calculated_grid_width": 1.2,
+      "delta": 0.0
+    },
+    {
+      "figure": 5,
+      "epsilon": 0.2,
+      "paper": 8.6,
+      "calculated_grid_width": 8.6,
+      "delta": 0.0
+    },
+    {
+      "figure": 6,
+      "epsilon": 0.2,
+      "paper": 2.6,
+      "calculated_grid_width": 2.6,
+      "delta": 0.0
+    },
+    {
+      "figure": 5,
+      "epsilon": 0.4,
+      "paper": 12.4,
+      "calculated_grid_width": 12.4,
+      "delta": 0.0
+    },
+    {
+      "figure": 6,
+      "epsilon": 0.4,
+      "paper": 4.2,
+      "calculated_grid_width": 4.2,
+      "delta": 0.0
+    },
+    {
+      "figure": 5,
+      "epsilon": 0.6,
+      "paper": 15.2,
+      "calculated_grid_width": 15.2,
+      "delta": 0.0
+    },
+    {
+      "figure": 6,
+      "epsilon": 0.6,
+      "paper": 5.2,
+      "calculated_grid_width": 5.2,
+      "delta": 0.0
+    },
+    {
+      "figure": 5,
+      "epsilon": 1.0,
+      "paper": 19.6,
+      "calculated_grid_width": 19.6,
+      "delta": 0.0
+    },
+    {
+      "figure": 6,
+      "epsilon": 1.0,
+      "paper": 6.8,
+      "calculated_grid_width": 6.8,
+      "delta": 0.0
+    }
+  ],
+  "summary": {
+    "nominal_peak_checks_passed": 10,
+    "nominal_peak_checks_total": 10,
+    "nominal_bandwidth_checks_passed_at_0.51": 1,
+    "nominal_bandwidth_checks_total": 10,
+    "step_0.1_checks_passed": 10,
+    "paired_groups_with_overlap": 3,
+    "experience": "The two peak intervals must first overlap to define one pump. Continuous threshold bounds use monotonicity; separate pump endpoints create a necessary outer bound, not a sufficient witness.",
+    "unresolved": "The paper does not specify the bandwidth extraction rule finely enough to infer its actual threshold or hidden pump; empty necessary bounds rule out this joint relaxation under stated tolerances, while nonempty bounds alone do not prove feasibility."
+  }
+}
