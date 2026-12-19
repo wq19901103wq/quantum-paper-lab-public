@@ -6,6 +6,8 @@
 
 **后续更新。** 首次复核之后，[Fern 等，广义 Shor 码与七位 CSS 码](../directions/qec/FERN_THRESHOLDS_COMPARISON.md)补做了七个临界值相邻输入的完整迭代和四档偏移分界。按[这篇的追加判据](../directions/qec/results/fern-thresholds-20261219/protocol.md)计为第 9 篇。原半末位通过 4/9，未舍入值直接比一个末位为 8/9。四阶系数较 6.14726 高 0.000015747473，用正文 x、k 换算后高 0.000007706216。作者取整顺序未知。ε=0.3 只检验数学迭代。 下文保留复核当时的分类与结果。
 
+**第 10 篇更新。** [van Loock 等，宽带传态](../directions/control/BROADBAND_COMPARISON.md)按[近似数和推断设置](AGENT_GUIDE.md#近似数和推断设置)计入完整复现。归一化步长 0.1 为整组数据推断，作者未确认。扫描复算十个约数全部吻合。连续求根按原 ±0.05 通过 1/10。式 (62) 换算得 0.501266，较正文 0.56 低 0.058734。下表保留首次复核时的结果。
+
 ## 第 8 篇的判定依据
 
 [正式版第 3 页式 (14)](https://authors.library.caltech.edu/api/records/ar1s5-xbt97/files/BRApra00.pdf/content#page=3)给出压缩量约 0.7809，对应约 6.78 dB 和约 1.884 个光子。按[未舍入的解](../directions/control/results/dense-crossings-20261218/comparison.csv)，前两项符合，光子数 1.883485761829 比文中约数低 0.000514238171，比项目原定的误差上限 0.0005 多 0.000014238171。先用文中压缩量换算，得到 1.883697419，显示为 1.884。作者未交代计算顺序。
