@@ -1,0 +1,67 @@
+{
+  "experiment": {
+    "id": "control-bk-mesh",
+    "direction": "control",
+    "environment": ".deps/bk98",
+    "script": "scripts/bk_mesh.py",
+    "scope": "复算式 (12) 保真度，从图 2a 推断网格并比较两图。以光子数限制和整个投影的高度界检验图 2b。"
+  },
+  "date": "2026-12-19",
+  "status": "passed",
+  "status_scope": "execution",
+  "exit_code": 0,
+  "paper_id": "doi:10.1103/PhysRevLett.80.869",
+  "paper_reproduced": false,
+  "scope": "复算式 (12) 保真度，从图 2a 推断网格并比较两图。以光子数限制和整个投影的高度界检验图 2b。",
+  "result": "式 (12) 两项保真度 0.628458、0.248745 均符合。图 2a 推断每轴 60 格，按整列比较，输入、量子输出各有 1、974 个距离超过 12 像素。图 2b 中心约 −0.270，原条件为 −0.220533，差 +0.049467。原图谷底在第 892 行，放宽投影后的行号上界为 857.54。",
+  "limitations": "含推断设置，作者未确认。仅改显示可解释图 2b 的轮廓，不能当作归一化分布。未取得作者数组、绘图代码或显示约定。",
+  "python": "3.11.15",
+  "dependencies": "Offline tables: Python standard library. PDF and grid checks: Poppler pdfimages, Pillow 11.2.1, NumPy 1.26.4, SciPy 1.12.0, QuTiP 5.3.1. Plot: Matplotlib 3.7.2.",
+  "command": [
+    "python3",
+    "-B",
+    "scripts/bk_mesh.py",
+    "--output",
+    "replay/bk-mesh/metrics.json"
+  ],
+  "pdf_replay": [
+    "python3",
+    "-B",
+    "scripts/bk_mesh.py",
+    "--pdf",
+    "bk98.pdf",
+    "--plot",
+    "--output",
+    "replay/bk-mesh-pdf/metrics.json"
+  ],
+  "test_command": [
+    "python3",
+    "-B",
+    "-m",
+    "unittest",
+    "discover",
+    "-s",
+    "tests",
+    "-p",
+    "test_bk*.py"
+  ],
+  "reproduction_guide": "BK_MESH_COMPARISON.md",
+  "sha256": {
+    "scripts/bk_mesh.py": "0f2ae63c532e88da13060158340fa3a6a3ed1b63d324f7b98f941ce0cde41b4e",
+    "scripts/bk_kernel.py": "8e183ff72d6c23811ccf8e57e80013242e075de91ca72ea18b85d8840c3f6f4c",
+    "scripts/bk_projection.py": "8c4054f079104b0f593a175374227d71d926aadbdbe81665106e2377ad7ec787",
+    "scripts/braunstein_kimble.py": "2b0d14527effb2f10ff7bf20eb0cc187b1f36ec4dfa9b940125eecaa600cb1fe",
+    "tests/test_bk_mesh.py": "b8fee615345fb9d278c2a3198ae9465d20d7b6c404222fd31f28bd8c4919a44f",
+    "results/braunstein-kimble-1998-20261213/outlines.csv": "fb1d93eb0d0c08da499e8ba83b2fb4523e15a19321e6cf8f8da701c0cf2af546",
+    "results/braunstein-kimble-1998-20261213/metrics.json": "2e7a8d23eedc889756d2677b03995da192c217c3f65b74423ca0fa5c7b4e6df8",
+    "results/bk-mesh-20261219/comparison.csv": "57ba806bef3d878283088b017d35c2884efdcf326bd597b126d1b30e09e4e577",
+    "results/bk-mesh-20261219/comparison.png": "5df8da1ffd6a9843613bc0d3beb6a1faf55005529a09b54ef2769538bc87e449",
+    "results/bk-mesh-20261219/metrics.json": "a03198a2768d20bac52a5ae22b0e4b8bb2a00bcf542f4e6a71b7d027b4847d8b",
+    "results/bk-mesh-20261219/protocol.md": "9f5ba13b1a8f000d3b23511ea41fe18963fe3b559aaa4b36f93c81e0a4f9dd2b",
+    "results/bk-mesh-20261219/spectrum.csv": "facd51003801c7883e30338a20e17f93b7d8b4d0922a84a4817d30b497720dbb"
+  },
+  "result_kind": "simulation",
+  "sources_sha256": {
+    "bk98.pdf": "c66b79c153aa6a9531d32749cade4d145dd928b93a1924e0f107835aa31eb39a"
+  }
+}
