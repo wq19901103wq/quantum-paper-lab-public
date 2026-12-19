@@ -1,0 +1,59 @@
+{
+  "experiment": {
+    "id": "control-broadband-spectra",
+    "direction": "control",
+    "environment": ".deps/bk98",
+    "script": "scripts/broadband_spectra.py",
+    "scope": "宽带传态图 5–7 的正负频率截止、两图带宽平方差和共同频率换算。"
+  },
+  "date": "2026-12-19",
+  "status": "passed",
+  "status_scope": "execution",
+  "exit_code": 0,
+  "paper_id": "doi:10.1103/PhysRevA.62.022309",
+  "paper_reproduced": false,
+  "scope": "宽带传态图 5–7 的正负频率截止、两图带宽平方差和共同频率换算。",
+  "result": "图 5–7 的 30 个频带端点均与解析根相差不到 2.17×10⁻¹³。十个正文带宽按 ±0.05 通过 1 个。即使共调频率倍率和保真度阈值，最大误差也至少有 0.10805652。",
+  "limitations": "正文把带宽列为约数，未给取点规则。原判据保留 14/24。装置参数换算仍比 0.56 低 0.058734。",
+  "python": "3.11.15",
+  "dependencies": "Python 3.11.15, NumPy 1.26.4, Matplotlib 3.7.2 (plot only).",
+  "command": [
+    "python3",
+    "-B",
+    "scripts/broadband_spectra.py",
+    "--output",
+    "replay/broadband-spectra/metrics.json"
+  ],
+  "test_command": [
+    "python3",
+    "-B",
+    "-m",
+    "unittest",
+    "discover",
+    "-s",
+    "tests",
+    "-p",
+    "test_broadband_spectra.py"
+  ],
+  "reproduction_guide": "BROADBAND_SPECTRA_COMPARISON.md",
+  "sha256": {
+    "scripts/broadband_spectra.py": "7b1e1cc42fb6b87b3b06e054721c45e61700f6fa32a0afdf15c54102d971c650",
+    "tests/test_broadband_spectra.py": "6152fca77d33ba69b7d136af27544fe8606eb44effce615db092ff71f6da99c6",
+    "results/broadband-spectra-20261219/comparison.csv": "61115a01847242c09164449cf245386a8a18d516d1867456852b6a52b99e9659",
+    "results/broadband-spectra-20261219/comparison.png": "9c4502524e7a31c00f7c32fccffed50c184a6c66aaea9cf77bcd85eec14adfb8",
+    "results/broadband-spectra-20261219/metrics.json": "5df9d6d4e760103cd7fc8b54131de2bb5cca6de515bac5cb28fe03052ac331c3",
+    "results/broadband-spectra-20261219/protocol.md": "6ab3b2c8c6550f4b85ab66c8155ff925fb0044d156494b58cf18190e792b0f6f",
+    "results/broadband-spectra-20261219/spectra.csv": "0b430769b85447eb7ec350438b12474421fc2f4f43198c3b2da50b6f50d67993",
+    "scripts/broadband_cavity.py": "5d7898978006a54b8ebb1c70dac6f1ca76a1ad6bbfdc86a24684a07744fa8b50",
+    "scripts/broadband_network.py": "263d167c897329678a85dc5ccf19d627c4665758c4606d75521ab93259ea66f9",
+    "results/broadband-20261214/reference.csv": "e2daa4957a05e408cd9924de1883e600b6f32f380169210b83367c1ab3167ac6",
+    "results/broadband-20261214/protocol.md": "46ff1ebac49793a70385470f805f4c6ac0deee8db29276ebda23301def72b1fa",
+    "results/broadband-journal-20261219/text.csv": "9db9dfdfcc9cbed9de2d290a4aeb47f4e8f461624f82d830a36148ea8ebf4da5"
+  },
+  "source_pdf_sha256": "96226815115ea413b244cff0d49a107c76dc8d68015d36456904984399fae5b0",
+  "source_pdf_url": "https://authors.library.caltech.edu/api/records/d66sd-kdr91/files/LOOpra00.pdf/content",
+  "source_archive_sha256": "b1c5672efe1c147ce8d318fcb4d6f9642b0706a6da3e4971e3de99d66e7a662c",
+  "source_archive_url": "https://arxiv.org/src/quant-ph/9902030v2",
+  "previous_public_commit": "362464481338ea50a8c756275303202432c0b401",
+  "protocol": "results/broadband-spectra-20261219/protocol.md"
+}

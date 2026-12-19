@@ -1895,6 +1895,70 @@ Offline cavity linewidth and teleportation comparison for quant-ph/9902030v2.
 
 
 
+## [broadband_spectra.py](scripts/broadband_spectra.py)
+
+van Loock 等，宽带传态图 5–7 的双侧截止与频率标尺。
+
+### `formula(fig, e, w)`
+
+给出式 (65)、(71)、(78) 的保真度，分数输入时保留精确结果。
+
+### `optical(fig, e, w)`
+
+由腔场或四模中继网络计算保真度，另查方差和中继增益。
+
+### `source_checks()`
+
+在原图的全部横坐标处按半个源图线宽检查谱与理想经典参照。
+
+### `boundary(fig, pump, sign)`
+
+在正频或负频单独二分，保留最后一对带内、带外频率。
+
+### `boundary.inside(r)`
+
+
+
+### `edges(fig, i)`
+
+从两侧求宽度，在更靠近和更远离原点的位置核对阈值方向。
+
+### `invariant()`
+
+以有理数消去两图的共同频率倍率、泵浦倍率和各图的固定阈值。
+
+### `polynomials(t)`
+
+消去共同频率倍率，返回所有要求非负的二次式及其对应的两条谱。
+
+### `feasible(t)`
+
+严格覆盖所有阈值。返回一个共同解，或给出逐区间排除它的多项式。
+
+### `minimax()`
+
+二分共同误差上限，下端须有全域排除记录，上端须有可行点。
+
+### `three_width_check()`
+
+只用三条谱的宽度比求误差下界，独立于全域区间划分。
+
+### `three_width_check.bounds(q)`
+
+
+
+### `plot(data, path)`
+
+对比正文带宽与连续解，标出每档泵浦允许的平方差范围。
+
+### `evaluate()`
+
+按 24 个原指标和 1,049 个绘图点比较，并单列频率标尺诊断。
+
+### `evaluate.add(fig, e, metric, paper, v, tol)`
+
+
+
 ## [broadband_swap.py](scripts/broadband_swap.py)
 
 Lossless identical-NOPA swapping, van Loock et al., PRA 62 022309.

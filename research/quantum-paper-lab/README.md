@@ -27,6 +27,7 @@ Agent 先读[阅读与数据指南](docs/AGENT_GUIDE.md)，用[机器可读知�
 - [中性原子门图 3 的离散光场与波形高度](directions/control/NEUTRAL_BATH_COMPARISON.md)。按输入波形推断的 1,024 点平方和归一，图 3A 四条反射的绝对高度符合 3,833/3,833 点。离散外场下，正文的耦合敏感性达标，图 3B 的八个保真度仍偏低。
 - [宽带传态的十个带宽能从期刊图上分辨吗？](directions/control/BROADBAND_JOURNAL_COMPARISON.md)。图 5–7 共 25 个可见的连续带宽和 7 个可见的正文约数均与期刊笔画相容，每图共用一套刻度。十个标称频带内的保真度均至少为 0.51。
 - [Fern 等的级联纠错码，临界值两侧的收敛结果](directions/qec/FERN_THRESHOLDS_COMPARISON.md)。七个阈值两侧的收敛方向均符合。等轴时 15 位码门槛 0.850432423，25 位码为 0.916208433。四阶系数末档与原式差 −1.62×10⁻¹¹。
+- [宽带传态的两幅图与频率换算](directions/control/BROADBAND_SPECTRA_COMPARISON.md)。图 5–7 的 30 个频带端点均与解析根相差不到 2.17×10⁻¹³。十个正文带宽按 ±0.05 通过 1 个。即使共调频率倍率和保真度阈值，最大误差也至少有 0.10805652。
 - [Sivak 图 5c 的筛选阈值与规模效应](directions/qec/SIVAK_TRANSFER_COMPARISON.md)固定在第 220–330 轮时，按式 (8) 重算的原图学习速度下降 5.536%，本地下降 4.780%，相差 +0.756 个百分点。
 - [AtomMovr 图 3 与表 1 的三种算法排序](directions/rearrangement/ATOMMOVR_ORDER_COMPARISON.md)三种算法的标度指数为 1.46303、1.25097 和 0.84779，分别比表 1 高 0.01303、低 0.00903 和高 0.00779。2,000 次配对重抽样中排序均未变。
 - [Winklmann 图 6、7、10 的成像方差](directions/imaging-readout/DETECTION_EXCESS_COMPARISON.md)81×81 窗口下的空位方差可以用同一常数校正，但要同时解释占据方差，最小偏差仍达原图半线宽的 2.213 倍。
@@ -111,7 +112,7 @@ RLIonS 在[表 I 的 30 类电路](directions/compilation/RLIONS_MQT_COMPARISON.
 
 [五篇论文的新对照](docs/REPRODUCTION_DIAGNOSIS.md#先判断一项改动最多能解释多少偏差)包括成像窗口、压缩光谱、猫码、W 态和原子传态。成像算法的误报和漏报需要同一个阈值，72 组中有 56 组无法只靠阈值对齐。
 
-五个方向共登记 70 篇论文，768 项运行。按论文去重，42 篇有仿真复现成果，其中 9 篇整篇达标、33 篇部分复现。[连续变量密集编码](directions/control/DENSE_CODING_COMPARISON.md)接受一处派生约数的末位差异，原协议保留 5/6。见[逐篇容差复核](docs/TOLERANCE_REVIEW.md)。[Peters 等](directions/control/PETERS_BLOCKS_COMPARISON.md)按作者 ad938ca 修订版完成主要仿真。[Smith 与 Smolin](directions/qec/SMITH_VERSIONS_COMPARISON.md)按正文的噪声方向和初版给出的基线精度复现两幅主图。[Rahn 等](directions/qec/RAHN_CURVES_COMPARISON.md)的级联纠错仿真覆盖图 3 至 6、表 I 和正文的低阶估计。[Braunstein 等](directions/control/DOMAINS_COMPARISON.md)的图 1–5 说明，在原文的贝尔检验中，传态保真度高于 2/3 也可能不违反不等式。两篇研究魔态蒸馏。[Bravyi–Kitaev](directions/qec/BRAVYI_KITAEV_COMPARISON.md) 给出两套协议的输入错误率阈值，[Bravyi–Haah](directions/qec/BRAVYI_HAAH_COMPARISON.md) 比较 28 个精度目标下的平均成本。[Bennett 等的纠缠纯化](directions/qec/BBPSSW_DOMAIN_COMPARISON.md)按首次约定达标，图 1 的 114 个顶点和 101 个公式采样点均吻合。[Deutsch 等](directions/qec/DEJMPS_BREEDING_COMPARISON.md)两幅图达标，正文约千倍的比较条件仍不明确，保留为部分复现。
+五个方向共登记 70 篇论文，769 项运行。按论文去重，42 篇有仿真复现成果，其中 9 篇整篇达标、33 篇部分复现。[连续变量密集编码](directions/control/DENSE_CODING_COMPARISON.md)接受一处派生约数的末位差异，原协议保留 5/6。见[逐篇容差复核](docs/TOLERANCE_REVIEW.md)。[Peters 等](directions/control/PETERS_BLOCKS_COMPARISON.md)按作者 ad938ca 修订版完成主要仿真。[Smith 与 Smolin](directions/qec/SMITH_VERSIONS_COMPARISON.md)按正文的噪声方向和初版给出的基线精度复现两幅主图。[Rahn 等](directions/qec/RAHN_CURVES_COMPARISON.md)的级联纠错仿真覆盖图 3 至 6、表 I 和正文的低阶估计。[Braunstein 等](directions/control/DOMAINS_COMPARISON.md)的图 1–5 说明，在原文的贝尔检验中，传态保真度高于 2/3 也可能不违反不等式。两篇研究魔态蒸馏。[Bravyi–Kitaev](directions/qec/BRAVYI_KITAEV_COMPARISON.md) 给出两套协议的输入错误率阈值，[Bravyi–Haah](directions/qec/BRAVYI_HAAH_COMPARISON.md) 比较 28 个精度目标下的平均成本。[Bennett 等的纠缠纯化](directions/qec/BBPSSW_DOMAIN_COMPARISON.md)按首次约定达标，图 1 的 114 个顶点和 101 个公式采样点均吻合。[Deutsch 等](directions/qec/DEJMPS_BREEDING_COMPARISON.md)两幅图达标，正文约千倍的比较条件仍不明确，保留为部分复现。
 
 [AtomFlow 图 8](directions/rearrangement/ATOMFLOW_TIMELINE_COMPARISON.md)按作者保存的 22 次搬运轨迹重算快慢两套执行时间。两种速度的 88 个起止边界均与原图相差不到 1 像素。[怎么找到这份输入](docs/RESEARCH_PRACTICE.md#网上找到的实现怎样判断能不能用)
 
