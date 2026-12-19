@@ -1,11 +1,11 @@
 # 实验控制与自动优化：逐篇实现状态
 
-263 项运行记录；完整复现 5 篇。共享基线运行不代表论文方法已实现。
+267 项运行记录；完整复现 9 篇。共享基线运行不代表论文方法已实现。
 
 ![实验控制与自动优化的论文任务与评测路径](figures/papers.svg)
 
 由总仓库 scripts/render_catalog.py 生成；修改 catalog/papers.json 后重新生成。
-清单 SHA256：`2c0e0306f9dbfa143cb3bdad5c93095665bd4adfd043d830b249b29e1424b80c`
+清单 SHA256：`9422a53a11eb5c6a7ef0b43f13a3eaa3b8d7846addd6060a8d290e7238f7b943`
 
 ## Reinforcement learning in cold atom experiments
 
@@ -1154,3 +1154,107 @@
 来源与版本：
 
 - [arXiv:quant-ph/9906021v2 (2000-06-19)；PRL 84, 3482 (2000)](https://arxiv.org/src/quant-ph/9906021)：式 (BS)–(fidelity)、图 1、图 2 及 fig1.eps、fig2.eps。
+
+## Quantum Communication Through an Unmodulated Spin Chain
+
+[论文](https://doi.org/10.1103/PhysRevLett.91.207901) · `doi:10.1103/PhysRevLett.91.207901`
+
+平台：一维铁磁海森堡自旋链、单激发量子行走与 DCT/Bessel 解析传播。材料：全文。收录：参考库。角色：method。
+
+当前状态：**论文复现已核对**。完整复现。79 个保真度柱最大绝对差 4.57e-4，320 个纠缠顶点最大绝对差 7.87e-4；N=80 保真度 0.687688（>2/3），纠缠 0.458125；四环 |f|=1。
+
+运行记录：
+
+- [Quantum Communication Through an Unmodulated Spin Chain 的主要定量结果能复现吗？](results/bose-spin-chain-20261219/metrics.json)：79 个保真度柱最大绝对差 4.57e-4，320 个纠缠顶点最大绝对差 7.87e-4；N=80 保真度 0.687688（>2/3），纠缠 0.458125；四环 |f|=1。 限制：仅 MATLAB 整数 EPS 坐标舍入差异；图 3 的 t0 依赖作者离散网格选点，原文式 (line) 贝塞尔级数印刷缺相位因子，单列说明。
+
+可复用源码：
+
+- [SciPy](https://github.com/scipy/scipy)（可借用工具；许可：BSD-3-Clause）：用 SciPy 线性代数、特殊函数与优化器精确复算解析模型。
+
+可实现部分：复用单激发谱分解、DCT 正交基完备性检验与 MATLAB EPS 矢量柱/曲线提取。
+
+缺少的条件：无。原文公式与主要定量结果齐全。
+
+比较方式与限制：79 个保真度柱最大绝对差 4.57e-4，320 个纠缠顶点最大绝对差 7.87e-4；N=80 保真度 0.687688（>2/3），纠缠 0.458125；四环 |f|=1。 详见 directions/control/BOSE_SPIN_CHAIN_COMPARISON.md。
+
+来源与版本：
+
+- [Physical Review Letters 91, 207901 (2003)；arXiv:quant-ph/0212041v2](https://arxiv.org/src/quant-ph/0212041)：式 (fid)–(dct)、式 (line) 后渐近式、图 2 及 QTransplot1rfinal.eps。
+
+## Equivalence between Entanglement and the Optimal Fidelity of Continuous Variable Teleportation
+
+[论文](https://doi.org/10.1103/PhysRevLett.95.150503) · `doi:10.1103/PhysRevLett.95.150503`
+
+平台：连续变量高斯纠缠资源、分束器网络与相干态传态。材料：全文。收录：参考库。角色：method。
+
+当前状态：**论文复现已核对**。完整复现。主图 152 个顶点最大绝对差 2.05e-3，插图 30 个顶点最大绝对差 9.63e-4；最优增益误差 0，E_F 恒等式误差 <=1.71e-13。
+
+运行记录：
+
+- [Equivalence between Entanglement and the Optimal Fidelity of Continuous Variable Teleportation 的主要定量结果能复现吗？](results/adesso-optimal-teleportation-20261219/metrics.json)：主图 152 个顶点最大绝对差 2.05e-3，插图 30 个顶点最大绝对差 9.63e-4；最优增益误差 0，E_F 恒等式误差 <=1.71e-13。 限制：仅 PScript 整数坐标舍入差异；源包 TeX 式 (dopt) 字面渐近行为与式 (fidn) 的极限差异单列说明。
+
+可复用源码：
+
+- [SciPy](https://github.com/scipy/scipy)（可借用工具；许可：BSD-3-Clause）：用 SciPy 线性代数、特殊函数与优化器精确复算解析模型。
+
+可实现部分：复用高斯正交分量传播、PPT 辛本征值公式与 PScript 矢量曲线提取。
+
+缺少的条件：无。原文公式与主要定量结果齐全。
+
+比较方式与限制：主图 152 个顶点最大绝对差 2.05e-3，插图 30 个顶点最大绝对差 9.63e-4；最优增益误差 0，E_F 恒等式误差 <=1.71e-13。 详见 directions/control/ADESSO_OPTIMAL_TELEPORTATION_COMPARISON.md。
+
+来源与版本：
+
+- [Physical Review Letters 95, 150503 (2005)；arXiv:quant-ph/0412125v4](https://arxiv.org/src/quant-ph/0412125)：式 (eta)–(et)、图 1 及 finopt.eps。
+
+## Entanglement and quantum computation with ions in thermal motion
+
+[论文](https://doi.org/10.1103/PhysRevA.62.022311) · `doi:10.1103/PhysRevA.62.022311`
+
+平台：囚禁离子双色光场、Lamb-Dicke 相空间闭合轨道与热振动模。材料：全文。收录：参考库。角色：method。
+
+当前状态：**论文复现已核对**。完整复现。图 5(a) 385 点最大绝对差 3.27e-3；图 7 317 点 RMSE 0.0128、峰值 0.92314；表 I 9/9 一致；K=2 理想快门保真度 1.0。
+
+运行记录：
+
+- [Entanglement and quantum computation with ions in thermal motion 的主要定量结果能复现吗？](results/sorensen-molmer-gate-20261219/metrics.json)：图 5(a) 385 点最大绝对差 3.27e-3；图 7 317 点 RMSE 0.0128、峰值 0.92314；表 I 9/9 一致；K=2 理想快门保真度 1.0。 限制：图 5(a) 与图 7 为 gnuplot 整数坐标舍入量级；图 5(b) 强场快门的非 Lamb-Dicke 高阶修正未纳入通过判据。
+
+可复用源码：
+
+- [SciPy](https://github.com/scipy/scipy)（可借用工具；许可：BSD-3-Clause）：用 SciPy 线性代数、特殊函数与优化器精确复算解析模型。
+
+可实现部分：复用相空间闭合轨道解析式、Laguerre 热态平均与 gnuplot EPS 相对坐标折线提取。
+
+缺少的条件：无。原文公式与主要定量结果齐全。
+
+比较方式与限制：图 5(a) 385 点最大绝对差 3.27e-3；图 7 317 点 RMSE 0.0128、峰值 0.92314；表 I 9/9 一致；K=2 理想快门保真度 1.0。 详见 directions/control/SORENSEN_MOLMER_GATE_COMPARISON.md。
+
+来源与版本：
+
+- [Physical Review A 62, 022311 (2000)；arXiv:quant-ph/0002024](https://arxiv.org/src/quant-ph/0002024)：式 (fga)–(density)、式 (tid)、表 I、式 (fidelld)–(fidheatmany)、图 5(a) ours.eps 与图 7 ld.eps。
+
+## Perfect state transfer in quantum spin networks
+
+[论文](https://doi.org/10.1103/PhysRevLett.92.187902) · `doi:10.1103/PhysRevLett.92.187902`
+
+平台：XX 自旋网络、超立方体笛卡尔积、工程化耦合链与海森堡局域磁场补偿。材料：全文。收录：参考库。角色：method。
+
+当前状态：**论文复现已核对**。完整复现。均匀链 N=4..12 最大概率均严格小于 1（N=4 为 0.999915）；超立方体 d=1..6、工程化链 N=2..40、列投影与海森堡等价误差均 <1e-11。
+
+运行记录：
+
+- [Perfect state transfer in quantum spin networks 的主要定量结果能复现吗？](results/christandl-perfect-transfer-20261219/metrics.json)：均匀链 N=4..12 最大概率均严格小于 1（N=4 为 0.999915）；超立方体 d=1..6、工程化链 N=2..40、列投影与海森堡等价误差均 <1e-11。 限制：无；原文仅有 LaTeX 示意图，无外部数据曲线，全部定量结论均经矩阵演化核对。
+
+可复用源码：
+
+- [SciPy](https://github.com/scipy/scipy)（可借用工具；许可：BSD-3-Clause）：用 SciPy 线性代数、特殊函数与优化器精确复算解析模型。
+
+可实现部分：复用单激发邻接矩阵谱分解、笛卡尔积与列投影构造。
+
+缺少的条件：无。原文公式与主要定量结果齐全。
+
+比较方式与限制：均匀链 N=4..12 最大概率均严格小于 1（N=4 为 0.999915）；超立方体 d=1..6、工程化链 N=2..40、列投影与海森堡等价误差均 <1e-11。 详见 directions/control/CHRISTANDL_PERFECT_TRANSFER_COMPARISON.md。
+
+来源与版本：
+
+- [Physical Review Letters 92, 187902 (2004)；arXiv:quant-ph/0309131v2](https://arxiv.org/src/quant-ph/0309131)：式 (eq:eigstates)–(eq:transferamplitude)、式 (eq:heisenberg2)、图 1。

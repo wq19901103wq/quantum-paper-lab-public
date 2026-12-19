@@ -1,0 +1,53 @@
+{
+  "experiment": {
+    "id": "control-bose-spin-chain",
+    "direction": "control",
+    "environment": ".venv",
+    "script": "scripts/bose_spin_chain.py",
+    "scope": "复算 Bose 未调制自旋链在 t0∈[0,4000/J] 内的最大传态保真度与共享纠缠，对照图 2 的 79 个柱状值和 320 个曲线顶点，并核对解析极限。"
+  },
+  "date": "2026-12-19",
+  "status": "passed",
+  "status_scope": "execution",
+  "exit_code": 0,
+  "paper_id": "doi:10.1103/PhysRevLett.91.207901",
+  "paper_reproduced": true,
+  "scope": "复算 Bose 未调制自旋链在 t0∈[0,4000/J] 内的最大传态保真度与共享纠缠，对照图 2 的 79 个柱状值和 320 个曲线顶点，并核对解析极限。",
+  "result": "79 个保真度柱最大绝对差 4.57e-4，320 个纠缠顶点最大绝对差 7.87e-4；N=80 保真度 0.687688（>2/3），纠缠 0.458125；四环 |f|=1。",
+  "limitations": "仅 MATLAB 整数 EPS 坐标舍入差异；图 3 的 t0 依赖作者离散网格选点，原文式 (line) 贝塞尔级数印刷缺相位因子，单列说明。",
+  "python": "3.11.15",
+  "dependencies": "NumPy 1.26.4, SciPy 1.12.0, Matplotlib 3.7.2.",
+  "command": [
+    ".venv/bin/python",
+    "-B",
+    "scripts/bose_spin_chain.py",
+    "--output",
+    "results/bose-spin-chain-20261219/metrics.json",
+    "--plot"
+  ],
+  "test_command": [
+    ".venv/bin/python",
+    "-B",
+    "-m",
+    "unittest",
+    "discover",
+    "-s",
+    "tests",
+    "-p",
+    "test_bose_spin_chain.py"
+  ],
+  "reproduction_guide": "BOSE_SPIN_CHAIN_COMPARISON.md",
+  "sha256": {
+    "scripts/bose_spin_chain.py": "fe4c2675abbac147283978325b7780976b479cf4cdacec412bf94c6753f72827",
+    "tests/test_bose_spin_chain.py": "04183d13ef29cbc16179fa1229ba4eeaccebdd7210b343b00f17e93855b3c848",
+    "results/bose-spin-chain-20261219/protocol.md": "eec4467e8c846988ec32a42a08ff7874534053b453a845e8cfe313ad94da5a81",
+    "results/bose-spin-chain-20261219/metrics.json": "b5213d6cadd5cd7f465ce3798d2b26c8e9dc9231beacc075a39b1d59142930ad",
+    "results/bose-spin-chain-20261219/comparison.csv": "431962ed0982d71027a6fa8f59d2c42a51ac9fe127f53f24a17f68b0931c23e4",
+    "results/bose-spin-chain-20261219/comparison.png": "4c36c7d04e93795381aa5cd5e4079a78e9343666754e1b3f1013a06ee02b8d86",
+    "results/bose-spin-chain-20261219/reference.csv": "d866c3a334e2db05596ff099c99fb9c8e3d2797be80e6b29421585a0ce569868"
+  },
+  "result_kind": "simulation",
+  "sources_sha256": {
+    "0212041.tar.gz": "d756ecff35759118f2beaa3a23bcae7ef0cd0db79612413ab76d744b56071ce5"
+  }
+}

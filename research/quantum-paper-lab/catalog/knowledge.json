@@ -9198,6 +9198,61 @@
         "noise-qec",
         "reproduction-methods"
       ]
+    },
+    {
+      "id": "bose-spin-chain-comparison",
+      "path": "directions/control/BOSE_SPIN_CHAIN_COMPARISON.md",
+      "title": "Bose 未调制自旋链量子通信：最大保真度与共享纠缠对照",
+      "category": "implementation",
+      "summary": "精确 DCT 展开复算 N=2..80 自旋链的最大保真度柱与共享纠缠曲线，核对完美传态、经典极限与 Airy 渐近标度。",
+      "topic_ids": [
+        "quantum-networks",
+        "reproduction-methods"
+      ]
+    },
+    {
+      "id": "adesso-optimal-teleportation-comparison",
+      "path": "directions/control/ADESSO_OPTIMAL_TELEPORTATION_COMPARISON.md",
+      "title": "Adesso 与 Illuminati 连续变量最优传态：纠缠与最优保真度等价对照",
+      "category": "implementation",
+      "summary": "复算 N=2..50 多用户最优传态保真度曲线与 N=3 插图，核对最优增益、最优压缩分配、纠缠形成度与传态纠缠恒等式。",
+      "topic_ids": [
+        "quantum-squeezing",
+        "quantum-networks",
+        "reproduction-methods"
+      ]
+    },
+    {
+      "id": "sorensen-molmer-gate-comparison",
+      "path": "directions/control/SORENSEN_MOLMER_GATE_COMPARISON.md",
+      "title": "Sørensen 与 Mølmer 热运动离子纠缠门：密度矩阵、快门与保真度对照",
+      "category": "implementation",
+      "summary": "精确求值 Laguerre 多项式热态平均密度矩阵，复现图 5(a) 四曲线、图 7 非 Lamb-Dicke 曲线、表 I 门时间与加热闭式解。",
+      "topic_ids": [
+        "reproduction-methods"
+      ]
+    },
+    {
+      "id": "klz-thresholds-comparison",
+      "path": "directions/qec/KLZ_THRESHOLDS_COMPARISON.md",
+      "title": "Knill–Laflamme–Zurek 级联容错阈值：最小故障集计数、阈值与对易表对照",
+      "category": "implementation",
+      "summary": "独立重算 KLZ 论文 TeX 前导的 17 个最小故障集宏、四类级联阈值、渐近开销界与表 2 共轭恒等式。",
+      "topic_ids": [
+        "noise-qec",
+        "reproduction-methods"
+      ]
+    },
+    {
+      "id": "christandl-perfect-transfer-comparison",
+      "path": "directions/control/CHRISTANDL_PERFECT_TRANSFER_COMPARISON.md",
+      "title": "Christandl 等自旋网络完美传态：均匀链、超立方体与工程化耦合对照",
+      "category": "implementation",
+      "summary": "在单激发子空间精确对角化传播矩阵，验证均匀链 N=2,3 完美传态、超立方体常数时间传态、工程化链等间距谱与海森堡等价性。",
+      "topic_ids": [
+        "quantum-networks",
+        "reproduction-methods"
+      ]
     }
   ],
   "search_goal_groups": [
@@ -13427,7 +13482,8 @@
         "mek-journal-comparison",
         "fern-thresholds-comparison",
         "shor-chart-comparison",
-        "cat-erratum-comparison"
+        "cat-erratum-comparison",
+        "klz-thresholds-comparison"
       ],
       "relations": [
         {
@@ -16925,7 +16981,12 @@
         "broadband-spectra-comparison",
         "shor-chart-comparison",
         "cat-erratum-comparison",
-        "bk-mesh-comparison"
+        "bk-mesh-comparison",
+        "bose-spin-chain-comparison",
+        "adesso-optimal-teleportation-comparison",
+        "sorensen-molmer-gate-comparison",
+        "klz-thresholds-comparison",
+        "christandl-perfect-transfer-comparison"
       ],
       "relations": [
         {
@@ -22870,7 +22931,10 @@
         "neutral-bath-comparison",
         "broadband-journal-comparison",
         "broadband-spectra-comparison",
-        "bk-mesh-comparison"
+        "bk-mesh-comparison",
+        "bose-spin-chain-comparison",
+        "adesso-optimal-teleportation-comparison",
+        "christandl-perfect-transfer-comparison"
       ],
       "relations": [
         {
@@ -23962,7 +24026,8 @@
         "broadband-joint-comparison",
         "broadband-journal-comparison",
         "broadband-spectra-comparison",
-        "bk-mesh-comparison"
+        "bk-mesh-comparison",
+        "adesso-optimal-teleportation-comparison"
       ],
       "relations": [
         {

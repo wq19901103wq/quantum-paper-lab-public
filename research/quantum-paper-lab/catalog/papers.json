@@ -6716,6 +6716,283 @@
         "observed_metrics": "28/28 项矩阵一致，ε0=2.73894e-5；无存储时 A=22,701，ε0=4.18657e-5。",
         "remaining_differences": "退极化噪声加权矩阵与 |A_{π/4}> 制备矩阵 β_ij 未复现。"
       }
+    },
+    {
+      "id": "doi:10.1103/PhysRevLett.91.207901",
+      "title": "Quantum Communication Through an Unmodulated Spin Chain",
+      "authors": [
+        "Sougato Bose"
+      ],
+      "paper_url": "https://doi.org/10.1103/PhysRevLett.91.207901",
+      "reading_url": "https://arxiv.org/abs/quant-ph/0212041",
+      "reading_version": "Physical Review Letters 91, 207901 (2003)；arXiv:quant-ph/0212041v2",
+      "direction": "control",
+      "platform": "一维铁磁海森堡自旋链、单激发量子行走与 DCT/Bessel 解析传播",
+      "role": "method",
+      "collection_status": "reference",
+      "reading_scope": "fulltext",
+      "implementation_status": "reproduced",
+      "paper_reproduced": true,
+      "code": [
+        {
+          "project_id": "scipy",
+          "relationship": "tool",
+          "reason": "用 SciPy 线性代数、特殊函数与优化器精确复算解析模型。",
+          "source_url": "https://github.com/scipy/scipy",
+          "code_url": "https://github.com/scipy/scipy"
+        }
+      ],
+      "author_code_status": "not_confirmed",
+      "reusable_part": "复用单激发谱分解、DCT 正交基完备性检验与 MATLAB EPS 矢量柱/曲线提取。",
+      "missing_conditions": "无。原文公式与主要定量结果齐全。",
+      "comparison_notes": "79 个保真度柱最大绝对差 4.57e-4，320 个纠缠顶点最大绝对差 7.87e-4；N=80 保真度 0.687688（>2/3），纠缠 0.458125；四环 |f|=1。 详见 directions/control/BOSE_SPIN_CHAIN_COMPARISON.md。",
+      "sources": [
+        {
+          "id": "arxiv-quant-ph-0212041v2",
+          "type": "preprint-source",
+          "url": "https://arxiv.org/src/quant-ph/0212041",
+          "version": "Physical Review Letters 91, 207901 (2003)；arXiv:quant-ph/0212041v2",
+          "location": "式 (fid)–(dct)、式 (line) 后渐近式、图 2 及 QTransplot1rfinal.eps。"
+        }
+      ],
+      "document_ids": [
+        "bose-spin-chain-comparison"
+      ],
+      "experiments": [
+        "control-bose-spin-chain"
+      ],
+      "implementation_summary": "完整复现。79 个保真度柱最大绝对差 4.57e-4，320 个纠缠顶点最大绝对差 7.87e-4；N=80 保真度 0.687688（>2/3），纠缠 0.458125；四环 |f|=1。",
+      "reproduction_validation": {
+        "paper_version": "Physical Review Letters 91, 207901 (2003)；arXiv:quant-ph/0212041v2",
+        "data_split": "固定解析模型与精确矩阵演化，无训练、抽样或选模。",
+        "protocol": "详见 directions/control/results/bose-spin-chain-20261219/protocol.md。",
+        "reported_metrics": "图 2（N=2..80）最大保真度柱、最大共享纠缠曲线，N=2,4,8,80 的数值结论，四自旋环完美传态与 Airy 渐近式。",
+        "observed_metrics": "79 个保真度柱最大绝对差 4.57e-4，320 个纠缠顶点最大绝对差 7.87e-4；N=80 保真度 0.687688（>2/3），纠缠 0.458125；四环 |f|=1。",
+        "remaining_differences": "仅 MATLAB 整数 EPS 坐标舍入差异；图 3 的 t0 依赖作者离散网格选点，原文式 (line) 贝塞尔级数印刷缺相位因子，单列说明。"
+      }
+    },
+    {
+      "id": "doi:10.1103/PhysRevLett.95.150503",
+      "title": "Equivalence between Entanglement and the Optimal Fidelity of Continuous Variable Teleportation",
+      "authors": [
+        "Gerardo Adesso",
+        "Fabrizio Illuminati"
+      ],
+      "paper_url": "https://doi.org/10.1103/PhysRevLett.95.150503",
+      "reading_url": "https://arxiv.org/abs/quant-ph/0412125",
+      "reading_version": "Physical Review Letters 95, 150503 (2005)；arXiv:quant-ph/0412125v4",
+      "direction": "control",
+      "platform": "连续变量高斯纠缠资源、分束器网络与相干态传态",
+      "role": "method",
+      "collection_status": "reference",
+      "reading_scope": "fulltext",
+      "implementation_status": "reproduced",
+      "paper_reproduced": true,
+      "code": [
+        {
+          "project_id": "scipy",
+          "relationship": "tool",
+          "reason": "用 SciPy 线性代数、特殊函数与优化器精确复算解析模型。",
+          "source_url": "https://github.com/scipy/scipy",
+          "code_url": "https://github.com/scipy/scipy"
+        }
+      ],
+      "author_code_status": "not_confirmed",
+      "reusable_part": "复用高斯正交分量传播、PPT 辛本征值公式与 PScript 矢量曲线提取。",
+      "missing_conditions": "无。原文公式与主要定量结果齐全。",
+      "comparison_notes": "主图 152 个顶点最大绝对差 2.05e-3，插图 30 个顶点最大绝对差 9.63e-4；最优增益误差 0，E_F 恒等式误差 <=1.71e-13。 详见 directions/control/ADESSO_OPTIMAL_TELEPORTATION_COMPARISON.md。",
+      "sources": [
+        {
+          "id": "arxiv-quant-ph-0412125",
+          "type": "preprint-source",
+          "url": "https://arxiv.org/src/quant-ph/0412125",
+          "version": "Physical Review Letters 95, 150503 (2005)；arXiv:quant-ph/0412125v4",
+          "location": "式 (eta)–(et)、图 1 及 finopt.eps。"
+        }
+      ],
+      "document_ids": [
+        "adesso-optimal-teleportation-comparison"
+      ],
+      "experiments": [
+        "control-adesso-optimal-teleportation"
+      ],
+      "implementation_summary": "完整复现。主图 152 个顶点最大绝对差 2.05e-3，插图 30 个顶点最大绝对差 9.63e-4；最优增益误差 0，E_F 恒等式误差 <=1.71e-13。",
+      "reproduction_validation": {
+        "paper_version": "Physical Review Letters 95, 150503 (2005)；arXiv:quant-ph/0412125v4",
+        "data_split": "固定解析模型与精确矩阵演化，无训练、抽样或选模。",
+        "protocol": "详见 directions/control/results/adesso-optimal-teleportation-20261219/protocol.md。",
+        "reported_metrics": "图 1 主图 N=2,3,4,8,20,50 最优保真度曲线，N=3 插图最优实线，以及 E_F、f(eta)、E_T、E_tau 的解析关系。",
+        "observed_metrics": "主图 152 个顶点最大绝对差 2.05e-3，插图 30 个顶点最大绝对差 9.63e-4；最优增益误差 0，E_F 恒等式误差 <=1.71e-13。",
+        "remaining_differences": "仅 PScript 整数坐标舍入差异；源包 TeX 式 (dopt) 字面渐近行为与式 (fidn) 的极限差异单列说明。"
+      }
+    },
+    {
+      "id": "doi:10.1103/PhysRevA.62.022311",
+      "title": "Entanglement and quantum computation with ions in thermal motion",
+      "authors": [
+        "Anders Sorensen",
+        "Klaus Molmer"
+      ],
+      "paper_url": "https://doi.org/10.1103/PhysRevA.62.022311",
+      "reading_url": "https://arxiv.org/abs/quant-ph/0002024",
+      "reading_version": "Physical Review A 62, 022311 (2000)；arXiv:quant-ph/0002024",
+      "direction": "control",
+      "platform": "囚禁离子双色光场、Lamb-Dicke 相空间闭合轨道与热振动模",
+      "role": "method",
+      "collection_status": "reference",
+      "reading_scope": "fulltext",
+      "implementation_status": "reproduced",
+      "paper_reproduced": true,
+      "code": [
+        {
+          "project_id": "scipy",
+          "relationship": "tool",
+          "reason": "用 SciPy 线性代数、特殊函数与优化器精确复算解析模型。",
+          "source_url": "https://github.com/scipy/scipy",
+          "code_url": "https://github.com/scipy/scipy"
+        }
+      ],
+      "author_code_status": "not_confirmed",
+      "reusable_part": "复用相空间闭合轨道解析式、Laguerre 热态平均与 gnuplot EPS 相对坐标折线提取。",
+      "missing_conditions": "无。原文公式与主要定量结果齐全。",
+      "comparison_notes": "图 5(a) 385 点最大绝对差 3.27e-3；图 7 317 点 RMSE 0.0128、峰值 0.92314；表 I 9/9 一致；K=2 理想快门保真度 1.0。 详见 directions/control/SORENSEN_MOLMER_GATE_COMPARISON.md。",
+      "sources": [
+        {
+          "id": "arxiv-quant-ph-0002024",
+          "type": "preprint-source",
+          "url": "https://arxiv.org/src/quant-ph/0002024",
+          "version": "Physical Review A 62, 022311 (2000)；arXiv:quant-ph/0002024",
+          "location": "式 (fga)–(density)、式 (tid)、表 I、式 (fidelld)–(fidheatmany)、图 5(a) ours.eps 与图 7 ld.eps。"
+        }
+      ],
+      "document_ids": [
+        "sorensen-molmer-gate-comparison"
+      ],
+      "experiments": [
+        "control-sorensen-molmer-gate"
+      ],
+      "implementation_summary": "完整复现。图 5(a) 385 点最大绝对差 3.27e-3；图 7 317 点 RMSE 0.0128、峰值 0.92314；表 I 9/9 一致；K=2 理想快门保真度 1.0。",
+      "reproduction_validation": {
+        "paper_version": "Physical Review A 62, 022311 (2000)；arXiv:quant-ph/0002024",
+        "data_split": "固定解析模型与精确矩阵演化，无训练、抽样或选模。",
+        "protocol": "详见 directions/control/results/sorensen-molmer-gate-20261219/protocol.md。",
+        "reported_metrics": "图 5(a) 弱场区四密度矩阵曲线，图 7 非 Lamb-Dicke 保真度曲线（峰值 0.92），表 I 门时间与式 (fidheat2) 加热公式。",
+        "observed_metrics": "图 5(a) 385 点最大绝对差 3.27e-3；图 7 317 点 RMSE 0.0128、峰值 0.92314；表 I 9/9 一致；K=2 理想快门保真度 1.0。",
+        "remaining_differences": "图 5(a) 与图 7 为 gnuplot 整数坐标舍入量级；图 5(b) 强场快门的非 Lamb-Dicke 高阶修正未纳入通过判据。"
+      }
+    },
+    {
+      "id": "doi:10.1098/rspa.1998.0166",
+      "title": "Resilient quantum computation: error models and thresholds",
+      "authors": [
+        "Emanuel Knill",
+        "Raymond Laflamme",
+        "Wojciech H. Zurek"
+      ],
+      "paper_url": "https://doi.org/10.1098/rspa.1998.0166",
+      "reading_url": "https://arxiv.org/abs/quant-ph/9702058",
+      "reading_version": "Proceedings of the Royal Society A 454, 365–384 (1998)；arXiv:quant-ph/9702058",
+      "direction": "qec",
+      "platform": "七比特 Steane 码级联容错、|pi/8> 态制备与最小故障集计数",
+      "role": "method",
+      "collection_status": "reference",
+      "reading_scope": "fulltext",
+      "implementation_status": "reproduced",
+      "paper_reproduced": true,
+      "code": [
+        {
+          "project_id": "scipy",
+          "relationship": "tool",
+          "reason": "用 SciPy 线性代数、特殊函数与优化器精确复算解析模型。",
+          "source_url": "https://github.com/scipy/scipy",
+          "code_url": "https://github.com/scipy/scipy"
+        }
+      ],
+      "author_code_status": "not_confirmed",
+      "reusable_part": "复用级联码位置组合计数与 Pauli/Clifford 共轭矩阵检验。",
+      "missing_conditions": "无。原文公式与主要定量结果齐全。",
+      "comparison_notes": "17/17 宏精确一致；四类阈值精确值为 2.96564, 1.34551, 2.17248, 0.85731e-6，按原文两位有效数字 4/4 吻合。 详见 directions/qec/KLZ_THRESHOLDS_COMPARISON.md。",
+      "sources": [
+        {
+          "id": "arxiv-quant-ph-9702058",
+          "type": "preprint-source",
+          "url": "https://arxiv.org/src/quant-ph/9702058",
+          "version": "Proceedings of the Royal Society A 454, 365–384 (1998)；arXiv:quant-ph/9702058",
+          "location": "TeX 前导宏定义、第 IV–V 节阈值与开销公式、表 2。"
+        }
+      ],
+      "document_ids": [
+        "klz-thresholds-comparison"
+      ],
+      "experiments": [
+        "qec-klz-thresholds"
+      ],
+      "implementation_summary": "完整复现。17/17 宏精确一致；四类阈值精确值为 2.96564, 1.34551, 2.17248, 0.85731e-6，按原文两位有效数字 4/4 吻合。",
+      "reproduction_validation": {
+        "paper_version": "Proceedings of the Royal Society A 454, 365–384 (1998)；arXiv:quant-ph/9702058",
+        "data_split": "固定解析模型与精确矩阵演化，无训练、抽样或选模。",
+        "protocol": "详见 directions/qec/results/klz-thresholds-20261219/protocol.md。",
+        "reported_metrics": "17 个 TeX 计数宏，双比特门阈值 3.0/1.3e-6，|pi/8> 阈值 2.2/0.9e-6，以及表 2 共轭关系。",
+        "observed_metrics": "17/17 宏精确一致；四类阈值精确值为 2.96564, 1.34551, 2.17248, 0.85731e-6，按原文两位有效数字 4/4 吻合。",
+        "remaining_differences": "表 2 中 NSi 与 (S⊗I)N2 两条恒等式与矩阵表示相差负号（印刷符号笔误），如实保留；原文无数值仿真曲线。"
+      }
+    },
+    {
+      "id": "doi:10.1103/PhysRevLett.92.187902",
+      "title": "Perfect state transfer in quantum spin networks",
+      "authors": [
+        "Matthias Christandl",
+        "Nilanjana Datta",
+        "Artur Ekert",
+        "Andrew J. Landahl"
+      ],
+      "paper_url": "https://doi.org/10.1103/PhysRevLett.92.187902",
+      "reading_url": "https://arxiv.org/abs/quant-ph/0309131",
+      "reading_version": "Physical Review Letters 92, 187902 (2004)；arXiv:quant-ph/0309131v2",
+      "direction": "control",
+      "platform": "XX 自旋网络、超立方体笛卡尔积、工程化耦合链与海森堡局域磁场补偿",
+      "role": "method",
+      "collection_status": "reference",
+      "reading_scope": "fulltext",
+      "implementation_status": "reproduced",
+      "paper_reproduced": true,
+      "code": [
+        {
+          "project_id": "scipy",
+          "relationship": "tool",
+          "reason": "用 SciPy 线性代数、特殊函数与优化器精确复算解析模型。",
+          "source_url": "https://github.com/scipy/scipy",
+          "code_url": "https://github.com/scipy/scipy"
+        }
+      ],
+      "author_code_status": "not_confirmed",
+      "reusable_part": "复用单激发邻接矩阵谱分解、笛卡尔积与列投影构造。",
+      "missing_conditions": "无。原文公式与主要定量结果齐全。",
+      "comparison_notes": "均匀链 N=4..12 最大概率均严格小于 1（N=4 为 0.999915）；超立方体 d=1..6、工程化链 N=2..40、列投影与海森堡等价误差均 <1e-11。 详见 directions/control/CHRISTANDL_PERFECT_TRANSFER_COMPARISON.md。",
+      "sources": [
+        {
+          "id": "arxiv-quant-ph-0309131v2",
+          "type": "preprint-source",
+          "url": "https://arxiv.org/src/quant-ph/0309131",
+          "version": "Physical Review Letters 92, 187902 (2004)；arXiv:quant-ph/0309131v2",
+          "location": "式 (eq:eigstates)–(eq:transferamplitude)、式 (eq:heisenberg2)、图 1。"
+        }
+      ],
+      "document_ids": [
+        "christandl-perfect-transfer-comparison"
+      ],
+      "experiments": [
+        "control-christandl-perfect-transfer"
+      ],
+      "implementation_summary": "完整复现。均匀链 N=4..12 最大概率均严格小于 1（N=4 为 0.999915）；超立方体 d=1..6、工程化链 N=2..40、列投影与海森堡等价误差均 <1e-11。",
+      "reproduction_validation": {
+        "paper_version": "Physical Review Letters 92, 187902 (2004)；arXiv:quant-ph/0309131v2",
+        "data_split": "固定解析模型与精确矩阵演化，无训练、抽样或选模。",
+        "protocol": "详见 directions/control/results/christandl-perfect-transfer-20261219/protocol.md。",
+        "reported_metrics": "均匀链仅 N=2,3 完美传态；超立方体在 t=pi/2 与 t=pi/sqrt(2) 完美传态且距离 2log3 N；工程化链 F(t)=[-i sin(lambda t/2)]^(N-1)。",
+        "observed_metrics": "均匀链 N=4..12 最大概率均严格小于 1（N=4 为 0.999915）；超立方体 d=1..6、工程化链 N=2..40、列投影与海森堡等价误差均 <1e-11。",
+        "remaining_differences": "无；原文仅有 LaTeX 示意图，无外部数据曲线，全部定量结论均经矩阵演化核对。"
+      }
     }
   ]
 }

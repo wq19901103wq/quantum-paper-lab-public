@@ -4842,6 +4842,41 @@
       "environment": ".venv-rl",
       "script": "scripts/run_tetris_transport.py",
       "scope": "复用已归档 Tetris 计划，分析连续间距、多余原子阻挡与运动段时间"
+    },
+    {
+      "id": "control-bose-spin-chain",
+      "direction": "control",
+      "environment": ".venv",
+      "script": "scripts/bose_spin_chain.py",
+      "scope": "复算 Bose 未调制自旋链在 t0∈[0,4000/J] 内的最大传态保真度与共享纠缠，对照图 2 的 79 个柱状值和 320 个曲线顶点，并核对解析极限。"
+    },
+    {
+      "id": "control-adesso-optimal-teleportation",
+      "direction": "control",
+      "environment": ".venv",
+      "script": "scripts/adesso_optimal_teleportation.py",
+      "scope": "复算 Adesso 与 Illuminati 的最优传态保真度公式，对照图 1 主图 6 条曲线、N=3 插图及纠缠形成度与传态纠缠的解析关系。"
+    },
+    {
+      "id": "control-sorensen-molmer-gate",
+      "direction": "control",
+      "environment": ".venv",
+      "script": "scripts/sorensen_molmer_gate.py",
+      "scope": "复算 Sørensen 与 Mølmer 的双色场离子纠缠门密度矩阵、快门条件、表 I 门时间与 Lamb-Dicke/加热保真度公式，对照图 5(a) 与图 7 矢量曲线。"
+    },
+    {
+      "id": "qec-klz-thresholds",
+      "direction": "qec",
+      "environment": ".venv",
+      "script": "scripts/klz_thresholds.py",
+      "scope": "从线路位置计数重算 KLZ 的 17 个最小故障集宏、四类阈值、渐近开销界及表 2 的 9 条共轭恒等式。"
+    },
+    {
+      "id": "control-christandl-perfect-transfer",
+      "direction": "control",
+      "environment": ".venv",
+      "script": "scripts/christandl_perfect_transfer.py",
+      "scope": "精确对角化单激发哈密顿量，核对 Christandl 等关于均匀链、超立方体、工程化链及海森堡补偿磁场的完美传态结论。"
     }
   ]
 }

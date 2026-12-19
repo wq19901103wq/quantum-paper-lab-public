@@ -1,0 +1,52 @@
+{
+  "experiment": {
+    "id": "qec-klz-thresholds",
+    "direction": "qec",
+    "environment": ".venv",
+    "script": "scripts/klz_thresholds.py",
+    "scope": "从线路位置计数重算 KLZ 的 17 个最小故障集宏、四类阈值、渐近开销界及表 2 的 9 条共轭恒等式。"
+  },
+  "date": "2026-12-19",
+  "status": "passed",
+  "status_scope": "execution",
+  "exit_code": 0,
+  "paper_id": "doi:10.1098/rspa.1998.0166",
+  "paper_reproduced": true,
+  "scope": "从线路位置计数重算 KLZ 的 17 个最小故障集宏、四类阈值、渐近开销界及表 2 的 9 条共轭恒等式。",
+  "result": "17/17 宏精确一致；四类阈值精确值为 2.96564, 1.34551, 2.17248, 0.85731e-6，按原文两位有效数字 4/4 吻合。",
+  "limitations": "表 2 中 NSi 与 (S⊗I)N2 两条恒等式与矩阵表示相差负号（印刷符号笔误），如实保留；原文无数值仿真曲线。",
+  "python": "3.11.15",
+  "dependencies": "NumPy 1.26.4, SciPy 1.12.0, Matplotlib 3.7.2.",
+  "command": [
+    ".venv/bin/python",
+    "-B",
+    "scripts/klz_thresholds.py",
+    "--output",
+    "results/klz-thresholds-20261219/metrics.json",
+    "--plot"
+  ],
+  "test_command": [
+    ".venv/bin/python",
+    "-B",
+    "-m",
+    "unittest",
+    "discover",
+    "-s",
+    "tests",
+    "-p",
+    "test_klz_thresholds.py"
+  ],
+  "reproduction_guide": "KLZ_THRESHOLDS_COMPARISON.md",
+  "sha256": {
+    "scripts/klz_thresholds.py": "858c391f2c02e9a822b762fe7ee27b1dbb1b9df94384a30def7d66fee9017cbd",
+    "tests/test_klz_thresholds.py": "a1d0fcb782d507913e9a06781b097149de3d5a39e7bddbcf4bbd1b20d8c1b2fc",
+    "results/klz-thresholds-20261219/protocol.md": "1e8598dc1116d896494f3a55bb6b462824a412dc18ae2497e833f478be00df8c",
+    "results/klz-thresholds-20261219/metrics.json": "d8c341c9c9cddd758673fa2758c229e6a29f97ed4c40ae29cc5bae8356909030",
+    "results/klz-thresholds-20261219/comparison.csv": "ee602a35ba70efce61d84a76835088fa20d4646de013c89e46af12d5176d7c48",
+    "results/klz-thresholds-20261219/comparison.png": "516518e0b7dbef7b9e1ec3d55447b7d0d77e40a00544583c5018b2f948a45412"
+  },
+  "result_kind": "simulation",
+  "sources_sha256": {
+    "9702058.tar.gz": "2cce137964d05b901e77f2a24f37ef5df095cf004b66f5064de6864704b3ed1c"
+  }
+}

@@ -2020,3 +2020,26 @@ van Loock 图 5、6 同档共用一个泵浦。先分别算两个阈值区间可
 **AGP 阈值枚举。** dvips 生成的 XY-pic EPS 可直接按纵坐标还原 7 条量子线，按横坐标还原时间步。Steane 编码器的 18 个位置是 7 个制备（第 5 比特延迟一步）、9 个 CNOT 和 2 个等待；漏掉延迟制备或把验证 CNOT 放到编码器循环外，会使每个 1-EC 从 142 个位置错成 97 或 121 个。对抗性噪声下，同一前级 1-EC 内的故障对按原文直接判为良性；验证辅助块是否通过取决于综合征与逻辑本征值是否同时正确。利用 CSS 电路 X、Z 分量独立传播，先预计算单故障的 7 元组效应，再用异或组合两故障，可在数秒内精确枚举 575 个位置的全部 165,025 对，得到与原文完全一致的 35,235（无存储时 22,701）。退极化加权枚举还需核对制备/测量故障的 Pauli 权重约定，暂保留部分复现。
 
 **多部位传态曲线标定。** Mathematica EPS 的边框左下角不一定是第一个刻度值。van Loock 与 Braunstein 图 1 的纵轴 0.4 刻度在 y=77.971 pt，而底边框在 y=73.3961 pt；若误把边框当 0.4，所有曲线会出现约 +0.0082 的系统偏差。按相邻两个主刻度线标定后，两图 12 条曲线 357 个顶点全部在 $1.15\times10^{-5}$ 内吻合。 [AGP 判据](../directions/qec/results/agp-threshold-20261219/protocol.md) · [多部位传态判据](../directions/control/results/multipartite-cv-20261219/protocol.md)
+
+## 解析模型与矢量图源文件复算（2026-12-20）
+
+本轮由单一助手独立完成五篇完整复现：[Bose 自旋链传态](../directions/control/BOSE_SPIN_CHAIN_COMPARISON.md)、[Adesso 与 Illuminati 最优传态](../directions/control/ADESSO_OPTIMAL_TELEPORTATION_COMPARISON.md)、[Sørensen 与 Mølmer 离子纠缠门](../directions/control/SORENSEN_MOLMER_GATE_COMPARISON.md)、[KLZ 级联容错阈值](../directions/qec/KLZ_THRESHOLDS_COMPARISON.md)与[Christandl 等完美传态](../directions/control/CHRISTANDL_PERFECT_TRANSFER_COMPARISON.md)。有效做法与已确认错误如下。
+
+### 先核对源包 TeX 的边界条件与本征矢，再写谱分解
+
+- **Bose 自旋链**：单激发本征矢为 $\cos[\frac{\pi}{2N}(m-1)(2j-1)]$（反射端点边界），不是 Dirichlet 开链的 $\sin[\pi m j/(N+1)]$。初稿把 $(2j-1)$ 误写为 $2(j-1)$，导致 $t=0$ 时 $N=2$ 振幅错为 1；用 DCT 基的正交完备性 $\sum_m|\tilde m\rangle\langle\tilde m|=I$ 和 $f(0)=\delta_{N,1}$ 立即定位。全局时间搜索先用网格取候选峰，再用 Brent 局部细化，79 个保真度柱与 320 个纠缠顶点最大差分别为 $4.57\times10^{-4}$ 和 $7.87\times10^{-4}$。
+- **印刷贝塞尔级数与矩阵迹的核对**：Bose 原文式 (line) 的 $(-1)^k(J_{N+Nk}+iJ'_{N+Nk})$ 缺 Jacobi–Anger 展开的 $(-i)^{N+Nk}$ 相位，不能用来替代精确 DCT；Adesso 与 Illuminati 源包 TeX 式 (dopt) 字面上的 $\bar r+\dots$ 在 $\bar r\to\infty$ 时使单臂压缩趋于有限值，与原图直接绘制的式 (fidn) 极限不一致。遇到闭式公式内部不自洽时，以原图直接绘制的公式和可独立验证的驻点条件为准，把印刷差异单列。
+
+### 用 numpy eigh 传播时，行/列指标不能混用
+
+- **Christandl 完美传态**：`eigh(H)` 返回的 `v[:, k]` 是第 $k$ 个本征矢，而位点 $j$ 在各本征态上的振幅是 `v[j, :]`。初稿把 `v[:, -1] * v[:, 0]`（最高与最低本征矢的逐元乘积）当成两端点跃迁振幅，使 $d\ge3$ 的超立方体概率错为 $0.25$；改为 `exp(-1j*w*t) @ (v[N-1, :] * v[0, :])` 后，$d=1..6$ 全部在 $10^{-12}$ 内达到完美传态。海森堡模型加局域磁场 $B_n$ 时，单激发对角元为 $2B_j-J_{j-1}-J_j$，代入后化为常数整体平移，保真度与 XX 模型严格一致。
+
+### gnuplot 与 PScript EPS 的整数坐标提取
+
+- **Sørensen 与 Mølmer 离子门**：gnuplot 3.7 EPS 用 `M`（绝对移动）、`L`（绝对连线）、`V`（相对连线）记录折线，图 5(a) 按 `M/V` 还原 4 条曲线（385 个抽样点最大差 $3.27\times10^{-3}$），图 7 的 317 点曲线 RMSE 为 $0.0128$，峰值 $0.92314$（原文约 $0.92$）。注意 `two_ion_density` 与 `lamb_dicke_fidelity` 对标量和数组输入要分别处理广播维度，避免 `(n_states,)` 与 `(n_times,)` 直接相乘报错。
+- **Adesso 与 Illuminati 最优传态**：PScript_WinNT_Incr 用 `N x0 y0 M x1 y1 I ... K` 画实线，虚线/点线则被拆成大量短 `I` 段，需按面板包围盒过滤坐标轴刻度后合并。主图 152 顶点最大差 $2.05\times10^{-3}$，插图实线 30 点最大差 $9.63\times10^{-4}$。
+
+### 复算解析计数论文时，保留原文印刷符号差异
+
+- **KLZ 级联阈值**：从 $\mathit{ooo}=19,\mathit{mmm}=10$ 逐级组合，17 个 TeX 宏全部整数精确一致；四类阈值 $2.965643,1.345506,2.172477,0.857309\times10^{-6}$ 按原文两位有效数字显示为 $3.0,1.3,2.2,0.9\times10^{-6}$。开销例 $n=10^6,q=10^{-6},fp=10^{-3}$ 要求 $2^h>4$，故最小级数 $h=3$（若误取 $q=10^{-3}$ 则只需 $h=2$）。表 2 共轭检验中，`NSi = -i SiN`（少印了负号）和 `(S⊗I)N2 = -N2(S⊗I)`（$Z$ 与控制位本就对易）两处与矩阵不符，如实记录而不改算符定义。
+- **完整复现与部分复现的边界**：优先选择模型、参数和主结果自洽且带矢量图源文件的论文；对 AGP 退极化矩阵这类依赖作者未公开权重细节的部分，保持部分复现，不用硬凑权重凑满 5 篇。

@@ -11216,6 +11216,38 @@ The final native ancilla reset cannot affect any later observable.
 
 
 
+## [klz_thresholds.py](scripts/klz_thresholds.py)
+
+Knill, Laflamme & Zurek (Proc. R. Soc. A 454, 365, 1998): threshold counts and overhead.
+
+### `compute_counts()`
+
+Recompute every macro in the TeX preamble from the network location counts.
+
+### `min_levels(n, q, fp)`
+
+Smallest integer h >= 1 with n*(fp)^(2^h) < q (strict inequality).
+
+### `overhead_bound(n, q, fp, log2K=10.0)`
+
+Asymptotic bound K^h > (log_2(n/q)/log_2(1/(fp)))^(log_2 K).
+
+### `check_conjugation()`
+
+Check the 9 identities in Table 2 up to global phase; report exact sign/phase.
+
+### `write_table(path, rows)`
+
+
+
+### `run(output)`
+
+
+
+### `plot(path)`
+
+
+
 ## [lahiri_automorphisms.py](scripts/lahiri_automorphisms.py)
 
 Fixed-basis gross-code affine automorphisms; Python standard library only.
@@ -16350,10 +16382,6 @@ Condition on training. One ideal draw per d, including when taking B minus A.
 
 
 ### `supplemental(folder)`
-
-
-
-### `has_snapshots(root)`
 
 
 

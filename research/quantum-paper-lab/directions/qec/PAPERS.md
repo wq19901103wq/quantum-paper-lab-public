@@ -1,11 +1,11 @@
 # 纠错与神经解码：逐篇实现状态
 
-360 项运行记录；完整复现 8 篇。共享基线运行不代表论文方法已实现。
+361 项运行记录；完整复现 9 篇。共享基线运行不代表论文方法已实现。
 
 ![纠错与神经解码的论文任务与评测路径](figures/papers.svg)
 
 由总仓库 scripts/render_catalog.py 生成；修改 catalog/papers.json 后重新生成。
-清单 SHA256：`2c0e0306f9dbfa143cb3bdad5c93095665bd4adfd043d830b249b29e1424b80c`
+清单 SHA256：`9422a53a11eb5c6a7ef0b43f13a3eaa3b8d7846addd6060a8d290e7238f7b943`
 
 ## Learning high-accuracy error decoding for quantum processors
 
@@ -1053,3 +1053,29 @@
 来源与版本：
 
 - [arXiv:quant-ph/0504218v3 (2005-10-21)；QIC 6, 97–165 (2006)](https://arxiv.org/pdf/quant-ph/0504218)：第 IV B 节式 (better-threshold)、第 V C 节矩阵 α_ij、β_ij 与阈值 2.739e-5，图 4–8 EPS。
+
+## Resilient quantum computation: error models and thresholds
+
+[论文](https://doi.org/10.1098/rspa.1998.0166) · `doi:10.1098/rspa.1998.0166`
+
+平台：七比特 Steane 码级联容错、|pi/8> 态制备与最小故障集计数。材料：全文。收录：参考库。角色：method。
+
+当前状态：**论文复现已核对**。完整复现。17/17 宏精确一致；四类阈值精确值为 2.96564, 1.34551, 2.17248, 0.85731e-6，按原文两位有效数字 4/4 吻合。
+
+运行记录：
+
+- [Resilient quantum computation: error models and thresholds 的主要定量结果能复现吗？](results/klz-thresholds-20261219/metrics.json)：17/17 宏精确一致；四类阈值精确值为 2.96564, 1.34551, 2.17248, 0.85731e-6，按原文两位有效数字 4/4 吻合。 限制：表 2 中 NSi 与 (S⊗I)N2 两条恒等式与矩阵表示相差负号（印刷符号笔误），如实保留；原文无数值仿真曲线。
+
+可复用源码：
+
+- [SciPy](https://github.com/scipy/scipy)（可借用工具；许可：BSD-3-Clause）：用 SciPy 线性代数、特殊函数与优化器精确复算解析模型。
+
+可实现部分：复用级联码位置组合计数与 Pauli/Clifford 共轭矩阵检验。
+
+缺少的条件：无。原文公式与主要定量结果齐全。
+
+比较方式与限制：17/17 宏精确一致；四类阈值精确值为 2.96564, 1.34551, 2.17248, 0.85731e-6，按原文两位有效数字 4/4 吻合。 详见 directions/qec/KLZ_THRESHOLDS_COMPARISON.md。
+
+来源与版本：
+
+- [Proceedings of the Royal Society A 454, 365–384 (1998)；arXiv:quant-ph/9702058](https://arxiv.org/src/quant-ph/9702058)：TeX 前导宏定义、第 IV–V 节阈值与开销公式、表 2。

@@ -1,0 +1,53 @@
+{
+  "experiment": {
+    "id": "control-adesso-optimal-teleportation",
+    "direction": "control",
+    "environment": ".venv",
+    "script": "scripts/adesso_optimal_teleportation.py",
+    "scope": "复算 Adesso 与 Illuminati 的最优传态保真度公式，对照图 1 主图 6 条曲线、N=3 插图及纠缠形成度与传态纠缠的解析关系。"
+  },
+  "date": "2026-12-19",
+  "status": "passed",
+  "status_scope": "execution",
+  "exit_code": 0,
+  "paper_id": "doi:10.1103/PhysRevLett.95.150503",
+  "paper_reproduced": true,
+  "scope": "复算 Adesso 与 Illuminati 的最优传态保真度公式，对照图 1 主图 6 条曲线、N=3 插图及纠缠形成度与传态纠缠的解析关系。",
+  "result": "主图 152 个顶点最大绝对差 2.05e-3，插图 30 个顶点最大绝对差 9.63e-4；最优增益误差 0，E_F 恒等式误差 <=1.71e-13。",
+  "limitations": "仅 PScript 整数坐标舍入差异；源包 TeX 式 (dopt) 字面渐近行为与式 (fidn) 的极限差异单列说明。",
+  "python": "3.11.15",
+  "dependencies": "NumPy 1.26.4, SciPy 1.12.0, Matplotlib 3.7.2.",
+  "command": [
+    ".venv/bin/python",
+    "-B",
+    "scripts/adesso_optimal_teleportation.py",
+    "--output",
+    "results/adesso-optimal-teleportation-20261219/metrics.json",
+    "--plot"
+  ],
+  "test_command": [
+    ".venv/bin/python",
+    "-B",
+    "-m",
+    "unittest",
+    "discover",
+    "-s",
+    "tests",
+    "-p",
+    "test_adesso_optimal_teleportation.py"
+  ],
+  "reproduction_guide": "ADESSO_OPTIMAL_TELEPORTATION_COMPARISON.md",
+  "sha256": {
+    "scripts/adesso_optimal_teleportation.py": "006a17f472ddbd262899b0e70a832281d22fa4347ed62ae3bb82ac6d09eefd71",
+    "tests/test_adesso_optimal_teleportation.py": "0be18f1ec0b59b002969502cd4848bb413140ece459c87fbbfcc5792b0873563",
+    "results/adesso-optimal-teleportation-20261219/protocol.md": "afbc9e55b2ef37964df20e088efff076a50dae4cb6714d9a8b161028fbd0ff09",
+    "results/adesso-optimal-teleportation-20261219/metrics.json": "6280e74dc6e7af4c0ff8ed6ac45c5423baf18b32f85b814b122e8f855d10c654",
+    "results/adesso-optimal-teleportation-20261219/comparison.csv": "b83d1a4b28dafdbed3f7b4dde4d99abea32aa18b6694d0c312dc586865c64de2",
+    "results/adesso-optimal-teleportation-20261219/comparison.png": "e29b51f720b9bd59007ac897b48ea99a7e554231d5a19ddf1155a3b1a12a65f5",
+    "results/adesso-optimal-teleportation-20261219/reference.csv": "647fa935abaf80c657e49ef6dfc62b3ab8fb90457d44db38083c273891cf9e39"
+  },
+  "result_kind": "simulation",
+  "sources_sha256": {
+    "0412125.tar.gz": "72d71b53c8bf193363f27c2d2abfcc79f4fca3c0092aed98990da5a044a7a0f5"
+  }
+}

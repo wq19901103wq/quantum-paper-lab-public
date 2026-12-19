@@ -1,6 +1,8 @@
 # 论文仿真累计进度
 
-截至 2026-12-19 23:36（北京时间），五个方向共登记 **74 篇**，其中 **46 篇已有仿真成果**。累计完整复现 13 篇，部分复现 33 篇。下表按[当前状态](AGENT_GUIDE.md#论文复现进度分类)只归类一次。当前没有正在运行的仿真。
+截至 2026-12-20 00:16（北京时间），五个方向共登记 **79 篇**，其中 **51 篇已有仿真成果**。累计完整复现 18 篇，部分复现 33 篇。下表按[当前状态](AGENT_GUIDE.md#论文复现进度分类)只归类一次。当前没有正在运行的仿真。
+
+**与 12 月 19 日 23:36 相比，新增完整复现 5 篇（累计 13 → 18 篇），登记总数 74 → 79 篇。** 本轮由单一助手独立完成五篇解析与矢量图复现：[Bose 未调制自旋链传态](../directions/control/BOSE_SPIN_CHAIN_COMPARISON.md)（PRL 91, 207901；79 个保真度柱与 320 个纠缠顶点最大差 7.87×10⁻⁴）、[Adesso 与 Illuminati 最优连续变量传态](../directions/control/ADESSO_OPTIMAL_TELEPORTATION_COMPARISON.md)（PRL 95, 150503；主图 152 顶点与 N=3 插图 30 顶点最大差 2.05×10⁻³，最优增益与 E_F/E_T/E_τ 恒等式吻合）、[Sørensen 与 Mølmer 热运动离子纠缠门](../directions/control/SORENSEN_MOLMER_GATE_COMPARISON.md)（PRA 62, 022311；图 5(a) 四曲线最大差 3.27×10⁻³，图 7 峰值 0.9231 对原文 0.92，表 I 门时间全对）、[Knill–Laflamme–Zurek 级联容错阈值](../directions/qec/KLZ_THRESHOLDS_COMPARISON.md)（Proc. R. Soc. A 454, 365；17 个故障集宏精确一致，四类阈值按原文有效数字全对，表 2 两处印刷符号差异单列）与[Christandl 等自旋网络完美传态](../directions/control/CHRISTANDL_PERFECT_TRANSFER_COMPARISON.md)（PRL 92, 187902；均匀链、超立方体、工程化链与海森堡补偿矩阵演化误差均 <10⁻¹¹）。
 
 **与[12 月 19 日 22:01](https://github.com/wq19901103wq/quantum-paper-lab-public/blob/aa6f9516014442ce1e60f3de9a873aa91e58a6e4/research/quantum-paper-lab/docs/SIMULATION_PROGRESS.md)相比，新增完整复现 2 篇，首次部分达标 2 篇。** 本轮完成两篇完整复现：[HHPW 低空间开销魔态蒸馏](../directions/qec/HHPW_COMPARISON.md)（arXiv:1703.07847v3，协议 20 含推断设置，作者未确认；九种协议首项系数 9/9 吻合）与[van Loock 与 Braunstein 连续变量多部位传态网络](../directions/control/MULTIPARTITE_CV_COMPARISON.md)（PRL 84, 3482；两图 12 条曲线 357 个矢量顶点最大差 1.15×10⁻⁵）。另有两篇首次部分达标：[AGP 级联距离 3 码阈值](../directions/qec/AGP_THRESHOLD_COMPARISON.md)（对抗性噪声下 7×7 恶性故障对矩阵 28/28 项精确吻合，阈值 2.73894×10⁻⁵；退极化矩阵与 β_ij 未复现）和[Duan、Kuzmich 与 Kimble 热囚禁原子腔 QED](../directions/control/DUAN_HOT_COMPARISON.md)。此前 Braunstein 与 Kimble 连续变量传态图 2 的网格对照结果保留不变。
 
@@ -10,18 +12,18 @@
 
 | 方向 | 完整复现 | 部分复现 | 正在运行 | 缺少条件 | 背景或综述 | 登记合计 |
 |---|---:|---:|---:|---:|---:|---:|
-| [纠错与神经解码](../directions/qec/PAPERS.md) | 8 | 13 | 0 | 3 | 1 | 25 |
-| [控制与优化](../directions/control/PAPERS.md) | 5 | 15 | 0 | 10 | 0 | 30 |
+| [纠错与神经解码](../directions/qec/PAPERS.md) | 9 | 13 | 0 | 3 | 1 | 26 |
+| [控制与优化](../directions/control/PAPERS.md) | 9 | 15 | 0 | 10 | 0 | 34 |
 | [原子重排](../directions/rearrangement/PAPERS.md) | 0 | 2 | 0 | 8 | 0 | 10 |
 | [成像与读出](../directions/imaging-readout/PAPERS.md) | 0 | 2 | 0 | 4 | 1 | 7 |
 | [编译](../directions/compilation/PAPERS.md) | 0 | 1 | 0 | 1 | 0 | 2 |
-| **总计** | **13** | **33** | **0** | **26** | **2** | **74** |
+| **总计** | **18** | **33** | **0** | **26** | **2** | **79** |
 
-按[论文登记](../catalog/papers.json)中的稳定 ID 归类。Zen 的两组图只算一篇。Sivak 在控制方向登记，对照文件在纠错方向。累计达标范围沿用[已公开的逐篇成果](../../../README.md#仿真复现进展)。有历史运行的 68 篇共 [**776 条记录**](../catalog/runs.json)，包括基线、诊断与离线重算。缺少条件的 26 篇中，23 篇已做过这些工作，3 篇还没有运行记录。缺少可比仿真目标的条目注明具体范围，不要求搭建硬件。
+按[论文登记](../catalog/papers.json)中的稳定 ID 归类。Zen 的两组图只算一篇。Sivak 在控制方向登记，对照文件在纠错方向。累计达标范围沿用[已公开的逐篇成果](../../../README.md#仿真复现进展)。有历史运行的 73 篇共 [**781 条记录**](../catalog/runs.json)，包括基线、诊断与离线重算。缺少条件的 26 篇中，23 篇已做过这些工作，3 篇还没有运行记录。缺少可比仿真目标的条目注明具体范围，不要求搭建硬件。
 
 每篇的链接指向原文对照或论文来源。原条件、容差、数据和代码版本见各篇记录。[12 月 17 日批次明细](REPRODUCTION_20261217.md)与[按偏差查经验](REPRODUCTION_DIAGNOSIS.md#按偏差找案例)可分别查本批变化与排查方法。
 
-## 完整复现（13 篇）
+## 完整复现（18 篇）
 
 | 论文与来源 | 已有结果与剩余问题 |
 |---|---|
@@ -37,6 +39,11 @@
 | [van Loock 等，宽带传态](../directions/control/BROADBAND_COMPARISON.md) | **完整复现（含推断设置，作者未确认）。** 图 5–7 的 1,049 个点、十个峰值和式 (78) 数值例均符合。用推断的 0.1 步长扫描，正文十个近似带宽全部吻合。连续求根按原 ±0.05 通过 1/10。式 (62) 换算得 0.501266，较正文 0.56 低 0.058734。 [十组扫描](../directions/control/results/broadband-20261214/grid.csv) · [连续解与差值](../directions/control/results/broadband-spectra-20261219/comparison.csv) |
 | [van Loock 与 Braunstein，连续变量多部位传态网络](../directions/control/MULTIPARTITE_CV_COMPARISON.md) | 完整复现。图 1（N 个等压缩态）与图 2（单压缩态）共 12 条曲线、357 个矢量顶点全部吻合，最大绝对差 1.15×10⁻⁵。零压缩基线 1/2、无限压缩极限（1 与 1/√2）、最优辅助增益 g^(N) 以及 N=27 出现极值、N=30 极小值 0.499850 跌破 1/2 均复算成立。 [判据](../directions/control/results/multipartite-cv-20261219/protocol.md) · [逐项差值](../directions/control/results/multipartite-cv-20261219/comparison.csv) · [复跑](../directions/control/results/multipartite-cv-20261219/run.json) |
 | [HHPW，低空间开销魔态蒸馏](../directions/qec/HHPW_COMPARISON.md) | 完整复现（协议 20 含推断设置，作者未确认）。九种协议 4、7、15、16、17、20、21、22、23 的 d、n_T/n_out、n_out 与首项系数 C 全部吻合（未舍入值 45、35、35、7272、1411、3888、2541、1428、48645，按原文两位有效数字 9/9 一致）。Steane 均匀角度纯态模拟（每点 20,000 次）符合 35ε³ 及亚主导项。 [判据](../directions/qec/results/hhpw-protocols-20261219/protocol.md) · [逐项差值](../directions/qec/results/hhpw-protocols-20261219/comparison.csv) · [复跑](../directions/qec/results/hhpw-protocols-20261219/run.json) |
+| [Bose，未调制自旋链量子通信](../directions/control/BOSE_SPIN_CHAIN_COMPARISON.md) | 完整复现。图 2 的 79 个最大保真度柱与 320 个共享纠缠顶点全部吻合，最大绝对差分别为 4.57×10⁻⁴ 和 7.87×10⁻⁴（MATLAB 整数 EPS 坐标舍入量级）。N=2,4 完美传态、N=80 保真度 0.687688（>2/3）、纠缠 0.458125、四环完美传态与 1.3499N⁻¹ᐟ³ 标度均成立。 [判据](../directions/control/results/bose-spin-chain-20261219/protocol.md) · [逐项差值](../directions/control/results/bose-spin-chain-20261219/comparison.csv) · [复跑](../directions/control/results/bose-spin-chain-20261219/run.json) |
+| [Adesso 与 Illuminati，最优连续变量传态](../directions/control/ADESSO_OPTIMAL_TELEPORTATION_COMPARISON.md) | 完整复现。图 1 主图 N=2,3,4,8,20,50 共 152 个矢量顶点最大差 2.05×10⁻³，N=3 插图最优实线 30 点最大差 9.63×10⁻⁴（PScript 整数坐标舍入量级）。最优增益 g_N、双模压缩分配 d_opt、E_F 与传态纠缠 E_T 及三体残余纠缠 E_τ 恒等式均成立。 [判据](../directions/control/results/adesso-optimal-teleportation-20261219/protocol.md) · [逐项差值](../directions/control/results/adesso-optimal-teleportation-20261219/comparison.csv) · [复跑](../directions/control/results/adesso-optimal-teleportation-20261219/run.json) |
+| [Sørensen 与 Mølmer，热运动离子纠缠门](../directions/control/SORENSEN_MOLMER_GATE_COMPARISON.md) | 完整复现。图 5(a) 四条密度矩阵曲线 385 点最大差 3.27×10⁻³；图 7 非 Lamb–Dicke 曲线 317 点 RMSE 0.0128、峰值 0.92314（原文约 0.92）；表 I 九个门时间精确一致，K=2 理想快门保真度 1.0，双离子加热闭式解误差 2.22×10⁻¹⁶。 [判据](../directions/control/results/sorensen-molmer-gate-20261219/protocol.md) · [逐项差值](../directions/control/results/sorensen-molmer-gate-20261219/comparison.csv) · [复跑](../directions/control/results/sorensen-molmer-gate-20261219/run.json) |
+| [Knill–Laflamme–Zurek，级联容错阈值](../directions/qec/KLZ_THRESHOLDS_COMPARISON.md) | 完整复现。TeX 前导 17 个最小故障集宏全部整数精确一致；四类阈值 2.965643, 1.345506, 2.172477, 0.857309×10⁻⁶ 按原文有效数字显示为 3.0, 1.3, 2.2, 0.9×10⁻⁶。表 2 中 NSi 与 (S⊗I)N2 两处印刷符号差异单列记录，不改算符定义。 [判据](../directions/qec/results/klz-thresholds-20261219/protocol.md) · [逐项差值](../directions/qec/results/klz-thresholds-20261219/comparison.csv) · [复跑](../directions/qec/results/klz-thresholds-20261219/run.json) |
+| [Christandl 等，自旋网络完美传态](../directions/control/CHRISTANDL_PERFECT_TRANSFER_COMPARISON.md) | 完整复现。均匀 XX 链仅 N=2,3 在 t=π/2 与 π/√2 完美传态（N=4..12 最大概率均严格小于 1）；超立方体 d=1..6、两链节超立方体 d=1..4、工程化链 N=2..40 的完美传态、等间距谱、列投影与海森堡局域磁场补偿均通过矩阵演化核对，误差 <10⁻¹¹。 [判据](../directions/control/results/christandl-perfect-transfer-20261219/protocol.md) · [逐项差值](../directions/control/results/christandl-perfect-transfer-20261219/comparison.csv) · [复跑](../directions/control/results/christandl-perfect-transfer-20261219/run.json) |
 | [Shor 与 Smolin，分块纯化](../directions/qec/SHOR_CHART_COMPARISON.md) | 完整复现（含推断设置，作者未确认）。表 I 的 16 种输入均吻合。表 II 用步长 0.000060 扫描、遇半取偶，14 个印数全部吻合。图 3 按 0.0001 取点，202 个实线正产率节点和 832 个图形位置均符合。k=5 的连续阈值为 0.809643912，原文 0.8096，差 +0.000043912。表和图分别推断，作者的工作簿和制表程序未取得。连续根按原 ±0.00005 通过 9/14，同横坐标产率按半线宽通过 609/832。 [阈值原始差值](../directions/qec/results/shor-chart-20261219/comparison.csv) · [显示值](../directions/qec/results/shor-chart-20261219/display.csv) · [复跑](../directions/qec/results/shor-chart-20261219/run.json) |
 
 ## 部分复现（33 篇）

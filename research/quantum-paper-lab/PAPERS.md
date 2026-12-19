@@ -1,6 +1,6 @@
 # 逐篇实现清单
 
-共 74 篇，776 项运行记录（含本地模拟与分析）；完整复现 13 篇。
+共 79 篇，781 项运行记录（含本地模拟与分析）；完整复现 18 篇。
 
 查跨方向的论文、方法和原文，可打开 [AI × 量子计算逐篇书目](docs/AI_QUANTUM_PAPERS.md)。本表按实现登记统计。
 
@@ -12,8 +12,8 @@
 | --- | ---: | --- |
 | [原子重排](directions/rearrangement/PAPERS.md) | 10 | 92 项运行记录；完整复现 0 篇 |
 | [成像、光镊生成与读出](directions/imaging-readout/PAPERS.md) | 7 | 48 项运行记录；完整复现 0 篇 |
-| [实验控制与自动优化](directions/control/PAPERS.md) | 30 | 263 项运行记录；完整复现 5 篇 |
-| [纠错与神经解码](directions/qec/PAPERS.md) | 25 | 360 项运行记录；完整复现 8 篇 |
+| [实验控制与自动优化](directions/control/PAPERS.md) | 34 | 267 项运行记录；完整复现 9 篇 |
+| [纠错与神经解码](directions/qec/PAPERS.md) | 26 | 361 项运行记录；完整复现 9 篇 |
 | [编译与调度](directions/compilation/PAPERS.md) | 2 | 13 项运行记录；完整复现 0 篇 |
 
 状态分布：
@@ -23,7 +23,7 @@
 - 参考实现已运行：36 篇。
 - 尚缺实现条件：3 篇。
 - 背景与综述：2 篇。
-- 论文复现已核对：13 篇。
+- 论文复现已核对：18 篇。
 
 ## 运行与分析记录
 
@@ -803,3 +803,8 @@
 - [Wang 等 Tetris 图 3 的初始装载](directions/rearrangement/results/tetris-supply-20261215/metrics.json)：论文全部仿真中有 0.18% 原子不足。图 3 归档为 3,821/280,000（1.3646%），高 1.1846 个百分点，独立装载模型预计 1.3667%。 限制：作者全部仿真的分母和重抽规则不明，不能据此认定论文统计有误。
 - [Tetris 时间对照](directions/rearrangement/results/tetris-timing-20261027/metrics.json)：复用已归档 985 份计划按原文 §III 常数换算：顺序串行与 Tetris 同价总时间，紧凑 L=32 加速比 5.72、交错 L=32 为 1.89；五点总时间标度 0.622/0.473，原文 Fig.6 为 0.88(6)/0.65(1)。 限制：软件换算非 FPGA 实测；起始开销为求和上限未建模流水线重叠；每移动批次一次 35 μs 转移是本地约定；不含原子损耗与硬件成功率。
 - [Tetris 连续搬运后处理](directions/rearrangement/results/tetris-transport-20261027/metrics.json)：复用已归档的 985 份计划逐批插值：选中原子彼此最小间距均为 1 格；多余原子保留时 770 份发生零间距、215 份满足本地间距；运动段时间按原文 30 μs/格只换算移动段。 限制：后处理不重新规划；清除全部多余原子仅为软件假设；零间距是几何相交，未模拟碰撞响应或损耗；时间不含斜坡、清除与流水线。
+- [Quantum Communication Through an Unmodulated Spin Chain 的主要定量结果能复现吗？](directions/control/results/bose-spin-chain-20261219/metrics.json)：79 个保真度柱最大绝对差 4.57e-4，320 个纠缠顶点最大绝对差 7.87e-4；N=80 保真度 0.687688（>2/3），纠缠 0.458125；四环 |f|=1。 限制：仅 MATLAB 整数 EPS 坐标舍入差异；图 3 的 t0 依赖作者离散网格选点，原文式 (line) 贝塞尔级数印刷缺相位因子，单列说明。
+- [Equivalence between Entanglement and the Optimal Fidelity of Continuous Variable Teleportation 的主要定量结果能复现吗？](directions/control/results/adesso-optimal-teleportation-20261219/metrics.json)：主图 152 个顶点最大绝对差 2.05e-3，插图 30 个顶点最大绝对差 9.63e-4；最优增益误差 0，E_F 恒等式误差 <=1.71e-13。 限制：仅 PScript 整数坐标舍入差异；源包 TeX 式 (dopt) 字面渐近行为与式 (fidn) 的极限差异单列说明。
+- [Entanglement and quantum computation with ions in thermal motion 的主要定量结果能复现吗？](directions/control/results/sorensen-molmer-gate-20261219/metrics.json)：图 5(a) 385 点最大绝对差 3.27e-3；图 7 317 点 RMSE 0.0128、峰值 0.92314；表 I 9/9 一致；K=2 理想快门保真度 1.0。 限制：图 5(a) 与图 7 为 gnuplot 整数坐标舍入量级；图 5(b) 强场快门的非 Lamb-Dicke 高阶修正未纳入通过判据。
+- [Resilient quantum computation: error models and thresholds 的主要定量结果能复现吗？](directions/qec/results/klz-thresholds-20261219/metrics.json)：17/17 宏精确一致；四类阈值精确值为 2.96564, 1.34551, 2.17248, 0.85731e-6，按原文两位有效数字 4/4 吻合。 限制：表 2 中 NSi 与 (S⊗I)N2 两条恒等式与矩阵表示相差负号（印刷符号笔误），如实保留；原文无数值仿真曲线。
+- [Perfect state transfer in quantum spin networks 的主要定量结果能复现吗？](directions/control/results/christandl-perfect-transfer-20261219/metrics.json)：均匀链 N=4..12 最大概率均严格小于 1（N=4 为 0.999915）；超立方体 d=1..6、工程化链 N=2..40、列投影与海森堡等价误差均 <1e-11。 限制：无；原文仅有 LaTeX 示意图，无外部数据曲线，全部定量结论均经矩阵演化核对。

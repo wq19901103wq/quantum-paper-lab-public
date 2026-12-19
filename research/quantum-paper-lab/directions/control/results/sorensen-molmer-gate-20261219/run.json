@@ -1,0 +1,53 @@
+{
+  "experiment": {
+    "id": "control-sorensen-molmer-gate",
+    "direction": "control",
+    "environment": ".venv",
+    "script": "scripts/sorensen_molmer_gate.py",
+    "scope": "复算 Sørensen 与 Mølmer 的双色场离子纠缠门密度矩阵、快门条件、表 I 门时间与 Lamb-Dicke/加热保真度公式，对照图 5(a) 与图 7 矢量曲线。"
+  },
+  "date": "2026-12-19",
+  "status": "passed",
+  "status_scope": "execution",
+  "exit_code": 0,
+  "paper_id": "doi:10.1103/PhysRevA.62.022311",
+  "paper_reproduced": true,
+  "scope": "复算 Sørensen 与 Mølmer 的双色场离子纠缠门密度矩阵、快门条件、表 I 门时间与 Lamb-Dicke/加热保真度公式，对照图 5(a) 与图 7 矢量曲线。",
+  "result": "图 5(a) 385 点最大绝对差 3.27e-3；图 7 317 点 RMSE 0.0128、峰值 0.92314；表 I 9/9 一致；K=2 理想快门保真度 1.0。",
+  "limitations": "图 5(a) 与图 7 为 gnuplot 整数坐标舍入量级；图 5(b) 强场快门的非 Lamb-Dicke 高阶修正未纳入通过判据。",
+  "python": "3.11.15",
+  "dependencies": "NumPy 1.26.4, SciPy 1.12.0, Matplotlib 3.7.2.",
+  "command": [
+    ".venv/bin/python",
+    "-B",
+    "scripts/sorensen_molmer_gate.py",
+    "--output",
+    "results/sorensen-molmer-gate-20261219/metrics.json",
+    "--plot"
+  ],
+  "test_command": [
+    ".venv/bin/python",
+    "-B",
+    "-m",
+    "unittest",
+    "discover",
+    "-s",
+    "tests",
+    "-p",
+    "test_sorensen_molmer_gate.py"
+  ],
+  "reproduction_guide": "SORENSEN_MOLMER_GATE_COMPARISON.md",
+  "sha256": {
+    "scripts/sorensen_molmer_gate.py": "cd399a7a661bc3df1bbf544538bcda90293550f4d7b838cf76d64449778b3bd2",
+    "tests/test_sorensen_molmer_gate.py": "b095c8ed9ed9cacbc6f0256a3412fd38d220cb8435557ba0bd889114eaca71cf",
+    "results/sorensen-molmer-gate-20261219/protocol.md": "e472f3d234974b4480f91c19427b33418016365e6a3e2e7a42c207ccf8c57737",
+    "results/sorensen-molmer-gate-20261219/metrics.json": "3a80f7270c0b4e373171621e06201e185a42092a3d28b6e9bf39162437ac5628",
+    "results/sorensen-molmer-gate-20261219/comparison.csv": "40c809ae783becda5f66c528d1fc4b0c1567ccfcceec283b72e979b7f4615f8c",
+    "results/sorensen-molmer-gate-20261219/comparison.png": "6e7d285f74d1c01d5efc3b699d5d4b0d18e773ae9252e39566e6e9c1c00852f9",
+    "results/sorensen-molmer-gate-20261219/reference.csv": "186d8d07af03f391253f4a5dda48b2880093944445935f8c9ae5f48f165e6f35"
+  },
+  "result_kind": "simulation",
+  "sources_sha256": {
+    "0002024.tar.gz": "4b383d090009b9c65b8c57873009db2ad331f17fbd28ce486921b72266bcd88b"
+  }
+}

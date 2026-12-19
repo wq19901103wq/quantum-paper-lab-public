@@ -7925,6 +7925,56 @@
       "metrics_path": "directions/rearrangement/results/tetris-transport-20261027/metrics.json",
       "run_path": "directions/rearrangement/results/tetris-transport-20261027/run.json",
       "paper_reproduced": false
+    },
+    {
+      "id": "control-bose-spin-chain",
+      "direction": "control",
+      "title": "Quantum Communication Through an Unmodulated Spin Chain 的主要定量结果能复现吗？",
+      "summary": "79 个保真度柱最大绝对差 4.57e-4，320 个纠缠顶点最大绝对差 7.87e-4；N=80 保真度 0.687688（>2/3），纠缠 0.458125；四环 |f|=1。",
+      "limitations": "仅 MATLAB 整数 EPS 坐标舍入差异；图 3 的 t0 依赖作者离散网格选点，原文式 (line) 贝塞尔级数印刷缺相位因子，单列说明。",
+      "metrics_path": "directions/control/results/bose-spin-chain-20261219/metrics.json",
+      "run_path": "directions/control/results/bose-spin-chain-20261219/run.json",
+      "paper_reproduced": true
+    },
+    {
+      "id": "control-adesso-optimal-teleportation",
+      "direction": "control",
+      "title": "Equivalence between Entanglement and the Optimal Fidelity of Continuous Variable Teleportation 的主要定量结果能复现吗？",
+      "summary": "主图 152 个顶点最大绝对差 2.05e-3，插图 30 个顶点最大绝对差 9.63e-4；最优增益误差 0，E_F 恒等式误差 <=1.71e-13。",
+      "limitations": "仅 PScript 整数坐标舍入差异；源包 TeX 式 (dopt) 字面渐近行为与式 (fidn) 的极限差异单列说明。",
+      "metrics_path": "directions/control/results/adesso-optimal-teleportation-20261219/metrics.json",
+      "run_path": "directions/control/results/adesso-optimal-teleportation-20261219/run.json",
+      "paper_reproduced": true
+    },
+    {
+      "id": "control-sorensen-molmer-gate",
+      "direction": "control",
+      "title": "Entanglement and quantum computation with ions in thermal motion 的主要定量结果能复现吗？",
+      "summary": "图 5(a) 385 点最大绝对差 3.27e-3；图 7 317 点 RMSE 0.0128、峰值 0.92314；表 I 9/9 一致；K=2 理想快门保真度 1.0。",
+      "limitations": "图 5(a) 与图 7 为 gnuplot 整数坐标舍入量级；图 5(b) 强场快门的非 Lamb-Dicke 高阶修正未纳入通过判据。",
+      "metrics_path": "directions/control/results/sorensen-molmer-gate-20261219/metrics.json",
+      "run_path": "directions/control/results/sorensen-molmer-gate-20261219/run.json",
+      "paper_reproduced": true
+    },
+    {
+      "id": "qec-klz-thresholds",
+      "direction": "qec",
+      "title": "Resilient quantum computation: error models and thresholds 的主要定量结果能复现吗？",
+      "summary": "17/17 宏精确一致；四类阈值精确值为 2.96564, 1.34551, 2.17248, 0.85731e-6，按原文两位有效数字 4/4 吻合。",
+      "limitations": "表 2 中 NSi 与 (S⊗I)N2 两条恒等式与矩阵表示相差负号（印刷符号笔误），如实保留；原文无数值仿真曲线。",
+      "metrics_path": "directions/qec/results/klz-thresholds-20261219/metrics.json",
+      "run_path": "directions/qec/results/klz-thresholds-20261219/run.json",
+      "paper_reproduced": true
+    },
+    {
+      "id": "control-christandl-perfect-transfer",
+      "direction": "control",
+      "title": "Perfect state transfer in quantum spin networks 的主要定量结果能复现吗？",
+      "summary": "均匀链 N=4..12 最大概率均严格小于 1（N=4 为 0.999915）；超立方体 d=1..6、工程化链 N=2..40、列投影与海森堡等价误差均 <1e-11。",
+      "limitations": "无；原文仅有 LaTeX 示意图，无外部数据曲线，全部定量结论均经矩阵演化核对。",
+      "metrics_path": "directions/control/results/christandl-perfect-transfer-20261219/metrics.json",
+      "run_path": "directions/control/results/christandl-perfect-transfer-20261219/run.json",
+      "paper_reproduced": true
     }
   ]
 }
