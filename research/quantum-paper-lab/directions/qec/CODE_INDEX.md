@@ -12114,6 +12114,54 @@ Exact final-display constraints for the eight prefix edges of MEK Table I.
 
 
 
+## [mek_journal.py](scripts/mek_journal.py)
+
+Compare MEK Table 1, curves and circuits in QIC 13, 195–209.
+
+### `extract(pdf, source, reference)`
+
+Match decoded drawing operators, including Fig. 6 inside two wrappers.
+
+### `extract.drawing(page, *names)`
+
+
+
+### `check_circuits(columns)`
+
+
+
+### `check_circuits.delta(a, b)`
+
+
+
+### `section(points, p=0.01)`
+
+Interpolate a log-log plot at the chosen input and bound the readout using the stroke width.
+
+### `section.q(t)`
+
+
+
+### `best(paths, target, candidates)`
+
+
+
+### `simulate(source, ref)`
+
+
+
+### `simulate.solutions(q)`
+
+
+
+### `simulate.stats(values, fig)`
+
+
+
+### `main()`
+
+
+
 ## [mek_leading.py](scripts/mek_leading.py)
 
 MEK Table I cross-check: exact polynomials vs leading-error-term models.

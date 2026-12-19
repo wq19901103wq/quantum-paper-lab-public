@@ -16,7 +16,7 @@
 
 五个方向共登记 [70 篇论文](research/quantum-paper-lab/PAPERS.md)，**42 篇有仿真复现成果，其中 7 篇整篇达标、35 篇部分复现**。整篇达标要求模型、方法、基线、训练预算和结果选取规则与原文一致。部分复现按论文去重，下表的 34 篇加上单列的 [Sivak 等的图 5c](#图-5c-的规模效应)，每篇只算一次。公开实验数据的离线重算另列。
 
-历史运行记录覆盖 65 篇论文，包含整篇达标的 7 篇、运行了参考实现的 38 篇、跑通部分作者工程的 15 篇和跑通配套基线的 5 篇。其余 3 篇还缺实现条件，2 篇是背景或综述。可查阅 [764 条运行记录](research/quantum-paper-lab/catalog/runs.json)、[复算示例](research/quantum-paper-lab/docs/REPRODUCTION_DIAGNOSIS.md)和[外部依赖说明](SYNC_SCOPE.md)。
+历史运行记录覆盖 65 篇论文，包含整篇达标的 7 篇、运行了参考实现的 38 篇、跑通部分作者工程的 15 篇和跑通配套基线的 5 篇。其余 3 篇还缺实现条件，2 篇是背景或综述。可查阅 [765 条运行记录](research/quantum-paper-lab/catalog/runs.json)、[复算示例](research/quantum-paper-lab/docs/REPRODUCTION_DIAGNOSIS.md)和[外部依赖说明](SYNC_SCOPE.md)。
 
 ### 整篇仿真达标
 
@@ -109,6 +109,7 @@
 - [图 5 和图 6 能用同一档泵浦解释吗？](research/quantum-paper-lab/directions/control/BROADBAND_PUMP_COMPARISON.md)。图 5、6 按标称泵浦通过 10/10 个峰值和 1/10 个连续带宽。允许同档共用一个未舍入的泵浦时，前三档相容，0.6 和 1 两档无解。
 - [Fern 等七位 CSS 码为何第一步下降后仍能收敛](research/quantum-paper-lab/directions/qec/FERN_SOURCE_COMPARISON.md)。取原文系数 7 时，七档首分量都先下降，在第 14 至 107 级达到目标。九项原文数值仍通过 4 项。
 - [宽带传态的两幅图能否共用泵浦和带宽阈值？](research/quantum-paper-lab/directions/control/BROADBAND_JOINT_COMPARISON.md)。两图峰值通过 10/10，按 F=0.51 连续求带宽通过 1/10。即使各档可自选阈值，末两档的图 5 带宽仍分别至少差 0.193596 和 0.338742 才能进入原容差。
+- [MEK 正式刊版的图 6 与表 1](research/quantum-paper-lab/directions/qec/MEK_JOURNAL_COMPARISON.md)。刊版图 5、6 的 1,638 个点和图 7 的 28 项读数达标。图 6 的 AA、AAAA 在横纵各放宽半个线宽后仍与表 1 舍入区间分离。
 - [Sivak 图 5c 的筛选阈值与规模效应](research/quantum-paper-lab/directions/qec/SIVAK_TRANSFER_COMPARISON.md)固定在第 220–330 轮时，按式 (8) 重算的原图学习速度下降 5.536%，本地下降 4.780%，相差 +0.756 个百分点。
 - [AtomMovr 图 3 与表 1 的三种算法排序](research/quantum-paper-lab/directions/rearrangement/ATOMMOVR_ORDER_COMPARISON.md)三种算法的标度指数为 1.46303、1.25097 和 0.84779，分别比表 1 高 0.01303、低 0.00903 和高 0.00779。2,000 次配对重抽样中排序均未变。
 - [Winklmann 图 6、7、10 的成像方差](research/quantum-paper-lab/directions/imaging-readout/DETECTION_EXCESS_COMPARISON.md)81×81 窗口下的空位方差可以用同一常数校正，但要同时解释占据方差，最小偏差仍达原图半线宽的 2.213 倍。

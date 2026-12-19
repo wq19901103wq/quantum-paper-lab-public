@@ -9046,6 +9046,17 @@
         "reproduction-methods",
         "quantum-squeezing"
       ]
+    },
+    {
+      "id": "mek-journal-comparison",
+      "path": "directions/qec/MEK_JOURNAL_COMPARISON.md",
+      "title": "MEK 正式刊版的图 6 与表 1",
+      "category": "implementation",
+      "summary": "按正式刊版第 201–209 页穷举两种蒸馏电路的错误模式，核对图 5–7、表 1、图 A.1b 及目标错误率下的成本。",
+      "topic_ids": [
+        "noise-qec",
+        "reproduction-methods"
+      ]
     }
   ],
   "search_goal_groups": [
@@ -13265,7 +13276,8 @@
         "sivak-sensitivity-comparison",
         "sivak-fig5c-settings",
         "bdsw-first-hit-comparison",
-        "fern-source-comparison"
+        "fern-source-comparison",
+        "mek-journal-comparison"
       ],
       "relations": [
         {
@@ -14722,6 +14734,11 @@
           "catalog": "runs",
           "id": "qec-fern-source",
           "reason": "按 Fern 等第 9–10 页的七位 CSS 映射，区分首步变化与收敛，核对两版源稿的相关系数。"
+        },
+        {
+          "catalog": "runs",
+          "id": "qec-mek-journal",
+          "reason": "按正式刊版第 201–209 页穷举两种蒸馏电路的错误模式，核对图 5–7、表 1、图 A.1b 及目标错误率下的成本。"
         }
       ]
     },
@@ -16718,7 +16735,8 @@
         "bdsw-first-hit-comparison",
         "broadband-pump-comparison",
         "fern-source-comparison",
-        "broadband-joint-comparison"
+        "broadband-joint-comparison",
+        "mek-journal-comparison"
       ],
       "relations": [
         {
@@ -19145,6 +19163,11 @@
           "catalog": "runs",
           "id": "control-broadband-joint",
           "reason": "用宽带传态图 5、6 两个峰值限制共同泵浦，消去连续阈值，检查带宽是否相容。"
+        },
+        {
+          "catalog": "runs",
+          "id": "qec-mek-journal",
+          "reason": "按正式刊版第 201–209 页穷举两种蒸馏电路的错误模式，核对图 5–7、表 1、图 A.1b 及目标错误率下的成本。"
         }
       ]
     },
@@ -37182,7 +37205,8 @@
         "mek-cz-location-comparison",
         "mek-joint-bound-comparison",
         "mek-exponents-comparison",
-        "mek-table-chain-comparison"
+        "mek-table-chain-comparison",
+        "mek-journal-comparison"
       ],
       "version": "arXiv:1204.4221v1，2012-04-18",
       "reading_level": "selected-sections",
