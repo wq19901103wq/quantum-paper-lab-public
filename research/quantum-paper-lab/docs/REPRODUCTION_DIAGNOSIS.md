@@ -31,6 +31,8 @@
 
 ## 从原图和已有样本找出配置差异
 
+**先看版本改动是否改变仿真。** [Colmenarez 两版电路](../directions/qec/COLMENAREZ_COMPARISON.md#两版电路是否相同)有 470 个文件不同，去掉量子位绘图坐标后 960 对指令相同。保留坐标再算，900 对检测器错误模型也相同。新版脚本换了默认输入态，按图显式选态时不受影响。原低计数偏差和桥接位噪声次数问题都应保留。
+
 - [中性原子图 8a](../directions/qec/ED8A_CORRELATED_COMPARISON.md)在同样的 1,600 万个样本上比较普通与关联匹配。关联匹配降低了大码距的错误数，抑制比却偏高。直接用原文约 17% 代替各曲线的降幅会错过 3/5 的上升。现按矢量标记给出三条线全部 60 点，保留正文和原有窗口。未知量仍包括初始时序和解码图。
 - [AtomMovr 图 5c](../directions/rearrangement/ATOMMOVR_TRANSPORT_COMPARISON.md)的目标按物种嵌套。扩大目标后瓶颈距离不会下降，这是集合关系。每个规模都能找到瓶颈距离相同却成败相反的试次，足以排除单一距离判定。[Tetris 图 3](../directions/rearrangement/TETRIS_LOADING_COMPARISON.md)要先去掉共用的 L=10 初态，再反解 27 组不足率的共同装载区间。用超过 51.6% 的装载率追平印刷期望会与已有计数冲突。
 - [Kimble 表 II](../directions/control/QND_LOSS_COMPARISON.md)同时约束功率和最小振幅，才把三个候选损失缩到 0.01。只看图 14 的标称振幅无法区分 0.0096 与 0.01。[宽带传态](../directions/control/BROADBAND_THRESHOLD_COMPARISON.md)的连续阈值无共同解，步长 0.1 时才可解释十个印刷数，步长仍未获原文确认。
