@@ -1,5 +1,7 @@
 # 连续变量传态能保留多少猫态干涉？
 
+[后续网格与光子数对照](BK_MESH_COMPARISON.md)。式 (12) 两项保真度 0.628458、0.248745 均符合。图 2a 推断每轴 60 格，按整列比较，输入、量子输出各有 1、974 个距离超过 12 像素。含推断设置，作者未确认。仅改显示可解释图 2b 的轮廓，不能当作归一化分布。未取得作者数组、绘图代码或显示约定。下文保留首轮结果。
+
 Samuel L. Braunstein 与 H. J. Kimble，[Teleportation of Continuous Quantum Variables](https://doi.org/10.1103/PhysRevLett.80.869)，Phys. Rev. Lett. 80, 869–872 (1998)。从 [Kimble 重点阅读路线](../../docs/kimble/teleportation-theory-1998.md)选取这篇论文，因为四页正式版给出了输入态、损耗、压缩量、经典基线以及可直接核对的两项保真度。2026-12-13 按[预定比较方法](results/braunstein-kimble-1998-20261213/protocol.md)独立计算。
 
 **部分复现。** 正文两项纠缠保真度都对到最后一位。量子输出仍有负值，说明一部分干涉结构保留下来。但图 2(b) 画出的负谷更深，正峰也更高。图 2(a) 输入有两个轮廓点超差。保留两幅图的原判定。

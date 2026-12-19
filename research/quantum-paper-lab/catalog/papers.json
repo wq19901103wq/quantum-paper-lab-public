@@ -4510,8 +4510,8 @@
       ],
       "author_code_status": "not_confirmed",
       "reusable_part": "由压缩和探测损耗求附加协方差，作二维卷积。另算位移积分和闭式。",
-      "missing_conditions": "原文给出仿真物理条件。未确认作者图 2 的数值数组和作图程序，无法确定纵幅偏差的来源。在原模型下，中心读数的允许偏差至少要达到约 0.04938 才与保真度相容。原始离散输入轮廓有两处超差，纵幅差异仍待解释。仅排除共用纵轴标尺和零点的解释，投影及作图设置仍待确认。按原刻度计算的输出轮廓最大差 68.74 像素，超过 12 像素。",
-      "comparison_notes": "在相同探测效率下用 r = 0 的测量制备通道作基线。比较式 (12) 下的两项保真度与图 2 的可见轮廓，详见[仿真对照](BRAUNSTEIN_KIMBLE_COMPARISON.md)。",
+      "missing_conditions": "含推断设置，作者未确认。仅改显示可解释图 2b 的轮廓，不能当作归一化分布。未取得作者数组、绘图代码或显示约定。",
+      "comparison_notes": "按式 (8) 比较同一奇猫态在量子和经典通道上的传态保真度，以 r=0 为基线。图 2 新旧轮廓和光子数界见 directions/control/BK_MESH_COMPARISON.md。",
       "sources": [
         {
           "id": "kimble-publication-tc4c5-dgn21",
@@ -4528,7 +4528,8 @@
         "bk-projection-comparison",
         "bk-scale-comparison",
         "bk-view-comparison",
-        "bk-kernel-comparison"
+        "bk-kernel-comparison",
+        "bk-mesh-comparison"
       ],
       "experiments": [
         "control-braunstein-kimble",
@@ -4536,16 +4537,17 @@
         "control-bk-projection",
         "control-bk-scale",
         "control-bk-view",
-        "control-bk-kernel"
+        "control-bk-kernel",
+        "control-bk-mesh"
       ],
-      "implementation_summary": "部分复现。按论文条件独立仿真传态通道，正文两项保真度达标，图 2 轮廓仍有偏差。两项保真度与正文一致，图 2b 中心约为 −0.270，计算为 −0.22053。连续投影下输入轮廓的最大偏差为 9.76 像素，归一化输出为 68.99 像素，超过 12 像素容差。量子输出谷底需至少达到第 880 行，模型至多到 850.93 行，仍差 29.07 像素。原图输出与输入标尺比为 0.999575，按谷底得到 1.231119。 量子、经典保真度 0.628458 和 0.248745 均通过。图 2b 归一化中心 −0.22053，较原图高 0.04947。只改纵轴能贴合轮廓，积分却变成 1.22072。",
+      "implementation_summary": "式 (12) 两项保真度 0.628458、0.248745 均符合。图 2a 推断每轴 60 格，按整列比较，输入、量子输出各有 1、974 个距离超过 12 像素。图 2b 中心约 −0.270，原条件为 −0.220533，差 +0.049467。原图谷底在第 892 行，放宽投影后的行号上界为 857.54。",
       "reproduction_validation": {
         "paper_version": "Physical Review Letters 80, 869–872；1998-01-26 正式版",
         "data_split": "固定奇猫态，无训练、抽样、选模或后选择。",
         "protocol": "按式 (8) 求卷积并算纯态重叠。详见 directions/control/results/braunstein-kimble-1998-20261213/protocol.md。",
         "reported_metrics": "第 872 页量子与经典保真度为 0.6285 和 0.2487。第 871 页图 2 的输入、输出中心估读为 −0.636 和 −0.270。",
         "observed_metrics": "量子与经典传态的纠缠保真度分别为 0.628458 和 0.248745，均符合正文四位小数。量子输出保留了 Wigner 负值。输入、输出中心分别为 −0.636620 和 −0.220533。",
-        "remaining_differences": "图 2(a) 有两处陡坡距离超差。图 2(b) 中心约 −0.270，仿真为 −0.220533，正峰也偏低。只改变显示纵幅能解释轮廓，但会破坏归一化。"
+        "remaining_differences": "原连续曲面按离散列比较有 2 和 989 个距离超差。式 (12) 两项保真度 0.628458、0.248745 均符合。图 2a 推断每轴 60 格，按整列比较，输入、量子输出各有 1、974 个距离超过 12 像素。含推断设置，作者未确认。仅改显示可解释图 2b 的轮廓，不能当作归一化分布。未取得作者数组、绘图代码或显示约定。"
       }
     },
     {
