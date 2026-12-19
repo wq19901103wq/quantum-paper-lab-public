@@ -5026,6 +5026,16 @@
       "paper_reproduced": false
     },
     {
+      "id": "qec-fern-thresholds",
+      "direction": "qec",
+      "title": "Fern 等的级联纠错码，临界值两侧分别收敛到哪里？",
+      "summary": "七个阈值两侧的收敛方向均符合。等轴时 15 位码门槛 0.850432423，25 位码为 0.916208433。四阶系数末档与原式差 −1.62×10⁻¹¹。",
+      "limitations": "原半末位通过 4/9，未舍入值直接比一个末位为 8/9。四阶系数较 6.14726 高 0.000015747473，用正文 x、k 换算后高 0.000007706216。作者取整顺序未知。ε=0.3 只检验数学迭代。",
+      "metrics_path": "directions/qec/results/fern-thresholds-20261219/metrics.json",
+      "run_path": "directions/qec/results/fern-thresholds-20261219/run.json",
+      "paper_reproduced": true
+    },
+    {
       "id": "qec-fern-two-depths",
       "direction": "qec",
       "title": "Jesse Fern 第 IX 节五位码双 Pauli 高层阈值",

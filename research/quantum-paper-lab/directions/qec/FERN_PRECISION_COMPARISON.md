@@ -1,6 +1,6 @@
 # Fern 等七位 CSS 与广义 Shor 的联合精度
 
-**保留部分复现。** [quant-ph/0409084v2](https://arxiv.org/pdf/quant-ph/0409084v2) 的九个印数按[原定半末位](results/fern-precision-20261218/protocol.md)通过 4 项。离线按知识索引、[V.B](FERN_GENERALIZED_COMPARISON.md)和[CSS](FERN_CSS_COMPARISON.md)已有摘录定位。核对了 v2 全文和[源稿](https://arxiv.org/src/quant-ph/0409084v2)。第 6 页的四个数、第 9–10 页的 x、k、C 在[第一版](https://arxiv.org/src/quant-ph/0409084v1)中已经相同。第一版缩写的 g 把 d 写成二次幂，与其上方分量式不一致，v2 已统一为四次幂。这里沿用 v2。按预印本号加 quantum 检索 GitHub README，未找到同版作者程序。
+**本页保留原半末位判定。** 另见[本轮临界值与整篇判定](FERN_THRESHOLDS_COMPARISON.md)。 [quant-ph/0409084v2](https://arxiv.org/pdf/quant-ph/0409084v2) 的九个印数按[原定半末位](results/fern-precision-20261218/protocol.md)通过 4 项。离线按知识索引、[V.B](FERN_GENERALIZED_COMPARISON.md)和[CSS](FERN_CSS_COMPARISON.md)已有摘录定位。核对了 v2 全文和[源稿](https://arxiv.org/src/quant-ph/0409084v2)。第 6 页的四个数、第 9–10 页的 x、k、C 在[第一版](https://arxiv.org/src/quant-ph/0409084v1)中已经相同。第一版缩写的 g 把 d 写成二次幂，与其上方分量式不一致，v2 已统一为四次幂。这里沿用 v2。按预印本号加 quantum 检索 GitHub README，未找到同版作者程序。
 
 ## 本次独立计算
 

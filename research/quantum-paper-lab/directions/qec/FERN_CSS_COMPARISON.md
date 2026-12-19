@@ -1,6 +1,6 @@
 # 七比特 CSS 码在什么条件下收敛到恒等信道
 
-Fern 等在[预印本 v2 第 9–10 页](https://arxiv.org/pdf/quant-ph/0409084v2#page=10)给出七比特码的级联映射。**单位圆上的临界角和对应的 b 坐标均达标。** 对角信道的临界值、该处的导数与一阶估算系数超过末位半单位。五项中两项达标，仅覆盖这组数值例子。
+Fern 等在[预印本 v2 第 9–10 页](https://arxiv.org/pdf/quant-ph/0409084v2#page=10)给出七比特码的级联映射。**单位圆上的临界角和对应的 b 坐标均达标。** 对角信道的临界值、该处的导数与一阶估算系数超过末位半单位。五项中两项达标，仅覆盖这组数值例子。另见[本轮临界值与整篇判定](FERN_THRESHOLDS_COMPARISON.md)。
 
 [计算条件](results/fern-css-20261217/protocol.md) · [逐项差值](results/fern-css-20261217/comparison.csv) · [迭代结果](results/fern-css-20261217/metrics.json) · [运行记录](results/fern-css-20261217/run.json)
 

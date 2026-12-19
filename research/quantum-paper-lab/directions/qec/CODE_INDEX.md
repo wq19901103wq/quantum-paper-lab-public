@@ -9411,6 +9411,62 @@ Post-hoc display hypotheses on all eleven distinct roots, including hashing.
 
 
 
+## [fern_thresholds.py](scripts/fern_thresholds.py)
+
+Fern 等 quant-ph/0409084v2 的广义 Shor 与七位 CSS 码，按级联终点求临界值。
+
+### `majority(n, t)`
+
+从轴分量得到错误概率，用二项分布计算奇数多数恢复后的轴分量。
+
+### `shor(t, m, axis)`
+
+依次应用 m 位的位翻转恢复和 5 位的相位翻转恢复。
+
+### `g(a, b=0, c=0, d=0)`
+
+计算七位 CSS 码的一个分量，后两项为零时得到 VI.A.1 的平面映射。
+
+### `signed(v)`
+
+按 XI、XX、XY、XZ 的排列更新整行，只有 XY 前带负号。
+
+### `sin_cos(t)`
+
+在绝对值不超过 0.6 弧度的范围内独立计算正弦、余弦。
+
+### `converge(v, step, index, tol=TOL)`
+
+所有分量都到达指定端点才返回结果，超过预算抛错。
+
+### `trajectory(key, t)`
+
+从轴分量、圆周高度或旋转角直接判断最终去向。
+
+### `pauli(v, m, indices)`
+
+逐级传播四种 Pauli 联合概率，判断选定的轴是否到达终点。
+
+### `bracket(run, lo, hi, high=1)`
+
+用两个终点不同的输入二分 50 次，保留最后两端和所需级数。
+
+### `adjacent(key, p)`
+
+记录印数和相邻两点的去向，另用完整 Pauli 分布或负角核对。
+
+### `css(x, e, c)`
+
+从正文给出的等幅扰动初态出发，迭代至首分量到 1 或全行到零。
+
+### `coefficient(x, k)`
+
+从不动点和导数求三项等幅扰动的四阶系数。
+
+### `evaluate()`
+
+计算各阈值与四阶系数，对照正文和旧记录，保留两种精度下的差值。
+
 ## [fern_two_depths.py](scripts/fern_two_depths.py)
 
 Finite-depth dual-Pauli thresholds for Fern's five-qubit code.

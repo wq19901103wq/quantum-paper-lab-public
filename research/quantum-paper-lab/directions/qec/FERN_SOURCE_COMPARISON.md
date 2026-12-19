@@ -1,6 +1,6 @@
 # Fern 等七位 CSS 码为何第一步下降后仍能收敛
 
-**论文选的系数 7 介于两个临界值之间。** 让初态的首分量写成 x + cε⁴。三个小分量等幅时，保证小扰动下最终收敛的一阶分界约为 6.147276，要求首步就不下降则约为 15.032422。七档 c=7 的首分量均先下降，随后全部在 120 级内到达目标。正文九个数按[原协议](results/fern-precision-20261218/protocol.md)仍通过 4 个，整篇保留部分复现。
+**论文选的系数 7 介于两个临界值之间。** 让初态的首分量写成 x + cε⁴。三个小分量等幅时，保证小扰动下最终收敛的一阶分界约为 6.147276，要求首步就不下降则约为 15.032422。七档 c=7 的首分量均先下降，随后全部在 120 级内到达目标。正文九个数按[原协议](results/fern-precision-20261218/protocol.md)仍通过 4 个，当时列为部分复现。见[本轮临界值与整篇判定](FERN_THRESHOLDS_COMPARISON.md)。
 
 [预印本 v2 第 9–10 页](https://arxiv.org/pdf/quant-ph/0409084v2#page=9) · [期刊版与各节结果](FERN_EQUAL_AXES_COMPARISON.md) · [本次条件](results/fern-source-20261219/protocol.md) · [逐档差值](results/fern-source-20261219/comparison.csv) · [全部轨迹摘要和取整对照](results/fern-source-20261219/metrics.json)
 

@@ -1,6 +1,6 @@
 # Fern 等的广义 Shor 码在等轴信道下的纠错范围
 
-[原文 v2 第 6 页 V.B](https://arxiv.org/pdf/quant-ph/0409084v2#page=6) 末句的优势在**趋于恒等的范围**上成立。对每个物理 y，15 位独占区为 **B₁₅ < t ≤ B₂₅**，两码都成功为 **B₂₅ < t ≤ 1**。B₁₅≈0.850432422751，B₂₅≈0.916208432967，差 0.065776010216。端点按下文精确根取。25 位没有独占区，却可在低噪声时首轮更好。九个印数通过 4 个，整篇仍为**部分复现**。
+[原文 v2 第 6 页 V.B](https://arxiv.org/pdf/quant-ph/0409084v2#page=6) 末句的优势在**趋于恒等的范围**上成立。对每个物理 y，15 位独占区为 **B₁₅ < t ≤ B₂₅**，两码都成功为 **B₂₅ < t ≤ 1**。B₁₅≈0.850432422751，B₂₅≈0.916208432967，差 0.065776010216。端点按下文精确根取。25 位没有独占区，却可在低噪声时首轮更好。九个印数通过 4 个，当时列为部分复现。见[本轮临界值与整篇判定](FERN_THRESHOLDS_COMPARISON.md)。
 
 [IEEE 正式版](https://people.eecs.berkeley.edu/~sastry/pubs/Pdfs%20of%202006/FernGeneralized2006.pdf)第 453、457、458 页的四个轴阈值和五个 CSS 数值与预印本相同。第 452 页式 (10) 及紧接的说明仍分别写 ε/2 和 ε。上述数值逐页对照了[作者书目链接](https://people.eecs.berkeley.edu/~sastry/2006Publications.htm)中的 PDF，正文检索会漏掉数学字体中的数值。按题名与编号检索 GitHub README 未找到作者程序。复用了[精度计算 87432c5f](https://github.com/wq19901103wq/quantum-paper-lab-public/commit/87432c5f)和[完整 Pauli 枚举 b569f6cc](https://github.com/wq19901103wq/quantum-paper-lab-public/commit/b569f6cc)。
 
