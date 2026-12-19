@@ -1,0 +1,53 @@
+{
+  "experiment": {
+    "id": "control-qnd-scales",
+    "direction": "control",
+    "environment": ".deps/bk98",
+    "script": "scripts/qnd_scales.py",
+    "scope": "复算 Kimble 等图 4 源图的六条曲线，用相邻割线斜率比检验固定角虚线的横纵对数坐标能否单独缩放。"
+  },
+  "date": "2026-12-19",
+  "status": "passed",
+  "status_scope": "execution",
+  "exit_code": 0,
+  "paper_id": "doi:10.1103/PhysRevD.65.022002",
+  "paper_reproduced": false,
+  "scope": "复算 Kimble 等图 4 源图的六条曲线，用相邻割线斜率比检验固定角虚线的横纵对数坐标能否单独缩放。",
+  "result": "图 4 固定角虚线通过 16/117 点，其余五线 197/197。固定角振幅原图约 1.018312，计算 1.298065，差 +0.279753。允许虚线单独平移并按任意正倍数缩放两个对数轴，仍无法与参照线共用同一压缩因子。",
+  "limitations": "固定角度、功率及其余曲线的坐标。未排除其他物理模型或非线性图形处理，缺原作图程序。",
+  "python": "3.11.15",
+  "dependencies": "Python 3.11 standard library. Archived GWINC 0.6.2 output.",
+  "command": [
+    "python3",
+    "-B",
+    "scripts/qnd_scales.py",
+    "--output",
+    "replay/qnd-scales/metrics.json"
+  ],
+  "test_command": [
+    "python3",
+    "-B",
+    "-m",
+    "unittest",
+    "discover",
+    "-s",
+    "tests",
+    "-p",
+    "test_qnd_scales.py"
+  ],
+  "reproduction_guide": "QND_SCALES_COMPARISON.md",
+  "sha256": {
+    "scripts/qnd_scales.py": "e1e19ce4aa81150db9aa682fbab931276b40907fd9fe6d68f8516fd446816b0a",
+    "tests/test_qnd_scales.py": "2dcd9ef8283f31e95218b37e6966c89513264e0e506711685f8b9f8fb2e981d0",
+    "results/qnd-scales-20261219/comparison.csv": "db5c5145827c5d9a68dffe9fa18df8830944f717e0b02174f84f45473d452abb",
+    "results/qnd-scales-20261219/metrics.json": "a95b05ac0751b7f0da3490d96cd7b28e6b350ffa9ca6c2e5f7152e351e591d8b",
+    "results/qnd-scales-20261219/protocol.md": "b70102decc85facb952f5a6b4896925b88afef20f39a44d372eefbf8c19b8a7e",
+    "scripts/qnd_dashed.py": "f89a22547a5a3502ca8262058e8df2b49a440cf165a2ab1c9329bbe2477c1fe6",
+    "scripts/qnd_optics.py": "597df4364a4ae2e6f40182c2ac037f0b8fc3160a01ee0ba42a3edd13365df3e8",
+    "scripts/qnd_source.py": "adda04f5bbc456e1289d1790dcba5136d777ec246150a6b7def8417d9b0e1f9a",
+    "results/qnd-source-20261216/source.csv": "0aa03016d2fb2c41ef09cb15c75cf51e64d7be27e74e11456959fa81de30d57f"
+  },
+  "source": "https://arxiv.org/src/gr-qc/0008026v2",
+  "figure_eps_sha256": "c97de759dd67d80d5fb69ddd3074eb5c9f542397e746f78c07b0d0c0ccbcd680",
+  "original_target_passed": false
+}
