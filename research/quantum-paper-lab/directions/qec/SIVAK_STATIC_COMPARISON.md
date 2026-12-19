@@ -2,6 +2,8 @@
 
 Sivak 等，*Reinforcement learning control of quantum error correction*，Nature 655, 879–884 (2026)。[正文图 5](https://www.nature.com/articles/s41586-026-10759-2/figures/5) · [补充 VI B、VII A、VIII](https://static-content.springer.com/esm/art%3A10.1038%2Fs41586-026-10759-2/MediaObjects/41586_2026_10759_MOESM1_ESM.pdf) · [原图读数与电路结构](SIVAK_SCALING_COMPARISON.md) · [图 5a 和 S8 漂移训练](SIVAK_STIM_COMPARISON.md)
 
+本页学习速度只算了中心差分，原图却含单边端点。[补做的 12 组小 P 训练](SIVAK_SENSITIVITY_COMPARISON.md)统一差分口径后，确认每门 1 和 10 个参数的速度仍偏低。旧结果保留供对照。
+
 **部分复现。** 在本地电路上，21 组训练的逻辑错误率都下降了。逐组比较，第 500 轮的 95% 区间上限均低于第 0 轮的区间下限。两者最接近的是 [P=30、d=3](results/rl-qec-static-20261213/P30_d3/evaluation.csv)，起点下限仍是末点上限的 31.1 倍。这个比较只反映各组固定策略的采样误差。
 
 本批仍有两个问题。第一，多条轨迹在训练开始时已经靠近本地交叉区，难以证明所有码距都实现了从阈值上方到下方的转变。第二，较大码距最优策略的逻辑失败太少，无法判断相对最优值的学习速度是否与码距无关。[新一批 P=30 训练](SIVAK_THRESHOLD_COMPARISON.md)在改变噪声标定并用独立样本估计基线初值后，七条曲线均下穿论文阈值。补测后可以比较七个码距的速度，但每个条件只有一条完整训练轨迹。

@@ -3699,6 +3699,13 @@
       "scope": "从已存计数重算图 5c 码距 13 和 15 的学习速度。固定 16 条训练轨迹，比较原有、新增和合并理想参照，分别估计训练种子与测量的影响。见 SIVAK_SEEDS_COMPARISON.md。"
     },
     {
+      "id": "qec-sivak-sensitivity",
+      "direction": "qec",
+      "environment": ".deps/zen-ppo",
+      "script": "scripts/sivak_sensitivity_analysis.py",
+      "scope": "用两批小 P 训练和已有 P=30 轨迹对照图 5c，按倒数坐标和式 (8) 分别比较学习速度。"
+    },
+    {
       "id": "qec-sivak-size",
       "direction": "qec",
       "environment": ".deps/zen-ppo",

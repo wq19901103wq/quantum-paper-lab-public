@@ -34,6 +34,8 @@ python3.11 scripts/bravyi_haah_classification.py | cmp - results/bravyi-haah-202
 
 ## 怎样从多轮有噪测量判断逻辑信息是否翻转？
 
+- [Sivak 图 5c 的学习速度能否在三档控制参数下同时复现？](SIVAK_SENSITIVITY_COMPARISON.md)。码距 3、5、7 下，先导训练每门 1、10 个参数的学习速度分别比图 5c 红线低 29.85%、29.75%，沿用的 30 参数组低 1.28%。
+
 ![AlphaQubit 在一轮内整合各稳定子的读数，用循环隐状态连接各轮，在终止测量后预测逻辑翻转。](figures/alphaqubit-rounds.svg)
 
 稳定子测量提供错误的线索。同一轮里，Transformer 让不同位置交换信息。到了下一轮，它将新读数和上一轮留下的状态合并。这里的独立实现使用作者公开 Pauli+ 数据做短训练，论文的预训练和原条件基线仍见对照报告。

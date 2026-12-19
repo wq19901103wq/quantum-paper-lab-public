@@ -2,6 +2,8 @@
 
 Sivak 等，*Reinforcement learning control of quantum error correction*，Nature 655, 879–884 (2026)。[正文图 5 和图注](https://www.nature.com/articles/s41586-026-10759-2/figures/5) · [补充材料 VI B、VII A、VIII](https://static-content.springer.com/esm/art%3A10.1038%2Fs41586-026-10759-2/MediaObjects/41586_2026_10759_MOESM1_ESM.pdf) · [图 5a 和 S8 的漂移训练](SIVAK_STIM_COMPARISON.md) · [本次结果](results/rl-qec-scaling-20261213/metrics.json)
 
+[后续逐点复算和训练](SIVAK_SENSITIVITY_COMPARISON.md)按二阶端点、中心差分和图 5b 的前一时刻解释了图 5c 的 778/780 个对象，包含框外点。另两点仍有差异。
+
 本页记录电路和原图复算。[后续独立训练](SIVAK_STATIC_COMPARISON.md)在本地补设参数下得到的交叉位置为 2.677×10⁻³，和本页由原图读出的 1.795×10⁻³ 分开比较。
 
 **部分复现。** 电路变大时，每个探测器仍只受少量门影响。在本地重建的 10 周期电路里，码距从 5 增到 15，每个探测器最多都依赖 25 个不同门通道。这个条件有利于分开学习局部控制。要确认达到同等纠错效果所需的训练轮数，还缺原训练配置。

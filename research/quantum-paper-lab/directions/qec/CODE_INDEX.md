@@ -14461,6 +14461,26 @@ Change only the realized deviations, retaining all pre-update means.
 
 
 
+## [sivak_arity_transfer.py](scripts/sivak_arity_transfer.py)
+
+Transfer the Fig. 5b pilot protocol to Fig. 5c at smaller control counts.
+
+### `class Pilot(sim.Memory)`
+
+
+
+### `Pilot.__init__(self, d, p)`
+
+
+
+### `Pilot.initial_baseline(self, agent)`
+
+
+
+### `Pilot.measure(self, rates, epoch, seed, *, shots=None)`
+
+
+
 ## [sivak_bound.py](scripts/sivak_bound.py)
 
 Bound Fig. 5b d=3 ideal failure for every allowed pair of gate-class rates.
@@ -15721,6 +15741,86 @@ Plot training repeats under Eq. (8) separately from the actual Fig. 5c coordinat
 
 
 ### `plot.value(method, source, key)`
+
+
+
+## [sivak_sensitivity.py](scripts/sivak_sensitivity.py)
+
+Controlled Fig. 5c training with the upstream per-parameter sensitivity.
+
+### `class FixedSensitivity(sim.Memory)`
+
+
+
+### `FixedSensitivity.__init__(self, d, p)`
+
+
+
+### `FixedSensitivity.measure(self, rates, epoch, seed, *, shots=None)`
+
+
+
+### `train_one(job, *, environment)`
+
+
+
+### `run(environment, description)`
+
+
+
+## [sivak_sensitivity_analysis.py](scripts/sivak_sensitivity_analysis.py)
+
+Contrast Fig. 5c velocity estimates at fixed per-gate and per-control sensitivity.
+
+### `derivative(x)`
+
+Return -100 dx/dt on the original unfiltered ten-epoch grid.
+
+### `check_paper(b, c)`
+
+
+
+### `inferred_ler(b, c)`
+
+The missing d=5, t=390 value from Fig. 5c, not a direct Fig. 5b reading.
+
+### `fit(x, y, keep)`
+
+Origin-constrained fit; a negative speed is still an observation.
+
+### `eligible(counts, floor)`
+
+A derivative needs the two adjacent samples, or all three edge samples.
+
+### `gap(ler, ref, d, coordinate)`
+
+
+
+### `series(ev, floor, d, coordinate)`
+
+
+
+### `summarize(ev, floor, paper, d, coordinate)`
+
+
+
+### `check_run(folder, d, p)`
+
+
+
+### `support_check(folder, b, c, points)`
+
+Post hoc: compare the same upper gap and reconstruct Eq. (8) from the PDF.
+
+### `support_row(p, model, axis, d, cap, x, y, use, common, u, v, ref)`
+
+
+
+### `plot(c, points, support, dest)`
+
+Plot the same reciprocal-coordinate sample selection as the fit.
+
+### `analyze(folder, output)`
 
 
 
