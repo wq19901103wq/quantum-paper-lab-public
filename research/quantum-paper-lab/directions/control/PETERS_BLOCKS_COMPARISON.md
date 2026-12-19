@@ -11,7 +11,7 @@
 | [图 4a–c 独立训练](results/peters-blocks-20261219/metrics.json) | 两个工况、三类 SAC 各五份。沿用另五组 25 份结果，高温仿射五份完整替换。柱值 12/12，高温三条曲线合计 300/300。 |
 | [修订图 5 标定](CAVITY_COMPARISON.md#peters-calibration) | 已从模型重算 101 个透射率点，达到原定精度。 |
 
-[作者 ad938ca](https://github.com/math2peters/deep_RL_cavity_feedback_cooling/tree/ad938ca8c7643891f7e21e0e93caba17471b89c9)更正腔噪声后重新生成图 3，替换图 4，删除表 I。图号及结果仅对这一版有效。图 3c、d 的 522 个实测回合是离线重放。图 4d 的[静态运算量估算](PETERS_OPERATIONS_COMPARISON.md)仍有差异，Kalman 为 336 次，作者 406 次，差 −70。初版原图 4 的其他扫描未全部重跑，旧模型[图 7 训练样例](PETERS_TRAINING_COMPARISON.md)按作者原日志从末箱计算需 2,650 回合，比正文多 400。两者均未作为修订模型的控制器成绩。后续版本的[摩擦曲线](PETERS_KERNELS_COMPARISON.md)另计。
+[作者 ad938ca](https://github.com/math2peters/deep_RL_cavity_feedback_cooling/tree/ad938ca8c7643891f7e21e0e93caba17471b89c9)更正腔噪声后重新生成图 3，替换图 4，删除表 I。图号及结果仅对这一版有效。图 3c、d 的 522 个实测回合是离线重放。图 4d 的[静态运算量估算](PETERS_OPERATIONS_COMPARISON.md)仍有差异，Kalman 为 336 次，作者 406 次，差 −70。初版原图 4 的其他扫描未全部重跑，旧模型[图 7 训练样例](PETERS_TRAINING_COMPARISON.md)按作者原日志从末箱计算需 2,650 回合，比正文多 400。[另跑一次旧模型](PETERS_ONLINE_COMPARISON.md)为 2,750 回合，比正文多 500。两次结果均单列。后续版本的[摩擦曲线](PETERS_KERNELS_COMPARISON.md)另计。
 
 ## 只改变双 Q 网络第一层的分块方式
 

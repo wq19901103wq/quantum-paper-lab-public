@@ -8940,6 +8940,17 @@
         "quantum-control",
         "reproduction-methods"
       ]
+    },
+    {
+      "id": "peters-online-comparison",
+      "path": "directions/control/PETERS_ONLINE_COMPARISON.md",
+      "title": "Peters 图 7 的在线学习速度",
+      "category": "implementation",
+      "summary": "按更正噪声模型前的作者训练程序，从随机策略独立重跑图 7 的在线奖励与首次达到末箱九成的回合。",
+      "topic_ids": [
+        "quantum-control",
+        "reproduction-methods"
+      ]
     }
   ],
   "search_goal_groups": [
@@ -15685,7 +15696,8 @@
         "takeno-dynamics-comparison",
         "peters-selection-comparison",
         "takeno-ideal-comparison",
-        "peters-blocks-comparison"
+        "peters-blocks-comparison",
+        "peters-online-comparison"
       ],
       "relations": [
         {
@@ -15972,6 +15984,11 @@
           "catalog": "runs",
           "id": "control-peters-blocks",
           "reason": "在修订版的两种工况下，对照 12 项能量及存活率、三条高温曲线和六种反馈控制器的能量排名。"
+        },
+        {
+          "catalog": "runs",
+          "id": "control-peters-online",
+          "reason": "按更正噪声模型前的作者训练程序，从随机策略独立重跑图 7 的在线奖励与首次达到末箱九成的回合。"
         }
       ]
     },
@@ -16572,7 +16589,8 @@
         "dense-fock-comparison",
         "takeno-ideal-comparison",
         "zhang-pump-model-comparison",
-        "peters-blocks-comparison"
+        "peters-blocks-comparison",
+        "peters-online-comparison"
       ],
       "relations": [
         {
@@ -18959,6 +18977,11 @@
           "catalog": "runs",
           "id": "control-peters-blocks",
           "reason": "在修订版的两种工况下，对照 12 项能量及存活率、三条高温曲线和六种反馈控制器的能量排名。"
+        },
+        {
+          "catalog": "runs",
+          "id": "control-peters-online",
+          "reason": "按更正噪声模型前的作者训练程序，从随机策略独立重跑图 7 的在线奖励与首次达到末箱九成的回合。"
         }
       ]
     },
