@@ -1,0 +1,71 @@
+{
+  "experiment": {
+    "id": "qec-cat-erratum",
+    "direction": "qec",
+    "environment": ".venv",
+    "script": "scripts/cat_erratum.py",
+    "scope": "按正式勘误复算表 I、图 8、图 9 与注 [36]。用分开计熵的下界和 25 位内的两层码检查阈值次序。"
+  },
+  "date": "2026-12-19",
+  "status": "passed",
+  "status_scope": "execution",
+  "exit_code": 0,
+  "paper_id": "arxiv:quant-ph/9706061",
+  "paper_reproduced": false,
+  "scope": "按正式勘误复算表 I、图 8、图 9 与注 [36]。用分开计熵的下界和 25 位内的两层码检查阈值次序。",
+  "result": "表 I 的 15 行和图 9 的 43 项达标。图 8 用同一采样网格、限幅样条和方端帽，1,259 个位置均在半线宽内（含推断设置，作者未确认）。内 3 外 5 的阈值为 0.809747905，原文 0.81112，差 −0.001372095。",
+  "limitations": "原连续曲线通过 1,014/1,259，仅加样条通过 1,256/1,259。勘误未改注 [36]，3×5 与直接散列的优劣次序仍和原注相反。",
+  "python": "Python 3.11.15",
+  "dependencies": "Python 3.11 standard library",
+  "command": [
+    "python3",
+    "-B",
+    "scripts/cat_erratum.py",
+    "--output",
+    "replay/cat-erratum/metrics.json"
+  ],
+  "test_command": [
+    "python3",
+    "-B",
+    "-m",
+    "unittest",
+    "discover",
+    "-s",
+    "tests",
+    "-p",
+    "test_cat_erratum.py"
+  ],
+  "reproduction_guide": "CAT_ERRATUM_COMPARISON.md",
+  "sha256": {
+    "scripts/cat_erratum.py": "2db1130195704d0572b7863a407d908415d5af64d55ad8b3cd6f0fd92967eb3a",
+    "scripts/cat_capacity.py": "f665914bb3917154cf1b4eea489ec523841da300f108898fd67bd086f43da01a",
+    "scripts/cat_caps.py": "278f92ee66e93b0d0f20780b07763f4fadf7e3d8ef999429bf74f38e4d015379",
+    "scripts/cat_strokes.py": "7d80b20b06d88ee40ff6cfd077d72595507af0b7cedac9dea2dfe9c25f2c948f",
+    "scripts/cat_bezier.py": "1f7aba55aedd409003941db19e3222e251f8d034f32fcae8aa8adc7d2bdbfea8",
+    "scripts/cat_interpolation.py": "5660e710b337c300511d6d44c8923cde21a7eb4188d005565b89fce1f3ba0483",
+    "scripts/shor_spline.py": "4b0ed3a00f8284f5dd65a6868cf3e86787ba14a5948d767266886d84734e6f4e",
+    "scripts/shor_dashes.py": "60256878d067944a2bd10437d065c6c2efdf916df801eb0514d4f0ab5327a0a2",
+    "tests/test_cat_erratum.py": "c47b8c73bad9cfdf417a8d38a482140c6421b6701c2043eb5d611aa73e72cedc",
+    "results/cat-capacity-20261214/vertices.csv": "d39ae677ba512ad744148b2fe4d99de1a5025bf94d7041a732b250c11370b6cd",
+    "results/cat-capacity-20261214/figures.csv": "596f71d421a474e41c1bac6d69eba88164278088110195945544a75fb0871396",
+    "results/cat-capacity-20261214/reference.csv": "fdb3a789f22cb5c16f0df75bc87d3683b157bd49e263f4ebd7873c17c16ab53c",
+    "results/cat-erratum-20261219/bound.csv": "8b692e6c7e668c50747aff960a80ebee03d56b84acfdbc6220ff067589ff4e29",
+    "results/cat-erratum-20261219/comparison.csv": "bee9f6c13f3491a5b557612143466741c40528b79a777df8616e12f86c0e1141",
+    "results/cat-erratum-20261219/figure8.csv": "63151cba8e23736e6e455e1dc4800693709e56b34115e749ad6a31e05ecb2424",
+    "results/cat-erratum-20261219/figure9.csv": "7cc6174597fdb41755e88187a61931a752437c99c9624c02605b3782e41bad8f",
+    "results/cat-erratum-20261219/lengths.csv": "de9c154756b0a7f882edc55c5b5a90d0539b6b6d7d972922b942e7e31773bab2",
+    "results/cat-erratum-20261219/mass.csv": "a6c54779f66e0551b4010ab294e13c23fe40f68561208e864d9c48a9b77e40b4",
+    "results/cat-erratum-20261219/metrics.json": "b5ef76bac3d40a413699a66d8cd079ecd52b5af837bd7c1c250075fedc6fd394",
+    "results/cat-erratum-20261219/protocol.md": "d770e2521b0e9de8e40be0356fe11c3524125d606a776248a2976cdb362498ab"
+  },
+  "result_kind": "simulation",
+  "sources_sha256": {
+    "cat.pdf": "ef2c0745231cbc8001cd9472a70c7a50c31c70951ca7578d96a4a2813ebc0b19",
+    "sschart.ps": "efc5b1a8add79ab1d74567be91e34f4ae554901b6af2cf8e4814734005876b60",
+    "ss10.tex": "016057e24682c800372385626976b555a9b4b7f2bed9576f76c2ad8d72267667",
+    "threshold.ps": "3c6f732ebb74019795ed3b5faded10e14452794cb0d5c1a3bf9c9862fb281d47",
+    "quant-ph-9706061v3-source.tar.gz": "9adcd1b15ba83137d0cec1c9e0ead8c16ed2d6ef0b06e4eb03477a295e1e04e3",
+    "PhysRevA.59.1717.pdf": "bccca85afe8c24fc06b8bad3bdf2fb3489ec6035f8496d7ac135ae421c56a4ef",
+    "quant-ph-9706061v1.pdf": "82181836ed096d89474b6da1cbe5eefae23669453450842f72c961af4bc929ad"
+  }
+}
