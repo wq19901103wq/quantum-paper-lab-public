@@ -1,0 +1,67 @@
+{
+  "experiment": {
+    "id": "control-broadband-journal",
+    "direction": "control",
+    "environment": ".deps/bk98",
+    "script": "scripts/broadband_journal.py",
+    "scope": "宽带传态图 5–7 刊版在保真度 0.51 和 0.55 的交点，十个标称带宽的端点与式 (62)、(78) 频率换算。"
+  },
+  "date": "2026-12-19",
+  "status": "passed",
+  "status_scope": "execution",
+  "exit_code": 0,
+  "paper_id": "doi:10.1103/PhysRevA.62.022309",
+  "paper_reproduced": false,
+  "scope": "宽带传态图 5–7 刊版在保真度 0.51 和 0.55 的交点，十个标称带宽的端点与式 (62)、(78) 频率换算。",
+  "result": "图 5–7 共 25 个可见的连续带宽和 7 个可见的正文约数均与期刊笔画相容，每图共用一套刻度。十个标称频带内的保真度均至少为 0.51。",
+  "limitations": "连续带宽按原 ±0.05 仍为 1/10。步长 0.1 未获作者确认。装置频率换算为 0.501266，低于正文 0.56。",
+  "python": "3.11.15",
+  "dependencies": "Python 3.11.15, NumPy 1.26.4, SciPy 1.12.0, Matplotlib 3.7.2. PDF extraction only: Poppler pdfimages and Pillow 11.2.1.",
+  "command": [
+    "python3",
+    "-B",
+    "scripts/broadband_journal.py",
+    "--output",
+    "replay/broadband-journal/metrics.json"
+  ],
+  "test_command": [
+    "python3",
+    "-B",
+    "-m",
+    "unittest",
+    "discover",
+    "-s",
+    "tests",
+    "-p",
+    "test_broadband_journal.py"
+  ],
+  "reproduction_guide": "BROADBAND_JOURNAL_COMPARISON.md",
+  "sha256": {
+    "scripts/broadband_journal.py": "e6ad5c74c3d59dc39b4ceca64b3c63103d76a01d749b033258ec4f0210c8e1e4",
+    "tests/test_broadband_journal.py": "90e05b03e0031d65aad9db4a9fc9629127a0c303d8799a07174ae35107949f6c",
+    "results/broadband-journal-20261219/comparison.csv": "27768bce97bffe78fdab1fccac99ba7d5efd3f310d86865747d593d9d2d9060d",
+    "results/broadband-journal-20261219/comparison.png": "f3601c9e708880d372f1cddc17f073e27129da6703bb524026cda1dc16cb5060",
+    "results/broadband-journal-20261219/edges.csv": "530ba01a0fc92fe67fa59e75f488daae33bb45cfa8582ed02d1ce32634459850",
+    "results/broadband-journal-20261219/metrics.json": "a8c67d2bb9d7dc1a3d622586b3abae6db0d47896bab4223339fb9d6e5992d3c1",
+    "results/broadband-journal-20261219/protocol.md": "bb528aa0737fb40d9b62f50158f25d34b35d926ad54c89d81e9261c42694ad51",
+    "results/broadband-journal-20261219/reference.csv": "6d805b576a090278c5ba1c387d561349e3d752e673e99cf17edbacc90eaf400b",
+    "results/broadband-journal-20261219/text.csv": "9db9dfdfcc9cbed9de2d290a4aeb47f4e8f461624f82d830a36148ea8ebf4da5",
+    "scripts/broadband.py": "aee748f50fe6e42c8bfb3877c50eac74e37498c5d8083f9fe45a8d116fec9b57",
+    "scripts/broadband_direct.py": "a48db81a73a7dad8c381345e9a8aa7fd1e590d4039fedd277a186b563e5af77c",
+    "scripts/broadband_swap.py": "4efe0f8e39744faab47ed642a1579135ef4805df17e2f6b35ce31662d992b0eb",
+    "scripts/opo_spectrum.py": "75b2f5f6fd8ac3f1adb103accf291ed81c7c3367907c7002d401494e1da8ddcb",
+    "results/broadband-20261214/reference.csv": "e2daa4957a05e408cd9924de1883e600b6f32f380169210b83367c1ab3167ac6",
+    "results/broadband-20261214/protocol.md": "46ff1ebac49793a70385470f805f4c6ac0deee8db29276ebda23301def72b1fa"
+  },
+  "source_pdf_sha256": "96226815115ea413b244cff0d49a107c76dc8d68015d36456904984399fae5b0",
+  "source_pdf_url": "https://authors.library.caltech.edu/api/records/d66sd-kdr91/files/LOOpra00.pdf/content",
+  "extraction_command": [
+    "python3",
+    "-B",
+    "scripts/broadband_journal.py",
+    "--pdf",
+    "../../references/kimble/fulltext/d66sd-kdr91/LOOpra00.pdf",
+    "--output",
+    "replay/broadband-journal/metrics.json"
+  ]
+}

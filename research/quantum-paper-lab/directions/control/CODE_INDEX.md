@@ -1649,6 +1649,74 @@ Necessary threshold outer envelope; endpoint pumps can differ.
 
 
 
+## [broadband_journal.py](scripts/broadband_journal.py)
+
+Read PRA 62 022309, Figs. 5–7 at two fidelity levels. Keep the original tests separate.
+
+### `spans(line)`
+
+Closed intervals of consecutive ink pixels.
+
+### `midpoint(pair)`
+
+
+
+### `read_panel(fig, image)`
+
+
+
+### `extract(pdf)`
+
+
+
+### `width_band(row)`
+
+Full width at one shared image row; endpoint and tick cells are closed.
+
+### `intersects(bands, width, tol=0.0)`
+
+
+
+### `full_width(fig, e, level)`
+
+
+
+### `full_width.gap(w)`
+
+
+
+### `compare(strokes)`
+
+
+
+### `exact_fidelity(fig, pump, frequency)`
+
+Rational evaluation of Eqs. (65), (71), independent of numeric gain search.
+
+### `edges()`
+
+
+
+### `common_axes(strokes, rows, fig)`
+
+Can *both* endpoints of every width share one set of tick positions?
+
+### `plot(rows, strokes, path)`
+
+Intervals are graphical resolution, not confidence intervals.
+
+### `archived()`
+
+
+
+### `evaluate(strokes, output)`
+
+
+
+### `evaluate.score(group, key)`
+
+
+
 ## [broadband_modes.py](scripts/broadband_modes.py)
 
 Finite-window mode diagnostics; Python 3.11 standard library, offline.
