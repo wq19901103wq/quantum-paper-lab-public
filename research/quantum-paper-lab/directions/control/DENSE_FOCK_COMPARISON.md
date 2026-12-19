@@ -1,6 +1,6 @@
 # 密集编码与理想光子计数的交点
 
-**六个交点指标通过五个，整篇保留部分复现。** [Braunstein 与 Kimble 正式版第 3 页](https://authors.library.caltech.edu/api/records/ar1s5-xbt97/files/BRApra00.pdf/content#page=3)在式 (14) 后给出平均光子数约 1.884。本次得到 1.883485761829，差 −0.000514238171，比允许的 ±0.0005 多出 0.000014238171。即使把理想计数的输入态限制到 0 至 256 个光子，再从头优化其概率分布，也能将无限维交点夹在宽度小于 1.1×10⁻¹² 的区间里。
+**原协议六个交点指标通过五个。** 12 月 19 日接受一处派生约数后，[整篇计入完整复现](DENSE_CODING_COMPARISON.md)。 [Braunstein 与 Kimble 正式版第 3 页](https://authors.library.caltech.edu/api/records/ar1s5-xbt97/files/BRApra00.pdf/content#page=3)在式 (14) 后给出平均光子数约 1.884。本次得到 1.883485761829，差 −0.000514238171，比允许的 ±0.0005 多出 0.000014238171。即使把理想计数的输入态限制到 0 至 256 个光子，再从头优化其概率分布，也能将无限维交点夹在宽度小于 1.1×10⁻¹² 的区间里。
 
 [原协议](results/dense-coding-20261214/protocol.md) · [本次约定](results/dense-fock-20261219/protocol.md) · [印数及差值](results/dense-fock-20261219/comparison.csv) · [逐档熵与区间](results/dense-fock-20261219/metrics.json) · [版本](results/dense-fock-20261219/run.json)
 

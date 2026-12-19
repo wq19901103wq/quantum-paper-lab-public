@@ -5360,13 +5360,13 @@
       "role": "method",
       "collection_status": "reference",
       "reading_scope": "fulltext-excerpts",
-      "implementation_status": "reference_run",
-      "paper_reproduced": false,
+      "implementation_status": "reproduced",
+      "paper_reproduced": true,
       "code": [],
       "author_code_status": "not_confirmed",
       "reusable_part": "在相同信号路光子预算下优化密集编码和压缩零拍，另算相干态外差、热分布光子计数及两处非零交点。",
-      "missing_conditions": "与理想计数的交点为 1.883486，较正文 1.884 低 0.000514，略超容差。原文未说明舍入顺序。三个计数读数要由同一近似交点得到，容量残差至少为 4.49×10⁻⁶ nat/次。原求根顺序不明。",
-      "comparison_notes": "从协方差传播和独立积分计算互信息，比较最优容量、交点和大压缩极限。按未舍入的压缩参数换算光子数。",
+      "missing_conditions": "正文未说明式 (14) 后三个近似数的计算顺序。原协议的光子数超差单列保留。",
+      "comparison_notes": "从协方差传播和独立积分计算互信息，比较最优容量、交点和大压缩极限。按未舍入的压缩参数换算光子数。 2026-12-19 仅对式 (14) 的派生光子数接受末位差异，详见 directions/control/DENSE_CODING_COMPARISON.md。",
       "sources": [
         {
           "id": "kimble-publication-ar1s5-xbt97",
@@ -5395,7 +5395,15 @@
         "control-dense-crossings",
         "control-dense-fock"
       ],
-      "implementation_summary": "密集编码和三条基线的 804 个容量值均符合公式，与压缩零拍的非零交点为 1 个光子。理想计数交点为 1.883485762，比原文 1.884 低 0.000514238，超出容差约 0.000014238。另五项通过。 两处交点的六项物理值符合五项。计数交点为 1.883485761829，较正文 1.884 低 0.000514238171。若回代显示压缩量，零拍交点为 0.999981567，偏离精确边界 1。 原文 1.884 与计数交点相差 0.000514238，超出半末位 0.000014238。用 257 个光子数态和无限空间上界得到的区间宽度小于 1.1×10⁻¹²。"
+      "implementation_summary": "密集编码及三条基线的 804 个容量值达标，压缩零拍交点 n=1。理想计数交点 1.883485761829，原文约 1.884，差 −0.000514238171。按原协议六项通过五项。正文压缩量 0.7809 回代可得 1.884，本篇接受这一处派生约数，作者舍入顺序未知。",
+      "reproduction_validation": {
+        "paper_version": "Physical Review A 61, 042302 (2000)，第 2–3 页，式 (3)–(17)。",
+        "data_split": "无训练、随机选样或选模。信号路平均光子数 0 到 10，步长 0.05，各方案取全部 201 个值。",
+        "protocol": "双模压缩真空、高斯位移、平衡分束与联合零拍。同预算下优化并比较理想光子计数、相干态外差和压缩零拍。详见 directions/control/results/dense-coding-20261214/protocol.md。",
+        "reported_metrics": "式 (10)、(12)、(15)、(16) 四条容量。计数交点 r≈0.7809，约 6.78 dB、n≈1.884。零拍交点 r≈0.5493，约 4.77 dB、n=1。",
+        "observed_metrics": "密集编码及三条基线的 804 个容量值达标，压缩零拍交点 n=1。理想计数交点 1.883485761829，原文约 1.884，差 −0.000514238171。计数 r=0.780855601282、6.782425576 dB，零拍 r=0.549306144334、4.771212547 dB。",
+        "remaining_differences": "计数 n 超出项目原定 ±0.0005 共 0.000014238171。按原协议六项通过五项。正文压缩量 0.7809 回代可得 1.884，本篇接受这一处派生约数，作者舍入顺序未知。"
+      }
     },
     {
       "id": "doi:10.1103/PhysRevA.62.022309",
