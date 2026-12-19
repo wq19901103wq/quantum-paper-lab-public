@@ -6,6 +6,8 @@ Lougovski 等，*Verifying multipartite mode entanglement of W states*，[预印
 
 [事前约定](results/kimble-crosscheck-20261214/protocol.md) · [取数与搜索方法](results/kimble-crosscheck-20261214/README.md) · [逐点原值、计算值和差值](results/kimble-crosscheck-20261214/w_comparison.csv) · [追加计算条件](results/w-state-20261214/protocol.md) · [结果汇总](results/w-state-20261214/metrics.json)
 
+[补充计算](W_PHASES_COMPARISON.md)固定第二输入端有损及非负实振幅后，图 10–12 的 55 个虚线读数和 61 个新增坐标均在 ±0.02 内。允许反相后，图 12 有合法的完全可分态低于原图下沿。原比较与整篇部分复现的判断保留。
+
 ## 按原图横坐标比较
 
 以 p、q、r 表示真空、单激发和多激发概率。将单激发部分投影到四个 W 基态，比较方差之和 Δ。图 2 在单模、二模、三模极值态上的原文值为 3/4、1/2、5/12，直接投影的三个绝对误差均小于 10⁻¹²，限值为 10⁻⁹。式 (19) 与直接计算相差至多 6.02×10⁻¹⁴。
