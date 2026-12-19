@@ -1,6 +1,6 @@
 # 逐篇实现清单
 
-共 70 篇，754 项运行记录（含本地模拟与分析）；完整复现 6 篇。
+共 70 篇，755 项运行记录（含本地模拟与分析）；完整复现 6 篇。
 
 查跨方向的论文、方法和原文，可打开 [AI × 量子计算逐篇书目](docs/AI_QUANTUM_PAPERS.md)。本表按实现登记统计。
 
@@ -12,7 +12,7 @@
 | --- | ---: | --- |
 | [原子重排](directions/rearrangement/PAPERS.md) | 10 | 92 项运行记录；完整复现 0 篇 |
 | [成像、光镊生成与读出](directions/imaging-readout/PAPERS.md) | 7 | 48 项运行记录；完整复现 0 篇 |
-| [实验控制与自动优化](directions/control/PAPERS.md) | 28 | 250 项运行记录；完整复现 1 篇 |
+| [实验控制与自动优化](directions/control/PAPERS.md) | 28 | 251 项运行记录；完整复现 1 篇 |
 | [纠错与神经解码](directions/qec/PAPERS.md) | 23 | 351 项运行记录；完整复现 5 篇 |
 | [编译与调度](directions/compilation/PAPERS.md) | 2 | 13 项运行记录；完整复现 0 篇 |
 
@@ -288,6 +288,7 @@
 - [Zhang 等图 19 的传态保真度](directions/control/results/zhang-joint-20261215/metrics.json)：四组单参数约束都无共同解。Victor 下方块允许的可见度上限 0.981218，三角下限 0.983994。 限制：固定输入坐标和归一化增益，未排除多参数变化。
 - [连续变量传态的共同损耗](directions/control/results/zhang-loss-20261215/metrics.json)：130 mW 时，两组原文转换系数下的图 8 损耗区间均与图 10 不相交。 限制：放开转换系数后，有限网格不能排除所有连续取值。图 19 理论三角仍未吻合。
 - [Zhang 等连续变量传态的泵浦与增益扫描](directions/control/results/zhang-pump-20261214/metrics.json)：图 15 首轮通过 11/189 点，统一使用探测前增益后通过 189/189 点。 限制：图 8、10 缺逐点损耗，图 19 两组预测无法在同一条件下吻合。
+- [Zhang 图 10 单独使用一套腔损耗能否解释原曲线？](directions/control/results/zhang-pump-model-20261219/metrics.json)：图 10 允许每档分别选损耗后，按图注 0.019/W 和正文半高半宽 5.4 MHz，仍有 6/8 档无法同时解释两支谱。 限制：沿用阈下谱模型。图 7、10 的损耗相似，原文没有给出同一批次的逐档参数和图 10 作图函数。
 - [Zhang 等连续变量传态的输出保真度](directions/control/results/zhang-teleport-2003-20261214/metrics.json)：给定压缩和反压缩量，Bob 输出保真度 0.686184、噪声 2.82094 dB 均与第 IV D 节一致。 限制：该项直接采用论文给出的压缩量，只计算固定输入下的预测和初步取点。
 - [Zhang 等光束传态的图 19](directions/control/results/zhang-transfer-20261219/metrics.json)：给定图 10 的两组谱，图 19 方块和三角在同一 Victor 输出面通过 14/14。由图 8 独立前推，60 mW 三角比原图高 0.03476。 限制：方块使用实测输入。独立前推各列只有真空通过，7、12 mW 缺增益。图 8 和图 10 的共同损耗及 EOM 频响仍未确定。
 - [原子检测算法对比（本地模拟）](directions/imaging-readout/results/local-atom-detection/metrics.json)：历史高斯模拟已运行：80ms总错误率GN/Wiener/RL/ROI为0.66%/0.86%/1.11%/1.56%；这是简化模型结果，不构成论文Fig.11复现。 限制：17px PSF与20px间距不重叠；本地相机常数、8校准/12测试图；缺SR和类别分母，旧CR参照公式未对齐原文；计时为均值。

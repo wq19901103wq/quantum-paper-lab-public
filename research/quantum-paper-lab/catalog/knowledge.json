@@ -8917,6 +8917,18 @@
         "quantum-control",
         "reproduction-methods"
       ]
+    },
+    {
+      "id": "zhang-pump-model-comparison",
+      "path": "directions/control/ZHANG_PUMP_MODEL_COMPARISON.md",
+      "title": "Zhang 图 10 单独使用一套腔损耗能否解释原曲线？",
+      "category": "implementation",
+      "summary": "用图 10 同一泵浦下两支噪声共同限制带宽，再从图 7 的独立损耗前推图 8、10、19。",
+      "topic_ids": [
+        "kimble-lab",
+        "quantum-networks",
+        "reproduction-methods"
+      ]
     }
   ],
   "search_goal_groups": [
@@ -16541,7 +16553,8 @@
         "fern-equal-axes-comparison",
         "qnd-journal-comparison",
         "dense-fock-comparison",
-        "takeno-ideal-comparison"
+        "takeno-ideal-comparison",
+        "zhang-pump-model-comparison"
       ],
       "relations": [
         {
@@ -18918,6 +18931,11 @@
           "catalog": "runs",
           "id": "control-takeno-ideal",
           "reason": "从一组可达的泵浦参数出发，计算均方根相位误差固定时任意相位分布允许的理想压缩极限。"
+        },
+        {
+          "catalog": "runs",
+          "id": "control-zhang-pump-model",
+          "reason": "用图 10 同一泵浦下两支噪声共同限制带宽，再从图 7 的独立损耗前推图 8、10、19。"
         }
       ]
     },
@@ -19586,7 +19604,8 @@
         "bk-kernel-comparison",
         "cpf-reservoir-comparison",
         "qnd-journal-comparison",
-        "dense-fock-comparison"
+        "dense-fock-comparison",
+        "zhang-pump-model-comparison"
       ],
       "relations": [
         {
@@ -21915,6 +21934,11 @@
           "catalog": "runs",
           "id": "control-dense-fock",
           "reason": "在六个有限光子数空间中按平均能量约束最大化理想计数熵，用可达值和 Gibbs 熵夹住密集编码交点。"
+        },
+        {
+          "catalog": "runs",
+          "id": "control-zhang-pump-model",
+          "reason": "用图 10 同一泵浦下两支噪声共同限制带宽，再从图 7 的独立损耗前推图 8、10、19。"
         }
       ]
     },
@@ -22323,7 +22347,8 @@
         "zhang-transfer-comparison",
         "bk-kernel-comparison",
         "cpf-reservoir-comparison",
-        "dense-fock-comparison"
+        "dense-fock-comparison",
+        "zhang-pump-model-comparison"
       ],
       "relations": [
         {
@@ -22930,6 +22955,11 @@
           "catalog": "runs",
           "id": "control-dense-fock",
           "reason": "在六个有限光子数空间中按平均能量约束最大化理想计数熵，用可达值和 Gibbs 熵夹住密集编码交点。"
+        },
+        {
+          "catalog": "runs",
+          "id": "control-zhang-pump-model",
+          "reason": "用图 10 同一泵浦下两支噪声共同限制带宽，再从图 7 的独立损耗前推图 8、10、19。"
         }
       ]
     },
@@ -28940,7 +28970,8 @@
         "zhang-calibration-comparison",
         "zhang-gain-comparison",
         "zhang-axes-comparison",
-        "zhang-transfer-comparison"
+        "zhang-transfer-comparison",
+        "zhang-pump-model-comparison"
       ],
       "related_source_ids": [
         "kimble-author-feed"

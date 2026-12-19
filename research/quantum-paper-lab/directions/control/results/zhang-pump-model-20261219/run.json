@@ -1,0 +1,57 @@
+{
+  "experiment": {
+    "id": "control-zhang-pump-model",
+    "direction": "control",
+    "environment": ".deps/bk98",
+    "script": "scripts/zhang_pump_model.py",
+    "scope": "用图 10 同一泵浦下两支噪声共同限制带宽，再从图 7 的独立损耗前推图 8、10、19。"
+  },
+  "date": "2026-12-19",
+  "status": "passed",
+  "status_scope": "execution",
+  "exit_code": 0,
+  "paper_id": "doi:10.1103/PhysRevA.67.033802",
+  "paper_reproduced": false,
+  "scope": "用图 10 同一泵浦下两支噪声共同限制带宽，再从图 7 的独立损耗前推图 8、10、19。",
+  "result": "图 10 允许每档分别选损耗后，按图注 0.019/W 和正文半高半宽 5.4 MHz，仍有 6/8 档无法同时解释两支谱。",
+  "limitations": "沿用阈下谱模型。图 7、10 的损耗相似，原文没有给出同一批次的逐档参数和图 10 作图函数。",
+  "python": "3.11.15",
+  "dependencies": "Python standard library",
+  "command": [
+    "python3",
+    "-B",
+    "scripts/zhang_pump_model.py",
+    "--output",
+    "replay/zhang-pump-model/metrics.json"
+  ],
+  "test_command": [
+    "python3",
+    "-B",
+    "-m",
+    "unittest",
+    "discover",
+    "-s",
+    "tests",
+    "-p",
+    "test_zhang_pump_model.py"
+  ],
+  "reproduction_guide": "ZHANG_PUMP_MODEL_COMPARISON.md",
+  "sha256": {
+    "scripts/zhang_pump_model.py": "7a9c6ab2f284efe050bed01fc82cd8869e4470529bac4a06529aceb923406da5",
+    "tests/test_zhang_pump_model.py": "61a5969b07e68afd9f36c03a1e18f065c06051f08efc8334e8a46a43f384b417",
+    "results/zhang-pump-model-20261219/comparison.csv": "6d952c773b74c1d7d3a176186863a1fa11ade8097dd8880f656f901f0cb7a2ad",
+    "results/zhang-pump-model-20261219/metrics.json": "a2a591724c9e3cffb3afe3f114cf94e03a123237dfd2f5de59c9683eb9484f66",
+    "results/zhang-pump-model-20261219/protocol.md": "b322898adb21b07c5a57b7530a93f96ce1b4e7a3f7521d6aaa381e39a7a3961d",
+    "scripts/zhang_loss.py": "3335fafdf48ef097bd843abd8aee61a4c3a453e5e195e49bde5ddbc6c4f26fa4",
+    "scripts/zhang_teleport.py": "0cceade1a18d72a356044d47e617698ba315ec5976f1d5bdc46255753fb80b4b",
+    "scripts/zhang_transfer.py": "7ec303dee2d0e09cd1be0d0dfc92a2325d5085430d284fb57358676b2a216d23",
+    "scripts/zhang_joint.py": "c691bbf63d8e8656bc7458bae89aee365c30dd03a9a2648010e3f9f4c4b53069",
+    "results/zhang-pump-20261214/vertices.csv": "574b16c18784cfd0ef5325ece025e61a0d9f993134275256213a13a99800f3df"
+  },
+  "result_kind": "simulation",
+  "sources_sha256": {
+    "zhangv1.pdf": "cd5dc1d6116aa34de25c1a053cd63d3a9756b5844b50803ddf89b7ac4de4f3c9",
+    "QToflightbeams.tex": "fa31c4b664411516168276a3f095ef8b6f4cc647c4660bd1008dc563b47bee4c",
+    "ZHApra03.pdf": "b22d8a7ad5e360ed4fd6d16efdd32b98fe80221b3a5d0cda4587788b1549c01b"
+  }
+}

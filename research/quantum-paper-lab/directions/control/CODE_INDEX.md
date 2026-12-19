@@ -13910,6 +13910,38 @@ Pump, classical gain and fidelity in Zhang et al., quant-ph/0207076v1.
 
 
 
+## [zhang_pump_model.py](scripts/zhang_pump_model.py)
+
+Independent loss at every Zhang Fig. 10 pump, plus Fig. 7 forward controls.
+
+### `bounds(p, s, a, e)`
+
+Return raw b² and (bq)² ranges before imposing nonnegativity.
+
+### `constraints(pairs, e)`
+
+
+
+### `score(fig, points)`
+
+
+
+### `forward(data, pairs, e, twice)`
+
+
+
+### `forward.loss(p)`
+
+
+
+### `forward.gain(p)`
+
+
+
+### `calculate()`
+
+
+
 ## [zhang_teleport.py](scripts/zhang_teleport.py)
 
 Zhang et al., PRA 67 033802 (2003), Eqs. (2), (4), (7).
