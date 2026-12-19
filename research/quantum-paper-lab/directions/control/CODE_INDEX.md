@@ -9013,6 +9013,42 @@ A triple rejecting even arbitrary affine cot; stronger than physical cavity.
 
 
 
+## [qnd_scales.py](scripts/qnd_scales.py)
+
+Kimble Fig. 4: test independent positive logarithmic axis scales.
+
+### `vertices(eps=None)`
+
+
+
+### `q(r)`
+
+
+
+### `slope(r, s)`
+
+
+
+### `tails(points)`
+
+
+
+### `tails.gap(i, j)`
+
+
+
+### `tails.rise(i, j)`
+
+
+
+### `tails.secant(i, j)`
+
+
+
+### `run(output, eps=None)`
+
+
+
 ## [qnd_source.py](scripts/qnd_source.py)
 
 Kimble et al. Fig. 4. Archive comparison and quadratic lower bound.

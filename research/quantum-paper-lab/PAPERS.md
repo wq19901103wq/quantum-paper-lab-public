@@ -1,6 +1,6 @@
 # 逐篇实现清单
 
-共 70 篇，758 项运行记录（含本地模拟与分析）；完整复现 7 篇。
+共 70 篇，759 项运行记录（含本地模拟与分析）；完整复现 7 篇。
 
 查跨方向的论文、方法和原文，可打开 [AI × 量子计算逐篇书目](docs/AI_QUANTUM_PAPERS.md)。本表按实现登记统计。
 
@@ -12,7 +12,7 @@
 | --- | ---: | --- |
 | [原子重排](directions/rearrangement/PAPERS.md) | 10 | 92 项运行记录；完整复现 0 篇 |
 | [成像、光镊生成与读出](directions/imaging-readout/PAPERS.md) | 7 | 48 项运行记录；完整复现 0 篇 |
-| [实验控制与自动优化](directions/control/PAPERS.md) | 28 | 254 项运行记录；完整复现 2 篇 |
+| [实验控制与自动优化](directions/control/PAPERS.md) | 28 | 255 项运行记录；完整复现 2 篇 |
 | [纠错与神经解码](directions/qec/PAPERS.md) | 23 | 351 项运行记录；完整复现 5 篇 |
 | [编译与调度](directions/compilation/PAPERS.md) | 2 | 13 项运行记录；完整复现 0 篇 |
 
@@ -203,6 +203,7 @@
 - [Kimble 图 4 虚线与两只滤波腔](directions/control/results/qnd-pair-20261216/metrics.json)：原设计的频变角对固定角虚线只通过 10/117 点。固定 −π/4 入射后，7 个框内点便能排除任意两个无损滤波腔。 限制：只排除了指定功率和压缩度下的两腔解释，作者的虚线作图条件仍不明确。
 - [Kimble 等图 4 的固定压缩角](directions/control/results/qnd-phase-20261215/metrics.json)：三种写法都只通过 14/101 点，最大相对偏差 27.477%。 限制：改用臂腔相位可通过 26 点，最大偏差增至 45.329%。15 项比较均未覆盖整条虚线。
 - [Kimble 图 4 的输入压缩角与单腔旋转](directions/control/results/qnd-rotation-20261216/metrics.json)：虚线要求至少 15.163° 的角度跨度。式 (52) 固定角通过 16/117 点，逐频最优曲线通过 49/49 点。 限制：可排除正文固定角加单个无损滤波腔对虚线的解释，仍缺实际作图参数。
+- [图 4 的固定角虚线能否用坐标缩放解释](directions/control/results/qnd-scales-20261219/metrics.json)：图 4 固定角虚线通过 16/117 点，其余五线 197/197。固定角振幅原图约 1.018312，计算 1.298065，差 +0.279753。允许虚线单独平移并按任意正倍数缩放两个对数轴，仍无法与参照线共用同一压缩因子。 限制：固定角度、功率及其余曲线的坐标。未排除其他物理模型或非线性图形处理，缺原作图程序。
 - [Kimble 等图 4 的标准量子极限与降噪频带](directions/control/results/qnd-source-20261216/metrics.json)：中心振幅比 0.31623 符合正文约 0.32。五条参照线通过 197/197 点，固定角虚线通过 16/117 点。 限制：固定角带宽从图上读为 0.50583，计算为 0.39317。任意常系数二次式的最大振幅误差至少为 3.228%。
 - [Kimble 等图 4 的固定角噪声谱](directions/control/results/qnd-spectrum-20261215/metrics.json)：原式通过 14/101 点。角度跟踪的一个探索值通过 99 点，另两点要求的比例区间互不相交。 限制：固定比例跟踪无法解释虚线，作者作图条件待查。
 - [微波 qudit 三点数值优化](directions/control/results/qudit-snap-20261102/metrics.json)：原15维闭系统的三角度SNAP标签优化与传播步长对照。 限制：未训练MLP/MoE/MR；spline、单位、初猜和投影指标的本地约定单列。
