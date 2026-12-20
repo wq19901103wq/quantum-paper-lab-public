@@ -1,21 +1,21 @@
 # 论文仿真累计进度
 
-截至 2026-12-21 05:25（北京时间），五个方向共登记 **119 篇**，按论文去重，**91 篇已有仿真成果**。**累计完整复现 21 篇，部分复现 70 篇**。正在运行 0 篇，缺少条件 26 篇，另列背景或综述 2 篇。
+截至 2026-12-21 07:38（北京时间），五个方向共登记 **119 篇**，按论文去重，**91 篇已有仿真成果**。**累计完整复现 22 篇，部分复现 69 篇**。正在运行 0 篇，缺少条件 26 篇，另列背景或综述 2 篇。
 
 | 方向 | 完整复现 | 部分复现 | 正在运行 | 缺少条件 | 背景或综述 | 登记合计 |
 |---|---:|---:|---:|---:|---:|---:|
 | [纠错与神经解码](../directions/qec/PAPERS.md) | 9 | 18 | 0 | 3 | 1 | 31 |
-| [控制与优化](../directions/control/PAPERS.md) | 12 | 47 | 0 | 10 | 0 | 69 |
+| [控制与优化](../directions/control/PAPERS.md) | 13 | 46 | 0 | 10 | 0 | 69 |
 | [原子重排](../directions/rearrangement/PAPERS.md) | 0 | 2 | 0 | 8 | 0 | 10 |
 | [成像与读出](../directions/imaging-readout/PAPERS.md) | 0 | 2 | 0 | 4 | 1 | 7 |
 | [编译](../directions/compilation/PAPERS.md) | 0 | 1 | 0 | 1 | 0 | 2 |
-| **总计** | **21** | **70** | **0** | **26** | **2** | **119** |
+| **总计** | **22** | **69** | **0** | **26** | **2** | **119** |
 
 按[稳定 ID](../catalog/papers.json)和[复现分类](AGENT_GUIDE.md#论文复现进度分类)每篇只列一次。有历史运行的 114 篇共 [**825 条记录**](../catalog/runs.json)，包括基线、诊断和离线重算。缺少条件的 26 篇中，23 篇有过运行，3 篇还没有运行记录。
 
 [本次变更](#本次变更) · [按偏差找案例](REPRODUCTION_DIAGNOSIS.md#复算后怎样修订结论) · [12 月 17 日批次明细](REPRODUCTION_20261217.md)
 
-## 完整复现（21 篇）
+## 完整复现（22 篇）
 
 | 论文与来源 | 已有结果与剩余问题 |
 |---|---|
@@ -40,8 +40,9 @@
 | [Dür、Vidal 与 Cirac，三比特不等价纠缠](../directions/control/DUER_VIDAL_CIRAC_GHZ_W_COMPARISON.md) | 实际施加局域矩阵后最大误差 2.49×10⁻¹⁶。GHZ 和 W 三缠结分别为 1、0。W 约化并发度 2/3，平均平方 4/9，N=3 至 7 符合 2/N。 比较时去除归一化和整体相位，数值例只检验所选轨道及不变量。 [结果](../directions/control/results/duer-vidal-cirac-ghz-w-20261220/metrics.json) · [复跑](../directions/control/results/duer-vidal-cirac-ghz-w-20261220/run.json) |
 | [Hofmann 等，连续变量传态转移算符](../directions/control/HOFMANN_TRANSFER_OPERATOR_COMPARISON.md) | 式 (13) 原计算误差 1.55×10⁻⁵，升至 Fock 数 0–80 和 160 点求积后为 2.49×10⁻¹⁴，低于 10⁻⁹。式 (18) 最大差 1.39×10⁻¹⁶，相位模长距 1 不超过 3.34×10⁻¹⁶。平均保真度符合 (1+q)/2。 保留原精度失败记录。增加截断和求积阶数只改善数值精度，输入、物理模型和容差保持原样。 [结果](../directions/control/results/hofmann-transfer-operator-20261220/metrics.json) · [复跑](../directions/control/results/hofmann-transfer-operator-20261220/run.json) |
 | [Shor 与 Smolin，分块纯化](../directions/qec/SHOR_CHART_COMPARISON.md) | 完整复现（含推断设置，作者未确认）。表 I 的 16 种输入均吻合。表 II 用步长 0.000060 扫描、遇半取偶，14 个印数全部吻合。图 3 按 0.0001 取点，202 个实线正产率节点和 832 个图形位置均符合。k=5 的连续阈值为 0.809643912，原文 0.8096，差 +0.000043912。表和图分别推断，作者的工作簿和制表程序未取得。连续根按原 ±0.00005 通过 9/14，同横坐标产率按半线宽通过 609/832。 [阈值原始差值](../directions/qec/results/shor-chart-20261219/comparison.csv) · [显示值](../directions/qec/results/shor-chart-20261219/display.csv) · [复跑](../directions/qec/results/shor-chart-20261219/run.json) |
+| [Peters 等，单原子冷却](../directions/control/PETERS_V1_COMPARISON.md) | 完整复现（仅初版仿真）。图 4 仿真网络在 30/30 个共同点冷却更快，38/38 个共同点能量更低。表 I 三组综合排名一致。原数值标准下，冷却时间通过 69/100，表 I 通过 4/36，图 7 首达九成奖励晚 500 回合。[原仿真 2a5e8271](https://github.com/wq19901103wq/quantum-paper-lab-public/commit/2a5e8271d4cce9ecae4a6730a4933c0aa73bbe30) · [修订版](../directions/control/PETERS_BLOCKS_COMPARISON.md) · [结果](../directions/control/results/peters-v1-20261220/metrics.json) · [复跑](../directions/control/results/peters-v1-20261220/protocol.md) |
 
-## 部分复现（70 篇）
+## 部分复现（69 篇）
 
 | 论文与来源 | 已有结果与剩余问题 |
 |---|---|
@@ -60,7 +61,6 @@
 | [Vedral 与 Plenio，相对熵纠缠与 Bures 度量](../directions/control/VEDRAL_PLENIO_RELATIVE_ENTROPY_COMPARISON.md) | 修正图 2 横轴后，F=0.5 的形成纠缠由 0.117619 bit 回到 0。多初值并含边界的实 X 态最小化与例 1–4 闭式最大差 4.67×10⁻¹² nats。 搜索限于实 X 态，未完成一般两比特 PPT 可行集的优化。 [结果](../directions/control/results/vedral-plenio-relative-entropy-20261220/metrics.json) · [复跑](../directions/control/results/vedral-plenio-relative-entropy-20261220/run.json) |
 | [Ralph 与 Huntington，无条件连续变量密集编码](../directions/control/RALPH_UNCONDITIONAL_DENSE_CODING_COMPARISON.md) | 三个交点为 0.477967、1、1.883486，符合 0.478、1、1.88。 平均光子数 5 时，两阈值 0.486446、0.335289 对原文约 0.48、0.33 高 0.006446、0.005289，均超原 ±0.005，未找到覆盖全组的统一取点依据。 [结果](../directions/control/results/ralph-unconditional-dense-coding-20261220/metrics.json) · [复跑](../directions/control/results/ralph-unconditional-dense-coding-20261220/run.json) |
 | [Gutiérrez 等，非相干与相干噪声的伪阈值](../directions/qec/GUTIERREZ_PSEUDO_THRESHOLDS_COMPARISON.md) | 已修正 Pol π/8 和距离计算。单层数据与辅助比特旋转得到逻辑系数 3.499、10.123，表 VI 为 558、7870，相对差 99.37%、99.87%。 超过 5%。缺逐门噪声纠错电路。表中系数推算的交点单列，独立伪阈值留空。 [结果](../directions/qec/results/gutierrez-pseudo-thresholds-20261220/metrics.json) · [复跑](../directions/qec/results/gutierrez-pseudo-thresholds-20261220/run.json) |
-| [Peters 等，单原子冷却](../directions/control/PETERS_V1_COMPARISON.md) | 部分复现。初版图 3 存活率 84/86，图 4 存活率 129/129、能量 123/123、冷却时间 69/100。表 I 作者数据复算 36/36，新仿真 4/36。图 7 独立训练 2750 回合，比正文约值晚 500。[修订版](../directions/control/PETERS_BLOCKS_COMPARISON.md) · [结果](../directions/control/results/peters-v1-20261220/metrics.json) · [复跑](../directions/control/results/peters-v1-20261220/protocol.md) |
 | [HHPW，低空间开销魔态蒸馏](../directions/qec/HHPW_COMPARISON.md) | 九种协议的首项系数为 45、35、35、7272、1411、3888、2541、1428、48645。按原表两位有效数字符合 9/9。Steane 四档各 2 万次，含 θ=0.4。 距离、单位输出 T 成本与输出数三列来自原表，未独立推导。协议 20 的内码构造含推断，作者未确认，不能按显示精度处理。 [结果](../directions/qec/results/hhpw-protocols-20261219/metrics.json) · [复跑](../directions/qec/results/hhpw-protocols-20261219/run.json) |
 | [Bose，未调制自旋链量子通信](../directions/control/BOSE_SPIN_CHAIN_COMPARISON.md) | 图 2 的 79 根柱和 79 个纠缠点最大绝对差分别为 0.000457、0.000787。N=80 时保真度 0.687688，高于 2/3。 旧报告将绘图顶点数写成 320 个独立值。图 3 的最优时间尚未逐点对照。 [结果](../directions/control/results/bose-spin-chain-20261219/metrics.json) · [复跑](../directions/control/results/bose-spin-chain-20261219/run.json) |
 | [Adesso 与 Illuminati，最优连续变量传态](../directions/control/ADESSO_OPTIMAL_TELEPORTATION_COMPARISON.md) | 真空极限的熵由 1 改为 0。图 1 六条主线最大差 0.00205，插图最优线最大差 0.000963。 插图两种非最优资源尚未分别重建，不能用同一条等压缩参照代替。 [结果](../directions/control/results/adesso-optimal-teleportation-20261219/metrics.json) · [复跑](../directions/control/results/adesso-optimal-teleportation-20261219/run.json) |
@@ -160,6 +160,10 @@
 | [可重构原子阵列逻辑处理器](https://www.nature.com/articles/s41586-023-06927-3) | 2023 年实验架构背景，未确定独立仿真目标。与扩展图 8a 的论文分别登记。 |
 
 ## 本次变更
+
+[Peters 等，单原子冷却初版](../directions/control/PETERS_V1_COMPARISON.md#初版核心结论复核)按核心结论从部分转完整 1 篇。复用既有 76.8 万回合，重新拟合和计分。仿真网络冷却更快，保留了与原图相近的留存水平和约两倍的峰值阻尼。光子数扫描中网络在 16/21 档的留存率低于微分器，作者为 17/21。实验训练的冻结网络在 +65 MHz 的冷却次序反转。原单项判定保留。登记、首次部分达标、仿真运行和离线实验重算均无新增。
+
+## 12 月 21 日 05:25 的 Anteneh 选模与校准
 
 新增 1 条 [Anteneh 选模与校准](../directions/imaging-readout/ENSEMBLE_SELECTION_COMPARISON.md)记录。新增登记、首次部分达标、新增完整复现均为 0。图 3–5 完成 9 个单网和 8 套十成员集成的测试。时间抖动下 1 组训练失败。标签噪声下 3 次都是单网平均 RMSE 较低。用作者权重重算，图 6 在标记范围内为 579/595，加入本地三倍标准误后为 595/595。图 7 通过 566/566，图 9 通过 40/40。图 10 有 3 个超差点和 1 个缺读点。
 

@@ -8,9 +8,9 @@
 
 [Anteneh，量子参数估计](research/quantum-paper-lab/directions/imaging-readout/ENSEMBLE_SELECTION_COMPARISON.md)按 v4 重做 9 组模型搜索。作者权重重现图 9 的 40 个点。时间抖动下 2 组集成优于单网，1 组训练失败。标签噪声下 3 组平均误差均为单网更低。仍为部分复现。
 
-[Peters 等，单原子冷却](research/quantum-paper-lab/directions/control/PETERS_V1_COMPARISON.md)按初版新增 76.8 万回合。图 4 原图的 129 个存活率点和 123 个能量点达标，冷却时间通过 69/100 点。表 I 的三组排名一致，数值达标 4/36。保留部分复现。
+[Peters 等，单原子冷却](research/quantum-paper-lab/directions/control/PETERS_V1_COMPARISON.md)初版按核心结论计入完整复现。沿用 76.8 万回合，图 4 仿真网络在 30 个可比点上均比微分器冷却更快。光子数扫描的平均留存率低 0.91 个百分点，原图低 1.31 个百分点。两侧峰值阻尼约为微分器的两倍。
 
-[五个方向的 119 篇实现登记](research/quantum-paper-lab/PAPERS.md)对应 [825 份指标](research/quantum-paper-lab/catalog/runs.json)，其中 795 项另有运行说明。按论文去重，91 篇已有仿真成果，21 篇完整复现，70 篇部分复现。其余 26 篇缺少条件，2 篇是背景或综述。[累计进度和本次修订](research/quantum-paper-lab/docs/SIMULATION_PROGRESS.md)逐篇列出通过的图表、偏差、推断设置和复跑入口。
+[五个方向的 119 篇实现登记](research/quantum-paper-lab/PAPERS.md)对应 [825 份指标](research/quantum-paper-lab/catalog/runs.json)，其中 795 项另有运行说明。按论文去重，91 篇已有仿真成果，22 篇完整复现，69 篇部分复现。其余 26 篇缺少条件，2 篇是背景或综述。[累计进度和本次修订](research/quantum-paper-lab/docs/SIMULATION_PROGRESS.md)逐篇列出通过的图表、偏差、推断设置和复跑入口。
 
 - [Anteneh 新版复跑说明](research/quantum-paper-lab/directions/imaging-readout/results/ensemble-selection-20261221/protocol.md)列出依赖、原始材料和失败条件。公开代码、选模历史和逐点比较，不随库分发原始训练数据、作者权重或论文图片。
 - Peters 附上原图数值、作者统计与本次仿真汇总、脚本和逐点比较。作者代码、权重与未压缩的分块轨迹由[复跑说明](research/quantum-paper-lab/directions/control/results/peters-v1-20261220/protocol.md)指向来源或给出生成方法。
