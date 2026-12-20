@@ -1,0 +1,49 @@
+{
+  "experiment": {
+    "id": "control-osborne-nielsen-ising",
+    "direction": "control",
+    "environment": ".venv",
+    "script": "scripts/osborne_nielsen_ising_entanglement.py",
+    "scope": "复算式 (20)–(26)、(33)–(35)：基态单点纠缠熵在临界点 $\\lambda_c=1$ 取最大值 $h_2(1/2+1/\\pi)$、最近邻（NN）与次近邻（NNN）基态并发度峰值位置，以及有限温热纠缠消失临界温度 $T_c(\\lambda)$。"
+  },
+  "date": "2026-12-20",
+  "status": "passed",
+  "status_scope": "execution",
+  "exit_code": 0,
+  "paper_id": "doi:10.1103/PhysRevA.66.032110",
+  "paper_reproduced": true,
+  "scope": "复算式 (20)–(26)、(33)–(35)：基态单点纠缠熵在临界点 $\\lambda_c=1$ 取最大值 $h_2(1/2+1/\\pi)$、最近邻（NN）与次近邻（NNN）基态并发度峰值位置，以及有限温热纠缠消失临界温度 $T_c(\\lambda)$。",
+  "result": "完整复现。lambda=1 单点熵 0.683760458 与精确值 h2(0.5+1/pi) 差 3e-16；NN 并发度峰值位于 lambda=0.796（C=0.2582），NNN 峰值精确位于 lambda=1.0000（C=0.004354）；lambda=0.8/1.0/1.5 的热纠缠临界温度 k_B T_c=0.4852/0.5176/0.5808。",
+  "limitations": "预印本式 (23) 的 $4\\langle\\sigma_z\\rangle^2$ 与精确对角化差因子 4，按 Wick 定理 $\\langle\\sigma_z\\rangle^2-G_rG_{-r}$ 计算并单列说明。",
+  "python": "3.11.15",
+  "dependencies": "NumPy 1.26.4, SciPy 1.12.0, Matplotlib 3.7.2.",
+  "command": [
+    ".venv/bin/python",
+    "-B",
+    "scripts/osborne_nielsen_ising_entanglement.py",
+    "--output",
+    "results/osborne-nielsen-ising-entanglement-20261220/metrics.json",
+    "--plot"
+  ],
+  "test_command": [
+    ".venv/bin/python",
+    "-B",
+    "-m",
+    "unittest",
+    "discover",
+    "-s",
+    "tests",
+    "-p",
+    "test_osborne_nielsen_ising_entanglement.py"
+  ],
+  "reproduction_guide": "OSBORNE_NIELSEN_ISING_ENTANGLEMENT_COMPARISON.md",
+  "sha256": {
+    "scripts/osborne_nielsen_ising_entanglement.py": "7227e0bc8869bae8db7ddba1616edfd85132d14411548d9beac6525d6c80c175",
+    "tests/test_osborne_nielsen_ising_entanglement.py": "ff15f5e6f8f7c7716712a5da861feb8e3ac5964fafa7c7c656b627f582b26b07",
+    "results/osborne-nielsen-ising-entanglement-20261220/protocol.md": "d0f966aa8148f7bb948d9781b2d508fc2100962ecd551826c5d1520b73622fab",
+    "results/osborne-nielsen-ising-entanglement-20261220/metrics.json": "f3d1c8513dfeaa0297692ac18fb7d7c0940297ddec4db09728b072e1fb42698e",
+    "results/osborne-nielsen-ising-entanglement-20261220/comparison.csv": "e83c1b9ebb830c89f982948aa1bc7bdd8dc24fa58e0b172df5d1992eb112ad7f",
+    "results/osborne-nielsen-ising-entanglement-20261220/comparison.png": "39a778ee5d46d5ca45f243319b70ccc7b93eddfee8a0d4829db96a8d4c501372"
+  },
+  "result_kind": "simulation"
+}

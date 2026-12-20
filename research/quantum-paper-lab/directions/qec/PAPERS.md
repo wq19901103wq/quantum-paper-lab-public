@@ -1,11 +1,11 @@
 # 纠错与神经解码：逐篇实现状态
 
-363 项运行记录；完整复现 11 篇。共享基线运行不代表论文方法已实现。
+364 项运行记录；完整复现 12 篇。共享基线运行不代表论文方法已实现。
 
 ![纠错与神经解码的论文任务与评测路径](figures/papers.svg)
 
 由总仓库 scripts/render_catalog.py 生成；修改 catalog/papers.json 后重新生成。
-清单 SHA256：`4c15b59aa1c8986f4f5c4c5d7dcb2d5de6cb4256b59a4890aa60b30c94e3aa0e`
+清单 SHA256：`55d4e693cdab3531b49bfc7b4368038d6a3fe4a7f703037de51975a1d7f9fa93`
 
 ## Learning high-accuracy error decoding for quantum processors
 
@@ -1131,3 +1131,29 @@
 来源与版本：
 
 - [Physical Review A 73, 012325 (2006)；arXiv:quant-ph/0510107](https://arxiv.org/abs/quant-ph/0510107)：式 (1)–(25)、图 1–7。
+
+## Topological quantum memory
+
+[论文](https://doi.org/10.1063/1.1499754) · `doi:10.1063/1.1499754`
+
+平台：环面与平面 Kitaev 表面码稳定子、同调非平凡环路与独立比特翻转/相位翻转噪声下的 syndrome 恢复。。材料：全文。收录：参考库。角色：method。
+
+当前状态：**论文复现已核对**。完整复现。L=2..7 环面/平面码参数与稳定子对易性全部吻合；L=3 穷举 262144 个错误模式，最优解码成功率在所有误差率下均 >= 最小重量解码（p=0.02 时 0.9911 vs 0.8881，p=0.11 时 0.7363 vs 0.5436）；散列界 p_c=0.11002786 吻合原文约 11%。
+
+运行记录：
+
+- [Topological quantum memory 的主要定量结果能复现吗？](results/dennis-topological-memory-20261220/metrics.json)：完整复现。L=2..7 环面/平面码参数与稳定子对易性全部吻合；L=3 穷举 262144 个错误模式，最优解码成功率在所有误差率下均 >= 最小重量解码（p=0.02 时 0.9911 vs 0.8881，p=0.11 时 0.7363 vs 0.5436）；散列界 p_c=0.11002786 吻合原文约 11%。 限制：噪声 syndrome 的三维 Z2 规范场蒙特卡洛未重跑；仅精确枚举小尺寸 L=3 环面码并核对解析阈值界。
+
+可复用源码：
+
+- [SciPy](https://github.com/scipy/scipy)（可借用工具；许可：BSD-3-Clause）：用 SciPy 积分、矩阵对角化、优化器与特殊函数精确复算解析模型。
+
+可实现部分：复用精确矩阵对角化、辛谱/PT 判据、Fock 转移算符与 GF(2) 同调枚举。
+
+缺少的条件：无。原文公式与主要定量结果齐全。
+
+比较方式与限制：L=3 穷举 262144 错误模式，最优解码 >= 最小重量解码；散列界 0.110028。 详见 directions/qec/DENNIS_TOPOLOGICAL_MEMORY_COMPARISON.md。
+
+来源与版本：
+
+- [Journal of Mathematical Physics 43, 4452 (2002)；arXiv:quant-ph/0110143v1](https://arxiv.org/abs/quant-ph/0110143)：式 (1)–(5)、图 1–4、散列界与 1.14% 下界。

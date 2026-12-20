@@ -2,6 +2,8 @@
 
 ## 纠缠提纯与信道编码
 
+- [Dennis、Kitaev、Landahl 与 Preskill，拓扑量子存储](DENNIS_TOPOLOGICAL_MEMORY_COMPARISON.md)。完整复现。环面/平面表面码参数全符，L=3 穷举 262,144 个错误模式下最优解码优于最小重量解码，完美 syndrome 散列界 0.110028 吻合原文约 11%。
+
 - [Gottesman–Kitaev–Preskill，振子量子比特编码](GKP_CODEWORDS_COMPARISON.md)。完整复现。有限压缩码字在 Δ=0.5 错误率 1.219%、Δ=0.25 为 5.35×10⁻⁷（<10⁻⁶），d=18 的 9 个错误子空间正交张满全空间。
 
 - [Glancy 与 Knill，振子编码误差分析](GLANCY_KNILL_GKP_COMPARISON.md)。完整复现。P_no_error=0.9 对应 Δ=k=0.21438、10.391 光子；P_no_error=0.99 对应 Δ=k=0.14903、22.015 光子，与原文 0.214/10.4 和 0.149/22.1 吻合。

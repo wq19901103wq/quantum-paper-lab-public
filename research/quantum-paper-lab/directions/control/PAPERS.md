@@ -1,11 +1,11 @@
 # 实验控制与自动优化：逐篇实现状态
 
-275 项运行记录；完整复现 17 篇。共享基线运行不代表论文方法已实现。
+284 项运行记录；完整复现 26 篇。共享基线运行不代表论文方法已实现。
 
 ![实验控制与自动优化的论文任务与评测路径](figures/papers.svg)
 
 由总仓库 scripts/render_catalog.py 生成；修改 catalog/papers.json 后重新生成。
-清单 SHA256：`4c15b59aa1c8986f4f5c4c5d7dcb2d5de6cb4256b59a4890aa60b30c94e3aa0e`
+清单 SHA256：`55d4e693cdab3531b49bfc7b4368038d6a3fe4a7f703037de51975a1d7f9fa93`
 
 ## Reinforcement learning in cold atom experiments
 
@@ -1466,3 +1466,237 @@
 来源与版本：
 
 - [Physical Review Letters 84, 2722 (2000)；arXiv:quant-ph/9908056v2](https://arxiv.org/abs/quant-ph/9908056)：式 (2)–(3)、(8)、(15)–(20)。
+
+## Improvement on teleportation of continuous variables by photon subtraction via conditional measurement
+
+[论文](https://doi.org/10.1103/PhysRevA.61.032302) · `doi:10.1103/PhysRevA.61.032302`
+
+平台：双模压缩真空经两臂低反射分束器与光子数符合测量制备光子减除资源；Fock 基 Hofmann 转移算符与位置-动量正交分量表示。。材料：全文。收录：参考库。角色：method。
+
+当前状态：**论文复现已核对**。完整复现。奇猫 alpha=1.5i、q=0.8178 时 TWB 保真度 0.648875（原文 0.6463，差 +0.0026），r=0.15 单光子减除保真度 0.743941（原文 0.7444，差 -0.0005）；CM 概率 0.39079%（原文 0.39%）；条纹可见度 27.28% 与 47.62%（原文 26.6% 与 48.2%）；单光子减除纠缠增量 1.2098 ebits。
+
+运行记录：
+
+- [Improvement on teleportation of continuous variables by photon subtraction via conditional measurement 的主要定量结果能复现吗？](results/opatrny-photon-subtraction-20261220/metrics.json)：完整复现。奇猫 alpha=1.5i、q=0.8178 时 TWB 保真度 0.648875（原文 0.6463，差 +0.0026），r=0.15 单光子减除保真度 0.743941（原文 0.7444，差 -0.0005）；CM 概率 0.39079%（原文 0.39%）；条纹可见度 27.28% 与 47.62%（原文 26.6% 与 48.2%）；单光子减除纠缠增量 1.2098 ebits。 限制：仅理想无损纯态与奇猫输入；Fock 截断 n_max=32、beta 网格 101x101（[-8.5,8.5]^2），与原文 1999 年数值积分精度在 0.3% 内一致。
+
+可复用源码：
+
+- [SciPy](https://github.com/scipy/scipy)（可借用工具；许可：BSD-3-Clause）：用 SciPy 积分、矩阵对角化、优化器与特殊函数精确复算解析模型。
+
+可实现部分：复用精确矩阵对角化、辛谱/PT 判据、Fock 转移算符与 GF(2) 同调枚举。
+
+缺少的条件：无。原文公式与主要定量结果齐全。
+
+比较方式与限制：F_twb=0.648875（原文 0.6463），F_ps=0.743941（原文 0.7444），CM 概率 0.3908%，可见度 27.28%/47.62%。 详见 directions/control/OPATRNY_PHOTON_SUBTRACTION_COMPARISON.md。
+
+来源与版本：
+
+- [Physical Review A 61, 032302 (2000)；arXiv:quant-ph/9907048v1](https://arxiv.org/abs/quant-ph/9907048)：式 (19)–(25)、(32)–(35)、图 2–7。
+
+## Gaussian Entanglement of Formation
+
+[论文](https://doi.org/10.1103/PhysRevA.69.052320) · `doi:10.1103/PhysRevA.69.052320`
+
+平台：双模高斯态协方差矩阵（真空=1），纯高斯态分解 $\gamma_p = X \oplus X^{-1}$ 满足 $C_p^{-1} \le X \le C_q$；对称态最优纯态与 PT 最小辛本征值重合。。材料：全文。收录：参考库。角色：method。
+
+当前状态：**论文复现已核对**。完整复现。60 组随机对称物理态闭式与 rim 优化最大差 3.1e-15；tau=0 非对称始终 >= 对称；tau=1 交叉点 ell=0.1 后对称占优；ell=0.2/0.5/1.0 时 r=4 到 r=8 的相对增益仅 0.0999%/0.0684%/0.0594%。
+
+运行记录：
+
+- [Gaussian Entanglement of Formation 的主要定量结果能复现吗？](results/wolf-gaussian-eof-20261220/metrics.json)：完整复现。60 组随机对称物理态闭式与 rim 优化最大差 3.1e-15；tau=0 非对称始终 >= 对称；tau=1 交叉点 ell=0.1 后对称占优；ell=0.2/0.5/1.0 时 r=4 到 r=8 的相对增益仅 0.0999%/0.0684%/0.0594%。 限制：预印本式 (32) 的符号约定仅对纯态成立，混合态按自洽的 PT 最小辛本征值公式计算并单列说明；图 2–4 为理论曲线无印数表。
+
+可复用源码：
+
+- [SciPy](https://github.com/scipy/scipy)（可借用工具；许可：BSD-3-Clause）：用 SciPy 积分、矩阵对角化、优化器与特殊函数精确复算解析模型。
+
+可实现部分：复用精确矩阵对角化、辛谱/PT 判据、Fock 转移算符与 GF(2) 同调枚举。
+
+缺少的条件：无。原文公式与主要定量结果齐全。
+
+比较方式与限制：对称闭式与 rim 优化差 <=3.1e-15；r=4->8 增益 <0.1%。 详见 directions/control/WOLF_GAUSSIAN_EOF_COMPARISON.md。
+
+来源与版本：
+
+- [Physical Review A 69, 052320 (2004)；arXiv:quant-ph/0306177v2](https://arxiv.org/abs/quant-ph/0306177)：式 (8)、(15)、(26)–(35)、图 2–4。
+
+## Quantification and scaling of multipartite entanglement in continuous variable systems
+
+[论文](https://doi.org/10.1103/PhysRevLett.93.220504) · `doi:10.1103/PhysRevLett.93.220504`
+
+平台：$(N+1)$ 模全对称纯高斯 GHZ 型态（参数 $b=1/\mu_\beta$），辛谱 $\{\nu_-,\dots,\nu_-,\nu_+^{(K)}\}$ 与等价双模态部分转置。。材料：全文。收录：参考库。角色：method。
+
+当前状态：**论文复现已核对**。完整复现。N=3..9 全对称 GHZ 矩阵直接辛谱与等价双模计算完全一致；1xK 层级严格单调，1xN 与 N 无关（b=1.5 时恒为 0.962424 nats）；N=20、b=1e4 时 K=1..19 与无穷压缩闭式差 <1e-4 且不超过 0.804719 nats；图 2 标度吻合。
+
+运行记录：
+
+- [Quantification and scaling of multipartite entanglement in continuous variable systems 的主要定量结果能复现吗？](results/adesso-multipartite-cv-entanglement-20261220/metrics.json)：完整复现。N=3..9 全对称 GHZ 矩阵直接辛谱与等价双模计算完全一致；1xK 层级严格单调，1xN 与 N 无关（b=1.5 时恒为 0.962424 nats）；N=20、b=1e4 时 K=1..19 与无穷压缩闭式差 <1e-4 且不超过 0.804719 nats；图 2 标度吻合。 限制：仅纯全对称 GHZ 型高斯态（原文主要示例）；自然对数单位（nats）。
+
+可复用源码：
+
+- [SciPy](https://github.com/scipy/scipy)（可借用工具；许可：BSD-3-Clause）：用 SciPy 积分、矩阵对角化、优化器与特殊函数精确复算解析模型。
+
+可实现部分：复用精确矩阵对角化、辛谱/PT 判据、Fock 转移算符与 GF(2) 同调枚举。
+
+缺少的条件：无。原文公式与主要定量结果齐全。
+
+比较方式与限制：1xN 与 N 无关（0.962424 nats）；K=1..19 无穷压缩极限差 <1e-4，上界 ln(sqrt5)=0.804719。 详见 directions/control/ADESSO_MULTIPARTITE_CV_ENTANGLEMENT_COMPARISON.md。
+
+来源与版本：
+
+- [Physical Review Letters 93, 220504 (2004)；arXiv:quant-ph/0406053v2](https://arxiv.org/abs/quant-ph/0406053)：式 (1)–(13)、图 1–2。
+
+## Peres-Horodecki separability criterion for continuous variable systems
+
+[论文](https://doi.org/10.1103/PhysRevLett.84.2726) · `doi:10.1103/PhysRevLett.84.2726`
+
+平台：双模 Wigner 相空间部分转置为镜像反射 $\Lambda=\mathrm{diag}(1,1,1,-1)$；$[x,p]=i$（真空方差 $1/2$）下协方差矩阵 $V+\frac{i}{2}\Omega\ge0$。。材料：全文。收录：参考库。角色：method。
+
+当前状态：**论文复现已核对**。完整复现。500 组随机物理双模高斯态上 Simon 不变量判据与 PPT 最小辛本征值 <1/2 判定 100% 一致，标准形 100 组全符；对易算符 X,Y 对易子为 0，300 组分可分离态总方差最小值 5.4176 >= 4，TMSV 在 r=0 时取等号 4。
+
+运行记录：
+
+- [Peres-Horodecki separability criterion for continuous variable systems 的主要定量结果能复现吗？](results/simon-peres-horodecki-cv-20261220/metrics.json)：完整复现。500 组随机物理双模高斯态上 Simon 不变量判据与 PPT 最小辛本征值 <1/2 判定 100% 一致，标准形 100 组全符；对易算符 X,Y 对易子为 0，300 组分可分离态总方差最小值 5.4176 >= 4，TMSV 在 r=0 时取等号 4。 限制：仅二阶矩层面的高斯态判据（与原文定理范围一致）；未构造非高斯态反例。
+
+可复用源码：
+
+- [SciPy](https://github.com/scipy/scipy)（可借用工具；许可：BSD-3-Clause）：用 SciPy 积分、矩阵对角化、优化器与特殊函数精确复算解析模型。
+
+可实现部分：复用精确矩阵对角化、辛谱/PT 判据、Fock 转移算符与 GF(2) 同调枚举。
+
+缺少的条件：无。原文公式与主要定量结果齐全。
+
+比较方式与限制：500 组随机物理态与 PPT 判定 100% 一致；对易算符可分下界 4 成立。 详见 directions/control/SIMON_PERES_HORODECKI_CV_COMPARISON.md。
+
+来源与版本：
+
+- [Physical Review Letters 84, 2726 (2000)；arXiv:quant-ph/9909044v1](https://arxiv.org/abs/quant-ph/9909044)：式 (10)–(19)、(28)、(34)、定理与引理。
+
+## A computable measure of entanglement
+
+[论文](https://doi.org/10.1103/PhysRevA.65.032314) · `doi:10.1103/PhysRevA.65.032314`
+
+平台：任意二分体密度矩阵部分转置迹范数 $\|\rho^{T_A}\|_1$，负性 $\mathcal N=(\|\rho^{T_A}\|_1-1)/2$ 与对数负性 $E_{\mathcal N}=\log_2\|\rho^{T_A}\|_1$。。材料：全文。收录：参考库。角色：method。
+
+当前状态：**论文复现已核对**。完整复现。30 组随机纯态负性与 Schmidt 公式最大差 1e-15；d=2,3,4 同向/Werner 态负性与部分转置谱差 <=1.2e-16 且可分集与 PPT 集一致；m=2,3,4 噪声单态传态保真度上界全部成立；高斯态 PT 辛谱公式一致。
+
+运行记录：
+
+- [A computable measure of entanglement 的主要定量结果能复现吗？](results/vidal-werner-negativity-20261220/metrics.json)：完整复现。30 组随机纯态负性与 Schmidt 公式最大差 1e-15；d=2,3,4 同向/Werner 态负性与部分转置谱差 <=1.2e-16 且可分集与 PPT 集一致；m=2,3,4 噪声单态传态保真度上界全部成立；高斯态 PT 辛谱公式一致。 限制：有限维精确对角化与高斯态解析式；未做大规模 LOCC 蒸馏协议优化。
+
+可复用源码：
+
+- [SciPy](https://github.com/scipy/scipy)（可借用工具；许可：BSD-3-Clause）：用 SciPy 积分、矩阵对角化、优化器与特殊函数精确复算解析模型。
+
+可实现部分：复用精确矩阵对角化、辛谱/PT 判据、Fock 转移算符与 GF(2) 同调枚举。
+
+缺少的条件：无。原文公式与主要定量结果齐全。
+
+比较方式与限制：纯态与同向态公式差 <=1.2e-16；传态上界式 (39)-(40) 全成立。 详见 directions/control/VIDAL_WERNER_NEGATIVITY_COMPARISON.md。
+
+来源与版本：
+
+- [Physical Review A 65, 032314 (2002)；arXiv:quant-ph/0102117v1](https://arxiv.org/abs/quant-ph/0102117)：式 (1)–(4)、(39)–(40)、(48)、(51)–(53)、(57)。
+
+## Entanglement in a simple quantum phase transition
+
+[论文](https://doi.org/10.1103/PhysRevA.66.032110) · `doi:10.1103/PhysRevA.66.032110`
+
+平台：一维横场 Ising/XY 链热力学极限 Jordan-Wigner 精确解（$\gamma=1$），单点约化密度矩阵与两点 Toeplitz 行列式关联函数。。材料：全文。收录：参考库。角色：method。
+
+当前状态：**论文复现已核对**。完整复现。lambda=1 单点熵 0.683760458 与精确值 h2(0.5+1/pi) 差 3e-16；NN 并发度峰值位于 lambda=0.796（C=0.2582），NNN 峰值精确位于 lambda=1.0000（C=0.004354）；lambda=0.8/1.0/1.5 的热纠缠临界温度 k_B T_c=0.4852/0.5176/0.5808。
+
+运行记录：
+
+- [Entanglement in a simple quantum phase transition 的主要定量结果能复现吗？](results/osborne-nielsen-ising-entanglement-20261220/metrics.json)：完整复现。lambda=1 单点熵 0.683760458 与精确值 h2(0.5+1/pi) 差 3e-16；NN 并发度峰值位于 lambda=0.796（C=0.2582），NNN 峰值精确位于 lambda=1.0000（C=0.004354）；lambda=0.8/1.0/1.5 的热纠缠临界温度 k_B T_c=0.4852/0.5176/0.5808。 限制：预印本式 (23) 的 $4\langle\sigma_z\rangle^2$ 与精确对角化差因子 4，按 Wick 定理 $\langle\sigma_z\rangle^2-G_rG_{-r}$ 计算并单列说明。
+
+可复用源码：
+
+- [SciPy](https://github.com/scipy/scipy)（可借用工具；许可：BSD-3-Clause）：用 SciPy 积分、矩阵对角化、优化器与特殊函数精确复算解析模型。
+
+可实现部分：复用精确矩阵对角化、辛谱/PT 判据、Fock 转移算符与 GF(2) 同调枚举。
+
+缺少的条件：无。原文公式与主要定量结果齐全。
+
+比较方式与限制：临界点单点熵 0.683760458（差 3e-16）；NN 峰在 lambda=0.796，NNN 峰在 lambda=1.0000。 详见 directions/control/OSBORNE_NIELSEN_ISING_ENTANGLEMENT_COMPARISON.md。
+
+来源与版本：
+
+- [Physical Review A 66, 032110 (2002)；arXiv:quant-ph/0202162v1](https://arxiv.org/abs/quant-ph/0202162)：式 (20)–(26)、(33)–(35)、图 1–3。
+
+## Entanglement of Formation of an Arbitrary State of Two Qubits
+
+[论文](https://doi.org/10.1103/PhysRevLett.80.2245) · `doi:10.1103/PhysRevLett.80.2245`
+
+平台：双量子比特密度矩阵自旋翻转 $\tilde\rho=(\sigma_y\otimes\sigma_y)\rho^*(\sigma_y\otimes\sigma_y)$ 与 $R=\sqrt{\sqrt\rho\tilde\rho\sqrt\rho}$ 本征值。。材料：全文。收录：参考库。角色：method。
+
+当前状态：**论文复现已核对**。完整复现。Bell 态 C=1/E=1，乘积态 C=0/E=0；12 组随机混态的 360 个随机分解凸顶下界违背量为 0；U(4) 数值优化平均纠缠与闭式最大差 1.25e-8。
+
+运行记录：
+
+- [Entanglement of Formation of an Arbitrary State of Two Qubits 的主要定量结果能复现吗？](results/wootters-eof-20261220/metrics.json)：完整复现。Bell 态 C=1/E=1，乘积态 C=0/E=0；12 组随机混态的 360 个随机分解凸顶下界违背量为 0；U(4) 数值优化平均纠缠与闭式最大差 1.25e-8。 限制：仅双量子比特体系（原文定理范围）；优化验证覆盖秩 1–4 随机混态。
+
+可复用源码：
+
+- [SciPy](https://github.com/scipy/scipy)（可借用工具；许可：BSD-3-Clause）：用 SciPy 积分、矩阵对角化、优化器与特殊函数精确复算解析模型。
+
+可实现部分：复用精确矩阵对角化、辛谱/PT 判据、Fock 转移算符与 GF(2) 同调枚举。
+
+缺少的条件：无。原文公式与主要定量结果齐全。
+
+比较方式与限制：360 个随机分解下界违背量为 0；数值优化与闭式差 1.25e-8。 详见 directions/control/WOOTTERS_EOF_COMPARISON.md。
+
+来源与版本：
+
+- [Physical Review Letters 80, 2245 (1998)；arXiv:quant-ph/9709029v1](https://arxiv.org/abs/quant-ph/9709029)：式 (1)–(10)、(21)。
+
+## Three qubits can be entangled in two inequivalent ways
+
+[论文](https://doi.org/10.1103/PhysRevA.62.062314) · `doi:10.1103/PhysRevA.62.062314`
+
+平台：三量子比特纯态 GHZ 类与 W 类在随机局域操作与经典通信（SLOCC）下的可逆局域算符分类。。材料：全文。收录：参考库。角色：method。
+
+当前状态：**论文复现已核对**。完整复现。GHZ/W 3-tangle 为 1.0/0.0，W 约化双比特并发度 2/3 与平均 C^2=4/9 精确成立；20 组随机 GHZ 类与 W 类态 SLOCC 转换全部通过；N=3..7 时 W_N 并发度 2/N 与平均 C^2=4/N^2 误差 <1e-15。
+
+运行记录：
+
+- [Three qubits can be entangled in two inequivalent ways 的主要定量结果能复现吗？](results/duer-vidal-cirac-ghz-w-20261220/metrics.json)：完整复现。GHZ/W 3-tangle 为 1.0/0.0，W 约化双比特并发度 2/3 与平均 C^2=4/9 精确成立；20 组随机 GHZ 类与 W 类态 SLOCC 转换全部通过；N=3..7 时 W_N 并发度 2/N 与平均 C^2=4/N^2 误差 <1e-15。 限制：纯态 SLOCC 分类与解析纠缠度量；未涉及混态蒸馏。
+
+可复用源码：
+
+- [SciPy](https://github.com/scipy/scipy)（可借用工具；许可：BSD-3-Clause）：用 SciPy 积分、矩阵对角化、优化器与特殊函数精确复算解析模型。
+
+可实现部分：复用精确矩阵对角化、辛谱/PT 判据、Fock 转移算符与 GF(2) 同调枚举。
+
+缺少的条件：无。原文公式与主要定量结果齐全。
+
+比较方式与限制：GHZ/W 3-tangle=1/0；W 对并发度 2/3；W_N 并发度 2/N。 详见 directions/control/DUER_VIDAL_CIRAC_GHZ_W_COMPARISON.md。
+
+来源与版本：
+
+- [Physical Review A 62, 062314 (2000)；arXiv:quant-ph/0005115v1](https://arxiv.org/abs/quant-ph/0005115)：式 (1)–(3)、(15)、(26)、(34)–(45)。
+
+## Measurement-based quantum computation on cluster states
+
+[论文](https://doi.org/10.1103/PhysRevA.68.022312) · `doi:10.1103/PhysRevA.68.022312`
+
+平台：图态/簇态稳定子 $K^{(a)}=\sigma_x^{(a)}\bigotimes_{b\in N(a)}\sigma_z^{(b)}$，Ising 相位纠缠 $S^{ab}$ 与单比特投影测量驱动单向量子计算。。材料：全文。收录：参考库。角色：method。
+
+当前状态：**论文复现已核对**。完整复现。1D 2-5 链与 2D 2x2/3x3 网格稳定子误差 <1e-15；12 组随机输入/欧拉角/测量结果下任意 SU(2) 旋转与 Hadamard 门保真度均为 1.0（副产物公式精确）；4 比特链中间比特 Z 测量后剩余双比特并发度为 1。
+
+运行记录：
+
+- [Measurement-based quantum computation on cluster states 的主要定量结果能复现吗？](results/raussendorf-cluster-qc-20261220/metrics.json)：完整复现。1D 2-5 链与 2D 2x2/3x3 网格稳定子误差 <1e-15；12 组随机输入/欧拉角/测量结果下任意 SU(2) 旋转与 Hadamard 门保真度均为 1.0（副产物公式精确）；4 比特链中间比特 Z 测量后剩余双比特并发度为 1。 限制：理想无噪声簇态与投影测量；未模拟有限温制备或退相干噪声。
+
+可复用源码：
+
+- [SciPy](https://github.com/scipy/scipy)（可借用工具；许可：BSD-3-Clause）：用 SciPy 积分、矩阵对角化、优化器与特殊函数精确复算解析模型。
+
+可实现部分：复用精确矩阵对角化、辛谱/PT 判据、Fock 转移算符与 GF(2) 同调枚举。
+
+缺少的条件：无。原文公式与主要定量结果齐全。
+
+比较方式与限制：稳定子误差 <1e-15；SU(2) 旋转与 Hadamard 保真度均为 1.0。 详见 directions/control/RAUSSENDORF_CLUSTER_QC_COMPARISON.md。
+
+来源与版本：
+
+- [Physical Review A 68, 022312 (2003)；arXiv:quant-ph/0301052v2](https://arxiv.org/abs/quant-ph/0301052)：式 (1)–(8)、(25)–(31)、图 2。

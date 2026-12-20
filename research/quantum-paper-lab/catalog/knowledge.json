@@ -9369,6 +9369,121 @@
         "quantum-networks",
         "reproduction-methods"
       ]
+    },
+    {
+      "id": "opatrny-photon-subtraction-comparison",
+      "path": "directions/control/OPATRNY_PHOTON_SUBTRACTION_COMPARISON.md",
+      "title": "Opatrny 等：Improvement on teleportation of continuous variables by photon subtraction via conditional measurement 对照",
+      "category": "implementation",
+      "summary": "完整复现。奇猫 alpha=1.5i、q=0.8178 时 TWB 保真度 0.648875（原文 0.6463，差 +0.0026），r=0.15 单光子减除保真度 0.743941（原文 0.7444，差 -0.0005）；CM 概率 0.39079%（原文 0.39%）；条纹可见度 27.28% 与 47.62%（原文 26.6% 与 48.2%）；单光子减除纠缠增量 1.2098 ebits。",
+      "topic_ids": [
+        "quantum-squeezing",
+        "quantum-networks",
+        "reproduction-methods"
+      ]
+    },
+    {
+      "id": "wolf-gaussian-eof-comparison",
+      "path": "directions/control/WOLF_GAUSSIAN_EOF_COMPARISON.md",
+      "title": "Wolf 等：Gaussian Entanglement of Formation 对照",
+      "category": "implementation",
+      "summary": "完整复现。60 组随机对称物理态闭式与 rim 优化最大差 3.1e-15；tau=0 非对称始终 >= 对称；tau=1 交叉点 ell=0.1 后对称占优；ell=0.2/0.5/1.0 时 r=4 到 r=8 的相对增益仅 0.0999%/0.0684%/0.0594%。",
+      "topic_ids": [
+        "quantum-squeezing",
+        "quantum-networks",
+        "reproduction-methods"
+      ]
+    },
+    {
+      "id": "adesso-multipartite-cv-entanglement-comparison",
+      "path": "directions/control/ADESSO_MULTIPARTITE_CV_ENTANGLEMENT_COMPARISON.md",
+      "title": "Adesso 等：Quantification and scaling of multipartite entanglement in continuous variable systems 对照",
+      "category": "implementation",
+      "summary": "完整复现。N=3..9 全对称 GHZ 矩阵直接辛谱与等价双模计算完全一致；1xK 层级严格单调，1xN 与 N 无关（b=1.5 时恒为 0.962424 nats）；N=20、b=1e4 时 K=1..19 与无穷压缩闭式差 <1e-4 且不超过 0.804719 nats；图 2 标度吻合。",
+      "topic_ids": [
+        "quantum-squeezing",
+        "quantum-networks",
+        "reproduction-methods"
+      ]
+    },
+    {
+      "id": "simon-peres-horodecki-cv-comparison",
+      "path": "directions/control/SIMON_PERES_HORODECKI_CV_COMPARISON.md",
+      "title": "Simon 等：Peres-Horodecki separability criterion for continuous variable systems 对照",
+      "category": "implementation",
+      "summary": "完整复现。500 组随机物理双模高斯态上 Simon 不变量判据与 PPT 最小辛本征值 <1/2 判定 100% 一致，标准形 100 组全符；对易算符 X,Y 对易子为 0，300 组分可分离态总方差最小值 5.4176 >= 4，TMSV 在 r=0 时取等号 4。",
+      "topic_ids": [
+        "quantum-squeezing",
+        "quantum-networks",
+        "reproduction-methods"
+      ]
+    },
+    {
+      "id": "vidal-werner-negativity-comparison",
+      "path": "directions/control/VIDAL_WERNER_NEGATIVITY_COMPARISON.md",
+      "title": "Vidal 等：A computable measure of entanglement 对照",
+      "category": "implementation",
+      "summary": "完整复现。30 组随机纯态负性与 Schmidt 公式最大差 1e-15；d=2,3,4 同向/Werner 态负性与部分转置谱差 <=1.2e-16 且可分集与 PPT 集一致；m=2,3,4 噪声单态传态保真度上界全部成立；高斯态 PT 辛谱公式一致。",
+      "topic_ids": [
+        "quantum-squeezing",
+        "quantum-networks",
+        "reproduction-methods"
+      ]
+    },
+    {
+      "id": "osborne-nielsen-ising-entanglement-comparison",
+      "path": "directions/control/OSBORNE_NIELSEN_ISING_ENTANGLEMENT_COMPARISON.md",
+      "title": "Osborne 等：Entanglement in a simple quantum phase transition 对照",
+      "category": "implementation",
+      "summary": "完整复现。lambda=1 单点熵 0.683760458 与精确值 h2(0.5+1/pi) 差 3e-16；NN 并发度峰值位于 lambda=0.796（C=0.2582），NNN 峰值精确位于 lambda=1.0000（C=0.004354）；lambda=0.8/1.0/1.5 的热纠缠临界温度 k_B T_c=0.4852/0.5176/0.5808。",
+      "topic_ids": [
+        "quantum-networks",
+        "reproduction-methods"
+      ]
+    },
+    {
+      "id": "wootters-eof-comparison",
+      "path": "directions/control/WOOTTERS_EOF_COMPARISON.md",
+      "title": "Wootters 等：Entanglement of Formation of an Arbitrary State of Two Qubits 对照",
+      "category": "implementation",
+      "summary": "完整复现。Bell 态 C=1/E=1，乘积态 C=0/E=0；12 组随机混态的 360 个随机分解凸顶下界违背量为 0；U(4) 数值优化平均纠缠与闭式最大差 1.25e-8。",
+      "topic_ids": [
+        "quantum-networks",
+        "reproduction-methods"
+      ]
+    },
+    {
+      "id": "duer-vidal-cirac-ghz-w-comparison",
+      "path": "directions/control/DUER_VIDAL_CIRAC_GHZ_W_COMPARISON.md",
+      "title": "Duer 等：Three qubits can be entangled in two inequivalent ways 对照",
+      "category": "implementation",
+      "summary": "完整复现。GHZ/W 3-tangle 为 1.0/0.0，W 约化双比特并发度 2/3 与平均 C^2=4/9 精确成立；20 组随机 GHZ 类与 W 类态 SLOCC 转换全部通过；N=3..7 时 W_N 并发度 2/N 与平均 C^2=4/N^2 误差 <1e-15。",
+      "topic_ids": [
+        "quantum-networks",
+        "reproduction-methods"
+      ]
+    },
+    {
+      "id": "raussendorf-cluster-qc-comparison",
+      "path": "directions/control/RAUSSENDORF_CLUSTER_QC_COMPARISON.md",
+      "title": "Raussendorf 等：Measurement-based quantum computation on cluster states 对照",
+      "category": "implementation",
+      "summary": "完整复现。1D 2-5 链与 2D 2x2/3x3 网格稳定子误差 <1e-15；12 组随机输入/欧拉角/测量结果下任意 SU(2) 旋转与 Hadamard 门保真度均为 1.0（副产物公式精确）；4 比特链中间比特 Z 测量后剩余双比特并发度为 1。",
+      "topic_ids": [
+        "quantum-networks",
+        "reproduction-methods"
+      ]
+    },
+    {
+      "id": "dennis-topological-memory-comparison",
+      "path": "directions/qec/DENNIS_TOPOLOGICAL_MEMORY_COMPARISON.md",
+      "title": "Dennis 等：Topological quantum memory 对照",
+      "category": "implementation",
+      "summary": "完整复现。L=2..7 环面/平面码参数与稳定子对易性全部吻合；L=3 穷举 262144 个错误模式，最优解码成功率在所有误差率下均 >= 最小重量解码（p=0.02 时 0.9911 vs 0.8881，p=0.11 时 0.7363 vs 0.5436）；散列界 p_c=0.11002786 吻合原文约 11%。",
+      "topic_ids": [
+        "noise-qec",
+        "reproduction-methods"
+      ]
     }
   ],
   "search_goal_groups": [
@@ -13601,7 +13716,8 @@
         "cat-erratum-comparison",
         "klz-thresholds-comparison",
         "gkp-codewords-comparison",
-        "glancy-knill-gkp-comparison"
+        "glancy-knill-gkp-comparison",
+        "dennis-topological-memory-comparison"
       ],
       "relations": [
         {
@@ -17114,7 +17230,17 @@
         "cochrane-conditional-epr-comparison",
         "duan-gaussian-purification-comparison",
         "christandl-arbitrary-transfer-comparison",
-        "duan-giedke-inseparability-comparison"
+        "duan-giedke-inseparability-comparison",
+        "opatrny-photon-subtraction-comparison",
+        "wolf-gaussian-eof-comparison",
+        "adesso-multipartite-cv-entanglement-comparison",
+        "simon-peres-horodecki-cv-comparison",
+        "vidal-werner-negativity-comparison",
+        "osborne-nielsen-ising-entanglement-comparison",
+        "wootters-eof-comparison",
+        "duer-vidal-cirac-ghz-w-comparison",
+        "raussendorf-cluster-qc-comparison",
+        "dennis-topological-memory-comparison"
       ],
       "relations": [
         {
@@ -23070,7 +23196,16 @@
         "cochrane-conditional-epr-comparison",
         "duan-gaussian-purification-comparison",
         "christandl-arbitrary-transfer-comparison",
-        "duan-giedke-inseparability-comparison"
+        "duan-giedke-inseparability-comparison",
+        "opatrny-photon-subtraction-comparison",
+        "wolf-gaussian-eof-comparison",
+        "adesso-multipartite-cv-entanglement-comparison",
+        "simon-peres-horodecki-cv-comparison",
+        "vidal-werner-negativity-comparison",
+        "osborne-nielsen-ising-entanglement-comparison",
+        "wootters-eof-comparison",
+        "duer-vidal-cirac-ghz-w-comparison",
+        "raussendorf-cluster-qc-comparison"
       ],
       "relations": [
         {
@@ -24169,7 +24304,12 @@
         "olivares-ips-teleportation-comparison",
         "cochrane-conditional-epr-comparison",
         "duan-gaussian-purification-comparison",
-        "duan-giedke-inseparability-comparison"
+        "duan-giedke-inseparability-comparison",
+        "opatrny-photon-subtraction-comparison",
+        "wolf-gaussian-eof-comparison",
+        "adesso-multipartite-cv-entanglement-comparison",
+        "simon-peres-horodecki-cv-comparison",
+        "vidal-werner-negativity-comparison"
       ],
       "relations": [
         {

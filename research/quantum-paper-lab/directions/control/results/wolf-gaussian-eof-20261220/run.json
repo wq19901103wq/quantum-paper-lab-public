@@ -1,0 +1,49 @@
+{
+  "experiment": {
+    "id": "control-wolf-gaussian-eof",
+    "direction": "control",
+    "environment": ".venv",
+    "script": "scripts/wolf_gaussian_eof.py",
+    "scope": "复算对称双模高斯态 $E_G = H(r_0)$ 闭式与一维 rim 参数化 $\\det(C_q-X)=\\det(X-C_p^{-1})=0$ 全局极小化的等价性（60 组随机物理态）、对称态可加性、图 2–3 损耗光纤对称/非对称传输对比（$r=1, \\tau=0,1$）及图 4 纠缠随初始压缩饱和。"
+  },
+  "date": "2026-12-20",
+  "status": "passed",
+  "status_scope": "execution",
+  "exit_code": 0,
+  "paper_id": "doi:10.1103/PhysRevA.69.052320",
+  "paper_reproduced": true,
+  "scope": "复算对称双模高斯态 $E_G = H(r_0)$ 闭式与一维 rim 参数化 $\\det(C_q-X)=\\det(X-C_p^{-1})=0$ 全局极小化的等价性（60 组随机物理态）、对称态可加性、图 2–3 损耗光纤对称/非对称传输对比（$r=1, \\tau=0,1$）及图 4 纠缠随初始压缩饱和。",
+  "result": "完整复现。60 组随机对称物理态闭式与 rim 优化最大差 3.1e-15；tau=0 非对称始终 >= 对称；tau=1 交叉点 ell=0.1 后对称占优；ell=0.2/0.5/1.0 时 r=4 到 r=8 的相对增益仅 0.0999%/0.0684%/0.0594%。",
+  "limitations": "预印本式 (32) 的符号约定仅对纯态成立，混合态按自洽的 PT 最小辛本征值公式计算并单列说明；图 2–4 为理论曲线无印数表。",
+  "python": "3.11.15",
+  "dependencies": "NumPy 1.26.4, SciPy 1.12.0, Matplotlib 3.7.2.",
+  "command": [
+    ".venv/bin/python",
+    "-B",
+    "scripts/wolf_gaussian_eof.py",
+    "--output",
+    "results/wolf-gaussian-eof-20261220/metrics.json",
+    "--plot"
+  ],
+  "test_command": [
+    ".venv/bin/python",
+    "-B",
+    "-m",
+    "unittest",
+    "discover",
+    "-s",
+    "tests",
+    "-p",
+    "test_wolf_gaussian_eof.py"
+  ],
+  "reproduction_guide": "WOLF_GAUSSIAN_EOF_COMPARISON.md",
+  "sha256": {
+    "scripts/wolf_gaussian_eof.py": "a4e12a3dac2c7e3183f2756729044577f91611c715a2a8124226f557ad5c7107",
+    "tests/test_wolf_gaussian_eof.py": "254c598125ff3b4eb95516e0931e390d07cf24325fd42cbcf1a550a38e9d903e",
+    "results/wolf-gaussian-eof-20261220/protocol.md": "f3ecee31cbeacc27f515d65e2a1157d85849f4279d9e27581312d2e9062dac2d",
+    "results/wolf-gaussian-eof-20261220/metrics.json": "07d038d4ad84a71420f5a8e55231574c527cd072d7432b58d2618b4c2e0675f2",
+    "results/wolf-gaussian-eof-20261220/comparison.csv": "65822d81d143084b22840d0ea34eb2b974e17d0376fccd1e84768a294565aacc",
+    "results/wolf-gaussian-eof-20261220/comparison.png": "315d056f6910729d7c783f6c18aea7b489c6fff6fffb903b0083289e6a2be373"
+  },
+  "result_kind": "simulation"
+}

@@ -6,6 +6,26 @@
 
 [方向说明](README.md) · [论文清单](PAPERS.md) · [运行记录](RESULTS.md)
 
+## [adesso_multipartite_cv_entanglement.py](scripts/adesso_multipartite_cv_entanglement.py)
+
+Adesso, Serafini & Illuminati, PRL 93, 220504 (2004): multipartite CV entanglement scaling.
+
+### `ghz_block_params(b, n_modes)`
+
+Pure fully symmetric (N+1)-mode GHZ CM parameters: beta = diag(b,b), eps = diag(e1,e2).
+
+### `sympl_eigs(cm)`
+
+Symplectic eigenvalues of a 2n x 2n CM in vacuum=1 units.
+
+### `direct_log_negativity(cm, n_pt=1)`
+
+Exact log-negativity (natural log) from the PT symplectic spectrum.
+
+### `run(output, plot=False)`
+
+
+
 ## [adesso_optimal_teleportation.py](scripts/adesso_optimal_teleportation.py)
 
 Adesso & Illuminati, PRL 95, 150503 (2005): optimal CV teleportation fidelity.
@@ -5033,6 +5053,34 @@ Unique normalized prior giving binomial conditional counts at N clicks.
 
 
 
+## [duer_vidal_cirac_ghz_w.py](scripts/duer_vidal_cirac_ghz_w.py)
+
+Duer, Vidal & Cirac, PRA 62, 062314 (2000): three qubits can be entangled in two inequivalent ways.
+
+### `state_vec(bits)`
+
+
+
+### `three_tangle(psi)`
+
+Coffman-Kundu-Wootters 3-tangle tau = |sum ...| for a 3-qubit pure state.
+
+### `reduced_two_qubit(psi, keep=(0, 1))`
+
+
+
+### `concurrence_2q(rho)`
+
+
+
+### `w_n_state(n_qubits)`
+
+
+
+### `run(output, plot=False)`
+
+
+
 ## [eisert_nems_entanglement.py](scripts/eisert_nems_entanglement.py)
 
 Eisert, Plenio, Bose & Hartley, PRL 93, 190402 (2004): entanglement in NEMS chains.
@@ -7771,6 +7819,42 @@ Eq. (15): normalized variance of n_a - n_b.
 
 
 
+## [opatrny_photon_subtraction.py](scripts/opatrny_photon_subtraction.py)
+
+Opatrny, Kurizki & Welsch, PRA 61, 032302 (2000): CV teleportation by photon subtraction.
+
+### `resource_coeffs(q, n1=0, n2=0, r1=0.0, r2=0.0, k_max=36)`
+
+Eq. (34): normalized diagonal Fock amplitudes c_k of the conditionally entangled state.
+
+### `entropy_bits(c)`
+
+
+
+### `cat_amplitudes(alpha, n_max=32)`
+
+Normalized odd cat (|alpha> - |-alpha>) Fock amplitudes a_n.
+
+### `displacement_matrix(beta, n_max=32)`
+
+Fock matrix elements D_{m,n}(beta) = <m|exp(beta a^dag - beta* a)|n> in [x,p]=i units.
+
+### `teleportation_out(alpha, q, n_sub=0, r_bs=0.0, n_max=32, n_grid=101, beta_max=8.5)`
+
+Exact Hofmann transfer operator T(beta) = 1/sqrt(pi) sum_n c_n D(beta)|n><n|D(-beta).
+
+### `marginal_x(rho, x_grid)`
+
+Position probability density |<x|psi>|^2 in [x,p]=i units (vacuum pi^{-1/2} e^{-x^2}).
+
+### `fringe_visibility(xs, px)`
+
+Central interference fringe visibility (P_peak - P(0)) / (P_peak + P(0)).
+
+### `run(output, plot=False)`
+
+
+
 ## [opo_spectrum.py](scripts/opo_spectrum.py)
 
 Below-threshold OPO spectrum and comparisons with digitized vector plots.
@@ -7876,6 +7960,50 @@ N(x)/scale = 0.15 + Σ strength[k] exp(-Σ ((x-c[k])/width[k])²)。
 
 返回推荐点、两条逐调用曲线和最终得分；除以 scale 后为无量纲。
 真值曲线可以下降，不能把它处理成 oracle 的 best-so-far 曲线。
+
+## [osborne_nielsen_ising_entanglement.py](scripts/osborne_nielsen_ising_entanglement.py)
+
+Osborne & Nielsen, PRA 66, 032110 (2002): entanglement in a simple quantum phase transition.
+
+### `binary_entropy(x)`
+
+
+
+### `wootters_concurrence(rho)`
+
+
+
+### `ising_correlations(lam, r, beta=np.inf, gamma=1.0)`
+
+Eqs. (20)-(24) for the transverse-field Ising/XY chain at inverse temperature beta.
+
+### `ising_correlations.omega(phi)`
+
+
+
+### `ising_correlations.tanh_w(phi)`
+
+
+
+### `ising_correlations.G(k)`
+
+
+
+### `two_site_rho(lam, r, beta=np.inf)`
+
+Eq. (26): two-site reduced density matrix.
+
+### `single_site_entropy_ground(lam)`
+
+Ground-state single-site entropy |0> (broken symmetry for lambda>1), Eq. (33)-(35).
+
+### `thermal_single_site_entropy(lam, beta)`
+
+
+
+### `run(output, plot=False)`
+
+
 
 ## [parker_cv_entanglement.py](scripts/parker_cv_entanglement.py)
 
@@ -10313,6 +10441,50 @@ Pick up to `count` evenly spaced configurations along the development Pareto fro
 
 
 
+## [raussendorf_cluster_qc.py](scripts/raussendorf_cluster_qc.py)
+
+Raussendorf, Browne & Briegel, PRA 68, 022312 (2003): measurement-based QC on cluster states.
+
+### `kron_list(ops)`
+
+
+
+### `entangle_CZ(psi, edges)`
+
+
+
+### `phase_gate_S(n_qubits, edges)`
+
+Eq. (5)-(6): S = prod_{(a,b) in E} diag(1,1,1,-1) on |+>^{otimes n}.
+
+### `check_stabilizers(psi, n_qubits, edges)`
+
+
+
+### `measure_qubit(psi, qubit, n_qubits, axis_vec)`
+
+Project qubit `qubit` onto +1 or -1 eigenstate of axis_vec . sigma; return (outcome, norm2, new_psi).
+
+### `rot_x(a)`
+
+
+
+### `rot_z(a)`
+
+
+
+### `run_rotation_5q(psi_in, xi, eta, zeta, outcomes)`
+
+Procedure 2: arbitrary SU(2) rotation U_x[zeta] U_z[eta] U_x[xi] on a 5-qubit chain (0-1-2-3-4).
+
+### `run_hadamard_5q(psi_in, outcomes)`
+
+Procedure 3: Hadamard gate via X1, Y2, Y3, Y4 measurements.
+
+### `run(output, plot=False)`
+
+
+
 ## [read_birnbaum_delay.py](scripts/read_birnbaum_delay.py)
 
 Read both stroked and filled segments of g2_of_tau.eps, without running EPS.
@@ -12263,6 +12435,30 @@ Continuous-time quantum jumps, with a fixed time window in units of 1/gamma.
 
 
 
+## [simon_peres_horodecki_cv.py](scripts/simon_peres_horodecki_cv.py)
+
+Simon, PRL 84, 2726 (2000): Peres-Horodecki separability criterion for continuous variables.
+
+### `simon_invariant_lhs(V)`
+
+Eq. (34) LHS: det A det B + (1/4 - |det C|)^2 - tr(A J C J B J C^T J) - (det A + det B)/4.
+
+### `simon_entangled(V)`
+
+
+
+### `pt_min_eig(V)`
+
+Smallest symplectic eigenvalue of the partially transposed CM in [x,p]=i units (vacuum=1/2).
+
+### `random_physical_cm(rng)`
+
+Generate a random physical two-mode CM: V = S S^T / 2 where S in Sp(4,R), or S S^T + noise.
+
+### `run(output, plot=False)`
+
+
+
 ## [simulate_fujii_esn.py](scripts/simulate_fujii_esn.py)
 
 Paired ESNs for Fujii & Nakajima Fig. 14. One restartable job per size and draw.
@@ -13127,6 +13323,38 @@ One full Peters hot-affine SAC group with a row-blocked Q input layer.
 
 
 ### `train.training_only()`
+
+
+
+## [vidal_werner_negativity.py](scripts/vidal_werner_negativity.py)
+
+Vidal & Werner, PRA 65, 032314 (2002): computable measure of entanglement (negativity).
+
+### `partial_transpose(rho, dA, dB)`
+
+Partial transpose on subsystem A: <i_A,j_B|rho^{T_A}|k_A,l_B> = <k_A,j_B|rho|i_A,l_B>.
+
+### `negativity(rho, dA, dB)`
+
+
+
+### `log_negativity(rho, dA, dB)`
+
+
+
+### `binary_entropy(x)`
+
+
+
+### `isotropic_state(d, f, g)`
+
+Eq. (51): rho = a d |Phi+><Phi+| + b F + c I parameterized by f = d <Phi+|rho|Phi+>, g = tr(rho F).
+
+### `isotropic_negativity_formula(d, f, g)`
+
+Eq. (52).
+
+### `run(output, plot=False)`
 
 
 
@@ -14334,6 +14562,69 @@ Upper bound of (||D||-k||P||)/S on a whole closed box.
 
 
 ### `run(output)`
+
+
+
+## [wolf_gaussian_eof.py](scripts/wolf_gaussian_eof.py)
+
+Wolf, Giedke, Kruger, Werner & Cirac, PRA 69, 052320 (2004): Gaussian entanglement of formation.
+
+### `H(r)`
+
+Eq. (8): entropy of a thermal mode with mean photon number sinh^2(r), in ebits.
+
+### `symplectic_eigenvalues(cm)`
+
+Symplectic eigenvalues of a 4x4 CM in vacuum=1 units (gamma + i sigma >= 0).
+
+### `pt_min_sympl(cm)`
+
+Smallest PT symplectic eigenvalue for a two-mode CM in (Q1,Q2,P1,P2) ordering (vacuum=1).
+
+### `eg_symmetric(n, kq, kp)`
+
+Eq. (31): E_G = H(r0) with r0 = -ln(tilde_nu_min) = -ln(sqrt((n+kq)(n-kp))) for kq<=0<=kp.
+
+Note: printed Eq. (32) writes r0 = 1/2 ln[(n-kq)(n+kp)], which matches only for pure states
+(n^2-kq^2=1); the self-consistent PT-minimum expression holds for all mixed symmetric states.
+
+### `eg_general(na, nb, kq, kp)`
+
+Eqs. (26)-(30) via the 1D rim parameterization of det(Cq-X)=det(X-Cp^{-1})=0.
+
+### `eg_general.m_of(theta)`
+
+
+
+### `fiber_eg(r, ell, tau, mode='symmetric')`
+
+Eqs. (34)-(35): E_G after fiber transmission of length ell/l_A with temperature tau.
+
+### `run(output, plot=False)`
+
+
+
+## [wootters_entanglement_of_formation.py](scripts/wootters_entanglement_of_formation.py)
+
+Wootters, PRL 80, 2245 (1998): entanglement of formation of an arbitrary state of two qubits.
+
+### `E_of_C(C)`
+
+Eq. (8): binary entropy of (1 + sqrt(1 - C^2))/2.
+
+### `concurrence(rho)`
+
+Eq. (10): max(0, lambda_1 - lambda_2 - lambda_3 - lambda_4).
+
+### `optimal_decomposition(rho)`
+
+Construct Wootters' optimal pure-state decomposition (Eqs. 11-23).
+
+### `random_two_qubit_state(rng)`
+
+
+
+### `run(output, plot=False)`
 
 
 

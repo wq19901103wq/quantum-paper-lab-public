@@ -1,6 +1,6 @@
 # 逐篇实现清单
 
-共 89 篇，791 项运行记录（含本地模拟与分析）；完整复现 28 篇。
+共 99 篇，801 项运行记录（含本地模拟与分析）；完整复现 38 篇。
 
 查跨方向的论文、方法和原文，可打开 [AI × 量子计算逐篇书目](docs/AI_QUANTUM_PAPERS.md)。本表按实现登记统计。
 
@@ -12,8 +12,8 @@
 | --- | ---: | --- |
 | [原子重排](directions/rearrangement/PAPERS.md) | 10 | 92 项运行记录；完整复现 0 篇 |
 | [成像、光镊生成与读出](directions/imaging-readout/PAPERS.md) | 7 | 48 项运行记录；完整复现 0 篇 |
-| [实验控制与自动优化](directions/control/PAPERS.md) | 42 | 275 项运行记录；完整复现 17 篇 |
-| [纠错与神经解码](directions/qec/PAPERS.md) | 28 | 363 项运行记录；完整复现 11 篇 |
+| [实验控制与自动优化](directions/control/PAPERS.md) | 51 | 284 项运行记录；完整复现 26 篇 |
+| [纠错与神经解码](directions/qec/PAPERS.md) | 29 | 364 项运行记录；完整复现 12 篇 |
 | [编译与调度](directions/compilation/PAPERS.md) | 2 | 13 项运行记录；完整复现 0 篇 |
 
 状态分布：
@@ -23,7 +23,7 @@
 - 参考实现已运行：36 篇。
 - 尚缺实现条件：3 篇。
 - 背景与综述：2 篇。
-- 论文复现已核对：28 篇。
+- 论文复现已核对：38 篇。
 
 ## 运行与分析记录
 
@@ -818,3 +818,13 @@
 - [Entanglement purification of Gaussian continuous variable quantum states 的主要定量结果能复现吗？](directions/control/results/duan-gaussian-purification-20261220/metrics.json)：完整复现。r=1 时 m=2,4,8,16 的纠缠增加概率为 0.203507/0.896714/0.999032/0.999999，每对蒸馏效率单调上升至 2.032369 ebits；双侧损耗符合使总产率下降而条件纠缠不变；式 (9) 时间窗为 2.4868 ns < T < 28.8095 ns，原文 8 ns 位于窗内。 限制：纯态与损耗部分按原文理想投影模型求和；未对级联腔主方程做含全部缺陷的随机主方程数值积分，仅按式 (8)-(9) 核对时间窗。
 - [Perfect Transfer of Arbitrary States in Quantum Spin Networks 的主要定量结果能复现吗？](directions/control/results/christandl-arbitrary-transfer-20261220/metrics.json)：完整复现。d=1..4 时 P_3^{xd} 量子完美传态概率均为 1（矩阵演化 d=4 误差 <1e-12），经典闭式 4/14/40/114 与 Markov 链基本矩阵精确解 d=1..3 的 4/18/55.285714 一致；N_C=2..20 工程化链传输概率均为 1（误差 <1e-12）；N=4..20 的 cos(2 theta)/cos(theta) 均为无理数。 限制：只要求仿真复现，未搭建自旋网络硬件；单激发子空间矩阵演化等价于任意二能级输入态传输（全局相位可由局域相位门修正）。
 - [Inseparability criterion for continuous variable systems 的主要定量结果能复现吗？](directions/control/results/duan-giedke-inseparability-20261220/metrics.json)：完整复现。r=1 热损耗 TMSV 在 n_bar=0, 0.1, 1, 5 下 DGCZ 判据与 PPT 判据在全部 24 个采样时刻一致，123 组不对称参数点全符；n_bar=0.1 时 t_crit=16.720978（eta*t_crit=0.836049）；大 n_bar 渐近比值 0.997845；300 组合成分离高斯态全部满足方差下界。 限制：采用 [x,p]=i（真空方差 1/2）单位制；标准形 II 的一般求解未单独实现，用对称标准形 I 的 a0=1 与 PPT 等价性覆盖原文损耗示例。
+- [Improvement on teleportation of continuous variables by photon subtraction via conditional measurement 的主要定量结果能复现吗？](directions/control/results/opatrny-photon-subtraction-20261220/metrics.json)：完整复现。奇猫 alpha=1.5i、q=0.8178 时 TWB 保真度 0.648875（原文 0.6463，差 +0.0026），r=0.15 单光子减除保真度 0.743941（原文 0.7444，差 -0.0005）；CM 概率 0.39079%（原文 0.39%）；条纹可见度 27.28% 与 47.62%（原文 26.6% 与 48.2%）；单光子减除纠缠增量 1.2098 ebits。 限制：仅理想无损纯态与奇猫输入；Fock 截断 n_max=32、beta 网格 101x101（[-8.5,8.5]^2），与原文 1999 年数值积分精度在 0.3% 内一致。
+- [Gaussian Entanglement of Formation 的主要定量结果能复现吗？](directions/control/results/wolf-gaussian-eof-20261220/metrics.json)：完整复现。60 组随机对称物理态闭式与 rim 优化最大差 3.1e-15；tau=0 非对称始终 >= 对称；tau=1 交叉点 ell=0.1 后对称占优；ell=0.2/0.5/1.0 时 r=4 到 r=8 的相对增益仅 0.0999%/0.0684%/0.0594%。 限制：预印本式 (32) 的符号约定仅对纯态成立，混合态按自洽的 PT 最小辛本征值公式计算并单列说明；图 2–4 为理论曲线无印数表。
+- [Quantification and scaling of multipartite entanglement in continuous variable systems 的主要定量结果能复现吗？](directions/control/results/adesso-multipartite-cv-entanglement-20261220/metrics.json)：完整复现。N=3..9 全对称 GHZ 矩阵直接辛谱与等价双模计算完全一致；1xK 层级严格单调，1xN 与 N 无关（b=1.5 时恒为 0.962424 nats）；N=20、b=1e4 时 K=1..19 与无穷压缩闭式差 <1e-4 且不超过 0.804719 nats；图 2 标度吻合。 限制：仅纯全对称 GHZ 型高斯态（原文主要示例）；自然对数单位（nats）。
+- [Peres-Horodecki separability criterion for continuous variable systems 的主要定量结果能复现吗？](directions/control/results/simon-peres-horodecki-cv-20261220/metrics.json)：完整复现。500 组随机物理双模高斯态上 Simon 不变量判据与 PPT 最小辛本征值 <1/2 判定 100% 一致，标准形 100 组全符；对易算符 X,Y 对易子为 0，300 组分可分离态总方差最小值 5.4176 >= 4，TMSV 在 r=0 时取等号 4。 限制：仅二阶矩层面的高斯态判据（与原文定理范围一致）；未构造非高斯态反例。
+- [A computable measure of entanglement 的主要定量结果能复现吗？](directions/control/results/vidal-werner-negativity-20261220/metrics.json)：完整复现。30 组随机纯态负性与 Schmidt 公式最大差 1e-15；d=2,3,4 同向/Werner 态负性与部分转置谱差 <=1.2e-16 且可分集与 PPT 集一致；m=2,3,4 噪声单态传态保真度上界全部成立；高斯态 PT 辛谱公式一致。 限制：有限维精确对角化与高斯态解析式；未做大规模 LOCC 蒸馏协议优化。
+- [Entanglement in a simple quantum phase transition 的主要定量结果能复现吗？](directions/control/results/osborne-nielsen-ising-entanglement-20261220/metrics.json)：完整复现。lambda=1 单点熵 0.683760458 与精确值 h2(0.5+1/pi) 差 3e-16；NN 并发度峰值位于 lambda=0.796（C=0.2582），NNN 峰值精确位于 lambda=1.0000（C=0.004354）；lambda=0.8/1.0/1.5 的热纠缠临界温度 k_B T_c=0.4852/0.5176/0.5808。 限制：预印本式 (23) 的 $4\langle\sigma_z\rangle^2$ 与精确对角化差因子 4，按 Wick 定理 $\langle\sigma_z\rangle^2-G_rG_{-r}$ 计算并单列说明。
+- [Entanglement of Formation of an Arbitrary State of Two Qubits 的主要定量结果能复现吗？](directions/control/results/wootters-eof-20261220/metrics.json)：完整复现。Bell 态 C=1/E=1，乘积态 C=0/E=0；12 组随机混态的 360 个随机分解凸顶下界违背量为 0；U(4) 数值优化平均纠缠与闭式最大差 1.25e-8。 限制：仅双量子比特体系（原文定理范围）；优化验证覆盖秩 1–4 随机混态。
+- [Three qubits can be entangled in two inequivalent ways 的主要定量结果能复现吗？](directions/control/results/duer-vidal-cirac-ghz-w-20261220/metrics.json)：完整复现。GHZ/W 3-tangle 为 1.0/0.0，W 约化双比特并发度 2/3 与平均 C^2=4/9 精确成立；20 组随机 GHZ 类与 W 类态 SLOCC 转换全部通过；N=3..7 时 W_N 并发度 2/N 与平均 C^2=4/N^2 误差 <1e-15。 限制：纯态 SLOCC 分类与解析纠缠度量；未涉及混态蒸馏。
+- [Measurement-based quantum computation on cluster states 的主要定量结果能复现吗？](directions/control/results/raussendorf-cluster-qc-20261220/metrics.json)：完整复现。1D 2-5 链与 2D 2x2/3x3 网格稳定子误差 <1e-15；12 组随机输入/欧拉角/测量结果下任意 SU(2) 旋转与 Hadamard 门保真度均为 1.0（副产物公式精确）；4 比特链中间比特 Z 测量后剩余双比特并发度为 1。 限制：理想无噪声簇态与投影测量；未模拟有限温制备或退相干噪声。
+- [Topological quantum memory 的主要定量结果能复现吗？](directions/qec/results/dennis-topological-memory-20261220/metrics.json)：完整复现。L=2..7 环面/平面码参数与稳定子对易性全部吻合；L=3 穷举 262144 个错误模式，最优解码成功率在所有误差率下均 >= 最小重量解码（p=0.02 时 0.9911 vs 0.8881，p=0.11 时 0.7363 vs 0.5436）；散列界 p_c=0.11002786 吻合原文约 11%。 限制：噪声 syndrome 的三维 Z2 规范场蒙特卡洛未重跑；仅精确枚举小尺寸 L=3 环面码并核对解析阈值界。

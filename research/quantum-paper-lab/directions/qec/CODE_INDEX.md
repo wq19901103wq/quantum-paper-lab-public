@@ -5992,6 +5992,38 @@ Hidden histories are used only by the physical simulator/evaluator.
 
 
 
+## [dennis_topological_memory.py](scripts/dennis_topological_memory.py)
+
+Dennis, Kitaev, Landahl & Preskill, J. Math. Phys. 43, 4452 (2002): topological quantum memory.
+
+### `binary_entropy(x)`
+
+
+
+### `toric_code_data(L)`
+
+L x L toric code: 2L^2 qubits (horizontal/vertical links), L^2 star (X) and plaquette (Z) checks.
+
+### `toric_code_data.h(r, c)`
+
+
+
+### `toric_code_data.v(r, c)`
+
+
+
+### `gf2_basis(vectors)`
+
+
+
+### `run(output, plot=False)`
+
+
+
+### `run.homology_class(e)`
+
+
+
 ## [diagnose_neutral_atom_matching_grid.py](scripts/diagnose_neutral_atom_matching_grid.py)
 
 ED8a matching-graph diagnostic for d5/d7 and d7/d9 at four and twenty rounds.

@@ -1,0 +1,49 @@
+{
+  "experiment": {
+    "id": "control-opatrny-photon-subtraction",
+    "direction": "control",
+    "environment": ".venv",
+    "script": "scripts/opatrny_photon_subtraction.py",
+    "scope": "复算式 (34) 条件纠缠态系数与探测概率、图 2 纠缠增量（$q=0.8178$）、图 3/7 奇猫态 $\\alpha=1.5i$ 在 $\\lambda=0.8178$ 下的平均传态保真度与干涉条纹可见度，以及图 4 参数（$n_1=n_2=1, r=0.15$）下的保真度与条件概率。"
+  },
+  "date": "2026-12-20",
+  "status": "passed",
+  "status_scope": "execution",
+  "exit_code": 0,
+  "paper_id": "doi:10.1103/PhysRevA.61.032302",
+  "paper_reproduced": true,
+  "scope": "复算式 (34) 条件纠缠态系数与探测概率、图 2 纠缠增量（$q=0.8178$）、图 3/7 奇猫态 $\\alpha=1.5i$ 在 $\\lambda=0.8178$ 下的平均传态保真度与干涉条纹可见度，以及图 4 参数（$n_1=n_2=1, r=0.15$）下的保真度与条件概率。",
+  "result": "完整复现。奇猫 alpha=1.5i、q=0.8178 时 TWB 保真度 0.648875（原文 0.6463，差 +0.0026），r=0.15 单光子减除保真度 0.743941（原文 0.7444，差 -0.0005）；CM 概率 0.39079%（原文 0.39%）；条纹可见度 27.28% 与 47.62%（原文 26.6% 与 48.2%）；单光子减除纠缠增量 1.2098 ebits。",
+  "limitations": "仅理想无损纯态与奇猫输入；Fock 截断 n_max=32、beta 网格 101x101（[-8.5,8.5]^2），与原文 1999 年数值积分精度在 0.3% 内一致。",
+  "python": "3.11.15",
+  "dependencies": "NumPy 1.26.4, SciPy 1.12.0, Matplotlib 3.7.2.",
+  "command": [
+    ".venv/bin/python",
+    "-B",
+    "scripts/opatrny_photon_subtraction.py",
+    "--output",
+    "results/opatrny-photon-subtraction-20261220/metrics.json",
+    "--plot"
+  ],
+  "test_command": [
+    ".venv/bin/python",
+    "-B",
+    "-m",
+    "unittest",
+    "discover",
+    "-s",
+    "tests",
+    "-p",
+    "test_opatrny_photon_subtraction.py"
+  ],
+  "reproduction_guide": "OPATRNY_PHOTON_SUBTRACTION_COMPARISON.md",
+  "sha256": {
+    "scripts/opatrny_photon_subtraction.py": "0c0f8d36974cd98ab2818c5e561493f822391b88ceaef70d30f74ec10bb672e3",
+    "tests/test_opatrny_photon_subtraction.py": "6d57de20e29ac0708aaf4dcb93e39fe31489cb6f2b64a745bbca33a2c700827d",
+    "results/opatrny-photon-subtraction-20261220/protocol.md": "d694b788b6b95296a277435480855326648e81fce49a83614812ae90cb78180a",
+    "results/opatrny-photon-subtraction-20261220/metrics.json": "72e62b5a16e0aa5ebdcc385402551b88ea929cdb45151d1d87706da2b01eb61b",
+    "results/opatrny-photon-subtraction-20261220/comparison.csv": "54f18db722c65722b8431ebbaaee864eb44ddd2a9558e2898ab100f2dc3a4a0b",
+    "results/opatrny-photon-subtraction-20261220/comparison.png": "26f1c508f049e7798412955074cf24f6f2d790292a0a49bf3f21fcfa9651d882"
+  },
+  "result_kind": "simulation"
+}

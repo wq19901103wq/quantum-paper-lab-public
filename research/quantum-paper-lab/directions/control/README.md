@@ -2,6 +2,24 @@
 
 ## 从原图和公式核对仿真
 
+- [Opatrný 等，光子减除连续变量传态](OPATRNY_PHOTON_SUBTRACTION_COMPARISON.md)。完整复现。奇猫保真度 0.6489/0.7439（原文 0.6463/0.7444），条纹可见度 27.3%/47.6%（原文 26.6%/48.2%）。
+
+- [Wolf 等，高斯形成纠缠](WOLF_GAUSSIAN_EOF_COMPARISON.md)。完整复现。对称闭式与 rim 全局优化差 ≤3.1×10⁻¹⁵，复现损耗光纤对称/非对称交叉与压缩饱和。
+
+- [Adesso 等，多部位连续变量纠缠标度](ADESSO_MULTIPARTITE_CV_ENTANGLEMENT_COMPARISON.md)。完整复现。GHZ 态 1×K 层级单调、1×N 与 N 无关，无穷压缩上界 ln√5。
+
+- [Simon，连续变量 Peres–Horodecki 判据](SIMON_PERES_HORODECKI_CV_COMPARISON.md)。完整复现。500 组随机物理态与 PPT 判定全符，对易算符下界 4 成立。
+
+- [Vidal 与 Werner，可计算纠缠度量](VIDAL_WERNER_NEGATIVITY_COMPARISON.md)。完整复现。纯态与同向态公式误差 ≤1.2×10⁻¹⁶，传态保真度上界全成立。
+
+- [Osborne 与 Nielsen，量子相变中的纠缠](OSBORNE_NIELSEN_ISING_ENTANGLEMENT_COMPARISON.md)。完整复现。临界点单点熵 0.683760458，NN 峰在 λ=0.796、NNN 峰在 λ=1。
+
+- [Wootters，双量子比特形成纠缠](WOOTTERS_EOF_COMPARISON.md)。完整复现。360 个随机分解凸顶下界违背量为 0，数值优化与闭式差 1.25×10⁻⁸。
+
+- [Dür、Vidal 与 Cirac，三比特 GHZ/W 不等价纠缠](DUER_VIDAL_CIRAC_GHZ_W_COMPARISON.md)。完整复现。3-tangle、W 对并发度 2/3 与 W_N=2/N 标度全符。
+
+- [Raussendorf 等，簇态单向量子计算](RAUSSENDORF_CLUSTER_QC_COMPARISON.md)。完整复现。簇态稳定子误差 <10⁻¹⁵，测量模拟 SU(2) 旋转与 Hadamard 保真度均为 1。
+
 - [Olivares、Paris 与 Bonifacio，非结论性光子减除传态](OLIVARES_IPS_TELEPORTATION_COMPARISON.md)。完整复现。闭式与 Fock 双重级数差 ≤2.4×10⁻⁹，复现图 4 保真度曲线与图 5 改进阈值及 2/3 安全窗口。
 
 - [Cochrane、Ralph 与 Milburn，条件测量 EPR 传态](COCHRANE_CONDITIONAL_EPR_COMPARISON.md)。完整复现。相干态保真度 0.900000/0.924585 吻合原文 0.9000/0.9246，最大相对提升 15.28% 位于 λ=0.3720，数差-相位和协议排序一致。

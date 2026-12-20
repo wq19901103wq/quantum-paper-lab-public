@@ -1,0 +1,49 @@
+{
+  "experiment": {
+    "id": "control-raussendorf-cluster-qc",
+    "direction": "control",
+    "environment": ".venv",
+    "script": "scripts/raussendorf_cluster_qc.py",
+    "scope": "复算式 (1)–(6) 簇态稳定子方程（1D 链与 2D 网格）、式 (25)–(31) 五比特链任意 $SU(2)$ 旋转与 Hadamard 门测量序列及随机副产物算符修正，以及簇态抗丢失持久性（persistency）。"
+  },
+  "date": "2026-12-20",
+  "status": "passed",
+  "status_scope": "execution",
+  "exit_code": 0,
+  "paper_id": "doi:10.1103/PhysRevA.68.022312",
+  "paper_reproduced": true,
+  "scope": "复算式 (1)–(6) 簇态稳定子方程（1D 链与 2D 网格）、式 (25)–(31) 五比特链任意 $SU(2)$ 旋转与 Hadamard 门测量序列及随机副产物算符修正，以及簇态抗丢失持久性（persistency）。",
+  "result": "完整复现。1D 2-5 链与 2D 2x2/3x3 网格稳定子误差 <1e-15；12 组随机输入/欧拉角/测量结果下任意 SU(2) 旋转与 Hadamard 门保真度均为 1.0（副产物公式精确）；4 比特链中间比特 Z 测量后剩余双比特并发度为 1。",
+  "limitations": "理想无噪声簇态与投影测量；未模拟有限温制备或退相干噪声。",
+  "python": "3.11.15",
+  "dependencies": "NumPy 1.26.4, SciPy 1.12.0, Matplotlib 3.7.2.",
+  "command": [
+    ".venv/bin/python",
+    "-B",
+    "scripts/raussendorf_cluster_qc.py",
+    "--output",
+    "results/raussendorf-cluster-qc-20261220/metrics.json",
+    "--plot"
+  ],
+  "test_command": [
+    ".venv/bin/python",
+    "-B",
+    "-m",
+    "unittest",
+    "discover",
+    "-s",
+    "tests",
+    "-p",
+    "test_raussendorf_cluster_qc.py"
+  ],
+  "reproduction_guide": "RAUSSENDORF_CLUSTER_QC_COMPARISON.md",
+  "sha256": {
+    "scripts/raussendorf_cluster_qc.py": "afc1d21e17d5bf9fc87e888b7d4e207e71ec8121ce1d80228dd24da76765d549",
+    "tests/test_raussendorf_cluster_qc.py": "756a5608c7bcc3be128a878e477a36c1631f66da78e7154684f12c98688c6cd4",
+    "results/raussendorf-cluster-qc-20261220/protocol.md": "43af6b26d61ec09ddd3e1e266fd1b97eaab4cb33d98d1d1e70b48f803c56a2ca",
+    "results/raussendorf-cluster-qc-20261220/metrics.json": "f040ed15af9c4f74311f092783bd5f68c726e9c21b56bf88931c044b3c2f1cd9",
+    "results/raussendorf-cluster-qc-20261220/comparison.csv": "0a7c67f536f28cc5d1c072d4869fb890863ee8881979d98d5e71e88229086361",
+    "results/raussendorf-cluster-qc-20261220/comparison.png": "91b6ecc8d9e43b85dba427a62b884e4c85d809aecdacb1fcb49da242a7507b79"
+  },
+  "result_kind": "simulation"
+}

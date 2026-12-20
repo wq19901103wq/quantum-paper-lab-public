@@ -1,0 +1,49 @@
+{
+  "experiment": {
+    "id": "control-duer-vidal-cirac-ghz-w",
+    "direction": "control",
+    "environment": ".venv",
+    "script": "scripts/duer_vidal_cirac_ghz_w.py",
+    "scope": "复算式 (1)–(2)、(15)、(26)、(34)–(37)、(41)–(45)：GHZ 与 W 态的 3-tangle（$\\tau=1$ vs $0$）、约化双比特态并发度（$0$ vs $2/3$）、随机 GHZ 类与 W 类态的 SLOCC 标准形转换，以及 $W_N$ 态抗粒子丢失标度 $C_{\\kappa\\mu}=2/N$、$\\overline{C^2}=4/N^2$。"
+  },
+  "date": "2026-12-20",
+  "status": "passed",
+  "status_scope": "execution",
+  "exit_code": 0,
+  "paper_id": "doi:10.1103/PhysRevA.62.062314",
+  "paper_reproduced": true,
+  "scope": "复算式 (1)–(2)、(15)、(26)、(34)–(37)、(41)–(45)：GHZ 与 W 态的 3-tangle（$\\tau=1$ vs $0$）、约化双比特态并发度（$0$ vs $2/3$）、随机 GHZ 类与 W 类态的 SLOCC 标准形转换，以及 $W_N$ 态抗粒子丢失标度 $C_{\\kappa\\mu}=2/N$、$\\overline{C^2}=4/N^2$。",
+  "result": "完整复现。GHZ/W 3-tangle 为 1.0/0.0，W 约化双比特并发度 2/3 与平均 C^2=4/9 精确成立；20 组随机 GHZ 类与 W 类态 SLOCC 转换全部通过；N=3..7 时 W_N 并发度 2/N 与平均 C^2=4/N^2 误差 <1e-15。",
+  "limitations": "纯态 SLOCC 分类与解析纠缠度量；未涉及混态蒸馏。",
+  "python": "3.11.15",
+  "dependencies": "NumPy 1.26.4, SciPy 1.12.0, Matplotlib 3.7.2.",
+  "command": [
+    ".venv/bin/python",
+    "-B",
+    "scripts/duer_vidal_cirac_ghz_w.py",
+    "--output",
+    "results/duer-vidal-cirac-ghz-w-20261220/metrics.json",
+    "--plot"
+  ],
+  "test_command": [
+    ".venv/bin/python",
+    "-B",
+    "-m",
+    "unittest",
+    "discover",
+    "-s",
+    "tests",
+    "-p",
+    "test_duer_vidal_cirac_ghz_w.py"
+  ],
+  "reproduction_guide": "DUER_VIDAL_CIRAC_GHZ_W_COMPARISON.md",
+  "sha256": {
+    "scripts/duer_vidal_cirac_ghz_w.py": "2d967e30a30ceb9d0bd478ec86ca932c2c757b810d01ef08106d318bf9742d05",
+    "tests/test_duer_vidal_cirac_ghz_w.py": "299375b12ad7aac4c31899129139685abd35204793f5f14e4e97dacb049edaf5",
+    "results/duer-vidal-cirac-ghz-w-20261220/protocol.md": "e0f1091198a83d33c0b1480a2b6ff7a188e88614a60686839d0dbae05d1756db",
+    "results/duer-vidal-cirac-ghz-w-20261220/metrics.json": "ff008aa74865c440797151fd2cd0fe79c91d32704d6925472f41f112a42b0df8",
+    "results/duer-vidal-cirac-ghz-w-20261220/comparison.csv": "61b114d37fe26db9dd23e57b65bda4ed7f13716f6ba82059a9cd986cb01ac707",
+    "results/duer-vidal-cirac-ghz-w-20261220/comparison.png": "44c726564c89265e7a5fded50bbe0dad9249353224f7a2f665cc152c8d72b1c9"
+  },
+  "result_kind": "simulation"
+}

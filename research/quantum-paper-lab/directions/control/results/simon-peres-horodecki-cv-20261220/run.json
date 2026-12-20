@@ -1,0 +1,49 @@
+{
+  "experiment": {
+    "id": "control-simon-peres-horodecki-cv",
+    "direction": "control",
+    "environment": ".venv",
+    "script": "scripts/simon_peres_horodecki_cv.py",
+    "scope": "复算式 (14)/(34) 可分态协方差矩阵不变量判据、标准形 $4(ab-c_1^2)(ab-c_2^2)\\ge(a^2+b^2)+2|c_1c_2|-1/4$、对易算符 $\\hat X,\\hat Y$ 总方差下界 4，以及 $\\det C\\ge0$ 可分引理；在 500 组随机物理双模协方差矩阵上与 PPT 最小辛本征值判据逐点对照。"
+  },
+  "date": "2026-12-20",
+  "status": "passed",
+  "status_scope": "execution",
+  "exit_code": 0,
+  "paper_id": "doi:10.1103/PhysRevLett.84.2726",
+  "paper_reproduced": true,
+  "scope": "复算式 (14)/(34) 可分态协方差矩阵不变量判据、标准形 $4(ab-c_1^2)(ab-c_2^2)\\ge(a^2+b^2)+2|c_1c_2|-1/4$、对易算符 $\\hat X,\\hat Y$ 总方差下界 4，以及 $\\det C\\ge0$ 可分引理；在 500 组随机物理双模协方差矩阵上与 PPT 最小辛本征值判据逐点对照。",
+  "result": "完整复现。500 组随机物理双模高斯态上 Simon 不变量判据与 PPT 最小辛本征值 <1/2 判定 100% 一致，标准形 100 组全符；对易算符 X,Y 对易子为 0，300 组分可分离态总方差最小值 5.4176 >= 4，TMSV 在 r=0 时取等号 4。",
+  "limitations": "仅二阶矩层面的高斯态判据（与原文定理范围一致）；未构造非高斯态反例。",
+  "python": "3.11.15",
+  "dependencies": "NumPy 1.26.4, SciPy 1.12.0, Matplotlib 3.7.2.",
+  "command": [
+    ".venv/bin/python",
+    "-B",
+    "scripts/simon_peres_horodecki_cv.py",
+    "--output",
+    "results/simon-peres-horodecki-cv-20261220/metrics.json",
+    "--plot"
+  ],
+  "test_command": [
+    ".venv/bin/python",
+    "-B",
+    "-m",
+    "unittest",
+    "discover",
+    "-s",
+    "tests",
+    "-p",
+    "test_simon_peres_horodecki_cv.py"
+  ],
+  "reproduction_guide": "SIMON_PERES_HORODECKI_CV_COMPARISON.md",
+  "sha256": {
+    "scripts/simon_peres_horodecki_cv.py": "eb2ce00de61070f3ebfc25bed9d172776a73a9f8e6d484b0ffe2793f62d2e868",
+    "tests/test_simon_peres_horodecki_cv.py": "dd694fb7fee9ca0e5f24f2a4b5b859788a09ed9e249a4ede1651d7cd654910b0",
+    "results/simon-peres-horodecki-cv-20261220/protocol.md": "1193cbb3a57fb15d380fd1811e4ebb421d58365f44f6430b8a4a6560c2b7d18b",
+    "results/simon-peres-horodecki-cv-20261220/metrics.json": "11540113156ceac0af5019f18721bbd05776f96683d02e69b0ea26f2f90f1ef0",
+    "results/simon-peres-horodecki-cv-20261220/comparison.csv": "9ca0fe4052b56dab054a68fc47b3c8ac2360920462891347fbdaddaa54f31d0e",
+    "results/simon-peres-horodecki-cv-20261220/comparison.png": "555f7e5a33bd0838afad0b9e50558c6e90b59f432ccbd8d29b210ae1410a156e"
+  },
+  "result_kind": "simulation"
+}

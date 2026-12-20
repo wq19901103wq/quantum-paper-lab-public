@@ -4,10 +4,20 @@
 
 [全项目累计进度与逐篇清单](research/quantum-paper-lab/docs/SIMULATION_PROGRESS.md)按五个方向和[四类状态](research/quantum-paper-lab/docs/AGENT_GUIDE.md#论文复现进度分类)汇总。续跑时保留此前达标的图表，当前状态只计一次。另见[逐篇容差复核](research/quantum-paper-lab/docs/TOLERANCE_REVIEW.md)。
 
-五个方向共登记 89 篇论文，791 条运行记录。**61 篇有仿真复现成果，其中 28 篇整篇达标、33 篇部分复现**。整篇按原文的模型、方法、基线、预算和结果选取规则判断。历史运行记录覆盖 83 篇论文，其中 28 篇整篇达标，34 篇运行了参考实现，16 篇跑通了部分作者工程，5 篇跑通了配套基线。其余 3 篇还缺实现条件，2 篇是背景或综述。部分复现详见[公开仓库首页](https://github.com/wq19901103wq/quantum-paper-lab-public#仿真复现进展)的分项清单。
+五个方向共登记 99 篇论文，801 条运行记录。**71 篇有仿真复现成果，其中 38 篇整篇达标、33 篇部分复现**。整篇按原文的模型、方法、基线、预算和结果选取规则判断。历史运行记录覆盖 93 篇论文，其中 38 篇整篇达标，34 篇运行了参考实现，16 篇跑通了部分作者工程，5 篇跑通了配套基线。其余 3 篇还缺实现条件，2 篇是背景或综述。部分复现详见[公开仓库首页](https://github.com/wq19901103wq/quantum-paper-lab-public#仿真复现进展)的分项清单。
 
 | 论文与报告 | 已复现的范围 |
 | --- | --- |
+| [Opatrný 等，光子减除连续变量传态](research/quantum-paper-lab/directions/control/OPATRNY_PHOTON_SUBTRACTION_COMPARISON.md) | 完整复现。奇猫保真度 0.6489/0.7439（原文 0.6463/0.7444），条纹可见度 27.3%/47.6%。 [判据与复跑](research/quantum-paper-lab/directions/control/results/opatrny-photon-subtraction-20261220/run.json) |
+| [Wolf 等，高斯形成纠缠](research/quantum-paper-lab/directions/control/WOLF_GAUSSIAN_EOF_COMPARISON.md) | 完整复现。对称闭式与 rim 全局优化差 ≤3.1×10⁻¹⁵，损耗光纤对称/非对称交叉与压缩饱和吻合。 [判据与复跑](research/quantum-paper-lab/directions/control/results/wolf-gaussian-eof-20261220/run.json) |
+| [Adesso 等，多部位连续变量纠缠](research/quantum-paper-lab/directions/control/ADESSO_MULTIPARTITE_CV_ENTANGLEMENT_COMPARISON.md) | 完整复现。GHZ 态 1×K 层级单调、1×N 与 N 无关，无穷压缩上界 ln√5=0.8047。 [判据与复跑](research/quantum-paper-lab/directions/control/results/adesso-multipartite-cv-entanglement-20261220/run.json) |
+| [Simon，连续变量不可分判据](research/quantum-paper-lab/directions/control/SIMON_PERES_HORODECKI_CV_COMPARISON.md) | 完整复现。500 组随机物理态与 PPT 判定全符，对易算符下界 4 成立。 [判据与复跑](research/quantum-paper-lab/directions/control/results/simon-peres-horodecki-cv-20261220/run.json) |
+| [Vidal 与 Werner，可计算纠缠度量](research/quantum-paper-lab/directions/control/VIDAL_WERNER_NEGATIVITY_COMPARISON.md) | 完整复现。纯态与同向态公式误差 ≤1.2×10⁻¹⁶，传态保真度上界全成立。 [判据与复跑](research/quantum-paper-lab/directions/control/results/vidal-werner-negativity-20261220/run.json) |
+| [Osborne 与 Nielsen，量子相变中的纠缠](research/quantum-paper-lab/directions/control/OSBORNE_NIELSEN_ISING_ENTANGLEMENT_COMPARISON.md) | 完整复现。临界点单点熵 0.683760458，NN 峰在 λ=0.796、NNN 峰在 λ=1。 [判据与复跑](research/quantum-paper-lab/directions/control/results/osborne-nielsen-ising-entanglement-20261220/run.json) |
+| [Wootters，双量子比特形成纠缠](research/quantum-paper-lab/directions/control/WOOTTERS_EOF_COMPARISON.md) | 完整复现。360 个随机分解凸顶下界违背量为 0，数值优化与闭式差 1.25×10⁻⁸。 [判据与复跑](research/quantum-paper-lab/directions/control/results/wootters-eof-20261220/run.json) |
+| [Dür、Vidal 与 Cirac，三比特 GHZ/W 纠缠](research/quantum-paper-lab/directions/control/DUER_VIDAL_CIRAC_GHZ_W_COMPARISON.md) | 完整复现。3-tangle=1/0，W 对并发度 2/3，W_N=2/N 标度全符。 [判据与复跑](research/quantum-paper-lab/directions/control/results/duer-vidal-cirac-ghz-w-20261220/run.json) |
+| [Raussendorf 等，簇态单向量子计算](research/quantum-paper-lab/directions/control/RAUSSENDORF_CLUSTER_QC_COMPARISON.md) | 完整复现。稳定子误差 <10⁻¹⁵，测量模拟 SU(2) 与 Hadamard 保真度均为 1。 [判据与复跑](research/quantum-paper-lab/directions/control/results/raussendorf-cluster-qc-20261220/run.json) |
+| [Dennis 等，拓扑量子存储](research/quantum-paper-lab/directions/qec/DENNIS_TOPOLOGICAL_MEMORY_COMPARISON.md) | 完整复现。L=3 穷举 26 万错误模式，最优解码优于最小重量解码，散列界 0.110028。 [判据与复跑](research/quantum-paper-lab/directions/qec/results/dennis-topological-memory-20261220/run.json) |
 | [Olivares 等，非结论性光子减除传态](research/quantum-paper-lab/directions/control/OLIVARES_IPS_TELEPORTATION_COMPARISON.md) | 完整复现。闭式与 Fock 级数差 ≤2.4×10⁻⁹；τ_eff=0.8/0.9 时改进阈值 0.566992/0.708055，2/3 安全窗口非空。 [判据与复跑](research/quantum-paper-lab/directions/control/results/olivares-ips-teleportation-20261220/run.json) |
 | [Cochrane 等，条件测量 EPR 传态](research/quantum-paper-lab/directions/control/COCHRANE_CONDITIONAL_EPR_COMPARISON.md) | 完整复现。相干态保真度 0.900000/0.924585（原文 0.9000/0.9246），最大相对提升 15.28%，数差-相位和排序一致。 [判据与复跑](research/quantum-paper-lab/directions/control/results/cochrane-conditional-epr-20261220/run.json) |
 | [Duan 等，高斯连续变量纠缠纯化](research/quantum-paper-lab/directions/control/DUAN_GAUSSIAN_PURIFICATION_COMPARISON.md) | 完整复现。m=16 纠缠增加概率 0.999999，每对效率 2.0324 ebits；QND 时间窗 2.4868–28.8095 ns 覆盖原文 8 ns。 [判据与复跑](research/quantum-paper-lab/directions/control/results/duan-gaussian-purification-20261220/run.json) |
@@ -596,7 +606,7 @@ MEK 图 8a 的逻辑门和 Deutsch 式（11）后的存在性结论得到验证�
 
 ### 逻辑加态、脉冲响应与其他仿真对照
 
-这 28 篇都有过运行记录。本批新增仿真、补算基线，并核对原图和作者归档。附加诊断和同一篇论文的新图不重复计数。
+这 38 篇都有过运行记录。本批新增仿真、补算基线，并核对原图和作者归档。附加诊断和同一篇论文的新图不重复计数。
 
 | 论文与报告 | 本次结果 |
 | --- | --- |

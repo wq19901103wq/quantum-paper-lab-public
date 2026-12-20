@@ -4947,6 +4947,76 @@
       "environment": ".venv",
       "script": "scripts/duan_giedke_inseparability.py",
       "scope": "复算式 (3) 可分下界、热损耗 TMSV 总方差与式 (20) 临界时间 $t_{\\rm crit}$、大 $\\bar n$ 渐近公式，并与 Simon/PPT 部分转置辛本征值判据在 123 组参数点上对照。"
+    },
+    {
+      "id": "control-opatrny-photon-subtraction",
+      "direction": "control",
+      "environment": ".venv",
+      "script": "scripts/opatrny_photon_subtraction.py",
+      "scope": "复算式 (34) 条件纠缠态系数与探测概率、图 2 纠缠增量（$q=0.8178$）、图 3/7 奇猫态 $\\alpha=1.5i$ 在 $\\lambda=0.8178$ 下的平均传态保真度与干涉条纹可见度，以及图 4 参数（$n_1=n_2=1, r=0.15$）下的保真度与条件概率。"
+    },
+    {
+      "id": "control-wolf-gaussian-eof",
+      "direction": "control",
+      "environment": ".venv",
+      "script": "scripts/wolf_gaussian_eof.py",
+      "scope": "复算对称双模高斯态 $E_G = H(r_0)$ 闭式与一维 rim 参数化 $\\det(C_q-X)=\\det(X-C_p^{-1})=0$ 全局极小化的等价性（60 组随机物理态）、对称态可加性、图 2–3 损耗光纤对称/非对称传输对比（$r=1, \\tau=0,1$）及图 4 纠缠随初始压缩饱和。"
+    },
+    {
+      "id": "control-adesso-multipartite-cv",
+      "direction": "control",
+      "environment": ".venv",
+      "script": "scripts/adesso_multipartite_cv_entanglement.py",
+      "scope": "复算式 (1)–(4) 全对称 GHZ 协方差矩阵、$1\\times K$ 对数负性层级 $E_{\\mathcal N}^{1\\times K}\\ge E_{\\mathcal N}^{1\\times(K-1)}$（$N=3..9$ 直接矩阵辛谱核对）、$1\\times N$ 与 $N$ 无关、无穷压缩极限式（不超过 $\\ln\\sqrt5\\simeq0.8047$）及图 2（$b=1.5$）随模数标度。"
+    },
+    {
+      "id": "control-simon-peres-horodecki-cv",
+      "direction": "control",
+      "environment": ".venv",
+      "script": "scripts/simon_peres_horodecki_cv.py",
+      "scope": "复算式 (14)/(34) 可分态协方差矩阵不变量判据、标准形 $4(ab-c_1^2)(ab-c_2^2)\\ge(a^2+b^2)+2|c_1c_2|-1/4$、对易算符 $\\hat X,\\hat Y$ 总方差下界 4，以及 $\\det C\\ge0$ 可分引理；在 500 组随机物理双模协方差矩阵上与 PPT 最小辛本征值判据逐点对照。"
+    },
+    {
+      "id": "control-vidal-werner-negativity",
+      "direction": "control",
+      "environment": ".venv",
+      "script": "scripts/vidal_werner_negativity.py",
+      "scope": "复算纯态 Schmidt 公式 (48)、$U\\otimes U$ 对称同向/Werner 态（$d=2,3,4$）部分转置谱与可分=PPT 性质、传态单态距离/信道保真度上界式 (39)–(40) 及高斯态 PT 辛谱公式 (57)。"
+    },
+    {
+      "id": "control-osborne-nielsen-ising",
+      "direction": "control",
+      "environment": ".venv",
+      "script": "scripts/osborne_nielsen_ising_entanglement.py",
+      "scope": "复算式 (20)–(26)、(33)–(35)：基态单点纠缠熵在临界点 $\\lambda_c=1$ 取最大值 $h_2(1/2+1/\\pi)$、最近邻（NN）与次近邻（NNN）基态并发度峰值位置，以及有限温热纠缠消失临界温度 $T_c(\\lambda)$。"
+    },
+    {
+      "id": "control-wootters-eof",
+      "direction": "control",
+      "environment": ".venv",
+      "script": "scripts/wootters_entanglement_of_formation.py",
+      "scope": "复算式 (7)–(10) 纯态/混态并发度与形成纠缠闭式 $E(\\rho)=\\mathcal E(C(\\rho))$，在 12 组随机秩 1–4 双比特混态上检验 360 个随机纯态分解均满足凸顶下界（式 21），并以数值优化验证平均纠缠收敛于闭式。"
+    },
+    {
+      "id": "control-duer-vidal-cirac-ghz-w",
+      "direction": "control",
+      "environment": ".venv",
+      "script": "scripts/duer_vidal_cirac_ghz_w.py",
+      "scope": "复算式 (1)–(2)、(15)、(26)、(34)–(37)、(41)–(45)：GHZ 与 W 态的 3-tangle（$\\tau=1$ vs $0$）、约化双比特态并发度（$0$ vs $2/3$）、随机 GHZ 类与 W 类态的 SLOCC 标准形转换，以及 $W_N$ 态抗粒子丢失标度 $C_{\\kappa\\mu}=2/N$、$\\overline{C^2}=4/N^2$。"
+    },
+    {
+      "id": "control-raussendorf-cluster-qc",
+      "direction": "control",
+      "environment": ".venv",
+      "script": "scripts/raussendorf_cluster_qc.py",
+      "scope": "复算式 (1)–(6) 簇态稳定子方程（1D 链与 2D 网格）、式 (25)–(31) 五比特链任意 $SU(2)$ 旋转与 Hadamard 门测量序列及随机副产物算符修正，以及簇态抗丢失持久性（persistency）。"
+    },
+    {
+      "id": "qec-dennis-topological-memory",
+      "direction": "qec",
+      "environment": ".venv",
+      "script": "scripts/dennis_topological_memory.py",
+      "scope": "核对式 (4)–(5) 环面/平面码参数（$n=2L^2,k=2,d=L$ 与 $n=L^2+(L-1)^2,k=1,d=L$）及稳定子对易性；在 $L=3$ 环面码上穷举全部 $2^{18}=262144$ 个错误模式，比较最小重量解码与最优（最大似然同调类）解码成功率；核对完美 syndrome 下独立 $X/Z$ 噪声散列界 $h_2(p_c)=1/2$。"
     }
   ]
 }

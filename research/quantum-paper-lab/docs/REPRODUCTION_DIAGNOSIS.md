@@ -2079,3 +2079,19 @@ van Loock 图 5、6 同档共用一个泵浦。先分别算两个阈值区间可
 - **Hofmann 转移算符与特征函数积分等价**：Cochrane 等的光子减除/增加 EPR 资源保真度可用 $64\times64$ Gauss–Hermite 特征函数积分精确求值，相干态主例与图 9 最大提升点均吻合至 $10^{-4}$ 以内；未归一化相位态的联合概率密度 $P(\phi_+)$ 在 $[-\pi,\pi]$ 上积分值为 $2\pi$ 而非 $1$，测试积分归一化时需注意。
 - **QND 总激发数投影**：$m$ 对 TMSV 投影到总激发数 $j$ 的子空间维数为 $f_j^{(m)}=\binom{j+m-1}{j}$，概率 $p_j=(1-\lambda^2)^m\lambda^{2j}f_j^{(m)}$ 在 $j_{\max}=400$ 处归一化误差 $<10^{-9}$；损耗下双侧符合 $j_A=j_B$ 仅乘上 $e^{-(\eta_A+\eta_B)\tau j}$，条件纠缠不变而产率下降。
 - **超立方体经典 hitting time 的平稳近似**：Christandl 等式 (54) 用 $P^{2n}_{A,B}\to a_0$ 近似求和，闭式 $2d-2+\frac43 3^d$ 略低于 $3^d$ 状态 Markov 链基本矩阵的精确解（$d=2,3$ 时为 $18$ 与 $55.285714$）；连续时间量子游走用笛卡尔积邻接矩阵直接对角化即可验证 $t_0=\pi/\sqrt2$ 完美传态。
+
+## 高斯形成纠缠、多体标度、相变纠缠、簇态与拓扑码复算（2026-12-20）
+
+本轮继续由单一助手独立完成十篇完整复现：[Opatrný 等光子减除传态](../directions/control/OPATRNY_PHOTON_SUBTRACTION_COMPARISON.md)、[Wolf 等高斯形成纠缠](../directions/control/WOLF_GAUSSIAN_EOF_COMPARISON.md)、[Adesso 等多部位 CV 纠缠](../directions/control/ADESSO_MULTIPARTITE_CV_ENTANGLEMENT_COMPARISON.md)、[Simon CV 判据](../directions/control/SIMON_PERES_HORODECKI_CV_COMPARISON.md)、[Vidal–Werner 负性](../directions/control/VIDAL_WERNER_NEGATIVITY_COMPARISON.md)、[Osborne–Nielsen 相变纠缠](../directions/control/OSBORNE_NIELSEN_ISING_ENTANGLEMENT_COMPARISON.md)、[Wootters 形成纠缠](../directions/control/WOOTTERS_EOF_COMPARISON.md)、[Dür–Vidal–Cirac GHZ/W](../directions/control/DUER_VIDAL_CIRAC_GHZ_W_COMPARISON.md)、[Raussendorf 簇态计算](../directions/control/RAUSSENDORF_CLUSTER_QC_COMPARISON.md)与[Dennis 拓扑量子存储](../directions/qec/DENNIS_TOPOLOGICAL_MEMORY_COMPARISON.md)。
+
+### 约束矩阵优化与符号约定核对
+
+- **高斯形成纠缠用 rim 参数化避免 SLSQP 局部极小**：Wolf 等式 (26)–(30) 的 $C_p^{-1}\le X\le C_q$ 最优 $X$ 位于两锥交线（$\det(C_q-X)=\det(X-C_p^{-1})=0$）上；SLSQP 易停在边界局部极小，改用 $M=C_q-C_p^{-1}$ 本征基下的一维 rim 曲线后，与对称态 PT 最小辛本征值闭式在 60 组随机态上吻合至 $3\times10^{-15}$。预印本式 (32) 的符号约定只对纯态成立，混合态须按自洽 PT 辛本征值处理。
+- **相位态密度与归一化**：未归一化相位态的联合概率密度在 $[-\pi,\pi]$ 上积分值为 $2\pi$ 而非 $1$；关联函数判据（如 Osborne–Nielsen 式 23）与精确对角化差因子时，先检查预印本的因子 2/4 约定，用 Wick 定理和有限链 ED 定标。
+- **辛本征值提取勿用 `[::2]` 直接切片复特征值**：`np.linalg.eigvals(1j*Omega@V)` 返回未排序的 $\pm\nu_i$，先取实部排序或取全部模的最小值，避免漏掉较小辛本征值。
+
+### 簇态位序、张量轴与拓扑码同调枚举
+
+- **图态位序与张量轴一致**：簇态纠缠门 `entangle_CZ` 的比特位序必须与 `np.kron` 的大端顺序一致；提取输出比特态时应切最后一根轴（`[0,...,0,:]`）并对输出向量本身归一化，而不是切到输入轴。
+- **环面码几何与同调类奇偶校验**：$L\times L$ 环面码的星形算符为 $h(r,c-1),h(r,c),v(r-1,c),v(r,c)$，plaquette 为 $h(r,c),h(r+1,c),v(r,c),v(r,c+1)$；$Z$ 错误链的同调类直接由两条对偶非平凡环路的奇偶交叠给出，配合 syndrome 右逆可在 1 秒内穷举 $L=3$ 的全部 $2^{18}$ 个错误模式。独立 $X/Z$ 噪声的散列界为 $h_2(p_c)=1/2$（$p_c=0.110028$），不是 $h_2(p_c)=1$。
+- **复数指数勿用 `math.exp`**：Python `math.exp` 不接受复数，涉及位移算符相位或旋转矩阵时统一用 `np.exp`。
