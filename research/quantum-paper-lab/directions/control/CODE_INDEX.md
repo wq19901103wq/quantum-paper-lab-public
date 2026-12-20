@@ -5101,6 +5101,84 @@ Coffman-Kundu-Wootters 3-tangle tau = |sum ...| for a 3-qubit pure state.
 
 
 
+## [dur_quantum_repeaters.py](scripts/dur_quantum_repeaters.py)
+
+Dur, Briegel, Cirac & Zoller, Phys. Rev. A 59, 169 (1999): quantum repeaters based on entanglement purification.
+
+### `werner(F)`
+
+
+
+### `bell_diag(A, B, C, D)`
+
+
+
+### `bell_weights(rho)`
+
+
+
+### `measure_pair_even(rho, eta)`
+
+Measure qubits 2,3 (the target copy) in computational basis; keep 00 or 11 with POVM Eq. (7).
+
+Returns (rho_kept, p_even).
+
+### `purify_step_exact(rho, p2=1.0, eta=1.0, scheme='A')`
+
+One purification step on two identical 2-qubit states (4 qubits total).
+
+### `noisy_cnot_pair(rho, p, qubits)`
+
+Depolarize a 2-qubit pair (q0,q1) of a 4-qubit state: rho -> p*rho + (1-p)/4 Tr_pair(rho) x I_pair.
+
+### `dur_eq9(F, p2, eta)`
+
+Eq. (9): analytic Scheme A purification fidelity F'.
+
+### `dur_fixed_points(p2, eta)`
+
+Eq. (11): F_min, F_max.
+
+### `resources_scheme_ab(p2, eta, F_start, F_target=0.96, scheme='A')`
+
+Eq. (10): average elementary pairs M to go from F_start back to >= F_target.
+
+### `swapping_fidelity(F, N, p1=1.0, p2=1.0, eta=1.0)`
+
+Eq. (19): fidelity after connecting N Werner pairs in series.
+
+### `simulate_swapping(F, N, p1=1.0, p2=1.0, eta=1.0)`
+
+Exact density-matrix entanglement swapping for N pairs.
+
+### `nested_scheme_c(p2, eta, F0=0.96, L=2, n_levels=7, seed=42)`
+
+Simulate Scheme C nested purification (Eqs. 14-17, 21, 27).
+
+Each level connects L pairs, then repeatedly creates a fresh auxiliary pair (from the same
+L-connected pool) to purify the stored pair until fidelity >= F0. Returns physical resources (1+n_levels)
+and average total time normalized by tau_class (plus elementary pair creation time).
+
+### `run(output, plot=False)`
+
+
+
+### `run.m_scheme_b(f_start, target=0.96)`
+
+
+
+### `run.nested_ab(n_levels, scheme)`
+
+
+
+### `run.kmax_ab(f_start, scheme)`
+
+
+
+### `run.t_ab(n, k)`
+
+
+
 ## [eisert_nems_entanglement.py](scripts/eisert_nems_entanglement.py)
 
 Eisert, Plenio, Bose & Hartley, PRL 93, 190402 (2004): entanglement in NEMS chains.
@@ -7318,6 +7396,50 @@ Locate interior local maximum and minimum of F_opt(r) for N parties.
 
 
 ### `plot(path)`
+
+
+
+## [murao_multiparticle_purification.py](scripts/murao_multiparticle_purification.py)
+
+Murao, Plenio, Popescu, Vedral & Knight, PRL 80, 4079 (1998): multi-particle entanglement purification.
+
+### `ghz_plus(n)`
+
+
+
+### `hadamard_kron(n)`
+
+
+
+### `apply_cnot_2n(rho, n)`
+
+Apply CNOT with control in copy 1 (qubits 0..n-1) and target in copy 2 (qubits n..2n-1).
+
+### `step_p1(rho, n)`
+
+Protocol P1: H on both copies, bilateral CNOT, keep even parity of target copy, H on control copy.
+
+### `step_p2(rho, n)`
+
+Protocol P2: bilateral CNOT, keep target copy in 00..0 or 11..1 (all target bits in same state).
+
+### `fidelity_plus(rho, n)`
+
+
+
+### `werner_type(n, f)`
+
+
+
+### `indirect_threshold(n)`
+
+Fidelity threshold f such that the reduced 2-qubit Werner state has f_r = 1/2 (paper p. 3).
+
+### `pure_state_efficiency_ratio(n)`
+
+Efficiency ratio E_direct / E_two_particle = N - 1 (text below Eq. 3 / Fig. 2).
+
+### `run(output, plot=False)`
 
 
 
@@ -10533,6 +10655,57 @@ Pick up to `count` evenly spaced configurations along the development Pareto fro
 
 
 
+## [ralph_unconditional_dense_coding.py](scripts/ralph_unconditional_dense_coding.py)
+
+Ralph & Huntington, Unconditional Continuous Variable Dense Coding (arXiv:quant-ph/0208117).
+
+### `c_coherent_homodyne(nbar)`
+
+Eq. (3) with the Shannon 1/2 factor of Eq. (1): C_c = 1/2 log2(1 + 4*nbar).
+
+Note: preprint v1 prints log2(1 + sqrt(1 + 4*nbar)), which is a typographical extra 1+
+inconsistent with Eq. (1) and with the text's crossover nbar = 0.478 (exact root 0.478018).
+
+### `c_coherent_heterodyne(nbar)`
+
+Eq. (4).
+
+### `c_squeezed_homodyne(nbar)`
+
+Eq. (5).
+
+### `c_fock(nbar)`
+
+Eq. (6): Holevo capacity of a single bosonic mode.
+
+### `c_dense_opt(nbar, b=0.0)`
+
+Eq. (7) and footnote 1 (impure squeezed states).
+
+### `snr_dense(v_ne, nbar, b=0.0, eta=1.0)`
+
+Signal-to-noise ratio in Eq. (8): eta*(4*nbar - Vne - 1/Vne - b + 2) / (4*(eta*Vne + 1 - eta)).
+
+### `c_dense(v_ne, nbar, b=0.0, eta=1.0)`
+
+Eq. (8); negative SNR in the strongly anti-squeezed regime is clamped to zero capacity.
+
+### `v_opt_dense(nbar, b=0.0, eta=1.0)`
+
+Exact maximizer of Eq. (8) over V_ne: root of A*V^2 - 2*eta*V - (1-eta) = 0, A = eta*(4*nbar+2-b) + (1-eta).
+
+### `v_max_for_capacity(nbar, target, b=0.0, eta=1.0)`
+
+Largest V_ne <= 1 such that C_dc(V_ne) >= target, or None if C_dc never reaches target.
+
+### `run(output, plot=False)`
+
+
+
+### `run.eta_threshold(target_fn)`
+
+
+
 ## [raussendorf_cluster_qc.py](scripts/raussendorf_cluster_qc.py)
 
 Raussendorf, Browne & Briegel, PRA 68, 022312 (2003): measurement-based QC on cluster states.
@@ -13415,6 +13588,62 @@ One full Peters hot-affine SAC group with a row-blocked Q input layer.
 
 
 ### `train.training_only()`
+
+
+
+## [vedral_plenio_relative_entropy.py](scripts/vedral_plenio_relative_entropy.py)
+
+Vedral & Plenio, Phys. Rev. A 57, 1619 (1998): entanglement measures and purification procedures.
+
+### `xlogx(x)`
+
+
+
+### `rel_entropy(rho, sigma)`
+
+Quantum relative entropy S(rho || sigma) = Tr rho (ln rho - ln sigma) in nats.
+
+### `example_1(lam)`
+
+Eqs. (54)-(56).
+
+### `example_2(lam)`
+
+Eqs. (59)-(62).
+
+### `example_3(A, B)`
+
+Eqs. (63)-(66).
+
+### `example_4(A, B)`
+
+Eqs. (67)-(72).
+
+### `example_4_er(sig, rho)`
+
+Eq. (65) evaluated on the eigenvalues of sigma_4 and rho_4.
+
+### `werner_er(f)`
+
+Eq. (73): relative entropy of entanglement of a Werner state (nats).
+
+### `wootters_eof(f)`
+
+Wootters entanglement of formation for a Werner state with singlet fidelity F (in bits).
+
+### `numerical_er_minimize(sig, rho_init, maxiter=400)`
+
+Minimize S(sig || rho) over separable states parameterized by their diagonal + symmetric 00-11 block.
+
+Parameterize rho as a convex combination of product projectors via its 4x4 real symmetric
+block form [[C, 0, 0, D], [0, E, 0, 0], [0, 0, F, 0], [D, 0, 0, G]] with D^2 <= C*G,
+which is the exact separable family for real states with support on span{|00>,|01>,|10>,|11>}.
+
+### `numerical_er_minimize.unpack(p)`
+
+
+
+### `run(output, plot=False)`
 
 
 

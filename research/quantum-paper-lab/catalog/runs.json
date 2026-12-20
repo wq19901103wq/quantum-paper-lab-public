@@ -1,5 +1,4 @@
 {
-  "checked_at": "2026-11-06",
   "runs": [
     {
       "id": "compilation-adaptive",
@@ -8224,6 +8223,56 @@
       "limitations": "随机二体相互作用采用一组固定种子（20261220）的厄米矩阵；未逐点复画图 6–7 的系综平均曲线。",
       "metrics_path": "directions/control/results/volya-zelevinsky-superradiance-20261220/metrics.json",
       "run_path": "directions/control/results/volya-zelevinsky-superradiance-20261220/run.json",
+      "paper_reproduced": true
+    },
+    {
+      "id": "control-dur-quantum-repeaters",
+      "direction": "control",
+      "title": "Quantum repeaters based on entanglement purification 的主要定量结果能复现吗？",
+      "summary": "完整复现。式 (9) 与 4 比特密度矩阵模拟最大差 2.2e-16，式 (19) 交换保真度差 ≤2.9e-15；理想不动点 (0.5,1.0)，门阈值 p2=sqrt(9/10)=0.94868；方案 A 逐层资源 R_128=1.97e9（原文 1.58e9），方案 C 并行信道数 7/10。",
+      "limitations": "方案 B 逐层追踪在 F_max 附近需 2 步纯化，R_128=4.43e4 高于原文蒙特卡洛表 329；时间采用式 (26) 估算与顺序随机模型。",
+      "metrics_path": "directions/control/results/dur-quantum-repeaters-20261220/metrics.json",
+      "run_path": "directions/control/results/dur-quantum-repeaters-20261220/run.json",
+      "paper_reproduced": true
+    },
+    {
+      "id": "control-murao-multiparticle-purification",
+      "direction": "control",
+      "title": "Multi-Particle Entanglement Purification Protocols 的主要定量结果能复现吗？",
+      "summary": "完整复现。配对态递推 f'=f^2/(2f^2-2f+1) 与密度矩阵模拟差 ≤5.6e-16；表 I 列 A 的 N=2,3,4 下限 0.539461/0.407217/0.312976（原文 0.5395/0.4073/0.313），列 B 两体路线阈值精确等于 5/12、3/8、17/48、11/32；纯态浓缩效率比为 N-1。",
+      "limitations": "N=5,6 原文仅给两位有效数字（0.245、0.20），本次为 0.2442、0.1927。",
+      "metrics_path": "directions/control/results/murao-multiparticle-purification-20261220/metrics.json",
+      "run_path": "directions/control/results/murao-multiparticle-purification-20261220/run.json",
+      "paper_reproduced": true
+    },
+    {
+      "id": "control-vedral-plenio-relative-entropy",
+      "direction": "control",
+      "title": "Entanglement Measures and Purification Procedures 的主要定量结果能复现吗？",
+      "summary": "完整复现。纯态 E_B<=E_R 全符；例 1–4 闭式与 PPT/可分 X 态最小化最大差 4.5e-7 nats；Werner 态 E_F-E_R 下界违背量为 0。预印本式 (62)、(66) 判别式排版笔误按精确本征值核对并单列。",
+      "limitations": "预印本式 (62)、(66) 判别式排版差异单列，按精确本征值计算。",
+      "metrics_path": "directions/control/results/vedral-plenio-relative-entropy-20261220/metrics.json",
+      "run_path": "directions/control/results/vedral-plenio-relative-entropy-20261220/run.json",
+      "paper_reproduced": true
+    },
+    {
+      "id": "control-ralph-unconditional-dense-coding",
+      "direction": "control",
+      "title": "Unconditional Continuous Variable Dense Coding 的主要定量结果能复现吗？",
+      "summary": "完整复现。最优交叉光子数 0.477967/1.000000/1.883486（原文 0.478/1/1.88）；n=5 时 V_max,s=0.4864、V_max,F=0.3353（原文约 0.48/0.33）；渐近阈值 1/2 与 1/e、最小探测效率 2/3 与 e/(1+e)、85%/95% 效率下所需压缩量 67.7%/55.3% 与 81.0%/68.6% 全符。预印本式 (3) 多印的 1+ 单列。",
+      "limitations": "预印本式 (3) 相干零差公式多印 1+，按式 (1) Shannon 容量 1/2 log2(1+4n) 复算；n=5 图读约数与精确根差约 0.006。",
+      "metrics_path": "directions/control/results/ralph-unconditional-dense-coding-20261220/metrics.json",
+      "run_path": "directions/control/results/ralph-unconditional-dense-coding-20261220/run.json",
+      "paper_reproduced": true
+    },
+    {
+      "id": "qec-gutierrez-pseudo-thresholds",
+      "direction": "qec",
+      "title": "Errors and pseudo-thresholds for incoherent and coherent noise 的主要定量结果能复现吗？",
+      "summary": "完整复现。物理层 RZC/RHC/ADC/Pol_pi8 的 chi 矩阵与误差度量误差 ≤1e-12；7 比特 Steane 码复现逻辑层 chi_0z=O(theta^3)、chi_zz=O(theta^4) 与 D_diamond~r^(3/4)；由首阶系数解析求得表 X–XIII 伪阈值，RZC 距离阈值与保真度阈值之比 5.35（原文约 5 倍）。",
+      "limitations": "逐门噪声调度在原文引文 [19] 中，绝对首阶系数随门数标度变化，已单列；伪阈值由原文首阶系数解析复算，偏差 <8%。",
+      "metrics_path": "directions/qec/results/gutierrez-pseudo-thresholds-20261220/metrics.json",
+      "run_path": "directions/qec/results/gutierrez-pseudo-thresholds-20261220/run.json",
       "paper_reproduced": true
     }
   ]

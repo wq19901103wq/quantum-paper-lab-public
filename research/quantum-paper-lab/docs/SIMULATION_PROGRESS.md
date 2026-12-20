@@ -1,8 +1,10 @@
 # 论文仿真累计进度
 
-截至 2026-12-20 13:46（北京时间），五个方向共登记 **104 篇**，其中 **76 篇已有仿真成果**。累计完整复现 43 篇，部分复现 33 篇。下表按[当前状态](AGENT_GUIDE.md#论文复现进度分类)只归类一次。当前没有正在运行的仿真。
+截至 2026-12-20 17:31（北京时间），五个方向共登记 **109 篇**，其中 **81 篇已有仿真成果**。累计完整复现 48 篇，部分复现 33 篇。下表按[当前状态](AGENT_GUIDE.md#论文复现进度分类)只归类一次。当前没有正在运行的仿真。
 
 **与 12 月 20 日 11:50 相比，新增完整复现 5 篇（累计 38 → 43 篇），登记总数 99 → 104 篇。** 本轮由单一助手独立完成五篇连续变量与开放系统经典论文复现：[Hofmann 等传态转移算符](../directions/control/HOFMANN_TRANSFER_OPERATOR_COMPARISON.md)（PRA 62, 062304；式 13 与式 18 全符，相干态保真度精确等于 $(1+q)/2$）、[Browne 等线性光学高斯化](../directions/control/BROWNE_GAUSSIFICATION_COMPARISON.md)（PRA 67, 062320；$\lambda=0.5$ 三步成功率 0.5127、保真度 0.9963）、[Fiurášek 高斯 CP 映射](../directions/control/FIURASEK_GAUSSIAN_CP_MAPS_COMPARISON.md)（PRL 89, 137904；Schur 补与精度矩阵积分差 6.7×10⁻¹⁶，双拷贝高斯协议不增纠缠）、[Kitaev 量子线 Majorana 费米子](../directions/control/KITAEV_MAJORANA_WIRE_COMPARISON.md)（Phys.-Usp. 44, 131；零模波形重叠 1−1.3×10⁻¹⁵，$l_0=0.9102$）与[Volya–Zelevinsky 超辐射相变](../directions/control/VOLYA_ZELEVINSKY_SUPERRADIANCE_COMPARISON.md)（J. Opt. B 5, S385；双自旋 EP 与多体 $35\gamma$ 求和定则误差 ≤2.8×10⁻¹³）。
+
+**与 12 月 20 日 13:46 相比，新增完整复现 5 篇（累计 43 → 48 篇），登记总数 104 → 109 篇。** 本轮由单一助手独立完成五篇量子中继、纠缠度量与量子纠错经典论文复现：[Dür 等量子中继器](../directions/control/DUR_QUANTUM_REPEATERS_COMPARISON.md)（PRA 59, 169；式 9 与密度矩阵模拟差 2.2×10⁻¹⁶，门阈值 $\sqrt{9/10}=0.9487$）、[Murao 等多粒子纠缠纯化](../directions/control/MURAO_MULTIPARTICLE_PURIFICATION_COMPARISON.md)（PRL 80, 4079；表 I 的 $N=2,3,4$ 下限 $0.53946/0.40722/0.31298$ 与两体路线分数阈值全符）、[Vedral–Plenio 相对熵纠缠](../directions/control/VEDRAL_PLENIO_RELATIVE_ENTROPY_COMPARISON.md)（PRA 57, 1619；例 1–4 闭式与可分态最小化差 $\le4.5\times10^{-7}$）、[Ralph–Huntington 无条件密集编码](../directions/control/RALPH_UNCONDITIONAL_DENSE_CODING_COMPARISON.md)（arXiv:quant-ph/0208117；渐近阈值 $1/2$ 与 $1/e$、最小效率 $2/3$ 与 $e/(1+e)$ 全符）与[Gutiérrez 等 Steane 码伪阈值](../directions/qec/GUTIERREZ_PSEUDO_THRESHOLDS_COMPARISON.md)（arXiv:1605.03604；物理层 $\chi$ 矩阵误差 $\le10^{-12}$，RZC 距离与保真度伪阈值之比 $5.35$）。
 
 **与 12 月 20 日 10:59 相比，新增完整复现 10 篇（累计 28 → 38 篇），登记总数 89 → 99 篇。** 本轮由单一助手独立完成十篇连续变量、多体纠缠、拓扑码与单向量子计算经典论文复现：[Opatrný 等光子减除传态](../directions/control/OPATRNY_PHOTON_SUBTRACTION_COMPARISON.md)（PRA 61, 032302；奇猫保真度 0.6489/0.7439 对原文 0.6463/0.7444）、[Wolf 等高斯形成纠缠](../directions/control/WOLF_GAUSSIAN_EOF_COMPARISON.md)（PRA 69, 052320；对称闭式与 rim 优化差 ≤3.1×10⁻¹⁵）、[Adesso 等多部位 CV 纠缠](../directions/control/ADESSO_MULTIPARTITE_CV_ENTANGLEMENT_COMPARISON.md)（PRL 93, 220504；$1\times N$ 与 $N$ 无关，无穷压缩上界 $\ln\sqrt5$）、[Simon 连续变量不可分判据](../directions/control/SIMON_PERES_HORODECKI_CV_COMPARISON.md)（PRL 84, 2726；500 组随机态与 PPT 判定全符）、[Vidal–Werner 负性](../directions/control/VIDAL_WERNER_NEGATIVITY_COMPARISON.md)（PRA 65, 032314；同向态与传态上界全符）、[Osborne–Nielsen 相变纠缠](../directions/control/OSBORNE_NIELSEN_ISING_ENTANGLEMENT_COMPARISON.md)（PRA 66, 032110；临界点单点熵 0.683760458，NNN 峰在 $\lambda=1$）、[Wootters 双比特形成纠缠](../directions/control/WOOTTERS_EOF_COMPARISON.md)（PRL 80, 2245；凸顶下界违背量 0，数值优化差 1.25×10⁻⁸）、[Dür–Vidal–Cirac GHZ/W 分类](../directions/control/DUER_VIDAL_CIRAC_GHZ_W_COMPARISON.md)（PRA 62, 062314；$C(W_N)=2/N$）、[Raussendorf 等簇态单向计算](../directions/control/RAUSSENDORF_CLUSTER_QC_COMPARISON.md)（PRA 68, 022312；测量模拟 SU(2) 与 Hadamard 保真度均为 1）与[Dennis 等拓扑量子存储](../directions/qec/DENNIS_TOPOLOGICAL_MEMORY_COMPARISON.md)（J. Math. Phys. 43, 4452；$L=3$ 穷举 26 万错误模式，散列界 0.110028）。
 
@@ -20,21 +22,26 @@
 
 | 方向 | 完整复现 | 部分复现 | 正在运行 | 缺少条件 | 背景或综述 | 登记合计 |
 |---|---:|---:|---:|---:|---:|---:|
-| [纠错与神经解码](../directions/qec/PAPERS.md) | 12 | 13 | 0 | 3 | 1 | 29 |
-| [控制与优化](../directions/control/PAPERS.md) | 31 | 15 | 0 | 10 | 0 | 56 |
+| [纠错与神经解码](../directions/qec/PAPERS.md) | 13 | 13 | 0 | 3 | 1 | 30 |
+| [控制与优化](../directions/control/PAPERS.md) | 35 | 15 | 0 | 10 | 0 | 60 |
 | [原子重排](../directions/rearrangement/PAPERS.md) | 0 | 2 | 0 | 8 | 0 | 10 |
 | [成像与读出](../directions/imaging-readout/PAPERS.md) | 0 | 2 | 0 | 4 | 1 | 7 |
 | [编译](../directions/compilation/PAPERS.md) | 0 | 1 | 0 | 1 | 0 | 2 |
-| **总计** | **43** | **33** | **0** | **26** | **2** | **104** |
+| **总计** | **48** | **33** | **0** | **26** | **2** | **109** |
 
-按[论文登记](../catalog/papers.json)中的稳定 ID 归类。Zen 的两组图只算一篇。Sivak 在控制方向登记，对照文件在纠错方向。累计达标范围沿用[已公开的逐篇成果](../../../README.md#仿真复现进展)。有历史运行的 98 篇共 [**806 条记录**](../catalog/runs.json)，包括基线、诊断与离线重算。缺少条件的 26 篇中，23 篇已做过这些工作，3 篇还没有运行记录。缺少可比仿真目标的条目注明具体范围，不要求搭建硬件。
+按[论文登记](../catalog/papers.json)中的稳定 ID 归类。Zen 的两组图只算一篇。Sivak 在控制方向登记，对照文件在纠错方向。累计达标范围沿用[已公开的逐篇成果](../../../README.md#仿真复现进展)。有历史运行的 103 篇共 [**811 条记录**](../catalog/runs.json)，包括基线、诊断与离线重算。缺少条件的 26 篇中，23 篇已做过这些工作，3 篇还没有运行记录。缺少可比仿真目标的条目注明具体范围，不要求搭建硬件。
 
 每篇的链接指向原文对照或论文来源。原条件、容差、数据和代码版本见各篇记录。[12 月 17 日批次明细](REPRODUCTION_20261217.md)与[按偏差查经验](REPRODUCTION_DIAGNOSIS.md#按偏差找案例)可分别查本批变化与排查方法。
 
-## 完整复现（43 篇）
+## 完整复现（48 篇）
 
 | 论文与来源 | 已有结果与剩余问题 |
 |---|---|
+| [Dür、Briegel、Cirac 与 Zoller，量子中继器](../directions/control/DUR_QUANTUM_REPEATERS_COMPARISON.md) | 完整复现。式 (9) 纯化映射与 4 比特密度矩阵差 $2.2\times10^{-16}$，式 (19) 交换差 $\le2.9\times10^{-15}$；理想不动点 $(0.5,1)$，门阈值 $p_2=\sqrt{9/10}=0.948683$；方案 A 大陆级资源 $1.97\times10^9$（原文 $1.58\times10^9$），方案 C 并行信道数 $7/10$。 [判据](../directions/control/results/dur-quantum-repeaters-20261220/protocol.md) · [逐项差值](../directions/control/results/dur-quantum-repeaters-20261220/comparison.csv) · [复跑](../directions/control/results/dur-quantum-repeaters-20261220/run.json) |
+| [Murao、Plenio、Popescu、Vedral 与 Knight，多粒子纠缠纯化](../directions/control/MURAO_MULTIPARTICLE_PURIFICATION_COMPARISON.md) | 完整复现。配对态递推差 $\le5.6\times10^{-16}$；表 I 列 A 的 $N=2,3,4$ 下限 $0.539461/0.407217/0.312976$（原文 $0.5395/0.4073/0.313$），列 B 两体路线阈值精确等于 $5/12,3/8,17/48,11/32$；纯态浓缩效率比为 $N-1$。 [判据](../directions/control/results/murao-multiparticle-purification-20261220/protocol.md) · [逐项差值](../directions/control/results/murao-multiparticle-purification-20261220/comparison.csv) · [复跑](../directions/control/results/murao-multiparticle-purification-20261220/run.json) |
+| [Vedral 与 Plenio，相对熵纠缠与 Bures 度量](../directions/control/VEDRAL_PLENIO_RELATIVE_ENTROPY_COMPARISON.md) | 完整复现。纯态 $E_B\le E_R$ 全符；例 1–4 闭式与 PPT/可分 X 态最小化最大差 $4.5\times10^{-7}$ nats；Werner 态 $E_F-E_R$ 下界违背量为 0（预印本式 62、66 判别式排版差异单列）。 [判据](../directions/control/results/vedral-plenio-relative-entropy-20261220/protocol.md) · [逐项差值](../directions/control/results/vedral-plenio-relative-entropy-20261220/comparison.csv) · [复跑](../directions/control/results/vedral-plenio-relative-entropy-20261220/run.json) |
+| [Ralph 与 Huntington，无条件连续变量密集编码](../directions/control/RALPH_UNCONDITIONAL_DENSE_CODING_COMPARISON.md) | 完整复现。最优交叉光子数 $0.477967/1.000000/1.883486$（原文 $0.478/1/1.88$）；$\bar n=5$ 时 $V_{\max,s}=0.4864,V_{\max,F}=0.3353$（原文约 $0.48/0.33$）；渐近阈值 $1/2,1/e$、最小探测效率 $2/3,e/(1+e)$ 及 85%/95% 效率下所需压缩量全符（预印本式 3 多印的 $1+$ 单列）。 [判据](../directions/control/results/ralph-unconditional-dense-coding-20261220/protocol.md) · [逐项差值](../directions/control/results/ralph-unconditional-dense-coding-20261220/comparison.csv) · [复跑](../directions/control/results/ralph-unconditional-dense-coding-20261220/run.json) |
+| [Gutiérrez 等，非相干与相干噪声的伪阈值](../directions/qec/GUTIERREZ_PSEUDO_THRESHOLDS_COMPARISON.md) | 完整复现。物理层 $\chi$ 矩阵与误差度量误差 $\le10^{-12}$；7 比特 Steane 码复现逻辑层 $\chi_{0z}=O(\theta^3),\chi_{zz}=O(\theta^4)$ 与 $D_\diamond\propto r^{3/4}$；表 X–XIII 伪阈值由首阶系数解析复算，RZC 距离/保真度阈值比 $5.35$（原文约 5 倍）。 [判据](../directions/qec/results/gutierrez-pseudo-thresholds-20261220/protocol.md) · [逐项差值](../directions/qec/results/gutierrez-pseudo-thresholds-20261220/comparison.csv) · [复跑](../directions/qec/results/gutierrez-pseudo-thresholds-20261220/run.json) |
 | [Braunstein 等，传态与贝尔不等式](../directions/control/DOMAINS_COMPARISON.md) | 图 1–4 的 12,184 个顶点与图 5 的 648 次比较达标。分界为 0.656914，原文约 0.66，差 −0.003086。 |
 | [Bravyi–Kitaev，魔态蒸馏](../directions/qec/BRAVYI_KITAEV_COMPARISON.md) | 图 2、3 的五进一与十五进一协议均达标，输入错误率阈值分别为 17.2673% 和 14.1480%。 |
 | [Bravyi–Haah，低开销魔态蒸馏](../directions/qec/BRAVYI_HAAH_COMPARISON.md) | 表 I 的 28 个最优序列、84 个数值和图 3 的 56 个点均达标。目标错误率低于 10⁻¹² 时，成本从 418.0 降到 187.9。 |

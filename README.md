@@ -4,10 +4,15 @@
 
 [全项目累计进度与逐篇清单](research/quantum-paper-lab/docs/SIMULATION_PROGRESS.md)按五个方向和[四类状态](research/quantum-paper-lab/docs/AGENT_GUIDE.md#论文复现进度分类)汇总。续跑时保留此前达标的图表，当前状态只计一次。另见[逐篇容差复核](research/quantum-paper-lab/docs/TOLERANCE_REVIEW.md)。
 
-五个方向共登记 104 篇论文，806 条运行记录。**76 篇有仿真复现成果，其中 43 篇整篇达标、33 篇部分复现**。整篇按原文的模型、方法、基线、预算和结果选取规则判断。历史运行记录覆盖 98 篇论文，其中 43 篇整篇达标，34 篇运行了参考实现，16 篇跑通了部分作者工程，5 篇跑通了配套基线。其余 3 篇还缺实现条件，2 篇是背景或综述。部分复现详见[公开仓库首页](https://github.com/wq19901103wq/quantum-paper-lab-public#仿真复现进展)的分项清单。
+五个方向共登记 109 篇论文，811 条运行记录。**81 篇有仿真复现成果，其中 48 篇整篇达标、33 篇部分复现**。整篇按原文的模型、方法、基线、预算和结果选取规则判断。历史运行记录覆盖 103 篇论文，其中 48 篇整篇达标，34 篇运行了参考实现，16 篇跑通了部分作者工程，5 篇跑通了配套基线。其余 3 篇还缺实现条件，2 篇是背景或综述。部分复现详见[公开仓库首页](https://github.com/wq19901103wq/quantum-paper-lab-public#仿真复现进展)的分项清单。
 
 | 论文与报告 | 已复现的范围 |
 | --- | --- |
+| [Dür、Briegel、Cirac 与 Zoller，量子中继器](research/quantum-paper-lab/directions/control/DUR_QUANTUM_REPEATERS_COMPARISON.md) | 完整复现。式 (9) 纯化映射与 4 比特密度矩阵差 $2.2\times10^{-16}$，式 (19) 交换差 $\le2.9\times10^{-15}$；理想不动点 $(0.5,1)$，门阈值 $p_2=\sqrt{9/10}=0.948683$；方案 A 大陆级资源 $1.97\times10^9$（原文 $1.58\times10^9$），方案 C 并行信道数 $7/10$。 [判据](research/quantum-paper-lab/directions/control/results/dur-quantum-repeaters-20261220/protocol.md) · [逐项差值](research/quantum-paper-lab/directions/control/results/dur-quantum-repeaters-20261220/comparison.csv) · [复跑](research/quantum-paper-lab/directions/control/results/dur-quantum-repeaters-20261220/run.json) |
+| [Murao、Plenio、Popescu、Vedral 与 Knight，多粒子纠缠纯化](research/quantum-paper-lab/directions/control/MURAO_MULTIPARTICLE_PURIFICATION_COMPARISON.md) | 完整复现。配对态递推差 $\le5.6\times10^{-16}$；表 I 列 A 的 $N=2,3,4$ 下限 $0.539461/0.407217/0.312976$（原文 $0.5395/0.4073/0.313$），列 B 两体路线阈值精确等于 $5/12,3/8,17/48,11/32$；纯态浓缩效率比为 $N-1$。 [判据](research/quantum-paper-lab/directions/control/results/murao-multiparticle-purification-20261220/protocol.md) · [逐项差值](research/quantum-paper-lab/directions/control/results/murao-multiparticle-purification-20261220/comparison.csv) · [复跑](research/quantum-paper-lab/directions/control/results/murao-multiparticle-purification-20261220/run.json) |
+| [Vedral 与 Plenio，相对熵纠缠与 Bures 度量](research/quantum-paper-lab/directions/control/VEDRAL_PLENIO_RELATIVE_ENTROPY_COMPARISON.md) | 完整复现。纯态 $E_B\le E_R$ 全符；例 1–4 闭式与 PPT/可分 X 态最小化最大差 $4.5\times10^{-7}$ nats；Werner 态 $E_F-E_R$ 下界违背量为 0（预印本式 62、66 判别式排版差异单列）。 [判据](research/quantum-paper-lab/directions/control/results/vedral-plenio-relative-entropy-20261220/protocol.md) · [逐项差值](research/quantum-paper-lab/directions/control/results/vedral-plenio-relative-entropy-20261220/comparison.csv) · [复跑](research/quantum-paper-lab/directions/control/results/vedral-plenio-relative-entropy-20261220/run.json) |
+| [Ralph 与 Huntington，无条件连续变量密集编码](research/quantum-paper-lab/directions/control/RALPH_UNCONDITIONAL_DENSE_CODING_COMPARISON.md) | 完整复现。最优交叉光子数 $0.477967/1.000000/1.883486$（原文 $0.478/1/1.88$）；$\bar n=5$ 时 $V_{\max,s}=0.4864,V_{\max,F}=0.3353$（原文约 $0.48/0.33$）；渐近阈值 $1/2,1/e$、最小探测效率 $2/3,e/(1+e)$ 及 85%/95% 效率下所需压缩量全符（预印本式 3 多印的 $1+$ 单列）。 [判据](research/quantum-paper-lab/directions/control/results/ralph-unconditional-dense-coding-20261220/protocol.md) · [逐项差值](research/quantum-paper-lab/directions/control/results/ralph-unconditional-dense-coding-20261220/comparison.csv) · [复跑](research/quantum-paper-lab/directions/control/results/ralph-unconditional-dense-coding-20261220/run.json) |
+| [Gutiérrez 等，非相干与相干噪声的伪阈值](research/quantum-paper-lab/directions/qec/GUTIERREZ_PSEUDO_THRESHOLDS_COMPARISON.md) | 完整复现。物理层 $\chi$ 矩阵与误差度量误差 $\le10^{-12}$；7 比特 Steane 码复现逻辑层 $\chi_{0z}=O(\theta^3),\chi_{zz}=O(\theta^4)$ 与 $D_\diamond\propto r^{3/4}$；表 X–XIII 伪阈值由首阶系数解析复算，RZC 距离/保真度阈值比 $5.35$（原文约 5 倍）。 [判据](research/quantum-paper-lab/directions/qec/results/gutierrez-pseudo-thresholds-20261220/protocol.md) · [逐项差值](research/quantum-paper-lab/directions/qec/results/gutierrez-pseudo-thresholds-20261220/comparison.csv) · [复跑](research/quantum-paper-lab/directions/qec/results/gutierrez-pseudo-thresholds-20261220/run.json) |
 | [Hofmann 等，连续变量传态转移算符](research/quantum-paper-lab/directions/control/HOFMANN_TRANSFER_OPERATOR_COMPARISON.md) | 完整复现。式 (13)/(18) 全符，相干态保真度精确等于 (1+q)/2。 [判据与复跑](research/quantum-paper-lab/directions/control/results/hofmann-transfer-operator-20261220/run.json) |
 | [Browne 等，线性光学驱动非高斯态高斯化](research/quantum-paper-lab/directions/control/BROWNE_GAUSSIFICATION_COMPARISON.md) | 完整复现。λ=0.5 三步成功率 0.5127、保真度 0.9963，16 步收敛误差 ≤7.4×10⁻⁵。 [判据与复跑](research/quantum-paper-lab/directions/control/results/browne-gaussification-20261220/run.json) |
 | [Fiurášek，高斯完全正映射与蒸馏](research/quantum-paper-lab/directions/control/FIURASEK_GAUSSIAN_CP_MAPS_COMPARISON.md) | 完整复现。Schur 补与精度矩阵积分差 6.7×10⁻¹⁶，双拷贝高斯协议不增纠缠。 [判据与复跑](research/quantum-paper-lab/directions/control/results/fiurasek-gaussian-cp-maps-20261220/run.json) |
@@ -611,7 +616,7 @@ MEK 图 8a 的逻辑门和 Deutsch 式（11）后的存在性结论得到验证�
 
 ### 逻辑加态、脉冲响应与其他仿真对照
 
-这 43 篇都有过运行记录。本批新增仿真、补算基线，并核对原图和作者归档。附加诊断和同一篇论文的新图不重复计数。
+这 48 篇都有过运行记录。本批新增仿真、补算基线，并核对原图和作者归档。附加诊断和同一篇论文的新图不重复计数。
 
 | 论文与报告 | 本次结果 |
 | --- | --- |

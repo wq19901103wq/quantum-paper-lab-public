@@ -2110,3 +2110,20 @@ van Loock 图 5、6 同档共用一个泵浦。先分别算两个阈值区间可
 - **非厄米本征值分支随 $\gamma$ 切换**：Volya–Zelevinsky 双自旋模型在 $\gamma>2\alpha$ 时平方根为纯虚数，快衰减模对应负号分支，检验强衰减极限时应对两宽度排序而非固定下标。
 - **Kitaev 零模位点从 1 开始计数**：式 (14) 的零模波形 $\sum_j(\alpha_+x_+^j+\alpha_-x_-^j)c_{2j-1}$ 中 $j=1,\dots,L$，配合 $\alpha_+=-\alpha_-$ 与数值本征矢重叠达 $1-1.3\times10^{-15}$；当 $x_\pm$ 为共轭复根时，有限链劈裂带奇偶振荡，拟合 $l_0$ 需留约 10% 容差。
 
+
+## 量子中继、多粒子纯化、相对熵、密集编码与 Steane 伪阈值复算（2026-12-20）
+
+本轮继续由单一助手独立完成五篇完整复现：[Dür 等量子中继器](../directions/control/DUR_QUANTUM_REPEATERS_COMPARISON.md)、[Murao 等多粒子纠缠纯化](../directions/control/MURAO_MULTIPARTICLE_PURIFICATION_COMPARISON.md)、[Vedral–Plenio 相对熵纠缠](../directions/control/VEDRAL_PLENIO_RELATIVE_ENTROPY_COMPARISON.md)、[Ralph–Huntington 无条件密集编码](../directions/control/RALPH_UNCONDITIONAL_DENSE_CODING_COMPARISON.md)与[Gutiérrez 等 Steane 码伪阈值](../directions/qec/GUTIERREZ_PSEUDO_THRESHOLDS_COMPARISON.md)。
+
+### 已确认的错误与修正
+
+- **NumPy 列切片是视图，原地归一化会污染投影矩阵**：Steane 码模拟中取 `ket0 = proj[:, 0]` 后执行 `ket0 /= norm`，原地改写了 `proj` 的第 0 列，使投影矩阵失去幂等性（迹从 2 变为 2.457）。改用 `proj[:, 0].copy()` 后，理想 EC 信道精确恢复单位信道（$\chi_{00}=2$）。
+- **CNOT 比特置换是对合，不能只翻转目标位为 0 的分支**：用位运算构造 CNOT 置换时，若写成 `(control==1) & (target==0)` 再异或目标位，会把 8 映射到 12 却漏掉 12 映射回 8，导致置换非双射。正确做法是 `perm = orig ^ ((orig & mask_c) != 0) * mask_t`，并在多轮循环中用原始索引 `orig` 判断控制位。
+- **PDF 文本提取会误读上下标与分数**：Vedral–Plenio 预印本式 (62) 的 $\frac{\lambda}{2}$ 被 `pdftotext` 误读为 $\lambda^2$，式 (56) 漏读 $\frac{\lambda}{2}$ 因子；用 `pdftoppm` 渲染原页核对后修正，并发现式 (62)、(66) 印刷判别式与精确本征值不符，单列说明。
+- **X 态可分/PPT 参数化需同时满足两个 2×2 块**：只约束相干项 $D^2\le E F$ 会让 $|00\rangle,|11\rangle$ 块出现负本征值（相对熵算出负值）；必须同时满足 $D^2\le\min(CG,EF)$。
+- **求最大可行压缩方差 $V_{\max}$ 须在递减支求根**：Ralph–Huntington 的 $C_{dc}(V_{ne})$ 在 $V_{opt}$ 两侧各有一个与基线容量的交点，在 $[0,V_{opt}]$ 上求根会误取极小值；应在 $[V_{opt},1]$ 上求根，并将强反压缩区的负信噪比容量截断为 0。
+
+### 行之有效的做法
+
+- **解析递推与密度矩阵模拟交叉核对**：Dür–Briegel–Cirac–Zoller 式 (9) 的双侧 CNOT 可靠度项 $(1-p_2^2)/(8p_2^2)$ 对应联合可靠度 $p_2^2$ 的四比特去极化模型，核对后解析式与密度矩阵差 $2.2\times10^{-16}$。
+- **完整解码全部综合征扇区而非投影丢弃**：带噪综合征提取后，用 64 个余集投影与恢复算符解码全部扇区，保留非零综合征分支概率，才能正确复现相干噪声下逻辑层 $\chi_{0z}=O(\theta^3)$、$\chi_{zz}=O(\theta^4)$ 及 $D_\diamond\propto r^{3/4}$ 标度。

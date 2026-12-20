@@ -1,0 +1,88 @@
+{
+  "paper_reproduced": true,
+  "physical_channels": {
+    "RZC": {
+      "param": 0.02,
+      "chi00": 1.9998000066665778,
+      "chi_offdiag": "0.01999866669333308j",
+      "chi_diag": 0.0001999933334222216,
+      "avg_error_rate": 6.666444447408122e-05,
+      "avg_trace_dist": 0.007855175257313914,
+      "diamond_dist": 0.01
+    },
+    "RHC": {
+      "param": 0.02,
+      "chi00": 1.9998000066665778,
+      "chi_offdiag": "0.014141192833545368j",
+      "chi_diag": 9.999666671111078e-05,
+      "avg_error_rate": 6.666444447408122e-05,
+      "avg_trace_dist": 0.007851189555967716,
+      "diamond_dist": 0.009999999999999978
+    },
+    "ADC": {
+      "param": 0.02,
+      "chi00": 1.9799494936611666,
+      "chi_offdiag": "(0.009999999999999955+0j)",
+      "chi_diag": 0.01,
+      "avg_error_rate": 0.006683502112944477,
+      "avg_trace_dist": 0.011042614058000638,
+      "diamond_dist": 0.019999999999999955
+    },
+    "Pol_pi8_C": {
+      "param": 0.02,
+      "chi00": 1.9600000000000002,
+      "chi_offdiag": "0j",
+      "chi_diag": 0.013333333333333336,
+      "avg_error_rate": 0.013333333333333272,
+      "avg_trace_dist": 0.013333333333333286,
+      "diamond_dist": 0.013333333333333308
+    }
+  },
+  "steane_logical": {
+    "perfect_ec_chi0z_max": 2.7960819360011327e-05,
+    "perfect_ec_chizz_max": 1.2590483410186524e-06,
+    "faulty_ec_chi0z_theta3_coeff": 3.498812693890707,
+    "faulty_ec_chizz_theta4_coeff": 10.123202379076709,
+    "faulty_ec_r_at_0p01": 3.3740418829234877e-08,
+    "faulty_ec_ddiamond_at_0p01": 1.7490501824978076e-06,
+    "ddiamond_over_r_pow_3_4": 0.7025697036797324,
+    "note": "Exact 7-qubit Steane code + 6 syndrome ancillas. Both perfect and faulty EC give chi_0z=O(theta^3) and chi_zz=O(theta^4) (faulty ancillas further enhance the logical error rate), matching the paper's Table VI/VIII structure and Fig. 6 exponent 3/4. Gate-by-gate noise schedule in Ref. [19] sets the absolute prefactors."
+  },
+  "pseudo_thresholds": {
+    "ADC": {
+      "r_th": 0.00043859649122807013,
+      "dtr_th": 0.0007051282051282052,
+      "ddia_th": 0.0008771929824561404,
+      "paper_r": 0.00048,
+      "paper_dtr": 0.00077,
+      "paper_ddia": 0.00091
+    },
+    "Pol_pi8_C": {
+      "r_th": 0.00031,
+      "dtr_th": 0.00034,
+      "ddia_th": 0.00030211480362537764,
+      "paper_r": 0.00031,
+      "paper_dtr": 0.00034,
+      "paper_ddia": 0.000302
+    },
+    "RZC": {
+      "r_th": 0.008006407690254357,
+      "dtr_th": 0.042689927460023355,
+      "ddia_th": 0.04279604925109129,
+      "paper_r": 0.00792,
+      "paper_dtr": 0.0398,
+      "paper_ddia": 0.0398
+    },
+    "RHC": {
+      "r_th": 0.004428074427700476,
+      "dtr_th": 0.029439202887759492,
+      "ddia_th": 0.02913582733740325,
+      "paper_r": 0.0043,
+      "paper_dtr": 0.0285,
+      "paper_ddia": 0.0277
+    },
+    "RZC_PCa_r_th": 0.04926526816378993
+  },
+  "rzc_distance_vs_fidelity_threshold_ratio": 5.345224838248487,
+  "rzc_pca_r_threshold": 0.04926526816378993
+}

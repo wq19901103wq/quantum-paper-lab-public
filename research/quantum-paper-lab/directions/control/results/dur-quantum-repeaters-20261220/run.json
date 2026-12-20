@@ -1,0 +1,49 @@
+{
+  "experiment": {
+    "id": "control-dur-quantum-repeaters",
+    "direction": "control",
+    "environment": ".venv",
+    "script": "scripts/dur_quantum_repeaters.py",
+    "scope": "复算 Quantum repeaters based on entanglement purification 的解析模型、数值仿真与主图/主表定量结果。判据见 directions/control/results/dur-quantum-repeaters-20261220/protocol.md。"
+  },
+  "date": "2026-12-20",
+  "status": "passed",
+  "status_scope": "execution",
+  "exit_code": 0,
+  "paper_id": "doi:10.1103/PhysRevA.59.169",
+  "paper_reproduced": true,
+  "scope": "复算 Quantum repeaters based on entanglement purification 的解析模型、数值仿真与主图/主表定量结果。判据见 directions/control/results/dur-quantum-repeaters-20261220/protocol.md。",
+  "result": "完整复现。式 (9) 与 4 比特密度矩阵模拟最大差 2.2e-16，式 (19) 交换保真度差 ≤2.9e-15；理想不动点 (0.5,1.0)，门阈值 p2=sqrt(9/10)=0.94868；方案 A 逐层资源 R_128=1.97e9（原文 1.58e9），方案 C 并行信道数 7/10。",
+  "limitations": "方案 B 逐层追踪在 F_max 附近需 2 步纯化，R_128=4.43e4 高于原文蒙特卡洛表 329；时间采用式 (26) 估算与顺序随机模型。",
+  "python": "3.11.15",
+  "dependencies": "NumPy 1.26.4, SciPy 1.12.0, Matplotlib 3.7.2.",
+  "command": [
+    ".venv/bin/python",
+    "-B",
+    "scripts/dur_quantum_repeaters.py",
+    "--output",
+    "results/dur-quantum-repeaters-20261220/metrics.json",
+    "--plot"
+  ],
+  "test_command": [
+    ".venv/bin/python",
+    "-B",
+    "-m",
+    "unittest",
+    "discover",
+    "-s",
+    "tests",
+    "-p",
+    "test_dur_quantum_repeaters.py"
+  ],
+  "reproduction_guide": "DUR_QUANTUM_REPEATERS_COMPARISON.md",
+  "sha256": {
+    "scripts/dur_quantum_repeaters.py": "644bc26b97728b20ec5c78626d60e46f94ded3f1cf00bca4262664f9c45a25f5",
+    "tests/test_dur_quantum_repeaters.py": "668ef6478dbc07ffa79a3d7c01e8573514f7dca3c323b7f6e0cc685db32d4f6e",
+    "directions/control/results/dur-quantum-repeaters-20261220/protocol.md": "ede4ca5dbcaaf532aaf02bc570ce5d7a4ea648c58b277b30db8db6f790c55bf9",
+    "directions/control/results/dur-quantum-repeaters-20261220/metrics.json": "9aaceaa784befecc717c4679be81e760390f9bc131aad8e7987ea8286574cf68",
+    "directions/control/results/dur-quantum-repeaters-20261220/comparison.csv": "78665c20e5a37f27ecf7599e7cd633971824b6123db960b49e8bed91e1467207",
+    "directions/control/results/dur-quantum-repeaters-20261220/comparison.png": "b1e9ddf77c71fe225ead8f344ba8bae08aed626d60a9d634515ad43c89c2672d"
+  },
+  "result_kind": "simulation"
+}

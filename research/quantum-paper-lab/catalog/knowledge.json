@@ -9543,6 +9543,66 @@
         "quantum-networks",
         "reproduction-methods"
       ]
+    },
+    {
+      "id": "dur-quantum-repeaters-comparison",
+      "path": "directions/control/DUR_QUANTUM_REPEATERS_COMPARISON.md",
+      "title": "Dür 等：Quantum repeaters based on entanglement purification 对照",
+      "category": "implementation",
+      "summary": "完整复现。式 (9) 与 4 比特密度矩阵模拟最大差 2.2e-16，式 (19) 交换保真度差 ≤2.9e-15；理想不动点 (0.5,1.0)，门阈值 p2=sqrt(9/10)=0.94868；方案 A 逐层资源 R_128=1.97e9（原文 1.58e9），方案 C 并行信道数 7/10。",
+      "topic_ids": [
+        "quantum-networks",
+        "noise-qec",
+        "reproduction-methods"
+      ]
+    },
+    {
+      "id": "murao-multiparticle-purification-comparison",
+      "path": "directions/control/MURAO_MULTIPARTICLE_PURIFICATION_COMPARISON.md",
+      "title": "Murao 等：Multi-Particle Entanglement Purification Protocols 对照",
+      "category": "implementation",
+      "summary": "完整复现。配对态递推 f'=f^2/(2f^2-2f+1) 与密度矩阵模拟差 ≤5.6e-16；表 I 列 A 的 N=2,3,4 下限 0.539461/0.407217/0.312976（原文 0.5395/0.4073/0.313），列 B 两体路线阈值精确等于 5/12、3/8、17/48、11/32；纯态浓缩效率比为 N-1。",
+      "topic_ids": [
+        "quantum-networks",
+        "noise-qec",
+        "reproduction-methods"
+      ]
+    },
+    {
+      "id": "vedral-plenio-relative-entropy-comparison",
+      "path": "directions/control/VEDRAL_PLENIO_RELATIVE_ENTROPY_COMPARISON.md",
+      "title": "Vedral 与 Plenio：Entanglement Measures and Purification Procedures 对照",
+      "category": "implementation",
+      "summary": "完整复现。纯态 E_B<=E_R 全符；例 1–4 闭式与 PPT/可分 X 态最小化最大差 4.5e-7 nats；Werner 态 E_F-E_R 下界违背量为 0。预印本式 (62)、(66) 判别式排版笔误按精确本征值核对并单列。",
+      "topic_ids": [
+        "quantum-networks",
+        "quantum-control",
+        "reproduction-methods"
+      ]
+    },
+    {
+      "id": "ralph-unconditional-dense-coding-comparison",
+      "path": "directions/control/RALPH_UNCONDITIONAL_DENSE_CODING_COMPARISON.md",
+      "title": "Ralph 与 Huntington：Unconditional Continuous Variable Dense Coding 对照",
+      "category": "implementation",
+      "summary": "完整复现。最优交叉光子数 0.477967/1.000000/1.883486（原文 0.478/1/1.88）；n=5 时 V_max,s=0.4864、V_max,F=0.3353（原文约 0.48/0.33）；渐近阈值 1/2 与 1/e、最小探测效率 2/3 与 e/(1+e)、85%/95% 效率下所需压缩量 67.7%/55.3% 与 81.0%/68.6% 全符。预印本式 (3) 多印的 1+ 单列。",
+      "topic_ids": [
+        "quantum-squeezing",
+        "quantum-networks",
+        "reproduction-methods"
+      ]
+    },
+    {
+      "id": "gutierrez-pseudo-thresholds-comparison",
+      "path": "directions/qec/GUTIERREZ_PSEUDO_THRESHOLDS_COMPARISON.md",
+      "title": "Gutiérrez 等：Errors and pseudo-thresholds for incoherent and coherent noise 对照",
+      "category": "implementation",
+      "summary": "完整复现。物理层 RZC/RHC/ADC/Pol_pi8 的 chi 矩阵与误差度量误差 ≤1e-12；7 比特 Steane 码复现逻辑层 chi_0z=O(theta^3)、chi_zz=O(theta^4) 与 D_diamond~r^(3/4)；由首阶系数解析求得表 X–XIII 伪阈值，RZC 距离阈值与保真度阈值之比 5.35（原文约 5 倍）。",
+      "topic_ids": [
+        "noise-qec",
+        "quantum-control",
+        "reproduction-methods"
+      ]
     }
   ],
   "search_goal_groups": [
@@ -15270,6 +15330,36 @@
           "document_ids": [
             "agp-threshold-comparison"
           ]
+        },
+        {
+          "catalog": "documents",
+          "id": "dur-quantum-repeaters-comparison",
+          "reason": "完整复现对照：完整复现。式 (9) 与 4 比特密度矩阵模拟最大差 2.2e-16，式 (19) 交换保真度差 ≤2.9e-15；理想不动点 (0.5,1.0)，门阈值 p2=sqrt(9/10)=0.94868；方案 A 逐层资源 R_128=1.97e9（原文 1.58e9），方案 C 并行信道数 7/10。"
+        },
+        {
+          "catalog": "runs",
+          "id": "control-dur-quantum-repeaters",
+          "reason": "复算 Quantum repeaters based on entanglement purification 的解析模型、数值仿真与主图/主表定量结果。判据见 directions/control/results/dur-quantum-repeaters-20261220/protocol.md。"
+        },
+        {
+          "catalog": "documents",
+          "id": "murao-multiparticle-purification-comparison",
+          "reason": "完整复现对照：完整复现。配对态递推 f'=f^2/(2f^2-2f+1) 与密度矩阵模拟差 ≤5.6e-16；表 I 列 A 的 N=2,3,4 下限 0.539461/0.407217/0.312976（原文 0.5395/0.4073/0.313），列 B 两体路线阈值精确等于 5/12、3/8、17/48、11/32；纯态浓缩效率比为 N-1。"
+        },
+        {
+          "catalog": "runs",
+          "id": "control-murao-multiparticle-purification",
+          "reason": "复算 Multi-Particle Entanglement Purification Protocols 的解析模型、数值仿真与主图/主表定量结果。判据见 directions/control/results/murao-multiparticle-purification-20261220/protocol.md。"
+        },
+        {
+          "catalog": "documents",
+          "id": "gutierrez-pseudo-thresholds-comparison",
+          "reason": "完整复现对照：完整复现。物理层 RZC/RHC/ADC/Pol_pi8 的 chi 矩阵与误差度量误差 ≤1e-12；7 比特 Steane 码复现逻辑层 chi_0z=O(theta^3)、chi_zz=O(theta^4) 与 D_diamond~r^(3/4)；由首阶系数解析求得表 X–XIII 伪阈值，RZC 距离阈值与保真度阈值之比 5.35（原文约 5 倍）。"
+        },
+        {
+          "catalog": "runs",
+          "id": "qec-gutierrez-pseudo-thresholds",
+          "reason": "复算 Errors and pseudo-thresholds for incoherent and coherent noise 的解析模型、数值仿真与主图/主表定量结果。判据见 directions/qec/results/gutierrez-pseudo-thresholds-20261220/protocol.md。"
         }
       ]
     },
@@ -16657,6 +16747,26 @@
           "catalog": "runs",
           "id": "control-peters-online",
           "reason": "按更正噪声模型前的作者训练程序，从随机策略独立重跑图 7 的在线奖励与首次达到末箱九成的回合。"
+        },
+        {
+          "catalog": "documents",
+          "id": "vedral-plenio-relative-entropy-comparison",
+          "reason": "完整复现对照：完整复现。纯态 E_B<=E_R 全符；例 1–4 闭式与 PPT/可分 X 态最小化最大差 4.5e-7 nats；Werner 态 E_F-E_R 下界违背量为 0。预印本式 (62)、(66) 判别式排版笔误按精确本征值核对并单列。"
+        },
+        {
+          "catalog": "runs",
+          "id": "control-vedral-plenio-relative-entropy",
+          "reason": "复算 Entanglement Measures and Purification Procedures 的解析模型、数值仿真与主图/主表定量结果。判据见 directions/control/results/vedral-plenio-relative-entropy-20261220/protocol.md。"
+        },
+        {
+          "catalog": "documents",
+          "id": "gutierrez-pseudo-thresholds-comparison",
+          "reason": "完整复现对照：完整复现。物理层 RZC/RHC/ADC/Pol_pi8 的 chi 矩阵与误差度量误差 ≤1e-12；7 比特 Steane 码复现逻辑层 chi_0z=O(theta^3)、chi_zz=O(theta^4) 与 D_diamond~r^(3/4)；由首阶系数解析求得表 X–XIII 伪阈值，RZC 距离阈值与保真度阈值之比 5.35（原文约 5 倍）。"
+        },
+        {
+          "catalog": "runs",
+          "id": "qec-gutierrez-pseudo-thresholds",
+          "reason": "复算 Errors and pseudo-thresholds for incoherent and coherent noise 的解析模型、数值仿真与主图/主表定量结果。判据见 directions/qec/results/gutierrez-pseudo-thresholds-20261220/protocol.md。"
         }
       ]
     },
@@ -19772,6 +19882,56 @@
           "catalog": "runs",
           "id": "control-bk-mesh",
           "reason": "复算式 (12) 保真度，从图 2a 推断网格并比较两图。以光子数限制和整个投影的高度界检验图 2b。"
+        },
+        {
+          "catalog": "documents",
+          "id": "dur-quantum-repeaters-comparison",
+          "reason": "完整复现对照：完整复现。式 (9) 与 4 比特密度矩阵模拟最大差 2.2e-16，式 (19) 交换保真度差 ≤2.9e-15；理想不动点 (0.5,1.0)，门阈值 p2=sqrt(9/10)=0.94868；方案 A 逐层资源 R_128=1.97e9（原文 1.58e9），方案 C 并行信道数 7/10。"
+        },
+        {
+          "catalog": "runs",
+          "id": "control-dur-quantum-repeaters",
+          "reason": "复算 Quantum repeaters based on entanglement purification 的解析模型、数值仿真与主图/主表定量结果。判据见 directions/control/results/dur-quantum-repeaters-20261220/protocol.md。"
+        },
+        {
+          "catalog": "documents",
+          "id": "murao-multiparticle-purification-comparison",
+          "reason": "完整复现对照：完整复现。配对态递推 f'=f^2/(2f^2-2f+1) 与密度矩阵模拟差 ≤5.6e-16；表 I 列 A 的 N=2,3,4 下限 0.539461/0.407217/0.312976（原文 0.5395/0.4073/0.313），列 B 两体路线阈值精确等于 5/12、3/8、17/48、11/32；纯态浓缩效率比为 N-1。"
+        },
+        {
+          "catalog": "runs",
+          "id": "control-murao-multiparticle-purification",
+          "reason": "复算 Multi-Particle Entanglement Purification Protocols 的解析模型、数值仿真与主图/主表定量结果。判据见 directions/control/results/murao-multiparticle-purification-20261220/protocol.md。"
+        },
+        {
+          "catalog": "documents",
+          "id": "vedral-plenio-relative-entropy-comparison",
+          "reason": "完整复现对照：完整复现。纯态 E_B<=E_R 全符；例 1–4 闭式与 PPT/可分 X 态最小化最大差 4.5e-7 nats；Werner 态 E_F-E_R 下界违背量为 0。预印本式 (62)、(66) 判别式排版笔误按精确本征值核对并单列。"
+        },
+        {
+          "catalog": "runs",
+          "id": "control-vedral-plenio-relative-entropy",
+          "reason": "复算 Entanglement Measures and Purification Procedures 的解析模型、数值仿真与主图/主表定量结果。判据见 directions/control/results/vedral-plenio-relative-entropy-20261220/protocol.md。"
+        },
+        {
+          "catalog": "documents",
+          "id": "ralph-unconditional-dense-coding-comparison",
+          "reason": "完整复现对照：完整复现。最优交叉光子数 0.477967/1.000000/1.883486（原文 0.478/1/1.88）；n=5 时 V_max,s=0.4864、V_max,F=0.3353（原文约 0.48/0.33）；渐近阈值 1/2 与 1/e、最小探测效率 2/3 与 e/(1+e)、85%/95% 效率下所需压缩量 67.7%/55.3% 与 81.0%/68.6% 全符。预印本式 (3) 多印的 1+ 单列。"
+        },
+        {
+          "catalog": "runs",
+          "id": "control-ralph-unconditional-dense-coding",
+          "reason": "复算 Unconditional Continuous Variable Dense Coding 的解析模型、数值仿真与主图/主表定量结果。判据见 directions/control/results/ralph-unconditional-dense-coding-20261220/protocol.md。"
+        },
+        {
+          "catalog": "documents",
+          "id": "gutierrez-pseudo-thresholds-comparison",
+          "reason": "完整复现对照：完整复现。物理层 RZC/RHC/ADC/Pol_pi8 的 chi 矩阵与误差度量误差 ≤1e-12；7 比特 Steane 码复现逻辑层 chi_0z=O(theta^3)、chi_zz=O(theta^4) 与 D_diamond~r^(3/4)；由首阶系数解析求得表 X–XIII 伪阈值，RZC 距离阈值与保真度阈值之比 5.35（原文约 5 倍）。"
+        },
+        {
+          "catalog": "runs",
+          "id": "qec-gutierrez-pseudo-thresholds",
+          "reason": "复算 Errors and pseudo-thresholds for incoherent and coherent noise 的解析模型、数值仿真与主图/主表定量结果。判据见 directions/qec/results/gutierrez-pseudo-thresholds-20261220/protocol.md。"
         }
       ]
     },
@@ -23930,6 +24090,46 @@
           "document_ids": [
             "multipartite-cv-comparison"
           ]
+        },
+        {
+          "catalog": "documents",
+          "id": "dur-quantum-repeaters-comparison",
+          "reason": "完整复现对照：完整复现。式 (9) 与 4 比特密度矩阵模拟最大差 2.2e-16，式 (19) 交换保真度差 ≤2.9e-15；理想不动点 (0.5,1.0)，门阈值 p2=sqrt(9/10)=0.94868；方案 A 逐层资源 R_128=1.97e9（原文 1.58e9），方案 C 并行信道数 7/10。"
+        },
+        {
+          "catalog": "runs",
+          "id": "control-dur-quantum-repeaters",
+          "reason": "复算 Quantum repeaters based on entanglement purification 的解析模型、数值仿真与主图/主表定量结果。判据见 directions/control/results/dur-quantum-repeaters-20261220/protocol.md。"
+        },
+        {
+          "catalog": "documents",
+          "id": "murao-multiparticle-purification-comparison",
+          "reason": "完整复现对照：完整复现。配对态递推 f'=f^2/(2f^2-2f+1) 与密度矩阵模拟差 ≤5.6e-16；表 I 列 A 的 N=2,3,4 下限 0.539461/0.407217/0.312976（原文 0.5395/0.4073/0.313），列 B 两体路线阈值精确等于 5/12、3/8、17/48、11/32；纯态浓缩效率比为 N-1。"
+        },
+        {
+          "catalog": "runs",
+          "id": "control-murao-multiparticle-purification",
+          "reason": "复算 Multi-Particle Entanglement Purification Protocols 的解析模型、数值仿真与主图/主表定量结果。判据见 directions/control/results/murao-multiparticle-purification-20261220/protocol.md。"
+        },
+        {
+          "catalog": "documents",
+          "id": "vedral-plenio-relative-entropy-comparison",
+          "reason": "完整复现对照：完整复现。纯态 E_B<=E_R 全符；例 1–4 闭式与 PPT/可分 X 态最小化最大差 4.5e-7 nats；Werner 态 E_F-E_R 下界违背量为 0。预印本式 (62)、(66) 判别式排版笔误按精确本征值核对并单列。"
+        },
+        {
+          "catalog": "runs",
+          "id": "control-vedral-plenio-relative-entropy",
+          "reason": "复算 Entanglement Measures and Purification Procedures 的解析模型、数值仿真与主图/主表定量结果。判据见 directions/control/results/vedral-plenio-relative-entropy-20261220/protocol.md。"
+        },
+        {
+          "catalog": "documents",
+          "id": "ralph-unconditional-dense-coding-comparison",
+          "reason": "完整复现对照：完整复现。最优交叉光子数 0.477967/1.000000/1.883486（原文 0.478/1/1.88）；n=5 时 V_max,s=0.4864、V_max,F=0.3353（原文约 0.48/0.33）；渐近阈值 1/2 与 1/e、最小探测效率 2/3 与 e/(1+e)、85%/95% 效率下所需压缩量 67.7%/55.3% 与 81.0%/68.6% 全符。预印本式 (3) 多印的 1+ 单列。"
+        },
+        {
+          "catalog": "runs",
+          "id": "control-ralph-unconditional-dense-coding",
+          "reason": "复算 Unconditional Continuous Variable Dense Coding 的解析模型、数值仿真与主图/主表定量结果。判据见 directions/control/results/ralph-unconditional-dense-coding-20261220/protocol.md。"
         }
       ]
     },
@@ -24704,6 +24904,16 @@
           "catalog": "runs",
           "id": "control-bk-mesh",
           "reason": "复算式 (12) 保真度，从图 2a 推断网格并比较两图。以光子数限制和整个投影的高度界检验图 2b。"
+        },
+        {
+          "catalog": "documents",
+          "id": "ralph-unconditional-dense-coding-comparison",
+          "reason": "完整复现对照：完整复现。最优交叉光子数 0.477967/1.000000/1.883486（原文 0.478/1/1.88）；n=5 时 V_max,s=0.4864、V_max,F=0.3353（原文约 0.48/0.33）；渐近阈值 1/2 与 1/e、最小探测效率 2/3 与 e/(1+e)、85%/95% 效率下所需压缩量 67.7%/55.3% 与 81.0%/68.6% 全符。预印本式 (3) 多印的 1+ 单列。"
+        },
+        {
+          "catalog": "runs",
+          "id": "control-ralph-unconditional-dense-coding",
+          "reason": "复算 Unconditional Continuous Variable Dense Coding 的解析模型、数值仿真与主图/主表定量结果。判据见 directions/control/results/ralph-unconditional-dense-coding-20261220/protocol.md。"
         }
       ]
     },

@@ -1,6 +1,6 @@
 # 逐篇实现清单
 
-共 104 篇，806 项运行记录（含本地模拟与分析）；完整复现 43 篇。
+共 109 篇，811 项运行记录（含本地模拟与分析）；完整复现 48 篇。
 
 查跨方向的论文、方法和原文，可打开 [AI × 量子计算逐篇书目](docs/AI_QUANTUM_PAPERS.md)。本表按实现登记统计。
 
@@ -12,8 +12,8 @@
 | --- | ---: | --- |
 | [原子重排](directions/rearrangement/PAPERS.md) | 10 | 92 项运行记录；完整复现 0 篇 |
 | [成像、光镊生成与读出](directions/imaging-readout/PAPERS.md) | 7 | 48 项运行记录；完整复现 0 篇 |
-| [实验控制与自动优化](directions/control/PAPERS.md) | 56 | 289 项运行记录；完整复现 31 篇 |
-| [纠错与神经解码](directions/qec/PAPERS.md) | 29 | 364 项运行记录；完整复现 12 篇 |
+| [实验控制与自动优化](directions/control/PAPERS.md) | 60 | 293 项运行记录；完整复现 35 篇 |
+| [纠错与神经解码](directions/qec/PAPERS.md) | 30 | 365 项运行记录；完整复现 13 篇 |
 | [编译与调度](directions/compilation/PAPERS.md) | 2 | 13 项运行记录；完整复现 0 篇 |
 
 状态分布：
@@ -23,7 +23,7 @@
 - 参考实现已运行：36 篇。
 - 尚缺实现条件：3 篇。
 - 背景与综述：2 篇。
-- 论文复现已核对：43 篇。
+- 论文复现已核对：48 篇。
 
 ## 运行与分析记录
 
@@ -833,3 +833,8 @@
 - [Gaussian transformations and distillation of entangled Gaussian states 的主要定量结果能复现吗？](directions/control/results/fiurasek-gaussian-cp-maps-20261220/metrics.json)：完整复现。Schur 补式 (7) 与 Wigner 精度矩阵直接积分最大差 6.7e-16；20,000 组 Bell 测量采样下条件位移协方差差 0.0036；双拷贝本地 50:50 分束器+真空投影后最小 PT 辛本征值由 0.5789 升至 0.7087（纠缠不增）。 限制：以对称损耗 TMSV 验证双拷贝高斯协议的无增益结构；未枚举所有本地辛变换。
 - [Unpaired Majorana fermions in quantum wires 的主要定量结果能复现吗？](directions/control/results/kitaev-majorana-wire-20261220/metrics.json)：完整复现。拓扑点 w=1, mu=0.5, Delta=0.8 的零模本征矢与式 (14) 解析波形重叠达 1-1.3e-15；l0 解析值 0.9102 与数值拟合 0.9826 相对差 8.0%（复根干涉修正）；w=Delta=1, mu=0 时精确零模存在，平庸相无零模。 限制：自由费米子二次型精确对角化；复根情形下有限链劈裂含振荡修正，l0 拟合容差取 10%。
 - [Exploring quantum dynamics in an open many-body system: Transition to superradiance 的主要定量结果能复现吗？](directions/control/results/volya-zelevinsky-superradiance-20261220/metrics.json)：完整复现。双自旋模型在 gamma<2 时宽度差 <1e-12，gamma>2 时实部兼并且 gamma=100 时宽度比 99.99:0.01；N=4, Omega=8 多体模型在 gamma=0.05..10 下宽度求和定则误差 <=2.8e-13，强衰减下 35 个态宽度趋近 gamma、35 个态趋近 0。 限制：随机二体相互作用采用一组固定种子（20261220）的厄米矩阵；未逐点复画图 6–7 的系综平均曲线。
+- [Quantum repeaters based on entanglement purification 的主要定量结果能复现吗？](directions/control/results/dur-quantum-repeaters-20261220/metrics.json)：完整复现。式 (9) 与 4 比特密度矩阵模拟最大差 2.2e-16，式 (19) 交换保真度差 ≤2.9e-15；理想不动点 (0.5,1.0)，门阈值 p2=sqrt(9/10)=0.94868；方案 A 逐层资源 R_128=1.97e9（原文 1.58e9），方案 C 并行信道数 7/10。 限制：方案 B 逐层追踪在 F_max 附近需 2 步纯化，R_128=4.43e4 高于原文蒙特卡洛表 329；时间采用式 (26) 估算与顺序随机模型。
+- [Multi-Particle Entanglement Purification Protocols 的主要定量结果能复现吗？](directions/control/results/murao-multiparticle-purification-20261220/metrics.json)：完整复现。配对态递推 f'=f^2/(2f^2-2f+1) 与密度矩阵模拟差 ≤5.6e-16；表 I 列 A 的 N=2,3,4 下限 0.539461/0.407217/0.312976（原文 0.5395/0.4073/0.313），列 B 两体路线阈值精确等于 5/12、3/8、17/48、11/32；纯态浓缩效率比为 N-1。 限制：N=5,6 原文仅给两位有效数字（0.245、0.20），本次为 0.2442、0.1927。
+- [Entanglement Measures and Purification Procedures 的主要定量结果能复现吗？](directions/control/results/vedral-plenio-relative-entropy-20261220/metrics.json)：完整复现。纯态 E_B<=E_R 全符；例 1–4 闭式与 PPT/可分 X 态最小化最大差 4.5e-7 nats；Werner 态 E_F-E_R 下界违背量为 0。预印本式 (62)、(66) 判别式排版笔误按精确本征值核对并单列。 限制：预印本式 (62)、(66) 判别式排版差异单列，按精确本征值计算。
+- [Unconditional Continuous Variable Dense Coding 的主要定量结果能复现吗？](directions/control/results/ralph-unconditional-dense-coding-20261220/metrics.json)：完整复现。最优交叉光子数 0.477967/1.000000/1.883486（原文 0.478/1/1.88）；n=5 时 V_max,s=0.4864、V_max,F=0.3353（原文约 0.48/0.33）；渐近阈值 1/2 与 1/e、最小探测效率 2/3 与 e/(1+e)、85%/95% 效率下所需压缩量 67.7%/55.3% 与 81.0%/68.6% 全符。预印本式 (3) 多印的 1+ 单列。 限制：预印本式 (3) 相干零差公式多印 1+，按式 (1) Shannon 容量 1/2 log2(1+4n) 复算；n=5 图读约数与精确根差约 0.006。
+- [Errors and pseudo-thresholds for incoherent and coherent noise 的主要定量结果能复现吗？](directions/qec/results/gutierrez-pseudo-thresholds-20261220/metrics.json)：完整复现。物理层 RZC/RHC/ADC/Pol_pi8 的 chi 矩阵与误差度量误差 ≤1e-12；7 比特 Steane 码复现逻辑层 chi_0z=O(theta^3)、chi_zz=O(theta^4) 与 D_diamond~r^(3/4)；由首阶系数解析求得表 X–XIII 伪阈值，RZC 距离阈值与保真度阈值之比 5.35（原文约 5 倍）。 限制：逐门噪声调度在原文引文 [19] 中，绝对首阶系数随门数标度变化，已单列；伪阈值由原文首阶系数解析复算，偏差 <8%。

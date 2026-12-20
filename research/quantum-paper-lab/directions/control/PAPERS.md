@@ -1,11 +1,11 @@
 # 实验控制与自动优化：逐篇实现状态
 
-289 项运行记录；完整复现 31 篇。共享基线运行不代表论文方法已实现。
+293 项运行记录；完整复现 35 篇。共享基线运行不代表论文方法已实现。
 
 ![实验控制与自动优化的论文任务与评测路径](figures/papers.svg)
 
 由总仓库 scripts/render_catalog.py 生成；修改 catalog/papers.json 后重新生成。
-清单 SHA256：`0fc7988bdbfd637647fafbaa4725471a03a759dc807b89652bd62091c5e35b61`
+清单 SHA256：`79b6eee4332a0d3cfcfedf65e80250aab0af793179ee3422cc49a8450f158432`
 
 ## Reinforcement learning in cold atom experiments
 
@@ -1830,3 +1830,107 @@
 来源与版本：
 
 - [Journal of Optics B 5, S385 (2003)；arXiv:quant-ph/0303078v1](https://arxiv.org/abs/quant-ph/0303078)：式 (15)–(24)、图 2、5。
+
+## Quantum repeaters based on entanglement purification
+
+[论文](https://doi.org/10.1103/PhysRevA.59.169) · `doi:10.1103/PhysRevA.59.169`
+
+平台：带局部去极化门与有噪声投影测量的纠缠纯化、纠缠交换与嵌套量子中继器。材料：全文。收录：参考库。角色：method。
+
+当前状态：**论文复现已核对**。完整复现。式 (9) 与 4 比特密度矩阵模拟最大差 2.2e-16，式 (19) 交换保真度差 ≤2.9e-15；理想不动点 (0.5,1.0)，门阈值 p2=sqrt(9/10)=0.94868；方案 A 逐层资源 R_128=1.97e9（原文 1.58e9），方案 C 并行信道数 7/10。
+
+运行记录：
+
+- [Quantum repeaters based on entanglement purification 的主要定量结果能复现吗？](results/dur-quantum-repeaters-20261220/metrics.json)：完整复现。式 (9) 与 4 比特密度矩阵模拟最大差 2.2e-16，式 (19) 交换保真度差 ≤2.9e-15；理想不动点 (0.5,1.0)，门阈值 p2=sqrt(9/10)=0.94868；方案 A 逐层资源 R_128=1.97e9（原文 1.58e9），方案 C 并行信道数 7/10。 限制：方案 B 逐层追踪在 F_max 附近需 2 步纯化，R_128=4.43e4 高于原文蒙特卡洛表 329；时间采用式 (26) 估算与顺序随机模型。
+
+可复用源码：
+
+- [SciPy](https://github.com/scipy/scipy)（可借用工具；许可：BSD-3-Clause）：用 SciPy/NumPy 精确求根、矩阵对角化与凸优化复算解析模型。
+
+可实现部分：复用精确矩阵对角化、Bell 基/辛谱判据、密度矩阵信道与 QPT 重构工具。
+
+缺少的条件：无。原文公式与主要定量结果齐全。
+
+比较方式与限制：完整复现。式 (9) 与 4 比特密度矩阵模拟最大差 2.2e-16，式 (19) 交换保真度差 ≤2.9e-15；理想不动点 (0.5,1.0)，门阈值 p2=sqrt(9/10)=0.94868；方案 A 逐层资源 R_128=1.97e9（原文 1.58e9），方案 C 并行信道数 7/10。 详见 directions/control/DUR_QUANTUM_REPEATERS_COMPARISON.md。
+
+来源与版本：
+
+- [Physical Review A 59, 169 (1999)；arXiv:quant-ph/9808065v1](https://arxiv.org/abs/quant-ph/9808065)：式 (5)–(7)、(9)–(26)，图 3–14，第 12 页大陆级/洲际级资源与时间表格。
+
+## Multi-Particle Entanglement Purification Protocols
+
+[论文](https://doi.org/10.1103/PhysRevLett.80.4079) · `doi:10.1103/PhysRevLett.80.4079`
+
+平台：N 粒子 GHZ/Werner 型混合态的直接纯化协议 P1+P2 与两体间接纯化路线对照。材料：全文。收录：参考库。角色：method。
+
+当前状态：**论文复现已核对**。完整复现。配对态递推 f'=f^2/(2f^2-2f+1) 与密度矩阵模拟差 ≤5.6e-16；表 I 列 A 的 N=2,3,4 下限 0.539461/0.407217/0.312976（原文 0.5395/0.4073/0.313），列 B 两体路线阈值精确等于 5/12、3/8、17/48、11/32；纯态浓缩效率比为 N-1。
+
+运行记录：
+
+- [Multi-Particle Entanglement Purification Protocols 的主要定量结果能复现吗？](results/murao-multiparticle-purification-20261220/metrics.json)：完整复现。配对态递推 f'=f^2/(2f^2-2f+1) 与密度矩阵模拟差 ≤5.6e-16；表 I 列 A 的 N=2,3,4 下限 0.539461/0.407217/0.312976（原文 0.5395/0.4073/0.313），列 B 两体路线阈值精确等于 5/12、3/8、17/48、11/32；纯态浓缩效率比为 N-1。 限制：N=5,6 原文仅给两位有效数字（0.245、0.20），本次为 0.2442、0.1927。
+
+可复用源码：
+
+- [SciPy](https://github.com/scipy/scipy)（可借用工具；许可：BSD-3-Clause）：用 SciPy/NumPy 精确求根、矩阵对角化与凸优化复算解析模型。
+
+可实现部分：复用精确矩阵对角化、Bell 基/辛谱判据、密度矩阵信道与 QPT 重构工具。
+
+缺少的条件：无。原文公式与主要定量结果齐全。
+
+比较方式与限制：完整复现。配对态递推 f'=f^2/(2f^2-2f+1) 与密度矩阵模拟差 ≤5.6e-16；表 I 列 A 的 N=2,3,4 下限 0.539461/0.407217/0.312976（原文 0.5395/0.4073/0.313），列 B 两体路线阈值精确等于 5/12、3/8、17/48、11/32；纯态浓缩效率比为 N-1。 详见 directions/control/MURAO_MULTIPARTICLE_PURIFICATION_COMPARISON.md。
+
+来源与版本：
+
+- [Physical Review Letters 80, 4079 (1998)；arXiv:quant-ph/9712045v1](https://arxiv.org/abs/quant-ph/9712045)：式 (1)–(3)、图 1–2、表 I。
+
+## Entanglement Measures and Purification Procedures
+
+[论文](https://doi.org/10.1103/PhysRevA.57.1619) · `doi:10.1103/PhysRevA.57.1619`
+
+平台：双量子比特量子相对熵纠缠与 Bures 度量纠缠的解析解和可分态凸优化。材料：全文。收录：参考库。角色：method。
+
+当前状态：**论文复现已核对**。完整复现。纯态 E_B<=E_R 全符；例 1–4 闭式与 PPT/可分 X 态最小化最大差 4.5e-7 nats；Werner 态 E_F-E_R 下界违背量为 0。预印本式 (62)、(66) 判别式排版笔误按精确本征值核对并单列。
+
+运行记录：
+
+- [Entanglement Measures and Purification Procedures 的主要定量结果能复现吗？](results/vedral-plenio-relative-entropy-20261220/metrics.json)：完整复现。纯态 E_B<=E_R 全符；例 1–4 闭式与 PPT/可分 X 态最小化最大差 4.5e-7 nats；Werner 态 E_F-E_R 下界违背量为 0。预印本式 (62)、(66) 判别式排版笔误按精确本征值核对并单列。 限制：预印本式 (62)、(66) 判别式排版差异单列，按精确本征值计算。
+
+可复用源码：
+
+- [SciPy](https://github.com/scipy/scipy)（可借用工具；许可：BSD-3-Clause）：用 SciPy/NumPy 精确求根、矩阵对角化与凸优化复算解析模型。
+
+可实现部分：复用精确矩阵对角化、Bell 基/辛谱判据、密度矩阵信道与 QPT 重构工具。
+
+缺少的条件：无。原文公式与主要定量结果齐全。
+
+比较方式与限制：完整复现。纯态 E_B<=E_R 全符；例 1–4 闭式与 PPT/可分 X 态最小化最大差 4.5e-7 nats；Werner 态 E_F-E_R 下界违背量为 0。预印本式 (62)、(66) 判别式排版笔误按精确本征值核对并单列。 详见 directions/control/VEDRAL_PLENIO_RELATIVE_ENTROPY_COMPARISON.md。
+
+来源与版本：
+
+- [Physical Review A 57, 1619 (1998)；arXiv:quant-ph/9707035v2](https://arxiv.org/abs/quant-ph/9707035)：式 (42)–(46)、(54)–(73)，图 2。
+
+## Unconditional Continuous Variable Dense Coding
+
+[论文](https://arxiv.org/abs/quant-ph/0208117) · `arxiv:quant-ph/0208117`
+
+平台：相干态零差/外差、压缩态零差、Fock 计数与带杂质/探测损耗的连续变量密集编码容量。材料：全文。收录：参考库。角色：method。
+
+当前状态：**论文复现已核对**。完整复现。最优交叉光子数 0.477967/1.000000/1.883486（原文 0.478/1/1.88）；n=5 时 V_max,s=0.4864、V_max,F=0.3353（原文约 0.48/0.33）；渐近阈值 1/2 与 1/e、最小探测效率 2/3 与 e/(1+e)、85%/95% 效率下所需压缩量 67.7%/55.3% 与 81.0%/68.6% 全符。预印本式 (3) 多印的 1+ 单列。
+
+运行记录：
+
+- [Unconditional Continuous Variable Dense Coding 的主要定量结果能复现吗？](results/ralph-unconditional-dense-coding-20261220/metrics.json)：完整复现。最优交叉光子数 0.477967/1.000000/1.883486（原文 0.478/1/1.88）；n=5 时 V_max,s=0.4864、V_max,F=0.3353（原文约 0.48/0.33）；渐近阈值 1/2 与 1/e、最小探测效率 2/3 与 e/(1+e)、85%/95% 效率下所需压缩量 67.7%/55.3% 与 81.0%/68.6% 全符。预印本式 (3) 多印的 1+ 单列。 限制：预印本式 (3) 相干零差公式多印 1+，按式 (1) Shannon 容量 1/2 log2(1+4n) 复算；n=5 图读约数与精确根差约 0.006。
+
+可复用源码：
+
+- [SciPy](https://github.com/scipy/scipy)（可借用工具；许可：BSD-3-Clause）：用 SciPy/NumPy 精确求根、矩阵对角化与凸优化复算解析模型。
+
+可实现部分：复用精确矩阵对角化、Bell 基/辛谱判据、密度矩阵信道与 QPT 重构工具。
+
+缺少的条件：无。原文公式与主要定量结果齐全。
+
+比较方式与限制：完整复现。最优交叉光子数 0.477967/1.000000/1.883486（原文 0.478/1/1.88）；n=5 时 V_max,s=0.4864、V_max,F=0.3353（原文约 0.48/0.33）；渐近阈值 1/2 与 1/e、最小探测效率 2/3 与 e/(1+e)、85%/95% 效率下所需压缩量 67.7%/55.3% 与 81.0%/68.6% 全符。预印本式 (3) 多印的 1+ 单列。 详见 directions/control/RALPH_UNCONDITIONAL_DENSE_CODING_COMPARISON.md。
+
+来源与版本：
+
+- [arXiv:quant-ph/0208117v1 (2002)](https://arxiv.org/abs/quant-ph/0208117)：式 (1)–(8)、脚注 1、图 2–3。

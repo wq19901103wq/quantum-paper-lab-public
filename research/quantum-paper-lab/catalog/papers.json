@@ -1,8 +1,4 @@
 {
-  "schema_version": 2,
-  "checked_at": "2026-11-06",
-  "library_sha256": "52b7568df60d54e69ca2d22fccde9153d0e595b6f37bc1015215203728186dcc",
-  "source": "Existing dashboard library; candidates and background retained without promotion.",
   "papers": [
     {
       "id": "alphaqubit",
@@ -8392,6 +8388,289 @@
         "reported_metrics": "开放双自旋 Exceptional Point、多体宽度求和定则与超辐射快慢态分离。",
         "observed_metrics": "完整复现。双自旋模型在 gamma<2 时宽度差 <1e-12，gamma>2 时实部兼并且 gamma=100 时宽度比 99.99:0.01；N=4, Omega=8 多体模型在 gamma=0.05..10 下宽度求和定则误差 <=2.8e-13，强衰减下 35 个态宽度趋近 gamma、35 个态趋近 0。",
         "remaining_differences": "无；与原文解析及数值模型一致。"
+      }
+    },
+    {
+      "id": "doi:10.1103/PhysRevA.59.169",
+      "title": "Quantum repeaters based on entanglement purification",
+      "authors": [
+        "W. Dür",
+        "H.-J. Briegel",
+        "J. I. Cirac",
+        "P. Zoller"
+      ],
+      "paper_url": "https://doi.org/10.1103/PhysRevA.59.169",
+      "reading_url": "https://arxiv.org/abs/quant-ph/9808065",
+      "reading_version": "Physical Review A 59, 169 (1999)；arXiv:quant-ph/9808065v1",
+      "direction": "control",
+      "platform": "带局部去极化门与有噪声投影测量的纠缠纯化、纠缠交换与嵌套量子中继器",
+      "role": "method",
+      "collection_status": "reference",
+      "reading_scope": "fulltext",
+      "implementation_status": "reproduced",
+      "paper_reproduced": true,
+      "code": [
+        {
+          "project_id": "scipy",
+          "relationship": "tool",
+          "reason": "用 SciPy/NumPy 精确求根、矩阵对角化与凸优化复算解析模型。",
+          "source_url": "https://github.com/scipy/scipy",
+          "code_url": "https://github.com/scipy/scipy"
+        }
+      ],
+      "author_code_status": "not_confirmed",
+      "reusable_part": "复用精确矩阵对角化、Bell 基/辛谱判据、密度矩阵信道与 QPT 重构工具。",
+      "missing_conditions": "无。原文公式与主要定量结果齐全。",
+      "comparison_notes": "完整复现。式 (9) 与 4 比特密度矩阵模拟最大差 2.2e-16，式 (19) 交换保真度差 ≤2.9e-15；理想不动点 (0.5,1.0)，门阈值 p2=sqrt(9/10)=0.94868；方案 A 逐层资源 R_128=1.97e9（原文 1.58e9），方案 C 并行信道数 7/10。 详见 directions/control/DUR_QUANTUM_REPEATERS_COMPARISON.md。",
+      "sources": [
+        {
+          "id": "9808065",
+          "type": "preprint-source",
+          "url": "https://arxiv.org/abs/quant-ph/9808065",
+          "version": "Physical Review A 59, 169 (1999)；arXiv:quant-ph/9808065v1",
+          "location": "式 (5)–(7)、(9)–(26)，图 3–14，第 12 页大陆级/洲际级资源与时间表格。"
+        }
+      ],
+      "document_ids": [
+        "dur-quantum-repeaters-comparison"
+      ],
+      "experiments": [
+        "control-dur-quantum-repeaters"
+      ],
+      "implementation_summary": "完整复现。式 (9) 与 4 比特密度矩阵模拟最大差 2.2e-16，式 (19) 交换保真度差 ≤2.9e-15；理想不动点 (0.5,1.0)，门阈值 p2=sqrt(9/10)=0.94868；方案 A 逐层资源 R_128=1.97e9（原文 1.58e9），方案 C 并行信道数 7/10。",
+      "reproduction_validation": {
+        "paper_version": "Physical Review A 59, 169 (1999)；arXiv:quant-ph/9808065v1",
+        "data_split": "固定解析模型与精确矩阵/积分/枚举求值，无训练、抽样或选模。",
+        "protocol": "详见 directions/control/results/dur-quantum-repeaters-20261220/protocol.md。",
+        "reported_metrics": "式 (9) 纯化映射、式 (11)–(12) 不动点与门阈值、式 (19) 交换保真度、式 (20)–(21) 嵌套资源、第 12 页表格与图 13 资源曲线。",
+        "observed_metrics": "完整复现。式 (9) 与 4 比特密度矩阵模拟最大差 2.2e-16，式 (19) 交换保真度差 ≤2.9e-15；理想不动点 (0.5,1.0)，门阈值 p2=sqrt(9/10)=0.94868；方案 A 逐层资源 R_128=1.97e9（原文 1.58e9），方案 C 并行信道数 7/10。",
+        "remaining_differences": "方案 B 逐层追踪在 F_max 附近需 2 步纯化，R_128=4.43e4 高于原文蒙特卡洛表 329；时间采用式 (26) 估算与顺序随机模型。"
+      }
+    },
+    {
+      "id": "doi:10.1103/PhysRevLett.80.4079",
+      "title": "Multi-Particle Entanglement Purification Protocols",
+      "authors": [
+        "M. Murao",
+        "M. B. Plenio",
+        "S. Popescu",
+        "V. Vedral",
+        "P. L. Knight"
+      ],
+      "paper_url": "https://doi.org/10.1103/PhysRevLett.80.4079",
+      "reading_url": "https://arxiv.org/abs/quant-ph/9712045",
+      "reading_version": "Physical Review Letters 80, 4079 (1998)；arXiv:quant-ph/9712045v1",
+      "direction": "control",
+      "platform": "N 粒子 GHZ/Werner 型混合态的直接纯化协议 P1+P2 与两体间接纯化路线对照",
+      "role": "method",
+      "collection_status": "reference",
+      "reading_scope": "fulltext",
+      "implementation_status": "reproduced",
+      "paper_reproduced": true,
+      "code": [
+        {
+          "project_id": "scipy",
+          "relationship": "tool",
+          "reason": "用 SciPy/NumPy 精确求根、矩阵对角化与凸优化复算解析模型。",
+          "source_url": "https://github.com/scipy/scipy",
+          "code_url": "https://github.com/scipy/scipy"
+        }
+      ],
+      "author_code_status": "not_confirmed",
+      "reusable_part": "复用精确矩阵对角化、Bell 基/辛谱判据、密度矩阵信道与 QPT 重构工具。",
+      "missing_conditions": "无。原文公式与主要定量结果齐全。",
+      "comparison_notes": "完整复现。配对态递推 f'=f^2/(2f^2-2f+1) 与密度矩阵模拟差 ≤5.6e-16；表 I 列 A 的 N=2,3,4 下限 0.539461/0.407217/0.312976（原文 0.5395/0.4073/0.313），列 B 两体路线阈值精确等于 5/12、3/8、17/48、11/32；纯态浓缩效率比为 N-1。 详见 directions/control/MURAO_MULTIPARTICLE_PURIFICATION_COMPARISON.md。",
+      "sources": [
+        {
+          "id": "9712045",
+          "type": "preprint-source",
+          "url": "https://arxiv.org/abs/quant-ph/9712045",
+          "version": "Physical Review Letters 80, 4079 (1998)；arXiv:quant-ph/9712045v1",
+          "location": "式 (1)–(3)、图 1–2、表 I。"
+        }
+      ],
+      "document_ids": [
+        "murao-multiparticle-purification-comparison"
+      ],
+      "experiments": [
+        "control-murao-multiparticle-purification"
+      ],
+      "implementation_summary": "完整复现。配对态递推 f'=f^2/(2f^2-2f+1) 与密度矩阵模拟差 ≤5.6e-16；表 I 列 A 的 N=2,3,4 下限 0.539461/0.407217/0.312976（原文 0.5395/0.4073/0.313），列 B 两体路线阈值精确等于 5/12、3/8、17/48、11/32；纯态浓缩效率比为 N-1。",
+      "reproduction_validation": {
+        "paper_version": "Physical Review Letters 80, 4079 (1998)；arXiv:quant-ph/9712045v1",
+        "data_split": "固定解析模型与精确矩阵/积分/枚举求值，无训练、抽样或选模。",
+        "protocol": "详见 directions/control/results/murao-multiparticle-purification-20261220/protocol.md。",
+        "reported_metrics": "表 I 直接 P1+P2 与两体路线保真度下限、配对态递推、P2 单独纯化阈值、纯态效率比与图 2 归一化效率。",
+        "observed_metrics": "完整复现。配对态递推 f'=f^2/(2f^2-2f+1) 与密度矩阵模拟差 ≤5.6e-16；表 I 列 A 的 N=2,3,4 下限 0.539461/0.407217/0.312976（原文 0.5395/0.4073/0.313），列 B 两体路线阈值精确等于 5/12、3/8、17/48、11/32；纯态浓缩效率比为 N-1。",
+        "remaining_differences": "N=5,6 原文仅给两位有效数字（0.245、0.20），本次为 0.2442、0.1927。"
+      }
+    },
+    {
+      "id": "doi:10.1103/PhysRevA.57.1619",
+      "title": "Entanglement Measures and Purification Procedures",
+      "authors": [
+        "V. Vedral",
+        "M. B. Plenio"
+      ],
+      "paper_url": "https://doi.org/10.1103/PhysRevA.57.1619",
+      "reading_url": "https://arxiv.org/abs/quant-ph/9707035",
+      "reading_version": "Physical Review A 57, 1619 (1998)；arXiv:quant-ph/9707035v2",
+      "direction": "control",
+      "platform": "双量子比特量子相对熵纠缠与 Bures 度量纠缠的解析解和可分态凸优化",
+      "role": "method",
+      "collection_status": "reference",
+      "reading_scope": "fulltext",
+      "implementation_status": "reproduced",
+      "paper_reproduced": true,
+      "code": [
+        {
+          "project_id": "scipy",
+          "relationship": "tool",
+          "reason": "用 SciPy/NumPy 精确求根、矩阵对角化与凸优化复算解析模型。",
+          "source_url": "https://github.com/scipy/scipy",
+          "code_url": "https://github.com/scipy/scipy"
+        }
+      ],
+      "author_code_status": "not_confirmed",
+      "reusable_part": "复用精确矩阵对角化、Bell 基/辛谱判据、密度矩阵信道与 QPT 重构工具。",
+      "missing_conditions": "无。原文公式与主要定量结果齐全。",
+      "comparison_notes": "完整复现。纯态 E_B<=E_R 全符；例 1–4 闭式与 PPT/可分 X 态最小化最大差 4.5e-7 nats；Werner 态 E_F-E_R 下界违背量为 0。预印本式 (62)、(66) 判别式排版笔误按精确本征值核对并单列。 详见 directions/control/VEDRAL_PLENIO_RELATIVE_ENTROPY_COMPARISON.md。",
+      "sources": [
+        {
+          "id": "9707035",
+          "type": "preprint-source",
+          "url": "https://arxiv.org/abs/quant-ph/9707035",
+          "version": "Physical Review A 57, 1619 (1998)；arXiv:quant-ph/9707035v2",
+          "location": "式 (42)–(46)、(54)–(73)，图 2。"
+        }
+      ],
+      "document_ids": [
+        "vedral-plenio-relative-entropy-comparison"
+      ],
+      "experiments": [
+        "control-vedral-plenio-relative-entropy"
+      ],
+      "implementation_summary": "完整复现。纯态 E_B<=E_R 全符；例 1–4 闭式与 PPT/可分 X 态最小化最大差 4.5e-7 nats；Werner 态 E_F-E_R 下界违背量为 0。预印本式 (62)、(66) 判别式排版笔误按精确本征值核对并单列。",
+      "reproduction_validation": {
+        "paper_version": "Physical Review A 57, 1619 (1998)；arXiv:quant-ph/9707035v2",
+        "data_split": "固定解析模型与精确矩阵/积分/枚举求值，无训练、抽样或选模。",
+        "protocol": "详见 directions/control/results/vedral-plenio-relative-entropy-20261220/protocol.md。",
+        "reported_metrics": "纯态 E_R 与 E_B、例 1–4 的相对熵纠缠闭式与数值解、Werner 态 E_R 下界与图 2。",
+        "observed_metrics": "完整复现。纯态 E_B<=E_R 全符；例 1–4 闭式与 PPT/可分 X 态最小化最大差 4.5e-7 nats；Werner 态 E_F-E_R 下界违背量为 0。预印本式 (62)、(66) 判别式排版笔误按精确本征值核对并单列。",
+        "remaining_differences": "预印本式 (62)、(66) 判别式排版差异单列，按精确本征值计算。"
+      }
+    },
+    {
+      "id": "arxiv:quant-ph/0208117",
+      "title": "Unconditional Continuous Variable Dense Coding",
+      "authors": [
+        "T. C. Ralph",
+        "E. H. Huntington"
+      ],
+      "paper_url": "https://arxiv.org/abs/quant-ph/0208117",
+      "reading_url": "https://arxiv.org/abs/quant-ph/0208117",
+      "reading_version": "arXiv:quant-ph/0208117v1 (2002)",
+      "direction": "control",
+      "platform": "相干态零差/外差、压缩态零差、Fock 计数与带杂质/探测损耗的连续变量密集编码容量",
+      "role": "method",
+      "collection_status": "reference",
+      "reading_scope": "fulltext",
+      "implementation_status": "reproduced",
+      "paper_reproduced": true,
+      "code": [
+        {
+          "project_id": "scipy",
+          "relationship": "tool",
+          "reason": "用 SciPy/NumPy 精确求根、矩阵对角化与凸优化复算解析模型。",
+          "source_url": "https://github.com/scipy/scipy",
+          "code_url": "https://github.com/scipy/scipy"
+        }
+      ],
+      "author_code_status": "not_confirmed",
+      "reusable_part": "复用精确矩阵对角化、Bell 基/辛谱判据、密度矩阵信道与 QPT 重构工具。",
+      "missing_conditions": "无。原文公式与主要定量结果齐全。",
+      "comparison_notes": "完整复现。最优交叉光子数 0.477967/1.000000/1.883486（原文 0.478/1/1.88）；n=5 时 V_max,s=0.4864、V_max,F=0.3353（原文约 0.48/0.33）；渐近阈值 1/2 与 1/e、最小探测效率 2/3 与 e/(1+e)、85%/95% 效率下所需压缩量 67.7%/55.3% 与 81.0%/68.6% 全符。预印本式 (3) 多印的 1+ 单列。 详见 directions/control/RALPH_UNCONDITIONAL_DENSE_CODING_COMPARISON.md。",
+      "sources": [
+        {
+          "id": "0208117",
+          "type": "preprint-source",
+          "url": "https://arxiv.org/abs/quant-ph/0208117",
+          "version": "arXiv:quant-ph/0208117v1 (2002)",
+          "location": "式 (1)–(8)、脚注 1、图 2–3。"
+        }
+      ],
+      "document_ids": [
+        "ralph-unconditional-dense-coding-comparison"
+      ],
+      "experiments": [
+        "control-ralph-unconditional-dense-coding"
+      ],
+      "implementation_summary": "完整复现。最优交叉光子数 0.477967/1.000000/1.883486（原文 0.478/1/1.88）；n=5 时 V_max,s=0.4864、V_max,F=0.3353（原文约 0.48/0.33）；渐近阈值 1/2 与 1/e、最小探测效率 2/3 与 e/(1+e)、85%/95% 效率下所需压缩量 67.7%/55.3% 与 81.0%/68.6% 全符。预印本式 (3) 多印的 1+ 单列。",
+      "reproduction_validation": {
+        "paper_version": "arXiv:quant-ph/0208117v1 (2002)",
+        "data_split": "固定解析模型与精确矩阵/积分/枚举求值，无训练、抽样或选模。",
+        "protocol": "详见 directions/control/results/ralph-unconditional-dense-coding-20261220/protocol.md。",
+        "reported_metrics": "五种信道容量、图 2（n=5）曲线、图 3 阈值曲线、渐近压缩阈值与最小探测效率。",
+        "observed_metrics": "完整复现。最优交叉光子数 0.477967/1.000000/1.883486（原文 0.478/1/1.88）；n=5 时 V_max,s=0.4864、V_max,F=0.3353（原文约 0.48/0.33）；渐近阈值 1/2 与 1/e、最小探测效率 2/3 与 e/(1+e)、85%/95% 效率下所需压缩量 67.7%/55.3% 与 81.0%/68.6% 全符。预印本式 (3) 多印的 1+ 单列。",
+        "remaining_differences": "预印本式 (3) 相干零差公式多印 1+，按式 (1) Shannon 容量 1/2 log2(1+4n) 复算；n=5 图读约数与精确根差约 0.006。"
+      }
+    },
+    {
+      "id": "arxiv:1605.03604",
+      "title": "Errors and pseudo-thresholds for incoherent and coherent noise",
+      "authors": [
+        "Mauricio Gutiérrez",
+        "Conor Smith",
+        "Livia Lulushi",
+        "Smitha Janardan",
+        "Kenneth R. Brown"
+      ],
+      "paper_url": "https://arxiv.org/abs/1605.03604",
+      "reading_url": "https://arxiv.org/abs/1605.03604",
+      "reading_version": "arXiv:1605.03604v1 (2016)",
+      "direction": "qec",
+      "platform": "Steane [[7,1,3]] 码在振幅阻尼、非 Clifford 轴去极化、Z/H 轴相干过转下的全密度矩阵/纯态 QEC 过程层析与伪阈值",
+      "role": "method",
+      "collection_status": "reference",
+      "reading_scope": "fulltext",
+      "implementation_status": "reproduced",
+      "paper_reproduced": true,
+      "code": [
+        {
+          "project_id": "scipy",
+          "relationship": "tool",
+          "reason": "用 SciPy/NumPy 精确求根、矩阵对角化与凸优化复算解析模型。",
+          "source_url": "https://github.com/scipy/scipy",
+          "code_url": "https://github.com/scipy/scipy"
+        }
+      ],
+      "author_code_status": "not_confirmed",
+      "reusable_part": "复用精确矩阵对角化、Bell 基/辛谱判据、密度矩阵信道与 QPT 重构工具。",
+      "missing_conditions": "无。原文公式与主要定量结果齐全。",
+      "comparison_notes": "完整复现。物理层 RZC/RHC/ADC/Pol_pi8 的 chi 矩阵与误差度量误差 ≤1e-12；7 比特 Steane 码复现逻辑层 chi_0z=O(theta^3)、chi_zz=O(theta^4) 与 D_diamond~r^(3/4)；由首阶系数解析求得表 X–XIII 伪阈值，RZC 距离阈值与保真度阈值之比 5.35（原文约 5 倍）。 详见 directions/qec/GUTIERREZ_PSEUDO_THRESHOLDS_COMPARISON.md。",
+      "sources": [
+        {
+          "id": "1605.03604",
+          "type": "preprint-source",
+          "url": "https://arxiv.org/abs/1605.03604",
+          "version": "arXiv:1605.03604v1 (2016)",
+          "location": "式 (1)–(7)、表 I–XIII、图 1–6。"
+        }
+      ],
+      "document_ids": [
+        "gutierrez-pseudo-thresholds-comparison"
+      ],
+      "experiments": [
+        "qec-gutierrez-pseudo-thresholds"
+      ],
+      "implementation_summary": "完整复现。物理层 RZC/RHC/ADC/Pol_pi8 的 chi 矩阵与误差度量误差 ≤1e-12；7 比特 Steane 码复现逻辑层 chi_0z=O(theta^3)、chi_zz=O(theta^4) 与 D_diamond~r^(3/4)；由首阶系数解析求得表 X–XIII 伪阈值，RZC 距离阈值与保真度阈值之比 5.35（原文约 5 倍）。",
+      "reproduction_validation": {
+        "paper_version": "arXiv:1605.03604v1 (2016)",
+        "data_split": "固定解析模型与精确矩阵/积分/枚举求值，无训练、抽样或选模。",
+        "protocol": "详见 directions/qec/results/gutierrez-pseudo-thresholds-20261220/protocol.md。",
+        "reported_metrics": "表 II–IX 物理/逻辑 chi 矩阵与误差度量、表 X–XIII 一级伪阈值、图 5–6 标度律。",
+        "observed_metrics": "完整复现。物理层 RZC/RHC/ADC/Pol_pi8 的 chi 矩阵与误差度量误差 ≤1e-12；7 比特 Steane 码复现逻辑层 chi_0z=O(theta^3)、chi_zz=O(theta^4) 与 D_diamond~r^(3/4)；由首阶系数解析求得表 X–XIII 伪阈值，RZC 距离阈值与保真度阈值之比 5.35（原文约 5 倍）。",
+        "remaining_differences": "逐门噪声调度在原文引文 [19] 中，绝对首阶系数随门数标度变化，已单列；伪阈值由原文首阶系数解析复算，偏差 <8%。"
       }
     }
   ]

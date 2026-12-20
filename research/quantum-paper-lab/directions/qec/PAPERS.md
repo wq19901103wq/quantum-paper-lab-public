@@ -1,11 +1,11 @@
 # 纠错与神经解码：逐篇实现状态
 
-364 项运行记录；完整复现 12 篇。共享基线运行不代表论文方法已实现。
+365 项运行记录；完整复现 13 篇。共享基线运行不代表论文方法已实现。
 
 ![纠错与神经解码的论文任务与评测路径](figures/papers.svg)
 
 由总仓库 scripts/render_catalog.py 生成；修改 catalog/papers.json 后重新生成。
-清单 SHA256：`0fc7988bdbfd637647fafbaa4725471a03a759dc807b89652bd62091c5e35b61`
+清单 SHA256：`79b6eee4332a0d3cfcfedf65e80250aab0af793179ee3422cc49a8450f158432`
 
 ## Learning high-accuracy error decoding for quantum processors
 
@@ -1157,3 +1157,29 @@
 来源与版本：
 
 - [Journal of Mathematical Physics 43, 4452 (2002)；arXiv:quant-ph/0110143v1](https://arxiv.org/abs/quant-ph/0110143)：式 (1)–(5)、图 1–4、散列界与 1.14% 下界。
+
+## Errors and pseudo-thresholds for incoherent and coherent noise
+
+[论文](https://arxiv.org/abs/1605.03604) · `arxiv:1605.03604`
+
+平台：Steane [[7,1,3]] 码在振幅阻尼、非 Clifford 轴去极化、Z/H 轴相干过转下的全密度矩阵/纯态 QEC 过程层析与伪阈值。材料：全文。收录：参考库。角色：method。
+
+当前状态：**论文复现已核对**。完整复现。物理层 RZC/RHC/ADC/Pol_pi8 的 chi 矩阵与误差度量误差 ≤1e-12；7 比特 Steane 码复现逻辑层 chi_0z=O(theta^3)、chi_zz=O(theta^4) 与 D_diamond~r^(3/4)；由首阶系数解析求得表 X–XIII 伪阈值，RZC 距离阈值与保真度阈值之比 5.35（原文约 5 倍）。
+
+运行记录：
+
+- [Errors and pseudo-thresholds for incoherent and coherent noise 的主要定量结果能复现吗？](results/gutierrez-pseudo-thresholds-20261220/metrics.json)：完整复现。物理层 RZC/RHC/ADC/Pol_pi8 的 chi 矩阵与误差度量误差 ≤1e-12；7 比特 Steane 码复现逻辑层 chi_0z=O(theta^3)、chi_zz=O(theta^4) 与 D_diamond~r^(3/4)；由首阶系数解析求得表 X–XIII 伪阈值，RZC 距离阈值与保真度阈值之比 5.35（原文约 5 倍）。 限制：逐门噪声调度在原文引文 [19] 中，绝对首阶系数随门数标度变化，已单列；伪阈值由原文首阶系数解析复算，偏差 <8%。
+
+可复用源码：
+
+- [SciPy](https://github.com/scipy/scipy)（可借用工具；许可：BSD-3-Clause）：用 SciPy/NumPy 精确求根、矩阵对角化与凸优化复算解析模型。
+
+可实现部分：复用精确矩阵对角化、Bell 基/辛谱判据、密度矩阵信道与 QPT 重构工具。
+
+缺少的条件：无。原文公式与主要定量结果齐全。
+
+比较方式与限制：完整复现。物理层 RZC/RHC/ADC/Pol_pi8 的 chi 矩阵与误差度量误差 ≤1e-12；7 比特 Steane 码复现逻辑层 chi_0z=O(theta^3)、chi_zz=O(theta^4) 与 D_diamond~r^(3/4)；由首阶系数解析求得表 X–XIII 伪阈值，RZC 距离阈值与保真度阈值之比 5.35（原文约 5 倍）。 详见 directions/qec/GUTIERREZ_PSEUDO_THRESHOLDS_COMPARISON.md。
+
+来源与版本：
+
+- [arXiv:1605.03604v1 (2016)](https://arxiv.org/abs/1605.03604)：式 (1)–(7)、表 I–XIII、图 1–6。

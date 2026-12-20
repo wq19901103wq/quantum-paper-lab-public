@@ -11221,6 +11221,54 @@ Propagate independent faults over 12 detector bits and 1 logical bit.
 
 
 
+## [gutierrez_pseudo_thresholds.py](scripts/gutierrez_pseudo_thresholds.py)
+
+Gutierrez, Smith, Lulushi, Janardan & Brown, arXiv:1605.03604 (2016): errors and pseudo-thresholds for incoherent and coherent noise.
+
+### `p_on(qs, ps, n=7)`
+
+
+
+### `kraus_to_chi(kraus)`
+
+Normalized Pauli-basis chi matrix (4x4, chi_00 = 2 for trace-preserving qubit channel).
+
+### `unitary_kraus(theta, axis='z')`
+
+
+
+### `adc_kraus(gamma)`
+
+
+
+### `depol_kraus(p)`
+
+
+
+### `avg_error_rate(chi)`
+
+r = 1 - <F> = (2 - chi_00) / 3 for a qubit channel (exact Bloch-sphere average).
+
+### `bloch_metrics(kraus, n_states=150)`
+
+Average trace distance over 150 Fibonacci-sphere pure states and diamond distance.
+
+### `diamond_distance(kraus)`
+
+Diamond distance to identity for a single-qubit channel via SDP over 4x4 Hermitian inputs.
+
+### `steane_setup()`
+
+
+
+### `steane_rzc_chi(theta, log_basis, decoders, faulty=True)`
+
+Exact 13-qubit pure-state simulation of Steane [[7,1,3]] EC under R_Z(theta) on data + ancillas.
+
+### `run(output, plot=False)`
+
+
+
 ## [hhpw_protocols.py](scripts/hhpw_protocols.py)
 
 HHPW (arXiv:1703.07847v3, QIC 17, 2018): inner codes, prefactors, and uniform-angle runs.
