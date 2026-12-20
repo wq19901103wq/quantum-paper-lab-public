@@ -2,6 +2,17 @@
 
 ## 从原图和公式核对仿真
 
+- [Hofmann 等，连续变量传态转移算符](HOFMANN_TRANSFER_OPERATOR_COMPARISON.md)。完整复现。式 (13)/(18) 全符，相干态保真度精确等于 (1+q)/2。
+
+- [Browne 等，线性光学驱动非高斯态高斯化](BROWNE_GAUSSIFICATION_COMPARISON.md)。完整复现。λ=0.5 三步成功率 0.5127、保真度 0.9963，收敛于目标双模压缩真空。
+
+- [Fiurášek，高斯完全正映射与蒸馏](FIURASEK_GAUSSIAN_CP_MAPS_COMPARISON.md)。完整复现。Schur 补公式与精度矩阵积分差 6.7×10⁻¹⁶，双拷贝高斯协议不增纠缠。
+
+- [Volya 与 Zelevinsky，开放多体系统超辐射相变](VOLYA_ZELEVINSKY_SUPERRADIANCE_COMPARISON.md)。完整复现。双自旋 Exceptional Point 与多体 35γ 求和定则误差 ≤2.8×10⁻¹³。
+
+- [Kitaev，量子线未配对 Majorana 费米子](KITAEV_MAJORANA_WIRE_COMPARISON.md)。完整复现。零模波形重叠 1−1.3×10⁻¹⁵，拓扑相判据与指数劈裂全符。
+
+
 - [Opatrný 等，光子减除连续变量传态](OPATRNY_PHOTON_SUBTRACTION_COMPARISON.md)。完整复现。奇猫保真度 0.6489/0.7439（原文 0.6463/0.7444），条纹可见度 27.3%/47.6%（原文 26.6%/48.2%）。
 
 - [Wolf 等，高斯形成纠缠](WOLF_GAUSSIAN_EOF_COMPARISON.md)。完整复现。对称闭式与 rim 全局优化差 ≤3.1×10⁻¹⁵，复现损耗光纤对称/非对称交叉与压缩饱和。

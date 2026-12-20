@@ -1,0 +1,49 @@
+{
+  "experiment": {
+    "id": "control-volya-zelevinsky-superradiance",
+    "direction": "control",
+    "environment": ".venv",
+    "script": "scripts/volya_zelevinsky_superradiance.py",
+    "scope": "复算双自旋模型在 $\\gamma=2\\alpha$ 处的 Exceptional Point：弱衰减下两宽度相等、强衰减下实部兼并且宽度分离为 $\\Gamma_+\\to\\gamma,\\Gamma_-\\to0$；并在 70 维多体模型上核对宽度求和定则 $\\sum_j\\Gamma_j=35\\gamma$（式 19）与强衰减下的快/慢态分离（式 22）。"
+  },
+  "date": "2026-12-20",
+  "status": "passed",
+  "status_scope": "execution",
+  "exit_code": 0,
+  "paper_id": "doi:10.1088/1464-4266/5/3/385",
+  "paper_reproduced": true,
+  "scope": "复算双自旋模型在 $\\gamma=2\\alpha$ 处的 Exceptional Point：弱衰减下两宽度相等、强衰减下实部兼并且宽度分离为 $\\Gamma_+\\to\\gamma,\\Gamma_-\\to0$；并在 70 维多体模型上核对宽度求和定则 $\\sum_j\\Gamma_j=35\\gamma$（式 19）与强衰减下的快/慢态分离（式 22）。",
+  "result": "完整复现。双自旋模型在 gamma<2 时宽度差 <1e-12，gamma>2 时实部兼并且 gamma=100 时宽度比 99.99:0.01；N=4, Omega=8 多体模型在 gamma=0.05..10 下宽度求和定则误差 <=2.8e-13，强衰减下 35 个态宽度趋近 gamma、35 个态趋近 0。",
+  "limitations": "随机二体相互作用采用一组固定种子（20261220）的厄米矩阵；未逐点复画图 6–7 的系综平均曲线。",
+  "python": "3.11.15",
+  "dependencies": "NumPy 1.26.4, SciPy 1.12.0, Matplotlib 3.7.2.",
+  "command": [
+    ".venv/bin/python",
+    "-B",
+    "scripts/volya_zelevinsky_superradiance.py",
+    "--output",
+    "results/volya-zelevinsky-superradiance-20261220/metrics.json",
+    "--plot"
+  ],
+  "test_command": [
+    ".venv/bin/python",
+    "-B",
+    "-m",
+    "unittest",
+    "discover",
+    "-s",
+    "tests",
+    "-p",
+    "test_volya_zelevinsky_superradiance.py"
+  ],
+  "reproduction_guide": "VOLYA_ZELEVINSKY_SUPERRADIANCE_COMPARISON.md",
+  "sha256": {
+    "scripts/volya_zelevinsky_superradiance.py": "10b182ec94a2ed36c6540aa1e0dff894f313c815c7ce4596b17f2d4c3e4eb92f",
+    "tests/test_volya_zelevinsky_superradiance.py": "9974edb6356d0003c3e7e3ce24b1bf5e1c05b446d6e08d4a985956cdd559135d",
+    "results/volya-zelevinsky-superradiance-20261220/protocol.md": "9fae5e43d88eaaed8ef242feacb9b8826b1b5e8366909d94caffe81ece8c126f",
+    "results/volya-zelevinsky-superradiance-20261220/metrics.json": "8a0a08b70f721c4061b45d5b4f803ef3b52b9824edc34c18521b81c5ab4a5265",
+    "results/volya-zelevinsky-superradiance-20261220/comparison.csv": "1b590106c9770c4b01189a198a1454f717e8396f670c97db1d1034c27056a55a",
+    "results/volya-zelevinsky-superradiance-20261220/comparison.png": "40b33048f66d09f04b100cd0b3649e8d226428b3896605285877ce893c503351"
+  },
+  "result_kind": "simulation"
+}

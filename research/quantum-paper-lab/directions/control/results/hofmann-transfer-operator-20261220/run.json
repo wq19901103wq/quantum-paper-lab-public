@@ -1,0 +1,49 @@
+{
+  "experiment": {
+    "id": "control-hofmann-transfer-operator",
+    "direction": "control",
+    "environment": ".venv",
+    "script": "scripts/hofmann_transfer_operator.py",
+    "scope": "复算式 (7) Fock 基转移算符、式 (13) 相干态积分表示（64x64 Gauss–Hermite 积分对照）、式 (18) 八端口零差有效测量基，以及式 (10) 相干态平均保真度与测量信息（$\\beta$ 的经典 Fisher 信息）随压缩参数 $q$ 的消长。"
+  },
+  "date": "2026-12-20",
+  "status": "passed",
+  "status_scope": "execution",
+  "exit_code": 0,
+  "paper_id": "doi:10.1103/PhysRevA.62.062304",
+  "paper_reproduced": true,
+  "scope": "复算式 (7) Fock 基转移算符、式 (13) 相干态积分表示（64x64 Gauss–Hermite 积分对照）、式 (18) 八端口零差有效测量基，以及式 (10) 相干态平均保真度与测量信息（$\\beta$ 的经典 Fisher 信息）随压缩参数 $q$ 的消长。",
+  "result": "完整复现。式 (13) 相干态积分与式 (7) Fock 求和最大差 1.55e-5（截断误差量级），式 (18) 八端口基矢（除全局相位外）差 2.8e-17；q=0, 0.3, 0.5, 0.7, 0.9 时相干态平均保真度与 (1+q)/2 差 <1e-15。",
+  "limitations": "式 (13) 与式 (18) 的相干态截断 n_max=24；平均保真度经等价的特征函数 BK 积分精确求值。",
+  "python": "3.11.15",
+  "dependencies": "NumPy 1.26.4, SciPy 1.12.0, Matplotlib 3.7.2.",
+  "command": [
+    ".venv/bin/python",
+    "-B",
+    "scripts/hofmann_transfer_operator.py",
+    "--output",
+    "results/hofmann-transfer-operator-20261220/metrics.json",
+    "--plot"
+  ],
+  "test_command": [
+    ".venv/bin/python",
+    "-B",
+    "-m",
+    "unittest",
+    "discover",
+    "-s",
+    "tests",
+    "-p",
+    "test_hofmann_transfer_operator.py"
+  ],
+  "reproduction_guide": "HOFMANN_TRANSFER_OPERATOR_COMPARISON.md",
+  "sha256": {
+    "scripts/hofmann_transfer_operator.py": "7c7f56f2603bea536b6e0001fcb46ab9a11bd7f5d62634f878570ecf18792efa",
+    "tests/test_hofmann_transfer_operator.py": "5a6bb0fb7db0562ae1e363a6c1e0c134836bece452652d21e45f013530012ba9",
+    "results/hofmann-transfer-operator-20261220/protocol.md": "c3174c52dbd5596aa92a69c5a25421fe5952587e33ca8736d3b65f682c67c9b6",
+    "results/hofmann-transfer-operator-20261220/metrics.json": "2191ea2b4b23b9e9ec55e781e1d762dd46fc967d0d562c7c1b1c41ffcb06aaf9",
+    "results/hofmann-transfer-operator-20261220/comparison.csv": "9843bfd3242507d961886d5523d3316703ddf60a08372c956b4b84d5e2f1172f",
+    "results/hofmann-transfer-operator-20261220/comparison.png": "e364b0cccea2eed1956a59cedde0cbc974205709657e054b7094b97a75c4df6d"
+  },
+  "result_kind": "simulation"
+}

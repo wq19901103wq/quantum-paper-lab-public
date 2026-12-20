@@ -2095,3 +2095,18 @@ van Loock 图 5、6 同档共用一个泵浦。先分别算两个阈值区间可
 - **图态位序与张量轴一致**：簇态纠缠门 `entangle_CZ` 的比特位序必须与 `np.kron` 的大端顺序一致；提取输出比特态时应切最后一根轴（`[0,...,0,:]`）并对输出向量本身归一化，而不是切到输入轴。
 - **环面码几何与同调类奇偶校验**：$L\times L$ 环面码的星形算符为 $h(r,c-1),h(r,c),v(r-1,c),v(r,c)$，plaquette 为 $h(r,c),h(r+1,c),v(r,c),v(r,c+1)$；$Z$ 错误链的同调类直接由两条对偶非平凡环路的奇偶交叠给出，配合 syndrome 右逆可在 1 秒内穷举 $L=3$ 的全部 $2^{18}$ 个错误模式。独立 $X/Z$ 噪声的散列界为 $h_2(p_c)=1/2$（$p_c=0.110028$），不是 $h_2(p_c)=1$。
 - **复数指数勿用 `math.exp`**：Python `math.exp` 不接受复数，涉及位移算符相位或旋转矩阵时统一用 `np.exp`。
+
+## 转移算符、Gaussification、高斯 CP 映射、Majorana 链与开放系统复算（2026-12-20）
+
+本轮继续由单一助手独立完成五篇完整复现：[Hofmann 等传态转移算符](../directions/control/HOFMANN_TRANSFER_OPERATOR_COMPARISON.md)、[Browne 等线性光学高斯化](../directions/control/BROWNE_GAUSSIFICATION_COMPARISON.md)、[Fiurášek 高斯 CP 映射](../directions/control/FIURASEK_GAUSSIAN_CP_MAPS_COMPARISON.md)、[Volya–Zelevinsky 超辐射相变](../directions/control/VOLYA_ZELEVINSKY_SUPERRADIANCE_COMPARISON.md)与[Kitaev 量子线 Majorana 费米子](../directions/control/KITAEV_MAJORANA_WIRE_COMPARISON.md)。
+
+### 相干态积分求积与全局相位
+
+- **相干态过完备积分用 Gauss–Hermite 求积**：Hofmann 式 (13) 的 $\int d^2\alpha\,e^{-\frac{1-q}{q}|\alpha-\beta|^2}|\alpha\rangle\langle\alpha|$ 在直角网格上离散误差约 $10^{-3}$，换用缩放后的二维 `hermgauss` 后降至 $1.55\times10^{-5}$（受 $n_{\max}=24$ 截断限制）。式 (18) 八端口基矢与位移算符作用结果仅差位移约定的全局相位，比较时应先对齐相位再算模长差。
+- **有限压缩 Choi 态不是恒等信道**：Fiurášek 式 (2) 的有限压缩 TMSV Choi 态对应带热噪声的信道而非恒等信道；验证式 (7) Schur 补应与 Wigner 精度矩阵直接积分对照，而非假设输出等于输入。
+
+### 非厄米 Exceptional Point 与 Majorana 零模波形
+
+- **非厄米本征值分支随 $\gamma$ 切换**：Volya–Zelevinsky 双自旋模型在 $\gamma>2\alpha$ 时平方根为纯虚数，快衰减模对应负号分支，检验强衰减极限时应对两宽度排序而非固定下标。
+- **Kitaev 零模位点从 1 开始计数**：式 (14) 的零模波形 $\sum_j(\alpha_+x_+^j+\alpha_-x_-^j)c_{2j-1}$ 中 $j=1,\dots,L$，配合 $\alpha_+=-\alpha_-$ 与数值本征矢重叠达 $1-1.3\times10^{-15}$；当 $x_\pm$ 为共轭复根时，有限链劈裂带奇偶振荡，拟合 $l_0$ 需留约 10% 容差。
+

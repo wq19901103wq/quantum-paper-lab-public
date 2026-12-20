@@ -1,0 +1,49 @@
+{
+  "experiment": {
+    "id": "control-kitaev-majorana-wire",
+    "direction": "control",
+    "environment": ".venv",
+    "script": "scripts/kitaev_majorana_wire.py",
+    "scope": "复算平庸相（$2|w|<|\\mu|$，Majorana 数 $+1$）与拓扑相（$2w>|\\mu|,\\Delta\\ne0$，Majorana 数 $-1$）的能隙与端点零模；验证式 (14) 零模波函数 $x_\\pm^j-x_-^j$ 与数值本征矢的重叠，以及式 (15) 有限链基态劈裂随链长 $L$ 的指数衰减长度 $l_0$；核对 $w=\\Delta>0,\\mu=0$ 特殊点的精确零模。"
+  },
+  "date": "2026-12-20",
+  "status": "passed",
+  "status_scope": "execution",
+  "exit_code": 0,
+  "paper_id": "doi:10.1070/1063-7869/44/10S/S29",
+  "paper_reproduced": true,
+  "scope": "复算平庸相（$2|w|<|\\mu|$，Majorana 数 $+1$）与拓扑相（$2w>|\\mu|,\\Delta\\ne0$，Majorana 数 $-1$）的能隙与端点零模；验证式 (14) 零模波函数 $x_\\pm^j-x_-^j$ 与数值本征矢的重叠，以及式 (15) 有限链基态劈裂随链长 $L$ 的指数衰减长度 $l_0$；核对 $w=\\Delta>0,\\mu=0$ 特殊点的精确零模。",
+  "result": "完整复现。拓扑点 w=1, mu=0.5, Delta=0.8 的零模本征矢与式 (14) 解析波形重叠达 1-1.3e-15；l0 解析值 0.9102 与数值拟合 0.9826 相对差 8.0%（复根干涉修正）；w=Delta=1, mu=0 时精确零模存在，平庸相无零模。",
+  "limitations": "自由费米子二次型精确对角化；复根情形下有限链劈裂含振荡修正，l0 拟合容差取 10%。",
+  "python": "3.11.15",
+  "dependencies": "NumPy 1.26.4, SciPy 1.12.0, Matplotlib 3.7.2.",
+  "command": [
+    ".venv/bin/python",
+    "-B",
+    "scripts/kitaev_majorana_wire.py",
+    "--output",
+    "results/kitaev-majorana-wire-20261220/metrics.json",
+    "--plot"
+  ],
+  "test_command": [
+    ".venv/bin/python",
+    "-B",
+    "-m",
+    "unittest",
+    "discover",
+    "-s",
+    "tests",
+    "-p",
+    "test_kitaev_majorana_wire.py"
+  ],
+  "reproduction_guide": "KITAEV_MAJORANA_WIRE_COMPARISON.md",
+  "sha256": {
+    "scripts/kitaev_majorana_wire.py": "3b74bc9eb31841852baea9f50050599ded03b96b7d98d91d5460016d4d7cfb5c",
+    "tests/test_kitaev_majorana_wire.py": "c63206f4cd1076a75cef8075f8d71f55cbf87f37baa470ce67f9827d29acbe3d",
+    "results/kitaev-majorana-wire-20261220/protocol.md": "7b351d04bb76e659b207d84e602cd7e63771d131d8cba724c3f41b8648b0b19b",
+    "results/kitaev-majorana-wire-20261220/metrics.json": "009b21a0e0f349bd74fa9ad9d2f91f8dee24f701009e2f5d08003b3a0b1c4c6c",
+    "results/kitaev-majorana-wire-20261220/comparison.csv": "cf2f002a20b829e2289b1237834d531db943b5367dd8a796fc1fea5de2a533be",
+    "results/kitaev-majorana-wire-20261220/comparison.png": "4f7d71ab10ed2326385744f364b81840042eb525cd4e3939e42a19138a15fc01"
+  },
+  "result_kind": "simulation"
+}

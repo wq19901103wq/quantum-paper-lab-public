@@ -1,6 +1,8 @@
 # 论文仿真累计进度
 
-截至 2026-12-20 11:50（北京时间），五个方向共登记 **99 篇**，其中 **71 篇已有仿真成果**。累计完整复现 38 篇，部分复现 33 篇。下表按[当前状态](AGENT_GUIDE.md#论文复现进度分类)只归类一次。当前没有正在运行的仿真。
+截至 2026-12-20 13:46（北京时间），五个方向共登记 **104 篇**，其中 **76 篇已有仿真成果**。累计完整复现 43 篇，部分复现 33 篇。下表按[当前状态](AGENT_GUIDE.md#论文复现进度分类)只归类一次。当前没有正在运行的仿真。
+
+**与 12 月 20 日 11:50 相比，新增完整复现 5 篇（累计 38 → 43 篇），登记总数 99 → 104 篇。** 本轮由单一助手独立完成五篇连续变量与开放系统经典论文复现：[Hofmann 等传态转移算符](../directions/control/HOFMANN_TRANSFER_OPERATOR_COMPARISON.md)（PRA 62, 062304；式 13 与式 18 全符，相干态保真度精确等于 $(1+q)/2$）、[Browne 等线性光学高斯化](../directions/control/BROWNE_GAUSSIFICATION_COMPARISON.md)（PRA 67, 062320；$\lambda=0.5$ 三步成功率 0.5127、保真度 0.9963）、[Fiurášek 高斯 CP 映射](../directions/control/FIURASEK_GAUSSIAN_CP_MAPS_COMPARISON.md)（PRL 89, 137904；Schur 补与精度矩阵积分差 6.7×10⁻¹⁶，双拷贝高斯协议不增纠缠）、[Kitaev 量子线 Majorana 费米子](../directions/control/KITAEV_MAJORANA_WIRE_COMPARISON.md)（Phys.-Usp. 44, 131；零模波形重叠 1−1.3×10⁻¹⁵，$l_0=0.9102$）与[Volya–Zelevinsky 超辐射相变](../directions/control/VOLYA_ZELEVINSKY_SUPERRADIANCE_COMPARISON.md)（J. Opt. B 5, S385；双自旋 EP 与多体 $35\gamma$ 求和定则误差 ≤2.8×10⁻¹³）。
 
 **与 12 月 20 日 10:59 相比，新增完整复现 10 篇（累计 28 → 38 篇），登记总数 89 → 99 篇。** 本轮由单一助手独立完成十篇连续变量、多体纠缠、拓扑码与单向量子计算经典论文复现：[Opatrný 等光子减除传态](../directions/control/OPATRNY_PHOTON_SUBTRACTION_COMPARISON.md)（PRA 61, 032302；奇猫保真度 0.6489/0.7439 对原文 0.6463/0.7444）、[Wolf 等高斯形成纠缠](../directions/control/WOLF_GAUSSIAN_EOF_COMPARISON.md)（PRA 69, 052320；对称闭式与 rim 优化差 ≤3.1×10⁻¹⁵）、[Adesso 等多部位 CV 纠缠](../directions/control/ADESSO_MULTIPARTITE_CV_ENTANGLEMENT_COMPARISON.md)（PRL 93, 220504；$1\times N$ 与 $N$ 无关，无穷压缩上界 $\ln\sqrt5$）、[Simon 连续变量不可分判据](../directions/control/SIMON_PERES_HORODECKI_CV_COMPARISON.md)（PRL 84, 2726；500 组随机态与 PPT 判定全符）、[Vidal–Werner 负性](../directions/control/VIDAL_WERNER_NEGATIVITY_COMPARISON.md)（PRA 65, 032314；同向态与传态上界全符）、[Osborne–Nielsen 相变纠缠](../directions/control/OSBORNE_NIELSEN_ISING_ENTANGLEMENT_COMPARISON.md)（PRA 66, 032110；临界点单点熵 0.683760458，NNN 峰在 $\lambda=1$）、[Wootters 双比特形成纠缠](../directions/control/WOOTTERS_EOF_COMPARISON.md)（PRL 80, 2245；凸顶下界违背量 0，数值优化差 1.25×10⁻⁸）、[Dür–Vidal–Cirac GHZ/W 分类](../directions/control/DUER_VIDAL_CIRAC_GHZ_W_COMPARISON.md)（PRA 62, 062314；$C(W_N)=2/N$）、[Raussendorf 等簇态单向计算](../directions/control/RAUSSENDORF_CLUSTER_QC_COMPARISON.md)（PRA 68, 022312；测量模拟 SU(2) 与 Hadamard 保真度均为 1）与[Dennis 等拓扑量子存储](../directions/qec/DENNIS_TOPOLOGICAL_MEMORY_COMPARISON.md)（J. Math. Phys. 43, 4452；$L=3$ 穷举 26 万错误模式，散列界 0.110028）。
 
@@ -19,17 +21,17 @@
 | 方向 | 完整复现 | 部分复现 | 正在运行 | 缺少条件 | 背景或综述 | 登记合计 |
 |---|---:|---:|---:|---:|---:|---:|
 | [纠错与神经解码](../directions/qec/PAPERS.md) | 12 | 13 | 0 | 3 | 1 | 29 |
-| [控制与优化](../directions/control/PAPERS.md) | 26 | 15 | 0 | 10 | 0 | 51 |
+| [控制与优化](../directions/control/PAPERS.md) | 31 | 15 | 0 | 10 | 0 | 56 |
 | [原子重排](../directions/rearrangement/PAPERS.md) | 0 | 2 | 0 | 8 | 0 | 10 |
 | [成像与读出](../directions/imaging-readout/PAPERS.md) | 0 | 2 | 0 | 4 | 1 | 7 |
 | [编译](../directions/compilation/PAPERS.md) | 0 | 1 | 0 | 1 | 0 | 2 |
-| **总计** | **38** | **33** | **0** | **26** | **2** | **99** |
+| **总计** | **43** | **33** | **0** | **26** | **2** | **104** |
 
-按[论文登记](../catalog/papers.json)中的稳定 ID 归类。Zen 的两组图只算一篇。Sivak 在控制方向登记，对照文件在纠错方向。累计达标范围沿用[已公开的逐篇成果](../../../README.md#仿真复现进展)。有历史运行的 93 篇共 [**801 条记录**](../catalog/runs.json)，包括基线、诊断与离线重算。缺少条件的 26 篇中，23 篇已做过这些工作，3 篇还没有运行记录。缺少可比仿真目标的条目注明具体范围，不要求搭建硬件。
+按[论文登记](../catalog/papers.json)中的稳定 ID 归类。Zen 的两组图只算一篇。Sivak 在控制方向登记，对照文件在纠错方向。累计达标范围沿用[已公开的逐篇成果](../../../README.md#仿真复现进展)。有历史运行的 98 篇共 [**806 条记录**](../catalog/runs.json)，包括基线、诊断与离线重算。缺少条件的 26 篇中，23 篇已做过这些工作，3 篇还没有运行记录。缺少可比仿真目标的条目注明具体范围，不要求搭建硬件。
 
 每篇的链接指向原文对照或论文来源。原条件、容差、数据和代码版本见各篇记录。[12 月 17 日批次明细](REPRODUCTION_20261217.md)与[按偏差查经验](REPRODUCTION_DIAGNOSIS.md#按偏差找案例)可分别查本批变化与排查方法。
 
-## 完整复现（38 篇）
+## 完整复现（43 篇）
 
 | 论文与来源 | 已有结果与剩余问题 |
 |---|---|
@@ -70,6 +72,11 @@
 | [Dür、Vidal 与 Cirac，三比特不等价纠缠](../directions/control/DUER_VIDAL_CIRAC_GHZ_W_COMPARISON.md) | 完整复现。GHZ/W 3-tangle 为 1/0；W 约化双比特并发度 2/3、$\overline{C^2}=4/9$；20 组随机 GHZ/W 类 SLOCC 转换全符；$N=3..7$ 时 $W_N$ 并发度 $2/N$ 与 $\overline{C^2}=4/N^2$ 误差 <10⁻¹⁵。 [判据](../directions/control/results/duer-vidal-cirac-ghz-w-20261220/protocol.md) · [逐项差值](../directions/control/results/duer-vidal-cirac-ghz-w-20261220/comparison.csv) · [复跑](../directions/control/results/duer-vidal-cirac-ghz-w-20261220/run.json) |
 | [Raussendorf、Browne 与 Briegel，簇态单向量子计算](../directions/control/RAUSSENDORF_CLUSTER_QC_COMPARISON.md) | 完整复现。1D/2D 簇态稳定子误差 <10⁻¹⁵；12 组随机输入/欧拉角/测量结果下任意 SU(2) 旋转与 Hadamard 门保真度均为 1.0；4 比特链中间比特测量后剩余并发度为 1。 [判据](../directions/control/results/raussendorf-cluster-qc-20261220/protocol.md) · [逐项差值](../directions/control/results/raussendorf-cluster-qc-20261220/comparison.csv) · [复跑](../directions/control/results/raussendorf-cluster-qc-20261220/run.json) |
 | [Dennis、Kitaev、Landahl 与 Preskill，拓扑量子存储](../directions/qec/DENNIS_TOPOLOGICAL_MEMORY_COMPARISON.md) | 完整复现。$L=2..7$ 环面/平面码参数与对易性全符；$L=3$ 穷举 $2^{18}$ 个错误模式，最优解码成功率处处 ≥ 最小重量解码（$p=0.02$ 时 0.9911 vs 0.8881）；完美 syndrome 散列界 $p_c=0.11002786$（原文约 11%）。 [判据](../directions/qec/results/dennis-topological-memory-20261220/protocol.md) · [逐项差值](../directions/qec/results/dennis-topological-memory-20261220/comparison.csv) · [复跑](../directions/qec/results/dennis-topological-memory-20261220/run.json) |
+| [Hofmann 等，连续变量传态转移算符](../directions/control/HOFMANN_TRANSFER_OPERATOR_COMPARISON.md) | 完整复现。式 (13) 相干态表示与式 (7) Fock 求和差 1.55×10⁻⁵，式 (18) 八端口基矢（除全局相位外）差 2.8×10⁻¹⁷；$q=0..0.9$ 相干态保真度与 $(1+q)/2$ 差 <10⁻¹⁵。 [判据](../directions/control/results/hofmann-transfer-operator-20261220/protocol.md) · [逐项差值](../directions/control/results/hofmann-transfer-operator-20261220/comparison.csv) · [复跑](../directions/control/results/hofmann-transfer-operator-20261220/run.json) |
+| [Browne 等，线性光学驱动非高斯态高斯化](../directions/control/BROWNE_GAUSSIFICATION_COMPARISON.md) | 完整复现。$\lambda=0.5$ 时 $i=1,2,3$ 总成功概率 0.8100/0.6510/0.5127，保真度 0.9728/0.9893/0.9963；16 步后与 $\lambda^n$ 差 ≤7.4×10⁻⁵；二维初态一步消去奇次项，与 $\hat Q(\Gamma)$ 差 1.15×10⁻⁵。 [判据](../directions/control/results/browne-gaussification-20261220/protocol.md) · [逐项差值](../directions/control/results/browne-gaussification-20261220/comparison.csv) · [复跑](../directions/control/results/browne-gaussification-20261220/run.json) |
+| [Fiurášek，高斯完全正映射与蒸馏](../directions/control/FIURASEK_GAUSSIAN_CP_MAPS_COMPARISON.md) | 完整复现。式 (7) Schur 补与 Wigner 精度矩阵积分差 6.7×10⁻¹⁶；2 万组采样下式 (8) 条件位移协方差差 0.0036；双拷贝本地分束器+真空投影后最小 PT 辛本征值由 0.5789 升至 0.7087（纠缠不增）。 [判据](../directions/control/results/fiurasek-gaussian-cp-maps-20261220/protocol.md) · [逐项差值](../directions/control/results/fiurasek-gaussian-cp-maps-20261220/comparison.csv) · [复跑](../directions/control/results/fiurasek-gaussian-cp-maps-20261220/run.json) |
+| [Volya 与 Zelevinsky，开放多体系统超辐射相变](../directions/control/VOLYA_ZELEVINSKY_SUPERRADIANCE_COMPARISON.md) | 完整复现。双自旋模型在 $\gamma=2\alpha$ 处出现 Exceptional Point，强衰减下宽度分离至 99.9900/0.0100；$N=4,\Omega=8$ 多体模型宽度求和定则误差 ≤2.8×10⁻¹³，35/35 快慢态分离。 [判据](../directions/control/results/volya-zelevinsky-superradiance-20261220/protocol.md) · [逐项差值](../directions/control/results/volya-zelevinsky-superradiance-20261220/comparison.csv) · [复跑](../directions/control/results/volya-zelevinsky-superradiance-20261220/run.json) |
+| [Kitaev，量子线未配对 Majorana 费米子](../directions/control/KITAEV_MAJORANA_WIRE_COMPARISON.md) | 完整复现。Majorana 数 $\pm1$ 与相界 $2|w|=|\mu|$ 全符；拓扑点零模本征矢与式 (14) 波形重叠 1−1.3×10⁻¹⁵；有限链劈裂指数长度拟合 0.9826 对解析值 0.9102（差 8.0%）；$w=\Delta,\mu=0$ 精确零模存在。 [判据](../directions/control/results/kitaev-majorana-wire-20261220/protocol.md) · [逐项差值](../directions/control/results/kitaev-majorana-wire-20261220/comparison.csv) · [复跑](../directions/control/results/kitaev-majorana-wire-20261220/run.json) |
 | [Shor 与 Smolin，分块纯化](../directions/qec/SHOR_CHART_COMPARISON.md) | 完整复现（含推断设置，作者未确认）。表 I 的 16 种输入均吻合。表 II 用步长 0.000060 扫描、遇半取偶，14 个印数全部吻合。图 3 按 0.0001 取点，202 个实线正产率节点和 832 个图形位置均符合。k=5 的连续阈值为 0.809643912，原文 0.8096，差 +0.000043912。表和图分别推断，作者的工作簿和制表程序未取得。连续根按原 ±0.00005 通过 9/14，同横坐标产率按半线宽通过 609/832。 [阈值原始差值](../directions/qec/results/shor-chart-20261219/comparison.csv) · [显示值](../directions/qec/results/shor-chart-20261219/display.csv) · [复跑](../directions/qec/results/shor-chart-20261219/run.json) |
 
 ## 部分复现（33 篇）

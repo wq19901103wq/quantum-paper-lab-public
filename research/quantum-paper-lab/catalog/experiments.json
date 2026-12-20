@@ -5017,6 +5017,41 @@
       "environment": ".venv",
       "script": "scripts/dennis_topological_memory.py",
       "scope": "核对式 (4)–(5) 环面/平面码参数（$n=2L^2,k=2,d=L$ 与 $n=L^2+(L-1)^2,k=1,d=L$）及稳定子对易性；在 $L=3$ 环面码上穷举全部 $2^{18}=262144$ 个错误模式，比较最小重量解码与最优（最大似然同调类）解码成功率；核对完美 syndrome 下独立 $X/Z$ 噪声散列界 $h_2(p_c)=1/2$。"
+    },
+    {
+      "id": "control-hofmann-transfer-operator",
+      "direction": "control",
+      "environment": ".venv",
+      "script": "scripts/hofmann_transfer_operator.py",
+      "scope": "复算式 (7) Fock 基转移算符、式 (13) 相干态积分表示（64x64 Gauss–Hermite 积分对照）、式 (18) 八端口零差有效测量基，以及式 (10) 相干态平均保真度与测量信息（$\\beta$ 的经典 Fisher 信息）随压缩参数 $q$ 的消长。"
+    },
+    {
+      "id": "control-browne-gaussification",
+      "direction": "control",
+      "environment": ".venv",
+      "script": "scripts/browne_gaussification.py",
+      "scope": "复算初态 $|0,0\\rangle+\\lambda|1,1\\rangle$ 在迭代 $i=1,2,3$ 步后的总成功概率与对目标双模压缩真空（$q=\\lambda$）的保真度（图 2–3）、比值 $\\alpha_{1,1}/\\alpha_{0,0}=\\lambda$ 不变性与向 $\\lambda^n$ 的收敛（式 12–18），以及一般二维初态一步消去奇次项并收敛于 $\\hat Q(\\Gamma)|0,0\\rangle$（式 23、40）。"
+    },
+    {
+      "id": "control-fiurasek-gaussian-cp-maps",
+      "direction": "control",
+      "environment": ".venv",
+      "script": "scripts/fiurasek_gaussian_cp_maps.py",
+      "scope": "复算式 (7) 输出协方差矩阵（与 Wigner 精度矩阵直接积分对照）、式 (8) 条件位移矢量的统计协方差，以及式 (11)–(13) 双拷贝最优高斯蒸馏协议（本地辛变换 + 单模真空投影）不能增加对数负性。"
+    },
+    {
+      "id": "control-kitaev-majorana-wire",
+      "direction": "control",
+      "environment": ".venv",
+      "script": "scripts/kitaev_majorana_wire.py",
+      "scope": "复算平庸相（$2|w|<|\\mu|$，Majorana 数 $+1$）与拓扑相（$2w>|\\mu|,\\Delta\\ne0$，Majorana 数 $-1$）的能隙与端点零模；验证式 (14) 零模波函数 $x_\\pm^j-x_-^j$ 与数值本征矢的重叠，以及式 (15) 有限链基态劈裂随链长 $L$ 的指数衰减长度 $l_0$；核对 $w=\\Delta>0,\\mu=0$ 特殊点的精确零模。"
+    },
+    {
+      "id": "control-volya-zelevinsky-superradiance",
+      "direction": "control",
+      "environment": ".venv",
+      "script": "scripts/volya_zelevinsky_superradiance.py",
+      "scope": "复算双自旋模型在 $\\gamma=2\\alpha$ 处的 Exceptional Point：弱衰减下两宽度相等、强衰减下实部兼并且宽度分离为 $\\Gamma_+\\to\\gamma,\\Gamma_-\\to0$；并在 70 维多体模型上核对宽度求和定则 $\\sum_j\\Gamma_j=35\\gamma$（式 19）与强衰减下的快/慢态分离（式 22）。"
     }
   ]
 }

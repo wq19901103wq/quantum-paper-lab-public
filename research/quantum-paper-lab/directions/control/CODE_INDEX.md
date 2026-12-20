@@ -2263,6 +2263,26 @@ Vacuum overlap is analytic, so omitted tails decay as omega^-4.
 
 
 
+## [browne_gaussification.py](scripts/browne_gaussification.py)
+
+Browne, Eisert, Scheel & Plenio, PRA 67, 062320 (2003): driving non-Gaussian to Gaussian states.
+
+### `step_schmidt(alpha, n_max=40)`
+
+Eq. (6): alpha_n' = 2^{-n} sum_{r=0}^n binom(n,r) alpha_r alpha_{n-r}.
+
+### `fidelity_with_tmsv(alpha, lam)`
+
+Overlap squared of the normalized Schmidt state with TMSV of parameter lam.
+
+### `step_general(A)`
+
+Eq. (23): 2D recurrence on a truncated (M x N) Fock grid.
+
+### `run(output, plot=False)`
+
+
+
 ## [christandl_arbitrary_transfer.py](scripts/christandl_arbitrary_transfer.py)
 
 Christandl et al., PRA 71, 032312 (2005): perfect transfer of arbitrary states in spin networks.
@@ -5104,6 +5124,26 @@ Logarithmic negativity E_N = max(0, -ln(nu_tilde_-)) in units where vacuum CM = 
 
 
 
+## [fiurasek_gaussian_cp_maps.py](scripts/fiurasek_gaussian_cp_maps.py)
+
+Furasek, PRL 89, 137904 (2002): Gaussian transformations and distillation of Gaussian states.
+
+### `schur_output_cm(Gamma_chi, Gamma_in)`
+
+Eq. (7): Gamma_out = B - C^T (A + R Gamma_in R)^{-1} C, with vacuum CM = 1/2.
+
+### `sympl_min_eig(Gamma)`
+
+
+
+### `tmsv_cm(r)`
+
+
+
+### `run(output, plot=False)`
+
+
+
 ## [fujii_background.py](scripts/fujii_background.py)
 
 Fig.14 background coefficient diagnosis; Python 3.11 standard library.
@@ -6382,6 +6422,34 @@ Known-model filter driven only by recorded observations and own actions.
 
 
 
+## [hofmann_transfer_operator.py](scripts/hofmann_transfer_operator.py)
+
+Hofmann, Ide, Kobayashi & Furusawa, PRA 62, 062304 (2000): fidelity and information in CV teleportation.
+
+### `displacement(beta, n_max=28)`
+
+D_{m,n}(beta) in Hofmann's convention [x,y]=i/2 (vacuum variance 1/4), Eq. (2).
+
+### `transfer_operator(beta, q, n_max=28)`
+
+Eq. (7): T(beta) = sqrt((1-q^2)/pi) sum_n q^n D(beta)|n><n|D(-beta).
+
+### `coherent_amplitudes(alpha, n_max=28)`
+
+
+
+### `avg_fidelity_coherent(q, alpha=0.5 + 0.3j, n_grid=32, beta_max=6.0)`
+
+Eq. (10): F_av = integral d^2 beta |<psi_A|T(beta)|psi_A>|^2 via Gauss-Hermite quadrature.
+
+### `main()`
+
+
+
+### `run(output, plot=False)`
+
+
+
 ## [jaworowski_lattices.py](scripts/jaworowski_lattices.py)
 
 Near-field Bloch bands for section II.2 of arXiv:2504.17014v2.
@@ -6501,6 +6569,30 @@ predictions. Run each task/label in a fresh process, as in the upstream CLI.
 
 
 ### `generate_group.capture_experiment(exp)`
+
+
+
+## [kitaev_majorana_wire.py](scripts/kitaev_majorana_wire.py)
+
+Kitaev, Physics-Uspekhi 44, 131 (2001): unpaired Majorana fermions in quantum wires.
+
+### `majorana_matrix(L, w, mu, delta)`
+
+Real antisymmetric 2L x 2L matrix A in H = (i/4) sum A_lm c_l c_m (Eqs. 3, 5, 6).
+
+### `single_particle_energies(L, w, mu, delta)`
+
+
+
+### `x_pm(w, mu, delta)`
+
+Eq. (14): x_pm = (-mu +- sqrt(mu^2 - 4w^2 + 4 Delta^2)) / (2(w + Delta)).
+
+### `pfaffian_4x4(B)`
+
+
+
+### `run(output, plot=False)`
 
 
 
@@ -13355,6 +13447,30 @@ Eq. (51): rho = a d |Phi+><Phi+| + b F + c I parameterized by f = d <Phi+|rho|Ph
 Eq. (52).
 
 ### `run(output, plot=False)`
+
+
+
+## [volya_zelevinsky_superradiance.py](scripts/volya_zelevinsky_superradiance.py)
+
+Volya & Zelevinsky, J. Opt. B 5, S385 (2003): transition to superradiance in an open many-body system.
+
+### `two_spin_energies(alpha, gamma)`
+
+Eq. (16): complex energies E_pm - i Gamma_pm / 2.
+
+### `manybody_hamiltonian(Omega, N_part, d_eps, gamma, V_mat)`
+
+70x70 effective Hamiltonian for N=4 fermions in Omega=8 orbitals (Eqs. 5, 17).
+
+### `build_random_two_body(Omega, V_mat)`
+
+Return helper applying Slater-Condon rules with random antisymmetrized V_{ab;cd} of unit RMS.
+
+### `run(output, plot=False)`
+
+
+
+### `run.build_H(gam)`
 
 
 

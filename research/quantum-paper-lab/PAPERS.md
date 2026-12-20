@@ -1,6 +1,6 @@
 # 逐篇实现清单
 
-共 99 篇，801 项运行记录（含本地模拟与分析）；完整复现 38 篇。
+共 104 篇，806 项运行记录（含本地模拟与分析）；完整复现 43 篇。
 
 查跨方向的论文、方法和原文，可打开 [AI × 量子计算逐篇书目](docs/AI_QUANTUM_PAPERS.md)。本表按实现登记统计。
 
@@ -12,7 +12,7 @@
 | --- | ---: | --- |
 | [原子重排](directions/rearrangement/PAPERS.md) | 10 | 92 项运行记录；完整复现 0 篇 |
 | [成像、光镊生成与读出](directions/imaging-readout/PAPERS.md) | 7 | 48 项运行记录；完整复现 0 篇 |
-| [实验控制与自动优化](directions/control/PAPERS.md) | 51 | 284 项运行记录；完整复现 26 篇 |
+| [实验控制与自动优化](directions/control/PAPERS.md) | 56 | 289 项运行记录；完整复现 31 篇 |
 | [纠错与神经解码](directions/qec/PAPERS.md) | 29 | 364 项运行记录；完整复现 12 篇 |
 | [编译与调度](directions/compilation/PAPERS.md) | 2 | 13 项运行记录；完整复现 0 篇 |
 
@@ -23,7 +23,7 @@
 - 参考实现已运行：36 篇。
 - 尚缺实现条件：3 篇。
 - 背景与综述：2 篇。
-- 论文复现已核对：38 篇。
+- 论文复现已核对：43 篇。
 
 ## 运行与分析记录
 
@@ -828,3 +828,8 @@
 - [Three qubits can be entangled in two inequivalent ways 的主要定量结果能复现吗？](directions/control/results/duer-vidal-cirac-ghz-w-20261220/metrics.json)：完整复现。GHZ/W 3-tangle 为 1.0/0.0，W 约化双比特并发度 2/3 与平均 C^2=4/9 精确成立；20 组随机 GHZ 类与 W 类态 SLOCC 转换全部通过；N=3..7 时 W_N 并发度 2/N 与平均 C^2=4/N^2 误差 <1e-15。 限制：纯态 SLOCC 分类与解析纠缠度量；未涉及混态蒸馏。
 - [Measurement-based quantum computation on cluster states 的主要定量结果能复现吗？](directions/control/results/raussendorf-cluster-qc-20261220/metrics.json)：完整复现。1D 2-5 链与 2D 2x2/3x3 网格稳定子误差 <1e-15；12 组随机输入/欧拉角/测量结果下任意 SU(2) 旋转与 Hadamard 门保真度均为 1.0（副产物公式精确）；4 比特链中间比特 Z 测量后剩余双比特并发度为 1。 限制：理想无噪声簇态与投影测量；未模拟有限温制备或退相干噪声。
 - [Topological quantum memory 的主要定量结果能复现吗？](directions/qec/results/dennis-topological-memory-20261220/metrics.json)：完整复现。L=2..7 环面/平面码参数与稳定子对易性全部吻合；L=3 穷举 262144 个错误模式，最优解码成功率在所有误差率下均 >= 最小重量解码（p=0.02 时 0.9911 vs 0.8881，p=0.11 时 0.7363 vs 0.5436）；散列界 p_c=0.11002786 吻合原文约 11%。 限制：噪声 syndrome 的三维 Z2 规范场蒙特卡洛未重跑；仅精确枚举小尺寸 L=3 环面码并核对解析阈值界。
+- [Fidelity and information in the quantum teleportation of continuous variables 的主要定量结果能复现吗？](directions/control/results/hofmann-transfer-operator-20261220/metrics.json)：完整复现。式 (13) 相干态积分与式 (7) Fock 求和最大差 1.55e-5（截断误差量级），式 (18) 八端口基矢（除全局相位外）差 2.8e-17；q=0, 0.3, 0.5, 0.7, 0.9 时相干态平均保真度与 (1+q)/2 差 <1e-15。 限制：式 (13) 与式 (18) 的相干态截断 n_max=24；平均保真度经等价的特征函数 BK 积分精确求值。
+- [Driving non-Gaussian to Gaussian states with linear optics 的主要定量结果能复现吗？](directions/control/results/browne-gaussification-20261220/metrics.json)：完整复现。lambda=0.5 时 i=1,2,3 成功概率为 0.8100/0.6510/0.5127（原文 >0.5），保真度为 0.9728/0.9893/0.9963；lambda=0.2/0.5/0.8 经 16 步后系数与 lambda^n 最大差 <=7.4e-5；一般二维态奇次项一步归零，15 步后与 Q(Gamma) 差 1.15e-5。 限制：Schmidt 截断 n_max=40，二维网格 7x7；递推收敛为高阶误差按 2^{-(m+n)/2} 衰减。
+- [Gaussian transformations and distillation of entangled Gaussian states 的主要定量结果能复现吗？](directions/control/results/fiurasek-gaussian-cp-maps-20261220/metrics.json)：完整复现。Schur 补式 (7) 与 Wigner 精度矩阵直接积分最大差 6.7e-16；20,000 组 Bell 测量采样下条件位移协方差差 0.0036；双拷贝本地 50:50 分束器+真空投影后最小 PT 辛本征值由 0.5789 升至 0.7087（纠缠不增）。 限制：以对称损耗 TMSV 验证双拷贝高斯协议的无增益结构；未枚举所有本地辛变换。
+- [Unpaired Majorana fermions in quantum wires 的主要定量结果能复现吗？](directions/control/results/kitaev-majorana-wire-20261220/metrics.json)：完整复现。拓扑点 w=1, mu=0.5, Delta=0.8 的零模本征矢与式 (14) 解析波形重叠达 1-1.3e-15；l0 解析值 0.9102 与数值拟合 0.9826 相对差 8.0%（复根干涉修正）；w=Delta=1, mu=0 时精确零模存在，平庸相无零模。 限制：自由费米子二次型精确对角化；复根情形下有限链劈裂含振荡修正，l0 拟合容差取 10%。
+- [Exploring quantum dynamics in an open many-body system: Transition to superradiance 的主要定量结果能复现吗？](directions/control/results/volya-zelevinsky-superradiance-20261220/metrics.json)：完整复现。双自旋模型在 gamma<2 时宽度差 <1e-12，gamma>2 时实部兼并且 gamma=100 时宽度比 99.99:0.01；N=4, Omega=8 多体模型在 gamma=0.05..10 下宽度求和定则误差 <=2.8e-13，强衰减下 35 个态宽度趋近 gamma、35 个态趋近 0。 限制：随机二体相互作用采用一组固定种子（20261220）的厄米矩阵；未逐点复画图 6–7 的系综平均曲线。

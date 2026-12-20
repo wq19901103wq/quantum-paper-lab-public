@@ -9484,6 +9484,65 @@
         "noise-qec",
         "reproduction-methods"
       ]
+    },
+    {
+      "id": "hofmann-transfer-operator-comparison",
+      "path": "directions/control/HOFMANN_TRANSFER_OPERATOR_COMPARISON.md",
+      "title": "Hofmann 等：Fidelity and information in the quantum teleportation of continuous variables 对照",
+      "category": "implementation",
+      "summary": "完整复现。式 (13) 相干态积分与式 (7) Fock 求和最大差 1.55e-5（截断误差量级），式 (18) 八端口基矢（除全局相位外）差 2.8e-17；q=0, 0.3, 0.5, 0.7, 0.9 时相干态平均保真度与 (1+q)/2 差 <1e-15。",
+      "topic_ids": [
+        "quantum-squeezing",
+        "quantum-networks",
+        "reproduction-methods"
+      ]
+    },
+    {
+      "id": "browne-gaussification-comparison",
+      "path": "directions/control/BROWNE_GAUSSIFICATION_COMPARISON.md",
+      "title": "Browne 等：Driving non-Gaussian to Gaussian states with linear optics 对照",
+      "category": "implementation",
+      "summary": "完整复现。lambda=0.5 时 i=1,2,3 成功概率为 0.8100/0.6510/0.5127（原文 >0.5），保真度为 0.9728/0.9893/0.9963；lambda=0.2/0.5/0.8 经 16 步后系数与 lambda^n 最大差 <=7.4e-5；一般二维态奇次项一步归零，15 步后与 Q(Gamma) 差 1.15e-5。",
+      "topic_ids": [
+        "quantum-squeezing",
+        "quantum-networks",
+        "reproduction-methods"
+      ]
+    },
+    {
+      "id": "fiurasek-gaussian-cp-maps-comparison",
+      "path": "directions/control/FIURASEK_GAUSSIAN_CP_MAPS_COMPARISON.md",
+      "title": "Furasek 等：Gaussian transformations and distillation of entangled Gaussian states 对照",
+      "category": "implementation",
+      "summary": "完整复现。Schur 补式 (7) 与 Wigner 精度矩阵直接积分最大差 6.7e-16；20,000 组 Bell 测量采样下条件位移协方差差 0.0036；双拷贝本地 50:50 分束器+真空投影后最小 PT 辛本征值由 0.5789 升至 0.7087（纠缠不增）。",
+      "topic_ids": [
+        "quantum-squeezing",
+        "quantum-networks",
+        "reproduction-methods"
+      ]
+    },
+    {
+      "id": "kitaev-majorana-wire-comparison",
+      "path": "directions/control/KITAEV_MAJORANA_WIRE_COMPARISON.md",
+      "title": "Kitaev 等：Unpaired Majorana fermions in quantum wires 对照",
+      "category": "implementation",
+      "summary": "完整复现。拓扑点 w=1, mu=0.5, Delta=0.8 的零模本征矢与式 (14) 解析波形重叠达 1-1.3e-15；l0 解析值 0.9102 与数值拟合 0.9826 相对差 8.0%（复根干涉修正）；w=Delta=1, mu=0 时精确零模存在，平庸相无零模。",
+      "topic_ids": [
+        "quantum-networks",
+        "noise-qec",
+        "reproduction-methods"
+      ]
+    },
+    {
+      "id": "volya-zelevinsky-superradiance-comparison",
+      "path": "directions/control/VOLYA_ZELEVINSKY_SUPERRADIANCE_COMPARISON.md",
+      "title": "Volya 等：Exploring quantum dynamics in an open many-body system: Transition to superradiance 对照",
+      "category": "implementation",
+      "summary": "完整复现。双自旋模型在 gamma<2 时宽度差 <1e-12，gamma>2 时实部兼并且 gamma=100 时宽度比 99.99:0.01；N=4, Omega=8 多体模型在 gamma=0.05..10 下宽度求和定则误差 <=2.8e-13，强衰减下 35 个态宽度趋近 gamma、35 个态趋近 0。",
+      "topic_ids": [
+        "quantum-networks",
+        "reproduction-methods"
+      ]
     }
   ],
   "search_goal_groups": [
@@ -13717,7 +13776,8 @@
         "klz-thresholds-comparison",
         "gkp-codewords-comparison",
         "glancy-knill-gkp-comparison",
-        "dennis-topological-memory-comparison"
+        "dennis-topological-memory-comparison",
+        "kitaev-majorana-wire-comparison"
       ],
       "relations": [
         {
@@ -17240,7 +17300,12 @@
         "wootters-eof-comparison",
         "duer-vidal-cirac-ghz-w-comparison",
         "raussendorf-cluster-qc-comparison",
-        "dennis-topological-memory-comparison"
+        "dennis-topological-memory-comparison",
+        "hofmann-transfer-operator-comparison",
+        "browne-gaussification-comparison",
+        "fiurasek-gaussian-cp-maps-comparison",
+        "kitaev-majorana-wire-comparison",
+        "volya-zelevinsky-superradiance-comparison"
       ],
       "relations": [
         {
@@ -23205,7 +23270,12 @@
         "osborne-nielsen-ising-entanglement-comparison",
         "wootters-eof-comparison",
         "duer-vidal-cirac-ghz-w-comparison",
-        "raussendorf-cluster-qc-comparison"
+        "raussendorf-cluster-qc-comparison",
+        "hofmann-transfer-operator-comparison",
+        "browne-gaussification-comparison",
+        "fiurasek-gaussian-cp-maps-comparison",
+        "kitaev-majorana-wire-comparison",
+        "volya-zelevinsky-superradiance-comparison"
       ],
       "relations": [
         {
@@ -24309,7 +24379,10 @@
         "wolf-gaussian-eof-comparison",
         "adesso-multipartite-cv-entanglement-comparison",
         "simon-peres-horodecki-cv-comparison",
-        "vidal-werner-negativity-comparison"
+        "vidal-werner-negativity-comparison",
+        "hofmann-transfer-operator-comparison",
+        "browne-gaussification-comparison",
+        "fiurasek-gaussian-cp-maps-comparison"
       ],
       "relations": [
         {

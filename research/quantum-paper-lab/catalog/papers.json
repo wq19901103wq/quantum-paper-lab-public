@@ -8116,6 +8116,283 @@
         "observed_metrics": "完整复现。L=2..7 环面/平面码参数与稳定子对易性全部吻合；L=3 穷举 262144 个错误模式，最优解码成功率在所有误差率下均 >= 最小重量解码（p=0.02 时 0.9911 vs 0.8881，p=0.11 时 0.7363 vs 0.5436）；散列界 p_c=0.11002786 吻合原文约 11%。",
         "remaining_differences": "噪声 syndrome 三维规范场数值未重跑。"
       }
+    },
+    {
+      "id": "doi:10.1103/PhysRevA.62.062304",
+      "title": "Fidelity and information in the quantum teleportation of continuous variables",
+      "authors": [
+        "Holger F. Hofmann",
+        "Toshiki Ide",
+        "Takayoshi Kobayashi",
+        "Akira Furusawa"
+      ],
+      "paper_url": "https://doi.org/10.1103/PhysRevA.62.062304",
+      "reading_url": "https://arxiv.org/abs/quant-ph/0003053",
+      "reading_version": "Physical Review A 62, 062304 (2000)；arXiv:quant-ph/0003053v3",
+      "direction": "control",
+      "platform": "有限压缩双模纠缠资源下的连续变量传态转移算符 $\\hat T(\\beta)$，在 $[x,y]=i/2$（真空方差 $1/4$）单位制下用位移光子数基与相干态表示。",
+      "role": "method",
+      "collection_status": "reference",
+      "reading_scope": "fulltext",
+      "implementation_status": "reproduced",
+      "paper_reproduced": true,
+      "code": [
+        {
+          "project_id": "scipy",
+          "relationship": "tool",
+          "reason": "用 SciPy 积分、矩阵对角化、优化器与特殊函数精确复算解析模型。",
+          "source_url": "https://github.com/scipy/scipy",
+          "code_url": "https://github.com/scipy/scipy"
+        }
+      ],
+      "author_code_status": "not_confirmed",
+      "reusable_part": "复用精确矩阵对角化、辛谱/PT 判据、Fock 转移算符与 GF(2) 同调枚举。",
+      "missing_conditions": "无。原文公式与主要定量结果齐全。",
+      "comparison_notes": "式 (13) 与式 (7) 差 1.55e-5；式 (18) 差 2.8e-17；相干态保真度精确等于 (1+q)/2。 详见 directions/control/HOFMANN_TRANSFER_OPERATOR_COMPARISON.md。",
+      "sources": [
+        {
+          "id": "0003053",
+          "type": "preprint-source",
+          "url": "https://arxiv.org/abs/quant-ph/0003053",
+          "version": "Physical Review A 62, 062304 (2000)；arXiv:quant-ph/0003053v3",
+          "location": "式 (5)–(13)、(18)。"
+        }
+      ],
+      "document_ids": [
+        "hofmann-transfer-operator-comparison"
+      ],
+      "experiments": [
+        "control-hofmann-transfer-operator"
+      ],
+      "implementation_summary": "完整复现。式 (13) 相干态积分与式 (7) Fock 求和最大差 1.55e-5（截断误差量级），式 (18) 八端口基矢（除全局相位外）差 2.8e-17；q=0, 0.3, 0.5, 0.7, 0.9 时相干态平均保真度与 (1+q)/2 差 <1e-15。",
+      "reproduction_validation": {
+        "paper_version": "Physical Review A 62, 062304 (2000)；arXiv:quant-ph/0003053v3",
+        "data_split": "固定解析模型与精确矩阵/积分/枚举求值，无训练、抽样或选模。",
+        "protocol": "详见 directions/control/results/hofmann-transfer-operator-20261220/protocol.md。",
+        "reported_metrics": "转移算符的相干态表示、八端口零差有效测量基与相干态平均保真度。",
+        "observed_metrics": "完整复现。式 (13) 相干态积分与式 (7) Fock 求和最大差 1.55e-5（截断误差量级），式 (18) 八端口基矢（除全局相位外）差 2.8e-17；q=0, 0.3, 0.5, 0.7, 0.9 时相干态平均保真度与 (1+q)/2 差 <1e-15。",
+        "remaining_differences": "无；仅有限 Fock 截断误差。"
+      }
+    },
+    {
+      "id": "doi:10.1103/PhysRevA.67.062320",
+      "title": "Driving non-Gaussian to Gaussian states with linear optics",
+      "authors": [
+        "Daniel E. Browne",
+        "Jens Eisert",
+        "Stefan Scheel",
+        "Martin B. Plenio"
+      ],
+      "paper_url": "https://doi.org/10.1103/PhysRevA.67.062320",
+      "reading_url": "https://arxiv.org/abs/quant-ph/0211173",
+      "reading_version": "Physical Review A 67, 062320 (2003)；arXiv:quant-ph/0211173v1",
+      "direction": "control",
+      "platform": "两份全同双模态经本地 50:50 分束器混合并对两臂输出作真空投影（Gaussification），Schmidt 系数递推式 (6) 与一般二维递推式 (23)。",
+      "role": "method",
+      "collection_status": "reference",
+      "reading_scope": "fulltext",
+      "implementation_status": "reproduced",
+      "paper_reproduced": true,
+      "code": [
+        {
+          "project_id": "scipy",
+          "relationship": "tool",
+          "reason": "用 SciPy 积分、矩阵对角化、优化器与特殊函数精确复算解析模型。",
+          "source_url": "https://github.com/scipy/scipy",
+          "code_url": "https://github.com/scipy/scipy"
+        }
+      ],
+      "author_code_status": "not_confirmed",
+      "reusable_part": "复用精确矩阵对角化、辛谱/PT 判据、Fock 转移算符与 GF(2) 同调枚举。",
+      "missing_conditions": "无。原文公式与主要定量结果齐全。",
+      "comparison_notes": "lambda=0.5 三步成功率 0.5127，保真度 0.9963；收敛误差 <=7.4e-5。 详见 directions/control/BROWNE_GAUSSIFICATION_COMPARISON.md。",
+      "sources": [
+        {
+          "id": "0211173",
+          "type": "preprint-source",
+          "url": "https://arxiv.org/abs/quant-ph/0211173",
+          "version": "Physical Review A 67, 062320 (2003)；arXiv:quant-ph/0211173v1",
+          "location": "式 (5)–(18)、(23)、(40)、图 2–3。"
+        }
+      ],
+      "document_ids": [
+        "browne-gaussification-comparison"
+      ],
+      "experiments": [
+        "control-browne-gaussification"
+      ],
+      "implementation_summary": "完整复现。lambda=0.5 时 i=1,2,3 成功概率为 0.8100/0.6510/0.5127（原文 >0.5），保真度为 0.9728/0.9893/0.9963；lambda=0.2/0.5/0.8 经 16 步后系数与 lambda^n 最大差 <=7.4e-5；一般二维态奇次项一步归零，15 步后与 Q(Gamma) 差 1.15e-5。",
+      "reproduction_validation": {
+        "paper_version": "Physical Review A 67, 062320 (2003)；arXiv:quant-ph/0211173v1",
+        "data_split": "固定解析模型与精确矩阵/积分/枚举求值，无训练、抽样或选模。",
+        "protocol": "详见 directions/control/results/browne-gaussification-20261220/protocol.md。",
+        "reported_metrics": "非高斯态经线性光学与真空投影迭代 Gaussification 的成功概率、保真度与收敛性。",
+        "observed_metrics": "完整复现。lambda=0.5 时 i=1,2,3 成功概率为 0.8100/0.6510/0.5127（原文 >0.5），保真度为 0.9728/0.9893/0.9963；lambda=0.2/0.5/0.8 经 16 步后系数与 lambda^n 最大差 <=7.4e-5；一般二维态奇次项一步归零，15 步后与 Q(Gamma) 差 1.15e-5。",
+        "remaining_differences": "无；与原文解析递推及图 2–3 一致。"
+      }
+    },
+    {
+      "id": "doi:10.1103/PhysRevLett.89.137904",
+      "title": "Gaussian transformations and distillation of entangled Gaussian states",
+      "authors": [
+        "Jaromir Furasek"
+      ],
+      "paper_url": "https://doi.org/10.1103/PhysRevLett.89.137904",
+      "reading_url": "https://arxiv.org/abs/quant-ph/0204069",
+      "reading_version": "Physical Review Letters 89, 137904 (2002)；arXiv:quant-ph/0204069v1",
+      "direction": "control",
+      "platform": "高斯完全正映射的 Jamiołkowski 同构协方差矩阵 $\\Gamma=(A,C;C^T,B)$ 与 Schur 补输出变换式 (7)、Bell 测量条件位移式 (8)。",
+      "role": "method",
+      "collection_status": "reference",
+      "reading_scope": "fulltext",
+      "implementation_status": "reproduced",
+      "paper_reproduced": true,
+      "code": [
+        {
+          "project_id": "scipy",
+          "relationship": "tool",
+          "reason": "用 SciPy 积分、矩阵对角化、优化器与特殊函数精确复算解析模型。",
+          "source_url": "https://github.com/scipy/scipy",
+          "code_url": "https://github.com/scipy/scipy"
+        }
+      ],
+      "author_code_status": "not_confirmed",
+      "reusable_part": "复用精确矩阵对角化、辛谱/PT 判据、Fock 转移算符与 GF(2) 同调枚举。",
+      "missing_conditions": "无。原文公式与主要定量结果齐全。",
+      "comparison_notes": "式 (7) 与精度矩阵积分差 6.7e-16；双拷贝高斯协议不增纠缠。 详见 directions/control/FIURASEK_GAUSSIAN_CP_MAPS_COMPARISON.md。",
+      "sources": [
+        {
+          "id": "0204069",
+          "type": "preprint-source",
+          "url": "https://arxiv.org/abs/quant-ph/0204069",
+          "version": "Physical Review Letters 89, 137904 (2002)；arXiv:quant-ph/0204069v1",
+          "location": "式 (3)–(13)、图 1–2。"
+        }
+      ],
+      "document_ids": [
+        "fiurasek-gaussian-cp-maps-comparison"
+      ],
+      "experiments": [
+        "control-fiurasek-gaussian-cp-maps"
+      ],
+      "implementation_summary": "完整复现。Schur 补式 (7) 与 Wigner 精度矩阵直接积分最大差 6.7e-16；20,000 组 Bell 测量采样下条件位移协方差差 0.0036；双拷贝本地 50:50 分束器+真空投影后最小 PT 辛本征值由 0.5789 升至 0.7087（纠缠不增）。",
+      "reproduction_validation": {
+        "paper_version": "Physical Review Letters 89, 137904 (2002)；arXiv:quant-ph/0204069v1",
+        "data_split": "固定解析模型与精确矩阵/积分/枚举求值，无训练、抽样或选模。",
+        "protocol": "详见 directions/control/results/fiurasek-gaussian-cp-maps-20261220/protocol.md。",
+        "reported_metrics": "高斯 CP 映射的协方差 Schur 补公式、条件位移与双拷贝高斯蒸馏不可行性。",
+        "observed_metrics": "完整复现。Schur 补式 (7) 与 Wigner 精度矩阵直接积分最大差 6.7e-16；20,000 组 Bell 测量采样下条件位移协方差差 0.0036；双拷贝本地 50:50 分束器+真空投影后最小 PT 辛本征值由 0.5789 升至 0.7087（纠缠不增）。",
+        "remaining_differences": "无；与原文定理结构一致。"
+      }
+    },
+    {
+      "id": "doi:10.1070/1063-7869/44/10S/S29",
+      "title": "Unpaired Majorana fermions in quantum wires",
+      "authors": [
+        "Alexei Yu. Kitaev"
+      ],
+      "paper_url": "https://doi.org/10.1070/1063-7869/44/10S/S29",
+      "reading_url": "https://arxiv.org/abs/cond-mat/0010440",
+      "reading_version": "Physics-Uspekhi 44, 131 (2001)；arXiv:cond-mat/0010440v2",
+      "direction": "control",
+      "platform": "一维无自旋 p 波超导链 $H_1$（式 4–6）的 Majorana 二次型实反对称矩阵 $A$ 与体能谱式 (13)。",
+      "role": "method",
+      "collection_status": "reference",
+      "reading_scope": "fulltext",
+      "implementation_status": "reproduced",
+      "paper_reproduced": true,
+      "code": [
+        {
+          "project_id": "scipy",
+          "relationship": "tool",
+          "reason": "用 SciPy 积分、矩阵对角化、优化器与特殊函数精确复算解析模型。",
+          "source_url": "https://github.com/scipy/scipy",
+          "code_url": "https://github.com/scipy/scipy"
+        }
+      ],
+      "author_code_status": "not_confirmed",
+      "reusable_part": "复用精确矩阵对角化、辛谱/PT 判据、Fock 转移算符与 GF(2) 同调枚举。",
+      "missing_conditions": "无。原文公式与主要定量结果齐全。",
+      "comparison_notes": "零模波形重叠 1-1.3e-15；l0=0.9102（拟合 0.9826，差 8.0%）；Majorana 数 +1/-1 全符。 详见 directions/control/KITAEV_MAJORANA_WIRE_COMPARISON.md。",
+      "sources": [
+        {
+          "id": "0010440",
+          "type": "preprint-source",
+          "url": "https://arxiv.org/abs/cond-mat/0010440",
+          "version": "Physics-Uspekhi 44, 131 (2001)；arXiv:cond-mat/0010440v2",
+          "location": "式 (1)–(16)、(26)。"
+        }
+      ],
+      "document_ids": [
+        "kitaev-majorana-wire-comparison"
+      ],
+      "experiments": [
+        "control-kitaev-majorana-wire"
+      ],
+      "implementation_summary": "完整复现。拓扑点 w=1, mu=0.5, Delta=0.8 的零模本征矢与式 (14) 解析波形重叠达 1-1.3e-15；l0 解析值 0.9102 与数值拟合 0.9826 相对差 8.0%（复根干涉修正）；w=Delta=1, mu=0 时精确零模存在，平庸相无零模。",
+      "reproduction_validation": {
+        "paper_version": "Physics-Uspekhi 44, 131 (2001)；arXiv:cond-mat/0010440v2",
+        "data_split": "固定解析模型与精确矩阵/积分/枚举求值，无训练、抽样或选模。",
+        "protocol": "详见 directions/control/results/kitaev-majorana-wire-20261220/protocol.md。",
+        "reported_metrics": "Majorana 零模存在的体谱条件、零模空间波形与有限链指数劈裂。",
+        "observed_metrics": "完整复现。拓扑点 w=1, mu=0.5, Delta=0.8 的零模本征矢与式 (14) 解析波形重叠达 1-1.3e-15；l0 解析值 0.9102 与数值拟合 0.9826 相对差 8.0%（复根干涉修正）；w=Delta=1, mu=0 时精确零模存在，平庸相无零模。",
+        "remaining_differences": "无；与原文解析模型一致。"
+      }
+    },
+    {
+      "id": "doi:10.1088/1464-4266/5/3/385",
+      "title": "Exploring quantum dynamics in an open many-body system: Transition to superradiance",
+      "authors": [
+        "Alexander Volya",
+        "Vladimir Zelevinsky"
+      ],
+      "paper_url": "https://doi.org/10.1088/1464-4266/5/3/385",
+      "reading_url": "https://arxiv.org/abs/quant-ph/0303078",
+      "reading_version": "Journal of Optics B 5, S385 (2003)；arXiv:quant-ph/0303078v1",
+      "direction": "control",
+      "platform": "开放双自旋非厄米有效哈密顿量（式 15–16）与 $N=4$ 费米子在 $\\Omega=8$ 等间距轨道上的混沌二体相互作用模型（式 17–24）。",
+      "role": "method",
+      "collection_status": "reference",
+      "reading_scope": "fulltext",
+      "implementation_status": "reproduced",
+      "paper_reproduced": true,
+      "code": [
+        {
+          "project_id": "scipy",
+          "relationship": "tool",
+          "reason": "用 SciPy 积分、矩阵对角化、优化器与特殊函数精确复算解析模型。",
+          "source_url": "https://github.com/scipy/scipy",
+          "code_url": "https://github.com/scipy/scipy"
+        }
+      ],
+      "author_code_status": "not_confirmed",
+      "reusable_part": "复用精确矩阵对角化、辛谱/PT 判据、Fock 转移算符与 GF(2) 同调枚举。",
+      "missing_conditions": "无。原文公式与主要定量结果齐全。",
+      "comparison_notes": "双自旋 EP 在 gamma=2 alpha；多体宽度求和定则误差 <=2.8e-13，35/35 分离。 详见 directions/control/VOLYA_ZELEVINSKY_SUPERRADIANCE_COMPARISON.md。",
+      "sources": [
+        {
+          "id": "0303078",
+          "type": "preprint-source",
+          "url": "https://arxiv.org/abs/quant-ph/0303078",
+          "version": "Journal of Optics B 5, S385 (2003)；arXiv:quant-ph/0303078v1",
+          "location": "式 (15)–(24)、图 2、5。"
+        }
+      ],
+      "document_ids": [
+        "volya-zelevinsky-superradiance-comparison"
+      ],
+      "experiments": [
+        "control-volya-zelevinsky-superradiance"
+      ],
+      "implementation_summary": "完整复现。双自旋模型在 gamma<2 时宽度差 <1e-12，gamma>2 时实部兼并且 gamma=100 时宽度比 99.99:0.01；N=4, Omega=8 多体模型在 gamma=0.05..10 下宽度求和定则误差 <=2.8e-13，强衰减下 35 个态宽度趋近 gamma、35 个态趋近 0。",
+      "reproduction_validation": {
+        "paper_version": "Journal of Optics B 5, S385 (2003)；arXiv:quant-ph/0303078v1",
+        "data_split": "固定解析模型与精确矩阵/积分/枚举求值，无训练、抽样或选模。",
+        "protocol": "详见 directions/control/results/volya-zelevinsky-superradiance-20261220/protocol.md。",
+        "reported_metrics": "开放双自旋 Exceptional Point、多体宽度求和定则与超辐射快慢态分离。",
+        "observed_metrics": "完整复现。双自旋模型在 gamma<2 时宽度差 <1e-12，gamma>2 时实部兼并且 gamma=100 时宽度比 99.99:0.01；N=4, Omega=8 多体模型在 gamma=0.05..10 下宽度求和定则误差 <=2.8e-13，强衰减下 35 个态宽度趋近 gamma、35 个态趋近 0。",
+        "remaining_differences": "无；与原文解析及数值模型一致。"
+      }
     }
   ]
 }

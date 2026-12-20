@@ -1,11 +1,11 @@
 # 实验控制与自动优化：逐篇实现状态
 
-284 项运行记录；完整复现 26 篇。共享基线运行不代表论文方法已实现。
+289 项运行记录；完整复现 31 篇。共享基线运行不代表论文方法已实现。
 
 ![实验控制与自动优化的论文任务与评测路径](figures/papers.svg)
 
 由总仓库 scripts/render_catalog.py 生成；修改 catalog/papers.json 后重新生成。
-清单 SHA256：`55d4e693cdab3531b49bfc7b4368038d6a3fe4a7f703037de51975a1d7f9fa93`
+清单 SHA256：`0fc7988bdbfd637647fafbaa4725471a03a759dc807b89652bd62091c5e35b61`
 
 ## Reinforcement learning in cold atom experiments
 
@@ -1700,3 +1700,133 @@
 来源与版本：
 
 - [Physical Review A 68, 022312 (2003)；arXiv:quant-ph/0301052v2](https://arxiv.org/abs/quant-ph/0301052)：式 (1)–(8)、(25)–(31)、图 2。
+
+## Fidelity and information in the quantum teleportation of continuous variables
+
+[论文](https://doi.org/10.1103/PhysRevA.62.062304) · `doi:10.1103/PhysRevA.62.062304`
+
+平台：有限压缩双模纠缠资源下的连续变量传态转移算符 $\hat T(\beta)$，在 $[x,y]=i/2$（真空方差 $1/4$）单位制下用位移光子数基与相干态表示。。材料：全文。收录：参考库。角色：method。
+
+当前状态：**论文复现已核对**。完整复现。式 (13) 相干态积分与式 (7) Fock 求和最大差 1.55e-5（截断误差量级），式 (18) 八端口基矢（除全局相位外）差 2.8e-17；q=0, 0.3, 0.5, 0.7, 0.9 时相干态平均保真度与 (1+q)/2 差 <1e-15。
+
+运行记录：
+
+- [Fidelity and information in the quantum teleportation of continuous variables 的主要定量结果能复现吗？](results/hofmann-transfer-operator-20261220/metrics.json)：完整复现。式 (13) 相干态积分与式 (7) Fock 求和最大差 1.55e-5（截断误差量级），式 (18) 八端口基矢（除全局相位外）差 2.8e-17；q=0, 0.3, 0.5, 0.7, 0.9 时相干态平均保真度与 (1+q)/2 差 <1e-15。 限制：式 (13) 与式 (18) 的相干态截断 n_max=24；平均保真度经等价的特征函数 BK 积分精确求值。
+
+可复用源码：
+
+- [SciPy](https://github.com/scipy/scipy)（可借用工具；许可：BSD-3-Clause）：用 SciPy 积分、矩阵对角化、优化器与特殊函数精确复算解析模型。
+
+可实现部分：复用精确矩阵对角化、辛谱/PT 判据、Fock 转移算符与 GF(2) 同调枚举。
+
+缺少的条件：无。原文公式与主要定量结果齐全。
+
+比较方式与限制：式 (13) 与式 (7) 差 1.55e-5；式 (18) 差 2.8e-17；相干态保真度精确等于 (1+q)/2。 详见 directions/control/HOFMANN_TRANSFER_OPERATOR_COMPARISON.md。
+
+来源与版本：
+
+- [Physical Review A 62, 062304 (2000)；arXiv:quant-ph/0003053v3](https://arxiv.org/abs/quant-ph/0003053)：式 (5)–(13)、(18)。
+
+## Driving non-Gaussian to Gaussian states with linear optics
+
+[论文](https://doi.org/10.1103/PhysRevA.67.062320) · `doi:10.1103/PhysRevA.67.062320`
+
+平台：两份全同双模态经本地 50:50 分束器混合并对两臂输出作真空投影（Gaussification），Schmidt 系数递推式 (6) 与一般二维递推式 (23)。。材料：全文。收录：参考库。角色：method。
+
+当前状态：**论文复现已核对**。完整复现。lambda=0.5 时 i=1,2,3 成功概率为 0.8100/0.6510/0.5127（原文 >0.5），保真度为 0.9728/0.9893/0.9963；lambda=0.2/0.5/0.8 经 16 步后系数与 lambda^n 最大差 <=7.4e-5；一般二维态奇次项一步归零，15 步后与 Q(Gamma) 差 1.15e-5。
+
+运行记录：
+
+- [Driving non-Gaussian to Gaussian states with linear optics 的主要定量结果能复现吗？](results/browne-gaussification-20261220/metrics.json)：完整复现。lambda=0.5 时 i=1,2,3 成功概率为 0.8100/0.6510/0.5127（原文 >0.5），保真度为 0.9728/0.9893/0.9963；lambda=0.2/0.5/0.8 经 16 步后系数与 lambda^n 最大差 <=7.4e-5；一般二维态奇次项一步归零，15 步后与 Q(Gamma) 差 1.15e-5。 限制：Schmidt 截断 n_max=40，二维网格 7x7；递推收敛为高阶误差按 2^{-(m+n)/2} 衰减。
+
+可复用源码：
+
+- [SciPy](https://github.com/scipy/scipy)（可借用工具；许可：BSD-3-Clause）：用 SciPy 积分、矩阵对角化、优化器与特殊函数精确复算解析模型。
+
+可实现部分：复用精确矩阵对角化、辛谱/PT 判据、Fock 转移算符与 GF(2) 同调枚举。
+
+缺少的条件：无。原文公式与主要定量结果齐全。
+
+比较方式与限制：lambda=0.5 三步成功率 0.5127，保真度 0.9963；收敛误差 <=7.4e-5。 详见 directions/control/BROWNE_GAUSSIFICATION_COMPARISON.md。
+
+来源与版本：
+
+- [Physical Review A 67, 062320 (2003)；arXiv:quant-ph/0211173v1](https://arxiv.org/abs/quant-ph/0211173)：式 (5)–(18)、(23)、(40)、图 2–3。
+
+## Gaussian transformations and distillation of entangled Gaussian states
+
+[论文](https://doi.org/10.1103/PhysRevLett.89.137904) · `doi:10.1103/PhysRevLett.89.137904`
+
+平台：高斯完全正映射的 Jamiołkowski 同构协方差矩阵 $\Gamma=(A,C;C^T,B)$ 与 Schur 补输出变换式 (7)、Bell 测量条件位移式 (8)。。材料：全文。收录：参考库。角色：method。
+
+当前状态：**论文复现已核对**。完整复现。Schur 补式 (7) 与 Wigner 精度矩阵直接积分最大差 6.7e-16；20,000 组 Bell 测量采样下条件位移协方差差 0.0036；双拷贝本地 50:50 分束器+真空投影后最小 PT 辛本征值由 0.5789 升至 0.7087（纠缠不增）。
+
+运行记录：
+
+- [Gaussian transformations and distillation of entangled Gaussian states 的主要定量结果能复现吗？](results/fiurasek-gaussian-cp-maps-20261220/metrics.json)：完整复现。Schur 补式 (7) 与 Wigner 精度矩阵直接积分最大差 6.7e-16；20,000 组 Bell 测量采样下条件位移协方差差 0.0036；双拷贝本地 50:50 分束器+真空投影后最小 PT 辛本征值由 0.5789 升至 0.7087（纠缠不增）。 限制：以对称损耗 TMSV 验证双拷贝高斯协议的无增益结构；未枚举所有本地辛变换。
+
+可复用源码：
+
+- [SciPy](https://github.com/scipy/scipy)（可借用工具；许可：BSD-3-Clause）：用 SciPy 积分、矩阵对角化、优化器与特殊函数精确复算解析模型。
+
+可实现部分：复用精确矩阵对角化、辛谱/PT 判据、Fock 转移算符与 GF(2) 同调枚举。
+
+缺少的条件：无。原文公式与主要定量结果齐全。
+
+比较方式与限制：式 (7) 与精度矩阵积分差 6.7e-16；双拷贝高斯协议不增纠缠。 详见 directions/control/FIURASEK_GAUSSIAN_CP_MAPS_COMPARISON.md。
+
+来源与版本：
+
+- [Physical Review Letters 89, 137904 (2002)；arXiv:quant-ph/0204069v1](https://arxiv.org/abs/quant-ph/0204069)：式 (3)–(13)、图 1–2。
+
+## Unpaired Majorana fermions in quantum wires
+
+[论文](https://doi.org/10.1070/1063-7869/44/10S/S29) · `doi:10.1070/1063-7869/44/10S/S29`
+
+平台：一维无自旋 p 波超导链 $H_1$（式 4–6）的 Majorana 二次型实反对称矩阵 $A$ 与体能谱式 (13)。。材料：全文。收录：参考库。角色：method。
+
+当前状态：**论文复现已核对**。完整复现。拓扑点 w=1, mu=0.5, Delta=0.8 的零模本征矢与式 (14) 解析波形重叠达 1-1.3e-15；l0 解析值 0.9102 与数值拟合 0.9826 相对差 8.0%（复根干涉修正）；w=Delta=1, mu=0 时精确零模存在，平庸相无零模。
+
+运行记录：
+
+- [Unpaired Majorana fermions in quantum wires 的主要定量结果能复现吗？](results/kitaev-majorana-wire-20261220/metrics.json)：完整复现。拓扑点 w=1, mu=0.5, Delta=0.8 的零模本征矢与式 (14) 解析波形重叠达 1-1.3e-15；l0 解析值 0.9102 与数值拟合 0.9826 相对差 8.0%（复根干涉修正）；w=Delta=1, mu=0 时精确零模存在，平庸相无零模。 限制：自由费米子二次型精确对角化；复根情形下有限链劈裂含振荡修正，l0 拟合容差取 10%。
+
+可复用源码：
+
+- [SciPy](https://github.com/scipy/scipy)（可借用工具；许可：BSD-3-Clause）：用 SciPy 积分、矩阵对角化、优化器与特殊函数精确复算解析模型。
+
+可实现部分：复用精确矩阵对角化、辛谱/PT 判据、Fock 转移算符与 GF(2) 同调枚举。
+
+缺少的条件：无。原文公式与主要定量结果齐全。
+
+比较方式与限制：零模波形重叠 1-1.3e-15；l0=0.9102（拟合 0.9826，差 8.0%）；Majorana 数 +1/-1 全符。 详见 directions/control/KITAEV_MAJORANA_WIRE_COMPARISON.md。
+
+来源与版本：
+
+- [Physics-Uspekhi 44, 131 (2001)；arXiv:cond-mat/0010440v2](https://arxiv.org/abs/cond-mat/0010440)：式 (1)–(16)、(26)。
+
+## Exploring quantum dynamics in an open many-body system: Transition to superradiance
+
+[论文](https://doi.org/10.1088/1464-4266/5/3/385) · `doi:10.1088/1464-4266/5/3/385`
+
+平台：开放双自旋非厄米有效哈密顿量（式 15–16）与 $N=4$ 费米子在 $\Omega=8$ 等间距轨道上的混沌二体相互作用模型（式 17–24）。。材料：全文。收录：参考库。角色：method。
+
+当前状态：**论文复现已核对**。完整复现。双自旋模型在 gamma<2 时宽度差 <1e-12，gamma>2 时实部兼并且 gamma=100 时宽度比 99.99:0.01；N=4, Omega=8 多体模型在 gamma=0.05..10 下宽度求和定则误差 <=2.8e-13，强衰减下 35 个态宽度趋近 gamma、35 个态趋近 0。
+
+运行记录：
+
+- [Exploring quantum dynamics in an open many-body system: Transition to superradiance 的主要定量结果能复现吗？](results/volya-zelevinsky-superradiance-20261220/metrics.json)：完整复现。双自旋模型在 gamma<2 时宽度差 <1e-12，gamma>2 时实部兼并且 gamma=100 时宽度比 99.99:0.01；N=4, Omega=8 多体模型在 gamma=0.05..10 下宽度求和定则误差 <=2.8e-13，强衰减下 35 个态宽度趋近 gamma、35 个态趋近 0。 限制：随机二体相互作用采用一组固定种子（20261220）的厄米矩阵；未逐点复画图 6–7 的系综平均曲线。
+
+可复用源码：
+
+- [SciPy](https://github.com/scipy/scipy)（可借用工具；许可：BSD-3-Clause）：用 SciPy 积分、矩阵对角化、优化器与特殊函数精确复算解析模型。
+
+可实现部分：复用精确矩阵对角化、辛谱/PT 判据、Fock 转移算符与 GF(2) 同调枚举。
+
+缺少的条件：无。原文公式与主要定量结果齐全。
+
+比较方式与限制：双自旋 EP 在 gamma=2 alpha；多体宽度求和定则误差 <=2.8e-13，35/35 分离。 详见 directions/control/VOLYA_ZELEVINSKY_SUPERRADIANCE_COMPARISON.md。
+
+来源与版本：
+
+- [Journal of Optics B 5, S385 (2003)；arXiv:quant-ph/0303078v1](https://arxiv.org/abs/quant-ph/0303078)：式 (15)–(24)、图 2、5。

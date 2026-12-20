@@ -4,10 +4,15 @@
 
 [全项目累计进度与逐篇清单](research/quantum-paper-lab/docs/SIMULATION_PROGRESS.md)按五个方向和[四类状态](research/quantum-paper-lab/docs/AGENT_GUIDE.md#论文复现进度分类)汇总。续跑时保留此前达标的图表，当前状态只计一次。另见[逐篇容差复核](research/quantum-paper-lab/docs/TOLERANCE_REVIEW.md)。
 
-五个方向共登记 99 篇论文，801 条运行记录。**71 篇有仿真复现成果，其中 38 篇整篇达标、33 篇部分复现**。整篇按原文的模型、方法、基线、预算和结果选取规则判断。历史运行记录覆盖 93 篇论文，其中 38 篇整篇达标，34 篇运行了参考实现，16 篇跑通了部分作者工程，5 篇跑通了配套基线。其余 3 篇还缺实现条件，2 篇是背景或综述。部分复现详见[公开仓库首页](https://github.com/wq19901103wq/quantum-paper-lab-public#仿真复现进展)的分项清单。
+五个方向共登记 104 篇论文，806 条运行记录。**76 篇有仿真复现成果，其中 43 篇整篇达标、33 篇部分复现**。整篇按原文的模型、方法、基线、预算和结果选取规则判断。历史运行记录覆盖 98 篇论文，其中 43 篇整篇达标，34 篇运行了参考实现，16 篇跑通了部分作者工程，5 篇跑通了配套基线。其余 3 篇还缺实现条件，2 篇是背景或综述。部分复现详见[公开仓库首页](https://github.com/wq19901103wq/quantum-paper-lab-public#仿真复现进展)的分项清单。
 
 | 论文与报告 | 已复现的范围 |
 | --- | --- |
+| [Hofmann 等，连续变量传态转移算符](research/quantum-paper-lab/directions/control/HOFMANN_TRANSFER_OPERATOR_COMPARISON.md) | 完整复现。式 (13)/(18) 全符，相干态保真度精确等于 (1+q)/2。 [判据与复跑](research/quantum-paper-lab/directions/control/results/hofmann-transfer-operator-20261220/run.json) |
+| [Browne 等，线性光学驱动非高斯态高斯化](research/quantum-paper-lab/directions/control/BROWNE_GAUSSIFICATION_COMPARISON.md) | 完整复现。λ=0.5 三步成功率 0.5127、保真度 0.9963，16 步收敛误差 ≤7.4×10⁻⁵。 [判据与复跑](research/quantum-paper-lab/directions/control/results/browne-gaussification-20261220/run.json) |
+| [Fiurášek，高斯完全正映射与蒸馏](research/quantum-paper-lab/directions/control/FIURASEK_GAUSSIAN_CP_MAPS_COMPARISON.md) | 完整复现。Schur 补与精度矩阵积分差 6.7×10⁻¹⁶，双拷贝高斯协议不增纠缠。 [判据与复跑](research/quantum-paper-lab/directions/control/results/fiurasek-gaussian-cp-maps-20261220/run.json) |
+| [Volya 与 Zelevinsky，开放多体系统超辐射相变](research/quantum-paper-lab/directions/control/VOLYA_ZELEVINSKY_SUPERRADIANCE_COMPARISON.md) | 完整复现。双自旋 Exceptional Point 与多体 35γ 求和定则误差 ≤2.8×10⁻¹³。 [判据与复跑](research/quantum-paper-lab/directions/control/results/volya-zelevinsky-superradiance-20261220/run.json) |
+| [Kitaev，量子线未配对 Majorana 费米子](research/quantum-paper-lab/directions/control/KITAEV_MAJORANA_WIRE_COMPARISON.md) | 完整复现。零模波形重叠 1−1.3×10⁻¹⁵，拓扑相判据与指数劈裂全符。 [判据与复跑](research/quantum-paper-lab/directions/control/results/kitaev-majorana-wire-20261220/run.json) |
 | [Opatrný 等，光子减除连续变量传态](research/quantum-paper-lab/directions/control/OPATRNY_PHOTON_SUBTRACTION_COMPARISON.md) | 完整复现。奇猫保真度 0.6489/0.7439（原文 0.6463/0.7444），条纹可见度 27.3%/47.6%。 [判据与复跑](research/quantum-paper-lab/directions/control/results/opatrny-photon-subtraction-20261220/run.json) |
 | [Wolf 等，高斯形成纠缠](research/quantum-paper-lab/directions/control/WOLF_GAUSSIAN_EOF_COMPARISON.md) | 完整复现。对称闭式与 rim 全局优化差 ≤3.1×10⁻¹⁵，损耗光纤对称/非对称交叉与压缩饱和吻合。 [判据与复跑](research/quantum-paper-lab/directions/control/results/wolf-gaussian-eof-20261220/run.json) |
 | [Adesso 等，多部位连续变量纠缠](research/quantum-paper-lab/directions/control/ADESSO_MULTIPARTITE_CV_ENTANGLEMENT_COMPARISON.md) | 完整复现。GHZ 态 1×K 层级单调、1×N 与 N 无关，无穷压缩上界 ln√5=0.8047。 [判据与复跑](research/quantum-paper-lab/directions/control/results/adesso-multipartite-cv-entanglement-20261220/run.json) |
@@ -606,7 +611,7 @@ MEK 图 8a 的逻辑门和 Deutsch 式（11）后的存在性结论得到验证�
 
 ### 逻辑加态、脉冲响应与其他仿真对照
 
-这 38 篇都有过运行记录。本批新增仿真、补算基线，并核对原图和作者归档。附加诊断和同一篇论文的新图不重复计数。
+这 43 篇都有过运行记录。本批新增仿真、补算基线，并核对原图和作者归档。附加诊断和同一篇论文的新图不重复计数。
 
 | 论文与报告 | 本次结果 |
 | --- | --- |

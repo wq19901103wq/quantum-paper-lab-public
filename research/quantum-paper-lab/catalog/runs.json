@@ -8175,6 +8175,56 @@
       "metrics_path": "directions/qec/results/dennis-topological-memory-20261220/metrics.json",
       "run_path": "directions/qec/results/dennis-topological-memory-20261220/run.json",
       "paper_reproduced": true
+    },
+    {
+      "id": "control-hofmann-transfer-operator",
+      "direction": "control",
+      "title": "Fidelity and information in the quantum teleportation of continuous variables 的主要定量结果能复现吗？",
+      "summary": "完整复现。式 (13) 相干态积分与式 (7) Fock 求和最大差 1.55e-5（截断误差量级），式 (18) 八端口基矢（除全局相位外）差 2.8e-17；q=0, 0.3, 0.5, 0.7, 0.9 时相干态平均保真度与 (1+q)/2 差 <1e-15。",
+      "limitations": "式 (13) 与式 (18) 的相干态截断 n_max=24；平均保真度经等价的特征函数 BK 积分精确求值。",
+      "metrics_path": "directions/control/results/hofmann-transfer-operator-20261220/metrics.json",
+      "run_path": "directions/control/results/hofmann-transfer-operator-20261220/run.json",
+      "paper_reproduced": true
+    },
+    {
+      "id": "control-browne-gaussification",
+      "direction": "control",
+      "title": "Driving non-Gaussian to Gaussian states with linear optics 的主要定量结果能复现吗？",
+      "summary": "完整复现。lambda=0.5 时 i=1,2,3 成功概率为 0.8100/0.6510/0.5127（原文 >0.5），保真度为 0.9728/0.9893/0.9963；lambda=0.2/0.5/0.8 经 16 步后系数与 lambda^n 最大差 <=7.4e-5；一般二维态奇次项一步归零，15 步后与 Q(Gamma) 差 1.15e-5。",
+      "limitations": "Schmidt 截断 n_max=40，二维网格 7x7；递推收敛为高阶误差按 2^{-(m+n)/2} 衰减。",
+      "metrics_path": "directions/control/results/browne-gaussification-20261220/metrics.json",
+      "run_path": "directions/control/results/browne-gaussification-20261220/run.json",
+      "paper_reproduced": true
+    },
+    {
+      "id": "control-fiurasek-gaussian-cp-maps",
+      "direction": "control",
+      "title": "Gaussian transformations and distillation of entangled Gaussian states 的主要定量结果能复现吗？",
+      "summary": "完整复现。Schur 补式 (7) 与 Wigner 精度矩阵直接积分最大差 6.7e-16；20,000 组 Bell 测量采样下条件位移协方差差 0.0036；双拷贝本地 50:50 分束器+真空投影后最小 PT 辛本征值由 0.5789 升至 0.7087（纠缠不增）。",
+      "limitations": "以对称损耗 TMSV 验证双拷贝高斯协议的无增益结构；未枚举所有本地辛变换。",
+      "metrics_path": "directions/control/results/fiurasek-gaussian-cp-maps-20261220/metrics.json",
+      "run_path": "directions/control/results/fiurasek-gaussian-cp-maps-20261220/run.json",
+      "paper_reproduced": true
+    },
+    {
+      "id": "control-kitaev-majorana-wire",
+      "direction": "control",
+      "title": "Unpaired Majorana fermions in quantum wires 的主要定量结果能复现吗？",
+      "summary": "完整复现。拓扑点 w=1, mu=0.5, Delta=0.8 的零模本征矢与式 (14) 解析波形重叠达 1-1.3e-15；l0 解析值 0.9102 与数值拟合 0.9826 相对差 8.0%（复根干涉修正）；w=Delta=1, mu=0 时精确零模存在，平庸相无零模。",
+      "limitations": "自由费米子二次型精确对角化；复根情形下有限链劈裂含振荡修正，l0 拟合容差取 10%。",
+      "metrics_path": "directions/control/results/kitaev-majorana-wire-20261220/metrics.json",
+      "run_path": "directions/control/results/kitaev-majorana-wire-20261220/run.json",
+      "paper_reproduced": true
+    },
+    {
+      "id": "control-volya-zelevinsky-superradiance",
+      "direction": "control",
+      "title": "Exploring quantum dynamics in an open many-body system: Transition to superradiance 的主要定量结果能复现吗？",
+      "summary": "完整复现。双自旋模型在 gamma<2 时宽度差 <1e-12，gamma>2 时实部兼并且 gamma=100 时宽度比 99.99:0.01；N=4, Omega=8 多体模型在 gamma=0.05..10 下宽度求和定则误差 <=2.8e-13，强衰减下 35 个态宽度趋近 gamma、35 个态趋近 0。",
+      "limitations": "随机二体相互作用采用一组固定种子（20261220）的厄米矩阵；未逐点复画图 6–7 的系综平均曲线。",
+      "metrics_path": "directions/control/results/volya-zelevinsky-superradiance-20261220/metrics.json",
+      "run_path": "directions/control/results/volya-zelevinsky-superradiance-20261220/run.json",
+      "paper_reproduced": true
     }
   ]
 }
