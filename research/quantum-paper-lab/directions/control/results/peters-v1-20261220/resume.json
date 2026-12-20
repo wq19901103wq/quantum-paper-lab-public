@@ -1,0 +1,16 @@
+{
+  "previous": {
+    "seed": 260630765,
+    "block": 200,
+    "commit": "3a8945ca5f5a372594f2c5f412664e9cde1b9b28",
+    "script": "6b9384f5dd791be25d4da1dc8d7d13eeef755e9c8416759676197979d2f383b0"
+  },
+  "previous_valid_blocks": 2095,
+  "jobs_zero_based_through": 2095,
+  "missing_job_indices": [
+    2074
+  ],
+  "reason": "NaN after negative photon draw at count 13, episode 2868. Original sampler raised before this batch was saved.",
+  "insert_before": "            if not np.isfinite(z).all() or (done[j] and len(z) != 100):",
+  "inserted": "            if model == \"noisy\" and not np.isfinite(z).all():\n                # Negative Gaussian photon counts can yield NaNs without raising.\n                photon = (value if axis == \"photon_number\" else 33)\n                g = np.random.RandomState(a.generate_state(1)[0])\n                photon = photon + photon*.25*g.randn()\n                if photon < 0:\n                    done[j] = False\n                    failed.append((i, f\"negative photon count {photon!r}\"))\n                    continue\n"
+}

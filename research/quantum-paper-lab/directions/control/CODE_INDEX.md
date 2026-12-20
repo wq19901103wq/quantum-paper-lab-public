@@ -2447,6 +2447,18 @@ Locate a sign change on the physical Werner interval by bisection.
 
 
 
+## [check_peters_v1.py](scripts/check_peters_v1.py)
+
+Paired controls for the Peters v1 simulator adapter. Do not add to production counts.
+
+### `check(root)`
+
+
+
+### `replay_table(root, measurements, output)`
+
+Run the unmodified scoring script on the new population in a scratch directory.
+
 ## [christandl_arbitrary_transfer.py](scripts/christandl_arbitrary_transfer.py)
 
 Christandl et al., PRA 71, 032312 (2005): perfect transfer of arbitrary states in spin networks.
@@ -4351,6 +4363,42 @@ mean-action mode is a local sensitivity check, not a confirmed author setting.
 
 
 ### `main()`
+
+
+
+## [digitize_peters_v1.py](scripts/digitize_peters_v1.py)
+
+Read the curves and the log-density panels directly from Peters v1, pp. 5-6.
+
+### `numbers(s)`
+
+
+
+### `coordinates(points, axis)`
+
+
+
+### `paths(pdf, dest, page)`
+
+
+
+### `curves(pdf, dest)`
+
+
+
+### `histogram(dest, offset)`
+
+
+
+### `histogram.read(i)`
+
+
+
+### `histogram.centers(a)`
+
+
+
+### `digitize(pdf, output)`
 
 
 
@@ -9285,6 +9333,10 @@ Read local plot coordinates. The ticks and bars share one transform.
 
 Recalculate Peters et al., arXiv:2606.30765v1 Fig. 6, at the plotted transverse slice.
 
+### `matching_source(inputs)`
+
+
+
 ### `load_generator(path)`
 
 
@@ -9365,6 +9417,86 @@ Average opposing acceleration in m/s², omitting low-support bins.
 
 
 ### `evaluate.add(family, scenario, metric, ref, value)`
+
+
+
+## [peters_v1.py](scripts/peters_v1.py)
+
+Compare separate Peters v1 simulations, author archives and printed values.
+
+### `cooling(trace)`
+
+Weighted three-parameter fit on all supported time samples.
+
+### `cooling.decay(time, amplitude, tau, offset)`
+
+
+
+### `points(data, index=19)`
+
+
+
+### `displayed(series)`
+
+The extra clipping in reproduce_fig4.py does not apply to Table I.
+
+### `peak_width(x, y, maximize)`
+
+
+
+### `score(series)`
+
+
+
+### `crosscheck(pdf, ref, baseline)`
+
+
+
+### `write_csv(folder, file, header, rows)`
+
+
+
+### `compare_sweeps(folder, pdf, ref, new, a, b)`
+
+
+
+### `compare_sweeps.point(panel, axis, x, model, metric, vertex, archive, local, shown, n, alt)`
+
+
+
+### `table_comparison(folder, ref, a, b, traces)`
+
+
+
+### `table_comparison.order(t)`
+
+
+
+### `friction(folder, pdf, new)`
+
+
+
+### `training(folder)`
+
+
+
+### `compare(inputs, output)`
+
+
+
+## [peters_v1_uncertainty.py](scripts/peters_v1_uncertainty.py)
+
+Diagnostic only: delete one equal block of trajectories at a time, refit tau.
+
+### `refits(blocks)`
+
+
+
+### `jackknife(estimates)`
+
+
+
+### `main(source, output)`
 
 
 
@@ -9452,6 +9584,18 @@ Plot all preset scales; bands describe trajectories, not uncertainty of means.
 
 Paired differences for the three definitions in the author's Fig. 4 analysis.
 
+## [plot_peters_v1.py](scripts/plot_peters_v1.py)
+
+Show Peters v1 paper points next to the independent simulations.
+
+### `sweeps(folder)`
+
+
+
+### `force(folder)`
+
+
+
 ## [plot_qnd_layer.py](scripts/plot_qnd_layer.py)
 
 Show the fixed-angle discrepancy and the separate EPS hypothesis.
@@ -9473,6 +9617,34 @@ Plot only digitized Fig. 16 lower-panel strokes, with all local simulations.
 Plot either archived comparison, with original axis units.
 
 ### `plot(source, output)`
+
+
+
+## [prepare_peters_v1.py](scripts/prepare_peters_v1.py)
+
+Reduce the author CSVs and the independent simulator blocks to portable arrays.
+
+### `reference(source, output)`
+
+
+
+### `read_batch(folder, key)`
+
+
+
+### `aggregate(x)`
+
+Episode-level mean and population SEM at each time, before attrition.
+
+### `force_pairs(points)`
+
+
+
+### `force_summary(samples, bounds)`
+
+
+
+### `local(folder, output)`
 
 
 
@@ -13106,6 +13278,42 @@ Continuous-time quantum jumps, with a fixed time window in units of 1/gamma.
 
 
 ### `trajectory(model, seed)`
+
+
+
+## [sample_peters_v1.py](scripts/sample_peters_v1.py)
+
+Run the published pre-correction cavity simulator, arXiv:2606.30765v1.
+
+### `tasks()`
+
+
+
+### `name(key)`
+
+
+
+### `cached_loader(model)`
+
+
+
+### `cached_loader.load(*args, **kwargs)`
+
+
+
+### `setup(root, output)`
+
+
+
+### `one(key)`
+
+
+
+### `manifest(root)`
+
+
+
+### `main()`
 
 
 

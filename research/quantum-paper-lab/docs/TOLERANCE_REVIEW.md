@@ -74,7 +74,7 @@
 | [Bennett 等，BBPSSW](../directions/qec/BBPSSW_DOMAIN_COMPARISON.md) | 阈值 0.810710 对 0.8107，差 +0.000010。图 1 和公式比较已通过。 |
 | [Rahn 等，级联码](../directions/qec/RAHN_CURVES_COMPARISON.md) | 五比特码阈值 0.137628 对 0.1376，差 +0.000028。曲线和表 I 已通过。 |
 | [Smith 与 Smolin，退化码](../directions/qec/SMITH_VERSIONS_COMPARISON.md) | 按初版正文给出的精度显示，图 2 参考线 3/3。直接使用未舍入根为 2/3。图 1 按正文噪声方向通过。 |
-| [Peters 等，单原子冷却](../directions/control/PETERS_BLOCKS_COMPARISON.md) | 作者修订版的主要仿真通过。按原预算重训，高温仿射曲线 100/100 个时点在同时带内。首轮 97/100 分开保留。 |
+| [Peters 等，单原子冷却](../directions/control/PETERS_BLOCKS_COMPARISON.md) | 作者修订版的主要仿真通过。按原预算重训，高温仿射曲线 100/100 个时点在同时带内。首轮 97/100 分开保留。后续[初版核对](../directions/control/PETERS_V1_COMPARISON.md)发现冷却时间、表 I 和图 7 超差，当前为部分复现。 |
 
 ## 缺少条件的 26 篇及另列的 2 篇
 

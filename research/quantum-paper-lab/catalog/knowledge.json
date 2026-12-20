@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-20T15:32:52Z",
+  "updated_at": "2026-12-20T18:16:21Z",
   "path_base": ".",
   "scope": "文档、主题、来源和数据语义的导航；论文状态与结果仍从原目录读取。",
   "catalogs": {
@@ -9745,6 +9745,17 @@
         "noise-qec",
         "reproduction-methods"
       ]
+    },
+    {
+      "id": "peters-v1-comparison",
+      "path": "directions/control/PETERS_V1_COMPARISON.md",
+      "title": "Peters 单原子冷却初版的控制器扫描与学习速度",
+      "category": "implementation",
+      "summary": "Peters 初版图 3、4 和表 I 的控制器扫描与摩擦分布，图 6 标定和图 7 学习速度。默认用归档统计重算，完整采样命令见 protocol.md。",
+      "topic_ids": [
+        "quantum-control",
+        "reproduction-methods"
+      ]
     }
   ],
   "search_goal_groups": [
@@ -16665,7 +16676,8 @@
         "peters-selection-comparison",
         "takeno-ideal-comparison",
         "peters-blocks-comparison",
-        "peters-online-comparison"
+        "peters-online-comparison",
+        "peters-v1-comparison"
       ],
       "relations": [
         {
@@ -17047,6 +17059,11 @@
           "catalog": "runs",
           "id": "control-verstraete-four-qubit-slocc",
           "reason": "复算 Four qubits can be entangled in nine different ways 的解析模型、数值仿真与主图/主表定量结果。判据见 directions/control/results/verstraete-four-qubit-slocc-20261220/protocol.md。"
+        },
+        {
+          "catalog": "runs",
+          "id": "control-peters-v1",
+          "reason": "Peters 初版图 3、4 和表 I 的控制器扫描与摩擦分布，图 6 标定和图 7 学习速度。默认用归档统计重算，完整采样命令见 protocol.md。"
         }
       ]
     },
@@ -17697,7 +17714,8 @@
         "kitaev-majorana-wire-comparison",
         "volya-zelevinsky-superradiance-comparison",
         "fujii-mg-comparison",
-        "graphqec-d7-endpoint-comparison"
+        "graphqec-d7-endpoint-comparison",
+        "peters-v1-comparison"
       ],
       "relations": [
         {
@@ -20324,6 +20342,11 @@
           "catalog": "runs",
           "id": "qec-graphqec-d7-endpoint",
           "reason": "从码距 7 颜色码的发布权重推理计数重算图 S1 高噪声端点，与已有码距 7 网络单点、匹配基线和两版作者计数比较。"
+        },
+        {
+          "catalog": "runs",
+          "id": "control-peters-v1",
+          "reason": "Peters 初版图 3、4 和表 I 的控制器扫描与摩擦分布，图 6 标定和图 7 学习速度。默认用归档统计重算，完整采样命令见 protocol.md。"
         }
       ]
     },

@@ -1,6 +1,6 @@
 # 论文仿真累计进度
 
-截至 2026-12-20 23:32（北京时间），五个方向共登记 **119 篇**，按论文去重，**91 篇已有仿真成果**。**累计完整复现 21 篇，部分复现 70 篇**。正在运行 0 篇，缺少条件 26 篇，另列背景或综述 2 篇。
+截至 2026-12-21 02:16（北京时间），五个方向共登记 **119 篇**，按论文去重，**91 篇已有仿真成果**。**累计完整复现 21 篇，部分复现 70 篇**。正在运行 0 篇，缺少条件 26 篇，另列背景或综述 2 篇。
 
 | 方向 | 完整复现 | 部分复现 | 正在运行 | 缺少条件 | 背景或综述 | 登记合计 |
 |---|---:|---:|---:|---:|---:|---:|
@@ -11,7 +11,7 @@
 | [编译](../directions/compilation/PAPERS.md) | 0 | 1 | 0 | 1 | 0 | 2 |
 | **总计** | **21** | **70** | **0** | **26** | **2** | **119** |
 
-按[稳定 ID](../catalog/papers.json)和[复现分类](AGENT_GUIDE.md#论文复现进度分类)每篇只列一次。有历史运行的 114 篇共 [**823 条记录**](../catalog/runs.json)，包括基线、诊断和离线重算。缺少条件的 26 篇中，23 篇有过运行，3 篇还没有运行记录。
+按[稳定 ID](../catalog/papers.json)和[复现分类](AGENT_GUIDE.md#论文复现进度分类)每篇只列一次。有历史运行的 114 篇共 [**824 条记录**](../catalog/runs.json)，包括基线、诊断和离线重算。缺少条件的 26 篇中，23 篇有过运行，3 篇还没有运行记录。
 
 [本次变更](#本次变更) · [按偏差找案例](REPRODUCTION_DIAGNOSIS.md#复算后怎样修订结论) · [12 月 17 日批次明细](REPRODUCTION_20261217.md)
 
@@ -60,7 +60,7 @@
 | [Vedral 与 Plenio，相对熵纠缠与 Bures 度量](../directions/control/VEDRAL_PLENIO_RELATIVE_ENTROPY_COMPARISON.md) | 修正图 2 横轴后，F=0.5 的形成纠缠由 0.117619 bit 回到 0。多初值并含边界的实 X 态最小化与例 1–4 闭式最大差 4.67×10⁻¹² nats。 搜索限于实 X 态，未完成一般两比特 PPT 可行集的优化。 [结果](../directions/control/results/vedral-plenio-relative-entropy-20261220/metrics.json) · [复跑](../directions/control/results/vedral-plenio-relative-entropy-20261220/run.json) |
 | [Ralph 与 Huntington，无条件连续变量密集编码](../directions/control/RALPH_UNCONDITIONAL_DENSE_CODING_COMPARISON.md) | 三个交点为 0.477967、1、1.883486，符合 0.478、1、1.88。 平均光子数 5 时，两阈值 0.486446、0.335289 对原文约 0.48、0.33 高 0.006446、0.005289，均超原 ±0.005，未找到覆盖全组的统一取点依据。 [结果](../directions/control/results/ralph-unconditional-dense-coding-20261220/metrics.json) · [复跑](../directions/control/results/ralph-unconditional-dense-coding-20261220/run.json) |
 | [Gutiérrez 等，非相干与相干噪声的伪阈值](../directions/qec/GUTIERREZ_PSEUDO_THRESHOLDS_COMPARISON.md) | 已修正 Pol π/8 和距离计算。单层数据与辅助比特旋转得到逻辑系数 3.499、10.123，表 VI 为 558、7870，相对差 99.37%、99.87%。 超过 5%。缺逐门噪声纠错电路。表中系数推算的交点单列，独立伪阈值留空。 [结果](../directions/qec/results/gutierrez-pseudo-thresholds-20261220/metrics.json) · [复跑](../directions/qec/results/gutierrez-pseudo-thresholds-20261220/run.json) |
-| [Peters 等，单原子冷却](../directions/control/PETERS_BLOCKS_COMPARISON.md) | 作者 ad938ca 修订版图 3a、b 共 86,000 回合。图 4 柱值 12/12，三条曲线各 100/100，图 5 标定达标。 图 7 按末箱奖励的九成计，本地 2750 对正文约 2250 回合，差 +500，超出 ±50，作者日志为 2650。初版图 4 和表 I 与修订版分列。 [结果](../directions/control/results/peters-blocks-20261219/metrics.json) · [复跑](../directions/control/results/peters-blocks-20261219/run.json) |
+| [Peters 等，单原子冷却](../directions/control/PETERS_V1_COMPARISON.md) | 部分复现。初版图 3 存活率 84/86，图 4 存活率 129/129、能量 123/123、冷却时间 69/100。表 I 作者数据复算 36/36，新仿真 4/36。图 7 独立训练 2750 回合，比正文约值晚 500。[修订版](../directions/control/PETERS_BLOCKS_COMPARISON.md) · [结果](../directions/control/results/peters-v1-20261220/metrics.json) · [复跑](../directions/control/results/peters-v1-20261220/protocol.md) |
 | [HHPW，低空间开销魔态蒸馏](../directions/qec/HHPW_COMPARISON.md) | 九种协议的首项系数为 45、35、35、7272、1411、3888、2541、1428、48645。按原表两位有效数字符合 9/9。Steane 四档各 2 万次，含 θ=0.4。 距离、单位输出 T 成本与输出数三列来自原表，未独立推导。协议 20 的内码构造含推断，作者未确认，不能按显示精度处理。 [结果](../directions/qec/results/hhpw-protocols-20261219/metrics.json) · [复跑](../directions/qec/results/hhpw-protocols-20261219/run.json) |
 | [Bose，未调制自旋链量子通信](../directions/control/BOSE_SPIN_CHAIN_COMPARISON.md) | 图 2 的 79 根柱和 79 个纠缠点最大绝对差分别为 0.000457、0.000787。N=80 时保真度 0.687688，高于 2/3。 旧报告将绘图顶点数写成 320 个独立值。图 3 的最优时间尚未逐点对照。 [结果](../directions/control/results/bose-spin-chain-20261219/metrics.json) · [复跑](../directions/control/results/bose-spin-chain-20261219/run.json) |
 | [Adesso 与 Illuminati，最优连续变量传态](../directions/control/ADESSO_OPTIMAL_TELEPORTATION_COMPARISON.md) | 真空极限的熵由 1 改为 0。图 1 六条主线最大差 0.00205，插图最优线最大差 0.000963。 插图两种非最优资源尚未分别重建，不能用同一条等压缩参照代替。 [结果](../directions/control/results/adesso-optimal-teleportation-20261219/metrics.json) · [复跑](../directions/control/results/adesso-optimal-teleportation-20261219/run.json) |
@@ -160,6 +160,10 @@
 | [可重构原子阵列逻辑处理器](https://www.nature.com/articles/s41586-023-06927-3) | 2023 年实验架构背景，未确定独立仿真目标。与扩展图 8a 的论文分别登记。 |
 
 ## 本次变更
+
+新增 1 条 [Peters 初版仿真](../directions/control/PETERS_V1_COMPARISON.md)记录。新增登记、首次部分达标和新增整篇均为 0。两种扫描 68.8 万回合，摩擦统计 8 万回合。仿真网络和微分器的两侧峰值比分别为 1.94 和 1.93。综合排名和原文一致。表 I 作者数据复算符合 36/36，新仿真符合 4/36。图 7 沿用原独立训练，首达回合比正文约值晚 500。
+
+## 12 月 20 日 23:32 的两篇 AI 论文
 
 新增加两条 AI 方向运行记录。新增登记、首次部分达标、新增整篇均为 0。两篇原有成果均保留。
 

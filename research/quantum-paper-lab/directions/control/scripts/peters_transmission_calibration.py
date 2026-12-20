@@ -21,8 +21,23 @@ import pandas as pd
 import yaml
 from scipy.interpolate import interp1d
 
-COMMIT = "ad938ca8c7643891f7e21e0e93caba17471b89c9"
+CONFIG_VERSIONS = {
+    "41a7500f38554d8daf4ebb5e070d52b95a9341b89b25117d3b5e1387f177d0b7":
+        "3a8945ca5f5a372594f2c5f412664e9cde1b9b28",
+    "7728067b6f4f21f907b64216231eefc3c799e9379da78346e2fbfb855e64efbc":
+        "ad938ca8c7643891f7e21e0e93caba17471b89c9",
+}
 TRANSMISSION_TOL = 1e-5
+
+
+def matching_source(inputs):
+    # Both releases use identical generators and CSVs, with distinct params.yaml.
+    commit = CONFIG_VERSIONS.get(inputs.get("scripts/params.yaml"))
+    original = Path(__file__).resolve().parents[1]/"results/peters-calibration-20261211/run.json"
+    expected = json.loads(original.read_text())["input_sha256"]
+    if commit and inputs == {**expected, "scripts/params.yaml": inputs["scripts/params.yaml"]}:
+        return "https://github.com/math2peters/deep_RL_cavity_feedback_cooling/tree/" + commit
+    return None
 
 
 def load_generator(path):
@@ -181,13 +196,14 @@ def main():
     inputs = [gen / f"generate_{kind}_transmission_calibration.py" for kind in ("fixed_energy", "thermal")]
     inputs.extend([src / cfg["energy_csv"], src / cfg["temperature_csv"], src / "scripts/params.yaml",
                    src / "scripts/reproduce_fig6.py"])
+    hashes = {str(p.relative_to(src)): hashlib.sha256(p.read_bytes()).hexdigest() for p in inputs}
     write("run.json", dict(status="passed" if passed else "failed", paper_reproduced=False,
           scope="arXiv v1 Fig. 6(a,b); revised repository Fig. 5. Calibration with published measured inputs.",
           criterion="All 101 transmission differences vs author data <= 1e-5 in absolute value; both centers and both 1-sigma errors round to the printed integers.",
-          author_source="https://github.com/math2peters/deep_RL_cavity_feedback_cooling/tree/" + COMMIT,
+          author_source=matching_source(hashes),
           paper_url="https://arxiv.org/pdf/2606.30765v1#page=10",
           paper_sha256=hashlib.sha256(args.paper_pdf.read_bytes()).hexdigest(),
-          input_sha256={str(p.relative_to(src)): hashlib.sha256(p.read_bytes()).hexdigest() for p in inputs},
+          input_sha256=hashes,
           command='python peters_transmission_calibration.py --source "$AUTHOR_REPO" --paper-pdf "$V1_PDF" --output "$OUT"',
           budget=dict(transverse_slice=0, fixed_grid=51, fixed_periods=50, times_per_period=1000,
                       thermal_grid=50, samples_per_temperature=100000, numpy_seed=0),
