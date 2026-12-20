@@ -2,6 +2,16 @@
 
 ## 从原图和公式核对仿真
 
+- [Olivares、Paris 与 Bonifacio，非结论性光子减除传态](OLIVARES_IPS_TELEPORTATION_COMPARISON.md)。完整复现。闭式与 Fock 双重级数差 ≤2.4×10⁻⁹，复现图 4 保真度曲线与图 5 改进阈值及 2/3 安全窗口。
+
+- [Cochrane、Ralph 与 Milburn，条件测量 EPR 传态](COCHRANE_CONDITIONAL_EPR_COMPARISON.md)。完整复现。相干态保真度 0.900000/0.924585 吻合原文 0.9000/0.9246，最大相对提升 15.28% 位于 λ=0.3720，数差-相位和协议排序一致。
+
+- [Duan 等，高斯连续变量纠缠纯化](DUAN_GAUSSIAN_PURIFICATION_COMPARISON.md)。完整复现。总激发数投影的纠缠增加概率随对数趋近 1，损耗双侧符合修正与级联腔 QND 时间窗 2.4868–28.8095 ns 吻合。
+
+- [Christandl 等，自旋网络任意态完美传态](CHRISTANDL_ARBITRARY_TRANSFER_COMPARISON.md)。完整复现。P_3^{×d} 在 π/√2 完美传态且通信距离 2log3 N，经典 hitting time 指数分离，工程化链 N_C≤20 传输概率均为 1。
+
+- [Duan 等，连续变量不可分判据](DUAN_GIEDKE_INSEPARABILITY_COMPARISON.md)。完整复现。EPR 总方差下界、热损耗临界时间与 PPT 判据在 123 组参数点完全一致。
+
 - [Dell'Anno 等，非高斯资源连续变量传态](DELLANNO_NONGAUSSIAN_TELEPORTATION_COMPARISON.md)。完整复现。特征函数积分复现四类资源对五类输入的保真度排序，式 (25)/(26) 最优角误差 ≤1.7×10⁻⁶，Fock 态低压缩区提升 53.70%。
 
 - [Eisert 等，纳米机械振子阵列纠缠](EISERT_NEMS_ENTANGLEMENT_COMPARISON.md)。完整复现。N=8 周期/开链三档 c 的远端纠缠曲线、开关时间依赖与双振子 c=0.4 最大对数负性 0.7554（原文 >0.6）均吻合。

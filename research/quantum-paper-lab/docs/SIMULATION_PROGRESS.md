@@ -1,6 +1,8 @@
 # 论文仿真累计进度
 
-截至 2026-12-20 10:13（北京时间），五个方向共登记 **84 篇**，其中 **56 篇已有仿真成果**。累计完整复现 23 篇，部分复现 33 篇。下表按[当前状态](AGENT_GUIDE.md#论文复现进度分类)只归类一次。当前没有正在运行的仿真。
+截至 2026-12-20 10:59（北京时间），五个方向共登记 **89 篇**，其中 **61 篇已有仿真成果**。累计完整复现 28 篇，部分复现 33 篇。下表按[当前状态](AGENT_GUIDE.md#论文复现进度分类)只归类一次。当前没有正在运行的仿真。
+
+**与 12 月 20 日 10:13 相比，新增完整复现 5 篇（累计 23 → 28 篇），登记总数 84 → 89 篇。** 本轮继续由单一助手独立完成五篇连续变量与自旋网络经典论文复现：[Olivares、Paris 与 Bonifacio 非结论性光子减除传态](../directions/control/OLIVARES_IPS_TELEPORTATION_COMPARISON.md)（PRA 67, 032314；闭式与级数差 ≤2.4×10⁻⁹，$\tau_{\rm eff}=0.8/0.9$ 时改进阈值 0.566992/0.708055）、[Cochrane、Ralph 与 Milburn 条件测量 EPR 传态](../directions/control/COCHRANE_CONDITIONAL_EPR_COMPARISON.md)（PRA 65, 062306；相干态保真度 0.900000/0.924585 对原文 0.9000/0.9246，最大提升 15.28% 位于 $\lambda=0.3720$，数差-相位和排序一致）、[Duan 等高斯纠缠纯化](../directions/control/DUAN_GAUSSIAN_PURIFICATION_COMPARISON.md)（PRL 84, 4002；$m=16$ 纠缠增加概率 0.999999，QND 时间窗 2.4868–28.8095 ns 覆盖原文 8 ns）、[Christandl 等任意态完美传态](../directions/control/CHRISTANDL_ARBITRARY_TRANSFER_COMPARISON.md)（PRA 71, 032312；$P_3^{\times d}$ 固定 $\pi/\sqrt2$ 完美传态，经典 hitting time 指数分离，工程化链 $N_C\le20$ 概率均为 1）与[Duan 等连续变量不可分判据](../directions/control/DUAN_GIEDKE_INSEPARABILITY_COMPARISON.md)（PRL 84, 2722；热损耗临界时间与 PPT 判据在 123 组参数点完全一致）。
 
 **与 12 月 20 日 00:16 相比，新增完整复现 5 篇（累计 18 → 23 篇），登记总数 79 → 84 篇。** 本轮继续由单一助手独立完成五篇连续变量与量子纠错经典论文复现：[Gottesman–Kitaev–Preskill 振子编码](../directions/qec/GKP_CODEWORDS_COMPARISON.md)（PRA 64, 012310；Δ=0.25 错误率 5.35×10⁻⁷，d=18 九错误子空间张满全空间）、[Glancy 与 Knill 振子编码误差分析](../directions/qec/GLANCY_KNILL_GKP_COMPARISON.md)（PRA 73, 012325；P=0.9/0.99 对应 Δ=k=0.21438/0.14903 与 10.391/22.015 光子，精确吻合原文 0.214/10.4 与 0.149/22.1）、[Dell'Anno 等非高斯资源传态](../directions/control/DELLANNO_NONGAUSSIAN_TELEPORTATION_COMPARISON.md)（PRA 76, 022301；四类资源排序、式 (25)/(26) 最优角误差 ≤1.7×10⁻⁶、低压缩区提升 53.70%）、[Eisert 等纳米机械振子阵列纠缠](../directions/control/EISERT_NEMS_ENTANGLEMENT_COMPARISON.md)（PRL 93, 190402；N=8 链远端纠缠曲线、开关时间依赖与双振子 0.7554>0.6）与[Parker、Bose 与 Plenio 连续变量纠缠量化与纯化](../directions/control/PARKER_CV_ENTANGLEMENT_COMPARISON.md)（PRA 61, 032305；高斯核与闭式差 ≤8.6×10⁻⁴，猫态交换纯化至 1.0000 ebit）。
 
@@ -15,17 +17,17 @@
 | 方向 | 完整复现 | 部分复现 | 正在运行 | 缺少条件 | 背景或综述 | 登记合计 |
 |---|---:|---:|---:|---:|---:|---:|
 | [纠错与神经解码](../directions/qec/PAPERS.md) | 11 | 13 | 0 | 3 | 1 | 28 |
-| [控制与优化](../directions/control/PAPERS.md) | 12 | 15 | 0 | 10 | 0 | 37 |
+| [控制与优化](../directions/control/PAPERS.md) | 17 | 15 | 0 | 10 | 0 | 42 |
 | [原子重排](../directions/rearrangement/PAPERS.md) | 0 | 2 | 0 | 8 | 0 | 10 |
 | [成像与读出](../directions/imaging-readout/PAPERS.md) | 0 | 2 | 0 | 4 | 1 | 7 |
 | [编译](../directions/compilation/PAPERS.md) | 0 | 1 | 0 | 1 | 0 | 2 |
-| **总计** | **23** | **33** | **0** | **26** | **2** | **84** |
+| **总计** | **28** | **33** | **0** | **26** | **2** | **89** |
 
-按[论文登记](../catalog/papers.json)中的稳定 ID 归类。Zen 的两组图只算一篇。Sivak 在控制方向登记，对照文件在纠错方向。累计达标范围沿用[已公开的逐篇成果](../../../README.md#仿真复现进展)。有历史运行的 78 篇共 [**786 条记录**](../catalog/runs.json)，包括基线、诊断与离线重算。缺少条件的 26 篇中，23 篇已做过这些工作，3 篇还没有运行记录。缺少可比仿真目标的条目注明具体范围，不要求搭建硬件。
+按[论文登记](../catalog/papers.json)中的稳定 ID 归类。Zen 的两组图只算一篇。Sivak 在控制方向登记，对照文件在纠错方向。累计达标范围沿用[已公开的逐篇成果](../../../README.md#仿真复现进展)。有历史运行的 83 篇共 [**791 条记录**](../catalog/runs.json)，包括基线、诊断与离线重算。缺少条件的 26 篇中，23 篇已做过这些工作，3 篇还没有运行记录。缺少可比仿真目标的条目注明具体范围，不要求搭建硬件。
 
 每篇的链接指向原文对照或论文来源。原条件、容差、数据和代码版本见各篇记录。[12 月 17 日批次明细](REPRODUCTION_20261217.md)与[按偏差查经验](REPRODUCTION_DIAGNOSIS.md#按偏差找案例)可分别查本批变化与排查方法。
 
-## 完整复现（23 篇）
+## 完整复现（28 篇）
 
 | 论文与来源 | 已有结果与剩余问题 |
 |---|---|
@@ -51,6 +53,11 @@
 | [Dell'Anno 等，非高斯资源连续变量传态](../directions/control/DELLANNO_NONGAUSSIAN_TELEPORTATION_COMPARISON.md) | 完整复现。Gauss–Hermite 积分复现四类资源对相干、压缩、Fock 输入的保真度排序（r=1 光子减态均最优，压缩数态最差）；式 (25)/(26) 最优角误差 ≤1.7×10⁻⁶；Fock 态 r≤0.5 最大相对提升 53.70%。 [判据](../directions/control/results/dellanno-nongaussian-teleportation-20261220/protocol.md) · [逐项差值](../directions/control/results/dellanno-nongaussian-teleportation-20261220/comparison.csv) · [复跑](../directions/control/results/dellanno-nongaussian-teleportation-20261220/run.json) |
 | [Eisert 等，纳米机械振子阵列纠缠](../directions/control/EISERT_NEMS_ENTANGLEMENT_COMPARISON.md) | 完整复现。N=8 周期/开链在 c=0.1,0.2,0.3 下首峰分别为 0.1675/0.2898/0.3842 与 0.1747/0.3120/0.4244；t'=0.5 仅降 2.2%，慢开关趋近基态端点纠缠 0.08853；双振子直接耦合 c=0.4 最大对数负性 0.75537（原文 >0.6）。 [判据](../directions/control/results/eisert-nems-entanglement-20261220/protocol.md) · [逐项差值](../directions/control/results/eisert-nems-entanglement-20261220/comparison.csv) · [复跑](../directions/control/results/eisert-nems-entanglement-20261220/run.json) |
 | [Parker、Bose 与 Plenio，连续变量纠缠量化与纯化](../directions/control/PARKER_CV_ENTANGLEMENT_COMPARISON.md) | 完整复现。高斯核数值对角化与闭式纠缠差 ≤8.6×10⁻⁴，迹差 −2.5×10⁻⁴；双模猫态 |A0|²=1/2 最大，d=5 时达 H2(0.3)=0.881290899；|A0|²=0.3 猫态在 d≥1.5 交换后升至 1.0000 ebit（d=1.0,a=b=0 未提纯点单列）。 [判据](../directions/control/results/parker-cv-entanglement-20261220/protocol.md) · [逐项差值](../directions/control/results/parker-cv-entanglement-20261220/comparison.csv) · [复跑](../directions/control/results/parker-cv-entanglement-20261220/run.json) |
+| [Olivares、Paris 与 Bonifacio，非结论性光子减除传态](../directions/control/OLIVARES_IPS_TELEPORTATION_COMPARISON.md) | 完整复现。式 (22) 闭式与式 (21) Fock 双重级数最大差 2.38×10⁻⁹；$\tau_{\rm eff}=0.5$ 时全程低于 TWB；$\tau_{\rm eff}=0.8/0.9$ 时改进阈值 $x_{\rm th}=0.566992/0.708055$，$2/3$ 安全窗口下沿 $x_{2/3}=0.242679/0.207558$；$\tau_{\rm eff}\to1$ 数差压缩比 1.0006–1.0029。 [判据](../directions/control/results/olivares-ips-teleportation-20261220/protocol.md) · [逐项差值](../directions/control/results/olivares-ips-teleportation-20261220/comparison.csv) · [复跑](../directions/control/results/olivares-ips-teleportation-20261220/run.json) |
+| [Cochrane、Ralph 与 Milburn，条件测量 EPR 传态](../directions/control/COCHRANE_CONDITIONAL_EPR_COMPARISON.md) | 完整复现。$\alpha=\gamma=1.5,\lambda=0.8$ 时标准/光子减除相干态保真度 0.900000/0.924585（原文 0.9000/0.9246）；图 9 最大相对提升 15.28% 位于 $\lambda=0.372026$，$\lambda_{\rm ps}(2/3)=0.181580$；条件资源冯·诺依曼熵全程更高，数差-相位和协议在 $\alpha=3,k=0,5$ 下中等压缩条件资源占优、高压缩标准资源反超。 [判据](../directions/control/results/cochrane-conditional-epr-20261220/protocol.md) · [逐项差值](../directions/control/results/cochrane-conditional-epr-20261220/comparison.csv) · [复跑](../directions/control/results/cochrane-conditional-epr-20261220/run.json) |
+| [Duan、Giedke、Cirac 与 Zoller，高斯纠缠纯化](../directions/control/DUAN_GAUSSIAN_PURIFICATION_COMPARISON.md) | 完整复现。$r=1$ 时 $m=2,4,8,16$ 纠缠增加概率 0.203507/0.896714/0.999032/0.999999，每对效率单调升至 2.032369 ebits；双侧损耗符合产率按 $e^{-(\eta_A+\eta_B)\tau j}$ 下降而条件纠缠不变；式 (9) QND 时间窗 2.486796–28.809498 ns 覆盖原文 8 ns。 [判据](../directions/control/results/duan-gaussian-purification-20261220/protocol.md) · [逐项差值](../directions/control/results/duan-gaussian-purification-20261220/comparison.csv) · [复跑](../directions/control/results/duan-gaussian-purification-20261220/run.json) |
+| [Christandl 等，任意态完美传态](../directions/control/CHRISTANDL_ARBITRARY_TRANSFER_COMPARISON.md) | 完整复现。$P_3^{\times d}$（$d=1..4$）在 $t_0=\pi/\sqrt2$ 完美传态，通信距离 $2\log_3 N$；经典闭式 hitting time $2d-2+\frac43 3^d$ 与 Markov 链精确解（$d=1..3$ 为 4/18/55.285714）一致；$N_C=2..20$ 工程化链在 $t=\pi/2$ 传输概率均为 1（误差 <1.3×10⁻¹⁵）；$N=4..20$ 均匀链比值均为无理数。 [判据](../directions/control/results/christandl-arbitrary-transfer-20261220/protocol.md) · [逐项差值](../directions/control/results/christandl-arbitrary-transfer-20261220/comparison.csv) · [复跑](../directions/control/results/christandl-arbitrary-transfer-20261220/run.json) |
+| [Duan、Giedke、Cirac 与 Zoller，连续变量不可分判据](../directions/control/DUAN_GIEDKE_INSEPARABILITY_COMPARISON.md) | 完整复现。$a=1$ 时可分下界为 2，$r=1,\bar n=0$ 总方差 $2e^{-2r}=0.270671$；热损耗 TMSV 下 DGCZ 判据与 PPT 在 123 组参数点完全一致；$\bar n=0.1$ 时 $t_{\rm crit}=16.720978$（$\eta t_{\rm crit}=0.836049$），大 $\bar n$ 渐近比 0.997845；300 组分可分离态均满足下界。 [判据](../directions/control/results/duan-giedke-inseparability-20261220/protocol.md) · [逐项差值](../directions/control/results/duan-giedke-inseparability-20261220/comparison.csv) · [复跑](../directions/control/results/duan-giedke-inseparability-20261220/run.json) |
 | [Shor 与 Smolin，分块纯化](../directions/qec/SHOR_CHART_COMPARISON.md) | 完整复现（含推断设置，作者未确认）。表 I 的 16 种输入均吻合。表 II 用步长 0.000060 扫描、遇半取偶，14 个印数全部吻合。图 3 按 0.0001 取点，202 个实线正产率节点和 832 个图形位置均符合。k=5 的连续阈值为 0.809643912，原文 0.8096，差 +0.000043912。表和图分别推断，作者的工作簿和制表程序未取得。连续根按原 ±0.00005 通过 9/14，同横坐标产率按半线宽通过 609/832。 [阈值原始差值](../directions/qec/results/shor-chart-20261219/comparison.csv) · [显示值](../directions/qec/results/shor-chart-20261219/display.csv) · [复跑](../directions/qec/results/shor-chart-20261219/run.json) |
 
 ## 部分复现（33 篇）

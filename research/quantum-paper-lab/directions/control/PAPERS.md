@@ -1,11 +1,11 @@
 # 实验控制与自动优化：逐篇实现状态
 
-270 项运行记录；完整复现 12 篇。共享基线运行不代表论文方法已实现。
+275 项运行记录；完整复现 17 篇。共享基线运行不代表论文方法已实现。
 
 ![实验控制与自动优化的论文任务与评测路径](figures/papers.svg)
 
 由总仓库 scripts/render_catalog.py 生成；修改 catalog/papers.json 后重新生成。
-清单 SHA256：`e3551180bbc5690d9c78bb46208fb2f3b5e34d0a739b97227a5d5bc7530fb1fa`
+清单 SHA256：`4c15b59aa1c8986f4f5c4c5d7dcb2d5de6cb4256b59a4890aa60b30c94e3aa0e`
 
 ## Reinforcement learning in cold atom experiments
 
@@ -1336,3 +1336,133 @@
 来源与版本：
 
 - [Physical Review A 61, 032305 (2000)；arXiv:quant-ph/9906098](https://arxiv.org/abs/quant-ph/9906098)：式 (23)–(47)、图 1–5。
+
+## Teleportation improvement by inconclusive photon subtraction
+
+[论文](https://doi.org/10.1103/PhysRevA.67.032314) · `doi:10.1103/PhysRevA.67.032314`
+
+平台：双模压缩真空、高透射分束器与 ON/OFF 非结论性光子减除（IPS）。材料：全文。收录：参考库。角色：method。
+
+当前状态：**论文复现已核对**。完整复现。式 (21) Fock 级数与式 (22) 闭式最大差 <1e-8（x<=0.5 时 <1e-11）；tau_eff=0.5 时全程低于 TWB；tau_eff=0.8/0.9 时改进阈值 x_th=0.566992/0.708055，2/3 安全窗口 x_{2/3}=0.242679/0.207558 均非空且满足 x_th>1/3。
+
+运行记录：
+
+- [Teleportation improvement by inconclusive photon subtraction 的主要定量结果能复现吗？](results/olivares-ips-teleportation-20261220/metrics.json)：完整复现。式 (21) Fock 级数与式 (22) 闭式最大差 <1e-8（x<=0.5 时 <1e-11）；tau_eff=0.5 时全程低于 TWB；tau_eff=0.8/0.9 时改进阈值 x_th=0.566992/0.708055，2/3 安全窗口 x_{2/3}=0.242679/0.207558 均非空且满足 x_th>1/3。 限制：仅理想纯态初始 TWB 与相干态输入（与原文一致）；Fock 级数在 n_max=22 截断，大 x 处采用闭式解。
+
+可复用源码：
+
+- [SciPy](https://github.com/scipy/scipy)（可借用工具；许可：BSD-3-Clause）：用 SciPy 积分、求根与稀疏/稠密线性代数精确复算解析模型。
+
+可实现部分：复用特征函数传态积分、Markov 链基本矩阵与辛本征值部分转置判据。
+
+缺少的条件：无。原文公式与主要定量结果齐全。
+
+比较方式与限制：式 (21) 级数与式 (22) 闭式差 <=2.4e-9；tau_eff=0.8/0.9 时 x_th=0.566992/0.708055，x_{2/3}=0.242679/0.207558。 详见 directions/control/OLIVARES_IPS_TELEPORTATION_COMPARISON.md。
+
+来源与版本：
+
+- [Physical Review A 67, 032314 (2003)；arXiv:quant-ph/0209140v2](https://arxiv.org/abs/quant-ph/0209140)：式 (10)–(23)、图 4–5。
+
+## Teleportation improvement by conditional measurements on the two-mode squeezed vacuum
+
+[论文](https://doi.org/10.1103/PhysRevA.65.062306) · `doi:10.1103/PhysRevA.65.062306`
+
+平台：条件光子减除/增加双模压缩真空、Hofmann 转移算符与数差-相位和传态。材料：全文。收录：参考库。角色：method。
+
+当前状态：**论文复现已核对**。完整复现。lambda=0.8 时标准/光子减除相干态保真度为 0.900000/0.924585（原文 0.9000/0.9246）；最大相对提升 15.28% 位于 lambda=0.372026；lambda_ps(2/3)=0.181580 形成非空量子窗口；条件资源冯·诺依曼熵全程更高；数差-相位和协议在中等压缩下条件资源优于标准资源，高压缩或大 k 时标准资源反超，与图 7-8 一致。
+
+运行记录：
+
+- [Teleportation improvement by conditional measurements on the two-mode squeezed vacuum 的主要定量结果能复现吗？](results/cochrane-conditional-epr-20261220/metrics.json)：完整复现。lambda=0.8 时标准/光子减除相干态保真度为 0.900000/0.924585（原文 0.9000/0.9246）；最大相对提升 15.28% 位于 lambda=0.372026；lambda_ps(2/3)=0.181580 形成非空量子窗口；条件资源冯·诺依曼熵全程更高；数差-相位和协议在中等压缩下条件资源优于标准资源，高压缩或大 k 时标准资源反超，与图 7-8 一致。 限制：仅理想无损条件资源与相干态输入（与原文一致）；平均保真度用 64x64 Gauss-Hermite 特征函数积分求值，未直接数值积分式 (16)-(17) 的含相位表达。
+
+可复用源码：
+
+- [SciPy](https://github.com/scipy/scipy)（可借用工具；许可：BSD-3-Clause）：用 SciPy 积分、求根与稀疏/稠密线性代数精确复算解析模型。
+
+可实现部分：复用特征函数传态积分、Markov 链基本矩阵与辛本征值部分转置判据。
+
+缺少的条件：无。原文公式与主要定量结果齐全。
+
+比较方式与限制：lambda=0.8 相干态保真度 0.900000/0.924585（原文 0.9000/0.9246）；最大提升 15.28% 位于 lambda=0.3720；lambda_ps(2/3)=0.181580。 详见 directions/control/COCHRANE_CONDITIONAL_EPR_COMPARISON.md。
+
+来源与版本：
+
+- [Physical Review A 65, 062306 (2002)；arXiv:quant-ph/0108051v1](https://arxiv.org/abs/quant-ph/0108051)：式 (1)–(3)、(12)–(13)、(52)–(63)、图 3、6–9。
+
+## Entanglement purification of Gaussian continuous variable quantum states
+
+[论文](https://doi.org/10.1103/PhysRevLett.84.4002) · `doi:10.1103/PhysRevLett.84.4002`
+
+平台：总激发数 QND 投影、热损耗双侧符合与级联腔交叉 Kerr 测量。材料：全文。收录：参考库。角色：method。
+
+当前状态：**论文复现已核对**。完整复现。r=1 时 m=2,4,8,16 的纠缠增加概率为 0.203507/0.896714/0.999032/0.999999，每对蒸馏效率单调上升至 2.032369 ebits；双侧损耗符合使总产率下降而条件纠缠不变；式 (9) 时间窗为 2.4868 ns < T < 28.8095 ns，原文 8 ns 位于窗内。
+
+运行记录：
+
+- [Entanglement purification of Gaussian continuous variable quantum states 的主要定量结果能复现吗？](results/duan-gaussian-purification-20261220/metrics.json)：完整复现。r=1 时 m=2,4,8,16 的纠缠增加概率为 0.203507/0.896714/0.999032/0.999999，每对蒸馏效率单调上升至 2.032369 ebits；双侧损耗符合使总产率下降而条件纠缠不变；式 (9) 时间窗为 2.4868 ns < T < 28.8095 ns，原文 8 ns 位于窗内。 限制：纯态与损耗部分按原文理想投影模型求和；未对级联腔主方程做含全部缺陷的随机主方程数值积分，仅按式 (8)-(9) 核对时间窗。
+
+可复用源码：
+
+- [SciPy](https://github.com/scipy/scipy)（可借用工具；许可：BSD-3-Clause）：用 SciPy 积分、求根与稀疏/稠密线性代数精确复算解析模型。
+
+可实现部分：复用特征函数传态积分、Markov 链基本矩阵与辛本征值部分转置判据。
+
+缺少的条件：无。原文公式与主要定量结果齐全。
+
+比较方式与限制：r=1 时 m=16 纠缠增加概率 0.999999、每对效率 2.032369 ebits；QND 时间窗 2.4868 ns < T < 28.8095 ns，原文 8 ns 位于窗内。 详见 directions/control/DUAN_GAUSSIAN_PURIFICATION_COMPARISON.md。
+
+来源与版本：
+
+- [Physical Review Letters 84, 4002 (2000)；arXiv:quant-ph/9912017v2](https://arxiv.org/abs/quant-ph/9912017)：式 (1)–(9)。
+
+## Perfect Transfer of Arbitrary States in Quantum Spin Networks
+
+[论文](https://doi.org/10.1103/PhysRevA.71.032312) · `doi:10.1103/PhysRevA.71.032312`
+
+平台：XX 自旋网络、两链/一链超立方体、均匀链无理数判据与工程化耦合链。材料：全文。收录：参考库。角色：method。
+
+当前状态：**论文复现已核对**。完整复现。d=1..4 时 P_3^{xd} 量子完美传态概率均为 1（矩阵演化 d=4 误差 <1e-12），经典闭式 4/14/40/114 与 Markov 链基本矩阵精确解 d=1..3 的 4/18/55.285714 一致；N_C=2..20 工程化链传输概率均为 1（误差 <1e-12）；N=4..20 的 cos(2 theta)/cos(theta) 均为无理数。
+
+运行记录：
+
+- [Perfect Transfer of Arbitrary States in Quantum Spin Networks 的主要定量结果能复现吗？](results/christandl-arbitrary-transfer-20261220/metrics.json)：完整复现。d=1..4 时 P_3^{xd} 量子完美传态概率均为 1（矩阵演化 d=4 误差 <1e-12），经典闭式 4/14/40/114 与 Markov 链基本矩阵精确解 d=1..3 的 4/18/55.285714 一致；N_C=2..20 工程化链传输概率均为 1（误差 <1e-12）；N=4..20 的 cos(2 theta)/cos(theta) 均为无理数。 限制：只要求仿真复现，未搭建自旋网络硬件；单激发子空间矩阵演化等价于任意二能级输入态传输（全局相位可由局域相位门修正）。
+
+可复用源码：
+
+- [SciPy](https://github.com/scipy/scipy)（可借用工具；许可：BSD-3-Clause）：用 SciPy 积分、求根与稀疏/稠密线性代数精确复算解析模型。
+
+可实现部分：复用特征函数传态积分、Markov 链基本矩阵与辛本征值部分转置判据。
+
+缺少的条件：无。原文公式与主要定量结果齐全。
+
+比较方式与限制：P_3^{xd} 在 pi/sqrt2 完美传态；经典闭式 4/14/40/114 与 Markov 精确解一致；N_C=2..20 工程化链传输概率均为 1。 详见 directions/control/CHRISTANDL_ARBITRARY_TRANSFER_COMPARISON.md。
+
+来源与版本：
+
+- [Physical Review A 71, 032312 (2005)；arXiv:quant-ph/0411020v2](https://arxiv.org/abs/quant-ph/0411020)：式 (21)、(27)、(33)、(52)–(60)。
+
+## Inseparability criterion for continuous variable systems
+
+[论文](https://doi.org/10.1103/PhysRevLett.84.2722) · `doi:10.1103/PhysRevLett.84.2722`
+
+平台：EPR 总方差判据、高斯标准形与热损耗双模压缩真空。材料：全文。收录：参考库。角色：method。
+
+当前状态：**论文复现已核对**。完整复现。r=1 热损耗 TMSV 在 n_bar=0, 0.1, 1, 5 下 DGCZ 判据与 PPT 判据在全部 24 个采样时刻一致，123 组不对称参数点全符；n_bar=0.1 时 t_crit=16.720978（eta*t_crit=0.836049）；大 n_bar 渐近比值 0.997845；300 组合成分离高斯态全部满足方差下界。
+
+运行记录：
+
+- [Inseparability criterion for continuous variable systems 的主要定量结果能复现吗？](results/duan-giedke-inseparability-20261220/metrics.json)：完整复现。r=1 热损耗 TMSV 在 n_bar=0, 0.1, 1, 5 下 DGCZ 判据与 PPT 判据在全部 24 个采样时刻一致，123 组不对称参数点全符；n_bar=0.1 时 t_crit=16.720978（eta*t_crit=0.836049）；大 n_bar 渐近比值 0.997845；300 组合成分离高斯态全部满足方差下界。 限制：采用 [x,p]=i（真空方差 1/2）单位制；标准形 II 的一般求解未单独实现，用对称标准形 I 的 a0=1 与 PPT 等价性覆盖原文损耗示例。
+
+可复用源码：
+
+- [SciPy](https://github.com/scipy/scipy)（可借用工具；许可：BSD-3-Clause）：用 SciPy 积分、求根与稀疏/稠密线性代数精确复算解析模型。
+
+可实现部分：复用特征函数传态积分、Markov 链基本矩阵与辛本征值部分转置判据。
+
+缺少的条件：无。原文公式与主要定量结果齐全。
+
+比较方式与限制：DGCZ 与 PPT 在 123 组参数点判定一致；n_bar=0.1 时 t_crit=16.720978；大 n_bar 渐近比值 0.997845。 详见 directions/control/DUAN_GIEDKE_INSEPARABILITY_COMPARISON.md。
+
+来源与版本：
+
+- [Physical Review Letters 84, 2722 (2000)；arXiv:quant-ph/9908056v2](https://arxiv.org/abs/quant-ph/9908056)：式 (2)–(3)、(8)、(15)–(20)。

@@ -2063,3 +2063,19 @@ van Loock 图 5、6 同档共用一个泵浦。先分别算两个阈值区间可
 - **谐振链两端点跃迁**：`eigh` 的 `v[:, k]` 是本征矢，位点振幅是 `v[j, :]`；周期链 $N=2$ 有两条键，直接耦合 $-2cq_1q_2$ 在 $c=0.4$ 时最大对数负性 $0.7554$（>0.6），而含 $(1+2c)$ 自能项的弹簧模型为 $0.5566$，需按原文模型分别列出。
 - **二维波函数离散核的归一化**：猫态波函数在网格上满足 $\sum|\psi_{ij}|^2\Delta x^2=1$ 后，约化矩阵 $M_{ij}=\sum_k\psi_{ik}\psi_{jk}^*\Delta x$ 的迹为 $\sum_i M_{ii}$，不能再多除或多乘 $\Delta x$；高斯积分核在 $\alpha\beta<0.5$ 时和坐标宽度 $1/\sqrt{2P}$ 超出固定截断窗口，离散核对照应选在窗口收敛的范围（$\alpha\beta\ge0.5$），小参数区用闭式解。
 - **印刷符号冲突的处理**：Parker 等式 (45) 的 $+2d^2\delta_{jk}$ 与式 (47) 明印的 $e^{-2d^2}$ 及大 $d$ 极限矛盾，按式 (47) 计算并保留 $d=1,a=b=0$ 未提纯的边界点，不为凑全对而隐瞒反例。
+
+## 非高斯传态、QND 纯化、自旋网络与不可分判据复算（2026-12-20）
+
+本轮继续由单一助手独立完成五篇完整复现：[Olivares 等非结论性光子减除传态](../directions/control/OLIVARES_IPS_TELEPORTATION_COMPARISON.md)、[Cochrane 等条件测量 EPR 传态](../directions/control/COCHRANE_CONDITIONAL_EPR_COMPARISON.md)、[Duan 等高斯纠缠纯化](../directions/control/DUAN_GAUSSIAN_PURIFICATION_COMPARISON.md)、[Christandl 等任意态完美传态](../directions/control/CHRISTANDL_ARBITRARY_TRANSFER_COMPARISON.md)与[Duan 等连续变量不可分判据](../directions/control/DUAN_GIEDKE_INSEPARABILITY_COMPARISON.md)。
+
+### 闭式与独立级数互验，极限情形先定符号
+
+- **有效透射率替换后用闭式与级数互验**：Olivares 等 IPS 模型将 $\eta\to1,\tau\to\tau_{\rm eff}$ 后，式 (22) 闭式与式 (21) 四重求和（$n_{\max}=22$）在 $x\le0.5$ 处吻合至 $10^{-11}$–$10^{-16}$。写单元测试时先按式 (22) 核对 $\tau_{\rm eff}=0$（保真度退化为 $0.5$）与 $\tau_{\rm eff}=1$（严格优于 TWB）的极限，避免凭直觉写错渐近值。
+- **EPR 方差符号用极限情形判定**：DGCZ 判据在 $[x,p]=i$ 单位制下，TMSV 的标准形交叉关联取 $c=-c'=-\sinh(2r)e^{-2\eta t}$ 时，$a=1$ 总方差为 $2n-2|c|=2e^{-2r}$ 且随压缩增大趋零；若误取 $c>0$ 会得 $2(n+|c|)>2$ 而把纠缠误判为可分。复现先用 $r=0$（真空）与 $r\to\infty$（EPR 极限）检查符号，再与 PPT 辛本征值逐点对照。
+- **物理时间与无量纲时间区分**：DGCZ 式 (20) 的 $t_{\rm crit}$ 是物理时间，绘图横轴为 $\eta t$；Duan 纯化式 (9) 的 $\chi,\kappa,\gamma$ 均带 $2\pi$ 因子，须统一为角频率后再代入纳秒窗口。
+
+### 转移算符等价性与组合投影
+
+- **Hofmann 转移算符与特征函数积分等价**：Cochrane 等的光子减除/增加 EPR 资源保真度可用 $64\times64$ Gauss–Hermite 特征函数积分精确求值，相干态主例与图 9 最大提升点均吻合至 $10^{-4}$ 以内；未归一化相位态的联合概率密度 $P(\phi_+)$ 在 $[-\pi,\pi]$ 上积分值为 $2\pi$ 而非 $1$，测试积分归一化时需注意。
+- **QND 总激发数投影**：$m$ 对 TMSV 投影到总激发数 $j$ 的子空间维数为 $f_j^{(m)}=\binom{j+m-1}{j}$，概率 $p_j=(1-\lambda^2)^m\lambda^{2j}f_j^{(m)}$ 在 $j_{\max}=400$ 处归一化误差 $<10^{-9}$；损耗下双侧符合 $j_A=j_B$ 仅乘上 $e^{-(\eta_A+\eta_B)\tau j}$，条件纠缠不变而产率下降。
+- **超立方体经典 hitting time 的平稳近似**：Christandl 等式 (54) 用 $P^{2n}_{A,B}\to a_0$ 近似求和，闭式 $2d-2+\frac43 3^d$ 略低于 $3^d$ 状态 Markov 链基本矩阵的精确解（$d=2,3$ 时为 $18$ 与 $55.285714$）；连续时间量子游走用笛卡尔积邻接矩阵直接对角化即可验证 $t_0=\pi/\sqrt2$ 完美传态。

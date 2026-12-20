@@ -2243,6 +2243,30 @@ Vacuum overlap is analytic, so omitted tails decay as omega^-4.
 
 
 
+## [christandl_arbitrary_transfer.py](scripts/christandl_arbitrary_transfer.py)
+
+Christandl et al., PRA 71, 032312 (2005): perfect transfer of arbitrary states in spin networks.
+
+### `cartesian_power_p3(d)`
+
+Adjacency matrix of P_3^{x d} (3^d vertices).
+
+### `antipodal_transfer_prob(A, t)`
+
+
+
+### `classical_hitting_time_exact(d)`
+
+Exact mean hitting time from (1,...,1) to (3,...,3) on P_3^{x d} via (I-Q)^{-1} 1.
+
+### `uniform_chain_spectrum(N)`
+
+
+
+### `run(output, plot=False)`
+
+
+
 ## [christandl_perfect_transfer.py](scripts/christandl_perfect_transfer.py)
 
 Christandl, Datta, Ekert & Landahl, PRL 92, 187902 (2004): perfect state transfer.
@@ -2604,6 +2628,30 @@ Cirac 等 (1997) 图 2。由暗态设计脉冲，在两腔完整单激发空间�
 
 
 ### `run(source, output)`
+
+
+
+## [cochrane_conditional_epr.py](scripts/cochrane_conditional_epr.py)
+
+Cochrane, Ralph & Milburn, PRA 65, 062306 (2002): conditional two-mode squeezed vacuum teleportation.
+
+### `entropy_tmsv(lam)`
+
+Von Neumann entropy (ebits) of standard TMSV with lambda = tanh r.
+
+### `entropy_photon_subtracted(lam, n_max=80)`
+
+Eq. (1): S = -sum p_n log2 p_n with p_n = (1-lam^2)^3/(1+lam^2) * (n+1)^2 lam^{2n}.
+
+### `phase_sum_prob(phi, lam, n_max=80)`
+
+Eq. (52): joint phase probability P(phi_+) for photon-subtracted EPR state.
+
+### `number_phase_fidelity(lam, alpha, k, kind='ps', n_max=60)`
+
+Eqs. (54)-(63): number-difference/phase-sum teleportation fidelity for coherent input alpha.
+
+### `run(output, plot=False)`
 
 
 
@@ -4511,6 +4559,26 @@ Smallest common integer-grid fraction, using exact printed decimals.
 
 
 
+## [duan_gaussian_purification.py](scripts/duan_gaussian_purification.py)
+
+Duan, Giedke, Cirac & Zoller, PRL 84, 4002 (2000): purification of Gaussian CV entanglement.
+
+### `tmsv_entropy(r)`
+
+Von Neumann entropy (ebits) of a two-mode squeezed vacuum with squeezing r.
+
+### `f_j(j, m)`
+
+Number of ways to distribute total excitation j among m pairs: binom(j+m-1, j).
+
+### `outcome_dist(lam, m, loss_exp=0.0, j_max=400)`
+
+p_j = (1-lam^2)^m lam^{2j} f_j^{(m)} exp(-loss_exp * j).
+
+### `run(output, plot=False)`
+
+
+
 ## [duan_ghz_counts.py](scripts/duan_ghz_counts.py)
 
 Enumerate uncorrected accepted records for endpoint Dicke superpositions.
@@ -4540,6 +4608,33 @@ Normalized factors of 1 + ratio*x**n; each root has multiplicity one.
 
 
 ### `main() -> None`
+
+
+
+## [duan_giedke_inseparability.py](scripts/duan_giedke_inseparability.py)
+
+Duan, Giedke, Cirac & Zoller, PRL 84, 2722 (2000): inseparability criterion for CV systems.
+
+### `dgcz_variance(n, c, cp, a=1.0)`
+
+Total variance of u = a x1 + x2/a, v = a p1 - cp x2 (with c, cp correlations in standard form I).
+
+In [x,p]=i units, single-mode vacuum variance is 1/2. For symmetric standard form n=m,
+<x1^2>=<x2^2>=<p1^2>=<p2^2>=n/2, <x1 x2>=c/2, <p1 p2>=cp/2.
+
+### `dgcz_bound(a=1.0)`
+
+Eq. (3): separable bound a^2 + 1/a^2 in [x,p]=i units.
+
+### `simon_symplectic_eigenvalue(n, c, cp)`
+
+Smallest PT symplectic eigenvalue in [x,p]=i units (vacuum = 1/2).
+
+### `thermal_loss_crit_time(r, eta, n_bar)`
+
+Eq. (20): critical transmission time t_crit = 1/(2 eta) ln(1 + (1 - e^{-2r})/(2 n_bar)).
+
+### `run(output, plot=False)`
 
 
 
@@ -7640,6 +7735,42 @@ Returns a dict with keys
     empirical : sum_{n>=1} w_n/(1 + n g^2)  (paper's original form, n=0 out)
     balance   : sum_n w_n balance_n (energy residual, diagnostic)
 
+## [olivares_ips_teleportation.py](scripts/olivares_ips_teleportation.py)
+
+Olivares, Paris & Bonifacio, PRA 67, 032314 (2003): inconclusive photon subtraction teleportation.
+
+### `tau_eff(tau, eta)`
+
+Eq. (13): effective transmissivity.
+
+### `click_prob(x, te)`
+
+Eq. (14): p_11(x, tau_eff).
+
+### `fidelity_ips(x, te)`
+
+Eq. (22): average coherent-state teleportation fidelity with IPS resource.
+
+### `fidelity_twb(x)`
+
+Eq. (23): standard twin-beam average fidelity.
+
+### `fidelity_ips_series(x, te, n_max=22)`
+
+Direct evaluation of the Fock-basis double sum in Eq. (21) (with eta=1, tau=tau_eff).
+
+### `diff_number_squeezing(x, te)`
+
+Eq. (15): normalized variance of n_a - n_b.
+
+### `thresholds(te)`
+
+
+
+### `run(output, plot=False)`
+
+
+
 ## [opo_spectrum.py](scripts/opo_spectrum.py)
 
 Below-threshold OPO spectrum and comparisons with digitized vector plots.
@@ -8491,281 +8622,6 @@ Average opposing acceleration in m/s², omitting low-support bins.
 
 
 ### `evaluate.add(family, scenario, metric, ref, value)`
-
-
-
-## [photonic_gate.py](scripts/photonic_gate.py)
-
-Duan & Kimble 2004 / arXiv:quant-ph/0309187v1
-"Scalable photonic quantum computation through cavity-assisted interaction"
-
-Independent numerical reproduction of the cavity-assisted controlled phase-flip
-(CPF) gate computed from the dynamics of the paper (Eqs. 2-4, non-Hermitian
-atomic decay included via -i gamma_s/2 on |e>), using only the Python 3
-standard library.  The script is self-contained and movable: it reads no files
-and depends on no absolute path.
-
-Covered checks (per protocol):
-  * gate truth table AND atomic reset (operator identity Eq. 1)
-  * Fig. 2a  : reflected pulse shapes for atom in |1> and |0>, peak shift and
-                reflection delay  (error budget 2/kappa)
-  * Fig. 2b  : gate fidelity F vs kappa*T at {100,120,150,180,240}  (target
-                deviation 0.0006 from the independently-read original values
-                0.987,0.991,0.994,0.996,0.999)
-  * Fig. 2c  : spontaneous-emission loss P_s vs g/kappa in {2,3,4,5,6} at
-                kappa*T = 120  (T/5 = 24/kappa) compared with the empirical
-                fit P_s = 1/(1+2 g^2/(kappa gamma_s))
-  * experimental parameters  (kappa,gamma_s,g)/2pi = (8,5.2,25) MHz  -> P_e
-  * coupling robustness: conditional phase and output shape vs g
-  * energy conservation and step-size convergence
-
-Loss conventions, honestly separated (we do NOT tune parameters to match the
-paper's target: the paper's empirical curve is an incoherent two-channel
-branching fit, whereas a direct coherent single-photon input-output calculation
-gives an asymptotic loss a factor ~2 larger; this ambiguity is reported).
-
-Numerical method: the input-output equations are integrated with 4th-order
-Runge-Kutta on the same midpoint grid as the input samples, so that every
-time-domain output sample g_out[n] = f(t_n) + sqrt(kappa) v(t_n) is a
-self-consistent sample of the input-output relation (t_n = (n+1/2) dt).  The
-integrator is cross-validated against the analytic reflection coefficients
-r0(w), r1(w) in the --test suite.
-
-Usage:
-  python3 photonic_gate.py --test         run all assertions, print summary text
-  python3 photonic_gate.py --summary      default computations, compact text
-  python3 photonic_gate.py [--json]       default computations, JSON (reproducible)
-The default JSON can be large (curve arrays); pipe through a parser for a summary.
-
-### `cabs2(z)`
-
-
-
-### `norm2_ldt(seq, dt)`
-
-sum |z_i|^2 dt over a list of complex numbers.
-
-### `overlap(f, g, dt)`
-
-(f,g) = sum f_i^* g_i dt.
-
-### `class LinInterp(object)`
-
-Piecewise-linear interpolation of a complex envelope sampled at
-t_n = (n+0.5)*dt, n = 0..N-1  (midpoint grid on [0, N*dt]).
-
-### `LinInterp.__init__(self, fvals, dt)`
-
-
-
-### `LinInterp.__call__(self, t)`
-
-
-
-### `gauss_env(t, T)`
-
-Un-normalised Gaussian envelope exp(-(t-T/2)^2/(T/5)^2).
-
-### `make_input(T, N)`
-
-Normalised input single-photon pulse on [0,T] with N midpoint samples.
-Returns (dt, list of complex amplitudes).  sum |f|^2 dt = 1.
-
-### `integrate(finterp, dt, N, kappa, g, gamma_s, delta=0.0)`
-
-Integrate the single-excitation amplitude equations on the SAME midpoint
-grid as the input pulse:
-
-    dv/dt = -(i delta + kappa/2) v - i g w - sqrt(kappa) f(t)
-    dw/dt = -i g v - (gamma_s/2) w
-
-with f(t) a (complex) input amplitude, v the cavity amplitude and w the
-atomic |e> amplitude.
-
-Sampling convention (corrected): the output sample at the input midpoint
-t_n=(n+1/2) dt must read  g_out[n] = f(t_n) + sqrt(kappa) v(t_n)  with v
-taken at the SAME time.  RK4 therefore advances t from 0 to the first
-midpoint by a half step, then by full dt steps between successive midpoints,
-and finishes with a half step to T = N*dt.  All returned arrays {v, w, g_out}
-are sampled at the input times t_n; vT, wT are the amplitudes at the final
-time T (trapped-photon record for the energy balance).
-
-Returns dict with:
-  v, w      : amplitude arrays at the input midpoints
-  g_out     : output amplitude array  f + sqrt(kappa) v (consistent samples)
-  loss      : unconditioned spontaneous-emission loss gamma_s sum|w|^2 dt
-  vT, wT    : amplitudes at the final time T
-
-### `integrate.deriv(t, vv, ww)`
-
-
-
-### `integrate.rk4(t, vv, ww, h)`
-
-
-
-### `reflect_pulse(T, N, kappa, g, gamma_s, delta=0.0)`
-
-Full reflection computation for one pulse and one atomic branch.
-Returns dict with dt, input, output, loss and arrays.
-
-### `peak_and_centroid(amps, dt)`
-
-Peak and intensity centroid of |amp|^2 on the midpoint grid.
-
-### `group_delay_num(rfunc, w0, eps, kappa)`
-
-Numerical d/dw arg r(w) at w0 via central finite differences.
-
-### `group_delay(rfunc, w0, eps=1e-06)`
-
-d arg(r)/dw at w0 with phase unwrapping.
-
-### `group_delay.phase(w)`
-
-
-
-### `r0_func(kappa, delta=0.0)`
-
-Empty-cavity (atom in |0>) field reflection coefficient.
-r = -(kappa/2 - i x)/(kappa/2 + i x),  x = delta - w.
-
-### `r0_func.r(w)`
-
-
-
-### `r1_func(kappa, g, gamma_s, delta=0.0)`
-
-Atom in |1>, coupled cavity, single-excitation reflection coefficient.
-r = [(-kappa/2 + i x) + g^2/(gamma_s/2 - i w)] /
-    [( kappa/2 + i x) + g^2/(gamma_s/2 - i w)],   x = delta - w.
-
-### `r1_func.r(w)`
-
-
-
-### `gate_fidelity(fin, g0, g1, dt)`
-
-Fidelity F of the atom-photon CPF reflection for input
-   (|0>+|1>)(|h>+|v>)/2.
-
-Ideal target: |0,h> -> -|0,h>, |0,v> -> |0,v>, |1,h> -> |1,h>, |1,v> -> |1,v>.
-a_mu = <f_in | g_mu>  (unnormalised), |g0|=1, |g1|^2 = 1-Ps.
-
-Candidate figures of merit returned:
-  F        : per-reflected-branch renormalised shape-mismatch fidelity
-             | 1/4 (2 - a0n + a1n) |^2 , a_mun = a_mu / ||g_mu||
-  F_cond   : recondition on no photon loss: |<D|A>|^2 / <A|A>
-  F_uncond : raw overlap with loss counted
-The paper's Fig. 2b number is identified here with F (shape-only, loss
-excluded); F_cond and F_uncond are reported to make the convention
-dependence explicit.
-
-### `photon_index(cj, ck)`
-
-
-
-### `mat_Uaj()`
-
-exp(i pi |0><0| |j-h><j-h|).  idx = atom*4 + photon.
-
-### `mat_Uak()`
-
-exp(i pi |0><0| |k-h><k-h|).
-
-### `mat_Ujk()`
-
-exp(i pi |j-h><j-h| |k-h><k-h|)  (target gate on photons).
-
-### `mat_Ra(theta)`
-
-Single-bit rotation on the atom:
-R|0>=+c|0>+s|1> ; R|1>=-s|0>+c|1>,  c=cos(theta/2), s=sin(theta/2).
-
-### `mat_vec(M, v)`
-
-
-
-### `atom_state(phi)`
-
-Symmetric initial atomic superposition (|0>+|1>)/sqrt(2).
-
-### `run_gate_sequence(psi_phot)`
-
-Apply Eq. (1):
-   RHS = U_aj Ra(-pi/2) U_ak Ra(pi/2) U_aj   on |psi_phot> x |Phi_a>
-   LHS = U_jk  on |psi_phot> x |Phi_a>.
-Returns LHS, RHS (8-dim complex lists), and atom-reset info.
-
-### `gate_reset_check(psi_phot)`
-
-Return max |LHS - RHS| and the atomic marginal of RHS.
-
-### `truth_table()`
-
-Photonic truth table of the composed gate: |hh>->-|hh>, others +.
-
-### `compute_fig2a(kappa=1.0, g=3.0, gamma_s=1.0, kT=120.0, N=NSTEP)`
-
-
-
-### `compute_fig2a.ds(arr)`
-
-
-
-### `compute_fig2b(kappa=1.0, g=3.0, gamma_s=1.0, kt_list=(100.0, 120.0, 150.0, 180.0, 240.0), N=NSTEP, original=(0.987, 0.991, 0.994, 0.996, 0.999))`
-
-
-
-### `compute_fig2c(kappa=1.0, gamma_s=1.0, g_list=(2.0, 3.0, 4.0, 5.0, 6.0), kT=120.0, N=NSTEP)`
-
-
-
-### `compute_experimental(kappa=1.0, kT=120.0, N=NSTEP)`
-
-
-
-### `compute_robustness(kappa=1.0, gamma_s=1.0, g_list=None, kT=240.0, N=NSTEP)`
-
-Conditional phase and shape of the |1>-branch output vs g, and the
-|0>-branch phase.  Uses a long pulse (kappa*T=240) for near-adiabatic
-values as the paper's robustness claims refer to the typical region.
-
-### `convergence_report(kappa=1.0, g=3.0, gamma_s=1.0, kT=120.0)`
-
-Energy conservation and step-size convergence at kappa*T=120.
-
-### `_assert_about(name, val, target, tol)`
-
-
-
-### `run_tests()`
-
-
-
-### `_dft_crosscheck(kappa=1.0, g=3.0, gamma_s=1.0)`
-
-Cross-validate the time-domain RK4 integrator against the analytic
-frequency-domain reflection coefficients r0(w), r1(w) of the paper.
-
-Both routes use exactly the same continuous input: the piecewise-linear
-interpolation of the (midpoint) input samples.  The reference is built from
-the EXACT Fourier transform of that interpolant on the DFT frequency grid,
-multiplied by r(w), and inverted with a physical-frequency quadrature sum.
-The residual is therefore only RK4 / grid-quadrature error (the
-input-representation mismatch of a naive sampled-DTFT impulse-train against
-the continuous solver is eliminated).
-
-### `_dft_crosscheck.fl_exact(w)`
-
-int_0^T0 f_lin(t) e^{i w t} dt by integration by parts
-(f_lin is piecewise-linear, so f'' = 0 between break points).
-
-### `full_result()`
-
-
-
-### `main()`
 
 
 

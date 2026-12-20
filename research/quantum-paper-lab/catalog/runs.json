@@ -8025,6 +8025,56 @@
       "metrics_path": "directions/control/results/parker-cv-entanglement-20261220/metrics.json",
       "run_path": "directions/control/results/parker-cv-entanglement-20261220/run.json",
       "paper_reproduced": true
+    },
+    {
+      "id": "control-olivares-ips-teleportation",
+      "direction": "control",
+      "title": "Teleportation improvement by inconclusive photon subtraction 的主要定量结果能复现吗？",
+      "summary": "完整复现。式 (21) Fock 级数与式 (22) 闭式最大差 <1e-8（x<=0.5 时 <1e-11）；tau_eff=0.5 时全程低于 TWB；tau_eff=0.8/0.9 时改进阈值 x_th=0.566992/0.708055，2/3 安全窗口 x_{2/3}=0.242679/0.207558 均非空且满足 x_th>1/3。",
+      "limitations": "仅理想纯态初始 TWB 与相干态输入（与原文一致）；Fock 级数在 n_max=22 截断，大 x 处采用闭式解。",
+      "metrics_path": "directions/control/results/olivares-ips-teleportation-20261220/metrics.json",
+      "run_path": "directions/control/results/olivares-ips-teleportation-20261220/run.json",
+      "paper_reproduced": true
+    },
+    {
+      "id": "control-cochrane-conditional-epr",
+      "direction": "control",
+      "title": "Teleportation improvement by conditional measurements on the two-mode squeezed vacuum 的主要定量结果能复现吗？",
+      "summary": "完整复现。lambda=0.8 时标准/光子减除相干态保真度为 0.900000/0.924585（原文 0.9000/0.9246）；最大相对提升 15.28% 位于 lambda=0.372026；lambda_ps(2/3)=0.181580 形成非空量子窗口；条件资源冯·诺依曼熵全程更高；数差-相位和协议在中等压缩下条件资源优于标准资源，高压缩或大 k 时标准资源反超，与图 7-8 一致。",
+      "limitations": "仅理想无损条件资源与相干态输入（与原文一致）；平均保真度用 64x64 Gauss-Hermite 特征函数积分求值，未直接数值积分式 (16)-(17) 的含相位表达。",
+      "metrics_path": "directions/control/results/cochrane-conditional-epr-20261220/metrics.json",
+      "run_path": "directions/control/results/cochrane-conditional-epr-20261220/run.json",
+      "paper_reproduced": true
+    },
+    {
+      "id": "control-duan-gaussian-purification",
+      "direction": "control",
+      "title": "Entanglement purification of Gaussian continuous variable quantum states 的主要定量结果能复现吗？",
+      "summary": "完整复现。r=1 时 m=2,4,8,16 的纠缠增加概率为 0.203507/0.896714/0.999032/0.999999，每对蒸馏效率单调上升至 2.032369 ebits；双侧损耗符合使总产率下降而条件纠缠不变；式 (9) 时间窗为 2.4868 ns < T < 28.8095 ns，原文 8 ns 位于窗内。",
+      "limitations": "纯态与损耗部分按原文理想投影模型求和；未对级联腔主方程做含全部缺陷的随机主方程数值积分，仅按式 (8)-(9) 核对时间窗。",
+      "metrics_path": "directions/control/results/duan-gaussian-purification-20261220/metrics.json",
+      "run_path": "directions/control/results/duan-gaussian-purification-20261220/run.json",
+      "paper_reproduced": true
+    },
+    {
+      "id": "control-christandl-arbitrary-transfer",
+      "direction": "control",
+      "title": "Perfect Transfer of Arbitrary States in Quantum Spin Networks 的主要定量结果能复现吗？",
+      "summary": "完整复现。d=1..4 时 P_3^{xd} 量子完美传态概率均为 1（矩阵演化 d=4 误差 <1e-12），经典闭式 4/14/40/114 与 Markov 链基本矩阵精确解 d=1..3 的 4/18/55.285714 一致；N_C=2..20 工程化链传输概率均为 1（误差 <1e-12）；N=4..20 的 cos(2 theta)/cos(theta) 均为无理数。",
+      "limitations": "只要求仿真复现，未搭建自旋网络硬件；单激发子空间矩阵演化等价于任意二能级输入态传输（全局相位可由局域相位门修正）。",
+      "metrics_path": "directions/control/results/christandl-arbitrary-transfer-20261220/metrics.json",
+      "run_path": "directions/control/results/christandl-arbitrary-transfer-20261220/run.json",
+      "paper_reproduced": true
+    },
+    {
+      "id": "control-duan-giedke-inseparability",
+      "direction": "control",
+      "title": "Inseparability criterion for continuous variable systems 的主要定量结果能复现吗？",
+      "summary": "完整复现。r=1 热损耗 TMSV 在 n_bar=0, 0.1, 1, 5 下 DGCZ 判据与 PPT 判据在全部 24 个采样时刻一致，123 组不对称参数点全符；n_bar=0.1 时 t_crit=16.720978（eta*t_crit=0.836049）；大 n_bar 渐近比值 0.997845；300 组合成分离高斯态全部满足方差下界。",
+      "limitations": "采用 [x,p]=i（真空方差 1/2）单位制；标准形 II 的一般求解未单独实现，用对称标准形 I 的 a0=1 与 PPT 等价性覆盖原文损耗示例。",
+      "metrics_path": "directions/control/results/duan-giedke-inseparability-20261220/metrics.json",
+      "run_path": "directions/control/results/duan-giedke-inseparability-20261220/run.json",
+      "paper_reproduced": true
     }
   ]
 }

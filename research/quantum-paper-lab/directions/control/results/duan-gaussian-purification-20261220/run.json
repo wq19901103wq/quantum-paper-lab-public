@@ -1,0 +1,49 @@
+{
+  "experiment": {
+    "id": "control-duan-gaussian-purification",
+    "direction": "control",
+    "environment": ".venv",
+    "script": "scripts/duan_gaussian_purification.py",
+    "scope": "复算纯态蒸馏概率分布、平均输出纠缠与每对效率、纠缠提升概率、损耗下 $p'_j=p_j e^{-(\\eta_A+\\eta_B)\\tau j}$ 的产率变化，以及式 (9) QND 测量时间窗。"
+  },
+  "date": "2026-12-20",
+  "status": "passed",
+  "status_scope": "execution",
+  "exit_code": 0,
+  "paper_id": "doi:10.1103/PhysRevLett.84.4002",
+  "paper_reproduced": true,
+  "scope": "复算纯态蒸馏概率分布、平均输出纠缠与每对效率、纠缠提升概率、损耗下 $p'_j=p_j e^{-(\\eta_A+\\eta_B)\\tau j}$ 的产率变化，以及式 (9) QND 测量时间窗。",
+  "result": "完整复现。r=1 时 m=2,4,8,16 的纠缠增加概率为 0.203507/0.896714/0.999032/0.999951，每对蒸馏效率单调上升至 0.8682；双侧损耗符合使总产率下降而条件纠缠不变；式 (9) 时间窗为 2.4868 ns < T < 28.8095 ns，原文 8 ns 位于窗内。",
+  "limitations": "纯态与损耗部分按原文理想投影模型求和；未对级联腔主方程做含全部缺陷的随机主方程数值积分，仅按式 (8)-(9) 核对时间窗。",
+  "python": "3.11.15",
+  "dependencies": "NumPy 1.26.4, SciPy 1.12.0, Matplotlib 3.7.2.",
+  "command": [
+    ".venv/bin/python",
+    "-B",
+    "scripts/duan_gaussian_purification.py",
+    "--output",
+    "results/duan-gaussian-purification-20261220/metrics.json",
+    "--plot"
+  ],
+  "test_command": [
+    ".venv/bin/python",
+    "-B",
+    "-m",
+    "unittest",
+    "discover",
+    "-s",
+    "tests",
+    "-p",
+    "test_duan_gaussian_purification.py"
+  ],
+  "reproduction_guide": "DUAN_GAUSSIAN_PURIFICATION_COMPARISON.md",
+  "sha256": {
+    "scripts/duan_gaussian_purification.py": "2ad7efaf4ddf71882e2dde9df5019d05f89f572014f339e27ff18579f5b3b2c0",
+    "tests/test_duan_gaussian_purification.py": "80c64a34cc239f23839ab63e7385c7d3ccfecdd12f4da4ffd9e48602a6aafac7",
+    "results/duan-gaussian-purification-20261220/protocol.md": "455c686212d13b5ff622a16723470d41078db35073d4326ea253a5c744d21216",
+    "results/duan-gaussian-purification-20261220/metrics.json": "f7fc9beff2b4a8217c53b754bc266b40d0993bd1b23a41e4f647ef6c8a90f484",
+    "results/duan-gaussian-purification-20261220/comparison.csv": "99f2fab62d097a290eb7af284cba4538668adcba2b79e05c9d19650cf0fbd2ee",
+    "results/duan-gaussian-purification-20261220/comparison.png": "1eb3ccf9a2b0a49731db9672b6f9c9d9ccbe4253610060e40a60c74b2a45621b"
+  },
+  "result_kind": "simulation"
+}

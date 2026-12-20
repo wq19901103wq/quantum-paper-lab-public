@@ -1,0 +1,71 @@
+{
+  "paper_reproduced": true,
+  "initial_TMSV_r1_entropy_ebits": 2.336909300545897,
+  "pure_state_distillation": [
+    {
+      "m": 1,
+      "prob_sum": 0.9999999999999999,
+      "mean_E_out": 0.0,
+      "E_per_pair_initial": 2.336909300545897,
+      "E_per_pair_distilled": 0.0,
+      "prob_ent_increase": 0.0
+    },
+    {
+      "m": 2,
+      "prob_sum": 1.0,
+      "mean_E_out": 1.5886153665848284,
+      "E_per_pair_initial": 2.336909300545897,
+      "E_per_pair_distilled": 0.7943076832924142,
+      "prob_ent_increase": 0.20350718594028025
+    },
+    {
+      "m": 4,
+      "prob_sum": 1.0,
+      "mean_E_out": 5.590572320517558,
+      "E_per_pair_initial": 2.336909300545897,
+      "E_per_pair_distilled": 1.3976430801293895,
+      "prob_ent_increase": 0.8967137426176619
+    },
+    {
+      "m": 8,
+      "prob_sum": 1.0,
+      "mean_E_out": 14.357925839704537,
+      "E_per_pair_initial": 2.336909300545897,
+      "E_per_pair_distilled": 1.794740729963067,
+      "prob_ent_increase": 0.9990322079205625
+    },
+    {
+      "m": 16,
+      "prob_sum": 1.0,
+      "mean_E_out": 32.51790976800363,
+      "E_per_pair_initial": 2.336909300545897,
+      "E_per_pair_distilled": 2.032369360500227,
+      "prob_ent_increase": 0.9999990633784911
+    }
+  ],
+  "lossy_double_coincidence": [
+    {
+      "m": 2,
+      "total_yield_no_loss": 1.0,
+      "total_yield_with_loss": 0.899895727995014,
+      "mean_E_cond_no_loss": 1.5886153665848284,
+      "mean_E_cond_loss": 1.4986782513069965
+    },
+    {
+      "m": 8,
+      "total_yield_no_loss": 1.0,
+      "total_yield_with_loss": 0.6557959956704639,
+      "mean_E_cond_no_loss": 14.357925839704537,
+      "mean_E_cond_loss": 13.667429151267898
+    }
+  ],
+  "qnd_measurement_window": {
+    "n_bar": 1.3810978455418155,
+    "T_min_ns": 2.486795985810865,
+    "T_max_ns": 28.80949811152909,
+    "T_example_ns": 8.0,
+    "ratio_to_min": 3.2169908772759483,
+    "ratio_to_max": 0.277686198108343
+  },
+  "note": "Logarithms base 2 (ebits); total yield with loss is reduced by exp[-(eta_A+eta_B) tau j], while conditional entanglement at fixed j is unchanged."
+}

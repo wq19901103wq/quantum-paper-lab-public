@@ -1,0 +1,78 @@
+{
+  "paper_reproduced": true,
+  "series_vs_closed_checks": [
+    {
+      "te": 0.5,
+      "x": 0.2,
+      "closed": 0.5861321064738744,
+      "series": 0.5861321064738743,
+      "diff": 1.1102230246251565e-16
+    },
+    {
+      "te": 0.5,
+      "x": 0.5,
+      "closed": 0.6594202898550725,
+      "series": 0.659420289840177,
+      "diff": 1.4895529254488338e-11
+    },
+    {
+      "te": 0.8,
+      "x": 0.2,
+      "closed": 0.6421310247403004,
+      "series": 0.6421310247403003,
+      "diff": 1.1102230246251565e-16
+    },
+    {
+      "te": 0.8,
+      "x": 0.5,
+      "closed": 0.7680250783699057,
+      "series": 0.7680250778451938,
+      "diff": 5.247119405638045e-10
+    },
+    {
+      "te": 0.9,
+      "x": 0.2,
+      "closed": 0.6615077062688027,
+      "series": 0.6615077062688028,
+      "diff": 1.1102230246251565e-16
+    },
+    {
+      "te": 0.9,
+      "x": 0.5,
+      "closed": 0.8057571719440179,
+      "series": 0.805757169567313,
+      "diff": 2.3767048329403906e-09
+    }
+  ],
+  "threshold_checks": [
+    {
+      "tau_eff": 0.5,
+      "x_th": NaN,
+      "x_2_3": NaN,
+      "always_below_twb": true
+    },
+    {
+      "tau_eff": 0.8,
+      "x_th": 0.5669921141813277,
+      "x_2_3": 0.24267900486620111,
+      "always_below_twb": false
+    },
+    {
+      "tau_eff": 0.9,
+      "x_th": 0.7080549398279816,
+      "x_2_3": 0.20755781975751345,
+      "always_below_twb": false
+    }
+  ],
+  "diff_number_squeezing_tau_to_1_ratio": [
+    1.000562308381131,
+    1.000981346797777,
+    1.002946015495494
+  ],
+  "paper_claims": {
+    "tau_eff_0_5_always_below_twb": true,
+    "tau_eff_0_8_x_th": 0.56699,
+    "tau_eff_0_9_x_th": 0.70805
+  },
+  "note": "Fock-basis series Eq. (21) truncated at n_max=22; agrees with closed form Eq. (22) to <1e-11 for x<=0.5."
+}

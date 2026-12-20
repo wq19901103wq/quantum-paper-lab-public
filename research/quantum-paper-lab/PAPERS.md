@@ -1,6 +1,6 @@
 # 逐篇实现清单
 
-共 84 篇，786 项运行记录（含本地模拟与分析）；完整复现 23 篇。
+共 89 篇，791 项运行记录（含本地模拟与分析）；完整复现 28 篇。
 
 查跨方向的论文、方法和原文，可打开 [AI × 量子计算逐篇书目](docs/AI_QUANTUM_PAPERS.md)。本表按实现登记统计。
 
@@ -12,7 +12,7 @@
 | --- | ---: | --- |
 | [原子重排](directions/rearrangement/PAPERS.md) | 10 | 92 项运行记录；完整复现 0 篇 |
 | [成像、光镊生成与读出](directions/imaging-readout/PAPERS.md) | 7 | 48 项运行记录；完整复现 0 篇 |
-| [实验控制与自动优化](directions/control/PAPERS.md) | 37 | 270 项运行记录；完整复现 12 篇 |
+| [实验控制与自动优化](directions/control/PAPERS.md) | 42 | 275 项运行记录；完整复现 17 篇 |
 | [纠错与神经解码](directions/qec/PAPERS.md) | 28 | 363 项运行记录；完整复现 11 篇 |
 | [编译与调度](directions/compilation/PAPERS.md) | 2 | 13 项运行记录；完整复现 0 篇 |
 
@@ -23,7 +23,7 @@
 - 参考实现已运行：36 篇。
 - 尚缺实现条件：3 篇。
 - 背景与综述：2 篇。
-- 论文复现已核对：23 篇。
+- 论文复现已核对：28 篇。
 
 ## 运行与分析记录
 
@@ -813,3 +813,8 @@
 - [Continuous variable quantum teleportation with non-Gaussian resources 的主要定量结果能复现吗？](directions/control/results/dellanno-nongaussian-teleportation-20261220/metrics.json)：r=1 时光子减态在相干/压缩/Fock 输入下均最优；式 (25)/(26) 角度差 <=1.7e-6；Fock 态 r<=0.5 最大提升 53.70%。 限制：仅理想纯态与无损协议（与原文一致）；式 (14)–(15) 交叉项的 phi=pi 符号约定在报告中说明。
 - [Towards Quantum Entanglement in Nanoelectromechanical Devices 的主要定量结果能复现吗？](directions/control/results/eisert-nems-entanglement-20261220/metrics.json)：N=8 开链首峰 0.1747/0.3120/0.4244；t'=0.5 仅降 2.2%，t'=24 趋近基态端点纠缠 0.08853；双振子直接耦合最大 0.75537。 限制：图 3 热浴离散截断参数 M、Lambda 未在原文给出，未纳入达标范围；弹簧模型基态次近邻非零，单列说明。
 - [Entanglement quantification and purification in continuous variable systems 的主要定量结果能复现吗？](directions/control/results/parker-cv-entanglement-20261220/metrics.json)：高斯核纠缠与闭式差 <=8.6e-4，迹差 -2.5e-4；|A0|^2=0.3 猫态 d>=1.5 交换后由 0.8813 升至 1.0000 ebit。 限制：正文 A0=sqrt(0.5),d=1 的约数 0.881 与精确二维网格 0.9484 有差异；式 (45) 的 +2d^2 符号按式 (47) 的 exp(-2d^2) 处理并单列。
+- [Teleportation improvement by inconclusive photon subtraction 的主要定量结果能复现吗？](directions/control/results/olivares-ips-teleportation-20261220/metrics.json)：完整复现。式 (21) Fock 级数与式 (22) 闭式最大差 <1e-8（x<=0.5 时 <1e-11）；tau_eff=0.5 时全程低于 TWB；tau_eff=0.8/0.9 时改进阈值 x_th=0.566992/0.708055，2/3 安全窗口 x_{2/3}=0.242679/0.207558 均非空且满足 x_th>1/3。 限制：仅理想纯态初始 TWB 与相干态输入（与原文一致）；Fock 级数在 n_max=22 截断，大 x 处采用闭式解。
+- [Teleportation improvement by conditional measurements on the two-mode squeezed vacuum 的主要定量结果能复现吗？](directions/control/results/cochrane-conditional-epr-20261220/metrics.json)：完整复现。lambda=0.8 时标准/光子减除相干态保真度为 0.900000/0.924585（原文 0.9000/0.9246）；最大相对提升 15.28% 位于 lambda=0.372026；lambda_ps(2/3)=0.181580 形成非空量子窗口；条件资源冯·诺依曼熵全程更高；数差-相位和协议在中等压缩下条件资源优于标准资源，高压缩或大 k 时标准资源反超，与图 7-8 一致。 限制：仅理想无损条件资源与相干态输入（与原文一致）；平均保真度用 64x64 Gauss-Hermite 特征函数积分求值，未直接数值积分式 (16)-(17) 的含相位表达。
+- [Entanglement purification of Gaussian continuous variable quantum states 的主要定量结果能复现吗？](directions/control/results/duan-gaussian-purification-20261220/metrics.json)：完整复现。r=1 时 m=2,4,8,16 的纠缠增加概率为 0.203507/0.896714/0.999032/0.999999，每对蒸馏效率单调上升至 2.032369 ebits；双侧损耗符合使总产率下降而条件纠缠不变；式 (9) 时间窗为 2.4868 ns < T < 28.8095 ns，原文 8 ns 位于窗内。 限制：纯态与损耗部分按原文理想投影模型求和；未对级联腔主方程做含全部缺陷的随机主方程数值积分，仅按式 (8)-(9) 核对时间窗。
+- [Perfect Transfer of Arbitrary States in Quantum Spin Networks 的主要定量结果能复现吗？](directions/control/results/christandl-arbitrary-transfer-20261220/metrics.json)：完整复现。d=1..4 时 P_3^{xd} 量子完美传态概率均为 1（矩阵演化 d=4 误差 <1e-12），经典闭式 4/14/40/114 与 Markov 链基本矩阵精确解 d=1..3 的 4/18/55.285714 一致；N_C=2..20 工程化链传输概率均为 1（误差 <1e-12）；N=4..20 的 cos(2 theta)/cos(theta) 均为无理数。 限制：只要求仿真复现，未搭建自旋网络硬件；单激发子空间矩阵演化等价于任意二能级输入态传输（全局相位可由局域相位门修正）。
+- [Inseparability criterion for continuous variable systems 的主要定量结果能复现吗？](directions/control/results/duan-giedke-inseparability-20261220/metrics.json)：完整复现。r=1 热损耗 TMSV 在 n_bar=0, 0.1, 1, 5 下 DGCZ 判据与 PPT 判据在全部 24 个采样时刻一致，123 组不对称参数点全符；n_bar=0.1 时 t_crit=16.720978（eta*t_crit=0.836049）；大 n_bar 渐近比值 0.997845；300 组合成分离高斯态全部满足方差下界。 限制：采用 [x,p]=i（真空方差 1/2）单位制；标准形 II 的一般求解未单独实现，用对称标准形 I 的 a0=1 与 PPT 等价性覆盖原文损耗示例。

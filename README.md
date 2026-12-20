@@ -4,10 +4,15 @@
 
 [全项目累计进度与逐篇清单](research/quantum-paper-lab/docs/SIMULATION_PROGRESS.md)按五个方向和[四类状态](research/quantum-paper-lab/docs/AGENT_GUIDE.md#论文复现进度分类)汇总。续跑时保留此前达标的图表，当前状态只计一次。另见[逐篇容差复核](research/quantum-paper-lab/docs/TOLERANCE_REVIEW.md)。
 
-五个方向共登记 84 篇论文，786 条运行记录。**56 篇有仿真复现成果，其中 23 篇整篇达标、33 篇部分复现**。整篇按原文的模型、方法、基线、预算和结果选取规则判断。历史运行记录覆盖 78 篇论文，其中 23 篇整篇达标，34 篇运行了参考实现，16 篇跑通了部分作者工程，5 篇跑通了配套基线。其余 3 篇还缺实现条件，2 篇是背景或综述。部分复现详见[公开仓库首页](https://github.com/wq19901103wq/quantum-paper-lab-public#仿真复现进展)的分项清单。
+五个方向共登记 89 篇论文，791 条运行记录。**61 篇有仿真复现成果，其中 28 篇整篇达标、33 篇部分复现**。整篇按原文的模型、方法、基线、预算和结果选取规则判断。历史运行记录覆盖 83 篇论文，其中 28 篇整篇达标，34 篇运行了参考实现，16 篇跑通了部分作者工程，5 篇跑通了配套基线。其余 3 篇还缺实现条件，2 篇是背景或综述。部分复现详见[公开仓库首页](https://github.com/wq19901103wq/quantum-paper-lab-public#仿真复现进展)的分项清单。
 
 | 论文与报告 | 已复现的范围 |
 | --- | --- |
+| [Olivares 等，非结论性光子减除传态](research/quantum-paper-lab/directions/control/OLIVARES_IPS_TELEPORTATION_COMPARISON.md) | 完整复现。闭式与 Fock 级数差 ≤2.4×10⁻⁹；τ_eff=0.8/0.9 时改进阈值 0.566992/0.708055，2/3 安全窗口非空。 [判据与复跑](research/quantum-paper-lab/directions/control/results/olivares-ips-teleportation-20261220/run.json) |
+| [Cochrane 等，条件测量 EPR 传态](research/quantum-paper-lab/directions/control/COCHRANE_CONDITIONAL_EPR_COMPARISON.md) | 完整复现。相干态保真度 0.900000/0.924585（原文 0.9000/0.9246），最大相对提升 15.28%，数差-相位和排序一致。 [判据与复跑](research/quantum-paper-lab/directions/control/results/cochrane-conditional-epr-20261220/run.json) |
+| [Duan 等，高斯连续变量纠缠纯化](research/quantum-paper-lab/directions/control/DUAN_GAUSSIAN_PURIFICATION_COMPARISON.md) | 完整复现。m=16 纠缠增加概率 0.999999，每对效率 2.0324 ebits；QND 时间窗 2.4868–28.8095 ns 覆盖原文 8 ns。 [判据与复跑](research/quantum-paper-lab/directions/control/results/duan-gaussian-purification-20261220/run.json) |
+| [Christandl 等，任意态完美传态](research/quantum-paper-lab/directions/control/CHRISTANDL_ARBITRARY_TRANSFER_COMPARISON.md) | 完整复现。两链超立方体在 π/√2 完美传态，经典 hitting time 指数分离，工程化链 N_C≤20 概率均为 1。 [判据与复跑](research/quantum-paper-lab/directions/control/results/christandl-arbitrary-transfer-20261220/run.json) |
+| [Duan 等，连续变量不可分判据](research/quantum-paper-lab/directions/control/DUAN_GIEDKE_INSEPARABILITY_COMPARISON.md) | 完整复现。EPR 总方差下界与热损耗临界时间吻合，DGCZ 与 PPT 判据在 123 组参数点完全一致。 [判据与复跑](research/quantum-paper-lab/directions/control/results/duan-giedke-inseparability-20261220/run.json) |
 | [Gottesman–Kitaev–Preskill，振子量子比特编码](research/quantum-paper-lab/directions/qec/GKP_CODEWORDS_COMPARISON.md) | 完整复现。Δ=0.5 错误率 0.01219、Δ=0.25 为 5.35×10⁻⁷（<10⁻⁶）；d=18 九错误子空间正交张满全空间。 [判据与复跑](research/quantum-paper-lab/directions/qec/results/gkp-codewords-20261220/run.json) |
 | [Glancy 与 Knill，振子编码误差分析](research/quantum-paper-lab/directions/qec/GLANCY_KNILL_GKP_COMPARISON.md) | 完整复现。P_no_error=0.9/0.99 对应 Δ=k=0.21438/0.14903 与 10.391/22.015 光子（原文 0.214/10.4 与 0.149/22.1）。 [判据与复跑](research/quantum-paper-lab/directions/qec/results/glancy-knill-gkp-20261220/run.json) |
 | [Dell'Anno 等，非高斯资源连续变量传态](research/quantum-paper-lab/directions/control/DELLANNO_NONGAUSSIAN_TELEPORTATION_COMPARISON.md) | 完整复现。四类资源对五类输入的保真度排序、式 (25)/(26) 最优角误差 ≤1.7×10⁻⁶、Fock 态低压缩区提升 53.70%。 [判据与复跑](research/quantum-paper-lab/directions/control/results/dellanno-nongaussian-teleportation-20261220/run.json) |
@@ -591,7 +596,7 @@ MEK 图 8a 的逻辑门和 Deutsch 式（11）后的存在性结论得到验证�
 
 ### 逻辑加态、脉冲响应与其他仿真对照
 
-这 23 篇都有过运行记录。本批新增仿真、补算基线，并核对原图和作者归档。附加诊断和同一篇论文的新图不重复计数。
+这 28 篇都有过运行记录。本批新增仿真、补算基线，并核对原图和作者归档。附加诊断和同一篇论文的新图不重复计数。
 
 | 论文与报告 | 本次结果 |
 | --- | --- |

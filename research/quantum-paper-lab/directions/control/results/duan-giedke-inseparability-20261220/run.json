@@ -1,0 +1,49 @@
+{
+  "experiment": {
+    "id": "control-duan-giedke-inseparability",
+    "direction": "control",
+    "environment": ".venv",
+    "script": "scripts/duan_giedke_inseparability.py",
+    "scope": "复算式 (3) 可分下界、热损耗 TMSV 总方差与式 (20) 临界时间 $t_{\\rm crit}$、大 $\\bar n$ 渐近公式，并与 Simon/PPT 部分转置辛本征值判据在 123 组参数点上对照。"
+  },
+  "date": "2026-12-20",
+  "status": "passed",
+  "status_scope": "execution",
+  "exit_code": 0,
+  "paper_id": "doi:10.1103/PhysRevLett.84.2722",
+  "paper_reproduced": true,
+  "scope": "复算式 (3) 可分下界、热损耗 TMSV 总方差与式 (20) 临界时间 $t_{\\rm crit}$、大 $\\bar n$ 渐近公式，并与 Simon/PPT 部分转置辛本征值判据在 123 组参数点上对照。",
+  "result": "完整复现。r=1 热损耗 TMSV 在 n_bar=0, 0.1, 1, 5 下 DGCZ 判据与 PPT 判据在全部 24 个采样时刻一致，123 组不对称参数点全符；n_bar=0.1 时 t_crit=16.720978（eta*t_crit=0.836049）；大 n_bar 比值 1.000000；300 组合成分离高斯态全部满足方差下界。",
+  "limitations": "采用 [x,p]=i（真空方差 1/2）单位制；标准形 II 的一般求解未单独实现，用对称标准形 I 的 a0=1 与 PPT 等价性覆盖原文损耗示例。",
+  "python": "3.11.15",
+  "dependencies": "NumPy 1.26.4, SciPy 1.12.0, Matplotlib 3.7.2.",
+  "command": [
+    ".venv/bin/python",
+    "-B",
+    "scripts/duan_giedke_inseparability.py",
+    "--output",
+    "results/duan-giedke-inseparability-20261220/metrics.json",
+    "--plot"
+  ],
+  "test_command": [
+    ".venv/bin/python",
+    "-B",
+    "-m",
+    "unittest",
+    "discover",
+    "-s",
+    "tests",
+    "-p",
+    "test_duan_giedke_inseparability.py"
+  ],
+  "reproduction_guide": "DUAN_GIEDKE_INSEPARABILITY_COMPARISON.md",
+  "sha256": {
+    "scripts/duan_giedke_inseparability.py": "7937c57cc6a542b063ae50f8b4f055557c916b49c0fa201aa8c9dd931e07b751",
+    "tests/test_duan_giedke_inseparability.py": "72d8961e7e025ec438408d377c7736da899214b1a4491b8be44065fb6251d3c2",
+    "results/duan-giedke-inseparability-20261220/protocol.md": "3a19da323f3ec6ca276f90e97f6e4282337ebf49c583cf899028703a3e364b6b",
+    "results/duan-giedke-inseparability-20261220/metrics.json": "17cba3e3628f9fcf41d154735da3b7624a0878468a6076ef0482557b2fde9d5b",
+    "results/duan-giedke-inseparability-20261220/comparison.csv": "4647d8963cad34e2201268ed8604111d8a97d68407a44d6998db875dc34f06af",
+    "results/duan-giedke-inseparability-20261220/comparison.png": "1e14882f67dda25c3ee39bc3eebb9833628b5e22848a8ed8e4cb9148cb43e250"
+  },
+  "result_kind": "simulation"
+}

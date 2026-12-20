@@ -16453,6 +16453,10 @@ Condition on training. One ideal draw per d, including when taking B minus A.
 
 
 
+### `has_snapshots(root)`
+
+
+
 ### `analyze(folder)`
 
 
