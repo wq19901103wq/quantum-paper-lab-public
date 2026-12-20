@@ -1,11 +1,11 @@
 # 纠错与神经解码：逐篇实现状态
 
-365 项运行记录；完整复现 13 篇。共享基线运行不代表论文方法已实现。
+366 项运行记录；完整复现 14 篇。共享基线运行不代表论文方法已实现。
 
 ![纠错与神经解码的论文任务与评测路径](figures/papers.svg)
 
 由总仓库 scripts/render_catalog.py 生成；修改 catalog/papers.json 后重新生成。
-清单 SHA256：`189bd45ffd2b1b47b1c70bc40ee7b8324987cf2ddb4209b9b383eb76c08fdcb4`
+清单 SHA256：`0c4db7ce47822dd92442e144894e401a282a34b459461c369a36a347fcceffea`
 
 ## Learning high-accuracy error decoding for quantum processors
 
@@ -1183,3 +1183,29 @@
 来源与版本：
 
 - [arXiv:1605.03604v1 (2016)](https://arxiv.org/abs/1605.03604)：式 (1)–(7)、表 I–XIII、图 1–6。
+
+## Optimization of entanglement witnesses
+
+[论文](https://doi.org/10.1103/PhysRevA.62.052310) · `doi:10.1103/PhysRevA.62.052310`
+
+平台：纠缠见证最优性、2x4 边沿 PPT 纠缠态族与非可分解见证构造、正映射同构。材料：全文。收录：参考库。角色：method。
+
+当前状态：**论文复现已核对**。完整复现。式 (23) 边沿 PPTES 族 PPT 违背量 ≤1.4e-16；式 (24) tilde_rho_b^T_B=tilde_rho_b 误差 ≤2.2e-17；引理 6 的 epsilon_1=1.495e-3/8.519e-4/3.242e-4 > 0，W1 检出 tilde_rho_b，5000 组随机可分积态最小期望 0.008732、违背数 0。
+
+运行记录：
+
+- [Optimization of entanglement witnesses 的主要定量结果能复现吗？](results/lewenstein-entanglement-witnesses-20261220/metrics.json)：完整复现。式 (23) 边沿 PPTES 族 PPT 违背量 ≤1.4e-16；式 (24) tilde_rho_b^T_B=tilde_rho_b 误差 ≤2.2e-17；引理 6 的 epsilon_1=1.495e-3/8.519e-4/3.242e-4 > 0，W1 检出 tilde_rho_b，5000 组随机可分积态最小期望 0.008732、违背数 0。 限制：积态空间最小化采用 200 次重启交替最小化；多步投影序列 W_n 仅验证首步非可分解见证。
+
+可复用源码：
+
+- [SciPy](https://github.com/scipy/scipy)（可借用工具；许可：BSD-3-Clause）：用 SciPy/NumPy 精确求根、矩阵对角化与优化复算解析模型。
+
+可实现部分：复用 Wolf 高斯 rim 椭圆最小化与双模协方差矩阵工具。
+
+缺少的条件：无。原文公式与主要定量结果齐全。
+
+比较方式与限制：完整复现。式 (23) 边沿 PPTES 族 PPT 违背量 ≤1.4e-16；式 (24) tilde_rho_b^T_B=tilde_rho_b 误差 ≤2.2e-17；引理 6 的 epsilon_1=1.495e-3/8.519e-4/3.242e-4 > 0，W1 检出 tilde_rho_b，5000 组随机可分积态最小期望 0.008732、违背数 0。 详见 directions/qec/LEWENSTEIN_ENTANGLEMENT_WITNESSES_COMPARISON.md。
+
+来源与版本：
+
+- [Physical Review A 62, 052310 (2000)；arXiv:quant-ph/0005014v3](https://arxiv.org/abs/quant-ph/0005014)：定理 1–2、引理 5–6，式 (10)–(26)。

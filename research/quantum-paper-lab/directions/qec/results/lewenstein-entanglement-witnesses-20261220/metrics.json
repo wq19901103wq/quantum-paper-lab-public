@@ -1,0 +1,76 @@
+{
+  "paper_reproduced": true,
+  "ppt_family": [
+    {
+      "b": 0.0,
+      "min_eig": 0.0,
+      "min_pt": 0.0,
+      "min_trho": -1.251170116916312e-34,
+      "min_trho_pt": -1.251170116916312e-34,
+      "tilde_sym_err": 2.2371143170757382e-17
+    },
+    {
+      "b": 0.2,
+      "min_eig": 0.0,
+      "min_pt": -1.4919846078385144e-17,
+      "min_trho": -4.151865803338803e-17,
+      "min_trho_pt": -2.6399422267932172e-17,
+      "tilde_sym_err": 4.574979062016992e-19
+    },
+    {
+      "b": 0.5,
+      "min_eig": 0.0,
+      "min_pt": -2.6892515447535288e-18,
+      "min_trho": -4.987482073481201e-17,
+      "min_trho_pt": -3.829895505235327e-17,
+      "tilde_sym_err": 2.526119850179842e-18
+    },
+    {
+      "b": 0.8,
+      "min_eig": -2.338617911126933e-17,
+      "min_pt": -2.651689964566172e-17,
+      "min_trho": -5.739405237894786e-17,
+      "min_trho_pt": -1.2205724832999163e-17,
+      "tilde_sym_err": 4.171036452392089e-18
+    },
+    {
+      "b": 1.0,
+      "min_eig": 0.0,
+      "min_pt": 0.0,
+      "min_trho": -1.7733036143579058e-17,
+      "min_trho_pt": -9.325829813174158e-17,
+      "tilde_sym_err": 5.5927857926893454e-18
+    }
+  ],
+  "max_ppt_violation": 1.4316137688867263e-16,
+  "tilde_rho_symmetry_max_err": 2.2371143170757382e-17,
+  "witness_construction": [
+    {
+      "b": 0.2,
+      "eps1": 0.0014948302068778286,
+      "W1_detects": -0.0014970680694497856,
+      "min_sep_sample": 0.010466853266602603,
+      "choi_min_eig": -0.0414513685498777
+    },
+    {
+      "b": 0.5,
+      "eps1": 0.0008519004606638881,
+      "W1_detects": -0.0008526268138393754,
+      "min_sep_sample": 0.009322584125542745,
+      "choi_min_eig": -0.045304777157663303
+    },
+    {
+      "b": 0.8,
+      "eps1": 0.0003242177191021051,
+      "W1_detects": -0.00032432287032336225,
+      "min_sep_sample": 0.008731630523541926,
+      "choi_min_eig": -0.04673261952856391
+    }
+  ],
+  "min_separable_expectation": 0.008731630523541926,
+  "witness_optimization": {
+    "min_eig_W_opt": -0.045304777157663303,
+    "eps1_at_b0p5": 0.0008519004606638881
+  },
+  "note": "For 0<b<1, rho_b and tilde_rho_b are PPT (min eig >= -1e-17). tilde_rho_b satisfies Eq. (24) tilde_rho_b^T_B = tilde_rho_b to <1e-17, so W_b = P1 + P1^T_B has epsilon_1 > 0 and W_1 = (W_b - eps1*I)/(1-eps1) is a non-decomposable witness detecting tilde_rho_b while staying non-negative on 5000 random separable product states."
+}

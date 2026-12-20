@@ -9663,6 +9663,65 @@
         "quantum-control",
         "reproduction-methods"
       ]
+    },
+    {
+      "id": "adesso-extremal-entanglement-comparison",
+      "path": "directions/control/ADESSO_EXTREMAL_ENTANGLEMENT_COMPARISON.md",
+      "title": "Adesso、Serafini 与 Illuminati：Extremal entanglement and mixedness 对照",
+      "category": "implementation",
+      "summary": "完整复现。式 (67) GLEMS 谱 (1,1/mu) 误差 ≤2.6e-15，与 Adesso 2005 交叉差 8.9e-16；表 I 与图 4 纯度分区及式 (70) 对称上限全符；式 (71) 在 Gamma*t=1.2 纠缠猝死；式 (91) 闭式差 ≤1.1e-15，平均对数负性相对误差 2.6%–4.4%。",
+      "topic_ids": [
+        "quantum-squeezing",
+        "quantum-control",
+        "reproduction-methods"
+      ]
+    },
+    {
+      "id": "cavalcanti-steering-criteria-comparison",
+      "path": "directions/control/CAVALCANTI_STEERING_CRITERIA_COMPARISON.md",
+      "title": "Cavalcanti、Jones、Wiseman 与 Reid：Experimental criteria for steering 对照",
+      "category": "implementation",
+      "summary": "完整复现。CV 可分/加性/乘性边界与协方差矩阵差 ≤1.8e-15，且满足 mult < add < sep；Werner 态式 (39) 阈值 (sqrt5-1)/2=0.618034、式 (57)/(66) 阈值 1/sqrt3=0.577350、式 (64) 阈值 1/sqrt2=0.707107，可分界 1/3 与理论 steering 界 1/2 全符。",
+      "topic_ids": [
+        "quantum-control",
+        "quantum-characterization",
+        "reproduction-methods"
+      ]
+    },
+    {
+      "id": "horodecki-teleportation-singlet-fraction-comparison",
+      "path": "directions/control/HORODECKI_TELEPORTATION_SINGLET_FRACTION_COMPARISON.md",
+      "title": "Horodecki、Horodecki 与 Horodecki：General teleportation channel 对照",
+      "category": "implementation",
+      "summary": "完整复现。式 (29)–(30) f=(Fd+1)/(d+1) 与 200 组 Haar 随机输入模拟差 ≤1.1e-16；经典极限 f_cl=2/(d+1)；2x4 束缚纠缠态 f_max=0.638889/0.657407/0.664141 ≤2/3；式 (31)–(32) 结论性滤波 p=2a^2b^2 输出 F=f=1。",
+      "topic_ids": [
+        "quantum-control",
+        "quantum-characterization",
+        "reproduction-methods"
+      ]
+    },
+    {
+      "id": "verstraete-four-qubit-slocc-comparison",
+      "path": "directions/control/VERSTRAETE_FOUR_QUBIT_SLOCC_COMPARISON.md",
+      "title": "Verstraete、Dehaene、De Moor 与 Verschelde：Four qubits nine ways 对照",
+      "category": "implementation",
+      "summary": "完整复现。定理 2 的 9 类标准族及非零谱重数全符；W4 任意两比特约化并发度 0.5（差 6e-17），L_a4(a=0) 对 2、3 比特取偏迹并发度 2/3；交替 SL(2,C) 白化使单比特约化与 I/2 差 ≤1.4e-9，M1 由 1.9274 增至 3.0070，M4 由 1.0992 增至 1.4364。",
+      "topic_ids": [
+        "quantum-control",
+        "reproduction-methods"
+      ]
+    },
+    {
+      "id": "lewenstein-entanglement-witnesses-comparison",
+      "path": "directions/qec/LEWENSTEIN_ENTANGLEMENT_WITNESSES_COMPARISON.md",
+      "title": "Lewenstein、Kraus、Cirac 与 Horodecki：Optimization of entanglement witnesses 对照",
+      "category": "implementation",
+      "summary": "完整复现。式 (23) 边沿 PPTES 族 PPT 违背量 ≤1.4e-16；式 (24) tilde_rho_b^T_B=tilde_rho_b 误差 ≤2.2e-17；引理 6 的 epsilon_1=1.495e-3/8.519e-4/3.242e-4 > 0，W1 检出 tilde_rho_b，5000 组随机可分积态最小期望 0.008732、违背数 0。",
+      "topic_ids": [
+        "noise-qec",
+        "quantum-characterization",
+        "reproduction-methods"
+      ]
     }
   ],
   "search_goal_groups": [
@@ -12718,6 +12777,36 @@
           "catalog": "runs",
           "id": "control-w-phases",
           "reason": "按图 10–12 的三类分割比较同相和允许反相的最小方差，核对损耗与非正交投影的归一规则。"
+        },
+        {
+          "catalog": "documents",
+          "id": "cavalcanti-steering-criteria-comparison",
+          "reason": "完整复现对照：完整复现。CV 可分/加性/乘性边界与协方差矩阵差 ≤1.8e-15，且满足 mult < add < sep；Werner 态式 (39) 阈值 (sqrt5-1)/2=0.618034、式 (57)/(66) 阈值 1/sqrt3=0.577350、式 (64) 阈值 1/sqrt2=0.707107，可分界 1/3 与理论 steering 界 1/2 全符。"
+        },
+        {
+          "catalog": "runs",
+          "id": "control-cavalcanti-steering-criteria",
+          "reason": "复算 Experimental criteria for steering and the Einstein-Podolsky-Rosen paradox 的解析模型、数值仿真与主图/主表定量结果。判据见 directions/control/results/cavalcanti-steering-criteria-20261220/protocol.md。"
+        },
+        {
+          "catalog": "documents",
+          "id": "horodecki-teleportation-singlet-fraction-comparison",
+          "reason": "完整复现对照：完整复现。式 (29)–(30) f=(Fd+1)/(d+1) 与 200 组 Haar 随机输入模拟差 ≤1.1e-16；经典极限 f_cl=2/(d+1)；2x4 束缚纠缠态 f_max=0.638889/0.657407/0.664141 ≤2/3；式 (31)–(32) 结论性滤波 p=2a^2b^2 输出 F=f=1。"
+        },
+        {
+          "catalog": "runs",
+          "id": "control-horodecki-teleportation-singlet-fraction",
+          "reason": "复算 General teleportation channel, singlet fraction, and quasidistillation 的解析模型、数值仿真与主图/主表定量结果。判据见 directions/control/results/horodecki-teleportation-singlet-fraction-20261220/protocol.md。"
+        },
+        {
+          "catalog": "documents",
+          "id": "lewenstein-entanglement-witnesses-comparison",
+          "reason": "完整复现对照：完整复现。式 (23) 边沿 PPTES 族 PPT 违背量 ≤1.4e-16；式 (24) tilde_rho_b^T_B=tilde_rho_b 误差 ≤2.2e-17；引理 6 的 epsilon_1=1.495e-3/8.519e-4/3.242e-4 > 0，W1 检出 tilde_rho_b，5000 组随机可分积态最小期望 0.008732、违背数 0。"
+        },
+        {
+          "catalog": "runs",
+          "id": "qec-lewenstein-entanglement-witnesses",
+          "reason": "复算 Optimization of entanglement witnesses 的解析模型、数值仿真与主图/主表定量结果。判据见 directions/qec/results/lewenstein-entanglement-witnesses-20261220/protocol.md。"
         }
       ]
     },
@@ -15430,6 +15519,16 @@
           "catalog": "runs",
           "id": "control-macchiavello-qpa-convergence",
           "reason": "复算 On the analytical convergence of the QPA procedure 的解析模型、数值仿真与主图/主表定量结果。判据见 directions/control/results/macchiavello-qpa-convergence-20261220/protocol.md。"
+        },
+        {
+          "catalog": "documents",
+          "id": "lewenstein-entanglement-witnesses-comparison",
+          "reason": "完整复现对照：完整复现。式 (23) 边沿 PPTES 族 PPT 违背量 ≤1.4e-16；式 (24) tilde_rho_b^T_B=tilde_rho_b 误差 ≤2.2e-17；引理 6 的 epsilon_1=1.495e-3/8.519e-4/3.242e-4 > 0，W1 检出 tilde_rho_b，5000 组随机可分积态最小期望 0.008732、违背数 0。"
+        },
+        {
+          "catalog": "runs",
+          "id": "qec-lewenstein-entanglement-witnesses",
+          "reason": "复算 Optimization of entanglement witnesses 的解析模型、数值仿真与主图/主表定量结果。判据见 directions/qec/results/lewenstein-entanglement-witnesses-20261220/protocol.md。"
         }
       ]
     },
@@ -16867,6 +16966,46 @@
           "catalog": "runs",
           "id": "control-adesso-gaussian-ordering",
           "reason": "复算 Gaussian measures of entanglement versus negativities: the ordering of two-mode Gaussian states 的解析模型、数值仿真与主图/主表定量结果。判据见 directions/control/results/adesso-gaussian-ordering-20261220/protocol.md。"
+        },
+        {
+          "catalog": "documents",
+          "id": "adesso-extremal-entanglement-comparison",
+          "reason": "完整复现对照：完整复现。式 (67) GLEMS 谱 (1,1/mu) 误差 ≤2.6e-15，与 Adesso 2005 交叉差 8.9e-16；表 I 与图 4 纯度分区及式 (70) 对称上限全符；式 (71) 在 Gamma*t=1.2 纠缠猝死；式 (91) 闭式差 ≤1.1e-15，平均对数负性相对误差 2.6%–4.4%。"
+        },
+        {
+          "catalog": "runs",
+          "id": "control-adesso-extremal-entanglement",
+          "reason": "复算 Extremal entanglement and mixedness in continuous variable systems 的解析模型、数值仿真与主图/主表定量结果。判据见 directions/control/results/adesso-extremal-entanglement-20261220/protocol.md。"
+        },
+        {
+          "catalog": "documents",
+          "id": "cavalcanti-steering-criteria-comparison",
+          "reason": "完整复现对照：完整复现。CV 可分/加性/乘性边界与协方差矩阵差 ≤1.8e-15，且满足 mult < add < sep；Werner 态式 (39) 阈值 (sqrt5-1)/2=0.618034、式 (57)/(66) 阈值 1/sqrt3=0.577350、式 (64) 阈值 1/sqrt2=0.707107，可分界 1/3 与理论 steering 界 1/2 全符。"
+        },
+        {
+          "catalog": "runs",
+          "id": "control-cavalcanti-steering-criteria",
+          "reason": "复算 Experimental criteria for steering and the Einstein-Podolsky-Rosen paradox 的解析模型、数值仿真与主图/主表定量结果。判据见 directions/control/results/cavalcanti-steering-criteria-20261220/protocol.md。"
+        },
+        {
+          "catalog": "documents",
+          "id": "horodecki-teleportation-singlet-fraction-comparison",
+          "reason": "完整复现对照：完整复现。式 (29)–(30) f=(Fd+1)/(d+1) 与 200 组 Haar 随机输入模拟差 ≤1.1e-16；经典极限 f_cl=2/(d+1)；2x4 束缚纠缠态 f_max=0.638889/0.657407/0.664141 ≤2/3；式 (31)–(32) 结论性滤波 p=2a^2b^2 输出 F=f=1。"
+        },
+        {
+          "catalog": "runs",
+          "id": "control-horodecki-teleportation-singlet-fraction",
+          "reason": "复算 General teleportation channel, singlet fraction, and quasidistillation 的解析模型、数值仿真与主图/主表定量结果。判据见 directions/control/results/horodecki-teleportation-singlet-fraction-20261220/protocol.md。"
+        },
+        {
+          "catalog": "documents",
+          "id": "verstraete-four-qubit-slocc-comparison",
+          "reason": "完整复现对照：完整复现。定理 2 的 9 类标准族及非零谱重数全符；W4 任意两比特约化并发度 0.5（差 6e-17），L_a4(a=0) 对 2、3 比特取偏迹并发度 2/3；交替 SL(2,C) 白化使单比特约化与 I/2 差 ≤1.4e-9，M1 由 1.9274 增至 3.0070，M4 由 1.0992 增至 1.4364。"
+        },
+        {
+          "catalog": "runs",
+          "id": "control-verstraete-four-qubit-slocc",
+          "reason": "复算 Four qubits can be entangled in nine different ways 的解析模型、数值仿真与主图/主表定量结果。判据见 directions/control/results/verstraete-four-qubit-slocc-20261220/protocol.md。"
         }
       ]
     },
@@ -20082,6 +20221,56 @@
           "catalog": "runs",
           "id": "control-adesso-gaussian-ordering",
           "reason": "复算 Gaussian measures of entanglement versus negativities: the ordering of two-mode Gaussian states 的解析模型、数值仿真与主图/主表定量结果。判据见 directions/control/results/adesso-gaussian-ordering-20261220/protocol.md。"
+        },
+        {
+          "catalog": "documents",
+          "id": "adesso-extremal-entanglement-comparison",
+          "reason": "完整复现对照：完整复现。式 (67) GLEMS 谱 (1,1/mu) 误差 ≤2.6e-15，与 Adesso 2005 交叉差 8.9e-16；表 I 与图 4 纯度分区及式 (70) 对称上限全符；式 (71) 在 Gamma*t=1.2 纠缠猝死；式 (91) 闭式差 ≤1.1e-15，平均对数负性相对误差 2.6%–4.4%。"
+        },
+        {
+          "catalog": "runs",
+          "id": "control-adesso-extremal-entanglement",
+          "reason": "复算 Extremal entanglement and mixedness in continuous variable systems 的解析模型、数值仿真与主图/主表定量结果。判据见 directions/control/results/adesso-extremal-entanglement-20261220/protocol.md。"
+        },
+        {
+          "catalog": "documents",
+          "id": "cavalcanti-steering-criteria-comparison",
+          "reason": "完整复现对照：完整复现。CV 可分/加性/乘性边界与协方差矩阵差 ≤1.8e-15，且满足 mult < add < sep；Werner 态式 (39) 阈值 (sqrt5-1)/2=0.618034、式 (57)/(66) 阈值 1/sqrt3=0.577350、式 (64) 阈值 1/sqrt2=0.707107，可分界 1/3 与理论 steering 界 1/2 全符。"
+        },
+        {
+          "catalog": "runs",
+          "id": "control-cavalcanti-steering-criteria",
+          "reason": "复算 Experimental criteria for steering and the Einstein-Podolsky-Rosen paradox 的解析模型、数值仿真与主图/主表定量结果。判据见 directions/control/results/cavalcanti-steering-criteria-20261220/protocol.md。"
+        },
+        {
+          "catalog": "documents",
+          "id": "horodecki-teleportation-singlet-fraction-comparison",
+          "reason": "完整复现对照：完整复现。式 (29)–(30) f=(Fd+1)/(d+1) 与 200 组 Haar 随机输入模拟差 ≤1.1e-16；经典极限 f_cl=2/(d+1)；2x4 束缚纠缠态 f_max=0.638889/0.657407/0.664141 ≤2/3；式 (31)–(32) 结论性滤波 p=2a^2b^2 输出 F=f=1。"
+        },
+        {
+          "catalog": "runs",
+          "id": "control-horodecki-teleportation-singlet-fraction",
+          "reason": "复算 General teleportation channel, singlet fraction, and quasidistillation 的解析模型、数值仿真与主图/主表定量结果。判据见 directions/control/results/horodecki-teleportation-singlet-fraction-20261220/protocol.md。"
+        },
+        {
+          "catalog": "documents",
+          "id": "verstraete-four-qubit-slocc-comparison",
+          "reason": "完整复现对照：完整复现。定理 2 的 9 类标准族及非零谱重数全符；W4 任意两比特约化并发度 0.5（差 6e-17），L_a4(a=0) 对 2、3 比特取偏迹并发度 2/3；交替 SL(2,C) 白化使单比特约化与 I/2 差 ≤1.4e-9，M1 由 1.9274 增至 3.0070，M4 由 1.0992 增至 1.4364。"
+        },
+        {
+          "catalog": "runs",
+          "id": "control-verstraete-four-qubit-slocc",
+          "reason": "复算 Four qubits can be entangled in nine different ways 的解析模型、数值仿真与主图/主表定量结果。判据见 directions/control/results/verstraete-four-qubit-slocc-20261220/protocol.md。"
+        },
+        {
+          "catalog": "documents",
+          "id": "lewenstein-entanglement-witnesses-comparison",
+          "reason": "完整复现对照：完整复现。式 (23) 边沿 PPTES 族 PPT 违背量 ≤1.4e-16；式 (24) tilde_rho_b^T_B=tilde_rho_b 误差 ≤2.2e-17；引理 6 的 epsilon_1=1.495e-3/8.519e-4/3.242e-4 > 0，W1 检出 tilde_rho_b，5000 组随机可分积态最小期望 0.008732、违背数 0。"
+        },
+        {
+          "catalog": "runs",
+          "id": "qec-lewenstein-entanglement-witnesses",
+          "reason": "复算 Optimization of entanglement witnesses 的解析模型、数值仿真与主图/主表定量结果。判据见 directions/qec/results/lewenstein-entanglement-witnesses-20261220/protocol.md。"
         }
       ]
     },
@@ -25124,6 +25313,16 @@
           "catalog": "runs",
           "id": "control-adesso-gaussian-ordering",
           "reason": "复算 Gaussian measures of entanglement versus negativities: the ordering of two-mode Gaussian states 的解析模型、数值仿真与主图/主表定量结果。判据见 directions/control/results/adesso-gaussian-ordering-20261220/protocol.md。"
+        },
+        {
+          "catalog": "documents",
+          "id": "adesso-extremal-entanglement-comparison",
+          "reason": "完整复现对照：完整复现。式 (67) GLEMS 谱 (1,1/mu) 误差 ≤2.6e-15，与 Adesso 2005 交叉差 8.9e-16；表 I 与图 4 纯度分区及式 (70) 对称上限全符；式 (71) 在 Gamma*t=1.2 纠缠猝死；式 (91) 闭式差 ≤1.1e-15，平均对数负性相对误差 2.6%–4.4%。"
+        },
+        {
+          "catalog": "runs",
+          "id": "control-adesso-extremal-entanglement",
+          "reason": "复算 Extremal entanglement and mixedness in continuous variable systems 的解析模型、数值仿真与主图/主表定量结果。判据见 directions/control/results/adesso-extremal-entanglement-20261220/protocol.md。"
         }
       ]
     },

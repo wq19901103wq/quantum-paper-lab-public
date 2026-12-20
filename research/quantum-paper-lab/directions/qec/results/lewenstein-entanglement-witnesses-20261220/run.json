@@ -1,0 +1,49 @@
+{
+  "experiment": {
+    "id": "qec-lewenstein-entanglement-witnesses",
+    "direction": "qec",
+    "environment": ".venv",
+    "script": "scripts/lewenstein_entanglement_witnesses.py",
+    "scope": "复算 Optimization of entanglement witnesses 的解析模型、数值仿真与主图/主表定量结果。判据见 directions/qec/results/lewenstein-entanglement-witnesses-20261220/protocol.md。"
+  },
+  "date": "2026-12-20",
+  "status": "passed",
+  "status_scope": "execution",
+  "exit_code": 0,
+  "paper_id": "doi:10.1103/PhysRevA.62.052310",
+  "paper_reproduced": true,
+  "scope": "复算 Optimization of entanglement witnesses 的解析模型、数值仿真与主图/主表定量结果。判据见 directions/qec/results/lewenstein-entanglement-witnesses-20261220/protocol.md。",
+  "result": "完整复现。式 (23) 边沿 PPTES 族 PPT 违背量 ≤1.4e-16；式 (24) tilde_rho_b^T_B=tilde_rho_b 误差 ≤2.2e-17；引理 6 的 epsilon_1=1.495e-3/8.519e-4/3.242e-4 > 0，W1 检出 tilde_rho_b，5000 组随机可分积态最小期望 0.008732、违背数 0。",
+  "limitations": "积态空间最小化采用 200 次重启交替最小化；多步投影序列 W_n 仅验证首步非可分解见证。",
+  "python": "3.11.15",
+  "dependencies": "NumPy 1.26.4, SciPy 1.12.0, Matplotlib 3.7.2.",
+  "command": [
+    ".venv/bin/python",
+    "-B",
+    "scripts/lewenstein_entanglement_witnesses.py",
+    "--output",
+    "results/lewenstein-entanglement-witnesses-20261220/metrics.json",
+    "--plot"
+  ],
+  "test_command": [
+    ".venv/bin/python",
+    "-B",
+    "-m",
+    "unittest",
+    "discover",
+    "-s",
+    "tests",
+    "-p",
+    "test_lewenstein_entanglement_witnesses.py"
+  ],
+  "reproduction_guide": "LEWENSTEIN_ENTANGLEMENT_WITNESSES_COMPARISON.md",
+  "sha256": {
+    "directions/qec/scripts/lewenstein_entanglement_witnesses.py": "d652b74b53fe57a6e0c583b232f9797365734287d324203087a4379f75791f12",
+    "directions/qec/tests/test_lewenstein_entanglement_witnesses.py": "32c13bfd2603482e2f66a867a4ba01031b221abceeed7f389ad2854995131067",
+    "directions/qec/results/lewenstein-entanglement-witnesses-20261220/protocol.md": "43374c3bbdb82e3ba5517e565cf94e6523b2d70ca2d9c2994219b4dc28d5b00a",
+    "directions/qec/results/lewenstein-entanglement-witnesses-20261220/metrics.json": "74d663220737669e3cc598e20a8b3fc93db28d3bfd5958abf32a20dfbc8888d0",
+    "directions/qec/results/lewenstein-entanglement-witnesses-20261220/comparison.csv": "eb53930c97335dcf0e419a374d17ae255ad11b4ba63155c4b07b6ab22b82e95d",
+    "directions/qec/results/lewenstein-entanglement-witnesses-20261220/comparison.png": "0529eb8755af181ca599fb97a3aed26347e4b19ef25184ee857bdf319f607596"
+  },
+  "result_kind": "simulation"
+}

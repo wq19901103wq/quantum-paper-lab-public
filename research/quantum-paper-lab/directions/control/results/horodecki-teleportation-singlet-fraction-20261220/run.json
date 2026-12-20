@@ -1,0 +1,49 @@
+{
+  "experiment": {
+    "id": "control-horodecki-teleportation-singlet-fraction",
+    "direction": "control",
+    "environment": ".venv",
+    "script": "scripts/horodecki_teleportation_singlet_fraction.py",
+    "scope": "复算 General teleportation channel, singlet fraction, and quasidistillation 的解析模型、数值仿真与主图/主表定量结果。判据见 directions/control/results/horodecki-teleportation-singlet-fraction-20261220/protocol.md。"
+  },
+  "date": "2026-12-20",
+  "status": "passed",
+  "status_scope": "execution",
+  "exit_code": 0,
+  "paper_id": "doi:10.1103/PhysRevA.60.1888",
+  "paper_reproduced": true,
+  "scope": "复算 General teleportation channel, singlet fraction, and quasidistillation 的解析模型、数值仿真与主图/主表定量结果。判据见 directions/control/results/horodecki-teleportation-singlet-fraction-20261220/protocol.md。",
+  "result": "完整复现。式 (29)–(30) f=(Fd+1)/(d+1) 与 200 组 Haar 随机输入模拟差 ≤1.1e-16；经典极限 f_cl=2/(d+1)；2x4 束缚纠缠态 f_max=0.638889/0.657407/0.664141 ≤2/3；式 (31)–(32) 结论性滤波 p=2a^2b^2 输出 F=f=1。",
+  "limitations": "束缚纠缠态上界以 2x4 Horodecki 边沿 PPTES 族为代表；高维准蒸馏的一般收敛速率未展开。",
+  "python": "3.11.15",
+  "dependencies": "NumPy 1.26.4, SciPy 1.12.0, Matplotlib 3.7.2.",
+  "command": [
+    ".venv/bin/python",
+    "-B",
+    "scripts/horodecki_teleportation_singlet_fraction.py",
+    "--output",
+    "results/horodecki-teleportation-singlet-fraction-20261220/metrics.json",
+    "--plot"
+  ],
+  "test_command": [
+    ".venv/bin/python",
+    "-B",
+    "-m",
+    "unittest",
+    "discover",
+    "-s",
+    "tests",
+    "-p",
+    "test_horodecki_teleportation_singlet_fraction.py"
+  ],
+  "reproduction_guide": "HORODECKI_TELEPORTATION_SINGLET_FRACTION_COMPARISON.md",
+  "sha256": {
+    "directions/control/scripts/horodecki_teleportation_singlet_fraction.py": "082fedfeb06d9f0a29111837d4c5f4531e4d3da14033265b23d373223e2e2ed5",
+    "directions/control/tests/test_horodecki_teleportation_singlet_fraction.py": "dd7ab7287ee861f7965e97c8c14987adbae38e5fd1d33775c0796c254d3af449",
+    "directions/control/results/horodecki-teleportation-singlet-fraction-20261220/protocol.md": "99f14cb6828ad8992892027f55938d070b4b3edd6fa370d77b176f2d8e77650f",
+    "directions/control/results/horodecki-teleportation-singlet-fraction-20261220/metrics.json": "56f00d315b238c0bf82f604a52e6fba4a07b79e74035ffdb4dc279bb01dd7b1d",
+    "directions/control/results/horodecki-teleportation-singlet-fraction-20261220/comparison.csv": "e71856ea16890f38b191be46d936e3db82ca896764faa408f742389fb2c1dd76",
+    "directions/control/results/horodecki-teleportation-singlet-fraction-20261220/comparison.png": "fb4a6b3818cf7a43215994b6e93571828302b296a49bbd72f6c6e88bfb1c3486"
+  },
+  "result_kind": "simulation"
+}

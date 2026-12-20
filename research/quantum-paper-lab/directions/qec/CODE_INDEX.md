@@ -12161,6 +12161,34 @@ Rescore Zen's PRX Appendix M and S circuits under Lahiri v2 Table I.
 
 
 
+## [lewenstein_entanglement_witnesses.py](scripts/lewenstein_entanglement_witnesses.py)
+
+Lewenstein, Kraus, Cirac & Horodecki, PRA 62, 052310 (2000): optimization of entanglement witnesses.
+
+### `horodecki_rho_b(b)`
+
+Eq. (23): 2x4 edge PPT entangled state for 0<b<1 (separable at b=0,1).
+
+### `tilde_rho_b(b)`
+
+Eq. (24): V_B rho_b V_B^dagger with V_B = (1/sqrt2)[(I+i*sx)_{03} + (I+i*sx)_{12}].
+
+### `partial_transpose_b(rho, d_a=2, d_b=4)`
+
+
+
+### `optimize_witness(W)`
+
+Lemma 5 / Eq. (10)-(11): compute lambda_0 via support on ker(W) (if any) and refine W.
+
+### `als_product_min(W, n_restarts=12, n_iter=60, seed=0)`
+
+Alternating least squares to approximate inf_{|e,f>} <e,f| W |e,f> over unit product vectors.
+
+### `run(output, plot=False)`
+
+
+
 ## [mek_blocks.py](scripts/mek_blocks.py)
 
 MEK IV/V: positional blocks, full binomial marginals, rational certificate.
@@ -16530,10 +16558,6 @@ Condition on training. One ideal draw per d, including when taking B minus A.
 
 
 ### `supplemental(folder)`
-
-
-
-### `has_snapshots(root)`
 
 
 

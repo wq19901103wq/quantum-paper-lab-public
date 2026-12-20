@@ -1,6 +1,8 @@
 # 论文仿真累计进度
 
-截至 2026-12-20 18:06（北京时间），五个方向共登记 **114 篇**，其中 **86 篇已有仿真成果**。累计完整复现 53 篇，部分复现 33 篇。下表按[当前状态](AGENT_GUIDE.md#论文复现进度分类)只归类一次。当前没有正在运行的仿真。
+截至 2026-12-20 18:38（北京时间），五个方向共登记 **119 篇**，其中 **91 篇已有仿真成果**。累计完整复现 58 篇，部分复现 33 篇。下表按[当前状态](AGENT_GUIDE.md#论文复现进度分类)只归类一次。当前没有正在运行的仿真。
+
+**与 12 月 20 日 18:06 相比，新增完整复现 5 篇（累计 53 → 58 篇），登记总数 114 → 119 篇。** 本轮由单一助手独立完成五篇纠缠度量、量子导引、传态与多体分类经典论文复现：[Adesso–Serafini–Illuminati 连续变量极值纠缠](../directions/control/ADESSO_EXTREMAL_ENTANGLEMENT_COMPARISON.md)（PRA 70, 022318；GLEMS 谱误差 ≤2.6×10⁻¹⁵，复现表 I/图 4 纯度分区与式 71 纠缠猝死）、[Cavalcanti 等 EPR 导引判据](../directions/control/CAVALCANTI_STEERING_CRITERIA_COMPARISON.md)（PRA 80, 032112；CV 三条边界差 ≤1.8×10⁻¹⁵，Werner 态阈值 0.618034/0.577350/0.707107 全符）、[Horodecki 等一般传态信道](../directions/control/HORODECKI_TELEPORTATION_SINGLET_FRACTION_COMPARISON.md)（PRA 60, 1888；$f=(Fd+1)/(d+1)$ 误差 ≤1.1×10⁻¹⁶，束缚纠缠态不超经典极限 $2/3$）、[Verstraete 等四比特九类 SLOCC](../directions/control/VERSTRAETE_FOUR_QUBIT_SLOCC_COMPARISON.md)（PRA 65, 052112；9 类谱重数全符，W4 并发度 $1/2$、$L_{a4}(a=0)$ 并发度 $2/3$）与[Lewenstein 等纠缠见证优化](../directions/qec/LEWENSTEIN_ENTANGLEMENT_WITNESSES_COMPARISON.md)（PRA 62, 052310；边沿 PPTES 上构造非可分解见证，5000 组可分积态违背数 0）。
 
 **与 12 月 20 日 11:50 相比，新增完整复现 5 篇（累计 38 → 43 篇），登记总数 99 → 104 篇。** 本轮由单一助手独立完成五篇连续变量与开放系统经典论文复现：[Hofmann 等传态转移算符](../directions/control/HOFMANN_TRANSFER_OPERATOR_COMPARISON.md)（PRA 62, 062304；式 13 与式 18 全符，相干态保真度精确等于 $(1+q)/2$）、[Browne 等线性光学高斯化](../directions/control/BROWNE_GAUSSIFICATION_COMPARISON.md)（PRA 67, 062320；$\lambda=0.5$ 三步成功率 0.5127、保真度 0.9963）、[Fiurášek 高斯 CP 映射](../directions/control/FIURASEK_GAUSSIAN_CP_MAPS_COMPARISON.md)（PRL 89, 137904；Schur 补与精度矩阵积分差 6.7×10⁻¹⁶，双拷贝高斯协议不增纠缠）、[Kitaev 量子线 Majorana 费米子](../directions/control/KITAEV_MAJORANA_WIRE_COMPARISON.md)（Phys.-Usp. 44, 131；零模波形重叠 1−1.3×10⁻¹⁵，$l_0=0.9102$）与[Volya–Zelevinsky 超辐射相变](../directions/control/VOLYA_ZELEVINSKY_SUPERRADIANCE_COMPARISON.md)（J. Opt. B 5, S385；双自旋 EP 与多体 $35\gamma$ 求和定则误差 ≤2.8×10⁻¹³）。
 
@@ -24,21 +26,26 @@
 
 | 方向 | 完整复现 | 部分复现 | 正在运行 | 缺少条件 | 背景或综述 | 登记合计 |
 |---|---:|---:|---:|---:|---:|---:|
-| [纠错与神经解码](../directions/qec/PAPERS.md) | 13 | 13 | 0 | 3 | 1 | 30 |
-| [控制与优化](../directions/control/PAPERS.md) | 40 | 15 | 0 | 10 | 0 | 65 |
+| [纠错与神经解码](../directions/qec/PAPERS.md) | 14 | 13 | 0 | 3 | 1 | 31 |
+| [控制与优化](../directions/control/PAPERS.md) | 44 | 15 | 0 | 10 | 0 | 69 |
 | [原子重排](../directions/rearrangement/PAPERS.md) | 0 | 2 | 0 | 8 | 0 | 10 |
 | [成像与读出](../directions/imaging-readout/PAPERS.md) | 0 | 2 | 0 | 4 | 1 | 7 |
 | [编译](../directions/compilation/PAPERS.md) | 0 | 1 | 0 | 1 | 0 | 2 |
-| **总计** | **53** | **33** | **0** | **26** | **2** | **114** |
+| **总计** | **58** | **33** | **0** | **26** | **2** | **119** |
 
-按[论文登记](../catalog/papers.json)中的稳定 ID 归类。Zen 的两组图只算一篇。Sivak 在控制方向登记，对照文件在纠错方向。累计达标范围沿用[已公开的逐篇成果](../../../README.md#仿真复现进展)。有历史运行的 108 篇共 [**816 条记录**](../catalog/runs.json)，包括基线、诊断与离线重算。缺少条件的 26 篇中，23 篇已做过这些工作，3 篇还没有运行记录。缺少可比仿真目标的条目注明具体范围，不要求搭建硬件。
+按[论文登记](../catalog/papers.json)中的稳定 ID 归类。Zen 的两组图只算一篇。Sivak 在控制方向登记，对照文件在纠错方向。累计达标范围沿用[已公开的逐篇成果](../../../README.md#仿真复现进展)。有历史运行的 113 篇共 [**821 条记录**](../catalog/runs.json)，包括基线、诊断与离线重算。缺少条件的 26 篇中，23 篇已做过这些工作，3 篇还没有运行记录。缺少可比仿真目标的条目注明具体范围，不要求搭建硬件。
 
 每篇的链接指向原文对照或论文来源。原条件、容差、数据和代码版本见各篇记录。[12 月 17 日批次明细](REPRODUCTION_20261217.md)与[按偏差查经验](REPRODUCTION_DIAGNOSIS.md#按偏差找案例)可分别查本批变化与排查方法。
 
-## 完整复现（53 篇）
+## 完整复现（58 篇）
 
 | 论文与来源 | 已有结果与剩余问题 |
 |---|---|
+| [Adesso、Serafini 与 Illuminati，连续变量极值纠缠](../directions/control/ADESSO_EXTREMAL_ENTANGLEMENT_COMPARISON.md) | 完整复现。式 (67) GLEMS 谱 $(1,1/\mu)$ 误差 $\le2.55\times10^{-15}$，与 Adesso 2005 交叉差 $8.9\times10^{-16}$；表 I/图 4 纯度分区与式 (70) 对称上限全符；式 (71) 在 $\Gamma t=1.2$ 纠缠猝死；式 (91) 闭式差 $\le1.1\times10^{-15}$，平均对数负性相对误差 $2.6\%$–$4.4\%$（预印本式 90 排版差异单列）。 [判据](../directions/control/results/adesso-extremal-entanglement-20261220/protocol.md) · [逐项差值](../directions/control/results/adesso-extremal-entanglement-20261220/comparison.csv) · [复跑](../directions/control/results/adesso-extremal-entanglement-20261220/run.json) |
+| [Cavalcanti、Jones、Wiseman 与 Reid，EPR 导引实验判据](../directions/control/CAVALCANTI_STEERING_CRITERIA_COMPARISON.md) | 完整复现。CV 可分/加性/乘性边界与协方差矩阵差 $\le1.8\times10^{-15}$，满足 $\mu_{\rm sep}<\mu_{\rm mult}<\mu_{\rm add}$；Werner 态式 (39)/(57)/(66)/(64) 阈值 $(\sqrt5-1)/2=0.618034$、$1/\sqrt3=0.577350$、$1/\sqrt2=0.707107$ 全符。 [判据](../directions/control/results/cavalcanti-steering-criteria-20261220/protocol.md) · [逐项差值](../directions/control/results/cavalcanti-steering-criteria-20261220/comparison.csv) · [复跑](../directions/control/results/cavalcanti-steering-criteria-20261220/run.json) |
+| [Horodecki、Horodecki 与 Horodecki，一般传态信道与单态份额](../directions/control/HORODECKI_TELEPORTATION_SINGLET_FRACTION_COMPARISON.md) | 完整复现。式 (29)–(30) $f=(Fd+1)/(d+1)$ 与 200 组 Haar 随机输入模拟差 $\le1.1\times10^{-16}$；经典极限 $f_{\rm cl}=2/(d+1)$；$2\otimes4$ 束缚纠缠态 $f_{\max}=0.638889/0.657407/0.664141\le2/3$；式 (31)–(32) 结论性滤波 $p=2a^2b^2$ 输出 $F=f=1$。 [判据](../directions/control/results/horodecki-teleportation-singlet-fraction-20261220/protocol.md) · [逐项差值](../directions/control/results/horodecki-teleportation-singlet-fraction-20261220/comparison.csv) · [复跑](../directions/control/results/horodecki-teleportation-singlet-fraction-20261220/run.json) |
+| [Verstraete、Dehaene、De Moor 与 Verschelde，四比特九类 SLOCC](../directions/control/VERSTRAETE_FOUR_QUBIT_SLOCC_COMPARISON.md) | 完整复现。定理 2 的 9 类标准族非零谱重数全符；$W_4$ 两比特并发度 $0.5$（差 $6\times10^{-17}$），$L_{a4}(a=0)$ 对 2、3 比特取偏迹并发度 $2/3$；交替 SL(2,C) 白化使单比特约化与 $I/2$ 差 $\le1.4\times10^{-9}$，$M_1$ 与 $M_4$ 分别由 $1.9274/1.0992$ 增至 $3.0070/1.4364$。 [判据](../directions/control/results/verstraete-four-qubit-slocc-20261220/protocol.md) · [逐项差值](../directions/control/results/verstraete-four-qubit-slocc-20261220/comparison.csv) · [复跑](../directions/control/results/verstraete-four-qubit-slocc-20261220/run.json) |
+| [Lewenstein、Kraus、Cirac 与 Horodecki，纠缠见证优化](../directions/qec/LEWENSTEIN_ENTANGLEMENT_WITNESSES_COMPARISON.md) | 完整复现。式 (23) 边沿 PPTES 族 PPT 违背量 $\le1.4\times10^{-16}$；式 (24) $\tilde\rho_b^{T_B}=\tilde\rho_b$ 误差 $\le2.2\times10^{-17}$；引理 6 的 $\epsilon_1=1.495\times10^{-3}/8.519\times10^{-4}/3.242\times10^{-4}>0$，5000 组随机可分积态最小期望 $0.008732$、违背数 0。 [判据](../directions/qec/results/lewenstein-entanglement-witnesses-20261220/protocol.md) · [逐项差值](../directions/qec/results/lewenstein-entanglement-witnesses-20261220/comparison.csv) · [复跑](../directions/qec/results/lewenstein-entanglement-witnesses-20261220/run.json) |
 | [Cirac、Ekert、Huelga 与 Macchiavello，分布式量子计算](../directions/control/CIRAC_DISTRIBUTED_QC_COMPARISON.md) | 完整复现。式 (12) 理想成本比交叉点 $n_\star=10.816482$（整数 $n_{\min}=11$）与 $92.717361$（整数 $93$）；纯化方案 1/2 给出有限优势区间 $[23,71]$ 与 $[11,40]$；式 (27) 退相位因子 $e^{2gt_c(n-1)}$ 误差 $\le2.2\times10^{-16}$。 [判据](../directions/control/results/cirac-distributed-qc-20261220/protocol.md) · [逐项差值](../directions/control/results/cirac-distributed-qc-20261220/comparison.csv) · [复跑](../directions/control/results/cirac-distributed-qc-20261220/run.json) |
 | [Macchiavello，QPA 程序的解析收敛性](../directions/control/MACCHIAVELLO_QPA_CONVERGENCE_COMPARISON.md) | 完整复现。式 (1)–(4) 与 4 比特密度矩阵模拟最大差 $1.4\times10^{-15}$；5000 组区域 $R$ 内随机态 $f=(2a-1)(1-2b)$ 严格递增、违背数 0；式 (9) 根 $y_0=0.205122744$（原文 $0.205122$）；图 1 初态首步 $a$ 下降而 $f$ 递增。 [判据](../directions/control/results/macchiavello-qpa-convergence-20261220/protocol.md) · [逐项差值](../directions/control/results/macchiavello-qpa-convergence-20261220/comparison.csv) · [复跑](../directions/control/results/macchiavello-qpa-convergence-20261220/run.json) |
 | [Asenjo-Garcia、Hood、Chang 与 Kimble，准一维原子-光格林函数](../directions/control/ASENJO_QUASI_1D_GREEN_COMPARISON.md) | 完整复现。式 (13)/(14) Fano 线形差 $\le2.8\times10^{-14}$；5 原子链 $d=\lambda_p/2$ 时亮模衰减率 $5.000000$、暗模 $\le4.0\times10^{-16}$；20 原子透射谱与式 (12)/(25) 一致；带隙 $\kappa_xd\to0$ 单亮模本征值 $10J_{1D}^{\max}$。 [判据](../directions/control/results/asenjo-quasi-1d-green-20261220/protocol.md) · [逐项差值](../directions/control/results/asenjo-quasi-1d-green-20261220/comparison.csv) · [复跑](../directions/control/results/asenjo-quasi-1d-green-20261220/run.json) |

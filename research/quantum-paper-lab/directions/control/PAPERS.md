@@ -1,11 +1,11 @@
 # 实验控制与自动优化：逐篇实现状态
 
-298 项运行记录；完整复现 40 篇。共享基线运行不代表论文方法已实现。
+302 项运行记录；完整复现 44 篇。共享基线运行不代表论文方法已实现。
 
 ![实验控制与自动优化的论文任务与评测路径](figures/papers.svg)
 
 由总仓库 scripts/render_catalog.py 生成；修改 catalog/papers.json 后重新生成。
-清单 SHA256：`189bd45ffd2b1b47b1c70bc40ee7b8324987cf2ddb4209b9b383eb76c08fdcb4`
+清单 SHA256：`0c4db7ce47822dd92442e144894e401a282a34b459461c369a36a347fcceffea`
 
 ## Reinforcement learning in cold atom experiments
 
@@ -2064,3 +2064,107 @@
 来源与版本：
 
 - [Physical Review A 72, 032334 (2005)；arXiv:quant-ph/0506124v2](https://arxiv.org/abs/quant-ph/0506124)：式 (17)–(18)、(30)–(43)，图 1–4。
+
+## Extremal entanglement and mixedness in continuous variable systems
+
+[论文](https://doi.org/10.1103/PhysRevA.70.022318) · `doi:10.1103/PhysRevA.70.022318`
+
+平台：双模高斯态的 GMEMS/GLEMS 标准形、纯度空间可分/共存/仅纠缠分区、热噪声纠缠猝死与平均对数负性。材料：全文。收录：参考库。角色：method。
+
+当前状态：**论文复现已核对**。完整复现。式 (67) GLEMS 谱 (1,1/mu) 误差 ≤2.6e-15，与 Adesso 2005 交叉差 8.9e-16；表 I 与图 4 纯度分区及式 (70) 对称上限全符；式 (71) 在 Gamma*t=1.2 纠缠猝死；式 (91) 闭式差 ≤1.1e-15，平均对数负性相对误差 2.6%–4.4%。
+
+运行记录：
+
+- [Extremal entanglement and mixedness in continuous variable systems 的主要定量结果能复现吗？](results/adesso-extremal-entanglement-20261220/metrics.json)：完整复现。式 (67) GLEMS 谱 (1,1/mu) 误差 ≤2.6e-15，与 Adesso 2005 交叉差 8.9e-16；表 I 与图 4 纯度分区及式 (70) 对称上限全符；式 (71) 在 Gamma*t=1.2 纠缠猝死；式 (91) 闭式差 ≤1.1e-15，平均对数负性相对误差 2.6%–4.4%。 限制：预印本 v3 式 (90) 的 E_N^max 印刷闭式在所测点给出负括号，E_N^max 直接由式 (62)–(64) 协方差矩阵计算；式 (91) 闭式与数值一致。
+
+可复用源码：
+
+- [SciPy](https://github.com/scipy/scipy)（可借用工具；许可：BSD-3-Clause）：用 SciPy/NumPy 精确求根、矩阵对角化与优化复算解析模型。
+
+可实现部分：复用 Wolf 高斯 rim 椭圆最小化与双模协方差矩阵工具。
+
+缺少的条件：无。原文公式与主要定量结果齐全。
+
+比较方式与限制：完整复现。式 (67) GLEMS 谱 (1,1/mu) 误差 ≤2.6e-15，与 Adesso 2005 交叉差 8.9e-16；表 I 与图 4 纯度分区及式 (70) 对称上限全符；式 (71) 在 Gamma*t=1.2 纠缠猝死；式 (91) 闭式差 ≤1.1e-15，平均对数负性相对误差 2.6%–4.4%。 详见 directions/control/ADESSO_EXTREMAL_ENTANGLEMENT_COMPARISON.md。
+
+来源与版本：
+
+- [Physical Review A 70, 022318 (2004)；arXiv:quant-ph/0402124v3](https://arxiv.org/abs/quant-ph/0402124)：式 (9)–(14)、(62)–(71)、(88)–(91)，表 I，图 3–4、8–9。
+
+## Experimental criteria for steering and the Einstein-Podolsky-Rosen paradox
+
+[论文](https://doi.org/10.1103/PhysRevA.80.032112) · `doi:10.1103/PhysRevA.80.032112`
+
+平台：连续变量双模高斯态的加性与乘性 EPR steering 判据，以及 Werner 态的线性 steering 不等式阈值。材料：全文。收录：参考库。角色：method。
+
+当前状态：**论文复现已核对**。完整复现。CV 可分/加性/乘性边界与协方差矩阵差 ≤1.8e-15，且满足 mult < add < sep；Werner 态式 (39) 阈值 (sqrt5-1)/2=0.618034、式 (57)/(66) 阈值 1/sqrt3=0.577350、式 (64) 阈值 1/sqrt2=0.707107，可分界 1/3 与理论 steering 界 1/2 全符。
+
+运行记录：
+
+- [Experimental criteria for steering and the Einstein-Podolsky-Rosen paradox 的主要定量结果能复现吗？](results/cavalcanti-steering-criteria-20261220/metrics.json)：完整复现。CV 可分/加性/乘性边界与协方差矩阵差 ≤1.8e-15，且满足 mult < add < sep；Werner 态式 (39) 阈值 (sqrt5-1)/2=0.618034、式 (57)/(66) 阈值 1/sqrt3=0.577350、式 (64) 阈值 1/sqrt2=0.707107，可分界 1/3 与理论 steering 界 1/2 全符。 限制：CV 协方差矩阵采用 [x,p]=2i 归一（真空方差 1）；多设置非线性判据的一般 N 设置情形未单列。
+
+可复用源码：
+
+- [SciPy](https://github.com/scipy/scipy)（可借用工具；许可：BSD-3-Clause）：用 SciPy/NumPy 精确求根、矩阵对角化与优化复算解析模型。
+
+可实现部分：复用 Wolf 高斯 rim 椭圆最小化与双模协方差矩阵工具。
+
+缺少的条件：无。原文公式与主要定量结果齐全。
+
+比较方式与限制：完整复现。CV 可分/加性/乘性边界与协方差矩阵差 ≤1.8e-15，且满足 mult < add < sep；Werner 态式 (39) 阈值 (sqrt5-1)/2=0.618034、式 (57)/(66) 阈值 1/sqrt3=0.577350、式 (64) 阈值 1/sqrt2=0.707107，可分界 1/3 与理论 steering 界 1/2 全符。 详见 directions/control/CAVALCANTI_STEERING_CRITERIA_COMPARISON.md。
+
+来源与版本：
+
+- [Physical Review A 80, 032112 (2009)；arXiv:0907.1109v2](https://arxiv.org/abs/0907.1109)：式 (39)、(57)、(64)、(66)、(69)–(78)，图 2。
+
+## General teleportation channel, singlet fraction, and quasidistillation
+
+[论文](https://doi.org/10.1103/PhysRevA.60.1888) · `doi:10.1103/PhysRevA.60.1888`
+
+平台：量子信道—态同构、twirl 不变量、最优传态保真度与束缚纠缠态、结论性滤波与准蒸馏。材料：全文。收录：参考库。角色：method。
+
+当前状态：**论文复现已核对**。完整复现。式 (29)–(30) f=(Fd+1)/(d+1) 与 200 组 Haar 随机输入模拟差 ≤1.1e-16；经典极限 f_cl=2/(d+1)；2x4 束缚纠缠态 f_max=0.638889/0.657407/0.664141 ≤2/3；式 (31)–(32) 结论性滤波 p=2a^2b^2 输出 F=f=1。
+
+运行记录：
+
+- [General teleportation channel, singlet fraction, and quasidistillation 的主要定量结果能复现吗？](results/horodecki-teleportation-singlet-fraction-20261220/metrics.json)：完整复现。式 (29)–(30) f=(Fd+1)/(d+1) 与 200 组 Haar 随机输入模拟差 ≤1.1e-16；经典极限 f_cl=2/(d+1)；2x4 束缚纠缠态 f_max=0.638889/0.657407/0.664141 ≤2/3；式 (31)–(32) 结论性滤波 p=2a^2b^2 输出 F=f=1。 限制：束缚纠缠态上界以 2x4 Horodecki 边沿 PPTES 族为代表；高维准蒸馏的一般收敛速率未展开。
+
+可复用源码：
+
+- [SciPy](https://github.com/scipy/scipy)（可借用工具；许可：BSD-3-Clause）：用 SciPy/NumPy 精确求根、矩阵对角化与优化复算解析模型。
+
+可实现部分：复用 Wolf 高斯 rim 椭圆最小化与双模协方差矩阵工具。
+
+缺少的条件：无。原文公式与主要定量结果齐全。
+
+比较方式与限制：完整复现。式 (29)–(30) f=(Fd+1)/(d+1) 与 200 组 Haar 随机输入模拟差 ≤1.1e-16；经典极限 f_cl=2/(d+1)；2x4 束缚纠缠态 f_max=0.638889/0.657407/0.664141 ≤2/3；式 (31)–(32) 结论性滤波 p=2a^2b^2 输出 F=f=1。 详见 directions/control/HORODECKI_TELEPORTATION_SINGLET_FRACTION_COMPARISON.md。
+
+来源与版本：
+
+- [Physical Review A 60, 1888 (1999)；arXiv:quant-ph/9807091v2](https://arxiv.org/abs/quant-ph/9807091)：式 (2)–(9)、(29)–(32)，第 IV–VII 节。
+
+## Four qubits can be entangled in nine different ways
+
+[论文](https://doi.org/10.1103/PhysRevA.65.052112) · `doi:10.1103/PhysRevA.65.052112`
+
+平台：四比特纯态的九类 SLOCC 等价类、复正交合同不变量、纠缠单调量与最优单拷贝蒸馏。材料：全文。收录：参考库。角色：method。
+
+当前状态：**论文复现已核对**。完整复现。定理 2 的 9 类标准族及非零谱重数全符；W4 任意两比特约化并发度 0.5（差 6e-17），L_a4(a=0) 对 2、3 比特取偏迹并发度 2/3；交替 SL(2,C) 白化使单比特约化与 I/2 差 ≤1.4e-9，M1 由 1.9274 增至 3.0070，M4 由 1.0992 增至 1.4364。
+
+运行记录：
+
+- [Four qubits can be entangled in nine different ways 的主要定量结果能复现吗？](results/verstraete-four-qubit-slocc-20261220/metrics.json)：完整复现。定理 2 的 9 类标准族及非零谱重数全符；W4 任意两比特约化并发度 0.5（差 6e-17），L_a4(a=0) 对 2、3 比特取偏迹并发度 2/3；交替 SL(2,C) 白化使单比特约化与 I/2 差 ≤1.4e-9，M1 由 1.9274 增至 3.0070，M4 由 1.0992 增至 1.4364。 限制：复正交合同与一般局域幺正分开处理；M2 在复特征值相位下不一定单调上升，已如实记录。
+
+可复用源码：
+
+- [SciPy](https://github.com/scipy/scipy)（可借用工具；许可：BSD-3-Clause）：用 SciPy/NumPy 精确求根、矩阵对角化与优化复算解析模型。
+
+可实现部分：复用 Wolf 高斯 rim 椭圆最小化与双模协方差矩阵工具。
+
+缺少的条件：无。原文公式与主要定量结果齐全。
+
+比较方式与限制：完整复现。定理 2 的 9 类标准族及非零谱重数全符；W4 任意两比特约化并发度 0.5（差 6e-17），L_a4(a=0) 对 2、3 比特取偏迹并发度 2/3；交替 SL(2,C) 白化使单比特约化与 I/2 差 ≤1.4e-9，M1 由 1.9274 增至 3.0070，M4 由 1.0992 增至 1.4364。 详见 directions/control/VERSTRAETE_FOUR_QUBIT_SLOCC_COMPARISON.md。
+
+来源与版本：
+
+- [Physical Review A 65, 052112 (2002)；arXiv:quant-ph/0109033v2](https://arxiv.org/abs/quant-ph/0109033)：式 (1)–(12)，定理 1–2，第 4 页代表态并发度与混合 3-tangle。

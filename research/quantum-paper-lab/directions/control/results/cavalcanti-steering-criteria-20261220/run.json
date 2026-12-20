@@ -1,0 +1,49 @@
+{
+  "experiment": {
+    "id": "control-cavalcanti-steering-criteria",
+    "direction": "control",
+    "environment": ".venv",
+    "script": "scripts/cavalcanti_steering_criteria.py",
+    "scope": "复算 Experimental criteria for steering and the Einstein-Podolsky-Rosen paradox 的解析模型、数值仿真与主图/主表定量结果。判据见 directions/control/results/cavalcanti-steering-criteria-20261220/protocol.md。"
+  },
+  "date": "2026-12-20",
+  "status": "passed",
+  "status_scope": "execution",
+  "exit_code": 0,
+  "paper_id": "doi:10.1103/PhysRevA.80.032112",
+  "paper_reproduced": true,
+  "scope": "复算 Experimental criteria for steering and the Einstein-Podolsky-Rosen paradox 的解析模型、数值仿真与主图/主表定量结果。判据见 directions/control/results/cavalcanti-steering-criteria-20261220/protocol.md。",
+  "result": "完整复现。CV 可分/加性/乘性边界与协方差矩阵差 ≤1.8e-15，且满足 mult < add < sep；Werner 态式 (39) 阈值 (sqrt5-1)/2=0.618034、式 (57)/(66) 阈值 1/sqrt3=0.577350、式 (64) 阈值 1/sqrt2=0.707107，可分界 1/3 与理论 steering 界 1/2 全符。",
+  "limitations": "CV 协方差矩阵采用 [x,p]=2i 归一（真空方差 1）；多设置非线性判据的一般 N 设置情形未单列。",
+  "python": "3.11.15",
+  "dependencies": "NumPy 1.26.4, SciPy 1.12.0, Matplotlib 3.7.2.",
+  "command": [
+    ".venv/bin/python",
+    "-B",
+    "scripts/cavalcanti_steering_criteria.py",
+    "--output",
+    "results/cavalcanti-steering-criteria-20261220/metrics.json",
+    "--plot"
+  ],
+  "test_command": [
+    ".venv/bin/python",
+    "-B",
+    "-m",
+    "unittest",
+    "discover",
+    "-s",
+    "tests",
+    "-p",
+    "test_cavalcanti_epr_steering.py"
+  ],
+  "reproduction_guide": "CAVALCANTI_STEERING_CRITERIA_COMPARISON.md",
+  "sha256": {
+    "directions/control/scripts/cavalcanti_steering_criteria.py": "a89859caf58d3c7782bcceb5649fc4b797a9f1fc9d811a04011a1ceb51aeea79",
+    "directions/control/tests/test_cavalcanti_epr_steering.py": "edf7d996e45d48c01e41dfa2c44e60490ce2586167a449dd48ba837e29aaf8ac",
+    "directions/control/results/cavalcanti-steering-criteria-20261220/protocol.md": "384724e2ac5f8f78c70440292a37a79b04c18e3dcff8d973a4c474ab48a7763e",
+    "directions/control/results/cavalcanti-steering-criteria-20261220/metrics.json": "a95c0e7c88fa324beaf3381c6a0d8a9f103aac77b1be1f1ae591e1110d773b6b",
+    "directions/control/results/cavalcanti-steering-criteria-20261220/comparison.csv": "1c01f4d2493dd2ac385e325874bd2619f37dc7606bb7116dc09b8fd4b6e662ae",
+    "directions/control/results/cavalcanti-steering-criteria-20261220/comparison.png": "742ec23ef21494addd9fd3dbd6523bd0aaef4a07867e8878cf9d3cfe0c930419"
+  },
+  "result_kind": "simulation"
+}

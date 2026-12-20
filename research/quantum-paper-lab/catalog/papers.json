@@ -8954,6 +8954,289 @@
         "observed_metrics": "完整复现。式 (41) GMEMS 闭式与 Wolf rim 椭圆最小化最大相对差 0；复现图 2（a=5）低 g 排序反转区与边界；200 组随机态满足式 (43) nu_tilde_opt <= nu_tilde，对称纠缠混态取等号。",
         "remaining_differences": "预印本式 (39) 中/低 g 分支在较大 d 处给出非物理值，GLEMS 采用 Wolf 原文 rim 椭圆最小化；式 (30) 根式仅作用于 m_opt 与 m_opt-1 各自项。"
       }
+    },
+    {
+      "id": "doi:10.1103/PhysRevA.70.022318",
+      "title": "Extremal entanglement and mixedness in continuous variable systems",
+      "authors": [
+        "Gerardo Adesso",
+        "Alessandro Serafini",
+        "Fabrizio Illuminati"
+      ],
+      "paper_url": "https://doi.org/10.1103/PhysRevA.70.022318",
+      "reading_url": "https://arxiv.org/abs/quant-ph/0402124",
+      "reading_version": "Physical Review A 70, 022318 (2004)；arXiv:quant-ph/0402124v3",
+      "direction": "control",
+      "platform": "双模高斯态的 GMEMS/GLEMS 标准形、纯度空间可分/共存/仅纠缠分区、热噪声纠缠猝死与平均对数负性",
+      "role": "method",
+      "collection_status": "reference",
+      "reading_scope": "fulltext",
+      "implementation_status": "reproduced",
+      "paper_reproduced": true,
+      "code": [
+        {
+          "project_id": "scipy",
+          "relationship": "tool",
+          "reason": "用 SciPy/NumPy 精确求根、矩阵对角化与优化复算解析模型。",
+          "source_url": "https://github.com/scipy/scipy",
+          "code_url": "https://github.com/scipy/scipy"
+        }
+      ],
+      "author_code_status": "not_confirmed",
+      "reusable_part": "复用 Wolf 高斯 rim 椭圆最小化与双模协方差矩阵工具。",
+      "missing_conditions": "无。原文公式与主要定量结果齐全。",
+      "comparison_notes": "完整复现。式 (67) GLEMS 谱 (1,1/mu) 误差 ≤2.6e-15，与 Adesso 2005 交叉差 8.9e-16；表 I 与图 4 纯度分区及式 (70) 对称上限全符；式 (71) 在 Gamma*t=1.2 纠缠猝死；式 (91) 闭式差 ≤1.1e-15，平均对数负性相对误差 2.6%–4.4%。 详见 directions/control/ADESSO_EXTREMAL_ENTANGLEMENT_COMPARISON.md。",
+      "sources": [
+        {
+          "id": "0402124",
+          "type": "preprint-source",
+          "url": "https://arxiv.org/abs/quant-ph/0402124",
+          "version": "Physical Review A 70, 022318 (2004)；arXiv:quant-ph/0402124v3",
+          "location": "式 (9)–(14)、(62)–(71)、(88)–(91)，表 I，图 3–4、8–9。"
+        }
+      ],
+      "document_ids": [
+        "adesso-extremal-entanglement-comparison"
+      ],
+      "experiments": [
+        "control-adesso-extremal-entanglement"
+      ],
+      "implementation_summary": "完整复现。式 (67) GLEMS 谱 (1,1/mu) 误差 ≤2.6e-15，与 Adesso 2005 交叉差 8.9e-16；表 I 与图 4 纯度分区及式 (70) 对称上限全符；式 (71) 在 Gamma*t=1.2 纠缠猝死；式 (91) 闭式差 ≤1.1e-15，平均对数负性相对误差 2.6%–4.4%。",
+      "reproduction_validation": {
+        "paper_version": "Physical Review A 70, 022318 (2004)；arXiv:quant-ph/0402124v3",
+        "data_split": "固定解析模型与精确矩阵/积分求值，无训练、抽样或选模。",
+        "protocol": "详见 directions/control/results/adesso-extremal-entanglement-20261220/protocol.md。",
+        "reported_metrics": "式 (9)–(14)、(62)–(71)、(88)–(91)，表 I，图 3–4、8–9。",
+        "observed_metrics": "完整复现。式 (67) GLEMS 谱 (1,1/mu) 误差 ≤2.6e-15，与 Adesso 2005 交叉差 8.9e-16；表 I 与图 4 纯度分区及式 (70) 对称上限全符；式 (71) 在 Gamma*t=1.2 纠缠猝死；式 (91) 闭式差 ≤1.1e-15，平均对数负性相对误差 2.6%–4.4%。",
+        "remaining_differences": "预印本 v3 式 (90) 的 E_N^max 印刷闭式在所测点给出负括号，E_N^max 直接由式 (62)–(64) 协方差矩阵计算；式 (91) 闭式与数值一致。"
+      }
+    },
+    {
+      "id": "doi:10.1103/PhysRevA.80.032112",
+      "title": "Experimental criteria for steering and the Einstein-Podolsky-Rosen paradox",
+      "authors": [
+        "E. G. Cavalcanti",
+        "S. J. Jones",
+        "H. M. Wiseman",
+        "M. D. Reid"
+      ],
+      "paper_url": "https://doi.org/10.1103/PhysRevA.80.032112",
+      "reading_url": "https://arxiv.org/abs/0907.1109",
+      "reading_version": "Physical Review A 80, 032112 (2009)；arXiv:0907.1109v2",
+      "direction": "control",
+      "platform": "连续变量双模高斯态的加性与乘性 EPR steering 判据，以及 Werner 态的线性 steering 不等式阈值",
+      "role": "method",
+      "collection_status": "reference",
+      "reading_scope": "fulltext",
+      "implementation_status": "reproduced",
+      "paper_reproduced": true,
+      "code": [
+        {
+          "project_id": "scipy",
+          "relationship": "tool",
+          "reason": "用 SciPy/NumPy 精确求根、矩阵对角化与优化复算解析模型。",
+          "source_url": "https://github.com/scipy/scipy",
+          "code_url": "https://github.com/scipy/scipy"
+        }
+      ],
+      "author_code_status": "not_confirmed",
+      "reusable_part": "复用 Wolf 高斯 rim 椭圆最小化与双模协方差矩阵工具。",
+      "missing_conditions": "无。原文公式与主要定量结果齐全。",
+      "comparison_notes": "完整复现。CV 可分/加性/乘性边界与协方差矩阵差 ≤1.8e-15，且满足 mult < add < sep；Werner 态式 (39) 阈值 (sqrt5-1)/2=0.618034、式 (57)/(66) 阈值 1/sqrt3=0.577350、式 (64) 阈值 1/sqrt2=0.707107，可分界 1/3 与理论 steering 界 1/2 全符。 详见 directions/control/CAVALCANTI_STEERING_CRITERIA_COMPARISON.md。",
+      "sources": [
+        {
+          "id": "0907.1109",
+          "type": "preprint-source",
+          "url": "https://arxiv.org/abs/0907.1109",
+          "version": "Physical Review A 80, 032112 (2009)；arXiv:0907.1109v2",
+          "location": "式 (39)、(57)、(64)、(66)、(69)–(78)，图 2。"
+        }
+      ],
+      "document_ids": [
+        "cavalcanti-steering-criteria-comparison"
+      ],
+      "experiments": [
+        "control-cavalcanti-steering-criteria"
+      ],
+      "implementation_summary": "完整复现。CV 可分/加性/乘性边界与协方差矩阵差 ≤1.8e-15，且满足 mult < add < sep；Werner 态式 (39) 阈值 (sqrt5-1)/2=0.618034、式 (57)/(66) 阈值 1/sqrt3=0.577350、式 (64) 阈值 1/sqrt2=0.707107，可分界 1/3 与理论 steering 界 1/2 全符。",
+      "reproduction_validation": {
+        "paper_version": "Physical Review A 80, 032112 (2009)；arXiv:0907.1109v2",
+        "data_split": "固定解析模型与精确矩阵/积分求值，无训练、抽样或选模。",
+        "protocol": "详见 directions/control/results/cavalcanti-steering-criteria-20261220/protocol.md。",
+        "reported_metrics": "式 (39)、(57)、(64)、(66)、(69)–(78)，图 2。",
+        "observed_metrics": "完整复现。CV 可分/加性/乘性边界与协方差矩阵差 ≤1.8e-15，且满足 mult < add < sep；Werner 态式 (39) 阈值 (sqrt5-1)/2=0.618034、式 (57)/(66) 阈值 1/sqrt3=0.577350、式 (64) 阈值 1/sqrt2=0.707107，可分界 1/3 与理论 steering 界 1/2 全符。",
+        "remaining_differences": "CV 协方差矩阵采用 [x,p]=2i 归一（真空方差 1）；多设置非线性判据的一般 N 设置情形未单列。"
+      }
+    },
+    {
+      "id": "doi:10.1103/PhysRevA.60.1888",
+      "title": "General teleportation channel, singlet fraction, and quasidistillation",
+      "authors": [
+        "Michał Horodecki",
+        "Paweł Horodecki",
+        "Ryszard Horodecki"
+      ],
+      "paper_url": "https://doi.org/10.1103/PhysRevA.60.1888",
+      "reading_url": "https://arxiv.org/abs/quant-ph/9807091",
+      "reading_version": "Physical Review A 60, 1888 (1999)；arXiv:quant-ph/9807091v2",
+      "direction": "control",
+      "platform": "量子信道—态同构、twirl 不变量、最优传态保真度与束缚纠缠态、结论性滤波与准蒸馏",
+      "role": "method",
+      "collection_status": "reference",
+      "reading_scope": "fulltext",
+      "implementation_status": "reproduced",
+      "paper_reproduced": true,
+      "code": [
+        {
+          "project_id": "scipy",
+          "relationship": "tool",
+          "reason": "用 SciPy/NumPy 精确求根、矩阵对角化与优化复算解析模型。",
+          "source_url": "https://github.com/scipy/scipy",
+          "code_url": "https://github.com/scipy/scipy"
+        }
+      ],
+      "author_code_status": "not_confirmed",
+      "reusable_part": "复用 Wolf 高斯 rim 椭圆最小化与双模协方差矩阵工具。",
+      "missing_conditions": "无。原文公式与主要定量结果齐全。",
+      "comparison_notes": "完整复现。式 (29)–(30) f=(Fd+1)/(d+1) 与 200 组 Haar 随机输入模拟差 ≤1.1e-16；经典极限 f_cl=2/(d+1)；2x4 束缚纠缠态 f_max=0.638889/0.657407/0.664141 ≤2/3；式 (31)–(32) 结论性滤波 p=2a^2b^2 输出 F=f=1。 详见 directions/control/HORODECKI_TELEPORTATION_SINGLET_FRACTION_COMPARISON.md。",
+      "sources": [
+        {
+          "id": "9807091",
+          "type": "preprint-source",
+          "url": "https://arxiv.org/abs/quant-ph/9807091",
+          "version": "Physical Review A 60, 1888 (1999)；arXiv:quant-ph/9807091v2",
+          "location": "式 (2)–(9)、(29)–(32)，第 IV–VII 节。"
+        }
+      ],
+      "document_ids": [
+        "horodecki-teleportation-singlet-fraction-comparison"
+      ],
+      "experiments": [
+        "control-horodecki-teleportation-singlet-fraction"
+      ],
+      "implementation_summary": "完整复现。式 (29)–(30) f=(Fd+1)/(d+1) 与 200 组 Haar 随机输入模拟差 ≤1.1e-16；经典极限 f_cl=2/(d+1)；2x4 束缚纠缠态 f_max=0.638889/0.657407/0.664141 ≤2/3；式 (31)–(32) 结论性滤波 p=2a^2b^2 输出 F=f=1。",
+      "reproduction_validation": {
+        "paper_version": "Physical Review A 60, 1888 (1999)；arXiv:quant-ph/9807091v2",
+        "data_split": "固定解析模型与精确矩阵/积分求值，无训练、抽样或选模。",
+        "protocol": "详见 directions/control/results/horodecki-teleportation-singlet-fraction-20261220/protocol.md。",
+        "reported_metrics": "式 (2)–(9)、(29)–(32)，第 IV–VII 节。",
+        "observed_metrics": "完整复现。式 (29)–(30) f=(Fd+1)/(d+1) 与 200 组 Haar 随机输入模拟差 ≤1.1e-16；经典极限 f_cl=2/(d+1)；2x4 束缚纠缠态 f_max=0.638889/0.657407/0.664141 ≤2/3；式 (31)–(32) 结论性滤波 p=2a^2b^2 输出 F=f=1。",
+        "remaining_differences": "束缚纠缠态上界以 2x4 Horodecki 边沿 PPTES 族为代表；高维准蒸馏的一般收敛速率未展开。"
+      }
+    },
+    {
+      "id": "doi:10.1103/PhysRevA.65.052112",
+      "title": "Four qubits can be entangled in nine different ways",
+      "authors": [
+        "Frank Verstraete",
+        "Jeroen Dehaene",
+        "Bart De Moor",
+        "Henk Verschelde"
+      ],
+      "paper_url": "https://doi.org/10.1103/PhysRevA.65.052112",
+      "reading_url": "https://arxiv.org/abs/quant-ph/0109033",
+      "reading_version": "Physical Review A 65, 052112 (2002)；arXiv:quant-ph/0109033v2",
+      "direction": "control",
+      "platform": "四比特纯态的九类 SLOCC 等价类、复正交合同不变量、纠缠单调量与最优单拷贝蒸馏",
+      "role": "method",
+      "collection_status": "reference",
+      "reading_scope": "fulltext",
+      "implementation_status": "reproduced",
+      "paper_reproduced": true,
+      "code": [
+        {
+          "project_id": "scipy",
+          "relationship": "tool",
+          "reason": "用 SciPy/NumPy 精确求根、矩阵对角化与优化复算解析模型。",
+          "source_url": "https://github.com/scipy/scipy",
+          "code_url": "https://github.com/scipy/scipy"
+        }
+      ],
+      "author_code_status": "not_confirmed",
+      "reusable_part": "复用 Wolf 高斯 rim 椭圆最小化与双模协方差矩阵工具。",
+      "missing_conditions": "无。原文公式与主要定量结果齐全。",
+      "comparison_notes": "完整复现。定理 2 的 9 类标准族及非零谱重数全符；W4 任意两比特约化并发度 0.5（差 6e-17），L_a4(a=0) 对 2、3 比特取偏迹并发度 2/3；交替 SL(2,C) 白化使单比特约化与 I/2 差 ≤1.4e-9，M1 由 1.9274 增至 3.0070，M4 由 1.0992 增至 1.4364。 详见 directions/control/VERSTRAETE_FOUR_QUBIT_SLOCC_COMPARISON.md。",
+      "sources": [
+        {
+          "id": "0109033",
+          "type": "preprint-source",
+          "url": "https://arxiv.org/abs/quant-ph/0109033",
+          "version": "Physical Review A 65, 052112 (2002)；arXiv:quant-ph/0109033v2",
+          "location": "式 (1)–(12)，定理 1–2，第 4 页代表态并发度与混合 3-tangle。"
+        }
+      ],
+      "document_ids": [
+        "verstraete-four-qubit-slocc-comparison"
+      ],
+      "experiments": [
+        "control-verstraete-four-qubit-slocc"
+      ],
+      "implementation_summary": "完整复现。定理 2 的 9 类标准族及非零谱重数全符；W4 任意两比特约化并发度 0.5（差 6e-17），L_a4(a=0) 对 2、3 比特取偏迹并发度 2/3；交替 SL(2,C) 白化使单比特约化与 I/2 差 ≤1.4e-9，M1 由 1.9274 增至 3.0070，M4 由 1.0992 增至 1.4364。",
+      "reproduction_validation": {
+        "paper_version": "Physical Review A 65, 052112 (2002)；arXiv:quant-ph/0109033v2",
+        "data_split": "固定解析模型与精确矩阵/积分求值，无训练、抽样或选模。",
+        "protocol": "详见 directions/control/results/verstraete-four-qubit-slocc-20261220/protocol.md。",
+        "reported_metrics": "式 (1)–(12)，定理 1–2，第 4 页代表态并发度与混合 3-tangle。",
+        "observed_metrics": "完整复现。定理 2 的 9 类标准族及非零谱重数全符；W4 任意两比特约化并发度 0.5（差 6e-17），L_a4(a=0) 对 2、3 比特取偏迹并发度 2/3；交替 SL(2,C) 白化使单比特约化与 I/2 差 ≤1.4e-9，M1 由 1.9274 增至 3.0070，M4 由 1.0992 增至 1.4364。",
+        "remaining_differences": "复正交合同与一般局域幺正分开处理；M2 在复特征值相位下不一定单调上升，已如实记录。"
+      }
+    },
+    {
+      "id": "doi:10.1103/PhysRevA.62.052310",
+      "title": "Optimization of entanglement witnesses",
+      "authors": [
+        "Maciej Lewenstein",
+        "Barbara Kraus",
+        "J. Ignacio Cirac",
+        "Paweł Horodecki"
+      ],
+      "paper_url": "https://doi.org/10.1103/PhysRevA.62.052310",
+      "reading_url": "https://arxiv.org/abs/quant-ph/0005014",
+      "reading_version": "Physical Review A 62, 052310 (2000)；arXiv:quant-ph/0005014v3",
+      "direction": "qec",
+      "platform": "纠缠见证最优性、2x4 边沿 PPT 纠缠态族与非可分解见证构造、正映射同构",
+      "role": "method",
+      "collection_status": "reference",
+      "reading_scope": "fulltext",
+      "implementation_status": "reproduced",
+      "paper_reproduced": true,
+      "code": [
+        {
+          "project_id": "scipy",
+          "relationship": "tool",
+          "reason": "用 SciPy/NumPy 精确求根、矩阵对角化与优化复算解析模型。",
+          "source_url": "https://github.com/scipy/scipy",
+          "code_url": "https://github.com/scipy/scipy"
+        }
+      ],
+      "author_code_status": "not_confirmed",
+      "reusable_part": "复用 Wolf 高斯 rim 椭圆最小化与双模协方差矩阵工具。",
+      "missing_conditions": "无。原文公式与主要定量结果齐全。",
+      "comparison_notes": "完整复现。式 (23) 边沿 PPTES 族 PPT 违背量 ≤1.4e-16；式 (24) tilde_rho_b^T_B=tilde_rho_b 误差 ≤2.2e-17；引理 6 的 epsilon_1=1.495e-3/8.519e-4/3.242e-4 > 0，W1 检出 tilde_rho_b，5000 组随机可分积态最小期望 0.008732、违背数 0。 详见 directions/qec/LEWENSTEIN_ENTANGLEMENT_WITNESSES_COMPARISON.md。",
+      "sources": [
+        {
+          "id": "0005014",
+          "type": "preprint-source",
+          "url": "https://arxiv.org/abs/quant-ph/0005014",
+          "version": "Physical Review A 62, 052310 (2000)；arXiv:quant-ph/0005014v3",
+          "location": "定理 1–2、引理 5–6，式 (10)–(26)。"
+        }
+      ],
+      "document_ids": [
+        "lewenstein-entanglement-witnesses-comparison"
+      ],
+      "experiments": [
+        "qec-lewenstein-entanglement-witnesses"
+      ],
+      "implementation_summary": "完整复现。式 (23) 边沿 PPTES 族 PPT 违背量 ≤1.4e-16；式 (24) tilde_rho_b^T_B=tilde_rho_b 误差 ≤2.2e-17；引理 6 的 epsilon_1=1.495e-3/8.519e-4/3.242e-4 > 0，W1 检出 tilde_rho_b，5000 组随机可分积态最小期望 0.008732、违背数 0。",
+      "reproduction_validation": {
+        "paper_version": "Physical Review A 62, 052310 (2000)；arXiv:quant-ph/0005014v3",
+        "data_split": "固定解析模型与精确矩阵/积分求值，无训练、抽样或选模。",
+        "protocol": "详见 directions/qec/results/lewenstein-entanglement-witnesses-20261220/protocol.md。",
+        "reported_metrics": "定理 1–2、引理 5–6，式 (10)–(26)。",
+        "observed_metrics": "完整复现。式 (23) 边沿 PPTES 族 PPT 违背量 ≤1.4e-16；式 (24) tilde_rho_b^T_B=tilde_rho_b 误差 ≤2.2e-17；引理 6 的 epsilon_1=1.495e-3/8.519e-4/3.242e-4 > 0，W1 检出 tilde_rho_b，5000 组随机可分积态最小期望 0.008732、违背数 0。",
+        "remaining_differences": "积态空间最小化采用 200 次重启交替最小化；多步投影序列 W_n 仅验证首步非可分解见证。"
+      }
     }
   ]
 }

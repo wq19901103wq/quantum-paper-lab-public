@@ -2142,3 +2142,18 @@ van Loock 图 5、6 同档共用一个泵浦。先分别算两个阈值区间可
 
 - **对照图目检可立即发现非物理结果**：Asenjo 图 1(b) 初稿把 $J$ 取到 $+10\Gamma$ 使纵轴顶到 100，改按原图 $J=-2,-1,0,+2\Gamma$ 后峰高与原文一致；Adesso 图 2 右图出现负行列式，及时定位到式 (39) 分支排版问题。
 - **复用已验证的底层算法做交叉核对**：将 Adesso 的 GLEMS/GMEMS 结果与第 6 批已验证的 Wolf 高斯 EoF rim 最小化对照，闭式与数值解相互印证。
+
+## 极值纠缠、EPR 导引、一般传态、四比特 SLOCC 与见证优化复算（2026-12-20）
+
+本轮由单一助手独立完成五篇完整复现：[Adesso–Serafini–Illuminati 连续变量极值纠缠](../directions/control/ADESSO_EXTREMAL_ENTANGLEMENT_COMPARISON.md)、[Cavalcanti 等 EPR 导引判据](../directions/control/CAVALCANTI_STEERING_CRITERIA_COMPARISON.md)、[Horodecki 等一般传态信道](../directions/control/HORODECKI_TELEPORTATION_SINGLET_FRACTION_COMPARISON.md)、[Verstraete 等四比特九类 SLOCC](../directions/control/VERSTRAETE_FOUR_QUBIT_SLOCC_COMPARISON.md)与[Lewenstein 等纠缠见证优化](../directions/qec/LEWENSTEIN_ENTANGLEMENT_WITNESSES_COMPARISON.md)。
+
+### 已确认的错误与修正
+
+- **双模高斯标准形的 $\Delta$ 不变量与 GLEMS 分支**：计算 $|i\Omega\sigma|$ 时每个辛本征值以 $\pm\nu$ 成对出现，排序后须取 `ev[::2]`；标准形不变量为 $\Delta=a^2+b^2+2c_+c_-$（不是 $c_\pm^2$），GLEMS 满足 $\nu_-=1,\nu_+=1/\mu$，其式 (67) 系数 $c_\pm$ 同号，在共存区边界 $\mu=\mu_1\mu_2/\sqrt{\mu_1^2+\mu_2^2-\mu_1^2\mu_2^2}$ 处 $\tilde\nu_-=1$。误用 GMEMS 的异号相关会同时破坏谱与纯度边界。
+- **部分转置不变性与全转置不可混淆**：Lewenstein 式 (24) 为 $\tilde\rho_b^{T_B}=\tilde\rho_b$（对 $B$ 子系统转置），若误用全转置或复共轭会得到 $0.125$ 的假偏差；改用 `partial_transpose_b` 后误差降至 $2.2\times10^{-17}$。
+- **复正交合同与代表态取点**：Verstraete 定理 1 使用 $O^TO=I$ 的复正交矩阵而非幺正矩阵；$L_{a4}(a=0)$ 代表态 $(|0001\rangle+|0110\rangle+|1000\rangle)/\sqrt3$ 须对 2、3 比特（保留 0、3）取偏迹才得到原文并发度 $2/3$。
+
+### 行之有效的做法
+
+- **用已验证闭式与边界条件交叉锁定公式**：Adesso GLEMS 除核对谱 $(1,1/\mu)$ 外，再检查共存边界 $\tilde\nu_-=1$ 与式 (91) 的 $E_N^{\min}$ 闭式（差 $\le1.1\times10^{-15}$），可立即排除错误分支；Adesso 2005 的 $\lambda=+1$ 分支与 Wolf rim 最小化提供独立交叉核对。
+- **纠缠猝死临界点用解析式预检**：式 (71) 热衰减下 $\tilde\nu_-(t)=e^{-\Gamma t}e^{-2r}+(1-e^{-\Gamma t})(1+2n_{\rm th})$，先算出临界点 $\Gamma t\approx1.1520$ 再选取采样时刻，确保对照图覆盖跨阈值区间。

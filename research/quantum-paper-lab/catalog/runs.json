@@ -8324,6 +8324,56 @@
       "metrics_path": "directions/control/results/adesso-gaussian-ordering-20261220/metrics.json",
       "run_path": "directions/control/results/adesso-gaussian-ordering-20261220/run.json",
       "paper_reproduced": true
+    },
+    {
+      "id": "control-adesso-extremal-entanglement",
+      "direction": "control",
+      "title": "Extremal entanglement and mixedness in continuous variable systems 的主要定量结果能复现吗？",
+      "summary": "完整复现。式 (67) GLEMS 谱 (1,1/mu) 误差 ≤2.6e-15，与 Adesso 2005 交叉差 8.9e-16；表 I 与图 4 纯度分区及式 (70) 对称上限全符；式 (71) 在 Gamma*t=1.2 纠缠猝死；式 (91) 闭式差 ≤1.1e-15，平均对数负性相对误差 2.6%–4.4%。",
+      "limitations": "预印本 v3 式 (90) 的 E_N^max 印刷闭式在所测点给出负括号，E_N^max 直接由式 (62)–(64) 协方差矩阵计算；式 (91) 闭式与数值一致。",
+      "metrics_path": "directions/control/results/adesso-extremal-entanglement-20261220/metrics.json",
+      "run_path": "directions/control/results/adesso-extremal-entanglement-20261220/run.json",
+      "paper_reproduced": true
+    },
+    {
+      "id": "control-cavalcanti-steering-criteria",
+      "direction": "control",
+      "title": "Experimental criteria for steering and the Einstein-Podolsky-Rosen paradox 的主要定量结果能复现吗？",
+      "summary": "完整复现。CV 可分/加性/乘性边界与协方差矩阵差 ≤1.8e-15，且满足 mult < add < sep；Werner 态式 (39) 阈值 (sqrt5-1)/2=0.618034、式 (57)/(66) 阈值 1/sqrt3=0.577350、式 (64) 阈值 1/sqrt2=0.707107，可分界 1/3 与理论 steering 界 1/2 全符。",
+      "limitations": "CV 协方差矩阵采用 [x,p]=2i 归一（真空方差 1）；多设置非线性判据的一般 N 设置情形未单列。",
+      "metrics_path": "directions/control/results/cavalcanti-steering-criteria-20261220/metrics.json",
+      "run_path": "directions/control/results/cavalcanti-steering-criteria-20261220/run.json",
+      "paper_reproduced": true
+    },
+    {
+      "id": "control-horodecki-teleportation-singlet-fraction",
+      "direction": "control",
+      "title": "General teleportation channel, singlet fraction, and quasidistillation 的主要定量结果能复现吗？",
+      "summary": "完整复现。式 (29)–(30) f=(Fd+1)/(d+1) 与 200 组 Haar 随机输入模拟差 ≤1.1e-16；经典极限 f_cl=2/(d+1)；2x4 束缚纠缠态 f_max=0.638889/0.657407/0.664141 ≤2/3；式 (31)–(32) 结论性滤波 p=2a^2b^2 输出 F=f=1。",
+      "limitations": "束缚纠缠态上界以 2x4 Horodecki 边沿 PPTES 族为代表；高维准蒸馏的一般收敛速率未展开。",
+      "metrics_path": "directions/control/results/horodecki-teleportation-singlet-fraction-20261220/metrics.json",
+      "run_path": "directions/control/results/horodecki-teleportation-singlet-fraction-20261220/run.json",
+      "paper_reproduced": true
+    },
+    {
+      "id": "control-verstraete-four-qubit-slocc",
+      "direction": "control",
+      "title": "Four qubits can be entangled in nine different ways 的主要定量结果能复现吗？",
+      "summary": "完整复现。定理 2 的 9 类标准族及非零谱重数全符；W4 任意两比特约化并发度 0.5（差 6e-17），L_a4(a=0) 对 2、3 比特取偏迹并发度 2/3；交替 SL(2,C) 白化使单比特约化与 I/2 差 ≤1.4e-9，M1 由 1.9274 增至 3.0070，M4 由 1.0992 增至 1.4364。",
+      "limitations": "复正交合同与一般局域幺正分开处理；M2 在复特征值相位下不一定单调上升，已如实记录。",
+      "metrics_path": "directions/control/results/verstraete-four-qubit-slocc-20261220/metrics.json",
+      "run_path": "directions/control/results/verstraete-four-qubit-slocc-20261220/run.json",
+      "paper_reproduced": true
+    },
+    {
+      "id": "qec-lewenstein-entanglement-witnesses",
+      "direction": "qec",
+      "title": "Optimization of entanglement witnesses 的主要定量结果能复现吗？",
+      "summary": "完整复现。式 (23) 边沿 PPTES 族 PPT 违背量 ≤1.4e-16；式 (24) tilde_rho_b^T_B=tilde_rho_b 误差 ≤2.2e-17；引理 6 的 epsilon_1=1.495e-3/8.519e-4/3.242e-4 > 0，W1 检出 tilde_rho_b，5000 组随机可分积态最小期望 0.008732、违背数 0。",
+      "limitations": "积态空间最小化采用 200 次重启交替最小化；多步投影序列 W_n 仅验证首步非可分解见证。",
+      "metrics_path": "directions/qec/results/lewenstein-entanglement-witnesses-20261220/metrics.json",
+      "run_path": "directions/qec/results/lewenstein-entanglement-witnesses-20261220/run.json",
+      "paper_reproduced": true
     }
   ]
 }

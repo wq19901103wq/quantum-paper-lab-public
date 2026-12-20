@@ -1,6 +1,6 @@
 # 逐篇实现清单
 
-共 114 篇，816 项运行记录（含本地模拟与分析）；完整复现 53 篇。
+共 119 篇，821 项运行记录（含本地模拟与分析）；完整复现 58 篇。
 
 查跨方向的论文、方法和原文，可打开 [AI × 量子计算逐篇书目](docs/AI_QUANTUM_PAPERS.md)。本表按实现登记统计。
 
@@ -12,8 +12,8 @@
 | --- | ---: | --- |
 | [原子重排](directions/rearrangement/PAPERS.md) | 10 | 92 项运行记录；完整复现 0 篇 |
 | [成像、光镊生成与读出](directions/imaging-readout/PAPERS.md) | 7 | 48 项运行记录；完整复现 0 篇 |
-| [实验控制与自动优化](directions/control/PAPERS.md) | 65 | 298 项运行记录；完整复现 40 篇 |
-| [纠错与神经解码](directions/qec/PAPERS.md) | 30 | 365 项运行记录；完整复现 13 篇 |
+| [实验控制与自动优化](directions/control/PAPERS.md) | 69 | 302 项运行记录；完整复现 44 篇 |
+| [纠错与神经解码](directions/qec/PAPERS.md) | 31 | 366 项运行记录；完整复现 14 篇 |
 | [编译与调度](directions/compilation/PAPERS.md) | 2 | 13 项运行记录；完整复现 0 篇 |
 
 状态分布：
@@ -23,7 +23,7 @@
 - 参考实现已运行：36 篇。
 - 尚缺实现条件：3 篇。
 - 背景与综述：2 篇。
-- 论文复现已核对：53 篇。
+- 论文复现已核对：58 篇。
 
 ## 运行与分析记录
 
@@ -843,3 +843,8 @@
 - [Atom-light interactions in quasi-1D nanostructures: a Green's function perspective 的主要定量结果能复现吗？](directions/control/results/asenjo-quasi-1d-green-20261220/metrics.json)：完整复现。式 (13)/(14) Fano 线形差 ≤2.8e-14；5 原子链在 d=lambda_p/2 处亮模衰减率 5.000000、暗模 ≤4e-16；20 原子规则与随机填充透射谱及 Beer-Lambert 基线吻合；带隙 Toeplitz 矩阵在 kappa_x*d->0 时单亮模本征值 10*J_max。 限制：图 3(b) 反射谱与图 5 EIT 未纳入本次指标；近邻近似 (29a) 在 kappa_x*d<1 时偏离精确 Toeplitz 本征值属原文预期。
 - [Quantum many-body models with cold atoms coupled to photonic crystals 的主要定量结果能复现吗？](directions/control/results/douglas-photonic-crystal-20261220/metrics.json)：完整复现。束缚态方程 (delta-Delta)*sqrt(delta)=2*beta^(3/2) 与动量空间积分求根最大相对差 0.71%；Delta=-beta 共振点 P_e=P_p=0.5；有效腔长 L~1/sqrt(delta) 与 C_L=(lambda/L)*C_lambda 标度全符。 限制：图 3(b) 的 FDTD 数值点需 Maxwell 求解器，本次核对单带解析模型；多体相图属于展望讨论，未单列仿真目标。
 - [Gaussian measures of entanglement versus negativities: the ordering of two-mode Gaussian states 的主要定量结果能复现吗？](directions/control/results/adesso-gaussian-ordering-20261220/metrics.json)：完整复现。式 (41) GMEMS 闭式与 Wolf rim 椭圆最小化最大相对差 0；复现图 2（a=5）低 g 排序反转区与边界；200 组随机态满足式 (43) nu_tilde_opt <= nu_tilde，对称纠缠混态取等号。 限制：预印本式 (39) 中/低 g 分支在较大 d 处给出非物理值，GLEMS 采用 Wolf 原文 rim 椭圆最小化；式 (30) 根式仅作用于 m_opt 与 m_opt-1 各自项。
+- [Extremal entanglement and mixedness in continuous variable systems 的主要定量结果能复现吗？](directions/control/results/adesso-extremal-entanglement-20261220/metrics.json)：完整复现。式 (67) GLEMS 谱 (1,1/mu) 误差 ≤2.6e-15，与 Adesso 2005 交叉差 8.9e-16；表 I 与图 4 纯度分区及式 (70) 对称上限全符；式 (71) 在 Gamma*t=1.2 纠缠猝死；式 (91) 闭式差 ≤1.1e-15，平均对数负性相对误差 2.6%–4.4%。 限制：预印本 v3 式 (90) 的 E_N^max 印刷闭式在所测点给出负括号，E_N^max 直接由式 (62)–(64) 协方差矩阵计算；式 (91) 闭式与数值一致。
+- [Experimental criteria for steering and the Einstein-Podolsky-Rosen paradox 的主要定量结果能复现吗？](directions/control/results/cavalcanti-steering-criteria-20261220/metrics.json)：完整复现。CV 可分/加性/乘性边界与协方差矩阵差 ≤1.8e-15，且满足 mult < add < sep；Werner 态式 (39) 阈值 (sqrt5-1)/2=0.618034、式 (57)/(66) 阈值 1/sqrt3=0.577350、式 (64) 阈值 1/sqrt2=0.707107，可分界 1/3 与理论 steering 界 1/2 全符。 限制：CV 协方差矩阵采用 [x,p]=2i 归一（真空方差 1）；多设置非线性判据的一般 N 设置情形未单列。
+- [General teleportation channel, singlet fraction, and quasidistillation 的主要定量结果能复现吗？](directions/control/results/horodecki-teleportation-singlet-fraction-20261220/metrics.json)：完整复现。式 (29)–(30) f=(Fd+1)/(d+1) 与 200 组 Haar 随机输入模拟差 ≤1.1e-16；经典极限 f_cl=2/(d+1)；2x4 束缚纠缠态 f_max=0.638889/0.657407/0.664141 ≤2/3；式 (31)–(32) 结论性滤波 p=2a^2b^2 输出 F=f=1。 限制：束缚纠缠态上界以 2x4 Horodecki 边沿 PPTES 族为代表；高维准蒸馏的一般收敛速率未展开。
+- [Four qubits can be entangled in nine different ways 的主要定量结果能复现吗？](directions/control/results/verstraete-four-qubit-slocc-20261220/metrics.json)：完整复现。定理 2 的 9 类标准族及非零谱重数全符；W4 任意两比特约化并发度 0.5（差 6e-17），L_a4(a=0) 对 2、3 比特取偏迹并发度 2/3；交替 SL(2,C) 白化使单比特约化与 I/2 差 ≤1.4e-9，M1 由 1.9274 增至 3.0070，M4 由 1.0992 增至 1.4364。 限制：复正交合同与一般局域幺正分开处理；M2 在复特征值相位下不一定单调上升，已如实记录。
+- [Optimization of entanglement witnesses 的主要定量结果能复现吗？](directions/qec/results/lewenstein-entanglement-witnesses-20261220/metrics.json)：完整复现。式 (23) 边沿 PPTES 族 PPT 违背量 ≤1.4e-16；式 (24) tilde_rho_b^T_B=tilde_rho_b 误差 ≤2.2e-17；引理 6 的 epsilon_1=1.495e-3/8.519e-4/3.242e-4 > 0，W1 检出 tilde_rho_b，5000 组随机可分积态最小期望 0.008732、违背数 0。 限制：积态空间最小化采用 200 次重启交替最小化；多步投影序列 W_n 仅验证首步非可分解见证。
