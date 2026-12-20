@@ -30,7 +30,7 @@ Execution success alone cannot override the archived comparison.
 
 ### `check_paper_claim(paper, full_runs, measured_runs=None)`
 
-A multi-run conclusion must identify the complementary scopes.
+整篇可由核心结论对应的实算结果支持。保留原有的单次和组合登记。
 
 ### `load_catalog()`
 

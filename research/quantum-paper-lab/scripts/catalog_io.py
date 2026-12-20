@@ -28,6 +28,10 @@ STATUSES = {
 }
 
 
+STATUS_FIELDS = {"id", "paper_id", "status", "exit_code", "paper_reproduced",
+                 "local_checks_passed", "passed", "note"}
+
+
 def check_run_claim(run, metrics, record):
     """Execution success alone cannot override the archived comparison."""
     claim = run.get("paper_reproduced")
@@ -40,9 +44,7 @@ def check_run_claim(run, metrics, record):
     if claim:
         if not isinstance(metrics, dict) or not metrics or metrics.get("passed") is False:
             raise ValueError(f"Missing or failed comparison: {run['id']}")
-        flags = {"id", "paper_id", "status", "exit_code", "paper_reproduced",
-                 "local_checks_passed", "passed", "note"}
-        if not metrics.keys() - flags:
+        if not metrics.keys() - STATUS_FIELDS:
             raise ValueError(f"No measured results: {run['id']}")
         # Some early archives only provide the measured arrays and no run record.
         if record is not None and not (metrics.get("paper_reproduced") is True
@@ -62,7 +64,7 @@ def check_run_claim(run, metrics, record):
 
 
 def check_paper_claim(paper, full_runs, measured_runs=None):
-    """A multi-run conclusion must identify the complementary scopes."""
+    """整篇可由核心结论对应的实算结果支持。保留原有的单次和组合登记。"""
     if not isinstance(paper["paper_reproduced"], bool) or (
             paper["paper_reproduced"] != (paper["implementation_status"] == "reproduced")):
         raise ValueError(f"Inconsistent reproduction flag: {paper['id']}")
@@ -76,6 +78,23 @@ def check_paper_claim(paper, full_runs, measured_runs=None):
         value = validation.get(field)
         if not isinstance(value, str) or not value.strip():
             raise ValueError(f"Reproduction missing {field}: {paper['id']}")
+    # A paper-level review may keep a run's failed secondary comparisons intact.
+    # Explicitly unresolved core claims take precedence over old completion flags.
+    if "core_conclusions" in validation:
+        claims = validation["core_conclusions"]
+        if not isinstance(claims, list) or not claims:
+            raise ValueError(f"Missing core conclusions: {paper['id']}")
+        for item in claims:
+            if not isinstance(item, dict) or item.get("consistent") is not True:
+                raise ValueError(f"Unresolved core conclusion: {paper['id']}")
+            claim, runs = item.get("claim"), item.get("runs")
+            if (not isinstance(claim, str) or not claim.strip()
+                    or not isinstance(runs, list) or not runs
+                    or any(not isinstance(run, str) or run not in paper["experiments"]
+                           or run not in (measured_runs if measured_runs is not None else full_runs)
+                           for run in runs)):
+                raise ValueError(f"Unsupported core conclusion: {paper['id']}")
+        return
     if full_runs.intersection(paper["experiments"]):
         return
     scopes = validation.get("combined_runs", {})
@@ -141,7 +160,8 @@ def load_catalog():
                     if not valid:
                         raise ValueError(f"Invalid {run_format} run record: {run['id']}")
         check_run_claim(run, metrics, record)
-        if metrics and (record or {}).get("status") != "evaluation_pending":
+        if (metrics and (not isinstance(metrics, dict) or metrics.keys() - STATUS_FIELDS)
+                and (record or {}).get("status") != "evaluation_pending"):
             measured_runs.add(run["id"])
         if run['paper_reproduced']:
             full_runs.add(run['id'])

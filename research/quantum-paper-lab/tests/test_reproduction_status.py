@@ -51,5 +51,23 @@ class ReproductionStatus(unittest.TestCase):
         with self.assertRaises(ValueError):
             check_paper_claim(paper, {"a"})
 
+    def test_core_agreement_with_secondary_mismatch(self):
+        fields = dict.fromkeys(("paper_version", "data_split", "protocol", "reported_metrics",
+                                "observed_metrics", "remaining_differences"), "recorded")
+        paper = dict(id="study", paper_reproduced=True, implementation_status="reproduced",
+                     experiments=["a", "pending"], reproduction_validation=fields)
+        run = dict(id="a", paper_reproduced=False)
+        check_run_claim(run, dict(passed=False, wins=33, total=40, missed_markers=2), None)
+        claim = dict(claim="Fig. 5, lower error at most settings", runs=["a"], consistent=True)
+        fields["core_conclusions"] = [claim]
+        check_paper_claim(paper, set(), {"a"})
+        self.assertFalse(run["paper_reproduced"])
+        for bad in [[], [dict(claim, runs=[])], [dict(claim, claim=" ")],
+                    [dict(claim, runs=["other"])], [dict(claim, runs=["pending"])],
+                    [claim, dict(claim, consistent=False)], [dict(claim, consistent="true")]]:
+            fields["core_conclusions"] = bad
+            with self.assertRaises(ValueError):
+                check_paper_claim(paper, {"a"}, {"a", "other"})
+
     def test_project_catalog(self):
         load_catalog()
