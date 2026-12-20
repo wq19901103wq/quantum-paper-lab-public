@@ -1,0 +1,49 @@
+{
+  "experiment": {
+    "id": "control-douglas-photonic-crystal",
+    "direction": "control",
+    "environment": ".venv",
+    "script": "scripts/douglas_photonic_crystal.py",
+    "scope": "复算 Quantum many-body models with cold atoms coupled to photonic crystals 的解析模型、数值仿真与主图/主表定量结果。判据见 directions/control/results/douglas-photonic-crystal-20261220/protocol.md。"
+  },
+  "date": "2026-12-20",
+  "status": "passed",
+  "status_scope": "execution",
+  "exit_code": 0,
+  "paper_id": "doi:10.1038/nphoton.2015.57",
+  "paper_reproduced": true,
+  "scope": "复算 Quantum many-body models with cold atoms coupled to photonic crystals 的解析模型、数值仿真与主图/主表定量结果。判据见 directions/control/results/douglas-photonic-crystal-20261220/protocol.md。",
+  "result": "完整复现。束缚态方程 (delta-Delta)*sqrt(delta)=2*beta^(3/2) 与动量空间积分求根最大相对差 0.71%；Delta=-beta 共振点 P_e=P_p=0.5；有效腔长 L~1/sqrt(delta) 与 C_L=(lambda/L)*C_lambda 标度全符。",
+  "limitations": "图 3(b) 的 FDTD 数值点需 Maxwell 求解器，本次核对单带解析模型；多体相图属于展望讨论，未单列仿真目标。",
+  "python": "3.11.15",
+  "dependencies": "NumPy 1.26.4, SciPy 1.12.0, Matplotlib 3.7.2.",
+  "command": [
+    ".venv/bin/python",
+    "-B",
+    "scripts/douglas_photonic_crystal.py",
+    "--output",
+    "results/douglas-photonic-crystal-20261220/metrics.json",
+    "--plot"
+  ],
+  "test_command": [
+    ".venv/bin/python",
+    "-B",
+    "-m",
+    "unittest",
+    "discover",
+    "-s",
+    "tests",
+    "-p",
+    "test_douglas_photonic_crystal.py"
+  ],
+  "reproduction_guide": "DOUGLAS_PHOTONIC_CRYSTAL_COMPARISON.md",
+  "sha256": {
+    "scripts/douglas_photonic_crystal.py": "b84e789d9e0ef896636c78c1f50f9502aba436b435de7580dc9460cab627bda8",
+    "tests/test_douglas_photonic_crystal.py": "4805eaf338bd5a5b049933bfc741639d18d66c35a8cfa27e347e4f8792ef40b9",
+    "directions/control/results/douglas-photonic-crystal-20261220/protocol.md": "1fdd66fc4a1f59365c182d73fac3933b52131e9c2d8f1657d86e3c2f07c585b8",
+    "directions/control/results/douglas-photonic-crystal-20261220/metrics.json": "4ecaaaa3d376cc90460a87865ce96cd07aeaf75dd17ebee53dc8466a72c4548d",
+    "directions/control/results/douglas-photonic-crystal-20261220/comparison.csv": "2524021c1b82cbea7d271fb57c05a305a5b2999eb790753e06b99841eecccfcc",
+    "directions/control/results/douglas-photonic-crystal-20261220/comparison.png": "3dd62a3b5677cea35724e73e61041763594764af19d8ef9e1afba5cfe6709fe4"
+  },
+  "result_kind": "simulation"
+}

@@ -2127,3 +2127,18 @@ van Loock 图 5、6 同档共用一个泵浦。先分别算两个阈值区间可
 
 - **解析递推与密度矩阵模拟交叉核对**：Dür–Briegel–Cirac–Zoller 式 (9) 的双侧 CNOT 可靠度项 $(1-p_2^2)/(8p_2^2)$ 对应联合可靠度 $p_2^2$ 的四比特去极化模型，核对后解析式与密度矩阵差 $2.2\times10^{-16}$。
 - **完整解码全部综合征扇区而非投影丢弃**：带噪综合征提取后，用 64 个余集投影与恢复算符解码全部扇区，保留非零综合征分支概率，才能正确复现相干噪声下逻辑层 $\chi_{0z}=O(\theta^3)$、$\chi_{zz}=O(\theta^4)$ 及 $D_\diamond\propto r^{3/4}$ 标度。
+
+## 分布式计算、QPA 收敛、准一维格林函数、光子晶体束缚态与高斯排序复算（2026-12-20）
+
+本轮继续由单一助手独立完成五篇完整复现：[Cirac 等分布式量子计算](../directions/control/CIRAC_DISTRIBUTED_QC_COMPARISON.md)、[Macchiavello QPA 收敛性](../directions/control/MACCHIAVELLO_QPA_CONVERGENCE_COMPARISON.md)、[Asenjo-Garcia 等准一维格林函数](../directions/control/ASENJO_QUASI_1D_GREEN_COMPARISON.md)、[Douglas 等光子晶体多体模型](../directions/control/DOUGLAS_PHOTONIC_CRYSTAL_COMPARISON.md)与[Adesso–Illuminati 高斯度量排序](../directions/control/ADESSO_GAUSSIAN_ORDERING_COMPARISON.md)。
+
+### 已确认的错误与修正
+
+- **含噪分布式计算的 $x_n$ 不能用有限维 Werner 公式**：Cirac 等式 (18) 中 $n$ 体 GHZ 态保真度按原文采用 $x_n\simeq F_s^{n-1}$ 随节点数指数衰减，才会出现有限的 $[n_{\min},n_{\max}]$ 优势窗口；若误用 $(2^nF_s-1)/(2^n-1)$ 会使 $x_n\to F_s$，窗口上界消失。
+- **紧束缚动量积分的奇点与截断**：Douglas 等的带隙束缚态满足 $\omega>\omega_b$，被积函数分母为 $\delta+\alpha q^2/k_0^2>0$；若误写为 $\omega_b-\delta$ 会在积分区间内引入虚假极点。同时，均匀中点网格在近共振窄峰处误差大，按峰宽 $\sqrt{\delta}$ 分段调用自适应积分后与三次方程根差 $<1\%$。
+- **嵌套根号与预印本分支排版**：Adesso–Illuminati 式 (40)/(41) 的判别式包含因子 $(-d^2+s^2-g)$，漏掉该因子会高估 $m_{\rm opt}$；式 (30) 为 $\sqrt{m_{\rm opt}}-\sqrt{m_{\rm opt}-1}$（不是对整个差再开方）；式 (39) 中/低 $g$ 分支在较大 $d$ 处给出 $m<1$ 或负值，应改用 Wolf 原文 rim 椭圆最小化。
+
+### 行之有效的做法
+
+- **对照图目检可立即发现非物理结果**：Asenjo 图 1(b) 初稿把 $J$ 取到 $+10\Gamma$ 使纵轴顶到 100，改按原图 $J=-2,-1,0,+2\Gamma$ 后峰高与原文一致；Adesso 图 2 右图出现负行列式，及时定位到式 (39) 分支排版问题。
+- **复用已验证的底层算法做交叉核对**：将 Adesso 的 GLEMS/GMEMS 结果与第 6 批已验证的 Wolf 高斯 EoF rim 最小化对照，闭式与数值解相互印证。

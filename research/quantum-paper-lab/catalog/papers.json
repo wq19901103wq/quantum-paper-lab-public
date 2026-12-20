@@ -8672,6 +8672,288 @@
         "observed_metrics": "完整复现。物理层 RZC/RHC/ADC/Pol_pi8 的 chi 矩阵与误差度量误差 ≤1e-12；7 比特 Steane 码复现逻辑层 chi_0z=O(theta^3)、chi_zz=O(theta^4) 与 D_diamond~r^(3/4)；由首阶系数解析求得表 X–XIII 伪阈值，RZC 距离阈值与保真度阈值之比 5.35（原文约 5 倍）。",
         "remaining_differences": "逐门噪声调度在原文引文 [19] 中，绝对首阶系数随门数标度变化，已单列；伪阈值由原文首阶系数解析复算，偏差 <8%。"
       }
+    },
+    {
+      "id": "doi:10.1103/PhysRevA.59.4249",
+      "title": "Distributed Quantum Computation over Noisy Channels",
+      "authors": [
+        "J. I. Cirac",
+        "A. K. Ekert",
+        "S. F. Huelga",
+        "C. Macchiavello"
+      ],
+      "paper_url": "https://doi.org/10.1103/PhysRevA.59.4249",
+      "reading_url": "https://arxiv.org/abs/quant-ph/9803017",
+      "reading_version": "Physical Review A 59, 4249 (1999)；arXiv:quant-ph/9803017v2",
+      "direction": "control",
+      "platform": "分布式相位估计中独立输入与纯化纠缠输入的物理操作成本比",
+      "role": "method",
+      "collection_status": "reference",
+      "reading_scope": "fulltext",
+      "implementation_status": "reproduced",
+      "paper_reproduced": true,
+      "code": [
+        {
+          "project_id": "scipy",
+          "relationship": "tool",
+          "reason": "用 SciPy/NumPy 精确求根、矩阵对角化与优化复算解析模型。",
+          "source_url": "https://github.com/scipy/scipy",
+          "code_url": "https://github.com/scipy/scipy"
+        }
+      ],
+      "author_code_status": "not_confirmed",
+      "reusable_part": "复用 Wolf 高斯 rim 椭圆最小化、4 比特密度矩阵与波导格林函数工具。",
+      "missing_conditions": "无。原文公式与主要定量结果齐全。",
+      "comparison_notes": "完整复现。式 (12) 理想成本比连续交叉点 n*=10.816482（整数 n_min=11）与 92.717361（整数 n_min=93），与式 (13) 近似一致；纯化方案 1/2 给出有限优势区间 [23,71] 与 [11,40]；式 (27) 退相位因子 e^{2gt_c(n-1)} 误差 ≤2.2e-16。 详见 directions/control/CIRAC_DISTRIBUTED_QC_COMPARISON.md。",
+      "sources": [
+        {
+          "id": "9803017",
+          "type": "preprint-source",
+          "url": "https://arxiv.org/abs/quant-ph/9803017",
+          "version": "Physical Review A 59, 4249 (1999)；arXiv:quant-ph/9803017v2",
+          "location": "式 (1)–(27)、图 2–4。"
+        }
+      ],
+      "document_ids": [
+        "cirac-distributed-qc-comparison"
+      ],
+      "experiments": [
+        "control-cirac-distributed-qc"
+      ],
+      "implementation_summary": "完整复现。式 (12) 理想成本比连续交叉点 n*=10.816482（整数 n_min=11）与 92.717361（整数 n_min=93），与式 (13) 近似一致；纯化方案 1/2 给出有限优势区间 [23,71] 与 [11,40]；式 (27) 退相位因子 e^{2gt_c(n-1)} 误差 ≤2.2e-16。",
+      "reproduction_validation": {
+        "paper_version": "Physical Review A 59, 4249 (1999)；arXiv:quant-ph/9803017v2",
+        "data_split": "固定解析模型与精确矩阵/积分求值，无训练、抽样或选模。",
+        "protocol": "详见 directions/control/results/cirac-distributed-qc-20261220/protocol.md。",
+        "reported_metrics": "式 (1)–(27) 成本比、图 2 阈值、图 3 纯化区间、图 4 退相位收缩效应。",
+        "observed_metrics": "完整复现。式 (12) 理想成本比连续交叉点 n*=10.816482（整数 n_min=11）与 92.717361（整数 n_min=93），与式 (13) 近似一致；纯化方案 1/2 给出有限优势区间 [23,71] 与 [11,40]；式 (27) 退相位因子 e^{2gt_c(n-1)} 误差 ≤2.2e-16。",
+        "remaining_differences": "含噪 n 体保真度采用原文近似 x_n ~ F_s^{n-1}；图 3 未标注唯一参数组，本次按原文标度选取代表性参数验证区间存在性。"
+      }
+    },
+    {
+      "id": "arxiv:quant-ph/9807074",
+      "title": "On the analytical convergence of the QPA procedure",
+      "authors": [
+        "Chiara Macchiavello"
+      ],
+      "paper_url": "https://arxiv.org/abs/quant-ph/9807074",
+      "reading_url": "https://arxiv.org/abs/quant-ph/9807074",
+      "reading_version": "arXiv:quant-ph/9807074v1 (1998)",
+      "direction": "control",
+      "platform": "Bell 对角双比特态的量子隐私放大（QPA/DEJMPS）收敛域与单调函数",
+      "role": "method",
+      "collection_status": "reference",
+      "reading_scope": "fulltext",
+      "implementation_status": "reproduced",
+      "paper_reproduced": true,
+      "code": [
+        {
+          "project_id": "scipy",
+          "relationship": "tool",
+          "reason": "用 SciPy/NumPy 精确求根、矩阵对角化与优化复算解析模型。",
+          "source_url": "https://github.com/scipy/scipy",
+          "code_url": "https://github.com/scipy/scipy"
+        }
+      ],
+      "author_code_status": "not_confirmed",
+      "reusable_part": "复用 Wolf 高斯 rim 椭圆最小化、4 比特密度矩阵与波导格林函数工具。",
+      "missing_conditions": "无。原文公式与主要定量结果齐全。",
+      "comparison_notes": "完整复现。式 (1)–(4) 与 4 比特密度矩阵模拟差 ≤1.4e-15；5000 组区域 R 内随机态单调函数 f 严格递增、违背数 0；式 (9) 根 y0=0.205122744（原文 0.205122）；图 1 初态首步 a 下降而 f 上升。 详见 directions/control/MACCHIAVELLO_QPA_CONVERGENCE_COMPARISON.md。",
+      "sources": [
+        {
+          "id": "9807074",
+          "type": "preprint-source",
+          "url": "https://arxiv.org/abs/quant-ph/9807074",
+          "version": "arXiv:quant-ph/9807074v1 (1998)",
+          "location": "式 (1)–(11)、图 1。"
+        }
+      ],
+      "document_ids": [
+        "macchiavello-qpa-convergence-comparison"
+      ],
+      "experiments": [
+        "control-macchiavello-qpa-convergence"
+      ],
+      "implementation_summary": "完整复现。式 (1)–(4) 与 4 比特密度矩阵模拟差 ≤1.4e-15；5000 组区域 R 内随机态单调函数 f 严格递增、违背数 0；式 (9) 根 y0=0.205122744（原文 0.205122）；图 1 初态首步 a 下降而 f 上升。",
+      "reproduction_validation": {
+        "paper_version": "arXiv:quant-ph/9807074v1 (1998)",
+        "data_split": "固定解析模型与精确矩阵/积分求值，无训练、抽样或选模。",
+        "protocol": "详见 directions/control/results/macchiavello-qpa-convergence-20261220/protocol.md。",
+        "reported_metrics": "QPA 映射、式 (6)–(11) 单调性与恒等式、图 1 轨迹、各边界分量 >0.5 与全 <0.5 的收敛行为。",
+        "observed_metrics": "完整复现。式 (1)–(4) 与 4 比特密度矩阵模拟差 ≤1.4e-15；5000 组区域 R 内随机态单调函数 f 严格递增、违背数 0；式 (9) 根 y0=0.205122744（原文 0.205122）；图 1 初态首步 a 下降而 f 上升。",
+        "remaining_differences": "双侧 R_y(-pi/2) 电路在原文 Bell 标记下对应局部 Clifford 重排后的 (C,D,A,B)，重标号后与式 (1)–(4) 精确一致。"
+      }
+    },
+    {
+      "id": "doi:10.1103/PhysRevA.95.033813",
+      "title": "Atom-light interactions in quasi-1D nanostructures: a Green's function perspective",
+      "authors": [
+        "A. Asenjo-Garcia",
+        "J. D. Hood",
+        "D. E. Chang",
+        "H. J. Kimble"
+      ],
+      "paper_url": "https://doi.org/10.1103/PhysRevA.95.033813",
+      "reading_url": "https://arxiv.org/abs/1606.04977",
+      "reading_version": "Physical Review A 95, 033813 (2017)；arXiv:1606.04977v2",
+      "direction": "control",
+      "platform": "准一维纳米波导/光子晶体中 N 原子的格林函数矩阵、Fano 透射与集体衰减模",
+      "role": "method",
+      "collection_status": "reference",
+      "reading_scope": "fulltext",
+      "implementation_status": "reproduced",
+      "paper_reproduced": true,
+      "code": [
+        {
+          "project_id": "scipy",
+          "relationship": "tool",
+          "reason": "用 SciPy/NumPy 精确求根、矩阵对角化与优化复算解析模型。",
+          "source_url": "https://github.com/scipy/scipy",
+          "code_url": "https://github.com/scipy/scipy"
+        }
+      ],
+      "author_code_status": "not_confirmed",
+      "reusable_part": "复用 Wolf 高斯 rim 椭圆最小化、4 比特密度矩阵与波导格林函数工具。",
+      "missing_conditions": "无。原文公式与主要定量结果齐全。",
+      "comparison_notes": "完整复现。式 (13)/(14) Fano 线形差 ≤2.8e-14；5 原子链在 d=lambda_p/2 处亮模衰减率 5.000000、暗模 ≤4e-16；20 原子规则与随机填充透射谱及 Beer-Lambert 基线吻合；带隙 Toeplitz 矩阵在 kappa_x*d->0 时单亮模本征值 10*J_max。 详见 directions/control/ASENJO_QUASI_1D_GREEN_COMPARISON.md。",
+      "sources": [
+        {
+          "id": "1606.04977",
+          "type": "preprint-source",
+          "url": "https://arxiv.org/abs/1606.04977",
+          "version": "Physical Review A 95, 033813 (2017)；arXiv:1606.04977v2",
+          "location": "式 (8)–(14)、(25)–(29)，图 1–4。"
+        }
+      ],
+      "document_ids": [
+        "asenjo-quasi-1d-green-comparison"
+      ],
+      "experiments": [
+        "control-asenjo-quasi-1d-green"
+      ],
+      "implementation_summary": "完整复现。式 (13)/(14) Fano 线形差 ≤2.8e-14；5 原子链在 d=lambda_p/2 处亮模衰减率 5.000000、暗模 ≤4e-16；20 原子规则与随机填充透射谱及 Beer-Lambert 基线吻合；带隙 Toeplitz 矩阵在 kappa_x*d->0 时单亮模本征值 10*J_max。",
+      "reproduction_validation": {
+        "paper_version": "Physical Review A 95, 033813 (2017)；arXiv:1606.04977v2",
+        "data_split": "固定解析模型与精确矩阵/积分求值，无训练、抽样或选模。",
+        "protocol": "详见 directions/control/results/asenjo-quasi-1d-green-20261220/protocol.md。",
+        "reported_metrics": "图 1(b) Fano 谱、图 2 5 原子集体模、图 3(a) 20 原子透射谱、图 4(b) 带隙本征值与式 (29a) 近似。",
+        "observed_metrics": "完整复现。式 (13)/(14) Fano 线形差 ≤2.8e-14；5 原子链在 d=lambda_p/2 处亮模衰减率 5.000000、暗模 ≤4e-16；20 原子规则与随机填充透射谱及 Beer-Lambert 基线吻合；带隙 Toeplitz 矩阵在 kappa_x*d->0 时单亮模本征值 10*J_max。",
+        "remaining_differences": "图 3(b) 反射谱与图 5 EIT 未纳入本次指标；近邻近似 (29a) 在 kappa_x*d<1 时偏离精确 Toeplitz 本征值属原文预期。"
+      }
+    },
+    {
+      "id": "doi:10.1038/nphoton.2015.57",
+      "title": "Quantum many-body models with cold atoms coupled to photonic crystals",
+      "authors": [
+        "J. S. Douglas",
+        "H. Habibian",
+        "C.-L. Hung",
+        "A. V. Gorshkov",
+        "H. J. Kimble",
+        "D. E. Chang"
+      ],
+      "paper_url": "https://doi.org/10.1038/nphoton.2015.57",
+      "reading_url": "https://arxiv.org/abs/1312.2435",
+      "reading_version": "Nature Photonics 9, 326 (2015)；arXiv:1312.2435v3",
+      "direction": "control",
+      "platform": "二次能带光子晶体波导中的单原子诱导腔、长程偶极交换与协作度标度",
+      "role": "method",
+      "collection_status": "reference",
+      "reading_scope": "fulltext",
+      "implementation_status": "reproduced",
+      "paper_reproduced": true,
+      "code": [
+        {
+          "project_id": "scipy",
+          "relationship": "tool",
+          "reason": "用 SciPy/NumPy 精确求根、矩阵对角化与优化复算解析模型。",
+          "source_url": "https://github.com/scipy/scipy",
+          "code_url": "https://github.com/scipy/scipy"
+        }
+      ],
+      "author_code_status": "not_confirmed",
+      "reusable_part": "复用 Wolf 高斯 rim 椭圆最小化、4 比特密度矩阵与波导格林函数工具。",
+      "missing_conditions": "无。原文公式与主要定量结果齐全。",
+      "comparison_notes": "完整复现。束缚态方程 (delta-Delta)*sqrt(delta)=2*beta^(3/2) 与动量空间积分求根最大相对差 0.71%；Delta=-beta 共振点 P_e=P_p=0.5；有效腔长 L~1/sqrt(delta) 与 C_L=(lambda/L)*C_lambda 标度全符。 详见 directions/control/DOUGLAS_PHOTONIC_CRYSTAL_COMPARISON.md。",
+      "sources": [
+        {
+          "id": "1312.2435",
+          "type": "preprint-source",
+          "url": "https://arxiv.org/abs/1312.2435",
+          "version": "Nature Photonics 9, 326 (2015)；arXiv:1312.2435v3",
+          "location": "式 (1)–(4)、图 2–3。"
+        }
+      ],
+      "document_ids": [
+        "douglas-photonic-crystal-comparison"
+      ],
+      "experiments": [
+        "control-douglas-photonic-crystal"
+      ],
+      "implementation_summary": "完整复现。束缚态方程 (delta-Delta)*sqrt(delta)=2*beta^(3/2) 与动量空间积分求根最大相对差 0.71%；Delta=-beta 共振点 P_e=P_p=0.5；有效腔长 L~1/sqrt(delta) 与 C_L=(lambda/L)*C_lambda 标度全符。",
+      "reproduction_validation": {
+        "paper_version": "Nature Photonics 9, 326 (2015)；arXiv:1312.2435v3",
+        "data_split": "固定解析模型与精确矩阵/积分求值，无训练、抽样或选模。",
+        "protocol": "详见 directions/control/results/douglas-photonic-crystal-20261220/protocol.md。",
+        "reported_metrics": "图 2(b)-(e) 束缚态失谐、布居与腔长，式 (4) 长程相互作用与交换误差/协作度标度。",
+        "observed_metrics": "完整复现。束缚态方程 (delta-Delta)*sqrt(delta)=2*beta^(3/2) 与动量空间积分求根最大相对差 0.71%；Delta=-beta 共振点 P_e=P_p=0.5；有效腔长 L~1/sqrt(delta) 与 C_L=(lambda/L)*C_lambda 标度全符。",
+        "remaining_differences": "图 3(b) 的 FDTD 数值点需 Maxwell 求解器，本次核对单带解析模型；多体相图属于展望讨论，未单列仿真目标。"
+      }
+    },
+    {
+      "id": "doi:10.1103/PhysRevA.72.032334",
+      "title": "Gaussian measures of entanglement versus negativities: the ordering of two-mode Gaussian states",
+      "authors": [
+        "Gerardo Adesso",
+        "Fabrizio Illuminati"
+      ],
+      "paper_url": "https://doi.org/10.1103/PhysRevA.72.032334",
+      "reading_url": "https://arxiv.org/abs/quant-ph/0506124",
+      "reading_version": "Physical Review A 72, 032334 (2005)；arXiv:quant-ph/0506124v2",
+      "direction": "control",
+      "platform": "非对称双模高斯态的 GLEMS/GMEMS 最优行列式、极值排序反转与 PPT 辛本征值下界",
+      "role": "method",
+      "collection_status": "reference",
+      "reading_scope": "fulltext",
+      "implementation_status": "reproduced",
+      "paper_reproduced": true,
+      "code": [
+        {
+          "project_id": "scipy",
+          "relationship": "tool",
+          "reason": "用 SciPy/NumPy 精确求根、矩阵对角化与优化复算解析模型。",
+          "source_url": "https://github.com/scipy/scipy",
+          "code_url": "https://github.com/scipy/scipy"
+        }
+      ],
+      "author_code_status": "not_confirmed",
+      "reusable_part": "复用 Wolf 高斯 rim 椭圆最小化、4 比特密度矩阵与波导格林函数工具。",
+      "missing_conditions": "无。原文公式与主要定量结果齐全。",
+      "comparison_notes": "完整复现。式 (41) GMEMS 闭式与 Wolf rim 椭圆最小化最大相对差 0；复现图 2（a=5）低 g 排序反转区与边界；200 组随机态满足式 (43) nu_tilde_opt <= nu_tilde，对称纠缠混态取等号。 详见 directions/control/ADESSO_GAUSSIAN_ORDERING_COMPARISON.md。",
+      "sources": [
+        {
+          "id": "0506124",
+          "type": "preprint-source",
+          "url": "https://arxiv.org/abs/quant-ph/0506124",
+          "version": "Physical Review A 72, 032334 (2005)；arXiv:quant-ph/0506124v2",
+          "location": "式 (17)–(18)、(30)–(43)，图 1–4。"
+        }
+      ],
+      "document_ids": [
+        "adesso-gaussian-ordering-comparison"
+      ],
+      "experiments": [
+        "control-adesso-gaussian-ordering"
+      ],
+      "implementation_summary": "完整复现。式 (41) GMEMS 闭式与 Wolf rim 椭圆最小化最大相对差 0；复现图 2（a=5）低 g 排序反转区与边界；200 组随机态满足式 (43) nu_tilde_opt <= nu_tilde，对称纠缠混态取等号。",
+      "reproduction_validation": {
+        "paper_version": "Physical Review A 72, 032334 (2005)；arXiv:quant-ph/0506124v2",
+        "data_split": "固定解析模型与精确矩阵/积分求值，无训练、抽样或选模。",
+        "protocol": "详见 directions/control/results/adesso-gaussian-ordering-20261220/protocol.md。",
+        "reported_metrics": "式 (35)–(43) 分离边界、最优行列式、图 2 排序反转区、式 (43) 不等式与对称态饱和。",
+        "observed_metrics": "完整复现。式 (41) GMEMS 闭式与 Wolf rim 椭圆最小化最大相对差 0；复现图 2（a=5）低 g 排序反转区与边界；200 组随机态满足式 (43) nu_tilde_opt <= nu_tilde，对称纠缠混态取等号。",
+        "remaining_differences": "预印本式 (39) 中/低 g 分支在较大 d 处给出非物理值，GLEMS 采用 Wolf 原文 rim 椭圆最小化；式 (30) 根式仅作用于 m_opt 与 m_opt-1 各自项。"
+      }
     }
   ]
 }

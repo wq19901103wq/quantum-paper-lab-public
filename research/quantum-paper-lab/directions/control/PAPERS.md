@@ -1,11 +1,11 @@
 # 实验控制与自动优化：逐篇实现状态
 
-293 项运行记录；完整复现 35 篇。共享基线运行不代表论文方法已实现。
+298 项运行记录；完整复现 40 篇。共享基线运行不代表论文方法已实现。
 
 ![实验控制与自动优化的论文任务与评测路径](figures/papers.svg)
 
 由总仓库 scripts/render_catalog.py 生成；修改 catalog/papers.json 后重新生成。
-清单 SHA256：`79b6eee4332a0d3cfcfedf65e80250aab0af793179ee3422cc49a8450f158432`
+清单 SHA256：`189bd45ffd2b1b47b1c70bc40ee7b8324987cf2ddb4209b9b383eb76c08fdcb4`
 
 ## Reinforcement learning in cold atom experiments
 
@@ -1934,3 +1934,133 @@
 来源与版本：
 
 - [arXiv:quant-ph/0208117v1 (2002)](https://arxiv.org/abs/quant-ph/0208117)：式 (1)–(8)、脚注 1、图 2–3。
+
+## Distributed Quantum Computation over Noisy Channels
+
+[论文](https://doi.org/10.1103/PhysRevA.59.4249) · `doi:10.1103/PhysRevA.59.4249`
+
+平台：分布式相位估计中独立输入与纯化纠缠输入的物理操作成本比。材料：全文。收录：参考库。角色：method。
+
+当前状态：**论文复现已核对**。完整复现。式 (12) 理想成本比连续交叉点 n*=10.816482（整数 n_min=11）与 92.717361（整数 n_min=93），与式 (13) 近似一致；纯化方案 1/2 给出有限优势区间 [23,71] 与 [11,40]；式 (27) 退相位因子 e^{2gt_c(n-1)} 误差 ≤2.2e-16。
+
+运行记录：
+
+- [Distributed Quantum Computation over Noisy Channels 的主要定量结果能复现吗？](results/cirac-distributed-qc-20261220/metrics.json)：完整复现。式 (12) 理想成本比连续交叉点 n*=10.816482（整数 n_min=11）与 92.717361（整数 n_min=93），与式 (13) 近似一致；纯化方案 1/2 给出有限优势区间 [23,71] 与 [11,40]；式 (27) 退相位因子 e^{2gt_c(n-1)} 误差 ≤2.2e-16。 限制：含噪 n 体保真度采用原文近似 x_n ~ F_s^{n-1}；图 3 未标注唯一参数组，本次按原文标度选取代表性参数验证区间存在性。
+
+可复用源码：
+
+- [SciPy](https://github.com/scipy/scipy)（可借用工具；许可：BSD-3-Clause）：用 SciPy/NumPy 精确求根、矩阵对角化与优化复算解析模型。
+
+可实现部分：复用 Wolf 高斯 rim 椭圆最小化、4 比特密度矩阵与波导格林函数工具。
+
+缺少的条件：无。原文公式与主要定量结果齐全。
+
+比较方式与限制：完整复现。式 (12) 理想成本比连续交叉点 n*=10.816482（整数 n_min=11）与 92.717361（整数 n_min=93），与式 (13) 近似一致；纯化方案 1/2 给出有限优势区间 [23,71] 与 [11,40]；式 (27) 退相位因子 e^{2gt_c(n-1)} 误差 ≤2.2e-16。 详见 directions/control/CIRAC_DISTRIBUTED_QC_COMPARISON.md。
+
+来源与版本：
+
+- [Physical Review A 59, 4249 (1999)；arXiv:quant-ph/9803017v2](https://arxiv.org/abs/quant-ph/9803017)：式 (1)–(27)、图 2–4。
+
+## On the analytical convergence of the QPA procedure
+
+[论文](https://arxiv.org/abs/quant-ph/9807074) · `arxiv:quant-ph/9807074`
+
+平台：Bell 对角双比特态的量子隐私放大（QPA/DEJMPS）收敛域与单调函数。材料：全文。收录：参考库。角色：method。
+
+当前状态：**论文复现已核对**。完整复现。式 (1)–(4) 与 4 比特密度矩阵模拟差 ≤1.4e-15；5000 组区域 R 内随机态单调函数 f 严格递增、违背数 0；式 (9) 根 y0=0.205122744（原文 0.205122）；图 1 初态首步 a 下降而 f 上升。
+
+运行记录：
+
+- [On the analytical convergence of the QPA procedure 的主要定量结果能复现吗？](results/macchiavello-qpa-convergence-20261220/metrics.json)：完整复现。式 (1)–(4) 与 4 比特密度矩阵模拟差 ≤1.4e-15；5000 组区域 R 内随机态单调函数 f 严格递增、违背数 0；式 (9) 根 y0=0.205122744（原文 0.205122）；图 1 初态首步 a 下降而 f 上升。 限制：双侧 R_y(-pi/2) 电路在原文 Bell 标记下对应局部 Clifford 重排后的 (C,D,A,B)，重标号后与式 (1)–(4) 精确一致。
+
+可复用源码：
+
+- [SciPy](https://github.com/scipy/scipy)（可借用工具；许可：BSD-3-Clause）：用 SciPy/NumPy 精确求根、矩阵对角化与优化复算解析模型。
+
+可实现部分：复用 Wolf 高斯 rim 椭圆最小化、4 比特密度矩阵与波导格林函数工具。
+
+缺少的条件：无。原文公式与主要定量结果齐全。
+
+比较方式与限制：完整复现。式 (1)–(4) 与 4 比特密度矩阵模拟差 ≤1.4e-15；5000 组区域 R 内随机态单调函数 f 严格递增、违背数 0；式 (9) 根 y0=0.205122744（原文 0.205122）；图 1 初态首步 a 下降而 f 上升。 详见 directions/control/MACCHIAVELLO_QPA_CONVERGENCE_COMPARISON.md。
+
+来源与版本：
+
+- [arXiv:quant-ph/9807074v1 (1998)](https://arxiv.org/abs/quant-ph/9807074)：式 (1)–(11)、图 1。
+
+## Atom-light interactions in quasi-1D nanostructures: a Green's function perspective
+
+[论文](https://doi.org/10.1103/PhysRevA.95.033813) · `doi:10.1103/PhysRevA.95.033813`
+
+平台：准一维纳米波导/光子晶体中 N 原子的格林函数矩阵、Fano 透射与集体衰减模。材料：全文。收录：参考库。角色：method。
+
+当前状态：**论文复现已核对**。完整复现。式 (13)/(14) Fano 线形差 ≤2.8e-14；5 原子链在 d=lambda_p/2 处亮模衰减率 5.000000、暗模 ≤4e-16；20 原子规则与随机填充透射谱及 Beer-Lambert 基线吻合；带隙 Toeplitz 矩阵在 kappa_x*d->0 时单亮模本征值 10*J_max。
+
+运行记录：
+
+- [Atom-light interactions in quasi-1D nanostructures: a Green's function perspective 的主要定量结果能复现吗？](results/asenjo-quasi-1d-green-20261220/metrics.json)：完整复现。式 (13)/(14) Fano 线形差 ≤2.8e-14；5 原子链在 d=lambda_p/2 处亮模衰减率 5.000000、暗模 ≤4e-16；20 原子规则与随机填充透射谱及 Beer-Lambert 基线吻合；带隙 Toeplitz 矩阵在 kappa_x*d->0 时单亮模本征值 10*J_max。 限制：图 3(b) 反射谱与图 5 EIT 未纳入本次指标；近邻近似 (29a) 在 kappa_x*d<1 时偏离精确 Toeplitz 本征值属原文预期。
+
+可复用源码：
+
+- [SciPy](https://github.com/scipy/scipy)（可借用工具；许可：BSD-3-Clause）：用 SciPy/NumPy 精确求根、矩阵对角化与优化复算解析模型。
+
+可实现部分：复用 Wolf 高斯 rim 椭圆最小化、4 比特密度矩阵与波导格林函数工具。
+
+缺少的条件：无。原文公式与主要定量结果齐全。
+
+比较方式与限制：完整复现。式 (13)/(14) Fano 线形差 ≤2.8e-14；5 原子链在 d=lambda_p/2 处亮模衰减率 5.000000、暗模 ≤4e-16；20 原子规则与随机填充透射谱及 Beer-Lambert 基线吻合；带隙 Toeplitz 矩阵在 kappa_x*d->0 时单亮模本征值 10*J_max。 详见 directions/control/ASENJO_QUASI_1D_GREEN_COMPARISON.md。
+
+来源与版本：
+
+- [Physical Review A 95, 033813 (2017)；arXiv:1606.04977v2](https://arxiv.org/abs/1606.04977)：式 (8)–(14)、(25)–(29)，图 1–4。
+
+## Quantum many-body models with cold atoms coupled to photonic crystals
+
+[论文](https://doi.org/10.1038/nphoton.2015.57) · `doi:10.1038/nphoton.2015.57`
+
+平台：二次能带光子晶体波导中的单原子诱导腔、长程偶极交换与协作度标度。材料：全文。收录：参考库。角色：method。
+
+当前状态：**论文复现已核对**。完整复现。束缚态方程 (delta-Delta)*sqrt(delta)=2*beta^(3/2) 与动量空间积分求根最大相对差 0.71%；Delta=-beta 共振点 P_e=P_p=0.5；有效腔长 L~1/sqrt(delta) 与 C_L=(lambda/L)*C_lambda 标度全符。
+
+运行记录：
+
+- [Quantum many-body models with cold atoms coupled to photonic crystals 的主要定量结果能复现吗？](results/douglas-photonic-crystal-20261220/metrics.json)：完整复现。束缚态方程 (delta-Delta)*sqrt(delta)=2*beta^(3/2) 与动量空间积分求根最大相对差 0.71%；Delta=-beta 共振点 P_e=P_p=0.5；有效腔长 L~1/sqrt(delta) 与 C_L=(lambda/L)*C_lambda 标度全符。 限制：图 3(b) 的 FDTD 数值点需 Maxwell 求解器，本次核对单带解析模型；多体相图属于展望讨论，未单列仿真目标。
+
+可复用源码：
+
+- [SciPy](https://github.com/scipy/scipy)（可借用工具；许可：BSD-3-Clause）：用 SciPy/NumPy 精确求根、矩阵对角化与优化复算解析模型。
+
+可实现部分：复用 Wolf 高斯 rim 椭圆最小化、4 比特密度矩阵与波导格林函数工具。
+
+缺少的条件：无。原文公式与主要定量结果齐全。
+
+比较方式与限制：完整复现。束缚态方程 (delta-Delta)*sqrt(delta)=2*beta^(3/2) 与动量空间积分求根最大相对差 0.71%；Delta=-beta 共振点 P_e=P_p=0.5；有效腔长 L~1/sqrt(delta) 与 C_L=(lambda/L)*C_lambda 标度全符。 详见 directions/control/DOUGLAS_PHOTONIC_CRYSTAL_COMPARISON.md。
+
+来源与版本：
+
+- [Nature Photonics 9, 326 (2015)；arXiv:1312.2435v3](https://arxiv.org/abs/1312.2435)：式 (1)–(4)、图 2–3。
+
+## Gaussian measures of entanglement versus negativities: the ordering of two-mode Gaussian states
+
+[论文](https://doi.org/10.1103/PhysRevA.72.032334) · `doi:10.1103/PhysRevA.72.032334`
+
+平台：非对称双模高斯态的 GLEMS/GMEMS 最优行列式、极值排序反转与 PPT 辛本征值下界。材料：全文。收录：参考库。角色：method。
+
+当前状态：**论文复现已核对**。完整复现。式 (41) GMEMS 闭式与 Wolf rim 椭圆最小化最大相对差 0；复现图 2（a=5）低 g 排序反转区与边界；200 组随机态满足式 (43) nu_tilde_opt <= nu_tilde，对称纠缠混态取等号。
+
+运行记录：
+
+- [Gaussian measures of entanglement versus negativities: the ordering of two-mode Gaussian states 的主要定量结果能复现吗？](results/adesso-gaussian-ordering-20261220/metrics.json)：完整复现。式 (41) GMEMS 闭式与 Wolf rim 椭圆最小化最大相对差 0；复现图 2（a=5）低 g 排序反转区与边界；200 组随机态满足式 (43) nu_tilde_opt <= nu_tilde，对称纠缠混态取等号。 限制：预印本式 (39) 中/低 g 分支在较大 d 处给出非物理值，GLEMS 采用 Wolf 原文 rim 椭圆最小化；式 (30) 根式仅作用于 m_opt 与 m_opt-1 各自项。
+
+可复用源码：
+
+- [SciPy](https://github.com/scipy/scipy)（可借用工具；许可：BSD-3-Clause）：用 SciPy/NumPy 精确求根、矩阵对角化与优化复算解析模型。
+
+可实现部分：复用 Wolf 高斯 rim 椭圆最小化、4 比特密度矩阵与波导格林函数工具。
+
+缺少的条件：无。原文公式与主要定量结果齐全。
+
+比较方式与限制：完整复现。式 (41) GMEMS 闭式与 Wolf rim 椭圆最小化最大相对差 0；复现图 2（a=5）低 g 排序反转区与边界；200 组随机态满足式 (43) nu_tilde_opt <= nu_tilde，对称纠缠混态取等号。 详见 directions/control/ADESSO_GAUSSIAN_ORDERING_COMPARISON.md。
+
+来源与版本：
+
+- [Physical Review A 72, 032334 (2005)；arXiv:quant-ph/0506124v2](https://arxiv.org/abs/quant-ph/0506124)：式 (17)–(18)、(30)–(43)，图 1–4。

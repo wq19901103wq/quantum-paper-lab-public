@@ -6,6 +6,42 @@
 
 [方向说明](README.md) · [论文清单](PAPERS.md) · [运行记录](RESULTS.md)
 
+## [adesso_gaussian_ordering.py](scripts/adesso_gaussian_ordering.py)
+
+Adesso & Illuminati, PRA 72, 032334 (2005): Gaussian measures vs negativities ordering of two-mode Gaussian states.
+
+### `cm_params(s, d, g, lam)`
+
+Eqs. (32)-(33): standard-form covariances (a, b, c+, c-) for purity parameters (s, d, g).
+
+### `cm_4x4(a, b, cp, cm)`
+
+Return CM in (Q1, Q2, P1, P2) ordering (vacuum = 1).
+
+### `gmems_opt_m(s, d, g)`
+
+Eq. (41): closed-form optimal single-mode determinant for GMEMS (lambda=+1).
+
+### `glems_opt_m(s, d, g)`
+
+Optimal single-mode determinant m_opt for GLEMS (lambda=-1).
+
+Uses the theta=pi closed form (Eq. 37-38) when Ineq. (38) holds, and the exact Wolf et al.
+(2004) rim-ellipse minimization otherwise. The preprint's printed middle/low branches of
+Eq. (39) give unphysical m<1 or negative values for larger d and are recorded as typos.
+
+### `numerical_gmems_glems_m(s, d, g)`
+
+Direct rim-ellipse minimization via Wolf et al. (2004) Eq. (30) for cross-validation.
+
+### `is_physical(s, d, g)`
+
+
+
+### `run(output, plot=False)`
+
+
+
 ## [adesso_multipartite_cv_entanglement.py](scripts/adesso_multipartite_cv_entanglement.py)
 
 Adesso, Serafini & Illuminati, PRL 93, 220504 (2004): multipartite CV entanglement scaling.
@@ -117,6 +153,46 @@ Reconstruct the confusion matrices from individual predictions and measurement l
 ### `main()`
 
 Write the v1 Ramsey and pODMR point estimates to a file or standard output.
+
+## [asenjo_quasi_1d_green.py](scripts/asenjo_quasi_1d_green.py)
+
+Asenjo-Garcia, Hood, Chang & Kimble, PRA 95, 033813 (2017): atom-light interactions in quasi-1D nanostructures.
+
+### `fano_t13(delta, j1d, g1d, gp)`
+
+Eq. (13): exact single-atom transmission amplitude t/t0.
+
+### `fano_t14(delta, j1d, g1d, gp)`
+
+Eq. (14): Fano lineshape formula (using gp for the non-guided single-atom decay).
+
+### `waveguide_g(N, d_over_lambda, g1d=1.0)`
+
+g_ij = (i*Gamma_1D/2) exp(i*k_p*|x_i-x_j|) for a lossless 1D waveguide (T0=1).
+
+### `trans_product(delta, eigvals, gp)`
+
+Eq. (12): product over collective eigenvalues lambda_xi = J_xi + i*Gamma_xi/2.
+
+### `trans_linear_system(delta, g_mat, gp)`
+
+Solve M sigma = -Omega with uniform driving and compute t/t0 = 1 - (i*g1d/2)*sum(sigma)/(delta+i*gp/2).
+
+### `beer_lambert_t(delta, N, g1d, gp)`
+
+Eq. (25): non-interacting transmission for N independent atoms.
+
+### `pcw_toeplitz(N, kappa_d, jmax=1.0)`
+
+Eq. (28): g = J_max * chi^{|i-j|} with chi = exp(-kappa_x*d).
+
+### `pcw_tridiag_eigs(N, kappa_d, jmax=1.0)`
+
+Eq. (29a): nearest-neighbor approximation eigenvalues.
+
+### `run(output, plot=False)`
+
+
 
 ## [birnbaum_blockade.py](scripts/birnbaum_blockade.py)
 
@@ -2455,6 +2531,62 @@ Single-excitation matrix of H = (1/2) sum J_j sigma_j.sigma_{j+1} + sum B_j sigm
 
 
 
+## [cirac_distributed_qc.py](scripts/cirac_distributed_qc.py)
+
+Cirac, Ekert, Huelga & Macchiavello, PRA 59, 4249 (1999): distributed quantum computation over noisy channels.
+
+### `cost_ratio_ideal(n, X, Y, Z)`
+
+Eq. (12): ideal noiseless cost ratio C2/C1.
+
+### `n_min_approx(X, Y, Z)`
+
+Eq. (13): asymptotic threshold n_min ~ (2Y + X + Z)/(Y + Z).
+
+### `exact_n_min_ideal(X, Y, Z)`
+
+Smallest integer n >= 2 such that C2/C1 < 1 (strictly cheaper with entanglement).
+
+### `p1_ideal(phi, phi1)`
+
+
+
+### `p2_noisy(phi, phi2, n, xn)`
+
+Eq. (15): Werner-like n-qubit GHZ-diagonal input.
+
+### `r1_phase_epsilon(eps)`
+
+Optimal R1 = 1/(n*eps^2) at phi - phi1 = pi/2.
+
+### `r2_phase_epsilon(n, eps, xn)`
+
+Eq. (17): optimal R2 = 1/(n^2*eps^2*xn^2).
+
+### `cost_ratio_noisy(n, X, Y, Z, P0, xn)`
+
+Eq. (18): cost ratio with purified pair cost P0 and n-qubit parameter xn.
+
+### `r1_dephasing(phi, phi1, n, gtc, eps)`
+
+Eq. (23): exact repetitions under dephasing.
+
+### `r2_dephasing(phi, phi2, n, F, gtc, eps)`
+
+Eq. (24): exact repetitions under dephasing for GHZ fidelity F.
+
+### `interval_scheme_1(X, Y, Z, U, F0=0.8, s_max=12)`
+
+Scheme 1: Fs <= 1-(2/3)^s(1-F0), P0(s) = 2^(s-1)*U; return [n_min, n_max] if nonempty.
+
+### `interval_scheme_2(X, Y, Z, b, a=0.7, F0=0.8, s_max=15)`
+
+Scheme 2: Fs ~ 1-a^s(1-F0), P0(s) = b^s; return best (n_min, n_max, s).
+
+### `run(output, plot=False)`
+
+
+
 ## [cirac_flux.py](scripts/cirac_flux.py)
 
 Independent standard-library generator and probability-flux audit of Cirac Fig. 3.
@@ -4246,6 +4378,42 @@ PRA 64 022321：零热噪声、对称纯损耗的高斯传态，无训练。
 数值搜索严格凸二次分母的极小点，返回 (g, Fbar)。
 
 ### `optimize.denominator(g: float) -> float`
+
+
+
+## [douglas_photonic_crystal.py](scripts/douglas_photonic_crystal.py)
+
+Douglas et al., Nature Photonics 9, 326 (2015): quantum many-body models with cold atoms coupled to photonic crystals.
+
+### `delta_cubic(delta_over_beta, delta_atom_over_beta)`
+
+(delta - Delta)*sqrt(delta) = 2*beta^(3/2) in units of beta.
+
+### `bound_state_delta(Delta_beta)`
+
+Positive root of (delta-Delta)*sqrt(delta)=2*beta^(3/2) (in units of beta).
+
+### `cavity_params(Delta_beta, alpha=10.6, k0a=math.pi)`
+
+Effective cavity detuning, decay length L/a, atomic population P_e and photonic population P_p.
+
+### `momentum_space_bound_state(Delta_beta, alpha=10.6, k0a=math.pi, n_k=4000)`
+
+Direct single-excitation diagonalization/pole solve of the quadratic-band Hamiltonian in momentum space.
+
+Dispersion near k0=pi/a: omega_k/omega_b = 1 - alpha*(k-k0)^2/(k0^2) (upper band edge).
+Pole condition: (omega_a - omega_b) = integral g^2 |u_k(0)|^2 / (omega - omega_k) dk,
+which gives (delta - Delta)*sqrt(delta) = 2*beta^(3/2) with beta = pi*g^2*|u|^2*k0/(4*alpha*omega_b).
+
+### `momentum_space_bound_state.pole_eq(delta)`
+
+
+
+### `momentum_space_bound_state.pole_eq.integrand(q)`
+
+
+
+### `run(output, plot=False)`
 
 
 
@@ -6669,6 +6837,30 @@ Eq. (14): x_pm = (-mu +- sqrt(mu^2 - 4w^2 + 4 Delta^2)) / (2(w + Delta)).
 ### `pfaffian_4x4(B)`
 
 
+
+### `run(output, plot=False)`
+
+
+
+## [macchiavello_qpa_convergence.py](scripts/macchiavello_qpa_convergence.py)
+
+Macchiavello, arXiv:quant-ph/9807074 (1998): analytical convergence of the QPA procedure.
+
+### `qpa_map(weights)`
+
+Eqs. (1)-(5) on Bell weights (a,b,c,d) in basis (phi+, psi-, psi+, phi-).
+
+### `qpa_map_exact(weights)`
+
+Exact 4-qubit density-matrix simulation of DEJMPS bilateral R_x(pi/2) + CNOT + even-parity measurement.
+
+### `f_lyapunov(a, b)`
+
+Eq. (6): f(a,b) = (2a - 1)(1 - 2b).
+
+### `g_func(c, d)`
+
+Eq. (8): g(c,d).
 
 ### `run(output, plot=False)`
 

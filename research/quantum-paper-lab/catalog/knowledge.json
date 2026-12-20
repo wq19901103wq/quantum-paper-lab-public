@@ -9603,6 +9603,66 @@
         "quantum-control",
         "reproduction-methods"
       ]
+    },
+    {
+      "id": "cirac-distributed-qc-comparison",
+      "path": "directions/control/CIRAC_DISTRIBUTED_QC_COMPARISON.md",
+      "title": "Cirac 等：Distributed Quantum Computation over Noisy Channels 对照",
+      "category": "implementation",
+      "summary": "完整复现。式 (12) 理想成本比连续交叉点 n*=10.816482（整数 n_min=11）与 92.717361（整数 n_min=93），与式 (13) 近似一致；纯化方案 1/2 给出有限优势区间 [23,71] 与 [11,40]；式 (27) 退相位因子 e^{2gt_c(n-1)} 误差 ≤2.2e-16。",
+      "topic_ids": [
+        "quantum-networks",
+        "quantum-control",
+        "reproduction-methods"
+      ]
+    },
+    {
+      "id": "macchiavello-qpa-convergence-comparison",
+      "path": "directions/control/MACCHIAVELLO_QPA_CONVERGENCE_COMPARISON.md",
+      "title": "Macchiavello：On the analytical convergence of the QPA procedure 对照",
+      "category": "implementation",
+      "summary": "完整复现。式 (1)–(4) 与 4 比特密度矩阵模拟差 ≤1.4e-15；5000 组区域 R 内随机态单调函数 f 严格递增、违背数 0；式 (9) 根 y0=0.205122744（原文 0.205122）；图 1 初态首步 a 下降而 f 上升。",
+      "topic_ids": [
+        "quantum-networks",
+        "noise-qec",
+        "reproduction-methods"
+      ]
+    },
+    {
+      "id": "asenjo-quasi-1d-green-comparison",
+      "path": "directions/control/ASENJO_QUASI_1D_GREEN_COMPARISON.md",
+      "title": "Asenjo-Garcia 等：Atom-light interactions in quasi-1D nanostructures 对照",
+      "category": "implementation",
+      "summary": "完整复现。式 (13)/(14) Fano 线形差 ≤2.8e-14；5 原子链在 d=lambda_p/2 处亮模衰减率 5.000000、暗模 ≤4e-16；20 原子规则与随机填充透射谱及 Beer-Lambert 基线吻合；带隙 Toeplitz 矩阵在 kappa_x*d->0 时单亮模本征值 10*J_max。",
+      "topic_ids": [
+        "quantum-nanophotonics",
+        "quantum-networks",
+        "reproduction-methods"
+      ]
+    },
+    {
+      "id": "douglas-photonic-crystal-comparison",
+      "path": "directions/control/DOUGLAS_PHOTONIC_CRYSTAL_COMPARISON.md",
+      "title": "Douglas 等：Quantum many-body models with cold atoms coupled to photonic crystals 对照",
+      "category": "implementation",
+      "summary": "完整复现。束缚态方程 (delta-Delta)*sqrt(delta)=2*beta^(3/2) 与动量空间积分求根最大相对差 0.71%；Delta=-beta 共振点 P_e=P_p=0.5；有效腔长 L~1/sqrt(delta) 与 C_L=(lambda/L)*C_lambda 标度全符。",
+      "topic_ids": [
+        "quantum-nanophotonics",
+        "quantum-control",
+        "reproduction-methods"
+      ]
+    },
+    {
+      "id": "adesso-gaussian-ordering-comparison",
+      "path": "directions/control/ADESSO_GAUSSIAN_ORDERING_COMPARISON.md",
+      "title": "Adesso 与 Illuminati：Gaussian measures of entanglement versus negativities 对照",
+      "category": "implementation",
+      "summary": "完整复现。式 (41) GMEMS 闭式与 Wolf rim 椭圆最小化最大相对差 0；复现图 2（a=5）低 g 排序反转区与边界；200 组随机态满足式 (43) nu_tilde_opt <= nu_tilde，对称纠缠混态取等号。",
+      "topic_ids": [
+        "quantum-squeezing",
+        "quantum-control",
+        "reproduction-methods"
+      ]
     }
   ],
   "search_goal_groups": [
@@ -15360,6 +15420,16 @@
           "catalog": "runs",
           "id": "qec-gutierrez-pseudo-thresholds",
           "reason": "复算 Errors and pseudo-thresholds for incoherent and coherent noise 的解析模型、数值仿真与主图/主表定量结果。判据见 directions/qec/results/gutierrez-pseudo-thresholds-20261220/protocol.md。"
+        },
+        {
+          "catalog": "documents",
+          "id": "macchiavello-qpa-convergence-comparison",
+          "reason": "完整复现对照：完整复现。式 (1)–(4) 与 4 比特密度矩阵模拟差 ≤1.4e-15；5000 组区域 R 内随机态单调函数 f 严格递增、违背数 0；式 (9) 根 y0=0.205122744（原文 0.205122）；图 1 初态首步 a 下降而 f 上升。"
+        },
+        {
+          "catalog": "runs",
+          "id": "control-macchiavello-qpa-convergence",
+          "reason": "复算 On the analytical convergence of the QPA procedure 的解析模型、数值仿真与主图/主表定量结果。判据见 directions/control/results/macchiavello-qpa-convergence-20261220/protocol.md。"
         }
       ]
     },
@@ -16767,6 +16837,36 @@
           "catalog": "runs",
           "id": "qec-gutierrez-pseudo-thresholds",
           "reason": "复算 Errors and pseudo-thresholds for incoherent and coherent noise 的解析模型、数值仿真与主图/主表定量结果。判据见 directions/qec/results/gutierrez-pseudo-thresholds-20261220/protocol.md。"
+        },
+        {
+          "catalog": "documents",
+          "id": "cirac-distributed-qc-comparison",
+          "reason": "完整复现对照：完整复现。式 (12) 理想成本比连续交叉点 n*=10.816482（整数 n_min=11）与 92.717361（整数 n_min=93），与式 (13) 近似一致；纯化方案 1/2 给出有限优势区间 [23,71] 与 [11,40]；式 (27) 退相位因子 e^{2gt_c(n-1)} 误差 ≤2.2e-16。"
+        },
+        {
+          "catalog": "runs",
+          "id": "control-cirac-distributed-qc",
+          "reason": "复算 Distributed Quantum Computation over Noisy Channels 的解析模型、数值仿真与主图/主表定量结果。判据见 directions/control/results/cirac-distributed-qc-20261220/protocol.md。"
+        },
+        {
+          "catalog": "documents",
+          "id": "douglas-photonic-crystal-comparison",
+          "reason": "完整复现对照：完整复现。束缚态方程 (delta-Delta)*sqrt(delta)=2*beta^(3/2) 与动量空间积分求根最大相对差 0.71%；Delta=-beta 共振点 P_e=P_p=0.5；有效腔长 L~1/sqrt(delta) 与 C_L=(lambda/L)*C_lambda 标度全符。"
+        },
+        {
+          "catalog": "runs",
+          "id": "control-douglas-photonic-crystal",
+          "reason": "复算 Quantum many-body models with cold atoms coupled to photonic crystals 的解析模型、数值仿真与主图/主表定量结果。判据见 directions/control/results/douglas-photonic-crystal-20261220/protocol.md。"
+        },
+        {
+          "catalog": "documents",
+          "id": "adesso-gaussian-ordering-comparison",
+          "reason": "完整复现对照：完整复现。式 (41) GMEMS 闭式与 Wolf rim 椭圆最小化最大相对差 0；复现图 2（a=5）低 g 排序反转区与边界；200 组随机态满足式 (43) nu_tilde_opt <= nu_tilde，对称纠缠混态取等号。"
+        },
+        {
+          "catalog": "runs",
+          "id": "control-adesso-gaussian-ordering",
+          "reason": "复算 Gaussian measures of entanglement versus negativities: the ordering of two-mode Gaussian states 的解析模型、数值仿真与主图/主表定量结果。判据见 directions/control/results/adesso-gaussian-ordering-20261220/protocol.md。"
         }
       ]
     },
@@ -19932,6 +20032,56 @@
           "catalog": "runs",
           "id": "qec-gutierrez-pseudo-thresholds",
           "reason": "复算 Errors and pseudo-thresholds for incoherent and coherent noise 的解析模型、数值仿真与主图/主表定量结果。判据见 directions/qec/results/gutierrez-pseudo-thresholds-20261220/protocol.md。"
+        },
+        {
+          "catalog": "documents",
+          "id": "cirac-distributed-qc-comparison",
+          "reason": "完整复现对照：完整复现。式 (12) 理想成本比连续交叉点 n*=10.816482（整数 n_min=11）与 92.717361（整数 n_min=93），与式 (13) 近似一致；纯化方案 1/2 给出有限优势区间 [23,71] 与 [11,40]；式 (27) 退相位因子 e^{2gt_c(n-1)} 误差 ≤2.2e-16。"
+        },
+        {
+          "catalog": "runs",
+          "id": "control-cirac-distributed-qc",
+          "reason": "复算 Distributed Quantum Computation over Noisy Channels 的解析模型、数值仿真与主图/主表定量结果。判据见 directions/control/results/cirac-distributed-qc-20261220/protocol.md。"
+        },
+        {
+          "catalog": "documents",
+          "id": "macchiavello-qpa-convergence-comparison",
+          "reason": "完整复现对照：完整复现。式 (1)–(4) 与 4 比特密度矩阵模拟差 ≤1.4e-15；5000 组区域 R 内随机态单调函数 f 严格递增、违背数 0；式 (9) 根 y0=0.205122744（原文 0.205122）；图 1 初态首步 a 下降而 f 上升。"
+        },
+        {
+          "catalog": "runs",
+          "id": "control-macchiavello-qpa-convergence",
+          "reason": "复算 On the analytical convergence of the QPA procedure 的解析模型、数值仿真与主图/主表定量结果。判据见 directions/control/results/macchiavello-qpa-convergence-20261220/protocol.md。"
+        },
+        {
+          "catalog": "documents",
+          "id": "asenjo-quasi-1d-green-comparison",
+          "reason": "完整复现对照：完整复现。式 (13)/(14) Fano 线形差 ≤2.8e-14；5 原子链在 d=lambda_p/2 处亮模衰减率 5.000000、暗模 ≤4e-16；20 原子规则与随机填充透射谱及 Beer-Lambert 基线吻合；带隙 Toeplitz 矩阵在 kappa_x*d->0 时单亮模本征值 10*J_max。"
+        },
+        {
+          "catalog": "runs",
+          "id": "control-asenjo-quasi-1d-green",
+          "reason": "复算 Atom-light interactions in quasi-1D nanostructures: a Green's function perspective 的解析模型、数值仿真与主图/主表定量结果。判据见 directions/control/results/asenjo-quasi-1d-green-20261220/protocol.md。"
+        },
+        {
+          "catalog": "documents",
+          "id": "douglas-photonic-crystal-comparison",
+          "reason": "完整复现对照：完整复现。束缚态方程 (delta-Delta)*sqrt(delta)=2*beta^(3/2) 与动量空间积分求根最大相对差 0.71%；Delta=-beta 共振点 P_e=P_p=0.5；有效腔长 L~1/sqrt(delta) 与 C_L=(lambda/L)*C_lambda 标度全符。"
+        },
+        {
+          "catalog": "runs",
+          "id": "control-douglas-photonic-crystal",
+          "reason": "复算 Quantum many-body models with cold atoms coupled to photonic crystals 的解析模型、数值仿真与主图/主表定量结果。判据见 directions/control/results/douglas-photonic-crystal-20261220/protocol.md。"
+        },
+        {
+          "catalog": "documents",
+          "id": "adesso-gaussian-ordering-comparison",
+          "reason": "完整复现对照：完整复现。式 (41) GMEMS 闭式与 Wolf rim 椭圆最小化最大相对差 0；复现图 2（a=5）低 g 排序反转区与边界；200 组随机态满足式 (43) nu_tilde_opt <= nu_tilde，对称纠缠混态取等号。"
+        },
+        {
+          "catalog": "runs",
+          "id": "control-adesso-gaussian-ordering",
+          "reason": "复算 Gaussian measures of entanglement versus negativities: the ordering of two-mode Gaussian states 的解析模型、数值仿真与主图/主表定量结果。判据见 directions/control/results/adesso-gaussian-ordering-20261220/protocol.md。"
         }
       ]
     },
@@ -24130,6 +24280,36 @@
           "catalog": "runs",
           "id": "control-ralph-unconditional-dense-coding",
           "reason": "复算 Unconditional Continuous Variable Dense Coding 的解析模型、数值仿真与主图/主表定量结果。判据见 directions/control/results/ralph-unconditional-dense-coding-20261220/protocol.md。"
+        },
+        {
+          "catalog": "documents",
+          "id": "cirac-distributed-qc-comparison",
+          "reason": "完整复现对照：完整复现。式 (12) 理想成本比连续交叉点 n*=10.816482（整数 n_min=11）与 92.717361（整数 n_min=93），与式 (13) 近似一致；纯化方案 1/2 给出有限优势区间 [23,71] 与 [11,40]；式 (27) 退相位因子 e^{2gt_c(n-1)} 误差 ≤2.2e-16。"
+        },
+        {
+          "catalog": "runs",
+          "id": "control-cirac-distributed-qc",
+          "reason": "复算 Distributed Quantum Computation over Noisy Channels 的解析模型、数值仿真与主图/主表定量结果。判据见 directions/control/results/cirac-distributed-qc-20261220/protocol.md。"
+        },
+        {
+          "catalog": "documents",
+          "id": "macchiavello-qpa-convergence-comparison",
+          "reason": "完整复现对照：完整复现。式 (1)–(4) 与 4 比特密度矩阵模拟差 ≤1.4e-15；5000 组区域 R 内随机态单调函数 f 严格递增、违背数 0；式 (9) 根 y0=0.205122744（原文 0.205122）；图 1 初态首步 a 下降而 f 上升。"
+        },
+        {
+          "catalog": "runs",
+          "id": "control-macchiavello-qpa-convergence",
+          "reason": "复算 On the analytical convergence of the QPA procedure 的解析模型、数值仿真与主图/主表定量结果。判据见 directions/control/results/macchiavello-qpa-convergence-20261220/protocol.md。"
+        },
+        {
+          "catalog": "documents",
+          "id": "asenjo-quasi-1d-green-comparison",
+          "reason": "完整复现对照：完整复现。式 (13)/(14) Fano 线形差 ≤2.8e-14；5 原子链在 d=lambda_p/2 处亮模衰减率 5.000000、暗模 ≤4e-16；20 原子规则与随机填充透射谱及 Beer-Lambert 基线吻合；带隙 Toeplitz 矩阵在 kappa_x*d->0 时单亮模本征值 10*J_max。"
+        },
+        {
+          "catalog": "runs",
+          "id": "control-asenjo-quasi-1d-green",
+          "reason": "复算 Atom-light interactions in quasi-1D nanostructures: a Green's function perspective 的解析模型、数值仿真与主图/主表定量结果。判据见 directions/control/results/asenjo-quasi-1d-green-20261220/protocol.md。"
         }
       ]
     },
@@ -24488,6 +24668,26 @@
           "catalog": "documents",
           "id": "related-lambda-relaxation-2025",
           "reason": "N≤4 的波导 Λ 原子弛豫；区分无条件、后选择与原子—光子纠缠，保留手性、初态、指标及预印本符号疑点。"
+        },
+        {
+          "catalog": "documents",
+          "id": "asenjo-quasi-1d-green-comparison",
+          "reason": "完整复现对照：完整复现。式 (13)/(14) Fano 线形差 ≤2.8e-14；5 原子链在 d=lambda_p/2 处亮模衰减率 5.000000、暗模 ≤4e-16；20 原子规则与随机填充透射谱及 Beer-Lambert 基线吻合；带隙 Toeplitz 矩阵在 kappa_x*d->0 时单亮模本征值 10*J_max。"
+        },
+        {
+          "catalog": "runs",
+          "id": "control-asenjo-quasi-1d-green",
+          "reason": "复算 Atom-light interactions in quasi-1D nanostructures: a Green's function perspective 的解析模型、数值仿真与主图/主表定量结果。判据见 directions/control/results/asenjo-quasi-1d-green-20261220/protocol.md。"
+        },
+        {
+          "catalog": "documents",
+          "id": "douglas-photonic-crystal-comparison",
+          "reason": "完整复现对照：完整复现。束缚态方程 (delta-Delta)*sqrt(delta)=2*beta^(3/2) 与动量空间积分求根最大相对差 0.71%；Delta=-beta 共振点 P_e=P_p=0.5；有效腔长 L~1/sqrt(delta) 与 C_L=(lambda/L)*C_lambda 标度全符。"
+        },
+        {
+          "catalog": "runs",
+          "id": "control-douglas-photonic-crystal",
+          "reason": "复算 Quantum many-body models with cold atoms coupled to photonic crystals 的解析模型、数值仿真与主图/主表定量结果。判据见 directions/control/results/douglas-photonic-crystal-20261220/protocol.md。"
         }
       ]
     },
@@ -24914,6 +25114,16 @@
           "catalog": "runs",
           "id": "control-ralph-unconditional-dense-coding",
           "reason": "复算 Unconditional Continuous Variable Dense Coding 的解析模型、数值仿真与主图/主表定量结果。判据见 directions/control/results/ralph-unconditional-dense-coding-20261220/protocol.md。"
+        },
+        {
+          "catalog": "documents",
+          "id": "adesso-gaussian-ordering-comparison",
+          "reason": "完整复现对照：完整复现。式 (41) GMEMS 闭式与 Wolf rim 椭圆最小化最大相对差 0；复现图 2（a=5）低 g 排序反转区与边界；200 组随机态满足式 (43) nu_tilde_opt <= nu_tilde，对称纠缠混态取等号。"
+        },
+        {
+          "catalog": "runs",
+          "id": "control-adesso-gaussian-ordering",
+          "reason": "复算 Gaussian measures of entanglement versus negativities: the ordering of two-mode Gaussian states 的解析模型、数值仿真与主图/主表定量结果。判据见 directions/control/results/adesso-gaussian-ordering-20261220/protocol.md。"
         }
       ]
     },

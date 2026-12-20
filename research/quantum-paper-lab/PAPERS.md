@@ -1,6 +1,6 @@
 # 逐篇实现清单
 
-共 109 篇，811 项运行记录（含本地模拟与分析）；完整复现 48 篇。
+共 114 篇，816 项运行记录（含本地模拟与分析）；完整复现 53 篇。
 
 查跨方向的论文、方法和原文，可打开 [AI × 量子计算逐篇书目](docs/AI_QUANTUM_PAPERS.md)。本表按实现登记统计。
 
@@ -12,7 +12,7 @@
 | --- | ---: | --- |
 | [原子重排](directions/rearrangement/PAPERS.md) | 10 | 92 项运行记录；完整复现 0 篇 |
 | [成像、光镊生成与读出](directions/imaging-readout/PAPERS.md) | 7 | 48 项运行记录；完整复现 0 篇 |
-| [实验控制与自动优化](directions/control/PAPERS.md) | 60 | 293 项运行记录；完整复现 35 篇 |
+| [实验控制与自动优化](directions/control/PAPERS.md) | 65 | 298 项运行记录；完整复现 40 篇 |
 | [纠错与神经解码](directions/qec/PAPERS.md) | 30 | 365 项运行记录；完整复现 13 篇 |
 | [编译与调度](directions/compilation/PAPERS.md) | 2 | 13 项运行记录；完整复现 0 篇 |
 
@@ -23,7 +23,7 @@
 - 参考实现已运行：36 篇。
 - 尚缺实现条件：3 篇。
 - 背景与综述：2 篇。
-- 论文复现已核对：48 篇。
+- 论文复现已核对：53 篇。
 
 ## 运行与分析记录
 
@@ -838,3 +838,8 @@
 - [Entanglement Measures and Purification Procedures 的主要定量结果能复现吗？](directions/control/results/vedral-plenio-relative-entropy-20261220/metrics.json)：完整复现。纯态 E_B<=E_R 全符；例 1–4 闭式与 PPT/可分 X 态最小化最大差 4.5e-7 nats；Werner 态 E_F-E_R 下界违背量为 0。预印本式 (62)、(66) 判别式排版笔误按精确本征值核对并单列。 限制：预印本式 (62)、(66) 判别式排版差异单列，按精确本征值计算。
 - [Unconditional Continuous Variable Dense Coding 的主要定量结果能复现吗？](directions/control/results/ralph-unconditional-dense-coding-20261220/metrics.json)：完整复现。最优交叉光子数 0.477967/1.000000/1.883486（原文 0.478/1/1.88）；n=5 时 V_max,s=0.4864、V_max,F=0.3353（原文约 0.48/0.33）；渐近阈值 1/2 与 1/e、最小探测效率 2/3 与 e/(1+e)、85%/95% 效率下所需压缩量 67.7%/55.3% 与 81.0%/68.6% 全符。预印本式 (3) 多印的 1+ 单列。 限制：预印本式 (3) 相干零差公式多印 1+，按式 (1) Shannon 容量 1/2 log2(1+4n) 复算；n=5 图读约数与精确根差约 0.006。
 - [Errors and pseudo-thresholds for incoherent and coherent noise 的主要定量结果能复现吗？](directions/qec/results/gutierrez-pseudo-thresholds-20261220/metrics.json)：完整复现。物理层 RZC/RHC/ADC/Pol_pi8 的 chi 矩阵与误差度量误差 ≤1e-12；7 比特 Steane 码复现逻辑层 chi_0z=O(theta^3)、chi_zz=O(theta^4) 与 D_diamond~r^(3/4)；由首阶系数解析求得表 X–XIII 伪阈值，RZC 距离阈值与保真度阈值之比 5.35（原文约 5 倍）。 限制：逐门噪声调度在原文引文 [19] 中，绝对首阶系数随门数标度变化，已单列；伪阈值由原文首阶系数解析复算，偏差 <8%。
+- [Distributed Quantum Computation over Noisy Channels 的主要定量结果能复现吗？](directions/control/results/cirac-distributed-qc-20261220/metrics.json)：完整复现。式 (12) 理想成本比连续交叉点 n*=10.816482（整数 n_min=11）与 92.717361（整数 n_min=93），与式 (13) 近似一致；纯化方案 1/2 给出有限优势区间 [23,71] 与 [11,40]；式 (27) 退相位因子 e^{2gt_c(n-1)} 误差 ≤2.2e-16。 限制：含噪 n 体保真度采用原文近似 x_n ~ F_s^{n-1}；图 3 未标注唯一参数组，本次按原文标度选取代表性参数验证区间存在性。
+- [On the analytical convergence of the QPA procedure 的主要定量结果能复现吗？](directions/control/results/macchiavello-qpa-convergence-20261220/metrics.json)：完整复现。式 (1)–(4) 与 4 比特密度矩阵模拟差 ≤1.4e-15；5000 组区域 R 内随机态单调函数 f 严格递增、违背数 0；式 (9) 根 y0=0.205122744（原文 0.205122）；图 1 初态首步 a 下降而 f 上升。 限制：双侧 R_y(-pi/2) 电路在原文 Bell 标记下对应局部 Clifford 重排后的 (C,D,A,B)，重标号后与式 (1)–(4) 精确一致。
+- [Atom-light interactions in quasi-1D nanostructures: a Green's function perspective 的主要定量结果能复现吗？](directions/control/results/asenjo-quasi-1d-green-20261220/metrics.json)：完整复现。式 (13)/(14) Fano 线形差 ≤2.8e-14；5 原子链在 d=lambda_p/2 处亮模衰减率 5.000000、暗模 ≤4e-16；20 原子规则与随机填充透射谱及 Beer-Lambert 基线吻合；带隙 Toeplitz 矩阵在 kappa_x*d->0 时单亮模本征值 10*J_max。 限制：图 3(b) 反射谱与图 5 EIT 未纳入本次指标；近邻近似 (29a) 在 kappa_x*d<1 时偏离精确 Toeplitz 本征值属原文预期。
+- [Quantum many-body models with cold atoms coupled to photonic crystals 的主要定量结果能复现吗？](directions/control/results/douglas-photonic-crystal-20261220/metrics.json)：完整复现。束缚态方程 (delta-Delta)*sqrt(delta)=2*beta^(3/2) 与动量空间积分求根最大相对差 0.71%；Delta=-beta 共振点 P_e=P_p=0.5；有效腔长 L~1/sqrt(delta) 与 C_L=(lambda/L)*C_lambda 标度全符。 限制：图 3(b) 的 FDTD 数值点需 Maxwell 求解器，本次核对单带解析模型；多体相图属于展望讨论，未单列仿真目标。
+- [Gaussian measures of entanglement versus negativities: the ordering of two-mode Gaussian states 的主要定量结果能复现吗？](directions/control/results/adesso-gaussian-ordering-20261220/metrics.json)：完整复现。式 (41) GMEMS 闭式与 Wolf rim 椭圆最小化最大相对差 0；复现图 2（a=5）低 g 排序反转区与边界；200 组随机态满足式 (43) nu_tilde_opt <= nu_tilde，对称纠缠混态取等号。 限制：预印本式 (39) 中/低 g 分支在较大 d 处给出非物理值，GLEMS 采用 Wolf 原文 rim 椭圆最小化；式 (30) 根式仅作用于 m_opt 与 m_opt-1 各自项。

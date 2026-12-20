@@ -1,0 +1,49 @@
+{
+  "experiment": {
+    "id": "control-macchiavello-qpa-convergence",
+    "direction": "control",
+    "environment": ".venv",
+    "script": "scripts/macchiavello_qpa_convergence.py",
+    "scope": "复算 On the analytical convergence of the QPA procedure 的解析模型、数值仿真与主图/主表定量结果。判据见 directions/control/results/macchiavello-qpa-convergence-20261220/protocol.md。"
+  },
+  "date": "2026-12-20",
+  "status": "passed",
+  "status_scope": "execution",
+  "exit_code": 0,
+  "paper_id": "arxiv:quant-ph/9807074",
+  "paper_reproduced": true,
+  "scope": "复算 On the analytical convergence of the QPA procedure 的解析模型、数值仿真与主图/主表定量结果。判据见 directions/control/results/macchiavello-qpa-convergence-20261220/protocol.md。",
+  "result": "完整复现。式 (1)–(4) 与 4 比特密度矩阵模拟差 ≤1.4e-15；5000 组区域 R 内随机态单调函数 f 严格递增、违背数 0；式 (9) 根 y0=0.205122744（原文 0.205122）；图 1 初态首步 a 下降而 f 上升。",
+  "limitations": "双侧 R_y(-pi/2) 电路在原文 Bell 标记下对应局部 Clifford 重排后的 (C,D,A,B)，重标号后与式 (1)–(4) 精确一致。",
+  "python": "3.11.15",
+  "dependencies": "NumPy 1.26.4, SciPy 1.12.0, Matplotlib 3.7.2.",
+  "command": [
+    ".venv/bin/python",
+    "-B",
+    "scripts/macchiavello_qpa_convergence.py",
+    "--output",
+    "results/macchiavello-qpa-convergence-20261220/metrics.json",
+    "--plot"
+  ],
+  "test_command": [
+    ".venv/bin/python",
+    "-B",
+    "-m",
+    "unittest",
+    "discover",
+    "-s",
+    "tests",
+    "-p",
+    "test_macchiavello_qpa_convergence.py"
+  ],
+  "reproduction_guide": "MACCHIAVELLO_QPA_CONVERGENCE_COMPARISON.md",
+  "sha256": {
+    "scripts/macchiavello_qpa_convergence.py": "6da5b837629d312d27dcd892e51ebd837f621adb662dbe95949ea2e791b627f4",
+    "tests/test_macchiavello_qpa_convergence.py": "6170c5689458a24ec0e492e32d833d6df3292eaa6984980d0cd75a7ebc508a58",
+    "directions/control/results/macchiavello-qpa-convergence-20261220/protocol.md": "d53dddff176eceadc423d3317e62220f728d16d2879630143f37b50096a4611c",
+    "directions/control/results/macchiavello-qpa-convergence-20261220/metrics.json": "42e4257ab9afcce79b0d59b1dbed08df7e62346637449c72df675ef66aab69d3",
+    "directions/control/results/macchiavello-qpa-convergence-20261220/comparison.csv": "8a23ec7e0c9c2cbc90173ff6f00043c0952725f42bbe899f120dbebf0dcac49b",
+    "directions/control/results/macchiavello-qpa-convergence-20261220/comparison.png": "edcc44a10716603b954177c4b0f5c4e4950ef14478f519b03814aa65f03a9cfc"
+  },
+  "result_kind": "simulation"
+}

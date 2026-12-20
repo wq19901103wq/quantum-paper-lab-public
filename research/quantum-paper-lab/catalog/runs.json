@@ -8274,6 +8274,56 @@
       "metrics_path": "directions/qec/results/gutierrez-pseudo-thresholds-20261220/metrics.json",
       "run_path": "directions/qec/results/gutierrez-pseudo-thresholds-20261220/run.json",
       "paper_reproduced": true
+    },
+    {
+      "id": "control-cirac-distributed-qc",
+      "direction": "control",
+      "title": "Distributed Quantum Computation over Noisy Channels 的主要定量结果能复现吗？",
+      "summary": "完整复现。式 (12) 理想成本比连续交叉点 n*=10.816482（整数 n_min=11）与 92.717361（整数 n_min=93），与式 (13) 近似一致；纯化方案 1/2 给出有限优势区间 [23,71] 与 [11,40]；式 (27) 退相位因子 e^{2gt_c(n-1)} 误差 ≤2.2e-16。",
+      "limitations": "含噪 n 体保真度采用原文近似 x_n ~ F_s^{n-1}；图 3 未标注唯一参数组，本次按原文标度选取代表性参数验证区间存在性。",
+      "metrics_path": "directions/control/results/cirac-distributed-qc-20261220/metrics.json",
+      "run_path": "directions/control/results/cirac-distributed-qc-20261220/run.json",
+      "paper_reproduced": true
+    },
+    {
+      "id": "control-macchiavello-qpa-convergence",
+      "direction": "control",
+      "title": "On the analytical convergence of the QPA procedure 的主要定量结果能复现吗？",
+      "summary": "完整复现。式 (1)–(4) 与 4 比特密度矩阵模拟差 ≤1.4e-15；5000 组区域 R 内随机态单调函数 f 严格递增、违背数 0；式 (9) 根 y0=0.205122744（原文 0.205122）；图 1 初态首步 a 下降而 f 上升。",
+      "limitations": "双侧 R_y(-pi/2) 电路在原文 Bell 标记下对应局部 Clifford 重排后的 (C,D,A,B)，重标号后与式 (1)–(4) 精确一致。",
+      "metrics_path": "directions/control/results/macchiavello-qpa-convergence-20261220/metrics.json",
+      "run_path": "directions/control/results/macchiavello-qpa-convergence-20261220/run.json",
+      "paper_reproduced": true
+    },
+    {
+      "id": "control-asenjo-quasi-1d-green",
+      "direction": "control",
+      "title": "Atom-light interactions in quasi-1D nanostructures: a Green's function perspective 的主要定量结果能复现吗？",
+      "summary": "完整复现。式 (13)/(14) Fano 线形差 ≤2.8e-14；5 原子链在 d=lambda_p/2 处亮模衰减率 5.000000、暗模 ≤4e-16；20 原子规则与随机填充透射谱及 Beer-Lambert 基线吻合；带隙 Toeplitz 矩阵在 kappa_x*d->0 时单亮模本征值 10*J_max。",
+      "limitations": "图 3(b) 反射谱与图 5 EIT 未纳入本次指标；近邻近似 (29a) 在 kappa_x*d<1 时偏离精确 Toeplitz 本征值属原文预期。",
+      "metrics_path": "directions/control/results/asenjo-quasi-1d-green-20261220/metrics.json",
+      "run_path": "directions/control/results/asenjo-quasi-1d-green-20261220/run.json",
+      "paper_reproduced": true
+    },
+    {
+      "id": "control-douglas-photonic-crystal",
+      "direction": "control",
+      "title": "Quantum many-body models with cold atoms coupled to photonic crystals 的主要定量结果能复现吗？",
+      "summary": "完整复现。束缚态方程 (delta-Delta)*sqrt(delta)=2*beta^(3/2) 与动量空间积分求根最大相对差 0.71%；Delta=-beta 共振点 P_e=P_p=0.5；有效腔长 L~1/sqrt(delta) 与 C_L=(lambda/L)*C_lambda 标度全符。",
+      "limitations": "图 3(b) 的 FDTD 数值点需 Maxwell 求解器，本次核对单带解析模型；多体相图属于展望讨论，未单列仿真目标。",
+      "metrics_path": "directions/control/results/douglas-photonic-crystal-20261220/metrics.json",
+      "run_path": "directions/control/results/douglas-photonic-crystal-20261220/run.json",
+      "paper_reproduced": true
+    },
+    {
+      "id": "control-adesso-gaussian-ordering",
+      "direction": "control",
+      "title": "Gaussian measures of entanglement versus negativities: the ordering of two-mode Gaussian states 的主要定量结果能复现吗？",
+      "summary": "完整复现。式 (41) GMEMS 闭式与 Wolf rim 椭圆最小化最大相对差 0；复现图 2（a=5）低 g 排序反转区与边界；200 组随机态满足式 (43) nu_tilde_opt <= nu_tilde，对称纠缠混态取等号。",
+      "limitations": "预印本式 (39) 中/低 g 分支在较大 d 处给出非物理值，GLEMS 采用 Wolf 原文 rim 椭圆最小化；式 (30) 根式仅作用于 m_opt 与 m_opt-1 各自项。",
+      "metrics_path": "directions/control/results/adesso-gaussian-ordering-20261220/metrics.json",
+      "run_path": "directions/control/results/adesso-gaussian-ordering-20261220/run.json",
+      "paper_reproduced": true
     }
   ]
 }
