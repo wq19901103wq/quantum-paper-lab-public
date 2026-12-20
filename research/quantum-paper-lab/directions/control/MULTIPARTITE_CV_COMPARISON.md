@@ -1,6 +1,6 @@
 # 连续变量多部位纠缠与传态网络：保真度曲线与解析结论对照
 
-**完整复现。** 2026 年 12 月 19 日计为第 13 篇完整复现。图 1（$N$ 个等压缩单模态）和图 2（单压缩态加 $N-1$ 个真空）共 12 条曲线、357 个矢量顶点与原文公式逐点吻合，最大绝对差 $1.15\times10^{-5}$（EPS 坐标舍入量级）。$r=0$ 与 $r\to\infty$ 的保真度极限、最优辅助增益 $g^{(N)}$、以及 $N=27$ 出现极值、$N=30$ 极小值跌破 $1/2$ 的解析结论均复算成立。
+**完整复现。** 复跑读取随结果保存的 reference.csv。重新提取 357 个矢量点需要原始 EPS 源包。图 1（$N$ 个等压缩单模态）和图 2（单压缩态加 $N-1$ 个真空）共 12 条曲线、357 个矢量顶点与原文公式逐点吻合，最大绝对差 $1.15\times10^{-5}$（EPS 坐标舍入量级）。$r=0$ 与 $r\to\infty$ 的保真度极限、最优辅助增益 $g^{(N)}$、以及 $N=27$ 出现极值、$N=30$ 极小值跌破 $1/2$ 的解析结论均复算成立。
 
 P. van Loock 与 S. L. Braunstein，[Multipartite entanglement for continuous variables: A quantum teleportation network](https://doi.org/10.1103/PhysRevLett.84.3482)，Phys. Rev. Lett. 84, 3482–3485 (2000)。依据 [arXiv:quant-ph/9906021v2 源包](https://arxiv.org/src/quant-ph/9906021)中的 TeX 与 Mathematica EPS 矢量图复算。
 

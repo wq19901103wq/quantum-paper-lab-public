@@ -6020,10 +6020,6 @@ L x L toric code: 2L^2 qubits (horizontal/vertical links), L^2 star (X) and plaq
 
 
 
-### `run.homology_class(e)`
-
-
-
 ## [diagnose_neutral_atom_matching_grid.py](scripts/diagnose_neutral_atom_matching_grid.py)
 
 ED8a matching-graph diagnostic for d5/d7 and d7/d9 at four and twenty rounds.
@@ -10020,7 +10016,7 @@ Unnormalized wavefunction of |tilde 0>, Eq. (31).
 
 ### `p_plus(q, Delta, kappa, alpha=math.sqrt(math.pi))`
 
-Fig. 2: P(q) = 1/2 |<q|(|0~> + |1~>)|^2 (even peaks doubled, odd suppressed).
+Fig. 2, Eq. (31): use separately normalized even and odd combs.
 
 ### `intrinsic_error_prob(Delta, kappa)`
 
@@ -10063,6 +10059,14 @@ Eq. (24): probability that both x and p shifts of |0~> lie within [-sqrt(pi)/6, 
 Eqs. (14)-(17): residual shift after x-error correction and whether a logical X occurred.
 
 ### `check_circuit_rule()`
+
+
+
+### `integrated_window(delta)`
+
+Independent Eq. (24) check. Integrate v analytically before u.
+
+### `integrated_window.integrand(u)`
 
 
 
@@ -11231,7 +11235,7 @@ Gutierrez, Smith, Lulushi, Janardan & Brown, arXiv:1605.03604 (2016): errors and
 
 ### `kraus_to_chi(kraus)`
 
-Normalized Pauli-basis chi matrix (4x4, chi_00 = 2 for trace-preserving qubit channel).
+Normalized Pauli basis, trace(chi) = 2 for trace-preserving channels.
 
 ### `unitary_kraus(theta, axis='z')`
 
@@ -11241,7 +11245,7 @@ Normalized Pauli-basis chi matrix (4x4, chi_00 = 2 for trace-preserving qubit ch
 
 
 
-### `depol_kraus(p)`
+### `polarization_kraus(p)`
 
 
 
@@ -11251,11 +11255,11 @@ r = 1 - <F> = (2 - chi_00) / 3 for a qubit channel (exact Bloch-sphere average).
 
 ### `bloch_metrics(kraus, n_states=150)`
 
-Average trace distance over 150 Fibonacci-sphere pure states and diamond distance.
+Average trace distance over Fibonacci-sphere pure states.
 
 ### `diamond_distance(kraus)`
 
-Diamond distance to identity for a single-qubit channel via SDP over 4x4 Hermitian inputs.
+Exact half diamond norm for the three channel families used here.
 
 ### `steane_setup()`
 
@@ -12176,10 +12180,6 @@ Eq. (24): V_B rho_b V_B^dagger with V_B = (1/sqrt2)[(I+i*sx)_{03} + (I+i*sx)_{12
 ### `partial_transpose_b(rho, d_a=2, d_b=4)`
 
 
-
-### `optimize_witness(W)`
-
-Lemma 5 / Eq. (10)-(11): compute lambda_0 via support on ker(W) (if any) and refine W.
 
 ### `als_product_min(W, n_restarts=12, n_iter=60, seed=0)`
 
@@ -16558,6 +16558,10 @@ Condition on training. One ideal draw per d, including when taking B minus A.
 
 
 ### `supplemental(folder)`
+
+
+
+### `has_snapshots(root)`
 
 
 

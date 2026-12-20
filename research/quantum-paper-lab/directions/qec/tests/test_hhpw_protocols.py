@@ -37,7 +37,9 @@ class HHPW(unittest.TestCase):
         with tempfile.TemporaryDirectory() as tmp:
             out = Path(tmp)/"metrics.json"
             r = hhpw.run(out, samples=4000)
-            self.assertTrue(r["paper_reproduced"])
+            self.assertFalse(r["paper_reproduced"])
+            self.assertEqual(r["protocols"][2]["computed_C"], r["inner_codes"]["bk_c3"])
+            self.assertIn("paper_d", r["protocols"][0])
             self.assertEqual(len(r["protocols"]), 9)
             for row in r["protocols"]:
                 self.assertTrue(row["passed"], row)

@@ -1,3 +1,4 @@
+import json
 import math
 from pathlib import Path
 import sys
@@ -9,10 +10,16 @@ import olivares_ips_teleportation as ol
 
 
 class OlivaresIPSTeleportation(unittest.TestCase):
-    def test_closed_form_vs_fock_series(self):
+    def test_fock_series_converges_to_independent_closed_form(self):
         for te in (0.5, 0.8, 0.9):
             for x in (0.1, 0.2, 0.5):
-                self.assertAlmostEqual(ol.fidelity_ips(x, te), ol.fidelity_ips_series(x, te), delta=1e-8)
+                exact = ol.fidelity_ips(x, te)
+                s22 = ol.fidelity_ips_series(x, te, n_max=22)
+                s32 = ol.fidelity_ips_series(x, te, n_max=32)
+                s48 = ol.fidelity_ips_series(x, te, n_max=48)
+                self.assertLess(abs(s48 - exact), 1e-9, (te, x, s48, exact))
+                self.assertLess(abs(s48 - s32), 1e-9, (te, x, s48, s32))
+                self.assertLessEqual(abs(s48 - s32), abs(s32 - s22) + 1e-13)
 
     def test_effective_transmissivity_and_limits(self):
         self.assertAlmostEqual(ol.tau_eff(0.99, 0.9), 0.991, places=12)
@@ -33,7 +40,14 @@ class OlivaresIPSTeleportation(unittest.TestCase):
     def test_replay(self):
         with tempfile.TemporaryDirectory() as tmp:
             res = ol.run(Path(tmp) / "metrics.json")
-            self.assertTrue(res["paper_reproduced"])
+            self.assertFalse(res["paper_reproduced"])
+            self.assertFalse(all(res["checks"].values()))
+            self.assertTrue(all(res["checks"][key] for key in res["checks"] if key != "fig4_digitized_curve_agreement"))
+            self.assertIsNone(res["threshold_checks"][0]["x_th"])
+            self.assertIsNone(res["threshold_checks"][0]["x_2_3"])
+            self.assertFalse(res["checks"]["fig4_digitized_curve_agreement"])
+            self.assertIn("Fig. 4 digitized curve comparison", res["incomplete_main_targets"])
+            json.loads((Path(tmp) / "metrics.json").read_text(), parse_constant=lambda value: self.fail(value))
 
 
 if __name__ == "__main__":

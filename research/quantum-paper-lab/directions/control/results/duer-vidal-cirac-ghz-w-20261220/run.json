@@ -4,7 +4,7 @@
     "direction": "control",
     "environment": ".venv",
     "script": "scripts/duer_vidal_cirac_ghz_w.py",
-    "scope": "复算式 (1)–(2)、(15)、(26)、(34)–(37)、(41)–(45)：GHZ 与 W 态的 3-tangle（$\\tau=1$ vs $0$）、约化双比特态并发度（$0$ vs $2/3$）、随机 GHZ 类与 W 类态的 SLOCC 标准形转换，以及 $W_N$ 态抗粒子丢失标度 $C_{\\kappa\\mu}=2/N$、$\\overline{C^2}=4/N^2$。"
+    "scope": "三比特局域可逆变换、三缠结与约化态"
   },
   "date": "2026-12-20",
   "status": "passed",
@@ -12,9 +12,9 @@
   "exit_code": 0,
   "paper_id": "doi:10.1103/PhysRevA.62.062314",
   "paper_reproduced": true,
-  "scope": "复算式 (1)–(2)、(15)、(26)、(34)–(37)、(41)–(45)：GHZ 与 W 态的 3-tangle（$\\tau=1$ vs $0$）、约化双比特态并发度（$0$ vs $2/3$）、随机 GHZ 类与 W 类态的 SLOCC 标准形转换，以及 $W_N$ 态抗粒子丢失标度 $C_{\\kappa\\mu}=2/N$、$\\overline{C^2}=4/N^2$。",
-  "result": "完整复现。GHZ/W 3-tangle 为 1.0/0.0，W 约化双比特并发度 2/3 与平均 C^2=4/9 精确成立；20 组随机 GHZ 类与 W 类态 SLOCC 转换全部通过；N=3..7 时 W_N 并发度 2/N 与平均 C^2=4/N^2 误差 <1e-15。",
-  "limitations": "纯态 SLOCC 分类与解析纠缠度量；未涉及混态蒸馏。",
+  "scope": "三比特局域可逆变换、三缠结与约化态",
+  "result": "实际施加局域矩阵后最大误差 2.49×10⁻¹⁶。GHZ 和 W 三缠结分别为 1、0。W 约化并发度 2/3，平均平方 4/9，N=3 至 7 符合 2/N。",
+  "limitations": "比较时去除归一化和整体相位，数值例只检验所选轨道及不变量。",
   "python": "3.11.15",
   "dependencies": "NumPy 1.26.4, SciPy 1.12.0, Matplotlib 3.7.2.",
   "command": [
@@ -38,12 +38,18 @@
   ],
   "reproduction_guide": "DUER_VIDAL_CIRAC_GHZ_W_COMPARISON.md",
   "sha256": {
-    "scripts/duer_vidal_cirac_ghz_w.py": "2d967e30a30ceb9d0bd478ec86ca932c2c757b810d01ef08106d318bf9742d05",
-    "tests/test_duer_vidal_cirac_ghz_w.py": "299375b12ad7aac4c31899129139685abd35204793f5f14e4e97dacb049edaf5",
-    "results/duer-vidal-cirac-ghz-w-20261220/protocol.md": "e0f1091198a83d33c0b1480a2b6ff7a188e88614a60686839d0dbae05d1756db",
-    "results/duer-vidal-cirac-ghz-w-20261220/metrics.json": "ff008aa74865c440797151fd2cd0fe79c91d32704d6925472f41f112a42b0df8",
+    "scripts/duer_vidal_cirac_ghz_w.py": "d234b7319950d8eb4712f1a295be9863b801e6ab1e8caf39cb7969586670f45a",
+    "tests/test_duer_vidal_cirac_ghz_w.py": "b014208a3374fd33ed6c79fea28362a1898ce131b34e61ca29d4483a26d10b90",
+    "results/duer-vidal-cirac-ghz-w-20261220/protocol.md": "56f421e73645b9f2721f3b222cc9075b89509afc7d269062113244cbe8a8b9f1",
+    "results/duer-vidal-cirac-ghz-w-20261220/metrics.json": "29d7af3e54227d58f4d5f319c7b09a56ca2930101c4de85409801453535a5995",
     "results/duer-vidal-cirac-ghz-w-20261220/comparison.csv": "61b114d37fe26db9dd23e57b65bda4ed7f13716f6ba82059a9cd986cb01ac707",
     "results/duer-vidal-cirac-ghz-w-20261220/comparison.png": "44c726564c89265e7a5fded50bbe0dad9249353224f7a2f665cc152c8d72b1c9"
   },
-  "result_kind": "simulation"
+  "result_kind": "simulation",
+  "environment_variables": {
+    "OMP_NUM_THREADS": "1",
+    "OPENBLAS_NUM_THREADS": "1",
+    "VECLIB_MAXIMUM_THREADS": "1",
+    "MKL_NUM_THREADS": "1"
+  }
 }

@@ -111,8 +111,8 @@ def run(output, plot=False):
     vis_twb = fringe_visibility(xs, px_twb)
     vis_ps = fringe_visibility(xs, px_ps)
 
-    passed = (abs(f_twb - 0.6463) < 5e-3 and abs(f_ps - 0.7444) < 5e-3
-              and abs(vis_twb - 0.266) < 0.02 and abs(vis_ps - 0.482) < 0.02
+    passed = (abs(f_twb - 0.6463) <= 5e-5 and abs(f_ps - 0.7444) <= 5e-5
+              and abs(vis_twb - 0.266) <= 0.0005 and abs(vis_ps - 0.482) <= 0.0005
               and abs(p_ps - 0.0039) < 2e-4 and max_gain_n1 > 1.0)
     metrics = dict(
         paper_reproduced=bool(passed),

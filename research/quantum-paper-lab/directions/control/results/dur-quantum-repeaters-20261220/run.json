@@ -4,17 +4,17 @@
     "direction": "control",
     "environment": ".venv",
     "script": "scripts/dur_quantum_repeaters.py",
-    "scope": "复算 Quantum repeaters based on entanglement purification 的解析模型、数值仿真与主图/主表定量结果。判据见 directions/control/results/dur-quantum-repeaters-20261220/protocol.md。"
+    "scope": "密度矩阵纯化、交换与嵌套中继资源"
   },
   "date": "2026-12-20",
   "status": "passed",
   "status_scope": "execution",
   "exit_code": 0,
   "paper_id": "doi:10.1103/PhysRevA.59.169",
-  "paper_reproduced": true,
-  "scope": "复算 Quantum repeaters based on entanglement purification 的解析模型、数值仿真与主图/主表定量结果。判据见 directions/control/results/dur-quantum-repeaters-20261220/protocol.md。",
-  "result": "完整复现。式 (9) 与 4 比特密度矩阵模拟最大差 2.2e-16，式 (19) 交换保真度差 ≤2.9e-15；理想不动点 (0.5,1.0)，门阈值 p2=sqrt(9/10)=0.94868；方案 A 逐层资源 R_128=1.97e9（原文 1.58e9），方案 C 并行信道数 7/10。",
-  "limitations": "方案 B 逐层追踪在 F_max 附近需 2 步纯化，R_128=4.43e4 高于原文蒙特卡洛表 329；时间采用式 (26) 估算与顺序随机模型。",
+  "paper_reproduced": false,
+  "scope": "密度矩阵纯化、交换与嵌套中继资源",
+  "result": "递推和交换的独立计算最大差分别为 2.23×10⁻¹⁶、3.17×10⁻¹⁵。第 12 页 12 个资源及时间项中，只有 C 的两项嵌套信道数 7、10 达标。",
+  "limitations": "A 的 128 段资源 1.692×10⁸ 对 1.58×10⁹。B 的 128、1024 段为 692.49、8357.49，对原文 329、4118 差 +363.49、+4239.49。C 的两项时间未算，图 12、13 未逐点对照。",
   "python": "3.11.15",
   "dependencies": "NumPy 1.26.4, SciPy 1.12.0, Matplotlib 3.7.2.",
   "command": [
@@ -38,12 +38,18 @@
   ],
   "reproduction_guide": "DUR_QUANTUM_REPEATERS_COMPARISON.md",
   "sha256": {
-    "scripts/dur_quantum_repeaters.py": "644bc26b97728b20ec5c78626d60e46f94ded3f1cf00bca4262664f9c45a25f5",
-    "tests/test_dur_quantum_repeaters.py": "668ef6478dbc07ffa79a3d7c01e8573514f7dca3c323b7f6e0cc685db32d4f6e",
+    "scripts/dur_quantum_repeaters.py": "b22d7c2580d8b40b8c9edf0481d7e57bd91244da2f5c30aeb4b9c2be1de71f7a",
+    "tests/test_dur_quantum_repeaters.py": "8c0ea7d08c4d0cc6ac88c052526124a674be7a74f0e328ffd64f47d03ae3aa49",
     "directions/control/results/dur-quantum-repeaters-20261220/protocol.md": "ede4ca5dbcaaf532aaf02bc570ce5d7a4ea648c58b277b30db8db6f790c55bf9",
-    "directions/control/results/dur-quantum-repeaters-20261220/metrics.json": "9aaceaa784befecc717c4679be81e760390f9bc131aad8e7987ea8286574cf68",
+    "directions/control/results/dur-quantum-repeaters-20261220/metrics.json": "a8d086e4f411c43c2321d47fa203a129dbc7d0fee2eab485c0b4091940dad596",
     "directions/control/results/dur-quantum-repeaters-20261220/comparison.csv": "78665c20e5a37f27ecf7599e7cd633971824b6123db960b49e8bed91e1467207",
-    "directions/control/results/dur-quantum-repeaters-20261220/comparison.png": "b1e9ddf77c71fe225ead8f344ba8bae08aed626d60a9d634515ad43c89c2672d"
+    "directions/control/results/dur-quantum-repeaters-20261220/comparison.png": "16d94cc65500bf76b9144f141e5c2ecb32d57e93e9107f90a9b7024cefb71d54"
   },
-  "result_kind": "simulation"
+  "result_kind": "simulation",
+  "environment_variables": {
+    "OMP_NUM_THREADS": "1",
+    "OPENBLAS_NUM_THREADS": "1",
+    "VECLIB_MAXIMUM_THREADS": "1",
+    "MKL_NUM_THREADS": "1"
+  }
 }

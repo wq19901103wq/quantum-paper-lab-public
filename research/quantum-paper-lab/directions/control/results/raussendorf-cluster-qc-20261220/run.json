@@ -4,17 +4,17 @@
     "direction": "control",
     "environment": ".venv",
     "script": "scripts/raussendorf_cluster_qc.py",
-    "scope": "复算式 (1)–(6) 簇态稳定子方程（1D 链与 2D 网格）、式 (25)–(31) 五比特链任意 $SU(2)$ 旋转与 Hadamard 门测量序列及随机副产物算符修正，以及簇态抗丢失持久性（persistency）。"
+    "scope": "簇态稳定子与条件测量分支"
   },
   "date": "2026-12-20",
   "status": "passed",
   "status_scope": "execution",
   "exit_code": 0,
   "paper_id": "doi:10.1103/PhysRevA.68.022312",
-  "paper_reproduced": true,
-  "scope": "复算式 (1)–(6) 簇态稳定子方程（1D 链与 2D 网格）、式 (25)–(31) 五比特链任意 $SU(2)$ 旋转与 Hadamard 门测量序列及随机副产物算符修正，以及簇态抗丢失持久性（persistency）。",
-  "result": "完整复现。1D 2-5 链与 2D 2x2/3x3 网格稳定子误差 <1e-15；12 组随机输入/欧拉角/测量结果下任意 SU(2) 旋转与 Hadamard 门保真度均为 1.0（副产物公式精确）；4 比特链中间比特 Z 测量后剩余双比特并发度为 1。",
-  "limitations": "理想无噪声簇态与投影测量；未模拟有限温制备或退相干噪声。",
+  "paper_reproduced": false,
+  "scope": "簇态稳定子与条件测量分支",
+  "result": "归一化后检查 384 个旋转和 Hadamard 门分支，最低保真度在数值精度内为 1。四比特链在指定 Z 测量后剩余并发度为 1。",
+  "limitations": "尚缺步骤 3 的 π/2 相位门与最少局域测量数。",
   "python": "3.11.15",
   "dependencies": "NumPy 1.26.4, SciPy 1.12.0, Matplotlib 3.7.2.",
   "command": [
@@ -38,12 +38,18 @@
   ],
   "reproduction_guide": "RAUSSENDORF_CLUSTER_QC_COMPARISON.md",
   "sha256": {
-    "scripts/raussendorf_cluster_qc.py": "afc1d21e17d5bf9fc87e888b7d4e207e71ec8121ce1d80228dd24da76765d549",
-    "tests/test_raussendorf_cluster_qc.py": "756a5608c7bcc3be128a878e477a36c1631f66da78e7154684f12c98688c6cd4",
-    "results/raussendorf-cluster-qc-20261220/protocol.md": "43af6b26d61ec09ddd3e1e266fd1b97eaab4cb33d98d1d1e70b48f803c56a2ca",
-    "results/raussendorf-cluster-qc-20261220/metrics.json": "f040ed15af9c4f74311f092783bd5f68c726e9c21b56bf88931c044b3c2f1cd9",
-    "results/raussendorf-cluster-qc-20261220/comparison.csv": "0a7c67f536f28cc5d1c072d4869fb890863ee8881979d98d5e71e88229086361",
-    "results/raussendorf-cluster-qc-20261220/comparison.png": "91b6ecc8d9e43b85dba427a62b884e4c85d809aecdacb1fcb49da242a7507b79"
+    "scripts/raussendorf_cluster_qc.py": "13fe6f1184523be49fe11b826ab4b59680e91a09a17d325ca6da3af4bb9eece0",
+    "tests/test_raussendorf_cluster_qc.py": "461faaa717fe600ddbb0b13e103b8ea0b405e78ce874e4212a07ca26ba090589",
+    "results/raussendorf-cluster-qc-20261220/protocol.md": "ac0f0248dfed60750a5627f9d285151b6a34bd01077b4aa4f79340024417def7",
+    "results/raussendorf-cluster-qc-20261220/metrics.json": "e5e113d19ca9eb924a12b0b0eda5b91a73021aa7dea0a7b660e3dcdb507bb926",
+    "results/raussendorf-cluster-qc-20261220/comparison.csv": "28e90f52ba34de654937e43d8b8048cd09527eca0fa72e1a8768ad77be05a47c",
+    "results/raussendorf-cluster-qc-20261220/comparison.png": "c76ad6e91b20169ade794e94bd15775096a58f57df1cc6d388f34c87fc1b9da9"
   },
-  "result_kind": "simulation"
+  "result_kind": "simulation",
+  "environment_variables": {
+    "OMP_NUM_THREADS": "1",
+    "OPENBLAS_NUM_THREADS": "1",
+    "VECLIB_MAXIMUM_THREADS": "1",
+    "MKL_NUM_THREADS": "1"
+  }
 }

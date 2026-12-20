@@ -18,8 +18,12 @@ class HofmannTransferOperator(unittest.TestCase):
         with tempfile.TemporaryDirectory() as tmp:
             res = ht.run(Path(tmp) / "metrics.json")
             self.assertTrue(res["paper_reproduced"])
-            self.assertLess(res["eq13_coherent_representation_max_diff"], 5e-5)
+            self.assertTrue(all(res["checks"].values()))
+            self.assertLess(res["eq13_coherent_representation_max_diff"], 1e-9)
             self.assertLess(res["eq18_eight_port_basis_max_diff"], 1e-9)
+            self.assertLess(res["eq18_phase_modulus_diff"], 1e-9)
+            for row in res["coherent_fidelity_information"]:
+                self.assertAlmostEqual(row["F_av"], (1.0 + row["q"]) / 2.0, delta=1e-9)
 
 
 if __name__ == "__main__":

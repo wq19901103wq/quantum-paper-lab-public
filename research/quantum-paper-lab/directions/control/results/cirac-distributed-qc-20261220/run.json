@@ -4,17 +4,17 @@
     "direction": "control",
     "environment": ".venv",
     "script": "scripts/cirac_distributed_qc.py",
-    "scope": "复算 Distributed Quantum Computation over Noisy Channels 的解析模型、数值仿真与主图/主表定量结果。判据见 directions/control/results/cirac-distributed-qc-20261220/protocol.md。"
+    "scope": "分布式计算成本交点和退相位算例"
   },
   "date": "2026-12-20",
   "status": "passed",
   "status_scope": "execution",
   "exit_code": 0,
   "paper_id": "doi:10.1103/PhysRevA.59.4249",
-  "paper_reproduced": true,
-  "scope": "复算 Distributed Quantum Computation over Noisy Channels 的解析模型、数值仿真与主图/主表定量结果。判据见 directions/control/results/cirac-distributed-qc-20261220/protocol.md。",
-  "result": "完整复现。式 (12) 理想成本比连续交叉点 n*=10.816482（整数 n_min=11）与 92.717361（整数 n_min=93），与式 (13) 近似一致；纯化方案 1/2 给出有限优势区间 [23,71] 与 [11,40]；式 (27) 退相位因子 e^{2gt_c(n-1)} 误差 ≤2.2e-16。",
-  "limitations": "含噪 n 体保真度采用原文近似 x_n ~ F_s^{n-1}；图 3 未标注唯一参数组，本次按原文标度选取代表性参数验证区间存在性。",
+  "paper_reproduced": false,
+  "scope": "分布式计算成本交点和退相位算例",
+  "result": "X=100、1000 时连续交点为 10.8165、92.7174，最小整数规模 11、93。",
+  "limitations": "纯化区间采用本地代表参数。v2 图 3 的退相位比较未对齐，原协议所列图 4 未在该版定位。",
   "python": "3.11.15",
   "dependencies": "NumPy 1.26.4, SciPy 1.12.0, Matplotlib 3.7.2.",
   "command": [
@@ -38,12 +38,18 @@
   ],
   "reproduction_guide": "CIRAC_DISTRIBUTED_QC_COMPARISON.md",
   "sha256": {
-    "scripts/cirac_distributed_qc.py": "0b9b865c136dc27447e1a796789639cfcab031763ed9919f5c7d96df156cc4b5",
-    "tests/test_cirac_distributed_qc.py": "10a8ef562b17ef1d7ddb3fcaff7c3393deb0c0d3d6f45d238768049ebb8efe89",
+    "scripts/cirac_distributed_qc.py": "e1e3cb62b09542b6d8fb91e6ac76f70885882b074a85a3dccaf1ecffe2c81c95",
+    "tests/test_cirac_distributed_qc.py": "803405f8a982ad9a2fd914436196b561a0d9f21cbe831ecf645b4054ef8f322b",
     "directions/control/results/cirac-distributed-qc-20261220/protocol.md": "b0c47e7c1024bb41a4e71c3d717f30149a81f2a0d9133b935591213afe9c1845",
-    "directions/control/results/cirac-distributed-qc-20261220/metrics.json": "7a432ae21a0af18680c59e2c8aa246e86e1995c86e1f0edf1707c85038c97438",
+    "directions/control/results/cirac-distributed-qc-20261220/metrics.json": "8a248ec54f1d13bd6c155a49a5de365b323acc30ce4b08cf513865ebd4aaa2fc",
     "directions/control/results/cirac-distributed-qc-20261220/comparison.csv": "9fded9987cf83ee2ba5fbc789e13fc8b5280c1bfe52c41ae110c9d8f3b86d00a",
     "directions/control/results/cirac-distributed-qc-20261220/comparison.png": "18c1c3093a65ce79120eb058bd84b9f0619270734dfa5e653aa8723ddfee0936"
   },
-  "result_kind": "simulation"
+  "result_kind": "simulation",
+  "environment_variables": {
+    "OMP_NUM_THREADS": "1",
+    "OPENBLAS_NUM_THREADS": "1",
+    "VECLIB_MAXIMUM_THREADS": "1",
+    "MKL_NUM_THREADS": "1"
+  }
 }

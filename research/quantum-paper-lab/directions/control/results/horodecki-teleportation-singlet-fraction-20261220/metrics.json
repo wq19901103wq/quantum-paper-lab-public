@@ -1,13 +1,57 @@
 {
-  "paper_reproduced": true,
-  "isotropic_channel_max_diff": 1.1102230246251565e-16,
+  "paper_reproduced": false,
+  "local_checks": {
+    "isotropic": true,
+    "ppt": true,
+    "conclusive": true,
+    "quasidistillation": true
+  },
+  "quasidistillation": [
+    {
+      "n": 2,
+      "p": 0.6,
+      "p_succ": 0.17499999999999996,
+      "F_filt": 0.857142857142857,
+      "p_formula": 0.175,
+      "F_formula": 0.8571428571428572
+    },
+    {
+      "n": 4,
+      "p": 0.6,
+      "p_succ": 0.03906249999999999,
+      "F_filt": 0.9599999999999999,
+      "p_formula": 0.0390625,
+      "F_formula": 0.96
+    },
+    {
+      "n": 8,
+      "p": 0.6,
+      "p_succ": 0.009472656249999998,
+      "F_filt": 0.9896907216494844,
+      "p_formula": 0.00947265625,
+      "F_formula": 0.9896907216494846
+    },
+    {
+      "n": 16,
+      "p": 0.6,
+      "p_succ": 0.0023498535156249996,
+      "F_filt": 0.9974025974025972,
+      "p_formula": 0.002349853515625,
+      "F_formula": 0.9974025974025974
+    }
+  ],
+  "pending": [
+    "Full-rank and threshold mixed-state optimization (Secs. VI–VII)",
+    "General optimized teleportation identity beyond isotropic channels"
+  ],
+  "isotropic_channel_max_diff": 2.220446049250313e-16,
   "isotropic_rows": [
     {
       "d": 2,
       "F": 0.1,
-      "f_pred": 0.39999999999999997,
-      "f_sim": 0.3999999999999999,
-      "diff": 5.551115123125783e-17
+      "f_pred": 0.4000000000000001,
+      "f_sim": 0.4000000000000001,
+      "diff": 0.0
     },
     {
       "d": 2,
@@ -19,22 +63,22 @@
     {
       "d": 2,
       "F": 0.5,
-      "f_pred": 0.6666666666666666,
+      "f_pred": 0.6666666666666665,
       "f_sim": 0.6666666666666665,
-      "diff": 1.1102230246251565e-16
+      "diff": 0.0
     },
     {
       "d": 2,
       "F": 0.8,
-      "f_pred": 0.8666666666666667,
-      "f_sim": 0.8666666666666668,
-      "diff": 1.1102230246251565e-16
+      "f_pred": 0.8666666666666666,
+      "f_sim": 0.8666666666666666,
+      "diff": 0.0
     },
     {
       "d": 2,
       "F": 1.0,
-      "f_pred": 1.0,
-      "f_sim": 1.0,
+      "f_pred": 0.9999999999999997,
+      "f_sim": 0.9999999999999997,
       "diff": 0.0
     },
     {
@@ -47,30 +91,30 @@
     {
       "d": 3,
       "F": 0.25,
-      "f_pred": 0.4375,
+      "f_pred": 0.4375000000000001,
       "f_sim": 0.4375,
-      "diff": 0.0
+      "diff": 1.1102230246251565e-16
     },
     {
       "d": 3,
       "F": 0.5,
-      "f_pred": 0.625,
+      "f_pred": 0.6250000000000002,
       "f_sim": 0.625,
-      "diff": 0.0
+      "diff": 2.220446049250313e-16
     },
     {
       "d": 3,
       "F": 0.8,
-      "f_pred": 0.8500000000000001,
-      "f_sim": 0.8500000000000001,
-      "diff": 0.0
+      "f_pred": 0.8500000000000004,
+      "f_sim": 0.8500000000000003,
+      "diff": 1.1102230246251565e-16
     },
     {
       "d": 3,
       "F": 1.0,
-      "f_pred": 1.0,
-      "f_sim": 1.0,
-      "diff": 0.0
+      "f_pred": 1.0000000000000004,
+      "f_sim": 1.0000000000000002,
+      "diff": 2.220446049250313e-16
     }
   ],
   "classical_teleportation_fidelity": {
@@ -82,23 +126,29 @@
     {
       "b": 0.2,
       "min_PT_eig": -1.4919846078385144e-17,
-      "F_max": 0.4583333333333333,
-      "f_max": 0.6388888888888888,
-      "classical_f": 0.6666666666666666
+      "embedded_bell_overlap": 0.16666666666666663,
+      "F_max": 0.4999999999999999,
+      "f_max": 0.6666666666666666,
+      "classical_f": 0.6666666666666666,
+      "values_are_upper_bounds": true
     },
     {
       "b": 0.5,
       "min_PT_eig": -2.6892515447535288e-18,
-      "F_max": 0.4861111111111111,
-      "f_max": 0.6574074074074074,
-      "classical_f": 0.6666666666666666
+      "embedded_bell_overlap": 0.22222222222222218,
+      "F_max": 0.4999999999999999,
+      "f_max": 0.6666666666666666,
+      "classical_f": 0.6666666666666666,
+      "values_are_upper_bounds": true
     },
     {
       "b": 0.8,
       "min_PT_eig": -2.651689964566172e-17,
-      "F_max": 0.4962121212121212,
-      "f_max": 0.6641414141414141,
-      "classical_f": 0.6666666666666666
+      "embedded_bell_overlap": 0.24242424242424235,
+      "F_max": 0.4999999999999999,
+      "f_max": 0.6666666666666666,
+      "classical_f": 0.6666666666666666,
+      "values_are_upper_bounds": true
     }
   ],
   "conclusive_filter": [
@@ -115,16 +165,16 @@
       "p_succ": 0.3077999999999999,
       "p_formula": 0.3077999999999999,
       "f_std": 0.928200603279107,
-      "F_filt": 1.0000000000000002,
-      "f_filt": 1.0000000000000002
+      "F_filt": 0.9999999999999998,
+      "f_filt": 0.9999999999999999
     },
     {
       "a": 0.8,
-      "p_succ": 0.4607999999999998,
+      "p_succ": 0.4607999999999999,
       "p_formula": 0.46079999999999993,
       "f_std": 0.9866666666666666,
-      "F_filt": 1.0000000000000004,
-      "f_filt": 1.0000000000000002
+      "F_filt": 0.9999999999999997,
+      "f_filt": 0.9999999999999997
     },
     {
       "a": 0.7071067811865475,
@@ -135,5 +185,5 @@
       "f_filt": 0.9999999999999999
     }
   ],
-  "note": "For 2x4 bound entangled states rho_b, F_max is measured relative to a 2x2 maximally entangled state (d=2), giving F_max <= 1/2 and f_max <= 2/3 = f_cl(2)."
+  "note": "PPT F_max and f_max are theoretical upper bounds for a qubit output. The embedded Bell overlap is a direct measurement."
 }

@@ -1,25 +1,30 @@
 # Simon 连续变量 Peres–Horodecki 判据：相空间镜像反射与不变量条件对照
 
-**完整复现。** 2026 年 12 月 20 日计为第 32 篇完整复现。在 $[x,p]=i$（真空方差 $1/2$）单位制下复算式 (14)/(34) 的可分协方差矩阵不变量条件、标准形不等式 $4(ab-c_1^2)(ab-c_2^2)\ge(a^2+b^2)+2|c_1c_2|-1/4$ 以及对易算符 $\hat X,\hat Y$ 总方差下界 $4$；在 500 组随机物理双模高斯态上与部分转置最小辛本征值判据逐点对照，判定完全一致。
+**完整复现**　500 个物理样本中 215 个纠缠，式 (34) 与部分转置谱分歧 0。另有 300 个物理可分样本和 100 组标准形检查。可分组方差和最小 5.29819，高于下界 4。
 
-R. Simon，[Peres-Horodecki separability criterion for continuous variable systems](https://doi.org/10.1103/PhysRevLett.84.2726)，Phys. Rev. Lett. 84, 2726 (2000)。依据 [arXiv:quant-ph/9909044v1 全文](https://arxiv.org/abs/quant-ph/9909044) 中的式 (10)–(19)、(28)、(34) 与定理复算。
+随机测试只覆盖所列样本，真空方差为 1/2。充分性结论限于两模高斯态。
 
-![Simon 不变量判据与 PPT 辛本征值散点对照及对易算符总方差下界](results/simon-peres-horodecki-cv-20261220/comparison.png)
+## 原文和比较范围
 
-## 判据等价性与下界核对
+[Peres-Horodecki separability criterion for continuous variable systems](https://arxiv.org/abs/quant-ph/9909044)，Physical Review Letters 84, 2726 (2000)，arXiv:quant-ph/9909044v1。式 (10)–(19)、(28)、(34)、定理与引理。
 
-| 项目 | 原文 | 本次复算 | 结果 |
-|---|---|---|---|
-| Simon 不变量条件 vs PPT | 高斯态可分 $\iff$ 部分转置后满足测不准关系（$\tilde\nu_{\min}\ge1/2$） | 500 组随机物理双模态（含 20 组非局域分束器+压缩纠缠态）判定 100% 一致 | 通过 |
-| 标准形条件 | $4(ab-c_1^2)(ab-c_2^2)\ge(a^2+b^2)+2\|c_1c_2\|-1/4$ | 100 组标准形矩阵与式 (34) 不变量形式完全等价 | 通过 |
-| $\det C\ge0$ 引理 | $\det C\ge0$ 的双模高斯态必可分 | 300 组可分态最小总方差 $5.4176\ge4$ | 通过 |
-| 对易算符 $\hat X=\hat x_1+\hat p_1+\hat x_2+\hat p_2,\hat Y=\hat x_1-\hat p_1-\hat x_2+\hat p_2$ | $[\hat X,\hat Y]=0$，可分态总方差 $\ge4$ | 对易子为 $0$；TMSV 在 $r=0$ 时取等号 $4.0000$，$r>0$ 时 $>4$ | 通过 |
+原文目标包括 CV Peres-Horodecki 判据的高斯态必要性充分性、标准形与对易算符下界。
+
+双模协方差物理性、标准形与 Simon 判据。按脚本所列种子和样本数计算，未按结果筛选。无模型训练。对照条件和容差沿用[原协议](results/simon-peres-horodecki-cv-20261220/protocol.md)。
+
+从物理协方差构造样本，再比较原不等式与最小部分转置辛值。可分组另由物理局域态加经典相关构造，避免把不满足不确定关系的矩阵当成反例。
+
+[本次图](results/simon-peres-horodecki-cv-20261220/comparison.png) · [逐项数据](results/simon-peres-horodecki-cv-20261220/comparison.csv) · [计算结果](results/simon-peres-horodecki-cv-20261220/metrics.json) · [运行记录](results/simon-peres-horodecki-cv-20261220/run.json)
 
 ## 复跑
 
-在 `research/quantum-paper-lab/directions/control` 下使用 Python 3.11.15：
+在 `directions/control` 下使用 Python 3.11.15、NumPy 1.26.4, SciPy 1.12.0, Matplotlib 3.7.2。运行[脚本](scripts/simon_peres_horodecki_cv.py)及[测试](tests/test_simon_peres_horodecki_cv.py)。
 
-```sh
-.venv/bin/python -B scripts/simon_peres_horodecki_cv.py --output results/simon-peres-horodecki-cv-20261220/metrics.json --plot
-.venv/bin/python -B -m unittest discover -s tests -p "test_simon_peres_horodecki_cv.py"
-```
+~~~sh
+export OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1 MKL_NUM_THREADS=1
+out=$(mktemp -d)
+.venv/bin/python -B scripts/simon_peres_horodecki_cv.py --output "$out/metrics.json" --plot
+.venv/bin/python -B -m unittest discover -s tests -p test_simon_peres_horodecki_cv.py
+~~~
+
+2026-12-20 复核。保留[复核前报告](https://github.com/wq19901103wq/quantum-paper-lab-public/blob/399552cbfe6a79b105366bbad529ff0277e4bfde/research/quantum-paper-lab/directions/control/SIMON_PERES_HORODECKI_CV_COMPARISON.md)与[原始输出](https://github.com/wq19901103wq/quantum-paper-lab-public/blob/399552cbfe6a79b105366bbad529ff0277e4bfde/research/quantum-paper-lab/directions/control/results/simon-peres-horodecki-cv-20261220/metrics.json)用于追溯，旧结论已由本页更新。

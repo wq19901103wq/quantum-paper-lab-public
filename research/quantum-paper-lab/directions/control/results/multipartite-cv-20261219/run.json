@@ -14,7 +14,7 @@
   "paper_reproduced": true,
   "scope": "复算连续变量多部位传态网络的优化保真度公式，对照图 1、2 的 12 条矢量曲线，并核对解析极限、极值与最优增益。",
   "result": "图 1（N 个等压缩态）与图 2（单压缩态）共 12 条曲线、357 个矢量顶点全部吻合，最大绝对差 1.15e-5。r=0 时 F=1/2、无限压缩极限（1 与 1/√2）、最优辅助增益 g^(N) 以及 N=27 出现极值、N=30 极小值跌破 1/2 均复算成立。",
-  "limitations": "无。坐标按 EPS 刻度线标定，差值为 Mathematica EPS 四位小数舍入量级。",
+  "limitations": "复跑读取随结果保存的 reference.csv。重新提取 357 个矢量点需要原始 EPS 源包。",
   "python": "3.11.15",
   "dependencies": "NumPy 1.26.4, SciPy 1.12.0, Matplotlib 3.7.2.",
   "command": [

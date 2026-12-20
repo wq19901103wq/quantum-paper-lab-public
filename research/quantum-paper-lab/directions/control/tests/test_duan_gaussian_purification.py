@@ -24,6 +24,13 @@ class DuanGaussianPurification(unittest.TestCase):
         self.assertLess(float(p1.sum()), float(p0.sum()))
         self.assertAlmostEqual(float(p1[3] / p1[0]), float(p0[3] / p0[0]) * math.exp(-0.12), places=10)
 
+    def test_vacuum_and_loss_at_fixed_j(self):
+        self.assertEqual(dp.tmsv_entropy(0), 0.)
+        j, _, p0, e0 = dp.outcome_dist(0.5, 3)
+        _, _, p1, e1 = dp.outcome_dist(0.5, 3, .04)
+        self.assertEqual(e0[2], e1[2])
+        self.assertLess(float(p1 @ e1 / p1.sum()), float(p0 @ e0))
+
     def test_replay(self):
         with tempfile.TemporaryDirectory() as tmp:
             res = dp.run(Path(tmp) / "metrics.json")

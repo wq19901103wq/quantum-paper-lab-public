@@ -4,17 +4,17 @@
     "direction": "control",
     "environment": ".venv",
     "script": "scripts/adesso_gaussian_ordering.py",
-    "scope": "复算 Gaussian measures of entanglement versus negativities: the ordering of two-mode Gaussian states 的解析模型、数值仿真与主图/主表定量结果。判据见 directions/control/results/adesso-gaussian-ordering-20261220/protocol.md。"
+    "scope": "高斯态最优行列式与排序反转区域"
   },
   "date": "2026-12-20",
   "status": "passed",
   "status_scope": "execution",
   "exit_code": 0,
   "paper_id": "doi:10.1103/PhysRevA.72.032334",
-  "paper_reproduced": true,
-  "scope": "复算 Gaussian measures of entanglement versus negativities: the ordering of two-mode Gaussian states 的解析模型、数值仿真与主图/主表定量结果。判据见 directions/control/results/adesso-gaussian-ordering-20261220/protocol.md。",
-  "result": "完整复现。式 (41) GMEMS 闭式与 Wolf rim 椭圆最小化最大相对差 0；复现图 2（a=5）低 g 排序反转区与边界；200 组随机态满足式 (43) nu_tilde_opt <= nu_tilde，对称纠缠混态取等号。",
-  "limitations": "预印本式 (39) 中/低 g 分支在较大 d 处给出非物理值，GLEMS 采用 Wolf 原文 rim 椭圆最小化；式 (30) 根式仅作用于 m_opt 与 m_opt-1 各自项。",
+  "paper_reproduced": false,
+  "scope": "高斯态最优行列式与排序反转区域",
+  "result": "式 (42) 的大于等于对应排序保持。纠正方向后，图 2 本地网格有 90 个反转点。200 个样本未见式 (43) 违背。",
+  "limitations": "式 (39) 低 g 分支未解，图 3、4 未与原曲线完整对照。",
   "python": "3.11.15",
   "dependencies": "NumPy 1.26.4, SciPy 1.12.0, Matplotlib 3.7.2.",
   "command": [
@@ -38,12 +38,18 @@
   ],
   "reproduction_guide": "ADESSO_GAUSSIAN_ORDERING_COMPARISON.md",
   "sha256": {
-    "scripts/adesso_gaussian_ordering.py": "893d5af0bbdb673ef9adc882f85db015d841f9250920b7adb1095941ca30db2d",
-    "tests/test_adesso_gaussian_ordering.py": "843effb6cc49dae579c7b9e2d5d053e24583162b771b24401133f7dc7140cdbc",
-    "directions/control/results/adesso-gaussian-ordering-20261220/protocol.md": "d4af831d906b553419d3a803274db83e9ca9d50473e98aa8209b9fc6dda2375e",
-    "directions/control/results/adesso-gaussian-ordering-20261220/metrics.json": "4291ede181c7f53958b624d3f26169aa92f8748e357bdb90fd84194825d7e9d8",
-    "directions/control/results/adesso-gaussian-ordering-20261220/comparison.csv": "983fb7c62089026cfe5804771af5bc59bf27785cc4933f257d18a75ca5d60f5d",
-    "directions/control/results/adesso-gaussian-ordering-20261220/comparison.png": "1ca8645ad5fb68a05e520efc1a4528f5f4ee88c175a19cceccf41da1e6695f7c"
+    "scripts/adesso_gaussian_ordering.py": "c4f18dacc8cbb3ab26c215792fe6b7ca5906f8d782d61bcc381d826d4ae4a053",
+    "tests/test_adesso_gaussian_ordering.py": "139ad806ce100bfa1389ef1ab4d328e5926d37eb0be2cac72db1afe699d92fc2",
+    "directions/control/results/adesso-gaussian-ordering-20261220/protocol.md": "c354af3ae06b3583a0000cb53c78745c2ff91a444b8d39356635e1c5776d582b",
+    "directions/control/results/adesso-gaussian-ordering-20261220/metrics.json": "66ffc334eb5dd4c8439c12746bbb43c9e4bb64225dbe3f1b134102894522e32c",
+    "directions/control/results/adesso-gaussian-ordering-20261220/comparison.csv": "928770e2d211115523ba0eeaf4281ee556cfc79aea5763f62b643abce398ad8e",
+    "directions/control/results/adesso-gaussian-ordering-20261220/comparison.png": "122acea3db0d286b0bcf1b5476d3260031aba9a4ca21edeb77dfb9a4494796e8"
   },
-  "result_kind": "simulation"
+  "result_kind": "simulation",
+  "environment_variables": {
+    "OMP_NUM_THREADS": "1",
+    "OPENBLAS_NUM_THREADS": "1",
+    "VECLIB_MAXIMUM_THREADS": "1",
+    "MKL_NUM_THREADS": "1"
+  }
 }

@@ -1,5 +1,6 @@
 {
-  "paper_reproduced": true,
+  "paper_reproduced": false,
+  "local_checks_passed": true,
   "stabilizer_checks": [
     {
       "cluster": "chain_2",
@@ -26,8 +27,16 @@
       "max_stabilizer_error": 0.0
     }
   ],
-  "min_rotation_fidelity": 1.0,
-  "min_hadamard_fidelity": 1.0,
-  "persistency_bell_fidelity": 0.9999999999999999,
-  "note": "Exact statevector simulation of graph-state preparation, X/Y/equatorial measurements, and byproduct operators Eqs. (28)-(31)."
+  "min_rotation_fidelity": 0.9999999999999996,
+  "max_rotation_fidelity": 1.0000000000000009,
+  "min_hadamard_fidelity": 0.9999999999999993,
+  "max_hadamard_fidelity": 1.0000000000000004,
+  "gate_branches_checked": 384,
+  "persistency_bell_fidelity": 1.0,
+  "post_z_concurrence": 1.0,
+  "unchecked": [
+    "Procedure 3 pi/2 phase gate",
+    "minimum local measurements for entanglement persistency"
+  ],
+  "note": "Exact statevector checks of Eqs. (1)-(6), (25)-(31) and of the residual edge after Z_2=+1."
 }

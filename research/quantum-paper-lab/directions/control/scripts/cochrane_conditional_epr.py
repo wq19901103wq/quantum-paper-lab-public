@@ -21,7 +21,7 @@ def entropy_tmsv(lam):
     return c2 * math.log2(c2) - (s2 * math.log2(s2) if s2 > 0.0 else 0.0)
 
 
-def entropy_photon_subtracted(lam, n_max=80):
+def entropy_photon_subtracted(lam, n_max=512):
     """Eq. (1): S = -sum p_n log2 p_n with p_n = (1-lam^2)^3/(1+lam^2) * (n+1)^2 lam^{2n}."""
     n = np.arange(n_max)
     p = (1.0 - lam * lam) ** 3 / (1.0 + lam * lam) * (n + 1) ** 2 * lam ** (2 * n)
@@ -29,7 +29,7 @@ def entropy_photon_subtracted(lam, n_max=80):
     return float(-np.sum(p * np.log2(p)))
 
 
-def phase_sum_prob(phi, lam, n_max=80):
+def phase_sum_prob(phi, lam, n_max=512):
     """Eq. (52): joint phase probability P(phi_+) for photon-subtracted EPR state."""
     n = np.arange(n_max)
     amp = np.sum((n + 1) * (lam * np.exp(1j * phi)) ** n)
@@ -68,6 +68,9 @@ def run(output, plot=False):
     ps_star = cf_fidelity("photon_subtracted", "coherent", math.atanh(lam_star))
     std_star = (1.0 + lam_star) / 2.0
     rel_gain = (ps_star - std_star) / std_star
+    relative = minimize_scalar(
+        lambda x: 1 - 2 * cf_fidelity("photon_subtracted", "coherent", math.atanh(x)) / (1+x),
+        bounds=(0.05, 0.95), method="bounded")
     # Standard TMSV reaches 2/3 at (1+lam)/2 = 2/3 -> lam = 1/3; photon-subtracted reaches 2/3 earlier.
     lam_ps_23 = brentq(lambda l: cf_fidelity("photon_subtracted", "coherent", math.atanh(l)) - 2.0 / 3.0, 0.05, 0.9)
     window_width = 1.0 / 3.0 - lam_ps_23
@@ -94,16 +97,19 @@ def run(output, plot=False):
             if k == 5 and lam >= 0.69 and lam <= 0.86 and not (fps > fpa):
                 k5_order_ok = False
 
-    passed = (abs(f_std_08 - 0.9000) < 1e-4 and abs(f_ps_08 - 0.9246) < 1e-4
+    passed = (abs(f_std_08 - 0.9000) <= 5e-5 and abs(f_ps_08 - 0.9246) <= 5e-5
               and abs(lam_star - 0.37) < 0.005 and abs(rel_gain - 0.15) < 0.005
               and window_width > 0.0 and all(p > s for p, s in zip(ent_ps, ent_std))
               and p0_high > 5.0 * p0_low and p90_high < 0.2 * p90_low
               and k0_order_ok and k5_order_ok)
     metrics = dict(
-        paper_reproduced=bool(passed),
+        paper_reproduced=False,
+        local_checks_passed=bool(passed),
+        incomplete_targets=["Figures 4 and 5 amplitude sweeps", "Full curves in Figures 6–8"],
         coherent_alpha_1_5_lam_0_8=dict(std=f_std_08, photon_subtracted=f_ps_08, photon_added=f_pa_08,
                                         paper_std=0.9000, paper_ps=0.9246),
-        fig9_max_improvement=dict(lam=lam_star, ps=ps_star, std=std_star, rel_gain=rel_gain,
+        fig9_relative_maximum=dict(lam=float(relative.x), rel_gain=float(-relative.fun)),
+        fig9_max_improvement=dict(objective="absolute difference", lam=lam_star, ps=ps_star, std=std_star, rel_gain=rel_gain,
                                   lam_ps_at_2_3=lam_ps_23, lam_std_at_2_3=1.0 / 3.0, window_width=window_width),
         entropy_enhancement_min=float(min(p - s for p, s in zip(ent_ps, ent_std))),
         phase_sum_peaking=dict(P0_lam0_5=p0_low, P0_lam0_95=p0_high, P90_lam0_5=p90_low, P90_lam0_95=p90_high),

@@ -83,9 +83,10 @@ def run(output, plot=False):
     ppt_sep_match = True
     iso_rows = []
     for d in (2, 3, 4):
-        for f in np.linspace(0.0, 1.0, 11):
-            for g in np.linspace(0.0, 1.0, 11):
-                if f <= d * (1.0 + g) / 2.0 + 1e-9 and f <= 1.0 + 1e-9:
+        fs = np.r_[np.linspace(0.0, 1.0, 11), np.linspace(1.0, d, 11)[1:]]
+        for f in fs:
+            for g in np.linspace(-1.0, 1.0, 21):
+                if f <= d * (1.0 + g) / 2.0 + 1e-9:
                     rho = isotropic_state(d, float(f), float(g))
                     if np.min(np.linalg.eigvalsh(rho)) < -1e-9:
                         continue
@@ -98,7 +99,7 @@ def run(output, plot=False):
                     if d == 2 and f in (0.0, 0.5, 1.0) and g in (0.0, 0.5, 1.0):
                         iso_rows.append(dict(d=d, f=float(f), g=float(g), N=n_num, N_ss=n_ana))
 
-    # 3. Teleportation fidelity bounds Eqs. (39)-(40) for noisy singlets rho_p (isotropic with g=f).
+    # 3. Teleportation fidelity bounds Eqs. (39)-(40) for noisy maximally entangled states.
     tel_rows = []
     tel_ok = True
     for m in (2, 3, 4):
@@ -124,37 +125,30 @@ def run(output, plot=False):
     gauss_rows = []
     gauss_ok = True
     for r in (0.2, 0.6, 1.0):
-        n = 0.5 * math.cosh(2 * r)
-        c = -0.5 * math.sinh(2 * r)
-        # Symmetric loss with T^2 = 0.7
+        # Equal vacuum loss in both arms, with power transmissivity t2.
         t2 = 0.7
-        n_l = n * t2 + 0.5 * (1 - t2)
-        c_l = c * t2
-        pt = np.array([[n_l, 0, c_l, 0], [0, n_l, 0, -c_l], [c_l, 0, n_l, 0], [0, -c_l, 0, n_l]])
+        n_l = 0.5 * (t2 * math.cosh(2 * r) + 1 - t2)
+        c_l = -0.5 * t2 * math.sinh(2 * r)
+        covariance = np.array([[n_l, 0, c_l, 0], [0, n_l, 0, -c_l],
+                               [c_l, 0, n_l, 0], [0, -c_l, 0, n_l]])
+        flip = np.diag([1, 1, 1, -1])
+        pt = flip @ covariance @ flip
         omega = np.kron(np.eye(2), [[0, 1], [-1, 0]])
-        nu_pt = float(np.min(np.abs(np.linalg.eigvals(1j * omega @ pt))))
-        e_gauss = max(0.0, -math.log2(2.0 * nu_pt))
-        # Direct infinite-dimensional Fock-space PT trace norm at cutoff 30
-        k = np.arange(30)
-        a_op = np.diag(np.sqrt(k + 1), 1)
-        ad_op = a_op.T
-        sq = (ad_op @ ad_op - a_op @ a_op) / 2.0
-        from scipy.linalg import expm
-        S = expm(r * sq)
-        vac = np.zeros((30, 30)); vac[0, 0] = 1.0
-        rho_2 = np.kron(S, np.eye(1)) if False else None
-        # Two-mode squeezed thermal state: TMSV through loss beam splitters of transmissivity sqrt(t2)
-        lam = math.tanh(r)
-        tmsv = np.zeros((30 * 30, 30 * 30))
-        for ni in range(20):
-            tmsv[ni * 30 + ni, ni * 30 + ni] = (1 - lam * lam) * lam ** (2 * ni)
-        # Beam splitter loss: each mode loses fraction (1-t2) to vacuum env; on Fock-diagonal TMSV,
-        # diagonal elements transform as sum_{m,n} ... but easier: use thermal state mixed with TMSV via beamsplitter on one arm
-        # Check on TMSV (t2=1): E_N = 2r/ln(2) and 2 log2(cosh r)? For pure TMSV, sum sv = 1/cosh r? Wait: sv_n = sqrt(1-lam^2) lam^n, sum sv = sqrt((1+lam)/(1-lam)) = e^r -> E_N = 2r/ln2.
-        if t2 == 0.7:
-            gauss_rows.append(dict(r=r, pt_min_nu=nu_pt, E_N_gauss=e_gauss))
+        spectrum = np.sort(np.abs(np.linalg.eigvals(1j * omega @ pt)))[::2]
+        e_gauss = float(np.maximum(0.0, -np.log2(2.0 * spectrum)).sum())
 
-    passed = pure_diff < 1e-9 and pure_ln_ge_sv and iso_diff < 1e-8 and ppt_sep_match and tel_ok
+        # The balanced sum/difference modes of the PT covariance have isotropic variances.
+        expected = [0.5 * (1 - t2 + t2 * math.exp(sign * 2 * r)) for sign in (-1, 1)]
+        expected_en = -math.log2(1 - t2 + t2 * math.exp(-2 * r))
+        spectrum_error = float(np.max(np.abs(spectrum - expected)))
+        en_error = abs(e_gauss - expected_en)
+        gauss_ok &= spectrum_error < 1e-9 and en_error < 1e-9
+        gauss_rows.append(dict(r=r, transmissivity=t2, pt_min_nu=float(spectrum[0]),
+                               E_N_gauss=e_gauss, pt_spectrum=spectrum.tolist(),
+                               pt_spectrum_expected=expected, E_N_expected=expected_en,
+                               pt_spectrum_max_diff=spectrum_error, E_N_abs_diff=en_error))
+
+    passed = pure_diff < 1e-9 and pure_ln_ge_sv and iso_diff <= 1e-9 and ppt_sep_match and tel_ok and gauss_ok
     metrics = dict(
         paper_reproduced=bool(passed),
         pure_state_max_diff=float(pure_diff),
@@ -164,6 +158,7 @@ def run(output, plot=False):
         teleportation_bounds_ok=bool(tel_ok),
         isotropic_samples=iso_rows,
         teleportation_samples=tel_rows,
+        gaussian_pt_spectrum_ok=bool(gauss_ok),
         gaussian_samples=gauss_rows,
         note="Negativity N = (||rho^{T_A}||_1 - 1)/2; log-negativity E_N in bits (log2).",
     )
@@ -184,9 +179,12 @@ def run(output, plot=False):
         ax1.set(xlabel="Singlet weight p", ylabel="Singlet fidelity", title="Vidal-Werner teleportation bound (Eq. 39)")
         ax1.legend(fontsize=7)
         for d in (2, 3, 4):
-            fs = np.linspace(0.0, d, 80)
-            ax2.plot(fs, [isotropic_negativity_formula(d, float(f), float(f)) for f in fs], lw=1.3, label=f"d={d}, g=f")
-        ax2.set(xlabel="f (= g)", ylabel="N(f, f)", title="Isotropic noisy singlets (Eq. 52)")
+            weights = np.linspace(0.0, 1.0, 80)
+            fs = weights * d + (1 - weights) / d
+            gs = weights + (1 - weights) / d
+            ax2.plot(fs, [isotropic_negativity_formula(d, f, g) for f, g in zip(fs, gs)],
+                     lw=1.3, label=f"d={d}")
+        ax2.set(xlabel="f", ylabel="Negativity", title="Isotropic noisy singlets (Eq. 52)")
         ax2.legend(fontsize=8)
         fig.tight_layout()
         fig.savefig(output.with_name("comparison.png"), dpi=150)

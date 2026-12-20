@@ -1003,7 +1003,7 @@
       "direction": "control",
       "environment": ".deps/bk98",
       "script": "scripts/peters_blocks.py",
-      "scope": "在修订版的两种工况下，对照 12 项能量及存活率、三条高温曲线和六种反馈控制器的能量排名。"
+      "scope": "按原预算重训修订图 4 的高温仿射组，比较全部策略的柱值和高温曲线。"
     },
     {
       "id": "control-peters-energy",
@@ -3262,7 +3262,7 @@
       "direction": "qec",
       "environment": ".venv",
       "script": "scripts/hhpw_protocols.py",
-      "scope": "构造 HHPW 内码并精确枚举九种蒸馏协议的最低重量错误首项系数，模拟 Steane 均匀角度纯态电路。"
+      "scope": "蒸馏内码的低权错误枚举与 Steane 态矢量抽样"
     },
     {
       "id": "qec-lahiri-automorphisms",
@@ -4848,315 +4848,315 @@
       "direction": "control",
       "environment": ".venv",
       "script": "scripts/bose_spin_chain.py",
-      "scope": "复算 Bose 未调制自旋链在 t0∈[0,4000/J] 内的最大传态保真度与共享纠缠，对照图 2 的 79 个柱状值和 320 个曲线顶点，并核对解析极限。"
+      "scope": "单激发谱演化和图 2 矢量坐标"
     },
     {
       "id": "control-adesso-optimal-teleportation",
       "direction": "control",
       "environment": ".venv",
       "script": "scripts/adesso_optimal_teleportation.py",
-      "scope": "复算 Adesso 与 Illuminati 的最优传态保真度公式，对照图 1 主图 6 条曲线、N=3 插图及纠缠形成度与传态纠缠的解析关系。"
+      "scope": "高斯传态最优增益与熵函数"
     },
     {
       "id": "control-sorensen-molmer-gate",
       "direction": "control",
       "environment": ".venv",
       "script": "scripts/sorensen_molmer_gate.py",
-      "scope": "复算 Sørensen 与 Mølmer 的双色场离子纠缠门密度矩阵、快门条件、表 I 门时间与 Lamb-Dicke/加热保真度公式，对照图 5(a) 与图 7 矢量曲线。"
+      "scope": "热运动离子门的密度矩阵、表 I 和 EPS 全曲线"
     },
     {
       "id": "qec-klz-thresholds",
       "direction": "qec",
       "environment": ".venv",
       "script": "scripts/klz_thresholds.py",
-      "scope": "从线路位置计数重算 KLZ 的 17 个最小故障集宏、四类阈值、渐近开销界及表 2 的 9 条共轭恒等式。"
+      "scope": "级联门计数、阈值和表 2 矩阵乘积"
     },
     {
       "id": "control-christandl-perfect-transfer",
       "direction": "control",
       "environment": ".venv",
       "script": "scripts/christandl_perfect_transfer.py",
-      "scope": "精确对角化单激发哈密顿量，核对 Christandl 等关于均匀链、超立方体、工程化链及海森堡补偿磁场的完美传态结论。"
+      "scope": "单激发邻接矩阵演化与解析传输幅度"
     },
     {
       "id": "qec-gkp-codewords",
       "direction": "qec",
       "environment": ".venv",
       "script": "scripts/gkp_codewords.py",
-      "scope": "复算 GKP 有限压缩码字的内禀错误概率、平均光子数、d=18 完美移位纠错子空间与 Wigner 格点符号。"
+      "scope": "有限压缩梳状码字的分峰积分、Wigner 边缘与 18 维移位码"
     },
     {
       "id": "qec-glancy-knill-gkp",
       "direction": "qec",
       "environment": ".venv",
       "script": "scripts/glancy_knill_gkp.py",
-      "scope": "复算 Glancy 与 Knill 的 GKP 误码率、sqrt(pi)/6 反复纠错阈值、式 (24) 无错概率、精确光子数与纠错电路规则。"
+      "scope": "位移分布的二维积分、无错概率求根和交替纠错"
     },
     {
       "id": "control-dellanno-nongaussian-teleportation",
       "direction": "control",
       "environment": ".venv",
       "script": "scripts/dellanno_nongaussian_teleportation.py",
-      "scope": "复算 Dell'Anno 等非高斯资源 CV 传态保真度曲线、资源优劣排序、压缩 Bell 态最优角度与相对高斯资源的提升。"
+      "scope": "非高斯资源特征函数积分与角度优化"
     },
     {
       "id": "control-eisert-nems-entanglement",
       "direction": "control",
       "environment": ".venv",
       "script": "scripts/eisert_nems_entanglement.py",
-      "scope": "复算 Eisert 等机械振子链在非绝热开关下的远端纠缠演化、开关时间依赖与双振子最大纠缠。"
+      "scope": "振子链协方差演化与部分转置"
     },
     {
       "id": "control-parker-cv-entanglement",
       "direction": "control",
       "environment": ".venv",
       "script": "scripts/parker_cv_entanglement.py",
-      "scope": "复算 Parker 等连续变量纠缠量化公式、高斯态交换不增纠缠结论与双模猫态交换纯化。"
+      "scope": "连续变量积分核与猫态交换分支"
     },
     {
       "id": "control-olivares-ips-teleportation",
       "direction": "control",
       "environment": ".venv",
       "script": "scripts/olivares_ips_teleportation.py",
-      "scope": "复算 IPS 条件概率、数差压缩、式 (22) 相干态平均传态保真度、式 (21) Fock 双重级数、图 4 保真度曲线与图 5 改进阈值 $x_{\\rm th}$ 及 $2/3$ 安全窗口。"
+      "scope": "IPS 光子数级数、闭式和阈值"
     },
     {
       "id": "control-cochrane-conditional-epr",
       "direction": "control",
       "environment": ".venv",
       "script": "scripts/cochrane_conditional_epr.py",
-      "scope": "复算相干态平均传态保真度（$\\alpha=\\gamma=1.5,g=1$）、图 9 最大相对提升与 $\\bar F>2/3$ 窗口、图 3 冯·诺依曼熵增强、图 6 相位和概率分布，以及图 7–8 数差-相位和协议在 $\\alpha=3,k=0,5$ 下的保真度排序。"
+      "scope": "条件 EPR 传态的保真度、熵及相位分布"
     },
     {
       "id": "control-duan-gaussian-purification",
       "direction": "control",
       "environment": ".venv",
       "script": "scripts/duan_gaussian_purification.py",
-      "scope": "复算纯态蒸馏概率分布、平均输出纠缠与每对效率、纠缠提升概率、损耗下 $p'_j=p_j e^{-(\\eta_A+\\eta_B)\\tau j}$ 的产率变化，以及式 (9) QND 测量时间窗。"
+      "scope": "总光子数投影、损耗下的产率与 QND 时间窗"
     },
     {
       "id": "control-christandl-arbitrary-transfer",
       "direction": "control",
       "environment": ".venv",
       "script": "scripts/christandl_arbitrary_transfer.py",
-      "scope": "复算式 (27) 均匀链 $N\\ge4$ 不能完美传态的无理性条件、$P_3^{\\times d}$ 在 $t_0=\\pi/\\sqrt2$ 的完美传态与通信距离 $2\\log_3 N$、式 (52)/(54) 经典随机游走平均 hitting time 与量子常数时间的指数分离，以及式 (60) 工程化链在 $t_0=\\pi/2$ 的任意长度完美传态。"
+      "scope": "路径积量子演化、经典到达时间和工程链"
     },
     {
       "id": "control-duan-giedke-inseparability",
       "direction": "control",
       "environment": ".venv",
       "script": "scripts/duan_giedke_inseparability.py",
-      "scope": "复算式 (3) 可分下界、热损耗 TMSV 总方差与式 (20) 临界时间 $t_{\\rm crit}$、大 $\\bar n$ 渐近公式，并与 Simon/PPT 部分转置辛本征值判据在 123 组参数点上对照。"
+      "scope": "双模可分下界、热损耗与 PPT 判据"
     },
     {
       "id": "control-opatrny-photon-subtraction",
       "direction": "control",
       "environment": ".venv",
       "script": "scripts/opatrny_photon_subtraction.py",
-      "scope": "复算式 (34) 条件纠缠态系数与探测概率、图 2 纠缠增量（$q=0.8178$）、图 3/7 奇猫态 $\\alpha=1.5i$ 在 $\\lambda=0.8178$ 下的平均传态保真度与干涉条纹可见度，以及图 4 参数（$n_1=n_2=1, r=0.15$）下的保真度与条件概率。"
+      "scope": "有限反射率减光子与 Fock 空间传态"
     },
     {
       "id": "control-wolf-gaussian-eof",
       "direction": "control",
       "environment": ".venv",
       "script": "scripts/wolf_gaussian_eof.py",
-      "scope": "复算对称双模高斯态 $E_G = H(r_0)$ 闭式与一维 rim 参数化 $\\det(C_q-X)=\\det(X-C_p^{-1})=0$ 全局极小化的等价性（60 组随机物理态）、对称态可加性、图 2–3 损耗光纤对称/非对称传输对比（$r=1, \\tau=0,1$）及图 4 纠缠随初始压缩饱和。"
+      "scope": "双模高斯形成纠缠与纯态可加性"
     },
     {
       "id": "control-adesso-multipartite-cv",
       "direction": "control",
       "environment": ".venv",
       "script": "scripts/adesso_multipartite_cv_entanglement.py",
-      "scope": "复算式 (1)–(4) 全对称 GHZ 协方差矩阵、$1\\times K$ 对数负性层级 $E_{\\mathcal N}^{1\\times K}\\ge E_{\\mathcal N}^{1\\times(K-1)}$（$N=3..9$ 直接矩阵辛谱核对）、$1\\times N$ 与 $N$ 无关、无穷压缩极限式（不超过 $\\ln\\sqrt5\\simeq0.8047$）及图 2（$b=1.5$）随模数标度。"
+      "scope": "多模纯高斯态的约化协方差与纠缠层级"
     },
     {
       "id": "control-simon-peres-horodecki-cv",
       "direction": "control",
       "environment": ".venv",
       "script": "scripts/simon_peres_horodecki_cv.py",
-      "scope": "复算式 (14)/(34) 可分态协方差矩阵不变量判据、标准形 $4(ab-c_1^2)(ab-c_2^2)\\ge(a^2+b^2)+2|c_1c_2|-1/4$、对易算符 $\\hat X,\\hat Y$ 总方差下界 4，以及 $\\det C\\ge0$ 可分引理；在 500 组随机物理双模协方差矩阵上与 PPT 最小辛本征值判据逐点对照。"
+      "scope": "双模协方差物理性、标准形与 Simon 判据"
     },
     {
       "id": "control-vidal-werner-negativity",
       "direction": "control",
       "environment": ".venv",
       "script": "scripts/vidal_werner_negativity.py",
-      "scope": "复算纯态 Schmidt 公式 (48)、$U\\otimes U$ 对称同向/Werner 态（$d=2,3,4$）部分转置谱与可分=PPT 性质、传态单态距离/信道保真度上界式 (39)–(40) 及高斯态 PT 辛谱公式 (57)。"
+      "scope": "纯态、同向态和高斯态部分转置谱"
     },
     {
       "id": "control-osborne-nielsen-ising",
       "direction": "control",
       "environment": ".venv",
       "script": "scripts/osborne_nielsen_ising_entanglement.py",
-      "scope": "复算式 (20)–(26)、(33)–(35)：基态单点纠缠熵在临界点 $\\lambda_c=1$ 取最大值 $h_2(1/2+1/\\pi)$、最近邻（NN）与次近邻（NNN）基态并发度峰值位置，以及有限温热纠缠消失临界温度 $T_c(\\lambda)$。"
+      "scope": "横场 Ising 基态熵与两点并发度"
     },
     {
       "id": "control-wootters-eof",
       "direction": "control",
       "environment": ".venv",
       "script": "scripts/wootters_entanglement_of_formation.py",
-      "scope": "复算式 (7)–(10) 纯态/混态并发度与形成纠缠闭式 $E(\\rho)=\\mathcal E(C(\\rho))$，在 12 组随机秩 1–4 双比特混态上检验 360 个随机纯态分解均满足凸顶下界（式 21），并以数值优化验证平均纠缠收敛于闭式。"
+      "scope": "两比特形成纠缠闭式与凸顶数值优化"
     },
     {
       "id": "control-duer-vidal-cirac-ghz-w",
       "direction": "control",
       "environment": ".venv",
       "script": "scripts/duer_vidal_cirac_ghz_w.py",
-      "scope": "复算式 (1)–(2)、(15)、(26)、(34)–(37)、(41)–(45)：GHZ 与 W 态的 3-tangle（$\\tau=1$ vs $0$）、约化双比特态并发度（$0$ vs $2/3$）、随机 GHZ 类与 W 类态的 SLOCC 标准形转换，以及 $W_N$ 态抗粒子丢失标度 $C_{\\kappa\\mu}=2/N$、$\\overline{C^2}=4/N^2$。"
+      "scope": "三比特局域可逆变换、三缠结与约化态"
     },
     {
       "id": "control-raussendorf-cluster-qc",
       "direction": "control",
       "environment": ".venv",
       "script": "scripts/raussendorf_cluster_qc.py",
-      "scope": "复算式 (1)–(6) 簇态稳定子方程（1D 链与 2D 网格）、式 (25)–(31) 五比特链任意 $SU(2)$ 旋转与 Hadamard 门测量序列及随机副产物算符修正，以及簇态抗丢失持久性（persistency）。"
+      "scope": "簇态稳定子与条件测量分支"
     },
     {
       "id": "qec-dennis-topological-memory",
       "direction": "qec",
       "environment": ".venv",
       "script": "scripts/dennis_topological_memory.py",
-      "scope": "核对式 (4)–(5) 环面/平面码参数（$n=2L^2,k=2,d=L$ 与 $n=L^2+(L-1)^2,k=1,d=L$）及稳定子对易性；在 $L=3$ 环面码上穷举全部 $2^{18}=262144$ 个错误模式，比较最小重量解码与最优（最大似然同调类）解码成功率；核对完美 syndrome 下独立 $X/Z$ 噪声散列界 $h_2(p_c)=1/2$。"
+      "scope": "环面综合征分组、相对闭链与最轻解码"
     },
     {
       "id": "control-hofmann-transfer-operator",
       "direction": "control",
       "environment": ".venv",
       "script": "scripts/hofmann_transfer_operator.py",
-      "scope": "复算式 (7) Fock 基转移算符、式 (13) 相干态积分表示（64x64 Gauss–Hermite 积分对照）、式 (18) 八端口零差有效测量基，以及式 (10) 相干态平均保真度与测量信息（$\\beta$ 的经典 Fisher 信息）随压缩参数 $q$ 的消长。"
+      "scope": "Fock 展开、相干态求积和八端口测量"
     },
     {
       "id": "control-browne-gaussification",
       "direction": "control",
       "environment": ".venv",
       "script": "scripts/browne_gaussification.py",
-      "scope": "复算初态 $|0,0\\rangle+\\lambda|1,1\\rangle$ 在迭代 $i=1,2,3$ 步后的总成功概率与对目标双模压缩真空（$q=\\lambda$）的保真度（图 2–3）、比值 $\\alpha_{1,1}/\\alpha_{0,0}=\\lambda$ 不变性与向 $\\lambda^n$ 的收敛（式 12–18），以及一般二维初态一步消去奇次项并收敛于 $\\hat Q(\\Gamma)|0,0\\rangle$（式 23、40）。"
+      "scope": "真空投影与 Schmidt 系数迭代"
     },
     {
       "id": "control-fiurasek-gaussian-cp-maps",
       "direction": "control",
       "environment": ".venv",
       "script": "scripts/fiurasek_gaussian_cp_maps.py",
-      "scope": "复算式 (7) 输出协方差矩阵（与 Wigner 精度矩阵直接积分对照）、式 (8) 条件位移矢量的统计协方差，以及式 (11)–(13) 双拷贝最优高斯蒸馏协议（本地辛变换 + 单模真空投影）不能增加对数负性。"
+      "scope": "高斯映射的 Schur 补与独立双拷贝"
     },
     {
       "id": "control-kitaev-majorana-wire",
       "direction": "control",
       "environment": ".venv",
       "script": "scripts/kitaev_majorana_wire.py",
-      "scope": "复算平庸相（$2|w|<|\\mu|$，Majorana 数 $+1$）与拓扑相（$2w>|\\mu|,\\Delta\\ne0$，Majorana 数 $-1$）的能隙与端点零模；验证式 (14) 零模波函数 $x_\\pm^j-x_-^j$ 与数值本征矢的重叠，以及式 (15) 有限链基态劈裂随链长 $L$ 的指数衰减长度 $l_0$；核对 $w=\\Delta>0,\\mu=0$ 特殊点的精确零模。"
+      "scope": "Majorana 链的体谱、边缘波形和劈裂"
     },
     {
       "id": "control-volya-zelevinsky-superradiance",
       "direction": "control",
       "environment": ".venv",
       "script": "scripts/volya_zelevinsky_superradiance.py",
-      "scope": "复算双自旋模型在 $\\gamma=2\\alpha$ 处的 Exceptional Point：弱衰减下两宽度相等、强衰减下实部兼并且宽度分离为 $\\Gamma_+\\to\\gamma,\\Gamma_-\\to0$；并在 70 维多体模型上核对宽度求和定则 $\\sum_j\\Gamma_j=35\\gamma$（式 19）与强衰减下的快/慢态分离（式 22）。"
+      "scope": "双自旋宽度分离与多体迹求和"
     },
     {
       "id": "control-dur-quantum-repeaters",
       "direction": "control",
       "environment": ".venv",
       "script": "scripts/dur_quantum_repeaters.py",
-      "scope": "复算 Quantum repeaters based on entanglement purification 的解析模型、数值仿真与主图/主表定量结果。判据见 directions/control/results/dur-quantum-repeaters-20261220/protocol.md。"
+      "scope": "密度矩阵纯化、交换与嵌套中继资源"
     },
     {
       "id": "control-murao-multiparticle-purification",
       "direction": "control",
       "environment": ".venv",
       "script": "scripts/murao_multiparticle_purification.py",
-      "scope": "复算 Multi-Particle Entanglement Purification Protocols 的解析模型、数值仿真与主图/主表定量结果。判据见 directions/control/results/murao-multiparticle-purification-20261220/protocol.md。"
+      "scope": "P1、P2 投影、Werner 约化与两体路线产率"
     },
     {
       "id": "control-vedral-plenio-relative-entropy",
       "direction": "control",
       "environment": ".venv",
       "script": "scripts/vedral_plenio_relative_entropy.py",
-      "scope": "复算 Entanglement Measures and Purification Procedures 的解析模型、数值仿真与主图/主表定量结果。判据见 directions/control/results/vedral-plenio-relative-entropy-20261220/protocol.md。"
+      "scope": "相对熵的实 X 态约束优化与 Werner 曲线"
     },
     {
       "id": "control-ralph-unconditional-dense-coding",
       "direction": "control",
       "environment": ".venv",
       "script": "scripts/ralph_unconditional_dense_coding.py",
-      "scope": "复算 Unconditional Continuous Variable Dense Coding 的解析模型、数值仿真与主图/主表定量结果。判据见 directions/control/results/ralph-unconditional-dense-coding-20261220/protocol.md。"
+      "scope": "五种容量的交点与压缩阈值"
     },
     {
       "id": "qec-gutierrez-pseudo-thresholds",
       "direction": "qec",
       "environment": ".venv",
       "script": "scripts/gutierrez_pseudo_thresholds.py",
-      "scope": "复算 Errors and pseudo-thresholds for incoherent and coherent noise 的解析模型、数值仿真与主图/主表定量结果。判据见 directions/qec/results/gutierrez-pseudo-thresholds-20261220/protocol.md。"
+      "scope": "物理噪声信道与 Steane 码逻辑误差"
     },
     {
       "id": "control-cirac-distributed-qc",
       "direction": "control",
       "environment": ".venv",
       "script": "scripts/cirac_distributed_qc.py",
-      "scope": "复算 Distributed Quantum Computation over Noisy Channels 的解析模型、数值仿真与主图/主表定量结果。判据见 directions/control/results/cirac-distributed-qc-20261220/protocol.md。"
+      "scope": "分布式计算成本交点和退相位算例"
     },
     {
       "id": "control-macchiavello-qpa-convergence",
       "direction": "control",
       "environment": ".venv",
       "script": "scripts/macchiavello_qpa_convergence.py",
-      "scope": "复算 On the analytical convergence of the QPA procedure 的解析模型、数值仿真与主图/主表定量结果。判据见 directions/control/results/macchiavello-qpa-convergence-20261220/protocol.md。"
+      "scope": "QPA 映射、区域内单调性与边界"
     },
     {
       "id": "control-asenjo-quasi-1d-green",
       "direction": "control",
       "environment": ".venv",
       "script": "scripts/asenjo_quasi_1d_green.py",
-      "scope": "复算 Atom-light interactions in quasi-1D nanostructures: a Green's function perspective 的解析模型、数值仿真与主图/主表定量结果。判据见 directions/control/results/asenjo-quasi-1d-green-20261220/protocol.md。"
+      "scope": "准一维格林函数、集体模与透射谱"
     },
     {
       "id": "control-douglas-photonic-crystal",
       "direction": "control",
       "environment": ".venv",
       "script": "scripts/douglas_photonic_crystal.py",
-      "scope": "复算 Quantum many-body models with cold atoms coupled to photonic crystals 的解析模型、数值仿真与主图/主表定量结果。判据见 directions/control/results/douglas-photonic-crystal-20261220/protocol.md。"
+      "scope": "带隙束缚态求根与动量积分"
     },
     {
       "id": "control-adesso-gaussian-ordering",
       "direction": "control",
       "environment": ".venv",
       "script": "scripts/adesso_gaussian_ordering.py",
-      "scope": "复算 Gaussian measures of entanglement versus negativities: the ordering of two-mode Gaussian states 的解析模型、数值仿真与主图/主表定量结果。判据见 directions/control/results/adesso-gaussian-ordering-20261220/protocol.md。"
+      "scope": "高斯态最优行列式与排序反转区域"
     },
     {
       "id": "control-adesso-extremal-entanglement",
       "direction": "control",
       "environment": ".venv",
       "script": "scripts/adesso_extremal_entanglement.py",
-      "scope": "复算 Extremal entanglement and mixedness in continuous variable systems 的解析模型、数值仿真与主图/主表定量结果。判据见 directions/control/results/adesso-extremal-entanglement-20261220/protocol.md。"
+      "scope": "极值高斯态的纯度分区与对数负性"
     },
     {
       "id": "control-cavalcanti-steering-criteria",
       "direction": "control",
       "environment": ".venv",
       "script": "scripts/cavalcanti_steering_criteria.py",
-      "scope": "复算 Experimental criteria for steering and the Einstein-Podolsky-Rosen paradox 的解析模型、数值仿真与主图/主表定量结果。判据见 directions/control/results/cavalcanti-steering-criteria-20261220/protocol.md。"
+      "scope": "EPR 导引的协方差边界和 Werner 阈值"
     },
     {
       "id": "control-horodecki-teleportation-singlet-fraction",
       "direction": "control",
       "environment": ".venv",
       "script": "scripts/horodecki_teleportation_singlet_fraction.py",
-      "scope": "复算 General teleportation channel, singlet fraction, and quasidistillation 的解析模型、数值仿真与主图/主表定量结果。判据见 directions/control/results/horodecki-teleportation-singlet-fraction-20261220/protocol.md。"
+      "scope": "同向信道、滤波与混态准蒸馏"
     },
     {
       "id": "control-verstraete-four-qubit-slocc",
       "direction": "control",
       "environment": ".venv",
       "script": "scripts/verstraete_four_qubit_slocc.py",
-      "scope": "复算 Four qubits can be entangled in nine different ways 的解析模型、数值仿真与主图/主表定量结果。判据见 directions/control/results/verstraete-four-qubit-slocc-20261220/protocol.md。"
+      "scope": "四比特轨道的谱不变量与约化三缠结"
     },
     {
       "id": "qec-lewenstein-entanglement-witnesses",
       "direction": "qec",
       "environment": ".venv",
       "script": "scripts/lewenstein_entanglement_witnesses.py",
-      "scope": "复算 Optimization of entanglement witnesses 的解析模型、数值仿真与主图/主表定量结果。判据见 directions/qec/results/lewenstein-entanglement-witnesses-20261220/protocol.md。"
+      "scope": "PPT 边沿态与引理 6 的首步见证"
     }
   ]
 }

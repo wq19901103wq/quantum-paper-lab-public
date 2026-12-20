@@ -4,17 +4,17 @@
     "direction": "control",
     "environment": ".venv",
     "script": "scripts/browne_gaussification.py",
-    "scope": "复算初态 $|0,0\\rangle+\\lambda|1,1\\rangle$ 在迭代 $i=1,2,3$ 步后的总成功概率与对目标双模压缩真空（$q=\\lambda$）的保真度（图 2–3）、比值 $\\alpha_{1,1}/\\alpha_{0,0}=\\lambda$ 不变性与向 $\\lambda^n$ 的收敛（式 12–18），以及一般二维初态一步消去奇次项并收敛于 $\\hat Q(\\Gamma)|0,0\\rangle$（式 23、40）。"
+    "scope": "真空投影与 Schmidt 系数迭代"
   },
   "date": "2026-12-20",
   "status": "passed",
   "status_scope": "execution",
   "exit_code": 0,
   "paper_id": "doi:10.1103/PhysRevA.67.062320",
-  "paper_reproduced": true,
-  "scope": "复算初态 $|0,0\\rangle+\\lambda|1,1\\rangle$ 在迭代 $i=1,2,3$ 步后的总成功概率与对目标双模压缩真空（$q=\\lambda$）的保真度（图 2–3）、比值 $\\alpha_{1,1}/\\alpha_{0,0}=\\lambda$ 不变性与向 $\\lambda^n$ 的收敛（式 12–18），以及一般二维初态一步消去奇次项并收敛于 $\\hat Q(\\Gamma)|0,0\\rangle$（式 23、40）。",
-  "result": "完整复现。lambda=0.5 时 i=1,2,3 成功概率为 0.8100/0.6510/0.5127（原文 >0.5），保真度为 0.9728/0.9893/0.9963；lambda=0.2/0.5/0.8 经 16 步后系数与 lambda^n 最大差 <=7.4e-5；一般二维态奇次项一步归零，15 步后与 Q(Gamma) 差 1.15e-5。",
-  "limitations": "Schmidt 截断 n_max=40，二维网格 7x7；递推收敛为高阶误差按 2^{-(m+n)/2} 衰减。",
+  "paper_reproduced": false,
+  "scope": "真空投影与 Schmidt 系数迭代",
+  "result": "λ=0.5 时第三轮条件概率累乘为 0.512707，保真度 0.996261。",
+  "limitations": "该例对应 v5 的文字。登记 v1 图 2、3 举 λ=0.2，图 4 的三轮纠缠增益和最优点未完成。v5 图 4 的完整蒸馏流程也未覆盖。",
   "python": "3.11.15",
   "dependencies": "NumPy 1.26.4, SciPy 1.12.0, Matplotlib 3.7.2.",
   "command": [
@@ -38,12 +38,18 @@
   ],
   "reproduction_guide": "BROWNE_GAUSSIFICATION_COMPARISON.md",
   "sha256": {
-    "scripts/browne_gaussification.py": "e0c1a6388dc6d86f2a4092128dff1cf01b3d3fb8162ce7590f998dba4d38cd51",
-    "tests/test_browne_gaussification.py": "72762618e8e5abd6afde9b0aa15c9b48e94d524bc9da22b03feb9c2c18e19908",
+    "scripts/browne_gaussification.py": "d71164c743b43d3465b769f34ecaf0363a8d00dd39beb7378ebc27458e97a022",
+    "tests/test_browne_gaussification.py": "e38cc82627d2b6cf262e1242537004868c8a9b0103c967b0d62b72aa953ca2a2",
     "results/browne-gaussification-20261220/protocol.md": "e34c16f2eff65a825a9ddfa5165095be785b6173268846d1db33aca228917fd1",
-    "results/browne-gaussification-20261220/metrics.json": "1a892c91ba276d817ac50585371c87d455203418062005f8f03e19fdf05f56ae",
+    "results/browne-gaussification-20261220/metrics.json": "3ded36784a3ab9d6b7bbab16e7b762abbcff366ac5506d68da02ca58956911f1",
     "results/browne-gaussification-20261220/comparison.csv": "7720e389f8881476bb07f91870b1b02b0c13cb55df0199c53044c463e1aaf0d3",
     "results/browne-gaussification-20261220/comparison.png": "af0dd551d042fdce2279c25b810e4ef37d586238bb452d11eb474436c97c44fe"
   },
-  "result_kind": "simulation"
+  "result_kind": "simulation",
+  "environment_variables": {
+    "OMP_NUM_THREADS": "1",
+    "OPENBLAS_NUM_THREADS": "1",
+    "VECLIB_MAXIMUM_THREADS": "1",
+    "MKL_NUM_THREADS": "1"
+  }
 }

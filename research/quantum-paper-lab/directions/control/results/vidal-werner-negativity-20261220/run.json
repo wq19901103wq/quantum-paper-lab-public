@@ -4,7 +4,7 @@
     "direction": "control",
     "environment": ".venv",
     "script": "scripts/vidal_werner_negativity.py",
-    "scope": "复算纯态 Schmidt 公式 (48)、$U\\otimes U$ 对称同向/Werner 态（$d=2,3,4$）部分转置谱与可分=PPT 性质、传态单态距离/信道保真度上界式 (39)–(40) 及高斯态 PT 辛谱公式 (57)。"
+    "scope": "纯态、同向态和高斯态部分转置谱"
   },
   "date": "2026-12-20",
   "status": "passed",
@@ -12,9 +12,9 @@
   "exit_code": 0,
   "paper_id": "doi:10.1103/PhysRevA.65.032314",
   "paper_reproduced": true,
-  "scope": "复算纯态 Schmidt 公式 (48)、$U\\otimes U$ 对称同向/Werner 态（$d=2,3,4$）部分转置谱与可分=PPT 性质、传态单态距离/信道保真度上界式 (39)–(40) 及高斯态 PT 辛谱公式 (57)。",
-  "result": "完整复现。30 组随机纯态负性与 Schmidt 公式最大差 1e-15；d=2,3,4 同向/Werner 态负性与部分转置谱差 <=1.2e-16 且可分集与 PPT 集一致；m=2,3,4 噪声单态传态保真度上界全部成立；高斯态 PT 辛谱公式一致。",
-  "limitations": "有限维精确对角化与高斯态解析式；未做大规模 LOCC 蒸馏协议优化。",
+  "scope": "纯态、同向态和高斯态部分转置谱",
+  "result": "纯态与同向态负性公式最大误差分别为 1.00×10⁻¹⁵、6.67×10⁻¹⁶。传态上界成立。r=0.6、透射率 0.7 时对数负性 0.969068 bit，符合解析值。",
+  "limitations": "高斯算例使用部分转置后的谱。同向态的 PPT 与可分等价不外推至任意混态。",
   "python": "3.11.15",
   "dependencies": "NumPy 1.26.4, SciPy 1.12.0, Matplotlib 3.7.2.",
   "command": [
@@ -38,12 +38,18 @@
   ],
   "reproduction_guide": "VIDAL_WERNER_NEGATIVITY_COMPARISON.md",
   "sha256": {
-    "scripts/vidal_werner_negativity.py": "993683084209e0dfd2d61a9fe393309f36373a530b13e0ad74a5a25e5a5e2acf",
-    "tests/test_vidal_werner_negativity.py": "daa1a1577b25b5c750b9b9cf3d85e8d6e622da84560c435dd5f3c7ed7f986248",
-    "results/vidal-werner-negativity-20261220/protocol.md": "a0484e7046eca3d5b44dc4a8db93017d86fab01b92fe9bab608018371d62f681",
-    "results/vidal-werner-negativity-20261220/metrics.json": "037a8ab76d3986884593928b68f85ae6bd4e20cd451219a26e3a1911b305d9c9",
+    "scripts/vidal_werner_negativity.py": "513561daa4a74f832ecabe2760f02279a9d010c2539fd70e631cc5bbcf937c96",
+    "tests/test_vidal_werner_negativity.py": "d75df55270deb2761c7bc11abb9a463ad727b3f00a652b9eb59b175193e48a2a",
+    "results/vidal-werner-negativity-20261220/protocol.md": "09fc52b82822ac37772974224ae4dbe5acd9aad90b664fd67085a1b12119a7f4",
+    "results/vidal-werner-negativity-20261220/metrics.json": "435fb9525fb6335f283817efec2c3f035b77ba0e6233bb9b4d8f1a4fc16cca3d",
     "results/vidal-werner-negativity-20261220/comparison.csv": "739a1dd69d40d5b323c11c1fc43a64549d1e1e189e143f8d77d9bc98e3478c13",
-    "results/vidal-werner-negativity-20261220/comparison.png": "e756d2d82fa5d7170896e11f91fd174a9365cb918e49b84af8645bbda9f603be"
+    "results/vidal-werner-negativity-20261220/comparison.png": "9592a54afb2ac4edf954b05b32cb8a2d74506bc4651679398d63054f884462e6"
   },
-  "result_kind": "simulation"
+  "result_kind": "simulation",
+  "environment_variables": {
+    "OMP_NUM_THREADS": "1",
+    "OPENBLAS_NUM_THREADS": "1",
+    "VECLIB_MAXIMUM_THREADS": "1",
+    "MKL_NUM_THREADS": "1"
+  }
 }

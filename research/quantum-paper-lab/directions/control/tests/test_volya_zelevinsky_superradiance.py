@@ -18,7 +18,7 @@ class VolyaZelevinskySuperradiance(unittest.TestCase):
     def test_replay(self):
         with tempfile.TemporaryDirectory() as tmp:
             res = vz.run(Path(tmp) / "metrics.json")
-            self.assertTrue(res["paper_reproduced"])
+            self.assertFalse(res["paper_reproduced"])
             self.assertLess(res["manybody_sum_rule_max_err"], 1e-9)
 
 

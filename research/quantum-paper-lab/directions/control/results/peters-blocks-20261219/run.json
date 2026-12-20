@@ -4,17 +4,17 @@
     "direction": "control",
     "environment": ".deps/bk98",
     "script": "scripts/peters_blocks.py",
-    "scope": "在修订版的两种工况下，对照 12 项能量及存活率、三条高温曲线和六种反馈控制器的能量排名。"
+    "scope": "按原预算重训修订图 4 的高温仿射组，比较全部策略的柱值和高温曲线。"
   },
   "date": "2026-12-19",
   "status": "passed",
   "status_scope": "execution",
   "exit_code": 0,
   "paper_id": "arxiv:2606.30765",
-  "paper_reproduced": true,
-  "scope": "在修订版的两种工况下，对照 12 项能量及存活率、三条高温曲线和六种反馈控制器的能量排名。",
-  "result": "按原预算重训整组高温仿射，修订图 4 的柱值通过 12/12，仿射曲线 100/100 个时点在同时带内，两条 MLP 曲线均为 100/100。高温 546 μs 大 MLP 的幸存者能量最低，作者修订版主要仿真全部达标。",
-  "limitations": "保留首轮仿射 97/100。结论限定作者 ad938ca 版主要仿真。图 4d 静态运算估计、旧模型图 7 的在线训练样例和早期版本的扫描分别报告。",
+  "paper_reproduced": false,
+  "scope": "按原预算重训修订图 4 的高温仿射组，比较全部策略的柱值和高温曲线。",
+  "result": "作者 ad938ca 修订版图 3a、b 共 86,000 回合。图 4 柱值 12/12，三条曲线各 100/100，图 5 标定达标。",
+  "limitations": "图 7 按末箱奖励的九成计，本地 2750 对正文约 2250 回合，差 +500，超出 ±50，作者日志为 2650。初版图 4 和表 I 与修订版分列。",
   "python": "3.11.15",
   "dependencies": "Offline NumPy 1.26.4. Training Python 3.10.20, torch 2.12.1, stable-baselines3 2.9.0, NumPy 1.24.3 and author requirements.txt",
   "command": [
@@ -53,7 +53,7 @@
     "results/peters-blocks-20261219/evaluations/affine_55_hot_delta12p5.npz": "c3b18ae5987a98be09f089a58c2f0d52bc306d2672af611acc12a6f096116ef5",
     "results/peters-blocks-20261219/interrupted.json": "346319ed92e8edacd08f828338eeb616c49c3a2757fb0bbeb7ddccdc4d2058c8",
     "results/peters-blocks-20261219/metrics.json": "c10611f5fc4cf8725bc0775fc217ca9d5a62f4c7c4d1dd49cf911fefb6be0135",
-    "results/peters-blocks-20261219/protocol.md": "599eef9c69f40373616ffd5f5d64806f558bc24fd88379e2116fee8ac8a51400",
+    "results/peters-blocks-20261219/protocol.md": "470d3f7cf6031f0cc0db051f0e0b0c8faee08a3f8b26617d7fa437a126191cc0",
     "results/peters-blocks-20261219/seeds.json": "621ccbcfb481772de21c813b2ef2407eb4b7b46ed4d1a83bbbb476ed77dbc47d",
     "results/peters-blocks-20261219/source.json": "7e44141c0b5075aa20ac1e0c43b2bce439dbb9e405e0948db870dd3984d7a1ba",
     "results/peters-blocks-20261219/version-scope.md": "253dbc4224c20c9b40be7f82279fd8c9ccf56b30cc968f52f830262900ebae55",
@@ -91,5 +91,6 @@
   "reused_other_sac_policies": 25,
   "figure_passed": true,
   "author_replay": "The original peters_sac_compare.py with the combined five and twenty-five runs agreed on all bars, curve points, tolerances and ranks.",
-  "training_command": "python3.10 -B scripts/train_peters_blocks.py --source \"$AUTHOR\" --output \"$OUT\" --seed SEED"
+  "training_command": "python3.10 -B scripts/train_peters_blocks.py --source \"$AUTHOR\" --output \"$OUT\" --seed SEED",
+  "review_note": "本次复核仅重跑分块测试，沿用原训练结果。"
 }

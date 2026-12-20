@@ -4,17 +4,17 @@
     "direction": "control",
     "environment": ".venv",
     "script": "scripts/eisert_nems_entanglement.py",
-    "scope": "复算 Eisert 等机械振子链在非绝热开关下的远端纠缠演化、开关时间依赖与双振子最大纠缠。"
+    "scope": "振子链协方差演化与部分转置"
   },
   "date": "2026-12-20",
   "status": "passed",
   "status_scope": "execution",
   "exit_code": 0,
   "paper_id": "doi:10.1103/PhysRevLett.93.190402",
-  "paper_reproduced": true,
-  "scope": "复算 Eisert 等机械振子链在非绝热开关下的远端纠缠演化、开关时间依赖与双振子最大纠缠。",
-  "result": "N=8 开链首峰 0.1747/0.3120/0.4244；t'=0.5 仅降 2.2%，t'=24 趋近基态端点纠缠 0.08853；双振子直接耦合最大 0.75537。",
-  "limitations": "图 3 热浴离散截断参数 M、Lambda 未在原文给出，未纳入达标范围；弹簧模型基态次近邻非零，单列说明。",
+  "paper_reproduced": false,
+  "scope": "振子链协方差演化与部分转置",
+  "result": "修正模序后，c=0.1 开链在 t≤6 的峰由 0.174695 降至数值零，延至 t=50 得 0.071377。双振子直接耦合峰 1.09861，超过 0.6，使用自然对数。",
+  "limitations": "弹簧耦合是另一模型，峰 0.39419。缺图 3 的有限温度和品质因数。",
   "python": "3.11.15",
   "dependencies": "NumPy 1.26.4, SciPy 1.12.0, Matplotlib 3.7.2.",
   "command": [
@@ -38,12 +38,18 @@
   ],
   "reproduction_guide": "EISERT_NEMS_ENTANGLEMENT_COMPARISON.md",
   "sha256": {
-    "scripts/eisert_nems_entanglement.py": "52d16e1c307ae31c47d15f632733041e95348162dc804851aff6c5b3f404fa22",
-    "tests/test_eisert_nems_entanglement.py": "e32b2ad1bc7d3ad78cdf5df4db545b6df4d58ed87339f2b6b173ff3e4cd4c6f0",
+    "scripts/eisert_nems_entanglement.py": "e44c23efc02da2c49e79e3dbab693484746e005ecbc32fa5eb2758113f5509b6",
+    "tests/test_eisert_nems_entanglement.py": "72695a22e3c1e29875f4698e64cc676cd1a73f89f508f5b47c7e2f2ab03f55f8",
     "results/eisert-nems-entanglement-20261220/protocol.md": "919d1043362ae4c586f7174d025b92e088e4cd756ac33ee198a35a4cee6e1516",
-    "results/eisert-nems-entanglement-20261220/metrics.json": "8af619c8f6516f14a1a8594fd7b231839cc60836a157bbed160bcdafa24a73b4",
-    "results/eisert-nems-entanglement-20261220/comparison.csv": "1675ee08af168662114e6674b79063957498fae5010b3a6560e118a97e4d1616",
-    "results/eisert-nems-entanglement-20261220/comparison.png": "badb9804225e37ab10106512f0e44d7098a3a1832d71b46a8dddf44b8d4a44d4"
+    "results/eisert-nems-entanglement-20261220/metrics.json": "2aacbd10895a966e731ba56d93fb50540bc3c6a47eba89182827afefc5d7b7da",
+    "results/eisert-nems-entanglement-20261220/comparison.csv": "43ce22600169a0e7045df0cfe5d17a072fef89af5f873fa6558b736f71808e52",
+    "results/eisert-nems-entanglement-20261220/comparison.png": "ff7a982f0f0b6d5f028b02e1ea54505fc902c5ec38490f28dec5bb20eecf4536"
   },
-  "result_kind": "simulation"
+  "result_kind": "simulation",
+  "environment_variables": {
+    "OMP_NUM_THREADS": "1",
+    "OPENBLAS_NUM_THREADS": "1",
+    "VECLIB_MAXIMUM_THREADS": "1",
+    "MKL_NUM_THREADS": "1"
+  }
 }

@@ -98,15 +98,16 @@ def run(output, plot=False):
         es = swapped_cat_entanglement_a0b0(math.sqrt(0.3), d)
         swap_rows.append(dict(d=d, E_initial=e0, E_swapped_a0b0=es, gain=es - e0))
 
-    gauss_ok = (max(abs(r["E_analytic"] - r["E_kernel"]) for r in gauss_rows) < 2e-3
+    gauss_ok = (max(abs(r["E_analytic"] - r["E_kernel"]) for r in gauss_rows) <= 1e-3
                 and max(abs(r["trace_numeric"] - r["trace_analytic"]) for r in gauss_rows) < 1e-3
                 and all(r["P_swap"] >= r["P_0"] for r in gauss_rows))
     cat_ok = (all(r["E_A0sq_0_5"] > r["E_A0sq_0_1"] and r["E_A0sq_0_5"] > r["E_A0sq_0_3"] for r in cat_rows)
               and abs(asym_d5 - h2_03) < 1e-9)
-    swap_ok = all(r["E_swapped_a0b0"] > r["E_initial"] for r in swap_rows if r["d"] >= 1.5)
+    swap_ok = all(r["E_swapped_a0b0"] > r["E_initial"] for r in swap_rows)
     passed = gauss_ok and cat_ok and swap_ok
     metrics = dict(
-        paper_reproduced=bool(passed),
+        paper_reproduced=False,
+        local_checks_passed=bool(passed),
         gaussian_checks=gauss_rows,
         cat_symmetry_checks=cat_rows,
         cat_large_d_asymptote=dict(d=5.0, E_numeric=asym_d5, H2_0_3=h2_03),

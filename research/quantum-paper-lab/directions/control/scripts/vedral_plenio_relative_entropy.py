@@ -21,11 +21,13 @@ def xlogx(x):
 
 def rel_entropy(rho, sigma):
     """Quantum relative entropy S(rho || sigma) = Tr rho (ln rho - ln sigma) in nats."""
-    ev_r, vec_r = np.linalg.eigh(rho)
+    ev_r = np.linalg.eigvalsh(rho)
     ev_s, vec_s = np.linalg.eigh(sigma)
-    log_r = (vec_r * np.log(np.clip(ev_r, 1e-15, None))) @ vec_r.T
-    log_s = (vec_s * np.log(np.clip(ev_s, 1e-15, None))) @ vec_s.T
-    return float(np.trace(rho @ (log_r - log_s)).real)
+    weights = np.diag(vec_s.conj().T @ rho @ vec_s).real
+    support = ev_s > 1e-15
+    if np.sum(weights[~support]) > 1e-15:
+        return math.inf
+    return sum(xlogx(x) for x in ev_r) - float(weights[support] @ np.log(ev_s[support]))
 
 
 def example_1(lam):
@@ -50,7 +52,9 @@ def example_2(lam):
     ket00 = np.array([1.0, 0.0, 0.0, 0.0])
     sig = lam * phi + (1.0 - lam) * np.outer(ket00, ket00)
     rho = np.diag([1.0 - lam / 2.0, 0.0, 0.0, lam / 2.0])
-    er = rel_entropy(sig, rho)
+    disc = math.hypot(1.0 - lam, lam)
+    er = xlogx((1.0 + disc) / 2) + xlogx((1.0 - disc) / 2)
+    er -= xlogx(1.0 - lam / 2) + xlogx(lam / 2)
     return sig, rho, er
 
 
@@ -78,10 +82,11 @@ def example_4(A, B):
 
 
 def example_4_er(sig, rho):
-    """Eq. (65) evaluated on the eigenvalues of sigma_4 and rho_4."""
-    ev_s = np.linalg.eigvalsh(sig)
-    ev_r = np.linalg.eigvalsh(rho)
-    return sum(xlogx(x) for x in ev_s) - sum(xlogx(x) for x in ev_r)
+    """Evaluate the commuting 00–11 blocks in their common ± basis."""
+    pairs = [(sig[0, 0] + sign * sig[0, 3], rho[0, 0] + sign * rho[0, 3])
+             for sign in (1, -1)]
+    pairs.append((sig[1, 1], rho[1, 1]))
+    return sum(xlogx(p) - p * math.log(q) for p, q in pairs if p > 0)
 
 
 def werner_er(f):
@@ -93,34 +98,57 @@ def werner_er(f):
 
 def wootters_eof(f):
     """Wootters entanglement of formation for a Werner state with singlet fidelity F (in bits)."""
-    concurrence = max(0.0, (3.0 * f - 1.0) / 2.0)
+    concurrence = max(0.0, 2.0 * f - 1.0)
     x = 0.5 * (1.0 + math.sqrt(max(0.0, 1.0 - concurrence * concurrence)))
     return -xlogx(x) / math.log(2.0) - xlogx(1.0 - x) / math.log(2.0)
 
 
 def numerical_er_minimize(sig, rho_init, maxiter=400):
-    """Minimize S(sig || rho) over separable states parameterized by their diagonal + symmetric 00-11 block.
-
-    Parameterize rho as a convex combination of product projectors via its 4x4 real symmetric
-    block form [[C, 0, 0, D], [0, E, 0, 0], [0, 0, F, 0], [D, 0, 0, G]] with D^2 <= C*G,
-    which is the exact separable family for real states with support on span{|00>,|01>,|10>,|11>}.
-    """
+    """Search real PPT X states from generic starts, independent of rho_init."""
     def unpack(p):
-        C, E, F, D_raw = p
-        G = max(1e-12, 1.0 - C - E - F)
-        # sigmoid keeps D in (-sqrt(C*G), sqrt(C*G)) so rho >= 0 and PPT holds
-        D = math.sqrt(min(C * G, E * F)) * math.tanh(D_raw)
-        rho = np.array([[C, 0.0, 0.0, D], [0.0, E, 0.0, 0.0],
-                        [0.0, 0.0, F, 0.0], [D, 0.0, 0.0, G]])
-        return rho
+        c, e, f, d = p
+        g = 1.0 - c - e - f
+        return np.array([[c, 0, 0, d], [0, e, 0, 0], [0, 0, f, 0], [d, 0, 0, g]])
 
-    p0 = np.array([rho_init[0, 0], rho_init[1, 1], rho_init[2, 2], math.atanh(np.clip(rho_init[0, 3] / max(1e-12, math.sqrt(max(1e-12, rho_init[1, 1] * rho_init[2, 2]))), -0.999999, 0.999999))])
-    cons = ({"type": "ineq", "fun": lambda p: 0.999999 - p[0] - p[1] - p[2]},
-            {"type": "ineq", "fun": lambda p: min(p[0], p[1], p[2])})
-    res = minimize(lambda p: rel_entropy(sig, unpack(p)), p0, method="SLSQP", bounds=[(1e-8, 1.0), (1e-8, 1.0), (1e-8, 1.0), (-8.0, 8.0)],
-                   constraints=cons, options={"maxiter": maxiter, "ftol": 1e-12})
-    rho_opt = unpack(res.x)
-    return rel_entropy(sig, rho_opt), rho_opt
+    def slacks(p):
+        c, e, f, d = p
+        g = 1.0 - c - e - f
+        return np.array([g, c * g - d * d, e * f - d * d])
+
+    def objective(p):
+        # Evaluate trial steps even when SLSQP briefly leaves the feasible set.
+        values, vectors = np.linalg.eigh(unpack(p))
+        weights = np.diag(vectors.T @ sig @ vectors).real
+        return entropy_term - float(weights @ np.log(np.maximum(values, 1e-12)))
+
+    entropy_term = sum(xlogx(x) for x in np.linalg.eigvalsh(sig))
+    best = (math.inf, None)
+    starts = ([0.25, 0.25, 0.25, 0.0], [0.3, 0.2, 0.2, 0.1],
+              [0.55, 1e-6, 1e-6, 0.0])
+    for start in starts:
+        res = minimize(objective, start, method="SLSQP",
+                       bounds=[(0, 1)] * 3 + [(-0.5, 0.5)],
+                       constraints={"type": "ineq", "fun": slacks},
+                       options={"maxiter": maxiter, "ftol": 1e-12})
+        if not res.success or min(slacks(res.x)) < -1e-10:
+            continue
+        rho = unpack(res.x)
+        ppt = rho.reshape(2, 2, 2, 2).transpose(0, 3, 2, 1).reshape(4, 4)
+        floor = min(np.linalg.eigvalsh(rho)[0], np.linalg.eigvalsh(ppt)[0], 0.0)
+        rho = (rho - floor * np.eye(4)) / (1 - 4 * floor)
+        value = rel_entropy(sig, rho)
+        if value < best[0]:
+            best = value, rho
+    # Boundary face of the PPT set. With both middle populations zero,
+    # positivity forces d=0. Optimize the remaining diagonal weight.
+    if sig[1, 1] == sig[2, 2] == 0:
+        from scipy.optimize import minimize_scalar
+        def face(x):
+            return rel_entropy(sig, np.diag([x, 0, 0, 1 - x]))
+        res = minimize_scalar(face, bounds=(0, 1), method="bounded")
+        if res.success and res.fun < best[0]:
+            return res.fun, np.diag([res.x, 0, 0, 1 - res.x])
+    return best
 
 
 def run(output, plot=False):
@@ -134,7 +162,10 @@ def run(output, plot=False):
         er_pure = -xlogx(a2) - xlogx(1.0 - a2)
         eb_pure = 4.0 * a2 * (1.0 - a2)
         pure_rows.append(dict(alpha=alpha, er_nats=er_pure, eb=eb_pure))
-        rows.append(dict(section="pure", param=alpha, er_analytic=er_pure, er_numeric=eb_pure, diff=er_pure - eb_pure))
+        ket = np.array([alpha, 0, 0, math.sqrt(1 - a2)])
+        numeric = rel_entropy(np.outer(ket, ket), np.diag([a2, 0, 0, 1-a2]))
+        rows.append(dict(section="pure", param=alpha, er_analytic=er_pure,
+                         er_numeric=numeric, diff=abs(er_pure - numeric)))
 
     # 2. Examples 1-4: closed-form E_R vs numerical minimization over separable states
     ex_results = {}
@@ -151,7 +182,7 @@ def run(output, plot=False):
         rows.append(dict(section="ex3", param=A, er_analytic=er_ana, er_numeric=er_num, diff=abs(er_ana - er_num)))
     for A4, B4 in ((0.3, 0.1), (0.4, 0.15)):
         sig4, rho4 = example_4(A4, B4)
-        er4_ana = rel_entropy(sig4, rho4)
+        er4_ana = example_4_er(sig4, rho4)
         er4_num, _ = numerical_er_minimize(sig4, rho4)
         ex_results[f"ex4_A={A4}"] = dict(analytic_nats=er4_ana, numeric_nats=er4_num, diff=abs(er4_ana - er4_num))
         rows.append(dict(section="ex4", param=A4, er_analytic=er4_ana, er_numeric=er4_num, diff=abs(er4_ana - er4_num)))
@@ -168,18 +199,29 @@ def run(output, plot=False):
     er_sep, _ = numerical_er_minimize(sep_state, sep_state)
 
     max_ex_diff = max(v["diff"] for v in ex_results.values())
-    passed = (max_ex_diff < 1e-4 and er_sep < 1e-6
-              and all(r["gap_bits"] >= -1e-10 for r in fig2)
-              and all(r["eb"] <= r["er_nats"] / math.log(2.0) + 1e-12 for r in pure_rows))
+    fig2_passed = all(
+        r["gap_bits"] > 0 if 0.5 < r["f"] < 1 else abs(r["gap_bits"]) <= 1e-10
+        for r in fig2
+    )
     metrics = dict(
-        paper_reproduced=bool(passed),
+        paper_reproduced=False,
+        local_checks=dict(fig2_strict_gap=fig2_passed,
+                          pure_inequality=all(r["eb"] <= r["er_nats"] / math.log(2.0) + 1e-12
+                                              for r in pure_rows),
+                          examples_within_tolerance=bool(max_ex_diff <= 1e-5),
+                          separable_example=bool(abs(er_sep) <= 1e-6)),
+        pending=["General two-qubit PPT optimization outside the real X-state family"],
         pure_states=pure_rows,
         examples=ex_results,
         max_example_diff_nats=max_ex_diff,
         separable_er_nats=er_sep,
         fig2_werner=fig2,
-        note="All entropies computed in nats (divide by ln 2 for bits). Numerical optimization uses the PPT/separable X-state family with D^2 <= min(C*G, E*F) and trace 1; printed discriminants in Eqs. (62) and (66) contain typos (verified from exact eigenvalues), verified against the paper's closed-form minimizers.",
+        note="Figure 2 uses Bell-state fidelity F. Examples 1–4 use three generic SLSQP starts in the real PPT X-state family. Analytic values use corrected spectra for Eqs. (62) and (66).",
     )
+    for record in [metrics, *ex_results.values(), *rows]:
+        for key, value in record.items():
+            if isinstance(value, float) and not math.isfinite(value):
+                record[key] = None
     output.write_text(json.dumps(metrics, ensure_ascii=False, indent=2))
     with output.with_name("comparison.csv").open("w", newline="") as f:
         wr = csv.DictWriter(f, fieldnames=["section", "param", "er_analytic", "er_numeric", "diff"], lineterminator="\n")
@@ -192,13 +234,14 @@ def run(output, plot=False):
         fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(10.5, 4.0))
         fs = [r["f"] for r in fig2]
         ax1.plot(fs, [r["ef_bits"] for r in fig2], "-", label="E_F (Wootters)")
-        ax1.plot(fs, [r["er_bits"] for r in fig2], "--", label="E_R (Vedral-Plenio)")
+        ax1.plot(fs, [r["er_bits"] for r in fig2], "--", label="Eq. (73) lower bound")
         ax1.axvline(0.5, color="gray", ls=":", label="F=0.5 (PPT boundary)")
         ax1.set(xlabel="Werner fidelity F", ylabel="Entanglement (ebits)", title="Fig. 2: E_F vs E_R for Werner states")
         ax1.legend(fontsize=8)
         names = list(ex_results.keys())
         vals_ana = [ex_results[k]["analytic_nats"] for k in names]
         vals_num = [ex_results[k]["numeric_nats"] for k in names]
+        vals_num = [np.nan if value is None else value for value in vals_num]
         x = np.arange(len(names))
         ax2.bar(x - 0.18, vals_ana, width=0.36, label="Closed form")
         ax2.bar(x + 0.18, vals_num, width=0.36, label="Separable minimization")

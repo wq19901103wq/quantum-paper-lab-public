@@ -986,8 +986,8 @@
       "role": "method",
       "collection_status": "reference",
       "reading_scope": "fulltext-excerpts",
-      "implementation_status": "reproduced",
-      "paper_reproduced": true,
+      "implementation_status": "author_partial",
+      "paper_reproduced": false,
       "code": [
         {
           "project_id": "cavity-rl-author",
@@ -999,8 +999,8 @@
       ],
       "author_code_status": "author_code_run",
       "reusable_part": "优先使用作者 deep_RL_cavity_feedback_cooling 的模拟反馈、源码与 source data。",
-      "missing_conditions": "保留首轮仿射 97/100。结论限定作者 ad938ca 版主要仿真。图 4d 静态运算估计、旧模型图 7 的在线训练样例和早期版本的扫描分别报告。",
-      "comparison_notes": "按原预算重训整组高温仿射，修订图 4 的柱值通过 12/12，仿射曲线 100/100 个时点在同时带内，两条 MLP 曲线均为 100/100。高温 546 μs 大 MLP 的幸存者能量最低，作者修订版主要仿真全部达标。 保留首轮仿射 97/100。结论限定作者 ad938ca 版主要仿真。图 4d 静态运算估计、旧模型图 7 的在线训练样例和早期版本的扫描分别报告。",
+      "missing_conditions": "图 7 按末箱奖励的九成计，本地 2750 对正文约 2250 回合，差 +500，超出 ±50，作者日志为 2650。初版图 4 和表 I 与修订版分列。",
+      "comparison_notes": "作者 ad938ca 修订版图 3a、b 共 86,000 回合。图 4 柱值 12/12，三条曲线各 100/100，图 5 标定达标。图 7 按末箱奖励的九成计，本地 2750 对正文约 2250 回合，差 +500，超出 ±50，作者日志为 2650。初版图 4 和表 I 与修订版分列。",
       "sources": [
         {
           "id": "S2",
@@ -1096,7 +1096,7 @@
         "control-peters-blocks",
         "control-peters-online"
       ],
-      "implementation_summary": "修订图 3a、b 的 86 组条件各跑 1,000 回合，图 3c、d 在 522 个实测回合的重叠窗口上另作离线重算。图 4 的 45 组冻结控制器评估已重放，微分控制器另跑 2,048 个验证回合，两个工况的最终选参与归档一致。初版图 6 的两条标定曲线已从模型重新生成，初态能量和末态温度按原图精度均一致。修订图 4 的微分控制器已从 Sobol 初值跑完八次搜索，24 项参数、八个验证均值与作图记录一致。重新测试所得能量、存活率和高温冷却曲线也与作者作图数据一致。同图的 Kalman 控制器也从头跑完八次搜索，48 个参数和八个验证奖励与作者归档一致。两工况共 2,000 个测试回合的能量、存活率及高温冷却曲线均与原图一致。修订图 4 粒子滤波控制器也已从头运行。两种工况共新跑 180,224 个调参回合。八次搜索的参数、入选编号及验证奖励达到预定标准，能量、存活率和高温冷却曲线与原图一致。 首轮修订图 4 的 SAC 共从头训练并测试 30 个策略。两种工况的 12 项柱值均达标，高温 546 μs 的能量最低者均为大网络。小、大网络的高温曲线各通过 100/100 个时点，仿射策略通过 97/100 个时点，整项为部分复现。高温曲线的起点能量，作者权重复跑为 506.51 μK，重训为 494.48 μK，差 −12.02 μK。枚举全部配对抽法后仍为 97/100 个时点在容限内。散粒噪声和四倍更新预算的 25,000 回合与作者归档一致。新版图 4c 的 12 条摩擦曲线全部达标，764 个点和 48 项汇总值的最大绝对差均为 0。106 点全部达标。按最后一箱计算，达到最终奖励九成需要 2,650 回合，比正文多 400 回合。高温下大网络比普通小网络低 29.030 μK，作者差距为 31.976 μK。三种统计下大网络都排在原六种反馈控制器首位。按作者分项重建的粒子滤波核心为 39,893,504 次，与表相同。计入逐步更新的噪声后，Kalman 为 336 次，比图中估算少 70 次。重训曲线仍有 97/100 点通过。三个超差点都以幸存者构成差异为主，初始时刻共同幸存者的能量差为零，全部幸存者相差 −12.022 μK。 30 份策略的 3,000 个入选验证回合和 30,000 个测试回合均与训练归档相符。修订图 4 的 12 根柱和两条 MLP 曲线达标，仿射仍通过 97/100 点。高温 546 μs 大 MLP 能量最低。 按原预算重训整组高温仿射，修订图 4 的柱值通过 12/12，仿射曲线 100/100 个时点在同时带内，两条 MLP 曲线均为 100/100。高温 546 μs 大 MLP 的幸存者能量最低，作者修订版主要仿真全部达标。 旧模型图 7 从头训练 10,544 个回合，首次达到末箱平均奖励的九成在第 2,750 回合所在箱，较正文约 2,250 回合差 +500，超出 ±50 回合。",
+      "implementation_summary": "部分复现。作者 ad938ca 修订版图 3a、b 共 86,000 回合。图 4 柱值 12/12，三条曲线各 100/100，图 5 标定达标。图 7 按末箱奖励的九成计，本地 2750 对正文约 2250 回合，差 +500，超出 ±50，作者日志为 2650。初版图 4 和表 I 与修订版分列。",
       "document_ids": [
         "cavity-comparison",
         "peters-affine-comparison",
@@ -1114,9 +1114,9 @@
         "paper_version": "Peters 等，arXiv:2606.30765。作者 2026-10-23 修订仓库 ad938ca8c7643891f7e21e0e93caba17471b89c9，主要仿真为图 3a、b、图 4a–c 和图 5 的模型标定。",
         "data_split": "SAC 两工况、三种策略各 5 个种子，每份 1,021,952 步。每 10 万步验证 100 回合，取十次平均奖励首次最高者。按 3000000 至 3000999 测试。沿用其他 25 份完整训练，整组重训高温仿射五份，不按测试表现选取种子。",
         "protocol": "单原子随机动力学 domokos-corrected-v5。重放冻结策略，三种传统控制器各搜索 180,224 回合。SAC 柱按策略等权、曲线按末态幸存数加权。配对重抽 2,000 次，逐柱 1.96 倍标准差，逐曲线 95% 同时带。见 directions/control/results/peters-blocks-20261219/protocol.md。",
-        "reported_metrics": "图 3 理想 +25 MHz 存活率 91.7%。图 4 高温仿射 546 μs 能量 229.6297 μK、存活率 81.80%。大 MLP 最低为 167.2409 μK。图 5 初态能量与末态温度标定为 429(48)、45(10) μK。",
-        "observed_metrics": "图 3 的 86 组扫描和图 4 的冻结评估、传统控制器均相符。12 项柱值和 3 条曲线的 300 个时点全部达标。高温仿射 238.4838 μK、80.96%，大 MLP 最低为 178.9234 μK。图 5 的 101 点和两项反演取整均符合。",
-        "remaining_differences": "首轮仿射为 97/100。重训仅将双 Q 和目标 Q 的第一层按 16 行分块，作者底层浮点累加次序未知。图 4d 的 Kalman 静态估算 336 对 406。图 7 旧模型训练样例单列。初版旧图 4 和表 I 不在本版范围。"
+        "reported_metrics": "图 3 理想 +25 MHz 存活率 91.7%。图 4 高温仿射 546 μs 能量 229.6297 μK、存活率 81.80%。大 MLP 最低为 167.2409 μK。图 5 初态能量与末态温度标定为 429(48)、45(10) μK。 图 7 正文约 2250 回合。",
+        "observed_metrics": "作者 ad938ca 修订版图 3a、b 共 86,000 回合。图 4 柱值 12/12，三条曲线各 100/100，图 5 标定达标。图 7 按末箱奖励的九成计，本地 2750 对正文约 2250 回合，差 +500，超出 ±50，作者日志为 2650。初版图 4 和表 I 与修订版分列。",
+        "remaining_differences": "首轮仿射为 97/100。重训仅将双 Q 和目标 Q 的第一层按 16 行分块，作者底层浮点累加次序未知。图 4d 的 Kalman 静态估算 336 对 406。图 7 按末箱奖励的九成计，本地 2750 对正文约 2250 回合，差 +500，超出 ±50，作者日志为 2650。初版图 4 和表 I 与修订版分列。"
       }
     },
     {
@@ -4929,14 +4929,14 @@
         "qec-bbpssw-adaptive",
         "qec-bbpssw-domain"
       ],
-      "implementation_summary": "图 1 的 114 个顶点全部在半线宽内，101 个公式采样点最大误差 1.14×10⁻¹⁵。阈值 0.810710375，勘误下界 5/9。",
+      "implementation_summary": "含推断设置，作者未确认。图 1 的 114 个顶点全部在半线宽内，101 个公式采样点最大误差 1.14×10⁻¹⁵。阈值 0.810710375，勘误下界 5/9。",
       "reproduction_validation": {
         "paper_version": "arXiv:quant-ph/9511027v2，1995-11-22，含 Phys. Rev. Lett. 78, 2031 勘误。",
         "data_split": "独立同分布 Werner 对，理想局部门、测量和经典通信。无限分组，确定性计算，无训练集。",
         "protocol": "四比特模拟标准与改进递推，从零轮枚举到未来净率上界不再改善。与直接 breeding 和形成纠缠界比较。见 directions/qec/results/bbpssw-domain-20261215/gate-protocol.md。",
         "reported_metrics": "图 1 全部 114 个顶点，半线宽 0.002。式 (7)–(10) 误差限 10⁻¹²，起效阈值 0.8107，成功率下界 5/9。",
         "observed_metrics": "图 1 的 114 个顶点全部在半线宽内，101 个公式采样点最大误差 1.14×10⁻¹⁵。阈值 0.810710375，勘误下界 5/9。",
-        "remaining_differences": "沿用从 E 横坐标推断的步长，原绘图程序未知。连续解直接比较 113/114，折线严格舍入 78/114，另查中点 106/110。"
+        "remaining_differences": "含推断设置，作者未确认。沿用从 E 横坐标推断的步长，原绘图程序未知。连续解直接比较 113/114，折线严格舍入 78/114，另查中点 106/110。"
       }
     },
     {
@@ -5402,14 +5402,19 @@
         "control-dense-crossings",
         "control-dense-fock"
       ],
-      "implementation_summary": "密集编码及三条基线的 804 个容量值达标，压缩零拍交点 n=1。理想计数交点 1.883485761829，原文约 1.884，差 −0.000514238171。按原协议六项通过五项。正文压缩量 0.7809 回代可得 1.884，本篇接受这一处派生约数，作者舍入顺序未知。",
+      "implementation_summary": "含推断设置，作者未确认。密集编码及三条基线的 804 个容量值达标，压缩零拍交点 n=1。理想计数交点 1.883485761829，原文约 1.884，差 −0.000514238171。按原协议六项通过五项。正文压缩量 0.7809 回代可得 1.884，本篇接受这一处派生约数，作者舍入顺序未知。",
       "reproduction_validation": {
         "paper_version": "Physical Review A 61, 042302 (2000)，第 2–3 页，式 (3)–(17)。",
         "data_split": "无训练、随机选样或选模。信号路平均光子数 0 到 10，步长 0.05，各方案取全部 201 个值。",
         "protocol": "双模压缩真空、高斯位移、平衡分束与联合零拍。同预算下优化并比较理想光子计数、相干态外差和压缩零拍。详见 directions/control/results/dense-coding-20261214/protocol.md。",
         "reported_metrics": "式 (10)、(12)、(15)、(16) 四条容量。计数交点 r≈0.7809，约 6.78 dB、n≈1.884。零拍交点 r≈0.5493，约 4.77 dB、n=1。",
         "observed_metrics": "密集编码及三条基线的 804 个容量值达标，压缩零拍交点 n=1。理想计数交点 1.883485761829，原文约 1.884，差 −0.000514238171。计数 r=0.780855601282、6.782425576 dB，零拍 r=0.549306144334、4.771212547 dB。",
-        "remaining_differences": "计数 n 超出项目原定 ±0.0005 共 0.000014238171。按原协议六项通过五项。正文压缩量 0.7809 回代可得 1.884，本篇接受这一处派生约数，作者舍入顺序未知。"
+        "remaining_differences": "含推断设置，作者未确认。计数 n 超出项目原定 ±0.0005 共 0.000014238171。按原协议六项通过五项。正文压缩量 0.7809 回代可得 1.884，本篇接受这一处派生约数，作者舍入顺序未知。",
+        "combined_runs": {
+          "control-dense-coding": "804 个容量点和三条基线",
+          "control-dense-crossings": "连续求根与原协议 5/6 项",
+          "control-dense-fock": "正文压缩量回代的计数交点"
+        }
       }
     },
     {
@@ -5493,7 +5498,12 @@
         "protocol": "相干态输入、末级单位增益、逐频率最优中继增益，理想经典参照 0.5。按正文给定的 F≥0.51 取最后合格的单侧网格频率乘二。归一化步长 0.1 由整组结果推断，作者未确认。连续根另列。见 directions/control/results/broadband-20261214/grid.csv。",
         "reported_metrics": "直接传态近似全宽 5.8、8.6、12.4、15.2、19.6，交换后 1.2、2.6、4.2、5.2、6.8。给定 ω=0.56 时，两方差各 0.453，保真度 0.815。",
         "observed_metrics": "量子谱 974/974、经典线 75/75、峰值 10/10。按推断步长扫描，两图带宽 10/10，差值均为 0。两方差各 0.453267，差 +0.000267，保真度 0.815239，差 +0.000239。",
-        "remaining_differences": "连续求根按原 ±0.05 通过 1/10。式 (62) 换算得 0.501266，较正文 0.56 低 0.058734。按原判据，正文通过 14/24，保留原运行记录。单侧截到一位小数再乘二也与正文一致，无法确认作者实现。"
+        "remaining_differences": "连续求根按原 ±0.05 通过 1/10。式 (62) 换算得 0.501266，较正文 0.56 低 0.058734。按原判据，正文通过 14/24，保留原运行记录。单侧截到一位小数再乘二也与正文一致，无法确认作者实现。",
+        "combined_runs": {
+          "control-broadband": "连续根和原始带宽",
+          "control-broadband-grid": "统一步长的十个约数",
+          "control-broadband-spectra": "图 5–7 原始谱、峰值与式 (78)"
+        }
       }
     },
     {
@@ -6167,14 +6177,14 @@
         "qec-fern-source",
         "qec-fern-thresholds"
       ],
-      "implementation_summary": "按 v2 主要数值仿真完整复现。七个阈值两侧的收敛方向均符合。等轴时 15 位码门槛 0.850432423，25 位码为 0.916208433。四阶系数末档与原式差 −1.62×10⁻¹¹。临界角为 0.383571771271 弧度，原文约 0.383572。系数 7 时，ε=0.3 在第 14 级达到目标。原半末位通过 4/9，未舍入值直接比一个末位为 8/9。四阶系数较 6.14726 高 0.000015747473，用正文 x、k 换算后高 0.000007706216。作者取整顺序未知。ε=0.3 只检验数学迭代。 各阶段记录见下列运行与对照文档。",
+      "implementation_summary": "含推断设置，作者未确认。按 v2 主要数值仿真完整复现。七个阈值两侧的收敛方向均符合。等轴时 15 位码门槛 0.850432423，25 位码为 0.916208433。四阶系数末档与原式差 −1.62×10⁻¹¹。临界角为 0.383571771271 弧度，原文约 0.383572。系数 7 时，ε=0.3 在第 14 级达到目标。原半末位通过 4/9，未舍入值直接比一个末位为 8/9。四阶系数较 6.14726 高 0.000015747473，用正文 x、k 换算后高 0.000007706216。作者取整顺序未知。ε=0.3 只检验数学迭代。 各阶段记录见下列运行与对照文档。",
       "reproduction_validation": {
         "paper_version": "arXiv:quant-ph/0409084v2（2006-03-15），第 6、9、10 页。IEEE TAC 51 第 453、457、458 页九个印数相同。",
         "data_split": "无数据划分、训练或抽样。各阈值和四阶系数二分 50 次，最多 240 级，所有档均保留。",
         "protocol": "依次做位、相翻转恢复，比较 15、25 位码。七位 CSS 码对比对角、圆周与等幅扰动，绝对误差 10⁻¹² 判断终点。直接量按一个末位与邻点方向核对，派生量分别检验论文公式和正文参数换算。见 directions/qec/results/fern-thresholds-20261219/protocol.md。",
         "reported_metrics": "25 位 x、z 为 0.916208、0.645611，15 位为 0.794438、0.850432。CSS 轴根 0.870807，导数 1.691859，C=63x³/(4k) 印为 6.14726，系数 7 在 ε 至 0.3 时收敛。圆周 b≈0.927334，角度约 0.383572 弧度。",
         "observed_metrics": "25 位 x、z 为 0.916208433、0.645611747，15 位为 0.794438670、0.850432423。CSS 轴根 0.870807521，导数 1.691859826，C=6.147275747473。系数 7 在 ε=0.3 时第 14 级到达。圆周 b=0.927333872，角度 0.383571771 弧度。七个阈值两侧的收敛方向均符合。等轴时 15 位码门槛 0.850432423，25 位码为 0.916208433。四阶系数末档与原式差 −1.62×10⁻¹¹。",
-        "remaining_differences": "原半末位通过 4/9，未舍入值直接比一个末位为 8/9。四阶系数较 6.14726 高 0.000015747473，用正文 x、k 换算后高 0.000007706216。作者取整顺序未知。ε=0.3 只检验数学迭代。 原文式 (10) 按式 (8) 的保迹定义处理，另列字面结果。九位码两种顺序分别核对。"
+        "remaining_differences": "含推断设置，作者未确认。原半末位通过 4/9，未舍入值直接比一个末位为 8/9。四阶系数较 6.14726 高 0.000015747473，用正文 x、k 换算后高 0.000007706216。作者取整顺序未知。ε=0.3 只检验数学迭代。 原文式 (10) 按式 (8) 的保迹定义处理，另列字面结果。九位码两种顺序分别核对。"
       }
     },
     {
@@ -6276,14 +6286,14 @@
         "qec-smith-fig1-bias",
         "qec-smith-versions"
       ],
-      "implementation_summary": "两幅主图按正文方向和初版基线精度达标。期刊图 1 散列 447/447、最佳速率 670/670，m=33 时阈值 0.295170720410。图 2 折点 44/44，水平线 3/3，五项正文阈值均符合。 早期对照与补充计算如下。图 2 两族重复码的 44 个折点、正文两个约数和三条基线中的两条达标。扫描范围内最高阈值分别位于外码长 19 和 16。 三位、五位内码的唯一最优外码长分别是 19、51。五位内码从 16 到 51 的阈值连续上升，超过正文推测的约 25。三条水平线按五位小数绘图可解释原图位置。 图 1 的散列线通过 766/766。最优速率按图注通过 348/766，按正文方向通过 766/766，后者阈值 0.29517072。 相位翻转率 0.001 时，条件熵最低的码长为 155，每位速率最高的码长为 25。最大速率 0.003009，原文渐近式在该点为 0.0071485。 总错误率 0.227091 时散列率为 3.3072×10⁻⁶，后续级联码可达 4.7210×10⁻⁶，提升 1.4138×10⁻⁶ 比特/物理位。 796 项中 784 项吻合。印刷降解矩阵两处符号与消元不同，Choi 矩阵相符。六点负子块及奇点核检验均支持不可降解。 总错误率 0.227091 时，5 in 14 首次超过散列率，5 in 27 最高，差 +2.01275×10⁻⁵ 比特/物理位。 两条基线的数值交点为 0.22708357027 和 0.22749510650。区间内 257 个样点均超过两条基线，散列零点处高 2.33654×10⁻⁵ 比特/物理位。 正文方向 32 次切换，从 1 依次升至 33，阈值 0.2951707204，比约 0.295 高 0.0001707204。按图注字面比值始终为 1。 正文方向的最优码长仍为 33，阈值 0.295170720410，较约 0.295 高 0.000170720410。次优 32 低 1.71×10⁻⁶。 正文方向 m=33 的阈值 0.295170720410，比图注约值高 0.00017072。四层下界排除了 m≥129 超过原有最优值的可能。 qz 为 0.01、0.005 时，原文近似尺度 1/qz 为 100、200，最高零速率根的码长为 107、217，分别多 7、17。对应 qx 为 0.3659485051、0.4045399139。 qz 为 0.01、0.005 时，原文近似尺度为 100、200，最佳码长为 107、217，差 +7、+17。已排除所有更长码，较小的尾段起点比为 1.058018。 图 1 正文方向 Z 码与交换物理轴后的 X 码各通过 766/766 点，阈值 0.29517072，比图注高 0.00017072。字面方向 Z 码仅 348/766。 图 1 正文方向阈值 0.29517072，比图注约 0.295 高 0.00017072。766 点中 510 点唯一确定码长，解释全线至少需 10 种。 第 2 页联合概率原式的 3838 个非零整数系数与逐串枚举完全一致。三信道 1524 项数值比较的最大差为 1.39×10⁻¹⁶。 原图阈值约 0.295。散列线允许的偏置中点给出正文方向 0.29518044，差 +0.00018044，符合 766/766 点。图注方向 0.27359808，差 −0.02140192，仅符合 348/766 点。",
+      "implementation_summary": "含推断设置，作者未确认。两幅主图按正文方向和初版基线精度达标。期刊图 1 散列 447/447、最佳速率 670/670，m=33 时阈值 0.295170720410。图 2 折点 44/44，水平线 3/3，五项正文阈值均符合。 早期对照与补充计算如下。图 2 两族重复码的 44 个折点、正文两个约数和三条基线中的两条达标。扫描范围内最高阈值分别位于外码长 19 和 16。 三位、五位内码的唯一最优外码长分别是 19、51。五位内码从 16 到 51 的阈值连续上升，超过正文推测的约 25。三条水平线按五位小数绘图可解释原图位置。 图 1 的散列线通过 766/766。最优速率按图注通过 348/766，按正文方向通过 766/766，后者阈值 0.29517072。 相位翻转率 0.001 时，条件熵最低的码长为 155，每位速率最高的码长为 25。最大速率 0.003009，原文渐近式在该点为 0.0071485。 总错误率 0.227091 时散列率为 3.3072×10⁻⁶，后续级联码可达 4.7210×10⁻⁶，提升 1.4138×10⁻⁶ 比特/物理位。 796 项中 784 项吻合。印刷降解矩阵两处符号与消元不同，Choi 矩阵相符。六点负子块及奇点核检验均支持不可降解。 总错误率 0.227091 时，5 in 14 首次超过散列率，5 in 27 最高，差 +2.01275×10⁻⁵ 比特/物理位。 两条基线的数值交点为 0.22708357027 和 0.22749510650。区间内 257 个样点均超过两条基线，散列零点处高 2.33654×10⁻⁵ 比特/物理位。 正文方向 32 次切换，从 1 依次升至 33，阈值 0.2951707204，比约 0.295 高 0.0001707204。按图注字面比值始终为 1。 正文方向的最优码长仍为 33，阈值 0.295170720410，较约 0.295 高 0.000170720410。次优 32 低 1.71×10⁻⁶。 正文方向 m=33 的阈值 0.295170720410，比图注约值高 0.00017072。四层下界排除了 m≥129 超过原有最优值的可能。 qz 为 0.01、0.005 时，原文近似尺度 1/qz 为 100、200，最高零速率根的码长为 107、217，分别多 7、17。对应 qx 为 0.3659485051、0.4045399139。 qz 为 0.01、0.005 时，原文近似尺度为 100、200，最佳码长为 107、217，差 +7、+17。已排除所有更长码，较小的尾段起点比为 1.058018。 图 1 正文方向 Z 码与交换物理轴后的 X 码各通过 766/766 点，阈值 0.29517072，比图注高 0.00017072。字面方向 Z 码仅 348/766。 图 1 正文方向阈值 0.29517072，比图注约 0.295 高 0.00017072。766 点中 510 点唯一确定码长，解释全线至少需 10 种。 第 2 页联合概率原式的 3838 个非零整数系数与逐串枚举完全一致。三信道 1524 项数值比较的最大差为 1.39×10⁻¹⁶。 原图阈值约 0.295。散列线允许的偏置中点给出正文方向 0.29518044，差 +0.00018044，符合 766/766 点。图注方向 0.27359808，差 −0.02140192，仅符合 348/766 点。",
       "reproduction_validation": {
         "paper_version": "PRL 98, 030501 (2007) 与 arXiv:quant-ph/0604107v1、v2",
         "data_split": "无训练或采样。图 1 按版本逐点取 1…40 或 1…33 的最高速率。图 2 搜索 3 in 1…28 和 5 in 1…16。",
         "protocol": "保留全部综合征，二分求零速率阈值。保留两种噪声方向和未舍入基线。见 directions/qec/results/smith-versions-20261218/protocol.md。",
         "reported_metrics": "图 1 散列阈值 <0.274，最佳阈值约 0.295，修订后 m=33。图 2 基线 0.18929、0.19036、0.19056，曲线峰值约 0.19086 和 0.19088。",
         "observed_metrics": "两幅主图按正文方向和初版基线精度达标。期刊图 1 散列 447/447、最佳速率 670/670，m=33 时阈值 0.295170720410。图 2 折点 44/44，水平线 3/3，五项正文阈值均符合。 散列阈值 0.273589529372。3 in 19 与 5 in 16 分别为 0.190856907742、0.190876697957。",
-        "remaining_differences": "未确认作者作图程序。期刊图 1 按图注字面方向仅 261/670 点符合。图 2 直接用未舍入根比较仍为 2/3 条，单层五比特码偏低 0.000003900。码长外推、容量猜测和印刷矩阵差异另列。"
+        "remaining_differences": "含推断设置，作者未确认。未确认作者作图程序。期刊图 1 按图注字面方向仅 261/670 点符合。图 2 直接用未舍入根比较仍为 2/3 条，单层五比特码偏低 0.000003900。码长外推、容量猜测和印刷矩阵差异另列。"
       }
     },
     {
@@ -6340,7 +6350,11 @@
         "protocol": "对照图 3 至 6 的全部折点，允许原图半线宽。求不动点并枚举二阶错误。表 I 与正文数值取末位半单位，分数精确比较。见 qec-rahn 和 qec-rahn-curves 的 protocol.md。",
         "reported_metrics": "图 3 至 6 的曲线，表 I 的 10 项阈值和正文的 8 项低阶对照。五比特码阈值 0.1376，Shor′ 低估 44%。",
         "observed_metrics": "四种级联码的存储时间和阈值通过表 I 全部 10 项，正文的最低阶估计和低估比例通过 8 项。 图 3 至 6 的 14 条曲线共 16,414 点全部通过，最大绝对差为 0.00024845。独立枚举得到四个二阶系数，与原文完全相同。五比特码阈值 0.137628，Shor′ 低估 44.231%。",
-        "remaining_differences": "未找到作者计算脚本。复算直接采用论文映射，原图折点有整数取整误差。"
+        "remaining_differences": "未找到作者计算脚本。复算直接采用论文映射，原图折点有整数取整误差。",
+        "combined_runs": {
+          "qec-rahn": "表 I 与低阶估计",
+          "qec-rahn-curves": "图 3–6 全部 14 条曲线"
+        }
       }
     },
     {
@@ -6570,21 +6584,21 @@
       "role": "method",
       "collection_status": "reference",
       "reading_scope": "fulltext",
-      "implementation_status": "reproduced",
-      "paper_reproduced": true,
+      "implementation_status": "reference_run",
+      "paper_reproduced": false,
       "code": [
         {
           "project_id": "scipy",
           "relationship": "tool",
-          "reason": "与项目既有 NumPy 工具链一起复用精确投影与数值计算。",
+          "reason": "沿用项目科学计算环境，以 NumPy 实现。蒸馏内码的低权错误枚举与 Steane 态矢量抽样。",
           "source_url": "https://github.com/scipy/scipy",
           "code_url": "https://github.com/scipy/scipy"
         }
       ],
       "author_code_status": "not_confirmed",
-      "reusable_part": "复用 Steane、Bravyi–Kitaev 与弱自对偶 CSS 码的最低重量错误枚举及均匀角度纯态模拟。",
-      "missing_conditions": "协议 20 的 [[16,2,4]] 附加稳定子未逐行列出，取逻辑对 (1,3)、(1,4) 代表元为推断设置，作者未确认；原文首项系数只报两位有效数字。",
-      "comparison_notes": "按附录稳定子矩阵精确枚举九种协议的首项系数 C，并模拟 Steane 电路。详见 directions/qec/HHPW_COMPARISON.md。",
+      "reusable_part": "蒸馏内码的低权错误枚举与 Steane 态矢量抽样。",
+      "missing_conditions": "距离、单位输出 T 成本与输出数三列来自原表，未独立推导。协议 20 的内码构造含推断，作者未确认，不能按显示精度处理。",
+      "comparison_notes": "距离、单位输出 T 成本与输出数三列来自原表，未独立推导。协议 20 的内码构造含推断，作者未确认，不能按显示精度处理。 详见 directions/qec/HHPW_COMPARISON.md。",
       "sources": [
         {
           "id": "arxiv-1703.07847v3",
@@ -6600,14 +6614,14 @@
       "experiments": [
         "qec-hhpw-protocols"
       ],
-      "implementation_summary": "完整复现（协议 20 含推断设置，作者未确认）。九种协议的 d、n_T/n_out、n_out 与首项系数 C 按原文两位有效数字 9/9 吻合，Steane 纯态模拟符合均匀角度模型。",
+      "implementation_summary": "部分复现。九种协议的首项系数为 45、35、35、7272、1411、3888、2541、1428、48645。按原表两位有效数字符合 9/9。Steane 四档各 2 万次，含 θ=0.4。",
       "reproduction_validation": {
         "paper_version": "arXiv:1703.07847v3；Quantum Information & Computation 17, 1–30 (2018)",
-        "data_split": "固定解析电路与物理错误模型，蒙特卡洛每点 20,000 次，无训练或选模。",
-        "protocol": "从附录稳定子矩阵精确枚举最低重量逻辑错误，详见 directions/qec/results/hhpw-protocols-20261219/protocol.md。",
+        "data_split": "蒸馏内码的低权错误枚举与 Steane 态矢量抽样。按脚本所列种子和样本数计算，未按结果筛选。无模型训练。",
+        "protocol": "原判据见 directions/qec/results/hhpw-protocols-20261219/protocol.md。实算范围与差异见 directions/qec/HHPW_COMPARISON.md。",
         "reported_metrics": "图 1 附表九种协议的 d、n_T/n_out、n_out 与首项系数 C（45, 35, 35, 7.3e3, 1.4e3, 3.9e3, 2.5e3, 1.4e3, 49e3）。",
-        "observed_metrics": "未舍入枚举 C 为 45, 35, 35, 7272, 1411, 3888, 2541, 1428, 48645；两位有效数字 9/9 吻合。Steane 纯态模拟在统计误差内符合 35ε³ 及亚主导项。",
-        "remaining_differences": "协议 20 的 [[16,2,4]] 附加稳定子为推断设置，作者未确认；未舍入值与两位有效数字印数的差值保留在 comparison.csv。"
+        "observed_metrics": "九种协议的首项系数为 45、35、35、7272、1411、3888、2541、1428、48645。按原表两位有效数字符合 9/9。Steane 四档各 2 万次，含 θ=0.4。",
+        "remaining_differences": "距离、单位输出 T 成本与输出数三列来自原表，未独立推导。协议 20 的内码构造含推断，作者未确认，不能按显示精度处理。"
       }
     },
     {
@@ -6639,7 +6653,7 @@
       "author_code_status": "not_confirmed",
       "reusable_part": "复用高斯正交分量传播、Q 函数保真度公式与 Mathematica EPS 矢量曲线提取。",
       "missing_conditions": "无。原文公式、图注和矢量曲线齐全。",
-      "comparison_notes": "按式 (fidelity) 与单压缩态公式对照图 1、2 的 357 个矢量顶点，并核对解析极限与极值。详见 directions/control/MULTIPARTITE_CV_COMPARISON.md。",
+      "comparison_notes": "完整复现。图 1、2 共 12 条曲线 357 个矢量顶点最大差 1.15e-5；解析极限、最优增益与 N=27/30 极值结论全部吻合。复跑读取随结果保存的 reference.csv。重新提取 357 个矢量点需要原始 EPS 源包。",
       "sources": [
         {
           "id": "arxiv-quant-ph-9906021v2",
@@ -6662,7 +6676,7 @@
         "protocol": "详见 directions/control/results/multipartite-cv-20261219/protocol.md。",
         "reported_metrics": "图 1（N=2,3,4,8,20,50 等压缩态）与图 2（单压缩态）保真度曲线、零压缩与无限压缩极限、最优增益 g^(N) 及 N=27/30 极值行为。",
         "observed_metrics": "12 条曲线 357 点 RMSE 1.6e-6 至 5.1e-6，最大绝对差 1.15e-5；N=27 极小 0.502704，N=30 极小 0.499850。",
-        "remaining_differences": "仅 EPS 四位小数坐标舍入量级差异。"
+        "remaining_differences": "仅 EPS 四位小数坐标舍入量级差异。复跑读取随结果保存的 reference.csv。重新提取 357 个矢量点需要原始 EPS 源包。"
       }
     },
     {
@@ -6727,21 +6741,21 @@
       "role": "method",
       "collection_status": "reference",
       "reading_scope": "fulltext",
-      "implementation_status": "reproduced",
-      "paper_reproduced": true,
+      "implementation_status": "reference_run",
+      "paper_reproduced": false,
       "code": [
         {
           "project_id": "scipy",
           "relationship": "tool",
-          "reason": "用 SciPy 线性代数、特殊函数与优化器精确复算解析模型。",
+          "reason": "使用 SciPy 与 NumPy。单激发谱演化和图 2 矢量坐标。",
           "source_url": "https://github.com/scipy/scipy",
           "code_url": "https://github.com/scipy/scipy"
         }
       ],
       "author_code_status": "not_confirmed",
-      "reusable_part": "复用单激发谱分解、DCT 正交基完备性检验与 MATLAB EPS 矢量柱/曲线提取。",
-      "missing_conditions": "无。原文公式与主要定量结果齐全。",
-      "comparison_notes": "79 个保真度柱最大绝对差 4.57e-4，320 个纠缠顶点最大绝对差 7.87e-4；N=80 保真度 0.687688（>2/3），纠缠 0.458125；四环 |f|=1。 详见 directions/control/BOSE_SPIN_CHAIN_COMPARISON.md。",
+      "reusable_part": "单激发谱演化和图 2 矢量坐标。",
+      "missing_conditions": "旧报告将绘图顶点数写成 320 个独立值。图 3 的最优时间尚未逐点对照。",
+      "comparison_notes": "旧报告将绘图顶点数写成 320 个独立值。图 3 的最优时间尚未逐点对照。 详见 directions/control/BOSE_SPIN_CHAIN_COMPARISON.md。",
       "sources": [
         {
           "id": "arxiv-quant-ph-0212041v2",
@@ -6757,14 +6771,14 @@
       "experiments": [
         "control-bose-spin-chain"
       ],
-      "implementation_summary": "完整复现。79 个保真度柱最大绝对差 4.57e-4，320 个纠缠顶点最大绝对差 7.87e-4；N=80 保真度 0.687688（>2/3），纠缠 0.458125；四环 |f|=1。",
+      "implementation_summary": "部分复现。图 2 的 79 根柱和 79 个纠缠点最大绝对差分别为 0.000457、0.000787。N=80 时保真度 0.687688，高于 2/3。",
       "reproduction_validation": {
         "paper_version": "Physical Review Letters 91, 207901 (2003)；arXiv:quant-ph/0212041v2",
-        "data_split": "固定解析模型与精确矩阵演化，无训练、抽样或选模。",
-        "protocol": "详见 directions/control/results/bose-spin-chain-20261219/protocol.md。",
-        "reported_metrics": "图 2（N=2..80）最大保真度柱、最大共享纠缠曲线，N=2,4,8,80 的数值结论，四自旋环完美传态与 Airy 渐近式。",
-        "observed_metrics": "79 个保真度柱最大绝对差 4.57e-4，320 个纠缠顶点最大绝对差 7.87e-4；N=80 保真度 0.687688（>2/3），纠缠 0.458125；四环 |f|=1。",
-        "remaining_differences": "仅 MATLAB 整数 EPS 坐标舍入差异；图 3 的 t0 依赖作者离散网格选点，原文式 (line) 贝塞尔级数印刷缺相位因子，单列说明。"
+        "data_split": "单激发谱演化和图 2 矢量坐标。按所列参数和取点计算。无模型训练。",
+        "protocol": "原判据见 directions/control/results/bose-spin-chain-20261219/protocol.md。实算范围与差异见 directions/control/BOSE_SPIN_CHAIN_COMPARISON.md。",
+        "reported_metrics": "图 2（N=2..80）最大保真度柱、最大共享纠缠曲线，N=2,4,8,80 的数值结论，四自旋环完美传态与 Airy 渐近式。 图 3 的最优时间。",
+        "observed_metrics": "图 2 的 79 根柱和 79 个纠缠点最大绝对差分别为 0.000457、0.000787。N=80 时保真度 0.687688，高于 2/3。",
+        "remaining_differences": "旧报告将绘图顶点数写成 320 个独立值。图 3 的最优时间尚未逐点对照。"
       }
     },
     {
@@ -6782,21 +6796,21 @@
       "role": "method",
       "collection_status": "reference",
       "reading_scope": "fulltext",
-      "implementation_status": "reproduced",
-      "paper_reproduced": true,
+      "implementation_status": "reference_run",
+      "paper_reproduced": false,
       "code": [
         {
           "project_id": "scipy",
           "relationship": "tool",
-          "reason": "用 SciPy 线性代数、特殊函数与优化器精确复算解析模型。",
+          "reason": "使用 SciPy 与 NumPy。高斯传态最优增益与熵函数。",
           "source_url": "https://github.com/scipy/scipy",
           "code_url": "https://github.com/scipy/scipy"
         }
       ],
       "author_code_status": "not_confirmed",
-      "reusable_part": "复用高斯正交分量传播、PPT 辛本征值公式与 PScript 矢量曲线提取。",
-      "missing_conditions": "无。原文公式与主要定量结果齐全。",
-      "comparison_notes": "主图 152 个顶点最大绝对差 2.05e-3，插图 30 个顶点最大绝对差 9.63e-4；最优增益误差 0，E_F 恒等式误差 <=1.71e-13。 详见 directions/control/ADESSO_OPTIMAL_TELEPORTATION_COMPARISON.md。",
+      "reusable_part": "高斯传态最优增益与熵函数。",
+      "missing_conditions": "插图两种非最优资源尚未分别重建，不能用同一条等压缩参照代替。",
+      "comparison_notes": "插图两种非最优资源尚未分别重建，不能用同一条等压缩参照代替。 详见 directions/control/ADESSO_OPTIMAL_TELEPORTATION_COMPARISON.md。",
       "sources": [
         {
           "id": "arxiv-quant-ph-0412125",
@@ -6812,14 +6826,14 @@
       "experiments": [
         "control-adesso-optimal-teleportation"
       ],
-      "implementation_summary": "完整复现。主图 152 个顶点最大绝对差 2.05e-3，插图 30 个顶点最大绝对差 9.63e-4；最优增益误差 0，E_F 恒等式误差 <=1.71e-13。",
+      "implementation_summary": "部分复现。真空极限的熵由 1 改为 0。图 1 六条主线最大差 0.00205，插图最优线最大差 0.000963。",
       "reproduction_validation": {
         "paper_version": "Physical Review Letters 95, 150503 (2005)；arXiv:quant-ph/0412125v4",
-        "data_split": "固定解析模型与精确矩阵演化，无训练、抽样或选模。",
-        "protocol": "详见 directions/control/results/adesso-optimal-teleportation-20261219/protocol.md。",
-        "reported_metrics": "图 1 主图 N=2,3,4,8,20,50 最优保真度曲线，N=3 插图最优实线，以及 E_F、f(eta)、E_T、E_tau 的解析关系。",
-        "observed_metrics": "主图 152 个顶点最大绝对差 2.05e-3，插图 30 个顶点最大绝对差 9.63e-4；最优增益误差 0，E_F 恒等式误差 <=1.71e-13。",
-        "remaining_differences": "仅 PScript 整数坐标舍入差异；源包 TeX 式 (dopt) 字面渐近行为与式 (fidn) 的极限差异单列说明。"
+        "data_split": "高斯传态最优增益与熵函数。按所列参数和取点计算。无模型训练。",
+        "protocol": "原判据见 directions/control/results/adesso-optimal-teleportation-20261219/protocol.md。实算范围与差异见 directions/control/ADESSO_OPTIMAL_TELEPORTATION_COMPARISON.md。",
+        "reported_metrics": "图 1 主图 N=2,3,4,8,20,50 最优保真度曲线，N=3 插图最优实线，以及 E_F、f(eta)、E_T、E_tau 的解析关系。 插图还包括两条非最优参照线。",
+        "observed_metrics": "真空极限的熵由 1 改为 0。图 1 六条主线最大差 0.00205，插图最优线最大差 0.000963。",
+        "remaining_differences": "插图两种非最优资源尚未分别重建，不能用同一条等压缩参照代替。"
       }
     },
     {
@@ -6837,21 +6851,21 @@
       "role": "method",
       "collection_status": "reference",
       "reading_scope": "fulltext",
-      "implementation_status": "reproduced",
-      "paper_reproduced": true,
+      "implementation_status": "reference_run",
+      "paper_reproduced": false,
       "code": [
         {
           "project_id": "scipy",
           "relationship": "tool",
-          "reason": "用 SciPy 线性代数、特殊函数与优化器精确复算解析模型。",
+          "reason": "使用 SciPy 与 NumPy。热运动离子门的密度矩阵、表 I 和 EPS 全曲线。",
           "source_url": "https://github.com/scipy/scipy",
           "code_url": "https://github.com/scipy/scipy"
         }
       ],
       "author_code_status": "not_confirmed",
-      "reusable_part": "复用相空间闭合轨道解析式、Laguerre 热态平均与 gnuplot EPS 相对坐标折线提取。",
-      "missing_conditions": "无。原文公式与主要定量结果齐全。",
-      "comparison_notes": "图 5(a) 385 点最大绝对差 3.27e-3；图 7 317 点 RMSE 0.0128、峰值 0.92314；表 I 9/9 一致；K=2 理想快门保真度 1.0。 详见 directions/control/SORENSEN_MOLMER_GATE_COMPARISON.md。",
+      "reusable_part": "热运动离子门的密度矩阵、表 I 和 EPS 全曲线。",
+      "missing_conditions": "图 5(a) 的 1537 点和图 7 的 317 点全部保留，最大偏差 5.242 和 81.748 个 EPS 单位，均超过上限 5。",
+      "comparison_notes": "图 5(a) 的 1537 点和图 7 的 317 点全部保留，最大偏差 5.242 和 81.748 个 EPS 单位，均超过上限 5。 详见 directions/control/SORENSEN_MOLMER_GATE_COMPARISON.md。",
       "sources": [
         {
           "id": "arxiv-quant-ph-0002024",
@@ -6867,14 +6881,14 @@
       "experiments": [
         "control-sorensen-molmer-gate"
       ],
-      "implementation_summary": "完整复现。图 5(a) 385 点最大绝对差 3.27e-3；图 7 317 点 RMSE 0.0128、峰值 0.92314；表 I 9/9 一致；K=2 理想快门保真度 1.0。",
+      "implementation_summary": "部分复现。表 I 最大差 1.78×10⁻¹⁵ μs。图 7 峰值 0.923139，对原文 0.92 高 0.003139。",
       "reproduction_validation": {
         "paper_version": "Physical Review A 62, 022311 (2000)；arXiv:quant-ph/0002024",
-        "data_split": "固定解析模型与精确矩阵演化，无训练、抽样或选模。",
-        "protocol": "详见 directions/control/results/sorensen-molmer-gate-20261219/protocol.md。",
+        "data_split": "热运动离子门的密度矩阵、表 I 和 EPS 全曲线。按所列参数和取点计算。无模型训练。",
+        "protocol": "原判据见 directions/control/results/sorensen-molmer-gate-20261219/protocol.md。实算范围与差异见 directions/control/SORENSEN_MOLMER_GATE_COMPARISON.md。",
         "reported_metrics": "图 5(a) 弱场区四密度矩阵曲线，图 7 非 Lamb-Dicke 保真度曲线（峰值 0.92），表 I 门时间与式 (fidheat2) 加热公式。",
-        "observed_metrics": "图 5(a) 385 点最大绝对差 3.27e-3；图 7 317 点 RMSE 0.0128、峰值 0.92314；表 I 9/9 一致；K=2 理想快门保真度 1.0。",
-        "remaining_differences": "图 5(a) 与图 7 为 gnuplot 整数坐标舍入量级；图 5(b) 强场快门的非 Lamb-Dicke 高阶修正未纳入通过判据。"
+        "observed_metrics": "表 I 最大差 1.78×10⁻¹⁵ μs。图 7 峰值 0.923139，对原文 0.92 高 0.003139。",
+        "remaining_differences": "图 5(a) 的 1537 点和图 7 的 317 点全部保留，最大偏差 5.242 和 81.748 个 EPS 单位，均超过上限 5。"
       }
     },
     {
@@ -6893,21 +6907,21 @@
       "role": "method",
       "collection_status": "reference",
       "reading_scope": "fulltext",
-      "implementation_status": "reproduced",
-      "paper_reproduced": true,
+      "implementation_status": "reference_run",
+      "paper_reproduced": false,
       "code": [
         {
           "project_id": "scipy",
           "relationship": "tool",
-          "reason": "用 SciPy 线性代数、特殊函数与优化器精确复算解析模型。",
+          "reason": "沿用项目科学计算环境，以 NumPy 实现。级联门计数、阈值和表 2 矩阵乘积。",
           "source_url": "https://github.com/scipy/scipy",
           "code_url": "https://github.com/scipy/scipy"
         }
       ],
       "author_code_status": "not_confirmed",
-      "reusable_part": "复用级联码位置组合计数与 Pauli/Clifford 共轭矩阵检验。",
-      "missing_conditions": "无。原文公式与主要定量结果齐全。",
-      "comparison_notes": "17/17 宏精确一致；四类阈值精确值为 2.96564, 1.34551, 2.17248, 0.85731e-6，按原文两位有效数字 4/4 吻合。 详见 directions/qec/KLZ_THRESHOLDS_COMPARISON.md。",
+      "reusable_part": "级联门计数、阈值和表 2 矩阵乘积。",
+      "missing_conditions": "按表 1 的矩阵，NSi 与 −i SiN 仍不等价，另一条只差负号。开销示例由本地参数算出，4¹⁰=1048576，2³⁰=1073741824。",
+      "comparison_notes": "按表 1 的矩阵，NSi 与 −i SiN 仍不等价，另一条只差负号。开销示例由本地参数算出，4¹⁰=1048576，2³⁰=1073741824。 详见 directions/qec/KLZ_THRESHOLDS_COMPARISON.md。",
       "sources": [
         {
           "id": "arxiv-quant-ph-9702058",
@@ -6923,14 +6937,14 @@
       "experiments": [
         "qec-klz-thresholds"
       ],
-      "implementation_summary": "完整复现。17/17 宏精确一致；四类阈值精确值为 2.96564, 1.34551, 2.17248, 0.85731e-6，按原文两位有效数字 4/4 吻合。",
+      "implementation_summary": "部分复现。17 个计数和 4 个阈值均按显示精度吻合。表 2 严格相等 7/9，允许单位模相位后 8/9。",
       "reproduction_validation": {
         "paper_version": "Proceedings of the Royal Society A 454, 365–384 (1998)；arXiv:quant-ph/9702058",
-        "data_split": "固定解析模型与精确矩阵演化，无训练、抽样或选模。",
-        "protocol": "详见 directions/qec/results/klz-thresholds-20261219/protocol.md。",
+        "data_split": "级联门计数、阈值和表 2 矩阵乘积。按所列参数和取点计算。无模型训练。",
+        "protocol": "原判据见 directions/qec/results/klz-thresholds-20261219/protocol.md。实算范围与差异见 directions/qec/KLZ_THRESHOLDS_COMPARISON.md。",
         "reported_metrics": "17 个 TeX 计数宏，双比特门阈值 3.0/1.3e-6，|pi/8> 阈值 2.2/0.9e-6，以及表 2 共轭关系。",
-        "observed_metrics": "17/17 宏精确一致；四类阈值精确值为 2.96564, 1.34551, 2.17248, 0.85731e-6，按原文两位有效数字 4/4 吻合。",
-        "remaining_differences": "表 2 中 NSi 与 (S⊗I)N2 两条恒等式与矩阵表示相差负号（印刷符号笔误），如实保留；原文无数值仿真曲线。"
+        "observed_metrics": "17 个计数和 4 个阈值均按显示精度吻合。表 2 严格相等 7/9，允许单位模相位后 8/9。",
+        "remaining_differences": "按表 1 的矩阵，NSi 与 −i SiN 仍不等价，另一条只差负号。开销示例由本地参数算出，4¹⁰=1048576，2³⁰=1073741824。"
       }
     },
     {
@@ -6956,15 +6970,15 @@
         {
           "project_id": "scipy",
           "relationship": "tool",
-          "reason": "用 SciPy 线性代数、特殊函数与优化器精确复算解析模型。",
+          "reason": "使用 SciPy 与 NumPy。单激发邻接矩阵演化与解析传输幅度。",
           "source_url": "https://github.com/scipy/scipy",
           "code_url": "https://github.com/scipy/scipy"
         }
       ],
       "author_code_status": "not_confirmed",
-      "reusable_part": "复用单激发邻接矩阵谱分解、笛卡尔积与列投影构造。",
-      "missing_conditions": "无。原文公式与主要定量结果齐全。",
-      "comparison_notes": "均匀链 N=4..12 最大概率均严格小于 1（N=4 为 0.999915）；超立方体 d=1..6、工程化链 N=2..40、列投影与海森堡等价误差均 <1e-11。 详见 directions/control/CHRISTANDL_PERFECT_TRANSFER_COMPARISON.md。",
+      "reusable_part": "单激发邻接矩阵演化与解析传输幅度。",
+      "missing_conditions": "均匀链有限时间扫描只检验选定时窗。任意时刻能否完美传输沿用原文谱条件，未由采样推断。",
+      "comparison_notes": "均匀链有限时间扫描只检验选定时窗。任意时刻能否完美传输沿用原文谱条件，未由采样推断。 详见 directions/control/CHRISTANDL_PERFECT_TRANSFER_COMPARISON.md。",
       "sources": [
         {
           "id": "arxiv-quant-ph-0309131v2",
@@ -6980,14 +6994,14 @@
       "experiments": [
         "control-christandl-perfect-transfer"
       ],
-      "implementation_summary": "完整复现。均匀链 N=4..12 最大概率均严格小于 1（N=4 为 0.999915）；超立方体 d=1..6、工程化链 N=2..40、列投影与海森堡等价误差均 <1e-11。",
+      "implementation_summary": "完整复现。普通超立方体、三顶点路径的笛卡尔积和工程链均达到单位传输概率。路径积直接演化与解析值最大差 6.67×10⁻¹⁶。",
       "reproduction_validation": {
         "paper_version": "Physical Review Letters 92, 187902 (2004)；arXiv:quant-ph/0309131v2",
-        "data_split": "固定解析模型与精确矩阵演化，无训练、抽样或选模。",
-        "protocol": "详见 directions/control/results/christandl-perfect-transfer-20261219/protocol.md。",
+        "data_split": "单激发邻接矩阵演化与解析传输幅度。按所列参数和取点计算。无模型训练。",
+        "protocol": "原判据见 directions/control/results/christandl-perfect-transfer-20261219/protocol.md。实算范围与差异见 directions/control/CHRISTANDL_PERFECT_TRANSFER_COMPARISON.md。",
         "reported_metrics": "均匀链仅 N=2,3 完美传态；超立方体在 t=pi/2 与 t=pi/sqrt(2) 完美传态且距离 2log3 N；工程化链 F(t)=[-i sin(lambda t/2)]^(N-1)。",
-        "observed_metrics": "均匀链 N=4..12 最大概率均严格小于 1（N=4 为 0.999915）；超立方体 d=1..6、工程化链 N=2..40、列投影与海森堡等价误差均 <1e-11。",
-        "remaining_differences": "无；原文仅有 LaTeX 示意图，无外部数据曲线，全部定量结论均经矩阵演化核对。"
+        "observed_metrics": "普通超立方体、三顶点路径的笛卡尔积和工程链均达到单位传输概率。路径积直接演化与解析值最大差 6.67×10⁻¹⁶。",
+        "remaining_differences": "均匀链有限时间扫描只检验选定时窗。任意时刻能否完美传输沿用原文谱条件，未由采样推断。"
       }
     },
     {
@@ -7012,15 +7026,15 @@
         {
           "project_id": "scipy",
           "relationship": "tool",
-          "reason": "用 SciPy 积分、特殊函数与线性代数精确复算解析模型。",
+          "reason": "使用 SciPy 与 NumPy。有限压缩梳状码字的分峰积分、Wigner 边缘与 18 维移位码。",
           "source_url": "https://github.com/scipy/scipy",
           "code_url": "https://github.com/scipy/scipy"
         }
       ],
       "author_code_status": "not_confirmed",
-      "reusable_part": "复用高斯梳状波函数求和、Parseval 求导积分与 qudit Pauli 子空间投影检验。",
-      "missing_conditions": "无。原文公式与主要定量结果齐全。",
-      "comparison_notes": "Delta=0.5 错误率 0.0121915，Delta=0.25 为 5.35165e-7；式 (38) 上界成立；Delta=k=0.214 精确光子数 10.4294；9 个错误子空间张满 C^18。 详见 directions/qec/GKP_CODEWORDS_COMPARISON.md。",
+      "reusable_part": "有限压缩梳状码字的分峰积分、Wigner 边缘与 18 维移位码。",
+      "missing_conditions": "图 2 为分布和包络对照。式 (39) 是量级估计，Δ=0.25 的二阶矩光子数 7.51492，估算 16，二者不可当成恒等式。",
+      "comparison_notes": "图 2 为分布和包络对照。式 (39) 是量级估计，Δ=0.25 的二阶矩光子数 7.51492，估算 16，二者不可当成恒等式。 详见 directions/qec/GKP_CODEWORDS_COMPARISON.md。",
       "sources": [
         {
           "id": "arxiv-quant-ph-0008040",
@@ -7036,14 +7050,14 @@
       "experiments": [
         "qec-gkp-codewords"
       ],
-      "implementation_summary": "完整复现。Delta=0.5 错误率 0.0121915，Delta=0.25 为 5.35165e-7；式 (38) 上界成立；Delta=k=0.214 精确光子数 10.4294；9 个错误子空间张满 C^18。",
+      "implementation_summary": "完整复现。Δ=0.5、0.25 的误码率为 1.21915% 和 5.35165×10⁻⁷，符合约 1% 和低于 10⁻⁶。图 2 恢复奇偶两族峰，九个峰与高斯包络最大差 3.94×10⁻⁶。九个错误子空间正交。",
       "reproduction_validation": {
         "paper_version": "Physical Review A 64, 012310 (2001)；arXiv:quant-ph/0008040",
-        "data_split": "固定解析模型与精确矩阵/积分求值，无训练、抽样或选模。",
-        "protocol": "详见 directions/qec/results/gkp-codewords-20261220/protocol.md。",
+        "data_split": "有限压缩梳状码字的分峰积分、Wigner 边缘与 18 维移位码。按所列参数和取点计算。无模型训练。",
+        "protocol": "原判据见 directions/qec/results/gkp-codewords-20261220/protocol.md。实算范围与差异见 directions/qec/GKP_CODEWORDS_COMPARISON.md。",
         "reported_metrics": "图 2 概率分布，Delta=0.5 约 1% 与 Delta=0.25 小于 1e-6 的错误率，式 (38) 渐近上界，d=18 九错误子空间正交性。",
-        "observed_metrics": "Delta=0.5 错误率 0.0121915，Delta=0.25 为 5.35165e-7；式 (38) 上界成立；Delta=k=0.214 精确光子数 10.4294；9 个错误子空间张满 C^18。",
-        "remaining_differences": "式 (39) 的 Delta^-2 与式 (31) 波函数直接积分的 1/(2 Delta^2) 相差因子 2，单列说明；无数值仿真图以外的外部数据。"
+        "observed_metrics": "Δ=0.5、0.25 的误码率为 1.21915% 和 5.35165×10⁻⁷，符合约 1% 和低于 10⁻⁶。图 2 恢复奇偶两族峰，九个峰与高斯包络最大差 3.94×10⁻⁶。九个错误子空间正交。",
+        "remaining_differences": "图 2 为分布和包络对照。式 (39) 是量级估计，Δ=0.25 的二阶矩光子数 7.51492，估算 16，二者不可当成恒等式。"
       }
     },
     {
@@ -7067,15 +7081,15 @@
         {
           "project_id": "scipy",
           "relationship": "tool",
-          "reason": "用 SciPy 积分、特殊函数与线性代数精确复算解析模型。",
+          "reason": "使用 SciPy 与 NumPy。位移分布的二维积分、无错概率求根和交替纠错。",
           "source_url": "https://github.com/scipy/scipy",
           "code_url": "https://github.com/scipy/scipy"
         }
       ],
       "author_code_status": "not_confirmed",
-      "reusable_part": "复用 GKP 波函数与 Gauss-Legendre 位移基二维积分。",
-      "missing_conditions": "无。原文公式与主要定量结果齐全。",
-      "comparison_notes": "P_no_error=0.9 对应 Delta=k=0.214376、<n>=10.3912；P_no_error=0.99 对应 Delta=k=0.149030、<n>=22.0149；2000 组随机位移电路检验全对。 详见 directions/qec/GLANCY_KNILL_GKP_COMPARISON.md。",
+      "reusable_part": "位移分布的二维积分、无错概率求根和交替纠错。",
+      "missing_conditions": "旧求和截断漏掉梳齿。原文第 4 页按无错概率指定光子数。若先把 Δ 舍入到 0.149 再代回，得到 22.02706，差 −0.07294，未过 ±0.05。此项作为提前舍入的敏感性对照。",
+      "comparison_notes": "旧求和截断漏掉梳齿。原文第 4 页按无错概率指定光子数。若先把 Δ 舍入到 0.149 再代回，得到 22.02706，差 −0.07294，未过 ±0.05。此项作为提前舍入的敏感性对照。 详见 directions/qec/GLANCY_KNILL_GKP_COMPARISON.md。",
       "sources": [
         {
           "id": "arxiv-quant-ph-0510107",
@@ -7091,14 +7105,14 @@
       "experiments": [
         "qec-glancy-knill-gkp"
       ],
-      "implementation_summary": "完整复现。P_no_error=0.9 对应 Delta=k=0.214376、<n>=10.3912；P_no_error=0.99 对应 Delta=k=0.149030、<n>=22.0149；2000 组随机位移电路检验全对。",
+      "implementation_summary": "完整复现。图 6、7 的无错概率 0.9 和 0.99 分别对应 Δ=0.214371、0.148873，光子数 10.39168、22.06547，对原文 10.4、22.1 差 −0.00832、−0.03453。先解析积掉一个变量复核，两档概率误差均小于 10⁻⁹。",
       "reproduction_validation": {
         "paper_version": "Physical Review A 73, 012325 (2006)；arXiv:quant-ph/0510107",
-        "data_split": "固定解析模型与精确矩阵/积分求值，无训练、抽样或选模。",
-        "protocol": "详见 directions/qec/results/glancy-knill-gkp-20261220/protocol.md。",
+        "data_split": "位移分布的二维积分、无错概率求根和交替纠错。按脚本所列种子和样本数计算，未按结果筛选。无模型训练。",
+        "protocol": "原判据见 directions/qec/results/glancy-knill-gkp-20261220/protocol.md。实算范围与差异见 directions/qec/GLANCY_KNILL_GKP_COMPARISON.md。",
         "reported_metrics": "P_0->1 在 0.5 与 0.25 的数值，P_no_error=0.9/0.99 对应的 Delta=k 与光子数 10.4/22.1，式 (14)–(19) 纠错规则。",
-        "observed_metrics": "P_no_error=0.9 对应 Delta=k=0.214376、<n>=10.3912；P_no_error=0.99 对应 Delta=k=0.149030、<n>=22.0149；2000 组随机位移电路检验全对。",
-        "remaining_differences": "无实质差异；Gauss-Legendre 积分需 80 阶以避免高峰值振子态的混叠。"
+        "observed_metrics": "图 6、7 的无错概率 0.9 和 0.99 分别对应 Δ=0.214371、0.148873，光子数 10.39168、22.06547，对原文 10.4、22.1 差 −0.00832、−0.03453。先解析积掉一个变量复核，两档概率误差均小于 10⁻⁹。",
+        "remaining_differences": "旧求和截断漏掉梳齿。原文第 4 页按无错概率指定光子数。若先把 Δ 舍入到 0.149 再代回，得到 22.02706，差 −0.07294，未过 ±0.05。此项作为提前舍入的敏感性对照。"
       }
     },
     {
@@ -7118,21 +7132,21 @@
       "role": "method",
       "collection_status": "reference",
       "reading_scope": "fulltext",
-      "implementation_status": "reproduced",
-      "paper_reproduced": true,
+      "implementation_status": "reference_run",
+      "paper_reproduced": false,
       "code": [
         {
           "project_id": "scipy",
           "relationship": "tool",
-          "reason": "用 SciPy 积分、特殊函数与线性代数精确复算解析模型。",
+          "reason": "使用 SciPy 与 NumPy。非高斯资源特征函数积分与角度优化。",
           "source_url": "https://github.com/scipy/scipy",
           "code_url": "https://github.com/scipy/scipy"
         }
       ],
       "author_code_status": "not_confirmed",
-      "reusable_part": "复用特征函数 BK 传态积分、解析高斯积分与数值角度最大化交叉验证。",
-      "missing_conditions": "无。原文公式与主要定量结果齐全。",
-      "comparison_notes": "r=1 时光子减态在相干/压缩/Fock 输入下均最优；式 (25)/(26) 角度差 <=1.7e-6；Fock 态 r<=0.5 最大提升 53.70%。 详见 directions/control/DELLANNO_NONGAUSSIAN_TELEPORTATION_COMPARISON.md。",
+      "reusable_part": "非高斯资源特征函数积分与角度优化。",
+      "missing_conditions": "缺图 9–11 的纠缠熵、非高斯度和压缩真空重叠，不能从保真度排序推断三者。",
+      "comparison_notes": "缺图 9–11 的纠缠熵、非高斯度和压缩真空重叠，不能从保真度排序推断三者。 详见 directions/control/DELLANNO_NONGAUSSIAN_TELEPORTATION_COMPARISON.md。",
       "sources": [
         {
           "id": "arxiv-0706.3701",
@@ -7148,14 +7162,14 @@
       "experiments": [
         "control-dellanno-nongaussian-teleportation"
       ],
-      "implementation_summary": "完整复现。r=1 时光子减态在相干/压缩/Fock 输入下均最优；式 (25)/(26) 角度差 <=1.7e-6；Fock 态 r<=0.5 最大提升 53.70%。",
+      "implementation_summary": "部分复现。已比较四种输入和四种资源。低压缩区单光子输入的相对增益最高 53.71%，超过原文 50%。",
       "reproduction_validation": {
         "paper_version": "Physical Review A 76, 022301 (2007)；arXiv:0706.3701v1",
-        "data_split": "固定解析模型与精确矩阵/积分求值，无训练、抽样或选模。",
-        "protocol": "详见 directions/control/results/dellanno-nongaussian-teleportation-20261220/protocol.md。",
-        "reported_metrics": "图 3–5 五类输入下四类资源保真度，式 (25)/(26) 最优 delta，图 8 低压缩区相对提升超过 50%。",
-        "observed_metrics": "r=1 时光子减态在相干/压缩/Fock 输入下均最优；式 (25)/(26) 角度差 <=1.7e-6；Fock 态 r<=0.5 最大提升 53.70%。",
-        "remaining_differences": "仅理想纯态与无损协议（与原文一致）；式 (14)–(15) 交叉项的 phi=pi 符号约定在报告中说明。"
+        "data_split": "非高斯资源特征函数积分与角度优化。按所列参数和取点计算。无模型训练。",
+        "protocol": "原判据见 directions/control/results/dellanno-nongaussian-teleportation-20261220/protocol.md。实算范围与差异见 directions/control/DELLANNO_NONGAUSSIAN_TELEPORTATION_COMPARISON.md。",
+        "reported_metrics": "图 3–5 不同输入下四类资源保真度，式 (25)/(26) 最优 delta，图 8 低压缩区相对提升超过 50%。 图 9–11 资源性质。",
+        "observed_metrics": "已比较四种输入和四种资源。低压缩区单光子输入的相对增益最高 53.71%，超过原文 50%。",
+        "remaining_differences": "缺图 9–11 的纠缠熵、非高斯度和压缩真空重叠，不能从保真度排序推断三者。"
       }
     },
     {
@@ -7175,21 +7189,21 @@
       "role": "method",
       "collection_status": "reference",
       "reading_scope": "fulltext",
-      "implementation_status": "reproduced",
-      "paper_reproduced": true,
+      "implementation_status": "reference_run",
+      "paper_reproduced": false,
       "code": [
         {
           "project_id": "scipy",
           "relationship": "tool",
-          "reason": "用 SciPy 积分、特殊函数与线性代数精确复算解析模型。",
+          "reason": "沿用项目科学计算环境，以 NumPy 实现。振子链协方差演化与部分转置。",
           "source_url": "https://github.com/scipy/scipy",
           "code_url": "https://github.com/scipy/scipy"
         }
       ],
       "author_code_status": "not_confirmed",
-      "reusable_part": "复用二次型哈密顿量精确传播子、PPT 辛本征值对数负性与中点法时变开关。",
-      "missing_conditions": "无。原文公式与主要定量结果齐全。",
-      "comparison_notes": "N=8 开链首峰 0.1747/0.3120/0.4244；t'=0.5 仅降 2.2%，t'=24 趋近基态端点纠缠 0.08853；双振子直接耦合最大 0.75537。 详见 directions/control/EISERT_NEMS_ENTANGLEMENT_COMPARISON.md。",
+      "reusable_part": "振子链协方差演化与部分转置。",
+      "missing_conditions": "弹簧耦合是另一模型，峰 0.39419。缺图 3 的有限温度和品质因数。",
+      "comparison_notes": "弹簧耦合是另一模型，峰 0.39419。缺图 3 的有限温度和品质因数。 详见 directions/control/EISERT_NEMS_ENTANGLEMENT_COMPARISON.md。",
       "sources": [
         {
           "id": "arxiv-quant-ph-0311113",
@@ -7205,14 +7219,14 @@
       "experiments": [
         "control-eisert-nems-entanglement"
       ],
-      "implementation_summary": "完整复现。N=8 开链首峰 0.1747/0.3120/0.4244；t'=0.5 仅降 2.2%，t'=24 趋近基态端点纠缠 0.08853；双振子直接耦合最大 0.75537。",
+      "implementation_summary": "部分复现。修正模序后，c=0.1 开链在 t≤6 的峰由 0.174695 降至数值零，延至 t=50 得 0.071377。双振子直接耦合峰 1.09861，超过 0.6，使用自然对数。",
       "reproduction_validation": {
         "paper_version": "Physical Review Letters 93, 190402 (2004)；arXiv:quant-ph/0311113",
-        "data_split": "固定解析模型与精确矩阵/积分求值，无训练、抽样或选模。",
-        "protocol": "详见 directions/control/results/eisert-nems-entanglement-20261220/protocol.md。",
+        "data_split": "振子链协方差演化与部分转置。按所列参数和取点计算。无模型训练。",
+        "protocol": "原判据见 directions/control/results/eisert-nems-entanglement-20261220/protocol.md。实算范围与差异见 directions/control/EISERT_NEMS_ENTANGLEMENT_COMPARISON.md。",
         "reported_metrics": "图 1 N=8 周期/开链三档 c 的纠缠曲线，图 2 t'<1 无损与慢开关下降，双振子 c=0.4 对数负性 >0.6。",
-        "observed_metrics": "N=8 开链首峰 0.1747/0.3120/0.4244；t'=0.5 仅降 2.2%，t'=24 趋近基态端点纠缠 0.08853；双振子直接耦合最大 0.75537。",
-        "remaining_differences": "图 3 热浴离散截断参数 M、Lambda 未在原文给出，未纳入达标范围；弹簧模型基态次近邻非零，单列说明。"
+        "observed_metrics": "修正模序后，c=0.1 开链在 t≤6 的峰由 0.174695 降至数值零，延至 t=50 得 0.071377。双振子直接耦合峰 1.09861，超过 0.6，使用自然对数。",
+        "remaining_differences": "弹簧耦合是另一模型，峰 0.39419。缺图 3 的有限温度和品质因数。"
       }
     },
     {
@@ -7231,21 +7245,21 @@
       "role": "method",
       "collection_status": "reference",
       "reading_scope": "fulltext",
-      "implementation_status": "reproduced",
-      "paper_reproduced": true,
+      "implementation_status": "reference_run",
+      "paper_reproduced": false,
       "code": [
         {
           "project_id": "scipy",
           "relationship": "tool",
-          "reason": "用 SciPy 积分、特殊函数与线性代数精确复算解析模型。",
+          "reason": "沿用项目科学计算环境，以 NumPy 实现。连续变量积分核与猫态交换分支。",
           "source_url": "https://github.com/scipy/scipy",
           "code_url": "https://github.com/scipy/scipy"
         }
       ],
       "author_code_status": "not_confirmed",
-      "reusable_part": "复用积分核离散对角化、二元熵渐近检验与猫态交换波函数构造。",
-      "missing_conditions": "无。原文公式与主要定量结果齐全。",
-      "comparison_notes": "高斯核纠缠与闭式差 <=8.6e-4，迹差 -2.5e-4；|A0|^2=0.3 猫态 d>=1.5 交换后由 0.8813 升至 1.0000 ebit。 详见 directions/control/PARKER_CV_ENTANGLEMENT_COMPARISON.md。",
+      "reusable_part": "连续变量积分核与猫态交换分支。",
+      "missing_conditions": "固定分支扫描 d 没有覆盖图 4、5 在 d=1、μ=0 和 0.5 时的 a、b 曲面。",
+      "comparison_notes": "固定分支扫描 d 没有覆盖图 4、5 在 d=1、μ=0 和 0.5 时的 a、b 曲面。 详见 directions/control/PARKER_CV_ENTANGLEMENT_COMPARISON.md。",
       "sources": [
         {
           "id": "arxiv-quant-ph-9906098",
@@ -7261,14 +7275,14 @@
       "experiments": [
         "control-parker-cv-entanglement"
       ],
-      "implementation_summary": "完整复现。高斯核纠缠与闭式差 <=8.6e-4，迹差 -2.5e-4；|A0|^2=0.3 猫态 d>=1.5 交换后由 0.8813 升至 1.0000 ebit。",
+      "implementation_summary": "部分复现。μ=a=b=0、d=1 时纠缠从 0.837251 降至 0.799569，差 −0.037682。d=1.5 时才在该组样点中看到正增益。",
       "reproduction_validation": {
         "paper_version": "Physical Review A 61, 032305 (2000)；arXiv:quant-ph/9906098",
-        "data_split": "固定解析模型与精确矩阵/积分求值，无训练、抽样或选模。",
-        "protocol": "详见 directions/control/results/parker-cv-entanglement-20261220/protocol.md。",
+        "data_split": "连续变量积分核与猫态交换分支。按所列参数和取点计算。无模型训练。",
+        "protocol": "原判据见 directions/control/results/parker-cv-entanglement-20261220/protocol.md。实算范围与差异见 directions/control/PARKER_CV_ENTANGLEMENT_COMPARISON.md。",
         "reported_metrics": "式 (40)–(42) 高斯纠缠与式 (30) 迹，图 2 猫态纠缠最大值与大 d 极限，图 4/5 猫态交换纯化。",
-        "observed_metrics": "高斯核纠缠与闭式差 <=8.6e-4，迹差 -2.5e-4；|A0|^2=0.3 猫态 d>=1.5 交换后由 0.8813 升至 1.0000 ebit。",
-        "remaining_differences": "正文 A0=sqrt(0.5),d=1 的约数 0.881 与精确二维网格 0.9484 有差异；式 (45) 的 +2d^2 符号按式 (47) 的 exp(-2d^2) 处理并单列。"
+        "observed_metrics": "μ=a=b=0、d=1 时纠缠从 0.837251 降至 0.799569，差 −0.037682。d=1.5 时才在该组样点中看到正增益。",
+        "remaining_differences": "固定分支扫描 d 没有覆盖图 4、5 在 d=1、μ=0 和 0.5 时的 a、b 曲面。"
       }
     },
     {
@@ -7287,21 +7301,21 @@
       "role": "method",
       "collection_status": "reference",
       "reading_scope": "fulltext",
-      "implementation_status": "reproduced",
-      "paper_reproduced": true,
+      "implementation_status": "reference_run",
+      "paper_reproduced": false,
       "code": [
         {
           "project_id": "scipy",
           "relationship": "tool",
-          "reason": "用 SciPy 积分、求根与稀疏/稠密线性代数精确复算解析模型。",
+          "reason": "使用 SciPy 与 NumPy。IPS 光子数级数、闭式和阈值。",
           "source_url": "https://github.com/scipy/scipy",
           "code_url": "https://github.com/scipy/scipy"
         }
       ],
       "author_code_status": "not_confirmed",
-      "reusable_part": "复用特征函数传态积分、Markov 链基本矩阵与辛本征值部分转置判据。",
-      "missing_conditions": "无。原文公式与主要定量结果齐全。",
-      "comparison_notes": "式 (21) 级数与式 (22) 闭式差 <=2.4e-9；tau_eff=0.8/0.9 时 x_th=0.566992/0.708055，x_{2/3}=0.242679/0.207558。 详见 directions/control/OLIVARES_IPS_TELEPORTATION_COMPARISON.md。",
+      "reusable_part": "IPS 光子数级数、闭式和阈值。",
+      "missing_conditions": "图 4 仍缺原曲线的逐点比较。",
+      "comparison_notes": "图 4 仍缺原曲线的逐点比较。 详见 directions/control/OLIVARES_IPS_TELEPORTATION_COMPARISON.md。",
       "sources": [
         {
           "id": "0209140",
@@ -7317,14 +7331,14 @@
       "experiments": [
         "control-olivares-ips-teleportation"
       ],
-      "implementation_summary": "完整复现。式 (21) Fock 级数与式 (22) 闭式最大差 <1e-8（x<=0.5 时 <1e-11）；tau_eff=0.5 时全程低于 TWB；tau_eff=0.8/0.9 时改进阈值 x_th=0.566992/0.708055，2/3 安全窗口 x_{2/3}=0.242679/0.207558 均非空且满足 x_th>1/3。",
+      "implementation_summary": "部分复现。截断到 48 阶，式 (21) 与 (22) 误差不超过 3.6×10⁻¹⁵。图 5 的阈值次序通过，缺失交点用空值表示。",
       "reproduction_validation": {
         "paper_version": "Physical Review A 67, 032314 (2003)；arXiv:quant-ph/0209140v2",
-        "data_split": "固定解析模型与精确矩阵/积分求值，无训练、抽样或选模。",
-        "protocol": "详见 directions/control/results/olivares-ips-teleportation-20261220/protocol.md。",
+        "data_split": "IPS 光子数级数、闭式和阈值。按所列参数和取点计算。无模型训练。",
+        "protocol": "原判据见 directions/control/results/olivares-ips-teleportation-20261220/protocol.md。实算范围与差异见 directions/control/OLIVARES_IPS_TELEPORTATION_COMPARISON.md。",
         "reported_metrics": "图 4 保真度曲线、图 5 改进阈值 x_th 与 x_{2/3}<x<x_th 安全窗口，tau_eff=0.5 时始终低于 TWB。",
-        "observed_metrics": "完整复现。式 (21) Fock 级数与式 (22) 闭式最大差 <1e-8（x<=0.5 时 <1e-11）；tau_eff=0.5 时全程低于 TWB；tau_eff=0.8/0.9 时改进阈值 x_th=0.566992/0.708055，2/3 安全窗口 x_{2/3}=0.242679/0.207558 均非空且满足 x_th>1/3。",
-        "remaining_differences": "仅理想纯态 TWB 与相干态输入；原文图 5 未印数值表，阈值按式 (22)-(23) 求根。"
+        "observed_metrics": "截断到 48 阶，式 (21) 与 (22) 误差不超过 3.6×10⁻¹⁵。图 5 的阈值次序通过，缺失交点用空值表示。",
+        "remaining_differences": "图 4 仍缺原曲线的逐点比较。"
       }
     },
     {
@@ -7343,21 +7357,21 @@
       "role": "method",
       "collection_status": "reference",
       "reading_scope": "fulltext",
-      "implementation_status": "reproduced",
-      "paper_reproduced": true,
+      "implementation_status": "reference_run",
+      "paper_reproduced": false,
       "code": [
         {
           "project_id": "scipy",
           "relationship": "tool",
-          "reason": "用 SciPy 积分、求根与稀疏/稠密线性代数精确复算解析模型。",
+          "reason": "使用 SciPy 与 NumPy。条件 EPR 传态的保真度、熵及相位分布。",
           "source_url": "https://github.com/scipy/scipy",
           "code_url": "https://github.com/scipy/scipy"
         }
       ],
       "author_code_status": "not_confirmed",
-      "reusable_part": "复用特征函数传态积分、Markov 链基本矩阵与辛本征值部分转置判据。",
-      "missing_conditions": "无。原文公式与主要定量结果齐全。",
-      "comparison_notes": "lambda=0.8 相干态保真度 0.900000/0.924585（原文 0.9000/0.9246）；最大提升 15.28% 位于 lambda=0.3720；lambda_ps(2/3)=0.181580。 详见 directions/control/COCHRANE_CONDITIONAL_EPR_COMPARISON.md。",
+      "reusable_part": "条件 EPR 传态的保真度、熵及相位分布。",
+      "missing_conditions": "两种最优点不能互换。图 4、5 的扫描尚未对齐。",
+      "comparison_notes": "两种最优点不能互换。图 4、5 的扫描尚未对齐。 详见 directions/control/COCHRANE_CONDITIONAL_EPR_COMPARISON.md。",
       "sources": [
         {
           "id": "0108051",
@@ -7373,14 +7387,14 @@
       "experiments": [
         "control-cochrane-conditional-epr"
       ],
-      "implementation_summary": "完整复现。lambda=0.8 时标准/光子减除相干态保真度为 0.900000/0.924585（原文 0.9000/0.9246）；最大相对提升 15.28% 位于 lambda=0.372026；lambda_ps(2/3)=0.181580 形成非空量子窗口；条件资源冯·诺依曼熵全程更高；数差-相位和协议在中等压缩下条件资源优于标准资源，高压缩或大 k 时标准资源反超，与图 7-8 一致。",
+      "implementation_summary": "部分复现。按原文第 16 页最大化绝对差，λ=0.372026，两保真度为 0.790866、0.686013，差 0.104853，提升 15.28%。另以相对提升为目标，峰值 15.57% 出现在 λ=0.322185。",
       "reproduction_validation": {
         "paper_version": "Physical Review A 65, 062306 (2002)；arXiv:quant-ph/0108051v1",
-        "data_split": "固定解析模型与精确矩阵/积分求值，无训练、抽样或选模。",
-        "protocol": "详见 directions/control/results/cochrane-conditional-epr-20261220/protocol.md。",
+        "data_split": "条件 EPR 传态的保真度、熵及相位分布。按所列参数和取点计算。无模型训练。",
+        "protocol": "原判据见 directions/control/results/cochrane-conditional-epr-20261220/protocol.md。实算范围与差异见 directions/control/COCHRANE_CONDITIONAL_EPR_COMPARISON.md。",
         "reported_metrics": "图 9 相干态平均保真度与 2/3 量子窗口、图 3 冯·诺依曼熵增强、图 6 相位和锐化、图 7-8 数差-相位和协议排序。",
-        "observed_metrics": "完整复现。lambda=0.8 时标准/光子减除相干态保真度为 0.900000/0.924585（原文 0.9000/0.9246）；最大相对提升 15.28% 位于 lambda=0.372026；lambda_ps(2/3)=0.181580 形成非空量子窗口；条件资源冯·诺依曼熵全程更高；数差-相位和协议在中等压缩下条件资源优于标准资源，高压缩或大 k 时标准资源反超，与图 7-8 一致。",
-        "remaining_differences": "仅理想无损条件资源与相干态输入；平均保真度经特征函数积分求值。"
+        "observed_metrics": "按原文第 16 页最大化绝对差，λ=0.372026，两保真度为 0.790866、0.686013，差 0.104853，提升 15.28%。另以相对提升为目标，峰值 15.57% 出现在 λ=0.322185。",
+        "remaining_differences": "两种最优点不能互换。图 4、5 的扫描尚未对齐。"
       }
     },
     {
@@ -7406,15 +7420,15 @@
         {
           "project_id": "scipy",
           "relationship": "tool",
-          "reason": "用 SciPy 积分、求根与稀疏/稠密线性代数精确复算解析模型。",
+          "reason": "沿用项目科学计算环境，以 NumPy 实现。总光子数投影、损耗下的产率与 QND 时间窗。",
           "source_url": "https://github.com/scipy/scipy",
           "code_url": "https://github.com/scipy/scipy"
         }
       ],
       "author_code_status": "not_confirmed",
-      "reusable_part": "复用特征函数传态积分、Markov 链基本矩阵与辛本征值部分转置判据。",
-      "missing_conditions": "无。原文公式与主要定量结果齐全。",
-      "comparison_notes": "r=1 时 m=16 纠缠增加概率 0.999999、每对效率 2.032369 ebits；QND 时间窗 2.4868 ns < T < 28.8095 ns，原文 8 ns 位于窗内。 详见 directions/control/DUAN_GAUSSIAN_PURIFICATION_COMPARISON.md。",
+      "reusable_part": "总光子数投影、损耗下的产率与 QND 时间窗。",
+      "missing_conditions": "固定 j 的条件纠缠保持不变，损耗降低选中概率和总产率。有限 m 不等于渐近极限。",
+      "comparison_notes": "固定 j 的条件纠缠保持不变，损耗降低选中概率和总产率。有限 m 不等于渐近极限。 详见 directions/control/DUAN_GAUSSIAN_PURIFICATION_COMPARISON.md。",
       "sources": [
         {
           "id": "9912017",
@@ -7430,14 +7444,14 @@
       "experiments": [
         "control-duan-gaussian-purification"
       ],
-      "implementation_summary": "完整复现。r=1 时 m=2,4,8,16 的纠缠增加概率为 0.203507/0.896714/0.999032/0.999999，每对蒸馏效率单调上升至 2.032369 ebits；双侧损耗符合使总产率下降而条件纠缠不变；式 (9) 时间窗为 2.4868 ns < T < 28.8095 ns，原文 8 ns 位于窗内。",
+      "implementation_summary": "完整复现。m 模投影子空间维数为 C(j+m−1,j)。m=16 时每对 2.03237 ebits，初始 2.33691。式 (9) 给出 2.487 至 28.809 ns，原文 8 ns 在窗内。",
       "reproduction_validation": {
         "paper_version": "Physical Review Letters 84, 4002 (2000)；arXiv:quant-ph/9912017v2",
-        "data_split": "固定解析模型与精确矩阵/积分求值，无训练、抽样或选模。",
-        "protocol": "详见 directions/control/results/duan-gaussian-purification-20261220/protocol.md。",
+        "data_split": "总光子数投影、损耗下的产率与 QND 时间窗。按所列参数和取点计算。无模型训练。",
+        "protocol": "原判据见 directions/control/results/duan-gaussian-purification-20261220/protocol.md。实算范围与差异见 directions/control/DUAN_GAUSSIAN_PURIFICATION_COMPARISON.md。",
         "reported_metrics": "纯态渐近最优效率、损耗下 p'_j 修正与式 (9) QND 测量时间窗。",
-        "observed_metrics": "完整复现。r=1 时 m=2,4,8,16 的纠缠增加概率为 0.203507/0.896714/0.999032/0.999999，每对蒸馏效率单调上升至 2.032369 ebits；双侧损耗符合使总产率下降而条件纠缠不变；式 (9) 时间窗为 2.4868 ns < T < 28.8095 ns，原文 8 ns 位于窗内。",
-        "remaining_differences": "QND 实现按式 (8)-(9) 核对时间窗，未做含全部缺陷的随机主方程积分。"
+        "observed_metrics": "m 模投影子空间维数为 C(j+m−1,j)。m=16 时每对 2.03237 ebits，初始 2.33691。式 (9) 给出 2.487 至 28.809 ns，原文 8 ns 在窗内。",
+        "remaining_differences": "固定 j 的条件纠缠保持不变，损耗降低选中概率和总产率。有限 m 不等于渐近极限。"
       }
     },
     {
@@ -7465,15 +7479,15 @@
         {
           "project_id": "scipy",
           "relationship": "tool",
-          "reason": "用 SciPy 积分、求根与稀疏/稠密线性代数精确复算解析模型。",
+          "reason": "使用 SciPy 与 NumPy。路径积量子演化、经典到达时间和工程链。",
           "source_url": "https://github.com/scipy/scipy",
           "code_url": "https://github.com/scipy/scipy"
         }
       ],
       "author_code_status": "not_confirmed",
-      "reusable_part": "复用特征函数传态积分、Markov 链基本矩阵与辛本征值部分转置判据。",
-      "missing_conditions": "无。原文公式与主要定量结果齐全。",
-      "comparison_notes": "P_3^{xd} 在 pi/sqrt2 完美传态；经典闭式 4/14/40/114 与 Markov 精确解一致；N_C=2..20 工程化链传输概率均为 1。 详见 directions/control/CHRISTANDL_ARBITRARY_TRANSFER_COMPARISON.md。",
+      "reusable_part": "路径积量子演化、经典到达时间和工程链。",
+      "missing_conditions": "式 (52) 是渐近估计，相应值 14、40、114，差 4、15.285714、41.657143。均匀链限制沿用原文谱论证，有限分母逼近仅作示例。",
+      "comparison_notes": "式 (52) 是渐近估计，相应值 14、40、114，差 4、15.285714、41.657143。均匀链限制沿用原文谱论证，有限分母逼近仅作示例。 详见 directions/control/CHRISTANDL_ARBITRARY_TRANSFER_COMPARISON.md。",
       "sources": [
         {
           "id": "0411020",
@@ -7489,14 +7503,14 @@
       "experiments": [
         "control-christandl-arbitrary-transfer"
       ],
-      "implementation_summary": "完整复现。d=1..4 时 P_3^{xd} 量子完美传态概率均为 1（矩阵演化 d=4 误差 <1e-12），经典闭式 4/14/40/114 与 Markov 链基本矩阵精确解 d=1..3 的 4/18/55.285714 一致；N_C=2..20 工程化链传输概率均为 1（误差 <1e-12）；N=4..20 的 cos(2 theta)/cos(theta) 均为无理数。",
+      "implementation_summary": "完整复现。量子传输时间 π/√2，概率与 1 相差小于 10⁻¹¹。d=2、3、4 的经典精确值 18、55.285714、155.657143，与缩并链差小于 10⁻⁹。",
       "reproduction_validation": {
         "paper_version": "Physical Review A 71, 032312 (2005)；arXiv:quant-ph/0411020v2",
-        "data_split": "固定解析模型与精确矩阵/积分求值，无训练、抽样或选模。",
-        "protocol": "详见 directions/control/results/christandl-arbitrary-transfer-20261220/protocol.md。",
+        "data_split": "路径积量子演化、经典到达时间和工程链。按所列参数和取点计算。无模型训练。",
+        "protocol": "原判据见 directions/control/results/christandl-arbitrary-transfer-20261220/protocol.md。实算范围与差异见 directions/control/CHRISTANDL_ARBITRARY_TRANSFER_COMPARISON.md。",
         "reported_metrics": "两链超立方体通信距离 2log3 N 与指数时间分离、均匀链 N>=4 无理性、工程化链 J_i=sqrt(i(N_C-i))。",
-        "observed_metrics": "完整复现。d=1..4 时 P_3^{xd} 量子完美传态概率均为 1（矩阵演化 d=4 误差 <1e-12），经典闭式 4/14/40/114 与 Markov 链基本矩阵精确解 d=1..3 的 4/18/55.285714 一致；N_C=2..20 工程化链传输概率均为 1（误差 <1e-12）；N=4..20 的 cos(2 theta)/cos(theta) 均为无理数。",
-        "remaining_differences": "无；单激发子空间矩阵演化等价于任意二能级输入态传输。"
+        "observed_metrics": "量子传输时间 π/√2，概率与 1 相差小于 10⁻¹¹。d=2、3、4 的经典精确值 18、55.285714、155.657143，与缩并链差小于 10⁻⁹。",
+        "remaining_differences": "式 (52) 是渐近估计，相应值 14、40、114，差 4、15.285714、41.657143。均匀链限制沿用原文谱论证，有限分母逼近仅作示例。"
       }
     },
     {
@@ -7522,15 +7536,15 @@
         {
           "project_id": "scipy",
           "relationship": "tool",
-          "reason": "用 SciPy 积分、求根与稀疏/稠密线性代数精确复算解析模型。",
+          "reason": "沿用项目科学计算环境，以 NumPy 实现。双模可分下界、热损耗与 PPT 判据。",
           "source_url": "https://github.com/scipy/scipy",
           "code_url": "https://github.com/scipy/scipy"
         }
       ],
       "author_code_status": "not_confirmed",
-      "reusable_part": "复用特征函数传态积分、Markov 链基本矩阵与辛本征值部分转置判据。",
-      "missing_conditions": "无。原文公式与主要定量结果齐全。",
-      "comparison_notes": "DGCZ 与 PPT 在 123 组参数点判定一致；n_bar=0.1 时 t_crit=16.720978；大 n_bar 渐近比值 0.997845。 详见 directions/control/DUAN_GIEDKE_INSEPARABILITY_COMPARISON.md。",
+      "reusable_part": "双模可分下界、热损耗与 PPT 判据。",
+      "missing_conditions": "非对称样例用于检验推广范围，有限采样不能证明一般定理。",
+      "comparison_notes": "非对称样例用于检验推广范围，有限采样不能证明一般定理。 详见 directions/control/DUAN_GIEDKE_INSEPARABILITY_COMPARISON.md。",
       "sources": [
         {
           "id": "9908056",
@@ -7546,14 +7560,14 @@
       "experiments": [
         "control-duan-giedke-inseparability"
       ],
-      "implementation_summary": "完整复现。r=1 热损耗 TMSV 在 n_bar=0, 0.1, 1, 5 下 DGCZ 判据与 PPT 判据在全部 24 个采样时刻一致，123 组不对称参数点全符；n_bar=0.1 时 t_crit=16.720978（eta*t_crit=0.836049）；大 n_bar 渐近比值 0.997845；300 组合成分离高斯态全部满足方差下界。",
+      "implementation_summary": "完整复现。对称热损耗临界时间和部分转置判据一致。另算 123 个非对称损耗点，按两端局域方差选取权重，判定一致。高温近似与精确值之比 0.997845，距 1 为 0.002155。",
       "reproduction_validation": {
         "paper_version": "Physical Review Letters 84, 2722 (2000)；arXiv:quant-ph/9908056v2",
-        "data_split": "固定解析模型与精确矩阵/积分求值，无训练、抽样或选模。",
-        "protocol": "详见 directions/control/results/duan-giedke-inseparability-20261220/protocol.md。",
+        "data_split": "双模可分下界、热损耗与 PPT 判据。按脚本所列种子和样本数计算，未按结果筛选。无模型训练。",
+        "protocol": "原判据见 directions/control/results/duan-giedke-inseparability-20261220/protocol.md。实算范围与差异见 directions/control/DUAN_GIEDKE_INSEPARABILITY_COMPARISON.md。",
         "reported_metrics": "式 (3) 可分下界 a^2+a^{-2}、式 (20) 热损耗临界时间与 PPT 判据等价性。",
-        "observed_metrics": "完整复现。r=1 热损耗 TMSV 在 n_bar=0, 0.1, 1, 5 下 DGCZ 判据与 PPT 判据在全部 24 个采样时刻一致，123 组不对称参数点全符；n_bar=0.1 时 t_crit=16.720978（eta*t_crit=0.836049）；大 n_bar 渐近比值 0.997845；300 组合成分离高斯态全部满足方差下界。",
-        "remaining_differences": "采用 [x,p]=i 单位制；对称标准形 I 取 a0=1 覆盖原文损耗示例。"
+        "observed_metrics": "对称热损耗临界时间和部分转置判据一致。另算 123 个非对称损耗点，按两端局域方差选取权重，判定一致。高温近似与精确值之比 0.997845，距 1 为 0.002155。",
+        "remaining_differences": "非对称样例用于检验推广范围，有限采样不能证明一般定理。"
       }
     },
     {
@@ -7572,21 +7586,21 @@
       "role": "method",
       "collection_status": "reference",
       "reading_scope": "fulltext",
-      "implementation_status": "reproduced",
-      "paper_reproduced": true,
+      "implementation_status": "reference_run",
+      "paper_reproduced": false,
       "code": [
         {
           "project_id": "scipy",
           "relationship": "tool",
-          "reason": "用 SciPy 积分、矩阵对角化、优化器与特殊函数精确复算解析模型。",
+          "reason": "使用 SciPy 与 NumPy。有限反射率减光子与 Fock 空间传态。",
           "source_url": "https://github.com/scipy/scipy",
           "code_url": "https://github.com/scipy/scipy"
         }
       ],
       "author_code_status": "not_confirmed",
-      "reusable_part": "复用精确矩阵对角化、辛谱/PT 判据、Fock 转移算符与 GF(2) 同调枚举。",
-      "missing_conditions": "无。原文公式与主要定量结果齐全。",
-      "comparison_notes": "F_twb=0.648875（原文 0.6463），F_ps=0.743941（原文 0.7444），CM 概率 0.3908%，可见度 27.28%/47.62%。 详见 directions/control/OPATRNY_PHOTON_SUBTRACTION_COMPARISON.md。",
+      "reusable_part": "有限反射率减光子与 Fock 空间传态。",
+      "missing_conditions": "原精度下保真度未过，条纹可见度 0.27279、0.47625 对原文 0.266、0.482 也有偏差。",
+      "comparison_notes": "原精度下保真度未过，条纹可见度 0.27279、0.47625 对原文 0.266、0.482 也有偏差。 详见 directions/control/OPATRNY_PHOTON_SUBTRACTION_COMPARISON.md。",
       "sources": [
         {
           "id": "9907048",
@@ -7602,14 +7616,14 @@
       "experiments": [
         "control-opatrny-photon-subtraction"
       ],
-      "implementation_summary": "完整复现。奇猫 alpha=1.5i、q=0.8178 时 TWB 保真度 0.648875（原文 0.6463，差 +0.0026），r=0.15 单光子减除保真度 0.743941（原文 0.7444，差 -0.0005）；CM 概率 0.39079%（原文 0.39%）；条纹可见度 27.28% 与 47.62%（原文 26.6% 与 48.2%）；单光子减除纠缠增量 1.2098 ebits。",
+      "implementation_summary": "部分复现。图 2 单光子减除增益最高 1.20979 bit。奇猫输入的两种保真度 0.648875、0.743941，对原文 0.6463、0.7444 差 +0.002575、−0.000459。",
       "reproduction_validation": {
         "paper_version": "Physical Review A 61, 032302 (2000)；arXiv:quant-ph/9907048v1",
-        "data_split": "固定解析模型与精确矩阵/积分/枚举求值，无训练、抽样或选模。",
-        "protocol": "详见 directions/control/results/opatrny-photon-subtraction-20261220/protocol.md。",
+        "data_split": "有限反射率减光子与 Fock 空间传态。按所列参数和取点计算。无模型训练。",
+        "protocol": "原判据见 directions/control/results/opatrny-photon-subtraction-20261220/protocol.md。实算范围与差异见 directions/control/OPATRNY_PHOTON_SUBTRACTION_COMPARISON.md。",
         "reported_metrics": "图 2 纠缠增量 >1 bit、图 3/7 奇猫保真度与条纹可见度、图 4 条件概率。",
-        "observed_metrics": "完整复现。奇猫 alpha=1.5i、q=0.8178 时 TWB 保真度 0.648875（原文 0.6463，差 +0.0026），r=0.15 单光子减除保真度 0.743941（原文 0.7444，差 -0.0005）；CM 概率 0.39079%（原文 0.39%）；条纹可见度 27.28% 与 47.62%（原文 26.6% 与 48.2%）；单光子减除纠缠增量 1.2098 ebits。",
-        "remaining_differences": "仅理想无损纯态与奇猫输入；Fock 截断 n_max=32。"
+        "observed_metrics": "图 2 单光子减除增益最高 1.20979 bit。奇猫输入的两种保真度 0.648875、0.743941，对原文 0.6463、0.7444 差 +0.002575、−0.000459。",
+        "remaining_differences": "原精度下保真度未过，条纹可见度 0.27279、0.47625 对原文 0.266、0.482 也有偏差。"
       }
     },
     {
@@ -7630,21 +7644,21 @@
       "role": "method",
       "collection_status": "reference",
       "reading_scope": "fulltext",
-      "implementation_status": "reproduced",
-      "paper_reproduced": true,
+      "implementation_status": "reference_run",
+      "paper_reproduced": false,
       "code": [
         {
           "project_id": "scipy",
           "relationship": "tool",
-          "reason": "用 SciPy 积分、矩阵对角化、优化器与特殊函数精确复算解析模型。",
+          "reason": "使用 SciPy 与 NumPy。双模高斯形成纠缠与纯态可加性。",
           "source_url": "https://github.com/scipy/scipy",
           "code_url": "https://github.com/scipy/scipy"
         }
       ],
       "author_code_status": "not_confirmed",
-      "reusable_part": "复用精确矩阵对角化、辛谱/PT 判据、Fock 转移算符与 GF(2) 同调枚举。",
-      "missing_conditions": "无。原文公式与主要定量结果齐全。",
-      "comparison_notes": "对称闭式与 rim 优化差 <=3.1e-15；r=4->8 增益 <0.1%。 详见 directions/control/WOLF_GAUSSIAN_EOF_COMPARISON.md。",
+      "reusable_part": "双模高斯形成纠缠与纯态可加性。",
+      "missing_conditions": "可加性只对纯态做了独立检查。图 2–4 尚缺完整的原曲线比较。",
+      "comparison_notes": "可加性只对纯态做了独立检查。图 2–4 尚缺完整的原曲线比较。 详见 directions/control/WOLF_GAUSSIAN_EOF_COMPARISON.md。",
       "sources": [
         {
           "id": "0306177",
@@ -7660,14 +7674,14 @@
       "experiments": [
         "control-wolf-gaussian-eof"
       ],
-      "implementation_summary": "完整复现。60 组随机对称物理态闭式与 rim 优化最大差 3.1e-15；tau=0 非对称始终 >= 对称；tau=1 交叉点 ell=0.1 后对称占优；ell=0.2/0.5/1.0 时 r=4 到 r=8 的相对增益仅 0.0999%/0.0684%/0.0594%。",
+      "implementation_summary": "部分复现。修正熵换算后，图 2 原点由 5.2136 改为 2.336909 ebits，与 Fock 概率谱差 4.45×10⁻¹⁶。对称态闭式与优化最大差 6.67×10⁻¹⁵。",
       "reproduction_validation": {
         "paper_version": "Physical Review A 69, 052320 (2004)；arXiv:quant-ph/0306177v2",
-        "data_split": "固定解析模型与精确矩阵/积分/枚举求值，无训练、抽样或选模。",
-        "protocol": "详见 directions/control/results/wolf-gaussian-eof-20261220/protocol.md。",
+        "data_split": "双模高斯形成纠缠与纯态可加性。按脚本所列种子和样本数计算，未按结果筛选。无模型训练。",
+        "protocol": "原判据见 directions/control/results/wolf-gaussian-eof-20261220/protocol.md。实算范围与差异见 directions/control/WOLF_GAUSSIAN_EOF_COMPARISON.md。",
         "reported_metrics": "对称态 E_G 闭式与可加性、损耗光纤对称/非对称交叉与压缩饱和。",
-        "observed_metrics": "完整复现。60 组随机对称物理态闭式与 rim 优化最大差 3.1e-15；tau=0 非对称始终 >= 对称；tau=1 交叉点 ell=0.1 后对称占优；ell=0.2/0.5/1.0 时 r=4 到 r=8 的相对增益仅 0.0999%/0.0684%/0.0594%。",
-        "remaining_differences": "式 (32) 印刷符号在混合态区的差异按 PT 最小辛本征值自洽式处理。"
+        "observed_metrics": "修正熵换算后，图 2 原点由 5.2136 改为 2.336909 ebits，与 Fock 概率谱差 4.45×10⁻¹⁶。对称态闭式与优化最大差 6.67×10⁻¹⁵。",
+        "remaining_differences": "可加性只对纯态做了独立检查。图 2–4 尚缺完整的原曲线比较。"
       }
     },
     {
@@ -7686,21 +7700,21 @@
       "role": "method",
       "collection_status": "reference",
       "reading_scope": "fulltext",
-      "implementation_status": "reproduced",
-      "paper_reproduced": true,
+      "implementation_status": "reference_run",
+      "paper_reproduced": false,
       "code": [
         {
           "project_id": "scipy",
           "relationship": "tool",
-          "reason": "用 SciPy 积分、矩阵对角化、优化器与特殊函数精确复算解析模型。",
+          "reason": "沿用项目科学计算环境，以 NumPy 实现。多模纯高斯态的约化协方差与纠缠层级。",
           "source_url": "https://github.com/scipy/scipy",
           "code_url": "https://github.com/scipy/scipy"
         }
       ],
       "author_code_status": "not_confirmed",
-      "reusable_part": "复用精确矩阵对角化、辛谱/PT 判据、Fock 转移算符与 GF(2) 同调枚举。",
-      "missing_conditions": "无。原文公式与主要定量结果齐全。",
-      "comparison_notes": "1xN 与 N 无关（0.962424 nats）；K=1..19 无穷压缩极限差 <1e-4，上界 ln(sqrt5)=0.804719。 详见 directions/control/ADESSO_MULTIPARTITE_CV_ENTANGLEMENT_COMPARISON.md。",
+      "reusable_part": "多模纯高斯态的约化协方差与纠缠层级。",
+      "missing_conditions": "原计算曾改变全态大小。图 1 和图 2 原曲线还未逐点核对。",
+      "comparison_notes": "原计算曾改变全态大小。图 1 和图 2 原曲线还未逐点核对。 详见 directions/control/ADESSO_MULTIPARTITE_CV_ENTANGLEMENT_COMPARISON.md。",
       "sources": [
         {
           "id": "0406053",
@@ -7716,14 +7730,14 @@
       "experiments": [
         "control-adesso-multipartite-cv"
       ],
-      "implementation_summary": "完整复现。N=3..9 全对称 GHZ 矩阵直接辛谱与等价双模计算完全一致；1xK 层级严格单调，1xN 与 N 无关（b=1.5 时恒为 0.962424 nats）；N=20、b=1e4 时 K=1..19 与无穷压缩闭式差 <1e-4 且不超过 0.804719 nats；图 2 标度吻合。",
+      "implementation_summary": "部分复现。从同一 12 模全态取约化矩阵，两个分区的对数负性为 0.085729、0.601671。解析式和直接计算最大差 1.45×10⁻¹⁵，极限 ln√5=0.804719。",
       "reproduction_validation": {
         "paper_version": "Physical Review Letters 93, 220504 (2004)；arXiv:quant-ph/0406053v2",
-        "data_split": "固定解析模型与精确矩阵/积分/枚举求值，无训练、抽样或选模。",
-        "protocol": "详见 directions/control/results/adesso-multipartite-cv-entanglement-20261220/protocol.md。",
+        "data_split": "多模纯高斯态的约化协方差与纠缠层级。按所列参数和取点计算。无模型训练。",
+        "protocol": "原判据见 directions/control/results/adesso-multipartite-cv-entanglement-20261220/protocol.md。实算范围与差异见 directions/control/ADESSO_MULTIPARTITE_CV_ENTANGLEMENT_COMPARISON.md。",
         "reported_metrics": "多体 GHZ 态对数负性层级、1xN 不随 N 变化、无穷压缩上界 ln sqrt(5)。",
-        "observed_metrics": "完整复现。N=3..9 全对称 GHZ 矩阵直接辛谱与等价双模计算完全一致；1xK 层级严格单调，1xN 与 N 无关（b=1.5 时恒为 0.962424 nats）；N=20、b=1e4 时 K=1..19 与无穷压缩闭式差 <1e-4 且不超过 0.804719 nats；图 2 标度吻合。",
-        "remaining_differences": "仅纯全对称 GHZ 型高斯态。"
+        "observed_metrics": "从同一 12 模全态取约化矩阵，两个分区的对数负性为 0.085729、0.601671。解析式和直接计算最大差 1.45×10⁻¹⁵，极限 ln√5=0.804719。",
+        "remaining_differences": "原计算曾改变全态大小。图 1 和图 2 原曲线还未逐点核对。"
       }
     },
     {
@@ -7746,15 +7760,15 @@
         {
           "project_id": "scipy",
           "relationship": "tool",
-          "reason": "用 SciPy 积分、矩阵对角化、优化器与特殊函数精确复算解析模型。",
+          "reason": "使用 SciPy 与 NumPy。双模协方差物理性、标准形与 Simon 判据。",
           "source_url": "https://github.com/scipy/scipy",
           "code_url": "https://github.com/scipy/scipy"
         }
       ],
       "author_code_status": "not_confirmed",
-      "reusable_part": "复用精确矩阵对角化、辛谱/PT 判据、Fock 转移算符与 GF(2) 同调枚举。",
-      "missing_conditions": "无。原文公式与主要定量结果齐全。",
-      "comparison_notes": "500 组随机物理态与 PPT 判定 100% 一致；对易算符可分下界 4 成立。 详见 directions/control/SIMON_PERES_HORODECKI_CV_COMPARISON.md。",
+      "reusable_part": "双模协方差物理性、标准形与 Simon 判据。",
+      "missing_conditions": "随机测试只覆盖所列样本，真空方差为 1/2。充分性结论限于两模高斯态。",
+      "comparison_notes": "随机测试只覆盖所列样本，真空方差为 1/2。充分性结论限于两模高斯态。 详见 directions/control/SIMON_PERES_HORODECKI_CV_COMPARISON.md。",
       "sources": [
         {
           "id": "9909044",
@@ -7770,14 +7784,14 @@
       "experiments": [
         "control-simon-peres-horodecki-cv"
       ],
-      "implementation_summary": "完整复现。500 组随机物理双模高斯态上 Simon 不变量判据与 PPT 最小辛本征值 <1/2 判定 100% 一致，标准形 100 组全符；对易算符 X,Y 对易子为 0，300 组分可分离态总方差最小值 5.4176 >= 4，TMSV 在 r=0 时取等号 4。",
+      "implementation_summary": "完整复现。500 个物理样本中 215 个纠缠，式 (34) 与部分转置谱分歧 0。另有 300 个物理可分样本和 100 组标准形检查。可分组方差和最小 5.29819，高于下界 4。",
       "reproduction_validation": {
         "paper_version": "Physical Review Letters 84, 2726 (2000)；arXiv:quant-ph/9909044v1",
-        "data_split": "固定解析模型与精确矩阵/积分/枚举求值，无训练、抽样或选模。",
-        "protocol": "详见 directions/control/results/simon-peres-horodecki-cv-20261220/protocol.md。",
+        "data_split": "双模协方差物理性、标准形与 Simon 判据。按脚本所列种子和样本数计算，未按结果筛选。无模型训练。",
+        "protocol": "原判据见 directions/control/results/simon-peres-horodecki-cv-20261220/protocol.md。实算范围与差异见 directions/control/SIMON_PERES_HORODECKI_CV_COMPARISON.md。",
         "reported_metrics": "CV Peres-Horodecki 判据的高斯态必要性充分性、标准形与对易算符下界。",
-        "observed_metrics": "完整复现。500 组随机物理双模高斯态上 Simon 不变量判据与 PPT 最小辛本征值 <1/2 判定 100% 一致，标准形 100 组全符；对易算符 X,Y 对易子为 0，300 组分可分离态总方差最小值 5.4176 >= 4，TMSV 在 r=0 时取等号 4。",
-        "remaining_differences": "无；与原文高斯态定理范围一致。"
+        "observed_metrics": "500 个物理样本中 215 个纠缠，式 (34) 与部分转置谱分歧 0。另有 300 个物理可分样本和 100 组标准形检查。可分组方差和最小 5.29819，高于下界 4。",
+        "remaining_differences": "随机测试只覆盖所列样本，真空方差为 1/2。充分性结论限于两模高斯态。"
       }
     },
     {
@@ -7801,15 +7815,15 @@
         {
           "project_id": "scipy",
           "relationship": "tool",
-          "reason": "用 SciPy 积分、矩阵对角化、优化器与特殊函数精确复算解析模型。",
+          "reason": "沿用项目科学计算环境，以 NumPy 实现。纯态、同向态和高斯态部分转置谱。",
           "source_url": "https://github.com/scipy/scipy",
           "code_url": "https://github.com/scipy/scipy"
         }
       ],
       "author_code_status": "not_confirmed",
-      "reusable_part": "复用精确矩阵对角化、辛谱/PT 判据、Fock 转移算符与 GF(2) 同调枚举。",
-      "missing_conditions": "无。原文公式与主要定量结果齐全。",
-      "comparison_notes": "纯态与同向态公式差 <=1.2e-16；传态上界式 (39)-(40) 全成立。 详见 directions/control/VIDAL_WERNER_NEGATIVITY_COMPARISON.md。",
+      "reusable_part": "纯态、同向态和高斯态部分转置谱。",
+      "missing_conditions": "高斯算例使用部分转置后的谱。同向态的 PPT 与可分等价不外推至任意混态。",
+      "comparison_notes": "高斯算例使用部分转置后的谱。同向态的 PPT 与可分等价不外推至任意混态。 详见 directions/control/VIDAL_WERNER_NEGATIVITY_COMPARISON.md。",
       "sources": [
         {
           "id": "0102117",
@@ -7825,14 +7839,14 @@
       "experiments": [
         "control-vidal-werner-negativity"
       ],
-      "implementation_summary": "完整复现。30 组随机纯态负性与 Schmidt 公式最大差 1e-15；d=2,3,4 同向/Werner 态负性与部分转置谱差 <=1.2e-16 且可分集与 PPT 集一致；m=2,3,4 噪声单态传态保真度上界全部成立；高斯态 PT 辛谱公式一致。",
+      "implementation_summary": "完整复现。纯态与同向态负性公式最大误差分别为 1.00×10⁻¹⁵、6.67×10⁻¹⁶。传态上界成立。r=0.6、透射率 0.7 时对数负性 0.969068 bit，符合解析值。",
       "reproduction_validation": {
         "paper_version": "Physical Review A 65, 032314 (2002)；arXiv:quant-ph/0102117v1",
-        "data_split": "固定解析模型与精确矩阵/积分/枚举求值，无训练、抽样或选模。",
-        "protocol": "详见 directions/control/results/vidal-werner-negativity-20261220/protocol.md。",
+        "data_split": "纯态、同向态和高斯态部分转置谱。按脚本所列种子和样本数计算，未按结果筛选。无模型训练。",
+        "protocol": "原判据见 directions/control/results/vidal-werner-negativity-20261220/protocol.md。实算范围与差异见 directions/control/VIDAL_WERNER_NEGATIVITY_COMPARISON.md。",
         "reported_metrics": "负性与对数负性定义、纯态与同向态显式公式、传态容量上界。",
-        "observed_metrics": "完整复现。30 组随机纯态负性与 Schmidt 公式最大差 1e-15；d=2,3,4 同向/Werner 态负性与部分转置谱差 <=1.2e-16 且可分集与 PPT 集一致；m=2,3,4 噪声单态传态保真度上界全部成立；高斯态 PT 辛谱公式一致。",
-        "remaining_differences": "无；与原文显式示例范围一致。"
+        "observed_metrics": "纯态与同向态负性公式最大误差分别为 1.00×10⁻¹⁵、6.67×10⁻¹⁶。传态上界成立。r=0.6、透射率 0.7 时对数负性 0.969068 bit，符合解析值。",
+        "remaining_differences": "高斯算例使用部分转置后的谱。同向态的 PPT 与可分等价不外推至任意混态。"
       }
     },
     {
@@ -7850,21 +7864,21 @@
       "role": "method",
       "collection_status": "reference",
       "reading_scope": "fulltext",
-      "implementation_status": "reproduced",
-      "paper_reproduced": true,
+      "implementation_status": "reference_run",
+      "paper_reproduced": false,
       "code": [
         {
           "project_id": "scipy",
           "relationship": "tool",
-          "reason": "用 SciPy 积分、矩阵对角化、优化器与特殊函数精确复算解析模型。",
+          "reason": "使用 SciPy 与 NumPy。横场 Ising 基态熵与两点并发度。",
           "source_url": "https://github.com/scipy/scipy",
           "code_url": "https://github.com/scipy/scipy"
         }
       ],
       "author_code_status": "not_confirmed",
-      "reusable_part": "复用精确矩阵对角化、辛谱/PT 判据、Fock 转移算符与 GF(2) 同调枚举。",
-      "missing_conditions": "无。原文公式与主要定量结果齐全。",
-      "comparison_notes": "临界点单点熵 0.683760458（差 3e-16）；NN 峰在 lambda=0.796，NNN 峰在 lambda=1.0000。 详见 directions/control/OSBORNE_NIELSEN_ISING_ENTANGLEMENT_COMPARISON.md。",
+      "reusable_part": "横场 Ising 基态熵与两点并发度。",
+      "missing_conditions": "缺完整 XY 参数族和原文有限温度比较。",
+      "comparison_notes": "缺完整 XY 参数族和原文有限温度比较。 详见 directions/control/OSBORNE_NIELSEN_ISING_ENTANGLEMENT_COMPARISON.md。",
       "sources": [
         {
           "id": "0202162",
@@ -7880,14 +7894,14 @@
       "experiments": [
         "control-osborne-nielsen-ising"
       ],
-      "implementation_summary": "完整复现。lambda=1 单点熵 0.683760458 与精确值 h2(0.5+1/pi) 差 3e-16；NN 并发度峰值位于 lambda=0.796（C=0.2582），NNN 峰值精确位于 lambda=1.0000（C=0.004354）；lambda=0.8/1.0/1.5 的热纠缠临界温度 k_B T_c=0.4852/0.5176/0.5808。",
+      "implementation_summary": "部分复现。临界点 λ=1 的单点熵 0.683760 与解析值吻合。最近邻峰 0.258191 位于 λ=0.795986，次近邻峰 0.004354 位于 λ=1。",
       "reproduction_validation": {
         "paper_version": "Physical Review A 66, 032110 (2002)；arXiv:quant-ph/0202162v1",
-        "data_split": "固定解析模型与精确矩阵/积分/枚举求值，无训练、抽样或选模。",
-        "protocol": "详见 directions/control/results/osborne-nielsen-ising-entanglement-20261220/protocol.md。",
+        "data_split": "横场 Ising 基态熵与两点并发度。按所列参数和取点计算。无模型训练。",
+        "protocol": "原判据见 directions/control/results/osborne-nielsen-ising-entanglement-20261220/protocol.md。实算范围与差异见 directions/control/OSBORNE_NIELSEN_ISING_ENTANGLEMENT_COMPARISON.md。",
         "reported_metrics": "横场 Ising 链基态单点熵临界峰、NN/NNN 并发度峰位置与热纠缠临界温度。",
-        "observed_metrics": "完整复现。lambda=1 单点熵 0.683760458 与精确值 h2(0.5+1/pi) 差 3e-16；NN 并发度峰值位于 lambda=0.796（C=0.2582），NNN 峰值精确位于 lambda=1.0000（C=0.004354）；lambda=0.8/1.0/1.5 的热纠缠临界温度 k_B T_c=0.4852/0.5176/0.5808。",
-        "remaining_differences": "预印本式 (23) 因子 4 印刷差异已按精确对角化核对修正。"
+        "observed_metrics": "临界点 λ=1 的单点熵 0.683760 与解析值吻合。最近邻峰 0.258191 位于 λ=0.795986，次近邻峰 0.004354 位于 λ=1。",
+        "remaining_differences": "缺完整 XY 参数族和原文有限温度比较。"
       }
     },
     {
@@ -7904,21 +7918,21 @@
       "role": "method",
       "collection_status": "reference",
       "reading_scope": "fulltext",
-      "implementation_status": "reproduced",
-      "paper_reproduced": true,
+      "implementation_status": "reference_run",
+      "paper_reproduced": false,
       "code": [
         {
           "project_id": "scipy",
           "relationship": "tool",
-          "reason": "用 SciPy 积分、矩阵对角化、优化器与特殊函数精确复算解析模型。",
+          "reason": "使用 SciPy 与 NumPy。两比特形成纠缠闭式与凸顶数值优化。",
           "source_url": "https://github.com/scipy/scipy",
           "code_url": "https://github.com/scipy/scipy"
         }
       ],
       "author_code_status": "not_confirmed",
-      "reusable_part": "复用精确矩阵对角化、辛谱/PT 判据、Fock 转移算符与 GF(2) 同调枚举。",
-      "missing_conditions": "无。原文公式与主要定量结果齐全。",
-      "comparison_notes": "360 个随机分解下界违背量为 0；数值优化与闭式差 1.25e-8。 详见 directions/control/WOOTTERS_EOF_COMPARISON.md。",
+      "reusable_part": "两比特形成纠缠闭式与凸顶数值优化。",
+      "missing_conditions": "数值最优值与闭式最大差 1.25×10⁻⁸，超过 10⁻⁹。随机分解满足下界不足以确认达到最优值。",
+      "comparison_notes": "数值最优值与闭式最大差 1.25×10⁻⁸，超过 10⁻⁹。随机分解满足下界不足以确认达到最优值。 详见 directions/control/WOOTTERS_EOF_COMPARISON.md。",
       "sources": [
         {
           "id": "9709029",
@@ -7934,14 +7948,14 @@
       "experiments": [
         "control-wootters-eof"
       ],
-      "implementation_summary": "完整复现。Bell 态 C=1/E=1，乘积态 C=0/E=0；12 组随机混态的 360 个随机分解凸顶下界违背量为 0；U(4) 数值优化平均纠缠与闭式最大差 1.25e-8。",
+      "implementation_summary": "部分复现。Bell 态和乘积态并发度分别为 1、0。12 组随机混态未见下界违背。",
       "reproduction_validation": {
         "paper_version": "Physical Review Letters 80, 2245 (1998)；arXiv:quant-ph/9709029v1",
-        "data_split": "固定解析模型与精确矩阵/积分/枚举求值，无训练、抽样或选模。",
-        "protocol": "详见 directions/control/results/wootters-eof-20261220/protocol.md。",
+        "data_split": "两比特形成纠缠闭式与凸顶数值优化。按脚本所列种子和样本数计算，未按结果筛选。无模型训练。",
+        "protocol": "原判据见 directions/control/results/wootters-eof-20261220/protocol.md。实算范围与差异见 directions/control/WOOTTERS_EOF_COMPARISON.md。",
         "reported_metrics": "双量子比特形成纠缠闭式 E(rho)=E(C(rho)) 及其凸顶最优性。",
-        "observed_metrics": "完整复现。Bell 态 C=1/E=1，乘积态 C=0/E=0；12 组随机混态的 360 个随机分解凸顶下界违背量为 0；U(4) 数值优化平均纠缠与闭式最大差 1.25e-8。",
-        "remaining_differences": "无；与原文定理范围一致。"
+        "observed_metrics": "Bell 态和乘积态并发度分别为 1、0。12 组随机混态未见下界违背。",
+        "remaining_differences": "数值最优值与闭式最大差 1.25×10⁻⁸，超过 10⁻⁹。随机分解满足下界不足以确认达到最优值。"
       }
     },
     {
@@ -7966,15 +7980,15 @@
         {
           "project_id": "scipy",
           "relationship": "tool",
-          "reason": "用 SciPy 积分、矩阵对角化、优化器与特殊函数精确复算解析模型。",
+          "reason": "沿用项目科学计算环境，以 NumPy 实现。三比特局域可逆变换、三缠结与约化态。",
           "source_url": "https://github.com/scipy/scipy",
           "code_url": "https://github.com/scipy/scipy"
         }
       ],
       "author_code_status": "not_confirmed",
-      "reusable_part": "复用精确矩阵对角化、辛谱/PT 判据、Fock 转移算符与 GF(2) 同调枚举。",
-      "missing_conditions": "无。原文公式与主要定量结果齐全。",
-      "comparison_notes": "GHZ/W 3-tangle=1/0；W 对并发度 2/3；W_N 并发度 2/N。 详见 directions/control/DUER_VIDAL_CIRAC_GHZ_W_COMPARISON.md。",
+      "reusable_part": "三比特局域可逆变换、三缠结与约化态。",
+      "missing_conditions": "比较时去除归一化和整体相位，数值例只检验所选轨道及不变量。",
+      "comparison_notes": "比较时去除归一化和整体相位，数值例只检验所选轨道及不变量。 详见 directions/control/DUER_VIDAL_CIRAC_GHZ_W_COMPARISON.md。",
       "sources": [
         {
           "id": "0005115",
@@ -7990,14 +8004,14 @@
       "experiments": [
         "control-duer-vidal-cirac-ghz-w"
       ],
-      "implementation_summary": "完整复现。GHZ/W 3-tangle 为 1.0/0.0，W 约化双比特并发度 2/3 与平均 C^2=4/9 精确成立；20 组随机 GHZ 类与 W 类态 SLOCC 转换全部通过；N=3..7 时 W_N 并发度 2/N 与平均 C^2=4/N^2 误差 <1e-15。",
+      "implementation_summary": "完整复现。实际施加局域矩阵后最大误差 2.49×10⁻¹⁶。GHZ 和 W 三缠结分别为 1、0。W 约化并发度 2/3，平均平方 4/9，N=3 至 7 符合 2/N。",
       "reproduction_validation": {
         "paper_version": "Physical Review A 62, 062314 (2000)；arXiv:quant-ph/0005115v1",
-        "data_split": "固定解析模型与精确矩阵/积分/枚举求值，无训练、抽样或选模。",
-        "protocol": "详见 directions/control/results/duer-vidal-cirac-ghz-w-20261220/protocol.md。",
+        "data_split": "三比特局域可逆变换、三缠结与约化态。按脚本所列种子和样本数计算，未按结果筛选。无模型训练。",
+        "protocol": "原判据见 directions/control/results/duer-vidal-cirac-ghz-w-20261220/protocol.md。实算范围与差异见 directions/control/DUER_VIDAL_CIRAC_GHZ_W_COMPARISON.md。",
         "reported_metrics": "三比特 GHZ/W 两类不等价纠缠、W 态最大残余双体纠缠与 W_N 标度。",
-        "observed_metrics": "完整复现。GHZ/W 3-tangle 为 1.0/0.0，W 约化双比特并发度 2/3 与平均 C^2=4/9 精确成立；20 组随机 GHZ 类与 W 类态 SLOCC 转换全部通过；N=3..7 时 W_N 并发度 2/N 与平均 C^2=4/N^2 误差 <1e-15。",
-        "remaining_differences": "无；与原文解析结论范围一致。"
+        "observed_metrics": "实际施加局域矩阵后最大误差 2.49×10⁻¹⁶。GHZ 和 W 三缠结分别为 1、0。W 约化并发度 2/3，平均平方 4/9，N=3 至 7 符合 2/N。",
+        "remaining_differences": "比较时去除归一化和整体相位，数值例只检验所选轨道及不变量。"
       }
     },
     {
@@ -8016,21 +8030,21 @@
       "role": "method",
       "collection_status": "reference",
       "reading_scope": "fulltext",
-      "implementation_status": "reproduced",
-      "paper_reproduced": true,
+      "implementation_status": "reference_run",
+      "paper_reproduced": false,
       "code": [
         {
           "project_id": "scipy",
           "relationship": "tool",
-          "reason": "用 SciPy 积分、矩阵对角化、优化器与特殊函数精确复算解析模型。",
+          "reason": "沿用项目科学计算环境，以 NumPy 实现。簇态稳定子与条件测量分支。",
           "source_url": "https://github.com/scipy/scipy",
           "code_url": "https://github.com/scipy/scipy"
         }
       ],
       "author_code_status": "not_confirmed",
-      "reusable_part": "复用精确矩阵对角化、辛谱/PT 判据、Fock 转移算符与 GF(2) 同调枚举。",
-      "missing_conditions": "无。原文公式与主要定量结果齐全。",
-      "comparison_notes": "稳定子误差 <1e-15；SU(2) 旋转与 Hadamard 保真度均为 1.0。 详见 directions/control/RAUSSENDORF_CLUSTER_QC_COMPARISON.md。",
+      "reusable_part": "簇态稳定子与条件测量分支。",
+      "missing_conditions": "尚缺步骤 3 的 π/2 相位门与最少局域测量数。",
+      "comparison_notes": "尚缺步骤 3 的 π/2 相位门与最少局域测量数。 详见 directions/control/RAUSSENDORF_CLUSTER_QC_COMPARISON.md。",
       "sources": [
         {
           "id": "0301052",
@@ -8046,14 +8060,14 @@
       "experiments": [
         "control-raussendorf-cluster-qc"
       ],
-      "implementation_summary": "完整复现。1D 2-5 链与 2D 2x2/3x3 网格稳定子误差 <1e-15；12 组随机输入/欧拉角/测量结果下任意 SU(2) 旋转与 Hadamard 门保真度均为 1.0（副产物公式精确）；4 比特链中间比特 Z 测量后剩余双比特并发度为 1。",
+      "implementation_summary": "部分复现。归一化后检查 384 个旋转和 Hadamard 门分支，最低保真度在数值精度内为 1。四比特链在指定 Z 测量后剩余并发度为 1。",
       "reproduction_validation": {
         "paper_version": "Physical Review A 68, 022312 (2003)；arXiv:quant-ph/0301052v2",
-        "data_split": "固定解析模型与精确矩阵/积分/枚举求值，无训练、抽样或选模。",
-        "protocol": "详见 directions/control/results/raussendorf-cluster-qc-20261220/protocol.md。",
+        "data_split": "簇态稳定子与条件测量分支。按脚本所列种子和样本数计算，未按结果筛选。无模型训练。",
+        "protocol": "原判据见 directions/control/results/raussendorf-cluster-qc-20261220/protocol.md。实算范围与差异见 directions/control/RAUSSENDORF_CLUSTER_QC_COMPARISON.md。",
         "reported_metrics": "簇态稳定子、单比特测量模拟通用门及副产物修正公式。",
-        "observed_metrics": "完整复现。1D 2-5 链与 2D 2x2/3x3 网格稳定子误差 <1e-15；12 组随机输入/欧拉角/测量结果下任意 SU(2) 旋转与 Hadamard 门保真度均为 1.0（副产物公式精确）；4 比特链中间比特 Z 测量后剩余双比特并发度为 1。",
-        "remaining_differences": "无；理想单向量子计算门模拟全部吻合。"
+        "observed_metrics": "归一化后检查 384 个旋转和 Hadamard 门分支，最低保真度在数值精度内为 1。四比特链在指定 Z 测量后剩余并发度为 1。",
+        "remaining_differences": "尚缺步骤 3 的 π/2 相位门与最少局域测量数。"
       }
     },
     {
@@ -8073,21 +8087,21 @@
       "role": "method",
       "collection_status": "reference",
       "reading_scope": "fulltext",
-      "implementation_status": "reproduced",
-      "paper_reproduced": true,
+      "implementation_status": "reference_run",
+      "paper_reproduced": false,
       "code": [
         {
           "project_id": "scipy",
           "relationship": "tool",
-          "reason": "用 SciPy 积分、矩阵对角化、优化器与特殊函数精确复算解析模型。",
+          "reason": "沿用项目科学计算环境，以 NumPy 实现。环面综合征分组、相对闭链与最轻解码。",
           "source_url": "https://github.com/scipy/scipy",
           "code_url": "https://github.com/scipy/scipy"
         }
       ],
       "author_code_status": "not_confirmed",
-      "reusable_part": "复用精确矩阵对角化、辛谱/PT 判据、Fock 转移算符与 GF(2) 同调枚举。",
-      "missing_conditions": "无。原文公式与主要定量结果齐全。",
-      "comparison_notes": "L=3 穷举 262144 错误模式，最优解码 >= 最小重量解码；散列界 0.110028。 详见 directions/qec/DENNIS_TOPOLOGICAL_MEMORY_COMPARISON.md。",
+      "reusable_part": "环面综合征分组、相对闭链与最轻解码。",
+      "missing_conditions": "小环面枚举是本地比较。约 11% 是论文阈值，未独立做大尺寸标度和含噪测量的时空解码。",
+      "comparison_notes": "小环面枚举是本地比较。约 11% 是论文阈值，未独立做大尺寸标度和含噪测量的时空解码。 详见 directions/qec/DENNIS_TOPOLOGICAL_MEMORY_COMPARISON.md。",
       "sources": [
         {
           "id": "0110143",
@@ -8103,14 +8117,14 @@
       "experiments": [
         "qec-dennis-topological-memory"
       ],
-      "implementation_summary": "完整复现。L=2..7 环面/平面码参数与稳定子对易性全部吻合；L=3 穷举 262144 个错误模式，最优解码成功率在所有误差率下均 >= 最小重量解码（p=0.02 时 0.9911 vs 0.8881，p=0.11 时 0.7363 vs 0.5436）；散列界 p_c=0.11002786 吻合原文约 11%。",
+      "implementation_summary": "部分复现。L=3 同重时选概率最高的类。p=0.02 两种成功率均为 0.991115，p=0.11 最轻为 0.735921、最优为 0.736277。",
       "reproduction_validation": {
         "paper_version": "Journal of Mathematical Physics 43, 4452 (2002)；arXiv:quant-ph/0110143v1",
-        "data_split": "固定解析模型与精确矩阵/积分/枚举求值，无训练、抽样或选模。",
-        "protocol": "详见 directions/qec/results/dennis-topological-memory-20261220/protocol.md。",
+        "data_split": "环面综合征分组、相对闭链与最轻解码。按所列参数和取点计算。无模型训练。",
+        "protocol": "原判据见 directions/qec/results/dennis-topological-memory-20261220/protocol.md。实算范围与差异见 directions/qec/DENNIS_TOPOLOGICAL_MEMORY_COMPARISON.md。",
         "reported_metrics": "环面/平面表面码参数、完美 syndrome 恢复阈值约 11% 与最优/最小重量解码比较。",
-        "observed_metrics": "完整复现。L=2..7 环面/平面码参数与稳定子对易性全部吻合；L=3 穷举 262144 个错误模式，最优解码成功率在所有误差率下均 >= 最小重量解码（p=0.02 时 0.9911 vs 0.8881，p=0.11 时 0.7363 vs 0.5436）；散列界 p_c=0.11002786 吻合原文约 11%。",
-        "remaining_differences": "噪声 syndrome 三维规范场数值未重跑。"
+        "observed_metrics": "L=3 同重时选概率最高的类。p=0.02 两种成功率均为 0.991115，p=0.11 最轻为 0.735921、最优为 0.736277。",
+        "remaining_differences": "小环面枚举是本地比较。约 11% 是论文阈值，未独立做大尺寸标度和含噪测量的时空解码。"
       }
     },
     {
@@ -8136,15 +8150,15 @@
         {
           "project_id": "scipy",
           "relationship": "tool",
-          "reason": "用 SciPy 积分、矩阵对角化、优化器与特殊函数精确复算解析模型。",
+          "reason": "使用 SciPy 与 NumPy。Fock 展开、相干态求积和八端口测量。",
           "source_url": "https://github.com/scipy/scipy",
           "code_url": "https://github.com/scipy/scipy"
         }
       ],
       "author_code_status": "not_confirmed",
-      "reusable_part": "复用精确矩阵对角化、辛谱/PT 判据、Fock 转移算符与 GF(2) 同调枚举。",
-      "missing_conditions": "无。原文公式与主要定量结果齐全。",
-      "comparison_notes": "式 (13) 与式 (7) 差 1.55e-5；式 (18) 差 2.8e-17；相干态保真度精确等于 (1+q)/2。 详见 directions/control/HOFMANN_TRANSFER_OPERATOR_COMPARISON.md。",
+      "reusable_part": "Fock 展开、相干态求积和八端口测量。",
+      "missing_conditions": "保留原精度失败记录。增加截断和求积阶数只改善数值精度，输入、物理模型和容差保持原样。",
+      "comparison_notes": "保留原精度失败记录。增加截断和求积阶数只改善数值精度，输入、物理模型和容差保持原样。 详见 directions/control/HOFMANN_TRANSFER_OPERATOR_COMPARISON.md。",
       "sources": [
         {
           "id": "0003053",
@@ -8160,14 +8174,14 @@
       "experiments": [
         "control-hofmann-transfer-operator"
       ],
-      "implementation_summary": "完整复现。式 (13) 相干态积分与式 (7) Fock 求和最大差 1.55e-5（截断误差量级），式 (18) 八端口基矢（除全局相位外）差 2.8e-17；q=0, 0.3, 0.5, 0.7, 0.9 时相干态平均保真度与 (1+q)/2 差 <1e-15。",
+      "implementation_summary": "完整复现。式 (13) 原计算误差 1.55×10⁻⁵，升至 Fock 数 0–80 和 160 点求积后为 2.49×10⁻¹⁴，低于 10⁻⁹。式 (18) 最大差 1.39×10⁻¹⁶，相位模长距 1 不超过 3.34×10⁻¹⁶。平均保真度符合 (1+q)/2。",
       "reproduction_validation": {
         "paper_version": "Physical Review A 62, 062304 (2000)；arXiv:quant-ph/0003053v3",
-        "data_split": "固定解析模型与精确矩阵/积分/枚举求值，无训练、抽样或选模。",
-        "protocol": "详见 directions/control/results/hofmann-transfer-operator-20261220/protocol.md。",
+        "data_split": "Fock 展开、相干态求积和八端口测量。按所列参数和取点计算。无模型训练。",
+        "protocol": "原判据见 directions/control/results/hofmann-transfer-operator-20261220/protocol.md。实算范围与差异见 directions/control/HOFMANN_TRANSFER_OPERATOR_COMPARISON.md。",
         "reported_metrics": "转移算符的相干态表示、八端口零差有效测量基与相干态平均保真度。",
-        "observed_metrics": "完整复现。式 (13) 相干态积分与式 (7) Fock 求和最大差 1.55e-5（截断误差量级），式 (18) 八端口基矢（除全局相位外）差 2.8e-17；q=0, 0.3, 0.5, 0.7, 0.9 时相干态平均保真度与 (1+q)/2 差 <1e-15。",
-        "remaining_differences": "无；仅有限 Fock 截断误差。"
+        "observed_metrics": "式 (13) 原计算误差 1.55×10⁻⁵，升至 Fock 数 0–80 和 160 点求积后为 2.49×10⁻¹⁴，低于 10⁻⁹。式 (18) 最大差 1.39×10⁻¹⁶，相位模长距 1 不超过 3.34×10⁻¹⁶。平均保真度符合 (1+q)/2。",
+        "remaining_differences": "保留原精度失败记录。增加截断和求积阶数只改善数值精度，输入、物理模型和容差保持原样。"
       }
     },
     {
@@ -8187,21 +8201,21 @@
       "role": "method",
       "collection_status": "reference",
       "reading_scope": "fulltext",
-      "implementation_status": "reproduced",
-      "paper_reproduced": true,
+      "implementation_status": "reference_run",
+      "paper_reproduced": false,
       "code": [
         {
           "project_id": "scipy",
           "relationship": "tool",
-          "reason": "用 SciPy 积分、矩阵对角化、优化器与特殊函数精确复算解析模型。",
+          "reason": "使用 SciPy 与 NumPy。真空投影与 Schmidt 系数迭代。",
           "source_url": "https://github.com/scipy/scipy",
           "code_url": "https://github.com/scipy/scipy"
         }
       ],
       "author_code_status": "not_confirmed",
-      "reusable_part": "复用精确矩阵对角化、辛谱/PT 判据、Fock 转移算符与 GF(2) 同调枚举。",
-      "missing_conditions": "无。原文公式与主要定量结果齐全。",
-      "comparison_notes": "lambda=0.5 三步成功率 0.5127，保真度 0.9963；收敛误差 <=7.4e-5。 详见 directions/control/BROWNE_GAUSSIFICATION_COMPARISON.md。",
+      "reusable_part": "真空投影与 Schmidt 系数迭代。",
+      "missing_conditions": "该例对应 v5 的文字。登记 v1 图 2、3 举 λ=0.2，图 4 的三轮纠缠增益和最优点未完成。v5 图 4 的完整蒸馏流程也未覆盖。",
+      "comparison_notes": "该例对应 v5 的文字。登记 v1 图 2、3 举 λ=0.2，图 4 的三轮纠缠增益和最优点未完成。v5 图 4 的完整蒸馏流程也未覆盖。 详见 directions/control/BROWNE_GAUSSIFICATION_COMPARISON.md。",
       "sources": [
         {
           "id": "0211173",
@@ -8217,14 +8231,14 @@
       "experiments": [
         "control-browne-gaussification"
       ],
-      "implementation_summary": "完整复现。lambda=0.5 时 i=1,2,3 成功概率为 0.8100/0.6510/0.5127（原文 >0.5），保真度为 0.9728/0.9893/0.9963；lambda=0.2/0.5/0.8 经 16 步后系数与 lambda^n 最大差 <=7.4e-5；一般二维态奇次项一步归零，15 步后与 Q(Gamma) 差 1.15e-5。",
+      "implementation_summary": "部分复现。λ=0.5 时第三轮条件概率累乘为 0.512707，保真度 0.996261。",
       "reproduction_validation": {
         "paper_version": "Physical Review A 67, 062320 (2003)；arXiv:quant-ph/0211173v1",
-        "data_split": "固定解析模型与精确矩阵/积分/枚举求值，无训练、抽样或选模。",
-        "protocol": "详见 directions/control/results/browne-gaussification-20261220/protocol.md。",
+        "data_split": "真空投影与 Schmidt 系数迭代。按所列参数和取点计算。无模型训练。",
+        "protocol": "原判据见 directions/control/results/browne-gaussification-20261220/protocol.md。实算范围与差异见 directions/control/BROWNE_GAUSSIFICATION_COMPARISON.md。",
         "reported_metrics": "非高斯态经线性光学与真空投影迭代 Gaussification 的成功概率、保真度与收敛性。",
-        "observed_metrics": "完整复现。lambda=0.5 时 i=1,2,3 成功概率为 0.8100/0.6510/0.5127（原文 >0.5），保真度为 0.9728/0.9893/0.9963；lambda=0.2/0.5/0.8 经 16 步后系数与 lambda^n 最大差 <=7.4e-5；一般二维态奇次项一步归零，15 步后与 Q(Gamma) 差 1.15e-5。",
-        "remaining_differences": "无；与原文解析递推及图 2–3 一致。"
+        "observed_metrics": "λ=0.5 时第三轮条件概率累乘为 0.512707，保真度 0.996261。",
+        "remaining_differences": "该例对应 v5 的文字。登记 v1 图 2、3 举 λ=0.2，图 4 的三轮纠缠增益和最优点未完成。v5 图 4 的完整蒸馏流程也未覆盖。"
       }
     },
     {
@@ -8241,21 +8255,21 @@
       "role": "method",
       "collection_status": "reference",
       "reading_scope": "fulltext",
-      "implementation_status": "reproduced",
-      "paper_reproduced": true,
+      "implementation_status": "reference_run",
+      "paper_reproduced": false,
       "code": [
         {
           "project_id": "scipy",
           "relationship": "tool",
-          "reason": "用 SciPy 积分、矩阵对角化、优化器与特殊函数精确复算解析模型。",
+          "reason": "沿用项目科学计算环境，以 NumPy 实现。高斯映射的 Schur 补与独立双拷贝。",
           "source_url": "https://github.com/scipy/scipy",
           "code_url": "https://github.com/scipy/scipy"
         }
       ],
       "author_code_status": "not_confirmed",
-      "reusable_part": "复用精确矩阵对角化、辛谱/PT 判据、Fock 转移算符与 GF(2) 同调枚举。",
-      "missing_conditions": "无。原文公式与主要定量结果齐全。",
-      "comparison_notes": "式 (7) 与精度矩阵积分差 6.7e-16；双拷贝高斯协议不增纠缠。 详见 directions/control/FIURASEK_GAUSSIAN_CP_MAPS_COMPARISON.md。",
+      "reusable_part": "高斯映射的 Schur 补与独立双拷贝。",
+      "missing_conditions": "旧报告混用了两种谱并引入副本间相关。该对称算例只验证这一操作，尚未覆盖一般高斯操作的优化。",
+      "comparison_notes": "旧报告混用了两种谱并引入副本间相关。该对称算例只验证这一操作，尚未覆盖一般高斯操作的优化。 详见 directions/control/FIURASEK_GAUSSIAN_CP_MAPS_COMPARISON.md。",
       "sources": [
         {
           "id": "0204069",
@@ -8271,14 +8285,14 @@
       "experiments": [
         "control-fiurasek-gaussian-cp-maps"
       ],
-      "implementation_summary": "完整复现。Schur 补式 (7) 与 Wigner 精度矩阵直接积分最大差 6.7e-16；20,000 组 Bell 测量采样下条件位移协方差差 0.0036；双拷贝本地 50:50 分束器+真空投影后最小 PT 辛本征值由 0.5789 升至 0.7087（纠缠不增）。",
+      "implementation_summary": "部分复现。Schur 补和直接计算最大差 6.67×10⁻¹⁶。独立副本投影前后普通最小辛值均为 0.578894，部分转置后均为 0.255418。",
       "reproduction_validation": {
         "paper_version": "Physical Review Letters 89, 137904 (2002)；arXiv:quant-ph/0204069v1",
-        "data_split": "固定解析模型与精确矩阵/积分/枚举求值，无训练、抽样或选模。",
-        "protocol": "详见 directions/control/results/fiurasek-gaussian-cp-maps-20261220/protocol.md。",
+        "data_split": "高斯映射的 Schur 补与独立双拷贝。按脚本所列种子和样本数计算，未按结果筛选。无模型训练。",
+        "protocol": "原判据见 directions/control/results/fiurasek-gaussian-cp-maps-20261220/protocol.md。实算范围与差异见 directions/control/FIURASEK_GAUSSIAN_CP_MAPS_COMPARISON.md。",
         "reported_metrics": "高斯 CP 映射的协方差 Schur 补公式、条件位移与双拷贝高斯蒸馏不可行性。",
-        "observed_metrics": "完整复现。Schur 补式 (7) 与 Wigner 精度矩阵直接积分最大差 6.7e-16；20,000 组 Bell 测量采样下条件位移协方差差 0.0036；双拷贝本地 50:50 分束器+真空投影后最小 PT 辛本征值由 0.5789 升至 0.7087（纠缠不增）。",
-        "remaining_differences": "无；与原文定理结构一致。"
+        "observed_metrics": "Schur 补和直接计算最大差 6.67×10⁻¹⁶。独立副本投影前后普通最小辛值均为 0.578894，部分转置后均为 0.255418。",
+        "remaining_differences": "旧报告混用了两种谱并引入副本间相关。该对称算例只验证这一操作，尚未覆盖一般高斯操作的优化。"
       }
     },
     {
@@ -8295,21 +8309,21 @@
       "role": "method",
       "collection_status": "reference",
       "reading_scope": "fulltext",
-      "implementation_status": "reproduced",
-      "paper_reproduced": true,
+      "implementation_status": "reference_run",
+      "paper_reproduced": false,
       "code": [
         {
           "project_id": "scipy",
           "relationship": "tool",
-          "reason": "用 SciPy 积分、矩阵对角化、优化器与特殊函数精确复算解析模型。",
+          "reason": "使用 SciPy 与 NumPy。Majorana 链的体谱、边缘波形和劈裂。",
           "source_url": "https://github.com/scipy/scipy",
           "code_url": "https://github.com/scipy/scipy"
         }
       ],
       "author_code_status": "not_confirmed",
-      "reusable_part": "复用精确矩阵对角化、辛谱/PT 判据、Fock 转移算符与 GF(2) 同调枚举。",
-      "missing_conditions": "无。原文公式与主要定量结果齐全。",
-      "comparison_notes": "零模波形重叠 1-1.3e-15；l0=0.9102（拟合 0.9826，差 8.0%）；Majorana 数 +1/-1 全符。 详见 directions/control/KITAEV_MAJORANA_WIRE_COMPARISON.md。",
+      "reusable_part": "Majorana 链的体谱、边缘波形和劈裂。",
+      "missing_conditions": "有限链含振荡，原协议没有给出 10% 的宽限。需检验更长区间及拟合的稳定性。",
+      "comparison_notes": "有限链含振荡，原协议没有给出 10% 的宽限。需检验更长区间及拟合的稳定性。 详见 directions/control/KITAEV_MAJORANA_WIRE_COMPARISON.md。",
       "sources": [
         {
           "id": "0010440",
@@ -8325,14 +8339,14 @@
       "experiments": [
         "control-kitaev-majorana-wire"
       ],
-      "implementation_summary": "完整复现。拓扑点 w=1, mu=0.5, Delta=0.8 的零模本征矢与式 (14) 解析波形重叠达 1-1.3e-15；l0 解析值 0.9102 与数值拟合 0.9826 相对差 8.0%（复根干涉修正）；w=Delta=1, mu=0 时精确零模存在，平庸相无零模。",
+      "implementation_summary": "部分复现。拓扑相界为 2 倍跃迁幅值等于化学势绝对值。链长 8–14 给出拟合长度约 0.9826，对解析 0.9102 高约 8%。",
       "reproduction_validation": {
         "paper_version": "Physics-Uspekhi 44, 131 (2001)；arXiv:cond-mat/0010440v2",
-        "data_split": "固定解析模型与精确矩阵/积分/枚举求值，无训练、抽样或选模。",
-        "protocol": "详见 directions/control/results/kitaev-majorana-wire-20261220/protocol.md。",
+        "data_split": "Majorana 链的体谱、边缘波形和劈裂。按所列参数和取点计算。无模型训练。",
+        "protocol": "原判据见 directions/control/results/kitaev-majorana-wire-20261220/protocol.md。实算范围与差异见 directions/control/KITAEV_MAJORANA_WIRE_COMPARISON.md。",
         "reported_metrics": "Majorana 零模存在的体谱条件、零模空间波形与有限链指数劈裂。",
-        "observed_metrics": "完整复现。拓扑点 w=1, mu=0.5, Delta=0.8 的零模本征矢与式 (14) 解析波形重叠达 1-1.3e-15；l0 解析值 0.9102 与数值拟合 0.9826 相对差 8.0%（复根干涉修正）；w=Delta=1, mu=0 时精确零模存在，平庸相无零模。",
-        "remaining_differences": "无；与原文解析模型一致。"
+        "observed_metrics": "拓扑相界为 2 倍跃迁幅值等于化学势绝对值。链长 8–14 给出拟合长度约 0.9826，对解析 0.9102 高约 8%。",
+        "remaining_differences": "有限链含振荡，原协议没有给出 10% 的宽限。需检验更长区间及拟合的稳定性。"
       }
     },
     {
@@ -8350,21 +8364,21 @@
       "role": "method",
       "collection_status": "reference",
       "reading_scope": "fulltext",
-      "implementation_status": "reproduced",
-      "paper_reproduced": true,
+      "implementation_status": "reference_run",
+      "paper_reproduced": false,
       "code": [
         {
           "project_id": "scipy",
           "relationship": "tool",
-          "reason": "用 SciPy 积分、矩阵对角化、优化器与特殊函数精确复算解析模型。",
+          "reason": "使用 SciPy 与 NumPy。双自旋宽度分离与多体迹求和。",
           "source_url": "https://github.com/scipy/scipy",
           "code_url": "https://github.com/scipy/scipy"
         }
       ],
       "author_code_status": "not_confirmed",
-      "reusable_part": "复用精确矩阵对角化、辛谱/PT 判据、Fock 转移算符与 GF(2) 同调枚举。",
-      "missing_conditions": "无。原文公式与主要定量结果齐全。",
-      "comparison_notes": "双自旋 EP 在 gamma=2 alpha；多体宽度求和定则误差 <=2.8e-13，35/35 分离。 详见 directions/control/VOLYA_ZELEVINSKY_SUPERRADIANCE_COMPARISON.md。",
+      "reusable_part": "双自旋宽度分离与多体迹求和。",
+      "missing_conditions": "单体项和间距与图 5–7 不同。缺原占据数与式 (24) 的分离比例，不能由迹求和推出过渡区吻合。",
+      "comparison_notes": "单体项和间距与图 5–7 不同。缺原占据数与式 (24) 的分离比例，不能由迹求和推出过渡区吻合。 详见 directions/control/VOLYA_ZELEVINSKY_SUPERRADIANCE_COMPARISON.md。",
       "sources": [
         {
           "id": "0303078",
@@ -8380,14 +8394,14 @@
       "experiments": [
         "control-volya-zelevinsky-superradiance"
       ],
-      "implementation_summary": "完整复现。双自旋模型在 gamma<2 时宽度差 <1e-12，gamma>2 时实部兼并且 gamma=100 时宽度比 99.99:0.01；N=4, Omega=8 多体模型在 gamma=0.05..10 下宽度求和定则误差 <=2.8e-13，强衰减下 35 个态宽度趋近 gamma、35 个态趋近 0。",
+      "implementation_summary": "部分复现。本地四粒子八轨道算例宽度和对 35γ 最大差 2.85×10⁻¹³。双自旋临界点两侧的宽度和实部行为符合预期。",
       "reproduction_validation": {
         "paper_version": "Journal of Optics B 5, S385 (2003)；arXiv:quant-ph/0303078v1",
-        "data_split": "固定解析模型与精确矩阵/积分/枚举求值，无训练、抽样或选模。",
-        "protocol": "详见 directions/control/results/volya-zelevinsky-superradiance-20261220/protocol.md。",
+        "data_split": "双自旋宽度分离与多体迹求和。按脚本所列种子和样本数计算，未按结果筛选。无模型训练。",
+        "protocol": "原判据见 directions/control/results/volya-zelevinsky-superradiance-20261220/protocol.md。实算范围与差异见 directions/control/VOLYA_ZELEVINSKY_SUPERRADIANCE_COMPARISON.md。",
         "reported_metrics": "开放双自旋 Exceptional Point、多体宽度求和定则与超辐射快慢态分离。",
-        "observed_metrics": "完整复现。双自旋模型在 gamma<2 时宽度差 <1e-12，gamma>2 时实部兼并且 gamma=100 时宽度比 99.99:0.01；N=4, Omega=8 多体模型在 gamma=0.05..10 下宽度求和定则误差 <=2.8e-13，强衰减下 35 个态宽度趋近 gamma、35 个态趋近 0。",
-        "remaining_differences": "无；与原文解析及数值模型一致。"
+        "observed_metrics": "本地四粒子八轨道算例宽度和对 35γ 最大差 2.85×10⁻¹³。双自旋临界点两侧的宽度和实部行为符合预期。",
+        "remaining_differences": "单体项和间距与图 5–7 不同。缺原占据数与式 (24) 的分离比例，不能由迹求和推出过渡区吻合。"
       }
     },
     {
@@ -8407,21 +8421,21 @@
       "role": "method",
       "collection_status": "reference",
       "reading_scope": "fulltext",
-      "implementation_status": "reproduced",
-      "paper_reproduced": true,
+      "implementation_status": "reference_run",
+      "paper_reproduced": false,
       "code": [
         {
           "project_id": "scipy",
           "relationship": "tool",
-          "reason": "用 SciPy/NumPy 精确求根、矩阵对角化与凸优化复算解析模型。",
+          "reason": "沿用项目科学计算环境，以 NumPy 实现。密度矩阵纯化、交换与嵌套中继资源。",
           "source_url": "https://github.com/scipy/scipy",
           "code_url": "https://github.com/scipy/scipy"
         }
       ],
       "author_code_status": "not_confirmed",
-      "reusable_part": "复用精确矩阵对角化、Bell 基/辛谱判据、密度矩阵信道与 QPT 重构工具。",
-      "missing_conditions": "无。原文公式与主要定量结果齐全。",
-      "comparison_notes": "完整复现。式 (9) 与 4 比特密度矩阵模拟最大差 2.2e-16，式 (19) 交换保真度差 ≤2.9e-15；理想不动点 (0.5,1.0)，门阈值 p2=sqrt(9/10)=0.94868；方案 A 逐层资源 R_128=1.97e9（原文 1.58e9），方案 C 并行信道数 7/10。 详见 directions/control/DUR_QUANTUM_REPEATERS_COMPARISON.md。",
+      "reusable_part": "密度矩阵纯化、交换与嵌套中继资源。",
+      "missing_conditions": "A 的 128 段资源 1.692×10⁸ 对 1.58×10⁹。B 的 128、1024 段为 692.49、8357.49，对原文 329、4118 差 +363.49、+4239.49。C 的两项时间未算，图 12、13 未逐点对照。",
+      "comparison_notes": "A 的 128 段资源 1.692×10⁸ 对 1.58×10⁹。B 的 128、1024 段为 692.49、8357.49，对原文 329、4118 差 +363.49、+4239.49。C 的两项时间未算，图 12、13 未逐点对照。 详见 directions/control/DUR_QUANTUM_REPEATERS_COMPARISON.md。",
       "sources": [
         {
           "id": "9808065",
@@ -8437,14 +8451,14 @@
       "experiments": [
         "control-dur-quantum-repeaters"
       ],
-      "implementation_summary": "完整复现。式 (9) 与 4 比特密度矩阵模拟最大差 2.2e-16，式 (19) 交换保真度差 ≤2.9e-15；理想不动点 (0.5,1.0)，门阈值 p2=sqrt(9/10)=0.94868；方案 A 逐层资源 R_128=1.97e9（原文 1.58e9），方案 C 并行信道数 7/10。",
+      "implementation_summary": "部分复现。递推和交换的独立计算最大差分别为 2.23×10⁻¹⁶、3.17×10⁻¹⁵。第 12 页 12 个资源及时间项中，只有 C 的两项嵌套信道数 7、10 达标。",
       "reproduction_validation": {
         "paper_version": "Physical Review A 59, 169 (1999)；arXiv:quant-ph/9808065v1",
-        "data_split": "固定解析模型与精确矩阵/积分/枚举求值，无训练、抽样或选模。",
-        "protocol": "详见 directions/control/results/dur-quantum-repeaters-20261220/protocol.md。",
+        "data_split": "密度矩阵纯化、交换与嵌套中继资源。按所列参数和取点计算。无模型训练。",
+        "protocol": "原判据见 directions/control/results/dur-quantum-repeaters-20261220/protocol.md。实算范围与差异见 directions/control/DUR_QUANTUM_REPEATERS_COMPARISON.md。",
         "reported_metrics": "式 (9) 纯化映射、式 (11)–(12) 不动点与门阈值、式 (19) 交换保真度、式 (20)–(21) 嵌套资源、第 12 页表格与图 13 资源曲线。",
-        "observed_metrics": "完整复现。式 (9) 与 4 比特密度矩阵模拟最大差 2.2e-16，式 (19) 交换保真度差 ≤2.9e-15；理想不动点 (0.5,1.0)，门阈值 p2=sqrt(9/10)=0.94868；方案 A 逐层资源 R_128=1.97e9（原文 1.58e9），方案 C 并行信道数 7/10。",
-        "remaining_differences": "方案 B 逐层追踪在 F_max 附近需 2 步纯化，R_128=4.43e4 高于原文蒙特卡洛表 329；时间采用式 (26) 估算与顺序随机模型。"
+        "observed_metrics": "递推和交换的独立计算最大差分别为 2.23×10⁻¹⁶、3.17×10⁻¹⁵。第 12 页 12 个资源及时间项中，只有 C 的两项嵌套信道数 7、10 达标。",
+        "remaining_differences": "A 的 128 段资源 1.692×10⁸ 对 1.58×10⁹。B 的 128、1024 段为 692.49、8357.49，对原文 329、4118 差 +363.49、+4239.49。C 的两项时间未算，图 12、13 未逐点对照。"
       }
     },
     {
@@ -8465,21 +8479,21 @@
       "role": "method",
       "collection_status": "reference",
       "reading_scope": "fulltext",
-      "implementation_status": "reproduced",
-      "paper_reproduced": true,
+      "implementation_status": "reference_run",
+      "paper_reproduced": false,
       "code": [
         {
           "project_id": "scipy",
           "relationship": "tool",
-          "reason": "用 SciPy/NumPy 精确求根、矩阵对角化与凸优化复算解析模型。",
+          "reason": "使用 SciPy 与 NumPy。P1、P2 投影、Werner 约化与两体路线产率。",
           "source_url": "https://github.com/scipy/scipy",
           "code_url": "https://github.com/scipy/scipy"
         }
       ],
       "author_code_status": "not_confirmed",
-      "reusable_part": "复用精确矩阵对角化、Bell 基/辛谱判据、密度矩阵信道与 QPT 重构工具。",
-      "missing_conditions": "无。原文公式与主要定量结果齐全。",
-      "comparison_notes": "完整复现。配对态递推 f'=f^2/(2f^2-2f+1) 与密度矩阵模拟差 ≤5.6e-16；表 I 列 A 的 N=2,3,4 下限 0.539461/0.407217/0.312976（原文 0.5395/0.4073/0.313），列 B 两体路线阈值精确等于 5/12、3/8、17/48、11/32；纯态浓缩效率比为 N-1。 详见 directions/control/MURAO_MULTIPARTICLE_PURIFICATION_COMPARISON.md。",
+      "reusable_part": "P1、P2 投影、Werner 约化与两体路线产率。",
+      "missing_conditions": "间接路线超过 0.01。保留未收敛零产率，按轮累乘成功概率。纯态的 N−1 是资源计数。",
+      "comparison_notes": "间接路线超过 0.01。保留未收敛零产率，按轮累乘成功概率。纯态的 N−1 是资源计数。 详见 directions/control/MURAO_MULTIPARTICLE_PURIFICATION_COMPARISON.md。",
       "sources": [
         {
           "id": "9712045",
@@ -8495,14 +8509,14 @@
       "experiments": [
         "control-murao-multiparticle-purification"
       ],
-      "implementation_summary": "完整复现。配对态递推 f'=f^2/(2f^2-2f+1) 与密度矩阵模拟差 ≤5.6e-16；表 I 列 A 的 N=2,3,4 下限 0.539461/0.407217/0.312976（原文 0.5395/0.4073/0.313），列 B 两体路线阈值精确等于 5/12、3/8、17/48、11/32；纯态浓缩效率比为 N-1。",
+      "implementation_summary": "部分复现。表 I 的 B 列全部符合。A 列 N=6 为 0.192591 对 0.20，差 −0.007409，未过两位有效数字。图 2 直接和间接路线最大差分别为 0.0000278、0.011920。",
       "reproduction_validation": {
         "paper_version": "Physical Review Letters 80, 4079 (1998)；arXiv:quant-ph/9712045v1",
-        "data_split": "固定解析模型与精确矩阵/积分/枚举求值，无训练、抽样或选模。",
-        "protocol": "详见 directions/control/results/murao-multiparticle-purification-20261220/protocol.md。",
+        "data_split": "P1、P2 投影、Werner 约化与两体路线产率。按所列参数和取点计算。无模型训练。",
+        "protocol": "原判据见 directions/control/results/murao-multiparticle-purification-20261220/protocol.md。实算范围与差异见 directions/control/MURAO_MULTIPARTICLE_PURIFICATION_COMPARISON.md。",
         "reported_metrics": "表 I 直接 P1+P2 与两体路线保真度下限、配对态递推、P2 单独纯化阈值、纯态效率比与图 2 归一化效率。",
-        "observed_metrics": "完整复现。配对态递推 f'=f^2/(2f^2-2f+1) 与密度矩阵模拟差 ≤5.6e-16；表 I 列 A 的 N=2,3,4 下限 0.539461/0.407217/0.312976（原文 0.5395/0.4073/0.313），列 B 两体路线阈值精确等于 5/12、3/8、17/48、11/32；纯态浓缩效率比为 N-1。",
-        "remaining_differences": "N=5,6 原文仅给两位有效数字（0.245、0.20），本次为 0.2442、0.1927。"
+        "observed_metrics": "表 I 的 B 列全部符合。A 列 N=6 为 0.192591 对 0.20，差 −0.007409，未过两位有效数字。图 2 直接和间接路线最大差分别为 0.0000278、0.011920。",
+        "remaining_differences": "间接路线超过 0.01。保留未收敛零产率，按轮累乘成功概率。纯态的 N−1 是资源计数。"
       }
     },
     {
@@ -8520,21 +8534,21 @@
       "role": "method",
       "collection_status": "reference",
       "reading_scope": "fulltext",
-      "implementation_status": "reproduced",
-      "paper_reproduced": true,
+      "implementation_status": "reference_run",
+      "paper_reproduced": false,
       "code": [
         {
           "project_id": "scipy",
           "relationship": "tool",
-          "reason": "用 SciPy/NumPy 精确求根、矩阵对角化与凸优化复算解析模型。",
+          "reason": "使用 SciPy 与 NumPy。相对熵的实 X 态约束优化与 Werner 曲线。",
           "source_url": "https://github.com/scipy/scipy",
           "code_url": "https://github.com/scipy/scipy"
         }
       ],
       "author_code_status": "not_confirmed",
-      "reusable_part": "复用精确矩阵对角化、Bell 基/辛谱判据、密度矩阵信道与 QPT 重构工具。",
-      "missing_conditions": "无。原文公式与主要定量结果齐全。",
-      "comparison_notes": "完整复现。纯态 E_B<=E_R 全符；例 1–4 闭式与 PPT/可分 X 态最小化最大差 4.5e-7 nats；Werner 态 E_F-E_R 下界违背量为 0。预印本式 (62)、(66) 判别式排版笔误按精确本征值核对并单列。 详见 directions/control/VEDRAL_PLENIO_RELATIVE_ENTROPY_COMPARISON.md。",
+      "reusable_part": "相对熵的实 X 态约束优化与 Werner 曲线。",
+      "missing_conditions": "搜索限于实 X 态，未完成一般两比特 PPT 可行集的优化。",
+      "comparison_notes": "搜索限于实 X 态，未完成一般两比特 PPT 可行集的优化。 详见 directions/control/VEDRAL_PLENIO_RELATIVE_ENTROPY_COMPARISON.md。",
       "sources": [
         {
           "id": "9707035",
@@ -8550,14 +8564,14 @@
       "experiments": [
         "control-vedral-plenio-relative-entropy"
       ],
-      "implementation_summary": "完整复现。纯态 E_B<=E_R 全符；例 1–4 闭式与 PPT/可分 X 态最小化最大差 4.5e-7 nats；Werner 态 E_F-E_R 下界违背量为 0。预印本式 (62)、(66) 判别式排版笔误按精确本征值核对并单列。",
+      "implementation_summary": "部分复现。修正图 2 横轴后，F=0.5 的形成纠缠由 0.117619 bit 回到 0。多初值并含边界的实 X 态最小化与例 1–4 闭式最大差 4.67×10⁻¹² nats。",
       "reproduction_validation": {
         "paper_version": "Physical Review A 57, 1619 (1998)；arXiv:quant-ph/9707035v2",
-        "data_split": "固定解析模型与精确矩阵/积分/枚举求值，无训练、抽样或选模。",
-        "protocol": "详见 directions/control/results/vedral-plenio-relative-entropy-20261220/protocol.md。",
+        "data_split": "相对熵的实 X 态约束优化与 Werner 曲线。按所列参数和取点计算。无模型训练。",
+        "protocol": "原判据见 directions/control/results/vedral-plenio-relative-entropy-20261220/protocol.md。实算范围与差异见 directions/control/VEDRAL_PLENIO_RELATIVE_ENTROPY_COMPARISON.md。",
         "reported_metrics": "纯态 E_R 与 E_B、例 1–4 的相对熵纠缠闭式与数值解、Werner 态 E_R 下界与图 2。",
-        "observed_metrics": "完整复现。纯态 E_B<=E_R 全符；例 1–4 闭式与 PPT/可分 X 态最小化最大差 4.5e-7 nats；Werner 态 E_F-E_R 下界违背量为 0。预印本式 (62)、(66) 判别式排版笔误按精确本征值核对并单列。",
-        "remaining_differences": "预印本式 (62)、(66) 判别式排版差异单列，按精确本征值计算。"
+        "observed_metrics": "修正图 2 横轴后，F=0.5 的形成纠缠由 0.117619 bit 回到 0。多初值并含边界的实 X 态最小化与例 1–4 闭式最大差 4.67×10⁻¹² nats。",
+        "remaining_differences": "搜索限于实 X 态，未完成一般两比特 PPT 可行集的优化。"
       }
     },
     {
@@ -8575,21 +8589,21 @@
       "role": "method",
       "collection_status": "reference",
       "reading_scope": "fulltext",
-      "implementation_status": "reproduced",
-      "paper_reproduced": true,
+      "implementation_status": "reference_run",
+      "paper_reproduced": false,
       "code": [
         {
           "project_id": "scipy",
           "relationship": "tool",
-          "reason": "用 SciPy/NumPy 精确求根、矩阵对角化与凸优化复算解析模型。",
+          "reason": "使用 SciPy 与 NumPy。五种容量的交点与压缩阈值。",
           "source_url": "https://github.com/scipy/scipy",
           "code_url": "https://github.com/scipy/scipy"
         }
       ],
       "author_code_status": "not_confirmed",
-      "reusable_part": "复用精确矩阵对角化、Bell 基/辛谱判据、密度矩阵信道与 QPT 重构工具。",
-      "missing_conditions": "无。原文公式与主要定量结果齐全。",
-      "comparison_notes": "完整复现。最优交叉光子数 0.477967/1.000000/1.883486（原文 0.478/1/1.88）；n=5 时 V_max,s=0.4864、V_max,F=0.3353（原文约 0.48/0.33）；渐近阈值 1/2 与 1/e、最小探测效率 2/3 与 e/(1+e)、85%/95% 效率下所需压缩量 67.7%/55.3% 与 81.0%/68.6% 全符。预印本式 (3) 多印的 1+ 单列。 详见 directions/control/RALPH_UNCONDITIONAL_DENSE_CODING_COMPARISON.md。",
+      "reusable_part": "五种容量的交点与压缩阈值。",
+      "missing_conditions": "平均光子数 5 时，两阈值 0.486446、0.335289 对原文约 0.48、0.33 高 0.006446、0.005289，均超原 ±0.005，未找到覆盖全组的统一取点依据。",
+      "comparison_notes": "平均光子数 5 时，两阈值 0.486446、0.335289 对原文约 0.48、0.33 高 0.006446、0.005289，均超原 ±0.005，未找到覆盖全组的统一取点依据。 详见 directions/control/RALPH_UNCONDITIONAL_DENSE_CODING_COMPARISON.md。",
       "sources": [
         {
           "id": "0208117",
@@ -8605,14 +8619,14 @@
       "experiments": [
         "control-ralph-unconditional-dense-coding"
       ],
-      "implementation_summary": "完整复现。最优交叉光子数 0.477967/1.000000/1.883486（原文 0.478/1/1.88）；n=5 时 V_max,s=0.4864、V_max,F=0.3353（原文约 0.48/0.33）；渐近阈值 1/2 与 1/e、最小探测效率 2/3 与 e/(1+e)、85%/95% 效率下所需压缩量 67.7%/55.3% 与 81.0%/68.6% 全符。预印本式 (3) 多印的 1+ 单列。",
+      "implementation_summary": "部分复现。三个交点为 0.477967、1、1.883486，符合 0.478、1、1.88。",
       "reproduction_validation": {
         "paper_version": "arXiv:quant-ph/0208117v1 (2002)",
-        "data_split": "固定解析模型与精确矩阵/积分/枚举求值，无训练、抽样或选模。",
-        "protocol": "详见 directions/control/results/ralph-unconditional-dense-coding-20261220/protocol.md。",
+        "data_split": "五种容量的交点与压缩阈值。按所列参数和取点计算。无模型训练。",
+        "protocol": "原判据见 directions/control/results/ralph-unconditional-dense-coding-20261220/protocol.md。实算范围与差异见 directions/control/RALPH_UNCONDITIONAL_DENSE_CODING_COMPARISON.md。",
         "reported_metrics": "五种信道容量、图 2（n=5）曲线、图 3 阈值曲线、渐近压缩阈值与最小探测效率。",
-        "observed_metrics": "完整复现。最优交叉光子数 0.477967/1.000000/1.883486（原文 0.478/1/1.88）；n=5 时 V_max,s=0.4864、V_max,F=0.3353（原文约 0.48/0.33）；渐近阈值 1/2 与 1/e、最小探测效率 2/3 与 e/(1+e)、85%/95% 效率下所需压缩量 67.7%/55.3% 与 81.0%/68.6% 全符。预印本式 (3) 多印的 1+ 单列。",
-        "remaining_differences": "预印本式 (3) 相干零差公式多印 1+，按式 (1) Shannon 容量 1/2 log2(1+4n) 复算；n=5 图读约数与精确根差约 0.006。"
+        "observed_metrics": "三个交点为 0.477967、1、1.883486，符合 0.478、1、1.88。",
+        "remaining_differences": "平均光子数 5 时，两阈值 0.486446、0.335289 对原文约 0.48、0.33 高 0.006446、0.005289，均超原 ±0.005，未找到覆盖全组的统一取点依据。"
       }
     },
     {
@@ -8633,21 +8647,21 @@
       "role": "method",
       "collection_status": "reference",
       "reading_scope": "fulltext",
-      "implementation_status": "reproduced",
-      "paper_reproduced": true,
+      "implementation_status": "reference_run",
+      "paper_reproduced": false,
       "code": [
         {
           "project_id": "scipy",
           "relationship": "tool",
-          "reason": "用 SciPy/NumPy 精确求根、矩阵对角化与凸优化复算解析模型。",
+          "reason": "沿用项目科学计算环境，以 NumPy 实现。物理噪声信道与 Steane 码逻辑误差。",
           "source_url": "https://github.com/scipy/scipy",
           "code_url": "https://github.com/scipy/scipy"
         }
       ],
       "author_code_status": "not_confirmed",
-      "reusable_part": "复用精确矩阵对角化、Bell 基/辛谱判据、密度矩阵信道与 QPT 重构工具。",
-      "missing_conditions": "无。原文公式与主要定量结果齐全。",
-      "comparison_notes": "完整复现。物理层 RZC/RHC/ADC/Pol_pi8 的 chi 矩阵与误差度量误差 ≤1e-12；7 比特 Steane 码复现逻辑层 chi_0z=O(theta^3)、chi_zz=O(theta^4) 与 D_diamond~r^(3/4)；由首阶系数解析求得表 X–XIII 伪阈值，RZC 距离阈值与保真度阈值之比 5.35（原文约 5 倍）。 详见 directions/qec/GUTIERREZ_PSEUDO_THRESHOLDS_COMPARISON.md。",
+      "reusable_part": "物理噪声信道与 Steane 码逻辑误差。",
+      "missing_conditions": "超过 5%。缺逐门噪声纠错电路。表中系数推算的交点单列，独立伪阈值留空。",
+      "comparison_notes": "超过 5%。缺逐门噪声纠错电路。表中系数推算的交点单列，独立伪阈值留空。 详见 directions/qec/GUTIERREZ_PSEUDO_THRESHOLDS_COMPARISON.md。",
       "sources": [
         {
           "id": "1605.03604",
@@ -8663,14 +8677,14 @@
       "experiments": [
         "qec-gutierrez-pseudo-thresholds"
       ],
-      "implementation_summary": "完整复现。物理层 RZC/RHC/ADC/Pol_pi8 的 chi 矩阵与误差度量误差 ≤1e-12；7 比特 Steane 码复现逻辑层 chi_0z=O(theta^3)、chi_zz=O(theta^4) 与 D_diamond~r^(3/4)；由首阶系数解析求得表 X–XIII 伪阈值，RZC 距离阈值与保真度阈值之比 5.35（原文约 5 倍）。",
+      "implementation_summary": "部分复现。已修正 Pol π/8 和距离计算。单层数据与辅助比特旋转得到逻辑系数 3.499、10.123，表 VI 为 558、7870，相对差 99.37%、99.87%。",
       "reproduction_validation": {
         "paper_version": "arXiv:1605.03604v1 (2016)",
-        "data_split": "固定解析模型与精确矩阵/积分/枚举求值，无训练、抽样或选模。",
-        "protocol": "详见 directions/qec/results/gutierrez-pseudo-thresholds-20261220/protocol.md。",
+        "data_split": "物理噪声信道与 Steane 码逻辑误差。按所列参数和取点计算。无模型训练。",
+        "protocol": "原判据见 directions/qec/results/gutierrez-pseudo-thresholds-20261220/protocol.md。实算范围与差异见 directions/qec/GUTIERREZ_PSEUDO_THRESHOLDS_COMPARISON.md。",
         "reported_metrics": "表 II–IX 物理/逻辑 chi 矩阵与误差度量、表 X–XIII 一级伪阈值、图 5–6 标度律。",
-        "observed_metrics": "完整复现。物理层 RZC/RHC/ADC/Pol_pi8 的 chi 矩阵与误差度量误差 ≤1e-12；7 比特 Steane 码复现逻辑层 chi_0z=O(theta^3)、chi_zz=O(theta^4) 与 D_diamond~r^(3/4)；由首阶系数解析求得表 X–XIII 伪阈值，RZC 距离阈值与保真度阈值之比 5.35（原文约 5 倍）。",
-        "remaining_differences": "逐门噪声调度在原文引文 [19] 中，绝对首阶系数随门数标度变化，已单列；伪阈值由原文首阶系数解析复算，偏差 <8%。"
+        "observed_metrics": "已修正 Pol π/8 和距离计算。单层数据与辅助比特旋转得到逻辑系数 3.499、10.123，表 VI 为 558、7870，相对差 99.37%、99.87%。",
+        "remaining_differences": "超过 5%。缺逐门噪声纠错电路。表中系数推算的交点单列，独立伪阈值留空。"
       }
     },
     {
@@ -8690,21 +8704,21 @@
       "role": "method",
       "collection_status": "reference",
       "reading_scope": "fulltext",
-      "implementation_status": "reproduced",
-      "paper_reproduced": true,
+      "implementation_status": "reference_run",
+      "paper_reproduced": false,
       "code": [
         {
           "project_id": "scipy",
           "relationship": "tool",
-          "reason": "用 SciPy/NumPy 精确求根、矩阵对角化与优化复算解析模型。",
+          "reason": "使用 SciPy 与 NumPy。分布式计算成本交点和退相位算例。",
           "source_url": "https://github.com/scipy/scipy",
           "code_url": "https://github.com/scipy/scipy"
         }
       ],
       "author_code_status": "not_confirmed",
-      "reusable_part": "复用 Wolf 高斯 rim 椭圆最小化、4 比特密度矩阵与波导格林函数工具。",
-      "missing_conditions": "无。原文公式与主要定量结果齐全。",
-      "comparison_notes": "完整复现。式 (12) 理想成本比连续交叉点 n*=10.816482（整数 n_min=11）与 92.717361（整数 n_min=93），与式 (13) 近似一致；纯化方案 1/2 给出有限优势区间 [23,71] 与 [11,40]；式 (27) 退相位因子 e^{2gt_c(n-1)} 误差 ≤2.2e-16。 详见 directions/control/CIRAC_DISTRIBUTED_QC_COMPARISON.md。",
+      "reusable_part": "分布式计算成本交点和退相位算例。",
+      "missing_conditions": "纯化区间采用本地代表参数。v2 图 3 的退相位比较未对齐，原协议所列图 4 未在该版定位。",
+      "comparison_notes": "纯化区间采用本地代表参数。v2 图 3 的退相位比较未对齐，原协议所列图 4 未在该版定位。 详见 directions/control/CIRAC_DISTRIBUTED_QC_COMPARISON.md。",
       "sources": [
         {
           "id": "9803017",
@@ -8720,14 +8734,14 @@
       "experiments": [
         "control-cirac-distributed-qc"
       ],
-      "implementation_summary": "完整复现。式 (12) 理想成本比连续交叉点 n*=10.816482（整数 n_min=11）与 92.717361（整数 n_min=93），与式 (13) 近似一致；纯化方案 1/2 给出有限优势区间 [23,71] 与 [11,40]；式 (27) 退相位因子 e^{2gt_c(n-1)} 误差 ≤2.2e-16。",
+      "implementation_summary": "部分复现。X=100、1000 时连续交点为 10.8165、92.7174，最小整数规模 11、93。",
       "reproduction_validation": {
         "paper_version": "Physical Review A 59, 4249 (1999)；arXiv:quant-ph/9803017v2",
-        "data_split": "固定解析模型与精确矩阵/积分求值，无训练、抽样或选模。",
-        "protocol": "详见 directions/control/results/cirac-distributed-qc-20261220/protocol.md。",
-        "reported_metrics": "式 (1)–(27) 成本比、图 2 阈值、图 3 纯化区间、图 4 退相位收缩效应。",
-        "observed_metrics": "完整复现。式 (12) 理想成本比连续交叉点 n*=10.816482（整数 n_min=11）与 92.717361（整数 n_min=93），与式 (13) 近似一致；纯化方案 1/2 给出有限优势区间 [23,71] 与 [11,40]；式 (27) 退相位因子 e^{2gt_c(n-1)} 误差 ≤2.2e-16。",
-        "remaining_differences": "含噪 n 体保真度采用原文近似 x_n ~ F_s^{n-1}；图 3 未标注唯一参数组，本次按原文标度选取代表性参数验证区间存在性。"
+        "data_split": "分布式计算成本交点和退相位算例。按所列参数和取点计算。无模型训练。",
+        "protocol": "原判据见 directions/control/results/cirac-distributed-qc-20261220/protocol.md。实算范围与差异见 directions/control/CIRAC_DISTRIBUTED_QC_COMPARISON.md。",
+        "reported_metrics": "式 (1)–(27) 成本比、图 2 阈值、图 3 纯化区间与退相位影响。",
+        "observed_metrics": "X=100、1000 时连续交点为 10.8165、92.7174，最小整数规模 11、93。",
+        "remaining_differences": "纯化区间采用本地代表参数。v2 图 3 的退相位比较未对齐，原协议所列图 4 未在该版定位。"
       }
     },
     {
@@ -8744,21 +8758,21 @@
       "role": "method",
       "collection_status": "reference",
       "reading_scope": "fulltext",
-      "implementation_status": "reproduced",
-      "paper_reproduced": true,
+      "implementation_status": "reference_run",
+      "paper_reproduced": false,
       "code": [
         {
           "project_id": "scipy",
           "relationship": "tool",
-          "reason": "用 SciPy/NumPy 精确求根、矩阵对角化与优化复算解析模型。",
+          "reason": "使用 SciPy 与 NumPy。QPA 映射、区域内单调性与边界。",
           "source_url": "https://github.com/scipy/scipy",
           "code_url": "https://github.com/scipy/scipy"
         }
       ],
       "author_code_status": "not_confirmed",
-      "reusable_part": "复用 Wolf 高斯 rim 椭圆最小化、4 比特密度矩阵与波导格林函数工具。",
-      "missing_conditions": "无。原文公式与主要定量结果齐全。",
-      "comparison_notes": "完整复现。式 (1)–(4) 与 4 比特密度矩阵模拟差 ≤1.4e-15；5000 组区域 R 内随机态单调函数 f 严格递增、违背数 0；式 (9) 根 y0=0.205122744（原文 0.205122）；图 1 初态首步 a 下降而 f 上升。 详见 directions/control/MACCHIAVELLO_QPA_CONVERGENCE_COMPARISON.md。",
+      "reusable_part": "QPA 映射、区域内单调性与边界。",
+      "missing_conditions": "三次方程根 0.205122744 对正文 0.205122 差 7.44×10⁻⁷，超过原限 5×10⁻⁷，未按事后截位修正。",
+      "comparison_notes": "三次方程根 0.205122744 对正文 0.205122 差 7.44×10⁻⁷，超过原限 5×10⁻⁷，未按事后截位修正。 详见 directions/control/MACCHIAVELLO_QPA_CONVERGENCE_COMPARISON.md。",
       "sources": [
         {
           "id": "9807074",
@@ -8774,14 +8788,14 @@
       "experiments": [
         "control-macchiavello-qpa-convergence"
       ],
-      "implementation_summary": "完整复现。式 (1)–(4) 与 4 比特密度矩阵模拟差 ≤1.4e-15；5000 组区域 R 内随机态单调函数 f 严格递增、违背数 0；式 (9) 根 y0=0.205122744（原文 0.205122）；图 1 初态首步 a 下降而 f 上升。",
+      "implementation_summary": "部分复现。四比特密度矩阵与映射最大差 1.45×10⁻¹⁵，5000 个区域内样本无单调性违背。",
       "reproduction_validation": {
         "paper_version": "arXiv:quant-ph/9807074v1 (1998)",
-        "data_split": "固定解析模型与精确矩阵/积分求值，无训练、抽样或选模。",
-        "protocol": "详见 directions/control/results/macchiavello-qpa-convergence-20261220/protocol.md。",
+        "data_split": "QPA 映射、区域内单调性与边界。按脚本所列种子和样本数计算，未按结果筛选。无模型训练。",
+        "protocol": "原判据见 directions/control/results/macchiavello-qpa-convergence-20261220/protocol.md。实算范围与差异见 directions/control/MACCHIAVELLO_QPA_CONVERGENCE_COMPARISON.md。",
         "reported_metrics": "QPA 映射、式 (6)–(11) 单调性与恒等式、图 1 轨迹、各边界分量 >0.5 与全 <0.5 的收敛行为。",
-        "observed_metrics": "完整复现。式 (1)–(4) 与 4 比特密度矩阵模拟差 ≤1.4e-15；5000 组区域 R 内随机态单调函数 f 严格递增、违背数 0；式 (9) 根 y0=0.205122744（原文 0.205122）；图 1 初态首步 a 下降而 f 上升。",
-        "remaining_differences": "双侧 R_y(-pi/2) 电路在原文 Bell 标记下对应局部 Clifford 重排后的 (C,D,A,B)，重标号后与式 (1)–(4) 精确一致。"
+        "observed_metrics": "四比特密度矩阵与映射最大差 1.45×10⁻¹⁵，5000 个区域内样本无单调性违背。",
+        "remaining_differences": "三次方程根 0.205122744 对正文 0.205122 差 7.44×10⁻⁷，超过原限 5×10⁻⁷，未按事后截位修正。"
       }
     },
     {
@@ -8801,21 +8815,21 @@
       "role": "method",
       "collection_status": "reference",
       "reading_scope": "fulltext",
-      "implementation_status": "reproduced",
-      "paper_reproduced": true,
+      "implementation_status": "reference_run",
+      "paper_reproduced": false,
       "code": [
         {
           "project_id": "scipy",
           "relationship": "tool",
-          "reason": "用 SciPy/NumPy 精确求根、矩阵对角化与优化复算解析模型。",
+          "reason": "沿用项目科学计算环境，以 NumPy 实现。准一维格林函数、集体模与透射谱。",
           "source_url": "https://github.com/scipy/scipy",
           "code_url": "https://github.com/scipy/scipy"
         }
       ],
       "author_code_status": "not_confirmed",
-      "reusable_part": "复用 Wolf 高斯 rim 椭圆最小化、4 比特密度矩阵与波导格林函数工具。",
-      "missing_conditions": "无。原文公式与主要定量结果齐全。",
-      "comparison_notes": "完整复现。式 (13)/(14) Fano 线形差 ≤2.8e-14；5 原子链在 d=lambda_p/2 处亮模衰减率 5.000000、暗模 ≤4e-16；20 原子规则与随机填充透射谱及 Beer-Lambert 基线吻合；带隙 Toeplitz 矩阵在 kappa_x*d->0 时单亮模本征值 10*J_max。 详见 directions/control/ASENJO_QUASI_1D_GREEN_COMPARISON.md。",
+      "reusable_part": "准一维格林函数、集体模与透射谱。",
+      "missing_conditions": "尚缺图 3(b) 反射谱和图 5 的电磁诱导透明。",
+      "comparison_notes": "尚缺图 3(b) 反射谱和图 5 的电磁诱导透明。 详见 directions/control/ASENJO_QUASI_1D_GREEN_COMPARISON.md。",
       "sources": [
         {
           "id": "1606.04977",
@@ -8831,14 +8845,14 @@
       "experiments": [
         "control-asenjo-quasi-1d-green"
       ],
-      "implementation_summary": "完整复现。式 (13)/(14) Fano 线形差 ≤2.8e-14；5 原子链在 d=lambda_p/2 处亮模衰减率 5.000000、暗模 ≤4e-16；20 原子规则与随机填充透射谱及 Beer-Lambert 基线吻合；带隙 Toeplitz 矩阵在 kappa_x*d->0 时单亮模本征值 10*J_max。",
+      "implementation_summary": "部分复现。补做直接解线性方程，11 种几何下与透射乘积式最大差 5.14×10⁻¹⁵。半波长间距的 5 原子链有一个亮模和四个暗模。",
       "reproduction_validation": {
         "paper_version": "Physical Review A 95, 033813 (2017)；arXiv:1606.04977v2",
-        "data_split": "固定解析模型与精确矩阵/积分求值，无训练、抽样或选模。",
-        "protocol": "详见 directions/control/results/asenjo-quasi-1d-green-20261220/protocol.md。",
+        "data_split": "准一维格林函数、集体模与透射谱。按脚本所列种子和样本数计算，未按结果筛选。无模型训练。",
+        "protocol": "原判据见 directions/control/results/asenjo-quasi-1d-green-20261220/protocol.md。实算范围与差异见 directions/control/ASENJO_QUASI_1D_GREEN_COMPARISON.md。",
         "reported_metrics": "图 1(b) Fano 谱、图 2 5 原子集体模、图 3(a) 20 原子透射谱、图 4(b) 带隙本征值与式 (29a) 近似。",
-        "observed_metrics": "完整复现。式 (13)/(14) Fano 线形差 ≤2.8e-14；5 原子链在 d=lambda_p/2 处亮模衰减率 5.000000、暗模 ≤4e-16；20 原子规则与随机填充透射谱及 Beer-Lambert 基线吻合；带隙 Toeplitz 矩阵在 kappa_x*d->0 时单亮模本征值 10*J_max。",
-        "remaining_differences": "图 3(b) 反射谱与图 5 EIT 未纳入本次指标；近邻近似 (29a) 在 kappa_x*d<1 时偏离精确 Toeplitz 本征值属原文预期。"
+        "observed_metrics": "补做直接解线性方程，11 种几何下与透射乘积式最大差 5.14×10⁻¹⁵。半波长间距的 5 原子链有一个亮模和四个暗模。",
+        "remaining_differences": "尚缺图 3(b) 反射谱和图 5 的电磁诱导透明。"
       }
     },
     {
@@ -8860,21 +8874,21 @@
       "role": "method",
       "collection_status": "reference",
       "reading_scope": "fulltext",
-      "implementation_status": "reproduced",
-      "paper_reproduced": true,
+      "implementation_status": "reference_run",
+      "paper_reproduced": false,
       "code": [
         {
           "project_id": "scipy",
           "relationship": "tool",
-          "reason": "用 SciPy/NumPy 精确求根、矩阵对角化与优化复算解析模型。",
+          "reason": "使用 SciPy 与 NumPy。带隙束缚态求根与动量积分。",
           "source_url": "https://github.com/scipy/scipy",
           "code_url": "https://github.com/scipy/scipy"
         }
       ],
       "author_code_status": "not_confirmed",
-      "reusable_part": "复用 Wolf 高斯 rim 椭圆最小化、4 比特密度矩阵与波导格林函数工具。",
-      "missing_conditions": "无。原文公式与主要定量结果齐全。",
-      "comparison_notes": "完整复现。束缚态方程 (delta-Delta)*sqrt(delta)=2*beta^(3/2) 与动量空间积分求根最大相对差 0.71%；Delta=-beta 共振点 P_e=P_p=0.5；有效腔长 L~1/sqrt(delta) 与 C_L=(lambda/L)*C_lambda 标度全符。 详见 directions/control/DOUGLAS_PHOTONIC_CRYSTAL_COMPARISON.md。",
+      "reusable_part": "带隙束缚态求根与动量积分。",
+      "missing_conditions": "图 3(b) 四档失谐的单带曲线和 FDTD 比较仍缺。",
+      "comparison_notes": "图 3(b) 四档失谐的单带曲线和 FDTD 比较仍缺。 详见 directions/control/DOUGLAS_PHOTONIC_CRYSTAL_COMPARISON.md。",
       "sources": [
         {
           "id": "1312.2435",
@@ -8890,14 +8904,14 @@
       "experiments": [
         "control-douglas-photonic-crystal"
       ],
-      "implementation_summary": "完整复现。束缚态方程 (delta-Delta)*sqrt(delta)=2*beta^(3/2) 与动量空间积分求根最大相对差 0.71%；Delta=-beta 共振点 P_e=P_p=0.5；有效腔长 L~1/sqrt(delta) 与 C_L=(lambda/L)*C_lambda 标度全符。",
+      "implementation_summary": "部分复现。Δ/β=−5 时旧解的相对差为 4.316%，原报告误报 0.651%。按参考值作分母并分段积分，五点最大相对差降至 7.93×10⁻¹⁵，低于 1%。",
       "reproduction_validation": {
         "paper_version": "Nature Photonics 9, 326 (2015)；arXiv:1312.2435v3",
-        "data_split": "固定解析模型与精确矩阵/积分求值，无训练、抽样或选模。",
-        "protocol": "详见 directions/control/results/douglas-photonic-crystal-20261220/protocol.md。",
+        "data_split": "带隙束缚态求根与动量积分。按所列参数和取点计算。无模型训练。",
+        "protocol": "原判据见 directions/control/results/douglas-photonic-crystal-20261220/protocol.md。实算范围与差异见 directions/control/DOUGLAS_PHOTONIC_CRYSTAL_COMPARISON.md。",
         "reported_metrics": "图 2(b)-(e) 束缚态失谐、布居与腔长，式 (4) 长程相互作用与交换误差/协作度标度。",
-        "observed_metrics": "完整复现。束缚态方程 (delta-Delta)*sqrt(delta)=2*beta^(3/2) 与动量空间积分求根最大相对差 0.71%；Delta=-beta 共振点 P_e=P_p=0.5；有效腔长 L~1/sqrt(delta) 与 C_L=(lambda/L)*C_lambda 标度全符。",
-        "remaining_differences": "图 3(b) 的 FDTD 数值点需 Maxwell 求解器，本次核对单带解析模型；多体相图属于展望讨论，未单列仿真目标。"
+        "observed_metrics": "Δ/β=−5 时旧解的相对差为 4.316%，原报告误报 0.651%。按参考值作分母并分段积分，五点最大相对差降至 7.93×10⁻¹⁵，低于 1%。",
+        "remaining_differences": "图 3(b) 四档失谐的单带曲线和 FDTD 比较仍缺。"
       }
     },
     {
@@ -8915,21 +8929,21 @@
       "role": "method",
       "collection_status": "reference",
       "reading_scope": "fulltext",
-      "implementation_status": "reproduced",
-      "paper_reproduced": true,
+      "implementation_status": "reference_run",
+      "paper_reproduced": false,
       "code": [
         {
           "project_id": "scipy",
           "relationship": "tool",
-          "reason": "用 SciPy/NumPy 精确求根、矩阵对角化与优化复算解析模型。",
+          "reason": "使用 SciPy 与 NumPy。高斯态最优行列式与排序反转区域。",
           "source_url": "https://github.com/scipy/scipy",
           "code_url": "https://github.com/scipy/scipy"
         }
       ],
       "author_code_status": "not_confirmed",
-      "reusable_part": "复用 Wolf 高斯 rim 椭圆最小化、4 比特密度矩阵与波导格林函数工具。",
-      "missing_conditions": "无。原文公式与主要定量结果齐全。",
-      "comparison_notes": "完整复现。式 (41) GMEMS 闭式与 Wolf rim 椭圆最小化最大相对差 0；复现图 2（a=5）低 g 排序反转区与边界；200 组随机态满足式 (43) nu_tilde_opt <= nu_tilde，对称纠缠混态取等号。 详见 directions/control/ADESSO_GAUSSIAN_ORDERING_COMPARISON.md。",
+      "reusable_part": "高斯态最优行列式与排序反转区域。",
+      "missing_conditions": "式 (39) 低 g 分支未解，图 3、4 未与原曲线完整对照。",
+      "comparison_notes": "式 (39) 低 g 分支未解，图 3、4 未与原曲线完整对照。 详见 directions/control/ADESSO_GAUSSIAN_ORDERING_COMPARISON.md。",
       "sources": [
         {
           "id": "0506124",
@@ -8945,14 +8959,14 @@
       "experiments": [
         "control-adesso-gaussian-ordering"
       ],
-      "implementation_summary": "完整复现。式 (41) GMEMS 闭式与 Wolf rim 椭圆最小化最大相对差 0；复现图 2（a=5）低 g 排序反转区与边界；200 组随机态满足式 (43) nu_tilde_opt <= nu_tilde，对称纠缠混态取等号。",
+      "implementation_summary": "部分复现。式 (42) 的大于等于对应排序保持。纠正方向后，图 2 本地网格有 90 个反转点。200 个样本未见式 (43) 违背。",
       "reproduction_validation": {
         "paper_version": "Physical Review A 72, 032334 (2005)；arXiv:quant-ph/0506124v2",
-        "data_split": "固定解析模型与精确矩阵/积分求值，无训练、抽样或选模。",
-        "protocol": "详见 directions/control/results/adesso-gaussian-ordering-20261220/protocol.md。",
+        "data_split": "高斯态最优行列式与排序反转区域。按脚本所列种子和样本数计算，未按结果筛选。无模型训练。",
+        "protocol": "原判据见 directions/control/results/adesso-gaussian-ordering-20261220/protocol.md。实算范围与差异见 directions/control/ADESSO_GAUSSIAN_ORDERING_COMPARISON.md。",
         "reported_metrics": "式 (35)–(43) 分离边界、最优行列式、图 2 排序反转区、式 (43) 不等式与对称态饱和。",
-        "observed_metrics": "完整复现。式 (41) GMEMS 闭式与 Wolf rim 椭圆最小化最大相对差 0；复现图 2（a=5）低 g 排序反转区与边界；200 组随机态满足式 (43) nu_tilde_opt <= nu_tilde，对称纠缠混态取等号。",
-        "remaining_differences": "预印本式 (39) 中/低 g 分支在较大 d 处给出非物理值，GLEMS 采用 Wolf 原文 rim 椭圆最小化；式 (30) 根式仅作用于 m_opt 与 m_opt-1 各自项。"
+        "observed_metrics": "式 (42) 的大于等于对应排序保持。纠正方向后，图 2 本地网格有 90 个反转点。200 个样本未见式 (43) 违背。",
+        "remaining_differences": "式 (39) 低 g 分支未解，图 3、4 未与原曲线完整对照。"
       }
     },
     {
@@ -8971,21 +8985,21 @@
       "role": "method",
       "collection_status": "reference",
       "reading_scope": "fulltext",
-      "implementation_status": "reproduced",
-      "paper_reproduced": true,
+      "implementation_status": "reference_run",
+      "paper_reproduced": false,
       "code": [
         {
           "project_id": "scipy",
           "relationship": "tool",
-          "reason": "用 SciPy/NumPy 精确求根、矩阵对角化与优化复算解析模型。",
+          "reason": "沿用项目科学计算环境，以 NumPy 实现。极值高斯态的纯度分区与对数负性。",
           "source_url": "https://github.com/scipy/scipy",
           "code_url": "https://github.com/scipy/scipy"
         }
       ],
       "author_code_status": "not_confirmed",
-      "reusable_part": "复用 Wolf 高斯 rim 椭圆最小化与双模协方差矩阵工具。",
-      "missing_conditions": "无。原文公式与主要定量结果齐全。",
-      "comparison_notes": "完整复现。式 (67) GLEMS 谱 (1,1/mu) 误差 ≤2.6e-15，与 Adesso 2005 交叉差 8.9e-16；表 I 与图 4 纯度分区及式 (70) 对称上限全符；式 (71) 在 Gamma*t=1.2 纠缠猝死；式 (91) 闭式差 ≤1.1e-15，平均对数负性相对误差 2.6%–4.4%。 详见 directions/control/ADESSO_EXTREMAL_ENTANGLEMENT_COMPARISON.md。",
+      "reusable_part": "极值高斯态的纯度分区与对数负性。",
+      "missing_conditions": "误差只检查 p=2 的三个例子。缺图 6–9 广义熵反转面、上下界及 p>2 反转。",
+      "comparison_notes": "误差只检查 p=2 的三个例子。缺图 6–9 广义熵反转面、上下界及 p>2 反转。 详见 directions/control/ADESSO_EXTREMAL_ENTANGLEMENT_COMPARISON.md。",
       "sources": [
         {
           "id": "0402124",
@@ -9001,14 +9015,14 @@
       "experiments": [
         "control-adesso-extremal-entanglement"
       ],
-      "implementation_summary": "完整复现。式 (67) GLEMS 谱 (1,1/mu) 误差 ≤2.6e-15，与 Adesso 2005 交叉差 8.9e-16；表 I 与图 4 纯度分区及式 (70) 对称上限全符；式 (71) 在 Gamma*t=1.2 纠缠猝死；式 (91) 闭式差 ≤1.1e-15，平均对数负性相对误差 2.6%–4.4%。",
+      "implementation_summary": "部分复现。GLEMS 辛谱与 (1,1/μ) 最大差 2.56×10⁻¹⁵，式 (91) 最大差 1.06×10⁻¹⁵。",
       "reproduction_validation": {
         "paper_version": "Physical Review A 70, 022318 (2004)；arXiv:quant-ph/0402124v3",
-        "data_split": "固定解析模型与精确矩阵/积分求值，无训练、抽样或选模。",
-        "protocol": "详见 directions/control/results/adesso-extremal-entanglement-20261220/protocol.md。",
+        "data_split": "极值高斯态的纯度分区与对数负性。按所列参数和取点计算。无模型训练。",
+        "protocol": "原判据见 directions/control/results/adesso-extremal-entanglement-20261220/protocol.md。实算范围与差异见 directions/control/ADESSO_EXTREMAL_ENTANGLEMENT_COMPARISON.md。",
         "reported_metrics": "式 (9)–(14)、(62)–(71)、(88)–(91)，表 I，图 3–4、8–9。",
-        "observed_metrics": "完整复现。式 (67) GLEMS 谱 (1,1/mu) 误差 ≤2.6e-15，与 Adesso 2005 交叉差 8.9e-16；表 I 与图 4 纯度分区及式 (70) 对称上限全符；式 (71) 在 Gamma*t=1.2 纠缠猝死；式 (91) 闭式差 ≤1.1e-15，平均对数负性相对误差 2.6%–4.4%。",
-        "remaining_differences": "预印本 v3 式 (90) 的 E_N^max 印刷闭式在所测点给出负括号，E_N^max 直接由式 (62)–(64) 协方差矩阵计算；式 (91) 闭式与数值一致。"
+        "observed_metrics": "GLEMS 辛谱与 (1,1/μ) 最大差 2.56×10⁻¹⁵，式 (91) 最大差 1.06×10⁻¹⁵。",
+        "remaining_differences": "误差只检查 p=2 的三个例子。缺图 6–9 广义熵反转面、上下界及 p>2 反转。"
       }
     },
     {
@@ -9028,21 +9042,21 @@
       "role": "method",
       "collection_status": "reference",
       "reading_scope": "fulltext",
-      "implementation_status": "reproduced",
-      "paper_reproduced": true,
+      "implementation_status": "reference_run",
+      "paper_reproduced": false,
       "code": [
         {
           "project_id": "scipy",
           "relationship": "tool",
-          "reason": "用 SciPy/NumPy 精确求根、矩阵对角化与优化复算解析模型。",
+          "reason": "沿用项目科学计算环境，以 NumPy 实现。EPR 导引的协方差边界和 Werner 阈值。",
           "source_url": "https://github.com/scipy/scipy",
           "code_url": "https://github.com/scipy/scipy"
         }
       ],
       "author_code_status": "not_confirmed",
-      "reusable_part": "复用 Wolf 高斯 rim 椭圆最小化与双模协方差矩阵工具。",
-      "missing_conditions": "无。原文公式与主要定量结果齐全。",
-      "comparison_notes": "完整复现。CV 可分/加性/乘性边界与协方差矩阵差 ≤1.8e-15，且满足 mult < add < sep；Werner 态式 (39) 阈值 (sqrt5-1)/2=0.618034、式 (57)/(66) 阈值 1/sqrt3=0.577350、式 (64) 阈值 1/sqrt2=0.707107，可分界 1/3 与理论 steering 界 1/2 全符。 详见 directions/control/CAVALCANTI_STEERING_CRITERIA_COMPARISON.md。",
+      "reusable_part": "EPR 导引的协方差边界和 Werner 阈值。",
+      "missing_conditions": "普通导引理论界 μ=1/2 仍为引用值，图 2 的完整边界尚未独立对照。",
+      "comparison_notes": "普通导引理论界 μ=1/2 仍为引用值，图 2 的完整边界尚未独立对照。 详见 directions/control/CAVALCANTI_STEERING_CRITERIA_COMPARISON.md。",
       "sources": [
         {
           "id": "0907.1109",
@@ -9058,14 +9072,14 @@
       "experiments": [
         "control-cavalcanti-steering-criteria"
       ],
-      "implementation_summary": "完整复现。CV 可分/加性/乘性边界与协方差矩阵差 ≤1.8e-15，且满足 mult < add < sep；Werner 态式 (39) 阈值 (sqrt5-1)/2=0.618034、式 (57)/(66) 阈值 1/sqrt3=0.577350、式 (64) 阈值 1/sqrt2=0.707107，可分界 1/3 与理论 steering 界 1/2 全符。",
+      "implementation_summary": "部分复现。式 (74) 按 (1+4n)/(4√(n(1+n))) 计算，n=1 得 0.883883。式 (64) 在 μ=0.65 的比值由 1.30 改为 0.919239。式 (57)、(66) 独立求根均为 0.577350。",
       "reproduction_validation": {
         "paper_version": "Physical Review A 80, 032112 (2009)；arXiv:0907.1109v2",
-        "data_split": "固定解析模型与精确矩阵/积分求值，无训练、抽样或选模。",
-        "protocol": "详见 directions/control/results/cavalcanti-steering-criteria-20261220/protocol.md。",
+        "data_split": "EPR 导引的协方差边界和 Werner 阈值。按所列参数和取点计算。无模型训练。",
+        "protocol": "原判据见 directions/control/results/cavalcanti-steering-criteria-20261220/protocol.md。实算范围与差异见 directions/control/CAVALCANTI_STEERING_CRITERIA_COMPARISON.md。",
         "reported_metrics": "式 (39)、(57)、(64)、(66)、(69)–(78)，图 2。",
-        "observed_metrics": "完整复现。CV 可分/加性/乘性边界与协方差矩阵差 ≤1.8e-15，且满足 mult < add < sep；Werner 态式 (39) 阈值 (sqrt5-1)/2=0.618034、式 (57)/(66) 阈值 1/sqrt3=0.577350、式 (64) 阈值 1/sqrt2=0.707107，可分界 1/3 与理论 steering 界 1/2 全符。",
-        "remaining_differences": "CV 协方差矩阵采用 [x,p]=2i 归一（真空方差 1）；多设置非线性判据的一般 N 设置情形未单列。"
+        "observed_metrics": "式 (74) 按 (1+4n)/(4√(n(1+n))) 计算，n=1 得 0.883883。式 (64) 在 μ=0.65 的比值由 1.30 改为 0.919239。式 (57)、(66) 独立求根均为 0.577350。",
+        "remaining_differences": "普通导引理论界 μ=1/2 仍为引用值，图 2 的完整边界尚未独立对照。"
       }
     },
     {
@@ -9084,21 +9098,21 @@
       "role": "method",
       "collection_status": "reference",
       "reading_scope": "fulltext",
-      "implementation_status": "reproduced",
-      "paper_reproduced": true,
+      "implementation_status": "reference_run",
+      "paper_reproduced": false,
       "code": [
         {
           "project_id": "scipy",
           "relationship": "tool",
-          "reason": "用 SciPy/NumPy 精确求根、矩阵对角化与优化复算解析模型。",
+          "reason": "沿用项目科学计算环境，以 NumPy 实现。同向信道、滤波与混态准蒸馏。",
           "source_url": "https://github.com/scipy/scipy",
           "code_url": "https://github.com/scipy/scipy"
         }
       ],
       "author_code_status": "not_confirmed",
-      "reusable_part": "复用 Wolf 高斯 rim 椭圆最小化与双模协方差矩阵工具。",
-      "missing_conditions": "无。原文公式与主要定量结果齐全。",
-      "comparison_notes": "完整复现。式 (29)–(30) f=(Fd+1)/(d+1) 与 200 组 Haar 随机输入模拟差 ≤1.1e-16；经典极限 f_cl=2/(d+1)；2x4 束缚纠缠态 f_max=0.638889/0.657407/0.664141 ≤2/3；式 (31)–(32) 结论性滤波 p=2a^2b^2 输出 F=f=1。 详见 directions/control/HORODECKI_TELEPORTATION_SINGLET_FRACTION_COMPARISON.md。",
+      "reusable_part": "同向信道、滤波与混态准蒸馏。",
+      "missing_conditions": "缺满秩和阈值混态优化。有限族的输入平均不能证明一般最优信道等式。",
+      "comparison_notes": "缺满秩和阈值混态优化。有限族的输入平均不能证明一般最优信道等式。 详见 directions/control/HORODECKI_TELEPORTATION_SINGLET_FRACTION_COMPARISON.md。",
       "sources": [
         {
           "id": "9807091",
@@ -9114,14 +9128,14 @@
       "experiments": [
         "control-horodecki-teleportation-singlet-fraction"
       ],
-      "implementation_summary": "完整复现。式 (29)–(30) f=(Fd+1)/(d+1) 与 200 组 Haar 随机输入模拟差 ≤1.1e-16；经典极限 f_cl=2/(d+1)；2x4 束缚纠缠态 f_max=0.638889/0.657407/0.664141 ≤2/3；式 (31)–(32) 结论性滤波 p=2a^2b^2 输出 F=f=1。",
+      "implementation_summary": "部分复现。同向信道与 (Fd+1)/(d+1) 最大差 2.23×10⁻¹⁶。加入混态准蒸馏，n=16 时单态份额 0.997403，成功率 0.002350。",
       "reproduction_validation": {
         "paper_version": "Physical Review A 60, 1888 (1999)；arXiv:quant-ph/9807091v2",
-        "data_split": "固定解析模型与精确矩阵/积分求值，无训练、抽样或选模。",
-        "protocol": "详见 directions/control/results/horodecki-teleportation-singlet-fraction-20261220/protocol.md。",
+        "data_split": "同向信道、滤波与混态准蒸馏。按脚本所列种子和样本数计算，未按结果筛选。无模型训练。",
+        "protocol": "原判据见 directions/control/results/horodecki-teleportation-singlet-fraction-20261220/protocol.md。实算范围与差异见 directions/control/HORODECKI_TELEPORTATION_SINGLET_FRACTION_COMPARISON.md。",
         "reported_metrics": "式 (2)–(9)、(29)–(32)，第 IV–VII 节。",
-        "observed_metrics": "完整复现。式 (29)–(30) f=(Fd+1)/(d+1) 与 200 组 Haar 随机输入模拟差 ≤1.1e-16；经典极限 f_cl=2/(d+1)；2x4 束缚纠缠态 f_max=0.638889/0.657407/0.664141 ≤2/3；式 (31)–(32) 结论性滤波 p=2a^2b^2 输出 F=f=1。",
-        "remaining_differences": "束缚纠缠态上界以 2x4 Horodecki 边沿 PPTES 族为代表；高维准蒸馏的一般收敛速率未展开。"
+        "observed_metrics": "同向信道与 (Fd+1)/(d+1) 最大差 2.23×10⁻¹⁶。加入混态准蒸馏，n=16 时单态份额 0.997403，成功率 0.002350。",
+        "remaining_differences": "缺满秩和阈值混态优化。有限族的输入平均不能证明一般最优信道等式。"
       }
     },
     {
@@ -9141,21 +9155,21 @@
       "role": "method",
       "collection_status": "reference",
       "reading_scope": "fulltext",
-      "implementation_status": "reproduced",
-      "paper_reproduced": true,
+      "implementation_status": "reference_run",
+      "paper_reproduced": false,
       "code": [
         {
           "project_id": "scipy",
           "relationship": "tool",
-          "reason": "用 SciPy/NumPy 精确求根、矩阵对角化与优化复算解析模型。",
+          "reason": "沿用项目科学计算环境，以 NumPy 实现。四比特轨道的谱不变量与约化三缠结。",
           "source_url": "https://github.com/scipy/scipy",
           "code_url": "https://github.com/scipy/scipy"
         }
       ],
       "author_code_status": "not_confirmed",
-      "reusable_part": "复用 Wolf 高斯 rim 椭圆最小化与双模协方差矩阵工具。",
-      "missing_conditions": "无。原文公式与主要定量结果齐全。",
-      "comparison_notes": "完整复现。定理 2 的 9 类标准族及非零谱重数全符；W4 任意两比特约化并发度 0.5（差 6e-17），L_a4(a=0) 对 2、3 比特取偏迹并发度 2/3；交替 SL(2,C) 白化使单比特约化与 I/2 差 ≤1.4e-9，M1 由 1.9274 增至 3.0070，M4 由 1.0992 增至 1.4364。 详见 directions/control/VERSTRAETE_FOUR_QUBIT_SLOCC_COMPARISON.md。",
+      "reusable_part": "四比特轨道的谱不变量与约化三缠结。",
+      "missing_conditions": "仍缺 Jordan 块与代表轨道等价性、混态约化三缠结及完整单调量比较。复谱相位不能直接否定单调性。",
+      "comparison_notes": "仍缺 Jordan 块与代表轨道等价性、混态约化三缠结及完整单调量比较。复谱相位不能直接否定单调性。 详见 directions/control/VERSTRAETE_FOUR_QUBIT_SLOCC_COMPARISON.md。",
       "sources": [
         {
           "id": "0109033",
@@ -9171,14 +9185,14 @@
       "experiments": [
         "control-verstraete-four-qubit-slocc"
       ],
-      "implementation_summary": "完整复现。定理 2 的 9 类标准族及非零谱重数全符；W4 任意两比特约化并发度 0.5（差 6e-17），L_a4(a=0) 对 2、3 比特取偏迹并发度 2/3；交替 SL(2,C) 白化使单比特约化与 I/2 差 ≤1.4e-9，M1 由 1.9274 增至 3.0070，M4 由 1.0992 增至 1.4364。",
+      "implementation_summary": "部分复现。补上 CKW 归一化因子 4，GHZ 三缠结从 0.25 变为 1。核对九族特征多项式和局域过滤后的不变量。",
       "reproduction_validation": {
         "paper_version": "Physical Review A 65, 052112 (2002)；arXiv:quant-ph/0109033v2",
-        "data_split": "固定解析模型与精确矩阵/积分求值，无训练、抽样或选模。",
-        "protocol": "详见 directions/control/results/verstraete-four-qubit-slocc-20261220/protocol.md。",
+        "data_split": "四比特轨道的谱不变量与约化三缠结。按脚本所列种子和样本数计算，未按结果筛选。无模型训练。",
+        "protocol": "原判据见 directions/control/results/verstraete-four-qubit-slocc-20261220/protocol.md。实算范围与差异见 directions/control/VERSTRAETE_FOUR_QUBIT_SLOCC_COMPARISON.md。",
         "reported_metrics": "式 (1)–(12)，定理 1–2，第 4 页代表态并发度与混合 3-tangle。",
-        "observed_metrics": "完整复现。定理 2 的 9 类标准族及非零谱重数全符；W4 任意两比特约化并发度 0.5（差 6e-17），L_a4(a=0) 对 2、3 比特取偏迹并发度 2/3；交替 SL(2,C) 白化使单比特约化与 I/2 差 ≤1.4e-9，M1 由 1.9274 增至 3.0070，M4 由 1.0992 增至 1.4364。",
-        "remaining_differences": "复正交合同与一般局域幺正分开处理；M2 在复特征值相位下不一定单调上升，已如实记录。"
+        "observed_metrics": "补上 CKW 归一化因子 4，GHZ 三缠结从 0.25 变为 1。核对九族特征多项式和局域过滤后的不变量。",
+        "remaining_differences": "仍缺 Jordan 块与代表轨道等价性、混态约化三缠结及完整单调量比较。复谱相位不能直接否定单调性。"
       }
     },
     {
@@ -9198,21 +9212,21 @@
       "role": "method",
       "collection_status": "reference",
       "reading_scope": "fulltext",
-      "implementation_status": "reproduced",
-      "paper_reproduced": true,
+      "implementation_status": "reference_run",
+      "paper_reproduced": false,
       "code": [
         {
           "project_id": "scipy",
           "relationship": "tool",
-          "reason": "用 SciPy/NumPy 精确求根、矩阵对角化与优化复算解析模型。",
+          "reason": "沿用项目科学计算环境，以 NumPy 实现。PPT 边沿态与引理 6 的首步见证。",
           "source_url": "https://github.com/scipy/scipy",
           "code_url": "https://github.com/scipy/scipy"
         }
       ],
       "author_code_status": "not_confirmed",
-      "reusable_part": "复用 Wolf 高斯 rim 椭圆最小化与双模协方差矩阵工具。",
-      "missing_conditions": "无。原文公式与主要定量结果齐全。",
-      "comparison_notes": "完整复现。式 (23) 边沿 PPTES 族 PPT 违背量 ≤1.4e-16；式 (24) tilde_rho_b^T_B=tilde_rho_b 误差 ≤2.2e-17；引理 6 的 epsilon_1=1.495e-3/8.519e-4/3.242e-4 > 0，W1 检出 tilde_rho_b，5000 组随机可分积态最小期望 0.008732、违背数 0。 详见 directions/qec/LEWENSTEIN_ENTANGLEMENT_WITNESSES_COMPARISON.md。",
+      "reusable_part": "PPT 边沿态与引理 6 的首步见证。",
+      "missing_conditions": "交替最小化只给出乘积态下确界的数值上界。后续见证优化、正映射和图 1、2 的检出与容噪边界未完成。",
+      "comparison_notes": "交替最小化只给出乘积态下确界的数值上界。后续见证优化、正映射和图 1、2 的检出与容噪边界未完成。 详见 directions/qec/LEWENSTEIN_ENTANGLEMENT_WITNESSES_COMPARISON.md。",
       "sources": [
         {
           "id": "0005014",
@@ -9228,14 +9242,14 @@
       "experiments": [
         "qec-lewenstein-entanglement-witnesses"
       ],
-      "implementation_summary": "完整复现。式 (23) 边沿 PPTES 族 PPT 违背量 ≤1.4e-16；式 (24) tilde_rho_b^T_B=tilde_rho_b 误差 ≤2.2e-17；引理 6 的 epsilon_1=1.495e-3/8.519e-4/3.242e-4 > 0，W1 检出 tilde_rho_b，5000 组随机可分积态最小期望 0.008732、违背数 0。",
+      "implementation_summary": "部分复现。按式 (24) 变换后保留复数相位，W₁ 归一到迹 1。b=0.2、0.5、0.8 时均检出目标态，每档 5000 个随机积态未见负期望，最小 0.010353。",
       "reproduction_validation": {
         "paper_version": "Physical Review A 62, 052310 (2000)；arXiv:quant-ph/0005014v3",
-        "data_split": "固定解析模型与精确矩阵/积分求值，无训练、抽样或选模。",
-        "protocol": "详见 directions/qec/results/lewenstein-entanglement-witnesses-20261220/protocol.md。",
-        "reported_metrics": "定理 1–2、引理 5–6，式 (10)–(26)。",
-        "observed_metrics": "完整复现。式 (23) 边沿 PPTES 族 PPT 违背量 ≤1.4e-16；式 (24) tilde_rho_b^T_B=tilde_rho_b 误差 ≤2.2e-17；引理 6 的 epsilon_1=1.495e-3/8.519e-4/3.242e-4 > 0，W1 检出 tilde_rho_b，5000 组随机可分积态最小期望 0.008732、违背数 0。",
-        "remaining_differences": "积态空间最小化采用 200 次重启交替最小化；多步投影序列 W_n 仅验证首步非可分解见证。"
+        "data_split": "PPT 边沿态与引理 6 的首步见证。按脚本所列种子和样本数计算，未按结果筛选。无模型训练。",
+        "protocol": "原判据见 directions/qec/results/lewenstein-entanglement-witnesses-20261220/protocol.md。实算范围与差异见 directions/qec/LEWENSTEIN_ENTANGLEMENT_WITNESSES_COMPARISON.md。",
+        "reported_metrics": "定理 1–2、引理 5–6，式 (10)–(26)。 图 1 和图 2 的检出范围与容噪边界。",
+        "observed_metrics": "按式 (24) 变换后保留复数相位，W₁ 归一到迹 1。b=0.2、0.5、0.8 时均检出目标态，每档 5000 个随机积态未见负期望，最小 0.010353。",
+        "remaining_differences": "交替最小化只给出乘积态下确界的数值上界。后续见证优化、正映射和图 1、2 的检出与容噪边界未完成。"
       }
     }
   ]

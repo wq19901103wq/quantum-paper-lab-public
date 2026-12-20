@@ -4,17 +4,17 @@
     "direction": "control",
     "environment": ".venv",
     "script": "scripts/parker_cv_entanglement.py",
-    "scope": "复算 Parker 等连续变量纠缠量化公式、高斯态交换不增纠缠结论与双模猫态交换纯化。"
+    "scope": "连续变量积分核与猫态交换分支"
   },
   "date": "2026-12-20",
   "status": "passed",
   "status_scope": "execution",
   "exit_code": 0,
   "paper_id": "doi:10.1103/PhysRevA.61.032305",
-  "paper_reproduced": true,
-  "scope": "复算 Parker 等连续变量纠缠量化公式、高斯态交换不增纠缠结论与双模猫态交换纯化。",
-  "result": "高斯核纠缠与闭式差 <=8.6e-4，迹差 -2.5e-4；|A0|^2=0.3 猫态 d>=1.5 交换后由 0.8813 升至 1.0000 ebit。",
-  "limitations": "正文 A0=sqrt(0.5),d=1 的约数 0.881 与精确二维网格 0.9484 有差异；式 (45) 的 +2d^2 符号按式 (47) 的 exp(-2d^2) 处理并单列。",
+  "paper_reproduced": false,
+  "scope": "连续变量积分核与猫态交换分支",
+  "result": "μ=a=b=0、d=1 时纠缠从 0.837251 降至 0.799569，差 −0.037682。d=1.5 时才在该组样点中看到正增益。",
+  "limitations": "固定分支扫描 d 没有覆盖图 4、5 在 d=1、μ=0 和 0.5 时的 a、b 曲面。",
   "python": "3.11.15",
   "dependencies": "NumPy 1.26.4, SciPy 1.12.0, Matplotlib 3.7.2.",
   "command": [
@@ -38,12 +38,18 @@
   ],
   "reproduction_guide": "PARKER_CV_ENTANGLEMENT_COMPARISON.md",
   "sha256": {
-    "scripts/parker_cv_entanglement.py": "f66d3e6cd2f0e6414fc20f2fee00d3ea71a0d77902467bb341b398565747bd25",
-    "tests/test_parker_cv_entanglement.py": "1d626c090d4549cbe2c7445069d65ccdde603c1a76db6862fb1af1c1fb84c0ca",
+    "scripts/parker_cv_entanglement.py": "4dcb09149f3cb5bfdd8fe6028849a63e306deb33e6bdb066b215bbc3bfc11c38",
+    "tests/test_parker_cv_entanglement.py": "9547315fac6816fc7e795dc857b894b5f5ce41ab8d8a598c4a01ded828a97641",
     "results/parker-cv-entanglement-20261220/protocol.md": "c6e3306485c9127f18ce95c9400af7d2d641d2169025d226e5007c05e0c45ad1",
-    "results/parker-cv-entanglement-20261220/metrics.json": "22da31c1f78f3a1a434f72cbc22ff7191e161b3de4513a1f0a9908cc741cd904",
-    "results/parker-cv-entanglement-20261220/comparison.csv": "d1987d04d5f058cba6f48647502127a9ddbdac8140db4bef3bd396a8afc48050",
+    "results/parker-cv-entanglement-20261220/metrics.json": "3acfe05fe9fb021f43d246b4553d458cc22f3ce92d654f51b39f1cbff80e474a",
+    "results/parker-cv-entanglement-20261220/comparison.csv": "13cad4d048ece35563c11edb878c880a4be39a96268e190e0d3ab2bb5b5aeafa",
     "results/parker-cv-entanglement-20261220/comparison.png": "59312bfe97c298a724fee035124c3dcaa17e96a30872c9a1a395b330e86de054"
   },
-  "result_kind": "simulation"
+  "result_kind": "simulation",
+  "environment_variables": {
+    "OMP_NUM_THREADS": "1",
+    "OPENBLAS_NUM_THREADS": "1",
+    "VECLIB_MAXIMUM_THREADS": "1",
+    "MKL_NUM_THREADS": "1"
+  }
 }

@@ -17,7 +17,7 @@ class OsborneNielsenIsing(unittest.TestCase):
     def test_replay(self):
         with tempfile.TemporaryDirectory() as tmp:
             res = on.run(Path(tmp) / "metrics.json")
-            self.assertTrue(res["paper_reproduced"])
+            self.assertFalse(res["paper_reproduced"])
             self.assertAlmostEqual(res["nnn_concurrence_peak_lam"], 1.0, delta=0.01)
 
 

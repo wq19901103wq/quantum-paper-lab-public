@@ -1,26 +1,30 @@
 # Dür、Briegel、Cirac 与 Zoller：基于纠缠纯化的量子中继器
 
-W. Dür, H.-J. Briegel, J. I. Cirac and P. Zoller, *Quantum repeaters based on entanglement purification*, Phys. Rev. A 59, 169 (1999)；arXiv:quant-ph/9808065v1。
+**部分复现**　递推和交换的独立计算最大差分别为 2.23×10⁻¹⁶、3.17×10⁻¹⁵。第 12 页 12 个资源及时间项中，只有 C 的两项嵌套信道数 7、10 达标。
 
-**完整复现（2026-12-20）。** 原文的纯化递推、不动点、门阈值、纠缠交换与嵌套资源公式均已按原条件复算，并与独立的 4 比特密度矩阵模拟交叉核对。复跑入口为 [`scripts/dur_quantum_repeaters.py`](scripts/dur_quantum_repeaters.py)，判据见 [`protocol.md`](results/dur-quantum-repeaters-20261220/protocol.md)，逐项差值见 [`comparison.csv`](results/dur-quantum-repeaters-20261220/comparison.csv)。
+A 的 128 段资源 1.692×10⁸ 对 1.58×10⁹。B 的 128、1024 段为 692.49、8357.49，对原文 329、4118 差 +363.49、+4239.49。C 的两项时间未算，图 12、13 未逐点对照。
 
-## 主指标对照
+## 原文和比较范围
 
-| 原文位置与指标 | 原文值 | 本次结果 | 差值 | 允许偏差 |
-|---|---:|---:|---:|---:|
-| 式 (9) 方案 A 纯化保真度 $F'(F;p_2,\eta)$ 对 4 比特密度矩阵模拟 | 解析式 | 最大绝对差 $2.22\times10^{-16}$ | $\le 2.3\times10^{-16}$ | $10^{-12}$ |
-| 式 (11) 理想极限不动点 $(F_{\min},F_{\max})$ | $(1/2,1)$ | $(0.5,1.0)$ | $0$ | $10^{-12}$ |
-| 式 (11) $p_2=0.97,\eta=1$ 不动点 | 图 5/11 曲线 | $(0.585172,0.914828)$ | 迭代收敛一致 | $10^{-8}$ |
-| 式 (11) $p_2=\eta=0.995$ 不动点 | 正文 $0.995$ 例 | $(0.522256,0.987896)$ | 迭代收敛一致 | $10^{-8}$ |
-| 式 (12) $\eta=1$ 时 CNOT 可靠度阈值 $p_2=\sqrt{9/10}$ | $\simeq0.95$ | $0.948683$ | $-0.001317$（显示舍入） | $0.005$ |
-| 式 (19) 串接 $N$ 对 Werner 态的保真度 | 解析式 | 与交换模拟差 $\le2.94\times10^{-15}$ | $\le2.94\times10^{-15}$ | $10^{-12}$ |
-| 第 12 页表：方案 A 大陆级（$N=128$）并行信道数 | $1.58\times10^9$ | $1.966\times10^9$ | $+3.87\times10^8$（$+24.5\%$） | 30% |
-| 第 12 页表：方案 C 并行信道数（$N=128,1024$） | $7,10$ | $7,10$（式 21 含初始存储位为 $8,11$） | $0$ | 0 |
-| 第 12 页表：方案 B 大陆级（$N=128$）并行信道数 | $329$ | $4.43\times10^4$ | 见下方说明 | — |
+[Quantum repeaters based on entanglement purification](https://arxiv.org/abs/quant-ph/9808065)，Physical Review A 59, 169 (1999)，arXiv:quant-ph/9808065v1。式 (5)–(7)、(9)–(26)，图 3–14，第 12 页大陆级/洲际级资源与时间表格。
 
-## 模型、基线与限制
+原文目标包括式 (9) 纯化映射、式 (11)–(12) 不动点与门阈值、式 (19) 交换保真度、式 (20)–(21) 嵌套资源、第 12 页表格与图 13 资源曲线。
 
-- **噪声与操作**：局部去极化门（式 5–6）与有噪声投影测量（式 7），方案 A 每步后作无损 twirl。将双侧 CNOT 视为可靠度 $p_2^2$ 的联合去极化操作时，式 (9) 的噪声项 $(1-p_2^2)/(8p_2^2)$ 与密度矩阵模拟精确一致。
-- **基线**：理想 BBPSSW（$F_{\min}=1/2,F_{\max}=1$）与原始 DEJMPS。
-- **方案 B 与时间表差异**：原文第 12 页表格来自数百次蒙特卡洛平均。本次逐层追踪实际纯化后保真度：方案 B 第 1 层后即达 $F>0.999$，后续层在 $F_{\max}$ 附近需 2 步而非 1 步，故并行信道数高于原表；方案 A 逐层保真度从 0.96 缓升至 0.9749，资源量与原文相差 24.5%。时间按式 (26) 的并行回路估算，方案 C 采用顺序随机模拟。
-- **复跑**：在 `directions/control` 下运行 `.venv/bin/python -B scripts/dur_quantum_repeaters.py --output results/dur-quantum-repeaters-20261220/metrics.json --plot`。
+密度矩阵纯化、交换与嵌套中继资源。按所列参数和取点计算。无模型训练。对照条件和容差沿用[原协议](results/dur-quantum-repeaters-20261220/protocol.md)。
+
+时间与资源分列。原文第 12 页的仿真时间与式 (26) 的估算来源不同。C 的式 (21) 若包含初始槽得到 8、11，单列初始槽后嵌套层数为 7、10。缺失时间不参与数值拟合，也不计为通过。
+
+[本次图](results/dur-quantum-repeaters-20261220/comparison.png) · [逐项数据](results/dur-quantum-repeaters-20261220/comparison.csv) · [计算结果](results/dur-quantum-repeaters-20261220/metrics.json) · [运行记录](results/dur-quantum-repeaters-20261220/run.json)
+
+## 复跑
+
+在 `directions/control` 下使用 Python 3.11.15、NumPy 1.26.4, SciPy 1.12.0, Matplotlib 3.7.2。运行[脚本](scripts/dur_quantum_repeaters.py)及[测试](tests/test_dur_quantum_repeaters.py)。
+
+~~~sh
+export OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1 MKL_NUM_THREADS=1
+out=$(mktemp -d)
+.venv/bin/python -B scripts/dur_quantum_repeaters.py --output "$out/metrics.json" --plot
+.venv/bin/python -B -m unittest discover -s tests -p test_dur_quantum_repeaters.py
+~~~
+
+2026-12-20 复核。保留[复核前报告](https://github.com/wq19901103wq/quantum-paper-lab-public/blob/399552cbfe6a79b105366bbad529ff0277e4bfde/research/quantum-paper-lab/directions/control/DUR_QUANTUM_REPEATERS_COMPARISON.md)与[原始输出](https://github.com/wq19901103wq/quantum-paper-lab-public/blob/399552cbfe6a79b105366bbad529ff0277e4bfde/research/quantum-paper-lab/directions/control/results/dur-quantum-repeaters-20261220/metrics.json)用于追溯，旧结论已由本页更新。

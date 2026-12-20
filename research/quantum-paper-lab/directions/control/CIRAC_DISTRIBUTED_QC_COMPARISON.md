@@ -1,22 +1,28 @@
 # Cirac、Ekert、Huelga 与 Macchiavello：噪声信道上的分布式量子计算
 
-J. I. Cirac, A. K. Ekert, S. F. Huelga and C. Macchiavello, *Distributed Quantum Computation over Noisy Channels*, Phys. Rev. A 59, 4249 (1999)；arXiv:quant-ph/9803017v2。
+**部分复现**　X=100、1000 时连续交点为 10.8165、92.7174，最小整数规模 11、93。
 
-**完整复现（2026-12-20）。** 理想信道与含噪/退相位情形下的成本比公式（式 1–27）、节点阈值区间 $[n_{\min},n_{\max}]$ 及图 2–4 曲线均已复算。复跑入口为 [`scripts/cirac_distributed_qc.py`](scripts/cirac_distributed_qc.py)，判据见 [`protocol.md`](results/cirac-distributed-qc-20261220/protocol.md)。
+纯化区间采用本地代表参数。v2 图 3 的退相位比较未对齐，原协议所列图 4 未在该版定位。
 
-## 主指标对照
+## 原文和比较范围
 
-| 原文位置与指标 | 原文值 | 本次结果 | 差值 | 允许偏差 |
-|---|---:|---:|---:|---:|
-| 式 (12) 理想成本比连续交叉点（$Y=10,Z=1$，$X=100$） | $n_{\rm th}\approx X/Y=10$ | $n_\star=10.816482$（整数 $n_{\min}=11$） | $+0.8165$（连续） | $10^{-6}$ |
-| 式 (12)–(13) $X=1000$ 交叉点 | 式 (13) 近似 $92.818$ | $n_\star=92.717361$（整数 $n_{\min}=93$） | $-0.1008$（近似式） | $10^{-6}$ |
-| 式 (17) 含噪最优重复次数 $R_2=1/(n^2\epsilon^2 x_n^2)$ | 解析式 | 数值求导验证一致 | $\le10^{-14}$ | $10^{-12}$ |
-| 式 (19)–(20) 纯化方案 1（$U=2,X=150,F_0=0.6$） | 有限区间 $[n_{\min},n_{\max}]$ | $[23,71]$（$s=7$） | 非空有限区间 | — |
-| 式 (20) 纯化方案 2（$b=1.5,a=0.8,X=150,F_0=0.6$） | 有限区间 | $[11,40]$（$s=10$） | 非空有限区间 | — |
-| 式 (27) 退相位额外成本因子 $e^{2gt_c(n-1)}$ | 解析式 | $n=3,6,10$ 最大误差 $2.2\times10^{-16}$ | $\le2.2\times10^{-16}$ | $10^{-10}$ |
+[Distributed Quantum Computation over Noisy Channels](https://arxiv.org/abs/quant-ph/9803017)，Physical Review A 59, 4249 (1999)，arXiv:quant-ph/9803017v2。式 (1)–(27)、图 2–4。
 
-## 模型与限制
+原文目标包括式 (1)–(27) 成本比、图 2 阈值、图 3 纯化区间与退相位影响。
 
-- **相位估计**：$\phi_1\to\pi/2$、$\phi_2\to\pi/(2n)$ 时二项分布方差与斜率给出 $R_1=1/(n\epsilon^2)$、$R_2=1/(n^2\epsilon^2)$；含噪 Werner 型 $n$ 体输入采用原文近似 $x_n\simeq F_s^{n-1}$。
-- **纯化方案**：方案 1 每次成功纯化丢弃一对，$P_0(s)=2^{s-1}U$；方案 2 采用有限产率协议，$P_0(s)=b^s$，故存在纠缠输入更优的节点窗口。
-- **复跑**：`.venv/bin/python -B scripts/cirac_distributed_qc.py --output results/cirac-distributed-qc-20261220/metrics.json --plot`。
+分布式计算成本交点和退相位算例。按所列参数和取点计算。无模型训练。对照条件和容差沿用[原协议](results/cirac-distributed-qc-20261220/protocol.md)。
+
+[本次图](results/cirac-distributed-qc-20261220/comparison.png) · [逐项数据](results/cirac-distributed-qc-20261220/comparison.csv) · [计算结果](results/cirac-distributed-qc-20261220/metrics.json) · [运行记录](results/cirac-distributed-qc-20261220/run.json)
+
+## 复跑
+
+在 `directions/control` 下使用 Python 3.11.15、NumPy 1.26.4, SciPy 1.12.0, Matplotlib 3.7.2。运行[脚本](scripts/cirac_distributed_qc.py)及[测试](tests/test_cirac_distributed_qc.py)。
+
+~~~sh
+export OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1 MKL_NUM_THREADS=1
+out=$(mktemp -d)
+.venv/bin/python -B scripts/cirac_distributed_qc.py --output "$out/metrics.json" --plot
+.venv/bin/python -B -m unittest discover -s tests -p test_cirac_distributed_qc.py
+~~~
+
+2026-12-20 复核。保留[复核前报告](https://github.com/wq19901103wq/quantum-paper-lab-public/blob/399552cbfe6a79b105366bbad529ff0277e4bfde/research/quantum-paper-lab/directions/control/CIRAC_DISTRIBUTED_QC_COMPARISON.md)与[原始输出](https://github.com/wq19901103wq/quantum-paper-lab-public/blob/399552cbfe6a79b105366bbad529ff0277e4bfde/research/quantum-paper-lab/directions/control/results/cirac-distributed-qc-20261220/metrics.json)用于追溯，旧结论已由本页更新。

@@ -25,7 +25,7 @@ class DellAnnoNonGaussianTeleportation(unittest.TestCase):
     def test_replay(self):
         with tempfile.TemporaryDirectory() as tmp:
             res = da.run(Path(tmp) / "metrics.json")
-            self.assertTrue(res["paper_reproduced"])
+            self.assertFalse(res["paper_reproduced"])
             for v in res["ordering_checks"].values():
                 self.assertTrue(v["sub_best"] and v["num_worst"])
 

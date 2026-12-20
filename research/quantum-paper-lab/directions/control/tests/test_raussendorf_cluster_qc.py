@@ -1,4 +1,4 @@
-import math
+from itertools import product
 from pathlib import Path
 import sys
 import tempfile
@@ -15,13 +15,19 @@ class RaussendorfClusterQC(unittest.TestCase):
 
     def test_identity_and_hadamard(self):
         psi = rc.np.array([0.6, 0.8j])
-        self.assertGreater(rc.run_rotation_5q(psi, 0.0, 0.0, 0.0, [0, 0, 0, 0]), 1.0 - 1e-9)
-        self.assertGreater(rc.run_hadamard_5q(psi, [1, 0, 1, 0]), 1.0 - 1e-9)
+        for outcomes in product((0, 1), repeat=4):
+            with self.subTest(outcomes=outcomes):
+                self.assertAlmostEqual(rc.run_rotation_5q(psi, 0.0, 0.0, 0.0, outcomes), 1.0, places=9)
+                self.assertAlmostEqual(rc.run_hadamard_5q(psi, outcomes), 1.0, places=9)
 
     def test_replay(self):
         with tempfile.TemporaryDirectory() as tmp:
             res = rc.run(Path(tmp) / "metrics.json")
-            self.assertTrue(res["paper_reproduced"])
+        self.assertFalse(res["paper_reproduced"])
+        self.assertTrue(res["local_checks_passed"])
+        self.assertEqual(res["gate_branches_checked"], 384)
+        self.assertAlmostEqual(res["post_z_concurrence"], 1.0, places=9)
+        self.assertAlmostEqual(res["persistency_bell_fidelity"], 1.0, places=9)
 
 
 if __name__ == "__main__":

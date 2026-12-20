@@ -4,17 +4,17 @@
     "direction": "control",
     "environment": ".venv",
     "script": "scripts/wolf_gaussian_eof.py",
-    "scope": "复算对称双模高斯态 $E_G = H(r_0)$ 闭式与一维 rim 参数化 $\\det(C_q-X)=\\det(X-C_p^{-1})=0$ 全局极小化的等价性（60 组随机物理态）、对称态可加性、图 2–3 损耗光纤对称/非对称传输对比（$r=1, \\tau=0,1$）及图 4 纠缠随初始压缩饱和。"
+    "scope": "双模高斯形成纠缠与纯态可加性"
   },
   "date": "2026-12-20",
   "status": "passed",
   "status_scope": "execution",
   "exit_code": 0,
   "paper_id": "doi:10.1103/PhysRevA.69.052320",
-  "paper_reproduced": true,
-  "scope": "复算对称双模高斯态 $E_G = H(r_0)$ 闭式与一维 rim 参数化 $\\det(C_q-X)=\\det(X-C_p^{-1})=0$ 全局极小化的等价性（60 组随机物理态）、对称态可加性、图 2–3 损耗光纤对称/非对称传输对比（$r=1, \\tau=0,1$）及图 4 纠缠随初始压缩饱和。",
-  "result": "完整复现。60 组随机对称物理态闭式与 rim 优化最大差 3.1e-15；tau=0 非对称始终 >= 对称；tau=1 交叉点 ell=0.1 后对称占优；ell=0.2/0.5/1.0 时 r=4 到 r=8 的相对增益仅 0.0999%/0.0684%/0.0594%。",
-  "limitations": "预印本式 (32) 的符号约定仅对纯态成立，混合态按自洽的 PT 最小辛本征值公式计算并单列说明；图 2–4 为理论曲线无印数表。",
+  "paper_reproduced": false,
+  "scope": "双模高斯形成纠缠与纯态可加性",
+  "result": "修正熵换算后，图 2 原点由 5.2136 改为 2.336909 ebits，与 Fock 概率谱差 4.45×10⁻¹⁶。对称态闭式与优化最大差 6.67×10⁻¹⁵。",
+  "limitations": "可加性只对纯态做了独立检查。图 2–4 尚缺完整的原曲线比较。",
   "python": "3.11.15",
   "dependencies": "NumPy 1.26.4, SciPy 1.12.0, Matplotlib 3.7.2.",
   "command": [
@@ -38,12 +38,18 @@
   ],
   "reproduction_guide": "WOLF_GAUSSIAN_EOF_COMPARISON.md",
   "sha256": {
-    "scripts/wolf_gaussian_eof.py": "a4e12a3dac2c7e3183f2756729044577f91611c715a2a8124226f557ad5c7107",
-    "tests/test_wolf_gaussian_eof.py": "254c598125ff3b4eb95516e0931e390d07cf24325fd42cbcf1a550a38e9d903e",
-    "results/wolf-gaussian-eof-20261220/protocol.md": "f3ecee31cbeacc27f515d65e2a1157d85849f4279d9e27581312d2e9062dac2d",
-    "results/wolf-gaussian-eof-20261220/metrics.json": "07d038d4ad84a71420f5a8e55231574c527cd072d7432b58d2618b4c2e0675f2",
-    "results/wolf-gaussian-eof-20261220/comparison.csv": "65822d81d143084b22840d0ea34eb2b974e17d0376fccd1e84768a294565aacc",
-    "results/wolf-gaussian-eof-20261220/comparison.png": "315d056f6910729d7c783f6c18aea7b489c6fff6fffb903b0083289e6a2be373"
+    "scripts/wolf_gaussian_eof.py": "e4ea93e8b41dba9e3ca2f52a108cbdd38ac0d17c3c69730f77a0ca03df7107b4",
+    "tests/test_wolf_gaussian_eof.py": "d348db4c99695a883718442a412f07a538beb9a075ac8293af3727183d97be2c",
+    "results/wolf-gaussian-eof-20261220/protocol.md": "ac849bc654d5b6522f8e97fd9aa3ce4aad690baf88d64859bc5d3671eed23909",
+    "results/wolf-gaussian-eof-20261220/metrics.json": "38f6bac566098944e09eabc0da3d8278bb4094f7872fe6c319c0a74919b0f8d7",
+    "results/wolf-gaussian-eof-20261220/comparison.csv": "8f30b3597c920ccb370c47317122f80f622bdd36ce2db753d10188515105692e",
+    "results/wolf-gaussian-eof-20261220/comparison.png": "8d3989b2b215d7dfa51d29a6a7f21bdd65159cdde4adc43d0a84b5a3f469277b"
   },
-  "result_kind": "simulation"
+  "result_kind": "simulation",
+  "environment_variables": {
+    "OMP_NUM_THREADS": "1",
+    "OPENBLAS_NUM_THREADS": "1",
+    "VECLIB_MAXIMUM_THREADS": "1",
+    "MKL_NUM_THREADS": "1"
+  }
 }

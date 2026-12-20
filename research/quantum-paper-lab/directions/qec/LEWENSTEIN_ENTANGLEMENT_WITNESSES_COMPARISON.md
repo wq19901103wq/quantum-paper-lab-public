@@ -1,21 +1,30 @@
 # Lewenstein、Kraus、Cirac 与 Horodecki：纠缠见证的优化
 
-M. Lewenstein, B. Kraus, J. I. Cirac, and P. Horodecki, *Optimization of entanglement witnesses*, Phys. Rev. A 62, 052310 (2000)；arXiv:quant-ph/0005014v3。
+**部分复现**　按式 (24) 变换后保留复数相位，W₁ 归一到迹 1。b=0.2、0.5、0.8 时均检出目标态，每档 5000 个随机积态未见负期望，最小 0.010353。
 
-**完整复现（2026-12-20）。** 式 (23) 的 $2\otimes4$ 边沿 PPT 纠缠态族、式 (24) 的部分转置不变性、引理 6 的非可分解见证构造 $\epsilon_1>0$，以及 5000 组随机可分积态上的非负性与正映射同构均已复算。复跑入口为 [`scripts/lewenstein_entanglement_witnesses.py`](scripts/lewenstein_entanglement_witnesses.py)。
+交替最小化只给出乘积态下确界的数值上界。后续见证优化、正映射和图 1、2 的检出与容噪边界未完成。
 
-## 主指标对照
+## 原文和比较范围
 
-| 原文位置与指标 | 原文值 | 本次结果 | 差值 | 允许偏差 |
-|---|---:|---:|---:|---:|
-| 式 (23) 边沿 PPTES 族 $\rho_b,\tilde\rho_b$ | $b=0,1$ 可分；$0<b<1$ 时 PPT 纠缠 | 5 个代表点与 101 点扫描的 $\rho_b,\rho_b^{T_B},\tilde\rho_b,\tilde\rho_b^{T_B}$ 最小本征值 $\ge-1.44\times10^{-16}$ | $\le1.44\times10^{-16}$ | $10^{-12}$ |
-| 式 (24) $\tilde\rho_b^{T_B}=\tilde\rho_b$ | 严格成立 | 最大矩阵元差 $2.24\times10^{-17}$ | $\le2.24\times10^{-17}$ | $10^{-12}$ |
-| 引理 6 非可分解见证 $W_1\propto W_b-\epsilon_1 I$ | $\epsilon_1=\inf_{e,f}\langle e,f|W_b|e,f\rangle>0$ 且 $\mathrm{Tr}(W_1\tilde\rho_b)<0$ | $b=0.2/0.5/0.8$ 时 $\epsilon_1=1.4948\times10^{-3}/8.5190\times10^{-4}/3.2422\times10^{-4}$；探测值 $-\epsilon_1$ | 均为正且检出 | — |
-| 式 (19)–(22) 正映射同构 | $W_X$ 为见证当且仅当 $E_X$ 为正映射 | $W_1^{T_A}$（映射 Choi 矩阵）最小本征值为 $-0.04145/-0.04530/-0.04673$，与 $\mathrm{Tr}(W_1\rho_b)<0$ 对应 | — | — |
-| 5000 组随机可分积态 | $\mathrm{Tr}(W_1\sigma_{\rm sep})\ge0$ | 最小期望值为 $0.008732$（$b=0.8$），违背数 $0$ | $0$ | $10^{-8}$ |
+[Optimization of entanglement witnesses](https://arxiv.org/abs/quant-ph/0005014)，Physical Review A 62, 052310 (2000)，arXiv:quant-ph/0005014v3。定理 1–2、引理 5–6，式 (10)–(26)。
 
-## 实现说明
+原文目标包括定理 1–2、引理 5–6，式 (10)–(26)。 图 1 和图 2 的检出范围与容噪边界。
 
-- **部分转置不变性**：式 (24) 是不变量在指定子系统 $B$ 上的普通转置（$T_{AB}$ 下不变），不是复共轭或全转置；利用该性质可简化 $Q_n=P_n$。
-- **积态空间最小化**：采用多起点交替最小化（200 次重启、每次 100 轮）逼近 $\epsilon_1$，再对 5000 个 Haar 随机积态验证 $\mathrm{Tr}(W_1\sigma)\ge0$。
-- **复跑**：`.venv/bin/python -B scripts/lewenstein_entanglement_witnesses.py --output results/lewenstein-entanglement-witnesses-20261220/metrics.json --plot`。
+PPT 边沿态与引理 6 的首步见证。按脚本所列种子和样本数计算，未按结果筛选。无模型训练。对照条件和容差沿用[原协议](results/lewenstein-entanglement-witnesses-20261220/protocol.md)。
+
+按式 (15) 构造两核投影，式 (16) 在复积态上交替最小化。因 Wδ 的迹为 1，减去 εI 后要除以 1−8ε。检出负期望与对所有积态非负是两个条件，随机检查只涉及有限样本。
+
+[本次图](results/lewenstein-entanglement-witnesses-20261220/comparison.png) · [逐项数据](results/lewenstein-entanglement-witnesses-20261220/comparison.csv) · [计算结果](results/lewenstein-entanglement-witnesses-20261220/metrics.json) · [运行记录](results/lewenstein-entanglement-witnesses-20261220/run.json)
+
+## 复跑
+
+在 `directions/qec` 下使用 Python 3.11.15、NumPy 1.26.4, SciPy 1.12.0, Matplotlib 3.9.4。运行[脚本](scripts/lewenstein_entanglement_witnesses.py)及[测试](tests/test_lewenstein_entanglement_witnesses.py)。
+
+~~~sh
+export OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1 MKL_NUM_THREADS=1
+out=$(mktemp -d)
+.venv/bin/python -B scripts/lewenstein_entanglement_witnesses.py --output "$out/metrics.json" --plot
+.venv/bin/python -B -m unittest discover -s tests -p test_lewenstein_entanglement_witnesses.py
+~~~
+
+2026-12-20 复核。保留[复核前报告](https://github.com/wq19901103wq/quantum-paper-lab-public/blob/399552cbfe6a79b105366bbad529ff0277e4bfde/research/quantum-paper-lab/directions/qec/LEWENSTEIN_ENTANGLEMENT_WITNESSES_COMPARISON.md)与[原始输出](https://github.com/wq19901103wq/quantum-paper-lab-public/blob/399552cbfe6a79b105366bbad529ff0277e4bfde/research/quantum-paper-lab/directions/qec/results/lewenstein-entanglement-witnesses-20261220/metrics.json)用于追溯，旧结论已由本页更新。

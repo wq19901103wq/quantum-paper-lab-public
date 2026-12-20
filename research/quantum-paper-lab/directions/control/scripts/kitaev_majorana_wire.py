@@ -90,14 +90,15 @@ def run(output, plot=False):
     odd_mode = odd_mode / np.linalg.norm(odd_mode)
     zero_mode_overlap = float(abs(np.vdot(odd_mode, pred)))
 
-    passed = (zero_mode_overlap > 0.999999 and abs(l0_fit - l0_theory) / l0_theory < 0.10 and n_zero == 1
+    passed = (1 - zero_mode_overlap <= 1e-9 and n_zero == 1
               and float(np.min(en_trivial)) > 0.1
               and phase_rows[0]["Majorana_number"] == 1.0 and phase_rows[1]["Majorana_number"] == -1.0)
     metrics = dict(
-        paper_reproduced=bool(passed),
+        paper_reproduced=False,
+        local_checks_passed=bool(passed),
         phase_checks=phase_rows,
         topological_point=dict(w=w, mu=mu, delta=dl, x_plus=abs(xp), x_minus=abs(xm),
-                               l0_analytic=l0_theory, l0_fit=l0_fit,
+                               l0_analytic=l0_theory, l0_fit=l0_fit, fit_relative_error=abs(l0_fit/l0_theory-1), fit_L=[8,14],
                                relative_diff=float(abs(l0_fit - l0_theory) / l0_theory),
                                zero_mode_profile_overlap=zero_mode_overlap),
         splitting_vs_L=[dict(L=int(l), min_excitation=g) for l, g in zip(Ls, gaps)],

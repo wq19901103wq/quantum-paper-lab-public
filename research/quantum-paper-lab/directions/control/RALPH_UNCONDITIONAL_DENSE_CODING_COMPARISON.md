@@ -1,24 +1,28 @@
 # Ralph 与 Huntington：无条件连续变量密集编码
 
-T. C. Ralph and E. H. Huntington, *Unconditional Continuous Variable Dense Coding*, arXiv:quant-ph/0208117v1 (2002)。
+**部分复现**　三个交点为 0.477967、1、1.883486，符合 0.478、1、1.88。
 
-**完整复现（2026-12-20）。** 五种信道容量公式、最优信噪比交叉点、固定光子数 $\bar n=5$ 的压缩阈值（图 2）、渐近阈值与最小探测效率（图 3）均已复算。复跑入口为 [`scripts/ralph_unconditional_dense_coding.py`](scripts/ralph_unconditional_dense_coding.py)。
+平均光子数 5 时，两阈值 0.486446、0.335289 对原文约 0.48、0.33 高 0.006446、0.005289，均超原 ±0.005，未找到覆盖全组的统一取点依据。
 
-## 主指标对照
+## 原文和比较范围
 
-| 原文位置与指标 | 原文值 | 本次结果 | 差值 | 允许偏差 |
-|---|---:|---:|---:|---:|
-| 最优密集编码超过相干零差的交叉光子数 | $\bar n>0.478$ | $0.477967$ | $-0.000033$ | $0.0005$ |
-| 超过压缩零拍的交叉光子数 | $\bar n>1$ | $1.000000$ | $0$ | $10^{-12}$ |
-| 超过 Fock 计数的交叉光子数 | $\bar n>1.88$ | $1.883486$ | $+0.003486$ | $0.005$ |
-| $\bar n=5$ 时超过 $C_{sh}$ 与 $C_{\rm Fock}$ 的 $V_{\max}$（图 2） | $\approx0.48$ 与 $\approx0.33$ | $0.486446$ 与 $0.335289$ | $+0.0064, +0.0053$（约数读图） | $0.01$ |
-| 渐近阈值 $V_{\max,s}\to1/2$、$V_{\max,F}\to1/e$ | $0.5$ 与 $0.367879$ | $0.499969$ 与 $0.367805$（$\bar n=2000$） | $-3.1\times10^{-5}, -7.4\times10^{-5}$ | $2\times10^{-4}$ |
-| 最小探测效率 $\eta_{\min,s}=2/3$、$\eta_{\min,F}=e/(1+e)$ | $0.666667$ 与 $0.731059$ | $0.666766$ 与 $0.731161$（$\bar n=10^7$） | $+0.000099, +0.000103$ | $2\times10^{-4}$ |
-| $\eta=0.85,0.95$ 时对 $C_{sh}$ 所需压缩量 | $68\%,55\%$ | $67.74\%,55.31\%$ | $-0.26,+0.31$ 个百分点 | $0.5$ |
-| $\eta=0.85,0.95$ 时对 $C_{\rm Fock}$ 所需压缩量 | $81\%,68\%$ | $81.04\%,68.57\%$ | $+0.04,+0.57$ 个百分点 | $0.6$ |
+[Unconditional Continuous Variable Dense Coding](https://arxiv.org/abs/quant-ph/0208117)，arXiv:quant-ph/0208117v1 (2002)。式 (1)–(8)、脚注 1、图 2–3。
 
-## 模型与原文排版差异
+原文目标包括五种信道容量、图 2（n=5）曲线、图 3 阈值曲线、渐近压缩阈值与最小探测效率。
 
-- **预印本式 (3) 排版笔误**：预印本 v1 将相干零差容量印为 $\log_2(1+\sqrt{1+4\bar n})$，多出的 $1+$ 与式 (1) 的 Shannon 因子 $\frac12$ 及正文交叉点 $\bar n=0.478$ 均不符；采用 $C_c=\frac12\log_2(1+4\bar n)$ 后交叉点为 $0.477967$。
-- **最大可行压缩方差**：$C_{dc}(V_{ne})$ 在 $V_{opt}$ 左侧上升、右侧下降，求 $V_{\max}$ 须在递减支 $[V_{opt},1]$ 上求根；在强反压缩区信噪比为负时容量截断为 0。
-- **复跑**：`.venv/bin/python -B scripts/ralph_unconditional_dense_coding.py --output results/ralph-unconditional-dense-coding-20261220/metrics.json --plot`。
+五种容量的交点与压缩阈值。按所列参数和取点计算。无模型训练。对照条件和容差沿用[原协议](results/ralph-unconditional-dense-coding-20261220/protocol.md)。
+
+[本次图](results/ralph-unconditional-dense-coding-20261220/comparison.png) · [逐项数据](results/ralph-unconditional-dense-coding-20261220/comparison.csv) · [计算结果](results/ralph-unconditional-dense-coding-20261220/metrics.json) · [运行记录](results/ralph-unconditional-dense-coding-20261220/run.json)
+
+## 复跑
+
+在 `directions/control` 下使用 Python 3.11.15、NumPy 1.26.4, SciPy 1.12.0, Matplotlib 3.7.2。运行[脚本](scripts/ralph_unconditional_dense_coding.py)及[测试](tests/test_ralph_unconditional_dense_coding.py)。
+
+~~~sh
+export OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1 MKL_NUM_THREADS=1
+out=$(mktemp -d)
+.venv/bin/python -B scripts/ralph_unconditional_dense_coding.py --output "$out/metrics.json" --plot
+.venv/bin/python -B -m unittest discover -s tests -p test_ralph_unconditional_dense_coding.py
+~~~
+
+2026-12-20 复核。保留[复核前报告](https://github.com/wq19901103wq/quantum-paper-lab-public/blob/399552cbfe6a79b105366bbad529ff0277e4bfde/research/quantum-paper-lab/directions/control/RALPH_UNCONDITIONAL_DENSE_CODING_COMPARISON.md)与[原始输出](https://github.com/wq19901103wq/quantum-paper-lab-public/blob/399552cbfe6a79b105366bbad529ff0277e4bfde/research/quantum-paper-lab/directions/control/results/ralph-unconditional-dense-coding-20261220/metrics.json)用于追溯，旧结论已由本页更新。

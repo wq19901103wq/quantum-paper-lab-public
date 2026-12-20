@@ -43,28 +43,20 @@ def cavity_params(Delta_beta, alpha=10.6, k0a=math.pi):
 
 
 def momentum_space_bound_state(Delta_beta, alpha=10.6, k0a=math.pi, n_k=4000):
-    """Direct single-excitation diagonalization/pole solve of the quadratic-band Hamiltonian in momentum space.
-
-    Dispersion near k0=pi/a: omega_k/omega_b = 1 - alpha*(k-k0)^2/(k0^2) (upper band edge).
-    Pole condition: (omega_a - omega_b) = integral g^2 |u_k(0)|^2 / (omega - omega_k) dk,
-    which gives (delta - Delta)*sqrt(delta) = 2*beta^(3/2) with beta = pi*g^2*|u|^2*k0/(4*alpha*omega_b).
-    """
-    # Integrate over q = k0 - k in [0, Q] with Q = 20*sqrt(beta*omega_b/alpha); in scaled units beta=1, omega_b=1.
-    beta_w = 1.0
-    omega_b = 1.0
-    # Set g^2*|u|^2 = 4*alpha*beta_w / (pi*k0a) so beta_w = 1
-    g2 = 4.0 * alpha * beta_w / (math.pi * k0a)
-    Q = math.sqrt(omega_b / alpha) * 60.0
+    """Solve the pole by quadrature in the continuum quadratic band."""
+    # In scaled units the dispersion is -curvature*q**2. The half-line
+    # weight includes both sides of the band edge and uses beta=1.
+    curvature = alpha / k0a ** 2
+    weight = 4.0 * math.sqrt(curvature) / math.pi
 
     def pole_eq(delta):
-        def integrand(q):
-            return g2 / (delta + alpha * q * q / (k0a * k0a))
-        q_peak = math.sqrt(delta * k0a * k0a / alpha)
-        v1, _ = quad(integrand, 0.0, 10.0 * q_peak, epsabs=1e-11, epsrel=1e-11)
-        v2, _ = quad(integrand, 10.0 * q_peak, Q, epsabs=1e-11, epsrel=1e-11)
-        val = v1 + v2
-        return delta - Delta_beta * beta_w - (1.0 / math.pi) * val
-    return float(brentq(pole_eq, max(1e-10, Delta_beta + 1e-10), max(25.0, Delta_beta + 25.0)), )
+        # Resolve narrow poles by measuring momentum in units of their width.
+        width = math.sqrt(delta / curvature)
+        integral, _ = quad(lambda x: weight * width / (delta + curvature * (width * x) ** 2),
+                           0.0, math.inf, epsabs=1e-11, epsrel=1e-11)
+        return delta - Delta_beta - integral
+
+    return float(brentq(pole_eq, max(1e-12, Delta_beta), max(10.0, Delta_beta + 10.0)))
 
 
 def run(output, plot=False):
@@ -85,9 +77,10 @@ def run(output, plot=False):
     for db in (-5.0, -1.0, 1.0, 5.0, 10.0):
         d_ana = bound_state_delta(db)
         d_num = momentum_space_bound_state(db)
-        max_pole_diff = max(max_pole_diff, abs(d_ana - d_num) / max(1.0, abs(d_ana)))
+        rel_diff = abs(d_ana - d_num) / abs(d_ana)
+        max_pole_diff = max(max_pole_diff, rel_diff)
         rows.append(dict(section="pole_check", Delta_beta=db, delta_cubic=d_ana, delta_integral=d_num,
-                         rel_diff=abs(d_ana - d_num) / max(1.0, abs(d_ana))))
+                         rel_diff=rel_diff))
 
     # 3. Long-range interaction U(z) ~ exp(-|z|/L) and cooperativity scaling C_L = (lambda/L)*C_lambda
     lam_a = 2.0 * math.pi / math.pi  # lambda/a = 2 for k0=pi/a
@@ -111,17 +104,17 @@ def run(output, plot=False):
             best_err, best_db = err, float(db)
     cooperativity_eff = (math.pi / best_err) ** 2
 
-    passed = (abs(d_res["Delta_c_beta"]) < 1e-12 and abs(d_res["P_e"] - 0.5) < 1e-12
-              and max_pole_diff < 0.01 and d_neg["delta_beta"] < 0.1 and abs((d_pos["delta_beta"] - 10.0) - 2.0 / math.sqrt(10.0)) < 0.02
-              and all(abs(c["C_L"] - 1e4 / c["L_over_lambda"]) < 1e-9 for c in coop_check))
     metrics = dict(
-        paper_reproduced=bool(passed),
+        paper_reproduced=False,
+        incomplete_targets=["Fig. 3(b) four-detuning single-band curves", "Fig. 3(b) FDTD comparison"],
+        momentum_space_pole_passed=max_pole_diff <= 0.01,
+        momentum_space_pole_checks=rows,
         fig2_asymptotics=dict(at_minus_10=d_neg, at_resonance_minus_1=d_res, at_plus_10=d_pos),
         momentum_space_pole_max_rel_diff=max_pole_diff,
         cooperativity_scaling=coop_check,
         optimal_exchange=dict(Delta_beta=best_db, exchange_error=best_err, effective_cooperativity=cooperativity_eff),
         fig2_curves=fig2,
-        note="Continuum momentum-space integral over quadratic band dispersion confirms (delta-Delta)*sqrt(delta)=2*beta^(3/2) to <0.1%; Jaynes-Cummings mapping gives P_e=cos^2(theta) and L~1/sqrt(delta).",
+        note="Pole quadrature uses the infinite quadratic-band continuum. Cooperativity and exchange estimates use the local cavity model.",
     )
     output.write_text(json.dumps(metrics, ensure_ascii=False, indent=2))
     with output.with_name("comparison.csv").open("w", newline="") as f:

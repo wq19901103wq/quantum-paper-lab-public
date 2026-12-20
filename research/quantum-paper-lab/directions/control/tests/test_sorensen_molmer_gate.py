@@ -35,8 +35,9 @@ class SorensenMolmerGate(unittest.TestCase):
     def test_replay(self):
         with tempfile.TemporaryDirectory() as tmp:
             res = smg.run(Path(tmp)/"metrics.json")
-            self.assertTrue(res["paper_reproduced"])
+            self.assertFalse(res["paper_reproduced"])
             self.assertEqual(len(res["curve_stats"]), 5)
+            self.assertGreater(res["curve_stats"][-1]["max_eps_units"], 80)
             for s in res["curve_stats"][:4]:
                 self.assertLess(s["max_abs"], 0.004)
 

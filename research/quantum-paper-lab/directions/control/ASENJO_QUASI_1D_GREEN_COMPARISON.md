@@ -1,22 +1,28 @@
 # Asenjo-Garcia、Hood、Chang 与 Kimble：准一维纳米结构原子-光相互作用
 
-A. Asenjo-Garcia, J. D. Hood, D. E. Chang and H. J. Kimble, *Atom-light interactions in quasi-1D nanostructures: a Green's function perspective*, Phys. Rev. A 95, 033813 (2017)；arXiv:1606.04977v2。
+**部分复现**　补做直接解线性方程，11 种几何下与透射乘积式最大差 5.14×10⁻¹⁵。半波长间距的 5 原子链有一个亮模和四个暗模。
 
-**完整复现（2026-12-20）。** 单原子 Fano 透射谱（图 1b）、5 原子波导链集体模（图 2）、20 原子透射谱（图 3a）及光子晶体带隙 Toeplitz 矩阵本征值（图 4b）均已复算。复跑入口为 [`scripts/asenjo_quasi_1d_green.py`](scripts/asenjo_quasi_1d_green.py)。
+尚缺图 3(b) 反射谱和图 5 的电磁诱导透明。
 
-## 主指标对照
+## 原文和比较范围
 
-| 原文位置与指标 | 原文值 | 本次结果 | 差值 | 允许偏差 |
-|---|---:|---:|---:|---:|
-| 式 (13) 与式 (14) Fano 线形（$J/\Gamma_{1D}=-2,-1,0,2$） | 解析等价 | 最大绝对差 $2.84\times10^{-14}$ | $\le2.84\times10^{-14}$ | $10^{-13}$ |
-| 图 1(b) $J_{1D}=-2\Gamma_{1D}$ 峰高 | 图上约 5 | $5.25$（精确根 $4.25$ 于 $\Delta=2$ 处，峰值附近连续极大） | 曲线一致 | — |
-| 图 2(b) $d=\lambda_p/2$ 处 5 原子链亮模/暗模衰减率 | $5\Gamma_{1D}$ 与 $0$ | $5.000000$ 与 $\le4.0\times10^{-16}$ | $\le4.0\times10^{-16}$ | $10^{-10}$ |
-| 式 (12) 乘积公式 vs 本征多项式 | 解析等价 | 最大差 $2.49\times10^{-14}$ | $\le2.49\times10^{-14}$ | $10^{-10}$ |
-| 式 (29a) 带隙近邻近似（$\kappa_xd\ge1.5$） | 近似式 | 与精确 Toeplitz 本征值差 $\le0.102$ | 随 $\kappa_xd$ 增大而减小 | — |
-| 式 (28) $\kappa_xd\to0$ 单亮模本征值 | $10J_{1D}^{\max}$ | $9.99999997J_{1D}^{\max}$ | $-3.3\times10^{-8}$ | $10^{-6}$ |
+[Atom-light interactions in quasi-1D nanostructures: a Green's function perspective](https://arxiv.org/abs/1606.04977)，Physical Review A 95, 033813 (2017)，arXiv:1606.04977v2。式 (8)–(14)、(25)–(29)，图 1–4。
 
-## 模型与说明
+原文目标包括图 1(b) Fano 谱、图 2 5 原子集体模、图 3(a) 20 原子透射谱、图 4(b) 带隙本征值与式 (29a) 近似。
 
-- **波导格林函数**：$g_{ij}=\frac{i\Gamma_{1D}}{2}e^{ik_p|x_i-x_j|}$，给出 $J_{ij}=-\frac{\Gamma_{1D}}{2}\sin(k_p|x_i-x_j|)$ 与 $\Gamma_{ij}=\Gamma_{1D}\cos(k_p|x_i-x_j|)$。
-- **图 3**：20 原子、$\Gamma_{1D}=\Gamma'$ 时，规则间距 $d=\lambda_p/2$ 的透射谱与非相互作用 Beer–Lambert 曲线一致，而随机填充下协作相互作用改变谱形（图 3a）。
-- **复跑**：`.venv/bin/python -B scripts/asenjo_quasi_1d_green.py --output results/asenjo-quasi-1d-green-20261220/metrics.json --plot`。
+准一维格林函数、集体模与透射谱。按脚本所列种子和样本数计算，未按结果筛选。无模型训练。对照条件和容差沿用[原协议](results/asenjo-quasi-1d-green-20261220/protocol.md)。
+
+[本次图](results/asenjo-quasi-1d-green-20261220/comparison.png) · [逐项数据](results/asenjo-quasi-1d-green-20261220/comparison.csv) · [计算结果](results/asenjo-quasi-1d-green-20261220/metrics.json) · [运行记录](results/asenjo-quasi-1d-green-20261220/run.json)
+
+## 复跑
+
+在 `directions/control` 下使用 Python 3.11.15、NumPy 1.26.4, SciPy 1.12.0, Matplotlib 3.7.2。运行[脚本](scripts/asenjo_quasi_1d_green.py)及[测试](tests/test_asenjo_quasi_1d_green.py)。
+
+~~~sh
+export OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1 MKL_NUM_THREADS=1
+out=$(mktemp -d)
+.venv/bin/python -B scripts/asenjo_quasi_1d_green.py --output "$out/metrics.json" --plot
+.venv/bin/python -B -m unittest discover -s tests -p test_asenjo_quasi_1d_green.py
+~~~
+
+2026-12-20 复核。保留[复核前报告](https://github.com/wq19901103wq/quantum-paper-lab-public/blob/399552cbfe6a79b105366bbad529ff0277e4bfde/research/quantum-paper-lab/directions/control/ASENJO_QUASI_1D_GREEN_COMPARISON.md)与[原始输出](https://github.com/wq19901103wq/quantum-paper-lab-public/blob/399552cbfe6a79b105366bbad529ff0277e4bfde/research/quantum-paper-lab/directions/control/results/asenjo-quasi-1d-green-20261220/metrics.json)用于追溯，旧结论已由本页更新。

@@ -4,19 +4,19 @@
     "direction": "qec",
     "environment": ".venv",
     "script": "scripts/dennis_topological_memory.py",
-    "scope": "核对式 (4)–(5) 环面/平面码参数（$n=2L^2,k=2,d=L$ 与 $n=L^2+(L-1)^2,k=1,d=L$）及稳定子对易性；在 $L=3$ 环面码上穷举全部 $2^{18}=262144$ 个错误模式，比较最小重量解码与最优（最大似然同调类）解码成功率；核对完美 syndrome 下独立 $X/Z$ 噪声散列界 $h_2(p_c)=1/2$。"
+    "scope": "环面综合征分组、相对闭链与最轻解码"
   },
   "date": "2026-12-20",
   "status": "passed",
   "status_scope": "execution",
   "exit_code": 0,
   "paper_id": "doi:10.1063/1.1499754",
-  "paper_reproduced": true,
-  "scope": "核对式 (4)–(5) 环面/平面码参数（$n=2L^2,k=2,d=L$ 与 $n=L^2+(L-1)^2,k=1,d=L$）及稳定子对易性；在 $L=3$ 环面码上穷举全部 $2^{18}=262144$ 个错误模式，比较最小重量解码与最优（最大似然同调类）解码成功率；核对完美 syndrome 下独立 $X/Z$ 噪声散列界 $h_2(p_c)=1/2$。",
-  "result": "完整复现。L=2..7 环面/平面码参数与稳定子对易性全部吻合；L=3 穷举 262144 个错误模式，最优解码成功率在所有误差率下均 >= 最小重量解码（p=0.02 时 0.9911 vs 0.8881，p=0.11 时 0.7363 vs 0.5436）；散列界 p_c=0.11002786 吻合原文约 11%。",
-  "limitations": "噪声 syndrome 的三维 Z2 规范场蒙特卡洛未重跑；仅精确枚举小尺寸 L=3 环面码并核对解析阈值界。",
+  "paper_reproduced": false,
+  "scope": "环面综合征分组、相对闭链与最轻解码",
+  "result": "L=3 同重时选概率最高的类。p=0.02 两种成功率均为 0.991115，p=0.11 最轻为 0.735921、最优为 0.736277。",
+  "limitations": "小环面枚举是本地比较。约 11% 是论文阈值，未独立做大尺寸标度和含噪测量的时空解码。",
   "python": "3.11.15",
-  "dependencies": "NumPy 1.26.4, SciPy 1.12.0, Matplotlib 3.7.2.",
+  "dependencies": "NumPy 1.26.4, SciPy 1.12.0, Matplotlib 3.9.4.",
   "command": [
     ".venv/bin/python",
     "-B",
@@ -38,12 +38,18 @@
   ],
   "reproduction_guide": "DENNIS_TOPOLOGICAL_MEMORY_COMPARISON.md",
   "sha256": {
-    "scripts/dennis_topological_memory.py": "79ee8634168264c05c5d5ea823c25098b8df3a168ae864c1296f29389cfd4410",
-    "tests/test_dennis_topological_memory.py": "4a6145dd751ceaf8b962aa3768f147317d9d0d20b82840e8d40bb09f071bda56",
+    "scripts/dennis_topological_memory.py": "d334cb303de7702161e0f92378ef42dcf13058d703aaf74a7b4305af8331713f",
+    "tests/test_dennis_topological_memory.py": "ab23953fdc5692f214ee83475d39586a60303f09cc088f5c5ebc54204376f951",
     "results/dennis-topological-memory-20261220/protocol.md": "c2624375f87e253303df165e25e1e5e9c64fc615ba0bf0057ed8023e8871939a",
-    "results/dennis-topological-memory-20261220/metrics.json": "997ed020b95f21ac41ffd849e87be6fe0a44b1aa07b92e18b68523d09734b940",
-    "results/dennis-topological-memory-20261220/comparison.csv": "a6946552524a29a8a90a02bae00e31ed723b772158030bae249494ccda39d87c",
-    "results/dennis-topological-memory-20261220/comparison.png": "ba0f88adec1468efd8552267b533adf433012c42ac9bd58fb8fa7c9acba337ef"
+    "results/dennis-topological-memory-20261220/metrics.json": "315b09e6bdf34ae4d06454e9a8fe04fb4a338d190bbf9a4ea730a646bfff254e",
+    "results/dennis-topological-memory-20261220/comparison.csv": "92bab927a31d95c549637146e31eeee3db20c8c1a335a496332225d3192ff062",
+    "results/dennis-topological-memory-20261220/comparison.png": "f219531c5ca816bc6adaace7486b511055693c1fafee23dd63fd5581e3663827"
   },
-  "result_kind": "simulation"
+  "result_kind": "simulation",
+  "environment_variables": {
+    "OMP_NUM_THREADS": "1",
+    "OPENBLAS_NUM_THREADS": "1",
+    "VECLIB_MAXIMUM_THREADS": "1",
+    "MKL_NUM_THREADS": "1"
+  }
 }

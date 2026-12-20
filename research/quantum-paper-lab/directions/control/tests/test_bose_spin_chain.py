@@ -30,7 +30,9 @@ class BoseSpinChain(unittest.TestCase):
     def test_replay(self):
         with tempfile.TemporaryDirectory() as tmp:
             res = bsc.run(Path(tmp)/"metrics.json")
-            self.assertTrue(res["paper_reproduced"])
+            self.assertFalse(res["paper_reproduced"])
+            self.assertTrue(res["local_checks_passed"])
+            self.assertEqual(res["num_curve_points"], 79)
             self.assertEqual(res["num_bars"], 79)
             self.assertLess(res["max_abs_F_diff"], 1e-3)
             self.assertLess(res["max_abs_E_diff"], 1e-3)

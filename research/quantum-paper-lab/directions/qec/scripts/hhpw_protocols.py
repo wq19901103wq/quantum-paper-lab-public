@@ -216,9 +216,9 @@ def protocol_table():
     bk_c3 = int(round(bk.distill(bk_sums, 1e-5)[1] / 1e-15))
     c4 = code4_prefactor()
     c7 = steane_w3 * 4 + 7
-    c15 = 35
+    c15 = bk_c3
     c16_info = h_code16_prefactors()
-    c16, c20 = c16_info["c16"], c20 if False else c16_info["c20"]
+    c16, c20 = c16_info["c16"], c16_info["c20"]
     c17 = color_w5 * 16 + c7 * 17
     c21 = code21_w5 * 16 + 3 * c7 * 21
     c22 = 4 * code21_w5 * 16 + 4 * code21_w5
@@ -239,7 +239,7 @@ def protocol_table():
     for label, d, nt, nout, c, paper_c in rows:
         # Paper reports prefactors to two significant digits.
         rounded = float(f"{c:.2g}")
-        out.append(dict(protocol=label, d=d, nT_per_out=nt, n_out=nout,
+        out.append(dict(protocol=label, paper_d=d, paper_nT_per_out=nt, paper_n_out=nout,
                         computed_C=c, paper_C=paper_c, rounded_C=rounded,
                         delta=rounded-paper_c, passed=(rounded == paper_c)))
     meta = dict(steane_w3=steane_w3, color_w5=color_w5, code21_w5=code21_w5,
@@ -326,10 +326,11 @@ def run(output, samples=20000, seed=20261219):
         mc_rows.append(dict(protocol="7", theta=theta, epsilon_in=eps,
                             epsilon_out=mean_err, std_error=se, samples=samples,
                             acceptance=float(np.mean(acc)),
-                            leading_term=lead, ratio_to_leading=mean_err/lead))
+                            leading_term=lead, through_fourth=lead + 105 * eps**4, ratio_to_leading=mean_err/lead))
     write_table(output.with_name("monte_carlo.csv"), mc_rows)
-    within_3se = all(abs(r["epsilon_out"]-r["leading_term"]) <=
-                     3*r["std_error"] + 0.15*r["leading_term"] for r in mc_rows[:3])
+    # Diagnostic only. Neither asymptotic expansion is an exact finite-angle prediction.
+    within_3se = all(abs(r["epsilon_out"] - r["through_fourth"]) <= 3 * r["std_error"]
+                     for r in mc_rows)
     result = dict(
         paper_id="arxiv:1703.07847",
         inner_codes=meta,
@@ -337,7 +338,7 @@ def run(output, samples=20000, seed=20261219):
         all_prefactors_match=all(r["passed"] for r in table),
         steane_monte_carlo=mc_rows,
         monte_carlo_consistent=within_3se,
-        paper_reproduced=all(r["passed"] for r in table) and within_3se,
+        paper_reproduced=False,  # resources are transcriptions, code 20 is inferred
     )
     output.write_text(json.dumps(result, indent=2, allow_nan=False)+"\n")
     return result

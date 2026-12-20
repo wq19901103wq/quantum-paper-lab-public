@@ -69,6 +69,10 @@ def w_n_state(n_qubits):
     return v
 
 
+def apply_local_maps(psi, maps):
+    return np.einsum("ai,bj,ck,ijk->abc", maps[0], maps[1], maps[2], psi.reshape(2, 2, 2)).reshape(8)
+
+
 def run(output, plot=False):
     output.parent.mkdir(parents=True, exist_ok=True)
     # 1. 3-tangle & pairwise concurrence of GHZ vs W (Eqs. 1, 2, 35).
@@ -79,6 +83,7 @@ def run(output, plot=False):
     # 2. SLOCC conversion of generic GHZ-class states (Eq. 15) and W-class states (Eq. 26).
     rng = np.random.default_rng(20261220)
     slocc_ok = True
+    slocc_max_error = 0.0
     for _ in range(20):
         # Random GHZ-class state from Eq. (15)
         delta = float(rng.uniform(0.1, math.pi / 4))
@@ -91,14 +96,32 @@ def run(output, plot=False):
         K = 1.0 / (1.0 + 2 * cd * sd * ca * cb * cc * math.cos(ph))
         psi_g = math.sqrt(K) * (cd * state_vec("000") + sd * np.exp(1j * ph)
                                 * np.kron(np.kron([ca, sa], [cb, sb]), [cc, sc]))
-        if abs(three_tangle(psi_g) - (2 * K * cd * sd * sa * sb * sc) ** 2) > 1e-9:
+        # Invert each local pair {|0>, cos(theta)|0>+sin(theta)|1>};
+        # the image is proportional to cd|000>+sd exp(i phi)|111>.
+        maps_g = [np.array([[1.0, -c / s], [0.0, 1.0 / s]], dtype=complex)
+                  for c, s in ((ca, sa), (cb, sb), (cc, sc))]
+        canonical_g = apply_local_maps(psi_g, maps_g)
+        target_g = cd * state_vec("000") + sd * np.exp(1j * ph) * state_vec("111")
+        err_g = float(np.max(np.abs(canonical_g - math.sqrt(K) * target_g)))
+        slocc_max_error = max(slocc_max_error, err_g)
+        if err_g > 1e-9 or abs(three_tangle(psi_g) - (2 * K * cd * sd * sa * sb * sc) ** 2) > 1e-9:
             slocc_ok = False
         # Random W-class state Eq. (26)
         abc = rng.uniform(0.05, 0.3, 3)
         d_w = 1.0 - sum(abc)
         psi_w = (math.sqrt(abc[0]) * state_vec("001") + math.sqrt(abc[1]) * state_vec("010")
                  + math.sqrt(abc[2]) * state_vec("100") + math.sqrt(d_w) * state_vec("000"))
-        if abs(three_tangle(psi_w)) > 1e-9:
+        # A local shear removes |000>; diagonal filters then equalize W amplitudes.
+        maps_w = [np.array([[1.0, -math.sqrt(d_w / abc[2])], [0.0, 1.0]], dtype=complex),
+                  np.eye(2, dtype=complex), np.eye(2, dtype=complex)]
+        sheared_w = apply_local_maps(psi_w, maps_w)
+        scales = [1.0 / math.sqrt(x) for x in reversed(abc)]
+        maps_equal = [np.diag([1.0, scales[i]]) for i in range(3)]
+        canonical_w = apply_local_maps(sheared_w, maps_equal)
+        # The result is sqrt(3)|W>, up to its common normalization.
+        w_error = float(np.max(np.abs(canonical_w / np.linalg.norm(canonical_w) - W)))
+        slocc_max_error = max(slocc_max_error, w_error)
+        if w_error > 1e-9 or abs(three_tangle(psi_w)) > 1e-9:
             slocc_ok = False
 
     # 3. Generalized W_N states Eqs. (43)-(45): C_{kappa mu} = 2/N, average C^2 = 4/N^2.
@@ -116,9 +139,11 @@ def run(output, plot=False):
         wn_rows.append(dict(N=n_q, C_pair=c_pair, expected_2_over_N=2.0 / n_q,
                             avg_C2=avg_c2, expected_4_over_N2=4.0 / (n_q * n_q)))
 
-    passed = (abs(tau_ghz - 1.0) < 1e-12 and abs(tau_w) < 1e-12 and max(c_ghz) < 1e-12
-              and all(abs(c - 2.0 / 3.0) < 1e-12 for c in c_w) and slocc_ok
-              and all(abs(r["C_pair"] - r["expected_2_over_N"]) < 1e-9 for r in wn_rows))
+    ghz_w_core_ok = (abs(tau_ghz - 1.0) < 1e-12 and abs(tau_w) < 1e-12 and max(c_ghz) < 1e-12
+                     and all(abs(c - 2.0 / 3.0) < 1e-12 for c in c_w)
+                     and all(abs(r["C_pair"] - r["expected_2_over_N"]) < 1e-9 for r in wn_rows))
+    passed = (ghz_w_core_ok
+              and slocc_ok)
     metrics = dict(
         paper_reproduced=bool(passed),
         three_tangle_GHZ=tau_ghz,
@@ -127,6 +152,8 @@ def run(output, plot=False):
         pairwise_concurrence_W=c_w,
         average_C2_W=sum(c * c for c in c_w) / 3.0,
         slocc_conversions_ok=bool(slocc_ok),
+        slocc_conversion_max_error=slocc_max_error,
+        ghz_w_invariant_checks_ok=bool(ghz_w_core_ok),
         W_N_scaling=wn_rows,
         note="W state reduced density matrix rho_AB = (2/3)|Psi+><Psi+| + (1/3)|00><00| gives C=2/3 and C^2=4/9.",
     )

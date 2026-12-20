@@ -1,11 +1,11 @@
 # 实验控制与自动优化：逐篇实现状态
 
-302 项运行记录；完整复现 44 篇。共享基线运行不代表论文方法已实现。
+302 项运行记录；完整复现 12 篇。共享基线运行不代表论文方法已实现。
 
 ![实验控制与自动优化的论文任务与评测路径](figures/papers.svg)
 
 由总仓库 scripts/render_catalog.py 生成；修改 catalog/papers.json 后重新生成。
-清单 SHA256：`0c4db7ce47822dd92442e144894e401a282a34b459461c369a36a347fcceffea`
+清单 SHA256：`883b26eae811262b5e4a5c0051df169862b358630084ee9db8d72b3d6970a8a5`
 
 ## Reinforcement learning in cold atom experiments
 
@@ -127,7 +127,7 @@
 
 平台：腔内单个中性原子。材料：正文摘录。收录：参考库。角色：method。
 
-当前状态：**论文复现已核对**。修订图 3a、b 的 86 组条件各跑 1,000 回合，图 3c、d 在 522 个实测回合的重叠窗口上另作离线重算。图 4 的 45 组冻结控制器评估已重放，微分控制器另跑 2,048 个验证回合，两个工况的最终选参与归档一致。初版图 6 的两条标定曲线已从模型重新生成，初态能量和末态温度按原图精度均一致。修订图 4 的微分控制器已从 Sobol 初值跑完八次搜索，24 项参数、八个验证均值与作图记录一致。重新测试所得能量、存活率和高温冷却曲线也与作者作图数据一致。同图的 Kalman 控制器也从头跑完八次搜索，48 个参数和八个验证奖励与作者归档一致。两工况共 2,000 个测试回合的能量、存活率及高温冷却曲线均与原图一致。修订图 4 粒子滤波控制器也已从头运行。两种工况共新跑 180,224 个调参回合。八次搜索的参数、入选编号及验证奖励达到预定标准，能量、存活率和高温冷却曲线与原图一致。 首轮修订图 4 的 SAC 共从头训练并测试 30 个策略。两种工况的 12 项柱值均达标，高温 546 μs 的能量最低者均为大网络。小、大网络的高温曲线各通过 100/100 个时点，仿射策略通过 97/100 个时点，整项为部分复现。高温曲线的起点能量，作者权重复跑为 506.51 μK，重训为 494.48 μK，差 −12.02 μK。枚举全部配对抽法后仍为 97/100 个时点在容限内。散粒噪声和四倍更新预算的 25,000 回合与作者归档一致。新版图 4c 的 12 条摩擦曲线全部达标，764 个点和 48 项汇总值的最大绝对差均为 0。106 点全部达标。按最后一箱计算，达到最终奖励九成需要 2,650 回合，比正文多 400 回合。高温下大网络比普通小网络低 29.030 μK，作者差距为 31.976 μK。三种统计下大网络都排在原六种反馈控制器首位。按作者分项重建的粒子滤波核心为 39,893,504 次，与表相同。计入逐步更新的噪声后，Kalman 为 336 次，比图中估算少 70 次。重训曲线仍有 97/100 点通过。三个超差点都以幸存者构成差异为主，初始时刻共同幸存者的能量差为零，全部幸存者相差 −12.022 μK。 30 份策略的 3,000 个入选验证回合和 30,000 个测试回合均与训练归档相符。修订图 4 的 12 根柱和两条 MLP 曲线达标，仿射仍通过 97/100 点。高温 546 μs 大 MLP 能量最低。 按原预算重训整组高温仿射，修订图 4 的柱值通过 12/12，仿射曲线 100/100 个时点在同时带内，两条 MLP 曲线均为 100/100。高温 546 μs 大 MLP 的幸存者能量最低，作者修订版主要仿真全部达标。 旧模型图 7 从头训练 10,544 个回合，首次达到末箱平均奖励的九成在第 2,750 回合所在箱，较正文约 2,250 回合差 +500，超出 ±50 回合。
+当前状态：**作者工程部分已运行**。部分复现。作者 ad938ca 修订版图 3a、b 共 86,000 回合。图 4 柱值 12/12，三条曲线各 100/100，图 5 标定达标。图 7 按末箱奖励的九成计，本地 2750 对正文约 2250 回合，差 +500，超出 ±50，作者日志为 2650。初版图 4 和表 I 与修订版分列。
 
 运行记录：
 
@@ -148,7 +148,7 @@
 - [Peters 修订图 4d 的控制器运算量](results/peters-operations-20261216/metrics.json)：按作者分项重建的粒子滤波核心为 39,893,504 次，与表相同。计入逐步更新的噪声后，Kalman 为 336 次，比图中估算少 70 次。 限制：运算量为估算，高温仿射曲线仍有三个时点超差。
 - [Peters 图 4c 的幸存者与测试误差](results/peters-survival-20261216/metrics.json)：重训曲线仍有 97/100 点通过。三个超差点都以幸存者构成差异为主，初始时刻共同幸存者的能量差为零，全部幸存者相差 −12.022 μK。 限制：固定入选策略的测试误差不替代原训练种子容限。
 - [Peters 修订图 4 从验证选模到冷却曲线](results/peters-selection-20261219/metrics.json)：30 份策略的 3,000 个入选验证回合和 30,000 个测试回合均与训练归档相符。修订图 4 的 12 根柱和两条 MLP 曲线达标，仿射仍通过 97/100 点。高温 546 μs 大 MLP 能量最低。 限制：仿射在 0、0.0273、1.2285 ms 超差。公开版提供导出权重和原图读数，原训练检查点及逐回合验证日志仅本地核对。作者没有公开完整训练过程，无法定位双方训练首次分歧。
-- [Peters 单原子反馈冷却的全预算仿射重训](results/peters-blocks-20261219/metrics.json)：按原预算重训整组高温仿射，修订图 4 的柱值通过 12/12，仿射曲线 100/100 个时点在同时带内，两条 MLP 曲线均为 100/100。高温 546 μs 大 MLP 的幸存者能量最低，作者修订版主要仿真全部达标。 限制：保留首轮仿射 97/100。结论限定作者 ad938ca 版主要仿真。图 4d 静态运算估计、旧模型图 7 的在线训练样例和早期版本的扫描分别报告。
+- [Peters 单原子反馈冷却的全预算仿射重训](results/peters-blocks-20261219/metrics.json)：作者 ad938ca 修订版图 3a、b 共 86,000 回合。图 4 柱值 12/12，三条曲线各 100/100，图 5 标定达标。 限制：图 7 按末箱奖励的九成计，本地 2750 对正文约 2250 回合，差 +500，超出 ±50，作者日志为 2650。初版图 4 和表 I 与修订版分列。
 - [Peters 图 7 的在线学习速度](results/peters-online-20261219/metrics.json)：旧模型图 7 从头训练 10,544 个回合，首次达到末箱平均奖励的九成在第 2,750 回合所在箱，较正文约 2,250 回合差 +500，超出 ±50 回合。 限制：作者没有锁定 SDE 随机增量，种子 27 不保证逐点重复。末十箱仅用于敏感性对照。旧模型样例独立列出，不能用于替代更正腔噪声后的控制基准。
 
 可复用源码：
@@ -157,9 +157,9 @@
 
 可实现部分：优先使用作者 deep_RL_cavity_feedback_cooling 的模拟反馈、源码与 source data。
 
-缺少的条件：保留首轮仿射 97/100。结论限定作者 ad938ca 版主要仿真。图 4d 静态运算估计、旧模型图 7 的在线训练样例和早期版本的扫描分别报告。
+缺少的条件：图 7 按末箱奖励的九成计，本地 2750 对正文约 2250 回合，差 +500，超出 ±50，作者日志为 2650。初版图 4 和表 I 与修订版分列。
 
-比较方式与限制：按原预算重训整组高温仿射，修订图 4 的柱值通过 12/12，仿射曲线 100/100 个时点在同时带内，两条 MLP 曲线均为 100/100。高温 546 μs 大 MLP 的幸存者能量最低，作者修订版主要仿真全部达标。 保留首轮仿射 97/100。结论限定作者 ad938ca 版主要仿真。图 4d 静态运算估计、旧模型图 7 的在线训练样例和早期版本的扫描分别报告。
+比较方式与限制：作者 ad938ca 修订版图 3a、b 共 86,000 回合。图 4 柱值 12/12，三条曲线各 100/100，图 5 标定达标。图 7 按末箱奖励的九成计，本地 2750 对正文约 2250 回合，差 +500，超出 ±50，作者日志为 2650。初版图 4 和表 I 与修订版分列。
 
 来源与版本：
 
@@ -775,7 +775,7 @@
 
 平台：双模压缩真空、信号路高斯位移和联合零拍。材料：正文摘录。收录：参考库。角色：method。
 
-当前状态：**论文复现已核对**。密集编码及三条基线的 804 个容量值达标，压缩零拍交点 n=1。理想计数交点 1.883485761829，原文约 1.884，差 −0.000514238171。按原协议六项通过五项。正文压缩量 0.7809 回代可得 1.884，本篇接受这一处派生约数，作者舍入顺序未知。
+当前状态：**论文复现已核对**。含推断设置，作者未确认。密集编码及三条基线的 804 个容量值达标，压缩零拍交点 n=1。理想计数交点 1.883485761829，原文约 1.884，差 −0.000514238171。按原协议六项通过五项。正文压缩量 0.7809 回代可得 1.884，本篇接受这一处派生约数，作者舍入顺序未知。
 
 运行记录：
 
@@ -1139,7 +1139,7 @@
 
 运行记录：
 
-- [连续变量多部位纠缠传态网络的保真度曲线与极值能复现吗？](results/multipartite-cv-20261219/metrics.json)：图 1（N 个等压缩态）与图 2（单压缩态）共 12 条曲线、357 个矢量顶点全部吻合，最大绝对差 1.15e-5。r=0 时 F=1/2、无限压缩极限（1 与 1/√2）、最优辅助增益 g^(N) 以及 N=27 出现极值、N=30 极小值跌破 1/2 均复算成立。 限制：无。坐标按 EPS 刻度线标定，差值为 Mathematica EPS 四位小数舍入量级。
+- [连续变量多部位纠缠传态网络的保真度曲线与极值能复现吗？](results/multipartite-cv-20261219/metrics.json)：图 1（N 个等压缩态）与图 2（单压缩态）共 12 条曲线、357 个矢量顶点全部吻合，最大绝对差 1.15e-5。r=0 时 F=1/2、无限压缩极限（1 与 1/√2）、最优辅助增益 g^(N) 以及 N=27 出现极值、N=30 极小值跌破 1/2 均复算成立。 限制：复跑读取随结果保存的 reference.csv。重新提取 357 个矢量点需要原始 EPS 源包。
 
 可复用源码：
 
@@ -1149,7 +1149,7 @@
 
 缺少的条件：无。原文公式、图注和矢量曲线齐全。
 
-比较方式与限制：按式 (fidelity) 与单压缩态公式对照图 1、2 的 357 个矢量顶点，并核对解析极限与极值。详见 directions/control/MULTIPARTITE_CV_COMPARISON.md。
+比较方式与限制：完整复现。图 1、2 共 12 条曲线 357 个矢量顶点最大差 1.15e-5；解析极限、最优增益与 N=27/30 极值结论全部吻合。复跑读取随结果保存的 reference.csv。重新提取 357 个矢量点需要原始 EPS 源包。
 
 来源与版本：
 
@@ -1161,21 +1161,21 @@
 
 平台：一维铁磁海森堡自旋链、单激发量子行走与 DCT/Bessel 解析传播。材料：全文。收录：参考库。角色：method。
 
-当前状态：**论文复现已核对**。完整复现。79 个保真度柱最大绝对差 4.57e-4，320 个纠缠顶点最大绝对差 7.87e-4；N=80 保真度 0.687688（>2/3），纠缠 0.458125；四环 |f|=1。
+当前状态：**参考实现已运行**。部分复现。图 2 的 79 根柱和 79 个纠缠点最大绝对差分别为 0.000457、0.000787。N=80 时保真度 0.687688，高于 2/3。
 
 运行记录：
 
-- [Quantum Communication Through an Unmodulated Spin Chain 的主要定量结果能复现吗？](results/bose-spin-chain-20261219/metrics.json)：79 个保真度柱最大绝对差 4.57e-4，320 个纠缠顶点最大绝对差 7.87e-4；N=80 保真度 0.687688（>2/3），纠缠 0.458125；四环 |f|=1。 限制：仅 MATLAB 整数 EPS 坐标舍入差异；图 3 的 t0 依赖作者离散网格选点，原文式 (line) 贝塞尔级数印刷缺相位因子，单列说明。
+- [Quantum Communication Through an Unmodulated Spin Chain 的主要定量结果能复现吗？](results/bose-spin-chain-20261219/metrics.json)：图 2 的 79 根柱和 79 个纠缠点最大绝对差分别为 0.000457、0.000787。N=80 时保真度 0.687688，高于 2/3。 限制：旧报告将绘图顶点数写成 320 个独立值。图 3 的最优时间尚未逐点对照。
 
 可复用源码：
 
-- [SciPy](https://github.com/scipy/scipy)（可借用工具；许可：BSD-3-Clause）：用 SciPy 线性代数、特殊函数与优化器精确复算解析模型。
+- [SciPy](https://github.com/scipy/scipy)（可借用工具；许可：BSD-3-Clause）：使用 SciPy 与 NumPy。单激发谱演化和图 2 矢量坐标。
 
-可实现部分：复用单激发谱分解、DCT 正交基完备性检验与 MATLAB EPS 矢量柱/曲线提取。
+可实现部分：单激发谱演化和图 2 矢量坐标。
 
-缺少的条件：无。原文公式与主要定量结果齐全。
+缺少的条件：旧报告将绘图顶点数写成 320 个独立值。图 3 的最优时间尚未逐点对照。
 
-比较方式与限制：79 个保真度柱最大绝对差 4.57e-4，320 个纠缠顶点最大绝对差 7.87e-4；N=80 保真度 0.687688（>2/3），纠缠 0.458125；四环 |f|=1。 详见 directions/control/BOSE_SPIN_CHAIN_COMPARISON.md。
+比较方式与限制：旧报告将绘图顶点数写成 320 个独立值。图 3 的最优时间尚未逐点对照。 详见 directions/control/BOSE_SPIN_CHAIN_COMPARISON.md。
 
 来源与版本：
 
@@ -1187,21 +1187,21 @@
 
 平台：连续变量高斯纠缠资源、分束器网络与相干态传态。材料：全文。收录：参考库。角色：method。
 
-当前状态：**论文复现已核对**。完整复现。主图 152 个顶点最大绝对差 2.05e-3，插图 30 个顶点最大绝对差 9.63e-4；最优增益误差 0，E_F 恒等式误差 <=1.71e-13。
+当前状态：**参考实现已运行**。部分复现。真空极限的熵由 1 改为 0。图 1 六条主线最大差 0.00205，插图最优线最大差 0.000963。
 
 运行记录：
 
-- [Equivalence between Entanglement and the Optimal Fidelity of Continuous Variable Teleportation 的主要定量结果能复现吗？](results/adesso-optimal-teleportation-20261219/metrics.json)：主图 152 个顶点最大绝对差 2.05e-3，插图 30 个顶点最大绝对差 9.63e-4；最优增益误差 0，E_F 恒等式误差 <=1.71e-13。 限制：仅 PScript 整数坐标舍入差异；源包 TeX 式 (dopt) 字面渐近行为与式 (fidn) 的极限差异单列说明。
+- [Equivalence between Entanglement and the Optimal Fidelity of Continuous Variable Teleportation 的主要定量结果能复现吗？](results/adesso-optimal-teleportation-20261219/metrics.json)：真空极限的熵由 1 改为 0。图 1 六条主线最大差 0.00205，插图最优线最大差 0.000963。 限制：插图两种非最优资源尚未分别重建，不能用同一条等压缩参照代替。
 
 可复用源码：
 
-- [SciPy](https://github.com/scipy/scipy)（可借用工具；许可：BSD-3-Clause）：用 SciPy 线性代数、特殊函数与优化器精确复算解析模型。
+- [SciPy](https://github.com/scipy/scipy)（可借用工具；许可：BSD-3-Clause）：使用 SciPy 与 NumPy。高斯传态最优增益与熵函数。
 
-可实现部分：复用高斯正交分量传播、PPT 辛本征值公式与 PScript 矢量曲线提取。
+可实现部分：高斯传态最优增益与熵函数。
 
-缺少的条件：无。原文公式与主要定量结果齐全。
+缺少的条件：插图两种非最优资源尚未分别重建，不能用同一条等压缩参照代替。
 
-比较方式与限制：主图 152 个顶点最大绝对差 2.05e-3，插图 30 个顶点最大绝对差 9.63e-4；最优增益误差 0，E_F 恒等式误差 <=1.71e-13。 详见 directions/control/ADESSO_OPTIMAL_TELEPORTATION_COMPARISON.md。
+比较方式与限制：插图两种非最优资源尚未分别重建，不能用同一条等压缩参照代替。 详见 directions/control/ADESSO_OPTIMAL_TELEPORTATION_COMPARISON.md。
 
 来源与版本：
 
@@ -1213,21 +1213,21 @@
 
 平台：囚禁离子双色光场、Lamb-Dicke 相空间闭合轨道与热振动模。材料：全文。收录：参考库。角色：method。
 
-当前状态：**论文复现已核对**。完整复现。图 5(a) 385 点最大绝对差 3.27e-3；图 7 317 点 RMSE 0.0128、峰值 0.92314；表 I 9/9 一致；K=2 理想快门保真度 1.0。
+当前状态：**参考实现已运行**。部分复现。表 I 最大差 1.78×10⁻¹⁵ μs。图 7 峰值 0.923139，对原文 0.92 高 0.003139。
 
 运行记录：
 
-- [Entanglement and quantum computation with ions in thermal motion 的主要定量结果能复现吗？](results/sorensen-molmer-gate-20261219/metrics.json)：图 5(a) 385 点最大绝对差 3.27e-3；图 7 317 点 RMSE 0.0128、峰值 0.92314；表 I 9/9 一致；K=2 理想快门保真度 1.0。 限制：图 5(a) 与图 7 为 gnuplot 整数坐标舍入量级；图 5(b) 强场快门的非 Lamb-Dicke 高阶修正未纳入通过判据。
+- [Entanglement and quantum computation with ions in thermal motion 的主要定量结果能复现吗？](results/sorensen-molmer-gate-20261219/metrics.json)：表 I 最大差 1.78×10⁻¹⁵ μs。图 7 峰值 0.923139，对原文 0.92 高 0.003139。 限制：图 5(a) 的 1537 点和图 7 的 317 点全部保留，最大偏差 5.242 和 81.748 个 EPS 单位，均超过上限 5。
 
 可复用源码：
 
-- [SciPy](https://github.com/scipy/scipy)（可借用工具；许可：BSD-3-Clause）：用 SciPy 线性代数、特殊函数与优化器精确复算解析模型。
+- [SciPy](https://github.com/scipy/scipy)（可借用工具；许可：BSD-3-Clause）：使用 SciPy 与 NumPy。热运动离子门的密度矩阵、表 I 和 EPS 全曲线。
 
-可实现部分：复用相空间闭合轨道解析式、Laguerre 热态平均与 gnuplot EPS 相对坐标折线提取。
+可实现部分：热运动离子门的密度矩阵、表 I 和 EPS 全曲线。
 
-缺少的条件：无。原文公式与主要定量结果齐全。
+缺少的条件：图 5(a) 的 1537 点和图 7 的 317 点全部保留，最大偏差 5.242 和 81.748 个 EPS 单位，均超过上限 5。
 
-比较方式与限制：图 5(a) 385 点最大绝对差 3.27e-3；图 7 317 点 RMSE 0.0128、峰值 0.92314；表 I 9/9 一致；K=2 理想快门保真度 1.0。 详见 directions/control/SORENSEN_MOLMER_GATE_COMPARISON.md。
+比较方式与限制：图 5(a) 的 1537 点和图 7 的 317 点全部保留，最大偏差 5.242 和 81.748 个 EPS 单位，均超过上限 5。 详见 directions/control/SORENSEN_MOLMER_GATE_COMPARISON.md。
 
 来源与版本：
 
@@ -1239,21 +1239,21 @@
 
 平台：XX 自旋网络、超立方体笛卡尔积、工程化耦合链与海森堡局域磁场补偿。材料：全文。收录：参考库。角色：method。
 
-当前状态：**论文复现已核对**。完整复现。均匀链 N=4..12 最大概率均严格小于 1（N=4 为 0.999915）；超立方体 d=1..6、工程化链 N=2..40、列投影与海森堡等价误差均 <1e-11。
+当前状态：**论文复现已核对**。完整复现。普通超立方体、三顶点路径的笛卡尔积和工程链均达到单位传输概率。路径积直接演化与解析值最大差 6.67×10⁻¹⁶。
 
 运行记录：
 
-- [Perfect state transfer in quantum spin networks 的主要定量结果能复现吗？](results/christandl-perfect-transfer-20261219/metrics.json)：均匀链 N=4..12 最大概率均严格小于 1（N=4 为 0.999915）；超立方体 d=1..6、工程化链 N=2..40、列投影与海森堡等价误差均 <1e-11。 限制：无；原文仅有 LaTeX 示意图，无外部数据曲线，全部定量结论均经矩阵演化核对。
+- [Perfect state transfer in quantum spin networks 的主要定量结果能复现吗？](results/christandl-perfect-transfer-20261219/metrics.json)：普通超立方体、三顶点路径的笛卡尔积和工程链均达到单位传输概率。路径积直接演化与解析值最大差 6.67×10⁻¹⁶。 限制：均匀链有限时间扫描只检验选定时窗。任意时刻能否完美传输沿用原文谱条件，未由采样推断。
 
 可复用源码：
 
-- [SciPy](https://github.com/scipy/scipy)（可借用工具；许可：BSD-3-Clause）：用 SciPy 线性代数、特殊函数与优化器精确复算解析模型。
+- [SciPy](https://github.com/scipy/scipy)（可借用工具；许可：BSD-3-Clause）：使用 SciPy 与 NumPy。单激发邻接矩阵演化与解析传输幅度。
 
-可实现部分：复用单激发邻接矩阵谱分解、笛卡尔积与列投影构造。
+可实现部分：单激发邻接矩阵演化与解析传输幅度。
 
-缺少的条件：无。原文公式与主要定量结果齐全。
+缺少的条件：均匀链有限时间扫描只检验选定时窗。任意时刻能否完美传输沿用原文谱条件，未由采样推断。
 
-比较方式与限制：均匀链 N=4..12 最大概率均严格小于 1（N=4 为 0.999915）；超立方体 d=1..6、工程化链 N=2..40、列投影与海森堡等价误差均 <1e-11。 详见 directions/control/CHRISTANDL_PERFECT_TRANSFER_COMPARISON.md。
+比较方式与限制：均匀链有限时间扫描只检验选定时窗。任意时刻能否完美传输沿用原文谱条件，未由采样推断。 详见 directions/control/CHRISTANDL_PERFECT_TRANSFER_COMPARISON.md。
 
 来源与版本：
 
@@ -1265,21 +1265,21 @@
 
 平台：非高斯压缩数态、光子增/减压缩态与压缩 Bell 型资源的特征函数传态。材料：全文。收录：参考库。角色：method。
 
-当前状态：**论文复现已核对**。完整复现。r=1 时光子减态在相干/压缩/Fock 输入下均最优；式 (25)/(26) 角度差 <=1.7e-6；Fock 态 r<=0.5 最大提升 53.70%。
+当前状态：**参考实现已运行**。部分复现。已比较四种输入和四种资源。低压缩区单光子输入的相对增益最高 53.71%，超过原文 50%。
 
 运行记录：
 
-- [Continuous variable quantum teleportation with non-Gaussian resources 的主要定量结果能复现吗？](results/dellanno-nongaussian-teleportation-20261220/metrics.json)：r=1 时光子减态在相干/压缩/Fock 输入下均最优；式 (25)/(26) 角度差 <=1.7e-6；Fock 态 r<=0.5 最大提升 53.70%。 限制：仅理想纯态与无损协议（与原文一致）；式 (14)–(15) 交叉项的 phi=pi 符号约定在报告中说明。
+- [Continuous variable quantum teleportation with non-Gaussian resources 的主要定量结果能复现吗？](results/dellanno-nongaussian-teleportation-20261220/metrics.json)：已比较四种输入和四种资源。低压缩区单光子输入的相对增益最高 53.71%，超过原文 50%。 限制：缺图 9–11 的纠缠熵、非高斯度和压缩真空重叠，不能从保真度排序推断三者。
 
 可复用源码：
 
-- [SciPy](https://github.com/scipy/scipy)（可借用工具；许可：BSD-3-Clause）：用 SciPy 积分、特殊函数与线性代数精确复算解析模型。
+- [SciPy](https://github.com/scipy/scipy)（可借用工具；许可：BSD-3-Clause）：使用 SciPy 与 NumPy。非高斯资源特征函数积分与角度优化。
 
-可实现部分：复用特征函数 BK 传态积分、解析高斯积分与数值角度最大化交叉验证。
+可实现部分：非高斯资源特征函数积分与角度优化。
 
-缺少的条件：无。原文公式与主要定量结果齐全。
+缺少的条件：缺图 9–11 的纠缠熵、非高斯度和压缩真空重叠，不能从保真度排序推断三者。
 
-比较方式与限制：r=1 时光子减态在相干/压缩/Fock 输入下均最优；式 (25)/(26) 角度差 <=1.7e-6；Fock 态 r<=0.5 最大提升 53.70%。 详见 directions/control/DELLANNO_NONGAUSSIAN_TELEPORTATION_COMPARISON.md。
+比较方式与限制：缺图 9–11 的纠缠熵、非高斯度和压缩真空重叠，不能从保真度排序推断三者。 详见 directions/control/DELLANNO_NONGAUSSIAN_TELEPORTATION_COMPARISON.md。
 
 来源与版本：
 
@@ -1291,21 +1291,21 @@
 
 平台：耦合纳米机械谐振子链、非绝热耦合开关与对数负性。材料：全文。收录：参考库。角色：method。
 
-当前状态：**论文复现已核对**。完整复现。N=8 开链首峰 0.1747/0.3120/0.4244；t'=0.5 仅降 2.2%，t'=24 趋近基态端点纠缠 0.08853；双振子直接耦合最大 0.75537。
+当前状态：**参考实现已运行**。部分复现。修正模序后，c=0.1 开链在 t≤6 的峰由 0.174695 降至数值零，延至 t=50 得 0.071377。双振子直接耦合峰 1.09861，超过 0.6，使用自然对数。
 
 运行记录：
 
-- [Towards Quantum Entanglement in Nanoelectromechanical Devices 的主要定量结果能复现吗？](results/eisert-nems-entanglement-20261220/metrics.json)：N=8 开链首峰 0.1747/0.3120/0.4244；t'=0.5 仅降 2.2%，t'=24 趋近基态端点纠缠 0.08853；双振子直接耦合最大 0.75537。 限制：图 3 热浴离散截断参数 M、Lambda 未在原文给出，未纳入达标范围；弹簧模型基态次近邻非零，单列说明。
+- [Towards Quantum Entanglement in Nanoelectromechanical Devices 的主要定量结果能复现吗？](results/eisert-nems-entanglement-20261220/metrics.json)：修正模序后，c=0.1 开链在 t≤6 的峰由 0.174695 降至数值零，延至 t=50 得 0.071377。双振子直接耦合峰 1.09861，超过 0.6，使用自然对数。 限制：弹簧耦合是另一模型，峰 0.39419。缺图 3 的有限温度和品质因数。
 
 可复用源码：
 
-- [SciPy](https://github.com/scipy/scipy)（可借用工具；许可：BSD-3-Clause）：用 SciPy 积分、特殊函数与线性代数精确复算解析模型。
+- [SciPy](https://github.com/scipy/scipy)（可借用工具；许可：BSD-3-Clause）：沿用项目科学计算环境，以 NumPy 实现。振子链协方差演化与部分转置。
 
-可实现部分：复用二次型哈密顿量精确传播子、PPT 辛本征值对数负性与中点法时变开关。
+可实现部分：振子链协方差演化与部分转置。
 
-缺少的条件：无。原文公式与主要定量结果齐全。
+缺少的条件：弹簧耦合是另一模型，峰 0.39419。缺图 3 的有限温度和品质因数。
 
-比较方式与限制：N=8 开链首峰 0.1747/0.3120/0.4244；t'=0.5 仅降 2.2%，t'=24 趋近基态端点纠缠 0.08853；双振子直接耦合最大 0.75537。 详见 directions/control/EISERT_NEMS_ENTANGLEMENT_COMPARISON.md。
+比较方式与限制：弹簧耦合是另一模型，峰 0.39419。缺图 3 的有限温度和品质因数。 详见 directions/control/EISERT_NEMS_ENTANGLEMENT_COMPARISON.md。
 
 来源与版本：
 
@@ -1317,21 +1317,21 @@
 
 平台：连续变量 Schmidt 核、高斯部分关联态与双模猫态纠缠交换。材料：全文。收录：参考库。角色：method。
 
-当前状态：**论文复现已核对**。完整复现。高斯核纠缠与闭式差 <=8.6e-4，迹差 -2.5e-4；|A0|^2=0.3 猫态 d>=1.5 交换后由 0.8813 升至 1.0000 ebit。
+当前状态：**参考实现已运行**。部分复现。μ=a=b=0、d=1 时纠缠从 0.837251 降至 0.799569，差 −0.037682。d=1.5 时才在该组样点中看到正增益。
 
 运行记录：
 
-- [Entanglement quantification and purification in continuous variable systems 的主要定量结果能复现吗？](results/parker-cv-entanglement-20261220/metrics.json)：高斯核纠缠与闭式差 <=8.6e-4，迹差 -2.5e-4；|A0|^2=0.3 猫态 d>=1.5 交换后由 0.8813 升至 1.0000 ebit。 限制：正文 A0=sqrt(0.5),d=1 的约数 0.881 与精确二维网格 0.9484 有差异；式 (45) 的 +2d^2 符号按式 (47) 的 exp(-2d^2) 处理并单列。
+- [Entanglement quantification and purification in continuous variable systems 的主要定量结果能复现吗？](results/parker-cv-entanglement-20261220/metrics.json)：μ=a=b=0、d=1 时纠缠从 0.837251 降至 0.799569，差 −0.037682。d=1.5 时才在该组样点中看到正增益。 限制：固定分支扫描 d 没有覆盖图 4、5 在 d=1、μ=0 和 0.5 时的 a、b 曲面。
 
 可复用源码：
 
-- [SciPy](https://github.com/scipy/scipy)（可借用工具；许可：BSD-3-Clause）：用 SciPy 积分、特殊函数与线性代数精确复算解析模型。
+- [SciPy](https://github.com/scipy/scipy)（可借用工具；许可：BSD-3-Clause）：沿用项目科学计算环境，以 NumPy 实现。连续变量积分核与猫态交换分支。
 
-可实现部分：复用积分核离散对角化、二元熵渐近检验与猫态交换波函数构造。
+可实现部分：连续变量积分核与猫态交换分支。
 
-缺少的条件：无。原文公式与主要定量结果齐全。
+缺少的条件：固定分支扫描 d 没有覆盖图 4、5 在 d=1、μ=0 和 0.5 时的 a、b 曲面。
 
-比较方式与限制：高斯核纠缠与闭式差 <=8.6e-4，迹差 -2.5e-4；|A0|^2=0.3 猫态 d>=1.5 交换后由 0.8813 升至 1.0000 ebit。 详见 directions/control/PARKER_CV_ENTANGLEMENT_COMPARISON.md。
+比较方式与限制：固定分支扫描 d 没有覆盖图 4、5 在 d=1、μ=0 和 0.5 时的 a、b 曲面。 详见 directions/control/PARKER_CV_ENTANGLEMENT_COMPARISON.md。
 
 来源与版本：
 
@@ -1343,21 +1343,21 @@
 
 平台：双模压缩真空、高透射分束器与 ON/OFF 非结论性光子减除（IPS）。材料：全文。收录：参考库。角色：method。
 
-当前状态：**论文复现已核对**。完整复现。式 (21) Fock 级数与式 (22) 闭式最大差 <1e-8（x<=0.5 时 <1e-11）；tau_eff=0.5 时全程低于 TWB；tau_eff=0.8/0.9 时改进阈值 x_th=0.566992/0.708055，2/3 安全窗口 x_{2/3}=0.242679/0.207558 均非空且满足 x_th>1/3。
+当前状态：**参考实现已运行**。部分复现。截断到 48 阶，式 (21) 与 (22) 误差不超过 3.6×10⁻¹⁵。图 5 的阈值次序通过，缺失交点用空值表示。
 
 运行记录：
 
-- [Teleportation improvement by inconclusive photon subtraction 的主要定量结果能复现吗？](results/olivares-ips-teleportation-20261220/metrics.json)：完整复现。式 (21) Fock 级数与式 (22) 闭式最大差 <1e-8（x<=0.5 时 <1e-11）；tau_eff=0.5 时全程低于 TWB；tau_eff=0.8/0.9 时改进阈值 x_th=0.566992/0.708055，2/3 安全窗口 x_{2/3}=0.242679/0.207558 均非空且满足 x_th>1/3。 限制：仅理想纯态初始 TWB 与相干态输入（与原文一致）；Fock 级数在 n_max=22 截断，大 x 处采用闭式解。
+- [Teleportation improvement by inconclusive photon subtraction 的主要定量结果能复现吗？](results/olivares-ips-teleportation-20261220/metrics.json)：截断到 48 阶，式 (21) 与 (22) 误差不超过 3.6×10⁻¹⁵。图 5 的阈值次序通过，缺失交点用空值表示。 限制：图 4 仍缺原曲线的逐点比较。
 
 可复用源码：
 
-- [SciPy](https://github.com/scipy/scipy)（可借用工具；许可：BSD-3-Clause）：用 SciPy 积分、求根与稀疏/稠密线性代数精确复算解析模型。
+- [SciPy](https://github.com/scipy/scipy)（可借用工具；许可：BSD-3-Clause）：使用 SciPy 与 NumPy。IPS 光子数级数、闭式和阈值。
 
-可实现部分：复用特征函数传态积分、Markov 链基本矩阵与辛本征值部分转置判据。
+可实现部分：IPS 光子数级数、闭式和阈值。
 
-缺少的条件：无。原文公式与主要定量结果齐全。
+缺少的条件：图 4 仍缺原曲线的逐点比较。
 
-比较方式与限制：式 (21) 级数与式 (22) 闭式差 <=2.4e-9；tau_eff=0.8/0.9 时 x_th=0.566992/0.708055，x_{2/3}=0.242679/0.207558。 详见 directions/control/OLIVARES_IPS_TELEPORTATION_COMPARISON.md。
+比较方式与限制：图 4 仍缺原曲线的逐点比较。 详见 directions/control/OLIVARES_IPS_TELEPORTATION_COMPARISON.md。
 
 来源与版本：
 
@@ -1369,21 +1369,21 @@
 
 平台：条件光子减除/增加双模压缩真空、Hofmann 转移算符与数差-相位和传态。材料：全文。收录：参考库。角色：method。
 
-当前状态：**论文复现已核对**。完整复现。lambda=0.8 时标准/光子减除相干态保真度为 0.900000/0.924585（原文 0.9000/0.9246）；最大相对提升 15.28% 位于 lambda=0.372026；lambda_ps(2/3)=0.181580 形成非空量子窗口；条件资源冯·诺依曼熵全程更高；数差-相位和协议在中等压缩下条件资源优于标准资源，高压缩或大 k 时标准资源反超，与图 7-8 一致。
+当前状态：**参考实现已运行**。部分复现。按原文第 16 页最大化绝对差，λ=0.372026，两保真度为 0.790866、0.686013，差 0.104853，提升 15.28%。另以相对提升为目标，峰值 15.57% 出现在 λ=0.322185。
 
 运行记录：
 
-- [Teleportation improvement by conditional measurements on the two-mode squeezed vacuum 的主要定量结果能复现吗？](results/cochrane-conditional-epr-20261220/metrics.json)：完整复现。lambda=0.8 时标准/光子减除相干态保真度为 0.900000/0.924585（原文 0.9000/0.9246）；最大相对提升 15.28% 位于 lambda=0.372026；lambda_ps(2/3)=0.181580 形成非空量子窗口；条件资源冯·诺依曼熵全程更高；数差-相位和协议在中等压缩下条件资源优于标准资源，高压缩或大 k 时标准资源反超，与图 7-8 一致。 限制：仅理想无损条件资源与相干态输入（与原文一致）；平均保真度用 64x64 Gauss-Hermite 特征函数积分求值，未直接数值积分式 (16)-(17) 的含相位表达。
+- [Teleportation improvement by conditional measurements on the two-mode squeezed vacuum 的主要定量结果能复现吗？](results/cochrane-conditional-epr-20261220/metrics.json)：按原文第 16 页最大化绝对差，λ=0.372026，两保真度为 0.790866、0.686013，差 0.104853，提升 15.28%。另以相对提升为目标，峰值 15.57% 出现在 λ=0.322185。 限制：两种最优点不能互换。图 4、5 的扫描尚未对齐。
 
 可复用源码：
 
-- [SciPy](https://github.com/scipy/scipy)（可借用工具；许可：BSD-3-Clause）：用 SciPy 积分、求根与稀疏/稠密线性代数精确复算解析模型。
+- [SciPy](https://github.com/scipy/scipy)（可借用工具；许可：BSD-3-Clause）：使用 SciPy 与 NumPy。条件 EPR 传态的保真度、熵及相位分布。
 
-可实现部分：复用特征函数传态积分、Markov 链基本矩阵与辛本征值部分转置判据。
+可实现部分：条件 EPR 传态的保真度、熵及相位分布。
 
-缺少的条件：无。原文公式与主要定量结果齐全。
+缺少的条件：两种最优点不能互换。图 4、5 的扫描尚未对齐。
 
-比较方式与限制：lambda=0.8 相干态保真度 0.900000/0.924585（原文 0.9000/0.9246）；最大提升 15.28% 位于 lambda=0.3720；lambda_ps(2/3)=0.181580。 详见 directions/control/COCHRANE_CONDITIONAL_EPR_COMPARISON.md。
+比较方式与限制：两种最优点不能互换。图 4、5 的扫描尚未对齐。 详见 directions/control/COCHRANE_CONDITIONAL_EPR_COMPARISON.md。
 
 来源与版本：
 
@@ -1395,21 +1395,21 @@
 
 平台：总激发数 QND 投影、热损耗双侧符合与级联腔交叉 Kerr 测量。材料：全文。收录：参考库。角色：method。
 
-当前状态：**论文复现已核对**。完整复现。r=1 时 m=2,4,8,16 的纠缠增加概率为 0.203507/0.896714/0.999032/0.999999，每对蒸馏效率单调上升至 2.032369 ebits；双侧损耗符合使总产率下降而条件纠缠不变；式 (9) 时间窗为 2.4868 ns < T < 28.8095 ns，原文 8 ns 位于窗内。
+当前状态：**论文复现已核对**。完整复现。m 模投影子空间维数为 C(j+m−1,j)。m=16 时每对 2.03237 ebits，初始 2.33691。式 (9) 给出 2.487 至 28.809 ns，原文 8 ns 在窗内。
 
 运行记录：
 
-- [Entanglement purification of Gaussian continuous variable quantum states 的主要定量结果能复现吗？](results/duan-gaussian-purification-20261220/metrics.json)：完整复现。r=1 时 m=2,4,8,16 的纠缠增加概率为 0.203507/0.896714/0.999032/0.999999，每对蒸馏效率单调上升至 2.032369 ebits；双侧损耗符合使总产率下降而条件纠缠不变；式 (9) 时间窗为 2.4868 ns < T < 28.8095 ns，原文 8 ns 位于窗内。 限制：纯态与损耗部分按原文理想投影模型求和；未对级联腔主方程做含全部缺陷的随机主方程数值积分，仅按式 (8)-(9) 核对时间窗。
+- [Entanglement purification of Gaussian continuous variable quantum states 的主要定量结果能复现吗？](results/duan-gaussian-purification-20261220/metrics.json)：m 模投影子空间维数为 C(j+m−1,j)。m=16 时每对 2.03237 ebits，初始 2.33691。式 (9) 给出 2.487 至 28.809 ns，原文 8 ns 在窗内。 限制：固定 j 的条件纠缠保持不变，损耗降低选中概率和总产率。有限 m 不等于渐近极限。
 
 可复用源码：
 
-- [SciPy](https://github.com/scipy/scipy)（可借用工具；许可：BSD-3-Clause）：用 SciPy 积分、求根与稀疏/稠密线性代数精确复算解析模型。
+- [SciPy](https://github.com/scipy/scipy)（可借用工具；许可：BSD-3-Clause）：沿用项目科学计算环境，以 NumPy 实现。总光子数投影、损耗下的产率与 QND 时间窗。
 
-可实现部分：复用特征函数传态积分、Markov 链基本矩阵与辛本征值部分转置判据。
+可实现部分：总光子数投影、损耗下的产率与 QND 时间窗。
 
-缺少的条件：无。原文公式与主要定量结果齐全。
+缺少的条件：固定 j 的条件纠缠保持不变，损耗降低选中概率和总产率。有限 m 不等于渐近极限。
 
-比较方式与限制：r=1 时 m=16 纠缠增加概率 0.999999、每对效率 2.032369 ebits；QND 时间窗 2.4868 ns < T < 28.8095 ns，原文 8 ns 位于窗内。 详见 directions/control/DUAN_GAUSSIAN_PURIFICATION_COMPARISON.md。
+比较方式与限制：固定 j 的条件纠缠保持不变，损耗降低选中概率和总产率。有限 m 不等于渐近极限。 详见 directions/control/DUAN_GAUSSIAN_PURIFICATION_COMPARISON.md。
 
 来源与版本：
 
@@ -1421,21 +1421,21 @@
 
 平台：XX 自旋网络、两链/一链超立方体、均匀链无理数判据与工程化耦合链。材料：全文。收录：参考库。角色：method。
 
-当前状态：**论文复现已核对**。完整复现。d=1..4 时 P_3^{xd} 量子完美传态概率均为 1（矩阵演化 d=4 误差 <1e-12），经典闭式 4/14/40/114 与 Markov 链基本矩阵精确解 d=1..3 的 4/18/55.285714 一致；N_C=2..20 工程化链传输概率均为 1（误差 <1e-12）；N=4..20 的 cos(2 theta)/cos(theta) 均为无理数。
+当前状态：**论文复现已核对**。完整复现。量子传输时间 π/√2，概率与 1 相差小于 10⁻¹¹。d=2、3、4 的经典精确值 18、55.285714、155.657143，与缩并链差小于 10⁻⁹。
 
 运行记录：
 
-- [Perfect Transfer of Arbitrary States in Quantum Spin Networks 的主要定量结果能复现吗？](results/christandl-arbitrary-transfer-20261220/metrics.json)：完整复现。d=1..4 时 P_3^{xd} 量子完美传态概率均为 1（矩阵演化 d=4 误差 <1e-12），经典闭式 4/14/40/114 与 Markov 链基本矩阵精确解 d=1..3 的 4/18/55.285714 一致；N_C=2..20 工程化链传输概率均为 1（误差 <1e-12）；N=4..20 的 cos(2 theta)/cos(theta) 均为无理数。 限制：只要求仿真复现，未搭建自旋网络硬件；单激发子空间矩阵演化等价于任意二能级输入态传输（全局相位可由局域相位门修正）。
+- [Perfect Transfer of Arbitrary States in Quantum Spin Networks 的主要定量结果能复现吗？](results/christandl-arbitrary-transfer-20261220/metrics.json)：量子传输时间 π/√2，概率与 1 相差小于 10⁻¹¹。d=2、3、4 的经典精确值 18、55.285714、155.657143，与缩并链差小于 10⁻⁹。 限制：式 (52) 是渐近估计，相应值 14、40、114，差 4、15.285714、41.657143。均匀链限制沿用原文谱论证，有限分母逼近仅作示例。
 
 可复用源码：
 
-- [SciPy](https://github.com/scipy/scipy)（可借用工具；许可：BSD-3-Clause）：用 SciPy 积分、求根与稀疏/稠密线性代数精确复算解析模型。
+- [SciPy](https://github.com/scipy/scipy)（可借用工具；许可：BSD-3-Clause）：使用 SciPy 与 NumPy。路径积量子演化、经典到达时间和工程链。
 
-可实现部分：复用特征函数传态积分、Markov 链基本矩阵与辛本征值部分转置判据。
+可实现部分：路径积量子演化、经典到达时间和工程链。
 
-缺少的条件：无。原文公式与主要定量结果齐全。
+缺少的条件：式 (52) 是渐近估计，相应值 14、40、114，差 4、15.285714、41.657143。均匀链限制沿用原文谱论证，有限分母逼近仅作示例。
 
-比较方式与限制：P_3^{xd} 在 pi/sqrt2 完美传态；经典闭式 4/14/40/114 与 Markov 精确解一致；N_C=2..20 工程化链传输概率均为 1。 详见 directions/control/CHRISTANDL_ARBITRARY_TRANSFER_COMPARISON.md。
+比较方式与限制：式 (52) 是渐近估计，相应值 14、40、114，差 4、15.285714、41.657143。均匀链限制沿用原文谱论证，有限分母逼近仅作示例。 详见 directions/control/CHRISTANDL_ARBITRARY_TRANSFER_COMPARISON.md。
 
 来源与版本：
 
@@ -1447,21 +1447,21 @@
 
 平台：EPR 总方差判据、高斯标准形与热损耗双模压缩真空。材料：全文。收录：参考库。角色：method。
 
-当前状态：**论文复现已核对**。完整复现。r=1 热损耗 TMSV 在 n_bar=0, 0.1, 1, 5 下 DGCZ 判据与 PPT 判据在全部 24 个采样时刻一致，123 组不对称参数点全符；n_bar=0.1 时 t_crit=16.720978（eta*t_crit=0.836049）；大 n_bar 渐近比值 0.997845；300 组合成分离高斯态全部满足方差下界。
+当前状态：**论文复现已核对**。完整复现。对称热损耗临界时间和部分转置判据一致。另算 123 个非对称损耗点，按两端局域方差选取权重，判定一致。高温近似与精确值之比 0.997845，距 1 为 0.002155。
 
 运行记录：
 
-- [Inseparability criterion for continuous variable systems 的主要定量结果能复现吗？](results/duan-giedke-inseparability-20261220/metrics.json)：完整复现。r=1 热损耗 TMSV 在 n_bar=0, 0.1, 1, 5 下 DGCZ 判据与 PPT 判据在全部 24 个采样时刻一致，123 组不对称参数点全符；n_bar=0.1 时 t_crit=16.720978（eta*t_crit=0.836049）；大 n_bar 渐近比值 0.997845；300 组合成分离高斯态全部满足方差下界。 限制：采用 [x,p]=i（真空方差 1/2）单位制；标准形 II 的一般求解未单独实现，用对称标准形 I 的 a0=1 与 PPT 等价性覆盖原文损耗示例。
+- [Inseparability criterion for continuous variable systems 的主要定量结果能复现吗？](results/duan-giedke-inseparability-20261220/metrics.json)：对称热损耗临界时间和部分转置判据一致。另算 123 个非对称损耗点，按两端局域方差选取权重，判定一致。高温近似与精确值之比 0.997845，距 1 为 0.002155。 限制：非对称样例用于检验推广范围，有限采样不能证明一般定理。
 
 可复用源码：
 
-- [SciPy](https://github.com/scipy/scipy)（可借用工具；许可：BSD-3-Clause）：用 SciPy 积分、求根与稀疏/稠密线性代数精确复算解析模型。
+- [SciPy](https://github.com/scipy/scipy)（可借用工具；许可：BSD-3-Clause）：沿用项目科学计算环境，以 NumPy 实现。双模可分下界、热损耗与 PPT 判据。
 
-可实现部分：复用特征函数传态积分、Markov 链基本矩阵与辛本征值部分转置判据。
+可实现部分：双模可分下界、热损耗与 PPT 判据。
 
-缺少的条件：无。原文公式与主要定量结果齐全。
+缺少的条件：非对称样例用于检验推广范围，有限采样不能证明一般定理。
 
-比较方式与限制：DGCZ 与 PPT 在 123 组参数点判定一致；n_bar=0.1 时 t_crit=16.720978；大 n_bar 渐近比值 0.997845。 详见 directions/control/DUAN_GIEDKE_INSEPARABILITY_COMPARISON.md。
+比较方式与限制：非对称样例用于检验推广范围，有限采样不能证明一般定理。 详见 directions/control/DUAN_GIEDKE_INSEPARABILITY_COMPARISON.md。
 
 来源与版本：
 
@@ -1473,21 +1473,21 @@
 
 平台：双模压缩真空经两臂低反射分束器与光子数符合测量制备光子减除资源；Fock 基 Hofmann 转移算符与位置-动量正交分量表示。。材料：全文。收录：参考库。角色：method。
 
-当前状态：**论文复现已核对**。完整复现。奇猫 alpha=1.5i、q=0.8178 时 TWB 保真度 0.648875（原文 0.6463，差 +0.0026），r=0.15 单光子减除保真度 0.743941（原文 0.7444，差 -0.0005）；CM 概率 0.39079%（原文 0.39%）；条纹可见度 27.28% 与 47.62%（原文 26.6% 与 48.2%）；单光子减除纠缠增量 1.2098 ebits。
+当前状态：**参考实现已运行**。部分复现。图 2 单光子减除增益最高 1.20979 bit。奇猫输入的两种保真度 0.648875、0.743941，对原文 0.6463、0.7444 差 +0.002575、−0.000459。
 
 运行记录：
 
-- [Improvement on teleportation of continuous variables by photon subtraction via conditional measurement 的主要定量结果能复现吗？](results/opatrny-photon-subtraction-20261220/metrics.json)：完整复现。奇猫 alpha=1.5i、q=0.8178 时 TWB 保真度 0.648875（原文 0.6463，差 +0.0026），r=0.15 单光子减除保真度 0.743941（原文 0.7444，差 -0.0005）；CM 概率 0.39079%（原文 0.39%）；条纹可见度 27.28% 与 47.62%（原文 26.6% 与 48.2%）；单光子减除纠缠增量 1.2098 ebits。 限制：仅理想无损纯态与奇猫输入；Fock 截断 n_max=32、beta 网格 101x101（[-8.5,8.5]^2），与原文 1999 年数值积分精度在 0.3% 内一致。
+- [Improvement on teleportation of continuous variables by photon subtraction via conditional measurement 的主要定量结果能复现吗？](results/opatrny-photon-subtraction-20261220/metrics.json)：图 2 单光子减除增益最高 1.20979 bit。奇猫输入的两种保真度 0.648875、0.743941，对原文 0.6463、0.7444 差 +0.002575、−0.000459。 限制：原精度下保真度未过，条纹可见度 0.27279、0.47625 对原文 0.266、0.482 也有偏差。
 
 可复用源码：
 
-- [SciPy](https://github.com/scipy/scipy)（可借用工具；许可：BSD-3-Clause）：用 SciPy 积分、矩阵对角化、优化器与特殊函数精确复算解析模型。
+- [SciPy](https://github.com/scipy/scipy)（可借用工具；许可：BSD-3-Clause）：使用 SciPy 与 NumPy。有限反射率减光子与 Fock 空间传态。
 
-可实现部分：复用精确矩阵对角化、辛谱/PT 判据、Fock 转移算符与 GF(2) 同调枚举。
+可实现部分：有限反射率减光子与 Fock 空间传态。
 
-缺少的条件：无。原文公式与主要定量结果齐全。
+缺少的条件：原精度下保真度未过，条纹可见度 0.27279、0.47625 对原文 0.266、0.482 也有偏差。
 
-比较方式与限制：F_twb=0.648875（原文 0.6463），F_ps=0.743941（原文 0.7444），CM 概率 0.3908%，可见度 27.28%/47.62%。 详见 directions/control/OPATRNY_PHOTON_SUBTRACTION_COMPARISON.md。
+比较方式与限制：原精度下保真度未过，条纹可见度 0.27279、0.47625 对原文 0.266、0.482 也有偏差。 详见 directions/control/OPATRNY_PHOTON_SUBTRACTION_COMPARISON.md。
 
 来源与版本：
 
@@ -1499,21 +1499,21 @@
 
 平台：双模高斯态协方差矩阵（真空=1），纯高斯态分解 $\gamma_p = X \oplus X^{-1}$ 满足 $C_p^{-1} \le X \le C_q$；对称态最优纯态与 PT 最小辛本征值重合。。材料：全文。收录：参考库。角色：method。
 
-当前状态：**论文复现已核对**。完整复现。60 组随机对称物理态闭式与 rim 优化最大差 3.1e-15；tau=0 非对称始终 >= 对称；tau=1 交叉点 ell=0.1 后对称占优；ell=0.2/0.5/1.0 时 r=4 到 r=8 的相对增益仅 0.0999%/0.0684%/0.0594%。
+当前状态：**参考实现已运行**。部分复现。修正熵换算后，图 2 原点由 5.2136 改为 2.336909 ebits，与 Fock 概率谱差 4.45×10⁻¹⁶。对称态闭式与优化最大差 6.67×10⁻¹⁵。
 
 运行记录：
 
-- [Gaussian Entanglement of Formation 的主要定量结果能复现吗？](results/wolf-gaussian-eof-20261220/metrics.json)：完整复现。60 组随机对称物理态闭式与 rim 优化最大差 3.1e-15；tau=0 非对称始终 >= 对称；tau=1 交叉点 ell=0.1 后对称占优；ell=0.2/0.5/1.0 时 r=4 到 r=8 的相对增益仅 0.0999%/0.0684%/0.0594%。 限制：预印本式 (32) 的符号约定仅对纯态成立，混合态按自洽的 PT 最小辛本征值公式计算并单列说明；图 2–4 为理论曲线无印数表。
+- [Gaussian Entanglement of Formation 的主要定量结果能复现吗？](results/wolf-gaussian-eof-20261220/metrics.json)：修正熵换算后，图 2 原点由 5.2136 改为 2.336909 ebits，与 Fock 概率谱差 4.45×10⁻¹⁶。对称态闭式与优化最大差 6.67×10⁻¹⁵。 限制：可加性只对纯态做了独立检查。图 2–4 尚缺完整的原曲线比较。
 
 可复用源码：
 
-- [SciPy](https://github.com/scipy/scipy)（可借用工具；许可：BSD-3-Clause）：用 SciPy 积分、矩阵对角化、优化器与特殊函数精确复算解析模型。
+- [SciPy](https://github.com/scipy/scipy)（可借用工具；许可：BSD-3-Clause）：使用 SciPy 与 NumPy。双模高斯形成纠缠与纯态可加性。
 
-可实现部分：复用精确矩阵对角化、辛谱/PT 判据、Fock 转移算符与 GF(2) 同调枚举。
+可实现部分：双模高斯形成纠缠与纯态可加性。
 
-缺少的条件：无。原文公式与主要定量结果齐全。
+缺少的条件：可加性只对纯态做了独立检查。图 2–4 尚缺完整的原曲线比较。
 
-比较方式与限制：对称闭式与 rim 优化差 <=3.1e-15；r=4->8 增益 <0.1%。 详见 directions/control/WOLF_GAUSSIAN_EOF_COMPARISON.md。
+比较方式与限制：可加性只对纯态做了独立检查。图 2–4 尚缺完整的原曲线比较。 详见 directions/control/WOLF_GAUSSIAN_EOF_COMPARISON.md。
 
 来源与版本：
 
@@ -1525,21 +1525,21 @@
 
 平台：$(N+1)$ 模全对称纯高斯 GHZ 型态（参数 $b=1/\mu_\beta$），辛谱 $\{\nu_-,\dots,\nu_-,\nu_+^{(K)}\}$ 与等价双模态部分转置。。材料：全文。收录：参考库。角色：method。
 
-当前状态：**论文复现已核对**。完整复现。N=3..9 全对称 GHZ 矩阵直接辛谱与等价双模计算完全一致；1xK 层级严格单调，1xN 与 N 无关（b=1.5 时恒为 0.962424 nats）；N=20、b=1e4 时 K=1..19 与无穷压缩闭式差 <1e-4 且不超过 0.804719 nats；图 2 标度吻合。
+当前状态：**参考实现已运行**。部分复现。从同一 12 模全态取约化矩阵，两个分区的对数负性为 0.085729、0.601671。解析式和直接计算最大差 1.45×10⁻¹⁵，极限 ln√5=0.804719。
 
 运行记录：
 
-- [Quantification and scaling of multipartite entanglement in continuous variable systems 的主要定量结果能复现吗？](results/adesso-multipartite-cv-entanglement-20261220/metrics.json)：完整复现。N=3..9 全对称 GHZ 矩阵直接辛谱与等价双模计算完全一致；1xK 层级严格单调，1xN 与 N 无关（b=1.5 时恒为 0.962424 nats）；N=20、b=1e4 时 K=1..19 与无穷压缩闭式差 <1e-4 且不超过 0.804719 nats；图 2 标度吻合。 限制：仅纯全对称 GHZ 型高斯态（原文主要示例）；自然对数单位（nats）。
+- [Quantification and scaling of multipartite entanglement in continuous variable systems 的主要定量结果能复现吗？](results/adesso-multipartite-cv-entanglement-20261220/metrics.json)：从同一 12 模全态取约化矩阵，两个分区的对数负性为 0.085729、0.601671。解析式和直接计算最大差 1.45×10⁻¹⁵，极限 ln√5=0.804719。 限制：原计算曾改变全态大小。图 1 和图 2 原曲线还未逐点核对。
 
 可复用源码：
 
-- [SciPy](https://github.com/scipy/scipy)（可借用工具；许可：BSD-3-Clause）：用 SciPy 积分、矩阵对角化、优化器与特殊函数精确复算解析模型。
+- [SciPy](https://github.com/scipy/scipy)（可借用工具；许可：BSD-3-Clause）：沿用项目科学计算环境，以 NumPy 实现。多模纯高斯态的约化协方差与纠缠层级。
 
-可实现部分：复用精确矩阵对角化、辛谱/PT 判据、Fock 转移算符与 GF(2) 同调枚举。
+可实现部分：多模纯高斯态的约化协方差与纠缠层级。
 
-缺少的条件：无。原文公式与主要定量结果齐全。
+缺少的条件：原计算曾改变全态大小。图 1 和图 2 原曲线还未逐点核对。
 
-比较方式与限制：1xN 与 N 无关（0.962424 nats）；K=1..19 无穷压缩极限差 <1e-4，上界 ln(sqrt5)=0.804719。 详见 directions/control/ADESSO_MULTIPARTITE_CV_ENTANGLEMENT_COMPARISON.md。
+比较方式与限制：原计算曾改变全态大小。图 1 和图 2 原曲线还未逐点核对。 详见 directions/control/ADESSO_MULTIPARTITE_CV_ENTANGLEMENT_COMPARISON.md。
 
 来源与版本：
 
@@ -1551,21 +1551,21 @@
 
 平台：双模 Wigner 相空间部分转置为镜像反射 $\Lambda=\mathrm{diag}(1,1,1,-1)$；$[x,p]=i$（真空方差 $1/2$）下协方差矩阵 $V+\frac{i}{2}\Omega\ge0$。。材料：全文。收录：参考库。角色：method。
 
-当前状态：**论文复现已核对**。完整复现。500 组随机物理双模高斯态上 Simon 不变量判据与 PPT 最小辛本征值 <1/2 判定 100% 一致，标准形 100 组全符；对易算符 X,Y 对易子为 0，300 组分可分离态总方差最小值 5.4176 >= 4，TMSV 在 r=0 时取等号 4。
+当前状态：**论文复现已核对**。完整复现。500 个物理样本中 215 个纠缠，式 (34) 与部分转置谱分歧 0。另有 300 个物理可分样本和 100 组标准形检查。可分组方差和最小 5.29819，高于下界 4。
 
 运行记录：
 
-- [Peres-Horodecki separability criterion for continuous variable systems 的主要定量结果能复现吗？](results/simon-peres-horodecki-cv-20261220/metrics.json)：完整复现。500 组随机物理双模高斯态上 Simon 不变量判据与 PPT 最小辛本征值 <1/2 判定 100% 一致，标准形 100 组全符；对易算符 X,Y 对易子为 0，300 组分可分离态总方差最小值 5.4176 >= 4，TMSV 在 r=0 时取等号 4。 限制：仅二阶矩层面的高斯态判据（与原文定理范围一致）；未构造非高斯态反例。
+- [Peres-Horodecki separability criterion for continuous variable systems 的主要定量结果能复现吗？](results/simon-peres-horodecki-cv-20261220/metrics.json)：500 个物理样本中 215 个纠缠，式 (34) 与部分转置谱分歧 0。另有 300 个物理可分样本和 100 组标准形检查。可分组方差和最小 5.29819，高于下界 4。 限制：随机测试只覆盖所列样本，真空方差为 1/2。充分性结论限于两模高斯态。
 
 可复用源码：
 
-- [SciPy](https://github.com/scipy/scipy)（可借用工具；许可：BSD-3-Clause）：用 SciPy 积分、矩阵对角化、优化器与特殊函数精确复算解析模型。
+- [SciPy](https://github.com/scipy/scipy)（可借用工具；许可：BSD-3-Clause）：使用 SciPy 与 NumPy。双模协方差物理性、标准形与 Simon 判据。
 
-可实现部分：复用精确矩阵对角化、辛谱/PT 判据、Fock 转移算符与 GF(2) 同调枚举。
+可实现部分：双模协方差物理性、标准形与 Simon 判据。
 
-缺少的条件：无。原文公式与主要定量结果齐全。
+缺少的条件：随机测试只覆盖所列样本，真空方差为 1/2。充分性结论限于两模高斯态。
 
-比较方式与限制：500 组随机物理态与 PPT 判定 100% 一致；对易算符可分下界 4 成立。 详见 directions/control/SIMON_PERES_HORODECKI_CV_COMPARISON.md。
+比较方式与限制：随机测试只覆盖所列样本，真空方差为 1/2。充分性结论限于两模高斯态。 详见 directions/control/SIMON_PERES_HORODECKI_CV_COMPARISON.md。
 
 来源与版本：
 
@@ -1577,21 +1577,21 @@
 
 平台：任意二分体密度矩阵部分转置迹范数 $\|\rho^{T_A}\|_1$，负性 $\mathcal N=(\|\rho^{T_A}\|_1-1)/2$ 与对数负性 $E_{\mathcal N}=\log_2\|\rho^{T_A}\|_1$。。材料：全文。收录：参考库。角色：method。
 
-当前状态：**论文复现已核对**。完整复现。30 组随机纯态负性与 Schmidt 公式最大差 1e-15；d=2,3,4 同向/Werner 态负性与部分转置谱差 <=1.2e-16 且可分集与 PPT 集一致；m=2,3,4 噪声单态传态保真度上界全部成立；高斯态 PT 辛谱公式一致。
+当前状态：**论文复现已核对**。完整复现。纯态与同向态负性公式最大误差分别为 1.00×10⁻¹⁵、6.67×10⁻¹⁶。传态上界成立。r=0.6、透射率 0.7 时对数负性 0.969068 bit，符合解析值。
 
 运行记录：
 
-- [A computable measure of entanglement 的主要定量结果能复现吗？](results/vidal-werner-negativity-20261220/metrics.json)：完整复现。30 组随机纯态负性与 Schmidt 公式最大差 1e-15；d=2,3,4 同向/Werner 态负性与部分转置谱差 <=1.2e-16 且可分集与 PPT 集一致；m=2,3,4 噪声单态传态保真度上界全部成立；高斯态 PT 辛谱公式一致。 限制：有限维精确对角化与高斯态解析式；未做大规模 LOCC 蒸馏协议优化。
+- [A computable measure of entanglement 的主要定量结果能复现吗？](results/vidal-werner-negativity-20261220/metrics.json)：纯态与同向态负性公式最大误差分别为 1.00×10⁻¹⁵、6.67×10⁻¹⁶。传态上界成立。r=0.6、透射率 0.7 时对数负性 0.969068 bit，符合解析值。 限制：高斯算例使用部分转置后的谱。同向态的 PPT 与可分等价不外推至任意混态。
 
 可复用源码：
 
-- [SciPy](https://github.com/scipy/scipy)（可借用工具；许可：BSD-3-Clause）：用 SciPy 积分、矩阵对角化、优化器与特殊函数精确复算解析模型。
+- [SciPy](https://github.com/scipy/scipy)（可借用工具；许可：BSD-3-Clause）：沿用项目科学计算环境，以 NumPy 实现。纯态、同向态和高斯态部分转置谱。
 
-可实现部分：复用精确矩阵对角化、辛谱/PT 判据、Fock 转移算符与 GF(2) 同调枚举。
+可实现部分：纯态、同向态和高斯态部分转置谱。
 
-缺少的条件：无。原文公式与主要定量结果齐全。
+缺少的条件：高斯算例使用部分转置后的谱。同向态的 PPT 与可分等价不外推至任意混态。
 
-比较方式与限制：纯态与同向态公式差 <=1.2e-16；传态上界式 (39)-(40) 全成立。 详见 directions/control/VIDAL_WERNER_NEGATIVITY_COMPARISON.md。
+比较方式与限制：高斯算例使用部分转置后的谱。同向态的 PPT 与可分等价不外推至任意混态。 详见 directions/control/VIDAL_WERNER_NEGATIVITY_COMPARISON.md。
 
 来源与版本：
 
@@ -1603,21 +1603,21 @@
 
 平台：一维横场 Ising/XY 链热力学极限 Jordan-Wigner 精确解（$\gamma=1$），单点约化密度矩阵与两点 Toeplitz 行列式关联函数。。材料：全文。收录：参考库。角色：method。
 
-当前状态：**论文复现已核对**。完整复现。lambda=1 单点熵 0.683760458 与精确值 h2(0.5+1/pi) 差 3e-16；NN 并发度峰值位于 lambda=0.796（C=0.2582），NNN 峰值精确位于 lambda=1.0000（C=0.004354）；lambda=0.8/1.0/1.5 的热纠缠临界温度 k_B T_c=0.4852/0.5176/0.5808。
+当前状态：**参考实现已运行**。部分复现。临界点 λ=1 的单点熵 0.683760 与解析值吻合。最近邻峰 0.258191 位于 λ=0.795986，次近邻峰 0.004354 位于 λ=1。
 
 运行记录：
 
-- [Entanglement in a simple quantum phase transition 的主要定量结果能复现吗？](results/osborne-nielsen-ising-entanglement-20261220/metrics.json)：完整复现。lambda=1 单点熵 0.683760458 与精确值 h2(0.5+1/pi) 差 3e-16；NN 并发度峰值位于 lambda=0.796（C=0.2582），NNN 峰值精确位于 lambda=1.0000（C=0.004354）；lambda=0.8/1.0/1.5 的热纠缠临界温度 k_B T_c=0.4852/0.5176/0.5808。 限制：预印本式 (23) 的 $4\langle\sigma_z\rangle^2$ 与精确对角化差因子 4，按 Wick 定理 $\langle\sigma_z\rangle^2-G_rG_{-r}$ 计算并单列说明。
+- [Entanglement in a simple quantum phase transition 的主要定量结果能复现吗？](results/osborne-nielsen-ising-entanglement-20261220/metrics.json)：临界点 λ=1 的单点熵 0.683760 与解析值吻合。最近邻峰 0.258191 位于 λ=0.795986，次近邻峰 0.004354 位于 λ=1。 限制：缺完整 XY 参数族和原文有限温度比较。
 
 可复用源码：
 
-- [SciPy](https://github.com/scipy/scipy)（可借用工具；许可：BSD-3-Clause）：用 SciPy 积分、矩阵对角化、优化器与特殊函数精确复算解析模型。
+- [SciPy](https://github.com/scipy/scipy)（可借用工具；许可：BSD-3-Clause）：使用 SciPy 与 NumPy。横场 Ising 基态熵与两点并发度。
 
-可实现部分：复用精确矩阵对角化、辛谱/PT 判据、Fock 转移算符与 GF(2) 同调枚举。
+可实现部分：横场 Ising 基态熵与两点并发度。
 
-缺少的条件：无。原文公式与主要定量结果齐全。
+缺少的条件：缺完整 XY 参数族和原文有限温度比较。
 
-比较方式与限制：临界点单点熵 0.683760458（差 3e-16）；NN 峰在 lambda=0.796，NNN 峰在 lambda=1.0000。 详见 directions/control/OSBORNE_NIELSEN_ISING_ENTANGLEMENT_COMPARISON.md。
+比较方式与限制：缺完整 XY 参数族和原文有限温度比较。 详见 directions/control/OSBORNE_NIELSEN_ISING_ENTANGLEMENT_COMPARISON.md。
 
 来源与版本：
 
@@ -1629,21 +1629,21 @@
 
 平台：双量子比特密度矩阵自旋翻转 $\tilde\rho=(\sigma_y\otimes\sigma_y)\rho^*(\sigma_y\otimes\sigma_y)$ 与 $R=\sqrt{\sqrt\rho\tilde\rho\sqrt\rho}$ 本征值。。材料：全文。收录：参考库。角色：method。
 
-当前状态：**论文复现已核对**。完整复现。Bell 态 C=1/E=1，乘积态 C=0/E=0；12 组随机混态的 360 个随机分解凸顶下界违背量为 0；U(4) 数值优化平均纠缠与闭式最大差 1.25e-8。
+当前状态：**参考实现已运行**。部分复现。Bell 态和乘积态并发度分别为 1、0。12 组随机混态未见下界违背。
 
 运行记录：
 
-- [Entanglement of Formation of an Arbitrary State of Two Qubits 的主要定量结果能复现吗？](results/wootters-eof-20261220/metrics.json)：完整复现。Bell 态 C=1/E=1，乘积态 C=0/E=0；12 组随机混态的 360 个随机分解凸顶下界违背量为 0；U(4) 数值优化平均纠缠与闭式最大差 1.25e-8。 限制：仅双量子比特体系（原文定理范围）；优化验证覆盖秩 1–4 随机混态。
+- [Entanglement of Formation of an Arbitrary State of Two Qubits 的主要定量结果能复现吗？](results/wootters-eof-20261220/metrics.json)：Bell 态和乘积态并发度分别为 1、0。12 组随机混态未见下界违背。 限制：数值最优值与闭式最大差 1.25×10⁻⁸，超过 10⁻⁹。随机分解满足下界不足以确认达到最优值。
 
 可复用源码：
 
-- [SciPy](https://github.com/scipy/scipy)（可借用工具；许可：BSD-3-Clause）：用 SciPy 积分、矩阵对角化、优化器与特殊函数精确复算解析模型。
+- [SciPy](https://github.com/scipy/scipy)（可借用工具；许可：BSD-3-Clause）：使用 SciPy 与 NumPy。两比特形成纠缠闭式与凸顶数值优化。
 
-可实现部分：复用精确矩阵对角化、辛谱/PT 判据、Fock 转移算符与 GF(2) 同调枚举。
+可实现部分：两比特形成纠缠闭式与凸顶数值优化。
 
-缺少的条件：无。原文公式与主要定量结果齐全。
+缺少的条件：数值最优值与闭式最大差 1.25×10⁻⁸，超过 10⁻⁹。随机分解满足下界不足以确认达到最优值。
 
-比较方式与限制：360 个随机分解下界违背量为 0；数值优化与闭式差 1.25e-8。 详见 directions/control/WOOTTERS_EOF_COMPARISON.md。
+比较方式与限制：数值最优值与闭式最大差 1.25×10⁻⁸，超过 10⁻⁹。随机分解满足下界不足以确认达到最优值。 详见 directions/control/WOOTTERS_EOF_COMPARISON.md。
 
 来源与版本：
 
@@ -1655,21 +1655,21 @@
 
 平台：三量子比特纯态 GHZ 类与 W 类在随机局域操作与经典通信（SLOCC）下的可逆局域算符分类。。材料：全文。收录：参考库。角色：method。
 
-当前状态：**论文复现已核对**。完整复现。GHZ/W 3-tangle 为 1.0/0.0，W 约化双比特并发度 2/3 与平均 C^2=4/9 精确成立；20 组随机 GHZ 类与 W 类态 SLOCC 转换全部通过；N=3..7 时 W_N 并发度 2/N 与平均 C^2=4/N^2 误差 <1e-15。
+当前状态：**论文复现已核对**。完整复现。实际施加局域矩阵后最大误差 2.49×10⁻¹⁶。GHZ 和 W 三缠结分别为 1、0。W 约化并发度 2/3，平均平方 4/9，N=3 至 7 符合 2/N。
 
 运行记录：
 
-- [Three qubits can be entangled in two inequivalent ways 的主要定量结果能复现吗？](results/duer-vidal-cirac-ghz-w-20261220/metrics.json)：完整复现。GHZ/W 3-tangle 为 1.0/0.0，W 约化双比特并发度 2/3 与平均 C^2=4/9 精确成立；20 组随机 GHZ 类与 W 类态 SLOCC 转换全部通过；N=3..7 时 W_N 并发度 2/N 与平均 C^2=4/N^2 误差 <1e-15。 限制：纯态 SLOCC 分类与解析纠缠度量；未涉及混态蒸馏。
+- [Three qubits can be entangled in two inequivalent ways 的主要定量结果能复现吗？](results/duer-vidal-cirac-ghz-w-20261220/metrics.json)：实际施加局域矩阵后最大误差 2.49×10⁻¹⁶。GHZ 和 W 三缠结分别为 1、0。W 约化并发度 2/3，平均平方 4/9，N=3 至 7 符合 2/N。 限制：比较时去除归一化和整体相位，数值例只检验所选轨道及不变量。
 
 可复用源码：
 
-- [SciPy](https://github.com/scipy/scipy)（可借用工具；许可：BSD-3-Clause）：用 SciPy 积分、矩阵对角化、优化器与特殊函数精确复算解析模型。
+- [SciPy](https://github.com/scipy/scipy)（可借用工具；许可：BSD-3-Clause）：沿用项目科学计算环境，以 NumPy 实现。三比特局域可逆变换、三缠结与约化态。
 
-可实现部分：复用精确矩阵对角化、辛谱/PT 判据、Fock 转移算符与 GF(2) 同调枚举。
+可实现部分：三比特局域可逆变换、三缠结与约化态。
 
-缺少的条件：无。原文公式与主要定量结果齐全。
+缺少的条件：比较时去除归一化和整体相位，数值例只检验所选轨道及不变量。
 
-比较方式与限制：GHZ/W 3-tangle=1/0；W 对并发度 2/3；W_N 并发度 2/N。 详见 directions/control/DUER_VIDAL_CIRAC_GHZ_W_COMPARISON.md。
+比较方式与限制：比较时去除归一化和整体相位，数值例只检验所选轨道及不变量。 详见 directions/control/DUER_VIDAL_CIRAC_GHZ_W_COMPARISON.md。
 
 来源与版本：
 
@@ -1681,21 +1681,21 @@
 
 平台：图态/簇态稳定子 $K^{(a)}=\sigma_x^{(a)}\bigotimes_{b\in N(a)}\sigma_z^{(b)}$，Ising 相位纠缠 $S^{ab}$ 与单比特投影测量驱动单向量子计算。。材料：全文。收录：参考库。角色：method。
 
-当前状态：**论文复现已核对**。完整复现。1D 2-5 链与 2D 2x2/3x3 网格稳定子误差 <1e-15；12 组随机输入/欧拉角/测量结果下任意 SU(2) 旋转与 Hadamard 门保真度均为 1.0（副产物公式精确）；4 比特链中间比特 Z 测量后剩余双比特并发度为 1。
+当前状态：**参考实现已运行**。部分复现。归一化后检查 384 个旋转和 Hadamard 门分支，最低保真度在数值精度内为 1。四比特链在指定 Z 测量后剩余并发度为 1。
 
 运行记录：
 
-- [Measurement-based quantum computation on cluster states 的主要定量结果能复现吗？](results/raussendorf-cluster-qc-20261220/metrics.json)：完整复现。1D 2-5 链与 2D 2x2/3x3 网格稳定子误差 <1e-15；12 组随机输入/欧拉角/测量结果下任意 SU(2) 旋转与 Hadamard 门保真度均为 1.0（副产物公式精确）；4 比特链中间比特 Z 测量后剩余双比特并发度为 1。 限制：理想无噪声簇态与投影测量；未模拟有限温制备或退相干噪声。
+- [Measurement-based quantum computation on cluster states 的主要定量结果能复现吗？](results/raussendorf-cluster-qc-20261220/metrics.json)：归一化后检查 384 个旋转和 Hadamard 门分支，最低保真度在数值精度内为 1。四比特链在指定 Z 测量后剩余并发度为 1。 限制：尚缺步骤 3 的 π/2 相位门与最少局域测量数。
 
 可复用源码：
 
-- [SciPy](https://github.com/scipy/scipy)（可借用工具；许可：BSD-3-Clause）：用 SciPy 积分、矩阵对角化、优化器与特殊函数精确复算解析模型。
+- [SciPy](https://github.com/scipy/scipy)（可借用工具；许可：BSD-3-Clause）：沿用项目科学计算环境，以 NumPy 实现。簇态稳定子与条件测量分支。
 
-可实现部分：复用精确矩阵对角化、辛谱/PT 判据、Fock 转移算符与 GF(2) 同调枚举。
+可实现部分：簇态稳定子与条件测量分支。
 
-缺少的条件：无。原文公式与主要定量结果齐全。
+缺少的条件：尚缺步骤 3 的 π/2 相位门与最少局域测量数。
 
-比较方式与限制：稳定子误差 <1e-15；SU(2) 旋转与 Hadamard 保真度均为 1.0。 详见 directions/control/RAUSSENDORF_CLUSTER_QC_COMPARISON.md。
+比较方式与限制：尚缺步骤 3 的 π/2 相位门与最少局域测量数。 详见 directions/control/RAUSSENDORF_CLUSTER_QC_COMPARISON.md。
 
 来源与版本：
 
@@ -1707,21 +1707,21 @@
 
 平台：有限压缩双模纠缠资源下的连续变量传态转移算符 $\hat T(\beta)$，在 $[x,y]=i/2$（真空方差 $1/4$）单位制下用位移光子数基与相干态表示。。材料：全文。收录：参考库。角色：method。
 
-当前状态：**论文复现已核对**。完整复现。式 (13) 相干态积分与式 (7) Fock 求和最大差 1.55e-5（截断误差量级），式 (18) 八端口基矢（除全局相位外）差 2.8e-17；q=0, 0.3, 0.5, 0.7, 0.9 时相干态平均保真度与 (1+q)/2 差 <1e-15。
+当前状态：**论文复现已核对**。完整复现。式 (13) 原计算误差 1.55×10⁻⁵，升至 Fock 数 0–80 和 160 点求积后为 2.49×10⁻¹⁴，低于 10⁻⁹。式 (18) 最大差 1.39×10⁻¹⁶，相位模长距 1 不超过 3.34×10⁻¹⁶。平均保真度符合 (1+q)/2。
 
 运行记录：
 
-- [Fidelity and information in the quantum teleportation of continuous variables 的主要定量结果能复现吗？](results/hofmann-transfer-operator-20261220/metrics.json)：完整复现。式 (13) 相干态积分与式 (7) Fock 求和最大差 1.55e-5（截断误差量级），式 (18) 八端口基矢（除全局相位外）差 2.8e-17；q=0, 0.3, 0.5, 0.7, 0.9 时相干态平均保真度与 (1+q)/2 差 <1e-15。 限制：式 (13) 与式 (18) 的相干态截断 n_max=24；平均保真度经等价的特征函数 BK 积分精确求值。
+- [Fidelity and information in the quantum teleportation of continuous variables 的主要定量结果能复现吗？](results/hofmann-transfer-operator-20261220/metrics.json)：式 (13) 原计算误差 1.55×10⁻⁵，升至 Fock 数 0–80 和 160 点求积后为 2.49×10⁻¹⁴，低于 10⁻⁹。式 (18) 最大差 1.39×10⁻¹⁶，相位模长距 1 不超过 3.34×10⁻¹⁶。平均保真度符合 (1+q)/2。 限制：保留原精度失败记录。增加截断和求积阶数只改善数值精度，输入、物理模型和容差保持原样。
 
 可复用源码：
 
-- [SciPy](https://github.com/scipy/scipy)（可借用工具；许可：BSD-3-Clause）：用 SciPy 积分、矩阵对角化、优化器与特殊函数精确复算解析模型。
+- [SciPy](https://github.com/scipy/scipy)（可借用工具；许可：BSD-3-Clause）：使用 SciPy 与 NumPy。Fock 展开、相干态求积和八端口测量。
 
-可实现部分：复用精确矩阵对角化、辛谱/PT 判据、Fock 转移算符与 GF(2) 同调枚举。
+可实现部分：Fock 展开、相干态求积和八端口测量。
 
-缺少的条件：无。原文公式与主要定量结果齐全。
+缺少的条件：保留原精度失败记录。增加截断和求积阶数只改善数值精度，输入、物理模型和容差保持原样。
 
-比较方式与限制：式 (13) 与式 (7) 差 1.55e-5；式 (18) 差 2.8e-17；相干态保真度精确等于 (1+q)/2。 详见 directions/control/HOFMANN_TRANSFER_OPERATOR_COMPARISON.md。
+比较方式与限制：保留原精度失败记录。增加截断和求积阶数只改善数值精度，输入、物理模型和容差保持原样。 详见 directions/control/HOFMANN_TRANSFER_OPERATOR_COMPARISON.md。
 
 来源与版本：
 
@@ -1733,21 +1733,21 @@
 
 平台：两份全同双模态经本地 50:50 分束器混合并对两臂输出作真空投影（Gaussification），Schmidt 系数递推式 (6) 与一般二维递推式 (23)。。材料：全文。收录：参考库。角色：method。
 
-当前状态：**论文复现已核对**。完整复现。lambda=0.5 时 i=1,2,3 成功概率为 0.8100/0.6510/0.5127（原文 >0.5），保真度为 0.9728/0.9893/0.9963；lambda=0.2/0.5/0.8 经 16 步后系数与 lambda^n 最大差 <=7.4e-5；一般二维态奇次项一步归零，15 步后与 Q(Gamma) 差 1.15e-5。
+当前状态：**参考实现已运行**。部分复现。λ=0.5 时第三轮条件概率累乘为 0.512707，保真度 0.996261。
 
 运行记录：
 
-- [Driving non-Gaussian to Gaussian states with linear optics 的主要定量结果能复现吗？](results/browne-gaussification-20261220/metrics.json)：完整复现。lambda=0.5 时 i=1,2,3 成功概率为 0.8100/0.6510/0.5127（原文 >0.5），保真度为 0.9728/0.9893/0.9963；lambda=0.2/0.5/0.8 经 16 步后系数与 lambda^n 最大差 <=7.4e-5；一般二维态奇次项一步归零，15 步后与 Q(Gamma) 差 1.15e-5。 限制：Schmidt 截断 n_max=40，二维网格 7x7；递推收敛为高阶误差按 2^{-(m+n)/2} 衰减。
+- [Driving non-Gaussian to Gaussian states with linear optics 的主要定量结果能复现吗？](results/browne-gaussification-20261220/metrics.json)：λ=0.5 时第三轮条件概率累乘为 0.512707，保真度 0.996261。 限制：该例对应 v5 的文字。登记 v1 图 2、3 举 λ=0.2，图 4 的三轮纠缠增益和最优点未完成。v5 图 4 的完整蒸馏流程也未覆盖。
 
 可复用源码：
 
-- [SciPy](https://github.com/scipy/scipy)（可借用工具；许可：BSD-3-Clause）：用 SciPy 积分、矩阵对角化、优化器与特殊函数精确复算解析模型。
+- [SciPy](https://github.com/scipy/scipy)（可借用工具；许可：BSD-3-Clause）：使用 SciPy 与 NumPy。真空投影与 Schmidt 系数迭代。
 
-可实现部分：复用精确矩阵对角化、辛谱/PT 判据、Fock 转移算符与 GF(2) 同调枚举。
+可实现部分：真空投影与 Schmidt 系数迭代。
 
-缺少的条件：无。原文公式与主要定量结果齐全。
+缺少的条件：该例对应 v5 的文字。登记 v1 图 2、3 举 λ=0.2，图 4 的三轮纠缠增益和最优点未完成。v5 图 4 的完整蒸馏流程也未覆盖。
 
-比较方式与限制：lambda=0.5 三步成功率 0.5127，保真度 0.9963；收敛误差 <=7.4e-5。 详见 directions/control/BROWNE_GAUSSIFICATION_COMPARISON.md。
+比较方式与限制：该例对应 v5 的文字。登记 v1 图 2、3 举 λ=0.2，图 4 的三轮纠缠增益和最优点未完成。v5 图 4 的完整蒸馏流程也未覆盖。 详见 directions/control/BROWNE_GAUSSIFICATION_COMPARISON.md。
 
 来源与版本：
 
@@ -1759,21 +1759,21 @@
 
 平台：高斯完全正映射的 Jamiołkowski 同构协方差矩阵 $\Gamma=(A,C;C^T,B)$ 与 Schur 补输出变换式 (7)、Bell 测量条件位移式 (8)。。材料：全文。收录：参考库。角色：method。
 
-当前状态：**论文复现已核对**。完整复现。Schur 补式 (7) 与 Wigner 精度矩阵直接积分最大差 6.7e-16；20,000 组 Bell 测量采样下条件位移协方差差 0.0036；双拷贝本地 50:50 分束器+真空投影后最小 PT 辛本征值由 0.5789 升至 0.7087（纠缠不增）。
+当前状态：**参考实现已运行**。部分复现。Schur 补和直接计算最大差 6.67×10⁻¹⁶。独立副本投影前后普通最小辛值均为 0.578894，部分转置后均为 0.255418。
 
 运行记录：
 
-- [Gaussian transformations and distillation of entangled Gaussian states 的主要定量结果能复现吗？](results/fiurasek-gaussian-cp-maps-20261220/metrics.json)：完整复现。Schur 补式 (7) 与 Wigner 精度矩阵直接积分最大差 6.7e-16；20,000 组 Bell 测量采样下条件位移协方差差 0.0036；双拷贝本地 50:50 分束器+真空投影后最小 PT 辛本征值由 0.5789 升至 0.7087（纠缠不增）。 限制：以对称损耗 TMSV 验证双拷贝高斯协议的无增益结构；未枚举所有本地辛变换。
+- [Gaussian transformations and distillation of entangled Gaussian states 的主要定量结果能复现吗？](results/fiurasek-gaussian-cp-maps-20261220/metrics.json)：Schur 补和直接计算最大差 6.67×10⁻¹⁶。独立副本投影前后普通最小辛值均为 0.578894，部分转置后均为 0.255418。 限制：旧报告混用了两种谱并引入副本间相关。该对称算例只验证这一操作，尚未覆盖一般高斯操作的优化。
 
 可复用源码：
 
-- [SciPy](https://github.com/scipy/scipy)（可借用工具；许可：BSD-3-Clause）：用 SciPy 积分、矩阵对角化、优化器与特殊函数精确复算解析模型。
+- [SciPy](https://github.com/scipy/scipy)（可借用工具；许可：BSD-3-Clause）：沿用项目科学计算环境，以 NumPy 实现。高斯映射的 Schur 补与独立双拷贝。
 
-可实现部分：复用精确矩阵对角化、辛谱/PT 判据、Fock 转移算符与 GF(2) 同调枚举。
+可实现部分：高斯映射的 Schur 补与独立双拷贝。
 
-缺少的条件：无。原文公式与主要定量结果齐全。
+缺少的条件：旧报告混用了两种谱并引入副本间相关。该对称算例只验证这一操作，尚未覆盖一般高斯操作的优化。
 
-比较方式与限制：式 (7) 与精度矩阵积分差 6.7e-16；双拷贝高斯协议不增纠缠。 详见 directions/control/FIURASEK_GAUSSIAN_CP_MAPS_COMPARISON.md。
+比较方式与限制：旧报告混用了两种谱并引入副本间相关。该对称算例只验证这一操作，尚未覆盖一般高斯操作的优化。 详见 directions/control/FIURASEK_GAUSSIAN_CP_MAPS_COMPARISON.md。
 
 来源与版本：
 
@@ -1785,21 +1785,21 @@
 
 平台：一维无自旋 p 波超导链 $H_1$（式 4–6）的 Majorana 二次型实反对称矩阵 $A$ 与体能谱式 (13)。。材料：全文。收录：参考库。角色：method。
 
-当前状态：**论文复现已核对**。完整复现。拓扑点 w=1, mu=0.5, Delta=0.8 的零模本征矢与式 (14) 解析波形重叠达 1-1.3e-15；l0 解析值 0.9102 与数值拟合 0.9826 相对差 8.0%（复根干涉修正）；w=Delta=1, mu=0 时精确零模存在，平庸相无零模。
+当前状态：**参考实现已运行**。部分复现。拓扑相界为 2 倍跃迁幅值等于化学势绝对值。链长 8–14 给出拟合长度约 0.9826，对解析 0.9102 高约 8%。
 
 运行记录：
 
-- [Unpaired Majorana fermions in quantum wires 的主要定量结果能复现吗？](results/kitaev-majorana-wire-20261220/metrics.json)：完整复现。拓扑点 w=1, mu=0.5, Delta=0.8 的零模本征矢与式 (14) 解析波形重叠达 1-1.3e-15；l0 解析值 0.9102 与数值拟合 0.9826 相对差 8.0%（复根干涉修正）；w=Delta=1, mu=0 时精确零模存在，平庸相无零模。 限制：自由费米子二次型精确对角化；复根情形下有限链劈裂含振荡修正，l0 拟合容差取 10%。
+- [Unpaired Majorana fermions in quantum wires 的主要定量结果能复现吗？](results/kitaev-majorana-wire-20261220/metrics.json)：拓扑相界为 2 倍跃迁幅值等于化学势绝对值。链长 8–14 给出拟合长度约 0.9826，对解析 0.9102 高约 8%。 限制：有限链含振荡，原协议没有给出 10% 的宽限。需检验更长区间及拟合的稳定性。
 
 可复用源码：
 
-- [SciPy](https://github.com/scipy/scipy)（可借用工具；许可：BSD-3-Clause）：用 SciPy 积分、矩阵对角化、优化器与特殊函数精确复算解析模型。
+- [SciPy](https://github.com/scipy/scipy)（可借用工具；许可：BSD-3-Clause）：使用 SciPy 与 NumPy。Majorana 链的体谱、边缘波形和劈裂。
 
-可实现部分：复用精确矩阵对角化、辛谱/PT 判据、Fock 转移算符与 GF(2) 同调枚举。
+可实现部分：Majorana 链的体谱、边缘波形和劈裂。
 
-缺少的条件：无。原文公式与主要定量结果齐全。
+缺少的条件：有限链含振荡，原协议没有给出 10% 的宽限。需检验更长区间及拟合的稳定性。
 
-比较方式与限制：零模波形重叠 1-1.3e-15；l0=0.9102（拟合 0.9826，差 8.0%）；Majorana 数 +1/-1 全符。 详见 directions/control/KITAEV_MAJORANA_WIRE_COMPARISON.md。
+比较方式与限制：有限链含振荡，原协议没有给出 10% 的宽限。需检验更长区间及拟合的稳定性。 详见 directions/control/KITAEV_MAJORANA_WIRE_COMPARISON.md。
 
 来源与版本：
 
@@ -1811,21 +1811,21 @@
 
 平台：开放双自旋非厄米有效哈密顿量（式 15–16）与 $N=4$ 费米子在 $\Omega=8$ 等间距轨道上的混沌二体相互作用模型（式 17–24）。。材料：全文。收录：参考库。角色：method。
 
-当前状态：**论文复现已核对**。完整复现。双自旋模型在 gamma<2 时宽度差 <1e-12，gamma>2 时实部兼并且 gamma=100 时宽度比 99.99:0.01；N=4, Omega=8 多体模型在 gamma=0.05..10 下宽度求和定则误差 <=2.8e-13，强衰减下 35 个态宽度趋近 gamma、35 个态趋近 0。
+当前状态：**参考实现已运行**。部分复现。本地四粒子八轨道算例宽度和对 35γ 最大差 2.85×10⁻¹³。双自旋临界点两侧的宽度和实部行为符合预期。
 
 运行记录：
 
-- [Exploring quantum dynamics in an open many-body system: Transition to superradiance 的主要定量结果能复现吗？](results/volya-zelevinsky-superradiance-20261220/metrics.json)：完整复现。双自旋模型在 gamma<2 时宽度差 <1e-12，gamma>2 时实部兼并且 gamma=100 时宽度比 99.99:0.01；N=4, Omega=8 多体模型在 gamma=0.05..10 下宽度求和定则误差 <=2.8e-13，强衰减下 35 个态宽度趋近 gamma、35 个态趋近 0。 限制：随机二体相互作用采用一组固定种子（20261220）的厄米矩阵；未逐点复画图 6–7 的系综平均曲线。
+- [Exploring quantum dynamics in an open many-body system: Transition to superradiance 的主要定量结果能复现吗？](results/volya-zelevinsky-superradiance-20261220/metrics.json)：本地四粒子八轨道算例宽度和对 35γ 最大差 2.85×10⁻¹³。双自旋临界点两侧的宽度和实部行为符合预期。 限制：单体项和间距与图 5–7 不同。缺原占据数与式 (24) 的分离比例，不能由迹求和推出过渡区吻合。
 
 可复用源码：
 
-- [SciPy](https://github.com/scipy/scipy)（可借用工具；许可：BSD-3-Clause）：用 SciPy 积分、矩阵对角化、优化器与特殊函数精确复算解析模型。
+- [SciPy](https://github.com/scipy/scipy)（可借用工具；许可：BSD-3-Clause）：使用 SciPy 与 NumPy。双自旋宽度分离与多体迹求和。
 
-可实现部分：复用精确矩阵对角化、辛谱/PT 判据、Fock 转移算符与 GF(2) 同调枚举。
+可实现部分：双自旋宽度分离与多体迹求和。
 
-缺少的条件：无。原文公式与主要定量结果齐全。
+缺少的条件：单体项和间距与图 5–7 不同。缺原占据数与式 (24) 的分离比例，不能由迹求和推出过渡区吻合。
 
-比较方式与限制：双自旋 EP 在 gamma=2 alpha；多体宽度求和定则误差 <=2.8e-13，35/35 分离。 详见 directions/control/VOLYA_ZELEVINSKY_SUPERRADIANCE_COMPARISON.md。
+比较方式与限制：单体项和间距与图 5–7 不同。缺原占据数与式 (24) 的分离比例，不能由迹求和推出过渡区吻合。 详见 directions/control/VOLYA_ZELEVINSKY_SUPERRADIANCE_COMPARISON.md。
 
 来源与版本：
 
@@ -1837,21 +1837,21 @@
 
 平台：带局部去极化门与有噪声投影测量的纠缠纯化、纠缠交换与嵌套量子中继器。材料：全文。收录：参考库。角色：method。
 
-当前状态：**论文复现已核对**。完整复现。式 (9) 与 4 比特密度矩阵模拟最大差 2.2e-16，式 (19) 交换保真度差 ≤2.9e-15；理想不动点 (0.5,1.0)，门阈值 p2=sqrt(9/10)=0.94868；方案 A 逐层资源 R_128=1.97e9（原文 1.58e9），方案 C 并行信道数 7/10。
+当前状态：**参考实现已运行**。部分复现。递推和交换的独立计算最大差分别为 2.23×10⁻¹⁶、3.17×10⁻¹⁵。第 12 页 12 个资源及时间项中，只有 C 的两项嵌套信道数 7、10 达标。
 
 运行记录：
 
-- [Quantum repeaters based on entanglement purification 的主要定量结果能复现吗？](results/dur-quantum-repeaters-20261220/metrics.json)：完整复现。式 (9) 与 4 比特密度矩阵模拟最大差 2.2e-16，式 (19) 交换保真度差 ≤2.9e-15；理想不动点 (0.5,1.0)，门阈值 p2=sqrt(9/10)=0.94868；方案 A 逐层资源 R_128=1.97e9（原文 1.58e9），方案 C 并行信道数 7/10。 限制：方案 B 逐层追踪在 F_max 附近需 2 步纯化，R_128=4.43e4 高于原文蒙特卡洛表 329；时间采用式 (26) 估算与顺序随机模型。
+- [Quantum repeaters based on entanglement purification 的主要定量结果能复现吗？](results/dur-quantum-repeaters-20261220/metrics.json)：递推和交换的独立计算最大差分别为 2.23×10⁻¹⁶、3.17×10⁻¹⁵。第 12 页 12 个资源及时间项中，只有 C 的两项嵌套信道数 7、10 达标。 限制：A 的 128 段资源 1.692×10⁸ 对 1.58×10⁹。B 的 128、1024 段为 692.49、8357.49，对原文 329、4118 差 +363.49、+4239.49。C 的两项时间未算，图 12、13 未逐点对照。
 
 可复用源码：
 
-- [SciPy](https://github.com/scipy/scipy)（可借用工具；许可：BSD-3-Clause）：用 SciPy/NumPy 精确求根、矩阵对角化与凸优化复算解析模型。
+- [SciPy](https://github.com/scipy/scipy)（可借用工具；许可：BSD-3-Clause）：沿用项目科学计算环境，以 NumPy 实现。密度矩阵纯化、交换与嵌套中继资源。
 
-可实现部分：复用精确矩阵对角化、Bell 基/辛谱判据、密度矩阵信道与 QPT 重构工具。
+可实现部分：密度矩阵纯化、交换与嵌套中继资源。
 
-缺少的条件：无。原文公式与主要定量结果齐全。
+缺少的条件：A 的 128 段资源 1.692×10⁸ 对 1.58×10⁹。B 的 128、1024 段为 692.49、8357.49，对原文 329、4118 差 +363.49、+4239.49。C 的两项时间未算，图 12、13 未逐点对照。
 
-比较方式与限制：完整复现。式 (9) 与 4 比特密度矩阵模拟最大差 2.2e-16，式 (19) 交换保真度差 ≤2.9e-15；理想不动点 (0.5,1.0)，门阈值 p2=sqrt(9/10)=0.94868；方案 A 逐层资源 R_128=1.97e9（原文 1.58e9），方案 C 并行信道数 7/10。 详见 directions/control/DUR_QUANTUM_REPEATERS_COMPARISON.md。
+比较方式与限制：A 的 128 段资源 1.692×10⁸ 对 1.58×10⁹。B 的 128、1024 段为 692.49、8357.49，对原文 329、4118 差 +363.49、+4239.49。C 的两项时间未算，图 12、13 未逐点对照。 详见 directions/control/DUR_QUANTUM_REPEATERS_COMPARISON.md。
 
 来源与版本：
 
@@ -1863,21 +1863,21 @@
 
 平台：N 粒子 GHZ/Werner 型混合态的直接纯化协议 P1+P2 与两体间接纯化路线对照。材料：全文。收录：参考库。角色：method。
 
-当前状态：**论文复现已核对**。完整复现。配对态递推 f'=f^2/(2f^2-2f+1) 与密度矩阵模拟差 ≤5.6e-16；表 I 列 A 的 N=2,3,4 下限 0.539461/0.407217/0.312976（原文 0.5395/0.4073/0.313），列 B 两体路线阈值精确等于 5/12、3/8、17/48、11/32；纯态浓缩效率比为 N-1。
+当前状态：**参考实现已运行**。部分复现。表 I 的 B 列全部符合。A 列 N=6 为 0.192591 对 0.20，差 −0.007409，未过两位有效数字。图 2 直接和间接路线最大差分别为 0.0000278、0.011920。
 
 运行记录：
 
-- [Multi-Particle Entanglement Purification Protocols 的主要定量结果能复现吗？](results/murao-multiparticle-purification-20261220/metrics.json)：完整复现。配对态递推 f'=f^2/(2f^2-2f+1) 与密度矩阵模拟差 ≤5.6e-16；表 I 列 A 的 N=2,3,4 下限 0.539461/0.407217/0.312976（原文 0.5395/0.4073/0.313），列 B 两体路线阈值精确等于 5/12、3/8、17/48、11/32；纯态浓缩效率比为 N-1。 限制：N=5,6 原文仅给两位有效数字（0.245、0.20），本次为 0.2442、0.1927。
+- [Multi-Particle Entanglement Purification Protocols 的主要定量结果能复现吗？](results/murao-multiparticle-purification-20261220/metrics.json)：表 I 的 B 列全部符合。A 列 N=6 为 0.192591 对 0.20，差 −0.007409，未过两位有效数字。图 2 直接和间接路线最大差分别为 0.0000278、0.011920。 限制：间接路线超过 0.01。保留未收敛零产率，按轮累乘成功概率。纯态的 N−1 是资源计数。
 
 可复用源码：
 
-- [SciPy](https://github.com/scipy/scipy)（可借用工具；许可：BSD-3-Clause）：用 SciPy/NumPy 精确求根、矩阵对角化与凸优化复算解析模型。
+- [SciPy](https://github.com/scipy/scipy)（可借用工具；许可：BSD-3-Clause）：使用 SciPy 与 NumPy。P1、P2 投影、Werner 约化与两体路线产率。
 
-可实现部分：复用精确矩阵对角化、Bell 基/辛谱判据、密度矩阵信道与 QPT 重构工具。
+可实现部分：P1、P2 投影、Werner 约化与两体路线产率。
 
-缺少的条件：无。原文公式与主要定量结果齐全。
+缺少的条件：间接路线超过 0.01。保留未收敛零产率，按轮累乘成功概率。纯态的 N−1 是资源计数。
 
-比较方式与限制：完整复现。配对态递推 f'=f^2/(2f^2-2f+1) 与密度矩阵模拟差 ≤5.6e-16；表 I 列 A 的 N=2,3,4 下限 0.539461/0.407217/0.312976（原文 0.5395/0.4073/0.313），列 B 两体路线阈值精确等于 5/12、3/8、17/48、11/32；纯态浓缩效率比为 N-1。 详见 directions/control/MURAO_MULTIPARTICLE_PURIFICATION_COMPARISON.md。
+比较方式与限制：间接路线超过 0.01。保留未收敛零产率，按轮累乘成功概率。纯态的 N−1 是资源计数。 详见 directions/control/MURAO_MULTIPARTICLE_PURIFICATION_COMPARISON.md。
 
 来源与版本：
 
@@ -1889,21 +1889,21 @@
 
 平台：双量子比特量子相对熵纠缠与 Bures 度量纠缠的解析解和可分态凸优化。材料：全文。收录：参考库。角色：method。
 
-当前状态：**论文复现已核对**。完整复现。纯态 E_B<=E_R 全符；例 1–4 闭式与 PPT/可分 X 态最小化最大差 4.5e-7 nats；Werner 态 E_F-E_R 下界违背量为 0。预印本式 (62)、(66) 判别式排版笔误按精确本征值核对并单列。
+当前状态：**参考实现已运行**。部分复现。修正图 2 横轴后，F=0.5 的形成纠缠由 0.117619 bit 回到 0。多初值并含边界的实 X 态最小化与例 1–4 闭式最大差 4.67×10⁻¹² nats。
 
 运行记录：
 
-- [Entanglement Measures and Purification Procedures 的主要定量结果能复现吗？](results/vedral-plenio-relative-entropy-20261220/metrics.json)：完整复现。纯态 E_B<=E_R 全符；例 1–4 闭式与 PPT/可分 X 态最小化最大差 4.5e-7 nats；Werner 态 E_F-E_R 下界违背量为 0。预印本式 (62)、(66) 判别式排版笔误按精确本征值核对并单列。 限制：预印本式 (62)、(66) 判别式排版差异单列，按精确本征值计算。
+- [Entanglement Measures and Purification Procedures 的主要定量结果能复现吗？](results/vedral-plenio-relative-entropy-20261220/metrics.json)：修正图 2 横轴后，F=0.5 的形成纠缠由 0.117619 bit 回到 0。多初值并含边界的实 X 态最小化与例 1–4 闭式最大差 4.67×10⁻¹² nats。 限制：搜索限于实 X 态，未完成一般两比特 PPT 可行集的优化。
 
 可复用源码：
 
-- [SciPy](https://github.com/scipy/scipy)（可借用工具；许可：BSD-3-Clause）：用 SciPy/NumPy 精确求根、矩阵对角化与凸优化复算解析模型。
+- [SciPy](https://github.com/scipy/scipy)（可借用工具；许可：BSD-3-Clause）：使用 SciPy 与 NumPy。相对熵的实 X 态约束优化与 Werner 曲线。
 
-可实现部分：复用精确矩阵对角化、Bell 基/辛谱判据、密度矩阵信道与 QPT 重构工具。
+可实现部分：相对熵的实 X 态约束优化与 Werner 曲线。
 
-缺少的条件：无。原文公式与主要定量结果齐全。
+缺少的条件：搜索限于实 X 态，未完成一般两比特 PPT 可行集的优化。
 
-比较方式与限制：完整复现。纯态 E_B<=E_R 全符；例 1–4 闭式与 PPT/可分 X 态最小化最大差 4.5e-7 nats；Werner 态 E_F-E_R 下界违背量为 0。预印本式 (62)、(66) 判别式排版笔误按精确本征值核对并单列。 详见 directions/control/VEDRAL_PLENIO_RELATIVE_ENTROPY_COMPARISON.md。
+比较方式与限制：搜索限于实 X 态，未完成一般两比特 PPT 可行集的优化。 详见 directions/control/VEDRAL_PLENIO_RELATIVE_ENTROPY_COMPARISON.md。
 
 来源与版本：
 
@@ -1915,21 +1915,21 @@
 
 平台：相干态零差/外差、压缩态零差、Fock 计数与带杂质/探测损耗的连续变量密集编码容量。材料：全文。收录：参考库。角色：method。
 
-当前状态：**论文复现已核对**。完整复现。最优交叉光子数 0.477967/1.000000/1.883486（原文 0.478/1/1.88）；n=5 时 V_max,s=0.4864、V_max,F=0.3353（原文约 0.48/0.33）；渐近阈值 1/2 与 1/e、最小探测效率 2/3 与 e/(1+e)、85%/95% 效率下所需压缩量 67.7%/55.3% 与 81.0%/68.6% 全符。预印本式 (3) 多印的 1+ 单列。
+当前状态：**参考实现已运行**。部分复现。三个交点为 0.477967、1、1.883486，符合 0.478、1、1.88。
 
 运行记录：
 
-- [Unconditional Continuous Variable Dense Coding 的主要定量结果能复现吗？](results/ralph-unconditional-dense-coding-20261220/metrics.json)：完整复现。最优交叉光子数 0.477967/1.000000/1.883486（原文 0.478/1/1.88）；n=5 时 V_max,s=0.4864、V_max,F=0.3353（原文约 0.48/0.33）；渐近阈值 1/2 与 1/e、最小探测效率 2/3 与 e/(1+e)、85%/95% 效率下所需压缩量 67.7%/55.3% 与 81.0%/68.6% 全符。预印本式 (3) 多印的 1+ 单列。 限制：预印本式 (3) 相干零差公式多印 1+，按式 (1) Shannon 容量 1/2 log2(1+4n) 复算；n=5 图读约数与精确根差约 0.006。
+- [Unconditional Continuous Variable Dense Coding 的主要定量结果能复现吗？](results/ralph-unconditional-dense-coding-20261220/metrics.json)：三个交点为 0.477967、1、1.883486，符合 0.478、1、1.88。 限制：平均光子数 5 时，两阈值 0.486446、0.335289 对原文约 0.48、0.33 高 0.006446、0.005289，均超原 ±0.005，未找到覆盖全组的统一取点依据。
 
 可复用源码：
 
-- [SciPy](https://github.com/scipy/scipy)（可借用工具；许可：BSD-3-Clause）：用 SciPy/NumPy 精确求根、矩阵对角化与凸优化复算解析模型。
+- [SciPy](https://github.com/scipy/scipy)（可借用工具；许可：BSD-3-Clause）：使用 SciPy 与 NumPy。五种容量的交点与压缩阈值。
 
-可实现部分：复用精确矩阵对角化、Bell 基/辛谱判据、密度矩阵信道与 QPT 重构工具。
+可实现部分：五种容量的交点与压缩阈值。
 
-缺少的条件：无。原文公式与主要定量结果齐全。
+缺少的条件：平均光子数 5 时，两阈值 0.486446、0.335289 对原文约 0.48、0.33 高 0.006446、0.005289，均超原 ±0.005，未找到覆盖全组的统一取点依据。
 
-比较方式与限制：完整复现。最优交叉光子数 0.477967/1.000000/1.883486（原文 0.478/1/1.88）；n=5 时 V_max,s=0.4864、V_max,F=0.3353（原文约 0.48/0.33）；渐近阈值 1/2 与 1/e、最小探测效率 2/3 与 e/(1+e)、85%/95% 效率下所需压缩量 67.7%/55.3% 与 81.0%/68.6% 全符。预印本式 (3) 多印的 1+ 单列。 详见 directions/control/RALPH_UNCONDITIONAL_DENSE_CODING_COMPARISON.md。
+比较方式与限制：平均光子数 5 时，两阈值 0.486446、0.335289 对原文约 0.48、0.33 高 0.006446、0.005289，均超原 ±0.005，未找到覆盖全组的统一取点依据。 详见 directions/control/RALPH_UNCONDITIONAL_DENSE_CODING_COMPARISON.md。
 
 来源与版本：
 
@@ -1941,21 +1941,21 @@
 
 平台：分布式相位估计中独立输入与纯化纠缠输入的物理操作成本比。材料：全文。收录：参考库。角色：method。
 
-当前状态：**论文复现已核对**。完整复现。式 (12) 理想成本比连续交叉点 n*=10.816482（整数 n_min=11）与 92.717361（整数 n_min=93），与式 (13) 近似一致；纯化方案 1/2 给出有限优势区间 [23,71] 与 [11,40]；式 (27) 退相位因子 e^{2gt_c(n-1)} 误差 ≤2.2e-16。
+当前状态：**参考实现已运行**。部分复现。X=100、1000 时连续交点为 10.8165、92.7174，最小整数规模 11、93。
 
 运行记录：
 
-- [Distributed Quantum Computation over Noisy Channels 的主要定量结果能复现吗？](results/cirac-distributed-qc-20261220/metrics.json)：完整复现。式 (12) 理想成本比连续交叉点 n*=10.816482（整数 n_min=11）与 92.717361（整数 n_min=93），与式 (13) 近似一致；纯化方案 1/2 给出有限优势区间 [23,71] 与 [11,40]；式 (27) 退相位因子 e^{2gt_c(n-1)} 误差 ≤2.2e-16。 限制：含噪 n 体保真度采用原文近似 x_n ~ F_s^{n-1}；图 3 未标注唯一参数组，本次按原文标度选取代表性参数验证区间存在性。
+- [Distributed Quantum Computation over Noisy Channels 的主要定量结果能复现吗？](results/cirac-distributed-qc-20261220/metrics.json)：X=100、1000 时连续交点为 10.8165、92.7174，最小整数规模 11、93。 限制：纯化区间采用本地代表参数。v2 图 3 的退相位比较未对齐，原协议所列图 4 未在该版定位。
 
 可复用源码：
 
-- [SciPy](https://github.com/scipy/scipy)（可借用工具；许可：BSD-3-Clause）：用 SciPy/NumPy 精确求根、矩阵对角化与优化复算解析模型。
+- [SciPy](https://github.com/scipy/scipy)（可借用工具；许可：BSD-3-Clause）：使用 SciPy 与 NumPy。分布式计算成本交点和退相位算例。
 
-可实现部分：复用 Wolf 高斯 rim 椭圆最小化、4 比特密度矩阵与波导格林函数工具。
+可实现部分：分布式计算成本交点和退相位算例。
 
-缺少的条件：无。原文公式与主要定量结果齐全。
+缺少的条件：纯化区间采用本地代表参数。v2 图 3 的退相位比较未对齐，原协议所列图 4 未在该版定位。
 
-比较方式与限制：完整复现。式 (12) 理想成本比连续交叉点 n*=10.816482（整数 n_min=11）与 92.717361（整数 n_min=93），与式 (13) 近似一致；纯化方案 1/2 给出有限优势区间 [23,71] 与 [11,40]；式 (27) 退相位因子 e^{2gt_c(n-1)} 误差 ≤2.2e-16。 详见 directions/control/CIRAC_DISTRIBUTED_QC_COMPARISON.md。
+比较方式与限制：纯化区间采用本地代表参数。v2 图 3 的退相位比较未对齐，原协议所列图 4 未在该版定位。 详见 directions/control/CIRAC_DISTRIBUTED_QC_COMPARISON.md。
 
 来源与版本：
 
@@ -1967,21 +1967,21 @@
 
 平台：Bell 对角双比特态的量子隐私放大（QPA/DEJMPS）收敛域与单调函数。材料：全文。收录：参考库。角色：method。
 
-当前状态：**论文复现已核对**。完整复现。式 (1)–(4) 与 4 比特密度矩阵模拟差 ≤1.4e-15；5000 组区域 R 内随机态单调函数 f 严格递增、违背数 0；式 (9) 根 y0=0.205122744（原文 0.205122）；图 1 初态首步 a 下降而 f 上升。
+当前状态：**参考实现已运行**。部分复现。四比特密度矩阵与映射最大差 1.45×10⁻¹⁵，5000 个区域内样本无单调性违背。
 
 运行记录：
 
-- [On the analytical convergence of the QPA procedure 的主要定量结果能复现吗？](results/macchiavello-qpa-convergence-20261220/metrics.json)：完整复现。式 (1)–(4) 与 4 比特密度矩阵模拟差 ≤1.4e-15；5000 组区域 R 内随机态单调函数 f 严格递增、违背数 0；式 (9) 根 y0=0.205122744（原文 0.205122）；图 1 初态首步 a 下降而 f 上升。 限制：双侧 R_y(-pi/2) 电路在原文 Bell 标记下对应局部 Clifford 重排后的 (C,D,A,B)，重标号后与式 (1)–(4) 精确一致。
+- [On the analytical convergence of the QPA procedure 的主要定量结果能复现吗？](results/macchiavello-qpa-convergence-20261220/metrics.json)：四比特密度矩阵与映射最大差 1.45×10⁻¹⁵，5000 个区域内样本无单调性违背。 限制：三次方程根 0.205122744 对正文 0.205122 差 7.44×10⁻⁷，超过原限 5×10⁻⁷，未按事后截位修正。
 
 可复用源码：
 
-- [SciPy](https://github.com/scipy/scipy)（可借用工具；许可：BSD-3-Clause）：用 SciPy/NumPy 精确求根、矩阵对角化与优化复算解析模型。
+- [SciPy](https://github.com/scipy/scipy)（可借用工具；许可：BSD-3-Clause）：使用 SciPy 与 NumPy。QPA 映射、区域内单调性与边界。
 
-可实现部分：复用 Wolf 高斯 rim 椭圆最小化、4 比特密度矩阵与波导格林函数工具。
+可实现部分：QPA 映射、区域内单调性与边界。
 
-缺少的条件：无。原文公式与主要定量结果齐全。
+缺少的条件：三次方程根 0.205122744 对正文 0.205122 差 7.44×10⁻⁷，超过原限 5×10⁻⁷，未按事后截位修正。
 
-比较方式与限制：完整复现。式 (1)–(4) 与 4 比特密度矩阵模拟差 ≤1.4e-15；5000 组区域 R 内随机态单调函数 f 严格递增、违背数 0；式 (9) 根 y0=0.205122744（原文 0.205122）；图 1 初态首步 a 下降而 f 上升。 详见 directions/control/MACCHIAVELLO_QPA_CONVERGENCE_COMPARISON.md。
+比较方式与限制：三次方程根 0.205122744 对正文 0.205122 差 7.44×10⁻⁷，超过原限 5×10⁻⁷，未按事后截位修正。 详见 directions/control/MACCHIAVELLO_QPA_CONVERGENCE_COMPARISON.md。
 
 来源与版本：
 
@@ -1993,21 +1993,21 @@
 
 平台：准一维纳米波导/光子晶体中 N 原子的格林函数矩阵、Fano 透射与集体衰减模。材料：全文。收录：参考库。角色：method。
 
-当前状态：**论文复现已核对**。完整复现。式 (13)/(14) Fano 线形差 ≤2.8e-14；5 原子链在 d=lambda_p/2 处亮模衰减率 5.000000、暗模 ≤4e-16；20 原子规则与随机填充透射谱及 Beer-Lambert 基线吻合；带隙 Toeplitz 矩阵在 kappa_x*d->0 时单亮模本征值 10*J_max。
+当前状态：**参考实现已运行**。部分复现。补做直接解线性方程，11 种几何下与透射乘积式最大差 5.14×10⁻¹⁵。半波长间距的 5 原子链有一个亮模和四个暗模。
 
 运行记录：
 
-- [Atom-light interactions in quasi-1D nanostructures: a Green's function perspective 的主要定量结果能复现吗？](results/asenjo-quasi-1d-green-20261220/metrics.json)：完整复现。式 (13)/(14) Fano 线形差 ≤2.8e-14；5 原子链在 d=lambda_p/2 处亮模衰减率 5.000000、暗模 ≤4e-16；20 原子规则与随机填充透射谱及 Beer-Lambert 基线吻合；带隙 Toeplitz 矩阵在 kappa_x*d->0 时单亮模本征值 10*J_max。 限制：图 3(b) 反射谱与图 5 EIT 未纳入本次指标；近邻近似 (29a) 在 kappa_x*d<1 时偏离精确 Toeplitz 本征值属原文预期。
+- [Atom-light interactions in quasi-1D nanostructures: a Green's function perspective 的主要定量结果能复现吗？](results/asenjo-quasi-1d-green-20261220/metrics.json)：补做直接解线性方程，11 种几何下与透射乘积式最大差 5.14×10⁻¹⁵。半波长间距的 5 原子链有一个亮模和四个暗模。 限制：尚缺图 3(b) 反射谱和图 5 的电磁诱导透明。
 
 可复用源码：
 
-- [SciPy](https://github.com/scipy/scipy)（可借用工具；许可：BSD-3-Clause）：用 SciPy/NumPy 精确求根、矩阵对角化与优化复算解析模型。
+- [SciPy](https://github.com/scipy/scipy)（可借用工具；许可：BSD-3-Clause）：沿用项目科学计算环境，以 NumPy 实现。准一维格林函数、集体模与透射谱。
 
-可实现部分：复用 Wolf 高斯 rim 椭圆最小化、4 比特密度矩阵与波导格林函数工具。
+可实现部分：准一维格林函数、集体模与透射谱。
 
-缺少的条件：无。原文公式与主要定量结果齐全。
+缺少的条件：尚缺图 3(b) 反射谱和图 5 的电磁诱导透明。
 
-比较方式与限制：完整复现。式 (13)/(14) Fano 线形差 ≤2.8e-14；5 原子链在 d=lambda_p/2 处亮模衰减率 5.000000、暗模 ≤4e-16；20 原子规则与随机填充透射谱及 Beer-Lambert 基线吻合；带隙 Toeplitz 矩阵在 kappa_x*d->0 时单亮模本征值 10*J_max。 详见 directions/control/ASENJO_QUASI_1D_GREEN_COMPARISON.md。
+比较方式与限制：尚缺图 3(b) 反射谱和图 5 的电磁诱导透明。 详见 directions/control/ASENJO_QUASI_1D_GREEN_COMPARISON.md。
 
 来源与版本：
 
@@ -2019,21 +2019,21 @@
 
 平台：二次能带光子晶体波导中的单原子诱导腔、长程偶极交换与协作度标度。材料：全文。收录：参考库。角色：method。
 
-当前状态：**论文复现已核对**。完整复现。束缚态方程 (delta-Delta)*sqrt(delta)=2*beta^(3/2) 与动量空间积分求根最大相对差 0.71%；Delta=-beta 共振点 P_e=P_p=0.5；有效腔长 L~1/sqrt(delta) 与 C_L=(lambda/L)*C_lambda 标度全符。
+当前状态：**参考实现已运行**。部分复现。Δ/β=−5 时旧解的相对差为 4.316%，原报告误报 0.651%。按参考值作分母并分段积分，五点最大相对差降至 7.93×10⁻¹⁵，低于 1%。
 
 运行记录：
 
-- [Quantum many-body models with cold atoms coupled to photonic crystals 的主要定量结果能复现吗？](results/douglas-photonic-crystal-20261220/metrics.json)：完整复现。束缚态方程 (delta-Delta)*sqrt(delta)=2*beta^(3/2) 与动量空间积分求根最大相对差 0.71%；Delta=-beta 共振点 P_e=P_p=0.5；有效腔长 L~1/sqrt(delta) 与 C_L=(lambda/L)*C_lambda 标度全符。 限制：图 3(b) 的 FDTD 数值点需 Maxwell 求解器，本次核对单带解析模型；多体相图属于展望讨论，未单列仿真目标。
+- [Quantum many-body models with cold atoms coupled to photonic crystals 的主要定量结果能复现吗？](results/douglas-photonic-crystal-20261220/metrics.json)：Δ/β=−5 时旧解的相对差为 4.316%，原报告误报 0.651%。按参考值作分母并分段积分，五点最大相对差降至 7.93×10⁻¹⁵，低于 1%。 限制：图 3(b) 四档失谐的单带曲线和 FDTD 比较仍缺。
 
 可复用源码：
 
-- [SciPy](https://github.com/scipy/scipy)（可借用工具；许可：BSD-3-Clause）：用 SciPy/NumPy 精确求根、矩阵对角化与优化复算解析模型。
+- [SciPy](https://github.com/scipy/scipy)（可借用工具；许可：BSD-3-Clause）：使用 SciPy 与 NumPy。带隙束缚态求根与动量积分。
 
-可实现部分：复用 Wolf 高斯 rim 椭圆最小化、4 比特密度矩阵与波导格林函数工具。
+可实现部分：带隙束缚态求根与动量积分。
 
-缺少的条件：无。原文公式与主要定量结果齐全。
+缺少的条件：图 3(b) 四档失谐的单带曲线和 FDTD 比较仍缺。
 
-比较方式与限制：完整复现。束缚态方程 (delta-Delta)*sqrt(delta)=2*beta^(3/2) 与动量空间积分求根最大相对差 0.71%；Delta=-beta 共振点 P_e=P_p=0.5；有效腔长 L~1/sqrt(delta) 与 C_L=(lambda/L)*C_lambda 标度全符。 详见 directions/control/DOUGLAS_PHOTONIC_CRYSTAL_COMPARISON.md。
+比较方式与限制：图 3(b) 四档失谐的单带曲线和 FDTD 比较仍缺。 详见 directions/control/DOUGLAS_PHOTONIC_CRYSTAL_COMPARISON.md。
 
 来源与版本：
 
@@ -2045,21 +2045,21 @@
 
 平台：非对称双模高斯态的 GLEMS/GMEMS 最优行列式、极值排序反转与 PPT 辛本征值下界。材料：全文。收录：参考库。角色：method。
 
-当前状态：**论文复现已核对**。完整复现。式 (41) GMEMS 闭式与 Wolf rim 椭圆最小化最大相对差 0；复现图 2（a=5）低 g 排序反转区与边界；200 组随机态满足式 (43) nu_tilde_opt <= nu_tilde，对称纠缠混态取等号。
+当前状态：**参考实现已运行**。部分复现。式 (42) 的大于等于对应排序保持。纠正方向后，图 2 本地网格有 90 个反转点。200 个样本未见式 (43) 违背。
 
 运行记录：
 
-- [Gaussian measures of entanglement versus negativities: the ordering of two-mode Gaussian states 的主要定量结果能复现吗？](results/adesso-gaussian-ordering-20261220/metrics.json)：完整复现。式 (41) GMEMS 闭式与 Wolf rim 椭圆最小化最大相对差 0；复现图 2（a=5）低 g 排序反转区与边界；200 组随机态满足式 (43) nu_tilde_opt <= nu_tilde，对称纠缠混态取等号。 限制：预印本式 (39) 中/低 g 分支在较大 d 处给出非物理值，GLEMS 采用 Wolf 原文 rim 椭圆最小化；式 (30) 根式仅作用于 m_opt 与 m_opt-1 各自项。
+- [Gaussian measures of entanglement versus negativities: the ordering of two-mode Gaussian states 的主要定量结果能复现吗？](results/adesso-gaussian-ordering-20261220/metrics.json)：式 (42) 的大于等于对应排序保持。纠正方向后，图 2 本地网格有 90 个反转点。200 个样本未见式 (43) 违背。 限制：式 (39) 低 g 分支未解，图 3、4 未与原曲线完整对照。
 
 可复用源码：
 
-- [SciPy](https://github.com/scipy/scipy)（可借用工具；许可：BSD-3-Clause）：用 SciPy/NumPy 精确求根、矩阵对角化与优化复算解析模型。
+- [SciPy](https://github.com/scipy/scipy)（可借用工具；许可：BSD-3-Clause）：使用 SciPy 与 NumPy。高斯态最优行列式与排序反转区域。
 
-可实现部分：复用 Wolf 高斯 rim 椭圆最小化、4 比特密度矩阵与波导格林函数工具。
+可实现部分：高斯态最优行列式与排序反转区域。
 
-缺少的条件：无。原文公式与主要定量结果齐全。
+缺少的条件：式 (39) 低 g 分支未解，图 3、4 未与原曲线完整对照。
 
-比较方式与限制：完整复现。式 (41) GMEMS 闭式与 Wolf rim 椭圆最小化最大相对差 0；复现图 2（a=5）低 g 排序反转区与边界；200 组随机态满足式 (43) nu_tilde_opt <= nu_tilde，对称纠缠混态取等号。 详见 directions/control/ADESSO_GAUSSIAN_ORDERING_COMPARISON.md。
+比较方式与限制：式 (39) 低 g 分支未解，图 3、4 未与原曲线完整对照。 详见 directions/control/ADESSO_GAUSSIAN_ORDERING_COMPARISON.md。
 
 来源与版本：
 
@@ -2071,21 +2071,21 @@
 
 平台：双模高斯态的 GMEMS/GLEMS 标准形、纯度空间可分/共存/仅纠缠分区、热噪声纠缠猝死与平均对数负性。材料：全文。收录：参考库。角色：method。
 
-当前状态：**论文复现已核对**。完整复现。式 (67) GLEMS 谱 (1,1/mu) 误差 ≤2.6e-15，与 Adesso 2005 交叉差 8.9e-16；表 I 与图 4 纯度分区及式 (70) 对称上限全符；式 (71) 在 Gamma*t=1.2 纠缠猝死；式 (91) 闭式差 ≤1.1e-15，平均对数负性相对误差 2.6%–4.4%。
+当前状态：**参考实现已运行**。部分复现。GLEMS 辛谱与 (1,1/μ) 最大差 2.56×10⁻¹⁵，式 (91) 最大差 1.06×10⁻¹⁵。
 
 运行记录：
 
-- [Extremal entanglement and mixedness in continuous variable systems 的主要定量结果能复现吗？](results/adesso-extremal-entanglement-20261220/metrics.json)：完整复现。式 (67) GLEMS 谱 (1,1/mu) 误差 ≤2.6e-15，与 Adesso 2005 交叉差 8.9e-16；表 I 与图 4 纯度分区及式 (70) 对称上限全符；式 (71) 在 Gamma*t=1.2 纠缠猝死；式 (91) 闭式差 ≤1.1e-15，平均对数负性相对误差 2.6%–4.4%。 限制：预印本 v3 式 (90) 的 E_N^max 印刷闭式在所测点给出负括号，E_N^max 直接由式 (62)–(64) 协方差矩阵计算；式 (91) 闭式与数值一致。
+- [Extremal entanglement and mixedness in continuous variable systems 的主要定量结果能复现吗？](results/adesso-extremal-entanglement-20261220/metrics.json)：GLEMS 辛谱与 (1,1/μ) 最大差 2.56×10⁻¹⁵，式 (91) 最大差 1.06×10⁻¹⁵。 限制：误差只检查 p=2 的三个例子。缺图 6–9 广义熵反转面、上下界及 p>2 反转。
 
 可复用源码：
 
-- [SciPy](https://github.com/scipy/scipy)（可借用工具；许可：BSD-3-Clause）：用 SciPy/NumPy 精确求根、矩阵对角化与优化复算解析模型。
+- [SciPy](https://github.com/scipy/scipy)（可借用工具；许可：BSD-3-Clause）：沿用项目科学计算环境，以 NumPy 实现。极值高斯态的纯度分区与对数负性。
 
-可实现部分：复用 Wolf 高斯 rim 椭圆最小化与双模协方差矩阵工具。
+可实现部分：极值高斯态的纯度分区与对数负性。
 
-缺少的条件：无。原文公式与主要定量结果齐全。
+缺少的条件：误差只检查 p=2 的三个例子。缺图 6–9 广义熵反转面、上下界及 p>2 反转。
 
-比较方式与限制：完整复现。式 (67) GLEMS 谱 (1,1/mu) 误差 ≤2.6e-15，与 Adesso 2005 交叉差 8.9e-16；表 I 与图 4 纯度分区及式 (70) 对称上限全符；式 (71) 在 Gamma*t=1.2 纠缠猝死；式 (91) 闭式差 ≤1.1e-15，平均对数负性相对误差 2.6%–4.4%。 详见 directions/control/ADESSO_EXTREMAL_ENTANGLEMENT_COMPARISON.md。
+比较方式与限制：误差只检查 p=2 的三个例子。缺图 6–9 广义熵反转面、上下界及 p>2 反转。 详见 directions/control/ADESSO_EXTREMAL_ENTANGLEMENT_COMPARISON.md。
 
 来源与版本：
 
@@ -2097,21 +2097,21 @@
 
 平台：连续变量双模高斯态的加性与乘性 EPR steering 判据，以及 Werner 态的线性 steering 不等式阈值。材料：全文。收录：参考库。角色：method。
 
-当前状态：**论文复现已核对**。完整复现。CV 可分/加性/乘性边界与协方差矩阵差 ≤1.8e-15，且满足 mult < add < sep；Werner 态式 (39) 阈值 (sqrt5-1)/2=0.618034、式 (57)/(66) 阈值 1/sqrt3=0.577350、式 (64) 阈值 1/sqrt2=0.707107，可分界 1/3 与理论 steering 界 1/2 全符。
+当前状态：**参考实现已运行**。部分复现。式 (74) 按 (1+4n)/(4√(n(1+n))) 计算，n=1 得 0.883883。式 (64) 在 μ=0.65 的比值由 1.30 改为 0.919239。式 (57)、(66) 独立求根均为 0.577350。
 
 运行记录：
 
-- [Experimental criteria for steering and the Einstein-Podolsky-Rosen paradox 的主要定量结果能复现吗？](results/cavalcanti-steering-criteria-20261220/metrics.json)：完整复现。CV 可分/加性/乘性边界与协方差矩阵差 ≤1.8e-15，且满足 mult < add < sep；Werner 态式 (39) 阈值 (sqrt5-1)/2=0.618034、式 (57)/(66) 阈值 1/sqrt3=0.577350、式 (64) 阈值 1/sqrt2=0.707107，可分界 1/3 与理论 steering 界 1/2 全符。 限制：CV 协方差矩阵采用 [x,p]=2i 归一（真空方差 1）；多设置非线性判据的一般 N 设置情形未单列。
+- [Experimental criteria for steering and the Einstein-Podolsky-Rosen paradox 的主要定量结果能复现吗？](results/cavalcanti-steering-criteria-20261220/metrics.json)：式 (74) 按 (1+4n)/(4√(n(1+n))) 计算，n=1 得 0.883883。式 (64) 在 μ=0.65 的比值由 1.30 改为 0.919239。式 (57)、(66) 独立求根均为 0.577350。 限制：普通导引理论界 μ=1/2 仍为引用值，图 2 的完整边界尚未独立对照。
 
 可复用源码：
 
-- [SciPy](https://github.com/scipy/scipy)（可借用工具；许可：BSD-3-Clause）：用 SciPy/NumPy 精确求根、矩阵对角化与优化复算解析模型。
+- [SciPy](https://github.com/scipy/scipy)（可借用工具；许可：BSD-3-Clause）：沿用项目科学计算环境，以 NumPy 实现。EPR 导引的协方差边界和 Werner 阈值。
 
-可实现部分：复用 Wolf 高斯 rim 椭圆最小化与双模协方差矩阵工具。
+可实现部分：EPR 导引的协方差边界和 Werner 阈值。
 
-缺少的条件：无。原文公式与主要定量结果齐全。
+缺少的条件：普通导引理论界 μ=1/2 仍为引用值，图 2 的完整边界尚未独立对照。
 
-比较方式与限制：完整复现。CV 可分/加性/乘性边界与协方差矩阵差 ≤1.8e-15，且满足 mult < add < sep；Werner 态式 (39) 阈值 (sqrt5-1)/2=0.618034、式 (57)/(66) 阈值 1/sqrt3=0.577350、式 (64) 阈值 1/sqrt2=0.707107，可分界 1/3 与理论 steering 界 1/2 全符。 详见 directions/control/CAVALCANTI_STEERING_CRITERIA_COMPARISON.md。
+比较方式与限制：普通导引理论界 μ=1/2 仍为引用值，图 2 的完整边界尚未独立对照。 详见 directions/control/CAVALCANTI_STEERING_CRITERIA_COMPARISON.md。
 
 来源与版本：
 
@@ -2123,21 +2123,21 @@
 
 平台：量子信道—态同构、twirl 不变量、最优传态保真度与束缚纠缠态、结论性滤波与准蒸馏。材料：全文。收录：参考库。角色：method。
 
-当前状态：**论文复现已核对**。完整复现。式 (29)–(30) f=(Fd+1)/(d+1) 与 200 组 Haar 随机输入模拟差 ≤1.1e-16；经典极限 f_cl=2/(d+1)；2x4 束缚纠缠态 f_max=0.638889/0.657407/0.664141 ≤2/3；式 (31)–(32) 结论性滤波 p=2a^2b^2 输出 F=f=1。
+当前状态：**参考实现已运行**。部分复现。同向信道与 (Fd+1)/(d+1) 最大差 2.23×10⁻¹⁶。加入混态准蒸馏，n=16 时单态份额 0.997403，成功率 0.002350。
 
 运行记录：
 
-- [General teleportation channel, singlet fraction, and quasidistillation 的主要定量结果能复现吗？](results/horodecki-teleportation-singlet-fraction-20261220/metrics.json)：完整复现。式 (29)–(30) f=(Fd+1)/(d+1) 与 200 组 Haar 随机输入模拟差 ≤1.1e-16；经典极限 f_cl=2/(d+1)；2x4 束缚纠缠态 f_max=0.638889/0.657407/0.664141 ≤2/3；式 (31)–(32) 结论性滤波 p=2a^2b^2 输出 F=f=1。 限制：束缚纠缠态上界以 2x4 Horodecki 边沿 PPTES 族为代表；高维准蒸馏的一般收敛速率未展开。
+- [General teleportation channel, singlet fraction, and quasidistillation 的主要定量结果能复现吗？](results/horodecki-teleportation-singlet-fraction-20261220/metrics.json)：同向信道与 (Fd+1)/(d+1) 最大差 2.23×10⁻¹⁶。加入混态准蒸馏，n=16 时单态份额 0.997403，成功率 0.002350。 限制：缺满秩和阈值混态优化。有限族的输入平均不能证明一般最优信道等式。
 
 可复用源码：
 
-- [SciPy](https://github.com/scipy/scipy)（可借用工具；许可：BSD-3-Clause）：用 SciPy/NumPy 精确求根、矩阵对角化与优化复算解析模型。
+- [SciPy](https://github.com/scipy/scipy)（可借用工具；许可：BSD-3-Clause）：沿用项目科学计算环境，以 NumPy 实现。同向信道、滤波与混态准蒸馏。
 
-可实现部分：复用 Wolf 高斯 rim 椭圆最小化与双模协方差矩阵工具。
+可实现部分：同向信道、滤波与混态准蒸馏。
 
-缺少的条件：无。原文公式与主要定量结果齐全。
+缺少的条件：缺满秩和阈值混态优化。有限族的输入平均不能证明一般最优信道等式。
 
-比较方式与限制：完整复现。式 (29)–(30) f=(Fd+1)/(d+1) 与 200 组 Haar 随机输入模拟差 ≤1.1e-16；经典极限 f_cl=2/(d+1)；2x4 束缚纠缠态 f_max=0.638889/0.657407/0.664141 ≤2/3；式 (31)–(32) 结论性滤波 p=2a^2b^2 输出 F=f=1。 详见 directions/control/HORODECKI_TELEPORTATION_SINGLET_FRACTION_COMPARISON.md。
+比较方式与限制：缺满秩和阈值混态优化。有限族的输入平均不能证明一般最优信道等式。 详见 directions/control/HORODECKI_TELEPORTATION_SINGLET_FRACTION_COMPARISON.md。
 
 来源与版本：
 
@@ -2149,21 +2149,21 @@
 
 平台：四比特纯态的九类 SLOCC 等价类、复正交合同不变量、纠缠单调量与最优单拷贝蒸馏。材料：全文。收录：参考库。角色：method。
 
-当前状态：**论文复现已核对**。完整复现。定理 2 的 9 类标准族及非零谱重数全符；W4 任意两比特约化并发度 0.5（差 6e-17），L_a4(a=0) 对 2、3 比特取偏迹并发度 2/3；交替 SL(2,C) 白化使单比特约化与 I/2 差 ≤1.4e-9，M1 由 1.9274 增至 3.0070，M4 由 1.0992 增至 1.4364。
+当前状态：**参考实现已运行**。部分复现。补上 CKW 归一化因子 4，GHZ 三缠结从 0.25 变为 1。核对九族特征多项式和局域过滤后的不变量。
 
 运行记录：
 
-- [Four qubits can be entangled in nine different ways 的主要定量结果能复现吗？](results/verstraete-four-qubit-slocc-20261220/metrics.json)：完整复现。定理 2 的 9 类标准族及非零谱重数全符；W4 任意两比特约化并发度 0.5（差 6e-17），L_a4(a=0) 对 2、3 比特取偏迹并发度 2/3；交替 SL(2,C) 白化使单比特约化与 I/2 差 ≤1.4e-9，M1 由 1.9274 增至 3.0070，M4 由 1.0992 增至 1.4364。 限制：复正交合同与一般局域幺正分开处理；M2 在复特征值相位下不一定单调上升，已如实记录。
+- [Four qubits can be entangled in nine different ways 的主要定量结果能复现吗？](results/verstraete-four-qubit-slocc-20261220/metrics.json)：补上 CKW 归一化因子 4，GHZ 三缠结从 0.25 变为 1。核对九族特征多项式和局域过滤后的不变量。 限制：仍缺 Jordan 块与代表轨道等价性、混态约化三缠结及完整单调量比较。复谱相位不能直接否定单调性。
 
 可复用源码：
 
-- [SciPy](https://github.com/scipy/scipy)（可借用工具；许可：BSD-3-Clause）：用 SciPy/NumPy 精确求根、矩阵对角化与优化复算解析模型。
+- [SciPy](https://github.com/scipy/scipy)（可借用工具；许可：BSD-3-Clause）：沿用项目科学计算环境，以 NumPy 实现。四比特轨道的谱不变量与约化三缠结。
 
-可实现部分：复用 Wolf 高斯 rim 椭圆最小化与双模协方差矩阵工具。
+可实现部分：四比特轨道的谱不变量与约化三缠结。
 
-缺少的条件：无。原文公式与主要定量结果齐全。
+缺少的条件：仍缺 Jordan 块与代表轨道等价性、混态约化三缠结及完整单调量比较。复谱相位不能直接否定单调性。
 
-比较方式与限制：完整复现。定理 2 的 9 类标准族及非零谱重数全符；W4 任意两比特约化并发度 0.5（差 6e-17），L_a4(a=0) 对 2、3 比特取偏迹并发度 2/3；交替 SL(2,C) 白化使单比特约化与 I/2 差 ≤1.4e-9，M1 由 1.9274 增至 3.0070，M4 由 1.0992 增至 1.4364。 详见 directions/control/VERSTRAETE_FOUR_QUBIT_SLOCC_COMPARISON.md。
+比较方式与限制：仍缺 Jordan 块与代表轨道等价性、混态约化三缠结及完整单调量比较。复谱相位不能直接否定单调性。 详见 directions/control/VERSTRAETE_FOUR_QUBIT_SLOCC_COMPARISON.md。
 
 来源与版本：
 

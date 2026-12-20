@@ -23,69 +23,79 @@ def chain_K(N, c, periodic=True, self_term=True):
     return K
 
 
-def evolve_cm(K, t, c, switching_time=0.0):
-    """Exact second-moment evolution from the uncoupled ground state Gamma(0) = I.
+def _mode_step(omega, dt):
+    cosine = np.cos(omega * dt)
+    sine = np.sin(omega * dt)
+    return np.stack((cosine, sine / omega, -omega * sine, cosine), axis=-1).reshape(-1, 2, 2)
 
-    If switching_time > 0, c(s) = c * min(1, s / switching_time) is ramped linearly on [0, t]
-    and integrated by Magnus/ midpoint substeps; otherwise the sudden switch is exact in normal modes.
-    """
-    N = K.shape[0]
-    if switching_time <= 0.0 or t <= 0.0:
-        w, V = np.linalg.eigh(K)
-        om = np.sqrt(w)
-        C = V @ np.diag(np.cos(om * t)) @ V.T
-        S = V @ np.diag(np.sin(om * t) / om) @ V.T
-        Cd = V @ np.diag(-om * np.sin(om * t)) @ V.T
-        Sd = V @ np.diag(np.cos(om * t)) @ V.T
-        return np.block([[C @ C.T + S @ S.T, C @ Cd.T + S @ Sd.T],
-                         [Cd @ C.T + Sd @ S.T, Cd @ Cd.T + Sd @ Sd.T]])
-    # Time-dependent quadratic Hamiltonian: propagator over M steps using exact 2x2 block at midpoint
-    M = max(200, int(t * 200))
-    dt = t / M
-    U = np.eye(2 * N)
-    base = np.eye(N) - K + np.diag(np.diag(K)) * 0.0  # unused placeholder
-    for m in range(M):
-        s = (m + 0.5) * dt
-        frac = min(1.0, s / switching_time)
-        # H = 0.5 p^2 + 0.5 q^T [(1-frac) I + frac K] q (assuming baseline K with c=0 is identity)
-        K_mid = (1.0 - frac) * np.eye(N) + frac * K
-        w, V = np.linalg.eigh(K_mid)
-        om = np.sqrt(np.maximum(w, 1e-14))
-        C = V @ np.diag(np.cos(om * dt)) @ V.T
-        S = V @ np.diag(np.sin(om * dt) / om) @ V.T
-        Cd = V @ np.diag(-om * np.sin(om * dt)) @ V.T
-        Sd = V @ np.diag(np.cos(om * dt)) @ V.T
-        U = np.block([[C, S], [Cd, Sd]]) @ U
-    return U @ U.T
+
+def _covariance_samples(K, times, switching_time=0.0):
+    """Yield covariances at ascending times, ordered as all q then all p."""
+    w, modes = np.linalg.eigh(K)
+    omega = np.sqrt(w)
+    ramp_time = 0.0
+    ramp = np.broadcast_to(np.eye(2), (len(w), 2, 2))
+    for t in times:
+        target = min(max(0.0, t), switching_time)
+        if target > ramp_time:
+            steps = math.ceil((target - ramp_time) * 200)
+            dt = (target - ramp_time) / steps
+            for step in range(steps):
+                fraction = (ramp_time + (step + 0.5) * dt) / switching_time
+                ramp = _mode_step(np.sqrt(1.0 + fraction * (w - 1.0)), dt) @ ramp
+            ramp_time = target
+        propagator = _mode_step(omega, t - ramp_time) @ ramp
+        cm = propagator @ propagator.transpose(0, 2, 1)
+        qq = (modes * cm[:, 0, 0]) @ modes.T
+        qp = (modes * cm[:, 0, 1]) @ modes.T
+        pp = (modes * cm[:, 1, 1]) @ modes.T
+        yield np.block([[qq, qp], [qp.T, pp]])
+
+
+def evolve_cm(K, t, c, switching_time=0.0):
+    """Evolve the uncoupled vacuum, optionally ramping linearly to the final K."""
+    return next(_covariance_samples(K, [t], switching_time))
 
 
 def log_negativity_pair(Gamma, i, j, N):
     """Logarithmic negativity E_N = max(0, -ln(nu_tilde_-)) in units where vacuum CM = I."""
-    idx = [i, j, N + i, N + j]
+    idx = [i, N + i, j, N + j]
     V = Gamma[np.ix_(idx, idx)]
-    a, b, g = V[:2, :2], V[2:, 2:], V[:2, 2:]
-    Delta = np.linalg.det(a) + np.linalg.det(b) - 2.0 * np.linalg.det(g)
-    disc = max(0.0, Delta * Delta - 4.0 * np.linalg.det(V))
-    nu = math.sqrt(max(0.0, 0.5 * (Delta - math.sqrt(disc))))
-    return max(0.0, -math.log(nu)) if nu > 0 else 0.0
+    # Partial transpose flips p_j. Cholesky gives a Hermitian matrix
+    # with the same spectrum as i Omega V_PT.
+    omega_pt = np.array([[0, 1, 0, 0], [-1, 0, 0, 0],
+                         [0, 0, 0, -1], [0, 0, 1, 0]])
+    L = np.linalg.cholesky(V)
+    nu = np.min(np.abs(np.linalg.eigvalsh(1j * (L.T @ omega_pt @ L))))
+    return max(0.0, -math.log(nu))
+
+
+def _first_peak_time(times, values):
+    for k in range(1, len(values) - 1):
+        if values[k] > 1e-12 and values[k - 1] < values[k] >= values[k + 1]:
+            return float(times[k])
+    return None
 
 
 def run(output, plot=False):
     output.parent.mkdir(parents=True, exist_ok=True)
     rows = []
     # Fig. 1: N=8 periodic (sites 0 and 4) and open (sites 0 and 7), c = 0.1, 0.2, 0.3.
-    ts = np.linspace(0.0, 6.0, 241)
+    ts = np.linspace(0.0, 50.0, 2001)
+    periodic_times = ts[ts <= 40.0]
     summary = []
     for c in (0.1, 0.2, 0.3):
         K_per = chain_K(8, c, periodic=True)
         K_open = chain_K(8, c, periodic=False)
-        per_vals = [log_negativity_pair(evolve_cm(K_per, t, c), 0, 4, 8) for t in ts]
-        open_vals = [log_negativity_pair(evolve_cm(K_open, t, c), 0, 7, 8) for t in ts]
+        per_vals = [log_negativity_pair(cm, 0, 4, 8) for cm in _covariance_samples(K_per, ts)]
+        open_vals = [log_negativity_pair(cm, 0, 7, 8) for cm in _covariance_samples(K_open, ts)]
         for t, ep, eo in zip(ts, per_vals, open_vals):
             rows.append(dict(c=c, t=float(t), E_periodic=ep, E_open=eo))
-        summary.append(dict(c=c, periodic_max=float(max(per_vals)), open_max=float(max(open_vals)),
-                            periodic_first_peak_t=float(ts[int(np.argmax(per_vals))]),
-                            open_first_peak_t=float(ts[int(np.argmax(open_vals))])))
+        periodic_vals = per_vals[:len(periodic_times)]
+        summary.append(dict(c=c, periodic_max=float(max(periodic_vals)), open_max=float(max(open_vals)),
+                            periodic_first_peak_t=_first_peak_time(periodic_times, periodic_vals),
+                            open_first_peak_t=_first_peak_time(ts, open_vals),
+                            open_max_t_le_6=float(max(v for t, v in zip(ts, open_vals) if t <= 6.0))))
 
     # Ground-state endpoint entanglement of the interacting N=8 chain (adiabatic limit reference).
     K_gs8 = chain_K(8, 0.1, periodic=False)
@@ -98,11 +108,10 @@ def run(output, plot=False):
     # Fig. 2: open chain N=8, c=0.1, maximum endpoint entanglement vs switching time t'.
     switch_rows = []
     for tp in (0.0, 0.25, 0.5, 1.0, 2.0, 4.0, 8.0, 24.0):
-        t_end = max(4.0, 2.0 * tp + 2.0)
-        grid = np.linspace(0.0, t_end, 80)
-        mx = max(log_negativity_pair(evolve_cm(chain_K(8, 0.1, periodic=False), t, 0.1, switching_time=tp), 0, 7, 8)
-                 for t in grid)
-        switch_rows.append(dict(switching_time=tp, max_E_N=mx))
+        # Use the same observation duration after the end of each ramp.
+        grid = np.concatenate((ts[ts < tp], tp + ts))
+        mx = max(log_negativity_pair(cm, 0, 7, 8) for cm in _covariance_samples(K_gs8, grid, tp))
+        switch_rows.append(dict(switching_time=tp, max_E_N=mx, time_end=float(grid[-1])))
 
     # Two-oscillator system at c=0.4: direct dipole coupling -2 c q1 q2 (no self-term) and spring model.
     K2_direct = chain_K(2, 0.4, periodic=True, self_term=False)
@@ -110,19 +119,28 @@ def run(output, plot=False):
     K2_spring = chain_K(2, 0.4, periodic=False, self_term=True)
     mx_spring = max(log_negativity_pair(evolve_cm(K2_spring, t, 0.4), 0, 1, 2) for t in np.linspace(0, 10, 1001))
 
-    passed = (gs_endpoints > 0.0
-              and all(s["periodic_max"] > 0.1 and s["open_max"] > 0.05 for s in summary)
-              and switch_rows[0]["max_E_N"] > 0.9 * summary[0]["open_max"]
-              and switch_rows[2]["max_E_N"] > 0.95 * switch_rows[0]["max_E_N"]
-              and switch_rows[-1]["max_E_N"] < switch_rows[0]["max_E_N"]
-              and mx_direct > 0.6)
+    source = "https://arxiv.org/pdf/quant-ph/0311113v3"
     metrics = dict(
-        paper_reproduced=bool(passed),
+        paper_reproduced=False,
         fig1_summary=summary,
         interacting_ground_state_endpoints_N8_c0_1=gs_endpoints,
         fig2_switching=switch_rows,
         two_oscillators_c0_4=dict(max_E_N_direct_coupling=mx_direct, max_E_N_spring_model=mx_spring, paper_claim="> 0.6"),
-        note="Sudden-switch normal-mode propagator exact; linear switching integrated with midpoint exact substeps (200 steps/unit time).",
+        figure_status=dict(
+            fig1=dict(status="computed_without_paper_curve_comparison", source=source + "#page=2",
+                      periodic_window=[0, 40], open_window=[0, 50], sample_step=0.025,
+                      csv_periodic_data_through=50),
+            fig2=dict(status="local_scan_without_paper_curve_comparison", source=source,
+                      protocol="Linear ramps; sample through 50 time units after each ramp.",
+                      sample_step=0.025),
+            fig3=dict(status="not_computed", reason="Finite-temperature and finite-Q bath dynamics are absent."),
+        ),
+        local_checks=dict(
+            direct_coupling_threshold=dict(
+                source=source, criterion="E_N > 0.6", simulated_max=mx_direct,
+                log_base="e", window=[0, 10], sample_step=0.01, passed=mx_direct > 0.6),
+        ),
+        note="Natural-log units. Exact sudden-switch and post-ramp evolution; midpoint ramp substeps of at most 0.005.",
     )
     output.write_text(json.dumps(metrics, ensure_ascii=False, indent=2))
     with output.with_name("comparison.csv").open("w", newline="") as f:
@@ -136,13 +154,15 @@ def run(output, plot=False):
         fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(10.5, 4.0))
         for c, col in ((0.1, "0.25"), (0.2, "0.5"), (0.3, "0.75")):
             sub = [r for r in rows if r["c"] == c]
-            ax1.plot([r["t"] for r in sub], [r["E_periodic"] for r in sub], color=col, lw=1.2, label=f"Periodic c={c}")
+            periodic = [r for r in sub if r["t"] <= periodic_times[-1]]
+            ax1.plot([r["t"] for r in periodic], [r["E_periodic"] for r in periodic],
+                     color=col, lw=1.2, label=f"Periodic c={c}")
             ax1.plot([r["t"] for r in sub], [r["E_open"] for r in sub], color=col, ls="--", lw=1.1)
         ax1.set(xlabel="t", ylabel="Logarithmic negativity E_N", title="Eisert et al. Fig. 1: N=8 chains")
         ax1.legend(fontsize=8)
         ax2.plot([r["switching_time"] for r in switch_rows], [r["max_E_N"] for r in switch_rows], "bo-", lw=1.3)
         ax2.axvline(1.0, color="gray", ls=":", lw=0.9)
-        ax2.set(xlabel="Switching time t'", ylabel="Max endpoint E_N", title="Fig. 2: open chain N=8, c=0.1")
+        ax2.set(xlabel="Switching time t'", ylabel="Max endpoint E_N", title="Fig. 2 local scan: open chain N=8, c=0.1")
         fig.tight_layout()
         fig.savefig(output.with_name("comparison.png"), dpi=150)
     return metrics

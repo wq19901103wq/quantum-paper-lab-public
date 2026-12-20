@@ -23,24 +23,20 @@ def p_no_error(Delta, kappa, n_leg=80):
     xg, wg = leggauss(n_leg)
     us = xg * half
     ws = wg * half
-    s = np.arange(-5, 6)
+    s = np.arange(-12, 13)
     phases = np.exp(-1j * np.outer(us, 2.0 * s * math.sqrt(math.pi)))
     total = 0.0
     for u, wu in zip(us, ws):
         psis = np.array([float(codeword_raw(2.0 * ss * math.sqrt(math.pi) + u, Delta, kappa)) / norm for ss in s])
-        # integrate over v in [-half, half] analytically via 80-point Gauss-Legendre on the smooth |f(u,v)|^2
-        vg, vw = leggauss(n_leg)
-        vs = vg * half
-        ws_v = vw * half
-        mat = math.pi ** (-0.5) * np.abs(np.exp(-1j * np.outer(vs, 2.0 * s * math.sqrt(math.pi))) @ psis) ** 2
-        total += wu * float(np.sum(ws_v * mat))
+        mat = math.pi ** (-0.5) * np.abs(phases @ psis) ** 2
+        total += wu * float(np.sum(ws * mat))
     return total
 
 
 def correct_x_shift(u1, u2):
     """Eqs. (14)-(17): residual shift after x-error correction and whether a logical X occurred."""
     resid = u1 - 0.5 * float(np.mod(2.0 * u1 + 2.0 * u2 + math.sqrt(math.pi), 2.0 * math.sqrt(math.pi)) - math.sqrt(math.pi))
-    logical_x = abs(u1 + u2) >= math.sqrt(math.pi) / 2.0
+    logical_x = bool(math.floor((u1 + u2) / math.sqrt(math.pi) + 0.5) % 2)
     return resid, logical_x
 
 
@@ -55,7 +51,36 @@ def check_circuit_rule():
         expected_x = abs(u1 + u2) >= math.sqrt(math.pi) / 2.0
         if lx != expected_x or abs(abs(diff) - (math.sqrt(math.pi) if lx else 0.0)) > 1e-10:
             max_err = 1.0
+    # Eqs. (15), (18): interchange x and p for the next correction.
+    # Use the displacement sign in the exponent. Every measured sum after
+    # the first round contains at most three bounded shifts.
+    from itertools import product
+    edge = 0.999 * math.sqrt(math.pi) / 6
+    for u, v, a, b, c, d, e, f in product((-edge, edge), repeat=8):
+        for j, (x, p) in enumerate(((a, b), (c, d), (e, f))):
+            if j % 2 == 0:
+                u, failed = correct_x_shift(u, x)
+                v -= p
+            else:
+                v, failed = correct_x_shift(v, p)
+                u -= x
+            if failed:
+                return False
+        if not np.allclose([u, v], [-e, -d-f], rtol=0, atol=1e-12):
+            return False
     return max_err == 0.0
+
+
+def integrated_window(delta):
+    """Independent Eq. (24) check. Integrate v analytically before u."""
+    from scipy.integrate import quad
+    half = math.sqrt(math.pi) / 6
+    centers = 2 * math.sqrt(math.pi) * np.arange(-12, 13)
+    kernel = 2 * half * np.sinc((centers[:, None] - centers) * half / math.pi)
+    def integrand(u):
+        amplitudes = codeword_raw(centers + u, delta, delta)
+        return amplitudes @ kernel @ amplitudes
+    return quad(integrand, -half, half, epsabs=1e-13)[0] / (math.sqrt(math.pi) * norm_codeword(delta, delta)**2)
 
 
 def run(output, plot=False):
@@ -64,8 +89,8 @@ def run(output, plot=False):
     d_025 = intrinsic_error_prob(0.25, 0.25)
 
     # Exact roots for P_no_error = 0.9 and 0.99
-    root_09 = brentq(lambda d: p_no_error(d, d, n_leg=50) - 0.9, 0.18, 0.25, xtol=2e-5)
-    root_099 = brentq(lambda d: p_no_error(d, d, n_leg=50) - 0.99, 0.13, 0.18, xtol=2e-5)
+    root_09 = brentq(lambda d: p_no_error(d, d, n_leg=50) - 0.9, 0.18, 0.25, xtol=1e-10)
+    root_099 = brentq(lambda d: p_no_error(d, d, n_leg=50) - 0.99, 0.13, 0.18, xtol=1e-10)
     n_09, _, _ = mean_photon_number(root_09, root_09)
     n_099, _, _ = mean_photon_number(root_099, root_099)
     pn_0149 = p_no_error(0.149, 0.149, n_leg=80)
@@ -79,14 +104,17 @@ def run(output, plot=False):
         rows.append(dict(Delta=d, P_no_error=pn, P_error=1.0 - pn, P_0_to_1=p01,
                          mean_n_exact=n_ex, mean_n_crude=1.0 / (2.0 * d * d), q2=q2, p2=p2))
 
+    rows.sort(key=lambda row: row["Delta"])
     circuit_ok = check_circuit_rule()
     milestones = dict(
         p_01_at_0_5_about_0_01=bool(abs(d_05 - 0.01) < 0.004),
         p_01_at_0_25_about_1e_6=bool(abs(d_025 - 1e-6) < 6e-7),
-        root_09_matches_0_214=bool(abs(root_09 - 0.214) < 0.001),
-        photons_at_09_match_10_4=bool(abs(n_09 - 10.4) < 0.1),
-        root_099_near_0_15=bool(0.145 <= root_099 <= 0.160),
-        photons_at_0149_match_22_1=bool(abs(n_0149 - 22.1) < 0.6),
+        root_09_matches_0_214=bool(abs(root_09 - 0.214) <= 0.0005),
+        photons_at_09_match_10_4=bool(abs(n_09 - 10.4) <= 0.05),
+        root_099_matches_0_149=bool(abs(root_099 - 0.149) <= 0.0005),
+        photons_at_099_match_22_1=bool(abs(n_099 - 22.1) <= 0.05),
+        probability_integrals_match=all(abs(integrated_window(d) - target) < 1e-9
+                                        for d, target in [(root_09, .9), (root_099, .99)]),
         correction_rule_exact=circuit_ok,
     )
     passed = all(milestones.values())
@@ -96,7 +124,8 @@ def run(output, plot=False):
         P_0_to_1_Delta_0_25=d_025,
         root_P_no_error_0_9=dict(Delta_k=root_09, mean_n_exact=n_09, paper_Delta=0.214, paper_mean_n=10.4),
         root_P_no_error_0_99=dict(Delta_k=root_099, mean_n_exact=n_099, paper_Delta=0.149, paper_mean_n=22.1),
-        at_paper_Delta_0_149=dict(P_no_error_exact=pn_0149, mean_n_exact=n_0149),
+        at_paper_Delta_0_149=dict(P_no_error_exact=pn_0149, mean_n_exact=n_0149,
+                                  photons_match_if_rounded_first=bool(abs(n_0149 - 22.1) <= 0.05)),
         milestones=milestones,
         rows=rows,
     )

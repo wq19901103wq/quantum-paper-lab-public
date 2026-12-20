@@ -154,7 +154,8 @@ def run(output, plot=False):
     passed = (equal_widths_below and degenerate_real_above and strong_limit_ok
               and max_sum_rule_err < 1e-9 and mb_rows[-1]["n_fast"] == 35 and mb_rows[-1]["n_slow"] == 35)
     metrics = dict(
-        paper_reproduced=bool(passed),
+        paper_reproduced=False,
+        local_checks_passed=bool(passed),
         two_spin_equal_widths_below_EP=bool(equal_widths_below),
         two_spin_degenerate_real_above_EP=bool(degenerate_real_above),
         two_spin_strong_decay_limit=bool(strong_limit_ok),

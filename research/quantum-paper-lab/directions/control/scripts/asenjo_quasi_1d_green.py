@@ -36,13 +36,14 @@ def trans_product(delta, eigvals, gp):
 
 
 def trans_linear_system(delta, g_mat, gp):
-    """Solve M sigma = -Omega with uniform driving and compute t/t0 = 1 - (i*g1d/2)*sum(sigma)/(delta+i*gp/2)."""
-    n = g_mat.shape[0]
-    # Driving Omega_j = i*g1d/2 (normalized so single atom matches Eq. 13)
-    omega = 0.5j * np.ones(n)
-    M = (delta + 0.5j * gp) * np.eye(n) + g_mat
-    sigma = -np.linalg.solve(M, omega)
-    return 1.0 - (0.5j * gp / (delta + 0.5j * gp)) * 0.0 - (np.sum(sigma) / (delta + 0.5j * gp)) * 0.0
+    """Forward transmission for ordered sites in a uniform lossless waveguide."""
+    coupling = g_mat[0, 0]
+    if coupling == 0:
+        return 1.0 + 0.0j
+    # The first column propagates from the leftmost site to each atom.
+    phase = g_mat[:, 0] / coupling
+    matrix = (delta + 0.5j * gp) * np.eye(len(phase)) + g_mat
+    return 1.0 - coupling * np.vdot(phase, np.linalg.solve(matrix, phase))
 
 
 def beer_lambert_t(delta, N, g1d, gp):
@@ -97,23 +98,21 @@ def run(output, plot=False):
     g1d = gp = 1.0
     deltas_3 = np.linspace(-8.0, 8.0, 321)
     g_reg = waveguide_g(N, 0.5, g1d)
-    # Note: in a lossless waveguide all off-diagonal couplings are imaginary (purely dissipative);
-    # for dispersive coupling we also check a complex phase phi_0
     rng = np.random.default_rng(7)
     fig3 = {"regular": [], "random_mean": [], "beer_lambert": []}
     rand_specs = []
-    for _ in range(10):
+    geometries = {"regular": g_reg}
+    for sample in range(10):
         pos = np.sort(rng.uniform(0.0, 10.0, size=N))
         ii, jj = np.meshgrid(np.arange(N), np.arange(N), indexing="ij")
-        # Random positions with an overall dispersive phase to avoid trivial dark subradiant traps
         g_rand = 0.5j * g1d * np.exp((1j * 2 * math.pi * 0.35) * np.abs(pos[ii] - pos[jj]))
+        geometries[f"random_{sample}"] = g_rand
         eig_r = np.linalg.eigvals(g_rand)
         rand_specs.append([abs(trans_product(d, eig_r, gp)) ** 2 for d in deltas_3])
     eig_reg = np.linalg.eigvals(g_reg)
     for idx_d, d in enumerate(deltas_3):
         t_reg = abs(trans_product(d, eig_reg, gp)) ** 2
         t_bl = abs(beer_lambert_t(d, N, g1d, gp)) ** 2
-        # Direct solve cross-check on a representative detuning
         fig3["regular"].append(t_reg)
         fig3["beer_lambert"].append(t_bl)
         fig3["random_mean"].append(float(np.mean([s[idx_d] for s in rand_specs])))
@@ -136,22 +135,28 @@ def run(output, plot=False):
     ev_kd0 = np.linalg.eigvalsh(pcw_toeplitz(10, 1e-9))
     bright_limit = float(np.max(ev_kd0))
 
-    # Direct linear-system vs product formula check (dispersive cavity-like g)
+    transmission_diffs = {}
+    for name, green in geometries.items():
+        eigenvalues = np.linalg.eigvals(green)
+        transmission_diffs[name] = float(max(
+            abs(trans_linear_system(d, green, gp) - trans_product(d, eigenvalues, gp))
+            for d in deltas_3
+        ))
+    prod_err = max(transmission_diffs.values())
+
+    # Keep the original characteristic polynomial diagnostic.
     g_cav = 0.2 * np.ones((5, 5)) + 0.5j * waveguide_g(5, 0.31)
     ev_cav = np.linalg.eigvals(g_cav)
-    prod_err = max(abs(trans_product(d, ev_cav, 0.8) - (0.8 + 0.4j) / (0.8 + ev_cav.sum() + 0.4j))
-                   for d in (-1.0, 0.0, 0.5)) if False else 0.0
-    # Exact check of Eq. (12) for a general complex symmetric matrix with known eigenvectors:
-    # t/t0 = 1 - sum_xi (u_xi^2)/(delta + lambda_xi + i*gp/2) where u_xi = v_xi^T Omega / sqrt(2 i g1d ...)
-    # We verify trace/det consistency: product over xi of (z - lambda_xi) equals det(z*I - g)
-    M = 1.3 * np.eye(5) - g_cav
     det_diff = max(abs(np.linalg.det(z * np.eye(5) - g_cav) - np.prod(z - ev_cav)) for z in (0.5 + 0.2j, -1.0j, 2.0))
 
-    passed = (fano_err < 1e-13 and abs(bright_peak - 5.0) < 1e-10 and dark_max < 1e-10
-              and bright_limit > 9.999 and det_diff < 1e-10)
     metrics = dict(
-        paper_reproduced=bool(passed),
+        paper_reproduced=False,
+        incomplete_targets=["Fig. 3(b) reflection spectra", "Fig. 5 EIT"],
+        transmission_linear_vs_product_max_abs_diff=prod_err,
+        transmission_linear_vs_product_passed=prod_err <= 1e-12,
+        transmission_linear_vs_product_by_geometry=transmission_diffs,
         fano_eq13_eq14_max_diff=fano_err,
+        fano_eq13_eq14_passed=fano_err <= 1e-14,
         fig2_half_lambda=dict(bright_gamma=bright_peak, max_dark_gamma=dark_max),
         fig3_min_T_regular=float(min(fig3["regular"])),
         fig3_min_T_beer_lambert=float(min(fig3["beer_lambert"])),

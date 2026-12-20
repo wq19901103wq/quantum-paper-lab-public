@@ -35,7 +35,7 @@ def werner_steering_values(mu):
     sy = np.array([[0.0, -1j], [1j, 0.0]], dtype=complex)
     sz = np.diag([1.0, -1.0]).astype(complex)
     # Optimal linear inference on Bob: g_A = -Cov(A,B)/Var(A); residual variance = Var(B) - Cov(A,B)^2/Var(A)
-    res_vars = {}
+    residual_variances = []
     corrs = []
     for s in (sx, sy, sz):
         A = np.kron(s, np.eye(2))
@@ -43,21 +43,30 @@ def werner_steering_values(mu):
         vA = float(np.trace(rho @ A @ A).real - np.trace(rho @ A).real ** 2)
         vB = float(np.trace(rho @ B @ B).real - np.trace(rho @ B).real ** 2)
         cov = float(np.trace(rho @ (A @ B + B @ A) / 2.0).real - np.trace(rho @ A).real * np.trace(rho @ B).real)
-        res_vars["xyz"] = res_vars.get("xyz", 0.0) + (vB - cov * cov / vA)
+        residual_variances.append((vB - cov * cov / vA) / 4.0)
         corrs.append(float(np.trace(rho @ A @ B).real))
-    # Eq. (39): 2 settings (x,y) -> sum residual var >= |<J_z^B>|_inf = mu/2 (spin-1/2 J = sigma/2)
-    vB_pauli = 1.0
-    cov_pauli = -mu
-    res_2_pauli = 2.0 * (vB_pauli - cov_pauli * cov_pauli / vB_pauli)
-    lhs39 = 0.25 * res_2_pauli
-    rhs39 = 0.5 * mu
-    # Eq. (57)/(66): 3 settings symmetric linear criterion -> mu > 1/sqrt(3)
+    # Eq. (39): inference of x and y, with the conditional z spin setting the bound.
+    lhs39 = sum(residual_variances[:2])
+    rhs39 = abs(corrs[2]) / 2.0
+    # Eq. (57): sum of three inferred spin variances, with spin-1/2 bound 1/2.
+    lhs57 = sum(residual_variances)
+    rhs57 = 0.5
+    # Eq. (66): three-setting linear criterion.
     lhs66 = abs(sum(corrs)) / 4.0
     rhs66 = math.sqrt(3.0) / 4.0
     # Eq. (64): 2 settings -> mu > 1/sqrt(2)
     lhs64 = abs(corrs[0] + corrs[2]) / 4.0
     rhs64 = math.sqrt(2.0) / 4.0
-    return dict(lhs39=lhs39, rhs39=rhs39, lhs66=lhs66, rhs66=rhs66, lhs64=lhs64, rhs64=rhs64)
+    ppt_min = float(np.linalg.eigvalsh(rho.reshape(2, 2, 2, 2).transpose(0, 3, 2, 1).reshape(4, 4))[0])
+    return dict(ppt_min=ppt_min, lhs39=lhs39, rhs39=rhs39, lhs57=lhs57, rhs57=rhs57, lhs66=lhs66, rhs66=rhs66, lhs64=lhs64, rhs64=rhs64)
+
+
+def werner_ratios(mu):
+    values = werner_steering_values(mu)
+    return {
+        f"v{eq}": values[f"lhs{eq}"] / values[f"rhs{eq}"] if values[f"rhs{eq}"] else math.inf
+        for eq in (39, 57, 66, 64)
+    }
 
 
 def werner_thresholds():
@@ -70,6 +79,21 @@ def werner_thresholds():
     }
 
 
+def threshold_from_gap(gap):
+    """Locate a sign change on the physical Werner interval by bisection."""
+    lo, hi = 0.0, 1.0
+    initial = gap(lo)
+    if initial * gap(hi) >= 0.0:
+        return None
+    for _ in range(48):
+        mid = (lo + hi) / 2
+        if gap(mid) * initial > 0:
+            lo = mid
+        else:
+            hi = mid
+    return (lo + hi) / 2
+
+
 def run(output, plot=False):
     output.parent.mkdir(parents=True, exist_ok=True)
     rows = []
@@ -78,13 +102,12 @@ def run(output, plot=False):
     cv_rows = []
     for nbar in (0.1, 0.25, 0.5, 1.0, 2.0):
         sep, add, mult = cv_boundaries(nbar)
-        # Check that at the additive boundary, 2*(2*gamma - 2*delta) == 2
+        # Eq. (74): (1 + 4*nbar) / (4*sqrt(nbar*(1+nbar))).
         v_add = cv_variances(nbar, add)
         v_sep = 2.0 * cv_variances(nbar, sep)
         diff_add = abs(2.0 * v_add - 2.0)
         diff_sep = abs(v_sep - 4.0)
-        # Multiplicative Reid criterion: Delta_inf^2(x)*Delta_inf^2(p) = (gamma-delta)^2 >= 1
-        v_mult = cv_variances(nbar, mult) / 2.0
+        # Multiplicative Reid criterion: Delta_inf^2(x)*Delta_inf^2(p) = (gamma - delta**2/gamma)**2 >= 1
         gamma = 1.0 + 2.0 * nbar
         delta = 2.0 * mult * math.sqrt(nbar * (1.0 + nbar))
         inf_var = gamma - delta * delta / gamma
@@ -98,25 +121,43 @@ def run(output, plot=False):
     # 2. Discrete Werner state thresholds (Eqs. 39, 57, 64, 66, 78)
     th = werner_thresholds()
     w_rows = []
-    for mu in (0.3, 0.5, 0.577, 0.6, 0.7, 0.8):
-        vals = werner_steering_values(mu)
-        w_rows.append(dict(mu=mu, v39=vals["lhs39"] / vals["rhs39"], v66=vals["lhs66"] / vals["rhs66"], v64=vals["lhs64"] / vals["rhs64"]))
-        rows.append(dict(section="werner", mu=mu, v39=vals["lhs39"] / vals["rhs39"], v66=vals["lhs66"] / vals["rhs66"], v64=vals["lhs64"] / vals["rhs64"]))
-    from scipy.optimize import brentq
-    r39 = brentq(lambda m: werner_steering_values(m)["lhs39"] - werner_steering_values(m)["rhs39"], 0.4, 0.9)
-    r66 = brentq(lambda m: werner_steering_values(m)["lhs66"] - werner_steering_values(m)["rhs66"], 0.4, 0.9)
-    r64 = brentq(lambda m: werner_steering_values(m)["lhs64"] - werner_steering_values(m)["rhs64"], 0.4, 0.9)
-    th["ineq39_computed"] = float(r39)
-    th["ineq57_66_computed"] = float(r66)
-    th["ineq64_computed"] = float(r64)
-    werner_ok = (abs(r39 - th["ineq39"]) < 1e-10 and abs(r66 - th["ineq57_66"]) < 1e-10 and abs(r64 - th["ineq64"]) < 1e-10)
+    for mu in (0.3, 0.5, 0.577, 0.6, 0.65, 0.7, 0.8):
+        ratios = werner_ratios(mu)
+        w_rows.append(dict(mu=mu, **ratios))
+        rows.append(dict(section="werner", mu=mu, v39=ratios["v39"], v66=ratios["v66"], v64=ratios["v64"]))
+    for eq, reference in ((39, "ineq39"), (57, "ineq57_66"), (66, "ineq57_66"), (64, "ineq64")):
+        def gap(mu):
+            values = werner_steering_values(mu)
+            return values[f"lhs{eq}"] - values[f"rhs{eq}"]
 
-    passed = max_cv_diff < 1e-12 and ordering_ok and werner_ok
+        th[f"ineq{eq}_computed"] = threshold_from_gap(gap)
+    th["ineq57_66_computed"] = th["ineq66_computed"]
+    th["separability_ppt_computed"] = threshold_from_gap(
+        lambda mu: werner_steering_values(mu)["ppt_min"]
+    )
+    werner_ok = all(
+        th[computed] is not None and abs(th[computed] - th[reference]) < 1e-12
+        for computed, reference in (
+            ("ineq39_computed", "ineq39"), ("ineq57_computed", "ineq57_66"),
+            ("ineq66_computed", "ineq57_66"), ("ineq64_computed", "ineq64"),
+            ("separability_ppt_computed", "separability_ppt"),
+        )
+    )
+    endpoints = {str(mu): werner_steering_values(mu) for mu in (0.0, 1.0)}
+    endpoints_ok = all(
+        (endpoints["0.0"][f"lhs{eq}"] - endpoints["0.0"][f"rhs{eq}"]) * sign < 0
+        and (endpoints["1.0"][f"lhs{eq}"] - endpoints["1.0"][f"rhs{eq}"]) * sign > 0
+        for eq, sign in ((39, -1), (57, -1), (66, 1), (64, 1))
+    )
+
     metrics = dict(
-        paper_reproduced=bool(passed),
+        paper_reproduced=False,
+        local_checks_passed=bool(max_cv_diff < 1e-12 and ordering_ok and werner_ok and endpoints_ok),
+        werner_endpoints=endpoints,
+        unchecked=["Werner theoretical steering threshold (mu=1/2), reported as a reference"],
         cv_boundaries=cv_rows,
         cv_max_variance_diff=max_cv_diff,
-        cv_ordering_mult_lt_add_lt_sep=ordering_ok,
+        cv_ordering_sep_lt_mult_lt_add=ordering_ok,
         werner_thresholds=th,
         werner_samples=w_rows,
         note="CV CM uses [x,p]=2i (vacuum variance 1): Eq. (74) is (1+4*nbar)/(4*sqrt(nbar*(1+nbar))) and Eq. (77) is sqrt((1+2*nbar)/(2*(1+nbar))). Eq. (57) and linear 3-setting (66) share the 1/sqrt(3) threshold on Werner states.",
@@ -139,19 +180,24 @@ def run(output, plot=False):
         ax1.set(xlabel="Mean photon number nbar", ylabel="Mixing parameter mu", ylim=(0, 1.2), title="Cavalcanti et al. Fig. 2: CV steering")
         ax1.legend(fontsize=7.5)
         mus = np.linspace(0, 1, 200)
-        w39 = [werner_steering_values(float(m))["lhs39"] / 0.5 for m in mus]
-        w66 = [werner_steering_values(float(m))["lhs66"] / (math.sqrt(3) / 4) for m in mus]
-        w64 = [werner_steering_values(float(m))["lhs64"] / 0.25 for m in mus]
-        ax2.plot(mus, w39, "-", label="Ineq. (39) 3-setting")
-        ax2.plot(mus, w66, "--", label="Ineq. (57)/(66) 3-setting")
-        ax2.plot(mus, w64, ":", label="Ineq. (64) 2-setting")
+        ratios = [werner_ratios(float(mu)) for mu in mus]
+        for eq, style, label in (
+            (39, "-", "Eq. (39), 2 settings"),
+            (57, "-.", "Eq. (57), 3 settings"),
+            (66, "--", "Eq. (66), 3 settings"),
+            (64, ":", "Eq. (64), 2 settings"),
+        ):
+            # Eq. (39) has a vanishing bound at mu=0.
+            ax2.plot(mus, [r[f"v{eq}"] for r in ratios], style, label=label)
         ax2.axhline(1.0, color="black", ls="--", lw=0.8)
         for key, col in (("ineq39", "#1f77b4"), ("ineq57_66", "#2ca02c"), ("ineq64", "#9467bd")):
             ax2.axvline(th[key], color=col, ls=":", lw=0.8)
         ax2.set(xlabel="Werner parameter mu", ylabel="Criterion LHS / bound", title="Werner state steering thresholds")
+        ax2.set_ylim(0, 2)
         ax2.legend(fontsize=7.5)
         fig.tight_layout()
         fig.savefig(output.with_name("comparison.png"), dpi=150)
+        plt.close(fig)
     return metrics
 
 

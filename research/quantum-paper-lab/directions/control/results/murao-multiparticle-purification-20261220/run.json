@@ -4,17 +4,17 @@
     "direction": "control",
     "environment": ".venv",
     "script": "scripts/murao_multiparticle_purification.py",
-    "scope": "复算 Multi-Particle Entanglement Purification Protocols 的解析模型、数值仿真与主图/主表定量结果。判据见 directions/control/results/murao-multiparticle-purification-20261220/protocol.md。"
+    "scope": "P1、P2 投影、Werner 约化与两体路线产率"
   },
   "date": "2026-12-20",
   "status": "passed",
   "status_scope": "execution",
   "exit_code": 0,
   "paper_id": "doi:10.1103/PhysRevLett.80.4079",
-  "paper_reproduced": true,
-  "scope": "复算 Multi-Particle Entanglement Purification Protocols 的解析模型、数值仿真与主图/主表定量结果。判据见 directions/control/results/murao-multiparticle-purification-20261220/protocol.md。",
-  "result": "完整复现。配对态递推 f'=f^2/(2f^2-2f+1) 与密度矩阵模拟差 ≤5.6e-16；表 I 列 A 的 N=2,3,4 下限 0.539461/0.407217/0.312976（原文 0.5395/0.4073/0.313），列 B 两体路线阈值精确等于 5/12、3/8、17/48、11/32；纯态浓缩效率比为 N-1。",
-  "limitations": "N=5,6 原文仅给两位有效数字（0.245、0.20），本次为 0.2442、0.1927。",
+  "paper_reproduced": false,
+  "scope": "P1、P2 投影、Werner 约化与两体路线产率",
+  "result": "表 I 的 B 列全部符合。A 列 N=6 为 0.192591 对 0.20，差 −0.007409，未过两位有效数字。图 2 直接和间接路线最大差分别为 0.0000278、0.011920。",
+  "limitations": "间接路线超过 0.01。保留未收敛零产率，按轮累乘成功概率。纯态的 N−1 是资源计数。",
   "python": "3.11.15",
   "dependencies": "NumPy 1.26.4, SciPy 1.12.0, Matplotlib 3.7.2.",
   "command": [
@@ -38,12 +38,19 @@
   ],
   "reproduction_guide": "MURAO_MULTIPARTICLE_PURIFICATION_COMPARISON.md",
   "sha256": {
-    "scripts/murao_multiparticle_purification.py": "97d8f6ceddb6e7f6bdb936209a80cea3af383061189f18c9bb8ceb6640f5df8d",
-    "tests/test_murao_multiparticle_purification.py": "c024b43d94e8b91c2e071768b0ca248c62d650e761d9818c4d67472a32f578e7",
+    "scripts/murao_multiparticle_purification.py": "bafbd24bb8b1762a42da0eadf9135a9e7ae79016aac56cd0a3d1bc8b32cda5b9",
+    "tests/test_murao_multiparticle_purification.py": "01d84d2a0ada787e9eeb485cacd49fc1014c2a721addfa841bb4560bf8a59981",
     "directions/control/results/murao-multiparticle-purification-20261220/protocol.md": "9f4a475b2be578afa2bfb55d4f1955835f4bfb12ca7d8dc013c44943d90e37e3",
-    "directions/control/results/murao-multiparticle-purification-20261220/metrics.json": "397be5a8af844b51db74695bb302b658596d8402502138253f6f6352b9820f2c",
-    "directions/control/results/murao-multiparticle-purification-20261220/comparison.csv": "9a592905073d3c2da981e0280bf1861c2400dda35fe11e4750cc22ad3e85b701",
-    "directions/control/results/murao-multiparticle-purification-20261220/comparison.png": "580d14c25d818aa2d9b494322ac2a4abff7a503ca6b0cab1672fde6f98f6a58c"
+    "directions/control/results/murao-multiparticle-purification-20261220/metrics.json": "b57b0d77c032f3108bce4b760b11b19fbb5cda1d89cc1529b2dfe7be7b7e2743",
+    "directions/control/results/murao-multiparticle-purification-20261220/comparison.csv": "8759e3464116d88ade5e8308b5bdcaebc1b183f5773f3c72cae5905c36610943",
+    "directions/control/results/murao-multiparticle-purification-20261220/comparison.png": "33eae4739543b6c9b9f7ffac712c69560642d0d0cf9705ddc50ab8f3452cc797",
+    "directions/control/results/murao-multiparticle-purification-20261220/fig2_reference.csv": "1797de1f9e76adf8cb337e53265f87cd58779a61250e733d097ea15ee919c777"
   },
-  "result_kind": "simulation"
+  "result_kind": "simulation",
+  "environment_variables": {
+    "OMP_NUM_THREADS": "1",
+    "OPENBLAS_NUM_THREADS": "1",
+    "VECLIB_MAXIMUM_THREADS": "1",
+    "MKL_NUM_THREADS": "1"
+  }
 }

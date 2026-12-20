@@ -120,7 +120,8 @@ def run(output, plot=False):
              (0.70 < nn_peak_lam < 0.99 and abs(nnn_peak_lam - 1.0) < 0.01 and nnn_peak_c > 1e-4) and \
              all(0.1 < r["T_c"] < 5.0 for r in temp_rows)
     metrics = dict(
-        paper_reproduced=bool(passed),
+        paper_reproduced=False,
+        local_checks_passed=bool(passed),
         single_site_S_at_lambda1=float(S_at_1),
         single_site_S_exact=float(S_exact),
         single_site_peak_lambda=float(lams[idx_max]),

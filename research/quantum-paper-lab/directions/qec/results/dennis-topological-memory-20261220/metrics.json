@@ -1,5 +1,5 @@
 {
-  "paper_reproduced": true,
+  "paper_reproduced": false,
   "code_parameters": [
     {
       "L": 2,
@@ -59,42 +59,53 @@
   "L3_exact_thresholds": [
     {
       "p": 0.02,
-      "optimal_success": 0.9911152617102059,
-      "min_weight_success": 0.8880574474239976
+      "optimal_success": 0.9911152617102054,
+      "min_weight_success": 0.9911152617102054
     },
     {
       "p": 0.05,
-      "optimal_success": 0.9387495929649825,
-      "min_weight_success": 0.7473602500000012
+      "optimal_success": 0.9387495929649823,
+      "min_weight_success": 0.9387495929649823
     },
     {
       "p": 0.08,
-      "optimal_success": 0.847107768995971,
-      "min_weight_success": 0.634176507904001
+      "optimal_success": 0.8471077689959712,
+      "min_weight_success": 0.8471077689959712
     },
     {
       "p": 0.11,
-      "optimal_success": 0.736277024094274,
-      "min_weight_success": 0.5435759001760001
+      "optimal_success": 0.7362770240942738,
+      "min_weight_success": 0.7359214882676114
     },
     {
       "p": 0.14,
       "optimal_success": 0.624940435152944,
-      "min_weight_success": 0.4714525173759999
+      "min_weight_success": 0.623951347195748
     },
     {
       "p": 0.17,
-      "optimal_success": 0.5265267462282295,
-      "min_weight_success": 0.4144114875039997
+      "optimal_success": 0.5265267462282293,
+      "min_weight_success": 0.5237922123022225
     },
     {
       "p": 0.2,
-      "optimal_success": 0.44607300548794826,
-      "min_weight_success": 0.3696639999999999
+      "optimal_success": 0.4460730054879482,
+      "min_weight_success": 0.44152745761964074
     }
   ],
-  "hashing_bound_perfect_syndrome": 0.11002786443835955,
+  "hashing_bound_perfect_syndrome": 0.11002786443835944,
   "paper_perfect_syndrome_threshold_approx": 0.11,
   "paper_rigorous_lower_bound": 0.0114,
-  "note": "Exact enumeration of all 2^18 error patterns on the L=3 toric code; minimum-weight decoder vs optimal (maximum-likelihood) homology-class decoder."
+  "local_checks": {
+    "source": "https://arxiv.org/pdf/quant-ph/0110143v1#page=18",
+    "toric_rank_and_commutation": true,
+    "error_patterns": 262144,
+    "syndromes": 256,
+    "max_probability_mass_error": 8.881784197001252e-16,
+    "zero_and_single_error_probability_at_p_0_02": 0.9504911666820652,
+    "min_weight_covers_zero_and_single_error_mass": true,
+    "optimal_at_least_min_weight": true,
+    "hashing_bound_delta_from_paper_approx": 2.786443835943453e-05
+  },
+  "note": "Local L=3 torus enumeration with perfect syndrome and posterior tie-breaking among minimum-weight classes. The planar parameters and distance are formula references. The hashing root alone does not establish a decoding threshold. Paper phase diagrams and the rigorous lower-bound derivation were not reproduced."
 }

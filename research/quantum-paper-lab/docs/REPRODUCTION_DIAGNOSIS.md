@@ -4,7 +4,7 @@
 
 论文的公式和网络结构通常还不足以确定一次可重复的训练。版本、数值近似、输入信息、动作分布、训练预算和结果选取，都可能改变实际问题。公开源码的价值是把这些约定变得具体；前提是认清它究竟是本文作者实现、通用框架，还是只用于分析的 Notebook。
 
-截至 2026-12-19，本页按具体图和结论整理仿真经验。每个案例都链接到论文对照或运行记录。主题 ID 为 `reproduction-methods`。
+截至 2026-12-20，本页按具体图和结论整理仿真经验。每个案例都链接到论文对照或运行记录。主题 ID 为 `reproduction-methods`。
 
 ![论文与本地指标差得很远时，先查哪里？ 物理模型与可见信息，逐项比较动力学、噪声和策略输入 → 方法及预算，核对原训练、基线、初值和停止规则 → 同口径计分，按原文主指标与选模规则重读结果 → 回到具体运行，用配置、轨迹和失败例定位仍未解释的差异。](assets/guide-reproduction-diagnosis.svg)
 
@@ -1537,7 +1537,7 @@ Fern 与 Whaley 第 7 页用物理熵为 1 固定输入，再算 5 in 16 的逻�
 
 **找生成日志那一版的程序。** Peters 更正腔噪声后，训练样例的文件摘要没变。从更正前的作者版本找回种子 27 和原训练入口，避免错用图 4 的验证分数。并行环境按每路累计步数合并，先计入同一步全部完成的回合，再算最近 100 个平均奖励，逐条恢复了独立训练的在线记录。旧模型图 7 从头训练 10,544 个回合，首次达到末箱平均奖励的九成在第 2,750 回合所在箱，较正文约 2,250 回合差 +500，超出 ±50 回合。首次复算把 Python 3.10 与 3.11 的标准差舍入差异误报为归档不一致。11 个箱的标准误最多相差 2.22×10⁻¹⁶，改用样本方差再取平方根后，两版结果文件相同，首达回合未变。 [原文对照](../directions/control/PETERS_ONLINE_COMPARISON.md) · [逐项差值](../directions/control/results/peters-online-20261219/comparison.csv)
 
-**从训练到测试分开查浮点差异。** Peters 的仿射动作重放逐次相同。双 Q 网络首层的输出和参数梯度即使完全相同，按输出分块后传给策略的梯度仍会因加法顺序变化。用完整种子组检验数值实现，保留首轮全部时点。按原预算重训整组高温仿射，修订图 4 的柱值通过 12/12，仿射曲线 100/100 个时点在同时带内，两条 MLP 曲线均为 100/100。高温 546 μs 大 MLP 的幸存者能量最低，作者修订版主要仿真全部达标。 [原文对照](../directions/control/PETERS_BLOCKS_COMPARISON.md) · [逐项差值](../directions/control/results/peters-blocks-20261219/comparison.csv)
+**从训练到测试分开查浮点差异。** Peters 的仿射动作重放逐次相同。复测 256 个样本时，分块前后双 Q 首层输出和权重梯度相同。偏置梯度有 407 个分量不同，最大差 7.63×10⁻⁶。输入梯度有 6911 个分量不同，最大差 7.15×10⁻⁶。用完整种子组检验数值实现，保留首轮全部时点。按原预算重训整组高温仿射，修订图 4 的柱值通过 12/12，仿射曲线 100/100 个时点在同时带内，两条 MLP 曲线均为 100/100。高温 546 μs 大 MLP 的幸存者能量最低，修订图 4 达标。[图 7](../directions/control/PETERS_TRAINING_COMPARISON.md)末箱口径下，本地训练仍比正文晚 500 回合，超出 ±50。整篇保留为部分复现。 [原文对照](../directions/control/PETERS_BLOCKS_COMPARISON.md) · [逐项差值](../directions/control/results/peters-blocks-20261219/comparison.csv)
 
 **先确认待检验的信道是怎样产生的。** Bennett 等在[预印本 v2 源包](https://arxiv.org/src/quant-ph/9604024v2)的 EPP30.tex 第 1911–1952 行用双体态作传态资源，称乘积态 |↑↑⟩ 对应完全退极化信道。初稿把乘积态当成待传输入，在两侧直接加了完全退极化噪声。复查还发现测量结果未参与分支计算，主程序用单位阵代替了 Bell 态。四项自测通过也无法检验原文结论。此项尚未修正，未计入成果。复查时需逐支做 Bell 投影和相应校正，核对分支概率之和是否为 1，再将所得信道作用于最大纠缠对的一半。此前[五对纠错的恢复率](../directions/qec/BDSW_OPTIMAL_RECOVERY_COMPARISON.md)保留。
 
@@ -2009,9 +2009,9 @@ van Loock 图 5、6 同档共用一个泵浦。先分别算两个阈值区间可
 
 ### 蒸馏电路同一比特两层出错：数据端相消但辅助比特翻转
 
-2026 年 12 月 19 日，[HHPW 低空间开销魔态蒸馏](../directions/qec/HHPW_COMPARISON.md)。**完整复现（协议 20 含推断设置，作者未确认）。** 在 $H=TZT^\dagger$ 测量电路中，$T$ 与 $T^\dagger$ 层各有一个 $Y$ 错误落在同一物理比特上时，数据端 $Y^2=I$ 不留残余错误，但第一个错误传播到控制-$Z$ 会翻转测量辅助比特。若输入魔态本身有错，这一对错误恰好掩盖输入错误，是 Steane 协议三次项 $35=7\times4+7$ 中不可漏掉的 7 种模式。同理，用 $H=T^\dagger Z T$ 反序搭建电路会把无错误时的接受率压到 0.25；按原文 $H=TZT^\dagger$ 应先加 $T^\dagger$、再加控制-$Z$、最后加 $T$。
+2026 年 12 月 19 日，[HHPW 低空间开销魔态蒸馏](../directions/qec/HHPW_COMPARISON.md)。**部分复现。** 距离、T 成本和输出数原来直接写成了表中常量，现明确为引用值。独立比较的是九个首项系数，协议 20 的内码构造含推断设置，作者未确认。 在 $H=TZT^\dagger$ 测量电路中，$T$ 与 $T^\dagger$ 层各有一个 $Y$ 错误落在同一物理比特上时，数据端 $Y^2=I$ 不留残余错误，但第一个错误传播到控制-$Z$ 会翻转测量辅助比特。若输入魔态本身有错，这一对错误恰好掩盖输入错误，是 Steane 协议三次项 $35=7\times4+7$ 中不可漏掉的 7 种模式。同理，用 $H=T^\dagger Z T$ 反序搭建电路会把无错误时的接受率压到 0.25；按原文 $H=TZT^\dagger$ 应先加 $T^\dagger$、再加控制-$Z$、最后加 $T$。
 
-均匀角度模型 $\epsilon_{\rm in}=\frac12-\frac{\sin\theta}{2\theta}$ 避免了对 $10^{-10}$ 量级输出错误做 $10^{10}$ 次采样的问题。对 8 量子比特 Steane 电路按批次做态矢量模拟，每点 20,000 次只需约 0.8 秒，所得比值随 $\epsilon_{\rm in}\to0$ 收敛到 1，并沿亚主导项 $+105\epsilon_{\rm in}$ 上升。附录未逐行列出的 `[[16,2,4]]` 附加校验按逻辑对代表元补定，单独标明为推断设置。 [判据](../directions/qec/results/hhpw-protocols-20261219/protocol.md) · [逐项差值](../directions/qec/results/hhpw-protocols-20261219/comparison.csv)
+均匀角度模型 $\epsilon_{\rm in}=\frac12-\frac{\sin\theta}{2\theta}$ 避免了对 $10^{-10}$ 量级输出错误做 $10^{10}$ 次采样的问题。对 8 量子比特 Steane 电路按批次做态矢量模拟，四档各 20,000 次都要保留。θ=0.4 时输出误差与首项的比值为 1.055，含四次项的预测为 8.421×10⁻⁵，模拟为 8.545×10⁻⁵。附录未逐行列出的 `[[16,2,4]]` 附加校验按逻辑对代表元补定，单独标明为推断设置。 [判据](../directions/qec/results/hhpw-protocols-20261219/protocol.md) · [逐项差值](../directions/qec/results/hhpw-protocols-20261219/comparison.csv)
 
 ### 用误差传播矩阵复算容错阈值：先还原编码器时间步，再分离 X/Z 分量
 
@@ -2021,139 +2021,54 @@ van Loock 图 5、6 同档共用一个泵浦。先分别算两个阈值区间可
 
 **多部位传态曲线标定。** Mathematica EPS 的边框左下角不一定是第一个刻度值。van Loock 与 Braunstein 图 1 的纵轴 0.4 刻度在 y=77.971 pt，而底边框在 y=73.3961 pt；若误把边框当 0.4，所有曲线会出现约 +0.0082 的系统偏差。按相邻两个主刻度线标定后，两图 12 条曲线 357 个顶点全部在 $1.15\times10^{-5}$ 内吻合。 [AGP 判据](../directions/qec/results/agp-threshold-20261219/protocol.md) · [多部位传态判据](../directions/control/results/multipartite-cv-20261219/protocol.md)
 
-## 解析模型与矢量图源文件复算（2026-12-20）
+## 复算后怎样修订结论
 
-本轮由单一助手独立完成五篇完整复现：[Bose 自旋链传态](../directions/control/BOSE_SPIN_CHAIN_COMPARISON.md)、[Adesso 与 Illuminati 最优传态](../directions/control/ADESSO_OPTIMAL_TELEPORTATION_COMPARISON.md)、[Sørensen 与 Mølmer 离子纠缠门](../directions/control/SORENSEN_MOLMER_GATE_COMPARISON.md)、[KLZ 级联容错阈值](../directions/qec/KLZ_THRESHOLDS_COMPARISON.md)与[Christandl 等完美传态](../directions/control/CHRISTANDL_PERFECT_TRANSFER_COMPARISON.md)。有效做法与已确认错误如下。
+2026-12-20 逐项回看八组经验。下文列出能让原实现暴露问题的输入、改法和边界。[逐篇结果](SIMULATION_PROGRESS.md)保留全部差异。[判定规范](AGENT_GUIDE.md#每篇论文怎样判定完成)适用于后续批次。
 
-### 先核对源包 TeX 的边界条件与本征矢，再写谱分解
+### 1. 图形坐标和矩阵演化
 
-- **Bose 自旋链**：单激发本征矢为 $\cos[\frac{\pi}{2N}(m-1)(2j-1)]$（反射端点边界），不是 Dirichlet 开链的 $\sin[\pi m j/(N+1)]$。初稿把 $(2j-1)$ 误写为 $2(j-1)$，导致 $t=0$ 时 $N=2$ 振幅错为 1；用 DCT 基的正交完备性 $\sum_m|\tilde m\rangle\langle\tilde m|=I$ 和 $f(0)=\delta_{N,1}$ 立即定位。全局时间搜索先用网格取候选峰，再用 Brent 局部细化，79 个保真度柱与 320 个纠缠顶点最大差分别为 $4.57\times10^{-4}$ 和 $7.87\times10^{-4}$。
-- **印刷贝塞尔级数与矩阵迹的核对**：Bose 原文式 (line) 的 $(-1)^k(J_{N+Nk}+iJ'_{N+Nk})$ 缺 Jacobi–Anger 展开的 $(-i)^{N+Nk}$ 相位，不能用来替代精确 DCT；Adesso 与 Illuminati 源包 TeX 式 (dopt) 字面上的 $\bar r+\dots$ 在 $\bar r\to\infty$ 时使单臂压缩趋于有限值，与原图直接绘制的式 (fidn) 极限不一致。遇到闭式公式内部不自洽时，以原图直接绘制的公式和可独立验证的驻点条件为准，把印刷差异单列。
+[Bose](../directions/control/BOSE_SPIN_CHAIN_COMPARISON.md) 反射端点可用正交余弦基，先检查基的完备性，再取本征矢矩阵的首末两行。绘图指令重复经过同一点，图 2 应比较 79 根柱和 79 个纠缠值。[离子门](../directions/control/SORENSEN_MOLMER_GATE_COMPARISON.md)保留所有端点后，图 7 的最大偏差为 81.748 个 EPS 单位，峰值四舍五入吻合仍会超差。
 
-### 用 numpy eigh 传播时，行/列指标不能混用
+[路径积](../directions/control/CHRISTANDL_PERFECT_TRANSFER_COMPARISON.md)原来把同一个解析值填在两列。改用完整图演化后，最大差为 6.67×10⁻¹⁶。[KLZ](../directions/qec/KLZ_THRESHOLDS_COMPARISON.md)取矩阵非零元的比值，NSi 一行分别为 −1 和 1，不能用整体符号解释。对[熵函数](../directions/control/ADESSO_OPTIMAL_TELEPORTATION_COMPARISON.md)直接测真空极限，发现两边共用同一函数会一起算错。
 
-- **Christandl 完美传态**：`eigh(H)` 返回的 `v[:, k]` 是第 $k$ 个本征矢，而位点 $j$ 在各本征态上的振幅是 `v[j, :]`。初稿把 `v[:, -1] * v[:, 0]`（最高与最低本征矢的逐元乘积）当成两端点跃迁振幅，使 $d\ge3$ 的超立方体概率错为 $0.25$；改为 `exp(-1j*w*t) @ (v[N-1, :] * v[0, :])` 后，$d=1..6$ 全部在 $10^{-12}$ 内达到完美传态。海森堡模型加局域磁场 $B_n$ 时，单激发对角元为 $2B_j-J_{j-1}-J_j$，代入后化为常数整体平移，保真度与 XX 模型严格一致。
+### 2. 梳状波函数和振子模序
 
-### gnuplot 与 PScript EPS 的整数坐标提取
+[GKP 图 2](../directions/qec/GKP_CODEWORDS_COMPARISON.md)按式 (31) 分别构造奇偶两族峰，旧代码把奇族也放在了偶格点。相邻傅里叶项 s、s+1 可在半格点相消，s 和 −s 同奇偶，不能这样消去。窄峰要分段积分，同时检查尾端梳齿对二阶矩的贡献。[Glancy–Knill](../directions/qec/GLANCY_KNILL_GKP_COMPARISON.md)只保留 ±5 个周期时，99% 档的光子数算成 22.02466。扩至 ±12 并用解析积分核核对后为 22.06547，与原文 22.1 相符。先把根舍入再代回则只有 22.02706。
 
-- **Sørensen 与 Mølmer 离子门**：gnuplot 3.7 EPS 用 `M`（绝对移动）、`L`（绝对连线）、`V`（相对连线）记录折线，图 5(a) 按 `M/V` 还原 4 条曲线（385 个抽样点最大差 $3.27\times10^{-3}$），图 7 的 317 点曲线 RMSE 为 $0.0128$，峰值 $0.92314$（原文约 $0.92$）。注意 `two_ion_density` 与 `lamb_dicke_fidelity` 对标量和数组输入要分别处理广播维度，避免 `(n_states,)` 与 `(n_times,)` 直接相乘报错。
-- **Adesso 与 Illuminati 最优传态**：PScript_WinNT_Incr 用 `N x0 y0 M x1 y1 I ... K` 画实线，虚线/点线则被拆成大量短 `I` 段，需按面板包围盒过滤坐标轴刻度后合并。主图 152 顶点最大差 $2.05\times10^{-3}$，插图实线 30 点最大差 $9.63\times10^{-4}$。
+[Eisert](../directions/control/EISERT_NEMS_ENTANGLEMENT_COMPARISON.md)将按 q、p 分组的协方差误作按模分组，两个独立压缩态也显示出纠缠。改序后短窗峰为零，延长到 t=50 才看到 0.071377。[Parker](../directions/control/PARKER_CV_ENTANGLEMENT_COMPARISON.md)在 d=1 的零分支反而下降 0.03768。二维波函数若按 Δx² 的测度归一，离散约化矩阵也要带 Δx²。积分核只带一重 Δx 时，取迹还需一重。
 
-### 复算解析计数论文时，保留原文印刷符号差异
+### 3. 目标函数、条件概率和渐近式
 
-- **KLZ 级联阈值**：从 $\mathit{ooo}=19,\mathit{mmm}=10$ 逐级组合，17 个 TeX 宏全部整数精确一致；四类阈值 $2.965643,1.345506,2.172477,0.857309\times10^{-6}$ 按原文两位有效数字显示为 $3.0,1.3,2.2,0.9\times10^{-6}$。开销例 $n=10^6,q=10^{-6},fp=10^{-3}$ 要求 $2^h>4$，故最小级数 $h=3$（若误取 $q=10^{-3}$ 则只需 $h=2$）。表 2 共轭检验中，`NSi = -i SiN`（少印了负号）和 `(S⊗I)N2 = -N2(S⊗I)`（$Z$ 与控制位本就对易）两处与矩阵不符，如实记录而不改算符定义。
-- **完整复现与部分复现的边界**：优先选择模型、参数和主结果自洽且带矢量图源文件的论文；对 AGP 退极化矩阵这类依赖作者未公开权重细节的部分，保持部分复现，不用硬凑权重凑满 5 篇。
+[Cochrane](../directions/control/COCHRANE_CONDITIONAL_EPR_COMPARISON.md)绝对差最大时 λ=0.372026，相对提升最大时 λ=0.322185。按原文选前者。相位密度先写清积分是 dφ 还是 dφ/(2π)，再由积分为一确定常数。[Duan 纯化](../directions/control/DUAN_GAUSSIAN_PURIFICATION_COMPARISON.md)中固定 j 的条件熵不变，平均产率随损耗变化，子空间维数 j+1 只适用于两个模式。
 
-## GKP 码字、特征函数积分与谐振链复算（2026-12-20）
+[经典到达时间](../directions/control/CHRISTANDL_ARBITRARY_TRANSFER_COMPARISON.md)在 d=2 的精确值是 18，渐近式给 14。完整链与缩并链吻合，不能据此说原文印错。[Duan 判据](../directions/control/DUAN_GIEDKE_INSEPARABILITY_COMPARISON.md)补了 123 个非对称损耗点，检查局域参数是否真能分别变化。[Olivares](../directions/control/OLIVARES_IPS_TELEPORTATION_COMPARISON.md)提高级数截断可验证闭式，仍须补图 4。
 
-本轮继续由单一助手独立完成五篇完整复现：[GKP 振子编码](../directions/qec/GKP_CODEWORDS_COMPARISON.md)、[Glancy 与 Knill 误差分析](../directions/qec/GLANCY_KNILL_GKP_COMPARISON.md)、[Dell'Anno 等非高斯传态](../directions/control/DELLANNO_NONGAUSSIAN_TELEPORTATION_COMPARISON.md)、[Eisert 等纳米机械链](../directions/control/EISERT_NEMS_ENTANGLEMENT_COMPARISON.md)与[Parker 等连续变量纠缠纯化](../directions/control/PARKER_CV_ENTANGLEMENT_COMPARISON.md)。
+### 4. 辛谱、测量分支和同调类
 
-### 高斯梳状波函数的数值积分要逐峰分段
+[Wolf](../directions/control/WOLF_GAUSSIAN_EOF_COMPARISON.md)用 Fock 概率谱复算零距离熵，发现换算错误，5.2136 改为 2.336909 ebits。[多部位纠缠](../directions/control/ADESSO_MULTIPARTITE_CV_ENTANGLEMENT_COMPARISON.md)要从同一个 12 模全态取不同约化态。[Simon](../directions/control/SIMON_PERES_HORODECKI_CV_COMPARISON.md)先检查样本的物理性，再比较部分转置。[Vidal–Werner](../directions/control/VIDAL_WERNER_NEGATIVITY_COMPARISON.md)真空方差 1/2 的例子中，部分转置最小辛值为 0.255418，对数负性为 0.969068 bit。先对 iΩV 的本征值取模并检查配对，不能按实部随意取半。
 
-- **已确认错误**：对 GKP 有限压缩波函数 $|\tilde 0\rangle$ 在 $[-12\sqrt\pi,12\sqrt\pi]$ 上直接调用 `scipy.integrate.quad`，会因自适应采样跨过窄峰而漏掉 $s=\pm4$ 处的权重（约 $3.5\times10^{-6}$），表现为归一化误差 $10^{-6}$ 且收紧 `epsabs` 无效。按每个峰所在的 bin $[(2n-1)\alpha,(2n+1)\alpha]$ 分段积分后，归一化与偶/奇 bin 概率之和均精确到 $10^{-12}$。
-- **解析式与闭式估算的因子 2 差异**：GKP 式 (39) 写 $\langle a^\dagger a\rangle+1/2\approx\Delta^{-2}$，而对式 (31) 波函数直接积分得 $\langle q^2\rangle\approx\langle p^2\rangle\approx\frac{1}{2\Delta^2}$；Glancy 与 Knill 式 (25) 的粗估 $\frac{1}{4\Delta^2}+\frac{1}{4k^2}$ 与精确积分一致，且在 $\Delta=k=0.214,0.149$ 处精确复现 $10.4$ 与 $22.1$ 个光子。
+[簇态](../directions/control/RAUSSENDORF_CLUSTER_QC_COMPARISON.md)的 384 个门分支先各自归一，再比保真度。[GHZ/W](../directions/control/DUER_VIDAL_CIRAC_GHZ_W_COMPARISON.md)实乘局域矩阵后比较振幅，最大差 2.49×10⁻¹⁶。[Dennis](../directions/qec/DENNIS_TOPOLOGICAL_MEMORY_COMPARISON.md)在 p=0.02 时，仅零错和单错的概率就有 0.950491。旧基线 0.8881 低于这个下界。相同综合征的错误先与代表元异或成闭链，再比较同调类，同重取概率最高的类后达到 0.991115。
 
-### 特征函数传态积分：真空权重只算一次，交叉项相位按原图核对
+### 5. 积分精度、独立副本和版本
 
-- **Gauss–Hermite 权重重复计数**：在 $\mathcal F=\frac1\pi\int d^2\lambda\,\chi_{in}(\lambda)\chi_{out}(-\lambda)$ 中，`hermgauss` 的权重已包含基态高斯因子 $e^{-|\lambda|^2}$；若再把 $\chi_{in}(\lambda)\chi_{in}(-\lambda)=e^{-|\lambda|^2}$ 乘进去，$r=0$ 时会错误得到 $1/3$ 而非 $1/2$。非高斯输入只传入相对真空权重的多项式/超额高斯部分。
-- **EPR 相位约定用参考曲线定标**：Dell'Anno 等式 (14)–(15) 的交叉项含 $e^{-i\phi}$，取 $\phi=\pi$ 时为 $+2\tanh r\,\mathrm{Re}(\xi_1\xi_2)$；用高斯双模压缩真空参考曲线 $\mathcal F=1/(1+e^{-2r})$ 与式 (25)、(26) 的最优角可同时锁定相位与符号约定，误差 $<2\times10^{-6}$。
+[Hofmann](../directions/control/HOFMANN_TRANSFER_OPERATOR_COMPARISON.md)的 64×64 积分残差 1.55×10⁻⁵，160 点求积配合 81 个 Fock 态降为 2.49×10⁻¹⁴。换元时仅把与 Gauss–Hermite 权重相同的因子计一次，其余高斯因子和雅可比必须保留。比基矢还要查相位模长。[Fiurášek](../directions/control/FIURASEK_GAUSSIAN_CP_MAPS_COMPARISON.md)独立双拷贝没有跨块相关，投影前后部分转置辛值均为 0.255418。
 
-### 矩阵与核运算中的维度、指标和归一化
+[Browne](../directions/control/BROWNE_GAUSSIFICATION_COMPARISON.md)的 λ=0.5 示例源于 v5，不能填进 v1 的图 4。[Majorana 链](../directions/control/KITAEV_MAJORANA_WIRE_COMPARISON.md)短链劈裂带振荡，七个点的拟合长度与渐近值仍差约 8%。[超辐射](../directions/control/VOLYA_ZELEVINSKY_SUPERRADIANCE_COMPARISON.md)的迹求和无法核实能级间距、占据数和分离比例。
 
-- **谐振链两端点跃迁**：`eigh` 的 `v[:, k]` 是本征矢，位点振幅是 `v[j, :]`；周期链 $N=2$ 有两条键，直接耦合 $-2cq_1q_2$ 在 $c=0.4$ 时最大对数负性 $0.7554$（>0.6），而含 $(1+2c)$ 自能项的弹簧模型为 $0.5566$，需按原文模型分别列出。
-- **二维波函数离散核的归一化**：猫态波函数在网格上满足 $\sum|\psi_{ij}|^2\Delta x^2=1$ 后，约化矩阵 $M_{ij}=\sum_k\psi_{ik}\psi_{jk}^*\Delta x$ 的迹为 $\sum_i M_{ii}$，不能再多除或多乘 $\Delta x$；高斯积分核在 $\alpha\beta<0.5$ 时和坐标宽度 $1/\sqrt{2P}$ 超出固定截断窗口，离散核对照应选在窗口收敛的范围（$\alpha\beta\ge0.5$），小参数区用闭式解。
-- **印刷符号冲突的处理**：Parker 等式 (45) 的 $+2d^2\delta_{jk}$ 与式 (47) 明印的 $e^{-2d^2}$ 及大 $d$ 极限矛盾，按式 (47) 计算并保留 $d=1,a=b=0$ 未提纯的边界点，不为凑全对而隐瞒反例。
+### 6. 资源表、纠错噪声和受限优化
 
-## 非高斯传态、QND 纯化、自旋网络与不可分判据复算（2026-12-20）
+[中继器](../directions/control/DUR_QUANTUM_REPEATERS_COMPARISON.md)要把条件成功率、资源和时间分开列。B 方案 128 段计算 692.49，原文 329，公式通过不能覆盖这个差异。[Murao](../directions/control/MURAO_MULTIPARTICLE_PURIFICATION_COMPARISON.md)用约化 Werner 态进入两体递推，逐轮累计存活率，未收敛时保留零产率。图 2 间接路线最大差 0.011920，仍超 0.01。
 
-本轮继续由单一助手独立完成五篇完整复现：[Olivares 等非结论性光子减除传态](../directions/control/OLIVARES_IPS_TELEPORTATION_COMPARISON.md)、[Cochrane 等条件测量 EPR 传态](../directions/control/COCHRANE_CONDITIONAL_EPR_COMPARISON.md)、[Duan 等高斯纠缠纯化](../directions/control/DUAN_GAUSSIAN_PURIFICATION_COMPARISON.md)、[Christandl 等任意态完美传态](../directions/control/CHRISTANDL_ARBITRARY_TRANSFER_COMPARISON.md)与[Duan 等连续变量不可分判据](../directions/control/DUAN_GIEDKE_INSEPARABILITY_COMPARISON.md)。
+[Gutiérrez](../directions/qec/GUTIERREZ_PSEUDO_THRESHOLDS_COMPARISON.md)的逻辑系数实算 3.499、10.123，原文为 558、7870。填入论文系数只能做代数估算。逐门噪声不能用单次综合征扰动替代。构造 CNOT 置换时两个目标位取值都要翻转，NumPy 列切片原地归一前先复制。[相对熵](../directions/control/VEDRAL_PLENIO_RELATIVE_ENTROPY_COMPARISON.md)在 F=0.5 的可分边界应为零。对实 X 态要同时检查两块正半定和 PPT，受限最优不代表一般最优。
 
-### 闭式与独立级数互验，极限情形先定符号
+### 7. 相对误差和不等号方向
 
-- **有效透射率替换后用闭式与级数互验**：Olivares 等 IPS 模型将 $\eta\to1,\tau\to\tau_{\rm eff}$ 后，式 (22) 闭式与式 (21) 四重求和（$n_{\max}=22$）在 $x\le0.5$ 处吻合至 $10^{-11}$–$10^{-16}$。写单元测试时先按式 (22) 核对 $\tau_{\rm eff}=0$（保真度退化为 $0.5$）与 $\tau_{\rm eff}=1$（严格优于 TWB）的极限，避免凭直觉写错渐近值。
-- **EPR 方差符号用极限情形判定**：DGCZ 判据在 $[x,p]=i$ 单位制下，TMSV 的标准形交叉关联取 $c=-c'=-\sinh(2r)e^{-2\eta t}$ 时，$a=1$ 总方差为 $2n-2|c|=2e^{-2r}$ 且随压缩增大趋零；若误取 $c>0$ 会得 $2(n+|c|)>2$ 而把纠缠误判为可分。复现先用 $r=0$（真空）与 $r\to\infty$（EPR 极限）检查符号，再与 PPT 辛本征值逐点对照。
-- **物理时间与无量纲时间区分**：DGCZ 式 (20) 的 $t_{\rm crit}$ 是物理时间，绘图横轴为 $\eta t$；Duan 纯化式 (9) 的 $\chi,\kappa,\gamma$ 均带 $2\pi$ 因子，须统一为角频率后再代入纳秒窗口。
+[光子晶体](../directions/control/DOUGLAS_PHOTONIC_CRYSTAL_COMPARISON.md)将小于 1 的参考量抬到 1，使 4.316% 误报为 0.651%。改为按参考值作分母，分段求积后最大相对差 7.93×10⁻¹⁵。[格林函数](../directions/control/ASENJO_QUASI_1D_GREEN_COMPARISON.md)恢复直接解线性方程，透射谱差 5.14×10⁻¹⁵，反射和透明谱仍待比较。
 
-### 转移算符等价性与组合投影
+[高斯排序](../directions/control/ADESSO_GAUSSIAN_ORDERING_COMPARISON.md)式 (42) 的大于等于表示保持排序，反转取严格小于，修正后网格内 90 个反转点。[QPA](../directions/control/MACCHIAVELLO_QPA_CONVERGENCE_COMPARISON.md)的根差 7.44×10⁻⁷ 仍超 5×10⁻⁷，不能因为恰好可截位便改判。
 
-- **Hofmann 转移算符与特征函数积分等价**：Cochrane 等的光子减除/增加 EPR 资源保真度可用 $64\times64$ Gauss–Hermite 特征函数积分精确求值，相干态主例与图 9 最大提升点均吻合至 $10^{-4}$ 以内；未归一化相位态的联合概率密度 $P(\phi_+)$ 在 $[-\pi,\pi]$ 上积分值为 $2\pi$ 而非 $1$，测试积分归一化时需注意。
-- **QND 总激发数投影**：$m$ 对 TMSV 投影到总激发数 $j$ 的子空间维数为 $f_j^{(m)}=\binom{j+m-1}{j}$，概率 $p_j=(1-\lambda^2)^m\lambda^{2j}f_j^{(m)}$ 在 $j_{\max}=400$ 处归一化误差 $<10^{-9}$；损耗下双侧符合 $j_A=j_B$ 仅乘上 $e^{-(\eta_A+\eta_B)\tau j}$，条件纠缠不变而产率下降。
-- **超立方体经典 hitting time 的平稳近似**：Christandl 等式 (54) 用 $P^{2n}_{A,B}\to a_0$ 近似求和，闭式 $2d-2+\frac43 3^d$ 略低于 $3^d$ 状态 Markov 链基本矩阵的精确解（$d=2,3$ 时为 $18$ 与 $55.285714$）；连续时间量子游走用笛卡尔积邻接矩阵直接对角化即可验证 $t_0=\pi/\sqrt2$ 完美传态。
+### 8. 导引公式、复矩阵和见证范围
 
-## 高斯形成纠缠、多体标度、相变纠缠、簇态与拓扑码复算（2026-12-20）
+[Cavalcanti](../directions/control/CAVALCANTI_STEERING_CRITERIA_COMPARISON.md)式 (74) 在 n=1 得 0.883883。式 (64) 图线和判据统一用 √2/4 归一化，μ=0.65 时比值从 1.30 改为 0.919239。[四比特分类](../directions/control/VERSTRAETE_FOUR_QUBIT_SLOCC_COMPARISON.md)按 CKW 因子 4 恢复 GHZ 三缠结 1。复正交合同检验转置，幺正检验共轭转置。复特征值相位本身不能推翻纠缠单调性。
 
-本轮继续由单一助手独立完成十篇完整复现：[Opatrný 等光子减除传态](../directions/control/OPATRNY_PHOTON_SUBTRACTION_COMPARISON.md)、[Wolf 等高斯形成纠缠](../directions/control/WOLF_GAUSSIAN_EOF_COMPARISON.md)、[Adesso 等多部位 CV 纠缠](../directions/control/ADESSO_MULTIPARTITE_CV_ENTANGLEMENT_COMPARISON.md)、[Simon CV 判据](../directions/control/SIMON_PERES_HORODECKI_CV_COMPARISON.md)、[Vidal–Werner 负性](../directions/control/VIDAL_WERNER_NEGATIVITY_COMPARISON.md)、[Osborne–Nielsen 相变纠缠](../directions/control/OSBORNE_NIELSEN_ISING_ENTANGLEMENT_COMPARISON.md)、[Wootters 形成纠缠](../directions/control/WOOTTERS_EOF_COMPARISON.md)、[Dür–Vidal–Cirac GHZ/W](../directions/control/DUER_VIDAL_CIRAC_GHZ_W_COMPARISON.md)、[Raussendorf 簇态计算](../directions/control/RAUSSENDORF_CLUSTER_QC_COMPARISON.md)与[Dennis 拓扑量子存储](../directions/qec/DENNIS_TOPOLOGICAL_MEMORY_COMPARISON.md)。
-
-### 约束矩阵优化与符号约定核对
-
-- **高斯形成纠缠用 rim 参数化避免 SLSQP 局部极小**：Wolf 等式 (26)–(30) 的 $C_p^{-1}\le X\le C_q$ 最优 $X$ 位于两锥交线（$\det(C_q-X)=\det(X-C_p^{-1})=0$）上；SLSQP 易停在边界局部极小，改用 $M=C_q-C_p^{-1}$ 本征基下的一维 rim 曲线后，与对称态 PT 最小辛本征值闭式在 60 组随机态上吻合至 $3\times10^{-15}$。预印本式 (32) 的符号约定只对纯态成立，混合态须按自洽 PT 辛本征值处理。
-- **相位态密度与归一化**：未归一化相位态的联合概率密度在 $[-\pi,\pi]$ 上积分值为 $2\pi$ 而非 $1$；关联函数判据（如 Osborne–Nielsen 式 23）与精确对角化差因子时，先检查预印本的因子 2/4 约定，用 Wick 定理和有限链 ED 定标。
-- **辛本征值提取勿用 `[::2]` 直接切片复特征值**：`np.linalg.eigvals(1j*Omega@V)` 返回未排序的 $\pm\nu_i$，先取实部排序或取全部模的最小值，避免漏掉较小辛本征值。
-
-### 簇态位序、张量轴与拓扑码同调枚举
-
-- **图态位序与张量轴一致**：簇态纠缠门 `entangle_CZ` 的比特位序必须与 `np.kron` 的大端顺序一致；提取输出比特态时应切最后一根轴（`[0,...,0,:]`）并对输出向量本身归一化，而不是切到输入轴。
-- **环面码几何与同调类奇偶校验**：$L\times L$ 环面码的星形算符为 $h(r,c-1),h(r,c),v(r-1,c),v(r,c)$，plaquette 为 $h(r,c),h(r+1,c),v(r,c),v(r,c+1)$；$Z$ 错误链的同调类直接由两条对偶非平凡环路的奇偶交叠给出，配合 syndrome 右逆可在 1 秒内穷举 $L=3$ 的全部 $2^{18}$ 个错误模式。独立 $X/Z$ 噪声的散列界为 $h_2(p_c)=1/2$（$p_c=0.110028$），不是 $h_2(p_c)=1$。
-- **复数指数勿用 `math.exp`**：Python `math.exp` 不接受复数，涉及位移算符相位或旋转矩阵时统一用 `np.exp`。
-
-## 转移算符、Gaussification、高斯 CP 映射、Majorana 链与开放系统复算（2026-12-20）
-
-本轮继续由单一助手独立完成五篇完整复现：[Hofmann 等传态转移算符](../directions/control/HOFMANN_TRANSFER_OPERATOR_COMPARISON.md)、[Browne 等线性光学高斯化](../directions/control/BROWNE_GAUSSIFICATION_COMPARISON.md)、[Fiurášek 高斯 CP 映射](../directions/control/FIURASEK_GAUSSIAN_CP_MAPS_COMPARISON.md)、[Volya–Zelevinsky 超辐射相变](../directions/control/VOLYA_ZELEVINSKY_SUPERRADIANCE_COMPARISON.md)与[Kitaev 量子线 Majorana 费米子](../directions/control/KITAEV_MAJORANA_WIRE_COMPARISON.md)。
-
-### 相干态积分求积与全局相位
-
-- **相干态过完备积分用 Gauss–Hermite 求积**：Hofmann 式 (13) 的 $\int d^2\alpha\,e^{-\frac{1-q}{q}|\alpha-\beta|^2}|\alpha\rangle\langle\alpha|$ 在直角网格上离散误差约 $10^{-3}$，换用缩放后的二维 `hermgauss` 后降至 $1.55\times10^{-5}$（受 $n_{\max}=24$ 截断限制）。式 (18) 八端口基矢与位移算符作用结果仅差位移约定的全局相位，比较时应先对齐相位再算模长差。
-- **有限压缩 Choi 态不是恒等信道**：Fiurášek 式 (2) 的有限压缩 TMSV Choi 态对应带热噪声的信道而非恒等信道；验证式 (7) Schur 补应与 Wigner 精度矩阵直接积分对照，而非假设输出等于输入。
-
-### 非厄米 Exceptional Point 与 Majorana 零模波形
-
-- **非厄米本征值分支随 $\gamma$ 切换**：Volya–Zelevinsky 双自旋模型在 $\gamma>2\alpha$ 时平方根为纯虚数，快衰减模对应负号分支，检验强衰减极限时应对两宽度排序而非固定下标。
-- **Kitaev 零模位点从 1 开始计数**：式 (14) 的零模波形 $\sum_j(\alpha_+x_+^j+\alpha_-x_-^j)c_{2j-1}$ 中 $j=1,\dots,L$，配合 $\alpha_+=-\alpha_-$ 与数值本征矢重叠达 $1-1.3\times10^{-15}$；当 $x_\pm$ 为共轭复根时，有限链劈裂带奇偶振荡，拟合 $l_0$ 需留约 10% 容差。
-
-
-## 量子中继、多粒子纯化、相对熵、密集编码与 Steane 伪阈值复算（2026-12-20）
-
-本轮继续由单一助手独立完成五篇完整复现：[Dür 等量子中继器](../directions/control/DUR_QUANTUM_REPEATERS_COMPARISON.md)、[Murao 等多粒子纠缠纯化](../directions/control/MURAO_MULTIPARTICLE_PURIFICATION_COMPARISON.md)、[Vedral–Plenio 相对熵纠缠](../directions/control/VEDRAL_PLENIO_RELATIVE_ENTROPY_COMPARISON.md)、[Ralph–Huntington 无条件密集编码](../directions/control/RALPH_UNCONDITIONAL_DENSE_CODING_COMPARISON.md)与[Gutiérrez 等 Steane 码伪阈值](../directions/qec/GUTIERREZ_PSEUDO_THRESHOLDS_COMPARISON.md)。
-
-### 已确认的错误与修正
-
-- **NumPy 列切片是视图，原地归一化会污染投影矩阵**：Steane 码模拟中取 `ket0 = proj[:, 0]` 后执行 `ket0 /= norm`，原地改写了 `proj` 的第 0 列，使投影矩阵失去幂等性（迹从 2 变为 2.457）。改用 `proj[:, 0].copy()` 后，理想 EC 信道精确恢复单位信道（$\chi_{00}=2$）。
-- **CNOT 比特置换是对合，不能只翻转目标位为 0 的分支**：用位运算构造 CNOT 置换时，若写成 `(control==1) & (target==0)` 再异或目标位，会把 8 映射到 12 却漏掉 12 映射回 8，导致置换非双射。正确做法是 `perm = orig ^ ((orig & mask_c) != 0) * mask_t`，并在多轮循环中用原始索引 `orig` 判断控制位。
-- **PDF 文本提取会误读上下标与分数**：Vedral–Plenio 预印本式 (62) 的 $\frac{\lambda}{2}$ 被 `pdftotext` 误读为 $\lambda^2$，式 (56) 漏读 $\frac{\lambda}{2}$ 因子；用 `pdftoppm` 渲染原页核对后修正，并发现式 (62)、(66) 印刷判别式与精确本征值不符，单列说明。
-- **X 态可分/PPT 参数化需同时满足两个 2×2 块**：只约束相干项 $D^2\le E F$ 会让 $|00\rangle,|11\rangle$ 块出现负本征值（相对熵算出负值）；必须同时满足 $D^2\le\min(CG,EF)$。
-- **求最大可行压缩方差 $V_{\max}$ 须在递减支求根**：Ralph–Huntington 的 $C_{dc}(V_{ne})$ 在 $V_{opt}$ 两侧各有一个与基线容量的交点，在 $[0,V_{opt}]$ 上求根会误取极小值；应在 $[V_{opt},1]$ 上求根，并将强反压缩区的负信噪比容量截断为 0。
-
-### 行之有效的做法
-
-- **解析递推与密度矩阵模拟交叉核对**：Dür–Briegel–Cirac–Zoller 式 (9) 的双侧 CNOT 可靠度项 $(1-p_2^2)/(8p_2^2)$ 对应联合可靠度 $p_2^2$ 的四比特去极化模型，核对后解析式与密度矩阵差 $2.2\times10^{-16}$。
-- **完整解码全部综合征扇区而非投影丢弃**：带噪综合征提取后，用 64 个余集投影与恢复算符解码全部扇区，保留非零综合征分支概率，才能正确复现相干噪声下逻辑层 $\chi_{0z}=O(\theta^3)$、$\chi_{zz}=O(\theta^4)$ 及 $D_\diamond\propto r^{3/4}$ 标度。
-
-## 分布式计算、QPA 收敛、准一维格林函数、光子晶体束缚态与高斯排序复算（2026-12-20）
-
-本轮继续由单一助手独立完成五篇完整复现：[Cirac 等分布式量子计算](../directions/control/CIRAC_DISTRIBUTED_QC_COMPARISON.md)、[Macchiavello QPA 收敛性](../directions/control/MACCHIAVELLO_QPA_CONVERGENCE_COMPARISON.md)、[Asenjo-Garcia 等准一维格林函数](../directions/control/ASENJO_QUASI_1D_GREEN_COMPARISON.md)、[Douglas 等光子晶体多体模型](../directions/control/DOUGLAS_PHOTONIC_CRYSTAL_COMPARISON.md)与[Adesso–Illuminati 高斯度量排序](../directions/control/ADESSO_GAUSSIAN_ORDERING_COMPARISON.md)。
-
-### 已确认的错误与修正
-
-- **含噪分布式计算的 $x_n$ 不能用有限维 Werner 公式**：Cirac 等式 (18) 中 $n$ 体 GHZ 态保真度按原文采用 $x_n\simeq F_s^{n-1}$ 随节点数指数衰减，才会出现有限的 $[n_{\min},n_{\max}]$ 优势窗口；若误用 $(2^nF_s-1)/(2^n-1)$ 会使 $x_n\to F_s$，窗口上界消失。
-- **紧束缚动量积分的奇点与截断**：Douglas 等的带隙束缚态满足 $\omega>\omega_b$，被积函数分母为 $\delta+\alpha q^2/k_0^2>0$；若误写为 $\omega_b-\delta$ 会在积分区间内引入虚假极点。同时，均匀中点网格在近共振窄峰处误差大，按峰宽 $\sqrt{\delta}$ 分段调用自适应积分后与三次方程根差 $<1\%$。
-- **嵌套根号与预印本分支排版**：Adesso–Illuminati 式 (40)/(41) 的判别式包含因子 $(-d^2+s^2-g)$，漏掉该因子会高估 $m_{\rm opt}$；式 (30) 为 $\sqrt{m_{\rm opt}}-\sqrt{m_{\rm opt}-1}$（不是对整个差再开方）；式 (39) 中/低 $g$ 分支在较大 $d$ 处给出 $m<1$ 或负值，应改用 Wolf 原文 rim 椭圆最小化。
-
-### 行之有效的做法
-
-- **对照图目检可立即发现非物理结果**：Asenjo 图 1(b) 初稿把 $J$ 取到 $+10\Gamma$ 使纵轴顶到 100，改按原图 $J=-2,-1,0,+2\Gamma$ 后峰高与原文一致；Adesso 图 2 右图出现负行列式，及时定位到式 (39) 分支排版问题。
-- **复用已验证的底层算法做交叉核对**：将 Adesso 的 GLEMS/GMEMS 结果与第 6 批已验证的 Wolf 高斯 EoF rim 最小化对照，闭式与数值解相互印证。
-
-## 极值纠缠、EPR 导引、一般传态、四比特 SLOCC 与见证优化复算（2026-12-20）
-
-本轮由单一助手独立完成五篇完整复现：[Adesso–Serafini–Illuminati 连续变量极值纠缠](../directions/control/ADESSO_EXTREMAL_ENTANGLEMENT_COMPARISON.md)、[Cavalcanti 等 EPR 导引判据](../directions/control/CAVALCANTI_STEERING_CRITERIA_COMPARISON.md)、[Horodecki 等一般传态信道](../directions/control/HORODECKI_TELEPORTATION_SINGLET_FRACTION_COMPARISON.md)、[Verstraete 等四比特九类 SLOCC](../directions/control/VERSTRAETE_FOUR_QUBIT_SLOCC_COMPARISON.md)与[Lewenstein 等纠缠见证优化](../directions/qec/LEWENSTEIN_ENTANGLEMENT_WITNESSES_COMPARISON.md)。
-
-### 已确认的错误与修正
-
-- **双模高斯标准形的 $\Delta$ 不变量与 GLEMS 分支**：计算 $|i\Omega\sigma|$ 时每个辛本征值以 $\pm\nu$ 成对出现，排序后须取 `ev[::2]`；标准形不变量为 $\Delta=a^2+b^2+2c_+c_-$（不是 $c_\pm^2$），GLEMS 满足 $\nu_-=1,\nu_+=1/\mu$，其式 (67) 系数 $c_\pm$ 同号，在共存区边界 $\mu=\mu_1\mu_2/\sqrt{\mu_1^2+\mu_2^2-\mu_1^2\mu_2^2}$ 处 $\tilde\nu_-=1$。误用 GMEMS 的异号相关会同时破坏谱与纯度边界。
-- **部分转置不变性与全转置不可混淆**：Lewenstein 式 (24) 为 $\tilde\rho_b^{T_B}=\tilde\rho_b$（对 $B$ 子系统转置），若误用全转置或复共轭会得到 $0.125$ 的假偏差；改用 `partial_transpose_b` 后误差降至 $2.2\times10^{-17}$。
-- **复正交合同与代表态取点**：Verstraete 定理 1 使用 $O^TO=I$ 的复正交矩阵而非幺正矩阵；$L_{a4}(a=0)$ 代表态 $(|0001\rangle+|0110\rangle+|1000\rangle)/\sqrt3$ 须对 2、3 比特（保留 0、3）取偏迹才得到原文并发度 $2/3$。
-
-### 行之有效的做法
-
-- **用已验证闭式与边界条件交叉锁定公式**：Adesso GLEMS 除核对谱 $(1,1/\mu)$ 外，再检查共存边界 $\tilde\nu_-=1$ 与式 (91) 的 $E_N^{\min}$ 闭式（差 $\le1.1\times10^{-15}$），可立即排除错误分支；Adesso 2005 的 $\lambda=+1$ 分支与 Wolf rim 最小化提供独立交叉核对。
-- **纠缠猝死临界点用解析式预检**：式 (71) 热衰减下 $\tilde\nu_-(t)=e^{-\Gamma t}e^{-2r}+(1-e^{-\Gamma t})(1+2n_{\rm th})$，先算出临界点 $\Gamma t\approx1.1520$ 再选取采样时刻，确保对照图覆盖跨阈值区间。
+[Lewenstein](../directions/qec/LEWENSTEIN_ENTANGLEMENT_WITNESSES_COMPARISON.md)应在复积态上求极小。原实现丢掉虚部并用错误分母归一。修正后首步 W₁ 的迹为 1，三档各 5000 个积态最低期望为 0.010353。有限抽样不能证明全域非负，更不能称为最优见证。[Horodecki](../directions/control/HORODECKI_TELEPORTATION_SINGLET_FRACTION_COMPARISON.md)新增混态准蒸馏，n=16 时份额为 0.997403，成功概率只有 0.002350，两者需要同时报告。

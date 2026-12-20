@@ -9,6 +9,19 @@ import simon_peres_horodecki_cv as sp
 
 
 class SimonPeresHorodeckiCV(unittest.TestCase):
+    def test_random_generators_are_physical_and_separable(self):
+        import numpy as np
+        rng = np.random.default_rng(42)
+        for generator in (sp.random_physical_cm, sp.random_separable_cm):
+            for _ in range(12):
+                V = generator(rng)
+                nu = float(np.min(np.abs(np.linalg.eigvals(1j * sp.OMEGA @ V))))
+                self.assertGreaterEqual(nu, 0.5 - 1e-10)
+                if generator is sp.random_separable_cm:
+                    self.assertGreaterEqual(sp.pt_min_eig(V), 0.5 - 1e-10)
+        V = sp.random_separable_cm(np.random.default_rng(19))
+        self.assertGreaterEqual(float(np.linalg.det(V[:2, 2:])), -1e-12)
+
     def test_tmsv_criterion(self):
         r = 0.5
         n = 0.5 * math.cosh(2 * r)

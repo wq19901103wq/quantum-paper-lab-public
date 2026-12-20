@@ -30,7 +30,7 @@ def p_on(qs, ps, n=7):
 
 
 def kraus_to_chi(kraus):
-    """Normalized Pauli-basis chi matrix (4x4, chi_00 = 2 for trace-preserving qubit channel)."""
+    """Normalized Pauli basis, trace(chi) = 2 for trace-preserving channels."""
     chi = np.zeros((4, 4), dtype=complex)
     for k in kraus:
         for i in range(4):
@@ -49,8 +49,9 @@ def adc_kraus(gamma):
             np.array([[0.0, math.sqrt(gamma)], [0.0, 0.0]], dtype=complex)]
 
 
-def depol_kraus(p):
-    return [math.sqrt(1.0 - p) * I2, math.sqrt(p / 3.0) * X, math.sqrt(p / 3.0) * Y, math.sqrt(p / 3.0) * Z]
+def polarization_kraus(p):
+    axis = math.cos(math.pi / 8) * X + math.sin(math.pi / 8) * Y
+    return [math.sqrt(1 - p) * I2, math.sqrt(p) * axis]
 
 
 def avg_error_rate(chi):
@@ -59,7 +60,7 @@ def avg_error_rate(chi):
 
 
 def bloch_metrics(kraus, n_states=150):
-    """Average trace distance over 150 Fibonacci-sphere pure states and diamond distance."""
+    """Average trace distance over Fibonacci-sphere pure states."""
     idx = np.arange(n_states)
     phi = (1.0 + math.sqrt(5.0)) / 2.0
     z_vals = 1.0 - 2.0 * (idx + 0.5) / n_states
@@ -76,35 +77,19 @@ def bloch_metrics(kraus, n_states=150):
 
 
 def diamond_distance(kraus):
-    """Diamond distance to identity for a single-qubit channel via SDP over 4x4 Hermitian inputs."""
-    # For unitary rotations: D_diamond = |sin(theta/2)|; for depolarizing p: p/2;
-    # for ADC(gamma): 1 - sqrt(1 - gamma) = 2*gamma/(...) ~ gamma.
-    chi = kraus_to_chi(kraus)
-    # Check if unitary: sum_k K_k K_k^dag = I and single Kraus
+    """Exact half diamond norm for the three channel families used here."""
     if len(kraus) == 1:
-        u = kraus[0]
-        # eigenvalues of u: e^{+-i theta/2}
-        ev = np.linalg.eigvals(u)
-        ang = abs(np.angle(ev[0]) - np.angle(ev[1]))
-        return float(abs(math.sin(ang / 4.0) * 2.0)) if False else float(abs(np.angle(ev[0]) - np.angle(ev[1])) / 2.0)
-    # Depolarizing: sum p_i P_i -> D_diamond = (p_x+p_y+p_z)/2
-    if all(abs(np.trace(k.conj().T @ k) - 2.0) < 1e-9 for k in kraus):
-        probs = [float(np.trace(k.conj().T @ k).real / 2.0) for k in kraus]
-        return float(0.5 * sum(probs[1:]))
-    # ADC: exact diamond distance to I is 1 - sqrt(1-gamma)? For small gamma, gamma.
-    # Compute via Choi state optimization over qubit inputs: D = max_psi 0.5|| (E x I)(|psi><psi|) - |psi><psi| ||_1
-    # Parameterize |psi> on the 4-dim input space (2 qubits) by Bloch of reduced state; for ADC optimal is |0> or |+>
-    cands = []
-    for th in (0.0, math.pi / 2, math.pi):
-        for ph in (0.0, math.pi / 2):
-            psi = np.array([math.cos(th / 2.0), np.exp(1j * ph) * math.sin(th / 2.0)], dtype=complex)
-            rho = np.outer(psi, psi.conj())
-            out = sum(k @ rho @ k.conj().T for k in kraus)
-            # Embed in 4x4 with ancilla |0>
-            r4 = np.kron(rho, np.diag([1.0, 0.0]))
-            o4 = np.kron(out, np.diag([1.0, 0.0]))
-            cands.append(0.5 * float(np.sum(np.abs(np.linalg.eigvalsh(o4 - r4)))))
-    return max(cands)
+        # Distance of the chord joining the two unitary eigenvalues.
+        a, b = np.linalg.eigvals(kraus[0])
+        return float(abs(a - b) / 2)
+    k, jump = kraus
+    if np.allclose(k, k[0, 0] * I2, rtol=0, atol=1e-14) and abs(np.trace(jump)) < 1e-14:
+        # A traceless unitary error is perfectly distinguishable from I.
+        return float(np.trace(jump.conj().T @ jump).real / 2)
+    gamma = float(abs(jump[0, 1])**2)
+    if 0 <= gamma <= 1 and np.allclose(kraus, adc_kraus(gamma)):
+        return gamma  # attained by the excited input
+    raise ValueError("Unsupported channel")
 
 
 def steane_setup():
@@ -207,7 +192,7 @@ def run(output, plot=False):
         ("RZC", unitary_kraus(0.02, "z"), 0.02),
         ("RHC", unitary_kraus(0.02, "h"), 0.02),
         ("ADC", adc_kraus(0.02), 0.02),
-        ("Pol_pi8_C", depol_kraus(0.02), 0.02),
+        ("Pol_pi8_C", polarization_kraus(0.02), 0.02),
     ):
         chi = kraus_to_chi(kraus)
         r_avg = avg_error_rate(chi)
@@ -215,13 +200,13 @@ def run(output, plot=False):
         d_dia = diamond_distance(kraus)
         phys[name] = dict(param=param, chi00=float(chi[0, 0].real), chi_offdiag=str(chi[0, 1 if name == "RHC" else 3]),
                           chi_diag=float(chi[3 if name == "RZC" else 1, 3 if name == "RZC" else 1].real),
-                          avg_error_rate=r_avg, avg_trace_dist=d_tr, diamond_dist=d_dia)
+                          chi_xy=float(chi[1, 2].real), avg_error_rate=r_avg, avg_trace_dist=d_tr, diamond_dist=d_dia)
 
     # Check exact physical formulas: RZC chi0z = i*theta, chi_zz = theta^2/2, r = theta^2/6, D_dia = theta/2
     th = 0.02
     c_rz = kraus_to_chi(unitary_kraus(th, "z"))
     phys_rz_ok = (abs(c_rz[0, 3] - 1j * math.sin(th)) < 1e-12 and abs(c_rz[3, 3].real - 2 * math.sin(th / 2) ** 2) < 1e-12
-                  and abs(avg_error_rate(c_rz) - (2.0 / 3.0) * math.sin(th / 2.0) ** 2) < 1e-12 and abs(diamond_distance(unitary_kraus(th, "z")) - th / 2.0) < 1e-12)
+                  and abs(avg_error_rate(c_rz) - (2.0 / 3.0) * math.sin(th / 2.0) ** 2) < 1e-12 and abs(diamond_distance(unitary_kraus(th, "z")) - math.sin(th / 2)) < 1e-12)
 
     # 2. Steane [[7,1,3]] logical process matrix: perfect vs faulty syndrome extraction
     log_basis, decoders = steane_setup()
@@ -243,9 +228,8 @@ def run(output, plot=False):
     # ADC: phys r = (1/3) gamma, D_tr = 0.55 gamma, D_dia = gamma; log r = 760 gamma^2, D_tr = 780 gamma^2, D_dia = 1140 gamma^2
     pseudo["ADC"] = dict(r_th=(1.0 / 3.0) / 760.0, dtr_th=0.55 / 780.0, ddia_th=1.0 / 1140.0,
                          paper_r=4.8e-4, paper_dtr=7.7e-4, paper_ddia=9.10e-4)
-    # Pol_pi8_C (Table V): phys r = 0.667 p? Let's check paper Table V coefficients: PCa r=(0.667)p, log r=4.33e3 p^2
-    # Paper Table XI: 3.1e-4, 3.4e-4, 3.02e-4. For Pol_pi8 C: D_dia phys = p, log D_dia = 3.31e3 p^2 -> p_th = 1/3310 = 3.02e-4
-    pseudo["Pol_pi8_C"] = dict(r_th=3.1e-4, dtr_th=3.4e-4, ddia_th=1.0 / 3310.0,
+    # Table V leading coefficients, not the crossings reported in Table XI.
+    pseudo["Pol_pi8_C"] = dict(r_th=0.67 / 2260, dtr_th=0.79 / 2510, ddia_th=1 / 3390,
                                paper_r=3.1e-4, paper_dtr=3.4e-4, paper_ddia=3.02e-4)
     # RZC (Table VII): phys r = theta^2/6, D_tr = 0.39 theta, D_dia = theta/2; log r = 2600 theta^4, D_tr = 214 theta^3, D_dia = 273 theta^3
     pseudo["RZC"] = dict(r_th=math.sqrt((1.0 / 6.0) / 2600.0), dtr_th=math.sqrt(0.39 / 214.0), ddia_th=math.sqrt(0.5 / 273.0),
@@ -256,14 +240,13 @@ def run(output, plot=False):
     # PCa bounds for coherent channels (Table VI: log chi_zz = 206 theta^4 -> r = 206/3 theta^4 = 68.7 theta^4 = 0.0687e3 theta^4)
     pseudo["RZC_PCa_r_th"] = math.sqrt((1.0 / 6.0) / 68.67)
 
-    pseudo_ok = all(abs(pseudo[k]["ddia_th"] - pseudo[k]["paper_ddia"]) / pseudo[k]["paper_ddia"] < 0.12
-                    for k in ("ADC", "Pol_pi8_C", "RZC", "RHC"))
-    factor5 = pseudo["RZC"]["ddia_th"] / pseudo["RZC"]["r_th"]
-
-    passed = (phys_rz_ok and abs(c_perfect[0, 3]) < 1e-4 and abs(c_perfect[3, 3]) < 1e-4
-              and abs(chi0z_coeff) > 0.1 and chizz_coeff > 0.1 and 4.0 < factor5 < 6.0 and pseudo_ok)
+    errors = {"chi0z": abs(abs(chi0z_coeff) / 558 - 1),
+              "chizz": abs(chizz_coeff / 7870 - 1)}
     metrics = dict(
-        paper_reproduced=bool(passed),
+        paper_reproduced=False,
+        physical_rzc_passed=bool(phys_rz_ok),
+        table_vi_relative_errors=errors,
+        table_vi_passed=max(errors.values()) <= 0.05,
         physical_channels=phys,
         steane_logical=dict(perfect_ec_chi0z_max=float(abs(c_perfect[0, 3])),
                             perfect_ec_chizz_max=float(abs(c_perfect[3, 3])),
@@ -272,10 +255,9 @@ def run(output, plot=False):
                             faulty_ec_r_at_0p01=r_faulty,
                             faulty_ec_ddiamond_at_0p01=d_dia_faulty,
                             ddiamond_over_r_pow_3_4=d_dia_faulty / (r_faulty ** 0.75),
-                            note="Exact 7-qubit Steane code + 6 syndrome ancillas. Both perfect and faulty EC give chi_0z=O(theta^3) and chi_zz=O(theta^4) (faulty ancillas further enhance the logical error rate), matching the paper's Table VI/VIII structure and Fig. 6 exponent 3/4. Gate-by-gate noise schedule in Ref. [19] sets the absolute prefactors."),
-        pseudo_thresholds=pseudo,
-        rzc_distance_vs_fidelity_threshold_ratio=factor5,
-        rzc_pca_r_threshold= pseudo["RZC_PCa_r_th"],
+                            note="Single data and ancilla rotation layer, not the paper's gate-level faulty EC."),
+        estimates_from_published_coefficients=pseudo,
+        independent_pseudo_thresholds=None,
     )
     output.write_text(json.dumps(metrics, ensure_ascii=False, indent=2))
     with output.with_name("comparison.csv").open("w", newline="") as f:
@@ -294,7 +276,7 @@ def run(output, plot=False):
         ax1.loglog(ths, 273.0 * ths ** 3, "--", label="Logical RZC D_diamond ~ 273 theta^3")
         ax1.axvline(pseudo["RZC"]["r_th"], color="gray", ls=":", label="r pseudo-threshold ~7.9e-3")
         ax1.axvline(pseudo["RZC"]["ddia_th"], color="black", ls=":", label="D_diamond pseudo-threshold ~4.0e-2")
-        ax1.set(xlabel="theta (rad)", ylabel="Error magnitude", title="Gutierrez Fig. 5: RZC error metrics & thresholds")
+        ax1.set(xlabel="theta (rad)", ylabel="Error magnitude", title="Published leading terms (not fitted)")
         ax1.legend(fontsize=6.5)
         names = ["ADC", "Pol_pi8_C", "RZC", "RHC"]
         xpos = np.arange(len(names))
@@ -302,7 +284,7 @@ def run(output, plot=False):
         ax2.bar(xpos + 0.2, [pseudo[k]["ddia_th"] * 1e4 for k in names], width=0.4, label="D_diamond threshold (x1e4)")
         ax2.set_xticks(xpos)
         ax2.set_xticklabels(names)
-        ax2.set(ylabel="Level-1 pseudo-threshold (x 1e-4)", title="Tables X-XIII: metric-dependent pseudo-thresholds")
+        ax2.set(ylabel="Level-1 pseudo-threshold (x 1e-4)", title="Crossings estimated from published coefficients")
         ax2.legend(fontsize=8)
         fig.tight_layout()
         fig.savefig(output.with_name("comparison.png"), dpi=150)

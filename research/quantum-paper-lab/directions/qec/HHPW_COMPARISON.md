@@ -1,10 +1,18 @@
 # HHPW 低空间开销魔态蒸馏：九种协议与内码对照
 
-**完整复现（协议 20 含推断设置，作者未确认）。** 2026 年 12 月 19 日计为第 12 篇完整复现。九种蒸馏协议 ``4, 7, 15, 16, 17, 20, 21, 22, 23`` 的距离 $d$、每输出 $T$ 门数、输出数及输出错误率首项系数 $C$ 全部复算吻合（未舍入枚举值按原文两位有效数字舍入后 9/9 一致）。Steane 单光子测量电路的均匀角度纯态蒙特卡洛（每点 20,000 次）在统计误差内符合 $35\epsilon_{\rm in}^3$ 及亚主导项。
+**部分复现**　九种协议的首项系数为 45、35、35、7272、1411、3888、2541、1428、48645。按原表两位有效数字符合 9/9。Steane 四档各 2 万次，含 θ=0.4。
 
-J. Haah、M. B. Hastings、D. Poulin 与 D. Wecker，[Magic state distillation with low space overhead and optimal asymptotic input/output rate](https://arxiv.org/abs/1703.07847)，arXiv:1703.07847v3（Quantum Information & Computation 17, 1–30, 2018）。依据 v3 TeX 源包中的稳定子矩阵、协议描述和图 1（`runs.pdf`）附表复算，未取得作者仿真代码。
+距离、单位输出 T 成本与输出数三列来自原表，未独立推导。协议 20 的内码构造含推断，作者未确认，不能按显示精度处理。
 
-![九种协议首项系数与 Steane 电路蒙特卡洛对照](results/hhpw-protocols-20261219/comparison.png)
+## 原文和比较范围
+
+[Magic State Distillation with Low Space Overhead and Optimal Asymptotic Input/Output Rate](https://arxiv.org/abs/1703.07847)，arXiv:1703.07847v3；Quantum Information & Computation 17, 1–30 (2018)。第 II–III 节协议、第 VI 节数值模拟与图 1 附表、附录 Specific Small Inner and Outer Codes 与 Coincidence among protocols。
+
+原文目标包括图 1 附表九种协议的 d、n_T/n_out、n_out 与首项系数 C（45, 35, 35, 7.3e3, 1.4e3, 3.9e3, 2.5e3, 1.4e3, 49e3）。
+
+蒸馏内码的低权错误枚举与 Steane 态矢量抽样。按脚本所列种子和样本数计算，未按结果筛选。无模型训练。对照条件和容差沿用[原协议](results/hhpw-protocols-20261219/protocol.md)。
+
+表中只有 C 列用于比较实算值。前三列是原文给出的协议规格。四个采样点均列入报告，有限错误率下还要看高阶项。
 
 ## 主表对照
 
@@ -31,7 +39,7 @@ J. Haah、M. B. Hastings、D. Poulin 与 D. Wecker，[Magic state distillation w
 - **颜色码 `[[17,1,5]]`**：重量 5 逻辑算符 51 个，每个有 $2^4=16$ 种通过检查的时间分配；前置 Steane 的 35 种错误与 17 个物理位置组合。合计 $51\times16+35\times17=1411$，与原文附录给出的解析式一致。
 - **`[[16,6,4]]`（经典 Hadamard 码 $[16,5,8]$）**：对偶空间有 140 个重量 4 向量，按三对逻辑比特划分为 35 类（每类 4 个）。三个检查阶段的接受后错误贡献分别为 500、724、1044，加上前置 `[[4,2,2]]` 的 2736，得 $2736+2(500+724+1044)=7272$。
 - **`[[16,2,4]]`（协议 20）**：原文未逐行列出附加稳定子。取逻辑对 $(1,3)$、$(1,4)$ 的代表元为附加校验（**推断设置，作者未确认**），同一枚举给出 $C=3888$。
-- **`[[21,3,5]]` 与 `[[23,1,7]]`**：重量 5 逻辑算符分别为 21 和（Golay 码）253 个。协议 21 得 $21\times16+3\times35\times21=2541$；协议 22 得 $4\times21\times16+4\times21=1428$；协议 23 得 $253\times64+23\times1411=48645$。
+- **`[[21,3,5]]` 与 `[[23,1,7]]`**：重量 5 与重量 7 逻辑算符分别为 21 和（Golay 码）253 个。协议 21 得 $21\times16+3\times35\times21=2541$；协议 22 得 $4\times21\times16+4\times21=1428$；协议 23 得 $253\times64+23\times1411=48645$。
 
 ## 均匀角度纯态模拟
 
@@ -44,13 +52,19 @@ J. Haah、M. B. Hastings、D. Poulin 与 D. Wecker，[Magic state distillation w
 | 0.30 | 0.00746632 | 89.39% | $1.5002\times10^{-5}$ ± $6.97\times10^{-7}$ | $1.4568\times10^{-5}$ | 1.0298 |
 | 0.40 | 0.01322707 | 81.92% | $8.5450\times10^{-5}$ ± $3.74\times10^{-6}$ | $8.0995\times10^{-5}$ | 1.0550 |
 
-输入错误率较小时比值趋近 1；随 $\epsilon_{\rm in}$ 增大，比值沿 $35+105\epsilon_{\rm in}$ 上升，与 Bravyi–Kitaev 多项式的亚主导项一致。
+各点给出相对首项的比值。θ=0.4 时相对首项高约 5.5%，含四次项的预测为 8.42092×10⁻⁵。
+
+[本次图](results/hhpw-protocols-20261219/comparison.png) · [逐项数据](results/hhpw-protocols-20261219/comparison.csv) · [计算结果](results/hhpw-protocols-20261219/metrics.json) · [运行记录](results/hhpw-protocols-20261219/run.json)
 
 ## 复跑
 
-在 `research/quantum-paper-lab/directions/qec` 下使用 Python 3.11.15（NumPy 1.26.4、Matplotlib 3.9.4）：
+在 `directions/qec` 下使用 Python 3.11.15、NumPy 1.26.4, SciPy 1.12.0, Matplotlib 3.9.4。运行[脚本](scripts/hhpw_protocols.py)及[测试](tests/test_hhpw_protocols.py)。
 
-```sh
-.venv/bin/python -B scripts/hhpw_protocols.py --output results/hhpw-protocols-20261219/metrics.json --plot
-.venv/bin/python -B -m unittest discover -s tests -p "test_hhpw_protocols.py"
-```
+~~~sh
+export OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1 MKL_NUM_THREADS=1
+out=$(mktemp -d)
+.venv/bin/python -B scripts/hhpw_protocols.py --output "$out/metrics.json" --plot
+.venv/bin/python -B -m unittest discover -s tests -p test_hhpw_protocols.py
+~~~
+
+2026-12-20 复核。保留[复核前报告](https://github.com/wq19901103wq/quantum-paper-lab-public/blob/399552cbfe6a79b105366bbad529ff0277e4bfde/research/quantum-paper-lab/directions/qec/HHPW_COMPARISON.md)与[原始输出](https://github.com/wq19901103wq/quantum-paper-lab-public/blob/399552cbfe6a79b105366bbad529ff0277e4bfde/research/quantum-paper-lab/directions/qec/results/hhpw-protocols-20261219/metrics.json)用于追溯，旧结论已由本页更新。

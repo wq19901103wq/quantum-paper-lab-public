@@ -17,7 +17,7 @@ class RalphUnconditionalDenseCoding(unittest.TestCase):
     def test_replay(self):
         with tempfile.TemporaryDirectory() as tmp:
             res = rc.run(Path(tmp) / "metrics.json")
-            self.assertTrue(res["paper_reproduced"])
+            self.assertFalse(res["paper_reproduced"])
             self.assertAlmostEqual(res["nbar5_thresholds"]["V_max_s"], 0.4864456563, places=8)
             self.assertAlmostEqual(res["asymptotes"]["V_max_F_exact"], 1.0 / math.e, places=12)
 

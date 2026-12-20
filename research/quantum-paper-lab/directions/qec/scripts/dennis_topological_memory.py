@@ -6,8 +6,6 @@ import math
 from pathlib import Path
 
 import numpy as np
-from scipy.optimize import brentq
-from scipy.special import logsumexp
 
 ROOT = Path(__file__).resolve().parents[1]
 BASE = ROOT / "results/dennis-topological-memory-20261220"
@@ -68,124 +66,85 @@ def run(output, plot=False):
     param_rows = []
     for L in range(2, 8):
         n_tor, stars, plaqs = toric_code_data(L)
-        commute = all(bin(s & p).count("1") % 2 == 0 for s in stars for p in plaqs)
-        param_rows.append(dict(L=L, toric_n=n_tor, toric_k=2, distance=L,
+        commute = all((s & p).bit_count() % 2 == 0 for s in stars for p in plaqs)
+        k_tor = n_tor - len(gf2_basis(stars)) - len(gf2_basis(plaqs))
+        param_rows.append(dict(L=L, toric_n=n_tor, toric_k=k_tor, distance=L,
                                planar_n=L * L + (L - 1) ** 2, planar_k=1, checks_commute=commute))
 
     # 2. Exact optimal vs minimum-weight recovery for L=3 toric code (n=18, 262,144 error patterns).
     L = 3
-    n, stars, plaqs = toric_code_data(L)
-    # Cycle basis: kernel of the star map (dimension L^2+1 = 10).
-    star_basis = gf2_basis(stars)
-    indep_cycles = []
-    cb = {}
-    for q in range(n):
-        if q not in star_basis:
-            v = 1 << q
-            while v:
-                p = v.bit_length() - 1
-                if p in cb:
-                    v ^= cb[p]
-                else:
-                    cb[p] = v
-                    indep_cycles.append(1 << q)
-                    break
-    all_cycles = [0]
-    for cvec in indep_cycles:
-        all_cycles += [c ^ cvec for c in all_cycles]
+    n, stars, _ = toric_code_data(L)
+    errors = range(1 << n)
+    syndromes = np.zeros(len(errors), dtype=np.int64)
+    for vertex, star in enumerate(stars):
+        parity = np.fromiter(((error & star).bit_count() & 1 for error in errors),
+                             dtype=np.int64, count=len(errors))
+        syndromes |= parity << vertex
 
-    # On the L x L torus, the Z2 x Z2 homology class of a Z-error chain e is its parity on the two
-    # non-contractible dual X-loops: h(r,0) for r=0..L-1 and v(0,c) for c=0..L-1.
-    h_col0 = sum(1 << (r * L + 0) for r in range(L))
-    v_row0 = sum(1 << (L * L + 0 * L + c) for c in range(L))
+    # For equal syndromes, the XOR of two chains is closed. Equal cut
+    # parities then imply trivial relative homology. Choosing a reference
+    # chain would only permute the four labels within that syndrome.
+    horizontal = sum(1 << (r * L) for r in range(L))
+    vertical = sum(1 << (L * L + c) for c in range(L))
+    classes = np.fromiter(
+        (((error & horizontal).bit_count() & 1) | (((error & vertical).bit_count() & 1) << 1)
+         for error in errors), dtype=np.int64, count=len(errors))
+    weights = np.fromiter((error.bit_count() for error in errors),
+                          dtype=np.int64, count=len(errors))
+    counts = np.bincount((4 * syndromes + classes) * (n + 1) + weights,
+                         minlength=(1 << len(stars)) * 4 * (n + 1))
+    counts = counts.reshape(-1, 4, n + 1)
+    w = np.arange(n + 1)
+    class_min = np.min(np.where(counts > 0, w, n + 1), axis=2)
+    min_weight_classes = class_min == class_min.min(axis=1, keepdims=True)
 
-    def homology_class(e):
-        return (bin(e & h_col0).count("1") & 1) | ((bin(e & v_row0).count("1") & 1) << 1)
-
-    # Right-inverse for the star syndrome map: canonical pure-link error for each syndrome.
-    syn_to_pure = {}
-    for q in range(n):
-        s_q = 0
-        for i, st in enumerate(stars):
-            if (st >> q) & 1:
-                s_q |= 1 << i
-        v = s_q
-        combo = 1 << q
-        while v:
-            p = v.bit_length() - 1
-            if p in syn_to_pure:
-                v ^= syn_to_pure[p][0]
-                combo ^= syn_to_pure[p][1]
-            else:
-                syn_to_pure[p] = (v, combo)
-                break
-    syn_rep = {}
-    for s_int in range(1 << len(stars)):
-        v = s_int
-        combo = 0
-        while v:
-            p = v.bit_length() - 1
-            if p in syn_to_pure:
-                v ^= syn_to_pure[p][0]
-                combo ^= syn_to_pure[p][1]
-            else:
-                break
-        if v == 0:
-            syn_rep[s_int] = combo
-
-    best_mw_weight = {s_int: min(bin(rep ^ c).count("1") for c in all_cycles) for s_int, rep in syn_rep.items()}
-
-    # Vectorized syndrome and homology computation for all 2^18 error patterns.
-    e_arr = np.arange(1 << n, dtype=np.int64)
-    syn_arr = np.zeros(1 << n, dtype=np.int64)
-    for i, st in enumerate(stars):
-        bits = np.array([bin(e & st).count("1") & 1 for e in e_arr], dtype=np.int64)
-        syn_arr |= bits << i
-    # Map each syndrome to its representative via lookup table
-    rep_lut = np.array([syn_rep.get(s, -1) for s in range(1 << len(stars))], dtype=np.int64)
-    rep_arr = rep_lut[syn_arr]
-    cycle_arr = e_arr ^ rep_arr
-    cid_arr = np.array([homology_class(int(c)) for c in cycle_arr], dtype=np.int64)
-    wts_arr = np.array([bin(e).count("1") for e in e_arr], dtype=np.int64)
-    group_id = syn_arr * 4 + cid_arr
-
-    order = np.argsort(group_id)
-    g_sorted = group_id[order]
-    w_sorted = wts_arr[order]
-    splits = np.flatnonzero(np.diff(g_sorted)) + 1
-    w_groups = np.split(w_sorted, splits)
-    key_groups = np.split(g_sorted, splits)
-    group_keys = [int(k[0]) for k in key_groups if len(k)]
-
-    probs = [0.02, 0.05, 0.08, 0.11, 0.14, 0.17, 0.20]
     th_rows = []
-    for p in probs:
-        group_probs = np.zeros(len(stars) and (1 << (len(stars) + 2)))
-        for k, wg in zip(group_keys, w_groups):
-            log_terms = wg * math.log(p) + (n - wg) * math.log(1.0 - p)
-            group_probs[k] = math.exp(logsumexp(log_terms))
-        gp_mat = group_probs.reshape(-1, 4)
-        opt_succ = float(np.sum(np.max(gp_mat, axis=1)))
-        mw_succ = 0.0
-        for s_int, rep in syn_rep.items():
-            mw_classes = {homology_class(rep ^ c) for c in all_cycles if bin(rep ^ c).count("1") == best_mw_weight[s_int]}
-            mw_succ += float(np.max(gp_mat[s_int, list(mw_classes)]))
+    probability_mass_errors = []
+    for p in (0.02, 0.05, 0.08, 0.11, 0.14, 0.17, 0.20):
+        class_probs = counts @ (p**w * (1 - p)**(n - w))
+        probability_mass_errors.append(abs(float(class_probs.sum()) - 1))
+        opt_succ = float(class_probs.max(axis=1).sum())
+        # Retain the best posterior tie-break among minimum-weight classes.
+        mw_succ = float(np.where(min_weight_classes, class_probs, 0).max(axis=1).sum())
         th_rows.append(dict(p=p, optimal_success=opt_succ, min_weight_success=mw_succ))
 
-    # 3. Hashing bound for independent bit-flip and phase-flip channels at rate p: 2 - 2 h2(p_c) = 1 -> p_c = 0.110028 (~11%).
-    p_hash = brentq(lambda p: binary_entropy(p) - 0.5, 0.01, 0.49)
+    # h2 is strictly increasing on [0, 0.5]; bisect the zero of 1 - 2 h2(p).
+    lo, hi = 0.0, 0.5
+    for _ in range(50):
+        mid = (lo + hi) / 2
+        if binary_entropy(mid) < 0.5:
+            lo = mid
+        else:
+            hi = mid
+    p_hash = (lo + hi) / 2
 
-    passed = (all(r["checks_commute"] for r in param_rows)
-              and all(r["optimal_success"] >= r["min_weight_success"] - 1e-9 for r in th_rows)
-              and th_rows[0]["optimal_success"] > 0.99 and abs(p_hash - 0.110028) < 1e-5)
+    p_low = th_rows[0]["p"]
+    low_weight_mass = (1 - p_low)**n + n * p_low * (1 - p_low)**(n - 1)
     metrics = dict(
-        paper_reproduced=bool(passed),
+        paper_reproduced=False,
         code_parameters=param_rows,
         L3_exact_thresholds=th_rows,
         hashing_bound_perfect_syndrome=float(p_hash),
         paper_perfect_syndrome_threshold_approx=0.11,
         paper_rigorous_lower_bound=0.0114,
-        note="Exact enumeration of all 2^18 error patterns on the L=3 toric code; minimum-weight decoder vs optimal (maximum-likelihood) homology-class decoder.",
+        local_checks=dict(
+            source="https://arxiv.org/pdf/quant-ph/0110143v1#page=18",
+            toric_rank_and_commutation=all(
+                r["toric_k"] == 2 and r["checks_commute"] for r in param_rows),
+            error_patterns=int(counts.sum()),
+            syndromes=int(np.count_nonzero(counts.any(axis=(1, 2)))),
+            max_probability_mass_error=max(probability_mass_errors),
+            zero_and_single_error_probability_at_p_0_02=low_weight_mass,
+            min_weight_covers_zero_and_single_error_mass=(
+                th_rows[0]["min_weight_success"] >= low_weight_mass - 1e-12),
+            optimal_at_least_min_weight=all(
+                r["optimal_success"] >= r["min_weight_success"] - 1e-9 for r in th_rows),
+            hashing_bound_delta_from_paper_approx=float(p_hash - 0.11),
+        ),
+        note=("Local L=3 torus enumeration with perfect syndrome and posterior tie-breaking "
+              "among minimum-weight classes. The planar parameters and distance are formula "
+              "references. The hashing root alone does not establish a decoding threshold. "
+              "Paper phase diagrams and the rigorous lower-bound derivation were not reproduced."),
     )
     output.write_text(json.dumps(metrics, ensure_ascii=False, indent=2))
     with output.with_name("comparison.csv").open("w", newline="") as f:
@@ -201,7 +160,7 @@ def run(output, plot=False):
         ax.plot(ps, [1 - r["optimal_success"] for r in th_rows], "o-", lw=1.3, label="Optimal (ML) decoder L=3")
         ax.plot(ps, [1 - r["min_weight_success"] for r in th_rows], "s--", lw=1.3, label="Min-weight decoder L=3")
         ax.axvline(p_hash, color="k", ls=":", label=f"Hashing bound p={p_hash:.4f}")
-        ax.set(xlabel="Bit-flip error rate p", ylabel="Logical error rate", title="Dennis et al. toric code recovery")
+        ax.set(xlabel="Bit-flip error rate p", ylabel="Logical error rate", title="Local L=3 toric code recovery")
         ax.legend(fontsize=8)
         fig.tight_layout()
         fig.savefig(output.with_name("comparison.png"), dpi=150)

@@ -14,7 +14,7 @@ BASE = ROOT / "results/duan-gaussian-purification-20261220"
 def tmsv_entropy(r):
     """Von Neumann entropy (ebits) of a two-mode squeezed vacuum with squeezing r."""
     c2, s2 = math.cosh(r) ** 2, math.sinh(r) ** 2
-    return c2 * math.log2(c2) - s2 * math.log2(s2)
+    return c2 * math.log2(c2) - s2 * math.log2(s2) if s2 else 0.0
 
 
 def f_j(j, m):
@@ -44,7 +44,11 @@ def run(output, plot=False):
         mean_e = float(np.sum(pj * ent))
         prob_improve = float(np.sum(pj[ent > e_init]))
         eff_yield = mean_e / m
-        dist_rows.append(dict(m=m, prob_sum=norm, mean_E_out=mean_e, E_per_pair_initial=e_init,
+        # Chain rule for the joint photon-number entropy: H(J) + E_out = m E_in.
+        positive = pj[pj > 0]
+        h_j = -float(positive @ np.log2(positive))
+        dist_rows.append(dict(m=m, prob_sum=norm, mean_E_out=mean_e,
+                              entropy_balance_error=abs(h_j + mean_e - m * e_init), E_per_pair_initial=e_init,
                               E_per_pair_distilled=eff_yield, prob_ent_increase=prob_improve))
 
     # Lossy channel: double coincidence j_A = j_B = j suppresses single-jump states.
@@ -52,10 +56,13 @@ def run(output, plot=False):
     loss_rows = []
     for m in (2, 8):
         j, fj, pj0, ent = outcome_dist(lam, m, loss_exp=0.0)
-        _, _, pj1, _ = outcome_dist(lam, m, loss_exp=0.04)
+        _, _, pj1, ent_loss = outcome_dist(lam, m, loss_exp=0.04)
         # Conditional on j_A = j_B, distribution renormalizes pj1 / sum(pj1)
         cond_p = pj1 / np.sum(pj1)
-        loss_rows.append(dict(m=m, total_yield_no_loss=float(np.sum(pj0)), total_yield_with_loss=float(np.sum(pj1)),
+        # Independently sum a single pair's survival series and take its m-th power.
+        expected = ((1 - lam**2) / (1 - lam**2 * math.exp(-0.04)))**m
+        loss_rows.append(dict(m=m, survival_error=abs(float(pj1.sum()) - expected),
+                              fixed_j_entropy_error=float(np.max(np.abs(ent_loss - ent))), total_yield_no_loss=float(np.sum(pj0)), total_yield_with_loss=float(np.sum(pj1)),
                               mean_E_cond_no_loss=float(np.sum(pj0 * ent)),
                               mean_E_cond_loss=float(np.sum(cond_p * ent))))
 
@@ -71,7 +78,8 @@ def run(output, plot=False):
 
     passed = (all(abs(d["prob_sum"] - 1.0) < 1e-9 for d in dist_rows)
               and all(dist_rows[i]["E_per_pair_distilled"] < dist_rows[i + 1]["E_per_pair_distilled"] for i in range(len(dist_rows) - 1))
-              and dist_rows[-1]["E_per_pair_distilled"] > 0.85 * e_init
+              and all(d["entropy_balance_error"] < 1e-9 for d in dist_rows)
+              and all(d["survival_error"] < 1e-9 and d["fixed_j_entropy_error"] < 1e-12 for d in loss_rows)
               and all(d["prob_ent_increase"] > 0.5 for d in dist_rows if d["m"] >= 4)
               and all(0.0 < d["total_yield_with_loss"] < d["total_yield_no_loss"] for d in loss_rows)
               and T_min < T_example < T_max)

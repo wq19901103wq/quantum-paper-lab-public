@@ -1,23 +1,28 @@
 # Adesso、Serafini 与 Illuminati：连续变量体系中的极值纠缠与混度
 
-G. Adesso, A. Serafini, and F. Illuminati, *Extremal entanglement and mixedness in continuous variable systems*, Phys. Rev. A 70, 022318 (2004)；arXiv:quant-ph/0402124v3。
+**部分复现**　GLEMS 辛谱与 (1,1/μ) 最大差 2.56×10⁻¹⁵，式 (91) 最大差 1.06×10⁻¹⁵。
 
-**完整复现（2026-12-20）。** 式 (62)–(67) 的 GMEMS/GLEMS 标准形、表 I 与图 4 的纯度分区、式 (71) 热噪声衰减导致的纠缠猝死，以及式 (88)–(91) 的平均对数负性均已复算。复跑入口为 [`scripts/adesso_extremal_entanglement.py`](scripts/adesso_extremal_entanglement.py)。
+误差只检查 p=2 的三个例子。缺图 6–9 广义熵反转面、上下界及 p>2 反转。
 
-## 主指标对照
+## 原文和比较范围
 
-| 原文位置与指标 | 原文值 | 本次结果 | 差值 | 允许偏差 |
-|---|---:|---:|---:|---:|
-| 式 (13)、(67) GLEMS 辛谱 | $\nu_-=1,\ \nu_+=1/\mu$ | 4 组纠缠区纯度点最大误差 $2.55\times10^{-15}$ | $\le2.55\times10^{-15}$ | $10^{-10}$ |
-| 式 (62) GMEMS 与 Adesso–Illuminati (2005) 式 (33) | 解析一致 | 最大系数差 $8.88\times10^{-16}$ | $8.88\times10^{-16}$ | $10^{-8}$ |
-| 表 I / 图 4 纯度分区（$\mu_1,\mu_2\in[0.3,1]$） | 非物理 / 可分 / 共存 / 仅纠缠 | 样本计数 $0/4936/1701/10183$；$\mu_1=0.8$ 截面对应图 4 三区边界 | — | — |
-| 式 (70) GMEMMS 纯度上限 | $\mu_{\max}=\mu_1\mu_2/(\mu_1\mu_2+|\mu_1-\mu_2|)$，对称时 $=1$ | 对称点全部取 $1$ | $0$ | $10^{-12}$ |
-| 式 (71) 热噪声衰减（$r=1,n_{\rm th}=0.2$） | 有限 $\Gamma t$ 纠缠猝死 | $\tilde\nu_-$ 从 $0.135335$ 单调升至 $\Gamma t=1.2$ 时 $1.019090>1$（解析临界点 $1.1520$） | 跨阈值一致 | — |
-| 式 (88)–(89) 平均对数负性相对误差 | 随纠缠增大指数衰减，$\lesssim5\%$ | 三组点分别为 $2.87\%$、$4.35\%$、$2.63\%$ | — | — |
-| 式 (91) GLEMS 最小对数负性闭式 | 解析式 | 与数值 $\tilde\nu_-$ 计算最大差 $1.05\times10^{-15}$ | $1.05\times10^{-15}$ | $10^{-10}$ |
+[Extremal entanglement and mixedness in continuous variable systems](https://arxiv.org/abs/quant-ph/0402124)，Physical Review A 70, 022318 (2004)，arXiv:quant-ph/0402124v3。式 (9)–(14)、(62)–(71)、(88)–(91)，表 I，图 3–4、8–9。
 
-## 模型与预印本排版说明
+原文目标包括式 (9)–(14)、(62)–(71)、(88)–(91)，表 I，图 3–4、8–9。
 
-- **GLEMS 谱与 PPT 谱**：式 (67) 的 $c_\pm$ 同号，对应最小不确定混合态 $\nu_-=1,\nu_+=1/\mu$，其部分转置最小辛本征值 $\tilde\nu_-$ 在共存区边界 $\mu=\mu_1\mu_2/\sqrt{\mu_1^2+\mu_2^2-\mu_1^2\mu_2^2}$ 处恰为 $1$；$\mu$ 超过该边界后 $\tilde\nu_->\tilde\nu_{-,\rm GMEMS}$。
-- **式 (90) 排版差异**：预印本 v3 式 (90) 的 $E_N^{\max}$ 印刷闭式在所测点括号内出现负值或偏差，因此 $E_N^{\max}$ 直接由式 (62)–(64) 构造协方差矩阵计算；式 (91) 的 $E_N^{\min}$ 闭式与数值结果一致到 $10^{-15}$。
-- **复跑**：`.venv/bin/python -B scripts/adesso_extremal_entanglement.py --output results/adesso-extremal-entanglement-20261220/metrics.json --plot`。
+极值高斯态的纯度分区与对数负性。按所列参数和取点计算。无模型训练。对照条件和容差沿用[原协议](results/adesso-extremal-entanglement-20261220/protocol.md)。
+
+[本次图](results/adesso-extremal-entanglement-20261220/comparison.png) · [逐项数据](results/adesso-extremal-entanglement-20261220/comparison.csv) · [计算结果](results/adesso-extremal-entanglement-20261220/metrics.json) · [运行记录](results/adesso-extremal-entanglement-20261220/run.json)
+
+## 复跑
+
+在 `directions/control` 下使用 Python 3.11.15、NumPy 1.26.4, SciPy 1.12.0, Matplotlib 3.7.2。运行[脚本](scripts/adesso_extremal_entanglement.py)及[测试](tests/test_adesso_extremal_entanglement.py)。
+
+~~~sh
+export OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1 MKL_NUM_THREADS=1
+out=$(mktemp -d)
+.venv/bin/python -B scripts/adesso_extremal_entanglement.py --output "$out/metrics.json" --plot
+.venv/bin/python -B -m unittest discover -s tests -p test_adesso_extremal_entanglement.py
+~~~
+
+2026-12-20 复核。保留[复核前报告](https://github.com/wq19901103wq/quantum-paper-lab-public/blob/399552cbfe6a79b105366bbad529ff0277e4bfde/research/quantum-paper-lab/directions/control/ADESSO_EXTREMAL_ENTANGLEMENT_COMPARISON.md)与[原始输出](https://github.com/wq19901103wq/quantum-paper-lab-public/blob/399552cbfe6a79b105366bbad529ff0277e4bfde/research/quantum-paper-lab/directions/control/results/adesso-extremal-entanglement-20261220/metrics.json)用于追溯，旧结论已由本页更新。

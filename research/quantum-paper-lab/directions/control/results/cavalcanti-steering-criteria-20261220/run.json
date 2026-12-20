@@ -4,17 +4,17 @@
     "direction": "control",
     "environment": ".venv",
     "script": "scripts/cavalcanti_steering_criteria.py",
-    "scope": "复算 Experimental criteria for steering and the Einstein-Podolsky-Rosen paradox 的解析模型、数值仿真与主图/主表定量结果。判据见 directions/control/results/cavalcanti-steering-criteria-20261220/protocol.md。"
+    "scope": "EPR 导引的协方差边界和 Werner 阈值"
   },
   "date": "2026-12-20",
   "status": "passed",
   "status_scope": "execution",
   "exit_code": 0,
   "paper_id": "doi:10.1103/PhysRevA.80.032112",
-  "paper_reproduced": true,
-  "scope": "复算 Experimental criteria for steering and the Einstein-Podolsky-Rosen paradox 的解析模型、数值仿真与主图/主表定量结果。判据见 directions/control/results/cavalcanti-steering-criteria-20261220/protocol.md。",
-  "result": "完整复现。CV 可分/加性/乘性边界与协方差矩阵差 ≤1.8e-15，且满足 mult < add < sep；Werner 态式 (39) 阈值 (sqrt5-1)/2=0.618034、式 (57)/(66) 阈值 1/sqrt3=0.577350、式 (64) 阈值 1/sqrt2=0.707107，可分界 1/3 与理论 steering 界 1/2 全符。",
-  "limitations": "CV 协方差矩阵采用 [x,p]=2i 归一（真空方差 1）；多设置非线性判据的一般 N 设置情形未单列。",
+  "paper_reproduced": false,
+  "scope": "EPR 导引的协方差边界和 Werner 阈值",
+  "result": "式 (74) 按 (1+4n)/(4√(n(1+n))) 计算，n=1 得 0.883883。式 (64) 在 μ=0.65 的比值由 1.30 改为 0.919239。式 (57)、(66) 独立求根均为 0.577350。",
+  "limitations": "普通导引理论界 μ=1/2 仍为引用值，图 2 的完整边界尚未独立对照。",
   "python": "3.11.15",
   "dependencies": "NumPy 1.26.4, SciPy 1.12.0, Matplotlib 3.7.2.",
   "command": [
@@ -38,12 +38,18 @@
   ],
   "reproduction_guide": "CAVALCANTI_STEERING_CRITERIA_COMPARISON.md",
   "sha256": {
-    "directions/control/scripts/cavalcanti_steering_criteria.py": "a89859caf58d3c7782bcceb5649fc4b797a9f1fc9d811a04011a1ceb51aeea79",
-    "directions/control/tests/test_cavalcanti_epr_steering.py": "edf7d996e45d48c01e41dfa2c44e60490ce2586167a449dd48ba837e29aaf8ac",
-    "directions/control/results/cavalcanti-steering-criteria-20261220/protocol.md": "384724e2ac5f8f78c70440292a37a79b04c18e3dcff8d973a4c474ab48a7763e",
-    "directions/control/results/cavalcanti-steering-criteria-20261220/metrics.json": "a95c0e7c88fa324beaf3381c6a0d8a9f103aac77b1be1f1ae591e1110d773b6b",
-    "directions/control/results/cavalcanti-steering-criteria-20261220/comparison.csv": "1c01f4d2493dd2ac385e325874bd2619f37dc7606bb7116dc09b8fd4b6e662ae",
-    "directions/control/results/cavalcanti-steering-criteria-20261220/comparison.png": "742ec23ef21494addd9fd3dbd6523bd0aaef4a07867e8878cf9d3cfe0c930419"
+    "directions/control/scripts/cavalcanti_steering_criteria.py": "b0f4ab0fe7f27442c55f920791abd3218f81fe9df3e3d6f9428f801b06c8daca",
+    "directions/control/tests/test_cavalcanti_epr_steering.py": "e107963de43d1be0ff58abeb16bd703cd9d8a2e9a98ebe9705ec25969426c0d8",
+    "directions/control/results/cavalcanti-steering-criteria-20261220/protocol.md": "2d8f51ef14a69d8ccea8ababdd08d5312f7431e9c2b8573773ab9c0b76db7668",
+    "directions/control/results/cavalcanti-steering-criteria-20261220/metrics.json": "45ff26c8cd0b35744cd008adf345ab53c4272d9cf376c2780d857e158c159223",
+    "directions/control/results/cavalcanti-steering-criteria-20261220/comparison.csv": "8d42de296fca76ffec5a288ad9cc32c77e40265e432a1daf884019f56bd9946e",
+    "directions/control/results/cavalcanti-steering-criteria-20261220/comparison.png": "6e2f278ec06a9c47d6cd9a0a2c557c41726123b720ae1b49e92458b745eb2e71"
   },
-  "result_kind": "simulation"
+  "result_kind": "simulation",
+  "environment_variables": {
+    "OMP_NUM_THREADS": "1",
+    "OPENBLAS_NUM_THREADS": "1",
+    "VECLIB_MAXIMUM_THREADS": "1",
+    "MKL_NUM_THREADS": "1"
+  }
 }

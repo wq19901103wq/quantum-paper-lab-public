@@ -168,7 +168,7 @@ def run(output, source=None, plot=False):
     names = ("rho_gg,gg", "rho_ee,ee", "Re rho_gg,ee", "Im rho_gg,ee")
     for idx, pts in enumerate(ours_curves):
         diffs = []
-        for px, py in pts[::4]:
+        for px, py in pts:
             t = (px - OURS_X0) / (OURS_X4000 - OURS_X0) * 4000.0
             val = (py - OURS_Y0) / (OURS_Y1 - OURS_Y0)
             gg, ee, ge = two_ion_density(t)
@@ -215,12 +215,16 @@ def run(output, source=None, plot=False):
     mask = heat_exact > 0.5
     heat_many_max_dev = float(np.max(np.abs(heat_exact[mask] - heat_many_approx[mask])))
 
-    passed = (all(s["max_abs"] < 0.035 for s in stats) and table1_err < 1e-9
-              and abs(K2 - 2.0) < 1e-12 and abs(fid_K2 - 1.0) < 1e-9
+    for curve in stats:
+        scale = 2 * (LD_Y10 - LD_Y05) if curve["figure"] == "fig7_ld" else OURS_Y1 - OURS_Y0
+        curve["max_eps_units"] = curve["max_abs"] * abs(scale)
+    passed = (all(s["max_eps_units"] <= 5 for s in stats) and table1_err <= 1e-11
+              and abs(K2 - 2.0) < 1e-12 and abs(fid_K2 - 1.0) <= 1e-11
               and abs(ld_peak_f - 0.92) < 0.005 and 1.85 <= ld_peak_t <= 2.10
               and heat_2_err < 1e-12 and heat_many_max_dev < 0.02)
     metrics = dict(
-        paper_reproduced=bool(passed),
+        paper_reproduced=False,
+        local_checks_passed=bool(passed),
         curve_stats=stats,
         fig7_peak=dict(max_fidelity=ld_peak_f, at_tilde_Omega_t=ld_peak_t),
         table1_us=table1_calc,

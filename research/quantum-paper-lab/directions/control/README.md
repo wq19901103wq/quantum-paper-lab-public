@@ -2,58 +2,58 @@
 
 ## 从原图和公式核对仿真
 
-- [Hofmann 等，连续变量传态转移算符](HOFMANN_TRANSFER_OPERATOR_COMPARISON.md)。完整复现。式 (13)/(18) 全符，相干态保真度精确等于 (1+q)/2。
+- [Hofmann 等，连续变量传态转移算符](HOFMANN_TRANSFER_OPERATOR_COMPARISON.md)。完整复现。式 (13) 原计算误差 1.55×10⁻⁵，升至 Fock 数 0–80 和 160 点求积后为 2.49×10⁻¹⁴，低于 10⁻⁹。式 (18) 最大差 1.39×10⁻¹⁶，相位模长距 1 不超过 3.34×10⁻¹⁶。平均保真度符合 (1+q)/2。保留原精度失败记录。增加截断和求积阶数只改善数值精度，输入、物理模型和容差保持原样。
 
-- [Browne 等，线性光学驱动非高斯态高斯化](BROWNE_GAUSSIFICATION_COMPARISON.md)。完整复现。λ=0.5 三步成功率 0.5127、保真度 0.9963，收敛于目标双模压缩真空。
+- [Browne 等，线性光学驱动非高斯态高斯化](BROWNE_GAUSSIFICATION_COMPARISON.md)。部分复现。λ=0.5 时第三轮条件概率累乘为 0.512707，保真度 0.996261。该例对应 v5 的文字。登记 v1 图 2、3 举 λ=0.2，图 4 的三轮纠缠增益和最优点未完成。v5 图 4 的完整蒸馏流程也未覆盖。
 
-- [Fiurášek，高斯完全正映射与蒸馏](FIURASEK_GAUSSIAN_CP_MAPS_COMPARISON.md)。完整复现。Schur 补公式与精度矩阵积分差 6.7×10⁻¹⁶，双拷贝高斯协议不增纠缠。
+- [Fiurášek，高斯完全正映射与蒸馏](FIURASEK_GAUSSIAN_CP_MAPS_COMPARISON.md)。部分复现。Schur 补和直接计算最大差 6.67×10⁻¹⁶。独立副本投影前后普通最小辛值均为 0.578894，部分转置后均为 0.255418。旧报告混用了两种谱并引入副本间相关。该对称算例只验证这一操作，尚未覆盖一般高斯操作的优化。
 
-- [Volya 与 Zelevinsky，开放多体系统超辐射相变](VOLYA_ZELEVINSKY_SUPERRADIANCE_COMPARISON.md)。完整复现。双自旋 Exceptional Point 与多体 35γ 求和定则误差 ≤2.8×10⁻¹³。
+- [Volya 与 Zelevinsky，开放多体系统超辐射相变](VOLYA_ZELEVINSKY_SUPERRADIANCE_COMPARISON.md)。部分复现。本地四粒子八轨道算例宽度和对 35γ 最大差 2.85×10⁻¹³。双自旋临界点两侧的宽度和实部行为符合预期。单体项和间距与图 5–7 不同。缺原占据数与式 (24) 的分离比例，不能由迹求和推出过渡区吻合。
 
-- [Kitaev，量子线未配对 Majorana 费米子](KITAEV_MAJORANA_WIRE_COMPARISON.md)。完整复现。零模波形重叠 1−1.3×10⁻¹⁵，拓扑相判据与指数劈裂全符。
+- [Kitaev，量子线未配对 Majorana 费米子](KITAEV_MAJORANA_WIRE_COMPARISON.md)。部分复现。拓扑相界为 2 倍跃迁幅值等于化学势绝对值。链长 8–14 给出拟合长度约 0.9826，对解析 0.9102 高约 8%。有限链含振荡，原协议没有给出 10% 的宽限。需检验更长区间及拟合的稳定性。
 
 
-- [Opatrný 等，光子减除连续变量传态](OPATRNY_PHOTON_SUBTRACTION_COMPARISON.md)。完整复现。奇猫保真度 0.6489/0.7439（原文 0.6463/0.7444），条纹可见度 27.3%/47.6%（原文 26.6%/48.2%）。
+- [Opatrný 等，光子减除连续变量传态](OPATRNY_PHOTON_SUBTRACTION_COMPARISON.md)。部分复现。图 2 单光子减除增益最高 1.20979 bit。奇猫输入的两种保真度 0.648875、0.743941，对原文 0.6463、0.7444 差 +0.002575、−0.000459。原精度下保真度未过，条纹可见度 0.27279、0.47625 对原文 0.266、0.482 也有偏差。
 
-- [Wolf 等，高斯形成纠缠](WOLF_GAUSSIAN_EOF_COMPARISON.md)。完整复现。对称闭式与 rim 全局优化差 ≤3.1×10⁻¹⁵，复现损耗光纤对称/非对称交叉与压缩饱和。
+- [Wolf 等，高斯形成纠缠](WOLF_GAUSSIAN_EOF_COMPARISON.md)。部分复现。修正熵换算后，图 2 原点由 5.2136 改为 2.336909 ebits，与 Fock 概率谱差 4.45×10⁻¹⁶。对称态闭式与优化最大差 6.67×10⁻¹⁵。可加性只对纯态做了独立检查。图 2–4 尚缺完整的原曲线比较。
 
-- [Adesso 等，多部位连续变量纠缠标度](ADESSO_MULTIPARTITE_CV_ENTANGLEMENT_COMPARISON.md)。完整复现。GHZ 态 1×K 层级单调、1×N 与 N 无关，无穷压缩上界 ln√5。
+- [Adesso 等，多部位连续变量纠缠标度](ADESSO_MULTIPARTITE_CV_ENTANGLEMENT_COMPARISON.md)。部分复现。从同一 12 模全态取约化矩阵，两个分区的对数负性为 0.085729、0.601671。解析式和直接计算最大差 1.45×10⁻¹⁵，极限 ln√5=0.804719。原计算曾改变全态大小。图 1 和图 2 原曲线还未逐点核对。
 
-- [Simon，连续变量 Peres–Horodecki 判据](SIMON_PERES_HORODECKI_CV_COMPARISON.md)。完整复现。500 组随机物理态与 PPT 判定全符，对易算符下界 4 成立。
+- [Simon，连续变量 Peres–Horodecki 判据](SIMON_PERES_HORODECKI_CV_COMPARISON.md)。完整复现。500 个物理样本中 215 个纠缠，式 (34) 与部分转置谱分歧 0。另有 300 个物理可分样本和 100 组标准形检查。可分组方差和最小 5.29819，高于下界 4。随机测试只覆盖所列样本，真空方差为 1/2。充分性结论限于两模高斯态。
 
-- [Vidal 与 Werner，可计算纠缠度量](VIDAL_WERNER_NEGATIVITY_COMPARISON.md)。完整复现。纯态与同向态公式误差 ≤1.2×10⁻¹⁶，传态保真度上界全成立。
+- [Vidal 与 Werner，可计算纠缠度量](VIDAL_WERNER_NEGATIVITY_COMPARISON.md)。完整复现。纯态与同向态负性公式最大误差分别为 1.00×10⁻¹⁵、6.67×10⁻¹⁶。传态上界成立。r=0.6、透射率 0.7 时对数负性 0.969068 bit，符合解析值。高斯算例使用部分转置后的谱。同向态的 PPT 与可分等价不外推至任意混态。
 
-- [Osborne 与 Nielsen，量子相变中的纠缠](OSBORNE_NIELSEN_ISING_ENTANGLEMENT_COMPARISON.md)。完整复现。临界点单点熵 0.683760458，NN 峰在 λ=0.796、NNN 峰在 λ=1。
+- [Osborne 与 Nielsen，量子相变中的纠缠](OSBORNE_NIELSEN_ISING_ENTANGLEMENT_COMPARISON.md)。部分复现。临界点 λ=1 的单点熵 0.683760 与解析值吻合。最近邻峰 0.258191 位于 λ=0.795986，次近邻峰 0.004354 位于 λ=1。缺完整 XY 参数族和原文有限温度比较。
 
-- [Wootters，双量子比特形成纠缠](WOOTTERS_EOF_COMPARISON.md)。完整复现。360 个随机分解凸顶下界违背量为 0，数值优化与闭式差 1.25×10⁻⁸。
+- [Wootters，双量子比特形成纠缠](WOOTTERS_EOF_COMPARISON.md)。部分复现。Bell 态和乘积态并发度分别为 1、0。12 组随机混态未见下界违背。数值最优值与闭式最大差 1.25×10⁻⁸，超过 10⁻⁹。随机分解满足下界不足以确认达到最优值。
 
-- [Dür、Vidal 与 Cirac，三比特 GHZ/W 不等价纠缠](DUER_VIDAL_CIRAC_GHZ_W_COMPARISON.md)。完整复现。3-tangle、W 对并发度 2/3 与 W_N=2/N 标度全符。
+- [Dür、Vidal 与 Cirac，三比特 GHZ/W 不等价纠缠](DUER_VIDAL_CIRAC_GHZ_W_COMPARISON.md)。完整复现。实际施加局域矩阵后最大误差 2.49×10⁻¹⁶。GHZ 和 W 三缠结分别为 1、0。W 约化并发度 2/3，平均平方 4/9，N=3 至 7 符合 2/N。比较时去除归一化和整体相位，数值例只检验所选轨道及不变量。
 
-- [Raussendorf 等，簇态单向量子计算](RAUSSENDORF_CLUSTER_QC_COMPARISON.md)。完整复现。簇态稳定子误差 <10⁻¹⁵，测量模拟 SU(2) 旋转与 Hadamard 保真度均为 1。
+- [Raussendorf 等，簇态单向量子计算](RAUSSENDORF_CLUSTER_QC_COMPARISON.md)。部分复现。归一化后检查 384 个旋转和 Hadamard 门分支，最低保真度在数值精度内为 1。四比特链在指定 Z 测量后剩余并发度为 1。尚缺步骤 3 的 π/2 相位门与最少局域测量数。
 
-- [Olivares、Paris 与 Bonifacio，非结论性光子减除传态](OLIVARES_IPS_TELEPORTATION_COMPARISON.md)。完整复现。闭式与 Fock 双重级数差 ≤2.4×10⁻⁹，复现图 4 保真度曲线与图 5 改进阈值及 2/3 安全窗口。
+- [Olivares、Paris 与 Bonifacio，非结论性光子减除传态](OLIVARES_IPS_TELEPORTATION_COMPARISON.md)。部分复现。截断到 48 阶，式 (21) 与 (22) 误差不超过 3.6×10⁻¹⁵。图 5 的阈值次序通过，缺失交点用空值表示。图 4 仍缺原曲线的逐点比较。
 
-- [Cochrane、Ralph 与 Milburn，条件测量 EPR 传态](COCHRANE_CONDITIONAL_EPR_COMPARISON.md)。完整复现。相干态保真度 0.900000/0.924585 吻合原文 0.9000/0.9246，最大相对提升 15.28% 位于 λ=0.3720，数差-相位和协议排序一致。
+- [Cochrane、Ralph 与 Milburn，条件测量 EPR 传态](COCHRANE_CONDITIONAL_EPR_COMPARISON.md)。部分复现。按原文第 16 页最大化绝对差，λ=0.372026，两保真度为 0.790866、0.686013，差 0.104853，提升 15.28%。另以相对提升为目标，峰值 15.57% 出现在 λ=0.322185。两种最优点不能互换。图 4、5 的扫描尚未对齐。
 
-- [Duan 等，高斯连续变量纠缠纯化](DUAN_GAUSSIAN_PURIFICATION_COMPARISON.md)。完整复现。总激发数投影的纠缠增加概率随对数趋近 1，损耗双侧符合修正与级联腔 QND 时间窗 2.4868–28.8095 ns 吻合。
+- [Duan 等，高斯连续变量纠缠纯化](DUAN_GAUSSIAN_PURIFICATION_COMPARISON.md)。完整复现。m 模投影子空间维数为 C(j+m−1,j)。m=16 时每对 2.03237 ebits，初始 2.33691。式 (9) 给出 2.487 至 28.809 ns，原文 8 ns 在窗内。固定 j 的条件纠缠保持不变，损耗降低选中概率和总产率。有限 m 不等于渐近极限。
 
-- [Christandl 等，自旋网络任意态完美传态](CHRISTANDL_ARBITRARY_TRANSFER_COMPARISON.md)。完整复现。P_3^{×d} 在 π/√2 完美传态且通信距离 2log3 N，经典 hitting time 指数分离，工程化链 N_C≤20 传输概率均为 1。
+- [Christandl 等，自旋网络任意态完美传态](CHRISTANDL_ARBITRARY_TRANSFER_COMPARISON.md)。完整复现。量子传输时间 π/√2，概率与 1 相差小于 10⁻¹¹。d=2、3、4 的经典精确值 18、55.285714、155.657143，与缩并链差小于 10⁻⁹。式 (52) 是渐近估计，相应值 14、40、114，差 4、15.285714、41.657143。均匀链限制沿用原文谱论证，有限分母逼近仅作示例。
 
-- [Duan 等，连续变量不可分判据](DUAN_GIEDKE_INSEPARABILITY_COMPARISON.md)。完整复现。EPR 总方差下界、热损耗临界时间与 PPT 判据在 123 组参数点完全一致。
+- [Duan 等，连续变量不可分判据](DUAN_GIEDKE_INSEPARABILITY_COMPARISON.md)。完整复现。对称热损耗临界时间和部分转置判据一致。另算 123 个非对称损耗点，按两端局域方差选取权重，判定一致。高温近似与精确值之比 0.997845，距 1 为 0.002155。非对称样例用于检验推广范围，有限采样不能证明一般定理。
 
-- [Dell'Anno 等，非高斯资源连续变量传态](DELLANNO_NONGAUSSIAN_TELEPORTATION_COMPARISON.md)。完整复现。特征函数积分复现四类资源对五类输入的保真度排序，式 (25)/(26) 最优角误差 ≤1.7×10⁻⁶，Fock 态低压缩区提升 53.70%。
+- [Dell'Anno 等，非高斯资源连续变量传态](DELLANNO_NONGAUSSIAN_TELEPORTATION_COMPARISON.md)。部分复现。已比较四种输入和四种资源。低压缩区单光子输入的相对增益最高 53.71%，超过原文 50%。缺图 9–11 的纠缠熵、非高斯度和压缩真空重叠，不能从保真度排序推断三者。
 
-- [Eisert 等，纳米机械振子阵列纠缠](EISERT_NEMS_ENTANGLEMENT_COMPARISON.md)。完整复现。N=8 周期/开链三档 c 的远端纠缠曲线、开关时间依赖与双振子 c=0.4 最大对数负性 0.7554（原文 >0.6）均吻合。
+- [Eisert 等，纳米机械振子阵列纠缠](EISERT_NEMS_ENTANGLEMENT_COMPARISON.md)。部分复现。修正模序后，c=0.1 开链在 t≤6 的峰由 0.174695 降至数值零，延至 t=50 得 0.071377。双振子直接耦合峰 1.09861，超过 0.6，使用自然对数。弹簧耦合是另一模型，峰 0.39419。缺图 3 的有限温度和品质因数。
 
-- [Parker、Bose 与 Plenio，连续变量纠缠量化与纯化](PARKER_CV_ENTANGLEMENT_COMPARISON.md)。完整复现。高斯核纠缠与闭式差 ≤8.6×10⁻⁴；双模猫态在 |A0|²=1/2 最大、大 d 收敛于二元熵；|A0|²=0.3 猫态 d≥1.5 交换后升至 1.0000 ebit。
+- [Parker、Bose 与 Plenio，连续变量纠缠量化与纯化](PARKER_CV_ENTANGLEMENT_COMPARISON.md)。部分复现。μ=a=b=0、d=1 时纠缠从 0.837251 降至 0.799569，差 −0.037682。d=1.5 时才在该组样点中看到正增益。固定分支扫描 d 没有覆盖图 4、5 在 d=1、μ=0 和 0.5 时的 a、b 曲面。
 
-- [Bose，未调制自旋链量子通信](BOSE_SPIN_CHAIN_COMPARISON.md)。完整复现。精确 DCT 展开复算图 2 的 79 个保真度柱与 320 个纠缠曲线顶点（最大差 7.87×10⁻⁴），N=2,4 完美传态、N=80 保真度 0.687688（>2/3）、四环完美传态与 1.3499N⁻¹ᐟ³ 标度全部吻合。
+- [Bose，未调制自旋链量子通信](BOSE_SPIN_CHAIN_COMPARISON.md)。部分复现。图 2 的 79 根柱和 79 个纠缠点最大绝对差分别为 0.000457、0.000787。N=80 时保真度 0.687688，高于 2/3。旧报告将绘图顶点数写成 320 个独立值。图 3 的最优时间尚未逐点对照。
 
-- [Adesso 与 Illuminati，连续变量最优传态与纠缠等价](ADESSO_OPTIMAL_TELEPORTATION_COMPARISON.md)。完整复现。图 1 主图 6 条最优保真度曲线（152 顶点，最大差 2.05×10⁻³）与 N=3 插图（30 顶点，最大差 9.63×10⁻⁴）吻合；最优增益、E_F、传态纠缠 E_T 与三体残余纠缠 E_τ 恒等式均成立。
+- [Adesso 与 Illuminati，连续变量最优传态与纠缠等价](ADESSO_OPTIMAL_TELEPORTATION_COMPARISON.md)。部分复现。真空极限的熵由 1 改为 0。图 1 六条主线最大差 0.00205，插图最优线最大差 0.000963。插图两种非最优资源尚未分别重建，不能用同一条等压缩参照代替。
 
-- [Sørensen 与 Mølmer，热运动离子纠缠门](SORENSEN_MOLMER_GATE_COMPARISON.md)。完整复现。图 5(a) 四密度矩阵曲线 385 点最大差 3.27×10⁻³；图 7 非 Lamb–Dicke 曲线 317 点 RMSE 0.0128、峰值 0.9231（原文约 0.92）；表 I 门时间与双离子加热闭式解精确一致。
+- [Sørensen 与 Mølmer，热运动离子纠缠门](SORENSEN_MOLMER_GATE_COMPARISON.md)。部分复现。表 I 最大差 1.78×10⁻¹⁵ μs。图 7 峰值 0.923139，对原文 0.92 高 0.003139。图 5(a) 的 1537 点和图 7 的 317 点全部保留，最大偏差 5.242 和 81.748 个 EPS 单位，均超过上限 5。
 
-- [Christandl 等，自旋网络完美传态](CHRISTANDL_PERFECT_TRANSFER_COMPARISON.md)。完整复现。均匀 XX 链仅 N=2,3 完美传态；超立方体 d=1..6、工程化链 N=2..40、列投影与海森堡局域磁场补偿的矩阵演化误差均 <10⁻¹¹。
+- [Christandl 等，自旋网络完美传态](CHRISTANDL_PERFECT_TRANSFER_COMPARISON.md)。完整复现。普通超立方体、三顶点路径的笛卡尔积和工程链均达到单位传输概率。路径积直接演化与解析值最大差 6.67×10⁻¹⁶。均匀链有限时间扫描只检验选定时窗。任意时刻能否完美传输沿用原文谱条件，未由采样推断。
 
 - [van Loock 与 Braunstein，连续变量多部位传态网络](MULTIPARTITE_CV_COMPARISON.md)。完整复现。图 1、2 共 12 条保真度曲线、357 个矢量顶点全部吻合（最大差 1.15×10⁻⁵）；零压缩与无限压缩极限、最优辅助增益及 N=27/30 极值结论均成立。
 
@@ -77,7 +77,7 @@
 
 - [Peters 图 7 的在线学习速度](PETERS_ONLINE_COMPARISON.md)。旧模型图 7 从头训练 10,544 个回合，首次达到末箱平均奖励的九成在第 2,750 回合所在箱，较正文约 2,250 回合差 +500，超出 ±50 回合。
 
-- [Peters 单原子反馈冷却的全预算仿射重训](PETERS_BLOCKS_COMPARISON.md)。按原预算重训整组高温仿射，修订图 4 的柱值通过 12/12，仿射曲线 100/100 个时点在同时带内，两条 MLP 曲线均为 100/100。高温 546 μs 大 MLP 的幸存者能量最低，作者修订版主要仿真全部达标。
+- [Peters 单原子反馈冷却的全预算仿射重训](PETERS_BLOCKS_COMPARISON.md)。部分复现。作者 ad938ca 修订版图 3a、b 共 86,000 回合。图 4 柱值 12/12，三条曲线各 100/100，图 5 标定达标。图 7 按末箱奖励的九成计，本地 2750 对正文约 2250 回合，差 +500，超出 ±50，作者日志为 2650。初版图 4 和表 I 与修订版分列。
 
 - [Zhang 图 10 单独使用一套腔损耗能否解释原曲线？](ZHANG_PUMP_MODEL_COMPARISON.md)。图 10 允许每档分别选损耗后，按图注 0.019/W 和正文半高半宽 5.4 MHz，仍有 6/8 档无法同时解释两支谱。
 
@@ -99,7 +99,7 @@
 - [单光子探测制备多原子纠缠](DUAN_COMPARISON.md)对照 36 种两腔读出、81 个条件态和两组路径计数。10 个原子的算例达标，5 个原子的平均次数为 5555.56，较正文多 155.56 次。复系数目标还需区分旋转矩阵与激发算符的相位约定。[多原子纠缠的概率上界](DUAN_PATHS_COMPARISON.md)的复算显示，五原子纠缠概率上界为 0.00018，比正文低 0.00001。十原子例按正文精度吻合。
 - [连续变量传态与贝尔不等式](DOMAINS_COMPARISON.md)整篇仿真达标。图 1–5 比较传态保真度、位移宇称和不同先验下的最佳增益。效率为 90% 时，CHSH 关联量回落到 2 的保真度为 0.656914，符合论文的约 0.66。
 - [Birnbaum 等，光子阻塞](BIRNBAUM_BLOCKADE_COMPARISON.md)的表 I 的 36 组简并度吻合。[强耦合下的交叉偏振频谱](BIRNBAUM_IDEAL_COMPARISON.md)中，补充图 1 红色透射曲线 291/291 点达标，零延迟关联曲线为 496/504。[原图与仿真对照](results/birnbaum-ideal-20261215/comparison.png)。
-- [连续变量密集编码](DENSE_CODING_COMPARISON.md)已计入完整复现。密集编码及三条基线的 804 个容量值达标，压缩零拍交点 n=1。理想计数交点 1.883485761829，原文约 1.884，差 −0.000514238171。按原协议六项通过五项。正文压缩量 0.7809 回代可得 1.884，本篇接受这一处派生约数，作者舍入顺序未知。见[交点区间](DENSE_BOUNDS_COMPARISON.md)与[六项差值](DENSE_CROSSINGS_COMPARISON.md)。
+- [连续变量密集编码](DENSE_CODING_COMPARISON.md)（含推断设置，作者未确认）已计入完整复现。密集编码及三条基线的 804 个容量值达标，压缩零拍交点 n=1。理想计数交点 1.883485761829，原文约 1.884，差 −0.000514238171。按原协议六项通过五项。正文压缩量 0.7809 回代可得 1.884，本篇接受这一处派生约数，作者舍入顺序未知。见[交点区间](DENSE_BOUNDS_COMPARISON.md)与[六项差值](DENSE_CROSSINGS_COMPARISON.md)。
 - [宽带传态](BROADBAND_COMPARISON.md)　**完整复现（含推断设置，作者未确认）。** 图 5–7 的 1,049 个点、十个峰值和式 (78) 数值例均符合。用推断的 0.1 步长扫描，正文十个近似带宽全部吻合。连续求根按原 ±0.05 通过 1/10。式 (62) 换算得 0.501266，较正文 0.56 低 0.058734。 [双侧连续解](BROADBAND_SPECTRA_COMPARISON.md) · [步长分析](BROADBAND_GRID_COMPARISON.md) · [频率换算](BROADBAND_SCALING_COMPARISON.md)
 - [Takeno 等的压缩光谱](TAKENO_OPO_COMPARISON.md)比较普通频率与角频率两种解释。用角频率时图 3 和图 4 的色带边界均吻合。若让腔损耗随泵浦一起变化，图 4 的黑线也吻合。[压缩光谱的频率单位](TAKENO_FREQUENCY_COMPARISON.md)中，计入电噪时，允许系数约为 6.25570 至 6.29813。用 2π 时 588 点全过，用 1 时通过 78 点。 [本轮对照](TAKENO_DYNAMICS_COMPARISON.md)中，角频率下图 3 通过 588/588 点，图 4 色带通过 5,367/5,367 点，沿泵浦路径的黑线通过 200/200 点。3.9° 的理想极限为 −8.673703 dB，较原文低 0.013703 dB。
 - [Zhang 等的连续变量传态](ZHANG_TELEPORT_COMPARISON.md)对照了图 2–5 的 15 条理论曲线。区分理想探测与 99/1 分束镜后，两条偏离原图的曲线也全部吻合。第 IV D 节的保真度与噪声同时符合正文预测。图 15 改用探测前的增益后，四条曲线共 189 个点全部吻合。[传态增益与噪声的共同损耗](ZHANG_LOSS_COMPARISON.md)中，130 mW 时，两组原文转换系数下图 8 和图 10 给出的损耗区间均不相交。 [本轮对照](ZHANG_TRANSFER_COMPARISON.md)中，给定图 10 的两组谱，图 19 方块和三角在同一 Victor 输出面通过 14/14。由图 8 独立前推，60 mW 三角比原图高 0.03476。
@@ -127,7 +127,7 @@
 
 - **Moon 双量子点自动调参**：沿用作者 AutoDot v1.0.1 Playground 的模拟 3D 器件，原样完成 5 次 × 500 迭代全预算运行，分段调查结构与补表 1 一致；图 5 的双器件期望耗时需硬件墙钟，未复现。[流程运行与论文对照](MOON_SIMULATION_COMPARISON.md)。
 
-- **Auctopus 多智能体研究编排**：作者 v1.0.0 引擎离线 dry-run 两场景（默认、lab-redo）原样运行，8 阶段全 done、exit 0；决策日志含批次拒绝/修订重选、verify REVISE、SAFETY REJECT/APPROVE 与 RERUN-DECISION AMEND。论文 NV 实验与 L²+1 定律验证的 prompts/仪器描述未发布，未复现；64/66 离线测试通过（2 项 macOS 平台差异）。[引擎离线流程与论文机制对照](AUCTOPUS_COMPARISON.md)。
+- **Auctopus 多智能体研究编排**：作者 v1.0.0 引擎离线 dry-run 两场景（默认、lab-redo）原样运行，8 阶段全 done、exit 0；决策日志含批次拒绝/修订重选、verify REVISE、SAFETY REJECT/APPROVE 与 RERUN-DECISION AMEND。论文 NV 实验与 L²+1 定律验证的 prompts/仪器描述未发布，未复现；64/66 离线测试通过（2 项 macOS 平台差异）。[上游入口和公开范围](../../../../SYNC_SCOPE.md)。
 
 - **k-agents 合成结果判断**：作者四类输入已生成；用户暂时无法配置模型授权，评估暂缓，accuracy 尚未取得。[范围、输入、论文参考值与拟合异常](K_AGENTS_SYNTHETIC_COMPARISON.md)。
 
@@ -161,7 +161,7 @@
 
 - **每步保护门效果**：在已查看的两条起点、学习种子 2–5 上，新增八组“λ10 + 保真度保护”训练，并只读复用原 λ0/λ10 基线。此前退步最明显的 origin0／seed5，完整门 F_Haar 从 97.1196% 提高到 98.0397%，但泄漏从 1.2871% 增至 1.5753%。按原标准，相对 λ0 同时降低泄漏并保住门效果的组数从无保护的 7/8 降到 4/8；八组泄漏全部高于无保护 λ10。每步 F 不下降没有带来更好的最终联合表现，不建议直接替换原训练。 已见种子上的本地对照，未完成论文复现。[全部结果与被拒更新](RYDBERG_CONTROL_COMPARISON.md)。
 
-**其他报告入口**：[Auctopus 多智能体编排](AUCTOPUS_COMPARISON.md)、[Moon 自动调参](MOON_SIMULATION_COMPARISON.md)、[优化器带噪对照](OPTIMIZER_BENCHMARK_COMPARISON.md)、[腔冷却](CAVITY_COMPARISON.md)、[冷原子 MOT](COLD_ATOM_COMPARISON.md)、[磁梯度回归](MAGNETIC_REGRESSION_COMPARISON.md)、[测量反馈](MEASUREMENT_FEEDBACK_COMPARISON.md)、[SNAP qudit](QUDIT_SNAP_COMPARISON.md)、[资源感知优化](RESOURCE_AWARE_COMPARISON.md)、[鲁棒门](ROBUST_GATE_COMPARISON.md)、[里德堡控制](RYDBERG_CONTROL_COMPARISON.md)；训练前设定见[降低泄漏](RYDBERG_LEAKAGE_PROTOCOL.md)、[稳定性](RYDBERG_LEAKAGE_STABILITY_PROTOCOL.md)和[门效果保护](RYDBERG_FIDELITY_GUARD_PROTOCOL.md)。
+**其他报告入口**：[Auctopus 公开范围](../../../../SYNC_SCOPE.md)、[Moon 自动调参](MOON_SIMULATION_COMPARISON.md)、[优化器带噪对照](OPTIMIZER_BENCHMARK_COMPARISON.md)、[腔冷却](CAVITY_COMPARISON.md)、[冷原子 MOT](COLD_ATOM_COMPARISON.md)、[磁梯度回归](MAGNETIC_REGRESSION_COMPARISON.md)、[测量反馈](MEASUREMENT_FEEDBACK_COMPARISON.md)、[SNAP qudit](QUDIT_SNAP_COMPARISON.md)、[资源感知优化](RESOURCE_AWARE_COMPARISON.md)、[鲁棒门](ROBUST_GATE_COMPARISON.md)、[里德堡控制](RYDBERG_CONTROL_COMPARISON.md)；训练前设定见[降低泄漏](RYDBERG_LEAKAGE_PROTOCOL.md)、[稳定性](RYDBERG_LEAKAGE_STABILITY_PROTOCOL.md)和[门效果保护](RYDBERG_FIDELITY_GUARD_PROTOCOL.md)。
 
 ## 环境与运行
 

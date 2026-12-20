@@ -1,22 +1,30 @@
 # Murao、Plenio、Popescu、Vedral 与 Knight：多粒子纠缠纯化协议
 
-M. Murao, M. B. Plenio, S. Popescu, V. Vedral and P. L. Knight, *Multi-Particle Entanglement Purification Protocols*, Phys. Rev. Lett. 80, 4079 (1998)；arXiv:quant-ph/9712045v1。
+**部分复现**　表 I 的 B 列全部符合。A 列 N=6 为 0.192591 对 0.20，差 −0.007409，未过两位有效数字。图 2 直接和间接路线最大差分别为 0.0000278、0.011920。
 
-**完整复现（2026-12-20）。** 直接多粒子纯化 P1+P2、配对态递推、两体间接路线阈值、P2 单独纯化阈值、纯态浓缩效率比及图 2 归一化效率均已复算。复跑入口为 [`scripts/murao_multiparticle_purification.py`](scripts/murao_multiparticle_purification.py)，判据见 [`protocol.md`](results/murao-multiparticle-purification-20261220/protocol.md)。
+间接路线超过 0.01。保留未收敛零产率，按轮累乘成功概率。纯态的 N−1 是资源计数。
 
-## 主指标对照
+## 原文和比较范围
 
-| 原文位置与指标 | 原文值 | 本次结果 | 差值 | 允许偏差 |
-|---|---:|---:|---:|---:|
-| 式 (3) 配对态二分量递推 $f'=f^2/(2f^2-2f+1)$ | 解析式 | 与 8×8/64×64 密度矩阵差 $\le5.6\times10^{-16}$ | $\le5.6\times10^{-16}$ | $10^{-12}$ |
-| 表 I 列 A：$N=2,3,4$ 直接 P1+P2 保真度下限 | $0.5395, 0.4073, 0.313$ | $0.539461, 0.407217, 0.312976$ | $-3.9\times10^{-5}, -8.3\times10^{-5}, -2.4\times10^{-5}$ | $0.0002$ |
-| 表 I 列 A：$N=5,6$ 直接 P1+P2 下限 | $0.245, 0.20$ | $0.24422, 0.19266$ | $-0.00078, -0.00734$ | $0.002, 0.01$ |
-| 表 I 列 B：两体间接路线阈值 $N=3,4,5,6$ | $5/12, 3/8, 17/48, 11/32$ | $0.416667, 0.375, 0.354167, 0.34375$ | $\le10^{-15}$ | $10^{-12}$ |
-| 无 $|\phi^-\rangle$ 分量态的 P2 单独纯化阈值 | $2^{-(N-1)}$ | $N=2,3,4$ 上方改善、下方退化 | $0$ | $10^{-4}$ |
-| 纯态 $a|0\cdots0\rangle+b|1\cdots1\rangle$ 浓缩效率比 | $N-1$ 倍 | $1,2,3,4,5$（$N=2..6$） | $0$ | 0 |
+[Multi-Particle Entanglement Purification Protocols](https://arxiv.org/abs/quant-ph/9712045)，Physical Review Letters 80, 4079 (1998)，arXiv:quant-ph/9712045v1。式 (1)–(3)、图 1–2、表 I。
 
-## 模型与限制
+原文目标包括表 I 直接 P1+P2 与两体路线保真度下限、配对态递推、P2 单独纯化阈值、纯态效率比与图 2 归一化效率。
 
-- **协议**：各参与方对本地 $N$ 个粒子依次施加 Hadamard、级联 CNOT、偶校验保留测量（P1）、再 Hadamard 及双侧 CNOT 测量（P2）。密度矩阵模拟未在中间步作 twirl，通过二分搜索收敛至 $f\to1$ 的初态保真度边界，与表 I 列 A 的数值极限吻合。
-- **图 2**：$N=3$ 时以 $10^{-7}$ 为目标精度，$f\lesssim0.5$ 时两体间接路线效率更高，$f>0.5$ 后直接 P1+P2 明显占优，与原文图 2 一致。
-- **复跑**：`.venv/bin/python -B scripts/murao_multiparticle_purification.py --output results/murao-multiparticle-purification-20261220/metrics.json --plot`。
+P1、P2 投影、Werner 约化与两体路线产率。按所列参数和取点计算。无模型训练。对照条件和容差沿用[原协议](results/murao-multiparticle-purification-20261220/protocol.md)。
+
+[图 2 参考值](results/murao-multiparticle-purification-20261220/fig2_reference.csv)取自原文 PDF 第 4 页，两条曲线各 20 个标记。转成矢量坐标后横轴 0.4…0.9 映射 964.678329…2607.799，纵轴 0…0.8 映射 4149.973124…3151.75915。中空圆由右缘减去半径 18.99 取中心。计算时用约化 Werner 态进入两体纯化，每轮消耗和条件成功率分别累计。
+
+[本次图](results/murao-multiparticle-purification-20261220/comparison.png) · [逐项数据](results/murao-multiparticle-purification-20261220/comparison.csv) · [计算结果](results/murao-multiparticle-purification-20261220/metrics.json) · [运行记录](results/murao-multiparticle-purification-20261220/run.json)
+
+## 复跑
+
+在 `directions/control` 下使用 Python 3.11.15、NumPy 1.26.4, SciPy 1.12.0, Matplotlib 3.7.2。运行[脚本](scripts/murao_multiparticle_purification.py)及[测试](tests/test_murao_multiparticle_purification.py)。
+
+~~~sh
+export OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1 MKL_NUM_THREADS=1
+out=$(mktemp -d)
+.venv/bin/python -B scripts/murao_multiparticle_purification.py --output "$out/metrics.json" --plot
+.venv/bin/python -B -m unittest discover -s tests -p test_murao_multiparticle_purification.py
+~~~
+
+2026-12-20 复核。保留[复核前报告](https://github.com/wq19901103wq/quantum-paper-lab-public/blob/399552cbfe6a79b105366bbad529ff0277e4bfde/research/quantum-paper-lab/directions/control/MURAO_MULTIPARTICLE_PURIFICATION_COMPARISON.md)与[原始输出](https://github.com/wq19901103wq/quantum-paper-lab-public/blob/399552cbfe6a79b105366bbad529ff0277e4bfde/research/quantum-paper-lab/directions/control/results/murao-multiparticle-purification-20261220/metrics.json)用于追溯，旧结论已由本页更新。

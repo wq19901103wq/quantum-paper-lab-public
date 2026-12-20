@@ -6,7 +6,6 @@ import math
 from pathlib import Path
 
 import numpy as np
-from scipy.linalg import eigh
 
 ROOT = Path(__file__).resolve().parents[1]
 BASE = ROOT / "results/horodecki-teleportation-singlet-fraction-20261220"
@@ -27,46 +26,49 @@ def singlet_fraction(rho, d=2):
 
 
 def teleportation_fidelity_from_choi(rho, d=2):
-    """Channel induced by rho via E(sigma) = d*Tr_1[(sigma^T x I) rho]; average fidelity over Haar inputs.
-
-    For a qubit channel with normalized Pauli transfer / chi matrix, f_avg = (F*d + 1)/(d + 1) (Eq. 29).
-    We compute F = <Psi_+|(I x E)(|Psi_+><Psi_+|)|Psi_+> and average fidelity by sampling pure states.
-    """
-    # Apply channel to second half of maximally entangled state
-    out = np.zeros((d * d, d * d), dtype=complex)
-    for i in range(d):
-        for j in range(d):
-            ket_i = np.zeros((d, d), dtype=complex)
-            ket_i[i, 0] = 1.0
-            # Basis operator E_ij on Alice side: rho_ij,kl -> delta_ik rho_jl
-            # E(|i><j|) = d * <i|_A rho |j>_A
-            block = d * rho[i::d, j::d]
-            out[i * d:(i + 1) * d, j * d:(j + 1) * d] = block
-    # out is (I x E)(|Psi+><Psi+|) up to normalization: check trace = 1 if Tr_B rho = I/d
-    out = out / np.trace(out).real
-    F_choi = singlet_fraction(out, d)
-    # Average fidelity: for qubit, f = (d*F_choi + 1)/(d+1) is the entanglement fidelity identity;
-    # sample Haar random pure states and compute exact average output fidelity.
+    """Apply the channel represented by a normalized Choi state to Haar inputs."""
+    blocks = rho.reshape(d, d, d, d)
     rng = np.random.default_rng(7)
-    f_samples = []
+    fs = []
     for _ in range(200):
-        psi = rng.normal(size=d) + 1j * rng.normal(size=d)
-        psi /= np.linalg.norm(psi)
-        pr = np.outer(psi, psi.conj())
-        out_in = np.zeros((d, d), dtype=complex)
-        for i in range(d):
-            for j in range(d):
-                out_in += pr[i, j] * (d * rho[i::d, j::d])
-        f_samples.append(float((psi.conj() @ out_in @ psi).real))
-    return F_choi, float(np.mean(f_samples)), out
+        v = rng.normal(size=d) + 1j * rng.normal(size=d)
+        v /= np.linalg.norm(v)
+        out = d * np.einsum("ij,iajb->ab", np.outer(v, v.conj()), blocks)
+        fs.append(float(np.vdot(v, out @ v).real))
+    return singlet_fraction(rho, d), float(np.mean(fs)), rho.copy()
 
 
 def horodecki_2qubit_fmax(rho):
-    """Horodecki et al. PRA 60, 1888: optimal singlet fraction F_max = (1/2)(1 + (1/3) sum_i u_i)
-    where u_i are the singular values of the correlation matrix T_ij = Tr(rho sigma_i x sigma_j)."""
-    T = np.array([[float(np.trace(rho @ np.kron(PAULIS[i], np.pad(PAULIS[j], ((0, 2), (0, 2))))).real) for j in range(3)] for i in range(3)])
+    """Maximum Bell overlap under local unitaries."""
+    if rho.shape != (4, 4):
+        raise ValueError("Expected a two-qubit density matrix")
+    T = np.array([[np.trace(rho @ np.kron(a, b)).real
+                   for b in PAULIS[1:]] for a in PAULIS[1:]])
     u = np.linalg.svd(T, compute_uv=False)
-    return 0.25 * (1.0 + np.sum(u)), T
+    if np.linalg.det(T) > 0:
+        u[-1] *= -1
+    return float((np.trace(rho).real + u.sum()) / 4), T
+
+
+def filter_branch(rho, operator):
+    branch = operator @ rho @ operator.conj().T
+    p_succ = float(np.trace(branch).real)
+    return p_succ, singlet_fraction(branch / p_succ)
+
+
+def quasidistillation():
+    """Sec. VI: filter p|Phi+><Phi+| + (1-p)|01><01| on both sides."""
+    p = 0.6
+    bell = np.array([1, 0, 0, 1]) / math.sqrt(2)
+    rho = p * np.outer(bell, bell) + (1 - p) * np.diag([0, 1, 0, 0])
+    rows = []
+    for n in (2, 4, 8, 16):
+        operator = np.kron(np.diag([1/n, 1]), np.diag([1, 1/n]))
+        probability, fraction = filter_branch(rho, operator)
+        rows.append(dict(n=n, p=p, p_succ=probability, F_filt=fraction,
+                         p_formula=p/n**2 + (1-p)/n**4,
+                         F_formula=p/(p + (1-p)/n**2)))
+    return rows
 
 
 def horodecki_ppt_bound_entangled(b):
@@ -87,7 +89,7 @@ def run(output, plot=False):
     output.parent.mkdir(parents=True, exist_ok=True)
     rows = []
 
-    # 1. Eq. (29)-(30) for d=2,3 with isotropic/Werner states and non-trivial channels
+    # 1. Eqs. (29)–(30) for isotropic Choi states in d=2,3
     iso_rows = []
     max_f_diff = 0.0
     for d in (2, 3):
@@ -97,33 +99,28 @@ def run(output, plot=False):
             for i in range(d):
                 psi[i * d + i] = 1.0 / math.sqrt(d)
             rho = x * np.outer(psi, psi.conj()) + (1.0 - x) / (d * d) * np.eye(d * d)
-            f_pred = (F * d + 1.0) / (d + 1.0)
-            # Direct depolarizing channel simulation on 50 Haar states
-            rng = np.random.default_rng(11)
-            fs = []
-            for _ in range(50):
-                v = rng.normal(size=d) + 1j * rng.normal(size=d); v /= np.linalg.norm(v)
-                pr = np.outer(v, v.conj())
-                # Teleportation channel via Werner state: Lambda(rho_in) = p*rho_in + (1-p)*I/d, p=(d^2 F - 1)/(d^2-1)
-                out = x * pr + (1.0 - x) * np.eye(d) / d
-                fs.append(float((v.conj() @ out @ v).real))
-            f_sim = float(np.mean(fs))
+            F_choi, f_sim, _ = teleportation_fidelity_from_choi(rho, d)
+            f_pred = (F_choi * d + 1.0) / (d + 1.0)
             max_f_diff = max(max_f_diff, abs(f_sim - f_pred))
             iso_rows.append(dict(d=d, F=F, f_pred=f_pred, f_sim=f_sim, diff=abs(f_sim - f_pred)))
             rows.append(dict(section="isotropic", d=d, F=F, f_pred=f_pred, f_sim=f_sim))
 
     # 2. Classical teleportation fidelity f_cl = 2/(d+1) and bound entangled states
     cl_f = {str(d): 2.0 / (d + 1.0) for d in (2, 3, 4)}
-    # For 2x4 bound entangled rho_b (PPT, non-separable), singlet fraction <= 1/4 -> f <= 2/5? No: for 2x4,
-    # F is measured against a 2x2 singlet (d=2), and bound entangled states cannot beat f_cl(2)=2/3.
     be_checks = []
+    bell_24 = np.zeros(8)
+    bell_24[[0, 5]] = 1 / math.sqrt(2)
+    witness_pt = np.outer(bell_24, bell_24).reshape(2, 4, 2, 4)
+    witness_pt = witness_pt.transpose(0, 3, 2, 1).reshape(8, 8)
+    bound = float(np.linalg.eigvalsh(witness_pt)[-1])
     for b in (0.2, 0.5, 0.8):
         rho_b = horodecki_ppt_bound_entangled(b)
         pt = rho_b.reshape(2, 4, 2, 4).transpose(0, 3, 2, 1).reshape(8, 8)
         min_pt = float(np.min(np.linalg.eigvalsh(pt)))
-        F_b, _ = horodecki_2qubit_fmax(rho_b)
-        f_b = (2.0 * F_b + 1.0) / 3.0
-        be_checks.append(dict(b=b, min_PT_eig=min_pt, F_max=F_b, f_max=f_b, classical_f=2.0 / 3.0))
+        overlap = float(np.vdot(bell_24, rho_b @ bell_24).real)
+        be_checks.append(dict(b=b, min_PT_eig=min_pt, embedded_bell_overlap=overlap,
+                              F_max=bound, f_max=(2 * bound + 1) / 3,
+                              classical_f=cl_f["2"], values_are_upper_bounds=True))
 
     # 3. Conclusive teleportation via Procrustean filter W = diag(b, a) on |psi> = a|00> + b|11> (Eqs. 31-32)
     conc_rows = []
@@ -135,25 +132,33 @@ def run(output, plot=False):
         f_std = (2.0 / 3.0) * (1.0 + a * b)
         # Apply W on Alice's qubit
         W = np.kron(np.diag([b, a]), np.eye(2))
-        p_succ = float((psi.conj() @ W.conj().T @ W @ psi).real)
-        psi_filt = (W @ psi) / math.sqrt(p_succ)
-        F_filt = float(abs(psi_filt[0]) ** 2 + abs(psi_filt[3]) ** 2)  # overlap with |phi+>
+        p_succ, F_filt = filter_branch(rho, W)
         f_filt = (2.0 * F_filt + 1.0) / 3.0
         conc_rows.append(dict(a=a, p_succ=p_succ, p_formula=2 * a * a * b * b, f_std=f_std, F_filt=F_filt, f_filt=f_filt))
         rows.append(dict(section="conclusive", d=a, F=p_succ, f_pred=f_std, f_sim=f_filt))
 
     max_p_diff = max(abs(r["p_succ"] - r["p_formula"]) for r in conc_rows)
-    passed = (max_f_diff < 1e-12 and max_p_diff < 1e-12
-              and all(c["min_PT_eig"] >= -1e-12 and c["f_max"] <= 2.0 / 3.0 + 1e-10 for c in be_checks)
-              and all(abs(r["f_filt"] - 1.0) < 1e-12 for r in conc_rows))
+    quasi_rows = quasidistillation()
+    local_checks = dict(
+        isotropic=max_f_diff < 1e-12,
+        ppt=all(c["min_PT_eig"] >= -1e-12 and c["embedded_bell_overlap"] <= c["F_max"] + 1e-10
+                and c["f_max"] <= c["classical_f"] + 1e-10 for c in be_checks),
+        conclusive=max_p_diff < 1e-12 and all(abs(r["f_filt"] - 1) < 1e-12 for r in conc_rows),
+        quasidistillation=all(abs(r["p_succ"] - r["p_formula"]) < 1e-12
+                             and abs(r["F_filt"] - r["F_formula"]) < 1e-12 for r in quasi_rows),
+    )
     metrics = dict(
-        paper_reproduced=bool(passed),
+        paper_reproduced=False,
+        local_checks=local_checks,
+        quasidistillation=quasi_rows,
+        pending=["Full-rank and threshold mixed-state optimization (Secs. VI–VII)",
+                 "General optimized teleportation identity beyond isotropic channels"],
         isotropic_channel_max_diff=max_f_diff,
         isotropic_rows=iso_rows,
         classical_teleportation_fidelity=cl_f,
         bound_entangled_checks=be_checks,
         conclusive_filter=conc_rows,
-        note="For 2x4 bound entangled states rho_b, F_max is measured relative to a 2x2 maximally entangled state (d=2), giving F_max <= 1/2 and f_max <= 2/3 = f_cl(2).",
+        note="PPT F_max and f_max are theoretical upper bounds for a qubit output. The embedded Bell overlap is a direct measurement.",
     )
     output.write_text(json.dumps(metrics, ensure_ascii=False, indent=2))
     with output.with_name("comparison.csv").open("w", newline="") as f:
@@ -174,7 +179,7 @@ def run(output, plot=False):
         a_vals = [r["a"] for r in conc_rows]
         ax2.plot(a_vals, [r["f_std"] for r in conc_rows], "o-", label="Standard f = (2/3)(1+ab)")
         ax2.plot(a_vals, [r["p_succ"] for r in conc_rows], "s--", label="Filter success prob p = 2a^2 b^2")
-        ax2.axhline(1.0, color="gray", ls=":", label="Filtered fidelity f = 1")
+        ax2.plot(a_vals, [r["f_filt"] for r in conc_rows], "d:", label="Filtered fidelity")
         ax2.set(xlabel="a (state a|00> + b|11>)", ylabel="Probability / fidelity", title="Conclusive teleportation (Eqs. 31-32)")
         ax2.legend(fontsize=8)
         fig.tight_layout()

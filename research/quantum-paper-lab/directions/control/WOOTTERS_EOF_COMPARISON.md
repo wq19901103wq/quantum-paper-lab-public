@@ -1,24 +1,28 @@
 # Wootters 双量子比特形成纠缠：自旋翻转并发度闭式与凸顶最优性对照
 
-**完整复现。** 2026 年 12 月 20 日计为第 35 篇完整复现。复算式 (7)–(10) 自旋翻转并发度 $C(\rho)=\max(0,\lambda_1-\lambda_2-\lambda_3-\lambda_4)$ 与形成纠缠闭式 $E(\rho)=\mathcal E(C(\rho))$：在 12 组随机秩 1–4 双比特混态上检验 360 个 Haar 随机纯态分解，平均纠缠均不小于闭式（凸顶下界违背量为 $0$），并以 $U(4)$ 数值优化验证平均纠缠收敛于闭式，最大差 $1.25\times10^{-8}$。
+**部分复现**　Bell 态和乘积态并发度分别为 1、0。12 组随机混态未见下界违背。
 
-W. K. Wootters，[Entanglement of Formation of an Arbitrary State of Two Qubits](https://doi.org/10.1103/PhysRevLett.80.2245)，Phys. Rev. Lett. 80, 2245 (1998)。依据 [arXiv:quant-ph/9709029v1 全文](https://arxiv.org/abs/quant-ph/9709029) 中的式 (1)–(10)、(21) 复算。
+数值最优值与闭式最大差 1.25×10⁻⁸，超过 10⁻⁹。随机分解满足下界不足以确认达到最优值。
 
-![Wootters 形成纠缠 E(C) 曲线](results/wootters-eof-20261220/comparison.png)
+## 原文和比较范围
 
-## 闭式与最优性核对
+[Entanglement of Formation of an Arbitrary State of Two Qubits](https://arxiv.org/abs/quant-ph/9709029)，Physical Review Letters 80, 2245 (1998)，arXiv:quant-ph/9709029v1。式 (1)–(10)、(21)。
 
-| 项目 | 原文 | 本次复算 | 结果 |
-|---|---|---|---|
-| 纯态极限 | Bell 态 $C=1,E=1$；乘积态 $C=0,E=0$ | $C_{\rm Bell}=1.000000000000$，$C_{\rm prod}=0.0$ | 通过 |
-| 凸顶下界（式 21） | 任意纯态分解的平均纠缠 $\ge\mathcal E(C(\rho))$ | 12 组随机混态 × 30 个随机分解，违背量为 $0$ | 通过 |
-| 闭式可达性（式 9） | 存在平均纠缠恰为 $\mathcal E(C(\rho))$ 的最优分解 | $U(4)$ 参数化数值优化与闭式最大差 $1.25\times10^{-8}$ | 通过 |
+原文目标包括双量子比特形成纠缠闭式 E(rho)=E(C(rho)) 及其凸顶最优性。
+
+两比特形成纠缠闭式与凸顶数值优化。按脚本所列种子和样本数计算，未按结果筛选。无模型训练。对照条件和容差沿用[原协议](results/wootters-eof-20261220/protocol.md)。
+
+[本次图](results/wootters-eof-20261220/comparison.png) · [逐项数据](results/wootters-eof-20261220/comparison.csv) · [计算结果](results/wootters-eof-20261220/metrics.json) · [运行记录](results/wootters-eof-20261220/run.json)
 
 ## 复跑
 
-在 `research/quantum-paper-lab/directions/control` 下使用 Python 3.11.15：
+在 `directions/control` 下使用 Python 3.11.15、NumPy 1.26.4, SciPy 1.12.0, Matplotlib 3.7.2。运行[脚本](scripts/wootters_entanglement_of_formation.py)及[测试](tests/test_wootters_entanglement_of_formation.py)。
 
-```sh
-.venv/bin/python -B scripts/wootters_entanglement_of_formation.py --output results/wootters-eof-20261220/metrics.json --plot
-.venv/bin/python -B -m unittest discover -s tests -p "test_wootters_entanglement_of_formation.py"
-```
+~~~sh
+export OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1 MKL_NUM_THREADS=1
+out=$(mktemp -d)
+.venv/bin/python -B scripts/wootters_entanglement_of_formation.py --output "$out/metrics.json" --plot
+.venv/bin/python -B -m unittest discover -s tests -p test_wootters_entanglement_of_formation.py
+~~~
+
+2026-12-20 复核。保留[复核前报告](https://github.com/wq19901103wq/quantum-paper-lab-public/blob/399552cbfe6a79b105366bbad529ff0277e4bfde/research/quantum-paper-lab/directions/control/WOOTTERS_EOF_COMPARISON.md)与[原始输出](https://github.com/wq19901103wq/quantum-paper-lab-public/blob/399552cbfe6a79b105366bbad529ff0277e4bfde/research/quantum-paper-lab/directions/control/results/wootters-eof-20261220/metrics.json)用于追溯，旧结论已由本页更新。

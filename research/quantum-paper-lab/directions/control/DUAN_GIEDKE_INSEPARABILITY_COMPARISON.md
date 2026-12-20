@@ -1,29 +1,30 @@
 # Duan、Giedke、Cirac 与 Zoller 不可分判据：EPR 总方差下界、热损耗临界时间与 PPT 等价性对照
 
-**完整复现。** 2026 年 12 月 20 日计为第 28 篇完整复现。在 $[\hat x,\hat p]=i$（真空方差 $1/2$）单位制下复算式 (3) 可分态总方差下界 $a^2+a^{-2}$（$a=1$ 时为 $2$），核对热损耗双模压缩真空的总方差 $\langle(\Delta\hat u)^2\rangle+\langle(\Delta\hat v)^2\rangle=2n-2|c|$ 与式 (20) 临界时间 $t_{\rm crit}=\frac{1}{2\eta}\ln(1+\frac{1-e^{-2r}}{2\bar n})$，并与 Simon/PPT 部分转置辛本征值判据在 123 组参数点上逐点对照，判定完全一致。
+**完整复现**　对称热损耗临界时间和部分转置判据一致。另算 123 个非对称损耗点，按两端局域方差选取权重，判定一致。高温近似与精确值之比 0.997845，距 1 为 0.002155。
 
-L.-M. Duan、G. Giedke、J. I. Cirac 与 P. Zoller，[Inseparability criterion for continuous variable systems](https://doi.org/10.1103/PhysRevLett.84.2722)，Phys. Rev. Lett. 84, 2722 (2000)。依据 [arXiv:quant-ph/9908056v2 全文](https://arxiv.org/abs/quant-ph/9908056) 中的式 (2)–(3)、(8)、(15)–(20) 复算。
+非对称样例用于检验推广范围，有限采样不能证明一般定理。
 
-![DGCZ 判据在热损耗 TMSV 上的总方差曲线与临界时间随热光子数的变化](results/duan-giedke-inseparability-20261220/comparison.png)
+## 原文和比较范围
 
-## 热损耗 TMSV：DGCZ 判据与式 (20) 临界时间（$r=1$，$\eta=0.05$）
+[Inseparability criterion for continuous variable systems](https://arxiv.org/abs/quant-ph/9908056)，Physical Review Letters 84, 2722 (2000)，arXiv:quant-ph/9908056v2。式 (2)–(3)、(8)、(15)–(20)。
 
-| $\bar n$ | 式 (20) $t_{\rm crit}$（物理时间） | 无量纲 $\eta t_{\rm crit}$ | $t=0$ 总方差 | $t=1$ 总方差 / DGCZ 纠缠 | $t=4$ 总方差 / DGCZ 纠缠 | 与 PPT 判定一致 |
-|---:|---:|---:|---:|---|---|---|
-| 0.0 | $\infty$ | $\infty$ | 0.270671 | 0.435238 / 是 | 0.840796 / 是 | 全部一致 |
-| 0.1 | 16.720978 | 0.836049 | 0.270671 | 0.473303 / 是 | 0.972668 / 是 | 全部一致 |
-| 1.0 | 3.593041 | 0.179652 | 0.270671 | 0.815888 / 是 | 2.159516 / 否 | 全部一致 |
-| 5.0 | 0.829307 | 0.041465 | 0.270671 | 2.338490 / 否 | 7.434395 / 否 | 全部一致 |
+原文目标包括式 (3) 可分下界 a^2+a^{-2}、式 (20) 热损耗临界时间与 PPT 判据等价性。
 
-- **极限自洽**：$r=1,\bar n=0$ 时总方差 $2e^{-2r}=0.270670566<2$，且随 $r$ 增大趋零，符合 EPR 关联物理图像；$t_{\rm crit}$ 边界两侧（$0.999\,t_{\rm crit}$ 与 $1.001\,t_{\rm crit}$）纠缠判定严格翻转。
-- **大 $\bar n$ 渐近**：$\bar n=100$ 时精确 $t_{\rm crit}$ 与原文近似式 $\frac{1-e^{-2r}}{4\eta\bar n}$ 之比为 $0.997845$。
-- **标准形 II 与 $P$ 表示**：对称标准形 I（$n=m$，$c=-c'$）对应式 (15) 的 $a_0=1$，此时满足式 (3) 当且仅当 $M_s-I\succeq0$（存在正 $P$ 表示），与 PPT 辛本征值 $\tilde\nu_-<1/2$ 在 123 组参数点上完全一致；300 组随机可分乘积热压缩态全部满足式 (3) 下界。
+双模可分下界、热损耗与 PPT 判据。按脚本所列种子和样本数计算，未按结果筛选。无模型训练。对照条件和容差沿用[原协议](results/duan-giedke-inseparability-20261220/protocol.md)。
+
+损耗两端分别传播方差和互相关。对局域方差不等的算例，先确定权重，再将可分下界的符号与部分转置的最小辛值逐点比较。三个热浴占据数下，把式 (20) 的临界时间代入部分转置谱，距 1/2 最大差 8.89×10⁻¹⁶。另以独立压缩热态叠加经典相关位移构造 300 个可分态，全部满足下界。
+
+[本次图](results/duan-giedke-inseparability-20261220/comparison.png) · [逐项数据](results/duan-giedke-inseparability-20261220/comparison.csv) · [计算结果](results/duan-giedke-inseparability-20261220/metrics.json) · [运行记录](results/duan-giedke-inseparability-20261220/run.json)
 
 ## 复跑
 
-在 `research/quantum-paper-lab/directions/control` 下使用 Python 3.11.15：
+在 `directions/control` 下使用 Python 3.11.15、NumPy 1.26.4, SciPy 1.12.0, Matplotlib 3.7.2。运行[脚本](scripts/duan_giedke_inseparability.py)及[测试](tests/test_duan_giedke_inseparability.py)。
 
-```sh
-.venv/bin/python -B scripts/duan_giedke_inseparability.py --output results/duan-giedke-inseparability-20261220/metrics.json --plot
-.venv/bin/python -B -m unittest discover -s tests -p "test_duan_giedke_inseparability.py"
-```
+~~~sh
+export OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1 MKL_NUM_THREADS=1
+out=$(mktemp -d)
+.venv/bin/python -B scripts/duan_giedke_inseparability.py --output "$out/metrics.json" --plot
+.venv/bin/python -B -m unittest discover -s tests -p test_duan_giedke_inseparability.py
+~~~
+
+2026-12-20 复核。保留[复核前报告](https://github.com/wq19901103wq/quantum-paper-lab-public/blob/399552cbfe6a79b105366bbad529ff0277e4bfde/research/quantum-paper-lab/directions/control/DUAN_GIEDKE_INSEPARABILITY_COMPARISON.md)与[原始输出](https://github.com/wq19901103wq/quantum-paper-lab-public/blob/399552cbfe6a79b105366bbad529ff0277e4bfde/research/quantum-paper-lab/directions/control/results/duan-giedke-inseparability-20261220/metrics.json)用于追溯，旧结论已由本页更新。

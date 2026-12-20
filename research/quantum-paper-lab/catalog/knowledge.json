@@ -8945,7 +8945,7 @@
       "path": "directions/control/PETERS_BLOCKS_COMPARISON.md",
       "title": "Peters 单原子反馈冷却的全预算仿射重训",
       "category": "implementation",
-      "summary": "在修订版的两种工况下，对照 12 项能量及存活率、三条高温曲线和六种反馈控制器的能量排名。",
+      "summary": "修订图 4 高温仿射组的原预算训练、控制器比较及浮点分块差异。",
       "topic_ids": [
         "quantum-control",
         "reproduction-methods"
@@ -9170,7 +9170,7 @@
       "path": "directions/qec/HHPW_COMPARISON.md",
       "title": "HHPW 低空间开销魔态蒸馏：九种协议与内码对照",
       "category": "implementation",
-      "summary": "精确枚举九种弱自对偶 CSS 码蒸馏协议的首项系数，并用 Steane 纯态电路验证均匀角度错误模型。",
+      "summary": "蒸馏内码的低权错误枚举与 Steane 态矢量抽样。含原文目标、算法、复跑方法及适用范围。",
       "topic_ids": [
         "noise-qec",
         "reproduction-methods"
@@ -9204,7 +9204,7 @@
       "path": "directions/control/BOSE_SPIN_CHAIN_COMPARISON.md",
       "title": "Bose 未调制自旋链量子通信：最大保真度与共享纠缠对照",
       "category": "implementation",
-      "summary": "精确 DCT 展开复算 N=2..80 自旋链的最大保真度柱与共享纠缠曲线，核对完美传态、经典极限与 Airy 渐近标度。",
+      "summary": "单激发谱演化和图 2 矢量坐标。含原文目标、算法、复跑方法及适用范围。",
       "topic_ids": [
         "quantum-networks",
         "reproduction-methods"
@@ -9215,7 +9215,7 @@
       "path": "directions/control/ADESSO_OPTIMAL_TELEPORTATION_COMPARISON.md",
       "title": "Adesso 与 Illuminati 连续变量最优传态：纠缠与最优保真度等价对照",
       "category": "implementation",
-      "summary": "复算 N=2..50 多用户最优传态保真度曲线与 N=3 插图，核对最优增益、最优压缩分配、纠缠形成度与传态纠缠恒等式。",
+      "summary": "高斯传态最优增益与熵函数。含原文目标、算法、复跑方法及适用范围。",
       "topic_ids": [
         "quantum-squeezing",
         "quantum-networks",
@@ -9227,7 +9227,7 @@
       "path": "directions/control/SORENSEN_MOLMER_GATE_COMPARISON.md",
       "title": "Sørensen 与 Mølmer 热运动离子纠缠门：密度矩阵、快门与保真度对照",
       "category": "implementation",
-      "summary": "精确求值 Laguerre 多项式热态平均密度矩阵，复现图 5(a) 四曲线、图 7 非 Lamb-Dicke 曲线、表 I 门时间与加热闭式解。",
+      "summary": "热运动离子门的密度矩阵、表 I 和 EPS 全曲线。含原文目标、算法、复跑方法及适用范围。",
       "topic_ids": [
         "reproduction-methods"
       ]
@@ -9237,7 +9237,7 @@
       "path": "directions/qec/KLZ_THRESHOLDS_COMPARISON.md",
       "title": "Knill–Laflamme–Zurek 级联容错阈值：最小故障集计数、阈值与对易表对照",
       "category": "implementation",
-      "summary": "独立重算 KLZ 论文 TeX 前导的 17 个最小故障集宏、四类级联阈值、渐近开销界与表 2 共轭恒等式。",
+      "summary": "级联门计数、阈值和表 2 矩阵乘积。含原文目标、算法、复跑方法及适用范围。",
       "topic_ids": [
         "noise-qec",
         "reproduction-methods"
@@ -9248,7 +9248,7 @@
       "path": "directions/control/CHRISTANDL_PERFECT_TRANSFER_COMPARISON.md",
       "title": "Christandl 等自旋网络完美传态：均匀链、超立方体与工程化耦合对照",
       "category": "implementation",
-      "summary": "在单激发子空间精确对角化传播矩阵，验证均匀链 N=2,3 完美传态、超立方体常数时间传态、工程化链等间距谱与海森堡等价性。",
+      "summary": "单激发邻接矩阵演化与解析传输幅度。含原文目标、算法、复跑方法及适用范围。",
       "topic_ids": [
         "quantum-networks",
         "reproduction-methods"
@@ -9259,7 +9259,7 @@
       "path": "directions/qec/GKP_CODEWORDS_COMPARISON.md",
       "title": "Gottesman–Kitaev–Preskill 振子量子比特编码：有限压缩码字与纠错子空间对照",
       "category": "implementation",
-      "summary": "精确求和有限压缩 GKP 波函数，核对图 2 概率分布、内禀错误概率、式 (38) 上界、d=18 完美移位码与 Wigner 格点符号。",
+      "summary": "有限压缩梳状码字的分峰积分、Wigner 边缘与 18 维移位码。含原文目标、算法、复跑方法及适用范围。",
       "topic_ids": [
         "noise-qec",
         "reproduction-methods"
@@ -9270,7 +9270,7 @@
       "path": "directions/qec/GLANCY_KNILL_GKP_COMPARISON.md",
       "title": "Glancy 与 Knill 振子编码误差分析：sqrt(pi)/6 阈值、无错概率与光子数对照",
       "category": "implementation",
-      "summary": "精确计算 P_no_error 与平均光子数，验证 Delta=k=0.214 (P=0.9, 10.4 光子) 与 0.149 (P=0.99, 22.1 光子) 及纠错电路规则。",
+      "summary": "位移分布的二维积分、无错概率求根和交替纠错。含原文目标、算法、复跑方法及适用范围。",
       "topic_ids": [
         "noise-qec",
         "reproduction-methods"
@@ -9281,7 +9281,7 @@
       "path": "directions/control/DELLANNO_NONGAUSSIAN_TELEPORTATION_COMPARISON.md",
       "title": "Dell'Anno 等连续变量非高斯资源传态：特征函数保真度与最优 Bell 参数对照",
       "category": "implementation",
-      "summary": "Gauss-Hermite 积分求值特征函数传态保真度，复现四类资源对五类输入的排序、式 (25)/(26) 最优角与低压缩区 >50% 提升。",
+      "summary": "非高斯资源特征函数积分与角度优化。含原文目标、算法、复跑方法及适用范围。",
       "topic_ids": [
         "quantum-squeezing",
         "quantum-networks",
@@ -9293,7 +9293,7 @@
       "path": "directions/control/EISERT_NEMS_ENTANGLEMENT_COMPARISON.md",
       "title": "Eisert 等纳米机械振子阵列纠缠：非绝热开关与传播对照",
       "category": "implementation",
-      "summary": "简正模精确演化 N=8 周期/开链协方差矩阵，复现图 1 远端纠缠振荡、图 2 开关时间依赖与双振子 c=0.4 纠缠。",
+      "summary": "振子链协方差演化与部分转置。含原文目标、算法、复跑方法及适用范围。",
       "topic_ids": [
         "quantum-networks",
         "reproduction-methods"
@@ -9304,7 +9304,7 @@
       "path": "directions/control/PARKER_CV_ENTANGLEMENT_COMPARISON.md",
       "title": "Parker、Bose 与 Plenio 连续变量纠缠量化与纯化：高斯核与双模猫态对照",
       "category": "implementation",
-      "summary": "数值对角化高斯积分核与二维猫态约化核，验证闭式纠缠、|A0|^2=1/2 最大值、大 d 二元熵极限与交换纯化。",
+      "summary": "连续变量积分核与猫态交换分支。含原文目标、算法、复跑方法及适用范围。",
       "topic_ids": [
         "quantum-squeezing",
         "quantum-networks",
@@ -9316,7 +9316,7 @@
       "path": "directions/control/OLIVARES_IPS_TELEPORTATION_COMPARISON.md",
       "title": "Olivares 等：Teleportation improvement by inconclusive photon subtraction 对照",
       "category": "implementation",
-      "summary": "完整复现。式 (21) Fock 级数与式 (22) 闭式最大差 <1e-8（x<=0.5 时 <1e-11）；tau_eff=0.5 时全程低于 TWB；tau_eff=0.8/0.9 时改进阈值 x_th=0.566992/0.708055，2/3 安全窗口 x_{2/3}=0.242679/0.207558 均非空且满足 x_th>1/3。",
+      "summary": "IPS 光子数级数、闭式和阈值。含原文目标、算法、复跑方法及适用范围。",
       "topic_ids": [
         "quantum-squeezing",
         "quantum-networks",
@@ -9328,7 +9328,7 @@
       "path": "directions/control/COCHRANE_CONDITIONAL_EPR_COMPARISON.md",
       "title": "Cochrane 等：Teleportation improvement by conditional measurements on the two-mode squeezed vacuum 对照",
       "category": "implementation",
-      "summary": "完整复现。lambda=0.8 时标准/光子减除相干态保真度为 0.900000/0.924585（原文 0.9000/0.9246）；最大相对提升 15.28% 位于 lambda=0.372026；lambda_ps(2/3)=0.181580 形成非空量子窗口；条件资源冯·诺依曼熵全程更高；数差-相位和协议在中等压缩下条件资源优于标准资源，高压缩或大 k 时标准资源反超，与图 7-8 一致。",
+      "summary": "条件 EPR 传态的保真度、熵及相位分布。含原文目标、算法、复跑方法及适用范围。",
       "topic_ids": [
         "quantum-squeezing",
         "quantum-networks",
@@ -9340,7 +9340,7 @@
       "path": "directions/control/DUAN_GAUSSIAN_PURIFICATION_COMPARISON.md",
       "title": "Duan 等：Entanglement purification of Gaussian continuous variable quantum states 对照",
       "category": "implementation",
-      "summary": "完整复现。r=1 时 m=2,4,8,16 的纠缠增加概率为 0.203507/0.896714/0.999032/0.999951，每对蒸馏效率单调上升至 0.8682；双侧损耗符合使总产率下降而条件纠缠不变；式 (9) 时间窗为 2.4868 ns < T < 28.8095 ns，原文 8 ns 位于窗内。",
+      "summary": "总光子数投影、损耗下的产率与 QND 时间窗。含原文目标、算法、复跑方法及适用范围。",
       "topic_ids": [
         "quantum-squeezing",
         "quantum-networks",
@@ -9352,7 +9352,7 @@
       "path": "directions/control/CHRISTANDL_ARBITRARY_TRANSFER_COMPARISON.md",
       "title": "Christandl 等：Perfect Transfer of Arbitrary States in Quantum Spin Networks 对照",
       "category": "implementation",
-      "summary": "完整复现。d=1..4 时 P_3^{xd} 量子完美传态概率均为 1（矩阵演化 d=4 误差 <1e-12），经典闭式 4/14/40/114 与 Markov 链基本矩阵精确解 d=1..3 的 4/18/55.285714 一致；N_C=2..20 工程化链传输概率均为 1（误差 <1e-12）；N=4..20 的 cos(2 theta)/cos(theta) 均为无理数。",
+      "summary": "路径积量子演化、经典到达时间和工程链。含原文目标、算法、复跑方法及适用范围。",
       "topic_ids": [
         "quantum-networks",
         "reproduction-methods"
@@ -9363,7 +9363,7 @@
       "path": "directions/control/DUAN_GIEDKE_INSEPARABILITY_COMPARISON.md",
       "title": "Duan 等：Inseparability criterion for continuous variable systems 对照",
       "category": "implementation",
-      "summary": "完整复现。r=1 热损耗 TMSV 在 n_bar=0, 0.1, 1, 5 下 DGCZ 判据与 PPT 判据在全部 24 个采样时刻一致，123 组不对称参数点全符；n_bar=0.1 时 t_crit=16.720978（eta*t_crit=0.836049）；大 n_bar 比值 1.000000；300 组合成分离高斯态全部满足方差下界。",
+      "summary": "双模可分下界、热损耗与 PPT 判据。含原文目标、算法、复跑方法及适用范围。",
       "topic_ids": [
         "quantum-squeezing",
         "quantum-networks",
@@ -9375,7 +9375,7 @@
       "path": "directions/control/OPATRNY_PHOTON_SUBTRACTION_COMPARISON.md",
       "title": "Opatrny 等：Improvement on teleportation of continuous variables by photon subtraction via conditional measurement 对照",
       "category": "implementation",
-      "summary": "完整复现。奇猫 alpha=1.5i、q=0.8178 时 TWB 保真度 0.648875（原文 0.6463，差 +0.0026），r=0.15 单光子减除保真度 0.743941（原文 0.7444，差 -0.0005）；CM 概率 0.39079%（原文 0.39%）；条纹可见度 27.28% 与 47.62%（原文 26.6% 与 48.2%）；单光子减除纠缠增量 1.2098 ebits。",
+      "summary": "有限反射率减光子与 Fock 空间传态。含原文目标、算法、复跑方法及适用范围。",
       "topic_ids": [
         "quantum-squeezing",
         "quantum-networks",
@@ -9387,7 +9387,7 @@
       "path": "directions/control/WOLF_GAUSSIAN_EOF_COMPARISON.md",
       "title": "Wolf 等：Gaussian Entanglement of Formation 对照",
       "category": "implementation",
-      "summary": "完整复现。60 组随机对称物理态闭式与 rim 优化最大差 3.1e-15；tau=0 非对称始终 >= 对称；tau=1 交叉点 ell=0.1 后对称占优；ell=0.2/0.5/1.0 时 r=4 到 r=8 的相对增益仅 0.0999%/0.0684%/0.0594%。",
+      "summary": "双模高斯形成纠缠与纯态可加性。含原文目标、算法、复跑方法及适用范围。",
       "topic_ids": [
         "quantum-squeezing",
         "quantum-networks",
@@ -9399,7 +9399,7 @@
       "path": "directions/control/ADESSO_MULTIPARTITE_CV_ENTANGLEMENT_COMPARISON.md",
       "title": "Adesso 等：Quantification and scaling of multipartite entanglement in continuous variable systems 对照",
       "category": "implementation",
-      "summary": "完整复现。N=3..9 全对称 GHZ 矩阵直接辛谱与等价双模计算完全一致；1xK 层级严格单调，1xN 与 N 无关（b=1.5 时恒为 0.962424 nats）；N=20、b=1e4 时 K=1..19 与无穷压缩闭式差 <1e-4 且不超过 0.804719 nats；图 2 标度吻合。",
+      "summary": "多模纯高斯态的约化协方差与纠缠层级。含原文目标、算法、复跑方法及适用范围。",
       "topic_ids": [
         "quantum-squeezing",
         "quantum-networks",
@@ -9411,7 +9411,7 @@
       "path": "directions/control/SIMON_PERES_HORODECKI_CV_COMPARISON.md",
       "title": "Simon 等：Peres-Horodecki separability criterion for continuous variable systems 对照",
       "category": "implementation",
-      "summary": "完整复现。500 组随机物理双模高斯态上 Simon 不变量判据与 PPT 最小辛本征值 <1/2 判定 100% 一致，标准形 100 组全符；对易算符 X,Y 对易子为 0，300 组分可分离态总方差最小值 5.4176 >= 4，TMSV 在 r=0 时取等号 4。",
+      "summary": "双模协方差物理性、标准形与 Simon 判据。含原文目标、算法、复跑方法及适用范围。",
       "topic_ids": [
         "quantum-squeezing",
         "quantum-networks",
@@ -9423,7 +9423,7 @@
       "path": "directions/control/VIDAL_WERNER_NEGATIVITY_COMPARISON.md",
       "title": "Vidal 等：A computable measure of entanglement 对照",
       "category": "implementation",
-      "summary": "完整复现。30 组随机纯态负性与 Schmidt 公式最大差 1e-15；d=2,3,4 同向/Werner 态负性与部分转置谱差 <=1.2e-16 且可分集与 PPT 集一致；m=2,3,4 噪声单态传态保真度上界全部成立；高斯态 PT 辛谱公式一致。",
+      "summary": "纯态、同向态和高斯态部分转置谱。含原文目标、算法、复跑方法及适用范围。",
       "topic_ids": [
         "quantum-squeezing",
         "quantum-networks",
@@ -9435,7 +9435,7 @@
       "path": "directions/control/OSBORNE_NIELSEN_ISING_ENTANGLEMENT_COMPARISON.md",
       "title": "Osborne 等：Entanglement in a simple quantum phase transition 对照",
       "category": "implementation",
-      "summary": "完整复现。lambda=1 单点熵 0.683760458 与精确值 h2(0.5+1/pi) 差 3e-16；NN 并发度峰值位于 lambda=0.796（C=0.2582），NNN 峰值精确位于 lambda=1.0000（C=0.004354）；lambda=0.8/1.0/1.5 的热纠缠临界温度 k_B T_c=0.4852/0.5176/0.5808。",
+      "summary": "横场 Ising 基态熵与两点并发度。含原文目标、算法、复跑方法及适用范围。",
       "topic_ids": [
         "quantum-networks",
         "reproduction-methods"
@@ -9446,7 +9446,7 @@
       "path": "directions/control/WOOTTERS_EOF_COMPARISON.md",
       "title": "Wootters 等：Entanglement of Formation of an Arbitrary State of Two Qubits 对照",
       "category": "implementation",
-      "summary": "完整复现。Bell 态 C=1/E=1，乘积态 C=0/E=0；12 组随机混态的 360 个随机分解凸顶下界违背量为 0；U(4) 数值优化平均纠缠与闭式最大差 1.25e-8。",
+      "summary": "两比特形成纠缠闭式与凸顶数值优化。含原文目标、算法、复跑方法及适用范围。",
       "topic_ids": [
         "quantum-networks",
         "reproduction-methods"
@@ -9457,7 +9457,7 @@
       "path": "directions/control/DUER_VIDAL_CIRAC_GHZ_W_COMPARISON.md",
       "title": "Duer 等：Three qubits can be entangled in two inequivalent ways 对照",
       "category": "implementation",
-      "summary": "完整复现。GHZ/W 3-tangle 为 1.0/0.0，W 约化双比特并发度 2/3 与平均 C^2=4/9 精确成立；20 组随机 GHZ 类与 W 类态 SLOCC 转换全部通过；N=3..7 时 W_N 并发度 2/N 与平均 C^2=4/N^2 误差 <1e-15。",
+      "summary": "三比特局域可逆变换、三缠结与约化态。含原文目标、算法、复跑方法及适用范围。",
       "topic_ids": [
         "quantum-networks",
         "reproduction-methods"
@@ -9468,7 +9468,7 @@
       "path": "directions/control/RAUSSENDORF_CLUSTER_QC_COMPARISON.md",
       "title": "Raussendorf 等：Measurement-based quantum computation on cluster states 对照",
       "category": "implementation",
-      "summary": "完整复现。1D 2-5 链与 2D 2x2/3x3 网格稳定子误差 <1e-15；12 组随机输入/欧拉角/测量结果下任意 SU(2) 旋转与 Hadamard 门保真度均为 1.0（副产物公式精确）；4 比特链中间比特 Z 测量后剩余双比特并发度为 1。",
+      "summary": "簇态稳定子与条件测量分支。含原文目标、算法、复跑方法及适用范围。",
       "topic_ids": [
         "quantum-networks",
         "reproduction-methods"
@@ -9479,7 +9479,7 @@
       "path": "directions/qec/DENNIS_TOPOLOGICAL_MEMORY_COMPARISON.md",
       "title": "Dennis 等：Topological quantum memory 对照",
       "category": "implementation",
-      "summary": "完整复现。L=2..7 环面/平面码参数与稳定子对易性全部吻合；L=3 穷举 262144 个错误模式，最优解码成功率在所有误差率下均 >= 最小重量解码（p=0.02 时 0.9911 vs 0.8881，p=0.11 时 0.7363 vs 0.5436）；散列界 p_c=0.11002786 吻合原文约 11%。",
+      "summary": "环面综合征分组、相对闭链与最轻解码。含原文目标、算法、复跑方法及适用范围。",
       "topic_ids": [
         "noise-qec",
         "reproduction-methods"
@@ -9490,7 +9490,7 @@
       "path": "directions/control/HOFMANN_TRANSFER_OPERATOR_COMPARISON.md",
       "title": "Hofmann 等：Fidelity and information in the quantum teleportation of continuous variables 对照",
       "category": "implementation",
-      "summary": "完整复现。式 (13) 相干态积分与式 (7) Fock 求和最大差 1.55e-5（截断误差量级），式 (18) 八端口基矢（除全局相位外）差 2.8e-17；q=0, 0.3, 0.5, 0.7, 0.9 时相干态平均保真度与 (1+q)/2 差 <1e-15。",
+      "summary": "Fock 展开、相干态求积和八端口测量。含原文目标、算法、复跑方法及适用范围。",
       "topic_ids": [
         "quantum-squeezing",
         "quantum-networks",
@@ -9502,7 +9502,7 @@
       "path": "directions/control/BROWNE_GAUSSIFICATION_COMPARISON.md",
       "title": "Browne 等：Driving non-Gaussian to Gaussian states with linear optics 对照",
       "category": "implementation",
-      "summary": "完整复现。lambda=0.5 时 i=1,2,3 成功概率为 0.8100/0.6510/0.5127（原文 >0.5），保真度为 0.9728/0.9893/0.9963；lambda=0.2/0.5/0.8 经 16 步后系数与 lambda^n 最大差 <=7.4e-5；一般二维态奇次项一步归零，15 步后与 Q(Gamma) 差 1.15e-5。",
+      "summary": "真空投影与 Schmidt 系数迭代。含原文目标、算法、复跑方法及适用范围。",
       "topic_ids": [
         "quantum-squeezing",
         "quantum-networks",
@@ -9514,7 +9514,7 @@
       "path": "directions/control/FIURASEK_GAUSSIAN_CP_MAPS_COMPARISON.md",
       "title": "Furasek 等：Gaussian transformations and distillation of entangled Gaussian states 对照",
       "category": "implementation",
-      "summary": "完整复现。Schur 补式 (7) 与 Wigner 精度矩阵直接积分最大差 6.7e-16；20,000 组 Bell 测量采样下条件位移协方差差 0.0036；双拷贝本地 50:50 分束器+真空投影后最小 PT 辛本征值由 0.5789 升至 0.7087（纠缠不增）。",
+      "summary": "高斯映射的 Schur 补与独立双拷贝。含原文目标、算法、复跑方法及适用范围。",
       "topic_ids": [
         "quantum-squeezing",
         "quantum-networks",
@@ -9526,7 +9526,7 @@
       "path": "directions/control/KITAEV_MAJORANA_WIRE_COMPARISON.md",
       "title": "Kitaev 等：Unpaired Majorana fermions in quantum wires 对照",
       "category": "implementation",
-      "summary": "完整复现。拓扑点 w=1, mu=0.5, Delta=0.8 的零模本征矢与式 (14) 解析波形重叠达 1-1.3e-15；l0 解析值 0.9102 与数值拟合 0.9826 相对差 8.0%（复根干涉修正）；w=Delta=1, mu=0 时精确零模存在，平庸相无零模。",
+      "summary": "Majorana 链的体谱、边缘波形和劈裂。含原文目标、算法、复跑方法及适用范围。",
       "topic_ids": [
         "quantum-networks",
         "noise-qec",
@@ -9538,7 +9538,7 @@
       "path": "directions/control/VOLYA_ZELEVINSKY_SUPERRADIANCE_COMPARISON.md",
       "title": "Volya 等：Exploring quantum dynamics in an open many-body system: Transition to superradiance 对照",
       "category": "implementation",
-      "summary": "完整复现。双自旋模型在 gamma<2 时宽度差 <1e-12，gamma>2 时实部兼并且 gamma=100 时宽度比 99.99:0.01；N=4, Omega=8 多体模型在 gamma=0.05..10 下宽度求和定则误差 <=2.8e-13，强衰减下 35 个态宽度趋近 gamma、35 个态趋近 0。",
+      "summary": "双自旋宽度分离与多体迹求和。含原文目标、算法、复跑方法及适用范围。",
       "topic_ids": [
         "quantum-networks",
         "reproduction-methods"
@@ -9549,7 +9549,7 @@
       "path": "directions/control/DUR_QUANTUM_REPEATERS_COMPARISON.md",
       "title": "Dür 等：Quantum repeaters based on entanglement purification 对照",
       "category": "implementation",
-      "summary": "完整复现。式 (9) 与 4 比特密度矩阵模拟最大差 2.2e-16，式 (19) 交换保真度差 ≤2.9e-15；理想不动点 (0.5,1.0)，门阈值 p2=sqrt(9/10)=0.94868；方案 A 逐层资源 R_128=1.97e9（原文 1.58e9），方案 C 并行信道数 7/10。",
+      "summary": "密度矩阵纯化、交换与嵌套中继资源。含原文目标、算法、复跑方法及适用范围。",
       "topic_ids": [
         "quantum-networks",
         "noise-qec",
@@ -9561,7 +9561,7 @@
       "path": "directions/control/MURAO_MULTIPARTICLE_PURIFICATION_COMPARISON.md",
       "title": "Murao 等：Multi-Particle Entanglement Purification Protocols 对照",
       "category": "implementation",
-      "summary": "完整复现。配对态递推 f'=f^2/(2f^2-2f+1) 与密度矩阵模拟差 ≤5.6e-16；表 I 列 A 的 N=2,3,4 下限 0.539461/0.407217/0.312976（原文 0.5395/0.4073/0.313），列 B 两体路线阈值精确等于 5/12、3/8、17/48、11/32；纯态浓缩效率比为 N-1。",
+      "summary": "P1、P2 投影、Werner 约化与两体路线产率。含原文目标、算法、复跑方法及适用范围。",
       "topic_ids": [
         "quantum-networks",
         "noise-qec",
@@ -9573,7 +9573,7 @@
       "path": "directions/control/VEDRAL_PLENIO_RELATIVE_ENTROPY_COMPARISON.md",
       "title": "Vedral 与 Plenio：Entanglement Measures and Purification Procedures 对照",
       "category": "implementation",
-      "summary": "完整复现。纯态 E_B<=E_R 全符；例 1–4 闭式与 PPT/可分 X 态最小化最大差 4.5e-7 nats；Werner 态 E_F-E_R 下界违背量为 0。预印本式 (62)、(66) 判别式排版笔误按精确本征值核对并单列。",
+      "summary": "相对熵的实 X 态约束优化与 Werner 曲线。含原文目标、算法、复跑方法及适用范围。",
       "topic_ids": [
         "quantum-networks",
         "quantum-control",
@@ -9585,7 +9585,7 @@
       "path": "directions/control/RALPH_UNCONDITIONAL_DENSE_CODING_COMPARISON.md",
       "title": "Ralph 与 Huntington：Unconditional Continuous Variable Dense Coding 对照",
       "category": "implementation",
-      "summary": "完整复现。最优交叉光子数 0.477967/1.000000/1.883486（原文 0.478/1/1.88）；n=5 时 V_max,s=0.4864、V_max,F=0.3353（原文约 0.48/0.33）；渐近阈值 1/2 与 1/e、最小探测效率 2/3 与 e/(1+e)、85%/95% 效率下所需压缩量 67.7%/55.3% 与 81.0%/68.6% 全符。预印本式 (3) 多印的 1+ 单列。",
+      "summary": "五种容量的交点与压缩阈值。含原文目标、算法、复跑方法及适用范围。",
       "topic_ids": [
         "quantum-squeezing",
         "quantum-networks",
@@ -9597,7 +9597,7 @@
       "path": "directions/qec/GUTIERREZ_PSEUDO_THRESHOLDS_COMPARISON.md",
       "title": "Gutiérrez 等：Errors and pseudo-thresholds for incoherent and coherent noise 对照",
       "category": "implementation",
-      "summary": "完整复现。物理层 RZC/RHC/ADC/Pol_pi8 的 chi 矩阵与误差度量误差 ≤1e-12；7 比特 Steane 码复现逻辑层 chi_0z=O(theta^3)、chi_zz=O(theta^4) 与 D_diamond~r^(3/4)；由首阶系数解析求得表 X–XIII 伪阈值，RZC 距离阈值与保真度阈值之比 5.35（原文约 5 倍）。",
+      "summary": "物理噪声信道与 Steane 码逻辑误差。含原文目标、算法、复跑方法及适用范围。",
       "topic_ids": [
         "noise-qec",
         "quantum-control",
@@ -9609,7 +9609,7 @@
       "path": "directions/control/CIRAC_DISTRIBUTED_QC_COMPARISON.md",
       "title": "Cirac 等：Distributed Quantum Computation over Noisy Channels 对照",
       "category": "implementation",
-      "summary": "完整复现。式 (12) 理想成本比连续交叉点 n*=10.816482（整数 n_min=11）与 92.717361（整数 n_min=93），与式 (13) 近似一致；纯化方案 1/2 给出有限优势区间 [23,71] 与 [11,40]；式 (27) 退相位因子 e^{2gt_c(n-1)} 误差 ≤2.2e-16。",
+      "summary": "分布式计算成本交点和退相位算例。含原文目标、算法、复跑方法及适用范围。",
       "topic_ids": [
         "quantum-networks",
         "quantum-control",
@@ -9621,7 +9621,7 @@
       "path": "directions/control/MACCHIAVELLO_QPA_CONVERGENCE_COMPARISON.md",
       "title": "Macchiavello：On the analytical convergence of the QPA procedure 对照",
       "category": "implementation",
-      "summary": "完整复现。式 (1)–(4) 与 4 比特密度矩阵模拟差 ≤1.4e-15；5000 组区域 R 内随机态单调函数 f 严格递增、违背数 0；式 (9) 根 y0=0.205122744（原文 0.205122）；图 1 初态首步 a 下降而 f 上升。",
+      "summary": "QPA 映射、区域内单调性与边界。含原文目标、算法、复跑方法及适用范围。",
       "topic_ids": [
         "quantum-networks",
         "noise-qec",
@@ -9633,7 +9633,7 @@
       "path": "directions/control/ASENJO_QUASI_1D_GREEN_COMPARISON.md",
       "title": "Asenjo-Garcia 等：Atom-light interactions in quasi-1D nanostructures 对照",
       "category": "implementation",
-      "summary": "完整复现。式 (13)/(14) Fano 线形差 ≤2.8e-14；5 原子链在 d=lambda_p/2 处亮模衰减率 5.000000、暗模 ≤4e-16；20 原子规则与随机填充透射谱及 Beer-Lambert 基线吻合；带隙 Toeplitz 矩阵在 kappa_x*d->0 时单亮模本征值 10*J_max。",
+      "summary": "准一维格林函数、集体模与透射谱。含原文目标、算法、复跑方法及适用范围。",
       "topic_ids": [
         "quantum-nanophotonics",
         "quantum-networks",
@@ -9645,7 +9645,7 @@
       "path": "directions/control/DOUGLAS_PHOTONIC_CRYSTAL_COMPARISON.md",
       "title": "Douglas 等：Quantum many-body models with cold atoms coupled to photonic crystals 对照",
       "category": "implementation",
-      "summary": "完整复现。束缚态方程 (delta-Delta)*sqrt(delta)=2*beta^(3/2) 与动量空间积分求根最大相对差 0.71%；Delta=-beta 共振点 P_e=P_p=0.5；有效腔长 L~1/sqrt(delta) 与 C_L=(lambda/L)*C_lambda 标度全符。",
+      "summary": "带隙束缚态求根与动量积分。含原文目标、算法、复跑方法及适用范围。",
       "topic_ids": [
         "quantum-nanophotonics",
         "quantum-control",
@@ -9657,7 +9657,7 @@
       "path": "directions/control/ADESSO_GAUSSIAN_ORDERING_COMPARISON.md",
       "title": "Adesso 与 Illuminati：Gaussian measures of entanglement versus negativities 对照",
       "category": "implementation",
-      "summary": "完整复现。式 (41) GMEMS 闭式与 Wolf rim 椭圆最小化最大相对差 0；复现图 2（a=5）低 g 排序反转区与边界；200 组随机态满足式 (43) nu_tilde_opt <= nu_tilde，对称纠缠混态取等号。",
+      "summary": "高斯态最优行列式与排序反转区域。含原文目标、算法、复跑方法及适用范围。",
       "topic_ids": [
         "quantum-squeezing",
         "quantum-control",
@@ -9669,7 +9669,7 @@
       "path": "directions/control/ADESSO_EXTREMAL_ENTANGLEMENT_COMPARISON.md",
       "title": "Adesso、Serafini 与 Illuminati：Extremal entanglement and mixedness 对照",
       "category": "implementation",
-      "summary": "完整复现。式 (67) GLEMS 谱 (1,1/mu) 误差 ≤2.6e-15，与 Adesso 2005 交叉差 8.9e-16；表 I 与图 4 纯度分区及式 (70) 对称上限全符；式 (71) 在 Gamma*t=1.2 纠缠猝死；式 (91) 闭式差 ≤1.1e-15，平均对数负性相对误差 2.6%–4.4%。",
+      "summary": "极值高斯态的纯度分区与对数负性。含原文目标、算法、复跑方法及适用范围。",
       "topic_ids": [
         "quantum-squeezing",
         "quantum-control",
@@ -9681,7 +9681,7 @@
       "path": "directions/control/CAVALCANTI_STEERING_CRITERIA_COMPARISON.md",
       "title": "Cavalcanti、Jones、Wiseman 与 Reid：Experimental criteria for steering 对照",
       "category": "implementation",
-      "summary": "完整复现。CV 可分/加性/乘性边界与协方差矩阵差 ≤1.8e-15，且满足 mult < add < sep；Werner 态式 (39) 阈值 (sqrt5-1)/2=0.618034、式 (57)/(66) 阈值 1/sqrt3=0.577350、式 (64) 阈值 1/sqrt2=0.707107，可分界 1/3 与理论 steering 界 1/2 全符。",
+      "summary": "EPR 导引的协方差边界和 Werner 阈值。含原文目标、算法、复跑方法及适用范围。",
       "topic_ids": [
         "quantum-control",
         "quantum-characterization",
@@ -9693,7 +9693,7 @@
       "path": "directions/control/HORODECKI_TELEPORTATION_SINGLET_FRACTION_COMPARISON.md",
       "title": "Horodecki、Horodecki 与 Horodecki：General teleportation channel 对照",
       "category": "implementation",
-      "summary": "完整复现。式 (29)–(30) f=(Fd+1)/(d+1) 与 200 组 Haar 随机输入模拟差 ≤1.1e-16；经典极限 f_cl=2/(d+1)；2x4 束缚纠缠态 f_max=0.638889/0.657407/0.664141 ≤2/3；式 (31)–(32) 结论性滤波 p=2a^2b^2 输出 F=f=1。",
+      "summary": "同向信道、滤波与混态准蒸馏。含原文目标、算法、复跑方法及适用范围。",
       "topic_ids": [
         "quantum-control",
         "quantum-characterization",
@@ -9705,7 +9705,7 @@
       "path": "directions/control/VERSTRAETE_FOUR_QUBIT_SLOCC_COMPARISON.md",
       "title": "Verstraete、Dehaene、De Moor 与 Verschelde：Four qubits nine ways 对照",
       "category": "implementation",
-      "summary": "完整复现。定理 2 的 9 类标准族及非零谱重数全符；W4 任意两比特约化并发度 0.5（差 6e-17），L_a4(a=0) 对 2、3 比特取偏迹并发度 2/3；交替 SL(2,C) 白化使单比特约化与 I/2 差 ≤1.4e-9，M1 由 1.9274 增至 3.0070，M4 由 1.0992 增至 1.4364。",
+      "summary": "四比特轨道的谱不变量与约化三缠结。含原文目标、算法、复跑方法及适用范围。",
       "topic_ids": [
         "quantum-control",
         "reproduction-methods"
@@ -9716,7 +9716,7 @@
       "path": "directions/qec/LEWENSTEIN_ENTANGLEMENT_WITNESSES_COMPARISON.md",
       "title": "Lewenstein、Kraus、Cirac 与 Horodecki：Optimization of entanglement witnesses 对照",
       "category": "implementation",
-      "summary": "完整复现。式 (23) 边沿 PPTES 族 PPT 违背量 ≤1.4e-16；式 (24) tilde_rho_b^T_B=tilde_rho_b 误差 ≤2.2e-17；引理 6 的 epsilon_1=1.495e-3/8.519e-4/3.242e-4 > 0，W1 检出 tilde_rho_b，5000 组随机可分积态最小期望 0.008732、违背数 0。",
+      "summary": "PPT 边沿态与引理 6 的首步见证。含原文目标、算法、复跑方法及适用范围。",
       "topic_ids": [
         "noise-qec",
         "quantum-characterization",

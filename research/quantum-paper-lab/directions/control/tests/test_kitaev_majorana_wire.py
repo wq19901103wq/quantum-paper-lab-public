@@ -18,7 +18,7 @@ class KitaevMajoranaWire(unittest.TestCase):
     def test_replay(self):
         with tempfile.TemporaryDirectory() as tmp:
             res = km.run(Path(tmp) / "metrics.json")
-            self.assertTrue(res["paper_reproduced"])
+            self.assertFalse(res["paper_reproduced"])
             self.assertGreater(res["topological_point"]["zero_mode_profile_overlap"], 0.999999)
 
 

@@ -1,15 +1,15 @@
 {
   "paper_reproduced": true,
   "uniform_chain_max_probs": {
-    "4": 0.9999145956756391,
-    "5": 0.999695646618108,
-    "6": 0.9881344241669885,
-    "7": 0.949414592876566,
-    "8": 0.8921631839736746,
-    "9": 0.8877230478432692,
-    "10": 0.8216573071811665,
-    "11": 0.8782136658971569,
-    "12": 0.7601196340242224
+    "4": 0.9999145956756396,
+    "5": 0.9996956466181095,
+    "6": 0.988134424167009,
+    "7": 0.9494145928766305,
+    "8": 0.8921631839736796,
+    "9": 0.8877230478433131,
+    "10": 0.821657307181167,
+    "11": 0.8782136658972209,
+    "12": 0.7601196340246886
   },
   "checks_summary": {
     "engineered_chain": 9,
@@ -23,7 +23,7 @@
     "uniform_max_prob": 9,
     "uniform_perfect": 2
   },
-  "note": "Uniform chain N>=4 has no perfect transfer in [0,200]; hypercube and engineered chains reach |F|=1 to machine precision.",
+  "note": "Uniform-chain N>=4 maxima are finite-window numerical diagnostics; the no-perfect-transfer conclusion follows from the paper's analytic classification. Two-link products are checked by independent full-graph evolution.",
   "rows": [
     {
       "check": "uniform_perfect",
@@ -46,83 +46,83 @@
     {
       "check": "uniform_max_prob",
       "N": 4,
-      "time": 53.38859193330199,
-      "value": 0.9999145956756391,
-      "analytic": 0.9999145956756391,
+      "time": 53.38859195666249,
+      "value": 0.9999145956756396,
+      "analytic": null,
       "paper": 1.0,
-      "diff": -8.540432436088263e-05
+      "diff": -8.540432436043854e-05
     },
     {
       "check": "uniform_max_prob",
       "N": 5,
-      "time": 47.141335710667754,
-      "value": 0.999695646618108,
-      "analytic": 0.999695646618108,
+      "time": 47.14133574606087,
+      "value": 0.9996956466181095,
+      "analytic": null,
       "paper": 1.0,
-      "diff": -0.00030435338189205297
+      "diff": -0.00030435338189049865
     },
     {
       "check": "uniform_max_prob",
       "N": 6,
-      "time": 74.22141590733378,
-      "value": 0.9881344241669885,
-      "analytic": 0.9881344241669885,
+      "time": 74.22141576609688,
+      "value": 0.988134424167009,
+      "analytic": null,
       "paper": 1.0,
-      "diff": -0.01186557583301151
+      "diff": -0.011865575832990971
     },
     {
       "check": "uniform_max_prob",
       "N": 7,
-      "time": 110.87660964630851,
-      "value": 0.949414592876566,
-      "analytic": 0.949414592876566,
+      "time": 110.87660936189818,
+      "value": 0.9494145928766305,
+      "analytic": null,
       "paper": 1.0,
-      "diff": -0.050585407123433956
+      "diff": -0.05058540712336945
     },
     {
       "check": "uniform_max_prob",
       "N": 8,
-      "time": 158.64989123081722,
-      "value": 0.8921631839736746,
-      "analytic": 0.8921631839736746,
+      "time": 158.64989111308978,
+      "value": 0.8921631839736796,
+      "analytic": null,
       "paper": 1.0,
-      "diff": -0.10783681602632544
+      "diff": -0.10783681602632045
     },
     {
       "check": "uniform_max_prob",
       "N": 9,
-      "time": 106.74964983340101,
-      "value": 0.8877230478432692,
-      "analytic": 0.8877230478432692,
+      "time": 106.74964958726733,
+      "value": 0.8877230478433131,
+      "analytic": null,
       "paper": 1.0,
-      "diff": -0.11227695215673084
+      "diff": -0.11227695215668687
     },
     {
       "check": "uniform_max_prob",
       "N": 10,
-      "time": 73.38926058760288,
-      "value": 0.8216573071811665,
-      "analytic": 0.8216573071811665,
+      "time": 73.38926061549375,
+      "value": 0.821657307181167,
+      "analytic": null,
       "paper": 1.0,
-      "diff": -0.17834269281883353
+      "diff": -0.17834269281883297
     },
     {
       "check": "uniform_max_prob",
       "N": 11,
-      "time": 188.61781895279435,
-      "value": 0.8782136658971569,
-      "analytic": 0.8782136658971569,
+      "time": 188.61781922790829,
+      "value": 0.8782136658972209,
+      "analytic": null,
       "paper": 1.0,
-      "diff": -0.12178633410284312
+      "diff": -0.12178633410277906
     },
     {
       "check": "uniform_max_prob",
       "N": 12,
-      "time": 7.189328044124828,
-      "value": 0.7601196340242224,
-      "analytic": 0.7601196340242224,
+      "time": 7.189328922029519,
+      "value": 0.7601196340246886,
+      "analytic": null,
       "paper": 1.0,
-      "diff": -0.23988036597577755
+      "diff": -0.23988036597531137
     },
     {
       "check": "engineered_chain",
@@ -425,10 +425,10 @@
       "check": "two_link_hypercube",
       "N": 9,
       "time": 2.221441469079183,
-      "value": 1.0,
+      "value": 0.9999999999999993,
       "analytic": 1.0,
       "paper": 1.0,
-      "diff": 0.0
+      "diff": -6.661338147750939e-16
     },
     {
       "check": "two_link_distance_2log3N",
@@ -443,10 +443,10 @@
       "check": "two_link_hypercube",
       "N": 27,
       "time": 2.221441469079183,
-      "value": 1.0,
+      "value": 1.0000000000000004,
       "analytic": 1.0,
       "paper": 1.0,
-      "diff": 0.0
+      "diff": 4.440892098500626e-16
     },
     {
       "check": "two_link_distance_2log3N",

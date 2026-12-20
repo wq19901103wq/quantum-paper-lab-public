@@ -4,17 +4,17 @@
     "direction": "control",
     "environment": ".venv",
     "script": "scripts/volya_zelevinsky_superradiance.py",
-    "scope": "复算双自旋模型在 $\\gamma=2\\alpha$ 处的 Exceptional Point：弱衰减下两宽度相等、强衰减下实部兼并且宽度分离为 $\\Gamma_+\\to\\gamma,\\Gamma_-\\to0$；并在 70 维多体模型上核对宽度求和定则 $\\sum_j\\Gamma_j=35\\gamma$（式 19）与强衰减下的快/慢态分离（式 22）。"
+    "scope": "双自旋宽度分离与多体迹求和"
   },
   "date": "2026-12-20",
   "status": "passed",
   "status_scope": "execution",
   "exit_code": 0,
   "paper_id": "doi:10.1088/1464-4266/5/3/385",
-  "paper_reproduced": true,
-  "scope": "复算双自旋模型在 $\\gamma=2\\alpha$ 处的 Exceptional Point：弱衰减下两宽度相等、强衰减下实部兼并且宽度分离为 $\\Gamma_+\\to\\gamma,\\Gamma_-\\to0$；并在 70 维多体模型上核对宽度求和定则 $\\sum_j\\Gamma_j=35\\gamma$（式 19）与强衰减下的快/慢态分离（式 22）。",
-  "result": "完整复现。双自旋模型在 gamma<2 时宽度差 <1e-12，gamma>2 时实部兼并且 gamma=100 时宽度比 99.99:0.01；N=4, Omega=8 多体模型在 gamma=0.05..10 下宽度求和定则误差 <=2.8e-13，强衰减下 35 个态宽度趋近 gamma、35 个态趋近 0。",
-  "limitations": "随机二体相互作用采用一组固定种子（20261220）的厄米矩阵；未逐点复画图 6–7 的系综平均曲线。",
+  "paper_reproduced": false,
+  "scope": "双自旋宽度分离与多体迹求和",
+  "result": "本地四粒子八轨道算例宽度和对 35γ 最大差 2.85×10⁻¹³。双自旋临界点两侧的宽度和实部行为符合预期。",
+  "limitations": "单体项和间距与图 5–7 不同。缺原占据数与式 (24) 的分离比例，不能由迹求和推出过渡区吻合。",
   "python": "3.11.15",
   "dependencies": "NumPy 1.26.4, SciPy 1.12.0, Matplotlib 3.7.2.",
   "command": [
@@ -38,12 +38,18 @@
   ],
   "reproduction_guide": "VOLYA_ZELEVINSKY_SUPERRADIANCE_COMPARISON.md",
   "sha256": {
-    "scripts/volya_zelevinsky_superradiance.py": "10b182ec94a2ed36c6540aa1e0dff894f313c815c7ce4596b17f2d4c3e4eb92f",
-    "tests/test_volya_zelevinsky_superradiance.py": "9974edb6356d0003c3e7e3ce24b1bf5e1c05b446d6e08d4a985956cdd559135d",
-    "results/volya-zelevinsky-superradiance-20261220/protocol.md": "9fae5e43d88eaaed8ef242feacb9b8826b1b5e8366909d94caffe81ece8c126f",
-    "results/volya-zelevinsky-superradiance-20261220/metrics.json": "8a0a08b70f721c4061b45d5b4f803ef3b52b9824edc34c18521b81c5ab4a5265",
+    "scripts/volya_zelevinsky_superradiance.py": "f200ce8ce5f97c502c5cb8f678575b9a395868e268015cf337827846ddbd71ab",
+    "tests/test_volya_zelevinsky_superradiance.py": "c76404bcf593c90baa538936af01b213c0f2a5e2266b25eab5c425300c80dae6",
+    "results/volya-zelevinsky-superradiance-20261220/protocol.md": "688495deb7424b56c2e50d507d551f6f42464003fcccae55ae36dca3673a7b73",
+    "results/volya-zelevinsky-superradiance-20261220/metrics.json": "f56b55921630a4ba35562dee823f29cfea574ed23486504ed3dcc1c4e550b319",
     "results/volya-zelevinsky-superradiance-20261220/comparison.csv": "1b590106c9770c4b01189a198a1454f717e8396f670c97db1d1034c27056a55a",
     "results/volya-zelevinsky-superradiance-20261220/comparison.png": "40b33048f66d09f04b100cd0b3649e8d226428b3896605285877ce893c503351"
   },
-  "result_kind": "simulation"
+  "result_kind": "simulation",
+  "environment_variables": {
+    "OMP_NUM_THREADS": "1",
+    "OPENBLAS_NUM_THREADS": "1",
+    "VECLIB_MAXIMUM_THREADS": "1",
+    "MKL_NUM_THREADS": "1"
+  }
 }

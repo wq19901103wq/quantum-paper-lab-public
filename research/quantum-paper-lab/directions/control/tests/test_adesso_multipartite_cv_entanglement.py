@@ -1,4 +1,3 @@
-import math
 from pathlib import Path
 import sys
 import tempfile
@@ -21,7 +20,16 @@ class AdessoMultipartiteCV(unittest.TestCase):
     def test_replay(self):
         with tempfile.TemporaryDirectory() as tmp:
             res = am.run(Path(tmp) / "metrics.json")
-            self.assertTrue(res["paper_reproduced"])
+            self.assertFalse(res["paper_reproduced"])
+            self.assertIn("Fig. 1", res["unchecked_paper_targets"])
+            self.assertTrue(res["analytic_vs_direct_ok"])
+            self.assertLess(res["analytic_vs_direct_max_diff"], 1e-9)
+            self.assertTrue(res["infinite_squeezing_bound_ok"])
+            self.assertTrue(res["fig2_trends_ok"])
+            endpoint = next(row for row in res["fig2_scaling"] if row["N_modes"] == 12)
+            self.assertAlmostEqual(endpoint["E_1x1"], 0.085729, places=6)
+            self.assertAlmostEqual(endpoint["E_1xNm1"], 0.601671, places=6)
+            self.assertAlmostEqual(res["E_1xN_at_b1_5"], 0.962424, places=6)
             self.assertTrue(res["hierarchy_monotone_1xK"])
             self.assertTrue(res["E_1xN_independent_of_N"])
 

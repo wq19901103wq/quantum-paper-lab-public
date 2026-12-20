@@ -28,6 +28,64 @@ STATUSES = {
 }
 
 
+def check_run_claim(run, metrics, record):
+    """Execution success alone cannot override the archived comparison."""
+    claim = run.get("paper_reproduced")
+    if not isinstance(claim, bool):
+        raise ValueError(f"Invalid reproduction flag: {run['id']}")
+    for label, source in (("metrics", metrics), ("run", record)):
+        if isinstance(source, dict) and "paper_reproduced" in source:
+            if source["paper_reproduced"] is not claim:
+                raise ValueError(f"Conflicting {label} reproduction flag: {run['id']}")
+    if claim:
+        if not isinstance(metrics, dict) or not metrics or metrics.get("passed") is False:
+            raise ValueError(f"Missing or failed comparison: {run['id']}")
+        flags = {"id", "paper_id", "status", "exit_code", "paper_reproduced",
+                 "local_checks_passed", "passed", "note"}
+        if not metrics.keys() - flags:
+            raise ValueError(f"No measured results: {run['id']}")
+        # Some early archives only provide the measured arrays and no run record.
+        if record is not None and not (metrics.get("paper_reproduced") is True
+                                       or metrics.get("passed") is True
+                                       or record.get("paper_reproduced") is True):
+            raise ValueError(f"No positive comparison: {run['id']}")
+        for source in (metrics, record or {}):
+            pending = ("incomplete_main_targets", "incomplete_targets", "pending",
+                       "unchecked", "unchecked_paper_targets")
+            if (source.get("local_checks_passed") is False or any(source.get(k) for k in pending)
+                    or source.get("status") in ("evaluation_pending", "outside_tolerance")):
+                raise ValueError(f"Unresolved targets: {run['id']}")
+            for key in ("checks", "local_checks", "coverage", "milestones"):
+                checks = source.get(key)
+                if isinstance(checks, dict) and any(v is False for v in checks.values()):
+                    raise ValueError(f"Failed {key}: {run['id']}")
+
+
+def check_paper_claim(paper, full_runs, measured_runs=None):
+    """A multi-run conclusion must identify the complementary scopes."""
+    if not isinstance(paper["paper_reproduced"], bool) or (
+            paper["paper_reproduced"] != (paper["implementation_status"] == "reproduced")):
+        raise ValueError(f"Inconsistent reproduction flag: {paper['id']}")
+    if not paper["paper_reproduced"]:
+        return
+    validation = paper.get("reproduction_validation", {})
+    if not isinstance(validation, dict):
+        raise ValueError(f"Invalid reproduction validation: {paper['id']}")
+    for field in ("paper_version", "data_split", "protocol", "reported_metrics",
+                  "observed_metrics", "remaining_differences"):
+        value = validation.get(field)
+        if not isinstance(value, str) or not value.strip():
+            raise ValueError(f"Reproduction missing {field}: {paper['id']}")
+    if full_runs.intersection(paper["experiments"]):
+        return
+    scopes = validation.get("combined_runs", {})
+    if not isinstance(scopes, dict) or len(scopes) < 2 or any(
+            key not in paper["experiments"] or (measured_runs is not None and key not in measured_runs)
+            or not isinstance(value, str) or not value.strip()
+            for key, value in scopes.items()):
+        raise ValueError(f"No supporting run or combined comparison: {paper['id']}")
+
+
 def load_catalog():
     """返回 (papers, projects, runs) 并校验唯一 ID、关联、方向和结果路径。
 
@@ -45,7 +103,10 @@ def load_catalog():
             raise ValueError(f"Duplicate {label} IDs")
     project_ids = {p['id'] for p in projects}
     run_ids = {r['id'] for r in runs}
+    full_runs = set()
+    measured_runs = set()
     for run in runs:
+        metrics = record = None
         run_format = run.get('run_format', 'integration')
         if run_format not in ('integration', 'standalone'):
             raise ValueError(f"Unknown run format: {run['id']}")
@@ -57,9 +118,11 @@ def load_catalog():
                     raise ValueError(f"Missing or invalid {key}: {run['id']}")
                 data = json.loads(path.read_text())
                 if key == 'metrics_path':
+                    metrics = data
                     if isinstance(data, dict):
                         metrics_passed = data.get('passed')
                 else:
+                    record = data
                     if run_format == 'integration':
                         valid = (data.get('status') == 'passed' and data.get('exit_code') == 0
                                  and data.get('experiment', {}).get('id') == run['id'])
@@ -77,6 +140,11 @@ def load_catalog():
                                  and run.get('paper_reproduced') is False)
                     if not valid:
                         raise ValueError(f"Invalid {run_format} run record: {run['id']}")
+        check_run_claim(run, metrics, record)
+        if metrics and (record or {}).get("status") != "evaluation_pending":
+            measured_runs.add(run["id"])
+        if run['paper_reproduced']:
+            full_runs.add(run['id'])
         if run['direction'] not in NAMES:
             raise ValueError(f"Unknown run direction: {run['id']}")
     for paper in papers:
@@ -88,13 +156,9 @@ def load_catalog():
             raise ValueError(f"Unknown experiment: {paper['id']}")
         if paper['implementation_status'] in ('baseline_run', 'author_partial', 'reference_run', 'reproduced') and not paper['experiments']:
             raise ValueError(f"Run status without a recorded run: {paper['id']}")
-        # A future reproduction is allowed, but must document the actual comparison.
-        if paper['paper_reproduced'] != (paper['implementation_status'] == 'reproduced'):
-            raise ValueError(f"Inconsistent reproduction flag: {paper['id']}")
-        if paper['paper_reproduced']:
-            validation = paper.get('reproduction_validation', {})
-            for field in ('paper_version', 'data_split', 'protocol', 'reported_metrics', 'observed_metrics', 'remaining_differences'):
-                if field not in validation:
-                    raise ValueError(f"Reproduction missing {field}: {paper['id']}")
+        check_paper_claim(paper, full_runs, measured_runs)
+    supported = {key for paper in papers if paper["paper_reproduced"] for key in paper["experiments"]}
+    if full_runs - supported:
+        raise ValueError(f"Full runs without a reproduced paper: {sorted(full_runs - supported)}")
     return papers, projects, runs
 

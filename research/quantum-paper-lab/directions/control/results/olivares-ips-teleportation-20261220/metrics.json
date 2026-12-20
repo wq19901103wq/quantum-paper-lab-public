@@ -1,54 +1,101 @@
 {
-  "paper_reproduced": true,
+  "paper_reproduced": false,
+  "checks": {
+    "eq21_truncation_and_closed_form": true,
+    "tau_eff_0_5_below_twb": true,
+    "fig4_digitized_curve_agreement": false,
+    "fig5_threshold_order": true,
+    "tau_to_1_asymptote": true
+  },
+  "incomplete_main_targets": [
+    "Fig. 4 digitized curve comparison"
+  ],
   "series_vs_closed_checks": [
     {
       "te": 0.5,
       "x": 0.2,
       "closed": 0.5861321064738744,
       "series": 0.5861321064738743,
+      "truncations": [
+        0.5861321064738743,
+        0.5861321064738743,
+        0.5861321064738743
+      ],
+      "truncation_diff": 0.0,
       "diff": 1.1102230246251565e-16
     },
     {
       "te": 0.5,
       "x": 0.5,
       "closed": 0.6594202898550725,
-      "series": 0.659420289840177,
-      "diff": 1.4895529254488338e-11
+      "series": 0.6594202898550705,
+      "truncations": [
+        0.659420289840177,
+        0.6594202898550705,
+        0.6594202898550705
+      ],
+      "truncation_diff": 0.0,
+      "diff": 1.9984014443252818e-15
     },
     {
       "te": 0.8,
       "x": 0.2,
       "closed": 0.6421310247403004,
       "series": 0.6421310247403003,
+      "truncations": [
+        0.6421310247403003,
+        0.6421310247403003,
+        0.6421310247403003
+      ],
+      "truncation_diff": 0.0,
       "diff": 1.1102230246251565e-16
     },
     {
       "te": 0.8,
       "x": 0.5,
       "closed": 0.7680250783699057,
-      "series": 0.7680250778451938,
-      "diff": 5.247119405638045e-10
+      "series": 0.768025078369904,
+      "truncations": [
+        0.7680250778451938,
+        0.7680250783699011,
+        0.768025078369904
+      ],
+      "truncation_diff": 2.886579864025407e-15,
+      "diff": 1.7763568394002505e-15
     },
     {
       "te": 0.9,
       "x": 0.2,
       "closed": 0.6615077062688027,
       "series": 0.6615077062688028,
+      "truncations": [
+        0.6615077062688028,
+        0.6615077062688028,
+        0.6615077062688028
+      ],
+      "truncation_diff": 0.0,
       "diff": 1.1102230246251565e-16
     },
     {
       "te": 0.9,
       "x": 0.5,
       "closed": 0.8057571719440179,
-      "series": 0.805757169567313,
-      "diff": 2.3767048329403906e-09
+      "series": 0.8057571719440143,
+      "truncations": [
+        0.805757169567313,
+        0.8057571719439778,
+        0.8057571719440143
+      ],
+      "truncation_diff": 3.652633751016765e-14,
+      "diff": 3.552713678800501e-15
     }
   ],
   "threshold_checks": [
     {
       "tau_eff": 0.5,
-      "x_th": NaN,
-      "x_2_3": NaN,
+      "x_th": null,
+      "x_2_3": null,
+      "max_fidelity_gap": -1.1104006603090966e-11,
       "always_below_twb": true
     },
     {
@@ -74,5 +121,5 @@
     "tau_eff_0_8_x_th": 0.56699,
     "tau_eff_0_9_x_th": 0.70805
   },
-  "note": "Fock-basis series Eq. (21) truncated at n_max=22; agrees with closed form Eq. (22) to <1e-11 for x<=0.5."
+  "note": "Eq. (21) is compared at cutoffs 22, 32, and 48 against Eq. (22); full reproduction requires both closed-form agreement and cutoff convergence below 1e-9."
 }

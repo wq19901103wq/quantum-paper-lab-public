@@ -4,17 +4,17 @@
     "direction": "control",
     "environment": ".venv",
     "script": "scripts/verstraete_four_qubit_slocc.py",
-    "scope": "复算 Four qubits can be entangled in nine different ways 的解析模型、数值仿真与主图/主表定量结果。判据见 directions/control/results/verstraete-four-qubit-slocc-20261220/protocol.md。"
+    "scope": "四比特轨道的谱不变量与约化三缠结"
   },
   "date": "2026-12-20",
   "status": "passed",
   "status_scope": "execution",
   "exit_code": 0,
   "paper_id": "doi:10.1103/PhysRevA.65.052112",
-  "paper_reproduced": true,
-  "scope": "复算 Four qubits can be entangled in nine different ways 的解析模型、数值仿真与主图/主表定量结果。判据见 directions/control/results/verstraete-four-qubit-slocc-20261220/protocol.md。",
-  "result": "完整复现。定理 2 的 9 类标准族及非零谱重数全符；W4 任意两比特约化并发度 0.5（差 6e-17），L_a4(a=0) 对 2、3 比特取偏迹并发度 2/3；交替 SL(2,C) 白化使单比特约化与 I/2 差 ≤1.4e-9，M1 由 1.9274 增至 3.0070，M4 由 1.0992 增至 1.4364。",
-  "limitations": "复正交合同与一般局域幺正分开处理；M2 在复特征值相位下不一定单调上升，已如实记录。",
+  "paper_reproduced": false,
+  "scope": "四比特轨道的谱不变量与约化三缠结",
+  "result": "补上 CKW 归一化因子 4，GHZ 三缠结从 0.25 变为 1。核对九族特征多项式和局域过滤后的不变量。",
+  "limitations": "仍缺 Jordan 块与代表轨道等价性、混态约化三缠结及完整单调量比较。复谱相位不能直接否定单调性。",
   "python": "3.11.15",
   "dependencies": "NumPy 1.26.4, SciPy 1.12.0, Matplotlib 3.7.2.",
   "command": [
@@ -38,12 +38,18 @@
   ],
   "reproduction_guide": "VERSTRAETE_FOUR_QUBIT_SLOCC_COMPARISON.md",
   "sha256": {
-    "directions/control/scripts/verstraete_four_qubit_slocc.py": "aef22a51a46453d108c55fb529b3d0b00a344ae6c6b157266e4070cbf05511a2",
-    "directions/control/tests/test_verstraete_four_qubit_slocc.py": "917d9d5d25f12f7d7d232250ea7b7176194e47fe9e0c0a8b86694e306d74829e",
+    "directions/control/scripts/verstraete_four_qubit_slocc.py": "96a710d3c0aa93ca53d0d9d0ac7a7c656c3726f9955c13a4a4c8139603ebbf97",
+    "directions/control/tests/test_verstraete_four_qubit_slocc.py": "e910318596fcbe5448860214b16bb38248fca8f88a69ada90467c1e37e760608",
     "directions/control/results/verstraete-four-qubit-slocc-20261220/protocol.md": "98bf2ff35d501c0985555874a98d440d924c5f688890a1ad65bd7328f2117bbd",
-    "directions/control/results/verstraete-four-qubit-slocc-20261220/metrics.json": "e699d6095809b0c5d16413addd4b8bcf3c275f494d4844690c4ae371df976599",
-    "directions/control/results/verstraete-four-qubit-slocc-20261220/comparison.csv": "7c0d6dc5ae30a86eb3b5cf42cf4a124f5a8de28c52af43ac99d3b39e90c0d07a",
-    "directions/control/results/verstraete-four-qubit-slocc-20261220/comparison.png": "5ba486a0ac7c44770803615194725b5dec315d60e8efdb70c3f934d2d40e1a50"
+    "directions/control/results/verstraete-four-qubit-slocc-20261220/metrics.json": "1c3a42bda0b483f53b476d02d47bb9ab7f873632dc31b3990ae1389e6d234515",
+    "directions/control/results/verstraete-four-qubit-slocc-20261220/comparison.csv": "50aa437774925f7863f588114f533821a3b25b6c411285ec5a61c944c1cf2c11",
+    "directions/control/results/verstraete-four-qubit-slocc-20261220/comparison.png": "12e9e56e2f2534985591e3d9ce301718aa56191940b8b41d0a826d582072b2c8"
   },
-  "result_kind": "simulation"
+  "result_kind": "simulation",
+  "environment_variables": {
+    "OMP_NUM_THREADS": "1",
+    "OPENBLAS_NUM_THREADS": "1",
+    "VECLIB_MAXIMUM_THREADS": "1",
+    "MKL_NUM_THREADS": "1"
+  }
 }

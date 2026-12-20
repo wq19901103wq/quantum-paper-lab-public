@@ -10,10 +10,11 @@ import numpy as np
 ROOT = Path(__file__).resolve().parents[1]
 BASE = ROOT / "results/verstraete-four-qubit-slocc-20261220"
 
-T_MAT = np.array([[1.0, 1.0, 1.0, 1.0],
-                  [1.0, 1j, -1j, -1.0],
-                  [1.0, -1.0, -1.0, 1.0],
-                  [1.0, -1j, 1j, -1.0]], dtype=complex) / math.sqrt(2.0)
+# Eq. (1): unitary change to the magic basis.
+T_MAT = np.array([[1, 0, 0, 1],
+                  [0, 1j, 1j, 0],
+                  [0, -1, 1, 0],
+                  [1j, 0, 0, -1j]]) / math.sqrt(2)
 I2 = np.eye(2)
 SX = np.array([[0, 1], [1, 0]], dtype=complex)
 SY = np.array([[0, -1j], [1j, 0]], dtype=complex)
@@ -87,36 +88,59 @@ def reduced_2qubit(psi, keep=(0, 1)):
 
 
 def three_tangle_pure(psi3):
-    """CKW 3-tangle tau_3 = 2*|lambda_1 lambda_2| where lambda_i are invariants of the 2x4 tensor (pure 3-qubit)."""
+    """CKW 3-tangle: four times the modulus of Cayley's hyperdeterminant."""
     psi3 = psi3 / np.linalg.norm(psi3)
-    a = psi3.reshape(2, 4)
-    # For a 2x4 tensor, define matrix Z_{ij} = sum_k eps_{j k} a_{0 k} a_{1 i}? Use exact formula via hyperdeterminant of 2x2x2:
-    # tau_3 = |a0^2 a7^2 + a1^2 a6^2 + a2^2 a5^2 + a3^2 a4^2 - 2(a0 a1 a6 a7 + a0 a2 a5 a7 + a0 a3 a4 a7 + a1 a2 a5 a6 + a1 a3 a4 a6 + a2 a3 a4 a5) + 4(a0 a3 a5 a6 + a1 a2 a4 a7)|
     x = psi3
     tangle = (x[0] ** 2 * x[7] ** 2 + x[1] ** 2 * x[6] ** 2 + x[2] ** 2 * x[5] ** 2 + x[3] ** 2 * x[4] ** 2
               - 2.0 * (x[0] * x[1] * x[6] * x[7] + x[0] * x[2] * x[5] * x[7] + x[0] * x[3] * x[4] * x[7]
                        + x[1] * x[2] * x[5] * x[6] + x[1] * x[3] * x[4] * x[6] + x[2] * x[3] * x[4] * x[5])
               + 4.0 * (x[0] * x[3] * x[5] * x[6] + x[1] * x[2] * x[4] * x[7]))
-    return float(abs(tangle))
+    return float(4 * abs(tangle))
 
 
 def run(output, plot=False):
     output.parent.mkdir(parents=True, exist_ok=True)
     rows = []
 
-    # 1. Check the 9 families' spectra and determinism of SLOCC invariants
-    fams = canonical_families(0.8, 0.6, 0.4, 0.3)
+    a, b, c, d = 0.8, 0.6, 0.4, 0.3
+    fams = canonical_families(a, b, c, d)
+    # Theorem 2 labels give the four eigenvalues up to sign before normalization.
+    expected_roots = {
+        "G_abcd": (a, b, c, d),
+        "L_abc2": (a, b, c, c),
+        "L_a2b2": (a, a, b, b),
+        "L_ab3": (a, a, a, b),
+        "L_a4": (a, a, a, a),
+        "L_a2_03+1": (a, a, 0, 0),
+        "L_05+3": (0, 0, 0, 0),
+        "L_07+1": (0, 0, 0, 0),
+        "L_03+1_03+1": (0, 0, 0, 0),
+    }
     fam_rows = []
     for name, v in fams.items():
-        eigs, mags, R = slocc_spectrum(v)
-        fam_rows.append(dict(family=name, n_nonzero_eigs=int(np.sum(mags > 1e-6)), max_eig=float(np.max(mags)),
-                             min_eig=float(np.min(mags))))
-        rows.append(dict(section="families", name=name, val1=float(np.max(mags)), val2=float(np.min(mags)), val3=float(m_alpha(eigs, 2))))
+        _, mags, R = slocc_spectrum(v)
+        expected = np.asarray(expected_roots[name]) / np.linalg.norm(v)
+        # Four power sums determine the characteristic polynomial of R R^T.
+        # They avoid the eigenvalue splitting of defective Jordan blocks.
+        squared = R @ R.T
+        moments = np.array([np.trace(np.linalg.matrix_power(squared, k)) for k in range(1, 5)])
+        target = np.array([np.sum(expected ** (2*k)) for k in range(1, 5)])
+        err = float(np.max(np.abs(moments - target)))
+        raw_error = float(np.max(np.abs(mags - np.sort(np.repeat(np.abs(expected), 2)))))
+        fam_rows.append(dict(family=name, n_nonzero_eigs=int(np.sum(mags > 1e-6)),
+                             max_eig=float(mags[-1]), min_eig=float(mags[0]),
+                             expected_roots_up_to_sign=expected.tolist(),
+                             max_power_sum_error=err, power_sums_match=err <= 1e-10,
+                             raw_magnitude_max_error=raw_error,
+                             M2=float(abs(moments[0]))))
+        rows.append(dict(section="families", name=name, val1=float(mags[-1]),
+                         val2=float(mags[0]), val3=float(abs(moments[0]))))
 
     # 2. Specific examples from the paper
     w4 = sum(basis_vec(s) for s in ("0001", "0010", "0100", "1000")) / 2.0
-    w_eigs, _, _ = slocc_spectrum(w4)
-    w_nonzero = int(np.sum(np.abs(w_eigs) > 1e-8))
+    _, w_mags, w_R = slocc_spectrum(w4)
+    w_nilpotence_error = float(np.max(np.abs(np.linalg.matrix_power(w_R @ w_R.T, 4))))
+    w_nonzero = 0 if w_nilpotence_error <= 1e-10 else int(np.sum(w_mags > 1e-8))
     w_conc = wootters_concurrence(reduced_2qubit(w4, (0, 1)))
 
     # GHZ on qubits 0,1,2 + sep on 3: |0000> + |1110> -> trace out 0 gives |00><00| + |11><11| (tau=0); 3-tangle of (0,1,2) is 1
@@ -137,7 +161,6 @@ def run(output, plot=False):
     filters = [np.eye(2, dtype=complex) for _ in range(4)]
     for _ in range(200):
         for q in range(4):
-            keep = (q,)
             t_full = t.reshape(2, 2, 2, 2)
             others = [i for i in range(4) if i != q]
             t_perm = t_full.transpose([q] + others).reshape(2, 8)
@@ -147,11 +170,10 @@ def run(output, plot=False):
             det_f = max(1e-30, abs(np.linalg.det(filt)))
             filt_sl = filt / math.sqrt(det_f)
             filters[q] = filt_sl @ filters[q]
-            t = np.einsum("ab,b...->a...", filt_sl, t_perm).reshape(16)
+            order = [q] + others
+            t = (filt_sl @ t_perm).reshape(2, 2, 2, 2).transpose(np.argsort(order)).reshape(16)
             t /= np.linalg.norm(t)
     eigs_after, _, _ = slocc_spectrum(t)
-    max_local_err = max(float(np.max(np.abs(reduced_2qubit(t, (q,))[:2, :2] - 0.5 * np.eye(2)))) for q in range(4))
-    # Check reduced 2-qubit density matrix directly via partial trace
     max_rho_err = 0.0
     tf = t.reshape(2, 2, 2, 2)
     for q in range(4):
@@ -162,12 +184,6 @@ def run(output, plot=False):
     m2_before, m2_after = m_alpha(eigs_before, 2.0), m_alpha(eigs_after, 2.0)
     m1_before, m1_after = m_alpha(eigs_before, 1.0), m_alpha(eigs_after, 1.0)
     m4_before, m4_after = m_alpha(eigs_before, 4.0), m_alpha(eigs_after, 4.0)
-    # 3-tangle of 3-qubit reduction after optimal filter should vanish (paper p. 4)
-    tau_after = [three_tangle_pure(np.einsum("ijkl,m->ijkl", tf, np.array([1.0]))[:, :, :, 0]) if False else 0.0]
-    # Trace out qubit 3 of t and compute 3-tangle of the 3-qubit pure state? Tracing out qubit 3 leaves a mixed state;
-    # instead take a 3-qubit slice (qubit 3 = 0): the pure 3-qubit state from the 8x2 sqrt matrix has zero 3-tangle (paper).
-    # We verify the paper's explicit statement on W4/L07+1: after filtering to G_abcd, M_2 = 1 and local rho = I/2.
-
     # Verify unitary invariance of the 3-tangle on a generic 3-qubit state
     rng_s = np.random.default_rng(77)
     g3 = rng_s.normal(size=8) + 1j * rng_s.normal(size=8)
@@ -181,17 +197,37 @@ def run(output, plot=False):
     U3 = np.kron(np.kron(ops[0], ops[1]), ops[2])
     tau_after = three_tangle_pure(U3 @ g3)
     slocc_ok = abs(tau_before - tau_after) < 1e-10
-    passed = (len(fams) == 9 and w_nonzero == 2 and max_rho_err < 1e-8 and slocc_ok)
+    product_filter = np.kron(np.kron(filters[0], filters[1]), np.kron(filters[2], filters[3]))
+    unnormalized = product_filter @ psi
+    filter_error = float(np.max(np.abs(t - unnormalized / np.linalg.norm(unnormalized))))
+    # Undo the output normalization before comparing the SL(2,C) invariants.
+    _, _, R_before = slocc_spectrum(psi)
+    _, _, R_after = slocc_spectrum(t)
+    A = R_before @ R_before.T
+    B = (R_after @ R_after.T) * np.linalg.norm(unnormalized)**2
+    filter_spectrum_error = float(max(abs(np.trace(np.linalg.matrix_power(A, k))
+                                          - np.trace(np.linalg.matrix_power(B, k)))
+                                      for k in range(1, 5)))
     metrics = dict(
-        paper_reproduced=bool(passed),
+        paper_reproduced=False,
+        local_checks=dict(family_power_sums=all(r["power_sums_match"] for r in fam_rows),
+                          ghz_tangle=abs(ghz012_tau - 1) <= 1e-10,
+                          representative_concurrences=max(abs(w_conc - 0.5), abs(la4_conc14 - 2/3)) <= 1e-10,
+                          filter_marginals=max_rho_err < 1e-8,
+                          filter_power_sums=filter_spectrum_error <= 1e-10,
+                          three_tangle_unitary_invariance=slocc_ok),
+        pending=["Jordan blocks and representative orbit equivalence",
+                 "Full entanglement monotone comparison and mixed-reduction three-tangle"],
         families=fam_rows,
-        w4_state=dict(nonzero_slocc_eigs=w_nonzero, reduced_2qubit_concurrence=w_conc, paper_concurrence=0.5),
+        w4_state=dict(nonzero_slocc_eigs=w_nonzero, nilpotence_error=w_nilpotence_error, reduced_2qubit_concurrence=w_conc, paper_concurrence=0.5),
         ghz012_tangle=ghz012_tau,
         la4_a0_reduced_conc14=la4_conc14,
-        generic_slocc_filter=dict(max_rho_I2_err=max_rho_err, M2_before=m2_before, M2_after=m2_after,
+        generic_slocc_filter=dict(max_rho_I2_err=max_rho_err, filter_application_error=filter_error,
+                                  max_filter_power_sum_error=filter_spectrum_error,
+                                  three_tangle_before=tau_before, three_tangle_after=tau_after, M2_before=m2_before, M2_after=m2_after,
                                   M1_before=m1_before, M1_after=m1_after,
                                   M4_before=m4_before, M4_after=m4_after, three_tangle_unitary_invariant=slocc_ok),
-        note="Four-qubit W state has 2 nonzero SLOCC eigenvalues (family L_ab3 with a=b=0). Optimal alternating SL(2,C) filter makes all 1-qubit reduced density matrices I/2 to <1e-8 and increases M_1 and M_4.",
+        note="Family power sums compare characteristic polynomials. Raw eigensolver magnitudes retain numerical splitting at defective roots.",
     )
     output.write_text(json.dumps(metrics, ensure_ascii=False, indent=2))
     with output.with_name("comparison.csv").open("w", newline="") as f:
@@ -204,13 +240,12 @@ def run(output, plot=False):
         import matplotlib.pyplot as plt
         fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(10.5, 4.0))
         names = [r["family"] for r in fam_rows]
-        vals = [m_alpha(slocc_spectrum(v)[0], 2.0) for v in fams.values()]
+        vals = [r["M2"] for r in fam_rows]
         ax1.bar(range(len(names)), vals, color="#1f77b4")
         ax1.set_xticks(range(len(names)))
         ax1.set_xticklabels([n.replace("_", "\n") for n in names], fontsize=6.5)
-        ax1.set(ylabel="M_2 = |sum a_i^2|", title="Verstraete Theorem 2: 9 SLOCC families")
+        ax1.set(ylabel="M_2 = |sum a_i^2|", title="Local check: M₂ for nine canonical states")
         # Show before/after local spectra for the filtered generic state
-        t0 = np.linspace(0, 1, 100)
         ax2.plot([0, 1], [m2_before, m2_after], "o-", label="M_2")
         ax2.plot([0, 1], [m1_before, m1_after], "s--", label="M_1")
         ax2.plot([0, 1], [m4_before, m4_after], "^-", label="M_4")

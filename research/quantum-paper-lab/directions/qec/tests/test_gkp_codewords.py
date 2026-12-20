@@ -24,6 +24,13 @@ class GKPCodewords(unittest.TestCase):
             even += quad(lambda q: float(gkp.codeword_raw(q, 0.25, 0.25)) ** 2 * inv_norm2, c - alpha / 2, c + alpha / 2)[0]
         self.assertAlmostEqual(even + gkp.intrinsic_error_prob(0.25, 0.25), 1.0, places=12)
 
+    def test_plus_state_contains_odd_peaks(self):
+        import numpy as np
+        q = np.array([0., math.sqrt(math.pi), 2*math.sqrt(math.pi)])
+        peaks = gkp.p_plus(q, .25, .25)
+        np.testing.assert_allclose(peaks, np.exp(-(.25*q)**2)/math.sqrt(math.pi), atol=1e-5, rtol=0)
+        self.assertTrue(gkp.wigner_lattice_check()["marginal_ok"])
+
     def test_qudit_and_wigner(self):
         q = gkp.check_qudit_code()
         self.assertTrue(q["stabilizer_fixed"] and q["logical_algebra"] and q["nine_error_subspaces_span_d"])

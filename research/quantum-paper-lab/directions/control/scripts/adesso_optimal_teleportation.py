@@ -78,9 +78,9 @@ def entropy_f(x):
     """f(x) = (1+x)^2/(4x) log[(1+x)^2/(4x)] - (1-x)^2/(4x) log[(1-x)^2/(4x)]."""
     if x <= 0.0:
         return 0.0
-    if abs(x - 1.0) < 1e-12:
-        return 1.0
-    return ((1.0 + x) ** 2 / (4.0 * x)) * math.log((1.0 + x) ** 2 / (4.0 * x)) - ((1.0 - x) ** 2 / (4.0 * x)) * math.log((1.0 - x) ** 2 / (4.0 * x))
+    u = (1.0 + x) ** 2 / (4.0 * x)
+    v = (1.0 - x) ** 2 / (4.0 * x)
+    return u * math.log(u) - (v * math.log(v) if v else 0.0)
 
 
 def entanglement_of_formation_symmetric(eta):
@@ -208,11 +208,19 @@ def run(output, source=None, plot=False):
     eq_min_n30 = float(np.min(fidelity_equal_squeezers(30, np.linspace(0.0, 5.0, 5000))))
     eq_opt_gap = float(np.min(fidelity_opt(3, r_grid) - fidelity_equal_squeezers(3, r_grid)))
 
-    passed = (all(s["max_abs"] < 0.0035 for s in curve_stats)
+    main_curves_ok = all(s["max_abs"] < 0.0035 for s in curve_stats if s["panel"] == "main")
+    inset_optimal_ok = next(s["max_abs"] < 0.0035 for s in curve_stats if s["panel"] == "inset_opt")
+    # The EPS extraction contains only one of the inset's two non-optimal resources.
+    # Keep the local comparisons visible, but do not claim the complete figure.
+    inset_nonoptimal_complete = False
+    passed = (main_curves_ok and inset_optimal_ok and inset_nonoptimal_complete
               and d_err_2 < 1e-7 and gn_err < 1e-7 and fid_identity_err < 1e-12
               and ef_err < 1e-12 and opt_min_n3 > 0.5 and eq_min_n30 < 0.5)
     metrics = dict(
         paper_reproduced=bool(passed),
+        main_curves_reproduced=bool(main_curves_ok),
+        inset_optimal_reproduced=bool(inset_optimal_ok),
+        inset_nonoptimal_resources_compared=inset_nonoptimal_complete,
         curve_stats=curve_stats,
         optimization_checks=dict(d_opt_2_err=float(d_err_2), g_opt_n_err=float(gn_err),
                                  eta_2_reduction_err=float(fid_identity_err)),

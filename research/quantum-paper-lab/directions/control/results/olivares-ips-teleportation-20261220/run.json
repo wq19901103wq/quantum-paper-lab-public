@@ -4,17 +4,17 @@
     "direction": "control",
     "environment": ".venv",
     "script": "scripts/olivares_ips_teleportation.py",
-    "scope": "复算 IPS 条件概率、数差压缩、式 (22) 相干态平均传态保真度、式 (21) Fock 双重级数、图 4 保真度曲线与图 5 改进阈值 $x_{\\rm th}$ 及 $2/3$ 安全窗口。"
+    "scope": "IPS 光子数级数、闭式和阈值"
   },
   "date": "2026-12-20",
   "status": "passed",
   "status_scope": "execution",
   "exit_code": 0,
   "paper_id": "doi:10.1103/PhysRevA.67.032314",
-  "paper_reproduced": true,
-  "scope": "复算 IPS 条件概率、数差压缩、式 (22) 相干态平均传态保真度、式 (21) Fock 双重级数、图 4 保真度曲线与图 5 改进阈值 $x_{\\rm th}$ 及 $2/3$ 安全窗口。",
-  "result": "完整复现。式 (21) Fock 级数与式 (22) 闭式最大差 <1e-8（x<=0.5 时 <1e-11）；tau_eff=0.5 时全程低于 TWB；tau_eff=0.8/0.9 时改进阈值 x_th=0.566992/0.708055，2/3 安全窗口 x_{2/3}=0.242679/0.207558 均非空且满足 x_th>1/3。",
-  "limitations": "仅理想纯态初始 TWB 与相干态输入（与原文一致）；Fock 级数在 n_max=22 截断，大 x 处采用闭式解。",
+  "paper_reproduced": false,
+  "scope": "IPS 光子数级数、闭式和阈值",
+  "result": "截断到 48 阶，式 (21) 与 (22) 误差不超过 3.6×10⁻¹⁵。图 5 的阈值次序通过，缺失交点用空值表示。",
+  "limitations": "图 4 仍缺原曲线的逐点比较。",
   "python": "3.11.15",
   "dependencies": "NumPy 1.26.4, SciPy 1.12.0, Matplotlib 3.7.2.",
   "command": [
@@ -38,12 +38,18 @@
   ],
   "reproduction_guide": "OLIVARES_IPS_TELEPORTATION_COMPARISON.md",
   "sha256": {
-    "scripts/olivares_ips_teleportation.py": "7a7e06e63b0fd49e5104bac3d7d70b3ab9a73c7ff7c20975bd97059494f96290",
-    "tests/test_olivares_ips_teleportation.py": "f3b6eba93fe1c53e8364dfe47cc1fd27a15cd68f88a87b8b61142ac2383e8f39",
+    "scripts/olivares_ips_teleportation.py": "1f590762d3b141c4acc346571c6ce54d63f4742db276a33a9bdfd634714c5fde",
+    "tests/test_olivares_ips_teleportation.py": "43105b1c6ab460a8b5b4128ca865c7cd0e8c363bcc9e0e749bbe416b013876e2",
     "results/olivares-ips-teleportation-20261220/protocol.md": "91edc68b4016b8e487aa0eb758974928f02e4f8467cbeddfa309b4a2aa7f9f46",
-    "results/olivares-ips-teleportation-20261220/metrics.json": "bed9b77c7d9e90bc7d3ce845d84f68ed52bba0e3f8ff305ca4a46a88b3a7815c",
+    "results/olivares-ips-teleportation-20261220/metrics.json": "2243351509e5c101ba4a02a96dac13340b8998adf4fe74f6408c171ec52327d1",
     "results/olivares-ips-teleportation-20261220/comparison.csv": "34ddfdf0196950a18758bee105664187512757526181db5a60266f311a8631ab",
     "results/olivares-ips-teleportation-20261220/comparison.png": "ca28f7448a4a9bf0d0e0548d4d37b1176551d9141b3114e335c6be831253c8e1"
   },
-  "result_kind": "simulation"
+  "result_kind": "simulation",
+  "environment_variables": {
+    "OMP_NUM_THREADS": "1",
+    "OPENBLAS_NUM_THREADS": "1",
+    "VECLIB_MAXIMUM_THREADS": "1",
+    "MKL_NUM_THREADS": "1"
+  }
 }

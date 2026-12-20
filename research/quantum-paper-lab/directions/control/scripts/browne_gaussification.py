@@ -113,7 +113,8 @@ def run(output, plot=False):
     passed = (ratio_ok and lam05_p3 > 0.5 and lam05_f3 > 0.99
               and all(v < 1e-4 for v in curves.values()) and odd_vanish < 1e-14 and q_diff < 5e-5)
     metrics = dict(
-        paper_reproduced=bool(passed),
+        paper_reproduced=False,
+        local_checks_passed=bool(passed),
         schmidt_iterations=rows,
         convergence_err_after_8_steps=curves,
         lambda0_5_step3_success_prob=lam05_p3,

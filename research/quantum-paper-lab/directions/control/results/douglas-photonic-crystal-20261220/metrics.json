@@ -1,5 +1,47 @@
 {
-  "paper_reproduced": true,
+  "paper_reproduced": false,
+  "incomplete_targets": [
+    "Fig. 3(b) four-detuning single-band curves",
+    "Fig. 3(b) FDTD comparison"
+  ],
+  "momentum_space_pole_passed": true,
+  "momentum_space_pole_checks": [
+    {
+      "section": "pole_check",
+      "Delta_beta": -5.0,
+      "delta_cubic": 0.15077024315754103,
+      "delta_integral": 0.1507702431575411,
+      "rel_diff": 3.681837348584348e-16
+    },
+    {
+      "section": "pole_check",
+      "Delta_beta": -1.0,
+      "delta_cubic": 1.0,
+      "delta_integral": 1.0000000000000013,
+      "rel_diff": 1.3322676295501878e-15
+    },
+    {
+      "section": "pole_check",
+      "Delta_beta": 1.0,
+      "delta_cubic": 2.314596212276752,
+      "delta_integral": 2.314596212276752,
+      "rel_diff": 0.0
+    },
+    {
+      "section": "pole_check",
+      "Delta_beta": 5.0,
+      "delta_cubic": 5.828427124746239,
+      "delta_integral": 5.8284271247461925,
+      "rel_diff": 7.924140910729386e-15
+    },
+    {
+      "section": "pole_check",
+      "Delta_beta": 10.0,
+      "delta_cubic": 10.613892947506113,
+      "delta_integral": 10.613892947506113,
+      "rel_diff": 0.0
+    }
+  ],
   "fig2_asymptotics": {
     "at_minus_10": {
       "Delta_beta": -10.0,
@@ -29,7 +71,7 @@
       "P_p": 0.014170031987461584
     }
   },
-  "momentum_space_pole_max_rel_diff": 0.0070580463399402635,
+  "momentum_space_pole_max_rel_diff": 7.924140910729386e-15,
   "cooperativity_scaling": [
     {
       "L_over_lambda": 1.0,
@@ -784,5 +826,5 @@
       "P_p": 0.014170031987461584
     }
   ],
-  "note": "Continuum momentum-space integral over quadratic band dispersion confirms (delta-Delta)*sqrt(delta)=2*beta^(3/2) to <0.1%; Jaynes-Cummings mapping gives P_e=cos^2(theta) and L~1/sqrt(delta)."
+  "note": "Pole quadrature uses the infinite quadratic-band continuum. Cooperativity and exchange estimates use the local cavity model."
 }

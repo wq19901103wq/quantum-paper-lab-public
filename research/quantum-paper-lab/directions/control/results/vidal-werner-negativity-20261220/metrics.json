@@ -2,7 +2,7 @@
   "paper_reproduced": true,
   "pure_state_max_diff": 9.992007221626409e-16,
   "pure_EN_ge_vonNeumann": true,
-  "isotropic_max_diff": 1.1838038300324355e-16,
+  "isotropic_max_diff": 6.661338147750939e-16,
   "isotropic_ppt_equals_separable": true,
   "teleportation_bounds_ok": true,
   "isotropic_samples": [
@@ -168,21 +168,58 @@
       "chan_bound": 1.0
     }
   ],
+  "gaussian_pt_spectrum_ok": true,
   "gaussian_samples": [
     {
       "r": 0.2,
-      "pt_min_nu": 0.5084413427751893,
-      "E_N_gauss": 0.0
+      "transmissivity": 0.7,
+      "pt_min_nu": 0.38461201611247336,
+      "E_N_gauss": 0.37852425858741845,
+      "pt_spectrum": [
+        0.38461201611247336,
+        0.672138644174444
+      ],
+      "pt_spectrum_expected": [
+        0.38461201611247375,
+        0.6721386441744446
+      ],
+      "E_N_expected": 0.37852425858741695,
+      "pt_spectrum_max_diff": 5.551115123125783e-16,
+      "E_N_abs_diff": 1.4988010832439613e-15
     },
     {
       "r": 0.6,
-      "pt_min_nu": 0.578894493469284,
-      "E_N_gauss": 0.0
+      "transmissivity": 0.7,
+      "pt_min_nu": 0.25541797416927065,
+      "E_N_gauss": 0.9690680415286442,
+      "pt_spectrum": [
+        0.25541797416927065,
+        1.3120409229577907
+      ],
+      "pt_spectrum_expected": [
+        0.25541797416927076,
+        1.3120409229577916
+      ],
+      "E_N_expected": 0.9690680415286437,
+      "pt_spectrum_max_diff": 8.881784197001252e-16,
+      "E_N_abs_diff": 5.551115123125783e-16
     },
     {
       "r": 1.0,
-      "pt_min_nu": 0.7348677075254978,
-      "E_N_gauss": 0.0
+      "transmissivity": 0.7,
+      "pt_min_nu": 0.1973673491328141,
+      "E_N_gauss": 1.3410447532202625,
+      "pt_spectrum": [
+        0.1973673491328141,
+        2.736169634625726
+      ],
+      "pt_spectrum_expected": [
+        0.19736734913281445,
+        2.7361696346257274
+      ],
+      "E_N_expected": 1.3410447532202598,
+      "pt_spectrum_max_diff": 1.3322676295501878e-15,
+      "E_N_abs_diff": 2.6645352591003757e-15
     }
   ],
   "note": "Negativity N = (||rho^{T_A}||_1 - 1)/2; log-negativity E_N in bits (log2)."

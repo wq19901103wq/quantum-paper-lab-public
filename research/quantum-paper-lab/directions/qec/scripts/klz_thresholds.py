@@ -107,8 +107,8 @@ def check_conjugation():
         # Compare up to a global phase; record the relative phase if any.
         idx = np.unravel_index(np.argmax(np.abs(rhs)), rhs.shape)
         phase = lhs[idx]/rhs[idx] if abs(rhs[idx]) > 1e-12 else 1.0
-        exact = bool(np.allclose(lhs, rhs, atol=1e-12))
-        up_to_phase = bool(abs(phase) > 0 and np.allclose(lhs, phase*rhs, atol=1e-12))
+        exact = bool(np.allclose(lhs, rhs, rtol=0, atol=1e-12))
+        up_to_phase = bool(abs(abs(phase) - 1) <= 1e-12 and np.allclose(lhs, phase*rhs, rtol=0, atol=1e-12))
         out.append(dict(identity=name, exact=exact, up_to_phase=up_to_phase,
                         relative_phase=[float(phase.real), float(phase.imag)]))
     return out
@@ -135,12 +135,8 @@ def run(output):
     # Overhead check: fp=1e-3, n=1e6, q=1e-6 -> n*(fp)^(2^h) < q requires 2^h > 4, so h=3.
     h_ex = min_levels(1e6, 1e-6, 1e-3)
     ov_ex = overhead_bound(1e6, 1e-6, 1e-3)
-    scalar_rows = macro_rows + th_rows + [
-        dict(name="overhead_example_h", computed=h_ex, paper=3, rounded_2sig=h_ex,
-             delta=h_ex-3, passed=(h_ex == 3)),
-        dict(name="overhead_bound_value", computed=round(ov_ex, 6), paper=round(ov_ex, 6),
-             rounded_2sig=round(ov_ex, 6), delta=0.0, passed=True),
-    ]
+    # The overhead example is local and has no paper ordinate.
+    scalar_rows = macro_rows + th_rows
     write_table(output.with_name("comparison.csv"), scalar_rows)
     conj = check_conjugation()
     result = dict(
@@ -150,7 +146,8 @@ def run(output):
         threshold_match=all(r["passed"] for r in th_rows),
         overhead_example=dict(h=h_ex, bound=ov_ex),
         conjugation_table=conj,
-        paper_reproduced=all(r["passed"] for r in macro_rows) and all(r["passed"] for r in th_rows),
+        paper_reproduced=all(r["passed"] for r in macro_rows) and all(r["passed"] for r in th_rows)
+                         and len(conj) == 9 and all(r["up_to_phase"] for r in conj),
     )
     output.write_text(json.dumps(result, indent=2, allow_nan=False)+"\n")
     return result

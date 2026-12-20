@@ -19,7 +19,7 @@ class MacchiavelloQPAConvergence(unittest.TestCase):
     def test_replay(self):
         with tempfile.TemporaryDirectory() as tmp:
             res = mq.run(Path(tmp) / "metrics.json")
-            self.assertTrue(res["paper_reproduced"])
+            self.assertFalse(res["paper_reproduced"])
             self.assertLess(res["qpa_map_vs_exact_max_diff"], 1e-13)
             self.assertAlmostEqual(res["cubic_root_y0"], 0.2051227438, places=8)
 

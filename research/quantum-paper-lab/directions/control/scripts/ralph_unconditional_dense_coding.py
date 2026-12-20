@@ -127,8 +127,8 @@ def run(output, plot=False):
         abs(cross_cc - 0.478) < 0.0005
         and abs(cross_csh - 1.0) < 1e-12
         and abs(cross_cfock - 1.88) < 0.005
-        and abs(v_s_5 - 0.48) < 0.01
-        and abs(v_f_5 - 0.33) < 0.01
+        and abs(v_s_5 - 0.48) <= 0.005
+        and abs(v_f_5 - 0.33) <= 0.005
         and abs(v_asymp_s - 0.5) < 2e-4
         and abs(v_asymp_f - 1.0 / math.e) < 1e-4
         and abs(eta_min_s - 2.0 / 3.0) < 2e-4

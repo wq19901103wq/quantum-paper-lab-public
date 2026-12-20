@@ -4,19 +4,19 @@
     "direction": "qec",
     "environment": ".venv",
     "script": "scripts/klz_thresholds.py",
-    "scope": "从线路位置计数重算 KLZ 的 17 个最小故障集宏、四类阈值、渐近开销界及表 2 的 9 条共轭恒等式。"
+    "scope": "级联门计数、阈值和表 2 矩阵乘积"
   },
-  "date": "2026-12-19",
+  "date": "2026-12-20",
   "status": "passed",
   "status_scope": "execution",
   "exit_code": 0,
   "paper_id": "doi:10.1098/rspa.1998.0166",
-  "paper_reproduced": true,
-  "scope": "从线路位置计数重算 KLZ 的 17 个最小故障集宏、四类阈值、渐近开销界及表 2 的 9 条共轭恒等式。",
-  "result": "17/17 宏精确一致；四类阈值精确值为 2.96564, 1.34551, 2.17248, 0.85731e-6，按原文两位有效数字 4/4 吻合。",
-  "limitations": "表 2 中 NSi 与 (S⊗I)N2 两条恒等式与矩阵表示相差负号（印刷符号笔误），如实保留；原文无数值仿真曲线。",
+  "paper_reproduced": false,
+  "scope": "级联门计数、阈值和表 2 矩阵乘积",
+  "result": "17 个计数和 4 个阈值均按显示精度吻合。表 2 严格相等 7/9，允许单位模相位后 8/9。",
+  "limitations": "按表 1 的矩阵，NSi 与 −i SiN 仍不等价，另一条只差负号。开销示例由本地参数算出，4¹⁰=1048576，2³⁰=1073741824。",
   "python": "3.11.15",
-  "dependencies": "NumPy 1.26.4, SciPy 1.12.0, Matplotlib 3.7.2.",
+  "dependencies": "NumPy 1.26.4, SciPy 1.12.0, Matplotlib 3.9.4.",
   "command": [
     ".venv/bin/python",
     "-B",
@@ -38,15 +38,21 @@
   ],
   "reproduction_guide": "KLZ_THRESHOLDS_COMPARISON.md",
   "sha256": {
-    "scripts/klz_thresholds.py": "858c391f2c02e9a822b762fe7ee27b1dbb1b9df94384a30def7d66fee9017cbd",
-    "tests/test_klz_thresholds.py": "a1d0fcb782d507913e9a06781b097149de3d5a39e7bddbcf4bbd1b20d8c1b2fc",
+    "scripts/klz_thresholds.py": "edcd209f8a0c85f817a622f12f01031afb9d8c29c7fe226b5584c3e6d56ea775",
+    "tests/test_klz_thresholds.py": "2593455a06ebc39c497919047d4ee2c52410598fb87e5ed4b2f4dafa9d374261",
     "results/klz-thresholds-20261219/protocol.md": "1e8598dc1116d896494f3a55bb6b462824a412dc18ae2497e833f478be00df8c",
-    "results/klz-thresholds-20261219/metrics.json": "d8c341c9c9cddd758673fa2758c229e6a29f97ed4c40ae29cc5bae8356909030",
-    "results/klz-thresholds-20261219/comparison.csv": "ee602a35ba70efce61d84a76835088fa20d4646de013c89e46af12d5176d7c48",
+    "results/klz-thresholds-20261219/metrics.json": "c3c9aeb92a70c0f84d47f8ef839be9ad94210a38cabde38541b97b923ce40c8e",
+    "results/klz-thresholds-20261219/comparison.csv": "d15db8a4098ba63459af6175a74987267e0d08d537c87e5ea32d1d46ae0fdf49",
     "results/klz-thresholds-20261219/comparison.png": "516518e0b7dbef7b9e1ec3d55447b7d0d77e40a00544583c5018b2f948a45412"
   },
   "result_kind": "simulation",
   "sources_sha256": {
     "9702058.tar.gz": "2cce137964d05b901e77f2a24f37ef5df095cf004b66f5064de6864704b3ed1c"
+  },
+  "environment_variables": {
+    "OMP_NUM_THREADS": "1",
+    "OPENBLAS_NUM_THREADS": "1",
+    "VECLIB_MAXIMUM_THREADS": "1",
+    "MKL_NUM_THREADS": "1"
   }
 }

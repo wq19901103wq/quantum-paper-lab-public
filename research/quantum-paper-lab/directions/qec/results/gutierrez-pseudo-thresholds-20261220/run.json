@@ -4,19 +4,19 @@
     "direction": "qec",
     "environment": ".venv",
     "script": "scripts/gutierrez_pseudo_thresholds.py",
-    "scope": "复算 Errors and pseudo-thresholds for incoherent and coherent noise 的解析模型、数值仿真与主图/主表定量结果。判据见 directions/qec/results/gutierrez-pseudo-thresholds-20261220/protocol.md。"
+    "scope": "物理噪声信道与 Steane 码逻辑误差"
   },
   "date": "2026-12-20",
   "status": "passed",
   "status_scope": "execution",
   "exit_code": 0,
   "paper_id": "arxiv:1605.03604",
-  "paper_reproduced": true,
-  "scope": "复算 Errors and pseudo-thresholds for incoherent and coherent noise 的解析模型、数值仿真与主图/主表定量结果。判据见 directions/qec/results/gutierrez-pseudo-thresholds-20261220/protocol.md。",
-  "result": "完整复现。物理层 RZC/RHC/ADC/Pol_pi8 的 chi 矩阵与误差度量误差 ≤1e-12；7 比特 Steane 码复现逻辑层 chi_0z=O(theta^3)、chi_zz=O(theta^4) 与 D_diamond~r^(3/4)；由首阶系数解析求得表 X–XIII 伪阈值，RZC 距离阈值与保真度阈值之比 5.35（原文约 5 倍）。",
-  "limitations": "逐门噪声调度在原文引文 [19] 中，绝对首阶系数随门数标度变化，已单列；伪阈值由原文首阶系数解析复算，偏差 <8%。",
+  "paper_reproduced": false,
+  "scope": "物理噪声信道与 Steane 码逻辑误差",
+  "result": "已修正 Pol π/8 和距离计算。单层数据与辅助比特旋转得到逻辑系数 3.499、10.123，表 VI 为 558、7870，相对差 99.37%、99.87%。",
+  "limitations": "超过 5%。缺逐门噪声纠错电路。表中系数推算的交点单列，独立伪阈值留空。",
   "python": "3.11.15",
-  "dependencies": "NumPy 1.26.4, SciPy 1.12.0, Matplotlib 3.7.2.",
+  "dependencies": "NumPy 1.26.4, SciPy 1.12.0, Matplotlib 3.9.4.",
   "command": [
     ".venv/bin/python",
     "-B",
@@ -38,12 +38,18 @@
   ],
   "reproduction_guide": "GUTIERREZ_PSEUDO_THRESHOLDS_COMPARISON.md",
   "sha256": {
-    "scripts/gutierrez_pseudo_thresholds.py": "d48ec36a0c56d8094091eb8f250105e763ddea3043df0b266e32a340c3c832f2",
-    "tests/test_gutierrez_pseudo_thresholds.py": "6d75f320226744b486d7aa6a21a90383519b3d6752fc20aa8f50ac8fb973018a",
+    "scripts/gutierrez_pseudo_thresholds.py": "93dfa2b84568331727772216a4744d47293a2f69289fc5290b5cb6c0dd960ae3",
+    "tests/test_gutierrez_pseudo_thresholds.py": "3ec878577924b6752c0a0c369fc9e15edf1066dcc83ddbf86518e8d1769645cf",
     "directions/qec/results/gutierrez-pseudo-thresholds-20261220/protocol.md": "5fa7b58969176a7ecad34e0a8fc9cf6444acc80b0b60791759f8e98ae9f2e818",
-    "directions/qec/results/gutierrez-pseudo-thresholds-20261220/metrics.json": "896971f71c5403ffe015157fd7795796109cd3221920cac74e73aa36498e437b",
+    "directions/qec/results/gutierrez-pseudo-thresholds-20261220/metrics.json": "61b43f687337de5f33a8aa96b212622b03c3c4d248e59261ada11a387803d2b1",
     "directions/qec/results/gutierrez-pseudo-thresholds-20261220/comparison.csv": "4d8c86362dde06d5fd67cfdcf61c476010440b443b08b0d8a21bbc06bfaed2a5",
-    "directions/qec/results/gutierrez-pseudo-thresholds-20261220/comparison.png": "e16b514e79c1adc48dab1e5e1890461f7e2c66e04ac9f78e8cdc363fe0ed0e2b"
+    "directions/qec/results/gutierrez-pseudo-thresholds-20261220/comparison.png": "fd557aac7aa579954fb54d174356e16914d393837a6faa0f05b27efdee91abc2"
   },
-  "result_kind": "simulation"
+  "result_kind": "simulation",
+  "environment_variables": {
+    "OMP_NUM_THREADS": "1",
+    "OPENBLAS_NUM_THREADS": "1",
+    "VECLIB_MAXIMUM_THREADS": "1",
+    "MKL_NUM_THREADS": "1"
+  }
 }

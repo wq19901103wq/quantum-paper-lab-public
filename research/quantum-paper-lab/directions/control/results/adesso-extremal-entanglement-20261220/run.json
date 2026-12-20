@@ -4,17 +4,17 @@
     "direction": "control",
     "environment": ".venv",
     "script": "scripts/adesso_extremal_entanglement.py",
-    "scope": "复算 Extremal entanglement and mixedness in continuous variable systems 的解析模型、数值仿真与主图/主表定量结果。判据见 directions/control/results/adesso-extremal-entanglement-20261220/protocol.md。"
+    "scope": "极值高斯态的纯度分区与对数负性"
   },
   "date": "2026-12-20",
   "status": "passed",
   "status_scope": "execution",
   "exit_code": 0,
   "paper_id": "doi:10.1103/PhysRevA.70.022318",
-  "paper_reproduced": true,
-  "scope": "复算 Extremal entanglement and mixedness in continuous variable systems 的解析模型、数值仿真与主图/主表定量结果。判据见 directions/control/results/adesso-extremal-entanglement-20261220/protocol.md。",
-  "result": "完整复现。式 (67) GLEMS 谱 (1,1/mu) 误差 ≤2.6e-15，与 Adesso 2005 交叉差 8.9e-16；表 I 与图 4 纯度分区及式 (70) 对称上限全符；式 (71) 在 Gamma*t=1.2 纠缠猝死；式 (91) 闭式差 ≤1.1e-15，平均对数负性相对误差 2.6%–4.4%。",
-  "limitations": "预印本 v3 式 (90) 的 E_N^max 印刷闭式在所测点给出负括号，E_N^max 直接由式 (62)–(64) 协方差矩阵计算；式 (91) 闭式与数值一致。",
+  "paper_reproduced": false,
+  "scope": "极值高斯态的纯度分区与对数负性",
+  "result": "GLEMS 辛谱与 (1,1/μ) 最大差 2.56×10⁻¹⁵，式 (91) 最大差 1.06×10⁻¹⁵。",
+  "limitations": "误差只检查 p=2 的三个例子。缺图 6–9 广义熵反转面、上下界及 p>2 反转。",
   "python": "3.11.15",
   "dependencies": "NumPy 1.26.4, SciPy 1.12.0, Matplotlib 3.7.2.",
   "command": [
@@ -38,12 +38,18 @@
   ],
   "reproduction_guide": "ADESSO_EXTREMAL_ENTANGLEMENT_COMPARISON.md",
   "sha256": {
-    "directions/control/scripts/adesso_extremal_entanglement.py": "af176822a6b27962d1e5f8a7f8afe0c657e8258428a0195de9c1c2afa283d614",
-    "directions/control/tests/test_adesso_extremal_entanglement.py": "83d7732e1e848cf5753ff7e2d72d53ed06a72f292c126ecc431d1af9b1faeee5",
+    "directions/control/scripts/adesso_extremal_entanglement.py": "1202a24a14b3ae5327e0cd764fcefe6ec06198c0bc54787f1da9380e1dddc509",
+    "directions/control/tests/test_adesso_extremal_entanglement.py": "36a4a5974649fe862cf6c7f5395f0e96c455ba3132ebe2a59964600cf1fe79a6",
     "directions/control/results/adesso-extremal-entanglement-20261220/protocol.md": "a9b00ae323bb724adf4c34f041f90ad0f6764e0ba116d6a5748383b2cf04c0a4",
-    "directions/control/results/adesso-extremal-entanglement-20261220/metrics.json": "e57db2f73790d7df114859dfecee0d6212ccbf64a04075b65fefe500fd4f60f1",
+    "directions/control/results/adesso-extremal-entanglement-20261220/metrics.json": "b5e8a0b0d70d186cbc2a7e821074644d37d58abb795b889a9785adf8d72d6470",
     "directions/control/results/adesso-extremal-entanglement-20261220/comparison.csv": "26fac3295291199353a828da4343694db90b26a6b07aa22680d30fd4ba23bd1d",
     "directions/control/results/adesso-extremal-entanglement-20261220/comparison.png": "3b3c2a435af15f7cc944012f4e53bbf1723b398a115c6c69313b3e24d0376c43"
   },
-  "result_kind": "simulation"
+  "result_kind": "simulation",
+  "environment_variables": {
+    "OMP_NUM_THREADS": "1",
+    "OPENBLAS_NUM_THREADS": "1",
+    "VECLIB_MAXIMUM_THREADS": "1",
+    "MKL_NUM_THREADS": "1"
+  }
 }

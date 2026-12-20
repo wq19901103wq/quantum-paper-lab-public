@@ -4,17 +4,17 @@
     "direction": "control",
     "environment": ".venv",
     "script": "scripts/cochrane_conditional_epr.py",
-    "scope": "复算相干态平均传态保真度（$\\alpha=\\gamma=1.5,g=1$）、图 9 最大相对提升与 $\\bar F>2/3$ 窗口、图 3 冯·诺依曼熵增强、图 6 相位和概率分布，以及图 7–8 数差-相位和协议在 $\\alpha=3,k=0,5$ 下的保真度排序。"
+    "scope": "条件 EPR 传态的保真度、熵及相位分布"
   },
   "date": "2026-12-20",
   "status": "passed",
   "status_scope": "execution",
   "exit_code": 0,
   "paper_id": "doi:10.1103/PhysRevA.65.062306",
-  "paper_reproduced": true,
-  "scope": "复算相干态平均传态保真度（$\\alpha=\\gamma=1.5,g=1$）、图 9 最大相对提升与 $\\bar F>2/3$ 窗口、图 3 冯·诺依曼熵增强、图 6 相位和概率分布，以及图 7–8 数差-相位和协议在 $\\alpha=3,k=0,5$ 下的保真度排序。",
-  "result": "完整复现。lambda=0.8 时标准/光子减除相干态保真度为 0.900000/0.924585（原文 0.9000/0.9246）；最大相对提升 15.28% 位于 lambda=0.372026；lambda_ps(2/3)=0.181580 形成非空量子窗口；条件资源冯·诺依曼熵全程更高；数差-相位和协议在中等压缩下条件资源优于标准资源，高压缩或大 k 时标准资源反超，与图 7-8 一致。",
-  "limitations": "仅理想无损条件资源与相干态输入（与原文一致）；平均保真度用 64x64 Gauss-Hermite 特征函数积分求值，未直接数值积分式 (16)-(17) 的含相位表达。",
+  "paper_reproduced": false,
+  "scope": "条件 EPR 传态的保真度、熵及相位分布",
+  "result": "按原文第 16 页最大化绝对差，λ=0.372026，两保真度为 0.790866、0.686013，差 0.104853，提升 15.28%。另以相对提升为目标，峰值 15.57% 出现在 λ=0.322185。",
+  "limitations": "两种最优点不能互换。图 4、5 的扫描尚未对齐。",
   "python": "3.11.15",
   "dependencies": "NumPy 1.26.4, SciPy 1.12.0, Matplotlib 3.7.2.",
   "command": [
@@ -38,12 +38,18 @@
   ],
   "reproduction_guide": "COCHRANE_CONDITIONAL_EPR_COMPARISON.md",
   "sha256": {
-    "scripts/cochrane_conditional_epr.py": "af55b26c1b23169f81385fc4451c301baed59d5ba69bfeb05565ae8e1ff56de9",
-    "tests/test_cochrane_conditional_epr.py": "c38675f9397ea22aac801fff0dea6bc59e6f1663510b8176c8ffe21f165460f1",
+    "scripts/cochrane_conditional_epr.py": "fd25605901778e394affd16e75b46ef1a3d6e4df559f0f82238469b5a04c4c39",
+    "tests/test_cochrane_conditional_epr.py": "961e23fd958e4a18c2584a113f7c33e8c194e46cef5633748cd13b61340ab0bc",
     "results/cochrane-conditional-epr-20261220/protocol.md": "20c2e240d541aea5defaf889190d9a5dd9d95e972db4e2959749fb65fec88903",
-    "results/cochrane-conditional-epr-20261220/metrics.json": "e4eaab87274db67ba11eecb867682ee04e020974931e4406f666bfa610d6046b",
+    "results/cochrane-conditional-epr-20261220/metrics.json": "43287f487255b3c0a89a9b0cb771d014d45e2997aeceee799d86a1b2ca0112a9",
     "results/cochrane-conditional-epr-20261220/comparison.csv": "1dffa21d01c658a9068e3b53e98a358d2e39a5b1060129a5eec2cf514d481020",
     "results/cochrane-conditional-epr-20261220/comparison.png": "dca4f02ec86bdd83d9b181cc44bf695cd22bf10d209ed6cff5057b555410552c"
   },
-  "result_kind": "simulation"
+  "result_kind": "simulation",
+  "environment_variables": {
+    "OMP_NUM_THREADS": "1",
+    "OPENBLAS_NUM_THREADS": "1",
+    "VECLIB_MAXIMUM_THREADS": "1",
+    "MKL_NUM_THREADS": "1"
+  }
 }

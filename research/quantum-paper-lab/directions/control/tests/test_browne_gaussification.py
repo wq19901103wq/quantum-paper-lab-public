@@ -20,7 +20,7 @@ class BrowneGaussification(unittest.TestCase):
     def test_replay(self):
         with tempfile.TemporaryDirectory() as tmp:
             res = bg.run(Path(tmp) / "metrics.json")
-            self.assertTrue(res["paper_reproduced"])
+            self.assertFalse(res["paper_reproduced"])
             self.assertGreater(res["lambda0_5_step3_success_prob"], 0.5)
 
 

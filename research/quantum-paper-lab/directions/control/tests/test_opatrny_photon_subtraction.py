@@ -28,7 +28,7 @@ class OpatrnyPhotonSubtraction(unittest.TestCase):
     def test_replay(self):
         with tempfile.TemporaryDirectory() as tmp:
             res = op.run(Path(tmp) / "metrics.json")
-            self.assertTrue(res["paper_reproduced"])
+            self.assertFalse(res["paper_reproduced"])
 
 
 if __name__ == "__main__":

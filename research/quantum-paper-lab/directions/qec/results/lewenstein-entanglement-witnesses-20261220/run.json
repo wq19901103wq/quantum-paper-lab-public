@@ -4,19 +4,19 @@
     "direction": "qec",
     "environment": ".venv",
     "script": "scripts/lewenstein_entanglement_witnesses.py",
-    "scope": "复算 Optimization of entanglement witnesses 的解析模型、数值仿真与主图/主表定量结果。判据见 directions/qec/results/lewenstein-entanglement-witnesses-20261220/protocol.md。"
+    "scope": "PPT 边沿态与引理 6 的首步见证"
   },
   "date": "2026-12-20",
   "status": "passed",
   "status_scope": "execution",
   "exit_code": 0,
   "paper_id": "doi:10.1103/PhysRevA.62.052310",
-  "paper_reproduced": true,
-  "scope": "复算 Optimization of entanglement witnesses 的解析模型、数值仿真与主图/主表定量结果。判据见 directions/qec/results/lewenstein-entanglement-witnesses-20261220/protocol.md。",
-  "result": "完整复现。式 (23) 边沿 PPTES 族 PPT 违背量 ≤1.4e-16；式 (24) tilde_rho_b^T_B=tilde_rho_b 误差 ≤2.2e-17；引理 6 的 epsilon_1=1.495e-3/8.519e-4/3.242e-4 > 0，W1 检出 tilde_rho_b，5000 组随机可分积态最小期望 0.008732、违背数 0。",
-  "limitations": "积态空间最小化采用 200 次重启交替最小化；多步投影序列 W_n 仅验证首步非可分解见证。",
+  "paper_reproduced": false,
+  "scope": "PPT 边沿态与引理 6 的首步见证",
+  "result": "按式 (24) 变换后保留复数相位，W₁ 归一到迹 1。b=0.2、0.5、0.8 时均检出目标态，每档 5000 个随机积态未见负期望，最小 0.010353。",
+  "limitations": "交替最小化只给出乘积态下确界的数值上界。后续见证优化、正映射和图 1、2 的检出与容噪边界未完成。",
   "python": "3.11.15",
-  "dependencies": "NumPy 1.26.4, SciPy 1.12.0, Matplotlib 3.7.2.",
+  "dependencies": "NumPy 1.26.4, SciPy 1.12.0, Matplotlib 3.9.4.",
   "command": [
     ".venv/bin/python",
     "-B",
@@ -38,12 +38,18 @@
   ],
   "reproduction_guide": "LEWENSTEIN_ENTANGLEMENT_WITNESSES_COMPARISON.md",
   "sha256": {
-    "directions/qec/scripts/lewenstein_entanglement_witnesses.py": "d652b74b53fe57a6e0c583b232f9797365734287d324203087a4379f75791f12",
-    "directions/qec/tests/test_lewenstein_entanglement_witnesses.py": "32c13bfd2603482e2f66a867a4ba01031b221abceeed7f389ad2854995131067",
-    "directions/qec/results/lewenstein-entanglement-witnesses-20261220/protocol.md": "43374c3bbdb82e3ba5517e565cf94e6523b2d70ca2d9c2994219b4dc28d5b00a",
-    "directions/qec/results/lewenstein-entanglement-witnesses-20261220/metrics.json": "74d663220737669e3cc598e20a8b3fc93db28d3bfd5958abf32a20dfbc8888d0",
-    "directions/qec/results/lewenstein-entanglement-witnesses-20261220/comparison.csv": "eb53930c97335dcf0e419a374d17ae255ad11b4ba63155c4b07b6ab22b82e95d",
-    "directions/qec/results/lewenstein-entanglement-witnesses-20261220/comparison.png": "0529eb8755af181ca599fb97a3aed26347e4b19ef25184ee857bdf319f607596"
+    "directions/qec/scripts/lewenstein_entanglement_witnesses.py": "61272ec57fddbc9d8b87389f453048c363e344f61e5e4226e135a0949b6151e8",
+    "directions/qec/tests/test_lewenstein_entanglement_witnesses.py": "212036563036e2d45fc511280b122d075c8514dd1c702614ce630732eaa1026f",
+    "directions/qec/results/lewenstein-entanglement-witnesses-20261220/protocol.md": "8361407beaf5bdcee75a1fe726d77700f7f43f4536e41b806a7b99641dafee68",
+    "directions/qec/results/lewenstein-entanglement-witnesses-20261220/metrics.json": "03cc43f9c90aec58fd3ed152c7daa3f1d7c2642e476352009057397a5b8cc56e",
+    "directions/qec/results/lewenstein-entanglement-witnesses-20261220/comparison.csv": "5df7e8dc9fe6d56a8299a5590340bea697c3576a256229b0794f2c3d462854b1",
+    "directions/qec/results/lewenstein-entanglement-witnesses-20261220/comparison.png": "7127d4efe15af48d86057a61a6b43ed1bf8b6d329136e2063874b18bc517ab39"
   },
-  "result_kind": "simulation"
+  "result_kind": "simulation",
+  "environment_variables": {
+    "OMP_NUM_THREADS": "1",
+    "OPENBLAS_NUM_THREADS": "1",
+    "VECLIB_MAXIMUM_THREADS": "1",
+    "MKL_NUM_THREADS": "1"
+  }
 }

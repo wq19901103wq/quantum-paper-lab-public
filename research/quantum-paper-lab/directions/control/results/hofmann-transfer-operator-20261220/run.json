@@ -4,7 +4,7 @@
     "direction": "control",
     "environment": ".venv",
     "script": "scripts/hofmann_transfer_operator.py",
-    "scope": "复算式 (7) Fock 基转移算符、式 (13) 相干态积分表示（64x64 Gauss–Hermite 积分对照）、式 (18) 八端口零差有效测量基，以及式 (10) 相干态平均保真度与测量信息（$\\beta$ 的经典 Fisher 信息）随压缩参数 $q$ 的消长。"
+    "scope": "Fock 展开、相干态求积和八端口测量"
   },
   "date": "2026-12-20",
   "status": "passed",
@@ -12,9 +12,9 @@
   "exit_code": 0,
   "paper_id": "doi:10.1103/PhysRevA.62.062304",
   "paper_reproduced": true,
-  "scope": "复算式 (7) Fock 基转移算符、式 (13) 相干态积分表示（64x64 Gauss–Hermite 积分对照）、式 (18) 八端口零差有效测量基，以及式 (10) 相干态平均保真度与测量信息（$\\beta$ 的经典 Fisher 信息）随压缩参数 $q$ 的消长。",
-  "result": "完整复现。式 (13) 相干态积分与式 (7) Fock 求和最大差 1.55e-5（截断误差量级），式 (18) 八端口基矢（除全局相位外）差 2.8e-17；q=0, 0.3, 0.5, 0.7, 0.9 时相干态平均保真度与 (1+q)/2 差 <1e-15。",
-  "limitations": "式 (13) 与式 (18) 的相干态截断 n_max=24；平均保真度经等价的特征函数 BK 积分精确求值。",
+  "scope": "Fock 展开、相干态求积和八端口测量",
+  "result": "式 (13) 原计算误差 1.55×10⁻⁵，升至 Fock 数 0–80 和 160 点求积后为 2.49×10⁻¹⁴，低于 10⁻⁹。式 (18) 最大差 1.39×10⁻¹⁶，相位模长距 1 不超过 3.34×10⁻¹⁶。平均保真度符合 (1+q)/2。",
+  "limitations": "保留原精度失败记录。增加截断和求积阶数只改善数值精度，输入、物理模型和容差保持原样。",
   "python": "3.11.15",
   "dependencies": "NumPy 1.26.4, SciPy 1.12.0, Matplotlib 3.7.2.",
   "command": [
@@ -38,12 +38,18 @@
   ],
   "reproduction_guide": "HOFMANN_TRANSFER_OPERATOR_COMPARISON.md",
   "sha256": {
-    "scripts/hofmann_transfer_operator.py": "7c7f56f2603bea536b6e0001fcb46ab9a11bd7f5d62634f878570ecf18792efa",
-    "tests/test_hofmann_transfer_operator.py": "5a6bb0fb7db0562ae1e363a6c1e0c134836bece452652d21e45f013530012ba9",
-    "results/hofmann-transfer-operator-20261220/protocol.md": "c3174c52dbd5596aa92a69c5a25421fe5952587e33ca8736d3b65f682c67c9b6",
-    "results/hofmann-transfer-operator-20261220/metrics.json": "2191ea2b4b23b9e9ec55e781e1d762dd46fc967d0d562c7c1b1c41ffcb06aaf9",
-    "results/hofmann-transfer-operator-20261220/comparison.csv": "9843bfd3242507d961886d5523d3316703ddf60a08372c956b4b84d5e2f1172f",
-    "results/hofmann-transfer-operator-20261220/comparison.png": "e364b0cccea2eed1956a59cedde0cbc974205709657e054b7094b97a75c4df6d"
+    "scripts/hofmann_transfer_operator.py": "d71004d26c823c98954644a48691d0012e5b4e259b3a409c3b495937f6269d28",
+    "tests/test_hofmann_transfer_operator.py": "8b4966add45d67ec612d3d51fbea8877640f6b2570559c8ebdcca529faed5581",
+    "results/hofmann-transfer-operator-20261220/protocol.md": "e9978dd8def811e78277788b816fb4756638366f61cc3ce066fe48a59a5ff7a5",
+    "results/hofmann-transfer-operator-20261220/metrics.json": "070c0cae9bfe0f481b3b685e8b65b5409bb17265b1e235288c2e6e8929473901",
+    "results/hofmann-transfer-operator-20261220/comparison.csv": "34b6389f678bf1a870a9064a55ec46121ba3c95513f8e5f2d6c7f55dae54a74a",
+    "results/hofmann-transfer-operator-20261220/comparison.png": "9b45a0fc8566ffc9893495e3392c1cbec83ceb5bccdbf1a21a7b9ae8087d853d"
   },
-  "result_kind": "simulation"
+  "result_kind": "simulation",
+  "environment_variables": {
+    "OMP_NUM_THREADS": "1",
+    "OPENBLAS_NUM_THREADS": "1",
+    "VECLIB_MAXIMUM_THREADS": "1",
+    "MKL_NUM_THREADS": "1"
+  }
 }

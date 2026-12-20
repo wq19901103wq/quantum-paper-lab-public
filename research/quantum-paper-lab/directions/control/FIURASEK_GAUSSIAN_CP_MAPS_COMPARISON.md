@@ -1,24 +1,28 @@
 # Fiurášek 高斯完全正映射与蒸馏：Schur 补变换、条件位移与双拷贝无增益对照
 
-**完整复现。** 2026 年 12 月 20 日计为第 41 篇完整复现。复算式 (7) 高斯 CP 映射输出协方差矩阵 $\Gamma_{\rm out}=B-C^T(A+R\Gamma_{\rm in}R)^{-1}C$（与 Wigner 精度矩阵直接积分最大差 $6.7\times10^{-16}$）、式 (8) 条件位移矢量的协方差，以及式 (11)–(13) 双拷贝最优高斯协议（本地辛变换 + 真空投影）不增加对数负性的结构。
+**部分复现**　Schur 补和直接计算最大差 6.67×10⁻¹⁶。独立副本投影前后普通最小辛值均为 0.578894，部分转置后均为 0.255418。
 
-J. Fiurášek，[Gaussian transformations and distillation of entangled Gaussian states](https://doi.org/10.1103/PhysRevLett.89.137904)，Phys. Rev. Lett. 89, 137904 (2002)。依据 [arXiv:quant-ph/0204069v1 全文](https://arxiv.org/abs/quant-ph/0204069) 中的式 (3)–(13) 与图 1–2 复算。
+旧报告混用了两种谱并引入副本间相关。该对称算例只验证这一操作，尚未覆盖一般高斯操作的优化。
 
-![Fiurášek 式 (8) 条件位移采样与双拷贝高斯协议不增纠缠](results/fiurasek-gaussian-cp-maps-20261220/comparison.png)
+## 原文和比较范围
 
-## 变换公式与无增益结构对照
+[Gaussian transformations and distillation of entangled Gaussian states](https://arxiv.org/abs/quant-ph/0204069)，Physical Review Letters 89, 137904 (2002)，arXiv:quant-ph/0204069v1。式 (3)–(13)、图 1–2。
 
-| 项目 | 原文 | 本次复算 | 结果 |
-|---|---|---|---|
-| 式 (7) Schur 补输出 | 输出协方差矩阵由 Choi 矩阵分块与输入决定 | 与 Wigner 精度矩阵直接积分公式最大差 $6.66\times10^{-16}$ | 通过 |
-| 式 (8) 条件位移 | $\vec r_{\rm cond}=C^T(A+R\Gamma_{\rm in}R)^{-1}\vec r_d$ | 20,000 组 Bell 测量采样下位移协方差差 $0.0036$（容差 $0.005$） | 通过 |
-| 双拷贝高斯蒸馏（图 2） | 本地两模辛变换 + 单模投影后纠缠不增加 | 对称损耗 TMSV 经本地 50:50 分束器与真空投影后，最小 PT 辛本征值由 $0.5789$ 变为 $0.7087$（纠缠未增） | 通过 |
+原文目标包括高斯 CP 映射的协方差 Schur 补公式、条件位移与双拷贝高斯蒸馏不可行性。
+
+高斯映射的 Schur 补与独立双拷贝。按脚本所列种子和样本数计算，未按结果筛选。无模型训练。对照条件和容差沿用[原协议](results/fiurasek-gaussian-cp-maps-20261220/protocol.md)。
+
+[本次图](results/fiurasek-gaussian-cp-maps-20261220/comparison.png) · [逐项数据](results/fiurasek-gaussian-cp-maps-20261220/comparison.csv) · [计算结果](results/fiurasek-gaussian-cp-maps-20261220/metrics.json) · [运行记录](results/fiurasek-gaussian-cp-maps-20261220/run.json)
 
 ## 复跑
 
-在 `research/quantum-paper-lab/directions/control` 下使用 Python 3.11.15：
+在 `directions/control` 下使用 Python 3.11.15、NumPy 1.26.4, SciPy 1.12.0, Matplotlib 3.7.2。运行[脚本](scripts/fiurasek_gaussian_cp_maps.py)及[测试](tests/test_fiurasek_gaussian_cp_maps.py)。
 
-```sh
-.venv/bin/python -B scripts/fiurasek_gaussian_cp_maps.py --output results/fiurasek-gaussian-cp-maps-20261220/metrics.json --plot
-.venv/bin/python -B -m unittest discover -s tests -p "test_fiurasek_gaussian_cp_maps.py"
-```
+~~~sh
+export OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1 MKL_NUM_THREADS=1
+out=$(mktemp -d)
+.venv/bin/python -B scripts/fiurasek_gaussian_cp_maps.py --output "$out/metrics.json" --plot
+.venv/bin/python -B -m unittest discover -s tests -p test_fiurasek_gaussian_cp_maps.py
+~~~
+
+2026-12-20 复核。保留[复核前报告](https://github.com/wq19901103wq/quantum-paper-lab-public/blob/399552cbfe6a79b105366bbad529ff0277e4bfde/research/quantum-paper-lab/directions/control/FIURASEK_GAUSSIAN_CP_MAPS_COMPARISON.md)与[原始输出](https://github.com/wq19901103wq/quantum-paper-lab-public/blob/399552cbfe6a79b105366bbad529ff0277e4bfde/research/quantum-paper-lab/directions/control/results/fiurasek-gaussian-cp-maps-20261220/metrics.json)用于追溯，旧结论已由本页更新。

@@ -29,7 +29,7 @@ class AdessoExtremalEntanglement(unittest.TestCase):
     def test_replay(self):
         with tempfile.TemporaryDirectory() as tmp:
             res = ae.run(Path(tmp) / "metrics.json")
-            self.assertTrue(res["paper_reproduced"])
+            self.assertFalse(res["paper_reproduced"])
             self.assertLess(res["glems_spectrum_max_err"], 1e-10)
             self.assertLess(res["eq91_min_log_negativity_max_err"], 1e-10)
             self.assertTrue(res["thermal_damping_death"][0]["entangled"])

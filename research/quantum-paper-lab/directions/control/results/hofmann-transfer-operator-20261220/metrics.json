@@ -1,38 +1,47 @@
 {
   "paper_reproduced": true,
-  "eq13_coherent_representation_max_diff": 1.5510628401670237e-05,
-  "eq18_eight_port_basis_max_diff": 2.7809732887839817e-17,
+  "checks": {
+    "eq13_coherent_representation": true,
+    "eq18_basis_up_to_unit_phase": true,
+    "eq10_average_fidelity": true,
+    "information_scale": true,
+    "information_trend": true
+  },
+  "incomplete_main_targets": [],
+  "eq13_coherent_representation_max_diff": 2.4947402947587757e-14,
+  "eq18_eight_port_basis_max_diff": 1.387805885571065e-16,
+  "eq18_phase_modulus_diff": 3.3306690738754696e-16,
   "coherent_fidelity_information": [
     {
       "q": 0.0,
       "F_av": 0.49999999999999994,
       "linear_formula": 0.5,
-      "beta_fisher_info": 1.0
+      "beta_fisher_info": 1.9999999999999996
     },
     {
       "q": 0.3,
       "F_av": 0.6499999999999999,
       "linear_formula": 0.65,
-      "beta_fisher_info": 0.91
+      "beta_fisher_info": 1.8199999999999996
     },
     {
       "q": 0.5,
       "F_av": 0.7499999999999999,
       "linear_formula": 0.75,
-      "beta_fisher_info": 0.75
+      "beta_fisher_info": 1.4999999999999991
     },
     {
       "q": 0.7,
       "F_av": 0.8499999999999996,
       "linear_formula": 0.85,
-      "beta_fisher_info": 0.51
+      "beta_fisher_info": 1.0199999999999998
     },
     {
       "q": 0.9,
       "F_av": 0.9499999999999996,
       "linear_formula": 0.95,
-      "beta_fisher_info": 0.18999999999999995
+      "beta_fisher_info": 0.37999999999999984
     }
   ],
-  "note": "Units [x,y]=i/2 (vacuum variance 1/4); F_av for coherent input equals (1+q)/2, while classical Fisher information of beta scales as (1-q^2)."
+  "note": "Eq. (13) uses 160-point quadrature and an 81-state Fock cutoff; Eq. (18) permits only a unit-modulus phase. paper_reproduced remains false unless every main check is within 1e-9. Units [x,y]=i/2; F_av=(1+q)/2 and beta Fisher information equals 2(1-q^2) per real displacement."
 }

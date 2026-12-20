@@ -2,11 +2,11 @@
 import argparse
 import csv
 import json
+from itertools import product
 import math
 from pathlib import Path
 
 import numpy as np
-from scipy.linalg import expm
 
 ROOT = Path(__file__).resolve().parents[1]
 BASE = ROOT / "results/raussendorf-cluster-qc-20261220"
@@ -55,18 +55,17 @@ def check_stabilizers(psi, n_qubits, edges):
 
 
 def measure_qubit(psi, qubit, n_qubits, axis_vec):
-    """Project qubit `qubit` onto +1 or -1 eigenstate of axis_vec . sigma; return (outcome, norm2, new_psi)."""
+    """Project qubit `qubit` onto +1 or -1 eigenstate of axis_vec . sigma; return (outcome, unnormalized state)."""
     theta, phi = axis_vec
     nx = np.array([[math.cos(theta), np.exp(-1j * phi) * math.sin(theta)],
                    [np.exp(1j * phi) * math.sin(theta), -math.cos(theta)]], dtype=complex)
-    w, V = np.linalg.eigh(nx)
     results = []
-    for out_idx in (1, 0):  # +1 eigenvector is V[:,1], -1 is V[:,0]
-        proj = II * 0.5 + 0.5 * (w[out_idx] * nx)
+    for outcome in (0, 1):
+        proj = (II + (-1) ** outcome * nx) / 2
         ops = [proj if i == qubit else II for i in range(n_qubits)]
         P = kron_list(ops)
         new_psi = P @ psi
-        results.append((1 - out_idx, new_psi))
+        results.append((outcome, new_psi))
     return results
 
 
@@ -89,32 +88,33 @@ def run_rotation_5q(psi_in, xi, eta, zeta, outcomes):
         # Basis (|0> + e^{i phi}|1>)/sqrt2 has Bloch vector (cos phi, sin phi, 0)
         cands = measure_qubit(psi, q, 5, (math.pi / 2, phi))
         psi = cands[outcomes[q]][1]
-    norm = np.linalg.norm(psi)
-    out_state = psi.reshape([2] * 5)[0, 0, 0, 0, :] / np.linalg.norm(psi.reshape([2] * 5)[0, 0, 0, 0, :])
+    # The measured qubits factor out, leaving the output ray in this slice.
+    out_state = psi.reshape(16, 2)[0]
+    out_state = out_state / np.linalg.norm(out_state)
     U_target = rot_x(zeta) @ rot_z(eta) @ rot_x(xi)
     sx_by = (outcomes[1] + outcomes[3]) % 2
     sz_by = (outcomes[0] + outcomes[2]) % 2
     U_by = (IX if sx_by else II) @ (IZ if sz_by else II)
-    expected = U_by @ U_target @ psi_in / norm
+    expected = U_by @ U_target @ (psi_in / np.linalg.norm(psi_in))
     fid = abs(np.vdot(expected, out_state)) ** 2
     return float(fid)
 
 
 def run_hadamard_5q(psi_in, outcomes):
     """Procedure 3: Hadamard gate via X1, Y2, Y3, Y4 measurements."""
-    psi = phase_gate_S(5, [(0, 1), (1, 2), (2, 3), (3, 4)])
     psi0 = kron_list([psi_in, PLUS, PLUS, PLUS, PLUS])
     psi = entangle_CZ(psi0, [(0, 1), (1, 2), (2, 3), (3, 4)])
     axes = [(math.pi / 2, 0.0), (math.pi / 2, math.pi / 2), (math.pi / 2, math.pi / 2), (math.pi / 2, math.pi / 2)]
     for q in range(4):
         psi = measure_qubit(psi, q, 5, axes[q])[outcomes[q]][1]
-    norm = np.linalg.norm(psi)
-    out_state = psi.reshape([2] * 5)[0, 0, 0, 0, :] / np.linalg.norm(psi.reshape([2] * 5)[0, 0, 0, 0, :])
+    # The measured qubits factor out, leaving the output ray in this slice.
+    out_state = psi.reshape(16, 2)[0]
+    out_state = out_state / np.linalg.norm(out_state)
     H = (IX + IZ) / math.sqrt(2)
     sx = (outcomes[0] + outcomes[2] + outcomes[3]) % 2
     sz = (outcomes[1] + outcomes[2]) % 2
     U_by = (IX if sx else II) @ (IZ if sz else II)
-    expected = U_by @ H @ psi_in / norm
+    expected = U_by @ H @ (psi_in / np.linalg.norm(psi_in))
     return float(abs(np.vdot(expected, out_state)) ** 2)
 
 
@@ -138,40 +138,50 @@ def run(output, plot=False):
         err = check_stabilizers(phase_gate_S(rows * cols, edges), rows * cols, edges)
         stab_checks.append(dict(cluster=f"grid_{rows}x{cols}", max_stabilizer_error=err))
 
-    # 2. Procedure 2 (arbitrary SU(2) rotation) and Procedure 3 (Hadamard) over random outcomes & inputs.
+    # Exhaust the measurement branches for each seeded input.
     rng = np.random.default_rng(20261220)
-    min_rot_fid = 1.0
-    min_h_fid = 1.0
+    branches = tuple(product((0, 1), repeat=4))
+    rotation_fidelities = []
+    hadamard_fidelities = []
     for _ in range(12):
         v = rng.normal(size=2) + 1j * rng.normal(size=2)
         psi_in = v / np.linalg.norm(v)
-        xi, eta, zeta = rng.uniform(-math.pi, math.pi, 3)
-        outs = [int(rng.integers(0, 2)) for _ in range(4)]
-        min_rot_fid = min(min_rot_fid, run_rotation_5q(psi_in, float(xi), float(eta), float(zeta), outs))
-        min_h_fid = min(min_h_fid, run_hadamard_5q(psi_in, outs))
+        angles = rng.uniform(-math.pi, math.pi, 3)
+        for outcomes in branches:
+            rotation_fidelities.append(run_rotation_5q(psi_in, *angles, outcomes))
+            hadamard_fidelities.append(run_hadamard_5q(psi_in, outcomes))
 
-    # 3. Persistency of 1D cluster: measuring Z on intermediate qubits disconnects them and leaves a Bell pair.
-    edges4 = [(0, 1), (1, 2), (2, 3)]
-    psi4 = phase_gate_S(4, edges4)
-    # Measuring Z on qubit 2 (index 1) severs edge (1,2), leaving qubits 3,4 (indices 2,3) in a Bell pair.
-    psi4 = measure_qubit(psi4, 1, 4, (0.0, 0.0))[0][1]
-    sub = psi4.reshape(2, 2, 2, 2)[0, 0, :, :]
-    sub /= np.linalg.norm(sub)
-    bell = np.array([1, 0, 0, 1], dtype=complex) / math.sqrt(2)
-    # Remaining two-qubit state is maximally entangled (concurrence = 1) up to local unitaries
-    rho_sub = np.outer(sub.ravel(), sub.ravel().conj())
-    ry = np.kron(IY, IY)
-    evs = np.sort(np.sqrt(np.maximum(0.0, np.real(np.linalg.eigvals(rho_sub @ (ry @ rho_sub.conj() @ ry))))))[::-1]
-    persist_fid = float(max(0.0, evs[0] - evs[1] - evs[2] - evs[3]))
+    # Z measurement on site 1 isolates site 0 and leaves the edge (2, 3).
+    psi4 = phase_gate_S(4, [(0, 1), (1, 2), (2, 3)])
+    branch = measure_qubit(psi4, 1, 4, (0.0, 0.0))[0][1]
+    sub = branch.reshape(2, 2, 2, 2)[0, 0, :, :]
+    sub = sub / np.linalg.norm(sub)
+    concurrence = float(2 * abs(np.linalg.det(sub)))
+    # (I ⊗ H)|Phi+> is the maximally entangled state on the remaining edge.
+    edge_target = np.array([1, 1, 1, -1]) / 2
+    bell_fidelity = float(abs(np.vdot(edge_target, sub.ravel())) ** 2)
 
-    passed = all(c["max_stabilizer_error"] < 1e-12 for c in stab_checks) and min_rot_fid > 1 - 1e-9 and min_h_fid > 1 - 1e-9 and persist_fid > 1 - 1e-9
+    local_checks_passed = (
+        all(c["max_stabilizer_error"] < 1e-12 for c in stab_checks)
+        and all(abs(fidelity - 1) < 1e-9 for fidelity in rotation_fidelities + hadamard_fidelities)
+        and abs(concurrence - 1) < 1e-9
+        and abs(bell_fidelity - 1) < 1e-9
+    )
+    min_rot_fid = min(rotation_fidelities)
+    min_h_fid = min(hadamard_fidelities)
     metrics = dict(
-        paper_reproduced=bool(passed),
+        paper_reproduced=False,
+        local_checks_passed=local_checks_passed,
         stabilizer_checks=stab_checks,
-        min_rotation_fidelity=float(min_rot_fid),
-        min_hadamard_fidelity=float(min_h_fid),
-        persistency_bell_fidelity=float(persist_fid),
-        note="Exact statevector simulation of graph-state preparation, X/Y/equatorial measurements, and byproduct operators Eqs. (28)-(31).",
+        min_rotation_fidelity=min_rot_fid,
+        max_rotation_fidelity=max(rotation_fidelities),
+        min_hadamard_fidelity=min_h_fid,
+        max_hadamard_fidelity=max(hadamard_fidelities),
+        gate_branches_checked=len(rotation_fidelities) + len(hadamard_fidelities),
+        persistency_bell_fidelity=bell_fidelity,
+        post_z_concurrence=concurrence,
+        unchecked=["Procedure 3 pi/2 phase gate", "minimum local measurements for entanglement persistency"],
+        note="Exact statevector checks of Eqs. (1)-(6), (25)-(31) and of the residual edge after Z_2=+1.",
     )
     output.write_text(json.dumps(metrics, ensure_ascii=False, indent=2))
     with output.with_name("comparison.csv").open("w", newline="") as f:
@@ -179,14 +189,14 @@ def run(output, plot=False):
         wr.writeheader()
         wr.writerow(dict(check="arbitrary_SU2_rotation", fidelity=min_rot_fid))
         wr.writerow(dict(check="hadamard", fidelity=min_h_fid))
-        wr.writerow(dict(check="persistency_bell", fidelity=persist_fid))
+        wr.writerow(dict(check="persistency_bell", fidelity=bell_fidelity))
     if plot:
         import matplotlib
         matplotlib.use("Agg")
         import matplotlib.pyplot as plt
         fig, ax = plt.subplots(figsize=(5.5, 4.0))
-        ax.bar(["SU(2) rot", "Hadamard", "Persistency"],
-               [min_rot_fid, min_h_fid, persist_fid], color=["#1f77b4", "#2ca02c", "#d62728"])
+        ax.bar(["SU(2) rot", "Hadamard", "Post-Z Bell pair"],
+               [min_rot_fid, min_h_fid, bell_fidelity], color=["#1f77b4", "#2ca02c", "#d62728"])
         ax.axhline(1.0, color="k", ls="--", lw=0.9)
         ax.set(ylabel="Fidelity", ylim=(0.99, 1.002), title="Raussendorf-Browne-Briegel one-way QC gates")
         fig.tight_layout()

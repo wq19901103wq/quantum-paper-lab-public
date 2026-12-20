@@ -1,77 +1,184 @@
 {
-  "paper_reproduced": true,
+  "paper_reproduced": false,
+  "local_checks": {
+    "family_power_sums": true,
+    "ghz_tangle": true,
+    "representative_concurrences": true,
+    "filter_marginals": true,
+    "filter_power_sums": true,
+    "three_tangle_unitary_invariance": true
+  },
+  "pending": [
+    "Jordan blocks and representative orbit equivalence",
+    "Full entanglement monotone comparison and mixed-reduction three-tangle"
+  ],
   "families": [
     {
       "family": "G_abcd",
       "n_nonzero_eigs": 8,
-      "max_eig": 1.4310835055998656,
-      "min_eig": 0.5366563145999494
+      "max_eig": 0.7155417527999328,
+      "min_eig": 0.2683281572999747,
+      "expected_roots_up_to_sign": [
+        0.7155417527999327,
+        0.5366563145999494,
+        0.35777087639996635,
+        0.2683281572999747
+      ],
+      "max_power_sum_error": 2.220446049250313e-16,
+      "power_sums_match": true,
+      "raw_magnitude_max_error": 1.1102230246251565e-16,
+      "M2": 0.9999999999999997
     },
     {
       "family": "L_abc2",
       "n_nonzero_eigs": 8,
-      "max_eig": 1.050451462877782,
-      "min_eig": 0.5252257297558195
+      "max_eig": 0.5252257314388902,
+      "min_eig": 0.26261286443445103,
+      "expected_roots_up_to_sign": [
+        0.5252257314388903,
+        0.3939192985791677,
+        0.26261286571944514,
+        0.26261286571944514
+      ],
+      "max_power_sum_error": 2.220446049250313e-16,
+      "power_sums_match": true,
+      "raw_magnitude_max_error": 1.2849941111170438e-09,
+      "M2": 0.5689655172413792
     },
     {
       "family": "L_a2b2",
       "n_nonzero_eigs": 8,
-      "max_eig": 1.4433981132056595,
-      "min_eig": 0.4433981132056597
+      "max_eig": 0.4000000030483503,
+      "min_eig": 0.2999999919090183,
+      "expected_roots_up_to_sign": [
+        0.4,
+        0.4,
+        0.3,
+        0.3
+      ],
+      "max_power_sum_error": 1.1102230246251565e-16,
+      "power_sums_match": true,
+      "raw_magnitude_max_error": 8.090983050212941e-09,
+      "M2": 0.4999999999999999
     },
     {
       "family": "L_ab3",
       "n_nonzero_eigs": 8,
-      "max_eig": 0.9747183959494155,
-      "min_eig": 0.486895733741975
+      "max_eig": 0.3866946018688403,
+      "min_eig": 0.29002094671369877,
+      "expected_roots_up_to_sign": [
+        0.38669459561826547,
+        0.38669459561826547,
+        0.38669459561826547,
+        0.29002094671369905
+      ],
+      "max_power_sum_error": 3.3306690738754696e-16,
+      "power_sums_match": true,
+      "raw_magnitude_max_error": 6.250574835497957e-09,
+      "M2": 0.5327102803738315
     },
     {
       "family": "L_a4",
       "n_nonzero_eigs": 8,
-      "max_eig": 1.2040118171656677,
-      "min_eig": 0.17694291006824758
+      "max_eig": 0.33932266208118833,
+      "min_eig": 0.3392284870438074,
+      "expected_roots_up_to_sign": [
+        0.33927557187198837,
+        0.33927557187198837,
+        0.33927557187198837,
+        0.33927557187198837
+      ],
+      "max_power_sum_error": 1.6653345369377348e-16,
+      "power_sums_match": true,
+      "raw_magnitude_max_error": 4.709020919996254e-05,
+      "M2": 0.4604316546762588
     },
     {
       "family": "L_a2_03+1",
-      "n_nonzero_eigs": 7,
-      "max_eig": 1.3953856242555764,
-      "min_eig": 1.647323777457929e-18
+      "n_nonzero_eigs": 4,
+      "max_eig": 0.38669459820818103,
+      "min_eig": 1.3482284327081394e-25,
+      "expected_roots_up_to_sign": [
+        0.38669459561826547,
+        0.38669459561826547,
+        0.0,
+        0.0
+      ],
+      "max_power_sum_error": 5.551115123125783e-17,
+      "power_sums_match": true,
+      "raw_magnitude_max_error": 3.747231560275705e-09,
+      "M2": 0.29906542056074764
     },
     {
       "family": "L_05+3",
-      "n_nonzero_eigs": 6,
-      "max_eig": 1.2106077944060876,
-      "min_eig": 8.377717909349251e-17
+      "n_nonzero_eigs": 3,
+      "max_eig": 2.5395336667988553e-06,
+      "min_eig": 1.610566059234251e-09,
+      "expected_roots_up_to_sign": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "max_power_sum_error": 9.49556774575979e-66,
+      "power_sums_match": true,
+      "raw_magnitude_max_error": 2.5395336667988553e-06,
+      "M2": 0.0
     },
     {
       "family": "L_07+1",
-      "n_nonzero_eigs": 7,
-      "max_eig": 1.414213562373096,
-      "min_eig": 1.6055719107852385e-16
+      "n_nonzero_eigs": 6,
+      "max_eig": 0.0014075290859800085,
+      "min_eig": 1.4824538126551272e-33,
+      "expected_roots_up_to_sign": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "max_power_sum_error": 2.7755575615628907e-17,
+      "power_sums_match": true,
+      "raw_magnitude_max_error": 0.0014075290859800085,
+      "M2": 0.0
     },
     {
       "family": "L_03+1_03+1",
-      "n_nonzero_eigs": 2,
-      "max_eig": 1.414213562373097,
-      "min_eig": 4.2572997489682265e-33
+      "n_nonzero_eigs": 6,
+      "max_eig": 2.9396624775962144e-06,
+      "min_eig": 0.0,
+      "expected_roots_up_to_sign": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "max_power_sum_error": 0.0,
+      "power_sums_match": true,
+      "raw_magnitude_max_error": 2.9396624775962144e-06,
+      "M2": 0.0
     }
   ],
   "w4_state": {
-    "nonzero_slocc_eigs": 2,
+    "nonzero_slocc_eigs": 0,
+    "nilpotence_error": 2.308244654446434e-128,
     "reduced_2qubit_concurrence": 0.49999999999999994,
     "paper_concurrence": 0.5
   },
-  "ghz012_tangle": 0.2500000000000001,
+  "ghz012_tangle": 1.0000000000000004,
   "la4_a0_reduced_conc14": 0.6666666666666667,
   "generic_slocc_filter": {
-    "max_rho_I2_err": 1.3485958112329861e-09,
-    "M2_before": 1.0342706322529283,
-    "M2_after": 0.6990545899310442,
-    "M1_before": 1.927428826994175,
-    "M1_after": 3.006969937308768,
-    "M4_before": 1.099240691968845,
-    "M4_after": 1.4363588087141341,
+    "max_rho_I2_err": 6.106440701206309e-16,
+    "filter_application_error": 2.1544120232613907e-15,
+    "max_filter_power_sum_error": 6.932562744340424e-15,
+    "three_tangle_before": 0.34174964674970093,
+    "three_tangle_after": 0.34174964674970093,
+    "M2_before": 0.24102832257514142,
+    "M2_after": 0.4501988050725857,
+    "M1_before": 1.1292235101571337,
+    "M1_after": 2.109192270440016,
+    "M4_before": 0.310438562693357,
+    "M4_after": 0.5798450094155636,
     "three_tangle_unitary_invariant": true
   },
-  "note": "Four-qubit W state has 2 nonzero SLOCC eigenvalues (family L_ab3 with a=b=0). Optimal alternating SL(2,C) filter makes all 1-qubit reduced density matrices I/2 to <1e-8 and increases M_1 and M_4."
+  "note": "Family power sums compare characteristic polynomials. Raw eigensolver magnitudes retain numerical splitting at defective roots."
 }

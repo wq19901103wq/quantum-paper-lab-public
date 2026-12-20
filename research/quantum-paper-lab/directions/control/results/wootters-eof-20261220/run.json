@@ -4,17 +4,17 @@
     "direction": "control",
     "environment": ".venv",
     "script": "scripts/wootters_entanglement_of_formation.py",
-    "scope": "复算式 (7)–(10) 纯态/混态并发度与形成纠缠闭式 $E(\\rho)=\\mathcal E(C(\\rho))$，在 12 组随机秩 1–4 双比特混态上检验 360 个随机纯态分解均满足凸顶下界（式 21），并以数值优化验证平均纠缠收敛于闭式。"
+    "scope": "两比特形成纠缠闭式与凸顶数值优化"
   },
   "date": "2026-12-20",
   "status": "passed",
   "status_scope": "execution",
   "exit_code": 0,
   "paper_id": "doi:10.1103/PhysRevLett.80.2245",
-  "paper_reproduced": true,
-  "scope": "复算式 (7)–(10) 纯态/混态并发度与形成纠缠闭式 $E(\\rho)=\\mathcal E(C(\\rho))$，在 12 组随机秩 1–4 双比特混态上检验 360 个随机纯态分解均满足凸顶下界（式 21），并以数值优化验证平均纠缠收敛于闭式。",
-  "result": "完整复现。Bell 态 C=1/E=1，乘积态 C=0/E=0；12 组随机混态的 360 个随机分解凸顶下界违背量为 0；U(4) 数值优化平均纠缠与闭式最大差 1.25e-8。",
-  "limitations": "仅双量子比特体系（原文定理范围）；优化验证覆盖秩 1–4 随机混态。",
+  "paper_reproduced": false,
+  "scope": "两比特形成纠缠闭式与凸顶数值优化",
+  "result": "Bell 态和乘积态并发度分别为 1、0。12 组随机混态未见下界违背。",
+  "limitations": "数值最优值与闭式最大差 1.25×10⁻⁸，超过 10⁻⁹。随机分解满足下界不足以确认达到最优值。",
   "python": "3.11.15",
   "dependencies": "NumPy 1.26.4, SciPy 1.12.0, Matplotlib 3.7.2.",
   "command": [
@@ -38,12 +38,18 @@
   ],
   "reproduction_guide": "WOOTTERS_EOF_COMPARISON.md",
   "sha256": {
-    "scripts/wootters_entanglement_of_formation.py": "cfc6ae0252986fe506b2fb93403eb55c64d27b3dd80b1cdd3c4f8029f8bf144d",
-    "tests/test_wootters_entanglement_of_formation.py": "46252d842e86120296fada835186570411ea782211d4b93b011dc057ec6ecc3b",
-    "results/wootters-eof-20261220/protocol.md": "0e953fa18771d272d0c56fdadf9fcfd0bc075dde14fc04380b12a1e18ff0decd",
-    "results/wootters-eof-20261220/metrics.json": "8c67db2c8a05e0f82d4946d4c3a7f1b347ccadb510ce830527b6136f346427e5",
-    "results/wootters-eof-20261220/comparison.csv": "54725dde9f7354bce62976e37aa3f5def3d563de145bfe07619782c9e254d455",
+    "scripts/wootters_entanglement_of_formation.py": "e634056861965a6494b1b70d85e74334e3acd757a05162eb571430ed0483d15b",
+    "tests/test_wootters_entanglement_of_formation.py": "a866e684374b648a2f21a4a4363236fa38c9273882294bb1fa388eebabe5d9df",
+    "results/wootters-eof-20261220/protocol.md": "25fbccc65a642c5ec9e9538838a8d05f61b9a9bcd1b7f0d96a1ff059de95bc2b",
+    "results/wootters-eof-20261220/metrics.json": "50a06b111e22cfff8cd604e519f7311353b3f877c4839755b07f750a45695973",
+    "results/wootters-eof-20261220/comparison.csv": "2795af51ec20fc683006dc4da2fa36f92d8a175851a71234d24aaf143cc67c30",
     "results/wootters-eof-20261220/comparison.png": "f61cc1b521cfb745fe8deae13a77e9147c4777c9ee44bd819c2d6e5bd5b68bc9"
   },
-  "result_kind": "simulation"
+  "result_kind": "simulation",
+  "environment_variables": {
+    "OMP_NUM_THREADS": "1",
+    "OPENBLAS_NUM_THREADS": "1",
+    "VECLIB_MAXIMUM_THREADS": "1",
+    "MKL_NUM_THREADS": "1"
+  }
 }

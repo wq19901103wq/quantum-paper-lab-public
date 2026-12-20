@@ -15,7 +15,7 @@ BASE = ROOT / "results/gkp-codewords-20261220"
 
 def codeword_raw(q, Delta, kappa, alpha=math.sqrt(math.pi)):
     """Unnormalized wavefunction of |tilde 0>, Eq. (31)."""
-    s = np.arange(-8, 9)
+    s = np.arange(-12, 13)
     centers = 2.0 * s * alpha
     weights = np.exp(-0.5 * (2.0 * s * kappa * alpha) ** 2)
     q_arr = np.asarray(q, dtype=float)
@@ -38,15 +38,16 @@ def psi_0(q, Delta, kappa, alpha=math.sqrt(math.pi)):
 
 
 def p_plus(q, Delta, kappa, alpha=math.sqrt(math.pi)):
-    """Fig. 2: P(q) = 1/2 |<q|(|0~> + |1~>)|^2 (even peaks doubled, odd suppressed)."""
-    s = np.arange(-8, 9)
-    norm = norm_codeword(Delta, kappa, alpha)
-    w_even = np.exp(-0.5 * (4.0 * s * kappa * alpha) ** 2)
-    w_odd = np.exp(-0.5 * ((4.0 * s + 2.0) * kappa * alpha) ** 2)
-    q_arr = np.asarray(q, dtype=float)
-    even = np.sum(w_even * np.exp(-0.5 * ((q_arr[..., None] - 4.0 * s * alpha) / Delta) ** 2), axis=-1)
-    odd = np.sum(w_odd * np.exp(-0.5 * ((q_arr[..., None] - (4.0 * s + 2.0) * alpha) / Delta) ** 2), axis=-1)
-    return 0.5 * ((even + odd) / norm) ** 2
+    """Fig. 2, Eq. (31): use separately normalized even and odd combs."""
+    amplitude = 0.0
+    for parity in (0, 1):
+        centers = (2 * np.arange(-12, 13) + parity) * alpha
+        w = np.exp(-0.5 * (kappa * centers) ** 2)
+        # Overlap of two translated, unnormalized Gaussian amplitudes.
+        gram = math.sqrt(math.pi) * Delta * np.exp(-((centers[:, None] - centers) / (2 * Delta)) ** 2)
+        peaks = np.exp(-0.5 * ((np.asarray(q)[..., None] - centers) / Delta) ** 2)
+        amplitude += (peaks @ w) / math.sqrt(w @ gram @ w)
+    return 0.5 * amplitude ** 2
 
 
 def intrinsic_error_prob(Delta, kappa):
@@ -54,7 +55,7 @@ def intrinsic_error_prob(Delta, kappa):
     alpha = math.sqrt(math.pi)
     inv_norm = 1.0 / norm_codeword(Delta, kappa, alpha)
     total = 0.0
-    for n in range(-6, 6):
+    for n in range(-13, 13):
         center = (2 * n + 1) * alpha
         lo, hi = center - alpha / 2.0, center + alpha / 2.0
         total += quad(lambda q: float(codeword_raw(q, Delta, kappa, alpha)) ** 2 * inv_norm * inv_norm,
@@ -75,7 +76,7 @@ def mean_photon_number(Delta, kappa, alpha=math.sqrt(math.pi)):
                   (2 * n - 1) * alpha, (2 * n + 1) * alpha, limit=200, epsabs=1e-13)[0]
              for n in range(-12, 13))
     # By Parseval's theorem <p^2> = int |psi'(q)|^2 dq.
-    s = np.arange(-8, 9)
+    s = np.arange(-12, 13)
     centers = 2.0 * s * alpha
     weights = np.exp(-0.5 * (2.0 * s * kappa * alpha) ** 2) / norm
 
@@ -83,7 +84,8 @@ def mean_photon_number(Delta, kappa, alpha=math.sqrt(math.pi)):
         z = (q - centers) / Delta
         return float(np.sum(weights * (-z / Delta) * np.exp(-0.5 * z * z)))
 
-    p2 = quad(lambda q: dpsi(q) ** 2, -12 * alpha, 12 * alpha, limit=300, epsabs=1e-13)[0]
+    p2 = sum(quad(lambda q: dpsi(q) ** 2, (2*n - 1)*alpha, (2*n + 1)*alpha,
+                  limit=200, epsabs=1e-13)[0] for n in range(-12, 13))
     return 0.5 * (q2 + p2 - 1.0), float(q2), float(p2)
 
 
@@ -133,11 +135,11 @@ def wigner_lattice_check(n=2):
                 else:
                     neg += 1
         signs[f"j={j}"] = (pos, neg)
-    # Marginal over p: odd t cancels (pairs t and -t have opposite signs when s is odd, and for s even
-    # the p positions s*pi/(n*alpha) are paired with -s).
-    cancel_p = all((-1) ** (s * t) + (-1) ** ((-s) * t) == 0 or (-1) ** (s * t) == (-1) ** (s * (-t))
-                   for s in range(1, 5) for t in range(1, 5))
-    return dict(lattice_signs=signs, alpha_over_sqrt_pi=alpha / math.sqrt(math.pi),
+    # Summing adjacent Fourier harmonics s and s+1 cancels half-step
+    # positions (odd t). Opposite indices s and -s have the same parity.
+    marginal_ok = all(sum(math.cos(math.pi * s * t) for s in range(2))
+                      == (0 if t % 2 else 2) for t in range(-4, 5))
+    return dict(lattice_signs=signs, marginal_ok=marginal_ok, alpha_over_sqrt_pi=alpha / math.sqrt(math.pi),
                 dp_dq_bound_check=abs((math.pi / (n * alpha)) * alpha - math.pi / n) < 1e-14)
 
 
@@ -157,20 +159,26 @@ def run(output, plot=False):
     p_025 = next(r["p_exact"] for r in rows if abs(r["Delta"] - 0.25) < 1e-12)
     n_025 = next(r["mean_n_exact"] for r in rows if abs(r["Delta"] - 0.25) < 1e-12)
     asymptotic_rel = [abs(r["p_exact"] - r["p_asymptotic"]) / r["p_exact"] for r in rows if r["Delta"] <= 0.30]
+    q_peaks = np.arange(-4, 5) * math.sqrt(math.pi)
+    peak_error = float(np.max(np.abs(p_plus(q_peaks, .25, .25)
+                                    - np.exp(-(.25*q_peaks)**2) / math.sqrt(math.pi))))
     milestones = dict(
+        fig2_max_peak_error=peak_error,
         delta_0_5_about_1_percent=bool(abs(p_05 - 0.01) < 0.004),
         delta_0_25_below_1e_6=bool(p_025 < 1e-6),
         # Exact comb variance gives <n> = (q2+p2-1)/2 ~ 1/(2 Delta^2) - 1/2; at Delta=0.214 this is 10.43,
         # matching Glancy & Knill's exact 10.4 photons (GKP Eq. (39) writes Delta^-2 for the symmetric estimate).
-        photon_number_exact_at_0_214=bool(abs(next(r["mean_n_exact"] for r in rows if abs(r["Delta"] - 0.214) < 1e-12) - 10.4) < 0.1),
+        photon_number_exact_at_0_214=bool(abs(next(r["mean_n_exact"] for r in rows if abs(r["Delta"] - 0.214) < 1e-12) - 10.4) <= 0.05),
         photon_number_comb_variance_at_0_25=bool(abs(n_025 - 7.515) < 0.05),
         asymptotic_bound_above_exact=all(r["p_exact"] <= r["p_asymptotic"] * 1.0001 for r in rows),
         qudit_d18_n2=check_qudit_code(),
         wigner=wigner_lattice_check(),
     )
     passed = (all(milestones[k] for k in ("delta_0_5_about_1_percent", "delta_0_25_below_1e_6", "photon_number_exact_at_0_214", "photon_number_comb_variance_at_0_25", "asymptotic_bound_above_exact"))
+              and peak_error < 1e-3 and milestones["qudit_d18_n2"]["logical_algebra"]
               and milestones["qudit_d18_n2"]["nine_error_subspaces_span_d"]
-              and milestones["qudit_d18_n2"]["stabilizer_fixed"])
+              and milestones["qudit_d18_n2"]["stabilizer_fixed"]
+              and milestones["wigner"]["marginal_ok"] and milestones["wigner"]["dp_dq_bound_check"])
     metrics = dict(
         paper_reproduced=bool(passed),
         p_error_Delta_0_5=p_05,
@@ -194,7 +202,7 @@ def run(output, plot=False):
         fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(10.5, 4.0))
         q = np.linspace(-9, 9, 1500)
         ax1.plot(q, p_plus(q, 0.25, 0.25), "k-", lw=1.0, label="Exact |0~>+|1~>")
-        env = (2.0 / (math.sqrt(math.pi) * math.sqrt(2.0))) * np.exp(-(0.25 * q) ** 2)
+        env = (1.0 / math.sqrt(math.pi)) * np.exp(-(0.25 * q) ** 2)
         ax1.plot(q, env, "k--", lw=0.9, label="Gaussian envelope")
         ax1.set(xlabel="q", ylabel="Probability", title="GKP Fig. 2: Delta = kappa = 0.25")
         ax1.legend(fontsize=8)

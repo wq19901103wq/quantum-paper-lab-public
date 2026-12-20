@@ -1,67 +1,118 @@
 {
-  "paper_reproduced": true,
+  "paper_reproduced": false,
   "fig1_summary": [
     {
       "c": 0.1,
-      "periodic_max": 0.1674678649064809,
-      "open_max": 0.17469511945739258,
-      "periodic_first_peak_t": 1.375,
-      "open_first_peak_t": 1.4000000000000001
+      "periodic_max": 0.06711488020688841,
+      "open_max": 0.07137690907714946,
+      "periodic_first_peak_t": 2.6750000000000003,
+      "open_first_peak_t": 24.8,
+      "open_max_t_le_6": 0.0
     },
     {
       "c": 0.2,
-      "periodic_max": 0.28976162782037873,
-      "open_max": 0.31200392705952174,
-      "periodic_first_peak_t": 1.25,
-      "open_first_peak_t": 1.3
+      "periodic_max": 0.1447276105362948,
+      "open_max": 0.1376173918216344,
+      "periodic_first_peak_t": 2.375,
+      "open_first_peak_t": 14.975000000000001,
+      "open_max_t_le_6": 4.440892098500627e-16
     },
     {
       "c": 0.3,
-      "periodic_max": 0.3841653423642112,
-      "open_max": 0.4244150691379612,
-      "periodic_first_peak_t": 1.1500000000000001,
-      "open_first_peak_t": 1.2000000000000002
+      "periodic_max": 0.18814304394408554,
+      "open_max": 0.18642888019386755,
+      "periodic_first_peak_t": 2.15,
+      "open_first_peak_t": 11.575000000000001,
+      "open_max_t_le_6": 4.440892098500627e-16
     }
   ],
-  "interacting_ground_state_endpoints_N8_c0_1": 0.08853330907991752,
+  "interacting_ground_state_endpoints_N8_c0_1": 0.0,
   "fig2_switching": [
     {
       "switching_time": 0.0,
-      "max_E_N": 0.17468502719625273
+      "max_E_N": 0.07137690907714946,
+      "time_end": 50.0
     },
     {
       "switching_time": 0.25,
-      "max_E_N": 0.17368036187599106
+      "max_E_N": 0.0708787818033907,
+      "time_end": 50.25
     },
     {
       "switching_time": 0.5,
-      "max_E_N": 0.17075797293317804
+      "max_E_N": 0.0688146409831836,
+      "time_end": 50.5
     },
     {
       "switching_time": 1.0,
-      "max_E_N": 0.15961747139324037
+      "max_E_N": 0.060287773722283826,
+      "time_end": 51.0
     },
     {
       "switching_time": 2.0,
-      "max_E_N": 0.12366206728127077
+      "max_E_N": 0.03065676616163522,
+      "time_end": 52.0
     },
     {
       "switching_time": 4.0,
-      "max_E_N": 0.10698634960965611
+      "max_E_N": 0.015393590838710244,
+      "time_end": 54.0
     },
     {
       "switching_time": 8.0,
-      "max_E_N": 0.09672015914064364
+      "max_E_N": 0.007104101994012695,
+      "time_end": 58.0
     },
     {
       "switching_time": 24.0,
-      "max_E_N": 0.08956257921063053
+      "max_E_N": 0.00031187331288607566,
+      "time_end": 74.0
     }
   ],
   "two_oscillators_c0_4": {
-    "max_E_N_direct_coupling": 0.7553705525326814,
-    "max_E_N_spring_model": 0.5566216279775492,
+    "max_E_N_direct_coupling": 1.0986099705064485,
+    "max_E_N_spring_model": 0.39418645263195556,
     "paper_claim": "> 0.6"
   },
-  "note": "Sudden-switch normal-mode propagator exact; linear switching integrated with midpoint exact substeps (200 steps/unit time)."
+  "figure_status": {
+    "fig1": {
+      "status": "computed_without_paper_curve_comparison",
+      "source": "https://arxiv.org/pdf/quant-ph/0311113v3#page=2",
+      "periodic_window": [
+        0,
+        40
+      ],
+      "open_window": [
+        0,
+        50
+      ],
+      "sample_step": 0.025,
+      "csv_periodic_data_through": 50
+    },
+    "fig2": {
+      "status": "local_scan_without_paper_curve_comparison",
+      "source": "https://arxiv.org/pdf/quant-ph/0311113v3",
+      "protocol": "Linear ramps; sample through 50 time units after each ramp.",
+      "sample_step": 0.025
+    },
+    "fig3": {
+      "status": "not_computed",
+      "reason": "Finite-temperature and finite-Q bath dynamics are absent."
+    }
+  },
+  "local_checks": {
+    "direct_coupling_threshold": {
+      "source": "https://arxiv.org/pdf/quant-ph/0311113v3",
+      "criterion": "E_N > 0.6",
+      "simulated_max": 1.0986099705064485,
+      "log_base": "e",
+      "window": [
+        0,
+        10
+      ],
+      "sample_step": 0.01,
+      "passed": true
+    }
+  },
+  "note": "Natural-log units. Exact sudden-switch and post-ramp evolution; midpoint ramp substeps of at most 0.005."
 }

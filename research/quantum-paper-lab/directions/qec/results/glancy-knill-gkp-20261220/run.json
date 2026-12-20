@@ -4,7 +4,7 @@
     "direction": "qec",
     "environment": ".venv",
     "script": "scripts/glancy_knill_gkp.py",
-    "scope": "复算 Glancy 与 Knill 的 GKP 误码率、sqrt(pi)/6 反复纠错阈值、式 (24) 无错概率、精确光子数与纠错电路规则。"
+    "scope": "位移分布的二维积分、无错概率求根和交替纠错"
   },
   "date": "2026-12-20",
   "status": "passed",
@@ -12,11 +12,11 @@
   "exit_code": 0,
   "paper_id": "doi:10.1103/PhysRevA.73.012325",
   "paper_reproduced": true,
-  "scope": "复算 Glancy 与 Knill 的 GKP 误码率、sqrt(pi)/6 反复纠错阈值、式 (24) 无错概率、精确光子数与纠错电路规则。",
-  "result": "P_no_error=0.9 对应 Delta=k=0.214376、<n>=10.3912；P_no_error=0.99 对应 Delta=k=0.149030、<n>=22.0149；2000 组随机位移电路检验全对。",
-  "limitations": "无实质差异；Gauss-Legendre 积分需 80 阶以避免高峰值振子态的混叠。",
+  "scope": "位移分布的二维积分、无错概率求根和交替纠错",
+  "result": "图 6、7 的无错概率 0.9 和 0.99 分别对应 Δ=0.214371、0.148873，光子数 10.39168、22.06547，对原文 10.4、22.1 差 −0.00832、−0.03453。先解析积掉一个变量复核，两档概率误差均小于 10⁻⁹。",
+  "limitations": "旧求和截断漏掉梳齿。原文第 4 页按无错概率指定光子数。若先把 Δ 舍入到 0.149 再代回，得到 22.02706，差 −0.07294，未过 ±0.05。此项作为提前舍入的敏感性对照。",
   "python": "3.11.15",
-  "dependencies": "NumPy 1.26.4, SciPy 1.12.0, Matplotlib 3.7.2.",
+  "dependencies": "NumPy 1.26.4, SciPy 1.12.0, Matplotlib 3.9.4.",
   "command": [
     ".venv/bin/python",
     "-B",
@@ -38,13 +38,19 @@
   ],
   "reproduction_guide": "GLANCY_KNILL_GKP_COMPARISON.md",
   "sha256": {
-    "scripts/glancy_knill_gkp.py": "04f614ff2d351dd29e93c0447aefca560dbc7d05df8f8459185d2b0fc9e7db6d",
-    "tests/test_glancy_knill_gkp.py": "8e455a4458899db7663eab6051cfd689bb02a0c8bcf33eadc2e0e7f275368a3d",
-    "results/glancy-knill-gkp-20261220/protocol.md": "90202fb576b1e0bb428b8feae1699b5fba18b1672f6f34c843f2417bfaf4ab47",
-    "results/glancy-knill-gkp-20261220/metrics.json": "15294dea7b6aecc6b0f3f61a1dd0cba41a8862c3b929d28c9bffd5296e79414c",
-    "results/glancy-knill-gkp-20261220/comparison.csv": "5c17759a840191227399498ce36eee0a77d43e179f72036ce5d2d3be82628a1b",
-    "results/glancy-knill-gkp-20261220/comparison.png": "f7da954e1d3a723d781e4bf7d059ed7248125bb9798d6fd9dd8c597804c86b71",
-    "scripts/gkp_codewords.py": "7b0dfcfddc0130047b5a739425757905e696f16d481404e18c13470d7ac5a58f"
+    "scripts/glancy_knill_gkp.py": "fe861d82c684184b9a343efb4b476f5c2010e9c5470ad772b60387ecde931443",
+    "tests/test_glancy_knill_gkp.py": "e08b308876eed62e0b9007e777688b5370a17c648e3a924984f321a1e4386995",
+    "results/glancy-knill-gkp-20261220/protocol.md": "a5cc6037cdba9e09e791aecc018a621de5327840f1ed12bbf07371ee260233c1",
+    "results/glancy-knill-gkp-20261220/metrics.json": "734b05c6158c6ce398973e177de808b293254ebd5a26f4b9cc97c6fb16728b3a",
+    "results/glancy-knill-gkp-20261220/comparison.csv": "c2825328c2dca12f8ad620a03cc41865b813e202a1cde44b4b75eceb8b0e26ad",
+    "results/glancy-knill-gkp-20261220/comparison.png": "61570da5568b7c245726ca987cb420fb14cb0d65a6c316aa1a7d35c39fc42230",
+    "scripts/gkp_codewords.py": "dc44284bdb8532a359e6b928f8dce9f51615e0f89e97bcff92b5fd94d1acd5f9"
   },
-  "result_kind": "simulation"
+  "result_kind": "simulation",
+  "environment_variables": {
+    "OMP_NUM_THREADS": "1",
+    "OPENBLAS_NUM_THREADS": "1",
+    "VECLIB_MAXIMUM_THREADS": "1",
+    "MKL_NUM_THREADS": "1"
+  }
 }

@@ -30,6 +30,13 @@ class ChristandlPerfectTransfer(unittest.TestCase):
             np.testing.assert_allclose(cpt.column_projection(A, d), cpt.engineered_chain_hamiltonian(d + 1, lam=2.0), atol=1e-12)
             self.assertAlmostEqual(cpt.transfer_prob(A, math.pi / 2.0), 1.0, places=12)
 
+    def test_two_link_product_uses_independent_graph_evolution(self):
+        for d in (1, 2, 3):
+            H = cpt.path3_product_adjacency(d)
+            t = math.pi / math.sqrt(2.0)
+            expected = math.sin(t / math.sqrt(2.0)) ** (4 * d)
+            self.assertAlmostEqual(cpt.transfer_prob(H, t), expected, places=12)
+
     def test_replay(self):
         with tempfile.TemporaryDirectory() as tmp:
             res = cpt.run(Path(tmp)/"metrics.json")

@@ -18,7 +18,7 @@ class WoottersEOF(unittest.TestCase):
     def test_replay(self):
         with tempfile.TemporaryDirectory() as tmp:
             res = wo.run(Path(tmp) / "metrics.json")
-            self.assertTrue(res["paper_reproduced"])
+            self.assertFalse(res["paper_reproduced"])
             self.assertLess(res["max_numerical_optimization_gap"], 1e-5)
 
 

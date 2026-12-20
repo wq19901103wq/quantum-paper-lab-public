@@ -172,9 +172,11 @@ def run(out_path, source=None, plot=False):
         "airy_1e12_1_35e_4": abs(scaling_1e12 - 1.35e-4) < 1e-7,
     }
     milestones = {k: bool(v) for k, v in milestones.items()}
-    passed = bool(max_f_diff < 1e-3 and max_e_diff < 1e-3 and all(milestones.values()))
+    passed = bool(len(out_rows) == len(bar_map) == len(curve) == 79 and max(max_f_diff, max_e_diff) * abs(FIG2_Y1 - FIG2_Y0) <= 5 and all(milestones.values()))
     metrics = {
-        "paper_reproduced": passed,
+        "paper_reproduced": False,
+        "local_checks_passed": passed,
+        "incomplete_targets": ["Figure 3 time comparison"],
         "max_abs_F_diff": float(max_f_diff),
         "max_abs_E_diff": float(max_e_diff),
         "num_bars": len(bars),

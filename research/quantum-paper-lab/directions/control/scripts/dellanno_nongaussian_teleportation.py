@@ -127,13 +127,14 @@ def run(output, plot=False):
     # Ordering checks from the text: photon-subtracted best at r in [0,1]; squeezed-number worst;
     # photon-added only modestly above Gaussian around r ~ 1.
     ordering = {}
-    for inp in ("coherent", "squeezed", "fock1"):
+    for inp, _ in inputs:
         rs = np.linspace(0.0, 1.0, 21)
         f_sub = np.array([fidelity("photon_subtracted", inp, r) for r in rs])
         f_num = np.array([fidelity("squeezed_number", inp, r) for r in rs])
         f_gau = np.array([fidelity("gaussian", inp, r) for r in rs])
-        ordering[inp] = dict(sub_best=bool(np.all(f_sub >= np.maximum(f_num, f_gau) - 1e-9)),
-                             num_worst=bool(np.all(f_num <= np.minimum(f_sub, f_gau) + 1e-9)))
+        f_add = np.array([fidelity("photon_added", inp, r) for r in rs])
+        ordering[inp] = dict(sub_best=bool(np.all(f_sub >= np.maximum.reduce([f_num, f_gau, f_add]) - 1e-9)),
+                             num_worst=bool(np.all(f_num <= np.minimum.reduce([f_sub, f_gau, f_add]) + 1e-9)))
 
     # Optimized squeezed Bell-like resource: Eq. (25), Eq. (26), and >50% relative gain at small r (Fig. 8).
     ang_rows = check_optimal_angles()
@@ -156,7 +157,8 @@ def run(output, plot=False):
               and max(abs(x["diff_f"]) for x in ang_rows) < 2e-4
               and max(rel_gain_fock_max, max_gain_low_r) > 0.5)
     metrics = dict(
-        paper_reproduced=bool(passed),
+        paper_reproduced=False,
+        local_checks_passed=bool(passed),
         ordering_checks=ordering,
         optimal_angle_checks=ang_rows,
         max_relative_gain_coherent_r_le_0_5=max_gain_low_r,

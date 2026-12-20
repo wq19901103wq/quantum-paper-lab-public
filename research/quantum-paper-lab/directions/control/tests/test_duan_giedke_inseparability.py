@@ -33,7 +33,12 @@ class DuanGiedkeInseparability(unittest.TestCase):
             res = dg.run(Path(tmp) / "metrics.json")
             self.assertTrue(res["paper_reproduced"])
             self.assertTrue(res["dgcz_vs_ppt_agreement"])
+            self.assertTrue(any(abs(x["a"] - 1) > 0.01 for x in res["asymmetric_loss"]))
             self.assertTrue(res["separable_states_satisfy_bound"])
+            self.assertEqual(res["separable_count"], 300)
+            self.assertGreaterEqual(res["separable_min_margin"], -1e-12)
+            self.assertLess(res["critical_pt_max_error"], 1e-9)
+            self.assertGreater(res["higher_nbar_ratio"], res["large_nbar_asymptotic_ratio"])
 
 
 if __name__ == "__main__":

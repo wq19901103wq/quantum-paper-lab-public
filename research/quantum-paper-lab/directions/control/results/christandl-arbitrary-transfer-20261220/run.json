@@ -4,7 +4,7 @@
     "direction": "control",
     "environment": ".venv",
     "script": "scripts/christandl_arbitrary_transfer.py",
-    "scope": "复算式 (27) 均匀链 $N\\ge4$ 不能完美传态的无理性条件、$P_3^{\\times d}$ 在 $t_0=\\pi/\\sqrt2$ 的完美传态与通信距离 $2\\log_3 N$、式 (52)/(54) 经典随机游走平均 hitting time 与量子常数时间的指数分离，以及式 (60) 工程化链在 $t_0=\\pi/2$ 的任意长度完美传态。"
+    "scope": "路径积量子演化、经典到达时间和工程链"
   },
   "date": "2026-12-20",
   "status": "passed",
@@ -12,9 +12,9 @@
   "exit_code": 0,
   "paper_id": "doi:10.1103/PhysRevA.71.032312",
   "paper_reproduced": true,
-  "scope": "复算式 (27) 均匀链 $N\\ge4$ 不能完美传态的无理性条件、$P_3^{\\times d}$ 在 $t_0=\\pi/\\sqrt2$ 的完美传态与通信距离 $2\\log_3 N$、式 (52)/(54) 经典随机游走平均 hitting time 与量子常数时间的指数分离，以及式 (60) 工程化链在 $t_0=\\pi/2$ 的任意长度完美传态。",
-  "result": "完整复现。d=1..4 时 P_3^{xd} 量子完美传态概率均为 1（矩阵演化 d=4 误差 <1e-12），经典闭式 4/14/40/114 与 Markov 链基本矩阵精确解 d=1..3 的 4/18/55.285714 一致；N_C=2..20 工程化链传输概率均为 1（误差 <1e-12）；N=4..20 的 cos(2 theta)/cos(theta) 均为无理数。",
-  "limitations": "只要求仿真复现，未搭建自旋网络硬件；单激发子空间矩阵演化等价于任意二能级输入态传输（全局相位可由局域相位门修正）。",
+  "scope": "路径积量子演化、经典到达时间和工程链",
+  "result": "量子传输时间 π/√2，概率与 1 相差小于 10⁻¹¹。d=2、3、4 的经典精确值 18、55.285714、155.657143，与缩并链差小于 10⁻⁹。",
+  "limitations": "式 (52) 是渐近估计，相应值 14、40、114，差 4、15.285714、41.657143。均匀链限制沿用原文谱论证，有限分母逼近仅作示例。",
   "python": "3.11.15",
   "dependencies": "NumPy 1.26.4, SciPy 1.12.0, Matplotlib 3.7.2.",
   "command": [
@@ -38,12 +38,18 @@
   ],
   "reproduction_guide": "CHRISTANDL_ARBITRARY_TRANSFER_COMPARISON.md",
   "sha256": {
-    "scripts/christandl_arbitrary_transfer.py": "cf32cd78ea43db96b55a36e44308138c30a0b7cc4b5aab38cf3ecc3d769241e4",
+    "scripts/christandl_arbitrary_transfer.py": "87dad810cefe5698b6020eba0fc0701a717becb7375b198707766f6ace103f32",
     "tests/test_christandl_arbitrary_transfer.py": "40c529b7113b11ceeeb966eb62e7a0324e24dd7347d2fb7025e7e363bb7d904a",
     "results/christandl-arbitrary-transfer-20261220/protocol.md": "8f1d12b151d4cdc2b9cf89fcd53acc055a55e058ff298413a3e9ce1b621d2aa4",
-    "results/christandl-arbitrary-transfer-20261220/metrics.json": "0be77615e3fe070798fd389e599caac8b4df6efad727744474c5abebd9cf4c77",
-    "results/christandl-arbitrary-transfer-20261220/comparison.csv": "c55a7230c0b4267552cc7b372b16d7b747181656c7747b619755c759dd24666f",
-    "results/christandl-arbitrary-transfer-20261220/comparison.png": "c4d4c8895fc9591cc3ad1010455f4abbc25456b06ed75f5bd1bdc7882182de9a"
+    "results/christandl-arbitrary-transfer-20261220/metrics.json": "de4b5c9552934c2438dcc528ae16704c99f60c89fcd0c4ad575661ea3612a3e0",
+    "results/christandl-arbitrary-transfer-20261220/comparison.csv": "291549145313b9354fbdee2d4cd97e9586583ad1d4386206b0e7635361139d07",
+    "results/christandl-arbitrary-transfer-20261220/comparison.png": "08c3f04cbecdbb17ce85ec4d2a6c15978dd842764ac0768c5c5bc7c0ab0fc927"
   },
-  "result_kind": "simulation"
+  "result_kind": "simulation",
+  "environment_variables": {
+    "OMP_NUM_THREADS": "1",
+    "OPENBLAS_NUM_THREADS": "1",
+    "VECLIB_MAXIMUM_THREADS": "1",
+    "MKL_NUM_THREADS": "1"
+  }
 }

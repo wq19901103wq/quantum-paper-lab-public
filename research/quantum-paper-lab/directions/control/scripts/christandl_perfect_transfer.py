@@ -7,7 +7,6 @@ from pathlib import Path
 
 import numpy as np
 from scipy.linalg import eigh, expm
-from scipy.optimize import minimize_scalar
 
 ROOT = Path(__file__).resolve().parents[1]
 BASE = ROOT / "results/christandl-perfect-transfer-20261219"
@@ -49,6 +48,15 @@ def hypercube_adjacency(d):
     return A
 
 
+def path3_product_adjacency(d):
+    """Adjacency of P_3^x d, built directly as a Cartesian graph product."""
+    path = np.diag(np.ones(2), 1) + np.diag(np.ones(2), -1)
+    result = np.zeros((1, 1))
+    for _ in range(d):
+        result = np.kron(result, np.eye(3)) + np.kron(np.eye(result.shape[0]), path)
+    return result
+
+
 def column_projection(A, d):
     """Project the hypercube adjacency matrix onto Hamming-weight column states."""
     N = 1 << d
@@ -68,6 +76,24 @@ def transfer_prob(H, t):
     w, v = eigh(H)
     amps = np.exp(-1j * w * t) @ (v[N - 1, :] * v[0, :])
     return float(abs(amps) ** 2)
+
+
+def maximize_bounded(func, lo, hi, tol=1e-12):
+    """Golden-section maximization on one grid-local interval."""
+    ratio = (math.sqrt(5.0) - 1.0) / 2.0
+    x1, x2 = hi - ratio * (hi - lo), lo + ratio * (hi - lo)
+    f1, f2 = func(x1), func(x2)
+    while hi - lo > tol:
+        if f1 < f2:
+            lo, x1, f1 = x1, x2, f2
+            x2 = lo + ratio * (hi - lo)
+            f2 = func(x2)
+        else:
+            hi, x2, f2 = x2, x1, f1
+            x1 = hi - ratio * (hi - lo)
+            f1 = func(x1)
+    x = 0.5 * (lo + hi)
+    return x, func(x)
 
 
 def heisenberg_single_excitation(J, B):
@@ -101,10 +127,10 @@ def run(output, plot=False):
             w, v = eigh(H)
             amps = np.abs(np.exp(-1j * np.outer(ts, w)) @ (v[-1, :] * v[0, :])) ** 2
             i = int(np.argmax(amps))
-            res = minimize_scalar(lambda t: -transfer_prob(H, t),
-                                  bounds=(ts[max(0, i - 2)], ts[min(len(ts) - 1, i + 2)]), method="bounded")
-            rows.append(dict(check="uniform_max_prob", N=N, time=float(res.x), value=float(-res.fun),
-                             analytic=float(-res.fun), paper=1.0, diff=float(-res.fun) - 1.0))
+            t_peak, p_peak = maximize_bounded(lambda t: transfer_prob(H, t),
+                                              ts[max(0, i - 2)], ts[min(len(ts) - 1, i + 2)])
+            rows.append(dict(check="uniform_max_prob", N=N, time=t_peak, value=p_peak,
+                             analytic=None, paper=1.0, diff=p_peak - 1.0))
 
     # 2. Engineered chain: equally spaced spin-S spectrum and perfect transfer at t = pi/lambda.
     lam = 2.0
@@ -146,9 +172,10 @@ def run(output, plot=False):
     for d in range(1, 5):
         N = 3 ** d
         t_id = math.pi / math.sqrt(2.0)
+        p_num = transfer_prob(path3_product_adjacency(d), t_id)
         p_ana = abs(-math.sin(t_id / math.sqrt(2.0)) ** 2) ** (2 * d)
-        rows.append(dict(check="two_link_hypercube", N=N, time=t_id, value=p_ana, analytic=p_ana,
-                         paper=1.0, diff=p_ana - 1.0))
+        rows.append(dict(check="two_link_hypercube", N=N, time=t_id, value=p_num, analytic=p_ana,
+                         paper=1.0, diff=p_num - 1.0))
         rows.append(dict(check="two_link_distance_2log3N", N=N, time=t_id, value=2.0 * math.log(N) / math.log(3.0),
                          analytic=2 * d, paper=2 * d, diff=0.0))
 
@@ -173,7 +200,7 @@ def run(output, plot=False):
         paper_reproduced=bool(passed),
         uniform_chain_max_probs={str(r["N"]): r["value"] for r in rows if r["check"] == "uniform_max_prob"},
         checks_summary={k: sum(1 for r in rows if r["check"] == k) for k in sorted({r["check"] for r in rows})},
-        note="Uniform chain N>=4 has no perfect transfer in [0,200]; hypercube and engineered chains reach |F|=1 to machine precision.",
+        note="Uniform-chain N>=4 maxima are finite-window numerical diagnostics; the no-perfect-transfer conclusion follows from the paper's analytic classification. Two-link products are checked by independent full-graph evolution.",
         rows=rows,
     )
     output.parent.mkdir(parents=True, exist_ok=True)

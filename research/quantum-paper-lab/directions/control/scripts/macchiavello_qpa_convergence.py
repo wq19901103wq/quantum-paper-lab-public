@@ -115,8 +115,8 @@ def run(output, plot=False):
             w, _ = qpa_map(w)
         boundary_cases[name] = dict(final_weights=w.tolist(), max_weight=float(np.max(w)))
 
-    passed = (max_map_diff < 1e-13 and max_id_diff < 1e-13 and max_g < 0.0 and mono_violations == 0
-              and abs(y0 - 0.205122) < 1e-6 and fig1[1]["a"] < fig1[0]["a"] and fig1[1]["f"] > fig1[0]["f"]
+    passed = (max_map_diff <= 1e-14 and max_id_diff <= 1e-14 and max_g < 0.0 and mono_violations == 0
+              and abs(y0 - 0.205122) <= 5e-7 and fig1[1]["a"] < fig1[0]["a"] and fig1[1]["f"] > fig1[0]["f"]
               and boundary_cases["all<0.5"]["max_weight"] < 0.5)
     metrics = dict(
         paper_reproduced=bool(passed),

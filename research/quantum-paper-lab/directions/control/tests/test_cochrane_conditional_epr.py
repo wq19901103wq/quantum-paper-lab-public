@@ -19,8 +19,8 @@ class CochraneConditionalEPR(unittest.TestCase):
         self.assertAlmostEqual(integral, 2 * math.pi, delta=1e-3)
 
     def test_coherent_and_number_phase_ordering(self):
-        f_std = 0.9
-        f_ps = 0.924585
+        f_std = co.cf_fidelity("gaussian", "coherent", math.atanh(0.8))
+        f_ps = co.cf_fidelity("photon_subtracted", "coherent", math.atanh(0.8))
         self.assertLess(abs(f_std - 0.9), 1e-4)
         self.assertLess(abs(f_ps - 0.9246), 1e-4)
         for k in (0, 5):
@@ -31,7 +31,10 @@ class CochraneConditionalEPR(unittest.TestCase):
     def test_replay(self):
         with tempfile.TemporaryDirectory() as tmp:
             res = co.run(Path(tmp) / "metrics.json")
-            self.assertTrue(res["paper_reproduced"])
+            self.assertFalse(res["paper_reproduced"])
+            self.assertTrue(res["local_checks_passed"])
+            self.assertAlmostEqual(res["fig9_max_improvement"]["lam"], 0.37, delta=0.005)
+            self.assertAlmostEqual(res["fig9_relative_maximum"]["lam"], 0.3222, delta=1e-4)
 
 
 if __name__ == "__main__":

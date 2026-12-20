@@ -5,37 +5,45 @@
       "d": 1,
       "N": 3,
       "quantum_time": 2.221441469079183,
-      "quantum_prob": 1.0,
-      "classical_formula": 4.0,
+      "quantum_prob": 0.9999999999999993,
+      "quantum_formula": 1.0,
+      "classical_asymptotic": 4.0,
       "classical_exact": 4.0,
-      "ratio_cl_to_q": 1.8006326323142121
+      "ratio_cl_to_q": 1.8006326323142121,
+      "classical_lumped": 4.0
     },
     {
       "d": 2,
       "N": 9,
       "quantum_time": 2.221441469079183,
       "quantum_prob": 1.0,
-      "classical_formula": 14.0,
+      "quantum_formula": 1.0,
+      "classical_asymptotic": 14.0,
       "classical_exact": 17.99999999999999,
-      "ratio_cl_to_q": 6.3022142130997425
+      "ratio_cl_to_q": 8.10284684541395,
+      "classical_lumped": 17.999999999999986
     },
     {
       "d": 3,
       "N": 27,
       "quantum_time": 2.221441469079183,
-      "quantum_prob": 1.0,
-      "classical_formula": 40.0,
-      "classical_exact": 55.285714285714384,
-      "ratio_cl_to_q": 18.006326323142122
+      "quantum_prob": 0.9999999999999996,
+      "quantum_formula": 1.0,
+      "classical_asymptotic": 40.0,
+      "classical_exact": 55.28571428571442,
+      "ratio_cl_to_q": 24.88731531091435,
+      "classical_lumped": 55.285714285714405
     },
     {
       "d": 4,
       "N": 81,
       "quantum_time": 2.221441469079183,
-      "quantum_prob": 1.0,
-      "classical_formula": 114.0,
-      "classical_exact": null,
-      "ratio_cl_to_q": 51.31803002095505
+      "quantum_prob": 0.9999999999999989,
+      "quantum_formula": 1.0,
+      "classical_asymptotic": 114.0,
+      "classical_exact": 155.6571428571425,
+      "ratio_cl_to_q": 70.07033272034147,
+      "classical_lumped": 155.6571428571428
     }
   ],
   "engineered_chain": {
@@ -66,7 +74,7 @@
       }
     ]
   },
-  "uniform_chain_irrationality": {
+  "uniform_chain_rational_approximations": {
     "checks": [
       {
         "N": 4,
@@ -172,5 +180,5 @@
       }
     ]
   },
-  "note": "Classical mean hitting time computed exactly from the 3^d-state Markov chain fundamental matrix for d=1,2,3; d=4 uses the closed-form Eq. (52)."
+  "note": "Eq. (52) is asymptotic. Markov hitting times are finite-d solutions. Rational approximants do not prove irrationality."
 }

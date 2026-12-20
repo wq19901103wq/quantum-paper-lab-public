@@ -1,48 +1,32 @@
 # Bose 未调制自旋链量子通信：最大保真度与共享纠缠对照
 
-**完整复现。** 2026 年 12 月 19 日计为第 14 篇完整复现。用原文式 (dct) 的离散余弦变换（DCT）本征展开精确求解开链单激发振幅 $f^N_{N,1}(t)$，在 $t_0\in[0,4000/J]$ 内搜索最大值，$N=2,\dots,80$ 共 **79 个保真度柱状值**和 **320 个纠缠曲线顶点**全部吻合：保真度最大绝对差 $4.57\times10^{-4}$，纠缠最大绝对差 $7.87\times10^{-4}$（均为 MATLAB 整数 EPS 坐标舍入量级，1 单位约为 $2.37\times10^{-4}$）。正文列出的 $N=2,4$ 完美传态、$N=8$ 近完美传态、$N=80$ 超过经典极限 $2/3$、纠缠约 $0.45$、四环完美传态及大 $N$ 的 $1.3499N^{-1/3}$ 标度全部复算成立。
+**部分复现**　图 2 的 79 根柱和 79 个纠缠点最大绝对差分别为 0.000457、0.000787。N=80 时保真度 0.687688，高于 2/3。
 
-S. Bose，[Quantum Communication Through an Unmodulated Spin Chain](https://doi.org/10.1103/PhysRevLett.91.207901)，Phys. Rev. Lett. 91, 207901 (2003)。依据 [arXiv:quant-ph/0212041v2 源包](https://arxiv.org/src/quant-ph/0212041)中的 TeX 与 MATLAB EPS 矢量图 `QTransplot1rfinal.eps` 复算，未使用作者 MATLAB 搜索脚本。
+旧报告将绘图顶点数写成 320 个独立值。图 3 的最优时间尚未逐点对照。
 
-![Bose 图 2 的 79 个保真度柱与 320 个纠缠曲线顶点对照](results/bose-spin-chain-20261219/comparison.png)
+## 原文和比较范围
 
-## 主图逐点对照
+[Quantum Communication Through an Unmodulated Spin Chain](https://arxiv.org/abs/quant-ph/0212041)，Physical Review Letters 91, 207901 (2003)，arXiv:quant-ph/0212041v2。式 (fid)–(dct)、式 (line) 后渐近式、图 2 及 QTransplot1rfinal.eps。
 
-横轴按 $x=899\mapsto N=0$、$x=6188\mapsto N=80$ 标定；纵轴按 $y=4614\mapsto 0$、$y=389\mapsto 1.0$ 标定。差值为本次精确 DCT 值减原图矢量读数。
+原文目标包括图 2（N=2..80）最大保真度柱、最大共享纠缠曲线，N=2,4,8,80 的数值结论，四自旋环完美传态与 Airy 渐近式。 图 3 的最优时间。
 
-| 指标 | 点数 | 原文图值范围 | 本次最大绝对差 | RMSE 量级 | 结果 |
-|---|---:|---|---:|---:|---|
-| 图 2 最大保真度柱 $F=\frac12+\frac{|f|}{3}+\frac{|f|^2}{6}$ | 79（$N=2..80$） | 0.688–1.000 | $4.57\times10^{-4}$ | $2.3\times10^{-4}$ | 通过 |
-| 图 2 最大共享纠缠 $\mathcal E=|f|$ | 320 | 0.458–1.000 | $7.87\times10^{-4}$ | $3.5\times10^{-4}$ | 通过 |
+单激发谱演化和图 2 矢量坐标。按所列参数和取点计算。无模型训练。对照条件和容差沿用[原协议](results/bose-spin-chain-20261219/protocol.md)。
 
-## 正文解析结论与数值核对
+按 N=2 到 80 各取一个最大值。路径绘制命令中的重复坐标不增加样本数。位点振幅由正交本征基的首末两行相乘再加权求和。
 
-| 项目 | 原文结论 | 本次复算 | 差值 | 结果 |
-|---|---|---|---:|---|
-| $N=2$ 完美传态 | $F=1.000$ | $1.000000$（$2Jt_0$ 可达 $2\pi$ 的任意周期） | $0$ | 通过 |
-| $N=4$ 完美传态 | $F=1.000$ | $0.999986$（四位小数舍入 $1.0000$） | $-1.4\times10^{-5}$ | 通过 |
-| $N=8$ 近完美传态 | $F=0.994$ | 原图柱 $0.99408$；连续最优 $0.99454$（两位小数后第三位 $0.995$，原文取三位截断或离散网格值） | $+4.6\times10^{-4}$（对原图柱） | 通过 |
-| $N=7,10,11,13,14$ 保真度超 0.9 | 均 $>0.9$（同区间另有 $N=8,9$ 亦 $>0.9$） | $0.9831, 0.9342, 0.9671, 0.9400, 0.9304$ | 与原图柱差 $\le4.6\times10^{-4}$ | 通过 |
-| $N\le21$ 且被 3 整除的链 | 保真度低于 $N+1$ 与 $N+2$ | $N=3,6,9,12,15,18,21$ 全部满足 | — | 通过 |
-| $N=80$ 最大保真度 | 超过经典极限 $2/3\approx0.6667$ | $0.687688$（原图柱 $0.68769$） | $+0.0210$（相对 $2/3$） | 通过 |
-| $N=80$ 最大纠缠 | 约 $0.45$ | $0.458125$（原图曲线一致） | $+0.0081$（相对 $0.45$） | 通过 |
-| 四自旋环对径完美传态 | $2N=4$ 环在 $t_0$ 处完美传态 | $2Jt_0=2\pi$ 时 $|f|=1.000000$ | $0$ | 通过 |
-| Airy 渐近式 $\mathcal E\approx1.3499N^{-1/3}$ | $N=10^3$ 为 $0.135$；$N=10^{12}$ 为 $1.35\times10^{-4}$ | $0.134990$；$1.34990\times10^{-4}$ | $-1.0\times10^{-5}$；$-1.0\times10^{-9}$ | 通过 |
-| 式 (line) 印刷贝塞尔级数 | $(-1)^k(J_{N+Nk}+iJ'_{N+Nk})$ | 与精确 DCT 振幅不符（缺 Jacobi–Anger 展开的 $(-i)^{N+Nk}$ 相位因子） | — | 印刷相位因子差异，主图直接用精确 DCT |
+本地复跑读取[矢量原图坐标](results/bose-spin-chain-20261219/reference.csv)。
 
-注：图 3 的 $\alpha=\log_{10}(2Jt_0)$ 依赖作者在 $[0,4000/J]$ 网格上选中的具体极大点（原文明确说明不保证为最早或连续最优时刻），本次输出连续最优 $t_0$ 供参考，不纳入通过判据。原文式 (dct) 的 $\cos[\frac{\pi}{2N}(m-1)(2j-1)]$ 对应反射端点边界条件；若误写为 $(j-1)$ 会导致 $N=2$ 在 $t=0$ 振幅错误为 1，已用正交完备性检验排除。
+[本次图](results/bose-spin-chain-20261219/comparison.png) · [逐项数据](results/bose-spin-chain-20261219/comparison.csv) · [计算结果](results/bose-spin-chain-20261219/metrics.json) · [运行记录](results/bose-spin-chain-20261219/run.json)
 
 ## 复跑
 
-在 `research/quantum-paper-lab/directions/control` 下使用 Python 3.11.15（NumPy 1.26.4、SciPy 1.12.0、Matplotlib 3.7.2）：
+在 `directions/control` 下使用 Python 3.11.15、NumPy 1.26.4, SciPy 1.12.0, Matplotlib 3.7.2。运行[脚本](scripts/bose_spin_chain.py)及[测试](tests/test_bose_spin_chain.py)。
 
-```sh
-# 离线复跑（读取已归档的 reference.csv）
-.venv/bin/python -B scripts/bose_spin_chain.py --output results/bose-spin-chain-20261219/metrics.json --plot
+~~~sh
+export OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1 MKL_NUM_THREADS=1
+out=$(mktemp -d)
+.venv/bin/python -B scripts/bose_spin_chain.py --output "$out/metrics.json" --plot
+.venv/bin/python -B -m unittest discover -s tests -p test_bose_spin_chain.py
+~~~
 
-# 从 arXiv 源包重新提取矢量图
-.venv/bin/python -B scripts/bose_spin_chain.py --source 0212041.tar.gz --output replay/bose-spin-chain/metrics.json
-
-# 回归测试
-.venv/bin/python -B -m unittest discover -s tests -p "test_bose_spin_chain.py"
-```
+2026-12-20 复核。保留[复核前报告](https://github.com/wq19901103wq/quantum-paper-lab-public/blob/399552cbfe6a79b105366bbad529ff0277e4bfde/research/quantum-paper-lab/directions/control/BOSE_SPIN_CHAIN_COMPARISON.md)与[原始输出](https://github.com/wq19901103wq/quantum-paper-lab-public/blob/399552cbfe6a79b105366bbad529ff0277e4bfde/research/quantum-paper-lab/directions/control/results/bose-spin-chain-20261219/metrics.json)用于追溯，旧结论已由本页更新。

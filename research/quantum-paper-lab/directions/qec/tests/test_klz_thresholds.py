@@ -22,13 +22,15 @@ class KLZThresholds(unittest.TestCase):
         self.assertEqual(klz.min_levels(1e6, 1e-3, 1e-3), 2)
         conj = klz.check_conjugation()
         self.assertEqual(len(conj), 9)
+        self.assertEqual(sum(c["exact"] for c in conj), 7)
+        self.assertEqual([c["identity"] for c in conj if not c["up_to_phase"]], ["NSi = -i SiN"])
         mismatches = [c["identity"] for c in conj if not c["exact"]]
         self.assertEqual(set(mismatches), {"NSi = -i SiN", "(S⊗I)N2 = -N2(S⊗I)"})
 
     def test_replay(self):
         with tempfile.TemporaryDirectory() as tmp:
             res = klz.run(Path(tmp)/"metrics.json")
-            self.assertTrue(res["paper_reproduced"])
+            self.assertFalse(res["paper_reproduced"])
             self.assertTrue(res["macro_exact_match"])
             self.assertTrue(res["threshold_match"])
 

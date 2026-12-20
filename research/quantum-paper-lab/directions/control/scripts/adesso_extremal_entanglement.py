@@ -90,7 +90,6 @@ def run(output, plot=False):
             cm4 = cm_from_standard(a, b, cp, cm)
             nu_m, nu_p, nu_t = sympl_and_pt_min(cm4)
             # Eq. (64) analytical nu_-
-            nu_minus_ana = math.sqrt(0.5 * ((a - b) ** 2 / (a * b) + 2.0) + 0.0) if False else None
             # Check purity and GMEMS cross-check with Adesso 2005 (lambda=+1)
             s = 0.5 * (a + b); d = 0.5 * (a - b); g = 1.0 / mu
             cp05, cm05 = ag.cm_params(s, d, g, +1.0)[2:]
@@ -151,7 +150,8 @@ def run(output, plot=False):
               and region_counts["coexistence"] > 0 and region_counts["entangled_only"] > 0
               and ent_death_rows[0]["entangled"] and not ent_death_rows[-1]["entangled"])
     metrics = dict(
-        paper_reproduced=bool(passed),
+        paper_reproduced=False,
+        local_checks_passed=bool(passed),
         glems_spectrum_max_err=max_spec_err,
         cross_check_adesso2005_max_diff=max_cross_2005,
         eq91_min_log_negativity_max_err=max_en_min_closed_err,

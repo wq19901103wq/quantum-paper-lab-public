@@ -4,17 +4,17 @@
     "direction": "control",
     "environment": ".venv",
     "script": "scripts/asenjo_quasi_1d_green.py",
-    "scope": "复算 Atom-light interactions in quasi-1D nanostructures: a Green's function perspective 的解析模型、数值仿真与主图/主表定量结果。判据见 directions/control/results/asenjo-quasi-1d-green-20261220/protocol.md。"
+    "scope": "准一维格林函数、集体模与透射谱"
   },
   "date": "2026-12-20",
   "status": "passed",
   "status_scope": "execution",
   "exit_code": 0,
   "paper_id": "doi:10.1103/PhysRevA.95.033813",
-  "paper_reproduced": true,
-  "scope": "复算 Atom-light interactions in quasi-1D nanostructures: a Green's function perspective 的解析模型、数值仿真与主图/主表定量结果。判据见 directions/control/results/asenjo-quasi-1d-green-20261220/protocol.md。",
-  "result": "完整复现。式 (13)/(14) Fano 线形差 ≤2.8e-14；5 原子链在 d=lambda_p/2 处亮模衰减率 5.000000、暗模 ≤4e-16；20 原子规则与随机填充透射谱及 Beer-Lambert 基线吻合；带隙 Toeplitz 矩阵在 kappa_x*d->0 时单亮模本征值 10*J_max。",
-  "limitations": "图 3(b) 反射谱与图 5 EIT 未纳入本次指标；近邻近似 (29a) 在 kappa_x*d<1 时偏离精确 Toeplitz 本征值属原文预期。",
+  "paper_reproduced": false,
+  "scope": "准一维格林函数、集体模与透射谱",
+  "result": "补做直接解线性方程，11 种几何下与透射乘积式最大差 5.14×10⁻¹⁵。半波长间距的 5 原子链有一个亮模和四个暗模。",
+  "limitations": "尚缺图 3(b) 反射谱和图 5 的电磁诱导透明。",
   "python": "3.11.15",
   "dependencies": "NumPy 1.26.4, SciPy 1.12.0, Matplotlib 3.7.2.",
   "command": [
@@ -38,12 +38,18 @@
   ],
   "reproduction_guide": "ASENJO_QUASI_1D_GREEN_COMPARISON.md",
   "sha256": {
-    "scripts/asenjo_quasi_1d_green.py": "77e415db8d9bf062bc6a284b352eb4dcd0f15bb95f3d32393921c877c8934179",
-    "tests/test_asenjo_quasi_1d_green.py": "d02de200fdc0464e03a6c96b2e9b7719981160a3b21b2c0d894bdc9b435a563d",
+    "scripts/asenjo_quasi_1d_green.py": "e80abf4d76258aaebb249e5906a61c45d50f73c10d4e00166e832b168435101f",
+    "tests/test_asenjo_quasi_1d_green.py": "267036c24fbab831ba941660825c427976a3780a7d95f990f63f49a4103f1a76",
     "directions/control/results/asenjo-quasi-1d-green-20261220/protocol.md": "f8ef6c2e8ce69469698e47bcb9a94d9a53b224e75826297594db8ee676026ffc",
-    "directions/control/results/asenjo-quasi-1d-green-20261220/metrics.json": "8d39daf29ea6626b279a3c7bf73336bf6851cd8a3ce3aff6033ecd9bc4976185",
+    "directions/control/results/asenjo-quasi-1d-green-20261220/metrics.json": "8f73b6b36a41a97318779dbd706c8ff17ad2adab88e091f28b9f0fefd243b92e",
     "directions/control/results/asenjo-quasi-1d-green-20261220/comparison.csv": "1c29ca554076ce1f8ae799f8cd7956956b1e6235a3f7a04b9f2ccb2d80759c7b",
     "directions/control/results/asenjo-quasi-1d-green-20261220/comparison.png": "5ced114e2fbc194770cb15baf6781037c50013ac21dcd839a52b1b3a6262f20f"
   },
-  "result_kind": "simulation"
+  "result_kind": "simulation",
+  "environment_variables": {
+    "OMP_NUM_THREADS": "1",
+    "OPENBLAS_NUM_THREADS": "1",
+    "VECLIB_MAXIMUM_THREADS": "1",
+    "MKL_NUM_THREADS": "1"
+  }
 }

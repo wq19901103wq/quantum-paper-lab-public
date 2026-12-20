@@ -71,7 +71,6 @@ def interval_scheme_1(X, Y, Z, U, F0=0.8, s_max=12):
     best = None
     for s in range(0, s_max + 1):
         fs = 1.0 - (2.0 / 3.0) ** s * (1.0 - F0)
-        xn_base = (fs * 2 ** 1 - 1.0) / (2 ** 1 - 1.0) if False else None
         # xn = (2^n*Fs - 1)/(2^n - 1); P0 = 2^(s-1)*U
         p0 = (2.0 ** (s - 1)) * U if s >= 1 else 0.5 * U
         ns = [n for n in range(2, 500) if cost_ratio_noisy(n, X, Y, Z, p0, fs ** (n - 1)) < 1.0]
@@ -117,7 +116,7 @@ def run(output, plot=False):
     U = 2.0
     sch1 = interval_scheme_1(150.0, Y, Z, U, F0=0.6)
     sch2 = interval_scheme_2(150.0, Y, Z, b=1.5, a=0.8, F0=0.6)
-    # Fig. 4 dephasing check: extra factor exp(2*gtc*(n-1)) on optimal phases
+    # Local dephasing check (v2 Fig. 3): extra factor exp(2*gtc*(n-1)) on optimal phases
     gtc = 0.02
     eps = 1e-2
     phi1 = math.pi / 2.0
@@ -142,7 +141,8 @@ def run(output, plot=False):
               and abs(eps1 - eps1_expected) < 1e-10
               and all(abs(v["extra_factor"] - v["theoretical_factor"]) < 1e-10 for v in deph.values()))
     metrics = dict(
-        paper_reproduced=bool(passed),
+        paper_reproduced=False,
+        local_checks_passed=bool(passed),
         fig2_thresholds=fig2,
         purification_scheme1=sch1,
         purification_scheme2=sch2,

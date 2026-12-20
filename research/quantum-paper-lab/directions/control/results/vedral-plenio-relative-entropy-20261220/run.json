@@ -4,17 +4,17 @@
     "direction": "control",
     "environment": ".venv",
     "script": "scripts/vedral_plenio_relative_entropy.py",
-    "scope": "复算 Entanglement Measures and Purification Procedures 的解析模型、数值仿真与主图/主表定量结果。判据见 directions/control/results/vedral-plenio-relative-entropy-20261220/protocol.md。"
+    "scope": "相对熵的实 X 态约束优化与 Werner 曲线"
   },
   "date": "2026-12-20",
   "status": "passed",
   "status_scope": "execution",
   "exit_code": 0,
   "paper_id": "doi:10.1103/PhysRevA.57.1619",
-  "paper_reproduced": true,
-  "scope": "复算 Entanglement Measures and Purification Procedures 的解析模型、数值仿真与主图/主表定量结果。判据见 directions/control/results/vedral-plenio-relative-entropy-20261220/protocol.md。",
-  "result": "完整复现。纯态 E_B<=E_R 全符；例 1–4 闭式与 PPT/可分 X 态最小化最大差 4.5e-7 nats；Werner 态 E_F-E_R 下界违背量为 0。预印本式 (62)、(66) 判别式排版笔误按精确本征值核对并单列。",
-  "limitations": "预印本式 (62)、(66) 判别式排版差异单列，按精确本征值计算。",
+  "paper_reproduced": false,
+  "scope": "相对熵的实 X 态约束优化与 Werner 曲线",
+  "result": "修正图 2 横轴后，F=0.5 的形成纠缠由 0.117619 bit 回到 0。多初值并含边界的实 X 态最小化与例 1–4 闭式最大差 4.67×10⁻¹² nats。",
+  "limitations": "搜索限于实 X 态，未完成一般两比特 PPT 可行集的优化。",
   "python": "3.11.15",
   "dependencies": "NumPy 1.26.4, SciPy 1.12.0, Matplotlib 3.7.2.",
   "command": [
@@ -38,12 +38,18 @@
   ],
   "reproduction_guide": "VEDRAL_PLENIO_RELATIVE_ENTROPY_COMPARISON.md",
   "sha256": {
-    "scripts/vedral_plenio_relative_entropy.py": "8a6ef79818b3d028392694200f80341828f01c6a03f81b13a0155b7c877c721d",
-    "tests/test_vedral_plenio_relative_entropy.py": "5f66a4132f25c4630064b1b048b282a22e1032fddcb3cbcc2884ab0693cc4238",
+    "scripts/vedral_plenio_relative_entropy.py": "917ac110646e9569530ed528b20f85f5540837a42a84e956efa3ba35a6dc3a6a",
+    "tests/test_vedral_plenio_relative_entropy.py": "89d5542847d0479fc1e15bedffda7a6876278257394a397c0b5f0fff572a833f",
     "directions/control/results/vedral-plenio-relative-entropy-20261220/protocol.md": "c52b318bf97dfdbd1dfcf47b208bcec9c996f7232d1620b493456304a9ea3986",
-    "directions/control/results/vedral-plenio-relative-entropy-20261220/metrics.json": "9afa8b5fc435a1f49199bb116521121a0457ed1ee7ee6b753baccc11beb03ab6",
-    "directions/control/results/vedral-plenio-relative-entropy-20261220/comparison.csv": "7ad54d64e8c7eed89e4fa9c6d2aa4c30b1b67c0c09722914a744118aeaf61738",
-    "directions/control/results/vedral-plenio-relative-entropy-20261220/comparison.png": "1d082e2c59d669c133516c5c48a722bf6733d5dcd56ef3478fbbdb4030f64d35"
+    "directions/control/results/vedral-plenio-relative-entropy-20261220/metrics.json": "8ce82cbe9f3ee17562749c4b2f57bd415bf810dbba7a8217181d1c8c0ed03fc5",
+    "directions/control/results/vedral-plenio-relative-entropy-20261220/comparison.csv": "61e179bc84adae9668303c084c178b3b57e947b8f4b02641a6379dcda6ddeb4a",
+    "directions/control/results/vedral-plenio-relative-entropy-20261220/comparison.png": "4c4edd76986a00115613df13067af969631093a20072faddcc72a8b65405b902"
   },
-  "result_kind": "simulation"
+  "result_kind": "simulation",
+  "environment_variables": {
+    "OMP_NUM_THREADS": "1",
+    "OPENBLAS_NUM_THREADS": "1",
+    "VECLIB_MAXIMUM_THREADS": "1",
+    "MKL_NUM_THREADS": "1"
+  }
 }

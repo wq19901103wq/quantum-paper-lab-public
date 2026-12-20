@@ -19,7 +19,7 @@ class CiracDistributedQC(unittest.TestCase):
     def test_replay(self):
         with tempfile.TemporaryDirectory() as tmp:
             res = cq.run(Path(tmp) / "metrics.json")
-            self.assertTrue(res["paper_reproduced"])
+            self.assertFalse(res["paper_reproduced"])
             self.assertEqual(res["purification_scheme1"][0], 23)
             self.assertEqual(res["purification_scheme1"][1], 71)
 

@@ -4,17 +4,17 @@
     "direction": "control",
     "environment": ".venv",
     "script": "scripts/christandl_perfect_transfer.py",
-    "scope": "精确对角化单激发哈密顿量，核对 Christandl 等关于均匀链、超立方体、工程化链及海森堡补偿磁场的完美传态结论。"
+    "scope": "单激发邻接矩阵演化与解析传输幅度"
   },
-  "date": "2026-12-19",
+  "date": "2026-12-20",
   "status": "passed",
   "status_scope": "execution",
   "exit_code": 0,
   "paper_id": "doi:10.1103/PhysRevLett.92.187902",
   "paper_reproduced": true,
-  "scope": "精确对角化单激发哈密顿量，核对 Christandl 等关于均匀链、超立方体、工程化链及海森堡补偿磁场的完美传态结论。",
-  "result": "均匀链 N=4..12 最大概率均严格小于 1（N=4 为 0.999915）；超立方体 d=1..6、工程化链 N=2..40、列投影与海森堡等价误差均 <1e-11。",
-  "limitations": "无；原文仅有 LaTeX 示意图，无外部数据曲线，全部定量结论均经矩阵演化核对。",
+  "scope": "单激发邻接矩阵演化与解析传输幅度",
+  "result": "普通超立方体、三顶点路径的笛卡尔积和工程链均达到单位传输概率。路径积直接演化与解析值最大差 6.67×10⁻¹⁶。",
+  "limitations": "均匀链有限时间扫描只检验选定时窗。任意时刻能否完美传输沿用原文谱条件，未由采样推断。",
   "python": "3.11.15",
   "dependencies": "NumPy 1.26.4, SciPy 1.12.0, Matplotlib 3.7.2.",
   "command": [
@@ -38,12 +38,18 @@
   ],
   "reproduction_guide": "CHRISTANDL_PERFECT_TRANSFER_COMPARISON.md",
   "sha256": {
-    "scripts/christandl_perfect_transfer.py": "c853787ff649ca7793407444f72d6491bba625be62bec7e030bc002449258e81",
-    "tests/test_christandl_perfect_transfer.py": "25f5d54d3be79d63a44d3bbdc4ab527556e29eef99fc6b010bc769e82b5916fc",
+    "scripts/christandl_perfect_transfer.py": "ca05c1841233db3f318e384c9f66ced72a8fbfb43f546dcf5173dc4bfb542174",
+    "tests/test_christandl_perfect_transfer.py": "b1fab2f84a659a63850dab07e94653f5b827b1844c6522e26ad5970b7ff1a745",
     "results/christandl-perfect-transfer-20261219/protocol.md": "d5dd1b5f714b13cdbbe4b70dec881b2c30ec1300787f5b16762c9aa87befb408",
-    "results/christandl-perfect-transfer-20261219/metrics.json": "7556784a4c4ee41040ab61ba96a6ea1c8201b118c31b52d1315a74c82440aaad",
-    "results/christandl-perfect-transfer-20261219/comparison.csv": "ee7ea19c9e18a2880942c3799272fecfd5b1779b09a60cf8b38ebdeb70c6a1a9",
+    "results/christandl-perfect-transfer-20261219/metrics.json": "65b6d0da983b8218310d710557a8a72f41263b33068e213b7f97cf2ef758beb6",
+    "results/christandl-perfect-transfer-20261219/comparison.csv": "f247abeee2455baae2d4c5af1d9b02fb7148831e5e88e8a1511533d6cc406ed1",
     "results/christandl-perfect-transfer-20261219/comparison.png": "7c2497b2aab21039e622f53aeab06db5a69bf111246b5c411c201ab87232cd5b"
   },
-  "result_kind": "simulation"
+  "result_kind": "simulation",
+  "environment_variables": {
+    "OMP_NUM_THREADS": "1",
+    "OPENBLAS_NUM_THREADS": "1",
+    "VECLIB_MAXIMUM_THREADS": "1",
+    "MKL_NUM_THREADS": "1"
+  }
 }

@@ -4,17 +4,17 @@
     "direction": "control",
     "environment": ".venv",
     "script": "scripts/adesso_multipartite_cv_entanglement.py",
-    "scope": "复算式 (1)–(4) 全对称 GHZ 协方差矩阵、$1\\times K$ 对数负性层级 $E_{\\mathcal N}^{1\\times K}\\ge E_{\\mathcal N}^{1\\times(K-1)}$（$N=3..9$ 直接矩阵辛谱核对）、$1\\times N$ 与 $N$ 无关、无穷压缩极限式（不超过 $\\ln\\sqrt5\\simeq0.8047$）及图 2（$b=1.5$）随模数标度。"
+    "scope": "多模纯高斯态的约化协方差与纠缠层级"
   },
   "date": "2026-12-20",
   "status": "passed",
   "status_scope": "execution",
   "exit_code": 0,
   "paper_id": "doi:10.1103/PhysRevLett.93.220504",
-  "paper_reproduced": true,
-  "scope": "复算式 (1)–(4) 全对称 GHZ 协方差矩阵、$1\\times K$ 对数负性层级 $E_{\\mathcal N}^{1\\times K}\\ge E_{\\mathcal N}^{1\\times(K-1)}$（$N=3..9$ 直接矩阵辛谱核对）、$1\\times N$ 与 $N$ 无关、无穷压缩极限式（不超过 $\\ln\\sqrt5\\simeq0.8047$）及图 2（$b=1.5$）随模数标度。",
-  "result": "完整复现。N=3..9 全对称 GHZ 矩阵直接辛谱与等价双模计算完全一致；1xK 层级严格单调，1xN 与 N 无关（b=1.5 时恒为 0.962424 nats）；N=20、b=1e4 时 K=1..19 与无穷压缩闭式差 <1e-4 且不超过 0.804719 nats；图 2 标度吻合。",
-  "limitations": "仅纯全对称 GHZ 型高斯态（原文主要示例）；自然对数单位（nats）。",
+  "paper_reproduced": false,
+  "scope": "多模纯高斯态的约化协方差与纠缠层级",
+  "result": "从同一 12 模全态取约化矩阵，两个分区的对数负性为 0.085729、0.601671。解析式和直接计算最大差 1.45×10⁻¹⁵，极限 ln√5=0.804719。",
+  "limitations": "原计算曾改变全态大小。图 1 和图 2 原曲线还未逐点核对。",
   "python": "3.11.15",
   "dependencies": "NumPy 1.26.4, SciPy 1.12.0, Matplotlib 3.7.2.",
   "command": [
@@ -38,12 +38,18 @@
   ],
   "reproduction_guide": "ADESSO_MULTIPARTITE_CV_ENTANGLEMENT_COMPARISON.md",
   "sha256": {
-    "scripts/adesso_multipartite_cv_entanglement.py": "5229b3203401d89139643edc0883e21d7f3717e7d2428b5b60835ced6e2f3e51",
-    "tests/test_adesso_multipartite_cv_entanglement.py": "2c94bf01adb80558775f0c6f4d88bc091d47295421130dd5d02967c9b4f65aac",
+    "scripts/adesso_multipartite_cv_entanglement.py": "dc1aaeead3c910b2b93d0642e31db2b8f86bc4468c7798cd75e67479f27ea62e",
+    "tests/test_adesso_multipartite_cv_entanglement.py": "7cd8de0f52e65efc4ffbe2665906c531122023cecbd8566d1a0ec9299e7311c8",
     "results/adesso-multipartite-cv-entanglement-20261220/protocol.md": "0d3624282a2223bf13c446856853688e5f76ce2f6c08a6e3e41702fbe9c168ef",
-    "results/adesso-multipartite-cv-entanglement-20261220/metrics.json": "e4db9c98d2cc15834ffe048d2a511feda0105c61595fddef30e2dbb695f046fb",
-    "results/adesso-multipartite-cv-entanglement-20261220/comparison.csv": "7bba168af17e4739c6b9663e1dbf3c1be4ff84f903a2a4bd980b9749a0344ec8",
-    "results/adesso-multipartite-cv-entanglement-20261220/comparison.png": "f54dc8d874e93695a554f1c3fbc0a79b1b1635177e0c13a1702a9ab302317666"
+    "results/adesso-multipartite-cv-entanglement-20261220/metrics.json": "e849fa698669eeda6b4282604c2e63c66e9e74ac369ba3d95baaa7c1a95c8b44",
+    "results/adesso-multipartite-cv-entanglement-20261220/comparison.csv": "16dfc44e8954667f069bb429ce4a0f6da677f20aec9e1785e910af314d830438",
+    "results/adesso-multipartite-cv-entanglement-20261220/comparison.png": "700f3ba8ef93d640f2b80af30b6562a12ca0769bf1c040d48c8dff82fd739f80"
   },
-  "result_kind": "simulation"
+  "result_kind": "simulation",
+  "environment_variables": {
+    "OMP_NUM_THREADS": "1",
+    "OPENBLAS_NUM_THREADS": "1",
+    "VECLIB_MAXIMUM_THREADS": "1",
+    "MKL_NUM_THREADS": "1"
+  }
 }

@@ -58,17 +58,29 @@ Return CM in (Q1, Q2, P1, P2) ordering (vacuum = 1).
 
 Eq. (41): closed-form optimal single-mode determinant for GMEMS (lambda=+1).
 
+### `rim_m(a, b, cp, cm)`
+
+Wolf rim minimum, with the rank-one GLEMS limit treated as a segment.
+
+### `rim_m.determinant(t)`
+
+
+
 ### `glems_opt_m(s, d, g)`
 
-Optimal single-mode determinant m_opt for GLEMS (lambda=-1).
-
-Uses the theta=pi closed form (Eq. 37-38) when Ineq. (38) holds, and the exact Wolf et al.
-(2004) rim-ellipse minimization otherwise. The preprint's printed middle/low branches of
-Eq. (39) give unphysical m<1 or negative values for larger d and are recorded as typos.
+Use the rank-one segment for GLEMS, including the low-g branches.
 
 ### `numerical_gmems_glems_m(s, d, g)`
 
-Direct rim-ellipse minimization via Wolf et al. (2004) Eq. (30) for cross-validation.
+Wolf minimization for both extremal covariances.
+
+### `ordering_region(s, d, g)`
+
+Figure 2 regions from Eqs. (34)–(36) and (42).
+
+### `formation_bits(nu)`
+
+Pure-state entropy at the given PT minimum, or zero for nu >= 1.
 
 ### `is_physical(s, d, g)`
 
@@ -93,6 +105,14 @@ Symplectic eigenvalues of a 2n x 2n CM in vacuum=1 units.
 ### `direct_log_negativity(cm, n_pt=1)`
 
 Exact log-negativity (natural log) from the PT symplectic spectrum.
+
+### `ghz_covariance(b, n_modes)`
+
+
+
+### `localized_log_negativity(b, e1, e2, k)`
+
+Two-mode PT invariants for the first mode and the collective mode of the other K.
 
 ### `run(output, plot=False)`
 
@@ -212,7 +232,7 @@ Eq. (12): product over collective eigenvalues lambda_xi = J_xi + i*Gamma_xi/2.
 
 ### `trans_linear_system(delta, g_mat, gp)`
 
-Solve M sigma = -Omega with uniform driving and compute t/t0 = 1 - (i*g1d/2)*sum(sigma)/(delta+i*gp/2).
+Forward transmission for ordered sites in a uniform lossless waveguide.
 
 ### `beer_lambert_t(delta, N, g1d, gp)`
 
@@ -2411,9 +2431,17 @@ Eqs. (71), (74), (77): entanglement, additive steering, multiplicative steering 
 
 Direct evaluation of steering criteria LHS/RHS for rho_W = mu|psi-><psi-| + (1-mu)I/4.
 
+### `werner_ratios(mu)`
+
+
+
 ### `werner_thresholds()`
 
 
+
+### `threshold_from_gap(gap)`
+
+Locate a sign change on the physical Werner interval by bisection.
 
 ### `run(output, plot=False)`
 
@@ -2467,6 +2495,10 @@ Eq. (eq:transferamplitude): F(t) = [-i sin(lambda t / 2)]^{N-1}.
 
 Adjacency matrix of the d-dimensional hypercube K_2^{x d} (N = 2^d vertices).
 
+### `path3_product_adjacency(d)`
+
+Adjacency of P_3^x d, built directly as a Cartesian graph product.
+
 ### `column_projection(A, d)`
 
 Project the hypercube adjacency matrix onto Hamming-weight column states.
@@ -2474,6 +2506,10 @@ Project the hypercube adjacency matrix onto Hamming-weight column states.
 ### `transfer_prob(H, t)`
 
 |F(t)|^2 between sites 0 and N-1 from matrix evolution in the single-excitation subspace.
+
+### `maximize_bounded(func, lo, hi, tol=1e-12)`
+
+Golden-section maximization on one grid-local interval.
 
 ### `heisenberg_single_excitation(J, B)`
 
@@ -2871,11 +2907,11 @@ Cochrane, Ralph & Milburn, PRA 65, 062306 (2002): conditional two-mode squeezed 
 
 Von Neumann entropy (ebits) of standard TMSV with lambda = tanh r.
 
-### `entropy_photon_subtracted(lam, n_max=80)`
+### `entropy_photon_subtracted(lam, n_max=512)`
 
 Eq. (1): S = -sum p_n log2 p_n with p_n = (1-lam^2)^3/(1+lam^2) * (n+1)^2 lam^{2n}.
 
-### `phase_sum_prob(phi, lam, n_max=80)`
+### `phase_sum_prob(phi, lam, n_max=512)`
 
 Eq. (52): joint phase probability P(phi_+) for photon-subtracted EPR state.
 
@@ -4459,17 +4495,9 @@ Effective cavity detuning, decay length L/a, atomic population P_e and photonic 
 
 ### `momentum_space_bound_state(Delta_beta, alpha=10.6, k0a=math.pi, n_k=4000)`
 
-Direct single-excitation diagonalization/pole solve of the quadratic-band Hamiltonian in momentum space.
-
-Dispersion near k0=pi/a: omega_k/omega_b = 1 - alpha*(k-k0)^2/(k0^2) (upper band edge).
-Pole condition: (omega_a - omega_b) = integral g^2 |u_k(0)|^2 / (omega - omega_k) dk,
-which gives (delta - Delta)*sqrt(delta) = 2*beta^(3/2) with beta = pi*g^2*|u|^2*k0/(4*alpha*omega_b).
+Solve the pole by quadrature in the continuum quadratic band.
 
 ### `momentum_space_bound_state.pole_eq(delta)`
-
-
-
-### `momentum_space_bound_state.pole_eq.integrand(q)`
 
 
 
@@ -4885,7 +4913,7 @@ Duan, Giedke, Cirac & Zoller, PRL 84, 2722 (2000): inseparability criterion for 
 
 ### `dgcz_variance(n, c, cp, a=1.0)`
 
-Total variance of u = a x1 + x2/a, v = a p1 - cp x2 (with c, cp correlations in standard form I).
+Total variance of u = |a| x1 + x2/a, v = |a| p1 - p2/a (with c, cp correlations in standard form I).
 
 In [x,p]=i units, single-mode vacuum variance is 1/2. For symmetric standard form n=m,
 <x1^2>=<x2^2>=<p1^2>=<p2^2>=n/2, <x1 x2>=c/2, <p1 p2>=cp/2.
@@ -5325,6 +5353,10 @@ Coffman-Kundu-Wootters 3-tangle tau = |sum ...| for a 3-qubit pure state.
 
 
 
+### `apply_local_maps(psi, maps)`
+
+
+
 ### `run(output, plot=False)`
 
 
@@ -5353,11 +5385,7 @@ Returns (rho_kept, p_even).
 
 ### `purify_step_exact(rho, p2=1.0, eta=1.0, scheme='A')`
 
-One purification step on two identical 2-qubit states (4 qubits total).
-
-### `noisy_cnot_pair(rho, p, qubits)`
-
-Depolarize a 2-qubit pair (q0,q1) of a 4-qubit state: rho -> p*rho + (1-p)/4 Tr_pair(rho) x I_pair.
+One bilateral purification step on two identical states.
 
 ### `dur_eq9(F, p2, eta)`
 
@@ -5367,43 +5395,35 @@ Eq. (9): analytic Scheme A purification fidelity F'.
 
 Eq. (11): F_min, F_max.
 
+### `purification_rounds(rho, p2, eta, target, scheme)`
+
+Return the final state and physical postselection probabilities, or None on failure.
+
 ### `resources_scheme_ab(p2, eta, F_start, F_target=0.96, scheme='A')`
 
-Eq. (10): average elementary pairs M to go from F_start back to >= F_target.
+Eq. (10): expected inputs per successful output at the first target crossing.
 
 ### `swapping_fidelity(F, N, p1=1.0, p2=1.0, eta=1.0)`
 
 Eq. (19): fidelity after connecting N Werner pairs in series.
 
+### `swap_pair(left, right, p1, p2, eta)`
+
+Project the middle qubits onto Bell outcomes and correct the end pair.
+
 ### `simulate_swapping(F, N, p1=1.0, p2=1.0, eta=1.0)`
 
-Exact density-matrix entanglement swapping for N pairs.
 
-### `nested_scheme_c(p2, eta, F0=0.96, L=2, n_levels=7, seed=42)`
 
-Simulate Scheme C nested purification (Eqs. 14-17, 21, 27).
+### `nested_ab(n_levels, p2, eta, target, scheme)`
 
-Each level connects L pairs, then repeatedly creates a fresh auxiliary pair (from the same
-L-connected pool) to purify the stored pair until fidelity >= F0. Returns physical resources (1+n_levels)
-and average total time normalized by tau_class (plus elementary pair creation time).
+Parallel scheme with a fixed target and the actual output state at each level.
+
+### `table_checks(computed, times, paper)`
+
+
 
 ### `run(output, plot=False)`
-
-
-
-### `run.m_scheme_b(f_start, target=0.96)`
-
-
-
-### `run.nested_ab(n_levels, scheme)`
-
-
-
-### `run.kmax_ab(f_start, scheme)`
-
-
-
-### `run.t_ab(n, k)`
 
 
 
@@ -5415,16 +5435,25 @@ Eisert, Plenio, Bose & Hartley, PRL 93, 190402 (2004): entanglement in NEMS chai
 
 Spring constant matrix K for H = 0.5 sum p_k^2 + 0.5 q^T K q (omega=1).
 
+### `_mode_step(omega, dt)`
+
+
+
+### `_covariance_samples(K, times, switching_time=0.0)`
+
+Yield covariances at ascending times, ordered as all q then all p.
+
 ### `evolve_cm(K, t, c, switching_time=0.0)`
 
-Exact second-moment evolution from the uncoupled ground state Gamma(0) = I.
-
-If switching_time > 0, c(s) = c * min(1, s / switching_time) is ramped linearly on [0, t]
-and integrated by Magnus/ midpoint substeps; otherwise the sudden switch is exact in normal modes.
+Evolve the uncoupled vacuum, optionally ramping linearly to the final K.
 
 ### `log_negativity_pair(Gamma, i, j, N)`
 
 Logarithmic negativity E_N = max(0, -ln(nu_tilde_-)) in units where vacuum CM = I.
+
+### `_first_peak_time(times, values)`
+
+
 
 ### `run(output, plot=False)`
 
@@ -5432,7 +5461,7 @@ Logarithmic negativity E_N = max(0, -ln(nu_tilde_-)) in units where vacuum CM = 
 
 ## [fiurasek_gaussian_cp_maps.py](scripts/fiurasek_gaussian_cp_maps.py)
 
-Furasek, PRL 89, 137904 (2002): Gaussian transformations and distillation of Gaussian states.
+Fiurášek, PRL 89, 137904 (2002): Gaussian transformations and distillation of Gaussian states.
 
 ### `schur_output_cm(Gamma_chi, Gamma_in)`
 
@@ -5441,6 +5470,18 @@ Eq. (7): Gamma_out = B - C^T (A + R Gamma_in R)^{-1} C, with vacuum CM = 1/2.
 ### `sympl_min_eig(Gamma)`
 
 
+
+### `pt_min_eig(cm)`
+
+
+
+### `independent_copies(cm)`
+
+Two independent inputs in mode order A1,A2,B1,B2.
+
+### `vacuum_project(cm)`
+
+Project A2 and B2 onto vacuum and retain A1 and B1.
 
 ### `tmsv_cm(r)`
 
@@ -6744,13 +6785,9 @@ Eq. (7): T(beta) = sqrt((1-q^2)/pi) sum_n q^n D(beta)|n><n|D(-beta).
 
 
 
-### `avg_fidelity_coherent(q, alpha=0.5 + 0.3j, n_grid=32, beta_max=6.0)`
+### `avg_fidelity_coherent(q)`
 
 Eq. (10): F_av = integral d^2 beta |<psi_A|T(beta)|psi_A>|^2 via Gauss-Hermite quadrature.
-
-### `main()`
-
-
 
 ### `run(output, plot=False)`
 
@@ -6766,15 +6803,19 @@ Overlap with maximally entangled state |Psi_+> = (1/sqrt(d)) sum_i |ii>.
 
 ### `teleportation_fidelity_from_choi(rho, d=2)`
 
-Channel induced by rho via E(sigma) = d*Tr_1[(sigma^T x I) rho]; average fidelity over Haar inputs.
-
-For a qubit channel with normalized Pauli transfer / chi matrix, f_avg = (F*d + 1)/(d + 1) (Eq. 29).
-We compute F = <Psi_+|(I x E)(|Psi_+><Psi_+|)|Psi_+> and average fidelity by sampling pure states.
+Apply the channel represented by a normalized Choi state to Haar inputs.
 
 ### `horodecki_2qubit_fmax(rho)`
 
-Horodecki et al. PRA 60, 1888: optimal singlet fraction F_max = (1/2)(1 + (1/3) sum_i u_i)
-where u_i are the singular values of the correlation matrix T_ij = Tr(rho sigma_i x sigma_j).
+Maximum Bell overlap under local unitaries.
+
+### `filter_branch(rho, operator)`
+
+
+
+### `quasidistillation()`
+
+Sec. VI: filter p|Phi+><Phi+| + (1-p)|01><01| on both sides.
 
 ### `horodecki_ppt_bound_entangled(b)`
 
@@ -7691,9 +7732,9 @@ Murao, Plenio, Popescu, Vedral & Knight, PRL 80, 4079 (1998): multi-particle ent
 
 
 
-### `apply_cnot_2n(rho, n)`
+### `project_target(rho, keep)`
 
-Apply CNOT with control in copy 1 (qubits 0..n-1) and target in copy 2 (qubits n..2n-1).
+
 
 ### `step_p1(rho, n)`
 
@@ -7711,13 +7752,17 @@ Protocol P2: bilateral CNOT, keep target copy in 00..0 or 11..1 (all target bits
 
 
 
+### `reduced_fidelity(n, f)`
+
+
+
 ### `indirect_threshold(n)`
 
-Fidelity threshold f such that the reduced 2-qubit Werner state has f_r = 1/2 (paper p. 3).
 
-### `pure_state_efficiency_ratio(n)`
 
-Efficiency ratio E_direct / E_two_particle = N - 1 (text below Eq. 3 / Fig. 2).
+### `efficiency(f, direct, max_steps=100)`
+
+
 
 ### `run(output, plot=False)`
 
@@ -8297,7 +8342,7 @@ Eq. (22): average coherent-state teleportation fidelity with IPS resource.
 
 Eq. (23): standard twin-beam average fidelity.
 
-### `fidelity_ips_series(x, te, n_max=22)`
+### `fidelity_ips_series(x, te, n_max=48)`
 
 Direct evaluation of the Fock-basis double sum in Eq. (21) (with eta=1, tau=tau_eff).
 
@@ -9244,281 +9289,6 @@ Average opposing acceleration in m/s², omitting low-support bins.
 
 
 ### `evaluate.add(family, scenario, metric, ref, value)`
-
-
-
-## [photonic_gate.py](scripts/photonic_gate.py)
-
-Duan & Kimble 2004 / arXiv:quant-ph/0309187v1
-"Scalable photonic quantum computation through cavity-assisted interaction"
-
-Independent numerical reproduction of the cavity-assisted controlled phase-flip
-(CPF) gate computed from the dynamics of the paper (Eqs. 2-4, non-Hermitian
-atomic decay included via -i gamma_s/2 on |e>), using only the Python 3
-standard library.  The script is self-contained and movable: it reads no files
-and depends on no absolute path.
-
-Covered checks (per protocol):
-  * gate truth table AND atomic reset (operator identity Eq. 1)
-  * Fig. 2a  : reflected pulse shapes for atom in |1> and |0>, peak shift and
-                reflection delay  (error budget 2/kappa)
-  * Fig. 2b  : gate fidelity F vs kappa*T at {100,120,150,180,240}  (target
-                deviation 0.0006 from the independently-read original values
-                0.987,0.991,0.994,0.996,0.999)
-  * Fig. 2c  : spontaneous-emission loss P_s vs g/kappa in {2,3,4,5,6} at
-                kappa*T = 120  (T/5 = 24/kappa) compared with the empirical
-                fit P_s = 1/(1+2 g^2/(kappa gamma_s))
-  * experimental parameters  (kappa,gamma_s,g)/2pi = (8,5.2,25) MHz  -> P_e
-  * coupling robustness: conditional phase and output shape vs g
-  * energy conservation and step-size convergence
-
-Loss conventions, honestly separated (we do NOT tune parameters to match the
-paper's target: the paper's empirical curve is an incoherent two-channel
-branching fit, whereas a direct coherent single-photon input-output calculation
-gives an asymptotic loss a factor ~2 larger; this ambiguity is reported).
-
-Numerical method: the input-output equations are integrated with 4th-order
-Runge-Kutta on the same midpoint grid as the input samples, so that every
-time-domain output sample g_out[n] = f(t_n) + sqrt(kappa) v(t_n) is a
-self-consistent sample of the input-output relation (t_n = (n+1/2) dt).  The
-integrator is cross-validated against the analytic reflection coefficients
-r0(w), r1(w) in the --test suite.
-
-Usage:
-  python3 photonic_gate.py --test         run all assertions, print summary text
-  python3 photonic_gate.py --summary      default computations, compact text
-  python3 photonic_gate.py [--json]       default computations, JSON (reproducible)
-The default JSON can be large (curve arrays); pipe through a parser for a summary.
-
-### `cabs2(z)`
-
-
-
-### `norm2_ldt(seq, dt)`
-
-sum |z_i|^2 dt over a list of complex numbers.
-
-### `overlap(f, g, dt)`
-
-(f,g) = sum f_i^* g_i dt.
-
-### `class LinInterp(object)`
-
-Piecewise-linear interpolation of a complex envelope sampled at
-t_n = (n+0.5)*dt, n = 0..N-1  (midpoint grid on [0, N*dt]).
-
-### `LinInterp.__init__(self, fvals, dt)`
-
-
-
-### `LinInterp.__call__(self, t)`
-
-
-
-### `gauss_env(t, T)`
-
-Un-normalised Gaussian envelope exp(-(t-T/2)^2/(T/5)^2).
-
-### `make_input(T, N)`
-
-Normalised input single-photon pulse on [0,T] with N midpoint samples.
-Returns (dt, list of complex amplitudes).  sum |f|^2 dt = 1.
-
-### `integrate(finterp, dt, N, kappa, g, gamma_s, delta=0.0)`
-
-Integrate the single-excitation amplitude equations on the SAME midpoint
-grid as the input pulse:
-
-    dv/dt = -(i delta + kappa/2) v - i g w - sqrt(kappa) f(t)
-    dw/dt = -i g v - (gamma_s/2) w
-
-with f(t) a (complex) input amplitude, v the cavity amplitude and w the
-atomic |e> amplitude.
-
-Sampling convention (corrected): the output sample at the input midpoint
-t_n=(n+1/2) dt must read  g_out[n] = f(t_n) + sqrt(kappa) v(t_n)  with v
-taken at the SAME time.  RK4 therefore advances t from 0 to the first
-midpoint by a half step, then by full dt steps between successive midpoints,
-and finishes with a half step to T = N*dt.  All returned arrays {v, w, g_out}
-are sampled at the input times t_n; vT, wT are the amplitudes at the final
-time T (trapped-photon record for the energy balance).
-
-Returns dict with:
-  v, w      : amplitude arrays at the input midpoints
-  g_out     : output amplitude array  f + sqrt(kappa) v (consistent samples)
-  loss      : unconditioned spontaneous-emission loss gamma_s sum|w|^2 dt
-  vT, wT    : amplitudes at the final time T
-
-### `integrate.deriv(t, vv, ww)`
-
-
-
-### `integrate.rk4(t, vv, ww, h)`
-
-
-
-### `reflect_pulse(T, N, kappa, g, gamma_s, delta=0.0)`
-
-Full reflection computation for one pulse and one atomic branch.
-Returns dict with dt, input, output, loss and arrays.
-
-### `peak_and_centroid(amps, dt)`
-
-Peak and intensity centroid of |amp|^2 on the midpoint grid.
-
-### `group_delay_num(rfunc, w0, eps, kappa)`
-
-Numerical d/dw arg r(w) at w0 via central finite differences.
-
-### `group_delay(rfunc, w0, eps=1e-06)`
-
-d arg(r)/dw at w0 with phase unwrapping.
-
-### `group_delay.phase(w)`
-
-
-
-### `r0_func(kappa, delta=0.0)`
-
-Empty-cavity (atom in |0>) field reflection coefficient.
-r = -(kappa/2 - i x)/(kappa/2 + i x),  x = delta - w.
-
-### `r0_func.r(w)`
-
-
-
-### `r1_func(kappa, g, gamma_s, delta=0.0)`
-
-Atom in |1>, coupled cavity, single-excitation reflection coefficient.
-r = [(-kappa/2 + i x) + g^2/(gamma_s/2 - i w)] /
-    [( kappa/2 + i x) + g^2/(gamma_s/2 - i w)],   x = delta - w.
-
-### `r1_func.r(w)`
-
-
-
-### `gate_fidelity(fin, g0, g1, dt)`
-
-Fidelity F of the atom-photon CPF reflection for input
-   (|0>+|1>)(|h>+|v>)/2.
-
-Ideal target: |0,h> -> -|0,h>, |0,v> -> |0,v>, |1,h> -> |1,h>, |1,v> -> |1,v>.
-a_mu = <f_in | g_mu>  (unnormalised), |g0|=1, |g1|^2 = 1-Ps.
-
-Candidate figures of merit returned:
-  F        : per-reflected-branch renormalised shape-mismatch fidelity
-             | 1/4 (2 - a0n + a1n) |^2 , a_mun = a_mu / ||g_mu||
-  F_cond   : recondition on no photon loss: |<D|A>|^2 / <A|A>
-  F_uncond : raw overlap with loss counted
-The paper's Fig. 2b number is identified here with F (shape-only, loss
-excluded); F_cond and F_uncond are reported to make the convention
-dependence explicit.
-
-### `photon_index(cj, ck)`
-
-
-
-### `mat_Uaj()`
-
-exp(i pi |0><0| |j-h><j-h|).  idx = atom*4 + photon.
-
-### `mat_Uak()`
-
-exp(i pi |0><0| |k-h><k-h|).
-
-### `mat_Ujk()`
-
-exp(i pi |j-h><j-h| |k-h><k-h|)  (target gate on photons).
-
-### `mat_Ra(theta)`
-
-Single-bit rotation on the atom:
-R|0>=+c|0>+s|1> ; R|1>=-s|0>+c|1>,  c=cos(theta/2), s=sin(theta/2).
-
-### `mat_vec(M, v)`
-
-
-
-### `atom_state(phi)`
-
-Symmetric initial atomic superposition (|0>+|1>)/sqrt(2).
-
-### `run_gate_sequence(psi_phot)`
-
-Apply Eq. (1):
-   RHS = U_aj Ra(-pi/2) U_ak Ra(pi/2) U_aj   on |psi_phot> x |Phi_a>
-   LHS = U_jk  on |psi_phot> x |Phi_a>.
-Returns LHS, RHS (8-dim complex lists), and atom-reset info.
-
-### `gate_reset_check(psi_phot)`
-
-Return max |LHS - RHS| and the atomic marginal of RHS.
-
-### `truth_table()`
-
-Photonic truth table of the composed gate: |hh>->-|hh>, others +.
-
-### `compute_fig2a(kappa=1.0, g=3.0, gamma_s=1.0, kT=120.0, N=NSTEP)`
-
-
-
-### `compute_fig2a.ds(arr)`
-
-
-
-### `compute_fig2b(kappa=1.0, g=3.0, gamma_s=1.0, kt_list=(100.0, 120.0, 150.0, 180.0, 240.0), N=NSTEP, original=(0.987, 0.991, 0.994, 0.996, 0.999))`
-
-
-
-### `compute_fig2c(kappa=1.0, gamma_s=1.0, g_list=(2.0, 3.0, 4.0, 5.0, 6.0), kT=120.0, N=NSTEP)`
-
-
-
-### `compute_experimental(kappa=1.0, kT=120.0, N=NSTEP)`
-
-
-
-### `compute_robustness(kappa=1.0, gamma_s=1.0, g_list=None, kT=240.0, N=NSTEP)`
-
-Conditional phase and shape of the |1>-branch output vs g, and the
-|0>-branch phase.  Uses a long pulse (kappa*T=240) for near-adiabatic
-values as the paper's robustness claims refer to the typical region.
-
-### `convergence_report(kappa=1.0, g=3.0, gamma_s=1.0, kT=120.0)`
-
-Energy conservation and step-size convergence at kappa*T=120.
-
-### `_assert_about(name, val, target, tol)`
-
-
-
-### `run_tests()`
-
-
-
-### `_dft_crosscheck(kappa=1.0, g=3.0, gamma_s=1.0)`
-
-Cross-validate the time-domain RK4 integrator against the analytic
-frequency-domain reflection coefficients r0(w), r1(w) of the paper.
-
-Both routes use exactly the same continuous input: the piecewise-linear
-interpolation of the (midpoint) input samples.  The reference is built from
-the EXACT Fourier transform of that interpolant on the DFT frequency grid,
-multiplied by r(w), and inverted with a physical-frequency quadrature sum.
-The residual is therefore only RK4 / grid-quadrature error (the
-input-representation mismatch of a naive sampled-DTFT impulse-train against
-the continuous solver is eliminated).
-
-### `_dft_crosscheck.fl_exact(w)`
-
-int_0^T0 f_lin(t) e^{i w t} dt by integration by parts
-(f_lin is piecewise-linear, so f'' = 0 between break points).
-
-### `full_result()`
-
-
-
-### `main()`
 
 
 
@@ -11283,7 +11053,7 @@ Eq. (5)-(6): S = prod_{(a,b) in E} diag(1,1,1,-1) on |+>^{otimes n}.
 
 ### `measure_qubit(psi, qubit, n_qubits, axis_vec)`
 
-Project qubit `qubit` onto +1 or -1 eigenstate of axis_vec . sigma; return (outcome, norm2, new_psi).
+Project qubit `qubit` onto +1 or -1 eigenstate of axis_vec . sigma; return (outcome, unnormalized state).
 
 ### `rot_x(a)`
 
@@ -13273,7 +13043,11 @@ Smallest symplectic eigenvalue of the partially transposed CM in [x,p]=i units (
 
 ### `random_physical_cm(rng)`
 
-Generate a random physical two-mode CM: V = S S^T / 2 where S in Sp(4,R), or S S^T + noise.
+Physical CM from a symplectic flow acting on independent thermal modes.
+
+### `random_separable_cm(rng)`
+
+Product thermal CM plus shared classical displacement noise (separable by construction).
 
 ### `run(output, plot=False)`
 
@@ -14176,7 +13950,7 @@ Eqs. (67)-(72).
 
 ### `example_4_er(sig, rho)`
 
-Eq. (65) evaluated on the eigenvalues of sigma_4 and rho_4.
+Evaluate the commuting 00–11 blocks in their common ± basis.
 
 ### `werner_er(f)`
 
@@ -14188,13 +13962,17 @@ Wootters entanglement of formation for a Werner state with singlet fidelity F (i
 
 ### `numerical_er_minimize(sig, rho_init, maxiter=400)`
 
-Minimize S(sig || rho) over separable states parameterized by their diagonal + symmetric 00-11 block.
-
-Parameterize rho as a convex combination of product projectors via its 4x4 real symmetric
-block form [[C, 0, 0, D], [0, E, 0, 0], [0, 0, F, 0], [D, 0, 0, G]] with D^2 <= C*G,
-which is the exact separable family for real states with support on span{|00>,|01>,|10>,|11>}.
+Search real PPT X states from generic starts, independent of rho_init.
 
 ### `numerical_er_minimize.unpack(p)`
+
+
+
+### `numerical_er_minimize.slacks(p)`
+
+
+
+### `numerical_er_minimize.objective(p)`
 
 
 
@@ -14232,7 +14010,7 @@ Wootters concurrence for a 2-qubit density matrix.
 
 ### `three_tangle_pure(psi3)`
 
-CKW 3-tangle tau_3 = 2*|lambda_1 lambda_2| where lambda_i are invariants of the 2x4 tensor (pure 3-qubit).
+CKW 3-tangle: four times the modulus of Cayley's hyperdeterminant.
 
 ### `run(output, plot=False)`
 
@@ -15511,7 +15289,7 @@ Eq. (8): entropy of a thermal mode with mean photon number sinh^2(r), in ebits.
 
 ### `symplectic_eigenvalues(cm)`
 
-Symplectic eigenvalues of a 4x4 CM in vacuum=1 units (gamma + i sigma >= 0).
+Symplectic eigenvalues in interleaved (Q1,P1,Q2,P2,...) order, vacuum=1.
 
 ### `pt_min_sympl(cm)`
 
@@ -15519,18 +15297,23 @@ Smallest PT symplectic eigenvalue for a two-mode CM in (Q1,Q2,P1,P2) ordering (v
 
 ### `eg_symmetric(n, kq, kp)`
 
-Eq. (31): E_G = H(r0) with r0 = -ln(tilde_nu_min) = -ln(sqrt((n+kq)(n-kp))) for kq<=0<=kp.
-
-Note: printed Eq. (32) writes r0 = 1/2 ln[(n-kq)(n+kp)], which matches only for pure states
-(n^2-kq^2=1); the self-consistent PT-minimum expression holds for all mixed symmetric states.
+Symmetric-state E_G; the PT eigenvalue of a pure TMSV is exp(-2r).
 
 ### `eg_general(na, nb, kq, kp)`
 
 Eqs. (26)-(30) via the 1D rim parameterization of det(Cq-X)=det(X-Cp^{-1})=0.
 
+### `eg_general.correlation(X)`
+
+
+
 ### `eg_general.m_of(theta)`
 
 
+
+### `joint_pure_entropy(r1, r2)`
+
+Reduce the four-mode pure product across (A1,A2)|(B1,B2), then take its entropy.
 
 ### `fiber_eg(r, ell, tau, mode='symmetric')`
 

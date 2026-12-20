@@ -152,7 +152,7 @@ def run(output, plot=False):
         best = minimize(obj_real, rng.normal(size=32), method="BFGS", options={"gtol": 1e-7})
         opt_gaps.append(abs(float(best.fun) - e_target))
     max_opt_gap = float(max(opt_gaps))
-    passed = max_bound_violation < 1e-9 and max_opt_gap < 2e-3
+    passed = max_bound_violation < 1e-9 and max_opt_gap < 1e-9
     metrics = dict(
         paper_reproduced=bool(passed),
         bell_C=concurrence(rho_bell),
@@ -167,7 +167,7 @@ def run(output, plot=False):
         wr = csv.DictWriter(f, fieldnames=["check", "diff", "tolerance"], lineterminator="\n")
         wr.writeheader()
         wr.writerow(dict(check="convex_roof_lower_bound", diff=max_bound_violation, tolerance=1e-9))
-        wr.writerow(dict(check="numerical_opt_vs_closed_form", diff=max_opt_gap, tolerance=2e-3))
+        wr.writerow(dict(check="numerical_opt_vs_closed_form", diff=max_opt_gap, tolerance=1e-9))
     if plot:
         import matplotlib
         matplotlib.use("Agg")

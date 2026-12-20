@@ -12,7 +12,7 @@ BASE = ROOT / "results/duan-giedke-inseparability-20261220"
 
 
 def dgcz_variance(n, c, cp, a=1.0):
-    """Total variance of u = a x1 + x2/a, v = a p1 - cp x2 (with c, cp correlations in standard form I).
+    """Total variance of u = |a| x1 + x2/a, v = |a| p1 - p2/a (with c, cp correlations in standard form I).
 
     In [x,p]=i units, single-mode vacuum variance is 1/2. For symmetric standard form n=m,
     <x1^2>=<x2^2>=<p1^2>=<p2^2>=n/2, <x1 x2>=c/2, <p1 p2>=cp/2.
@@ -51,7 +51,7 @@ def run(output, plot=False):
     r_plot = 1.0
     eta = 0.05
     for n_bar in (0.0, 0.1, 1.0, 5.0):
-        tc = thermal_loss_crit_time(r_plot, eta, n_bar) if n_bar > 0 else float("inf")
+        tc = thermal_loss_crit_time(r_plot, eta, n_bar) if n_bar > 0 else None
         for t in (0.0, 0.5, 1.0, 2.0, 4.0, 8.0):
             T2 = math.exp(-2.0 * eta * t)
             n = math.cosh(2 * r_plot) * T2 + (2 * n_bar + 1.0) * (1.0 - T2)
@@ -63,36 +63,57 @@ def run(output, plot=False):
             rows.append(dict(n_bar=n_bar, t=t, t_crit=tc, dgcz_var=var_a1, nu_pt=nu_pt,
                              dgcz_entangled=bool(dgcz_ent), ppt_entangled=bool(ppt_ent)))
 
-    # 2. General nonzero a: for a^2 = sqrt(m/n) in standard form II, check equivalence on asymmetric lossy states.
-    asym_ok = True
+    # Asymmetric lossy TMSV subset of standard form II. The partial
+    # transpose makes q and p blocks identical. Test the smaller eigenvalue.
+    asymmetric = []
     for r_sq in (0.3, 0.8, 1.2):
         for t in np.linspace(0.0, 10.0, 41):
-            T2 = math.exp(-2.0 * 0.05 * t)
-            n = math.cosh(2 * r_sq) * T2 + 3.0 * (1.0 - T2)
-            c = -math.sinh(2 * r_sq) * T2
-            var_a1 = dgcz_variance(n, c, -c, a=1.0)
-            if (var_a1 < 2.0) != (simon_symplectic_eigenvalue(n, c, -c) < 0.5):
-                asym_ok = False
+            u, v = math.exp(-0.1*t), math.exp(-0.2*t)
+            n = math.cosh(2*r_sq)*u + 3*(1-u)
+            m = math.cosh(2*r_sq)*v + 3*(1-v)
+            c = -math.sinh(2*r_sq)*math.sqrt(u*v)
+            a2 = math.sqrt((m-1) / (n-1))
+            gap = a2*n + m/a2 + 2*c - dgcz_bound(math.sqrt(a2))
+            nu = np.linalg.eigvalsh([[n, c], [c, m]])[0] / 2
+            asymmetric.append(dict(t=float(t), r=r_sq, a=math.sqrt(a2),
+                                   gap=gap, pt_min=float(nu)))
+    asym_ok = all((r["gap"] < 0) == (r["pt_min"] < 0.5) for r in asymmetric)
 
     # 3. Separable Gaussian states always satisfy the DGCZ bound (300 random mixtures of product squeezed states).
     rng = np.random.default_rng(20261220)
-    sep_ok = True
+    sep_margins = []
     for _ in range(300):
         a = float(rng.uniform(0.3, 3.0))
-        # Product of two single-mode squeezed thermal states has c = c' = 0 and n = (2 n_th + 1) cosh(2 s)/2 >= 1/2
-        n = float((2.0 * rng.uniform(0, 3) + 1.0) * math.cosh(2.0 * rng.uniform(0, 1.5)))
-        if dgcz_variance(n, 0.0, 0.0, a) < dgcz_bound(a) - 1e-12:
-            sep_ok = False
+        # Independent squeezed thermal modes plus correlated classical displacements.
+        r1, r2 = rng.uniform(-1.5, 1.5, size=2)
+        scale = np.repeat(rng.uniform(0.5, 3.5, size=2), 2)
+        local = np.diag(scale * np.exp([2*r1, -2*r1, 2*r2, -2*r2]))
+        shifts = rng.normal(size=(4, 2))
+        cov = local + shifts @ shifts.T
+        u, v = np.array([a, 0, 1/a, 0]), np.array([0, a, 0, -1/a])
+        sep_margins.append(float(u @ cov @ u + v @ cov @ v - dgcz_bound(a)))
+    sep_ok = min(sep_margins) >= -1e-12
+    critical_errors = []
+    for nb in (0.1, 1.0, 5.0):
+        tc = thermal_loss_crit_time(r_plot, eta, nb)
+        t2 = math.exp(-2*eta*tc)
+        n = math.cosh(2*r_plot)*t2 + (2*nb+1)*(1-t2)
+        c = -math.sinh(2*r_plot)*t2
+        critical_errors.append(abs(simon_symplectic_eigenvalue(n, c, -c) - .5))
 
     agree = all(r["dgcz_entangled"] == r["ppt_entangled"] for r in rows)
     large_nbar_ratio = thermal_loss_crit_time(1.0, eta, 100.0) / ((1.0 - math.exp(-2.0)) / (4.0 * eta * 100.0))
-    passed = agree and asym_ok and sep_ok and abs(large_nbar_ratio - 1.0) < 0.01
+    higher_ratio = thermal_loss_crit_time(1.0, eta, 1000.0) / ((1.0 - math.exp(-2.0)) / (4.0 * eta * 1000.0))
+    passed = 0.99 < large_nbar_ratio < higher_ratio < 1.0 and agree and asym_ok and sep_ok and max(critical_errors) < 1e-9
     metrics = dict(
         paper_reproduced=bool(passed),
         dgcz_vs_ppt_agreement=bool(agree and asym_ok),
         separable_states_satisfy_bound=bool(sep_ok),
+        higher_nbar_ratio=float(higher_ratio),
+        critical_pt_max_error=max(critical_errors),
+        separable_min_margin=min(sep_margins), separable_count=len(sep_margins),
         large_nbar_asymptotic_ratio=float(large_nbar_ratio),
-        rows=rows,
+        rows=rows, asymmetric_loss=asymmetric,
         note="Units [x,p]=i (vacuum variance 1/2); separable bound at a=1 is 2. Thermal-loss TMSV matches Eq. (20) and PPT necessity/sufficiency.",
     )
     output.write_text(json.dumps(metrics, ensure_ascii=False, indent=2))

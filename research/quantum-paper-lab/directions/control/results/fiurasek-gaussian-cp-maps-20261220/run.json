@@ -4,17 +4,17 @@
     "direction": "control",
     "environment": ".venv",
     "script": "scripts/fiurasek_gaussian_cp_maps.py",
-    "scope": "复算式 (7) 输出协方差矩阵（与 Wigner 精度矩阵直接积分对照）、式 (8) 条件位移矢量的统计协方差，以及式 (11)–(13) 双拷贝最优高斯蒸馏协议（本地辛变换 + 单模真空投影）不能增加对数负性。"
+    "scope": "高斯映射的 Schur 补与独立双拷贝"
   },
   "date": "2026-12-20",
   "status": "passed",
   "status_scope": "execution",
   "exit_code": 0,
   "paper_id": "doi:10.1103/PhysRevLett.89.137904",
-  "paper_reproduced": true,
-  "scope": "复算式 (7) 输出协方差矩阵（与 Wigner 精度矩阵直接积分对照）、式 (8) 条件位移矢量的统计协方差，以及式 (11)–(13) 双拷贝最优高斯蒸馏协议（本地辛变换 + 单模真空投影）不能增加对数负性。",
-  "result": "完整复现。Schur 补式 (7) 与 Wigner 精度矩阵直接积分最大差 6.7e-16；20,000 组 Bell 测量采样下条件位移协方差差 0.0036；双拷贝本地 50:50 分束器+真空投影后最小 PT 辛本征值由 0.5789 升至 0.7087（纠缠不增）。",
-  "limitations": "以对称损耗 TMSV 验证双拷贝高斯协议的无增益结构；未枚举所有本地辛变换。",
+  "paper_reproduced": false,
+  "scope": "高斯映射的 Schur 补与独立双拷贝",
+  "result": "Schur 补和直接计算最大差 6.67×10⁻¹⁶。独立副本投影前后普通最小辛值均为 0.578894，部分转置后均为 0.255418。",
+  "limitations": "旧报告混用了两种谱并引入副本间相关。该对称算例只验证这一操作，尚未覆盖一般高斯操作的优化。",
   "python": "3.11.15",
   "dependencies": "NumPy 1.26.4, SciPy 1.12.0, Matplotlib 3.7.2.",
   "command": [
@@ -38,12 +38,18 @@
   ],
   "reproduction_guide": "FIURASEK_GAUSSIAN_CP_MAPS_COMPARISON.md",
   "sha256": {
-    "scripts/fiurasek_gaussian_cp_maps.py": "af182db1ceee3570bc078335e1cab9b05bbe383288df818cef1f788144ab6d0f",
-    "tests/test_fiurasek_gaussian_cp_maps.py": "7e8611f42d9c9b38258f7d9fa786f86612d8b388afdfcae0f43659a76981e69c",
-    "results/fiurasek-gaussian-cp-maps-20261220/protocol.md": "afe5fa88c38fd9ab2103bd4884bc98ee4456742f28dd61692103805bf9c71821",
-    "results/fiurasek-gaussian-cp-maps-20261220/metrics.json": "f7d0eebb482b0e3f415b4331dd86191438677383490acb806d4e98ab40ccc9ce",
-    "results/fiurasek-gaussian-cp-maps-20261220/comparison.csv": "58c716ca5319fc1f23c5e7c9b0a075e871320d7d7c3c51c729becceef01bac98",
-    "results/fiurasek-gaussian-cp-maps-20261220/comparison.png": "94cfa9084bb60d5e48992ef1176b03b371ad85c011d07bab70dbfbbc91310e47"
+    "scripts/fiurasek_gaussian_cp_maps.py": "09c01529651ae812d4537ee08f451b328c61c839dcaef848d69c776e80151dc0",
+    "tests/test_fiurasek_gaussian_cp_maps.py": "b48763dc87deb42c2fec6c597fa55762fab5c99c17e817a9b5bccce5d7ebe05d",
+    "results/fiurasek-gaussian-cp-maps-20261220/protocol.md": "e0a012dc1f2992e0ce48136d71cf3af1ae42ff9bfb7f28f0ef3ed26c616e9aa3",
+    "results/fiurasek-gaussian-cp-maps-20261220/metrics.json": "7a17374584cbe348bc932cde1445f981297c9e077dcdbc7360358aa502c704a5",
+    "results/fiurasek-gaussian-cp-maps-20261220/comparison.csv": "c05e6e0ae1bc0d670e116f809ae289844ed26393389a51234add7e2b2b856586",
+    "results/fiurasek-gaussian-cp-maps-20261220/comparison.png": "ee8c29b8f5735b1a95053ad50f1a0361c1fe3534164454146d11fab260a064f2"
   },
-  "result_kind": "simulation"
+  "result_kind": "simulation",
+  "environment_variables": {
+    "OMP_NUM_THREADS": "1",
+    "OPENBLAS_NUM_THREADS": "1",
+    "VECLIB_MAXIMUM_THREADS": "1",
+    "MKL_NUM_THREADS": "1"
+  }
 }
