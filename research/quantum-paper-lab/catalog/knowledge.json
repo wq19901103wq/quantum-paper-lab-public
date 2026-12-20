@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-20T18:16:21Z",
+  "updated_at": "2026-12-20T21:24:11Z",
   "path_base": ".",
   "scope": "文档、主题、来源和数据语义的导航；论文状态与结果仍从原目录读取。",
   "catalogs": {
@@ -9756,6 +9756,17 @@
         "quantum-control",
         "reproduction-methods"
       ]
+    },
+    {
+      "id": "ensemble-selection-comparison",
+      "path": "directions/imaging-readout/ENSEMBLE_SELECTION_COMPARISON.md",
+      "title": "Anteneh 的神经网络集成选模、失稳与后验校准",
+      "category": "implementation",
+      "summary": "从选模和逐点统计复算 v4 图 3–10。对照三种噪声条件下的独立搜索、公开权重、贝叶斯基线、预测方差和后验校准。",
+      "topic_ids": [
+        "imaging-readout",
+        "reproduction-methods"
+      ]
     }
   ],
   "search_goal_groups": [
@@ -16238,7 +16249,8 @@
         "detection-excess-comparison",
         "zhou-em-comparison",
         "zhou-ramsey-comparison",
-        "zhou-rabi-comparison"
+        "zhou-rabi-comparison",
+        "ensemble-selection-comparison"
       ],
       "relations": [
         {
@@ -16415,6 +16427,11 @@
           "catalog": "runs",
           "id": "imaging-readout-zhou-rabi",
           "reason": "离线拟合四组曝光的全部 32 个公开布居点，分别核对作者参数表与预印本。"
+        },
+        {
+          "catalog": "runs",
+          "id": "imaging-readout-ensemble-selection",
+          "reason": "从选模和逐点统计复算 v4 图 3–10。对照三种噪声条件下的独立搜索、公开权重、贝叶斯基线、预测方差和后验校准。"
         }
       ]
     },
@@ -17715,7 +17732,8 @@
         "volya-zelevinsky-superradiance-comparison",
         "fujii-mg-comparison",
         "graphqec-d7-endpoint-comparison",
-        "peters-v1-comparison"
+        "peters-v1-comparison",
+        "ensemble-selection-comparison"
       ],
       "relations": [
         {
@@ -20347,6 +20365,11 @@
           "catalog": "runs",
           "id": "control-peters-v1",
           "reason": "Peters 初版图 3、4 和表 I 的控制器扫描与摩擦分布，图 6 标定和图 7 学习速度。默认用归档统计重算，完整采样命令见 protocol.md。"
+        },
+        {
+          "catalog": "runs",
+          "id": "imaging-readout-ensemble-selection",
+          "reason": "从选模和逐点统计复算 v4 图 3–10。对照三种噪声条件下的独立搜索、公开权重、贝叶斯基线、预测方差和后验校准。"
         }
       ]
     },

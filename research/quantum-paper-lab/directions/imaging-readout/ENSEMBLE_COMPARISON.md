@@ -1,5 +1,7 @@
 # 从光子等待时间估计量子参数：Anteneh 等人的仿真复现报告
 
+[新版图 3–13 及三种子独立选模](ENSEMBLE_SELECTION_COMPARISON.md)另列。本文保留 v3 的图号、固定配置和旧结果。
+
 **整篇仿真部分复现。** [整篇结论与逐图对照](#整篇结论与逐图对照)汇总了图 3 至图 12。比较采用 [论文 v3](https://arxiv.org/html/2509.10756v3)、[作者代码](https://github.com/amanuelanteneh/ensemble-param-est/tree/b1affcb7c6033c2c6a18d5e772130c730afae471)、[权重与训练数据](https://doi.org/10.5281/zenodo.17014659)和[独立测试轨迹](https://doi.org/10.5281/zenodo.8305509)。[正式发表版本](https://doi.org/10.1088/1361-6455/aeb055)
 
 ## 原条件与本次范围

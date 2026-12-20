@@ -51,7 +51,7 @@
 | [Kimble 等，量子无损干涉仪](../directions/control/QND_OPTICS_COMPARISON.md) | 表 II 和多幅曲线通过。[期刊图 4](../directions/control/QND_JOURNAL_COMPARISON.md) 的固定压缩角虚线计入读图误差后仍有 84/152 个位置超差。 |
 | [Boozer 等，单原子激光](../directions/control/BOOZER_LASER_COMPARISON.md) | 图 7、8 布居已通过。图 10 按式 (1) 得 12/57，[图 12c、d](../directions/control/BOOZER_MODE_SYMMETRY_COMPARISON.md) 原模型仅 2/99。失谐与场参数未对齐。 |
 | [Winklmann 等，原子检测](../directions/imaging-readout/DETECTION_BACKGROUND_COMPARISON.md) | 用作者给出的方差时图 4、5 的指定项均通过。本地相机方差和后续分类仍有差异，[图 11 的联合高斯阈值](../directions/imaging-readout/DETECTION_JOINT_COMPARISON.md)仅 6/64 组可行。 |
-| [Anteneh 等，光学参数估计](../directions/imaging-readout/ENSEMBLE_COMPARISON.md) | 图 6 的误差平均降幅为 30.66%，原图约 29.54%，差约 +1.12 个百分点。双参数误差的分母未对齐。 |
+| [Anteneh，光学参数估计](../directions/imaging-readout/ENSEMBLE_SELECTION_COMPARISON.md) | v4 图 9 用作者模型和代码取样通过 40/40。图 10 两面板为 38/39、36/38。独立重训图 5 三次均未重现集成的平均优势。图 11 统一误差后也未重现边界优势。 |
 | [Bausch 等，AlphaQubit](../directions/qec/ALPHA_READOUT_COMPARISON.md) | 密度曲线 183/183。按图注 0.5% 泄漏先验后验仅符合 833/1,035 点，改先验会改变条件。仍缺原解码器训练和逻辑错误率。 |
 | [Yan 等，神经解码基准](../directions/qec/NEURAL_DECODERS_COMPARISON.md) | 图 3a 大网络码距 3 均值已通过，[码距 5 选模均值](../directions/qec/YAN_SHARED_COVERAGE_COMPARISON.md)差 +1.41131 个百分点。四个码距的 [MWPM 基线](../directions/qec/YAN_FIGURE3_MWPM_COMPARISON.md)已通过，但共同样本覆盖比例无法同时解释网络均值、端点和 MWPM，原训练数据量等未齐。 |
 | [Colmenarez 等，表面码编码](../directions/qec/COLMENAREZ_COMPARISON.md) | 图 5 旋转 UEA 原电路 4/67，[给桥接位再加一次 X 噪声](../directions/qec/COLMENAREZ_DEM_COMPARISON.md)可达 67/67。实际作图电路未公开，这一步改变了噪声模型。 |

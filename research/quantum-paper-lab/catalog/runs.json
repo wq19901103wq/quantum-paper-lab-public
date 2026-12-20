@@ -8404,6 +8404,16 @@
       "metrics_path": "directions/control/results/peters-v1-20261220/metrics.json",
       "run_path": "directions/control/results/peters-v1-20261220/run.json",
       "paper_reproduced": false
+    },
+    {
+      "id": "imaging-readout-ensemble-selection",
+      "direction": "imaging-readout",
+      "title": "Anteneh 的神经网络集成选模、失稳与后验校准",
+      "summary": "按 v4 重做九轮搜索，180 个候选，九个单网、八套十成员集成完成测试。图 4 两次完整配对均为集成误差较低。图 5 三次均为单网误差较低。公开权重在图 9 按代码取样通过 40/40，图 10 通过 38/39、36/38。",
+      "limitations": "无噪声一组失稳。抖动一组的末个成员在第 15 轮出现 NaN，原生重试第 12 轮也失败。v4 图 11 统一误差定义后未重现边界优势。",
+      "metrics_path": "directions/imaging-readout/results/ensemble-selection-20261221/metrics.json",
+      "run_path": "directions/imaging-readout/results/ensemble-selection-20261221/run.json",
+      "paper_reproduced": false
     }
   ]
 }

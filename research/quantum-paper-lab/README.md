@@ -6,6 +6,8 @@
 
 [五个实验方向的关系图](docs/RESEARCH_MAP.md) · [AI × 量子计算书目](docs/AI_QUANTUM_PAPERS.md) · [量子机器学习论文](docs/AI_QUANTUM_PAPERS.md#量子机器学习) · [Kimble 时间线与物理机制](docs/KIMBLE_VISUAL_GUIDE.md)
 
+[Anteneh，量子参数估计](directions/imaging-readout/ENSEMBLE_SELECTION_COMPARISON.md)按 v4 重做 9 组模型搜索。作者权重重现图 9 的 40 个点。时间抖动下 2 组集成优于单网，1 组训练失败。标签噪声下 3 组平均误差均为单网更低。仍为部分复现。
+
 [Peters 等，单原子冷却](directions/control/PETERS_V1_COMPARISON.md)按初版新增 76.8 万回合。图 4 原图的 129 个存活率点和 123 个能量点达标，冷却时间通过 69/100 点。表 I 的三组排名一致，数值达标 4/36。保留部分复现。
 
 [文档导航](docs/README.md) · [公共代码结构](docs/ARCHITECTURE.md) · [源码目录](docs/CODE_INDEX.md)

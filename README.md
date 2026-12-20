@@ -4,7 +4,9 @@
 
 [全项目累计进度与逐篇清单](research/quantum-paper-lab/docs/SIMULATION_PROGRESS.md)按五个方向和[四类状态](research/quantum-paper-lab/docs/AGENT_GUIDE.md#论文复现进度分类)汇总。续跑时保留此前达标的图表，当前状态只计一次。另见[逐篇容差复核](research/quantum-paper-lab/docs/TOLERANCE_REVIEW.md)。
 
-五个方向共登记 **119 篇**，按论文去重，**91 篇已有仿真成果**。**累计完整复现 21 篇，部分复现 70 篇**。正在运行 0 篇，缺少条件 26 篇，另列背景或综述 2 篇。114 篇有过运行，共 824 项。下表列出完整复现的论文和上次复核改列部分的项目。其余结果见[逐篇清单](research/quantum-paper-lab/docs/SIMULATION_PROGRESS.md)。
+五个方向共登记 **119 篇**，按论文去重，**91 篇已有仿真成果**。**累计完整复现 21 篇，部分复现 70 篇**。正在运行 0 篇，缺少条件 26 篇，另列背景或综述 2 篇。114 篇有过运行，共 825 项。下表列出完整复现的论文和上次复核改列部分的项目。其余结果见[逐篇清单](research/quantum-paper-lab/docs/SIMULATION_PROGRESS.md)。
+
+[Anteneh，量子参数估计](research/quantum-paper-lab/directions/imaging-readout/ENSEMBLE_SELECTION_COMPARISON.md)按 v4 重做 9 组模型搜索。作者权重重现图 9 的 40 个点。时间抖动下 2 组集成优于单网，1 组训练失败。标签噪声下 3 组平均误差均为单网更低。仍为部分复现。
 
 [Peters 等，单原子冷却](research/quantum-paper-lab/directions/control/PETERS_V1_COMPARISON.md)按初版新增 76.8 万回合。图 4 原图的 129 个存活率点和 123 个能量点达标，冷却时间通过 69/100 点。表 I 的三组排名一致，数值达标 4/36。保留部分复现。
 

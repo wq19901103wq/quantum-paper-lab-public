@@ -8,6 +8,12 @@
 
 ![论文与本地指标差得很远时，先查哪里？ 物理模型与可见信息，逐项比较动力学、噪声和策略输入 → 方法及预算，核对原训练、基线、初值和停止规则 → 同口径计分，按原文主指标与选模规则重读结果 → 回到具体运行，用配置、轨迹和失败例定位仍未解释的差异。](assets/guide-reproduction-diagnosis.svg)
 
+## Anteneh 的模型选择与有限网格
+
+- [新版图 3–5](../directions/imaging-readout/ENSEMBLE_SELECTION_COMPARISON.md)从 20 个候选开始，按训练中实际发生的早停、剪枝和末轮验证误差选模。旧固定配置重放能算清历史预算，不能代替自适应搜索。三次标签噪声重训均未重现原集成的平均优势，沿用旧回放的 40/40 抗噪结论会漏掉第三次集成的 3 个超差点。已分别列出[所有候选和成员](../directions/imaging-readout/results/ensemble-selection-20261221/search.json)。
+- 训练初期的加速核梯度误差很小，末轮未必如此。失稳成员在 240 条抽查上的前向最大差为 16,188.56，已对这个成员改用原生前向做全测试。用[相同初始种子重放原生层](../directions/imaging-readout/results/ensemble-selection-20261221/native-training.json)也出现误差骤增。另一个集成的第十个成员[两次出现非数值](../directions/imaging-readout/results/ensemble-selection-20261221/failure.log)，保留缺项。已处理推理差异，训练失稳的根因仍未确定。
+- [新版图 9](../directions/imaging-readout/results/ensemble-selection-20261221/posteriors.csv)用 Notebook 的每档前 100 条通过 40/40，另行随机抽样只通过 13/40。复现论文图形时固定轨迹编号有效。若直接在有限网格上把混合密度重新归一，可能掩盖网格外的成员。核对每个分量的 CDF 后发现失稳集成只保留 90% 的质量，重叠度由归一后的 0.971756 降为直接积分的 0.921889。已把[保留质量](../directions/imaging-readout/results/ensemble-selection-20261221/grid-mass.json)与原指标分列。图 10 的孤立同色像素会改变遮挡点的判定，保留原规则和邻域诊断，缺读不计通过。
+
 ## Peters 初版的策略缓存与计分
 
 - [18 组配对检查](../directions/control/results/peters-v1-20261220/paired.json)发现，复用确定性策略仍可能改变轨迹。原入口先构造环境，再加载 SAC 并重置 NumPy 随机种子。初次缓存漏掉重置，还会叠加推理包装。改为只缓存预测函数，在原位置恢复对应种子，另固定热初态和随机增量。修正后 18 组逐点相同，故意漏掉重置时 9 组网络扫描全部改变。微分器和摩擦轨迹没有这种变化。

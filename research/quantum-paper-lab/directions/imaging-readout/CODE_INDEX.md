@@ -1411,6 +1411,194 @@ Compare with the untouched torch model on trajectories from every condition.
 
 
 
+## [ensemble_selection.py](scripts/ensemble_selection.py)
+
+Recompute Anteneh v4 comparisons from saved model statistics and figure measurements.
+
+### `read(path)`
+
+
+
+### `distance(panel, crb, values, calibration, key='hull')`
+
+
+
+### `agreement(a, limit)`
+
+
+
+### `posterior_metrics(data, markers, crb)`
+
+
+
+### `budget(study)`
+
+
+
+### `model_metrics(z, log, ref)`
+
+
+
+### `reference(c)`
+
+
+
+### `panel_metrics(markers, root)`
+
+
+
+### `write_table(path, fields, rows)`
+
+
+
+### `table(path, details)`
+
+
+
+### `evaluate(root, output)`
+
+
+
+## [ensemble_selection_digits.py](scripts/ensemble_selection_digits.py)
+
+Measure Anteneh v4 Figs. 3a, 6–7, 9–10 directly in original raster coordinates.
+
+### `figure(pdf, page, size)`
+
+
+
+### `rings(im)`
+
+
+
+### `dots(im, panel)`
+
+
+
+### `dots.boundary(coords)`
+
+
+
+### `additional(pdf, old)`
+
+
+
+### `additional.rasters(path)`
+
+
+
+## [ensemble_selection_eval.py](scripts/ensemble_selection_eval.py)
+
+Hold-out inference and posterior calculation. Run 'author' then 'fresh'.
+
+### `read(path)`
+
+
+
+### `inputs()`
+
+
+
+### `duplicates(x)`
+
+
+
+### `duplicates.rows(a)`
+
+
+
+### `bayesian(x, y, idx, work)`
+
+
+
+### `mixture(components)`
+
+
+
+### `networks(folder, selection)`
+
+
+
+### `predict(nets, x, y, kernel, idx, density)`
+
+
+
+### `selection(folder)`
+
+
+
+### `diagnose(work, condition, seed)`
+
+
+
+### `main(mode, work, output)`
+
+
+
+## [ensemble_selection_mass.py](scripts/ensemble_selection_mass.py)
+
+Measure how much probability falls outside the finite fidelity grid.
+
+### `measure(work, output)`
+
+
+
+## [ensemble_selection_native.py](scripts/ensemble_selection_native.py)
+
+Native training probes and same-seed recovery of a nonfinite ensemble member.
+
+### `replay(work, condition, seed, index, duration, retry=False)`
+
+
+
+## [ensemble_selection_plot.py](scripts/ensemble_selection_plot.py)
+
+Plot per-seed RMSE and the released ensemble's posterior comparison.
+
+### `plot(root)`
+
+
+
+## [ensemble_selection_shift.py](scripts/ensemble_selection_shift.py)
+
+Regenerate all 5 x 40 x 10000 trajectories and separate v4 Fig. 6 uncertainties.
+
+### `main(work, output)`
+
+
+
+## [ensemble_selection_train.py](scripts/ensemble_selection_train.py)
+
+Fresh Optuna searches for Anteneh Figs. 3–5. This module never opens the test set.
+
+### `verify()`
+
+
+
+### `data(condition, split)`
+
+
+
+### `propose(trial)`
+
+
+
+### `fit(params, seed, splits, kernel, path, trial=None, duration=None)`
+
+
+
+### `search(job)`
+
+
+
+### `search.trained(name, p, index, **kwargs)`
+
+
+
+### `search.objective(trial)`
+
+
+
 ## [ensemble_two_parameter.py](scripts/ensemble_two_parameter.py)
 
 Run Anteneh et al. Fig. 10 from the project root: prepare, train, then test.

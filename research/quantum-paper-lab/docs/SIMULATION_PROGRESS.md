@@ -1,6 +1,6 @@
 # 论文仿真累计进度
 
-截至 2026-12-21 02:16（北京时间），五个方向共登记 **119 篇**，按论文去重，**91 篇已有仿真成果**。**累计完整复现 21 篇，部分复现 70 篇**。正在运行 0 篇，缺少条件 26 篇，另列背景或综述 2 篇。
+截至 2026-12-21 05:25（北京时间），五个方向共登记 **119 篇**，按论文去重，**91 篇已有仿真成果**。**累计完整复现 21 篇，部分复现 70 篇**。正在运行 0 篇，缺少条件 26 篇，另列背景或综述 2 篇。
 
 | 方向 | 完整复现 | 部分复现 | 正在运行 | 缺少条件 | 背景或综述 | 登记合计 |
 |---|---:|---:|---:|---:|---:|---:|
@@ -11,7 +11,7 @@
 | [编译](../directions/compilation/PAPERS.md) | 0 | 1 | 0 | 1 | 0 | 2 |
 | **总计** | **21** | **70** | **0** | **26** | **2** | **119** |
 
-按[稳定 ID](../catalog/papers.json)和[复现分类](AGENT_GUIDE.md#论文复现进度分类)每篇只列一次。有历史运行的 114 篇共 [**824 条记录**](../catalog/runs.json)，包括基线、诊断和离线重算。缺少条件的 26 篇中，23 篇有过运行，3 篇还没有运行记录。
+按[稳定 ID](../catalog/papers.json)和[复现分类](AGENT_GUIDE.md#论文复现进度分类)每篇只列一次。有历史运行的 114 篇共 [**825 条记录**](../catalog/runs.json)，包括基线、诊断和离线重算。缺少条件的 26 篇中，23 篇有过运行，3 篇还没有运行记录。
 
 [本次变更](#本次变更) · [按偏差找案例](REPRODUCTION_DIAGNOSIS.md#复算后怎样修订结论) · [12 月 17 日批次明细](REPRODUCTION_20261217.md)
 
@@ -101,7 +101,7 @@
 | [Kimble 等，量子无损干涉仪](../directions/control/QND_OPTICS_COMPARISON.md) | 表 II 四行及图 10、12–14 所比曲线通过。图 4 虚线的 PDF 抽样通过 14/101 点，[EPS 全部顶点](../directions/control/QND_DASHED_COMPARISON.md)通过 16/117 点，其余五线通过 197/197 点。允许源图顶点取整后，85 对同频点给出的共同压缩因子范围仍与虚线不相容。 [期刊图 4](../directions/control/QND_JOURNAL_COMPARISON.md)的虚线仍有 84/152 个位置在读图误差外超差。其余五线中心值通过 118/128，计入读图误差后没有明确超差点。 [图 4 的坐标缩放](../directions/control/QND_SCALES_COMPARISON.md)中，相邻两段的斜率比排除了此前未覆盖的极小和极大倍率。 |
 | [Boozer 等，单原子激光](../directions/control/BOOZER_LASER_COMPARISON.md) | 图 7、8 四能级布居吻合。图 13c、14c 的蓝线各有 1,995 个可读位置，分别通过 638、506 个。 [两窗交集](../directions/control/BOOZER_OVERLAP_COMPARISON.md)中，图 13、14 双模预测在各 201 个重叠时刻均未同时命中两窗。 <br> [图 12c、d 偏振权重](../directions/control/BOOZER_POLARIZATION_COMPARISON.md)显示，原双偏振平均只通过 2/99。两面板共用非负权重时，最小最大绝对误差约 0.00120958，达到原容差的 10.25 倍。限于归档常相位模型，不含偏振相干项。未确认原作者场参数和失谐设置。 <br> [图 12 双偏振相干项的可行性](../directions/control/BOOZER_COHERENCE_COMPARISON.md)　原双偏振平均通过 2/99。等权时两面板最难点需要的归一相干幅度分别为 0.74177 和 0.80428。逐点允许任意相干项时，共同权重可在 0.21175 至 0.80521 之间。 <br> [图 12 两偏振稳态的相干项与对称性](../directions/control/BOOZER_MODE_SYMMETRY_COMPARISON.md)　图 12c、d 原模型通过 2/99。即使逐点选择无损偏振投影，97 个非零点仍超差。两面板最大偏差处的理论最低光子数为 0.01545628、0.02157247，比原图高 0.01112501、0.01706211。 |
 | [Winklmann 等，原子检测](../directions/imaging-readout/DETECTION_BACKGROUND_COMPARISON.md) | 图 4、5 按推断背景得到的 72 个方差和 48 个误差率均通过。图 6–11 仍有偏差。 |
-| [Anteneh 等，光学参数估计](../directions/imaging-readout/ENSEMBLE_COMPARISON.md) | 图 6 的 40 个点均重现集成模型改善，平均降幅 30.66%，原图约 29.54%。双参数误差分母仍需对齐。 |
+| [Anteneh，光学参数估计](../directions/imaging-readout/ENSEMBLE_SELECTION_COMPARISON.md) | v4 图 9 用作者模型和代码取样通过 40/40。图 10 两面板为 38/39、36/38。独立重训图 5 三次均未重现集成的平均优势。图 11 统一误差后也未重现边界优势。 |
 | [Bausch 等，AlphaQubit](../directions/qec/ALPHA_READOUT_COMPARISON.md) | 扩展数据图 2a 的三态密度 183/183。按图注先验，后验读数 833/1,035。原解码器训练仍缺。 |
 | [Yan 等，神经解码基准](../directions/qec/NEURAL_DECODERS_COMPARISON.md) | 图 3a 码距 3 大网络 MLP 均值 1.8200%，原图约 1.6767%，差 +0.1433 个百分点，在容差内。码距 5 均值 8.92800%，原图 7.51669%，差 +1.41131 个百分点。 [训练输入覆盖率](../directions/qec/YAN_COVERAGE_COMPARISON.md)在码距 3 和 5 分别为 94.92% 和 8.714%。 [表 2 双平台周期](../directions/qec/YAN_JOINT_CYCLES_COMPARISON.md)中，按表 6 的网格，码距 3、5、7 各有一组剪枝分配符合两平台周期和乘加数。码距 9 按表 6 多出 14,728,128 次乘加。只有放宽到 720 个位置才能同时吻合，无法组成完整时间层。 <br> [图 3a 的样本覆盖率](../directions/qec/YAN_COVERAGE_SHIFT_COMPARISON.md)显示，固定组内错率，码距 3、5 分别至少需再有 421、6,560 个已见输入，才使两项均值及三次 MLP 的范围约束同时成立。原选模集未改变。覆盖率反演只要求三次预测都落入原图范围，不能确认端点或作者的样本构成。 <br> [图 3a 逐轮选模](../directions/qec/YAN_SELECTION_BOUND_COMPARISON.md)。 <br> [表 18 拆分错误后的经典基线](../directions/qec/YAN_BP_EDGES_COMPARISON.md)　码距 3、5 的 BP 加 OSD 原文为 2.05%、1.59%，本次 1.73267%、1.35067%，差 −0.31733、−0.23933 个百分点。BP 也超差。 <br> [图 3a 大网络选模与测试两套样本的联合约束](../directions/qec/YAN_SHARED_COVERAGE_COMPARISON.md)　图 3a 码距 5 大网络选模均值 8.928%，比原文 7.516686% 高 1.411314 个百分点。固定组内错误率时，码距 3 和 5 的选模数据都找不到满足均值、两端和 MWPM 的共同已见比例。 <br> [表 2 的实际逐层剪枝与两种并行度的周期数](../directions/qec/YAN_LAYER_CLOCKS_COMPARISON.md)　表 2 码距 5 的周期数为 75 和 35，按表 6 的尺寸逐层算得 78.1 和 31.9，差 +3.1 和 −3.1。四个码距均无同时命中乘加数及两个周期数的位置数。 <br> [图 3a、3b 四个码距的 MWPM 基线](../directions/qec/YAN_FIGURE3_MWPM_COMPARISON.md)　图 3a 匹配基线 4/4 符合。码距 7、9 的原图约为 0.9300%、0.6400%，本次为 1.0480%、0.6400%，差 +0.1180、约 0 个百分点。 |
 | [Hu 等，GraphQEC](../directions/qec/GRAPHQEC_BB144_COMPARISON.md) | [图 S1 码距 7 网络](../directions/qec/GRAPHQEC_D7_ENDPOINT_COMPARISON.md)覆盖 2/14 点，新端点与首发计数相容。图 S1 码距 3 的网络和匹配基线通过 28/28。BB144 解码 40 万次，表 1 为 0.0000955，本次 0.0000949776，差 −0.0000005224，与首发计数相容。采用发布权重，未重训或还原动态停机。 <br> [表 1 标准误](../directions/qec/GRAPHQEC_TABLE_ERRORS_COMPARISON.md)显示，表 1 的 19 个发布标准误均与独立逻辑位公式相符。BB144 网络印数为 1.30×10⁻⁶，按整次解码的下界为 2.69×10⁻⁶。四个 BB 项的印数均低于按整次计算的最小标准误。首发直方图未知，原有解码比较仍按整次统计。 <br> [表 1 累计样本和 12 组倍率](../directions/qec/GRAPHQEC_TABLE_JOINT_COMPARISON.md)中，19/19 个错误率与首发计数相容。 <br> [图 S1 纳入全部追加样本后的匹配阈值](../directions/qec/GRAPHQEC_POOLED_FIT_COMPARISON.md)　正文阈值为 0.005299，首发计数重算 0.005298725，差 −0.000000275。本地合并后为 0.005274648，差 −0.000024352，仍超差。 <br> [图 S1 四十点计数波动与共同阈值](../directions/qec/GRAPHQEC_JOINT_FIT_COMPARISON.md)　图 S1 原文阈值 0.005299，合并追加计数后为 0.005274648，差 −0.000024352。首批与合并批对首发计数的双侧抽样尾概率为 0.4953、0.4303。 <br> [表 1 颜色码基线排序与逐次配对约束](../directions/qec/GRAPHQEC_RANKING_COMPARISON.md)　表 1 的 d=7 印数 0.0192 并列，首发 BP 多错 2 次，本地少错 203 次，每轮差 −0.00045873。两批分别校正五个码距后均仅 d=3、9、11 对任意配对稳健。 <br> [表 1 两种 BB 码的错块概率和每次失败错位数](../directions/qec/GRAPHQEC_BB_FAILURES_COMPARISON.md)　BB144 网络原印数 0.0000955，本地 0.0000949776，差 −0.0000005224。基线相对网络的 S11 倍率从首发 18.1911 到本地 19.5958，主要来自错块率的 14.9021 倍。 <br> [第 7 页 BB 两种解码器的阈值与共同选点条件](../directions/qec/GRAPHQEC_BB_THRESHOLDS_COMPARISON.md)　BP-OSD 和网络阈值原文为 0.007582、0.007619，首发筛选差 +0.000293737、−0.000289693。原规则 72 个窗口和补回正计数后 77 个窗口均无共同命中。 <br> [正文两种 BB 阈值对拟合权重的敏感性](../directions/qec/GRAPHQEC_BB_WEIGHTS_COMPARISON.md)　BP-OSD 与网络正文阈值为 0.007582、0.007619。等权差 +0.000293737、−0.000289693，独立位逆方差加权差 +0.000120420、+0.000207126。四种权重均未命中。 <br> [BB 正文两阈值能否通过共同删点解释](../directions/qec/GRAPHQEC_BB_SUBSETS_COMPARISON.md)　BP-OSD 和网络阈值原文为 0.007582 和 0.007619，等权差 +0.000293737 和 −0.000289693。15,848 种共同选点各有 21 和 28 种单独符合，未能同时符合。 [作者正式版归档](https://zenodo.org/records/24387907)的 03 包中，full_acc_results.csv 的 BB144 神经解码行在物理错误率 0.005 下为 1,568,000 次、5,095 个错块、22,009 个错位。保留原先对首发版本的比较，不把两批合并。 |
@@ -160,6 +160,10 @@
 | [可重构原子阵列逻辑处理器](https://www.nature.com/articles/s41586-023-06927-3) | 2023 年实验架构背景，未确定独立仿真目标。与扩展图 8a 的论文分别登记。 |
 
 ## 本次变更
+
+新增 1 条 [Anteneh 选模与校准](../directions/imaging-readout/ENSEMBLE_SELECTION_COMPARISON.md)记录。新增登记、首次部分达标、新增完整复现均为 0。图 3–5 完成 9 个单网和 8 套十成员集成的测试。时间抖动下 1 组训练失败。标签噪声下 3 次都是单网平均 RMSE 较低。用作者权重重算，图 6 在标记范围内为 579/595，加入本地三倍标准误后为 595/595。图 7 通过 566/566，图 9 通过 40/40。图 10 有 3 个超差点和 1 个缺读点。
+
+## 12 月 21 日 02:16 的 Peters 初版对照
 
 新增 1 条 [Peters 初版仿真](../directions/control/PETERS_V1_COMPARISON.md)记录。新增登记、首次部分达标和新增整篇均为 0。两种扫描 68.8 万回合，摩擦统计 8 万回合。仿真网络和微分器的两侧峰值比分别为 1.94 和 1.93。综合排名和原文一致。表 I 作者数据复算符合 36/36，新仿真符合 4/36。图 7 沿用原独立训练，首达回合比正文约值晚 500。
 
