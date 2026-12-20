@@ -4,7 +4,9 @@
 
 [全项目累计进度与逐篇清单](research/quantum-paper-lab/docs/SIMULATION_PROGRESS.md)按五个方向和[四类状态](research/quantum-paper-lab/docs/AGENT_GUIDE.md#论文复现进度分类)汇总。续跑时保留此前达标的图表，当前状态只计一次。另见[逐篇容差复核](research/quantum-paper-lab/docs/TOLERANCE_REVIEW.md)。
 
-五个方向共登记 **119 篇**，按论文去重，**91 篇已有仿真成果**。**累计完整复现 21 篇，部分复现 70 篇**。正在运行 0 篇，缺少条件 26 篇，另列背景或综述 2 篇。114 篇有过运行，共 821 项。下表列出完整复现的论文及本次改列部分的项目。其余结果见[逐篇清单](research/quantum-paper-lab/docs/SIMULATION_PROGRESS.md)。
+五个方向共登记 **119 篇**，按论文去重，**91 篇已有仿真成果**。**累计完整复现 21 篇，部分复现 70 篇**。正在运行 0 篇，缺少条件 26 篇，另列背景或综述 2 篇。114 篇有过运行，共 823 项。下表列出完整复现的论文和上次复核改列部分的项目。其余结果见[逐篇清单](research/quantum-paper-lab/docs/SIMULATION_PROGRESS.md)。
+
+本轮继续两篇 AI 论文。[GraphQEC 码距 7](research/quantum-paper-lab/directions/qec/GRAPHQEC_D7_ENDPOINT_COMPARISON.md)在 p=0.0075 跑满 8 万次，每轮逻辑错误率 0.03423384，与首发计数相容。[Fujii 量子储备池](research/quantum-paper-lab/directions/control/FUJII_MG_COMPARISON.md)表 II 六组闭环预测都超差。两篇均保留部分复现。
 
 | 论文与报告 | 已复现的范围 |
 | --- | --- |

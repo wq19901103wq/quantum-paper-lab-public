@@ -1,0 +1,80 @@
+{
+  "experiment": {
+    "id": "control-fujii-mg",
+    "direction": "control",
+    "environment": ".venv",
+    "script": "scripts/fujii_mg.py",
+    "scope": "图 4c 与表 II 的六组 Mackey–Glass 自主预测，以及图 13 的有限时间扰动对照。"
+  },
+  "date": "2026-12-20",
+  "status": "passed",
+  "status_scope": "execution",
+  "exit_code": 0,
+  "paper_id": "arxiv:1602.08159",
+  "paper_reproduced": false,
+  "scope": "图 4c 与表 II 的六组 Mackey–Glass 自主预测，以及图 13 的有限时间扰动对照。",
+  "result": "表 II 的六组闭环预测均超差。延迟 17 例 1 的论文 NMSE 为 0.16，本次 0.275474，差 +0.115474。追加 20 对系统，七位误差较低且两路均未越界的有 2 对。",
+  "limitations": "作者耦合、虚拟节点数及选例规则未知。表 II 四组越界后只限制下一步注入值，原始预测全程计分。图 13 扰动幅度为本地设置。",
+  "python": "3.11.15",
+  "dependencies": "NumPy 1.26.4, SciPy 1.12.0, Matplotlib 3.7.2",
+  "threads": 1,
+  "pdf_sha256": "55965c4e2fcfaad29aa2183e31e0e9f0c975105be699d4c39b00c30ac9e40671",
+  "command": [
+    "python3",
+    "-B",
+    "scripts/fujii_mg.py",
+    "--workers",
+    "3",
+    "--output",
+    "replay/fujii-mg"
+  ],
+  "additional_commands": [
+    [
+      "python3",
+      "-B",
+      "scripts/fujii_mg_diagnostic.py",
+      "--workers",
+      "2",
+      "--output",
+      "replay/fujii-mg"
+    ],
+    [
+      "python3",
+      "-B",
+      "scripts/fujii_mg_pairs.py",
+      "--workers",
+      "2",
+      "--output",
+      "replay/fujii-mg"
+    ]
+  ],
+  "test_command": [
+    "python3",
+    "-B",
+    "-m",
+    "unittest",
+    "discover",
+    "-s",
+    "tests",
+    "-p",
+    "test_fujii_mg.py"
+  ],
+  "sha256": {
+    "results/fujii-mg-20261220/comparison.png": "c0a5326f28af183eb9a16324e3e5d37fc53839070cb8cd7db236321eb31eff59",
+    "results/fujii-mg-20261220/diagnostic.csv": "ad86fbb676ac835b50752b258484e884a5f88cc2c147815634717807fd4c52ba",
+    "results/fujii-mg-20261220/diagnostic.md": "cd779e98d3be3a0d43fed419e914921dd7fa64393cff184a7a325127f754ed9f",
+    "results/fujii-mg-20261220/metrics.json": "f603e5acfc76fa2ca842618f99685810364e89767f5f1005d50a7ec905e02c26",
+    "results/fujii-mg-20261220/paired_outputs.npz": "60edba3a18736b0342c89cc8bde7e023adc542ab052d8eb51a530837040a198b",
+    "results/fujii-mg-20261220/paired_summary.json": "092a3e796109dbf47f9c0accee32bbd18fc3577503ed365d021397c01f7ca0b6",
+    "results/fujii-mg-20261220/pairs.csv": "1294d12a656b94fecc682fda7421c1d626f5b7aaeac63ebd8d12a792b7dc7ef3",
+    "results/fujii-mg-20261220/pairs.md": "a8e51d26853760835a943a69c9d1f76abd431083b00c3317da71940df9cb5295",
+    "results/fujii-mg-20261220/protocol.md": "6d42dcc52a9c14cf85ffd09fa2d102ef323cc6bb06d25f0ff0ba15c35981ef54",
+    "results/fujii-mg-20261220/trajectories.csv": "00827751dc59e44daa086bcbc5611e74e60f4be364d2188ef602bbd4db9cb5f9",
+    "scripts/fujii_mg.py": "0c5553108c6c913097c5fdc32335bd3bb09c0fcd1d48bd911bac94e3f084cdbf",
+    "scripts/fujii_mg_diagnostic.py": "b973ca0ea251d8aa0e663f8b47da8555e8b7138fcd27c5e995513014f9d0d39c",
+    "scripts/fujii_mg_pairs.py": "404f3a2a142b76453f67c9b6874293934893d84efbd0007f87fc2ed790e54d57",
+    "scripts/fujii_narma.py": "01904cd9bb7f9384c716f7b6200ad888be943f4c55b010fec3d46ad383f1aa68",
+    "scripts/plot_fujii_mg.py": "c79324092b4422d09717621c28b137e1809d07cfd23b817b97332cecc18e3043",
+    "tests/test_fujii_mg.py": "67a9c72a68aaf9b16e1e08618b92a06bb54ba8027b0eab8825dd6528118b2870"
+  }
+}

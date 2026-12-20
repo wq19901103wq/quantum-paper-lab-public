@@ -5857,6 +5857,82 @@ Conservative closed envelope, including numerical boundary padding.
 
 
 
+## [fujii_mg.py](scripts/fujii_mg.py)
+
+Closed-loop Mackey–Glass task, Fujii & Nakajima v2, Appendix A3.
+
+### `euler(delay, steps)`
+
+
+
+### `target(delay, train=TRAIN, test=TEST)`
+
+
+
+### `class Reservoir()`
+
+Retain the reduced state after each step. Evaluate substep projectors in advance.
+
+### `Reservoir.__init__(self, h, tau, nodes)`
+
+
+
+### `Reservoir.step(self, rho, s)`
+
+
+
+### `fit(res, y, sigma, seed)`
+
+
+
+### `closed_loop(res, rho, last, w, steps)`
+
+
+
+### `boundary(y)`
+
+
+
+### `divergence(a, b)`
+
+
+
+### `run(case)`
+
+
+
+### `main()`
+
+
+
+## [fujii_mg_diagnostic.py](scripts/fujii_mg_diagnostic.py)
+
+Post-run feedback control, excluded from Table II scoring.
+
+### `diagnostic(args)`
+
+
+
+### `main()`
+
+
+
+## [fujii_mg_pairs.py](scripts/fujii_mg_pairs.py)
+
+Paired six- and seven-qubit disorder draws for the Fig. 4c trend.
+
+### `pair(seed)`
+
+
+
+### `simulate(i)`
+
+
+
+### `main()`
+
+
+
 ## [fujii_middle.py](scripts/fujii_middle.py)
 
 Fujii & Nakajima, Fig. 5 middle. Simulate all heatmap knots at J/Δ = 1.
@@ -9325,6 +9401,14 @@ Plot only the archived measurements and calculations. Never bridge missing point
 Plot paper and simulated Fig. 14 capacities in the same coordinates.
 
 ### `plot(table, output)`
+
+
+
+## [plot_fujii_mg.py](scripts/plot_fujii_mg.py)
+
+Plot the autonomous segment and 15-step embeddings from the saved CSV.
+
+### `render(folder)`
 
 
 

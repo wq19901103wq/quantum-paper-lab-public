@@ -10718,6 +10718,54 @@ required here and are rejected instead of being reused as network points.
 
 
 
+## [graphqec_d7_endpoint.py](scripts/graphqec_d7_endpoint.py)
+
+Replay the rightmost d=7 GraphQEC marker in Fig. S1 (arXiv:2502.19971v2).
+
+### `reference(path, updated)`
+
+
+
+### `infer(params)`
+
+
+
+### `combine(parts)`
+
+
+
+### `compare(errors, refs)`
+
+
+
+### `main()`
+
+
+
+## [graphqec_d7_s1.py](scripts/graphqec_d7_s1.py)
+
+Read Fig. S1's TCd7 network crosses and replay the endpoint from saved counts.
+
+### `markers(svg)`
+
+
+
+### `counts(path, updated)`
+
+
+
+### `extract(svg, initial, updated, output)`
+
+
+
+### `replay(folder)`
+
+
+
+### `main()`
+
+
+
 ## [graphqec_figs1_d7_extra.py](scripts/graphqec_figs1_d7_extra.py)
 
 Add 320,000 Concat-Matching shots for GraphQEC Fig. S1 d=7, p=0.0045.
@@ -13541,6 +13589,14 @@ Plot per-round comparisons beside the distribution of errors within a shot.
 ## [plot_graphqec_d5.py](scripts/plot_graphqec_d5.py)
 
 Plot the five Concat-Matching series and signed deviations in S1.
+
+### `plot(folder)`
+
+
+
+## [plot_graphqec_d7.py](scripts/plot_graphqec_d7.py)
+
+Plot all published d=7 markers, showing only the two locally sampled rates.
 
 ### `plot(folder)`
 

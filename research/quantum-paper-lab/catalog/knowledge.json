@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-14T08:05:17Z",
+  "updated_at": "2026-12-20T15:32:52Z",
   "path_base": ".",
   "scope": "文档、主题、来源和数据语义的导航；论文状态与结果仍从原目录读取。",
   "catalogs": {
@@ -9722,6 +9722,29 @@
         "quantum-characterization",
         "reproduction-methods"
       ]
+    },
+    {
+      "id": "fujii-mg-comparison",
+      "path": "directions/control/FUJII_MG_COMPARISON.md",
+      "title": "Fujii 表 II 的六组自主预测与反馈误差",
+      "category": "implementation",
+      "summary": "图 4c 与表 II 的六组 Mackey–Glass 自主预测，以及图 13 的有限时间扰动对照。",
+      "topic_ids": [
+        "quantum-machine-learning",
+        "reproduction-methods"
+      ]
+    },
+    {
+      "id": "graphqec-d7-endpoint-comparison",
+      "path": "directions/qec/GRAPHQEC_D7_ENDPOINT_COMPARISON.md",
+      "title": "GraphQEC 图 S1 码距 7 网络的高噪声端点",
+      "category": "implementation",
+      "summary": "从码距 7 颜色码的发布权重推理计数重算图 S1 高噪声端点，与已有码距 7 网络单点、匹配基线和两版作者计数比较。",
+      "topic_ids": [
+        "neural-decoding",
+        "noise-qec",
+        "reproduction-methods"
+      ]
     }
   ],
   "search_goal_groups": [
@@ -12840,7 +12863,8 @@
         "fujii-shared-settings-comparison",
         "fujii-narma-lr-comparison",
         "fujii-virtual-gain-comparison",
-        "fujii-random-narma-comparison"
+        "fujii-random-narma-comparison",
+        "fujii-mg-comparison"
       ],
       "relations": [
         {
@@ -12942,6 +12966,11 @@
           "catalog": "runs",
           "id": "control-fujii-random-narma",
           "reason": "图 12 五自旋随机输入预测，20 个系统、五个 NARMA 任务、八种间隔、六种虚拟节点数，另算 LR 和 500 个 ESN。"
+        },
+        {
+          "catalog": "runs",
+          "id": "control-fujii-mg",
+          "reason": "图 4c 与表 II 的六组 Mackey–Glass 自主预测，以及图 13 的有限时间扰动对照。"
         }
       ]
     },
@@ -13392,7 +13421,8 @@
         "graphqec-bb144-comparison",
         "graphqec-bb-weights-comparison",
         "graphqec-bb-subsets-comparison",
-        "yan-figure3-mwpm-comparison"
+        "yan-figure3-mwpm-comparison",
+        "graphqec-d7-endpoint-comparison"
       ],
       "relations": [
         {
@@ -13669,6 +13699,11 @@
           "catalog": "runs",
           "id": "qec-yan-figure3-mwpm",
           "reason": "图 3a 四个码距的 MWPM 基线，图 3b 和插图复核。复用 10 万条，新增 10 万次仿真。"
+        },
+        {
+          "catalog": "runs",
+          "id": "qec-graphqec-d7-endpoint",
+          "reason": "从码距 7 颜色码的发布权重推理计数重算图 S1 高噪声端点，与已有码距 7 网络单点、匹配基线和两版作者计数比较。"
         }
       ]
     },
@@ -13986,7 +14021,8 @@
         "gkp-codewords-comparison",
         "glancy-knill-gkp-comparison",
         "dennis-topological-memory-comparison",
-        "kitaev-majorana-wire-comparison"
+        "kitaev-majorana-wire-comparison",
+        "graphqec-d7-endpoint-comparison"
       ],
       "relations": [
         {
@@ -15529,6 +15565,11 @@
           "catalog": "runs",
           "id": "qec-lewenstein-entanglement-witnesses",
           "reason": "复算 Optimization of entanglement witnesses 的解析模型、数值仿真与主图/主表定量结果。判据见 directions/qec/results/lewenstein-entanglement-witnesses-20261220/protocol.md。"
+        },
+        {
+          "catalog": "runs",
+          "id": "qec-graphqec-d7-endpoint",
+          "reason": "从码距 7 颜色码的发布权重推理计数重算图 S1 高噪声端点，与已有码距 7 网络单点、匹配基线和两版作者计数比较。"
         }
       ]
     },
@@ -17654,7 +17695,9 @@
         "browne-gaussification-comparison",
         "fiurasek-gaussian-cp-maps-comparison",
         "kitaev-majorana-wire-comparison",
-        "volya-zelevinsky-superradiance-comparison"
+        "volya-zelevinsky-superradiance-comparison",
+        "fujii-mg-comparison",
+        "graphqec-d7-endpoint-comparison"
       ],
       "relations": [
         {
@@ -20271,6 +20314,16 @@
           "catalog": "runs",
           "id": "qec-lewenstein-entanglement-witnesses",
           "reason": "复算 Optimization of entanglement witnesses 的解析模型、数值仿真与主图/主表定量结果。判据见 directions/qec/results/lewenstein-entanglement-witnesses-20261220/protocol.md。"
+        },
+        {
+          "catalog": "runs",
+          "id": "control-fujii-mg",
+          "reason": "图 4c 与表 II 的六组 Mackey–Glass 自主预测，以及图 13 的有限时间扰动对照。"
+        },
+        {
+          "catalog": "runs",
+          "id": "qec-graphqec-d7-endpoint",
+          "reason": "从码距 7 颜色码的发布权重推理计数重算图 S1 高噪声端点，与已有码距 7 网络单点、匹配基线和两版作者计数比较。"
         }
       ]
     },
@@ -37821,7 +37874,8 @@
         "fujii-shared-settings-comparison",
         "fujii-narma-lr-comparison",
         "fujii-virtual-gain-comparison",
-        "fujii-random-narma-comparison"
+        "fujii-random-narma-comparison",
+        "fujii-mg-comparison"
       ],
       "reading_file": {
         "role": "main",

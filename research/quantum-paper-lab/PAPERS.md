@@ -1,6 +1,6 @@
 # 逐篇实现清单
 
-共 119 篇，821 项运行记录（含本地模拟与分析）；完整复现 21 篇。
+共 119 篇，823 项运行记录（含本地模拟与分析）；完整复现 21 篇。
 
 查跨方向的论文、方法和原文，可打开 [AI × 量子计算逐篇书目](docs/AI_QUANTUM_PAPERS.md)。本表按实现登记统计。
 
@@ -12,8 +12,8 @@
 | --- | ---: | --- |
 | [原子重排](directions/rearrangement/PAPERS.md) | 10 | 92 项运行记录；完整复现 0 篇 |
 | [成像、光镊生成与读出](directions/imaging-readout/PAPERS.md) | 7 | 48 项运行记录；完整复现 0 篇 |
-| [实验控制与自动优化](directions/control/PAPERS.md) | 69 | 302 项运行记录；完整复现 12 篇 |
-| [纠错与神经解码](directions/qec/PAPERS.md) | 31 | 366 项运行记录；完整复现 9 篇 |
+| [实验控制与自动优化](directions/control/PAPERS.md) | 69 | 303 项运行记录；完整复现 12 篇 |
+| [纠错与神经解码](directions/qec/PAPERS.md) | 31 | 367 项运行记录；完整复现 9 篇 |
 | [编译与调度](directions/compilation/PAPERS.md) | 2 | 13 项运行记录；完整复现 0 篇 |
 
 状态分布：
@@ -848,3 +848,5 @@
 - [General teleportation channel, singlet fraction, and quasidistillation 的主要定量结果能复现吗？](directions/control/results/horodecki-teleportation-singlet-fraction-20261220/metrics.json)：同向信道与 (Fd+1)/(d+1) 最大差 2.23×10⁻¹⁶。加入混态准蒸馏，n=16 时单态份额 0.997403，成功率 0.002350。 限制：缺满秩和阈值混态优化。有限族的输入平均不能证明一般最优信道等式。
 - [Four qubits can be entangled in nine different ways 的主要定量结果能复现吗？](directions/control/results/verstraete-four-qubit-slocc-20261220/metrics.json)：补上 CKW 归一化因子 4，GHZ 三缠结从 0.25 变为 1。核对九族特征多项式和局域过滤后的不变量。 限制：仍缺 Jordan 块与代表轨道等价性、混态约化三缠结及完整单调量比较。复谱相位不能直接否定单调性。
 - [Optimization of entanglement witnesses 的主要定量结果能复现吗？](directions/qec/results/lewenstein-entanglement-witnesses-20261220/metrics.json)：按式 (24) 变换后保留复数相位，W₁ 归一到迹 1。b=0.2、0.5、0.8 时均检出目标态，每档 5000 个随机积态未见负期望，最小 0.010353。 限制：交替最小化只给出乘积态下确界的数值上界。后续见证优化、正映射和图 1、2 的检出与容噪边界未完成。
+- [Fujii 表 II 的六组自主预测与反馈误差](directions/control/results/fujii-mg-20261220/metrics.json)：表 II 的六组闭环预测均超差。延迟 17 例 1 的论文 NMSE 为 0.16，本次 0.275474，差 +0.115474。追加 20 对系统，七位误差较低且两路均未越界的有 2 对。 限制：作者耦合、虚拟节点数及选例规则未知。表 II 四组越界后只限制下一步注入值，原始预测全程计分。图 13 扰动幅度为本地设置。
+- [GraphQEC 图 S1 码距 7 网络的高噪声端点](directions/qec/results/graphqec-d7-endpoint-20261220/metrics.json)：码距 7 网络在 p=0.0075 新跑 8 万次，每轮逻辑错误率 0.03423384，首发 0.03420106，差 +0.00003279，与首发计数相容。含表 1 旧点共覆盖图 S1 的 2/14 点。 限制：沿用首发权重，未重训或还原动态停止。码距 7 网络另有 12 个噪声点未推理。

@@ -6,9 +6,11 @@
 
 ## 2026 年 12 月 20 日的收录范围
 
-[五个方向的 119 篇实现登记](research/quantum-paper-lab/PAPERS.md)对应 [821 份指标](research/quantum-paper-lab/catalog/runs.json)，其中 791 项另有运行说明。按论文去重，91 篇已有仿真成果，21 篇完整复现，70 篇部分复现。其余 26 篇缺少条件，2 篇是背景或综述。[累计进度和本次修订](research/quantum-paper-lab/docs/SIMULATION_PROGRESS.md)逐篇列出通过的图表、偏差、推断设置和复跑入口。
+本轮继续两篇 AI 论文。[GraphQEC 码距 7](research/quantum-paper-lab/directions/qec/GRAPHQEC_D7_ENDPOINT_COMPARISON.md)在 p=0.0075 跑满 8 万次，每轮逻辑错误率 0.03423384，与首发计数相容。[Fujii 量子储备池](research/quantum-paper-lab/directions/control/FUJII_MG_COMPARISON.md)表 II 六组闭环预测都超差。两篇均保留部分复现。
 
-- [727 个实验入口](research/quantum-paper-lab/catalog/experiments.json)中有 725 个入口的脚本随库提供。两个 Auctopus 入口从指定上游版本运行。各方向的依赖、许可和来源见相应目录的 README 和 THIRD_PARTY。
+[五个方向的 119 篇实现登记](research/quantum-paper-lab/PAPERS.md)对应 [823 份指标](research/quantum-paper-lab/catalog/runs.json)，其中 793 项另有运行说明。按论文去重，91 篇已有仿真成果，21 篇完整复现，70 篇部分复现。其余 26 篇缺少条件，2 篇是背景或综述。[累计进度和本次修订](research/quantum-paper-lab/docs/SIMULATION_PROGRESS.md)逐篇列出通过的图表、偏差、推断设置和复跑入口。
+
+- [729 个实验入口](research/quantum-paper-lab/catalog/experiments.json)中有 727 个入口的脚本随库提供。两个 Auctopus 入口从指定上游版本运行。各方向的依赖、许可和来源见相应目录的 README 和 THIRD_PARTY。
 - [热囚禁原子单光子源](research/quantum-paper-lab/directions/control/DUAN_HOT_COMPARISON.md)附 arXiv 源包的矢量坐标、式 (20)–(23) 精确积分和噪声对照。图 2–5 图注未写的驱动峰值比与显示比例 √（T/255）为推断设置，作者未确认。
 - [全尺寸重算](research/quantum-paper-lab/directions/imaging-readout/DETECTION_REPLAY_COMPARISON.md)附 1,440 帧种子和哈希、逐曝光统计、六种参数的逐帧错分数。离线复核用 NumPy 和 SciPy。重新生成图像需要固定版本的上游模拟器、相机配置、FFTW3 和 scikit-image，平台变化可能导致哈希不同。
 - [宽带传态](research/quantum-paper-lab/directions/control/BROADBAND_CAVITY_COMPARISON.md)、[猫码](research/quantum-paper-lab/directions/qec/CAT_NETWORK_COMPARISON.md)和 [BDSW 三方共享](research/quantum-paper-lab/directions/qec/BDSW_SHARING_COMPARISON.md)可用 Python 3.11 标准库复跑。随库提供原图坐标、已有概率算法和双向提纯产率，分别用于曲线比较、独立核算和式（48）下界对照。

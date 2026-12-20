@@ -6,6 +6,8 @@
 
 [五个实验方向的关系图](docs/RESEARCH_MAP.md) · [AI × 量子计算书目](docs/AI_QUANTUM_PAPERS.md) · [量子机器学习论文](docs/AI_QUANTUM_PAPERS.md#量子机器学习) · [Kimble 时间线与物理机制](docs/KIMBLE_VISUAL_GUIDE.md)
 
+本轮继续两篇 AI 论文。[GraphQEC 码距 7](directions/qec/GRAPHQEC_D7_ENDPOINT_COMPARISON.md)在 p=0.0075 跑满 8 万次，每轮逻辑错误率 0.03423384，与首发计数相容。[Fujii 量子储备池](directions/control/FUJII_MG_COMPARISON.md)表 II 六组闭环预测都超差。两篇均保留部分复现。
+
 [文档导航](docs/README.md) · [公共代码结构](docs/ARCHITECTURE.md) · [源码目录](docs/CODE_INDEX.md)
 
 论文复现以**仿真**为范围。每篇按原文的物理模型、方法、基线、主指标、训练预算和结果选取规则报告进展。用作者实验数据做的离线重算单独列出。[实现问题记录](docs/IMPLEMENTATION_ISSUES.md)

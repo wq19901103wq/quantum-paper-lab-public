@@ -8374,6 +8374,26 @@
       "metrics_path": "directions/qec/results/lewenstein-entanglement-witnesses-20261220/metrics.json",
       "run_path": "directions/qec/results/lewenstein-entanglement-witnesses-20261220/run.json",
       "paper_reproduced": false
+    },
+    {
+      "id": "control-fujii-mg",
+      "direction": "control",
+      "title": "Fujii 表 II 的六组自主预测与反馈误差",
+      "summary": "表 II 的六组闭环预测均超差。延迟 17 例 1 的论文 NMSE 为 0.16，本次 0.275474，差 +0.115474。追加 20 对系统，七位误差较低且两路均未越界的有 2 对。",
+      "limitations": "作者耦合、虚拟节点数及选例规则未知。表 II 四组越界后只限制下一步注入值，原始预测全程计分。图 13 扰动幅度为本地设置。",
+      "metrics_path": "directions/control/results/fujii-mg-20261220/metrics.json",
+      "run_path": "directions/control/results/fujii-mg-20261220/run.json",
+      "paper_reproduced": false
+    },
+    {
+      "id": "qec-graphqec-d7-endpoint",
+      "direction": "qec",
+      "title": "GraphQEC 图 S1 码距 7 网络的高噪声端点",
+      "summary": "码距 7 网络在 p=0.0075 新跑 8 万次，每轮逻辑错误率 0.03423384，首发 0.03420106，差 +0.00003279，与首发计数相容。含表 1 旧点共覆盖图 S1 的 2/14 点。",
+      "limitations": "沿用首发权重，未重训或还原动态停止。码距 7 网络另有 12 个噪声点未推理。",
+      "metrics_path": "directions/qec/results/graphqec-d7-endpoint-20261220/metrics.json",
+      "run_path": "directions/qec/results/graphqec-d7-endpoint-20261220/run.json",
+      "paper_reproduced": false
     }
   ]
 }
