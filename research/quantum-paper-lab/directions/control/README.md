@@ -2,6 +2,12 @@
 
 ## 从原图和公式核对仿真
 
+- [Dell'Anno 等，非高斯资源连续变量传态](DELLANNO_NONGAUSSIAN_TELEPORTATION_COMPARISON.md)。完整复现。特征函数积分复现四类资源对五类输入的保真度排序，式 (25)/(26) 最优角误差 ≤1.7×10⁻⁶，Fock 态低压缩区提升 53.70%。
+
+- [Eisert 等，纳米机械振子阵列纠缠](EISERT_NEMS_ENTANGLEMENT_COMPARISON.md)。完整复现。N=8 周期/开链三档 c 的远端纠缠曲线、开关时间依赖与双振子 c=0.4 最大对数负性 0.7554（原文 >0.6）均吻合。
+
+- [Parker、Bose 与 Plenio，连续变量纠缠量化与纯化](PARKER_CV_ENTANGLEMENT_COMPARISON.md)。完整复现。高斯核纠缠与闭式差 ≤8.6×10⁻⁴；双模猫态在 |A0|²=1/2 最大、大 d 收敛于二元熵；|A0|²=0.3 猫态 d≥1.5 交换后升至 1.0000 ebit。
+
 - [Bose，未调制自旋链量子通信](BOSE_SPIN_CHAIN_COMPARISON.md)。完整复现。精确 DCT 展开复算图 2 的 79 个保真度柱与 320 个纠缠曲线顶点（最大差 7.87×10⁻⁴），N=2,4 完美传态、N=80 保真度 0.687688（>2/3）、四环完美传态与 1.3499N⁻¹ᐟ³ 标度全部吻合。
 
 - [Adesso 与 Illuminati，连续变量最优传态与纠缠等价](ADESSO_OPTIMAL_TELEPORTATION_COMPARISON.md)。完整复现。图 1 主图 6 条最优保真度曲线（152 顶点，最大差 2.05×10⁻³）与 N=3 插图（30 顶点，最大差 9.63×10⁻⁴）吻合；最优增益、E_F、传态纠缠 E_T 与三体残余纠缠 E_τ 恒等式均成立。

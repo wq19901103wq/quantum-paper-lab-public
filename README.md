@@ -4,10 +4,15 @@
 
 [全项目累计进度与逐篇清单](research/quantum-paper-lab/docs/SIMULATION_PROGRESS.md)按五个方向和[四类状态](research/quantum-paper-lab/docs/AGENT_GUIDE.md#论文复现进度分类)汇总。续跑时保留此前达标的图表，当前状态只计一次。另见[逐篇容差复核](research/quantum-paper-lab/docs/TOLERANCE_REVIEW.md)。
 
-五个方向共登记 79 篇论文，781 条运行记录。**51 篇有仿真复现成果，其中 18 篇整篇达标、33 篇部分复现**。整篇按原文的模型、方法、基线、预算和结果选取规则判断。历史运行记录覆盖 73 篇论文，其中 18 篇整篇达标，34 篇运行了参考实现，16 篇跑通了部分作者工程，5 篇跑通了配套基线。其余 3 篇还缺实现条件，2 篇是背景或综述。部分复现详见[公开仓库首页](https://github.com/wq19901103wq/quantum-paper-lab-public#仿真复现进展)的分项清单。
+五个方向共登记 84 篇论文，786 条运行记录。**56 篇有仿真复现成果，其中 23 篇整篇达标、33 篇部分复现**。整篇按原文的模型、方法、基线、预算和结果选取规则判断。历史运行记录覆盖 78 篇论文，其中 23 篇整篇达标，34 篇运行了参考实现，16 篇跑通了部分作者工程，5 篇跑通了配套基线。其余 3 篇还缺实现条件，2 篇是背景或综述。部分复现详见[公开仓库首页](https://github.com/wq19901103wq/quantum-paper-lab-public#仿真复现进展)的分项清单。
 
 | 论文与报告 | 已复现的范围 |
 | --- | --- |
+| [Gottesman–Kitaev–Preskill，振子量子比特编码](research/quantum-paper-lab/directions/qec/GKP_CODEWORDS_COMPARISON.md) | 完整复现。Δ=0.5 错误率 0.01219、Δ=0.25 为 5.35×10⁻⁷（<10⁻⁶）；d=18 九错误子空间正交张满全空间。 [判据与复跑](research/quantum-paper-lab/directions/qec/results/gkp-codewords-20261220/run.json) |
+| [Glancy 与 Knill，振子编码误差分析](research/quantum-paper-lab/directions/qec/GLANCY_KNILL_GKP_COMPARISON.md) | 完整复现。P_no_error=0.9/0.99 对应 Δ=k=0.21438/0.14903 与 10.391/22.015 光子（原文 0.214/10.4 与 0.149/22.1）。 [判据与复跑](research/quantum-paper-lab/directions/qec/results/glancy-knill-gkp-20261220/run.json) |
+| [Dell'Anno 等，非高斯资源连续变量传态](research/quantum-paper-lab/directions/control/DELLANNO_NONGAUSSIAN_TELEPORTATION_COMPARISON.md) | 完整复现。四类资源对五类输入的保真度排序、式 (25)/(26) 最优角误差 ≤1.7×10⁻⁶、Fock 态低压缩区提升 53.70%。 [判据与复跑](research/quantum-paper-lab/directions/control/results/dellanno-nongaussian-teleportation-20261220/run.json) |
+| [Eisert 等，纳米机械振子阵列纠缠](research/quantum-paper-lab/directions/control/EISERT_NEMS_ENTANGLEMENT_COMPARISON.md) | 完整复现。N=8 周期/开链远端纠缠曲线、开关时间依赖与双振子 c=0.4 最大对数负性 0.7554（原文 >0.6）均吻合。 [判据与复跑](research/quantum-paper-lab/directions/control/results/eisert-nems-entanglement-20261220/run.json) |
+| [Parker、Bose 与 Plenio，连续变量纠缠量化与纯化](research/quantum-paper-lab/directions/control/PARKER_CV_ENTANGLEMENT_COMPARISON.md) | 完整复现。高斯核纠缠与闭式差 ≤8.6×10⁻⁴；双模猫态大 d 收敛二元熵，d≥1.5 交换纯化至 1.0000 ebit。 [判据与复跑](research/quantum-paper-lab/directions/control/results/parker-cv-entanglement-20261220/run.json) |
 | [Bose，未调制自旋链量子通信](research/quantum-paper-lab/directions/control/BOSE_SPIN_CHAIN_COMPARISON.md) | 完整复现。图 2 的 79 个保真度柱与 320 个共享纠缠顶点最大差分别为 4.57×10⁻⁴ 和 7.87×10⁻⁴；N=2,4 完美传态、N=80 保真度 0.687688（>2/3）、四环完美传态与 1.3499N⁻¹ᐟ³ 标度均成立。 [判据与复跑](research/quantum-paper-lab/directions/control/results/bose-spin-chain-20261219/run.json) |
 | [Adesso 与 Illuminati，最优连续变量传态与纠缠等价](research/quantum-paper-lab/directions/control/ADESSO_OPTIMAL_TELEPORTATION_COMPARISON.md) | 完整复现。图 1 主图 6 条曲线 152 顶点最大差 2.05×10⁻³，N=3 插图 30 顶点最大差 9.63×10⁻⁴；最优增益、E_F、传态纠缠 E_T 与三体残余纠缠 E_τ 恒等式均成立。 [判据与复跑](research/quantum-paper-lab/directions/control/results/adesso-optimal-teleportation-20261219/run.json) |
 | [Sørensen 与 Mølmer，热运动离子纠缠门](research/quantum-paper-lab/directions/control/SORENSEN_MOLMER_GATE_COMPARISON.md) | 完整复现。图 5(a) 四密度矩阵曲线 385 点最大差 3.27×10⁻³；图 7 非 Lamb–Dicke 曲线峰值 0.92314（原文约 0.92）；表 I 门时间与双离子加热闭式解精确一致。 [判据与复跑](research/quantum-paper-lab/directions/control/results/sorensen-molmer-gate-20261219/run.json) |
@@ -586,7 +591,7 @@ MEK 图 8a 的逻辑门和 Deutsch 式（11）后的存在性结论得到验证�
 
 ### 逻辑加态、脉冲响应与其他仿真对照
 
-这 18 篇都有过运行记录。本批新增仿真、补算基线，并核对原图和作者归档。附加诊断和同一篇论文的新图不重复计数。
+这 23 篇都有过运行记录。本批新增仿真、补算基线，并核对原图和作者归档。附加诊断和同一篇论文的新图不重复计数。
 
 | 论文与报告 | 本次结果 |
 | --- | --- |

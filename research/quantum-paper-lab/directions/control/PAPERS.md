@@ -1,11 +1,11 @@
 # 实验控制与自动优化：逐篇实现状态
 
-267 项运行记录；完整复现 9 篇。共享基线运行不代表论文方法已实现。
+270 项运行记录；完整复现 12 篇。共享基线运行不代表论文方法已实现。
 
 ![实验控制与自动优化的论文任务与评测路径](figures/papers.svg)
 
 由总仓库 scripts/render_catalog.py 生成；修改 catalog/papers.json 后重新生成。
-清单 SHA256：`9422a53a11eb5c6a7ef0b43f13a3eaa3b8d7846addd6060a8d290e7238f7b943`
+清单 SHA256：`e3551180bbc5690d9c78bb46208fb2f3b5e34d0a739b97227a5d5bc7530fb1fa`
 
 ## Reinforcement learning in cold atom experiments
 
@@ -1258,3 +1258,81 @@
 来源与版本：
 
 - [Physical Review Letters 92, 187902 (2004)；arXiv:quant-ph/0309131v2](https://arxiv.org/src/quant-ph/0309131)：式 (eq:eigstates)–(eq:transferamplitude)、式 (eq:heisenberg2)、图 1。
+
+## Continuous variable quantum teleportation with non-Gaussian resources
+
+[论文](https://doi.org/10.1103/PhysRevA.76.022301) · `doi:10.1103/PhysRevA.76.022301`
+
+平台：非高斯压缩数态、光子增/减压缩态与压缩 Bell 型资源的特征函数传态。材料：全文。收录：参考库。角色：method。
+
+当前状态：**论文复现已核对**。完整复现。r=1 时光子减态在相干/压缩/Fock 输入下均最优；式 (25)/(26) 角度差 <=1.7e-6；Fock 态 r<=0.5 最大提升 53.70%。
+
+运行记录：
+
+- [Continuous variable quantum teleportation with non-Gaussian resources 的主要定量结果能复现吗？](results/dellanno-nongaussian-teleportation-20261220/metrics.json)：r=1 时光子减态在相干/压缩/Fock 输入下均最优；式 (25)/(26) 角度差 <=1.7e-6；Fock 态 r<=0.5 最大提升 53.70%。 限制：仅理想纯态与无损协议（与原文一致）；式 (14)–(15) 交叉项的 phi=pi 符号约定在报告中说明。
+
+可复用源码：
+
+- [SciPy](https://github.com/scipy/scipy)（可借用工具；许可：BSD-3-Clause）：用 SciPy 积分、特殊函数与线性代数精确复算解析模型。
+
+可实现部分：复用特征函数 BK 传态积分、解析高斯积分与数值角度最大化交叉验证。
+
+缺少的条件：无。原文公式与主要定量结果齐全。
+
+比较方式与限制：r=1 时光子减态在相干/压缩/Fock 输入下均最优；式 (25)/(26) 角度差 <=1.7e-6；Fock 态 r<=0.5 最大提升 53.70%。 详见 directions/control/DELLANNO_NONGAUSSIAN_TELEPORTATION_COMPARISON.md。
+
+来源与版本：
+
+- [Physical Review A 76, 022301 (2007)；arXiv:0706.3701v1](https://arxiv.org/abs/0706.3701)：式 (1)–(27)、图 3–8。
+
+## Towards Quantum Entanglement in Nanoelectromechanical Devices
+
+[论文](https://doi.org/10.1103/PhysRevLett.93.190402) · `doi:10.1103/PhysRevLett.93.190402`
+
+平台：耦合纳米机械谐振子链、非绝热耦合开关与对数负性。材料：全文。收录：参考库。角色：method。
+
+当前状态：**论文复现已核对**。完整复现。N=8 开链首峰 0.1747/0.3120/0.4244；t'=0.5 仅降 2.2%，t'=24 趋近基态端点纠缠 0.08853；双振子直接耦合最大 0.75537。
+
+运行记录：
+
+- [Towards Quantum Entanglement in Nanoelectromechanical Devices 的主要定量结果能复现吗？](results/eisert-nems-entanglement-20261220/metrics.json)：N=8 开链首峰 0.1747/0.3120/0.4244；t'=0.5 仅降 2.2%，t'=24 趋近基态端点纠缠 0.08853；双振子直接耦合最大 0.75537。 限制：图 3 热浴离散截断参数 M、Lambda 未在原文给出，未纳入达标范围；弹簧模型基态次近邻非零，单列说明。
+
+可复用源码：
+
+- [SciPy](https://github.com/scipy/scipy)（可借用工具；许可：BSD-3-Clause）：用 SciPy 积分、特殊函数与线性代数精确复算解析模型。
+
+可实现部分：复用二次型哈密顿量精确传播子、PPT 辛本征值对数负性与中点法时变开关。
+
+缺少的条件：无。原文公式与主要定量结果齐全。
+
+比较方式与限制：N=8 开链首峰 0.1747/0.3120/0.4244；t'=0.5 仅降 2.2%，t'=24 趋近基态端点纠缠 0.08853；双振子直接耦合最大 0.75537。 详见 directions/control/EISERT_NEMS_ENTANGLEMENT_COMPARISON.md。
+
+来源与版本：
+
+- [Physical Review Letters 93, 190402 (2004)；arXiv:quant-ph/0311113](https://arxiv.org/abs/quant-ph/0311113)：哈密顿量与简正模方程、图 1–3。
+
+## Entanglement quantification and purification in continuous variable systems
+
+[论文](https://doi.org/10.1103/PhysRevA.61.032305) · `doi:10.1103/PhysRevA.61.032305`
+
+平台：连续变量 Schmidt 核、高斯部分关联态与双模猫态纠缠交换。材料：全文。收录：参考库。角色：method。
+
+当前状态：**论文复现已核对**。完整复现。高斯核纠缠与闭式差 <=8.6e-4，迹差 -2.5e-4；|A0|^2=0.3 猫态 d>=1.5 交换后由 0.8813 升至 1.0000 ebit。
+
+运行记录：
+
+- [Entanglement quantification and purification in continuous variable systems 的主要定量结果能复现吗？](results/parker-cv-entanglement-20261220/metrics.json)：高斯核纠缠与闭式差 <=8.6e-4，迹差 -2.5e-4；|A0|^2=0.3 猫态 d>=1.5 交换后由 0.8813 升至 1.0000 ebit。 限制：正文 A0=sqrt(0.5),d=1 的约数 0.881 与精确二维网格 0.9484 有差异；式 (45) 的 +2d^2 符号按式 (47) 的 exp(-2d^2) 处理并单列。
+
+可复用源码：
+
+- [SciPy](https://github.com/scipy/scipy)（可借用工具；许可：BSD-3-Clause）：用 SciPy 积分、特殊函数与线性代数精确复算解析模型。
+
+可实现部分：复用积分核离散对角化、二元熵渐近检验与猫态交换波函数构造。
+
+缺少的条件：无。原文公式与主要定量结果齐全。
+
+比较方式与限制：高斯核纠缠与闭式差 <=8.6e-4，迹差 -2.5e-4；|A0|^2=0.3 猫态 d>=1.5 交换后由 0.8813 升至 1.0000 ebit。 详见 directions/control/PARKER_CV_ENTANGLEMENT_COMPARISON.md。
+
+来源与版本：
+
+- [Physical Review A 61, 032305 (2000)；arXiv:quant-ph/9906098](https://arxiv.org/abs/quant-ph/9906098)：式 (23)–(47)、图 1–5。

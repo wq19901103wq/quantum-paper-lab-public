@@ -6993,6 +6993,287 @@
         "observed_metrics": "均匀链 N=4..12 最大概率均严格小于 1（N=4 为 0.999915）；超立方体 d=1..6、工程化链 N=2..40、列投影与海森堡等价误差均 <1e-11。",
         "remaining_differences": "无；原文仅有 LaTeX 示意图，无外部数据曲线，全部定量结论均经矩阵演化核对。"
       }
+    },
+    {
+      "id": "doi:10.1103/PhysRevA.64.012310",
+      "title": "Encoding a qubit in an oscillator",
+      "authors": [
+        "Daniel Gottesman",
+        "Alexei Kitaev",
+        "John Preskill"
+      ],
+      "paper_url": "https://doi.org/10.1103/PhysRevA.64.012310",
+      "reading_url": "https://arxiv.org/abs/quant-ph/0008040",
+      "reading_version": "Physical Review A 64, 012310 (2001)；arXiv:quant-ph/0008040",
+      "direction": "qec",
+      "platform": "连续变量 GKP 码、有限压缩高斯梳状波函数与相空间格点",
+      "role": "method",
+      "collection_status": "reference",
+      "reading_scope": "fulltext",
+      "implementation_status": "reproduced",
+      "paper_reproduced": true,
+      "code": [
+        {
+          "project_id": "scipy",
+          "relationship": "tool",
+          "reason": "用 SciPy 积分、特殊函数与线性代数精确复算解析模型。",
+          "source_url": "https://github.com/scipy/scipy",
+          "code_url": "https://github.com/scipy/scipy"
+        }
+      ],
+      "author_code_status": "not_confirmed",
+      "reusable_part": "复用高斯梳状波函数求和、Parseval 求导积分与 qudit Pauli 子空间投影检验。",
+      "missing_conditions": "无。原文公式与主要定量结果齐全。",
+      "comparison_notes": "Delta=0.5 错误率 0.0121915，Delta=0.25 为 5.35165e-7；式 (38) 上界成立；Delta=k=0.214 精确光子数 10.4294；9 个错误子空间张满 C^18。 详见 directions/qec/GKP_CODEWORDS_COMPARISON.md。",
+      "sources": [
+        {
+          "id": "arxiv-quant-ph-0008040",
+          "type": "preprint-source",
+          "url": "https://arxiv.org/abs/quant-ph/0008040",
+          "version": "Physical Review A 64, 012310 (2001)；arXiv:quant-ph/0008040",
+          "location": "式 (8)–(43)、图 1、图 2。"
+        }
+      ],
+      "document_ids": [
+        "gkp-codewords-comparison"
+      ],
+      "experiments": [
+        "qec-gkp-codewords"
+      ],
+      "implementation_summary": "完整复现。Delta=0.5 错误率 0.0121915，Delta=0.25 为 5.35165e-7；式 (38) 上界成立；Delta=k=0.214 精确光子数 10.4294；9 个错误子空间张满 C^18。",
+      "reproduction_validation": {
+        "paper_version": "Physical Review A 64, 012310 (2001)；arXiv:quant-ph/0008040",
+        "data_split": "固定解析模型与精确矩阵/积分求值，无训练、抽样或选模。",
+        "protocol": "详见 directions/qec/results/gkp-codewords-20261220/protocol.md。",
+        "reported_metrics": "图 2 概率分布，Delta=0.5 约 1% 与 Delta=0.25 小于 1e-6 的错误率，式 (38) 渐近上界，d=18 九错误子空间正交性。",
+        "observed_metrics": "Delta=0.5 错误率 0.0121915，Delta=0.25 为 5.35165e-7；式 (38) 上界成立；Delta=k=0.214 精确光子数 10.4294；9 个错误子空间张满 C^18。",
+        "remaining_differences": "式 (39) 的 Delta^-2 与式 (31) 波函数直接积分的 1/(2 Delta^2) 相差因子 2，单列说明；无数值仿真图以外的外部数据。"
+      }
+    },
+    {
+      "id": "doi:10.1103/PhysRevA.73.012325",
+      "title": "Error Analysis For Encoding A Qubit In An Oscillator",
+      "authors": [
+        "S. Glancy",
+        "E. Knill"
+      ],
+      "paper_url": "https://doi.org/10.1103/PhysRevA.73.012325",
+      "reading_url": "https://arxiv.org/abs/quant-ph/0510107",
+      "reading_version": "Physical Review A 73, 012325 (2006)；arXiv:quant-ph/0510107",
+      "direction": "qec",
+      "platform": "GKP 近似码字、位移基误差分布与交替 x/p 纠错电路",
+      "role": "method",
+      "collection_status": "reference",
+      "reading_scope": "fulltext",
+      "implementation_status": "reproduced",
+      "paper_reproduced": true,
+      "code": [
+        {
+          "project_id": "scipy",
+          "relationship": "tool",
+          "reason": "用 SciPy 积分、特殊函数与线性代数精确复算解析模型。",
+          "source_url": "https://github.com/scipy/scipy",
+          "code_url": "https://github.com/scipy/scipy"
+        }
+      ],
+      "author_code_status": "not_confirmed",
+      "reusable_part": "复用 GKP 波函数与 Gauss-Legendre 位移基二维积分。",
+      "missing_conditions": "无。原文公式与主要定量结果齐全。",
+      "comparison_notes": "P_no_error=0.9 对应 Delta=k=0.214376、<n>=10.3912；P_no_error=0.99 对应 Delta=k=0.149030、<n>=22.0149；2000 组随机位移电路检验全对。 详见 directions/qec/GLANCY_KNILL_GKP_COMPARISON.md。",
+      "sources": [
+        {
+          "id": "arxiv-quant-ph-0510107",
+          "type": "preprint-source",
+          "url": "https://arxiv.org/abs/quant-ph/0510107",
+          "version": "Physical Review A 73, 012325 (2006)；arXiv:quant-ph/0510107",
+          "location": "式 (1)–(25)、图 1–7。"
+        }
+      ],
+      "document_ids": [
+        "glancy-knill-gkp-comparison"
+      ],
+      "experiments": [
+        "qec-glancy-knill-gkp"
+      ],
+      "implementation_summary": "完整复现。P_no_error=0.9 对应 Delta=k=0.214376、<n>=10.3912；P_no_error=0.99 对应 Delta=k=0.149030、<n>=22.0149；2000 组随机位移电路检验全对。",
+      "reproduction_validation": {
+        "paper_version": "Physical Review A 73, 012325 (2006)；arXiv:quant-ph/0510107",
+        "data_split": "固定解析模型与精确矩阵/积分求值，无训练、抽样或选模。",
+        "protocol": "详见 directions/qec/results/glancy-knill-gkp-20261220/protocol.md。",
+        "reported_metrics": "P_0->1 在 0.5 与 0.25 的数值，P_no_error=0.9/0.99 对应的 Delta=k 与光子数 10.4/22.1，式 (14)–(19) 纠错规则。",
+        "observed_metrics": "P_no_error=0.9 对应 Delta=k=0.214376、<n>=10.3912；P_no_error=0.99 对应 Delta=k=0.149030、<n>=22.0149；2000 组随机位移电路检验全对。",
+        "remaining_differences": "无实质差异；Gauss-Legendre 积分需 80 阶以避免高峰值振子态的混叠。"
+      }
+    },
+    {
+      "id": "doi:10.1103/PhysRevA.76.022301",
+      "title": "Continuous variable quantum teleportation with non-Gaussian resources",
+      "authors": [
+        "Fabio Dell'Anno",
+        "Silvio De Siena",
+        "L. Albano Farias",
+        "Fabrizio Illuminati"
+      ],
+      "paper_url": "https://doi.org/10.1103/PhysRevA.76.022301",
+      "reading_url": "https://arxiv.org/abs/0706.3701",
+      "reading_version": "Physical Review A 76, 022301 (2007)；arXiv:0706.3701v1",
+      "direction": "control",
+      "platform": "非高斯压缩数态、光子增/减压缩态与压缩 Bell 型资源的特征函数传态",
+      "role": "method",
+      "collection_status": "reference",
+      "reading_scope": "fulltext",
+      "implementation_status": "reproduced",
+      "paper_reproduced": true,
+      "code": [
+        {
+          "project_id": "scipy",
+          "relationship": "tool",
+          "reason": "用 SciPy 积分、特殊函数与线性代数精确复算解析模型。",
+          "source_url": "https://github.com/scipy/scipy",
+          "code_url": "https://github.com/scipy/scipy"
+        }
+      ],
+      "author_code_status": "not_confirmed",
+      "reusable_part": "复用特征函数 BK 传态积分、解析高斯积分与数值角度最大化交叉验证。",
+      "missing_conditions": "无。原文公式与主要定量结果齐全。",
+      "comparison_notes": "r=1 时光子减态在相干/压缩/Fock 输入下均最优；式 (25)/(26) 角度差 <=1.7e-6；Fock 态 r<=0.5 最大提升 53.70%。 详见 directions/control/DELLANNO_NONGAUSSIAN_TELEPORTATION_COMPARISON.md。",
+      "sources": [
+        {
+          "id": "arxiv-0706.3701",
+          "type": "preprint-source",
+          "url": "https://arxiv.org/abs/0706.3701",
+          "version": "Physical Review A 76, 022301 (2007)；arXiv:0706.3701v1",
+          "location": "式 (1)–(27)、图 3–8。"
+        }
+      ],
+      "document_ids": [
+        "dellanno-nongaussian-teleportation-comparison"
+      ],
+      "experiments": [
+        "control-dellanno-nongaussian-teleportation"
+      ],
+      "implementation_summary": "完整复现。r=1 时光子减态在相干/压缩/Fock 输入下均最优；式 (25)/(26) 角度差 <=1.7e-6；Fock 态 r<=0.5 最大提升 53.70%。",
+      "reproduction_validation": {
+        "paper_version": "Physical Review A 76, 022301 (2007)；arXiv:0706.3701v1",
+        "data_split": "固定解析模型与精确矩阵/积分求值，无训练、抽样或选模。",
+        "protocol": "详见 directions/control/results/dellanno-nongaussian-teleportation-20261220/protocol.md。",
+        "reported_metrics": "图 3–5 五类输入下四类资源保真度，式 (25)/(26) 最优 delta，图 8 低压缩区相对提升超过 50%。",
+        "observed_metrics": "r=1 时光子减态在相干/压缩/Fock 输入下均最优；式 (25)/(26) 角度差 <=1.7e-6；Fock 态 r<=0.5 最大提升 53.70%。",
+        "remaining_differences": "仅理想纯态与无损协议（与原文一致）；式 (14)–(15) 交叉项的 phi=pi 符号约定在报告中说明。"
+      }
+    },
+    {
+      "id": "doi:10.1103/PhysRevLett.93.190402",
+      "title": "Towards Quantum Entanglement in Nanoelectromechanical Devices",
+      "authors": [
+        "Jens Eisert",
+        "Martin B. Plenio",
+        "Sougato Bose",
+        "Jarrod Hartley"
+      ],
+      "paper_url": "https://doi.org/10.1103/PhysRevLett.93.190402",
+      "reading_url": "https://arxiv.org/abs/quant-ph/0311113",
+      "reading_version": "Physical Review Letters 93, 190402 (2004)；arXiv:quant-ph/0311113",
+      "direction": "control",
+      "platform": "耦合纳米机械谐振子链、非绝热耦合开关与对数负性",
+      "role": "method",
+      "collection_status": "reference",
+      "reading_scope": "fulltext",
+      "implementation_status": "reproduced",
+      "paper_reproduced": true,
+      "code": [
+        {
+          "project_id": "scipy",
+          "relationship": "tool",
+          "reason": "用 SciPy 积分、特殊函数与线性代数精确复算解析模型。",
+          "source_url": "https://github.com/scipy/scipy",
+          "code_url": "https://github.com/scipy/scipy"
+        }
+      ],
+      "author_code_status": "not_confirmed",
+      "reusable_part": "复用二次型哈密顿量精确传播子、PPT 辛本征值对数负性与中点法时变开关。",
+      "missing_conditions": "无。原文公式与主要定量结果齐全。",
+      "comparison_notes": "N=8 开链首峰 0.1747/0.3120/0.4244；t'=0.5 仅降 2.2%，t'=24 趋近基态端点纠缠 0.08853；双振子直接耦合最大 0.75537。 详见 directions/control/EISERT_NEMS_ENTANGLEMENT_COMPARISON.md。",
+      "sources": [
+        {
+          "id": "arxiv-quant-ph-0311113",
+          "type": "preprint-source",
+          "url": "https://arxiv.org/abs/quant-ph/0311113",
+          "version": "Physical Review Letters 93, 190402 (2004)；arXiv:quant-ph/0311113",
+          "location": "哈密顿量与简正模方程、图 1–3。"
+        }
+      ],
+      "document_ids": [
+        "eisert-nems-entanglement-comparison"
+      ],
+      "experiments": [
+        "control-eisert-nems-entanglement"
+      ],
+      "implementation_summary": "完整复现。N=8 开链首峰 0.1747/0.3120/0.4244；t'=0.5 仅降 2.2%，t'=24 趋近基态端点纠缠 0.08853；双振子直接耦合最大 0.75537。",
+      "reproduction_validation": {
+        "paper_version": "Physical Review Letters 93, 190402 (2004)；arXiv:quant-ph/0311113",
+        "data_split": "固定解析模型与精确矩阵/积分求值，无训练、抽样或选模。",
+        "protocol": "详见 directions/control/results/eisert-nems-entanglement-20261220/protocol.md。",
+        "reported_metrics": "图 1 N=8 周期/开链三档 c 的纠缠曲线，图 2 t'<1 无损与慢开关下降，双振子 c=0.4 对数负性 >0.6。",
+        "observed_metrics": "N=8 开链首峰 0.1747/0.3120/0.4244；t'=0.5 仅降 2.2%，t'=24 趋近基态端点纠缠 0.08853；双振子直接耦合最大 0.75537。",
+        "remaining_differences": "图 3 热浴离散截断参数 M、Lambda 未在原文给出，未纳入达标范围；弹簧模型基态次近邻非零，单列说明。"
+      }
+    },
+    {
+      "id": "doi:10.1103/PhysRevA.61.032305",
+      "title": "Entanglement quantification and purification in continuous variable systems",
+      "authors": [
+        "S. Parker",
+        "Sougato Bose",
+        "Martin B. Plenio"
+      ],
+      "paper_url": "https://doi.org/10.1103/PhysRevA.61.032305",
+      "reading_url": "https://arxiv.org/abs/quant-ph/9906098",
+      "reading_version": "Physical Review A 61, 032305 (2000)；arXiv:quant-ph/9906098",
+      "direction": "control",
+      "platform": "连续变量 Schmidt 核、高斯部分关联态与双模猫态纠缠交换",
+      "role": "method",
+      "collection_status": "reference",
+      "reading_scope": "fulltext",
+      "implementation_status": "reproduced",
+      "paper_reproduced": true,
+      "code": [
+        {
+          "project_id": "scipy",
+          "relationship": "tool",
+          "reason": "用 SciPy 积分、特殊函数与线性代数精确复算解析模型。",
+          "source_url": "https://github.com/scipy/scipy",
+          "code_url": "https://github.com/scipy/scipy"
+        }
+      ],
+      "author_code_status": "not_confirmed",
+      "reusable_part": "复用积分核离散对角化、二元熵渐近检验与猫态交换波函数构造。",
+      "missing_conditions": "无。原文公式与主要定量结果齐全。",
+      "comparison_notes": "高斯核纠缠与闭式差 <=8.6e-4，迹差 -2.5e-4；|A0|^2=0.3 猫态 d>=1.5 交换后由 0.8813 升至 1.0000 ebit。 详见 directions/control/PARKER_CV_ENTANGLEMENT_COMPARISON.md。",
+      "sources": [
+        {
+          "id": "arxiv-quant-ph-9906098",
+          "type": "preprint-source",
+          "url": "https://arxiv.org/abs/quant-ph/9906098",
+          "version": "Physical Review A 61, 032305 (2000)；arXiv:quant-ph/9906098",
+          "location": "式 (23)–(47)、图 1–5。"
+        }
+      ],
+      "document_ids": [
+        "parker-cv-entanglement-comparison"
+      ],
+      "experiments": [
+        "control-parker-cv-entanglement"
+      ],
+      "implementation_summary": "完整复现。高斯核纠缠与闭式差 <=8.6e-4，迹差 -2.5e-4；|A0|^2=0.3 猫态 d>=1.5 交换后由 0.8813 升至 1.0000 ebit。",
+      "reproduction_validation": {
+        "paper_version": "Physical Review A 61, 032305 (2000)；arXiv:quant-ph/9906098",
+        "data_split": "固定解析模型与精确矩阵/积分求值，无训练、抽样或选模。",
+        "protocol": "详见 directions/control/results/parker-cv-entanglement-20261220/protocol.md。",
+        "reported_metrics": "式 (40)–(42) 高斯纠缠与式 (30) 迹，图 2 猫态纠缠最大值与大 d 极限，图 4/5 猫态交换纯化。",
+        "observed_metrics": "高斯核纠缠与闭式差 <=8.6e-4，迹差 -2.5e-4；|A0|^2=0.3 猫态 d>=1.5 交换后由 0.8813 升至 1.0000 ebit。",
+        "remaining_differences": "正文 A0=sqrt(0.5),d=1 的约数 0.881 与精确二维网格 0.9484 有差异；式 (45) 的 +2d^2 符号按式 (47) 的 exp(-2d^2) 处理并单列。"
+      }
     }
   ]
 }

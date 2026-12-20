@@ -2043,3 +2043,23 @@ van Loock 图 5、6 同档共用一个泵浦。先分别算两个阈值区间可
 
 - **KLZ 级联阈值**：从 $\mathit{ooo}=19,\mathit{mmm}=10$ 逐级组合，17 个 TeX 宏全部整数精确一致；四类阈值 $2.965643,1.345506,2.172477,0.857309\times10^{-6}$ 按原文两位有效数字显示为 $3.0,1.3,2.2,0.9\times10^{-6}$。开销例 $n=10^6,q=10^{-6},fp=10^{-3}$ 要求 $2^h>4$，故最小级数 $h=3$（若误取 $q=10^{-3}$ 则只需 $h=2$）。表 2 共轭检验中，`NSi = -i SiN`（少印了负号）和 `(S⊗I)N2 = -N2(S⊗I)`（$Z$ 与控制位本就对易）两处与矩阵不符，如实记录而不改算符定义。
 - **完整复现与部分复现的边界**：优先选择模型、参数和主结果自洽且带矢量图源文件的论文；对 AGP 退极化矩阵这类依赖作者未公开权重细节的部分，保持部分复现，不用硬凑权重凑满 5 篇。
+
+## GKP 码字、特征函数积分与谐振链复算（2026-12-20）
+
+本轮继续由单一助手独立完成五篇完整复现：[GKP 振子编码](../directions/qec/GKP_CODEWORDS_COMPARISON.md)、[Glancy 与 Knill 误差分析](../directions/qec/GLANCY_KNILL_GKP_COMPARISON.md)、[Dell'Anno 等非高斯传态](../directions/control/DELLANNO_NONGAUSSIAN_TELEPORTATION_COMPARISON.md)、[Eisert 等纳米机械链](../directions/control/EISERT_NEMS_ENTANGLEMENT_COMPARISON.md)与[Parker 等连续变量纠缠纯化](../directions/control/PARKER_CV_ENTANGLEMENT_COMPARISON.md)。
+
+### 高斯梳状波函数的数值积分要逐峰分段
+
+- **已确认错误**：对 GKP 有限压缩波函数 $|\tilde 0\rangle$ 在 $[-12\sqrt\pi,12\sqrt\pi]$ 上直接调用 `scipy.integrate.quad`，会因自适应采样跨过窄峰而漏掉 $s=\pm4$ 处的权重（约 $3.5\times10^{-6}$），表现为归一化误差 $10^{-6}$ 且收紧 `epsabs` 无效。按每个峰所在的 bin $[(2n-1)\alpha,(2n+1)\alpha]$ 分段积分后，归一化与偶/奇 bin 概率之和均精确到 $10^{-12}$。
+- **解析式与闭式估算的因子 2 差异**：GKP 式 (39) 写 $\langle a^\dagger a\rangle+1/2\approx\Delta^{-2}$，而对式 (31) 波函数直接积分得 $\langle q^2\rangle\approx\langle p^2\rangle\approx\frac{1}{2\Delta^2}$；Glancy 与 Knill 式 (25) 的粗估 $\frac{1}{4\Delta^2}+\frac{1}{4k^2}$ 与精确积分一致，且在 $\Delta=k=0.214,0.149$ 处精确复现 $10.4$ 与 $22.1$ 个光子。
+
+### 特征函数传态积分：真空权重只算一次，交叉项相位按原图核对
+
+- **Gauss–Hermite 权重重复计数**：在 $\mathcal F=\frac1\pi\int d^2\lambda\,\chi_{in}(\lambda)\chi_{out}(-\lambda)$ 中，`hermgauss` 的权重已包含基态高斯因子 $e^{-|\lambda|^2}$；若再把 $\chi_{in}(\lambda)\chi_{in}(-\lambda)=e^{-|\lambda|^2}$ 乘进去，$r=0$ 时会错误得到 $1/3$ 而非 $1/2$。非高斯输入只传入相对真空权重的多项式/超额高斯部分。
+- **EPR 相位约定用参考曲线定标**：Dell'Anno 等式 (14)–(15) 的交叉项含 $e^{-i\phi}$，取 $\phi=\pi$ 时为 $+2\tanh r\,\mathrm{Re}(\xi_1\xi_2)$；用高斯双模压缩真空参考曲线 $\mathcal F=1/(1+e^{-2r})$ 与式 (25)、(26) 的最优角可同时锁定相位与符号约定，误差 $<2\times10^{-6}$。
+
+### 矩阵与核运算中的维度、指标和归一化
+
+- **谐振链两端点跃迁**：`eigh` 的 `v[:, k]` 是本征矢，位点振幅是 `v[j, :]`；周期链 $N=2$ 有两条键，直接耦合 $-2cq_1q_2$ 在 $c=0.4$ 时最大对数负性 $0.7554$（>0.6），而含 $(1+2c)$ 自能项的弹簧模型为 $0.5566$，需按原文模型分别列出。
+- **二维波函数离散核的归一化**：猫态波函数在网格上满足 $\sum|\psi_{ij}|^2\Delta x^2=1$ 后，约化矩阵 $M_{ij}=\sum_k\psi_{ik}\psi_{jk}^*\Delta x$ 的迹为 $\sum_i M_{ii}$，不能再多除或多乘 $\Delta x$；高斯积分核在 $\alpha\beta<0.5$ 时和坐标宽度 $1/\sqrt{2P}$ 超出固定截断窗口，离散核对照应选在窗口收敛的范围（$\alpha\beta\ge0.5$），小参数区用闭式解。
+- **印刷符号冲突的处理**：Parker 等式 (45) 的 $+2d^2\delta_{jk}$ 与式 (47) 明印的 $e^{-2d^2}$ 及大 $d$ 极限矛盾，按式 (47) 计算并保留 $d=1,a=b=0$ 未提纯的边界点，不为凑全对而隐瞒反例。

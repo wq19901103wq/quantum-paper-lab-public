@@ -4877,6 +4877,41 @@
       "environment": ".venv",
       "script": "scripts/christandl_perfect_transfer.py",
       "scope": "精确对角化单激发哈密顿量，核对 Christandl 等关于均匀链、超立方体、工程化链及海森堡补偿磁场的完美传态结论。"
+    },
+    {
+      "id": "qec-gkp-codewords",
+      "direction": "qec",
+      "environment": ".venv",
+      "script": "scripts/gkp_codewords.py",
+      "scope": "复算 GKP 有限压缩码字的内禀错误概率、平均光子数、d=18 完美移位纠错子空间与 Wigner 格点符号。"
+    },
+    {
+      "id": "qec-glancy-knill-gkp",
+      "direction": "qec",
+      "environment": ".venv",
+      "script": "scripts/glancy_knill_gkp.py",
+      "scope": "复算 Glancy 与 Knill 的 GKP 误码率、sqrt(pi)/6 反复纠错阈值、式 (24) 无错概率、精确光子数与纠错电路规则。"
+    },
+    {
+      "id": "control-dellanno-nongaussian-teleportation",
+      "direction": "control",
+      "environment": ".venv",
+      "script": "scripts/dellanno_nongaussian_teleportation.py",
+      "scope": "复算 Dell'Anno 等非高斯资源 CV 传态保真度曲线、资源优劣排序、压缩 Bell 态最优角度与相对高斯资源的提升。"
+    },
+    {
+      "id": "control-eisert-nems-entanglement",
+      "direction": "control",
+      "environment": ".venv",
+      "script": "scripts/eisert_nems_entanglement.py",
+      "scope": "复算 Eisert 等机械振子链在非绝热开关下的远端纠缠演化、开关时间依赖与双振子最大纠缠。"
+    },
+    {
+      "id": "control-parker-cv-entanglement",
+      "direction": "control",
+      "environment": ".venv",
+      "script": "scripts/parker_cv_entanglement.py",
+      "scope": "复算 Parker 等连续变量纠缠量化公式、高斯态交换不增纠缠结论与双模猫态交换纯化。"
     }
   ]
 }

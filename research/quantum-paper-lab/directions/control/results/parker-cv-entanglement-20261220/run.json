@@ -1,0 +1,49 @@
+{
+  "experiment": {
+    "id": "control-parker-cv-entanglement",
+    "direction": "control",
+    "environment": ".venv",
+    "script": "scripts/parker_cv_entanglement.py",
+    "scope": "复算 Parker 等连续变量纠缠量化公式、高斯态交换不增纠缠结论与双模猫态交换纯化。"
+  },
+  "date": "2026-12-20",
+  "status": "passed",
+  "status_scope": "execution",
+  "exit_code": 0,
+  "paper_id": "doi:10.1103/PhysRevA.61.032305",
+  "paper_reproduced": true,
+  "scope": "复算 Parker 等连续变量纠缠量化公式、高斯态交换不增纠缠结论与双模猫态交换纯化。",
+  "result": "高斯核纠缠与闭式差 <=8.6e-4，迹差 -2.5e-4；|A0|^2=0.3 猫态 d>=1.5 交换后由 0.8813 升至 1.0000 ebit。",
+  "limitations": "正文 A0=sqrt(0.5),d=1 的约数 0.881 与精确二维网格 0.9484 有差异；式 (45) 的 +2d^2 符号按式 (47) 的 exp(-2d^2) 处理并单列。",
+  "python": "3.11.15",
+  "dependencies": "NumPy 1.26.4, SciPy 1.12.0, Matplotlib 3.7.2.",
+  "command": [
+    ".venv/bin/python",
+    "-B",
+    "scripts/parker_cv_entanglement.py",
+    "--output",
+    "results/parker-cv-entanglement-20261220/metrics.json",
+    "--plot"
+  ],
+  "test_command": [
+    ".venv/bin/python",
+    "-B",
+    "-m",
+    "unittest",
+    "discover",
+    "-s",
+    "tests",
+    "-p",
+    "test_parker_cv_entanglement.py"
+  ],
+  "reproduction_guide": "PARKER_CV_ENTANGLEMENT_COMPARISON.md",
+  "sha256": {
+    "scripts/parker_cv_entanglement.py": "f66d3e6cd2f0e6414fc20f2fee00d3ea71a0d77902467bb341b398565747bd25",
+    "tests/test_parker_cv_entanglement.py": "1d626c090d4549cbe2c7445069d65ccdde603c1a76db6862fb1af1c1fb84c0ca",
+    "results/parker-cv-entanglement-20261220/protocol.md": "c6e3306485c9127f18ce95c9400af7d2d641d2169025d226e5007c05e0c45ad1",
+    "results/parker-cv-entanglement-20261220/metrics.json": "22da31c1f78f3a1a434f72cbc22ff7191e161b3de4513a1f0a9908cc741cd904",
+    "results/parker-cv-entanglement-20261220/comparison.csv": "d1987d04d5f058cba6f48647502127a9ddbdac8140db4bef3bd396a8afc48050",
+    "results/parker-cv-entanglement-20261220/comparison.png": "59312bfe97c298a724fee035124c3dcaa17e96a30872c9a1a395b330e86de054"
+  },
+  "result_kind": "simulation"
+}

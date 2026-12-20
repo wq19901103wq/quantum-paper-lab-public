@@ -1,0 +1,49 @@
+{
+  "experiment": {
+    "id": "control-dellanno-nongaussian-teleportation",
+    "direction": "control",
+    "environment": ".venv",
+    "script": "scripts/dellanno_nongaussian_teleportation.py",
+    "scope": "复算 Dell'Anno 等非高斯资源 CV 传态保真度曲线、资源优劣排序、压缩 Bell 态最优角度与相对高斯资源的提升。"
+  },
+  "date": "2026-12-20",
+  "status": "passed",
+  "status_scope": "execution",
+  "exit_code": 0,
+  "paper_id": "doi:10.1103/PhysRevA.76.022301",
+  "paper_reproduced": true,
+  "scope": "复算 Dell'Anno 等非高斯资源 CV 传态保真度曲线、资源优劣排序、压缩 Bell 态最优角度与相对高斯资源的提升。",
+  "result": "r=1 时光子减态在相干/压缩/Fock 输入下均最优；式 (25)/(26) 角度差 <=1.7e-6；Fock 态 r<=0.5 最大提升 53.70%。",
+  "limitations": "仅理想纯态与无损协议（与原文一致）；式 (14)–(15) 交叉项的 phi=pi 符号约定在报告中说明。",
+  "python": "3.11.15",
+  "dependencies": "NumPy 1.26.4, SciPy 1.12.0, Matplotlib 3.7.2.",
+  "command": [
+    ".venv/bin/python",
+    "-B",
+    "scripts/dellanno_nongaussian_teleportation.py",
+    "--output",
+    "results/dellanno-nongaussian-teleportation-20261220/metrics.json",
+    "--plot"
+  ],
+  "test_command": [
+    ".venv/bin/python",
+    "-B",
+    "-m",
+    "unittest",
+    "discover",
+    "-s",
+    "tests",
+    "-p",
+    "test_dellanno_nongaussian_teleportation.py"
+  ],
+  "reproduction_guide": "DELLANNO_NONGAUSSIAN_TELEPORTATION_COMPARISON.md",
+  "sha256": {
+    "scripts/dellanno_nongaussian_teleportation.py": "8cf54a16a8f7da7f2832e67a6b558d69ef3e7a3a6fa651a47ad1403395320c72",
+    "tests/test_dellanno_nongaussian_teleportation.py": "125bb0bb3ac563121216de82523a356353b71382ba961e473a6e235a3b4a6a58",
+    "results/dellanno-nongaussian-teleportation-20261220/protocol.md": "999cbd11fc54a6c9af43344ec469b8d1d642f2ade59930b1ee733c6baa9cb116",
+    "results/dellanno-nongaussian-teleportation-20261220/metrics.json": "bcad9692f4c99099c7fe39295ef4e640179407a5bdf5720a2e4ff68b74dac456",
+    "results/dellanno-nongaussian-teleportation-20261220/comparison.csv": "89a47d7b787153fbee9fac0d98615143052b35f7ae4c314512d60b1440a361b5",
+    "results/dellanno-nongaussian-teleportation-20261220/comparison.png": "c0273331ae41f59c1905e30cb509ddb6aef5dfd5164998db6c6f3f3e797884e2"
+  },
+  "result_kind": "simulation"
+}

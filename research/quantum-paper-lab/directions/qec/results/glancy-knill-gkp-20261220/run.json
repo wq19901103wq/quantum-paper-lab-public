@@ -1,0 +1,50 @@
+{
+  "experiment": {
+    "id": "qec-glancy-knill-gkp",
+    "direction": "qec",
+    "environment": ".venv",
+    "script": "scripts/glancy_knill_gkp.py",
+    "scope": "复算 Glancy 与 Knill 的 GKP 误码率、sqrt(pi)/6 反复纠错阈值、式 (24) 无错概率、精确光子数与纠错电路规则。"
+  },
+  "date": "2026-12-20",
+  "status": "passed",
+  "status_scope": "execution",
+  "exit_code": 0,
+  "paper_id": "doi:10.1103/PhysRevA.73.012325",
+  "paper_reproduced": true,
+  "scope": "复算 Glancy 与 Knill 的 GKP 误码率、sqrt(pi)/6 反复纠错阈值、式 (24) 无错概率、精确光子数与纠错电路规则。",
+  "result": "P_no_error=0.9 对应 Delta=k=0.214376、<n>=10.3912；P_no_error=0.99 对应 Delta=k=0.149030、<n>=22.0149；2000 组随机位移电路检验全对。",
+  "limitations": "无实质差异；Gauss-Legendre 积分需 80 阶以避免高峰值振子态的混叠。",
+  "python": "3.11.15",
+  "dependencies": "NumPy 1.26.4, SciPy 1.12.0, Matplotlib 3.7.2.",
+  "command": [
+    ".venv/bin/python",
+    "-B",
+    "scripts/glancy_knill_gkp.py",
+    "--output",
+    "results/glancy-knill-gkp-20261220/metrics.json",
+    "--plot"
+  ],
+  "test_command": [
+    ".venv/bin/python",
+    "-B",
+    "-m",
+    "unittest",
+    "discover",
+    "-s",
+    "tests",
+    "-p",
+    "test_glancy_knill_gkp.py"
+  ],
+  "reproduction_guide": "GLANCY_KNILL_GKP_COMPARISON.md",
+  "sha256": {
+    "scripts/glancy_knill_gkp.py": "04f614ff2d351dd29e93c0447aefca560dbc7d05df8f8459185d2b0fc9e7db6d",
+    "tests/test_glancy_knill_gkp.py": "8e455a4458899db7663eab6051cfd689bb02a0c8bcf33eadc2e0e7f275368a3d",
+    "results/glancy-knill-gkp-20261220/protocol.md": "90202fb576b1e0bb428b8feae1699b5fba18b1672f6f34c843f2417bfaf4ab47",
+    "results/glancy-knill-gkp-20261220/metrics.json": "15294dea7b6aecc6b0f3f61a1dd0cba41a8862c3b929d28c9bffd5296e79414c",
+    "results/glancy-knill-gkp-20261220/comparison.csv": "5c17759a840191227399498ce36eee0a77d43e179f72036ce5d2d3be82628a1b",
+    "results/glancy-knill-gkp-20261220/comparison.png": "f7da954e1d3a723d781e4bf7d059ed7248125bb9798d6fd9dd8c597804c86b71",
+    "scripts/gkp_codewords.py": "7b0dfcfddc0130047b5a739425757905e696f16d481404e18c13470d7ac5a58f"
+  },
+  "result_kind": "simulation"
+}

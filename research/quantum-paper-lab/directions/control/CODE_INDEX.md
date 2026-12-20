@@ -3578,6 +3578,50 @@ Closed subsets of [0,1] where |N(p)/D(p)-paper| <= tolerance.
 
 
 
+## [dellanno_nongaussian_teleportation.py](scripts/dellanno_nongaussian_teleportation.py)
+
+Dell'Anno et al., PRA 76, 022301 (2007): CV teleportation with non-Gaussian resources.
+
+### `xi_transform(alpha1, alpha2, r)`
+
+Eq. (13) with phi = pi; in the BK map we evaluate chi_12(-lam, -lam*) for EPR correlations.
+
+### `chi_resource(kind, lam, r, delta=math.pi / 4.0)`
+
+Characteristic functions Eqs. (12), (11), (14), (15), (23) evaluated at (-lam, -lam*).
+
+### `chi_in_product(input_kind, lam, s=0.8, beta=0.3)`
+
+chi_in(lam) * chi_in(-lam) divided by the vacuum weight exp(-|lam|^2) already in GW.
+
+### `fidelity(kind, input_kind, r, delta=math.pi / 4.0)`
+
+
+
+### `fidelity_coherent_analytic(r, delta)`
+
+Closed-form Gaussian integral of Eq. (9) for coherent input and squeezed Bell-like resource.
+
+### `delta_opt_coherent(r)`
+
+Eq. (25).
+
+### `delta_opt_fock(r)`
+
+Eq. (26).
+
+### `q_safe(e2)`
+
+
+
+### `check_optimal_angles()`
+
+
+
+### `run(output, plot=False)`
+
+
+
 ## [dense_baselines.py](scripts/dense_baselines.py)
 
 Braunstein--Kimble single-mode baselines, in nat/use (no training).
@@ -4891,6 +4935,29 @@ Unique normalized prior giving binomial conditional counts at N clicks.
 
 
 ### `main()`
+
+
+
+## [eisert_nems_entanglement.py](scripts/eisert_nems_entanglement.py)
+
+Eisert, Plenio, Bose & Hartley, PRL 93, 190402 (2004): entanglement in NEMS chains.
+
+### `chain_K(N, c, periodic=True, self_term=True)`
+
+Spring constant matrix K for H = 0.5 sum p_k^2 + 0.5 q^T K q (omega=1).
+
+### `evolve_cm(K, t, c, switching_time=0.0)`
+
+Exact second-moment evolution from the uncoupled ground state Gamma(0) = I.
+
+If switching_time > 0, c(s) = c * min(1, s / switching_time) is ramped linearly on [0, t]
+and integrated by Magnus/ midpoint substeps; otherwise the sudden switch is exact in normal modes.
+
+### `log_negativity_pair(Gamma, i, j, N)`
+
+Logarithmic negativity E_N = max(0, -ln(nu_tilde_-)) in units where vacuum CM = I.
+
+### `run(output, plot=False)`
 
 
 
@@ -7678,6 +7745,34 @@ N(x)/scale = 0.15 + Σ strength[k] exp(-Σ ((x-c[k])/width[k])²)。
 
 返回推荐点、两条逐调用曲线和最终得分；除以 scale 后为无量纲。
 真值曲线可以下降，不能把它处理成 oracle 的 best-so-far 曲线。
+
+## [parker_cv_entanglement.py](scripts/parker_cv_entanglement.py)
+
+Parker, Bose & Plenio, PRA 61, 032305 (2000): CV entanglement quantification and purification.
+
+### `gaussian_entanglement_exact(alpha, beta)`
+
+Eqs. (40)-(42): 2r = arcsinh(1/(alpha*beta)), binary von Neumann entropy.
+
+### `gaussian_kernel_entanglement(alpha, beta, n=140, delta=0.04)`
+
+Eqs. (29)-(35): rectangle-rule discretization of the integral kernel eigenvalues and trace.
+
+### `swap_P_gaussian(alpha, beta)`
+
+Eq. (44): g(a,b) = a^4 + a^2 b^2 + 1; P_swap = 2[g(a,b)g(b,a)-1], P_0 = 2 a^4.
+
+### `cat_entanglement(A0, d, n=260, L=6.5)`
+
+Von Neumann entropy of the reduced kernel for Eq. (23) with real A0, A1 = sqrt(1-A0^2).
+
+### `swapped_cat_entanglement_a0b0(A0, d, n=260, L=7.0)`
+
+Eq. (47) at mu = a = b = 0 (outer-branch overlap factor exp(-2 d^2) as printed in Eq. (47)).
+
+### `run(output, plot=False)`
+
+
 
 ## [peters_affine.py](scripts/peters_affine.py)
 

@@ -1,0 +1,49 @@
+{
+  "experiment": {
+    "id": "qec-gkp-codewords",
+    "direction": "qec",
+    "environment": ".venv",
+    "script": "scripts/gkp_codewords.py",
+    "scope": "复算 GKP 有限压缩码字的内禀错误概率、平均光子数、d=18 完美移位纠错子空间与 Wigner 格点符号。"
+  },
+  "date": "2026-12-20",
+  "status": "passed",
+  "status_scope": "execution",
+  "exit_code": 0,
+  "paper_id": "doi:10.1103/PhysRevA.64.012310",
+  "paper_reproduced": true,
+  "scope": "复算 GKP 有限压缩码字的内禀错误概率、平均光子数、d=18 完美移位纠错子空间与 Wigner 格点符号。",
+  "result": "Delta=0.5 错误率 0.0121915，Delta=0.25 为 5.35165e-7；式 (38) 上界成立；Delta=k=0.214 精确光子数 10.4294；9 个错误子空间张满 C^18。",
+  "limitations": "式 (39) 的 Delta^-2 与式 (31) 波函数直接积分的 1/(2 Delta^2) 相差因子 2，单列说明；无数值仿真图以外的外部数据。",
+  "python": "3.11.15",
+  "dependencies": "NumPy 1.26.4, SciPy 1.12.0, Matplotlib 3.7.2.",
+  "command": [
+    ".venv/bin/python",
+    "-B",
+    "scripts/gkp_codewords.py",
+    "--output",
+    "results/gkp-codewords-20261220/metrics.json",
+    "--plot"
+  ],
+  "test_command": [
+    ".venv/bin/python",
+    "-B",
+    "-m",
+    "unittest",
+    "discover",
+    "-s",
+    "tests",
+    "-p",
+    "test_gkp_codewords.py"
+  ],
+  "reproduction_guide": "GKP_CODEWORDS_COMPARISON.md",
+  "sha256": {
+    "scripts/gkp_codewords.py": "7b0dfcfddc0130047b5a739425757905e696f16d481404e18c13470d7ac5a58f",
+    "tests/test_gkp_codewords.py": "7998214e7fb14067a7ee435a964090b9e7c29a5c55953c7b315a8444372aa13d",
+    "results/gkp-codewords-20261220/protocol.md": "5a64d3ca14eca5344b8da52f285b7e143939f7ba1dfe975c78e8af49de8ed4dd",
+    "results/gkp-codewords-20261220/metrics.json": "efc7c8b7f52636ec6fb53da409c61c717aadec1ac2f97df61b260e8e29c683eb",
+    "results/gkp-codewords-20261220/comparison.csv": "b7c5185b7f6154365df4a17c1ff24b0480999adca1647574d92e09905674e91a",
+    "results/gkp-codewords-20261220/comparison.png": "50a68947ed78f229aa7a67512a8a0da74f20f4d43a1cb4b0534f7edc7cfd39c6"
+  },
+  "result_kind": "simulation"
+}

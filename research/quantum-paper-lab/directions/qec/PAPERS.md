@@ -1,11 +1,11 @@
 # 纠错与神经解码：逐篇实现状态
 
-361 项运行记录；完整复现 9 篇。共享基线运行不代表论文方法已实现。
+363 项运行记录；完整复现 11 篇。共享基线运行不代表论文方法已实现。
 
 ![纠错与神经解码的论文任务与评测路径](figures/papers.svg)
 
 由总仓库 scripts/render_catalog.py 生成；修改 catalog/papers.json 后重新生成。
-清单 SHA256：`9422a53a11eb5c6a7ef0b43f13a3eaa3b8d7846addd6060a8d290e7238f7b943`
+清单 SHA256：`e3551180bbc5690d9c78bb46208fb2f3b5e34d0a739b97227a5d5bc7530fb1fa`
 
 ## Learning high-accuracy error decoding for quantum processors
 
@@ -1079,3 +1079,55 @@
 来源与版本：
 
 - [Proceedings of the Royal Society A 454, 365–384 (1998)；arXiv:quant-ph/9702058](https://arxiv.org/src/quant-ph/9702058)：TeX 前导宏定义、第 IV–V 节阈值与开销公式、表 2。
+
+## Encoding a qubit in an oscillator
+
+[论文](https://doi.org/10.1103/PhysRevA.64.012310) · `doi:10.1103/PhysRevA.64.012310`
+
+平台：连续变量 GKP 码、有限压缩高斯梳状波函数与相空间格点。材料：全文。收录：参考库。角色：method。
+
+当前状态：**论文复现已核对**。完整复现。Delta=0.5 错误率 0.0121915，Delta=0.25 为 5.35165e-7；式 (38) 上界成立；Delta=k=0.214 精确光子数 10.4294；9 个错误子空间张满 C^18。
+
+运行记录：
+
+- [Encoding a qubit in an oscillator 的主要定量结果能复现吗？](results/gkp-codewords-20261220/metrics.json)：Delta=0.5 错误率 0.0121915，Delta=0.25 为 5.35165e-7；式 (38) 上界成立；Delta=k=0.214 精确光子数 10.4294；9 个错误子空间张满 C^18。 限制：式 (39) 的 Delta^-2 与式 (31) 波函数直接积分的 1/(2 Delta^2) 相差因子 2，单列说明；无数值仿真图以外的外部数据。
+
+可复用源码：
+
+- [SciPy](https://github.com/scipy/scipy)（可借用工具；许可：BSD-3-Clause）：用 SciPy 积分、特殊函数与线性代数精确复算解析模型。
+
+可实现部分：复用高斯梳状波函数求和、Parseval 求导积分与 qudit Pauli 子空间投影检验。
+
+缺少的条件：无。原文公式与主要定量结果齐全。
+
+比较方式与限制：Delta=0.5 错误率 0.0121915，Delta=0.25 为 5.35165e-7；式 (38) 上界成立；Delta=k=0.214 精确光子数 10.4294；9 个错误子空间张满 C^18。 详见 directions/qec/GKP_CODEWORDS_COMPARISON.md。
+
+来源与版本：
+
+- [Physical Review A 64, 012310 (2001)；arXiv:quant-ph/0008040](https://arxiv.org/abs/quant-ph/0008040)：式 (8)–(43)、图 1、图 2。
+
+## Error Analysis For Encoding A Qubit In An Oscillator
+
+[论文](https://doi.org/10.1103/PhysRevA.73.012325) · `doi:10.1103/PhysRevA.73.012325`
+
+平台：GKP 近似码字、位移基误差分布与交替 x/p 纠错电路。材料：全文。收录：参考库。角色：method。
+
+当前状态：**论文复现已核对**。完整复现。P_no_error=0.9 对应 Delta=k=0.214376、<n>=10.3912；P_no_error=0.99 对应 Delta=k=0.149030、<n>=22.0149；2000 组随机位移电路检验全对。
+
+运行记录：
+
+- [Error Analysis For Encoding A Qubit In An Oscillator 的主要定量结果能复现吗？](results/glancy-knill-gkp-20261220/metrics.json)：P_no_error=0.9 对应 Delta=k=0.214376、<n>=10.3912；P_no_error=0.99 对应 Delta=k=0.149030、<n>=22.0149；2000 组随机位移电路检验全对。 限制：无实质差异；Gauss-Legendre 积分需 80 阶以避免高峰值振子态的混叠。
+
+可复用源码：
+
+- [SciPy](https://github.com/scipy/scipy)（可借用工具；许可：BSD-3-Clause）：用 SciPy 积分、特殊函数与线性代数精确复算解析模型。
+
+可实现部分：复用 GKP 波函数与 Gauss-Legendre 位移基二维积分。
+
+缺少的条件：无。原文公式与主要定量结果齐全。
+
+比较方式与限制：P_no_error=0.9 对应 Delta=k=0.214376、<n>=10.3912；P_no_error=0.99 对应 Delta=k=0.149030、<n>=22.0149；2000 组随机位移电路检验全对。 详见 directions/qec/GLANCY_KNILL_GKP_COMPARISON.md。
+
+来源与版本：
+
+- [Physical Review A 73, 012325 (2006)；arXiv:quant-ph/0510107](https://arxiv.org/abs/quant-ph/0510107)：式 (1)–(25)、图 1–7。

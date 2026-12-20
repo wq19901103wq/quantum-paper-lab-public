@@ -7975,6 +7975,56 @@
       "metrics_path": "directions/control/results/christandl-perfect-transfer-20261219/metrics.json",
       "run_path": "directions/control/results/christandl-perfect-transfer-20261219/run.json",
       "paper_reproduced": true
+    },
+    {
+      "id": "qec-gkp-codewords",
+      "direction": "qec",
+      "title": "Encoding a qubit in an oscillator 的主要定量结果能复现吗？",
+      "summary": "Delta=0.5 错误率 0.0121915，Delta=0.25 为 5.35165e-7；式 (38) 上界成立；Delta=k=0.214 精确光子数 10.4294；9 个错误子空间张满 C^18。",
+      "limitations": "式 (39) 的 Delta^-2 与式 (31) 波函数直接积分的 1/(2 Delta^2) 相差因子 2，单列说明；无数值仿真图以外的外部数据。",
+      "metrics_path": "directions/qec/results/gkp-codewords-20261220/metrics.json",
+      "run_path": "directions/qec/results/gkp-codewords-20261220/run.json",
+      "paper_reproduced": true
+    },
+    {
+      "id": "qec-glancy-knill-gkp",
+      "direction": "qec",
+      "title": "Error Analysis For Encoding A Qubit In An Oscillator 的主要定量结果能复现吗？",
+      "summary": "P_no_error=0.9 对应 Delta=k=0.214376、<n>=10.3912；P_no_error=0.99 对应 Delta=k=0.149030、<n>=22.0149；2000 组随机位移电路检验全对。",
+      "limitations": "无实质差异；Gauss-Legendre 积分需 80 阶以避免高峰值振子态的混叠。",
+      "metrics_path": "directions/qec/results/glancy-knill-gkp-20261220/metrics.json",
+      "run_path": "directions/qec/results/glancy-knill-gkp-20261220/run.json",
+      "paper_reproduced": true
+    },
+    {
+      "id": "control-dellanno-nongaussian-teleportation",
+      "direction": "control",
+      "title": "Continuous variable quantum teleportation with non-Gaussian resources 的主要定量结果能复现吗？",
+      "summary": "r=1 时光子减态在相干/压缩/Fock 输入下均最优；式 (25)/(26) 角度差 <=1.7e-6；Fock 态 r<=0.5 最大提升 53.70%。",
+      "limitations": "仅理想纯态与无损协议（与原文一致）；式 (14)–(15) 交叉项的 phi=pi 符号约定在报告中说明。",
+      "metrics_path": "directions/control/results/dellanno-nongaussian-teleportation-20261220/metrics.json",
+      "run_path": "directions/control/results/dellanno-nongaussian-teleportation-20261220/run.json",
+      "paper_reproduced": true
+    },
+    {
+      "id": "control-eisert-nems-entanglement",
+      "direction": "control",
+      "title": "Towards Quantum Entanglement in Nanoelectromechanical Devices 的主要定量结果能复现吗？",
+      "summary": "N=8 开链首峰 0.1747/0.3120/0.4244；t'=0.5 仅降 2.2%，t'=24 趋近基态端点纠缠 0.08853；双振子直接耦合最大 0.75537。",
+      "limitations": "图 3 热浴离散截断参数 M、Lambda 未在原文给出，未纳入达标范围；弹簧模型基态次近邻非零，单列说明。",
+      "metrics_path": "directions/control/results/eisert-nems-entanglement-20261220/metrics.json",
+      "run_path": "directions/control/results/eisert-nems-entanglement-20261220/run.json",
+      "paper_reproduced": true
+    },
+    {
+      "id": "control-parker-cv-entanglement",
+      "direction": "control",
+      "title": "Entanglement quantification and purification in continuous variable systems 的主要定量结果能复现吗？",
+      "summary": "高斯核纠缠与闭式差 <=8.6e-4，迹差 -2.5e-4；|A0|^2=0.3 猫态 d>=1.5 交换后由 0.8813 升至 1.0000 ebit。",
+      "limitations": "正文 A0=sqrt(0.5),d=1 的约数 0.881 与精确二维网格 0.9484 有差异；式 (45) 的 +2d^2 符号按式 (47) 的 exp(-2d^2) 处理并单列。",
+      "metrics_path": "directions/control/results/parker-cv-entanglement-20261220/metrics.json",
+      "run_path": "directions/control/results/parker-cv-entanglement-20261220/run.json",
+      "paper_reproduced": true
     }
   ]
 }

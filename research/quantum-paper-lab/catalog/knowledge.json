@@ -9253,6 +9253,63 @@
         "quantum-networks",
         "reproduction-methods"
       ]
+    },
+    {
+      "id": "gkp-codewords-comparison",
+      "path": "directions/qec/GKP_CODEWORDS_COMPARISON.md",
+      "title": "Gottesman–Kitaev–Preskill 振子量子比特编码：有限压缩码字与纠错子空间对照",
+      "category": "implementation",
+      "summary": "精确求和有限压缩 GKP 波函数，核对图 2 概率分布、内禀错误概率、式 (38) 上界、d=18 完美移位码与 Wigner 格点符号。",
+      "topic_ids": [
+        "noise-qec",
+        "reproduction-methods"
+      ]
+    },
+    {
+      "id": "glancy-knill-gkp-comparison",
+      "path": "directions/qec/GLANCY_KNILL_GKP_COMPARISON.md",
+      "title": "Glancy 与 Knill 振子编码误差分析：sqrt(pi)/6 阈值、无错概率与光子数对照",
+      "category": "implementation",
+      "summary": "精确计算 P_no_error 与平均光子数，验证 Delta=k=0.214 (P=0.9, 10.4 光子) 与 0.149 (P=0.99, 22.1 光子) 及纠错电路规则。",
+      "topic_ids": [
+        "noise-qec",
+        "reproduction-methods"
+      ]
+    },
+    {
+      "id": "dellanno-nongaussian-teleportation-comparison",
+      "path": "directions/control/DELLANNO_NONGAUSSIAN_TELEPORTATION_COMPARISON.md",
+      "title": "Dell'Anno 等连续变量非高斯资源传态：特征函数保真度与最优 Bell 参数对照",
+      "category": "implementation",
+      "summary": "Gauss-Hermite 积分求值特征函数传态保真度，复现四类资源对五类输入的排序、式 (25)/(26) 最优角与低压缩区 >50% 提升。",
+      "topic_ids": [
+        "quantum-squeezing",
+        "quantum-networks",
+        "reproduction-methods"
+      ]
+    },
+    {
+      "id": "eisert-nems-entanglement-comparison",
+      "path": "directions/control/EISERT_NEMS_ENTANGLEMENT_COMPARISON.md",
+      "title": "Eisert 等纳米机械振子阵列纠缠：非绝热开关与传播对照",
+      "category": "implementation",
+      "summary": "简正模精确演化 N=8 周期/开链协方差矩阵，复现图 1 远端纠缠振荡、图 2 开关时间依赖与双振子 c=0.4 纠缠。",
+      "topic_ids": [
+        "quantum-networks",
+        "reproduction-methods"
+      ]
+    },
+    {
+      "id": "parker-cv-entanglement-comparison",
+      "path": "directions/control/PARKER_CV_ENTANGLEMENT_COMPARISON.md",
+      "title": "Parker、Bose 与 Plenio 连续变量纠缠量化与纯化：高斯核与双模猫态对照",
+      "category": "implementation",
+      "summary": "数值对角化高斯积分核与二维猫态约化核，验证闭式纠缠、|A0|^2=1/2 最大值、大 d 二元熵极限与交换纯化。",
+      "topic_ids": [
+        "quantum-squeezing",
+        "quantum-networks",
+        "reproduction-methods"
+      ]
     }
   ],
   "search_goal_groups": [
@@ -13483,7 +13540,9 @@
         "fern-thresholds-comparison",
         "shor-chart-comparison",
         "cat-erratum-comparison",
-        "klz-thresholds-comparison"
+        "klz-thresholds-comparison",
+        "gkp-codewords-comparison",
+        "glancy-knill-gkp-comparison"
       ],
       "relations": [
         {
@@ -16986,7 +17045,12 @@
         "adesso-optimal-teleportation-comparison",
         "sorensen-molmer-gate-comparison",
         "klz-thresholds-comparison",
-        "christandl-perfect-transfer-comparison"
+        "christandl-perfect-transfer-comparison",
+        "gkp-codewords-comparison",
+        "glancy-knill-gkp-comparison",
+        "dellanno-nongaussian-teleportation-comparison",
+        "eisert-nems-entanglement-comparison",
+        "parker-cv-entanglement-comparison"
       ],
       "relations": [
         {
@@ -22934,7 +22998,10 @@
         "bk-mesh-comparison",
         "bose-spin-chain-comparison",
         "adesso-optimal-teleportation-comparison",
-        "christandl-perfect-transfer-comparison"
+        "christandl-perfect-transfer-comparison",
+        "dellanno-nongaussian-teleportation-comparison",
+        "eisert-nems-entanglement-comparison",
+        "parker-cv-entanglement-comparison"
       ],
       "relations": [
         {
@@ -24027,7 +24094,9 @@
         "broadband-journal-comparison",
         "broadband-spectra-comparison",
         "bk-mesh-comparison",
-        "adesso-optimal-teleportation-comparison"
+        "adesso-optimal-teleportation-comparison",
+        "dellanno-nongaussian-teleportation-comparison",
+        "parker-cv-entanglement-comparison"
       ],
       "relations": [
         {

@@ -9970,6 +9970,74 @@ Run the authors' archived S15 fit on both sets of Concat-Matching counts.
 
 
 
+## [gkp_codewords.py](scripts/gkp_codewords.py)
+
+Gottesman, Kitaev & Preskill, PRA 64, 012310 (2001): finite-squeezed GKP codewords.
+
+### `codeword_raw(q, Delta, kappa, alpha=math.sqrt(math.pi))`
+
+Unnormalized wavefunction of |tilde 0>, Eq. (31).
+
+### `norm_codeword(Delta, kappa, alpha=math.sqrt(math.pi))`
+
+
+
+### `psi_0(q, Delta, kappa, alpha=math.sqrt(math.pi))`
+
+
+
+### `p_plus(q, Delta, kappa, alpha=math.sqrt(math.pi))`
+
+Fig. 2: P(q) = 1/2 |<q|(|0~> + |1~>)|^2 (even peaks doubled, odd suppressed).
+
+### `intrinsic_error_prob(Delta, kappa)`
+
+Exact probability that |0~> is measured closer to an odd multiple of alpha than an even one.
+
+### `gkp_asymptotic_bound(Delta)`
+
+Eq. (38): (2 Delta / pi) exp(-pi / (4 Delta^2)).
+
+### `mean_photon_number(Delta, kappa, alpha=math.sqrt(math.pi))`
+
+Exact <n> = (<q^2> + <p^2> - 1)/2 for the approximate codeword |0~>.
+
+### `mean_photon_number.dpsi(q)`
+
+
+
+### `check_qudit_code(d=18, n=2)`
+
+Eqs. (8)-(11): stabilizers X^6, Z^6, logical X^3, Z^3; 9 orthogonal error subspaces.
+
+### `wigner_lattice_check(n=2)`
+
+Eq. (28): Wigner delta signs (-1)^{s t} on q = alpha j + n alpha t / 2, p = pi s / (n alpha).
+
+### `run(output, plot=False)`
+
+
+
+## [glancy_knill_gkp.py](scripts/glancy_knill_gkp.py)
+
+Glancy & Knill, PRA 73, 012325 (2006): error analysis for encoding a qubit in an oscillator.
+
+### `p_no_error(Delta, kappa, n_leg=80)`
+
+Eq. (24): probability that both x and p shifts of |0~> lie within [-sqrt(pi)/6, sqrt(pi)/6].
+
+### `correct_x_shift(u1, u2)`
+
+Eqs. (14)-(17): residual shift after x-error correction and whether a logical X occurred.
+
+### `check_circuit_rule()`
+
+
+
+### `run(output, plot=False)`
+
+
+
 ## [graphqec_author_inference.py](scripts/graphqec_author_inference.py)
 
 Run the released BB72 network or author BP+OSD settings on author DEMs.

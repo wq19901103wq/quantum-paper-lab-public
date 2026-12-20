@@ -1,6 +1,6 @@
 # 逐篇实现清单
 
-共 79 篇，781 项运行记录（含本地模拟与分析）；完整复现 18 篇。
+共 84 篇，786 项运行记录（含本地模拟与分析）；完整复现 23 篇。
 
 查跨方向的论文、方法和原文，可打开 [AI × 量子计算逐篇书目](docs/AI_QUANTUM_PAPERS.md)。本表按实现登记统计。
 
@@ -12,8 +12,8 @@
 | --- | ---: | --- |
 | [原子重排](directions/rearrangement/PAPERS.md) | 10 | 92 项运行记录；完整复现 0 篇 |
 | [成像、光镊生成与读出](directions/imaging-readout/PAPERS.md) | 7 | 48 项运行记录；完整复现 0 篇 |
-| [实验控制与自动优化](directions/control/PAPERS.md) | 34 | 267 项运行记录；完整复现 9 篇 |
-| [纠错与神经解码](directions/qec/PAPERS.md) | 26 | 361 项运行记录；完整复现 9 篇 |
+| [实验控制与自动优化](directions/control/PAPERS.md) | 37 | 270 项运行记录；完整复现 12 篇 |
+| [纠错与神经解码](directions/qec/PAPERS.md) | 28 | 363 项运行记录；完整复现 11 篇 |
 | [编译与调度](directions/compilation/PAPERS.md) | 2 | 13 项运行记录；完整复现 0 篇 |
 
 状态分布：
@@ -23,7 +23,7 @@
 - 参考实现已运行：36 篇。
 - 尚缺实现条件：3 篇。
 - 背景与综述：2 篇。
-- 论文复现已核对：18 篇。
+- 论文复现已核对：23 篇。
 
 ## 运行与分析记录
 
@@ -808,3 +808,8 @@
 - [Entanglement and quantum computation with ions in thermal motion 的主要定量结果能复现吗？](directions/control/results/sorensen-molmer-gate-20261219/metrics.json)：图 5(a) 385 点最大绝对差 3.27e-3；图 7 317 点 RMSE 0.0128、峰值 0.92314；表 I 9/9 一致；K=2 理想快门保真度 1.0。 限制：图 5(a) 与图 7 为 gnuplot 整数坐标舍入量级；图 5(b) 强场快门的非 Lamb-Dicke 高阶修正未纳入通过判据。
 - [Resilient quantum computation: error models and thresholds 的主要定量结果能复现吗？](directions/qec/results/klz-thresholds-20261219/metrics.json)：17/17 宏精确一致；四类阈值精确值为 2.96564, 1.34551, 2.17248, 0.85731e-6，按原文两位有效数字 4/4 吻合。 限制：表 2 中 NSi 与 (S⊗I)N2 两条恒等式与矩阵表示相差负号（印刷符号笔误），如实保留；原文无数值仿真曲线。
 - [Perfect state transfer in quantum spin networks 的主要定量结果能复现吗？](directions/control/results/christandl-perfect-transfer-20261219/metrics.json)：均匀链 N=4..12 最大概率均严格小于 1（N=4 为 0.999915）；超立方体 d=1..6、工程化链 N=2..40、列投影与海森堡等价误差均 <1e-11。 限制：无；原文仅有 LaTeX 示意图，无外部数据曲线，全部定量结论均经矩阵演化核对。
+- [Encoding a qubit in an oscillator 的主要定量结果能复现吗？](directions/qec/results/gkp-codewords-20261220/metrics.json)：Delta=0.5 错误率 0.0121915，Delta=0.25 为 5.35165e-7；式 (38) 上界成立；Delta=k=0.214 精确光子数 10.4294；9 个错误子空间张满 C^18。 限制：式 (39) 的 Delta^-2 与式 (31) 波函数直接积分的 1/(2 Delta^2) 相差因子 2，单列说明；无数值仿真图以外的外部数据。
+- [Error Analysis For Encoding A Qubit In An Oscillator 的主要定量结果能复现吗？](directions/qec/results/glancy-knill-gkp-20261220/metrics.json)：P_no_error=0.9 对应 Delta=k=0.214376、<n>=10.3912；P_no_error=0.99 对应 Delta=k=0.149030、<n>=22.0149；2000 组随机位移电路检验全对。 限制：无实质差异；Gauss-Legendre 积分需 80 阶以避免高峰值振子态的混叠。
+- [Continuous variable quantum teleportation with non-Gaussian resources 的主要定量结果能复现吗？](directions/control/results/dellanno-nongaussian-teleportation-20261220/metrics.json)：r=1 时光子减态在相干/压缩/Fock 输入下均最优；式 (25)/(26) 角度差 <=1.7e-6；Fock 态 r<=0.5 最大提升 53.70%。 限制：仅理想纯态与无损协议（与原文一致）；式 (14)–(15) 交叉项的 phi=pi 符号约定在报告中说明。
+- [Towards Quantum Entanglement in Nanoelectromechanical Devices 的主要定量结果能复现吗？](directions/control/results/eisert-nems-entanglement-20261220/metrics.json)：N=8 开链首峰 0.1747/0.3120/0.4244；t'=0.5 仅降 2.2%，t'=24 趋近基态端点纠缠 0.08853；双振子直接耦合最大 0.75537。 限制：图 3 热浴离散截断参数 M、Lambda 未在原文给出，未纳入达标范围；弹簧模型基态次近邻非零，单列说明。
+- [Entanglement quantification and purification in continuous variable systems 的主要定量结果能复现吗？](directions/control/results/parker-cv-entanglement-20261220/metrics.json)：高斯核纠缠与闭式差 <=8.6e-4，迹差 -2.5e-4；|A0|^2=0.3 猫态 d>=1.5 交换后由 0.8813 升至 1.0000 ebit。 限制：正文 A0=sqrt(0.5),d=1 的约数 0.881 与精确二维网格 0.9484 有差异；式 (45) 的 +2d^2 符号按式 (47) 的 exp(-2d^2) 处理并单列。

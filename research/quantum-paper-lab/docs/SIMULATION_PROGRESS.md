@@ -1,6 +1,8 @@
 # 论文仿真累计进度
 
-截至 2026-12-20 00:16（北京时间），五个方向共登记 **79 篇**，其中 **51 篇已有仿真成果**。累计完整复现 18 篇，部分复现 33 篇。下表按[当前状态](AGENT_GUIDE.md#论文复现进度分类)只归类一次。当前没有正在运行的仿真。
+截至 2026-12-20 10:13（北京时间），五个方向共登记 **84 篇**，其中 **56 篇已有仿真成果**。累计完整复现 23 篇，部分复现 33 篇。下表按[当前状态](AGENT_GUIDE.md#论文复现进度分类)只归类一次。当前没有正在运行的仿真。
+
+**与 12 月 20 日 00:16 相比，新增完整复现 5 篇（累计 18 → 23 篇），登记总数 79 → 84 篇。** 本轮继续由单一助手独立完成五篇连续变量与量子纠错经典论文复现：[Gottesman–Kitaev–Preskill 振子编码](../directions/qec/GKP_CODEWORDS_COMPARISON.md)（PRA 64, 012310；Δ=0.25 错误率 5.35×10⁻⁷，d=18 九错误子空间张满全空间）、[Glancy 与 Knill 振子编码误差分析](../directions/qec/GLANCY_KNILL_GKP_COMPARISON.md)（PRA 73, 012325；P=0.9/0.99 对应 Δ=k=0.21438/0.14903 与 10.391/22.015 光子，精确吻合原文 0.214/10.4 与 0.149/22.1）、[Dell'Anno 等非高斯资源传态](../directions/control/DELLANNO_NONGAUSSIAN_TELEPORTATION_COMPARISON.md)（PRA 76, 022301；四类资源排序、式 (25)/(26) 最优角误差 ≤1.7×10⁻⁶、低压缩区提升 53.70%）、[Eisert 等纳米机械振子阵列纠缠](../directions/control/EISERT_NEMS_ENTANGLEMENT_COMPARISON.md)（PRL 93, 190402；N=8 链远端纠缠曲线、开关时间依赖与双振子 0.7554>0.6）与[Parker、Bose 与 Plenio 连续变量纠缠量化与纯化](../directions/control/PARKER_CV_ENTANGLEMENT_COMPARISON.md)（PRA 61, 032305；高斯核与闭式差 ≤8.6×10⁻⁴，猫态交换纯化至 1.0000 ebit）。
 
 **与 12 月 19 日 23:36 相比，新增完整复现 5 篇（累计 13 → 18 篇），登记总数 74 → 79 篇。** 本轮由单一助手独立完成五篇解析与矢量图复现：[Bose 未调制自旋链传态](../directions/control/BOSE_SPIN_CHAIN_COMPARISON.md)（PRL 91, 207901；79 个保真度柱与 320 个纠缠顶点最大差 7.87×10⁻⁴）、[Adesso 与 Illuminati 最优连续变量传态](../directions/control/ADESSO_OPTIMAL_TELEPORTATION_COMPARISON.md)（PRL 95, 150503；主图 152 顶点与 N=3 插图 30 顶点最大差 2.05×10⁻³，最优增益与 E_F/E_T/E_τ 恒等式吻合）、[Sørensen 与 Mølmer 热运动离子纠缠门](../directions/control/SORENSEN_MOLMER_GATE_COMPARISON.md)（PRA 62, 022311；图 5(a) 四曲线最大差 3.27×10⁻³，图 7 峰值 0.9231 对原文 0.92，表 I 门时间全对）、[Knill–Laflamme–Zurek 级联容错阈值](../directions/qec/KLZ_THRESHOLDS_COMPARISON.md)（Proc. R. Soc. A 454, 365；17 个故障集宏精确一致，四类阈值按原文有效数字全对，表 2 两处印刷符号差异单列）与[Christandl 等自旋网络完美传态](../directions/control/CHRISTANDL_PERFECT_TRANSFER_COMPARISON.md)（PRL 92, 187902；均匀链、超立方体、工程化链与海森堡补偿矩阵演化误差均 <10⁻¹¹）。
 
@@ -12,18 +14,18 @@
 
 | 方向 | 完整复现 | 部分复现 | 正在运行 | 缺少条件 | 背景或综述 | 登记合计 |
 |---|---:|---:|---:|---:|---:|---:|
-| [纠错与神经解码](../directions/qec/PAPERS.md) | 9 | 13 | 0 | 3 | 1 | 26 |
-| [控制与优化](../directions/control/PAPERS.md) | 9 | 15 | 0 | 10 | 0 | 34 |
+| [纠错与神经解码](../directions/qec/PAPERS.md) | 11 | 13 | 0 | 3 | 1 | 28 |
+| [控制与优化](../directions/control/PAPERS.md) | 12 | 15 | 0 | 10 | 0 | 37 |
 | [原子重排](../directions/rearrangement/PAPERS.md) | 0 | 2 | 0 | 8 | 0 | 10 |
 | [成像与读出](../directions/imaging-readout/PAPERS.md) | 0 | 2 | 0 | 4 | 1 | 7 |
 | [编译](../directions/compilation/PAPERS.md) | 0 | 1 | 0 | 1 | 0 | 2 |
-| **总计** | **18** | **33** | **0** | **26** | **2** | **79** |
+| **总计** | **23** | **33** | **0** | **26** | **2** | **84** |
 
-按[论文登记](../catalog/papers.json)中的稳定 ID 归类。Zen 的两组图只算一篇。Sivak 在控制方向登记，对照文件在纠错方向。累计达标范围沿用[已公开的逐篇成果](../../../README.md#仿真复现进展)。有历史运行的 73 篇共 [**781 条记录**](../catalog/runs.json)，包括基线、诊断与离线重算。缺少条件的 26 篇中，23 篇已做过这些工作，3 篇还没有运行记录。缺少可比仿真目标的条目注明具体范围，不要求搭建硬件。
+按[论文登记](../catalog/papers.json)中的稳定 ID 归类。Zen 的两组图只算一篇。Sivak 在控制方向登记，对照文件在纠错方向。累计达标范围沿用[已公开的逐篇成果](../../../README.md#仿真复现进展)。有历史运行的 78 篇共 [**786 条记录**](../catalog/runs.json)，包括基线、诊断与离线重算。缺少条件的 26 篇中，23 篇已做过这些工作，3 篇还没有运行记录。缺少可比仿真目标的条目注明具体范围，不要求搭建硬件。
 
 每篇的链接指向原文对照或论文来源。原条件、容差、数据和代码版本见各篇记录。[12 月 17 日批次明细](REPRODUCTION_20261217.md)与[按偏差查经验](REPRODUCTION_DIAGNOSIS.md#按偏差找案例)可分别查本批变化与排查方法。
 
-## 完整复现（18 篇）
+## 完整复现（23 篇）
 
 | 论文与来源 | 已有结果与剩余问题 |
 |---|---|
@@ -44,6 +46,11 @@
 | [Sørensen 与 Mølmer，热运动离子纠缠门](../directions/control/SORENSEN_MOLMER_GATE_COMPARISON.md) | 完整复现。图 5(a) 四条密度矩阵曲线 385 点最大差 3.27×10⁻³；图 7 非 Lamb–Dicke 曲线 317 点 RMSE 0.0128、峰值 0.92314（原文约 0.92）；表 I 九个门时间精确一致，K=2 理想快门保真度 1.0，双离子加热闭式解误差 2.22×10⁻¹⁶。 [判据](../directions/control/results/sorensen-molmer-gate-20261219/protocol.md) · [逐项差值](../directions/control/results/sorensen-molmer-gate-20261219/comparison.csv) · [复跑](../directions/control/results/sorensen-molmer-gate-20261219/run.json) |
 | [Knill–Laflamme–Zurek，级联容错阈值](../directions/qec/KLZ_THRESHOLDS_COMPARISON.md) | 完整复现。TeX 前导 17 个最小故障集宏全部整数精确一致；四类阈值 2.965643, 1.345506, 2.172477, 0.857309×10⁻⁶ 按原文有效数字显示为 3.0, 1.3, 2.2, 0.9×10⁻⁶。表 2 中 NSi 与 (S⊗I)N2 两处印刷符号差异单列记录，不改算符定义。 [判据](../directions/qec/results/klz-thresholds-20261219/protocol.md) · [逐项差值](../directions/qec/results/klz-thresholds-20261219/comparison.csv) · [复跑](../directions/qec/results/klz-thresholds-20261219/run.json) |
 | [Christandl 等，自旋网络完美传态](../directions/control/CHRISTANDL_PERFECT_TRANSFER_COMPARISON.md) | 完整复现。均匀 XX 链仅 N=2,3 在 t=π/2 与 π/√2 完美传态（N=4..12 最大概率均严格小于 1）；超立方体 d=1..6、两链节超立方体 d=1..4、工程化链 N=2..40 的完美传态、等间距谱、列投影与海森堡局域磁场补偿均通过矩阵演化核对，误差 <10⁻¹¹。 [判据](../directions/control/results/christandl-perfect-transfer-20261219/protocol.md) · [逐项差值](../directions/control/results/christandl-perfect-transfer-20261219/comparison.csv) · [复跑](../directions/control/results/christandl-perfect-transfer-20261219/run.json) |
+| [Gottesman–Kitaev–Preskill，振子量子比特编码](../directions/qec/GKP_CODEWORDS_COMPARISON.md) | 完整复现。Δ=κ=0.5 内禀错误率 0.0121915（原文约 1%），Δ=κ=0.25 为 5.35165×10⁻⁷（原文 <10⁻⁶）；式 (38) 上界成立；d=18,n=2 的 9 个错误子空间正交张满全空间；Δ=k=0.214 精确光子数 10.4294。式 (39) 因子 2 约定差异单列。 [判据](../directions/qec/results/gkp-codewords-20261220/protocol.md) · [逐项差值](../directions/qec/results/gkp-codewords-20261220/comparison.csv) · [复跑](../directions/qec/results/gkp-codewords-20261220/run.json) |
+| [Glancy 与 Knill，振子编码误差分析](../directions/qec/GLANCY_KNILL_GKP_COMPARISON.md) | 完整复现。P_no_error=0.9 对应 Δ=k=0.214376、⟨n⟩=10.3912（原文 0.214、10.4）；P_no_error=0.99 对应 Δ=k=0.149030、⟨n⟩=22.0149（原文 0.149、22.1）；2,000 组随机位移下纠错电路剩余位移与逻辑 X 判据全对。 [判据](../directions/qec/results/glancy-knill-gkp-20261220/protocol.md) · [逐项差值](../directions/qec/results/glancy-knill-gkp-20261220/comparison.csv) · [复跑](../directions/qec/results/glancy-knill-gkp-20261220/run.json) |
+| [Dell'Anno 等，非高斯资源连续变量传态](../directions/control/DELLANNO_NONGAUSSIAN_TELEPORTATION_COMPARISON.md) | 完整复现。Gauss–Hermite 积分复现四类资源对相干、压缩、Fock 输入的保真度排序（r=1 光子减态均最优，压缩数态最差）；式 (25)/(26) 最优角误差 ≤1.7×10⁻⁶；Fock 态 r≤0.5 最大相对提升 53.70%。 [判据](../directions/control/results/dellanno-nongaussian-teleportation-20261220/protocol.md) · [逐项差值](../directions/control/results/dellanno-nongaussian-teleportation-20261220/comparison.csv) · [复跑](../directions/control/results/dellanno-nongaussian-teleportation-20261220/run.json) |
+| [Eisert 等，纳米机械振子阵列纠缠](../directions/control/EISERT_NEMS_ENTANGLEMENT_COMPARISON.md) | 完整复现。N=8 周期/开链在 c=0.1,0.2,0.3 下首峰分别为 0.1675/0.2898/0.3842 与 0.1747/0.3120/0.4244；t'=0.5 仅降 2.2%，慢开关趋近基态端点纠缠 0.08853；双振子直接耦合 c=0.4 最大对数负性 0.75537（原文 >0.6）。 [判据](../directions/control/results/eisert-nems-entanglement-20261220/protocol.md) · [逐项差值](../directions/control/results/eisert-nems-entanglement-20261220/comparison.csv) · [复跑](../directions/control/results/eisert-nems-entanglement-20261220/run.json) |
+| [Parker、Bose 与 Plenio，连续变量纠缠量化与纯化](../directions/control/PARKER_CV_ENTANGLEMENT_COMPARISON.md) | 完整复现。高斯核数值对角化与闭式纠缠差 ≤8.6×10⁻⁴，迹差 −2.5×10⁻⁴；双模猫态 |A0|²=1/2 最大，d=5 时达 H2(0.3)=0.881290899；|A0|²=0.3 猫态在 d≥1.5 交换后升至 1.0000 ebit（d=1.0,a=b=0 未提纯点单列）。 [判据](../directions/control/results/parker-cv-entanglement-20261220/protocol.md) · [逐项差值](../directions/control/results/parker-cv-entanglement-20261220/comparison.csv) · [复跑](../directions/control/results/parker-cv-entanglement-20261220/run.json) |
 | [Shor 与 Smolin，分块纯化](../directions/qec/SHOR_CHART_COMPARISON.md) | 完整复现（含推断设置，作者未确认）。表 I 的 16 种输入均吻合。表 II 用步长 0.000060 扫描、遇半取偶，14 个印数全部吻合。图 3 按 0.0001 取点，202 个实线正产率节点和 832 个图形位置均符合。k=5 的连续阈值为 0.809643912，原文 0.8096，差 +0.000043912。表和图分别推断，作者的工作簿和制表程序未取得。连续根按原 ±0.00005 通过 9/14，同横坐标产率按半线宽通过 609/832。 [阈值原始差值](../directions/qec/results/shor-chart-20261219/comparison.csv) · [显示值](../directions/qec/results/shor-chart-20261219/display.csv) · [复跑](../directions/qec/results/shor-chart-20261219/run.json) |
 
 ## 部分复现（33 篇）
