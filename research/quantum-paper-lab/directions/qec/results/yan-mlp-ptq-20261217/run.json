@@ -2,15 +2,29 @@
   "status": "passed",
   "paper_reproduced": false,
   "command": [
-    "directions/qec/.venv/bin/python",
+    "python",
     "-B",
-    "directions/qec/scripts/yan_mlp_ptq.py",
+    "scripts/yan_mlp_ptq.py",
     "--source",
-    "tmp/research-all/neural-benchmark",
+    "<source>",
     "--archive",
-    "directions/qec/results/author-neural-d3-100k-20261102",
+    "<archive>",
     "--output",
-    "directions/qec/results/yan-mlp-ptq-20261217"
+    "<output>",
+    "--distance",
+    "3",
+    "--seeds",
+    "17",
+    "29",
+    "43",
+    "--prune-ratio",
+    "0.8",
+    "--threads",
+    "1",
+    "--ratio",
+    "0.5",
+    "--eval-batch",
+    "1024"
   ],
   "started_utc": "2026-12-16T17:11:06.677169+00:00",
   "finished_utc": "2026-12-16T17:11:57.858635+00:00",
@@ -82,10 +96,12 @@
   "result": "出版版图 4 无 MLP 行；本地 d3/10 万 MLP 三种子上 W8/W4 权重量化 LER 均值为 1.7860%/1.8053%（FP32 为 1.7853%），80% 剪枝升至 8.2180%。",
   "limitations": "本地权重量化与剪枝诊断，非原论文 W4A4 QAT 训练；80% 剪枝比例沿用表 2 TCN 默认值。",
   "sha256": {
-    "scripts/yan_mlp_ptq.py": "5bd120ca8e0b6cd4732881f84f8e7391df5f3c44765cdd0b15875c658b46ffde",
-    "tests/test_yan_mlp_ptq.py": "53e161919b7429ff112f7c2b5062fbbe6d158e3c6604cf5ba99bf1bc2b0cafe9",
-    "results/yan-mlp-ptq-20261217/protocol.md": "72d8e8b29ee75877a9ea1a2aed0926bd3c1d1ce173cf6a615432b649c825dc0a",
+    "scripts/yan_mlp_ptq.py": "ffd9ff09ec7ac28f68bd058d353ae416f1d73895015aca25377164670a303f25",
+    "tests/test_yan_mlp_ptq.py": "6e9a8d1db5c8c75d48646b3b23337e58d4ef7cedf3527545d95364a8125c75cf",
+    "results/yan-mlp-ptq-20261217/protocol.md": "b12e3c58cf3a18846cd4b381f5d3079ee6e81d0473a9862b6e938c79ec35f530",
     "results/yan-mlp-ptq-20261217/metrics.json": "5700e4c2adfa4cc093022bef47b7290470b2cc640e2e186da0c9ce91d1e50c2d",
     "results/yan-mlp-ptq-20261217/comparison.csv": "51c2d6fca892e49cc3dc120f81ad49232844fca5905c15244b2e37fa95e1ceb9"
-  }
+  },
+  "command_cwd": "research/quantum-paper-lab/directions/qec",
+  "path_handling": "2026-12-21 replay with path placeholders matched all original comparison rows. Original timings retained. File hashes refer to this portable version."
 }

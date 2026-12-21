@@ -168,6 +168,10 @@ class BlockedArtifactTests(unittest.TestCase):
                 seeds=[17, 29, 43],
                 prune_ratio=0.8,
                 threads=1,
+                ratio=0.5,
+                eval_batch=1024,
+                no_protect_last=False,
+                paper_reference_json=None,
             )
             with contextlib.redirect_stdout(io.StringIO()):
                 code = m.write_blocked_outputs(
@@ -192,6 +196,24 @@ class BlockedArtifactTests(unittest.TestCase):
             )
             self.assertEqual(seed17_w4["errors"], "")
             self.assertEqual(seed17_w4["source"], "not_run")
+
+    def test_run_records_exclude_local_paths(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            private = Path(tmp) / "unique-account-path"
+            output = private / "out"
+            with contextlib.redirect_stdout(io.StringIO()):
+                code = m.main(["--source", str(private / "source"), "--archive", str(private),
+                               "--output", str(output), "--seeds", "17", "--eval-batch", "123",
+                               "--paper-reference-json=" + str(private / "ref.json")])
+            self.assertEqual(code, 2)
+            for filename in ("metrics.json", "run.json"):
+                text = (output / filename).read_text()
+                self.assertNotIn("unique-account-path", text)
+                self.assertNotIn(str(private.resolve()), text)
+            cmd = json.loads((output / "run.json").read_text())["command"]
+            self.assertIn("<paper-reference-json>", cmd)
+            self.assertEqual(cmd[cmd.index("--eval-batch") + 1], "123")
+            self.assertIn("<archive>/mlp-seed17/best.pt", text)
 
     def test_missing_inputs_lists_absent_files_and_dependencies(self):
         with tempfile.TemporaryDirectory() as tmp:

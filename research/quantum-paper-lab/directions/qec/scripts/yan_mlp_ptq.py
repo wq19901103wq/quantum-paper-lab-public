@@ -27,7 +27,6 @@ from datetime import datetime, timezone
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-REPO_ROOT = ROOT.parents[3] if len(ROOT.parents) > 3 else ROOT
 PAPER_URL = (
     "https://raw.githubusercontent.com/mlresearch/v306/main/assets/yan26g/yan26g.pdf"
 )
@@ -62,12 +61,20 @@ CSV_FIELDS = [
 ]
 
 
-def display_path(path: Path) -> str:
-    """Prefer repository-relative paths in reported artifacts."""
-    try:
-        return str(Path(path).resolve().relative_to(REPO_ROOT))
-    except ValueError:
-        return str(path)
+def recorded_command(args):
+    """Record numerical options and path placeholders, never the caller's raw argv."""
+    command = [
+        "python", "-B", "scripts/yan_mlp_ptq.py",
+        "--source", "<source>", "--archive", "<archive>", "--output", "<output>",
+        "--distance", str(args.distance), "--seeds", *map(str, args.seeds),
+        "--prune-ratio", str(args.prune_ratio), "--threads", str(args.threads),
+        "--ratio", str(args.ratio), "--eval-batch", str(args.eval_batch),
+    ]
+    if args.no_protect_last:
+        command.append("--no-protect-last")
+    if args.paper_reference_json:
+        command.extend(["--paper-reference-json", "<paper-reference-json>"])
+    return command
 
 
 def save_json(path: Path, value) -> None:
@@ -229,18 +236,18 @@ def missing_inputs(args):
     missing = []
     source = args.source
     if not (source / "qec_decoder" / "__init__.py").exists():
-        missing.append(display_path(source / "qec_decoder" / "__init__.py"))
+        missing.append("<source>/qec_decoder/__init__.py")
     archive = args.archive
     for relative in ("run.json", "metrics.json", "final.npz", "model.dem"):
         path = archive / relative
         if not path.exists():
-            missing.append(display_path(path))
+            missing.append(f"<archive>/{path.relative_to(archive).as_posix()}")
     for seed in args.seeds:
         job = archive / f"mlp-seed{seed}"
         for relative in ("best.pt", "final-predictions.npz"):
             path = job / relative
             if not path.exists():
-                missing.append(display_path(path))
+                missing.append(f"<archive>/{path.relative_to(archive).as_posix()}")
     for module in ("torch", "numpy", "stim", "pymatching"):
         if importlib.util.find_spec(module) is None:
             missing.append(f"python module: {module}")
@@ -379,15 +386,15 @@ def write_blocked_outputs(args, missing, started):
     run = {
         "status": "blocked_missing_artifacts",
         "paper_reproduced": False,
-        "command": sys.argv,
+        "command": recorded_command(args),
         "started_utc": started,
         "finished_utc": datetime.now(timezone.utc).isoformat(),
         "exit_code": 2,
         "scope": metrics["scope"],
         "blocked": metrics["blocked"],
-        "archive": display_path(args.archive),
-        "source": display_path(args.source),
-        "requested_output": display_path(output),
+        "archive": "<archive>",
+        "source": "<source>",
+        "requested_output": "<output>",
         "expected_conditions": metrics["conditions"],
     }
     save_json(output / "run.json", run)
@@ -522,7 +529,7 @@ def load_archive_baseline(args, seed, circuit, dataset, np, pymatching=None):
             archived_y = data["Y"]
         labels_match = bool(np.array_equal(archived_y, dataset.targets))
         return {
-            "source": str(pred_path),
+            "source": f"<archive>/{pred_path.relative_to(args.archive).as_posix()}",
             "neural": neural,
             "mwpm": mwpm,
             "labels_match": labels_match,
@@ -758,7 +765,7 @@ def main(argv=None):
                 "distance": args.distance,
                 "seed": seed,
                 "parameters": parameter_count,
-                "checkpoint": str(checkpoint),
+                "checkpoint": f"<archive>/{checkpoint.relative_to(args.archive).as_posix()}",
                 "checkpoint_sha256": sha256_file(checkpoint),
                 "baseline_source": baseline["source"],
                 "baseline_labels_match": baseline["labels_match"],
@@ -792,7 +799,7 @@ def main(argv=None):
         "paper_reference": {
             "url": PAPER_URL,
             "sections": list(PAPER_SECTIONS),
-            "supplied_json": str(args.paper_reference_json) if args.paper_reference_json else None,
+            "supplied_json": "<paper-reference-json>" if args.paper_reference_json else None,
             "values_by_distance_and_condition": paper_reference,
             "note": (
                 "Paper table transcription must be checked against the published PDF; "
@@ -827,14 +834,14 @@ def main(argv=None):
             },
         },
         "source": {
-            "path": str(args.source),
+            "path": "<source>",
             "commit": archive_run.get("signature", {}).get("source_commit"),
             "source_hashes": archive_run.get("signature", {}).get("source_hashes"),
         },
         "inputs": {
-            "final_npz": str(args.final_npz),
+            "final_npz": "<archive>/final.npz",
             "final_npz_sha256": sha256_file(args.final_npz),
-            "archive": str(args.archive),
+            "archive": "<archive>",
         },
         "records": records,
         "summary": summary,
@@ -848,7 +855,7 @@ def main(argv=None):
     run = {
         "status": "passed",
         "paper_reproduced": False,
-        "command": sys.argv,
+        "command": recorded_command(args),
         "started_utc": started,
         "finished_utc": datetime.now(timezone.utc).isoformat(),
         "elapsed_seconds": round(time.monotonic() - started_eval, 3),

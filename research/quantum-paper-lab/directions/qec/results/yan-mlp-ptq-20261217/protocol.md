@@ -44,16 +44,13 @@ OMP_NUM_THREADS=1 research/quantum-paper-lab/directions/qec/.venv/bin/python \
   research/quantum-paper-lab/directions/qec/scripts/yan_mlp_ptq.py \
   --source tmp/research-all/neural-benchmark \
   --archive research/quantum-paper-lab/directions/qec/results/author-neural-d3-100k-20261102 \
-  --output research/quantum-paper-lab/directions/qec/results/yan-mlp-ptq-20261217
+  --output "$(mktemp -d)/yan-ptq"
 ```
 
 脚本生成 `metrics.json`（逐 seed/条件、方法、输入哈希、汇总）和 `comparison.csv`（每行一个 seed/条件下的 LER、Wilson 区间、MWPM 对照与差值）；`run.json` 记录命令、状态、版本、源码/输入哈希与耗时。可选 `--paper-reference-json` 传入核对后的原文百分比表，仅为避免手抄到 CSV 出错，不改变未核对时原文列留空的规则。
 
-## 快照实测阻塞情况
+## 输入路径与实际复跑
 
-本次工具在私有 Git 快照中检查到：
+首次在只有源码的快照中缺失训练权重和依赖。取得训练归档后，三个种子均已运行。2026-12-21 复跑时，逐项比较表与 12 月 17 日的 CSV 逐字节相同，原耗时保留。权重量化仍是本地诊断，未用于判断原论文的低比特激活训练。
 
-- 根 `.gitignore` 忽略 `*.pt`、`*.npz`、`tmp/`、`.venv*/`；快照里 `author-neural-d3-100k-20261102/mlp-seed*/best.pt`、`final.npz`、`final-predictions.npz` 及 `d5` 对应文件均不存在，`.venv` 与作者源码 `tmp/research-all/neural-benchmark` 也不存在。
-- 快照 Python 仅有标准库 3.13，未安装 `torch`、`numpy`、`stim`、`pymatching`、`brevitas`；且沙箱禁止联网，无法取得出版版 PDF。
-
-因此本地 PTQ/剪枝数值**未运行**；`metrics.json`、`comparison.csv`、`run.json` 记录为 `status=blocked_missing_artifacts`，只保留可从归档 `metrics.json` 直接核对的 FP32/MWPM 参照，不填造任何 W8/W4/剪枝或原文数字。纯逻辑脚本与单元测试已完成并在标准库环境执行；取得缺失权重/数据、`.venv` 和出版版 PDF 后按上述命令复跑即可补齐。
+运行时用上面的路径参数传入本机位置。导出的记录用 `<source>` 和 `<archive>` 对应作者代码与训练归档。归档下只记相对文件名。输出目录和可选的参考表分别用 `<output>`、`<paper-reference-json>` 表示。运行命令记录从已解析的参数生成，执行时把路径占位符替换成相应目录或文件。

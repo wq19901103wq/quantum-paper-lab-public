@@ -18551,9 +18551,9 @@ W4A4 QAT training and not a reproduction of paper compression tables.
 All torch/numpy imports are lazy so pure helpers and unit tests run with only
 the Python standard library in an offline Git snapshot.
 
-### `display_path(path: Path) -> str`
+### `recorded_command(args)`
 
-Prefer repository-relative paths in reported artifacts.
+Record numerical options and path placeholders, never the caller's raw argv.
 
 ### `save_json(path: Path, value) -> None`
 
