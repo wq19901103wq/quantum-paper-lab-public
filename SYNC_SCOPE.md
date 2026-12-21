@@ -6,6 +6,8 @@
 
 ## 2026 年 12 月 21 日的收录范围
 
+[Schier 等，强化学习离子搬运](research/quantum-paper-lab/directions/compilation/RLIONS_QV_COMPARISON.md#核心结论复核)仍为部分复现。50 比特的归档方案节省 36.286% 的搬运步数，原文为 36.3%。现有数据无法确定在论文规定的搜索时限内能否达到这一降幅。
+
 [Anteneh，量子参数估计](research/quantum-paper-lab/directions/imaging-readout/ENSEMBLE_SELECTION_COMPARISON.md)按 v4 重做 9 组模型搜索。作者权重重现图 9 的 40 个点。时间抖动下 2 组集成优于单网，1 组训练失败。标签噪声下 3 组平均误差均为单网更低。仍为部分复现。
 
 [Peters 等，单原子冷却](research/quantum-paper-lab/directions/control/PETERS_V1_COMPARISON.md)初版按核心结论计入完整复现。沿用 76.8 万回合，图 4 仿真网络在 30 个可比点上均比微分器冷却更快。光子数扫描的平均留存率低 0.91 个百分点，原图低 1.31 个百分点。两侧峰值阻尼约为微分器的两倍。

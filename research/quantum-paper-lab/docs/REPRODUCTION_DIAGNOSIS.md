@@ -337,6 +337,12 @@ NARMA 目标用原信号递推，只对注入的量子态另作缩放。按式 (
 
 正文与图注对衰减通道的下标相反，需按始末能级列出两个模型。两个截断得到相同的光子数，仍未重现曲线。不可只凭稳态残差小认定模型参数正确。[原文对照](../directions/control/BOOZER_RECYCLING_COMPARISON.md) · [逐项结果](../directions/control/results/boozer-recycling-20261215/comparison.csv)
 
+## Schier 等图 4 的编译时限
+
+[逐题核对](../directions/compilation/RLIONS_QV_COMPARISON.md#核心结论复核)时，先区分找到方案所花的秒数和方案本身的搬运步数。作者程序在一批结束后才检查时间，整次编译耗时不能说明最终方案最早何时可用。50 比特每题配置 78 秒，98 题的正文时限更短。只记录最终方案时，能复核其搬运收益，无法恢复截止时的最优值。
+
+尝试用表 II 的单批日志补图 4 时，发现同名同电路仍可能有不同的离子初态。以 `qv6_10` 为例，两份输入暂存栈的第一个离子分别为 3 和 5。[复算脚本](../directions/compilation/scripts/rlions_budget.py)已按门序与四个寄存器的完整顺序配对，排除 16 题，只在 84 题内比较。即使各取时限内搬运步数最多的一批，合计仍少 15.72%。保留全部 100 题的原图判定，不能把这组结果外推到 50 比特。
+
 ## Schier 等表 II 的 0.1 秒重排
 
 先检查每题最快三条时间之和，再按无放回的有序对计数。本地初版程序把累计概率越过分位点后的下一格当成了端点，导致区间偏大一格。用集中在单点的概率分布发现并修正，逐次卷积与按题卷积的五组区间现已一致。[原文对照](../directions/compilation/RLIONS_SHORT_COMPARISON.md) · [逐项结果](../directions/compilation/results/rlions-short-20261215/comparison.csv)

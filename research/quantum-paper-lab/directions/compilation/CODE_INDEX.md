@@ -326,6 +326,26 @@ Extract plotted confidence envelopes from arXiv:2605.22463v1 with Poppler 26.06.
 
 
 
+## [rlions_budget.py](scripts/rlions_budget.py)
+
+对照 RLIonS 图 4 的逐题编译时限与最终动作，另查表 II 同初态的单批搜索记录。
+
+### `load_cases()`
+
+读取图 4 的 X 型动作、编译时间与对应启发式基线。
+
+### `by_size(cases)`
+
+区分正文逐题时限、程序按规模设置的秒数和整次编译耗时。
+
+### `same_input(case, other)`
+
+同名还需电路和四个寄存器中离子的顺序相同。
+
+### `single_batches(cases, upstream)`
+
+只问单批能否在图 4 时限内产生更短的方案，不推断最终赢家首次出现的时间。
+
 ## [rlions_gaps.py](scripts/rlions_gaps.py)
 
 Python 3.11 standard-library archive comparison.
