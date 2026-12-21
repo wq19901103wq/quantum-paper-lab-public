@@ -276,7 +276,7 @@ flowchart TD
 ### 冷原子优化器
 
 - [Reinforcement learning in cold atom experiments](https://www.nature.com/articles/s41467-024-52775-8)。用强化学习调节磁光阱（MOT）实验控制量，比较策略在冷原子实验中的表现。
-  材料范围：正文摘录 · `https://www.nature.com/articles/s41467-024-52775-8` · [实现登记](../directions/control/PAPERS.md#reinforcement-learning-in-cold-atom-experiments) · [MOT 作者仿真与 DDPG 移植](../directions/control/COLD_ATOM_COMPARISON.md) · 相关任务：量子控制
+  材料范围：正文摘录 · `https://www.nature.com/articles/s41467-024-52775-8` · [实现登记](../directions/control/PAPERS.md#reinforcement-learning-in-cold-atom-experiments) · [MOT 作者仿真与 DDPG 移植](../directions/control/COLD_ATOM_COMPARISON.md) · [磁光阱突变反馈与转冷时机](../directions/control/MOT_PAIRED_COMPARISON.md) · 相关任务：量子控制
 
 - [Magnetic field regression using artificial neural networks for cold atom experiments](https://arxiv.org/abs/2305.18822)。用人工神经网络回归估计冷原子实验中的磁场，检索词包括磁场补偿和 ANN。
   材料范围：全文 · `arxiv:2305.18822` · [实现登记](../directions/control/PAPERS.md#magnetic-field-regression-using-artificial-neural-networks-for-cold-atom-experiments) · [静态磁场回归实现条件](../directions/control/MAGNETIC_REGRESSION_COMPARISON.md) · 相关任务：量子表征与态层析
@@ -339,7 +339,7 @@ flowchart TD
   材料范围：仅摘要 · `doi:10.1002/qute.70483` · [实现登记](../directions/control/PAPERS.md#resourceaware-quantum-control-under-noise-deterministic-protocols-and-deep-reinforcement-learning) · [资源约束量子控制实现条件](../directions/control/RESOURCE_AWARE_COMPARISON.md)
 
 - [Fast machine learning for quantum control of microwave qudits on edge hardware](https://doi.org/10.1007/s42484-026-00455-9)。神经网络快速预测微波多能级 qudit 控制参数，区分推理时延与实现量子门的效果。
-  材料范围：预印本全文 · `doi:10.1007/s42484-026-00455-9` · [实现登记](../directions/control/PAPERS.md#fast-machine-learning-for-quantum-control-of-microwave-qudits-on-edge-hardware) · [微波 qudit SNAP 控制对照](../directions/control/QUDIT_SNAP_COMPARISON.md)
+  材料范围：预印本全文 · `doi:10.1007/s42484-026-00455-9` · [实现登记](../directions/control/PAPERS.md#fast-machine-learning-for-quantum-control-of-microwave-qudits-on-edge-hardware) · [微波 qudit SNAP 控制对照](../directions/control/QUDIT_SNAP_COMPARISON.md) · [Sanders 初版的五专家教师、蒸馏与量化](../directions/control/SNAP_STUDENT_COMPARISON.md)
 
 - [High-fidelity quantum gate learning via physics-informed neural networks](https://arxiv.org/abs/2611.03851)。用物理信息神经网络 PINN 学习高保真量子门的控制脉冲。
   材料范围：依据观察站保存的原论文摘要归类；全文、数据与实现情况需另查 · `arxiv:2611.03851`

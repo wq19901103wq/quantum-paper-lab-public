@@ -4,7 +4,9 @@
 
 [全项目累计进度与逐篇清单](research/quantum-paper-lab/docs/SIMULATION_PROGRESS.md)按五个方向和[四类状态](research/quantum-paper-lab/docs/AGENT_GUIDE.md#论文复现进度分类)汇总。续跑时保留此前达标的图表，当前状态只计一次。另见[逐篇容差复核](research/quantum-paper-lab/docs/TOLERANCE_REVIEW.md)。
 
-五个方向共登记 **119 篇**，按论文去重，**91 篇已有仿真成果**。**累计完整复现 22 篇，部分复现 69 篇**。正在运行 0 篇，缺少条件 26 篇，另列背景或综述 2 篇。114 篇有过运行，共 826 项。下表列出完整复现的论文和上次复核改列部分的项目。其余结果见[逐篇清单](research/quantum-paper-lab/docs/SIMULATION_PROGRESS.md)。
+五个方向共登记 **119 篇**，按论文去重，**93 篇已有仿真成果**。**累计完整复现 23 篇，部分复现 70 篇**。正在运行 0 篇，缺少条件 24 篇，另列背景或综述 2 篇。114 篇有过运行，共 828 项。下表列出完整复现的论文和上次复核改列部分的项目。其余结果见[逐篇清单](research/quantum-paper-lab/docs/SIMULATION_PROGRESS.md)。
+
+[Sanders 初版](research/quantum-paper-lab/directions/control/SNAP_STUDENT_COMPARISON.md)按核心仿真结论计入完整复现，**含推断设置，作者未确认**。4 位首轮 0.010273，五次均值 0.008267。[Reinschmidt 磁光阱控制](research/quantum-paper-lab/directions/control/MOT_PAIRED_COMPARISON.md)列为部分复现。固定噪声分别比较反馈和转冷时机，仍缺持续学习对照。
 
 [五篇量子计算与 AI 论文的重判](research/quantum-paper-lab/docs/AI_REVIEW_20261221.md)均保留部分复现。Hu 的 BB144 网络在指定噪声下错误率约为基线的 1/19.60，但跨尺寸阈值排序反转。Anteneh 的集成模型两次重训在全部 40 档满足抗噪要求，三次均未在多数点胜过单网。
 
@@ -40,6 +42,8 @@
 | [Hofmann 等，连续变量传态转移算符](research/quantum-paper-lab/directions/control/HOFMANN_TRANSFER_OPERATOR_COMPARISON.md) | 完整复现。式 (13) 原计算误差 1.55×10⁻⁵，升至 Fock 数 0–80 和 160 点求积后为 2.49×10⁻¹⁴，低于 10⁻⁹。式 (18) 最大差 1.39×10⁻¹⁶，相位模长距 1 不超过 3.34×10⁻¹⁶。平均保真度符合 (1+q)/2。 保留原精度失败记录。增加截断和求积阶数只改善数值精度，输入、物理模型和容差保持原样。 [结果](research/quantum-paper-lab/directions/control/results/hofmann-transfer-operator-20261220/metrics.json) · [复跑](research/quantum-paper-lab/directions/control/results/hofmann-transfer-operator-20261220/run.json) |
 | [Shor 与 Smolin，分块纯化](research/quantum-paper-lab/directions/qec/SHOR_CHART_COMPARISON.md) | 完整复现。完整复现（含推断设置，作者未确认）。表 I 的 16 种输入均吻合。表 II 用步长 0.000060 扫描、遇半取偶，14 个印数全部吻合。图 3 按 0.0001 取点，202 个实线正产率节点和 832 个图形位置均符合。k=5 的连续阈值为 0.809643912，原文 0.8096，差 +0.000043912。表和图分别推断，作者的工作簿和制表程序未取得。连续根按原 ±0.00005 通过 9/14，同横坐标产率按半线宽通过 609/832。 [阈值原始差值](research/quantum-paper-lab/directions/qec/results/shor-chart-20261219/comparison.csv) · [显示值](research/quantum-paper-lab/directions/qec/results/shor-chart-20261219/display.csv) · [复跑](research/quantum-paper-lab/directions/qec/results/shor-chart-20261219/run.json) |
 | [Peters 等，单原子冷却](research/quantum-paper-lab/directions/control/PETERS_V1_COMPARISON.md) | 完整复现（仅初版仿真）。图 4 仿真网络在 30/30 个共同点冷却更快，38/38 个共同点能量更低。表 I 三组综合排名一致。原数值标准下，冷却时间通过 69/100，表 I 通过 4/36，图 7 首达九成奖励晚 500 回合。[原仿真 2a5e8271](https://github.com/wq19901103wq/quantum-paper-lab-public/commit/2a5e8271d4cce9ecae4a6730a4933c0aa73bbe30) · [修订版](research/quantum-paper-lab/directions/control/PETERS_BLOCKS_COMPARISON.md) · [结果](research/quantum-paper-lab/directions/control/results/peters-v1-20261220/metrics.json) · [复跑](research/quantum-paper-lab/directions/control/results/peters-v1-20261220/protocol.md) |
+| [Sanders 等，微波 SNAP 控制](research/quantum-paper-lab/directions/control/SNAP_STUDENT_COMPARISON.md) | 完整复现（仅初版仿真）。**含推断设置，作者未确认。** 由参数量推断门控宽度和表 3 学生对应关系。五专家平均不保真度 0.000462，表 2 为 0.000694。蒸馏在 514 参数时更差，在 1,608、4,308 参数时更好。4–8 位逐档下降，首轮 7/8 档符合分界，4 位合计 4/5 次低于 0.01。最大误差仍超差。 |
+| [Reinschmidt 等，冷原子磁光阱控制](research/quantum-paper-lab/directions/control/MOT_PAIRED_COMPARISON.md) | 部分复现。图 4b 下一步响应，补偿 82.90%，原图约 93.98%。反馈令 200/200 对奖励提高，均值增加 2.10782。转冷提前一步，曲线符合 3/50 点。图 5 的持续学习还未验证。 |
 | [Adesso、Serafini 与 Illuminati，连续变量极值纠缠](research/quantum-paper-lab/directions/control/ADESSO_EXTREMAL_ENTANGLEMENT_COMPARISON.md) | 部分复现。GLEMS 辛谱与 (1,1/μ) 最大差 2.56×10⁻¹⁵，式 (91) 最大差 1.06×10⁻¹⁵。 误差只检查 p=2 的三个例子。缺图 6–9 广义熵反转面、上下界及 p>2 反转。 [结果](research/quantum-paper-lab/directions/control/results/adesso-extremal-entanglement-20261220/metrics.json) · [复跑](research/quantum-paper-lab/directions/control/results/adesso-extremal-entanglement-20261220/run.json) |
 | [Cavalcanti、Jones、Wiseman 与 Reid，EPR 导引实验判据](research/quantum-paper-lab/directions/control/CAVALCANTI_STEERING_CRITERIA_COMPARISON.md) | 部分复现。式 (74) 按 (1+4n)/(4√(n(1+n))) 计算，n=1 得 0.883883。式 (64) 在 μ=0.65 的比值由 1.30 改为 0.919239。式 (57)、(66) 独立求根均为 0.577350。 普通导引理论界 μ=1/2 仍为引用值，图 2 的完整边界尚未独立对照。 [结果](research/quantum-paper-lab/directions/control/results/cavalcanti-steering-criteria-20261220/metrics.json) · [复跑](research/quantum-paper-lab/directions/control/results/cavalcanti-steering-criteria-20261220/run.json) |
 | [Horodecki、Horodecki 与 Horodecki，一般传态信道与单态份额](research/quantum-paper-lab/directions/control/HORODECKI_TELEPORTATION_SINGLET_FRACTION_COMPARISON.md) | 部分复现。同向信道与 (Fd+1)/(d+1) 最大差 2.23×10⁻¹⁶。加入混态准蒸馏，n=16 时单态份额 0.997403，成功率 0.002350。 缺满秩和阈值混态优化。有限族的输入平均不能证明一般最优信道等式。 [结果](research/quantum-paper-lab/directions/control/results/horodecki-teleportation-singlet-fraction-20261220/metrics.json) · [复跑](research/quantum-paper-lab/directions/control/results/horodecki-teleportation-singlet-fraction-20261220/run.json) |
@@ -569,7 +573,7 @@ MEK 图 8a 的逻辑门和 Deutsch 式（11）后的存在性结论得到验证�
 
 ### 开链储备池、解码、光谱、混态下界与脉冲微调
 
-本次补做了六篇论文的原文对照。Fujii 与 Nakajima 的短时记忆有六条曲线达标。Varma 等只比较了解码基线，SNAP 只对齐了参数量，这两篇仍列入已运行待达标。
+当时补做了六篇论文的原文对照。Fujii 与 Nakajima 的短时记忆有六条曲线达标。Varma 等只比较了解码基线，SNAP 当时只对齐了参数量。后续结果见[初版蒸馏与量化](research/quantum-paper-lab/directions/control/SNAP_STUDENT_COMPARISON.md)。
 
 | 论文与报告 | 本次结果 |
 | --- | --- |

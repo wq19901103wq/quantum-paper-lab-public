@@ -1,5 +1,7 @@
 # MOT 强化学习仿真：作者发布配置的兼容移植
 
+后续[图 4b 配对回放](MOT_PAIRED_COMPARISON.md)分别估计突变后调整动作和推迟转冷的收益，列出图 5 仍缺的仿真。
+
 原文：[Reinforcement learning in cold atom experiments](https://doi.org/10.1038/s41467-024-52775-8)，Nature Communications 15, 8532 (2024)。本次读到全文 Methods、Fig. 4–6；本地正文缓存 `../../../../tmp/research-all/mot-paper.txt`。
 
 作者的 1.0 发布标签指向 `087b10d9a8085622545139ae84cdd9392d01222f`。本地兼容移植取自 master 提交 `f2ba16c5e97fbd3dad724815a82908116dfba8bf`，两者仅 README 和演示动图有变。本地沿用发布的查找表、荧光图像生成器权重、DDPG 结构与调度，将 TensorFlow 1 接口移植到 PyTorch。作者未随代码发布策略权重，本地策略从头训练。源码采用 Apache-2.0 许可。[发布标签](https://github.com/MPI-IS/RL-coach-for-MOT/releases/tag/1.0) · [两个提交的差异](https://github.com/MPI-IS/RL-coach-for-MOT/compare/087b10d9a8085622545139ae84cdd9392d01222f...f2ba16c5e97fbd3dad724815a82908116dfba8bf)

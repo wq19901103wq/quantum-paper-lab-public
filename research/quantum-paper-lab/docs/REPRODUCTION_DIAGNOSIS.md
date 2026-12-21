@@ -8,6 +8,12 @@
 
 ![论文与本地指标差得很远时，先查哪里？ 物理模型与可见信息，逐项比较动力学、噪声和策略输入 → 方法及预算，核对原训练、基线、初值和停止规则 → 同口径计分，按原文主指标与选模规则重读结果 → 回到具体运行，用配置、轨迹和失败例定位仍未解释的差异。](assets/guide-reproduction-diagnosis.svg)
 
+## 两篇控制论文怎样沿用上次的经验
+
+1. **把“过线”和“胜过同宽基线”分开。** [Sanders 的表 2、3](../directions/control/SNAP_STUDENT_COMPARISON.md)先按各层参数和偏置检查结构，再固定教师、学生宽度、训练预算与评价角。原来 6,368 参数学生搭配小教师时蒸馏更差，不能外推到原文结构。换回五专家大教师后，514 参数仍更差，1,608 和 4,308 参数更好。保留旧结果，不能把变化只归给教师。
+2. **函数名称要用实际数值核对。** 旧量化代码把隐层也写成 `quantized_bits`。输入 −0.5 时得到 −0.5，已改用 `quantized_relu`，并用[测试](../directions/control/tests/test_qudit_snap_quantize.py)覆盖负值及单独计符号位。4 位首轮为 0.010273。固定同一学生追加四个连续种子，五次有四次低于 0.01。[全部分数](../directions/control/results/snap-student-20261221/comparison.csv)同时保留总位宽和另加符号位的结果。不能为过线临时多算一位。
+3. **配对样本能定位控制器的损失。** [磁光阱图 4b](../directions/control/MOT_PAIRED_COMPARISON.md)中，两条平均曲线不能直接给出提前转冷的代价。用同一随机数流逐回合还原原轨迹，确认最大差为零后，只替换第 24 步。突变条件下 [200 对奖励](../directions/control/results/mot-paired-20261221/paired.csv)都提高，平均增加 0.26751。这个做法适用于可还原状态和噪声的模拟器。改变动作会改变后续观测，要说明之后的动作是否重新决策。冻结动作只回答这项干预的效果。
+
 ## 五篇 AI 论文里，哪些差异会改变结论
 
 [五篇的原文、数据和复跑方法](AI_REVIEW_20261221.md) · [逐项结果](assets/ai-review-20261221.json)
@@ -1435,7 +1441,7 @@ Colmenarez 等的低计数点也做了同样检查：逻辑加态旋转 UE（d=3
 
 ## 量化复现与三能级模型扩展（2026-12-16）
 
-**用 QKeras 复现量化实验时，先检查框架默认缩放和全精度模型的激活量级。** [SNAP 1–8 bit 量化对照](../directions/control/QUANT_SNAP_COMPARISON.md)使用真实的 QKeras 0.9.0（`TF_USE_LEGACY_KERAS=1` 必须在导入 TensorFlow 前设置，否则 Keras 3 与 `tf_keras` 混用会导致层类型或权重赋值异常）。`QDense` 在 `build()` 时会把 `quantized_bits(k, 0)` 的权重缩放改为 `auto_po2`，而 `QActivation` 仍截断在 $[-1,1)$。本地微调后的全精度 MLP 隐藏激活峰值约 7.5–8.5，直接量化和 50 轮 QAT 都只能把平均不保真度降到 0.039–0.058，未达原文 4–8 位的 <0.01；1–3 位 >0.01 定性一致。评估时直接取 `model.predict` 的系数送入精确 15 维传播子，并用解析公式 $\frac{8}{25}(1-\cos\alpha)$ 校验零脉冲传播子，避免另写定点前向引入不一致。
+**先检查 QKeras 的激活函数和缩放。** [旧量化对照](../directions/control/QUANT_SNAP_COMPARISON.md)在导入 TensorFlow 前设置 `TF_USE_LEGACY_KERAS=1`。QDense 的权重量化会启用 `auto_po2`，激活层却曾误用有符号截断。旧 QAT 的 4–8 位测试均值实际为 0.040593–0.077064，旧汇总混入留出集且漏掉 7、8 位，已按原始记录更正。保留真实前向输出进入 15 维传播子，并用零脉冲解析解检查传播。
 
 **带宽要从指定工作点往两侧找。** [Kuzmanović 图 4 的旧表](../directions/control/results/robust-qutrit-20261216/comparison.csv)把所有达标频点的最小值和最大值相减，误报 45.4 MHz。回看[整条曲线](../directions/control/results/robust-qutrit-20261216/windows.png)，零失谐处仅为 94.19%，原区间内 455 点有 397 点没过 99%。已按严格大于的条件逐段拆分，六段都不含零。续训前 47.9 MHz 也应改为 33.1 MHz。矩形和七组 DRAG 的区间不变。[复算](../directions/control/scripts/robust_windows.py)保留各段，零点不达标时返回空值。[测试](../directions/control/tests/test_robust_qutrit.py)覆盖两侧另有达标点、恰等于阈值、缺零点和网格缺口。
 

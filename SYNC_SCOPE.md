@@ -6,6 +6,8 @@
 
 ## 2026 年 12 月 21 日的收录范围
 
+[Sanders 初版](research/quantum-paper-lab/directions/control/SNAP_STUDENT_COMPARISON.md)按核心仿真结论计入完整复现，**含推断设置，作者未确认**。4 位首轮 0.010273，五次均值 0.008267。[Reinschmidt 磁光阱控制](research/quantum-paper-lab/directions/control/MOT_PAIRED_COMPARISON.md)列为部分复现。固定噪声分别比较反馈和转冷时机，仍缺持续学习对照。
+
 [五篇量子计算与 AI 论文的重判](research/quantum-paper-lab/docs/AI_REVIEW_20261221.md)均保留部分复现。Hu 的 BB144 网络在指定噪声下错误率约为基线的 1/19.60，但跨尺寸阈值排序反转。Anteneh 的集成模型两次重训在全部 40 档满足抗噪要求，三次均未在多数点胜过单网。
 
 [Kuzmanović 等，抗失谐量子门](research/quantum-paper-lab/directions/control/ROBUST_QUTRIT_COMPARISON.md)仍为部分复现。旧计分把六段不连续的频点合成 45.4 MHz，现已更正。三能级续训后，论文给出的区间内仅 51/384 个采样点超过 99%。
@@ -16,11 +18,11 @@
 
 [Peters 等，单原子冷却](research/quantum-paper-lab/directions/control/PETERS_V1_COMPARISON.md)初版按核心结论计入完整复现。沿用 76.8 万回合，图 4 仿真网络在 30 个可比点上均比微分器冷却更快。光子数扫描的平均留存率低 0.91 个百分点，原图低 1.31 个百分点。两侧峰值阻尼约为微分器的两倍。
 
-[五个方向的 119 篇实现登记](research/quantum-paper-lab/PAPERS.md)对应 [826 份指标](research/quantum-paper-lab/catalog/runs.json)，其中 796 项另有运行说明。按论文去重，91 篇已有仿真成果，22 篇完整复现，69 篇部分复现。其余 26 篇缺少条件，2 篇是背景或综述。[累计进度和本次修订](research/quantum-paper-lab/docs/SIMULATION_PROGRESS.md)逐篇列出通过的图表、偏差、推断设置和复跑入口。
+[五个方向的 119 篇实现登记](research/quantum-paper-lab/PAPERS.md)对应 [828 份指标](research/quantum-paper-lab/catalog/runs.json)，其中 798 项另有运行说明。按论文去重，93 篇已有仿真成果，23 篇完整复现，70 篇部分复现。其余 24 篇缺少条件，2 篇是背景或综述。[累计进度和本次修订](research/quantum-paper-lab/docs/SIMULATION_PROGRESS.md)逐篇列出通过的图表、偏差、推断设置和复跑入口。
 
 - [Anteneh 新版复跑说明](research/quantum-paper-lab/directions/imaging-readout/results/ensemble-selection-20261221/protocol.md)列出依赖、原始材料和失败条件。公开代码、选模历史和逐点比较，不随库分发原始训练数据、作者权重或论文图片。
 - Peters 附上原图数值、作者统计与本次仿真汇总、脚本和逐点比较。作者代码、权重与未压缩的分块轨迹由[复跑说明](research/quantum-paper-lab/directions/control/results/peters-v1-20261220/protocol.md)指向来源或给出生成方法。
-- [732 个实验入口](research/quantum-paper-lab/catalog/experiments.json)中有 730 个入口的脚本随库提供。两个 Auctopus 入口从指定上游版本运行。各方向的依赖、许可和来源见相应目录的 README 和 THIRD_PARTY。
+- [734 个实验入口](research/quantum-paper-lab/catalog/experiments.json)中有 732 个入口的脚本随库提供。两个 Auctopus 入口从指定上游版本运行。各方向的依赖、许可和来源见相应目录的 README 和 THIRD_PARTY。
 - [热囚禁原子单光子源](research/quantum-paper-lab/directions/control/DUAN_HOT_COMPARISON.md)附 arXiv 源包的矢量坐标、式 (20)–(23) 精确积分和噪声对照。图 2–5 图注未写的驱动峰值比与显示比例 √（T/255）为推断设置，作者未确认。
 - [全尺寸重算](research/quantum-paper-lab/directions/imaging-readout/DETECTION_REPLAY_COMPARISON.md)附 1,440 帧种子和哈希、逐曝光统计、六种参数的逐帧错分数。离线复核用 NumPy 和 SciPy。重新生成图像需要固定版本的上游模拟器、相机配置、FFTW3 和 scikit-image，平台变化可能导致哈希不同。
 - [宽带传态](research/quantum-paper-lab/directions/control/BROADBAND_CAVITY_COMPARISON.md)、[猫码](research/quantum-paper-lab/directions/qec/CAT_NETWORK_COMPARISON.md)和 [BDSW 三方共享](research/quantum-paper-lab/directions/qec/BDSW_SHARING_COMPARISON.md)可用 Python 3.11 标准库复跑。随库提供原图坐标、已有概率算法和双向提纯产率，分别用于曲线比较、独立核算和式（48）下界对照。

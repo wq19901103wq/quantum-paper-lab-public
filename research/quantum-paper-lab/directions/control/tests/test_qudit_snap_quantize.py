@@ -11,6 +11,16 @@ import qudit_snap_quantize as quantize  # noqa: E402
 
 
 class SnapQuantizeTests(unittest.TestCase):
+    @unittest.skipIf(quantize.tf is None, "requires QKeras")
+    def test_rectification_and_sign_budget(self):
+        x = quantize.tf.constant([[-.5, .5]])
+        for legacy, expected in [(False, 0.), (True, -.5)]:
+            model, _ = quantize.build_qat_model((2,), 4, legacy_signed=legacy)
+            np.testing.assert_equal(model.layers[1](x).numpy(), [[expected, .5]])
+        model, _ = quantize.build_qat_model((2,), 4, extra_sign=True)
+        self.assertEqual(model.layers[0].kernel_quantizer.bits, 5)
+        self.assertEqual(model.layers[1].quantizer.bits, 4)
+
     def test_zero_pulse_and_leakage_preservation(self):
         operators = quantize.snap_operators(segments=64)
         angles = np.array([-1.0, 0.0, 1.2])

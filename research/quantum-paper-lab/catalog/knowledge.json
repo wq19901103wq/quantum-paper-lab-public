@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-21T04:46:52Z",
+  "updated_at": "2026-12-21T05:39:45Z",
   "path_base": ".",
   "scope": "文档、主题、来源和数据语义的导航；论文状态与结果仍从原目录读取。",
   "catalogs": {
@@ -9788,6 +9788,26 @@
         "imaging-readout",
         "reproduction-methods"
       ]
+    },
+    {
+      "id": "snap-student-comparison",
+      "path": "directions/control/SNAP_STUDENT_COMPARISON.md",
+      "title": "Sanders 初版的五专家教师、蒸馏与量化",
+      "category": "implementation",
+      "summary": "复算表 2 五专家、表 3 学生，逐角比较三档蒸馏和微调，核对图 15–17 以及 4 位重复训练。",
+      "topic_ids": [
+        "quantum-control"
+      ]
+    },
+    {
+      "id": "mot-paired-comparison",
+      "path": "directions/control/MOT_PAIRED_COMPARISON.md",
+      "title": "磁光阱突变反馈与转冷时机",
+      "category": "implementation",
+      "summary": "在图 4b 的 200 对种子中，固定装载噪声，分开测量突变后调整动作和推迟转冷的收益。",
+      "topic_ids": [
+        "quantum-control"
+      ]
     }
   ],
   "search_goal_groups": [
@@ -10977,7 +10997,8 @@
             "quantum-control"
           ],
           "document_ids": [
-            "cold-atom-comparison"
+            "cold-atom-comparison",
+            "mot-paired-comparison"
           ],
           "answer": {
             "question": "冷原子磁光阱（MOT）的强化学习仿真中，作者发布的代码和论文正文有哪些差异？",
@@ -11317,7 +11338,8 @@
             "quantum-control"
           ],
           "document_ids": [
-            "qudit-snap-comparison"
+            "qudit-snap-comparison",
+            "snap-student-comparison"
           ]
         },
         {
@@ -16726,7 +16748,9 @@
         "takeno-ideal-comparison",
         "peters-blocks-comparison",
         "peters-online-comparison",
-        "peters-v1-comparison"
+        "peters-v1-comparison",
+        "snap-student-comparison",
+        "mot-paired-comparison"
       ],
       "relations": [
         {
@@ -16740,7 +16764,10 @@
         {
           "catalog": "papers",
           "id": "https://www.nature.com/articles/s41467-024-52775-8",
-          "reason": "数据驱动 MOT 仿真与 DDPG 控制。"
+          "reason": "数据驱动 MOT 仿真与 DDPG 控制。",
+          "document_ids": [
+            "mot-paired-comparison"
+          ]
         },
         {
           "catalog": "runs",
@@ -17116,6 +17143,22 @@
           "catalog": "runs",
           "id": "control-peters-v1",
           "reason": "Peters 初版图 3、4 和表 I 的控制器扫描与摩擦分布，图 6 标定和图 7 学习速度。默认用归档统计重算，完整采样命令见 protocol.md。"
+        },
+        {
+          "catalog": "runs",
+          "id": "control-snap-student",
+          "reason": "复算表 2 五专家、表 3 学生，逐角比较三档蒸馏和微调，核对图 15–17 以及 4 位重复训练。",
+          "document_ids": [
+            "snap-student-comparison"
+          ]
+        },
+        {
+          "catalog": "runs",
+          "id": "control-mot-paired",
+          "reason": "在图 4b 的 200 对种子中，固定装载噪声，分开测量突变后调整动作和推迟转冷的收益。",
+          "document_ids": [
+            "mot-paired-comparison"
+          ]
         }
       ]
     },

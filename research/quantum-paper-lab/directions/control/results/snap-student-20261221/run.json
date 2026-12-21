@@ -1,0 +1,120 @@
+{
+  "status": "passed",
+  "exit_code": 0,
+  "paper_reproduced": false,
+  "scope": "复算表 2 五专家、表 3 学生，逐角比较三档蒸馏和微调，核对图 15–17 以及 4 位重复训练。",
+  "paper_id": "doi:10.1007/s42484-026-00455-9",
+  "date": "2026-12-21",
+  "experiment": {
+    "id": "control-snap-student",
+    "direction": "control",
+    "environment": ".venv",
+    "script": "scripts/snap_precision.py",
+    "scope": "复算表 2 五专家、表 3 学生，逐角比较三档蒸馏和微调，核对图 15–17 以及 4 位重复训练。"
+  },
+  "command": [
+    ".venv/bin/python",
+    "-B",
+    "scripts/snap_precision.py",
+    "--plot",
+    "--output",
+    "<out>/metrics.json"
+  ],
+  "config": {
+    "paper": "arXiv:2506.03323v1",
+    "physical_config": {
+      "duration_us": 0.29,
+      "chi_mhz": 5.0,
+      "xi_mhz": 200.0,
+      "frequency_factor": 6.283185307179586,
+      "target_photon": 1,
+      "segments": 512,
+      "fidelity": "squared_trace",
+      "exponential": "spectral"
+    },
+    "seed": 20261102,
+    "holdout_seed": 20261221,
+    "split": [
+      8000,
+      1000,
+      1000
+    ],
+    "epochs": 50,
+    "batch": 32,
+    "selection": "minimum validation MSE",
+    "teacher_rounds": 30,
+    "teacher_for_kd": 25,
+    "mlp_rounds": 10,
+    "qat_seed": "20261102 + bits + repeat",
+    "qat_bits": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8
+    ],
+    "extra_sign_diagnostic_bits": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8
+    ],
+    "four_bit_repeat": [
+      1,
+      2,
+      3,
+      4
+    ],
+    "commands": [
+      "../compilation/.venv/bin/python scripts/snap_student.py --output <out>",
+      ".deps/qkeras-venv/bin/python scripts/snap_student_qat.py --folder <out>",
+      ".deps/qkeras-venv/bin/python scripts/snap_student_qat.py --folder <out> --extra-sign",
+      ".deps/qkeras-venv/bin/python scripts/snap_student_qat.py --folder <out> --bits 4 --repeat <1..4>"
+    ],
+    "reproduction": "../../SNAP_STUDENT_COMPARISON.md"
+  },
+  "versions": {
+    "python": "3.11.15",
+    "scoring": {
+      "numpy": "1.26.4",
+      "matplotlib": "3.7.2"
+    },
+    "full_precision": {
+      "jax": "0.4.28",
+      "jaxlib": "0.4.28",
+      "flax": "0.8.4",
+      "optax": "0.2.2",
+      "numpy": "1.26.4",
+      "scipy": "1.13.1"
+    },
+    "quantization": {
+      "tensorflow": "2.22.0",
+      "tf_keras": "2.22.0",
+      "QKeras": "0.9.0",
+      "numpy": "2.4.6",
+      "scipy": "1.17.1"
+    }
+  },
+  "script_sha256": {
+    "scripts/snap_student.py": "44e361cac356e8a2e456048df959183c01a97ac9aa862ada73081a26406ec6c8",
+    "scripts/snap_student_qat.py": "fddfa6fe9485dfb36e436d68a639a5a950a4c724845ca2d3ddc1e753ba37216f",
+    "scripts/snap_precision.py": "8d64ef8a6911b38bb4fbfc5b46ecc28889e440a6860a558b4d6024fd633a411a",
+    "scripts/qudit_snap.py": "0ec450ad6b5020f0bddcf1a2d3ed89f59259dc19767872aa7f842895fe800605",
+    "scripts/qudit_snap_distill.py": "9084297e23020c44fb0f9ecc59bd336f83c59e59182199766f19ccfb9f5726ad",
+    "scripts/qudit_snap_learning.py": "44511e8b4c8a3c1881d4c5e547c4e414d9760023fb4821dd3501539204822877",
+    "scripts/qudit_snap_search_finetune.py": "ca294a4c0a034286fefce023195072f0d1234e9815e9cc98f64b4c93d265b786",
+    "scripts/qudit_snap_quantize.py": "050f7d2071437c4475d9b0f2c9cb1d82eed74957286c45c9842f3db151cc4bb5",
+    "scripts/snap_table.py": "f9a7cab514023eb9a4fbbcf4d981d0709bc56c411cc198024a87a1241028e33c"
+  },
+  "input_sha256": {
+    "results/qudit-snap-learning-10000-20261102/dataset.npz": "2e5b66d0c2f883890b9617a906b3cab6f5e5d9507b89f076c225d9092febbadb",
+    "results/snap-table-20261215/predictions.csv": "b24db9989ef1994ef4b60ea1245397e5f6ed2777a53c1fa03fc68719dc22ff56"
+  }
+}

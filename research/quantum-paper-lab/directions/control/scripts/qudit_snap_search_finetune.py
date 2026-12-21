@@ -52,7 +52,7 @@ def select_pareto_records(records, count):
     return [frontier[i] for i in positions]
 
 
-def fine_tune(model, params, center, scale, config, seed, rounds, batches, pool_size):
+def fine_tune(model, params, center, scale, config, seed, rounds, batches, pool_size, *, on_round=None):
     loss, _ = physical_functions(config)
 
     def physical_single(p, angle):
@@ -89,6 +89,8 @@ def fine_tune(model, params, center, scale, config, seed, rounds, batches, pool_
             values.append(float(value))
         history.append(dict(round=round_index + 1, pool_mean=float(errors.mean()),
                             pool_max=float(errors.max()), batch_mean=float(np.mean(values))))
+        if on_round is not None:
+            on_round(round_index + 1, params)
     return params, history
 
 

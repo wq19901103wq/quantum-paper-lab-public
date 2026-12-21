@@ -7621,6 +7621,30 @@ Valid lower bound on min_w max(|mu1-p1|, |mu2-p2|).
 
 
 
+## [mot_paired.py](scripts/mot_paired.py)
+
+Replay Fig. 4b actions with matched loading noise, changing feedback or step 24 only.
+
+### `class Replay(FixedOffsetMOT)`
+
+按作者查表模型回放指定动作，沿用同种子的装载噪声。
+
+### `Replay.observe(self)`
+
+固定动作不用图像，跳过不影响装载随机数流的观测。
+
+### `simulate(env, actions)`
+
+重置一次，逐步施加控制，返回全部物理量和奖励。
+
+### `effects(data)`
+
+对同一噪声下的回合做差，计算均值、双侧配对 t 区间与胜负数。
+
+### `main(data, output)`
+
+核对查表数组与原始轨迹，回放五种条件，导出逐种子奖励。
+
 ## [mot_replay_storage.py](scripts/mot_replay_storage.py)
 
 Lossless episode storage for MOT replay; sampling remains in mot.Replay.
@@ -11010,7 +11034,7 @@ angles from the teacher, train an MLP on those coefficients, and compare with
 an MLP of the same size trained on the original smoothed labels. Both use the
 same 50-epoch MSE budget; physical fine-tuning is not included in either arm.
 
-### `train(widths, x, y, dev_x, dev_y, seed, epochs, batch)`
+### `train(widths, x, y, dev_x, dev_y, seed, epochs, batch, *, model=None)`
 
 MSE training with the paper's decaying schedule; select on development loss.
 
@@ -11159,7 +11183,7 @@ QKeras 1--8 bit quantization of the SNAP qudit MLP (arXiv:2506.03323v1 Sec. 2.3.
 Evaluates both post-training quantization (PTQ) of the fine-tuned 48-12-24
 Pareto MLP (1,796 parameters, close to the paper's 1,608-parameter KD model)
 and pre-training quantization (QAT) with QKeras quantized_bits(k, 0) on
-weights, biases and ReLU activations. QKeras inference outputs are propagated
+weights and biases, and quantized_relu on hidden activations. QKeras inference outputs are propagated
 through the exact 15-dimensional closed system (five 3x3 blocks) and compared
 with the paper's reported 1e-2 mean-infidelity boundary for bits 1--3 vs 4--8.
 
@@ -11171,7 +11195,7 @@ Same local open quadratic B-spline knots and 5x3 blocks as qudit_snap.py.
 
 Exact midpoint exponentials; transmon leakage is kept, never renormalized.
 
-### `build_qat_model(widths, bits, weights=None, biases=None)`
+### `build_qat_model(widths, bits, weights=None, biases=None, *, legacy_signed=False, extra_sign=False)`
 
 QKeras Sequential model with integer_bits=0 on all weights, biases and ReLUs.
 
@@ -11220,7 +11244,7 @@ Return the (parameters, development MSE) Pareto frontier in parameter order.
 
 Pick up to `count` evenly spaced configurations along the development Pareto frontier.
 
-### `fine_tune(model, params, center, scale, config, seed, rounds, batches, pool_size)`
+### `fine_tune(model, params, center, scale, config, seed, rounds, batches, pool_size, *, on_round=None)`
 
 
 
@@ -13412,6 +13436,62 @@ Pair archived KD predictions with a matched physically fine-tuned SNAP MLP.
 ### `compare(data, output)`
 
 
+
+## [snap_precision.py](scripts/snap_precision.py)
+
+Score the Table 3 SNAP runs and compare the full precision sweep to Figs. 15–17.
+
+### `paper_mean(bits)`
+
+按嵌入图的对数坐标和橙线位置估算原文均值。
+
+### `compare(data, output)`
+
+按角度重算蒸馏与微调差，逐档核对选轮与均值，分列首轮、符号位诊断和追加种子。
+
+### `plot(data, path)`
+
+Plot average errors and the three traces on the inferred 100-angle grid.
+
+## [snap_student.py](scripts/snap_student.py)
+
+Reconstruct the Table 2 teacher and the Table 3 SNAP student on the archived labels.
+
+### `count(widths, output=32)`
+
+计算单输入全连接网络的参数总数，逐层计入偏置。
+
+### `train_controls(out)`
+
+训练五专家教师、表 3 学生与同宽基线，保存测试角和新随机角的逐项误差。
+
+### `train_controls.fit(name, widths, x, y, ti, vi, model=None)`
+
+按验证 MSE 选轮，检查教师或学生的实际参数总数。
+
+### `train_controls.score(name, model, p, c, s)`
+
+将网络输出还原到脉冲系数，传播后按保留泄漏的迹不保真度计分。
+
+### `train_controls.checkpoint(step, params)`
+
+保留第 25、30 轮结果，仅用预定的第 25 轮生成蒸馏数据。
+
+### `compare_sizes(out)`
+
+Reuse both equal-parameter baselines on the same 1000 test angles.
+
+## [snap_student_qat.py](scripts/snap_student_qat.py)
+
+Run the eight QKeras precisions on a single Table 3 student, with fixed KD targets.
+
+### `run(folder, bits, extra_sign=False, repeat=0)`
+
+固定蒸馏权重与标签，比较直接量化与完成 50 轮训练后的验证集最优模型。
+
+### `run.score(stage)`
+
+从同一次前向计算中切出测试、新随机角和图示网格三组分数。
 
 ## [snap_table.py](scripts/snap_table.py)
 

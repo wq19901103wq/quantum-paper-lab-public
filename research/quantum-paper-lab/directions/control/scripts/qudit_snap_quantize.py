@@ -3,7 +3,7 @@
 Evaluates both post-training quantization (PTQ) of the fine-tuned 48-12-24
 Pareto MLP (1,796 parameters, close to the paper's 1,608-parameter KD model)
 and pre-training quantization (QAT) with QKeras quantized_bits(k, 0) on
-weights, biases and ReLU activations. QKeras inference outputs are propagated
+weights and biases, and quantized_relu on hidden activations. QKeras inference outputs are propagated
 through the exact 15-dimensional closed system (five 3x3 blocks) and compared
 with the paper's reported 1e-2 mean-infidelity boundary for bits 1--3 vs 4--8.
 """
@@ -29,9 +29,9 @@ from scipy.interpolate import BSpline
 try:
     import tensorflow as tf
     from tensorflow import keras
-    from qkeras import QActivation, QDense, quantized_bits
+    from qkeras import QActivation, QDense, quantized_bits, quantized_relu
 except ImportError:  # Allows propagator tests without the optional QKeras environment.
-    tf = keras = QActivation = QDense = quantized_bits = None
+    tf = keras = QActivation = QDense = quantized_bits = quantized_relu = None
 
 
 def snap_operators(duration=.290, segments=512, chi_mhz=5., xi_mhz=200.):
@@ -74,17 +74,19 @@ def evaluate_coefficients(coefficients, angles, operators, batch_size=250):
     return np.concatenate(infidelities), np.concatenate(leakages)
 
 
-def build_qat_model(widths, bits, weights=None, biases=None):
+def build_qat_model(widths, bits, weights=None, biases=None, *, legacy_signed=False, extra_sign=False):
     """QKeras Sequential model with integer_bits=0 on all weights, biases and ReLUs."""
+    signed_bits = bits + int(extra_sign)
+    activation = quantized_bits if legacy_signed else quantized_relu
     layers, dense_layers = [], []
     for i, width in enumerate(widths):
         kwargs = {"input_shape": (1,)} if i == 0 else {}
-        dense = QDense(width, kernel_quantizer=quantized_bits(bits, 0),
-                       bias_quantizer=quantized_bits(bits, 0), **kwargs)
-        layers.extend([dense, QActivation(quantized_bits(bits, 0))])
+        dense = QDense(width, kernel_quantizer=quantized_bits(signed_bits, 0),
+                       bias_quantizer=quantized_bits(signed_bits, 0), **kwargs)
+        layers.extend([dense, QActivation(activation(bits, 0))])
         dense_layers.append(dense)
-    output = QDense(32, kernel_quantizer=quantized_bits(bits, 0),
-                    bias_quantizer=quantized_bits(bits, 0))
+    output = QDense(32, kernel_quantizer=quantized_bits(signed_bits, 0),
+                    bias_quantizer=quantized_bits(signed_bits, 0))
     layers.append(output)
     dense_layers.append(output)
     model = keras.Sequential(layers)
@@ -118,6 +120,8 @@ def main():
     ap.add_argument("--holdout", type=int, default=1000)
     ap.add_argument("--holdout-seed", type=int, default=20261216)
     ap.add_argument("--output", type=Path, required=True)
+    ap.add_argument("--legacy-signed", action="store_true",
+                    help="Replay the historical signed activation instead of quantized ReLU.")
     args = ap.parse_args()
     if args.output.exists():
         ap.error("output must not exist")
@@ -149,11 +153,11 @@ def main():
     results = []
     for bits in args.bits:
         tf.keras.utils.set_random_seed(args.seed + bits)
-        ptq_model, _ = build_qat_model(args.widths, bits, weights, biases)
+        ptq_model, _ = build_qat_model(args.widths, bits, weights, biases, legacy_signed=args.legacy_signed)
         ptq_test, _ = evaluate_model(ptq_model, angles[test_idx], center, scale, operators)
         ptq_holdout, _ = evaluate_model(ptq_model, holdout_angles, center, scale, operators)
 
-        model, dense_layers = build_qat_model(args.widths, bits, weights, biases)
+        model, dense_layers = build_qat_model(args.widths, bits, weights, biases, legacy_signed=args.legacy_signed)
         model.compile(optimizer=keras.optimizers.legacy.Adam(1e-3), loss="mse")
         history = model.fit(x_train, y_train, validation_data=(x_dev, y_dev),
                             epochs=args.epochs, batch_size=args.batch, verbose=0,
@@ -172,7 +176,8 @@ def main():
                           "qat_test_mean": qat_test["mean_infidelity"],
                           "qat_holdout_mean": qat_holdout["mean_infidelity"]}), flush=True)
 
-    metrics = {"scope": "QKeras PTQ and 50-epoch QAT (weights, biases, ReLU) of fine-tuned 48-12-24 MLP",
+    metrics = {"scope": "QKeras PTQ and QAT of fine-tuned local MLP",
+               "activation": "signed" if args.legacy_signed else "quantized_relu",
                "paper_reference": "arXiv:2506.03323v1 Sec. 2.3.1, Figs. 15-17: bits 1-3 mean >1e-2, bits 4-8 mean <1e-2",
                "local_differences": [
                    "Local regenerated labels and spline knots; original labels and random-3 KD weights unavailable.",

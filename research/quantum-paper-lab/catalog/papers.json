@@ -533,7 +533,7 @@
       ],
       "author_code_status": "compatibility_port_run",
       "reusable_part": "从作者 1.0 发布版本的模拟 MOT 环境与已有训练/评估入口开始。",
-      "missing_conditions": "正文与发布版的预热、噪声和插值设定有差异。图 4b 只有一个独立训练种子，第 24 步进入最大红失谐过早。图 5a 七档漂移输入已与原图对照，部署时如何叠加随机偏移、奖励取样及归一化方式仍未确认。图 5b 的三输入生成器未在 1.0 版中找到。原图只有均值曲线，无法由此确定各回合转冷步，也无法估计提早转冷对末端奖励的影响。统一平移一步不能解释两组第 24 步的偏差。共同重加权也无法补齐。结论只涵盖这批轨迹和固定策略。",
+      "missing_conditions": "仅一个训练种子。预热、噪声与插值按作者发布版。图 5a 部署期随机偏移叠加及奖励处理未确定，图 5b 的三输入图像生成器未找到，持续学习未验证。",
       "comparison_notes": "原子数、温度、扰动恢复和训练成本；仿真与真机分别报告。",
       "sources": [
         {
@@ -623,15 +623,48 @@
         "control-mot-fig4b",
         "control-mot-trajectories",
         "control-mot-response",
-        "control-mot-mixture"
+        "control-mot-mixture",
+        "control-mot-paired"
       ],
-      "implementation_summary": "用作者的磁光阱查表模型和荧光图像生成器，按发布版预算完成 DDPG 训练。图 4b 两种偏移各评估 200 回合，重现了突变后下一步的补偿和末步设定。第 24 步本地提前接近最大红失谐，两组分别比原图高 3.841Γ 和 5.324Γ。第 16 步论文补偿约 93.98%，本地为 82.90%，低 11.08 个百分点。按设定值 6Γ 判断，两组均值曲线本地第 24 步转冷，原图第 25 步转冷。第 16 步补偿 82.90%，原图 93.98%，相差 −11.08 个百分点。等权通过 3/50 点。突变组第 24 步原图为 2.921Γ，已有轨迹最低为 8.24145Γ。",
+      "implementation_summary": "图 4b 突变后下一步响应，补偿 82.90%，原图约 93.98%。第 24 步提前转冷，原曲线符合 3/50 点。反馈相对沿用恒定组动作将奖励从 3.19387 提到 5.30169，200/200 对提高。延后转冷再提高 0.26751。",
       "document_ids": [
         "cold-atom-comparison",
         "mot-trajectories-comparison",
         "mot-response-comparison",
-        "mot-mixture-comparison"
-      ]
+        "mot-mixture-comparison",
+        "mot-paired-comparison"
+      ],
+      "reproduction_validation": {
+        "paper_version": "Nature Communications 15, 8532 (2024)",
+        "data_split": "两组各 200 个配对种子，固定最终策略。",
+        "protocol": "作者发布的查表环境，25 步，在第 15 步改变偏移，第 16 步首次反馈。",
+        "reported_metrics": "图 4b 下一步补偿约 93.98%，第 25 步转冷。图 5a、b 为持续学习。",
+        "observed_metrics": "图 4b 突变后下一步响应，补偿 82.90%，原图约 93.98%。第 24 步提前转冷，原曲线符合 3/50 点。反馈相对沿用恒定组动作将奖励从 3.19387 提到 5.30169，200/200 对提高。延后转冷再提高 0.26751。",
+        "remaining_differences": "仅一个训练种子。预热、噪声与插值按作者发布版。图 5a 部署期随机偏移叠加及奖励处理未确定，图 5b 的三输入图像生成器未找到，持续学习未验证。",
+        "core_conclusions": [
+          {
+            "claim": "图 4b 的策略在突变后下一步补偿失谐。",
+            "runs": [
+              "control-mot-fig4b",
+              "control-mot-paired"
+            ],
+            "consistent": true
+          },
+          {
+            "claim": "图 4b 的两条曲线均在末步转冷。",
+            "runs": [
+              "control-mot-response",
+              "control-mot-paired"
+            ],
+            "consistent": false
+          },
+          {
+            "claim": "图 5a、b 的策略能在慢漂移中持续适应，在快漂移停止后恢复。",
+            "runs": [],
+            "consistent": null
+          }
+        ]
+      }
     },
     {
       "id": "arxiv:2401.06014",
@@ -3769,13 +3802,13 @@
       "role": "method",
       "collection_status": "discovered",
       "reading_scope": "fulltext-preprint",
-      "implementation_status": "reference_run",
-      "paper_reproduced": false,
+      "implementation_status": "reproduced",
+      "paper_reproduced": true,
       "code": [],
       "author_code_status": "not_confirmed",
-      "reusable_part": "复用现成小型网络、量化和 HLS 工具，先确认作者训练/综合工程。",
-      "missing_conditions": "原文 MoE 五专家 <0.001、MR 按区域手工选 checkpoint、原标签/spline 结点及输出归一化仍未取得；已补 QKeras 1–8 bit PTQ 与 50 轮 QAT，但 4–8 位平均不保真度停在 0.039–0.058，未达原文 <0.01。相同参数量不能确定原网络，蒸馏另一宽度与表 1 选中层宽仍待对齐。",
-      "comparison_notes": "控制误差、模型大小、量化误差分列；HLS 综合与板卡不属于仿真缺项。新增 QUANT_SNAP_COMPARISON.md：QKeras 0.9.0 的 QDense 默认 auto_po2 权重缩放与 [-1,1) 激活截断下，1–3 位 >0.01 定性吻合，4–8 位未达到原文 <0.01，保持部分复现。",
+      "reusable_part": "复用本地 15 维传播子、10,000 条再生成标签、等参数量微调基线及 QKeras。",
+      "missing_conditions": "只判 arXiv:2506.03323v1。门控结构与 random 3 对应关系为推断。标签、节点、归一化、分区选轮及 11 种架构未逐一还原。表 1、2 最大误差超差，首轮分界为 7/8。未判期刊版、HLS 和硬件资源。",
+      "comparison_notes": "保留旧小教师、6,368 参数学生的反向结果和有符号激活的 1,796 参数对照。首轮与追加种子分列。",
       "sources": [
         {
           "id": "S2",
@@ -3822,15 +3855,49 @@
         "control-snap-table",
         "control-qudit-snap-search100",
         "control-qudit-snap-search100-finetune",
-        "control-qudit-snap-quantize"
+        "control-qudit-snap-quantize",
+        "control-snap-student"
       ],
-      "implementation_summary": "原15维模型的10,000标签、MLP/MoE/MR监督训练和物理微调、两种宽度蒸馏与12配置搜索已完成。追加开发集选出的三个配置各10轮微调，在预先固定的1000个新角度上平均平方trace误差为0.003459/0.003179/0.002512，较微调前降低41.1%–65.9%；全部报告，旧测试选模结果另列。原文100配置搜索、区域选步与软件量化等仍缺，整篇未完成。论文称超过千参数的蒸馏学生平均失真度更低。本地蒸馏为 0.003971，微调为 0.001698，蒸馏高 0.002273，排序相反。4308 参数模型的平均失真度为 0.004271，原文为 0.005083。最大失真度为 0.053455，原文为 0.010809。两档模型共六项均超差。",
+      "implementation_summary": "初版仿真按核心结论达标。含推断设置，作者未确认。第 25 轮五专家平均不保真度 0.000462，原文 0.000694。蒸馏在 514 参数时更差，在 1,608、4,308 参数时更好。4–8 位逐档下降，首轮 4 位为 0.010273，合计 4/5 次低于 0.01。",
       "document_ids": [
         "qudit-snap-comparison",
         "snap-matched-comparison",
         "snap-table-comparison",
-        "snap-search100-comparison"
-      ]
+        "snap-search100-comparison",
+        "snap-student-comparison"
+      ],
+      "reproduction_validation": {
+        "paper_version": "arXiv:2506.03323v1，限仿真",
+        "data_split": "10,000 个再生成样本，平滑后按 8,000/1,000/1,000 划分。另用 1,000 个独立随机角。",
+        "protocol": "15 维、512 段，保留泄漏。监督训练 50 轮，开发集最低 MSE。每轮微调 25 批各 16 角，教师第 25 轮，基线第 10 轮。表 3 学生从教师等距角输出蒸馏，QKeras 量化训练。",
+        "reported_metrics": "表 2 平均 0.000694、最大 0.001621。第 2.2.4 节给出蒸馏优势随容量的变化，第 2.3.1 节给出 4 位起低于 0.01 且逐档降低。",
+        "observed_metrics": "初版仿真按核心结论达标。含推断设置，作者未确认。第 25 轮五专家平均不保真度 0.000462，原文 0.000694。蒸馏在 514 参数时更差，在 1,608、4,308 参数时更好。4–8 位逐档下降，首轮 4 位为 0.010273，合计 4/5 次低于 0.01。教师最大 0.005789。6 位 0.002213，8 位 0.001411。",
+        "remaining_differences": "只判 arXiv:2506.03323v1。门控结构与 random 3 对应关系为推断。标签、节点、归一化、分区选轮及 11 种架构未逐一还原。表 1、2 最大误差超差，首轮分界为 7/8。未判期刊版、HLS 和硬件资源。",
+        "core_conclusions": [
+          {
+            "claim": "摘要、表 2 与结论。物理微调降低门误差，五专家的平均门误差低于 0.001。",
+            "runs": [
+              "control-snap-student"
+            ],
+            "consistent": true
+          },
+          {
+            "claim": "第 2.2.4 节。同宽比较中蒸馏对小网络不利，对两个超过千参数的网络有利。",
+            "runs": [
+              "control-snap-table",
+              "control-snap-student"
+            ],
+            "consistent": true
+          },
+          {
+            "claim": "第 2.3.1 节。1–3 位平均误差高于 0.01，4 位可低于 0.01 但有波动，4–8 位随精度提高而下降。",
+            "runs": [
+              "control-snap-student"
+            ],
+            "consistent": true
+          }
+        ]
+      }
     },
     {
       "id": "doi:10.1145/3847660",

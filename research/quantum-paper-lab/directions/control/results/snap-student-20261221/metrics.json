@@ -1,0 +1,284 @@
+{
+  "sizes": {
+    "514": {
+      "distilled": 0.04325340475405528,
+      "finetuned": 0.0370892140525057,
+      "difference": 0.006164190701549575,
+      "wins": 317
+    },
+    "1608": {
+      "distilled": 0.0022321825997110105,
+      "finetuned": 0.003738885961853479,
+      "difference": -0.0015067033621424684,
+      "wins": 535
+    },
+    "4308": {
+      "distilled": 0.0021061744851467415,
+      "finetuned": 0.004271252204234228,
+      "difference": -0.0021650777190874867,
+      "wins": 716
+    }
+  },
+  "student_parameters": 1608,
+  "teacher_parameters": 21580,
+  "kd_minus_finetuned": {
+    "test": -0.0015067033621424687,
+    "holdout": -0.0012232549625987724
+  },
+  "quantization": [
+    {
+      "run": "bits-1",
+      "bits": 1,
+      "best_epoch": 14,
+      "ptq": 0.5390496771240796,
+      "test": 0.5958914310833586,
+      "holdout": 0.5887152881635209,
+      "figure": 0.5923632097319621,
+      "paper_satisfied": true,
+      "paper_figure": null,
+      "figure_delta": null
+    },
+    {
+      "run": "bits-2",
+      "bits": 2,
+      "best_epoch": 34,
+      "ptq": 0.37947934601283784,
+      "test": 0.08190648306296898,
+      "holdout": 0.07905086978909415,
+      "figure": 0.0824357854725796,
+      "paper_satisfied": true,
+      "paper_figure": null,
+      "figure_delta": null
+    },
+    {
+      "run": "bits-3",
+      "bits": 3,
+      "best_epoch": 14,
+      "ptq": 0.3301419927769564,
+      "test": 0.02036369787141584,
+      "holdout": 0.020117001397531937,
+      "figure": 0.020527049583361,
+      "paper_satisfied": true,
+      "paper_figure": null,
+      "figure_delta": null
+    },
+    {
+      "run": "bits-4",
+      "bits": 4,
+      "best_epoch": 11,
+      "ptq": 0.2904560588553325,
+      "test": 0.010273142211627418,
+      "holdout": 0.010099657127664636,
+      "figure": 0.010266878659059819,
+      "paper_satisfied": false,
+      "paper_figure": 0.009226994058627699,
+      "figure_delta": 0.0010398846004321203
+    },
+    {
+      "run": "bits-5",
+      "bits": 5,
+      "best_epoch": 37,
+      "ptq": 0.25288600322333105,
+      "test": 0.003492426759974882,
+      "holdout": 0.003253662535320408,
+      "figure": 0.003440875736371819,
+      "paper_satisfied": true,
+      "paper_figure": null,
+      "figure_delta": null
+    },
+    {
+      "run": "bits-6",
+      "bits": 6,
+      "best_epoch": 45,
+      "ptq": 0.2545753170830047,
+      "test": 0.0022128655853300926,
+      "holdout": 0.0021308225086038588,
+      "figure": 0.002266971845062917,
+      "paper_satisfied": true,
+      "paper_figure": 0.00237250213309795,
+      "figure_delta": -0.00010553028803503284
+    },
+    {
+      "run": "bits-7",
+      "bits": 7,
+      "best_epoch": 49,
+      "ptq": 0.24924953610335665,
+      "test": 0.0014856524850443487,
+      "holdout": 0.0013876806776960602,
+      "figure": 0.0014754135939234947,
+      "paper_satisfied": true,
+      "paper_figure": null,
+      "figure_delta": null
+    },
+    {
+      "run": "bits-8",
+      "bits": 8,
+      "best_epoch": 45,
+      "ptq": 0.24839507425852655,
+      "test": 0.0014107237658172113,
+      "holdout": 0.0013400190076764524,
+      "figure": 0.001372801109103966,
+      "paper_satisfied": true,
+      "paper_figure": 0.0011620301363862609,
+      "figure_delta": 0.0002107709727177051
+    },
+    {
+      "run": "fractional-1",
+      "bits": 1,
+      "best_epoch": 1,
+      "ptq": 0.391308420287511,
+      "test": 0.3839021197275824,
+      "holdout": 0.38619137931186026,
+      "figure": 0.3857969545717241,
+      "paper_satisfied": true,
+      "paper_figure": null,
+      "figure_delta": null
+    },
+    {
+      "run": "fractional-2",
+      "bits": 2,
+      "best_epoch": 47,
+      "ptq": 0.3247672173155634,
+      "test": 0.023061571511009207,
+      "holdout": 0.02297050295477692,
+      "figure": 0.02344235510924064,
+      "paper_satisfied": true,
+      "paper_figure": null,
+      "figure_delta": null
+    },
+    {
+      "run": "fractional-3",
+      "bits": 3,
+      "best_epoch": 24,
+      "ptq": 0.31215199099743823,
+      "test": 0.010239868969593812,
+      "holdout": 0.009858189074437466,
+      "figure": 0.010070472696457252,
+      "paper_satisfied": true,
+      "paper_figure": null,
+      "figure_delta": null
+    },
+    {
+      "run": "fractional-4",
+      "bits": 4,
+      "best_epoch": 47,
+      "ptq": 0.26238915001369967,
+      "test": 0.0037463696997767242,
+      "holdout": 0.0036739450153944983,
+      "figure": 0.0037895507646967443,
+      "paper_satisfied": true,
+      "paper_figure": 0.009226994058627699,
+      "figure_delta": -0.005437443293930954
+    },
+    {
+      "run": "fractional-5",
+      "bits": 5,
+      "best_epoch": 37,
+      "ptq": 0.26053970123362513,
+      "test": 0.0021868502122694366,
+      "holdout": 0.002134874929806007,
+      "figure": 0.002191931746687815,
+      "paper_satisfied": true,
+      "paper_figure": null,
+      "figure_delta": null
+    },
+    {
+      "run": "fractional-6",
+      "bits": 6,
+      "best_epoch": 41,
+      "ptq": 0.2527385352323129,
+      "test": 0.0016054595050346726,
+      "holdout": 0.0015199554301402328,
+      "figure": 0.0016447429663095192,
+      "paper_satisfied": true,
+      "paper_figure": 0.00237250213309795,
+      "figure_delta": -0.0007277591667884309
+    },
+    {
+      "run": "fractional-7",
+      "bits": 7,
+      "best_epoch": 50,
+      "ptq": 0.2498246391502551,
+      "test": 0.0013013546715456457,
+      "holdout": 0.0012194403004881017,
+      "figure": 0.0012867761847428038,
+      "paper_satisfied": true,
+      "paper_figure": null,
+      "figure_delta": null
+    },
+    {
+      "run": "fractional-8",
+      "bits": 8,
+      "best_epoch": 47,
+      "ptq": 0.24396523687363134,
+      "test": 0.0012512089775221413,
+      "holdout": 0.0011829394811023746,
+      "figure": 0.0012340477404150752,
+      "paper_satisfied": true,
+      "paper_figure": 0.0011620301363862609,
+      "figure_delta": 7.201760402881434e-05
+    },
+    {
+      "run": "bits-4-repeat1",
+      "bits": 4,
+      "best_epoch": 49,
+      "ptq": 0.2904560588553325,
+      "test": 0.00662343621330245,
+      "holdout": 0.0063398560792694205,
+      "figure": 0.006830623348330512,
+      "paper_satisfied": true,
+      "paper_figure": 0.009226994058627699,
+      "figure_delta": -0.0023963707102971866
+    },
+    {
+      "run": "bits-4-repeat2",
+      "bits": 4,
+      "best_epoch": 48,
+      "ptq": 0.2904560588553325,
+      "test": 0.009187107126681696,
+      "holdout": 0.009140113950323258,
+      "figure": 0.009533968517722232,
+      "paper_satisfied": true,
+      "paper_figure": 0.009226994058627699,
+      "figure_delta": 0.000306974459094533
+    },
+    {
+      "run": "bits-4-repeat3",
+      "bits": 4,
+      "best_epoch": 18,
+      "ptq": 0.2904560588553325,
+      "test": 0.007952969576847267,
+      "holdout": 0.007787843910397226,
+      "figure": 0.008016419213016584,
+      "paper_satisfied": true,
+      "paper_figure": 0.009226994058627699,
+      "figure_delta": -0.0012105748456111148
+    },
+    {
+      "run": "bits-4-repeat4",
+      "bits": 4,
+      "best_epoch": 37,
+      "ptq": 0.2904560588553325,
+      "test": 0.007300555435111948,
+      "holdout": 0.006948347366731337,
+      "figure": 0.007222048696228834,
+      "paper_satisfied": true,
+      "paper_figure": 0.009226994058627699,
+      "figure_delta": -0.0020049453623988646
+    }
+  ],
+  "primary_four_bit": {
+    "test": {
+      "below": 4,
+      "mean": 0.008267442112714156
+    },
+    "holdout": {
+      "below": 4,
+      "mean": 0.008063163686877175
+    },
+    "figure": {
+      "below": 4,
+      "mean": 0.008373987686871595
+    }
+  }
+}

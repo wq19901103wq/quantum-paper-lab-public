@@ -1,5 +1,7 @@
 # 微波 qudit SNAP 控制：数值标签与神经网络训练
 
+后续[按表 3 重建学生与五专家教师](SNAP_STUDENT_COMPARISON.md)已完成三种规模的配对。下文保留当时的模型和比较。
+
 来源为 [arXiv:2506.03323v1](https://arxiv.org/abs/2506.03323v1)（2025-06-03），正式题录 [10.1007/s42484-026-00455-9](https://doi.org/10.1007/s42484-026-00455-9)。已读公开预印本全文；正式版正文未取得，不能默认两个版本的表格完全相同。公开副本也在 [Fermilab](https://lss.fnal.gov/archive/2025/pub/fermilab-pub-25-0356-etd.pdf)。按标题、作者与 GitHub 搜索未找到可确认的作者代码或标签。原文使用 SciPy L-BFGS-B、JAX 自动微分；本地直接调用这两个库及 SciPy B-spline，没有另写优化器。
 
 ## 原仿真目标

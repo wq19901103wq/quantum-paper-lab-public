@@ -49,6 +49,7 @@ class PulseNetwork(nn.Module):
     widths: tuple = (16, 16)
     kind: str = 'mlp'
     experts: int = 5
+    selector_widths: tuple = ()
 
     @nn.compact
     def __call__(self, x):
@@ -60,7 +61,7 @@ class PulseNetwork(nn.Module):
         if self.kind == 'mr':
             weights = jax.nn.one_hot(hard_regions(x[..., 0]), count)
         else:
-            weights = jax.nn.softmax(Regressor(self.widths, count, name='selector')(x), axis=-1)
+            weights = jax.nn.softmax(Regressor(self.selector_widths or self.widths, count, name='selector')(x), axis=-1)
         return jnp.sum(weights[..., :, None]*values, axis=-2)
 
 

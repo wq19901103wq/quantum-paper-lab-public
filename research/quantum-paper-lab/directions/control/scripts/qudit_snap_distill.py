@@ -24,9 +24,10 @@ from qudit_snap import Config, save_json
 from qudit_snap_learning import PulseNetwork, evaluate_coefficients, atomic_npz
 
 
-def train(widths, x, y, dev_x, dev_y, seed, epochs, batch):
+def train(widths, x, y, dev_x, dev_y, seed, epochs, batch, *, model=None):
     """MSE training with the paper's decaying schedule; select on development loss."""
-    model = PulseNetwork(tuple(widths), kind='mlp')
+    if model is None:
+        model = PulseNetwork(tuple(widths), kind='mlp')
     params = model.init(jax.random.PRNGKey(seed), jnp.zeros((1, 1)))
     center = jnp.asarray(y.mean(axis=0))
     scale = jnp.maximum(jnp.sqrt(jnp.mean((y - center) ** 2)), 1e-8)

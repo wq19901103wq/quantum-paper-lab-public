@@ -5192,6 +5192,25 @@
       "environment": ".venv",
       "script": "scripts/ensemble_selection.py",
       "scope": "从选模和逐点统计复算 v4 图 3–10。对照三种噪声条件下的独立搜索、公开权重、贝叶斯基线、预测方差和后验校准。"
+    },
+    {
+      "id": "control-snap-student",
+      "direction": "control",
+      "environment": ".venv",
+      "script": "scripts/snap_precision.py",
+      "scope": "复算表 2 五专家、表 3 学生，逐角比较三档蒸馏和微调，核对图 15–17 以及 4 位重复训练。"
+    },
+    {
+      "id": "control-mot-paired",
+      "direction": "control",
+      "environment": ".venv",
+      "script": "scripts/mot_paired.py",
+      "scope": "在图 4b 的 200 对种子中，固定装载噪声，分开测量突变后调整动作和推迟转冷的收益。",
+      "upstream": {
+        "url": "https://github.com/MPI-IS/RL-coach-for-MOT.git",
+        "commit": "f2ba16c5e97fbd3dad724815a82908116dfba8bf",
+        "license": "Apache-2.0"
+      }
     }
   ]
 }
