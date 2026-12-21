@@ -220,10 +220,10 @@ flowchart TD
   材料范围：正文摘录 · `alphaqubit` · [实现登记](../directions/qec/PAPERS.md#learning-high-accuracy-error-decoding-for-quantum-processors) · [AlphaQubit 仿真实现对照](../directions/qec/ALPHAQUBIT_COMPARISON.md) · [AlphaQubit 神经解码精读](NEURAL_DECODING_ALPHAQUBIT.md) · [换一批数据，量子纠错模型还能解准吗？](QEC_ON_NEW_DATA.md) · [不同纠错论文的逻辑错误率可以直接比吗？](QEC_ERROR_RATE_COMPARISON.md)
 
 - [Rethink the Role of Neural Decoders in Quantum Error Correction](https://arxiv.org/abs/2605.12046)。用相同噪声和码距比较神经解码器与匹配算法，可用于选择训练和评估基线。
-  材料范围：正文摘录 · `arxiv:2605.12046` · [实现登记](../directions/qec/PAPERS.md#rethink-the-role-of-neural-decoders-in-quantum-error-correction) · [神经解码器软件基准：作者实现与历史结果](../directions/qec/NEURAL_DECODERS_COMPARISON.md) · [换一批数据，量子纠错模型还能解准吗？](QEC_ON_NEW_DATA.md)
+  材料范围：正文摘录 · `arxiv:2605.12046` · [实现登记](../directions/qec/PAPERS.md#rethink-the-role-of-neural-decoders-in-quantum-error-correction) · [神经解码器软件基准：作者实现与历史结果](../directions/qec/NEURAL_DECODERS_COMPARISON.md) · [换一批数据，量子纠错模型还能解准吗？](QEC_ON_NEW_DATA.md) · [五篇量子计算与 AI 论文的核心结论复核](AI_REVIEW_20261221.md)
 
 - [Efficient and Universal Neural-Network Decoder for Stabilizer-Based Quantum Error Correction](https://arxiv.org/abs/2502.19971)。GraphQEC 把稳定子综合征表示成图，研究跨码的图神经网络解码。
-  材料范围：正文摘录 · `arxiv:2502.19971` · [实现登记](../directions/qec/PAPERS.md#efficient-and-universal-neural-network-decoder-for-stabilizer-based-quantum-error-correction) · [GraphQEC 作者网络与 BP+OSD](../directions/qec/GRAPHQEC_COMPARISON.md)
+  材料范围：正文摘录 · `arxiv:2502.19971` · [实现登记](../directions/qec/PAPERS.md#efficient-and-universal-neural-network-decoder-for-stabilizer-based-quantum-error-correction) · [GraphQEC 作者网络与 BP+OSD](../directions/qec/GRAPHQEC_COMPARISON.md) · [五篇量子计算与 AI 论文的核心结论复核](AI_REVIEW_20261221.md)
 
 - [ADAPTIVE REINFORCEMENT LEARNING FOR QUANTUM ERROR CORRECTION UNDER NON-STATIONARY NOISE: A CONTINUAL/META-RL FRAMEWORK FOR DRIFT-ROBUST DECODING](https://doi.org/10.34218/ijcet_17_05_007)。用持续学习和元强化学习在非平稳噪声下调节解码策略，结论限于所评估的模拟。
   材料范围：正文摘录 · `doi:10.34218/ijcet_17_05_007` · [实现登记](../directions/qec/PAPERS.md#adaptive-reinforcement-learning-for-quantum-error-correction-under-non-stationary-noise-a-continualmeta-rl-framework-for-drift-robust-decoding) · [持续/元 RL 解码条件与平稳基线](../directions/qec/ADAPTIVE_RL_COMPARISON.md) · 相关任务：噪声与纠错
@@ -390,7 +390,7 @@ flowchart TD
 ### 量子表征与态层析
 
 - [Quantum parameter estimation with uncertainty quantification from continuous measurement data using neural network ensembles](https://doi.org/10.1088/1361-6455/aeb055)。用神经网络深度集成从连续测量记录估计量子系统参数，同时估计预测不确定性。
-  材料范围：正文摘录 · `doi:10.1088/1361-6455/aeb055` · [实现登记](../directions/imaging-readout/PAPERS.md#quantum-parameter-estimation-with-uncertainty-quantification-from-continuous-measurement-data-using-neural-network-ensembles) · [连续测量集成估计对照](../directions/imaging-readout/ENSEMBLE_COMPARISON.md) · 相关任务：测量反馈与 GHZ
+  材料范围：正文摘录 · `doi:10.1088/1361-6455/aeb055` · [实现登记](../directions/imaging-readout/PAPERS.md#quantum-parameter-estimation-with-uncertainty-quantification-from-continuous-measurement-data-using-neural-network-ensembles) · [连续测量集成估计对照](../directions/imaging-readout/ENSEMBLE_COMPARISON.md) · [五篇量子计算与 AI 论文的核心结论复核](AI_REVIEW_20261221.md) · 相关任务：测量反馈与 GHZ
 
 - [Born-rule physics-informed spiking neural networks for shot-noise-aware quantum state tomography](https://link.springer.com/article/10.1007/s10489-026-07546-x)。BR-PISNN 按 Born 规则把每次测量建模为 Bernoulli 脉冲，用物理约束脉冲神经网络做量子态层析。在 2–5 比特上评估，能耗为运算模型估算。
   材料范围：本次核对出版社正式摘要，尚未逐节阅读全文 · `doi:10.1007/s10489-026-07546-x`
@@ -443,7 +443,7 @@ flowchart TD
   材料范围：依据观察站保存的原论文摘要归类；全文、数据与实现情况需另查 · `arxiv:2612.05973` · 相关任务：量子控制
 
 - [Quantum Circuit Discovery for Fault-Tolerant Logical State Preparation with Reinforcement Learning](https://doi.org/10.1103/gqpr-dgz7)。Zen 等用强化学习在稳定子仿真中搜索带旗标辅助比特的逻辑态制备电路，分别指定全连接和二维芯片布局允许的量子门。
-  材料范围：选读 v1 图 5a、c、d（分步搜索与 Goto 线路对照）、表 I（门数与辅助比特）和图 7。图 7a–d 画出全连接、Sycamore 和 IBMQ Tokyo 连通性约束下找到的电路。图 7e、f 比较这些电路在模拟噪声下的接受率与逻辑错误率。参考文献 [96] 给出作者代码 · `arxiv:2402.17761` · [Zen 图 21 七比特 Steane 码的连通性对照](../directions/qec/ZEN_STEANE_CONNECTIVITY_COMPARISON.md) · [作者代码 · rlftqc](https://github.com/remmyzen/rlftqc/tree/849341f5d7cf9051a721f5beb3bb4a6618e43e2a) · 引用出处：[《Intelligent Optimal Control of Rydberg Gates with Incremental-Update Deep Reinforcement Learning》arXiv:2605.04628v1 参考文献 〔39〕](https://arxiv.org/pdf/2605.04628v1#page=14) · 引用出处：[《Agentic AI for Discovering Fault-Tolerant Quantum Circuits》arXiv:2611.18504v1 参考文献 〔13〕](https://arxiv.org/html/2611.18504v1#bib.bib13)（枚举 Zen 作者代码中 7_3 线路的单故障，见[v1 表 I，7_3 行](https://arxiv.org/html/2611.18504v1#S2.T1)） · 相关任务：噪声与纠错
+  材料范围：选读 v1 图 5a、c、d（分步搜索与 Goto 线路对照）、表 I（门数与辅助比特）和图 7。图 7a–d 画出全连接、Sycamore 和 IBMQ Tokyo 连通性约束下找到的电路。图 7e、f 比较这些电路在模拟噪声下的接受率与逻辑错误率。参考文献 [96] 给出作者代码 · `arxiv:2402.17761` · [Zen 图 21 七比特 Steane 码的连通性对照](../directions/qec/ZEN_STEANE_CONNECTIVITY_COMPARISON.md) · [五篇量子计算与 AI 论文的核心结论复核](AI_REVIEW_20261221.md) · [作者代码 · rlftqc](https://github.com/remmyzen/rlftqc/tree/849341f5d7cf9051a721f5beb3bb4a6618e43e2a) · 引用出处：[《Intelligent Optimal Control of Rydberg Gates with Incremental-Update Deep Reinforcement Learning》arXiv:2605.04628v1 参考文献 〔39〕](https://arxiv.org/pdf/2605.04628v1#page=14) · 引用出处：[《Agentic AI for Discovering Fault-Tolerant Quantum Circuits》arXiv:2611.18504v1 参考文献 〔13〕](https://arxiv.org/html/2611.18504v1#bib.bib13)（枚举 Zen 作者代码中 7_3 线路的单故障，见[v1 表 I，7_3 行](https://arxiv.org/html/2611.18504v1#S2.T1)） · 相关任务：噪声与纠错
 
 ### 测量反馈与 GHZ
 
@@ -525,7 +525,7 @@ flowchart TD
   材料范围：依据观察站保存的原论文摘要归类；全文、数据与实现情况需另查 · `arxiv:2612.00839`
 
 - [Harnessing Disordered-Ensemble Quantum Dynamics for Machine Learning](https://doi.org/10.1103/PhysRevApplied.8.024030)。Fujii 与 Nakajima 将输入逐步写入一个自旋，从多体动力学中取得可观测量，仅训练线性读出，在数值模拟中完成计时与非线性时序任务。
-  材料范围：图 1 说明输入、储备池与线性读出的连接。图 4a、b 对照六量子比特模型在计时任务和 NARMA 任务上的预测与目标。第 II、III、IV 节给出读出、自旋模型和容量公式。图 5 三栏已逐点对照 · `arxiv:1602.08159` · [Fujii 与 Nakajima 图 5 的短时记忆、奇偶校验与总容量](../directions/control/FUJII_RESERVOIR_COMPARISON.md) · 引用出处：[《Topological Quantum Reservoir Computing》arXiv:2611.24013v1 参考文献 〔10〕](https://arxiv.org/pdf/2611.24013v1#page=6)
+  材料范围：图 1 说明输入、储备池与线性读出的连接。图 4a、b 对照六量子比特模型在计时任务和 NARMA 任务上的预测与目标。第 II、III、IV 节给出读出、自旋模型和容量公式。图 5 三栏已逐点对照 · `arxiv:1602.08159` · [Fujii 与 Nakajima 图 5 的短时记忆、奇偶校验与总容量](../directions/control/FUJII_RESERVOIR_COMPARISON.md) · [五篇量子计算与 AI 论文的核心结论复核](AI_REVIEW_20261221.md) · 引用出处：[《Topological Quantum Reservoir Computing》arXiv:2611.24013v1 参考文献 〔10〕](https://arxiv.org/pdf/2611.24013v1#page=6)
 
 - [Boosting computational power through spatial multiplexing in quantum reservoir computing](https://doi.org/10.1103/PhysRevApplied.11.034021)。Nakajima 等模拟多个独立自旋储备池，把各池的观测量交给同一个线性读出。空间复用让作者可以比较储备池数量、记忆容量和预测误差。
   材料范围：图 1 说明如何共享输入并合并观测。图 3 比较不同复用数下的记忆函数与容量，图 5 比较 NARMA 预测误差 · `arxiv:1803.04574` · 引用出处：[《Topological Quantum Reservoir Computing》arXiv:2611.24013v1 参考文献 〔11〕](https://arxiv.org/pdf/2611.24013v1#page=6)

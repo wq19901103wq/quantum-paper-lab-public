@@ -8,6 +8,20 @@
 
 ![论文与本地指标差得很远时，先查哪里？ 物理模型与可见信息，逐项比较动力学、噪声和策略输入 → 方法及预算，核对原训练、基线、初值和停止规则 → 同口径计分，按原文主指标与选模规则重读结果 → 回到具体运行，用配置、轨迹和失败例定位仍未解释的差异。](assets/guide-reproduction-diagnosis.svg)
 
+## 五篇 AI 论文里，哪些差异会改变结论
+
+[五篇的原文、数据和复跑方法](AI_REVIEW_20261221.md) · [逐项结果](assets/ai-review-20261221.json)
+
+| 先问什么 | 从这次仿真学到的做法 | 何时会误判 |
+|---|---|---|
+| 模型达到任务要求了吗，和基线比又如何？ | [Anteneh 图 5](../directions/imaging-readout/results/ensemble-selection-20261221/estimates.csv)分开算低于标签噪声标准差和优于单网的点数。260122 的集成在 40 档都低于 0.52，只有 16 档胜过单网。用每档偏差平方与方差之和还原 MSE，能看出方差下降被偏差增加抵消。 | 只报多数点、方差或平均 RMSE 中的一项，容易把相对退步误解成完全失去抗噪能力。 |
+| 谁选出了候选？ | [Zen 表 I](../directions/qec/ZEN_TABLE1_COMPARISON.md)分别数候选、来源智能体和最终入选策略。7 条合格电路来自 2 个智能体，按最终规则选出的为 0 个。 | 直接从训练日志拿最好电路，会改变作者的选择规则。 |
+| 领先的是一个噪声点还是整个阈值？ | [Hu 的两尺寸交点](../directions/qec/GRAPHQEC_BB_THRESHOLDS_COMPARISON.md)在两种方法中同步去掉同一档并重拟合，14 次都未恢复原排序。比较倍率要写清样本范围，已在 [BB72](../directions/qec/GRAPHQEC_BB72_COMPARISON.md)区分首批 4.700 倍和合并后 4.580 倍。 | 重复计入先导样本会高估精度。逐档移除只能排查单点影响，不能代替独立训练或置信区间。 |
+| 结构和样本数是否同时在变？ | [Yan 图 3a](../directions/qec/results/yan-mlp-large-d3-100k-20261217/records.json)同批分别数新增和纠正的错误，再到独立测试集看方向是否保持。 | 改码距也改变了任务难度。固定 10 万条的多个码距无法单独说明扩大训练集的收益。 |
+| 预测期间模型收到什么？ | [Fujii 表 II](../directions/control/FUJII_MG_COMPARISON.md)全段计分，再比较首尾相同长度的窗口，记录首次越界。延迟 17 例 1 从未越界，末段 NMSE 仍由开头的 0.00636 升到 0.51914。 | 逐步注入真值会遮住反馈误差。对混沌系统还要看相图，轨迹错相不足以判定动力学错误。 |
+
+本次发现 [Fujii 表 I](../directions/control/FUJII_NARMA_COMPARISON.md)的链接定位到第 14 页。逐页核对 v2 后改到实际表格所在的第 15 页。原始 25 格读数和计分保留。
+
 ## Anteneh 的模型选择与有限网格
 
 - [新版图 3–5](../directions/imaging-readout/ENSEMBLE_SELECTION_COMPARISON.md)从 20 个候选开始，按训练中实际发生的早停、剪枝和末轮验证误差选模。旧固定配置重放能算清历史预算，不能代替自适应搜索。三次标签噪声重训均未重现原集成的平均优势，沿用旧回放的 40/40 抗噪结论会漏掉第三次集成的 3 个超差点。已分别列出[所有候选和成员](../directions/imaging-readout/results/ensemble-selection-20261221/search.json)。

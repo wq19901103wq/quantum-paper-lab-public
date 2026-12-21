@@ -46,7 +46,7 @@ def threshold(low, high):
     return math.exp((c - a) / (b - d))
 
 
-def load(path):
+def load(path, low_path=LOW):
     groups = {(m, n): [] for m in PAPER for n in (72, 144)}
     with path.open(newline="") as f:
         for row in csv.DictReader(f):
@@ -58,7 +58,7 @@ def load(path):
             q = int(row["errors"]) / (k * int(row["shots"]))
             y = (1 - (1 - 2 * q) ** (1 / rounds)) / 2
             groups[(method, n)].append((p, y))
-    with LOW.open(newline="") as f:
+    with low_path.open(newline="") as f:
         low = list(csv.DictReader(f))
     if [int(r["line"]) for r in low] != [233, 234, 235]:
         raise ValueError("expected three first-release records")

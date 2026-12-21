@@ -8,14 +8,14 @@
 
 | 范围 | 脚本数 | 入口 |
 | --- | ---: | --- |
-| 总仓库 | 6 | 本页下方 |
+| 总仓库 | 7 | 本页下方 |
 | 原子重排 | 122 | [代码目录](../directions/rearrangement/CODE_INDEX.md) |
 | 成像、光镊生成与读出 | 79 | [代码目录](../directions/imaging-readout/CODE_INDEX.md) |
 | 实验控制与自动优化 | 397 | [代码目录](../directions/control/CODE_INDEX.md) |
 | 纠错与神经解码 | 500 | [代码目录](../directions/qec/CODE_INDEX.md) |
 | 编译与调度 | 24 | [代码目录](../directions/compilation/CODE_INDEX.md) |
 
-共 1128 个自有脚本。以下说明来自源码注释；生成目录不运行算法。
+共 1129 个自有脚本。以下说明来自源码注释；生成目录不运行算法。
 
 ## [catalog_io.py](../scripts/catalog_io.py)
 
@@ -187,6 +187,34 @@ link 是相对生成文档的源码路径。签名来自 AST；注释直接取�
 把回答引用的 PDF 图页渲染成整页 PNG，保留面板、图例与图注。
 
 ### `main()`
+
+
+
+## [review_ai_conclusions.py](../scripts/review_ai_conclusions.py)
+
+Recompute five paper comparisons from existing samples, without selecting new models.
+
+### `rows(path)`
+
+
+
+### `zen()`
+
+
+
+### `hu()`
+
+
+
+### `yan()`
+
+
+
+### `anteneh()`
+
+
+
+### `fujii()`
 
 
 

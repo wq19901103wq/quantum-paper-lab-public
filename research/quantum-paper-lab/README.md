@@ -6,6 +6,8 @@
 
 [五个实验方向的关系图](docs/RESEARCH_MAP.md) · [AI × 量子计算书目](docs/AI_QUANTUM_PAPERS.md) · [量子机器学习论文](docs/AI_QUANTUM_PAPERS.md#量子机器学习) · [Kimble 时间线与物理机制](docs/KIMBLE_VISUAL_GUIDE.md)
 
+[五篇量子计算与 AI 论文的重判](docs/AI_REVIEW_20261221.md)均保留部分复现。Hu 的 BB144 网络在指定噪声下错误率约为基线的 1/19.60，但跨尺寸阈值排序反转。Anteneh 的集成模型两次重训在全部 40 档满足抗噪要求，三次均未在多数点胜过单网。
+
 [Kuzmanović 等，抗失谐量子门](directions/control/ROBUST_QUTRIT_COMPARISON.md)仍为部分复现。旧计分把六段不连续的频点合成 45.4 MHz，现已更正。三能级续训后，论文给出的区间内仅 51/384 个采样点超过 99%。
 
 [Schier 等，强化学习离子搬运](directions/compilation/RLIONS_QV_COMPARISON.md#50-比特的限时实测)仍为部分复现。50 比特的 100 题上，本地学习组全部按时完成，比原文启发式少走 13.226%，冻结权重后少走 11.875%。作者 RLIonS 最终方案少走 36.286%，其限时降幅未知。

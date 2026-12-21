@@ -2,7 +2,7 @@
 
 **原文表 I 的 25 格有 5 格达到约定精度。** 线性回归达标 4/5，量子读出达标 1/20。五个任务都重现了从线性基线到 V=1、2、5、10 的误差逐档下降。数值差异仍然明显，例如 N2 的 V=10 误差约为原文的 10.8 倍。
 
-[Fujii 与 Nakajima，附录 A2、表 I](https://arxiv.org/pdf/1602.08159v2#page=14) · [比较条件](results/fujii-narma-20261215/protocol.md) · [25 格原值、仿真值、差值及相对基线的比值](results/fujii-narma-20261215/comparison.csv) · [指标](results/fujii-narma-20261215/metrics.json) · [运行记录](results/fujii-narma-20261215/run.json)
+[Fujii 与 Nakajima，附录 A2、表 I](https://arxiv.org/pdf/1602.08159v2#page=15) · [比较条件](results/fujii-narma-20261215/protocol.md) · [25 格原值、仿真值、差值及相对基线的比值](results/fujii-narma-20261215/comparison.csv) · [指标](results/fujii-narma-20261215/metrics.json) · [运行记录](results/fujii-narma-20261215/run.json)
 
 ## 同一信号的两种用途
 

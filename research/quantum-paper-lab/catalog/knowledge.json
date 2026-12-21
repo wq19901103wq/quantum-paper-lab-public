@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-21T04:20:29Z",
+  "updated_at": "2026-12-21T04:46:52Z",
   "path_base": ".",
   "scope": "文档、主题、来源和数据语义的导航；论文状态与结果仍从原目录读取。",
   "catalogs": {
@@ -1226,6 +1226,17 @@
       "summary": "从图表追查作者代码、基线原件与公开数据，按材料判断能复现到哪一步。记录仿真做法、已确认的错误、修正效果和仍未解释的差距。",
       "topic_ids": [
         "reproduction-methods"
+      ]
+    },
+    {
+      "id": "ai-review-20261221",
+      "path": "docs/AI_REVIEW_20261221.md",
+      "title": "五篇量子计算与 AI 论文的核心结论复核",
+      "category": "methods",
+      "summary": "从候选电路、噪声阈值、解码错误配对、偏差与方差及自主预测判断哪些结论能由现有仿真支持。",
+      "topic_ids": [
+        "reproduction-methods",
+        "ai-quantum-papers"
       ]
     },
     {
@@ -10902,7 +10913,8 @@
         "人工智能与量子计算"
       ],
       "document_ids": [
-        "ai-quantum-bibliography"
+        "ai-quantum-bibliography",
+        "ai-review-20261221"
       ],
       "relations": [
         {
@@ -10940,7 +10952,8 @@
           ],
           "document_ids": [
             "neural-decoders-comparison",
-            "qec-on-new-data"
+            "qec-on-new-data",
+            "ai-review-20261221"
           ]
         },
         {
@@ -10951,7 +10964,8 @@
             "neural-decoding"
           ],
           "document_ids": [
-            "graphqec-comparison"
+            "graphqec-comparison",
+            "ai-review-20261221"
           ]
         },
         {
@@ -11217,7 +11231,8 @@
             "measurement-feedback"
           ],
           "document_ids": [
-            "ensemble-comparison"
+            "ensemble-comparison",
+            "ai-review-20261221"
           ],
           "answer": {
             "question": "连续测量估参时，神经网络怎样分开两种不确定性，又怎样检查校准？",
@@ -12001,7 +12016,10 @@
           "answer": {
             "question": "无序自旋系统加一个线性读出，怎样学会计时和预测 NARMA 输出？",
             "page": 6
-          }
+          },
+          "document_ids": [
+            "ai-review-20261221"
+          ]
         },
         {
           "catalog": "sources",
@@ -12157,6 +12175,9 @@
               "locator": "arXiv:2402.17761v1 参考文献 [47]",
               "url": "https://arxiv.org/pdf/2402.17761v1#page=17"
             }
+          ],
+          "document_ids": [
+            "ai-review-20261221"
           ]
         },
         {
@@ -17747,7 +17768,8 @@
         "fujii-mg-comparison",
         "graphqec-d7-endpoint-comparison",
         "peters-v1-comparison",
-        "ensemble-selection-comparison"
+        "ensemble-selection-comparison",
+        "ai-review-20261221"
       ],
       "relations": [
         {

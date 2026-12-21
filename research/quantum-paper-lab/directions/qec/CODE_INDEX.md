@@ -10282,7 +10282,7 @@ Recompute published BB thresholds and scan common contiguous p windows.
 
 
 
-### `load(path)`
+### `load(path, low_path=LOW)`
 
 
 
