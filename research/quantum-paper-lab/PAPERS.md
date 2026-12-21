@@ -1,6 +1,6 @@
 # 逐篇实现清单
 
-共 119 篇，825 项运行记录（含本地模拟与分析）；完整复现 22 篇。
+共 119 篇，826 项运行记录（含本地模拟与分析）；完整复现 22 篇。
 
 查跨方向的论文、方法和原文，可打开 [AI × 量子计算逐篇书目](docs/AI_QUANTUM_PAPERS.md)。本表按实现登记统计。
 
@@ -14,7 +14,7 @@
 | [成像、光镊生成与读出](directions/imaging-readout/PAPERS.md) | 7 | 49 项运行记录；完整复现 0 篇 |
 | [实验控制与自动优化](directions/control/PAPERS.md) | 69 | 304 项运行记录；完整复现 13 篇 |
 | [纠错与神经解码](directions/qec/PAPERS.md) | 31 | 367 项运行记录；完整复现 9 篇 |
-| [编译与调度](directions/compilation/PAPERS.md) | 2 | 13 项运行记录；完整复现 0 篇 |
+| [编译与调度](directions/compilation/PAPERS.md) | 2 | 14 项运行记录；完整复现 0 篇 |
 
 状态分布：
 
@@ -31,6 +31,7 @@
 - [Mills 等第 4 节的自适应编译](directions/compilation/results/adaptive-replay-20261215/metrics.json)：论文同分布与外推平均去门率为 57.7% 和 55.7%，本地短训练三种子为 45.47% 和 37.81%。离线选择规则比固定 KAK 分别高 0.52 和 0.00 个百分点。 限制：本次只回放本地短训练输出，未按原文数据量、版本和预算重训九个种子。
 - [RLIonS 作者测试](directions/compilation/results/rlions-20261027/metrics.json)：5 个测试文件共 14 项通过，无跳过。 限制：离子阱平台；测试不等于完整策略训练或端到端编译复现。
 - [RLIonS 作者归档结果表重算](directions/compilation/results/rlions-author-table-20261102/metrics.json)：100 个问题、每时间预算 50 次 shuffle，复用作者 RL、启发式与 SAT 数据。 限制：时间为作者归档；本机仅聚合，非新策略编译。没有策略权重和原预算训练。
+- [Schier 图 4 的 50 比特限时对照与本地学习实验](directions/compilation/results/rlions-50-20261221/metrics.json)：同一批 100 道 50 比特题，本地学习组均按时完成，比原文启发式少 13.226% 的搬运步数。固定权重组少 11.875%。两组直接比较，学习组 87 题更短、2 题持平、11 题更长。 限制：本地使用时序差分学习和束搜索。作者 RLIonS 的 36.286% 来自最终动作，缺少逐批时刻和策略权重，限时降幅未知。启发式耗时来自作者记录。
 - [RLIonS 图 4–6 的置信区间](directions/compilation/results/rlions-bands-20261215/metrics.json)：84 个均值与 167 个可读端点中的 164 个在容差内。 限制：图 4 的 3 个端点超差，图 6 缺 1 个下界顶点，绘图随机种子未知。
 - [RLIonS 表 II 的最优步数差距](directions/compilation/results/rlions-gaps-20261215/metrics.json)：按印刷精度，RLIonS 为 4/20 格、启发式和 SAT 为 10/10 格吻合。10 秒档最优率原文 57.52%，重算 57.16%，低 0.36 个百分点。 限制：差距分布仅为作者归档重排，未验证新电路表现。
 - [RLIonS 表 II 的五项联合重放](directions/compilation/results/rlions-joint-20261216/metrics.json)：0.1 秒档的五项期望均超差。两万次整行重放中没有一行同时达标，联合尾概率为 7.67%。 限制：不能据此排除重排随机性，原始选取与训练条件仍不确定。

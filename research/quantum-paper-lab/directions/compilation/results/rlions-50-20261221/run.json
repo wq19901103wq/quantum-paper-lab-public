@@ -1,0 +1,92 @@
+{
+  "experiment": {
+    "id": "compilation-rlions-50",
+    "direction": "compilation",
+    "environment": "../control/.deps/bk98",
+    "script": "scripts/rlions_50.py",
+    "scope": "按图 4 逐题限时，回放 QV50 启发式与 RLIonS 最终动作，另跑本地八步时序差分学习与固定权重搜索。"
+  },
+  "status": "passed",
+  "status_scope": "execution",
+  "exit_code": 0,
+  "result_kind": "local_simulation_and_archive_replay",
+  "paper_id": "doi:10.1103/b7ck-8wh4",
+  "paper_reproduced": false,
+  "scope": "按图 4 逐题限时，回放 QV50 启发式与 RLIonS 最终动作，另跑本地八步时序差分学习与固定权重搜索。",
+  "summary": "同一批 100 道 50 比特题，本地学习组均按时完成，比原文启发式少 13.226% 的搬运步数。固定权重组少 11.875%。两组直接比较，学习组 87 题更短、2 题持平、11 题更长。",
+  "limitations": "本地使用时序差分学习和束搜索。作者 RLIonS 的 36.286% 来自最终动作，缺少逐批时刻和策略权重，限时降幅未知。启发式耗时来自作者记录。",
+  "paper": "https://doi.org/10.1103/b7ck-8wh4",
+  "paper_sha256": "87f7c0a261de40d0dde1edcbf21cf25f307b538f92d09a89311721994937e50e",
+  "source": "https://github.com/m-schier/rlions/tree/61cc190395ff237ec31de9d72a8d596ee711270a/Data/qv",
+  "command": [
+    "python3.11",
+    "-B",
+    "scripts/rlions_50.py",
+    "--output",
+    "replay/qv50-new/metrics.json",
+    "--jobs",
+    "6"
+  ],
+  "executed_search": [
+    "python3.11",
+    "-B",
+    "scripts/rlions_50.py",
+    "--search-only",
+    "--output",
+    "results/rlions-50-20261221/metrics.json",
+    "--jobs",
+    "6"
+  ],
+  "executed_replay": [
+    "python3.11",
+    "-B",
+    "scripts/rlions_50.py",
+    "--replay-only",
+    "--output",
+    "results/rlions-50-20261221/metrics.json"
+  ],
+  "test_command": [
+    "python3.11",
+    "-B",
+    "-m",
+    "unittest",
+    "discover",
+    "-s",
+    "tests",
+    "-p",
+    "test_rlions_50.py"
+  ],
+  "figure_command": [
+    "python3.11",
+    "-B",
+    "scripts/rlions_50_plot.py",
+    "results/rlions-50-20261221"
+  ],
+  "environment": {
+    "python": "3.11.15",
+    "platform": "macOS arm64",
+    "compiler": "Apple clang 21.0.0",
+    "flags": "-O3 -std=c++17",
+    "plot_matplotlib": "3.7.2"
+  },
+  "search_started": "2026-12-21T10:15:33+08:00",
+  "search_finished": "2026-12-21T10:18:26+08:00",
+  "script_sha256": "d68eb932b12b3f99c8421e7ecbd3885b9bcca240a009df4ec505e13ab256847e",
+  "sha256": {
+    "references/rlions-qv.jsonl.gz": "7bbf4c437cbdcd5e4e7cb24799ff6745802a817fa0955546d96be6b0e668a6a0",
+    "references/rlions-qv50-heuristic.json.gz": "14c217ee9df040d68ccdbb9014a2035523110bd174273223789f0ca701dba9fb",
+    "results/rlions-50-20261221/comparison.csv": "2a98ea80bca8916622c022dfbdda3e5961b7bf46e14285065d73082f9b689ec9",
+    "results/rlions-50-20261221/comparison.png": "e5c5a60546ed2cd896c0eea8d2378c543e10198242d5fc4f4f4c29e125178c2b",
+    "results/rlions-50-20261221/metrics.json": "02b4335b62a3a5a1089be499a77c133cdc7c94eae00ac0d4445655c051b685a1",
+    "results/rlions-50-20261221/protocol.md": "d6d7b9f6c44bd46f78cc1a5c9c504cb223ac9d42da2af831409f2504b44aa5f8",
+    "results/rlions-50-20261221/trials.jsonl.gz": "9b6162d270925c6b2fcbd6fc24152ed2781d2e9363f79b8243561ce02f8777e7",
+    "scripts/rlions_50.cpp": "16b238ff6dcd11c90af14c893ea6df2757f2c2402c38dcbd896acc02dc837148",
+    "scripts/rlions_50.py": "d68eb932b12b3f99c8421e7ecbd3885b9bcca240a009df4ec505e13ab256847e",
+    "scripts/rlions_50_plot.py": "9b36095de9c0c6a4cf7b9253583792427d48a7ad768fbf8ead9f99194caf0dcf",
+    "scripts/rlions_50_report.py": "5e18f48800681fdb0c564505e25f5bc30dd933b2385291d7ba50eb029b5d2178",
+    "scripts/rlions_mqt.py": "9f5ea999fafe7ab18905778b910d44d499d728da3bc9898921c3a2f67774520d",
+    "scripts/rlions_mqt_inputs.py": "222be977323933cb8a2c4c30c0d4a75d815894fff7811e59a0ccaa64e24a1e19",
+    "scripts/rlions_qv.py": "85c798ede38c6f87588c024fde067c6cd7db351d74b61f281b869e2cc8dac1a5",
+    "tests/test_rlions_50.py": "c6d505a87e5f61322aed45a4e7e5b31e6cdcad2f051cc76c5cb95bda341f5de6"
+  }
+}

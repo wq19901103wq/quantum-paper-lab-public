@@ -1,6 +1,6 @@
 # 论文仿真累计进度
 
-截至 2026-12-21 09:48（北京时间），五个方向共登记 **119 篇**，按论文去重，**91 篇已有仿真成果**。**累计完整复现 22 篇，部分复现 69 篇**。正在运行 0 篇，缺少条件 26 篇，另列背景或综述 2 篇。
+截至 2026-12-21 10:24（北京时间），五个方向共登记 **119 篇**，按论文去重，**91 篇已有仿真成果**。**累计完整复现 22 篇，部分复现 69 篇**。正在运行 0 篇，缺少条件 26 篇，另列背景或综述 2 篇。
 
 | 方向 | 完整复现 | 部分复现 | 正在运行 | 缺少条件 | 背景或综述 | 登记合计 |
 |---|---:|---:|---:|---:|---:|---:|
@@ -11,7 +11,7 @@
 | [编译](../directions/compilation/PAPERS.md) | 0 | 1 | 0 | 1 | 0 | 2 |
 | **总计** | **22** | **69** | **0** | **26** | **2** | **119** |
 
-按[稳定 ID](../catalog/papers.json)和[复现分类](AGENT_GUIDE.md#论文复现进度分类)每篇只列一次。有历史运行的 114 篇共 [**825 条记录**](../catalog/runs.json)，包括基线、诊断和离线重算。缺少条件的 26 篇中，23 篇有过运行，3 篇还没有运行记录。
+按[稳定 ID](../catalog/papers.json)和[复现分类](AGENT_GUIDE.md#论文复现进度分类)每篇只列一次。有历史运行的 114 篇共 [**826 条记录**](../catalog/runs.json)，包括基线、诊断和离线重算。缺少条件的 26 篇中，23 篇有过运行，3 篇还没有运行记录。
 
 [本次变更](#本次变更) · [按偏差找案例](REPRODUCTION_DIAGNOSIS.md#复算后怎样修订结论) · [12 月 17 日批次明细](REPRODUCTION_20261217.md)
 
@@ -84,7 +84,7 @@
 | [Kitaev，量子线未配对 Majorana 费米子](../directions/control/KITAEV_MAJORANA_WIRE_COMPARISON.md) | 拓扑相界为 2 倍跃迁幅值等于化学势绝对值。链长 8–14 给出拟合长度约 0.9826，对解析 0.9102 高约 8%。 有限链含振荡，原协议没有给出 10% 的宽限。需检验更长区间及拟合的稳定性。 [结果](../directions/control/results/kitaev-majorana-wire-20261220/metrics.json) · [复跑](../directions/control/results/kitaev-majorana-wire-20261220/run.json) |
 |---|---|
 | [Aliferis、Gottesman 与 Preskill，级联距离 3 码阈值](../directions/qec/AGP_THRESHOLD_COMPARISON.md) | 从 EPS 还原 18 位置 Steane 编码器与 575 位置 CNOT 1-exRec。对抗性噪声下 7×7 恶性故障对矩阵 α_ij 全部 28 项一致（A=35,235，无存储 22,701），阈值 ε0=2.73894×10⁻⁵（原文 2.739×10⁻⁵），无存储时 4.18657×10⁻⁵。退极化加权矩阵与 |A_{π/4}> 制备矩阵 β_ij 未复现。 [判据](../directions/qec/results/agp-threshold-20261219/protocol.md) · [矩阵对照](../directions/qec/results/agp-threshold-20261219/matrices.csv) · [复跑](../directions/qec/results/agp-threshold-20261219/run.json) |
-| [Schier 等，离子搬运](../directions/compilation/RLIONS_QV_COMPARISON.md) | 图 4–6 的 84 个均值和表 III 的 5 个上限吻合。50 比特归档动作节省 36.286%，但 100 题的整次编译均晚于原文时限结束，时限内的最佳步数未知。[逐题时限](../directions/compilation/RLIONS_QV_COMPARISON.md#50-比特的时限问题) · [复算](../directions/compilation/scripts/rlions_budget.py) |
+| [Schier 等，离子搬运](../directions/compilation/RLIONS_QV_COMPARISON.md#50-比特的限时实测) | 图 4–6 的 84 个均值和表 III 的 5 个上限吻合。50 比特的 100 题上，本地学习组和固定组都按时完成，分别比原文启发式少 13.226% 和 11.875%。作者 RLIonS 最终方案少 36.286%，逐题截止时的结果仍未知。[逐题结果](../directions/compilation/results/rlions-50-20261221/comparison.csv) · [复跑](../directions/compilation/results/rlions-50-20261221/protocol.md) |
 | [Sivak 等，强化学习纠错](../directions/qec/SIVAK_TRANSFER_COMPARISON.md) | 图 S8 中档的累计收益和曲线误差达标。图 5c 的规模效应与训练条件仍有差异。 [早期](https://zenodo.org/records/17566522)和[新版](https://zenodo.org/records/18896801)的公开归档以 Willow 实测数据为主。从两版压缩包的文件目录未找到图 5c 大码距的完整训练配置。 [图 5c 三档学习速度](../directions/qec/SIVAK_SENSITIVITY_COMPARISON.md)中，12 组新训练均未达到速度要求。先导组每门 1、10 个参数时分别比原图红线低 29.85%、29.75%，沿用的 30 参数组低 1.28%。 [原始设置核对](../directions/qec/SIVAK_FIG5C_SETTINGS.md)显示，40 和 50 个候选分别见于处理器实验和图 5a，图 5c 的实际批量仍未知。 |
 | [Kuzmanović 等，失谐鲁棒门](../directions/control/ROBUST_WAVEFORMS_COMPARISON.md) | 图 5 训练区 748 个数值均在原图笔画内。图 6 不保真度仅 59/179 点吻合。 |
 | [Fujii 与 Nakajima，量子储备池](../directions/control/FUJII_RESERVOIR_COMPARISON.md) | [表 II 自主预测](../directions/control/FUJII_MG_COMPARISON.md)六组均超差，四组有输入越界。图 5 左栏三条曲线达标。图 8 短时记忆整线通过 29/48，正文奇偶校验整线未通过。 [图 8 误差棒](../directions/control/FUJII_SPREAD_COMPARISON.md)有 548 个可读点，其中 534 个仿真标准差比原图大。即使 28 个缺失点全部吻合，仍有 55/96 条均值曲线超出误差上限。原文没有给标准差容差。 <br> [图 8 误差棒的两种读法](../directions/control/FUJII_ERROR_BARS_COMPARISON.md)显示，按标准差读图，短时记忆通过 29/48 条，奇偶校验为 0/48。假设图中为标准误，分别为 37/48 和 0/48。沿用原 20 系统样本。另一个读法只作诊断，未改变均值及整线均方根误差。 <br> [图 5、8 共用五自旋实例](../directions/control/FUJII_SHARED_SETTINGS_COMPARISON.md)。 <br> [原表 I 的五项线性回归基线和信号起点](../directions/control/FUJII_NARMA_LR_COMPARISON.md)　Fujii 表 I 线性基线从 0 或 1 起算，一步预测均通过 4/5，同步均为 0/5。N5 原值 0.003，从 1 起算得 0.00294178，差 −0.00005822，从 0 起算差 −0.00006202。 <br> [图 8 中虚拟节点数对两种容量的影响](../directions/control/FUJII_VIRTUAL_GAIN_COMPARISON.md)　图 8 的短时记忆增益在 48 组中原图平均 3.35636、本地 4.52059，差 +1.16423。奇偶校验 27 个完整组原图平均 3.43565、本地 2.95272，差 −0.48293。 <br> [图 12 五自旋随机输入的五个 NARMA 任务](../directions/control/FUJII_RANDOM_NARMA_COMPARISON.md)　量子系统 178/240 点符合，线性回归 0/5、回声网络 2/18。NARMA5 在 τΔ=128、V=50 时，原图 0.00011096，本次 0.00010179，差 −0.00000917。 |
@@ -160,6 +160,10 @@
 | [可重构原子阵列逻辑处理器](https://www.nature.com/articles/s41586-023-06927-3) | 2023 年实验架构背景，未确定独立仿真目标。与扩展图 8a 的论文分别登记。 |
 
 ## 本次变更
+
+[Schier 等的 50 比特限时对照](../directions/compilation/RLIONS_QV_COMPARISON.md#50-比特的限时实测)新增 1 项运行。回放 100 条启发式与 100 条作者最终方案，另生成并回放 1,000 条本地候选。两组各搜索五轮，学习组比固定组再少 21,451 步，87 题更短、2 题持平、11 题更长。未取得原策略或逐批时间记录，仍为部分复现。本次新增完整复现、首次部分达标与实验数据重算均为 0。
+
+## 12 月 21 日 09:48 的 Schier 重判
 
 [Schier 等，强化学习离子搬运](../directions/compilation/RLIONS_QV_COMPARISON.md#核心结论复核)重判后仍为部分复现。图 4 的 1,200 题都能按归档动作节省搬运步数。6 比特两份归档中有 84 道同初态题，时限内单批结果都优于启发式。50 比特缺少时限内的候选记录。沿用已有仿真，未追加训练或策略搜索。新增完整复现、首次部分达标、新增运行和实验数据重算均为 0。
 

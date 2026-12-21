@@ -4,9 +4,9 @@
 
 [全项目累计进度与逐篇清单](research/quantum-paper-lab/docs/SIMULATION_PROGRESS.md)按五个方向和[四类状态](research/quantum-paper-lab/docs/AGENT_GUIDE.md#论文复现进度分类)汇总。续跑时保留此前达标的图表，当前状态只计一次。另见[逐篇容差复核](research/quantum-paper-lab/docs/TOLERANCE_REVIEW.md)。
 
-五个方向共登记 **119 篇**，按论文去重，**91 篇已有仿真成果**。**累计完整复现 22 篇，部分复现 69 篇**。正在运行 0 篇，缺少条件 26 篇，另列背景或综述 2 篇。114 篇有过运行，共 825 项。下表列出完整复现的论文和上次复核改列部分的项目。其余结果见[逐篇清单](research/quantum-paper-lab/docs/SIMULATION_PROGRESS.md)。
+五个方向共登记 **119 篇**，按论文去重，**91 篇已有仿真成果**。**累计完整复现 22 篇，部分复现 69 篇**。正在运行 0 篇，缺少条件 26 篇，另列背景或综述 2 篇。114 篇有过运行，共 826 项。下表列出完整复现的论文和上次复核改列部分的项目。其余结果见[逐篇清单](research/quantum-paper-lab/docs/SIMULATION_PROGRESS.md)。
 
-[Schier 等，强化学习离子搬运](research/quantum-paper-lab/directions/compilation/RLIONS_QV_COMPARISON.md#核心结论复核)仍为部分复现。50 比特的归档方案节省 36.286% 的搬运步数，原文为 36.3%。现有数据无法确定在论文规定的搜索时限内能否达到这一降幅。
+[Schier 等，强化学习离子搬运](research/quantum-paper-lab/directions/compilation/RLIONS_QV_COMPARISON.md#50-比特的限时实测)仍为部分复现。50 比特的 100 题上，本地学习组全部按时完成，比原文启发式少走 13.226%，冻结权重后少走 11.875%。作者 RLIonS 最终方案少走 36.286%，其限时降幅未知。
 
 [Anteneh，量子参数估计](research/quantum-paper-lab/directions/imaging-readout/ENSEMBLE_SELECTION_COMPARISON.md)按 v4 重做 9 组模型搜索。作者权重重现图 9 的 40 个点。时间抖动下 2 组集成优于单网，1 组训练失败。标签噪声下 3 组平均误差均为单网更低。仍为部分复现。
 

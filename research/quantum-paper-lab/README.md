@@ -6,7 +6,7 @@
 
 [五个实验方向的关系图](docs/RESEARCH_MAP.md) · [AI × 量子计算书目](docs/AI_QUANTUM_PAPERS.md) · [量子机器学习论文](docs/AI_QUANTUM_PAPERS.md#量子机器学习) · [Kimble 时间线与物理机制](docs/KIMBLE_VISUAL_GUIDE.md)
 
-[Schier 等，强化学习离子搬运](directions/compilation/RLIONS_QV_COMPARISON.md#核心结论复核)仍为部分复现。50 比特的归档方案节省 36.286% 的搬运步数，原文为 36.3%。现有数据无法确定在论文规定的搜索时限内能否达到这一降幅。
+[Schier 等，强化学习离子搬运](directions/compilation/RLIONS_QV_COMPARISON.md#50-比特的限时实测)仍为部分复现。50 比特的 100 题上，本地学习组全部按时完成，比原文启发式少走 13.226%，冻结权重后少走 11.875%。作者 RLIonS 最终方案少走 36.286%，其限时降幅未知。
 
 [Anteneh，量子参数估计](directions/imaging-readout/ENSEMBLE_SELECTION_COMPARISON.md)按 v4 重做 9 组模型搜索。作者权重重现图 9 的 40 个点。时间抖动下 2 组集成优于单网，1 组训练失败。标签噪声下 3 组平均误差均为单网更低。仍为部分复现。
 

@@ -43,6 +43,16 @@
       "script_path": "directions/compilation/scripts/rlions_author_table.py"
     },
     {
+      "id": "compilation-rlions-50",
+      "direction": "compilation",
+      "title": "Schier 图 4 的 50 比特限时对照与本地学习实验",
+      "summary": "同一批 100 道 50 比特题，本地学习组均按时完成，比原文启发式少 13.226% 的搬运步数。固定权重组少 11.875%。两组直接比较，学习组 87 题更短、2 题持平、11 题更长。",
+      "limitations": "本地使用时序差分学习和束搜索。作者 RLIonS 的 36.286% 来自最终动作，缺少逐批时刻和策略权重，限时降幅未知。启发式耗时来自作者记录。",
+      "metrics_path": "directions/compilation/results/rlions-50-20261221/metrics.json",
+      "run_path": "directions/compilation/results/rlions-50-20261221/run.json",
+      "paper_reproduced": false
+    },
+    {
       "id": "compilation-rlions-bands",
       "direction": "compilation",
       "title": "RLIonS 图 4–6 的置信区间",

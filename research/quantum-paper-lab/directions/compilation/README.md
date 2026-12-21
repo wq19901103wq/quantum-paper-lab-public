@@ -6,6 +6,7 @@
 
 - **PPO/GINE 自适应 pass 选择**：直接复用作者 pass、奖励与搜索，以 SB3/PyG 补齐本地小规模训练；同集比较固定流程、搜索和三个策略 seed 的训练前后结果。[方法与原文对照](ADAPTIVE_COMPILATION_COMPARISON.md)列出完整设置与限制。
 - **tket 优化 pass**：3 种 pass × 8 电路；保留早期工具基线，与上述训练任务分开记录。
+- [50 比特限时对照](RLIONS_QV_COMPARISON.md#50-比特的限时实测)。本地学习组和固定权重组逐题按时完成，分别少用 13.226% 和 11.875% 的搬运步数。复跑搜索需 C++17。原版 RLIonS 的限时表现仍未知。
 - **RLIonS 离子搬运仿真**。从初态执行 422 条 [MQT 序列](RLIONS_MQT_COMPARISON.md)和 6,024 条[量子体积序列](RLIONS_QV_COMPARISON.md)。表 I、图 4–6 的均值和表 III 吻合。图 3 的一项平均值超差，未重训策略。[图 4–6 的置信区间](RLIONS_BANDS_COMPARISON.md)有 164 个端点吻合、3 个超差，另缺 1 个原图顶点。
 - **RLIonS 作者测试与归档重算**：5 个测试文件共 14 项通过；另从作者归档数据重算了 100 个问题 × 50 次 shuffle 的结果表，RL 在作者 100 秒预算内达到最优的比例为 62.22%。缺少发布的策略权重，未运行原 100 万 PPO 更新训练。[RLIonS 对照](RLIONS_COMPARISON.md)。
 

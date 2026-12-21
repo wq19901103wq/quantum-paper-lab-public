@@ -271,6 +271,82 @@ Read the three Matplotlib confidence polygons before conversion to SVG.
 
 
 
+## [rlions_50.py](scripts/rlions_50.py)
+
+Compare strict QV50 deadlines with Schier's archive and two local search variants.
+
+### `inputs()`
+
+
+
+### `build(binary)`
+
+
+
+### `validate(problem, codes)`
+
+
+
+### `select(trials, cap)`
+
+
+
+### `search(binary, problem, cap, arm)`
+
+
+
+### `run_one(job)`
+
+
+
+### `execute(output, jobs)`
+
+
+
+## [rlions_50_plot.py](scripts/rlions_50_plot.py)
+
+Plot the paired QV50 compilation times and the contribution of value learning.
+
+### `plot(folder)`
+
+
+
+## [rlions_50_report.py](scripts/rlions_50_report.py)
+
+Replay complete QV50 plans and compare matched deadlines without dropping late cases.
+
+### `extract(checkout, dest)`
+
+Save only the original heuristic action numbers after matching all inputs.
+
+### `verify_reference(cases)`
+
+Test one shared register permutation across all 100 heuristic traces.
+
+### `comparison(actual, baseline)`
+
+
+
+### `check_arm(c, row, arm)`
+
+
+
+### `paired(c, row)`
+
+
+
+### `summarize(rows)`
+
+
+
+### `summarize.col(key)`
+
+
+
+### `report(output)`
+
+
+
 ## [rlions_author_table.py](scripts/rlions_author_table.py)
 
 Recompute the author's QV6 optimality-gap table from released data.
