@@ -1,10 +1,10 @@
 """Three-level transmon refinement and 20 ns DRAG comparison (DOI 10.1103/4zzl-qbsf).
 
-Reconstructs Sec. II B and Appendix E.2 of Phys. Rev. Applied 26, 034070:
+Local approximation to Sec. III B and Appendix E.2 of Phys. Rev. Applied 26, 034070:
 the qutrit Hamiltonian uses Delta = 2*pi*alpha_s*T_p (alpha_s = -222.34 MHz)
 and dipole ratio lambda = 1.37 over dimensionless t in [-pi, pi]. Starting
 from the two-level 10,000-update neural pulse, we continue training on the
-qutrit with the published vertical-pi/2 loss plus an explicit |2>-population
+qutrit with a local diagonal-entry loss plus an explicit |2>-population
 penalty, and compare the max_beta p1 > 0.99 detuning window with the paper's
 robust [-16.5, 22] MHz and DRAG [-13.5, 5] MHz intervals.
 """
@@ -23,6 +23,7 @@ import torch
 from torch import nn
 
 from robust_gate import Pulse, save_json
+from robust_windows import bands
 
 
 def qutrit_propagate(iq, delta, steps=128, lam=1.37, delta_anharmonicity=-2 * math.pi * 222.34 * 0.060):
@@ -88,10 +89,7 @@ def max_transfer(unitary, betas):
 
 
 def window_mhz(detuning_mhz, transfer, threshold=.99):
-    mask = transfer > threshold
-    if not bool(mask.any()):
-        return None
-    return [float(detuning_mhz[mask].min()), float(detuning_mhz[mask].max())]
+    return bands(detuning_mhz.detach().cpu().numpy(), transfer.detach().cpu().numpy(), threshold)[1]
 
 
 def main():
@@ -157,11 +155,11 @@ def main():
             detuning = torch.rand(a.batch) * 1.9 - .8
             steps, iq = neural_iq(model, a.segments)
             u = qutrit_propagate(iq.expand(a.batch, -1), detuning, steps)
-            # Projected qubit block coefficients (unrenormalized, leakage penalized).
-            c0 = u[:, 0, 0]
-            cz = (u[:, 0, 0] - u[:, 1, 1]) / 2
+            # Historical local proxies, not the Pauli coefficients of Eq. (2).
+            u00 = u[:, 0, 0]
+            half_diff = (u00 - u[:, 1, 1]) / 2
             leakage = u[:, 2, 0].abs() ** 2 + u[:, 2, 1].abs() ** 2
-            loss = (cz.real ** 2 + (c0.real - 2 ** -.5) ** 2 + 2 * leakage).mean()
+            loss = (half_diff.real ** 2 + (u00.real - 2 ** -.5) ** 2 + 2 * leakage).mean()
             optimizer.zero_grad(set_to_none=True)
             loss.backward()
             optimizer.step()
@@ -183,6 +181,8 @@ def main():
         u_fine = qutrit_propagate(neural_iq(model, 1024)[1].expand(len(delta_dimless), -1),
                                   delta_dimless, 1024)
         transfer_fine = max_transfer(u_fine, betas)
+        np.savez(a.output / "curve-qutrit-refined-nn-1024.npz",
+                 detuning_mhz=delta_mhz.numpy(), max_transfer=transfer_fine.numpy())
         records["qutrit-refined-nn-1024"] = {
             "window_99_mhz": window_mhz(delta_mhz, transfer_fine),
             "max_transfer_diff_128_to_1024": float((transfer_fine - max_transfer(
@@ -195,7 +195,7 @@ def main():
                          "delta_definition": "H_11=-delta, H_22=Delta-2*delta; Delta=2*pi*alpha_s*T_p"},
                "local_differences": [
                    "Exact experimental DRAG envelope and coefficient unpublished; Hann pi/2 pulse with Q=-eta*dI/Delta tested.",
-                   "Qutrit continuation adds an explicit 2*|U20|^2+2*|U21|^2 leakage penalty to the published vertical-pi/2 loss.",
+                   "Local qutrit loss uses Re(U00), Re((U00-U11)/2) and a leakage penalty, not Eq. (2) coefficients.",
                    "Real hardware decoherence (T1=131us, T2=64us) and experimental pulse distortions are excluded."],
                "iterations": a.iterations, "records": records,
                "seconds": time.perf_counter() - start,

@@ -1423,7 +1423,9 @@ Colmenarez 等的低计数点也做了同样检查：逻辑加态旋转 UE（d=3
 
 **用 QKeras 复现量化实验时，先检查框架默认缩放和全精度模型的激活量级。** [SNAP 1–8 bit 量化对照](../directions/control/QUANT_SNAP_COMPARISON.md)使用真实的 QKeras 0.9.0（`TF_USE_LEGACY_KERAS=1` 必须在导入 TensorFlow 前设置，否则 Keras 3 与 `tf_keras` 混用会导致层类型或权重赋值异常）。`QDense` 在 `build()` 时会把 `quantized_bits(k, 0)` 的权重缩放改为 `auto_po2`，而 `QActivation` 仍截断在 $[-1,1)$。本地微调后的全精度 MLP 隐藏激活峰值约 7.5–8.5，直接量化和 50 轮 QAT 都只能把平均不保真度降到 0.039–0.058，未达原文 4–8 位的 <0.01；1–3 位 >0.01 定性一致。评估时直接取 `model.predict` 的系数送入精确 15 维传播子，并用解析公式 $\frac{8}{25}(1-\cos\alpha)$ 校验零脉冲传播子，避免另写定点前向引入不一致。
 
-**三能级 transmon 复现要同时核对失谐项、脉冲面积和实验非理想因素。** [鲁棒量子门 qutrit 对照](../directions/control/ROBUST_QUTRIT_COMPARISON.md)中，旋转坐标系的对角项应为 $(0,-\delta,\Delta-2\delta)$（漏掉 $-\delta$ 会让 0.99 窗口虚假地覆盖全网格）；Hann 包络 $I=0.25(1-\cos t)$ 的积分是 $\pi/2$ 而非 $\pi$。从两能级权重续训 5,000 步后，右端点收敛到 21.6 MHz（原文 22 MHz），但闭系统模型缺少原文的 $T_1/T_2$ 退相干和 AWG 失真，左端扩展到 −23.8 MHz；Hann DRAG 窗口未左偏，Gaussian DRAG（$\eta=+2$）左端达到 −14.2 MHz（原文 −13.5 MHz），右端仍未在 5 MHz 截止。
+**带宽要从指定工作点往两侧找。** [Kuzmanović 图 4 的旧表](../directions/control/results/robust-qutrit-20261216/comparison.csv)把所有达标频点的最小值和最大值相减，误报 45.4 MHz。回看[整条曲线](../directions/control/results/robust-qutrit-20261216/windows.png)，零失谐处仅为 94.19%，原区间内 455 点有 397 点没过 99%。已按严格大于的条件逐段拆分，六段都不含零。续训前 47.9 MHz 也应改为 33.1 MHz。矩形和七组 DRAG 的区间不变。[复算](../directions/control/scripts/robust_windows.py)保留各段，零点不达标时返回空值。[测试](../directions/control/tests/test_robust_qutrit.py)覆盖两侧另有达标点、恰等于阈值、缺零点和网格缺口。
+
+**投影后的损失需要重新核对。** 同一案例的三能级模型要同时检查失谐项、脉冲面积和相位约定。Hann 包络 0.25(1−cos t) 在 [−π, π] 上积分为 π/2。按式 (2) 的两能级约定，对角元半差为 −i c_z，取实部会丢失 c_z。旧报告把本地代理损失当成原式，也把错误的带宽归因于未模拟的硬件失真，均已更正。旧运行脚本与提交版哈希不同，未确定退步原因。[计分与训练范围](../directions/control/ROBUST_QUTRIT_COMPARISON.md#旧记录和修正范围)分别说明。
 
 **读图前先核对每次运行的宽度和选模数据。** [Yan 旧 MLP 三组记录](../directions/qec/NEURAL_DECODERS_COMPARISON.md#此前的-mlp-训练条件)的实际隐藏层宽是 512，图 3a 采用 1,024。旧的范围描述还把码距 5 写成了 3。核对输入维度、参数量和签名后，保留历史并撤回同规模比较。将视读改为对数轴矢量插值，码距 5 的图中 MLP 从约 7.1% 修正到约 7.52%。选模集均值和独立最终集均值分别为 9.452% 和 9.790%，差值只能描述跨规模读数。
 

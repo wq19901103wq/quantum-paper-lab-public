@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-20T21:24:11Z",
+  "updated_at": "2026-12-21T04:20:29Z",
   "path_base": ".",
   "scope": "文档、主题、来源和数据语义的导航；论文状态与结果仍从原目录读取。",
   "catalogs": {
@@ -6353,6 +6353,16 @@
       ]
     },
     {
+      "id": "robust-qutrit-comparison",
+      "path": "directions/control/ROBUST_QUTRIT_COMPARISON.md",
+      "title": "神经脉冲的连续抗失谐区间",
+      "category": "implementation",
+      "summary": "从正文图 4 的零失谐点出发，比较续训前后与矩形、DRAG 的连续达标区段，区分原训练与波形复算。",
+      "topic_ids": [
+        "quantum-control"
+      ]
+    },
+    {
       "id": "ppo-long-comparison",
       "path": "directions/rearrangement/PPO_LONG_COMPARISON.md",
       "title": "一维原子重排 PPO 续训至 139,264 步",
@@ -11194,7 +11204,8 @@
             "quantum-control"
           ],
           "document_ids": [
-            "robust-gate-comparison"
+            "robust-gate-comparison",
+            "robust-qutrit-comparison"
           ]
         },
         {
@@ -16700,7 +16711,10 @@
         {
           "catalog": "papers",
           "id": "doi:10.1103/4zzl-qbsf",
-          "reason": "两能级鲁棒门的原损失、训练与矩形脉冲对照。"
+          "reason": "区分两能级训练、三能级续训与固定波形回放。",
+          "document_ids": [
+            "robust-qutrit-comparison"
+          ]
         },
         {
           "catalog": "papers",

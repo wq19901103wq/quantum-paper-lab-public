@@ -333,7 +333,7 @@ flowchart TD
   材料范围：正文摘录 · `arxiv:2606.30765` · [实现登记](../directions/control/PAPERS.md#deep-reinforcement-learning-for-individual-atomic-control-and-cooling) · [单原子腔冷却作者仿真对照](../directions/control/CAVITY_COMPARISON.md)
 
 - [Neural-network-based design and implementation of fast and robust quantum gates](https://doi.org/10.1103/4zzl-qbsf)。用连续时间神经网络设计快速、抗扰的量子门控制脉冲。
-  材料范围：正文摘录 · `doi:10.1103/4zzl-qbsf` · [实现登记](../directions/control/PAPERS.md#neural-network-based-design-and-implementation-of-fast-and-robust-quantum-gates) · [鲁棒量子门两能级训练](../directions/control/ROBUST_GATE_COMPARISON.md)
+  材料范围：正文摘录 · `doi:10.1103/4zzl-qbsf` · [实现登记](../directions/control/PAPERS.md#neural-network-based-design-and-implementation-of-fast-and-robust-quantum-gates) · [鲁棒量子门两能级训练](../directions/control/ROBUST_GATE_COMPARISON.md) · [神经脉冲的连续抗失谐区间](../directions/control/ROBUST_QUTRIT_COMPARISON.md)
 
 - [Resource‐Aware Quantum Control Under Noise: Deterministic Protocols and Deep Reinforcement Learning](https://doi.org/10.1002/qute.70483)。在噪声与控制资源限制下比较深度强化学习和确定性控制协议。
   材料范围：仅摘要 · `doi:10.1002/qute.70483` · [实现登记](../directions/control/PAPERS.md#resourceaware-quantum-control-under-noise-deterministic-protocols-and-deep-reinforcement-learning) · [资源约束量子控制实现条件](../directions/control/RESOURCE_AWARE_COMPARISON.md)

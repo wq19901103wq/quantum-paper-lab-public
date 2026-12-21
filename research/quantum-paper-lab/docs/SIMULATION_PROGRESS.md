@@ -1,6 +1,6 @@
 # 论文仿真累计进度
 
-截至 2026-12-21 10:24（北京时间），五个方向共登记 **119 篇**，按论文去重，**91 篇已有仿真成果**。**累计完整复现 22 篇，部分复现 69 篇**。正在运行 0 篇，缺少条件 26 篇，另列背景或综述 2 篇。
+截至 2026-12-21 12:20（北京时间），五个方向共登记 **119 篇**，按论文去重，**91 篇已有仿真成果**。**累计完整复现 22 篇，部分复现 69 篇**。正在运行 0 篇，缺少条件 26 篇，另列背景或综述 2 篇。
 
 | 方向 | 完整复现 | 部分复现 | 正在运行 | 缺少条件 | 背景或综述 | 登记合计 |
 |---|---:|---:|---:|---:|---:|---:|
@@ -86,7 +86,7 @@
 | [Aliferis、Gottesman 与 Preskill，级联距离 3 码阈值](../directions/qec/AGP_THRESHOLD_COMPARISON.md) | 从 EPS 还原 18 位置 Steane 编码器与 575 位置 CNOT 1-exRec。对抗性噪声下 7×7 恶性故障对矩阵 α_ij 全部 28 项一致（A=35,235，无存储 22,701），阈值 ε0=2.73894×10⁻⁵（原文 2.739×10⁻⁵），无存储时 4.18657×10⁻⁵。退极化加权矩阵与 |A_{π/4}> 制备矩阵 β_ij 未复现。 [判据](../directions/qec/results/agp-threshold-20261219/protocol.md) · [矩阵对照](../directions/qec/results/agp-threshold-20261219/matrices.csv) · [复跑](../directions/qec/results/agp-threshold-20261219/run.json) |
 | [Schier 等，离子搬运](../directions/compilation/RLIONS_QV_COMPARISON.md#50-比特的限时实测) | 图 4–6 的 84 个均值和表 III 的 5 个上限吻合。50 比特的 100 题上，本地学习组和固定组都按时完成，分别比原文启发式少 13.226% 和 11.875%。作者 RLIonS 最终方案少 36.286%，逐题截止时的结果仍未知。[逐题结果](../directions/compilation/results/rlions-50-20261221/comparison.csv) · [复跑](../directions/compilation/results/rlions-50-20261221/protocol.md) |
 | [Sivak 等，强化学习纠错](../directions/qec/SIVAK_TRANSFER_COMPARISON.md) | 图 S8 中档的累计收益和曲线误差达标。图 5c 的规模效应与训练条件仍有差异。 [早期](https://zenodo.org/records/17566522)和[新版](https://zenodo.org/records/18896801)的公开归档以 Willow 实测数据为主。从两版压缩包的文件目录未找到图 5c 大码距的完整训练配置。 [图 5c 三档学习速度](../directions/qec/SIVAK_SENSITIVITY_COMPARISON.md)中，12 组新训练均未达到速度要求。先导组每门 1、10 个参数时分别比原图红线低 29.85%、29.75%，沿用的 30 参数组低 1.28%。 [原始设置核对](../directions/qec/SIVAK_FIG5C_SETTINGS.md)显示，40 和 50 个候选分别见于处理器实验和图 5a，图 5c 的实际批量仍未知。 |
-| [Kuzmanović 等，失谐鲁棒门](../directions/control/ROBUST_WAVEFORMS_COMPARISON.md) | 图 5 训练区 748 个数值均在原图笔画内。图 6 不保真度仅 59/179 点吻合。 |
+| [Kuzmanović 等，失谐鲁棒门](../directions/control/ROBUST_QUTRIT_COMPARISON.md) | 续训后零失谐转移率 94.19%，六段达标点均不含零。原报 45.4 MHz 已撤回。图 5 训练区 748 个数值均在原图笔画内，图 6 不保真度 59/179 点吻合。[修正结果](../directions/control/results/robust-qutrit-20261216/reviewed.json) |
 | [Fujii 与 Nakajima，量子储备池](../directions/control/FUJII_RESERVOIR_COMPARISON.md) | [表 II 自主预测](../directions/control/FUJII_MG_COMPARISON.md)六组均超差，四组有输入越界。图 5 左栏三条曲线达标。图 8 短时记忆整线通过 29/48，正文奇偶校验整线未通过。 [图 8 误差棒](../directions/control/FUJII_SPREAD_COMPARISON.md)有 548 个可读点，其中 534 个仿真标准差比原图大。即使 28 个缺失点全部吻合，仍有 55/96 条均值曲线超出误差上限。原文没有给标准差容差。 <br> [图 8 误差棒的两种读法](../directions/control/FUJII_ERROR_BARS_COMPARISON.md)显示，按标准差读图，短时记忆通过 29/48 条，奇偶校验为 0/48。假设图中为标准误，分别为 37/48 和 0/48。沿用原 20 系统样本。另一个读法只作诊断，未改变均值及整线均方根误差。 <br> [图 5、8 共用五自旋实例](../directions/control/FUJII_SHARED_SETTINGS_COMPARISON.md)。 <br> [原表 I 的五项线性回归基线和信号起点](../directions/control/FUJII_NARMA_LR_COMPARISON.md)　Fujii 表 I 线性基线从 0 或 1 起算，一步预测均通过 4/5，同步均为 0/5。N5 原值 0.003，从 1 起算得 0.00294178，差 −0.00005822，从 0 起算差 −0.00006202。 <br> [图 8 中虚拟节点数对两种容量的影响](../directions/control/FUJII_VIRTUAL_GAIN_COMPARISON.md)　图 8 的短时记忆增益在 48 组中原图平均 3.35636、本地 4.52059，差 +1.16423。奇偶校验 27 个完整组原图平均 3.43565、本地 2.95272，差 −0.48293。 <br> [图 12 五自旋随机输入的五个 NARMA 任务](../directions/control/FUJII_RANDOM_NARMA_COMPARISON.md)　量子系统 178/240 点符合，线性回归 0/5、回声网络 2/18。NARMA5 在 τΔ=128、V=50 时，原图 0.00011096，本次 0.00010179，差 −0.00000917。 |
 | [Braunstein 与 Kimble，连续变量传态](../directions/control/BRAUNSTEIN_KIMBLE_COMPARISON.md) | [网格和光子数对照](../directions/control/BK_MESH_COMPARISON.md)。式 (12) 两项保真度 0.628458、0.248745 均符合。图 2a 推断每轴 60 格，按整列比较，输入、量子输出各有 1、974 个距离超过 12 像素。图 2b 中心约 −0.270，原条件为 −0.220533，差 +0.049467。原图谷底在第 892 行，放宽投影后的行号上界为 857.54。含推断设置，作者未确认。仅改显示可解释图 2b 的轮廓，不能当作归一化分布。未取得作者数组、绘图代码或显示约定。 [复跑](../directions/control/results/bk-mesh-20261219/run.json) <br> [位移核重算](../directions/control/BK_KERNEL_COMPARISON.md)中，图 2b 的归一化中心高 0.04947。改用等向坐标换元，中心接近原图，仍有 804 个双向距离超出 12 像素。 |
 | [Cirac 等，腔间态传输](../directions/control/CIRAC_TRANSFER_COMPARISON.md) | 补偿后接收振幅与 1 的差约 2.22×10⁻¹⁶。图 2 三条布居曲线未达标。 补充对照见[Cirac 等的腔间传输](../directions/control/CIRAC_PULSES_COMPARISON.md)。首谷的横纵坐标量化与插值合计至多 0.000459，无法解释 0.01029 的偏差。图 3 重跑通过 3/150 点。 |
@@ -160,6 +160,10 @@
 | [可重构原子阵列逻辑处理器](https://www.nature.com/articles/s41586-023-06927-3) | 2023 年实验架构背景，未确定独立仿真目标。与扩展图 8a 的论文分别登记。 |
 
 ## 本次变更
+
+[Kuzmanović 等的抗失谐神经脉冲](../directions/control/ROBUST_QUTRIT_COMPARISON.md)按核心结论重判，仍为部分复现。用已有曲线重新计算图 4 的连续区间，论文开区间中超过 99% 的点从续训前 304/384 降至续训后 51/384。已修正把分离区段拼成连续频带的算法，原始结果保留。没有追加训练，新增完整复现、首次部分达标、运行和实验数据重算均为 0。
+
+## 12 月 21 日 10:24 的 Schier 限时对照
 
 [Schier 等的 50 比特限时对照](../directions/compilation/RLIONS_QV_COMPARISON.md#50-比特的限时实测)新增 1 项运行。回放 100 条启发式与 100 条作者最终方案，另生成并回放 1,000 条本地候选。两组各搜索五轮，学习组比固定组再少 21,451 步，87 题更短、2 题持平、11 题更长。未取得原策略或逐批时间记录，仍为部分复现。本次新增完整复现、首次部分达标与实验数据重算均为 0。
 

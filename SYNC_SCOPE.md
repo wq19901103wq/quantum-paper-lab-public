@@ -6,6 +6,8 @@
 
 ## 2026 年 12 月 21 日的收录范围
 
+[Kuzmanović 等，抗失谐量子门](research/quantum-paper-lab/directions/control/ROBUST_QUTRIT_COMPARISON.md)仍为部分复现。旧计分把六段不连续的频点合成 45.4 MHz，现已更正。三能级续训后，论文给出的区间内仅 51/384 个采样点超过 99%。
+
 [Schier 等，强化学习离子搬运](research/quantum-paper-lab/directions/compilation/RLIONS_QV_COMPARISON.md#50-比特的限时实测)仍为部分复现。50 比特的 100 题上，本地学习组全部按时完成，比原文启发式少走 13.226%，冻结权重后少走 11.875%。作者 RLIonS 最终方案少走 36.286%，其限时降幅未知。
 
 [Anteneh，量子参数估计](research/quantum-paper-lab/directions/imaging-readout/ENSEMBLE_SELECTION_COMPARISON.md)按 v4 重做 9 组模型搜索。作者权重重现图 9 的 40 个点。时间抖动下 2 组集成优于单网，1 组训练失败。标签噪声下 3 组平均误差均为单网更低。仍为部分复现。
@@ -27,7 +29,7 @@
 - [GraphQEC 全部颜色码的网络与基线](research/quantum-paper-lab/directions/qec/GRAPHQEC_NETWORKS_COMPARISON.md)收录网络推理代码、分块摘要和对照图。权重从作者发布页取得。
 - [Zhou 图 4](research/quantum-paper-lab/directions/imaging-readout/ZHOU_RAMSEY_COMPARISON.md)含 CC0 作图表和独立拟合。[猫码阈值](research/quantum-paper-lab/directions/qec/CAT_SYNDROMES_COMPARISON.md)与[光子计数](research/quantum-paper-lab/directions/control/DUAN_DETECTOR_COMPARISON.md)附分组与筛选规则的逐项比较。
 - [鲁棒量子门图 6 的驱动相位与波形误差](research/quantum-paper-lab/directions/control/ROBUST_AREA_COMPARISON.md)固定波形通过 59/179 点，共同调整相位至多 62 点，逐条独立调整至多 94 点。
-- [SNAP 1–8 bit QKeras 量化](research/quantum-paper-lab/directions/control/QUANT_SNAP_COMPARISON.md)在独立 QKeras 0.9.0 环境完成 PTQ 与 50 轮 QAT：1–3 位 >0.01 定性一致，4–8 位未达原文 <0.01。[鲁棒门三能级续训与 20 ns DRAG](research/quantum-paper-lab/directions/control/ROBUST_QUTRIT_COMPARISON.md)将右端点收敛到 21.6 MHz（原文 22 MHz），Gaussian DRAG 左端为 −14.2 MHz（原文 −13.5 MHz）。[Yan d5/10万 MLP 三种子](research/quantum-paper-lab/directions/qec/NEURAL_DECODERS_COMPARISON.md)最终集平均 LER 9.790%，对同批 MWPM 1.468%，原文图 3a 约 7.1%。
+- [SNAP 1–8 bit QKeras 量化](research/quantum-paper-lab/directions/control/QUANT_SNAP_COMPARISON.md)在独立 QKeras 0.9.0 环境完成 PTQ 与 50 轮 QAT：1–3 位 >0.01 定性一致，4–8 位未达原文 <0.01。[鲁棒门三能级续训与 20 ns DRAG](research/quantum-paper-lab/directions/control/ROBUST_QUTRIT_COMPARISON.md)已按含零连续段修正，随库提供十组原始曲线和重算方法。[Yan d5/10万 MLP 三种子](research/quantum-paper-lab/directions/qec/NEURAL_DECODERS_COMPARISON.md)最终集平均 LER 9.790%，对同批 MWPM 1.468%，原文图 3a 约 7.1%。
 - [Kimble 图 4 虚线与两只滤波腔](research/quantum-paper-lab/directions/control/QND_PAIR_COMPARISON.md)原设计的频变角对固定角虚线只通过 10/117 点。固定 −π/4 入射后，7 个框内点便能排除任意两个无损滤波腔。
 - [Sivak 图 5c 的码距效应](research/quantum-paper-lab/directions/qec/SIVAK_DISTANCES_COMPARISON.md)三档的散点斜率均随码距增大而总体下降。P=10 时，从码距 13 到 15 的变化随筛点而变，在 −6.43% 至 +2.56% 之间。
 - [AtomMovr 图 5c 的规模效应](research/quantum-paper-lab/directions/rearrangement/ATOMMOVR_SCALE_COMPARISON.md)从 4 到 144 个位点，NaiveParHung 成功率本地下降 90.4 个百分点，原作下降 93.7 个百分点。两种算法的首末变化分别检验，基线的 Holm 校正 p=0.016。逐档 12 项校正后均未拒绝。

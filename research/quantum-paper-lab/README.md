@@ -6,6 +6,8 @@
 
 [五个实验方向的关系图](docs/RESEARCH_MAP.md) · [AI × 量子计算书目](docs/AI_QUANTUM_PAPERS.md) · [量子机器学习论文](docs/AI_QUANTUM_PAPERS.md#量子机器学习) · [Kimble 时间线与物理机制](docs/KIMBLE_VISUAL_GUIDE.md)
 
+[Kuzmanović 等，抗失谐量子门](directions/control/ROBUST_QUTRIT_COMPARISON.md)仍为部分复现。旧计分把六段不连续的频点合成 45.4 MHz，现已更正。三能级续训后，论文给出的区间内仅 51/384 个采样点超过 99%。
+
 [Schier 等，强化学习离子搬运](directions/compilation/RLIONS_QV_COMPARISON.md#50-比特的限时实测)仍为部分复现。50 比特的 100 题上，本地学习组全部按时完成，比原文启发式少走 13.226%，冻结权重后少走 11.875%。作者 RLIonS 最终方案少走 36.286%，其限时降幅未知。
 
 [Anteneh，量子参数估计](directions/imaging-readout/ENSEMBLE_SELECTION_COMPARISON.md)按 v4 重做 9 组模型搜索。作者权重重现图 9 的 40 个点。时间抖动下 2 组集成优于单网，1 组训练失败。标签噪声下 3 组平均误差均为单网更低。仍为部分复现。
@@ -94,7 +96,7 @@ GraphQEC 表 1 的[码距 3](directions/qec/GRAPHQEC_VERSIONS_COMPARISON.md)和[
 
 [宽带传态的耦合腔](directions/control/BROADBAND_CAVITY_COMPARISON.md)与图 5、7 的 626 个坐标吻合。[猫码图 7](directions/qec/CAT_NETWORK_COMPARISON.md)从逐门演化重现五比特阈值，[BDSW 图 12](directions/qec/BDSW_SHARING_COMPARISON.md)从密度矩阵重现按标签保留一半的结果。
 
-[Kuzmanović 等的失谐鲁棒门族](directions/control/ROBUST_WAVEFORMS_COMPARISON.md)用图 6 的 11 组脉冲复算图 5。训练区内 748 个平方系数均落在原图线宽内，图 6 的不保真度曲线只吻合 59/179 个可读点。未还原原训练。
+[Kuzmanović 等的失谐鲁棒门族](directions/control/ROBUST_WAVEFORMS_COMPARISON.md)用图 6 的 11 组脉冲复算图 5。训练区内 748 个平方系数均落在原图线宽内，图 6 的不保真度曲线只吻合 59/179 个可读点。独立训练得到的平均不保真度比按图中波形重算的结果高。
 
 [AlphaQubit 的三态读出仿真](directions/qec/ALPHA_READOUT_COMPARISON.md)与扩展数据图 2a 上图的 183 个密度折点吻合。下图按图注先验计算尚有 202 个后验读数超差。解码器训练未完成。
 

@@ -12141,11 +12141,11 @@ Fig.16 lower solid composite curves; Python 3.11 standard library.
 
 Three-level transmon refinement and 20 ns DRAG comparison (DOI 10.1103/4zzl-qbsf).
 
-Reconstructs Sec. II B and Appendix E.2 of Phys. Rev. Applied 26, 034070:
+Local approximation to Sec. III B and Appendix E.2 of Phys. Rev. Applied 26, 034070:
 the qutrit Hamiltonian uses Delta = 2*pi*alpha_s*T_p (alpha_s = -222.34 MHz)
 and dipole ratio lambda = 1.37 over dimensionless t in [-pi, pi]. Starting
 from the two-level 10,000-update neural pulse, we continue training on the
-qutrit with the published vertical-pi/2 loss plus an explicit |2>-population
+qutrit with a local diagonal-entry loss plus an explicit |2>-population
 penalty, and compare the max_beta p1 > 0.99 detuning window with the paper's
 robust [-16.5, 22] MHz and DRAG [-13.5, 5] MHz intervals.
 
@@ -12419,6 +12419,26 @@ Compare the simulated gates with the independent digitized traces.
 ### `plot(folder)`
 
 
+
+## [robust_windows.py](scripts/robust_windows.py)
+
+按连续达标点重算失谐带宽。读取既有三能级曲线，不加载网络或重新训练。
+
+### `bands(x, y, threshold=0.99)`
+
+返回所有连续的达标段和其中包含零失谐的段，端点取实际采样点。
+
+### `qubit_comparisons(results)`
+
+两份两能级对照各用自己的网络，复合脉冲沿用训练集选出的种子。
+
+### `review(folder)`
+
+只复核 2026-12-16 的 128 段存档，对加密网格只用已报最大差给出上界。
+
+### `plot(folder, report, dest)`
+
+上图画原始转移率，下图只显示严格超过 99% 的采样段。
 
 ## [run_cavity.py](scripts/run_cavity.py)
 
