@@ -340,7 +340,7 @@ flowchart TD
   材料范围：仅摘要 · `doi:10.1002/qute.70483` · [实现登记](../directions/control/PAPERS.md#resourceaware-quantum-control-under-noise-deterministic-protocols-and-deep-reinforcement-learning) · [资源约束量子控制实现条件](../directions/control/RESOURCE_AWARE_COMPARISON.md)
 
 - [Fast machine learning for quantum control of microwave qudits on edge hardware](https://doi.org/10.1007/s42484-026-00455-9)。神经网络快速预测微波多能级 qudit 控制参数，区分推理时延与实现量子门的效果。
-  材料范围：预印本全文 · `doi:10.1007/s42484-026-00455-9` · [实现登记](../directions/control/PAPERS.md#fast-machine-learning-for-quantum-control-of-microwave-qudits-on-edge-hardware) · [微波 qudit SNAP 控制对照](../directions/control/QUDIT_SNAP_COMPARISON.md) · [Sanders 初版的五专家教师、蒸馏与量化](../directions/control/SNAP_STUDENT_COMPARISON.md)
+  材料范围：预印本全文 · `doi:10.1007/s42484-026-00455-9` · [实现登记](../directions/control/PAPERS.md#fast-machine-learning-for-quantum-control-of-microwave-qudits-on-edge-hardware) · [微波 qudit SNAP 控制对照](../directions/control/QUDIT_SNAP_COMPARISON.md) · [Sanders 初版的五专家教师、蒸馏与量化](../directions/control/SNAP_STUDENT_COMPARISON.md) · [Sanders 初版的 SNAP 门误差与量化位宽](../directions/control/SNAP_SEEDS_COMPARISON.md)
 
 - [High-fidelity quantum gate learning via physics-informed neural networks](https://arxiv.org/abs/2611.03851)。用物理信息神经网络 PINN 学习高保真量子门的控制脉冲。
   材料范围：依据观察站保存的原论文摘要归类；全文、数据与实现情况需另查 · `arxiv:2611.03851`

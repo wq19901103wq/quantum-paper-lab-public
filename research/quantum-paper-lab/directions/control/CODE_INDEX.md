@@ -13609,6 +13609,38 @@ Score the Table 3 SNAP runs and compare the full precision sweep to Figs. 15–1
 
 Plot average errors and the three traces on the inferred 100-angle grid.
 
+## [snap_seed_train.py](scripts/snap_seed_train.py)
+
+Complete one fixed-seed row of the Sanders v1 QKeras comparison.
+
+### `train(folder, seed, output)`
+
+Use the existing training routine, skipping the nine archived cells.
+
+## [snap_seeds.py](scripts/snap_seeds.py)
+
+Compare all eight QKeras widths at the same five Sanders SNAP training seeds.
+
+### `cell(data, seed, bits)`
+
+在旧批和补训练间按实际种子定位唯一一份结果。
+
+### `read(stem, bits, initial)`
+
+核对验证选轮与量化前向结果，从单角记录重算均值和最大值。
+
+### `summarize(values)`
+
+先按种子配对再计数。平均曲线和每个种子的判定分开。
+
+### `score(data, output)`
+
+按角度、训练种子、位宽逐层汇总，图示近似值只与同网格比较。
+
+### `plot(rows, path)`
+
+左图保留全部位宽，右图放大相邻位宽的同种子差值。
+
 ## [snap_student.py](scripts/snap_student.py)
 
 Reconstruct the Table 2 teacher and the Table 3 SNAP student on the archived labels.

@@ -1,6 +1,6 @@
 # 论文仿真累计进度
 
-截至 2026-12-23 04:38（北京时间），五个方向共登记 **120 篇**，按论文去重，**94 篇已有仿真成果**。**累计完整复现 23 篇，部分复现 71 篇**。正在运行 0 篇，缺少条件 24 篇，另列背景或综述 2 篇。
+截至 2026-12-23 05:15（北京时间），五个方向共登记 **120 篇**，按论文去重，**94 篇已有仿真成果**。**累计完整复现 23 篇，部分复现 71 篇**。正在运行 0 篇，缺少条件 24 篇，另列背景或综述 2 篇。
 
 | 方向 | 完整复现 | 部分复现 | 正在运行 | 缺少条件 | 背景或综述 | 登记合计 |
 |---|---:|---:|---:|---:|---:|---:|
@@ -11,7 +11,7 @@
 | [编译](../directions/compilation/PAPERS.md) | 0 | 1 | 0 | 1 | 0 | 2 |
 | **总计** | **23** | **71** | **0** | **24** | **2** | **120** |
 
-按[稳定 ID](../catalog/papers.json)和[复现分类](AGENT_GUIDE.md#论文复现进度分类)每篇只列一次。有历史运行的 115 篇共 [**837 条记录**](../catalog/runs.json)，包括基线、诊断和离线重算。缺少条件的 24 篇中，21 篇有过运行，3 篇还没有运行记录。
+按[稳定 ID](../catalog/papers.json)和[复现分类](AGENT_GUIDE.md#论文复现进度分类)每篇只列一次。有历史运行的 115 篇共 [**838 条记录**](../catalog/runs.json)，包括基线、诊断和离线重算。缺少条件的 24 篇中，21 篇有过运行，3 篇还没有运行记录。
 
 [本次变更](#本次变更) · [按偏差找案例](REPRODUCTION_DIAGNOSIS.md#复算后怎样修订结论) · [12 月 17 日批次明细](REPRODUCTION_20261217.md)
 
@@ -41,7 +41,7 @@
 | [Hofmann 等，连续变量传态转移算符](../directions/control/HOFMANN_TRANSFER_OPERATOR_COMPARISON.md) | 式 (13) 原计算误差 1.55×10⁻⁵，升至 Fock 数 0–80 和 160 点求积后为 2.49×10⁻¹⁴，低于 10⁻⁹。式 (18) 最大差 1.39×10⁻¹⁶，相位模长距 1 不超过 3.34×10⁻¹⁶。平均保真度符合 (1+q)/2。 保留原精度失败记录。增加截断和求积阶数只改善数值精度，输入、物理模型和容差保持原样。 [结果](../directions/control/results/hofmann-transfer-operator-20261220/metrics.json) · [复跑](../directions/control/results/hofmann-transfer-operator-20261220/run.json) |
 | [Shor 与 Smolin，分块纯化](../directions/qec/SHOR_CHART_COMPARISON.md) | 完整复现（含推断设置，作者未确认）。表 I 的 16 种输入均吻合。表 II 用步长 0.000060 扫描、遇半取偶，14 个印数全部吻合。图 3 按 0.0001 取点，202 个实线正产率节点和 832 个图形位置均符合。k=5 的连续阈值为 0.809643912，原文 0.8096，差 +0.000043912。表和图分别推断，作者的工作簿和制表程序未取得。连续根按原 ±0.00005 通过 9/14，同横坐标产率按半线宽通过 609/832。 [阈值原始差值](../directions/qec/results/shor-chart-20261219/comparison.csv) · [显示值](../directions/qec/results/shor-chart-20261219/display.csv) · [复跑](../directions/qec/results/shor-chart-20261219/run.json) |
 | [Peters 等，单原子冷却](../directions/control/PETERS_V1_COMPARISON.md) | 完整复现（仅初版仿真）。图 4 仿真网络在 30/30 个共同点冷却更快，38/38 个共同点能量更低。表 I 三组综合排名一致。原数值标准下，冷却时间通过 69/100，表 I 通过 4/36，图 7 首达九成奖励晚 500 回合。[原仿真 2a5e8271](https://github.com/wq19901103wq/quantum-paper-lab-public/commit/2a5e8271d4cce9ecae4a6730a4933c0aa73bbe30) · [修订版](../directions/control/PETERS_BLOCKS_COMPARISON.md) · [结果](../directions/control/results/peters-v1-20261220/metrics.json) · [复跑](../directions/control/results/peters-v1-20261220/protocol.md) |
-| [Sanders 等，微波 SNAP 控制](../directions/control/SNAP_STUDENT_COMPARISON.md) | 完整复现（仅初版仿真）。**含推断设置，作者未确认。** 由参数量推断门控宽度和表 3 学生对应关系。五专家平均不保真度 0.000462，表 2 为 0.000694。蒸馏在 514 参数时更差，在 1,608、4,308 参数时更好。4–8 位逐档下降，首轮 7/8 档符合分界，4 位合计 4/5 次低于 0.01。最大误差仍超差。 |
+| [Sanders 等，微波 SNAP 控制](../directions/control/SNAP_STUDENT_COMPARISON.md) | 完整复现（仅初版仿真）。**含推断设置，作者未确认。** 由参数量推断门控宽度和表 3 学生对应关系。五专家平均不保真度 0.000462，表 2 为 0.000694。蒸馏在 514 参数时更差，在 1,608、4,308 参数时更好。[同种子对照](../directions/control/SNAP_SEEDS_COMPARISON.md)中，4–8 位五组均逐档下降。首轮 7/8 档符合分界，4 位合计 4/5 次低于 0.01。最大误差仍超差。 |
 
 ## 部分复现（71 篇）
 
@@ -161,6 +161,12 @@
 | [可重构原子阵列逻辑处理器](https://www.nature.com/articles/s41586-023-06927-3) | 2023 年实验架构背景，未确定独立仿真目标。与扩展图 8a 的论文分别登记。 |
 
 ## 本次变更
+
+[Sanders 等的微波 SNAP 控制](../directions/control/SNAP_SEEDS_COMPARISON.md)维持初版完整仿真复现。固定五个训练种子后，4–8 位的 20 次相邻比较都降低了门误差。4 位均值为 0.008267，仍有一次高于 0.01。位宽与保真度定义含推断，作者未确认。
+
+已完整复现的 1 篇增加图表。补训 31 组、沿用 9 组，合计新增 1 条运行记录。新增整篇、首次部分复现和公开实验数据重算均为 0。原首轮 7/8 档符合分界，表 1 和表 2 最大误差仍超差。若改用未平方的迹模计分，3 位平均门误差降到 0.009311。[位宽与随机种子](REPRODUCTION_DIAGNOSIS.md#位宽和随机种子一起变时怎么办)
+
+## 12 月 23 日 04:38 的 Lahiri 容错电路
 
 [Lahiri 与 Marquardt 的容错电路](../directions/qec/LAHIRI_TOOLS_COMPARISON.md)仍为部分复现。作者七次搜索的末代，三项容错代价都为零时，工具组电路浅 4–18 层。独立仿真确认其中一条 20 层电路通过 670 种单故障检查，未独立重跑智能体搜索。
 

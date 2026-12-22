@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-22T20:38:10Z",
+  "updated_at": "2026-12-22T21:15:12Z",
   "path_base": ".",
   "scope": "文档、主题、来源和数据语义的导航；论文状态与结果仍从原目录读取。",
   "catalogs": {
@@ -9909,6 +9909,17 @@
         "compilation",
         "reproduction-methods"
       ]
+    },
+    {
+      "id": "snap-seeds-comparison",
+      "path": "directions/control/SNAP_SEEDS_COMPARISON.md",
+      "title": "Sanders 初版的 SNAP 门误差与量化位宽",
+      "category": "implementation",
+      "summary": "按第 2.3.1 节固定蒸馏学生，用相同的五个种子补齐 1–8 位训练。比较 0.01 分界和逐档门误差。",
+      "topic_ids": [
+        "quantum-control",
+        "reproduction-methods"
+      ]
     }
   ],
   "search_goal_groups": [
@@ -11444,7 +11455,8 @@
           ],
           "document_ids": [
             "qudit-snap-comparison",
-            "snap-student-comparison"
+            "snap-student-comparison",
+            "snap-seeds-comparison"
           ]
         },
         {
@@ -16954,7 +16966,8 @@
         "snap-student-comparison",
         "mot-paired-comparison",
         "ghz-history-comparison",
-        "ghz-policy-comparison"
+        "ghz-policy-comparison",
+        "snap-seeds-comparison"
       ],
       "relations": [
         {
@@ -17382,6 +17395,14 @@
           "reason": "对同一循环策略清空记忆、隐藏读数或交换整条动作，重算弱测量轨迹。",
           "document_ids": [
             "ghz-policy-comparison"
+          ]
+        },
+        {
+          "catalog": "runs",
+          "id": "control-snap-seeds",
+          "reason": "按第 2.3.1 节固定蒸馏学生，用相同的五个种子补齐 1–8 位训练。比较 0.01 分界和逐档门误差。",
+          "document_ids": [
+            "snap-seeds-comparison"
           ]
         }
       ]
@@ -18066,7 +18087,8 @@
         "ensemble-holdout-comparison",
         "rlions-deadline-comparison",
         "schuld-iris-comparison",
-        "lahiri-tools-comparison"
+        "lahiri-tools-comparison",
+        "snap-seeds-comparison"
       ],
       "relations": [
         {
@@ -20766,6 +20788,14 @@
           "reason": "图 3a 同代比较七次搜索，按式（3）区分容错代价与深度，再对照图 4 破纪录率和表 III 的电路仿真。",
           "document_ids": [
             "lahiri-tools-comparison"
+          ]
+        },
+        {
+          "catalog": "runs",
+          "id": "control-snap-seeds",
+          "reason": "按第 2.3.1 节固定蒸馏学生，用相同的五个种子补齐 1–8 位训练。比较 0.01 分界和逐档门误差。",
+          "document_ids": [
+            "snap-seeds-comparison"
           ]
         }
       ]
