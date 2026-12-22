@@ -1,11 +1,11 @@
 # 实验控制与自动优化：逐篇实现状态
 
-309 项运行记录；完整复现 14 篇。共享基线运行不代表论文方法已实现。
+310 项运行记录；完整复现 14 篇。共享基线运行不代表论文方法已实现。
 
 ![实验控制与自动优化的论文任务与评测路径](figures/papers.svg)
 
 由总仓库 scripts/render_catalog.py 生成；修改 catalog/papers.json 后重新生成。
-清单 SHA256：`b3b3603e5459b9e7f4f169a65c838e83930bf24c4e97c39f8fcee1a6f841ccba`
+清单 SHA256：`d76f2de3c421616eaf875a6d5a8f2ba5ae5349ff142c1ba737e3fd409eeaa128`
 
 ## Reinforcement learning in cold atom experiments
 
@@ -2177,3 +2177,31 @@
 来源与版本：
 
 - [Physical Review A 65, 052112 (2002)；arXiv:quant-ph/0109033v2](https://arxiv.org/abs/quant-ph/0109033)：式 (1)–(12)，定理 1–2，第 4 页代表态并发度与混合 3-tangle。
+
+## Implementing a distance-based classifier with a quantum interference circuit
+
+[论文](https://doi.org/10.1209/0295-5075/119/60002) · `arxiv:1703.10793`
+
+平台：振幅编码与量子干涉分类。材料：正文摘录。收录：候选，未升级。角色：method。
+
+当前状态：**作者工程部分已运行**。表 I 两次分类正确，表 II 未映射的三个 Iris 任务吻合。同心圆错误率大幅下降，但 Iris 第 2、3 类未得到原文所称的零误判。
+
+运行记录：
+
+- [Schuld 等的量子干涉分类器与 Iris 二阶映射](results/schuld-iris-20261223/metrics.json)：1,000 次普通随机划分，先映射使错误率从 7.140% 升到 9.035%。换成两份编码态为 58.210%。先映射且在全体上拟合标准化参数时，期望错误率至少为 6.177%。 限制：作者代码只覆盖表 I。表 II 的映射顺序、标准化范围、具体划分未经确认。同心圆坐标取自图 4。
+
+可复用源码：
+
+- [earliest_qml_implementation_on_qpu](https://github.com/markf94/earliest_qml_implementation_on_qpu/tree/ccc5ed1da1106ec70e416e8acac7a13c4c5e1dea)（作者源码；许可：MIT）：用两份原始 QASM 重跑表 I 的精确概率和各 8,192 次采样。表 II 独立计算理想干涉电路的 Born 概率。
+
+可实现部分：表 I 电路、表 II 六个分类任务和逐样本配对仿真。
+
+缺少的条件：作者代码只覆盖表 I。表 II 的映射顺序、标准化范围、具体划分未经确认。同心圆坐标取自图 4。
+
+比较方式与限制：[逐项比较](SCHULD_IRIS_COMPARISON.md)保留平均错误率、方差和接受概率。期望下界限于全体标准化的固定输入。
+
+来源与版本：
+
+- [arXiv:1703.10793v2](https://arxiv.org/pdf/1703.10793v2)：第 2–5 页式（1）、表 I、II、图 3、4 与结论。
+- [ccc5ed1da1106ec70e416e8acac7a13c4c5e1dea](https://github.com/markf94/earliest_qml_implementation_on_qpu/tree/ccc5ed1da1106ec70e416e8acac7a13c4c5e1dea)：old_qasm_files 的两份分类电路。
+- [UCI Iris](https://doi.org/10.24432/C56C76)：iris.data 第 51–150 行，四列特征与类别。

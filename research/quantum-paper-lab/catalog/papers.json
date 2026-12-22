@@ -9671,6 +9671,114 @@
         "observed_metrics": "按式 (24) 变换后保留复数相位，W₁ 归一到迹 1。b=0.2、0.5、0.8 时均检出目标态，每档 5000 个随机积态未见负期望，最小 0.010353。",
         "remaining_differences": "交替最小化只给出乘积态下确界的数值上界。后续见证优化、正映射和图 1、2 的检出与容噪边界未完成。"
       }
+    },
+    {
+      "id": "arxiv:1703.10793",
+      "title": "Implementing a distance-based classifier with a quantum interference circuit",
+      "authors": [
+        "Maria Schuld",
+        "Mark Fingerhuth",
+        "Francesco Petruccione"
+      ],
+      "paper_url": "https://doi.org/10.1209/0295-5075/119/60002",
+      "reading_url": "https://arxiv.org/pdf/1703.10793v2",
+      "reading_version": "arXiv:1703.10793v2",
+      "direction": "control",
+      "platform": "振幅编码与量子干涉分类",
+      "role": "method",
+      "collection_status": "discovered",
+      "reading_scope": "fulltext-excerpts",
+      "implementation_status": "author_partial",
+      "paper_reproduced": false,
+      "code": [
+        {
+          "project_id": "schuld-interference-qasm",
+          "relationship": "author",
+          "reason": "用两份原始 QASM 重跑表 I 的精确概率和各 8,192 次采样。表 II 独立计算理想干涉电路的 Born 概率。",
+          "source_url": "https://arxiv.org/pdf/1703.10793v2",
+          "code_url": "https://github.com/markf94/earliest_qml_implementation_on_qpu/tree/ccc5ed1da1106ec70e416e8acac7a13c4c5e1dea"
+        }
+      ],
+      "author_code_status": "author_code_run",
+      "reusable_part": "表 I 电路、表 II 六个分类任务和逐样本配对仿真。",
+      "missing_conditions": "作者代码只覆盖表 I。表 II 的映射顺序、标准化范围、具体划分未经确认。同心圆坐标取自图 4。",
+      "comparison_notes": "[逐项比较](SCHULD_IRIS_COMPARISON.md)保留平均错误率、方差和接受概率。期望下界限于全体标准化的固定输入。",
+      "sources": [
+        {
+          "id": "arxiv:1703.10793",
+          "type": "fulltext-excerpt",
+          "url": "https://arxiv.org/pdf/1703.10793v2",
+          "version": "arXiv:1703.10793v2",
+          "location": "第 2–5 页式（1）、表 I、II、图 3、4 与结论。"
+        },
+        {
+          "id": "schuld-interference-qasm",
+          "type": "author-code",
+          "url": "https://github.com/markf94/earliest_qml_implementation_on_qpu/tree/ccc5ed1da1106ec70e416e8acac7a13c4c5e1dea",
+          "version": "ccc5ed1da1106ec70e416e8acac7a13c4c5e1dea",
+          "location": "old_qasm_files 的两份分类电路。"
+        },
+        {
+          "id": "doi:10.24432/C56C76",
+          "type": "dataset",
+          "url": "https://doi.org/10.24432/C56C76",
+          "version": "UCI Iris",
+          "location": "iris.data 第 51–150 行，四列特征与类别。"
+        }
+      ],
+      "experiments": [
+        "control-schuld-iris"
+      ],
+      "implementation_summary": "表 I 两次分类正确，表 II 未映射的三个 Iris 任务吻合。同心圆错误率大幅下降，但 Iris 第 2、3 类未得到原文所称的零误判。",
+      "document_ids": [
+        "schuld-iris-comparison",
+        "schuld-interference-comparison"
+      ],
+      "reproduction_validation": {
+        "paper_version": "arXiv:1703.10793v2，EPL 119, 60002 (2017)。以 arXiv v2 对照。",
+        "data_split": "Iris 第 2、3 类各 50 个样本，80 个训练、20 个测试。普通随机与分层随机各 1,000 次，同一方案共用划分。",
+        "protocol": "按类别累加辅助位为零的联合概率，比较未映射、先映射和复制编码态。无梯度训练或选模。所有划分均计分。",
+        "reported_metrics": "表 I 两次均判类别 0。表 II 的 Iris 第 2、3 类错误率、方差、接受概率由 0.07、0.003、0.50 变为 0、0、0.50。同心圆错误率从 0.62 降至 0。",
+        "observed_metrics": "表 I 两次均判为 0。简单的两组 Iris 分类均全对。同心圆错误率从 0.61220 降至 0.00125。1,000 次普通随机划分，先映射使错误率从 7.140% 升到 9.035%。换成两份编码态为 58.210%。先映射且在全体上拟合标准化参数时，期望错误率至少为 6.177%。先映射的方差为 0.004399，接受概率为 0.498277。",
+        "remaining_differences": "作者代码只覆盖表 I。表 II 的映射顺序、标准化范围、具体划分未经确认。同心圆坐标取自图 4。困难物种未改善。表 I 的六项理论值按三位小数对上五项。式（1）按字面与干涉投票在类别不平衡时可有不同结果。",
+        "core_conclusions": [
+          {
+            "claim": "表 I 的两个输入在干涉后均判为类别 0。",
+            "runs": [
+              "control-schuld-iris"
+            ],
+            "consistent": true
+          },
+          {
+            "claim": "未映射的三个 Iris 任务分别达到约 100%、100% 和 93% 准确率。",
+            "runs": [
+              "control-schuld-iris"
+            ],
+            "consistent": true
+          },
+          {
+            "claim": "两份编码态能使 Iris 第 2、3 类从约 93% 准确率升至 100%。",
+            "runs": [
+              "control-schuld-iris"
+            ],
+            "consistent": false
+          },
+          {
+            "claim": "二阶映射能明显降低同心圆的分类错误率。",
+            "runs": [
+              "control-schuld-iris"
+            ],
+            "consistent": true
+          },
+          {
+            "claim": "同心圆在普通随机划分中也得到零次误判。",
+            "runs": [
+              "control-schuld-iris"
+            ],
+            "consistent": false
+          }
+        ]
+      }
     }
   ]
 }

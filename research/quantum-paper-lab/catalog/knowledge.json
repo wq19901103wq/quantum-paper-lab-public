@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-22T17:40:16Z",
+  "updated_at": "2026-12-22T20:17:31Z",
   "path_base": ".",
   "scope": "文档、主题、来源和数据语义的导航；论文状态与结果仍从原目录读取。",
   "catalogs": {
@@ -9886,6 +9886,17 @@
         "compilation",
         "reproduction-methods"
       ]
+    },
+    {
+      "id": "schuld-iris-comparison",
+      "path": "directions/control/SCHULD_IRIS_COMPARISON.md",
+      "title": "Schuld 等的量子干涉分类器与 Iris 二阶映射",
+      "category": "implementation",
+      "summary": "表 II 对同一批 Iris 第 2、3 类样本比较未映射、先映射和复制编码态的分类结果，另算随机划分下的期望错误率下界。",
+      "topic_ids": [
+        "quantum-machine-learning",
+        "reproduction-methods"
+      ]
     }
   ],
   "search_goal_groups": [
@@ -12467,6 +12478,25 @@
             "section": "从原始评分重算图 3 和图 4",
             "run_id": "control-nv-sensing-benchmarks"
           }
+        },
+        {
+          "catalog": "papers",
+          "id": "arxiv:1703.10793",
+          "reason": "用干涉后的条件概率分类，比较 Iris 和同心圆在二阶特征映射前后的错误率。",
+          "task_ids": [
+            "quantum-machine-learning"
+          ],
+          "document_ids": [
+            "schuld-iris-comparison",
+            "schuld-interference-comparison"
+          ],
+          "answer": {
+            "question": "量子干涉分类器的二阶映射能把 Iris 第 2、3 类的错误率降到零吗？",
+            "page": 5,
+            "document_id": "schuld-iris-comparison",
+            "section": "二阶映射改变了哪些预测",
+            "run_id": "control-schuld-iris"
+          }
         }
       ]
     },
@@ -13023,7 +13053,8 @@
         "fujii-virtual-gain-comparison",
         "fujii-random-narma-comparison",
         "fujii-mg-comparison",
-        "fujii-phase-comparison"
+        "fujii-phase-comparison",
+        "schuld-iris-comparison"
       ],
       "relations": [
         {
@@ -13137,6 +13168,14 @@
           "reason": "在图 4c 对照六组延迟 15 步的相图，分别检查模型输出多出的区域和未覆盖的目标区域。",
           "document_ids": [
             "fujii-phase-comparison"
+          ]
+        },
+        {
+          "catalog": "runs",
+          "id": "control-schuld-iris",
+          "reason": "表 II 对同一批 Iris 第 2、3 类样本比较未映射、先映射和复制编码态的分类结果，另算随机划分下的期望错误率下界。",
+          "document_ids": [
+            "schuld-iris-comparison"
           ]
         }
       ]
@@ -17992,7 +18031,8 @@
         "sivak-speed-order-comparison",
         "fujii-phase-comparison",
         "ensemble-holdout-comparison",
-        "rlions-deadline-comparison"
+        "rlions-deadline-comparison",
+        "schuld-iris-comparison"
       ],
       "relations": [
         {
@@ -20676,6 +20716,14 @@
           "reason": "回放表 II 的启发式和 SAT 动作，按同一批次顺序比较 0.1 秒、同题启发式用时和图 4 的一秒下限。",
           "document_ids": [
             "rlions-deadline-comparison"
+          ]
+        },
+        {
+          "catalog": "runs",
+          "id": "control-schuld-iris",
+          "reason": "表 II 对同一批 Iris 第 2、3 类样本比较未映射、先映射和复制编码态的分类结果，另算随机划分下的期望错误率下界。",
+          "document_ids": [
+            "schuld-iris-comparison"
           ]
         }
       ]
@@ -38913,7 +38961,8 @@
       "read_scope": "分类几率推导、表 I、表 II、图 3、4、6 与附录 B 的门角说明。",
       "reading_date": "2026-12-11",
       "document_ids": [
-        "schuld-interference-comparison"
+        "schuld-interference-comparison",
+        "schuld-iris-comparison"
       ],
       "workspace_cache_path": "references/ai-quantum/fulltext/1703.10793v2.pdf"
     },
@@ -38927,7 +38976,8 @@
         "arxiv:1703.10793"
       ],
       "document_ids": [
-        "schuld-interference-comparison"
+        "schuld-interference-comparison",
+        "schuld-iris-comparison"
       ],
       "read_scope": "old_qasm_files 的两个原始输入，与表 I 对照。",
       "workspace_cache_path": null

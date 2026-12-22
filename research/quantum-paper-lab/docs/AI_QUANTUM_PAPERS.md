@@ -1,6 +1,6 @@
 # AI × 量子计算逐篇书目
 
-本专题共 133 篇。其中 102 篇直接研究 AI 与量子计算的交叉问题，包括 93 篇用 AI 研究量子问题、9 篇研究量子机器学习。其余 31 篇提供传统算法、实验平台或相邻研究的参照。本专题中有 38 篇进入[实现登记表](../PAPERS.md)，可查代码和运行进展。
+本专题共 134 篇。其中 103 篇直接研究 AI 与量子计算的交叉问题，包括 93 篇用 AI 研究量子问题、10 篇研究量子机器学习。其余 31 篇提供传统算法、实验平台或相邻研究的参照。本专题中有 39 篇进入[实现登记表](../PAPERS.md)，可查代码和运行进展。
 
 按研究任务浏览，每篇列出方法、原文和阅读范围。有本地解读或实现对照时，可从条目直接打开。
 
@@ -183,6 +183,7 @@ flowchart TD
 | Kingston 重校准一周后的新链上，FiLM 和匹配各错多少？ | [Kingston 换了比特链和校准后还准吗？](../docs/QEC_CHIP_TRANSFER.md#kingston-换了比特链和校准后还准吗) · [原文图表](https://harvest.aps.org/v2/journals/articles/10.1103/ftdh-t3yg/fulltext#page=15) |  |
 | QAdapt 在 Willow 十轮实测中，哪个码距的改善区间包含零？ | [只用仿真训练，直接解 Willow 会怎样？](../docs/QEC_CHIP_TRANSFER.md#只用仿真训练直接解-willow-会怎样) · [原文图表](https://arxiv.org/pdf/2607.28422v3#page=14) |  |
 | NV 色心 Ramsey 校准偏差和 pODMR 误报怎样重算？ | [从原始评分重算图 3 和图 4](../directions/control/NV_SENSING_COMPARISON.md#从原始评分重算图-3-和图-4) · [原文](https://arxiv.org/abs/2607.25145) | [NV 量子传感智能体的 Ramsey 与 pODMR 基准离线重算](../directions/control/results/nv-sensing-20261210/metrics.json) · [脚本](../directions/control/scripts/analyze_nv_sensing.py) · [运行记录](../directions/control/results/nv-sensing-20261210/run.json) |
+| 量子干涉分类器的二阶映射能把 Iris 第 2、3 类的错误率降到零吗？ | [二阶映射改变了哪些预测](../directions/control/SCHULD_IRIS_COMPARISON.md#二阶映射改变了哪些预测) · [原文图表](https://arxiv.org/pdf/1703.10793v2#page=5) | [Schuld 等的量子干涉分类器与 Iris 二阶映射](../directions/control/results/schuld-iris-20261223/metrics.json) · [脚本](../directions/control/scripts/schuld_iris.py) · [运行记录](../directions/control/results/schuld-iris-20261223/run.json) |
 | 魔态蒸馏能容忍多大的输入错误？ | [定量对照](../directions/qec/BRAVYI_KITAEV_COMPARISON.md#定量对照) · [原文图表](https://arxiv.org/pdf/quant-ph/0403025v2#page=3) | [Bravyi 与 Kitaev 图 2、图 3 的魔态蒸馏](../directions/qec/results/bravyi-kitaev-20261213/metrics.json) · [脚本](../directions/qec/scripts/bravyi_kitaev_compare.py) |
 | Snowflake 逐轮解码的 timestep 能换算成硬件延迟吗？ | [5. 运行成本与前置开销](../directions/qec/SNOWFLAKE_COMPARISON.md#5-运行成本与前置开销) · [原文](https://arxiv.org/html/2406.01701v3) | [Snowflake 逐轮解码与 FM(UF) 小网格对照](../directions/qec/results/snowflake-stream-20261101/metrics.json) · [脚本](../directions/qec/scripts/snowflake_stream.py) · [运行记录](../directions/qec/results/snowflake-stream-20261101/run.json) |
 
@@ -212,7 +213,7 @@ flowchart TD
 | [Neural Decoding of Logical Clifford Circuits with Transversal Gates](https://arxiv.org/abs/2611.31607) | [〔10〕](https://arxiv.org/pdf/2611.31607v1#page=28) [J. Pablo Bonilla Ataides](https://arxiv.org/pdf/2509.11370v1) |
 | [QAdapt: Noise-Adaptive Neural Pre-Decoding for Surface-Code Quantum Error Correction](https://arxiv.org/abs/2607.28422v3) | [〔10〕](https://arxiv.org/html/2607.28422v3#bib.bib10) [Quantum error correction below the surface code threshold](https://pmc.ncbi.nlm.nih.gov/articles/PMC11864966/) |
 
-## AI × 量子计算论文（102 篇）
+## AI × 量子计算论文（103 篇）
 
 ### 神经解码
 
@@ -535,6 +536,9 @@ flowchart TD
 
 - [Digital–analog quantum learning on Rydberg atom arrays](https://doi.org/10.1088/2058-9565/ad9177)。Lu 等模拟里德堡阵列，把局域数字门与全局模拟演化结合，用于手写数字分类和量子相边界识别。
   材料范围：图 2 画出数模混合电路。图 4、5 给出八比特手写数字分类流程，以及各电路深度和演化时间下的无噪训练、无噪测试与有噪测试准确率。作者报告在演化时间约 0.25 微秒的最优区域，加入所建模的噪声后，测试准确率与无噪结果相差约一个百分点以内 · `arxiv:2401.02940` · 引用出处：[《Digital-analog quantum genetic algorithm using Rydberg-atom arrays》arXiv:2407.09308v1 参考文献 〔15〕](https://arxiv.org/pdf/2407.09308v1#page=12) · 相关任务：里德堡控制
+
+- [Implementing a distance-based classifier with a quantum interference circuit](https://doi.org/10.1209/0295-5075/119/60002)。用干涉后的条件概率分类，比较 Iris 和同心圆在二阶特征映射前后的错误率。
+  材料范围：正文摘录 · `arxiv:1703.10793` · [实现登记](../directions/control/PAPERS.md#implementing-a-distance-based-classifier-with-a-quantum-interference-circuit) · [Schuld 等的量子干涉分类器与 Iris 二阶映射](../directions/control/SCHULD_IRIS_COMPARISON.md) · [Schuld 等人的量子干涉分类器仿真](comparisons/quantum-interference-classifier/README.md)
 
 ### 中性原子解码
 

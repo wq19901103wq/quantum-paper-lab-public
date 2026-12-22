@@ -1,17 +1,17 @@
 # 论文仿真累计进度
 
-截至 2026-12-23 01:40（北京时间），五个方向共登记 **119 篇**，按论文去重，**93 篇已有仿真成果**。**累计完整复现 23 篇，部分复现 70 篇**。正在运行 0 篇，缺少条件 24 篇，另列背景或综述 2 篇。
+截至 2026-12-23 04:17（北京时间），五个方向共登记 **120 篇**，按论文去重，**94 篇已有仿真成果**。**累计完整复现 23 篇，部分复现 71 篇**。正在运行 0 篇，缺少条件 24 篇，另列背景或综述 2 篇。
 
 | 方向 | 完整复现 | 部分复现 | 正在运行 | 缺少条件 | 背景或综述 | 登记合计 |
 |---|---:|---:|---:|---:|---:|---:|
 | [纠错与神经解码](../directions/qec/PAPERS.md) | 9 | 18 | 0 | 3 | 1 | 31 |
-| [控制与优化](../directions/control/PAPERS.md) | 14 | 47 | 0 | 8 | 0 | 69 |
+| [控制与优化](../directions/control/PAPERS.md) | 14 | 48 | 0 | 8 | 0 | 70 |
 | [原子重排](../directions/rearrangement/PAPERS.md) | 0 | 2 | 0 | 8 | 0 | 10 |
 | [成像与读出](../directions/imaging-readout/PAPERS.md) | 0 | 2 | 0 | 4 | 1 | 7 |
 | [编译](../directions/compilation/PAPERS.md) | 0 | 1 | 0 | 1 | 0 | 2 |
-| **总计** | **23** | **70** | **0** | **24** | **2** | **119** |
+| **总计** | **23** | **71** | **0** | **24** | **2** | **120** |
 
-按[稳定 ID](../catalog/papers.json)和[复现分类](AGENT_GUIDE.md#论文复现进度分类)每篇只列一次。有历史运行的 114 篇共 [**835 条记录**](../catalog/runs.json)，包括基线、诊断和离线重算。缺少条件的 24 篇中，21 篇有过运行，3 篇还没有运行记录。
+按[稳定 ID](../catalog/papers.json)和[复现分类](AGENT_GUIDE.md#论文复现进度分类)每篇只列一次。有历史运行的 115 篇共 [**836 条记录**](../catalog/runs.json)，包括基线、诊断和离线重算。缺少条件的 24 篇中，21 篇有过运行，3 篇还没有运行记录。
 
 [本次变更](#本次变更) · [按偏差找案例](REPRODUCTION_DIAGNOSIS.md#复算后怎样修订结论) · [12 月 17 日批次明细](REPRODUCTION_20261217.md)
 
@@ -43,7 +43,7 @@
 | [Peters 等，单原子冷却](../directions/control/PETERS_V1_COMPARISON.md) | 完整复现（仅初版仿真）。图 4 仿真网络在 30/30 个共同点冷却更快，38/38 个共同点能量更低。表 I 三组综合排名一致。原数值标准下，冷却时间通过 69/100，表 I 通过 4/36，图 7 首达九成奖励晚 500 回合。[原仿真 2a5e8271](https://github.com/wq19901103wq/quantum-paper-lab-public/commit/2a5e8271d4cce9ecae4a6730a4933c0aa73bbe30) · [修订版](../directions/control/PETERS_BLOCKS_COMPARISON.md) · [结果](../directions/control/results/peters-v1-20261220/metrics.json) · [复跑](../directions/control/results/peters-v1-20261220/protocol.md) |
 | [Sanders 等，微波 SNAP 控制](../directions/control/SNAP_STUDENT_COMPARISON.md) | 完整复现（仅初版仿真）。**含推断设置，作者未确认。** 由参数量推断门控宽度和表 3 学生对应关系。五专家平均不保真度 0.000462，表 2 为 0.000694。蒸馏在 514 参数时更差，在 1,608、4,308 参数时更好。4–8 位逐档下降，首轮 7/8 档符合分界，4 位合计 4/5 次低于 0.01。最大误差仍超差。 |
 
-## 部分复现（70 篇）
+## 部分复现（71 篇）
 
 | 论文与来源 | 已有结果与剩余问题 |
 |---|---|
@@ -88,6 +88,7 @@
 | [Schier 等，离子搬运](../directions/compilation/RLIONS_QV_COMPARISON.md#50-比特的限时实测) | [表 II 同题限时](../directions/compilation/RLIONS_DEADLINE_COMPARISON.md)下，6 比特 1,839/5,000 次按时且更短，加一秒下限后为 5,000/5,000。图 4–6 的 84 个均值和表 III 的 5 个上限吻合。50 比特的 100 题上，本地学习组和固定组都按时完成，分别比原文启发式少 13.226% 和 11.875%。作者 RLIonS 最终方案少 36.286%，逐题截止时的结果仍未知。[逐题结果](../directions/compilation/results/rlions-50-20261221/comparison.csv) · [复跑](../directions/compilation/results/rlions-50-20261221/protocol.md) |
 | [Sivak 等，强化学习纠错](../directions/qec/SIVAK_TRANSFER_COMPARISON.md) | 图 S8 中档的累计收益和曲线误差达标。图 5c 的规模效应与训练条件仍有差异。 [早期](https://zenodo.org/records/17566522)和[新版](https://zenodo.org/records/18896801)的公开归档以 Willow 实测数据为主。从两版压缩包的文件目录未找到图 5c 大码距的完整训练配置。 [图 5c 三档学习速度](../directions/qec/SIVAK_SENSITIVITY_COMPARISON.md)中，12 组新训练均未达到速度要求。先导组每门 1、10 个参数时分别比原图红线低 29.85%、29.75%，沿用的 30 参数组低 1.28%。 [原始设置核对](../directions/qec/SIVAK_FIG5C_SETTINGS.md)显示，40 和 50 个候选分别见于处理器实验和图 5a，图 5c 的实际批量仍未知。 [逐距重算](../directions/qec/SIVAK_SPEED_ORDER_COMPARISON.md)发现排序随训练设置反转。 |
 | [Kuzmanović 等，失谐鲁棒门](../directions/control/ROBUST_QUTRIT_COMPARISON.md) | 续训后零失谐转移率 94.19%，六段达标点均不含零。原报 45.4 MHz 已撤回。图 5 训练区 748 个数值均在原图笔画内，图 6 不保真度 59/179 点吻合。[修正结果](../directions/control/results/robust-qutrit-20261216/reviewed.json) |
+| [Schuld 等，量子干涉分类器](../directions/control/SCHULD_IRIS_COMPARISON.md) | 表 I 两条电路类别正确。表 II 两组简单 Iris 全对，同心圆误判显著减少。第 2、3 类先映射后多错 379/20,000 次，未复现零误判。作者的映射顺序和划分未确认。 |
 | [Fujii 与 Nakajima，量子储备池](../directions/control/FUJII_RESERVOIR_COMPARISON.md) | [图 4c 的相图](../directions/control/FUJII_PHASE_COMPARISON.md)中，两条无需投影的输出都未达到原图的覆盖程度。 [核心结论复核](AI_REVIEW_20261221.md)　表 I 五项随虚拟节点增多而改善。表 II 六组末 200 步误差都高于前 200 步。 [表 II 自主预测](../directions/control/FUJII_MG_COMPARISON.md)六组均超差，四组有输入越界。图 5 左栏三条曲线达标。图 8 短时记忆整线通过 29/48，正文奇偶校验整线未通过。 [图 8 误差棒](../directions/control/FUJII_SPREAD_COMPARISON.md)有 548 个可读点，其中 534 个仿真标准差比原图大。即使 28 个缺失点全部吻合，仍有 55/96 条均值曲线超出误差上限。原文没有给标准差容差。 <br> [图 8 误差棒的两种读法](../directions/control/FUJII_ERROR_BARS_COMPARISON.md)显示，按标准差读图，短时记忆通过 29/48 条，奇偶校验为 0/48。假设图中为标准误，分别为 37/48 和 0/48。沿用原 20 系统样本。另一个读法只作诊断，未改变均值及整线均方根误差。 <br> [图 5、8 共用五自旋实例](../directions/control/FUJII_SHARED_SETTINGS_COMPARISON.md)。 <br> [原表 I 的五项线性回归基线和信号起点](../directions/control/FUJII_NARMA_LR_COMPARISON.md)　Fujii 表 I 线性基线从 0 或 1 起算，一步预测均通过 4/5，同步均为 0/5。N5 原值 0.003，从 1 起算得 0.00294178，差 −0.00005822，从 0 起算差 −0.00006202。 <br> [图 8 中虚拟节点数对两种容量的影响](../directions/control/FUJII_VIRTUAL_GAIN_COMPARISON.md)　图 8 的短时记忆增益在 48 组中原图平均 3.35636、本地 4.52059，差 +1.16423。奇偶校验 27 个完整组原图平均 3.43565、本地 2.95272，差 −0.48293。 <br> [图 12 五自旋随机输入的五个 NARMA 任务](../directions/control/FUJII_RANDOM_NARMA_COMPARISON.md)　量子系统 178/240 点符合，线性回归 0/5、回声网络 2/18。NARMA5 在 τΔ=128、V=50 时，原图 0.00011096，本次 0.00010179，差 −0.00000917。 |
 | [Braunstein 与 Kimble，连续变量传态](../directions/control/BRAUNSTEIN_KIMBLE_COMPARISON.md) | [网格和光子数对照](../directions/control/BK_MESH_COMPARISON.md)。式 (12) 两项保真度 0.628458、0.248745 均符合。图 2a 推断每轴 60 格，按整列比较，输入、量子输出各有 1、974 个距离超过 12 像素。图 2b 中心约 −0.270，原条件为 −0.220533，差 +0.049467。原图谷底在第 892 行，放宽投影后的行号上界为 857.54。含推断设置，作者未确认。仅改显示可解释图 2b 的轮廓，不能当作归一化分布。未取得作者数组、绘图代码或显示约定。 [复跑](../directions/control/results/bk-mesh-20261219/run.json) <br> [位移核重算](../directions/control/BK_KERNEL_COMPARISON.md)中，图 2b 的归一化中心高 0.04947。改用等向坐标换元，中心接近原图，仍有 804 个双向距离超出 12 像素。 |
 | [Cirac 等，腔间态传输](../directions/control/CIRAC_TRANSFER_COMPARISON.md) | 补偿后接收振幅与 1 的差约 2.22×10⁻¹⁶。图 2 三条布居曲线未达标。 补充对照见[Cirac 等的腔间传输](../directions/control/CIRAC_PULSES_COMPARISON.md)。首谷的横纵坐标量化与插值合计至多 0.000459，无法解释 0.01029 的偏差。图 3 重跑通过 3/150 点。 |
@@ -160,6 +161,12 @@
 | [可重构原子阵列逻辑处理器](https://www.nature.com/articles/s41586-023-06927-3) | 2023 年实验架构背景，未确定独立仿真目标。与扩展图 8a 的论文分别登记。 |
 
 ## 本次变更
+
+[Schuld 等的量子干涉分类器](../directions/control/SCHULD_IRIS_COMPARISON.md)补登记为部分复现。Iris 第 2、3 类按相同划分比较，二阶映射使错误率从 7.140% 升至 9.035%，原文为 7% 降至零。只用训练集拟合标准化参数，错误率仍从 7.250% 升至 8.915%。
+
+补入已有成果 1 篇，新增 1 条仿真记录。原表 I 和表 II 已在旧版完成对照，重跑未重复计数。新增整篇达标、首次取得部分成果、已达标论文新增图表和公开实验数据重算均为 0。[零错误的判断](REPRODUCTION_DIAGNOSIS.md#零错误和显示为零)
+
+## 12 月 23 日 01:40 的 Schier 逐题限时对照
 
 [Schier 等的离子搬运](../directions/compilation/RLIONS_DEADLINE_COMPARISON.md)仍为部分复现。表 II 的 100 道 6 比特电路中，有 60 道连最快的搜索批次也赶不上同题启发式。给每题至少 1 秒后，5,000 次重排都能按时交出更短方案。50 比特的限时降幅仍未知。新增 1 项基线动作回放与限时对照。新增完整复现、首次部分复现、完整复现论文新增图表及公开实验数据重算均为 0。[限时比较经验](REPRODUCTION_DIAGNOSIS.md#编译时间相同是指平均值还是每道题)
 

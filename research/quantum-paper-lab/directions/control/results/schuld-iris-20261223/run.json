@@ -1,0 +1,143 @@
+{
+  "experiment": {
+    "id": "control-schuld-iris",
+    "direction": "control",
+    "environment": ".venv",
+    "script": "scripts/schuld_iris.py",
+    "scope": "表 II 对同一批 Iris 第 2、3 类样本比较未映射、先映射和复制编码态的分类结果，另算随机划分下的期望错误率下界。"
+  },
+  "date": "2026-12-23",
+  "status": "passed",
+  "status_scope": "execution",
+  "exit_code": 0,
+  "paper_id": "arxiv:1703.10793",
+  "paper_reproduced": false,
+  "scope": "表 II 对同一批 Iris 第 2、3 类样本比较未映射、先映射和复制编码态的分类结果，另算随机划分下的期望错误率下界。",
+  "result": "1,000 次普通随机划分，先映射使错误率从 7.140% 升到 9.035%。换成两份编码态为 58.210%。先映射且在全体上拟合标准化参数时，期望错误率至少为 6.177%。",
+  "limitations": "作者代码只覆盖表 I。表 II 的映射顺序、标准化范围、具体划分未经确认。同心圆坐标取自图 4。",
+  "command": [
+    ".venv/bin/python",
+    "-B",
+    "scripts/schuld_iris.py",
+    "--output",
+    "<out>/metrics.json"
+  ],
+  "plot": [
+    ".venv/bin/python",
+    "-B",
+    "scripts/schuld_iris_plot.py",
+    "<out>"
+  ],
+  "source": {
+    "journal": "https://doi.org/10.1209/0295-5075/119/60002",
+    "preprint": "https://arxiv.org/pdf/1703.10793v2",
+    "preprint_pdf_sha256": "2823bf261c4df2d6389afd53925e14289caf4b260e0e842b2a36acb164292497",
+    "figure_source": "https://arxiv.org/src/1703.10793v2",
+    "figure4_sha256": "904c112cd9c8d65903de765aae962a47d25c1bda866924f35f79cc911bbc48cf",
+    "iris": "https://archive.ics.uci.edu/static/public/53/iris.zip",
+    "iris_zip_sha256": "d11fe30213d36434a0879aab7cb00ce3c812eb7ba2495874438abff7b7b762e9",
+    "extract": "iris.data rows 51-150, one-based, add header and row number",
+    "code": "https://github.com/markf94/earliest_qml_implementation_on_qpu/tree/ccc5ed1da1106ec70e416e8acac7a13c4c5e1dea",
+    "qasm_sha256": {
+      "x0_class0_classification.qasm": "f1068a38e92c1bfbf0a0bc3b1e105745024201f36adf03c1fe717ab7ef1bc20e",
+      "x1_class0_classification.qasm": "db29c9a5b0aa78b7f2a0d65f0da3fc129a202be2896ba9e70399aff7942f543d"
+    }
+  },
+  "config": {
+    "classes": [
+      2,
+      3
+    ],
+    "features": 4,
+    "train": 80,
+    "test": 20,
+    "seed": 20261223,
+    "repetitions": 1000,
+    "schemes": [
+      "random",
+      "balanced"
+    ],
+    "scaling": [
+      "all",
+      "train"
+    ],
+    "modes": [
+      "linear",
+      "map_first",
+      "copy_state"
+    ],
+    "primary": [
+      "random",
+      "all",
+      "map_first"
+    ],
+    "decision": "argmax class joint Born probabilities, ancilla zero",
+    "training_updates": 0,
+    "selection": "all splits",
+    "fixed_feature_bounds_only": true,
+    "tolerance_order": [
+      "error",
+      "variance",
+      "p_acc"
+    ],
+    "absolute_tolerance": [
+      0.005,
+      0.0005,
+      0.005
+    ],
+    "text_error_target": 0
+  },
+  "versions": {
+    "python": "3.11.15",
+    "numpy": "1.26.4",
+    "matplotlib": "3.7.2"
+  },
+  "replay": {
+    "previous_local_commit": "e789e799",
+    "previous_public_commit": "8932d268",
+    "directory": "../../docs/comparisons/quantum-interference-classifier/",
+    "python": "3.12.13",
+    "numpy": "2.2.6",
+    "qiskit": "2.3.1",
+    "pypdf": "6.5.0",
+    "seed": 170310793,
+    "shots_per_circuit": 8192,
+    "commands": [
+      [
+        "python",
+        "-B",
+        "simulate.py",
+        "<author>/old_qasm_files",
+        "<iris.zip>",
+        "<fig4.pdf>",
+        "<out>/results.json"
+      ],
+      [
+        "python",
+        "-B",
+        "compare_iris_rules.py",
+        "<iris.zip>",
+        "<out>/iris_rules.json"
+      ]
+    ],
+    "matches_original_bytes": true
+  },
+  "script_sha256": {
+    "scripts/schuld_iris.py": "84d812006670c14bee120125918e35b36723d27b5717ce57c2a4fbc5f40a7940",
+    "scripts/schuld_iris_plot.py": "dd5d2db6ecd0e9d919fd1c9f6173621b282df157458922476d36a8fbeb282f3d",
+    "../../docs/comparisons/quantum-interference-classifier/simulate.py": "82868a1f38507ea9314b5f34416d959beef03aaaaed9e58379345cc9f6ff81f9",
+    "../../docs/comparisons/quantum-interference-classifier/compare_iris_rules.py": "e1aa06c34f3124051bc46685c0a21b8389c967b9e51d3e52670006ac1ec2bd76"
+  },
+  "input_sha256": {
+    "results/schuld-iris-20261223/protocol.md": "4ee4c60fd73bab83ec0b2d4fee0ba1302e04ea7bc826f3fbee0feb845811ac15",
+    "results/schuld-iris-20261223/iris23.csv": "3636c70f5c04c5c60d467d8a1436b364c93f751830d8092a15c5f721fdc19ad9",
+    "../../docs/comparisons/quantum-interference-classifier/results.json": "921b73aff6262dc3194cac2a34afca3abdfa037f16cae79f40f723c8522bf4f8",
+    "../../docs/comparisons/quantum-interference-classifier/iris_rules.json": "496efef2ddc5ab89922954f7c4e930eb2e0a92043d6d0e1ae2a7e266c8799061"
+  },
+  "output_sha256": {
+    "metrics.json": "a5ca32b806e3fa041cd928ae49d3a69367731b4352ed39d6067661e46e3d45cd",
+    "splits.csv": "a0181b6b627791e567d8b0681168951aeabbd6c35b66058d6186f40696bf3f77",
+    "bounds.csv": "06d835a42ac7d6055cf265e50bc3b84d061188bda808a88f52da865013b61914",
+    "comparison.png": "96adc3c036e4da64ccc19f6f25ea5227b68b6bd816673dca7d528e2647955b24"
+  }
+}

@@ -1071,6 +1071,27 @@
    "license": "Apache-2.0",
    "status": "已使用 0610fa0 的 Stim 电路、噪声注入及漂移模型。策略与奖励另行实现。",
    "relationship": "independent_demo"
+  },
+  {
+   "id": "schuld-interference-qasm",
+   "name": "earliest_qml_implementation_on_qpu",
+   "repository": "markf94/earliest_qml_implementation_on_qpu",
+   "category": "control",
+   "scope": "author",
+   "languages": "OpenQASM, Python",
+   "license": "MIT",
+   "purpose": "对两个 Iris 输入实现量子干涉分类。",
+   "reason": "用两份原始 QASM 重跑表 I 的精确概率和各 8,192 次采样。表 II 独立计算理想干涉电路的 Born 概率。",
+   "start": "directions/control/SCHULD_IRIS_COMPARISON.md",
+   "limits": "作者代码只覆盖表 I。表 II 的映射顺序、标准化范围、具体划分未经确认。同心圆坐标取自图 4。",
+   "sourceUrl": "https://github.com/markf94/earliest_qml_implementation_on_qpu",
+   "docsUrl": "https://arxiv.org/pdf/1703.10793v2",
+   "exampleUrl": "https://github.com/markf94/earliest_qml_implementation_on_qpu/tree/ccc5ed1da1106ec70e416e8acac7a13c4c5e1dea/old_qasm_files",
+   "licenseUrl": "https://github.com/markf94/earliest_qml_implementation_on_qpu/blob/ccc5ed1da1106ec70e416e8acac7a13c4c5e1dea/LICENSE",
+   "status": "已在模拟器运行两条 QASM，补版本声明，门序列不变。",
+   "checkedAt": "2026-12-23",
+   "mirrorUrl": null,
+   "testedVersion": "ccc5ed1da1106ec70e416e8acac7a13c4c5e1dea"
   }
  ]
 }

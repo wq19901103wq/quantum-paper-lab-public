@@ -114,3 +114,9 @@
 磁光阱环境移植及单原子腔冷却的许可见 [RL coach for MOT](licenses/RL-coach-for-MOT-Apache-2.0.txt) 和 [Peters 等的腔冷却实现](licenses/Peters-MIT.txt)。
 
 [少激发关联态对照](results/jaworowski-laughlin/README.md)采用 Błażej Jaworowski 与 Darrick Chang 的[作者数据与代码 v1.1.0](https://doi.org/10.5281/zenodo.17209638)，按 [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) 使用。这里汇总逐点数值、比较差值并重绘驱动曲线。
+
+## 量子干涉分类器与 Iris
+
+[Schuld 等表 I、II](SCHULD_IRIS_COMPARISON.md)采用 [Mark Fingerhuth 的作者工程](https://github.com/markf94/earliest_qml_implementation_on_qpu/tree/ccc5ed1da1106ec70e416e8acac7a13c4c5e1dea)中的两条 QASM，MIT，© 2017 Mark Fingerhuth。通过外部 checkout 运行表 I，未复制上游代码。表 II 采用本地理想干涉计算，未取得作者的表 II 程序。
+
+[iris23.csv](results/schuld-iris-20261223/iris23.csv) 取自 R. A. Fisher, Iris (1936), UCI Machine Learning Repository，[DOI 10.24432/C56C76](https://doi.org/10.24432/C56C76)，按 [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) 提供。从[原压缩包](https://archive.ics.uci.edu/static/public/53/iris.zip)的 `iris.data` 仅选原表第 51–150 行，加列名和原表行号，保留原始四维数值、物种标签和顺序。

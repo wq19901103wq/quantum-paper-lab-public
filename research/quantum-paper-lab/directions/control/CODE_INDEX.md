@@ -13469,6 +13469,54 @@ Run the published pre-correction cavity simulator, arXiv:2606.30765v1.
 
 
 
+## [schuld_iris.py](scripts/schuld_iris.py)
+
+Schuld 等表 II 的配对干涉仿真与随机划分下的误判下界。
+
+### `iris()`
+
+读 UCI 原始第 51 至 150 行，前后两组分别为 versicolor 与 virginica。
+
+### `tensor(x)`
+
+保留全部有序交叉项，第二个寄存器的索引变化最快。
+
+### `encode(x, fit, mode)`
+
+只在指定样本上拟合逐列标准化参数，再将每个输入归一化。
+
+### `probabilities(v, train, test)`
+
+直接对 Hadamard 后辅助位为零的振幅求模方，逐类求和。
+
+### `forced(weights, labels, n_test)`
+
+固定测试构成，求样本入选测试时所有可行训练集中的最佳正确类优势。
+
+### `split_bounds(v, mode)`
+
+按实际构成概率汇总，排除任何含必错样本的零误判划分。
+
+### `splits(balanced)`
+
+每次划分供所有输入表示和拟合范围共用。
+
+### `summarize(bad, base, acceptance, mode)`
+
+按划分计算总体方差。区分平均误差的印刷容差和正文零错误。
+
+### `run(output)`
+
+输出逐次配对结果、各类构成的必错清单及汇总。
+
+## [schuld_iris_plot.py](scripts/schuld_iris_plot.py)
+
+Plot paired Iris error counts and the effect of sampling and scaling.
+
+### `plot(folder)`
+
+
+
 ## [simon_peres_horodecki_cv.py](scripts/simon_peres_horodecki_cv.py)
 
 Simon, PRL 84, 2726 (2000): Peres-Horodecki separability criterion for continuous variables.
