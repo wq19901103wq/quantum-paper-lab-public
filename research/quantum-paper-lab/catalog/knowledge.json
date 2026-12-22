@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-22T20:17:31Z",
+  "updated_at": "2026-12-22T20:38:10Z",
   "path_base": ".",
   "scope": "文档、主题、来源和数据语义的导航；论文状态与结果仍从原目录读取。",
   "catalogs": {
@@ -9897,6 +9897,18 @@
         "quantum-machine-learning",
         "reproduction-methods"
       ]
+    },
+    {
+      "id": "lahiri-tools-comparison",
+      "path": "directions/qec/LAHIRI_TOOLS_COMPARISON.md",
+      "title": "Lahiri 与 Marquardt 的工具搜索和容错电路",
+      "category": "implementation",
+      "summary": "图 3a 同代比较七次搜索，按式（3）区分容错代价与深度，再对照图 4 破纪录率和表 III 的电路仿真。",
+      "topic_ids": [
+        "noise-qec",
+        "compilation",
+        "reproduction-methods"
+      ]
     }
   ],
   "search_goal_groups": [
@@ -11596,7 +11608,10 @@
           "answer": {
             "question": "Lahiri 与 Marquardt 表 I 的 silent₁ 如何统计七比特制备中未报警的单故障？",
             "page": 6
-          }
+          },
+          "document_ids": [
+            "lahiri-tools-comparison"
+          ]
         },
         {
           "catalog": "sources",
@@ -14229,7 +14244,8 @@
         "dennis-topological-memory-comparison",
         "kitaev-majorana-wire-comparison",
         "graphqec-d7-endpoint-comparison",
-        "sivak-speed-order-comparison"
+        "sivak-speed-order-comparison",
+        "lahiri-tools-comparison"
       ],
       "relations": [
         {
@@ -15785,6 +15801,14 @@
           "document_ids": [
             "sivak-speed-order-comparison"
           ]
+        },
+        {
+          "catalog": "runs",
+          "id": "qec-lahiri-tools",
+          "reason": "图 3a 同代比较七次搜索，按式（3）区分容错代价与深度，再对照图 4 破纪录率和表 III 的电路仿真。",
+          "document_ids": [
+            "lahiri-tools-comparison"
+          ]
         }
       ]
     },
@@ -16691,7 +16715,8 @@
         "rlions-joint-comparison",
         "zen-fits-comparison",
         "zen-weights-comparison",
-        "rlions-deadline-comparison"
+        "rlions-deadline-comparison",
+        "lahiri-tools-comparison"
       ],
       "relations": [
         {
@@ -16850,6 +16875,14 @@
           "reason": "回放表 II 的启发式和 SAT 动作，按同一批次顺序比较 0.1 秒、同题启发式用时和图 4 的一秒下限。",
           "document_ids": [
             "rlions-deadline-comparison"
+          ]
+        },
+        {
+          "catalog": "runs",
+          "id": "qec-lahiri-tools",
+          "reason": "图 3a 同代比较七次搜索，按式（3）区分容错代价与深度，再对照图 4 破纪录率和表 III 的电路仿真。",
+          "document_ids": [
+            "lahiri-tools-comparison"
           ]
         }
       ]
@@ -18032,7 +18065,8 @@
         "fujii-phase-comparison",
         "ensemble-holdout-comparison",
         "rlions-deadline-comparison",
-        "schuld-iris-comparison"
+        "schuld-iris-comparison",
+        "lahiri-tools-comparison"
       ],
       "relations": [
         {
@@ -20724,6 +20758,14 @@
           "reason": "表 II 对同一批 Iris 第 2、3 类样本比较未映射、先映射和复制编码态的分类结果，另算随机划分下的期望错误率下界。",
           "document_ids": [
             "schuld-iris-comparison"
+          ]
+        },
+        {
+          "catalog": "runs",
+          "id": "qec-lahiri-tools",
+          "reason": "图 3a 同代比较七次搜索，按式（3）区分容错代价与深度，再对照图 4 破纪录率和表 III 的电路仿真。",
+          "document_ids": [
+            "lahiri-tools-comparison"
           ]
         }
       ]
@@ -37306,7 +37348,8 @@
         "lahiri-logical-comparison",
         "lahiri-standard-comparison",
         "lahiri-commutant-comparison",
-        "lahiri-normalizer-comparison"
+        "lahiri-normalizer-comparison",
+        "lahiri-tools-comparison"
       ],
       "version": "arXiv:2611.18504v2",
       "reading_level": "selected-sections",

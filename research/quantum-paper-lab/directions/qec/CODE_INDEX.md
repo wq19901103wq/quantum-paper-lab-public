@@ -12201,6 +12201,22 @@ Ignore interleavings on disjoint wires, preserving CX direction and local orderi
 
 
 
+## [lahiri_tools.py](scripts/lahiri_tools.py)
+
+复算 Lahiri v2 图 3a 的同代配对与图 4 的破纪录率，沿用表 III 的故障仿真。
+
+### `read_curves(path)`
+
+以工具开关、搜索编号和代数定位整条记录，缺值保留为 None。
+
+### `compare(a, b)`
+
+只按图上可见的四项依次判定。高优先级一旦分胜负就停止。
+
+### `analyze(output)`
+
+保存所有配对，另列双方三项全零时的深度差。
+
 ## [lahiri_zen_v2.py](scripts/lahiri_zen_v2.py)
 
 Rescore Zen's PRX Appendix M and S circuits under Lahiri v2 Table I.

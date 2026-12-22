@@ -1,0 +1,100 @@
+{
+  "experiment": {
+    "id": "qec-lahiri-tools",
+    "direction": "qec",
+    "environment": ".deps/loss-env",
+    "script": "scripts/lahiri_tools.py",
+    "scope": "图 3a 同代比较七次搜索，按式（3）区分容错代价与深度，再对照图 4 破纪录率和表 III 的电路仿真。"
+  },
+  "date": "2026-12-23",
+  "status": "passed",
+  "status_scope": "archived analysis",
+  "exit_code": 0,
+  "paper_id": "arxiv:2611.18504",
+  "paper_reproduced": false,
+  "scope": "图 3a 同代比较七次搜索，按式（3）区分容错代价与深度，再对照图 4 破纪录率和表 III 的电路仿真。",
+  "result": "图 3a 末代工具组在 12 个配对中均胜出。双方三项代价均为零的 9 对，工具组浅 4–18 层。全部 42 代有 328 对同为零，其中 3 对工具组更深。",
+  "limitations": "复用作者七次搜索的原图和本地故障仿真。没有重新调用模型，不能据此确认自主搜索的重复成功率。",
+  "command": [
+    ".deps/loss-env/bin/python",
+    "-B",
+    "scripts/lahiri_tools.py",
+    "--output",
+    "<out>/metrics.json"
+  ],
+  "source": {
+    "paper": "https://arxiv.org/pdf/2611.18504v2",
+    "pdf_sha256": "34962208931a2ebbb19dffdf721f6fa481af91072aebebbbb192ab97fbead417",
+    "pages": [
+      1,
+      4,
+      5,
+      6,
+      7,
+      8,
+      10,
+      11,
+      12,
+      18,
+      19,
+      20,
+      22
+    ],
+    "arxiv_sources": {
+      "https://arxiv.org/src/2611.18504v1": "379ad5af224902fa7e20f6fe60873a2ef20aedd8f3271a15f61d2371bb7b6cb1",
+      "https://arxiv.org/src/2611.18504v2": "2770aa1c1ffcd3522dc5bb774ef1ec04358800e0211d523dbd2299183554302a"
+    }
+  },
+  "config": {
+    "previous_local_commit": "e789e799",
+    "previous_public_commit": "8932d268",
+    "replayed_experiments": [
+      "qec-lahiri-surface",
+      "qec-lahiri-surface-sources",
+      "qec-lahiri-code-switch",
+      "qec-lahiri-rm-hadamard"
+    ],
+    "new_model_searches": 0,
+    "tools": 3,
+    "no_tools": 4,
+    "generations": 42,
+    "priority": [
+      "silent1",
+      "undecodable",
+      "forfeited",
+      "depth"
+    ],
+    "missing": "unknown if required",
+    "depth_only_when_both_zero": true,
+    "rate_tolerance_pp": 0.01,
+    "resource_tolerance": 0,
+    "cost_decimal_places": 2
+  },
+  "versions": {
+    "python": "3.12.13",
+    "stim": "1.16.0"
+  },
+  "script_sha256": {
+    "scripts/lahiri_tools.py": "921b06d2a117314e9553a457be7a0dd5f9ee939e5169042ba4ee6ccd83106e13",
+    "scripts/lahiri_search_figures.py": "0b56133a570917d0634f8ec6d7cdb90a3276436a95c37c63d0f84f3b20a2c242",
+    "scripts/lahiri_code_switch.py": "0532001bc9d688af944aa987a53d8f15d8f2c562013df2b4f36ae46ed5c0ec87",
+    "scripts/lahiri_rm_hadamard.py": "dc71ea0f5d7c6b3911831a656070e96e060731ffcab9cf588ad55d53eb16e20c",
+    "scripts/lahiri_surface.py": "b770292be7e0bff8e05992dcd598f587b0e57758058cf2d5059a4ad4182a9844",
+    "scripts/lahiri_surface_sources.py": "6061339658ac6e701cd095f516341fc4deddff34ec3f53f30f5c70bc529a6251",
+    "scripts/lahiri_gross.py": "f96e7ecc55d7ff8572261b273378fb8ce1b3321bc1f4cb5c57a709cbf8c4d045",
+    "scripts/lahiri_state_preparation.py": "a8b1814fd3c276212491ad99b54cd2b99400348da39afcb8686d5884cefdf448"
+  },
+  "input_sha256": {
+    "results/lahiri-tools-20261223/protocol.md": "4311ac35e025a4795373294d114bed8723334988557006e00463743e4b55d081",
+    "references/lahiri-search-v2/fig3a.csv": "ada6c2eaac1f28482559c728079c6a834609ea53178e3e17952d1b36b360ed95",
+    "references/lahiri-search-v2/fig4.csv": "cd0768de0c706f625f404d869d7d56e52d994982d3995f61476e6bbc2dfa0f78",
+    "results/lahiri-code-switch-20261211-r2/metrics.json": "50f2919fdec2685b1b8dd8b90b510d6bbef8be78e8928646203a2935f7600b5c",
+    "results/lahiri-rm-hadamard-20261213/metrics.json": "6e37e6c7fac3acb6ca1dada7d85d4b0debf3ae7ada4beee24770b6b026084582",
+    "results/lahiri-surface-20261213-r3/metrics.json": "1399bd84c712cba2150a132cd40c2c9167a5b716f4472fca80e50e51d8641c5f",
+    "results/lahiri-surface-sources-20261213/metrics.json": "d960d0a560aa4a7d2e4d094abd5d7139ce8078d5780533b7e51d85ac8dff6016"
+  },
+  "output_sha256": {
+    "metrics.json": "44d26ad0684086060a0abf7711c07219c148197d45a4bd57a8060690a8585159",
+    "pairs.csv": "b82c0f3f2d08345d715414e943e95639608deeed1268c13038df6d785a379fe0"
+  }
+}

@@ -429,7 +429,7 @@ flowchart TD
   材料范围：依据观察站保存的原论文摘要归类；全文、数据与实现情况需另查 · `arxiv:2611.02269`
 
 - [Agentic AI for Discovering Fault-Tolerant Quantum Circuits](https://arxiv.org/abs/2611.18504)。用智能体生成制备容错逻辑态的程序，并枚举故障。七比特逻辑零态的对照同时包括手工线路、强化学习线路和本文生成的线路。
-  材料范围：选读 v1 表 I–III、图 3–5、6a、式 (1)、(3) 和附录 B、D.4，以及 v2 表 I–III、图 2–8、式 (2)–(3) 和附录 B、D。按图 3a 和图 4 对齐搜索代数、选优顺序与模型分档，按图 7–8 核对笔记。用 Bravyi 等式 (16) 与表 7 定义 gross 码的独立逻辑基。表 I 的 CSS 计算基态只查 X 残差，五比特完美码查完整 Pauli。silent₁ 统计未报警且残差超重的单故障种类。表 II 的 Reed–Muller 逻辑 H 分别查 X、Z 分量，距离二立方码查零综合征的静默逻辑错误。表 III 双向转换查联合 Pauli 重量 · `arxiv:2611.18504` · [Lahiri 与 Marquardt 表 III 的双向纠错码转换](../directions/qec/LAHIRI_CODE_SWITCH_COMPARISON.md) · 相关任务：噪声与纠错
+  材料范围：选读 v1 表 I–III、图 3–5、6a、式 (1)、(3) 和附录 B、D.4，以及 v2 表 I–III、图 2–8、式 (2)–(3) 和附录 B、D。按图 3a 和图 4 对齐搜索代数、选优顺序与模型分档，按图 7–8 核对笔记。用 Bravyi 等式 (16) 与表 7 定义 gross 码的独立逻辑基。表 I 的 CSS 计算基态只查 X 残差，五比特完美码查完整 Pauli。silent₁ 统计未报警且残差超重的单故障种类。表 II 的 Reed–Muller 逻辑 H 分别查 X、Z 分量，距离二立方码查零综合征的静默逻辑错误。表 III 双向转换查联合 Pauli 重量 · `arxiv:2611.18504` · [Lahiri 与 Marquardt 表 III 的双向纠错码转换](../directions/qec/LAHIRI_CODE_SWITCH_COMPARISON.md) · [Lahiri 与 Marquardt 的工具搜索和容错电路](../directions/qec/LAHIRI_TOOLS_COMPARISON.md) · 相关任务：噪声与纠错
 
 - [CREST: A Hardware-Aware GNN-Based Framework for High-Fidelity and Robust Superconducting Quantum Compilation](https://arxiv.org/abs/2611.24886)。CREST 用图神经网络 GNN 结合校准数据，为电路选择超导处理器上的执行区域。
   材料范围：依据观察站保存的原论文摘要归类；全文、数据与实现情况需另查 · `arxiv:2611.24886`

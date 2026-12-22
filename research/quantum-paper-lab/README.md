@@ -6,6 +6,8 @@
 
 [五个实验方向的关系图](docs/RESEARCH_MAP.md) · [AI × 量子计算书目](docs/AI_QUANTUM_PAPERS.md) · [量子机器学习论文](docs/AI_QUANTUM_PAPERS.md#量子机器学习) · [Kimble 时间线与物理机制](docs/KIMBLE_VISUAL_GUIDE.md)
 
+[Lahiri 与 Marquardt 的容错电路](directions/qec/LAHIRI_TOOLS_COMPARISON.md)仍为部分复现。作者七次搜索的末代，三项容错代价都为零时，工具组电路浅 4–18 层。独立仿真确认其中一条 20 层电路通过 670 种单故障检查，未独立重跑智能体搜索。
+
 [Schuld 等的量子干涉分类器](directions/control/SCHULD_IRIS_COMPARISON.md)补登记为部分复现。Iris 第 2、3 类按相同划分比较，二阶映射使错误率从 7.140% 升至 9.035%，原文为 7% 降至零。只用训练集拟合标准化参数，错误率仍从 7.250% 升至 8.915%。
 
 [Schier 等的离子搬运](directions/compilation/RLIONS_DEADLINE_COMPARISON.md)仍为部分复现。表 II 的 100 道 6 比特电路中，有 60 道连最快的搜索批次也赶不上同题启发式。给每题至少 1 秒后，5,000 次重排都能按时交出更短方案。50 比特的限时降幅仍未知。
