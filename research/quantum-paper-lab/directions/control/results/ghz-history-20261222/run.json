@@ -1,0 +1,47 @@
+{
+  "status": "passed",
+  "exit_code": 0,
+  "paper_reproduced": false,
+  "scope": "对删去的读数做积分，只用后缀选择翻转，比较与完整历史的轨迹差。",
+  "paper_id": "doi:10.1088/0256-307x/43/11/110602",
+  "date": "2026-12-22",
+  "experiment": {
+    "id": "control-ghz-history",
+    "direction": "control",
+    "environment": ".deps/bk98",
+    "script": "scripts/ghz_history.py",
+    "scope": "对删去的读数做积分，只用后缀选择翻转，比较与完整历史的轨迹差。"
+  },
+  "command": [
+    ".deps/bk98/bin/python",
+    "-B",
+    "scripts/ghz_history.py",
+    "--output",
+    "<out>/metrics.json"
+  ],
+  "config": {
+    "seed": 2026121511,
+    "n": 20000,
+    "windows": [
+      1,
+      2,
+      4,
+      8
+    ],
+    "fixed_mask": 1,
+    "training": false
+  },
+  "versions": {
+    "python": "3.11.15"
+  },
+  "script_sha256": {
+    "scripts/ghz_history.py": "deebc899a15c1aaa61a709931ab5be624ca62eb01b22cc7797566551335b4321",
+    "scripts/ghz_feedback.py": "d4009ca9c684a5af236341ab0376d1b3927e8c432c88c2c331a1c66310a6abe5"
+  },
+  "input_sha256": {
+    "results/ghz-feedback-20261215/metrics.json": "98f618f7bda8d1de5055f3d934e81fac077cbc213a3397c76fe673f59a28f3f6"
+  },
+  "output_sha256": {
+    "metrics.json": "5ba9dc956ac5493269d8de21da7e3b6e6223e70facfb9de788c5655f63d6e9b1"
+  }
+}

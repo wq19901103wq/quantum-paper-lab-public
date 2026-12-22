@@ -16745,6 +16745,46 @@ Use the late counts at both shared epochs. Never duplicate a measurement.
 
 
 
+## [sivak_speed_order.py](scripts/sivak_speed_order.py)
+
+Compare Fig. 5c speed ordering by parameter count using archived points only.
+
+### `read_csv(path)`
+
+
+
+### `fit(rows)`
+
+
+
+### `truth(value)`
+
+
+
+### `paper_points(paper, axis, reference)`
+
+Clip using the original x and visibility, but take differences before filtering.
+
+### `calculate(points, paper, axis, reference=None)`
+
+Fit each distance and refit the pooled point cloud after leaving out a distance.
+
+### `calculate.selected(rows)`
+
+
+
+### `fixed_comparison(points, axis)`
+
+Separate sensitivity setting. Only P=1 and P=10 have matching runs.
+
+### `analyze(points_path=DEFAULT_POINTS, paper_path=DEFAULT_PAPER)`
+
+
+
+### `main()`
+
+
+
 ## [sivak_static.py](scripts/sivak_static.py)
 
 Sivak Fig. 5b,c. Static sparse policy training with finite Stim observations.

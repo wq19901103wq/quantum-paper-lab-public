@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-21T05:39:45Z",
+  "updated_at": "2026-12-22T03:02:35Z",
   "path_base": ".",
   "scope": "文档、主题、来源和数据语义的导航；论文状态与结果仍从原目录读取。",
   "catalogs": {
@@ -9808,6 +9808,51 @@
       "topic_ids": [
         "quantum-control"
       ]
+    },
+    {
+      "id": "ghz-history-comparison",
+      "path": "directions/control/GHZ_HISTORY_COMPARISON.md",
+      "title": "GHZ4 固定恢复策略的读数历史",
+      "category": "implementation",
+      "summary": "对删去的读数做积分，只用后缀选择翻转，比较与完整历史的轨迹差。",
+      "topic_ids": [
+        "quantum-control",
+        "measurement-feedback",
+        "reproduction-methods"
+      ]
+    },
+    {
+      "id": "ghz-policy-comparison",
+      "path": "directions/control/GHZ_POLICY_COMPARISON.md",
+      "title": "Nie 等图 3a 的循环 PPO 反馈对照",
+      "category": "implementation",
+      "summary": "对同一循环策略清空记忆、隐藏读数或交换整条动作，重算弱测量轨迹。",
+      "topic_ids": [
+        "quantum-control",
+        "measurement-feedback",
+        "reproduction-methods"
+      ]
+    },
+    {
+      "id": "ppo-policy-comparison",
+      "path": "directions/rearrangement/PPO_POLICY_COMPARISON.md",
+      "title": "50 位点 PPO 与均匀随机策略的搬运对照",
+      "category": "implementation",
+      "summary": "表 3 的 50 位点重排按原文动作规则及本地抽样分别计搬运、超时与配对差。",
+      "topic_ids": [
+        "rearrangement"
+      ]
+    },
+    {
+      "id": "sivak-speed-order-comparison",
+      "path": "directions/qec/SIVAK_SPEED_ORDER_COMPARISON.md",
+      "title": "Sivak 图 5c 的逐码距学习速度排序",
+      "category": "implementation",
+      "summary": "图 5c 的散点按两种横坐标重算速度并逐距拟合，比较两批参数设置。",
+      "topic_ids": [
+        "noise-qec",
+        "reproduction-methods"
+      ]
     }
   ],
   "search_goal_groups": [
@@ -11178,7 +11223,8 @@
             "rearrangement"
           ],
           "document_ids": [
-            "ppo-method-comparison"
+            "ppo-method-comparison",
+            "ppo-policy-comparison"
           ],
           "answer": {
             "question": "PPO 搬原子时，按最大概率选动作和按概率抽样，重排成功率差多少？",
@@ -11219,7 +11265,8 @@
             "sivak-matched-comparison",
             "sivak-endpoints-comparison",
             "sivak-dispersion-comparison",
-            "sivak-embedded-comparison"
+            "sivak-embedded-comparison",
+            "sivak-speed-order-comparison"
           ]
         },
         {
@@ -11301,7 +11348,9 @@
           ],
           "document_ids": [
             "measurement-feedback-ghz",
-            "measurement-feedback-comparison"
+            "measurement-feedback-comparison",
+            "ghz-history-comparison",
+            "ghz-policy-comparison"
           ],
           "answer": {
             "question": "测量反馈训练的 GHZ 保真度卡在 50%，怎么判断策略是不是只保住了初态？",
@@ -14098,7 +14147,8 @@
         "glancy-knill-gkp-comparison",
         "dennis-topological-memory-comparison",
         "kitaev-majorana-wire-comparison",
-        "graphqec-d7-endpoint-comparison"
+        "graphqec-d7-endpoint-comparison",
+        "sivak-speed-order-comparison"
       ],
       "relations": [
         {
@@ -15646,6 +15696,14 @@
           "catalog": "runs",
           "id": "qec-graphqec-d7-endpoint",
           "reason": "从码距 7 颜色码的发布权重推理计数重算图 S1 高噪声端点，与已有码距 7 网络单点、匹配基线和两版作者计数比较。"
+        },
+        {
+          "catalog": "runs",
+          "id": "qec-sivak-speed-order",
+          "reason": "图 5c 的散点按两种横坐标重算速度并逐距拟合，比较两批参数设置。",
+          "document_ids": [
+            "sivak-speed-order-comparison"
+          ]
         }
       ]
     },
@@ -15852,7 +15910,8 @@
         "atomflow-storage-comparison",
         "atomflow-table-bounds-comparison",
         "atomflow-table-steps-comparison",
-        "atommovr-paper-comparison"
+        "atommovr-paper-comparison",
+        "ppo-policy-comparison"
       ],
       "relations": [
         {
@@ -15863,7 +15922,10 @@
         {
           "catalog": "papers",
           "id": "arxiv:2401.04893",
-          "reason": "PPO 方法的原文条件。"
+          "reason": "PPO 方法的原文条件。",
+          "document_ids": [
+            "ppo-policy-comparison"
+          ]
         },
         {
           "catalog": "runs",
@@ -16259,6 +16321,14 @@
           "catalog": "runs",
           "id": "rearrangement-atommovr-paper",
           "reason": "复用图 4 和图 5 的 372,800 次评估，比较两种算法的等成功率分界与共同目标下的表现。"
+        },
+        {
+          "catalog": "runs",
+          "id": "rearrangement-ppo-policy",
+          "reason": "表 3 的 50 位点重排按原文动作规则及本地抽样分别计搬运、超时与配对差。",
+          "document_ids": [
+            "ppo-policy-comparison"
+          ]
         }
       ]
     },
@@ -16750,7 +16820,9 @@
         "peters-online-comparison",
         "peters-v1-comparison",
         "snap-student-comparison",
-        "mot-paired-comparison"
+        "mot-paired-comparison",
+        "ghz-history-comparison",
+        "ghz-policy-comparison"
       ],
       "relations": [
         {
@@ -16802,7 +16874,11 @@
         {
           "catalog": "papers",
           "id": "doi:10.1088/0256-307x/43/11/110602",
-          "reason": "测量反馈态制备与原文条件差异。"
+          "reason": "测量反馈态制备与原文条件差异。",
+          "document_ids": [
+            "ghz-history-comparison",
+            "ghz-policy-comparison"
+          ]
         },
         {
           "catalog": "runs",
@@ -17159,6 +17235,22 @@
           "document_ids": [
             "mot-paired-comparison"
           ]
+        },
+        {
+          "catalog": "runs",
+          "id": "control-ghz-history",
+          "reason": "对删去的读数做积分，只用后缀选择翻转，比较与完整历史的轨迹差。",
+          "document_ids": [
+            "ghz-history-comparison"
+          ]
+        },
+        {
+          "catalog": "runs",
+          "id": "control-ghz-policy",
+          "reason": "对同一循环策略清空记忆、隐藏读数或交换整条动作，重算弱测量轨迹。",
+          "document_ids": [
+            "ghz-policy-comparison"
+          ]
         }
       ]
     },
@@ -17189,13 +17281,19 @@
         "ghz-conditional-comparison",
         "ghz-open-loop-comparison",
         "ghz-feedback-comparison",
-        "ghz-retry-comparison"
+        "ghz-retry-comparison",
+        "ghz-history-comparison",
+        "ghz-policy-comparison"
       ],
       "relations": [
         {
           "catalog": "papers",
           "id": "doi:10.1088/0256-307x/43/11/110602",
-          "reason": "GHZ/BHM测量反馈态制备原论文；正式版目标与本地约定分别说明。"
+          "reason": "GHZ/BHM测量反馈态制备原论文；正式版目标与本地约定分别说明。",
+          "document_ids": [
+            "ghz-history-comparison",
+            "ghz-policy-comparison"
+          ]
         },
         {
           "catalog": "sources",
@@ -17271,6 +17369,22 @@
           "catalog": "runs",
           "id": "control-ghz-retry",
           "reason": "在相同的本地十步模型下，模拟 20,000 条只使用历史读数的自适应反馈轨迹。"
+        },
+        {
+          "catalog": "runs",
+          "id": "control-ghz-history",
+          "reason": "对删去的读数做积分，只用后缀选择翻转，比较与完整历史的轨迹差。",
+          "document_ids": [
+            "ghz-history-comparison"
+          ]
+        },
+        {
+          "catalog": "runs",
+          "id": "control-ghz-policy",
+          "reason": "对同一循环策略清空记忆、隐藏读数或交换整条动作，重算弱测量轨迹。",
+          "document_ids": [
+            "ghz-policy-comparison"
+          ]
         }
       ]
     },
@@ -17812,7 +17926,10 @@
         "graphqec-d7-endpoint-comparison",
         "peters-v1-comparison",
         "ensemble-selection-comparison",
-        "ai-review-20261221"
+        "ai-review-20261221",
+        "ghz-history-comparison",
+        "ghz-policy-comparison",
+        "sivak-speed-order-comparison"
       ],
       "relations": [
         {
@@ -20449,6 +20566,30 @@
           "catalog": "runs",
           "id": "imaging-readout-ensemble-selection",
           "reason": "从选模和逐点统计复算 v4 图 3–10。对照三种噪声条件下的独立搜索、公开权重、贝叶斯基线、预测方差和后验校准。"
+        },
+        {
+          "catalog": "runs",
+          "id": "control-ghz-history",
+          "reason": "对删去的读数做积分，只用后缀选择翻转，比较与完整历史的轨迹差。",
+          "document_ids": [
+            "ghz-history-comparison"
+          ]
+        },
+        {
+          "catalog": "runs",
+          "id": "control-ghz-policy",
+          "reason": "对同一循环策略清空记忆、隐藏读数或交换整条动作，重算弱测量轨迹。",
+          "document_ids": [
+            "ghz-policy-comparison"
+          ]
+        },
+        {
+          "catalog": "runs",
+          "id": "qec-sivak-speed-order",
+          "reason": "图 5c 的散点按两种横坐标重算速度并逐距拟合，比较两批参数设置。",
+          "document_ids": [
+            "sivak-speed-order-comparison"
+          ]
         }
       ]
     },

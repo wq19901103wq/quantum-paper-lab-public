@@ -1,0 +1,83 @@
+{
+  "status": "passed",
+  "exit_code": 0,
+  "paper_reproduced": false,
+  "scope": "对同一循环策略清空记忆、隐藏读数或交换整条动作，重算弱测量轨迹。",
+  "paper_id": "doi:10.1088/0256-307x/43/11/110602",
+  "date": "2026-12-22",
+  "experiment": {
+    "id": "control-ghz-policy",
+    "direction": "control",
+    "environment": "../compilation/.venv",
+    "script": "scripts/ghz_policy.py",
+    "scope": "对同一循环策略清空记忆、隐藏读数或交换整条动作，重算弱测量轨迹。"
+  },
+  "command": [
+    "../compilation/.venv/bin/python",
+    "-B",
+    "scripts/ghz_policy.py",
+    "--output",
+    "<out>/metrics.json"
+  ],
+  "config": {
+    "original": {
+      "physical": {
+        "task": "ghz4",
+        "interaction": 3.0,
+        "periodic": false,
+        "dt": 0.2,
+        "strength": 0.3,
+        "gamma_time": 0.6,
+        "admixture": 0.1,
+        "measurement_rule": "born_exact"
+      },
+      "ppo": {
+        "envs": 512,
+        "updates": 20000,
+        "epochs": 4,
+        "minibatches": 4,
+        "learning_rate": 5e-05,
+        "discount": 0.995,
+        "gae_lambda": 0.95,
+        "actor_clip": 0.05,
+        "value_clip": 0.5,
+        "value_coefficient": 1.0,
+        "max_grad_norm": 0.3,
+        "action_rule": "mean_clip"
+      },
+      "seed": 42,
+      "eval_episodes": 1000
+    },
+    "eval_seeds": [
+      100042,
+      100043,
+      100044,
+      100045,
+      100046
+    ],
+    "selection": "final update",
+    "training": false
+  },
+  "versions": {
+    "python": "3.11.15",
+    "jax": "0.4.28",
+    "jaxlib": "0.4.28",
+    "flax": "0.8.4",
+    "optax": "0.2.2",
+    "numpy": "1.26.4",
+    "scipy": "1.13.1"
+  },
+  "script_sha256": {
+    "scripts/ghz_policy.py": "dc4482a7ccafe11f292cfd3a4f49a5774fcbdf7fc960bfbcd175c8ce4111b700",
+    "scripts/measurement_feedback.py": "d32379baa7b6ca27f2500efdbaf21fd430c099bed2867ded45731651e3091ebc",
+    "scripts/measurement_ppo.py": "a7dbdd4c7957ea970836eedf6d1757db553b716614a4d9179cc1f76c4ce9976a"
+  },
+  "input_sha256": {
+    "results/measurement-ghz4-born-exact-full-20261104/run.json": "39801e22601a97137dc66a456ae426c7e7684f3a1f32c5c5e677a9c9bba9daee",
+    "results/ghz-policy-20261222/params.msgpack": "a661ea0636e637180926162ac8a5c1483d8e402cafc663b7de80c4a7a183f669"
+  },
+  "output_sha256": {
+    "curves.csv": "e51fba00dea55946dafb188abcfec95c46b389b69ecdc51b830f482c5b942eb3",
+    "metrics.json": "79edeb73089bad6ee1cca7c1cd2f2841cf13c9f1c0399ba2ff2d377493258fdb"
+  }
+}

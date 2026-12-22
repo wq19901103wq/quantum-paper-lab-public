@@ -1,0 +1,64 @@
+{
+  "status": "passed",
+  "exit_code": 0,
+  "paper_reproduced": false,
+  "scope": "表 3 的 50 位点重排按原文动作规则及本地抽样分别计搬运、超时与配对差。",
+  "paper_id": "arxiv:2401.04893",
+  "date": "2026-12-22",
+  "experiment": {
+    "id": "rearrangement-ppo-policy",
+    "direction": "rearrangement",
+    "environment": ".venv-rl",
+    "script": "scripts/ppo_policy.py",
+    "scope": "表 3 的 50 位点重排按原文动作规则及本地抽样分别计搬运、超时与配对差。"
+  },
+  "command": [
+    ".venv-rl/bin/python",
+    "-B",
+    "scripts/ppo_policy.py",
+    "--output",
+    "<out>/metrics.json"
+  ],
+  "config": {
+    "initial_seeds": [
+      19100,
+      20099
+    ],
+    "draw_seeds": [
+      20261222,
+      20261223,
+      20261224,
+      20261225,
+      20261226
+    ],
+    "limit": 10000,
+    "selection": "all four final policies",
+    "training": false
+  },
+  "versions": {
+    "python": "3.11.15",
+    "torch": "2.5.1",
+    "stable_baselines3": "2.7.1",
+    "gymnasium": "1.2.3",
+    "numpy": "1.26.4",
+    "scipy": "1.13.1"
+  },
+  "script_sha256": {
+    "scripts/ppo_policy.py": "2e84bced457d7afa89e9efd25cdafc5ba78fb05f2e16a8c0d40f95230b2efa3e",
+    "scripts/ppo_environment.py": "ceb6216dc159e34491ec7b7bbc73019db729fbee4335f498ddae9b1f837aec3b",
+    "scripts/paper_1d.py": "f5ab93fe7bd75aeb00823b388a05d6cdc7472286ac22db9e0ca61cf409f41ba0",
+    "scripts/ppo_method.py": "587c0b10b9d6b71ab8e038bfb2f04f896f79575cfd037893cfab05e6ad3bc31c"
+  },
+  "input_sha256": {
+    "results/ppo-long-20261216/metrics.json": "3ad43a1c0c40983c06baaeec7eb15cd57f2986a1eb68413960aa1f226081fbd6",
+    "configs/ppo-paper-v1.json": "2855f22a7dd7368c7be7dfd3c33d94a1eba0305e0dc7d85d34a3632060c64c49",
+    "results/ppo-policy-20261222/argmax_collection.npz": "125b240dd3b0d38f23099d740d451770c4e150996828f2847b79641fac2ce311",
+    "results/ppo-policy-20261222/argmax_one_step.npz": "2229dcf481a2ceed558a5f20135550ff3a9c4712d77b95e0fc01bec8809fe213",
+    "results/ppo-policy-20261222/one_step_critic.npz": "dd40ff05c423513b1967a48409010881ab73bbbbfdee88af00e8033e8669d3ab",
+    "results/ppo-policy-20261222/sb3_default.npz": "7bf5fd3fa978471f6bb4e6c485a17f9fb194d542b276aa19f2287488a0d6028c"
+  },
+  "output_sha256": {
+    "episodes.csv": "47e13683922d0d8b52f280783df002d1588189087029df52c591c64d28797786",
+    "metrics.json": "99403190c470e476b5c4e22fc9fe2064466d1707bcbe3eeb62f5b5b3c723fde8"
+  }
+}

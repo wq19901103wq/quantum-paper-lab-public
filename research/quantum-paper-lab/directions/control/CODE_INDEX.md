@@ -6817,6 +6817,38 @@ Bayesian filter from known ++++ preparation and observed records only.
 
 
 
+## [ghz_history.py](scripts/ghz_history.py)
+
+Paired readout-history ablation for the local GHZ4 recovery protocol.
+
+### `coherence_after_prefix(prefix_length)`
+
+Average each omitted diagonal measurement over all its readouts.
+
+### `recovery_scores(amplitudes, coherence)`
+
+GHZ+ overlap after each mask, retaining the phase of each Y flip.
+
+### `suffix_scores(readouts)`
+
+Conditional mean fidelity from the chronological suffix alone.
+
+### `suffix_mask(readouts)`
+
+
+
+### `paired_difference(traces, full)`
+
+
+
+### `run(n=N)`
+
+
+
+### `main()`
+
+
+
 ## [ghz_open_loop.py](scripts/ghz_open_loop.py)
 
 Exact Born nonselective GHZ4 diagnostic; Python standard library only.
@@ -6856,6 +6888,42 @@ Exact Born nonselective GHZ4 diagnostic; Python standard library only.
 ### `main()`
 
 
+
+## [ghz_policy.py](scripts/ghz_policy.py)
+
+Intervene on the GRU carry and scalar readout of a frozen GHZ4 recurrent PPO.
+
+### `class Intervention()`
+
+Only intercept the controller inputs. Do not modify the physics or RNG splitting.
+
+### `Intervention.__init__(self, net, mode)`
+
+
+
+### `Intervention.apply(self, params, hidden, observations)`
+
+
+
+### `export(trainer, settings, folder)`
+
+Extract numeric network parameters only, excluding training state and optimizer.
+
+### `replay(model, key, controls)`
+
+Replay fixed actions with the original reset and per-step physics keys.
+
+### `replay.step(carry, inputs)`
+
+
+
+### `paired(values, base, *, swapped=False)`
+
+Calculate episode-level paired differences on the same random number stream.
+
+### `run(output, archive=DATA / 'params.msgpack', source=None)`
+
+Replay the original seed and four fresh batches without any checkpoint selection.
 
 ## [ghz_retry.py](scripts/ghz_retry.py)
 

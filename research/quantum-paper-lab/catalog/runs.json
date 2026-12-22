@@ -8444,6 +8444,46 @@
       "metrics_path": "directions/control/results/mot-paired-20261221/metrics.json",
       "run_path": "directions/control/results/mot-paired-20261221/run.json",
       "paper_reproduced": false
+    },
+    {
+      "id": "control-ghz-history",
+      "direction": "control",
+      "title": "GHZ4 固定恢复策略的读数历史",
+      "summary": "固定轮换测量的 20,000 条轨迹只保留末 1、2、4、8 个读数时，平均保真度依次为 25.2825%、40.5900%、56.1000%、56.1100%。",
+      "limitations": "本地固定策略与图 3a 的循环 PPO 不同，不能替代原训练。",
+      "metrics_path": "directions/control/results/ghz-history-20261222/metrics.json",
+      "run_path": "directions/control/results/ghz-history-20261222/run.json",
+      "paper_reproduced": false
+    },
+    {
+      "id": "control-ghz-policy",
+      "direction": "control",
+      "title": "Nie 等图 3a 的循环 PPO 反馈对照",
+      "summary": "原批正常保真度 49.6288%，交换动作后 49.5000%，读数置零后 18.3874%。五批互换区间都含零。",
+      "limitations": "GHZ 专用训练配置未确认。单一权重的多批评估未达到论文 99.79%。",
+      "metrics_path": "directions/control/results/ghz-policy-20261222/metrics.json",
+      "run_path": "directions/control/results/ghz-policy-20261222/run.json",
+      "paper_reproduced": false
+    },
+    {
+      "id": "rearrangement-ppo-policy",
+      "direction": "rearrangement",
+      "title": "50 位点 PPO 与均匀随机策略的搬运对照",
+      "summary": "每支在同一千个初态上取最大概率动作都无成功。抽样时两支成功 973、974 例，均匀随机成功 973 例。共同成功样本上两支各省 5.097、4.491 次搬运。",
+      "limitations": "139,264 步的四支本地训练未对齐原回合预算。作者训练权重、A* 和奖励规则未取得。",
+      "metrics_path": "directions/rearrangement/results/ppo-policy-20261222/metrics.json",
+      "run_path": "directions/rearrangement/results/ppo-policy-20261222/run.json",
+      "paper_reproduced": false
+    },
+    {
+      "id": "qec-sivak-speed-order",
+      "direction": "qec",
+      "title": "Sivak 图 5c 的逐码距学习速度排序",
+      "summary": "先导训练的两种坐标逐距和去掉任一码距后都保持 P=1、10、30 依次变慢。固定灵敏度组 P=10 比 P=1 快。",
+      "limitations": "已有训练重算，未验证系统尺度不变性，作者的初始化、灵敏度与拟合点选择未知。",
+      "metrics_path": "directions/qec/results/sivak-speed-order-20261222/metrics.json",
+      "run_path": "directions/qec/results/sivak-speed-order-20261222/run.json",
+      "paper_reproduced": false
     }
   ]
 }

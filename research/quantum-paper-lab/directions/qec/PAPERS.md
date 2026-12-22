@@ -1,11 +1,11 @@
 # 纠错与神经解码：逐篇实现状态
 
-367 项运行记录；完整复现 9 篇。共享基线运行不代表论文方法已实现。
+368 项运行记录；完整复现 9 篇。共享基线运行不代表论文方法已实现。
 
 ![纠错与神经解码的论文任务与评测路径](figures/papers.svg)
 
 由总仓库 scripts/render_catalog.py 生成；修改 catalog/papers.json 后重新生成。
-清单 SHA256：`9352af17ed29a45d8cc4cb9c4c8f2dd6e59647e8a2356439765637c8749babe9`
+清单 SHA256：`667e7619ea267215868a8717b482795c0afb342563d43340c79ebc6ca82f6f1b`
 
 ## Learning high-accuracy error decoding for quantum processors
 

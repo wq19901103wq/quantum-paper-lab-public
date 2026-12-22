@@ -1,0 +1,53 @@
+{
+  "status": "passed",
+  "exit_code": 0,
+  "paper_reproduced": false,
+  "scope": "图 5c 的散点按两种横坐标重算速度并逐距拟合，比较两批参数设置。",
+  "paper_id": "arxiv:2511.08493",
+  "date": "2026-12-22",
+  "experiment": {
+    "id": "qec-sivak-speed-order",
+    "direction": "qec",
+    "environment": ".venv",
+    "script": "scripts/sivak_speed_order.py",
+    "scope": "图 5c 的散点按两种横坐标重算速度并逐距拟合，比较两批参数设置。"
+  },
+  "command": [
+    ".venv/bin/python",
+    "-B",
+    "scripts/sivak_speed_order.py",
+    "--output",
+    "<out>/metrics.json"
+  ],
+  "config": {
+    "distances": [
+      3,
+      5,
+      7
+    ],
+    "pilot": [
+      1,
+      10,
+      30
+    ],
+    "fixed": [
+      1,
+      10
+    ],
+    "training": false
+  },
+  "versions": {
+    "python": "3.11.15"
+  },
+  "script_sha256": {
+    "scripts/sivak_speed_order.py": "ade6eb931a6f7587993f63553636079216f0b0a66c11f9f77279737757466576"
+  },
+  "input_sha256": {
+    "results/rl-qec-scaling-20261213/fig5b.csv": "14f6e64a6af8a0d104837f8814431f29a231a49bbd81f4d697fca647ca4bdde6",
+    "results/rl-qec-scaling-20261213/fig5c.csv": "b1d6571252f8465bd80cfe927480be6d44abff6f48b53a3e0d13f448052ddd13",
+    "results/sivak-sensitivity-20261219/points.csv": "6c163a2e6ee66f55443e279fde4cb84ccd834010ea7e67108cd75044d970cc0b"
+  },
+  "output_sha256": {
+    "metrics.json": "85b5c1943b910e5dea08d0df8357e7da19712d7553bbcbb866b427d4d2df8ade"
+  }
+}

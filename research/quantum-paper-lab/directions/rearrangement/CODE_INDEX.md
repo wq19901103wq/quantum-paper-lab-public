@@ -2871,6 +2871,46 @@ Stable digest of weights AND Adam tensors, independent of zip timestamps.
 
 Compare a real rollout batch before any optimizer step; restore BN state.
 
+## [ppo_policy.py](scripts/ppo_policy.py)
+
+Replay four frozen 50-site PPO actors with and without categorical sampling.
+
+### `actor(file, *, checkpoint=None, archive=None)`
+
+Export only inference tensors from a verified local SB3 archive, or load them.
+
+### `draw(prob, legal, u, v, horizon)`
+
+Sample attempts until a move and its index. A wait past the horizon times out.
+
+### `sample(states, net=None, *, limit=LIMIT, seed=SEED)`
+
+Keep the original time limit including invalid attempts; do not reject initial states.
+
+### `replay(net, inputs, records)`
+
+Check every deterministic episode against the original SB3 outcomes.
+
+### `replay.policy(obs)`
+
+
+
+### `stats(x)`
+
+
+
+### `summarize(arrays, reference, optimum, paper)`
+
+Compare motion counts on all episodes and only on joint successes.
+
+### `summarize.difference(data)`
+
+
+
+### `run(output, weights=DATA, export=None)`
+
+Re-evaluate the full held-out set and write one row per policy and initial seed.
+
 ## [ppo_sampling.py](scripts/ppo_sampling.py)
 
 Table 3: deterministic Chernoff bounds; Python 3.11 standard library only.

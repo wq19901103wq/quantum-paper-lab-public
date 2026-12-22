@@ -12,7 +12,7 @@ from stable_baselines3.common.buffers import RolloutBuffer
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT/'scripts'))
-from ppo_environment import Rearrangement1D
+from ppo_environment import PaperCNN, Rearrangement1D
 from ppo_method import CollectionPolicy, OneStepCriticBuffer, load_branch, mode_diagnostic, state_digest
 
 
@@ -35,6 +35,22 @@ class MethodTests(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
         torch.set_num_threads(1)
+        cls.checkpoint = ROOT/'results/ppo-comparison-20261027/ppo_continued.zip'
+        if not cls.checkpoint.exists():
+            # The public checkout omits old training archives. Exercise the same
+            # CNN and a populated Adam state without using this fixture for scoring.
+            tmp = tempfile.TemporaryDirectory()
+            cls.addClassCleanup(tmp.cleanup)
+            cls.checkpoint = Path(tmp.name)/'fixture.zip'
+            model = PPO('MlpPolicy', Rearrangement1D(), seed=1701, device='cpu',
+                        n_steps=32, batch_size=32, n_epochs=1,
+                        policy_kwargs=dict(features_extractor_class=PaperCNN,
+                                           share_features_extractor=False,
+                                           net_arch=dict(pi=[128], vf=[128]),
+                                           activation_fn=torch.nn.ReLU))
+            model.learn(total_timesteps=32)
+            model.save(cls.checkpoint)
+            model.env.close()
 
     def test_one_step_target_preserves_actor_gae_and_reset_boundaries(self):
         buffer = OneStepCriticBuffer(3, gym.spaces.Box(0., 1., shape=(1,)), gym.spaces.Discrete(2),
@@ -66,8 +82,9 @@ class MethodTests(unittest.TestCase):
             model.env.close()
 
     def test_branches_restore_identical_weights_and_adam(self):
-        checkpoint = ROOT/'results/ppo-comparison-20261027/ppo_continued.zip'
+        checkpoint = self.checkpoint
         original = PPO.load(checkpoint, device='cpu')
+        self.assertTrue(original.policy.optimizer.state)
         for argmax in (False, True):
             for one_step in (False, True):
                 branch = load_branch(checkpoint, Rearrangement1D(), argmax_collection=argmax,
@@ -79,7 +96,7 @@ class MethodTests(unittest.TestCase):
                 branch.env.close()
 
     def test_collection_predict_save_reload_and_nonmutating_probe(self):
-        model = load_branch(ROOT/'results/ppo-comparison-20261027/ppo_continued.zip', Rearrangement1D(),
+        model = load_branch(self.checkpoint, Rearrangement1D(),
                             argmax_collection=True, one_step_critic=True)
         obs, _ = Rearrangement1D().reset(seed=42)
         obs = np.repeat(obs[None], 128, axis=0)

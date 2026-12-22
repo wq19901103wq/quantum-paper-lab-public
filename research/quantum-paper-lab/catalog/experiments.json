@@ -5211,6 +5211,34 @@
         "commit": "f2ba16c5e97fbd3dad724815a82908116dfba8bf",
         "license": "Apache-2.0"
       }
+    },
+    {
+      "id": "control-ghz-history",
+      "direction": "control",
+      "environment": ".deps/bk98",
+      "script": "scripts/ghz_history.py",
+      "scope": "对删去的读数做积分，只用后缀选择翻转，比较与完整历史的轨迹差。"
+    },
+    {
+      "id": "control-ghz-policy",
+      "direction": "control",
+      "environment": "../compilation/.venv",
+      "script": "scripts/ghz_policy.py",
+      "scope": "对同一循环策略清空记忆、隐藏读数或交换整条动作，重算弱测量轨迹。"
+    },
+    {
+      "id": "rearrangement-ppo-policy",
+      "direction": "rearrangement",
+      "environment": ".venv-rl",
+      "script": "scripts/ppo_policy.py",
+      "scope": "表 3 的 50 位点重排按原文动作规则及本地抽样分别计搬运、超时与配对差。"
+    },
+    {
+      "id": "qec-sivak-speed-order",
+      "direction": "qec",
+      "environment": ".venv",
+      "script": "scripts/sivak_speed_order.py",
+      "scope": "图 5c 的散点按两种横坐标重算速度并逐距拟合，比较两批参数设置。"
     }
   ]
 }
