@@ -6343,6 +6343,46 @@ Solve |mean(y-wz)-paper| <= allowance + 3*combined_SE(w).
 
 
 
+## [fujii_phase.py](scripts/fujii_phase.py)
+
+Compare lag-15 phase portraits in Fujii & Nakajima v2 Fig. 4c, without phase alignment.
+
+### `extract(pdf, destination)`
+
+Read the pinned source figure's first Flate stream; no PDF viewer required.
+
+### `extract.vertices(index)`
+
+
+
+### `reference(path)`
+
+Keep all exported vertices, including overlaps at PDF path boundaries.
+
+### `phase(series)`
+
+Use each lag-15 pair once, with no wraparound or amplitude rescaling.
+
+### `distance(output, target)`
+
+Separate unsupported generated points from parts of the target that were missed.
+
+### `distance.directed(a, b)`
+
+
+
+### `compare(archive, ref)`
+
+Cross-check Table II inputs before evaluating each archived closed loop.
+
+### `plot(rows, charts, dest)`
+
+Draw all panels at one scale, retaining both missing and additional branches.
+
+### `main()`
+
+
+
 ## [fujii_random_narma.py](scripts/fujii_random_narma.py)
 
 Fujii & Nakajima Fig. 12. White inputs in the five-spin quantum reservoir.

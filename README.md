@@ -4,7 +4,9 @@
 
 [全项目累计进度与逐篇清单](research/quantum-paper-lab/docs/SIMULATION_PROGRESS.md)按五个方向和[四类状态](research/quantum-paper-lab/docs/AGENT_GUIDE.md#论文复现进度分类)汇总。续跑时保留此前达标的图表，当前状态只计一次。另见[逐篇容差复核](research/quantum-paper-lab/docs/TOLERANCE_REVIEW.md)。
 
-五个方向共登记 **119 篇**，按论文去重，**93 篇已有仿真成果**。**累计完整复现 23 篇，部分复现 70 篇**。正在运行 0 篇，缺少条件 24 篇，另列背景或综述 2 篇。114 篇有过运行，共 832 项。下表列出完整复现的论文和上次复核改列部分的项目。其余结果见[逐篇清单](research/quantum-paper-lab/docs/SIMULATION_PROGRESS.md)。
+五个方向共登记 **119 篇**，按论文去重，**93 篇已有仿真成果**。**累计完整复现 23 篇，部分复现 70 篇**。正在运行 0 篇，缺少条件 24 篇，另列背景或综述 2 篇。114 篇有过运行，共 833 项。下表列出完整复现的论文和上次复核改列部分的项目。其余结果见[逐篇清单](research/quantum-paper-lab/docs/SIMULATION_PROGRESS.md)。
+
+[Fujii 与 Nakajima 的量子储备池](research/quantum-paper-lab/directions/control/FUJII_PHASE_COMPARISON.md)仍为部分复现。图 4c 的混沌案例中，未越界的六量子位模型画出了外轮廓，但漏掉目标经过的部分区域。
 
 [Nie 等的 GHZ4](research/quantum-paper-lab/directions/control/GHZ_POLICY_COMPARISON.md)在互换整条动作后，五批保真度差的区间都含零。[Lee 与 Chae 的光镊重排](research/quantum-paper-lab/directions/rearrangement/PPO_POLICY_COMPARISON.md)按最大概率选动作时四支都未成功，改为抽样后，均匀随机也能完成 973/1,000 例。两篇仍缺原训练设置。[Sivak 等的纠错训练](research/quantum-paper-lab/directions/qec/SIVAK_SPEED_ORDER_COMPARISON.md)在先导组逐码距保持参数越多学习越慢，固定灵敏度组出现反向结果，仍为部分复现。
 

@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-22T03:02:35Z",
+  "updated_at": "2026-12-22T06:16:48Z",
   "path_base": ".",
   "scope": "文档、主题、来源和数据语义的导航；论文状态与结果仍从原目录读取。",
   "catalogs": {
@@ -9853,6 +9853,17 @@
         "noise-qec",
         "reproduction-methods"
       ]
+    },
+    {
+      "id": "fujii-phase-comparison",
+      "path": "directions/control/FUJII_PHASE_COMPARISON.md",
+      "title": "Fujii 与 Nakajima 图 4c 的自主生成相图",
+      "category": "implementation",
+      "summary": "在图 4c 对照六组延迟 15 步的相图，分别检查模型输出多出的区域和未覆盖的目标区域。",
+      "topic_ids": [
+        "quantum-machine-learning",
+        "reproduction-methods"
+      ]
     }
   ],
   "search_goal_groups": [
@@ -12989,7 +13000,8 @@
         "fujii-narma-lr-comparison",
         "fujii-virtual-gain-comparison",
         "fujii-random-narma-comparison",
-        "fujii-mg-comparison"
+        "fujii-mg-comparison",
+        "fujii-phase-comparison"
       ],
       "relations": [
         {
@@ -13096,6 +13108,14 @@
           "catalog": "runs",
           "id": "control-fujii-mg",
           "reason": "图 4c 与表 II 的六组 Mackey–Glass 自主预测，以及图 13 的有限时间扰动对照。"
+        },
+        {
+          "catalog": "runs",
+          "id": "control-fujii-phase",
+          "reason": "在图 4c 对照六组延迟 15 步的相图，分别检查模型输出多出的区域和未覆盖的目标区域。",
+          "document_ids": [
+            "fujii-phase-comparison"
+          ]
         }
       ]
     },
@@ -17929,7 +17949,8 @@
         "ai-review-20261221",
         "ghz-history-comparison",
         "ghz-policy-comparison",
-        "sivak-speed-order-comparison"
+        "sivak-speed-order-comparison",
+        "fujii-phase-comparison"
       ],
       "relations": [
         {
@@ -20589,6 +20610,14 @@
           "reason": "图 5c 的散点按两种横坐标重算速度并逐距拟合，比较两批参数设置。",
           "document_ids": [
             "sivak-speed-order-comparison"
+          ]
+        },
+        {
+          "catalog": "runs",
+          "id": "control-fujii-phase",
+          "reason": "在图 4c 对照六组延迟 15 步的相图，分别检查模型输出多出的区域和未覆盖的目标区域。",
+          "document_ids": [
+            "fujii-phase-comparison"
           ]
         }
       ]
@@ -38141,7 +38170,8 @@
         "fujii-narma-lr-comparison",
         "fujii-virtual-gain-comparison",
         "fujii-random-narma-comparison",
-        "fujii-mg-comparison"
+        "fujii-mg-comparison",
+        "fujii-phase-comparison"
       ],
       "reading_file": {
         "role": "main",

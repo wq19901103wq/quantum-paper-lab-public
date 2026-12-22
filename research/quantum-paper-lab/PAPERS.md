@@ -1,6 +1,6 @@
 # 逐篇实现清单
 
-共 119 篇，832 项运行记录（含本地模拟与分析）；完整复现 23 篇。
+共 119 篇，833 项运行记录（含本地模拟与分析）；完整复现 23 篇。
 
 查跨方向的论文、方法和原文，可打开 [AI × 量子计算逐篇书目](docs/AI_QUANTUM_PAPERS.md)。本表按实现登记统计。
 
@@ -12,7 +12,7 @@
 | --- | ---: | --- |
 | [原子重排](directions/rearrangement/PAPERS.md) | 10 | 93 项运行记录；完整复现 0 篇 |
 | [成像、光镊生成与读出](directions/imaging-readout/PAPERS.md) | 7 | 49 项运行记录；完整复现 0 篇 |
-| [实验控制与自动优化](directions/control/PAPERS.md) | 69 | 308 项运行记录；完整复现 14 篇 |
+| [实验控制与自动优化](directions/control/PAPERS.md) | 69 | 309 项运行记录；完整复现 14 篇 |
 | [纠错与神经解码](directions/qec/PAPERS.md) | 31 | 368 项运行记录；完整复现 9 篇 |
 | [编译与调度](directions/compilation/PAPERS.md) | 2 | 14 项运行记录；完整复现 0 篇 |
 
@@ -859,3 +859,4 @@
 - [Nie 等图 3a 的循环 PPO 反馈对照](directions/control/results/ghz-policy-20261222/metrics.json)：原批正常保真度 49.6288%，交换动作后 49.5000%，读数置零后 18.3874%。五批互换区间都含零。 限制：GHZ 专用训练配置未确认。单一权重的多批评估未达到论文 99.79%。
 - [50 位点 PPO 与均匀随机策略的搬运对照](directions/rearrangement/results/ppo-policy-20261222/metrics.json)：每支在同一千个初态上取最大概率动作都无成功。抽样时两支成功 973、974 例，均匀随机成功 973 例。共同成功样本上两支各省 5.097、4.491 次搬运。 限制：139,264 步的四支本地训练未对齐原回合预算。作者训练权重、A* 和奖励规则未取得。
 - [Sivak 图 5c 的逐码距学习速度排序](directions/qec/results/sivak-speed-order-20261222/metrics.json)：先导训练的两种坐标逐距和去掉任一码距后都保持 P=1、10、30 依次变慢。固定灵敏度组 P=10 比 P=1 快。 限制：已有训练重算，未验证系统尺度不变性，作者的初始化、灵敏度与拟合点选择未知。
+- [Fujii 与 Nakajima 图 4c 的自主生成相图](directions/control/results/fujii-phase-20261222/metrics.json)：图 4c 六例的双向距离均高于原图。未投影的延迟 17 例 1 为 0.06080，原图约 0.04031，差 +0.02049。预测只覆盖目标的部分区域。 限制：距离为本地读图指标。原图与本地的目标序列也有差别。两例未投影，四例只作诊断。作者初始历史、耦合、虚拟节点和选例条件不明。

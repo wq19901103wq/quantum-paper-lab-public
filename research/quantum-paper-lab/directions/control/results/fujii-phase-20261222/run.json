@@ -1,0 +1,67 @@
+{
+  "experiment": {
+    "id": "control-fujii-phase",
+    "direction": "control",
+    "environment": ".venv",
+    "script": "scripts/fujii_phase.py",
+    "scope": "在图 4c 对照六组延迟 15 步的相图，分别检查模型输出多出的区域和未覆盖的目标区域。"
+  },
+  "date": "2026-12-22",
+  "status": "passed",
+  "status_scope": "execution",
+  "exit_code": 0,
+  "paper_id": "arxiv:1602.08159",
+  "paper_reproduced": false,
+  "scope": "在图 4c 对照六组延迟 15 步的相图，分别检查模型输出多出的区域和未覆盖的目标区域。",
+  "result": "图 4c 六例的双向距离均高于原图。未投影的延迟 17 例 1 为 0.06080，原图约 0.04031，差 +0.02049。预测只覆盖目标的部分区域。",
+  "limitations": "距离为本地读图指标。原图与本地的目标序列也有差别。两例未投影，四例只作诊断。作者初始历史、耦合、虚拟节点和选例条件不明。",
+  "command": [
+    ".venv/bin/python",
+    "-B",
+    "scripts/fujii_phase.py",
+    "--output",
+    "<out>/metrics.json"
+  ],
+  "source": {
+    "pdf": "https://arxiv.org/pdf/1602.08159v2#page=6",
+    "pdf_sha256": "55965c4e2fcfaad29aa2183e31e0e9f0c975105be699d4c39b00c30ac9e40671",
+    "archive": "https://arxiv.org/e-print/1602.08159v2",
+    "figure": "figure3.pdf",
+    "figure_sha256": "82161f7870ad3a1cabd8741295e7b9cefd6ea99b51961f0152830016969b635d"
+  },
+  "config": {
+    "previous_run": "control-fujii-mg",
+    "local_commit": "caa31acc",
+    "new_training": false,
+    "new_trajectories": 0,
+    "lag": 15,
+    "steps": [
+      10001,
+      12000
+    ],
+    "pairs": 1985,
+    "quantile": 0.95,
+    "margin": 0.005,
+    "selection": "all six Table II cases"
+  },
+  "versions": {
+    "python": "3.11.15",
+    "numpy": "1.26.4",
+    "scipy": "1.12.0",
+    "matplotlib": "3.7.2"
+  },
+  "script_sha256": {
+    "scripts/fujii_phase.py": "c936547c7296a401bc1f6fa4e1f9e268909430de223b1ea4c5a0e8c40d14158b",
+    "scripts/fujii_mg.py": "0c5553108c6c913097c5fdc32335bd3bb09c0fcd1d48bd911bac94e3f084cdbf",
+    "scripts/fujii_narma.py": "01904cd9bb7f9384c716f7b6200ad888be943f4c55b010fec3d46ad383f1aa68"
+  },
+  "input_sha256": {
+    "results/fujii-phase-20261222/reference.csv": "3aa9fac881391d4bad1035cd1263f009ca5a73ddb539142b71773e88ff059cfb",
+    "results/fujii-mg-20261220/trajectories.csv": "00827751dc59e44daa086bcbc5611e74e60f4be364d2188ef602bbd4db9cb5f9",
+    "results/fujii-mg-20261220/metrics.json": "f603e5acfc76fa2ca842618f99685810364e89767f5f1005d50a7ec905e02c26"
+  },
+  "output_sha256": {
+    "metrics.json": "a07fcd28546b87aba2a81594cc096aea70498dfec6326daf28a4345b1dd1cbc4",
+    "comparison.png": "09999a8cd7f280a9cdb4ede0d89d3d405b1f8107c9e3f98380bd673a17ae2b43"
+  }
+}
