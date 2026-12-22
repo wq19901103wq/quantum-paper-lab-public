@@ -6,6 +6,8 @@
 
 [五个实验方向的关系图](docs/RESEARCH_MAP.md) · [AI × 量子计算书目](docs/AI_QUANTUM_PAPERS.md) · [量子机器学习论文](docs/AI_QUANTUM_PAPERS.md#量子机器学习) · [Kimble 时间线与物理机制](docs/KIMBLE_VISUAL_GUIDE.md)
 
+[Anteneh 的量子参数估计](directions/imaging-readout/ENSEMBLE_HOLDOUT_COMPARISON.md)仍为部分复现。用 40 万条新轨迹测试，作者集成在 40 个失谐点中有 33 个更准。三组重训均能在多数点抵抗标签噪声，胜过单网的却只有 17、17、13 个点。
+
 [Fujii 与 Nakajima 的量子储备池](directions/control/FUJII_PHASE_COMPARISON.md)仍为部分复现。图 4c 的混沌案例中，未越界的六量子位模型画出了外轮廓，但漏掉目标经过的部分区域。
 
 [Nie 等的 GHZ4](directions/control/GHZ_POLICY_COMPARISON.md)在互换整条动作后，五批保真度差的区间都含零。[Lee 与 Chae 的光镊重排](directions/rearrangement/PPO_POLICY_COMPARISON.md)按最大概率选动作时四支都未成功，改为抽样后，均匀随机也能完成 973/1,000 例。两篇仍缺原训练设置。[Sivak 等的纠错训练](directions/qec/SIVAK_SPEED_ORDER_COMPARISON.md)在先导组逐码距保持参数越多学习越慢，固定灵敏度组出现反向结果，仍为部分复现。

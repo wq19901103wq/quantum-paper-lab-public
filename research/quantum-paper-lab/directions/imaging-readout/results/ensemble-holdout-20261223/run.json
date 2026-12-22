@@ -1,0 +1,148 @@
+{
+  "experiment": {
+    "id": "imaging-readout-ensemble-holdout",
+    "direction": "imaging-readout",
+    "environment": ".venv",
+    "script": "scripts/ensemble_holdout.py",
+    "scope": "按图 5 固定作者权重和三组重训权重，仅更换共同的测试轨迹。对照误差、估计值方差和抗噪门槛。"
+  },
+  "date": "2026-12-23",
+  "status": "passed",
+  "status_scope": "execution",
+  "exit_code": 0,
+  "paper_id": "doi:10.1088/1361-6455/aeb055",
+  "paper_reproduced": false,
+  "scope": "按图 5 固定作者权重和三组重训权重，仅更换共同的测试轨迹。对照误差、估计值方差和抗噪门槛。",
+  "result": "图 5 换用 40 万条新轨迹后，作者集成仍在 40 档中的 33 档更准。三组重训集成分别有 40、40、37 档低于噪声门槛，但仅在 17、17、13 档胜过单网，平均 RMSE 高出 0.004733、0.009571、0.034817。",
+  "limitations": "新测试只检查固定权重下的抽样影响，未重新选模。三组重训复用同一批训练数据，无法据此判断不同训练集上的胜率。",
+  "command": [
+    ".venv/bin/python",
+    "-B",
+    "scripts/ensemble_holdout.py",
+    "--output",
+    "<out>/metrics.json"
+  ],
+  "commands": {
+    "export_and_simulate": [
+      "python",
+      "-B",
+      "scripts/ensemble_holdout_sim.py",
+      "--source",
+      "<author-source>",
+      "--mlruns",
+      "<mlruns>",
+      "--studies",
+      "<training-studies>",
+      "--output",
+      "<out>"
+    ],
+    "replay_from_numeric_weights": [
+      "python",
+      "-B",
+      "scripts/ensemble_holdout_sim.py",
+      "--source",
+      "<author-source>",
+      "--mlruns",
+      "<mlruns>",
+      "--output",
+      "<out>"
+    ],
+    "score_new_simulation": [
+      ".venv/bin/python",
+      "-B",
+      "scripts/ensemble_holdout.py",
+      "--output",
+      "<out>/metrics.json",
+      "--archive",
+      "<out>"
+    ],
+    "plot": [
+      "python",
+      "-B",
+      "scripts/ensemble_holdout_plot.py",
+      "<out>"
+    ]
+  },
+  "source": {
+    "pdf": "https://arxiv.org/pdf/2509.10756v4#page=6",
+    "pdf_sha256": "86c1d279539438b4e695adc8121451f7303422c749801bc47d0e60b0a670cc97",
+    "figure": "5a,b",
+    "code": "https://github.com/amanuelanteneh/ensemble-param-est/tree/b1affcb7c6033c2c6a18d5e772130c730afae471",
+    "models": "https://doi.org/10.5281/zenodo.17014659",
+    "original_test": "https://doi.org/10.5281/zenodo.8305509"
+  },
+  "config": {
+    "previous_run": "imaging-readout-ensemble-selection",
+    "local_commit": "611b57d4",
+    "new_training": false,
+    "training_rows": 32000,
+    "validation_rows": 8000,
+    "train_validation_label_sigma": 0.52,
+    "training_seeds": [
+      260121,
+      260122,
+      260123
+    ],
+    "trials_each": 20,
+    "selection": "lowest final validation RMSE among unpruned candidates",
+    "ensemble_members": 10,
+    "member_epochs": [
+      16,
+      19,
+      14
+    ],
+    "new_trajectories": 400000,
+    "simulation_seed": 20261223,
+    "omega": 1,
+    "gamma": 1,
+    "detuning": [
+      0,
+      2.1
+    ],
+    "points": 40,
+    "per_point": 10000,
+    "intervals": 48,
+    "measurement_noise": 0,
+    "block_size": 100,
+    "paired_bootstrap": 2000,
+    "bootstrap_seed": 20261224,
+    "posthoc": "MSE gap split into variance and squared bias differences"
+  },
+  "versions": {
+    "python": "3.11.15",
+    "numpy": "1.26.4",
+    "scipy": "1.12.0",
+    "torch": "2.5.1",
+    "matplotlib": "3.7.2",
+    "device": "cpu",
+    "threads": 1
+  },
+  "script_sha256": {
+    "scripts/ensemble_holdout.py": "0783a2e9051dba4b3f7242800ecadf88d59f7440531f2dec2dfe2fbc610e7b89",
+    "scripts/ensemble_holdout_sim.py": "3710f8d3a3cfef4f2b0e99e266d427e843f8891ea2350759194519185755a562",
+    "scripts/ensemble_holdout_plot.py": "a2e76bd9c05f573f93fb53e54f626bcbb9e096f50f049ee8574264a80df879de",
+    "scripts/ensemble_author_inference.py": "26421718b163c77e64195bc377aae294f17204b9384f6729cc0ae68a7d731b90",
+    "scripts/ensemble_author_test.py": "3efa7125d4cab07a2df5425e6b7ca5e4f571d191bec32bbea4faf74b19f23603",
+    "scripts/ensemble_author_noise.py": "6520b9f56d8d7844e0f14c26fae5dc6c11c549c8c78ad0e9fbfc0b6f93ef09ff",
+    "scripts/ensemble_one_parameter.py": "7dc6c09877c2fa600eddaec192af5e65719124d12eb4687087443df4fc817c85",
+    "scripts/ensemble_two_parameter.py": "043d5626afcb1792ff25a0a25f09f32737e21bbf893bc19750ad90bf30c70d5d",
+    "scripts/ensemble_rabi_shift.py": "6c0da85b78b0e865ae635f9bc4c9711c5cbbc39324a701c7435365d630b9c465",
+    "scripts/ensemble_gaussian_histogram.c": "0f4075e0d205cb876bff90ae59671dd8595ee9dc58b16ddf710ee3e79ccec986"
+  },
+  "input_sha256": {
+    "results/ensemble-holdout-20261223/protocol.md": "1b77d300be37199e4f405384b2641ea5bdf4991140b89f6d20a106845e5fbda1",
+    "results/ensemble-holdout-20261223/local-weights.npz": "877db44fcb4f65714c76cc52d5bfd4317a1085552257a62477ab65978ab05698",
+    "results/ensemble-holdout-20261223/blocks.npz": "dbcf7c5d64caca419a3a888208aed8c3959f075e20dc6bc60a4df1a5551fbeb1",
+    "results/ensemble-label-noise-20261102/run.json": "ee86202c6379b2854188c9ba2d198436818cbd17a95a1debc009806e521e7703",
+    "results/ensemble-label-retrain-20261211/training-plan.json": "5dffc6830b232b8566b89f8ec831398cb1d34fde7f3e740cfcab96406cbc9157",
+    "results/ensemble-selection-20261221/estimates.csv": "ee2914131cc05fbf34b2260ca10154e2e259a7b46901a96be9dd3ef6ae94c4fb",
+    "results/ensemble-selection-20261221/search.json": "878904aca52bf6298f68daa4f03b4ed5e1f349c2e48aedb6b338f55d661aa9db"
+  },
+  "output_sha256": {
+    "simulation.json": "11782d6a0b1dcd31da71bff9d344cb1718a1d6363bea63889abc7f70d83533c3",
+    "blocks.npz": "dbcf7c5d64caca419a3a888208aed8c3959f075e20dc6bc60a4df1a5551fbeb1",
+    "metrics.json": "1a7dbdf33c8ecf72c997add4e3aa3c21cd860038022965bad823d4bd0b044fd3",
+    "comparison.csv": "e805b0684a5e431d6b0ea87358a4598b78d002b05ac2495bd49581cf67a1250e",
+    "comparison.png": "8397abb621cdfccee6517d51c5eac30fa3b445061ff14d17a3a04e76d0c5d6a5"
+  }
+}

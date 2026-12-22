@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-22T06:16:48Z",
+  "updated_at": "2026-12-22T17:00:57Z",
   "path_base": ".",
   "scope": "文档、主题、来源和数据语义的导航；论文状态与结果仍从原目录读取。",
   "catalogs": {
@@ -9864,6 +9864,17 @@
         "quantum-machine-learning",
         "reproduction-methods"
       ]
+    },
+    {
+      "id": "ensemble-holdout-comparison",
+      "path": "directions/imaging-readout/ENSEMBLE_HOLDOUT_COMPARISON.md",
+      "title": "Anteneh 图 5 在 40 万条新测试轨迹上的单网与集成对照",
+      "category": "implementation",
+      "summary": "按图 5 固定作者权重和三组重训权重，仅更换共同的测试轨迹。对照误差、估计值方差和抗噪门槛。",
+      "topic_ids": [
+        "imaging-readout",
+        "reproduction-methods"
+      ]
     }
   ],
   "search_goal_groups": [
@@ -16394,7 +16405,8 @@
         "zhou-em-comparison",
         "zhou-ramsey-comparison",
         "zhou-rabi-comparison",
-        "ensemble-selection-comparison"
+        "ensemble-selection-comparison",
+        "ensemble-holdout-comparison"
       ],
       "relations": [
         {
@@ -16576,6 +16588,14 @@
           "catalog": "runs",
           "id": "imaging-readout-ensemble-selection",
           "reason": "从选模和逐点统计复算 v4 图 3–10。对照三种噪声条件下的独立搜索、公开权重、贝叶斯基线、预测方差和后验校准。"
+        },
+        {
+          "catalog": "runs",
+          "id": "imaging-readout-ensemble-holdout",
+          "reason": "按图 5 固定作者权重和三组重训权重，仅更换共同的测试轨迹。对照误差、估计值方差和抗噪门槛。",
+          "document_ids": [
+            "ensemble-holdout-comparison"
+          ]
         }
       ]
     },
@@ -17950,7 +17970,8 @@
         "ghz-history-comparison",
         "ghz-policy-comparison",
         "sivak-speed-order-comparison",
-        "fujii-phase-comparison"
+        "fujii-phase-comparison",
+        "ensemble-holdout-comparison"
       ],
       "relations": [
         {
@@ -20618,6 +20639,14 @@
           "reason": "在图 4c 对照六组延迟 15 步的相图，分别检查模型输出多出的区域和未覆盖的目标区域。",
           "document_ids": [
             "fujii-phase-comparison"
+          ]
+        },
+        {
+          "catalog": "runs",
+          "id": "imaging-readout-ensemble-holdout",
+          "reason": "按图 5 固定作者权重和三组重训权重，仅更换共同的测试轨迹。对照误差、估计值方差和抗噪门槛。",
+          "document_ids": [
+            "ensemble-holdout-comparison"
           ]
         }
       ]

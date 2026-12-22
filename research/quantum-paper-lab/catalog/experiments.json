@@ -5246,6 +5246,13 @@
       "environment": ".venv",
       "script": "scripts/fujii_phase.py",
       "scope": "在图 4c 对照六组延迟 15 步的相图，分别检查模型输出多出的区域和未覆盖的目标区域。"
+    },
+    {
+      "id": "imaging-readout-ensemble-holdout",
+      "direction": "imaging-readout",
+      "environment": ".venv",
+      "script": "scripts/ensemble_holdout.py",
+      "scope": "按图 5 固定作者权重和三组重训权重，仅更换共同的测试轨迹。对照误差、估计值方差和抗噪门槛。"
     }
   ]
 }

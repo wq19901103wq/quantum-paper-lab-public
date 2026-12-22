@@ -8494,6 +8494,16 @@
       "metrics_path": "directions/control/results/fujii-phase-20261222/metrics.json",
       "run_path": "directions/control/results/fujii-phase-20261222/run.json",
       "paper_reproduced": false
+    },
+    {
+      "id": "imaging-readout-ensemble-holdout",
+      "direction": "imaging-readout",
+      "title": "Anteneh 图 5 在 40 万条新测试轨迹上的单网与集成对照",
+      "summary": "图 5 换用 40 万条新轨迹后，作者集成仍在 40 档中的 33 档更准。三组重训集成分别有 40、40、37 档低于噪声门槛，但仅在 17、17、13 档胜过单网，平均 RMSE 高出 0.004733、0.009571、0.034817。",
+      "limitations": "新测试只检查固定权重下的抽样影响，未重新选模。三组重训复用同一批训练数据，无法据此判断不同训练集上的胜率。",
+      "metrics_path": "directions/imaging-readout/results/ensemble-holdout-20261223/metrics.json",
+      "run_path": "directions/imaging-readout/results/ensemble-holdout-20261223/run.json",
+      "paper_reproduced": false
     }
   ]
 }

@@ -1130,6 +1130,74 @@ Measure the three author notebook inference functions at every batch size in Fig
 
 
 
+## [ensemble_holdout.py](scripts/ensemble_holdout.py)
+
+Anteneh v4 Fig. 5: paired single-network and ensemble errors under new trajectory sampling.
+
+### `old_metrics()`
+
+Load the previously evaluated pointwise RMSE and population variance pairs.
+
+### `moments(blocks)`
+
+Each 100-row block holds the residual mean and second moment for both models.
+
+### `scores(blocks)`
+
+
+
+### `paired_intervals(arrays, repeats=REPEATS)`
+
+Resample the same blocks for all predictors, separately within each detuning.
+
+### `summarize(values)`
+
+
+
+### `decomposition(blocks)`
+
+Post-hoc differences in mean squared error, averaged over detunings.
+
+### `run(archive, output)`
+
+
+
+## [ensemble_holdout_plot.py](scripts/ensemble_holdout_plot.py)
+
+Plot Fig. 5 single vs ensemble differences on both sets of trajectories.
+
+### `plot(folder)`
+
+
+
+## [ensemble_holdout_sim.py](scripts/ensemble_holdout_sim.py)
+
+Frozen Fig. 5 inference on a common independent set of quantum trajectories.
+
+### `read(path)`
+
+
+
+### `local_models(studies, weights, export)`
+
+Load all final selected models; optionally export only their numeric local states.
+
+### `models(source, mlruns, studies, weights, output)`
+
+Reuse pinned upstream model classes and the published noisy-label pair.
+
+### `simulate_set()`
+
+Preserve the common trajectory order across all networks.
+
+### `infer(nets, x, kernel)`
+
+Check the histogram shortcut, then keep paired error moments for every 100 rows.
+
+### `main()`
+
+
+
 ## [ensemble_noise_retrain_compare.py](scripts/ensemble_noise_retrain_compare.py)
 
 Compare the independently trained one-parameter networks with paper Figs. 4 and 5.
