@@ -1,0 +1,118 @@
+{
+  "experiment": {
+    "id": "compilation-rlions-deadline",
+    "direction": "compilation",
+    "environment": ".venv",
+    "script": "scripts/rlions_deadline.py",
+    "scope": "回放表 II 的启发式和 SAT 动作，按同一批次顺序比较 0.1 秒、同题启发式用时和图 4 的一秒下限。"
+  },
+  "date": "2026-12-23",
+  "status": "passed",
+  "status_scope": "execution",
+  "exit_code": 0,
+  "paper_id": "doi:10.1103/b7ck-8wh4",
+  "paper_reproduced": false,
+  "scope": "回放表 II 的启发式和 SAT 动作，按同一批次顺序比较 0.1 秒、同题启发式用时和图 4 的一秒下限。",
+  "result": "表 II 的 100 题按同题启发式用时截止，5,000 次重排中有 1,839 次按时给出更短方案。60 题最快的一批也超时。给每题至少 1 秒后，本次 5,000 次均按时且更短。",
+  "limitations": "6 比特用作者的逐批日志重排，未重训策略。两组基线的寄存器编号据动作推断，作者未确认。50 比特缺少同样的日志，不能外推其限时降幅。",
+  "command": [
+    ".venv/bin/python",
+    "-B",
+    "scripts/rlions_deadline.py",
+    "--output",
+    "<out>/metrics.json"
+  ],
+  "rebuild": [
+    ".venv/bin/python",
+    "-B",
+    "scripts/rlions_deadline.py",
+    "--output",
+    "<out>/metrics.json",
+    "--upstream",
+    "<rlions>",
+    "--archive",
+    "<out>/batches.npz"
+  ],
+  "plot": [
+    "python",
+    "-B",
+    "scripts/rlions_deadline_plot.py",
+    "<out>"
+  ],
+  "source": {
+    "journal": "https://doi.org/10.1103/b7ck-8wh4",
+    "journal_pdf_sha256": "87f7c0a261de40d0dde1edcbf21cf25f307b538f92d09a89311721994937e50e",
+    "journal_page": 9,
+    "preprint": "https://arxiv.org/pdf/2605.22463v1#page=11",
+    "preprint_pdf_sha256": "fd6d8aa0a0396743b2abfd062d4c4fb64eb58d55e905eab03a95742afda00201",
+    "code": "https://github.com/m-schier/rlions/tree/61cc190395ff237ec31de9d72a8d596ee711270a",
+    "source_sha256": {
+      "rlions_compile_long.py": "05a740f7c94a2ddca9c36fb13a01b7229496a2f8195d65571f1e5f0cbf3d9af3",
+      "rlions_compile.py": "5c81e9b4c605b41229f3eb931ae3167bed96e1b3d58bb2eae86640dde6ac9b88",
+      "rlions/AOTSearch.py": "cde80235f25f804be410c0e0201d504323961fa8322a798abbcd811f9151d8d3",
+      "rlions/StandardDatasets.py": "1a359bfcf8f8424a91cfff82462bc4761454896a853955355ccfef243b9e29fc",
+      "rlions/TestSets.py": "c63fd160829f41b5b5c1064336154ca89e0f4dcf3404cf9199eb87015281a2d5",
+      "eval_table_qv_sat_opt.py": "8d7dfb03f343b3eb5c6052a331ad654b6cd7a27238214d41d35f45f0afab0135",
+      "Data/qv6_long/rlions/long-qv6-qvls_x_50_b_fd_l4.csv": "961fd5233acdcd3b4ba3e57d09fd02ed1ea9485adbeb96e8ada7ed8751eb19a3",
+      "baseline_manifest": "35ca4e153f5ce71dc18fced270940e6e361b628048aec28f1550248d615754d6"
+    },
+    "baseline_manifest": "SHA256 of sorted 200 sha256sum lines using POSIX paths relative to checkout, two spaces and LF"
+  },
+  "config": {
+    "previous_run": "compilation-rlions-author-table",
+    "previous_commits": [
+      "aa102029",
+      "2f45f69d",
+      "f2c25f5c"
+    ],
+    "new_training": false,
+    "new_policy_inference": false,
+    "baseline_replays": 200,
+    "ions": 6,
+    "chip": "QVLS X",
+    "stack_capacities": [
+      1,
+      50,
+      50,
+      2
+    ],
+    "original_ppo_updates": 1000000,
+    "environments": 250,
+    "steps_per_update": 40,
+    "circuits": 100,
+    "search_batches": 778389,
+    "rollouts_per_batch": 4854,
+    "draws_per_circuit": 50,
+    "seed": 20261102,
+    "rule": [
+      "published 100 ms with mandatory first batch",
+      "strict <100 ms",
+      "<= heuristic time",
+      "<= max(heuristic time, 1s)"
+    ],
+    "tolerance_percentage_points": 0.005,
+    "tolerance_steps": 0.005
+  },
+  "versions": {
+    "python": "3.11.15",
+    "numpy": "1.26.4",
+    "matplotlib": "3.7.2"
+  },
+  "script_sha256": {
+    "scripts/rlions_deadline.py": "1a08eb0fb09966abec697346a56e9059a747eb89b73307d7a473a36a63294395",
+    "scripts/rlions_deadline_plot.py": "74d1b65558a27f0e9fab1ce666db681961ce26b866ced33b3af30ae38aa35ede",
+    "scripts/rlions_mqt.py": "9f5ea999fafe7ab18905778b910d44d499d728da3bc9898921c3a2f67774520d",
+    "scripts/rlions_mqt_inputs.py": "222be977323933cb8a2c4c30c0d4a75d815894fff7811e59a0ccaa64e24a1e19",
+    "scripts/rlions_short.py": "f25b42ce2498e55a1ac427acb00e47d7e50f269a56b0fc674c5cc01869224ce1"
+  },
+  "input_sha256": {
+    "results/rlions-deadline-20261223/protocol.md": "738d26180d5861398666633252422e7c9590a4daac45409ade4014172c988403",
+    "references/rlions-qv6-batches.npz": "c3b17bef46dbbb4bfd967cb6526db04e226208f535f1205622e4eda199fb9360",
+    "results/rlions-author-table-20261102/metrics.json": "5561864fa283040147d2b698014f9f690b4b38519d4bd564241641e9b7e77b33"
+  },
+  "output_sha256": {
+    "metrics.json": "d953fe71c985f8f709d074032351f478759920759c26480c1b930b006439420f",
+    "comparison.csv": "7a2a4bd5fc41a5c5f34927a8040f29678d27c4234140d34b987f2ba9ebdcfc24",
+    "comparison.png": "72f7a4b942c2e062add50c5262699e7169a909427f47f6046488c5e00643b583"
+  }
+}

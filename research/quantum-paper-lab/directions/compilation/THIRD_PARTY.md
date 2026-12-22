@@ -11,6 +11,8 @@ RLIonS 的 AGPL-3.0-or-later 代码与 CC-BY-4.0 数据分别适用其许可；�
 
 [图 4 的 50 比特基线动作](references/rlions-qv50-heuristic.json.gz)来自 [Schier 等 v1.0](https://github.com/m-schier/rlions/tree/61cc190395ff237ec31de9d72a8d596ee711270a/Data/qv/heuristic)，按 [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) 使用。只保留 100 题的原始动作编号，每步压为一个十六进制字符，包内保留完整署名。电路和初态见[原归档](references/rlions-qv.jsonl.gz)。
 
+[表 II 的 6 比特搜索记录和两组基线](references/rlions-qv6-batches.npz)来自 [Schier 等的 Data/qv6_long](https://github.com/m-schier/rlions/tree/61cc190395ff237ec31de9d72a8d596ee711270a/Data/qv6_long)。按 [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) 使用。按题保留原顺序的批次秒数和步数，合并同题的电路、初态、启发式及 SAT 动作与用时。包内 metadata 保存署名和来源。[重建方法](RLIONS_DEADLINE_COMPARISON.md#复跑)
+
 ## 自适应编译参考实现
 
 - [作者 pass、奖励与搜索](https://github.com/Quantinuum/rl-for-adaptive-circuit-optimisation/tree/6d6ad91fda4a95eebeae0b2ce748747042cdfcbc)：固定提交 `6d6ad91fda4a95eebeae0b2ce748747042cdfcbc`（2026-10-20）。README 关联论文；仓库无 LICENSE/COPYING，项目元数据也未声明许可。通过忽略的外部 checkout 调用，不复制作者源码。公开内容没有 PPO/GNN、数据生成器或权重。

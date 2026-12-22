@@ -422,6 +422,54 @@ Extract plotted confidence envelopes from arXiv:2605.22463v1 with Poppler 26.06.
 
 只问单批能否在图 4 时限内产生更短的方案，不推断最终赢家首次出现的时间。
 
+## [rlions_deadline.py](scripts/rlions_deadline.py)
+
+Schier 表 II，在同一批次顺序下比较首批豁免、逐题时限和一秒下限。
+
+### `paired(name, ref, sat)`
+
+按两套文件的实际栈名读取初态，拒绝同名异题。
+
+### `extract(upstream, dest)`
+
+保留基线动作及各题全部批次的原顺序，去掉重复的策略名和固定字段。
+
+### `verify_baselines(cases)`
+
+分别试遍启发式与 SAT 的 24 种统一区号，核对最后一步完成全部门。
+
+### `limits(seconds)`
+
+同题配对，表格两列用严格小于，实际截至时刻允许相等。
+
+### `select(elapsed, steps, cap, mode)`
+
+只取首个超时批次之前的完整前缀，原表无条件纳入首批。
+
+### `compare(case, batches, rng)`
+
+一次排列供所有条件使用，另穷举首批求出交付概率。
+
+### `summarize(rows)`
+
+缺题时只报告有解样本的配对均值，并列未交付分母。
+
+### `summarize.total(key)`
+
+
+
+### `run(path, output)`
+
+重排每道题的整条记录，对照旧脚本实测结果与正式版表 II。
+
+## [rlions_deadline_plot.py](scripts/rlions_deadline_plot.py)
+
+按基线编译耗时排列 100 道 QV6 题，同时展示最快一批与首批按时比例。
+
+### `plot(folder)`
+
+相同横坐标代表同一题，每题每条批次记录等概率排在第一位。
+
 ## [rlions_gaps.py](scripts/rlions_gaps.py)
 
 Python 3.11 standard-library archive comparison.

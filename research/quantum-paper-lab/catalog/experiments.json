@@ -5253,6 +5253,13 @@
       "environment": ".venv",
       "script": "scripts/ensemble_holdout.py",
       "scope": "按图 5 固定作者权重和三组重训权重，仅更换共同的测试轨迹。对照误差、估计值方差和抗噪门槛。"
+    },
+    {
+      "id": "compilation-rlions-deadline",
+      "direction": "compilation",
+      "environment": ".venv",
+      "script": "scripts/rlions_deadline.py",
+      "scope": "回放表 II 的启发式和 SAT 动作，按同一批次顺序比较 0.1 秒、同题启发式用时和图 4 的一秒下限。"
     }
   ]
 }

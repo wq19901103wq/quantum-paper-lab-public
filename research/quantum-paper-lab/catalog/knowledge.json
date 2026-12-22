@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-22T17:00:57Z",
+  "updated_at": "2026-12-22T17:40:16Z",
   "path_base": ".",
   "scope": "文档、主题、来源和数据语义的导航；论文状态与结果仍从原目录读取。",
   "catalogs": {
@@ -9875,6 +9875,17 @@
         "imaging-readout",
         "reproduction-methods"
       ]
+    },
+    {
+      "id": "rlions-deadline-comparison",
+      "path": "directions/compilation/RLIONS_DEADLINE_COMPARISON.md",
+      "title": "Schier 的 6 比特离子搬运，逐题限时和首批超时的影响",
+      "category": "implementation",
+      "summary": "回放表 II 的启发式和 SAT 动作，按同一批次顺序比较 0.1 秒、同题启发式用时和图 4 的一秒下限。",
+      "topic_ids": [
+        "compilation",
+        "reproduction-methods"
+      ]
     }
   ],
   "search_goal_groups": [
@@ -16640,7 +16651,8 @@
         "lahiri-normalizer-comparison",
         "rlions-joint-comparison",
         "zen-fits-comparison",
-        "zen-weights-comparison"
+        "zen-weights-comparison",
+        "rlions-deadline-comparison"
       ],
       "relations": [
         {
@@ -16792,6 +16804,14 @@
           "catalog": "runs",
           "id": "qec-zen-weights",
           "reason": "重算八条电路各 20 点，检验同一组非负权重能否还原两个面板的图例系数。"
+        },
+        {
+          "catalog": "runs",
+          "id": "compilation-rlions-deadline",
+          "reason": "回放表 II 的启发式和 SAT 动作，按同一批次顺序比较 0.1 秒、同题启发式用时和图 4 的一秒下限。",
+          "document_ids": [
+            "rlions-deadline-comparison"
+          ]
         }
       ]
     },
@@ -17971,7 +17991,8 @@
         "ghz-policy-comparison",
         "sivak-speed-order-comparison",
         "fujii-phase-comparison",
-        "ensemble-holdout-comparison"
+        "ensemble-holdout-comparison",
+        "rlions-deadline-comparison"
       ],
       "relations": [
         {
@@ -20647,6 +20668,14 @@
           "reason": "按图 5 固定作者权重和三组重训权重，仅更换共同的测试轨迹。对照误差、估计值方差和抗噪门槛。",
           "document_ids": [
             "ensemble-holdout-comparison"
+          ]
+        },
+        {
+          "catalog": "runs",
+          "id": "compilation-rlions-deadline",
+          "reason": "回放表 II 的启发式和 SAT 动作，按同一批次顺序比较 0.1 秒、同题启发式用时和图 4 的一秒下限。",
+          "document_ids": [
+            "rlions-deadline-comparison"
           ]
         }
       ]
