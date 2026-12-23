@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-22T21:15:12Z",
+  "updated_at": "2026-12-23T03:45:31Z",
   "path_base": ".",
   "scope": "文档、主题、来源和数据语义的导航；论文状态与结果仍从原目录读取。",
   "catalogs": {
@@ -9920,6 +9920,17 @@
         "quantum-control",
         "reproduction-methods"
       ]
+    },
+    {
+      "id": "schuld-population-comparison",
+      "path": "directions/control/SCHULD_POPULATION_COMPARISON.md",
+      "title": "Schuld 等表 2 的二阶映射与所有随机划分的平均错误率",
+      "category": "implementation",
+      "summary": "固定全体标准化，对 Iris 第 2、3 类与图 4 同心圆的所有 80/20 划分计数，比较基线、先映射与复制态。",
+      "topic_ids": [
+        "quantum-machine-learning",
+        "reproduction-methods"
+      ]
     }
   ],
   "search_goal_groups": [
@@ -12514,15 +12525,16 @@
             "quantum-machine-learning"
           ],
           "document_ids": [
+            "schuld-population-comparison",
             "schuld-iris-comparison",
             "schuld-interference-comparison"
           ],
           "answer": {
             "question": "量子干涉分类器的二阶映射能把 Iris 第 2、3 类的错误率降到零吗？",
             "page": 5,
-            "document_id": "schuld-iris-comparison",
-            "section": "二阶映射改变了哪些预测",
-            "run_id": "control-schuld-iris"
+            "document_id": "schuld-population-comparison",
+            "section": "所有划分上的平均错误率",
+            "run_id": "control-schuld-population"
           }
         }
       ]
@@ -13081,7 +13093,8 @@
         "fujii-random-narma-comparison",
         "fujii-mg-comparison",
         "fujii-phase-comparison",
-        "schuld-iris-comparison"
+        "schuld-iris-comparison",
+        "schuld-population-comparison"
       ],
       "relations": [
         {
@@ -13203,6 +13216,14 @@
           "reason": "表 II 对同一批 Iris 第 2、3 类样本比较未映射、先映射和复制编码态的分类结果，另算随机划分下的期望错误率下界。",
           "document_ids": [
             "schuld-iris-comparison"
+          ]
+        },
+        {
+          "catalog": "runs",
+          "id": "control-schuld-population",
+          "reason": "固定全体标准化，对 Iris 第 2、3 类与图 4 同心圆的所有 80/20 划分计数，比较基线、先映射与复制态。",
+          "document_ids": [
+            "schuld-population-comparison"
           ]
         }
       ]
@@ -18088,7 +18109,8 @@
         "rlions-deadline-comparison",
         "schuld-iris-comparison",
         "lahiri-tools-comparison",
-        "snap-seeds-comparison"
+        "snap-seeds-comparison",
+        "schuld-population-comparison"
       ],
       "relations": [
         {
@@ -20796,6 +20818,14 @@
           "reason": "按第 2.3.1 节固定蒸馏学生，用相同的五个种子补齐 1–8 位训练。比较 0.01 分界和逐档门误差。",
           "document_ids": [
             "snap-seeds-comparison"
+          ]
+        },
+        {
+          "catalog": "runs",
+          "id": "control-schuld-population",
+          "reason": "固定全体标准化，对 Iris 第 2、3 类与图 4 同心圆的所有 80/20 划分计数，比较基线、先映射与复制态。",
+          "document_ids": [
+            "schuld-population-comparison"
           ]
         }
       ]
@@ -39031,11 +39061,12 @@
       "version": "arXiv:1703.10793v2，EPL 119, 60002 (2017)",
       "reading_url": "https://arxiv.org/pdf/1703.10793v2",
       "reading_level": "selected-sections",
-      "read_scope": "分类几率推导、表 I、表 II、图 3、4、6 与附录 B 的门角说明。",
-      "reading_date": "2026-12-11",
+      "read_scope": "分类几率推导、表 I、表 II、图 3、4、6 与附录 B 的门角说明。另核对正式版第 3–5 页干涉判决、表 1、表 2、图 4 及补充材料的测量与电路说明。",
+      "reading_date": "2026-12-23",
       "document_ids": [
         "schuld-interference-comparison",
-        "schuld-iris-comparison"
+        "schuld-iris-comparison",
+        "schuld-population-comparison"
       ],
       "workspace_cache_path": "references/ai-quantum/fulltext/1703.10793v2.pdf"
     },

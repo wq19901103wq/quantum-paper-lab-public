@@ -4,13 +4,13 @@
 
 [全项目累计进度与逐篇清单](research/quantum-paper-lab/docs/SIMULATION_PROGRESS.md)按五个方向和[四类状态](research/quantum-paper-lab/docs/AGENT_GUIDE.md#论文复现进度分类)汇总。续跑时保留此前达标的图表，当前状态只计一次。另见[逐篇容差复核](research/quantum-paper-lab/docs/TOLERANCE_REVIEW.md)。
 
-五个方向共登记 **120 篇**，按论文去重，**94 篇已有仿真成果**。**累计完整复现 23 篇，部分复现 71 篇**。正在运行 0 篇，缺少条件 24 篇，另列背景或综述 2 篇。115 篇有过运行，共 838 项。下表列出完整复现的论文和上次复核改列部分的项目。其余结果见[逐篇清单](research/quantum-paper-lab/docs/SIMULATION_PROGRESS.md)。
+五个方向共登记 **120 篇**，按论文去重，**94 篇已有仿真成果**。**累计完整复现 23 篇，部分复现 71 篇**。正在运行 0 篇，缺少条件 24 篇，另列背景或综述 2 篇。115 篇有过运行，共 839 项。下表列出完整复现的论文和上次复核改列部分的项目。其余结果见[逐篇清单](research/quantum-paper-lab/docs/SIMULATION_PROGRESS.md)。
+
+[Schuld 等的量子干涉分类器](research/quantum-paper-lab/directions/control/SCHULD_POPULATION_COMPARISON.md)仍为部分复现。期刊表 2 说 Iris 第 2、3 类的错误率从 7% 降至零。固定全体标准化，等概率抽取测试集，先做二阶映射使平均错误率提高约 2.01–2.05 个百分点。
 
 [Sanders 等的微波 SNAP 控制](research/quantum-paper-lab/directions/control/SNAP_SEEDS_COMPARISON.md)维持初版完整仿真复现。固定五个训练种子后，4–8 位的 20 次相邻比较都降低了门误差。4 位均值为 0.008267，仍有一次高于 0.01。位宽与保真度定义含推断，作者未确认。
 
 [Lahiri 与 Marquardt 的容错电路](research/quantum-paper-lab/directions/qec/LAHIRI_TOOLS_COMPARISON.md)仍为部分复现。作者七次搜索的末代，三项容错代价都为零时，工具组电路浅 4–18 层。独立仿真确认其中一条 20 层电路通过 670 种单故障检查，未独立重跑智能体搜索。
-
-[Schuld 等的量子干涉分类器](research/quantum-paper-lab/directions/control/SCHULD_IRIS_COMPARISON.md)补登记为部分复现。Iris 第 2、3 类按相同划分比较，二阶映射使错误率从 7.140% 升至 9.035%，原文为 7% 降至零。只用训练集拟合标准化参数，错误率仍从 7.250% 升至 8.915%。
 
 [Schier 等的离子搬运](research/quantum-paper-lab/directions/compilation/RLIONS_DEADLINE_COMPARISON.md)仍为部分复现。表 II 的 100 道 6 比特电路中，有 60 道连最快的搜索批次也赶不上同题启发式。给每题至少 1 秒后，5,000 次重排都能按时交出更短方案。50 比特的限时降幅仍未知。
 

@@ -9737,8 +9737,8 @@
         "Francesco Petruccione"
       ],
       "paper_url": "https://doi.org/10.1209/0295-5075/119/60002",
-      "reading_url": "https://arxiv.org/pdf/1703.10793v2",
-      "reading_version": "arXiv:1703.10793v2",
+      "reading_url": "https://iopscience.iop.org/article/10.1209/0295-5075/119/60002/pdf",
+      "reading_version": "EPL 119, 60002 (2017) 与 arXiv:1703.10793v2",
       "direction": "control",
       "platform": "振幅编码与量子干涉分类",
       "role": "method",
@@ -9758,7 +9758,7 @@
       "author_code_status": "author_code_run",
       "reusable_part": "表 I 电路、表 II 六个分类任务和逐样本配对仿真。",
       "missing_conditions": "作者代码只覆盖表 I。表 II 的映射顺序、标准化范围、具体划分未经确认。同心圆坐标取自图 4。",
-      "comparison_notes": "[逐项比较](SCHULD_IRIS_COMPARISON.md)保留平均错误率、方差和接受概率。期望下界限于全体标准化的固定输入。",
+      "comparison_notes": "[逐项比较](SCHULD_IRIS_COMPARISON.md)保留平均错误率、方差和接受概率。期望下界限于全体标准化的固定输入。[总体比较](SCHULD_POPULATION_COMPARISON.md)另算两种抽样和每个测试点的误判概率界。",
       "sources": [
         {
           "id": "arxiv:1703.10793",
@@ -9780,23 +9780,32 @@
           "url": "https://doi.org/10.24432/C56C76",
           "version": "UCI Iris",
           "location": "iris.data 第 51–150 行，四列特征与类别。"
+        },
+        {
+          "id": "doi:10.1209/0295-5075/119/60002",
+          "type": "fulltext-excerpt",
+          "url": "https://iopscience.iop.org/article/10.1209/0295-5075/119/60002/pdf",
+          "version": "EPL 119, 60002 (2017)",
+          "location": "期刊第 3–5 页，干涉判决、表 1、表 2 和图 4。"
         }
       ],
       "experiments": [
-        "control-schuld-iris"
+        "control-schuld-iris",
+        "control-schuld-population"
       ],
-      "implementation_summary": "表 I 两次分类正确，表 II 未映射的三个 Iris 任务吻合。同心圆错误率大幅下降，但 Iris 第 2、3 类未得到原文所称的零误判。",
+      "implementation_summary": "表 I 两次分类正确，表 II 未映射的三个 Iris 任务吻合。同心圆错误率大幅下降，但 Iris 第 2、3 类未得到原文所称的零误判。期刊表 2 与预印本相同。先映射后，Iris 第 2、3 类的总体平均错误率约高 2.01–2.05 个百分点。",
       "document_ids": [
+        "schuld-population-comparison",
         "schuld-iris-comparison",
         "schuld-interference-comparison"
       ],
       "reproduction_validation": {
-        "paper_version": "arXiv:1703.10793v2，EPL 119, 60002 (2017)。以 arXiv v2 对照。",
+        "paper_version": "EPL 119, 60002 (2017) 与 arXiv:1703.10793v2",
         "data_split": "Iris 第 2、3 类各 50 个样本，80 个训练、20 个测试。普通随机与分层随机各 1,000 次，同一方案共用划分。",
-        "protocol": "按类别累加辅助位为零的联合概率，比较未映射、先映射和复制编码态。无梯度训练或选模。所有划分均计分。",
+        "protocol": "按类别累加辅助位为零的联合概率，比较未映射、先映射和复制编码态。无梯度训练或选模。所有划分均计分。另按固定特征统计全部 80/20 划分，将舍入可能改变的判决计入上下界之差。",
         "reported_metrics": "表 I 两次均判类别 0。表 II 的 Iris 第 2、3 类错误率、方差、接受概率由 0.07、0.003、0.50 变为 0、0、0.50。同心圆错误率从 0.62 降至 0。",
-        "observed_metrics": "表 I 两次均判为 0。简单的两组 Iris 分类均全对。同心圆错误率从 0.61220 降至 0.00125。1,000 次普通随机划分，先映射使错误率从 7.140% 升到 9.035%。换成两份编码态为 58.210%。先映射且在全体上拟合标准化参数时，期望错误率至少为 6.177%。先映射的方差为 0.004399，接受概率为 0.498277。",
-        "remaining_differences": "作者代码只覆盖表 I。表 II 的映射顺序、标准化范围、具体划分未经确认。同心圆坐标取自图 4。困难物种未改善。表 I 的六项理论值按三位小数对上五项。式（1）按字面与干涉投票在类别不平衡时可有不同结果。",
+        "observed_metrics": "表 I 两次均判为 0。简单的两组 Iris 分类均全对。同心圆错误率从 0.61220 降至 0.00125。1,000 次普通随机划分，先映射使错误率从 7.140% 升到 9.035%。换成两份编码态为 58.210%。先映射且在全体上拟合标准化参数时，期望错误率至少为 6.177%。先映射的方差为 0.004399，接受概率为 0.498277。普通随机下 Iris 基线平均误判约 7.41%–7.43%，先映射约 9.44%–9.46%。直接复制两份态时，任一划分的平均接受概率至少为 0.5452，表 2 为 0.50。",
+        "remaining_differences": "作者代码只覆盖表 I。表 II 的映射顺序、标准化范围、具体划分未经确认。同心圆坐标取自图 4。困难物种未改善。表 I 的六项理论值按三位小数对上五项。式（1）按字面与干涉投票在类别不平衡时可有不同结果。在同一套固定特征下，普通与分层划分的平均错误率都未改善。",
         "core_conclusions": [
           {
             "claim": "表 I 的两个输入在干涉后均判为类别 0。",
@@ -9815,21 +9824,24 @@
           {
             "claim": "两份编码态能使 Iris 第 2、3 类从约 93% 准确率升至 100%。",
             "runs": [
-              "control-schuld-iris"
+              "control-schuld-iris",
+              "control-schuld-population"
             ],
             "consistent": false
           },
           {
             "claim": "二阶映射能明显降低同心圆的分类错误率。",
             "runs": [
-              "control-schuld-iris"
+              "control-schuld-iris",
+              "control-schuld-population"
             ],
             "consistent": true
           },
           {
             "claim": "同心圆在普通随机划分中也得到零次误判。",
             "runs": [
-              "control-schuld-iris"
+              "control-schuld-iris",
+              "control-schuld-population"
             ],
             "consistent": false
           }

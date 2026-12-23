@@ -13517,6 +13517,38 @@ Plot paired Iris error counts and the effect of sampling and scaling.
 
 
 
+## [schuld_population.py](scripts/schuld_population.py)
+
+Bound mean error over every 80/20 split of the two Table 2 feature-map tasks.
+
+### `counts(weights, held)`
+
+Count subsets by size and rounded total vote, once per class.
+
+### `errors(own, other, held=HELD)`
+
+Count definite and possible mistakes conditional on each test class count.
+
+### `population(v)`
+
+Average over test queries and all compatible splits, including imbalanced ones.
+
+### `contributions(rows)`
+
+Rank Iris queries after scoring, without dropping any rows or changing the training set.
+
+### `contributions.share(group)`
+
+
+
+### `plot(result, path)`
+
+Show the all-split error bounds and the largest individual changes in risk.
+
+### `run(output, draw=False)`
+
+Keep the paper-budget simulation separate from the all-split expectation.
+
 ## [simon_peres_horodecki_cv.py](scripts/simon_peres_horodecki_cv.py)
 
 Simon, PRL 84, 2726 (2000): Peres-Horodecki separability criterion for continuous variables.

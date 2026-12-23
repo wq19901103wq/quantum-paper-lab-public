@@ -183,7 +183,7 @@ flowchart TD
 | Kingston 重校准一周后的新链上，FiLM 和匹配各错多少？ | [Kingston 换了比特链和校准后还准吗？](../docs/QEC_CHIP_TRANSFER.md#kingston-换了比特链和校准后还准吗) · [原文图表](https://harvest.aps.org/v2/journals/articles/10.1103/ftdh-t3yg/fulltext#page=15) |  |
 | QAdapt 在 Willow 十轮实测中，哪个码距的改善区间包含零？ | [只用仿真训练，直接解 Willow 会怎样？](../docs/QEC_CHIP_TRANSFER.md#只用仿真训练直接解-willow-会怎样) · [原文图表](https://arxiv.org/pdf/2607.28422v3#page=14) |  |
 | NV 色心 Ramsey 校准偏差和 pODMR 误报怎样重算？ | [从原始评分重算图 3 和图 4](../directions/control/NV_SENSING_COMPARISON.md#从原始评分重算图-3-和图-4) · [原文](https://arxiv.org/abs/2607.25145) | [NV 量子传感智能体的 Ramsey 与 pODMR 基准离线重算](../directions/control/results/nv-sensing-20261210/metrics.json) · [脚本](../directions/control/scripts/analyze_nv_sensing.py) · [运行记录](../directions/control/results/nv-sensing-20261210/run.json) |
-| 量子干涉分类器的二阶映射能把 Iris 第 2、3 类的错误率降到零吗？ | [二阶映射改变了哪些预测](../directions/control/SCHULD_IRIS_COMPARISON.md#二阶映射改变了哪些预测) · [原文图表](https://arxiv.org/pdf/1703.10793v2#page=5) | [Schuld 等的量子干涉分类器与 Iris 二阶映射](../directions/control/results/schuld-iris-20261223/metrics.json) · [脚本](../directions/control/scripts/schuld_iris.py) · [运行记录](../directions/control/results/schuld-iris-20261223/run.json) |
+| 量子干涉分类器的二阶映射能把 Iris 第 2、3 类的错误率降到零吗？ | [所有划分上的平均错误率](../directions/control/SCHULD_POPULATION_COMPARISON.md#所有划分上的平均错误率) · [原文图表](https://iopscience.iop.org/article/10.1209/0295-5075/119/60002/pdf#page=5) | [Schuld 等表 2 的二阶映射与所有随机划分的平均错误率](../directions/control/results/schuld-population-20261223/metrics.json) · [脚本](../directions/control/scripts/schuld_population.py) · [运行记录](../directions/control/results/schuld-population-20261223/run.json) |
 | 魔态蒸馏能容忍多大的输入错误？ | [定量对照](../directions/qec/BRAVYI_KITAEV_COMPARISON.md#定量对照) · [原文图表](https://arxiv.org/pdf/quant-ph/0403025v2#page=3) | [Bravyi 与 Kitaev 图 2、图 3 的魔态蒸馏](../directions/qec/results/bravyi-kitaev-20261213/metrics.json) · [脚本](../directions/qec/scripts/bravyi_kitaev_compare.py) |
 | Snowflake 逐轮解码的 timestep 能换算成硬件延迟吗？ | [5. 运行成本与前置开销](../directions/qec/SNOWFLAKE_COMPARISON.md#5-运行成本与前置开销) · [原文](https://arxiv.org/html/2406.01701v3) | [Snowflake 逐轮解码与 FM(UF) 小网格对照](../directions/qec/results/snowflake-stream-20261101/metrics.json) · [脚本](../directions/qec/scripts/snowflake_stream.py) · [运行记录](../directions/qec/results/snowflake-stream-20261101/run.json) |
 
@@ -538,7 +538,7 @@ flowchart TD
   材料范围：图 2 画出数模混合电路。图 4、5 给出八比特手写数字分类流程，以及各电路深度和演化时间下的无噪训练、无噪测试与有噪测试准确率。作者报告在演化时间约 0.25 微秒的最优区域，加入所建模的噪声后，测试准确率与无噪结果相差约一个百分点以内 · `arxiv:2401.02940` · 引用出处：[《Digital-analog quantum genetic algorithm using Rydberg-atom arrays》arXiv:2407.09308v1 参考文献 〔15〕](https://arxiv.org/pdf/2407.09308v1#page=12) · 相关任务：里德堡控制
 
 - [Implementing a distance-based classifier with a quantum interference circuit](https://doi.org/10.1209/0295-5075/119/60002)。用干涉后的条件概率分类，比较 Iris 和同心圆在二阶特征映射前后的错误率。
-  材料范围：正文摘录 · `arxiv:1703.10793` · [实现登记](../directions/control/PAPERS.md#implementing-a-distance-based-classifier-with-a-quantum-interference-circuit) · [Schuld 等的量子干涉分类器与 Iris 二阶映射](../directions/control/SCHULD_IRIS_COMPARISON.md) · [Schuld 等人的量子干涉分类器仿真](comparisons/quantum-interference-classifier/README.md)
+  材料范围：正文摘录 · `arxiv:1703.10793` · [实现登记](../directions/control/PAPERS.md#implementing-a-distance-based-classifier-with-a-quantum-interference-circuit) · [Schuld 等表 2 的二阶映射与所有随机划分的平均错误率](../directions/control/SCHULD_POPULATION_COMPARISON.md) · [Schuld 等的量子干涉分类器与 Iris 二阶映射](../directions/control/SCHULD_IRIS_COMPARISON.md) · [Schuld 等人的量子干涉分类器仿真](comparisons/quantum-interference-classifier/README.md)
 
 ### 中性原子解码
 

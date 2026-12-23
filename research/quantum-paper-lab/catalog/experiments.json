@@ -5281,6 +5281,13 @@
       "environment": ".venv",
       "script": "scripts/snap_seeds.py",
       "scope": "按第 2.3.1 节固定蒸馏学生，用相同的五个种子补齐 1–8 位训练。比较 0.01 分界和逐档门误差。"
+    },
+    {
+      "id": "control-schuld-population",
+      "direction": "control",
+      "environment": ".venv",
+      "script": "scripts/schuld_population.py",
+      "scope": "固定全体标准化，对 Iris 第 2、3 类与图 4 同心圆的所有 80/20 划分计数，比较基线、先映射与复制态。"
     }
   ]
 }

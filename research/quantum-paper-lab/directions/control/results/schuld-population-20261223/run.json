@@ -1,0 +1,117 @@
+{
+  "experiment": {
+    "id": "control-schuld-population",
+    "direction": "control",
+    "environment": ".venv",
+    "script": "scripts/schuld_population.py",
+    "scope": "固定全体标准化，对 Iris 第 2、3 类与图 4 同心圆的所有 80/20 划分计数，比较基线、先映射与复制态。"
+  },
+  "date": "2026-12-23",
+  "status": "passed",
+  "status_scope": "finite population bounds and replay",
+  "exit_code": 0,
+  "paper_id": "arxiv:1703.10793",
+  "paper_reproduced": false,
+  "scope": "固定全体标准化，对 Iris 第 2、3 类与图 4 同心圆的所有 80/20 划分计数，比较基线、先映射与复制态。",
+  "result": "普通随机下 Iris 基线平均误判约 7.41%–7.43%，先映射约 9.44%–9.46%。直接复制两份态时，任一划分的平均接受概率至少为 0.5452，表 2 为 0.50。",
+  "limitations": "未找到作者表 2 的程序和索引。总体界只适用于固定特征。图 4 用存档的近似坐标。",
+  "command": [
+    ".venv/bin/python",
+    "-B",
+    "scripts/schuld_population.py",
+    "--output",
+    "<out>/metrics.json"
+  ],
+  "plot": [
+    ".venv/bin/python",
+    "-B",
+    "scripts/schuld_population.py",
+    "--output",
+    "<out>/metrics.json",
+    "--plot"
+  ],
+  "source": {
+    "journal": "https://iopscience.iop.org/article/10.1209/0295-5075/119/60002/pdf",
+    "printed_pages": [
+      3,
+      4,
+      5
+    ],
+    "supplement": "https://iopscience.iop.org/article/10.1209/0295-5075/119/60002/data",
+    "supplement_sha256": "4edbb31a6bf6ac9b2c84cf256cbf97a72c1a1761e854aefe7e5993f853ceae26",
+    "preprint": "https://arxiv.org/pdf/1703.10793v2",
+    "preprint_sha256": "2823bf261c4df2d6389afd53925e14289caf4b260e0e842b2a36acb164292497",
+    "code": "https://github.com/markf94/earliest_qml_implementation_on_qpu/tree/ccc5ed1da1106ec70e416e8acac7a13c4c5e1dea",
+    "iris": "https://archive.ics.uci.edu/static/public/53/iris.zip",
+    "pdf_pages_including_cover": [
+      4,
+      5,
+      6
+    ]
+  },
+  "config": {
+    "train": 80,
+    "test": 20,
+    "training_updates": 0,
+    "selection": "all splits",
+    "scaling": "full dataset before splitting",
+    "modes": [
+      "linear",
+      "map_first",
+      "copy_state"
+    ],
+    "schemes": [
+      "random",
+      "balanced"
+    ],
+    "tasks": [
+      "iris23",
+      "circles"
+    ],
+    "test_points_other_than_query": 19,
+    "vote_scale": 1024,
+    "uncertain_bins_inclusive": [
+      -10,
+      10
+    ],
+    "aggregation": "equal probability of each eligible test set",
+    "query_index": "zero based, Iris adds 51 to get UCI row number",
+    "reproduction": "../../SCHULD_POPULATION_COMPARISON.md"
+  },
+  "replay": {
+    "previous_local_commit": "089d5808",
+    "previous_public_commit": "93fca76d",
+    "previous_run": "control-schuld-iris",
+    "run_path": "results/schuld-iris-20261223/run.json",
+    "old_seeds": [
+      20261223,
+      170310793
+    ],
+    "repetitions": 1000,
+    "table_1_shots": 8192,
+    "previous_output_matches": true
+  },
+  "versions": {
+    "python": "3.11.15",
+    "numpy": "1.26.4",
+    "matplotlib": "3.7.2"
+  },
+  "script_sha256": {
+    "scripts/schuld_population.py": "346cc2e165559b3ee36abfa7afe862d3cbba0c6beac47b6658ea558fae95a53c",
+    "scripts/schuld_iris.py": "84d812006670c14bee120125918e35b36723d27b5717ce57c2a4fbc5f40a7940"
+  },
+  "input_sha256": {
+    "results/schuld-population-20261223/protocol.md": "299a40e4032a012e9c97d85eba43bdc3795a568ce06f35cff14099359743d4e9",
+    "results/schuld-iris-20261223/iris23.csv": "3636c70f5c04c5c60d467d8a1436b364c93f751830d8092a15c5f721fdc19ad9",
+    "results/schuld-iris-20261223/run.json": "5403ac127e880fcf37e55ad5de06e0e53eea8bf444f41f960eb97b5d91705e40",
+    "results/schuld-iris-20261223/metrics.json": "a5ca32b806e3fa041cd928ae49d3a69367731b4352ed39d6067661e46e3d45cd",
+    "results/schuld-iris-20261223/splits.csv": "a0181b6b627791e567d8b0681168951aeabbd6c35b66058d6186f40696bf3f77",
+    "../../docs/comparisons/quantum-interference-classifier/results.json": "921b73aff6262dc3194cac2a34afca3abdfa037f16cae79f40f723c8522bf4f8",
+    "../../docs/comparisons/quantum-interference-classifier/iris_rules.json": "496efef2ddc5ab89922954f7c4e930eb2e0a92043d6d0e1ae2a7e266c8799061"
+  },
+  "output_sha256": {
+    "metrics.json": "60216cb014c1e3d28c2f78df871eaf4386006d8284518cadbdf4a00eca0ea8ae",
+    "queries.csv": "2619a9fc50a234b66a3aed0585e6c04aa3bb61680ded299508684381e2441710",
+    "comparison.png": "fed3e5d4dc189e32f8ac540e270bc55149a0954882ec0e7ffb7ab495606e22e5"
+  }
+}
