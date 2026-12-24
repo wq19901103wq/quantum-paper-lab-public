@@ -130,6 +130,10 @@
 
 ## 缺少条件（24 篇）
 
+当前没有在跑的论文仿真。
+
+## 缺少条件（24 篇）
+
 | 论文与来源 | 已有结果与剩余问题 |
 |---|---|
 | [Mills 等，自适应编译](../directions/compilation/ADAPTIVE_REPLAY_COMPARISON.md) | 已跑本地短训练。原版训练器、网络和权重不全，尚未按公开电路集与原预算重训。 [作者数据清单](https://zenodo.org/records/18786469)可访问，列有按种子保存的测试结果和电路，未列完整的 GINE 与 PPO 训练程序。 |
@@ -169,6 +173,10 @@
 2026-12-24 登记 2026-12-20 已实算但未登记的四篇控制方向论文，逐篇复核代码、结果与报告。[KLM 初版](../directions/control/results/klm-linear-optics-20261220/protocol.md)有三处错误（复数 permanent 被截断、傅里叶移位比较方向错、BMₙ 未显式仿真），修正后重跑，原结果作废；其余三篇按原结果登记。四篇均补 protocol.md、run.json、对照报告、测试和目录登记。
 
 新增整篇 4 篇：完整复现 3 篇（[Bennett 纠缠浓缩](../directions/control/BENNETT_ENTANGLEMENT_CONCENTRATION_COMPARISON.md)、[Huelga 频率标准](../directions/control/HUELGA_RAMSEY_ENTANGLEMENT_COMPARISON.md)、[KLM 线性光学](../directions/control/KLM_LINEAR_OPTICS_COMPARISON.md)），部分复现 1 篇（[Bowen–Bose 传送信道](../directions/control/BOWEN_TELEPORTATION_DEPOLARIZING_COMPARISON.md)，式 (25) 在 p₀ < 1/2 有反例）。公开实验数据离线重算为 0。[这批经验](REPRODUCTION_DIAGNOSIS.md#复数计算被静默截断时怎么发现)
+
+## 本次变更
+
+2026-12-24 [Reinschmidt 磁光阱控制的图 5a 持续学习](../directions/control/MOT_FIG5A_COMPARISON.md)完成对照，论文维持部分复现。初始训练 30,000 回合（发布配置减半、种子 42，评估奖励 4.08）+ 叠加模式 7 档漂移部署期各 110,000 回合，replace 模式 4 档（±1.6、±0.82）加同模式无漂移参照（已完成，漂移恒零、奖励约 7.3）。结构部分一致（−1.6 最深，其余速率完整排序与原文不完全相同），但**满恢复主张两种解释下都未复现**：非零速率末段对无漂移参照的比值只有 0.02–0.52（原文 ~1.0），慢速档 ±0.33 在部署后 77–103 千回合（总回合 107–133 千）后段持续下垂（0.076/0.119）。补偿边界核算（装载 LUT 有效窗 [−29,−8] MHz 离散 >1% 界、动作余量向共振 38 MHz/远红 12 MHz）表明远红侧 −5Γ 满恢复按构造不可能、向共振侧理论上可恢复但本地学习远慢于原文。7 条叠加批轨迹在部署后 4–6 千回合（总回合 34–37 千）共同出现 critic 发散失稳（无漂移组 2,031 回合零奖励后自行恢复）。漂移叠加 vs 替换为推断设置，作者未确认。codex astra 评审修正了替换批次归一化错误（恢复比值曾虚高 4.49 倍）、慢速档错误归因、续跑重复日志 1,555 行；叠加批次日志已去重、比较脚本已修正。新增运行登记 13 条（初始 1 + 叠加 7 + 替换 4 + 同模式无漂移参照 1），整篇与累计篇数不变，图 5b 仍缺第三输入生成器。[这批经验](REPRODUCTION_DIAGNOSIS.md#漂移实验先算补偿边界)
 
 ## 12 月 24 日 11:30 的 codex astra 评审与重判
 

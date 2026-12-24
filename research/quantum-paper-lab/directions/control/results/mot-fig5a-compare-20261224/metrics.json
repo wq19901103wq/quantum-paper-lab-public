@@ -1,0 +1,94 @@
+{
+  "smoothing_window": 32,
+  "baseline_episodes": [
+    28000,
+    30000
+  ],
+  "reference": "in-batch rate 0",
+  "primary_metric": "smoothed reward of rate r divided by the no-drift trace at the same episode",
+  "rates": {
+    "1.6": {
+      "local_baseline_reward": 3.8286833402196345,
+      "local_min_vs_nodrift": 0.013897938376734314,
+      "paper_min_vs_nodrift": 0.32890080795399323,
+      "local_end_vs_nodrift": 0.1839678069675985,
+      "paper_end_vs_nodrift": 1.01183889186778,
+      "min_diff": -0.3150028695772589,
+      "end_diff": -0.8278710849001816,
+      "local_min_vs_baseline": 0.022258892079125757,
+      "paper_min_vs_baseline": 0.35486080703789047
+    },
+    "0.82": {
+      "local_baseline_reward": 3.8286833402196345,
+      "local_min_vs_nodrift": 0.008961366418182131,
+      "paper_min_vs_nodrift": 0.460679678486818,
+      "local_end_vs_nodrift": 0.2606653066795853,
+      "paper_end_vs_nodrift": 0.9575196080570141,
+      "min_diff": -0.4517183120686359,
+      "end_diff": -0.6968543013774288,
+      "local_min_vs_baseline": 0.014867413156544272,
+      "paper_min_vs_baseline": 0.6884634668962352
+    },
+    "0.33": {
+      "local_baseline_reward": 3.8286833402196345,
+      "local_min_vs_nodrift": 0.11884707867904537,
+      "paper_min_vs_nodrift": 0.8218620620807007,
+      "local_end_vs_nodrift": 0.35516717384812235,
+      "paper_end_vs_nodrift": 0.9436920671042767,
+      "min_diff": -0.7030149834016552,
+      "end_diff": -0.5885248932561543,
+      "local_min_vs_baseline": 0.11527682052345971,
+      "paper_min_vs_baseline": 1.0082479221118101
+    },
+    "0.0": {
+      "local_baseline_reward": 3.8286833402196345,
+      "local_min_vs_nodrift": 1.0,
+      "paper_min_vs_nodrift": 1.0,
+      "local_end_vs_nodrift": 1.0,
+      "paper_end_vs_nodrift": 1.0,
+      "min_diff": 0.0,
+      "end_diff": 0.0,
+      "local_min_vs_baseline": 0.0,
+      "paper_min_vs_baseline": 0.9999597137057114
+    },
+    "-0.33": {
+      "local_baseline_reward": 3.8286833402196345,
+      "local_min_vs_nodrift": 0.0757248179822812,
+      "paper_min_vs_nodrift": 0.7227613799218258,
+      "local_end_vs_nodrift": 0.523790358549445,
+      "paper_end_vs_nodrift": 0.9413084438361639,
+      "min_diff": -0.6470365619395446,
+      "end_diff": -0.41751808528671885,
+      "local_min_vs_baseline": 0.12560009895282295,
+      "paper_min_vs_baseline": 0.951159307555912
+    },
+    "-0.82": {
+      "local_baseline_reward": 3.8286833402196345,
+      "local_min_vs_nodrift": 0.044626400619533865,
+      "paper_min_vs_nodrift": 0.6423412642774928,
+      "local_end_vs_nodrift": 0.13093492154608166,
+      "paper_end_vs_nodrift": 1.0256457655667477,
+      "min_diff": -0.597714863657959,
+      "end_diff": -0.894710844020666,
+      "local_min_vs_baseline": 0.0661877582477401,
+      "paper_min_vs_baseline": 1.094416463548877
+    },
+    "-1.6": {
+      "local_baseline_reward": 3.8286833402196345,
+      "local_min_vs_nodrift": 0.0014235648741361896,
+      "paper_min_vs_nodrift": 0.08347736341883243,
+      "local_end_vs_nodrift": 0.12984734588860675,
+      "paper_end_vs_nodrift": 1.020273427767374,
+      "min_diff": -0.08205379854469623,
+      "end_diff": -0.8904260818787673,
+      "local_min_vs_baseline": 0.0022799767880736115,
+      "paper_min_vs_baseline": 0.13722645832405306
+    }
+  },
+  "slow_min_local": 0.0757248179822812,
+  "slow_min_paper": 0.7227613799218258,
+  "fast_min_local": 0.0014235648741361896,
+  "fast_min_paper": 0.08347736341883243,
+  "asymmetry_local": -0.012474373502598125,
+  "asymmetry_paper": -0.2454234445351608
+}

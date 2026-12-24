@@ -1,6 +1,6 @@
 # 逐篇实现清单
 
-共 124 篇，843 项运行记录（含本地模拟与分析）；完整复现 27 篇。
+共 124 篇，856 项运行记录（含本地模拟与分析）；完整复现 27 篇。
 
 查跨方向的论文、方法和原文，可打开 [AI × 量子计算逐篇书目](docs/AI_QUANTUM_PAPERS.md)。本表按实现登记统计。
 
@@ -12,7 +12,7 @@
 | --- | ---: | --- |
 | [原子重排](directions/rearrangement/PAPERS.md) | 10 | 93 项运行记录；完整复现 0 篇 |
 | [成像、光镊生成与读出](directions/imaging-readout/PAPERS.md) | 7 | 50 项运行记录；完整复现 0 篇 |
-| [实验控制与自动优化](directions/control/PAPERS.md) | 74 | 316 项运行记录；完整复现 18 篇 |
+| [实验控制与自动优化](directions/control/PAPERS.md) | 74 | 329 项运行记录；完整复现 18 篇 |
 | [纠错与神经解码](directions/qec/PAPERS.md) | 31 | 369 项运行记录；完整复现 9 篇 |
 | [编译与调度](directions/compilation/PAPERS.md) | 2 | 15 项运行记录；完整复现 0 篇 |
 
@@ -870,3 +870,16 @@
 - [Bowen 与 Bose 的传送退极化信道](directions/control/results/bowen-teleportation-depolarizing-20261220/metrics.json)：式 (1) 显式电路误差 1.67e-16，可分界限与 Weyl 谱达标，式 (22)-(23) 谱分解矩阵对数误差 1.07e-14。式 (25) 按论文 Haar 平均口径成立：500 资源 x 400 输入平均最大违背 -0.0137；单输入恒等式 C-F = h(r)Σt(1-t)x² 验算至 1e-15。论文逐输入推理前提有反例（F = 1.0197 > C = 0.6537），保留为辅助发现。 限制：式 (25) 的正确口径是 Haar 平均（论文式 20），经 codex astra 第一轮评审更正；式 (22) 矩阵对数实现经第二轮评审修正。重判完整复现。
 - [Huelga 等的频率标准纠缠改进](directions/control/results/huelga-ramsey-entanglement-20261220/metrics.json)：式 (14) 共同极限差 0.0。图 4 虚线 1.93/3.46/4.77/5.90/6.89% 对读数最大差 0.091；实线 3.18/5.28/6.86/8.14/9.20% 最大差 0.201 个百分点。脚注 15 改进 1.924%。 限制：图 4 为读图对照（容差 0.6/0.8 个百分点）。实线用对称子空间精确 QFI 代替原文算法。
 - [Knill-Laflamme-Milburn 线性光学](directions/control/results/klm-linear-optics-20261220/metrics.json)：NS1 概率 1/4、c-sign 1/16、BM1 传送 1/2 误差 ≤2.22e-16。BMn 显式仿真 n=1,2,3 成功率 0.5/0.6667/0.75，条件态含记录相位误差 5.55e-16。傅里叶移位恒等式 ≤1.9e-15。 限制：初版三处错误（复数 permanent 截断、移位比较方向、BMn 未显式仿真）已修正，原结果作废。第 VIII 节阈值与资源估计未仿真。
+- [MOT 图 5a 初始训练 30,000 回合](directions/control/results/mot-fig5a-init-20261224/metrics.json)：heatup 1,000 + 训练 29,000（发布配置减半，种子 42），最终评估策略奖励 4.076、参照 3.746。 限制：30k 是否含 heatup 为推断设置；策略权重与作者不逐位一致（PyTorch 移植）。
+- [MOT 图 5a 部署期 漂移 1.6 Γ/10⁴ 回合（叠加模式）](directions/control/results/mot-fig5a-r1.6-20261224/metrics.json)：110,000 回合部署（探索关、学习继续、漂移叠加在 U(-5,10) MHz 随机偏移上、回放承继）。速率 1.6。 限制：漂移与随机偏移的叠加为推断设置（原文 additional change）；replace 模式敏感性运行另登记。
+- [MOT 图 5a 部署期 漂移 0.82 Γ/10⁴ 回合（叠加模式）](directions/control/results/mot-fig5a-r0.82-20261224/metrics.json)：110,000 回合部署（探索关、学习继续、漂移叠加在 U(-5,10) MHz 随机偏移上、回放承继）。速率 0.82。 限制：漂移与随机偏移的叠加为推断设置（原文 additional change）；replace 模式敏感性运行另登记。
+- [MOT 图 5a 部署期 漂移 0.33 Γ/10⁴ 回合（叠加模式）](directions/control/results/mot-fig5a-r0.33-20261224/metrics.json)：110,000 回合部署（探索关、学习继续、漂移叠加在 U(-5,10) MHz 随机偏移上、回放承继）。速率 0.33。 限制：漂移与随机偏移的叠加为推断设置（原文 additional change）；replace 模式敏感性运行另登记。
+- [MOT 图 5a 部署期 漂移 0 Γ/10⁴ 回合（叠加模式）](directions/control/results/mot-fig5a-r0-20261224/metrics.json)：110,000 回合部署（探索关、学习继续、漂移叠加在 U(-5,10) MHz 随机偏移上、回放承继）。速率 0。 限制：漂移与随机偏移的叠加为推断设置（原文 additional change）；replace 模式敏感性运行另登记。
+- [MOT 图 5a 部署期 漂移 -0.33 Γ/10⁴ 回合（叠加模式）](directions/control/results/mot-fig5a-r-0.33-20261224/metrics.json)：110,000 回合部署（探索关、学习继续、漂移叠加在 U(-5,10) MHz 随机偏移上、回放承继）。速率 -0.33。 限制：漂移与随机偏移的叠加为推断设置（原文 additional change）；replace 模式敏感性运行另登记。
+- [MOT 图 5a 部署期 漂移 -0.82 Γ/10⁴ 回合（叠加模式）](directions/control/results/mot-fig5a-r-0.82-20261224/metrics.json)：110,000 回合部署（探索关、学习继续、漂移叠加在 U(-5,10) MHz 随机偏移上、回放承继）。速率 -0.82。 限制：漂移与随机偏移的叠加为推断设置（原文 additional change）；replace 模式敏感性运行另登记。
+- [MOT 图 5a 部署期 漂移 -1.6 Γ/10⁴ 回合（叠加模式）](directions/control/results/mot-fig5a-r-1.6-20261224/metrics.json)：110,000 回合部署（探索关、学习继续、漂移叠加在 U(-5,10) MHz 随机偏移上、回放承继）。速率 -1.6。 限制：漂移与随机偏移的叠加为推断设置（原文 additional change）；replace 模式敏感性运行另登记。
+- [MOT 图 5a 部署期 漂移 1.6 Γ/10⁴ 回合（替换模式敏感性）](directions/control/results/mot-fig5a-rep-r1.6-20261224/metrics.json)：110,000 回合部署（探索关、学习继续、漂移替换随机偏移）。速率 1.6。修正归一化后对无漂移参照末段比值见 rep-compare 指标；向共振侧 0.29/0.30，远红侧 0.02/0.04。 限制：推断设置的敏感性批次（原文未写明漂移与随机偏移关系）；同模式 rate 0 参照运行中，当前参照为叠加批次 rate 0（同一初始检查点，部署期偏移分布不同为近似）。
+- [MOT 图 5a 部署期 漂移 0.82 Γ/10⁴ 回合（替换模式敏感性）](directions/control/results/mot-fig5a-rep-r0.82-20261224/metrics.json)：110,000 回合部署（探索关、学习继续、漂移替换随机偏移）。速率 0.82。修正归一化后对无漂移参照末段比值见 rep-compare 指标；向共振侧 0.29/0.30，远红侧 0.02/0.04。 限制：推断设置的敏感性批次（原文未写明漂移与随机偏移关系）；同模式 rate 0 参照运行中，当前参照为叠加批次 rate 0（同一初始检查点，部署期偏移分布不同为近似）。
+- [MOT 图 5a 部署期 漂移 -0.82 Γ/10⁴ 回合（替换模式敏感性）](directions/control/results/mot-fig5a-rep-r-0.82-20261224/metrics.json)：110,000 回合部署（探索关、学习继续、漂移替换随机偏移）。速率 -0.82。修正归一化后对无漂移参照末段比值见 rep-compare 指标；向共振侧 0.29/0.30，远红侧 0.02/0.04。 限制：推断设置的敏感性批次（原文未写明漂移与随机偏移关系）；同模式 rate 0 参照运行中，当前参照为叠加批次 rate 0（同一初始检查点，部署期偏移分布不同为近似）。
+- [MOT 图 5a 部署期 漂移 -1.6 Γ/10⁴ 回合（替换模式敏感性）](directions/control/results/mot-fig5a-rep-r-1.6-20261224/metrics.json)：110,000 回合部署（探索关、学习继续、漂移替换随机偏移）。速率 -1.6。修正归一化后对无漂移参照末段比值见 rep-compare 指标；向共振侧 0.29/0.30，远红侧 0.02/0.04。 限制：推断设置的敏感性批次（原文未写明漂移与随机偏移关系）；同模式 rate 0 参照运行中，当前参照为叠加批次 rate 0（同一初始检查点，部署期偏移分布不同为近似）。
+- [MOT 图 5a 部署期 无漂移参照（替换模式）](directions/control/results/mot-fig5a-rep-r0-20261224/metrics.json)：110,000 回合部署，漂移替换随机偏移下 rate 0：偏移恒为零，奖励约 7.3，作为替换批次同模式参照。 限制：参照批次：rate 0 时替换模式等价于恒定零偏移，与叠加批次的随机偏移 regime 不同。
