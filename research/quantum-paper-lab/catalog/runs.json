@@ -8569,8 +8569,8 @@
    "id": "control-bowen-teleportation-depolarizing",
    "direction": "control",
    "title": "Bowen 与 Bose 的传送退极化信道",
-   "summary": "式 (1) 显式电路误差 1.67e-16，可分界限与 Weyl 谱达标，式 (22)-(23) 误差 0.0。式 (25) 按论文 Haar 平均口径成立：500 资源 × 400 输入平均最大违背 -0.0137；单输入恒等式 C-F = h(r)Σt(1-t)x² 验算至 1e-15。论文逐输入推理前提有反例（F = 0.9654 > C = 0.6641），保留为辅助发现。",
-   "limitations": "式 (25) 的正确口径是 Haar 平均（论文式 20），初版单输入检验口径经 codex astra 评审更正；评审后重判为完整复现。最优利用约定（主分量最大）按原文第 2 页。未发现勘误。",
+   "summary": "式 (1) 显式电路误差 1.67e-16，可分界限与 Weyl 谱达标，式 (22)-(23) 谱分解矩阵对数误差 1.07e-14。式 (25) 按论文 Haar 平均口径成立：500 资源 x 400 输入平均最大违背 -0.0137；单输入恒等式 C-F = h(r)Σt(1-t)x² 验算至 1e-15。论文逐输入推理前提有反例（F = 1.0197 > C = 0.6537），保留为辅助发现。",
+   "limitations": "式 (25) 的正确口径是 Haar 平均（论文式 20），经 codex astra 第一轮评审更正；式 (22) 矩阵对数实现经第二轮评审修正。重判完整复现。",
    "metrics_path": "directions/control/results/bowen-teleportation-depolarizing-20261220/metrics.json",
    "run_path": "directions/control/results/bowen-teleportation-depolarizing-20261220/run.json",
    "paper_reproduced": true

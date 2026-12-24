@@ -50,7 +50,7 @@ class BowenTeleportationDepolarizing(unittest.TestCase):
             self.assertLess(res["weyl_d3_spectrum_max_err"], 1e-12)
             self.assertLess(res["eq22_singlet_relent_max_err"], 1e-10)
             # Eq. (25) holds for the Haar-averaged quantities of the paper
-            self.assertLess(res["eq25_capacity_bound"]["max_violation_avg"], 1e-4)
+            self.assertLess(res["eq25_capacity_bound"]["max_violation_avg"], 1e-6)
             # the paper's per-input premise is false (documented counterexample)
             self.assertGreater(res["eq25_per_input_counterexample"]["violation"], 0.3)
 

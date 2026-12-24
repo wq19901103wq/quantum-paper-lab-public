@@ -155,13 +155,21 @@ def run(output, plot=False):
     weyl_spectrum_err = float(np.max(np.abs(eig3 - np.sort(probs3)[::-1])))
     rows.append(dict(section="eq19_qudit", idx=3, val1=weyl_spectrum_err, val2=float(-np.sum(probs3 * np.log2(probs3))), val3=0.0))
 
-    # 4. Eq. (22)-(23): S(|Psi+><Psi+| || rho_out) = -log F holds for Bell-diagonal outputs
+    # 4. Eq. (22)-(23): S(|Psi+><Psi+| || rho_out) = -log F holds for Bell-diagonal outputs.
+    # rho_out = sum_i p_i (sigma_i x I) |Psi+><Psi+| (sigma_i x I) is the 4x4 entanglement-
+    # swapping output (Eq. 17 with gamma = |Psi+><Psi+|). NOTE: the matrix logarithm must be
+    # computed via the spectral decomposition; np.log() is elementwise and produces NaN on the
+    # zero eigenvalues (this silently invalidated the first version of this check).
     max_eq22_err = 0.0
     for _ in range(50):
         p = rng.dirichlet(np.ones(4))
         rho_out = sum(p[i] * (np.kron(PAULIS[i], I2) @ BELLS[0] @ np.kron(PAULIS[i], I2)) for i in range(4))
         s_ana = relative_entropy_singlet(rho_out)
-        s_direct = float(-np.trace(BELLS[0] @ (np.log(rho_out + 1e-300 * np.eye(4)))).real)
+        evals4, evecs4 = np.linalg.eigh(rho_out)
+        log_out = (evecs4 * np.log(np.maximum(evals4, 1e-300))) @ evecs4.conj().T
+        s_direct = float(-np.trace(BELLS[0] @ log_out).real)
+        if not (math.isfinite(s_ana) and math.isfinite(s_direct)):
+            raise ValueError("non-finite relative entropy in Eq. (22) check")
         max_eq22_err = max(max_eq22_err, abs(s_ana - s_direct))
     rows.append(dict(section="eq22_relent", idx=0, val1=max_eq22_err, val2=0.0, val3=0.0))
 
@@ -206,7 +214,7 @@ def run(output, plot=False):
                      val2=per_input_worst["violation"], val3=0.0))
 
     passed = (max_channel_err < 1e-12 and max_sep_relent_viol < 1e-10 and weyl_spectrum_err < 1e-12
-              and max_eq22_err < 1e-10 and eq25["max_violation_avg"] < 1e-4)
+              and max_eq22_err < 1e-10 and eq25["max_violation_avg"] < 1e-6)
     metrics = dict(
         paper_reproduced=bool(passed),
         eq1_circuit_max_err=max_channel_err,

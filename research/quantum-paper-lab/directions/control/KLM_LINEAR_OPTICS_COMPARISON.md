@@ -15,7 +15,7 @@
 | 第 V 节：c-sign 以概率 1/16 实现（第 V 节） | 显式仿真误差 < 10⁻¹² | 1/16 | 0.0625，最大误差 1.11×10⁻¹⁶ | — | 支持 | `csign_success_prob`、`csign_max_err` |
 | 第 VI A 节：BM₁ 传送概率 1/2（第 VI A 节） | 显式仿真误差 < 10⁻¹² | 1/2 | 0.5，最大误差 2.22×10⁻¹⁶ | — | 支持 | `bm1_teleport_success_prob`、`bm1_teleport_max_err` |
 | 第 VI B 节：P_k F_{n+1} = F_{n+1} S_k（先循环移位模式再加傅里叶），对每个 k 成立（第 VI B 节） | 更正比较方向后对每个 k 误差 < 10⁻¹² | 移位恒等式 | n = 1–5、k = 1..n 误差 ≤ 1.9×10⁻¹⁵ | — | 支持（初版只测了残留的 k = 2 且按行移位比较得 0.7–1.0，为检查错误，已更正） | `near_deterministic_teleportation[].fourier_shift_err` |
-| 第 VI B 节：BMₙ 成功率 n/(n+1)，输出在模式 n+k，相位 ω^{m(r)} 可校正（第 VI B 节） | n = 1,2,3 显式仿真误差 < 10⁻¹⁰ | n/(n+1) | 实测成功率 0.5 / 0.66667 / 0.75（与理论差 ≤ 5.6×10⁻¹⁷）；条件态误差 5.55×10⁻¹⁶、成功率误差 ≤ 5.6×10⁻¹⁷（逐 n 记录） | — | 支持 | `bmN_explicit_simulation`（`measured_success_prob`、`state_max_err`、`success_max_err`） |
+| 第 VI B 节：BMₙ 成功率 n/(n+1)，输出在模式 n+k，相位 ω^{m(r)} 可校正（第 VI B 节） | n = 1,2,3 显式仿真误差 < 10⁻¹⁰ | n/(n+1) | 实测成功率 0.5 / 0.66667 / 0.75（与理论差 ≤ 5.6×10⁻¹⁶）；条件态误差 ≤ 4.97×10⁻¹⁶、成功率误差 ≤ 5.6×10⁻¹⁶（逐 n 记录） | — | 支持 | `bmN_explicit_simulation`（`measured_success_prob`、`state_max_err`、`success_max_err`） |
 
 辅助项与失败记录：论文第 VI B 节证明段写输出出现在“mode 2n−k+1”，与同节主张段及副产品模式占据（“modes 2n−l in state 1 for 0≤l<(n−k)”，即可变模式为 n+k）不一致；显式仿真按 n+k 提取时条件态全部纯且成功率恰为 n/(n+1)，按 2n−k+1 则不对，故采信 n+k，证明段的 2n−k+1 按笔误处理。2026-12-20 初版 `fourier_shift_err` 为 0.85–1.0（比较方向错误且只测单个残留 k）却判 `paper_reproduced=true`，属失败被掩盖；`fock_transform_matrix` 的 `float(...)` 截断复振幅虚部，使 BMₙ 显式仿真相位错误；n/(n+1) 原只断言公式未做协议仿真。三处均于 2026-12-24 修正并重跑，原结果作废（protocol.md 事后调整节）。第 VII 节单光子源、第 VIII 节容错阈值 T_d 与资源估计为理论分析，无仿真目标，未算。
 

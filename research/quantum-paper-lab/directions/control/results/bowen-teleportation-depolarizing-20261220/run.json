@@ -13,8 +13,8 @@
   "paper_id": "doi:10.1103/PhysRevLett.87.267901",
   "paper_reproduced": true,
   "scope": "标准传送的广义退极化信道恒等式、相对熵度量、可分界限与容量上界",
-  "result": "式 (1) 与显式三比特传送电路最大差 1.67e-16；可分资源相对熵界违反量 2.22e-16；d=3 Weyl 谱误差 3.33e-16；式 (22)-(23) 误差 0.0。式 (25) 按论文 Haar 平均口径成立：500 资源 × 400 输入平均最大违背 -0.0137；单输入恒等式 C-F = h(r)Σt(1-t)x² 验算至 1e-15。论文逐输入推理前提有反例（F=0.9654>C=0.6641），保留为辅助发现。",
-  "limitations": "式 (25) 的正确口径是 Haar 平均（论文式 20），初版单输入检验口径有误，经 codex astra 评审更正。论文逐输入前提不成立不改变平均主张的判定。",
+  "result": "式 (1) 与显式三比特传送电路最大差 1.67e-16；可分资源相对熵界违反量 2.22e-16；d=3 Weyl 谱误差 3.33e-16；式 (22)-(23) 谱分解矩阵对数最大差 1.07e-14。式 (25) 按论文 Haar 平均口径成立：500 资源 x 400 输入平均最大违背 -0.0137；单输入恒等式 C-F = h(r)Σt(1-t)x² 验算至 1e-15。论文逐输入推理前提有反例（种子 7 下 F=1.0197>C=0.6537），保留为辅助发现。",
+  "limitations": "式 (25) 的正确口径是 Haar 平均（论文式 20）；初版单输入检验口径经 codex astra 第一轮评审更正，式 (22) 矩阵对数实现经第二轮评审修正。论文逐输入前提不成立作为辅助发现保留。",
   "python": "3.9.6",
   "dependencies": "NumPy 2.0.2, SciPy 1.13.1, Matplotlib (plot).",
   "command": [
@@ -34,11 +34,11 @@
   ],
   "reproduction_guide": "BOWEN_TELEPORTATION_DEPOLARIZING_COMPARISON.md",
   "sha256": {
-    "scripts/bowen_teleportation_depolarizing.py": "a0a02ca346c233ee7314c8a86da7798ca353199cda158e4789dc175364202cb8",
-    "tests/test_bowen_teleportation_depolarizing.py": "d6dd838c1d952e8cd09d480cb07734b648a23e8ade1c20153f0959e26feacd36",
-    "results/bowen-teleportation-depolarizing-20261220/protocol.md": "ac726e0fb206e4dfc7f2ae0fea5a61da1fda4e7f83c19e2f5bfe24fddb358e53",
-    "results/bowen-teleportation-depolarizing-20261220/metrics.json": "8b27ba60399b8c44ed6d613aae1a438a20c9c3335445b4b1b585d8ff13d17539",
-    "results/bowen-teleportation-depolarizing-20261220/comparison.csv": "33295ebcc3ebaac418816eae7e8ce939f2d75484a268350f4059acfe72906541",
+    "scripts/bowen_teleportation_depolarizing.py": "b710f8fa36dcc2081810be67aaa9da809dcb1ec5377578838a75ae4d6ce83a6f",
+    "tests/test_bowen_teleportation_depolarizing.py": "758af5def722dc4f1824ce9e5c29f063fbae38a29ee3e6a9ae69445661901d73",
+    "results/bowen-teleportation-depolarizing-20261220/protocol.md": "4b35561d71f64452270a5f9f0f231dff91fb16d8034e864eba9d1e1b581eb13b",
+    "results/bowen-teleportation-depolarizing-20261220/metrics.json": "403d1d3cd99b669668bbe213249cd2880e3394b93a2080631616635519607dd6",
+    "results/bowen-teleportation-depolarizing-20261220/comparison.csv": "73bc5bb1aba5393c6108154c39cb2ea97959fbf16209c0dbdea58e1a56847ea7",
     "results/bowen-teleportation-depolarizing-20261220/comparison.png": "37d306fccccfd8eeb0a834887e1343a8a89c3b336d2d08dd676dc1c7adb397c8"
   },
   "result_kind": "simulation",

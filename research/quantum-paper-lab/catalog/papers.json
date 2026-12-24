@@ -9933,7 +9933,7 @@
    ],
    "author_code_status": "none_found",
    "reusable_part": "部分复现。式 (1) 显式传送电路误差 1.67e-16；可分界限与 d=3 Weyl 谱达标；式 (25) F ≤ C̄ 在 p0 < 1/2 有反例（F = 0.9654 > C = 0.6641），p0 ≥ 1/2 无违背。",
-   "missing_conditions": "式 (25) 的正确口径是 Haar 平均（论文式 20）；初版单输入检验口径经 codex astra 评审更正。论文逐输入前提不成立作为辅助发现保留。",
+   "missing_conditions": "式 (25) 的正确口径是 Haar 平均（论文式 20），经 codex astra 评审更正；式 (22) 矩阵对数经第二轮评审修正。论文逐输入前提不成立作为辅助发现保留。",
    "comparison_notes": "完整复现。式 (1)、(19)、(22)-(25) 全部支持；逐输入推理前提不成立为辅助发现。详见 directions/control/BOWEN_TELEPORTATION_DEPOLARIZING_COMPARISON.md。",
    "sources": [
     {
@@ -9950,14 +9950,14 @@
    "experiments": [
     "control-bowen-teleportation-depolarizing"
    ],
-   "implementation_summary": "完整复现。式 (1) 显式传送电路误差 1.67e-16；可分界限与 d=3 Weyl 谱达标；式 (22)-(23) 误差 0.0。式 (25) 按论文 Haar 平均口径成立：500 资源 × 400 输入平均最大违背 -0.0137，单输入恒等式验算至 1e-15。论文逐输入推理前提有反例（F=0.9654>C=0.6641），保留为辅助发现，不改变平均主张判定。",
+   "implementation_summary": "完整复现。式 (1) 显式传送电路误差 1.67e-16；可分界限与 d=3 Weyl 谱达标；式 (22)-(23) 谱分解矩阵对数误差 1.07e-14。式 (25) 按论文 Haar 平均口径成立：500 资源 x 400 输入平均最大违背 -0.0137，单输入恒等式验算至 1e-15。论文逐输入推理前提有反例（F=1.0197>C=0.6537），保留为辅助发现，不改变平均主张判定。",
    "reproduction_validation": {
     "paper_version": "Physical Review Letters 87, 267901 (2001)；arXiv:quant-ph/0107132",
     "data_split": "论文参数，无数据划分。",
     "protocol": "原判据见 results 目录 protocol.md，实算范围与差异见对照报告。",
     "reported_metrics": "部分复现。式 (25) 存在明确反例，其余核心公式全部支持。详见 directions/control/BOWEN_TELEPORTATION_DEPOLARIZING_COMPARISON.md。",
-    "observed_metrics": "完整复现。式 (1) 显式传送电路误差 1.67e-16；可分界限与 d=3 Weyl 谱达标；式 (22)-(23) 误差 0.0。式 (25) 按论文 Haar 平均口径成立：500 资源 × 400 输入平均最大违背 -0.0137，单输入恒等式验算至 1e-15。论文逐输入推理前提有反例（F=0.9654>C=0.6641），保留为辅助发现，不改变平均主张判定。",
-    "remaining_differences": "式 (25) 的正确口径是 Haar 平均（论文式 20）；初版单输入检验口径经 codex astra 评审更正。论文逐输入前提不成立作为辅助发现保留。"
+    "observed_metrics": "完整复现。式 (1) 显式传送电路误差 1.67e-16；可分界限与 d=3 Weyl 谱达标；式 (22)-(23) 谱分解矩阵对数误差 1.07e-14。式 (25) 按论文 Haar 平均口径成立：500 资源 x 400 输入平均最大违背 -0.0137，单输入恒等式验算至 1e-15。论文逐输入推理前提有反例（F=1.0197>C=0.6537），保留为辅助发现，不改变平均主张判定。",
+    "remaining_differences": "式 (25) 的正确口径是 Haar 平均（论文式 20），经 codex astra 评审更正；式 (22) 矩阵对数经第二轮评审修正。论文逐输入前提不成立作为辅助发现保留。"
    }
   },
   {
