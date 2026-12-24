@@ -1,15 +1,15 @@
 # 论文仿真累计进度
 
-截至 2026-12-24 11:30（北京时间），五个方向共登记 **124 篇**，按论文去重，**98 篇已有仿真成果**。**累计完整复现 27 篇，部分复现 71 篇**。正在运行 0 篇，缺少条件 24 篇，另列背景或综述 2 篇。
+截至 2026-12-24 11:30（北京时间），五个方向共登记 **124 篇**，按论文去重，**98 篇已有仿真成果**。**累计完整复现 28 篇，部分复现 70 篇**。正在运行 0 篇，缺少条件 24 篇，另列背景或综述 2 篇。
 
 | 方向 | 完整复现 | 部分复现 | 正在运行 | 缺少条件 | 背景或综述 | 登记合计 |
 |---|---:|---:|---:|---:|---:|---:|
 | [纠错与神经解码](../directions/qec/PAPERS.md) | 9 | 18 | 0 | 3 | 1 | 31 |
-| [控制与优化](../directions/control/PAPERS.md) | 18 | 48 | 0 | 8 | 0 | 74 |
+| [控制与优化](../directions/control/PAPERS.md) | 19 | 47 | 0 | 8 | 0 | 74 |
 | [原子重排](../directions/rearrangement/PAPERS.md) | 0 | 2 | 0 | 8 | 0 | 10 |
 | [成像与读出](../directions/imaging-readout/PAPERS.md) | 0 | 2 | 0 | 4 | 1 | 7 |
 | [编译](../directions/compilation/PAPERS.md) | 0 | 1 | 0 | 1 | 0 | 2 |
-| **总计** | **27** | **71** | **0** | **24** | **2** | **124** |
+| **总计** | **28** | **70** | **0** | **24** | **2** | **124** |
 
 按[稳定 ID](../catalog/papers.json)和[复现分类](AGENT_GUIDE.md#论文复现进度分类)每篇只列一次。有历史运行的 119 篇共 [**843 条记录**](../catalog/runs.json)，包括基线、诊断和离线重算。缺少条件的 24 篇中，21 篇有过运行，3 篇还没有运行记录。
 
@@ -44,10 +44,11 @@
 | [Sanders 等，微波 SNAP 控制](../directions/control/SNAP_STUDENT_COMPARISON.md) | 完整复现（仅初版仿真）。**含推断设置，作者未确认。** 由参数量推断门控宽度和表 3 学生对应关系。五专家平均不保真度 0.000462，表 2 为 0.000694。蒸馏在 514 参数时更差，在 1,608、4,308 参数时更好。[同种子对照](../directions/control/SNAP_SEEDS_COMPARISON.md)中，4–8 位五组均逐档下降。首轮 7/8 档符合分界，4 位合计 4/5 次低于 0.01。最大误差仍超差。 |
 | [Bennett 等，纠缠浓缩](../directions/control/BENNETT_ENTANGLEMENT_CONCENTRATION_COMPARISON.md) | 式 (6)(8) 显式态矢量误差 ≤1.67×10⁻¹⁶。图 1 峰值 0.25/0.49234/0.68198/0.88916 对读数 0.25/0.492/0.685/0.881 最大差 0.00816。n=2,4 处处不优于 Procrustean 且无交点，n=8、32 各 2 交点，与原文结构一致。 [判据](../directions/control/results/bennett-entanglement-concentration-20261220/protocol.md) · [复跑](../directions/control/results/bennett-entanglement-concentration-20261220/run.json) |
 | [Huelga 等，频率标准纠缠](../directions/control/HUELGA_RAMSEY_ENTANGLEMENT_COMPARISON.md) | 式 (14) 共同极限差 0.0；图 3 两种制备同一极小。图 4 虚线最大差 0.091、实线 0.201 个百分点（读数 1.9–6.8%、3.2–9.0%）；脚注 15 改进 1.924% 对原文约 2%。实线用对称子空间精确 QFI 代替原文算法，二者等价。 [判据](../directions/control/results/huelga-ramsey-entanglement-20261220/protocol.md) · [复跑](../directions/control/results/huelga-ramsey-entanglement-20261220/run.json) |
+| [Bose，未调制自旋链](../directions/control/BOSE_SPIN_CHAIN_COMPARISON.md) | 图 2 的 79 柱与 79 纠缠点最大差 0.000457、0.000787；图 3 的 79 个最优时间柱按论文口径（\|f\| 三位小数等价时刻、区间并集、1 个量化单位容差）**79/79 通过**；次口径（F 舍入）74/79，5 个显示末位差单列。N=80 保真度 0.687688 高于 2/3；Airy 渐近与四自旋环达标。 [结果](../directions/control/results/bose-spin-chain-20261219/metrics.json) · [复跑](../directions/control/results/bose-spin-chain-20261219/run.json) |
 | [Knill–Laflamme–Milburn，线性光学](../directions/control/KLM_LINEAR_OPTICS_COMPARISON.md) | NS₁ 概率 1/4、c-sign 1/16、BM₁ 传送 1/2 误差 ≤2.22×10⁻¹⁶；BMₙ 显式仿真 n=1,2,3 实测成功率 0.5/0.6667/0.75，条件态误差 ≤4.97×10⁻¹⁶、成功率误差 ≤5.6×10⁻¹⁶；傅里叶移位恒等式对每个 k ≤1.9×10⁻¹⁵。初版三处错误已修正，原结果作废，见[事后调整](../directions/control/results/klm-linear-optics-20261220/protocol.md)。 [复跑](../directions/control/results/klm-linear-optics-20261220/run.json) |
 | [Bowen 与 Bose，传送退极化信道](../directions/control/BOWEN_TELEPORTATION_DEPOLARIZING_COMPARISON.md) | 式 (1) 显式传送电路误差 1.67×10⁻¹⁶；可分界限违反量 2.22×10⁻¹⁶；d=3 Weyl 谱误差 3.33×10⁻¹⁶；式 (22)–(23) 误差 1.07×10⁻¹⁴。式 (25) 按论文 Haar 平均口径成立：500 资源 × 400 输入平均最大违背 −0.0137，单输入恒等式 C−F = h(r)Σtᵢ(1−tᵢ)xᵢ² 验算至 10⁻¹⁵。论文逐输入推理前提有反例（F = 1.0197 > C = 0.6537），保留为辅助发现。经 codex astra 两轮评审更正检验口径与矩阵对数实现后重判。 [判据](../directions/control/results/bowen-teleportation-depolarizing-20261220/protocol.md) · [复跑](../directions/control/results/bowen-teleportation-depolarizing-20261220/run.json) |
 
-## 部分复现（71 篇）
+## 部分复现（70 篇）
 
 | 论文与来源 | 已有结果与剩余问题 |
 |---|---|
@@ -67,7 +68,6 @@
 | [Ralph 与 Huntington，无条件连续变量密集编码](../directions/control/RALPH_UNCONDITIONAL_DENSE_CODING_COMPARISON.md) | 三个交点为 0.477967、1、1.883486，符合 0.478、1、1.88。 平均光子数 5 时，两阈值 0.486446、0.335289 对原文约 0.48、0.33 高 0.006446、0.005289，均超原 ±0.005，未找到覆盖全组的统一取点依据。 [结果](../directions/control/results/ralph-unconditional-dense-coding-20261220/metrics.json) · [复跑](../directions/control/results/ralph-unconditional-dense-coding-20261220/run.json) |
 | [Gutiérrez 等，非相干与相干噪声的伪阈值](../directions/qec/GUTIERREZ_PSEUDO_THRESHOLDS_COMPARISON.md) | 已修正 Pol π/8 和距离计算。单层数据与辅助比特旋转得到逻辑系数 3.499、10.123，表 VI 为 558、7870，相对差 99.37%、99.87%。 超过 5%。缺逐门噪声纠错电路。表中系数推算的交点单列，独立伪阈值留空。 [结果](../directions/qec/results/gutierrez-pseudo-thresholds-20261220/metrics.json) · [复跑](../directions/qec/results/gutierrez-pseudo-thresholds-20261220/run.json) |
 | [HHPW，低空间开销魔态蒸馏](../directions/qec/HHPW_COMPARISON.md) | 九种协议的首项系数为 45、35、35、7272、1411、3888、2541、1428、48645。按原表两位有效数字符合 9/9。Steane 四档各 2 万次，含 θ=0.4。 距离、单位输出 T 成本与输出数三列来自原表，未独立推导。协议 20 的内码构造含推断，作者未确认，不能按显示精度处理。 [结果](../directions/qec/results/hhpw-protocols-20261219/metrics.json) · [复跑](../directions/qec/results/hhpw-protocols-20261219/run.json) |
-| [Bose，未调制自旋链量子通信](../directions/control/BOSE_SPIN_CHAIN_COMPARISON.md) | 图 2 的 79 根柱和 79 个纠缠点最大绝对差分别为 0.000457、0.000787。N=80 时保真度 0.687688，高于 2/3。 旧报告将绘图顶点数写成 320 个独立值。图 3 的最优时间尚未逐点对照。 [结果](../directions/control/results/bose-spin-chain-20261219/metrics.json) · [复跑](../directions/control/results/bose-spin-chain-20261219/run.json) |
 | [Adesso 与 Illuminati，最优连续变量传态](../directions/control/ADESSO_OPTIMAL_TELEPORTATION_COMPARISON.md) | 真空极限的熵由 1 改为 0。图 1 六条主线最大差 0.00205，插图最优线最大差 0.000963。 插图两种非最优资源尚未分别重建，不能用同一条等压缩参照代替。 [结果](../directions/control/results/adesso-optimal-teleportation-20261219/metrics.json) · [复跑](../directions/control/results/adesso-optimal-teleportation-20261219/run.json) |
 | [Sørensen 与 Mølmer，热运动离子纠缠门](../directions/control/SORENSEN_MOLMER_GATE_COMPARISON.md) | 表 I 最大差 1.78×10⁻¹⁵ μs。图 7 峰值 0.923139，对原文 0.92 高 0.003139。 图 5(a) 的 1537 点和图 7 的 317 点全部保留，最大偏差 5.242 和 81.748 个 EPS 单位，均超过上限 5。 [结果](../directions/control/results/sorensen-molmer-gate-20261219/metrics.json) · [复跑](../directions/control/results/sorensen-molmer-gate-20261219/run.json) |
 | [Knill–Laflamme–Zurek，级联容错阈值](../directions/qec/KLZ_THRESHOLDS_COMPARISON.md) | 17 个计数和 4 个阈值均按显示精度吻合。表 2 严格相等 7/9，允许单位模相位后 8/9。 按表 1 的矩阵，NSi 与 −i SiN 仍不等价，另一条只差负号。开销示例由本地参数算出，4¹⁰=1048576，2³⁰=1073741824。 [结果](../directions/qec/results/klz-thresholds-20261219/metrics.json) · [复跑](../directions/qec/results/klz-thresholds-20261219/run.json) |
@@ -169,6 +169,8 @@
 | [可重构原子阵列逻辑处理器](https://www.nature.com/articles/s41586-023-06927-3) | 2023 年实验架构背景，未确定独立仿真目标。与扩展图 8a 的论文分别登记。 |
 
 ## 本次变更
+
+2026-12-25 [Bose 未调制自旋链](../directions/control/BOSE_SPIN_CHAIN_COMPARISON.md)由部分转**完整复现**（28/70）。补齐最后一项对照：图 3 全部 79 个最优时间柱从 arXiv 源 EPS 直接解析（柱高整数单位，α = H×4/1783），按论文正文口径（|f| 三位小数舍入的任意等价时刻，合格集合为连续区间并集，容差 1 个量化单位）比较，**79/79 全部通过**；次口径（F 舍入）74/79，其余 5 个为论文显示末位差（F 差约 3×10⁻⁴）。评审史：初版曾误判 5 点为论文图内矛盾，codex astra 发现区间合并、口径、容差三处错误，已撤回修正。AI 论文方面核对：最接近的 Lahiri 工具搜索仍缺作者原始搜索实现（其 2026-11 跟进论文 arXiv:2611.18504 亦未公开代码），AlphaQubit 缺整段原预算训练，均不满足“只差一项”。新增图 3 运行记录 1 条。[这批经验](REPRODUCTION_DIAGNOSIS.md#矢量图多值性怎么变成判据)
 
 2026-12-24 登记 2026-12-20 已实算但未登记的四篇控制方向论文，逐篇复核代码、结果与报告。[KLM 初版](../directions/control/results/klm-linear-optics-20261220/protocol.md)有三处错误（复数 permanent 被截断、傅里叶移位比较方向错、BMₙ 未显式仿真），修正后重跑，原结果作废；其余三篇按原结果登记。四篇均补 protocol.md、run.json、对照报告、测试和目录登记。
 

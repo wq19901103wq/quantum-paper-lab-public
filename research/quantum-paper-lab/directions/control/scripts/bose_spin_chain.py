@@ -20,9 +20,15 @@ T_MAX = 4000.0  # in units of 1/J (i.e. 2Jt_0 in [0, 8000])
 # EPS calibration from tick marks (QTransplot1rfinal.eps / QTransplot2rfinal.eps)
 # Fig. 2: x = 899 -> N=0, x = 6188 -> N=80; y = 4614 -> 0, y = 389 -> 1.0
 FIG2_X0, FIG2_X80, FIG2_Y0, FIG2_Y1 = 899.0, 6188.0, 4614.0, 389.0
-# Fig. 3: y = 2172 -> 0, y = 389 -> 4
+# Fig. 3: y = 2172 -> alpha = 0, y = 389 -> alpha = 4 (file y is display-flipped;
+# bars grow from the box bottom at file y=2172 upward by H file units)
 FIG3_Y0, FIG3_Y4 = 2172.0, 389.0
-SOURCE_SHA = "d756ecff35759118f2beaa3a23bcae7ef0cd0db79612413ab76d744b56071ce5"
+# x tick marks every 661 file units = 10 chain sites; box left edge x=899 at N=0.
+FIG3_X0, FIG3_DX = 899.0, 66.1
+EPS_SHA = {
+    "QTransplot1rfinal.eps": "6a40bfcf9482aa64102b885e6f709d63528088bc198d22c808a0aac935dbde37",
+    "QTransplot2rfinal.eps": "6ad0c89689aa4c9b1a41e83991126412f1ecc5fd8b540a7b26c6bfa7e5b6f876",
+}
 
 
 def chain_eigen(N):
@@ -81,10 +87,20 @@ def bose_eps_reference():
     return bars, curve
 
 
+def load_eps(source, name):
+    """Read one EPS from the arXiv source, which may be a tar archive or a directory."""
+    if not Path(source).is_dir() and tarfile.is_tarfile(source):
+        with tarfile.open(source) as tf:
+            return tf.extractfile(name).read().decode("latin1")
+    text = (Path(source) / name).read_text(encoding="latin1")
+    if hashlib.sha256(text.encode("latin1")).hexdigest() != EPS_SHA[name]:
+        raise ValueError(f"{name} does not match the published arXiv source")
+    return text
+
+
 def parse_eps(tar_path):
     """Extract the 79 bars and entanglement polyline from the arXiv MATLAB EPS."""
-    with tarfile.open(tar_path) as tf:
-        f1 = tf.extractfile("QTransplot1rfinal.eps").read().decode("latin1")
+    f1 = load_eps(tar_path, "QTransplot1rfinal.eps")
     bars = []
     for h, _ in re.findall(r"0 (\d+) (?:33|34) 0 0 -\d+ (\d+) 4614 4 MP", f1):
         bars.append((len(bars) + 2, int(h) / (FIG2_Y0 - FIG2_Y1)))
@@ -102,6 +118,76 @@ def parse_eps(tar_path):
         y += dy
         pts.append((pts[-1][0] + 1, (FIG2_Y0 - y) / (FIG2_Y0 - FIG2_Y1)))
     return bars, pts
+
+
+def parse_eps2(source):
+    """Extract the 79 Fig. 3 bars: one vertical rectangle per N, height H -> alpha = H*4/1783.
+
+    The rectangles appear as "0 H 33 0 0 -H X 2172 4 MP" (+34 width variants), ordered by N.
+    """
+    f2 = load_eps(source, "QTransplot2rfinal.eps")
+    bars = []
+    for height, x0 in re.findall(r"^0 (\d+) 3[34] 0 0 -\d+ (\d+) 2172 4 MP$", f2, re.M):
+        bars.append((int(x0), int(height)))
+    if len(bars) != 79:
+        raise ValueError(f"expected 79 Fig. 3 bars, found {len(bars)}")
+    bars.sort()
+    out = {}
+    for idx, (x0, height) in enumerate(bars):
+        N = idx + 2
+        if abs((x0 + 16.5) - (FIG3_X0 + FIG3_DX * N)) > 2.0:
+            raise ValueError(f"Fig. 3 bar position inconsistent for N={N}: x0={x0}")
+        out[N] = height * 4.0 / (FIG3_Y0 - FIG3_Y4)
+    return out
+
+
+EPS_UNIT_DEX = 4.0 / (FIG3_Y0 - FIG3_Y4)  # one integer EPS height unit in alpha
+
+
+def _amplitude_grid(N, t_max=T_MAX):
+    _, w, _, _ = chain_eigen(N)
+    m = np.arange(1, N + 1)
+    eps = 1.0 - np.cos((m - 1) * np.pi / N)
+    n_grid = max(20001, int(t_max * 100))
+    ts = np.linspace(0.0, t_max, n_grid)
+    vals = np.abs(np.exp(-2j * np.outer(ts, eps)) @ w)
+    return ts, vals
+
+
+def qualifying_segments(N, mode="amplitude", f_target=None, t_max=T_MAX):
+    """Qualifying time segments for the Fig. 3 t0 multiplicity rule.
+
+    The paper states t0 may be ANY instance whose maximum (to 3 decimal places) is
+    attained within [0, T_max]. mode="amplitude" uses the paper's stated tie-break on
+    |f| (3 decimals); mode="fidelity" uses the 3-decimal rounding of F (optionally
+    the digitized Fig. 2 bar via f_target). Returns the list of [log10(2 t_lo),
+    log10(2 t_hi)] over each contiguous qualifying run (possibly several disjoint
+    peaks); an empty list means no time qualifies.
+    """
+    ts, vals = _amplitude_grid(N, t_max)
+    a_max = float(np.max(vals))
+    if mode == "amplitude":
+        target = round(a_max, 3)
+        a_lo, a_hi = target - 5.0e-4, min(target + 5.0e-4, a_max)
+    elif mode == "fidelity":
+        f_ref = round(f_target, 3) if f_target is not None else round(0.5 + a_max / 3.0 + a_max * a_max / 6.0, 3)
+        f_lo, f_hi = f_ref - 5.0e-4, f_ref + 5.0e-4
+        a_lo = -1.0 + math.sqrt(max(6.0 * f_lo - 2.0, 0.0))
+        a_hi = -1.0 + math.sqrt(max(6.0 * f_hi - 2.0, 0.0))
+    else:
+        raise ValueError(mode)
+    mask = (vals >= a_lo) & (vals <= a_hi)
+    segments = []
+    idx = np.where(mask)[0]
+    if len(idx) == 0:
+        return segments, a_max
+    start = idx[0]
+    for prev, cur in zip(idx[:-1], idx[1:]):
+        if cur != prev + 1:
+            segments.append((float(ts[start]), float(ts[prev])))
+            start = cur
+    segments.append((float(ts[start]), float(ts[idx[-1]])))
+    return [(math.log10(2.0 * lo), math.log10(2.0 * hi)) for lo, hi in segments], a_max
 
 
 def air_y_scaling(N):
@@ -158,6 +244,33 @@ def run(out_path, source=None, plot=False):
     ring4_amp = abs(np.sum(np.exp(-1j * e4 * math.pi) * np.exp(1j * k4 * 2)) / 4.0)
     scaling_1000 = air_y_scaling(1000)
     scaling_1e12 = air_y_scaling(10**12)
+    # Fig. 3: alpha = log10(2 J t0) bars digitized from the published EPS, compared
+    # against the qualifying time SET (union of disjoint segments; the paper allows any
+    # time whose |f| rounds to the 3-decimal maximum), tolerance = one EPS quantization
+    # unit (4/1783 dex).
+    fig3_bars = parse_eps2(source) if source else json.loads((BASE / "fig3-bars.json").read_text())
+    fig3_rows = []
+    fig3_tol = EPS_UNIT_DEX  # one EPS height unit: the plot data are integer-quantized
+    for r in out_rows:
+        N = r["N"]
+        paper_alpha = fig3_bars[str(N)] if isinstance(fig3_bars, dict) and str(N) in fig3_bars else fig3_bars[N]
+        row3 = {"N": N, "paper_alpha": paper_alpha}
+        for mode, kw in (("amplitude", {}), ("fidelity", {"f_target": r["F_paper_bar"]})):
+            segments, a_max = qualifying_segments(N, mode=mode, **kw)
+            ok = any(lo - fig3_tol <= paper_alpha <= hi + fig3_tol for lo, hi in segments)
+            row3[f"{mode}_segments"] = [[round(lo, 6), round(hi, 6)] for lo, hi in segments]
+            row3[f"{mode}_pass"] = ok
+        row3["pass"] = row3["amplitude_pass"]  # primary criterion: the paper's |f| tie-break
+        row3["a_max"] = a_max
+        fig3_rows.append(row3)
+    fig3_fail = [r["N"] for r in fig3_rows if not r["pass"]]
+    fig3_fail_fidelity = [r["N"] for r in fig3_rows if not r["fidelity_pass"]]
+
+    def _deviation(segments, alpha):
+        if any(lo <= alpha <= hi for lo, hi in segments):
+            return 0.0
+        return min(min(abs(alpha - lo), abs(alpha - hi)) for lo, hi in segments) if segments else None
+    fig3_max_dev = max((_deviation(r["amplitude_segments"], r["paper_alpha"]) or 0.0) for r in fig3_rows)
     milestones = {
         "N2_perfect": round(float(out_rows[0]["F_calc"]), 3) == 1.0,
         "N4_perfect": round(float(out_rows[2]["F_calc"]), 3) == 1.0,
@@ -170,13 +283,22 @@ def run(out_path, source=None, plot=False):
         "ring4_perfect": abs(ring4_amp - 1.0) < 1e-12,
         "airy_1000_0_135": abs(scaling_1000 - 0.135) < 0.001,
         "airy_1e12_1_35e_4": abs(scaling_1e12 - 1.35e-4) < 1e-7,
+        "fig3_comparison_completed": len(fig3_rows) == 79,
+        "fig3_all_points_pass": len(fig3_fail) == 0,
     }
     milestones = {k: bool(v) for k, v in milestones.items()}
-    passed = bool(len(out_rows) == len(bar_map) == len(curve) == 79 and max(max_f_diff, max_e_diff) * abs(FIG2_Y1 - FIG2_Y0) <= 5 and all(milestones.values()))
+    fig2_checks = bool(len(out_rows) == len(bar_map) == len(curve) == 79 and max(max_f_diff, max_e_diff) * abs(FIG2_Y1 - FIG2_Y0) <= 5)
+    # Whole-paper judgment: Fig. 2 (79 bars + 79 entanglement points), all numeric
+    # milestones, and the completed Fig. 3 comparison (79/79 under the paper's stated
+    # |f| rounding criterion and one-unit quantization tolerance).
+    paper_reproduced = bool(fig2_checks and all(milestones.values()) and len(fig3_fail) == 0)
+    passed = paper_reproduced
     metrics = {
-        "paper_reproduced": False,
+        "paper_reproduced": paper_reproduced,
         "local_checks_passed": passed,
-        "incomplete_targets": ["Figure 3 time comparison"],
+        "fig3_all_points_pass": len(fig3_fail) == 0,
+        "fig3_fidelity_criterion_fail_N": fig3_fail_fidelity,
+        "incomplete_targets": [],
         "max_abs_F_diff": float(max_f_diff),
         "max_abs_E_diff": float(max_e_diff),
         "num_bars": len(bars),
@@ -186,6 +308,16 @@ def run(out_path, source=None, plot=False):
         "N80": {"F": out_rows[-1]["F_calc"], "E": out_rows[-1]["E_calc"]},
         "ring4_perfect_amp": ring4_amp,
         "airy_scaling": {"N1000": scaling_1000, "N1e12": scaling_1e12},
+        "fig3": {
+            "tolerance_dex": fig3_tol,
+            "tolerance_note": "one integer EPS height unit = 4/1783 dex; the plotted heights are integer-quantized",
+            "primary_criterion": "paper alpha within any contiguous qualifying segment (times whose |f| rounds to the 3-decimal maximum, the paper's stated tie-break) plus tolerance",
+            "secondary_criterion": "same test with the 3-decimal rounding of F (digitized Fig. 2 bar)",
+            "fail_N": fig3_fail,
+            "fidelity_criterion_fail_N": fig3_fail_fidelity,
+            "max_deviation_dex": float(fig3_max_dev),
+            "points": fig3_rows,
+        },
         "milestones": milestones,
         "note_bessel_series": (
             "原文式 (line) 印刷的 (-1)^k(J_{N+Nk}+i J'_{N+Nk}) 与精确 DCT 不符；"
@@ -194,14 +326,22 @@ def run(out_path, source=None, plot=False):
         "rows": out_rows,
     }
     out_path.parent.mkdir(parents=True, exist_ok=True)
+    if source:
+        (BASE / "fig3-bars.json").write_text(json.dumps({str(k): v for k, v in fig3_bars.items()}, indent=1))
     out_path.write_text(json.dumps(metrics, ensure_ascii=False, indent=2))
     comp_path = out_path.with_name("comparison.csv")
+    fig3_by_n = {r["N"]: r for r in fig3_rows}
     with comp_path.open("w", newline="") as f:
-        cols = ["N", "max_amp", "F_calc", "F_paper_bar", "F_diff", "E_calc", "E_paper_curve", "E_diff", "t0_J", "alpha_log10_2Jt0"]
+        cols = ["N", "max_amp", "F_calc", "F_paper_bar", "F_diff", "E_calc", "E_paper_curve", "E_diff", "t0_J",
+                "alpha_log10_2Jt0", "fig3_paper_alpha", "fig3_num_segments", "fig3_pass", "fig3_fidelity_pass"]
         wr = csv.DictWriter(f, fieldnames=cols)
         wr.writeheader()
         for r in out_rows:
-            wr.writerow({k: r[k] for k in cols})
+            g = fig3_by_n[r["N"]]
+            wr.writerow({**{k: r[k] for k in cols if k in r},
+                         "fig3_paper_alpha": g["paper_alpha"],
+                         "fig3_num_segments": len(g["amplitude_segments"]),
+                         "fig3_pass": g["pass"], "fig3_fidelity_pass": g["fidelity_pass"]})
     if plot:
         import matplotlib
         matplotlib.use("Agg")

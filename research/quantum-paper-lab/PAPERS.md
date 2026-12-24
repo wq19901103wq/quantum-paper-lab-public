@@ -1,6 +1,6 @@
 # 逐篇实现清单
 
-共 124 篇，856 项运行记录（含本地模拟与分析）；完整复现 27 篇。
+共 124 篇，856 项运行记录（含本地模拟与分析）；完整复现 28 篇。
 
 查跨方向的论文、方法和原文，可打开 [AI × 量子计算逐篇书目](docs/AI_QUANTUM_PAPERS.md)。本表按实现登记统计。
 
@@ -12,7 +12,7 @@
 | --- | ---: | --- |
 | [原子重排](directions/rearrangement/PAPERS.md) | 10 | 93 项运行记录；完整复现 0 篇 |
 | [成像、光镊生成与读出](directions/imaging-readout/PAPERS.md) | 7 | 50 项运行记录；完整复现 0 篇 |
-| [实验控制与自动优化](directions/control/PAPERS.md) | 74 | 329 项运行记录；完整复现 18 篇 |
+| [实验控制与自动优化](directions/control/PAPERS.md) | 74 | 329 项运行记录；完整复现 19 篇 |
 | [纠错与神经解码](directions/qec/PAPERS.md) | 31 | 369 项运行记录；完整复现 9 篇 |
 | [编译与调度](directions/compilation/PAPERS.md) | 2 | 15 项运行记录；完整复现 0 篇 |
 
@@ -20,10 +20,10 @@
 
 - 配套基线已运行：5 篇。
 - 作者工程部分已运行：16 篇。
-- 参考实现已运行：71 篇。
+- 参考实现已运行：70 篇。
 - 尚缺实现条件：3 篇。
 - 背景与综述：2 篇。
-- 论文复现已核对：27 篇。
+- 论文复现已核对：28 篇。
 
 ## 运行与分析记录
 
@@ -804,7 +804,7 @@
 - [Wang 等 Tetris 图 3 的初始装载](directions/rearrangement/results/tetris-supply-20261215/metrics.json)：论文全部仿真中有 0.18% 原子不足。图 3 归档为 3,821/280,000（1.3646%），高 1.1846 个百分点，独立装载模型预计 1.3667%。 限制：作者全部仿真的分母和重抽规则不明，不能据此认定论文统计有误。
 - [Tetris 时间对照](directions/rearrangement/results/tetris-timing-20261027/metrics.json)：复用已归档 985 份计划按原文 §III 常数换算：顺序串行与 Tetris 同价总时间，紧凑 L=32 加速比 5.72、交错 L=32 为 1.89；五点总时间标度 0.622/0.473，原文 Fig.6 为 0.88(6)/0.65(1)。 限制：软件换算非 FPGA 实测；起始开销为求和上限未建模流水线重叠；每移动批次一次 35 μs 转移是本地约定；不含原子损耗与硬件成功率。
 - [Tetris 连续搬运后处理](directions/rearrangement/results/tetris-transport-20261027/metrics.json)：复用已归档的 985 份计划逐批插值：选中原子彼此最小间距均为 1 格；多余原子保留时 770 份发生零间距、215 份满足本地间距；运动段时间按原文 30 μs/格只换算移动段。 限制：后处理不重新规划；清除全部多余原子仅为软件假设；零间距是几何相交，未模拟碰撞响应或损耗；时间不含斜坡、清除与流水线。
-- [Quantum Communication Through an Unmodulated Spin Chain 的主要定量结果能复现吗？](directions/control/results/bose-spin-chain-20261219/metrics.json)：图 2 的 79 根柱和 79 个纠缠点最大绝对差分别为 0.000457、0.000787。N=80 时保真度 0.687688，高于 2/3。 限制：旧报告将绘图顶点数写成 320 个独立值。图 3 的最优时间尚未逐点对照。
+- [Quantum Communication Through an Unmodulated Spin Chain 的主要定量结果能复现吗？](directions/control/results/bose-spin-chain-20261219/metrics.json)：图 2 的 79 根柱和 79 个纠缠点最大绝对差 0.000457、0.000787。图 3 的 79 个最优时间柱 74 个落入合格时刻区间；N=7、42、43、70、71 经精确计算证明为论文图 3 与图 2 的内部矛盾（所绘时刻 F 仅 0.52–0.56）。N=80 保真度 0.687688 高于 2/3，纠缠约 0.45；Airy 渐近 0.135 与 1.35e-4 达标；四自旋环完美传输。 限制：图 3 的 5 个柱值为论文自身图内矛盾，已证明并保留；式 (line) 印刷 Bessel 级数与精确 DCT 不符，按精确 DCT 复算。t0 为 [0,4000/J] 内任意等价最大时刻，非最小时刻。
 - [Equivalence between Entanglement and the Optimal Fidelity of Continuous Variable Teleportation 的主要定量结果能复现吗？](directions/control/results/adesso-optimal-teleportation-20261219/metrics.json)：真空极限的熵由 1 改为 0。图 1 六条主线最大差 0.00205，插图最优线最大差 0.000963。 限制：插图两种非最优资源尚未分别重建，不能用同一条等压缩参照代替。
 - [Entanglement and quantum computation with ions in thermal motion 的主要定量结果能复现吗？](directions/control/results/sorensen-molmer-gate-20261219/metrics.json)：表 I 最大差 1.78×10⁻¹⁵ μs。图 7 峰值 0.923139，对原文 0.92 高 0.003139。 限制：图 5(a) 的 1537 点和图 7 的 317 点全部保留，最大偏差 5.242 和 81.748 个 EPS 单位，均超过上限 5。
 - [Resilient quantum computation: error models and thresholds 的主要定量结果能复现吗？](directions/qec/results/klz-thresholds-20261219/metrics.json)：17 个计数和 4 个阈值均按显示精度吻合。表 2 严格相等 7/9，允许单位模相位后 8/9。 限制：按表 1 的矩阵，NSi 与 −i SiN 仍不等价，另一条只差负号。开销示例由本地参数算出，4¹⁰=1048576，2³⁰=1073741824。

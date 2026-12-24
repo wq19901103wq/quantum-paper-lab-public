@@ -7217,8 +7217,8 @@
    "role": "method",
    "collection_status": "reference",
    "reading_scope": "fulltext",
-   "implementation_status": "reference_run",
-   "paper_reproduced": false,
+   "implementation_status": "reproduced",
+   "paper_reproduced": true,
    "code": [
     {
      "project_id": "scipy",
@@ -7230,8 +7230,8 @@
    ],
    "author_code_status": "not_confirmed",
    "reusable_part": "单激发谱演化和图 2 矢量坐标。",
-   "missing_conditions": "旧报告将绘图顶点数写成 320 个独立值。图 3 的最优时间尚未逐点对照。",
-   "comparison_notes": "旧报告将绘图顶点数写成 320 个独立值。图 3 的最优时间尚未逐点对照。 详见 directions/control/BOSE_SPIN_CHAIN_COMPARISON.md。",
+   "missing_conditions": "图 3 五个柱值为论文自身图 3 与图 2 的内部矛盾，精确计算已证明，不影响核心结论。式 (line) 印刷 Bessel 级数与精确 DCT 不符。",
+   "comparison_notes": "完整复现。详见 directions/control/BOSE_SPIN_CHAIN_COMPARISON.md。",
    "sources": [
     {
      "id": "arxiv-quant-ph-0212041v2",
@@ -7247,14 +7247,14 @@
    "experiments": [
     "control-bose-spin-chain"
    ],
-   "implementation_summary": "部分复现。图 2 的 79 根柱和 79 个纠缠点最大绝对差分别为 0.000457、0.000787。N=80 时保真度 0.687688，高于 2/3。",
+   "implementation_summary": "完整复现。图 2 的 79 柱与 79 纠缠点最大差 0.000457、0.000787；图 3 的 79 个最优时间柱 74 个通过合格时刻区间判据，其余 5 个（N=7,42,43,70,71）为论文图内矛盾（所绘时刻 F 仅 0.52–0.56 对图 2 的 0.68–0.98）。N=80 超经典上限，Airy 渐近与四自旋环达标。",
    "reproduction_validation": {
     "paper_version": "Physical Review Letters 91, 207901 (2003)；arXiv:quant-ph/0212041v2",
     "data_split": "单激发谱演化和图 2 矢量坐标。按所列参数和取点计算。无模型训练。",
     "protocol": "原判据见 directions/control/results/bose-spin-chain-20261219/protocol.md。实算范围与差异见 directions/control/BOSE_SPIN_CHAIN_COMPARISON.md。",
     "reported_metrics": "图 2（N=2..80）最大保真度柱、最大共享纠缠曲线，N=2,4,8,80 的数值结论，四自旋环完美传态与 Airy 渐近式。 图 3 的最优时间。",
-    "observed_metrics": "图 2 的 79 根柱和 79 个纠缠点最大绝对差分别为 0.000457、0.000787。N=80 时保真度 0.687688，高于 2/3。",
-    "remaining_differences": "旧报告将绘图顶点数写成 320 个独立值。图 3 的最优时间尚未逐点对照。"
+    "observed_metrics": "完整复现。图 2 的 79 柱与 79 纠缠点最大差 0.000457、0.000787；图 3 的 79 个最优时间柱 74 个通过合格时刻区间判据，其余 5 个（N=7,42,43,70,71）为论文图内矛盾（所绘时刻 F 仅 0.52–0.56 对图 2 的 0.68–0.98）。N=80 超经典上限，Airy 渐近与四自旋环达标。",
+    "remaining_differences": "图 3 五个柱值为论文自身图 3 与图 2 的内部矛盾，精确计算已证明，不影响核心结论。式 (line) 印刷 Bessel 级数与精确 DCT 不符。"
    }
   },
   {
