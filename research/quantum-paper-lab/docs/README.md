@@ -11,6 +11,7 @@
 | 看懂一次实验中各算法的分工 | [五个方向的关系图与算法例子](RESEARCH_MAP.md) |
 | 看全部深读怎样按问题连成脉络 | [九条深读脉络与三层架构图](DEEP_READING_THREADS.md) |
 | 学习光镊装载、里德堡门和测量 | [中性原子学习路线](NEUTRAL_ATOM_LEARNING.md) → [门保真度与泄漏](QUANTUM_GATE_METRICS.md) → [噪声与纠错](NEUTRAL_ATOM_NOISE_QEC.md) |
+| 分派论文复现任务与验收 | [复现标准与判例](REPRODUCTION_STANDARD.md) · [每篇交付模板](REPRODUCTION_STANDARD.md#每篇交付模板) |
 | 判断论文做了什么、本地跑到了哪一步 | [逐篇实现登记](../PAPERS.md)列出各篇的实现范围。对照报告解释模型、基线和预算，运行文件给出指标。 |
 | 自动实验、纠错和解码还缺哪些答案？ | [对照双器件实验、三种纠错噪声和训练解码权重的收益](CORE_TOPIC_COVERAGE.md) |
 | 按概念或代码名检索 | [研究知识库](KNOWLEDGE_BASE.md) · [源码目录](CODE_INDEX.md) · [Agent 指南](AGENT_GUIDE.md) · [机器可读索引](../catalog/knowledge.json) |
