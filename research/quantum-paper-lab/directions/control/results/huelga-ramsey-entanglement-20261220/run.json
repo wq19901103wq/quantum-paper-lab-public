@@ -1,0 +1,51 @@
+{
+  "experiment": {
+    "id": "control-huelga-ramsey-entanglement",
+    "direction": "control",
+    "environment": "python3",
+    "script": "scripts/huelga_ramsey_entanglement.py",
+    "scope": "退相位下 Ramsey 光谱学的共同极限与部分纠缠制备的改进（图 3、图 4、脚注 15）"
+  },
+  "date": "2026-12-24",
+  "status": "passed",
+  "status_scope": "execution",
+  "exit_code": 0,
+  "paper_id": "doi:10.1103/PhysRevLett.79.3865",
+  "paper_reproduced": true,
+  "scope": "退相位下 Ramsey 光谱学的共同极限与部分纠缠制备的改进（图 3、图 4、脚注 15）",
+  "result": "式 (14) 共同极限与两种制备最优值最大差 0.0；脚注 15 改进 1.924% 对原文约 2%；图 4 虚线 1.93/3.46/4.77/5.90/6.89% 对读数 1.9/3.4/4.7/5.9/6.8% 最大差 0.091；实线 3.18/5.28/6.86/8.14/9.20% 对读数 3.2/5.2/6.7/8.0/9.0 最大差 0.201；最优参数回代式 (21) 残差 <1e-8。",
+  "limitations": "图 4 为读图对照（容差虚线 0.6、实线 0.8 个百分点）。实线用对称制备子空间上的精确 QFI 代替原文的 Braunstein–Caves 数值算法，二者在数学上等价。原文未公布优化程序与精确取值。",
+  "python": "3.9.6",
+  "dependencies": "NumPy 2.0.2, SciPy 1.13.1, Matplotlib (plot).",
+  "command": [
+    "python3",
+    "-B",
+    "scripts/huelga_ramsey_entanglement.py",
+    "--output",
+    "results/huelga-ramsey-entanglement-20261220/metrics.json",
+    "--plot"
+  ],
+  "test_command": [
+    "python3",
+    "-B",
+    "-m",
+    "unittest",
+    "tests/test_huelga_ramsey_entanglement.py"
+  ],
+  "reproduction_guide": "HUELGA_RAMSEY_ENTANGLEMENT_COMPARISON.md",
+  "sha256": {
+    "scripts/huelga_ramsey_entanglement.py": "963d0039268cd17aa1bfd833e5406797ebbdddfef8b6238ce0dce65961554971",
+    "tests/test_huelga_ramsey_entanglement.py": "b2dae2f7a0df302b352341ae10828ba010f99d0b5cea64aaa66f77a0b54da4f3",
+    "results/huelga-ramsey-entanglement-20261220/protocol.md": "a7b673f3f1054d79f3528861c896be970ad4333d1000b461cb2e1edda4c39bb7",
+    "results/huelga-ramsey-entanglement-20261220/metrics.json": "64a9de5c0ced352a1da8fd16ff331409069f91da350e4edc97e073230ea51f6f",
+    "results/huelga-ramsey-entanglement-20261220/comparison.csv": "5cb1115852bb0ad864cbb4a69e66e451e234042fd6e4e7692b0337831d0914bc",
+    "results/huelga-ramsey-entanglement-20261220/comparison.png": "22f0b3ae677b9ad8c11366be0f49082a64c0e0053d1f113e7a51e30e83c6e3f2"
+  },
+  "result_kind": "simulation",
+  "environment_variables": {
+    "OMP_NUM_THREADS": "1",
+    "OPENBLAS_NUM_THREADS": "1",
+    "VECLIB_MAXIMUM_THREADS": "1",
+    "MKL_NUM_THREADS": "1"
+  }
+}

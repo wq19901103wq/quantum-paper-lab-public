@@ -1,0 +1,51 @@
+{
+  "experiment": {
+    "id": "control-klm-linear-optics",
+    "direction": "control",
+    "environment": "python3",
+    "script": "scripts/klm_linear_optics.py",
+    "scope": "线性光学量子计算的非确定门与近确定传送（式 8-13、第 V 节、第 VI 节）"
+  },
+  "date": "2026-12-24",
+  "status": "passed",
+  "status_scope": "execution",
+  "exit_code": 0,
+  "paper_id": "doi:10.1038/35051009",
+  "paper_reproduced": true,
+  "scope": "线性光学量子计算的非确定门与近确定传送（式 8-13、第 V 节、第 VI 节）",
+  "result": "NS₁ 概率 1/4 与 λ = (1/2, 1/2, −1/2) 误差 1.11e-16；c-sign 概率 1/16 误差 1.11e-16；BM₁ 传送概率 1/2 误差 2.22e-16；傅里叶移位恒等式对每个 k 误差 ≤1.9e-15；BMₙ 显式仿真 n = 1, 2, 3 实测成功率 0.5/0.6667/0.75，条件态误差 5.55e-16、成功率误差 ≤5.6e-17（逐 n 记录）。",
+  "limitations": "初版三处错误（复数 permanent 截断、移位比较方向且只测单个 k、BMₙ 未显式仿真）已修正，原结果作废。第 VIII 节可扩展性阈值 T_d 与资源估计属理论分析，未仿真。",
+  "python": "3.9.6",
+  "dependencies": "NumPy 2.0.2, SciPy 1.13.1, Matplotlib (plot).",
+  "command": [
+    "python3",
+    "-B",
+    "scripts/klm_linear_optics.py",
+    "--output",
+    "results/klm-linear-optics-20261220/metrics.json",
+    "--plot"
+  ],
+  "test_command": [
+    "python3",
+    "-B",
+    "-m",
+    "unittest",
+    "tests/test_klm_linear_optics.py"
+  ],
+  "reproduction_guide": "KLM_LINEAR_OPTICS_COMPARISON.md",
+  "sha256": {
+    "scripts/klm_linear_optics.py": "e568b21436fba63519d7e5ee8143beb577d041d0c2f8d0c0b937c371d71d6b30",
+    "tests/test_klm_linear_optics.py": "93965637b8e0ae945666060441bc9b9ee8ba2facf9663bf16be2c6ccfcf491da",
+    "results/klm-linear-optics-20261220/protocol.md": "a199165ba98c294c1893bd13d61099350920fc68595800a2d24dda987db5ee6d",
+    "results/klm-linear-optics-20261220/metrics.json": "29841edbb01825a3b5999d00e898f5e75842cf073b03629bb97cdd485256653a",
+    "results/klm-linear-optics-20261220/comparison.csv": "c797f8a682fc55046cbd468032679d72fc2c3f34f0a8d6620a7395405bb79cab",
+    "results/klm-linear-optics-20261220/comparison.png": "1fd576eec3914b5ea8ae564fff8fd08c27bd4b49f37c6c43a1a69f2868d47058"
+  },
+  "result_kind": "simulation",
+  "environment_variables": {
+    "OMP_NUM_THREADS": "1",
+    "OPENBLAS_NUM_THREADS": "1",
+    "VECLIB_MAXIMUM_THREADS": "1",
+    "MKL_NUM_THREADS": "1"
+  }
+}

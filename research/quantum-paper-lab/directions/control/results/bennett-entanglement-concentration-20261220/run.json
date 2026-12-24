@@ -1,0 +1,51 @@
+{
+  "experiment": {
+    "id": "control-bennett-entanglement-concentration",
+    "direction": "control",
+    "environment": "python3",
+    "script": "scripts/bennett_entanglement_concentration.py",
+    "scope": "Schmidt 投影与 Procrustean 滤波的纠缠浓缩产率（图 1 全部曲线）"
+  },
+  "date": "2026-12-24",
+  "status": "passed",
+  "status_scope": "execution",
+  "exit_code": 0,
+  "paper_id": "doi:10.1103/PhysRevA.53.2046",
+  "paper_reproduced": true,
+  "scope": "Schmidt 投影与 Procrustean 滤波的纠缠浓缩产率（图 1 全部曲线）",
+  "result": "式 (6)(8) 与显式态矢量最大差 1.67e-16；Procrustean 产率 2min(c²,s²) 与保真度 1 误差 4.44e-16；图 1 峰值 0.25/0.49234/0.68198/0.88916 对读数 0.25/0.492/0.685/0.881 最大差 0.00816；n=2,4 处处不优于 Procrustean 且无交点，n=8、32 各恰 2 个交点（零值压缩计符号变化）。",
+  "limitations": "图 1 峰值为读图对照（容差 0.01）。第 V 节纯化与稀释的资源效率论证未仿真。",
+  "python": "3.9.6",
+  "dependencies": "NumPy 2.0.2, SciPy 1.13.1, Matplotlib (plot).",
+  "command": [
+    "python3",
+    "-B",
+    "scripts/bennett_entanglement_concentration.py",
+    "--output",
+    "results/bennett-entanglement-concentration-20261220/metrics.json",
+    "--plot"
+  ],
+  "test_command": [
+    "python3",
+    "-B",
+    "-m",
+    "unittest",
+    "tests/test_bennett_entanglement_concentration.py"
+  ],
+  "reproduction_guide": "BENNETT_ENTANGLEMENT_CONCENTRATION_COMPARISON.md",
+  "sha256": {
+    "scripts/bennett_entanglement_concentration.py": "9924d66a83e8e5d436a8724aa27350b7dffc4500ee7f9a6fb4e5987daf89e105",
+    "tests/test_bennett_entanglement_concentration.py": "085596943dbef0491ca6c470c47680005bb48fd372617b9bc1557efde7e37d5b",
+    "results/bennett-entanglement-concentration-20261220/protocol.md": "3918bffabb95824bc065192b645917ae09e02cbe29103466d3ef7f8c84d48aa2",
+    "results/bennett-entanglement-concentration-20261220/metrics.json": "d3fcf82aef51e356e4f643cde8c0f0c564b7f2e9dc74057625a75248437ce81e",
+    "results/bennett-entanglement-concentration-20261220/comparison.csv": "2a89e03844e9eeb363a976d22c4c943b8a6d9c6332419245c0c7af51755c4c4f",
+    "results/bennett-entanglement-concentration-20261220/comparison.png": "0c958b4c6519628f8a64719b22df337bf92feadce9c36b4bbcfedf14d3ca77ec"
+  },
+  "result_kind": "simulation",
+  "environment_variables": {
+    "OMP_NUM_THREADS": "1",
+    "OPENBLAS_NUM_THREADS": "1",
+    "VECLIB_MAXIMUM_THREADS": "1",
+    "MKL_NUM_THREADS": "1"
+  }
+}

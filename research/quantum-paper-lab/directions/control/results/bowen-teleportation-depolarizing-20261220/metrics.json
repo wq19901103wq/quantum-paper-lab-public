@@ -1,0 +1,38 @@
+{
+  "paper_reproduced": true,
+  "eq1_circuit_max_err": 1.665337745424071e-16,
+  "separable_relative_entropy_violation": 2.220446049250313e-16,
+  "separable_bounds_bits": [
+    1.0,
+    2.0
+  ],
+  "weyl_d3_spectrum_max_err": 3.3306690738754696e-16,
+  "eq22_singlet_relent_max_err": 0.0,
+  "eq25_capacity_bound": {
+    "resources": 500,
+    "samples_per_resource": 400,
+    "max_violation_avg": -0.013717770836664256
+  },
+  "eq25_per_input_counterexample": {
+    "violation": 0.36603623182294076,
+    "p": [
+      0.3282113554912001,
+      0.3269742385364932,
+      0.032273087200793464,
+      0.31254131877151314
+    ],
+    "psi": [
+      [
+        0.14907608971896447,
+        0.7025043538468416
+      ],
+      [
+        -0.6811560157971481,
+        0.1424444960105166
+      ]
+    ],
+    "F": 1.0197318601096483,
+    "C": 0.6536956282867076
+  },
+  "note": "Eq. (1) verified against explicit 3-qubit Bell-measurement + Pauli-correction simulation for 5 mixed resources x 10 inputs. Separable 2x2 resources satisfy 1 <= S(-log2 F) <= 2 bits (Eq. 24). d=3 Weyl channel (Eq. 19) maps |Psi+> to the Bell-diagonal state with spectrum {p_nm}. Eq. (22)-(23) S = -log F checked on 50 Bell-diagonal outputs (max err 0). Eq. (25) F <= C_bar holds for the Haar-AVERAGED quantities of the paper (Eq. 20): 500 resources x 400 inputs, max F_bar - C_bar = -0.01372; per-input C_psi - F_psi = h(r) sum t_i(1-t_i) x_i^2 with t_i = 2(p0+p_i)-1, verified to 1e-15. The paper's per-input premise is false (single-input counterexample stored in eq25_per_input_counterexample, violation 0.3660), but the averaged claim survives."
+}

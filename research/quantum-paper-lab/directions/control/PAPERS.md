@@ -1,11 +1,11 @@
 # 实验控制与自动优化：逐篇实现状态
 
-312 项运行记录；完整复现 14 篇。共享基线运行不代表论文方法已实现。
+316 项运行记录；完整复现 18 篇。共享基线运行不代表论文方法已实现。
 
 ![实验控制与自动优化的论文任务与评测路径](figures/papers.svg)
 
 由总仓库 scripts/render_catalog.py 生成；修改 catalog/papers.json 后重新生成。
-清单 SHA256：`b6cb927b6b289b7a04636635b0270db943de8191e0ab9380089f261f16299169`
+清单 SHA256：`8d6f931fbcadb45f90b59b869f6b465d87713a808f012edba35463bf3a0e5e2e`
 
 ## Reinforcement learning in cold atom experiments
 
@@ -2208,3 +2208,107 @@
 - [ccc5ed1da1106ec70e416e8acac7a13c4c5e1dea](https://github.com/markf94/earliest_qml_implementation_on_qpu/tree/ccc5ed1da1106ec70e416e8acac7a13c4c5e1dea)：old_qasm_files 的两份分类电路。
 - [UCI Iris](https://doi.org/10.24432/C56C76)：iris.data 第 51–150 行，四列特征与类别。
 - [EPL 119, 60002 (2017)](https://iopscience.iop.org/article/10.1209/0295-5075/119/60002/pdf)：期刊第 3–5 页，干涉判决、表 1、表 2 和图 4。
+
+## Concentrating partial entanglement by local operations
+
+[论文](https://doi.org/10.1103/PhysRevA.53.2046) · `doi:10.1103/PhysRevA.53.2046`
+
+平台：双态部分纠缠纯态的局域浓缩。材料：全文。收录：参考库。角色：method。
+
+当前状态：**论文复现已核对**。完整复现。式 (6)(8) 显式态矢量误差 ≤1.67e-16；图 1 峰值 0.25/0.49234/0.68198/0.88916 对读数 0.25/0.492/0.685/0.881 最大差 0.00816；n=2,4 处处不优于 Procrustean，n=8、32 各 2 交点。
+
+运行记录：
+
+- [Bennett 等的纠缠浓缩产率](results/bennett-entanglement-concentration-20261220/metrics.json)：式 (6)(8) 与显式态矢量最大差 1.67e-16。图 1 峰值 0.25/0.49234/0.68198/0.88916 对读数 0.25/0.492/0.685/0.881 最大差 0.00816。n=2,4 处处不优于 Procrustean，n=8、32 各 2 交点。 限制：图 1 峰值为读图对照（容差 0.01）。第 V 节资源效率论证未仿真。
+
+可复用源码：
+
+- [SciPy](https://github.com/numpy/numpy)（可借用工具；许可：BSD-3-Clause）：本地 NumPy/SciPy 实现全部仿真，无作者代码。
+
+可实现部分：完整复现。式 (6)(8) 显式态矢量误差 ≤1.67e-16；图 1 峰值 0.25/0.49234/0.68198/0.88916 对读数 0.25/0.492/0.685/0.881 最大差 0.00816；n=2,4 处处不优于 Procrustean，n=8、32 各 2 交点。
+
+缺少的条件：图 1 峰值为读图对照（容差 0.01）。第 V 节纯化与稀释的资源效率论证未仿真。
+
+比较方式与限制：完整复现。详见 directions/control/BENNETT_ENTANGLEMENT_CONCENTRATION_COMPARISON.md。
+
+来源与版本：
+
+- [Physical Review A 53, 2046 (1996)；arXiv:quant-ph/9511030](https://arxiv.org/abs/quant-ph/9511030)：式 (4)-(9)、图 1
+
+## Teleportation as a Depolarizing Quantum Channel, Relative Entropy and Classical Capacity
+
+[论文](https://doi.org/10.1103/PhysRevLett.87.267901) · `doi:10.1103/PhysRevLett.87.267901`
+
+平台：标准传送协议的广义退极化信道。材料：全文。收录：参考库。角色：method。
+
+当前状态：**论文复现已核对**。完整复现。式 (1) 显式传送电路误差 1.67e-16；可分界限与 d=3 Weyl 谱达标；式 (22)-(23) 误差 0.0。式 (25) 按论文 Haar 平均口径成立：500 资源 × 400 输入平均最大违背 -0.0137，单输入恒等式验算至 1e-15。论文逐输入推理前提有反例（F=0.9654>C=0.6641），保留为辅助发现，不改变平均主张判定。
+
+运行记录：
+
+- [Bowen 与 Bose 的传送退极化信道](results/bowen-teleportation-depolarizing-20261220/metrics.json)：式 (1) 显式电路误差 1.67e-16，可分界限与 Weyl 谱达标，式 (22)-(23) 误差 0.0。式 (25) 按论文 Haar 平均口径成立：500 资源 × 400 输入平均最大违背 -0.0137；单输入恒等式 C-F = h(r)Σt(1-t)x² 验算至 1e-15。论文逐输入推理前提有反例（F = 0.9654 > C = 0.6641），保留为辅助发现。 限制：式 (25) 的正确口径是 Haar 平均（论文式 20），初版单输入检验口径经 codex astra 评审更正；评审后重判为完整复现。最优利用约定（主分量最大）按原文第 2 页。未发现勘误。
+
+可复用源码：
+
+- [SciPy](https://github.com/numpy/numpy)（可借用工具；许可：BSD-3-Clause）：本地 NumPy/SciPy 实现全部仿真，无作者代码。
+
+可实现部分：部分复现。式 (1) 显式传送电路误差 1.67e-16；可分界限与 d=3 Weyl 谱达标；式 (25) F ≤ C̄ 在 p0 < 1/2 有反例（F = 0.9654 > C = 0.6641），p0 ≥ 1/2 无违背。
+
+缺少的条件：式 (25) 的正确口径是 Haar 平均（论文式 20）；初版单输入检验口径经 codex astra 评审更正。论文逐输入前提不成立作为辅助发现保留。
+
+比较方式与限制：完整复现。式 (1)、(19)、(22)-(25) 全部支持；逐输入推理前提不成立为辅助发现。详见 directions/control/BOWEN_TELEPORTATION_DEPOLARIZING_COMPARISON.md。
+
+来源与版本：
+
+- [Physical Review Letters 87, 267901 (2001)；arXiv:quant-ph/0107132](https://arxiv.org/abs/quant-ph/0107132)：式 (1)、(16)-(25)
+
+## Improvement of Frequency Standards with Quantum Entanglement
+
+[论文](https://doi.org/10.1103/PhysRevLett.79.3865) · `doi:10.1103/PhysRevLett.79.3865`
+
+平台：退相位下 Ramsey 光谱学的离子纠缠制备。材料：全文。收录：参考库。角色：method。
+
+当前状态：**论文复现已核对**。完整复现。式 (14) 共同极限差 0.0；脚注 15 改进 1.924% 对约 2%；图 4 虚线最大差 0.091、实线最大差 0.201 个百分点（读图容差 0.6/0.8）。
+
+运行记录：
+
+- [Huelga 等的频率标准纠缠改进](results/huelga-ramsey-entanglement-20261220/metrics.json)：式 (14) 共同极限差 0.0。图 4 虚线 1.93/3.46/4.77/5.90/6.89% 对读数最大差 0.091；实线 3.18/5.28/6.86/8.14/9.20% 最大差 0.201 个百分点。脚注 15 改进 1.924%。 限制：图 4 为读图对照（容差 0.6/0.8 个百分点）。实线用对称子空间精确 QFI 代替原文算法。
+
+可复用源码：
+
+- [SciPy](https://github.com/numpy/numpy)（可借用工具；许可：BSD-3-Clause）：本地 NumPy/SciPy 实现全部仿真，无作者代码。
+
+可实现部分：完整复现。式 (14) 共同极限差 0.0；脚注 15 改进 1.924% 对约 2%；图 4 虚线最大差 0.091、实线最大差 0.201 个百分点（读图容差 0.6/0.8）。
+
+缺少的条件：图 4 为读图对照。实线用对称制备子空间精确 QFI 代替原文 Braunstein-Caves 算法，二者数学等价。
+
+比较方式与限制：完整复现。详见 directions/control/HUELGA_RAMSEY_ENTANGLEMENT_COMPARISON.md。
+
+来源与版本：
+
+- [Physical Review Letters 79, 3865 (1997)；arXiv:quant-ph/9707014](https://arxiv.org/abs/quant-ph/9707014)：式 (12)-(24)、图 3、图 4、脚注 15
+
+## A scheme for efficient quantum computation with linear optics
+
+[论文](https://doi.org/10.1038/35051009) · `doi:10.1038/35051009`
+
+平台：线性光学与光子探测器的玻色量子计算。材料：全文。收录：参考库。角色：method。
+
+当前状态：**论文复现已核对**。完整复现。NS1 概率 1/4、c-sign 1/16、BM1 传送 1/2、BMn 成功率 n/(n+1)（n=1,2,3 显式仿真）与傅里叶移位恒等式全部在数值精度内。
+
+运行记录：
+
+- [Knill-Laflamme-Milburn 线性光学](results/klm-linear-optics-20261220/metrics.json)：NS1 概率 1/4、c-sign 1/16、BM1 传送 1/2 误差 ≤2.22e-16。BMn 显式仿真 n=1,2,3 成功率 0.5/0.6667/0.75，条件态含记录相位误差 5.55e-16。傅里叶移位恒等式 ≤1.9e-15。 限制：初版三处错误（复数 permanent 截断、移位比较方向、BMn 未显式仿真）已修正，原结果作废。第 VIII 节阈值与资源估计未仿真。
+
+可复用源码：
+
+- [SciPy](https://github.com/numpy/numpy)（可借用工具；许可：BSD-3-Clause）：本地 NumPy/SciPy 实现全部仿真，无作者代码。
+
+可实现部分：完整复现。NS1 概率 1/4、c-sign 1/16、BM1 传送 1/2、BMn 成功率 n/(n+1)（n=1,2,3 显式仿真）与傅里叶移位恒等式全部在数值精度内。
+
+缺少的条件：初版（20261220）复数 permanent 截断、傅里叶移位比较方向、BMn 未显式仿真三处错误已修正，原结果作废。第 VIII 节阈值与资源估计未仿真。
+
+比较方式与限制：完整复现（复核修正后）。详见 directions/control/KLM_LINEAR_OPTICS_COMPARISON.md。
+
+来源与版本：
+
+- [Nature 409, 46 (2001)；arXiv:quant-ph/0006088](https://arxiv.org/abs/quant-ph/0006088)：式 (8)-(18)、第 V 节、第 VI 节

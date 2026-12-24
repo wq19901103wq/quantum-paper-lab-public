@@ -1,21 +1,21 @@
 # 论文仿真累计进度
 
-截至 2026-12-23 11:45（北京时间），五个方向共登记 **120 篇**，按论文去重，**94 篇已有仿真成果**。**累计完整复现 23 篇，部分复现 71 篇**。正在运行 0 篇，缺少条件 24 篇，另列背景或综述 2 篇。
+截至 2026-12-24 11:30（北京时间），五个方向共登记 **124 篇**，按论文去重，**98 篇已有仿真成果**。**累计完整复现 27 篇，部分复现 71 篇**。正在运行 0 篇，缺少条件 24 篇，另列背景或综述 2 篇。
 
 | 方向 | 完整复现 | 部分复现 | 正在运行 | 缺少条件 | 背景或综述 | 登记合计 |
 |---|---:|---:|---:|---:|---:|---:|
 | [纠错与神经解码](../directions/qec/PAPERS.md) | 9 | 18 | 0 | 3 | 1 | 31 |
-| [控制与优化](../directions/control/PAPERS.md) | 14 | 48 | 0 | 8 | 0 | 70 |
+| [控制与优化](../directions/control/PAPERS.md) | 18 | 48 | 0 | 8 | 0 | 74 |
 | [原子重排](../directions/rearrangement/PAPERS.md) | 0 | 2 | 0 | 8 | 0 | 10 |
 | [成像与读出](../directions/imaging-readout/PAPERS.md) | 0 | 2 | 0 | 4 | 1 | 7 |
 | [编译](../directions/compilation/PAPERS.md) | 0 | 1 | 0 | 1 | 0 | 2 |
-| **总计** | **23** | **71** | **0** | **24** | **2** | **120** |
+| **总计** | **27** | **71** | **0** | **24** | **2** | **124** |
 
-按[稳定 ID](../catalog/papers.json)和[复现分类](AGENT_GUIDE.md#论文复现进度分类)每篇只列一次。有历史运行的 115 篇共 [**839 条记录**](../catalog/runs.json)，包括基线、诊断和离线重算。缺少条件的 24 篇中，21 篇有过运行，3 篇还没有运行记录。
+按[稳定 ID](../catalog/papers.json)和[复现分类](AGENT_GUIDE.md#论文复现进度分类)每篇只列一次。有历史运行的 119 篇共 [**843 条记录**](../catalog/runs.json)，包括基线、诊断和离线重算。缺少条件的 24 篇中，21 篇有过运行，3 篇还没有运行记录。
 
 [本次变更](#本次变更) · [按偏差找案例](REPRODUCTION_DIAGNOSIS.md#复算后怎样修订结论) · [12 月 17 日批次明细](REPRODUCTION_20261217.md)
 
-## 完整复现（23 篇）
+## 完整复现（27 篇）
 
 | 论文与来源 | 已有结果与剩余问题 |
 |---|---|
@@ -42,6 +42,10 @@
 | [Shor 与 Smolin，分块纯化](../directions/qec/SHOR_CHART_COMPARISON.md) | 完整复现（含推断设置，作者未确认）。表 I 的 16 种输入均吻合。表 II 用步长 0.000060 扫描、遇半取偶，14 个印数全部吻合。图 3 按 0.0001 取点，202 个实线正产率节点和 832 个图形位置均符合。k=5 的连续阈值为 0.809643912，原文 0.8096，差 +0.000043912。表和图分别推断，作者的工作簿和制表程序未取得。连续根按原 ±0.00005 通过 9/14，同横坐标产率按半线宽通过 609/832。 [阈值原始差值](../directions/qec/results/shor-chart-20261219/comparison.csv) · [显示值](../directions/qec/results/shor-chart-20261219/display.csv) · [复跑](../directions/qec/results/shor-chart-20261219/run.json) |
 | [Peters 等，单原子冷却](../directions/control/PETERS_V1_COMPARISON.md) | 完整复现（仅初版仿真）。图 4 仿真网络在 30/30 个共同点冷却更快，38/38 个共同点能量更低。表 I 三组综合排名一致。原数值标准下，冷却时间通过 69/100，表 I 通过 4/36，图 7 首达九成奖励晚 500 回合。[原仿真 2a5e8271](https://github.com/wq19901103wq/quantum-paper-lab-public/commit/2a5e8271d4cce9ecae4a6730a4933c0aa73bbe30) · [修订版](../directions/control/PETERS_BLOCKS_COMPARISON.md) · [结果](../directions/control/results/peters-v1-20261220/metrics.json) · [复跑](../directions/control/results/peters-v1-20261220/protocol.md) |
 | [Sanders 等，微波 SNAP 控制](../directions/control/SNAP_STUDENT_COMPARISON.md) | 完整复现（仅初版仿真）。**含推断设置，作者未确认。** 由参数量推断门控宽度和表 3 学生对应关系。五专家平均不保真度 0.000462，表 2 为 0.000694。蒸馏在 514 参数时更差，在 1,608、4,308 参数时更好。[同种子对照](../directions/control/SNAP_SEEDS_COMPARISON.md)中，4–8 位五组均逐档下降。首轮 7/8 档符合分界，4 位合计 4/5 次低于 0.01。最大误差仍超差。 |
+| [Bennett 等，纠缠浓缩](../directions/control/BENNETT_ENTANGLEMENT_CONCENTRATION_COMPARISON.md) | 式 (6)(8) 显式态矢量误差 ≤1.67×10⁻¹⁶。图 1 峰值 0.25/0.49234/0.68198/0.88916 对读数 0.25/0.492/0.685/0.881 最大差 0.00816。n=2,4 处处不优于 Procrustean 且无交点，n=8、32 各 2 交点，与原文结构一致。 [判据](../directions/control/results/bennett-entanglement-concentration-20261220/protocol.md) · [复跑](../directions/control/results/bennett-entanglement-concentration-20261220/run.json) |
+| [Huelga 等，频率标准纠缠](../directions/control/HUELGA_RAMSEY_ENTANGLEMENT_COMPARISON.md) | 式 (14) 共同极限差 0.0；图 3 两种制备同一极小。图 4 虚线最大差 0.091、实线 0.201 个百分点（读数 1.9–6.8%、3.2–9.0%）；脚注 15 改进 1.924% 对原文约 2%。实线用对称子空间精确 QFI 代替原文算法，二者等价。 [判据](../directions/control/results/huelga-ramsey-entanglement-20261220/protocol.md) · [复跑](../directions/control/results/huelga-ramsey-entanglement-20261220/run.json) |
+| [Knill–Laflamme–Milburn，线性光学](../directions/control/KLM_LINEAR_OPTICS_COMPARISON.md) | NS₁ 概率 1/4、c-sign 1/16、BM₁ 传送 1/2 误差 ≤2.22×10⁻¹⁶；BMₙ 显式仿真 n=1,2,3 实测成功率 0.5/0.6667/0.75，条件态误差 5.55×10⁻¹⁶；傅里叶移位恒等式对每个 k ≤1.9×10⁻¹⁵。初版三处错误已修正，原结果作废，见[事后调整](../directions/control/results/klm-linear-optics-20261220/protocol.md)。 [复跑](../directions/control/results/klm-linear-optics-20261220/run.json) |
+| [Bowen 与 Bose，传送退极化信道](../directions/control/BOWEN_TELEPORTATION_DEPOLARIZING_COMPARISON.md) | 式 (1) 显式传送电路误差 1.67×10⁻¹⁶；可分界限违反量 2.22×10⁻¹⁶；d=3 Weyl 谱误差 3.33×10⁻¹⁶；式 (22)–(23) 误差 0.0。式 (25) 按论文 Haar 平均口径成立：500 资源 × 400 输入平均最大违背 −0.0137，单输入恒等式 C−F = h(r)Σtᵢ(1−tᵢ)xᵢ² 验算至 10⁻¹⁵。论文逐输入推理前提有反例（F = 0.9654 > C = 0.6641），保留为辅助发现。经 codex astra 评审更正检验口径后重判。 [判据](../directions/control/results/bowen-teleportation-depolarizing-20261220/protocol.md) · [复跑](../directions/control/results/bowen-teleportation-depolarizing-20261220/run.json) |
 
 ## 部分复现（71 篇）
 
@@ -162,7 +166,17 @@
 
 ## 本次变更
 
-[Schuld 等的量子干涉分类器](../directions/control/SCHULD_POPULATION_COMPARISON.md)仍为部分复现。期刊表 2 说 Iris 第 2、3 类的错误率从 7% 降至零。固定全体标准化，等概率抽取测试集，先做二阶映射使平均错误率提高约 2.01–2.05 个百分点。
+2026-12-24 登记 2026-12-20 已实算但未登记的四篇控制方向论文，逐篇复核代码、结果与报告。[KLM 初版](../directions/control/results/klm-linear-optics-20261220/protocol.md)有三处错误（复数 permanent 被截断、傅里叶移位比较方向错、BMₙ 未显式仿真），修正后重跑，原结果作废；其余三篇按原结果登记。四篇均补 protocol.md、run.json、对照报告、测试和目录登记。
+
+新增整篇 4 篇：完整复现 3 篇（[Bennett 纠缠浓缩](../directions/control/BENNETT_ENTANGLEMENT_CONCENTRATION_COMPARISON.md)、[Huelga 频率标准](../directions/control/HUELGA_RAMSEY_ENTANGLEMENT_COMPARISON.md)、[KLM 线性光学](../directions/control/KLM_LINEAR_OPTICS_COMPARISON.md)），部分复现 1 篇（[Bowen–Bose 传送信道](../directions/control/BOWEN_TELEPORTATION_DEPOLARIZING_COMPARISON.md)，式 (25) 在 p₀ < 1/2 有反例）。公开实验数据离线重算为 0。[这批经验](REPRODUCTION_DIAGNOSIS.md#复数计算被静默截断时怎么发现)
+
+## 12 月 24 日 11:30 的 codex astra 评审与重判
+
+按用户要求请 codex astra（gpt-6.3-astra）评审四篇登记。评审独立复算全部通过，但发现 Bowen 式 (25) 的检验口径错误：论文式 (20) 的 F 是对纯输入的 Haar 平均，正确对照是平均后的 F̄ ≤ C̄，而非单输入不等式。固定反例资源做 Bloch 球积分 F̄ − C̄ = −0.053 < 0，不等式成立；评审给出单输入恒等式 C_ψ − F_ψ = h(r)Σtᵢ(1−tᵢ)xᵢ² 与平均非负性的解析论证。本地独立数值验证（3000 资源 × 400 输入）无一违背。据此[Bowen–Bose](../directions/control/BOWEN_TELEPORTATION_DEPOLARIZING_COMPARISON.md)由部分复现改判**完整复现**，累计完整 26→27、部分 72→71。论文逐输入推理前提不成立保留为辅助发现。评审另发现三处实现问题并已修正：KLM 移位检查初版只测残留的单个 k（现已对每个 k 测试）、BMₙ 误差逐 n 记录且成功率改实测值；Bennett 交点检测补零值压缩（可识别切触）并把 n=32 纳入通过条件；Huelga 补式 (21) 最优参数回代残差检查；Bowen 补式 (22)–(23) 独立检查。四篇脚本重跑、测试更新（17 项通过）、run.json 与目录登记同步。[评审经验](REPRODUCTION_DIAGNOSIS.md#不等式主张先看是单点还是平均)
+
+## 12 月 23 日 11:45 的 Schuld 量子干涉分类器
+
+[Schuld 等的量子干涉分类器](../directions/control/SCHULD_POPULATION_COMPARISON.md)仍为部分复现。固定全体标准化，等概率抽取测试集，先做二阶映射使平均错误率提高约 2.01–2.05 个百分点。
 
 部分复现的 1 篇新增 1 条总体计数记录。原批六项任务和两条电路重跑结果一致，不重复计数。新增整篇、首次部分复现、已完整复现论文新增图表和公开实验数据重算均为 0。[接受概率与随机划分](REPRODUCTION_DIAGNOSIS.md#随机划分能否解释分类收益反转)
 

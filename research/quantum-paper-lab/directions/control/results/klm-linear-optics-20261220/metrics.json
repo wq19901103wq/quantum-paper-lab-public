@@ -1,0 +1,63 @@
+{
+  "paper_reproduced": true,
+  "eq9_orthogonality_err": 4.440892098500626e-16,
+  "eq11_13_lambda": [
+    0.5,
+    0.4999999999999999,
+    -0.5
+  ],
+  "ns_gate_success_prob": 0.25,
+  "ns_gate_max_err": 1.1102230246251565e-16,
+  "csign_success_prob": 0.0625,
+  "csign_max_err": 1.1102230246251565e-16,
+  "bm1_teleport_success_prob": 0.5,
+  "bm1_teleport_max_err": 2.220446049250313e-16,
+  "near_deterministic_teleportation": [
+    {
+      "n": 1,
+      "success_prob": 0.5,
+      "fourier_shift_err": 1.7319121124709863e-16
+    },
+    {
+      "n": 2,
+      "success_prob": 0.6666666666666666,
+      "fourier_shift_err": 5.978733960281817e-16
+    },
+    {
+      "n": 3,
+      "success_prob": 0.75,
+      "fourier_shift_err": 3.67394039744206e-16
+    },
+    {
+      "n": 4,
+      "success_prob": 0.8,
+      "fourier_shift_err": 4.2276033262255756e-16
+    },
+    {
+      "n": 5,
+      "success_prob": 0.8333333333333334,
+      "fourier_shift_err": 1.899193263258628e-15
+    }
+  ],
+  "bmN_explicit_simulation": [
+    {
+      "n": 1,
+      "measured_success_prob": 0.4999999999999998,
+      "state_max_err": 4.7026437087258364e-17,
+      "success_max_err": 2.220446049250313e-16
+    },
+    {
+      "n": 2,
+      "measured_success_prob": 0.666666666666667,
+      "state_max_err": 4.965068306494546e-16,
+      "success_max_err": 5.551115123125783e-16
+    },
+    {
+      "n": 3,
+      "measured_success_prob": 0.7499999999999999,
+      "state_max_err": 4.469853738958474e-16,
+      "success_max_err": 1.1102230246251565e-16
+    }
+  ],
+  "note": "Explicit bosonic Fock-space simulation confirms Eq. (8) NS gate with prob 1/4 and lambda=(1/2,1/2,-1/2), Sec. V CSIGN with prob 1/16, and BM_1 teleportation with prob 1/2; Eq. (9) matrix entry (3,2) is 1/2-1/sqrt(2). The Fourier shift identity P_k F_{n+1} = F_{n+1} S_k (cyclic permutation) holds for every k to machine precision, and the explicit BM_n simulation (n=1,2,3) measures success probabilities n/(n+1) with conditional states (record phase omega^{m(r)}) accurate to machine precision (state_max_err / success_max_err per n)."
+}
