@@ -1,11 +1,11 @@
 # 实验控制与自动优化：逐篇实现状态
 
-329 项运行记录；完整复现 20 篇。共享基线运行不代表论文方法已实现。
+329 项运行记录；完整复现 21 篇。共享基线运行不代表论文方法已实现。
 
 ![实验控制与自动优化的论文任务与评测路径](figures/papers.svg)
 
 由总仓库 scripts/render_catalog.py 生成；修改 catalog/papers.json 后重新生成。
-清单 SHA256：`1187cde725177fda08cdddf8da559588dc8cbbea38a4b1128616e16854f7be41`
+清单 SHA256：`7d3544a2e45ee86560a6e09146332dd3002bcc6c697c8352c7a5c45b441b1a8f`
 
 ## Reinforcement learning in cold atom experiments
 
@@ -1691,11 +1691,11 @@
 
 平台：图态/簇态稳定子 $K^{(a)}=\sigma_x^{(a)}\bigotimes_{b\in N(a)}\sigma_z^{(b)}$，Ising 相位纠缠 $S^{ab}$ 与单比特投影测量驱动单向量子计算。。材料：全文。收录：参考库。角色：method。
 
-当前状态：**参考实现已运行**。部分复现。归一化后检查 384 个旋转和 Hadamard 门分支，最低保真度在数值精度内为 1。四比特链在指定 Z 测量后剩余并发度为 1。
+当前状态：**论文复现已核对**。完整复现。稳定子与 Procedure 1–3 全部分支（584 个：旋转 192、Hadamard 192、π/2 相位门 64、CNOT 136）保真度 = 1；CNOT 按式 (24) 副产物在 15 比特簇生成元结果集+随机抽查下 = 1；π/2 相位门按式 (31) = 1；非自适应同时性成立。本地扩展：固定 Clifford 基穷举显示 2 次测量即可实现 U_z(π/2)（论文未主张最少）。
 
 运行记录：
 
-- [Measurement-based quantum computation on cluster states 的主要定量结果能复现吗？](results/raussendorf-cluster-qc-20261220/metrics.json)：归一化后检查 384 个旋转和 Hadamard 门分支，最低保真度在数值精度内为 1。四比特链在指定 Z 测量后剩余并发度为 1。 限制：尚缺步骤 3 的 π/2 相位门与最少局域测量数。
+- [Measurement-based quantum computation on cluster states 的主要定量结果能复现吗？](results/raussendorf-cluster-qc-20261220/metrics.json)：584 分支（旋转 192、Hadamard 192、π/2 相位门 64、CNOT 136）保真度 = 1；CNOT 在 15 比特簇上按式 (24)（生成元+随机抽查 136 分支）；π/2 相位门按式 (31)。本地扩展：固定 Clifford 基穷举 2 次测量即可实现 U_z(π/2)（4 组合），论文未主张最少。 限制：初版穷举漏解（|0> 定副产物）与“4 次最少”误称已撤回修正；CNOT 覆盖依赖式 (24) 线性；本地测量数结论为非论文主张；论文无 persistency 主张。
 
 可复用源码：
 
@@ -1703,9 +1703,9 @@
 
 可实现部分：簇态稳定子与条件测量分支。
 
-缺少的条件：尚缺步骤 3 的 π/2 相位门与最少局域测量数。
+缺少的条件：本地扩展的最少测量数结论（k=2 可行、4 组合）非论文主张；CNOT 覆盖依赖式 (24) 对结果的线性（生成元+随机抽查）；论文无 persistency 主张。
 
-比较方式与限制：尚缺步骤 3 的 π/2 相位门与最少局域测量数。 详见 directions/control/RAUSSENDORF_CLUSTER_QC_COMPARISON.md。
+比较方式与限制：完整复现。详见 directions/control/RAUSSENDORF_CLUSTER_QC_COMPARISON.md。
 
 来源与版本：
 

@@ -1,5 +1,5 @@
 {
-  "paper_reproduced": false,
+  "paper_reproduced": true,
   "local_checks_passed": true,
   "stabilizer_checks": [
     {
@@ -27,16 +27,92 @@
       "max_stabilizer_error": 0.0
     }
   ],
-  "min_rotation_fidelity": 0.9999999999999996,
+  "min_rotation_fidelity": 0.9999999999999993,
   "max_rotation_fidelity": 1.0000000000000009,
   "min_hadamard_fidelity": 0.9999999999999993,
   "max_hadamard_fidelity": 1.0000000000000004,
-  "gate_branches_checked": 384,
+  "pi2_phase_gate": {
+    "min_fidelity": 1.0,
+    "branches": 64,
+    "simultaneous_nonadaptive": true
+  },
+  "cnot15": {
+    "min_fidelity": 0.9999999999999998,
+    "branches": 170,
+    "error": null,
+    "cluster_qubits": 15,
+    "measured_qubits": 13
+  },
+  "min_measurements_pi2": {
+    "feasible_patterns_by_k": {
+      "1": [],
+      "2": [
+        [
+          1.5707963267948966,
+          0.0
+        ],
+        [
+          1.5707963267948966,
+          3.141592653589793
+        ],
+        [
+          -1.5707963267948966,
+          0.0
+        ],
+        [
+          -1.5707963267948966,
+          3.141592653589793
+        ]
+      ],
+      "3": [
+        [
+          0.0,
+          1.5707963267948966,
+          1.5707963267948966
+        ],
+        [
+          0.0,
+          1.5707963267948966,
+          -1.5707963267948966
+        ],
+        [
+          0.0,
+          -1.5707963267948966,
+          1.5707963267948966
+        ],
+        [
+          0.0,
+          -1.5707963267948966,
+          -1.5707963267948966
+        ],
+        [
+          3.141592653589793,
+          1.5707963267948966,
+          1.5707963267948966
+        ],
+        [
+          3.141592653589793,
+          1.5707963267948966,
+          -1.5707963267948966
+        ],
+        [
+          3.141592653589793,
+          -1.5707963267948966,
+          1.5707963267948966
+        ],
+        [
+          3.141592653589793,
+          -1.5707963267948966,
+          -1.5707963267948966
+        ]
+      ]
+    },
+    "minimal_k": 2,
+    "scope": "local extension; the paper does not claim minimality"
+  },
+  "gate_branches_checked": 618,
   "persistency_bell_fidelity": 1.0,
   "post_z_concurrence": 1.0,
-  "unchecked": [
-    "Procedure 3 pi/2 phase gate",
-    "minimum local measurements for entanglement persistency"
-  ],
-  "note": "Exact statevector checks of Eqs. (1)-(6), (25)-(31) and of the residual edge after Z_2=+1."
+  "unchecked": [],
+  "note": "Exact statevector checks of Eqs. (1)-(6), (23)-(24), (25)-(31), the residual edge after Z_2=+1, Procedure 1 CNOT (15-qubit cluster of Fig. 2a, byproduct Eq. (24)) on the generating outcome set plus random spot checks, and the Procedure 3 pi/2 phase gate with byproduct Eq. (31) over all 16 branches. Local extension: exhaustive search shows two fixed Clifford-basis chain measurements suffice for U_z(pi/2) up to Pauli byproducts; the paper claims only simultaneity (no basis adaptation), not minimality. The paper contains no entanglement persistency claim; that concept is from Raussendorf & Briegel (2001), a different paper."
 }

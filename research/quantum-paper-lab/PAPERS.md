@@ -1,6 +1,6 @@
 # 逐篇实现清单
 
-共 124 篇，856 项运行记录（含本地模拟与分析）；完整复现 29 篇。
+共 124 篇，856 项运行记录（含本地模拟与分析）；完整复现 30 篇。
 
 查跨方向的论文、方法和原文，可打开 [AI × 量子计算逐篇书目](docs/AI_QUANTUM_PAPERS.md)。本表按实现登记统计。
 
@@ -12,7 +12,7 @@
 | --- | ---: | --- |
 | [原子重排](directions/rearrangement/PAPERS.md) | 10 | 93 项运行记录；完整复现 0 篇 |
 | [成像、光镊生成与读出](directions/imaging-readout/PAPERS.md) | 7 | 50 项运行记录；完整复现 0 篇 |
-| [实验控制与自动优化](directions/control/PAPERS.md) | 74 | 329 项运行记录；完整复现 20 篇 |
+| [实验控制与自动优化](directions/control/PAPERS.md) | 74 | 329 项运行记录；完整复现 21 篇 |
 | [纠错与神经解码](directions/qec/PAPERS.md) | 31 | 369 项运行记录；完整复现 9 篇 |
 | [编译与调度](directions/compilation/PAPERS.md) | 2 | 15 项运行记录；完整复现 0 篇 |
 
@@ -20,10 +20,10 @@
 
 - 配套基线已运行：5 篇。
 - 作者工程部分已运行：16 篇。
-- 参考实现已运行：69 篇。
+- 参考实现已运行：68 篇。
 - 尚缺实现条件：3 篇。
 - 背景与综述：2 篇。
-- 论文复现已核对：29 篇。
+- 论文复现已核对：30 篇。
 
 ## 运行与分析记录
 
@@ -827,7 +827,7 @@
 - [Entanglement in a simple quantum phase transition 的主要定量结果能复现吗？](directions/control/results/osborne-nielsen-ising-entanglement-20261220/metrics.json)：临界点 λ=1 的单点熵 0.683760 与解析值吻合。最近邻峰 0.258191 位于 λ=0.795986，次近邻峰 0.004354 位于 λ=1。 限制：缺完整 XY 参数族和原文有限温度比较。
 - [Entanglement of Formation of an Arbitrary State of Two Qubits 的主要定量结果能复现吗？](directions/control/results/wootters-eof-20261220/metrics.json)：Bell 态和乘积态并发度分别为 1、0。12 组随机混态未见下界违背。 限制：数值最优值与闭式最大差 1.25×10⁻⁸，超过 10⁻⁹。随机分解满足下界不足以确认达到最优值。
 - [Three qubits can be entangled in two inequivalent ways 的主要定量结果能复现吗？](directions/control/results/duer-vidal-cirac-ghz-w-20261220/metrics.json)：实际施加局域矩阵后最大误差 2.49×10⁻¹⁶。GHZ 和 W 三缠结分别为 1、0。W 约化并发度 2/3，平均平方 4/9，N=3 至 7 符合 2/N。 限制：比较时去除归一化和整体相位，数值例只检验所选轨道及不变量。
-- [Measurement-based quantum computation on cluster states 的主要定量结果能复现吗？](directions/control/results/raussendorf-cluster-qc-20261220/metrics.json)：归一化后检查 384 个旋转和 Hadamard 门分支，最低保真度在数值精度内为 1。四比特链在指定 Z 测量后剩余并发度为 1。 限制：尚缺步骤 3 的 π/2 相位门与最少局域测量数。
+- [Measurement-based quantum computation on cluster states 的主要定量结果能复现吗？](directions/control/results/raussendorf-cluster-qc-20261220/metrics.json)：584 分支（旋转 192、Hadamard 192、π/2 相位门 64、CNOT 136）保真度 = 1；CNOT 在 15 比特簇上按式 (24)（生成元+随机抽查 136 分支）；π/2 相位门按式 (31)。本地扩展：固定 Clifford 基穷举 2 次测量即可实现 U_z(π/2)（4 组合），论文未主张最少。 限制：初版穷举漏解（|0> 定副产物）与“4 次最少”误称已撤回修正；CNOT 覆盖依赖式 (24) 线性；本地测量数结论为非论文主张；论文无 persistency 主张。
 - [Topological quantum memory 的主要定量结果能复现吗？](directions/qec/results/dennis-topological-memory-20261220/metrics.json)：L=3 同重时选概率最高的类。p=0.02 两种成功率均为 0.991115，p=0.11 最轻为 0.735921、最优为 0.736277。 限制：小环面枚举是本地比较。约 11% 是论文阈值，未独立做大尺寸标度和含噪测量的时空解码。
 - [Fidelity and information in the quantum teleportation of continuous variables 的主要定量结果能复现吗？](directions/control/results/hofmann-transfer-operator-20261220/metrics.json)：式 (13) 原计算误差 1.55×10⁻⁵，升至 Fock 数 0–80 和 160 点求积后为 2.49×10⁻¹⁴，低于 10⁻⁹。式 (18) 最大差 1.39×10⁻¹⁶，相位模长距 1 不超过 3.34×10⁻¹⁶。平均保真度符合 (1+q)/2。 限制：保留原精度失败记录。增加截断和求积阶数只改善数值精度，输入、物理模型和容差保持原样。
 - [Driving non-Gaussian to Gaussian states with linear optics 的主要定量结果能复现吗？](directions/control/results/browne-gaussification-20261220/metrics.json)：λ=0.5 时第三轮条件概率累乘为 0.512707，保真度 0.996261。 限制：该例对应 v5 的文字。登记 v1 图 2、3 举 λ=0.2，图 4 的三轮纠缠增益和最优点未完成。v5 图 4 的完整蒸馏流程也未覆盖。

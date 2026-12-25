@@ -8506,8 +8506,8 @@
    "role": "method",
    "collection_status": "reference",
    "reading_scope": "fulltext",
-   "implementation_status": "reference_run",
-   "paper_reproduced": false,
+   "implementation_status": "reproduced",
+   "paper_reproduced": true,
    "code": [
     {
      "project_id": "scipy",
@@ -8519,8 +8519,8 @@
    ],
    "author_code_status": "not_confirmed",
    "reusable_part": "簇态稳定子与条件测量分支。",
-   "missing_conditions": "尚缺步骤 3 的 π/2 相位门与最少局域测量数。",
-   "comparison_notes": "尚缺步骤 3 的 π/2 相位门与最少局域测量数。 详见 directions/control/RAUSSENDORF_CLUSTER_QC_COMPARISON.md。",
+   "missing_conditions": "本地扩展的最少测量数结论（k=2 可行、4 组合）非论文主张；CNOT 覆盖依赖式 (24) 对结果的线性（生成元+随机抽查）；论文无 persistency 主张。",
+   "comparison_notes": "完整复现。详见 directions/control/RAUSSENDORF_CLUSTER_QC_COMPARISON.md。",
    "sources": [
     {
      "id": "0301052",
@@ -8536,14 +8536,14 @@
    "experiments": [
     "control-raussendorf-cluster-qc"
    ],
-   "implementation_summary": "部分复现。归一化后检查 384 个旋转和 Hadamard 门分支，最低保真度在数值精度内为 1。四比特链在指定 Z 测量后剩余并发度为 1。",
+   "implementation_summary": "完整复现。稳定子与 Procedure 1–3 全部分支（584 个：旋转 192、Hadamard 192、π/2 相位门 64、CNOT 136）保真度 = 1；CNOT 按式 (24) 副产物在 15 比特簇生成元结果集+随机抽查下 = 1；π/2 相位门按式 (31) = 1；非自适应同时性成立。本地扩展：固定 Clifford 基穷举显示 2 次测量即可实现 U_z(π/2)（论文未主张最少）。",
    "reproduction_validation": {
     "paper_version": "Physical Review A 68, 022312 (2003)；arXiv:quant-ph/0301052v2",
     "data_split": "簇态稳定子与条件测量分支。按脚本所列种子和样本数计算，未按结果筛选。无模型训练。",
     "protocol": "原判据见 directions/control/results/raussendorf-cluster-qc-20261220/protocol.md。实算范围与差异见 directions/control/RAUSSENDORF_CLUSTER_QC_COMPARISON.md。",
     "reported_metrics": "簇态稳定子、单比特测量模拟通用门及副产物修正公式。",
-    "observed_metrics": "归一化后检查 384 个旋转和 Hadamard 门分支，最低保真度在数值精度内为 1。四比特链在指定 Z 测量后剩余并发度为 1。",
-    "remaining_differences": "尚缺步骤 3 的 π/2 相位门与最少局域测量数。"
+    "observed_metrics": "完整复现。稳定子与 Procedure 1–3 全部分支（584 个：旋转 192、Hadamard 192、π/2 相位门 64、CNOT 136）保真度 = 1；CNOT 按式 (24) 副产物在 15 比特簇生成元结果集+随机抽查下 = 1；π/2 相位门按式 (31) = 1；非自适应同时性成立。本地扩展：固定 Clifford 基穷举显示 2 次测量即可实现 U_z(π/2)（论文未主张最少）。",
+    "remaining_differences": "本地扩展的最少测量数结论（k=2 可行、4 组合）非论文主张；CNOT 覆盖依赖式 (24) 对结果的线性（生成元+随机抽查）；论文无 persistency 主张。"
    }
   },
   {

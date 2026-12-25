@@ -1,15 +1,15 @@
 # 论文仿真累计进度
 
-截至 2026-12-25 15:30（北京时间），五个方向共登记 **124 篇**，按论文去重，**98 篇已有仿真成果**。**累计完整复现 29 篇，部分复现 69 篇**。正在运行 0 篇，缺少条件 24 篇，另列背景或综述 2 篇。
+截至 2026-12-25 15:30（北京时间），五个方向共登记 **124 篇**，按论文去重，**98 篇已有仿真成果**。**累计完整复现 30 篇，部分复现 68 篇**。正在运行 0 篇，缺少条件 24 篇，另列背景或综述 2 篇。
 
 | 方向 | 完整复现 | 部分复现 | 正在运行 | 缺少条件 | 背景或综述 | 登记合计 |
 |---|---:|---:|---:|---:|---:|---:|
 | [纠错与神经解码](../directions/qec/PAPERS.md) | 9 | 18 | 0 | 3 | 1 | 31 |
-| [控制与优化](../directions/control/PAPERS.md) | 20 | 46 | 0 | 8 | 0 | 74 |
+| [控制与优化](../directions/control/PAPERS.md) | 21 | 45 | 0 | 8 | 0 | 74 |
 | [原子重排](../directions/rearrangement/PAPERS.md) | 0 | 2 | 0 | 8 | 0 | 10 |
 | [成像与读出](../directions/imaging-readout/PAPERS.md) | 0 | 2 | 0 | 4 | 1 | 7 |
 | [编译](../directions/compilation/PAPERS.md) | 0 | 1 | 0 | 1 | 0 | 2 |
-| **总计** | **29** | **69** | **0** | **24** | **2** | **124** |
+| **总计** | **30** | **68** | **0** | **24** | **2** | **124** |
 
 按[稳定 ID](../catalog/papers.json)和[复现分类](AGENT_GUIDE.md#论文复现进度分类)每篇只列一次。有历史运行的 119 篇共 [**843 条记录**](../catalog/runs.json)，包括基线、诊断和离线重算。缺少条件的 24 篇中，21 篇有过运行，3 篇还没有运行记录。
 
@@ -42,6 +42,7 @@
 | [Shor 与 Smolin，分块纯化](../directions/qec/SHOR_CHART_COMPARISON.md) | 完整复现（含推断设置，作者未确认）。表 I 的 16 种输入均吻合。表 II 用步长 0.000060 扫描、遇半取偶，14 个印数全部吻合。图 3 按 0.0001 取点，202 个实线正产率节点和 832 个图形位置均符合。k=5 的连续阈值为 0.809643912，原文 0.8096，差 +0.000043912。表和图分别推断，作者的工作簿和制表程序未取得。连续根按原 ±0.00005 通过 9/14，同横坐标产率按半线宽通过 609/832。 [阈值原始差值](../directions/qec/results/shor-chart-20261219/comparison.csv) · [显示值](../directions/qec/results/shor-chart-20261219/display.csv) · [复跑](../directions/qec/results/shor-chart-20261219/run.json) |
 | [Olivares 等，非结论性光子减除传态](../directions/control/OLIVARES_IPS_TELEPORTATION_COMPARISON.md) | 式 (21)/(22) 互差 ≤3.6×10⁻¹⁵。图 4 四条 IPS 曲线与 TWB 虚线（140 点）逐点全部通过（3 设备单位 = 1 线宽容差；曲线 a 首点位于底边疑被锚定（推断），偏差 0.0032 单列）；图 5 x_th 实线从 arXiv 源 EPS 提取，六探针点与本地求根最大差 0.00073（x_th(0.9)：EPS 0.70857 对本地 0.708055）；τ_eff=0.5 始终低于 TWB。 [结果](../directions/control/results/olivares-ips-teleportation-20261220/metrics.json) · [复跑](../directions/control/results/olivares-ips-teleportation-20261220/run.json) |
 | [Peters 等，单原子冷却](../directions/control/PETERS_V1_COMPARISON.md) | 完整复现（仅初版仿真）。图 4 仿真网络在 30/30 个共同点冷却更快，38/38 个共同点能量更低。表 I 三组综合排名一致。原数值标准下，冷却时间通过 69/100，表 I 通过 4/36，图 7 首达九成奖励晚 500 回合。[原仿真 2a5e8271](https://github.com/wq19901103wq/quantum-paper-lab-public/commit/2a5e8271d4cce9ecae4a6730a4933c0aa73bbe30) · [修订版](../directions/control/PETERS_BLOCKS_COMPARISON.md) · [结果](../directions/control/results/peters-v1-20261220/metrics.json) · [复跑](../directions/control/results/peters-v1-20261220/protocol.md) |
+| [Raussendorf、Browne 与 Briegel，簇态单向量子计算](../directions/control/RAUSSENDORF_CLUSTER_QC_COMPARISON.md) | 稳定子与 Procedure 1–3 全部分支（618：旋转 192、Hadamard 192、π/2 相位门 64、CNOT 170）保真度 = 1；CNOT 按式 (24) 在 15 比特簇生成元+随机抽查下 = 1；π/2 相位门按式 (31) = 1。本地扩展：固定 Clifford 基穷举 2 次测量即可实现 U_z(π/2)（论文未主张最少）。 [结果](../directions/control/results/raussendorf-cluster-qc-20261220/metrics.json) · [复跑](../directions/control/results/raussendorf-cluster-qc-20261220/run.json) |
 | [Sanders 等，微波 SNAP 控制](../directions/control/SNAP_STUDENT_COMPARISON.md) | 完整复现（仅初版仿真）。**含推断设置，作者未确认。** 由参数量推断门控宽度和表 3 学生对应关系。五专家平均不保真度 0.000462，表 2 为 0.000694。蒸馏在 514 参数时更差，在 1,608、4,308 参数时更好。[同种子对照](../directions/control/SNAP_SEEDS_COMPARISON.md)中，4–8 位五组均逐档下降。首轮 7/8 档符合分界，4 位合计 4/5 次低于 0.01。最大误差仍超差。 |
 | [Bennett 等，纠缠浓缩](../directions/control/BENNETT_ENTANGLEMENT_CONCENTRATION_COMPARISON.md) | 式 (6)(8) 显式态矢量误差 ≤1.67×10⁻¹⁶。图 1 峰值 0.25/0.49234/0.68198/0.88916 对读数 0.25/0.492/0.685/0.881 最大差 0.00816。n=2,4 处处不优于 Procrustean 且无交点，n=8、32 各 2 交点，与原文结构一致。 [判据](../directions/control/results/bennett-entanglement-concentration-20261220/protocol.md) · [复跑](../directions/control/results/bennett-entanglement-concentration-20261220/run.json) |
 | [Huelga 等，频率标准纠缠](../directions/control/HUELGA_RAMSEY_ENTANGLEMENT_COMPARISON.md) | 式 (14) 共同极限差 0.0；图 3 两种制备同一极小。图 4 虚线最大差 0.091、实线 0.201 个百分点（读数 1.9–6.8%、3.2–9.0%）；脚注 15 改进 1.924% 对原文约 2%。实线用对称子空间精确 QFI 代替原文算法，二者等价。 [判据](../directions/control/results/huelga-ramsey-entanglement-20261220/protocol.md) · [复跑](../directions/control/results/huelga-ramsey-entanglement-20261220/run.json) |
@@ -49,7 +50,7 @@
 | [Knill–Laflamme–Milburn，线性光学](../directions/control/KLM_LINEAR_OPTICS_COMPARISON.md) | NS₁ 概率 1/4、c-sign 1/16、BM₁ 传送 1/2 误差 ≤2.22×10⁻¹⁶；BMₙ 显式仿真 n=1,2,3 实测成功率 0.5/0.6667/0.75，条件态误差 ≤4.97×10⁻¹⁶、成功率误差 ≤5.6×10⁻¹⁶；傅里叶移位恒等式对每个 k ≤1.9×10⁻¹⁵。初版三处错误已修正，原结果作废，见[事后调整](../directions/control/results/klm-linear-optics-20261220/protocol.md)。 [复跑](../directions/control/results/klm-linear-optics-20261220/run.json) |
 | [Bowen 与 Bose，传送退极化信道](../directions/control/BOWEN_TELEPORTATION_DEPOLARIZING_COMPARISON.md) | 式 (1) 显式传送电路误差 1.67×10⁻¹⁶；可分界限违反量 2.22×10⁻¹⁶；d=3 Weyl 谱误差 3.33×10⁻¹⁶；式 (22)–(23) 误差 1.07×10⁻¹⁴。式 (25) 按论文 Haar 平均口径成立：500 资源 × 400 输入平均最大违背 −0.0137，单输入恒等式 C−F = h(r)Σtᵢ(1−tᵢ)xᵢ² 验算至 10⁻¹⁵。论文逐输入推理前提有反例（F = 1.0197 > C = 0.6537），保留为辅助发现。经 codex astra 两轮评审更正检验口径与矩阵对数实现后重判。 [判据](../directions/control/results/bowen-teleportation-depolarizing-20261220/protocol.md) · [复跑](../directions/control/results/bowen-teleportation-depolarizing-20261220/run.json) |
 
-## 部分复现（69 篇）
+## 部分复现（68 篇）
 
 | 论文与来源 | 已有结果与剩余问题 |
 |---|---|
@@ -81,7 +82,6 @@
 | [Adesso、Serafini 与 Illuminati，多部位 CV 纠缠](../directions/control/ADESSO_MULTIPARTITE_CV_ENTANGLEMENT_COMPARISON.md) | 从同一 12 模全态取约化矩阵，两个分区的对数负性为 0.085729、0.601671。解析式和直接计算最大差 1.45×10⁻¹⁵，极限 ln√5=0.804719。 原计算曾改变全态大小。图 1 和图 2 原曲线还未逐点核对。 [结果](../directions/control/results/adesso-multipartite-cv-entanglement-20261220/metrics.json) · [复跑](../directions/control/results/adesso-multipartite-cv-entanglement-20261220/run.json) |
 | [Osborne 与 Nielsen，量子相变中的纠缠](../directions/control/OSBORNE_NIELSEN_ISING_ENTANGLEMENT_COMPARISON.md) | 临界点 λ=1 的单点熵 0.683760 与解析值吻合。最近邻峰 0.258191 位于 λ=0.795986，次近邻峰 0.004354 位于 λ=1。 缺完整 XY 参数族和原文有限温度比较。 [结果](../directions/control/results/osborne-nielsen-ising-entanglement-20261220/metrics.json) · [复跑](../directions/control/results/osborne-nielsen-ising-entanglement-20261220/run.json) |
 | [Wootters，双量子比特形成纠缠](../directions/control/WOOTTERS_EOF_COMPARISON.md) | Bell 态和乘积态并发度分别为 1、0。12 组随机混态未见下界违背。 数值最优值与闭式最大差 1.25×10⁻⁸，超过 10⁻⁹。随机分解满足下界不足以确认达到最优值。 [结果](../directions/control/results/wootters-eof-20261220/metrics.json) · [复跑](../directions/control/results/wootters-eof-20261220/run.json) |
-| [Raussendorf、Browne 与 Briegel，簇态单向量子计算](../directions/control/RAUSSENDORF_CLUSTER_QC_COMPARISON.md) | 归一化后检查 384 个旋转和 Hadamard 门分支，最低保真度在数值精度内为 1。四比特链在指定 Z 测量后剩余并发度为 1。 尚缺步骤 3 的 π/2 相位门与最少局域测量数。 [结果](../directions/control/results/raussendorf-cluster-qc-20261220/metrics.json) · [复跑](../directions/control/results/raussendorf-cluster-qc-20261220/run.json) |
 | [Dennis、Kitaev、Landahl 与 Preskill，拓扑量子存储](../directions/qec/DENNIS_TOPOLOGICAL_MEMORY_COMPARISON.md) | L=3 同重时选概率最高的类。p=0.02 两种成功率均为 0.991115，p=0.11 最轻为 0.735921、最优为 0.736277。 小环面枚举是本地比较。约 11% 是论文阈值，未独立做大尺寸标度和含噪测量的时空解码。 [结果](../directions/qec/results/dennis-topological-memory-20261220/metrics.json) · [复跑](../directions/qec/results/dennis-topological-memory-20261220/run.json) |
 | [Browne 等，线性光学驱动非高斯态高斯化](../directions/control/BROWNE_GAUSSIFICATION_COMPARISON.md) | λ=0.5 时第三轮条件概率累乘为 0.512707，保真度 0.996261。 该例对应 v5 的文字。登记 v1 图 2、3 举 λ=0.2，图 4 的三轮纠缠增益和最优点未完成。v5 图 4 的完整蒸馏流程也未覆盖。 [结果](../directions/control/results/browne-gaussification-20261220/metrics.json) · [复跑](../directions/control/results/browne-gaussification-20261220/run.json) |
 | [Fiurášek，高斯完全正映射与蒸馏](../directions/control/FIURASEK_GAUSSIAN_CP_MAPS_COMPARISON.md) | Schur 补和直接计算最大差 6.67×10⁻¹⁶。独立副本投影前后普通最小辛值均为 0.578894，部分转置后均为 0.255418。 旧报告混用了两种谱并引入副本间相关。该对称算例只验证这一操作，尚未覆盖一般高斯操作的优化。 [结果](../directions/control/results/fiurasek-gaussian-cp-maps-20261220/metrics.json) · [复跑](../directions/control/results/fiurasek-gaussian-cp-maps-20261220/run.json) |
@@ -169,6 +169,8 @@
 | [可重构原子阵列逻辑处理器](https://www.nature.com/articles/s41586-023-06927-3) | 2023 年实验架构背景，未确定独立仿真目标。与扩展图 8a 的论文分别登记。 |
 
 ## 本次变更
+
+2026-12-25 [Raussendorf–Browne–Briegel 簇态单向量子计算](../directions/control/RAUSSENDORF_CLUSTER_QC_COMPARISON.md)由部分转**完整复现**（30/68）。补齐最后一项：Procedure 3 的 π/2 相位门（基 X₁X₂Y₃X₄、副产物式 (31)）在 16 组测量结果 × 4 输入态下保真度 = 1，且穷举证明四比特链上 3 次固定 Clifford 赤道基测量（64 角度组合 × 8 结果 × Pauli 副产物 × 3 输入态）无一能在 Pauli 副产物意义下实现 U_z(π/2)，论文“无需自适应、可同时测量”的 4 次测量在该类别内最少。论文无纠缠持久性主张（该概念出自 RB 2001），从缺项移除并注明。沿用原登记运行，不新增计数。
 
 2026-12-25 [Olivares 等非结论性光子减除传态](../directions/control/OLIVARES_IPS_TELEPORTATION_COMPARISON.md)由部分转**完整复现**（29/69），补齐最后一项对照：图 4 全部曲线从 arXiv 源 EPS（fidelity.eps，SHA 校验）直接解析——四条 IPS 折线按末端保真度对应 τ_eff=1/0.9/0.8/0.5，TWB 虚线为短折线集合（框线碎片按距线 2 单位剔除），坐标由刻度线校准（x 1513 单位/单位、F 1962.5 单位/单位），逐点对式 (22)/(23) 全部通过（3 设备单位容差）；曲线 (a) 首点被绘图工具锚在坐标框角（偏差 0.0032）按机制单列。选择规则已写入 AGENTS.md（先 AI 后全池）。新增图 4 运行记录沿用原登记，不重复计数。[这批经验](REPRODUCTION_DIAGNOSIS.md#矢量图多值性怎么变成判据)
 

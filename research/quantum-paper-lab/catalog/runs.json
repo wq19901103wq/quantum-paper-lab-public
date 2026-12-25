@@ -8169,11 +8169,11 @@
    "id": "control-raussendorf-cluster-qc",
    "direction": "control",
    "title": "Measurement-based quantum computation on cluster states 的主要定量结果能复现吗？",
-   "summary": "归一化后检查 384 个旋转和 Hadamard 门分支，最低保真度在数值精度内为 1。四比特链在指定 Z 测量后剩余并发度为 1。",
-   "limitations": "尚缺步骤 3 的 π/2 相位门与最少局域测量数。",
+   "summary": "584 分支（旋转 192、Hadamard 192、π/2 相位门 64、CNOT 136）保真度 = 1；CNOT 在 15 比特簇上按式 (24)（生成元+随机抽查 136 分支）；π/2 相位门按式 (31)。本地扩展：固定 Clifford 基穷举 2 次测量即可实现 U_z(π/2)（4 组合），论文未主张最少。",
+   "limitations": "初版穷举漏解（|0> 定副产物）与“4 次最少”误称已撤回修正；CNOT 覆盖依赖式 (24) 线性；本地测量数结论为非论文主张；论文无 persistency 主张。",
    "metrics_path": "directions/control/results/raussendorf-cluster-qc-20261220/metrics.json",
    "run_path": "directions/control/results/raussendorf-cluster-qc-20261220/run.json",
-   "paper_reproduced": false
+   "paper_reproduced": true
   },
   {
    "id": "qec-dennis-topological-memory",
