@@ -26,6 +26,80 @@
       "open_max_t_le_6": 4.440892098500627e-16
     }
   ],
+  "fig3_assessment": {
+    "nbar_5GHz_10mK": 3.789e-11,
+    "nbar_2GHz_10mK": 6.784e-05,
+    "markov_kappa": 0.001,
+    "markov_reference": [
+      {
+        "figure": "Circulant",
+        "c": 0.3,
+        "paper_clean_upper_max": 0.21887573964497042,
+        "paper_noisy_upper_max": 0.211301775147929,
+        "paper_noisy_lower_min": 0.0,
+        "markov_peak": 0.18111065042884641,
+        "markov_end": 0.02743450647018922,
+        "mean_abs_diff_vs_clean_upper": 0.057682695096609775,
+        "mean_abs_diff_vs_noisy_upper": 0.016000084142922203
+      },
+      {
+        "figure": "Circulant",
+        "c": 0.2,
+        "paper_clean_upper_max": 0.16840236686390533,
+        "paper_noisy_upper_max": 0.14816568047337278,
+        "paper_noisy_lower_min": 0.0,
+        "markov_peak": 0.13767096266807888,
+        "markov_end": 0.03593381582943879,
+        "mean_abs_diff_vs_clean_upper": 0.037016988637885995,
+        "mean_abs_diff_vs_noisy_upper": 0.017729613471146665
+      },
+      {
+        "figure": "Circulant",
+        "c": 0.1,
+        "paper_clean_upper_max": 0.07810650887573964,
+        "paper_noisy_upper_max": 0.036686390532544376,
+        "paper_noisy_lower_min": 0.0,
+        "markov_peak": 0.06485247983319888,
+        "markov_end": 0.03205674884348416,
+        "mean_abs_diff_vs_clean_upper": 0.01230689616916011,
+        "mean_abs_diff_vs_noisy_upper": 0.024362262825403703
+      },
+      {
+        "figure": "Open",
+        "c": 0.3,
+        "paper_clean_upper_max": 0.21686390532544378,
+        "paper_noisy_upper_max": 0.20798816568047337,
+        "paper_noisy_lower_min": 0.0,
+        "markov_peak": 0.18111614993579708,
+        "markov_end": 0.042340455017132496,
+        "mean_abs_diff_vs_clean_upper": 0.01057290515902557,
+        "mean_abs_diff_vs_noisy_upper": 0.01538280850547901
+      },
+      {
+        "figure": "Open",
+        "c": 0.2,
+        "paper_clean_upper_max": 0.16011834319526627,
+        "paper_noisy_upper_max": 0.13781065088757397,
+        "paper_noisy_lower_min": 0.0,
+        "markov_peak": 0.13279368916099482,
+        "markov_end": 0.029660299481574195,
+        "mean_abs_diff_vs_clean_upper": 0.010106969973983157,
+        "mean_abs_diff_vs_noisy_upper": 0.013891369489231259
+      },
+      {
+        "figure": "Open",
+        "c": 0.1,
+        "paper_clean_upper_max": 0.08307692307692308,
+        "paper_noisy_upper_max": 0.04284023668639053,
+        "paper_noisy_lower_min": 0.0,
+        "markov_peak": 0.06747410173805857,
+        "markov_end": 0.06747410173805857,
+        "mean_abs_diff_vs_clean_upper": 0.0033682647935311945,
+        "mean_abs_diff_vs_noisy_upper": 0.010684279585167027
+      }
+    ],
+    "status": "not_reproducible_from_paper_text: the bath model is specified only as M appended Ohmic modes with coupling zeta chosen so the energy decay rate equals 1/Q; M, the cutoff Lambda, the zeta(Q) calibration and the bath realization are not given (an internal note quotes zeta=8e-6 for Q=1e4 with 20 oscillators, a different configuration). Each c-family is a plain area fill from zero up to its E_N curve; the earlier negative-lower-edge reading was an artifact of parsing the polyline in textual order. The caption declares the time axis rescaled. The Markovian zero-temperature reference below fixes the physics the figure does specify (Q=1e3; at 5 GHz/10 mK nbar=3.8e-11 so temperature is negligible): reference peaks 0.181/0.138/0.065 (periodic) and 0.181/0.133/0.067 (open) against digitized 0.211/0.148/0.037 and 0.208/0.138/0.043 - same order of magnitude but not a pointwise match (c=0.3/0.2 lower by 4-14%, c=0.1 higher by 58-77%), so matching the figure would require the unspecified bath parameters. Marked as missing conditions, not as a paper discrepancy."
+  },
   "interacting_ground_state_endpoints_N8_c0_1": 0.0,
   "fig2_switching": [
     {
@@ -96,8 +170,8 @@
       "sample_step": 0.025
     },
     "fig3": {
-      "status": "not_computed",
-      "reason": "Finite-temperature and finite-Q bath dynamics are absent."
+      "status": "missing_conditions",
+      "reason": "not_reproducible_from_paper_text: the bath model is specified only as M appended Ohmic modes with coupling zeta chosen so the energy decay rate equals 1/Q; M, the cutoff Lambda, the zeta(Q) calibration and the bath realization are not given (an internal note quotes zeta=8e-6 for Q=1e4 with 20 oscillators, a different configuration). Each c-family is a plain area fill from zero up to its E_N curve; the earlier negative-lower-edge reading was an artifact of parsing the polyline in textual order. The caption declares the time axis rescaled. The Markovian zero-temperature reference below fixes the physics the figure does specify (Q=1e3; at 5 GHz/10 mK nbar=3.8e-11 so temperature is negligible): reference peaks 0.181/0.138/0.065 (periodic) and 0.181/0.133/0.067 (open) against digitized 0.211/0.148/0.037 and 0.208/0.138/0.043 - same order of magnitude but not a pointwise match (c=0.3/0.2 lower by 4-14%, c=0.1 higher by 58-77%), so matching the figure would require the unspecified bath parameters. Marked as missing conditions, not as a paper discrepancy."
     }
   },
   "local_checks": {

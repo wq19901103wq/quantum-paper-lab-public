@@ -8,6 +8,14 @@
 
 ![论文与本地指标差得很远时，先查哪里？ 物理模型与可见信息，逐项比较动力学、噪声和策略输入 → 方法及预算，核对原训练、基线、初值和停止规则 → 同口径计分，按原文主指标与选模规则重读结果 → 回到具体运行，用配置、轨迹和失败例定位仍未解释的差异。](assets/guide-reproduction-diagnosis.svg)
 
+## MATLAB 填充面积图的折线段要按栈语义解析
+
+[Eisert 四图](../directions/control/EISERT_NEMS_ENTANGLEMENT_COMPARISON.md)的 MATLAB EPS 用 MathWorks 宏 `/MP {3 1 roll moveto 1 sub {rlineto} repeat}` 画折线：**rlineto 从操作数栈顶取 dy/dx，即每块的位移对按后列先画（LIFO）消费**。按文本顺序解析会得到另一组曲线，且不自洽——本例中文本顺序让周期链的 E_N 在 t=0.1 就非零，违反因果（纠缠传播时间 t₀>0），开链中 c=0.2 族比 c=0.3 族更早升起也违反单调性；LIFO 顺序同时满足因果、耦合单调性和渲染图的起升位置。判据：拿到矢量图先找宏定义确认消费顺序，再用一条物理硬约束（因果零窗、守恒量）定序，别默认文本顺序。另一个坑：这类图常是**填充面积图**，每族是一条带（上下两条边缘），一族里混有 Chunk 重绘和描边短线段——按颜色分组后只取最长折线，并先看一眼渲染后的 PDF 确认图元语义（sips 渲染不了 Level-2 MathWorks EPS，用 pdftoppm 从论文 PDF 裁图）。
+
+## 阻尼协方差方程要检查真空稳态
+
+[Eisert 图 3 马尔可夫参考](../directions/control/EISERT_NEMS_ENTANGLEMENT_COMPARISON.md)初版把阻尼只写进动量块（A 的 p-p 块 −κ/2），真空协方差立即发热（dΓ_qq/dt=+κ），是评审抓出的实现错误。零温振幅阻尼（能量衰减率 κ）在 (q,p) 坐标里要**两块同阻尼**：A=[[−κ/2, I], [−K, −κ/2]]、D=κI，真空 Γ=I 才是稳态。检验方法不用跑长时演化：直接代入 dΓ/dt = A+Aᵀ+D 看真空是否不动，再验无耦合热态超额能量按 e^{−κt} 衰减。κ=0 与精确传播一致这个测试覆盖不了阻尼项的错误。
+
 ## 栅格 EPS 怎么数字化
 
 [Cavalcanti 图 2](../directions/control/CAVALCANTI_STEERING_CRITERIA_COMPARISON.md)的 arXiv 源文件不是矢量图，而是 GIMP 导出的栅格 EPS：704×561 RGB，全图只有纯黑/红/绿/蓝四色（无抗锯齿），图像数据是每扫描行每通道一个 ASCII85 串，串内 RLE 以 EOD 标记（128）结尾，且 ASCII85 会跨行折叠。解码要点：去掉空白后按 `~>` 切段逐段 a85 解码；RLE 按"读到 EOD 为止"切流，不要按固定长度切（否则 EOD 会被当成下一段的数据头）。纯四色让颜色分类变成精确等值比较，不需要阈值。

@@ -6,21 +6,23 @@
     "script": "scripts/eisert_nems_entanglement.py",
     "scope": "振子链协方差演化与部分转置"
   },
-  "date": "2026-12-20",
+  "date": "2026-12-25",
   "status": "passed",
   "status_scope": "execution",
   "exit_code": 0,
   "paper_id": "doi:10.1103/PhysRevLett.93.190402",
   "paper_reproduced": false,
-  "scope": "振子链协方差演化与部分转置",
-  "result": "修正模序后，c=0.1 开链在 t≤6 的峰由 0.174695 降至数值零，延至 t=50 得 0.071377。双振子直接耦合峰 1.09861，超过 0.6，使用自然对数。",
-  "limitations": "弹簧耦合是另一模型，峰 0.39419。缺图 3 的有限温度和品质因数。",
+  "scope": "振子链协方差演化与部分转置；图 3 缺条件评估",
+  "result": "修正模序后，c=0.1 开链在 t≤6 的峰由 0.174695 降至数值零，延至 t=50 得 0.071377。双振子直接耦合峰 1.09861，超过 0.6，使用自然对数。图 3 评估：从 arXiv 源 EPS 按 MP 宏 LIFO 语义数字化四图（面积图取上边缘），图 3 峰 0.2113/0.1482/0.0367（周期）与 0.2080/0.1378/0.0428（开链）；5 GHz/10 mK 下 n̄=3.8e-11 温度可忽略；马尔可夫零温参考（κ=1/Q，真空稳态）峰 0.1811/0.1377/0.0649 与 0.1811/0.1328/0.0675，对图 3 峰逐一比较差 −14.3%/−7.1%/+76.8% 与 −12.9%/−3.6%/+57.5%。",
+  "limitations": "弹簧耦合是另一模型，峰 0.39419。图 3 缺条件：热库模型参数（模式数 M、截断 Λ、ζ(Q) 标定与实现）原文未给出（源文件内部注记为另一配置 Q=10^4、20 振子、ζ=8e-6）；图注声明时间轴可重标。已数字化四图曲线（MP 宏 LIFO 语义；图为从零基线填到 E_N 的面积图）并算马尔可夫零温参考（5 GHz/10 mK 时 n̄=3.8e-11，温度可忽略；参考峰与图 3 峰逐一比较差 −14.3%/−7.1%/+76.8% 与 −12.9%/−3.6%/+57.5%，量级一致但非逐点吻合），归档待作者细节。",
   "python": "3.11.15",
   "dependencies": "NumPy 1.26.4, SciPy 1.12.0, Matplotlib 3.7.2.",
   "command": [
     ".venv/bin/python",
     "-B",
     "scripts/eisert_nems_entanglement.py",
+    "--source",
+    "tmp/candidates-eisert/quant-ph_0311113",
     "--output",
     "results/eisert-nems-entanglement-20261220/metrics.json",
     "--plot"
@@ -38,12 +40,13 @@
   ],
   "reproduction_guide": "EISERT_NEMS_ENTANGLEMENT_COMPARISON.md",
   "sha256": {
-    "scripts/eisert_nems_entanglement.py": "e44c23efc02da2c49e79e3dbab693484746e005ecbc32fa5eb2758113f5509b6",
-    "tests/test_eisert_nems_entanglement.py": "72695a22e3c1e29875f4698e64cc676cd1a73f89f508f5b47c7e2f2ab03f55f8",
-    "results/eisert-nems-entanglement-20261220/protocol.md": "919d1043362ae4c586f7174d025b92e088e4cd756ac33ee198a35a4cee6e1516",
-    "results/eisert-nems-entanglement-20261220/metrics.json": "2aacbd10895a966e731ba56d93fb50540bc3c6a47eba89182827afefc5d7b7da",
-    "results/eisert-nems-entanglement-20261220/comparison.csv": "43ce22600169a0e7045df0cfe5d17a072fef89af5f873fa6558b736f71808e52",
-    "results/eisert-nems-entanglement-20261220/comparison.png": "ff7a982f0f0b6d5f028b02e1ea54505fc902c5ec38490f28dec5bb20eecf4536"
+    "directions/control/scripts/eisert_nems_entanglement.py": "af9f50a8b4bd98581331f45d3d89d99324eda6411545b152b6314ad21eebbe8a",
+    "directions/control/tests/test_eisert_nems_entanglement.py": "73050c931b646e5261db858164b84152fd9a3707c0631bbd985f581455ba5e08",
+    "directions/control/results/eisert-nems-entanglement-20261220/protocol.md": "3b2d3531f2d9ceb945261ab95582d0118b2edd35f0e76faf04d59411aabc898a",
+    "directions/control/results/eisert-nems-entanglement-20261220/metrics.json": "bbee9bf69cc950c74b803447a3a63dc57b5e891c167784e5b613508840de5a9b",
+    "directions/control/results/eisert-nems-entanglement-20261220/comparison.csv": "43ce22600169a0e7045df0cfe5d17a072fef89af5f873fa6558b736f71808e52",
+    "directions/control/results/eisert-nems-entanglement-20261220/comparison.png": "ff7a982f0f0b6d5f028b02e1ea54505fc902c5ec38490f28dec5bb20eecf4536",
+    "directions/control/results/eisert-nems-entanglement-20261220/eps-curves.json": "0e0cbf21d63a2d202aa92927a6fd8f27420397a24535bd192598eb191e4aae86"
   },
   "result_kind": "simulation",
   "environment_variables": {

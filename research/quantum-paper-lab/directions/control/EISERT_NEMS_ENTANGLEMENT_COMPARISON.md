@@ -2,7 +2,20 @@
 
 **部分复现**　修正模序后，c=0.1 开链在 t≤6 的峰由 0.174695 降至数值零，延至 t=50 得 0.071377。双振子直接耦合峰 1.09861，超过 0.6，使用自然对数。
 
-弹簧耦合是另一模型，峰 0.39419。缺图 3 的有限温度和品质因数。
+弹簧耦合是另一模型，峰 0.39419。图 3（有限温度与品质因数）2026-12-25 评估为**缺条件**：热库模型参数原文未给出，图注声明时间轴可重标；已数字化四图曲线并算出马尔可夫零温参考，归档待作者细节。详见下文。
+
+## 图 3 评估（2026-12-25）
+
+从 arXiv 源文件解码四个 MATLAB 矢量图（Circulant/Open/CirculantNoisy/OpenNoisy.eps，SHA 校验）。正式发表图是**填充面积图**：每族从零基线填到 E_N(t)（折线沿上边缘前进、沿零基线返回，下边缘恒为零；曾判为负下边缘的带是文本顺序解析的伪影）。折线段按 PostScript 宏 `/MP {3 1 roll moveto 1 sub {rlineto} repeat}` 的栈语义（LIFO）解析——文本顺序会让周期链 E_N 在 t=0.1 就非零，违反因果（传播时间 t₀>0），据此判定 LIFO 为正确顺序。每族取最长折线，上边缘作为 E_N(t) 曲线。数字化峰值：
+
+- 图 1（无损）：周期 0.2189/0.1684/0.0781，开链 0.2169/0.1601/0.0831（c=0.3/0.2/0.1）。
+- 图 3（Q=10³，5 GHz，10 mK）：周期 0.2113/0.1482/0.0367，开链 0.2080/0.1378/0.0428。
+
+**温度可忽略**：5 GHz、10 mK 时 ℏω/kT=24.00，n̄=3.8×10⁻¹¹（2 GHz 时也仅 6.8×10⁻⁵）。在马尔可夫参考模型内，图 3 的衰减实际只由 Q 决定。
+
+**马尔可夫零温参考**（能量耗散率 κ=1/Q，Lyapunov 协方差演化，q/p 两块同阻尼 −κ/2、扩散 κI，真空稳态）：周期 c=0.3/0.2/0.1 峰 0.1811/0.1377/0.0649，开链 0.1811/0.1328/0.0675。与数字化图 3 峰逐一比较：c=0.3 低 14.3%/12.9%，c=0.2 低 7.1%/3.6%，c=0.1 高 76.8%/57.5%——量级一致但非逐点吻合，c=0.1 的窗口受限峰在参考里更高。
+
+**不能按原文补齐的原因**：(1) 热库只描述为每振子挂 M 个 Ohmic 模式、耦合 ζ 按能量耗散率=1/Q 选取，M、截断 Λ、ζ(Q) 标定与实现方式均未给出（源文件内部注记是另一配置：Q=10⁴、20 振子、ζ=8×10⁻⁶）；(2) 图注声明时间轴可重标。按缺条件登记，不作论文差异论。提取曲线存 [eps-curves.json](results/eisert-nems-entanglement-20261220/eps-curves.json)，参考值在 metrics.json 的 fig3_assessment。
 
 ## 原文和比较范围
 
@@ -22,9 +35,10 @@
 
 ~~~sh
 export OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1 MKL_NUM_THREADS=1
-out=$(mktemp -d)
-.venv/bin/python -B scripts/eisert_nems_entanglement.py --output "$out/metrics.json" --plot
+.venv/bin/python -B scripts/eisert_nems_entanglement.py --source <arXiv 源目录> --output "$out/metrics.json" --plot
 .venv/bin/python -B -m unittest discover -s tests -p test_eisert_nems_entanglement.py
 ~~~
 
-2026-12-20 复核。保留[复核前报告](https://github.com/wq19901103wq/quantum-paper-lab-public/blob/399552cbfe6a79b105366bbad529ff0277e4bfde/research/quantum-paper-lab/directions/control/EISERT_NEMS_ENTANGLEMENT_COMPARISON.md)与[原始输出](https://github.com/wq19901103wq/quantum-paper-lab-public/blob/399552cbfe6a79b105366bbad529ff0277e4bfde/research/quantum-paper-lab/directions/control/results/eisert-nems-entanglement-20261220/metrics.json)用于追溯，旧结论已由本页更新。
+`--source` 目录需含四个 EPS（Circulant/Open/CirculantNoisy/OpenNoisy.eps，SHA 校验）；提取结果缓存于 [eps-curves.json](results/eisert-nems-entanglement-20261220/eps-curves.json)，无源文件时复用。
+
+2026-12-25 图 3 评估，见上文。2026-12-20 复核。保留[复核前报告](https://github.com/wq19901103wq/quantum-paper-lab-public/blob/399552cbfe6a79b105366bbad529ff0277e4bfde/research/quantum-paper-lab/directions/control/EISERT_NEMS_ENTANGLEMENT_COMPARISON.md)与[原始输出](https://github.com/wq19901103wq/quantum-paper-lab-public/blob/399552cbfe6a79b105366bbad529ff0277e4bfde/research/quantum-paper-lab/directions/control/results/eisert-nems-entanglement-20261220/metrics.json)用于追溯，旧结论已由本页更新。
