@@ -8507,6 +8507,16 @@
    "paper_reproduced": false
   },
   {
+   "id": "qec-sivak-floor-sweep",
+   "direction": "qec",
+   "title": "Sivak 等图 5c 学习速度的底噪电平与图案受控分离扫描",
+   "summary": "固定灵敏度均值（exact 4e-3/30）下 30 组全部完成（初版 d=5,7 评估预算误配已修正重跑）。电平臂：P=1 的 γ 随底噪电平单调上升（f0.5→0.306、f1→0.322、f2→0.476、f4→1.036，f4/f1=3.22）；P=10 先升后降（0.863/1.147/1.510/0.912）。图案臂（均值不变的两级门类图案）：P=1 ×1.08、P=10 ×0.93（共同码距）。全部臂未重现红线（P=1 最大 1.04 对 8.02；P=10 最大 1.51 对 3.03）。参照臂 P=10 f1=1.147 与灵敏度扫描锚 1.150 一致（预算已对齐，差异仅剩 Ω 精确均值归一）。",
+   "limitations": "低底噪 d=7 臂（f0.5）底噪参照不足 25 次失败按约定不并入；解码器固定 SI1000@1e-3 不随底噪匹配；电平×灵敏度联合臂未做；图案结论限于单一图案族与单一批键。判定限于固定批协议、d=3,5,7 与既定预算。",
+   "metrics_path": "directions/qec/results/sivak-floor-sweep-20261225/metrics.json",
+   "run_path": "directions/qec/results/sivak-floor-sweep-20261225/run.json",
+   "paper_reproduced": false
+  },
+  {
    "id": "control-fujii-phase",
    "direction": "control",
    "title": "Fujii 与 Nakajima 图 4c 的自主生成相图",

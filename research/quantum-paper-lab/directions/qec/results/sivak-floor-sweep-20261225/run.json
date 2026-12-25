@@ -1,0 +1,33 @@
+{
+  "experiment": {
+    "id": "qec-sivak-floor-sweep",
+    "direction": "qec",
+    "environment": ".deps/cmda",
+    "script": "scripts/sivak_floor_sweep.py + scripts/sivak_floor_sweep_analysis.py",
+    "scope": "图 5c 学习速度的底噪电平与图案受控分离扫描"
+  },
+  "date": "2026-12-25",
+  "status": "passed",
+  "status_scope": "execution",
+  "exit_code": 0,
+  "paper_id": "arxiv:2511.08493",
+  "paper_reproduced": false,
+  "scope": "图 5c 学习速度的底噪电平与图案受控分离扫描",
+  "result": "固定灵敏度均值（exact 4e-3/30）下 30 组全部完成（初版 d=5,7 评估预算误配已修正重跑）。电平臂：P=1 的 γ 随底噪电平单调上升（f0.5→0.306、f1→0.322、f2→0.476、f4→1.036，f4/f1=3.22）；P=10 先升后降（0.863/1.147/1.510/0.912）。图案臂（均值不变的两级门类图案）：P=1 ×1.08、P=10 ×0.93（共同码距）。全部臂未重现红线（P=1 最大 1.04 对 8.02；P=10 最大 1.51 对 3.03）。参照臂 P=10 f1=1.147 与灵敏度扫描锚 1.150 一致（预算已对齐，差异仅剩 Ω 精确均值归一）。",
+  "limitations": "低底噪 d=7 臂（f0.5）底噪参照不足 25 次失败按约定不并入；解码器固定 SI1000@1e-3 不随底噪匹配；电平×灵敏度联合臂未做；图案结论限于单一图案族与单一批键。判定限于固定批协议、d=3,5,7 与既定预算。",
+  "python": "3.11.15",
+  "dependencies": "Training: stim 1.16.0, pymatching 2.4.0, qec-sparse-exploration 0610fa0 (.upstream)。Analysis: numpy 1.26.4.",
+  "command": [
+    "env PYTHONPATH=scripts:.upstream/sivak-0610fa0 OMP_NUM_THREADS=1 .deps/cmda/bin/python -B scripts/sivak_floor_sweep.py results/sivak-floor-sweep-20261225 --workers 8",
+    "env PYTHONPATH=scripts:.upstream/sivak-0610fa0 .deps/cmda/bin/python -B scripts/sivak_floor_sweep_analysis.py results/sivak-floor-sweep-20261225 --output results/sivak-floor-sweep-20261225/metrics.json"
+  ],
+  "test_command": [
+    "env PYTHONPATH=scripts:.upstream/sivak-0610fa0 .deps/cmda/bin/python -B -m unittest discover -s tests -p test_sivak_floor_sweep.py"
+  ],
+  "reproduction_guide": "SIVAK_FLOOR_SWEEP_COMPARISON.md",
+  "result_kind": "simulation",
+  "environment_variables": {
+    "OMP_NUM_THREADS": "1",
+    "PYTHONDONTWRITEBYTECODE": "1"
+  }
+}
